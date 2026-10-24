@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Bohr's 1935 reply to EPR.">
+  <title>Can Quantum-Mechanical Description of Physical Reality Be Considered Complete? — The Logical Anatomy of Bohr 1935</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 024</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Quantum foundations</p>
+      <h1>Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?</h1>
+      <p class="subtitle">
+        The logical anatomy of complementary arrangements, the EPR criterion,
+        mechanical nondisturbance, prediction conditions, classical apparatus,
+        and arrangement-relative completeness
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Niels Bohr</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.Bohr1935</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical conclusion</span>
+          <span class="meta-value">Quantum description is defended as complete only within the arrangement-relative scope of all unambiguous predictions, because changing the local procedure changes prediction conditions even without mechanically disturbing the remote EPR particle</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">8 routes · 26 semantic claims · 11 formal countermodels · 3 complementary arrangement pairs · 1 deferred mathematical extension</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization separates eight routes in Bohr’s reply to the
+          Einstein–Podolsky–Rosen argument. In the fixed-diaphragm arrangement, a
+          rigidly supported slit apparatus defines the spatial frame: position is
+          meaningful and predictable, the momentum exchange with the diaphragm is
+          uncontrolled, a separate momentum prediction is unavailable, and an
+          interference pattern remains predictable. In the recoil-controlled
+          arrangement, measuring diaphragm momentum before and after passage and
+          applying conservation makes the particle momentum predictable; the
+          diaphragm position becomes uncontrolled, a position prediction is
+          unavailable, and interference is erased. The two arrangements are
+          mutually exclusive. Position and momentum are therefore not jointly
+          meaningful in the encoded sense; the missing quantity is described as
+          undefined in that arrangement, not merely unknown. The EPR setup fixes
+          the pair’s position difference and momentum sum and permits a free choice
+          between local position and momentum procedures. Position prediction uses
+          a rigid frame, while momentum prediction uses conservation. Each choice
+          removes the basis for the other prediction. Neither procedure
+          mechanically disturbs the remote particle, yet the conditions defining
+          which prediction is possible are not preserved across the choice. A
+          separate interpretive assessment calls the EPR reality criterion
+          ambiguous and denies that the incompleteness inference is justified.
+          A moving-clock analysis extends the same structure to time and energy:
+          precise time control requires moving apparatus parts and entails
+          uncontrolled energy exchange. The apparatus must be classically
+          described and an object–instrument distinction retained, although the
+          placement of the cut is flexible where the alternative descriptions are
+          effectively equivalent. Quantum symbols are interpretable through a
+          classically specified arrangement; a relativity analogy is proposed, and
+          fuller mathematical treatment is deferred. Finally, a universal
+          arrangement-relative representation rule says that every quantity
+          meaningful in an arrangement is represented there. Together with the
+          use of every unambiguous prediction and an explicitly qualified
+          assessment, this establishes completeness only within that contextual
+          scope.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement,
+        dependency, equation-level paraphrase, and epistemic qualifier in this
+        edition is taken only from <code>Bohr1935.lean</code>,
+        <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. No later
+        textbook formulation of complementarity or the EPR debate is imported.
+        Implication-valued calculations and assessments are source-supplied
+        contracts; separate result steps apply them to the named arrangement
+        inputs and certified predecessor outputs. Coverage reconstructs every
+        nonempty result from its checked <code>ClaimsHold</code> premise map;
+        route certificates establish availability only.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#fixed-diaphragm">2 · Fixed diaphragm</a>
+      <a href="#recoil-complementarity">3 · Recoil and complementarity</a>
+      <a href="#epr-reply">4 · EPR reply</a>
+      <a href="#time-energy">5 · Time and energy</a>
+      <a href="#classical-description">6 · Classical apparatus</a>
+      <a href="#scoped-completeness">7 · Scoped completeness</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>Two apparatus arrangements establish complementarity before the EPR criterion is assessed</h2>
+        </div>
+
+        <p class="lead dropcap">
+          Bohr’s formal route does not begin with a slogan about uncertainty. It
+          begins with two concrete slit arrangements. Their physical setups and
+          calculations determine which quantities are meaningful and predictable.
+          Only after their mutual exclusion is established does the argument turn
+          to the correlated EPR pair, the classical description of apparatus, and
+          a scoped completeness claim.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-columns">
+            <div class="route-node entropy">
+              <strong>Fixed diaphragm</strong>
+              <span>rigid spatial frame · position prediction · uncontrolled momentum exchange · interference retained</span>
+            </div>
+            <div class="route-node mode">
+              <strong>Recoil-controlled diaphragm</strong>
+              <span>momentum before/after · conservation · momentum prediction · position frame lost · interference erased</span>
+            </div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary">
+            <strong>Slit complementarity</strong>
+            <span>mutually exclusive arrangements · no joint meaningfulness · unavailable quantity undefined, not merely unknown</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node extension">
+            <strong>EPR criterion reply</strong>
+            <span>free local choice · remote mechanical nondisturbance · changed prediction conditions · incompleteness inference blocked</span>
+          </div>
+          <div class="route-independent">
+            <div class="route-columns">
+              <div class="route-node"><strong>Time–energy extension</strong><span>moving clock · time precision · uncontrolled energy exchange</span></div>
+              <div class="route-node"><strong>Classical apparatus interpretation</strong><span>object–instrument distinction · flexible cut · symbols tied to arrangement · fuller treatment deferred</span></div>
+            </div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary">
+            <strong>Contextual and complete-paper synthesis</strong>
+            <span>represent every meaningful quantity · use every unambiguous prediction · completeness only within scope</span>
+          </div>
+          <figcaption id="route-caption">
+            Figure 1. The eight source-mapped routes. The fixed and recoil routes
+            are independent. Their outputs establish slit complementarity, which
+            is then applied to EPR. The time–energy route independently feeds the
+            classical-apparatus route; both trunks meet in scoped completeness.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>Retained qualification</th></tr></thead>
+          <tbody>
+            <tr><td>Fixed and recoil arrangements</td><td><span class="status paper-derivation">physical setup + paper calculation</span></td><td>Each prediction belongs to its own apparatus arrangement.</td></tr>
+            <tr><td>Slit complementarity</td><td><span class="status interpretation">interpretive assessment</span></td><td>Mutual exclusion concerns meaningful description, not mere simultaneous ignorance.</td></tr>
+            <tr><td>EPR reply</td><td><span class="status interpretation">calculation + criterion interpretation</span></td><td>Remote mechanical nondisturbance is affirmed while prediction conditions change.</td></tr>
+            <tr><td>Time–energy extension</td><td><span class="status paper-derivation">paper calculation</span></td><td>The conclusion is tied to a moving clock mechanism and its energy exchange.</td></tr>
+            <tr><td>Classical apparatus and cut</td><td><span class="status interpretation">interpretive inference</span></td><td>The cut is flexible only in an effectively equivalent region.</td></tr>
+            <tr><td>Completeness assessment</td><td><span class="status expectation">author qualification</span></td><td>Completeness is claimed only within arrangement-relative unambiguous scope.</td></tr>
+            <tr><td>Further mathematical treatment</td><td><span class="status open">open obligation</span></td><td>The relativity analogy and omitted arrangements are not fully developed here.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="fixed-diaphragm">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>A rigid support makes position prediction possible by sacrificing separate recoil bookkeeping</h2>
+        </div>
+
+        <p class="lead">
+          The diaphragm is rigidly fixed to a common support that defines the
+          spatial reference frame. The measured particle is localized relative to
+          that diaphragm. These three conditions constitute the entire setup.
+        </p>
+
+        <div class="equation" id="eq-fixed">
+          rigid diaphragm + common spatial frame
+          &nbsp;⇒&nbsp;
+          position meaningful and predictable,
+          <br>
+          momentum exchange uncontrolled,
+          &nbsp;separate momentum prediction unavailable,
+          &nbsp;interference retained.
+          <span class="condition">the full output of the fixed-diaphragm calculation</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>
+          The prediction is therefore not a statement about position in the
+          abstract. It is a position description relative to the rigid apparatus
+          that defines the frame. The same fixing prevents separate control of the
+          exchanged momentum.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Fixed-diaphragm position theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The rigid-support setup and supplied calculation establish the setup plus meaningful position, available position prediction, unavailable momentum prediction, uncontrolled exchange, and interference.</p>
+          <span class="source-anchor"><code>fixed_diaphragm_establishes_position_prediction_scope</code> · Physical Review p. 697</span>
+        </div>
+      </section>
+
+      <section id="recoil-complementarity">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>Controlling recoil makes momentum predictable while dissolving the spatial arrangement</h2>
+        </div>
+
+        <p class="lead">
+          The alternative setup measures diaphragm momentum before and after the
+          particle passage and makes momentum conservation applicable to the
+          particle–diaphragm system.
+        </p>
+
+        <div class="equation" id="eq-recoil">
+          diaphragm momentum before/after + conservation
+          &nbsp;⇒&nbsp;
+          particle momentum meaningful and predictable,
+          <br>
+          diaphragm position uncontrolled,
+          &nbsp;position prediction unavailable,
+          &nbsp;interference erased.
+          <span class="condition">the complete recoil-controlled momentum result</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Recoil-controlled momentum theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The momentum-measurement and conservation setup yields momentum control together with the loss of the position/interference arrangement.</p>
+          <span class="source-anchor"><code>recoil_control_establishes_momentum_prediction_scope</code> · Physical Review p. 698</span>
+        </div>
+
+        <h3>Complementarity is stronger than missing information</h3>
+        <p>
+          A separate assessment takes both arrangement results. It states that the
+          arrangements are mutually exclusive and that position and momentum are
+          not jointly meaningful in the selected regime. Momentum in the fixed
+          arrangement and position in the recoil arrangement are not merely
+          unknown; each is declared undefined in the wrong arrangement.
+        </p>
+
+        <div class="equation" id="eq-complementarity">
+          A<sub>position</sub> and A<sub>momentum</sub> mutually exclusive;
+          &nbsp;&nbsp;
+          ¬ jointly meaningful(position,momentum),
+          <br>
+          missing complementary quantity = undefined in that arrangement,
+          not merely unknown.
+          <span class="condition">arrangement-relative complementarity encoded by the slit assessment</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Slit-complementarity theorem</span><span class="status interpretation">interpretive assessment</span></div>
+          <p>The two complete apparatus results and the assessment establish mutual exclusion, failure of joint meaningfulness, and both undefined-quantity clauses.</p>
+          <span class="source-anchor"><code>slit_arrangements_establish_complementary_description</code> · Physical Review p. 699</span>
+        </div>
+
+        <p>
+          The countermodel <code>fixed_position_arrangement_does_not_supply_recoil_route</code>
+          enforces the independence of the two experimental routes. A complete
+          position arrangement does not by itself manufacture the recoil setup or
+          momentum result.
+        </p>
+      </section>
+
+      <section id="epr-reply">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>The EPR choice changes prediction conditions without mechanically disturbing the remote particle</h2>
+        </div>
+
+        <p class="lead">
+          The EPR pair is prepared with fixed position difference and fixed
+          momentum sum, and the experimenter may freely choose between position
+          and momentum arrangements on the measured particle.
+        </p>
+
+        <table>
+          <caption class="table-caption">The two EPR prediction arrangements</caption>
+          <thead><tr><th>Local choice</th><th>Prediction basis</th><th>Available remote prediction</th><th>Basis removed</th></tr></thead>
+          <tbody>
+            <tr><td>Position arrangement</td><td>Rigid spatial frame</td><td>Position</td><td>Momentum prediction basis</td></tr>
+            <tr><td>Momentum arrangement</td><td>Momentum conservation</td><td>Momentum</td><td>Position prediction basis</td></tr>
+          </tbody>
+        </table>
+
+        <p>
+          The arrangement calculation explicitly denies mechanical disturbance of
+          the remote particle for both choices. At the same time, the prediction
+          availability changes across arrangements. The Lean shared-context result
+          packages exactly this combination as contextual influence without
+          mechanical disturbance.
+        </p>
+
+        <div class="equation" id="eq-epr-distinction">
+          no remote mechanical disturbance under either choice,
+          <br>
+          but prediction conditions are not preserved across the choice.
+          <span class="condition">mechanical nondisturbance ≠ invariance of the conditions defining possible predictions</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>
+          The criterion assessment then labels the EPR reality criterion ambiguous
+          in this regime and denies that the incompleteness inference is justified.
+          The result is not obtained from mechanical disturbance—the code asserts
+          its absence—but from arrangement-relative prediction conditions.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>EPR reply theorem</span><span class="status interpretation">interpretive obstruction</span></div>
+          <p>Slit complementarity, the correlated-pair arrangement calculation, and the criterion assessment yield contextual influence without mechanical disturbance and block the encoded incompleteness inference.</p>
+          <span class="source-anchor"><code>arrangement_change_without_remote_mechanical_disturbance_blocks_epr_inference</code> · Physical Review pp. 699–700</span>
+        </div>
+
+        <div class="logic-note warning">
+          <h3>What the reply does not say</h3>
+          <p>
+            <code>contextual_influence_does_not_assert_remote_mechanical_disturbance</code>
+            projects the two nondisturbance clauses directly from the reply.
+            <code>epr_reply_separates_mechanical_nondisturbance_from_prediction_condition_preservation</code>
+            then proves that prediction conditions nevertheless fail to persist.
+          </p>
+        </div>
+      </section>
+
+      <section id="time-energy">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>A moving clock extends the arrangement analysis from position–momentum to time–energy</h2>
+        </div>
+
+        <p class="lead">
+          The time setup requires a clock mechanism in the time arrangement and
+          states that increased time precision requires moving apparatus parts.
+          The calculation links that control to an uncontrolled energy exchange
+          between the measured particle and clock mechanism.
+        </p>
+
+        <div class="equation" id="eq-time-energy">
+          precise time arrangement requires moving clock parts
+          &nbsp;⇒&nbsp;
+          energy exchange uncontrolled,
+          <br>
+          time meaningful in the clock arrangement,
+          &nbsp;energy meaningful in the transfer arrangement,
+          &nbsp;arrangements complementary.
+          <span class="condition">the complete time–energy extension</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Time–energy complementarity theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The moving-clock setup and calculation establish the uncontrolled exchange, complementary arrangements, and arrangement-specific meaningfulness of time and energy.</p>
+          <span class="source-anchor"><code>moving_clock_analysis_extends_complementarity_to_time_and_energy</code> · Physical Review pp. 700–701</span>
+        </div>
+      </section>
+
+      <section id="classical-description">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>Quantum symbols acquire empirical meaning through a classically described arrangement</h2>
+        </div>
+
+        <p class="lead">
+          The diaphragm in the fixed arrangement and the clock in the time
+          arrangement are described classically. An object–instrument distinction
+          is required for the measured particle and diaphragm.
+        </p>
+
+        <p>
+          Given the time–energy result and this apparatus setup, the assessment
+          permits the object–instrument cut to move only within a region where the
+          descriptions remain effectively equivalent. It also makes the quantum
+          description’s symbols interpretable for the classical arrangement,
+          proposes an analogy with reference-system dependence in relativity, and
+          defers fuller mathematical treatment.
+        </p>
+
+        <div class="equation" id="eq-classical-cut">
+          classically specified apparatus + object–instrument distinction
+          &nbsp;⇒&nbsp;
+          interpretable quantum symbols,
+          <br>
+          cut placement flexible only within an effectively equivalent region.
+          <span class="condition">relativity analogy proposed; fuller mathematical treatment deferred</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Classical-apparatus theorem</span><span class="status interpretation">interpretive inference with open scope</span></div>
+          <p>The time–energy route, classical setup, and assessment establish all apparatus, cut, interpretability, analogy, and deferred-treatment clauses.</p>
+          <span class="source-anchor"><code>classical_apparatus_description_retains_flexible_cut_and_scope</code> · Physical Review pp. 701–702</span>
+        </div>
+      </section>
+
+      <section id="scoped-completeness">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>Completeness means representing every quantity that is meaningful in its selected arrangement</h2>
+        </div>
+
+        <p class="lead">
+          The representation calculation is universally quantified. The
+          earlier time–energy and classical-apparatus route supplies a concrete
+          meaningful time quantity in the clock arrangement. Together these
+          realize the shared, nonvacuous contextual-completeness predicate.
+        </p>
+
+        <div class="equation" id="eq-contextual-completeness">
+          there exists a quantity Q and arrangement A with meaningful(Q in A),
+          <br>
+          and for every quantity Q and arrangement A:
+          <br>
+          meaningful(Q in A)
+          &nbsp;⇒&nbsp;
+          quantum description represents(Q in A).
+          <span class="condition">arrangement-relative representation, not joint representation of all classical quantities</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Nonvacuous contextual-completeness realization</span><span class="status deduction">witness + universal coverage</span></div>
+          <p>The classical-description result supplies a meaningful time quantity in the clock arrangement; combining it with the universal representation calculation establishes contextual completeness.</p>
+          <span class="source-anchor"><code>classical_description_supplies_meaningful_scope_witness</code> · <code>contextual_representation_calculation_realizes_shared_completeness</code> · Physical Review pp. 700–701</span>
+        </div>
+
+        <p>
+          The scoped theorem additionally assumes that the quantum description
+          uses all unambiguous predictions and supplies a completeness assessment.
+          That assessment consumes the classical-description result, EPR reply,
+          contextual completeness, and all-predictions premise, and concludes
+          that the description is complete within the selected scope. The source
+          map preserves the author-qualified status of this assessment.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Scoped contextual-completeness theorem</span><span class="status expectation">author-qualified assessment</span></div>
+          <p>The already-derived contextual-completeness result, with the classical apparatus result, EPR reply, use of all unambiguous predictions, and completeness assessment, yields a five-part within-scope conclusion.</p>
+          <span class="source-anchor"><code>contextual_completeness_and_assessment_establish_scoped_completeness</code> · <code>arrangement_relative_representation_establishes_scoped_completeness</code> · Physical Review pp. 696, 700–701</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Complete Bohr 1935 result</span><span class="status deduction">Lean checked assembly</span></div>
+          <p>The fixed, recoil, slit-complementarity, EPR, time–energy, classical-description, and scoped-completeness results assemble into the complete seven-part paper conclusion.</p>
+          <span class="source-anchor"><code>independent_routes_establish_complete_bohr_1935_result</code> · Physical Review pp. 696–702</span>
+        </div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Concept guide</h2>
+        </div>
+
+        <p>
+          Terms linked throughout the article resolve to these paper-local
+          definitions and results.
+        </p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-fixed" data-concept-definition>
+            <h3>Fixed-diaphragm arrangement</h3>
+            <p>A rigidly supported spatial frame in which position is meaningful and predictable while momentum exchange is uncontrolled.</p>
+            <span class="source-anchor"><code>FixedDiaphragmResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-recoil" data-concept-definition>
+            <h3>Recoil-controlled arrangement</h3>
+            <p>Momentum measurement and conservation make particle momentum predictable while diaphragm position and interference are lost.</p>
+            <span class="source-anchor"><code>RecoilControlledResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-complementarity" data-concept-definition>
+            <h3>Slit complementarity</h3>
+            <p>Mutually exclusive position and momentum arrangements in which the complementary quantity is undefined rather than merely unknown.</p>
+            <span class="source-anchor"><code>SlitComplementarityResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-epr-setup" data-concept-definition>
+            <h3>EPR pair</h3>
+            <p>A correlated pair with fixed position difference and momentum sum and free choice between local prediction arrangements.</p>
+            <span class="source-anchor"><code>EPRPairSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-contextual-influence" data-concept-definition>
+            <h3>Contextual influence</h3>
+            <p>Prediction availability changes with the local arrangement even though neither arrangement mechanically disturbs the remote particle.</p>
+            <span class="source-anchor"><code>EPRReplyResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-epr-criterion" data-concept-definition>
+            <h3>EPR criterion assessment</h3>
+            <p>The encoded judgment that the reality criterion is ambiguous and does not justify the incompleteness inference.</p>
+            <span class="source-anchor"><code>EPRCriterionAssessment</code></span>
+          </article>
+          <article class="concept-entry" id="concept-time-energy" data-concept-definition>
+            <h3>Time–energy complementarity</h3>
+            <p>Time precision through moving clock parts paired with uncontrolled energy exchange and a complementary energy arrangement.</p>
+            <span class="source-anchor"><code>TimeEnergyResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-classical" data-concept-definition>
+            <h3>Classical apparatus description</h3>
+            <p>The classically specified experimental arrangement and object–instrument distinction through which quantum symbols receive empirical interpretation.</p>
+            <span class="source-anchor"><code>ClassicalDescriptionResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-cut" data-concept-definition>
+            <h3>Flexible cut</h3>
+            <p>Movability of the object–instrument boundary only within a region of effectively equivalent descriptions.</p>
+            <span class="source-anchor"><code>ClassicalDescriptionAssessment</code></span>
+          </article>
+          <article class="concept-entry" id="concept-deferred" data-concept-definition>
+            <h3>Deferred treatment</h3>
+            <p>The proposed relativity analogy and fuller mathematical treatment explicitly left for further work.</p>
+            <span class="source-anchor"><code>furtherMathematicalTreatmentDeferredAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-contextual-complete" data-concept-definition>
+            <h3>Contextual completeness</h3>
+            <p>A concrete meaningful quantity-arrangement pair together with representation of every quantity that is unambiguously meaningful in each selected arrangement.</p>
+            <span class="source-anchor"><code>ContextualRepresentationCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-scoped" data-concept-definition>
+            <h3>Scoped completeness</h3>
+            <p>Completeness of the quantum description within the arrangement-relative scope of all unambiguous predictions.</p>
+            <span class="source-anchor"><code>ScopedCompletenessResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-complete" data-concept-definition>
+            <h3>Complete paper result</h3>
+            <p>The conjunction of seven substantive arrangement, EPR, apparatus, and completeness results.</p>
+            <span class="source-anchor"><code>CompletePaperResult</code></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares eight routes and twenty-six semantic atoms.
+          Coverage interprets every atom and certifies every route from explicit
+          setup, calculation, and assessment hypotheses. Calculation and
+          assessment contracts are independent source inputs; their result steps
+          name the premises that apply them. Each nonempty result rule rebuilds
+          those meanings through <code>ClaimsHold</code> rather than extracting a
+          precomputed endpoint from a route certificate.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Declared dependencies</th><th>Principal outputs</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Fixed diaphragm</td><td>—</td><td>Setup, calculation, position result</td><td><span class="status paper-derivation">physical setup + derivation</span></td></tr>
+            <tr><td>Recoil controlled</td><td>—</td><td>Setup, calculation, momentum result</td><td><span class="status paper-derivation">physical setup + derivation</span></td></tr>
+            <tr><td>Slit complementarity</td><td>Fixed; recoil</td><td>Assessment and complementarity result</td><td><span class="status interpretation">interpretive assessment</span></td></tr>
+            <tr><td>EPR reply</td><td>Slit complementarity</td><td>Pair setup, arrangement calculation, criterion assessment, reply</td><td><span class="status interpretation">paper derivation + interpretive basis</span></td></tr>
+            <tr><td>Time–energy</td><td>—</td><td>Clock setup, calculation, result</td><td><span class="status paper-derivation">physical setup + derivation</span></td></tr>
+            <tr><td>Classical description</td><td>Time–energy</td><td>Apparatus result and deferred treatment</td><td><span class="status open">interpretation + open obligation</span></td></tr>
+            <tr><td>Scoped completeness</td><td>EPR reply; classical description</td><td>Representation, all predictions, assessment, scoped result</td><td><span class="status expectation">derivation + author qualification</span></td></tr>
+            <tr><td>Complete paper</td><td>All seven routes</td><td>Seven-part complete result</td><td><span class="status deduction">logical synthesis</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Fixed route · <code>fixed_diaphragm_route_is_semantically_realized</code></summary><div>Certifies the rigid-frame setup, position/interference calculation, and full fixed-diaphragm result.</div></details>
+        <details><summary>Recoil route · <code>recoil_controlled_route_is_semantically_realized</code></summary><div>Certifies the recoil setup, conservation calculation, and full momentum result.</div></details>
+        <details><summary>Complementarity route · <code>slit_complementarity_route_is_semantically_realized</code></summary><div>Reconstructs both apparatus results and the assessment from checked premises, then certifies mutual exclusion, non-joint meaningfulness, and undefined complementary quantities.</div></details>
+        <details><summary>EPR route · <code>epr_reply_route_is_semantically_realized</code></summary><div>Reconstructs complementarity and the local EPR inputs from checked premises, then certifies the pair setup, both prediction arrangements, criterion assessment, and reply.</div></details>
+        <details><summary>Time route · <code>time_energy_route_is_semantically_realized</code></summary><div>Independently certifies the moving-clock setup and time–energy result.</div></details>
+        <details><summary>Classical route · <code>classical_description_route_is_semantically_realized</code></summary><div>Reconstructs the time result and local classical inputs, then certifies the classical apparatus, flexible cut, interpretation rule, analogy, and deferred treatment.</div></details>
+        <details><summary>Completeness route · <code>scoped_completeness_route_is_semantically_realized</code></summary><div>Reconstructs the EPR and classical outputs plus local completeness inputs, then certifies universal contextual representation, all-predictions use, author assessment, and scoped result.</div></details>
+        <details><summary>Complete route · <code>complete_paper_route_is_semantically_realized</code></summary><div>Reconstructs all seven declared result premises and certifies the complete paper conjunction.</div></details>
+
+        <h3>Formal non-implications</h3>
+        <table>
+          <thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead>
+          <tbody>
+            <tr><td>Complete fixed-position arrangement</td><td>Recoil-controlled result</td><td><code>fixed_position_arrangement_does_not_supply_recoil_route</code></td></tr>
+            <tr><td>Contextual influence on prediction conditions</td><td>Mechanical disturbance of the remote particle</td><td><code>contextual_influence_does_not_assert_remote_mechanical_disturbance</code></td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note">
+          <h3>Exhaustive coverage and inherited status</h3>
+          <p>
+            <code>route_semantic_realization_is_exhaustive</code> covers all eight
+            route identifiers. <code>routes_have_exact_predecessor_graph</code>,
+            <code>local_setups_are_independent_hypotheses</code>,
+            <code>calculation_and_assessment_contracts_are_independent_hypotheses</code>,
+            <code>early_result_steps_apply_selected_inputs_and_contracts</code>,
+            <code>late_result_steps_apply_selected_inputs_and_contracts</code>,
+            and <code>dependent_routes_consume_certified_predecessor_outputs</code>
+            make the dependency boundary queryable. Coverage applies all eleven
+            nonempty rules through checked <code>ClaimsHold</code> maps, while
+            conclusion-only lookup remains confined to premise-free setup and
+            contract steps. Dedicated status audits
+            retain interpretive ancestry in the EPR reply, author qualification
+            in scoped completeness, and open/deferred scope in the
+            classical-description route.
+          </p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>
+          N. Bohr, <em>Can Quantum-Mechanical Description of Physical Reality Be
+          Considered Complete?</em>, Physical Review 48 (1935), 696–702. All page
+          locators above are stored in <code>SourceMap.lean</code>.
+        </p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (62)</h3>
+            <p class="identifier-run"><code>source_formula_retains_positive_slit_momentum_and_planck_scale</code><span aria-hidden="true"> · </span><code>physical_slit_values_realize_original_qualitative_planck_product</code><span aria-hidden="true"> · </span><code>slit_width_wavelength_de_broglie_exchange_and_planck_product_mutations_are_rejected</code><span aria-hidden="true"> · </span><code>qualitative_planck_product_does_not_impose_an_exact_coefficient</code><span aria-hidden="true"> · </span><code>source_preparation_retains_distinct_narrow_slits_and_short_wavelengths</code><span aria-hidden="true"> · </span><code>physical_double_slit_preparation_realizes_position_difference_and_momentum_sum</code><span aria-hidden="true"> · </span><code>double_slit_geometry_momentum_balance_and_conjugate_scope_mutations_are_rejected</code><span aria-hidden="true"> · </span><code>fixed_correlation_values_do_not_supply_measured_diaphragm_momentum_balance</code><span aria-hidden="true"> · </span><code>alternative_predictions_retain_the_prepared_difference_and_sum</code><span aria-hidden="true"> · </span><code>physical_alternative_predictions_realize_distinct_position_and_momentum_values</code><span aria-hidden="true"> · </span><code>alternative_remote_position_and_momentum_value_mutations_are_rejected</code><span aria-hidden="true"> · </span><code>correct_position_prediction_does_not_supply_the_momentum_prediction</code><span aria-hidden="true"> · </span><code>fixed_diaphragm_establishes_position_prediction_scope</code><span aria-hidden="true"> · </span><code>fixed_diaphragm_retains_printed_slit_planck_product</code><span aria-hidden="true"> · </span><code>fixed_diaphragm_retains_local_momentum_exchange_and_qualitative_scope</code><span aria-hidden="true"> · </span><code>fixed_slit_diffraction_realizes_local_measurement_disturbance</code><span aria-hidden="true"> · </span><code>recoil_control_establishes_momentum_prediction_scope</code><span aria-hidden="true"> · </span><code>slit_arrangements_establish_complementary_description</code><span aria-hidden="true"> · </span><code>epr_pair_setup_retains_original_double_slit_and_momentum_balance</code><span aria-hidden="true"> · </span><code>epr_pair_setup_keeps_conjugate_position_sum_and_momentum_difference_open</code><span aria-hidden="true"> · </span><code>correlated_pair_exposes_arrangement_relative_prediction_conditions</code><span aria-hidden="true"> · </span><code>epr_arrangement_result_retains_alternative_position_and_momentum_values</code><span aria-hidden="true"> · </span><code>bohr_remote_correlation_model_retains_double_slit_semantics</code><span aria-hidden="true"> · </span><code>bohr_double_slit_realizes_selected_remote_correlation_setup</code><span aria-hidden="true"> · </span><code>bohr_double_slit_inputs_make_shared_remote_correlation_route_applicable</code><span aria-hidden="true"> · </span><code>bohr_double_slit_realizes_structural_remote_correlation_explanation</code><span aria-hidden="true"> · </span><code>double_slit_inputs_realize_source_structural_remote_correlation_explanation</code><span aria-hidden="true"> · </span><code>bohr_double_slit_realizes_shared_remote_correlation_prediction</code><span aria-hidden="true"> · </span><code>bohr_double_slit_exhibits_nonvacuous_shared_remote_correlation</code><span aria-hidden="true"> · </span><code>bohr_double_slit_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>bohr_double_slit_establishes_grounded_remote_correlation_prediction</code><span aria-hidden="true"> · </span><code>grounded_bohr_remote_correlation_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>arrangement_change_without_remote_mechanical_disturbance_blocks_epr_inference</code><span aria-hidden="true"> · </span><code>epr_reply_realizes_shared_contextual_influence_without_mechanical_disturbance</code><span aria-hidden="true"> · </span><code>epr_reply_separates_mechanical_nondisturbance_from_prediction_condition_preservation</code><span aria-hidden="true"> · </span><code>epr_reply_refutes_mechanical_nondisturbance_as_sufficient_for_prediction_condition_preservation</code><span aria-hidden="true"> · </span><code>bohr_remote_prediction_and_contextual_reply_remain_logically_distinct</code><span aria-hidden="true"> · </span><code>moving_clock_analysis_extends_complementarity_to_time_and_energy</code><span aria-hidden="true"> · </span><code>classical_apparatus_description_retains_flexible_cut_and_scope</code><span aria-hidden="true"> · </span><code>classical_description_supplies_meaningful_scope_witness</code><span aria-hidden="true"> · </span><code>contextual_representation_calculation_realizes_shared_completeness</code><span aria-hidden="true"> · </span><code>contextual_completeness_and_assessment_establish_scoped_completeness</code><span aria-hidden="true"> · </span><code>arrangement_relative_representation_establishes_scoped_completeness</code><span aria-hidden="true"> · </span><code>independent_routes_establish_complete_bohr_1935_result</code><span aria-hidden="true"> · </span><code>operational_error_disturbance_model_retains_bohr_slit_semantics</code><span aria-hidden="true"> · </span><code>fixed_slit_preparation_supplies_interaction_input</code><span aria-hidden="true"> · </span><code>fixed_slit_source_inputs_realize_selected_measurement_setup</code><span aria-hidden="true"> · </span><code>fixed_slit_source_inputs_make_shared_operational_route_applicable</code><span aria-hidden="true"> · </span><code>fixed_slit_source_inputs_realize_structural_operational_tradeoff_explanation</code><span aria-hidden="true"> · </span><code>fixed_slit_source_inputs_realize_source_structural_operational_tradeoff_explanation</code><span aria-hidden="true"> · </span><code>fixed_slit_realizes_shared_operational_error_disturbance</code><span aria-hidden="true"> · </span><code>fixed_slit_realizes_nonvacuous_shared_operational_route</code><span aria-hidden="true"> · </span><code>fixed_slit_local_exchange_preserves_epr_remote_mechanical_nondisturbance</code><span aria-hidden="true"> · </span><code>local_measurement_disturbance_and_epr_remote_nondisturbance_are_distinct</code><span aria-hidden="true"> · </span><code>local_disturbance_and_counterfactual_remote_prediction_are_compatible</code><span aria-hidden="true"> · </span><code>fixed_slit_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>fixed_slit_source_inputs_establish_grounded_operational_error_disturbance</code><span aria-hidden="true"> · </span><code>grounded_bohr_fixed_slit_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>fixed_position_arrangement_does_not_supply_recoil_route</code><span aria-hidden="true"> · </span><code>contextual_influence_does_not_assert_remote_mechanical_disturbance</code><span aria-hidden="true"> · </span><code>local_slit_state_change_does_not_imply_remote_mechanical_disturbance</code><span aria-hidden="true"> · </span><code>source_valued_alternative_predictions_do_not_imply_joint_measurement_or_common_reality</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (11)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>fixed_diaphragm_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>recoil_controlled_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>slit_complementarity_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>epr_reply_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>time_energy_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>classical_description_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>scoped_completeness_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_paper_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (12)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>local_setups_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>calculation_and_assessment_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>early_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>late_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>epr_reply_retains_interpretive_basis</code><span aria-hidden="true"> · </span><code>scoped_completeness_retains_author_qualification</code><span aria-hidden="true"> · </span><code>classical_scope_retains_deferred_extension</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (26)</h3>
+            <p class="identifier-run"><code>fixedDiaphragmSetup</code><span aria-hidden="true"> · </span><code>fixedDiaphragmCalculation</code><span aria-hidden="true"> · </span><code>fixedDiaphragmResult</code><span aria-hidden="true"> · </span><code>recoilControlledSetup</code><span aria-hidden="true"> · </span><code>recoilControlledCalculation</code><span aria-hidden="true"> · </span><code>recoilControlledResult</code><span aria-hidden="true"> · </span><code>slitComplementarityAssessment</code><span aria-hidden="true"> · </span><code>slitComplementarityResult</code><span aria-hidden="true"> · </span><code>eprPairSetup</code><span aria-hidden="true"> · </span><code>eprArrangementCalculation</code><span aria-hidden="true"> · </span><code>eprArrangementResult</code><span aria-hidden="true"> · </span><code>eprCriterionAssessment</code><span aria-hidden="true"> · </span><code>eprReplyResult</code><span aria-hidden="true"> · </span><code>timeEnergySetup</code><span aria-hidden="true"> · </span><code>timeEnergyCalculation</code><span aria-hidden="true"> · </span><code>timeEnergyResult</code><span aria-hidden="true"> · </span><code>classicalDescriptionSetup</code><span aria-hidden="true"> · </span><code>classicalDescriptionAssessment</code><span aria-hidden="true"> · </span><code>classicalDescriptionResult</code><span aria-hidden="true"> · </span><code>furtherTreatmentDeferred</code><span aria-hidden="true"> · </span><code>contextualRepresentationCalculation</code><span aria-hidden="true"> · </span><code>contextualCompleteness</code><span aria-hidden="true"> · </span><code>usesAllUnambiguousPredictions</code><span aria-hidden="true"> · </span><code>completenessAssessment</code><span aria-hidden="true"> · </span><code>scopedCompletenessResult</code><span aria-hidden="true"> · </span><code>completePaperResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (26)</h3>
+            <p class="identifier-run"><code>fixedSetup</code><span aria-hidden="true"> · </span><code>fixedCalculation</code><span aria-hidden="true"> · </span><code>fixedResult</code><span aria-hidden="true"> · </span><code>recoilSetup</code><span aria-hidden="true"> · </span><code>recoilCalculation</code><span aria-hidden="true"> · </span><code>recoilResult</code><span aria-hidden="true"> · </span><code>complementarityAssessment</code><span aria-hidden="true"> · </span><code>complementarityResult</code><span aria-hidden="true"> · </span><code>eprSetup</code><span aria-hidden="true"> · </span><code>eprCalculation</code><span aria-hidden="true"> · </span><code>eprArrangementResult</code><span aria-hidden="true"> · </span><code>eprAssessment</code><span aria-hidden="true"> · </span><code>eprReply</code><span aria-hidden="true"> · </span><code>timeSetup</code><span aria-hidden="true"> · </span><code>timeCalculation</code><span aria-hidden="true"> · </span><code>timeResult</code><span aria-hidden="true"> · </span><code>classicalSetup</code><span aria-hidden="true"> · </span><code>classicalAssessment</code><span aria-hidden="true"> · </span><code>classicalResult</code><span aria-hidden="true"> · </span><code>deferredTreatment</code><span aria-hidden="true"> · </span><code>representationCalculation</code><span aria-hidden="true"> · </span><code>contextualCompleteness</code><span aria-hidden="true"> · </span><code>usesAllPredictions</code><span aria-hidden="true"> · </span><code>completenessAssessment</code><span aria-hidden="true"> · </span><code>scopedCompleteness</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (26)</h3>
+            <p class="identifier-run"><code>stateFixedSetup</code><span aria-hidden="true"> · </span><code>supplyFixedCalculation</code><span aria-hidden="true"> · </span><code>deriveFixedResult</code><span aria-hidden="true"> · </span><code>stateRecoilSetup</code><span aria-hidden="true"> · </span><code>supplyRecoilCalculation</code><span aria-hidden="true"> · </span><code>deriveRecoilResult</code><span aria-hidden="true"> · </span><code>supplyComplementarityAssessment</code><span aria-hidden="true"> · </span><code>deriveComplementarity</code><span aria-hidden="true"> · </span><code>stateEPRSetup</code><span aria-hidden="true"> · </span><code>supplyEPRCalculation</code><span aria-hidden="true"> · </span><code>deriveEPRArrangement</code><span aria-hidden="true"> · </span><code>supplyEPRAssessment</code><span aria-hidden="true"> · </span><code>deriveEPRReply</code><span aria-hidden="true"> · </span><code>stateTimeSetup</code><span aria-hidden="true"> · </span><code>supplyTimeCalculation</code><span aria-hidden="true"> · </span><code>deriveTimeResult</code><span aria-hidden="true"> · </span><code>stateClassicalSetup</code><span aria-hidden="true"> · </span><code>supplyClassicalAssessment</code><span aria-hidden="true"> · </span><code>deriveClassicalResult</code><span aria-hidden="true"> · </span><code>retainDeferredTreatment</code><span aria-hidden="true"> · </span><code>supplyRepresentationCalculation</code><span aria-hidden="true"> · </span><code>realizeContextualCompleteness</code><span aria-hidden="true"> · </span><code>stateUsesAllPredictions</code><span aria-hidden="true"> · </span><code>supplyCompletenessAssessment</code><span aria-hidden="true"> · </span><code>deriveScopedCompleteness</code><span aria-hidden="true"> · </span><code>assembleCompletePaper</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (8)</h3>
+            <p class="identifier-run"><code>fixedDiaphragm</code><span aria-hidden="true"> · </span><code>recoilControlled</code><span aria-hidden="true"> · </span><code>slitComplementarity</code><span aria-hidden="true"> · </span><code>eprReply</code><span aria-hidden="true"> · </span><code>timeEnergy</code><span aria-hidden="true"> · </span><code>classicalDescription</code><span aria-hidden="true"> · </span><code>scopedCompleteness</code><span aria-hidden="true"> · </span><code>completePaper</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (8)</h3>
+            <p class="identifier-run"><code>positionArrangement</code><span aria-hidden="true"> · </span><code>momentumArrangement</code><span aria-hidden="true"> · </span><code>complementaryArrangements</code><span aria-hidden="true"> · </span><code>eprCriterionReply</code><span aria-hidden="true"> · </span><code>timeEnergyExtension</code><span aria-hidden="true"> · </span><code>classicalApparatusInterpretation</code><span aria-hidden="true"> · </span><code>contextualCompletenessDefense</code><span aria-hidden="true"> · </span><code>completeArgument</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="fixedDiaphragm">
+        <h3 data-route-field="identifier"><code>fixedDiaphragm</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>positionArrangement</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFixedSetup</code>, <code>supplyFixedCalculation</code>, <code>deriveFixedResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>fixedSetup</code>, <code>fixedCalculation</code>, <code>fixedResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="recoilControlled">
+        <h3 data-route-field="identifier"><code>recoilControlled</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>momentumArrangement</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRecoilSetup</code>, <code>supplyRecoilCalculation</code>, <code>deriveRecoilResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>recoilSetup</code>, <code>recoilCalculation</code>, <code>recoilResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="slitComplementarity">
+        <h3 data-route-field="identifier"><code>slitComplementarity</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>complementaryArrangements</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>fixedDiaphragm</code>, <code>recoilControlled</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyComplementarityAssessment</code>, <code>deriveComplementarity</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>complementarityAssessment</code>, <code>complementarityResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="eprReply">
+        <h3 data-route-field="identifier"><code>eprReply</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>eprCriterionReply</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>slitComplementarity</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateEPRSetup</code>, <code>supplyEPRCalculation</code>, <code>deriveEPRArrangement</code>, <code>supplyEPRAssessment</code>, <code>deriveEPRReply</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>eprSetup</code>, <code>eprCalculation</code>, <code>eprArrangementResult</code>, <code>eprAssessment</code>, <code>eprReply</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="timeEnergy">
+        <h3 data-route-field="identifier"><code>timeEnergy</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>timeEnergyExtension</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateTimeSetup</code>, <code>supplyTimeCalculation</code>, <code>deriveTimeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>timeSetup</code>, <code>timeCalculation</code>, <code>timeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="classicalDescription">
+        <h3 data-route-field="identifier"><code>classicalDescription</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>classicalApparatusInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>timeEnergy</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateClassicalSetup</code>, <code>supplyClassicalAssessment</code>, <code>deriveClassicalResult</code>, <code>retainDeferredTreatment</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>classicalSetup</code>, <code>classicalAssessment</code>, <code>classicalResult</code>, <code>deferredTreatment</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scopedCompleteness">
+        <h3 data-route-field="identifier"><code>scopedCompleteness</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>contextualCompletenessDefense</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>eprReply</code>, <code>classicalDescription</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyRepresentationCalculation</code>, <code>realizeContextualCompleteness</code>, <code>stateUsesAllPredictions</code>, <code>supplyCompletenessAssessment</code>, <code>deriveScopedCompleteness</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>representationCalculation</code>, <code>contextualCompleteness</code>, <code>usesAllPredictions</code>, <code>completenessAssessment</code>, <code>scopedCompleteness</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completePaper">
+        <h3 data-route-field="identifier"><code>completePaper</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completeArgument</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>fixedDiaphragm</code>, <code>recoilControlled</code>, <code>slitComplementarity</code>, <code>eprReply</code>, <code>timeEnergy</code>, <code>classicalDescription</code>, <code>scopedCompleteness</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompletePaper</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong>
+      This edition translates proposition-valued Lean content into expository
+      physics prose while preserving route boundaries and epistemic qualifiers.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/Bohr1935.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/Bohr1935/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/Bohr1935/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>
+    ← Return to reading
+  </button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-fixed","label":"Arrangement: fixed diaphragm","terms":["fixed-diaphragm arrangement","fixed diaphragm","rigid spatial frame"]},
+      {"target":"concept-recoil","label":"Arrangement: recoil controlled","terms":["recoil-controlled arrangement","recoil control","momentum arrangement"]},
+      {"target":"concept-complementarity","label":"Interpretation: slit complementarity","terms":["slit complementarity","complementary arrangements","joint meaningfulness"]},
+      {"target":"concept-epr-setup","label":"Setup: EPR pair","terms":["EPR pair","correlated pair","fixed position difference","fixed momentum sum"]},
+      {"target":"concept-contextual-influence","label":"Result: contextual influence","terms":["contextual influence","prediction conditions","mechanical nondisturbance"]},
+      {"target":"concept-epr-criterion","label":"Interpretation: EPR criterion","terms":["EPR reality criterion","criterion assessment","incompleteness inference"]},
+      {"target":"concept-time-energy","label":"Extension: time–energy complementarity","terms":["time–energy complementarity","moving clock","energy exchange"]},
+      {"target":"concept-classical","label":"Interpretation: classical apparatus","terms":["classical apparatus description","classically described arrangement","object–instrument distinction"]},
+      {"target":"concept-cut","label":"Concept: flexible cut","terms":["flexible cut","cut placement","object–instrument boundary"]},
+      {"target":"concept-deferred","label":"Scope: deferred treatment","terms":["deferred treatment","further mathematical treatment","relativity analogy"]},
+      {"target":"concept-contextual-complete","label":"Result: contextual completeness","terms":["contextual completeness","universal arrangement-relative representation","every meaningful quantity"]},
+      {"target":"concept-scoped","label":"Conclusion: scoped completeness","terms":["scoped completeness","complete within scope","arrangement-relative completeness"]},
+      {"target":"concept-complete","label":"Conclusion: complete paper result","terms":["complete paper result","complete seven-part paper conclusion","complete paper conjunction"]},
+      {"target":"eq-fixed","label":"Equation 1: fixed arrangement","terms":["position prediction","uncontrolled momentum exchange","interference pattern"]},
+      {"target":"eq-recoil","label":"Equation 2: recoil arrangement","terms":["particle momentum","diaphragm position","interference erased"]},
+      {"target":"eq-complementarity","label":"Equation 3: complementarity","terms":["undefined rather than unknown","mutually exclusive"]},
+      {"target":"eq-epr-distinction","label":"Equation 4: EPR distinction","terms":["remote mechanical disturbance","conditions defining possible predictions"]},
+      {"target":"eq-time-energy","label":"Equation 5: time and energy","terms":["time precision","clock mechanism"]},
+      {"target":"eq-classical-cut","label":"Equation 6: apparatus and cut","terms":["interpretable quantum symbols","effectively equivalent region"]},
+      {"target":"eq-contextual-completeness","label":"Equation 7: scoped representation","terms":["represented in its arrangement","unambiguous predictions"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

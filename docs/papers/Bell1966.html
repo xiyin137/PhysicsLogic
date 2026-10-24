@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Bell's 1966 analysis of hidden-variable no-go arguments.">
+  <title>On the Problem of Hidden Variables in Quantum Mechanics — The Logical Anatomy of Bell 1966</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 016</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Contextuality, additivity, and locality</p>
+      <h1>On the Problem of Hidden Variables in Quantum Mechanics</h1>
+      <p class="subtitle">
+        The logical anatomy of dispersion-free constructions, rejected no-go
+        premises, contextual projector values, and Bohmian nonlocality
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> John S. Bell</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.Bell1966</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Main conclusion</span>
+          <span class="meta-value">Bohm's completion gives a concrete distant-apparatus dependence, while the universal nonlocality of every hidden-variable completion remains unproved in this paper</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">6 routes · 23 semantic claims · 1 imported Gleason obstruction · 20 formal countermodels · 1 open universal question</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization separates six routes. Bell's explicit
+          spin-one-half construction recovers quantum expectation values by
+          averaging hidden-state values, retains the entrywise
+          α + β · σ matrix, its two spectral values, Bell's λ-dependent sign
+          assignment, and the literal uniform λ average, supplies a
+          dispersion-free state, and
+          thereby refutes an unqualified claim that such decompositions are
+          impossible. The same
+          construction does not assign additive values to arbitrary sums of
+          incompatible observables. Von Neumann's contradiction is therefore
+          retained as a valid conditional theorem—dispersion freedom plus
+          unrestricted value additivity is impossible—while its extra premise is
+          rejected as physically unwarranted for mutually exclusive experiments.
+          Compatible additivity within one joint arrangement remains intact.
+          Bell's critique of the Jauch–Piron argument is parallel but distinct:
+          its contradiction also requires an arrangement-independent meet rule
+          that combines unit outcomes obtained in different apparatus
+          dispositions as though they were one logical conjunction. A separate
+          projector route imports the dimension-greater-than-two Gleason
+          obstruction. If each projector has a reference context, complete-set
+          constraints depend only on the available projectors, and one value is
+          assigned independently of context, no dispersion-free projector state
+          satisfies all constraints. Bell's contextual construction escapes only
+          that noncontextual conclusion: it still recovers quantum expectations,
+          remains dispersion free, and satisfies the projector constraints, but
+          the value of a selected projector can change with the complete
+          compatible measurement arrangement. Contextuality is not
+          indeterminism; each context may still have a unique determinate result.
+          Finally, Bohm's position completion supplies a configuration
+          distribution, deterministic guidance law, and the quantum position
+          statistics. The retained readout keeps Bell's spin-indexed density,
+          componentwise two-particle Schrödinger equation, and both
+          configuration-space guidance velocities. For a nonfactorable
+          two-particle state, the guidance calculation makes one particle's
+          trajectory depend on the distant analyzing arrangement. This is a
+          concrete nonlocal mechanism. Bell
+          nevertheless records that no universal proof then showed every
+          hidden-variable theory must have that character. The formal main
+          conclusion therefore combines the Bohmian distant dependence with the
+          open universal question and motivates future impossibility arguments
+          based on locality or separability rather than arbitrary algebraic
+          axioms.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement,
+        dependency, equation, epistemic qualifier, and source locator in this
+        edition is taken only from <code>Bell1966.lean</code>,
+        <code>Bell1966/SourceMap.lean</code>, and
+        <code>Bell1966/Coverage.lean</code>. Gleason's mathematical obstruction
+        remains an imported result, and the absence of a universal nonlocality
+        proof remains an open obligation.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#spin-construction">2 · Spin-half construction</a>
+      <a href="#von-neumann">3 · Von Neumann critique</a>
+      <a href="#jauch-piron">4 · Jauch–Piron critique</a>
+      <a href="#gleason">5 · Gleason obstruction</a>
+      <a href="#contextual-escape">6 · Contextual escape</a>
+      <a href="#bohm-locality">7 · Bohm and locality</a>
+      <a href="#boundaries">8 · Logical boundaries</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>Bell separates construction, algebraic no-go assumptions, contextuality, and locality</h2>
+        </div>
+
+        <p class="lead dropcap">
+          Four questions organize the Lean paper. Can quantum statistics be
+          decomposed into dispersion-free states? Must an individual hidden
+          state be additive across incompatible experiments? May a projector's
+          value depend on the rest of the compatible apparatus? And does a
+          physically serious completion preserve locality? The six routes answer
+          those questions without allowing one answer to stand in for another.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-columns">
+            <div class="route-branch">
+              <div class="route-node entropy">
+                <strong>Spin-one-half construction</strong>
+                <span>dispersion-free states · quantum average · failure of unrestricted additivity</span>
+              </div>
+              <div class="route-arrow" aria-hidden="true">↓</div>
+              <div class="route-node extension">
+                <strong>Von Neumann critique</strong>
+                <span>valid conditional no-go · incompatible-experiment premise rejected</span>
+              </div>
+              <div class="route-arrow" aria-hidden="true">↓</div>
+              <div class="route-node">
+                <strong>Jauch–Piron critique</strong>
+                <span>compatible additivity retained · cross-arrangement meet rule rejected</span>
+              </div>
+            </div>
+            <div class="route-branch">
+              <div class="route-node mode">
+                <strong>Imported Gleason obstruction</strong>
+                <span>dimension at least three · complete projector contexts · no global noncontextual assignment</span>
+              </div>
+              <div class="route-arrow" aria-hidden="true">↓</div>
+              <div class="route-node primary">
+                <strong>Contextual escape</strong>
+                <span>dispersion-free decomposition survives · complete apparatus changes value</span>
+              </div>
+            </div>
+          </div>
+          <div class="route-independent">
+            <div class="route-node primary">
+              <strong>Independent Bohm-locality route</strong>
+              <span>deterministic completion · nonfactorable state · distant trajectory dependence · universal proof still open</span>
+            </div>
+          </div>
+          <figcaption id="route-caption">
+            Figure 1. The spin construction supports two distinct critiques.
+            The Gleason route is independent and feeds the contextual escape.
+            The Bohm route is independent of both and supplies the source map's
+            qualified main conclusion.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>What remains qualified</th></tr></thead>
+          <tbody>
+            <tr><td>Spin-one-half hidden-variable model</td><td><span class="status paper-derivation">paper construction</span></td><td>It fails unrestricted, not compatible, value additivity.</td></tr>
+            <tr><td>Von Neumann and Jauch–Piron contradictions</td><td><span class="status paper-derivation">conditional calculations</span></td><td>Each conclusion depends on the additional premise Bell rejects.</td></tr>
+            <tr><td>Projector no-go</td><td><span class="status principle">physical setup, logical rule, imported mathematics</span></td><td>It excludes context-independent assignments in dimension at least three.</td></tr>
+            <tr><td>Contextual construction</td><td><span class="status interpretation">paper construction and interpretation</span></td><td>It escapes only the noncontextual conclusion.</td></tr>
+            <tr><td>Bohm completion</td><td><span class="status paper-derivation">imported model and trajectory calculation</span></td><td>One concrete model is nonlocal.</td></tr>
+            <tr><td>Universal locality conclusion</td><td><span class="status open">open obligation</span></td><td>No universal proof is claimed for all hidden-variable completions.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="spin-construction">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>An explicit spin-one-half construction supplies dispersion-free states with the correct average</h2>
+        </div>
+
+        <p class="lead">
+          A hidden state is dispersion free when every available observable is
+          assigned one of its spectral values. A decomposition at a quantum state
+          requires both such a hidden state and recovery of every quantum
+          expectation by averaging context-indexed hidden values.
+        </p>
+
+        <div class="equation" id="eq-spin-source">
+          A(α, β) = α + β · σ,
+          &nbsp;&nbsp;
+          spectrum(A) = {α + |β|, α − |β|}
+          <br>
+          v<sub>λ</sub>(A) =
+          α + |β| sign(λ|β| + |β<sub>z</sub>|/2) sign(X),
+          &nbsp;&nbsp;
+          −1/2 ≤ λ ≤ 1/2
+          <br>
+          ∫<sub>−1/2</sub><sup>1/2</sup> v<sub>λ</sub>(A) dλ
+          = α + β<sub>z</sub>
+          <span class="condition">Bell's selected nonzero-β branch; X is the first nonzero rotated component in z, x, y order</span>
+          <span class="eqno">Bell (1)–(3)</span>
+        </div>
+
+        <p>
+          The checked readout does not merely call this a spin construction.
+          It keeps the Pauli matrix entrywise, makes the two-value spectrum
+          exact, records Bell's piecewise choice of X, and retains the
+          interval integral that produces the selected quantum expectation.
+          The readout is tied to the selected spin state, hidden state,
+          observable, apparatus context, hidden parameter, hidden average, and
+          quantum expectation.
+          <span class="source-anchor"><code>spin_half_construction_retains_equations_one_through_three</code> · SLAC preprint pp. 4–5, equations (1)–(3)</span>
+        </p>
+
+        <p>
+          The isolated hidden-parameter threshold requires a binary spectral
+          sign, not the ternary mathematical convention. At lambda=-1/2 the
+          checked spin-up witness still returns eigenvalue +1; an ordinary
+          sign(0)=0 would create a forbidden third result and make the entire
+          construction impossible. Its inhabited Pauli model has alpha=0,
+          beta=(0,0,1), observable diag(1,-1), and exact uniform integral 1.
+        </p>
+
+        <div class="equation" id="eq-binary-threshold">
+          binary-sign(0)=+1; ordinary-sign(0)=0;
+          allowed spin outcomes = {-1,+1}.
+          <span class="condition"><code>aligned_spin_half_readout_realizes_all_printed_formulas</code> · <code>aligned_spin_half_threshold_is_still_a_spectral_outcome</code></span>
+        </div>
+
+        <div class="equation" id="eq-decomposition">
+          v<sub>λ</sub>(A | C) ∈ spectrum(A),
+          &nbsp;&nbsp;
+          ⟨v<sub>λ</sub>(A | C)⟩<sub>hidden</sub>
+          = ⟨A⟩<sub>ψ</sub>
+          &nbsp; whenever A is available in C.
+          <span class="condition">dispersion freedom plus quantum-expectation recovery</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>
+          Bell's section-II spin construction supplies both properties for the
+          selected state. It simultaneously supplies a counterfact about its
+          individual hidden assignment: values are not additive for arbitrary
+          sums evaluated through separate reference experiments.
+        </p>
+
+        <div class="theorem-box primary-theorem">
+          <div class="theorem-title"><span>Spin-half decomposition theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The paper calculation yields quantum-expectation recovery, one
+            dispersion-free hidden state, the retained equations-(1)–(3)
+            source formula, and failure of unrestricted value additivity. It
+            therefore refutes an unqualified impossibility claim without
+            asserting that every proposed algebraic condition is met.
+          </p>
+          <span class="source-anchor"><code>spin_half_construction_rejects_unqualified_impossibility</code> · SLAC preprint pp. 4–5, equations (1)–(3)</span>
+        </div>
+      </section>
+
+      <section id="von-neumann">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>Von Neumann's contradiction is valid only with additivity across incompatible experiments</h2>
+        </div>
+
+        <p class="lead">
+          The unrestricted premise compares each observable in its own reference
+          context and requires the value assigned to their formal sum to equal
+          the sum of those separately assigned values, whether or not the
+          observables can be measured together.
+        </p>
+
+        <div class="equation" id="eq-unrestricted-additivity">
+          v<sub>λ</sub>(A+B | C<sub>A+B</sub>)
+          = v<sub>λ</sub>(A | C<sub>A</sub>)
+          + v<sub>λ</sub>(B | C<sub>B</sub>)
+          &nbsp; for arbitrary A,B.
+          <span class="condition">unrestricted value additivity across potentially incompatible arrangements</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>
+          The no-go calculation says that no dispersion-free state can satisfy
+          equation (2). Bell accepts that conditional result and rejects the
+          extra premise: measuring (A), (B), and (A+B) may require three
+          distinct apparatuses, so linearity of ensemble expectations does not
+          force linearity of each hidden state's outcomes.
+        </p>
+
+        <p>
+          The actual three Stern-Gerlach arrangements have orientations
+          (1,0), (0,1), and (1,1). Their individually selected spin outcomes
+          are +1 and +1, while the distinct sum experiment has the positive
+          eigenvalue sqrt(2), not the arithmetically added value 2.
+          <span class="source-anchor"><code>spin_half_construction_retains_incompatible_stern_gerlach_spectrum</code> · SLAC preprint pp. 6–7</span>
+        </p>
+
+        <div class="equation" id="eq-von-neumann-logic">
+          dispersion free + unrestricted additivity &nbsp;⟹&nbsp; contradiction;
+          <br>spin construction is dispersion free + not unrestrictedly additive
+          &nbsp;⟹&nbsp; it escapes the conditional theorem.
+          <span class="condition">the no-go is not denied; its physical premise is delimited</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Von Neumann conditionality theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The no-go plus the explicit dispersion-free construction proves that the selected hidden state must fail unrestricted additivity, while its decomposition survives.</p>
+          <span class="source-anchor"><code>spin_half_model_escapes_von_neumann_by_failing_extra_premise</code> · SLAC preprint pp. 5–7</span>
+        </div>
+
+        <h3>Compatible additivity is a different statement</h3>
+        <p>
+          For observables compatible in one common context, the construction
+          retains ordinary additivity inside that same arrangement.
+        </p>
+
+        <div class="equation" id="eq-compatible-additivity">
+          A,B,A+B jointly available in C
+          &nbsp;⟹&nbsp;
+          v<sub>λ</sub>(A+B | C)
+          = v<sub>λ</sub>(A | C)+v<sub>λ</sub>(B | C).
+          <span class="condition">compatible value additivity; weaker than equation (2)</span>
+          <span class="eqno">(4)</span>
+        </div>
+      </section>
+
+      <section id="jauch-piron">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>The Jauch–Piron contradiction adds a cross-arrangement meet rule</h2>
+        </div>
+
+        <p class="lead">
+          This route begins with the spin construction and compatible additivity,
+          then supplies the Jauch–Piron projector calculation. Its additional
+          premise treats two value-one projector results obtained in potentially
+          different arrangements as a logical conjunction whose meet must also
+          receive value one in a third arrangement.
+        </p>
+
+        <div class="equation" id="eq-meet-rule">
+          v<sub>λ</sub>(P | C<sub>P</sub>)=1
+          and v<sub>λ</sub>(Q | C<sub>Q</sub>)=1
+          &nbsp;⟹&nbsp;
+          v<sub>λ</sub>(P∧Q | C<sub>P∧Q</sub>)=1.
+          <span class="condition">arrangement-independent meet rule across distinct apparatus dispositions</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="equation" id="eq-noncommuting-meet">
+          P=[[1,0],[0,0]], Q=[[9/25,12/25],[12/25,16/25]],
+          PQ != QP, assigned(P)=assigned(Q)=1, P meet Q=0.
+          <span class="condition"><code>jauch_piron_route_retains_noncommuting_zero_meet_projectors</code></span>
+        </div>
+
+        <p>
+          Dispersion freedom, compatible additivity, and equation (5) jointly
+          yield the contradiction. Because the first two already hold in the
+          selected construction, Lean derives the negation of the meet rule—not
+          the impossibility of the construction.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Jauch–Piron premise theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The conditional no-go and retained compatible additivity force
+            rejection of arrangement-independent logical conjunction. Results
+            from differently oriented apparatuses cannot be identified as one
+            context-free valuation without an extra premise.
+          </p>
+          <span class="source-anchor"><code>jauch_piron_conclusion_requires_arrangement_independent_meet_rule</code> · SLAC preprint pp. 7–9</span>
+        </div>
+      </section>
+
+      <section id="gleason">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>Gleason's imported obstruction excludes one global context-independent projector assignment</h2>
+        </div>
+
+        <p class="lead">
+          The projector route is independent of the spin construction. Every
+          projector has a selected complete reference context, Bell's selected
+          projector witnesses an actual complete arrangement, complete
+          compatible projector families obey their real-valued constraint, and the
+          constraint depends only on the observables available in that context.
+          The imported calculation assumes quantum-state-space dimension at
+          least three and excludes any global real-valued assignment satisfying
+          every context.
+        </p>
+
+        <div class="equation" id="eq-projector-obstruction">
+          dim H ≥ 3
+          + complete-context projector constraints
+          + one context-independent value per projector
+          <br>⟹ no dispersion-free assignment satisfies every context.
+          <span class="condition">Gleason-based imported mathematical obstruction</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>
+          Two explicit bridges connect Bell's real-valued constraints with the
+          shared binary coloring problem: a paper constraint implies exactly one
+          selected projector in each complete compatible context, and a global
+          binary coloring conversely induces the paper's real-valued assignment.
+          The no-go therefore excludes a context-independent projector state,
+          not every context-indexed state.
+        </p>
+
+        <div class="theorem-box primary-theorem">
+          <div class="theorem-title"><span>Noncontextual projector-state exclusion</span><span class="status deduction">Lean checked from imported result</span></div>
+          <p>
+            Reference contexts, extensional constraints, and the imported
+            Gleason obstruction imply that no hidden state both satisfies all
+            projector constraints and assigns the selected value independently
+            of measurement context.
+          </p>
+          <span class="source-anchor"><code>gleason_obstruction_excludes_context_independent_projector_state</code> · SLAC preprint pp. 10–13, equations (4)–(7)</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>Shared projector-valuation grounding</h3>
+          <p>
+            <code>toProjectorValuationScenario</code> translates Bell's
+            real-valued assignments into binary projector values. The two
+            constraint bridges, dimension condition, complete reference
+            contexts, and selected-projector inhabitance ground the shared
+            setup in the dimension-greater-than-two theory and selected
+            projector-measurement situation before the no-coloring output is
+            invoked. This boundary is checked by
+            <code>bell_reference_contexts_realize_shared_selected_projector_setup</code>.
+            The established route also
+            projects to
+            <code>bell_projector_route_exhibits_nonvacuous_shared_projector_obstruction</code>,
+            which retains the inhabited complete context, reference coverage,
+            no-coloring result, and context-independent-model exclusion
+            directly. The final transfer theorem is
+            <code>grounded_bell_projector_route_transfers_every_shared_projector_claim</code>.
+          </p>
+          <p>
+            The ordinary explanation stops at the reusable complete-projector
+            route. <code>bell_source_inputs_realize_structural_projector_contextuality</code>
+            explains why every locally consistent assignment must vary in some
+            apparatus context without retaining paper provenance. The typed
+            <code>BellProjectorContextualityDerivation.gleasonApparatusDependence</code>
+            separately retains complete reference arrangements, both translations
+            between Bell's real-valued constraints and binary colorings, and the
+            Gleason obstruction.
+            <code>bell_source_inputs_realize_source_structural_projector_contextuality</code>
+            combines that derivation with the applicable route to yield the
+            stronger source-sensitive explanation. Neither theorem consumes the
+            established shared obstruction or infers indeterminism or a universal
+            impossibility of hidden variables.
+          </p>
+        </div>
+      </section>
+
+      <section id="contextual-escape">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>Bell's contextual assignment preserves determinacy and the quantum average</h2>
+        </div>
+
+        <p class="lead">
+          Bell orders the projectors of a complete apparatus and uses a uniformly
+          averaged hidden parameter to select one result. The construction
+          recovers quantum expectations, contains a dispersion-free hidden state,
+          satisfies all projector constraints, and assigns the selected
+          projector different values in two contexts.
+        </p>
+
+        <div class="equation" id="eq-contextual-escape">
+          quantum expectations recovered
+          + dispersion-free context values
+          + all projector constraints
+          + v<sub>λ</sub>(P | C<sub>1</sub>) ≠ v<sub>λ</sub>(P | C<sub>2</sub>)
+          <br>⟹ dispersion-free decomposition exists,
+          but no noncontextual model exists.
+          <span class="condition">the same projector is available in both complete apparatus contexts</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="equation" id="eq-contextual-born-intervals">
+          selected Born weight = 1/2 in both apparatus contexts;
+          selected cumulative intervals [0,1/2) and [1/2,1);
+          hidden lambda=1/4 gives deterministic outcomes 1 and 0.
+          <span class="condition"><code>contextual_escape_retains_printed_cumulative_born_intervals</code></span>
+        </div>
+
+        <div class="theorem-box primary-theorem">
+          <div class="theorem-title"><span>Contextual escape theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The contextual construction survives as a dispersion-free
+            decomposition while the Gleason obstruction still excludes its
+            conversion into a global noncontextual model. A separate theorem
+            projects the concrete change of assigned value with the complete
+            apparatus disposition.
+          </p>
+          <span class="source-anchor"><code>contextual_assignment_escapes_only_the_noncontextual_conclusion</code> and <code>complete_apparatus_disposition_can_change_assigned_value</code> · SLAC preprint pp. 13–14</span>
+        </div>
+
+        <div class="precision-note">
+          <strong>Contextual does not mean indeterminate.</strong> The formal toy
+          model assigns one unique value in every context while assigning
+          different values across two contexts. Context dependence and outcome
+          determinacy are logically compatible.
+        </div>
+      </section>
+
+      <section id="bohm-locality">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>Bohm gives a concrete nonlocal mechanism, while the universal theorem remains open</h2>
+        </div>
+
+        <p class="lead">
+          The Bohm route is independent of the algebraic critiques. Its imported
+          completion has a configuration distributed by the quantum state, a
+          deterministic guidance law, and the correct position statistics. The
+          selected two-particle setup has a nonfactorable wavefunction and two
+          analyzing arrangements.
+        </p>
+
+        <div class="equation" id="eq-bohm-source">
+          ρ(X<sub>1</sub>, X<sub>2</sub>) =
+          Σ<sub>ij</sub>|ψ<sub>ij</sub>(X<sub>1</sub>, X<sub>2</sub>)|<sup>2</sup>
+          <br>
+          ∂<sub>t</sub>ψ =
+          −i(−∇<sub>1</sub><sup>2</sup> − ∇<sub>2</sub><sup>2</sup>
+          + V(X<sub>1</sub> − X<sub>2</sub>)
+          + a σ<sub>1</sub> · H(X<sub>1</sub>)
+          + b σ<sub>2</sub> · H(X<sub>2</sub>))ψ
+          <br>
+          dX<sub>a</sub>/dt =
+          ρ<sup>−1</sup> Im Σ<sub>ij</sub>
+          ψ<sub>ij</sub><sup>*</sup> ∇<sub>a</sub>ψ<sub>ij</sub>,
+          &nbsp;&nbsp; a = 1, 2
+          <span class="condition">Bell's spin-indexed density, equation (8), and both equation-(9) guidance currents</span>
+          <span class="eqno">Bell (8)–(9)</span>
+        </div>
+
+        <p>
+          The checked readout keeps the density sum, the interaction potential,
+          both Pauli-field actions as finite spin-and-axis sums, and both
+          density-divided guidance numerators. The wave, density, potential,
+          analyzing fields, magnetic moments, and differential readout are tied
+          to Bell's selected Bohm state and two apparatus arrangements.
+          <span class="source-anchor"><code>bohm_trajectory_calculation_retains_equations_eight_and_nine</code> · SLAC preprint pp. 15–16, equations (8)–(9)</span>
+        </p>
+
+        <div class="equation" id="eq-bohm-completion">
+          configuration distribution + deterministic guidance
+          + quantum position statistics
+          + nonfactorable two-particle state
+          <br>+ guidance-equation calculation
+          &nbsp;⟹&nbsp; distant arrangement affects the local trajectory.
+          <span class="condition">Bohm's concrete completion and Bell's trajectory calculation</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Bohm nonlocality theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The imported completion, nonfactorable setup, and trajectory calculation establish the deterministic model, nonfactorability, and distant-apparatus dependence together.</p>
+          <span class="source-anchor"><code>bohm_nonfactorability_and_trajectory_calculation_give_nonlocal_model</code> · SLAC preprint pp. 15–17, equations (8)–(9)</span>
+        </div>
+
+        <p>
+          Bell then preserves a negative epistemic statement: no proof was then
+          known that every dispersion-free hidden-variable decomposition must
+          contain such distant trajectory dependence. The source map treats this
+          as an open obligation. It motivates a different target for future
+          impossibility arguments—locality or separability—without pretending
+          that the universal theorem has already been supplied.
+        </p>
+
+        <div class="theorem-box primary-theorem">
+          <div class="theorem-title"><span>Qualified locality conclusion</span><span class="status open">concrete result plus open universal question</span></div>
+          <p>
+            The formal main conclusion is the conjunction of distant influence
+            in the selected Bohm model and the absence of a universal proof that
+            all hidden-variable completions are nonlocal.
+          </p>
+          <span class="source-anchor"><code>bohm_example_retains_bells_universal_qualification</code> · SLAC preprint p. 17</span>
+        </div>
+      </section>
+
+      <section id="boundaries">
+        <div class="section-head">
+          <span class="section-number">08</span>
+          <h2>Twenty physically inhabited countermodels mark the exact limits of Bell's conclusions</h2>
+        </div>
+
+        <p>
+          The independent certificate has <strong>20 physically inhabited
+          boundaries</strong>. It separates the binary threshold from an
+          impossible ternary spin outcome, dimension-two spin from the
+          dimension-three Gleason domain, incompatible spin sums,
+          noncommuting zero-meet projections, equal Born probabilities from
+          contextual deterministic values, incomplete cumulative assignments,
+          and one nonlocal guidance mechanism from universal nonlocality.
+        </p>
+
+        <table>
+          <caption class="table-caption">Tempting inference versus explicit countermodel</caption>
+          <thead><tr><th>Tempting inference</th><th>Countermodel result</th><th>Formal witness</th></tr></thead>
+          <tbody>
+            <tr><td>A named spin-half construction automatically retains Bell's displayed equations.</td><td>A readout can keep that name true while its selected Pauli-matrix entry disagrees with α + β · σ.</td><td><code>named_spin_half_construction_does_not_supply_equations_one_through_three</code></td></tr>
+            <tr><td>A named Bohm trajectory calculation automatically retains equations (8)–(9).</td><td>A readout can keep that name true while assigning density one to an identically zero spinor.</td><td><code>named_bohm_trajectory_calculation_does_not_supply_equations_eight_and_nine</code></td></tr>
+            <tr><td>Additivity for jointly measurable observables implies additivity for arbitrary incompatible sums.</td><td>A context-indexed assignment is compatibly additive in the joint context and fails unrestricted additivity.</td><td><code>commuting_additivity_does_not_imply_incompatible_additivity</code></td></tr>
+            <tr><td>A contextual assignment is necessarily indeterminate.</td><td>Every context has a unique determinate outcome although the selected value varies with apparatus.</td><td><code>contextuality_does_not_imply_indeterminism</code></td></tr>
+            <tr><td>A nonfactorable wavefunction by itself proves distant trajectory influence.</td><td>A nonfactorable toy state can have no arrangement influence without a dynamical bridge.</td><td><code>nonfactorable_wavefunction_without_dynamical_bridge_has_no_influence</code></td></tr>
+          </tbody>
+        </table>
+
+        <div class="scope-grid">
+          <div class="scope-box applies">
+            <h3>Constructively established</h3>
+            <p>A spin-half dispersion-free decomposition, a contextual projector decomposition, and Bohmian distant trajectory dependence in one nonfactorable setup.</p>
+          </div>
+          <div class="scope-box excluded">
+            <h3>Conditionally excluded</h3>
+            <p>Dispersion freedom with unrestricted additivity, dispersion freedom with the cross-arrangement meet rule, and a global context-independent projector state under the imported Gleason conditions.</p>
+          </div>
+          <div class="scope-box unresolved">
+            <h3>Still open in the paper</h3>
+            <p>A universal proof that every hidden-variable completion must contain distant influence; this is why locality and separability become the proposed foundations for stronger no-go work.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="appendix-break" role="separator" aria-label="Appendices">
+        <span>Appendices</span>
+      </div>
+
+      <section id="concept-guide" class="appendix-section" data-concept-definition>
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Linked concepts and notation</h2>
+        </div>
+
+        <p class="concept-intro">
+          Linked terms lead to their controlling paper-local definition,
+          theorem, or equation. Context, compatibility, imported mathematics,
+          and open status are retained.
+        </p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-dispersion-free">
+            <h3>Dispersion-free hidden state</h3>
+            <p>A hidden state assigning a spectral value to every observable available in each measurement context.</p>
+            <span class="source-anchor"><code>DispersionFree</code></span>
+          </article>
+          <article class="concept-entry" id="concept-decomposition">
+            <h3>Dispersion-free decomposition</h3>
+            <p>Quantum-expectation recovery by hidden averaging together with existence of a dispersion-free hidden state.</p>
+            <span class="source-anchor"><code>HasDispersionFreeDecompositionAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-unrestricted-additivity">
+            <h3>Unrestricted value additivity</h3>
+            <p>Additivity imposed on each hidden state across arbitrary observables evaluated through potentially incompatible reference experiments.</p>
+            <span class="source-anchor"><code>UnrestrictedValueAdditivityAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-compatible-additivity">
+            <h3>Compatible value additivity</h3>
+            <p>Additivity for observables and their sum when all are available in one common compatible context.</p>
+            <span class="source-anchor"><code>CompatibleValueAdditivityAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-meet-rule">
+            <h3>Arrangement-independent meet rule</h3>
+            <p>The cross-context rule that two separately obtained unit projector values force a unit value for their meet.</p>
+            <span class="source-anchor"><code>ArrangementIndependentMeetRuleAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-projector-constraint">
+            <h3>Complete projector constraint</h3>
+            <p>The real-valued context rule bridged to exactly one selected projector in every complete compatible family.</p>
+            <span class="source-anchor"><code>PaperConstraintImpliesCompleteProjectorColoring</code></span>
+          </article>
+          <article class="concept-entry" id="concept-gleason-obstruction">
+            <h3>Gleason obstruction</h3>
+            <p>The imported dimension-at-least-three result excluding a global assignment satisfying all projector constraints.</p>
+            <span class="source-anchor"><code>GleasonObstructionCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-context-independence">
+            <h3>Context independence</h3>
+            <p>The requirement that a projector receive the same hidden value whenever it is available in two different contexts.</p>
+            <span class="source-anchor"><code>ContextIndependentAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-contextual-decomposition">
+            <h3>Contextual projector decomposition</h3>
+            <p>A quantum-recovering dispersion-free assignment satisfying projector constraints while varying for a selected projector across contexts.</p>
+            <span class="source-anchor"><code>ContextualProjectorDecompositionAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-apparatus-dependence">
+            <h3>Complete-apparatus dependence</h3>
+            <p>The interpretive statement that the assigned result may depend on the full compatible measurement disposition.</p>
+            <span class="source-anchor"><code>complete_apparatus_disposition_can_change_assigned_value</code></span>
+          </article>
+          <article class="concept-entry" id="concept-bohm-completion">
+            <h3>Bohm position completion</h3>
+            <p>A configuration-distributed deterministic guidance model reproducing quantum position statistics.</p>
+            <span class="source-anchor"><code>BohmCompletionAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-nonfactorable-setup">
+            <h3>Nonfactorable two-particle setup</h3>
+            <p>The entangled Bohm state and two analyzing arrangements used by the trajectory calculation.</p>
+            <span class="source-anchor"><code>BohmNonfactorableSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-distant-trajectory">
+            <h3>Distant trajectory dependence</h3>
+            <p>The calculated change of a local Bohmian trajectory with the distant analyzing arrangement.</p>
+            <span class="source-anchor"><code>BohmTrajectoryCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-universal-question">
+            <h3>Open universal nonlocality question</h3>
+            <p>The unproved claim that every dispersion-free hidden-variable decomposition must exhibit distant arrangement dependence.</p>
+            <span class="source-anchor"><code>UniversalHiddenVariableNonlocality</code></span>
+          </article>
+          <article class="concept-entry" id="concept-grounding">
+            <h3>Theory/model/world grounding</h3>
+            <p>The explicit interpretation connecting the shared projector-coloring obstruction to dimension-greater-than-two quantum theory and the selected measurement situation.</p>
+            <span class="source-anchor"><code>toProjectorValuationInterpretation</code></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares six routes and twenty-three semantic atoms.
+          Coverage interprets every atom and certifies each route from its
+          declared dependencies.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Dependencies</th><th>Principal output</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Spin-half construction</td><td>—</td><td>Equations-(1)–(3) formula and dispersion-free decomposition</td><td><span class="status paper-derivation">explicit paper construction</span></td></tr>
+            <tr><td>Von Neumann critique</td><td>Spin construction</td><td>Escape by failure of unrestricted additivity</td><td><span class="status paper-derivation">conditional no-go and comparison</span></td></tr>
+            <tr><td>Jauch–Piron critique</td><td>Spin construction</td><td>Rejection of cross-arrangement meet rule</td><td><span class="status paper-derivation">compatible additivity and conditional no-go</span></td></tr>
+            <tr><td>Gleason obstruction</td><td>—</td><td>Exclusion of context-independent projector state</td><td><span class="status principle">physical setup, logical rule, imported result</span></td></tr>
+            <tr><td>Contextual escape</td><td>Gleason obstruction</td><td>Contextual decomposition and apparatus dependence</td><td><span class="status interpretation">construction plus interpretation</span></td></tr>
+            <tr><td>Bohm locality</td><td>—</td><td>Equations-(8)–(9) formula, concrete distant influence, and open universal question</td><td><span class="status open">imported model, calculation, open obligation</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Spin route · <code>spin_half_construction_route_is_semantically_realized</code></summary><div>Certifies the spin calculation, projects the selected equations-(1)–(3) formula package, and then certifies the dispersion-free decomposition output.</div></details>
+        <details><summary>Von Neumann route · <code>von_neumann_critique_route_is_semantically_realized</code></summary><div>Consumes the spin certificate and certifies the conditional calculation and escape through failure of unrestricted additivity.</div></details>
+        <details><summary>Jauch–Piron route · <code>jauch_piron_critique_route_is_semantically_realized</code></summary><div>Consumes the spin certificate and certifies compatible additivity and rejection of the arrangement-independent meet rule.</div></details>
+        <details><summary>Gleason route · <code>gleason_obstruction_route_is_semantically_realized</code></summary><div>Certifies reference contexts, extensional constraints, imported dimension-dependent obstruction, and exclusion of a noncontextual state.</div></details>
+        <details><summary>Contextual route · <code>contextual_escape_route_is_semantically_realized</code></summary><div>Consumes the Gleason certificate and certifies the contextual construction, noncontextual escape boundary, and complete-apparatus dependence.</div></details>
+        <details><summary>Bohm route · <code>bohm_locality_route_is_semantically_realized</code></summary><div>Certifies the imported completion, nonfactorable setup, trajectory calculation, selected equations-(8)–(9) formula, concrete nonlocality, universal qualification, and scoped main conclusion.</div></details>
+
+        <div class="logic-note">
+          <h3>Exhaustive coverage and epistemic retention</h3>
+          <p>
+            <code>routes_have_exact_predecessor_graph</code>,
+            <code>source_contracts_are_independent_hypotheses</code>,
+            <code>result_steps_apply_exact_semantic_inputs</code>, and
+            <code>dependent_routes_consume_certified_predecessor_outputs</code>
+            keep source contracts separate from conclusions that consume them.
+            Coverage reconstructs every nonempty-premise result from
+            <code>ClaimsHold</code>, so certificates establish predecessor
+            availability but are not mined for semantic witnesses. The
+            von-Neumann comparison consumes its retained conditional result,
+            and the final Bohm scope consumes its retained nonlocal-model
+            result instead of replaying either calculation.
+            <code>route_semantic_realization_is_exhaustive</code> constructs all
+            six identifiers from twelve raw paper-local inputs. The source map
+            separately proves that Gleason exclusion retains imported
+            mathematics, the contextual escape retains its paper construction,
+            apparatus dependence retains interpretive status, and the locality
+            conclusion retains the open universal question through
+            <code>locality_conclusion_retains_open_universal_question</code>.
+          </p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>
+          J. S. Bell, <em>On the Problem of Hidden Variables in Quantum
+          Mechanics</em>, SLAC-PUB-44 / Reviews of Modern Physics 38 (1966),
+          447–452. The Lean source map uses the complete original SLAC preprint,
+          pp. 1–21, and stores every page locator above.
+        </p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (70)</h3>
+            <p class="identifier-run"><code>binary_threshold_sign_always_selects_an_eigenvalue_sign</code><span aria-hidden="true"> · </span><code>ternary_real_sign_at_threshold_is_not_a_binary_spin_outcome</code><span aria-hidden="true"> · </span><code>source_formula_retains_equations_one_through_three_and_average</code><span aria-hidden="true"> · </span><code>aligned_spin_half_readout_realizes_all_printed_formulas</code><span aria-hidden="true"> · </span><code>aligned_spin_half_threshold_is_still_a_spectral_outcome</code><span aria-hidden="true"> · </span><code>incompatible_sum_eigenvalue_is_not_the_sum_of_individual_values</code><span aria-hidden="true"> · </span><code>printed_noncollinear_projectors_do_not_commute</code><span aria-hidden="true"> · </span><code>source_partition_preserves_context_independent_quantum_probability</code><span aria-hidden="true"> · </span><code>source_formula_retains_equations_eight_and_nine</code><span aria-hidden="true"> · </span><code>projector_valuation_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>bohm_trajectory_calculation_retains_equations_eight_and_nine</code><span aria-hidden="true"> · </span><code>spin_half_construction_supplies_dispersion_free_decomposition</code><span aria-hidden="true"> · </span><code>spin_half_construction_retains_equations_one_through_three</code><span aria-hidden="true"> · </span><code>spin_half_construction_retains_incompatible_stern_gerlach_spectrum</code><span aria-hidden="true"> · </span><code>spin_half_construction_rejects_unqualified_impossibility</code><span aria-hidden="true"> · </span><code>von_neumann_conclusion_is_conditional_on_unrestricted_additivity</code><span aria-hidden="true"> · </span><code>spin_half_model_escapes_von_neumann_by_failing_extra_premise</code><span aria-hidden="true"> · </span><code>spin_half_decomposition_and_conditional_conclusion_establish_escape</code><span aria-hidden="true"> · </span><code>jauch_piron_conclusion_requires_arrangement_independent_meet_rule</code><span aria-hidden="true"> · </span><code>jauch_piron_route_retains_noncommuting_zero_meet_projectors</code><span aria-hidden="true"> · </span><code>context_independent_projector_state_realizes_generic_model</code><span aria-hidden="true"> · </span><code>paper_projector_state_realizes_shared_complete_contexts</code><span aria-hidden="true"> · </span><code>context_independence_realizes_shared_context_independence</code><span aria-hidden="true"> · </span><code>gleason_obstruction_realizes_shared_projector_coloring_obstruction</code><span aria-hidden="true"> · </span><code>bell_reference_contexts_realize_shared_selected_projector_setup</code><span aria-hidden="true"> · </span><code>bell_projector_inputs_make_shared_route_applicable</code><span aria-hidden="true"> · </span><code>bell_source_inputs_realize_structural_projector_contextuality</code><span aria-hidden="true"> · </span><code>bell_source_inputs_realize_source_structural_projector_contextuality</code><span aria-hidden="true"> · </span><code>bell_projector_route_realizes_shared_technical_obstruction</code><span aria-hidden="true"> · </span><code>bell_projector_route_exhibits_nonvacuous_shared_projector_obstruction</code><span aria-hidden="true"> · </span><code>bell_projector_route_realizes_every_shared_projector_claim</code><span aria-hidden="true"> · </span><code>bell_projector_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>bell_projector_route_establishes_theory_model_grounded_obstruction</code><span aria-hidden="true"> · </span><code>grounded_bell_projector_route_transfers_every_shared_projector_claim</code><span aria-hidden="true"> · </span><code>bell_contextual_hidden_state_cannot_become_shared_noncontextual</code><span aria-hidden="true"> · </span><code>gleason_obstruction_forces_some_apparatus_dependent_value</code><span aria-hidden="true"> · </span><code>gleason_obstruction_excludes_context_independent_projector_state</code><span aria-hidden="true"> · </span><code>contextual_assignment_escapes_only_the_noncontextual_conclusion</code><span aria-hidden="true"> · </span><code>contextual_escape_retains_printed_cumulative_born_intervals</code><span aria-hidden="true"> · </span><code>complete_apparatus_disposition_can_change_assigned_value</code><span aria-hidden="true"> · </span><code>bohm_nonfactorability_and_trajectory_calculation_give_nonlocal_model</code><span aria-hidden="true"> · </span><code>bohm_example_retains_bells_universal_qualification</code><span aria-hidden="true"> · </span><code>bohm_nonlocal_model_and_universal_qualification_establish_locality_conclusion</code><span aria-hidden="true"> · </span><code>original_stern_gerlach_arrangements_realize_nonadditive_spectra</code><span aria-hidden="true"> · </span><code>individual_spin_outcomes_do_not_add_for_a_distinct_sum_apparatus</code><span aria-hidden="true"> · </span><code>original_noncollinear_projectors_have_zero_meet</code><span aria-hidden="true"> · </span><code>individually_certain_noncommuting_projectors_do_not_have_certain_meet</code><span aria-hidden="true"> · </span><code>original_cumulative_projector_intervals_realize_contextual_values</code><span aria-hidden="true"> · </span><code>equal_quantum_projector_probabilities_do_not_fix_hidden_values</code><span aria-hidden="true"> · </span><code>normalized_born_weights_do_not_supply_cumulative_interval_assignment</code><span aria-hidden="true"> · </span><code>recovered_quantum_average_does_not_equal_each_hidden_spin_value</code><span aria-hidden="true"> · </span><code>physical_spin_half_dimension_does_not_satisfy_gleason_hypothesis</code><span aria-hidden="true"> · </span><code>three_dimensional_gleason_domain_does_not_include_spin_half_system</code><span aria-hidden="true"> · </span><code>ordinary_ternary_sign_at_threshold_is_not_a_spin_eigenvalue</code><span aria-hidden="true"> · </span><code>contextual_cumulative_intervals_still_have_determinate_binary_values</code><span aria-hidden="true"> · </span><code>compatible_additivity_holds</code><span aria-hidden="true"> · </span><code>unrestricted_additivity_fails</code><span aria-hidden="true"> · </span><code>commuting_additivity_does_not_imply_incompatible_additivity</code><span aria-hidden="true"> · </span><code>contextual_assignment_is_determinate</code><span aria-hidden="true"> · </span><code>deterministic_assignment_varies_with_apparatus</code><span aria-hidden="true"> · </span><code>contextuality_does_not_imply_indeterminism</code><span aria-hidden="true"> · </span><code>selected_two_spin_wave_is_not_factorizable</code><span aria-hidden="true"> · </span><code>remote_current_coupling_and_guidance_imply_apparatus_dependence</code><span aria-hidden="true"> · </span><code>nonfactorable_wavefunction_without_dynamical_bridge_has_no_influence</code><span aria-hidden="true"> · </span><code>distinct_remote_analyzing_fields_do_not_supply_guidance_current_coupling</code><span aria-hidden="true"> · </span><code>positive_configuration_density_does_not_supply_remote_apparatus_influence</code><span aria-hidden="true"> · </span><code>entangled_wave_and_remote_current_coupling_exhibit_nonlocal_guidance</code><span aria-hidden="true"> · </span><code>one_nonlocal_two_spin_mechanism_does_not_prove_universal_nonlocality</code><span aria-hidden="true"> · </span><code>named_bohm_trajectory_calculation_does_not_supply_equations_eight_and_nine</code><span aria-hidden="true"> · </span><code>named_spin_half_construction_does_not_supply_equations_one_through_three</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Ordinary and source-sensitive shared explanations (2)</h3>
+            <p class="identifier-run"><code>bell_source_inputs_realize_structural_projector_contextuality</code><span aria-hidden="true"> · </span><code>bell_source_inputs_realize_source_structural_projector_contextuality</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (9)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>spin_half_construction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>von_neumann_critique_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>jauch_piron_critique_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>gleason_obstruction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>contextual_escape_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>bohm_locality_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (11)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>gleason_exclusion_retains_imported_mathematics</code><span aria-hidden="true"> · </span><code>contextual_escape_retains_paper_construction</code><span aria-hidden="true"> · </span><code>apparatus_dependence_retains_interpretive_status</code><span aria-hidden="true"> · </span><code>locality_conclusion_retains_open_universal_question</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (23)</h3>
+            <p class="identifier-run"><code>spinHalfConstructionCalculation</code><span aria-hidden="true"> · </span><code>spinHalfEquationsOneThroughThreeFormula</code><span aria-hidden="true"> · </span><code>spinHalfDispersionFreeDecomposition</code><span aria-hidden="true"> · </span><code>vonNeumannNoGoCalculation</code><span aria-hidden="true"> · </span><code>vonNeumannConditionalConclusion</code><span aria-hidden="true"> · </span><code>spinHalfEscapeFromVonNeumann</code><span aria-hidden="true"> · </span><code>compatibleValueAdditivity</code><span aria-hidden="true"> · </span><code>jauchPironNoGoCalculation</code><span aria-hidden="true"> · </span><code>arrangementIndependentMeetRuleRejected</code><span aria-hidden="true"> · </span><code>referenceContextsAvailable</code><span aria-hidden="true"> · </span><code>projectorConstraintsExtensional</code><span aria-hidden="true"> · </span><code>gleasonObstructionCalculation</code><span aria-hidden="true"> · </span><code>contextIndependentProjectorStateExcluded</code><span aria-hidden="true"> · </span><code>contextualProjectorDecomposition</code><span aria-hidden="true"> · </span><code>contextualAssignmentEscape</code><span aria-hidden="true"> · </span><code>completeApparatusDispositionChangesValue</code><span aria-hidden="true"> · </span><code>bohmCompletion</code><span aria-hidden="true"> · </span><code>bohmNonfactorableSetup</code><span aria-hidden="true"> · </span><code>bohmTrajectoryCalculation</code><span aria-hidden="true"> · </span><code>bohmEquationsEightAndNineFormula</code><span aria-hidden="true"> · </span><code>bohmNonlocalModel</code><span aria-hidden="true"> · </span><code>universalNonlocalityNotProved</code><span aria-hidden="true"> · </span><code>qualifiedLocalityConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (23)</h3>
+            <p class="identifier-run"><code>spinCalculation</code><span aria-hidden="true"> · </span><code>spinFormula</code><span aria-hidden="true"> · </span><code>spinDecomposition</code><span aria-hidden="true"> · </span><code>vonNeumannCalculation</code><span aria-hidden="true"> · </span><code>vonNeumannConditional</code><span aria-hidden="true"> · </span><code>vonNeumannEscape</code><span aria-hidden="true"> · </span><code>compatibleAdditivity</code><span aria-hidden="true"> · </span><code>jauchPironCalculation</code><span aria-hidden="true"> · </span><code>meetRuleRejected</code><span aria-hidden="true"> · </span><code>referenceAvailability</code><span aria-hidden="true"> · </span><code>constraintExtensionality</code><span aria-hidden="true"> · </span><code>gleasonCalculation</code><span aria-hidden="true"> · </span><code>noncontextualStateExcluded</code><span aria-hidden="true"> · </span><code>contextualConstruction</code><span aria-hidden="true"> · </span><code>contextualEscape</code><span aria-hidden="true"> · </span><code>apparatusDependence</code><span aria-hidden="true"> · </span><code>bohmCompletion</code><span aria-hidden="true"> · </span><code>bohmSetup</code><span aria-hidden="true"> · </span><code>bohmCalculation</code><span aria-hidden="true"> · </span><code>bohmFormula</code><span aria-hidden="true"> · </span><code>bohmNonlocality</code><span aria-hidden="true"> · </span><code>universalQualification</code><span aria-hidden="true"> · </span><code>localityConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (23)</h3>
+            <p class="identifier-run"><code>supplySpinCalculation</code><span aria-hidden="true"> · </span><code>retainSpinFormula</code><span aria-hidden="true"> · </span><code>deriveSpinDecomposition</code><span aria-hidden="true"> · </span><code>supplyVonNeumannCalculation</code><span aria-hidden="true"> · </span><code>deriveVonNeumannConditional</code><span aria-hidden="true"> · </span><code>compareSpinConstructionWithVonNeumann</code><span aria-hidden="true"> · </span><code>stateCompatibleAdditivity</code><span aria-hidden="true"> · </span><code>supplyJauchPironCalculation</code><span aria-hidden="true"> · </span><code>rejectArrangementIndependentMeetRule</code><span aria-hidden="true"> · </span><code>stateReferenceAvailability</code><span aria-hidden="true"> · </span><code>stateConstraintExtensionality</code><span aria-hidden="true"> · </span><code>supplyGleasonCalculation</code><span aria-hidden="true"> · </span><code>excludeContextIndependentProjectorState</code><span aria-hidden="true"> · </span><code>supplyContextualConstruction</code><span aria-hidden="true"> · </span><code>deriveContextualEscape</code><span aria-hidden="true"> · </span><code>inferApparatusDependence</code><span aria-hidden="true"> · </span><code>stateBohmCompletion</code><span aria-hidden="true"> · </span><code>stateBohmNonfactorableSetup</code><span aria-hidden="true"> · </span><code>supplyBohmTrajectoryCalculation</code><span aria-hidden="true"> · </span><code>retainBohmFormula</code><span aria-hidden="true"> · </span><code>deriveBohmNonlocality</code><span aria-hidden="true"> · </span><code>stateUniversalQualification</code><span aria-hidden="true"> · </span><code>retainQualifiedLocalityConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (6)</h3>
+            <p class="identifier-run"><code>spinHalfConstruction</code><span aria-hidden="true"> · </span><code>vonNeumannCritique</code><span aria-hidden="true"> · </span><code>jauchPironCritique</code><span aria-hidden="true"> · </span><code>gleasonObstruction</code><span aria-hidden="true"> · </span><code>contextualEscape</code><span aria-hidden="true"> · </span><code>bohmLocality</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (6)</h3>
+            <p class="identifier-run"><code>explicitHiddenVariableConstruction</code><span aria-hidden="true"> · </span><code>rejectedIncompatibleAdditivityPremise</code><span aria-hidden="true"> · </span><code>rejectedCrossArrangementLogicalPremise</code><span aria-hidden="true"> · </span><code>importedProjectorNoGo</code><span aria-hidden="true"> · </span><code>contextualHiddenVariableConstruction</code><span aria-hidden="true"> · </span><code>qualifiedNonlocalCompletion</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="spinHalfConstruction">
+        <h3 data-route-field="identifier"><code>spinHalfConstruction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>explicitHiddenVariableConstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplySpinCalculation</code>, <code>retainSpinFormula</code>, <code>deriveSpinDecomposition</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>spinCalculation</code>, <code>spinFormula</code>, <code>spinDecomposition</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="vonNeumannCritique">
+        <h3 data-route-field="identifier"><code>vonNeumannCritique</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>rejectedIncompatibleAdditivityPremise</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>spinHalfConstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyVonNeumannCalculation</code>, <code>deriveVonNeumannConditional</code>, <code>compareSpinConstructionWithVonNeumann</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>vonNeumannEscape</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="jauchPironCritique">
+        <h3 data-route-field="identifier"><code>jauchPironCritique</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>rejectedCrossArrangementLogicalPremise</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>spinHalfConstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCompatibleAdditivity</code>, <code>supplyJauchPironCalculation</code>, <code>rejectArrangementIndependentMeetRule</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>meetRuleRejected</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="gleasonObstruction">
+        <h3 data-route-field="identifier"><code>gleasonObstruction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>importedProjectorNoGo</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateReferenceAvailability</code>, <code>stateConstraintExtensionality</code>, <code>supplyGleasonCalculation</code>, <code>excludeContextIndependentProjectorState</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>referenceAvailability</code>, <code>constraintExtensionality</code>, <code>gleasonCalculation</code>, <code>noncontextualStateExcluded</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="contextualEscape">
+        <h3 data-route-field="identifier"><code>contextualEscape</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>contextualHiddenVariableConstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>gleasonObstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyContextualConstruction</code>, <code>deriveContextualEscape</code>, <code>inferApparatusDependence</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>contextualEscape</code>, <code>apparatusDependence</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="bohmLocality">
+        <h3 data-route-field="identifier"><code>bohmLocality</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedNonlocalCompletion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateBohmCompletion</code>, <code>stateBohmNonfactorableSetup</code>, <code>supplyBohmTrajectoryCalculation</code>, <code>retainBohmFormula</code>, <code>deriveBohmNonlocality</code>, <code>stateUniversalQualification</code>, <code>retainQualifiedLocalityConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>bohmFormula</code>, <code>localityConclusion</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong>
+      This edition translates proposition-valued Lean content into expository
+      physics prose while preserving route boundaries and epistemic qualifiers.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/Bell1966.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/Bell1966/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/Bell1966/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>
+    ← Return to reading
+  </button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-dispersion-free","label":"Concept: dispersion-free state","terms":["dispersion-free hidden state","dispersion free","dispersion-free states"]},
+      {"target":"concept-decomposition","label":"Concept: dispersion-free decomposition","terms":["dispersion-free decomposition","quantum-expectation recovery"]},
+      {"target":"concept-unrestricted-additivity","label":"Premise: unrestricted additivity","terms":["unrestricted value additivity","unrestricted additivity","additivity across incompatible experiments"]},
+      {"target":"concept-compatible-additivity","label":"Principle: compatible additivity","terms":["compatible value additivity","compatible additivity","additivity inside a single compatible context"]},
+      {"target":"concept-meet-rule","label":"Premise: arrangement-independent meet","terms":["arrangement-independent meet rule","cross-arrangement meet rule","logical conjunction"]},
+      {"target":"concept-projector-constraint","label":"Concept: projector constraint","terms":["complete projector constraint","projector constraints","complete compatible projector families"]},
+      {"target":"concept-gleason-obstruction","label":"Imported result: Gleason obstruction","terms":["Gleason obstruction","imported Gleason obstruction","Gleason-based imported mathematical obstruction"]},
+      {"target":"concept-context-independence","label":"Concept: context independence","terms":["context independence","context-independent projector state","context-independent assignments"]},
+      {"target":"concept-contextual-decomposition","label":"Construction: contextual decomposition","terms":["contextual projector decomposition","contextual construction","contextual assignment"]},
+      {"target":"concept-apparatus-dependence","label":"Interpretation: apparatus dependence","terms":["complete-apparatus dependence","complete apparatus disposition","apparatus dependence"]},
+      {"target":"concept-bohm-completion","label":"Model: Bohm completion","terms":["Bohm position completion","Bohm's completion","Bohm completion"]},
+      {"target":"concept-nonfactorable-setup","label":"Setup: nonfactorable state","terms":["nonfactorable two-particle setup","nonfactorable wavefunction","nonfactorable state"]},
+      {"target":"concept-distant-trajectory","label":"Result: distant trajectory dependence","terms":["distant trajectory dependence","distant-apparatus dependence","distant arrangement affects the local trajectory"]},
+      {"target":"concept-universal-question","label":"Open: universal nonlocality","terms":["open universal nonlocality question","universal nonlocality","open universal question"]},
+      {"target":"concept-grounding","label":"Concept: theory/model/world grounding","terms":["theory/model/world grounding","shared projector-valuation grounding"]},
+      {"target":"eq-spin-source","label":"Bell equations (1)-(3): spin-half hidden-value construction","terms":["Pauli observable","hidden sign rule","uniform lambda average"]},
+      {"target":"eq-decomposition","label":"Equation 1: hidden-state decomposition","terms":["spectral values","hidden averaging"]},
+      {"target":"eq-unrestricted-additivity","label":"Equation 2: unrestricted additivity","terms":["arbitrary sums","mutually exclusive experiments"]},
+      {"target":"eq-von-neumann-logic","label":"Equation 3: conditional no-go","terms":["Von Neumann's contradiction","conditional theorem"]},
+      {"target":"eq-compatible-additivity","label":"Equation 4: compatible additivity","terms":["jointly measurable observables","common context"]},
+      {"target":"eq-meet-rule","label":"Equation 5: meet rule","terms":["unit projector values","different apparatuses"]},
+      {"target":"eq-projector-obstruction","label":"Equation 6: projector obstruction","terms":["dimension at least three","global real-valued assignment"]},
+      {"target":"eq-contextual-escape","label":"Equation 7: contextual escape","terms":["same projector","different values across two contexts"]},
+      {"target":"eq-bohm-source","label":"Bell equations (8)-(9): Bohm two-particle dynamics","terms":["spin-indexed density","Schrodinger equation","guidance velocity"]},
+      {"target":"eq-bohm-completion","label":"Equation 8: Bohm nonlocality","terms":["deterministic guidance law","quantum position statistics","guidance-equation calculation"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

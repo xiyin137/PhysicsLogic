@@ -1,0 +1,131 @@
+                   Utrecht University Repository
+
+Title              Communication by EPR devices
+
+
+Authors            Dieks, Dennis
+
+
+Published in       Physics Letters A
+
+
+Publication Date   1982-11-22
+
+
+Link               https://dspace.library.uu.nl/handle/1874/16932
+
+
+Rights             https://www.uu.nl/en/university-library/license-and-reuse-conditions
+Volume 92A, number 6                                  PHYSICS LETTERS                                        22 November 1982
+
+
+
+
+       COMMUNICATION BY EPR DEVICES
+
+       D. DIEKS
+       Fysisch Laboratorium, R ~jksuniversiteit Utrecht, Utrecht, The Netherlands
+
+       Received 17 August 1982
+       Revised manuscript received 21 September 1982
+
+
+          A recent proposal to achieve faster-than4ight communication by means of an EPR-type experimental set-up is examined.
+       We demonstrate that such superluminal communication is not possible. The crucial role of the linearity of the quantum
+       mechanical evolution laws in preventing causal anomalies is stressed.
+
+
+
+     The existence, according to quantum theory, of                plying device" is included in the experimental set-up.
+correlations between spatially separated systems in                We shall discuss this idea in the context of Bohm's
+ EPR-like experiments has suggested to several authors             familiar version of the EPR-experiment (see ref. [2]
+ the possibility of message transmission at speeds greater          for an exposition in terms of photon polarizations).
+than that of light. The idea is that the correlations               It will be shown that the laws of quantum theory by
+ subsist between measurement results which do not                  virtue of their linearity, prevent such a "quantum com-
+ - as in classical physics - correspond to properties              municator" from working.
+ possessed by the systems before the measurement. An                       Suppose that a compound S = 0 state decays into
+ experimenter A can therefore choose what kind of ex-              two spin 1/2 particles (electrons, say). Experimenter
+periment to perform at system I and is thus able to in-            A has the choice to measure either the x-component
+ fluence the probability distribution of outcomes ob-              or the z-component of the spin of electron I. In the
+ tained by experimenter B who is measuring on system               path of electron II a "multiplying device" is position-
+ II. If B were able to recognize this change in the prob-          ed, in such a way as to ensure that II enters the device
+ ability distribution he would know what kind of experi-           a f t e r A has performed a measurement upon I. The
+ment A had decided to perform; and this transmission               function of the "multiplying device" is to produce a
+ of information could be used to develop a code for                burst of electrons all in exactly the same spin state as
+ sending messages from A to B (and vice versa). How-               the single input electron. The large number N of elec-
+ ever, it can easily be proved [1 ] that, due to the fact          trons coming from this device are then examined by
+that the operators representing two measurements                   B, by means of a Stern-Gerlach apparatus adjusted
+ at space-like separation commute, all expectation val-            to measure the x-component of the spin. There are now
+ ues of physical quantities measured by B remain the               two possibilities:
+ same irrespective of A's decisions. Repetition of the                    (i) A has decided to measure the x-component of
+ experiment therefore will not provide B with any                  the spin of I. Immediately after this measurement II
+ means to discover what A has done. The idea of com-               can be described (as far as spin is concerned) with an
+ munication by superluminal velocity thereby seems to              eigenstate O f S x , and therefore all the electrons emer-
+be refuted.                                                        ging from the multiplier will be in this state. The
+     There is nevertheless a remaining possibility, recent-        subsequent measurement by B will then have as a
+ly pointed out by Herbert [2]. The central idea here               result a l l N electrons in either the s x = ~1 or s x _- - 3 1
+is to use one single experiment (and not a series of re-           channel.
+ peated experiments) to transmit one unit of informa-                     (ii) A has chosen to measure the z-component of
+ tion. In order to ascertain whether or not a change in            the spin of I. Then the electrons emerging from the
+ the probability distribution has taken place a "multi-            multiplier will be in an eigenstate o f s z . For each of
+
+0 031-9163/82/0000-0000/$02.75 © 1982 North-Holland                                                                        271
+Volume 92A, number 6                                                       PHYSICS LETTERS                                             22 November 1982
+
+these electrons the probability is i to show, upon mea-                             multiplier as defined c a n n o t b e c o n s i s t e n t w i t h q u a n -
+surement, a value of s x = -+za-. Therefore, approximately                          t u m m e c h a n i c s . That q~ does not represent N electrons
+~N electrons will end up in the s x = ~ channel, and                                in an eigenstate o r s z is perhaps most easily seen by
+likewise approximately ~ N electrons will arrive in the                             computing the probability, in state q5, for finding N / 2
+                                                                                                            1                                 1
+s x = - ~ channel.                                                                  electrons with s x = +3 and N / 2 electrons with s x = - ~ .
+    It is clear that the above scheme - if correct - pro-                           The N particle states Ix+; N ) and I x ; N ) w h i c h occur
+vides a way for B to find out which choice has been                                 in • are orthogonal to states with N / 2 particles in state
+made by A, even if allowance is made for appreciable                                Ix+) and N / 2 particles in state Ix_); the required prob-
+noise generated in the multiplier. The possibility of                               ability therefore is zero. Spin measurements on the
+superluminal communication therefore seems to be                                    particles described by q~ will consequently not have
+restored. Unfortunately, a "multiplying device" meet-                               the results envisioned in the superluminal communi-
+ing the requirements described above is inconsistent                                cation set-up described above. In case A chooses to
+with the laws of quantum mechanics. This will now be                                measure the z-component o f the spin o f electron I,
+shown.                                                                              quantum mechanics predicts that B will not find an
+    Let us assume that an electron in an eigenstate of                              even distribution of electrons over the s x = ½ and s x
+s x will, upon entering the multiplier, produce a burst                             = - 3 channels. In fact, it is easy to see from the form
+consisting of N electrons in the same spin state. Sym-                              of q5 what B will find. There are two possible measure-
+bolically we can represent this process as follows:                                 ments outcomes: either all N electrons will arrive in
+                                                                                                                                            t
+                                                                                    the s x = ~ channel or they will arrive in the s x = - ~
+Ix+ >IM0>~IM_+>[X_+;N>.
+                                                                                    channel. Either one of these possibilities has a prob-
+Here IM0 )is the "neutral" state of the multiplier,                                 ability of ~ of being realized. For B the situation is
+before the electron enters; Ix+ ; N ) represents the N-                             therefore exactly the same as when A decides to mea-
+particle state o f N electrons all in the same spin eigen-                          sure the x-spin-component. According to the quantum
+state Ix-+); JM-+) is the state in which the multiplier                             mechanical predictions there is, consequently, no way
+is left. After interaction with the Stern-Gerlach ap-                               for B to find out, on the basis of his measurements
+paratus all N electrons will arrive in either the s x                               results, what A has done. Quantum mechanics does
+= +21-or s x = - 3 channel, depending on whether the in-                            not allow superluminal communication.
+coming electron was in spin state ix+) or Ix_ ). Sup-                                   It has been maintained in the literature [1 ] that the
+pose now that the incoming electron is in one of the                                fact that operators corresponding to measurements
+eigenstates of Sz, I z-+ ). In view of the relation                                 at space-like separation commute with each other is
+                                                                                    sufficient to guarantee that quantum mechanics does
+Iz+_ 5 = ~,,/2(Ix+ 5 -+ tx_ 5),
+                                                                                    not allow causal anomalies, i.e. transmission of signals
+a n d in v i e w o f t h e l i n e a r i t y o f t h e q u a n t u m   mechanical   faster than light. It now appears that this statement
+e v o l u t i o n o p e r a t o r , the effect of this incoming elec-               is not quite complete. The linear character of the quan-
+tron on the multiplying device is completely determin-                              tum mechanical evolution laws turns out to be an essen
+ed. Symbolically, we have:                                                          tial element in preventing such causal anomalies from
+                                                                                    occurring.
+Iz-+)lMo) = ~-x/2(Ix+51MoS-+ Ix_ )IMo))
+     -+ ~x/2 (IM+ 5Ix+ ;N) + IM_ )Ix_ ; N 5) de f q5.                                  I wish to thank Dick Hoekzema for enlightening dis-
+On the other hand, the definition of the multiplier                                 cussions.
+as employed in the superluminal communication ex-
+periment as described above would require                                           References
+
+Iz-+) l g 0 5-+ IM-+51 z-+ ; N ) ,                                                   [1] P. Eberhard, Nuovo Cimento 46B (1978) 392;
+                                                                                         G.C. Chirardi, A. Rimini, T. Weber, Lett. Nuovo Cimento
+where the right-hand member represents a burst of
+                                                                                         27 (1980) 293.
+electrons all in the Iz-+ ) state. Now, the crucial point                            [2] N. Herbert, Flash - a superluminal communicator based
+is that the state q~ predicted by quantum mechanics is                                   upon a new kind of quantum measurement, Preprint 81-
+not identical with the final state required by the defi-                                 2003, National Science Foundation, Boulder Creek.
+nition of the multiplier. Therefore, the working of the
+272
+

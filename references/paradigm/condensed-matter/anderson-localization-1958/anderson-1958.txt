@@ -1,0 +1,1254 @@
+1492                                                M.   S. STE I N BERG
+The coefBcient of viscosity is therefore the zero-6eld              a time of relaxation limits the validity of (8.7) to T)&0.
+value t)(0), with Stg') replacing the former SQ'):                  However, as shown by Sondheimer and Wilson for the
+                                                                    electrical conductivity,     "
+                                                                                                such a formula is probably
+                 t)(H) = t) (0) Ll+4(o, 'r')   '.          (8.7)    more widely applicable than its derivation would
+   The magnetic field suppresses the viscosity by fore-             suggest.
+shortening the mean free path in the direction of trans-
+                                                                                        ACKNOW LED GMENT
+port. Apart from differences in the magnitude of r, the
+term 4a&.sr' in (8.7) replaces cv,sr' in the analogous result          The author wishes to thank Professor Lars Onsager,
+for the conduction problem. This is owing to charge                 under whose guidance this research was undertaken, for
+transport being reversed by turning through 180' while              his interest and advice during the course of the work.
+transverse momentum transport is reversed by turning                   "E. H. Sondheimer and A. H. Wilson, Proc. Roy. Soc. (London)
+through 90', or in one-half the time. The assumption of             190, 435 (1947).
+
+
+
+
+P H VSI CAL     REVI EW                             VOLUME         109, NUMB ER                                 MARCH       1, 1988
+
+                               Absence of Diffusion in Certain Random Lattices
+                                                          P. W. ANDERSON
+                                        Bell Telephone Laboratories, Murray Hill, Em Jersey
+                                                     (Received October 10, 1957)
+
+                This paper presents a simple model for such processes as spin diffusion or conduction in the "impurity
+                      "
+             band. These processes involve transport in a lattice which is in some sense random, and in them diffusion
+             is expected to take place via quantum jumps between localized sites. In this simple model the essential
+             randomness is introduced by requiring the energy to vary randomly from site to site. It is shown that at low
+             enough densities no diffusion at all can take place, and the criteria for transport to occur are given.
+
+
+
+                          I. INTRODUCTION                            reasonably well, and to prove a theorem about the
+                                                                     model. The theorem is that at suKciently low densities,
+A NUMBER          of physical phenomena seem to involve
+       quantum-mechanical     motion, without any par-               transport does not take place; the exact wave functions
+                                                                     are localized in a small region of space. We also obtain
+ticular thermal activation, among sites at which the
+mobile entities (spins or electrons, for example) may be             a fairly good estimate of the critical density at which the
+                                                                     theorem fails. An additional criterion is that the forces
+localized. The clearest case is that of spin diffusion";                                                 —
+                                                                     be of suKciently short range actually, falling off as
+another might be the so-called impurity band conduc-
+tion at low concentrations of impurities. In such                    r—  + ~ faster than 1/r'  —and we derive a rough estimate
+situations we suspect that transport occurs not by                   of the rate of transport in the Vcr 1/r' case.
+motion of free carriers (or spin waves), scattered as                   Such a theorem is of interest for a number of reasons:
+they move through a medium, but in some sense by                     first, because it may apply directly to spin diffusion
+                                                                     among donor electrons in Si, a situation in which I'"cher'
+quantum-mechanical     jumps of the mobile entities from
+site to site. A second common feature of these phe-                  has shown experimentally that spin diffusion is neg-
+nomena is randomness: random spacings of impurities,                 ligible; second, and probably more important, as an
+random interactions with the "atmosphere" of other                   example of a real physical system with an infinite
+impurities,   random arrangements        of electronic or            number of degrees of freedom, having no obvious
+nuclear spins, etc.                                                  oversimplification, in which the approach to equilibrium
+   Our eventual purpose in this work will be to lay the              is simply impossible; and third, as the irreducible
+foundation for a quantum-mechanical       theory of trans-           minimum from which a theory of this kind of transport,
+port problems of this type. Therefore, we must start                 if it exists, must start. In particular, it re-emphasizes
+with simple theoretical models rather than with the                  the caution with which we must treat ideas such as
+complicated experimental situations on spin diffusion
+                                                                     "the thermodynamic system of spin interactions" when
+or impurity conduction. In this paper, in fact, we                   there is no obvious contact with a real external heat
+attempt only to construct, for such a system, the                    bath.
+simplest model we can think of which still has some                    The simplified theoretical model we use is meant to
+expectation of representing a real physical situation                represent   reasonably     well   one kind    of experimental
+                                                                     situation: namely, spin diffusion under conditions of
+  ' N. Bloembergen,            15, 386 (1949).
+  ' A. M. Portis, Phys.Physica
+                         Rev. 104, 584 {1956).                         ' G. Feher (private communication).
+                                            ABSENCE OF          D I FFUSION
+
+"inhomogeneous       broadening.   '"
+                                    Ke assume that we          rapidly with distance, the amplitude on site e itself
+have sites   j   distributed in some way, regularly or         remaining finite.
+randomly, in three-dimensional       space; the array of          One can understand this as being caused by the
+                              "
+sites we call the "lattice. We then assume we have             failure of the energies of neighboring sites to match
+entities occupying these sites. They may be spins or           suKciently well for V;& to cause real transport. Instead,
+electrons or perhaps other particles, but let us call them     it causes virtual transitions which spread the state,
+spins here for brevity. If a spin occupies site    j  it has   initially localized at site n, over a larger region of the
+energy E; which (and this is vital) is a stochastic            lattice, without destroying its localized character.
+variable distributed over a band of energies completely        More distant sites are not important because the
+randomly,     with a probability distribution     I' (E)dE     probability of 6nding one with the right energy in-
+which can be characterized by a width 8'. Finally, we          creases much more slowly with distance than the
+assume that between the sites we have an interaction           interaction decreases.
+                         ,
+matrix element V, ~(r, ), which transfers the spins from          This theorem leaves two regions of failure (and
+one site to the next. V;& may or may not itself be a           therefore transport)    to be investigated,      namely,
+stochastic variable with a probability distribution. If        Ver 1/r', as in spin diffusion by dipolar interactions,
+one thinks of the mobile entities as up or down electron       and V 8", or the high-concentration       limit. In both
+spins which can occupy various impurity sites, such as         cases, the methods used to prove the fundamental
+color or donor centers, in a crystal, then the random          "nontransport" theorem will probably allow us to
+energies E, are the hyperfine interactions with the            outline an approach to the transport problem. In the
+surrounding           —
+                nuclei Si" for the donors, alkali and          1/rs case, we show that transport may be much slower
+                                   —
+halide nuclei for color centers and P(E) is the line-          than the estimates of reference 2 would predict. In the
+shape function. In this example, V;~ is that part of the       case V~8', we show that transport Anally occurs not
+interaction which allows an up spin on atom        j to Rip    by single real jumps from one site to another but by the
+down while a down spin on k Qips up, and the simple            multiplicity   of very long paths involving multiple
+process we study is the motion of a single "up" spin           virtual jumps from site to site.
+among "down" spins.
+   The "impurity-band" example would again make the                       II. SUMMARY OF THE REASONING
+sites donors or acceptors, but the It s would be energy           Since the mathematical development is fairly com-
+fluctuations of the donor ground state caused perhaps          plicated and involves lengthy consideration of each of
+by Coulomb interactions with randomly placed charged           a number of points, we should like to summarize the
+centers; the moving entity would be a single ionized           reasoning rather fully in this section, leaving the proofs
+donor. We would have to assume the states of the               and details to later sections. First, then, let us set up
+different donors to be orthogonal, which is no restriction     the simple model which we study. The equation for
+if V is arbitrary. More generally, the situation described     the time-dependence of the probability amplitude a,
+by our theorem probably holds in the low-concentration
+limit and the low-energy tail of almost any model for
+                                                               that a particle is on the site is:    j
+an impurity band.                                                                 i a; = E,a,+ P V; sas.
+                                                                                                     kQj
+   One important feature which is missing from our
+simple model is contact with any external thermal              Here we measure energies in frequency units, so we can
+reservoir. When the present theorem holds, some such
+                                                               set 5= 1. Equation (1) simply restates the assumptions
+contact will actually control the transport processes.         about the model made in the Introduction.
+Our purpose is only to show that the model in itself
+                                                                  We study the Laplace transform of the equation
+provides no such reservoir an. d permits no transport,
+                                                               (1):let
+in spite of its large size and random character; study
+                                                                                                 —"a
+of the real relaxation and transport processes must come                          f;(s) =        e         (t)dt,
+later.                                                                                      "0
+                                                               and then
+   Our basic technique is to place a single "spin" on
+site e at an initial time t= 0, and to study the behavior                  iTsf;(s)   a;(0))=E;f,+ —Z V;,f,
+of the wave function thereafter as a function of time.
+Our fundamental theorem may be restated as: if V(r;&)
+                                                               The variable s must be studied as an arbitrary complex
+falls off at large distances faster than 1/rs, and if the      variable with positive or zero real part.
+average value of V is less than a certain critical V, of          The transport problem which interests us is: suppose
+the order of magnitude of 8'; then there is actually no        we know the probability distribution ~a;(0) ~' at time
+                                                 —
+transport at all, in the sense that even as t & 00 the         t = 0, and that it is appreciable only in a certain range
+amplitude of the wave function around site n falls off         of frequency E; or space r;. Then how fast, if at all,
+                                                                                                                    '"'.
+
+
+
+                                                               does this probabi1ity distribution diffuse away from
+  ' A. M. Portis, Phys. Rev. 91, &0't& (&9&3).                 this region P
+                                                                                          P. W. AN DERSON
+       The simplest question we can ask is to assume                                                           Now the equation for fo(s) is
+    ao(0) =1 for a particular atom            and inquire how        j=0
+    a, varies with time, or f;(s) with s. In particular, for
+    very small real part of s we are studying the behavior
+                                                                                                                fo(s)=
+                                                                                                                         is
+                                                                                                                               i
+                                                                                                                              — +  Eo is
+                                                                                                                                           1
+                                                                                                                                                             —
+                                                                                                                                                 ) -AE&2i —i isK
+                                                                                                                                               Eo—
+                                                                                                                                                 (
+                                                                                                                                                           r     )
+                                                                                                                                                                  (fo(s).
+    as t ~  0&; for instance, Um sf; (s) is in fact (a;(~))Aq.
+                                                                                                                                                     &
+
+
+                                                                                                           The solution for fo is
+       Equation (3) can be written
+                                                                                                                                                                        (10)
+                                                                     1                                                             is (1+K)+(i/r)        (E— —d E&@)
+                     f(s)=. — +Z.
+                                                                                                                                                           o
+                                     V f(s)
+                               ~&i —
+                                   zs        E;                zs        E;                                If r is finite, one gets the usual result of perturbation
+                                                                                                           theory:
+    In one approach to ordinary transport        theory' this
+    equation is solved by iteration, in which the equations                                                               fo(s) =                                      (10A)
+    (4) not involving fo(s) are solved for f; (s) in terms of                                                                          s+ (1/r) +i (Ep —DE&2~)
+      0(s):
+                                                                                                           which represents a state of perturbed energy Ep —DE"&
+                                                                                                           decaying at a rate e '~'. If, on the other hand, ~ is
+    f~(s) = .                                                                                                                        —
+               zs   —8' V~-ofo(s)                                                                          infinite LIm(V, ) &0 as s~Oj, then the constant K
+                                                                                                           enters and the amplitude is
+                                                1                   1
+                           + P — V'& — Viofo(s)+ ' '                                            ~    (~)
+                              zs Ez zs Ey                                                                                     fo(s) =                                  (103)
+                                                                                                                                        s(1+K)+i(EO —hE&'&)
+    Then the zeroth equation becomes
+                                                                                                           This is a state of the same perturbed energy which
+    f, (s) = —
+                                                               &'    Vao                                   does not decay, but has a finite amplitude ao (i            +~)-
+               zs     E0           &    zs   —Ep Vo&, &is —Ei,
+                                                           )
+                                                                                                           reduced from unity by the ratio 1/(1+K). K is then
+                                                                                                           simply a measure of how much this state has spread
+
+                       +Z zs —Ep V. zs.——E)«.+ " If.()
+                                            1                  1                                           to the neighbors by virtual transitions, and has nothing
+                                                                                                     (6)   to do with real transport.
+                                                                                                              Our technique, then, will be to study the behavior
+                               &
+
+
+
+
+                                                                                                           of the quantity V, (s) defined in (7) by an infinite
+       Let us call the quantity
+                                                                                                           series, just as in the usual transport theory. However,
+                (Voi)'
+                           +Z .
+                                                    VOA:~kl ~l0
+
+                                                      s —
+                                                               .         +
+                                                                        E&)—
+                                                                                    "=
+                                                                            V. (0) (7)
+                                                                                                           the quantities entering into (7) are completely di8erent
+                                                                                                           in character because of the fact that we have chosen
+           ~   is      E&,         &,   &
+                                            (is Ei,)(i—                                                    to start with localized states of random energies E, .
+                                                                                                           In the usual case, there are an infinite number of states
+    In many cases the erst term suSces. Studying                                                    this
+    first term, we see that it can be written                                                              j  connected to any state 0 by in6nitesimal matrix
+                                                                                                           elements Vp;, so that within any small range of energies
+                                                                                    is—                    there will be many possible energy-conserving transi-
+                                   2 (Vo~)'I (s'+E,' s'+EP)
+                                                                    E&,
+                    V (0)=                                                                                 tions, no one of which takes place with particularly
+                                                       &
+                                                                                                           large probability. In such a case the first term of (9)
+
+    In the limit as s              ~
+                       0, the erst part of this is obviously
+                                            —hE(') of the
+                                                                                                           is a meaningful limit of a certain integral. Here, only
+                                                                                                           a few Vp, "s are large, and the energies they lead to are
+    just the second-order perturbation                                                                     stochastically distributed,    so that whether or not
+    energy. The second part may be written                                                                 energy can be conserved is a probability question.
+                                                                                   (Vo&)'                     We find that the quantity V, (s) must be studied as
+    lim(V. ) = i P (Voi, 8
+                        )'—(Ei,) —is                                                                       a probability variable: that is, we pick a starting atom
+    s~                     k                                         k, E'isy-"0    Ey2                    0 and an arbitrary energy E Limaginary part of s;
+                                                                                                           Re(s) -+Oj and study the probability distribution of
+                                                                                      z
+                                                                                   = —— —zSE               V, . Our study then resolves itself into three parts:
+                                                                                                    (9)
+                                                                                                           First, we study the first term (g); second, we discuss the
+                                                                                                           convergence of the series of higher order perturbations.
+    Of course, if the first of these terms, the usual transition                                           Both of these questions we can resolve in the sense
+    probability, is 6nite the second is indeterminate. VVe                                                 that there is a region in which, with probability unity,
+    include both in order to see what happens if the first                                                 Im(V, ) -+ 0 as Re(s)           ~
+                                                                                                                                      0 and the series is convergent.
+    term does vanish.                                                                                      These two parts we shall discuss here brieQy, and
+      ' See, for example,              %. Kohn and J. M. Luttinger,                         Phys. Rev.     expand upon in Secs. III and IV. Finally, we must
+.   108, 590 (i957).                                                                                       decide whether this kind of convergence in a probability
+                                                       ABSEN CE OF 0 I FF US ION
+
+sense is meaningful, and in particular whether the                        distribution    of the E;. This most probable value
+choice of an arbitrary energy is correct. Since this seems                diverges as the square of lns when s-+ 0.
+reasonable from the start, we shall not go into it further                   This case leads to a transport theory with decays
+here, but reserve the discussion for Sec. V. We And there                 slower than exponential. Since the divergence of (12)
+that this convergence means that the states are local-                    is caused by large values of r, single, rather long, jumps
+ized, but that it is not easy to assign a correspondence                  have an important eGect on the transport process. The
+between the perturbed and unperturbed states.                             existence of this transport process for V 1/rs provides
+   I et us, then, go ahead with the erst two questions.                   a counter-example for those who may think the present
+The important quantity for the 6rst is                                    theorem is self-evident for small enough V.
+                                                                             One may roughly estimate transport times by noting
+
+                 Im(V, ) = —s        P-
+                                     »'+~s'
+                                                                          that, by the definining relationship (2), that value of
+                                                                          s for which sf(s) is of order unity is something like the
+Let                                                                       inverse of a time of decay due to spin diffusion. Equa-
+                                                                          tion (12) shows that this time increases exponentially
+                              I
+                                  Vosj'
+                                          —X(s).
+                                          =                               with W/nA for large values               —
+                                                                                                          for example, for Si donors
+                             S    +Es                                     at 10" concentration we compute a rate of exp( —10')
+                                                                          sec '.
+We note that X also represents the quantity                                  On the other hand, for V 1/r'+' (or exponential, as
+                                                                          it often is), the first term of perturbation theory leads
+                                           If (s) I'                      to a vanishing rate of transport independent of V or W.
+                         X(s)= P                                          Thus, if transport is to appear at all it must come in
+                                    i&p      p   s
+                                                                          higher terms, and in fact it is easy to convince oneself
+in first order, as is clear from     (5). This points up the              that it can come only by a divergence of the whole
+interpretation that as s —    + 0 a 6nite X means no real                 series for V„. Therefore it is of great importance to our
+transport.                                                                theory to learn how to handle the sums of products
+   Using the Holtsmark-Marko6'          method, in the next
+section we calculate the probability distribution of this                 V. (0) =         Q    Vo,
+sum X, and find that if V (r) ~1jr'+', where e) 0, then                                               zs   —E;     zs   —EI,
+X(0) has a distribution law with a perfectly finite most
+probable value, while the distribution falls off as 1/X&                                                                       . Vs,
+for large values of X. This latter fact shows, as can also                                                         X ~A:i        ~
+                                                                                                                                          (13)
+                                                                                                                        is —E)
+be verified directly, that the mean value of X is in-
+6nite. Clearly this is merely the result of an infinitesimal              which represent the possibility of successive virtual
+fraction of atoms having a very large value. It can be                    transitions until, at possibly some very great distance
+shown that even these few large values are illusory,                      from site 0, a real, phase-destroying process can occur.
+and that by suitably redefining the localized states in                      Our method for this problem, set forth in Sec. IV,
+accordance with multiple-scattering theory~ the proba-                    involves both the idea of calculating a probability
+bility of such divergences is greatly reduced.                            distribution rather than a mean for these terms, and
+   In reference 2 the transition probability is caIculated                also a modidcation of the multiple-scattering methods of
+by taking the mean of (11) over all possible starting                     Watson' in order to eliminate certain troublesome
+atoms. The resulting 6nite transition probability is                      repeated terms. . We must do this elimination erst.
+therefore meaningless, as discussed above.                                   Certain terms in (13) are apparently very large
+   The case of V(r)=A/r', or normal dipolar spin                          because of the fact that there is no prohibition on
+diffusion, is a special one. In this case X(0)          eo for ~          repeated indices. Suppose, for instance, that V;1, is
+all atoms, but the divergence is so extremely weak that                   particularly large and that both is —   E; and is —EI, are
+V, (0) is finite. In fact, the distribution of X(s) has the               particularly small so that
+same form, but the most probable value is roughly
+
+                                  yz2+2-
+                                                     )W~   '                                   zs   —E& V~a zs —Eg
+                                                                   (12)
+                                                     E2s) ..
+                                                                          Then there is the possibility of a term like
+where e is the density of sites and 8" is the width of the
+  ' J. Holtsmark, Ann. Physik 58, 577 (1919).                             ~oi
+                                                                                     —Ei            —E '           —Ey
+  r See, for instance,   K. M. Watson, Phys. Rev. 105, 1388 (1957),             zs             zs             zs           zs   Eg
+also the references therein.
+    In this case this is particularly simple: near such an in6nity
+Re(V, ) will also be large so that the energy will simply be changed                           X ~~a                                 ——
+
+to a value at which Im(V, ) is finite.                                                                 zs   —E~'    zs   —EIf„zs
+                                                                                                                           ~A,
+                                                                                                                                —EP ~yp.
+1496                                                                                            .   P.     . ANDERSON
+Such a term will get larger the more times we repeat                                                              important correlation. Namely, suppose that one factor
+V;I, . We can represent the terms of our series by closed                                                         of our term, V&i/e&""', is particularly large. The V,
+diagrams through the various sites of the lattice,                                                                of the previous factor, say Vi /ei'"i, will contain the
+starting and ending at 0 (see Fig. 1), and this type of                                                           term:
+diagram involves a "ladder" which repeatedly runs
+                                                    j
+back and forth from to k. Physically, we can think of
+                                                                                                                  Therefore this previous factor would contain the large
+it as resulting from a pair of closely coupled atoms.
+   The technique of Watson' ' shows us that we may                                                                factor in its denominator, leading to a tendency to
+eliminate all repeated indices in a self-consistent way                                                           cancel. On a quantitative basis, first think of all V's as
+by including in the energy denominator for atom k the                                                             having the same order of magnitude. Then, since the
+perturbed energy V. (k) calculated from just such a                                                               other terms of the denominator e~ will all be of order 8'
+series of terms as (13). A complicating factor is that                                                            or less, it is easy to see that we simply decrease the total
+V, (k) must be calculated from a series of diagrams                                                               unless
+which do not include uey indices which have previously                                                                                        I
+                                                                                                                                                  Vi, il'/es& lV,
+appeared before in the particular term of V, (0) we are                                                           or
+calculating. That is, if we want the term                                                                                                 I   Vsi/esl &lV/V                            (17)
+                                                    1    1    1                                                   W is the breadth of the distribution P(E).
+                                              Vp3   — V32— V21— Vip                                                  We shall use the limitation (17) in our later com-
+                                                    e3       e2          81                                       putations. We note that it is meaningless if V is small;
+                                                                                                                  but the work of Sec. IV will show that small values of
+where for brevity we introduce the usual "propagator"
+                                                                                                                  V are never important. In any case the results do not
+notation
+                  is E, V, (j) =-e;,                                                       —                      depend sensitively on the existence of this limitation.
+                                                                                                                     Actually, (17) is only the most important of an ex-
+then the propagator e2, for instance, is given by                                                                 tensive system of correlations, since similar con-
+                                                                                                                  siderations hold for any group of factors starting from
+           es                   ' '(2—
+                        is Es —V—    )                                                                            atom k and ending at atom l, if there is a distinct
+                                                                                                                  return path to atom k from l which has a finite factor.
+                =is —Es — Q                                          —
+                                                                     1
+                                                                   Vs,
+                                                                          1 1
+                                                                       V, — — Vss i                               The fact that isolated large factors are not important,
+                                                    7, l .lw0. 1         e   j        el   ek
+
+and again, each of the propagators in this series must be
+appropriately modified not to include either 0, 1, or
+any of the previous indices in the V,o '(2) series.
+  Thus we may now write
+
+
+V. (0) =            Q                    Voi
+           i&0                                           is —Es —V,o ' &(k)
+           j&i,O
+           kWi, j,O
+            ~ ~ ~
+
+           lw       ~   ~   ~   ',   j,k, o
+
+       X VI,
+                                                     "(j) V;,is— ; V,'(i)—(16)—                     V;o.
+                —                                                    —
+
+
+
+
+            is E;                              V                                 E—
+
+
+All of this, ';-'of course, involves
+                                 a self-consistent type of                                                                                                                       Qi4
+                                                                                                                       ioQ-                                                 r/
+reasoning, since it is only if these series converge that                                                                                                              r~
+we can find V, (j) in this way, and therefore that we
+can define the modified series. We say in defense that
+clearly we can always make the sum converge for large                                                                         1$
+                                                                                                                                                                 +13
+enough s, and also that the V, 's in the higher terms,                                                                                                PATH   B
+since they may have many forbidden indices, are more                                                                                 l2
+
+convergent than those we derive from them.
+   The prohibition of repeated indices has two useful
+consequences. The most obvious is to prevent extensive
+correlations between successive factors V/e of a given
+product. However, they also introduce a useful and
+                                                                                                                    Fro. 1. Diagrams corresponding to terms in the perturbation
+  'For this purpose, one could equally well use the method                                                   of   expansion of V.. (A) may be large and must be summed over;
+E. Feenberg, Phys. Rev. 74, 206 (1948).                                                                           (B) is a legitimate term.
+                                                          AB SEN CE OF          DIFFUSION
+however, should apply even more strongly to groups of                          E is generally of order Z —1 to Z —2. Th'en obviously
+factors. We merely note that we will probably under-
+estimate the limiting density, even using (17).
+                                                                                           e(T)dT= (Kz/Vz)P(T/Vz)dT.                   (22)
+   Our problem now is to study series of the form (16)                            A second case we are able to solve is that of the
+in which the E's, to a lesser extent the V.'s, and possibly                    purely random lattice in which V falls o6 as some power
+the V;&'s are stochastic variables. We want primarily                          of r. Unfortunately, we have to ignore the restriction of
+to find whether such series converge in some sense as                          nonrepeating paths in this case, so that we rather badly
+s~    0; if so, we have found a self-consistent set of                         overestimate the sum. On the other hand, this at least
+localized wave functions. If the convergence limit on s                        tells us whether or not large r's are important since
+is 6nite it may still be possible to calculate some                            this restriction is not important for large jumps. Thus
+transport properties, but that can be reserved for later                       by this case we can show rigorously that V~1/r'+' is
+work.                                                                          the correct restriction on the range of V.
+   In the fourth section we discuss such series. The                              In each case we come out with an n(T) of the fol-
+principle of this discussion is the following: since the                       lowing form:
+terms Tl, of the series having a given length (number                                                                     dT
+of denominators, say) L, are themelves random vari-                                       e(T)dT= [F(K W/V) jz                 L(T),   (23)
+                                                                                                                          T2
+ables, we try to find a distribution function for their
+values. This distribution can be expressed as a number
+distribution.
+                                                                               where   L(T) is a slowly varying function relative to T.
+                                                                               This form allows us to make use of the following result,
+(Average number of terms of length L between                                   which is implicit in (for instance) the theory of the
+                Tz, and Tz+dTz) =n(Tz)dTz.                             (18)    Holtsmark distribution. The probability distribution
+                                                                               of the sum of a collection of random terms of random
+(It is necessary to use a number rather than a proba-                          sign such as (23) is the same as the distribution of the
+bility distribution because, when V extends to large r,                        single largest term (a) for values greater than or of the
+the total number of terms of any length is infinite. )                         order of the most probable or median value of the sum;
+   The techniques involved in getting such a distribution                      and (b) if L(T) is increasing, or decreasing no more
+are closely related to the Marko6 method of random                             rapidly than T &. This is essentially the same as the
+walk theory, although we use, for convenience, the                             theorem that the force on a dipole in an unpolarized
+Laplace transform and the convolution theory for it.                           gas, or on an electron in a discharge, comes primarily
+We are able to get e(Tz) explicitly in two cases. In                           from the nearest neighbor.
+both cases we make the unimportant         simplification                         Since L(T) obeys this condition very well in both
+that the distribution function P(E) of the energies E,                         cases, at least for reasonable values of V/W, etc. , we
+is Rat:                                                                        may immediately get the critical values of the parame-
+           P(E) = 1/W for ——,'W& L'&-,'W,                                      ters from (23). We know now that, if
+                                                                       (19)
+           P(E) =0 for ~E~)-', W,
+and we neglect the inAuence of V, on the frequency                                                                                     (24)
+                                                                                                          n=1
+denominators except for the limitation (17).
+   In the first case we assume that V;I, is finite only                        (where we use for clarity the case of a finite number of
+between "nearest neighbors,        "
+                               of which there are some                         neighbors), then
+6nite number Z; between these neighbors, it has a
+constant value V. Then the problem simpli6es to finding                                       P(Z)dZ     Fz(K, W/V)
+                                                                                                                      cQr
+                                                                                                                              L(Z).    —
+                                                                                                                                       (25)
+the probability distribution of the product of denomi-                                                                    Z
+nators P(IIzi)dIID
+                      IIg)
+                              111                                      (20)
+                                                                               First we find (W/V)p to satisfy
+                                                                                                Fz(K, (W/V) p)I. (1)= 1.
+                                        ~   ~   ~
+
+
+
+                                   e3               er.                                                                                (26)
+                                                                               If (W/V) has a value even very slightly greater than
+Given P(IIz&), we can use the idea of the "connectivity"
+                                                                               this, the most probable value of Z will be small of order
+from the percolation theory of Broadbent and Ham-
+                                                                               e ~ and the probability of a value=1 will also be of
+mersley. '0 The connectivity E for any given lattice                           order e ~. Now we consider I.     —~:  &  The number of
+                                                                                                                                  1—
+with near-neighbor    connections only is de6ned by
+                                                                               Z s only increases as L, while with probability       e ~
+exactly the relation we want:                                                  their value is less than e   ~. Therefore the series con-
+(Number of nonrepeating paths of length L                                      verges almost always if
+         '
+           leading from any given atom)~Kz.                            (21)                            W/V) (W/V) p,                   (27)
+  ' S. R. Broadbent   and    J. M. Hammersley,              Proc. Cambridge
+Phil. Soc. 53, 629 (1957). This work suggested              some features of
+                                                                               which is the desired criterion. In Sec. IV the critical
+our approach to the present problem.                                           values will be discussed numerically. A typical estimate
+j.498                                                                                     P. W. ANDERSON
+would be (W/V)o=26 for X=4.5 (about correct for                                                          The integration here depends on the more stringent
+the simple cubic lattice).                                                                               condition V~1/r'+' for large r. The probability dis-
+   Kith this result the theorem is established.                                                          tribution, which will be valid for large X at least, is
+                                                                                                         familiar from line-broadening theory":
+        III. PROBABILITY DISTRIBUTION OF THE
+                               FIRST TERM OF V,                                                                                     (V)i' —
+                                                                                                                                      ri(V)
+                                                                                                                                                   —
+                                                                                                                                                                                                  1-
+   Before Eq. (11) we related the transition rate to a
+                                                                                                                  P(x)=, -p
+                                                                                                                     wx: .
+                                                                                                                            -(    '
+                                                                                                                               r(-:)
+                                                                                                                                     w) x
+                                                                                                                                            (33)
+                                                                                                                                                           ~
+                                                                                                                                                           &
+                                                                                                                                                               2                              (
+
+
+
+certain quantity X(s), and showed that if X(s) remains
+6nite as s — + 0 no real transport takes place, in the first                                             For large X, this falls o6 as X &, as stated in Sec.                                            II:
+order of perturbation theory. Now X(s) is a sum over                                                     while the mean of X is divergent, the probability that
+all possible single jumps:                                                                               X is larger than some value Xp decreases as Xp &. Thus,
+                                                                                                         for any given starting atom e, the renormalization
+                               X(s)=           P-
+                                               »'+Ei'
+                                                            (   Vos('
+                                                                                                  (28)
+                                                                                                         constant      E
+                                                                                                                       may be large, but the probability that v- is
+                                                                                                         finite is exactly zero.
+                                                                                                            We see that none of these conclusions are valid for
+   The probability distribution of such a sum is best                                                    the case V ~ r ' for large r. In this case a finite s must
+calculated by the MarkoG method,       as modified by                        "                           be retained. Again looking at the integral (31), let us
+Holtsmark, ' In this method we find the Fourier trans-                                                   substitute V(r)=A/r' for all r. Then we do the               "
+form of the probability distribution P(X):                                                               integration       over r first:
+
+                                                                                                              4                               00
+                                                                                                                                                                                        i@A'
+                       P(X) =                       e'*xto(x)dx                                   (29)   I=       ~~    P(E)dE " d(r')                     1       exp—
+                                          aJ
+                                               00
+                                                                                                              3~                          o
+                                                                                                                                                                           '
+
+                                                                                                                                                                               ro(E'+s').
+where
+                                            V'(r) ~
+                                                                                                              4+2 (x~         &
+                                                                                                                                      I" P(E)dE
+  ~(x) =exp —e                  t 1—exp( ix         dr                                          . (30)                 t i&       ~    „(Es+s')-:
+                                                                                                                                                                                                        (34)
+                                                                      Es+s'J      (
+                                                                                      '
+
+
+
+
+The average is to be taken over the probability dis-                                                     We see that          I indeed has a logarithmic singularity as
+tribution of E, P(E), and m is the density of sites.
+                                                                                                         s~0. A simple case for which we can evaluate the
+                                                                                                         integral (34) is the Qat distribution                                      (19) of width W
+   Let us write out the important integral in the
+                                                                                                         for which
+exponent of (30):
+
+                                                       t'ixV'(r) )-
+                                                                                                                           —I= 4vrA- sinh '( pw~-
+                                                                                                                           R~
+                                                                                                                                              — (xq&                                                    (35)
+   I=    ~
+
+
+             P(E)dE47r                    r'dr 1 —exp(              . (31)                                                    2           3                    &2s)
+                                                                                                                                                                       (
+                                                                                                                                                                                &       i)
+                                 ~o                 .                        &Eyes).       (
+
+
+                                                                                                         This leads to the probability                             distribution                   of the sum
+The behavior of P(X) for large X depends on the                                                          X:
+                   I
+behavior of for sufFiciently small x. Let us first con-
+                                                                                                         P(x) =
+                                                                                                                       ~4v2eA~            1                )Wp
+sider the case s=0. Now for small enough x, and a                                                                  I
+
+                                                                                                                       t 3m'*W'*i Xr*                      t. 2s)
+finite E (say of order W), the exponential expixV'/E'
+can be expanded in a power series in x, and the inte-
+gration over r done (so long as V is finite and falls off                                                               Xexp-                          sinh '(         — '(1q
+                                                                                                                                                                     (W~   —(, (36) (
+
+faster than r i) to obtain terms which go as x' or higher                                                                                       3TV                  & 2s&
+                                                                                                                                                                                          (
+                                                                                                                                                                                              EX)
+powers for small x. Thus only the behavior for small E                                                   which was discussed in Sec. II.
+is important, and we can neglect the variation of P(E),
+replacing it by a constant, 1/W. Then                                                                         IV. DISTRIBUTIONS OF HIGH-ORDER TERMS
+                                                                                                                    IN THE PERTURBATION THEORY
+          4or ("                     r"
+        I~—     r'dr             ~    dE 1 —exp
+                                                                         ixV'(r)
+                                                                                                            In order to simplify the later manipulations, and to
+                                                                             E2                          make closer contact with the Watson theory, it will be
+                           r"                                                                            useful to expand some of the formalism of the problem.
+         =—
+                                                                00
+             4n-
+                                                                                                           Equation (4) presents our basic equations of motion:
+           (x) 1           ~
+                                r'dr V(r)               ~
+
+                                                                     de( 1    exp(i/Ns—        )) (32)
+               ix)    (V(r))                                                                                             f;(s) =
+                                                                                                                                         imp;
+                                                                                                                                              '-+ g                            V,-,     f, (s).
+                                                                                                                                       is —                 is —
+                       &
+
+         =2( —. (&(-:)                                                                                                                     E;          &        E;
+            &i)         w                                                                                  '2 H. Margenau,            Phys. Rev. 48, 755 (1935).
+                                                                                                           "We make this substitution since there exists some r0 beyond
+   n S. Chandrasekhar, Revs. iVIodern Phys. 15, 1 (1943). I am
+                                                                "
+                                                                                                         which U —(A/r')~0 We point out that lo"& l.eads to terms in I
+indebted to L. R. Walker for suggesting the use of the MarkofI.                                          of identical form with those we have already                                        found, and thus
+method here.                                                                                             independent of s.
+                                               ABSENCE OF     D IF F USION
+
+Let us consider      simultaneously all possible initial     written out as a perturbation                                            series by direct iteration:
+starting atoms 0. The f(s)'s which result will form a
+matrix f~„, of which our f's are the particular row f;0.                                      1
+It is simple to introduce as the "Green's function" the      (jIQIk) =&,v+            —V;~+ Z — V;i—Via
+                                                                                       ap'
+matrix
+
+                                                                                                            V) —
+                                                                                                                        1              1                1
+                      (jI Wlk) = i ;
+                                  f— z, (s),          (37)                                         +Q~ —V;)—    V„i+                                                     ~
+                                                                                                                                                                             . (44)
+                                                                                                            &           ag'           a)            a~
+which satisfies the equation
+                                                                A very direct way to eliminate repeated indices is
+                                           1
+                                                             as follows: take any given term of (44) and, starting
+        (jIWIk)= — + P — V, , (tIWIk);                (3g)
+                                                             from the right, look through until we 6nd the 6rst
+                is E  is E;        &
+
+
+
+                                                             repetition of the index k. Between these two repetitions
+or, if one introduces the matrix                             comes a factor:
+
+                     (jI a Ik) =~1~(~s —&J),                                                   I
+                                                                                                    1                   1
+
+then 8' satisfies                                                                              (a„
+                               1       1                     Next we continue to look from right to left and 6nd
+                         W= —+—VW.                    (39)
+                               a       a                     another similar factor, etc. , until we find all such factors
+                                                             and no more k indices occur. Now everything which
+The Mpller wave matrix Q is defined also, as                 remains to the left will also appear multiplied by the
+                                                             factors we have found in all other possible combinations
+                                                      (40)   and repetitions, and in fact by all possible such factors
+and satis6es the equation                                    in all such combinations. Summing all such factors, we
+                                                             get for that series which comes to the right of the last
+                                       1                     repetition of index k:
+                          Q   = 1+—VQ.                (41)
+                                       a                             1            ~1                                                                1           1
+                                                              1+—V»+I —                                                                                         —
+                                                                                                   ) + +2
+                                                                       V»                               I                                               V~i       Vu
+   The general philosophy of the multiple-scattering              a,              Ea,                                                           ajar
+theory is to try to separate and identify, in these
+                                                                                                                                  1             1
+matrices 0 or S', eGects which are "coherent" in the
+                                                                                                    +I 2 —v~~ —v.a I+
+sense that they involve perturbations in which, finally,                                                                      ag            a~              )
+the system returns coherently to the initial state, from
+                                                                         = 1 —)1
+effects which involve real (as opposed to virtual)                                                                            1            1
+transitions to other states. Another way to put it is
+                                                                               —V»+ Z —Vw —Vi~+
+                                                                                  I
+
+
+that this is an attempt to define a new set of states,                                lag                                                  a~                     )aI,
+
+
+
+
+once the perturbation V is applied, which correspond                             aI                 aI
+in some sense to the unperturbed states, and thus to                                           =—= (Q,)g,                                                                      (45)
+have left over only the effects of whatever real transi-                  at,   —V, (k)             eg
+tions may occur. In principle this is exactly what we
+are attempting in this paper.                                where  V, (k) is defined as in                                           (13). The corresponding
+   The coherent eGects are mainly included in a di-          term of 0 is then in the form
+agonal coherent wave matrix Q„and the rest of the                                                  1
+problem is contained in the "model operator" Ii:                                             Vsi
+                                                                                                   a~
+                                                                                                            « ———
+                                                                                                               a~
+                                                                                                                  V ~(Q.) a.
+                                                                                      a&
+                              Q=FQ„                  (42)
+                                                                We now begin the same process as in (45), looking
+where we want       F to satisfy an equation like
+                                                             for repetitions of the index m which appear next. We
+                                                             collect together all such terms, and finally find that we
+                      F=1+—
+                          — PVF,                     (43)    can replace a„by a„—     V, ~(N), where
+                               a       V
+                                                                                                                 1
+where   I' is an operator which prevents in some way the     VP(N)=V. + Q V.i—«~
+repetition of indices in the perturbation series for Ii,
+                                                                                                   + Pwk, V„i—V, —
+                                                                                                                                                            1
+while V, is a correction which must therefore be made
+to the energy a.
+                                                                                                                  V„„. (46)
+                                                                                                                L, m,         n            al           a~
+  It is perhaps simplest just to go ahead and show
+what must be done. The solution of Eq. (41) may be           This process may be repeated until we come to the end
+}500                                                        P. 'tA'.     AN D ERSON
+
+of the given term. Thus we have successfully expanded                         make the approximation of neglecting it altogether as
+0 as                                                                          an unimportant correction to the stochastic variable
+                                                                              E;. Since we are for simplicity confining ourselves to
+                Cy                                                            the Qat distribution P(F) =1/W of Eq. (19), we can
+   Q. = a/e,                                                                  express (17) semiquantitatively.      The smallest denomi-
+                                                                              nator e& which will not seriously a6ect the probability
+                               1          }—                                  distribution of subsequent factors we define to be 6/2.
+F;~a= —VJ{+ Z                       V~{    V{{—                        (47)   The quantity 6/2 satisfies the criterion that the con-
+                                                                              tribution to V, from it must be less than the maximum
+                  }                   }                                       possible E, :
+                                 g V;„—V.+" .
+                 +—l&m,Pk, V, ,—m&i,
+                                                        e
+                                                                                                    V'/(-', 6) &-,'W,
+
+                                                                                                                       )
+                     e~
+                               7'
+                                      eg        k                             or
+                                                                                                                   d       4V'/W.                      (50)
+   The final step is obvious: in each of the V, 's in (45)
+itself we eliminate repeated indices in an exactly similar                    Our approximation is simply to take this as a lower
+                                                               "
+                                                                                                  =,
+manner, obtaining expressions like (16) for V, .                              limit on e and modify (19) to
+   Now the usefulness of such expressions in the usual
+multiple-scattering   theory comes only from the fact                                   P(;) 5' —                          s~& I;I &sW;
+that the limitations on the sums are unimportant, since                                                          6                                     (51)
+there are an infinite number of V;I, 's starting from any
+                                                                                        P(e, )=0,                le;I &-,'4        or    le;I)-', W.
+j, each being small. In our case we have a di6'erent
+kind of fortunate circumstance which allows us to get                         We shall find that the use of (51) changes our con-
+around this problem; namely, all of the quantities of                         vergence limits by less than a factor of 2, in spite of its
+the theory are stochastic variables, so that all we really                    apparent importance in eliminating singular factors;
+wish to know is the distribution function of the e; s,                        this is our justification for the crude approximation.
+which except for the restriction (17) is practically that                        We now take up the question of the probability
+of the E,-'s unless V, is quite large. Even if V, were                        distribution of T. Let us define the variable 5 as
+large, one might study it as a stochastic variable.
+   We now have the problem of calculating probability
+distributions for products such as the terms of (47).
+                                                                                                            II —= e'/(l W)'
+                                                                                                            i-I e;
+                                                                                                                                                       (52)
+Because the only question is that of convergence we
+are interested only in the terms of very high order, that                     The range of 5 starts from zero, so that we can apply a
+is, those of order I. with                I))}.
+                                  We call such a term T:                      Laplace transformation to its probability distribution:
+
+                     1    1                                                             FI, (p)   =, e "eP(S)dS
+                                                                                                        '
+
+
+
+
+           e;        eg   em
+
+        = exp{ Dn V;{+inV{~+ (I. terms) j                                                                    I
+                                                                                                            {{exp {p{{ne;—ln{-', W)]{ ).
+                                                                                                            j'=I
+                                                                                                                                                       (53)
+                     —Dne, +inc{+ (1.terms) j}. (48)
+                                                                                Since all the e s are independent   variables, the
+   In Sec. II we presented the two cases in which it has                      average in (53) is just the product of the separate
+been possible to calculate explicitly the number dis-                         averages. Thus
+tribution of T. We take up the simplest erst: the case
+                                                                                                  -1 —(6/W) &+'                   W
+in which V is a constant, so that the only stochastic
+element in (48) is the denominators. In this case                                     F~(p) =
+                                                                                                                              TV   —2«          (»-1) (54)
+                                            L       }                         For regions of 5 in which we may neglect 6, this is very
+                                    ~= V'll —.                         (49)   easily inverted:
+                                            l=I eg
+                                                                              6=0: Fr. (p) 1/(p+1),                          P(S) = e S '/I'(I) (55)
+   To hand the convergence limits, we go to s=O im-
+mediately. Then clearly T has random sign, which                              Since
+                                                                                                            2'= V~/(-', W) ~ee,
+must be taken into account later in summing the T's.
+   As we discussed before, V, is important only in that                       to our order of approximation                       we have
+it causes a certain restriction (17) on the magnitude of
+the separate factors of the product; otherwise we shall
+  '4   I am indebted to P. A. Wold for many helpful discussions on
+the above, and in particular for pointing out that (43}is true only
+in the sense of the perturbation series.
+                                                                                      P(T')d2'=     I
+                                                                                                        t'2eV) ~ 1nT
+                                                                                                        &W)
+                                                                              which shows that it is of the form
+                                                                                                                       I
+
+                                                                                                                             I.
+                                                                                                                                  —»I ]2Vy
+                                                                                                                                        (W)
+                                                                                                                                        (23).
+                                                                                                                                                I,
+                                                                                                                                                 ~dT
+                                                                                                                                                   r   (56)
+                                                              ABSENCE OF DIFFUSION                                                                                            1501
+
+  It is interesting to note that while      (55) is a rea-                                                       L                                     /
+                                                                                                                                                           /
+
+sonably narrow distribution, satisfactorily obeying the
+                                                                                                                                               r
+central limit theorem, the fact that the quantity of                                                                                       /
+interest is exponential in S transfers our attention to                                   1gnW
+what, in (55), appears to be the extreme tail of the                                                                           /
+                                                                                                                                   I
+                                                                                                                                   I
+
+distribution. This is a characteristic of this problem.                                   —
+                                                                                          e Ln
+                                                                                               ——
+                                                                                               W
+
+On the other hand, our task is simplified, in that nothing
+smaller than factors exponential in I. aBects our results.
+   Without neglecting 6, we can get the full distribution
+with sufhcient accuracy from (54) by applying the
+inversion formula for the Laplace transform,                                                        Ln&
+                                                                                                     2
+                                                                                                                          '
+                                                                                                                      —, tnW           +en~                            n—
+                                                                                                                                                                     l. W
+                                                                                                                                                                       2
+                                          joo
+                                      ~                                                 Fro. 2. The function tt of Eq. (64), giving the slowly varying
+               P(S)=                            F.(p)" dp,                     (57)                                   part of E(S).
+                         2'
+                                  ~
+
+
+
+
+                              Z           goo
+
+                                                                                      neglect 1 relative to (6/W) r '. Here it becomes neces-
+and using the method of steepest descents. Writing
+out (57) in appropriate form for this method, we obtain                               sary to continue the logarithms in (58) to negative
+                                                                                      values of their arguments, but this can be done by
+                                                                                      referring to (54) and noticing that we must change the
+P(S) =   —
+         1
+           exp pS L ln(p+1—
+           '
+
+
+
+                          )                                                           sign of 1+p and —(6/W) ~' simultaneously. Then the
+                                                                                      saddle-point condition is
+
+                                                                                                                          1.
+                                                                               (58)                        S—                      +L ln —=0-,                                (61)
+                                                                                                                     1+ps                          W
+First notice that as p becomes large and positive, the                                and the probability of such values of S is
+exponent will approach +Do unless           If         we     S(0. S(0,
+can find a path via p    ~+ ao and P(S) =0, as it should
+                        —~, the S term dominates if
+                                                                                                                              W        Syr
+                        p~                                                                      P(s)=e~s                                                                      (62)
+be. Similarly, as
+S)  L ln(w/6), so that, correctly, P(S) L ln(w/6)) =0.                                                                                 I)                  &         W&
+Within these limits, there is a saddle point for finite p
+                                                                                         The results (56), (60), and (62) may be summarized
+which may be found by diGerentiating the exponent.
+                                                                                      in the following way:
+  At the point 1+p=0, the exponent changes char-
+acter, from not depending on 6/W above this point to                                                             (
+depending primarily on it below. lt is instructive to                                               P(s) =                                     e   'L4(S/L)l'                 (63)
+                                                                                                                 (1—6/W)
+                                                                                                             I                         l
+
+expand the exponent about this point:
+
+                             —                                                        where     f
+                                                                                                is a slowly varying function                                        which may be
+  L ln(1+p)+lnl 1—
+                 —                    l
+                                                                                      estimated in each of the three regions:
+                             w&
+                                                                                        I: 'L in(w/6) &)S)0, iP(s/L)~s/L;
+                                                                                           —,
+                    (~~""                 l                   (                        II: S=stL 1n(w/6),      f(s/L)                                          in(W/6)/e;
+                                                                                                                                                                              (64)
+                    &w)                   l                   &       w)              III: I. 1n(w/6)) S»stL in(W/6),
+                   -in in     — — ".
+                              W               1+p t' Wi'
+                                                 2
+                                                     l
+                                                         in       l
+                                                                           .   (59)
+                                                                                                                     lt       (s/L)=in(w/a)
+                                                                                      The function g is easily plotted approximately from
+                                                                                                                                                                    —(s/I).
+
+                                                                                      these results and is shown in Fig. 2. For the probability
+As we see, this point is actually not a singularity.                                  distribution of T, we obtain
+
+
+
+
+                                              s-
+Taking derivatives, we find that the condition that the
+                                                                                                     dT f 2eVy z
+saddle be here is:
+                   S „,- r= ,'L 1n(w/6),
+                    l
+                                                                           --         P(T)dT=
+                                                                                                     2    IW)
+and that at this point
+                                                                                                           Xf~
+                                                                                                                          lnT
+                                                                                                                                   —ln 2V                       (
+               (        Wy                       |'1n(w/6) y ~                                                                                                        w)
+                                                                               60
+                                                 &1 —~/W&                             Except for the most remote parts of region III, (65) is
+                                                                                      of the form (23) and satisfies our condition.
+  As S gets appreciably larger than this value, F&(p)                                    We have not explored very carefully the corrections
+and the exponent again become simple when we can                                      to the saddle-point method, both because we need only
+1502                                                    P, %. AN DERSON
+terms of the order eL, and because the results are clearly             Thus, once we have the distribution of Z, we can find
+in accordance with expectations.                                       the distribution of S+Z by convolution of the bilateral
+   Before studying (65) numerically, let us go on to                   Laplace transforms, and thence find that of T.
+the second case which can be solved; namely,                              The required Laplace transform is
+                          V= Vs/r'~.                            (66)
+                                                                                        =                      —
+Ke find a solution only in the limited sense that various                     yr, (p)                    P(Z) e &xdZ
+crude approximations are made for small r; what we
+try to do is to assure ourselves that the region of large                                           4rr u'      t' (V/V ) 3'd(V/V )
+r and small V is not important, in spite of the extra                                           t
+                                                                                                                                                                  (72)
+mathematical diKculties to which it leads.                                                              3N Js                 (V/V )'+'~ N
+   These "crude approximations" are threefold: (a) We
+ignore the fact that a path leading to an atom from its
+                                                                              vi(p) =                                                           p& —1/N. (73)
+nearest neighbor must leave it via a further neighbor-
+                                                                                            I
+                                                                                                &Nrss]                  I     P+1/N
+i.e., in each factor we allow V to be randomly dis-
+tributed, ignoring the favorable correlations caused                   Here we have defined
+by the restriction to nonrepeating paths. (b) We ignore                                                             a~re'= 1/p(74)
+(17) and thus can use (55) and (56) as the distribution                                                             Ii I.(p), was
+function of the denominators, again overestimating the                 The transform       of the denominators,
+eGects of large V's without disturbing the small                  V    convergent for p) —1 I Eq. (55)). Thus for N)1, or
+region. (c) We limit                                               a   forces falling off more rapidly than 1/r', the two trans-
+                       Vi simply by introducing
+                                                                       forms have a common strip of convergence. This is the
+                               ~
+
+
+
+
+minimum radius a; the maximum V is then
+                                                                       criterion on range we already expected from Sec. III.
+                      V&V          = V /a'~                     (67)   Now let
+  Now we study the distribution                of terms of the form                                                              X=S+Z,
+                                                                                                           e(X)             dXe —&x =   |Pl. (P).                 (75)
+                                            II
+                                            j=l
+                                                e-.             (68)
+                                                                       Also, by the convolution                              theorem,
+The distribution of the V's may be approximated by
+using a perfectly random distribution      of neighbor                          0~(p) = ~i(p)F ~(p),                             —1&P & —1/N
+distances:
+                      I
+                      (r) dr = 4rrpr'dr,                                                                ( gs )r                            1             tr       (76)
+where p is the density of sites. From this and (67) the                                                 (Nr     s   j           (1+p)(p+1/N) i
+distribution of V is immediately
+                                                                         The inversion of this is simple if we apply the shifting
+                       4m. p
+                                                                       operator to p, bringing the origin to the center of the
+           N(V)dV=             Vs"~                   V(V              convergence strip:
+                       3Ã               Vl+1/N
+
+                      =0, V)V .                                                                      p'= p+-', (1+1/N),
+
+   The numerator in (68) may take on values from V ~
+                                                                                                                                                                  (77)
+to zero; the inverse of the denominator, from ~ to a
+certain minimum. Again the mathematics is more
+familiar if we study the logarithm, which is a variable                                  rs'(X) =n(X)e& "+"~&
+extending from —~ to ~. Thus it is necessary to use                    Then
+                                                                                                                                                    -L
+now the bilateral Laplace transform. This causes no
+difEculty in (53), (55), and (56) since     0 anyhow;  S)
+we simply reinterpret     these as the corresponding
+bilateral formulas.                                                    The standard inversion formula now gives us
+   The logarithmic    variable Z, corresponding             to S, we
+define by
+                                                                                                    1     t'"               dp' exp(p'X)             as
+                                                                              rs'(X) =                                                                            (78)
+                                                                                            2vrs";„P (1 —1/N)' —P"j~.Nres
+                                                                                                                                                              ~
+
+                          L
+                       II V;= V„~es,                            (70)
+                                                                       This integral can be expressed in terms of the Bessel
+and the quantities    (68) whose distribution           we want are    function     Kr; (which is actually a polynomial   in
+                                                                                                                                                         "
+                                    I                                  elementary functions) by Basset's formula,   which in
+
+                                        i   es+z                (71)     "G. N. Watson, Bessel                      Funcksorrs    (Cambridge University Press,
+                              (W/2)                                    Cambridge,       1944), p. 172.
+                                                  ABSENCE OF DIFF USION
+turn can be expanded by the well-known asymptotic                    have a close neighbor for which V&$", there is still
+                                 "
+expansion for large order. The result, for our purposes,             little or no spin diGusion.
+could be foreseen by realizing that in (78) practically                  These difficulties with correlations confine our
+all the contribution will come from p'=0. Using (77),                quantitative work to the one case in which this problem
+and neglecting unimportant constant factors, it is                   is solved for us, at least in principle, by Hammersley's
+                                                                     work: The regular lattice with a finite number Z of
+                                     exp[ — (1+1/Ã)X]. (79)
+                                                                     equal interactions.
+ n(X) =                                     —',
+
+            lV re'(1    1/—N)'                                          Here we apply very directly the discussion of Eqs.
+                                                                      (22) —(26): that is, we find the probability distribution
+   Now we get the number distribution              of the terms T,   of the sum of EL terms from that of the largest term,
+using (71):                                                          and thence find a critical (W/V) s below which all the
+                                                                     higher terms are exponentially small with exponentially
+                                                                     large probability. The criterion for applicability of the
+is(T)dT =                                                   . (80)
+            T' '" lVre'(1        1/N)' — W z                         basic theorem in the case of the present distribution
+                                                                     (65) turns out to be
+Again we find a distribution of the form (23), satisfying
+very well the condition that the distribution of large
+                                                                                                  2V    lnT
+                                                                                             ln                                   (82)
+values be that of the largest term.                                                                     I.
+   Now the only remaining task to complete the dis-
+cussion is to study the criterion for localization nu-               which we can show to be true at the critical V/W' in
+merically, using (23) and (26). First we shall deal very             all cas'es.
+brieQy with the unrealistic second case. Upon using                     Equation (26) for the critical W/V is, when one uses
+(80), Eq. (26) becomes                                               (65) and takes the Lth root,
+                                     -I 2y -)L(1+1/N)
+                                                                            1=                        —
+               . 1Vrs'(1   —1/Ã)'-      —   W-                                   1   —(6/W). (V/W), f{ inL2(V/W), $}. (83)
+It is interesting to put this in the following form:                  Since we are really quite uncertain as to exactly how
+                                                                     to take the correlations into account, we shall solve
+                                                                      (83) first in the case of no correlation, which gives us
+                                     -4I3»((N+»              (81)    an upper limit on (W/V)s, as well as in the case of a
+                                                                     finite 6 given by (50).
+                       .X' —1/1V'.                                                                      —
+                                                                        I. Upper limit. Here we assume that 6=0 and that
+                                                                     tP for region I is always correct, so that
+ The 3Eth root of the denominator on the left can be
+thought of as an effective radius of interaction; namely,                            eE ln(W/2U)„. i. —(W/2V)„. i. .             (84)
+ contributions from much greater distances are certainly             A rough     solution   by iteration      is clearly   (W/2V)„. i.
+of no importance. Except when E is very close to unity               =eE In(eE). More accurate solutions can be obtained
+ this radius is smaller than the mean nearest-neighbor
+                                                                     by plotting (84) and are given in Fig. 3. The values are
+distance (~0.8r, ) and strongly dependent upon a.                    rather large; for instance, at E=4.5, approximately
+ This tells us two things: first, that the infinite range of         correct for the simple cubic lattice, (W/2V) .i. =45.
+the potential is, unless E~1, of no importance, and the              The rather large effect of increasing connectivity is
+important interactions are with close neighbors; and                 interesting.
+second, that this particular calculation, which did not
+take into account the important correlations of near
+                                                                                            —
+                                                                        II. I.over lie&it. Next let us do the calculation
+                                                                     taking into account the approximate lower limit (50).
+neighbors introduced by the restriction to nonrepeating              It turns out that in this case the T' of interest is in
+paths, is of no direct value.                                        region II. In fact, with the definition (50),
+    An order-of-magnitude    guess at the correct answer
+to this problem might be gotten by inserting something                                 —ln(2 V/W), = ' ln(W/5),
+                                                                                                         —,
+
+like r, for a in (81); this eliminates the false effect of
+single, very close neighbors, which by the restriction               so that 5 is exactly correct for region       II. This leads to
+to nonrepeating paths should make no contribution.
+%e see then that r, «~r„or approximately the mean                                      2E ln(W/2U),
+                                                                                                         = (W/2V), .             (85)
+nearest-neighbor distance. The resulting V/W is rather                                 1 —(4 V'/W'-),
+surprisingly large and tends to explain Feher's result
+that even when a considerable fraction of the atoms                  Except for the correction in the denominator, which is
+                                                                     negligible for all but the smallest values of E, this is
+  "J.W. Nicholson, PhiL Mag. 20, 938 (1910).                         the same equation as before with 2 replacing e. Its
+                                                             P. %. ANDERSON
+      80                                                                final amplitudes     on the various               atoms by the pre-
+                                                                        scription:
+      70                                                                                   limio. (g W k) = a, s (E),
+                                                                                                         I   I
+                                                                                                                                       (87)
+                                                                                           @~0
+
+      60                                                                where a;&(E) is the amplitude at energy E and on atom
+                         UPPER LIMIT                                    j  of the wave function which initially was unity on
+                                                                        atom k. The total amplitude on atom                  j
+                                                                                                                  is the sum of
+                                                                        squares of (87) over all energies E which are exact
+~     40
+                                                                        eigenenergies of the problem. Finally, 5' obeys the
+                                                                        usual definition of the Green's function:
+                                         BE ST E ST IMATE,
+      30
+                                                                                         tV=-
+      20
+                                                                                            is      Hs       V—io+—E         H— (88)
+      IO
+                                                                        LThis is just (39).  j
+                                                                           The scheme of the multiple-scattering method is to
+                                                                        replace V in (88) by a number V„which can, of course,
+       0
+                                                                        only be done in the diagonal elements:
+
+
+  FIG. 3. Numerical estimates for the critical W/2V, the ratio of                    (~llvl j)   =.                                     (89)
+line width   to interaction, for transport, plotted against con-                                  io+E F, V.r(i—
+                                                                                                               o+E—
+                                                                                                                  )
+nectivity E. The upper curve is a quasi-exact upper limit; the
+lower one is our best estimate.                                         Then the general elements of W are obtained by using
+                                                                        the model operator F of (42) and (47):
+solution is the lower curve of Fig. 3. It is very unlikely
+that (85) is accurate for E 1, so no plot has been made                                 (jllvlk)=(jlFlk)(kl~'Ik)            (9o)
+in this region. This concludes our estimates of the                     It is important that in the expansion (47) of F the
+critical ratio for transport.                                           particular denominator occurring in (89) never appears.
+                                                                        I.et us start by thinking of a large but finite system,
+       V. MEANING OP CONVERGENCE OF THE                                 so that we know the energy levels are not a continuum.
+              PERTURBATION THEORY
+                                                                        Then the exact energies of the problem are clearly the
+   The results of Secs. III and IV may be stated simply                 poles of lV, which occur at
+as follows:                                                                               E—E.—V (f)(E) —0                  (91)
+   (1) The first few terms of perturbation theory are
+convergent in the sense that Im(V, ) is finite with                     This is just the expression one gets in Brillouin-Wigner
+probability unity, at any particular randomly chosen                    perturbation theory. At such an energy, the amplitude
+point on the energy axis.                                               at t —+    is given by
+   (2) The terms of order L or higher are, at any par-
+ticular random point on the energy axis, smaller than                                a,; (E) =lim
+                                                                                               '                                        (92)
+e '~ with probability 1 —    e '~, under the appropriate
+                                                                                                  ' io       iI       "~(io+E))
+                                                                                                                     „.
+                                                                                                                  [mV—
+
+conditions.
+                                                                        so that if Im V, converges and this convergence remains
+   We discuss here the question of what this tells us
+about the actual perturbed energy states. Our con-
+                                                                        as  S~    ~, this is finite, not zero as in usual transport
+clusion is that we can show that a typical perturbed
+                                                                        theory.
+                                                                           Thus our proof that, at an arbitrarily chosen point
+state is localized with unity probability; but that we
+cannot prove that it is possible to assign localized                    E, ImV„or any of the quantities of the theory,
+                                                                        converge, and (as we could also show) (jlFlk) falls
+perturbed states a one-to-one correspondence with
+                                                                        off rapidly with distance, would be complete if (91)
+localized unperturbed states in any obvious way, so
+                                                                        furnished us with only one solution per E,, and if this
+that perhaps with very small probability a few states
+                                                                        solution were displaced by a finite and indeterminate
+may not be localized in any clear sense. '
+                                                                        amount from the poles of V, or E. Unfortunately, this
+   Equation (37) introduces the "Green's function"
+(jl W(s) k) = if;s(s) Iet—
+                                                                        is only true of some of the solutions of (91), those
+                              us defin. e
+             I
+                                                                        which correspond to nearby localized functions; but
+                            s= o+iE.                             (86)   because (91) is a Brillouin-Wigner result it also con-
+                                                                        tains all the other eigenstates as well. We have to show,
+According        to the meaning       of f;s(s), we can find the
+                                                                        of those distant from atom j, that their energies are
+  '7 Our criterion for nontransport
+                                  is the same as that of L. Van         mo$ random relative to the poles of (V, "&), but instead
+Hove LPhysica 23, 441 (1957); see especially Sec. 47 translated
+into probability language. Van Hove's resolvent R& is our Green's       are specially related to V, so that a, ; and a;~ are
+function and his G~ our V, .                                            decreasing functions of distance.
+                                                      ABSENCE OF DIFF US ION
+   Why this is so is just as apparent from the simplest                  In the finite random lattice with all orders of per-
+second-order theory as from the whole sum. Let us                     turbations the same considerations obviously hold;
+write (91) to second order:                                           now, however, EI, is a perturbed energy, and V;&
+                                                                      includes virtual eGects. In principle all the same
+                        E E,—
+                            —Q                    =0.                 considerations apply, since except for the exact localized
+                                                                      state El, of (93) we have proved that all contributions
+                                 yg    g    jv~
+                                                                      to V's and I's fall oG with distance suKciently fast.
+Clearly this has a solution           Eo(j) near E, at which the                            —
+                                                                      Taking the limit E & ~ cannot change the above
+sum takes on the value                                                arguments for most states. However, because one of
+                                                                      the distant wave functions may pop up at any point
+                                                                      on the energy axis, it is not easy to see a way to assign
+                                                                      a one-to-one correspondence of sites    j  and perturbed
+                                                                      energies. This seems hardly necessary for a qualitative
+approximately.   There is no close relation between                   understanding of what is happening, however.
+Ep( j) and any of the poles of V, to this order. But even                The diTiculty lies in the fact that V, is not really a
+for very small V;~'s it also has a solution Eo(k) near                continuous function in any sense. What can be done
+E&, given by                                                          is to eliminate distant neighbors beyond a certain
+                                                                      radius R. Then we find an appropriate perturbed
+                  Ep(k) —EI     ——
+                                 (V~~)'
+                                        =
+                                   — (8E) .               I,   (93)   energy E,'(R). The contribution to V„BV,(R), from
+                                 jv~       jv.
+                                                                      beyond R is a probability variable which can be made
+This solution is closer to E&, the weaker the coupling                to have as narrow a distribution as desired, but at all
+                                                                      R may be large at a few K Thus it is probable, but not
+ with     j.                                                          certain, that a state localized around  j  has an energy
+       Let us now compute a, , (E) at this energy, from (92).
+                                                                      within a predetermined     8V, (R) of E (R). However,
+It is                                                 —1
+                                       (V )2
+                                                  —
+                                                                      as we increase the size of the system we can never And
+a;;(Ep(k)) —lim 1 ——Im
+                 cryo
+                                                                      an R beyond which E,'(R) is always as close as we like
+                                      (8E) a+Zo                       to the correct value. The fault lies in the Brillouin-
+                                                                      Wigner technique, and is similar to problems as yet
+
+                                      (V~')'+ (E~ E~)'— &(1. (94)     unsolved in other theories using this technique.
+
+                                                                                     VI. ACKNOWLEDGMENTS
+In a similar way, one can show that
+                                      —E~)/I V, I,                      Aside from the help of Dr. L. R. Walker and Dr.
+                    (jI ~ Ik)=(»                      ~
+                                                                      P. A. Wol8 already mentioned, I should like to thank
+. so   that
+                         lim a;,(E,(k)) =0                     (95)   a number of my colleagues for discussing this work
+                         v;~a                                         with me; in particular, Dr. E. Abrahams, Dr. G. Feher,
+also.                                                                 Dr. C. Herring, Dr. D. Pines, and Dr. G. H. Wannier.
+

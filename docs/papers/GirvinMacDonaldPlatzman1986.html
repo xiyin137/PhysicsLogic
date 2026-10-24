@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of the Girvin-MacDonald-Platzman magneto-roton theory.">
+  <title>Magneto-Roton Theory — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 066</span></div>
+      <p class="kicker">Formal reconstruction · Fractional quantum Hall collective modes</p>
+      <h1>Magneto-Roton Theory of Collective Excitations</h1>
+      <p class="subtitle">The logical anatomy of lowest-Landau-level projection, the projected-density single-mode trial state, its fixed-momentum variational bound, the qualified long-wavelength gap condition, structure-factor numerics, the magneto-roton minimum, and downstream physical scope</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> S. M. Girvin, A. H. MacDonald, and P. M. Platzman</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.GirvinMacDonaldPlatzman1986</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">For a fractionally filled, high-field, lowest-Landau-level homogeneous liquid, the ordinary density-wave state is rejected because it mainly leaves the target Landau level and approaches the cyclotron sector. Projecting the density mode and Hamiltonian gives a nonzero normalized trial state in the chosen intra-level momentum sector, with a closed projected-density algebra. Its norm is the projected structure factor and its energy numerator is a projected double-commutator oscillator strength. Their quotient is a rigorous upper bound on the lowest excitation at fixed momentum; equality requires a further single-mode-saturation premise. At long wavelength, oscillator strength and liquid structure factor both vanish quartically. The quartic structure factor is necessary for a finite gap generally and sufficient only within the single-mode approximation; the small-momentum argument is not a proof of an exact many-body gap. Laughlin-state structure-factor inputs and controlled numerical calculations yield a finite SMA direct gap, a deep finite-momentum magneto-roton minimum, and roughly 98 percent oscillator-strength concentration, with a stated direct-gap discrepancy. Continuity arguments explain the approximation's accuracy and motivate—but do not prove—a crystal-precursor interpretation. At large wave vector the SMA energy ceases to be accurate while the density quotient remains an exact first moment; the exciton crossover location is assumed. Finite thickness reduces the gap, disorder remains unresolved, static response is predicted, and ac conductivity is deferred.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">8 routes · 22 semantic claims · 20 physical countermodels · actual noncommuting density matrices · Gaussian cyclotron subtraction · finite spectral zeroth/first moments · 98% versus exact saturation · quartic visible response with a gapless dark branch · controlled structure-factor numerics · open disorder and deferred conductivity · terminal-only shared variational realization and independent grounding</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formalization begins with a correlated fractional Hall liquid confined to the lowest Landau level. An unprojected calculation produces a certified diagnosis that the ordinary density-wave trial state targets the cyclotron sector rather than low-energy intra-level motion. A second calculation consumes that result and produces a certified lowest-Landau-level projected trial state: nonzero, normalized, ground-state-orthogonal, of definite momentum, and accompanied by a projected Hamiltonian and the value-level projected-density commutator of equation (4.13).</p>
+        <p>A supplied energy calculation identifies the trial norm with a projected structure factor, calculates a double-commutator oscillator-strength numerator, and retains the positive-denominator quotient of equation (4.19). The momentum-sector variational principle then makes this trial energy an upper bound on the lowest intra-level excitation. This is the rigorous core. Equality with the physical mode energy is not part of the bound and would require saturation of the selected response by a single mode.</p>
+        <p>The long-wavelength route uses Kohn-theorem input and quartic vanishing of both projected oscillator strength and liquid structure factor. A quartic structure factor is necessary for a finite gap in general and sufficient inside the SMA, but the argument does not establish an exact gap without that approximation. The next route adopts a Laughlin-state model and supplied plasma-sum-rule, Monte Carlo, modified-HNC, and Coulomb calculations to produce the finite direct gap and deep magneto-roton minimum.</p>
+        <p>Subsequent routes assess why the approximation works, interpret the minimum as a possible crystal precursor, delimit the large-wave-vector crossover, calculate finite-thickness softening, retain an unresolved disorder discrepancy, and derive static-response and impurity-screening predictions while deferring ac conductivity. Lean checks all dependencies and negative qualifications; it does not perform the projected algebra, structure-factor numerics, oscillator-strength sums, or response calculations.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every physical statement, dependency, number, and qualifier below comes only from <code>GirvinMacDonaldPlatzman1986.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Calculation contracts route certified predecessor inputs to named result propositions; established stages retain those direct outputs rather than merely retaining implications. Equations (4.13) and (4.19) are now value-level Lean propositions: the former uses imported momentum addition, commutator, projected-density, and complex scalar-action operations at magnetic length one; the latter uses imported structure-factor, oscillator-strength, and energy values with a positive denominator. Lean does not derive the projection, operator calculus, oscillator-strength sum, or later numerical scaling coefficients.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#projection">2 · Projection and bound</a><a href="#gap">3 · Long wavelength</a><a href="#dispersion">4 · Magneto-roton dispersion</a><a href="#scope">5 · Accuracy and scope</a><a href="#response">6 · Response</a><a href="#shared">7 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>A rigorous variational trunk supports several qualified branches</h2></div>
+        <p class="lead dropcap">The projected bound feeds the long-wavelength gap condition, which feeds the numerical magneto-roton dispersion. From that dispersion one branch develops continuity and crystal interpretation, then large-wave-vector and experimental scope; another branch independently derives linear response. The final route conjoins all seven substantive results.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy"><strong>Projected variational bound</strong><span>fractional Hall setup · unprojected diagnosis · LLL projection · norm and double commutator · fixed-momentum upper bound</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ qualified small-momentum argument</div>
+          <div class="route-node mode"><strong>Long-wavelength gap condition</strong><span>quartic numerator and denominator · necessary generally · sufficient within SMA · no exact-gap proof</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ controlled structure-factor inputs</div>
+          <div class="route-node primary"><strong>Magneto-roton dispersion</strong><span>finite SMA direct gap · deep minimum · finite-system comparison · strength concentration</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ two downstream branches</div>
+          <div class="route-independent"><div class="route-node extension"><strong>Accuracy → large q → experiment</strong><span>automatic continuity · crystal precursor · exact first moment · assumed exciton crossover · thickness · open disorder</span></div><div class="route-node extension"><strong>Linear response</strong><span>dynamic structure factor · static susceptibility · impurity oscillation · ac conductivity deferred</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ scoped synthesis</div>
+          <div class="route-node primary"><strong>Complete result</strong><span>seven route outputs retained with all inequalities, negations, approximations, interpretations, and open obligations</span></div>
+          <figcaption id="route-caption">Figure 1. The eight direct routes encoded in <code>routes</code>. Linear response depends on the dispersion, not on the later crystal, large-wave-vector, or disorder interpretations.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Qualification</th></tr></thead><tbody>
+          <tr><td>Projected trial energy to lowest-sector energy</td><td><span class="status paper-derivation">variational theorem</span></td><td>A rigorous upper bound at fixed momentum, not automatic equality.</td></tr>
+          <tr><td>Quartic structure factor to gap</td><td><span class="status interpretation">qualified inference</span></td><td>Necessary in general, sufficient only within the SMA, and not an exact-gap proof.</td></tr>
+          <tr><td>Structure-factor data to dispersion</td><td><span class="status approximation">controlled approximation</span></td><td>Laughlin, plasma-sum-rule, Monte Carlo, modified-HNC, and Coulomb inputs are supplied.</td></tr>
+          <tr><td>Continuity and minimum to crystal picture</td><td><span class="status interpretation">interpretive inference</span></td><td>Softening alone does not locate or prove the transition; a two-roton state may be lower.</td></tr>
+          <tr><td>Large-q quotient to excitation</td><td><span class="status approximation">exact first moment + assumed crossover</span></td><td>The SMA energy is not accurate there; the crossover wave vector is assumed.</td></tr>
+          <tr><td>Thickness and disorder to experiment</td><td><span class="status open">calculation + open obligation</span></td><td>Thickness softening is retained, while disorder does not completely explain the gap discrepancy.</td></tr>
+          <tr><td>Dispersion to response</td><td><span class="status approximation">SMA response calculation</span></td><td>Static and impurity responses are calculated; ac conductivity is not.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="projection">
+        <div class="section-head"><span class="section-number">02</span><h2>Lowest-Landau-level projection turns a density wave into a valid intra-level trial state</h2></div>
+        <p class="lead">The setup selects a fractionally filled electron system in a high magnetic field, with low energy controlled by many-body correlations in the lowest Landau level. Its ground state is a homogeneous and isotropic liquid. A nonzero momentum and density mode are selected.</p>
+
+        <h3>Why the ordinary density wave is rejected</h3>
+        <p>The unprojected density operator acting on the ground state constructs a familiar density-wave trial state. The supplied diagnosis calculation produces the direct result that this state mostly leaves the lowest Landau level and, at long wavelength, targets the cyclotron mode. The certified diagnosis is therefore available before projection begins, and the state is rejected for the desired low-energy intra-level sector.</p>
+
+        <h3>Projected construction</h3>
+        <p>Projection consumes the certified unprojected diagnosis and defines a projected density operator and mode. Its direct result is a trial state that is nonzero, normalized, orthogonal to the ground state, carries the selected momentum, and is admissible in the intra-level momentum sector. Kinetic energy is quenched to a constant, the interaction Hamiltonian is projected, and actual complex two-by-two projected-density matrices obey the source's noncommuting closed algebra.</p>
+
+        <div class="equation" id="eq-algebra">
+          [rho-bar(k), rho-bar(q)]
+          = (exp(k* q / 2) - exp(k q* / 2)) rho-bar(k+q),
+          <br>
+          with magnetic length set to one and the momentum sum represented
+          by the supplied complex-momentum map.
+          <span class="condition"><code>PrintedEquationFourThirteenProjectedDensityAlgebra</code>; journal p. 2485, equation (4.13); the selected perpendicular-momentum matrix witness has coefficient exactly 2i</span>
+          <span class="eqno">(1a)</span>
+        </div>
+
+        <div class="equation" id="eq-trial">
+          projected trial state
+          = projected density mode at selected momentum acting on the ground state,
+          <br>
+          with nonzero norm, normalization, ground-state orthogonality,
+          definite momentum, and intra-level admissibility.
+          <span class="condition"><code>ProjectedSingleModeResult</code>; the trial-state action remains schematic, while equation (4.13) is retained separately</span>
+          <span class="eqno">(1b)</span>
+        </div>
+
+        <p>Equation (4.18) is also evaluated: at squared momentum 2 log 2, the ordinary structure factor 3/4 loses the Gaussian cyclotron contribution 1/2, leaving projected structure factor 1/4. A filled Landau level instead has zero projected density response and cannot supply a positive trial denominator.</p>
+
+        <h3>Norm, oscillator strength, and variational comparison</h3>
+        <p>The energy calculation now carries an actual three-state nonnegative density-response spectral measure. Summing its spectral weights gives projected structure factor 1/4; summing weight times excitation energy gives oscillator strength 1/2. Their quotient is the exact density first moment 2, while a lower sector excitation at energy 1 has zero density weight and is invisible to this response.</p>
+
+        <div class="equation" id="eq-bound">
+          Delta(k) = f-bar(k) / s-bar(k),
+          <br>
+          lowest intra-level excitation energy at q ≤ trial energy at q.
+          <span class="condition"><code>PrintedEquationFourNineteenProjectedEnergyRatio</code>; journal p. 2485, equations (3.6) and (4.19); the denominator is explicitly positive</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Projected fixed-momentum variational theorem</span><span class="status paper-derivation">three certified result stages</span></div><p>The first theorem certifies the unprojected-state diagnosis. <code>projected_single_mode_construction_retains_equation_four_thirteen</code> extracts the printed commutator before the second theorem certifies the projected trial construction. <code>projected_energy_calculation_retains_equation_four_nineteen</code> extracts the printed quotient before the third theorem combines that terminal construction with the energy calculation to establish a rigorous upper bound on the lowest intra-level excitation at the selected momentum.</p><span class="source-anchor"><code>unprojected_density_mode_establishes_projection_diagnosis</code> · <code>projected_single_mode_construction_retains_equation_four_thirteen</code> · <code>lowest_landau_level_projection_establishes_projected_trial</code> · <code>projected_energy_calculation_retains_equation_four_nineteen</code> · <code>projection_and_energy_calculation_establish_variational_bound</code> · Physical Review B pp. 2482–2486</span></div>
+
+        <div class="logic-note"><h3>Upper bound is not equality, and names are not formulas</h3><p><code>spectral_first_moment_upper_bounds_lowest_sector_energy</code> derives the upper bound directly from nonnegative spectral weights. <code>single_mode_saturation_makes_the_density_first_moment_exact</code> proves that exact saturation is sufficient, while <code>exact_first_moment_need_not_equal_lowest_sector_excitation</code> supplies a lower density-dark state and <code>exact_collective_energy_does_not_imply_single_mode_saturation</code> shows that degenerate visible states can agree in energy without saturating the response. <code>named_projected_density_algebra_does_not_supply_equation_four_thirteen</code> and <code>named_projected_energy_ratio_does_not_supply_equation_four_nineteen</code> separately block replacing the printed relations with labels.</p></div>
+      </section>
+
+      <section id="gap">
+        <div class="section-head"><span class="section-number">03</span><h2>Quartic small-momentum behavior gives a gap condition, not a general gap proof</h2></div>
+        <p class="lead">Kohn-theorem input removes the leading intra-level oscillator strength. The projected oscillator strength then vanishes quartically with momentum. For a liquid, the projected structure factor also vanishes quartically. Their ratio can therefore have a finite zero-momentum first moment, represented by the direct-gap energy.</p>
+
+        <div class="equation" id="eq-small-q">
+          projected oscillator strength = q⁴ / 2,
+          &nbsp;&nbsp;projected liquid structure factor = q⁴ / 4,
+          <br>
+          quotient = 2 while an invisible lowest excitation has energy q.
+          <span class="condition">an explicit density-dark source countermodel defeats every proposed positive many-body gap</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>The logical status is explicit. Quartic structure-factor behavior is necessary for a finite density-visible gap. It is not sufficient for a gap without the SMA, but it is sufficient within that approximation. The formal countermodel has nonnegative weights, exact quartic zeroth and first moments, and constant visible first moment, yet for every proposed positive gap it constructs a density-dark excitation below that gap. Plasma sum rules therefore do not upgrade an SMA gap into an exact many-body gap.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Qualified long-wavelength gap theorem</span><span class="status interpretation">paper calculation + independently realized gapless countermodel</span></div><p>The projected bound and long-wavelength calculation establish restricted SMA sufficiency, while an actual positive spectral measure with an arbitrarily soft dark state refutes a general exact-gap inference.</p><span class="source-anchor"><code>projected_bound_and_small_momentum_calculation_establish_gap_condition</code> · <code>quartic_visible_response_does_not_imply_a_uniform_sector_gap</code> · Physical Review B pp. 2485–2487</span></div>
+      </section>
+
+      <section id="dispersion">
+        <div class="section-head"><span class="section-number">04</span><h2>Controlled structure-factor inputs produce the magneto-roton dispersion</h2></div>
+        <p class="lead">The numerical route adopts a Laughlin ground-state model at the selected filling. Monte Carlo and modified-HNC calculations supply the static structure factor, from which the projected structure factor is derived. The Coulomb projected oscillator strength is then evaluated.</p>
+
+        <div class="equation" id="eq-dispersion">
+          SMA collective energy(q)
+          = evaluated projected oscillator strength(q)
+          / derived projected structure factor(q)
+          <br>
+          → finite direct gap + deep finite-momentum magneto-roton minimum.
+          <span class="condition">controlled numerical result conditional on the adopted ground-state and structure-factor inputs</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>The minimum tracks a peak in the projected structure factor and is compared with finite-system diagonalization. The selected density mode absorbs 98/100 of the actual oscillator strength, leaving 2/100 in another visible mode; neither exact saturation nor identification of a density-dark lowest excitation follows. When excitation energies differ, the ordinary spectral-weight fraction 49/50 and oscillator-strength fraction 49/51 are demonstrably different. The direct-gap discrepancy is recorded as about 20 percent rather than hidden.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Magneto-roton dispersion theorem</span><span class="status approximation">controlled structure-factor numerics</span></div><p>The qualified gap result and supplied numerical calculation establish the finite SMA direct gap, deep minimum, and stated strength concentration.</p><span class="source-anchor"><code>structure_factor_calculation_establishes_magneto_roton_dispersion</code> · Physical Review B pp. 2487–2489</span></div>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">05</span><h2>Continuity explains accuracy while crystal and exciton pictures remain qualified</h2></div>
+        <h3>Automatic continuity and crystal precursor</h3>
+        <p class="lead">Within the lowest Landau level, the current is automatically divergence free and the projected slow drift current is recovered. The paper's supplied interpretation says this automatic continuity explains the SMA's accuracy. It also interprets the magneto-roton minimum as a precursor of crystallization and describes the Wigner transition as weakly first order in mean field.</p>
+
+        <p>Two qualifications are retained: roton softening alone does not prove the transition point, and a two-roton state may lie below the zero-momentum single-mode state.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Accuracy and crystal-interpretation theorem</span><span class="status interpretation">continuity calculation + qualified interpretation</span></div><p>The dispersion and downstream calculation establish the continuity explanation and precursor reading while preserving the non-proof of a transition point.</p><span class="source-anchor"><code>continuity_and_comparison_establish_accuracy_and_crystal_interpretation</code> · Physical Review B pp. 2488–2490</span></div>
+
+        <h3>Large wave vector</h3>
+        <p>At large wave vector, the SMA variational energy is explicitly not accurate. The same density quotient nevertheless remains the exact first moment of the response and is calculated from the cohesive energy. The density-wave state is said to cross over to a quasiparticle exciton, but locating that crossover at the roton minimum is an assumption; the exciton energy is an estimate.</p>
+
+        <div class="equation" id="eq-large-q">
+          large q: SMA energy not accurate,
+          <br>
+          density quotient = exact first moment,
+          <br>
+          assumed crossover near the roton minimum
+          → estimated quasiparticle–exciton energy.
+          <span class="condition">exact spectral moment and approximate state interpretation are distinct outputs</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Large-wave-vector scope theorem</span><span class="status approximation">exact first moment + assumed crossover</span></div><p>The accuracy result and large-q calculation retain failure of SMA accuracy, exactness of the first moment, and the assumed crossover location.</p><span class="source-anchor"><code>large_wave_vector_calculation_establishes_scope</code> · Physical Review B pp. 2490–2491</span></div>
+
+        <h3>Finite thickness and disorder</h3>
+        <p>The finite-thickness interaction is calculated and reduces the collective gap. The disorder model does not completely explain the gap discrepancy. Wigner-glass preemption is proposed as a possible scenario, not established as the resolution.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Experimental-scope theorem</span><span class="status open">thickness calculation + unresolved disorder</span></div><p>The large-q result and experimental calculation establish gap softening while preserving the incomplete disorder account.</p><span class="source-anchor"><code>thickness_and_disorder_establish_experimental_scope</code> · Physical Review B pp. 2491–2492</span></div>
+      </section>
+
+      <section id="response">
+        <div class="section-head"><span class="section-number">06</span><h2>The dispersion independently supports static-response predictions</h2></div>
+        <p class="lead">This route branches directly from the established magneto-roton dispersion. Within the SMA it calculates the dynamic structure factor and a static susceptibility from the projected structure factor and trial energy. The susceptibility peaks at the magneto-roton wave vector.</p>
+
+        <div class="equation" id="eq-response">
+          projected structure factor + SMA trial energy
+          → dynamic structure factor and static susceptibility,
+          <br>
+          susceptibility peak at magneto-roton momentum
+          → impurity-induced charge oscillation and relaxation energy comparison.
+          <span class="condition">the ac-conductivity calculation is explicitly not completed</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>The susceptibility also yields an impurity charge oscillation, and the associated relaxation energy agrees with numerics. The route records rather than fills the missing ac-conductivity calculation.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Static-response theorem</span><span class="status approximation">SMA calculation + deferred extension</span></div><p>The dispersion and response calculation establish susceptibility and impurity-response outputs together with the explicit absence of completed ac conductivity.</p><span class="source-anchor"><code>sma_response_calculation_establishes_response_predictions</code> · Physical Review B pp. 2492–2493</span></div>
+      </section>
+
+      <section id="shared">
+        <div class="section-head"><span class="section-number">07</span><h2>The rigorous bound is realized in a shared momentum-resolved framework</h2></div>
+        <p class="lead">The paper maps its selected description, system, ground state, momentum, projected density mode, trial state, projected structure factor, oscillator strength, trial energy, and lowest-sector energy into a shared variational model. The source structural adapter executes the unprojected diagnosis, projected construction, and projected energy calculation in paper order. A typed source relation records that the route is specifically the lowest-Landau-level projected density-mode/oscillator-strength derivation. A separate compatibility adapter retains the paper semantics definitionally and accepts only the terminal established projected bound.</p>
+
+        <p>The shared route reconstructs exactly the rigorous core: valid system and ground state; nonzero momentum and density mode; a nonzero normalized orthogonal trial state in the sector; nonzero norm weight; calculated numerator; quotient energy; selected lowest energy; and variational upper bound. It does not import the later gap, numerical dispersion, crystal, large-q, disorder, or response claims.</p>
+
+        <div class="equation" id="eq-shared">
+          Hall setup + unprojected diagnosis + projected construction
+          + projected energy calculation
+          → direct structural explanation of the selected bound;
+          terminal certified outputs separately → established shared bound.
+          <span class="condition">single-mode saturation remains a separate optional relation in the shared context</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>Theory/model grounding is another independent input: the selected ground state, nonzero momentum, and projected density mode must form an inhabited setup; the projected single-mode theory must use that selected model; the model must represent the fractional quantum Hall liquid; and each shared claim must transfer to theory and world. Combining the established bound with these setup-bounded bridges produces the grounded bound and transfers every shared claim.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Source-derived structural explanation</span><span class="status deduction">three ordered source calculations</span></div><p>The source theorem diagnoses why the unprojected mode misses the intra-level sector, constructs the projected trial, calculates the projected quotient, and directly realizes the structural explanation without consuming a terminal bound. The terminal compatibility theorem separately reconstructs the same explanation from certified outputs.</p><span class="source-anchor"><code>gmp_source_inputs_realize_structural_sector_bound_explanation</code> · <code>projected_sma_realizes_structural_sector_bound_explanation</code> · Physical Review B pp. 2482, 2484-2485</span></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Typed derivational provenance</span><span class="status deduction">lowest-Landau-level projection</span></div><p>The source-sensitive theorem requires <code>lowestLandauLevelProjectedDensityModeOscillatorStrength</code> to obtain from the Hall setup, unprojected diagnosis, projected construction, and projected-energy calculation. The common upper-bound endpoint and ordinary explanation do not identify this projected route.</p><span class="source-anchor"><code>gmpMomentumResolvedVariationalDerivationObtains</code> · <code>gmp_source_inputs_make_shared_variational_route_applicable</code> · <code>lowest_landau_level_projected_density_mode_realizes_source_structural_sector_bound_explanation</code></span></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Shared variational and grounding theorems</span><span class="status deduction">terminal compatibility + setup-bounded grounding</span></div><p>The local terminal projected bound establishes the output-led shared bound and its nonvacuity without replaying any source-facing calculation contract; the paper-to-shared projected-mode setup and separate theory/world bridges ground it; and the grounded result transfers every shared claim.</p><span class="source-anchor"><code>paper_inputs_make_shared_ground_state_momentum_setup</code> · <code>projected_sma_realizes_shared_momentum_bound</code> · <code>projected_sma_exhibits_nonvacuous_shared_momentum_bound</code> · <code>variational_model_inputs_establish_shared_grounding</code> · <code>local_projected_sma_establishes_grounded_shared_bound</code> · <code>grounded_gmp_bound_transfers_every_shared_claim</code></span></div>
+
+        <p>Finally, <code>all_routes_establish_complete_scoped_result</code> conjoins the seven substantive results. The audit theorem <code>complete_result_retains_gap_and_large_momentum_qualifications</code> extracts three negations from that conjunction: the small-momentum argument does not prove an exact gap, the SMA energy is not accurate at large wave vector, and disorder does not completely explain the gap discrepancy.</p>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Concept links resolve to these paper-local meanings.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-setup" data-concept-definition><h3>Fractional Hall setup</h3><p>A correlated, fractionally filled, high-field lowest-Landau-level liquid with selected ground state, nonzero momentum, and density mode.</p><span class="source-anchor"><code>FractionalHallSetup</code></span></article>
+          <article class="concept-entry" id="concept-unprojected" data-concept-definition><h3>Unprojected diagnosis</h3><p>The ordinary density wave mostly leaves the lowest Landau level and targets the cyclotron sector.</p><span class="source-anchor"><code>UnprojectedSMADiagnosis</code></span></article>
+          <article class="concept-entry" id="concept-projected" data-concept-definition><h3>Projected single-mode state</h3><p>A nonzero normalized definite-momentum trial state built from the projected density mode and admitted to the intra-level sector, with equation (4.13)'s value-level closed commutator retained separately.</p><span class="source-anchor"><code>ProjectedSingleModeConstruction</code> · <code>PrintedEquationFourThirteenProjectedDensityAlgebra</code></span></article>
+          <article class="concept-entry" id="concept-bound" data-concept-definition><h3>Fixed-momentum variational bound</h3><p>The positive-denominator equation-(4.19) projected oscillator-strength/structure-factor quotient as an upper bound on the lowest excitation in the same momentum sector.</p><span class="source-anchor"><code>EstablishedProjectedVariationalBound</code> · <code>PrintedEquationFourNineteenProjectedEnergyRatio</code></span></article>
+          <article class="concept-entry" id="concept-gap" data-concept-definition><h3>Qualified gap condition</h3><p>Quartic structure-factor behavior that is necessary generally and sufficient only within the SMA.</p><span class="source-anchor"><code>EstablishedQualifiedGapCondition</code></span></article>
+          <article class="concept-entry" id="concept-roton" data-concept-definition><h3>Magneto-roton dispersion</h3><p>The controlled SMA dispersion with finite direct gap, deep finite-momentum minimum, and concentrated oscillator strength.</p><span class="source-anchor"><code>EstablishedMagnetoRotonDispersion</code></span></article>
+          <article class="concept-entry" id="concept-crystal" data-concept-definition><h3>Crystal-precursor interpretation</h3><p>The qualified reading of the roton minimum as a precursor, without a proof of the transition point.</p><span class="source-anchor"><code>EstablishedAccuracyAndCrystalInterpretation</code></span></article>
+          <article class="concept-entry" id="concept-large" data-concept-definition><h3>Large-wave-vector scope</h3><p>Failure of SMA energy accuracy alongside an exact first moment and assumed quasiparticle–exciton crossover.</p><span class="source-anchor"><code>EstablishedLargeWaveVectorScope</code></span></article>
+          <article class="concept-entry" id="concept-experiment" data-concept-definition><h3>Experimental scope</h3><p>Finite-thickness gap reduction, incomplete disorder explanation, and proposed Wigner-glass preemption.</p><span class="source-anchor"><code>EstablishedExperimentalScope</code></span></article>
+          <article class="concept-entry" id="concept-response" data-concept-definition><h3>SMA response predictions</h3><p>Static susceptibility and impurity charge response with ac conductivity left incomplete.</p><span class="source-anchor"><code>EstablishedResponsePredictions</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared variational model</h3><p>The reusable momentum-resolved representation of the projected trial-state upper bound.</p><span class="source-anchor"><code>sharedVariationalModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Route inventory and formal provenance</h2></div>
+        <p>The source map declares eight routes and twenty-two semantic claims. Its variational route makes the certified unprojected diagnosis, printed projected-density algebra, certified projected construction, and printed energy quotient explicit between their source-facing calculations. Coverage interprets every source atom, certifies each route under its transitive dependencies, and proves the route realization exhaustive.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Projected variational bound</td><td>—</td><td>Fixed-momentum intra-level upper bound</td><td><span class="status paper-derivation">paper derivation</span></td></tr>
+          <tr><td>Long-wavelength gap condition</td><td>Variational bound</td><td>Necessary and SMA-sufficient quartic condition</td><td><span class="status interpretation">qualified interpretation</span></td></tr>
+          <tr><td>Magneto-roton dispersion</td><td>Gap condition</td><td>Finite SMA gap and deep roton minimum</td><td><span class="status approximation">controlled numerics</span></td></tr>
+          <tr><td>Accuracy and crystal interpretation</td><td>Dispersion</td><td>Continuity explanation and qualified precursor</td><td><span class="status interpretation">interpretive inference</span></td></tr>
+          <tr><td>Large-wave-vector scope</td><td>Accuracy interpretation</td><td>Exact first moment and approximate crossover</td><td><span class="status approximation">controlled approximation</span></td></tr>
+          <tr><td>Finite thickness and disorder</td><td>Large-q scope</td><td>Thickness reduction and unresolved disorder</td><td><span class="status open">open obligation</span></td></tr>
+          <tr><td>Linear response</td><td>Dispersion</td><td>Qualified static and impurity predictions</td><td><span class="status approximation">controlled SMA response</span></td></tr>
+          <tr><td>Complete scoped result</td><td>All seven routes</td><td>Full conjunction with qualifications</td><td><span class="status interpretation">scoped synthesis</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Variational bound · <code>projected_variational_bound_route_is_semantically_realized</code></summary><div>Certifies setup, the direct unprojected diagnosis, equation (4.13)'s projected algebra, the direct projected construction, energy calculation, equation (4.19)'s quotient, and upper-bound output.</div></details>
+        <details><summary>Gap condition · <code>long_wavelength_gap_route_is_semantically_realized</code></summary><div>Consumes the bound certificate and certifies every small-momentum qualification.</div></details>
+        <details><summary>Dispersion · <code>magneto_roton_dispersion_route_is_semantically_realized</code></summary><div>Consumes bound and gap dependencies and certifies the controlled numerical result.</div></details>
+        <details><summary>Accuracy and crystal picture · <code>accuracy_and_crystal_route_is_semantically_realized</code></summary><div>Consumes the dispersion chain and certifies the continuity and qualified interpretation result.</div></details>
+        <details><summary>Large wave vector · <code>large_wave_vector_route_is_semantically_realized</code></summary><div>Consumes the accuracy chain and certifies failure of SMA accuracy, exact first moment, and assumed crossover.</div></details>
+        <details><summary>Finite thickness and disorder · <code>finite_thickness_and_disorder_route_is_semantically_realized</code></summary><div>Consumes the large-q chain and certifies finite-thickness reduction and unresolved disorder scope.</div></details>
+        <details><summary>Linear response · <code>linear_response_route_is_semantically_realized</code></summary><div>Branches from the dispersion and certifies static susceptibility, impurity response, and deferred ac conductivity.</div></details>
+        <details><summary>Complete result · <code>complete_scoped_result_route_is_semantically_realized</code></summary><div>Consumes all seven route certificates and substantive outputs and certifies the complete conjunction.</div></details>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify graph structure. <code>printed_projected_formula_steps_apply_exact_calculation_inputs</code> fixes both formula-retention edges, and <code>route_semantic_realization_is_exhaustive</code> covers all eight routes. Status audits preserve paper derivation in the bound, interpretive restriction in the gap condition, controlled approximation in the dispersion, and an open obligation in experimental scope. The staged theorem <code>vacuous_gmp_calculations_do_not_establish_the_physics</code> still prevents nine implication-shaped contracts from creating physics without their predecessors. Actual complex matrices, Gaussian cyclotron subtraction, nonnegative three-state spectral measures, and a momentum-indexed dark branch additionally supply the substantive physical distinctions below.</p>
+          <table>
+            <caption class="table-caption">Twenty independently inhabited physical-fidelity boundaries</caption>
+            <thead><tr><th>Available premise</th><th>Unsupported conclusion</th></tr></thead>
+            <tbody>
+              <tr><td>Vacuous unprojected-diagnosis implication</td><td>A real fractional-Hall setup</td></tr>
+              <tr><td>Vacuous projected-construction implication</td><td>An actual projected trial state</td></tr>
+              <tr><td>Vacuous energy-calculation implication</td><td>The projected energy result</td></tr>
+              <tr><td>Vacuous gap-calculation implication</td><td>A qualified small-momentum result</td></tr>
+              <tr><td>Vacuous response-calculation implication</td><td>An actual response prediction</td></tr>
+              <tr><td>A named closed projected-density algebra</td><td>Printed equation (4.13)</td></tr>
+              <tr><td>A named projected energy ratio</td><td>Printed equation (4.19)</td></tr>
+              <tr><td>Commuting density matrices</td><td>The nonzero projected-density commutator</td></tr>
+              <tr><td>The reversed matrix product order</td><td>The original commutator sign</td></tr>
+              <tr><td>Two nonzero collinear momenta</td><td>A nonzero projected commutator coefficient</td></tr>
+              <tr><td>A positive ordinary structure factor</td><td>The cyclotron-subtracted projected structure factor</td></tr>
+              <tr><td>Correct subtraction at a filled Landau level</td><td>Positive projected density response</td></tr>
+              <tr><td>Positive reported zeroth and first moments</td><td>A nonnegative density spectral measure</td></tr>
+              <tr><td>Zero projected structure factor and strength</td><td>A defined variational energy quotient</td></tr>
+              <tr><td>An exact density first moment equal to 2</td><td>Equality with the actual lowest sector energy 1</td></tr>
+              <tr><td>An actual lower sector excitation</td><td>Nonzero coupling to density response</td></tr>
+              <tr><td>98 percent oscillator-strength concentration</td><td>Complete single-mode saturation</td></tr>
+              <tr><td>Equality with one visible collective energy</td><td>Complete single-mode saturation</td></tr>
+              <tr><td>The normalized static-weight fraction 49/50</td><td>The energy-weighted strength fraction 49/51</td></tr>
+              <tr><td>Quartic visible moments and constant first moment</td><td>A uniform positive gap against density-dark states</td></tr>
+            </tbody>
+          </table>
+          <span class="source-anchor"><code>physical_projected_density_matrices_realize_noncommuting_source_algebra</code> · <code>physical_projection_subtracts_the_exact_cyclotron_structure_factor</code> · <code>physical_projected_spectral_measure_realizes_source_moments</code> · <code>density_dark_lowest_excitation_evades_projected_response</code> · <code>ninety_eight_percent_strength_does_not_saturate_single_mode</code> · <code>static_spectral_weight_is_not_oscillator_strength_fraction</code> · <code>quartic_visible_response_does_not_imply_a_uniform_sector_gap</code></span>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>S. M. Girvin, A. H. MacDonald, and P. M. Platzman, <em>Magneto-roton theory of collective excitations in the fractional quantum Hall effect</em>, Physical Review B 33 (1986), 2481–2494. Page, section, equation, and figure locators above are recorded in <code>SourceMap.lean</code>.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (58)</h3>
+            <p class="identifier-run"><code>perpendicular_momenta_have_nonzero_source_commutator_coefficient</code><span aria-hidden="true"> · </span><code>physical_projected_density_matrices_realize_noncommuting_source_algebra</code><span aria-hidden="true"> · </span><code>commuting_density_operators_do_not_realize_projected_source_algebra</code><span aria-hidden="true"> · </span><code>collinear_momenta_have_zero_projected_density_commutator_coefficient</code><span aria-hidden="true"> · </span><code>reversing_projected_density_order_changes_the_source_commutator_sign</code><span aria-hidden="true"> · </span><code>spectral_first_moment_upper_bounds_lowest_sector_energy</code><span aria-hidden="true"> · </span><code>single_mode_saturation_makes_the_density_first_moment_exact</code><span aria-hidden="true"> · </span><code>gapless_dark_spectrum_has_exact_zeroth_and_first_moments</code><span aria-hidden="true"> · </span><code>gapless_dark_spectrum_realizes_source_spectral_representation</code><span aria-hidden="true"> · </span><code>physical_projected_spectral_measure_realizes_source_moments</code><span aria-hidden="true"> · </span><code>exact_first_moment_need_not_equal_lowest_sector_excitation</code><span aria-hidden="true"> · </span><code>density_dark_lowest_excitation_evades_projected_response</code><span aria-hidden="true"> · </span><code>ninety_eight_percent_strength_does_not_saturate_single_mode</code><span aria-hidden="true"> · </span><code>exact_collective_energy_does_not_imply_single_mode_saturation</code><span aria-hidden="true"> · </span><code>positive_reported_moments_do_not_supply_nonnegative_spectral_weights</code><span aria-hidden="true"> · </span><code>zero_density_response_does_not_define_a_projected_energy_quotient</code><span aria-hidden="true"> · </span><code>static_spectral_weight_is_not_oscillator_strength_fraction</code><span aria-hidden="true"> · </span><code>quartic_visible_response_does_not_imply_a_uniform_sector_gap</code><span aria-hidden="true"> · </span><code>actual_density_spectral_moments_match_shared_hall_readout</code><span aria-hidden="true"> · </span><code>physical_projection_subtracts_the_exact_cyclotron_structure_factor</code><span aria-hidden="true"> · </span><code>unprojected_structure_factor_is_not_the_projected_structure_factor</code><span aria-hidden="true"> · </span><code>filled_landau_level_has_no_positive_projected_density_response</code><span aria-hidden="true"> · </span><code>actual_landau_projection_matches_shared_hall_readout</code><span aria-hidden="true"> · </span><code>projected_single_mode_construction_retains_equation_four_thirteen</code><span aria-hidden="true"> · </span><code>established_projected_construction_retains_noncommuting_density_matrices</code><span aria-hidden="true"> · </span><code>established_projected_construction_retains_cyclotron_subtraction</code><span aria-hidden="true"> · </span><code>projected_energy_calculation_retains_equation_four_nineteen</code><span aria-hidden="true"> · </span><code>established_variational_bound_retains_actual_density_spectral_moments</code><span aria-hidden="true"> · </span><code>established_variational_bound_controls_lowest_spectral_excitation</code><span aria-hidden="true"> · </span><code>established_dispersion_retains_source_oscillator_strength_concentration</code><span aria-hidden="true"> · </span><code>established_dispersion_does_not_claim_single_mode_saturation</code><span aria-hidden="true"> · </span><code>momentum_resolved_variational_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>paper_inputs_make_shared_ground_state_momentum_setup</code><span aria-hidden="true"> · </span><code>unprojected_density_mode_establishes_projection_diagnosis</code><span aria-hidden="true"> · </span><code>lowest_landau_level_projection_establishes_projected_trial</code><span aria-hidden="true"> · </span><code>projection_and_energy_calculation_establish_variational_bound</code><span aria-hidden="true"> · </span><code>gmp_source_inputs_make_shared_variational_route_applicable</code><span aria-hidden="true"> · </span><code>gmp_source_inputs_realize_structural_sector_bound_explanation</code><span aria-hidden="true"> · </span><code>lowest_landau_level_projected_density_mode_realizes_source_structural_sector_bound_explanation</code><span aria-hidden="true"> · </span><code>projected_sma_realizes_shared_momentum_bound</code><span aria-hidden="true"> · </span><code>projected_sma_exhibits_nonvacuous_shared_momentum_bound</code><span aria-hidden="true"> · </span><code>projected_sma_realizes_structural_sector_bound_explanation</code><span aria-hidden="true"> · </span><code>projected_bound_and_small_momentum_calculation_establish_gap_condition</code><span aria-hidden="true"> · </span><code>structure_factor_calculation_establishes_magneto_roton_dispersion</code><span aria-hidden="true"> · </span><code>continuity_and_comparison_establish_accuracy_and_crystal_interpretation</code><span aria-hidden="true"> · </span><code>large_wave_vector_calculation_establishes_scope</code><span aria-hidden="true"> · </span><code>thickness_and_disorder_establish_experimental_scope</code><span aria-hidden="true"> · </span><code>sma_response_calculation_establishes_response_predictions</code><span aria-hidden="true"> · </span><code>vacuous_gmp_calculations_do_not_establish_the_physics</code><span aria-hidden="true"> · </span><code>named_projected_density_algebra_does_not_supply_equation_four_thirteen</code><span aria-hidden="true"> · </span><code>named_projected_energy_ratio_does_not_supply_equation_four_nineteen</code><span aria-hidden="true"> · </span><code>variational_model_inputs_establish_shared_grounding</code><span aria-hidden="true"> · </span><code>established_bound_and_model_inputs_establish_grounded_shared_bound</code><span aria-hidden="true"> · </span><code>local_projected_sma_establishes_grounded_shared_bound</code><span aria-hidden="true"> · </span><code>grounded_gmp_bound_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>all_routes_establish_complete_scoped_result</code><span aria-hidden="true"> · </span><code>complete_result_retains_upper_bound_without_exactness</code><span aria-hidden="true"> · </span><code>complete_result_retains_gap_and_large_momentum_qualifications</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (10)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>projected_variational_bound_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>long_wavelength_gap_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>magneto_roton_dispersion_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>accuracy_and_crystal_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>large_wave_vector_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>finite_thickness_and_disorder_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>linear_response_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_scoped_result_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (15)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>routes_have_exact_dependency_closure</code><span aria-hidden="true"> · </span><code>routes_expose_only_terminal_outputs</code><span aria-hidden="true"> · </span><code>early_source_inputs_and_contracts_are_premise_free</code><span aria-hidden="true"> · </span><code>late_source_contracts_are_premise_free</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>printed_projected_formula_steps_apply_exact_calculation_inputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>variational_bound_retains_paper_derivation</code><span aria-hidden="true"> · </span><code>gap_condition_retains_interpretive_qualification</code><span aria-hidden="true"> · </span><code>dispersion_retains_controlled_approximations</code><span aria-hidden="true"> · </span><code>experimental_scope_retains_open_obligation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (22)</h3>
+            <p class="identifier-run"><code>fractionalHallSetup</code><span aria-hidden="true"> · </span><code>unprojectedSMADiagnosis</code><span aria-hidden="true"> · </span><code>establishedUnprojectedSMADiagnosis</code><span aria-hidden="true"> · </span><code>projectedSingleModeConstruction</code><span aria-hidden="true"> · </span><code>printedEquationFourThirteenProjectedDensityAlgebra</code><span aria-hidden="true"> · </span><code>establishedProjectedSingleModeConstruction</code><span aria-hidden="true"> · </span><code>projectedEnergyCalculation</code><span aria-hidden="true"> · </span><code>printedEquationFourNineteenProjectedEnergyRatio</code><span aria-hidden="true"> · </span><code>establishedProjectedVariationalBound</code><span aria-hidden="true"> · </span><code>longWavelengthGapCalculation</code><span aria-hidden="true"> · </span><code>establishedQualifiedGapCondition</code><span aria-hidden="true"> · </span><code>structureFactorNumericalCalculation</code><span aria-hidden="true"> · </span><code>establishedMagnetoRotonDispersion</code><span aria-hidden="true"> · </span><code>backflowAndInterpretationCalculation</code><span aria-hidden="true"> · </span><code>establishedAccuracyAndCrystalInterpretation</code><span aria-hidden="true"> · </span><code>largeWaveVectorCalculation</code><span aria-hidden="true"> · </span><code>establishedLargeWaveVectorScope</code><span aria-hidden="true"> · </span><code>finiteThicknessAndDisorderCalculation</code><span aria-hidden="true"> · </span><code>establishedExperimentalScope</code><span aria-hidden="true"> · </span><code>linearResponseCalculation</code><span aria-hidden="true"> · </span><code>establishedResponsePredictions</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (22)</h3>
+            <p class="identifier-run"><code>setup</code><span aria-hidden="true"> · </span><code>unprojectedDiagnosis</code><span aria-hidden="true"> · </span><code>unprojectedResult</code><span aria-hidden="true"> · </span><code>projectedConstruction</code><span aria-hidden="true"> · </span><code>projectedAlgebraFormula</code><span aria-hidden="true"> · </span><code>projectedConstructionResult</code><span aria-hidden="true"> · </span><code>projectedEnergy</code><span aria-hidden="true"> · </span><code>projectedEnergyRatioFormula</code><span aria-hidden="true"> · </span><code>variationalBound</code><span aria-hidden="true"> · </span><code>gapCalculation</code><span aria-hidden="true"> · </span><code>gapCondition</code><span aria-hidden="true"> · </span><code>numericalCalculation</code><span aria-hidden="true"> · </span><code>dispersion</code><span aria-hidden="true"> · </span><code>accuracyCalculation</code><span aria-hidden="true"> · </span><code>accuracyInterpretation</code><span aria-hidden="true"> · </span><code>largeWaveVectorCalculation</code><span aria-hidden="true"> · </span><code>largeWaveVectorScope</code><span aria-hidden="true"> · </span><code>experimentalCalculation</code><span aria-hidden="true"> · </span><code>experimentalScope</code><span aria-hidden="true"> · </span><code>responseCalculation</code><span aria-hidden="true"> · </span><code>responsePredictions</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (22)</h3>
+            <p class="identifier-run"><code>stateFractionalHallSetup</code><span aria-hidden="true"> · </span><code>diagnoseUnprojectedSMA</code><span aria-hidden="true"> · </span><code>deriveUnprojectedSMADiagnosis</code><span aria-hidden="true"> · </span><code>constructProjectedSingleMode</code><span aria-hidden="true"> · </span><code>retainProjectedDensityAlgebraFormula</code><span aria-hidden="true"> · </span><code>deriveProjectedSingleModeConstruction</code><span aria-hidden="true"> · </span><code>calculateProjectedEnergy</code><span aria-hidden="true"> · </span><code>retainProjectedEnergyRatioFormula</code><span aria-hidden="true"> · </span><code>deriveVariationalBound</code><span aria-hidden="true"> · </span><code>calculateLongWavelengthGapCondition</code><span aria-hidden="true"> · </span><code>deriveQualifiedGapCondition</code><span aria-hidden="true"> · </span><code>calculateStructureFactorDispersion</code><span aria-hidden="true"> · </span><code>deriveMagnetoRotonDispersion</code><span aria-hidden="true"> · </span><code>calculateContinuityAndCrystalInterpretation</code><span aria-hidden="true"> · </span><code>deriveAccuracyAndCrystalInterpretation</code><span aria-hidden="true"> · </span><code>calculateLargeWaveVectorLimit</code><span aria-hidden="true"> · </span><code>deriveLargeWaveVectorScope</code><span aria-hidden="true"> · </span><code>calculateFiniteThicknessAndDisorder</code><span aria-hidden="true"> · </span><code>deriveExperimentalScope</code><span aria-hidden="true"> · </span><code>calculateLinearResponse</code><span aria-hidden="true"> · </span><code>deriveResponsePredictions</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (8)</h3>
+            <p class="identifier-run"><code>projectedVariationalBound</code><span aria-hidden="true"> · </span><code>longWavelengthGapCondition</code><span aria-hidden="true"> · </span><code>magnetoRotonDispersion</code><span aria-hidden="true"> · </span><code>accuracyAndCrystalInterpretation</code><span aria-hidden="true"> · </span><code>largeWaveVectorScope</code><span aria-hidden="true"> · </span><code>finiteThicknessAndDisorder</code><span aria-hidden="true"> · </span><code>linearResponse</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (8)</h3>
+            <p class="identifier-run"><code>lowestLandauLevelDensityModeBound</code><span aria-hidden="true"> · </span><code>necessaryAndSMASufficientGapCondition</code><span aria-hidden="true"> · </span><code>controlledStructureFactorNumerics</code><span aria-hidden="true"> · </span><code>automaticContinuityAndCrystalPrecursor</code><span aria-hidden="true"> · </span><code>exactFirstMomentAndAssumedExcitonCrossover</code><span aria-hidden="true"> · </span><code>finiteThicknessCorrectionAndOpenDisorder</code><span aria-hidden="true"> · </span><code>smabasedStaticResponse</code><span aria-hidden="true"> · </span><code>completePaperAssessment</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="projectedVariationalBound">
+        <h3 data-route-field="identifier"><code>projectedVariationalBound</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>lowestLandauLevelDensityModeBound</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFractionalHallSetup</code>, <code>diagnoseUnprojectedSMA</code>, <code>deriveUnprojectedSMADiagnosis</code>, <code>constructProjectedSingleMode</code>, <code>retainProjectedDensityAlgebraFormula</code>, <code>deriveProjectedSingleModeConstruction</code>, <code>calculateProjectedEnergy</code>, <code>retainProjectedEnergyRatioFormula</code>, <code>deriveVariationalBound</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>variationalBound</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="longWavelengthGapCondition">
+        <h3 data-route-field="identifier"><code>longWavelengthGapCondition</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>necessaryAndSMASufficientGapCondition</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>projectedVariationalBound</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateLongWavelengthGapCondition</code>, <code>deriveQualifiedGapCondition</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>gapCondition</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="magnetoRotonDispersion">
+        <h3 data-route-field="identifier"><code>magnetoRotonDispersion</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>controlledStructureFactorNumerics</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>longWavelengthGapCondition</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateStructureFactorDispersion</code>, <code>deriveMagnetoRotonDispersion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>dispersion</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="accuracyAndCrystalInterpretation">
+        <h3 data-route-field="identifier"><code>accuracyAndCrystalInterpretation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>automaticContinuityAndCrystalPrecursor</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>magnetoRotonDispersion</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateContinuityAndCrystalInterpretation</code>, <code>deriveAccuracyAndCrystalInterpretation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>accuracyInterpretation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="largeWaveVectorScope">
+        <h3 data-route-field="identifier"><code>largeWaveVectorScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactFirstMomentAndAssumedExcitonCrossover</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>accuracyAndCrystalInterpretation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateLargeWaveVectorLimit</code>, <code>deriveLargeWaveVectorScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>largeWaveVectorScope</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="finiteThicknessAndDisorder">
+        <h3 data-route-field="identifier"><code>finiteThicknessAndDisorder</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>finiteThicknessCorrectionAndOpenDisorder</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>largeWaveVectorScope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateFiniteThicknessAndDisorder</code>, <code>deriveExperimentalScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>experimentalScope</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="linearResponse">
+        <h3 data-route-field="identifier"><code>linearResponse</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>smabasedStaticResponse</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>magnetoRotonDispersion</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateLinearResponse</code>, <code>deriveResponsePredictions</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>responsePredictions</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeScopedResult">
+        <h3 data-route-field="identifier"><code>completeScopedResult</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>projectedVariationalBound</code>, <code>longWavelengthGapCondition</code>, <code>magnetoRotonDispersion</code>, <code>accuracyAndCrystalInterpretation</code>, <code>largeWaveVectorScope</code>, <code>finiteThicknessAndDisorder</code>, <code>linearResponse</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates checked Lean content into physics prose while preserving twenty-two claims, noncommuting projected-density matrices, exact Gaussian cyclotron subtraction, positive spectral zeroth and first moments, the rigorous variational inequality, 98-percent-versus-exact saturation, quartic visible response with an arbitrarily soft dark branch, twenty independent physical countermodels, controlled numerical inputs, unresolved disorder, deferred conductivity, and independent theory/world grounding.<div class="footer-files"><a href="../../PhysicsLogic/Papers/GirvinMacDonaldPlatzman1986.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/GirvinMacDonaldPlatzman1986/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/GirvinMacDonaldPlatzman1986/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-setup","label":"Setup: fractional Hall liquid","terms":["fractional Hall setup","fractionally filled electron system","homogeneous and isotropic liquid"]},
+      {"target":"concept-unprojected","label":"Diagnosis: ordinary density wave","terms":["unprojected diagnosis","ordinary density-wave state","cyclotron sector"]},
+      {"target":"concept-projected","label":"Construction: projected trial","terms":["projected single-mode state","projected density mode","lowest-Landau-level projection","closed projected-density algebra","PrintedEquationFourThirteenProjectedDensityAlgebra"]},
+      {"target":"concept-bound","label":"Theorem: variational bound","terms":["fixed-momentum variational bound","rigorous upper bound","projected oscillator-strength/structure-factor quotient","PrintedEquationFourNineteenProjectedEnergyRatio"]},
+      {"target":"concept-gap","label":"Condition: qualified gap","terms":["qualified gap condition","quartic structure-factor behavior","SMA sufficiency","exact many-body gap"]},
+      {"target":"concept-roton","label":"Result: magneto-roton dispersion","terms":["magneto-roton dispersion","magneto-roton minimum","finite SMA direct gap","98 percent"]},
+      {"target":"concept-crystal","label":"Interpretation: crystal precursor","terms":["crystal-precursor interpretation","precursor of crystallization","Wigner transition","two-roton state"]},
+      {"target":"concept-large","label":"Scope: large wave vector","terms":["large-wave-vector scope","large wave vector","exact first moment","quasiparticle exciton"]},
+      {"target":"concept-experiment","label":"Scope: thickness and disorder","terms":["experimental scope","finite-thickness gap reduction","disorder discrepancy","Wigner-glass preemption"]},
+      {"target":"concept-response","label":"Prediction: response","terms":["SMA response predictions","static susceptibility","impurity charge oscillation","ac conductivity"]},
+      {"target":"concept-shared","label":"Framework: shared bound","terms":["shared variational model","shared momentum-resolved framework","theory/model grounding"]},
+      {"target":"eq-algebra","label":"Equation 1a: projected density algebra","terms":["projected density commutator","magnetic length one","rho-bar(k+q)"]},
+      {"target":"eq-trial","label":"Equation 1b: projected state","terms":["projected trial state","intra-level admissibility"]},
+      {"target":"eq-bound","label":"Equation 2: variational quotient","terms":["trial energy at momentum q","lowest intra-level excitation energy","denominator"]},
+      {"target":"eq-small-q","label":"Equation 3: quartic scaling","terms":["q⁴","finite first moment","small-momentum behavior"]},
+      {"target":"eq-dispersion","label":"Equation 4: SMA dispersion","terms":["SMA collective energy(q)","structure-factor inputs"]},
+      {"target":"eq-large-q","label":"Equation 5: large-q scope","terms":["SMA energy not accurate","assumed crossover"]},
+      {"target":"eq-response","label":"Equation 6: response","terms":["susceptibility peak","relaxation energy"]},
+      {"target":"eq-shared","label":"Equation 7: shared bound","terms":["norm, numerator, quotient","single-mode saturation"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

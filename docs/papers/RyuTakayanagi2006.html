@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Ryu and Takayanagi's 2006 holographic entanglement entropy paper.">
+  <title>Holographic Derivation of Entanglement Entropy from AdS/CFT — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260709a">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 150</span></div>
+      <p class="kicker">Formal reconstruction · reduced density matrices, the static minimal-area proposal, literal AdS₃ and BTZ interval formulas, exact AdS₃ agreement, thermal and massive checks, higher-dimensional area structure, qualitative coupling comparison, horizon entropy, and proposal scope</p>
+      <h1>Holographic Derivation of Entanglement Entropy from AdS/CFT</h1>
+      <p class="subtitle">A geometric entropy proposal tested across vacuum, thermal, massive, higher-dimensional, and black-hole settings—without promoting successful checks into a general proof</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> S. Ryu and T. Takayanagi</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.RyuTakayanagi2006</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">For a pure boundary state, the entropy of a region is defined from the reduced density matrix obtained by tracing over its complement. In a valid static holographic setup, the paper proposes that a static codimension-two surface anchored on the region boundary is selected by minimal area and that its area, with the stated gravitational normalization, gives the region entropy. The regulated AdS₃ vacuum branch now retains the Brown-Henneaux relation, a selected large-cutoff control, positive-factor cutoff matching, global-AdS₃ geodesic equation, and large-cutoff interval entropy formula before concluding exact agreement with the known CFT₂ entropy. The BTZ branch likewise retains the temperature dictionary, a selected small β/L control, positive-factor cutoff matching, thermal geodesic equation, and finite-temperature interval entropy formula; its massive-deformation companion remains a separate supplied calculation. Belt and disk surfaces in higher-dimensional AdS yield boundary-area ultraviolet divergences and cutoff-independent universal terms. A strong/free comparison retains only common scale dependence and rough coefficient agreement because the strong-coupling boundary entropy and exact coefficient are not established. At finite temperature, partial horizon wrapping supplies a thermal contribution, full wrapping recovers black-hole entropy, and a mixed-state region need not equal its complement. The final scope combines the exact AdS₃ check and qualitative comparison while explicitly denying a proof in all dimensions and a time-dependent covariant prescription.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">8 routes · 21 semantic claims · 21 sourced steps · 1 conjectural proposal · 2 retained low-dimensional formula families · 1 exact low-dimensional check · 2 additional low-dimensional checks · 1 higher-dimensional calculation · 1 controlled qualitative comparison · 1 finite-temperature interpretive route · 2 open scope obligations · 1 shared holographic-entropy adapter · 4 inherited-status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formalization first separates the boundary definition from the bulk rule. A pure total state and a partial trace determine the reduced state of a region, whose entropy is its von Neumann entropy. Independently, a holographic setup relates a boundary quantum field theory and classical anti-de Sitter gravity, a boundary region, its boundary, and an anchored codimension-two surface in a declared regime. The central minimal-area relation is then introduced as a proposal. It is not derived from anchoring, duality, or the entropy definition.</p>
+        <p>The proposal becomes predictive only after paper-local geometry calculations and normalizations are supplied. In regulated AdS₃ vacuum, the formalization retains the Brown-Henneaux central-charge relation, an explicit large-cutoff lower-bound witness, a positive-factor radial-to-UV cutoff map, the global-AdS₃ geodesic equation, and both large-cutoff entropy expressions before the area calculation implies exact agreement with the known boundary entropy. The BTZ branch separately retains its temperature dictionary, an explicit upper-bound witness for β/L ≪ 1, positive-factor cutoff map, thermal geodesic equation, and finite-temperature entropy expression; the massive-deformation result remains its own supplied calculation. In higher dimensions, belt and disk areas give entropies with boundary-area divergences and universal pieces. A separate controlled comparison finds the same scale dependence and rough coefficients as a free-theory estimate but explicitly lacks both a known strong-coupling boundary entropy and an exact coefficient check.</p>
+        <p>The finite-temperature route interprets surfaces that wrap part or all of a horizon: the first carries a thermal entropy contribution; the second yields black-hole entropy for the complete thermal system. The supplied calculation separately marks the total state as mixed and records that a belt entropy differs from that of its complement. The concluding route does not collect every successful check into a universal theorem. It retains exact AdS₃ agreement, the qualitative higher-dimensional comparison, failure of a proof for all dimensions, and absence of an established time-dependent covariant prescription.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every premise, equation, route, and qualifier below comes only from <code>RyuTakayanagi2006.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The universal static-area proposal and the geodesic, area, cutoff, boundary-formula, and comparison calculations enter as independent source contracts or direct calculation facts; only result steps apply them to selected setups or certified predecessor outputs. The primary Lean semantics retain both the reusable abstract bridge <code>entropyFromArea</code> and the printed value-level relation <code>entropy = area / (4 * newtonConstant)</code>. They also retain proposition-valued <code>VacuumGeodesicAndEntropyFormulaAt</code> and <code>ThermalBTZGeodesicAndEntropyFormulaAt</code> readouts; a countermodel shows that merely naming AdS₃ interval outputs does not supply either formula family.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#entropy-proposal">2 · Entropy and area rule</a>
+      <a href="#shared-bridge">3 · Shared bridge</a>
+      <a href="#ads3">4 · AdS₃ checks</a>
+      <a href="#higher">5 · Higher dimensions</a>
+      <a href="#finite-temperature">6 · Horizon entropy</a>
+      <a href="#scope">7 · Qualified scope</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>A proposal feeds five calculation branches, but only two enter the final scope theorem</h2></div>
+        <p class="lead dropcap">The first route supplies the regulated AdS₃ setup and the boundary definition of entanglement entropy. The second introduces the static minimal-area rule as a conjecture. From there the argument branches: an exact AdS₃ vacuum check; thermal and massive checks; higher-dimensional belt and disk calculations followed by a qualitative strong/free comparison; and a finite-temperature horizon interpretation. The final scope route depends on the exact vacuum check and qualitative comparison. Thermal, massive, and horizon results remain established routes, but are not conjuncts of <code>QualifiedProposalScope</code>.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>Entanglement setup</strong><span>pure state · reduced density matrix · von Neumann entropy · regulated AdS₃ holographic data</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node warning"><strong>Static minimal-area proposal</strong><span>anchored codimension-two surface · static · minimal · entropy from area · conjecture</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ four branches</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node conclusion"><strong>Exact AdS₃ vacuum check</strong><span>regulated geodesic reproduces known CFT₂ entropy</span></div></div>
+            <div class="route-branch"><div class="route-node mode"><strong>Thermal + massive checks</strong><span>BTZ interval and infrared cap reproduce boundary results</span></div></div>
+            <div class="route-branch"><div class="route-node entropy"><strong>Higher-dimensional areas</strong><span>belt and disk · area divergence · universal terms</span></div><div class="route-arrow" aria-hidden="true">↓</div><div class="route-node warning"><strong>Qualitative strong/free comparison</strong><span>same scale dependence · rough coefficient only</span></div></div>
+            <div class="route-branch"><div class="route-node extension"><strong>Finite-temperature horizon</strong><span>partial/full wrapping · thermal/black-hole entropy · mixed-state asymmetry</span></div></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">exact vacuum + qualitative comparison + open scope ↓</div>
+          <div class="route-node warning"><strong>Qualified proposal scope</strong><span>not proved in all dimensions · no time-dependent covariant prescription established</span></div>
+          <figcaption id="route-caption">Figure 1. Eight source-mapped routes. The scope theorem inherits the setup, proposal, and higher-dimensional dependencies needed for its two selected predecessors; it does not use the thermal/massive or finite-temperature outputs.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Statement</th><th>Status</th><th>Logical boundary</th></tr></thead><tbody>
+          <tr><td>Static minimal-area rule</td><td><span class="status conjecture">conjecture / proposal</span></td><td>Not derived from the holographic setup or entropy definition.</td></tr>
+          <tr><td>Regulated AdS₃ vacuum agreement</td><td><span class="status paper-derivation">exact check under supplied calculations</span></td><td>Exact equality in the selected low-dimensional regime.</td></tr>
+          <tr><td>Thermal, massive, and higher-dimensional setups</td><td><span class="status approximation">controlled approximation</span></td><td>Each remains tied to its declared geometry and regime.</td></tr>
+          <tr><td>Strong/free comparison</td><td><span class="status approximation">controlled qualitative comparison</span></td><td>Scale dependence and rough coefficient only; no exact strong-coupling coefficient.</td></tr>
+          <tr><td>Finite-temperature horizon conclusion</td><td><span class="status interpretation">interpretive inference</span></td><td>Area calculations are supplied; thermal and black-hole readings are retained as interpretation.</td></tr>
+          <tr><td>General and time-dependent validity</td><td><span class="status open">open obligations</span></td><td>No all-dimensional proof and no established covariant time-dependent prescription.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="entropy-proposal">
+        <div class="section-head"><span class="section-number">02</span><h2>The boundary entropy is defined first; the geometric rule is proposed second</h2></div>
+        <p class="lead">For a selected region A in a pure total state, the reduced density matrix is obtained by tracing over the complement. The region entropy is then identified with the von Neumann entropy of that reduced state.</p>
+
+        <div class="equation" id="eq-entanglement">
+          ρ<sub>A</sub> = Tr<sub>Ā</sub>(total state),
+          &nbsp;&nbsp; S(A) = S<sub>vN</sub>(ρ<sub>A</sub>).
+          <span class="condition">reader notation for <code>EntanglementEntropySetupAt</code>; no analytic trace-log formula is added</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>A holographic setup supplies valid boundary-QFT and classical-AdS descriptions in a selected regime, physical duality, the boundary region and its boundary, and an anchored codimension-two bulk surface. Minimality is not part of this setup. It enters only through the paper’s central proposal.</p>
+
+        <div class="equation conclusion" id="eq-area-proposal">
+          declared holographic setup for (A, ∂A, γ<sub>A</sub>) in the proposal’s static domain
+          → γ<sub>A</sub> static and minimal,
+          <br>
+          S(A) = entropyFromArea[Area(γ<sub>A</sub>)],
+          <br>
+          G<sub>N</sub> &gt; 0, Area(γ<sub>A</sub>) ≥ 0,
+          &nbsp; entropyMagnitude[S(A)] = areaMagnitude[Area(γ<sub>A</sub>)]/(4G<sub>N</sub>).
+          <span class="condition"><code>StaticMinimalAreaProposal</code> · <code>PrintedStaticAreaEntropyFormulaAt</code>; the abstract bridge and printed value formula are both retained</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="logic-note"><h3>Proposal, not theorem</h3><p><code>area_rule_retains_conjecture_status</code> follows the proposal through the source graph. Successful calculations instantiate the rule in selected regimes; they do not prove it for every region, dimension, or dynamical setting.</p></div>
+      </section>
+
+      <section id="shared-bridge">
+        <div class="section-head"><span class="section-number">03</span><h2>The paper-local proposal is connected to a reusable holographic-entropy calculation</h2></div>
+        <p class="lead">The primary Lean file builds a shared model from the selected boundary and bulk descriptions, region, boundary, surface, regime, area value, entropy value, validity relation, duality map, and entropy observables. This adapter changes vocabulary without adding a new physical premise.</p>
+
+        <p>The proposal supplies two bridges: the chosen surface is minimal, and its area determines the region entropy. A paper-local area calculation fixes the selected area value; a separate normalization fixes its entropy value. Setup, both bridges, the area calculation, and the normalization make the shared route applicable and establish holographic region entropy.</p>
+
+        <div class="equation conclusion" id="eq-shared">
+          holographic setup + conjectural surface-selection bridge
+          + conjectural area–entropy bridge
+          + selected area calculation + selected normalization
+          <br>
+          → established shared holographic region entropy.
+          <span class="condition"><code>rt_inputs_realize_selected_holographic_region_setup</code> · <code>proposal_realizes_shared_surface_selection</code> · <code>proposal_realizes_shared_area_entropy_bridge</code> · <code>rt_inputs_make_shared_holographic_entropy_calculation_applicable</code> · <code>rt_area_route_realizes_shared_holographic_region_entropy</code></span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>The explanation-facing adapter stays one stage earlier than the output-led entropy result. <code>rt_area_calculation_realizes_structural_holographic_entropy_explanation</code> uses the static proposal, selected setup, area calculation, and normalization to explain the selected boundary/bulk entropy agreement. <code>RTHolographicEntropyDerivation.staticMinimalAreaProposalAndSelectedAreaCalculation</code> is checked by <code>rtHolographicEntropyDerivationObtains</code>; <code>rt_source_derivation_makes_shared_holographic_entropy_calculation_applicable</code> reconstructs the raw calculation route from that token, and <code>rt_area_calculation_realizes_source_structural_holographic_entropy_explanation</code> preserves proposal provenance without promoting it to a universal derivation. The completed route separately exposes only one selected mapped value through <code>rt_area_route_realizes_selected_mapped_entropy_prediction_agreement</code>, not full prediction equivalence.</p>
+
+        <p>The model’s paper semantics are retained by <code>holographic_entropy_model_retains_paper_semantics</code>, while <code>rt_inputs_realize_selected_holographic_region_setup</code> combines exact retention with the declared static setup. An explicit interpretation relates that setup-bound model to the represented boundary region. <code>rt_entropy_model_inputs_establish_theory_model_grounding</code> establishes that relation without assuming the proposal or area result; <code>rt_area_route_establishes_theory_model_grounded_holographic_entropy</code> combines it with the output-led entropy result; and <code>grounded_rt_entropy_transfers_every_shared_claim</code> transfers every shared claim to both theory entailment and truth in the represented world.</p>
+      </section>
+
+      <section id="ads3">
+        <div class="section-head"><span class="section-number">04</span><h2>AdS₃ provides one exact vacuum check and two additional low-dimensional checks</h2></div>
+
+        <h3>Vacuum interval</h3>
+        <p>The regulated vacuum setup contains the entanglement definition, a holographic interval and anchored geodesic in the large-cutoff AdS₃ regime, the central-charge/radius relation, and the identification of radial and boundary ultraviolet cutoffs. The supplied calculation now carries a separate <code>VacuumAdS3FormulaAt</code> witness. Its readout binds the radius, three-dimensional Newton constant, central charge, interval, ultraviolet cutoff, geodesic length, and entropy magnitude to the selected paper objects before retaining the source equations.</p>
+
+        <div class="equation" id="eq-vacuum-formula">
+          c = 3R/(2G<sub>3</sub>),
+          &nbsp; 1 &lt; M<sub>vac</sub> &lt; exp(ρ<sub>0</sub>) = k<sub>vac</sub>L/a,
+          &nbsp; k<sub>vac</sub> &gt; 0,
+          <br>
+          cosh(L<sub>γ</sub>/R)
+          = 1 + 2sinh²(ρ<sub>0</sub>)sin²(πℓ/L),
+          <br>
+          S<sub>vac</sub>
+          = R/(4G<sub>3</sub>) log(exp(2ρ<sub>0</sub>)sin²(πℓ/L))
+          = c/3 log(exp(ρ<sub>0</sub>)sin(πℓ/L)).
+          <span class="condition"><code>VacuumGeodesicAndEntropyFormulaAt</code> · <code>VacuumFormulaDomainAt</code>; the lower-bound witness retains the large-cutoff regime and the positive matching factor preserves the source cutoff relation without imposing unit normalization</span>
+          <span class="eqno">(4a)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-vacuum">
+          regulated AdS₃ interval setup + static area proposal
+          + geodesic/normalization/boundary calculation
+          <br>
+          → S<sub>holographic</sub>(A<sub>vac</sub>) = S<sub>known CFT₂</sub>(A<sub>vac</sub>).
+          <span class="condition"><code>ads3_vacuum_calculation_retains_source_formula</code> · <code>ads3_vacuum_geodesic_check_reproduces_boundary_entropy</code> · <code>ExactAdS3VacuumAgreement</code></span>
+          <span class="eqno">(4b)</span>
+        </div>
+
+        <h3>Thermal interval and massive deformation</h3>
+        <p>A controlled setup selects a thermal interval with a BTZ geodesic and a massive region with an infrared-capped geodesic. The supplied calculation carries a separate <code>ThermalAdS3FormulaAt</code> witness for the BTZ branch, then evaluates the thermal length, uses the massive infrared cap, supplies both area values and normalizations, and identifies each result with its known boundary entropy.</p>
+
+        <div class="equation" id="eq-thermal-formula">
+          0 &lt; β/L = R/r<sub>+</sub> &lt; ε<sub>th</sub> &lt; 1,
+          &nbsp; exp(ρ<sub>0</sub>) = k<sub>th</sub>β/a,
+          &nbsp; k<sub>th</sub> &gt; 0,
+          <br>
+          cosh(L<sub>γ</sub>/R)
+          = 1 + 2cosh²(ρ<sub>0</sub>)sinh²(πℓ/β),
+          <br>
+          S<sub>β</sub>
+          = c/3 log((β/(πa))sinh(πℓ/β)).
+          <span class="condition"><code>ThermalBTZGeodesicAndEntropyFormulaAt</code> · <code>ThermalFormulaDomainAt</code>; the upper-bound witness retains the long-system β/L ≪ 1 regime, and the massive infrared-capped calculation remains a separate conjunct</span>
+          <span class="eqno">(5a)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-thermal-massive">
+          BTZ thermal calculation → S(A<sub>thermal</sub>) = S<sub>known boundary</sub>(A<sub>thermal</sub>),
+          <br>
+          infrared-capped massive calculation → S(A<sub>massive</sub>) = S<sub>known boundary</sub>(A<sub>massive</sub>).
+          <span class="condition"><code>thermal_ads3_calculation_retains_source_formula</code> · <code>thermal_and_massive_geodesic_checks_reproduce_boundary_results</code> · controlled setup, supplied calculations</span>
+          <span class="eqno">(5b)</span>
+        </div>
+      </section>
+
+      <section id="higher">
+        <div class="section-head"><span class="section-number">05</span><h2>Higher-dimensional belt and disk surfaces reproduce divergence structure and universal pieces</h2></div>
+        <p class="lead">The higher-dimensional route selects a belt and a disk with static minimal surfaces in the strong-coupling AdS regime. Its calculation supplies both area values and normalizations, an ultraviolet divergence proportional to boundary area for both regions, and a cutoff-independent universal term for both.</p>
+
+        <div class="equation conclusion" id="eq-higher">
+          S(A) = entropyFromArea[Area(γ<sub>A</sub>)],
+          with a UV divergence proportional to boundary area
+          and a cutoff-independent universal term,
+          <br>
+          for A = belt and A = disk.
+          <span class="condition">schematic structure only · <code>higher_dimensional_surfaces_give_area_divergence_and_universal_terms</code> · <code>HigherDimensionalEntropyStructure</code></span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>A separate controlled calculation compares the belt result with a rough free-theory estimate. The output is deliberately weak: the scale dependence agrees and the coefficient agrees only roughly. The strong-coupling boundary entropy is not known, and no exact strong-coupling coefficient is established.</p>
+
+        <div class="equation" id="eq-comparison">
+          higher-dimensional entropy structure + controlled comparison
+          <br>
+          → same scale dependence + rough coefficient agreement
+          + no known strong-coupling boundary entropy
+          + no exact coefficient check.
+          <span class="condition"><code>strong_free_comparison_is_qualitative_not_an_exact_check</code> · <code>QualitativeStrongFreeComparison</code></span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p><code>strong_comparison_retains_controlled_status</code> prevents this comparison from being redescribed as an exact agreement.</p>
+      </section>
+
+      <section id="finite-temperature">
+        <div class="section-head"><span class="section-number">06</span><h2>Horizon wrapping carries the thermal interpretation</h2></div>
+        <p class="lead">The finite-temperature setup selects a belt surface and a full-horizon surface in the strong-coupling thermal regime. The supplied calculation fixes their areas and normalizations, asserts partial and complete horizon wrapping, supplies a thermal contribution for the belt, and marks the total state as mixed.</p>
+
+        <div class="equation conclusion" id="eq-horizon">
+          partial horizon wrapping → S(A<sub>belt</sub>) = S<sub>thermal</sub>(A<sub>belt</sub>),
+          <br>
+          complete horizon wrapping → S(complete thermal system) = S<sub>black hole</sub>,
+          <br>
+          mixed total state supplied,
+          and S(A<sub>belt</sub>) ≠ S(Ā<sub>belt</sub>) supplied separately.
+          <span class="condition"><code>finite_temperature_surface_recovers_thermal_and_black_hole_entropy</code> · calculation followed by interpretive inference</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>The theorem also retains the propositions that the first surface wraps part of the horizon, the second wraps the complete horizon, and the belt carries a thermal entropy contribution. It does not invoke the pure-state complement-equality predicate.</p>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">07</span><h2>Exact agreement in one regime does not convert the area rule into a universal theorem</h2></div>
+        <p class="lead">The scope assessment is an explicit pair of negations: the proposal has not been proved for every dimension in classical anti-de Sitter gravity, and a time-dependent covariant prescription is not established. The final theorem combines these with the exact AdS₃ vacuum agreement and the controlled qualitative strong/free comparison.</p>
+
+        <div class="equation conclusion" id="eq-scope">
+          exact AdS₃ vacuum agreement
+          + qualitative strong/free comparison
+          + not proved for all dimensions
+          + no established time-dependent covariant prescription
+          <br>
+          → qualified proposal scope.
+          <span class="condition"><code>paper_scope_preserves_proposal_and_check_status</code> · <code>QualifiedProposalScope</code></span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p><code>scope_conclusion_retains_open_obligation_status</code> proves that the final claim still relies on the open scope assessment. The final result is therefore stronger than a list of caveats—it is a checked conjunction whose positive and negative components cannot be silently separated.</p>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Terms linked throughout the article resolve to these paper-local meanings.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-entanglement" data-concept-definition><h3>Entanglement entropy setup</h3><p>A pure total state, the reduced state obtained by tracing over the complement, and region entropy equal to its von Neumann entropy.</p><span class="source-anchor"><code>EntanglementEntropySetupAt</code></span></article>
+          <article class="concept-entry" id="concept-holographic-setup" data-concept-definition><h3>Holographic setup</h3><p>Valid dual boundary and bulk descriptions, a region and boundary, and an anchored codimension-two surface in a selected regime.</p><span class="source-anchor"><code>HolographicSetupAt</code></span></article>
+          <article class="concept-entry" id="concept-proposal" data-concept-definition><h3>Static minimal-area proposal</h3><p>The conjectural rule selecting a static minimal surface and equating region entropy with normalized surface area.</p><span class="source-anchor"><code>StaticMinimalAreaProposal</code></span></article>
+          <article class="concept-entry" id="concept-normalization" data-concept-definition><h3>Area normalization</h3><p>The proposal retains the printed positive-Newton-constant relation between entropy magnitude and area magnitude, while selected calculations still use a separate abstract normalization input.</p><span class="source-anchor"><code>PrintedStaticAreaEntropyFormulaAt</code> · <code>SelectedAreaNormalization</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared holographic entropy bridge</h3><p>The adapter translating paper-local setup, proposal, area calculation, and normalization into the reusable region-entropy framework.</p><span class="source-anchor"><code>rt_area_route_realizes_shared_holographic_region_entropy</code></span></article>
+          <article class="concept-entry" id="concept-vacuum" data-concept-definition><h3>Exact AdS₃ vacuum agreement</h3><p>Equality of the holographic region entropy and the known boundary entropy under the regulated vacuum setup and supplied calculation.</p><span class="source-anchor"><code>ExactAdS3VacuumAgreement</code></span></article>
+          <article class="concept-entry" id="concept-vacuum-formula" data-concept-definition><h3>Vacuum interval formulas</h3><p>The selected real-valued Brown-Henneaux, cutoff-matching, global-AdS₃ geodesic, and large-cutoff entropy equations, with their positivity domain.</p><span class="source-anchor"><code>VacuumGeodesicAndEntropyFormulaAt</code></span></article>
+          <article class="concept-entry" id="concept-low-dimensional" data-concept-definition><h3>Thermal and massive checks</h3><p>BTZ and infrared-capped geodesic calculations reproducing the selected known boundary entropies.</p><span class="source-anchor"><code>ThermalAndMassiveCalculation</code></span></article>
+          <article class="concept-entry" id="concept-thermal-formula" data-concept-definition><h3>Thermal BTZ formulas</h3><p>The selected real-valued BTZ temperature dictionary, cutoff-matching, thermal geodesic, and finite-temperature entropy equations, with their positivity domain.</p><span class="source-anchor"><code>ThermalBTZGeodesicAndEntropyFormulaAt</code></span></article>
+          <article class="concept-entry" id="concept-higher" data-concept-definition><h3>Higher-dimensional entropy structure</h3><p>Belt and disk entropy values together with boundary-area ultraviolet divergences and cutoff-independent universal terms.</p><span class="source-anchor"><code>HigherDimensionalEntropyStructure</code></span></article>
+          <article class="concept-entry" id="concept-comparison" data-concept-definition><h3>Qualitative strong/free comparison</h3><p>Common scale dependence and rough coefficient agreement, with no known strong-coupling boundary value or exact coefficient.</p><span class="source-anchor"><code>QualitativeStrongFreeComparison</code></span></article>
+          <article class="concept-entry" id="concept-horizon" data-concept-definition><h3>Horizon entropy interpretation</h3><p>Partial wrapping supplies a thermal contribution; complete wrapping yields the selected black-hole entropy.</p><span class="source-anchor"><code>FiniteTemperatureHorizonCalculation</code></span></article>
+          <article class="concept-entry" id="concept-mixed" data-concept-definition><h3>Mixed-state asymmetry</h3><p>The finite-temperature total state is mixed and the selected belt entropy differs from its complement entropy.</p><span class="source-anchor"><code>mixedThermalState</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Qualified proposal scope</h3><p>Exact AdS₃ agreement and qualitative comparison together with the absent all-dimensional proof and absent time-dependent prescription.</p><span class="source-anchor"><code>QualifiedProposalScope</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory-model grounding</h3><p>The explicit relation between the paper framework, the selected holographic entropy model, and the represented boundary region.</p><span class="source-anchor"><code>rt_entropy_model_inputs_establish_theory_model_grounding</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route, claim, step, and theorem inventory</h2></div>
+        <p>The source map declares eight routes, twenty-one claims, and twenty-one sourced steps. Coverage realizes every route with proposition-valued paper-local semantics and the exact declared dependency closure.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route and kind</th><th>Direct dependencies</th><th>Output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td><code>entanglementSetup</code><br><code>reducedDensityMatrixDefinition</code></td><td>—</td><td>Vacuum and entropy setups</td><td><span class="status principle">physical setup + definition</span></td></tr>
+          <tr><td><code>areaProposal</code><br><code>holographicProposal</code></td><td>—</td><td>Static area proposal; printed area formula</td><td><span class="status conjecture">independent conjectural contract</span></td></tr>
+          <tr><td><code>ads3VacuumCheck</code><br><code>exactLowDimensionalCheck</code></td><td>Setup; proposal</td><td>Vacuum formula family; exact vacuum agreement</td><td><span class="status paper-derivation">supplied calculation + formula retention + deduction</span></td></tr>
+          <tr><td><code>thermalAndMassiveChecks</code><br><code>additionalLowDimensionalChecks</code></td><td>Proposal</td><td>Thermal BTZ formula family; two boundary agreements</td><td><span class="status approximation">controlled setup + supplied calculation + formula retention</span></td></tr>
+          <tr><td><code>higherDimensionalAreas</code><br><code>higherDimensionalCalculation</code></td><td>Proposal</td><td>Higher-dimensional structure</td><td><span class="status approximation">controlled setup + supplied calculation</span></td></tr>
+          <tr><td><code>strongCouplingComparison</code><br><code>qualitativeCrossCouplingComparison</code></td><td>Higher-dimensional areas</td><td>Qualitative comparison</td><td><span class="status approximation">controlled approximation</span></td></tr>
+          <tr><td><code>finiteTemperatureHorizon</code><br><code>thermalHorizonInterpretation</code></td><td>Proposal</td><td>Thermal/black-hole result</td><td><span class="status interpretation">controlled setup + calculation + interpretation</span></td></tr>
+          <tr><td><code>scope</code><br><code>qualifiedProposalStatus</code></td><td>Vacuum; strong comparison</td><td>Qualified scope</td><td><span class="status open">open-obligation conclusion</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Setup · <code>entanglement_setup_route_is_semantically_realized</code></summary><div><code>stateVacuumSetup</code> and <code>defineEntanglementEntropy</code> establish the independent setup outputs.</div></details>
+        <details><summary>Proposal · <code>area_proposal_route_is_semantically_realized</code></summary><div><code>supplyStaticAreaProposal</code> independently supplies the universal conditional and retains conjecture status; <code>retainPrintedAreaFormula</code> extracts the quantified area-over-four-G formula from that exact proposal premise.</div></details>
+        <details><summary>Vacuum · <code>ads3_vacuum_check_route_is_semantically_realized</code></summary><div><code>supplyVacuumCalculation</code> independently supplies the calculation; <code>retainVacuumFormula</code> applies the selected setup and calculation to expose <code>ads3VacuumFormula</code>; <code>deriveVacuumAgreement</code> applies the setup, proposal, and calculation.</div></details>
+        <details><summary>Thermal and massive · <code>thermal_and_massive_checks_route_is_semantically_realized</code></summary><div><code>stateThermalMassiveSetup</code> and <code>supplyThermalMassiveCalculation</code> establish the inputs; <code>retainThermalFormula</code> exposes <code>thermalAdS3Formula</code>; <code>deriveThermalMassiveAgreement</code> realizes both equalities.</div></details>
+        <details><summary>Higher dimensions · <code>higher_dimensional_areas_route_is_semantically_realized</code></summary><div><code>stateHigherSetup</code>, <code>supplyHigherCalculation</code>, and <code>deriveHigherStructure</code> produce the belt/disk structure.</div></details>
+        <details><summary>Strong/free comparison · <code>strong_coupling_comparison_route_is_semantically_realized</code></summary><div><code>supplyStrongComparison</code> supplies the conditional comparison; <code>retainQualitativeComparison</code> applies it to the certified higher-dimensional result and preserves the controlled status.</div></details>
+        <details><summary>Finite temperature · <code>finite_temperature_horizon_route_is_semantically_realized</code></summary><div><code>stateFiniteTemperatureSetup</code>, <code>supplyFiniteTemperatureCalculation</code>, and <code>deriveThermalHorizonResult</code> realize the horizon interpretation.</div></details>
+        <details><summary>Scope · <code>scope_route_is_semantically_realized</code></summary><div><code>stateScopeAssessment</code> and <code>retainQualifiedScope</code> combine the selected positive results with two open obligations.</div></details>
+
+        <h3>All twenty-one source-mapped claims</h3>
+        <table><thead><tr><th>Atom</th><th>Paper-local meaning</th><th>Role/status</th></tr></thead><tbody>
+          <tr><td><code>ads3VacuumSetup</code></td><td>Regulated AdS₃ interval and boundary setup</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>entanglementEntropySetup</code></td><td>Reduced-state von Neumann entropy</td><td>Term definition</td></tr>
+          <tr><td><code>staticMinimalAreaProposal</code></td><td>Static anchored minimal-area rule</td><td>Main conclusion · conjecture</td></tr>
+          <tr><td><code>printedStaticAreaEntropyFormula</code></td><td>Positive-G value relation S = Area/(4G)</td><td>Intermediate · conjectural retention</td></tr>
+          <tr><td><code>ads3VacuumCalculation</code></td><td>Cutoff, geodesic, normalization, boundary formula</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>ads3VacuumFormula</code></td><td>Brown-Henneaux, large-cutoff control, cutoff map, global-AdS₃ geodesic, and entropy formulas</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>exactAds3VacuumAgreement</code></td><td>Exact holographic/boundary equality</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>thermalAndMassiveSetup</code></td><td>BTZ and infrared-capped geometries</td><td>Setup · controlled approximation</td></tr>
+          <tr><td><code>thermalAndMassiveCalculation</code></td><td>Two geodesic/normalization calculations</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>thermalAdS3Formula</code></td><td>BTZ dictionary, long-system control, cutoff map, thermal geodesic, and finite-temperature entropy formulas</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>thermalAndMassiveAgreement</code></td><td>Two equalities with known boundary entropies</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>higherDimensionalSetup</code></td><td>Belt and disk in strong-coupling AdS</td><td>Setup · controlled approximation</td></tr>
+          <tr><td><code>higherDimensionalAreaCalculation</code></td><td>Areas, normalizations, divergences, universal terms</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>higherDimensionalEntropyStructure</code></td><td>Belt/disk entropy structure</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>strongFreeComparisonCalculation</code></td><td>Strong result compared with rough free estimate</td><td>Intermediate · controlled approximation</td></tr>
+          <tr><td><code>qualitativeStrongFreeComparison</code></td><td>Scale and rough coefficient only</td><td>Evidence · controlled approximation</td></tr>
+          <tr><td><code>finiteTemperatureSetup</code></td><td>Belt and complete-system horizon geometries</td><td>Setup · controlled approximation</td></tr>
+          <tr><td><code>finiteTemperatureHorizonCalculation</code></td><td>Areas, wrapping, thermal term, mixed-state input</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>thermalAndBlackHoleEntropyResult</code></td><td>Thermal and black-hole entropy interpretation</td><td>Main conclusion · interpretive inference</td></tr>
+          <tr><td><code>scopeAssessment</code></td><td>No general proof or time-dependent prescription</td><td>Setup · open obligation</td></tr>
+          <tr><td><code>qualifiedProposalScope</code></td><td>Exact, qualitative, and open statuses combined</td><td>Main conclusion · open obligation</td></tr>
+        </tbody></table>
+
+        <p>The corresponding <code>ClaimId</code> values, in the same order, are <code>vacuumSetup</code>, <code>entropySetup</code>, <code>areaProposal</code>, <code>areaFormula</code>, <code>vacuumCalculation</code>, <code>vacuumFormula</code>, <code>vacuumAgreement</code>, <code>thermalMassiveSetup</code>, <code>thermalMassiveCalculation</code>, <code>thermalFormula</code>, <code>thermalMassiveAgreement</code>, <code>higherSetup</code>, <code>higherCalculation</code>, <code>higherResult</code>, <code>strongComparisonCalculation</code>, <code>strongComparisonResult</code>, <code>finiteTemperatureSetup</code>, <code>finiteTemperatureCalculation</code>, <code>finiteTemperatureResult</code>, <code>scopeAssessment</code>, and <code>scopeConclusion</code>.</p>
+
+        <h3>Primary theorem inventory</h3>
+        <p>The shared-model and grounding theorems are <code>holographic_entropy_model_retains_paper_semantics</code>, <code>rt_inputs_realize_selected_holographic_region_setup</code>, <code>proposal_realizes_shared_surface_selection</code>, <code>proposal_realizes_shared_area_entropy_bridge</code>, <code>rt_inputs_make_shared_holographic_entropy_calculation_applicable</code>, <code>rt_area_route_realizes_shared_holographic_region_entropy</code>, <code>rt_area_route_exhibits_nonvacuous_shared_holographic_region_entropy</code>, <code>rt_entropy_model_inputs_establish_theory_model_grounding</code>, <code>rt_area_route_establishes_theory_model_grounded_holographic_entropy</code>, and <code>grounded_rt_entropy_transfers_every_shared_claim</code>. The paper-result theorems are <code>static_minimal_area_proposal_retains_printed_area_entropy_formula</code>, <code>ads3_vacuum_calculation_retains_source_formula</code>, <code>ads3_vacuum_geodesic_check_reproduces_boundary_entropy</code>, <code>thermal_ads3_calculation_retains_source_formula</code>, <code>thermal_and_massive_geodesic_checks_reproduce_boundary_results</code>, <code>higher_dimensional_surfaces_give_area_divergence_and_universal_terms</code>, <code>strong_free_comparison_is_qualitative_not_an_exact_check</code>, <code>finite_temperature_surface_recovers_thermal_and_black_hole_entropy</code>, and <code>paper_scope_preserves_proposal_and_check_status</code>.</p>
+
+        <h3>Inherited-status audits</h3>
+        <p><code>area_rule_retains_conjecture_status</code> preserves the proposal’s conjectural justification, and <code>printed_area_formula_retains_conjecture_status</code> preserves that status for the extracted area-over-four-G relation. <code>named_static_area_proposal_does_not_supply_area_over_four_g</code> gives a reduced countermodel showing that a contentless name cannot supply the area formula; <code>named_ads3_interval_outputs_do_not_supply_source_formulas</code> does the same for the new vacuum and BTZ readouts. <code>strong_comparison_retains_controlled_status</code> preserves controlled-approximation status. <code>scope_conclusion_retains_open_obligation_status</code> proves that the main conclusion still depends on unresolved general and dynamical scope.</p>
+
+        <h3>Source-map dependency audits</h3>
+        <p><code>routes_have_exact_predecessor_graph</code> fixes the eight direct route dependencies, <code>routes_have_exact_dependency_closure</code> fixes their transitive closure, and <code>routes_expose_exact_interfaces</code> fixes every route output, including the two new formula families. <code>local_setups_and_proposal_are_independent_hypotheses</code> keeps the local setups and universal proposal independent. <code>printed_area_formula_is_retained_from_exact_proposal</code> fixes the proposal-to-formula edge. <code>calculation_contracts_are_independent_hypotheses</code> keeps the five calculation clauses independent. <code>early_result_steps_apply_selected_inputs_and_contracts</code> now audits <code>retainVacuumFormula</code> and <code>retainThermalFormula</code> as well as the early agreement steps; <code>late_result_steps_apply_selected_inputs_and_contracts</code> continues to audit the later branches. <code>dependent_routes_consume_certified_predecessor_outputs</code> checks that the formula claims depend on their supplied calculations and that the transitive output flow reaches the strong comparison and final scope.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source structure. Dedicated source-map guards fix the exact predecessor graph, keep local setups, the proposal, and calculation contracts independent, retain the printed area formula from the exact proposal, retain the vacuum and thermal formula families from their selected setup/calculation pairs, require early and late result steps to apply selected inputs and contracts, and require dependent routes to consume certified predecessor outputs. <code>every_source_claim_has_semantics</code> covers all twenty-one claims. <code>ads3_vacuum_route_exposes_source_formula</code> and <code>thermal_ads3_route_exposes_source_formula</code> expose the formula atoms directly from the checked paper-local contracts. <code>all_routes_are_semantically_realizable</code> and its alias <code>route_semantic_realization_is_exhaustive</code> cover all eight routes. Every geometry, area, normalization, cutoff, boundary-entropy, and comparison calculation remains an explicit hypothesis.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>S. Ryu and T. Takayanagi, <em>Holographic Derivation of Entanglement Entropy from AdS/CFT</em> (2006), original arXiv v1 <code>hep-th/0603001</code>.</p>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (25)</h3><p class="identifier-run"><code>named_ads3_interval_outputs_do_not_supply_source_formulas</code>, <code>holographic_entropy_model_retains_paper_semantics</code>, <code>rt_inputs_realize_selected_holographic_region_setup</code>, <code>static_minimal_area_proposal_retains_printed_area_entropy_formula</code>, <code>proposal_realizes_shared_surface_selection</code>, <code>proposal_realizes_shared_area_entropy_bridge</code>, <code>rt_inputs_make_shared_holographic_entropy_calculation_applicable</code>, <code>rt_area_calculation_realizes_structural_holographic_entropy_explanation</code>, <code>rt_source_derivation_makes_shared_holographic_entropy_calculation_applicable</code>, <code>rt_area_calculation_realizes_source_structural_holographic_entropy_explanation</code>, <code>rt_area_route_realizes_shared_holographic_region_entropy</code>, <code>rt_area_route_exhibits_nonvacuous_shared_holographic_region_entropy</code>, <code>rt_area_route_realizes_selected_mapped_entropy_prediction_agreement</code>, <code>rt_entropy_model_inputs_establish_theory_model_grounding</code>, <code>rt_area_route_establishes_theory_model_grounded_holographic_entropy</code>, <code>grounded_rt_entropy_transfers_every_shared_claim</code>, <code>ads3_vacuum_geodesic_check_reproduces_boundary_entropy</code>, <code>ads3_vacuum_calculation_retains_source_formula</code>, <code>thermal_and_massive_geodesic_checks_reproduce_boundary_results</code>, <code>thermal_ads3_calculation_retains_source_formula</code>, <code>higher_dimensional_surfaces_give_area_divergence_and_universal_terms</code>, <code>strong_free_comparison_is_qualitative_not_an_exact_check</code>, <code>finite_temperature_surface_recovers_thermal_and_black_hole_entropy</code>, <code>paper_scope_preserves_proposal_and_check_status</code>, <code>named_static_area_proposal_does_not_supply_area_over_four_g</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (12)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>entanglement_setup_route_is_semantically_realized</code>, <code>area_proposal_route_is_semantically_realized</code>, <code>ads3_vacuum_check_route_is_semantically_realized</code>, <code>ads3_vacuum_route_exposes_source_formula</code>, <code>thermal_and_massive_checks_route_is_semantically_realized</code>, <code>thermal_ads3_route_exposes_source_formula</code>, <code>higher_dimensional_areas_route_is_semantically_realized</code>, <code>strong_coupling_comparison_route_is_semantically_realized</code>, <code>finite_temperature_horizon_route_is_semantically_realized</code>, <code>scope_route_is_semantically_realized</code>, <code>all_routes_are_semantically_realizable</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (16)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, <code>routes_expose_exact_interfaces</code>, <code>local_setups_and_proposal_are_independent_hypotheses</code>, <code>printed_area_formula_is_retained_from_exact_proposal</code>, <code>calculation_contracts_are_independent_hypotheses</code>, <code>early_result_steps_apply_selected_inputs_and_contracts</code>, <code>late_result_steps_apply_selected_inputs_and_contracts</code>, <code>dependent_routes_consume_certified_predecessor_outputs</code>, <code>area_rule_retains_conjecture_status</code>, <code>printed_area_formula_retains_conjecture_status</code>, <code>strong_comparison_retains_controlled_status</code>, <code>scope_conclusion_retains_open_obligation_status</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (21)</h3><p class="identifier-run"><code>ads3VacuumSetup</code>, <code>entanglementEntropySetup</code>, <code>staticMinimalAreaProposal</code>, <code>printedStaticAreaEntropyFormula</code>, <code>ads3VacuumCalculation</code>, <code>ads3VacuumFormula</code>, <code>exactAds3VacuumAgreement</code>, <code>thermalAndMassiveSetup</code>, <code>thermalAndMassiveCalculation</code>, <code>thermalAdS3Formula</code>, <code>thermalAndMassiveAgreement</code>, <code>higherDimensionalSetup</code>, <code>higherDimensionalAreaCalculation</code>, <code>higherDimensionalEntropyStructure</code>, <code>strongFreeComparisonCalculation</code>, <code>qualitativeStrongFreeComparison</code>, <code>finiteTemperatureSetup</code>, <code>finiteTemperatureHorizonCalculation</code>, <code>thermalAndBlackHoleEntropyResult</code>, <code>scopeAssessment</code>, <code>qualifiedProposalScope</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (21)</h3><p class="identifier-run"><code>vacuumSetup</code>, <code>entropySetup</code>, <code>areaProposal</code>, <code>areaFormula</code>, <code>vacuumCalculation</code>, <code>vacuumFormula</code>, <code>vacuumAgreement</code>, <code>thermalMassiveSetup</code>, <code>thermalMassiveCalculation</code>, <code>thermalFormula</code>, <code>thermalMassiveAgreement</code>, <code>higherSetup</code>, <code>higherCalculation</code>, <code>higherResult</code>, <code>strongComparisonCalculation</code>, <code>strongComparisonResult</code>, <code>finiteTemperatureSetup</code>, <code>finiteTemperatureCalculation</code>, <code>finiteTemperatureResult</code>, <code>scopeAssessment</code>, <code>scopeConclusion</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (21)</h3><p class="identifier-run"><code>stateVacuumSetup</code>, <code>defineEntanglementEntropy</code>, <code>supplyStaticAreaProposal</code>, <code>retainPrintedAreaFormula</code>, <code>supplyVacuumCalculation</code>, <code>retainVacuumFormula</code>, <code>deriveVacuumAgreement</code>, <code>stateThermalMassiveSetup</code>, <code>supplyThermalMassiveCalculation</code>, <code>retainThermalFormula</code>, <code>deriveThermalMassiveAgreement</code>, <code>stateHigherSetup</code>, <code>supplyHigherCalculation</code>, <code>deriveHigherStructure</code>, <code>supplyStrongComparison</code>, <code>retainQualitativeComparison</code>, <code>stateFiniteTemperatureSetup</code>, <code>supplyFiniteTemperatureCalculation</code>, <code>deriveThermalHorizonResult</code>, <code>stateScopeAssessment</code>, <code>retainQualifiedScope</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (8)</h3><p class="identifier-run"><code>entanglementSetup</code>, <code>areaProposal</code>, <code>ads3VacuumCheck</code>, <code>thermalAndMassiveChecks</code>, <code>higherDimensionalAreas</code>, <code>strongCouplingComparison</code>, <code>finiteTemperatureHorizon</code>, <code>scope</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (8)</h3><p class="identifier-run"><code>reducedDensityMatrixDefinition</code>, <code>holographicProposal</code>, <code>exactLowDimensionalCheck</code>, <code>additionalLowDimensionalChecks</code>, <code>higherDimensionalCalculation</code>, <code>qualitativeCrossCouplingComparison</code>, <code>thermalHorizonInterpretation</code>, <code>qualifiedProposalStatus</code></p></div>
+      </section>
+    </section>
+          <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="entanglementSetup">
+        <h3 data-route-field="identifier"><code>entanglementSetup</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>reducedDensityMatrixDefinition</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateVacuumSetup</code>, <code>defineEntanglementEntropy</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>vacuumSetup</code>, <code>entropySetup</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="areaProposal">
+        <h3 data-route-field="identifier"><code>areaProposal</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>holographicProposal</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyStaticAreaProposal</code>, <code>retainPrintedAreaFormula</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>areaProposal</code>, <code>areaFormula</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="ads3VacuumCheck">
+        <h3 data-route-field="identifier"><code>ads3VacuumCheck</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactLowDimensionalCheck</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>entanglementSetup</code>, <code>areaProposal</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyVacuumCalculation</code>, <code>retainVacuumFormula</code>, <code>deriveVacuumAgreement</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>vacuumFormula</code>, <code>vacuumAgreement</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="thermalAndMassiveChecks">
+        <h3 data-route-field="identifier"><code>thermalAndMassiveChecks</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>additionalLowDimensionalChecks</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>areaProposal</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateThermalMassiveSetup</code>, <code>supplyThermalMassiveCalculation</code>, <code>retainThermalFormula</code>, <code>deriveThermalMassiveAgreement</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>thermalFormula</code>, <code>thermalMassiveAgreement</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="higherDimensionalAreas">
+        <h3 data-route-field="identifier"><code>higherDimensionalAreas</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>higherDimensionalCalculation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>areaProposal</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateHigherSetup</code>, <code>supplyHigherCalculation</code>, <code>deriveHigherStructure</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>higherResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="strongCouplingComparison">
+        <h3 data-route-field="identifier"><code>strongCouplingComparison</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualitativeCrossCouplingComparison</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>higherDimensionalAreas</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyStrongComparison</code>, <code>retainQualitativeComparison</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>strongComparisonResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="finiteTemperatureHorizon">
+        <h3 data-route-field="identifier"><code>finiteTemperatureHorizon</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>thermalHorizonInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>areaProposal</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFiniteTemperatureSetup</code>, <code>supplyFiniteTemperatureCalculation</code>, <code>deriveThermalHorizonResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>finiteTemperatureResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scope">
+        <h3 data-route-field="identifier"><code>scope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedProposalStatus</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>ads3VacuumCheck</code>, <code>strongCouplingComparison</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScopeAssessment</code>, <code>retainQualifiedScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopeConclusion</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving eight routes, twenty-one claims and sourced steps, the reduced-state entropy definition, conjectural static area rule, explicit area-over-four-G value formula, literal vacuum and BTZ interval-formula families, exact AdS₃ agreement, thermal and massive checks, higher-dimensional divergence and universal terms, controlled qualitative comparison, finite-temperature horizon interpretation, mixed-state asymmetry, two open scope obligations, the shared theory-model grounding, two formula countermodels, and four inherited-status audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/RyuTakayanagi2006.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/RyuTakayanagi2006/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/RyuTakayanagi2006/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-entanglement","label":"Definition: region entropy","terms":["entanglement entropy setup","reduced density matrix","reduced state","von Neumann entropy","pure total state"]},
+      {"target":"concept-holographic-setup","label":"Setup: boundary and bulk","terms":["holographic setup","boundary quantum field theory","classical anti-de Sitter gravity","anchored codimension-two surface","valid static holographic setup"]},
+      {"target":"concept-proposal","label":"Proposal: static minimal area","terms":["static minimal-area proposal","static minimal-area rule","minimal-area relation","area rule","geometric rule"]},
+      {"target":"concept-normalization","label":"Bridge: area normalization","terms":["area normalization","selected normalization","entropyFromArea","area over four G"]},
+      {"target":"concept-shared","label":"Adapter: shared entropy route","terms":["shared holographic entropy bridge","shared holographic region entropy","shared model","reusable holographic-entropy calculation"]},
+      {"target":"concept-vacuum","label":"Check: exact AdS3 vacuum","terms":["exact AdS₃ vacuum agreement","exact AdS3 vacuum agreement","exact AdS₃ agreement","regulated AdS₃ vacuum","exact vacuum check"]},
+      {"target":"concept-vacuum-formula","label":"Formula: vacuum interval","terms":["vacuum interval formulas","Brown-Henneaux relation","global-AdS₃ geodesic","large-cutoff entropy"]},
+      {"target":"concept-low-dimensional","label":"Checks: thermal and massive","terms":["thermal and massive checks","thermal BTZ","massive deformation","infrared-capped geodesic","additional low-dimensional checks"]},
+      {"target":"concept-thermal-formula","label":"Formula: thermal BTZ interval","terms":["thermal BTZ formulas","BTZ temperature dictionary","thermal geodesic","finite-temperature interval entropy"]},
+      {"target":"concept-higher","label":"Result: higher-dimensional structure","terms":["higher-dimensional entropy structure","boundary-area divergences","universal terms","belt and disk"]},
+      {"target":"concept-comparison","label":"Comparison: qualitative only","terms":["qualitative strong/free comparison","strong/free comparison","rough coefficient agreement","same scale dependence","no exact strong-coupling coefficient"]},
+      {"target":"concept-horizon","label":"Interpretation: horizon entropy","terms":["horizon entropy interpretation","partial horizon wrapping","complete horizon wrapping","black-hole entropy","thermal entropy contribution"]},
+      {"target":"concept-mixed","label":"State: thermal asymmetry","terms":["mixed-state asymmetry","mixed thermal state","mixed state","differs from its complement"]},
+      {"target":"concept-scope","label":"Conclusion: qualified proposal","terms":["qualified proposal scope","not proved in all dimensions","time-dependent covariant prescription","open scope obligations"]},
+      {"target":"concept-grounding","label":"Meaning: theory-model grounding","terms":["theory-model grounding","represented boundary region","truth in the represented world"]},
+      {"target":"eq-entanglement","label":"Equation 1: reduced-state entropy","terms":["TrĀ","S_vN"]},
+      {"target":"eq-area-proposal","label":"Equation 2: area proposal","terms":["Area(γA)/(4G)","surface-selection bridge","area–entropy bridge"]},
+      {"target":"eq-shared","label":"Equation 3: shared realization","terms":["selected area calculation","established shared"]},
+      {"target":"eq-vacuum-formula","label":"Equation 4a: vacuum source formulas","terms":["Brown-Henneaux","k_vac","sinh²","large-cutoff interval entropy"]},
+      {"target":"eq-vacuum","label":"Equation 4: vacuum equality","terms":["known CFT₂ entropy","central-charge/radius relation","radial and boundary ultraviolet cutoffs"]},
+      {"target":"eq-thermal-formula","label":"Equation 5a: thermal source formulas","terms":["BTZ dictionary","k_th","cosh²","finite-temperature entropy"]},
+      {"target":"eq-thermal-massive","label":"Equation 5: thermal and massive","terms":["known boundary entropies"]},
+      {"target":"eq-higher","label":"Equation 6: divergence structure","terms":["boundary-area UV divergence","cutoff-independent universal term"]},
+      {"target":"eq-comparison","label":"Equation 7: qualitative comparison","terms":["controlled comparison","no exact coefficient check"]},
+      {"target":"eq-horizon","label":"Equation 8: horizon result","terms":["complete thermal system","belt entropy"]},
+      {"target":"eq-scope","label":"Equation 9: final scope","terms":["no established time-dependent covariant prescription","open obligation"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

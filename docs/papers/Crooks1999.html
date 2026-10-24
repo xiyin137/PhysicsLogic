@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Crooks's 1999 fluctuation theorem and nonequilibrium work relation.">
+  <title>The Gallavotti–Cohen Fluctuation Theorem and the Nonequilibrium Work Relation — The Logical Anatomy of Crooks 1999</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 036</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Nonequilibrium statistical mechanics</p>
+      <h1>The Gallavotti–Cohen Fluctuation Theorem and the Nonequilibrium Work Relation for Free Energy Differences</h1>
+      <p class="subtitle">
+        The logical anatomy of pathwise microscopic reversibility, finite-time
+        entropy fluctuations, equilibrium work identities, steady-state symmetry,
+        and controlled long-time limits
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> G. E. Crooks</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.Crooks1999</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">Admissible involutive reversal transport, path-level microscopic reversibility, and an odd entropy-production functional yield the exact finite-time relation P<sub>F</sub>(ω) = e<sup>ω</sup>P<sub>R</sub>(−ω); integration gives ⟨e<sup>−ω</sup>⟩ = 1 and nonnegative mean entropy production, while canonical equilibrium endpoints reduce ω to β(W − ΔF), yielding the Crooks work relation, Jarzynski equality, and ⟨W⟩ ≥ ΔF</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">6 routes · 47 semantic claims · 21 formal countermodels · 1 shared nonequilibrium-work realization · exact finite-time core plus controlled steady and long-time specializations</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization separates six routes in Crooks’s 1999 paper. The
+          general route selects a finite classical system coupled to constant
+          intensive baths with stochastic, Markovian, ergodic dynamics and
+          admissible involutive reversal transport. Path-level microscopic
+          reversibility, the definition of total entropy production, its oddness
+          under reversal, and the supported normalized path measures yield first a
+          forward/reverse path-weight equation and then the exact finite-time
+          distribution relation P<sub>F</sub>(ω) =
+          e<sup>ω</sup>P<sub>R</sub>(−ω). A dependent integration route uses
+          normalization of the reverse distribution to obtain
+          ⟨e<sup>−ω</sup>⟩ = 1. A distinct downstream Jensen route then establishes only the
+          ensemble statement ⟨ω⟩ ≥ 0; negative entropy-producing trajectories
+          remain compatible with the exact theorem. The equilibrium-work route
+          adds exchanged equilibrium endpoint ensembles, canonical densities, the
+          endpoint energy equation, ΔE = W + Q, bath entropy −βQ, and heat oddness.
+          Checked canonical substitution gives ω = β(W − ΔF). Distribution transfer then
+          yields the forward/reverse work relation, while integration and
+          factorization yield the Jarzynski equality
+          ⟨e<sup>−βW</sup>⟩ = e<sup>−βΔF</sup>; positive β and Jensen imply
+          ⟨W⟩ ≥ ΔF. A separate steady-state route requires periodic time-symmetric
+          driving, a time-reversal-invariant steady state, and measurements over an
+          integer number of cycles before forward and reverse distributions may be
+          identified. Finally, two long-time consequences remain explicitly
+          approximate: replacing ω by −βQ within a stated tolerance, and deriving
+          Var(ω) = 2⟨ω⟩ from weakly correlated increments and a Gaussian
+          approximation. Neither follows from the finite-time theorem alone.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> This edition reads
+        <code>Crooks1999.lean</code>, <code>SourceMap.lean</code>,
+        <code>Coverage.lean</code>, the fidelity certificate, and their imported
+        shared formal definitions. The explicitly identified finite example
+        comes from the <a href="../../tests/consumer/PhysicsLogicConsumer/StatMech.lean">independent statistical-mechanics consumer</a>.
+        The finite realization computes canonical weights and path averages.
+        General path transport, long-time replacement, and Gaussian routes
+        retain the physical and mathematical inputs declared in Lean.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#general-relation">2 · General relation</a>
+      <a href="#entropy-consequences">3 · Entropy consequences</a>
+      <a href="#equilibrium-work">4 · Equilibrium work</a>
+      <a href="#steady-state">5 · Steady state</a>
+      <a href="#long-time">6 · Long-time limits</a>
+      <a href="#shared-semantics">7 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>The exact path theorem, equilibrium work identities, and long-time approximations form different logical layers</h2>
+        </div>
+
+        <p class="lead dropcap">
+          The exact finite-time fluctuation relation is the root. Integrating it
+          gives the exact exponential identity. A separate downstream route adds
+          Jensen and the mean definition to obtain nonnegative mean production.
+          Adding canonical equilibrium endpoints to the root and exact identity
+          gives the work identities. A different branch specializes the root theorem to a
+          self-reverse steady state; only that branch feeds the heat and Gaussian
+          long-time approximations. Every specialization contributes new premises.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>General finite-time fluctuation relation</strong><span>admissible involutive reversal transport · microscopic path reversal · entropy definition and oddness · path ratio · distribution pushforward</span></div>
+          <div class="route-independent">
+            <div class="route-columns">
+              <div class="route-node mode"><strong>Integrated entropy identity</strong><span>reverse normalization · exponential identity</span></div>
+              <div class="route-node mode"><strong>Self-reverse steady state</strong><span>periodic symmetric driving · invariant steady state · integer cycles</span></div>
+            </div>
+          </div>
+          <div class="route-columns">
+            <div class="route-node extension"><strong>Mean entropy second law</strong><span>mean definition · Jensen transfer · nonnegative ensemble mean</span></div>
+            <div class="route-node extension"><strong>Equilibrium work route</strong><span>canonical endpoints · first law · entropy–work reduction · work theorem · Jarzynski · mean-work bound</span></div>
+          </div>
+          <div class="route-columns">
+            <div class="route-node extension"><strong>Long-time approximations</strong><span>heat dominance with tolerance · weak correlations · Gaussian approximation · variance–mean relation</span></div>
+          </div>
+          <figcaption id="route-caption">
+            Figure 1. The six source-mapped routes. The integrated identity and
+            steady routes depend on the general theorem. The mean-second-law route
+            depends on the integrated identity, while the work route depends on the
+            general theorem and that identity, not on the later mean route. The
+            long-time route depends on the steady result.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>Retained qualification</th></tr></thead>
+          <tbody>
+            <tr><td>Microscopic reversal to path-weight equation</td><td><span class="status paper-derivation">checked source algebra</span></td><td>Positive endpoint densities and the actual reversed preparation are retained; path-level reversal is not state detailed balance.</td></tr>
+            <tr><td>Path weights to entropy distributions</td><td><span class="status paper-derivation">checked measure pushforward</span></td><td>Supported reference measures and undoable reversal produce an actual measure identity; pointwise density versions require their own qualification.</td></tr>
+            <tr><td>Distribution relation to exponential identity</td><td><span class="status paper-derivation">integration + normalization</span></td><td>The integrated identity is weaker than the pointwise theorem.</td></tr>
+            <tr><td>Exponential identity to nonnegative mean</td><td><span class="status deferred">imported convexity</span></td><td>The bound is on the ensemble mean, not on every trajectory.</td></tr>
+            <tr><td>Entropy production to work</td><td><span class="status paper-derivation">equilibrium specialization</span></td><td>Canonical exchanged endpoints, first law, bath entropy, and heat oddness are required.</td></tr>
+            <tr><td>Time-symmetric steady-state theorem</td><td><span class="status approximation">controlled preparation</span></td><td>Time-symmetric driving alone does not imply steady-state invariance.</td></tr>
+            <tr><td>Heat fluctuation formula</td><td><span class="status approximation">controlled long-time approximation</span></td><td>The error is bounded by an explicit nonnegative tolerance.</td></tr>
+            <tr><td>Gaussian variance–mean relation</td><td><span class="status approximation">expectation + Gaussian approximation</span></td><td>Weakly correlated increments are an author expectation.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="general-relation">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>Microscopic reversibility becomes a finite-time distribution theorem only after entropy bookkeeping and path integration</h2>
+        </div>
+
+        <p class="lead">
+          For an admissible path Γ under protocol F, microscopic reversibility is
+          encoded without division, so zero-probability paths do not enter an
+          illicit ratio:
+        </p>
+
+        <div class="equation" id="eq-microscopic-reversal">
+          P<sub>F</sub>[Γ]
+          = exp(ΔS<sub>bath</sub>[Γ])
+          P<sub>R</sub>[Γ<sup>†</sup>].
+          <span class="condition">path-level microscopic reversibility, equation (2)</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>
+          Total entropy production adds the change in system information at the
+          endpoints to the bath contribution:
+        </p>
+
+        <div class="equation" id="eq-entropy-definition">
+          ω[Γ]
+          = ln ρ<sub>i</sub>(x<sub>i</sub>)
+          − ln ρ<sub>f</sub>(x<sub>f</sub>)
+          + ΔS<sub>bath</sub>[Γ].
+          <span class="condition">trajectory entropy production, equation (3)</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>
+          The route separately assumes that entropy production reverses sign. A
+          checked logarithmic calculation combines (1) and (2) into a path-weight
+          equality including positive endpoint densities and the actual reversed
+          preparation. The path-integral change of
+          variables is also retained separately: an admissible forward path must
+          reverse to an admissible path of the reverse protocol, a
+          reverse-admissible path must return to the forward domain, and reversing
+          the selected protocol and path twice must recover them. Only with that
+          transport does the checked measure calculation push the equality
+          forward from paths to values of ω. The resulting weighted measure law
+          also covers atomic distributions. Density representatives obey the
+          displayed formula almost everywhere; a suitable representative can be
+          chosen, and continuous versions on a full-support reference measure
+          obey it pointwise.
+        </p>
+
+        <div class="equation" id="eq-fluctuation-relation">
+          P<sub>F</sub>(ω)
+          = e<sup>ω</sup>P<sub>R</sub>(−ω).
+          <span class="condition">exact finite-time forward/reverse fluctuation relation, equation (6)</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>General finite-time fluctuation theorem</span><span class="status paper-derivation">checked actual path measures</span></div>
+          <p>The joint weight is the initial density times the conditional path probability. The normalized forward and reverse measures, supported reversal, microscopic relation, entropy definition, and oddness establish the path-weight equation and entropy-measure relation. Reverse normalization then gives the exponential identity without choosing pointwise density versions.</p>
+          <span class="source-anchor"><code>source_raw_equations_derive_measure_fluctuation_and_entropy_identity</code> · <code>actual_path_measure_realizes_general_fluctuation_route</code> · author TeX lines 172–345</span>
+        </div>
+
+        <p>
+          This is not state-level detailed balance:
+          <code>path_microscopic_reversibility_does_not_supply_state_detailed_balance</code>
+          gives a direct countermodel. It also does not by itself supply the
+          reversible path-domain transport needed by the distribution
+          pushforward:
+          <code>microscopic_reversibility_does_not_supply_reversal_transport</code>
+          supplies a non-involutive reversal with unchanged path weights. Nor
+          does (3) ban negative ω;
+          <code>exact_fluctuation_relation_allows_negative_entropy_production</code>
+          gives an exact two-point distribution with positive probability at
+          negative entropy production.
+        </p>
+      </section>
+
+      <section id="entropy-consequences">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>Integration gives an exponential identity, and convexity gives the second law in the mean</h2>
+        </div>
+
+        <p class="lead">
+          The entropy-consequences route adds normalization of the reverse entropy
+          distribution and the definition of the exponential path average. Its
+          deferred integration of the finite-time relation yields
+        </p>
+
+        <div class="equation" id="eq-entropy-identity">
+          ⟨e<sup>−ω</sup>⟩<sub>F</sub> = 1.
+          <span class="condition">integrated entropy-production identity, equation (1)</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>
+          After defining the ensemble mean, the imported Jensen calculation turns
+          this identity into
+        </p>
+
+        <div class="equation" id="eq-mean-entropy">
+          ⟨ω⟩<sub>F</sub> ≥ 0.
+          <span class="condition">nonnegative mean entropy production; no pathwise nonnegativity claimed</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Integrated entropy and mean-second-law theorems</span><span class="status paper-derivation">integration + shared convexity</span></div>
+          <p>The normalized reverse distribution gives the exact exponential identity; the explicit mean definition and Jensen bridge give nonnegative mean entropy production.</p>
+          <span class="source-anchor"><code>fluctuation_relation_yields_exponential_entropy_identity</code> · <code>entropy_identity_implies_nonnegative_mean_through_shared_convexity</code></span>
+        </div>
+
+        <p>
+          The direction cannot be reversed:
+          <code>exponential_identity_does_not_reconstruct_pointwise_fluctuation_relation</code>
+          constructs a unit exponential average whose forward and reverse densities
+          fail the pointwise theorem.
+        </p>
+      </section>
+
+      <section id="equilibrium-work">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>Canonical equilibrium endpoints reduce entropy production to dissipated work</h2>
+        </div>
+
+        <p class="lead">
+          The work route adds a forward process initially at equilibrium and a
+          reverse process beginning in the forward final equilibrium ensemble. The
+          endpoint densities are canonical. Along each admissible realization,
+          endpoint energy change is defined and the first-law convention is
+          ΔE = W + Q. For a single bath, ΔS<sub>bath</sub> = −βQ, and heat is odd
+          under reversal.
+        </p>
+
+        <div class="equation" id="eq-entropy-work">
+          ΔE = W + Q,
+          &nbsp;&nbsp; ΔS<sub>bath</sub> = −βQ,
+          <br>
+          canonical endpoints
+          ⇒ ω = −βΔF + βW = β(W − ΔF).
+          <span class="condition">equilibrium reduction, equation (8)</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>
+          The same path measures push forward through the scaled work observable.
+          The reverse equilibrium process has the opposite free-energy difference.
+          The Lean density functions use βW as their argument, so the relation
+          derived from the entropy-work equation is
+        </p>
+
+        <div class="equation" id="eq-work-fluctuation">
+          P<sub>F</sub>(βW)
+          = exp[β(W − ΔF)]
+          P<sub>R</sub>(−βW).
+          <span class="condition">forward/reverse work-distribution relation derived from equation (8)</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>
+          The original v1 equation (9) instead prints the factor
+          exp[−ΔF + βW]. The formalization retains that literal expression
+          separately. Its factor equals the derived one exactly when
+          (β − 1)ΔF = 0; with β = 2, ΔF = 1, W = 0, and positive reverse density,
+          the two values differ. No unconditional identification is made.
+          <span class="source-anchor"><code>PrintedEquationNineWorkRelation</code> · <code>original_work_coefficient_comparison</code> · <code>original_equation_nine_differs_from_entropy_work_substitution</code></span>
+        </p>
+
+        <p>
+          Substituting (6) into the entropy exponential identity and factoring out
+          ΔF gives the nonequilibrium work relation. Positive β and a second Jensen
+          calculation then give the average work bound.
+        </p>
+
+        <div class="equation" id="eq-jarzynski">
+          ⟨e<sup>−βW</sup>⟩<sub>F</sub>
+          = e<sup>−βΔF</sup>,
+          &nbsp;&nbsp;
+          ⟨W⟩<sub>F</sub> ≥ ΔF.
+          <span class="condition">Jarzynski equality and mean-work consequence</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Equilibrium-work theorem</span><span class="status paper-derivation">exact conditional specialization</span></div>
+          <p>The raw equilibrium endpoint, thermodynamic, and reversed-path equations establish entropy–work reduction and the nonequilibrium work identity. The forward and reverse entropy-work equations also transport the actual entropy law to the actual work law. The displayed density version retains its separate presentation requirement.</p>
+          <span class="source-anchor"><code>source_raw_equilibrium_equations_derive_nonequilibrium_work_relation</code> · <code>source_entropy_measure_and_work_equations_derive_work_measure_relation</code> · author TeX lines 414–473</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Mean-work theorem</span><span class="status deduction">shared convexity transfer</span></div>
+          <p>The nonequilibrium work identity, positive inverse temperature, mean definition, and Jensen calculation imply ΔF ≤ ⟨W⟩.</p>
+          <span class="source-anchor"><code>nonequilibrium_work_relation_implies_mean_work_bound_through_shared_convexity</code></span>
+        </div>
+        <h3>Actual finite work windows and the final distribution</h3>
+        <p>The finite time-even specialization constructs both path laws from canonical preparations and stochastic updates. Local canonical detailed balance supplies one sufficient microscopic realization. It is not added as an assumption of the general path-reversibility theorem. Physical reversal additionally preserves the order of pure control events and fixed-energy heat events.</p>
+
+        <div class="equation" id="eq-finite-reversed-work-schedule">
+          beta &gt; 0; finite nonempty state space.<br>
+          pi_{i+1}(x) K_i(x,y) = pi_{i+1}(y) K_i(y,x).<br>
+          P_F(h) = exp(beta (W_F(h) - DeltaF)) P_R(h_rev).<br>
+          For P_F(h) &gt; 0: W_R(h_rev) = -W_F(h); Q_R(h_rev) = -Q_F(h).<br>
+          Fresh canonical reverse preparation: pi_N.<br>
+          Time-even states; pure control changes and fixed-energy heat updates are separate events.<br>
+          <span class="condition">Reversing combined control-then-update steps alone does not supply odd work.</span>
+        </div>
+
+        <div class="equation" id="eq-finite-endpoint-entropy-correction">
+          rho_N(y) = sum_{h : x_N = y} P_F(h).<br>
+          omega_ref = log(pi_0(x_0)) - log(pi_N(x_N)) - beta Q(h).<br>
+          omega_ref = beta (W(h) - DeltaF).<br>
+          omega_actual = log(pi_0(x_0)) - log(rho_N(x_N)) - beta Q(h).<br>
+          omega_actual = beta (W(h) - DeltaF) + log(pi_N(x_N)/rho_N(x_N)).<br>
+          Positive endpoint probability is required for this entropy interpretation.<br>
+          <span class="condition">Actual final equilibration removes the correction; it is not inferred from the work identity.</span>
+        </div>
+
+        <div class="equation" id="eq-independent-three-event-protocol">
+          beta = 2; E_A = (0, log(3)/2); E_M = (0, log(2)/2); E_B = (log(2)/2, 0).<br>
+          A-to-M quench; K = [[3/4, 1/4], [1/2, 1/2]] at M; M-to-B quench.<br>
+          pi_A = (3/4, 1/4); pi_B = (1/3, 2/3); rho_N = (11/16, 5/16).<br>
+          &lt;exp(-beta W)&gt; = 9/8; DeltaF = -log(9/8)/2.<br>
+          One below-free-energy work path has forward probability 1/8 and canonical reverse probability 1/3.<br>
+          Preparing the reverse process with rho_N gives probability 5/32 for that reversed path and violates the canonical work ratio.<br>
+          <span class="condition">independent finite specialization, not the numerical potential in Crooks's Figure 1</span>
+        </div>
+
+        <p>The finite work-window adapter does not identify the actual terminal density with the canonical reference density, or assert the original relaxed-endpoint entropy experiment at finite time. The source's relaxation outside the driving window, reversal of odd variables and fields, and the v1 equation-(9) coefficient discrepancy remain separate. The independent three-event consumer checks these distinctions using actual probabilities.</p>
+        <span class="source-anchor"><code>actual_finite_schedule_derives_the_paper_work_window_ratio</code> · <code>actual_finite_schedule_reverses_work_on_positive_weight_paths</code> · <code>actual_finite_protocol_derives_the_paper_nonequilibrium_work_relation</code> · original author TeX, canonical and OmegaWork equations, finite driving window, and Figure 1</span>
+
+      </section>
+
+      <section id="steady-state">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>A self-reverse steady-state theorem requires invariant preparation and integer driving cycles</h2>
+        </div>
+
+        <p class="lead">
+          The steady-state setup is periodically driven, time symmetric, invariant
+          under time reversal, and observed over an integer number of cycles. Its
+          deferred reversal calculation supplies both entropy oddness and equality
+          of the forward and reverse entropy distributions. Only with those outputs
+          does the general theorem become self-reverse:
+        </p>
+
+        <div class="equation" id="eq-steady-state">
+          P(ω) = e<sup>ω</sup>P(−ω).
+          <span class="condition">time-symmetric invariant steady state, integer cycles, equation (10)</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Steady-state fluctuation theorem</span><span class="status approximation">controlled self-reverse preparation</span></div>
+          <p>The general path inputs plus the complete steady setup and reversal calculation establish oddness, coincident forward/reverse distributions, and the self-reverse relation.</p>
+          <span class="source-anchor"><code>time_symmetric_steady_state_yields_self_reverse_fluctuation_relation</code> · author TeX lines 530–581</span>
+        </div>
+
+        <p>
+          The dependency audit
+          <code>steady_state_relation_depends_on_self_reverse_preparation</code>
+          records both distribution equality and entropy oddness. The countermodel
+          <code>time_symmetric_driving_label_does_not_supply_steady_state_invariance</code>
+          shows why the driving label alone is insufficient.
+        </p>
+      </section>
+
+      <section id="long-time">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>Heat replacement and the Gaussian fluctuation–dissipation relation are controlled long-time approximations</h2>
+        </div>
+
+        <p class="lead">
+          The heat route requires observation times long compared with relaxation.
+          A nonnegative tolerance ε bounds the neglected system-entropy contribution
+          path by path:
+        </p>
+
+        <div class="equation" id="eq-heat-dominance">
+          |ω[Γ] + βQ[Γ]| ≤ ε
+          <br>
+          ⇒ |log ratio for heat Q − βQ| ≤ ε.
+          <span class="condition">long-time heat fluctuation approximation, equation (11)</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <p>
+          This is not an exact finite-time replacement.
+          <code>exact_entropy_statement_does_not_justify_finite_time_heat_replacement</code>
+          supplies a counterexample with exact nonzero entropy production but zero
+          heat contribution.
+        </p>
+
+        <p>
+          The Gaussian route adds that entropy production is a sum of weakly
+          correlated increments—classified as an author expectation—and assumes a
+          Gaussian distribution. Imposing the exact steady-state symmetry on that
+          approximation yields
+        </p>
+
+        <div class="equation" id="eq-gaussian-fdr">
+          Var(ω) = 2⟨ω⟩.
+          <span class="condition">long-time Gaussian fluctuation–dissipation consequence</span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Qualified long-time theorem</span><span class="status approximation">controlled approximations retained</span></div>
+          <p>The long-time, heat-dominance, steady-state, weak-correlation, Gaussian, and two deferred calculation inputs establish both approximate outputs.</p>
+          <span class="source-anchor"><code>long_time_heat_and_gaussian_consequences_retain_approximation_inputs</code> · author TeX lines 635–702</span>
+        </div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>The equilibrium-work route realizes a shared exponential-work identity and mean bound</h2>
+        </div>
+
+        <p class="lead">
+          The shared model retains the selected protocol, inverse temperature, work
+          observable, path average, free-energy difference, and mean work. Its setup
+          also retains the finite classical system, admissible nonequilibrium
+          process, canonical initial preparation, equilibrium reference endpoints,
+          and definition of the exponential work observable. The source-sensitive
+          projection additionally pairs that exact model with Crooks's typed
+          forward/reverse path-weight and entropy-work derivation token.
+        </p>
+
+        <table>
+          <caption class="table-caption">Paper inputs to the shared work-identity route</caption>
+          <thead><tr><th>Shared stage</th><th>Crooks realization</th></tr></thead>
+          <tbody>
+            <tr><td>Setup</td><td>Positive β, general stochastic setup, equilibrium endpoints, exponential-work average</td></tr>
+            <tr><td>Identity calculation</td><td>Canonical densities, microscopic reversal, entropy definition, first law, bath entropy, path and distribution integrations</td></tr>
+            <tr><td>Convexity bridge</td><td>Mean-work definition and explicit Jensen calculation</td></tr>
+            <tr><td>Derivational projection</td><td>The exact-ensemble source, average-work target, and scoped inequality remain distinct; the source-sensitive form additionally requires the Crooks forward/reverse derivation relation</td></tr>
+            <tr><td>Result</td><td>Exact exponential work identity and mean-work lower bound</td></tr>
+          </tbody>
+        </table>
+
+        <p>
+          Theory–model grounding separately records that the selected theory is a
+          microscopically reversible stochastic process and that the selected world
+          has equilibrium endpoints. It additionally requires the positive-β
+          finite stochastic setup and exponential-work-average definition, but no
+          identity, Jensen calculation, mean definition, or bound. The grounded
+          result transfers every shared work claim to both theory entailment and
+          world truth. The derivational projection does not import the later
+          steady-state heat approximation, a pathwise production law, or a
+          generic arrow-of-time conclusion.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Derivational and grounded shared-work theorem</span><span class="status deduction">route reduction + semantic transport</span></div>
+          <p>The fluctuation, entropy-work, mean-definition, and Jensen calculations directly realize the typed ensemble-to-average reduction without consuming the terminal result. The source-sensitive theorem also requires the typed Crooks forward/reverse derivation relation, so the common endpoint does not erase its paper-local route. They separately construct the output-led shared result with exact selected semantics, inhabited setup, identity, mean definition, and bound. Independent setup-bounded grounding transfers every shared claim.</p>
+          <span class="source-anchor"><code>crooks_fluctuation_route_realizes_shared_average_work_derivational_reduction</code> · <code>crooks_source_inputs_realize_source_average_work_derivational_reduction</code> · <code>crooks_fluctuation_route_establishes_grounded_shared_result</code> · <code>grounded_crooks_work_result_transfers_every_shared_claim</code></span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Structural explanation of the selected mean-work bound</span><span class="status deduction">raw route + fluctuation provenance</span></div>
+          <p>The same forward/reverse path-weight, entropy-work, distribution-transfer, mean-definition, and Jensen inputs now exhibit the scoped bound as a structural phenomenon directly from the raw applicable route. The source theorem first reconstructs that route from Crooks's typed forward/reverse derivation relation and then realizes the stronger source-sensitive explanation. Neither theorem consumes the established endpoint or the ordinary derivational reduction, so the common bound does not erase the fluctuation route.</p>
+          <span class="source-anchor"><code>crooks_fluctuation_inputs_realize_structural_nonequilibrium_work_explanation</code> · <code>crooks_source_derivation_makes_shared_work_route_applicable</code> · <code>crooks_source_inputs_realize_source_structural_nonequilibrium_work_explanation</code></span>
+        </div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Concept guide</h2>
+        </div>
+
+        <p>
+          Terms linked throughout the article resolve to these paper-local
+          equations, physical premises, and controlled approximations.
+        </p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-micro" data-concept-definition>
+            <h3>Microscopic reversibility</h3>
+            <p>The path-probability relation between an admissible forward trajectory and its reversed trajectory.</p>
+            <span class="source-anchor"><code>MicroscopicReversibilityEquation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-entropy" data-concept-definition>
+            <h3>Entropy production</h3>
+            <p>The endpoint system-information change plus bath entropy change along a trajectory.</p>
+            <span class="source-anchor"><code>EntropyProductionEquation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-fluctuation" data-concept-definition>
+            <h3>Finite-time fluctuation relation</h3>
+            <p>The exact forward/reverse entropy-density relation P<sub>F</sub>(ω) = e<sup>ω</sup>P<sub>R</sub>(−ω).</p>
+            <span class="source-anchor"><code>FluctuationRelation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-entropy-identity" data-concept-definition>
+            <h3>Entropy exponential identity</h3>
+            <p>The integrated statement ⟨e<sup>−ω</sup>⟩ = 1 obtained with reverse-distribution normalization.</p>
+            <span class="source-anchor"><code>EntropyExponentialIdentity</code></span>
+          </article>
+          <article class="concept-entry" id="concept-mean-entropy" data-concept-definition>
+            <h3>Mean second-law bound</h3>
+            <p>The Jensen consequence ⟨ω⟩ ≥ 0, distinct from pathwise nonnegativity.</p>
+            <span class="source-anchor"><code>MeanEntropyNonnegative</code></span>
+          </article>
+          <article class="concept-entry" id="concept-endpoints" data-concept-definition>
+            <h3>Equilibrium endpoints</h3>
+            <p>The exchanged canonical initial and final ensembles required for the entropy–work reduction.</p>
+            <span class="source-anchor"><code>EquilibriumEndpointSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-entropy-work" data-concept-definition>
+            <h3>Entropy–work equation</h3>
+            <p>The specialized identity ω = β(W − ΔF) for the equilibrium-endpoint process.</p>
+            <span class="source-anchor"><code>EntropyWorkEquation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-work-relation" data-concept-definition>
+            <h3>Work fluctuation relation</h3>
+            <p>The forward/reverse work-density relation obtained by transferring the entropy theorem.</p>
+            <span class="source-anchor"><code>WorkFluctuationRelation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-jarzynski" data-concept-definition>
+            <h3>Nonequilibrium work relation</h3>
+            <p>The Jarzynski equality relating an exponential work average to the equilibrium free-energy difference.</p>
+            <span class="source-anchor"><code>NonequilibriumWorkRelation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-mean-work" data-concept-definition>
+            <h3>Mean-work bound</h3>
+            <p>The positive-temperature Jensen consequence ΔF ≤ ⟨W⟩.</p>
+            <span class="source-anchor"><code>MeanWorkBound</code></span>
+          </article>
+          <article class="concept-entry" id="concept-steady" data-concept-definition>
+            <h3>Self-reverse steady state</h3>
+            <p>The periodic, time-symmetric, reversal-invariant preparation measured over integer cycles.</p>
+            <span class="source-anchor"><code>TimeSymmetricSteadyStateSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-heat" data-concept-definition>
+            <h3>Long-time heat approximation</h3>
+            <p>The tolerance-controlled replacement of entropy production by the negative bath-scaled heat contribution.</p>
+            <span class="source-anchor"><code>HeatFluctuationApproximation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-gaussian" data-concept-definition>
+            <h3>Gaussian fluctuation–dissipation relation</h3>
+            <p>The variance-equals-twice-mean result conditional on weak correlations and Gaussian entropy production.</p>
+            <span class="source-anchor"><code>GaussianFluctuationDissipationRelation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition>
+            <h3>Shared work-identity model</h3>
+            <p>The reusable process/work/free-energy context instantiated by the equilibrium-work route.</p>
+            <span class="source-anchor"><code>toNonequilibriumWorkIdentityContext</code></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares six routes and forty-five semantic claims.
+          Coverage interprets every atom through the paper-local fluctuation
+          framework and certifies every exact, integrated, specialized, and
+          approximate route.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Direct dependencies</th><th>Principal outputs</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>General fluctuation</td><td>—</td><td>Entropy definition, path-weight equation, finite-time distribution relation</td><td><span class="status paper-derivation">principles + deferred calculations</span></td></tr>
+            <tr><td>Integrated entropy identity</td><td>General fluctuation</td><td>Exponential entropy identity</td><td><span class="status paper-derivation">integration + normalization</span></td></tr>
+            <tr><td>Mean entropy second law</td><td>Integrated entropy identity</td><td>Nonnegative mean production</td><td><span class="status paper-derivation">mean definition + convexity</span></td></tr>
+            <tr><td>Equilibrium work</td><td>General; integrated entropy identity</td><td>Entropy–work equation, work theorem, Jarzynski relation, mean-work bound</td><td><span class="status paper-derivation">equilibrium specialization</span></td></tr>
+            <tr><td>Steady state</td><td>General fluctuation</td><td>Self-reverse distributions and steady fluctuation theorem</td><td><span class="status approximation">controlled preparation + deferred reversal</span></td></tr>
+            <tr><td>Long-time approximations</td><td>Steady state</td><td>Heat fluctuation approximation and Gaussian variance–mean relation</td><td><span class="status approximation">controlled approximations + expectation</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>General route · <code>general_fluctuation_route_is_semantically_realized</code></summary><div>Independently certifies the stochastic setup, admissible involutive reversal transport, path reversal, entropy definition and oddness, deferred calculations, path ratio, and finite-time relation.</div></details>
+        <details><summary>Integrated-identity route · <code>entropy_identity_route_is_semantically_realized</code></summary><div>Consumes the general certificate and certifies normalization, integration, and equation (1).</div></details>
+        <details><summary>Mean-second-law route · <code>mean_entropy_second_law_route_is_semantically_realized</code></summary><div>Consumes the integrated-identity certificate and separately certifies the mean definition, Jensen transfer, and nonnegative mean.</div></details>
+        <details><summary>Work route · <code>equilibrium_work_route_is_semantically_realized</code></summary><div>Consumes the general and integrated-identity certificates, not the later mean-second-law certificate, and certifies all equilibrium, thermodynamic, work-distribution, work-identity, and mean-bound steps.</div></details>
+        <details><summary>Steady route · <code>steady_state_route_is_semantically_realized</code></summary><div>Consumes the general certificate and certifies the full self-reverse preparation, reversal calculation, and steady-state theorem.</div></details>
+        <details><summary>Long-time route · <code>long_time_approximations_route_is_semantically_realized</code></summary><div>Consumes the steady certificate and certifies the tolerance-controlled heat and Gaussian consequences.</div></details>
+
+        <h3>Formal non-implications</h3>
+        <table>
+          <thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead>
+          <tbody>
+            <tr><td>Path-level microscopic reversibility</td><td>State-level detailed balance</td><td><code>path_microscopic_reversibility_does_not_supply_state_detailed_balance</code></td></tr>
+            <tr><td>Path-level microscopic reversibility</td><td>Admissible involutive reversal transport</td><td><code>microscopic_reversibility_does_not_supply_reversal_transport</code></td></tr>
+            <tr><td>Exact fluctuation relation</td><td>Nonnegative entropy on every path</td><td><code>exact_fluctuation_relation_allows_negative_entropy_production</code></td></tr>
+            <tr><td>Bare unit exponential average</td><td>Nonnegative independently-labelled mean</td><td><code>bare_entropy_identity_does_not_supply_mean_second_law</code></td></tr>
+            <tr><td>Unit exponential average</td><td>Pointwise fluctuation relation</td><td><code>exponential_identity_does_not_reconstruct_pointwise_fluctuation_relation</code></td></tr>
+            <tr><td>Exact finite-time entropy statement</td><td>Finite-time replacement by heat</td><td><code>exact_entropy_statement_does_not_justify_finite_time_heat_replacement</code></td></tr>
+            <tr><td>Time-symmetric driving label</td><td>Forward/reverse steady distributions coincide</td><td><code>time_symmetric_driving_label_does_not_supply_steady_state_invariance</code></td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note"><h3>Value-level countermodel boundary</h3><p>The reversal witness assigns positive protocol-indexed weights to every finite test path and satisfies the zero-bath-entropy microscopic path relation, while its collapsed reverse map still fails involutivity. Path-level reversibility therefore does not supply the admissible reversed-path change of variables used by the distribution-transfer step.</p></div>
+
+        <div class="logic-note">
+          <h3>Dependency audits</h3>
+          <p>
+            <code>all_routes_are_semantically_realizable</code> reconstructs the
+            complete route inventory from raw setup and calculation inputs.
+            <code>routes_have_exact_predecessor_graph</code>, the four
+            premise-free source-contract audits, and the two exact-result-input
+            audits preserve the dependency boundary before the route-specific
+            checks below.
+            <code>work_identity_depends_on_entropy_work_reduction_and_integration</code>
+            proves that the Jarzynski relation retains the entropy–work reduction,
+            entropy integration, and work-identity calculation.
+            <code>equilibrium_work_is_independent_of_mean_second_law</code>
+            proves that the equilibrium route consumes the integrated identity
+            without importing the later mean-second-law route, while
+            <code>mean_second_law_depends_on_integrated_entropy_identity</code>
+            records the actual downstream direction. The steady theorem retains
+            self-reverse preparation, and
+            <code>long_time_outputs_retain_approximation_status</code> preserves both
+            controlled-approximation and author-expectation status.
+          </p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>
+          G. E. Crooks, <em>The Gallavotti–Cohen Fluctuation Theorem and the
+          Nonequilibrium Work Relation for Free Energy Differences</em> (1999),
+          original arXiv v1 submission, pp. 1–13. All source locators above refer
+          to author-TeX line numbers stored in <code>SourceMap.lean</code>.
+        </p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (99)</h3>
+            <p class="identifier-run"><code>pushforward_weight_composition</code><span aria-hidden="true"> · </span><code>reversal_transports_reference_density</code><span aria-hidden="true"> · </span><code>path_weight_ratio_derives_weighted_reversal</code><span aria-hidden="true"> · </span><code>weighted_reversal_derives_entropy_pushforward</code><span aria-hidden="true"> · </span><code>entropy_measure_identity_derives_exponential_average</code><span aria-hidden="true"> · </span><code>entropy_work_substitution_extracts_free_energy</code><span aria-hidden="true"> · </span><code>affine_work_shift_transports_entropy_measure_relation</code><span aria-hidden="true"> · </span><code>two_path_measure_is_the_actual_joint_weight</code><span aria-hidden="true"> · </span><code>two_path_reference_and_ratio_are_reversed</code><span aria-hidden="true"> · </span><code>normalized_two_path_measure_has_weighted_reversal</code><span aria-hidden="true"> · </span><code>actual_two_path_fluctuation_allows_negative_production</code><span aria-hidden="true"> · </span><code>measure_relation_derives_density_relation_ae</code><span aria-hidden="true"> · </span><code>fluctuation_representative_is_an_actual_forward_density</code><span aria-hidden="true"> · </span><code>continuous_density_versions_recover_printed_relation</code><span aria-hidden="true"> · </span><code>measure_relation_supplies_valid_printed_density_representative</code><span aria-hidden="true"> · </span><code>actual_measure_law_does_not_fix_arbitrary_density_versions</code><span aria-hidden="true"> · </span><code>printed_and_derived_factors_agree_iff</code><span aria-hidden="true"> · </span><code>positive_reverse_density_exposes_printed_coefficient_discrepancy</code><span aria-hidden="true"> · </span><code>original_equation_nine_differs_from_entropy_work_substitution</code><span aria-hidden="true"> · </span><code>general_setup_retains_reversal_transport</code><span aria-hidden="true"> · </span><code>general_setup_retains_actual_path_integral</code><span aria-hidden="true"> · </span><code>source_endpoint_densities_derive_path_weight_ratio</code><span aria-hidden="true"> · </span><code>source_endpoint_data_derives_path_weight_ratio_calculation</code><span aria-hidden="true"> · </span><code>source_path_integral_gives_entropy_measurability</code><span aria-hidden="true"> · </span><code>source_path_integral_supports_admissible_paths</code><span aria-hidden="true"> · </span><code>source_path_integral_derives_measure_fluctuation</code><span aria-hidden="true"> · </span><code>source_path_integral_normalizes_reverse_entropy_law</code><span aria-hidden="true"> · </span><code>actual_entropy_measure_relation_gives_exponential_average</code><span aria-hidden="true"> · </span><code>actual_measure_law_derives_entropy_integral_calculation</code><span aria-hidden="true"> · </span><code>source_path_integral_and_measure_law_give_entropy_domain</code><span aria-hidden="true"> · </span><code>normalized_path_ensemble_derives_entropy_jensen</code><span aria-hidden="true"> · </span><code>generalized_finite_time_fluctuation_relation</code><span aria-hidden="true"> · </span><code>fluctuation_relation_yields_exponential_entropy_identity</code><span aria-hidden="true"> · </span><code>entropy_jensen_realizes_generic_convexity_transfer</code><span aria-hidden="true"> · </span><code>entropy_identity_implies_nonnegative_mean_through_shared_convexity</code><span aria-hidden="true"> · </span><code>selected_production_fluctuation_context_forgets_path_probability</code><span aria-hidden="true"> · </span><code>selected_production_fluctuation_context_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>selected_production_signs_are_separated</code><span aria-hidden="true"> · </span><code>crooks_reversal_oddness_realizes_forward_reverse_production_pairing</code><span aria-hidden="true"> · </span><code>negative_entropy_trajectory_realizes_generic_negative_fluctuation</code><span aria-hidden="true"> · </span><code>crooks_entropy_identity_and_negative_trajectory_separate_law_levels</code><span aria-hidden="true"> · </span><code>normalized_path_ensemble_derives_work_jensen</code><span aria-hidden="true"> · </span><code>canonical_endpoints_and_first_law_derive_entropy_work</code><span aria-hidden="true"> · </span><code>reversed_endpoint_densities_and_heat_derive_entropy_oddness</code><span aria-hidden="true"> · </span><code>source_equilibrium_data_derives_entropy_work_calculation</code><span aria-hidden="true"> · </span><code>actual_path_measure_derives_entropy_to_work_calculation</code><span aria-hidden="true"> · </span><code>source_path_integral_derives_valid_printed_density_representative</code><span aria-hidden="true"> · </span><code>source_path_integral_derives_continuous_density_fluctuation_calculation</code><span aria-hidden="true"> · </span><code>source_raw_equations_derive_measure_fluctuation_and_entropy_identity</code><span aria-hidden="true"> · </span><code>source_raw_equilibrium_equations_derive_nonequilibrium_work_relation</code><span aria-hidden="true"> · </span><code>source_path_integral_supports_reverse_admissible_paths</code><span aria-hidden="true"> · </span><code>reversed_equilibrium_endpoints_negate_free_energy_difference</code><span aria-hidden="true"> · </span><code>source_entropy_work_equations_identify_both_scaled_work_laws</code><span aria-hidden="true"> · </span><code>source_entropy_measure_and_work_equations_derive_work_measure_relation</code><span aria-hidden="true"> · </span><code>printed_and_derived_work_factors_agree_iff</code><span aria-hidden="true"> · </span><code>original_work_coefficient_comparison</code><span aria-hidden="true"> · </span><code>work_jensen_realizes_generic_convexity_transfer</code><span aria-hidden="true"> · </span><code>equilibrium_process_yields_work_fluctuation_and_nonequilibrium_work_relations</code><span aria-hidden="true"> · </span><code>nonequilibrium_work_relation_implies_mean_work_bound_through_shared_convexity</code><span aria-hidden="true"> · </span><code>time_symmetric_steady_state_yields_self_reverse_fluctuation_relation</code><span aria-hidden="true"> · </span><code>long_time_heat_and_gaussian_consequences_retain_approximation_inputs</code><span aria-hidden="true"> · </span><code>nonequilibrium_work_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>crooks_inputs_realize_shared_nonequilibrium_work_setup</code><span aria-hidden="true"> · </span><code>raw_path_measure_route_exhibits_shared_work_identity_and_bound</code><span aria-hidden="true"> · </span><code>fluctuation_relation_route_realizes_shared_work_identity_calculation</code><span aria-hidden="true"> · </span><code>work_jensen_realizes_shared_nonequilibrium_work_convexity_bridge</code><span aria-hidden="true"> · </span><code>crooks_inputs_make_shared_nonequilibrium_work_route_applicable</code><span aria-hidden="true"> · </span><code>crooks_fluctuation_route_realizes_shared_average_work_derivational_reduction</code><span aria-hidden="true"> · </span><code>crooks_fluctuation_inputs_realize_structural_nonequilibrium_work_explanation</code><span aria-hidden="true"> · </span><code>crooks_source_derivation_makes_shared_work_route_applicable</code><span aria-hidden="true"> · </span><code>crooks_source_inputs_realize_source_structural_nonequilibrium_work_explanation</code><span aria-hidden="true"> · </span><code>crooks_source_inputs_realize_source_average_work_derivational_reduction</code><span aria-hidden="true"> · </span><code>crooks_fluctuation_route_realizes_shared_nonequilibrium_work_result</code><span aria-hidden="true"> · </span><code>crooks_fluctuation_route_exhibits_nonvacuous_shared_nonequilibrium_work_identity_and_bound</code><span aria-hidden="true"> · </span><code>crooks_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>crooks_fluctuation_route_establishes_grounded_shared_result</code><span aria-hidden="true"> · </span><code>grounded_crooks_work_result_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>bare_path_does_not_determine_protocol_indexed_entropy_production</code><span aria-hidden="true"> · </span><code>circulating_driven_markov_process_is_physically_nonvacuous</code><span aria-hidden="true"> · </span><code>circulating_driven_markov_process_retains_nonzero_probability_current</code><span aria-hidden="true"> · </span><code>path_microscopic_reversibility_does_not_supply_state_detailed_balance</code><span aria-hidden="true"> · </span><code>microscopic_reversibility_also_allows_equilibrium_detailed_balance</code><span aria-hidden="true"> · </span><code>reversible_path_weights_do_not_supply_markov_normalization</code><span aria-hidden="true"> · </span><code>normalized_reverse_kernel_does_not_supply_positive_path_support</code><span aria-hidden="true"> · </span><code>same_protocol_substitution_destroys_reversed_path_microreversibility</code><span aria-hidden="true"> · </span><code>normalized_state_populations_do_not_supply_stationarity</code><span aria-hidden="true"> · </span><code>stationary_probability_current_does_not_supply_state_detailed_balance</code><span aria-hidden="true"> · </span><code>microscopic_reversibility_does_not_supply_reversal_transport</code><span aria-hidden="true"> · </span><code>exact_fluctuation_relation_allows_negative_entropy_production</code><span aria-hidden="true"> · </span><code>bare_entropy_identity_does_not_supply_mean_second_law</code><span aria-hidden="true"> · </span><code>exponential_identity_does_not_reconstruct_pointwise_fluctuation_relation</code><span aria-hidden="true"> · </span><code>exact_entropy_statement_does_not_justify_finite_time_heat_replacement</code><span aria-hidden="true"> · </span><code>time_symmetric_driving_label_does_not_supply_steady_state_invariance</code><span aria-hidden="true"> · </span><code>microscopic_reversibility_retains_physical_state_balance_independence</code><span aria-hidden="true"> · </span><code>paper_markov_witness_realizes_shared_crooks_source_specific_transition_physics</code><span aria-hidden="true"> · </span><code>actual_finite_schedule_derives_the_paper_work_window_ratio</code><span aria-hidden="true"> · </span><code>actual_finite_schedule_reverses_work_on_positive_weight_paths</code><span aria-hidden="true"> · </span><code>actual_finite_protocol_derives_the_paper_nonequilibrium_work_relation</code><span aria-hidden="true"> · </span><code>finite_time_even_work_window_derives_actual_endpoint_reversal</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (13)</h3>
+            <p class="identifier-run"><code>actual_path_work_moments_realize_source_jensen</code><span aria-hidden="true"> · </span><code>actual_path_measure_realizes_source_calculations</code><span aria-hidden="true"> · </span><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>general_fluctuation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>actual_path_measure_realizes_general_fluctuation_route</code><span aria-hidden="true"> · </span><code>entropy_identity_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>actual_path_measure_realizes_entropy_identity_route</code><span aria-hidden="true"> · </span><code>mean_entropy_second_law_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>equilibrium_work_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>steady_state_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>long_time_approximations_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (16)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>general_and_entropy_source_contracts_are_premise_free</code><span aria-hidden="true"> · </span><code>equilibrium_reduction_source_contracts_are_premise_free</code><span aria-hidden="true"> · </span><code>work_identity_source_contracts_are_premise_free</code><span aria-hidden="true"> · </span><code>steady_and_long_time_source_contracts_are_premise_free</code><span aria-hidden="true"> · </span><code>general_entropy_and_equilibrium_result_steps_apply_exact_inputs</code><span aria-hidden="true"> · </span><code>steady_and_long_time_result_steps_apply_exact_inputs</code><span aria-hidden="true"> · </span><code>path_state_balance_distinction_uses_only_microscopic_reversibility</code><span aria-hidden="true"> · </span><code>work_identity_depends_on_entropy_work_reduction_and_integration</code><span aria-hidden="true"> · </span><code>equilibrium_work_is_independent_of_mean_second_law</code><span aria-hidden="true"> · </span><code>mean_second_law_depends_on_integrated_entropy_identity</code><span aria-hidden="true"> · </span><code>steady_state_relation_depends_on_self_reverse_preparation</code><span aria-hidden="true"> · </span><code>long_time_outputs_retain_approximation_status</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (47)</h3>
+            <p class="identifier-run"><code>generalSetup</code><span aria-hidden="true"> · </span><code>microscopicReversibility</code><span aria-hidden="true"> · </span><code>microscopicPathStateBalanceDistinction</code><span aria-hidden="true"> · </span><code>entropyDefinition</code><span aria-hidden="true"> · </span><code>entropyOddness</code><span aria-hidden="true"> · </span><code>pathRatioCalculation</code><span aria-hidden="true"> · </span><code>distributionCalculation</code><span aria-hidden="true"> · </span><code>pathWeightRatio</code><span aria-hidden="true"> · </span><code>fluctuationRelation</code><span aria-hidden="true"> · </span><code>reverseDistributionNormalized</code><span aria-hidden="true"> · </span><code>entropyAverageDefinition</code><span aria-hidden="true"> · </span><code>entropyIntegralCalculation</code><span aria-hidden="true"> · </span><code>entropyIdentity</code><span aria-hidden="true"> · </span><code>entropyJensenCalculation</code><span aria-hidden="true"> · </span><code>meanEntropyDefinition</code><span aria-hidden="true"> · </span><code>meanEntropyNonnegative</code><span aria-hidden="true"> · </span><code>equilibriumSetup</code><span aria-hidden="true"> · </span><code>canonicalEndpointDensities</code><span aria-hidden="true"> · </span><code>energyDifferenceEquation</code><span aria-hidden="true"> · </span><code>firstLawEquation</code><span aria-hidden="true"> · </span><code>bathEntropyEquation</code><span aria-hidden="true"> · </span><code>heatOddness</code><span aria-hidden="true"> · </span><code>equilibriumReductionCalculation</code><span aria-hidden="true"> · </span><code>entropyWorkEquation</code><span aria-hidden="true"> · </span><code>workDistributionCalculation</code><span aria-hidden="true"> · </span><code>workFluctuationRelation</code><span aria-hidden="true"> · </span><code>printedWorkCoefficientComparison</code><span aria-hidden="true"> · </span><code>workAverageDefinition</code><span aria-hidden="true"> · </span><code>workIdentityCalculation</code><span aria-hidden="true"> · </span><code>nonequilibriumWorkRelation</code><span aria-hidden="true"> · </span><code>betaPositive</code><span aria-hidden="true"> · </span><code>meanWorkDefinition</code><span aria-hidden="true"> · </span><code>workJensenCalculation</code><span aria-hidden="true"> · </span><code>meanWorkBound</code><span aria-hidden="true"> · </span><code>steadyStateSetup</code><span aria-hidden="true"> · </span><code>steadyStateReversalCalculation</code><span aria-hidden="true"> · </span><code>steadyStateEntropyOddness</code><span aria-hidden="true"> · </span><code>forwardReverseDistributionsCoincide</code><span aria-hidden="true"> · </span><code>steadyStateFluctuationRelation</code><span aria-hidden="true"> · </span><code>longTimeSetup</code><span aria-hidden="true"> · </span><code>heatDominance</code><span aria-hidden="true"> · </span><code>heatApproximationCalculation</code><span aria-hidden="true"> · </span><code>heatFluctuationApproximation</code><span aria-hidden="true"> · </span><code>weaklyCorrelatedIncrements</code><span aria-hidden="true"> · </span><code>gaussianEntropyProduction</code><span aria-hidden="true"> · </span><code>gaussianCalculation</code><span aria-hidden="true"> · </span><code>gaussianFluctuationDissipation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (47)</h3>
+            <p class="identifier-run"><code>setup</code><span aria-hidden="true"> · </span><code>microReversibility</code><span aria-hidden="true"> · </span><code>pathStateBalanceDistinction</code><span aria-hidden="true"> · </span><code>entropyEquation</code><span aria-hidden="true"> · </span><code>oddness</code><span aria-hidden="true"> · </span><code>pathCalculation</code><span aria-hidden="true"> · </span><code>distributionPushforward</code><span aria-hidden="true"> · </span><code>pathRatio</code><span aria-hidden="true"> · </span><code>fluctuationTheorem</code><span aria-hidden="true"> · </span><code>reverseNormalization</code><span aria-hidden="true"> · </span><code>entropyAverage</code><span aria-hidden="true"> · </span><code>entropyIntegration</code><span aria-hidden="true"> · </span><code>exponentialEntropyIdentity</code><span aria-hidden="true"> · </span><code>entropyJensen</code><span aria-hidden="true"> · </span><code>entropyMean</code><span aria-hidden="true"> · </span><code>secondLawMean</code><span aria-hidden="true"> · </span><code>equilibriumEndpoints</code><span aria-hidden="true"> · </span><code>canonicalDensities</code><span aria-hidden="true"> · </span><code>endpointEnergyDifference</code><span aria-hidden="true"> · </span><code>firstLaw</code><span aria-hidden="true"> · </span><code>bathEntropy</code><span aria-hidden="true"> · </span><code>heatOdd</code><span aria-hidden="true"> · </span><code>equilibriumReduction</code><span aria-hidden="true"> · </span><code>entropyWork</code><span aria-hidden="true"> · </span><code>workDistributionTransfer</code><span aria-hidden="true"> · </span><code>workFluctuation</code><span aria-hidden="true"> · </span><code>workCoefficientComparison</code><span aria-hidden="true"> · </span><code>workAverage</code><span aria-hidden="true"> · </span><code>workIdentityTransfer</code><span aria-hidden="true"> · </span><code>jarzynskiRelation</code><span aria-hidden="true"> · </span><code>positiveBeta</code><span aria-hidden="true"> · </span><code>workMean</code><span aria-hidden="true"> · </span><code>workJensen</code><span aria-hidden="true"> · </span><code>workBound</code><span aria-hidden="true"> · </span><code>steadySetup</code><span aria-hidden="true"> · </span><code>steadyReversal</code><span aria-hidden="true"> · </span><code>steadyOddness</code><span aria-hidden="true"> · </span><code>selfReverseDistributions</code><span aria-hidden="true"> · </span><code>steadyFluctuation</code><span aria-hidden="true"> · </span><code>longTimeRegime</code><span aria-hidden="true"> · </span><code>heatDominates</code><span aria-hidden="true"> · </span><code>heatTransfer</code><span aria-hidden="true"> · </span><code>heatApproximation</code><span aria-hidden="true"> · </span><code>weakCorrelation</code><span aria-hidden="true"> · </span><code>gaussianDistribution</code><span aria-hidden="true"> · </span><code>gaussianTransfer</code><span aria-hidden="true"> · </span><code>fluctuationDissipation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (47)</h3>
+            <p class="identifier-run"><code>stateGeneralSetup</code><span aria-hidden="true"> · </span><code>stateMicroscopicReversibility</code><span aria-hidden="true"> · </span><code>distinguishPathReversibilityFromStateDetailedBalance</code><span aria-hidden="true"> · </span><code>stateEntropyDefinition</code><span aria-hidden="true"> · </span><code>stateEntropyOddness</code><span aria-hidden="true"> · </span><code>statePathRatioCalculation</code><span aria-hidden="true"> · </span><code>stateDistributionCalculation</code><span aria-hidden="true"> · </span><code>derivePathRatio</code><span aria-hidden="true"> · </span><code>deriveFluctuationRelation</code><span aria-hidden="true"> · </span><code>stateReverseNormalization</code><span aria-hidden="true"> · </span><code>stateEntropyAverageDefinition</code><span aria-hidden="true"> · </span><code>stateEntropyIntegralCalculation</code><span aria-hidden="true"> · </span><code>deriveEntropyIdentity</code><span aria-hidden="true"> · </span><code>stateEntropyJensenCalculation</code><span aria-hidden="true"> · </span><code>stateMeanEntropyDefinition</code><span aria-hidden="true"> · </span><code>deriveMeanSecondLaw</code><span aria-hidden="true"> · </span><code>stateEquilibriumSetup</code><span aria-hidden="true"> · </span><code>stateCanonicalDensities</code><span aria-hidden="true"> · </span><code>stateEndpointEnergyDifference</code><span aria-hidden="true"> · </span><code>stateFirstLaw</code><span aria-hidden="true"> · </span><code>stateBathEntropy</code><span aria-hidden="true"> · </span><code>stateHeatOddness</code><span aria-hidden="true"> · </span><code>stateEquilibriumReduction</code><span aria-hidden="true"> · </span><code>deriveEntropyWork</code><span aria-hidden="true"> · </span><code>stateWorkDistributionCalculation</code><span aria-hidden="true"> · </span><code>deriveWorkFluctuation</code><span aria-hidden="true"> · </span><code>comparePrintedWorkCoefficient</code><span aria-hidden="true"> · </span><code>stateWorkAverageDefinition</code><span aria-hidden="true"> · </span><code>stateWorkIdentityCalculation</code><span aria-hidden="true"> · </span><code>deriveWorkIdentity</code><span aria-hidden="true"> · </span><code>statePositiveBeta</code><span aria-hidden="true"> · </span><code>stateMeanWorkDefinition</code><span aria-hidden="true"> · </span><code>stateWorkJensenCalculation</code><span aria-hidden="true"> · </span><code>deriveMeanWorkBound</code><span aria-hidden="true"> · </span><code>stateSteadySetup</code><span aria-hidden="true"> · </span><code>stateSteadyReversalCalculation</code><span aria-hidden="true"> · </span><code>deriveSteadyOddness</code><span aria-hidden="true"> · </span><code>deriveSelfReverseDistributions</code><span aria-hidden="true"> · </span><code>deriveSteadyFluctuation</code><span aria-hidden="true"> · </span><code>stateLongTimeRegime</code><span aria-hidden="true"> · </span><code>stateHeatDominance</code><span aria-hidden="true"> · </span><code>stateHeatApproximationCalculation</code><span aria-hidden="true"> · </span><code>deriveHeatApproximation</code><span aria-hidden="true"> · </span><code>stateWeakCorrelation</code><span aria-hidden="true"> · </span><code>stateGaussianDistribution</code><span aria-hidden="true"> · </span><code>stateGaussianCalculation</code><span aria-hidden="true"> · </span><code>deriveFluctuationDissipation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (6)</h3>
+            <p class="identifier-run"><code>generalFluctuation</code><span aria-hidden="true"> · </span><code>entropyIdentity</code><span aria-hidden="true"> · </span><code>meanEntropySecondLaw</code><span aria-hidden="true"> · </span><code>equilibriumWork</code><span aria-hidden="true"> · </span><code>steadyState</code><span aria-hidden="true"> · </span><code>longTimeApproximations</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (6)</h3>
+            <p class="identifier-run"><code>finiteTimePathToDistribution</code><span aria-hidden="true"> · </span><code>integratedEntropyIdentity</code><span aria-hidden="true"> · </span><code>convexMeanSecondLaw</code><span aria-hidden="true"> · </span><code>equilibriumWorkIdentity</code><span aria-hidden="true"> · </span><code>selfReverseSteadyState</code><span aria-hidden="true"> · </span><code>controlledLongTimeApproximation</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="generalFluctuation">
+        <h3 data-route-field="identifier"><code>generalFluctuation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>finiteTimePathToDistribution</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateGeneralSetup</code>, <code>stateMicroscopicReversibility</code>, <code>distinguishPathReversibilityFromStateDetailedBalance</code>, <code>stateEntropyDefinition</code>, <code>stateEntropyOddness</code>, <code>statePathRatioCalculation</code>, <code>stateDistributionCalculation</code>, <code>derivePathRatio</code>, <code>deriveFluctuationRelation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>pathStateBalanceDistinction</code>, <code>entropyEquation</code>, <code>pathRatio</code>, <code>fluctuationTheorem</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="entropyIdentity">
+        <h3 data-route-field="identifier"><code>entropyIdentity</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>integratedEntropyIdentity</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>generalFluctuation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateReverseNormalization</code>, <code>stateEntropyAverageDefinition</code>, <code>stateEntropyIntegralCalculation</code>, <code>deriveEntropyIdentity</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>entropyAverage</code>, <code>exponentialEntropyIdentity</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="meanEntropySecondLaw">
+        <h3 data-route-field="identifier"><code>meanEntropySecondLaw</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>convexMeanSecondLaw</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>entropyIdentity</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateEntropyJensenCalculation</code>, <code>stateMeanEntropyDefinition</code>, <code>deriveMeanSecondLaw</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>secondLawMean</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="equilibriumWork">
+        <h3 data-route-field="identifier"><code>equilibriumWork</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>equilibriumWorkIdentity</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>generalFluctuation</code>, <code>entropyIdentity</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateEquilibriumSetup</code>, <code>stateCanonicalDensities</code>, <code>stateEndpointEnergyDifference</code>, <code>stateFirstLaw</code>, <code>stateBathEntropy</code>, <code>stateHeatOddness</code>, <code>stateEquilibriumReduction</code>, <code>deriveEntropyWork</code>, <code>stateWorkDistributionCalculation</code>, <code>deriveWorkFluctuation</code>, <code>comparePrintedWorkCoefficient</code>, <code>stateWorkAverageDefinition</code>, <code>stateWorkIdentityCalculation</code>, <code>deriveWorkIdentity</code>, <code>statePositiveBeta</code>, <code>stateMeanWorkDefinition</code>, <code>stateWorkJensenCalculation</code>, <code>deriveMeanWorkBound</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>entropyWork</code>, <code>workFluctuation</code>, <code>workCoefficientComparison</code>, <code>jarzynskiRelation</code>, <code>workBound</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="steadyState">
+        <h3 data-route-field="identifier"><code>steadyState</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>selfReverseSteadyState</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>generalFluctuation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSteadySetup</code>, <code>stateSteadyReversalCalculation</code>, <code>deriveSteadyOddness</code>, <code>deriveSelfReverseDistributions</code>, <code>deriveSteadyFluctuation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>steadySetup</code>, <code>steadyOddness</code>, <code>selfReverseDistributions</code>, <code>steadyFluctuation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="longTimeApproximations">
+        <h3 data-route-field="identifier"><code>longTimeApproximations</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>controlledLongTimeApproximation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>steadyState</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateLongTimeRegime</code>, <code>stateHeatDominance</code>, <code>stateHeatApproximationCalculation</code>, <code>deriveHeatApproximation</code>, <code>stateWeakCorrelation</code>, <code>stateGaussianDistribution</code>, <code>stateGaussianCalculation</code>, <code>deriveFluctuationDissipation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>heatApproximation</code>, <code>fluctuationDissipation</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong>
+      This edition translates proposition-valued Lean content into expository
+      physics prose while preserving route boundaries and epistemic qualifiers.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/Crooks1999.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/Crooks1999/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/Crooks1999/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>
+    ← Return to reading
+  </button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-micro","label":"Principle: microscopic reversibility","terms":["microscopic reversibility","microscopic path reversal","path-level reversal"]},
+      {"target":"concept-entropy","label":"Definition: entropy production","terms":["entropy production","trajectory entropy production","entropy bookkeeping"]},
+      {"target":"concept-fluctuation","label":"Result: finite-time fluctuation relation","terms":["finite-time fluctuation relation","finite-time distribution relation","general entropy theorem"]},
+      {"target":"concept-entropy-identity","label":"Result: exponential entropy identity","terms":["exponential entropy identity","entropy exponential identity","integrated identity"]},
+      {"target":"concept-mean-entropy","label":"Result: nonnegative mean entropy","terms":["nonnegative mean entropy production","mean second-law bound","second law in the mean"]},
+      {"target":"concept-endpoints","label":"Setup: equilibrium endpoints","terms":["equilibrium endpoints","canonical equilibrium endpoints","exchanged equilibrium endpoint ensembles"]},
+      {"target":"concept-entropy-work","label":"Equation: entropy–work reduction","terms":["entropy–work reduction","entropy–work equation","dissipated work"]},
+      {"target":"concept-work-relation","label":"Result: work fluctuation relation","terms":["work fluctuation relation","forward/reverse work relation","work-distribution theorem"]},
+      {"target":"concept-jarzynski","label":"Result: nonequilibrium work relation","terms":["nonequilibrium work relation","Jarzynski equality","exponential work identity"]},
+      {"target":"concept-mean-work","label":"Result: mean-work bound","terms":["mean-work bound","average work bound"]},
+      {"target":"concept-steady","label":"Setup: self-reverse steady state","terms":["self-reverse steady state","time-symmetric steady state","steady-state setup"]},
+      {"target":"concept-heat","label":"Approximation: long-time heat","terms":["long-time heat approximation","heat fluctuation approximation","heat replacement"]},
+      {"target":"concept-gaussian","label":"Approximation: Gaussian relation","terms":["Gaussian fluctuation–dissipation relation","Gaussian variance–mean relation","Gaussian approximation"]},
+      {"target":"concept-shared","label":"Framework: shared work identity","terms":["shared work-identity model","shared nonequilibrium-work realization","shared exponential-work identity"]},
+      {"target":"eq-microscopic-reversal","label":"Equation 1: path reversal","terms":["path-probability relation","zero-probability paths"]},
+      {"target":"eq-entropy-definition","label":"Equation 2: entropy definition","terms":["system-information change","bath contribution"]},
+      {"target":"eq-fluctuation-relation","label":"Equation 3: finite-time theorem","terms":["forward/reverse entropy-distribution relation","distribution pushforward"]},
+      {"target":"eq-entropy-identity","label":"Equation 4: exponential identity","terms":["reverse-distribution normalization","normalization of the reverse distribution"]},
+      {"target":"eq-mean-entropy","label":"Equation 5: mean entropy","terms":["ensemble mean","Jensen consequence"]},
+      {"target":"eq-entropy-work","label":"Equation 6: entropy and work","terms":["canonical substitution","bath entropy −βQ"]},
+      {"target":"eq-work-fluctuation","label":"Equation 7: work theorem","terms":["distribution-variable calculation","βW as their argument"]},
+      {"target":"eq-jarzynski","label":"Equation 8: Jarzynski and mean work","terms":["factoring out ΔF","positive β"]},
+      {"target":"eq-steady-state","label":"Equation 9: steady theorem","terms":["forward and reverse entropy distributions","integer number of cycles"]},
+      {"target":"eq-heat-dominance","label":"Equation 10: heat approximation","terms":["nonnegative tolerance","neglected system-entropy contribution"]},
+      {"target":"eq-gaussian-fdr","label":"Equation 11: Gaussian relation","terms":["weakly correlated increments","variance equals twice the mean"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

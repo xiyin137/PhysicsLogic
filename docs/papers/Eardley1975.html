@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Eardley's 1975 binary-pulsar scalar-gravity paper.">
+  <title>Observable Effects of a Scalar Gravitational Field in a Binary Pulsar — The Logical Anatomy of Eardley 1975</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 043</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Relativistic binary dynamics</p>
+      <h1>Observable Effects of a Scalar Gravitational Field in a Binary Pulsar</h1>
+      <p class="subtitle">
+        The logical anatomy of field-dependent compact mass, body sensitivity,
+        scalar dipole radiation, a varying-gravity pulsar clock, and their
+        qualified observational complementarity
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Douglas M. Eardley</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.Eardley1975</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">In a weak-field, slow-orbit binary whose compact body remains internally relativistic, local scalar-field dependence of inertial mass produces sensitivity-dependent nongeodetic motion. Ordinary bodies have negligible sensitivity, neutron-star sensitivities come from a qualified structure calculation, and reversible black holes have unit sensitivity. Unequal responses generate anomalous scalar dipole radiation at lower velocity order than quadrupole radiation and a corresponding orbital-period decay. Independently, orbital variation of local gravitational strength changes pulsar size, moment of inertia, and true pulse period, although the direct timing effect is degenerate. The two effects are complementary only under explicit companion, timing, and nongravitational-masking qualifications.</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">5 routes · 21 semantic claims · 21 sourced steps · 63 primary theorems · 13 coverage theorems · 10 source-map audits · 1 shared body-response realization · 3 controlled-approximation layers · author expectation plus open masking obligation</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization separates five routes. The generalized EIH route
+          combines an internally relativistic compact body with a weak-field,
+          slow-motion orbit on which the body is pointlike. Local gravitational
+          strength is determined by the scalar field. A supplied action and field-
+          equation calculation represents the body by a field-dependent mass,
+          places the mass derivative in the scalar source, produces nongeodetic
+          mass-gradient motion, derives the weak-orbit pair force, defines compact-
+          body sensitivity from the mass derivative, and makes the force depend on
+          the two sensitivities. The scale separation is a controlled approximation;
+          Lean checks only the stated outputs of the supplied calculation.
+        </p>
+        <p>
+          An independent compact-sensitivity route compares ordinary matter,
+          ordinary stars, white dwarfs, neutron stars, and reversible black holes.
+          The neutron-star calculation uses a cold nonrotating sequence, fixed-
+          baryon-number differentiation, TOV scaling, an equation of state, and
+          published structure values. It adopts general-relativistic sensitivities
+          at finite coupling near six only with the explicit claim that the
+          approximation error lies below equation-of-state uncertainty. Ordinary-
+          body sensitivities are negligible and track small binding energies; the
+          black-hole calculation gives unit sensitivity for every coupling
+          parameter. The selected ordinary, neutron-star, and black-hole responses
+          are distinguished.
+        </p>
+        <p>
+          The dipole route joins generalized motion and compact sensitivities. Its
+          calculation contract requires the scalar mass-derivative source, the
+          mass-derivative sensitivity definition, and the checked ordinary-matter
+          versus neutron-star sensitivity distinction before a close binary can
+          produce an anomalous time-dependent scalar dipole, lower-order radiation
+          than the quadrupole channel, calculated luminosity, and calculated
+          orbital-period decay. The observed PSR 1913+16 parameter insertion is a
+          separate source claim; only then does the assessment retain expected
+          observability near the selected coupling, cancellation for identical
+          compact components, guaranteed nonzero dipole for a black-hole companion,
+          and the need for more timing data to estimate component masses. The clock
+          route instead consumes the scalar-field determination of local
+          gravitational strength and the generalized field equations before letting
+          the companion field vary local strength over the orbit. Quasistatic size
+          and moment-of-inertia response with conserved rotational angular momentum
+          produces a true pulse-period variation. A black-hole companion removes
+          this effect; otherwise it is directly degenerate with relativistic timing
+          and yields an orbital-phase-correlated residual only under a separately
+          sourced ordinary spin-down timescale condition. The final route combines
+          the two effects as a
+          qualified theory test and neutron-star structure probe. Its strength claim
+          is an author expectation, and observability still requires exclusion of
+          nongravitational masking.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement, dependency,
+        equation-level paraphrase, and epistemic qualifier in this edition is taken
+        only from <code>Eardley1975.lean</code>, <code>SourceMap.lean</code>, and
+        <code>Coverage.lean</code>. Equations (8)-(9) are displayed below because
+        the Lean file now encodes their positive physical domain and value-level
+        equalities. The generalized action, field equations, remaining TOV
+        calculation, structure values, black-hole argument, radiation calculation,
+        and timing estimates remain named proposition-valued hypotheses; no other
+        numerical estimate or omitted formula is reconstructed here.
+        Implication-valued source contracts remain premise-free in the source map;
+        coverage applies them only after recovering their exact checked predecessor
+        facts.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#field-dependent-mass">2 · Field-dependent mass</a>
+      <a href="#sensitivities">3 · Compact sensitivities</a>
+      <a href="#dipole">4 · Dipole radiation</a>
+      <a href="#clock">5 · Varying-G clock</a>
+      <a href="#complementarity">6 · Complementarity</a>
+      <a href="#shared-semantics">7 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>Body-dependent self-gravity produces two observables with opposite companion dependence</h2>
+        </div>
+
+        <p class="lead dropcap">
+          The calculation begins along two independent lines: generalized orbital
+          dynamics makes compact mass and force depend on the scalar field, while
+          stellar and black-hole calculations determine distinct sensitivities. They
+          join in the dipole-radiation route. The varying-gravity clock route needs
+          the generalized scalar-field and field-equation inputs but not the compact-
+          sensitivity certificate. The final observational claim joins both checked
+          effect results and remains conditional.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy"><strong>Generalized EIH dynamics</strong><span>weak orbit · internally relativistic compact body · field-dependent mass · sensitivity-dependent nongeodetic force</span></div>
+          <div class="route-independent">
+            <div class="route-node mode"><strong>Independent sensitivity evaluation</strong><span>ordinary ≈ negligible · qualified neutron-star structure value · black hole = unit sensitivity</span></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ join</div>
+          <div class="route-node primary"><strong>Scalar dipole route</strong><span>unequal sensitivities · anomalous time-dependent dipole · lower velocity order · orbital decay · stated exceptions</span></div>
+          <div class="route-independent">
+            <div class="route-node extension"><strong>Varying-G clock route</strong><span>orbital local-G variation · inertia response · true pulse variation · direct degeneracy · conditional residual</span></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ join</div>
+          <div class="route-node primary"><strong>Qualified complementary test</strong><span>dipole strong for black-hole companion · clock strong unless black hole · masking excluded · structure probe</span></div>
+          <figcaption id="route-caption">
+            Figure 1. The five source-mapped routes. The clock and dipole predictions
+            are complementary because a black-hole companion strengthens the first
+            and eliminates the second; the final observability statement additionally
+            requires the masking exclusion.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>Retained qualification</th></tr></thead>
+          <tbody>
+            <tr><td>Compact internal gravity plus weak orbit to generalized EIH response</td><td><span class="status approximation">controlled scale separation</span></td><td>The body is internally relativistic but pointlike on a weak-field, slow-motion orbital scale.</td></tr>
+            <tr><td>Field-dependent mass to nongeodetic force</td><td><span class="status paper-derivation">supplied action/field calculation</span></td><td>The action, field equations, mass derivative, and force law are hypotheses with exact outputs.</td></tr>
+            <tr><td>Neutron-star model to sensitivity</td><td><span class="status approximation">controlled structure approximation</span></td><td>A finite-coupling GR value is adopted only below equation-of-state uncertainty.</td></tr>
+            <tr><td>Unequal sensitivity to dipole decay</td><td><span class="status interpretation">calculation + evidential assessment</span></td><td>Identical compact components may cancel; masses require additional timing data.</td></tr>
+            <tr><td>Local-G variation to timing signature</td><td><span class="status interpretation">controlled calculation + timing interpretation</span></td><td>The true clock effect is directly degenerate; the residual needs a spin-down-timescale premise.</td></tr>
+            <tr><td>Two effects to complementary test</td><td><span class="status expectation">author expectation</span></td><td>At-least-one observability also requires nongravitational masking to be excluded.</td></tr>
+            <tr><td>Masking exclusion</td><td><span class="status open">open obligation</span></td><td>It is an explicit theorem parameter, not an output of the binary calculations.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="field-dependent-mass">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>A compact body’s inertial mass becomes a local-field response</h2>
+        </div>
+
+        <p class="lead">
+          The generalized setup chooses Dicke–Brans–Jordan scalar–tensor theory, a
+          weak-field slow-motion binary orbit, an internally relativistic neutron
+          star that is pointlike on the orbital scale, both binary members, and a
+          local gravitational strength determined by the scalar field.
+        </p>
+
+        <div class="equation" id="eq-field-mass">
+          local scalar field φ determines local G,
+          &nbsp;&nbsp;compact inertial mass M = M(φ),
+          <br>
+          mass derivative enters the scalar source
+          &nbsp;⇒&nbsp; mass-gradient nongeodetic motion,
+          <br>
+          sensitivity is defined from that mass response
+          &nbsp;⇒&nbsp; the pair force depends on both body sensitivities.
+          <span class="condition">schematic rendering of the generalized action and equations (1)–(6); exact equation (7) appears in section 4, and equation (8) is retained literally in section 3</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>
+          The supplied calculation also states that the compact body is represented
+          by the selected mass function, the generalized EIH action applies, the
+          field equations follow from it, and the weak-orbit pair force is derived.
+          These intermediate outputs remain part of the calculation even though the
+          main theorem projects the mass dependence, nongeodetic motion, sensitivity
+          definition, and sensitivity-dependent force.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Generalized EIH theorem</span><span class="status approximation">controlled setup + supplied derivation</span></div>
+          <p>The scale-separated setup and field-dependent-mass calculation establish binding-energy mass response, nongeodetic motion, sensitivity definition, and a sensitivity-dependent pair force.</p>
+          <span class="source-anchor"><code>field_dependent_mass_function_yields_sensitivity_dependent_nongeodetic_motion</code> · Astrophysical Journal pp. L59–L60</span>
+        </div>
+
+        <p>
+          The source map identifies the mass-gradient term with the nongeodetic
+          effect. Its audit <code>generalized_EIH_scope_retains_controlled_approximation</code>
+          ensures the weak-orbit/compact-body scale separation is inherited by the
+          conclusion.
+        </p>
+      </section>
+
+      <section id="sensitivities">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>Ordinary, neutron-star, and black-hole responses are physically distinct</h2>
+        </div>
+
+        <p class="lead">
+          The sensitivity route selects ordinary weakly self-gravitating matter,
+          ordinary stars, white dwarfs, a cold nonrotating neutron-star sequence, and
+          reversible black holes. Neutron stars and black holes are self-gravitating
+          bodies; the stellar sequence is tied to an equation of state.
+        </p>
+
+        <table>
+          <caption class="table-caption">Encoded compact-object sensitivity hierarchy</caption>
+          <thead><tr><th>Body class</th><th>Calculation</th><th>Result and qualification</th></tr></thead>
+          <tbody>
+            <tr><td>Ordinary matter</td><td>Weak self-gravity</td><td>Sensitivity negligible</td></tr>
+            <tr><td>Ordinary star</td><td>Response roughly tracks relative binding energy</td><td>Sensitivity negligible</td></tr>
+            <tr><td>White dwarf</td><td>Response roughly tracks relative binding energy</td><td>Sensitivity negligible</td></tr>
+            <tr><td>Neutron star</td><td>TOV scaling at fixed central density; derivative at fixed baryon number; literal equations (8)–(9); equation-of-state formula and published structure values</td><td>GR sensitivity adopted at finite coupling near six; approximation error asserted below equation-of-state uncertainty</td></tr>
+            <tr><td>Reversible black hole</td><td>Second-law scaling argument</td><td>Unit sensitivity for every coupling parameter</td></tr>
+          </tbody>
+        </table>
+
+        <div class="equation" id="eq-sensitivity-formula">
+          s<sub>A</sub> = 2 d ln M<sub>A</sub> / d ln φ
+          = −2 d ln M<sub>A</sub> / d ln G,
+          <br>
+          s = 3 [1 − (N / M) (dM / dN)<sub>G</sub>].
+          <span class="condition">journal equations (8)–(9), retained for positive φ, G, N, and M at the selected neutron-star sensitivity</span>
+          <span class="eqno">(8)–(9)</span>
+        </div>
+
+        <div class="equation" id="eq-sensitivity-hierarchy">
+          ordinary response ≠ neutron-star response ≠ black-hole response,
+          <br>
+          with ordinary response negligible,
+          qualified neutron-star structure response,
+          and black-hole sensitivity equal to one.
+          <span class="condition">the selected neutron-star sensitivity is one of the seven original Table 1 values; finite-coupling and equation-of-state qualifications remain explicit</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <table>
+          <caption class="table-caption">Original journal p. L60, Table 1: neutron-star masses and sensitivities</caption>
+          <thead><tr><th>M/M<sub>sun</sub></th><th>Sensitivity s</th></tr></thead>
+          <tbody>
+            <tr><td>0.132</td><td>0.01</td></tr>
+            <tr><td>0.167</td><td>0.02</td></tr>
+            <tr><td>0.244</td><td>0.05</td></tr>
+            <tr><td>0.424</td><td>0.10</td></tr>
+            <tr><td>0.516</td><td>0.13</td></tr>
+            <tr><td>1.25</td><td>0.49</td></tr>
+            <tr><td>1.41, maximum mass</td><td>0.78</td></tr>
+          </tbody>
+        </table>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Compact-sensitivity theorem</span><span class="status approximation">qualified neutron-star approximation retained</span></div>
+          <p>The stronger source result retains the two-equality logarithmic-response definition and fixed-baryon-number formula beside the published neutron-star response, its finite-coupling adoption and uncertainty bound, negligible ordinary responses, unit black-hole response, and both response distinctions.</p>
+          <span class="source-anchor"><code>compact_object_calculations_supply_distinct_sensitivities_with_equations_eight_and_nine</code> · <code>compact_object_calculations_supply_distinct_sensitivities_with_qualified_neutron_star_approximation</code> · Astrophysical Journal p. L60</span>
+        </div>
+
+        <p><code>neutron_star_sensitivity_retains_controlled_approximation</code> makes the qualification part of the route rather than a footnote detached from the result. <code>distinct_compact_sensitivities_result_retains_equations_eight_and_nine</code> separately prevents the printed formula from disappearing when the qualitative response distinctions are reused downstream.</p>
+
+        <div class="logic-note warning">
+          <h3>A valid logarithmic response is not the stellar formula</h3>
+          <p><code>named_neutron_star_sensitivity_does_not_supply_equations_eight_and_nine</code> gives a finite witness with positive scalar field, gravitational constant, baryon number, and mass, a positive subunit neutron-star sensitivity, and both logarithmic-response equalities in equation (8), while the fixed-baryon-number equation (9) fails. The semantic atom theorem <code>distinct_compact_sensitivities_atom_retains_equations_eight_and_nine</code> therefore keeps the stellar formula visible at the route boundary.</p>
+        </div>
+      </section>
+
+      <section id="dipole">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>Unequal sensitivities create an anomalous scalar dipole and lower-order orbital decay</h2>
+        </div>
+
+        <p class="lead">
+          The dipole setup selects a close binary containing the neutron star and an
+          ordinary-matter comparison body. Before the supplied radiation calculation
+          can be applied, Lean requires the earlier scalar-source mass derivative,
+          mass-derivative sensitivity definition, and checked ordinary-matter versus
+          neutron-star sensitivity distinction. The calculation then establishes the
+          scalar mass and the universal scalar-to-inertial ratio for ordinary matter.
+          The ordinary-matter dipole vanishes in the center-of-mass frame, but the
+          compact response difference produces an anomalous, time-dependent dipole.
+        </p>
+
+        <div class="equation" id="eq-dipole">
+          pair-force factor = 1 − (s<sub>1</sub> + s<sub>2</sub> − s<sub>1</sub>s<sub>2</sub>) / (2ω + 4),
+          <br>
+          scalar mass M<sub>s</sub> = (1 − s)M / (2ω + 4),
+          <br>
+          μ = M<sub>1</sub>M<sub>2</sub> / (M<sub>1</sub> + M<sub>2</sub>),
+          <br>
+          (1/P)dP/dt = −(s<sub>1</sub> − s<sub>2</sub>)<sup>2</sup> / (34000 yr)
+          · 16/(2ω + 4) · (μ/M<sub>sun</sub>) · (P/1h)<sup>−2</sup>
+          · (1 + e<sup>2</sup>/2)/(1 − e<sup>2</sup>)<sup>5/2</sup>.
+          <span class="condition">original equations (7) and (10), scalar mass, physical reduced mass, complete eccentricity enhancement, distinct selected center-of-mass positions, and unequal sensitivity values; 0 ≤ e &lt; 1</span>
+          <span class="eqno">(7), (10)</span>
+        </div>
+
+        <div class="equation" id="eq-psr-estimate">
+          PSR 1913+16: P = 7.75 h, f<sub>M</sub> = 0.13 M<sub>sun</sub>, e = 0.615,
+          <br>
+          (1/P)dP/dt = −(s<sub>1</sub> − s<sub>2</sub>)<sup>2</sup> / (520000 yr)
+          · 16/(2ω + 4) · (μ/M<sub>sun</sub>).
+          <span class="condition">The observed mass function is not the reduced mass; 520000 years is a separately rounded PSR specialization, not an exact replacement for the equation-(10) coefficient.</span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Dipole-decay theorem</span><span class="status interpretation">radiation calculation + PSR assessment</span></div>
+          <p>The generalized EIH setup and mass calculation, checked compact-sensitivity result, close-binary setup, dipole calculation, separately inserted PSR parameters, and conditional assessment establish the actual force, scalar masses, nonzero center-of-mass dipole, strictly negative eccentric orbital decay, separately rounded PSR estimate, identical-component cancellation, and black-hole companion exception.</p>
+          <span class="source-anchor"><code>unequal_compact_sensitivities_generate_lower_order_dipole_decay_with_stated_exceptions</code> · <code>dipole_decay_result_retains_scalar_charge_eccentric_decay_and_psr_estimate</code> · <code>selected_dipole_result_establishes_nonzero_dipole_and_negative_decay</code> · Astrophysical Journal pp. L60–L61</span>
+        </div>
+
+        <table>
+          <caption class="table-caption">PSR assessment retained by the route</caption>
+          <thead><tr><th>Case or input</th><th>Encoded assessment</th></tr></thead>
+          <tbody>
+            <tr><td>Observed PSR 1913+16 values</td><td>P = 7.75 h, f<sub>M</sub> = 0.13 M<sub>sun</sub>, e = 0.615; the independently calculated reduced mass remains distinct</td></tr>
+            <tr><td>Identical compact sensitivities</td><td>The center-of-mass scalar dipole and its orbital-period decay both vanish</td></tr>
+            <tr><td>Black-hole companion</td><td>Unit sensitivity removes its scalar charge, but an unequal pulsar sensitivity gives a nonzero dipole and negative orbital decay</td></tr>
+            <tr><td>Unknown component masses</td><td>Additional timing data are needed for their estimation</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="clock">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>The varying-gravity clock effect is physically real but directly hidden in the timing model</h2>
+        </div>
+
+        <p class="lead">
+          The clock route selects the pulsar, its companion, and the close eccentric
+          orbit. The calculation contract first consumes the generalized EIH facts
+          that local gravitational strength is determined by the scalar field and
+          that the field equations have been derived. The companion’s scalar field
+          then changes local gravitational strength over the orbit. The pulsar
+          responds quasistatically in size; rotational angular momentum is conserved;
+          and the moment-of-inertia response produces a true pulse-period variation.
+        </p>
+
+        <div class="equation" id="eq-clock">
+          ΔG/G = 1.3·10<sup>−7</sup> · 16/(2ω + 4)
+          · (1 − s<sub>2</sub>)/sin i
+          · [(M<sub>1</sub> + M<sub>2</sub>)/M<sub>sun</sub>]<sup>1/3</sup>,
+          <br>
+          −Δp/p = −(ΔG/G) d ln I/d ln G
+          = (ΔG/G)[5/2 − (3/2)(d ln I/d ln N)<sub>G</sub>],
+          <br>
+          (d ln I/d ln N)<sub>G</sub> ≤ 1.3
+          &nbsp;⇒&nbsp; −Δp/p ≥ (ΔG/G)/2.
+          <span class="condition">original equations (12)–(14), with positive inclination sine and total-mass cube root; the true effect remains directly degenerate with standard relativistic timing</span>
+          <span class="eqno">(12)–(14)</span>
+        </div>
+
+        <p>
+          An actual physical witness establishes that the black-hole companion
+          removes the clock effect while preserving dipole decay: its scalar charge,
+          local-gravity variation, and intrinsic clock variation vanish, while the
+          unequal compact sensitivities still yield nonzero scalar dipole and
+          strictly negative orbital-period decay. The timing interpretation retains
+          direct degeneracy and only conditionally predicts an indirect correlated
+          residual.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Varying-G clock theorem</span><span class="status interpretation">controlled response + timing bridge</span></div>
+          <p>Generalized scalar-field and field-equation inputs, clock setup, the original companion-dependent gravity and signed stellar-inertia formulas, timing interpretation, local-gravitational-clock bridge, and separately sourced ordinary spin-down-timescale premise establish the true but degenerate period effect, the printed one-half response inequality, its conditional indirect signature, and witnessed local gravitational-equivalence failure.</p>
+          <span class="source-anchor"><code>varying_local_G_inputs_establish_clock_result</code> · <code>clock_result_retains_printed_gravity_inertia_and_pulse_equations</code> · <code>clock_source_result_derives_printed_half_variation_bound</code> · Astrophysical Journal p. L61</span>
+        </div>
+      </section>
+
+      <section id="complementarity">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>The two effects are complementary only after an observational scope condition</h2>
+        </div>
+
+        <p class="lead">
+          The final assessment says dipole orbital decay is strong if the companion
+          is a black hole, whereas the varying-G clock effect is strong unless the
+          companion is a black hole. This strength comparison is classified as an
+          author expectation. It becomes an at-least-one-effect observability claim
+          only if nongravitational processes capable of masking the effects are
+          excluded.
+        </p>
+
+        <div class="equation" id="eq-complementarity">
+          black-hole companion:
+          dipole strong, clock variation eliminated;
+          <br>
+          non-black-hole companion:
+          varying-G clock effect strong;
+          <br>
+          plus nongravitational masking excluded
+          &nbsp;⇒&nbsp; at least one effect observable near the selected coupling.
+          <span class="condition">author expectation plus an explicit open observational premise</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Complementary-observation theorem</span><span class="status open">expectation + masking exclusion</span></div>
+          <p>The checked dipole and clock results, implication-valued assessment, and masking premise establish the two companion-dependent strength claims, at-least-one observability, and sensitivity to neutron-star structure through response and moment of inertia.</p>
+          <span class="source-anchor"><code>complementary_binary_effects_support_a_qualified_test_and_structure_probe</code> · Astrophysical Journal p. L61</span>
+        </div>
+
+        <p>
+          The audits <code>complementary_strength_retains_author_expectation</code> and
+          <code>masking_qualification_retains_open_obligation</code> prevent the final
+          conjunction from being read as an unconditional detection forecast.
+        </p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>The shared model extracts body-dependent response and dipole effect, not the clock route</h2>
+        </div>
+
+        <p class="lead">
+          The reusable framework compares an ordinary weakly self-gravitating body
+          with the neutron star in the same external scalar field and regime. It
+          records validity of the weak orbit, admissibility of the comparison body,
+          self-gravity of the selected body, shared environment, field dependence of
+          inertial mass, calculated response descriptors, their distinction, the
+          dipole orbital-decay effect, and attribution of that effect to the response
+          difference.
+        </p>
+
+        <table>
+          <caption class="table-caption">Shared body-dependent self-gravity realization</caption>
+          <thead><tr><th>Shared stage</th><th>Eardley realization</th></tr></thead>
+          <tbody>
+            <tr><td>Comparison</td><td>Ordinary matter and neutron star in the selected local scalar field</td></tr>
+            <tr><td>Validity</td><td>Weak-field, slow-motion selected binary orbit</td></tr>
+            <tr><td>Internal response</td><td>Binding-energy dependence of neutron-star inertial mass on local G</td></tr>
+            <tr><td>Response descriptors</td><td>Negligible ordinary sensitivity and published neutron-star sensitivity, explicitly distinguished</td></tr>
+            <tr><td>Calculated effect</td><td>Dipole contribution to orbital-period decay</td></tr>
+            <tr><td>Interpretation</td><td>The dipole effect is attributed to the sensitivity difference</td></tr>
+          </tbody>
+        </table>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Grounded shared-response theorem</span><span class="status deduction">semantic realization and transfer</span></div>
+          <p>The generalized EIH, sensitivity, and dipole calculations, together with explicit body and sensitivity noncollapse, establish the output-led shared response. Grounding uses only the inhabited pre-response setup to tie the model to the Dicke–Brans–Jordan compact-binary theory and PSR-1913-like world; combining the certificates transfers every shared claim.</p>
+          <span class="source-anchor"><code>compact_sensitivity_and_dipole_routes_establish_grounded_shared_response</code> · <code>grounded_eardley_response_transfers_every_shared_claim</code></span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Source-sensitive mechanism</span><span class="status deduction">paper-local derivation retained</span></div>
+          <p>The generalized EIH setup, field-dependent mass calculation, compact-object sensitivity calculations, and scalar-dipole calculation directly realize Eardley's typed source mechanism. The theorem does not consume the established shared response or the ordinary mechanistic explanation, so this route cannot be identified with Nordtvedt's metric-expansion and stationary-bound-system derivation.</p>
+          <span class="source-anchor"><code>field_dependent_mass_sensitivity_and_dipole_route_realize_source_mechanistic_self_gravity_explanation</code></span>
+        </div>
+
+        <p>
+          The varying-G clock and final observational complementarity remain
+          paper-local. The shared theorem therefore cannot be used by itself to claim
+          the timing residual or at-least-one observability.
+        </p>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Concept guide</h2>
+        </div>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-eih" data-concept-definition><h3>Generalized EIH regime</h3><p>A weak-field slow orbital problem containing an internally relativistic compact body treated as pointlike on the orbital scale.</p><span class="source-anchor"><code>GeneralizedEIHSetup</code></span></article>
+          <article class="concept-entry" id="concept-field-mass" data-concept-definition><h3>Field-dependent compact mass</h3><p>Representation of compact inertial mass by a local-scalar-field mass function whose derivative enters dynamics.</p><span class="source-anchor"><code>FieldDependentMassCalculation</code></span></article>
+          <article class="concept-entry" id="concept-sensitivity" data-concept-definition><h3>Body sensitivity</h3><p>The compact-body response descriptor retained as both logarithmic mass derivatives in equation (8) and used by the pair force.</p><span class="source-anchor"><code>SensitivityFormulaReadout</code> · <code>sensitivityDefinedFromMassDerivativeAt</code></span></article>
+          <article class="concept-entry" id="concept-neutron" data-concept-definition><h3>Neutron-star response</h3><p>A structure-dependent sensitivity retained through equation (9), derived with TOV scaling, and adopted at finite coupling under an equation-of-state uncertainty qualification.</p><span class="source-anchor"><code>DistinctCompactSensitivitiesResult</code> · <code>NeutronStarSensitivityCalculation</code></span></article>
+          <article class="concept-entry" id="concept-black-hole" data-concept-definition><h3>Black-hole response</h3><p>Unit sensitivity from the reversible black-hole second-law calculation, asserted for every coupling parameter.</p><span class="source-anchor"><code>blackHoleSecondLawGivesUnitSensitivityAt</code></span></article>
+          <article class="concept-entry" id="concept-dipole" data-concept-definition><h3>Scalar dipole decay</h3><p>An anomalous time-dependent dipole caused by unequal sensitivities, radiating at lower velocity order and contributing to orbital-period decay.</p><span class="source-anchor"><code>DipoleRadiationCalculation</code></span></article>
+          <article class="concept-entry" id="concept-clock" data-concept-definition><h3>Varying-G pulsar clock</h3><p>True pulse-period variation produced by orbital changes of local G and the pulsar’s size and inertia response.</p><span class="source-anchor"><code>VaryingGClockCalculation</code></span></article>
+          <article class="concept-entry" id="concept-degeneracy" data-concept-definition><h3>Direct timing degeneracy</h3><p>The encoded statement that the true clock variation cannot be separated directly from standard relativistic timing.</p><span class="source-anchor"><code>TimingInterpretation</code></span></article>
+          <article class="concept-entry" id="concept-residual" data-concept-definition><h3>Correlated timing residual</h3><p>An orbital-phase-correlated indirect signature predicted only under the ordinary spin-down-timescale condition.</p><span class="source-anchor"><code>orbitalPhaseCorrelatedResidualPredictedAt</code></span></article>
+          <article class="concept-entry" id="concept-complementary" data-concept-definition><h3>Observational complementarity</h3><p>The author-expected division in which a black-hole companion strengthens dipole decay but removes the varying-G clock effect.</p><span class="source-anchor"><code>ComplementaryObservationalAssessment</code></span></article>
+          <article class="concept-entry" id="concept-masking" data-concept-definition><h3>Masking exclusion</h3><p>The open premise that nongravitational processes do not conceal the relativistic effects.</p><span class="source-anchor"><code>nongravitationalMaskingExcludedAt</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory–model grounding</h3><p>The explicit connection between the inhabited common-field setup, compact-binary scalar–tensor theory, and the selected PSR-like world, without consuming the response or dipole output.</p><span class="source-anchor"><code>toBodyDependentSelfGravityInterpretation</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares five routes, twenty-one semantic claims, and
+          twenty-one sourced steps. Coverage interprets every atom and certifies every
+          route under its exact calculation, approximation, evidence, interpretation,
+          expectation, and scope premises. Every nontrivial step rebuilds its result
+          from a checked premise map rather than extracting an atom from a route
+          certificate.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared outputs</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Generalized EIH</td><td>—</td><td>Setup; mass calculation; sensitivity-dependent nongeodetic motion</td><td><span class="status approximation">controlled regime + paper derivation</span></td></tr>
+            <tr><td>Compact sensitivities</td><td>—</td><td>Setup; neutron and black-hole calculations; distinct sensitivities</td><td><span class="status approximation">controlled neutron-star approximation</span></td></tr>
+            <tr><td>Dipole radiation</td><td>Generalized EIH; compact sensitivities</td><td>Close-binary setup; radiation calculation; observed PSR parameters; PSR assessment; dipole decay</td><td><span class="status interpretation">derivation + controlled evidence + interpretation</span></td></tr>
+            <tr><td>Varying-G clock</td><td>Generalized EIH</td><td>Clock setup; response calculation; spin-down condition; timing and equivalence bridges; qualified clock result</td><td><span class="status interpretation">controlled calculation + interpretation</span></td></tr>
+            <tr><td>Observational complementarity</td><td>Dipole radiation; varying-G clock</td><td>Strength assessment; masking scope; qualified test and structure probe</td><td><span class="status open">expectation + open obligation + interpretation</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Generalized EIH · <code>generalized_EIH_route_is_semantically_realized</code></summary><div>Certifies the scale-separated setup, full mass/action/field calculation, and nongeodetic response.</div></details>
+        <details><summary>Compact sensitivities · <code>compact_sensitivities_route_is_semantically_realized</code></summary><div>Certifies ordinary, neutron-star, and black-hole response calculations with the finite-coupling uncertainty qualification.</div></details>
+        <details><summary>Dipole radiation · <code>dipole_radiation_route_is_semantically_realized</code></summary><div>Recovers generalized EIH, mass, sensitivity, close-binary, observed-parameter, calculation, and assessment premises before certifying the lower-order dipole-decay result with PSR exceptions.</div></details>
+        <details><summary>Varying-G clock · <code>varying_G_clock_route_is_semantically_realized</code></summary><div>Recovers generalized EIH, mass, clock, timescale, timing, and local-gravitational bridge premises before certifying true variation, black-hole exception, direct degeneracy, conditional residual, and equivalence failure.</div></details>
+        <details><summary>Observational complementarity · <code>observational_complementarity_route_is_semantically_realized</code></summary><div>Joins both effects and certifies the final conclusion only under assessment and masking premises.</div></details>
+
+        <div class="logic-note">
+          <h3>Scope and formula boundaries remain explicit</h3>
+          <p>Eleven physical fidelity boundaries reject a valid equation-(8) response with the wrong equation-(9) stellar formula, sensitivity distinctions without a radiation calculation, predicted power without observed excess, intrinsic clock variation mislabeled as pure time dilation, incorrect scalar charge, an omitted pair-force cross term, an invented identical-body dipole, a missing eccentricity factor, observed mass function substituted for reduced mass, an invented black-hole clock signal, and a wrong-signed pulse response. The source map separately audits the controlled generalized-EIH regime, qualified neutron-star sensitivity, author-expected complementarity, and open masking premise. <code>route_semantic_realization_is_exhaustive</code> proves that the five listed certificates cover every route.</p>
+        </div>
+
+        <div class="logic-note">
+          <h3>Machine-checked audit boundary</h3>
+          <p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source-map structure. <code>eih_sensitivity_and_dipole_contracts_are_independent_hypotheses</code>, <code>clock_and_complementary_contracts_are_independent_hypotheses</code>, and <code>result_steps_apply_exact_semantic_inputs</code> certify the premise boundary. They do not prove the action, stellar, radiation, or timing calculations; those remain theorem parameters with exact downstream outputs.</p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>D. M. Eardley, <em>Observable Effects of a Scalar Gravitational Field in a Binary Pulsar</em>, Astrophysical Journal 196 (1975), L59–L62. All page and equation locators above are stored in <code>SourceMap.lean</code>.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (63; plus one selected source derivation)</h3>
+            <p class="identifier-run"><code>equations_eight_and_nine_retain_mass_response_bridge</code><span aria-hidden="true"> · </span><code>named_neutron_star_sensitivity_does_not_supply_equations_eight_and_nine</code><span aria-hidden="true"> · </span><code>compact_object_calculations_supply_distinct_sensitivities_with_equations_eight_and_nine</code><span aria-hidden="true"> · </span><code>distinct_compact_sensitivities_result_retains_equations_eight_and_nine</code></p>
+            <p class="identifier-run"><code>field_dependent_mass_function_yields_sensitivity_dependent_nongeodetic_motion</code><span aria-hidden="true"> · </span><code>compact_object_calculations_supply_distinct_sensitivities_with_qualified_neutron_star_approximation</code><span aria-hidden="true"> · </span><code>unequal_compact_sensitivities_generate_lower_order_dipole_decay_with_stated_exceptions</code><span aria-hidden="true"> · </span><code>varying_local_G_produces_true_but_directly_degenerate_clock_variation_and_conditional_timing_residual</code><span aria-hidden="true"> · </span><code>varying_local_G_inputs_establish_clock_result</code><span aria-hidden="true"> · </span><code>true_pulsar_clock_variation_realizes_local_gravitational_experiment_variation</code><span aria-hidden="true"> · </span><code>true_pulsar_clock_variation_refutes_strong_equivalence</code><span aria-hidden="true"> · </span><code>true_pulsar_clock_variation_establishes_local_gravitational_equivalence_failure</code><span aria-hidden="true"> · </span><code>complementary_binary_effects_support_a_qualified_test_and_structure_probe</code><span aria-hidden="true"> · </span><code>body_dependent_self_gravity_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>compact_sensitivity_and_dipole_routes_make_shared_route_applicable</code><span aria-hidden="true"> · </span><code>eardleySelfGravityDerivationObtains</code><span aria-hidden="true"> · </span><code>field_dependent_mass_sensitivity_and_dipole_route_realize_source_mechanistic_self_gravity_explanation</code><span aria-hidden="true"> · </span><code>compact_sensitivity_and_dipole_routes_establish_shared_response</code><span aria-hidden="true"> · </span><code>compact_sensitivity_and_dipole_routes_exhibit_nonvacuous_shared_response</code><span aria-hidden="true"> · </span><code>compact_sensitivity_and_dipole_routes_realize_mechanistic_self_gravity_explanation</code><span aria-hidden="true"> · </span><code>eardley_self_gravity_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>compact_sensitivity_and_dipole_routes_establish_grounded_shared_response</code><span aria-hidden="true"> · </span><code>grounded_eardley_response_transfers_every_shared_claim</code></p>
+            <p class="identifier-run"><code>every_printed_neutron_star_has_positive_subunit_sensitivity</code><span aria-hidden="true"> · </span><code>source_table_retains_selected_and_maximum_mass_rows</code><span aria-hidden="true"> · </span><code>coupling_six_normalizes_scalar_radiation_factor</code><span aria-hidden="true"> · </span><code>equal_sensitivities_cancel_center_of_mass_scalar_dipole</code><span aria-hidden="true"> · </span><code>unequal_sensitivities_give_nonzero_center_of_mass_scalar_dipole</code><span aria-hidden="true"> · </span><code>equal_sensitivities_cancel_scalar_dipole_period_decay</code><span aria-hidden="true"> · </span><code>unequal_sensitivities_make_scalar_dipole_period_decay_negative</code><span aria-hidden="true"> · </span><code>unit_sensitivity_gives_zero_scalar_mass</code></p>
+            <p class="identifier-run"><code>identical_psr_sensitivities_cancel_reported_dipole_decay</code><span aria-hidden="true"> · </span><code>distinct_psr_sensitivities_give_negative_reported_decay</code><span aria-hidden="true"> · </span><code>equation_twelve_gives_nonnegative_local_gravity_variation</code><span aria-hidden="true"> · </span><code>equation_thirteen_and_stellar_bound_give_equation_fourteen</code><span aria-hidden="true"> · </span><code>black_hole_companion_eliminates_local_gravity_and_clock_variation</code><span aria-hidden="true"> · </span><code>nonblack_hole_companion_produces_positive_local_gravity_variation</code></p>
+            <p class="identifier-run"><code>ordinary_matter_source_scalar_dipole_is_nonvacuous</code><span aria-hidden="true"> · </span><code>unequal_compact_source_scalar_dipole_is_nonvacuous</code><span aria-hidden="true"> · </span><code>identical_compact_source_scalar_dipole_is_nonvacuous</code><span aria-hidden="true"> · </span><code>black_hole_companion_source_scalar_dipole_is_nonvacuous</code><span aria-hidden="true"> · </span><code>eccentric_compact_source_scalar_dipole_is_nonvacuous</code><span aria-hidden="true"> · </span><code>original_psr_observations_and_rounded_decay_are_nonvacuous</code><span aria-hidden="true"> · </span><code>nonblack_hole_companion_pulsar_clock_is_nonvacuous</code><span aria-hidden="true"> · </span><code>black_hole_companion_pulsar_clock_is_nonvacuous</code><span aria-hidden="true"> · </span><code>black_hole_companion_suppresses_clock_without_suppressing_dipole</code></p>
+            <p class="identifier-run"><code>named_scalar_mass_does_not_supply_sensitivity_weighted_scalar_charge</code><span aria-hidden="true"> · </span><code>sensitivity_labels_do_not_supply_the_force_cross_term</code><span aria-hidden="true"> · </span><code>identical_compact_sensitivities_do_not_support_a_nonzero_dipole</code><span aria-hidden="true"> · </span><code>eccentric_binary_decay_requires_the_printed_eccentricity_factor</code><span aria-hidden="true"> · </span><code>measured_psr_mass_function_is_not_the_binary_reduced_mass</code><span aria-hidden="true"> · </span><code>black_hole_companion_cannot_support_a_nonzero_local_clock_signal</code><span aria-hidden="true"> · </span><code>local_gravity_variation_does_not_allow_the_wrong_pulse_response_sign</code></p>
+            <p class="identifier-run"><code>selected_neutron_star_table_row_has_positive_mass_and_subunit_sensitivity</code><span aria-hidden="true"> · </span><code>psr_observed_parameters_retain_original_period_mass_function_and_eccentricity</code><span aria-hidden="true"> · </span><code>dipole_decay_result_retains_scalar_charge_eccentric_decay_and_psr_estimate</code><span aria-hidden="true"> · </span><code>selected_dipole_result_establishes_nonzero_dipole_and_negative_decay</code><span aria-hidden="true"> · </span><code>identical_psr_compact_sensitivities_cancel_selected_decay</code><span aria-hidden="true"> · </span><code>clock_result_retains_printed_gravity_inertia_and_pulse_equations</code><span aria-hidden="true"> · </span><code>clock_source_result_derives_printed_half_variation_bound</code><span aria-hidden="true"> · </span><code>black_hole_psr_companion_suppresses_clock_but_preserves_negative_decay</code><span aria-hidden="true"> · </span><code>distinct_compact_sensitivities_do_not_supply_scalar_dipole_radiation</code><span aria-hidden="true"> · </span><code>calculated_scalar_dipole_does_not_establish_an_observed_binary_excess</code><span aria-hidden="true"> · </span><code>true_orbital_clock_variation_is_not_pure_external_time_dilation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (13)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>distinct_compact_sensitivities_atom_retains_equations_eight_and_nine</code><span aria-hidden="true"> · </span><code>compact_sensitivity_atom_retains_original_neutron_star_table</code><span aria-hidden="true"> · </span><code>dipole_result_atom_retains_scalar_charge_eccentric_decay_and_psr_formula</code><span aria-hidden="true"> · </span><code>dipole_result_atom_proves_nonzero_scalar_dipole_and_negative_decay</code><span aria-hidden="true"> · </span><code>clock_result_atom_retains_printed_gravity_inertia_and_pulse_equations</code><span aria-hidden="true"> · </span><code>black_hole_psr_atoms_suppress_clock_without_suppressing_orbital_decay</code><span aria-hidden="true"> · </span><code>generalized_EIH_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>compact_sensitivities_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>dipole_radiation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>varying_G_clock_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>observational_complementarity_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (11)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>eih_sensitivity_and_dipole_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>clock_and_complementary_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>generalized_EIH_scope_retains_controlled_approximation</code><span aria-hidden="true"> · </span><code>neutron_star_sensitivity_retains_controlled_approximation</code><span aria-hidden="true"> · </span><code>complementary_strength_retains_author_expectation</code><span aria-hidden="true"> · </span><code>masking_qualification_retains_open_obligation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (21)</h3>
+            <p class="identifier-run"><code>generalizedEIHSetup</code><span aria-hidden="true"> · </span><code>fieldDependentMassCalculation</code><span aria-hidden="true"> · </span><code>sensitivityDependentNongeodeticMotion</code><span aria-hidden="true"> · </span><code>compactSensitivitySetup</code><span aria-hidden="true"> · </span><code>neutronStarSensitivityCalculation</code><span aria-hidden="true"> · </span><code>blackHoleAndOrdinarySensitivityCalculation</code><span aria-hidden="true"> · </span><code>distinctCompactSensitivities</code><span aria-hidden="true"> · </span><code>dipoleRadiationSetup</code><span aria-hidden="true"> · </span><code>dipoleRadiationCalculation</code><span aria-hidden="true"> · </span><code>psrObservedParameters</code><span aria-hidden="true"> · </span><code>psrDipoleAssessment</code><span aria-hidden="true"> · </span><code>dipoleDecayResult</code><span aria-hidden="true"> · </span><code>varyingGClockSetup</code><span aria-hidden="true"> · </span><code>varyingGClockCalculation</code><span aria-hidden="true"> · </span><code>ordinarySpinDownTimescaleCondition</code><span aria-hidden="true"> · </span><code>timingInterpretation</code><span aria-hidden="true"> · </span><code>localGravitationalClockInterpretation</code><span aria-hidden="true"> · </span><code>varyingGClockResult</code><span aria-hidden="true"> · </span><code>complementaryAssessment</code><span aria-hidden="true"> · </span><code>nongravitationalMaskingExcluded</code><span aria-hidden="true"> · </span><code>complementaryObservationResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (21)</h3>
+            <p class="identifier-run"><code>eihSetup</code><span aria-hidden="true"> · </span><code>massCalculation</code><span aria-hidden="true"> · </span><code>nongeodeticResult</code><span aria-hidden="true"> · </span><code>sensitivitySetup</code><span aria-hidden="true"> · </span><code>neutronCalculation</code><span aria-hidden="true"> · </span><code>blackHoleCalculation</code><span aria-hidden="true"> · </span><code>sensitivityResult</code><span aria-hidden="true"> · </span><code>dipoleSetup</code><span aria-hidden="true"> · </span><code>dipoleCalculation</code><span aria-hidden="true"> · </span><code>observedParameters</code><span aria-hidden="true"> · </span><code>psrAssessment</code><span aria-hidden="true"> · </span><code>dipoleResult</code><span aria-hidden="true"> · </span><code>clockSetup</code><span aria-hidden="true"> · </span><code>clockCalculation</code><span aria-hidden="true"> · </span><code>spinDownTimescale</code><span aria-hidden="true"> · </span><code>timingInterpretation</code><span aria-hidden="true"> · </span><code>equivalenceInterpretation</code><span aria-hidden="true"> · </span><code>clockResult</code><span aria-hidden="true"> · </span><code>complementaryAssessment</code><span aria-hidden="true"> · </span><code>maskingScope</code><span aria-hidden="true"> · </span><code>complementaryResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (21)</h3>
+            <p class="identifier-run"><code>stateEIHSetup</code><span aria-hidden="true"> · </span><code>supplyMassCalculation</code><span aria-hidden="true"> · </span><code>deriveNongeodeticResult</code><span aria-hidden="true"> · </span><code>stateSensitivitySetup</code><span aria-hidden="true"> · </span><code>supplyNeutronCalculation</code><span aria-hidden="true"> · </span><code>supplyBlackHoleCalculation</code><span aria-hidden="true"> · </span><code>deriveSensitivityResult</code><span aria-hidden="true"> · </span><code>stateDipoleSetup</code><span aria-hidden="true"> · </span><code>supplyDipoleCalculation</code><span aria-hidden="true"> · </span><code>stateObservedParameters</code><span aria-hidden="true"> · </span><code>supplyPsrAssessment</code><span aria-hidden="true"> · </span><code>deriveDipoleResult</code><span aria-hidden="true"> · </span><code>stateClockSetup</code><span aria-hidden="true"> · </span><code>supplyClockCalculation</code><span aria-hidden="true"> · </span><code>stateSpinDownTimescale</code><span aria-hidden="true"> · </span><code>stateTimingInterpretation</code><span aria-hidden="true"> · </span><code>interpretLocalGravitationalClockVariation</code><span aria-hidden="true"> · </span><code>deriveClockResult</code><span aria-hidden="true"> · </span><code>stateComplementaryAssessment</code><span aria-hidden="true"> · </span><code>retainMaskingScope</code><span aria-hidden="true"> · </span><code>deriveComplementaryResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (5)</h3>
+            <p class="identifier-run"><code>generalizedEIH</code><span aria-hidden="true"> · </span><code>compactSensitivities</code><span aria-hidden="true"> · </span><code>dipoleRadiation</code><span aria-hidden="true"> · </span><code>varyingGClock</code><span aria-hidden="true"> · </span><code>observationalComplementarity</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (5)</h3>
+            <p class="identifier-run"><code>fieldDependentCompactMass</code><span aria-hidden="true"> · </span><code>compactObjectSensitivityEvaluation</code><span aria-hidden="true"> · </span><code>sensitivityDependentDipoleRadiation</code><span aria-hidden="true"> · </span><code>varyingGravitationalClock</code><span aria-hidden="true"> · </span><code>complementaryBinaryPulsarTest</code></p>
+          </div>
+        </div>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (63)</h3><p class="identifier-run"><code>equations_eight_and_nine_retain_mass_response_bridge</code>, <code>named_neutron_star_sensitivity_does_not_supply_equations_eight_and_nine</code>, <code>every_printed_neutron_star_has_positive_subunit_sensitivity</code>, <code>source_table_retains_selected_and_maximum_mass_rows</code>, <code>coupling_six_normalizes_scalar_radiation_factor</code>, <code>equal_sensitivities_cancel_center_of_mass_scalar_dipole</code>, <code>unequal_sensitivities_give_nonzero_center_of_mass_scalar_dipole</code>, <code>equal_sensitivities_cancel_scalar_dipole_period_decay</code>, <code>unequal_sensitivities_make_scalar_dipole_period_decay_negative</code>, <code>unit_sensitivity_gives_zero_scalar_mass</code>, <code>identical_psr_sensitivities_cancel_reported_dipole_decay</code>, <code>distinct_psr_sensitivities_give_negative_reported_decay</code>, <code>equation_twelve_gives_nonnegative_local_gravity_variation</code>, <code>equation_thirteen_and_stellar_bound_give_equation_fourteen</code>, <code>black_hole_companion_eliminates_local_gravity_and_clock_variation</code>, <code>nonblack_hole_companion_produces_positive_local_gravity_variation</code>, <code>ordinary_matter_source_scalar_dipole_is_nonvacuous</code>, <code>unequal_compact_source_scalar_dipole_is_nonvacuous</code>, <code>identical_compact_source_scalar_dipole_is_nonvacuous</code>, <code>black_hole_companion_source_scalar_dipole_is_nonvacuous</code>, <code>eccentric_compact_source_scalar_dipole_is_nonvacuous</code>, <code>original_psr_observations_and_rounded_decay_are_nonvacuous</code>, <code>nonblack_hole_companion_pulsar_clock_is_nonvacuous</code>, <code>black_hole_companion_pulsar_clock_is_nonvacuous</code>, <code>black_hole_companion_suppresses_clock_without_suppressing_dipole</code>, <code>named_scalar_mass_does_not_supply_sensitivity_weighted_scalar_charge</code>, <code>sensitivity_labels_do_not_supply_the_force_cross_term</code>, <code>identical_compact_sensitivities_do_not_support_a_nonzero_dipole</code>, <code>eccentric_binary_decay_requires_the_printed_eccentricity_factor</code>, <code>measured_psr_mass_function_is_not_the_binary_reduced_mass</code>, <code>black_hole_companion_cannot_support_a_nonzero_local_clock_signal</code>, <code>local_gravity_variation_does_not_allow_the_wrong_pulse_response_sign</code>, <code>field_dependent_mass_function_yields_sensitivity_dependent_nongeodetic_motion</code>, <code>selected_neutron_star_table_row_has_positive_mass_and_subunit_sensitivity</code>, <code>compact_object_calculations_supply_distinct_sensitivities_with_qualified_neutron_star_approximation</code>, <code>compact_object_calculations_supply_distinct_sensitivities_with_equations_eight_and_nine</code>, <code>distinct_compact_sensitivities_result_retains_equations_eight_and_nine</code>, <code>psr_observed_parameters_retain_original_period_mass_function_and_eccentricity</code>, <code>unequal_compact_sensitivities_generate_lower_order_dipole_decay_with_stated_exceptions</code>, <code>dipole_decay_result_retains_scalar_charge_eccentric_decay_and_psr_estimate</code>, <code>selected_dipole_result_establishes_nonzero_dipole_and_negative_decay</code>, <code>identical_psr_compact_sensitivities_cancel_selected_decay</code>, <code>true_pulsar_clock_variation_realizes_local_gravitational_experiment_variation</code>, <code>true_pulsar_clock_variation_refutes_strong_equivalence</code>, <code>true_pulsar_clock_variation_establishes_local_gravitational_equivalence_failure</code>, <code>varying_local_G_produces_true_but_directly_degenerate_clock_variation_and_conditional_timing_residual</code>, <code>varying_local_G_inputs_establish_clock_result</code>, <code>clock_result_retains_printed_gravity_inertia_and_pulse_equations</code>, <code>clock_source_result_derives_printed_half_variation_bound</code>, <code>black_hole_psr_companion_suppresses_clock_but_preserves_negative_decay</code>, <code>complementary_binary_effects_support_a_qualified_test_and_structure_probe</code>, <code>body_dependent_self_gravity_model_retains_paper_semantics</code>, <code>compact_sensitivity_and_dipole_routes_make_shared_route_applicable</code>, <code>field_dependent_mass_sensitivity_and_dipole_route_realize_source_mechanistic_self_gravity_explanation</code>, <code>compact_sensitivity_and_dipole_routes_establish_shared_response</code>, <code>compact_sensitivity_and_dipole_routes_exhibit_nonvacuous_shared_response</code>, <code>compact_sensitivity_and_dipole_routes_realize_mechanistic_self_gravity_explanation</code>, <code>eardley_self_gravity_model_inputs_establish_theory_model_grounding</code>, <code>compact_sensitivity_and_dipole_routes_establish_grounded_shared_response</code>, <code>grounded_eardley_response_transfers_every_shared_claim</code>, <code>distinct_compact_sensitivities_do_not_supply_scalar_dipole_radiation</code>, <code>calculated_scalar_dipole_does_not_establish_an_observed_binary_excess</code>, <code>true_orbital_clock_variation_is_not_pure_external_time_dilation</code></p></div>
+      </section>
+    </details>
+          <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="generalizedEIH">
+        <h3 data-route-field="identifier"><code>generalizedEIH</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>fieldDependentCompactMass</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateEIHSetup</code>, <code>supplyMassCalculation</code>, <code>deriveNongeodeticResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>eihSetup</code>, <code>massCalculation</code>, <code>nongeodeticResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="compactSensitivities">
+        <h3 data-route-field="identifier"><code>compactSensitivities</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>compactObjectSensitivityEvaluation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSensitivitySetup</code>, <code>supplyNeutronCalculation</code>, <code>supplyBlackHoleCalculation</code>, <code>deriveSensitivityResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>sensitivitySetup</code>, <code>neutronCalculation</code>, <code>blackHoleCalculation</code>, <code>sensitivityResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="dipoleRadiation">
+        <h3 data-route-field="identifier"><code>dipoleRadiation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>sensitivityDependentDipoleRadiation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>generalizedEIH</code>, <code>compactSensitivities</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDipoleSetup</code>, <code>supplyDipoleCalculation</code>, <code>stateObservedParameters</code>, <code>supplyPsrAssessment</code>, <code>deriveDipoleResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>dipoleSetup</code>, <code>dipoleCalculation</code>, <code>observedParameters</code>, <code>psrAssessment</code>, <code>dipoleResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="varyingGClock">
+        <h3 data-route-field="identifier"><code>varyingGClock</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>varyingGravitationalClock</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>generalizedEIH</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateClockSetup</code>, <code>supplyClockCalculation</code>, <code>stateSpinDownTimescale</code>, <code>stateTimingInterpretation</code>, <code>interpretLocalGravitationalClockVariation</code>, <code>deriveClockResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>clockSetup</code>, <code>clockCalculation</code>, <code>spinDownTimescale</code>, <code>timingInterpretation</code>, <code>equivalenceInterpretation</code>, <code>clockResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="observationalComplementarity">
+        <h3 data-route-field="identifier"><code>observationalComplementarity</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>complementaryBinaryPulsarTest</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>dipoleRadiation</code>, <code>varyingGClock</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateComplementaryAssessment</code>, <code>retainMaskingScope</code>, <code>deriveComplementaryResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>complementaryAssessment</code>, <code>maskingScope</code>, <code>complementaryResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong> This edition translates
+      proposition-valued Lean content into expository physics prose while preserving
+      route boundaries, controlled approximations, interpretations, and open scope.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/Eardley1975.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/Eardley1975/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/Eardley1975/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-eih","label":"Regime: generalized EIH","terms":["generalized EIH regime","generalized EIH dynamics","scale separation"]},
+      {"target":"concept-field-mass","label":"Mechanism: field-dependent mass","terms":["field-dependent compact mass","field-dependent mass","compact mass"]},
+      {"target":"concept-sensitivity","label":"Response: body sensitivity","terms":["body sensitivity","body sensitivities","sensitivity-dependent"]},
+      {"target":"concept-neutron","label":"Response: neutron star","terms":["neutron-star response","neutron-star sensitivity","neutron-star sensitivities"]},
+      {"target":"concept-black-hole","label":"Response: black hole","terms":["black-hole response","black-hole sensitivity","unit sensitivity"]},
+      {"target":"concept-dipole","label":"Effect: scalar dipole decay","terms":["scalar dipole decay","dipole orbital decay","dipole-decay effect"]},
+      {"target":"concept-clock","label":"Effect: varying-G clock","terms":["varying-G pulsar clock","varying-G clock","clock effect"]},
+      {"target":"concept-degeneracy","label":"Qualification: direct degeneracy","terms":["direct timing degeneracy","directly degenerate","direct degeneracy"]},
+      {"target":"concept-residual","label":"Signature: correlated residual","terms":["correlated timing residual","orbital-phase-correlated residual"]},
+      {"target":"concept-complementary","label":"Assessment: complementarity","terms":["observational complementarity","complementary test","complementary observables"]},
+      {"target":"concept-masking","label":"Open premise: masking exclusion","terms":["masking exclusion","nongravitational masking","masking premise"]},
+      {"target":"concept-grounding","label":"Framework: grounding","terms":["theory–model grounding","shared body-dependent self-gravity realization","shared response"]},
+      {"target":"eq-field-mass","label":"Equation 1: mass response","terms":["mass-gradient nongeodetic motion","mass derivative"]},
+      {"target":"eq-sensitivity-formula","label":"Source equations 8-9: sensitivity","terms":["equation 8","equation 9","logarithmic mass response","fixed baryon number"]},
+      {"target":"eq-sensitivity-hierarchy","label":"Equation 2: response hierarchy","terms":["sensitivity hierarchy","distinct sensitivities"]},
+      {"target":"eq-dipole","label":"Equation 3: dipole radiation","terms":["anomalous time-dependent scalar dipole","lower velocity order"]},
+      {"target":"eq-clock","label":"Equation 4: clock response","terms":["true pulse-period variation","local gravitational strength"]},
+      {"target":"eq-complementarity","label":"Equation 5: complementary test","terms":["at least one effect observable","companion-dependent strength"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

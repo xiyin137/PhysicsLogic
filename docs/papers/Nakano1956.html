@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Nakano's 1956 electrical-conductivity paper.">
+  <title>A Method of Calculation of Electrical Conductivity — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 120</span></div>
+      <p class="kicker">Formal reconstruction · arbitrary-time electric-field response, past-supported retarded kernel, nonvacuous response witness, causal current convolution, equilibrium current-correlation kernel, exact static conductivity, spectral representation, subsystem decomposition, perturbative pair interactions, one-relaxation-time approximation, and qualified material scope</p>
+      <h1>A Method of Calculation of Electrical Conductivity</h1>
+      <p class="subtitle">An exact response-and-correlation formula followed by a deliberately separate typical-case relaxation approximation</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Huzio Nakano</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" id="paper-metadata" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Nakano1956</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">In a valid equilibrium linear-response regime, a selected current responds to an arbitrary electric field through a causal convolution. Past-supported response and a nonzero witness are explicit. A common Hamiltonian, its exponentials, and an actual normalized Gibbs trace now derive the full current-correlation kernel and discrete spectral formula, with trace and interchange domains retained. Equal-energy terms follow from the imaginary-time integral. Static conductivity still needs separate time-integral and spectral-distribution inputs. The later approximation adds subsystem decomposition, perturbative interactions, a single relaxation time, and long-time decay. Finite current diagnostics distinguish these latter assumptions from the exact spectral identity; broader material applicability remains a source suggestion.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">4 routes · 13 semantic claims · 13 sourced steps · 1 independent route root · 1 exact arbitrary-time response route · 1 exact static-conductivity route with shared transport output · 1 controlled relaxation approximation · 1 scope synthesis · 1 grounded reusable linear-response model · 26 formal countermodels · 2 status audits</span></div>
+      </div>
+
+      <div class="abstract" id="abstract">
+        <h2>Abstract</h2>
+        <div style="display: grid; gap: 1rem;">
+          <p>The reconstruction derives the thermal current kernel from actual Hamiltonian exponentials and a normalized Gibbs trace. A faithful common energy representation, trace-product domains, and imaginary-time interchange give the spectral formula, including equal-energy contributions. The separate pulse-response and temporal-support inputs establish the causal current convolution and a nonvacuous retarded response.</p>
+          <p>Static conductivity is a dependent specialization with additional convergence and distributional inputs. A finite, normalized Hamiltonian system with an actual polarization-derived current has the full spectral kernel but neither an ordinary DC integral nor late-time settling. The finite example does not establish a thermodynamic conductor.</p>
+          <p>The familiar evaluation route is logically later. It assumes an independent-subsystem decomposition, pairwise interactions, perturbative treatment, one relaxation time, and decay of the kernel at long time. The final conclusion keeps this typical-case approximation, the exact but presently non-evaluable formula, and Nakano's wider suggestion in different epistemic compartments.</p>
+        </div>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> This edition follows the Lean semantics and its source, coverage, and fidelity files. The operator core shared with Kubo derives Nakano's equations (2)-(4) from the same Gibbs operators and explicit mathematical domains. The equal-energy coefficient is deduced from equation (2), rather than attributed to a separate printed formula. Pulse-response identification, the DC delta-distribution reading, empirical observation, and the late-time approximation remain separate inputs. Finite diagnostic models are not examples claimed to occur in the original letter.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#response">2 · Arbitrary-time response</a><a href="#regular-pulse-response">2a &middot; Actual probes</a><a href="#canonical-operators">2b &middot; Canonical operators</a><a href="#static">3 · Static conductivity</a><a href="#static-readout-refinement">3a &middot; Static readout</a><a href="#approximation">4 · Relaxation approximation</a><a href="#scope">5 · Scope</a><a href="#shared-semantics">6 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The exact response chain precedes, and does not contain, the relaxation approximation</h2></div>
+        <p class="lead dropcap">The arbitrary-time response route is the sole route root. Static conductivity depends on it and also realizes the shared linear-response transport result. The relaxation approximation depends on the exact static result but adds its own subsystem and dynamical assumptions. The final scope route combines exact conductivity, the controlled approximation, and an independently stated author assessment.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>Arbitrary-time retarded current response</strong><span>equilibrium linear regime · past-supported kernel · response witness · causal convolution · thermal current correlation</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ zero-frequency specialization and spectral calculation</div>
+          <div class="route-node entropy"><strong>Exact static conductivity</strong><span>kernel integral · represented transport value · exact spectral sum · shared transport semantics</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ additional model assumptions</div>
+          <div class="route-node warning"><strong>Typical-case relaxation approximation</strong><span>independent subsystems · pair interaction · perturbative control · one relaxation time · long-time decay</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ exact, approximate, and interpretive outputs combined</div>
+          <div class="route-node extension"><strong>Scoped conductivity conclusion</strong><span>exact formula not presently evaluable · approximation typical only · broad applicability suggested, not established</span></div>
+          <figcaption id="route-caption">Figure 1. Four routes. The exact static formula is upstream of the relaxation ansatz, so the approximation cannot be mistaken for a premise of exact linear response.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Pulse response and thermal trace to current kernel</td><td><span class="status paper-derivation">paper calculation</span></td><td>Equations (1)–(4) are typed value relations; past support and a response witness remain separate explicit inputs.</td></tr>
+          <tr><td>Response kernel to static conductivity</td><td><span class="status paper-derivation">exact specialization</span></td><td>Equation (5) retains both the kernel integral and the weighted energy-delta spectral representation.</td></tr>
+          <tr><td>Subsystem decomposition to practical formula</td><td><span class="status approximation">controlled approximation</span></td><td>Pairwise, perturbative, one-time, and long-time-decay assumptions are all retained.</td></tr>
+          <tr><td>Typical-case formula to broad applicability</td><td><span class="status expectation">author suggestion</span></td><td>The broad material-calculation claim is explicitly not established.</td></tr>
+          <tr><td>Exact and approximate results to final conclusion</td><td><span class="status interpretation">scoped synthesis</span></td><td>Present non-evaluability does not turn the exact formula into an approximation.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="response">
+        <div class="section-head"><span class="section-number">02</span><h2>An arbitrary electric-field history drives a nonvacuous retarded current response</h2></div>
+        <p class="lead">The setup selects a valid equilibrium system and temperature in a linear-response regime, an arbitrary-time field protocol, an electric field acting on the system, and a current component to be read out. The unperturbed Hamiltonian generates the natural motion and the corresponding current operator is available.</p>
+
+        <p>The supplied calculation first evaluates pulse response and then the thermal kernel. It establishes a causal convolution between the field history and the selected current. The added retarded-kernel component requires past temporal support, kernel representation of the response, and an actual response witness; <code>retarded_kernel_calculation_realizes_retarded_current_response</code> turns those inputs into the exact retarded-response result. The typed readout separately retains the displayed convolution, thermal average, trace normalization, and spectral kernel rather than leaving their coefficients implicit.</p>
+
+        <div class="equation" id="eq-current-response">
+          J<sub>&mu;</sub>(t) = &sum;<sub>&nu;=x,y,z</sub>
+          &int;<sub>(-&infin;,t]</sub> F<sub>&nu;</sub>(t<sub>0</sub>)
+          &phi;<sub>&mu;&nu;</sub>(t-t<sub>0</sub>) dt<sub>0</sub>,
+          <br>
+          &phi;<sub>&mu;&nu;</sub>(t) =
+          &int;<sub>0</sub><sup>&beta;</sup>
+          &lang;e<sup>&lambda;H</sup>j<sub>&nu;</sub>e<sup>-&lambda;H</sup>j<sub>&mu;</sub>(t)&rang; d&lambda;,
+          &nbsp;&beta; = 1/(kT),
+          <br>
+          &lang;a&rang; = Tr(e<sup>-&beta;H</sup>a) / Tr(e<sup>-&beta;H</sup>),
+          <br>
+          &phi;<sub>&mu;&nu;</sub>(t) =
+          [&sum;<sub>m,n</sub> q<sub>mn</sub>
+          &lang;m|j<sub>&nu;</sub>|n&rang;
+          &lang;n|j<sub>&mu;</sub>|m&rang;
+          e<sup>i(E<sub>n</sub>-E<sub>m</sub>)t/&hbar;</sup>]
+          / [&sum;<sub>n</sub> e<sup>-&beta;E<sub>n</sub></sup>],
+          where q<sub>mn</sub> =
+          (e<sup>-&beta;E<sub>n</sub></sup>-e<sup>-&beta;E<sub>m</sub></sup>)
+          /(E<sub>m</sub>-E<sub>n</sub>) for nonzero gaps;
+          q<sub>mn</sub> = &beta;e<sup>-&beta;E<sub>m</sub></sup> for equal energies.
+          <span class="condition"><code>EquationsOneThroughFourFormulaAt</code>; journal pp. 77–78, equations (1)–(4)</span>
+          <span class="eqno">(1)–(4)</span>
+        </div>
+
+        <div class="equation conclusion">
+          source time &le; response time + kernel representation + response witness
+          &rArr; nonvacuous retarded current response,
+          <br>
+          response kernel at t = represented equilibrium thermal current correlation at t.
+          <span class="condition"><code>EstablishedCurrentResponse</code>; journal pp. 77–78, equations (1)–(4)</span>
+        </div>
+
+        <p><code>FormulaReadoutRepresentsSelectedPhysicsAt</code> ties the formula values to the selected current, electric field, kernel family, and static transport value. The main route derives the thermal trace and spectral formula from <code>CanonicalOperatorKernelDomainsAt</code>, then combines them with the separate pulse-response identification. The equal-energy coefficient is a consequence of the actual imaginary-time integral in equation (2), including degenerate off-diagonal entries. <code>pulse_response_and_thermal_trace_establish_current_kernel</code> checks the composition, and <code>established_current_response_realizes_retarded_response</code> exposes its temporal conclusion. Earlier countermodels still distinguish causal pulse data from the thermal calculation and named numerical outputs from the printed formulas.</p>
+      </section>
+
+      <section id="regular-pulse-response">
+        <div class="section-head"><span class="section-number">02a</span><h2>Regular force histories and ideal impulses are different mathematical probes</h2></div>
+        <p>The equation-(1) adapter now uses the actual past-time integral. With one selected past force component and a nonzero current, it realizes the shared integrable response contract. The full three-component formula is unchanged by modifications confined to future force values, provided its kernels agree. An ideal pulse is instead represented by Dirac measure.</p>
+        <div class="equation" id="eq-regular-pulse-response">
+          With only past force component nu: J_mu(t)=integral_{s&lt;=t} F_nu(s) phi_mu_nu(t-s) ds.<br>
+          Equal past fields almost everywhere and equal kernels give equal current.<br>
+          With the same kernels and integrable histories: J(F1+F2)=J(F1)+J(F2).<br>
+          delta J_mu(a;t,s)=a integral_{u&lt;=t} phi_mu_nu(t-u) d delta_s(u).<br>
+          For s&lt;t this is a phi_mu_nu(t-s); for s&gt;t it is 0.<br>
+          The amplitude derivative at a=0 is the computed impulse kernel.<br>
+          Control: phi(tau)=exp(-tau), F(s)=1 only at s=0.<br>
+          J(1)=0, but the unit Dirac impulse gives exp(-1) != 0.<br>
+          <span class="condition">Regular linearized response, with integrability and nonzero readout required for a nonvacuous ordinary convolution. Physical impulse witnesses exclude equal times. A point-height function is not an impulse area; the control is not a microscopic conductor or a derived relaxation approximation.</span>
+        </div>
+        <p>A nonzero unequal-time impulse gives nonzero amplitude, nonzero kernel coefficient, and strict source-before-response order. The library proves the corresponding temporal-response proposition and the actual derivative of the linearized pulse current. None of this by itself supplies the equilibrium thermal trace or a performed observation.</p>
+        <span class="source-anchor"><code>equation_one_with_one_active_channel_realizes_shared_causal_convolution</code> &middot; <code>equation_one_is_insensitive_to_changes_only_in_future_fields</code> &middot; <code>the_selected_pulse_kernel_is_an_actual_current_derivative</code> &middot; <code>a_field_value_at_one_time_is_not_a_nonzero_pulse_area</code> &middot; p. 77, equation (1) and pulse-field discussion</span>
+      </section>
+
+
+      <section id="canonical-operators">
+        <div class="section-head"><span class="section-number">02b</span><h2>The spectral kernel follows from the same actual Gibbs operators</h2></div>
+        <p>The selected framework now computes the current product, thermal mean, and response kernel from Hamiltonian exponentials and a linear trace. A faithful common energy representation ties these operations to the same Hamiltonian and currents. The lower inputs retain trace-product integrability, imaginary-time interchange, and spectral summability. They contain no finished equations (2)-(4).</p>
+        <div class="equation" id="eq-canonical-operator-trace">
+          H and the current operators share one faithful energy representation.<br>
+          G=exp(-beta H); Z=Tr(G)&gt;0; &lt;X&gt;=Tr(G X)/Z.<br>
+          j_mu(t)=exp(+i H t/hbar) j_mu exp(-i H t/hbar).<br>
+          C_mu_nu(t,lambda)=Tr(G exp(lambda H) j_nu exp(-lambda H) j_mu(t))/Z.<br>
+          phi_mu_nu(t)=integral_0^beta C_mu_nu(t,lambda) d lambda.<br>
+          <span class="condition">Common-Hamiltonian and trace-product domains, imaginary-time interchange, and spectral summability are explicit. The spectral answer is derived, not supplied.</span>
+        </div>
+        <div class="equation" id="eq-equal-energy-canonical-weight">
+          q_mn=integral_0^beta exp(-beta E_m) exp(-lambda*(E_n-E_m)) d lambda.<br>
+          E_m!=E_n: q_mn=(exp(-beta E_n)-exp(-beta E_m))/(E_m-E_n).<br>
+          E_m=E_n: q_mn=beta*exp(-beta E_m).<br>
+          Diagonal and degenerate off-diagonal entries retain the equal-energy term.<br>
+          <span class="condition">The equal-energy value follows from equation (2), not totalized division by zero.</span>
+        </div>
+        <p><code>the_operator_trace_and_interchange_derive_equation_four</code> derives both gap cases and the complete discrete spectral sum. This shared operator-correlation core is also used by Kubo for his full canonical time function. Nakano's current kernel is not silently replaced by Kubo's invariant-subtracted force-removal relaxation. The established transport result consumes the finished physical outputs; it does not reconstruct their stronger operator-calculation premises.</p>
+        <div class="equation" id="eq-physical-polarization-current">
+          H=diag(0,log 2); beta=1; hbar=log 2; P=sigma_x.<br>
+          j=(i/hbar)[H,P]=sigma_y; dP(t)/dt=j(t).<br>
+          rho=diag(2/3,1/3).<br>
+          phi_jj(t)=2*cos(t)/(3*log 2); phi_jj(0)&gt;0.<br>
+          <span class="condition">This is a finite Hamiltonian current diagnostic, not a thermodynamic conductor or a measured conductivity.</span>
+        </div>
+        <div class="equation" id="eq-current-dc-boundary">
+          integral_0^T phi_jj(t) dt=2*sin(T)/(3*log 2).<br>
+          Neither phi_jj(t) nor its primitive has an ordinary limit at +infinity.<br>
+          The positive-time current kernel is not absolutely integrable.<br>
+          <span class="condition">The spectral formula alone supplies neither DC convergence nor the separately assumed late-time relaxation.</span>
+        </div>
+        <p>The current is an actual Heisenberg derivative, and its Gibbs density is normalized and positive. Two diverging time sequences distinguish the values of the cosine kernel; another pair distinguishes the sine primitive. Thus the finite spectral identity does not itself establish either the positive-time integral in (5) or the late-time assumption in (8).</p>
+        <div class="equation" id="eq-degenerate-observable-boundary">
+          H=0; rho=I/2; beta=1; hbar=1; A=sigma_x; &lt;A&gt;=0.<br>
+          Full imaginary-time correlation=1.<br>
+          Naive zero-gap quotient=0; invariant-subtracted correlation=0.<br>
+          For every finite P, (i/hbar)[H,P]=0: this A is not a polarization current.<br>
+          <span class="condition">A positive Gibbs state and a Hermitian observable do not establish electrical-current semantics.</span>
+        </div>
+        <p>The degenerate example diagnoses the canonical integral's equal-energy content, not an electrical conductor. Its failure to be a finite polarization current is proved. This prevents a correct correlation calculation from certifying the wrong physical observable role.</p>
+      </section>
+
+      <section id="static">
+        <div class="section-head"><span class="section-number">03</span><h2>Time integration and the spectral sum identify the exact static conductivity</h2></div>
+        <p class="lead">The static setup is simply the established current response. A separate calculation specializes it to zero frequency, integrates the response-kernel family, represents the resulting transport value as the selected static conductivity, and supplies the exact spectral conductivity formula.</p>
+
+        <div class="equation conclusion" id="eq-static-conductivity">
+          &sigma;<sub>&mu;</sub> =
+          &int;<sub>0</sub><sup>&infin;</sup>
+          &phi;<sub>&mu;&mu;</sub>(t) dt
+          <br>
+          = [&pi;&hbar;/(kT)]
+          [&sum;<sub>n</sub> e<sup>-&beta;E<sub>n</sub></sup>
+          &sum;<sub>m</sub> |&lang;m|j<sub>&mu;</sub>|n&rang;|<sup>2</sup>
+          &delta;(E<sub>m</sub>-E<sub>n</sub>)]
+          / [&sum;<sub>n</sub> e<sup>-&beta;E<sub>n</sub></sup>].
+          <span class="condition"><code>EquationFiveStaticConductivityFormulaAt</code>; journal p. 78, equation (5)</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>The Lean semantics now retains the positive-time integral, the factor &pi;&hbar;/(kT), Boltzmann weights, matrix-element norm squares, the energy-delta slot, and the partition denominator. Integrability, summability, and the delta-distribution value remain explicit imported mathematics. <code>static_conductivity_calculation_retains_equation_five</code> projects the formula from the exact response result and static calculation. Crucially, <code>kernel_integral_and_spectral_sum_establish_static_conductivity</code> contains no one-relaxation-time hypothesis.</p>
+      </section>
+
+      <section id="static-readout-refinement">
+        <div class="section-head"><span class="section-number">03a</span><h2>The static coefficient is the zero-frequency kernel readout</h2></div>
+        <div class="equation" id="eq-static-kernel-readout">
+          R_phi(omega)=integral_0^infinity exp(+i omega tau) phi_mu_mu(tau) d tau.<br>
+          Equation (5): R_phi(0)=integral_0^infinity phi_mu_mu(tau) d tau=sigma_mu.<br>
+          Integrability and sigma_mu != 0 give a nonvacuous zero-frequency response.<br>
+          <span class="condition">The exact static-conductivity formula is an input. No Markovian approximation, fluid noise normalization, or equality of finite-frequency and static response is supplied by this specialization.</span>
+        </div>
+        <span class="source-anchor"><code>equation_five_realizes_the_nonzero_static_frequency_response</code> &middot; p. 78, equation (5)</span>
+      </section>
+
+      <section id="approximation">
+        <div class="section-head"><span class="section-number">04</span><h2>The relaxation formula enters only after a subsystem model is imposed</h2></div>
+        <p class="lead">The approximation setup retains exact static conductivity and then decomposes the Hamiltonian into an independent part and an interaction. The selected subsystem moves independently under the unperturbed Hamiltonian, while the interaction acts pairwise between subsystems.</p>
+
+        <p>The approximation calculation adds perturbative treatment of that interaction, a single relaxation time for the current, decay of the response kernel to zero at long time, and the explicit relaxation calculation.</p>
+
+        <div class="equation conclusion" id="eq-relaxation">
+          exact static conductivity
+          + independent-subsystem decomposition + pair interactions
+          + perturbative treatment + one relaxation time + long-time kernel decay
+          <br>
+          ⇒ represented approximate conductivity for the stated typical case.
+          <span class="condition"><code>EstablishedRelaxationApproximation</code>; journal p. 78, equations (7)–(9)</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="equation" id="eq-frequency-memory">
+          H=H<sub>0</sub>+H&prime;,
+          &nbsp; H&prime;<sub>omega</sub> nonzero only if E<sub>m</sub>=E<sub>n</sub>+hbar omega,
+          <br>
+          phi(t)=beta&lt;j^2&gt;[1-int_0^t(t-tau)f(tau)dtau],
+          &nbsp; f(t)=(2+cos(t))/2,
+          <br>
+          phi(t)~2 exp(-t),
+          &nbsp; sigma*pi*k*T*(zero-frequency collision weight)=(hbar&lt;j^2&gt;)^2.
+          <span class="condition">original equations (7), (8), and (9), with separate perturbative-memory and exponential-relaxation assumptions</span>
+        </div>
+
+        <p>The inhabited source interaction has E_0=0, E_1=1, resonant omega=1, and a vanishing off-resonant omega=2 matrix element. Its current variance=2, zero-frequency collision weight=2, and conductivity sigma=2/pi. Doubling the collision weight gives sigma=1/pi; doubling temperature separately changes beta=1/2, relaxation amplitude=1, and sigma=1/pi.</p>
+
+        <p>The certificate contains 21 physically inhabited boundaries. Finite-frequency scattering does not supply the static collision channel, second-order memory does not imply a single exponential relaxation time, and a positive named transport coefficient does not reproduce equation (9). The exact-static witness still retains its kernel integral and spectral weight without an exponential tail, while the Hamiltonian decomposition remains independent of perturbative control.</p>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">05</span><h2>The final claim keeps exactness, calculability, approximation, and expectation separate</h2></div>
+        <p class="lead">Nakano's scope assessment contains four propositions: the exact formula is not directly evaluable at present; the approximation is restricted to a typical case; the paper does not establish a broad material-calculation claim; and it nevertheless suggests broader use.</p>
+
+        <div class="equation conclusion" id="eq-scoped-conclusion">
+          scoped conclusion
+          = exact static conductivity
+          + controlled typical-case relaxation approximation
+          + present non-evaluability
+          + broad applicability suggested but not established.
+          <span class="condition"><code>ScopedConductivityConclusion</code>; journal pp. 78–79</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>Because the exact result contains the full current-response route, this conclusion retains the arbitrary-time causal and thermal-kernel derivation transitively. Its main purpose is not to strengthen the formula but to prevent an approximate evaluation method from rewriting the status of the exact response identity.</p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">06</span><h2>The exact response and static routes realize a grounded reusable transport model</h2></div>
+        <p class="lead">The shared adapter selects the equilibrium system, regime, temperature, protocol, electric force, current flux, time sector, response kernel, and static transport value. The response setup supplies validity, equilibrium, linear-response scope, protocol admissibility, and current selection; the pulse, temporal-support, thermal, and static calculations produce the three calculation facts and the causal-retarded, sector-wide correlation, and represented transport outputs. The established endpoint stores those direct facts, while its implication-valued bridges are reconstructed.</p>
+
+        <div class="equation" id="eq-shared-transport">
+          arbitrary-time response setup + past-supported retarded calculation
+          + static transport calculation
+          <br>
+          ⇒ established shared linear-response transport
+          grounded in the exact conductivity theory and selected equilibrium conductor.
+          <span class="condition"><code>nakano_route_establishes_theory_model_grounded_transport</code></span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>The static source-map route exposes the output-led shared result as a second declared output. <code>nakano_routes_exhibit_nonvacuous_shared_linear_response_transport</code> certifies the inhabited time sector, calculation facts, retarded response, full thermal-kernel representation, and represented conductivity readout. Once independently grounded from the response setup, <code>grounded_nakano_transport_transfers_every_shared_claim</code> sends every reusable response, kernel, and transport claim to both theory and represented-world semantics. The relaxation-time approximation and broad-use suggestion remain paper-local and are not smuggled into the exact shared model.</p>
+
+        <p><code>nakano_inputs_realize_equilibrium_transport_derivational_reduction</code> additionally replays equations (1)-(5) directly as a typed derivational reduction from the selected equilibrium response description to represented static transport. It consumes the arbitrary-field response, thermal current-correlation kernel, and conductivity extraction calculations rather than the established terminal wrapper. <code>nakano_inputs_realize_source_equilibrium_transport_derivational_reduction</code> also retains the typed pulse-response, thermal-kernel, and static-conductivity source relation, so Kubo's later canonical-relaxation route cannot acquire Nakano provenance merely by sharing the transport shape. The same raw route separately yields <code>nakano_inputs_realize_structural_linear_response_transport_explanation</code>; the typed source route is reconstructed by <code>nakano_source_derivation_makes_shared_linear_response_transport_route_applicable</code> and yields <code>nakano_source_inputs_realize_source_structural_linear_response_transport_explanation</code>. Thus structural explanation, derivational reduction, and source provenance remain distinct. <code>nakano_shared_transport_realizes_retarded_current_response</code> separately confirms that the shared response becomes temporally retarded only through Nakano's past-supported pulse calculation. The projection does not reduce complete equilibrium and driven theories or import the later relaxation-time approximation.</p>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-response-setup" data-concept-definition><h3>Arbitrary-time response setup</h3><p>An equilibrium linear-response system with an arbitrary electric-field protocol, selected current, unperturbed motion, and current operator.</p><span class="source-anchor"><code>ArbitraryFieldResponseSetup</code></span></article>
+          <article class="concept-entry" id="concept-causal" data-concept-definition><h3>Causal current convolution</h3><p>The selected current response obtained by convolving the field history with the response-kernel family.</p><span class="source-anchor"><code>causalCurrentConvolutionAt</code></span></article>
+          <article class="concept-entry" id="concept-retarded" data-concept-definition><h3>Retarded current response</h3><p>The nonvacuous result requiring kernel support only from source times no later than response time, representation, and an actual response witness.</p><span class="source-anchor"><code>RetardedCurrentResponseAt</code></span></article>
+          <article class="concept-entry" id="concept-thermal-kernel" data-concept-definition><h3>Thermal current-correlation kernel</h3><p>The equilibrium thermal-trace representation of the response kernel over the selected time sector.</p><span class="source-anchor"><code>thermalCurrentCorrelationRepresentsKernelAt</code></span></article>
+          <article class="concept-entry" id="concept-static" data-concept-definition><h3>Exact static conductivity</h3><p>The represented transport value fixed by both the kernel integral and the exact spectral formula.</p><span class="source-anchor"><code>EstablishedStaticConductivity</code></span></article>
+          <article class="concept-entry" id="concept-relaxation" data-concept-definition><h3>Relaxation approximation</h3><p>The typical-case evaluation requiring subsystem decomposition, pair interactions, perturbative control, one relaxation time, and long-time decay.</p><span class="source-anchor"><code>EstablishedRelaxationApproximation</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Scoped conductivity conclusion</h3><p>The exact formula, controlled approximation, present non-evaluability, and unproved broad suggestion kept distinct.</p><span class="source-anchor"><code>ScopedConductivityConclusion</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared linear-response transport model</h3><p>The reusable exact causal-and-retarded response, equilibrium-kernel, transport-extraction, grounding, and transfer semantics.</p><span class="source-anchor"><code>linearResponseTransportModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, blocked shortcuts, and provenance</h2></div>
+        <p>The source map declares four routes, thirteen claims, and thirteen sourced steps. Coverage interprets every claim, certifies every route, and proves exhaustive semantic realization. The response route separately exposes equations (1)–(4), and the static route exposes equation (5) alongside the exact conductivity and shared transport result. The scoped conductivity conclusion remains the declared main conclusion.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared outputs</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Arbitrary-time response</td><td>—</td><td>Typed equations (1)–(4), nonvacuous retarded current response, and thermal kernel</td><td><span class="status paper-derivation">independent exact route</span></td></tr>
+          <tr><td>Static conductivity</td><td>Arbitrary-time response</td><td>Typed equation (5), exact conductivity, and shared transport</td><td><span class="status paper-derivation">kernel integral and spectral sum</span></td></tr>
+          <tr><td>Relaxation approximation</td><td>Static conductivity</td><td>Typical-case approximate conductivity</td><td><span class="status approximation">controlled subsystem route</span></td></tr>
+          <tr><td>Scope</td><td>Static conductivity; relaxation approximation</td><td>Exact/approximate scoped conclusion</td><td><span class="status expectation">interpretation with author suggestion</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Arbitrary response · <code>arbitrary_time_response_route_is_semantically_realized</code></summary><div>Certifies the complete setup, pulse calculation, typed equations (1)–(4), causal convolution, past-supported represented kernel with a response witness, retarded response, and thermal kernel representation.</div></details>
+        <details><summary>Static conductivity · <code>static_conductivity_route_is_semantically_realized</code></summary><div>Consumes the response certificate and certifies typed equation (5), the integral, represented value, spectral formula, and shared transport output.</div></details>
+        <details><summary>Relaxation approximation · <code>relaxation_approximation_route_is_semantically_realized</code></summary><div>Consumes exact static conductivity and adds the decomposition, independent motion, pairwise interaction, perturbative, relaxation, decay, and approximate-value inputs.</div></details>
+        <details><summary>Scope · <code>scope_route_is_semantically_realized</code></summary><div>Consumes exact and approximate results, adds the four-part scope assessment, and certifies the declared main conclusion.</div></details>
+
+        <h3>All thirteen source-mapped claims</h3>
+        <table><thead><tr><th>Claim group</th><th>Source anchor</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Arbitrary-field setup, kernel calculation, typed equations (1)–(4), and response result</td><td>journal pp. 77–78; equations (1)–(4)</td><td>Physical setup and paper derivation</td></tr>
+          <tr><td>Static calculation, typed equation (5), exact result, and shared transport</td><td>journal p. 78; equation (5)</td><td>Exact paper derivation and semantic realization</td></tr>
+          <tr><td>Approximation setup, calculation, and result</td><td>journal p. 78; equations (7)–(9)</td><td>Controlled approximation throughout</td></tr>
+          <tr><td>Scope assessment and scoped conclusion</td><td>journal pp. 78–79</td><td>Author expectation and interpretive synthesis</td></tr>
+        </tbody></table>
+
+        <h3>Four formally blocked shortcuts</h3>
+        <table id="countermodel-boundaries" style="scroll-margin-top: 4rem;"><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Nonzero canonical kernel of an actual polarization-derived current</td><td>Ordinary positive-time DC integrability</td><td><code>the_actual_canonical_current_kernel_is_not_absolutely_dc_integrable</code></td></tr>
+          <tr><td>The same finite current and its full spectral formula</td><td>Ordinary late-time settling</td><td><code>the_finite_current_correlation_has_no_ordinary_late_time_limit</code></td></tr>
+          <tr><td>A positive Gibbs state and Hermitian conserved observable</td><td>Existence of a finite polarization generating that current</td><td><code>a_hermitian_conserved_observable_need_not_be_a_finite_polarization_current</code></td></tr>
+          <tr><td>The actual equal-energy imaginary-time integral</td><td>Agreement with totalized zero-gap division</td><td><code>totalized_zero_gap_division_loses_the_actual_canonical_correlation</code></td></tr>
+          <tr><td>A centered observable with full canonical correlation one</td><td>Equality to the invariant-subtracted correlation</td><td><code>the_degenerate_correlation_is_not_its_invariant_subtracted_part</code></td></tr>
+          <tr><td>Earlier nonzero pulse, nonzero kernel, and current-convolution equality</td><td>Thermal-current-correlation kernel equality</td><td><code>causal_response_does_not_supply_thermal_kernel</code></td></tr>
+          <tr><td>Positive thermal inputs and nonzero named current/static outputs</td><td>Printed current convolution and static kernel integral</td><td><code>named_outputs_do_not_supply_equations_one_through_five</code></td></tr>
+          <tr><td>Positive-time kernel integral and &pi;&hbar;/(kT) spectral factor</td><td>Relative long-time exponential-tail condition</td><td><code>exact_static_formula_does_not_supply_relaxation_ansatz</code></td></tr>
+          <tr><td>Two independent subsystem energies and H = H<sub>0</sub> + H&prime; with nonzero pair interaction</td><td>Declared perturbative-fraction bound</td><td><code>Hamiltonian_decomposition_does_not_supply_perturbative_control</code></td></tr>
+        </tbody></table>
+
+        <h3>Two epistemic-status audits</h3>
+        <p><code>approximation_retains_controlled_status</code> proves that the relaxation result retains its controlled-approximation ancestry. <code>broad_application_retains_author_expectation</code> proves that the wider material-calculation suggestion remains an author expectation rather than an established conclusion.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source structure. <code>every_source_claim_has_semantics</code> covers all thirteen claims, and <code>route_semantic_realization_is_exhaustive</code> covers all four routes. <code>response_kernel_calculation_retains_equations_one_through_four</code> and <code>static_conductivity_calculation_retains_equation_five</code> expose the printed formulas from the checked calculation premises. <code>established_current_response_realizes_retarded_response</code> separately exposes the temporal-support conclusion. The shared model exposes its equilibrium conductor, regime, temperature, arbitrary-time protocol, electric field, and selected current, while keeping Nakano's formula normalization paper-local.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>H. Nakano, <em>A Method of Calculation of Electrical Conductivity</em>, <em>Progress of Theoretical Physics</em> 15 (1956), 77–79.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (84)</h3>
+            <p class="identifier-run"><code>named_outputs_do_not_supply_equations_one_through_five</code><span aria-hidden="true"> · </span><code>original_frequency_sectors_realize_the_double_commutator_memory_kernel</code><span aria-hidden="true"> · </span><code>original_memory_relaxation_and_zero_frequency_conductivity_are_inhabited</code><span aria-hidden="true"> · </span><code>printed_memory_kernel_starts_at_the_equilibrium_current_variance</code><span aria-hidden="true"> · </span><code>retarded_kernel_calculation_realizes_retarded_current_response</code><span aria-hidden="true"> · </span><code>linear_response_transport_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>linear_response_transport_model_retains_all_physical_indices</code><span aria-hidden="true"> · </span><code>the_readout_population_is_the_same_hamiltonian_gibbs_weight</code><span aria-hidden="true"> · </span><code>the_actual_operator_domain_supplies_the_thermal_normalization</code><span aria-hidden="true"> · </span><code>the_same_current_operators_derive_the_full_canonical_kernel</code><span aria-hidden="true"> · </span><code>the_actual_operator_trace_derives_equations_two_and_three</code><span aria-hidden="true"> · </span><code>the_actual_pair_integrand_is_the_printed_term_over_the_partition</code><span aria-hidden="true"> · </span><code>the_operator_trace_and_interchange_derive_equation_four</code><span aria-hidden="true"> · </span><code>the_lower_operator_calculation_derives_the_thermal_kernel</code><span aria-hidden="true"> · </span><code>actual_current_operators_and_the_pulse_response_derive_equations_one_through_four</code><span aria-hidden="true"> · </span><code>the_actual_current_kernel_exhibits_nonvacuous_shared_operator_correlation</code><span aria-hidden="true"> · </span><code>pulse_response_and_thermal_trace_establish_current_kernel</code><span aria-hidden="true"> · </span><code>response_kernel_calculation_retains_equations_one_through_four</code><span aria-hidden="true"> · </span><code>established_current_response_realizes_retarded_response</code><span aria-hidden="true"> · </span><code>kernel_integral_and_spectral_sum_establish_static_conductivity</code><span aria-hidden="true"> · </span><code>static_conductivity_calculation_retains_equation_five</code><span aria-hidden="true"> · </span><code>nakano_inputs_make_shared_linear_response_transport_route_applicable</code><span aria-hidden="true"> · </span><code>nakano_inputs_realize_equilibrium_transport_derivational_reduction</code><span aria-hidden="true"> · </span><code>nakano_inputs_realize_structural_linear_response_transport_explanation</code><span aria-hidden="true"> · </span><code>nakano_source_derivation_makes_shared_linear_response_transport_route_applicable</code><span aria-hidden="true"> · </span><code>nakano_inputs_realize_source_equilibrium_transport_derivational_reduction</code><span aria-hidden="true"> · </span><code>nakano_source_inputs_realize_source_structural_linear_response_transport_explanation</code><span aria-hidden="true"> · </span><code>nakano_routes_realize_shared_linear_response_transport</code><span aria-hidden="true"> · </span><code>nakano_routes_exhibit_nonvacuous_shared_linear_response_transport</code><span aria-hidden="true"> · </span><code>nakano_shared_transport_realizes_retarded_current_response</code><span aria-hidden="true"> · </span><code>nakano_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>nakano_route_establishes_theory_model_grounded_transport</code><span aria-hidden="true"> · </span><code>grounded_nakano_transport_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>established_response_and_conductivity_realize_shared_transport</code><span aria-hidden="true"> · </span><code>subsystem_decomposition_and_relaxation_ansatz_yield_approximation</code><span aria-hidden="true"> · </span><code>relaxation_route_retains_original_frequency_memory_and_conductivity_formulas</code><span aria-hidden="true"> · </span><code>exact_formula_and_typical_case_approximation_retain_distinct_scope</code><span aria-hidden="true"> · </span><code>causal_response_does_not_supply_thermal_kernel</code><span aria-hidden="true"> · </span><code>exact_static_formula_does_not_supply_relaxation_ansatz</code><span aria-hidden="true"> · </span><code>Hamiltonian_decomposition_does_not_supply_perturbative_control</code><span aria-hidden="true"> · </span><code>a_resonant_interaction_does_not_remove_off_resonant_matrix_elements</code><span aria-hidden="true"> · </span><code>a_nonzero_interaction_matrix_element_does_not_fix_its_frequency_sector</code><span aria-hidden="true"> · </span><code>a_finite_frequency_interaction_does_not_supply_zero_frequency_conductivity</code><span aria-hidden="true"> · </span><code>one_correct_memory_value_does_not_supply_the_frequency_resolved_kernel</code><span aria-hidden="true"> · </span><code>a_resonant_energy_gap_does_not_supply_the_interaction_picture_evolution</code><span aria-hidden="true"> · </span><code>second_order_memory_does_not_imply_a_single_relaxation_time_tail</code><span aria-hidden="true"> · </span><code>an_exponential_relaxation_tail_does_not_supply_the_memory_expansion</code><span aria-hidden="true"> · </span><code>a_positive_named_relaxation_rate_does_not_establish_exponential_decay</code><span aria-hidden="true"> · </span><code>a_positive_relaxation_amplitude_does_not_supply_a_positive_decay_rate</code><span aria-hidden="true"> · </span><code>a_positive_named_conductivity_does_not_supply_equation_nine</code><span aria-hidden="true"> · </span><code>exponential_relaxation_does_not_supply_the_zero_frequency_collision_channel</code><span aria-hidden="true"> · </span><code>doubled_zero_frequency_scattering_halves_the_printed_conductivity</code><span aria-hidden="true"> · </span><code>equal_current_variance_does_not_fix_zero_frequency_conductivity</code><span aria-hidden="true"> · </span><code>doubled_temperature_changes_both_relaxation_amplitude_and_conductivity</code><span aria-hidden="true"> · </span><code>fixed_collision_weight_does_not_make_relaxation_amplitude_temperature_independent</code><span aria-hidden="true"> · </span><code>fixed_collision_weight_does_not_make_conductivity_temperature_independent</code><span aria-hidden="true"> · </span><code>the_exact_spectral_conductivity_need_not_equal_the_relaxation_estimate</code><span aria-hidden="true"> · </span><code>equation_one_with_one_active_channel_realizes_shared_causal_convolution</code><span aria-hidden="true"> · </span><code>equation_one_is_insensitive_to_changes_only_in_future_fields</code><span aria-hidden="true"> · </span><code>equation_five_realizes_the_nonzero_static_frequency_response</code><span aria-hidden="true"> · </span><code>equation_one_superposes_two_integrable_electric_fields</code><span aria-hidden="true"> · </span><code>the_selected_pulse_kernel_is_an_actual_current_derivative</code><span aria-hidden="true"> · </span><code>an_active_pulse_kernel_realizes_shared_retarded_current_response</code><span aria-hidden="true"> · </span><code>a_field_value_at_one_time_is_not_a_nonzero_pulse_area</code><span aria-hidden="true"> · </span><code>the_current_matrix_element_is_the_actual_energy_commutator</code><span aria-hidden="true"> · </span><code>a_polarization_current_has_no_equal_energy_matrix_elements</code><span aria-hidden="true"> · </span><code>the_evolved_operator_has_its_actual_energy_phase</code><span aria-hidden="true"> · </span><code>the_current_is_the_actual_heisenberg_time_derivative</code><span aria-hidden="true"> · </span><code>the_current_is_the_computed_y_matrix</code><span aria-hidden="true"> · </span><code>both_position_and_current_are_hermitian</code><span aria-hidden="true"> · </span><code>the_same_hamiltonian_fixes_both_gibbs_populations</code><span aria-hidden="true"> · </span><code>the_same_current_has_a_computed_full_canonical_kernel</code><span aria-hidden="true"> · </span><code>the_actual_current_kernel_is_nonzero_at_the_origin</code><span aria-hidden="true"> · </span><code>actual_heisenberg_currents_realize_nonvacuous_canonical_correlation</code><span aria-hidden="true"> · </span><code>the_degenerate_model_is_a_positive_normalized_gibbs_system</code><span aria-hidden="true"> · </span><code>the_degenerate_observable_has_its_nonzero_canonical_correlation</code><span aria-hidden="true"> · </span><code>a_hermitian_conserved_observable_need_not_be_a_finite_polarization_current</code><span aria-hidden="true"> · </span><code>totalized_zero_gap_division_loses_the_actual_canonical_correlation</code><span aria-hidden="true"> · </span><code>the_finite_current_correlation_has_no_ordinary_late_time_limit</code><span aria-hidden="true"> · </span><code>the_finite_time_conductivity_integral_is_its_actual_oscillatory_primitive</code><span aria-hidden="true"> · </span><code>the_finite_current_has_no_ordinary_dc_integral_limit</code><span aria-hidden="true"> · </span><code>the_actual_canonical_current_kernel_is_not_absolutely_dc_integrable</code><span aria-hidden="true"> · </span><code>the_actual_current_mean_is_centered_without_removing_its_correlation</code><span aria-hidden="true"> · </span><code>the_degenerate_correlation_is_not_its_invariant_subtracted_part</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (7)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>arbitrary_time_response_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>static_conductivity_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>relaxation_approximation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (11)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>dependent_setups_are_local_to_their_routes</code><span aria-hidden="true"> · </span><code>calculation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>formula_routes_expose_equations_one_through_five</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>approximation_retains_controlled_status</code><span aria-hidden="true"> · </span><code>broad_application_retains_author_expectation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (13)</h3>
+            <p class="identifier-run"><code>arbitraryFieldResponseSetup</code><span aria-hidden="true"> · </span><code>responseKernelCalculation</code><span aria-hidden="true"> · </span><code>equationsOneThroughFourFormula</code><span aria-hidden="true"> · </span><code>establishedCurrentResponse</code><span aria-hidden="true"> · </span><code>staticConductivityCalculation</code><span aria-hidden="true"> · </span><code>equationFiveFormula</code><span aria-hidden="true"> · </span><code>establishedStaticConductivity</code><span aria-hidden="true"> · </span><code>sharedLinearResponseTransport</code><span aria-hidden="true"> · </span><code>relaxationApproximationSetup</code><span aria-hidden="true"> · </span><code>relaxationApproximationCalculation</code><span aria-hidden="true"> · </span><code>establishedRelaxationApproximation</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>scopedConductivityConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (13)</h3>
+            <p class="identifier-run"><code>responseSetup</code><span aria-hidden="true"> · </span><code>responseCalculation</code><span aria-hidden="true"> · </span><code>responseFormula</code><span aria-hidden="true"> · </span><code>responseResult</code><span aria-hidden="true"> · </span><code>staticCalculation</code><span aria-hidden="true"> · </span><code>staticFormula</code><span aria-hidden="true"> · </span><code>staticResult</code><span aria-hidden="true"> · </span><code>sharedTransport</code><span aria-hidden="true"> · </span><code>approximationSetup</code><span aria-hidden="true"> · </span><code>approximationCalculation</code><span aria-hidden="true"> · </span><code>approximationResult</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>scopedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (13)</h3>
+            <p class="identifier-run"><code>stateResponseSetup</code><span aria-hidden="true"> · </span><code>supplyResponseCalculation</code><span aria-hidden="true"> · </span><code>retainResponseFormula</code><span aria-hidden="true"> · </span><code>deriveResponseResult</code><span aria-hidden="true"> · </span><code>supplyStaticCalculation</code><span aria-hidden="true"> · </span><code>retainStaticFormula</code><span aria-hidden="true"> · </span><code>deriveStaticResult</code><span aria-hidden="true"> · </span><code>realizeSharedTransport</code><span aria-hidden="true"> · </span><code>stateApproximationSetup</code><span aria-hidden="true"> · </span><code>supplyApproximationCalculation</code><span aria-hidden="true"> · </span><code>deriveApproximationResult</code><span aria-hidden="true"> · </span><code>stateScopeAssessment</code><span aria-hidden="true"> · </span><code>deriveScopedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (4)</h3>
+            <p class="identifier-run"><code>arbitraryTimeResponse</code><span aria-hidden="true"> · </span><code>staticConductivity</code><span aria-hidden="true"> · </span><code>relaxationApproximation</code><span aria-hidden="true"> · </span><code>scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (4)</h3>
+            <p class="identifier-run"><code>pulseResponseAndThermalKernel</code><span aria-hidden="true"> · </span><code>kernelIntegralAndSpectralSum</code><span aria-hidden="true"> · </span><code>perturbativeSubsystemRelaxation</code><span aria-hidden="true"> · </span><code>exactApproximateScopeSeparation</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="arbitraryTimeResponse">
+        <h3 data-route-field="identifier"><code>arbitraryTimeResponse</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>pulseResponseAndThermalKernel</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateResponseSetup</code>, <code>supplyResponseCalculation</code>, <code>retainResponseFormula</code>, <code>deriveResponseResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>responseFormula</code>, <code>responseResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="staticConductivity">
+        <h3 data-route-field="identifier"><code>staticConductivity</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>kernelIntegralAndSpectralSum</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>arbitraryTimeResponse</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyStaticCalculation</code>, <code>retainStaticFormula</code>, <code>deriveStaticResult</code>, <code>realizeSharedTransport</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>staticFormula</code>, <code>staticResult</code>, <code>sharedTransport</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="relaxationApproximation">
+        <h3 data-route-field="identifier"><code>relaxationApproximation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>perturbativeSubsystemRelaxation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>staticConductivity</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateApproximationSetup</code>, <code>supplyApproximationCalculation</code>, <code>deriveApproximationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>approximationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scope">
+        <h3 data-route-field="identifier"><code>scope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactApproximateScopeSeparation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>staticConductivity</code>, <code>relaxationApproximation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScopeAssessment</code>, <code>deriveScopedConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopedConclusion</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving four routes, thirteen claims, typed equations (1)–(5), the arbitrary-time causal and nonvacuously retarded response, past-supported kernel and witness, thermal current-correlation representation, exact kernel-integral and spectral conductivity, controlled subsystem relaxation approximation, present non-evaluability, typical-case scope, unproved broad suggestion, one grounded shared model, a shared canonical operator-correlation component, twenty-six countermodels, and two audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Nakano1956.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Nakano1956/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Nakano1956/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-response-setup","label":"Setup: arbitrary-time response","terms":["arbitrary-time response setup","arbitrary-time response","arbitrarily time-dependent electric field","equilibrium linear-response regime"]},
+      {"target":"concept-causal","label":"Response: causal convolution","terms":["causal current convolution","causal convolution","causal current response","field history"]},
+      {"target":"concept-retarded","label":"Causality: retarded response","terms":["retarded current response","retarded response","past-supported kernel","past temporal support","response witness","source time ≤ response time"]},
+      {"target":"concept-thermal-kernel","label":"Kernel: thermal current correlation","terms":["thermal current-correlation kernel","thermal kernel","equilibrium thermal current correlation","thermal-trace representation"]},
+      {"target":"concept-static","label":"Exact result: static conductivity","terms":["exact static conductivity","static conductivity","exact spectral conductivity formula","kernel integral","spectral sum"]},
+      {"target":"concept-relaxation","label":"Approximation: relaxation time","terms":["relaxation approximation","one-relaxation-time approximation","one relaxation time","typical-case relaxation approximation","subsystem decomposition"]},
+      {"target":"concept-scope","label":"Scope: exact versus approximate","terms":["scoped conductivity conclusion","present non-evaluability","broad applicability suggested","broad material-calculation claim","typical case"]},
+      {"target":"concept-shared","label":"Shared semantics: linear response","terms":["shared linear-response transport model","shared linear-response transport","shared transport semantics","shared adapter"]},
+      {"target":"eq-current-response","label":"Equation 1: current response","terms":["current at time t"]},
+      {"target":"eq-static-conductivity","label":"Equation 2: static conductivity","terms":["transport value obtained from"]},
+      {"target":"eq-relaxation","label":"Equation 3: relaxation approximation","terms":["represented approximate conductivity"]},
+      {"target":"eq-scoped-conclusion","label":"Equation 4: scoped conclusion","terms":["controlled typical-case"]},
+      {"target":"eq-shared-transport","label":"Equation 5: shared transport","terms":["exact conductivity theory"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

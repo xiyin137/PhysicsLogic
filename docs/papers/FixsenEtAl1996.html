@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of the 1996 full COBE FIRAS microwave-background spectrum analysis.">
+  <title>The Cosmic Microwave Background Spectrum from the Full COBE FIRAS Data Set — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 058</span></div>
+      <p class="kicker">Formal reconstruction · Precision observational cosmology</p>
+      <h1>The Cosmic Microwave Background Spectrum from the Full COBE FIRAS Data Set</h1>
+      <p class="subtitle">The logical anatomy of calibrated differential spectrophotometry, spatial component separation, robust monopole detection, the blackbody fit, temperature and dipole cross-checks, spectral-distortion limits, and their imported cosmological interpretation</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> D. J. Fixsen et al.</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.FixsenEtAl1996</code></span></div>
+        <div><span class="meta-label">Observational result</span><span class="meta-value">Full low-frequency FIRAS mission data in the 2-21 inverse-centimeter band retain 320 spectral samples and external-blackbody emissivity above 0.99997 before they are sorted, deglitched, covariance weighted, absolutely calibrated, barycenter corrected, destriped, and reduced to pixel spectra. Frequency-by-frequency spatial templates separate a microwave monopole from Galactic and instrumental components. A distinct fit retains Planck intensity plus a frequency-indexed residual below 50 parts per million of peak brightness without asserting exact blackbody equality. Three different temperature methods report 2.730 +/- 0.001 K, 2.7255 +/- 0.0009 K, and 2.717 +/- 0.007 K; the color and dipole methods share their frequency calibration, and the adopted 2.728 +/- 0.004 K at 95% confidence is systematics dominated rather than independent statistical coverage. The finite-beam-corrected dipole satisfies 3.369 + 0.003 = 3.372 mK, retains separate 0.004 mK statistical and 0.006 mK Galactic-systematic uncertainties rounded to 0.007 mK, and distinguishes one-sigma from 95-percent direction errors; inferring 371 km/s requires a separate Doppler interpretation. Chemical-potential and Comptonization fits occupy distinct redshift intervals and are not jointly fitted. Converting their limits to energy release requires imported Wright relations. The full external-calibrator account remains deferred.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">9 routes · 23 semantic claims · 18 independent physical fidelity boundaries · calibrated-residual detection and operational-value interfaces · paper derivations, imported interpretation, residual contamination, systematics, and deferred calibration detail retained</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The Lean formalization first establishes the observational setup: a differential interferometer compares the sky with an internal reference, while the distinct external absolute calibrator fills the aperture and has emissivity above 0.99997, temperature nonuniformity below 1 mK, and cold-instrument reflectance below 3/100000. The selected band is 2-21 inverse centimeters with 320 spectral samples rather than the earlier 256. A concrete witness shows that the internal reference's approximately 0.98 emissivity cannot replace the external blackbody. Near-null operation reduces sensitivity to gain drift, and the full low-frequency mission data are selected together with contaminants and a robustness suite. A supplied reduction calculation handles sorting, deglitching, variance and covariance, absolute calibration, barycentric correction, destriping, and pixel-spectrum construction.</p>
+        <p>Microwave-background detection is a second route rather than a synonym for data reduction. Spatial templates separate monopole, dipole, and Galactic or instrumental components at each frequency. Uncertainty is assigned to the monopole. Alternate Galactic models, cuts, subsets, and chi-square thresholds produce a cloud of solutions that defines systematic uncertainty. Stability across these checks and insufficiency of the selected contaminants make a detection interpretation admissible; a separate bridge turns admissibility into the proposition that the microwave monopole is detected.</p>
+        <p>Only then is a blackbody calculation applied. The detected monopole is fitted frequency by frequency as Planck intensity plus a retained residual, and its weighted RMS/peak ratio is bounded below 50 parts per million. The same route retains Section 6 equation (3)'s printed linear model with temperature-shift, residual-Galactic, and one selected distortion-derivative terms. The temperature route preserves the three unequal source measurements: external thermometry 2.730 +/- 0.001 K, spectral color 2.7255 +/- 0.0009 K, and thermal dipole 2.717 +/- 0.007 K. The color and dipole methods share their frequency calibration. Their qualified comparison supports the adopted 2.728 +/- 0.004 K interval, but its 95-percent label does not imply independent statistical coverage and unresolved systematics remain explicit.</p>
+        <p>The independent Section 5.2 dipole route retains the finite-beam correction 3.369 + 0.003 = 3.372 mK, separate 0.004 mK statistical and 0.006 mK Galactic uncertainties, and their rounded rather than exactly quadrature-equal 0.007 mK report. Its Galactic direction (264.14,48.26) degrees has distinct 0.15-degree one-sigma and 0.30-degree 95-percent uncertainty intervals. The reported 371 km/s requires a separately supplied Doppler conversion. The Section 6 chemical-potential fit applies to 10^5 &lt; z &lt; 3 * 10^6, while Comptonization applies to z &lt; 10^5; their templates are fitted separately, not jointly, and retain equations (4)-(7) plus residual Galactic contamination.</p>
+        <p>The cosmological energy-release statement is not obtained from distortion limits or their redshift assignments alone. It additionally imports the distinct Wright conversions Delta U/U = 0.71 mu and Delta U/U = 4 y and supplies an interpretation of the allowed release. Likewise, the complete result retains the paper’s statement that a full account of the external calibrator will appear elsewhere. Eighteen independent inhabited boundaries reject stronger unsupported conclusions about calibration, method independence, statistical confidence, dipole corrections, velocity inference, distortion epochs, joint fitting, and energy conversion. Lean verifies this dependency structure; it does not recompute interferograms, covariance matrices, template fits, Planck fits, or distortion likelihoods.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every observational statement, numerical headline, dependency, and epistemic qualifier below comes only from <code>FixsenEtAl1996.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The frequency-indexed residual equation, strict sub-50-ppm RMS/peak bound, Section 6 equation-(3) linear fit and equations (4)-(7), Table 4 residual and nonzero Galactic foreground, and systematics-qualified 95-percent temperature are value-level Lean content. The approximately 400 MJy/sr figure-caption peak is only a scale witness; the finite distortion-countermodel values are not experimental central estimates. Instrument, template, and dipole displays remain schematic; no external modern calibration or later temperature determination is introduced.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#instrument">2 · Instrument and reduction</a><a href="#monopole">3 · Monopole detection</a><a href="#blackbody">4 · Blackbody and temperature</a><a href="#dipole-distortion">5 · Dipole and distortions</a><a href="#interpretation">6 · Interpretation and scope</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The paper is a chain of calibrated inferences, not one undifferentiated “blackbody measurement”</h2></div>
+        <p class="lead dropcap">The full-data pipeline supports monopole detection. Detection supports the Planck-spectrum fit. Reduction and the blackbody result jointly support the three-method temperature assessment; the performed observation and its calibrated spectral record establish a qualified CMBR estimate, not exact equality of the actual temperature to its center. Reduction alone supports the dipole route. The blackbody result also supports distortion limits, which require an independent imported conversion before becoming a cosmological energy-release constraint. A separate scope route retains the deferred calibrator account.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy"><strong>Full-mission calibrated reduction</strong><span>instrument setup · deglitching · covariance · absolute calibration · barycenter · destriping · pixel spectra</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ spatial separation + uncertainty + alternate analyses</div>
+          <div class="route-node extension"><strong>Detected microwave monopole</strong><span>stable residual · contaminants insufficient · admissible interpretation · detection bridge</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ independent Planck fit</div>
+          <div class="route-node primary"><strong>Blackbody spectrum</strong><span>equation-(3) linear fit · Planck agreement · weighted residual below headline bound</span></div>
+          <div class="route-independent"><div class="route-node mode"><strong>Cross-check routes</strong><span>three-method temperature · thermal dipole</span></div><div class="route-node mode"><strong>Distortion route</strong><span>equations (4)-(7) · chemical potential · Comptonization · retained Galactic residual</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ imported Wright conversion</div>
+          <div class="route-node entropy"><strong>Energy-release interpretation</strong><span>post-Big-Bang energy release constrained only after the imported bridge</span></div>
+          <figcaption id="route-caption">Figure 1. The source map declares the blackbody result—not the complete conjunction—as the paper’s main conclusion. The complete route additionally retains temperature, dipole, distortion, interpretation, and calibrator scope.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Qualification</th></tr></thead><tbody>
+          <tr><td>Instrument setup to calibrated spectra</td><td><span class="status paper-derivation">data-reduction calculation</span></td><td>Calibration, covariance, corrections, and pixelization are explicit inputs.</td></tr>
+          <tr><td>Calibrated spectra to detected monopole</td><td><span class="status paper-derivation">component separation + robustness</span></td><td>Detection requires stable residuals, inadequate contaminants, interpretation admissibility, and a bridge.</td></tr>
+          <tr><td>Detected monopole to blackbody</td><td><span class="status paper-derivation">separate Planck fit</span></td><td>Detection alone does not supply spectral shape.</td></tr>
+          <tr><td>Recorded spectra and three methods to a temperature estimate</td><td><span class="status paper-derivation">recorded estimate</span></td><td>The estimate requires monopole detection, the Planck fit, and a record link. The quoted interval is dominated by systematics, not a true statistical error; exact physical equality would require an additional independent premise.</td></tr>
+          <tr><td>Residual spectrum to distortion limits</td><td><span class="status paper-derivation">two separate fits</span></td><td>Residual Galactic contamination remains in the result.</td></tr>
+          <tr><td>Distortions to energy release</td><td><span class="status deferred">imported result</span></td><td>The Wright conversion is an explicit additional premise.</td></tr>
+          <tr><td>Complete result to calibration account</td><td><span class="status deferred">deferred calculation</span></td><td>The full external-calibrator account is not reconstructed here.</td></tr>
+          <tr><td>Formal detection to physical sky</td><td><span class="status open">separate grounding inputs</span></td><td>Theory use, world representation, and claim transfers remain premises.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="instrument">
+        <div class="section-head"><span class="section-number">02</span><h2>Differential near-null operation anchors a full-mission reduction pipeline</h2></div>
+        <p class="lead">The selected FIRAS instrument compares sky signal with an internal reference. An external calibrator is used, fills the aperture, and is nearly black. Near-null operation is asserted to reduce sensitivity to gain drift. These physical and instrumental facts belong to the setup, together with the selected data, contaminant family, and alternate-analysis suite.</p>
+
+        <div class="equation" id="eq-instrument">
+          interferogram signal = sky − internal reference,
+          <br>
+          external nearly-black aperture-filling calibrator + near-null operation
+          ⇒ calibrated differential measurement with reduced gain-drift sensitivity.
+          <span class="condition">schematic setup relation; the full calibrator account remains separately deferred</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The full reduction calculation then sorts and deglitches the data, calculates variance and covariance, performs absolute calibration, corrects to the barycenter, and constructs destriped pixel spectra. The theorem extracts precisely these outputs from the supplied calculation.</p>
+
+        <div class="equation" id="eq-reduction">
+          raw full-mission spectra
+          <br>
+          → sorting and deglitching
+          → variance/covariance
+          → absolute calibration
+          → barycenter correction
+          → destriping and pixel spectra.
+          <span class="condition">logical order of the encoded Section 3 pipeline</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Full-data-reduction theorem</span><span class="status paper-derivation">setup + supplied pipeline</span></div><p>The selected observation setup and reduction calculation establish calibrated, corrected, destriped full-mission spectra.</p><span class="source-anchor"><code>full_mission_inputs_establish_data_reduction</code> · Sections 1–3</span></div>
+      </section>
+
+      <section id="monopole">
+        <div class="section-head"><span class="section-number">03</span><h2>A stable spatially separated residual becomes a detection only through two interpretation steps</h2></div>
+        <p class="lead">At each frequency, the sky map is fitted with monopole, dipole, and one or two Galactic spatial components. The component fit separates a monopole spectrum and propagates statistical covariance and fit uncertainty. This separation is necessary, but not sufficient, for detection.</p>
+
+        <div class="equation" id="eq-separation">
+          sky(ν, position) = monopole(ν) + dipole(ν, position)
+          + Σ galactic-template contributions(ν, position)
+          + instrument components,
+          <br>
+          fitted independently at each frequency.
+          <span class="condition">schematic spatial-template decomposition corresponding to Section 5, eq. (2)</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>Alternate Galactic models, sky cuts, data subsets, and chi-square thresholds generate a cloud of solutions. That cloud defines systematic uncertainty. The residual must remain stable across the check suite, and the selected contaminants must be insufficient to account for it. Those facts make the microwave-background interpretation admissible; a separate detection bridge finally yields the detected-monopole proposition.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Calibrated monopole-detection theorem</span><span class="status paper-derivation">separation + robustness + two bridges</span></div><p>Setup, reduction, separation, uncertainty, robustness, interpretation, and detection bridge establish the shared calibrated-residual background result.</p><span class="source-anchor"><code>full_firas_analysis_establishes_microwave_background_detection</code> · Sections 3, 5, and 8</span></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Direct nonvacuous shared-detection theorem</span><span class="status deduction">completed observational route</span></div><p>The full-mission FIRAS inputs derive the model-native shared proposition with the actual setup and every completed detection output retained together. The implication-valued calculations are reconstructed afterward.</p><span class="source-anchor"><code>full_firas_analysis_exhibits_nonvacuous_shared_background_detection</code></span></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>FIRAS-source structural explanation</span><span class="status deduction">typed observational provenance</span></div><p>The ordinary explanation requires the complete calibrated-detection route. The source-sensitive explanation retains <code>differentialInterferometryFullMissionTemplateSeparation</code> through <code>fixsenResidualDetectionDerivationObtains</code>: differential setup, raw full-mission reduction, spatial-template separation, uncertainty, alternate-analysis systematics, interpretation, and detection bridge. The source theorem reconstructs the established reduction package from those raw inputs and does not use the shared detection endpoint or downstream Planck, temperature, distortion, or energy-release results.</p><span class="source-anchor"><code>full_firas_analysis_realizes_structural_monopole_detection_explanation</code> · <code>full_firas_inputs_realize_source_structural_monopole_detection_explanation</code></span></div>
+
+        <p><code>calibrated_monopole_realizes_controlled_experimental_detection</code> exposes this result through the neutral experimental-inference paradigm. Differential calibration, the separated monopole readout, alternate-analysis controls, scoped contaminant insufficiency, physical interpretation, and detection remain explicit; the theorem does not promote selected foreground checks to exhaustive exclusion.</p>
+
+        <div class="logic-note"><h3>Detection is not yet a blackbody fit</h3><p><code>detected_monopole_does_not_supply_blackbody_fit</code> gives a countermodel: a monopole may be detected while the Planck-fit premise is absent, in which case the blackbody result does not follow.</p></div>
+      </section>
+
+      <section id="blackbody">
+        <div class="section-head"><span class="section-number">04</span><h2>The detected monopole is then tested against a Planck spectrum</h2></div>
+        <p class="lead">The blackbody route takes the detected monopole as input and first retains the selected equation-(3) component readout, tied to the same fitted-frequency domain, monopole and Planck spectra, selected temperature, Galactic contaminants, and one selected chemical-potential or Compton distortion. It then supplies two further facts: the measured monopole intensity equals Planck intensity plus a retained residual; and the nonnegative weighted RMS residual divided by positive peak brightness is strictly below 50 parts per million.</p>
+
+        <div class="equation" id="eq-linear-fit">
+          I<sub>0</sub>(ν) = B<sub>ν</sub>(T<sub>0</sub>)
+          + ΔT ∂B<sub>ν</sub>/∂T
+          + G<sub>0</sub> g(ν)
+          + p ∂S<sub>c</sub>/∂p.
+          <span class="condition"><code>SelectedLinearFitFormulaAt</code> · Section 6, equation (3)</span>
+          <span class="eqno">(4a)</span>
+        </div>
+
+        <div class="equation" id="eq-blackbody">
+          I<sub>monopole</sub>(ν) = B<sub>Planck</sub>(ν, T) + residual(ν),
+          <br>
+          weighted RMS residual / peak brightness &lt; 50 / 10<sup>6</sup>.
+          <span class="condition"><code>MonopolePlanckResidualEquationAt</code> · <code>weightedResidualWithinBoundAt</code>; Section 6, eq. (3), and the Abstract/Section 8 bound</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Blackbody-spectrum theorem</span><span class="status paper-derivation">detected monopole + retained equation (3) + Planck fit</span></div><p><code>detected_monopole_and_fit_retain_equation_three_linear_formula</code> projects the printed formula from the exact detected-monopole and fit premises. The established result then consumes that checked formula and returns Planck agreement plus the bounded residual. <code>blackbody_result_retains_residual_fit_and_sub_fifty_ppm_bound</code> exposes the fitted-frequency witness, every Planck-plus-residual equation, and the strict ratio bound.</p><span class="source-anchor"><code>detected_monopole_and_fit_establish_blackbody_spectrum</code> · Section 6, eq. (3)</span></div>
+
+        <div class="logic-note"><h3>Well fit is not exact equality</h3><p><code>sub_fifty_ppm_residual_does_not_supply_exact_blackbody_equality</code> is a value-level countermodel: a nonzero residual can satisfy both the Planck-plus-residual equation and the sub-50-ppm ratio bound. <code>named_blackbody_fit_does_not_supply_equation_three</code> separately blocks a name-only fit from manufacturing the printed linear model.</p></div>
+
+        <h3>Three-method temperature scale</h3>
+        <p>External-calibrator thermometry, the monopole color temperature, and the dipole-spectrum temperature are calculated separately and found consistent within systematic uncertainty. The adopted value is 2.728 ± 0.004 K at 95% confidence. The formalization retains that the uncertainty is systematics dominated, is not a true statistical uncertainty, and leaves additional systematic errors explicitly open.</p>
+
+        <div class="equation" id="eq-temperature">
+          T<sub>thermometry</sub> ≈ T<sub>color</sub> ≈ T<sub>dipole</sub>
+          within systematics,
+          <br>
+          T = 2.728 ± 0.004 K at 95% confidence.
+          <span class="condition">the interval is dominated by systematic uncertainty</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Temperature-scale route</span><span class="status paper-derivation">recorded, represented, and qualified value</span></div><p>The route depends on full reduction, detection, and the established blackbody spectrum. <code>calibrated_full_mission_records_cmbr_temperature_estimate</code> links the performed FIRAS procedure to the calibrated spectra and uses the shared recorded-assignment theorem without identifying the center with the actual temperature. <code>temperature_result_realizes_open_scoped_uncertainty_assessment</code> separately combines covariance, the alternate-analysis cloud, and method consistency while proving neither exhaustive source closure nor statistical coverage.</p><span class="source-anchor"><code>temperature_scale_route_is_semantically_realized</code> · Sections 3-5 and 8; Section 4</span></div>
+      </section>
+
+      <aside class="callout"><p><code>complete_result_does_not_depend_on_exact_physical_temperature</code> checks that the source result is unchanged under an independent physical-temperature assignment. A distinct inhabited physical value can preserve the recorded estimate without establishing its center as exact; this does not certify that every alternative is within the reported uncertainty. <code>recorded_estimate_and_faithfulness_establish_exact_cmbr_value</code> exposes the separate premise needed for that stronger conclusion.</p></aside>
+
+      <section id="dipole-distortion">
+        <div class="section-head"><span class="section-number">05</span><h2>The dipole cross-check and distortion bounds are distinct analyses</h2></div>
+        <h3>Thermal dipole</h3>
+        <p class="lead">The dipole spectrum is fitted to the derivative of a Planck spectrum. Its direction and amplitude are calculated, compared with the independent DMR result, and found consistent with the conventional Doppler interpretation. This route depends on full reduction, not on the monopole blackbody route.</p>
+
+        <div class="equation" id="eq-dipole">
+          dipole spectrum(ν) fits a temperature-weighted derivative of B<sub>Planck</sub>(ν, T),
+          <br>
+          fitted direction and amplitude agree with DMR
+          and are consistent with Doppler motion.
+          <span class="condition">thermal-dipole assessment of Section 7</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <h3>Spectral distortions</h3>
+        <p>The established blackbody spectrum is separately fitted for chemical-potential and Comptonization deviations. Before the named limits are accepted, Lean retains the Bose-Einstein spectrum, its chemical-potential derivative, the optical-depth definition of <em>y</em>, and the Compton distortion shape. Each fit then supplies a stated 95% limit. Residual Galactic contamination is explicitly retained in the distortion result; a small total residual does not license its removal.</p>
+
+        <div class="equation" id="eq-distortions">
+          S<sub>μ</sub>(ν; T, μ) = 2hc<sup>2</sup>ν<sup>3</sup> / (e<sup>x+μ</sup> − 1),
+          <br>
+          ∂S<sub>μ</sub>/∂μ = (−T<sub>0</sub>/x) ∂B<sub>ν</sub>/∂T,
+          <br>
+          y = ∫ k(T<sub>e</sub> − T<sub>γ</sub>) / (m<sub>e</sub>c<sup>2</sup>) dτ<sub>e</sub>,
+          <br>
+          ∂S<sub>y</sub>/∂y = T<sub>0</sub>(x coth(x/2) − 4) ∂B<sub>ν</sub>/∂T.
+          <span class="condition"><code>SelectedDistortionFormulaAt</code> · Sections 6.2-6.3, equations (4)-(7); the named bounds and Galactic qualification remain separate</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Distortion-limit theorem</span><span class="status paper-derivation">equations (4)-(7) + two fits + retained foreground scope</span></div><p><code>blackbody_result_and_distortion_fits_retain_equations_four_through_seven</code> projects the selected formula package from the checked blackbody result and distortion calculation. The established result consumes that package and returns both limits together with the Galactic qualification.</p><span class="source-anchor"><code>blackbody_result_and_distortion_fits_establish_limits</code> · Sections 6.2–6.3</span></div>
+
+        <div class="logic-note"><h3>Small residual, nonzero qualification</h3><p><code>small_blackbody_residual_does_not_remove_galactic_qualification</code> checks Table 4's 2.27 cm<sup>−1</sup> bin: residual 5 kJy/sr, one-sigma uncertainty 14 kJy/sr, and Galactic foreground 4 kJy/sr. The approximately 400 MJy/sr peak is a figure-caption scale, not an exact calibrated measurement. <code>named_distortion_limit_does_not_supply_equations_four_through_seven</code> blocks a physically admissible distortion readout from supplying the source formulas.</p></div>
+      </section>
+
+      <section id="interpretation">
+        <div class="section-head"><span class="section-number">06</span><h2>Cosmological energy release enters through an imported conversion</h2></div>
+        <p class="lead">The paper imports a Wright et al. relation mapping chemical-potential and Comptonization bounds to an allowed fractional energy release. Only the conjunction of established distortion limits, this imported conversion, and an interpretation of the resulting bound yields the energy-release assessment.</p>
+
+        <div class="equation" id="eq-energy">
+          bounds on μ and y
+          + imported Wright distortion-to-energy conversion
+          <br>
+          ⇒ interpreted bound on post-Big-Bang energy release.
+          <span class="condition">the conversion is imported, not derived by the FIRAS fit</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Energy-release theorem</span><span class="status deferred">distortion limits + imported interpretation</span></div><p>The technical limits, imported Wright conversions ΔU/U = 0.71μ and ΔU/U = 4y, and explicit interpretation calculation establish the cosmological energy-release assessment.</p><span class="source-anchor"><code>distortion_limits_and_imported_bridge_bound_energy_release</code> · Section 7</span></div>
+
+        <div class="logic-note"><h3>The imported bridge is indispensable</h3><p><code>distortion_limits_do_not_supply_energy_release_interpretation</code> provides a finite readout inside both source-reported 95-percent distortion bounds while falsifying the separately imported Wright conversions. Its selected μ and y values are logical witnesses, not reported experimental central estimates.</p></div>
+
+        <p>The shared calibrated-residual model extracts setup, calibration, background separation, uncertainty, robustness, interpretation, and detection. At every calculated stage the adapter rebuilds the FIRAS setup from shared validity, observation, reference, raw-record, contaminant, and check-suite facts plus the paper-local differential-interferometer, black-calibrator, near-null, and full-mission facts before rerunning the paper-local calculation. <code>firas_setup_realizes_shared_selected_setup</code> combines exact model retention with that full-mission setup before grounding. Lean then separately requires theory use, world representation, and claim-transfer inputs, but no calibration or detection output.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Grounded monopole-detection theorem</span><span class="status open">formal detection + explicit grounding</span></div><p>Given the established detection and independent grounding bridges, every shared claim transfers to the selected theory and physical sky.</p><span class="source-anchor"><code>paper_routes_establish_grounded_monopole_detection</code> · <code>grounded_monopole_detection_transfers_every_shared_claim</code></span></div>
+
+        <p>An independent scope route records that the full external-calibrator account is deferred to a future paper. This deferral remains inside the complete result even though absolute calibration is an input to the analysis.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Complete-paper theorem</span><span class="status deduction">qualified results assembled</span></div><p>The complete result separately retains reduction, detection, blackbody, the three-method calculation, the operational CMBR temperature, dipole, distortion, energy-release interpretation, and calibrator deferral without collapsing their distinct evidential roles.</p><span class="source-anchor"><code>independent_routes_establish_complete_fixsen_result</code></span></div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-firas" data-concept-definition><h3>FIRAS observation setup</h3><p>Differential near-null sky/reference spectrophotometry with a nearly black external aperture calibrator and full low-frequency mission data.</p><span class="source-anchor"><code>FirasObservationSetup</code></span></article>
+          <article class="concept-entry" id="concept-reduction" data-concept-definition><h3>Full-data reduction</h3><p>The deglitching, covariance, absolute-calibration, barycentric, destriping, and pixel-spectrum pipeline.</p><span class="source-anchor"><code>EstablishedFullDataReduction</code></span></article>
+          <article class="concept-entry" id="concept-monopole" data-concept-definition><h3>Calibrated monopole detection</h3><p>A spatially separated residual stable across alternate analyses and not explained by selected contaminants, followed by interpretation and detection bridges.</p><span class="source-anchor"><code>full_firas_analysis_establishes_microwave_background_detection</code></span></article>
+          <article class="concept-entry" id="concept-blackbody" data-concept-definition><h3>Blackbody spectrum</h3><p>A separate Planck fit to the detected monopole together with its bounded weighted residual.</p><span class="source-anchor"><code>EstablishedBlackbodySpectrum</code></span></article>
+          <article class="concept-entry" id="concept-temperature" data-concept-definition><h3>Recorded CMBR temperature estimate</h3><p>A performed observation, recorded calibrated spectra, separated and detected monopole, Planck fit, and three-method assignment with every systematic qualification retained. The actual-temperature relation remains independent.</p><span class="source-anchor"><code>RecordedCMBRTemperatureEstimate</code></span></article>
+          <article class="concept-entry" id="concept-dipole" data-concept-definition><h3>Thermal dipole</h3><p>A Planck-derivative dipole with calculated direction and amplitude, DMR agreement, and Doppler consistency.</p><span class="source-anchor"><code>DipoleAnalysisCalculation</code></span></article>
+          <article class="concept-entry" id="concept-distortion" data-concept-definition><h3>Distortion limits</h3><p>Separate chemical-potential and Comptonization constraints that retain residual Galactic contamination.</p><span class="source-anchor"><code>EstablishedDistortionLimits</code></span></article>
+          <article class="concept-entry" id="concept-energy" data-concept-definition><h3>Energy-release interpretation</h3><p>A cosmological bound obtained only after adding an imported Wright conversion to the FIRAS distortion limits.</p><span class="source-anchor"><code>EnergyReleaseInterpretationAssessment</code></span></article>
+          <article class="concept-entry" id="concept-calibrator" data-concept-definition><h3>Deferred calibrator account</h3><p>The explicit statement that a full account of the external calibrator is left to a future paper.</p><span class="source-anchor"><code>externalCalibratorFullAccountDeferredAt</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory–world grounding</h3><p>Separate bridges from the calibrated-residual model to differential spectrophotometry and the full-mission microwave sky.</p><span class="source-anchor"><code>background_model_inputs_establish_theory_model_grounding</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Route inventory, countermodels, and formal provenance</h2></div>
+        <p>The source map declares nine routes and twenty-three semantic claims. Coverage interprets every source atom and proves semantic realization for the full dependency closure of every route.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Calibrated full-mission pipeline</td><td>—</td><td>Setup and full reduction</td><td><span class="status paper-derivation">physical setup + derivation</span></td></tr>
+          <tr><td>Spatially separated robust monopole</td><td>Full reduction</td><td>Detected microwave monopole</td><td><span class="status paper-derivation">paper derivation</span></td></tr>
+          <tr><td>Planck spectrum and residual</td><td>Monopole detection</td><td>Equation (3) and blackbody spectrum</td><td><span class="status paper-derivation">paper derivation + formula retention</span></td></tr>
+          <tr><td>Three-method temperature assessment</td><td>Full reduction; blackbody</td><td>Operationally established, systematics-qualified CMBR temperature</td><td><span class="status paper-derivation">paper derivation + shared value bridge</span></td></tr>
+          <tr><td>Thermal dipole assessment</td><td>Full reduction</td><td>Dipole result</td><td><span class="status paper-derivation">paper derivation</span></td></tr>
+          <tr><td>Chemical-potential and Compton bounds</td><td>Blackbody</td><td>Equations (4)-(6) and distortion limits</td><td><span class="status paper-derivation">paper derivation + formula retention</span></td></tr>
+          <tr><td>Imported cosmological conversion</td><td>Distortion limits</td><td>Energy-release interpretation</td><td><span class="status deferred">imported result</span></td></tr>
+          <tr><td>Deferred calibration detail</td><td>—</td><td>Calibrator deferral</td><td><span class="status deferred">deferred calculation</span></td></tr>
+          <tr><td>Complete scoped argument</td><td>All eight prior routes</td><td>Complete result</td><td><span class="status deduction">logical assembly</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Reduction · <code>full_data_reduction_route_is_semantically_realized</code></summary><div>Certifies setup, every declared reduction operation, and the calibrated pixel-spectrum result.</div></details>
+        <details><summary>Monopole detection · <code>monopole_detection_route_is_semantically_realized</code></summary><div>Certifies separation, uncertainty, robustness, interpretation, and detection.</div></details>
+        <details><summary>Blackbody · <code>blackbody_spectrum_route_is_semantically_realized</code></summary><div>Consumes the detected-monopole certificate, retains <code>linearFormula</code> from the checked calculation, and certifies the Planck fit and residual only after the result step consumes that formula.</div></details>
+        <details><summary>Temperature · <code>temperature_scale_route_is_semantically_realized</code></summary><div>Consumes reduction, detection, and blackbody certificates and certifies the recorded, systematics-qualified three-method CMBR estimate.</div></details>
+        <details><summary>Dipole · <code>dipole_analysis_route_is_semantically_realized</code></summary><div>Consumes full reduction and certifies the thermal dipole calculation.</div></details>
+        <details><summary>Distortions · <code>distortion_limit_route_is_semantically_realized</code></summary><div>Consumes the blackbody result, retains <code>distortionFormula</code> from the checked calculation, and certifies both distortion limits plus retained Galactic scope only after the result step consumes that formula.</div></details>
+        <details><summary>Energy release · <code>energy_release_interpretation_route_is_semantically_realized</code></summary><div>Reconstructs the distortion result, imported Wright conversion, and explicit interpretation calculation from checked premises.</div></details>
+        <details><summary>Scope · <code>qualified_scope_route_is_semantically_realized</code></summary><div>Independently certifies the external-calibrator deferral.</div></details>
+        <details><summary>Complete paper · <code>complete_paper_route_is_semantically_realized</code></summary><div>Consumes all eight substantive certificates and certifies the complete conjunction.</div></details>
+
+        <h3>Seven formal non-implications</h3>
+        <table><thead><tr><th>Available result</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Detected microwave monopole</td><td>Planck-spectrum fit</td><td><code>detected_monopole_does_not_supply_blackbody_fit</code></td></tr>
+          <tr><td>Recorded temperature assignment</td><td>Operational CMBR temperature when the Planck fit is absent</td><td><code>missing_blackbody_fit_excludes_recorded_cmbr_estimate</code></td></tr>
+          <tr><td>Small weighted blackbody residual</td><td>Removal of residual Galactic contamination</td><td><code>small_blackbody_residual_does_not_remove_galactic_qualification</code></td></tr>
+          <tr><td>Sub-50-ppm Planck residual fit</td><td>Exact blackbody equality</td><td><code>sub_fifty_ppm_residual_does_not_supply_exact_blackbody_equality</code></td></tr>
+          <tr><td>Named blackbody fit</td><td>Printed equation-(3) linear model</td><td><code>named_blackbody_fit_does_not_supply_equation_three</code></td></tr>
+          <tr><td>Named distortion limits</td><td>Printed equations (4)-(7)</td><td><code>named_distortion_limit_does_not_supply_equations_four_through_seven</code></td></tr>
+          <tr><td>Chemical-potential and Comptonization limits</td><td>Cosmological energy-release interpretation</td><td><code>distortion_limits_do_not_supply_energy_release_interpretation</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify the source map. <code>calculation_contracts_are_independent_hypotheses</code> keeps ten paper-local calculation contracts premise-free, while <code>result_steps_apply_exact_semantic_inputs</code> pins the two formula-retention steps and all eight result rules. <code>blackbody_and_distortion_routes_expose_section_six_formulas</code> checks that both formula claims are route outputs. Coverage reconstructs those exact atoms from <code>ClaimsHold</code>; route certificates establish availability only. <code>route_semantic_realization_is_exhaustive</code> covers all nine routes. Status audits preserve the imported interpretation in the energy-release result and the deferred calibrator account in the complete result.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>D. J. Fixsen et al., <em>The Cosmic Microwave Background Spectrum from the Full COBE FIRAS Data Set</em>, Astrophysical Journal 473 (1996), 576–587, astro-ph/9605054v1. All section and equation locators above are recorded in <code>SourceMap.lean</code>.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (62)</h3>
+            <p class="identifier-run"><code>linear_fit_source_formula_retains_equation_three</code><span aria-hidden="true"> · </span><code>distortion_source_formula_retains_equations_four_through_seven</code><span aria-hidden="true"> · </span><code>named_blackbody_fit_does_not_supply_equation_three</code><span aria-hidden="true"> · </span><code>named_distortion_limit_does_not_supply_equations_four_through_seven</code><span aria-hidden="true"> · </span><code>source_calibration_retains_band_sampling_and_absolute_bounds</code><span aria-hidden="true"> · </span><code>selected_band_does_not_make_internal_reference_an_absolute_calibrator</code><span aria-hidden="true"> · </span><code>source_temperature_methods_are_distinct_and_share_calibration</code><span aria-hidden="true"> · </span><code>source_confidence_label_does_not_license_independent_statistics</code><span aria-hidden="true"> · </span><code>method_values_do_not_establish_shared_frequency_calibration</code><span aria-hidden="true"> · </span><code>printed_confidence_numbers_do_not_establish_systematic_qualification</code><span aria-hidden="true"> · </span><code>dipole_method_interval_touches_but_does_not_equal_adopted_interval</code><span aria-hidden="true"> · </span><code>source_dipole_retains_beam_correction_and_rounded_systematics</code><span aria-hidden="true"> · </span><code>quoted_dipole_uncertainty_is_not_an_exact_quadrature_equality</code><span aria-hidden="true"> · </span><code>measured_dipole_does_not_supply_doppler_speed_without_conversion</code><span aria-hidden="true"> · </span><code>one_sigma_dipole_direction_is_not_the_reported_confidence_interval</code><span aria-hidden="true"> · </span><code>source_distortion_fits_have_separate_epochs_and_imported_conversions</code><span aria-hidden="true"> · </span><code>source_confidence_bounds_do_not_identify_distortion_epochs</code><span aria-hidden="true"> · </span><code>separate_confidence_bounds_do_not_license_a_joint_distortion_fit</code><span aria-hidden="true"> · </span><code>source_epoch_assignment_does_not_supply_imported_energy_conversion</code><span aria-hidden="true"> · </span><code>background_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>observation_setup_retains_printed_absolute_calibration_bounds</code><span aria-hidden="true"> · </span><code>firas_setup_realizes_shared_setup</code><span aria-hidden="true"> · </span><code>firas_setup_realizes_shared_selected_setup</code><span aria-hidden="true"> · </span><code>paper_inputs_make_shared_detection_route_applicable</code><span aria-hidden="true"> · </span><code>full_firas_analysis_realizes_structural_monopole_detection_explanation</code><span aria-hidden="true"> · </span><code>full_firas_inputs_realize_source_structural_monopole_detection_explanation</code><span aria-hidden="true"> · </span><code>full_firas_analysis_establishes_microwave_background_detection</code><span aria-hidden="true"> · </span><code>full_firas_analysis_exhibits_nonvacuous_shared_background_detection</code><span aria-hidden="true"> · </span><code>firas_measurement_realizes_selected_reference_calibration</code><span aria-hidden="true"> · </span><code>calibrated_monopole_realizes_controlled_experimental_detection</code><span aria-hidden="true"> · </span><code>established_monopole_realizes_every_shared_claim</code><span aria-hidden="true"> · </span><code>background_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>paper_routes_establish_grounded_monopole_detection</code><span aria-hidden="true"> · </span><code>grounded_monopole_detection_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>full_mission_inputs_establish_data_reduction</code><span aria-hidden="true"> · </span><code>detected_monopole_and_fit_retain_equation_three_linear_formula</code><span aria-hidden="true"> · </span><code>detected_monopole_and_fit_establish_blackbody_spectrum</code><span aria-hidden="true"> · </span><code>blackbody_result_retains_residual_fit_and_sub_fifty_ppm_bound</code><span aria-hidden="true"> · </span><code>blackbody_result_retains_equation_three_linear_fit_formula</code><span aria-hidden="true"> · </span><code>temperature_calculation_retains_three_printed_correlated_methods</code><span aria-hidden="true"> · </span><code>full_mission_temperature_functional_is_value_bearing</code><span aria-hidden="true"> · </span><code>recorded_cmbr_temperature_iff_shared_assignment</code><span aria-hidden="true"> · </span><code>recorded_estimate_and_faithfulness_establish_exact_cmbr_value</code><span aria-hidden="true"> · </span><code>calibrated_full_mission_records_cmbr_temperature_estimate</code><span aria-hidden="true"> · </span><code>temperature_calculation_and_recorded_estimate_establish_scale</code><span aria-hidden="true"> · </span><code>temperature_result_realizes_open_scoped_uncertainty_assessment</code><span aria-hidden="true"> · </span><code>dipole_analysis_retains_printed_beam_correction_and_speed_bridge</code><span aria-hidden="true"> · </span><code>blackbody_result_and_distortion_fits_retain_equations_four_through_seven</code><span aria-hidden="true"> · </span><code>blackbody_result_and_distortion_fits_establish_limits</code><span aria-hidden="true"> · </span><code>distortion_result_retains_equations_four_through_seven_formula</code><span aria-hidden="true"> · </span><code>distortion_result_retains_separate_source_redshift_epochs</code><span aria-hidden="true"> · </span><code>distortion_limits_and_imported_bridge_bound_energy_release</code><span aria-hidden="true"> · </span><code>energy_release_result_retains_epoch_dependent_wright_conversions</code><span aria-hidden="true"> · </span><code>recorded_estimate_does_not_depend_on_exact_physical_temperature</code><span aria-hidden="true"> · </span><code>complete_result_does_not_depend_on_exact_physical_temperature</code><span aria-hidden="true"> · </span><code>recorded_estimate_allows_a_distinct_physical_temperature</code><span aria-hidden="true"> · </span><code>independent_routes_establish_complete_fixsen_result</code><span aria-hidden="true"> · </span><code>sub_fifty_ppm_residual_does_not_supply_exact_blackbody_equality</code><span aria-hidden="true"> · </span><code>detected_monopole_does_not_supply_blackbody_fit</code><span aria-hidden="true"> · </span><code>missing_blackbody_fit_excludes_recorded_cmbr_estimate</code><span aria-hidden="true"> · </span><code>small_blackbody_residual_does_not_remove_galactic_qualification</code><span aria-hidden="true"> · </span><code>distortion_limits_do_not_supply_energy_release_interpretation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (12)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>full_data_reduction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>monopole_detection_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>blackbody_spectrum_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>temperature_scale_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>dipole_analysis_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>distortion_limit_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>energy_release_interpretation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>qualified_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_paper_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (10)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>energy_release_result_retains_imported_interpretation</code><span aria-hidden="true"> · </span><code>calculation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>blackbody_and_distortion_routes_expose_section_six_formulas</code><span aria-hidden="true"> · </span><code>complete_result_retains_deferred_calibrator_account</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (23)</h3>
+            <p class="identifier-run"><code>firasObservationSetup</code><span aria-hidden="true"> · </span><code>fullDataReductionCalculation</code><span aria-hidden="true"> · </span><code>fullDataReduction</code><span aria-hidden="true"> · </span><code>componentSeparationCalculation</code><span aria-hidden="true"> · </span><code>uncertaintyCalculation</code><span aria-hidden="true"> · </span><code>alternateAnalysisRobustnessCalculation</code><span aria-hidden="true"> · </span><code>monopoleDetectionCalculation</code><span aria-hidden="true"> · </span><code>microwaveBackgroundDetected</code><span aria-hidden="true"> · </span><code>blackbodySpectrumCalculation</code><span aria-hidden="true"> · </span><code>linearFitFormula</code><span aria-hidden="true"> · </span><code>blackbodySpectrum</code><span aria-hidden="true"> · </span><code>temperatureScaleCalculation</code><span aria-hidden="true"> · </span><code>temperatureScaleResult</code><span aria-hidden="true"> · </span><code>dipoleAnalysisCalculation</code><span aria-hidden="true"> · </span><code>dipoleAnalysis</code><span aria-hidden="true"> · </span><code>distortionLimitCalculation</code><span aria-hidden="true"> · </span><code>distortionFormula</code><span aria-hidden="true"> · </span><code>distortionLimits</code><span aria-hidden="true"> · </span><code>wrightInterpretationImported</code><span aria-hidden="true"> · </span><code>energyReleaseInterpretationCalculation</code><span aria-hidden="true"> · </span><code>energyReleaseInterpretation</code><span aria-hidden="true"> · </span><code>calibratorAccountDeferred</code><span aria-hidden="true"> · </span><code>completePaperResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (23)</h3>
+            <p class="identifier-run"><code>setup</code><span aria-hidden="true"> · </span><code>reductionCalculation</code><span aria-hidden="true"> · </span><code>reductionResult</code><span aria-hidden="true"> · </span><code>separationCalculation</code><span aria-hidden="true"> · </span><code>uncertaintyCalculation</code><span aria-hidden="true"> · </span><code>robustnessCalculation</code><span aria-hidden="true"> · </span><code>detectionCalculation</code><span aria-hidden="true"> · </span><code>detectionResult</code><span aria-hidden="true"> · </span><code>blackbodyCalculation</code><span aria-hidden="true"> · </span><code>linearFormula</code><span aria-hidden="true"> · </span><code>blackbodyResult</code><span aria-hidden="true"> · </span><code>temperatureCalculation</code><span aria-hidden="true"> · </span><code>temperatureResult</code><span aria-hidden="true"> · </span><code>dipoleCalculation</code><span aria-hidden="true"> · </span><code>dipoleResult</code><span aria-hidden="true"> · </span><code>distortionCalculation</code><span aria-hidden="true"> · </span><code>distortionFormula</code><span aria-hidden="true"> · </span><code>distortionResult</code><span aria-hidden="true"> · </span><code>importedInterpretation</code><span aria-hidden="true"> · </span><code>energyReleaseCalculation</code><span aria-hidden="true"> · </span><code>energyReleaseResult</code><span aria-hidden="true"> · </span><code>calibratorDeferred</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (23)</h3>
+            <p class="identifier-run"><code>stateSetup</code><span aria-hidden="true"> · </span><code>calculateDataReduction</code><span aria-hidden="true"> · </span><code>deriveDataReduction</code><span aria-hidden="true"> · </span><code>calculateComponentSeparation</code><span aria-hidden="true"> · </span><code>calculateUncertainty</code><span aria-hidden="true"> · </span><code>calculateAlternateRobustness</code><span aria-hidden="true"> · </span><code>calculateMonopoleDetection</code><span aria-hidden="true"> · </span><code>deriveMonopoleDetection</code><span aria-hidden="true"> · </span><code>calculateBlackbodyFit</code><span aria-hidden="true"> · </span><code>retainLinearFitFormula</code><span aria-hidden="true"> · </span><code>deriveBlackbodyResult</code><span aria-hidden="true"> · </span><code>calculateTemperatureScale</code><span aria-hidden="true"> · </span><code>deriveTemperatureResult</code><span aria-hidden="true"> · </span><code>calculateDipole</code><span aria-hidden="true"> · </span><code>deriveDipoleResult</code><span aria-hidden="true"> · </span><code>calculateDistortionLimits</code><span aria-hidden="true"> · </span><code>retainDistortionFormula</code><span aria-hidden="true"> · </span><code>deriveDistortionLimits</code><span aria-hidden="true"> · </span><code>importWrightInterpretation</code><span aria-hidden="true"> · </span><code>supplyEnergyReleaseInterpretationCalculation</code><span aria-hidden="true"> · </span><code>deriveEnergyReleaseResult</code><span aria-hidden="true"> · </span><code>retainCalibratorDeferral</code><span aria-hidden="true"> · </span><code>deriveCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (9)</h3>
+            <p class="identifier-run"><code>fullDataReduction</code><span aria-hidden="true"> · </span><code>monopoleDetection</code><span aria-hidden="true"> · </span><code>blackbodySpectrum</code><span aria-hidden="true"> · </span><code>temperatureScale</code><span aria-hidden="true"> · </span><code>dipoleAnalysis</code><span aria-hidden="true"> · </span><code>distortionLimits</code><span aria-hidden="true"> · </span><code>energyReleaseInterpretation</code><span aria-hidden="true"> · </span><code>qualifiedScope</code><span aria-hidden="true"> · </span><code>completePaper</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (9)</h3>
+            <p class="identifier-run"><code>calibratedFullMissionPipeline</code><span aria-hidden="true"> · </span><code>spatiallySeparatedRobustMonopole</code><span aria-hidden="true"> · </span><code>planckSpectrumAndResidual</code><span aria-hidden="true"> · </span><code>threeMethodTemperatureAssessment</code><span aria-hidden="true"> · </span><code>thermalDipoleAssessment</code><span aria-hidden="true"> · </span><code>chemicalPotentialAndComptonBounds</code><span aria-hidden="true"> · </span><code>importedCosmologicalConversion</code><span aria-hidden="true"> · </span><code>deferredCalibrationDetail</code><span aria-hidden="true"> · </span><code>completeScopedArgument</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="fullDataReduction">
+        <h3 data-route-field="identifier"><code>fullDataReduction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>calibratedFullMissionPipeline</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSetup</code>, <code>calculateDataReduction</code>, <code>deriveDataReduction</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>setup</code>, <code>reductionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="monopoleDetection">
+        <h3 data-route-field="identifier"><code>monopoleDetection</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>spatiallySeparatedRobustMonopole</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>fullDataReduction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateComponentSeparation</code>, <code>calculateUncertainty</code>, <code>calculateAlternateRobustness</code>, <code>calculateMonopoleDetection</code>, <code>deriveMonopoleDetection</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>detectionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="blackbodySpectrum">
+        <h3 data-route-field="identifier"><code>blackbodySpectrum</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>planckSpectrumAndResidual</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>monopoleDetection</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateBlackbodyFit</code>, <code>retainLinearFitFormula</code>, <code>deriveBlackbodyResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>linearFormula</code>, <code>blackbodyResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="temperatureScale">
+        <h3 data-route-field="identifier"><code>temperatureScale</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>threeMethodTemperatureAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>fullDataReduction</code>, <code>blackbodySpectrum</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateTemperatureScale</code>, <code>deriveTemperatureResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>temperatureResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="dipoleAnalysis">
+        <h3 data-route-field="identifier"><code>dipoleAnalysis</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>thermalDipoleAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>fullDataReduction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateDipole</code>, <code>deriveDipoleResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>dipoleResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="distortionLimits">
+        <h3 data-route-field="identifier"><code>distortionLimits</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>chemicalPotentialAndComptonBounds</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>blackbodySpectrum</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateDistortionLimits</code>, <code>retainDistortionFormula</code>, <code>deriveDistortionLimits</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>distortionFormula</code>, <code>distortionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="energyReleaseInterpretation">
+        <h3 data-route-field="identifier"><code>energyReleaseInterpretation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>importedCosmologicalConversion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>distortionLimits</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>importWrightInterpretation</code>, <code>supplyEnergyReleaseInterpretationCalculation</code>, <code>deriveEnergyReleaseResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>energyReleaseResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="qualifiedScope">
+        <h3 data-route-field="identifier"><code>qualifiedScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>deferredCalibrationDetail</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>retainCalibratorDeferral</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>calibratorDeferred</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completePaper">
+        <h3 data-route-field="identifier"><code>completePaper</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completeScopedArgument</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>fullDataReduction</code>, <code>monopoleDetection</code>, <code>blackbodySpectrum</code>, <code>temperatureScale</code>, <code>dipoleAnalysis</code>, <code>distortionLimits</code>, <code>energyReleaseInterpretation</code>, <code>qualifiedScope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>deriveCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into observational prose while preserving calibration, separation, uncertainty, robustness, the value-level Planck-plus-residual fit, Section 6 equations (3)-(7), the Table 4 foreground, 95-percent confidence qualification, nonexact blackbody scope, import, and deferral boundaries.<div class="footer-files"><a href="../../PhysicsLogic/Papers/FixsenEtAl1996.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/FixsenEtAl1996/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/FixsenEtAl1996/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-firas","label":"Setup: FIRAS","terms":["FIRAS observation setup","differential interferometer","near-null operation"]},
+      {"target":"concept-reduction","label":"Pipeline: data reduction","terms":["full-data reduction","full-mission reduction","calibrated pixel spectra"]},
+      {"target":"concept-monopole","label":"Detection: monopole","terms":["calibrated monopole detection","microwave monopole","detected microwave monopole"]},
+      {"target":"concept-blackbody","label":"Result: blackbody","terms":["blackbody spectrum","Planck-spectrum fit","Planck agreement"]},
+      {"target":"concept-temperature","label":"Assessment: temperature","terms":["three-method temperature","temperature scale","systematics-dominated temperature"]},
+      {"target":"concept-dipole","label":"Assessment: dipole","terms":["thermal dipole","dipole analysis","Doppler interpretation"]},
+      {"target":"concept-distortion","label":"Limits: distortions","terms":["distortion limits","chemical-potential limit","Comptonization limit"]},
+      {"target":"concept-energy","label":"Interpretation: energy release","terms":["energy-release interpretation","energy release","Wright conversion"]},
+      {"target":"concept-calibrator","label":"Scope: calibrator","terms":["deferred calibrator account","external-calibrator account","calibrator deferral"]},
+      {"target":"concept-grounding","label":"Bridge: grounding","terms":["theory–world grounding","theory-world grounding","physical sky"]},
+      {"target":"eq-instrument","label":"Equation 1: differential setup","terms":["internal reference","external calibrator"]},
+      {"target":"eq-reduction","label":"Equation 2: reduction chain","terms":["sorting and deglitching","barycenter correction","destriping"]},
+      {"target":"eq-separation","label":"Equation 3: component model","terms":["spatial-template decomposition","Galactic templates"]},
+      {"target":"eq-linear-fit","label":"Equation 4a: linear fit","terms":["equation (3)","temperature shift","distortion derivative","Galactic residual"]},
+      {"target":"eq-blackbody","label":"Equation 4: Planck fit","terms":["50 parts per million","weighted rms residual"]},
+      {"target":"eq-temperature","label":"Equation 5: temperature","terms":["2.728 ± 0.004 K","95% confidence"]},
+      {"target":"eq-dipole","label":"Equation 6: thermal dipole","terms":["Planck derivative","DMR agreement"]},
+      {"target":"eq-distortions","label":"Equation 7: distortion formulas","terms":["Bose-Einstein spectrum","chemical-potential derivative","Compton y","residual Galactic contamination"]},
+      {"target":"eq-energy","label":"Equation 8: cosmological conversion","terms":["post-Big-Bang energy release","imported conversion"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

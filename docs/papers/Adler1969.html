@@ -1,0 +1,1054 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Adler's 1969 axial-vector anomaly paper.">
+  <title>Axial-Vector Vertex in Spinor Electrodynamics — The Logical Anatomy of Adler's Anomaly</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 005</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Quantum field theory and anomalies</p>
+      <h1>Axial-Vector Vertex in Spinor Electrodynamics</h1>
+      <p class="subtitle">
+        The logical anatomy of the triangle anomaly and its five paper-local consequences
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> S. L. Adler</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.Adler1969</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Main conclusion</span>
+          <span class="meta-value">The vector-gauge-invariant triangle prescription adds a definite term to the axial divergence and invalidates the naive quantum Ward identity</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">6 routes · 1 central triangle calculation · 5 dependent consequences</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization first separates formal field-equation
+          identities from the exceptional closed fermion triangle. External-line
+          axial vertices obey the usual formal divergence and Ward identity,
+          but the two-photon triangle is superficially linearly divergent, so a
+          loop-momentum translation is not admissible. A selected
+          vector-gauge-invariant prescription produces an additional term in
+          both the current divergence and axial Ward identity. The retained
+          value package now distinguishes the expected equation (21) from the
+          actual equation (22), including its nonzero
+          8π² momentum–epsilon surface term, and keeps both the local
+          equation (30) and vertex equation (32). The quantum Ward identity
+          fails as a checked consequence of the retained equation-(22) term.
+          Five routes then retain distinct consequences.
+          Physical requirements uniquely select the anomalous prescription and
+          make anomaly removal physically inadmissible. The anomalous insertion
+          prevents naive multiplicative renormalization and leaves a
+          fourth-order axial-vertex divergence. In a local neutrino–lepton
+          process the triangle produces divergent corrections, while a
+          difference of lepton currents cancels the anomaly and restores the
+          modified process. In massless spinor electrodynamics, gamma-five
+          invariance and classical current conservation coexist with quantum
+          nonconservation; a modified gauge-invariant conserved generator may
+          nevertheless survive. Finally, the anomaly modifies the PCAC
+          relation and hence the neutral-pion two-photon decay prediction.
+          Appendix A equation (A11) describes the formal equation-of-motion
+          prediction, while equation (A22) describes a different actual
+          quantum divergence. Their nonzero electromagnetic difference is
+          established before any pion-decay approximation. The
+          decay estimate remains a controlled approximation, and the claim of
+          all-electromagnetic-orders exactness is retained only as an author
+          expectation.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement,
+        dependency, equation, qualifier, and source locator in this edition is
+        taken only from <code>Adler1969.lean</code>,
+        <code>Adler1969/SourceMap.lean</code>, and
+        <code>Adler1969/Coverage.lean</code>.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#formal-vs-loop">2 · Triangle anomaly</a>
+      <a href="#prescription">3 · Prescription</a>
+      <a href="#renormalization">4 · Renormalization</a>
+      <a href="#neutrino">5 · Neutrino process</a>
+      <a href="#massless">6 · Massless symmetry</a>
+      <a href="#pcac">7 · Modified PCAC</a>
+      <a href="#boundaries">8 · Boundaries</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>The triangle anomaly is central; the later routes are not interchangeable</h2>
+        </div>
+
+        <p class="lead dropcap">
+          The source map designates the triangle result—not the PCAC estimate,
+          generator construction, or all-orders claim—as the paper’s main
+          conclusion. Every later route consumes the triangle certificate but
+          adds its own physical setup and calculation. This architecture keeps
+          consequences from being smuggled into the anomaly itself.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary">
+            <strong>Triangle and Ward-identity route</strong>
+            <span>formal external-line identity · linearly divergent closed loop · inadmissible momentum shift · vector-gauge-invariant prescription · value-level equations (21)–(22), (30), and (32)</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-columns">
+            <div class="route-branch">
+              <div class="route-node entropy">
+                <strong>Physical prescription</strong>
+                <span>vector gauge invariance · real-photon spin · heavy-fermion decoupling · unique anomalous choice</span>
+              </div>
+              <div class="route-node mode">
+                <strong>Renormalization</strong>
+                <span>logarithmically divergent insertion · no naive multiplicative renormalization · fourth-order vertex divergence</span>
+              </div>
+              <div class="route-node extension">
+                <strong>Neutrino scattering</strong>
+                <span>local current-current divergence · cancellation in a lepton-current difference</span>
+              </div>
+            </div>
+            <div class="route-branch">
+              <div class="route-node entropy">
+                <strong>Massless symmetry</strong>
+                <span>gamma-five invariant Lagrangian · classical conservation · quantum nonconservation · modified conserved generator</span>
+              </div>
+              <div class="route-node mode">
+                <strong>Modified PCAC</strong>
+                <span>usual relation invalidated · anomaly-modified relation · changed two-photon decay prediction</span>
+              </div>
+            </div>
+          </div>
+          <figcaption id="route-caption">
+            Figure 1. The six source-mapped routes. Each consequence depends
+            directly on the triangle route, but none of the five consequence
+            routes depends on another consequence route.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic status of the crucial steps</caption>
+          <thead><tr><th>Step</th><th>Status retained in the source map</th></tr></thead>
+          <tbody>
+            <tr><td>Formal external-line divergence and Ward identity</td><td><span class="status paper-derivation">paper derivation</span></td></tr>
+            <tr><td>Triangle regulator and loop calculation</td><td><span class="status paper-derivation">imported calculation</span></td></tr>
+            <tr><td>Bridge from the regulator result to anomalous divergence</td><td><span class="status principle">physical interpretation principle</span></td></tr>
+            <tr><td>Physical prescription requirements</td><td><span class="status principle">physical requirements</span></td></tr>
+            <tr><td>Renormalization and neutrino consequences</td><td><span class="status paper-derivation">paper calculations</span></td></tr>
+            <tr><td>Massless current-anomaly identification</td><td><span class="status principle">explicit anomaly criterion</span></td></tr>
+            <tr><td>Formal versus quantum PCAC divergence</td><td><span class="status paper-derivation">paper derivation; no decay approximation</span></td></tr>
+            <tr><td>Neutral-pion decay estimate</td><td><span class="status approximation">controlled approximation</span></td></tr>
+            <tr><td>Exactness to all electromagnetic orders</td><td><span class="status expectation">author expectation</span></td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note">
+          <h3>What Lean checks</h3>
+          <p>
+            Lean checks that the declared regulator outputs, physical bridges,
+            prescription requirements, renormalization calculations,
+            process-specific calculations, symmetry reductions, and PCAC
+            calculations produce exactly the advertised conclusions. It also
+            checks that equation (30) retains its mass term,
+            α<sub>0</sub>/(4π) coefficient, four-index epsilon contraction, and
+            normal-ordered field-strength product, and that the triangle result
+            actually consumes that formula. It does
+            not perform the loop integrals, regulator analysis, asymptotic
+            estimates, or decay-amplitude calculation.
+          </p>
+        </div>
+      </section>
+
+      <section id="formal-vs-loop">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>Formal field equations miss the singular closed-loop contribution</h2>
+        </div>
+
+        <p class="lead">
+          In perturbative spinor electrodynamics, an axial vertex attached to
+          an external fermion line obeys the usual formal divergence equation
+          and axial Ward identity. The closed two-photon triangle is a different
+          object: it is superficially linearly divergent, and translating the
+          loop momentum is not an admissible algebraic step.
+        </p>
+
+        <div class="two-column">
+          <article class="argument-rail" id="concept-formal-identity" data-concept-definition>
+            <h3>External-line identity</h3>
+            <div class="legend"><span class="status paper-derivation">formal calculation</span></div>
+            <p>
+              The axial vertex is attached to an external line, not a closed
+              loop. Formal equation-of-motion manipulation yields the usual
+              divergence and Ward identity.
+            </p>
+          </article>
+          <article class="argument-rail" id="concept-triangle-loop" data-concept-definition>
+            <h3>Closed triangle</h3>
+            <div class="legend"><span class="status paper-derivation">regulator calculation</span></div>
+            <p>
+              The axial vertex sits on a closed loop with two photon legs. Its
+              linear divergence makes loop-momentum routing prescription
+              dependent.
+            </p>
+          </article>
+        </div>
+
+        <div class="equation" id="eq-formal-identity">
+          external-line calculation:
+          &nbsp;&nbsp;
+          ∂·J<sub>5</sub> = D<sub>formal</sub>,
+          &nbsp;&nbsp;
+          W<sub>5,formal</sub> = 0.
+          <span class="condition">schematic notation for the Lean “usual divergence” and formal Ward-identity relations</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>
+          The selected prescription evaluates the exceptional loop while
+          preserving vector gauge invariance. Its exact proposition-valued
+          output is an additional term that appears both in the current
+          divergence and in the axial Ward identity.
+        </p>
+
+        <div class="equation" id="eq-triangle-ward">
+          expected (21):
+          &nbsp;&nbsp;
+          −(k<sub>1</sub>+k<sub>2</sub>)<sup>μ</sup>
+          R<sub>σρμ</sub>
+          = 2m<sub>0</sub>R<sub>σρ</sub>,
+          <br>
+          actual (22):
+          &nbsp;&nbsp;
+          −(k<sub>1</sub>+k<sub>2</sub>)<sup>μ</sup>
+          R<sub>σρμ</sub>
+          = 2m<sub>0</sub>R<sub>σρ</sub>
+          + 8π<sup>2</sup>k<sub>1</sub><sup>α</sup>
+          k<sub>2</sub><sup>β</sup>ε<sub>αβσρ</sub>,
+          <br>
+          nonzero surface term
+          &nbsp;&nbsp;⇒&nbsp;&nbsp;
+          expected equation (21) cannot hold.
+          <span class="condition"><code>equation_twenty_two_blocks_expected_equation_twenty_one</code>; original p. 2429</span>
+          <span class="eqno">(2a)</span>
+        </div>
+
+        <div class="equation" id="eq-anomalous-divergence">
+          ∂<sub>μ</sub>j<sub>5</sub><sup>μ</sup>(x)
+          = 2 i m<sub>0</sub> j<sub>5</sub>(x)
+          + [α<sub>0</sub>/(4π)]
+          :F<sub>μν</sub>(x)F<sub>στ</sub>(x):
+          ε<sup>μνστ</sup>,
+          <br>
+          (p−p′)<sup>μ</sup>Γ<sub>μ</sub><sup>5</sup>
+          = 2m<sub>0</sub>Γ<sup>5</sup>
+          − i[α<sub>0</sub>/(4π)]F̄
+          + S<sub>F</sub>′(p)<sup>−1</sup>γ<sub>5</sub>
+          + γ<sub>5</sub>S<sub>F</sub>′(p′)<sup>−1</sup>,
+          <br>W<sub>5,quantum</sub> contains the anomalous term,
+          &nbsp;&nbsp;
+          W<sub>5,quantum</sub> ≠ 0.
+          <span class="condition">equations (30) and (32) are retained as value-level propositions; the loop integration establishing them remains imported</span>
+          <span class="eqno">(2b)</span>
+        </div>
+
+        <div class="proof-chain" aria-label="Triangle anomaly inference">
+          <div class="proof-step">
+            <span class="eyebrow">singular graph</span>
+            <strong>Two-photon triangle is linearly divergent</strong>
+            <p>A loop-momentum translation is not admissible.</p>
+          </div>
+          <div class="chain-arrow" aria-hidden="true">→</div>
+          <div class="proof-step">
+            <span class="eyebrow">physical prescription</span>
+            <strong>Preserve vector gauge invariance</strong>
+            <p>The regulated diagram produces the selected extra term.</p>
+          </div>
+          <div class="chain-arrow" aria-hidden="true">→</div>
+          <div class="proof-step">
+            <span class="eyebrow">quantum identity</span>
+            <strong>Divergence and axial Ward identity are modified</strong>
+            <p>The naive formal identity is not the quantum result.</p>
+          </div>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title">
+            <span>Established triangle anomaly</span>
+            <span class="status deduction">Lean checked</span>
+          </div>
+          <p>
+            From perturbative setup, formal identity calculation, triangle
+            calculation, the divergence bridge, and the projected equation
+            (30), Lean constructs
+            <code>EstablishedTriangleAnomaly</code>: the formal result, the
+            exceptional loop data, the extra divergence and Ward terms, and
+            failure of the quantum Ward identity. The result retains equation
+            (30) through <code>triangle_anomaly_retains_equation_thirty</code>
+            and the full selected equations-(21)–(22), (30), and (32) package
+            through <code>triangle_anomaly_retains_selected_triangle_ward_formula</code>.
+            A named anomalous-term relation or named triangle calculation
+            alone cannot reconstruct these formulas.
+          </p>
+          <span class="source-anchor"><code>triangle_diagram_modifies_divergence_and_ward_identity</code></span>
+        </div>
+
+        <details class="audit-disclosure">
+          <summary>
+            <span class="audit-kicker">Formal audit</span>
+            <strong>Exact triangle-route inputs and outputs</strong>
+          </summary>
+          <div class="audit-content">
+            <ol class="assumption-list">
+              <li><code>PerturbativeSetup</code> selects perturbative spinor electrodynamics.</li>
+              <li><code>FormalIdentityCalculation</code> records the external-line diagram and its formal identities.</li>
+              <li><code>TriangleLoopCalculation</code> records loop closure, two photon legs, linear divergence, inadmissible momentum translation, vector-gauge-invariant prescription, and produced term.</li>
+              <li><code>TriangleDivergenceBridge</code> interprets that term as modifying the divergence and Ward identity while retaining the selected equations-(21)–(22), (30), and (32) package.</li>
+              <li><code>TriangleWardFormulaReadout</code> keeps the expected equation (21), actual equation (22), explicit momentum–epsilon contraction, and equation (32) vertex terms tied to the selected triangle and prescription.</li>
+              <li><code>equationThirtyAnomalousDivergenceValueAt</code> retains the mass term and epsilon-contracted normal-ordered field-strength product.</li>
+            </ol>
+            <span class="source-anchor">journal pp. 2426–2430 · equations (4)–(7), (12)–(22), (30), and (32)</span>
+          </div>
+        </details>
+      </section>
+
+      <section id="prescription">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>The anomaly cannot be removed while keeping the selected physical requirements</h2>
+        </div>
+
+        <p class="lead">
+          A superficially divergent triangle allows prescriptions, but the
+          paper does not treat them as physically equivalent. Vector gauge
+          invariance, the real-photon spin constraint, and heavy-fermion
+          decoupling select the admissible prescription.
+        </p>
+
+        <div class="postulate-grid">
+          <article class="postulate" id="concept-vector-gauge" data-concept-definition>
+            <span class="pnum">V</span>
+            <h3>Vector gauge invariance</h3>
+            <p>The selected triangle prescription preserves the vector-current gauge constraint.</p>
+          </article>
+          <article class="postulate" id="concept-photon-spin" data-concept-definition>
+            <span class="pnum">γ</span>
+            <h3>Real-photon spin</h3>
+            <p>The prescription satisfies the physical angular-momentum restriction for real photons.</p>
+          </article>
+          <article class="postulate" id="concept-heavy-decoupling" data-concept-definition>
+            <span class="pnum">M</span>
+            <h3>Heavy-fermion decoupling</h3>
+            <p>The heavy-fermion limit decouples as required.</p>
+          </article>
+          <article class="postulate">
+            <span class="pnum">1</span>
+            <h3>Unique physical choice</h3>
+            <p>The calculation selects one physically admissible prescription satisfying all three requirements.</p>
+          </article>
+        </div>
+
+        <div class="equation" id="eq-prescription-selection">
+          vector gauge invariance
+          ∧ real-photon spin
+          ∧ heavy-fermion decoupling
+          &nbsp;⟹&nbsp;
+          unique physically admissible prescription.
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="equation" id="eq-anomaly-tradeoff">
+          prescription removes 𝒜
+          &nbsp;⟹&nbsp;
+          prescription is not physically admissible.
+          <span class="condition">the anomaly-removing choice violates the selected physical requirements</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title">
+            <span>Physical prescription-uniqueness theorem</span>
+            <span class="status deduction">Lean checked</span>
+          </div>
+          <p>
+            Given the triangle calculation, physical requirements, uniqueness
+            calculation, and anomaly-removal tradeoff, Lean establishes that
+            the selected anomalous prescription is physically admissible and
+            unique, while every anomaly-removing prescription is inadmissible.
+          </p>
+          <span class="source-anchor"><code>physical_requirements_uniquely_select_anomalous_prescription</code></span>
+        </div>
+
+        <p class="precision-note">
+          This is not a claim that no algebraic prescription can move or cancel
+          an anomalous term. It is a physical-selection result: removing the
+          term costs at least one of the requirements encoded by
+          <code>PrescriptionRequirements</code>.
+        </p>
+      </section>
+
+      <section id="renormalization">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>The anomalous insertion blocks naive axial-vertex renormalization</h2>
+        </div>
+
+        <p class="lead">
+          The renormalization route adds a specific calculation: the correction
+          associated with the anomalous term is logarithmically divergent. The
+          available constant pseudoscalar counterterms do not absorb its
+          momentum dependence.
+        </p>
+
+        <div class="equation" id="eq-renormalization-chain">
+          logarithmically divergent 𝒜 insertion
+          &nbsp;⟹&nbsp;
+          ∂·J<sub>5</sub> not naively multiplicatively renormalizable
+          &nbsp;⟹&nbsp;
+          axial vertex not finite after external wave-function renormalization.
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="equation" id="eq-fourth-order">
+          Γ<sub>5</sub> retains a divergence at perturbative order 4.
+          <span class="condition">exact order recorded by <code>VertexRenormalizationCalculation</code></span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title">
+            <span>Anomalous renormalization theorem</span>
+            <span class="status deduction">Lean checked</span>
+          </div>
+          <p>
+            The established triangle anomaly, logarithmically divergent
+            insertion, divergence-renormalization calculation, and
+            vertex-renormalization calculation jointly establish failure of
+            naive multiplicative renormalization, failure of external-line
+            wave-function renormalization to make the vertex finite, and the
+            fourth-order divergence.
+          </p>
+          <span class="source-anchor"><code>anomalous_divergence_blocks_naive_vertex_renormalization</code></span>
+        </div>
+
+        <details class="audit-disclosure">
+          <summary>
+            <span class="audit-kicker">Formal audit</span>
+            <strong>What is imported rather than calculated by Lean</strong>
+          </summary>
+          <div class="audit-content">
+            <p>
+              <code>RenormalizationSetup</code>,
+              <code>DivergenceRenormalizationCalculation</code>, and
+              <code>VertexRenormalizationCalculation</code> are explicit
+              proposition-valued inputs. Lean checks their downstream
+              conjunction; it does not evaluate the logarithmic insertion or
+              construct the counterterm analysis.
+            </p>
+            <span class="source-anchor">journal pp. 2430–2432 · equations (37)–(41)</span>
+          </div>
+        </details>
+      </section>
+
+      <section id="neutrino">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>A local neutrino–lepton process diverges, while a current difference cancels the anomaly</h2>
+        </div>
+
+        <p class="lead">
+          In a local current-current description of elastic neutrino–lepton
+          scattering, the charged-lepton axial current can couple to the
+          triangle. The process-specific loop calculation then makes the
+          radiative corrections nonfinite at fourth order.
+        </p>
+
+        <div class="equation" id="eq-neutrino-divergence">
+          established triangle anomaly
+          ∧ local current-current process
+          &nbsp;—[loop calculation]→&nbsp;
+          triangle couples to process
+          ∧ corrections not finite at order 4.
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>
+          A distinct process uses a difference of lepton currents. Its
+          imported calculation states that the anomalous contributions cancel;
+          that cancellation is the premise from which all-orders finiteness of
+          the modified process follows.
+        </p>
+
+        <div class="equation" id="eq-lepton-cancellation">
+          anomaly cancels between selected lepton currents
+          &nbsp;⟹&nbsp;
+          modified process finite to all orders.
+          <span class="condition">process-specific cancellation, not disappearance of the triangle anomaly itself</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="two-column">
+          <div class="theorem-box">
+            <div class="theorem-title"><span>Local-process divergence</span><span class="status deduction">Lean checked</span></div>
+            <p>The triangle graph couples to the original local process and its fourth-order radiative corrections are not finite.</p>
+            <span class="source-anchor"><code>triangle_graph_makes_local_neutrino_lepton_corrections_diverge</code></span>
+          </div>
+          <div class="theorem-box">
+            <div class="theorem-title"><span>Modified-process cancellation</span><span class="status deduction">Lean checked</span></div>
+            <p>The supplied lepton-current cancellation establishes all-orders finiteness of the anomaly-cancelling process.</p>
+            <span class="source-anchor"><code>anomaly_cancellation_restores_the_modified_process</code></span>
+          </div>
+        </div>
+
+        <p class="precision-note">
+          Cancellation in the current difference does not refute the central
+          anomaly result. It changes the process-level combination of currents
+          so that their anomalous terms cancel.
+        </p>
+      </section>
+
+      <section id="massless">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>Gamma-five invariance does not guarantee quantum-current conservation</h2>
+        </div>
+
+        <p class="lead">
+          In the massless regime, the Lagrangian is gamma-five invariant and
+          the classical Noether connection applies, giving a classically
+          conserved axial current. Reducing the established triangle equation
+          to zero mass supplies quantum nonconservation.
+        </p>
+
+        <div class="equation" id="eq-massless-mismatch">
+          gamma-five invariant Lagrangian
+          ∧ classical Noether current conserved
+          ∧ triangle reduction
+          &nbsp;⟹&nbsp;
+          quantum axial current not conserved.
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="equation" id="eq-current-anomaly">
+          classical conservation
+          ∧ quantum nonconservation
+          &nbsp;—[anomaly criterion]→&nbsp;
+          axial current has a quantum anomaly.
+          <span class="eqno">(10)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title">
+            <span>Massless symmetry/current mismatch</span>
+            <span class="status deduction">Lean checked</span>
+          </div>
+          <p>
+            The triangle result, massless setup, and reduction calculation
+            establish <code>MasslessAnomalyCalculation</code>. With
+            <code>CurrentAnomalyIdentification</code>, the paper-local result
+            realizes the shared quantum-current-anomaly framework and is
+            grounded in massless spinor electrodynamics.
+          </p>
+          <p>
+            The ordinary structural explanation records that complete route.
+            The source-sensitive explanation additionally retains the typed
+            <code>vectorGaugeInvariantTriangleAndMasslessGammaFiveReduction</code>
+            derivation through
+            <code>adlerQuantumCurrentAnomalyDerivationObtains</code>. It
+            reconstructs the triangle anomaly and massless reduction from the
+            paper inputs rather than consuming an already-established shared
+            endpoint.
+          </p>
+          <span class="source-anchor"><code>gamma_five_invariance_does_not_conserve_the_quantum_current</code> · <code>massless_anomaly_inputs_realize_structural_quantum_current_anomaly_explanation</code> · <code>vector_gauge_invariant_triangle_inputs_realize_source_structural_quantum_current_anomaly_explanation</code> · <code>massless_anomaly_establishes_grounded_quantum_current_anomaly</code></span>
+        </div>
+
+        <h3>Current conservation and generator conservation are different claims</h3>
+        <p>
+          A further calculation constructs a modified gamma-five generator.
+          The Lean conclusion retains all three facts simultaneously: the
+          original quantum current is not conserved, a modified conserved
+          generator exists, and that generator is gauge invariant.
+        </p>
+
+        <div class="equation" id="eq-modified-generator">
+          ¬ conservation(J<sub>5,quantum</sub>)
+          &nbsp;∧&nbsp;
+          existence(Q<sub>5,modified</sub>)
+          &nbsp;∧&nbsp;
+          gauge invariance(Q<sub>5,modified</sub>).
+          <span class="eqno">(11)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Modified-generator theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>An anomalous local current can coexist with the separately constructed conserved, gauge-invariant generator.</p>
+          <span class="source-anchor"><code>anomalous_current_can_coexist_with_modified_conserved_generator</code></span>
+        </div>
+      </section>
+
+      <section id="pcac">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>The anomaly modifies PCAC and changes the two-photon decay prediction</h2>
+        </div>
+
+        <p class="lead">
+          The PCAC route selects the sigma-model setup and equation (A11) as
+          a formal equation-of-motion prediction. The triangle anomaly then
+          supplies equation (A22) for the distinct actual quantum divergence.
+          Because the retained electromagnetic term is nonzero, the formal
+          and physical divergence values provably differ.
+        </p>
+
+        <div class="equation" id="eq-modified-pcac">
+          (&part;<sub>&mu;</sub>j<sup>5</sup><sub>&mu;</sub>)<sub>formal</sub>
+          = (&mu;<sub>0</sub><sup>2</sup>/f<sub>0</sub>)&phi;
+          <br>
+          (&part;<sub>&mu;</sub>j<sup>5</sup><sub>&mu;</sub>)<sub>quantum</sub>
+          = (&mu;<sub>0</sub><sup>2</sup>/f<sub>0</sub>)&phi;
+          + (&alpha;<sub>0</sub>/4&pi;)F<sup>&xi;&sigma;</sup>F<sup>&tau;&rho;</sup>&epsilon;<sub>&xi;&sigma;&tau;&rho;</sub>,
+          <br>
+          anomaly contribution &ne; 0
+          &nbsp;&Longrightarrow;&nbsp;
+          divergence<sub>quantum</sub> &ne; divergence<sub>formal</sub>.
+          <span class="condition"><code>EquationsAElevenAndATwentyTwoPCACFormulaAt</code> · <code>PCACAnomalyContributionNonzero</code> · <code>FormalAndQuantumPCACDivergencesDiffer</code></span>
+          <span class="eqno">(12)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title">
+            <span>The anomaly-corrected divergence differs before decay extrapolation</span>
+            <span class="status deduction">Lean checked; no approximation</span>
+          </div>
+          <p>
+            The triangle anomaly, formal PCAC setup, and modified-PCAC
+            calculation suffice to prove that the actual quantum divergence
+            differs from its formal equation-of-motion prediction. An
+            inhabited readout has formal divergence 6, quantum divergence 8,
+            and electromagnetic anomaly contribution 2. The independent source
+            claim has neither the decay calculation nor its controlled
+            approximation among its dependencies.
+          </p>
+          <span class="source-anchor"><code>nonzero_pcac_anomaly_separates_formal_and_quantum_divergences</code> · <code>modified_pcac_calculation_proves_distinct_quantum_divergence</code> · <code>pcac_divergence_mismatch_is_independent_of_decay_approximation</code></span>
+        </div>
+
+        <p>
+          A separate decay calculation and smooth extrapolation then map the
+          modified equation to a changed neutral-pion two-photon decay
+          prediction and reasonable agreement with experiment.
+        </p>
+
+        <div class="equation" id="eq-two-photon-decay">
+          PCAC<sub>modified</sub>[𝒜]
+          &nbsp;—[controlled decay calculation]→&nbsp;
+          changed π<sup>0</sup>→γγ prediction
+          &nbsp;∧&nbsp;
+          agreement with experiment.
+          <span class="condition">the decay-amplitude step remains a controlled approximation</span>
+          <span class="eqno">(13)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title">
+            <span>Modified-PCAC decay theorem</span>
+            <span class="status approximation">contains controlled approximation</span>
+          </div>
+          <p>
+            From the triangle anomaly, PCAC setup, modified-PCAC calculation,
+            and two-photon decay calculation, Lean establishes the modified
+            equation, both Appendix A formulas over distinct divergence
+            readouts, a nonzero anomaly, the proved formal-versus-quantum
+            mismatch, invalidity of the usual relation, changed prediction,
+            and agreement statement.
+          </p>
+          <span class="source-anchor"><code>pcac_setup_retains_equation_a_eleven</code> · <code>modified_pcac_calculation_retains_equation_a_twenty_two</code> · <code>modified_pcac_changes_the_two_photon_decay_prediction</code> · <code>modified_pcac_decay_result_retains_appendix_a_formulas</code> · <code>modified_pcac_decay_result_retains_distinct_quantum_divergence</code></span>
+        </div>
+
+        <div class="logic-note warning">
+          <h3>The all-orders statement has a different status</h3>
+          <p>
+            The source map records the note-added claim that the anomaly
+            equation is exact to all electromagnetic orders as an
+            <span class="status expectation">author expectation</span>. It is a
+            separate output of the PCAC route and is not used to convert the
+            controlled decay calculation into an exact theorem.
+          </p>
+        </div>
+      </section>
+
+      <section id="boundaries">
+        <div class="section-head">
+          <span class="section-number">08</span>
+          <h2>What the formalization refuses to collapse</h2>
+        </div>
+
+        <div class="scope-grid">
+          <article class="scope-box applies">
+            <h3>Established</h3>
+            <p>The selected triangle prescription produces the anomalous term and modifies the divergence and axial Ward identity.</p>
+          </article>
+          <article class="scope-box unresolved">
+            <h3>Qualified</h3>
+            <p>The decay rate uses a controlled approximation; all-orders exactness is an author expectation.</p>
+          </article>
+          <article class="scope-box excluded">
+            <h3>Not inferred</h3>
+            <p>That every algebraic prescription is identical, that anomaly cancellation removes the underlying triangle, or that a conserved modified generator restores current conservation.</p>
+          </article>
+        </div>
+
+        <table>
+          <caption class="table-caption">Key distinctions carried through the Lean routes</caption>
+          <thead><tr><th>Distinction</th><th>Why it matters</th></tr></thead>
+          <tbody>
+            <tr><td>Formal field identity vs regulated loop</td><td>The singular triangle invalidates an otherwise tempting equation-of-motion manipulation.</td></tr>
+            <tr><td>Prescription freedom vs physical admissibility</td><td>Anomaly removal violates the selected physical requirements.</td></tr>
+            <tr><td>Vector Ward identity vs real-photon spin vs heavy-fermion decoupling</td><td>Each prescription restriction has its own inhabited countermodel and cannot replace the others.</td></tr>
+            <tr><td>Formal PCAC divergence vs actual quantum divergence</td><td>A nonzero field-strength anomaly makes the values genuinely different; identifying them would force the anomaly to vanish.</td></tr>
+            <tr><td>Anomaly-corrected divergence vs decay estimate</td><td>The divergence mismatch is a checked paper deduction independent of the later controlled approximation.</td></tr>
+            <tr><td>Anomalous current vs modified generator</td><td>Generator conservation does not imply conservation of the original local current.</td></tr>
+            <tr><td>Underlying anomaly vs process cancellation</td><td>A lepton-current difference can cancel anomalous terms without erasing the central triangle result.</td></tr>
+            <tr><td>Controlled decay estimate vs all-orders expectation</td><td>The two claims have different epistemic origins.</td></tr>
+            <tr><td>Technical anomaly vs physical grounding</td><td>The shared framework is separately tied to massless spinor electrodynamics and the selected axial current.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note">
+          <h3>Shared anomaly framework</h3>
+          <p>
+            <code>toQuantumCurrentAnomalyContext</code> fixes the selected system
+            to the massless regime and the selected symmetry to the axial
+            current. The output-led anomaly result directly retains the
+            selected classical setup, quantum calculation, failed conservation,
+            and anomaly identification, then reconstructs its bridge and
+            criterion. <code>massless_current_model_inputs_establish_theory_model_grounding</code>
+            separately grounds the classical-current setup in massless spinor
+            electrodynamics before those quantum outputs are supplied.
+          </p>
+        </div>
+      </section>
+
+      <div class="appendix-break" role="separator" aria-label="Appendices">
+        <span>Appendices</span>
+      </div>
+
+      <section id="concept-guide" class="appendix-section" data-concept-definition>
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Linked concepts and notation</h2>
+        </div>
+
+        <p class="concept-intro">
+          Linked terms in the article lead to their controlling paper-local
+          definition, equation, or route. No external anomaly glossary is used.
+        </p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-axial-current">
+            <h3>Axial current</h3>
+            <p>The selected current whose formal divergence, quantum divergence, massless conservation status, and anomaly identification are tracked separately.</p>
+            <span class="source-anchor"><code>axialCurrent</code> · <code>CurrentAnomalyIdentification</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-ward-identity">
+            <h3>Axial Ward identity</h3>
+            <p>The formal identity holds for the external-line calculation; the anomalous term appears in the quantum identity and makes it fail.</p>
+            <span class="source-anchor"><code>FormalIdentityCalculation</code> · <code>TriangleDivergenceBridge</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-linear-divergence">
+            <h3>Linear divergence and momentum routing</h3>
+            <p>The triangle is superficially linearly divergent, so a translation of its loop momentum is explicitly not admissible.</p>
+            <span class="source-anchor"><code>TriangleLoopCalculation</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-anomalous-term">
+            <h3>Anomalous term 𝒜</h3>
+            <p>The paper-local extra term produced by the selected prescription and inserted into both the current divergence and Ward identity.</p>
+            <span class="source-anchor"><code>anomalousTerm</code> · <code>EstablishedTriangleAnomaly</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-physical-prescription">
+            <h3>Physical triangle prescription</h3>
+            <p>The unique prescription satisfying vector gauge invariance, real-photon spin, and heavy-fermion decoupling.</p>
+            <span class="source-anchor"><code>EstablishedPrescriptionUniqueness</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-vertex-renormalization">
+            <h3>Axial-vertex renormalization</h3>
+            <p>The anomaly-related insertion prevents the naive divergence renormalization and leaves the fourth-order axial vertex divergent.</p>
+            <span class="source-anchor"><code>VertexRenormalizationCalculation</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-current-cancellation">
+            <h3>Lepton-current cancellation</h3>
+            <p>A process-specific difference of currents whose anomalous terms cancel, restoring all-orders finiteness for that modified process.</p>
+            <span class="source-anchor"><code>LeptonDifferenceCancellationCalculation</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-massless-anomaly">
+            <h3>Massless current anomaly</h3>
+            <p>Gamma-five invariance and classical axial-current conservation coexist with quantum nonconservation in massless spinor electrodynamics.</p>
+            <span class="source-anchor"><code>MasslessAnomalyCalculation</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-modified-generator">
+            <h3>Modified conserved generator</h3>
+            <p>A separately calculated gauge-invariant generator that remains conserved even though the original quantum current does not.</p>
+            <span class="source-anchor"><code>ModifiedGeneratorCalculation</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-pcac">
+            <h3>Modified PCAC</h3>
+            <p>The sigma-model low-energy relation after inclusion of the anomalous term; it replaces the usual PCAC equation for the selected decay argument.</p>
+            <span class="source-anchor"><code>ModifiedPCACCalculation</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-decay-estimate">
+            <h3>Two-photon decay estimate</h3>
+            <p>The controlled calculation mapping modified PCAC to a changed neutral-pion two-photon prediction and an agreement statement.</p>
+            <span class="source-anchor"><code>TwoPhotonDecayCalculation</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-all-orders">
+            <h3>All-orders qualification</h3>
+            <p>The author’s note-added expectation that the anomalous divergence equation is exact to all electromagnetic orders.</p>
+            <span class="source-anchor"><code>anomalyEquationExactToAllElectromagneticOrdersAt</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-grounding">
+            <h3>Theory/model/world grounding</h3>
+            <p>The exact shared current-anomaly model is separately interpreted and grounded in massless spinor electrodynamics and the selected massless regime.</p>
+            <span class="source-anchor"><code>massless_anomaly_establishes_grounded_quantum_current_anomaly</code></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares six routes and thirty-one semantic atoms. Coverage
+          interprets every atom through <code>AxialVertexFramework</code> and
+          supplies a checked semantic certificate for every declared route.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Dependency</th><th>Declared outputs</th></tr></thead>
+          <tbody>
+            <tr><td>Triangle and Ward identity</td><td>—</td><td>Triangle calculation, equation (30), and established triangle anomaly</td></tr>
+            <tr><td>Prescription uniqueness</td><td>Triangle</td><td>Physically unique anomalous prescription</td></tr>
+            <tr><td>Axial-vertex renormalization</td><td>Triangle</td><td>Fourth-order divergence and failure of naive renormalization</td></tr>
+            <tr><td>Neutrino scattering</td><td>Triangle</td><td>Local-process divergence and modified-process cancellation</td></tr>
+            <tr><td>Massless symmetry</td><td>Triangle</td><td>Massless current anomaly, shared anomaly, and modified generator</td></tr>
+            <tr><td>Modified PCAC</td><td>Triangle</td><td>Changed two-photon decay prediction and all-orders qualification</td></tr>
+          </tbody>
+        </table>
+
+        <details>
+          <summary>Triangle route · <code>triangle_ward_identity_route_is_semantically_realized</code></summary>
+          <div>Accepts the perturbative setup, formal identity, triangle calculation, and divergence bridge; projects equation (30), retains the selected equations-(21)–(22), (30), and (32) package, and consumes both in the central anomaly.</div>
+        </details>
+        <details>
+          <summary>Prescription route · <code>prescription_uniqueness_route_is_semantically_realized</code></summary>
+          <div>Consumes the triangle certificate and accepts physical requirements, uniqueness, and anomaly-removal tradeoff.</div>
+        </details>
+        <details>
+          <summary>Renormalization route · <code>axial_vertex_renormalization_route_is_semantically_realized</code></summary>
+          <div>Consumes the triangle certificate and accepts the logarithmic-insertion and vertex-renormalization calculations.</div>
+        </details>
+        <details>
+          <summary>Neutrino route · <code>neutrino_scattering_route_is_semantically_realized</code></summary>
+          <div>Consumes the triangle certificate and accepts the local process, triangle coupling, and lepton-difference cancellation calculations.</div>
+        </details>
+        <details>
+          <summary>Massless route · <code>massless_symmetry_route_is_semantically_realized</code></summary>
+          <div>Consumes the triangle certificate and accepts the massless reduction, anomaly criterion, and modified-generator calculation.</div>
+        </details>
+        <details>
+          <summary>PCAC route · <code>modified_pcac_route_is_semantically_realized</code></summary>
+          <div>Consumes the triangle certificate and accepts the PCAC setup, modified equation, controlled decay calculation, and author all-orders expectation.</div>
+        </details>
+
+        <div class="logic-note">
+          <h3>Exhaustive semantic coverage</h3>
+          <p>
+            <code>route_semantic_realization_is_exhaustive</code> performs a case
+            split over all six route identifiers. The coverage proof therefore
+            includes the main anomaly and every independent downstream route,
+            without turning any calculation or expectation into a global axiom.
+          </p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>
+          S. L. Adler, <em>Axial-Vector Vertex in Spinor Electrodynamics</em>,
+          Physical Review 177 (1969), 2426–2438. All page and equation locators
+          above are those stored in <code>SourceMap.lean</code>.
+        </p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (39)</h3>
+            <p class="identifier-run"><code>equation_twenty_two_blocks_expected_equation_twenty_one</code><span aria-hidden="true"> · </span><code>named_triangle_loop_calculation_does_not_supply_equations_twenty_two_and_thirty_two</code><span aria-hidden="true"> · </span><code>triangle_divergence_bridge_retains_equation_thirty</code><span aria-hidden="true"> · </span><code>triangle_diagram_modifies_divergence_and_ward_identity</code><span aria-hidden="true"> · </span><code>triangle_anomaly_retains_equation_thirty</code><span aria-hidden="true"> · </span><code>triangle_anomaly_retains_selected_triangle_ward_formula</code><span aria-hidden="true"> · </span><code>physical_requirements_uniquely_select_anomalous_prescription</code><span aria-hidden="true"> · </span><code>anomalous_divergence_blocks_naive_vertex_renormalization</code><span aria-hidden="true"> · </span><code>triangle_graph_makes_local_neutrino_lepton_corrections_diverge</code><span aria-hidden="true"> · </span><code>anomaly_cancellation_restores_the_modified_process</code><span aria-hidden="true"> · </span><code>gamma_five_invariance_does_not_conserve_the_quantum_current</code><span aria-hidden="true"> · </span><code>massless_quantum_current_anomaly_model_retains_selected_semantics</code><span aria-hidden="true"> · </span><code>massless_symmetry_setup_realizes_selected_classical_current_setup</code><span aria-hidden="true"> · </span><code>massless_anomaly_inputs_make_shared_route_applicable</code><span aria-hidden="true"> · </span><code>massless_anomaly_inputs_realize_structural_quantum_current_anomaly_explanation</code><span aria-hidden="true"> · </span><code>vector_gauge_invariant_triangle_inputs_realize_source_structural_quantum_current_anomaly_explanation</code><span aria-hidden="true"> · </span><code>massless_anomaly_realizes_shared_quantum_current_anomaly</code><span aria-hidden="true"> · </span><code>massless_anomaly_exhibits_nonvacuous_quantum_current_anomaly</code><span aria-hidden="true"> · </span><code>massless_anomaly_realizes_every_shared_quantum_current_anomaly_claim</code><span aria-hidden="true"> · </span><code>massless_current_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>massless_anomaly_establishes_grounded_quantum_current_anomaly</code><span aria-hidden="true"> · </span><code>grounded_massless_anomaly_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>anomalous_current_can_coexist_with_modified_conserved_generator</code><span aria-hidden="true"> · </span><code>nonzero_pcac_anomaly_separates_formal_and_quantum_divergences</code><span aria-hidden="true"> · </span><code>pcac_setup_retains_equation_a_eleven</code><span aria-hidden="true"> · </span><code>modified_pcac_calculation_retains_equation_a_twenty_two</code><span aria-hidden="true"> · </span><code>modified_pcac_calculation_proves_distinct_quantum_divergence</code><span aria-hidden="true"> · </span><code>modified_pcac_changes_the_two_photon_decay_prediction</code><span aria-hidden="true"> · </span><code>modified_pcac_decay_result_retains_appendix_a_formulas</code><span aria-hidden="true"> · </span><code>modified_pcac_decay_result_retains_distinct_quantum_divergence</code><span aria-hidden="true"> · </span><code>anomalous_term_label_does_not_supply_equation_thirty</code><span aria-hidden="true"> · </span><code>usual_pcac_label_does_not_supply_equation_a_eleven</code><span aria-hidden="true"> · </span><code>nonzero_pcac_anomaly_with_distinct_formal_and_quantum_values_is_inhabited</code><span aria-hidden="true"> · </span><code>conflating_pcac_divergences_rejects_nonzero_anomaly_equation</code><span aria-hidden="true"> · </span><code>coincident_pcac_equations_do_not_supply_nonzero_anomaly</code><span aria-hidden="true"> · </span><code>source_vector_gauge_prescription_and_axial_anomaly_are_inhabited</code><span aria-hidden="true"> · </span><code>vector_gauge_invariance_does_not_supply_real_photon_spin_constraint</code><span aria-hidden="true"> · </span><code>real_photon_spin_constraint_does_not_supply_heavy_fermion_decoupling</code><span aria-hidden="true"> · </span><code>removing_axial_anomaly_transfers_violation_to_vector_ward_identity</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (9)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>triangle_anomaly_atom_retains_selected_triangle_ward_formula</code><span aria-hidden="true"> · </span><code>triangle_ward_identity_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>prescription_uniqueness_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>axial_vertex_renormalization_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>neutrino_scattering_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>massless_symmetry_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>modified_pcac_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (20)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>routes_have_exact_dependency_closure</code><span aria-hidden="true"> · </span><code>routes_expose_exact_outputs</code><span aria-hidden="true"> · </span><code>triangle_and_prescription_source_inputs_are_premise_free</code><span aria-hidden="true"> · </span><code>renormalization_and_neutrino_source_inputs_are_premise_free</code><span aria-hidden="true"> · </span><code>massless_and_pcac_source_inputs_are_premise_free</code><span aria-hidden="true"> · </span><code>triangle_and_prescription_results_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>renormalization_and_neutrino_results_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>massless_and_pcac_results_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>triangle_result_retains_equation_thirty_formula</code><span aria-hidden="true"> · </span><code>triangle_result_retains_paper_derivation_status</code><span aria-hidden="true"> · </span><code>prescription_selection_retains_physical_requirements</code><span aria-hidden="true"> · </span><code>decay_prediction_retains_controlled_approximation</code><span aria-hidden="true"> · </span><code>pcac_divergence_mismatch_is_independent_of_decay_approximation</code><span aria-hidden="true"> · </span><code>pcac_divergence_mismatch_is_independent_of_decay_calculation</code><span aria-hidden="true"> · </span><code>all_orders_statement_retains_author_expectation_status</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (32)</h3>
+            <p class="identifier-run"><code>perturbativeSetup</code><span aria-hidden="true"> · </span><code>formalIdentityCalculation</code><span aria-hidden="true"> · </span><code>triangleLoopCalculation</code><span aria-hidden="true"> · </span><code>triangleDivergenceBridge</code><span aria-hidden="true"> · </span><code>equationThirtyFormula</code><span aria-hidden="true"> · </span><code>establishedTriangleAnomaly</code><span aria-hidden="true"> · </span><code>prescriptionRequirements</code><span aria-hidden="true"> · </span><code>prescriptionUniquenessCalculation</code><span aria-hidden="true"> · </span><code>anomalyRemovalTradeoff</code><span aria-hidden="true"> · </span><code>establishedPrescriptionUniqueness</code><span aria-hidden="true"> · </span><code>renormalizationSetup</code><span aria-hidden="true"> · </span><code>divergenceRenormalizationCalculation</code><span aria-hidden="true"> · </span><code>vertexRenormalizationCalculation</code><span aria-hidden="true"> · </span><code>renormalizationResult</code><span aria-hidden="true"> · </span><code>neutrinoScatteringSetup</code><span aria-hidden="true"> · </span><code>neutrinoScatteringLoopCalculation</code><span aria-hidden="true"> · </span><code>neutrinoScatteringDivergence</code><span aria-hidden="true"> · </span><code>leptonDifferenceCancellationCalculation</code><span aria-hidden="true"> · </span><code>anomalyCancellationResult</code><span aria-hidden="true"> · </span><code>masslessSymmetrySetup</code><span aria-hidden="true"> · </span><code>masslessReductionCalculation</code><span aria-hidden="true"> · </span><code>masslessAnomalyResult</code><span aria-hidden="true"> · </span><code>anomalyIdentification</code><span aria-hidden="true"> · </span><code>sharedQuantumCurrentAnomaly</code><span aria-hidden="true"> · </span><code>modifiedGeneratorCalculation</code><span aria-hidden="true"> · </span><code>modifiedGeneratorResult</code><span aria-hidden="true"> · </span><code>pcacSetup</code><span aria-hidden="true"> · </span><code>modifiedPcacCalculation</code><span aria-hidden="true"> · </span><code>formalQuantumPcacDivergenceMismatch</code><span aria-hidden="true"> · </span><code>twoPhotonDecayCalculation</code><span aria-hidden="true"> · </span><code>modifiedPcacDecayResult</code><span aria-hidden="true"> · </span><code>allOrdersQualification</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (32)</h3>
+            <p class="identifier-run"><code>perturbativeSetup</code><span aria-hidden="true"> · </span><code>formalIdentity</code><span aria-hidden="true"> · </span><code>triangleCalculation</code><span aria-hidden="true"> · </span><code>divergenceBridge</code><span aria-hidden="true"> · </span><code>equationThirtyFormula</code><span aria-hidden="true"> · </span><code>triangleAnomaly</code><span aria-hidden="true"> · </span><code>prescriptionRequirements</code><span aria-hidden="true"> · </span><code>prescriptionUniqueness</code><span aria-hidden="true"> · </span><code>anomalyRemovalTradeoff</code><span aria-hidden="true"> · </span><code>selectedPrescription</code><span aria-hidden="true"> · </span><code>renormalizationSetup</code><span aria-hidden="true"> · </span><code>divergenceRenormalization</code><span aria-hidden="true"> · </span><code>vertexRenormalization</code><span aria-hidden="true"> · </span><code>renormalizationResult</code><span aria-hidden="true"> · </span><code>neutrinoSetup</code><span aria-hidden="true"> · </span><code>neutrinoCalculation</code><span aria-hidden="true"> · </span><code>neutrinoDivergence</code><span aria-hidden="true"> · </span><code>cancellationCalculation</code><span aria-hidden="true"> · </span><code>cancellationResult</code><span aria-hidden="true"> · </span><code>masslessSetup</code><span aria-hidden="true"> · </span><code>masslessReduction</code><span aria-hidden="true"> · </span><code>masslessAnomaly</code><span aria-hidden="true"> · </span><code>anomalyCriterion</code><span aria-hidden="true"> · </span><code>sharedCurrentAnomaly</code><span aria-hidden="true"> · </span><code>generatorCalculation</code><span aria-hidden="true"> · </span><code>generatorResult</code><span aria-hidden="true"> · </span><code>pcacSetup</code><span aria-hidden="true"> · </span><code>modifiedPcac</code><span aria-hidden="true"> · </span><code>pcacDivergenceMismatch</code><span aria-hidden="true"> · </span><code>decayCalculation</code><span aria-hidden="true"> · </span><code>pcacDecayResult</code><span aria-hidden="true"> · </span><code>allOrdersScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (32)</h3>
+            <p class="identifier-run"><code>statePerturbativeSetup</code><span aria-hidden="true"> · </span><code>stateFormalIdentity</code><span aria-hidden="true"> · </span><code>supplyTriangleCalculation</code><span aria-hidden="true"> · </span><code>stateDivergenceBridge</code><span aria-hidden="true"> · </span><code>deriveEquationThirtyFormula</code><span aria-hidden="true"> · </span><code>deriveTriangleAnomaly</code><span aria-hidden="true"> · </span><code>statePrescriptionRequirements</code><span aria-hidden="true"> · </span><code>supplyPrescriptionUniqueness</code><span aria-hidden="true"> · </span><code>supplyAnomalyRemovalTradeoff</code><span aria-hidden="true"> · </span><code>deriveSelectedPrescription</code><span aria-hidden="true"> · </span><code>stateRenormalizationSetup</code><span aria-hidden="true"> · </span><code>supplyDivergenceRenormalization</code><span aria-hidden="true"> · </span><code>supplyVertexRenormalization</code><span aria-hidden="true"> · </span><code>deriveRenormalizationResult</code><span aria-hidden="true"> · </span><code>stateNeutrinoSetup</code><span aria-hidden="true"> · </span><code>supplyNeutrinoCalculation</code><span aria-hidden="true"> · </span><code>deriveNeutrinoDivergence</code><span aria-hidden="true"> · </span><code>supplyCancellationCalculation</code><span aria-hidden="true"> · </span><code>deriveCancellationResult</code><span aria-hidden="true"> · </span><code>stateMasslessSetup</code><span aria-hidden="true"> · </span><code>supplyMasslessReduction</code><span aria-hidden="true"> · </span><code>deriveMasslessAnomaly</code><span aria-hidden="true"> · </span><code>stateAnomalyCriterion</code><span aria-hidden="true"> · </span><code>deriveSharedCurrentAnomaly</code><span aria-hidden="true"> · </span><code>supplyGeneratorCalculation</code><span aria-hidden="true"> · </span><code>deriveGeneratorResult</code><span aria-hidden="true"> · </span><code>statePcacSetup</code><span aria-hidden="true"> · </span><code>supplyModifiedPcac</code><span aria-hidden="true"> · </span><code>derivePcacDivergenceMismatch</code><span aria-hidden="true"> · </span><code>supplyDecayCalculation</code><span aria-hidden="true"> · </span><code>derivePcacDecayResult</code><span aria-hidden="true"> · </span><code>retainAllOrdersScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (6)</h3>
+            <p class="identifier-run"><code>triangleWardIdentity</code><span aria-hidden="true"> · </span><code>prescriptionUniqueness</code><span aria-hidden="true"> · </span><code>axialVertexRenormalization</code><span aria-hidden="true"> · </span><code>neutrinoScattering</code><span aria-hidden="true"> · </span><code>masslessSymmetry</code><span aria-hidden="true"> · </span><code>modifiedPcac</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (6)</h3>
+            <p class="identifier-run"><code>perturbativeTriangleObstruction</code><span aria-hidden="true"> · </span><code>physicalPrescriptionSelection</code><span aria-hidden="true"> · </span><code>anomalousRenormalization</code><span aria-hidden="true"> · </span><code>localCurrentCurrentConsequence</code><span aria-hidden="true"> · </span><code>symmetryCurrentMismatch</code><span aria-hidden="true"> · </span><code>modifiedTwoPhotonLowEnergyRelation</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="triangleWardIdentity">
+        <h3 data-route-field="identifier"><code>triangleWardIdentity</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>perturbativeTriangleObstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePerturbativeSetup</code>, <code>stateFormalIdentity</code>, <code>supplyTriangleCalculation</code>, <code>stateDivergenceBridge</code>, <code>deriveEquationThirtyFormula</code>, <code>deriveTriangleAnomaly</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>triangleCalculation</code>, <code>equationThirtyFormula</code>, <code>triangleAnomaly</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="prescriptionUniqueness">
+        <h3 data-route-field="identifier"><code>prescriptionUniqueness</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>physicalPrescriptionSelection</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>triangleWardIdentity</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePrescriptionRequirements</code>, <code>supplyPrescriptionUniqueness</code>, <code>supplyAnomalyRemovalTradeoff</code>, <code>deriveSelectedPrescription</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>selectedPrescription</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="axialVertexRenormalization">
+        <h3 data-route-field="identifier"><code>axialVertexRenormalization</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>anomalousRenormalization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>triangleWardIdentity</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRenormalizationSetup</code>, <code>supplyDivergenceRenormalization</code>, <code>supplyVertexRenormalization</code>, <code>deriveRenormalizationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>renormalizationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="neutrinoScattering">
+        <h3 data-route-field="identifier"><code>neutrinoScattering</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>localCurrentCurrentConsequence</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>triangleWardIdentity</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateNeutrinoSetup</code>, <code>supplyNeutrinoCalculation</code>, <code>deriveNeutrinoDivergence</code>, <code>supplyCancellationCalculation</code>, <code>deriveCancellationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>neutrinoDivergence</code>, <code>cancellationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="masslessSymmetry">
+        <h3 data-route-field="identifier"><code>masslessSymmetry</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>symmetryCurrentMismatch</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>triangleWardIdentity</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMasslessSetup</code>, <code>supplyMasslessReduction</code>, <code>deriveMasslessAnomaly</code>, <code>stateAnomalyCriterion</code>, <code>deriveSharedCurrentAnomaly</code>, <code>supplyGeneratorCalculation</code>, <code>deriveGeneratorResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>masslessAnomaly</code>, <code>sharedCurrentAnomaly</code>, <code>generatorResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="modifiedPcac">
+        <h3 data-route-field="identifier"><code>modifiedPcac</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>modifiedTwoPhotonLowEnergyRelation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>triangleWardIdentity</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePcacSetup</code>, <code>supplyModifiedPcac</code>, <code>derivePcacDivergenceMismatch</code>, <code>supplyDecayCalculation</code>, <code>derivePcacDecayResult</code>, <code>retainAllOrdersScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>pcacDivergenceMismatch</code>, <code>pcacDecayResult</code>, <code>allOrdersScope</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong>
+      This edition translates proposition-valued Lean content into expository
+      physics prose while preserving route dependencies and epistemic status.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/Adler1969.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/Adler1969/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/Adler1969/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>
+    ← Return to reading
+  </button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-axial-current","label":"Concept: axial current","terms":["axial current","axial-current"]},
+      {"target":"concept-ward-identity","label":"Concept: axial Ward identity","terms":["axial Ward identity","quantum Ward identity","Ward identity"]},
+      {"target":"concept-formal-identity","label":"Concept: formal external-line identity","terms":["formal field-equation identities","formal field identity","external-line identity","formal identity"]},
+      {"target":"concept-triangle-loop","label":"Concept: closed triangle loop","terms":["closed fermion triangle","closed triangle","triangle loop","triangle diagram"]},
+      {"target":"concept-linear-divergence","label":"Concept: linear divergence and momentum routing","terms":["superficially linearly divergent","linearly divergent","loop-momentum translation","momentum routing"]},
+      {"target":"concept-anomalous-term","label":"Concept: anomalous term","terms":["anomalous term","additional term","extra term"]},
+      {"target":"concept-vector-gauge","label":"Concept: vector gauge invariance","terms":["vector gauge invariance","vector-gauge-invariant"]},
+      {"target":"concept-photon-spin","label":"Concept: real-photon spin requirement","terms":["real-photon spin constraint","real-photon spin"]},
+      {"target":"concept-heavy-decoupling","label":"Concept: heavy-fermion decoupling","terms":["heavy-fermion decoupling","heavy-fermion limit"]},
+      {"target":"concept-physical-prescription","label":"Concept: physical triangle prescription","terms":["physical prescription","physically admissible prescription","prescription uniqueness"]},
+      {"target":"concept-vertex-renormalization","label":"Concept: axial-vertex renormalization","terms":["axial-vertex renormalization","multiplicative renormalization","vertex divergence"]},
+      {"target":"concept-current-cancellation","label":"Concept: lepton-current cancellation","terms":["lepton-current cancellation","difference of lepton currents","current difference"]},
+      {"target":"concept-massless-anomaly","label":"Concept: massless current anomaly","terms":["massless current anomaly","gamma-five invariance","quantum nonconservation"]},
+      {"target":"concept-modified-generator","label":"Concept: modified conserved generator","terms":["modified conserved generator","modified gamma-five generator","modified generator"]},
+      {"target":"concept-pcac","label":"Concept: modified PCAC","terms":["modified PCAC","PCAC relation","PCAC equation"]},
+      {"target":"concept-decay-estimate","label":"Concept: two-photon decay estimate","terms":["two-photon decay prediction","two-photon decay estimate","neutral-pion two-photon decay"]},
+      {"target":"concept-all-orders","label":"Concept: all-orders qualification","terms":["all-electromagnetic-orders exactness","all-orders claim","all-orders statement"]},
+      {"target":"concept-grounding","label":"Concept: theory/model/world grounding","terms":["theory/model/world grounding","physical grounding","grounded in massless spinor electrodynamics"]},
+      {"target":"eq-anomalous-divergence","label":"Equation 2: anomaly-modified divergence","terms":["anomalous divergence","modified divergence"]},
+      {"target":"eq-neutrino-divergence","label":"Equation 7: neutrino-process divergence","terms":["neutrino–lepton process diverges","neutrino scattering"]},
+      {"target":"eq-massless-mismatch","label":"Equation 9: symmetry/current mismatch","terms":["symmetry/current mismatch","current-conservation mismatch"]},
+      {"target":"eq-modified-pcac","label":"Equation 12: modified PCAC relation","terms":["usual relation invalidated","anomaly-modified relation"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

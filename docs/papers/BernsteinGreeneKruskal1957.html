@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Bernstein, Greene, and Kruskal's 1957 exact nonlinear plasma-wave argument.">
+  <title>Exact Non-Linear Plasma Oscillations — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 160</span></div>
+      <p class="kicker">Formal reconstruction · energy orbits, trapped populations, direct quadrature, inverse population construction, arbitrary waveforms, half-integral small-amplitude structure, singular moment surrogate, and open physical existence</p>
+      <h1>Exact Non-Linear Plasma Oscillations</h1>
+      <p class="subtitle">Exact collisionless stationary waves, a controlled singular linear representation of their moments, and an explicit boundary between model construction and existence in an actual plasma</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> I. B. Bernstein, J. M. Greene, and M. D. Kruskal</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.BernsteinGreeneKruskal1957</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">In a one-dimensional collisionless electron–ion plasma, stationary energy distributions solve the wave-frame Boltzmann equation. Trapped orbits reverse direction and therefore have equal directional occupation within a connected trapping region, while passing populations retain directional freedom and disconnected trapped regions may be populated independently. Prescribing both species distributions reduces Poisson’s equation to a potential quadrature. Conversely, prescribing a sufficiently regular potential profile and passing populations determines the trapped-electron distribution by an inversion, but only endpoint compatibility and nonnegativity make it a legitimate self-consistent distribution. Interval-by-interval population freedom produces qualified pulses, nondissipative fronts, and periodic waves without a usual one-to-one dispersion relation. At small amplitude, half-integral powers obstruct a regular linear representation. Trapped particles affect only the density moment at first order; fixing the delta coefficient by that density defect makes a principal-value singular surrogate reproduce all selected moments, without making it pointwise equal to the regular exact distribution. Galilean travel is established, actual-plasma existence is not.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">8 routes · 32 semantic claims · 32 sourced steps · 76 primary theorems · 20 coverage theorems · 4 controlled-approximation steps · 2 interpretive-inference steps · 1 open-obligation step · 26 formal countermodels · 5 inherited-status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The construction begins in a frame where a nonlinear electrostatic wave is stationary and interparticle collisions are ignored. Energy is constant along each particle orbit, so a stationary distribution may depend on that energy. Turning orbits reverse velocity and force equal occupation of the two directions inside each connected trapped region. Passing particles do not reverse and retain a freely chosen directional partition. This orbit structure supports two genuinely different constructions: a direct route from prescribed distributions to a nonlinear potential quadrature, and an inverse route from a prescribed potential profile to the trapped population required by Poisson self-consistency.</p>
+        <p>The inverse calculation is not by itself a physical distribution. Lean keeps separate the integral equation, its Laplace inversion, the endpoint condition, nonnegativity, and the bridge assembling trapped, passing, and ion populations into an exact self-consistent wave. Once those qualifications hold, independently adjustable trapped populations on monotone-potential intervals generate a broad family of pulses, fronts, and periodic waves. The “shock” front is explicitly nondissipative, and independent wavelength and Galilean velocity are interpreted as the absence of the usual one-to-one dispersion law.</p>
+        <p>The exact nonlinear construction and its small-amplitude representation have different epistemic status. The latter is a controlled approximation: the trapped distribution has half-integral amplitude powers, so an ordinary regular first-order correction does not represent the stationary wave. The trapped-particle correction enters only the density moment at first order; a singular surrogate uses a principal-value prescription and a density-fixed Dirac-delta term to reproduce all selected moments. It remains singular, differs pointwise from the exact regular distribution, and its absence of Landau damping does not refute damping for analytic first-order data. Finally, transforming the idealized wave to laboratory motion does not establish that such a wave exists in an actual plasma; collision effects and perturbative stability remain open obligations.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every physical statement, dependency, equation-like relation, and qualifier below comes only from <code>BernsteinGreeneKruskal1957.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The stationary kinetic, Poisson, energy, and energy-distribution equations are retained as typed Real-valued readouts in <code>PrintedStationaryEquationsOneThroughFour</code>; the direct first-integral, effective-potential, and quadrature equations are retained in <code>DirectPotentialFormulaReadout</code>; the trapped-density convolution, known-density decomposition, Laplace inversion, and substituted three-term formula are retained in <code>InversePopulationFormulaReadout</code>. The later moment calculations remain explicit named relations. This edition does not import extra analytic expressions from outside the formalization.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#orbits">2 · Energy orbits</a>
+      <a href="#two-constructions">3 · Direct and inverse</a>
+      <a href="#waveforms">4 · Wave families</a>
+      <a href="#small-amplitude">5 · Small amplitude</a>
+      <a href="#surrogate">6 · Singular surrogate</a>
+      <a href="#physical-scope">7 · Physical scope</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Two construction routes share one orbit analysis; approximation and physical scope remain downstream and qualified</h2></div>
+        <p class="lead dropcap">The energy-orbit route is the root. Both the direct distribution-to-potential construction and the inverse profile-to-population construction depend on it, but neither construction implies the other. The inverse route feeds the arbitrary-wave and small-amplitude branches. The singular moment surrogate depends on the small-amplitude obstruction. Laboratory travel and physical-existence scope require both the arbitrary-wave and singular-surrogate results. A final route collects all seven without erasing their restrictions.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>1 · Energy orbits and trapping</strong><span>collisionless wave frame · energy distributions · trapped reversal · passing directional freedom · independent disconnected wells</span></div>
+          <div class="route-arrow" aria-hidden="true">common orbit structure ↓</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node entropy"><strong>2 · Direct potential construction</strong><span>prescribed electron and ion distributions → reduced Poisson equation → first integral → quadrature</span></div></div>
+            <div class="route-branch"><div class="route-node mode"><strong>3 · Inverse population construction</strong><span>prescribed profile and passing populations → integral inversion → endpoint and nonnegativity → exact wave</span></div></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">inverse result ↓ two branches</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node extension"><strong>4 · Qualified arbitrary waveforms</strong><span>interval extension · pulses · nondissipative fronts · periodic waves · dispersion interpretation</span></div></div>
+            <div class="route-branch"><div class="route-node warning"><strong>5 · Small-amplitude obstruction</strong><span>controlled expansion · half-integral powers · regular linear ansatz fails</span></div><div class="route-arrow" aria-hidden="true">↓</div><div class="route-node warning"><strong>6 · Singular moment surrogate</strong><span>density-only trapped correction · density-fixed delta term · first-order moment match</span></div></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">arbitrary waves + singular surrogate ↓</div>
+          <div class="route-node warning"><strong>7 · Laboratory motion and physical scope</strong><span>Galilean travel · actual existence considered possible but unestablished · collisions and stability open</span></div>
+          <div class="route-arrow" aria-hidden="true">all seven certified routes ↓</div>
+          <div class="route-node primary"><strong>8 · Complete scoped assessment</strong><span>exact idealized constructions + controlled approximation + interpretation + open existence boundary</span></div>
+          <figcaption id="route-caption">Figure 1. The eight source-mapped routes. The final conjunction inherits physical-principle, controlled-approximation, interpretive, and open-obligation dependencies.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Statement</th><th>Source-map status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Collisionless one-dimensional stationary wave-frame setup</td><td><span class="status principle">physical principle</span></td><td>The model explicitly ignores interparticle collisions.</td></tr>
+          <tr><td>Orbit, quadrature, inversion, waveform, and laboratory calculations</td><td><span class="status paper-derivation">paper derivations</span></td><td>Their exact proposition-valued outputs are supplied to checked compositions.</td></tr>
+          <tr><td>Endpoint compatibility and nonnegative trapped distribution</td><td><span class="status principle">physical requirements</span></td><td>Inversion without these conditions is not a legitimate distribution.</td></tr>
+          <tr><td>Absence of the usual dispersion relation</td><td><span class="status interpretation">interpretive inference</span></td><td>It follows through an explicit bridge from independent wavelength and velocity freedom.</td></tr>
+          <tr><td>Small-amplitude and moment calculations</td><td><span class="status approximation">controlled approximations</span></td><td>They retain the density-only trapped correction and density-fixed delta coefficient before concluding first-order moment agreement; they do not claim pointwise exactness.</td></tr>
+          <tr><td>Trapped-particle meaning of the singular term</td><td><span class="status interpretation">interpretive inference</span></td><td>The interpretation is carried separately from the moment calculation.</td></tr>
+          <tr><td>Traveling nondissipative front</td><td><span class="status principle">scope restriction</span></td><td>Travel does not make the front a dissipative shock.</td></tr>
+          <tr><td>Wave in an actual plasma</td><td><span class="status open">open obligation</span></td><td>Possibility is retained; establishment is denied pending collision and stability physics.</td></tr>
+          <tr><td>Complete paper result</td><td><span class="status deduction">logical assembly</span></td><td>Conjoins the routes and preserves every inherited qualification.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="orbits">
+        <div class="section-head"><span class="section-number">02</span><h2>Energy labels solve the stationary kinetic equation, but trapped and passing populations obey different rules</h2></div>
+        <p class="lead">The selected plasma is one-dimensional, fully ionized, and composed of electrons and ions. In the wave frame the electrostatic wave is at rest, all selected quantities are time-independent, and collisionless Boltzmann and Poisson equations are coupled self-consistently to the distributions and potential.</p>
+
+        <div class="equation" id="eq-printed-stationary">
+          v ∂<sub>x</sub>f<sub>i</sub> − (e/m<sub>i</sub>) φ′ ∂<sub>v</sub>f<sub>i</sub> = 0,
+          &nbsp;&nbsp;
+          v ∂<sub>x</sub>f<sub>e</sub> + (e/m<sub>e</sub>) φ′ ∂<sub>v</sub>f<sub>e</sub> = 0,
+          <br>
+          φ″ = 4πe ∫ f<sub>e</sub> dv − 4πe ∫ f<sub>i</sub> dv,
+          <br>
+          E<sub>i</sub> = ½m<sub>i</sub>v² + eφ,
+          &nbsp;&nbsp;
+          E<sub>e</sub> = ½m<sub>e</sub>v² − eφ,
+          &nbsp;&nbsp;
+          f<sub>s</sub>(x,v) = F<sub>s,c,&sigma;</sub>(E<sub>s</sub>),
+          &nbsp;&nbsp; c = connected orbit, &sigma; = velocity direction.
+          <span class="condition"><code>PrintedStationaryEquationsOneThroughFour</code> · <code>collisionless_wave_frame_setup_retains_printed_equations_one_through_four</code></span>
+          <span class="eqno">(P1–P4)</span>
+        </div>
+
+        <p>These equations have positive charge magnitude and positive ion/electron masses. <code>SourceDifferentialRealizationAt</code> now requires the derivative readouts to be actual derivatives of the selected distribution and potential functions, and the density readouts to equal actual velocity integrals. The certified orbit route therefore exposes the genuine kinetic and Poisson equations through <code>certified_orbit_route_retains_actual_kinetic_and_poisson_equations</code>. Solving the system remains an explicit mathematical input.</p>
+
+        <div class="equation" id="eq-energy-orbit">
+          particle energy = kinetic contribution + electrostatic contribution,
+          <br>
+          energy constant along an orbit,
+          &nbsp;&nbsp; f<sub>s</sub>=F<sub>s,c,&sigma;</sub>(energy) locally
+          ⇒ the stationary Boltzmann equation is satisfied.
+          <span class="condition"><code>EnergyOrbitDistributionResult</code></span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>A trapped orbit reaches a turning point and reverses velocity direction. Stationarity therefore requires equal occupation of the positive- and negative-velocity branches inside that connected trapping region. If two trapping regions are disconnected, their trapped populations may be assigned independently. An untrapped particle never performs that reversal, so its positive/negative directional partition remains free.</p>
+
+        <p>The chain-rule theorem <code>actual_local_energy_branch_satisfies_source_equation_one</code> needs only a differentiable profile on the selected local branch. It does not identify disconnected wells or opposite passing directions. Separate positive, integrable controls show why the other conditions matter: a neutral homogeneous two-species state satisfies the actual Vlasov-Poisson equations, a stationary nonneutral state fails Poisson closure, and an assigned zero spatial derivative can contradict the actual derivative of its density. Nonnegative populated distributions are explicit premises of <code>actual_nonnegative_populations_realize_nonvacuous_bgk_plasma</code>.</p>
+
+        <div class="equation conclusion" id="eq-populations">
+          trapped in one connected region
+          ⇒ f<sub>+</sub>=f<sub>−</sub>,
+          <br>
+          disconnected trapped regions ⇒ independent populations,
+          <br>
+          untrapped orbit ⇒ directional partition free.
+          <span class="condition"><code>energy_orbits_separate_trapped_and_untrapped_population_rules</code></span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>The theorem applies the supplied orbit calculation to both electron and ion species and retains the assertion that the selected trapping regions are disconnected. It does not infer one species’ population from the other.</p>
+      </section>
+
+      <section id="two-constructions">
+        <div class="section-head"><span class="section-number">03</span><h2>Prescribing distributions and prescribing a potential are logically different constructions</h2></div>
+        <h3>Direct route: distributions determine a quadrature</h3>
+        <p>First prescribe the electron and ion energy distributions. The paper calculation reduces Poisson’s equation to a nonlinear equation for the potential, computes a first integral in terms of an effective potential, and supplies a quadrature. If the effective potential has a well, the route constructs a periodic stationary solution; it also retains possible aperiodic branches.</p>
+
+        <div class="equation" id="eq-direct-formulas">
+          (dφ/dx)² + V(φ) = C,
+          <br>
+          V(φ) = 8π ∫<sub>eφ</sub><sup>∞</sup> dE f<sub>i</sub>(E) [2(E−eφ)/m<sub>i</sub>]<sup>1/2</sup>
+          + 8π ∫<sub>−eφ</sub><sup>∞</sup> dE f<sub>e</sub>(E) [2(E+eφ)/m<sub>e</sub>]<sup>1/2</sup>,
+          <br>
+          x − x<sub>0</sub> = ± ∫<sub>φ<sub>0</sub></sub><sup>φ</sup> dφ |V(φ<sub>0</sub>)−V(φ)|<sup>−1/2</sup>,
+          &nbsp;&nbsp; φ′(x<sub>0</sub>) = 0.
+          <span class="condition"><code>DirectPotentialFormulaReadout</code> · <code>DirectPotentialSourceFormulaAt</code> · <code>equation_six_at_turning_point_identifies_integration_constant</code></span>
+          <span class="eqno">(6–8)</span>
+        </div>
+
+        <p>The two improper energy integrals and the potential-interval integral are selected mathematical readouts. Lean checks their exact lower limits, signs, masses, absolute-value quadrature, plus-or-minus branch, and turning-point condition; it does not prove convergence, differentiate the potential, or perform the integrations. From equation (6) and φ′(x<sub>0</sub>) = 0, the checked theorem identifies the integration constant with V(φ<sub>0</sub>).</p>
+
+        <div class="equation conclusion" id="eq-direct">
+          prescribed f<sub>e</sub>(energy), f<sub>i</sub>(energy)
+          → reduced potential equation
+          → effective-potential first integral
+          → quadrature,
+          <br>
+          effective well ⇒ periodic wave; aperiodic solutions remain allowed.
+          <span class="condition"><code>prescribed_distributions_yield_quadrature_and_stationary_solutions</code> · <code>direct_potential_result_retains_equations_six_through_eight_source_formula</code></span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <h3>Inverse route: a profile determines the missing trapped population</h3>
+        <p>Now reverse the problem. Prescribe a potential profile with continuous second derivative, let its curvature define the charge density, and prescribe the ion distribution and untrapped-electron distribution. Poisson’s equation becomes an integral equation for the trapped-electron population, and a supplied Laplace inversion calculates that population.</p>
+
+        <div class="equation" id="eq-inverse-formulas">
+          ∫<sub>−eφ</sub><sup>−eφ<sub>min</sub></sup> dE f<sub>e,trapped</sub>(E) [2m<sub>e</sub>(E+eφ)]<sup>−1/2</sup> = g(eφ),
+          <br>
+          g(eφ) = −N(eφ)/(4πe) + ∫<sub>eφ</sub><sup>∞</sup> dE f<sub>i</sub>(E)[2m<sub>i</sub>(E−eφ)]<sup>−1/2</sup>
+          − ∫<sub>−eφ<sub>min</sub></sub><sup>∞</sup> dE f<sub>e,passing</sub>(E)[2m<sub>e</sub>(E+eφ)]<sup>−1/2</sup>,
+          <br>
+          f<sub>e,trapped</sub>(E) = √(2m<sub>e</sub>)/π ∫<sub>eφ<sub>min</sub></sub><sup>−E</sup> dV g′(V)[−E−V]<sup>−1/2</sup>,
+          &nbsp;&nbsp; E &lt; −eφ<sub>min</sub>,
+          &nbsp;&nbsp; g(−eφ<sub>min</sub>) = 0.
+          <span class="condition"><code>InversePopulationFormulaReadout</code> · <code>InversePopulationSourceFormulaAt</code> · <code>equation_ten_with_zero_net_density_and_balanced_species_terms_has_zero_trapped_density</code></span>
+          <span class="eqno">(9–11)</span>
+        </div>
+
+        <p>The convolution and known-density identities are quantified over an inhabited selected potential-energy range; the inversion is quantified over every electron energy below the trapping threshold. The integrals and derivative readout remain explicit imported mathematics. Lean checks the charge-density sign, species masses, lower limits, endpoint condition, profile-range scope, and below-threshold domain, but does not perform the Laplace inversion.</p>
+
+        <div class="equation" id="eq-inverse-substituted">
+          f<sub>e,trapped</sub>(E) = T<sub>N′</sub>(E) + T<sub>passing e</sub>(E) + T<sub>ion′</sub>(E),
+          <br>
+          T<sub>N′</sub>: √(2m<sub>e</sub>)/(4π²e) times the finite integral of N′(V)/√(−E−V),
+          <br>
+          T<sub>passing e</sub>: (1/π) times the passing-electron integral with (V−E)<sup>−1</sup> and threshold square root,
+          <br>
+          T<sub>ion′</sub>: (1/π)√(m<sub>e</sub>/m<sub>i</sub>) times the ion-derivative integral with the printed logarithmic kernel,
+          &nbsp;&nbsp; E &lt; −eφ<sub>min</sub>.
+          <span class="condition"><code>EquationTwelveSubstitutedInversionAt</code> · <code>EquationTwelveNetChargeTermValueAt</code> · <code>EquationTwelvePassingElectronTermValueAt</code> · <code>EquationTwelveIonDerivativeTermValueAt</code> · <code>InverseEquationTwelveSourceFormulaAt</code></span>
+          <span class="eqno">(12)</span>
+        </div>
+
+        <p>Equation (12) is kept separate from equations (9)-(11): it is obtained after substitution and exposes three different physical inputs rather than one opaque inversion result. The checked theorem <code>equation_twelve_with_vanishing_substitution_terms_has_zero_trapped_distribution</code> shows that if all three retained terms vanish below threshold, the selected trapped distribution value vanishes.</p>
+
+        <p>The calculation alone is insufficient. The trapped density must satisfy its endpoint condition, and the calculated distribution must be nonnegative. A separate legitimacy bridge then certifies the trapped population as physical, assembles it with the untrapped electron and ion sectors, verifies Poisson self-consistency, and returns an exact stationary wave.</p>
+
+        <div class="equation conclusion" id="eq-inverse">
+          prescribed twice-differentiable profile + prescribed passing and ion populations
+          <br>
+          → integral equation + inversion,
+          <br>
+          endpoint compatibility + trapped distribution ≥ 0 + legitimacy bridge
+          <br>
+          ⇒ assembled exact distribution satisfying Poisson
+          ⇒ exact self-consistent stationary wave.
+          <span class="condition"><code>prescribed_profile_yields_legitimate_trapped_population_only_with_nonnegativity</code></span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="logic-note warning"><h3>“Arbitrary profile” is qualified</h3><p>A profile being prescribed does not imply twice differentiability, endpoint compatibility, or a nonnegative inverted population. Likewise, a legitimate trapped population does not by itself assemble the complete exact distribution. The formal countermodels keep each missing implication visible.</p></div>
+      </section>
+
+      <section id="waveforms">
+        <div class="section-head"><span class="section-number">04</span><h2>Disconnected trapped populations generate a qualified family of pulses, fronts, and periodic waves</h2></div>
+        <p class="lead">Partition the coordinate axis into intervals on which position is monotone as a function of the potential. Keep the untrapped population common across intervals, but adjust isolated trapped electron and ion populations independently. The supplied extension calculation preserves charge continuity and constructs an essentially arbitrary qualified waveform.</p>
+
+        <table><caption class="table-caption">Waveforms retained by the formal result</caption><thead><tr><th>Waveform</th><th>Supporting data</th><th>Scope</th></tr></thead><tbody>
+          <tr><td>Positive isolated pulse</td><td>Trapped electrons; joins constant potential with vanishing derivatives</td><td>Exact idealized construction</td></tr>
+          <tr><td>Negative isolated pulse</td><td>Trapped ions</td><td>Exact idealized construction</td></tr>
+          <tr><td>Traveling front</td><td>Connects distinct constant potentials; travels either way</td><td>Explicitly nondissipative and not dissipative</td></tr>
+          <tr><td>Periodic wave</td><td>Freely prescribed wavelength; independently Galilean-selected velocity</td><td>Untrapped partition also sets laboratory mass velocity</td></tr>
+        </tbody></table>
+
+        <p>The front is called a “shock” only with a warning: it has no dissipation. A traveling front need not be a dissipative shock. The periodic-wave conclusion also uses a distinct interpretive bridge. Because wavelength and Galilean wave velocity are independently selectable, neither wavelength–velocity nor frequency–wave-number is one-to-one in the selected family.</p>
+
+        <div class="equation conclusion" id="eq-dispersion">
+          wavelength freely prescribed
+          + wave velocity freely selected by Galilean transformation
+          <br>
+          ⇒ no one-to-one wavelength–velocity map
+          ⇒ no one-to-one frequency–wave-number map
+          <br>
+          ⇒ the usual dispersion relation is absent for this family.
+          <span class="condition"><code>DispersionInterpretationBridge</code> · <code>disconnected_trapped_populations_construct_qualified_arbitrary_waves</code></span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>This is not the assertion that “any wavelength and velocity form a dispersion law.” The formal countermodel proves the opposite: independent freedom is compatible with failure of a one-to-one dispersion relation.</p>
+      </section>
+
+      <section id="small-amplitude">
+        <div class="section-head"><span class="section-number">05</span><h2>Half-integral trapped-particle structure obstructs the conventional regular linear ansatz</h2></div>
+        <p class="lead">The selected amplitude is small compared with mean particle energy, and the untrapped distribution is analytic above threshold. The comparison target is a conventional linear distribution whose correction is proportional to amplitude. Every step in this route is explicitly controlled by the small-amplitude regime.</p>
+
+        <p>The supplied expansion calculation says that the exact trapped distribution has a half-integral amplitude expansion, remains continuous at the trapping boundary, and has no guaranteed derivative continuity there. An assessment bridge compares this structure with the regular amplitude-proportional ansatz.</p>
+
+        <div class="equation conclusion" id="eq-half-integral">
+          exact trapped distribution contains half-integral powers of amplitude
+          <br>
+          + regular ansatz assumes an amplitude-proportional correction
+          <br>
+          ⇒ no ordinary integral-power amplitude expansion for that trapped distribution
+          <br>
+          ⇒ the regular linear distribution does not represent the selected stationary wave.
+          <span class="condition"><code>half_integral_trapped_distribution_blocks_regular_linear_representation</code></span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="logic-note"><h3>Not-guaranteed is not discontinuous</h3><p>The result records that derivative continuity at the boundary is not guaranteed. It does not prove a selected derivative is discontinuous. <code>half_integral_expansion_does_not_force_a_selected_derivative_discontinuity</code> supplies an explicit countermodel to that stronger reading.</p></div>
+      </section>
+
+      <section id="surrogate">
+        <div class="section-head"><span class="section-number">06</span><h2>A singular first-order surrogate reproduces moments, not the pointwise nonlinear distribution</h2></div>
+        <p class="lead">The moment calculation first identifies the trapped-particle contribution at first order: among the selected moments, only the density moment is changed. The principal-value regular terms therefore leave a specific density defect. The Dirac-delta coefficient is fixed by that defect, and the resulting singular first-order distribution reproduces every moment in the selected family through first order in amplitude.</p>
+
+        <div class="equation" id="eq-moment-surrogate">
+          trapped-particle correction at first order
+          ⇒ density moment only;
+          <br>
+          delta coefficient fixed by the density correction;
+          <br>
+          singular surrogate = regular linear part
+          + principal-value contribution + density-fixed Dirac-delta term,
+          <br>
+          every selected moment(surrogate)
+          = every selected moment(exact nonlinear distribution)
+          through first order.
+          <span class="condition"><code>MomentSurrogateCalculation</code> · <code>singular_surrogate_retains_density_moment_repair_mechanism</code> · <code>SingularSurrogateApproximatesExactMoments</code></span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p><code>singular_surrogate_retains_density_moment_repair_mechanism</code> extracts the density-only correction and density-fixed coefficient from the complete result, so the all-moment statement cannot erase its physical cause. An interpretive bridge then identifies the singular term with trapped-particle effects. It simultaneously preserves all of the qualifications: the exact nonlinear distribution is regular; the surrogate is singular; the two are not pointwise equal; the surrogate exhibits no Landau damping; analytic first-order data remain associated with Landau damping; and the singular result does not refute that analytic-data result.</p>
+
+        <div class="equation conclusion" id="eq-surrogate-scope">
+          first-order moment agreement
+          ≠ pointwise equality,
+          <br>
+          no damping for the singular surrogate
+          ≠ no damping for analytic first-order data.
+          <span class="condition"><code>singular_first_order_surrogate_preserves_moments_not_pointwise_distribution</code></span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>A shared prediction adapter turns the paper’s moment statement into a generic approximation claim only through <code>MomentApproximationBridge</code>. The approximation domain remains the selected moment sector, regime, and first order.</p>
+      </section>
+
+      <section id="physical-scope">
+        <div class="section-head"><span class="section-number">07</span><h2>Galilean travel is established; existence in an actual plasma remains open</h2></div>
+        <p class="lead">The arbitrary stationary wave is transported from the wave frame to the laboratory frame by the replacements x→x−ut and v→v−u. The result is a wave traveling with the selected velocity. That kinematic statement does not deidealize the collisionless construction automatically.</p>
+
+        <div class="equation" id="eq-galilean">
+          x → x−ut,
+          &nbsp;&nbsp; v → v−u:
+          <br>
+          stationary wave in the wave frame
+          ⇒ traveling wave in the laboratory frame.
+          <span class="condition"><code>LaboratoryFrameCalculation</code></span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>The actual plasma wave is formally “tentative”: considered possible, but not established. Collision effects are unresolved, perturbative stability is unresolved, and actual existence depends on both. The complete scope theorem preserves these facts beside the laboratory transformation.</p>
+
+        <div class="equation conclusion" id="eq-open-existence">
+          exact self-consistent collisionless wave
+          + laboratory-frame travel
+          <br>
+          ⇏ established existence in an actual plasma,
+          <br>
+          because collision and perturbative-stability obligations remain open.
+          <span class="condition"><code>laboratory_travel_retains_open_collision_and_stability_obligations</code> · <code>complete_result_does_not_establish_actual_plasma_existence</code></span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <p>The deidealization adapter makes the distinction formal. The inverse construction proves only the idealized exact-wave property. A separate property-translation bridge would be needed to transfer it to actual existence, and the countermodel <code>exact_idealized_solution_does_not_establish_actual_existence</code> shows that exactness and even a candidate deidealization relation do not supply that bridge.</p>
+
+        <h3>Complete and grounded result</h3>
+        <p><code>CompleteBGK1957Result</code> is the conjunction of the orbit, direct, inverse, arbitrary-wave, small-amplitude, singular-surrogate, and physical-scope results. It retains the nonnegativity requirement and the denial of established actual existence. Separate model-claim bridges map the seven technical outputs into claims of the selected stationary-wave construction. Separate theory/model grounding then transfers those claims to collisionless Boltzmann–Poisson theory and to the represented one-dimensional plasma world.</p>
+
+        <div class="logic-note"><h3>Grounding does not redo the physics</h3><p>The grounded assessment requires both the complete result and explicit model-to-theory/world bridges. Completed technical routes alone do not provide grounding, and grounding alone does not perform the inverse calculation. The two countermodels block both shortcuts.</p></div>
+      </section>
+
+      <section id="concept-guide">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Highlighted concepts in the article link to these paper-local definitions.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-wave-frame" data-concept-definition><h3>Collisionless wave frame</h3><p>The one-dimensional electron–ion plasma, ignored collisions, stationary electrostatic wave, time-independent quantities, and self-consistently coupled Boltzmann–Poisson equations.</p><span class="source-anchor"><code>CollisionlessWaveFrameSetup</code></span></article>
+          <article class="concept-entry" id="concept-orbits" data-concept-definition><h3>Energy-orbit populations</h3><p>Energy-dependent stationary distributions together with distinct trapped and untrapped directional rules for electrons and ions.</p><span class="source-anchor"><code>OrbitPopulationResult</code></span></article>
+          <article class="concept-entry" id="concept-direct" data-concept-definition><h3>Direct construction</h3><p>Prescribe both species distributions, reduce Poisson’s equation, calculate a first integral, and solve the potential by quadrature.</p><span class="source-anchor"><code>DirectPotentialResult</code></span></article>
+          <article class="concept-entry" id="concept-inverse" data-concept-definition><h3>Inverse construction</h3><p>Prescribe the profile, ions, and passing electrons, then invert the trapped-density integral equation for the missing trapped-electron population.</p><span class="source-anchor"><code>InversePopulationCalculation</code></span></article>
+          <article class="concept-entry" id="concept-nonnegative" data-concept-definition><h3>Nonnegative legitimacy condition</h3><p>The inverted trapped population must be nonnegative, endpoint compatible, and connected by a legitimacy bridge to the assembled self-consistent distribution.</p><span class="source-anchor"><code>TrappedDistributionLegitimacyBridge</code></span></article>
+          <article class="concept-entry" id="concept-arbitrary" data-concept-definition><h3>Qualified arbitrary waveform</h3><p>An interval-by-interval construction using common passing populations and independently adjusted disconnected trapped populations.</p><span class="source-anchor"><code>ArbitraryWaveformResult</code></span></article>
+          <article class="concept-entry" id="concept-front" data-concept-definition><h3>Nondissipative front</h3><p>A traveling connection between distinct constant potentials that is explicitly nondissipative and may move in either direction.</p><span class="source-anchor"><code>nondissipativeFrontScope</code></span></article>
+          <article class="concept-entry" id="concept-dispersion" data-concept-definition><h3>Dispersion interpretation</h3><p>The interpretive bridge from independently free wavelength and Galilean velocity to the absence of a usual one-to-one dispersion relation.</p><span class="source-anchor"><code>DispersionInterpretationBridge</code></span></article>
+          <article class="concept-entry" id="concept-half-integral" data-concept-definition><h3>Half-integral obstruction</h3><p>The controlled small-amplitude result that half-integral trapped-distribution powers prevent an ordinary integral-power regular linear representation.</p><span class="source-anchor"><code>SmallAmplitudeObstructionResult</code></span></article>
+          <article class="concept-entry" id="concept-surrogate" data-concept-definition><h3>Singular moment surrogate</h3><p>A principal-value first-order distribution whose delta coefficient repairs the density-only trapped-particle correction, matching selected moments but not the exact nonlinear distribution pointwise.</p><span class="source-anchor"><code>SingularMomentSurrogateResult</code></span></article>
+          <article class="concept-entry" id="concept-damping" data-concept-definition><h3>Landau-damping scope</h3><p>No damping for the singular surrogate is retained together with analytic-data damping and the explicit statement that the former does not refute the latter.</p><span class="source-anchor"><code>SingularSurrogateInterpretationBridge</code></span></article>
+          <article class="concept-entry" id="concept-existence" data-concept-definition><h3>Open actual-plasma existence</h3><p>The actual wave is considered possible but not established; collisions and perturbative stability remain unresolved and jointly relevant.</p><span class="source-anchor"><code>OpenPhysicalExistenceStatus</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory/model grounding</h3><p>Explicit bridges connecting selected model conclusions to collisionless Boltzmann–Poisson theory and to the represented one-dimensional plasma world.</p><span class="source-anchor"><code>TheoryModelGrounding</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route, claim, step, theorem, and countermodel inventory</h2></div>
+        <p>The source map declares eight routes, thirty-two claims, and thirty-two sourced steps. Coverage gives every atom paper-local semantics and certifies every route with its exact dependencies.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route and kind</th><th>Direct dependencies</th><th>Declared output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td><code>orbitAndTrapping</code><br><code>collisionlessEnergyOrbitPopulation</code></td><td>—</td><td>Orbit population result</td><td>Physical setup + derivation + logical rule</td></tr>
+          <tr><td><code>directPotentialConstruction</code><br><code>prescribedDistributionQuadrature</code></td><td>Orbit</td><td>Direct potential formula and result</td><td>Prescribed distributions + paper calculation + retained equations (6)-(8)</td></tr>
+          <tr><td><code>inversePopulationConstruction</code><br><code>prescribedProfileTrappedPopulation</code></td><td>Orbit</td><td>Inverse formulas and result; nonnegative condition</td><td>Calculation + equations (9)-(12) + endpoint + nonnegativity + legitimacy</td></tr>
+          <tr><td><code>arbitraryWaveConstruction</code><br><code>disconnectedRegionWaveformConstruction</code></td><td>Inverse</td><td>Waveform result; front and dispersion scope</td><td>Paper construction + physical restriction + interpretation</td></tr>
+          <tr><td><code>smallAmplitudeObstruction</code><br><code>halfIntegralLinearizationObstruction</code></td><td>Inverse</td><td>Small-amplitude obstruction</td><td>Controlled approximation + logical result</td></tr>
+          <tr><td><code>singularMomentSurrogate</code><br><code>momentMatchedSingularRepresentation</code></td><td>Small amplitude</td><td>Surrogate result; interpretation</td><td>Density-moment repair + controlled moment calculation + interpretation</td></tr>
+          <tr><td><code>laboratoryAndPhysicalScope</code><br><code>galileanTravelWithOpenExistence</code></td><td>Arbitrary wave; singular surrogate</td><td>Laboratory and existence scope</td><td>Paper transport + open obligation</td></tr>
+          <tr><td><code>completeAssessment</code><br><code>completeScopedAssessment</code></td><td>All seven routes</td><td>Complete paper result</td><td>Logical assembly preserving all qualifications</td></tr>
+        </tbody></table>
+
+        <details><summary>Orbit route · <code>orbit_and_trapping_route_is_semantically_realized</code></summary><div><code>stateWaveFrameSetup</code>, <code>retainPrintedWaveFrameEquations</code>, <code>supplyOrbitCalculation</code>, and <code>deriveOrbitResult</code>.</div></details>
+        <details><summary>Direct route · <code>direct_potential_route_is_semantically_realized</code></summary><div><code>stateDirectSetup</code>, <code>supplyDirectCalculation</code>, <code>deriveDirectResult</code>, and <code>retainDirectPotentialFormula</code>. The projected formula is separately exposed by <code>direct_route_exposes_equations_six_through_eight_source_formula</code>.</div></details>
+        <details><summary>Inverse route · <code>inverse_population_route_is_semantically_realized</code></summary><div><code>stateInverseSetup</code>, <code>supplyInverseCalculation</code>, <code>stateEndpointCompatibility</code>, <code>requireNonnegativeDistribution</code>, <code>supplyLegitimacyBridge</code>, <code>deriveInverseResult</code>, <code>retainInversePopulationFormula</code>, and <code>retainInverseEquationTwelveFormula</code>. The projected formulas are separately exposed by <code>inverse_route_exposes_equations_nine_through_eleven_source_formula</code> and <code>inverse_route_exposes_equation_twelve_source_formula</code>.</div></details>
+        <details><summary>Arbitrary-wave route · <code>arbitrary_wave_route_is_semantically_realized</code></summary><div><code>stateIntervalSetup</code>, <code>supplyArbitraryCalculation</code>, <code>retainNondissipativeFrontScope</code>, <code>interpretDispersionFreedom</code>, and <code>deriveArbitraryResult</code>.</div></details>
+        <details><summary>Small-amplitude route · <code>small_amplitude_route_is_semantically_realized</code></summary><div><code>stateSmallAmplitudeSetup</code>, <code>supplySmallAmplitudeCalculation</code>, <code>assessRegularLinearization</code>, and <code>deriveSmallAmplitudeResult</code>.</div></details>
+        <details><summary>Singular-surrogate route · <code>singular_surrogate_route_is_semantically_realized</code></summary><div><code>supplyMomentCalculation</code>, <code>interpretSingularSurrogate</code>, and <code>deriveSingularResult</code>.</div></details>
+        <details><summary>Laboratory and scope route · <code>laboratory_and_scope_route_is_semantically_realized</code></summary><div><code>transformToLaboratoryFrame</code>, <code>retainOpenPhysicalExistence</code>, and <code>deriveScopeResult</code>.</div></details>
+        <details><summary>Complete route · <code>complete_assessment_route_is_semantically_realized</code></summary><div><code>assembleCompleteResult</code>.</div></details>
+
+        <h3>All thirty-two source-mapped claims and steps</h3>
+        <table><thead><tr><th>Claim / atom</th><th>Source step</th><th>Meaning</th><th>Role · justification</th></tr></thead><tbody>
+          <tr><td><code>waveFrameSetup</code> / <code>collisionlessWaveFrameSetup</code></td><td><code>stateWaveFrameSetup</code></td><td>One-dimensional collisionless stationary wave-frame problem</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>waveFrameFormula</code> / <code>printedStationaryEquationsOneThroughFour</code></td><td><code>retainPrintedWaveFrameEquations</code></td><td>Printed ion/electron Boltzmann equations, Poisson balance, species energies, and energy-distribution form</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>orbitCalculation</code> / <code>orbitPopulationCalculation</code></td><td><code>supplyOrbitCalculation</code></td><td>Energy distributions and trapped/passing analysis</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>orbitResult</code> / <code>orbitPopulationResult</code></td><td><code>deriveOrbitResult</code></td><td>Directional and disconnected-region population rules</td><td>Main · logical rule</td></tr>
+          <tr><td><code>directSetup</code> / <code>directDistributionSetup</code></td><td><code>stateDirectSetup</code></td><td>Prescribed electron and ion distributions</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>directCalculation</code> / <code>directPotentialCalculation</code></td><td><code>supplyDirectCalculation</code></td><td>Reduced Poisson equation, first integral, quadrature</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>directResult</code> / <code>directPotentialResult</code></td><td><code>deriveDirectResult</code></td><td>Periodic construction and aperiodic possibility</td><td>Main · logical rule</td></tr>
+          <tr><td><code>directFormula</code> / <code>directPotentialEquationsSixThroughEight</code></td><td><code>retainDirectPotentialFormula</code></td><td>Printed first integral, two effective-potential energy integrals, turning point, and signed quadrature</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>inverseSetup</code> / <code>inverseConstructionSetup</code></td><td><code>stateInverseSetup</code></td><td>Prescribed profile, density, ions, and passing electrons</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>inverseCalculation</code> / <code>inversePopulationCalculation</code></td><td><code>supplyInverseCalculation</code></td><td>Integral equation and Laplace inversion</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>inverseFormula</code> / <code>inversePopulationEquationsNineThroughEleven</code></td><td><code>retainInversePopulationFormula</code></td><td>Trapped-density convolution, known-density decomposition, endpoint, profile range, and below-threshold Laplace inversion</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>inverseEquationTwelve</code> / <code>inverseSubstitutedEquationTwelve</code></td><td><code>retainInverseEquationTwelveFormula</code></td><td>Substituted three-term trapped-electron formula with net-density, passing-electron, and ion-derivative inputs</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>endpointCondition</code> / <code>endpointCompatibility</code></td><td><code>stateEndpointCompatibility</code></td><td>Trapped-density endpoint requirement</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>nonnegativeCondition</code> / <code>nonnegativeTrappedDistribution</code></td><td><code>requireNonnegativeDistribution</code></td><td>Calculated trapped distribution is nonnegative</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>physicalLegitimacy</code> / <code>legitimacyBridge</code></td><td><code>supplyLegitimacyBridge</code></td><td>Assembly, Poisson consistency, and exact wave bridge</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>inverseResult</code> / <code>inverseConstructionResult</code></td><td><code>deriveInverseResult</code></td><td>Qualified legitimate inverse construction</td><td>Main · logical rule</td></tr>
+          <tr><td><code>intervalSetup</code> / <code>intervalConstructionSetup</code></td><td><code>stateIntervalSetup</code></td><td>Monotone intervals; common passing and independent trapped populations</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>arbitraryCalculation</code> / <code>arbitraryWaveformCalculation</code></td><td><code>supplyArbitraryCalculation</code></td><td>Interval extension, pulses, fronts, periodic-wave parameters</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>frontScope</code> / <code>nondissipativeFrontScope</code></td><td><code>retainNondissipativeFrontScope</code></td><td>The front is not dissipative</td><td>Intermediate · physical principle</td></tr>
+          <tr><td><code>dispersionScope</code> / <code>dispersionInterpretation</code></td><td><code>interpretDispersionFreedom</code></td><td>Independent parameters imply no usual dispersion relation</td><td>Intermediate · interpretive inference</td></tr>
+          <tr><td><code>arbitraryResult</code> / <code>arbitraryWaveformResult</code></td><td><code>deriveArbitraryResult</code></td><td>Qualified arbitrary waves, pulses, fronts, and periodic family</td><td>Main · logical rule</td></tr>
+          <tr><td><code>smallSetup</code> / <code>smallAmplitudeSetup</code></td><td><code>stateSmallAmplitudeSetup</code></td><td>Small amplitude, analytic passing data, regular comparison ansatz</td><td>Setup · controlled approximation</td></tr>
+          <tr><td><code>smallCalculation</code> / <code>smallAmplitudeCalculation</code></td><td><code>supplySmallAmplitudeCalculation</code></td><td>Half-integral expansion and boundary behavior</td><td>Intermediate · controlled approximation</td></tr>
+          <tr><td><code>regularAssessment</code> / <code>regularLinearizationAssessment</code></td><td><code>assessRegularLinearization</code></td><td>Comparison with regular first-order representation</td><td>Intermediate · controlled approximation</td></tr>
+          <tr><td><code>smallResult</code> / <code>smallAmplitudeResult</code></td><td><code>deriveSmallAmplitudeResult</code></td><td>Regular linear representation obstructed</td><td>Main · logical rule</td></tr>
+          <tr><td><code>momentCalculation</code> / <code>momentSurrogateCalculation</code></td><td><code>supplyMomentCalculation</code></td><td>Density-only trapped correction, density-fixed delta coefficient, and resulting first-order moment match</td><td>Intermediate · controlled approximation</td></tr>
+          <tr><td><code>singularInterpretation</code> / <code>singularSurrogateInterpretation</code></td><td><code>interpretSingularSurrogate</code></td><td>Trapped-particle meaning and damping/pointwise limits</td><td>Intermediate · interpretive inference</td></tr>
+          <tr><td><code>singularResult</code> / <code>singularSurrogateResult</code></td><td><code>deriveSingularResult</code></td><td>Qualified singular moment surrogate</td><td>Main · logical rule</td></tr>
+          <tr><td><code>laboratoryCalculation</code> / <code>laboratoryFrameCalculation</code></td><td><code>transformToLaboratoryFrame</code></td><td>Galilean laboratory-frame travel</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>existenceAssessment</code> / <code>physicalExistenceAssessment</code></td><td><code>retainOpenPhysicalExistence</code></td><td>Possibility without establishment; collisions and stability unresolved</td><td>Intermediate · open obligation</td></tr>
+          <tr><td><code>scopeResult</code> / <code>laboratoryAndExistenceScopeResult</code></td><td><code>deriveScopeResult</code></td><td>Laboratory travel with open actual-plasma scope</td><td>Main · logical rule</td></tr>
+          <tr><td><code>completeResult</code> / <code>completePaperResult</code></td><td><code>assembleCompleteResult</code></td><td>Conjunction of all seven technical and scope results</td><td>Main · logical rule</td></tr>
+        </tbody></table>
+
+        <h3>Primary theorem inventory</h3>
+        <p><strong>Paper-route deductions and shared semantics.</strong> <code>collisionless_wave_frame_setup_retains_printed_equations_one_through_four</code>, <code>equation_six_at_turning_point_identifies_integration_constant</code>, <code>equation_ten_with_zero_net_density_and_balanced_species_terms_has_zero_trapped_density</code>, <code>equation_twelve_with_vanishing_substitution_terms_has_zero_trapped_distribution</code>, <code>energy_orbits_separate_trapped_and_untrapped_population_rules</code>, <code>prescribed_distributions_yield_quadrature_and_stationary_solutions</code>, <code>direct_potential_result_retains_equations_six_through_eight_source_formula</code>, <code>prescribed_profile_yields_legitimate_trapped_population_only_with_nonnegativity</code>, <code>inverse_construction_result_retains_equations_nine_through_eleven_source_formula</code>, <code>inverse_construction_result_retains_equation_twelve_source_formula</code>, <code>disconnected_trapped_populations_construct_qualified_arbitrary_waves</code>, <code>half_integral_trapped_distribution_blocks_regular_linear_representation</code>, <code>singular_first_order_surrogate_preserves_moments_not_pointwise_distribution</code>, <code>singular_surrogate_retains_density_moment_repair_mechanism</code>, <code>paper_moment_claim_realizes_generic_prediction_approximation</code>, <code>laboratory_travel_retains_open_collision_and_stability_obligations</code>, <code>inverse_construction_establishes_only_the_idealized_property</code>, <code>inverse_construction_and_open_scope_do_not_establish_actual_transfer</code>, <code>paper_routes_establish_exact_nonlinear_waves_with_qualified_physical_scope</code>, <code>complete_result_retains_nonnegative_distribution_requirement</code>, <code>complete_result_does_not_establish_actual_plasma_existence</code>, <code>complete_result_realizes_every_model_claim</code>, <code>complete_result_and_grounding_establish_grounded_assessment</code>, and <code>grounded_assessment_transfers_every_claim_to_theory_and_world</code>.</p>
+
+        <h3>Seventeen formally blocked shortcuts</h3>
+        <p>The finite BGK witnesses retain both stationary Boltzmann equations with opposite ion/electron force signs, Poisson's electron-minus-ion density relation, both species energies, and both energy-distribution equalities. The remaining witnesses carry inversion, endpoint, and assembly residuals; minimum trapped population and derivative jump; direct/inverse residuals; wave speed and dissipation; repeated wavelength with distinct velocity; moment, pointwise, trapped-correction, and delta values; analytic defect and decrement; half-integral coefficient and boundary derivatives; collision rate, unstable-mode count, and separate theory/world residuals. These replace constructor-to-truth tables with source-shaped non-implications.</p>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Named Boltzmann-Poisson coupling</td><td>The report's printed stationary equations (1)-(4)</td><td><code>named_boltzmann_poisson_coupling_does_not_supply_printed_equations_one_through_four</code></td></tr>
+          <tr><td>Named direct quadrature calculation</td><td>The report's printed direct equations (6)-(8)</td><td><code>named_direct_potential_calculation_does_not_supply_equations_six_through_eight</code></td></tr>
+          <tr><td>Named inverse-population calculation</td><td>The report's printed inverse equations (9)-(11)</td><td><code>named_inverse_population_calculation_does_not_supply_equations_nine_through_eleven</code></td></tr>
+          <tr><td>Named substituted inversion calculation</td><td>The report's printed equation (12)</td><td><code>named_substituted_inversion_calculation_does_not_supply_equation_twelve</code></td></tr>
+          <tr><td>Integral inversion</td><td>Nonnegative legitimate distribution</td><td><code>inversion_without_nonnegativity_does_not_supply_legitimate_distribution</code></td></tr>
+          <tr><td>Prescribed profile</td><td>Differentiability, endpoint, and positivity qualifications</td><td><code>prescribed_profile_does_not_supply_construction_qualifications</code></td></tr>
+          <tr><td>Legitimate trapped population</td><td>Complete exact distribution assembly</td><td><code>legitimate_trapped_population_does_not_assemble_exact_distribution</code></td></tr>
+          <tr><td>Direct construction</td><td>Inverse profile construction</td><td><code>direct_distribution_construction_does_not_supply_inverse_profile_construction</code></td></tr>
+          <tr><td>Traveling front</td><td>Dissipative shock</td><td><code>a_traveling_front_need_not_be_a_dissipative_shock</code></td></tr>
+          <tr><td>Free wavelength and velocity</td><td>One-to-one dispersion law</td><td><code>freely_chosen_wavelength_and_velocity_do_not_form_a_dispersion_law</code></td></tr>
+          <tr><td>Moment agreement</td><td>Pointwise equality</td><td><code>moment_agreement_does_not_make_surrogate_pointwise_exact</code></td></tr>
+          <tr><td>All-moment agreement</td><td>Density-only trapped correction or density-fixed delta coefficient</td><td><code>all_moment_agreement_does_not_supply_density_repair_mechanism</code></td></tr>
+          <tr><td>No damping for singular data</td><td>Refutation of analytic-data damping</td><td><code>no_damping_for_singular_surrogate_does_not_refute_analytic_data_damping</code></td></tr>
+          <tr><td>Half-integral expansion</td><td>A selected derivative discontinuity</td><td><code>half_integral_expansion_does_not_force_a_selected_derivative_discontinuity</code></td></tr>
+          <tr><td>Exact idealized solution and candidate deidealization</td><td>Actual-plasma existence</td><td><code>exact_idealized_solution_does_not_establish_actual_existence</code></td></tr>
+          <tr><td>Completed technical routes</td><td>Theory/world grounding</td><td><code>completed_technical_routes_do_not_supply_theory_world_grounding</code></td></tr>
+          <tr><td>Grounded selected model</td><td>Inverse calculation</td><td><code>theory_world_grounding_does_not_perform_the_inverse_calculation</code></td></tr>
+        </tbody></table>
+
+        <h3>Coverage and inherited-status audits</h3>
+        <p><code>every_source_claim_has_semantics</code> covers every source claim. The eight route certificates are <code>orbit_and_trapping_route_is_semantically_realized</code>, <code>direct_potential_route_is_semantically_realized</code>, <code>inverse_population_route_is_semantically_realized</code>, <code>arbitrary_wave_route_is_semantically_realized</code>, <code>small_amplitude_route_is_semantically_realized</code>, <code>singular_surrogate_route_is_semantically_realized</code>, <code>laboratory_and_scope_route_is_semantically_realized</code>, and <code>complete_assessment_route_is_semantically_realized</code>. The direct route also exposes <code>direct_route_exposes_equations_six_through_eight_source_formula</code>; the inverse route exposes <code>inverse_route_exposes_equations_nine_through_eleven_source_formula</code> and <code>inverse_route_exposes_equation_twelve_source_formula</code>. <code>route_semantic_realization_is_exhaustive</code> reconstructs all eight from the complete explicit input list, and <code>all_routes_are_semantically_realizable</code> packages the route-level realizability result.</p>
+
+        <p>The source-structure checks are <code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code>. The graph audits are <code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, <code>routes_expose_only_terminal_outputs</code>, <code>early_source_contracts_are_independent_hypotheses</code>, <code>late_source_contracts_are_independent_hypotheses</code>, <code>result_steps_apply_exact_semantic_inputs</code>, and <code>dependent_routes_consume_certified_predecessor_outputs</code>. The status audits are <code>inverse_result_retains_nonnegativity_requirement</code>, <code>arbitrary_result_retains_interpretive_dispersion_bridge</code>, <code>singular_result_retains_controlled_approximation_and_interpretation</code>, <code>scope_result_retains_open_physical_obligation</code>, and <code>complete_result_retains_physics_approximation_interpretation_and_open_scope</code>.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p>The complete result is exact with respect to the selected collisionless stationary model. It includes neither an unconditional physical distribution without nonnegativity nor pointwise equality of the singular surrogate, dissipative-shock physics, a conventional dispersion law, derivative discontinuity, analytic-data no-damping, actual-plasma existence, or implicit theory/world grounding. Each excluded shortcut has a formal witness.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>I. B. Bernstein, J. M. Greene, and M. D. Kruskal, <em>Exact Non-Linear Plasma Oscillations</em>, Project Matterhorn report NYO-7898, June 10, 1957.</p>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (76)</h3><p class="identifier-run"><code>equation_six_at_turning_point_identifies_integration_constant</code>, <code>named_direct_potential_calculation_does_not_supply_equations_six_through_eight</code>, <code>equation_ten_with_zero_net_density_and_balanced_species_terms_has_zero_trapped_density</code>, <code>equation_twelve_with_vanishing_substitution_terms_has_zero_trapped_distribution</code>, <code>named_inverse_population_calculation_does_not_supply_equations_nine_through_eleven</code>, <code>named_substituted_inversion_calculation_does_not_supply_equation_twelve</code>, <code>charge_signed_thresholds_order_trapped_and_passing_energies</code>, <code>turning_orbit_retains_distinct_velocity_directions</code>, <code>independent_regions_admit_unequal_trapped_populations</code>, <code>passing_partition_admits_unequal_directional_populations</code>, <code>physical_ion_orbit_population_is_nonvacuously_realized</code>, <code>physical_electron_orbit_population_is_nonvacuously_realized</code>, <code>energy_threshold_does_not_supply_turning_orbit</code>, <code>turning_orbit_does_not_supply_disconnected_trapping_regions</code>, <code>turning_and_reversal_do_not_supply_equal_trapped_occupation</code>, <code>equal_trapped_occupation_does_not_supply_independent_regions</code>, <code>equal_trapped_directional_occupation_does_not_identify_regions</code>, <code>direction_resolved_energy_form_does_not_force_equal_passing_population</code>, <code>direction_resolved_energy_form_does_not_supply_free_passing_partition</code>, <code>actual_local_energy_branch_satisfies_source_equation_one</code>, <code>collisionless_wave_frame_setup_retains_printed_equations_one_through_four</code>, <code>printed_stationary_equations_retain_direction_resolved_energy_branches</code>, <code>printed_equations_retain_actual_stationary_kinetic_equations</code>, <code>printed_equation_two_is_actual_two_species_poisson</code>, <code>actual_nonnegative_populations_realize_nonvacuous_bgk_plasma</code>, <code>collisionless_bgk_wave_frame_setup_realizes_nonvacuous_kinetic_poisson</code>, <code>bgk_stationary_wave_inputs_realize_source_structural_kinetic_poisson_explanation</code>, <code>source_structural_bgk_plasma_explanation_retains_printed_stationary_equations</code>, <code>energy_orbits_separate_trapped_and_untrapped_population_rules</code>, <code>species_orbit_population_result_retains_source_formula</code>, <code>species_orbit_source_formula_retains_physical_readout</code>, <code>species_orbit_source_formula_retains_component_transport</code>, <code>orbit_population_result_retains_charge_signed_species_orbits</code>, <code>orbit_population_result_retains_distinct_trapped_components</code>, <code>orbit_population_result_retains_common_passing_components</code>, <code>orbit_population_result_allows_asymmetric_passing_populations</code>, <code>orbit_population_result_allows_independent_disconnected_populations</code>, <code>prescribed_distributions_yield_quadrature_and_stationary_solutions</code>, <code>direct_potential_result_retains_equations_six_through_eight_source_formula</code>, <code>prescribed_profile_yields_legitimate_trapped_population_only_with_nonnegativity</code>, <code>inverse_construction_result_retains_equations_nine_through_eleven_source_formula</code>, <code>inverse_construction_result_retains_equation_twelve_source_formula</code>, <code>disconnected_trapped_populations_construct_qualified_arbitrary_waves</code>, <code>half_integral_trapped_distribution_blocks_regular_linear_representation</code>, <code>singular_first_order_surrogate_preserves_moments_not_pointwise_distribution</code>, <code>singular_surrogate_retains_density_moment_repair_mechanism</code>, <code>paper_moment_claim_realizes_generic_prediction_approximation</code>, <code>bgk_nonvacuous_kinetic_poisson_preserves_unresolved_actual_plasma_scope</code>, <code>laboratory_travel_retains_open_collision_and_stability_obligations</code>, <code>inverse_construction_establishes_only_the_idealized_property</code>, <code>inverse_construction_and_open_scope_do_not_establish_actual_transfer</code>, <code>paper_routes_establish_exact_nonlinear_waves_with_qualified_physical_scope</code>, <code>complete_result_retains_nonnegative_distribution_requirement</code>, <code>complete_result_does_not_establish_actual_plasma_existence</code>, <code>complete_result_realizes_every_model_claim</code>, <code>complete_result_and_grounding_establish_grounded_assessment</code>, <code>grounded_assessment_transfers_every_claim_to_theory_and_world</code>, <code>named_boltzmann_poisson_coupling_does_not_supply_printed_equations_one_through_four</code>, <code>inversion_without_nonnegativity_does_not_supply_legitimate_distribution</code>, <code>prescribed_profile_does_not_supply_construction_qualifications</code>, <code>legitimate_trapped_population_does_not_assemble_exact_distribution</code>, <code>direct_distribution_construction_does_not_supply_inverse_profile_construction</code>, <code>a_traveling_front_need_not_be_a_dissipative_shock</code>, <code>freely_chosen_wavelength_and_velocity_do_not_form_a_dispersion_law</code>, <code>moment_agreement_does_not_make_surrogate_pointwise_exact</code>, <code>all_moment_agreement_does_not_supply_density_repair_mechanism</code>, <code>no_damping_for_singular_surrogate_does_not_refute_analytic_data_damping</code>, <code>half_integral_expansion_does_not_force_a_selected_derivative_discontinuity</code>, <code>exact_idealized_solution_does_not_establish_actual_existence</code>, <code>completed_technical_routes_do_not_supply_theory_world_grounding</code>, <code>theory_world_grounding_does_not_perform_the_inverse_calculation</code>, <code>neutral_two_species_control_is_genuine_vlasov_poisson</code>, <code>positive_stationary_species_do_not_supply_source_poisson_equation</code>, <code>actual_spatial_derivative_is_nonzero</code>, <code>named_stationary_derivative_does_not_satisfy_actual_kinetic_equation</code>, <code>declared_spatial_derivative_cannot_be_calibrated</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (20)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>stationary_formula_atom_retains_actual_kinetic_and_poisson_equations</code>, <code>stationary_formula_atom_retains_direction_resolved_energy_branches</code>, <code>orbit_result_atom_retains_charge_signed_physical_species_orbits</code>, <code>orbit_result_atom_retains_distinct_trapped_orbit_components</code>, <code>orbit_result_atom_retains_common_passing_orbit_components</code>, <code>orbit_result_atom_allows_asymmetric_passing_populations</code>, <code>orbit_result_atom_allows_independent_disconnected_populations</code>, <code>orbit_and_trapping_route_is_semantically_realized</code>, <code>direct_potential_route_is_semantically_realized</code>, <code>direct_route_exposes_equations_six_through_eight_source_formula</code>, <code>inverse_population_route_is_semantically_realized</code>, <code>inverse_route_exposes_equations_nine_through_eleven_source_formula</code>, <code>inverse_route_exposes_equation_twelve_source_formula</code>, <code>arbitrary_wave_route_is_semantically_realized</code>, <code>small_amplitude_route_is_semantically_realized</code>, <code>singular_surrogate_route_is_semantically_realized</code>, <code>laboratory_and_scope_route_is_semantically_realized</code>, <code>complete_assessment_route_is_semantically_realized</code>, <code>all_routes_are_semantically_realizable</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (15)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, <code>routes_expose_only_terminal_outputs</code>, <code>early_source_contracts_are_independent_hypotheses</code>, <code>late_source_contracts_are_independent_hypotheses</code>, <code>result_steps_apply_exact_semantic_inputs</code>, <code>dependent_routes_consume_certified_predecessor_outputs</code>, <code>inverse_result_retains_nonnegativity_requirement</code>, <code>arbitrary_result_retains_interpretive_dispersion_bridge</code>, <code>singular_result_retains_controlled_approximation_and_interpretation</code>, <code>scope_result_retains_open_physical_obligation</code>, <code>complete_result_retains_physics_approximation_interpretation_and_open_scope</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (32)</h3><p class="identifier-run"><code>collisionlessWaveFrameSetup</code>, <code>printedStationaryEquationsOneThroughFour</code>, <code>orbitPopulationCalculation</code>, <code>orbitPopulationResult</code>, <code>directDistributionSetup</code>, <code>directPotentialCalculation</code>, <code>directPotentialEquationsSixThroughEight</code>, <code>directPotentialResult</code>, <code>inverseConstructionSetup</code>, <code>inversePopulationCalculation</code>, <code>inversePopulationEquationsNineThroughEleven</code>, <code>inverseSubstitutedEquationTwelve</code>, <code>endpointCompatibility</code>, <code>nonnegativeTrappedDistribution</code>, <code>legitimacyBridge</code>, <code>inverseConstructionResult</code>, <code>intervalConstructionSetup</code>, <code>arbitraryWaveformCalculation</code>, <code>nondissipativeFrontScope</code>, <code>dispersionInterpretation</code>, <code>arbitraryWaveformResult</code>, <code>smallAmplitudeSetup</code>, <code>smallAmplitudeCalculation</code>, <code>regularLinearizationAssessment</code>, <code>smallAmplitudeResult</code>, <code>momentSurrogateCalculation</code>, <code>singularSurrogateInterpretation</code>, <code>singularSurrogateResult</code>, <code>laboratoryFrameCalculation</code>, <code>physicalExistenceAssessment</code>, <code>laboratoryAndExistenceScopeResult</code>, <code>completePaperResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (32)</h3><p class="identifier-run"><code>waveFrameSetup</code>, <code>waveFrameFormula</code>, <code>orbitCalculation</code>, <code>orbitResult</code>, <code>directSetup</code>, <code>directCalculation</code>, <code>directFormula</code>, <code>directResult</code>, <code>inverseSetup</code>, <code>inverseCalculation</code>, <code>inverseFormula</code>, <code>inverseEquationTwelve</code>, <code>endpointCondition</code>, <code>nonnegativeCondition</code>, <code>physicalLegitimacy</code>, <code>inverseResult</code>, <code>intervalSetup</code>, <code>arbitraryCalculation</code>, <code>frontScope</code>, <code>dispersionScope</code>, <code>arbitraryResult</code>, <code>smallSetup</code>, <code>smallCalculation</code>, <code>regularAssessment</code>, <code>smallResult</code>, <code>momentCalculation</code>, <code>singularInterpretation</code>, <code>singularResult</code>, <code>laboratoryCalculation</code>, <code>existenceAssessment</code>, <code>scopeResult</code>, <code>completeResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (32)</h3><p class="identifier-run"><code>stateWaveFrameSetup</code>, <code>retainPrintedWaveFrameEquations</code>, <code>supplyOrbitCalculation</code>, <code>deriveOrbitResult</code>, <code>stateDirectSetup</code>, <code>supplyDirectCalculation</code>, <code>deriveDirectResult</code>, <code>retainDirectPotentialFormula</code>, <code>stateInverseSetup</code>, <code>supplyInverseCalculation</code>, <code>stateEndpointCompatibility</code>, <code>requireNonnegativeDistribution</code>, <code>supplyLegitimacyBridge</code>, <code>deriveInverseResult</code>, <code>retainInversePopulationFormula</code>, <code>retainInverseEquationTwelveFormula</code>, <code>stateIntervalSetup</code>, <code>supplyArbitraryCalculation</code>, <code>retainNondissipativeFrontScope</code>, <code>interpretDispersionFreedom</code>, <code>deriveArbitraryResult</code>, <code>stateSmallAmplitudeSetup</code>, <code>supplySmallAmplitudeCalculation</code>, <code>assessRegularLinearization</code>, <code>deriveSmallAmplitudeResult</code>, <code>supplyMomentCalculation</code>, <code>interpretSingularSurrogate</code>, <code>deriveSingularResult</code>, <code>transformToLaboratoryFrame</code>, <code>retainOpenPhysicalExistence</code>, <code>deriveScopeResult</code>, <code>assembleCompleteResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (8)</h3><p class="identifier-run"><code>orbitAndTrapping</code>, <code>directPotentialConstruction</code>, <code>inversePopulationConstruction</code>, <code>arbitraryWaveConstruction</code>, <code>smallAmplitudeObstruction</code>, <code>singularMomentSurrogate</code>, <code>laboratoryAndPhysicalScope</code>, <code>completeAssessment</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (8)</h3><p class="identifier-run"><code>collisionlessEnergyOrbitPopulation</code>, <code>prescribedDistributionQuadrature</code>, <code>prescribedProfileTrappedPopulation</code>, <code>disconnectedRegionWaveformConstruction</code>, <code>halfIntegralLinearizationObstruction</code>, <code>momentMatchedSingularRepresentation</code>, <code>galileanTravelWithOpenExistence</code>, <code>completeScopedAssessment</code></p></div>
+      </section>
+    </section>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="orbitAndTrapping">
+        <h3 data-route-field="identifier"><code>orbitAndTrapping</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>collisionlessEnergyOrbitPopulation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateWaveFrameSetup</code>, <code>retainPrintedWaveFrameEquations</code>, <code>supplyOrbitCalculation</code>, <code>deriveOrbitResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>orbitResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="directPotentialConstruction">
+        <h3 data-route-field="identifier"><code>directPotentialConstruction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>prescribedDistributionQuadrature</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>orbitAndTrapping</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDirectSetup</code>, <code>supplyDirectCalculation</code>, <code>deriveDirectResult</code>, <code>retainDirectPotentialFormula</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>directFormula</code>, <code>directResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="inversePopulationConstruction">
+        <h3 data-route-field="identifier"><code>inversePopulationConstruction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>prescribedProfileTrappedPopulation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>orbitAndTrapping</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateInverseSetup</code>, <code>supplyInverseCalculation</code>, <code>stateEndpointCompatibility</code>, <code>requireNonnegativeDistribution</code>, <code>supplyLegitimacyBridge</code>, <code>deriveInverseResult</code>, <code>retainInversePopulationFormula</code>, <code>retainInverseEquationTwelveFormula</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>inverseFormula</code>, <code>inverseEquationTwelve</code>, <code>inverseResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="arbitraryWaveConstruction">
+        <h3 data-route-field="identifier"><code>arbitraryWaveConstruction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>disconnectedRegionWaveformConstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>inversePopulationConstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateIntervalSetup</code>, <code>supplyArbitraryCalculation</code>, <code>retainNondissipativeFrontScope</code>, <code>interpretDispersionFreedom</code>, <code>deriveArbitraryResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>arbitraryResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="smallAmplitudeObstruction">
+        <h3 data-route-field="identifier"><code>smallAmplitudeObstruction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>halfIntegralLinearizationObstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>inversePopulationConstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSmallAmplitudeSetup</code>, <code>supplySmallAmplitudeCalculation</code>, <code>assessRegularLinearization</code>, <code>deriveSmallAmplitudeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>smallResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="singularMomentSurrogate">
+        <h3 data-route-field="identifier"><code>singularMomentSurrogate</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>momentMatchedSingularRepresentation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>smallAmplitudeObstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyMomentCalculation</code>, <code>interpretSingularSurrogate</code>, <code>deriveSingularResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>singularResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="laboratoryAndPhysicalScope">
+        <h3 data-route-field="identifier"><code>laboratoryAndPhysicalScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>galileanTravelWithOpenExistence</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>arbitraryWaveConstruction</code>, <code>singularMomentSurrogate</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>transformToLaboratoryFrame</code>, <code>retainOpenPhysicalExistence</code>, <code>deriveScopeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeAssessment">
+        <h3 data-route-field="identifier"><code>completeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completeScopedAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>orbitAndTrapping</code>, <code>directPotentialConstruction</code>, <code>inversePopulationConstruction</code>, <code>arbitraryWaveConstruction</code>, <code>smallAmplitudeObstruction</code>, <code>singularMomentSurrogate</code>, <code>laboratoryAndPhysicalScope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition preserves eight routes, thirty-two claims and sourced steps, typed stationary equations (1)-(4), typed direct equations (6)-(8), typed inverse equations (9)-(12), exact direct and qualified inverse constructions, controlled small-amplitude and density-moment repair semantics, interpretive dispersion and trapped-particle bridges, open collision and stability obligations, explicit grounding, seventeen countermodels, and five inherited-status audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/BernsteinGreeneKruskal1957.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/BernsteinGreeneKruskal1957/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/BernsteinGreeneKruskal1957/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-wave-frame","label":"Setup: collisionless wave frame","terms":["collisionless wave frame","stationary wave-frame setup","one-dimensional collisionless stationary wave-frame"]},
+      {"target":"concept-orbits","label":"Structure: energy orbits","terms":["energy-orbit populations","energy-orbit route","energy distributions","trapped and passing populations"]},
+      {"target":"concept-direct","label":"Construction: prescribed distributions","terms":["direct construction","direct route","distribution-to-potential construction"]},
+      {"target":"concept-inverse","label":"Construction: prescribed profile","terms":["inverse construction","inverse route","profile-to-population construction","integral inversion"]},
+      {"target":"concept-nonnegative","label":"Requirement: nonnegative population","terms":["nonnegative legitimacy condition","nonnegative trapped distribution","nonnegativity requirement","endpoint compatibility"]},
+      {"target":"concept-arbitrary","label":"Family: qualified waveforms","terms":["qualified arbitrary waveform","qualified arbitrary waveforms","arbitrary-wave result","broad family of pulses"]},
+      {"target":"concept-front","label":"Scope: nondissipative front","terms":["nondissipative front","traveling front","dissipative shock"]},
+      {"target":"concept-dispersion","label":"Interpretation: dispersion freedom","terms":["dispersion interpretation","usual dispersion relation","one-to-one dispersion law"]},
+      {"target":"concept-half-integral","label":"Approximation: half-integral obstruction","terms":["half-integral obstruction","half-integral powers","regular linear representation","small-amplitude obstruction"]},
+      {"target":"concept-surrogate","label":"Approximation: singular moment surrogate","terms":["singular moment surrogate","singular surrogate","first-order moment representation"]},
+      {"target":"concept-damping","label":"Scope: damping data class","terms":["Landau-damping scope","Landau damping","analytic-data damping"]},
+      {"target":"concept-existence","label":"Open: actual-plasma existence","terms":["open actual-plasma existence","actual-plasma existence","physical-existence scope","wave in an actual plasma"]},
+      {"target":"concept-grounding","label":"Meaning: theory/model grounding","terms":["theory/model grounding","theory-world grounding","theory/world grounding","model-claim bridges"]},
+      {"target":"eq-printed-stationary","label":"Printed equations: stationary plasma system","terms":["printed stationary equations","stationary Boltzmann equations","Poisson charge balance","species energies"]},
+      {"target":"eq-energy-orbit","label":"Equation 1: stationary energy distribution","terms":["energy constant along each particle orbit","stationary distribution"]},
+      {"target":"eq-populations","label":"Equation 2: trapped and passing rules","terms":["equal directional occupation","directional partition"]},
+      {"target":"eq-direct","label":"Equation 3: direct quadrature","terms":["potential quadrature","effective potential has a well"]},
+      {"target":"eq-inverse","label":"Equation 4: qualified inversion","terms":["Laplace inversion","self-consistent wave"]},
+      {"target":"eq-dispersion","label":"Equation 5: dispersion interpretation","terms":["independent wavelength and Galilean velocity","wavelength and velocity freedom"]},
+      {"target":"eq-half-integral","label":"Equation 6: linearization obstruction","terms":["ordinary integral-power expansion","amplitude-proportional ansatz"]},
+      {"target":"eq-moment-surrogate","label":"Equation 7: moment surrogate","terms":["principal-value prescription","Dirac-delta term","selected moments"]},
+      {"target":"eq-surrogate-scope","label":"Equation 8: surrogate limits","terms":["pointwise equality","no damping for the singular surrogate"]},
+      {"target":"eq-galilean","label":"Equation 9: laboratory transformation","terms":["Galilean travel","laboratory motion","laboratory frame"]},
+      {"target":"eq-open-existence","label":"Equation 10: open physical existence","terms":["collision effects","perturbative stability","considered possible but not established"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

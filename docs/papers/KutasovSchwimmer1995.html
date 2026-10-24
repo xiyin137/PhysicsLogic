@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Kutasov and Schwimmer's 1995 adjoint-SQCD duality paper.">
+  <title>On Duality in Supersymmetric Yang-Mills Theory — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 101</span></div>
+      <p class="kicker">Formal reconstruction · Adjoint superpotential, chiral-ring truncation, imported SQCD stability, conjectural magnetic rank and dictionary, six anomaly checks, one-flavor nilpotent Higgsing, polynomial vacuum maps, self-dual expectations, free-field obligations, and explicit evidence-versus-proof boundaries</p>
+      <h1>On Duality in Supersymmetric Yang-Mills Theory</h1>
+      <p class="subtitle">A proposed adjoint-SQCD magnetic description and the independent consistency routes that support—but do not prove—it</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> D. Kutasov and A. Schwimmer</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.KutasovSchwimmer1995</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">Select asymptotically free electric SU(<em>N</em><sub>c</sub>) supersymmetric QCD with one adjoint field, <em>N</em><sub>f</sub> fundamental pairs, and an adjoint superpotential of truncation order <em>k</em>. The encoded assessment says that the superpotential lifts adjoint flat directions, truncates the chiral ring, defines meson, adjoint-trace, and dressed-baryon operator towers, and preserves an anomaly-free R symmetry; if the perturbation is relevant, it flows to a new fixed point, while detailed understanding of the unperturbed fixed point remains open. Polynomial deformation plus an imported stability criterion yields stable vacua exactly when <em>N</em><sub>c</sub> ≤ <em>kN</em><sub>f</sub>, with a direct destabilizing superpotential still open. The paper then conjectures a magnetic SU(<em>kN</em><sub>f</sub> − <em>N</em><sub>c</sub>) description and supplies its matter, charge, superpotential, operator, and dressed-baryon dictionary. Six continuous anomaly matches support the proposal but explicitly do not prove it. A one-flavor mass deformation generates an F-term tower and nilpotent vacuum, Higgses exactly <em>k</em> magnetic colors, and reproduces the reduced rank <em>k</em>(<em>N</em><sub>f</sub> − 1) − <em>N</em><sub>c</sub>; this too is evidence, not proof. Polynomial vacuum matching supplies further evidence and recovers lower-truncation and standard SQCD dualities. At the self-dual rank, exact marginality and the coupling-space duality action remain expectations; relevance thresholds and the role of decoupled fields remain open. The complete result is a scoped assessment retaining every conjectural, imported, deformation, expected, and open input.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">8 routes · 28 semantic claims · 28 sourced steps · 14 source contracts · 14 exact joins · 1 adjoint-superpotential root · 1 imported stable-vacuum route · 1 conjectural magnetic-dictionary route · 3 consistency branches · 1 qualified self-dual route · 1 seven-input complete assessment · 1 grounded shared mass-deformation adapter · 6 formal countermodels</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formalization distinguishes a magnetic duality proposal from the deductions and calculations surrounding it. The electric adjoint theory and its superpotential first supply chiral-ring and operator scope. A lower-polynomial deformation reduces the vacuum problem to SQCD factors and imports their stability criterion. In parallel, a conjecture introduces the magnetic rank and a complete proposed dictionary.</p>
+        <p>Anomaly matching, one-flavor mass flow, and polynomial vacuum flow then test that dictionary in different ways. The anomaly route matches six continuous channels. The mass route checks exact rank arithmetic after nilpotent Higgsing. The polynomial route matches stable vacua and connects lower-truncation dualities. Each route contains an explicit proposition that it supports the duality proposal and an explicit negation that it proves the proposal.</p>
+        <p>The self-dual discussion is kept at its stated epistemic strength: new R-charge-two operators and an auxiliary interpolation are calculated, exact marginality and a duality action are expected, an N=2 connection is suggested, and relevance/free-field questions remain open. The final theorem merely conjoins the seven completed route results. Physical grounding of the electric and magnetic descriptions is a further independent requirement.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement below comes only from <code>KutasovSchwimmer1995.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The edition displays the numerical rank identities and stability condition that Lean encodes explicitly. Detailed charge tables, anomaly coefficients, superpotential terms beyond the source-map statement, F-term components, and vacuum solutions remain named proposition-valued calculations and are not reconstructed from outside sources. In particular, no consistency check is rhetorically promoted into a proof of electric–magnetic duality.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#adjoint-theory">2 · Adjoint theory</a><a href="#stability">3 · Stability</a><a href="#dictionary">4 · Proposed dictionary</a><a href="#anomalies">5 · Anomaly evidence</a><a href="#mass-flow">6 · Mass flow</a><a href="#polynomial-flow">7 · Polynomial flow</a><a href="#comments">8 · Self-dual comments</a><a href="#shared-semantics">9 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The proposal and its evidence are separate logical objects</h2></div>
+        <p class="lead dropcap">The adjoint-theory route is the single root. It feeds both the stability analysis and the conjectural magnetic dictionary. Once the dictionary exists as a proposal, anomaly matching, one-flavor mass flow, and qualified self-dual comments branch independently. The polynomial-vacuum route needs both stability and the dictionary. The complete assessment consumes all seven results and therefore inherits every epistemic qualifier.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>Adjoint electric theory</strong><span>asymptotic freedom · superpotential · chiral-ring truncation · operator towers · open unperturbed fixed point</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ two constructions</div>
+          <div class="route-independent"><div class="route-node mode"><strong>Stable-vacuum criterion</strong><span>polynomial deformation · factorization · imported SQCD stability</span></div><div class="route-node warning"><strong>Conjectural magnetic dictionary</strong><span>rank kN<sub>f</sub>−N<sub>c</sub> · matter · charges · operators · baryons</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ independent consistency checks and interpretation</div>
+          <div class="route-independent"><div class="route-node extension"><strong>Six anomaly channels</strong><span>matched coefficients · evidence, not proof</span></div><div class="route-node entropy"><strong>One-flavor mass flow</strong><span>nilpotent vacuum · k-color Higgsing · reduced rank</span></div><div class="route-node mode"><strong>Polynomial vacua</strong><span>stable counts · vacuum map · lower dualities</span></div><div class="route-node warning"><strong>Self-dual comments</strong><span>expectations · suggestion · open thresholds and free fields</span></div></div>
+          <figcaption id="route-caption">Figure 1. Seven substantive routes feed the complete assessment. The polynomial route uniquely depends on both the stability and proposed-dictionary branches.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Adjoint superpotential to chiral and operator consequences</td><td><span class="status deduction">paper derivation</span></td><td>Flow to a new fixed point is conditional on relevance; detailed understanding remains open.</td></tr>
+          <tr><td>Polynomial deformation to stable-vacuum criterion</td><td><span class="status deferred">imported SQCD result</span></td><td>The direct destabilizing superpotential remains an open obligation.</td></tr>
+          <tr><td>Electric theory to magnetic description</td><td><span class="status open">conjecture</span></td><td>The dictionary is established as proposed, not as a proved equivalence.</td></tr>
+          <tr><td>Anomaly matching to duality support</td><td><span class="status interpretation">evidential interpretation</span></td><td>All six matches coexist with an explicit “does not prove duality” statement.</td></tr>
+          <tr><td>One-flavor mass to reduced magnetic theory</td><td><span class="status approximation">deformation argument</span></td><td>Rank consistency supports but does not prove the proposal.</td></tr>
+          <tr><td>Polynomial vacuum map to lower dualities</td><td><span class="status interpretation">deformation evidence</span></td><td>Imported quantum-moduli input and non-proof status remain explicit.</td></tr>
+          <tr><td>Self-dual operators to fixed-point picture</td><td><span class="status expectation">author expectations + open obligations</span></td><td>Marginality, duality action, thresholds, recoupling, and free fields retain distinct statuses.</td></tr>
+          <tr><td>Seven results to complete assessment</td><td><span class="status deduction">checked conjunction</span></td><td>Conjecture, imported result, deformation, expectation, and open status all propagate.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="adjoint-theory">
+        <div class="section-head"><span class="section-number">02</span><h2>The adjoint superpotential fixes the chiral vocabulary and its scope</h2></div>
+        <p class="lead">The electric setup uses parameters (<em>N</em><sub>c</sub>, <em>N</em><sub>f</sub>, <em>k</em>) with positive flavor number, <em>N</em><sub>f</sub> &lt; 2<em>N</em><sub>c</sub>, and <em>k</em> &lt; <em>N</em><sub>c</sub>. The electric description is valid in the ultraviolet, contains the adjoint matter, is asymptotically free, selects the unperturbed interacting infrared fixed point, and includes the adjoint superpotential.</p>
+
+        <div class="equation" id="eq-adjoint-setup">
+          N<sub>f</sub> &gt; 0,
+          &nbsp; N<sub>f</sub> &lt; 2N<sub>c</sub>,
+          &nbsp; k &lt; N<sub>c</sub>,
+          <br>
+          electric SU(N<sub>c</sub>) + adjoint X + N<sub>f</sub> flavor pairs,
+          <br>
+          W = g<sub>k</sub> Tr X<sup>k+1</sup>.
+          <span class="condition"><code>AdjointTheorySetup</code>; arXiv v1 PDF p. 2</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The encoded assessment says that the superpotential lifts adjoint flat directions and truncates the chiral ring. It defines all three represented operator families—meson tower, adjoint-trace tower, and dressed-baryon tower—and selects an anomaly-free R symmetry. If the superpotential is relevant, the perturbation flows to a new fixed point. Detailed understanding of the unperturbed fixed point remains open.</p>
+
+        <div class="equation" id="eq-adjoint-consequences">
+          adjoint setup
+          &Longrightarrow; lifted adjoint flat directions
+          + truncated chiral ring
+          <br>
+          + meson, trace, and dressed-baryon towers
+          + anomaly-free R symmetry,
+          <br>
+          relevance &Longrightarrow; new fixed point,
+          while unperturbed fixed-point understanding remains open.
+          <span class="condition"><code>EstablishedAdjointTheoryConsequences</code>; pp. 2–3</span>
+          <span class="eqno">(2)</span>
+        </div>
+      </section>
+
+      <section id="stability">
+        <div class="section-head"><span class="section-number">03</span><h2>Polynomial deformation reduces stability to imported SQCD factors</h2></div>
+        <p class="lead">Lower polynomial terms preserve the large-field behavior and select an eigenvalue vacuum. The calculation counts <em>k</em> critical points, makes their multiplicities sum to <em>N</em><sub>c</sub>, breaks the gauge group into <em>k</em> factors, integrates out the now-massive adjoint, and imports the stability criterion of each SQCD factor.</p>
+
+        <div class="equation" id="eq-stability-reduction">
+          lower polynomial deformation
+          &Longrightarrow; k critical points,
+          &nbsp; &Sigma;<sub>i</sub> N<sub>i</sub> = N<sub>c</sub>,
+          <br>
+          SU(N<sub>c</sub>) &longrightarrow; product of k SQCD factors,
+          with adjoint integrated out.
+          <span class="condition">deformation calculation plus imported SQCD stability; p. 4</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-stability-criterion">
+          stable vacuum exists
+          &Longleftrightarrow;
+          N<sub>c</sub> &le; kN<sub>f</sub>.
+          <span class="condition"><code>StableRankCondition</code>; coincident roots retained</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>The direct destabilizing superpotential is explicitly left open. Thus the criterion is checked from an imported factor result; it is not a local derivation of every nonperturbative instability.</p>
+      </section>
+
+      <section id="dictionary">
+        <div class="section-head"><span class="section-number">04</span><h2>The magnetic rank and dictionary are precise, but their equivalence is proposed</h2></div>
+        <p class="lead">For parameters admitting a magnetic description, the selected rank is</p>
+
+        <div class="equation" id="eq-magnetic-rank">
+          Ñ<sub>c</sub> = kN<sub>f</sub> − N<sub>c</sub>,
+          <br>
+          with k &gt; 0,
+          &nbsp; N<sub>c</sub> &lt; kN<sub>f</sub>,
+          &nbsp; k &lt; Ñ<sub>c</sub>.
+          <span class="condition"><code>magneticColors</code> and <code>HasMagneticDescription</code></span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>The magnetic setup chooses magnetic quarks, an adjoint, meson singlets, global symmetry, and this rank. Its calculation selects the magnetic superpotential, verifies its R symmetry, calculates matter charges, proposes maps for all three operator families, calculates the dressed-baryon map, and checks its charge compatibility.</p>
+
+        <div class="equation" id="eq-dictionary">
+          electric description &sim; magnetic description
+          <span class="condition">conjectural physical equivalence</span>
+          <br>
+          + magnetic matter and superpotential
+          + charge assignments
+          <br>
+          + maps of mesons, adjoint traces, and dressed baryons
+          + baryon charge compatibility
+          <br>
+          &Longrightarrow; established proposed magnetic dictionary.
+          <span class="condition">pp. 5–6; “established” qualifies the dictionary, not the duality conjecture</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Proposed magnetic dictionary</span><span class="status open">conjecture + checked dictionary packaging</span></div><p>The duality proposal is a physical-equivalence premise. Lean then checks that it and the calculated dictionary form <code>EstablishedProposedMagneticDictionary</code>. The source-map audit proves that conjectural status reaches the result.</p><span class="source-anchor"><code>representation_equivalence_realizes_duality_proposal</code> · <code>proposed_magnetic_matter_and_operator_maps_establish_dictionary</code> · <code>dictionary_retains_conjectural_status</code></span></div>
+      </section>
+
+      <section id="anomalies">
+        <div class="section-head"><span class="section-number">05</span><h2>Six anomaly matches are nontrivial evidence, not a duality theorem</h2></div>
+        <p class="lead">Using the proposed electric and magnetic content, the calculation treats every represented continuous anomaly channel:</p>
+
+        <div class="equation" id="eq-anomaly-channels">
+          SU(N<sub>f</sub>)<sub>L</sub><sup>3</sup>,
+          &nbsp; SU(N<sub>f</sub>)<sub>L</sub><sup>2</sup>R,
+          &nbsp; SU(N<sub>f</sub>)<sub>L</sub><sup>2</sup>B,
+          <br>
+          R,
+          &nbsp; R<sup>3</sup>,
+          &nbsp; B<sup>2</sup>R:
+          <br>
+          electric coefficient = magnetic coefficient in every channel.
+          <span class="condition">the six values of <code>AnomalyChannel</code>; equation (3.5), p. 6</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-anomaly-evidence">
+          anomaly matching supports the proposal,
+          <br>
+          anomaly matching proves duality = false.
+          <span class="condition">both propositions are outputs of <code>AnomalyMatchingCalculation</code></span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>The baryon map and its charge compatibility already belong to the dictionary calculation; the anomaly route adds the six channel matches and their evidential interpretation. A formal countermodel independently blocks anomaly matching from implying duality.</p>
+      </section>
+
+      <section id="mass-flow">
+        <div class="section-head"><span class="section-number">06</span><h2>A one-flavor mass Higgses exactly <em>k</em> magnetic colors</h2></div>
+        <p class="lead">Add a nonzero mass to one electric flavor and the corresponding linear magnetic meson deformation. The calculation supplies the magnetic F-term tower, derives the last-flavor condensate, selects a nilpotent adjoint vacuum, and makes the condensate Higgs the magnetic rank by the truncation number <em>k</em>.</p>
+
+        <div class="equation" id="eq-rank-flow">
+          Ñ<sub>c</sub> = kN<sub>f</sub> − N<sub>c</sub>,
+          <br>
+          Ñ<sub>c</sub>′ = Ñ<sub>c</sub> − k
+          = k(N<sub>f</sub> − 1) − N<sub>c</sub>,
+          <br>
+          N<sub>f</sub>′ = N<sub>f</sub> − 1.
+          <span class="condition">checked natural-number identity <code>one_flavor_mass_reduces_magnetic_rank_by_truncation</code></span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>After massive fields are integrated out, the reduced theory matches the magnetic dictionary with the new parameter set. For every dressed mass labeled by 1 ≤ <em>j</em> ≤ <em>k</em>, the encoded rank reduction pairs <em>j</em> with <em>k</em> + 1 − <em>j</em>.</p>
+
+        <div class="equation conclusion" id="eq-mass-evidence">
+          one-flavor mass flow supports the proposal,
+          <br>
+          one-flavor mass flow proves duality = false.
+          <span class="condition">deformation consistency, not proof</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>One-flavor mass consistency</span><span class="status approximation">deformation calculation + checked rank arithmetic</span></div><p>The substantive algebraic deduction is the equality of the Higgsed rank with the magnetic rank computed after reducing the flavor number. Every F-term, condensate, nilpotent-vacuum, and integration statement remains an explicit calculation output.</p><span class="source-anchor"><code>one_flavor_mass_flow_matches_reduced_magnetic_rank</code> · <code>mass_flow_retains_deformation_status</code></span></div>
+      </section>
+
+      <section id="polynomial-flow">
+        <div class="section-head"><span class="section-number">07</span><h2>Polynomial vacua connect the proposed duality to lower-truncation cases</h2></div>
+        <p class="lead">This route needs both the stable-vacuum result and the proposed dictionary. Lower polynomial terms select corresponding electric and magnetic vacua. The calculation classifies both sides, excludes unstable magnetic vacua, matches the stable-vacuum count, and constructs the vacuum map.</p>
+
+        <div class="equation" id="eq-polynomial-map">
+          stable-vacuum criterion + proposed dictionary
+          + selected polynomial vacua
+          <br>
+          &Longrightarrow; classified electric and magnetic vacua
+          + unstable magnetic vacua excluded
+          <br>
+          + equal stable counts + calculated vacuum map.
+          <span class="condition">pp. 7–9</span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <p>For the special unbroken electric vacuum, the magnetic vacuum breaks into two factors, a meson F-term sets a composite to zero, an imported quantum-moduli constraint is used, and a baryon condensate breaks the residual U(1). Standard SQCD duality is recovered. The general map recovers product dualities of lower truncation and says the polynomial flows connect them.</p>
+
+        <div class="equation conclusion" id="eq-polynomial-evidence">
+          polynomial flows connect lower-k dualities
+          and support the proposal,
+          <br>
+          polynomial flow proves duality = false.
+          <span class="condition">further consistency evidence with imported quantum-moduli input</span>
+          <span class="eqno">(12)</span>
+        </div>
+      </section>
+
+      <section id="comments">
+        <div class="section-head"><span class="section-number">08</span><h2>The self-dual discussion mixes calculations, expectations, suggestions, and open questions</h2></div>
+        <p class="lead">The self-dual rank is encoded exactly:</p>
+
+        <div class="equation" id="eq-self-dual">
+          kN<sub>f</sub> = 2N<sub>c</sub>
+          &Longleftrightarrow; Ñ<sub>c</sub> = N<sub>c</sub>.
+          <span class="condition"><code>AtSelfDualRank</code></span>
+          <span class="eqno">(13)</span>
+        </div>
+
+        <p>At this point, R-charge-two operators appear and an auxiliary meson interpolation is calculated. Exact marginality and the duality action on the fixed-point manifold are expectations. A connection to N=2 duality is suggested. The relevance threshold is unknown; free operators decouple; magnetic recoupling is expected; the role of the free fields remains open; and the duality proposal remains unproved.</p>
+
+        <div class="equation" id="eq-comments-scope">
+          calculated: R-charge-two operators, auxiliary interpolation;
+          <br>
+          expected: exact marginality, fixed-point duality action, magnetic recoupling;
+          <br>
+          suggested: N=2 connection;
+          <br>
+          open: relevance threshold, free-field role, proof of duality.
+          <span class="condition"><code>EstablishedQualifiedComments</code>; pp. 10–11</span>
+          <span class="eqno">(14)</span>
+        </div>
+
+        <p>The complete scoped result conjoins the adjoint, stability, dictionary, anomaly, mass-flow, polynomial-flow, and comments results. A separate theorem combines that result with explicit theory/model grounding; completed routes alone do not provide the grounding.</p>
+
+        <div class="equation conclusion" id="eq-complete">
+          complete scoped result
+          = adjoint consequences + stability criterion + proposed dictionary
+          <br>
+          + anomaly checks + mass-flow consistency
+          + polynomial-flow evidence + qualified comments.
+          <span class="condition">main source-map conclusion; all epistemic qualifiers retained</span>
+          <span class="eqno">(15)</span>
+        </div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">09</span><h2>The mass-flow route realizes a reusable grounded deformation pattern</h2></div>
+        <p class="lead">The shared adapter selects the electric and magnetic descriptions, original and one-flavor-reduced parameters, mass, condensate, original rank, rank drop <em>k</em>, Higgsed rank, nilpotent-adjoint-chain mode, and mass-flow regime.</p>
+
+        <div class="equation" id="eq-shared-mass-flow">
+          electric mass + magnetic deformation
+          &Longrightarrow; F-term response
+          &Longrightarrow; nonzero condensate
+          <br>
+          &Longrightarrow; nilpotent k-color Higgsing
+          &Longrightarrow; reduced parameters
+          &Longrightarrow; reduced-rank dictionary match,
+          <br>
+          with “supports proposal” and “proves duality = false.”
+          <span class="condition">shared <code>MagneticMassDeformationConsistency</code> route · <code>one_flavor_mass_source_inputs_make_shared_route_applicable</code> · <code>one_flavor_mass_flow_exhibits_nonvacuous_shared_consistency</code></span>
+          <span class="eqno">(16)</span>
+        </div>
+
+        <p>The output-led established mass-flow result is exact context selection plus a direct nonvacuous endpoint requiring the selected setup, five calculations, five outputs, evidence, and explicit nonproof together. The shared theorem reconstructs route applicability from those facts. Grounding then separately requires exact selection, that the selected adjoint-SQCD theory use both descriptions, that both descriptions represent the selected infrared world, and that every shared claim transfer to the chosen theory and physical interpretation.</p>
+
+        <p>The raw adjoint-SQCD setup and calculation also realize ordinary and source-sensitive structural explanations without first consuming the packaged endpoint. <code>one_flavor_mass_source_inputs_realize_structural_shared_consistency_explanation</code> executes the shared route, while <code>one_flavor_mass_source_inputs_realize_source_structural_shared_consistency_explanation</code> retains the typed adjoint meson F-term tower, nilpotent vacuum, and <em>k</em>-color Higgsing through <code>kutasovSchwimmerMagneticMassDeformationDerivationObtains</code>.</p>
+
+        <div class="logic-note"><h3>Scope of reuse</h3><p>The adapter captures the one-flavor deformation and rank-consistency chain. The conjectural full dictionary, anomaly channels, polynomial vacua, and self-dual comments remain paper-local. The main complete result has its own simpler grounding predicate, also kept separate from route completion.</p></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-adjoint" data-concept-definition><h3>Adjoint SQCD setup</h3><p>The electric SU(<em>N</em><sub>c</sub>) theory with adjoint matter, <em>N</em><sub>f</sub> flavors, truncation <em>k</em>, and the selected superpotential.</p><span class="source-anchor"><code>AdjointTheorySetup</code></span></article>
+          <article class="concept-entry" id="concept-chiral" data-concept-definition><h3>Truncated chiral vocabulary</h3><p>Lifted adjoint flat directions, truncated chiral ring, three operator towers, and anomaly-free R symmetry.</p><span class="source-anchor"><code>EstablishedAdjointTheoryConsequences</code></span></article>
+          <article class="concept-entry" id="concept-stability" data-concept-definition><h3>Stable-vacuum criterion</h3><p>The imported-factor result that a stable polynomial-deformation vacuum exists exactly when <em>N</em><sub>c</sub> ≤ <em>kN</em><sub>f</sub>.</p><span class="source-anchor"><code>EstablishedStableVacuumCriterion</code></span></article>
+          <article class="concept-entry" id="concept-proposal" data-concept-definition><h3>Duality proposal</h3><p>The conjectural physical equivalence of the selected electric and magnetic descriptions.</p><span class="source-anchor"><code>DualityProposal</code></span></article>
+          <article class="concept-entry" id="concept-dictionary" data-concept-definition><h3>Proposed magnetic dictionary</h3><p>The magnetic rank, matter, symmetry, superpotential, charges, operator maps, and dressed-baryon compatibility.</p><span class="source-anchor"><code>EstablishedProposedMagneticDictionary</code></span></article>
+          <article class="concept-entry" id="concept-anomaly" data-concept-definition><h3>Anomaly evidence</h3><p>Matching electric and magnetic coefficients in six continuous channels, interpreted as support and explicitly not proof.</p><span class="source-anchor"><code>EstablishedAnomalyAndOperatorChecks</code></span></article>
+          <article class="concept-entry" id="concept-mass" data-concept-definition><h3>One-flavor mass consistency</h3><p>The nilpotent-Higgsing route that removes one flavor, drops the magnetic rank by <em>k</em>, and reproduces the reduced dictionary.</p><span class="source-anchor"><code>EstablishedOneFlavorMassConsistency</code></span></article>
+          <article class="concept-entry" id="concept-polynomial" data-concept-definition><h3>Polynomial vacuum flow</h3><p>The electric/magnetic vacuum map, stable-count match, special vacuum analysis, and connection to lower-truncation dualities.</p><span class="source-anchor"><code>EstablishedPolynomialVacuumFlow</code></span></article>
+          <article class="concept-entry" id="concept-selfdual" data-concept-definition><h3>Self-dual rank</h3><p>The parameter condition <em>kN</em><sub>f</sub> = 2<em>N</em><sub>c</sub> under which the magnetic and electric color ranks coincide.</p><span class="source-anchor"><code>AtSelfDualRank</code></span></article>
+          <article class="concept-entry" id="concept-comments" data-concept-definition><h3>Qualified fixed-point comments</h3><p>The calculated, expected, suggested, and open statements at the self-dual and interacting-infrared regimes.</p><span class="source-anchor"><code>EstablishedQualifiedComments</code></span></article>
+          <article class="concept-entry" id="concept-complete" data-concept-definition><h3>Complete scoped assessment</h3><p>The seven-route conjunction that retains conjecture, imported result, deformation argument, author expectation, and open obligation.</p><span class="source-anchor"><code>CompleteScopedResult</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared magnetic mass-deformation model</h3><p>The reusable one-flavor mass, F-term, condensate, Higgsing, parameter-reduction, and dictionary-match semantics.</p><span class="source-anchor"><code>sharedMagneticMassDeformationModel</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory/model grounding</h3><p>The independent requirement that both descriptions are used by the selected theory and represent the selected infrared world.</p><span class="source-anchor"><code>TheoryModelGrounding</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, non-implications, and provenance</h2></div>
+        <p>The source map declares eight routes, twenty-eight claims, and twenty-eight sourced steps. Fourteen local source contracts are premise-free; fourteen setup and result deductions reopen exact premise maps. Coverage interprets every atom through the paper-local adjoint-SQCD framework, certifies every route without extracting semantic outputs from route certificates, and proves exhaustive coverage. The complete scoped assessment is the main conclusion.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared outputs</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Adjoint theory</td><td>—</td><td>Chiral, operator, R-symmetry, conditional fixed-point, and open-scope consequences</td><td><span class="status deduction">paper derivation</span></td></tr>
+          <tr><td>Stable vacuum</td><td>Adjoint theory</td><td>Polynomial reduction and stable-vacuum criterion</td><td><span class="status deferred">imported SQCD input</span></td></tr>
+          <tr><td>Proposed dictionary</td><td>Adjoint theory</td><td>Conjectural equivalence plus complete magnetic dictionary</td><td><span class="status open">conjecture</span></td></tr>
+          <tr><td>Anomaly checks</td><td>Proposed dictionary</td><td>Six matched channels and evidence/non-proof pair</td><td><span class="status interpretation">consistency evidence</span></td></tr>
+          <tr><td>One-flavor mass flow</td><td>Proposed dictionary</td><td>F-term, condensate, nilpotent Higgsing, reduced rank and dictionary</td><td><span class="status approximation">deformation argument</span></td></tr>
+          <tr><td>Polynomial vacuum flow</td><td>Stable vacuum; proposed dictionary</td><td>Vacuum classification/map, lower dualities, evidence/non-proof pair</td><td><span class="status interpretation">deformation evidence</span></td></tr>
+          <tr><td>Qualified comments</td><td>Proposed dictionary</td><td>Self-dual calculations, expectations, suggestion, and open obligations</td><td><span class="status expectation">expected + open</span></td></tr>
+          <tr><td>Complete assessment</td><td>All seven routes</td><td>Complete seven-result conjunction</td><td><span class="status open">scoped synthesis retaining every qualifier</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Adjoint theory · <code>adjoint_theory_route_is_semantically_realized</code></summary><div>Requires the eight-part electric setup and conditional consequences assessment; certifies the only dependency-free route.</div></details>
+        <details><summary>Stable vacuum · <code>stable_vacuum_route_is_semantically_realized</code></summary><div>Reconstructs the stability setup from the checked adjoint result plus local polynomial-deformation data, then applies the imported SQCD-factor calculation.</div></details>
+        <details><summary>Proposed dictionary · <code>proposed_dictionary_route_is_semantically_realized</code></summary><div>Reconstructs the magnetic setup from the checked adjoint result plus local magnetic data, then combines it with the independent duality proposal and dictionary calculation.</div></details>
+        <details><summary>Anomaly checks · <code>anomaly_checks_route_is_semantically_realized</code></summary><div>Reconstructs the anomaly setup from the checked proposed dictionary, then applies the six-channel calculation while preserving support and non-proof.</div></details>
+        <details><summary>One-flavor mass flow · <code>one_flavor_mass_flow_route_is_semantically_realized</code></summary><div>Reconstructs the mass setup from the checked dictionary plus local deformation data, then applies the full F-term/Higgsing calculation and derives the reduced-rank equality.</div></details>
+        <details><summary>Polynomial vacuum flow · <code>polynomial_vacuum_flow_route_is_semantically_realized</code></summary><div>Reconstructs its setup from checked stability and dictionary outputs plus local electric/magnetic vacuum data before applying the vacuum calculation.</div></details>
+        <details><summary>Qualified comments · <code>qualified_comments_route_is_semantically_realized</code></summary><div>Reconstructs the self-dual setup from the checked dictionary plus local self-dual data, then preserves calculated, expected, suggested, and open statements.</div></details>
+        <details><summary>Complete assessment · <code>complete_assessment_route_is_semantically_realized</code></summary><div>Consumes all seven certificates and checks the final conjunction without strengthening any route.</div></details>
+
+        <h3>Six formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Anomaly matching</td><td>Proof of duality</td><td><code>anomaly_matching_does_not_prove_duality</code></td></tr>
+          <tr><td>Mass-deformation consistency</td><td>Proof of duality</td><td><code>mass_deformation_consistency_does_not_prove_duality</code></td></tr>
+          <tr><td>Polynomial-vacuum matching</td><td>Proof of duality</td><td><code>polynomial_vacuum_matching_does_not_prove_duality</code></td></tr>
+          <tr><td>Expected exact marginality</td><td>An established fixed point</td><td><code>expected_exact_marginality_is_not_an_established_fixed_point</code></td></tr>
+          <tr><td>Stable-vacuum criterion</td><td>The magnetic dictionary</td><td><code>stable_vacuum_criterion_does_not_supply_magnetic_dictionary</code></td></tr>
+          <tr><td>All completed routes</td><td>Theory/model grounding</td><td><code>completed_routes_do_not_supply_theory_model_grounding</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify graph structure. <code>routes_have_exact_predecessor_graph</code>, the early and late source-contract audits, <code>dependent_setups_apply_exact_predecessor_outputs_and_local_inputs</code>, and <code>result_steps_apply_exact_semantic_inputs</code> pin the premise graph. <code>every_source_claim_has_semantics</code> covers all twenty-eight claims, and <code>route_semantic_realization_is_exhaustive</code> constructs all eight routes from fourteen source contracts. Dedicated status audits preserve the conjectural dictionary, imported stability input, deformation status of the mass flow, expected/open status of the comments, and all five qualifier classes in the complete result. <code>complete_result_and_grounding_establish_grounded_assessment</code> joins—but does not identify—the complete assessment and its separate grounding.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>D. Kutasov and A. Schwimmer, <em>On Duality in Supersymmetric Yang-Mills Theory</em>, Physics Letters B 354 (1995), 315–321.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (34)</h3>
+            <p class="identifier-run"><code>one_flavor_mass_reduces_magnetic_rank_by_truncation</code><span aria-hidden="true"> · </span><code>representation_equivalence_realizes_duality_proposal</code><span aria-hidden="true"> · </span><code>adjoint_superpotential_establishes_chiral_ring_and_operator_scope</code><span aria-hidden="true"> · </span><code>adjoint_result_and_stability_local_setup_establish_stability_setup</code><span aria-hidden="true"> · </span><code>polynomial_deformation_establishes_stable_vacuum_criterion</code><span aria-hidden="true"> · </span><code>adjoint_result_and_dictionary_local_setup_establish_dictionary_setup</code><span aria-hidden="true"> · </span><code>proposed_magnetic_matter_and_operator_maps_establish_dictionary</code><span aria-hidden="true"> · </span><code>dictionary_result_establishes_anomaly_matching_setup</code><span aria-hidden="true"> · </span><code>anomaly_and_baryon_checks_supply_evidence_not_duality</code><span aria-hidden="true"> · </span><code>dictionary_result_and_mass_local_setup_establish_mass_setup</code><span aria-hidden="true"> · </span><code>one_flavor_mass_flow_matches_reduced_magnetic_rank</code><span aria-hidden="true"> · </span><code>magnetic_mass_deformation_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>one_flavor_mass_flow_makes_shared_route_applicable</code><span aria-hidden="true"> · </span><code>one_flavor_mass_source_inputs_make_shared_route_applicable</code><span aria-hidden="true"> · </span><code>one_flavor_mass_source_inputs_realize_structural_shared_consistency_explanation</code><span aria-hidden="true"> · </span><code>one_flavor_mass_source_inputs_realize_source_structural_shared_consistency_explanation</code><span aria-hidden="true"> · </span><code>one_flavor_mass_flow_realizes_shared_consistency</code><span aria-hidden="true"> · </span><code>one_flavor_mass_flow_exhibits_nonvacuous_shared_consistency</code><span aria-hidden="true"> · </span><code>magnetic_mass_deformation_model_inputs_establish_grounding</code><span aria-hidden="true"> · </span><code>mass_flow_establishes_grounded_shared_consistency</code><span aria-hidden="true"> · </span><code>grounded_mass_flow_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>stability_dictionary_and_polynomial_local_setup_establish_polynomial_setup</code><span aria-hidden="true"> · </span><code>polynomial_vacuum_map_supplies_further_consistency_evidence</code><span aria-hidden="true"> · </span><code>dictionary_result_and_comments_local_setup_establish_comments_setup</code><span aria-hidden="true"> · </span><code>self_dual_comments_retain_expectations_and_open_obligations</code><span aria-hidden="true"> · </span><code>independent_routes_establish_complete_scoped_result</code><span aria-hidden="true"> · </span><code>complete_result_and_grounding_establish_grounded_assessment</code><span aria-hidden="true"> · </span><code>complete_reduced_adjoint_duality_readout_realizes_source_boundaries</code><span aria-hidden="true"> · </span><code>anomaly_matching_does_not_prove_duality</code><span aria-hidden="true"> · </span><code>mass_deformation_consistency_does_not_prove_duality</code><span aria-hidden="true"> · </span><code>polynomial_vacuum_matching_does_not_prove_duality</code><span aria-hidden="true"> · </span><code>expected_exact_marginality_is_not_an_established_fixed_point</code><span aria-hidden="true"> · </span><code>stable_vacuum_criterion_does_not_supply_magnetic_dictionary</code><span aria-hidden="true"> · </span><code>completed_routes_do_not_supply_theory_model_grounding</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (10)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>adjoint_theory_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>stable_vacuum_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>proposed_dictionary_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>anomaly_checks_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>one_flavor_mass_flow_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>polynomial_vacuum_flow_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>qualified_comments_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (13)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>early_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>late_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>dependent_setups_apply_exact_predecessor_outputs_and_local_inputs</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>dictionary_retains_conjectural_status</code><span aria-hidden="true"> · </span><code>stability_retains_imported_sqcd_input</code><span aria-hidden="true"> · </span><code>mass_flow_retains_deformation_status</code><span aria-hidden="true"> · </span><code>comments_retain_expectation_and_open_status</code><span aria-hidden="true"> · </span><code>complete_result_retains_all_epistemic_qualifiers</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (28)</h3>
+            <p class="identifier-run"><code>adjointTheorySetup</code><span aria-hidden="true"> · </span><code>adjointConsequencesAssessment</code><span aria-hidden="true"> · </span><code>adjointTheoryConsequences</code><span aria-hidden="true"> · </span><code>stabilityLocalSetup</code><span aria-hidden="true"> · </span><code>stabilitySetup</code><span aria-hidden="true"> · </span><code>stabilityCalculation</code><span aria-hidden="true"> · </span><code>stableVacuumCriterion</code><span aria-hidden="true"> · </span><code>dualityProposal</code><span aria-hidden="true"> · </span><code>magneticDictionaryLocalSetup</code><span aria-hidden="true"> · </span><code>magneticDictionarySetup</code><span aria-hidden="true"> · </span><code>magneticDictionaryCalculation</code><span aria-hidden="true"> · </span><code>proposedMagneticDictionary</code><span aria-hidden="true"> · </span><code>anomalyMatchingSetup</code><span aria-hidden="true"> · </span><code>anomalyMatchingCalculation</code><span aria-hidden="true"> · </span><code>anomalyAndOperatorChecks</code><span aria-hidden="true"> · </span><code>oneFlavorMassLocalSetup</code><span aria-hidden="true"> · </span><code>oneFlavorMassSetup</code><span aria-hidden="true"> · </span><code>oneFlavorMassCalculation</code><span aria-hidden="true"> · </span><code>oneFlavorMassConsistency</code><span aria-hidden="true"> · </span><code>polynomialVacuumFlowLocalSetup</code><span aria-hidden="true"> · </span><code>polynomialVacuumFlowSetup</code><span aria-hidden="true"> · </span><code>polynomialVacuumFlowCalculation</code><span aria-hidden="true"> · </span><code>polynomialVacuumFlow</code><span aria-hidden="true"> · </span><code>qualifiedCommentsLocalSetup</code><span aria-hidden="true"> · </span><code>qualifiedCommentsSetup</code><span aria-hidden="true"> · </span><code>qualifiedCommentsAssessment</code><span aria-hidden="true"> · </span><code>qualifiedComments</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (28)</h3>
+            <p class="identifier-run"><code>adjointSetup</code><span aria-hidden="true"> · </span><code>adjointAssessment</code><span aria-hidden="true"> · </span><code>adjointResult</code><span aria-hidden="true"> · </span><code>stabilityLocal</code><span aria-hidden="true"> · </span><code>stabilitySetup</code><span aria-hidden="true"> · </span><code>stabilityCalculation</code><span aria-hidden="true"> · </span><code>stabilityResult</code><span aria-hidden="true"> · </span><code>proposal</code><span aria-hidden="true"> · </span><code>dictionaryLocal</code><span aria-hidden="true"> · </span><code>dictionarySetup</code><span aria-hidden="true"> · </span><code>dictionaryCalculation</code><span aria-hidden="true"> · </span><code>dictionaryResult</code><span aria-hidden="true"> · </span><code>anomalySetup</code><span aria-hidden="true"> · </span><code>anomalyCalculation</code><span aria-hidden="true"> · </span><code>anomalyResult</code><span aria-hidden="true"> · </span><code>massLocal</code><span aria-hidden="true"> · </span><code>massSetup</code><span aria-hidden="true"> · </span><code>massCalculation</code><span aria-hidden="true"> · </span><code>massResult</code><span aria-hidden="true"> · </span><code>polynomialLocal</code><span aria-hidden="true"> · </span><code>polynomialSetup</code><span aria-hidden="true"> · </span><code>polynomialCalculation</code><span aria-hidden="true"> · </span><code>polynomialResult</code><span aria-hidden="true"> · </span><code>commentsLocal</code><span aria-hidden="true"> · </span><code>commentsSetup</code><span aria-hidden="true"> · </span><code>commentsAssessment</code><span aria-hidden="true"> · </span><code>commentsResult</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (28)</h3>
+            <p class="identifier-run"><code>stateAdjointSetup</code><span aria-hidden="true"> · </span><code>supplyAdjointAssessment</code><span aria-hidden="true"> · </span><code>deriveAdjointResult</code><span aria-hidden="true"> · </span><code>supplyStabilityLocalSetup</code><span aria-hidden="true"> · </span><code>deriveStabilitySetup</code><span aria-hidden="true"> · </span><code>supplyStabilityCalculation</code><span aria-hidden="true"> · </span><code>deriveStabilityResult</code><span aria-hidden="true"> · </span><code>stateDualityProposal</code><span aria-hidden="true"> · </span><code>supplyDictionaryLocalSetup</code><span aria-hidden="true"> · </span><code>deriveDictionarySetup</code><span aria-hidden="true"> · </span><code>supplyDictionaryCalculation</code><span aria-hidden="true"> · </span><code>deriveDictionaryResult</code><span aria-hidden="true"> · </span><code>deriveAnomalySetup</code><span aria-hidden="true"> · </span><code>supplyAnomalyCalculation</code><span aria-hidden="true"> · </span><code>deriveAnomalyResult</code><span aria-hidden="true"> · </span><code>supplyMassLocalSetup</code><span aria-hidden="true"> · </span><code>deriveMassSetup</code><span aria-hidden="true"> · </span><code>supplyMassCalculation</code><span aria-hidden="true"> · </span><code>deriveMassResult</code><span aria-hidden="true"> · </span><code>supplyPolynomialLocalSetup</code><span aria-hidden="true"> · </span><code>derivePolynomialSetup</code><span aria-hidden="true"> · </span><code>supplyPolynomialCalculation</code><span aria-hidden="true"> · </span><code>derivePolynomialResult</code><span aria-hidden="true"> · </span><code>supplyCommentsLocalSetup</code><span aria-hidden="true"> · </span><code>deriveCommentsSetup</code><span aria-hidden="true"> · </span><code>supplyCommentsAssessment</code><span aria-hidden="true"> · </span><code>deriveCommentsResult</code><span aria-hidden="true"> · </span><code>combineCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (8)</h3>
+            <p class="identifier-run"><code>adjointTheory</code><span aria-hidden="true"> · </span><code>stableVacuum</code><span aria-hidden="true"> · </span><code>proposedDictionary</code><span aria-hidden="true"> · </span><code>anomalyChecks</code><span aria-hidden="true"> · </span><code>oneFlavorMassFlow</code><span aria-hidden="true"> · </span><code>polynomialVacuumFlow</code><span aria-hidden="true"> · </span><code>qualifiedComments</code><span aria-hidden="true"> · </span><code>completeAssessment</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (8)</h3>
+            <p class="identifier-run"><code>adjointSuperpotentialConsequences</code><span aria-hidden="true"> · </span><code>polynomialStabilityReduction</code><span aria-hidden="true"> · </span><code>conjecturalMagneticDictionary</code><span aria-hidden="true"> · </span><code>anomalyAndOperatorEvidence</code><span aria-hidden="true"> · </span><code>massDeformationConsistency</code><span aria-hidden="true"> · </span><code>polynomialVacuumConsistency</code><span aria-hidden="true"> · </span><code>qualifiedFixedPointInterpretation</code><span aria-hidden="true"> · </span><code>scopedSynthesis</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="adjointTheory">
+        <h3 data-route-field="identifier"><code>adjointTheory</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>adjointSuperpotentialConsequences</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateAdjointSetup</code>, <code>supplyAdjointAssessment</code>, <code>deriveAdjointResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>adjointResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="stableVacuum">
+        <h3 data-route-field="identifier"><code>stableVacuum</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>polynomialStabilityReduction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>adjointTheory</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyStabilityLocalSetup</code>, <code>deriveStabilitySetup</code>, <code>supplyStabilityCalculation</code>, <code>deriveStabilityResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>stabilityResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="proposedDictionary">
+        <h3 data-route-field="identifier"><code>proposedDictionary</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conjecturalMagneticDictionary</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>adjointTheory</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDualityProposal</code>, <code>supplyDictionaryLocalSetup</code>, <code>deriveDictionarySetup</code>, <code>supplyDictionaryCalculation</code>, <code>deriveDictionaryResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>dictionaryResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="anomalyChecks">
+        <h3 data-route-field="identifier"><code>anomalyChecks</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>anomalyAndOperatorEvidence</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>proposedDictionary</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>deriveAnomalySetup</code>, <code>supplyAnomalyCalculation</code>, <code>deriveAnomalyResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>anomalyResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="oneFlavorMassFlow">
+        <h3 data-route-field="identifier"><code>oneFlavorMassFlow</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>massDeformationConsistency</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>proposedDictionary</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyMassLocalSetup</code>, <code>deriveMassSetup</code>, <code>supplyMassCalculation</code>, <code>deriveMassResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>massResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="polynomialVacuumFlow">
+        <h3 data-route-field="identifier"><code>polynomialVacuumFlow</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>polynomialVacuumConsistency</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>stableVacuum</code>, <code>proposedDictionary</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyPolynomialLocalSetup</code>, <code>derivePolynomialSetup</code>, <code>supplyPolynomialCalculation</code>, <code>derivePolynomialResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>polynomialResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="qualifiedComments">
+        <h3 data-route-field="identifier"><code>qualifiedComments</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedFixedPointInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>proposedDictionary</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyCommentsLocalSetup</code>, <code>deriveCommentsSetup</code>, <code>supplyCommentsAssessment</code>, <code>deriveCommentsResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>commentsResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeAssessment">
+        <h3 data-route-field="identifier"><code>completeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>scopedSynthesis</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>adjointTheory</code>, <code>stableVacuum</code>, <code>proposedDictionary</code>, <code>anomalyChecks</code>, <code>oneFlavorMassFlow</code>, <code>polynomialVacuumFlow</code>, <code>qualifiedComments</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>combineCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving eight routes, twenty-eight claims, fourteen source contracts, fourteen exact joins, the adjoint-superpotential consequences, imported stability criterion, conjectural magnetic dictionary, six anomaly checks, exact mass-flow rank arithmetic, polynomial-vacuum evidence, expected and open self-dual comments, one grounded shared deformation model, six formal countermodels, and the central fact that consistency evidence is not proof of duality.<div class="footer-files"><a href="../../PhysicsLogic/Papers/KutasovSchwimmer1995.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/KutasovSchwimmer1995/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/KutasovSchwimmer1995/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-adjoint","label":"Setup: adjoint SQCD","terms":["adjoint SQCD setup","adjoint electric theory","electric setup","adjoint superpotential"]},
+      {"target":"concept-chiral","label":"Consequences: chiral and operator scope","terms":["truncated chiral vocabulary","chiral-ring truncation","truncated chiral ring","operator towers","adjoint flat directions"]},
+      {"target":"concept-stability","label":"Criterion: stable vacuum","terms":["stable-vacuum criterion","stable vacuum","imported SQCD stability","SQCD factor criterion"]},
+      {"target":"concept-proposal","label":"Status: duality conjecture","terms":["duality proposal","conjectural magnetic description","conjectural physical equivalence","proof of duality"]},
+      {"target":"concept-dictionary","label":"Proposal: magnetic dictionary","terms":["proposed magnetic dictionary","magnetic dictionary","magnetic rank","matter and operator maps"]},
+      {"target":"concept-anomaly","label":"Evidence: anomaly matching","terms":["anomaly evidence","anomaly matching","six anomaly channels","matched channels"]},
+      {"target":"concept-mass","label":"Consistency: one-flavor mass","terms":["one-flavor mass consistency","one-flavor mass flow","mass-deformation consistency","nilpotent Higgsing","reduced magnetic rank"]},
+      {"target":"concept-polynomial","label":"Evidence: polynomial vacua","terms":["polynomial vacuum flow","polynomial vacua","vacuum map","lower-truncation dualities"]},
+      {"target":"concept-selfdual","label":"Regime: self-dual rank","terms":["self-dual rank","self-dual point","magnetic and electric color ranks coincide"]},
+      {"target":"concept-comments","label":"Scope: qualified comments","terms":["qualified fixed-point comments","qualified self-dual comments","exact marginality","fixed-point manifold","free-field role"]},
+      {"target":"concept-complete","label":"Result: complete assessment","terms":["complete scoped assessment","complete assessment","complete scoped result","seven-route conjunction"]},
+      {"target":"concept-shared","label":"Shared semantics: magnetic mass flow","terms":["shared magnetic mass-deformation model","shared mass-deformation adapter","reusable one-flavor mass","shared route"]},
+      {"target":"concept-grounding","label":"Semantics: theory and world","terms":["theory/model grounding","physical grounding","selected infrared world","grounded assessment"]},
+      {"target":"eq-adjoint-setup","label":"Equation 1: electric setup","terms":["Nf < 2Nc","W = gk Tr"]},
+      {"target":"eq-adjoint-consequences","label":"Equation 2: adjoint consequences","terms":["anomaly-free R symmetry","new fixed point","unperturbed fixed point"]},
+      {"target":"eq-stability-reduction","label":"Equation 3: polynomial factorization","terms":["critical points","multiplicities","adjoint integrated out"]},
+      {"target":"eq-stability-criterion","label":"Equation 4: rank stability","terms":["Nc ≤ kNf","coincident roots"]},
+      {"target":"eq-magnetic-rank","label":"Equation 5: magnetic colors","terms":["kNf − Nc","HasMagneticDescription"]},
+      {"target":"eq-dictionary","label":"Equation 6: proposed operator map","terms":["dressed-baryon map","baryon charge compatibility","magnetic superpotential"]},
+      {"target":"eq-anomaly-channels","label":"Equation 7: anomaly channels","terms":["left flavor cubed","baryon squared R","electric coefficient"]},
+      {"target":"eq-anomaly-evidence","label":"Equation 8: anomaly scope","terms":["supports the proposal","does not prove duality"]},
+      {"target":"eq-rank-flow","label":"Equation 9: flavor and rank reduction","terms":["Higgses exactly k magnetic colors","k(Nf − 1) − Nc"]},
+      {"target":"eq-mass-evidence","label":"Equation 10: mass-flow scope","terms":["mass flow supports","mass flow proves duality"]},
+      {"target":"eq-polynomial-map","label":"Equation 11: vacuum mapping","terms":["stable-vacuum count","unstable magnetic vacua"]},
+      {"target":"eq-polynomial-evidence","label":"Equation 12: polynomial evidence","terms":["polynomial flow supports","standard SQCD duality","quantum-moduli constraint"]},
+      {"target":"eq-self-dual","label":"Equation 13: self-dual condition","terms":["kNf = 2Nc","Ñc = Nc"]},
+      {"target":"eq-comments-scope","label":"Equation 14: epistemic comments","terms":["author expectations","N=2 connection","relevance threshold","magnetic recoupling"]},
+      {"target":"eq-complete","label":"Equation 15: main synthesis","terms":["all epistemic qualifiers","qualified comments results"]},
+      {"target":"eq-shared-mass-flow","label":"Equation 16: shared deformation chain","terms":["F-term response","nonzero condensate","parameter reduction","dictionary match"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

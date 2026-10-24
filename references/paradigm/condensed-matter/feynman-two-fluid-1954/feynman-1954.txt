@@ -1,0 +1,1139 @@
+PH YSI CAL      REVIEW                               VOLUM E 94, NUM B ER                 2                         APRIL IS, 1954
+
+                       Atomic Theory of the Two-Fluid Model of Liquid Helium
+                                                             R. P. FEYNMAN
+                                        California Institnte of Technology, Pasadena, California
+                                                      (Received January 11, 1954)
+
+               It is argued that the wave function representing   an excitation in liquid helium should be nearly of the form
+              Z,f(r, )p, where p is the ground-state wave function, f(r) is some function of position, and the sum is taken
+             over each atom i In . the variational principle this trial function minimizes the energy if f(r) =exp(ilt r),
+             the energy value being E(k) =Asks/2ntS(k), where S(k) is the structure factor of the liquid for neutron
+             scattering. For small k, E rises linearly (phonons). For larger k, S(k) has a maximum which makes a ring
+             in the diffraction pattern and a minimum in the E(k) vs k curve. Near the minimum, E(k) behaves as
+             n+jp(k —ke)s/2p, which form Landau found agrees with the data on specific heat Th.e theoretical value
+             of 6 is twice too high, however, indicating need of a better trial function.
+                Kxcitations near the minimum are shown to behave in all essential ways like the rotons postulated by
+             Landau. The thermodynamic and hydrodynamic equations of the two-fIuid model are discussed from this
+             view. The view is not adequate to deal with the details of the 'A transition and with problems of critical
+             Qow velocity.
+                In a dilute solution of He' atoms in He4, the He' should move essentially as free particles but of higher
+             effective mass. This mass is calculated, in an appendix, to be about six atomic mass units.
+
+
+
+' 'N a previous     paper, ' II, a physical argument was                moving about to get out of the way in front and to close
+~ ~  given to interpret the fact that the excitations which             in behind. It is not clear that they are really distinct
+constitute the normal Quid in the two-Quid theory of                    possibilities, for they might be merely diGerent ways of
+liquid helium were of two kinds. Those of lowest energy                 describing roughly the same thing.
+are longitudinal phonons. The main result of that paper                     We shall now try to 6nd the form of the wave func-
+was to give the physical reason for the fact that there                 tion which we would expect under the assumption that
+can be no other excitations of low energy. It was shown                 one or another of these possibilities is correct. It will
+that any others must have at least a minimum energy                     turn out that all of the alternatives suggest the same
+h. No quantitative argument was given to obtain this                    wave function, at least to within a function f(r), of
+6 nor to get an idea of the type of motion that such an                 position r, which is determined only vaguely.
+excitation represents. In this paper we expect to deter-                    First, suppose that the excitation is the rotation of a
+mine 6 and the character of the excitations.                            small ring of atoms. The number of atoms in the ring
+    The physical arguments of II are carried a step                     is determined, according to II, by the condition that it
+further here to show that the wave function must be                     is the smallest ring that can be considered to be able
+of a certain form. The form contains a function whose                   to turn easily as an independent unit in view of the
+ exact character is difhcult to establish by intuitive                  interatomic forces. For illustrative purposes we suppose
+ arguments. However, the function can be determined,                    this means that there are six atoms in the ring.
+ instead, from the variational principle as that function                   We can describe the wave function for this excitation
+ which minimizes the energy integral.                                   by giving the amplitude associated with every con6gura-
+                                                                         tion of the atoms. Suppose Fig. 1 represents a typical
+      THE W'AVE FUNCTION FOR EXCITED STATES                              configuration, the six atoms of the ring in question (say
+   In II the exact character of the lowest excitation was               ring 3) being indicated by heavy outline. We discuss
+not determined, but various possibilities were suggested.               how the amplitude changes as we rotate this ring,
+One is the rotation of a small ring of atoms. A second                  leaving the other atoms out of account for a moment.
+is the excitation of an atom in the local cage formed                    Suppose the wave function is positive, say +1, if the
+around it by its neighbors. Still a third is analogous to               atoms are in the position shown by the full circles in
+the motion of a single atom, with wave number k about                    Fig. 1, which we arbitrarily call the n position. Suppose
+2sr/a, where a is the atomic spacing, the other atoms                    all the six atoms move around together, and let the
+                                                                        ring turn about 60'. The atoms then appear again in n
+                                     Frr. . j.. Typical configuration   position, although which is which has been changed,
+                                  of the atoms. If an excitation         so the wave function, by the Bose statistics, is still +1.
+                                  represents rotation of a ring of       On the other hand, for a 30' rotation, if the atoms are
+                                  atoms such as the six in heavy
+                                  outline the wave function must        located as indicated in the figure by dotted circles
+                                  be plus if they are in the 0, posi-    (P position), the wave function will change to         —
+                                                                                                                                1 for
+                                  tions and minus if they are
+                                                                         the 6rst excited state. We need only discuss the real
+                                  moved to the intermediate P
+                                  positions.                                                           —
+                                                                        part of the wave function the imaginary part, if any,
+   ' R. P. Feynman, Phys. Rev. 91, 1291, 1301 (1953), hereafter          can be dealt with in a similar way. (Actually since we
+called I, II, respectively.                                             deal with an eigenstate of the energy, the real part of
+                                                                    262
+                  ATOMIC       THEORY OF              2—FLUI D MODEL OF LIQUID He
+the wave function is an eigenfunction also. ) For orienta-       We might try to improve (1) by noting that, of
+tions intermediate between n, p the function is corre-         course, the energy should be essentially the same if the
+spondingly intermediate between +1 and —1, but to              excited ring were somewhere else in the liquid, say at B.
+simplify the remarks we describe it for just the con-          The function
+figurations n, P. The wave function for excitation of this
+ring we call g~. It is +1 if the A ring is at n, and —  1 if
+at p, and does not depend on how other rings of atoms          would describe this if fbi(r) is +1/6 for r at some one
+are oriented. We can describe this wave function as            of the six n positions of some other ring 8, and     —   1/6
+follows. Consider a function of position r in space,           for intermediate P positions, and zero elsewhere. Or we
+f~(r) which is +1/6 if r is at one of the six positions of     could locate the ring at still another position, etc.
+the centers of the atoms for the a position of ring A, is      Any one atom might be thought of as belonging to more
+ —1/6 if it is at a P position, and is zero if r is at any     than one ring. This produces a kind of interaction be-
+other place in the liquid far from the A ring. Then            tween adjacent rings. Because of this interaction, a
+consider the quantity   P,  fz(r, ) where the sum is taken     better wave function than (1) might be some linear
+over all the atoms, i, in the liquid. For a configuration      combination of these possibilities, say cAlf g+ cglPB+
+of the liquid for which there are atoms at the six o,          But we can still conclude that the form of the wave
+positions the quantity is +1, while if six atoms are at        function is given by (2), but now, with the function
+p position, it is —  1. This suggests that we can write        f(r)=c~f~(r)+cafe(r)+,            for any linear combina-
+0~ = E~f~ (r').                                                tion of functions of the form (2) is still of this form.
+   Actually this is incomplete because it does not                If the lowest excited state which we seek were some-
+correctly describe what happens if atoms in other parts        thing like the excitation of a single atom in a cage
+of the liquid move. If ring A is in the n position, we         formed from its neighbors we would guess the wave
+wish the complete wave function to be +1 as far as this        function to be of the form (2) also. Because there
+is concerned, but to drop to zero if two atoms overlap         would be a nodal plane across the cage, and we would
+in other parts of the liquid, etc. , just as for the ground    take f(r) to be positive if r is in the cage on one side of
+state. That is, we expect (disregarding normalization)         the plane, and negative if on the other, and to fall oG
+                                                               to zero if r goes outside the cage. We do not care which
+                     4'~=K'f~(r )4»                            atom is in the cage so the sum on i is taken over all
+where g is the ground-state wave function, a function          atoms. Those which are outside the cage contribute
+of all the coordinates. This takes care of another matter      nothing to the sum, because f(r) is zero there. Further,
+also. What happens if some atoms are on n and some             there is no appreciable amplitude for there being more
+on P? This should be of very small amplitude because           than one atom in the cage, because of the action of the
+we do not wish the atoms to overlap on account of the          factor P which is very small if the atoms penetrate each
+repulsions. This is not correctly described by   P,fz(r, ),    other's mutual potential. The P also takes care of the
+but the p factor does guarantee such a behavior. It is         fact that the atoms in remote parts of the liquid behave
+small for such overlaps. Of course, if the ring contained      independently of what the excited atom is doing, and
+many atoms it could readjust just a little and the P           act just as in the ground state. Further, linear combina-
+would not prevent, for example, all those near one side        tions, representing the alternatives that the excited cage
+of the ring being n, and those on the opposite side of the     may be located at different places in the liquid, are
+ring being P. We are not guaranteed that (1) will de-          still of the form (2).
+scribe well the amplitude for such a configuration. In            The third possibility was only crudely described in II.
+fact, it wouldn't be expected that a function of just one      It was noted that if the atoms were considered as
+variable could describe the motion of several atoms.           roughly confined to cells, then a wave function repre-
+However, by the arguments of II the ring is supposed           senting the motion of an atom A could be exp(ik rz),
+to be small, in fact, so small that one part of the ring       where r~ is the position of A, and it is assumed that as
+cannot move independently of the rest. The ring is so          A moves about, the other atoms move around to make
+small that if one atom is at n, there cannot be a large        way for it so that the density is maintained roughly
+amplitude for finding atoms at p because of the inter-         uniform. This would correspond in the liquid to a wave
+atomic repulsions. This is represented in (1) by the           function
+factor P which falls if two atoms approach (see II for a                              exp(ik rg)y,
+full description of the properties of P).
+   Not knowing the exact size and shape of the ring e          where g is the ground-state wave functions of all the
+cannot say what the exact function fz(r) should be.            atoms including A. The factor @ does the equivalent of
+But at least we conclude in this case the excited-state        keeping the atoms in cells so that the density is nearly
+wave function is of the form                                   uniform no matter where r~ is. For small k this is a
+                                                               possibility only if atom A is diferent from the others
+                                                               and does not obey the Bose statistics. If the symmetry
+where   f(r) is some function of position.                     is taken into account then we must replace this by
+                                                       R. P. FEYNMAN
+the symmetrical      sum                                                   The lowest state would have the P configuration as
+                                                                        far as possible from tx. This means that in P as many
+                        P; exp(ik r;)it.                                atoms as possible are moved from sites (call them ct
+                                                                        positions) occupied by atoms in n. Hence P must be a
+If @ had no large scale density Quctuations this would
+                                                                        configuration     in which the atoms occupy sites (P
+be no wave function at all, because there would be
+                                                                        positions) which are placed as well as possible between
+just as many atoms in the region where exp(ik. r) is
+positive as where it is negative and the sum cancels out. '
+                                                                        the n positions. (See Fig. 2.) In all these configurations,
+                                                                        of course, the gross density must be kept uniform and
+This is in concert with the idea that the wave function
+                                                                        the atoms should be kept from overlapping, to avoid
+cannot depend on where atom 2 is on a large scale. For
+                                                                        high potential energy terms. If all atoms are on n
+if A moves a long distance and the others readjust to
+keep the density uniform, on a large scale (the scale                   positions' is maximum positive, and if all on P, maxi-
+                                                                        mum negative. The transition is made as smoothly as
+ I/O for small k), the result is just equivalent to the
+                                                                        possible, and the kinetic energy thereby kept down, if
+interchange of atoms and the wave function cannot
+                                                                        for other configurations the amplitude is taken to be
+change as a consequence of the Bose symmetry. On the
+other hand, if while the atom moves from one position                   just the number of atoms on n positions minus the
+                                                                        number on p positions. The number is just g;f(r, )
+to that of its neighbor the wave function changes sign
+                                                                        where f(r) is a function which is +1 if r is at an ci
+and returns, then (5) may be allowed. That is, some-
+                                                                        position, and —1 if at a P position (and varies smoothly
+thing like (5) with k of order 2s./is may be a possibility.             in between these limits as r moves about). It is of course
+This again is of the form (2), but with f(r) = exp(ik r)                a modulation to be taken on @, because we wish to give
+The argument just given for this alternative is ad-                     small amplitude to configurations in which atoms over-
+mittedly not as complete as for the others, mainly                      lap, etc. , just as in the ground state. We are led, there-
+because the original idea of what the state is, was                     fore, to (2). We can add the information that f(r) must
+based on such a crude model of atoms in cells. Insofar                  vary rapidly from plus to minus in distances of half an
+as the idea can be carried over to the case of the true                 atomic spacing. That is, we expect that f(r) will consist
+liquid perhaps we can say the form (5), or (2) will                     predominently of Fourier components of wave number
+represent it.                                                           k of absolute magnitude k=2~r/a.
+   Since all the examples have led to the same form, we                    In the above argument it is .not self-evident that
+might expect that a more general argument could be                      in going from the configuration of all atoms at o posi-
+made for the validity of (2). This is, in fact, possible                tions to that of all at P, the amplitude must be just
+starting from the general argument given in II to show                  linear in the number on 0., X minus the number of
+why the excited states, other than phonons, can be                      P, Xii. Perhaps some other smooth function of this
+expected to have an excitation. It was pointed out                      number, like sing~(X —        1Vtt)/2/j might be better.
+there that the excited-state function         f
+                                          must be orthog-               However, for the majority of possible configurations
+                                                                        Ã and Ep are nearly equal; in fact, for almost all,
+onal to the ground state. For some configuration, say
+                                                                         (.V„—X~)/E is of order &X '*. For such a small range
+n, of the atoms it acquires its maximum positive value.                 of the variable, the function, whatever it is, ought to
+Then it will be negative for some other, say P, which
+                                                                        behave nearly linearly. If the wave function (2) is
+represents some stirring from the n configuration with-                 wrong for a very few special configurations it will not
+out change of large scale density (to avoid phonon                      be important as we shall determine the energies by the
+states). But stirring reproduces a configuration nearly                 variational method, and the special configurations will
+like n although with some atoms interchanged. Thus it                   contribute only a small amount to the integrals because
+is hard to get the configuration P to be very far (in con-              of their small share of the volume in configuration space.
+figuration 'space) from n to keep the gradient of lf small
+in going from n to P.                                                                   THE EXCITATION ENERGY
+                                       FiG. 2. In general the lowest      We have concluded that a function of the form (2)
+  0, -Q, ;O;Q, ;0                   excitation energy results if the
+                                                                        should be a good approximation to the wave function
+ ::,Q, Q,', :;,0...'0;--;           configuration of atoms (solid
+                                    circles) for which the wave                                "
+                                                                        of the excited state. The function f(r) is known only
+ 0;-;0' Qui--, Q --0,               function is most positive is as
+                                    far as possible from that           imperfectly, however. We shall determine this function
+ ;--;0';—;0::. 0;--.0                (dotted circles, P) for which it   f(r) by using the variational principle. The Hamil-
+             0':0
+                           ,
+
+
+
+  D. --;O.;;,        ..             is most negative. All the P posi-
+                                    tions must be as far as possible    tonian of the system is
+                                    from a positions, therefore.
+  2
+     We shall see later that (5), for small k, is actually a satis-
+                                                                                       8= —()ss/2m)+~Vs;+ V —Ep                     (6)
+factory wave function because p does have the long wave density            2' Wave functions of this form have been proposed before, for
+variations of the zero point motion of the sound Geld. We are           example by A. Bijl, Physica 7, 869 (1940). However, an argument
+trying to get excited states orthogonal to phonon states, and (5)       establishing their validity for large k has been lacking, and it
+for small k is not orthogonal. It is, in fact, just the wave function   has not been clear that functions of other forms might not give
+for such a phonon state. This is discussed later.                       much lower states.
+                   ATOMIC           THEORY OF                  2—FLUID MODEL OF LIQUID He
+where V is the potential energy of the system, and we                  For example, pt(r) is simply the chance of finding an
+measure energies above the ground-state energy Eo,                     atom at r&', for the liquid in the ground state. This is in-
+so Es is subtracted in (6). Therefore the ground-state                 dependent of r and is the number density po in the
+wave function satisfies                                                ground state. In the same way ps(ri, rs) can be written
+                                 =0.                                   as pep(rt — rs) where p is the probability of finding an
+                                                                (7)
+If we write                                                            atom at r2 per unit volume if one is known to be at r~.
+                                                                       Except near the liquid surface it is a function of only
+                                                                       the distance from rr to rs, so (13) is
+where Il is a function of all the coordinates,            then we
+can verify, using (7), that                                                        &= po     f"(ri) j(rs) p(ri —rs)d'rid'rs.
+HP=H(Fy) =      s/2m)P;/Vs, F
+              (h—
+        +2VA V'F)=4 '( —&'/2')Z'V'                 (p   V'F)     (9)   The energy integral        (10), with the substitution          (12)
+                                                                       becomes
+where p&(r~) = g' is the density function for the ground
+state, that is, the probability of finding the configura-                       8= (Ii'/2m)g,         V;f*(r~) V,f(r;)pivdNr.
+tion r~ (we use r~ to denote the set of coordinates r;
+of all the atoms, and    J'   d~r to represent the integral
+over all of them).                                                     The integral of p~ over all atomic coordinates except r;
+   The energy values come from minimizing the integral,                gives a result involving only p&(r, ) = p&. Therefore we
+(note P is real)                                                       have simply
+
+                                                                                     8 = ps (h'/2m, ) ~ Vf*(r) Vf (r) d'r.             (16)
+        /*Hite"r
+
+              = (hs/2m)P;
+                                                                                                 f
+                                                                          The best choice of is that which minimizes the ratio
+                                    (V;Fa) (V;F)p~d~r,          (10)   of (16) to (15). The variation with respect to f* gives
+                                                                       the equation
+
+subject to the condition that the normalization           integral,
+                                                                               E t P(rt —rs) f(rs)d'rs ——(It'/2m)Vsf(rr),
+                        /*ad'vr =      FeFqNdNr,
+                                                                       where the energy      E is 8/g. This has the solution
+is fixed. The energy is then E= 8/d.                                                           f(r) =expi(k r),                        (17)
+   In these expressions we must substitute                             with the energy value
+                          F = 2'f (r').                         (12)                        E(k) = 5'k'/2mS(k),                        (18)
+Consider the normalization        integral first. It is                where   S(k) is the Fourier transform of the correlation
+
+              &=ZZ
+                           J
+                                f*(r )f(r')p d     r'                  function,
+
+                                                                                        S(k) =       p(r) exp(ik r)d'r.
+
+                    j
+For a fixed i and we can integrate first over all of the
+other atomic coordinates. This integral on p~ gives the
+                                                                       It is a function only of k, the magnitude of k.
+                                                                          It is readily verified that the solution is orthogonal
+probability for finding the ith atom at r; and the jth                 to the ground state if we exclude k=0. In fact, the
+at r, ; therefore                                                      solutions for different values of k are orthogonal to each
+                                                                       other. This is because they all belong to diferent eigen-
+                    f*(rt)f(rs) ps(rt, rs)d'r&d'rs,                    values, hk, of the total momentum operator
+                                                                                                P= (It/i)P;V;,
+where  p2 is the probability of finding an atom at r~ per              as is directly verified from (2) with (17), taking P&=0
+cm', and at r2 per cm'. These density functions can                    since the ground state has zero total momentum. ' Since
+be defined in general by
+                                                                          ' The argument is not rigorous because the momentum of the
+            . rs') =ZZ"                 ~(r' —
+                                                                       entire liquid can be changed without appreciable energy change
+p~(rr'rs'                        2-           ri')                     by moving the center of gravity. This multiplies the wave function
+                                                                                                      '—
+                                                                       by a factor like exp( r'Itkill' Z;r, ) This func. tion is so diGerent
+               &&5(r;   —rs')       8(r„rs')p~(r )d r—          (14).  from (2), however, that the orthogonality
+                                                                       destroyed.
+                                                                                                                           is probably not
+ 266                                                  R. P. FE YN MAN
+ this operator commutes with the Hamiltonian, we have                  be easily determined, for example, by noting that the
+ in (18) an upper limit to the energy for each value of k.             mean potential energy is half of the ground-state energy
+  (In fact, we could have obtained (17) from (2) by this               srko~. In this way one finds 5(k) =hk/2risc for small k,
+ argument. ) Since we expect that (2) is a good wave                   where c is the velocity of sound.
+ function for functions     f
+                           which vary from plus to minus                   The behavior of 5(k) for intermediate k is familiar
+ in a distance of order a/2, we expect that (18) is not                to us from the x-ray studies of classical liquids. The
+ only an upper limit, but also a good estimate of the                  density distribution in the ground state is roughly
+ energy in a range of k's in the neighborhood of k = 2s-/a.            similar to such a liquid. There is some local structure
+ In fact, our arguments suggest that E(k) should have a                produced by the tendency of the atoms to stay apart.
+ minimum as a function of k in that region. These ex-                  This quasi-crystalline local order makes a maximum
+ pectations are verified in the next section.                          in the 5(k) curve for k near 2s/u. There may be smaller
+                                                                       subsidiary maxima for near multiples of this k. For
+       DISCUSSION OF THE ENERGY SPECTRUM                              helium, because of the large zero point motion, these
+   To find the consequences of (18) we shall have to                  maxima may be broader and less marked than in other
+discuss the behavior of S(k) defined in (19).                         liquids. The main maximum is responsible for the main
+   The function p(ri —      rs) gives the probability per unit        ring in the x-ray diffraction pattern. It is shown clearly
+volume that a particle is at r2 if one is known to be at r&.          in the preliminary neutron diGraction data reported
+If r2 is close to r~ it is zero, for the atoms cannot overlap.        by Henshaw and Hurst. '
+ On the other hand, if r~ coincides with ri there is an                   To summarize: with rising k, 5(k) starts linearly as
+ atom there, so p contains a delta function 5(ri —            rs).    kk/2rrsc, rises then to a maximum near k=2m/u, and
+ For large r2 it approaches po. Since the structure of the            falls again to approach, with possible minor oscillations,
+ liquid ought to be more or less like that in a classical             the limit unity. Consequently the quantity Z(k) = k'k'/
+ fluid, as r increases from zero, p(r) probably rises to a            2mS(k) should start linearly as kkc, but should then
+ maximum at the nearest neighbor spacing, falls, then                 show a dip with a minimum at k=ks say, near 2s/c,
+rises again to a lower and wider maximum for next                     finally rising, eventually as kk'/2ris. These relations
+nearest, and with rapidly decreasing smaller oscillations             are shown in Fig. 3.
+approaches unity. ' The integral J'(p(r) —1)d'r vanishes                  We have argued that (2) should be a good approxima-
+ since the integral of ps(r, , r, ) with respect to rs is exactly     tion to the wave function for functions that contain
+p~ times the number of atoms E = poV.                                 wave numbers in the vicinity of 27r/a. Therefore we can
+    The Fourier transform function 5(k) is just the liquid            expect the energy values (18) to be good in the neigh-
+structure factor which determines the scattering of                   borhood of this wave number. It is gratifying to see
+neutrons (or x-rays, after multiplication by the atomic               that there is a minimum in this region. The minimum
+structure factor) by the liquid at absolute zero. It is               value we shall call d, . Ordinarily the variational method
+therefore a quantity which can be directly determined                 only permits one to interpret the minimum value of E
+experimentally. For large k it approaches j. because of               as one varies a parameter such as k. On the other hand, in
+the delta function in p(r). It has a delta function at                our case each value of k has significance since these values
+k= 0, but this value of k is not of interest to us in (18),           correspond to different eigenvalues of the momentum
+because the wave function P must be orthogonal to the                 operator, as has been remarked. Therefore we can
+ground state. The behavior at small k depends on the                 believe the behavior of the curve through a range of
+variations of p(r) over long distances, that is, on long              k near ko, where it behaves parabolically, so we can
+wavelength density fluctuations. These are the zero                  write E(k) in Landau's form 6+&'(k —            ks)'/2p, where
+point fluctuations of the sound field in the ground state,           p, is a constant determining     the curvature.
+since for wavelengths longer than the atomic spacing                      It is at first disconcerting that values of the energy
+the approximation of a continuous sound field is good.               lower than 6 can be obtained by going to very small
+This may be analyzed as follows. The operator repre-                 values of k. But the energy here varies as kkc, just that
+senting the density at a point r is                                  expected for phonon excitation. In fact, a moment' s
+                    p(r) = 2'~(r        r')—                 (20)
+                                                                     reQection shows that, for small k, the wave function (2)
+                                                                     is just that which represents phonon excitation. Excita-
+Its Fourier transform is                                             tion of a given phonon means that the harmonic oscilla-
+                                                                     tor representing the corresponding normal mode is in
+         qq
+              — p(r) exp(ik r)dsr=P, exp(ik. r, ).           (21)    the 6rst excited state. The wave function is therefore
+                                                                     qi, P, if qir is the normal coordinate of the mode excited.
+                                                                     This coordinate is the Fourier transform of the density,
+Evidently, the 5(k) is the expected value of ~qi, ~' in              so (21) shows that (2) with (17) represents a phonon
+the ground state. For long wave sound q~ is just the                 for small k. Since the wave function is correct the
+coordinate of the normal mode, so its mean square can
+                                                                     energy must be exact, and is therefore kkc.
+  ' J. Reekie and T. S. Hutchison, Phys Rev. 92, 827 (.1953), have
+determined p(r) by x-ray scattering.                                   ' D. G. Henshaw and D.G. Hurst, Phys. Rev. 91, 1222 (1953).
+                ATOMI C THEORY OF                    2— FLUI D MODEL OF LIQUID He                                            267
+
+   Although we have made an argument only to show
+that (2) should be valid for high k, we see now that it                          0
+                                                                                &.
+
+is also valid. for small k, that is for f(r) which vary
+                                                                          $(K)
+slowly. Since the energy curve is valid for the smaller k
+and for a range about 2w/a, we can accept it as reason-
+able for all k from zero up to and slightly beyond the                         0.5
+minimum.
+   On the other hand, for still larger k, another state of
+lower energy exists with the same total momentum.                               0
+It is the state of double excitation, one of kr, the other                           0        lD       20          30 A l
+of ks, such that kr+ks —k and still E(kr)+E(ks) (E(k).
+                                                                                               WAVE   NUMBER K
+
+This becomes possible for k so high that the slope dE/dk                  Ok    )0-
+of the energy curve exceeds Ac, the initial slope. The                     z
+                                                                          OJ
+curve for very large k, therefore, does not have the same
+validity as that for lower k, but we need not enter into                   E
+                                                                           Oi
+this matter, because at temperatures of a few degrees                      ~
+                                                                           hl
+                                                                              5-
+such high-energy     states would not be appreciably                       X
+                                                                           I
+
+excited. Such questions may be of importance in dis-                       W
+cussing nonequilibrium     phenomena. One process by
+which the number of excitations can change is for an
+                                                                                     0        l0       2Q          504   ~
+
+
+excitation to pick up enough momentum that it can                                              NAVE   NUMBER   K
+divide spontaneously into two.
+                                                                 +IG. 3. The upper curve gives the liquid structure factor deter-
+   It is easy to misinterpret the meaning of the wave         mined from neutron diIIraction (reference 5) and extrapolated to
+function                                                      zero k. The lower curve gives the energy spectrum nf excitations as
+                                                      (2-')   a function of wave number (momentum k ') which results from
+                                                              the formula 8= k'ks/2rsS(k) derived in the text. The initial linear
+                                                              portion represents excitation of phonons while excitations near
+so a few remarks might be appropriate       here. It looks    the minimum of the curve, where it behaves as 6+5'(k —      ko)'/2p,
+at 6rst, on inspection of the 6rst factor, that this repre-   correspond to Landau's rotons. However, data on the speci6c heat
+sents the excitation of a single particle. This is correct    indicate that the theoretical curve should lie lower, closer to the
+                                                              dashed curve.
+at very high k(ka))2s. ) and it is also correct for the
+ideal gas case for which the atoms do not interact            of atoms, the state described is very far from the one
+(@ is constant then). But our arguments for inter-            particle state it would be if the cosine factor appeared
+mediate k show that this is not the case. Because of the      alone, not multiplied by P.
+correlations in position implied by the factor p, the            In the region of the energy minimum at ko the wave
+motion of one atom implies the motion of others. Thus         function represents a situation intermediate between
+the factor in front of p selects from that function certain   the cooperative motion of phonons, and the excitation
+correlated motions, in spite of the fact that each term       of a single particle. Several atoms move together be-
+in the factor depends on just one variable.                   cause of the correlations implied by P. It is hard to make
+   We can get a better idea of how this works by taking       a clear picture out of this vague idea. There is nothing
+the extreme case of very low k. Here (22) represents a        to indicate that the state carries an intrinsic angular
+sound wave but at first sight there is no sign of the         momentum. One must be careful because the state is
+density variations that such a wave usually brings to         degenerate, as all directions of k with the same magni-
+mind. Let us take the real part and consider                  tude ko give the same energy A. Perhaps, if more com-
+                      P; cos(k r~)p                    (23)   plicated wave functions were tried, some special linear
+                                                              combination representing a kind of microscopic vortex
+for small k. Now, for most configurations, allowed by @,      ring or one with intrinsic angular momentum has in fact
+the atoms are fairly uniformly distributed, so that           a lower energy. States of low k will be called phonons,
+there are just as many in the regions where the cosine        and states of momentum near ko will be called rotons in
+is positive, as where it is negative. Therefore the sum       this paper, in accordance with the terminology of
+over all the atoms of cos(k r;) is zero. The wave func-       Landau, ' although we do not necessarily mean to imply
+tion is zero for nearly all con6gurations. It is only for     that rotons carry intrinsic angular momentum or repre-
+the rare configurations in which the number in positive       sent vortex motion.
+regions exceeds that in regions where the cosine is
+negative that the wave function does not vanish. In this                                 MULTIPLE EXCITATION
+way (23) selects configurations for which the mean               We have obtained the energy spectrum E(k) of what
+density varies as cos(k r). Since such density fluctua-       we may call single excitations. They have the form of
+tions are, according to the behavior of P, most likely           ' L. Landau, J. Phys. U. S.S.R. S, 71 (1941); 8, 1 (1941). See
+produced by small cooperative motions of large numbers        also R. B. Dingle, Supplement to Phil. Mag. I, 112 (1952).
+268                                             R. P. FE YNMAN
+plane waves through the liquid, By taking linear com-         We need not enter into further details as this has been
+binations we can make wave packets that are more or           thoroughly analyzed by Landau, ' who first proposed
+less confined to a local region. Unless the region is very    the form of energy spectrum we have deduced here. At
+small there would be only a negligible energy addition        low temperatures only the lowest energy excitations
+required to do this. The remainder of the liquid is quiet     can become excited. That is, only the phonons are
+as in the ground state. It is conceivable that another        excited and the specific heat varies as T'. At higher
+packet could be located somewhere far away and the            temperatures some of the states near the minimum of
+energy would be close to E(ki)+E(k&) if ki and k& are         the curve, at ko become excited. The specific heat then
+the momenta of the majority of the waves in each              rises rapidly, controlled predominantly by the exp ( —PD)
+packet. Thus we should expect states with several             factor, governing the number of rotons excited. For
+excitations, the energy being the sum of the energies         temperatures of a few degrees few rotons are excited and
+of each packet separately. This neglects a kind of in-        only the phonon part, and the part of the curve near the
+teraction energy between them. It will be valid if the        minimum, are important. Landau' has shown that one
+density of excitations is very small, but one cannot          obtains good agreement with the specific heat (and with
+expect to apply it to situations in which the number of       the measured values of the velocity of second sound)
+excitations is any appreciable fraction of the number         if one chooses the parameters 6=9.6'K, k0=1.95 A ',
+of atoms in the liquid.                                       and @=0.77. This means the energy curve near the
+   Mathematically, if the function                            minimum behaves as 2mE/k'=1. 6+1.3(k —1.95)', with
+                                                              k in reciprocal angstroms      (one A ' corresponds to a
+                      F=P; expiki r;                          temperature of 6'K). In the phonon region the curve is
+gives E(ki) for the energy, we might expect the wave                                   2mE/k'= 2.6k,
+function for two excitations to correspond to P=Fg,
+with                                                          in the same units, if the speed of sound is 240 meters/sec'
+         F = [P; exp(iki r;) j[P;exp(iks r;) j.       (24)    Henshaw and Hurst' have published some preliminary
+                                                              data on the neutron scattering by liquid helium at
+ It is readily verified, by substitution into the variation   4.2'K. From it 5(k) may be directly determined (see
+ integral, that the energy is E(ki)+E(k&) within correc-
+                                                              Fig. 3). The curve for E(k) calculated in this way
+ tion terms of order 1/V, where V is the volume of the
+                                                              behaves as
+entire Quid. This is just what one would expect if
+                                                                               2mE/k'= 3.0+1.0(k —2.0)'
+ the excitations behaved like interacting particles, for
+the relative probability of their being within their range    near the minimum (and is consistent with 2.6k for
+of interaction varies inversely as the volume. The ex-        small k). This corresponds to a value of 6 of 18' which
+pression (24) is unaltered on reversing the order of the      is impossibly large. Such a discrepancy may be due
+factors, so the state in which the first excitation has       to the inaccuracy of the trial function (2), the true
+momentum ki and the second has k2 is the same as that         energy being lower than that calculated with this trial
+in which the momenta are reversed. Thus the excitations       function. Such a large discrepancy in energy is dis-
+obey Bose statistics. The expression (24) is not orthog-      couraging, because the physical arguments did seem to
+onal to (17) with k=k, +k&, so there undoubtedly are          indicate that (2) should be a reasonably good first
+matrix elements between states of different numbers of        approximation.
+excitations, and collisions must be possible which change        The expression (25) should not hold at high tem-
+this number. In summary, the excitations behave much          perature because it neglects the interactions among the
+like interacting Bose particles which may be created          large number of excitations which (26) demands at
+and destroyed, and whose energy as a function of mo-          such a temperature. Without an estimate of these inter-
+mentum is given by E(k) = k'k'/2mS(k).                        actions it is hard to judge the region in which deviations
+                                                              are to be expected. We shall make a very rough pre-
+  THERMODYNAMIC          PROPERTIES OF HELIUM II
+                                                              liminary argument here.
+    From this we may determine the thermodynamic                 To the approximation that the energy in a mode is
+behavior of liquid helium at low temperature. At su%-         proportional to an integer n, this mode behaves like a
+ciently low temperatures the number of excitations will       harmonic oscillator. The coordinate of this oscillator
+be small, so the interactions between them can be             qq has a mean square value 2@+1 times its value in the
+neglected. The approximation of independence leads            ground state. For what size qi, is the harmonic oscillator
+in the usual way to the formula for the Gibbs free energy     approximation poor? If we knew this we could put a
+ (taking the ground-state energy as zero),                    limit on the ranges of q~ and hence of is~, for which (25)
+                                                              might be expected to be valid. . In our case the various
+     F=kTV J'in[1 —exp( —PE[kj)fd'k(2') ', (25)                                                       because they can
+                                                              q~ from (21) are not independent,
+with P= 1/kT. The number of excitations of momentum           all be defined in terms of the same 3X variables r;.
+k is                                                            ' L. Landau,
+                      —[expPE(k) —1j—'.                                        J. Phys. U. S.S.R. 11, 91 (1947); Phys. Rev. 75,
+                 mg                                   (26)    884 (1949).
+                       ATOMIC       THEORY OF               2—  FLUID MODEL OF LIQUID He                                              269
+
+Thus, for example, if q& is known for 31V values of k, it is           corresponding to this point. They must contribute a
+known in principle for all others. It is very difficult to see         phase mvi    P, r; where the sum is taken only over those
+what this interdependence means to (25).                               near I'. Corresponding contributions would come from
+  But one can notice that one restriction is                           sums near other points so the total factor ought to be
+                                                                       exp/irwin, v(r;). r~'j. The wave function is, therefore, of
+                                                                       the form
+                                                                                            P= exp/i+;s(r;)]y,                       (29)
+                                                                       where s(r) is some function of position. We have sug-
+where the integral is taken over all k. Hence we may
+                                                                       gested that it is mv(r) r. However, as is usual when one
+guess that we should restrict (25) by the condition that
+                                                                       has waves whose wavelength varies from point to point,
+the excess q~ ' over that for the ground state, summed
+            ~      ~
+                                                                       the wave number is not the phase divided by r, but
+on all states, cannot exceed 37. This excess for a given
+                                                                       more accurately it is the gradient of the phase. There-
+mode is 2e~ times the ground-state mean value of                       fore (29) represents the fluid in motion, the velocity at
+  q& ~'. This latter is 5(k) =k'k'/2m'(k), so we obtain
+~
+
+                                                                       any point being given by
+the restriction
+                                                                                                         —
+                                                                                                 v(r) = m 'Vs.                        (30)
+                k'm —' I (k'/E(k))nod'k(2n-)    '= 1.
+                                                                          As a consequence of (31),V&& v= 0. Velocity fields for
+                                                                       which this is not true cannot be represented in such a
+The thermodynamics which would result (by adding                       simple manner, and represent, as we have seen in II,
+a chemical potential p to E(k) in (25), (26) to allow for              states involving large numbers of excitations. The prob-
+(28)) will show a second-order transition. ' But without               lem they present is being studied. For regions which are
+a deeper analysis we are in no position to take Eq. (28)               not simply connected, such as a torus, s need not be
+literally. We can only use it as a rough criterion for                 single-valued. For example, in the torus we could take
+validity of (25). If the integral on the left is much less             s=p, the cylindrical angle. This would represent a
+than 1, then (25) should hold. At 2'K the integral                     permanent circulation" even though V&v=0 locally.
+amounts to roughly 0.2, so perhaps we are entitled to                     Substitution of (29) into the variational principle to
+trust (25) even to within a few tenths of a degree of the              obtain a steady-state solution leads t see (10), (11) with
+transition temperature.                                                8= exp(iP;s(r;))7 to the energy expression
+        MOTION OF THE FLUID AS A WHOLE                                                      Po
+                                                                                                   Vs(r) Vs(r)d'r,                    (31)
+   The existence of such excitations moving as nearly                                      2m
+free particles in a background Quid is the central con-
+cept of the two-Quid model of Tisza' and Landau. The                   which is the kinetic energy psnzv'/2 per unit volume. It
+consequences of these ideas for excitations with a                     is minimum for variations in s if V' (Vs)=0, that is,
+spectrum such as (18) have been carefully analyzed in                  7'. v=0. The Qow must be incompressible. We have not
+a general manner by Landau and Dingle. ' There is                      allowed, in (29), for variations in density. For a singly
+nothing to add that is new in this direction. However,                 connected region this has but one solution v= 0, unless
+we shall review brieQy how the equations of this model                 the boundaries move. In a multiply connected region,
+arise, emphasizing the behavior of the wave function.                  like a ring, circulation of angular momentum in mul-
+   Beside the states which represent local internal excita-            tiples of Sk is possible. There are so few of these special
+tion of part of the Quid, there are, of course, states in              states that the statistical mechanics is not affected. The
+which the entire body of Quid moves. In general, in                    variables, v(r), representing      such motions can be
+these cases the boundaries of the Quid move also. For                  specified  as external  known  variables like pressure and
+example, at absolute zero, the entire Quid may move as                 volume.
+a body with velocity v. This center-of-gravity motion
+                                                                                 EXCITATIONS IN A MOVING FLUID
+is described by
+                        /=exp(tv P;r, )Q,                                 Next we study the motion and energy of an excitation
+                                                                       in a moving Quid. The wave function is
+if we assume @ corresponds to the ground state at rest
+in the laboratory system.                                                              4=+,f(r, ) expt iQ, s(r, )g@.
+   Suppose we wish to represent a situation in which                     "It was suggested in II, reference 9, that to observe this experi-
+the velocity v(r) varies from point to point, but only                 mentally one might have to avoid letting the liquid have a free
+                                                                       surface. But R. Peirels has pointed out (private discussion) that
+very gradually on an atomic scale. We might try some-                  although the atoms evaporating from the moving liquid to the
+thing like this. The atoms in a region about some point                gas carry angular momentum out, only those of the gas which are
+I' have their center of gravity moving at velocity v&                  moving along with the liquid can condense, bringing back angular
+                                                                                  —
+                                                                       momentum       so in equilibrium there would be no damping of
+    This conclusion is modified if the interaction of the rotons and   the motion from this effect. There are other effects, however,
+the hydrodynamic modes is taken into account.                          such as those which cause resistance to capillary 6ow at high
+  ' L. Tisza, Phys. Rev. 72, 838 (1947).                               velocities, which might be expected to damp the motion.
+270                                                          R. P. FE YN MAN
+  When this is put into the variational                  principle,   one    Since r2 must be near r& for a large contribution, we may
+6nds directly                                                                replace g(r2) by g(ri), integrate r2 directly and obtain.
+
+                        t
+
+8/S=E(k)+m
+                        '
+
+
+
+
+                            j(r) v, (r)d'r                                                     I=py(u)        "lg(r)lpdpr    .
+                   ~l
+
+
+
+                                  + ,'m -p (r) v, (r) .v, (r) d'r,    (32)   If we assume g(r) is normalized, J'lg(r) l'd'r=1, so
+                                                                             that lg(a) l'=d(a) is the density in the packet at a, or
+where E(k) is given in (18), v, (r) = m 'V's, and we have                    roughly the probability      of finding the excitation at a,
+defined                                                                      the current is
+                                                                                                  j (a) = (12k/m) d(a),                   (36)
+p(a) =    pp(a, ri, r2) f*(ri)f(r2)d fid r2/I,                        (33)   that is, a total current kk/m distributed at density d(a).
+                                                                               The particle density at a is
+
+j(a) =h~ P2(a, r)Lf*(r)V'f(a)                                                p(a) =   pp(a ri, r2) g*(ri) g(r2)
+
+with
+                                           f(r) '—
+                                                 7f*(a)jd'r/Imi,      (34)                       Xexpl       i— (ri
+                                                                                                              k            —
+                                                                                                                      r)2)d r pdir p/2I   (37).
+                                                                             The points r~ and r2 must be close. If point a is not close
+                                             f
+                            P2(rl r2)f (rl) (r2)d rid r2.             (35)   to these points we can use the asymptotic form,
+                                                                                               P3(a rl r2)    POP2(rl r2)                 (38)
+These p, j, are the expected values of density and
+current density that belong to the state representing a                      to show directly that p(a) is the density pp of the fluid,
+single excitation.                                                           far from the packet. It is nearly so, even in the region of
+   We shall analyze this for the case of a single excita-                    the packet, for since its dimensions are large, a is nearly
+tion of nearly definite momentum in the form of a large                      always far from r&,r&, and further, the integral over all
+wave packet, large compared with the central wave-                           a of pp(a, r~r2) ppp2(—
+                                                                                                   ri, r2) is exactly zero.
+length. That is, we take (r) = exp(ik r)g(r) where g (r)
+                                    f                                           It is true that the distance of inQuence in p may not
+is a smooth amplitude function, such as a Gaussian,                          be very small, because of the correlations in the sound
+with width very large compared to 1/k, but small                             6eld. That is, the excitation produces a small strain in
+compared to the size of the vessel. Such a packet will                       the Quid which makes a field of stress in the vicinity.
+drift and spread slowly in a way completely determined                       Such fields provide a mechanism of interaction between
+by E(k) and the principle of superposition. We wish to                       excitations (as well as a correction to the energy of one).
+determine the additional effects of the possibility of                       In a more detailed analysis such effects should be
+general liquid Qow.                                                          taken into account. Here we proceed to a first approxi-
+   The current density associated with this excitation                       mation and neglect them. To the approximation of
+is found from (34). We make the approximation that                           neglecting compressibility, then, we find p (a) = pp, the
+V'f=ikf since g varies so slowly, obtaining,                                 presence of an excitation does not change the Quid
+                                                                             density.
+                   p2(a, r) ( g*(r)g(a) expl —
+                                                                                Thus we picture an excitation in the form of a
+j(a) =12km '   ~
+                                              ik (r —a)g
+                                                                             drifting wave packet as carrying a total current Iik/m,
+                             +g(r)g*(a) expL+ik (r —)a$) drpI/.              and drifting (if v=0) at the group velocity v, = BE/Bk,
+                                                                             but as not appreciably altering the density.
+Now, because of the variation of the exponentials, con-                         This clearly violates the conservation of matter. For
+tributions to this integral come only from r within a                        a moment we overlook this difhculty. It is discussed in
+limited distance from a. Within such a distance g(r) is                      the section following the next.
+nearly the same as g(a), so all the g factors can be                            If this packet is in a general velocity 6eld v, (r) we
+evaluated at a and taken outside the integral. The                           may determine its energy from (32) . In integral
+integral on r is then easy by (19) and one finds                             J'j(r) v, (r)d'r we shall assume that v, does not vary
+                                                                             appreciably over a region as small as the packet, and
+                   j(a) =&kpo~(&) lg(a) I'/mI.                               may be taken outside the integral sign. The integral
+The normalization             integral    may be done in a similar           of j is then kk/m= p/m, giving the following results:
+manner. It is                                                                   The energy of an excitation in a moving Quid is
+                                                                                                   E = E(p)+ y v„                         (39)
+         ~g (ri)g(r2)p2(rl r2)
+                                                                             where v, is the velocity of the Quid where the excitation
+                                         Xexp) —zk (ri —r2)fd rid r2.        (considered as a Dacket) is located. The total momentum
+                  ATOMIC        THEORY OF            2—    FLUID MODEL OF LIQUID He                                    271
+
+associated with the packet is p, and it contributes a           To this we must add the current of the background
+current p/m to the total in the fluid. The energy con-          pov„so that the total macroscopic current density can
+tributed by the moving fluid has density pomv, '/2, and         be written
+it contributes to the current density pov, .                                          I = p»u+pev»&                    (43)
+   The group velocity of the excitation is BE/Bp so that
+v, = v, 0+v, where v, o is the group velocity in liquid at      if we put p, = po — p„.
+rest, BE(p)/BP. Thus the excitation just drifts along              In view of these separations we can say, arti6cially,
+with the background Quid motion, of velocity v, . Equa-         that the liquid behaves as though there were two parts,
+tion (39) can be obtained much more simply by a                 superQuid at density p, moving at velocity v„and
+Galilean transformation of coordinates. Indeed, it is in        normal at density p„and velocity u (which we write
+this way that it was obtained by Landau and Dingle. '           hereafter as v„). The current is the sum of these two
+                                                                partial currents. In a similar manner the change of the
+      RELATION TO THE TWO-FLUID MODEL                           internal energy, at constant entropy, produced by the
+                                                                velocities can be shown to second order to be the sum of
+   The two paragraphs at the end of the previous section
+                                                                the kinetic energies -', p, v 2+2'p v„'.
+contain the main relations by which the hydrodynamics
+                                                                   In a vessel with 6xed walls in thermal equilibrium, if
+and thermodynamics of the two-Quid model is derived.
+                                                                the liquid background is Rowing, its velocity v, must
+We review here a few of the steps, very brieRy, in order
+                                                                have no component normal to the wall. Further, the
+to make clear the relation of the excitations to what
+                                                                total current normal to the wall must vanish, so that
+is called the normal Quid. For further details see
+                                                                the normal component of v„must also vanish at the
+reference 6.
+                                                                walls. But in equilibrium v„ is constant everywhere and
+   Thermodynamic      equilibrium results, for a system
+                                                                must therefore vanish everywhere. We say the normal
+with Bose statistics, if the excitations are distributed so
+                                                                Quid is stationary in equilibrium with 6xed walls, even
+that the number of those with energy E is
+                                                                though the superAuid moves with the velocity v, .
+                   e=  [exp (PE)  — —'.1]                       Incidentally, the superAuid velocity is irrotational,
+                                                                ~X v, =o.
+This may be obtained, for example, by maximizing the               If the walls move together at constant velocity, then
+entropy, keeping the total energy constant. Another             equilibrium results if v„ is this velocity; the normal
+distribution which is also in equilibrium can be got by         Quid moves at the same velocity as the walls.
+maximizing the entropy, keeping both total energy and              We extend Eq. (40) to situations slightly out of
+total momentum constant. It is                                  thermal equilibrium by assuming v„ is not constant but
+                                                                varies from place to place. The failure of equilibrium
+              e=(exp'(E —p u)] —I}-',                  (40)     will bring in various irreversible processes associated
+where u is a constant.                                          with the normal Quid, such as viscosity. If we leave
+  In our liquid, the density of excitations per unit            these out of account, the remainder of the hydrodynamic
+volume at a point r in this case would be, substituting         equations which result can be derived in exactly the
+                                                                manner already given by Dingle. ' We need enter no
+(39) into (40),
+                                                                further in this direction, as nothing new is gained.
+      =(exp'(E(p)+p           v (r)   —p u)3 —I} '     (4I)     The resultant hydrodynamical           equations can most
+                                                                easily be interpreted from the model of helium as con-
+In order to interpret u, we study the total current             sisting of two interpenetrating Auids.
+density. Since each excitation contributes a current               Nevertheless, it is difFicult to understand these partial
+p/nz the total current density contributed   by the             Auids from a detailed kinematic point of view. Kine-
+excitations is                                                  matically we have a general, or background Quid in
+                                                                which excitations move. The velocity of the superAuid,
+
+          P(exKP(E(P)+P (v. —«))j —I}d'P(2 ) '                  v„ is the general velocity of this background, but the
+                                                                density of superRuid is not po. The velocity of the normal
+                                                                Quid, v„, appears as a parameter in the distribution
+At this stage we shall only consider the case of low            function. It can be shown to be the average group
+macroscopic velocities. Expanding to the 6rst order in          velocity of the excitations. But the difFiculties arise if
+in v, —u this may be written in the usual way as                one tries to interpret the formula (42) for p„ from a
+                                                                direct kinematical point of view. It is not the average
+                         p„(u —v, ),                            value of any quantity that can reasonably be ascribed
+                                                                to an individual excitation. It appears to have meaning
+where p„ is defined as
+                                                                only for the entire group of excitations in, or near,
+                                                                thermal equilibrium.
+                  "P'{ pt. PE(P)l —I} 'd' ( ) '        (    )      The division into a normal Quid and superAuid,
+            3m~                                                 although yielding a simple model ~or understanding
+272                                                     R. P. FEYNMAN
+                                                                         oppose the liquid passing them (Fig. 4 (b)). Now if the
+                                                                         liquid is in motion (v, = n), and all the rotons drift with
+                                                                         the liquid in the same direction (v„=e), there is no
+                                                                         relative motion and no tendency to polarize (Fig. 4 (c)).
+                                                                         This situation is not in equilibrium with stationary walls.
+                                                                         Collisions of the rotons with the walls will stop their
+            {a) V,=O, V„=O            (b) V=O, V„                        drifting motion and they will remain at rest relative to
+                                                                         the walls. However, they will become polarized opposite
+                                                                         to the Quid passing them (Fig. 4 (d)).
+                                                                             This interpretation of the velocities of the partial
+                                                                         Ruids of the two-Ruid model is fairly simple and direct.
+                                                                         It is otherwise with the current. The natural way to dis-
+                 i
+
+
+
+                     ~/                                                  cuss the current (or momentum) from the microscopic
+                                                                         view is to split it into two parts. First the current
+
+                                       (d) v,—,v„=O                      produced by the Row of the moving Quid, pov„and
+                                                                         second the current produced by the polarization. It is
+                                                                         then easy to see what the current is in each case. In the
+   F&G. 4. At intermediate temperatures      the main excitations are    first two cases, 4a, 4b, we have no general Quid motion
+rotons which carry an intrinsic momentum, indicated by the
+arrows. If they drift relative to the background Quid, they tend          so that the current is all due to polarization, zero in
+to polarize upstream, This is illustrated for various values of           case a, to the right in case b. If the Quid moves, but the
+e, the background Quid velocity, and v the absolute drift velocity       rotons remain unpolarized, as in 4c, the current is pov„
+of the rotons. The total current is p0v, plus the polarization current
+of the rotons. Although mathematically correct, the separation of        purely due to liquid motion. %hen the rotons polarize,
+this current into the two parts, p, e, and p„v„, characteristic of the   as in 4d, to oppose this background motion the total
+two Quid model seems somewhat arti6cial from the microscopic              current is reduced. But this natural separation is not
+viewpoint.
+                                                                          the same as that utilized in the two Quid view. It is
+                                                                          dificult to identify, for example, what is called the
+the final equations, appears artificial from a micro-                     current of the normal Quid. It is not current carried by
+scopic point of view. This opinion is shared by Landau                    the rotons as they drift from one place to another
+and by Dingle. '                                                          (which they do with the velocity v„) because the roton
+   It is interesting to look at what is happening on a                   as such carries no mass but is only a disturbance in the
+microscopic scale for various conditions of the velocities
+                                                                         liquid. Certainly the value of p„would be hard to obtain
+v„v„. Consider a temperature not too low so that the                      this way because the rotons contribute to the current
+predominant excitations are rotons. If the Quid is at rest
+                                                                         mainly by their polarization, and not by their drift
+a roton created with exactly the minimum energy 6 has
+no group velocity, but it has a momentum, of magnitude                   motion. (Of course in a case such as 4b the polarization
+                                                                          is in the direction of the drift so we could say the drift
+Po pointing in some direction. We will call it the direc-
+tion of polarization and represent our roton by an                               f
+                                                                          acts asi it carries current, because it induces polariza-
+arrow in this direction in Fig. 4. Not all rotons have                    tion. p„ is then the ratio of the polarization current to
+exactly this energy 6, but may differ by order kT from                    the drift velocity which produces it. )
+it, and have therefore nonzero group velocity. (Inci-                        On the other hand, it is evident that the entropy
+dentally, the group velocity is parallel to or opposite                   flow is produced entirely by the drift motion (and not
+to the polarization. ) The rotons therefore may move                      the polarization) of the rotons. Hence it is easy to see
+about in a random manner like the molecules of a gas.                     why all the entropy Qows with the velocity v„.
+Like gas molecules they can also have an average drift
+velocity relative to the fluid. Now we will assume Las                             THE CONSERVATION        OF CURRENT
+required by (39), (41)] that if the rotons are drifting
+relative to the Quid in a certain direction, they tend                      In the last section we considered a packet of solutions
+ (as a result of collisions among themselves) in equilib-                (2) and found that we could picture an excitation in the
+rium to polarize themselves in the direction in which                    form of a packet carrying a total current hk/m, and
+they drift (that is, opposite to the velocity of the liquid              drifting at a group velocity BE/8 p, but as not appreci-
+moving past them). The general drift velocity of the                     ably altering the density. But such a picture is incon-
+rotons in space we call the normal Quid velocity, v„.                    sistent with the conservation of matter. To take an
+ The motion of the Quid as a whole we call the super-                    extreme example, for a roton of the minimum energy 5
+Quid velocity, v, . Let us consider some examples.                       the group velocity BE/Bk is zero, but the current
+    First, with the Quid at zero velocity (v. =0), and no                hko/m is large. If such a current is distributed over a
+ drift of the rotons (v„=0), they remain unpolarized                     finite region in such a way that the direction is every-
+ (Fig. 4 (a)). If they are drifting to the right (v„)0)                  where the same, we evidently cannot conserve material.
+ they will tend to polarize in this direction, lining up to                On the other hand, it is well known that one can
+                 ATOMIC        THEORY OF                      FLUID MODEL OF LIQUID He
+                                                             2—
+
+
+demonstrate    the conservation of matter,                           and. the velocity distribution vo= Vso/m. It is like the
+                                                                     Beld produced by the charge density V j, that is, at
+                    Bp(a)/Bt= V. j(a),                               large distances the field of a dipole. It represents the
+from the Schrodinger equation. The reason that our                   back Qow expected. Furthermore the total current
+wave function does not satisfy (44) is that it is not an             operator has for our function the value
+exact solution of the wave equation. This shows an
+                                                                                            Jo =j+poVso                     (48)
+inaccuracy in our approximate wave function (17).
+   One way that suggests itself to resolve it, in the case           so that (47) says that now the total current is conserved.
+of rotons with k = ko, is to propose a superposition of two             There is a small shift in energy. Substitution of (47)
+waves with opposite momenta k and —            k, like g(r)          into (46) gives the extra energy (reduction)
+cos(k r). In this case the current density is zero, and
+everything is all right. Furthermore, if the same small                                  porn
+                                                                                                     v (r)tPr.
+momentum 1 is given to each, so the momenta become
+k+1 and —k+1 with k=ko, the drift velocity BE/Bk                                           2J v(r)
+is the same for each partial wave, so that the packet
+stays together.                                                      If the order of the dimensions of the packet are I., the
+   On the other hand, with stronger collisions with walls            current N/m is distributed over a volume L', so the
+and phonons perhaps the two momentum components                      velocities are of order hk/mLo and the kinetic energy
+would become separated. Further g(r) sin(k r) is just                (poA'k'/mLo)Lo varies as 1/L'. But to confine the packet
+as good a solution, and it must have almost exactly the              to such a dimension wave numbers of order 1/L in g(r)
+same energy even if interactions are taken into account,             must be used, so we find from (18) (for the case 0 = ko)
+because the exact position of the nodes in a large packet            excess energies of order I/L' needed to confine the
+cannot be important. Therefore, a linear combination                 packet. Thus, for large packets, spreading the packet
+must again be a possibility and we are led back to the               over even larger dimensions will decrease the energy, in
+exponential, and to the diQiculty of current conserva-               spite of the energy of the currents we have just cal-
+tion. This lack of conservation is a symptom that all is             culated. For extremely small packets our analysis does
+not too well with our wave function. It is true that in              not hold because of the approximations made.
+the cosine case the symptom is hidden, but the con-                      Here we have just gone far enough to save the
+clusion should stand that the wave function could be                 theorem of conservation of current. We have only dealt
+improved.                                                            with the background current in a semiclassical way.
+   The problem can be resolved by considering more                   More complex states consisting of superpositions of
+complicated functions representing interaction of the                expressions like (45) should be considered if a correct
+excitation with the Qow of Quid in its surroundings. One              calculation of the quantum-mechanical         "self-energy"
+way the current could be conserved would be to have a                of a roton due to coupling with the general velocity
+general return Qow of Quid in the region outside the                 field is to be carried out. Since the "self-energy" is
+packet. We therefore try the solution                                negative, the corrected value of 5 will be nearer the
+                                                                      experimental result. This problem is being studied.
+         II'=g, g(r, ) exp(ik r;) expLop;s(r;) jQ,            (45)       A more correct picture of a packet excitation, then,
+                                                                      is that of a kind of region of polarization (that is, j)
+with the hope of finding an s which produces a velocity               which induces a distribution of velocity Beld around-it,
+distribution v=m 'Vs which shows such a reverse Qow.                  poVso. The Geld is analogous to that produced by elec-
+I.et us Grst consider such a packet in otherwise sta-                 trical polarization, the electric field E corresponding to
+tionary liquid. Then as a boundary condition s should                 the velocity field Vs/m, and the electric displacement
+go to zero as we go far from the packet. Substitution into            vector D being analogous to the total current density,
+the variation integral gives (32). For the current and                since its divergence vanishes. We can use this analogy
+density we use our approximations, that j(a) is given                 to determine the behavior of the system directly, as it
+by (36), and p(a)=po. There results                                   is easily veriBed that all the equations correspond.
+                                                                      There is, however, one important difference. The signs
+                                      po                              of interaction are reversed. Thus (39) shows that rotons
+   8/S=E(k)+        j(r) V's(r)d'r+         ~
+                                                V's Vsdor,    (46)    tend to line up opposed to the external field v, while
+                                      2m~
+                                                                      electric dipoles line up with the Geld. The analogy must
+where we have put, for the packet energy, E(k), which                 therefore be completed with the . remark that the
+is nearly correct. Variation of s to Gnd a minimum gives              rotons are dipoles of a gravitational type; that is, like
+the equation                                                          poles attract, unlike repel.
+                                                              (47)       The energy of a dipole in an external field is still the
+                                                                      moment times the external Beld, even though the dipole
+This equation determines s if we impose the boundary                  itself creates some Geld of its own. None of the con-
+conditions s~0 far from the packet. Call this solution so             clusions of the previous section are changed, therefore.
+                                                         R. P. FEYNMAN
+  ROTON INTERACTION              VIA THE VELOCITY FIELD                  p8   = po   p~ and
+  The fact that one roton creates a velocity field in                                         p. = p.'(1+ttp. '/ps) ',
+which another may interact produces a kind of inter-                     where p„' is the old expression (42) valid for the case
+action between rotons. This is possibly. one of the major                +=0. Therefore    the expression for the velocity of
+sources of interaction, especially for not too high roton                second sound,
+density. It is interesting to try to see what effect it                                               t'p„TS') *
+has. Suppose we consider rotons as small packets all
+separated from one another and acting as dipoles of                                                   Ep,   C„)'
+strength p/m. Let us suppose there is an average
+                                                                         is unaltered   when expressed in terms of p„, etc. Only
+polarization P per unit volume, and an average back-
+                                                                         the theoretical formula for p„ is slightly modified. How-
+ground velocity v, . The mean current density is then
+                                                                         ever, the modification is appreciable only when p„'/ps
+                           J= ppv, +P.                           (49)    is not small, that is, near the transition. At the transi-
+                                                                         tion where c2 goes to zero, p„must equal po so that p„'
+                                                                         given in (42) must equal 1/(1 —
+   The actual field at any point is not v, because of the
+                                                                                                             n) or 1.5. Actually p„'
+local variations produced by the individual dipoles.                     varies very rapidly in this region so this makes no
+Call the w velocity that an average dipole feels both
+                                                                         appreciable change in evaluating 6 and Ps from the
+from the average eGect v, and from its neighbors. The
+                                                                         data. Furthermore in this region there may be other
+latter contribution is proportional to the polarization.                 interactions which should alter our statistical me-
+In fact, as Lorentz showed for dipoles in random posi-                   chanical analysis anyway. (Actually we cannot even
+tions, it is pts/ mhence                                                 be sure that rotons act as small individual dipoles until
+                         w=v, +nPps ',                           (50)    we have improved the wave function to include the
+                                                                         interaction with the velocity field, as a quantum field. )
+where"n= 3. The case n= 0 is the case previously studied                    With interacting dipoles we would expect the ana-
+which neglects direct effects between the dipoles.                       logue of a transition corresponding to the Curie point
+   The energy of a roton in this field is E(p)+ p w. The                 for electric dipoles. The analog of the condition for the
+statistical mechanics will then be governed by the                       Curie point comes out to be exactly the criterion that
+function,                                                                the expression (54) for p„(with p„' substituted from
+                                                                          (42)) becomes equal to ps. There are a few surprises
+f= kT~ ln(1 —expL —P(E(p)                                                here, though. Firstly, ordinarily the Curie transition
+                                                                         occurs as we lower the temperature, but here it appears
+                    +p. w —p u) 3) d'p/(2~)'                     (51)    on raising the temperature. That is because the Curie
+                                                                         point depends markedly on the density. Dipoles
+Here u is zero for equilibrium with fixed walls, and is                  polarize if they are cold and dense. In our case at low
+the normal Quid velocity, u= v„. The average polariza-                   temperatures they are cold, but not dense enough.
+tion then is given by                                                    As the temperature rises, the density does also, very
+                         P=m 'r) f/aw-                                   rapidly, until a point is reached where spontaneous
+                                                                         polarization appears even though the temperature has
+The internal energy of the system is                                     been raised. Another surprise is the fact that there is
+       U= smppv      + Pm'w        (trm/2ps)P'+(E(p)),           (53)    a transition even if the local held eGect is neglected
+                                                                          (tr=0). This difference is a result of the change of sign
+where the average value of E(p) is                                       of the forces. Our dipoles polarize most easily if arranged
+                                                                         in a Qat region, while for electrical dipoles a needle-like
+                                                                         region is preferred. With all the dipoles polarized
+&E(P)&=        E(P)(     pr &(E(P)
+                                                                         parallel in the sheet the outside field is zero if the
+                                                                         internal held opposed the polarization. But this oppo-
+                + p (w —u))l —1) 'd'p/(2~)'                              sition of polarization and field is just the stable condi-
+                                                                         tion—for the rotons. In fact, the mutual local held n
+                                         = f+TS        (w —u) mP.
+                                                                         tends to depolarize them and raises the transition
+The entropy is S= —r)f/BT.                                               temperature. (For Onsager's value of n, (54) shows no
+   Expanding up to second order in the velocities one                    transition for any temperature. )
+finds that the current can still be written as p, v, +p„u,                  One might be tempted to speculate that we could
+and the excess internal energy (at constant entropy and                  carry the statistical mechanical analysis right up to the
+                  'p, v s+-', p„u', provided that one writes
+total current) as —,                                                     transition point and beyond, by simply assuming that
+                                                                         the only interaction of importance among rotons is the
+   "Onsager has shown that if one deals with permanent dipoles,          coupling with the general velocity field. One would just
+mutually impenetrable and roughly spherical, this value of o, is in
+error. Ef his analysis applies to 'our case, the value a=p&(po+2p, ) '   hope that other interactions or limitations to the
+results LL. Onsager, J. Am. Chem. Soc. 58, 1486 (1936)g.                 number of degrees of freedom are not as important as
+                   ATOMIC           THEORY OF                2—  FLUID MODEL OF LIQUID He                                            275
+
+one would otherwise guess. Aside from the amusing                       between phonons can be thought of as arising from a
+twist that helium I would then be the polarized,                        nonlinear equation of state. An interaction between a
+organized state, serious difhculties arise. One can                     phonon and a roton would result if rotons have a
+analyze these things from the statistical formulas, if                  diferent energy for different pressures. According to
+the velocities are not considered small and are not                     the theory presented here their energy is h'k'/2mS (k).
+expanded. One can, without loss of generality, take                     If the liquid is compressed k' increases. On the other
+states of total current zero, and for simplicity take n= 0.             hand S(k) probably increases even more rapidly from
+What happens is this. For any temperature below the                     the increase in local order produced by squeezing the
+transition there are two equilibrium states possible, one               nearly impenetrable atoms into a smaller space. There-
+unpolarized with v, =0, and the other polarized at                      fore we expect d to decrease with pressure. This pro-
+finite v, . Since the latter has higher free energy it is an            vides a mechanism for roton-phonon interaction. It also
+unstable equilibrium, but the v, =0 is stable (actually                 has other effects. The presence of a roton would cause
+only metastable"). As we approach the transition point                  a small increase in density in its neighborhood with
+the polarization of the unstable state approaches zero.                 the eGect falling oG inversely as the distance from the
+Above the transition point (more correctly, the point                   roton. This provides a mechanism of long-range inter-
+when p„= ps) only the v, = 0 state is in equilibrium and                action between rotons in addition to that due to
+that is unstable. The instability arises this way. There                coupling with the general velocity fmld. The roton-
+is a high density of rotons. If a little -polarization                  roton interaction at short distances is a more difficult
+develops, their energy is reduced. This increases the                   problem, which probably cannot be adequately solved
+number of rotons in equilibrium at a 6xed temperature                   until a more accurate wave function is available for
+as well as the polarization, so that if there is no limit               the roton state.
+to the number of rotons there is no stable state.                          If the roton energy 6 decreases when the liquid
+   On the other hand, if a limitation of roton number                   density increases then we would expect that in equilib-
+such as (28) is imposed, stable polarized states exist at               rium the liquid would shrink if the number of rotons is
+the higher temperature. But the transition to that state                increased. The volume decrease as the ) point is ap-
+occurs as a first-order transition, and there is another                proached is probably a consequence of this eGect. The
+transition at still higher temperatures when the polar-                 fall of the X temperature with rising pressure is thermo-
+ization disappears again.                                               dynamically related. It may also be seen directly from
+   It is therefore evident that we do not correctly                     (42) (supposing the X point to be p„= ps) considering
+describe the region very close to the transition by the                 that 6 decreases as the density rises.
+usual energy expression (53) (with or without n=0).
+The interactions between rotons is playing a more                                             SUPERCONDUCTIVITY
+complicated role than (53) can describe.
+                                                                           It has been suggested that superconductivity is
+   In a previous paper an expression was given for the
+                                                                        analogous to superQuidity. What can we learn of the
+partition function which was presumably reasonably                      former from our study of the latter) It is interesting
+satisfactory right across the transition. However, the                  that if the He atoms were charged (and their net charge
+analysis was too difFicult to carry out. Now that a more                canceled by a uniform fixed background charge of
+detailed picture of the behavior below the transition is
+                                                                        opposite sign) the liquid would imitate many of the
+available it may be easier to see how that expression                   features of a superconductor. In a magnetic field at
+can be treated. We still lack a clear picture of what                   absolute zero the London'4 equation, j =@A/roc, would
+happens in the few tenths of a degree on either side of                 hold. This is because stirring of atoms is equivalent to
+the X point.
+                                                                        interchange so that in the lowest state the wave func-
+                                                                        tion cannot vary if atoms are stirred, and the part of the
+       INTERACTIONS BETWEEN EXCITATIONS
+                                                                        current depending on the wave function gradient
+   Interactions between the excitations will lead to                    vanishes. Other states would take a finite energy to
+various irreversible processes, such as viscosity, attenua-             create, there would be states of permanent circulation
+tion of second sound, etc. These questions have been                    in multiply connected rings, there would be a second-
+studied by Landau and Khalatnikov.                  "
+                                                 The most               order transition, etc. How this close analogy is to be
+important factor in the various mean free paths which                   interpreted is not clear. The things which, it has been
+are involved is the change in density of the phonons and                argued here, apply physically to helium cannot be
+rotons with temperature. The absolute cross sections                    justifiably taken over to the case of Fermi particles,
+depend on the details of the interactions. Interactions                 or such particles in interaction with lattice waves,
+                                                                        without a complete investigation of their validity in the
+   '~ That is, the conventional free-energy expressions for arbitrary
+                                                                        new environment.     For example, at present there is
+v, are, strictly speaking, not self-consistent. For any temperature
+there is always some value of v, for which the free energy is less      not, in the author's opinion, justification for assuming
+than its value for e, =0.
+  '3L. Landau and I. Khalatnikov,        J. Exptl. Theoret. Phys.         ~4
+                                                                               F. London,   Superflmsds   Qohn Wiley and Sons, Inc. , New
+(U.S.S.R. ) 19, 637, 709 (1949).                                        York, 1950), Vol. I.
+276                                            R. P. FE YNMAN
+that the form (2) is a reasonable wave function for an       where the velocity Geld V's(r; —r~) represents a backflow
+assembly of Fermi particles, with p the ground-state         which depends only on the distance from the impurity.
+function for such particles. In fact, there are definite     To omit the term i=A in the sum we take s(0) =0.
+arguments against it. Possibly the close analogy should      Substitution into the variational principle gives
+only be used to tell us what the problem of supercon-
+ductivity is. It is, from this point of view, the problem
+of showing that, in the metal, aside from phonons there
+                                                             8= (1'i'/2m)       [k' —2k Q, Vs(r, —r~)
+are no (or only very few) states of very low energy just                                       +P;P;Vs(r, —r~) V's(r; —r~)
+above the ground state.
+                                                                                +p;Vs(r, —r~) V's(r; —x~)]p~d r,            (2-a)
+                      DISCUSSION
+                                                             with  8=1, as          f
+                                                                                 is normalized. We write po(r, ,r~)
+  Ke still have left unsolved at least three basic ques-     =pop(r, —r~), and po(r, ,r;, r~) =popo(r, r~—
+                                                                                                         ,r, r~—
+                                                                                                               ), and
+tions. One is to find a clear description of the neighbor-   measure all distances from the point r~, so that (2-a)
+hood of the transition. A second is to obtain a more         becomes
+perfect roton wave function. The third is to describe
+states for which the superQuid velocity is not vortex-       2mb    '8= k' —2k            V's(r) p(r)d'r
+free. So far we have V'&(v, =0. At high velocities when
+more energy is available, more complicated motions
+might be excited. The evidence of high resistance to                        +       J
+                                                                                        "Vs(r) Vs(r')Po(r, r')d'rdor'
+capillary Row at the higher velocities indicates this. A
+new element must presumably be added to our picture.
+We hope to publish some views on this third problem                                            +     Vs(r) Vs(r) p(r)d'r.   (3-a)
+at a later time.
+   We have limited ourselves to a qualitative analysis       Then s is to be chosen to minimize this expression.
+of the more curious features of the behavior of liquid           The function po(r, r ) is the probability of finding one
+helium. The problem of obtaining 5(k) or the correla-        atom at r and another at r' if there is an atom at the
+tion function for the ground state quantitatively from       origin (P(r) is just the probability of finding one at
+first principles is beyond the scope of this work.           r if one is at the origin). We do not know what this
+   It has been argued' that He' atoms in low concentra-      function po is, but in this problem we can approximate
+tion, in He' would act as a gas of free particles, but       it by p(r)p(r') (except at the origin). A given atom is
+with an eBective mass m" higher than that of one atom.       surrounded by many (eight or ten?) nearest neighbors,
+This mass m" is calculated in the appendix, where it is      and the distribution along one radius r and another r'
+found to be about six atomic mass units.                     must be nearly independent except for the relatively
+   The author has profited from conversations with           small solid angle where the atoms at r and r' are close
+R. F. Christy and with Michael Cohen.                        together. Even here, if the functions s(r), s(r') are
+                                                             smooth enough the average of po over such angles may
+                       APPENDIX                              still give nearly the same result as p(r)p(r'). With this
+   According to II an impurity atom of He' (at inGnite       substitution our problem is that of minimizing
+dilution) should behave as an essentially free particle                                              -2
+except that its effective mass m" should exceed the          2m' '8= k — tVs(r)P(r)dor
+true mass of He' due to the inertia of the He4 atoms
+which must make way for it as it moves. Ke shall
+calculate this excess mass here. First we suppose the
+impurity atom had the same mass m as the other He4
+                                                                            + "V's(r) V's(r)p(r)d'r.             (4-a)
+atoms (i.e., we neglect the diGerence in mass of He'
+and He4).                                                      The error made by this approximation                 is
+   The wave function for such an atom (coordinates rg)
+moving with momentum hk might be conjectured to be
+exp(ik. rz)p, where g is the ground state of the system
+                                                             68= (5'/2m) f      ~
+                                                                                        Vs(r) Vs(r')[po(r, r')
+                                                                            J J
+ (which is the same as if all the atoms were identical).                                             —p(r) p(x')]dord'r'.   (5-a)
+This, as a trial function, gives the variational energy as
+5'k'/2m and shows no mass correction. It does not               The s(r) which minimizes (4-a) behaves as a dipole
+represent with sufhcient accuracy the other atoms            field (as k r/ro) at large distances and this produces
+moving back when atom A moves forward. This                  some convergence diKculties in the first integral in
+suggests the trial function                                   (4-a). They may be easily straightened out as follows.
+                                                             The minimum energy is only very slightly altered if the
+          P= exp(ik r~) exp[os;s(r; —r~)]p,                  function s(r) is altered at very large distances in such
+                      ATOMIC               THEORY OF               2— FLUID MODEL OF LIQUID He                                                 277
+
+a way that it falls off eventually more rapidly than                        expression for (9-a) can be written
+1/rs F. or such a function the integral may be done by
+                                                                                                    hm/m=           47rppB   1,—             (12-a)
+parts, the integrated part vanishing, so we may write
+                                                                            where we have used the fact that
+                       r'
+2mIl '8= k+~
+                            s(r)VP(r)d'r       ~'
+
+                                                                                                        (pe          ))4xr'dr = 1
+                                                                                                                  p(r—                       (13-a)
+                                                                                               J~
+                                     +     Vs(r) Vs(r) p(r)d'r.     (6-a)
+                                                                            r the origin, where p(r) has a 5 function being excluded
+                                                                            in this integral). Actually it is difficult to obtain
+Hut in this form all the integrals have a de6nite limit                     accuracy with this method because the asymptotic
+even if s(r) has no convergence factor (and therefore                       form of v is sensitive to the values of p(r) used. Those
+varies as 1/r'). We may therefore use (6-a) and avoid                       of Reekie and Hutchinson4 extended only up to r=6A
+ambiguities from conditionally convergent integrals.                        and had to be taken from a graph, so that (13-a) was
+   The variational principle shows that s must be a                         not accurately satisfied without some small arbitrary
+solution of                                                                 readjustments of the values.
+             V I:p()((1—  tl)k — V                  ())]=0,
+                                                  (7-a)                        On the other hand, the solution showed that s(r) was
+                                                                            nearly proportional to s/r . Since (6-a) is a variational
+where we have set                                                           principle we can therefore obtain a good value of the
+                                                                            energy much more simply. Ke substitute the trial
+                                  "s(r)Vp(r)d'r= pk                         function,
+                                                                                                         s(r) = As/r',                       (14-a)
+                                                                            directly into (6-a) and determine                the parameter    A to
+Multiplication of (7-a) by s(r) and integration,                   using
+(8-a), tells us further that                                                minimize   8. This gives
+
+                 Vs(r) Vs(r)p(r)d'r=p(1 —
+                                                                                    hm/m=     s(
+                                                                                                   —
+                                                                                                   (4~
+                                                                                                        ps
+                                                                                                                    '
+                                                                                                                        r ps(r)4 ri'rdr,     (15-a)
+                                         p)k'                                                      E3        )~
+
+
+
+
+so (6-a) says                                                               or, with the data of reference 4, 6m=0. 70m, or 2.8
+                                                                            atomic mass units. (The numerical solution of the
+               A'k'                                                         diGerential equation gave the same result within its
+                      L(1 —0)'+0(1 —P) j=-                 (1—0)            accuracy of about 10 percent. )
+               2m                                     2'                       It is dificult to evaluate the small correction arising
+                                                                            from the term 68 of (5-a), for ps is unknown. If the
+and the effective mass is m/(I —P), an increase over m of                   atoms locally are nearly on a lattice, say face-centered,
+                             ~m= Pm/(1 —P).                         (9- )   or body-centered, of cubic symmetry, 68 vanishes
+                                                                            with the trial function (14-a).
+  If the direction of k is taken as the s axis, the solution                   If the mass of the impurity atom is not four atomic
+of (7-a) may be written in the form,                                        units it is readily shown that Am is unchanged, pro-
+                    s(r) = (1 —P)k(s —sv(r)/r),                    (10-a)   vided that the distribution p(r) of atoms around the
+                                                                            impurity is assumed to be unchanged. This is also
+where n(r)      is a function             of radius     r=(r r)& only,      expected physically for the extra mass is due to the
+satisfying                                                                  motion of the He4 atoms in the environment of the
+                        d (
+                        —  "p(r) —1=2pn,
+                              I
+                                 dnq
+                                                                   (11-a)
+                                                                            impurity. Therefore for a He' atom the eGective mass
+                                                                            should be 5.8 atomic mass units. The higher zero-point
+                        dr 4             dr)
+                                                                            motion of a lighter atom changes p(r) by pushing the
+and such that v approaches r at large distances. This                       neighbors farther away, thereby raising dm a little
+is easily solved numerically. Vfe used the values of                        (but this effect must be a fraction of a mass unit because
+p(r) determined by Reekie and Hutchison. 4 Starting                         the effective mass is almost certainly less than the 6.8
+for small r where p(r) =0, so that dn/dr=0, we chose                        which it would be if the He' had the larger mass of
+~ at some convenient value and integrated out to radii                      4 units).
+so large that p(r) was eEectively its asymptotic value                         This result is not in good agreement with the deter-
+                     v has the form c(r+8/r')                               minations which have been made from experiment, as
+ps. Asymptotically                               where
+8, c are constants. Since the equation is homogeneous                                                         "
+                                                                            summarized by Daunt. These give values nearer 8 or
+we may divide the entire solution by c to obtain one                        9 atomic mass units.
+with the correct asymptotic form. By substitution of                          i' J. G. Daunt, Advance in Physics (Phil. Mag. Supplenmnt}
+(10-a) into (8-a) one can show, using (11-a), that the                      6, 209 (1952), particularly p. 258.
+

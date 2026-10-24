@@ -1,0 +1,250 @@
+                                                       LETTERS TO THE              E D I TOR                                                  14i5
+   'Their arguments are as follows: From the He' recoil experi-               VI. The measured g value and the angular distribu-
+ment   and from Eq. (A-4) of reference 1 one concludes that
+(~ Cz~'+    Cz')')/(~ Cr~'+ Cr'~') & . Hence, by comparing Eq.             tion in (2) lead to the very strong probability that the
+                                                                           spin of the p+ is -', .'
+                                            —',
+               ~                  I
+
+(16) of reference 3 Lsee also Eq. (A-6) of reference 1j, one con-
+cludes that the present large asymmetry is possible only if both              VII. The energy dependence of the observed asym-
+conservation of parity and invariance under charge conjugation
+are violated.                                                              metry is not strong.
+                                                                              VIII. Negative muons stopped in carbon show an
+                                                                           asymmetry (also leaked backwards) of a —1/20, i.e. ,
+                                                                           about 15/o of that for tr+.
+Observations of the Failure of Conservation                                   IX. The magnetic moment of the p, , bound in
+  of Parity and Charge Conjugation in                                      carbon, is found to be negative and agrees within
+      Meson Decays: the Magnetic                                           limited accuracy with that of the p+. "
+        Moment of the Free Muon*                                              X. Large asymmetries are found for the e+ from
+                   RICHARD Lo GARAVINpf LEON M LEDERMAN)
+                                                   e
+                                                                           polarized p+ beams stopped in polyet. hylene and
+                            AND MARCEL WEINRICH                            calcium. Nuclear emulsion (as a, target in Fig. 1) yields
+              I'1fysics Depart~nent, Nevis cyclotron Laboratories,         an asymmetry of about half that observed in carbon.
+                   Columbia University, Irvzngton-on-Hudson,
+                              Nez Vork, Ne'er York
+                         (Received January 15, 1957)                                                      85 MEV
+                                                                                                       PION   BEAM
+
+            EE and Yang' ' have proposed that the long held                          CA
+~   -   &
+      space-time principles of invariance under charge
+conjugation, time reversal, and space reflection (parity)
+                                       "
+are violated by the "weak. interactions responsible for
+                                                                                                                        E- IN IT I AT I N G
+                                                                                                                        NTERS (4"X4")
+
+decay of nuclei, mesons, and strange particles. Their
+hypothesis, born out of the ~ —   0 puzzle, 4 was accom-
+panied by the suggestion that confirmation should be
+sought (among other places) in the study of the succes-
+sive reactions
+                                x+~p++ v,
+                                                                                                                         AG NET I Z IN G
+                                                                                                                          CURRENT
+                                p+ +6++ 2 v.                         (2)
+                                                                                                                        CARBON      TARGET
+They have pointed out that parity nonconservation                                                         L
+implies a polarization of the spin of the muon emitted                                    (q.   co&                  MAGNETIC     SHIELD
+from stopped pions in (1) along the direction of motion                                         )     s
+and that furthermore,        the angular distribution        of               FIG. 1. Experimental arrangement. The magnetizing coil was
+electrons in (2) should serve a, s an analyzer for the muon                close wound directly on the carbon to provide a uniform vertical
+                                                                           fIeld of 79 gauss per ampere.
+polarization. They also point out that the longitudinal
+polarization of the muons offers a natural way of
+                                                                              The experimental arrangement is shown in Fig. 1.
+determining the magnetic moment. ' Confirmation of
+                                                                           The meson beam is extracted from the Nevis cyclotron
+this proposal in the form of preliminary results on
+                                                                           in the conventional manner, undergoing about 120' of
+P decay of oriented nuclei by Wu et aL reached us
+                                                                           magnetic defiection in the cyclotron fringing field and
+before this experiment was begun. 6
+                                                                           about —    30 of deflection and mild focusing upon
+   By stopping, in carbon, the p+ beam formed by for-
+                                                                           emerging from the 8-ft shielding wall. The positive
+ward decay in Right of x+ mesons inside the cyclotron,
+                                                                           beam contains about 10'~ of muons which originate
+we have performed        the meson experiment',         which
+establishes the following facts:                                           principally in the vicinity of the cyclot. ron target by
+   I. A large asymmetry is found for the electrons in                      pion decay-in-Bight. Eight inches of carbon are used
+                                                                           in the entrance t.elescope to separate the muons, the
+(2), establishing that our tr+ beam is strongly polarized.                 mean range of the "85-"3Iev pions being          5 in. of
+   II. The angular distribution of the electrons is given                  carbon. This arrangement brings a maximum number
+by 1+a cose, where 0 is measured from the velocity
+vector of the incident p's. We find c= —      -'; with an esti-
+                                                                           of muons to rest in the carbon target. The stopping of
+mated error of 10'%%uq.                                                    a muon is signalled by a fast 1—2 coincidence count.
+   III. In reactions (1) and (2), parity is not conserved.                 The subsequent beta decay of the muon is detected by
+   IV. By a theorem of Lee, Oehne, and Yang, ' the                         the electron telescope 3—4 which normally requires a
+observed asymmetry        proves that invariance under                     particle of range )II g/cm'(      25-3&fev electrons) to
+charge conjugation is violated.                                            register. This arrangement has been used to measure
+   4'. The g value (ratio of magnet. ic moment to spin)                    the lifetimes of p+ and p, mesons in a vast number of
+for the (free) p+ particle is found to be +2.00&0.]0,                      elements. ' Counting rates are normally     20 electrons/
+1416                                                   LETTERS TO THE               E D I TOR
+
+min in the p+ beam and        150 electrons/min in the p                    cyclotron fringing field of 20 gauss. The only conceiv-
+beam with background of the order of 1count/min.                            able eRect of the magnetizing current is the precession
+   In the present investigation, the 1—2 pulse initiates a                  of muon spins and we are, therefore, led to conclusions
+gate of duration T=1.25 @sec. This gate is delayed by                       I—IV as necessary consequences of these observations.
+t~
+   —0.75 @sec and placed in coincidence with the electron                      The solid curve in Fig. 2 is a theoretical fit to a
+detector. Thus the system counts electrons of energy                        distribution 1 —   -,'cos0, where
+&25 Mev which are born between 0.75 and 2.0 @sec                                (1) the gyromagnetic ratio is taken to be+2. 00 "
+after the muon has come to rest in carbon. Consider                             (2) the angular breadth of the electron telescope and
+now the possibility that the muons are created in                           the gate-width smearing are folded in, as well as (to
+reaction (1) with large polarization in the direction of                    first order) the exponential decay rate of muons within
+motion. If the gyromagnetic ratio is 2.0, these will                        the gate;
+maintain their polarization throughout the trajectory.                          (3) the small residual cyclotron stray field (Np for
+Assume now that the processes of slowing down, stop-                        Fig. 2, the positive magnetizing current producing a
+ping, and the microsecond of waiting do not depolarize                      dowss field) is included. This has the accidental eA'ect of
+the muons. In this case, the electrons emitted from the                     converting the 100' initial angle (H=O) to 89' as in
+target may have an angular asymmetry about the                              Fig. 2. We note Lhat this experiment establishes only a
+polarization direction, e.g. , for spin —,' of the form                     lower limit to the magnitude of a, since the percent
+1+a cosg. In the absence of any vertical magnetic field,                    polarization at the time of decay is not known. If
+the counter system will sample this distribution at                         polarization is complete, a= —       0.33~0.03.
+8=100'. We now apply a small vertical field in the                             Proof of the 2m symmetry of the distribution and the
+magnetically shielded enclosure about the target, which                     sign of the moment was obtained by shifting the
+causes the muons to precess at a rate of (p/sh)H                            electron counters to 65' with respect to the incident.
+radians per sec. The probability distribution in angle is                   muon direction. The repetition of a magnetizing run
+carried around with the p-spin. In this manner we can,                      yielded a curve as in Fig. 2 but shifted to the right by
+with a fixed counter system, sample the entire distribu-                    0.075 ampere (5.9 gauss) corresponding to a precession
+tion by plotting counts as a function of magnetizing                        angle of 37', in agreement with the spatial rotation of
+current for a given time delay. A typical run is shown                      the counter system. Thus we are led to conclusions V
+in Fig. 2. As an example of a systematic check, we have                     and VI.
+                                                                               A specific model, the two-component neutrino theory,
+                                                                            has been proposed by Lee and Yang' in an attempt to
+                                                                            introduce parity nonconservation         naturally into ele-
+ O                                                                          mentary particle theory. This theory predicts, for our
+ ural. 2
+ Q.
+                                                                            experimental arrangement          and on the basis of 1.86
+ IL
+ Cl II                                                                      for the integrated spectrum (Fig. 2), a ratio of the
+ O
+ K
+ 4I                                                                         order of 2.5 for energies greater than 35 3~Iev. We have
+      I~   0
+ O                                                                          increased the amount of absorber in the electron tele-
+ 4I
+                                                                            scope to exclude electrons of less than         35 AIev. The
+ I
+ C                                                                          resulting peak-to-valley ratio was then observed to be
+ EO
+ I-
+       .S
+                                                                            1.92&0.19.  "
+ z     ~   7                                                                   We have also detected asymmetry in negative muon
+ O
+ CP
+                                                                            decay and have verified that the moment is negative
+           ;60    -.40        -.20        0        +. 20         +.40       and roughly equal to that of the positive muon. ' The
+                         AMPERES- PRECESSION   FIELD   CURRENT
+                                                                            asymmetry in this case is also peaked backwards.
+   FIG. 2. Variation of gated 3—4 counting rate with magnetizing               Various other materials were investigated for p+
+current. The solid curve is computed from an assumed electron
+angular distribution   1—  -', cos8, with counter and gate-width            mesons. Nuclear emulsion as a target was found to have
+resolution folded in.                                                       a significantly weaker asymmetry (peak-to-valley ratio
+                                                                            of1.40~0.07) and it is interesting to note that this did
+reduced the absorber in the telescope to 5 in. so that the                  not increase with reduced delay and gate width. Neither
+end-of-range of the main pion beam occurred at the                          was there any evidence for an altered moment. It seems
+carbon target. The electron rate rose accordingly by a                      possible that polarized positive and negative muons will
+factor of 10, indicating that now electrons were arising                    become a powerful tool for exploring magnetic fields in
+from muons isotropically emitted by pions at rest in                        nuclei (even in Pb, 2% of the+ decay into electrons' ),
+the carbon. No variation in counting rate with mag-                         atoms, and interatomic regions.
+netizing current was then observed, the ratio of the                           The authors wish to acknowledge the essential role of
+rate for         I=+0.
+                  170 amp to that for       —0. 150 amp,   I=               Professor Tsung-Dao Lee in clarifying for us the papers
+for example, being 0.989&0.028. The highest field pro-                      of Lee and Yang. We are also indebted to Professor
+duced at the target was      50 gauss which generates a                     C. S. Wu' for reports of her preliminary results in the
+stray field outside of the magnetic shield of       yp the              (   Co" experiment which played a crucial part in the
+                                             LETTERS TO THE ED I TOR                                                                  1417
+
+Columbia      discussions  immediately     preceding  this             TABLE I. Measurements        obtained from the interaction and decay
+                                                                                         of negative X mesons in emulsion.
+experiment.
+  * Research supported in part by the joint program of the
+Office of Naval Research and the U. S. Atomic Energy Com-
+                                                                       E mean life                               (1.46 o. ~'8))(10 ' sec
+mission.                                                               E -proton elastic scattering cross section (52 ~1+"))(10 "cm'
+   t Also at International Business Machines, Watson Scientific        E free path for inelastic collisions in emulsion 27.2& 2.3 cm
+Laboratories, New York, New York.                                      Z+ mass (from 2+~proton decay)                  (2327.8w 0.7) m,
+   ' T. D. Lee and C. N. Yang, Phys. Rev. 104, 254 (1956).             Z mass (from Z —      Z+ mass difference)       (2341.5+ 2.3) m,
+   ' Lee,   Oehme, and Yang, Phys. Rev. (to be published).             K mass (from X +p~Z++~ at rest)                  (965.3& 1.5) m,
+      T. D. Lee and C. N. Yang, Phys. Rev. (to be published).          E mass (from E +p~Z +7r+ in flight)              (961.4& 3.3) m,
+   4
+      R. Dalitz, Phil.         44, 1068 (1953).
+   ' T. D. Lee and C.Mag. N. Yang (private communication).
+                                                                       K mass (from X +p elastic collisions)            (978 &25 ) m, ,
+   ' Wu, Ambler, Hudson,                                               Binding of Ao in AHe5                                3.0& 0.6 Mev
+                                Hoppes, and Hayward, Phys. Rev. 105,   Binding of A in gHe                                  1.2& 1.0 Mev
+ 1413 (1957), preceding Letter.
+   ' The Fierz-Pauli theory for spin —, particles predicts a g value   Binding of A' in pLi'                                3.8& 3.0 Mev
+of -', . See F. J. Belinfante, Phys. Rev. 92, 997 (1953).              Decay branching ratio (Z+~p+m )/(Z+~n+~+)                    13/13
+      V. Fitch and J. Rainwater, Phys. Rev. 92, 789 (1953).            Frequency distribution of prongs from K stars at rest
+      M. Weinrich and L. M. Lederman, Proceedings of the CERN            Prongs    0: 1: 2: 3: 4: 5:6:7:8:9
+Symposizcm, Geneva, 1056 (European Organization           of Nuclear     Distrib. 36:43: 63:30: 28:20: 9:2: 2: 1
+Research, Geneva, 1956).                                               Frequency distribution of prongs from K stars in flight
+   "The field interval, AH, between peak and valley in Fig. 2            Prongs     0: 1: 2: 3: 4: 5:6:7:8:9:10:11:12
+gives the magnetic moment directly by (phd/sA)(t&+&T)8=~,                Distrib. 16:22:46:34:31:14:8:4:0:1: 0: 1
+where 5=1.06 is a first-order resolution correction which takes        Frequency distribution of prongs from X stars that emit hyper-
+into account the finite gate width and muon lifetime. The 5%               fragments
+uncertainty comes principally from lack of knowledge of the              Prongs 1:2: 3: 4:5:6:7:8
+magnetic field in carbon. Independent evidence that g=2 (to              Distrib. 1:3:11:12:6:3:2:3:1
+   10%i comes from the coincidence of the polarization axis            Frequency distribution of hyperfragment prongs
+with the velocity vector of the stopped p, 's. This implies that         Prongs 1: 2: 3:4:5:6:7
+the spin precession frequency is identical to the p cyclotron            Distrib. 4:11:15'5'3:1:1
+frequency during the 90' net magnetic deflection of the muon           Frequency of hyperfragment emission from K stars        28/1152
+beam in transit from the cyclotron to the 1—2 telescope. We have
+                                                                       Ratio of mesonic to nonmesonic decay of hyperfragments   9/42
+designed a magnetic resonance experiment to determine the
+magnetic moment to ~0.03%.
+                         —
+   "Note added in proof. We have now observed an energy de-
+pendence of a in the 1+a cos9 distribution which is somewhat           energy curve. ' The numbers in Table I were derived
+less steep but in rough qualitative agreement with that predicted      from along-the-track scanning of 1224K mesons. Of
+by the two-component           neutrino theory (p~e+ v+ v) without
+derivative coupling. The peak-to-valley         ratios for electrons   these, 21 decayed in Right, 182 interacted inelastically
+traversing 9.3 g/cm2, 15.6 g/cm2, and 19,8 g/cm' of graphite are       in Bight with emulsion nuclei, 6 scattered elastically
+observed to be 1.80~0.07, 1.84+0. 11, and 2.20~0. 10, respec-
+                                                                       from free protons in the emulsion, 2 interacted in Right
+tively.
+                                                                       with free protons to produce negative hyperons, and
+                                                                       only 2 interacted at rest with free protons to produce
+          Results from an Enriched Negative                            charged hyperons (the two had opposite signs). The
+                                                                       K-meson energy interval for which the interaction cross
+                    K-Meson Beam*
+                                                                       sections were calculated was 30 to 90 AIev. Analysis
+           W. H. BARKAS) W. F. DUDzIAK, P. C. GILES)                   of hyperfragments     and their parent stars was carried
+           H. H. HEcKMAN, F. W. INMAN) C. J. MAsoN)
+                                                                       out on an IBAI 650 digital computer using a program
+           N. A. NIcKoLs) AND F. M. SMITH
+                                                                       kindly supplied by Dr. C. Violet. We are greatly
+Radiation Laboratory, University of California, Berkeley, California
+                                                                       indebted to Ernestine Beleal, Anna-glary Bush, Thoma
+                  (Received December 26, 1956)
+                                                                       Davis, John Dyer, Renee Feldman, Hester Lowe, Lynn
+          E have recently obtained a E -meson beam from                Reynolds, and Toni Woodford for their conscientious
+                                                                       scanning work.
+          the Bevatron in which the intensity was greatly
+                                                                         * This work was done under the auspices of the U. S. Atomic
+enhanced by selection of particles emitted in the forward
+                                                                       Energy Commission.
+direction. We further improved the usefulness of the                     'Barkas, Barrett, Cuer, Heckman, Smith, and Ticho, Phys.
+beam incident on our emulsion stacks by causing the                    Rev. 102, 583 (1956); 100, 1797 (1955); and Bull. Am. Phys.
+                                                                       Soc. Ser. II, 1, 184 (1956).
+magnetically analyzed particles of 435 Mev(c to tra-
+verse a polystyrene      degrader of 18.36 g/cm' and
+undergo a second bending of 180', thus discarding the
+pion component of the beam. The remaining back-                             Energy of Interacting Feliai Systems
+ground tracks are chieAy muons and electrons. A small                                 C. DEDQMINIcIs     AND   P. C. MARTINI
+emulsion stack exposed in order to evaluate the beam                   University     of Birmingham, Birmingham, England, and Institute
+has already yielded useful information. Although much                               for Theoretical Physics, Copenhagen, Denmark:
+more work is planned on this and a larger stack, some                                       (Received December 26, 1956)
+of the data now in hand are of sufhcient interest and
+reliability for a preliminary report. In order to make                      'HE purpose of this note      is to make known a
+quantitative measurements the emulsion density was                             number  of investigations concerning the energy
+carefully determined, and we employed our new range-                   of interacting Fermi systems, All of these investigations
+

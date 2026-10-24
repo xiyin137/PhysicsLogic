@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Gallavotti and Cohen's 1995 nonequilibrium fluctuation argument.">
+  <title>Dynamical Ensembles in Nonequilibrium Statistical Mechanics — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 063</span></div>
+      <p class="kicker">Formal reconstruction · Nonequilibrium steady states</p>
+      <h1>Dynamical Ensembles in Nonequilibrium Statistical Mechanics</h1>
+      <p class="subtitle">The logical anatomy of a reversible dissipative fluid, the chaotic hypothesis, imported SRB statistics, a time-reversal probability ratio, its long-time qualification, numerical comparison, and proposed fluid scope</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> G. Gallavotti and E. G. D. Cohen</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.GallavottiCohen1995</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">The dissipative shearing fluid's positive mean contraction is numerically supported, not mathematically established. The chaotic hypothesis remains unproved. Conditional SRB/Markov-partition inputs give inverse unstable-expansion weights; actual reversal and aggregation derive an event ratio with two distinct corrections, from transverse volume and from comparing true SRB probabilities with finite weights. The correction is computed from the ratio. One set of bounds valid across the observation family yields a vanishing logarithmic remainder per interval; a positive exponent alone does not establish finite-time preference. Fluid admissibility, asymptotic suppression, numerical comparison, and proposed extensions retain their separate qualifications.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">7 routes · 21 semantic claims · 19 independent fidelity boundaries · conjectural hyperbolicity retained · imported SRB mathematics retained · finite/long-time bridge explicit · numerical evidence separated from proof · theory/world grounding independent</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formalization begins with a thermostatted, externally sheared many-particle fluid in a nonequilibrium stationary state. Its phase-space dynamics contracts on average while remaining invariant under time reversal. The positivity of the mean contraction is separately retained as numerically supported and not mathematically established, matching footnote [16]. A supplied attractor calculation places its asymptotic statistics on an attracting set. None of this proves hyperbolicity.</p>
+        <p>The next route applies Ruelle's principle through an explicit chaotic hypothesis: the attractor is assumed to behave hyperbolically, with stable and unstable manifolds, transversality, and corrections expected to become negligible for a large system. Conditional on that hypothesis, an imported Anosov/Sinai/Ruelle/Bowen result and a supplied Markov-partition calculation represent the stationary statistics by inverse unstable-expansion weights.</p>
+        <p>The fluctuation route now computes event probabilities from actual positive tile weights and a time-reversal map. The full-volume Jacobian retains a transverse-volume correction, while a separate comparison bounds true SRB probabilities against normalized finite weights. These inputs derive the actual event ratio and its computed correction. Common bounds across an entire observation family give a vanishing time-normalized logarithmic remainder; separately chosen bounds at each time do not. A distinct physical bridge retains negative-production admissibility and asymptotic suppression for the fluid. The result is qualified, not a correction-free exact finite-time identity.</p>
+        <p>A selected earlier shearing-fluid simulation supplies evidence for the predicted linear odd part. The scope route then records the unresolved hyperbolicity, surviving corrections, and proposed extension. Lean checks every dependency and conclusion once the named physical principles, imported theorem, calculations, approximation, evidence, and expectation are provided; it does not derive those inputs.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> The exposition follows <code>GallavottiCohen1995.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Equations (2)-(3) retain the finite inverse-unstable product and normalized weighted average on the same indexed tiles, phase points, and <em>S</em><sup>k</sup><em>x</em><sub>j</sub> iterates. The selected probability ratio is derived from raw weight, selection, Jacobian, and true-SRB comparison inputs. Its correction is computed, not independently assigned. The Markov refinement, limiting SRB theorem, physical Jacobian calculation, and uniform comparison estimates remain explicit inputs; Lean does not establish the chaotic hypothesis for the fluid.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#dynamics">2 · Reversible dissipation</a><a href="#chaos-srb">3 · Chaos and SRB statistics</a><a href="#fluctuation">4 · Fluctuation symmetry</a><a href="#evidence-scope">5 · Evidence and scope</a><a href="#grounding">6 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The fluctuation relation stands at the end of a conditional chain</h2></div>
+        <p class="lead dropcap">The argument advances through dissipative reversible dynamics, a conjectural chaotic model, imported SRB machinery, and a time-reversal calculation. Numerical comparison comes afterward as evidence. Scope assessment depends on the chaotic, fluctuation, and comparison results, while the final route merely gathers the six established route outputs.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy"><strong>Dissipative reversible dynamics</strong><span>thermostatted shear · numerically supported positive contraction · time reversal · attracting statistics</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ explicit modeling hypothesis</div>
+          <div class="route-node mode"><strong>Chaotic hypothesis</strong><span>hyperbolic behavior assumed · stable/unstable manifolds · transversality</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ imported theorem + supplied computation</div>
+          <div class="route-node extension"><strong>SRB dynamical ensemble</strong><span>Markov refinement · inverse unstable-expansion weights · stationary statistics</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ time-reversal and Jacobian calculation</div>
+          <div class="route-node primary"><strong>Qualified long-time fluctuation symmetry</strong><span>linear odd log-ratio · bounded correction · finite negative events · asymptotic suppression</span></div>
+          <div class="route-independent"><div class="route-node mode"><strong>Numerical comparison</strong><span>selected prior experiment · reported agreement · key linearity test</span></div><div class="route-node warning"><strong>Scope assessment</strong><span>hyperbolicity unproved · corrections retained · fluid extension proposed</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ scoped synthesis</div>
+          <div class="route-node primary"><strong>Complete formal result</strong><span>the six route results held together without strengthening any of them</span></div>
+          <figcaption id="route-caption">Figure 1. Direct route dependencies encoded in <code>routes</code>. The scope route consumes the chaotic, fluctuation, and numerical results; semantic certification also carries their inherited prerequisites.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>What Lean preserves</th></tr></thead><tbody>
+          <tr><td>Thermostatted shear to attracting statistics</td><td><span class="status paper-derivation">paper derivation + deferred numerical input</span></td><td>The attractor relation is a supplied calculation applied to the full dynamical setup, while positive mean contraction retains footnote [16]'s numerical status.</td></tr>
+          <tr><td>Selected fluid to hyperbolic model</td><td><span class="status conjecture">conjecture</span></td><td>Hyperbolic behavior and transversality are assumed, not proved from contraction and reversal.</td></tr>
+          <tr><td>Hyperbolic model to SRB ensemble</td><td><span class="status principle">imported mathematics</span></td><td>The Anosov/SRB theorem is an explicit input; partition and weight construction is a supplied computation.</td></tr>
+          <tr><td>Opposite tiles to probability ratio</td><td><span class="status paper-derivation">paper calculation</span></td><td>Time-reversal pairing is supplemented by stable/unstable Jacobians and a bounded angular correction.</td></tr>
+          <tr><td>Finite ratio to long-time statement</td><td><span class="status approximation">controlled approximation</span></td><td>Negative production is finite-time admissible, then suppressed; the ratio is leading order only.</td></tr>
+          <tr><td>Prediction to simulation agreement</td><td><span class="status interpretation">evidential support</span></td><td>Agreement is a comparison and interpretation, not a proof of the modeling hypothesis.</td></tr>
+          <tr><td>Qualified result to fluid extension</td><td><span class="status expectation">author expectation</span></td><td>The extension is proposed rather than derived.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="dynamics">
+        <div class="section-head"><span class="section-number">02</span><h2>Dissipation and time reversal coexist in the selected steady state</h2></div>
+        <p class="lead">The starting system is a many-particle fluid in an externally sheared, thermostatted nonequilibrium stationary state. A phase space represents its dynamics. That phase space contracts, its mean contraction is positive, and the dynamics is invariant under time reversal. The Letter separately says the positivity rests on numerical evidence; Lean keeps that support without promoting it to a mathematical establishment.</p>
+
+        <div class="equation" id="eq-dynamics">
+          thermostatted shearing fluid in a stationary state
+          <br>
+          + phase-space contraction with numerically supported positive mean
+          <br>
+          + time-reversal-invariant dynamics
+          <br>
+          → selected dissipative and reversible dynamical setup.
+          <span class="condition">the three properties are concurrent; none is inferred from either of the others</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The supplied attractor calculation says that, under this complete setup, an attracting invariant set carries the asymptotic statistics. The established result retains the original setup, the separate numerical-positivity status, the calculation itself, and its output. This matters formally: the conclusion does not erase the premises that made it available.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Dissipative-reversible steady-state theorem</span><span class="status paper-derivation">setup + numerical status + supplied calculation</span></div><p>The selected fluid, stationarity, shear, thermostat, phase-space representation, contraction, numerically supported positive mean, and reversal symmetry, together with the attractor calculation, establish the full dynamical result. <code>selected_dissipative_setup_retains_numerical_positivity_status</code> projects the support-and-not-established status back out of the result.</p><span class="source-anchor"><code>contraction_and_reversal_establish_selected_steady_state</code> · Physical Review Letters pp. 2694–2695 and footnote [16]</span></div>
+
+        <div class="logic-note"><h3>No hidden upgrades</h3><p>The first formal countermodel makes dissipative reversible dynamics true while hyperbolicity verification is false. A second keeps numerical support for positive contraction while denying mathematical proof. Thus neither hyperbolicity nor a derivation of positivity can be silently read out of equation (1).</p></div>
+      </section>
+
+      <section id="chaos-srb">
+        <div class="section-head"><span class="section-number">03</span><h2>The chaotic hypothesis opens the door to imported SRB mathematics</h2></div>
+        <h3>Ruelle's principle is represented as a hypothesis</h3>
+        <p class="lead">The chaotic-hypothesis setup requires the established dissipative-reversible state and validity in the corresponding regime. Its assessment then applies the hypothesis to the attractor: hyperbolic behavior is assumed, stable and unstable manifolds are selected, their transversality is assumed, and large-system corrections are expected to be negligible.</p>
+
+        <div class="equation" id="eq-chaotic">
+          established dissipative-reversible state
+          <br>
+          + assumed hyperbolic behavior, stable/unstable manifolds and transversality
+          <br>
+          + expected negligible large-system corrections
+          <br>
+          → established application of the chaotic hypothesis.
+          <span class="condition">a modeling assumption, not a theorem that the fluid is Anosov</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Chaotic-hypothesis realization theorem</span><span class="status conjecture">explicit conjectural input</span></div><p>The assessment applied to its setup establishes all five hypothesis outputs while retaining the assessment as an assumption.</p><span class="source-anchor"><code>ruelle_principle_is_applied_through_explicit_chaotic_hypothesis</code> · journal p. 2695</span></div>
+
+        <h3>Conditional SRB construction</h3>
+        <p>The next setup combines the established chaotic hypothesis with an imported Anosov/Sinai/Ruelle/Bowen theorem. A supplied Markov calculation then produces a base partition, refines it under the dynamics, calculates an inverse unstable-expansion weight for the selected positive tile, and represents the attractor's asymptotic statistics by those weights.</p>
+
+        <div class="equation" id="eq-srb">
+          Λ<sub>u,τ</sub><sup>−1</sup>(x<sub>j</sub>)
+          = ∏<sub>k=−τ/2</sub><sup>τ/2−1</sup>
+          Λ<sub>u</sub><sup>−1</sup>(S<sup>k</sup>x<sub>j</sub>),
+          <br>
+          μ<sub>τ,T</sub>(dx)G(x)
+          = [Σ<sub>j</sub> Λ<sub>u,τ</sub><sup>−1</sup>(x<sub>j</sub>)G(x<sub>j</sub>)]
+          / [Σ<sub>j</sub> Λ<sub>u,τ</sub><sup>−1</sup>(x<sub>j</sub>)].
+          <span class="condition">value-level journal equations (2)–(3) over a selected nonempty finite refinement and even orbit window; tile weights, phase points, and S<sup>k</sup>x<sub>j</sub> iterates are bound explicitly; the limiting SRB theorem remains imported</span>
+          <span class="eqno">(2)–(3)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>SRB-ensemble theorem</span><span class="status principle">imported result + supplied computation</span></div><p>The imported theorem and Markov-partition calculation establish existence, refinement, weight calculation, the selected equations-(2)–(3) readout, and the SRB representation together. <code>srb_construction_retains_printed_equations_two_and_three</code> projects the readout from the established result, while <code>equation_three_one_tile_returns_its_observable</code> checks the one-tile normalization consequence.</p><span class="source-anchor"><code>imported_srb_theorem_and_partition_calculation_define_ensemble</code> · <code>srb_construction_retains_printed_equations_two_and_three</code> · journal pp. 2695–2696</span></div>
+
+        <div class="logic-note"><h3>Mathematics does not certify the fluid model</h3><p>The availability of Markov-partition theory is independent of whether the selected many-particle fluid is actually Anosov. The formalization therefore keeps the imported theorem downstream of the conjectural chaotic route.</p></div>
+      </section>
+
+      <section id="fluctuation">
+        <div class="section-head"><span class="section-number">04</span><h2>Time reversal, SRB weights, and a separate bridge yield a long-time symmetry</h2></div>
+        <p class="lead">The setup selects opposite-production events over the same observation interval. The actual refined tile indices carry the equation-(2) weights and their physical time-reversal attachment. The normalized fluctuation is computed from the contraction values on the same dynamical iterates. The source's exact-value representative class is retained explicitly; a finite experimental bin requires an additional resolution-error estimate.</p>
+
+        <div class="equation" id="eq-windows">
+          positive-production event: positive SRB probability,
+          <br>
+          negative-production event: also positive SRB probability,
+          <br>
+          with both events selected at the same observation time.
+          <span class="condition">Production changes sign; probability does not. The selected readouts are attached to the actual weighted events.</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <h3>The ratio is calculated, not obtained from pairing alone</h3>
+        <p>Time reversal pairs the exact-value event with its negative. The stable/unstable calculation gives a surface-volume product; the full phase-volume determinant also contains the final/initial transverse factor. This factor is bounded rather than set to one.</p>
+        <div class="equation" id="eq-transverse-jacobian">
+          A_i=v_final(i)/v_initial(i); w_rev(i)=s_i.<br>
+          w_i^(-1)*s_i*A_i=exp(-E_i).<br>
+          w_i/w_rev(i)=A_i*exp(E_i); l&lt;=A_i&lt;=u.
+          <span class="condition">The same inverse-unstable weights and reversed stable products are used. Initial and final transverse volumes are positive; the determinant identity remains a calculation input.</span>
+        </div>
+        <p>The Letter's other correction compares true SRB tile probabilities with normalized finite-partition weights. Weak convergence for a fixed observable is not enough to justify this estimate for the time-dependent fluctuation observable. The two comparisons remain separate in the Lean inputs.</p>
+        <div class="equation" id="eq-srb-comparison">
+          sum_i q_i=1; Z=sum_i w_i; a*w_i/Z&lt;=q_i&lt;=b*w_i/Z.<br>
+          E=p*(2*N-2)*&lt;sigma&gt;*tau*t0.<br>
+          R=P_q(F)/P_q(rev(F)); C=R/exp(E).<br>
+          (a/b)*l&lt;=C&lt;=(b/a)*u.
+          <span class="condition">Positive a,b,l,u and a nonempty exact-value event. Normalization and aggregation are derived; true SRB probabilities are not identified with the finite weights.</span>
+        </div>
+
+        <div class="equation" id="eq-ratio">
+          probability of positive production / probability of negative production
+          <br>
+          = C(tau,p) exp[p (2N - 2) &lt;sigma&gt; tau t0],
+          <span class="condition">The selected C is computed from the actual ratio and has the derived comparison bounds. The source's bounded-correction proof requires the same positive bounds across the whole family; no correction-free exact finite-time identity is asserted.</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="logic-note"><h3>The printed ratio is derived from the weight inputs</h3><p><code>TimeReversalRatioCalculation</code> returns <code>SelectedWeightCalculationInputsAt</code> and a separate formula-to-predicate bridge, not the completed formula. <code>selected_weight_inputs_derive_the_printed_probability_ratio</code> derives <code>PrintedLeadingProbabilityRatioFormulaAt</code> and the actual nonvacuous event result. <code>EstablishedFluctuationSymmetry</code> retains both after applying the interpretation bridge. The particle count, collision time, full interval count, normalized fluctuation, mean production, and both event readouts remain tied to the selected system. Fixed collision time follows the approximation in footnote [23].</p></div>
+
+        <div class="equation" id="eq-finite-weight-controls">
+          Both controls: sum_i q_i*a_i=1, the actual normalized production mean.<br>
+          Measure control: E=log(2)&gt;0; R=1/3&lt;1; C=1/6.<br>
+          Angular control: A=1/2; E=log(4); R=2; C=1/2.<br>
+          Bin control: 1 lies in [2-1,2+1], but 1!=2.
+          <span class="condition">Finite positive-weight diagnostics, not Anosov-fluid realizations. Positive mean and leading exponent do not alone force finite-time preference.</span>
+        </div>
+        <p><code>a_positive_leading_exponent_does_not_force_finite_time_preference</code> and <code>bounded_transverse_geometry_does_not_give_an_exact_finite_time_exponential</code> use actual normalized weights, not independently assigned ratio scalars. The bin control separately rejects replacing all selected values by a bin center.</p>
+
+        <div class="equation" id="eq-uniform-correction">
+          There exist fixed L&gt;0,U&gt;0 such that for every n&gt;0, L&lt;=R_n/exp(E_n)&lt;=U.<br>
+          log(L)/n &lt;= (log(R_n)-E_n)/n &lt;= log(U)/n; remainder tends to 0.<br>
+          GC full interval count tau_n=2*n gives the same zero remainder limit.<br>
+          Pointwise control: R_n=exp(-n), E_n=n, C_n=exp(-2*n)&gt;0, with no uniform positive lower bound.
+          <span class="condition">Common bounds are a whole-family hypothesis, not a consequence of separate selected-time estimates. Finite-bin errors need separate control.</span>
+        </div>
+        <p><code>uniform_component_bounds_give_the_long_window_logarithmic_remainder</code> applies the shared logarithmic-limit theorem to the source-specific family. <code>pointwise_positive_corrections_do_not_supply_uniform_bounds</code> retains actual normalized event probabilities and disproves the weaker quantifier order as a substitute.</p>
+
+        <h3>Finite observation intervals require a separate error bound</h3>
+        <div class="equation" id="eq-reflected-bin-endpoints">
+          F={i: lower&lt;=a_i&lt;=upper}; rev(F)={i: -upper&lt;=a_i&lt;=-lower}.<br>
+          The reflection of [p,p+dp] is [-p-dp,-p].<br>
+          The printed negative interval [-p,-p+dp] is not generally that finite event.
+          <span class="condition">The source interval notation is preserved. A density or boundary comparison needs an additional argument; the exact-value sums remain distinct.</span>
+        </div>
+        <p>The interval discussion on p. 2696 and its subsequent exact-value sums are not silently identified. <code>finite_bin_reversal_has_the_reflected_endpoints</code> derives the reflected interval from odd production and involutive reversal. <code>printedNegativeInterval</code> preserves the literal negative interval for the separate fidelity test.</p>
+        <div class="equation" id="eq-finite-resolution-error">
+          r=max(|lower-p|,|upper-p|); L=(a/b)*l; U=(b/a)*u.<br>
+          K=max(|log(L)|,|log(U)|); S=(2*N-2)*&lt;sigma&gt;*tau*t0.<br>
+          R=P_q(F)/P_q(rev(F)); |log(R)-p*S|&lt;=K+|S|*r.
+          <span class="condition">A conditional finite-resolution corollary from the source weight and geometry inputs, not an error estimate stated in the Letter. Both event probabilities are positive.</span>
+        </div>
+        <p><code>selected_finite_bin_inputs_derive_the_physical_resolution_estimate</code> attaches this result to the same contraction readouts and actual probabilities as the selected fluid calculation. It does not supply the source interpretation or uniform-family hypothesis.</p>
+        <div class="equation" id="eq-finite-bin-probabilities">
+          q=(3/10,1/10,2/5,1/5); a=(3,-3,2,-2); sum_i q_i*a_i=1.<br>
+          F=[2,3]: P_q(F)=7/10; P_q(rev(F))=3/10; R=7/3.<br>
+          Using the printed interval [-2,-1] gives probability 1/5 and ratio 7/2.<br>
+          The inhabited bin [2,3] has zero probability at its exact center 5/2.
+          <span class="condition">Actual positive normalized weights with the checked Jacobian and angle bounds; not a realization of an Anosov fluid.</span>
+        </div>
+        <p><code>using_the_literal_negative_bin_changes_the_actual_ratio</code> and <code>an_inhabited_finite_bin_does_not_supply_positive_probability_for_its_center</code> test the distinctions with computed events and weights. The strengthened finite-bin boundary retains the physical inputs, unit normalized mean, and actual log-error estimate.</p>
+        <div class="equation" id="eq-sublinear-resolution-limit">
+          tau_n=2*n; S_n=tau_n*c with fixed c&gt;0 and fixed comparison bounds.<br>
+          For every n&gt;0 the selected bin is nonempty; r_n -&gt; 0.<br>
+          (K+S_n*r_n)/tau_n -&gt; 0; log(R_n)/tau_n -&gt; p*c.<br>
+          Fixed-resolution control (duration n): R_n=exp(2*n), reference exponent n, error n, rate 2 not 1.<br>
+          Sublinear control (duration n+1): R_n=(n+1)*exp(n+1), error log(n+1), rate 1.
+          <span class="condition">Uniform multiplicative bounds are sufficient, not necessary: the last correction n+1 is unbounded. Fixed nonzero resolution does not automatically disappear.</span>
+        </div>
+        <p><code>shrinking_finite_bins_give_the_reference_logarithmic_rate</code> derives the limit from the same comparison constants and nonempty bin support at every time. <code>fixed_resolution_does_not_supply_the_reference_logarithmic_rate</code> and <code>the_leading_rate_does_not_require_a_uniform_multiplicative_bound</code> distinguish the sufficient conditions from invalid converses. These probability controls do not assert a fluid realization.</p>
+        <p>The formal countermodel for this step is pointed: a time-reversed tile pair can be available while the probability ratio has not been calculated. Reversibility identifies the comparison; it does not by itself supply its statistical weight.</p>
+
+        <h3>The finite-to-long-time bridge is a separate input</h3>
+        <p>The finite weight calculation supplies positive probabilities for the represented nonempty events. The paper's dynamical admissibility and fluid-level suppression interpretation remain separate: the complete route still uses a bridge from its fluctuation setup and calculated ratio to those physical statements. The new conditional uniform-family theorem does not establish that every selected chaotic fluid satisfies its hypotheses.</p>
+
+        <div class="equation" id="eq-bridge">
+          finite observation time: negative-production events remain admissible,
+          <br>
+          long observation time: their probability is suppressed,
+          <br>
+          while the bounded correction remains and the ratio stays leading order.
+          <span class="condition">finite possibility and asymptotic rarity are compatible, not contradictory</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Qualified fluctuation-symmetry theorem</span><span class="status approximation">calculation + explicit asymptotic bridge</span></div><p>The setup, Jacobian-ratio calculation, and finite/long-time bridge jointly establish tile pairing, the bounded correction, the leading linear ratio, finite negative-production admissibility, and long-time suppression.</p><span class="source-anchor"><code>time_reversal_and_srb_weights_yield_long_time_symmetry</code> · journal p. 2696</span></div>
+
+        <div class="logic-note"><h3>Leading order is not exact finite time</h3><p>The Lean countermodel allows the leading long-time ratio while denying an exact finite-time identity. The scope route later records this limitation positively as part of the paper's result.</p></div>
+      </section>
+
+      <section id="evidence-scope">
+        <div class="section-head"><span class="section-number">05</span><h2>Numerical agreement supports the prediction without closing its assumptions</h2></div>
+        <h3>Selected prior shearing-fluid experiment</h3>
+        <p class="lead">The comparison route starts only after the fluctuation symmetry is established and imports a prior shearing-fluid computer experiment as its selected test. A supplied comparison calculation states that the observed logarithmic ratio is linear in the production variable and observation time, that the SRB-weight prediction agrees with the experiment, and that the exactly linear odd part is the key unexpected test.</p>
+
+        <div class="equation" id="eq-comparison">
+          predicted linear odd part of the logarithmic probability ratio
+          <br>
+          ↔ observed linear log-ratio in the selected prior experiment
+          <br>
+          → reported numerical agreement.
+          <span class="condition">evidence for the prediction; not derivation of the chaotic hypothesis</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Numerical-comparison theorem</span><span class="status interpretation">imported experiment + supplied comparison</span></div><p>The prior experiment and comparison calculation establish linearity, agreement, and the identified key test as one evidence result.</p><span class="source-anchor"><code>predicted_linear_odd_ratio_matches_selected_experiment</code> · journal pp. 2694 and 2696</span></div>
+
+        <h3>Scope is itself a route</h3>
+        <p>The scope setup consumes the established chaotic hypothesis, fluctuation symmetry, and numerical comparison. Its supplied assessment explicitly states that hyperbolicity is unproved for the selected fluid, the probability ratio is valid only to leading long-time order, finite-time corrections remain, and extension to reversible fluid dynamics is proposed.</p>
+
+        <div class="equation" id="eq-scope">
+          unproved fluid hyperbolicity
+          + leading-long-time ratio
+          + surviving finite-time correction
+          + proposed reversible-fluid extension
+          → established scope assessment.
+          <span class="condition">the proposal remains an author expectation inside the complete result</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Scope theorem</span><span class="status expectation">controlled qualification + proposed extension</span></div><p>The assessment preserves all four limitations rather than converting the numerical agreement into a stronger physical theorem.</p><span class="source-anchor"><code>unproved_hyperbolicity_and_bounded_corrections_limit_scope</code> · journal pp. 2695–2697</span></div>
+
+        <p>The final technical theorem simply conjoins the established dynamical, chaotic, SRB, fluctuation, comparison, and scope results. Accordingly, the source audit proves that the complete result still relies on deferred numerical, conjectural, imported, approximate, and expected inputs.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Complete-result theorem</span><span class="status deduction">checked synthesis</span></div><p>Six already established results imply their six-part conjunction; no status is upgraded during assembly.</p><span class="source-anchor"><code>complete_gallavotti_cohen_1995_logic</code></span></div>
+      </section>
+
+      <section id="grounding">
+        <div class="section-head"><span class="section-number">06</span><h2>Technical completion and physical grounding remain independent obligations</h2></div>
+        <p class="lead">The formalization separately asks whether the theory of chaotic nonequilibrium statistics uses the selected system and whether that system represents the selected shearing-fluid world. Their conjunction is the theory/model grounding relation. A grounded complete result requires both the six-route technical result and this grounding.</p>
+
+        <div class="equation" id="eq-grounding">
+          complete technical result
+          + theory uses the selected model system
+          + model system represents the selected shearing fluid
+          → grounded complete result.
+          <span class="condition">technical entailment and theory/world representation are not interchangeable</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Grounded-result theorem</span><span class="status deduction">independent conjunction</span></div><p>Technical completion and theory/model grounding together establish the grounded result.</p><span class="source-anchor"><code>complete_logic_and_grounding_establish_grounded_result</code></span></div>
+
+        <h3>Realization in the shared entropy-production vocabulary</h3>
+        <p>The paper also constructs a shared fluctuation model in the chaotic-SRB route mode. It maps the selected system, dynamics, opposite tiles, productions, probabilities, observation time, and every relevant predicate into a reusable entropy-production context. Its positive-mean predicate retains numerical support and non-establishment rather than exporting bare positivity. This adapter is definitionally faithful to the paper-local semantics.</p>
+
+        <p>The shared-route applicability theorem consumes the established dynamics, chaotic hypothesis, SRB construction, fluctuation symmetry, and scope assessment. It does not consume the numerical-comparison result: experimental evidence belongs to the paper's complete assessment but is not needed to establish the abstract shared fluctuation symmetry. The established endpoint stores selected semantics and the direct setup and outputs; its calculation contracts and complete route are reconstructed from those facts.</p>
+
+        <p>The dynamics, chaotic-hypothesis, SRB, and fluctuation results separately expose <code>SelectedChaoticFluctuationSetup</code>. A bridge maps that paper-local conjunction into the shared setup required for grounding while retaining assumed chaoticity, SRB representation, reversible contraction, paired tiles, opposite production, and numerical-but-not-mathematical support for positive mean contraction. Grounding consumes that setup but no represented-probability, ratio, negative-production, or asymptotic output. Once it is combined with the independently established endpoint, every shared claim transfers both to theory and to the represented world.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Shared fluctuation-model theorems</span><span class="status deduction">paper-local adapter + checked transfer</span></div><p>The source-local routes expose and bridge the complete setup, make the shared route applicable, establish the output-led endpoint, and combine it with separate grounding before transferring every shared claim.</p><span class="source-anchor"><code>established_routes_expose_selected_chaotic_fluctuation_setup</code> · <code>paper_inputs_make_shared_selected_fluctuation_setup</code> · <code>gc_routes_establish_shared_entropy_production_fluctuation_symmetry</code> · <code>gc_routes_establish_grounded_shared_fluctuation_symmetry</code> · <code>grounded_gc_fluctuation_symmetry_transfers_every_shared_claim</code></span></div>
+        <p>The explanation layer keeps the derivation itself. <code>srb_inputs_realize_srb_weight_ratio_source</code> extracts Markov-partition existence and refinement, inverse unstable-expansion weights, represented tile probabilities, and the stable/unstable-Jacobian ratio with bounded correction before a terminal fluctuation result is supplied. <code>gc_source_inputs_make_shared_qualified_ratio_route_applicable</code> independently builds the qualified shared route. The ordinary projection <code>gc_srb_weight_calculation_realizes_structural_ratio_explanation</code> records the repeated weighted-reversal logic, while <code>gc_srb_weight_calculation_realizes_source_structural_ratio_explanation</code> additionally retains the typed GC derivation. The common leading ratio therefore does not identify the chaotic-SRB route that produced it.</p>
+        <div class="theorem-box"><div class="theorem-title"><span>Source-sensitive ratio explanation</span><span class="status paper-derivation">direct SRB derivation</span></div><p>The direct SRB source setup and calculation, direct scope qualifications, and raw qualified route establish a source-sensitive structural explanation without an established fluctuation-symmetry endpoint or ordinary explanation premise.</p><span class="source-anchor"><code>srb_inputs_realize_srb_weight_ratio_source</code> · <code>gc_source_inputs_make_shared_qualified_ratio_route_applicable</code> · <code>gc_srb_weight_calculation_realizes_source_structural_ratio_explanation</code></span></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Concept references throughout the article link to these paper-local meanings. They describe the Lean model, not broader textbook definitions.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-dynamics" data-concept-definition><h3>Dissipative reversible dynamics</h3><p>A thermostatted shearing fluid whose phase space contracts with numerically supported positive mean while its dynamics remains time-reversal invariant.</p><span class="source-anchor"><code>DynamicalSetup</code> · <code>MeanContractionPositivityStatus</code></span></article>
+          <article class="concept-entry" id="concept-attractor" data-concept-definition><h3>Attracting statistics</h3><p>The supplied implication from the full dynamical setup to an attractor carrying asymptotic statistics.</p><span class="source-anchor"><code>AttractorCalculation</code></span></article>
+          <article class="concept-entry" id="concept-chaotic" data-concept-definition><h3>Chaotic hypothesis</h3><p>The explicit assumption that the selected attractor behaves hyperbolically with transverse stable and unstable manifolds.</p><span class="source-anchor"><code>ChaoticHypothesisAssessment</code></span></article>
+          <article class="concept-entry" id="concept-srb" data-concept-definition><h3>SRB dynamical ensemble</h3><p>Asymptotic statistics represented by inverse unstable-expansion weights on a refined Markov partition, with journal equations (2)–(3) retained as a finite product and normalized weighted sum, conditional on imported hyperbolic-system mathematics.</p><span class="source-anchor"><code>SRBFinitePartitionFormulaReadout</code> · <code>EstablishedSRBConstruction</code></span></article>
+          <article class="concept-entry" id="concept-windows" data-concept-definition><h3>Opposite production windows</h3><p>Positive and negative observation tiles carrying opposite phase-space-contraction production values and assigned SRB probabilities.</p><span class="source-anchor"><code>FluctuationSymmetrySetup</code></span></article>
+          <article class="concept-entry" id="concept-ratio" data-concept-definition><h3>Leading probability ratio</h3><p>The supplied linear odd logarithmic ratio obtained from time-reversed tiles, stable/unstable Jacobians, and a bounded angular correction.</p><span class="source-anchor"><code>TimeReversalRatioCalculation</code></span></article>
+          <article class="concept-entry" id="concept-bridge" data-concept-definition><h3>Finite/long-time bridge</h3><p>The separate premise connecting finite admissibility of negative production to its long-time probability suppression.</p><span class="source-anchor"><code>FiniteAndLongTimeBridge</code></span></article>
+          <article class="concept-entry" id="concept-evidence" data-concept-definition><h3>Numerical comparison</h3><p>Reported agreement between the predicted linear odd part and the selected earlier shearing-fluid experiment.</p><span class="source-anchor"><code>EstablishedNumericalComparison</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Qualified scope</h3><p>Unproved hyperbolicity, leading-order validity, surviving finite-time corrections, and a proposed fluid extension.</p><span class="source-anchor"><code>EstablishedScopeAssessment</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory/model grounding</h3><p>The independent conjunction that the theory uses the selected system and that the system represents the selected shearing-fluid world.</p><span class="source-anchor"><code>TheoryModelGrounding</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared fluctuation model</h3><p>The paper-local complete setup and output-led realization of the reusable entropy-production fluctuation-symmetry framework in chaotic-SRB mode.</p><span class="source-anchor"><code>selectedEntropyProductionFluctuationModel</code> · <code>SelectedChaoticFluctuationSetup</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Route inventory, countermodels, and formal provenance</h2></div>
+        <p>The source map declares seven routes and twenty-one semantic claims. Coverage interprets every source atom as a paper-local proposition, reconstructs every dependent conclusion from its exact checked premise map, and proves the seven-route certification exhaustive. The finite/long-time bridge is source-visible rather than hidden inside the fluctuation theorem parameter list.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Dissipative reversible dynamics</td><td>—</td><td>Selected steady state, numerical positivity status, and attracting statistics</td><td><span class="status paper-derivation">physical setup + deferred evidence + derivation</span></td></tr>
+          <tr><td>Chaotic hypothesis</td><td>Dynamics</td><td>Explicit hyperbolic modeling hypothesis</td><td><span class="status conjecture">conjecture + approximation</span></td></tr>
+          <tr><td>SRB construction</td><td>Chaotic hypothesis</td><td>Markov weights, equations (2)–(3), and asymptotic statistics</td><td><span class="status principle">imported theorem + computation</span></td></tr>
+          <tr><td>Fluctuation symmetry</td><td>SRB construction</td><td>Qualified long-time probability symmetry</td><td><span class="status approximation">calculation + controlled approximation</span></td></tr>
+          <tr><td>Numerical comparison</td><td>Fluctuation symmetry</td><td>Reported agreement and linearity test</td><td><span class="status interpretation">imported evidence + interpretation</span></td></tr>
+          <tr><td>Scope assessment</td><td>Chaotic; fluctuation; comparison</td><td>Unproved assumptions, corrections, proposed extension</td><td><span class="status expectation">approximation + expectation</span></td></tr>
+          <tr><td>Complete assessment</td><td>All six routes</td><td>Scoped conjunction of all established results</td><td><span class="status deduction">logical synthesis</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Dynamics · <code>dissipative_reversible_dynamics_route_is_semantically_realized</code></summary><div>Certifies the independent setup, numerical positivity status, attractor calculation, and established dynamical output.</div></details>
+        <details><summary>Chaotic hypothesis · <code>chaotic_hypothesis_route_is_semantically_realized</code></summary><div>Uses the checked dynamics result, independent setup, and premise-free conjectural assessment to certify the established hypothesis.</div></details>
+        <details><summary>SRB construction · <code>srb_construction_route_is_semantically_realized</code></summary><div>Uses the checked chaotic result with premise-free imported-theorem setup and Markov calculation, retaining the selected finite equations-(2)–(3) readout.</div></details>
+        <details><summary>Fluctuation symmetry · <code>fluctuation_symmetry_route_is_semantically_realized</code></summary><div>Uses the checked SRB result with premise-free setup, ratio calculation, and explicit finite/long-time bridge.</div></details>
+        <details><summary>Numerical comparison · <code>numerical_comparison_route_is_semantically_realized</code></summary><div>Uses the checked fluctuation result with premise-free comparison setup and calculation.</div></details>
+        <details><summary>Scope assessment · <code>scope_assessment_route_is_semantically_realized</code></summary><div>Uses checked chaotic, fluctuation, and comparison results with a premise-free scope calculation.</div></details>
+        <details><summary>Complete assessment · <code>complete_assessment_route_is_semantically_realized</code></summary><div>Uses the six checked substantive results to certify the scoped synthesis.</div></details>
+
+        <h3>Selected formal non-implications</h3>
+        <p>The summary counts the independent Lean fidelity inventory. This table illustrates selected paper-local or shared-framework witnesses; it does not define that inventory.</p>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Positive contraction and reversible two-point dynamics</td><td>Stable/unstable/transverse hyperbolicity data</td><td><code>dissipation_and_reversal_do_not_verify_hyperbolicity</code></td></tr>
+          <tr><td>Positive contraction estimate with numerical uncertainty/status</td><td>Mathematical proof of positivity</td><td><code>numerical_mean_contraction_support_does_not_become_mathematical_proof</code></td></tr>
+          <tr><td>Nonempty refined Markov partition on an imported hyperbolic model</td><td>The selected fluid is Anosov</td><td><code>imported_markov_partition_theory_does_not_make_fluid_anosov</code></td></tr>
+          <tr><td>A named SRB construction</td><td>The printed finite equations (2)–(3)</td><td><code>named_srb_construction_does_not_supply_equations_two_and_three</code></td></tr>
+          <tr><td>A named leading-ratio calculation</td><td>The printed p. 2696 probability-ratio formula</td><td><code>named_leading_ratio_does_not_supply_printed_probability_ratio</code></td></tr>
+          <tr><td>A time-reversal tile pair with positive unit probabilities and valid correction bounds</td><td>The printed ratio equality (unit ratio would require exp(2))</td><td><code>time_reversal_pair_does_not_supply_probability_ratio</code></td></tr>
+          <tr><td>Printed leading ratio with a formal negative-fluctuation tile</td><td>Dynamic finite negative-production admissibility</td><td><code>leading_ratio_does_not_supply_finite_negative_branch</code></td></tr>
+          <tr><td>Printed leading ratio with bounded correction factor 2</td><td>Correction-free exact finite-time identity</td><td><code>leading_long_time_ratio_does_not_become_exact_finite_time_identity</code></td></tr>
+          <tr><td>Actual normalized weights with unit mean production and positive leading exponent</td><td>Finite-time preference for the positive event</td><td><code>a_positive_leading_exponent_does_not_force_finite_time_preference</code></td></tr>
+          <tr><td>Actual positive transverse volumes and bounded nonunit angular factor</td><td>Correction-free exact finite-time exponential</td><td><code>bounded_transverse_geometry_does_not_give_an_exact_finite_time_exponential</code></td></tr>
+          <tr><td>Actual finite-bin inputs, unit mean production, and computed error bound</td><td>Exact-value reference class</td><td><code>actual_finite_bin_selection_does_not_supply_an_exact_reference_class</code></td></tr>
+          <tr><td>Actual finite-bin probabilities and time reversal</td><td>The literal negative interval equals the reflected event</td><td><code>finite_bin_physics_does_not_make_the_literal_negative_interval_a_reflection</code></td></tr>
+          <tr><td>An inhabited bin with controlled log-ratio error</td><td>Positive probability at its exact center</td><td><code>an_inhabited_finite_bin_does_not_supply_positive_probability_for_its_center</code></td></tr>
+          <tr><td>A fixed resolution and computed linear log-error bound</td><td>The reference-value leading rate</td><td><code>fixed_resolution_does_not_supply_the_reference_logarithmic_rate</code></td></tr>
+          <tr><td>A leading rate with a computed sublinear log error</td><td>Uniform multiplicative correction bounds</td><td><code>the_leading_rate_does_not_require_a_uniform_multiplicative_bound</code></td></tr>
+          <tr><td>Actual normalized probabilities and positive corrections at every time</td><td>One uniform positive lower correction bound</td><td><code>pointwise_positive_corrections_do_not_supply_uniform_bounds</code></td></tr>
+          <tr><td>Exact numerical/predicted slope agreement</td><td>Mathematical establishment of the applied chaotic hypothesis</td><td><code>numerical_agreement_does_not_prove_chaotic_hypothesis</code></td></tr>
+          <tr><td>Shared fluctuation route complete</td><td>Theory/world grounding</td><td><code>technical_completion_does_not_supply_theory_world_grounding</code></td></tr>
+          <tr><td>Shared fluctuation setup grounded</td><td>Reconstruction of the technical route</td><td><code>theory_world_grounding_does_not_reconstruct_technical_route</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Value-level countermodel boundary</h3><p>The named witnesses retain a nonempty finite SRB observation window and partition with positive weights and unstable factors, together with a leading-ratio domain containing positive time, fluctuation, mean rate, probabilities, and a bounded correction factor. The normalized SRB average or reversed-fluctuation relation can still fail. These non-implications therefore do not rely on truth-value labels.</p></div>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify graph structure. <code>early_source_contracts_are_premise_free</code>, <code>late_source_contracts_are_premise_free</code>, and <code>result_steps_apply_exact_physical_predecessors</code> block fake dependencies and hidden bridge inputs. <code>route_semantic_realization_is_exhaustive</code> covers all seven routes. The status audits show that the dynamical result retains deferred numerical positivity input, the chaotic result retains conjectural status, the SRB result retains imported mathematics, the fluctuation result retains conjectural, imported, and approximate inputs, and the complete result retains all of those plus the proposed author expectation.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>G. Gallavotti and E. G. D. Cohen, <em>Dynamical Ensembles in Nonequilibrium Statistical Mechanics</em>, Physical Review Letters 74 (1995), 2694–2697. All page and equation locators above are recorded in <code>SourceMap.lean</code>.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (95)</h3>
+            <p class="identifier-run"><code>equation_three_one_tile_returns_its_observable</code><span aria-hidden="true"> · </span><code>named_srb_construction_does_not_supply_equations_two_and_three</code><span aria-hidden="true"> · </span><code>finite_partition_weights_are_positive</code><span aria-hidden="true"> · </span><code>the_full_volume_jacobian_derives_the_pair_ratio</code><span aria-hidden="true"> · </span><code>angular_bounds_control_the_finite_partition_pair_weights</code><span aria-hidden="true"> · </span><code>normalized_srb_comparison_controls_unnormalized_weights</code><span aria-hidden="true"> · </span><code>srb_comparison_transfers_actual_pair_bounds</code><span aria-hidden="true"> · </span><code>two_separate_corrections_bound_the_actual_srb_event_ratio</code><span aria-hidden="true"> · </span><code>physical_weights_derive_the_computed_correction</code><span aria-hidden="true"> · </span><code>finite_bin_reversal_has_the_reflected_endpoints</code><span aria-hidden="true"> · </span><code>finite_bin_geometry_controls_the_pair_weights</code><span aria-hidden="true"> · </span><code>finite_bin_weights_derive_the_actual_logarithmic_error</code><span aria-hidden="true"> · </span><code>finite_bin_inputs_realize_a_controlled_log_ratio_approximation</code><span aria-hidden="true"> · </span><code>an_exact_class_is_a_zero_width_selected_window</code><span aria-hidden="true"> · </span><code>exact_class_inputs_realize_a_controlled_log_ratio_approximation</code><span aria-hidden="true"> · </span><code>normalized_srb_event_probability_is_the_actual_tile_sum</code><span aria-hidden="true"> · </span><code>the_corrected_lower_bound_gives_actual_statistical_preference</code><span aria-hidden="true"> · </span><code>uniform_component_bounds_control_the_whole_selected_family</code><span aria-hidden="true"> · </span><code>uniform_component_bounds_give_the_long_window_logarithmic_remainder</code><span aria-hidden="true"> · </span><code>shrinking_finite_bins_give_the_reference_logarithmic_rate</code><span aria-hidden="true"> · </span><code>four_tile_partition_retains_the_original_weight_formulas</code><span aria-hidden="true"> · </span><code>measure_correction_control_has_actual_physical_inputs</code><span aria-hidden="true"> · </span><code>angular_correction_control_has_actual_physical_inputs</code><span aria-hidden="true"> · </span><code>both_controls_retain_unit_mean_normalized_production</code><span aria-hidden="true"> · </span><code>actual_measure_corrected_ratio_is_one_third</code><span aria-hidden="true"> · </span><code>actual_angular_corrected_ratio_is_two</code><span aria-hidden="true"> · </span><code>a_positive_leading_exponent_does_not_force_finite_time_preference</code><span aria-hidden="true"> · </span><code>bounded_transverse_geometry_does_not_give_an_exact_finite_time_exponential</code><span aria-hidden="true"> · </span><code>a_finite_fluctuation_bin_does_not_supply_its_center_as_an_exact_value</code><span aria-hidden="true"> · </span><code>finite_bin_partition_retains_the_original_weight_formulas</code><span aria-hidden="true"> · </span><code>finite_bin_control_has_actual_physical_inputs</code><span aria-hidden="true"> · </span><code>finite_bin_control_has_unit_mean_normalized_production</code><span aria-hidden="true"> · </span><code>finite_bin_control_has_distinct_reflected_and_literal_negative_events</code><span aria-hidden="true"> · </span><code>finite_bin_control_has_actual_event_probabilities</code><span aria-hidden="true"> · </span><code>using_the_literal_negative_bin_changes_the_actual_ratio</code><span aria-hidden="true"> · </span><code>finite_bin_control_retains_the_derived_logarithmic_estimate</code><span aria-hidden="true"> · </span><code>finite_bin_physics_does_not_make_the_literal_negative_interval_a_reflection</code><span aria-hidden="true"> · </span><code>actual_finite_bin_selection_does_not_supply_an_exact_reference_class</code><span aria-hidden="true"> · </span><code>an_inhabited_finite_bin_does_not_supply_positive_probability_for_its_center</code><span aria-hidden="true"> · </span><code>time_dependent_model_has_positive_weights</code><span aria-hidden="true"> · </span><code>time_dependent_model_has_the_actual_exponential_ratio</code><span aria-hidden="true"> · </span><code>the_time_dependent_correction_is_exponentially_small</code><span aria-hidden="true"> · </span><code>pointwise_positive_corrections_do_not_supply_uniform_bounds</code><span aria-hidden="true"> · </span><code>fixed_resolution_selects_the_actual_nonempty_interval</code><span aria-hidden="true"> · </span><code>fixed_resolution_weights_are_positive</code><span aria-hidden="true"> · </span><code>fixed_resolution_weights_give_the_actual_ratio</code><span aria-hidden="true"> · </span><code>fixed_resolution_has_a_time_proportional_logarithmic_error</code><span aria-hidden="true"> · </span><code>fixed_resolution_has_the_endpoint_logarithmic_rate</code><span aria-hidden="true"> · </span><code>fixed_resolution_does_not_supply_the_reference_logarithmic_rate</code><span aria-hidden="true"> · </span><code>sublinear_correction_weights_are_positive</code><span aria-hidden="true"> · </span><code>sublinear_correction_weights_give_the_actual_ratio</code><span aria-hidden="true"> · </span><code>sublinear_correction_has_a_logarithmic_error_bound</code><span aria-hidden="true"> · </span><code>sublinear_correction_preserves_the_leading_logarithmic_rate</code><span aria-hidden="true"> · </span><code>the_leading_rate_does_not_require_a_uniform_multiplicative_bound</code><span aria-hidden="true"> · </span><code>contraction_and_reversal_establish_selected_steady_state</code><span aria-hidden="true"> · </span><code>selected_dissipative_setup_retains_numerical_positivity_status</code><span aria-hidden="true"> · </span><code>ruelle_principle_is_applied_through_explicit_chaotic_hypothesis</code><span aria-hidden="true"> · </span><code>imported_srb_theorem_and_partition_calculation_define_ensemble</code><span aria-hidden="true"> · </span><code>srb_construction_retains_printed_equations_two_and_three</code><span aria-hidden="true"> · </span><code>selected_finite_bin_inputs_derive_the_physical_resolution_estimate</code><span aria-hidden="true"> · </span><code>selected_weight_inputs_derive_the_printed_probability_ratio</code><span aria-hidden="true"> · </span><code>time_reversal_and_srb_weights_yield_long_time_symmetry</code><span aria-hidden="true"> · </span><code>time_reversal_ratio_calculation_retains_printed_leading_formula</code><span aria-hidden="true"> · </span><code>established_fluctuation_symmetry_retains_actual_weighted_aggregation</code><span aria-hidden="true"> · </span><code>selected_weight_inputs_derive_shared_nonvacuous_aggregation</code><span aria-hidden="true"> · </span><code>selected_weight_inputs_derive_shared_logarithmic_estimate</code><span aria-hidden="true"> · </span><code>established_fluctuation_symmetry_retains_the_logarithmic_error_bound</code><span aria-hidden="true"> · </span><code>predicted_linear_odd_ratio_matches_selected_experiment</code><span aria-hidden="true"> · </span><code>unproved_hyperbolicity_and_bounded_corrections_limit_scope</code><span aria-hidden="true"> · </span><code>complete_gallavotti_cohen_1995_logic</code><span aria-hidden="true"> · </span><code>complete_logic_and_grounding_establish_grounded_result</code><span aria-hidden="true"> · </span><code>srb_inputs_realize_srb_weight_ratio_source</code><span aria-hidden="true"> · </span><code>established_routes_expose_selected_chaotic_fluctuation_setup</code><span aria-hidden="true"> · </span><code>entropy_production_fluctuation_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>paper_inputs_make_shared_selected_fluctuation_setup</code><span aria-hidden="true"> · </span><code>gc_routes_make_shared_fluctuation_route_applicable</code><span aria-hidden="true"> · </span><code>gc_source_inputs_make_shared_qualified_ratio_route_applicable</code><span aria-hidden="true"> · </span><code>gc_srb_weight_calculation_realizes_structural_ratio_explanation</code><span aria-hidden="true"> · </span><code>gc_srb_weight_calculation_realizes_source_structural_ratio_explanation</code><span aria-hidden="true"> · </span><code>gc_routes_establish_shared_entropy_production_fluctuation_symmetry</code><span aria-hidden="true"> · </span><code>gc_routes_establish_selected_reversible_temporal_asymmetry</code><span aria-hidden="true"> · </span><code>gc_routes_exhibit_nonvacuous_shared_entropy_production_fluctuation_symmetry</code><span aria-hidden="true"> · </span><code>fluctuation_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>gc_routes_establish_grounded_shared_fluctuation_symmetry</code><span aria-hidden="true"> · </span><code>grounded_gc_fluctuation_symmetry_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>dissipation_and_reversal_do_not_verify_hyperbolicity</code><span aria-hidden="true"> · </span><code>numerical_mean_contraction_support_does_not_become_mathematical_proof</code><span aria-hidden="true"> · </span><code>imported_markov_partition_theory_does_not_make_fluid_anosov</code><span aria-hidden="true"> · </span><code>named_leading_ratio_does_not_supply_printed_probability_ratio</code><span aria-hidden="true"> · </span><code>time_reversal_pair_does_not_supply_probability_ratio</code><span aria-hidden="true"> · </span><code>leading_ratio_does_not_supply_finite_negative_branch</code><span aria-hidden="true"> · </span><code>leading_long_time_ratio_does_not_become_exact_finite_time_identity</code><span aria-hidden="true"> · </span><code>numerical_agreement_does_not_prove_chaotic_hypothesis</code><span aria-hidden="true"> · </span><code>technical_completion_does_not_supply_theory_world_grounding</code><span aria-hidden="true"> · </span><code>theory_world_grounding_does_not_reconstruct_technical_route</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (12)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>srb_result_atom_retains_printed_equations_two_and_three</code><span aria-hidden="true"> · </span><code>fluctuation_result_atom_retains_actual_weighted_aggregation</code><span aria-hidden="true"> · </span><code>fluctuation_result_atom_retains_the_logarithmic_error_bound</code><span aria-hidden="true"> · </span><code>dissipative_reversible_dynamics_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>chaotic_hypothesis_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>srb_construction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>fluctuation_symmetry_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>numerical_comparison_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>scope_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (15)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>downstream_setups_are_local_to_their_routes</code><span aria-hidden="true"> · </span><code>early_source_contracts_are_premise_free</code><span aria-hidden="true"> · </span><code>late_source_contracts_are_premise_free</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_physical_predecessors</code><span aria-hidden="true"> · </span><code>leading_ratio_formula_is_retained_from_exact_reversal_inputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>chaotic_result_retains_conjectural_status</code><span aria-hidden="true"> · </span><code>dynamics_result_retains_deferred_numerical_positivity_input</code><span aria-hidden="true"> · </span><code>srb_result_retains_imported_mathematics</code><span aria-hidden="true"> · </span><code>fluctuation_result_retains_conjectural_imported_and_approximate_inputs</code><span aria-hidden="true"> · </span><code>complete_result_retains_conjectural_imported_deferred_approximate_and_expected_inputs</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (21)</h3>
+            <p class="identifier-run"><code>dynamicalSetup</code><span aria-hidden="true"> · </span><code>meanPositivityStatus</code><span aria-hidden="true"> · </span><code>attractorCalculation</code><span aria-hidden="true"> · </span><code>establishedDynamics</code><span aria-hidden="true"> · </span><code>chaoticSetup</code><span aria-hidden="true"> · </span><code>chaoticAssessment</code><span aria-hidden="true"> · </span><code>establishedChaoticHypothesis</code><span aria-hidden="true"> · </span><code>srbSetup</code><span aria-hidden="true"> · </span><code>markovCalculation</code><span aria-hidden="true"> · </span><code>establishedSrbConstruction</code><span aria-hidden="true"> · </span><code>fluctuationSetup</code><span aria-hidden="true"> · </span><code>reversalRatioCalculation</code><span aria-hidden="true"> · </span><code>printedLeadingProbabilityRatioFormula</code><span aria-hidden="true"> · </span><code>finiteAndLongTimeBridge</code><span aria-hidden="true"> · </span><code>establishedFluctuationSymmetry</code><span aria-hidden="true"> · </span><code>comparisonSetup</code><span aria-hidden="true"> · </span><code>comparisonCalculation</code><span aria-hidden="true"> · </span><code>establishedNumericalComparison</code><span aria-hidden="true"> · </span><code>scopeCalculation</code><span aria-hidden="true"> · </span><code>establishedScopeAssessment</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (21)</h3>
+            <p class="identifier-run"><code>dynamicsSetup</code><span aria-hidden="true"> · </span><code>meanPositivityStatus</code><span aria-hidden="true"> · </span><code>attractorCalculation</code><span aria-hidden="true"> · </span><code>dynamicsResult</code><span aria-hidden="true"> · </span><code>chaoticSetup</code><span aria-hidden="true"> · </span><code>chaoticAssessment</code><span aria-hidden="true"> · </span><code>chaoticResult</code><span aria-hidden="true"> · </span><code>srbSetup</code><span aria-hidden="true"> · </span><code>markovCalculation</code><span aria-hidden="true"> · </span><code>srbResult</code><span aria-hidden="true"> · </span><code>fluctuationSetup</code><span aria-hidden="true"> · </span><code>ratioCalculation</code><span aria-hidden="true"> · </span><code>leadingRatioFormula</code><span aria-hidden="true"> · </span><code>finiteLongTimeBridge</code><span aria-hidden="true"> · </span><code>fluctuationResult</code><span aria-hidden="true"> · </span><code>comparisonSetup</code><span aria-hidden="true"> · </span><code>comparisonCalculation</code><span aria-hidden="true"> · </span><code>comparisonResult</code><span aria-hidden="true"> · </span><code>scopeCalculation</code><span aria-hidden="true"> · </span><code>scopeResult</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (21)</h3>
+            <p class="identifier-run"><code>stateDynamicsSetup</code><span aria-hidden="true"> · </span><code>stateMeanPositivityStatus</code><span aria-hidden="true"> · </span><code>calculateAttractor</code><span aria-hidden="true"> · </span><code>establishDynamics</code><span aria-hidden="true"> · </span><code>stateChaoticSetup</code><span aria-hidden="true"> · </span><code>assessChaoticHypothesis</code><span aria-hidden="true"> · </span><code>establishChaoticHypothesis</code><span aria-hidden="true"> · </span><code>stateSrbSetup</code><span aria-hidden="true"> · </span><code>calculateMarkovEnsemble</code><span aria-hidden="true"> · </span><code>establishSrbConstruction</code><span aria-hidden="true"> · </span><code>stateFluctuationSetup</code><span aria-hidden="true"> · </span><code>calculateReversalRatio</code><span aria-hidden="true"> · </span><code>retainPrintedLeadingRatioFormula</code><span aria-hidden="true"> · </span><code>stateFiniteAndLongTimeBridge</code><span aria-hidden="true"> · </span><code>establishFluctuationSymmetry</code><span aria-hidden="true"> · </span><code>stateComparisonSetup</code><span aria-hidden="true"> · </span><code>calculateComparison</code><span aria-hidden="true"> · </span><code>establishNumericalComparison</code><span aria-hidden="true"> · </span><code>calculateScope</code><span aria-hidden="true"> · </span><code>establishScopeAssessment</code><span aria-hidden="true"> · </span><code>combineCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (7)</h3>
+            <p class="identifier-run"><code>dissipativeReversibleDynamics</code><span aria-hidden="true"> · </span><code>chaoticHypothesis</code><span aria-hidden="true"> · </span><code>srbConstruction</code><span aria-hidden="true"> · </span><code>fluctuationSymmetry</code><span aria-hidden="true"> · </span><code>numericalComparison</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>completeAssessment</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (7)</h3>
+            <p class="identifier-run"><code>thermostattedPhaseContraction</code><span aria-hidden="true"> · </span><code>unprovedHyperbolicModelingHypothesis</code><span aria-hidden="true"> · </span><code>importedSrbMarkovConstruction</code><span aria-hidden="true"> · </span><code>timeReversedLongTimeProbabilityRatio</code><span aria-hidden="true"> · </span><code>priorSimulationComparison</code><span aria-hidden="true"> · </span><code>boundedCorrectionAndExtensionScope</code><span aria-hidden="true"> · </span><code>scopedSynthesis</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="dissipativeReversibleDynamics">
+        <h3 data-route-field="identifier"><code>dissipativeReversibleDynamics</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>thermostattedPhaseContraction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDynamicsSetup</code>, <code>stateMeanPositivityStatus</code>, <code>calculateAttractor</code>, <code>establishDynamics</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>dynamicsResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="chaoticHypothesis">
+        <h3 data-route-field="identifier"><code>chaoticHypothesis</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>unprovedHyperbolicModelingHypothesis</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>dissipativeReversibleDynamics</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateChaoticSetup</code>, <code>assessChaoticHypothesis</code>, <code>establishChaoticHypothesis</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>chaoticResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="srbConstruction">
+        <h3 data-route-field="identifier"><code>srbConstruction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>importedSrbMarkovConstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>chaoticHypothesis</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSrbSetup</code>, <code>calculateMarkovEnsemble</code>, <code>establishSrbConstruction</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>srbResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="fluctuationSymmetry">
+        <h3 data-route-field="identifier"><code>fluctuationSymmetry</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>timeReversedLongTimeProbabilityRatio</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>srbConstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFluctuationSetup</code>, <code>calculateReversalRatio</code>, <code>retainPrintedLeadingRatioFormula</code>, <code>stateFiniteAndLongTimeBridge</code>, <code>establishFluctuationSymmetry</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>fluctuationResult</code>, <code>leadingRatioFormula</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="numericalComparison">
+        <h3 data-route-field="identifier"><code>numericalComparison</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>priorSimulationComparison</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>fluctuationSymmetry</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateComparisonSetup</code>, <code>calculateComparison</code>, <code>establishNumericalComparison</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>comparisonResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scopeAssessment">
+        <h3 data-route-field="identifier"><code>scopeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>boundedCorrectionAndExtensionScope</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>chaoticHypothesis</code>, <code>fluctuationSymmetry</code>, <code>numericalComparison</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateScope</code>, <code>establishScopeAssessment</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeAssessment">
+        <h3 data-route-field="identifier"><code>completeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>scopedSynthesis</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>dissipativeReversibleDynamics</code>, <code>chaoticHypothesis</code>, <code>srbConstruction</code>, <code>fluctuationSymmetry</code>, <code>numericalComparison</code>, <code>scopeAssessment</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>combineCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving numerical-but-not-mathematical support for positive mean contraction, the conjectural chaotic hypothesis, imported SRB mathematics, value-level finite equations (2)–(3), separate probability-ratio calculation, explicit finite/long-time bridge, evidential status of simulation agreement, bounded corrections, proposed extension, and independent theory/world grounding.<div class="footer-files"><a href="../../PhysicsLogic/Papers/GallavottiCohen1995.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/GallavottiCohen1995/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/GallavottiCohen1995/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-dynamics","label":"Setup: reversible dissipation","terms":["dissipative reversible dynamics","thermostatted shearing fluid","phase-space contraction"]},
+      {"target":"concept-attractor","label":"Result: attracting statistics","terms":["attracting statistics","attracting invariant set","asymptotic statistics"]},
+      {"target":"concept-chaotic","label":"Hypothesis: chaotic model","terms":["chaotic hypothesis","hyperbolic behavior","stable and unstable manifolds","transversality"]},
+      {"target":"concept-srb","label":"Construction: SRB ensemble","terms":["SRB dynamical ensemble","SRB statistics","Markov partition","inverse unstable-expansion weights"]},
+      {"target":"concept-windows","label":"Setup: opposite windows","terms":["opposite production windows","positive tile","negative tile"]},
+      {"target":"concept-ratio","label":"Calculation: probability ratio","terms":["leading probability ratio","linear odd part","Jacobian-ratio calculation","bounded angular correction"]},
+      {"target":"concept-bridge","label":"Bridge: finite to long time","terms":["finite/long-time bridge","finite negative-production admissibility","long-time suppression"]},
+      {"target":"concept-evidence","label":"Evidence: numerical comparison","terms":["numerical comparison","reported numerical agreement","selected prior experiment"]},
+      {"target":"concept-scope","label":"Scope: qualifications","terms":["qualified scope","leading-order validity","proposed fluid extension"]},
+      {"target":"concept-grounding","label":"Grounding: theory and world","terms":["theory/model grounding","theory/world grounding","grounded complete result"]},
+      {"target":"concept-shared","label":"Framework: shared model","terms":["shared fluctuation model","shared entropy-production vocabulary","chaotic-SRB route mode"]},
+      {"target":"eq-dynamics","label":"Equation 1: dynamical setup","terms":["positive mean","time-reversal-invariant dynamics"]},
+      {"target":"eq-chaotic","label":"Equation 2: chaotic assumption","terms":["expected negligible large-system corrections","modeling assumption"]},
+      {"target":"eq-srb","label":"Equation 3: SRB construction","terms":["refined partition","hyperbolic-system theorem"]},
+      {"target":"eq-windows","label":"Equation 4: observation windows","terms":["opposite production","SRB probability"]},
+      {"target":"eq-ratio","label":"Equation 5: log-ratio","terms":["logarithmic probability ratio","stable and unstable Jacobians"]},
+      {"target":"eq-bridge","label":"Equation 6: asymptotic bridge","terms":["negative-production events","asymptotic rarity"]},
+      {"target":"eq-comparison","label":"Equation 7: comparison","terms":["observed linear log-ratio","key unexpected test"]},
+      {"target":"eq-scope","label":"Equation 8: scope","terms":["finite-time corrections","unproved fluid hyperbolicity"]},
+      {"target":"eq-grounding","label":"Equation 9: grounding","terms":["model system represents","technical completion"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

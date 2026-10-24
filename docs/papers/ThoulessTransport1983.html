@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Thouless's 1983 quantized particle-transport argument.">
+  <title>Quantization of Particle Transport — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 173</span></div>
+      <p class="kicker">Formal reconstruction · slow periodic potential, instantaneous-state expansion, explicit equation-(2.7) filled-band current, finite-torus and infinite-system currents, continuously variable finite transfer, filled isolated bands, explicit equation-(4.5) curvature integral, first Chern index, integer particles per cycle, phase singularities, node flux, competing periods, gap closure, half-integer crossings, incommensurate expectation, and constrained soliton charge</p>
+      <h1>Quantization of Particle Transport</h1>
+      <p class="subtitle">Why adiabaticity alone does not quantize transport, and how an infinite filled-band cycle acquires an integer topological particle count</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> D. J. Thouless</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.ThoulessTransport1983</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">A slowly cycled potential periodic in time and one spatial coordinate supplies distinct finite-torus, Green-function, and infinite filled-band current formulas. An explicit weak moving-potential calculation shows that finite-torus integrated transfer can vary continuously and is not generally an integer. Integer particle transport requires a different regime: an infinite periodic system, filled bands below a Fermi energy in a gap, isolation of that sector along a closed cycle, adiabatic following, an integrated-transport calculation, an integer Chern-index calculation, and a correspondence identifying the index with transported particle units. Further calculations read the same index as a first Chern class, a signed singularity sum, and net wavefunction-node flux. For competing periods, an open gap gives integer phase-shift transport and a commensurate translation relation; gap closure allows phase dependence, a single crossing can give half-integer transfer, and the incommensurate extension remains an author expectation. Type-(a) soliton charge is unconstrained; repeatable type-(b) solitons obey a calculated Prange relation, with any fractional part conditional on nonzero net chain charge.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">7 routes · 32 semantic claims · 32 sourced steps · 32 primary theorems · 13 coverage theorems · 5 physical-principle steps · 24 paper-derivation steps · 1 controlled-approximation step · 1 logical-rule step · 1 author-expectation step · 4 premise/dependency audits · 2 inherited-status audits · 1 grounded shared transport model · 5 countermodels</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formalization first derives current formulas from an infinite filled-band setup: instantaneous-eigenfunction expansion, first-order current density, finite-torus current, Green-function current, and infinite Bloch filled-band current. The last of these now retains the printed equation-(2.7) occupation, energy-denominator, and matrix-element integrand. A logically independent finite-torus example then supplies the crucial nonquantization result. Slow cyclic evolution does not by itself force integer transfer.</p>
+        <p>The main route selects an infinite periodic system whose filled-band sector remains isolated by a gap along a slow closed potential cycle. Supplied calculations establish adiabatic following, integrated transport, an integer topological index, and the identification of that index with transported particle units. Lean composes those inputs into quantized particle transport. Section-IV calculations retain the literal equation-(4.5) occupied-band time–momentum curvature integral, then give three equivalent readings of the selected index: Chern class, phase-singularity sum, and net node flux.</p>
+        <p>Two later routes retain their narrower scope. The competing-period result applies separate setup, phase-shift, commensurate-translation, gap-closure, half-integer, and continuity-expectation contracts to obtain its classification. The soliton route applies separate type-(a), type-(b), translation, and Prange-relation contracts to distinguish unconstrained alternating solitons from repeatable solitons whose charge relation uses two integer translation cycles. A complete result conjoins all routes without confusing the finite and infinite regimes.</p>
+      </div>
+
+        <p class="source-discipline"><strong>Source discipline.</strong> Every setup, calculation, equivalence, and qualification below comes only from <code>ThoulessTransport1983.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Equations (2.7) and (4.5) are retained as value-level relations with explicit occupation weights, matrix-element or derivative pairings, prefactors, and the equation-(4.5) integration bounds. Schrödinger evolution, Bloch algebra, Green-function formulas, Chern integrality, contour continuation, competing-period arithmetic, and soliton-charge arithmetic remain named proposition-valued inputs. The source map keeps implication-valued imported calculations premise-free, while coverage must apply them to checked predecessor facts before a result is certified.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#currents">2 · Currents and finite torus</a>
+      <a href="#quantization">3 · Infinite filled bands</a>
+      <a href="#topology">4 · Topological readings</a>
+      <a href="#competing">5 · Competing periods</a>
+      <a href="#solitons">6 · Soliton charge</a>
+      <a href="#shared-model">7 · Shared model</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Three independent roots separate current formulas, finite-size nonquantization, and competing-period classification</h2></div>
+        <p class="lead dropcap">The current-formula route provides the infinite filled-band setup used by the quantization route. The finite-torus counterexample and competing-period classification are independent roots. Quantized infinite transport then feeds both the topological-reading and soliton routes. The complete route collects all six component results, while the source map designates the infinite filled-band quantization itself as the main conclusion.</p>
+
+        <p><code>ThoulessTypes</code> leaves descriptions, systems, families, parameter spaces, cycles, sectors, transport quantities, potentials, currents, energies, gaps, solitons, charges, and regimes abstract. <code>ParticleTransportFramework</code> selects the paper’s systems and supplies all physical relations; no field stores the desired integer-transport theorem.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node primary"><strong>1 · Adiabatic current formulas</strong><span>instantaneous expansion · first-order current · torus · Green function · infinite filled-band formula</span></div></div>
+            <div class="route-branch"><div class="route-node warning"><strong>2 · Finite-torus transfer</strong><span>moving weak potential · continuously variable transfer · not generally integer</span></div></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">filled-band setup from route 1 + four calculations ↓</div>
+          <div class="route-node entropy"><strong>3 · Infinite filled-band quantization</strong><span>gap isolation · slow closed cycle · adiabatic following · integrated transport · integer index · particle correspondence</span></div>
+          <div class="route-arrow" aria-hidden="true">quantized transport branches ↓</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node mode"><strong>4 · Topological readings</strong><span>first Chern class · signed phase singularities · contour continuation · net node flux</span></div></div>
+            <div class="route-branch"><div class="route-node mode"><strong>6 · Soliton charges</strong><span>type-(a) unconstrained · type-(b) repeatable · two integer translations · conditional fractional charge</span></div></div>
+          </div>
+          <div class="route-node warning"><strong>5 · Competing periods</strong><span>independent open-gap classification · commensurate relation · gap-closing and half-integer qualifications · incommensurate expectation</span></div>
+          <div class="route-arrow" aria-hidden="true">all six component results ↓</div>
+          <div class="route-node primary"><strong>7 · Complete scoped result</strong><span>current formulas + finite counterexample + infinite quantization + topological readings + competing periods + soliton charges</span></div>
+          <figcaption id="route-caption">Figure 1. Seven source-mapped routes. Finite-torus nonquantization is not a failure of the infinite filled-band theorem; it identifies why the theorem needs its system, filling, and gap assumptions.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Ingredient</th><th>Status</th><th>Retained logical boundary</th></tr></thead><tbody>
+          <tr><td>Infinite filled-band, finite-torus, competing-period, and soliton setups</td><td><span class="status principle">physical principles</span></td><td>Each selects a distinct system or sector; the regimes are not interchanged.</td></tr>
+          <tr><td>Current, transport, Chern, topology, period, and soliton calculations</td><td><span class="status paper-derivation">paper derivations</span></td><td>Lean uses exact stated outputs rather than reconstructing the analytic calculations.</td></tr>
+          <tr><td>Weak finite-torus example</td><td><span class="status approximation">controlled approximation</span></td><td>It supplies a counterexample to general finite-torus quantization, not a statement about the infinite filled-band regime.</td></tr>
+          <tr><td>Index-to-particle conclusion</td><td><span class="status deduction">logical rule</span></td><td>Integer transport follows only after both the index calculation and explicit particle correspondence.</td></tr>
+          <tr><td>Incommensurate extension</td><td><span class="status expectation">author expectation</span></td><td>The continuity extension is retained separately from the commensurate calculation.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="currents">
+        <div class="section-head"><span class="section-number">02</span><h2>The adiabatic expansion yields several current formulas, but finite-torus transfer remains continuously variable</h2></div>
+        <p class="lead"><code>InfiniteFilledBandSetup</code> selects a valid description of an infinite periodic system. The potential family depends on a time–space parameter space, the one-period cycle lies in it and returns the physical potential family, the potential is periodic in time and space and confines particles near the axis, filled bands lie below a Fermi energy in a gap, the sector remains isolated along the cycle, and the cycle is slow enough.</p>
+
+        <p><code>AdiabaticCurrentFormulaCalculation</code> supplies an instantaneous-eigenfunction expansion and first-order current density, then separately supplies the finite-torus, Green-function, and infinite Bloch filled-band current formulas. Its last output includes <code>PrintedFilledBandCurrentFormulaTwoSeven</code>; <code>adiabatic_current_calculation_retains_printed_equation_two_seven</code> extracts the literal formula before <code>periodic_potential_setup_establishes_adiabatic_current_formulas</code> builds the established current bundle.</p>
+
+        <div class="equation" id="eq-filled-band-current">
+          J = &hbar;<sup>2</sup>/(2&pi;m)
+          &Sigma;<sub>&lambda;&mu;</sub> &int; dk
+          f<sub>&lambda;</sub>(1 &minus; f<sub>&mu;</sub>) /
+          [&epsilon;<sub>&lambda;</sub>(k) &minus;
+          &epsilon;<sub>&mu;</sub>(k)]
+          <br>
+          &times; [&lang;&part;<sub>x</sub>&psi;<sub>&lambda;k</sub> |
+          &psi;<sub>&mu;k</sub>&rang;
+          &lang;&psi;<sub>&mu;k</sub> |
+          &part;<sub>t</sub>&psi;<sub>&lambda;k</sub>&rang;
+          + &lang;&part;<sub>t</sub>&psi;<sub>&lambda;k</sub> |
+          &psi;<sub>&mu;k</sub>&rang;
+          &lang;&psi;<sub>&mu;k</sub> |
+          &part;<sub>x</sub>&psi;<sub>&lambda;k</sub>&rang;].
+          <span class="condition"><code>PrintedFilledBandCurrentFormulaTwoSeven</code> · <code>adiabatic_current_calculation_retains_printed_equation_two_seven</code>; journal p. 6084, equation (2.7)</span>
+          <span class="eqno">(2.7)</span>
+        </div>
+
+        <p>A different route selects a moving weak potential on a one-dimensional torus. Its controlled calculation gives transfer values that depend continuously on potential strength for the examined ground and excited states.</p>
+
+        <div class="equation conclusion" id="eq-torus">
+          moving weak potential on a finite torus
+          + explicit transfer calculation
+          <br>
+          ⇒ integrated finite-torus transfer varies continuously
+          and is not generally an integer.
+          <span class="condition"><code>explicit_torus_example_excludes_general_finite_torus_quantization</code></span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p><code>torus_result_retains_controlled_approximation</code> checks the inherited status. The countermodel theorem <code>finite_torus_adiabatic_transport_need_not_be_integer</code> exposes the same boundary directly: adiabatic transport on a finite torus is not the quantized infinite filled-band result.</p>
+      </section>
+
+      <section id="quantization">
+        <div class="section-head"><span class="section-number">03</span><h2>A slow gapped cycle of filled bands transports an integer number of particle units</h2></div>
+        <p class="lead">The quantization route recovers the infinite setup from the current-formula route and adds four calculations. <code>BandGapAdiabaticFollowingCalculation</code> follows the isolated filled sector. <code>FilledBandIntegratedTransportCalculation</code> computes its one-cycle transport. <code>ChernIntegerIndexCalculation</code> computes an integer index. <code>ParticleIndexCorrespondenceCalculation</code> identifies the calculated transport with that integer times the one-particle transport unit.</p>
+
+        <div class="equation conclusion" id="eq-quantized">
+          Q<sub>cycle</sub> = C × q<sub>particle</sub>,
+          &nbsp;&nbsp; C ∈ ℤ,
+          <br>
+          for the selected infinite periodic, filled, gapped, adiabatically followed sector.
+          <span class="condition"><code>filled_band_source_inputs_realize_structural_adiabatic_cycle_transport</code> · <code>infinite_filled_band_cycle_establishes_quantized_particle_transport</code> · <code>infinite_filled_band_cycle_exhibits_nonvacuous_shared_quantized_transport</code></span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>The integer index is not silently equated with particle number by its type: <code>transportIndex</code> is an integer, while <code>integratedParticleTransport</code> and <code>oneParticleUnit</code> live in the abstract transport type. The explicit correspondence calculation supplies the physical identification.</p>
+
+        <p>The source-sensitive theorem retains the actual Section-II/IV provenance: adiabatic current formulas, Bloch derivative substitution, the two-parameter transport integral, its first-Chern interpretation, and the filled-band transport route. It invokes the shared structural necessity directly, without first assuming the completed quantization endpoint. This keeps the Chern calculation in the explanatory input rather than treating the integer as an uninterpreted terminal label.</p>
+
+        <div class="logic-note"><h3>The current formula is route context, not a magic quantizer</h3><p>The coverage certificate depends on the current-formula route because that route declares the filled-band setup. The primary quantization theorem then uses the setup plus the four named calculations. No inference from “adiabatic current exists” directly to “transport is integer” appears.</p></div>
+      </section>
+
+      <section id="topology">
+        <div class="section-head"><span class="section-number">04</span><h2>Chern class, phase singularities, and node flux are equivalent readings of the selected transport index</h2></div>
+        <p class="lead">After integer transport is established, the section-IV route separately supplies <code>BlochSubstitutionCalculation</code>, <code>TransportIntegralCalculation</code>, and <code>TopologicalIndexInterpretationCalculation</code>. The transport-integral input now contains <code>PrintedFilledBandTransportFormulaFourFive</code>, so the Chern and node-flux reading steps consume the literal formula as well as the named calculation. The interpretation calculation returns four readings: the first Chern class interprets the selected integer; a signed sum of phase singularities computes the same integer; an energy-contour continuation is calculated; and the transported particles equal the net flux of wavefunction nodes through a reference point.</p>
+
+        <div class="equation" id="eq-transport-formula">
+          C = i/(2&pi;) &Sigma;<sub>&lambda;</sub> f<sub>&lambda;</sub>
+          &int;<sub>0</sub><sup>T</sup> dt
+          &int;<sub>0</sub><sup>2&pi;/L</sup> dk
+          [&lang;&part;<sub>t</sub>&psi;<sub>&lambda;k</sub> |
+          &part;<sub>k</sub>&psi;<sub>&lambda;k</sub>&rang;
+          &minus;
+          &lang;&part;<sub>k</sub>&psi;<sub>&lambda;k</sub> |
+          &part;<sub>t</sub>&psi;<sub>&lambda;k</sub>&rang;].
+          <span class="condition"><code>PrintedFilledBandTransportFormulaFourFive</code> · <code>transport_integral_calculation_retains_printed_equation_four_five</code>; journal p. 6085, equation (4.5)</span>
+          <span class="eqno">(4.5)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-topology">
+          selected transport index
+          = first-Chern reading
+          = signed singularity-sum reading,
+          <br>
+          transported particles = net node flux.
+          <span class="condition"><code>quantized_transport_and_section_iv_calculations_establish_topological_readings</code></span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>The equal signs here summarize the paper-local predicates that the calculations return; Lean keeps each reading as a separate proposition inside <code>EstablishedTopologicalInterpretation</code>. In the source graph, <code>stateBlochSubstitution</code>, <code>stateTransportIntegral</code>, <code>retainPrintedTransportFormula</code>, and <code>supplyTopologicalIndexCalculation</code> prevent the final reading from smuggling in Section-IV inputs through the quantized-transport conclusion alone. The source atom <code>transportFormula</code> is required again when the final topological result is assembled.</p>
+      </section>
+
+      <section id="competing">
+        <div class="section-head"><span class="section-number">05</span><h2>Competing periods give an open-gap integer classification with explicit failure modes</h2></div>
+        <p class="lead">The independent <code>CompetingPeriodSetup</code> selects a phase-shifted one-dimensional potential and assumes that the chosen gap remains open for every phase. <code>PhaseShiftIntegerCalculation</code> then gives the unit-phase-shift integer, and <code>CommensurateTranslationCalculation</code> consumes that integer to produce the whole-potential translation relation for commensurate periods.</p>
+
+        <div class="equation" id="eq-competing">
+          selected gap open for all phases
+          ⇒ unit phase-shift transport has an integer index;
+          <br>
+          commensurate periods + whole translation
+          ⇒ the calculated integer relation.
+          <span class="condition"><code>CompetingPeriodGapClassification</code></span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>The classification also retains two ways this clean picture changes. <code>GapClosureQualificationAssessment</code> records that if the gap closes, the phase transport index may depend on the other phases. <code>SingleCrossingHalfIntegerAssessment</code> then records that a loop through a single level crossing can transfer a half integer because the wavefunction changes sign. The theorem <code>gap_closure_does_not_preserve_one_phase_index</code> preserves rather than erases that gap-closing qualification.</p>
+
+        <p>The extension from commensurate to incommensurate periods is represented by <code>IncommensurateContinuityExpectationAssessment</code> and <code>incommensurateExtensionIsContinuityExpectationAt</code>. It is an author expectation, not a proved deformation theorem. <code>competing_period_inputs_establish_gap_classification</code> applies the six contracts in their physical order, and <code>competing_result_retains_author_expectation</code> checks that the final classification inherits the expectational status.</p>
+      </section>
+
+      <section id="solitons">
+        <div class="section-head"><span class="section-number">06</span><h2>Only repeatable type-(b) solitons inherit the translation-cycle charge constraint</h2></div>
+        <p class="lead">The soliton route begins with a sharp separation. <code>TypeASolitonScope</code> states that type-(a) solitons must alternate with antisolitons and that their charge is not constrained by the transport theorem. <code>type_a_alternation_does_not_quantize_soliton_charge</code> makes that non-implication explicit.</p>
+
+        <p><code>TypeBSolitonSetup</code> states that type-(b) solitons can repeat and that the paper constructs a large periodic soliton array with a band gap. <code>SolitonTranslationCalculation</code> applies quantized transport both to whole-system translation and to displacement of a soliton relative to the translated system. Those two integer translation results feed <code>PrangeChargeCalculationContract</code>.</p>
+
+        <div class="equation conclusion" id="eq-soliton">
+          type-(a): alternating soliton/antisoliton ⇒ charge unconstrained;
+          <br>
+          type-(b): repeatable periodic array + two integer translations
+          ⇒ Prange charge relation,
+          <br>
+          with any fractional charge requiring nonzero net chain charge.
+          <span class="condition"><code>SolitonChargeCalculation</code></span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>The Lean semantics record the relation and its fractional-charge condition as named predicates; they do not encode an external numerical charge formula, so none is added here. <code>transport_and_soliton_inputs_establish_charge_calculation</code> is the checked assembly theorem: it cannot obtain the type-(b) conclusion without the selected quantized-transport result, the repeatable-array setup, both translations, and the Prange contract.</p>
+      </section>
+
+      <section id="shared-model">
+        <div class="section-head"><span class="section-number">07</span><h2>The reusable adiabatic-cycle model preserves the exact pump route and grounds it separately</h2></div>
+        <p class="lead"><code>toAdiabaticCycleTransportContext</code> extracts the infinite system, potential family, two-parameter space, closed cycle, filled sector, transported amount, particle unit, integer index, regime, validity, isolation, slowness, following, transport, index, and correspondence relations. <code>adiabatic_cycle_transport_model_retains_paper_semantics</code> proves exact retention of that selected model.</p>
+
+        <p><code>infinite_filled_band_setup_realizes_shared_setup</code> maps the paper setup into the shared one. The four calculations make the shared route applicable; the established result realizes every <code>AdiabaticCycleTransportClaim</code>. <code>filled_band_source_inputs_realize_structural_adiabatic_cycle_transport</code> separately records the typed original derivation and explains the selected integer transport from the raw route. Theory/model grounding remains separate and requires explicit theory use, represented-world, theory-transfer, and world-transfer premises. Once joined, <code>grounded_particle_transport_transfers_every_shared_claim</code> transfers every shared claim both to <code>ThoulessTheory</code> and to <code>ThoulessWorld</code>.</p>
+
+        <div class="equation conclusion" id="eq-complete">
+          current formulas + finite-torus nonquantization
+          + infinite integer transport + topological readings
+          + competing-period classification + soliton-charge result
+          <br>
+          ⇒ complete scoped Thouless result.
+          <span class="condition"><code>independent_routes_establish_complete_thouless_result</code></span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p><code>CompletePaperResult</code> is a conjunction of those six results. It extends the designated quantized-transport conclusion with the finite-size counterexample and later applications without changing their epistemic status.</p>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Highlighted terms in the article lead to these paper-local meanings.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-infinite-setup" data-concept-definition><h3>Infinite filled-band setup</h3><p>A valid infinite periodic system with a returning slow potential cycle, filled bands below a Fermi energy in a gap, and sector isolation throughout the cycle.</p><span class="source-anchor"><code>InfiniteFilledBandSetup</code></span></article>
+          <article class="concept-entry" id="concept-current" data-concept-definition><h3>Adiabatic current formulas</h3><p>The supplied instantaneous-state, first-order, torus, Green-function, and Bloch filled-band current calculations.</p><span class="source-anchor"><code>EstablishedAdiabaticCurrentFormulas</code></span></article>
+          <article class="concept-entry" id="concept-torus" data-concept-definition><h3>Finite-torus nonquantization</h3><p>The controlled moving-potential example in which integrated transfer varies continuously and is not generally integer.</p><span class="source-anchor"><code>EstablishedFiniteTorusNonquantization</code></span></article>
+          <article class="concept-entry" id="concept-following" data-concept-definition><h3>Band-gap adiabatic following</h3><p>The explicit calculation that the selected isolated filled-band sector follows the slow closed cycle.</p><span class="source-anchor"><code>BandGapAdiabaticFollowingCalculation</code></span></article>
+          <article class="concept-entry" id="concept-transport" data-concept-definition><h3>Quantized particle transport</h3><p>The established relation between integrated one-cycle transport, an integer topological index, and the one-particle transport unit.</p><span class="source-anchor"><code>infinite_filled_band_cycle_establishes_quantized_particle_transport</code></span></article>
+          <article class="concept-entry" id="concept-correspondence" data-concept-definition><h3>Particle–index correspondence</h3><p>The separate calculation identifying the abstract integer index with the number of transported particle units.</p><span class="source-anchor"><code>ParticleIndexCorrespondenceCalculation</code></span></article>
+          <article class="concept-entry" id="concept-chern" data-concept-definition><h3>First-Chern reading</h3><p>The interpretation of the two-parameter transport integral and selected index as a first Chern class.</p><span class="source-anchor"><code>firstChernClassInterpretsIndexAt</code></span></article>
+          <article class="concept-entry" id="concept-node" data-concept-definition><h3>Singularity and node-flux readings</h3><p>The signed phase-singularity sum and energy-contour continuation that identify transported particles with net wavefunction-node flux.</p><span class="source-anchor"><code>EstablishedTopologicalInterpretation</code></span></article>
+          <article class="concept-entry" id="concept-competing" data-concept-definition><h3>Competing-period classification</h3><p>The conjunction of open-gap phase-shift integrality, commensurate translation relation, gap and crossing qualifications, and expectational incommensurate extension.</p><span class="source-anchor"><code>CompetingPeriodGapClassification</code></span></article>
+          <article class="concept-entry" id="concept-gap-closure" data-concept-definition><h3>Gap-closing qualification</h3><p>The statement that once the gap closes, the phase transport index may depend on other phases; a single crossing may yield half-integer transfer.</p><span class="source-anchor"><code>gapClosureAllowsPhaseDependentIndexAt</code></span></article>
+          <article class="concept-entry" id="concept-incommensurate" data-concept-definition><h3>Incommensurate continuity expectation</h3><p>The author-expectation extension of the commensurate relation by continuity to incommensurate potentials.</p><span class="source-anchor"><code>incommensurateExtensionIsContinuityExpectationAt</code></span></article>
+          <article class="concept-entry" id="concept-type-a" data-concept-definition><h3>Type-(a) soliton</h3><p>An alternating soliton–antisoliton class whose charge is explicitly unconstrained by the transport theorem.</p><span class="source-anchor"><code>typeASolitonChargeUnconstrainedAt</code></span></article>
+          <article class="concept-entry" id="concept-type-b" data-concept-definition><h3>Type-(b) soliton</h3><p>A repeatable soliton class embedded in a periodic gapped array so that whole and relative translations can be compared.</p><span class="source-anchor"><code>typeBSolitonsCanRepeatAt</code></span></article>
+          <article class="concept-entry" id="concept-prange" data-concept-definition><h3>Prange charge relation</h3><p>The calculated type-(b) soliton relation, together with the condition that fractional charge requires net chain charge.</p><span class="source-anchor"><code>prangeSolitonChargeRelationCalculatedAt</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared adiabatic-cycle model</h3><p>The reusable model retaining the paper’s selected setup, adiabatic following, integrated transport, integer cycle index, and particle-unit correspondence.</p><span class="source-anchor"><code>sharedTransportModel</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory/model grounding</h3><p>The explicit bridge from the shared model to the adiabatic periodic quantum-transport theory and selected infinite periodic world.</p><span class="source-anchor"><code>toAdiabaticCycleTransportInterpretation</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Formal correspondence and completeness audit</h2></div>
+        <p class="lead">Every source-mapped route, claim, step, and theorem appears below.</p>
+
+        <h3>All seven source routes</h3>
+        <table><thead><tr><th>Route / kind</th><th>Declared dependency</th><th>Output</th><th>Epistemic profile</th></tr></thead><tbody>
+          <tr><td><code>adiabaticCurrentFormulas</code><br><code>adiabaticExpansionAndCurrent</code></td><td>None</td><td><code>infiniteSetup</code>, <code>currentResult</code></td><td>Physical setup + paper calculation</td></tr>
+          <tr><td><code>finiteTorusTransfer</code><br><code>continuouslyVariableFiniteTransfer</code></td><td>None</td><td><code>torusResult</code></td><td>Physical example + controlled calculation + obstruction</td></tr>
+          <tr><td><code>infiniteFilledBandQuantization</code><br><code>integerInfinitePeriodicTransport</code></td><td><code>adiabaticCurrentFormulas</code></td><td><code>quantizedTransport</code></td><td>Paper calculations + checked logical rule</td></tr>
+          <tr><td><code>topologicalReadings</code><br><code>chernSingularityAndNodeInterpretation</code></td><td><code>infiniteFilledBandQuantization</code></td><td><code>topologyResult</code></td><td>Paper calculations</td></tr>
+          <tr><td><code>competingPeriods</code><br><code>gapClassificationByPhaseTransport</code></td><td>None</td><td><code>competingResult</code></td><td>Physical setup + calculations + author expectation</td></tr>
+          <tr><td><code>solitonCharges</code><br><code>constrainedSolitonCharge</code></td><td><code>infiniteFilledBandQuantization</code></td><td><code>solitonResult</code></td><td>Physical scopes + paper calculations</td></tr>
+          <tr><td><code>completePaper</code><br><code>completeScopedArgument</code></td><td>All six component routes</td><td><code>completeResult</code></td><td>Checked composition</td></tr>
+        </tbody></table>
+
+        <details><summary>Current formulas · <code>adiabatic_current_formula_route_is_semantically_realized</code></summary><div><code>stateInfiniteSetup</code>, <code>calculateAdiabaticCurrents</code>, <code>retainPrintedCurrentFormula</code>, and <code>deriveCurrentResult</code>.</div></details>
+        <details><summary>Finite torus · <code>finite_torus_transfer_route_is_semantically_realized</code></summary><div><code>stateTorusExample</code>, <code>calculateTorusTransfer</code>, and <code>deriveTorusResult</code>.</div></details>
+        <details><summary>Infinite quantization · <code>infinite_filled_band_quantization_route_is_semantically_realized</code></summary><div><code>calculateBandFollowing</code>, <code>calculateFilledBandTransport</code>, <code>calculateChernIndex</code>, <code>calculateParticleCorrespondence</code>, and <code>deriveQuantizedTransport</code>.</div></details>
+        <details><summary>Topological readings · <code>topological_readings_route_is_semantically_realized</code></summary><div><code>stateBlochSubstitution</code>, <code>stateTransportIntegral</code>, <code>retainPrintedTransportFormula</code>, <code>supplyTopologicalIndexCalculation</code>, <code>calculateBlochChernReading</code>, <code>calculateNodeFluxReading</code>, and <code>deriveTopologyResult</code>.</div></details>
+        <details><summary>Competing periods · <code>competing_period_route_is_semantically_realized</code></summary><div><code>stateCompetingSetup</code>, <code>calculatePhaseInteger</code>, <code>calculateTranslationRelation</code>, <code>retainGapClosureQualification</code>, <code>retainHalfIntegerQualification</code>, <code>stateIncommensurateExpectation</code>, and <code>deriveCompetingResult</code>.</div></details>
+        <details><summary>Soliton charge · <code>soliton_charge_route_is_semantically_realized</code></summary><div><code>stateTypeAScope</code>, <code>stateTypeBSetup</code>, <code>calculateSolitonTranslations</code>, <code>calculatePrangeRelation</code>, and <code>deriveSolitonResult</code>.</div></details>
+        <details><summary>Complete result · <code>complete_paper_route_is_semantically_realized</code></summary><div><code>deriveCompleteResult</code>.</div></details>
+
+        <h3>All thirty-two source-mapped claims and steps</h3>
+        <table><thead><tr><th>Claim / atom</th><th>Source step</th><th>Meaning</th><th>Role · justification</th></tr></thead><tbody>
+          <tr><td><code>infiniteSetup</code> / <code>infiniteFilledBandSetup</code></td><td><code>stateInfiniteSetup</code></td><td>Infinite periodic filled-band slow-cycle setup</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>currentCalculation</code> / <code>adiabaticCurrentFormulaCalculation</code></td><td><code>calculateAdiabaticCurrents</code></td><td>Instantaneous expansion and finite/infinite current formulas</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>currentFormula</code> / <code>printedFilledBandCurrentFormulaTwoSeven</code></td><td><code>retainPrintedCurrentFormula</code></td><td>Literal filled-band current with occupation, energy denominator, and matrix elements</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>currentResult</code> / <code>adiabaticCurrentFormulaResult</code></td><td><code>deriveCurrentResult</code></td><td>Established distinct current formulas</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>torusExample</code> / <code>finiteTorusWeakPotentialExample</code></td><td><code>stateTorusExample</code></td><td>Moving weak potential on a finite torus</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>torusCalculation</code> / <code>finiteTorusNonquantizationCalculation</code></td><td><code>calculateTorusTransfer</code></td><td>Continuously varying ground/excited-state transfer</td><td>Intermediate · controlled approximation</td></tr>
+          <tr><td><code>torusResult</code> / <code>finiteTorusNonquantizationResult</code></td><td><code>deriveTorusResult</code></td><td>Finite-torus transfer not generally integer</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>followingCalculation</code> / <code>bandGapAdiabaticFollowingCalculation</code></td><td><code>calculateBandFollowing</code></td><td>Adiabatic following of isolated filled bands</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>transportCalculation</code> / <code>filledBandIntegratedTransportCalculation</code></td><td><code>calculateFilledBandTransport</code></td><td>Integrated one-cycle filled-band transport</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>indexCalculation</code> / <code>chernIntegerIndexCalculation</code></td><td><code>calculateChernIndex</code></td><td>Integer topological cycle index</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>correspondenceCalculation</code> / <code>particleIndexCorrespondenceCalculation</code></td><td><code>calculateParticleCorrespondence</code></td><td>Index equals transported particle units</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>quantizedTransport</code> / <code>quantizedParticleTransport</code></td><td><code>deriveQuantizedTransport</code></td><td>Integer particle transport per period</td><td>Main · logical rule</td></tr>
+          <tr><td><code>blochSubstitution</code> / <code>blochSubstitutionCalculation</code></td><td><code>stateBlochSubstitution</code></td><td>Bloch derivative substitution used before the transport integral</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>transportIntegral</code> / <code>transportIntegralCalculation</code></td><td><code>stateTransportIntegral</code></td><td>Two-parameter filled-band transport integral</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>transportFormula</code> / <code>printedFilledBandTransportFormulaFourFive</code></td><td><code>retainPrintedTransportFormula</code></td><td>Literal occupied-band curvature formula with <code>i/(2 pi)</code>, <code>T</code>, and <code>2 pi/L</code></td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>topologyCalculation</code> / <code>topologicalIndexInterpretationCalculation</code></td><td><code>supplyTopologicalIndexCalculation</code></td><td>Chern, singularity-sum, contour, and node-flux interpretation contract</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>chernCalculation</code> / <code>blochAndChernCalculation</code></td><td><code>calculateBlochChernReading</code></td><td>Bloch substitution, transport integral, and Chern reading</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>nodeCalculation</code> / <code>singularityAndNodeFluxCalculation</code></td><td><code>calculateNodeFluxReading</code></td><td>Singularity sum, contour continuation, and node flux</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>topologyResult</code> / <code>topologicalInterpretation</code></td><td><code>deriveTopologyResult</code></td><td>Equivalent topological index readings</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>competingSetup</code> / <code>competingPeriodSetup</code></td><td><code>stateCompetingSetup</code></td><td>Competing periods with gap open for all phases</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>phaseInteger</code> / <code>phaseShiftIntegerCalculation</code></td><td><code>calculatePhaseInteger</code></td><td>Integer transport under a unit phase shift</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>translationRelation</code> / <code>commensurateTranslationCalculation</code></td><td><code>calculateTranslationRelation</code></td><td>Commensurate whole-translation relation</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>gapClosure</code> / <code>gapClosureQualification</code></td><td><code>retainGapClosureQualification</code></td><td>Gap closure permits phase-dependent index</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>halfInteger</code> / <code>singleCrossingHalfIntegerQualification</code></td><td><code>retainHalfIntegerQualification</code></td><td>Single level crossing can give half-integer transfer</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>incommensurateExpectation</code> / <code>incommensurateContinuityExpectation</code></td><td><code>stateIncommensurateExpectation</code></td><td>Continuity extension to incommensurate periods</td><td>Intermediate · author expectation</td></tr>
+          <tr><td><code>competingResult</code> / <code>competingPeriodClassification</code></td><td><code>deriveCompetingResult</code></td><td>Complete competing-period classification</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>typeAScope</code> / <code>typeASolitonScope</code></td><td><code>stateTypeAScope</code></td><td>Alternating type-(a) solitons, unconstrained charge</td><td>Intermediate · physical principle</td></tr>
+          <tr><td><code>typeBSetup</code> / <code>typeBSolitonSetup</code></td><td><code>stateTypeBSetup</code></td><td>Repeatable type-(b) soliton periodic array</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>solitonTranslations</code> / <code>solitonTranslationCalculations</code></td><td><code>calculateSolitonTranslations</code></td><td>Integer whole-system and relative translations</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>prangeCalculation</code> / <code>prangeChargeCalculation</code></td><td><code>calculatePrangeRelation</code></td><td>Soliton charge relation and fractional-charge condition</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>solitonResult</code> / <code>solitonChargeResult</code></td><td><code>deriveSolitonResult</code></td><td>Scoped type-(a)/type-(b) soliton conclusion</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>completeResult</code> / <code>completePaperResult</code></td><td><code>deriveCompleteResult</code></td><td>Conjunction of all component results</td><td>Main · paper derivation</td></tr>
+        </tbody></table>
+
+        <h3>All twenty-two primary theorems</h3>
+        <p><strong>Shared transport realization and grounding.</strong> <code>adiabatic_cycle_transport_model_retains_paper_semantics</code>, <code>infinite_filled_band_setup_realizes_shared_setup</code>, <code>paper_inputs_make_shared_transport_route_applicable</code>, <code>filled_band_source_inputs_realize_structural_adiabatic_cycle_transport</code>, <code>infinite_filled_band_cycle_establishes_quantized_particle_transport</code>, <code>infinite_filled_band_cycle_exhibits_nonvacuous_shared_quantized_transport</code>, <code>established_particle_transport_realizes_every_shared_claim</code>, <code>thouless_inputs_realize_selected_adiabatic_cycle_transport_setup</code>, <code>transport_model_inputs_establish_theory_model_grounding</code>, <code>paper_routes_establish_grounded_quantized_particle_transport</code>, and <code>grounded_particle_transport_transfers_every_shared_claim</code>. The named setup adapter grounds the exact infinite filled-band cycle setup without using the following, transport, index, correspondence, or quantization outputs; the source-sensitive path runs the raw current/integral/Chern route, while the established result stores direct outputs and reconstructs its implication-valued compatibility route.</p>
+
+        <p><strong>Paper-local current, torus, topology, competing-period, soliton, and complete-result theorems.</strong> <code>adiabatic_current_calculation_retains_printed_equation_two_seven</code>, <code>periodic_potential_setup_establishes_adiabatic_current_formulas</code>, <code>explicit_torus_example_excludes_general_finite_torus_quantization</code>, <code>transport_integral_calculation_retains_printed_equation_four_five</code>, <code>quantized_transport_and_section_iv_calculations_establish_topological_readings</code>, <code>competing_period_inputs_establish_gap_classification</code>, <code>transport_and_soliton_inputs_establish_charge_calculation</code>, and <code>independent_routes_establish_complete_thouless_result</code>.</p>
+
+        <p><strong>Five countermodels and scope theorems.</strong> <code>named_filled_band_current_does_not_supply_equation_two_seven</code>, <code>named_filled_band_transport_integral_does_not_supply_equation_four_five</code>, <code>finite_torus_adiabatic_transport_need_not_be_integer</code>, <code>gap_closure_does_not_preserve_one_phase_index</code>, and <code>type_a_alternation_does_not_quantize_soliton_charge</code>.</p>
+
+        <h3>Coverage and source-map audits</h3>
+        <p><code>every_source_claim_has_semantics</code> covers all thirty-two claims. The seven route certificates are <code>adiabatic_current_formula_route_is_semantically_realized</code>, <code>finite_torus_transfer_route_is_semantically_realized</code>, <code>infinite_filled_band_quantization_route_is_semantically_realized</code>, <code>topological_readings_route_is_semantically_realized</code>, <code>competing_period_route_is_semantically_realized</code>, <code>soliton_charge_route_is_semantically_realized</code>, and <code>complete_paper_route_is_semantically_realized</code>. <code>route_semantic_realization_is_exhaustive</code> covers all route constructors. Each route rebuilds nontrivial outputs with <code>certifyPremiseAwareStep</code> and <code>atomOfPremise</code>, rather than extracting an output from a route certificate that could ignore its declared predecessor map.</p>
+
+        <p>The source-structure checks are <code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, and <code>routes_have_exact_predecessor_graph</code>. The premise/dependency audits are <code>current_torus_infinite_and_topology_contracts_are_premise_free</code>, <code>competing_and_soliton_contracts_are_premise_free</code>, <code>early_result_steps_apply_exact_physical_predecessors</code>, and <code>late_result_steps_apply_exact_physical_predecessors</code>. The inherited-status audits are <code>torus_result_retains_controlled_approximation</code> and <code>competing_result_retains_author_expectation</code>.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p>The main conclusion is integer transport for the selected infinite periodic filled-band cycle. Finite-torus transport remains noninteger in the explicit controlled example. The topological, competing-period, and soliton routes require their own calculations. The incommensurate extension remains expectational, and type-(a) alternation does not constrain charge.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>D. J. Thouless, <em>Quantization of Particle Transport</em>, <em>Physical Review B</em> 27 (1983), 6083–6087.</p>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (32)</h3><p class="identifier-run"><code>adiabatic_cycle_transport_model_retains_paper_semantics</code>, <code>infinite_filled_band_setup_realizes_shared_setup</code>, <code>paper_inputs_make_shared_transport_route_applicable</code>, <code>infinite_filled_band_cycle_establishes_quantized_particle_transport</code>, <code>infinite_filled_band_cycle_exhibits_nonvacuous_shared_quantized_transport</code>, <code>established_particle_transport_realizes_every_shared_claim</code>, <code>thouless_inputs_realize_selected_adiabatic_cycle_transport_setup</code>, <code>transport_model_inputs_establish_theory_model_grounding</code>, <code>paper_routes_establish_grounded_quantized_particle_transport</code>, <code>grounded_particle_transport_transfers_every_shared_claim</code>, <code>adiabatic_current_calculation_retains_printed_equation_two_seven</code>, <code>transport_integral_calculation_retains_printed_equation_four_five</code>, <code>filled_band_source_inputs_realize_structural_adiabatic_cycle_transport</code>, <code>periodic_potential_setup_establishes_adiabatic_current_formulas</code>, <code>explicit_torus_example_excludes_general_finite_torus_quantization</code>, <code>quantized_transport_and_section_iv_calculations_establish_topological_readings</code>, <code>competing_period_inputs_establish_gap_classification</code>, <code>competing_period_classification_retains_inhabited_all_phase_gap</code>, <code>competing_period_gap_is_strictly_open_at_every_phase</code>, <code>competing_period_classification_retains_phase_independent_index</code>, <code>competing_period_classification_retains_printed_equation_five_three</code>, <code>competing_period_common_period_is_least_positive_common_multiple</code>, <code>transport_and_soliton_inputs_establish_charge_calculation</code>, <code>complete_result_retains_all_phase_gap_and_commensurate_relation</code>, <code>independent_routes_establish_complete_thouless_result</code>, <code>named_filled_band_current_does_not_supply_equation_two_seven</code>, <code>named_filled_band_transport_integral_does_not_supply_equation_four_five</code>, <code>finite_torus_adiabatic_transport_need_not_be_integer</code>, <code>selected_open_gap_does_not_supply_gap_at_every_phase</code>, <code>commensurate_integer_indices_do_not_supply_equation_five_three</code>, <code>gap_closure_does_not_preserve_one_phase_index</code>, <code>type_a_alternation_does_not_quantize_soliton_charge</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (13)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>competing_period_atom_retains_inhabited_all_phase_gap</code>, <code>competing_period_atom_retains_phase_independent_transport_index</code>, <code>competing_period_atom_retains_printed_equation_five_three</code>, <code>complete_result_atom_retains_all_phase_gap_and_commensurate_relation</code>, <code>adiabatic_current_formula_route_is_semantically_realized</code>, <code>finite_torus_transfer_route_is_semantically_realized</code>, <code>infinite_filled_band_quantization_route_is_semantically_realized</code>, <code>topological_readings_route_is_semantically_realized</code>, <code>competing_period_route_is_semantically_realized</code>, <code>soliton_charge_route_is_semantically_realized</code>, <code>complete_paper_route_is_semantically_realized</code>, <code>route_semantic_realization_is_exhaustive</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (10)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>current_torus_infinite_and_topology_contracts_are_premise_free</code>, <code>competing_and_soliton_contracts_are_premise_free</code>, <code>early_result_steps_apply_exact_physical_predecessors</code>, <code>late_result_steps_apply_exact_physical_predecessors</code>, <code>torus_result_retains_controlled_approximation</code>, <code>competing_result_retains_author_expectation</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (32)</h3><p class="identifier-run"><code>infiniteFilledBandSetup</code>, <code>adiabaticCurrentFormulaCalculation</code>, <code>printedFilledBandCurrentFormulaTwoSeven</code>, <code>adiabaticCurrentFormulaResult</code>, <code>finiteTorusWeakPotentialExample</code>, <code>finiteTorusNonquantizationCalculation</code>, <code>finiteTorusNonquantizationResult</code>, <code>bandGapAdiabaticFollowingCalculation</code>, <code>filledBandIntegratedTransportCalculation</code>, <code>chernIntegerIndexCalculation</code>, <code>particleIndexCorrespondenceCalculation</code>, <code>quantizedParticleTransport</code>, <code>blochSubstitutionCalculation</code>, <code>transportIntegralCalculation</code>, <code>printedFilledBandTransportFormulaFourFive</code>, <code>topologicalIndexInterpretationCalculation</code>, <code>blochAndChernCalculation</code>, <code>singularityAndNodeFluxCalculation</code>, <code>topologicalInterpretation</code>, <code>competingPeriodSetup</code>, <code>phaseShiftIntegerCalculation</code>, <code>commensurateTranslationCalculation</code>, <code>gapClosureQualification</code>, <code>singleCrossingHalfIntegerQualification</code>, <code>incommensurateContinuityExpectation</code>, <code>competingPeriodClassification</code>, <code>typeASolitonScope</code>, <code>typeBSolitonSetup</code>, <code>solitonTranslationCalculations</code>, <code>prangeChargeCalculation</code>, <code>solitonChargeResult</code>, <code>completePaperResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (32)</h3><p class="identifier-run"><code>infiniteSetup</code>, <code>currentCalculation</code>, <code>currentFormula</code>, <code>currentResult</code>, <code>torusExample</code>, <code>torusCalculation</code>, <code>torusResult</code>, <code>followingCalculation</code>, <code>transportCalculation</code>, <code>indexCalculation</code>, <code>correspondenceCalculation</code>, <code>quantizedTransport</code>, <code>blochSubstitution</code>, <code>transportIntegral</code>, <code>transportFormula</code>, <code>topologyCalculation</code>, <code>chernCalculation</code>, <code>nodeCalculation</code>, <code>topologyResult</code>, <code>competingSetup</code>, <code>phaseInteger</code>, <code>translationRelation</code>, <code>gapClosure</code>, <code>halfInteger</code>, <code>incommensurateExpectation</code>, <code>competingResult</code>, <code>typeAScope</code>, <code>typeBSetup</code>, <code>solitonTranslations</code>, <code>prangeCalculation</code>, <code>solitonResult</code>, <code>completeResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (32)</h3><p class="identifier-run"><code>stateInfiniteSetup</code>, <code>calculateAdiabaticCurrents</code>, <code>retainPrintedCurrentFormula</code>, <code>deriveCurrentResult</code>, <code>stateTorusExample</code>, <code>calculateTorusTransfer</code>, <code>deriveTorusResult</code>, <code>calculateBandFollowing</code>, <code>calculateFilledBandTransport</code>, <code>calculateChernIndex</code>, <code>calculateParticleCorrespondence</code>, <code>deriveQuantizedTransport</code>, <code>stateBlochSubstitution</code>, <code>stateTransportIntegral</code>, <code>retainPrintedTransportFormula</code>, <code>supplyTopologicalIndexCalculation</code>, <code>calculateBlochChernReading</code>, <code>calculateNodeFluxReading</code>, <code>deriveTopologyResult</code>, <code>stateCompetingSetup</code>, <code>calculatePhaseInteger</code>, <code>calculateTranslationRelation</code>, <code>retainGapClosureQualification</code>, <code>retainHalfIntegerQualification</code>, <code>stateIncommensurateExpectation</code>, <code>deriveCompetingResult</code>, <code>stateTypeAScope</code>, <code>stateTypeBSetup</code>, <code>calculateSolitonTranslations</code>, <code>calculatePrangeRelation</code>, <code>deriveSolitonResult</code>, <code>deriveCompleteResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (7)</h3><p class="identifier-run"><code>adiabaticCurrentFormulas</code>, <code>finiteTorusTransfer</code>, <code>infiniteFilledBandQuantization</code>, <code>topologicalReadings</code>, <code>competingPeriods</code>, <code>solitonCharges</code>, <code>completePaper</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (7)</h3><p class="identifier-run"><code>adiabaticExpansionAndCurrent</code>, <code>continuouslyVariableFiniteTransfer</code>, <code>integerInfinitePeriodicTransport</code>, <code>chernSingularityAndNodeInterpretation</code>, <code>gapClassificationByPhaseTransport</code>, <code>constrainedSolitonCharge</code>, <code>completeScopedArgument</code></p></div>
+      </section>
+    </section>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="adiabaticCurrentFormulas">
+        <h3 data-route-field="identifier"><code>adiabaticCurrentFormulas</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>adiabaticExpansionAndCurrent</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateInfiniteSetup</code>, <code>calculateAdiabaticCurrents</code>, <code>retainPrintedCurrentFormula</code>, <code>deriveCurrentResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>infiniteSetup</code>, <code>currentResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="finiteTorusTransfer">
+        <h3 data-route-field="identifier"><code>finiteTorusTransfer</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>continuouslyVariableFiniteTransfer</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateTorusExample</code>, <code>calculateTorusTransfer</code>, <code>deriveTorusResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>torusResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="infiniteFilledBandQuantization">
+        <h3 data-route-field="identifier"><code>infiniteFilledBandQuantization</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>integerInfinitePeriodicTransport</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>adiabaticCurrentFormulas</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateBandFollowing</code>, <code>calculateFilledBandTransport</code>, <code>calculateChernIndex</code>, <code>calculateParticleCorrespondence</code>, <code>deriveQuantizedTransport</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>quantizedTransport</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="topologicalReadings">
+        <h3 data-route-field="identifier"><code>topologicalReadings</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>chernSingularityAndNodeInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>infiniteFilledBandQuantization</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateBlochSubstitution</code>, <code>stateTransportIntegral</code>, <code>retainPrintedTransportFormula</code>, <code>supplyTopologicalIndexCalculation</code>, <code>calculateBlochChernReading</code>, <code>calculateNodeFluxReading</code>, <code>deriveTopologyResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>topologyResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="competingPeriods">
+        <h3 data-route-field="identifier"><code>competingPeriods</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>gapClassificationByPhaseTransport</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCompetingSetup</code>, <code>calculatePhaseInteger</code>, <code>calculateTranslationRelation</code>, <code>retainGapClosureQualification</code>, <code>retainHalfIntegerQualification</code>, <code>stateIncommensurateExpectation</code>, <code>deriveCompetingResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>competingResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="solitonCharges">
+        <h3 data-route-field="identifier"><code>solitonCharges</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>constrainedSolitonCharge</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>infiniteFilledBandQuantization</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateTypeAScope</code>, <code>stateTypeBSetup</code>, <code>calculateSolitonTranslations</code>, <code>calculatePrangeRelation</code>, <code>deriveSolitonResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>solitonResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completePaper">
+        <h3 data-route-field="identifier"><code>completePaper</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completeScopedArgument</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>adiabaticCurrentFormulas</code>, <code>finiteTorusTransfer</code>, <code>infiniteFilledBandQuantization</code>, <code>topologicalReadings</code>, <code>competingPeriods</code>, <code>solitonCharges</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>deriveCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition preserves seven routes, thirty-two claims and sourced steps, the finite/infinite distinction, the explicit equation-(2.7) current formula, the full filled-band quantization chain, the explicit equation-(4.5) curvature integral, three topological readings, competing-period gap and crossing qualifications, expectational incommensurate extension, scoped soliton-charge result, shared-model grounding, and all five countermodels.<div class="footer-files"><a href="../../PhysicsLogic/Papers/ThoulessTransport1983.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/ThoulessTransport1983/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/ThoulessTransport1983/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-infinite-setup","label":"Setup: infinite filled bands","terms":["infinite filled-band setup","infinite periodic system","filled isolated bands","infinite filled-band regime"]},
+      {"target":"concept-current","label":"Calculation: adiabatic currents","terms":["adiabatic current formulas","current-formula route","first-order current density","Green-function current"]},
+      {"target":"concept-torus","label":"Counterexample: finite torus","terms":["finite-torus nonquantization","finite-torus counterexample","finite-torus transfer","moving weak potential"]},
+      {"target":"concept-following","label":"Calculation: band following","terms":["band-gap adiabatic following","adiabatic following","sector remains isolated"]},
+      {"target":"concept-transport","label":"Result: integer particle transport","terms":["quantized particle transport","integer particle transport","infinite filled-band quantization","integer transport"]},
+      {"target":"concept-correspondence","label":"Bridge: particle/index","terms":["particle–index correspondence","particle-index correspondence","transported particle units","index with particle number"]},
+      {"target":"concept-chern","label":"Reading: first Chern class","terms":["first-Chern reading","first Chern class","Chern-index calculation","Chern class"]},
+      {"target":"concept-node","label":"Reading: nodes and singularities","terms":["singularity and node-flux readings","phase-singularity sum","net node flux","wavefunction-node flux"]},
+      {"target":"concept-competing","label":"Application: competing periods","terms":["competing-period classification","competing periods","phase-shifted one-dimensional potential","commensurate relation"]},
+      {"target":"concept-gap-closure","label":"Scope: gap closure","terms":["gap-closing qualification","gap closes","single level crossing","half-integer transfer"]},
+      {"target":"concept-incommensurate","label":"Expectation: incommensurate limit","terms":["incommensurate continuity expectation","incommensurate extension","incommensurate periods"]},
+      {"target":"concept-type-a","label":"Soliton: type (a)","terms":["type-(a) soliton","type-(a) solitons","type-(a) unconstrained"]},
+      {"target":"concept-type-b","label":"Soliton: type (b)","terms":["type-(b) soliton","type-(b) solitons","repeatable type-(b)"]},
+      {"target":"concept-prange","label":"Calculation: Prange relation","terms":["Prange charge relation","fractional charge condition","net chain charge"]},
+      {"target":"concept-shared","label":"Reuse: adiabatic-cycle model","terms":["shared adiabatic-cycle model","shared transport model","reusable adiabatic-cycle model"]},
+      {"target":"concept-grounding","label":"Meaning: theory/model grounding","terms":["theory/model grounding","theory-model grounding","selected infinite periodic world"]},
+      {"target":"eq-torus","label":"Equation 1: finite nonquantization","terms":["varies continuously","not generally an integer"]},
+      {"target":"eq-quantized","label":"Equation 2: integer pump","terms":["one-particle transport unit","integer topological index"]},
+      {"target":"eq-topology","label":"Equation 3: topological readings","terms":["signed singularity-sum reading","transported particles equals"]},
+      {"target":"eq-competing","label":"Equation 4: period classification","terms":["unit phase-shift transport","whole-potential translation"]},
+      {"target":"eq-soliton","label":"Equation 5: soliton scope","terms":["two integer translations","charge unconstrained"]},
+      {"target":"eq-complete","label":"Equation 6: complete result","terms":["complete scoped Thouless result","all six component results"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Laughlin's 1981 quantized Hall-conductivity paper.">
+  <title>Quantized Hall Conductivity in Two Dimensions — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 104</span></div>
+      <p class="kicker">Formal reconstruction · Hall ribbon closed into a loop, mobility gap, localized and extended sectors, current as flux-energy derivative, ideal Landau-gauge calculation, dirty interacting adiabatic following, one-flux-quantum gauge return, integer edge transfer, quantized bulk conductance, reversible edge pump, open tunneling and geometry effects, and speculative thermal error</p>
+      <h1>Quantized Hall Conductivity in Two Dimensions</h1>
+      <p class="subtitle">How a closed gauge-flux cycle quantizes transferred charge in a dirty interacting Hall ribbon and how a separate bridge turns that transfer into conductance</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> R. B. Laughlin</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.LaughlinHall1981</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">A two-dimensional ribbon is bent into a loop and threaded by a normal magnetic field. Disorder broadens Landau levels into extended bands with localized tails, and the local Fermi level lies everywhere in a mobility gap. The loop current is related to the adiabatic flux derivative of total energy; localized states change only by gauge phase and carry no loop current, whereas extended states retain long-range phase coherence. A separate ideal noninteracting Landau-gauge calculation shifts state centers, changes energy linearly with flux, and recovers equation (11): DeltaPhi = hc/e and I = cneV/DeltaPhi = ne^2 V/h. The dirty interacting theorem does not inherit that integer: a many-body mobility gap permits adiabatic following, current integration gives charge transfer between edges, and exact gauge return restricts the transferred electron number to some integer that may differ from the ideal value or vanish. A charge-index correspondence gives transferred charge = integer × electron-charge unit. Only after a current-to-conductance calculation is added does the bulk Hall conductance become the explicit real value ne^2/h. Edge-gap collapse, local thermalization, equality of isothermal and bulk adiabatic derivatives, and a reversible edge pump preserve rather than independently prove the bulk law. Possible flux dependence, ring-versus-strip substitution, and tunneling remain open; thermal activation to the mobility edge is an author proposal, accompanied by a finite-resistance correction and explicitly speculative dominance claim.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">6 routes · 25 semantic claims · 25 sourced steps · 3 independent roots · 1 loop-current and phase-rigidity route · 1 independent ideal flux-transfer route · 1 dirty interacting quantization route carrying the formal main conclusion · 1 edge-equilibration route · 1 independent open/speculative error route · 1 six-result complete assessment · 1 grounded shared adiabatic-cycle transport adapter · 12 formal countermodels</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal reconstruction separates the clean one-particle example from the dirty interacting argument. The clean calculation shows how a one-flux-quantum cycle shifts state centers and transfers an integer number of electrons. The interacting theorem instead starts from a loop geometry, disorder, a mobility gap, slow flux insertion, and gauge return.</p>
+        <p>The mobility gap blocks quasiparticle excitation and permits the selected many-body sector to be followed adiabatically. Integrated transport and the gauge-return index are separate calculations; a further correspondence identifies transferred charge with integer electron units. Quantized charge transfer is therefore established before Hall conductance. The latter additionally needs current as an energy derivative and the real-valued equation-(11) chain from DeltaPhi = hc/e to I = ne^2 V/h.</p>
+        <p>Edges thermalize and act as a reversible pump without modifying the bulk quantization. The final assessment preserves unresolved flux, geometry, and tunneling effects and keeps the thermal-activation mechanism at the status of a proposal.</p>
+      </div>
+
+        <p class="source-discipline"><strong>Source discipline.</strong> Every statement below comes only from <code>LaughlinHall1981.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Landau-level algebra, flux differentiation, many-body adiabatic following, integrated transfer, integer gauge index, edge equilibration, and resistance correction remain named proposition-valued calculations. Equations (7)-(9) and (11) are explicit value relations in Lean; no external topological invariant or later formulation is added.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#loop-current">2 · Loop current</a><a href="#ideal-route">3 · Ideal route</a><a href="#dirty-route">4 · Dirty interacting route</a><a href="#conductance">5 · Conductance</a><a href="#edges">6 · Edges</a><a href="#errors">7 · Errors and scope</a><a href="#shared-semantics">8 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Integer charge transfer is earned before quantized conductance</h2></div>
+        <p class="lead dropcap">Three routes are independent roots: the loop-current setup, the ideal one-particle calculation, and the qualified error assessment. The dirty interacting route depends only on the loop route, then establishes quantized transfer and conductance through seven separate steps. Edge equilibration is downstream. The ideal route is evidence and calibration, not a premise of the interacting theorem.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-independent"><div class="route-node primary"><strong>Loop and mobility gap</strong><span>disordered ribbon · localized tails · extended states · current/phase rigidity</span></div><div class="route-node mode"><strong>Ideal flux transfer</strong><span>clean Hamiltonian · Landau gauge · state-center shift · ideal integer law</span></div><div class="route-node warning"><strong>Qualified errors</strong><span>three open effects · thermal proposal · resistance correction</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ loop branch only</div>
+          <div class="route-node entropy"><strong>Dirty interacting quantization</strong><span>adiabatic following · integrated charge · integer gauge return · electron-unit correspondence · conductance bridge</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ bulk law established</div>
+          <div class="route-node extension"><strong>Edge equilibration</strong><span>gap collapse · local thermalization · reversible pump · bulk accuracy preserved</span></div>
+          <figcaption id="route-caption">Figure 1. Five routes feed the complete-paper synthesis. The source-map main conclusion is quantized bulk Hall conductance inside the dirty interacting route.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Flux derivative to loop current and phase rigidity</td><td><span class="status deduction">paper calculation</span></td><td>Localized zero current and extended coherence are distinct outputs.</td></tr>
+          <tr><td>Ideal Hamiltonian to integer current law</td><td><span class="status deduction">clean noninteracting calculation</span></td><td>The result is not assumed by the dirty interacting route.</td></tr>
+          <tr><td>Mobility gap to adiabatic following</td><td><span class="status deduction">many-body calculation</span></td><td>Following does not by itself calculate the integer transfer.</td></tr>
+          <tr><td>Gauge return to integer transfer</td><td><span class="status deduction">separate index calculation</span></td><td>The integer may differ from the ideal value or vanish.</td></tr>
+          <tr><td>Integer charge transfer to Hall conductance</td><td><span class="status deduction">current/conductance bridge</span></td><td>Quantized transfer alone is not yet a conductance theorem.</td></tr>
+          <tr><td>Edge equilibration to preserved accuracy</td><td><span class="status deduction">downstream edge calculation</span></td><td>Edges preserve rather than originate bulk quantization.</td></tr>
+          <tr><td>Thermal activation to dominant error</td><td><span class="status expectation">author proposal + calculation</span></td><td>Flux, geometry, and tunneling remain open; dominance remains speculative.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="loop-current">
+        <div class="section-head"><span class="section-number">02</span><h2>The bulk setup combines loop geometry, disorder, and a mobility gap</h2></div>
+        <p class="lead">The selected two-dimensional ribbon is bent into a loop and threaded by a normal magnetic field. Disorder broadens the Landau levels; extended-state bands are separated by localized tails; the local Fermi level lies everywhere inside the selected mobility gap. A flux-dependent Hamiltonian family and a slow one-flux-quantum cycle are selected, and gauge return closes the cycle physically.</p>
+
+        <div class="equation" id="eq-loop-setup">
+          ribbon &rarr; loop + normal magnetic flux + disorder,
+          <br>
+          extended states separated by localized tails,
+          &nbsp; E<sub>F</sub> everywhere in mobility gap,
+          <br>
+          one-flux-quantum cycle slow and closed by gauge return.
+          <span class="condition"><code>LoopMobilityGapSetup</code>; Fig. 1, p. 5632</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The current calculation relates total loop current to the adiabatic flux derivative of total electronic energy. Localized states change only by a gauge phase and carry no loop current; extended states retain long-range phase coherence.</p>
+
+        <div class="equation" id="eq-current">
+          I<sub>loop</sub> = adiabatic flux derivative of E<sub>total</sub>,
+          <br>
+          localized sector: gauge-phase change only and I<sub>loop</sub> = 0,
+          <br>
+          extended sector: long-range phase coherence.
+          <span class="condition">equations (1)–(2); relation-level rendering</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>Localized zero current does not establish Hall quantization; one of the formal countermodels blocks exactly that inference.</p>
+      </section>
+
+      <section id="ideal-route">
+        <div class="section-head"><span class="section-number">03</span><h2>The ideal calculation demonstrates the mechanism without proving the disordered case</h2></div>
+        <p class="lead">The ideal route separately selects an isotropic effective-mass Hamiltonian, Landau gauge, and a clean noninteracting loop. A separate source-formula claim now retains Laughlin's selected state center, its vector-potential shift, and the equation-(9) energy before the remaining flux calculation returns the Hamiltonian family by gauge after one flux quantum and transfers an integer number of electrons between edges.</p>
+
+        <div class="equation" id="eq-ideal-transfer">
+          y<sub>0</sub> = &omega;<sub>c</sub><sup>-1</sup>(&hbar;k/m* - cE<sub>0</sub>/H<sub>0</sub>),
+          <br>
+          y<sub>0</sub> &rarr; y<sub>0</sub> - &Delta;A/H<sub>0</sub>,
+          <br>
+          &epsilon;<sub>n,k</sub> = (n + 1/2)&hbar;&omega;<sub>c</sub>
+          + eE<sub>0</sub>y<sub>0</sub>
+          + (m*/2)(cE<sub>0</sub>/H<sub>0</sub>)<sup>2</sup>
+          <br>
+          &Longrightarrow; &epsilon;<sub>shifted</sub>
+          = &epsilon;<sub>initial</sub> - eE<sub>0</sub>&Delta;A/H<sub>0</sub>.
+          <span class="condition"><code>SelectedIdealStateCenterEnergyFormulaAt</code>; equations (7)-(9), p. 5633</span>
+          <span class="eqno">(3a)</span>
+        </div>
+
+        <div class="equation" id="eq-ideal-cycle">
+          ideal Hamiltonian + one flux quantum
+          <br>
+          &Longrightarrow; state-center shift + linear energy change
+          + gauge return
+          <br>
+          &Longrightarrow; integer electron transfer
+          <br>
+          &Longrightarrow; DeltaPhi = hc/e,
+          &nbsp; I = cneV/DeltaPhi = ne<sup>2</sup>V/h.
+          <span class="condition">equations (3)-(11), pp. 5632-5633</span>
+          <span class="eqno">(3b)</span>
+        </div>
+
+        <div class="logic-note"><h3>Logical independence</h3><p>The dirty interacting route does not depend on this ideal certificate. Its integer is recalculated from mobility-gap adiabatic following and gauge return, and the source explicitly allows it to differ from the ideal value.</p></div>
+      </section>
+
+      <section id="dirty-route">
+        <div class="section-head"><span class="section-number">04</span><h2>The mobility gap protects adiabatic following; gauge return quantizes the transfer</h2></div>
+        <p class="lead">The many-body mobility gap excludes quasiparticle excitation during sufficiently slow flux insertion, so the selected sector can be followed adiabatically. This is only the first calculation.</p>
+
+        <div class="equation" id="eq-following">
+          selected sector isolated along slow closed flux cycle
+          &Longrightarrow; sector adiabatically followed.
+          <span class="condition"><code>MobilityGapAdiabaticFollowingCalculation</code></span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>A second calculation integrates the current and identifies charge transported between the two edges. A third uses exact gauge return after one flux quantum to calculate an integer electron-transfer index. A fourth identifies charge with that integer number of electron-charge units.</p>
+
+        <div class="equation conclusion" id="eq-quantized-transfer">
+          Q<sub>transferred</sub> = n e,
+          &nbsp; n &isin; integers,
+          <br>
+          where n may differ from the ideal value or equal zero.
+          <span class="condition">integrated transfer + gauge-return index + charge-index correspondence</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>A formal countermodel shows that the mobility-gap setup and adiabatic following do not supply this integer calculation by themselves.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Quantized adiabatic-cycle charge transfer</span><span class="status deduction">five explicit setup and calculation inputs</span></div><p>The paper-local route independently realizes the shared adiabatic-cycle transport theorem: closed gauge cycle, isolated sector, slow following, integrated transport, integer index, and transport/index-unit correspondence. It also projects to the direct nonvacuous proposition where those route outputs hold together on one selected model.</p><span class="source-anchor"><code>dirty_interacting_flux_cycle_establishes_quantized_charge_transfer</code> · <code>dirty_interacting_flux_cycle_exhibits_nonvacuous_shared_quantized_transport</code> · <code>dirty_interacting_quantization_route_is_semantically_realized</code></span></div>
+
+        <p><code>flux_insertion_source_inputs_realize_structural_adiabatic_cycle_transport</code> gives the stronger provenance-sensitive account. Its typed source derivation retains the current/phase-rigidity calculation, the ideal Landau-gauge flux calculation, and the dirty interacting mobility-gap extension from the two original pages. It runs the raw shared route and explains integer-unit charge transport without consuming the completed quantization result. The ideal calculation is therefore retained as part of the original explanatory derivation even though the minimal reusable dirty-route theorem can be stated from five shared inputs.</p>
+      </section>
+
+      <section id="conductance">
+        <div class="section-head"><span class="section-number">05</span><h2>A separate bridge converts integer charge pumping into Hall conductance</h2></div>
+        <p class="lead">The current/conductance bridge combines established quantized transport with current as an energy derivative, the integer Hall-current law, and the edge potential drop. The current law is now formula-level in Lean: it retains positive h, c, and electron-charge magnitude, DeltaPhi = hc/e, and the first displayed equation-(11) current form; a checked algebraic theorem derives the ne<sup>2</sup>V/h form. Only then does the bulk conductance acquire the integer coefficient.</p>
+
+        <div class="equation conclusion" id="eq-conductance">
+          Q = n e
+          + DeltaPhi = hc/e
+          + I = cneV/DeltaPhi = ne<sup>2</sup>V/h
+          <br>
+          &Longrightarrow; &sigma;<sub>xy</sub> = ne<sup>2</sup>/h.
+          <span class="condition"><code>hallConductanceQuantizedAt</code> is an explicit real equality; equation (11)</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Dirty interacting Hall quantization</span><span class="status deduction">quantized transfer + current bridge</span></div><p>The theorem keeps charge-transfer quantization and conductance quantization as different propositions connected by a named calculation. <code>equation_eleven_flux_quantum_rewrites_current_coefficient</code> derives the ne<sup>2</sup>V/h current form from DeltaPhi = hc/e, and <code>equation_eleven_current_law_uses_quantized_conductance_coefficient</code> checks that the selected conductance value is exactly the coefficient multiplying the edge voltage.</p><span class="source-anchor"><code>equation_eleven_flux_quantum_rewrites_current_coefficient</code> · <code>equation_eleven_current_law_uses_quantized_conductance_coefficient</code> · <code>dirty_interacting_quantized_transfer_yields_quantized_hall_conductance</code></span></div>
+      </section>
+
+      <section id="edges">
+        <div class="section-head"><span class="section-number">06</span><h2>Gapless edges equilibrate while preserving the bulk law</h2></div>
+        <p class="lead">At an edge the effective gap collapses and injected particles thermalize to the local Fermi level. A supplied calculation identifies the isothermal flux derivative with the bulk adiabatic derivative and makes slow flux insertion a reversible pump between edge Fermi levels.</p>
+
+        <div class="equation" id="eq-edge-pump">
+          edge gap collapse + local thermalization
+          + isothermal derivative = bulk adiabatic derivative
+          <br>
+          &Longrightarrow; reversible edge-to-edge pump
+          + edge effects preserve bulk quantization.
+          <span class="condition"><code>EstablishedEdgeAssessment</code>; p. 5633</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>The route consumes the already quantized conductance. It does not independently establish the bulk result.</p>
+      </section>
+
+      <section id="errors">
+        <div class="section-head"><span class="section-number">07</span><h2>The final paragraph keeps open effects, a thermal proposal, and a correction calculation distinct</h2></div>
+        <p class="lead">Three effects remain explicitly unresolved: possible flux dependence, replacing the usual strip by the ring geometry, and tunneling. Bulk quantization does not close the tunneling question.</p>
+
+        <div class="equation" id="eq-open-effects">
+          flux dependence = open,
+          &nbsp; ring/strip substitution = open,
+          <br>
+          tunneling effects = open.
+          <span class="condition">three open obligations</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>Thermal activation to the mobility edge is proposed as the physically important error source. The finite normal resistance of activated carriers and the corresponding Hall-resistance correction are calculated, but the claim that this is the dominant error remains speculative.</p>
+
+        <div class="equation" id="eq-thermal-error">
+          thermal activation to mobility edge
+          &Longrightarrow; finite normal resistance
+          &Longrightarrow; calculated Hall-resistance correction,
+          <br>
+          but dominant-error status = speculative.
+          <span class="condition">equation (12); author expectation retained</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-complete">
+          complete paper result
+          = current/phase rigidity + ideal transfer
+          + dirty interacting transfer
+          <br>
+          + quantized conductance + edge assessment + qualified errors.
+          <span class="condition">six-result complete synthesis</span>
+          <span class="eqno">(10)</span>
+        </div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">08</span><h2>The dirty bulk realizes a grounded shared adiabatic-cycle transport model</h2></div>
+        <p class="lead">The adapter selects the Hall description, loop system, flux-Hamiltonian family, parameter space, one-flux-quantum cycle, mobility-gap sector, transferred charge, electron charge unit, integer index, and bulk regime.</p>
+
+        <div class="equation" id="eq-shared-cycle">
+          valid closed physical cycle + selected sector isolated along cycle
+          + cycle slow enough
+          <br>
+          &Longrightarrow; adiabatic following
+          + integrated transport
+          + integer cycle index
+          <br>
+          + transported amount = index × unit.
+          <span class="condition">shared <code>AdiabaticCycleTransportQuantization</code> route</span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <p>The established local transfer retains the selected setup and direct outputs and realizes every shared claim, including nonvacuous quantized transport; its implication-valued route is reconstructed from those outputs. The named <code>laughlin_loop_inputs_realize_selected_adiabatic_cycle_transport_setup</code> adapter separately grounds the exact loop/mobility-gap setup, without consuming following, transport, index, correspondence, or quantization outputs. Grounding additionally requires that gauge-invariant quantum transport use this model, that it represent the selected Hall ribbon, and that generic claims transfer to theory and world.</p>
+
+        <div class="logic-note"><h3>Scope of reuse</h3><p>The shared adapter ends at integer transported charge. Current as an energy derivative, ideal calibration, Hall conductance, edge thermodynamics, and qualified errors remain paper-local.</p></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-loop" data-concept-definition><h3>Loop mobility-gap setup</h3><p>The disordered Hall ribbon, localized tails, extended sectors, local Fermi level, flux family, closed gauge cycle, and slow insertion.</p><span class="source-anchor"><code>LoopMobilityGapSetup</code></span></article>
+          <article class="concept-entry" id="concept-rigidity" data-concept-definition><h3>Current and phase rigidity</h3><p>The flux-energy derivative current, zero localized-sector current, gauge-phase response, and coherent extended sector.</p><span class="source-anchor"><code>EstablishedCurrentPhaseRigidity</code></span></article>
+          <article class="concept-entry" id="concept-ideal" data-concept-definition><h3>Ideal flux-transfer route</h3><p>The clean effective-mass route retains equations (7)-(9) as selected center and energy values before yielding an ideal integer Hall-current law.</p><span class="source-anchor"><code>SelectedIdealStateCenterEnergyFormulaAt</code> · <code>EstablishedIdealFluxTransfer</code></span></article>
+          <article class="concept-entry" id="concept-following" data-concept-definition><h3>Mobility-gap adiabatic following</h3><p>The many-body calculation excluding quasiparticle excitation during the slow cycle.</p><span class="source-anchor"><code>MobilityGapAdiabaticFollowingCalculation</code></span></article>
+          <article class="concept-entry" id="concept-transfer" data-concept-definition><h3>Integer charge transfer</h3><p>Integrated edge-to-edge charge identified with an integer number of electron-charge units by gauge return.</p><span class="source-anchor"><code>dirty_interacting_flux_cycle_establishes_quantized_charge_transfer</code></span></article>
+          <article class="concept-entry" id="concept-conductance" data-concept-definition><h3>Quantized Hall conductance</h3><p>The integer charge-transfer result converted to an integer multiple of the conductance quantum by the current law.</p><span class="source-anchor"><code>QuantizedTransferToHallConductanceCalculation</code></span></article>
+          <article class="concept-entry" id="concept-edge" data-concept-definition><h3>Reversible edge pump</h3><p>The edge-gap collapse, thermalization, derivative equivalence, and preservation of bulk quantization.</p><span class="source-anchor"><code>EstablishedEdgeAssessment</code></span></article>
+          <article class="concept-entry" id="concept-errors" data-concept-definition><h3>Qualified error assessment</h3><p>Three open effects, a thermal-activation proposal, resistance calculation, and speculative dominance claim.</p><span class="source-anchor"><code>QualifiedErrorAssessment</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared adiabatic-cycle model</h3><p>The reusable closed-cycle, isolated-sector, slow-following, integrated-transport, integer-index semantics.</p><span class="source-anchor"><code>sharedTransportModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, non-implications, and provenance</h2></div>
+        <p>The source map declares six routes, twenty-five claims, and twenty-five sourced steps. Coverage interprets every atom through the Hall-transport framework, certifies every route, and proves exhaustive coverage. Quantized Hall conductance is the main conclusion.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared outputs</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Current and phase rigidity</td><td>—</td><td>Loop setup, energy-derivative current, localized/extended distinction</td><td><span class="status deduction">bulk calculation</span></td></tr>
+          <tr><td>Ideal flux transfer</td><td>—</td><td>Equations (7)-(9), clean state shift, gauge return, integer transfer, current law</td><td><span class="status deduction">ideal calculation</span></td></tr>
+          <tr><td>Dirty interacting quantization</td><td>Current/phase rigidity</td><td>Integer charge transfer and quantized Hall conductance</td><td><span class="status deduction">formal main route</span></td></tr>
+          <tr><td>Edge equilibration</td><td>Dirty interacting quantization</td><td>Reversible pump and preserved bulk accuracy</td><td><span class="status deduction">downstream assessment</span></td></tr>
+          <tr><td>Qualified errors</td><td>—</td><td>Three open issues, thermal proposal, resistance correction, speculation</td><td><span class="status expectation">open + expected</span></td></tr>
+          <tr><td>Complete paper</td><td>All five routes</td><td>Six-result complete conjunction</td><td><span class="status open">scoped synthesis</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Current/phase rigidity · <code>current_and_phase_rigidity_route_is_semantically_realized</code></summary><div>Requires the full loop setup and current calculation; certifies one of three root routes.</div></details>
+        <details><summary>Ideal transfer · <code>ideal_flux_transfer_route_is_semantically_realized</code></summary><div>Requires ideal validity, Hamiltonian selection, the selected equations-(7)-(9) source formula, and the remaining Landau-gauge flux calculation; independent of disorder.</div></details>
+        <details><summary>Dirty interacting route · <code>dirty_interacting_quantization_route_is_semantically_realized</code></summary><div>Consumes the loop/current certificate and separately certifies following, transport, integer index, charge correspondence, current bridge, and conductance.</div></details>
+        <details><summary>Edge equilibration · <code>edge_equilibration_route_is_semantically_realized</code></summary><div>Consumes quantized conductance and supplies edge gap, thermalization, derivative equivalence, and pump calculation.</div></details>
+        <details><summary>Qualified errors · <code>qualified_error_route_is_semantically_realized</code></summary><div>Independently certifies all three open obligations, thermal author expectation, correction calculation, and speculative scope.</div></details>
+        <details><summary>Complete paper · <code>complete_paper_route_is_semantically_realized</code></summary><div>Consumes all five certificates and checks the complete conjunction.</div></details>
+
+        <h3>Five formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>A bare integer-multiple label.</td><td>The real Hall-conductance value ne<sup>2</sup>/h.</td><td><code>integer_label_does_not_supply_hall_conductance_formula</code></td></tr>
+          <tr><td>A named Landau-gauge state shift.</td><td>The printed equations (7)-(9) and their linear-energy consequence.</td><td><code>named_landau_gauge_shift_does_not_supply_equations_seven_through_nine</code></td></tr>
+          <tr><td>Mobility-gap setup and adiabatic following</td><td>The integer transfer calculation</td><td><code>mobility_gap_setup_and_following_do_not_supply_integer_transfer</code></td></tr>
+          <tr><td>Bulk Hall quantization</td><td>Closure of the tunneling question</td><td><code>bulk_quantization_does_not_close_tunneling_scope</code></td></tr>
+          <tr><td>Zero current in localized states</td><td>Hall-conductance quantization</td><td><code>localized_zero_current_does_not_establish_hall_quantization</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify graph structure. <code>every_source_claim_has_semantics</code> covers all twenty-five claims, and <code>route_semantic_realization_is_exhaustive</code> covers all six routes. Dedicated audits preserve both open-obligation and author-expectation status in the error result. The shared transport adapter establishes and grounds integer cycle transport without silently adding conductance or edge conclusions.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>R. B. Laughlin, <em>Quantized Hall Conductivity in Two Dimensions</em>, Physical Review B 23 (1981), 5632–5633.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (41)</h3>
+            <p class="identifier-run"><code>equation_eight_and_nine_make_energy_shift_linear</code><span aria-hidden="true"> · </span><code>source_formula_retains_equations_seven_through_nine_and_linear_shift</code><span aria-hidden="true"> · </span><code>named_landau_gauge_shift_does_not_supply_equations_seven_through_nine</code><span aria-hidden="true"> · </span><code>equation_twelve_and_reduction_determine_signed_hall_deficit</code><span aria-hidden="true"> · </span><code>original_equation_twelve_has_a_physical_nonzero_witness</code><span aria-hidden="true"> · </span><code>finite_normal_resistance_and_hall_deficit_do_not_supply_equation_twelve</code><span aria-hidden="true"> · </span><code>equation_twelve_magnitude_does_not_determine_the_source_deficit_sign</code><span aria-hidden="true"> · </span><code>selected_hall_correction_retains_equation_twelve_and_negative_deficit</code><span aria-hidden="true"> · </span><code>selected_ideal_state_center_energy_formula_retains_equations_seven_through_nine</code><span aria-hidden="true"> · </span><code>equation_eleven_flux_quantum_rewrites_current_coefficient</code><span aria-hidden="true"> · </span><code>equation_eleven_current_law_uses_quantized_conductance_coefficient</code><span aria-hidden="true"> · </span><code>adiabatic_cycle_transport_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>loop_mobility_gap_setup_realizes_shared_setup</code><span aria-hidden="true"> · </span><code>paper_inputs_make_shared_transport_route_applicable</code><span aria-hidden="true"> · </span><code>dirty_interacting_flux_cycle_establishes_quantized_charge_transfer</code><span aria-hidden="true"> · </span><code>dirty_interacting_flux_cycle_exhibits_nonvacuous_shared_quantized_transport</code><span aria-hidden="true"> · </span><code>established_flux_transport_realizes_every_shared_claim</code><span aria-hidden="true"> · </span><code>laughlin_loop_inputs_realize_selected_adiabatic_cycle_transport_setup</code><span aria-hidden="true"> · </span><code>transport_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>paper_routes_establish_grounded_quantized_charge_transfer</code><span aria-hidden="true"> · </span><code>grounded_flux_transport_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>loop_setup_establishes_current_phase_rigidity</code><span aria-hidden="true"> · </span><code>flux_insertion_source_inputs_realize_structural_adiabatic_cycle_transport</code><span aria-hidden="true"> · </span><code>ideal_hamiltonian_and_flux_calculation_establish_equation_11</code><span aria-hidden="true"> · </span><code>ideal_result_realizes_protected_hall_source_calculation</code><span aria-hidden="true"> · </span><code>dirty_interacting_quantized_transfer_yields_quantized_hall_conductance</code><span aria-hidden="true"> · </span><code>dirty_interacting_calculations_realize_protected_hall_bridge</code><span aria-hidden="true"> · </span><code>ideal_to_dirty_hall_quantization_transfers_as_property</code><span aria-hidden="true"> · </span><code>ideal_and_bulk_setups_with_protected_bridge_establish_quantized_conductance</code><span aria-hidden="true"> · </span><code>edge_thermodynamics_preserves_bulk_quantization</code><span aria-hidden="true"> · </span><code>qualified_error_assessment_retains_printed_signed_resistance_law</code><span aria-hidden="true"> · </span><code>independent_routes_establish_complete_laughlin_result</code><span aria-hidden="true"> · </span><code>mobility_gap_does_not_require_a_density_of_states_gap</code><span aria-hidden="true"> · </span><code>exact_gauge_return_does_not_preserve_the_ideal_hall_integer</code><span aria-hidden="true"> · </span><code>allowed_dirty_integer_transfer_need_not_be_nonzero</code><span aria-hidden="true"> · </span><code>edge_thermalization_does_not_generate_a_hall_quantization_error</code><span aria-hidden="true"> · </span><code>finite_resistance_correction_does_not_establish_thermal_error_dominance</code><span aria-hidden="true"> · </span><code>integer_label_does_not_supply_hall_conductance_formula</code><span aria-hidden="true"> · </span><code>mobility_gap_setup_and_following_do_not_supply_integer_transfer</code><span aria-hidden="true"> · </span><code>bulk_quantization_does_not_close_tunneling_scope</code><span aria-hidden="true"> · </span><code>localized_zero_current_does_not_establish_hall_quantization</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (9)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>current_and_phase_rigidity_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>ideal_flux_transfer_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>dirty_interacting_quantization_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>edge_equilibration_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>qualified_error_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_paper_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (10)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>independent_input_steps_are_premise_free</code><span aria-hidden="true"> · </span><code>calculation_and_bridge_contracts_are_premise_free</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>error_result_retains_open_obligations</code><span aria-hidden="true"> · </span><code>error_result_retains_author_expectation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (25)</h3>
+            <p class="identifier-run"><code>loopMobilityGapSetup</code><span aria-hidden="true"> · </span><code>currentPhaseRigidityCalculation</code><span aria-hidden="true"> · </span><code>currentPhaseRigidityResult</code><span aria-hidden="true"> · </span><code>idealHamiltonianSetup</code><span aria-hidden="true"> · </span><code>idealStateCenterEnergySourceFormula</code><span aria-hidden="true"> · </span><code>idealFluxTransferCalculation</code><span aria-hidden="true"> · </span><code>idealFluxTransferResult</code><span aria-hidden="true"> · </span><code>mobilityGapAdiabaticFollowingCalculation</code><span aria-hidden="true"> · </span><code>integratedChargeTransferCalculation</code><span aria-hidden="true"> · </span><code>gaugeReturnIntegerTransferCalculation</code><span aria-hidden="true"> · </span><code>chargeIndexCorrespondenceCalculation</code><span aria-hidden="true"> · </span><code>quantizedChargeTransfer</code><span aria-hidden="true"> · </span><code>currentToConductanceBridge</code><span aria-hidden="true"> · </span><code>protectedHallQuantizationBridge</code><span aria-hidden="true"> · </span><code>quantizedHallConductance</code><span aria-hidden="true"> · </span><code>edgeThermodynamicInputs</code><span aria-hidden="true"> · </span><code>edgeEquilibrationCalculation</code><span aria-hidden="true"> · </span><code>edgeAssessment</code><span aria-hidden="true"> · </span><code>fluxDependenceOpen</code><span aria-hidden="true"> · </span><code>ringStripSubstitutionOpen</code><span aria-hidden="true"> · </span><code>tunnelingEffectsOpen</code><span aria-hidden="true"> · </span><code>thermalActivationProposal</code><span aria-hidden="true"> · </span><code>resistanceCorrectionCalculation</code><span aria-hidden="true"> · </span><code>qualifiedErrorAssessment</code><span aria-hidden="true"> · </span><code>completePaperResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (25)</h3>
+            <p class="identifier-run"><code>loopSetup</code><span aria-hidden="true"> · </span><code>currentCalculation</code><span aria-hidden="true"> · </span><code>currentResult</code><span aria-hidden="true"> · </span><code>idealSetup</code><span aria-hidden="true"> · </span><code>idealStateCenterEnergyFormula</code><span aria-hidden="true"> · </span><code>idealCalculation</code><span aria-hidden="true"> · </span><code>idealResult</code><span aria-hidden="true"> · </span><code>followingCalculation</code><span aria-hidden="true"> · </span><code>transportCalculation</code><span aria-hidden="true"> · </span><code>indexCalculation</code><span aria-hidden="true"> · </span><code>correspondenceCalculation</code><span aria-hidden="true"> · </span><code>quantizedTransfer</code><span aria-hidden="true"> · </span><code>conductanceBridge</code><span aria-hidden="true"> · </span><code>protectedBridge</code><span aria-hidden="true"> · </span><code>quantizedConductance</code><span aria-hidden="true"> · </span><code>edgeInputs</code><span aria-hidden="true"> · </span><code>edgeCalculation</code><span aria-hidden="true"> · </span><code>edgeResult</code><span aria-hidden="true"> · </span><code>fluxOpen</code><span aria-hidden="true"> · </span><code>geometryOpen</code><span aria-hidden="true"> · </span><code>tunnelingOpen</code><span aria-hidden="true"> · </span><code>thermalProposal</code><span aria-hidden="true"> · </span><code>correctionCalculation</code><span aria-hidden="true"> · </span><code>errorResult</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (25)</h3>
+            <p class="identifier-run"><code>stateLoopSetup</code><span aria-hidden="true"> · </span><code>calculateCurrentPhaseRigidity</code><span aria-hidden="true"> · </span><code>deriveCurrentResult</code><span aria-hidden="true"> · </span><code>stateIdealSetup</code><span aria-hidden="true"> · </span><code>retainIdealStateCenterEnergySourceFormula</code><span aria-hidden="true"> · </span><code>calculateIdealFluxTransfer</code><span aria-hidden="true"> · </span><code>deriveIdealResult</code><span aria-hidden="true"> · </span><code>calculateAdiabaticFollowing</code><span aria-hidden="true"> · </span><code>calculateIntegratedTransfer</code><span aria-hidden="true"> · </span><code>calculateIntegerTransfer</code><span aria-hidden="true"> · </span><code>calculateChargeCorrespondence</code><span aria-hidden="true"> · </span><code>deriveQuantizedTransfer</code><span aria-hidden="true"> · </span><code>supplyConductanceBridge</code><span aria-hidden="true"> · </span><code>realizeProtectedHallBridge</code><span aria-hidden="true"> · </span><code>deriveQuantizedConductance</code><span aria-hidden="true"> · </span><code>stateEdgeInputs</code><span aria-hidden="true"> · </span><code>calculateEdgeEquilibration</code><span aria-hidden="true"> · </span><code>deriveEdgeResult</code><span aria-hidden="true"> · </span><code>retainFluxOpen</code><span aria-hidden="true"> · </span><code>retainGeometryOpen</code><span aria-hidden="true"> · </span><code>retainTunnelingOpen</code><span aria-hidden="true"> · </span><code>stateThermalProposal</code><span aria-hidden="true"> · </span><code>calculateResistanceCorrection</code><span aria-hidden="true"> · </span><code>deriveErrorResult</code><span aria-hidden="true"> · </span><code>deriveCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (6)</h3>
+            <p class="identifier-run"><code>currentAndPhaseRigidity</code><span aria-hidden="true"> · </span><code>idealFluxTransfer</code><span aria-hidden="true"> · </span><code>dirtyInteractingQuantization</code><span aria-hidden="true"> · </span><code>edgeEquilibration</code><span aria-hidden="true"> · </span><code>qualifiedErrors</code><span aria-hidden="true"> · </span><code>completePaper</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (6)</h3>
+            <p class="identifier-run"><code>currentFromEnergyAndPhaseCoherence</code><span aria-hidden="true"> · </span><code>idealGaugeReturnTransfer</code><span aria-hidden="true"> · </span><code>mobilityGapGaugeQuantization</code><span aria-hidden="true"> · </span><code>reversibleEdgePump</code><span aria-hidden="true"> · </span><code>openAndThermalErrorAssessment</code><span aria-hidden="true"> · </span><code>completeScopedArgument</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="currentAndPhaseRigidity">
+        <h3 data-route-field="identifier"><code>currentAndPhaseRigidity</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>currentFromEnergyAndPhaseCoherence</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateLoopSetup</code>, <code>calculateCurrentPhaseRigidity</code>, <code>deriveCurrentResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>loopSetup</code>, <code>currentResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="idealFluxTransfer">
+        <h3 data-route-field="identifier"><code>idealFluxTransfer</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>idealGaugeReturnTransfer</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateIdealSetup</code>, <code>retainIdealStateCenterEnergySourceFormula</code>, <code>calculateIdealFluxTransfer</code>, <code>deriveIdealResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>idealSetup</code>, <code>idealStateCenterEnergyFormula</code>, <code>idealResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="dirtyInteractingQuantization">
+        <h3 data-route-field="identifier"><code>dirtyInteractingQuantization</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>mobilityGapGaugeQuantization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>currentAndPhaseRigidity</code>, <code>idealFluxTransfer</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateAdiabaticFollowing</code>, <code>calculateIntegratedTransfer</code>, <code>calculateIntegerTransfer</code>, <code>calculateChargeCorrespondence</code>, <code>deriveQuantizedTransfer</code>, <code>supplyConductanceBridge</code>, <code>realizeProtectedHallBridge</code>, <code>deriveQuantizedConductance</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>quantizedTransfer</code>, <code>protectedBridge</code>, <code>quantizedConductance</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="edgeEquilibration">
+        <h3 data-route-field="identifier"><code>edgeEquilibration</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>reversibleEdgePump</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>dirtyInteractingQuantization</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateEdgeInputs</code>, <code>calculateEdgeEquilibration</code>, <code>deriveEdgeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>edgeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="qualifiedErrors">
+        <h3 data-route-field="identifier"><code>qualifiedErrors</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>openAndThermalErrorAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>retainFluxOpen</code>, <code>retainGeometryOpen</code>, <code>retainTunnelingOpen</code>, <code>stateThermalProposal</code>, <code>calculateResistanceCorrection</code>, <code>deriveErrorResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>errorResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completePaper">
+        <h3 data-route-field="identifier"><code>completePaper</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completeScopedArgument</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>currentAndPhaseRigidity</code>, <code>idealFluxTransfer</code>, <code>dirtyInteractingQuantization</code>, <code>edgeEquilibration</code>, <code>qualifiedErrors</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>deriveCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving six routes, twenty-five claims, three independent roots, the ideal/interacting distinction, explicit equations-(7)-(9) state-center and energy formulas, integer charge-transfer chain, explicit equation-(11) current and ne<sup>2</sup>/h conductance formulas, separate conductance bridge, reversible edge assessment, three open effects, speculative thermal dominance, one grounded shared cycle-transport model, and five formal countermodels.<div class="footer-files"><a href="../../PhysicsLogic/Papers/LaughlinHall1981.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/LaughlinHall1981/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/LaughlinHall1981/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-loop","label":"Setup: loop and mobility gap","terms":["loop mobility-gap setup","loop and mobility gap","Hall ribbon","mobility gap","localized tails"]},
+      {"target":"concept-rigidity","label":"Current: phase rigidity","terms":["current and phase rigidity","energy-derivative current","localized zero current","extended-sector coherence"]},
+      {"target":"concept-ideal","label":"Calibration: ideal flux transfer","terms":["ideal flux-transfer route","ideal flux transfer","clean noninteracting","Landau-gauge calculation","ideal integer law"]},
+      {"target":"concept-following","label":"Bulk: adiabatic following","terms":["mobility-gap adiabatic following","adiabatic following","many-body mobility gap","sector followed"]},
+      {"target":"concept-transfer","label":"Transport: integer charge","terms":["integer charge transfer","quantized charge transfer","integer gauge-return index","charge-index correspondence"]},
+      {"target":"concept-conductance","label":"Main result: Hall conductance","terms":["quantized Hall conductance","Hall conductance","current/conductance bridge","conductance quantum"]},
+      {"target":"concept-edge","label":"Boundary: reversible edge pump","terms":["reversible edge pump","edge equilibration","edge-gap collapse","edge thermalization"]},
+      {"target":"concept-errors","label":"Scope: error assessment","terms":["qualified error assessment","thermal activation","flux dependence","ring-versus-strip","tunneling","speculative dominance"]},
+      {"target":"concept-shared","label":"Shared semantics: closed cycle","terms":["shared adiabatic-cycle model","adiabatic-cycle transport","shared transport adapter","closed-cycle"]},
+      {"target":"eq-loop-setup","label":"Equation 1: bulk setup","terms":["normal magnetic flux","Fermi level everywhere","one-flux-quantum cycle"]},
+      {"target":"eq-current","label":"Equation 2: loop current","terms":["flux derivative of total energy","gauge-phase change"]},
+      {"target":"eq-ideal-transfer","label":"Equation 3a: state-center formulas","terms":["state-center shift","linear energy change","equations (7)-(9)"]},
+      {"target":"eq-ideal-cycle","label":"Equation 3b: clean mechanism","terms":["one flux quantum","ideal integer law"]},
+      {"target":"eq-following","label":"Equation 4: protected sector","terms":["sector isolated along cycle","slow closed flux cycle"]},
+      {"target":"eq-quantized-transfer","label":"Equation 5: integer charge","terms":["Qtransferred = n e","integer may vanish"]},
+      {"target":"eq-conductance","label":"Equation 6: integer conductance","terms":["σxy = n","edge potential difference"]},
+      {"target":"eq-edge-pump","label":"Equation 7: edge preservation","terms":["isothermal derivative","bulk adiabatic derivative","edge-to-edge pump"]},
+      {"target":"eq-open-effects","label":"Equation 8: unresolved effects","terms":["geometry open","tunneling open"]},
+      {"target":"eq-thermal-error","label":"Equation 9: thermal correction","terms":["finite normal resistance","Hall-resistance correction"]},
+      {"target":"eq-complete","label":"Equation 10: complete result","terms":["complete paper result","six-result"]},
+      {"target":"eq-shared-cycle","label":"Equation 11: shared transport chain","terms":["integrated transport","integer cycle index","index × unit"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

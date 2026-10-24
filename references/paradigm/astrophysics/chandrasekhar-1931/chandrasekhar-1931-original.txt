@@ -1,0 +1,108 @@
+193lApJ.
+
+
+
+
+                  THE MAXIMUM MASS OF IDEAL WHITE DWARFS
+                                         By S. CHANDRASEKHAR
+                                                    ABSTRACT
+              The theory of the polytropic gas spheres in conjunction with the equation of state
+           of a relativistically degenerate electron-gas leads to a unique value for the mass of a star
+           built on this model. This mass ( = 0.910) is interpreted as representing the upper
+           limit to the mass of an ideal white dwarf.
+             In a paper appearing in the Philosophical Magazine,1 the author
+           has considered the density of white dwarfs from the point of view of
+           the theory of the polytropic gas spheres, in conjunction with the
+           degenerate non-relativistic form of the Fermi-Dirac statistics. The
+           expression obtained for the density was
+
+                                                         / ]lf\ 2
+                                          p = 2.lÓ2Xl06X^—j ,                                      (l)
+
+
+           where M/O equals the mass of the star in units of the sun. This
+           formula was found to give a much better agreement with facts than
+           the theory of E. C. Stoner,2 based also on Fermi-Dirac statistics but
+           on uniform distribution of density in the star which is not quite jus-
+           tifiable.
+              In this note it is proposed to inquire as to what we are able to get
+           when we use the relativistic form of the Fermi-Dirac statistics for
+           the degenerate case (an approximation applicable if the number of
+           electrons per cubic centimeter is > 6 X1029). The pressure of such a
+           gas is given by (which can be shown to be rigorously true)
+
+
+                                           P=             • he • n*/3 ,                            (2)
+
+
+           where h equals Planck’s constant, c equals velocity of light; and as
+
+
+                                                M=                                                 (3)
+                                                     Mff(i+/)     ’
+              1 ii. No. 70, 592, 1931.
+              2
+                  Philosophical Magazine, 7, 63, 1929.
+                                                         81
+
+
+
+
+              © American Astronomical Society • Provided by the NASA Astrophysics Data System
+82                              S. CHANDRASEKHAR
+
+¡jl equals the molecular weight, 2.5, for a fully ionized material,
+H equals the mass of hydrogen atom, and / equals the ratio of
+number of ions to number of electrons, a factor usually negligible.
+Or, putting in the numerical values,
+
+                                     P = Kp4/3 ,                            (4)
+
+where K equals 3.619X1014. We can now immediately apply the
+theory of polytropic gas spheres for the equation of state given by
+(4), where for the exponent 7 we have
+
+                                 4      i 1 4
+                             7 = - or ii— n
+                                            = - or n='i .
+                                 3            3
+
+We have therefore the relation1
+
+                                    /GMV        (4K)3
+                                    \ Af' /      47rG ’
+or
+                                  Af = i.822Xio33 ,
+                                                                            (5)
+                                     = .910 (nearly)
+
+As we have derived this mass for the star under ideal conditions of
+extreme degeneracy, we can regard 1.822 X1033 as the maximum mass
+of an ideal white dwarf. This can be compared with the earlier esti-
+mate of Stoner2
+
+                                  Afmax=2.2Xl033 ,                          (6)
+
+based again on uniform density distribution. The “agreement” be-
+tween the accurate working out, based on the theory of the poly-
+tropes, and the cruder form of the theory is rather surprising in view
+of the fact that in the corresponding non-relativistic case the devia-
+tions were rather serious.
+     Trinity College
+        Cambridge
+    November 12, 1930
+     T
+      A. S. Eddington, Internal Constitution of Stars, p. 83, eq. (57.3.)
+     2
+      Philosophical Magazine, 9, 944, 1930.
+
+
+
+
+                                         AUG 2 2 1931
+
+
+
+
+     © American Astronomical Society • Provided by the NASA Astrophysics Data System
+

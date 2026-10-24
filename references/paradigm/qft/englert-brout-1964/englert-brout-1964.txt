@@ -1,0 +1,188 @@
+VOLUME   13, NUMBER 9            PHYSICAL REVIEW LETTERS                                           31 AUGUST 1964
+
+  *Work supported in part by the U. S. Atomic Energy      (1962). They predict a branching ratio for decay mode
+Commission and in part by the Graduate School from        (1) of -10~.
+funds supplied by the %isconsin Alumni Research             6N. P. Samios, Phys. Rev. 121, 275 (1961).
+Foundation.                                                 ~The best previously reported estimate comes from
+  ~R. Feynman and M. Gell-Mann, Phys. Rev. 109,           the limit on K2 —  p + p . The 90% confidence level is
+13 (1958).                                                )g&p)2&10 (g& — „(t: M. Barton, K. Lande, L. M. Leder-
+  2T. D. Lee and C. N. Yang, Phys. Rev. 119, 1410         man, and %illiam Chinowsky, Ann. Phys. {N.Y. ) 5,
+{1960);S. B. Treiman, Nuovo Cimento 15, 916 (1960).       156 (1958). The absence of the decay mode p+ —    e++e+
+  3S. Okubo and R. E. Marshak, Nuovo Cimento 28,          +e is not a good test for the existence of neutral cur-
+56 {1963);Y. Ne'eman, Nuovo Cimento 27, 922 {1963).       rents since this decay mode may be absolutely forbid-
+  4Estimates of the rate for X+-7l++e++e due to in-       den by conservation of muon number: G. Feinberg
+duced neutral currents have been calculated by several    and L. M. Lederman, Ann. Rev. Nucl. Sci. 13, 465
+authors. For a list of previous references see Mirza A.   {1963).
+Baqi B6g, Phys. Rev. 132, 426 {1963).                       S. N. Biswas and S. K. Bose, Phys. Rev. Letters
+  5M. Baker and S. Glashow, Nuovo Cimento 25, 857         12, 176 (1964).
+
+
+
+
+                 BROKEN SYMMETRY AND THE MASS OF GAUGE VECTOR MESONS*
+                                          F. Englert and R. Brout
+                   Faculte des Sciences, Universite Libre de Bruxelles, Bruxelles, Belgium
+                                           (Received 26 June 1964)
+
+   It is of interest to inquire whether gauge             those vector mesons which are coupled to cur-
+vector mesons acquire mass through interac-               rents that "rotate" the original vacuum are the
+tion'; by a gauge vector meson we mean a                  ones which acquire mass [see Eq. (6)].
+Yang-Mills field' associated with the extension             ~e shall then examine a particular model
+of a Lie group from global to local symmetry.             based on chirality invariance which may have a
+The importance of this problem resides in the             more fundamental significance. Here we begin
+possibility that strong-interaction physics orig-         with a chirality-invariant  Lagrangian and intro-
+inates from massive gauge fields related to a             duce both vector and pseudovector gauge fields,
+system of conserved currents. ' In this note,             thereby guaranteeing invariance under both local
+we shall show that in certain cases vector                phase and local y, -phase transformations.   In
+mesons do indeed acquire mass when the vac-               this model the gauge fields themselves may break
+uum is degenerate with respect to a compact               the y, invariance leading to a mass for the orig-
+Lie group.                                                inal Fermi field. ~e shall show in this case
+   Theories with degenerate vacuum (broken                that the pseudovector field acquires mass.
+symmetry) have been the subject of intensive                In the last paragraph we sketch a simple
+study since their inception by Nambu. ' ' A               argument which renders these results reason-
+characteristic feature of such theories is the            able.
+possible existence of zero-mass bosons which                 (1) Lest the simplicity of the argument be
+tend to restore the symmetry. 'y' We shall                shrouded in a cloud of indices, we first con-
+show that it is precisely these singularities             sider a one-parameter Abelian group, repre-
+which maintain   the gauge invariance of the              senting, for example, the phase transformation
+theory, despite the fact that the vector meson            of a charged boson; we then present the general-
+acquires mass.                                            ization to an arbitrary compact Lie group.
+   ~e shall first treat the case where the orig-             The interaction between the y and the A
+                                                                                                      &
+inal fields are a set of bosons qA which trans-           fields is
+form as a basis for a representation of a com-
+                                                                 H.       =ieA y~8 y-e'y*yA    A         '
+pact Lie group. This example should be con-                         int       p.   p,         p,    p,
+sidered as a rather general phenomenological
+model. As such, we shall not study the par-               where y =(y, +iy, )/v2. We shall break the
+ticular mechanism by which the symmetry is                symmetry by fixing &y) e0 in the vacuum, with
+broken but simply assume that such a mech-                the phase chosen for convenience such that
+anism exists. A calculation performed in low-             &V) =&q ') =&q, )/~2.
+est order perturbation theory indicates that                %'e shall assume that the application of the
+
+                                                                                                              321
+Vor. UMz 13, NUMBER 9                               PHYSICAL RKVIKW LKTTKRS                                                       31 AUGUsT 1964
+
+
+theorem of Goldstone, Salam, and Weinbergv                                  x&yBi) is, in the lowest order,
+is straightforward and thus that the propagator
+of the field cp„which is "orthogonal" to cp„
+has a pole at q = 0 which is not isolated.
+                                                                                                           ' AB'&8"               AC'&C'
+                                                                                                                           g2
+  We calculate the vacuum polarization loop                                                     A    8' C'
+H     for the field A in lowest order pertur-                                                                         (&q')T & &p))
+bation theory about the self-consistent vacuum.
+We take into consideration only the broken-sym-                                                               (2n)'         q'
+metry diagrams (Fig. I). The conventional                                   With A the coupling constant of the Yang-Mills
+terms do not lead to a mass in this approxi-                                field, the same calculation as before yields
+mation if gauge invariance is carefully main-
+tained. One evaluates directly                                                                  a         .     4 2
+                                                                                      rl            (q)=-i(2x) ~ (&q)T' T &q))
+                                                                                                                       a a
+                                                                                           PV
+  II    (q) = (2x)~ie'[g                 &pl)'-(q   q   /q')&yI)']    (2)
+                                                                                                                            2
+Here we have used for the propagator                          of y2                                     xg       -q    q   q],
+the value [i/(2w)']/q2; the fact that the re-
+normalization constant is 1 is consistent with                              giving a value for the mass
+our approximation.                   '
+                        We then note that Eq. (2)
+both maintains gauge invariance (II q = 0)
+                                       P, V V                                                       u a '=-(&q»& 0 TQ &q»).
+and causes the A field to acquire a mass
+
+                       4 =e &p)            ~
+                                                                              (2) Consider the interaction                 Hamiltonian
+
+  We have not yet constructed a proof in arbi-
+trary order; however, the similar appearance of                                        H. =-qgy y $8 -egy gA
+                                                                                        int    p. 5 p.
+higher order graphs leads one to surmise the
+general truth of the theorem.                                               where A and 8 are vector and pseudovector
+   Consider now, in general, a set of boson-field                           gauge fields. The vector field causes attraction
+operators yA (which we may always choose to be                              whereas the pseudovector leads to repulsion be-
+Hermitian) and the associated Yang-Mills field                              tween particle and antiparticle.   For a suitable
+Aa ) &. The Lagrangian is invariant under the
+transf or mation'0                                                                   "
+                                                                            choice of e and g there exists, as in Johnson's
+                                                                            model, a broken-symmetry       solution correspond-
+                                                                            ing to an arbitrary mass m for the g field fixing
+                                                                            the scale of the problem. Thus the fermion
+        '&          =~ A' '"" AB'8                                          propagator          S(p) is
+       6A           =Qc b e (x)cacb A
+                           c
+                                            +s e (x),                              s-'(P) =yP-z(P) =yP[l-z, (P')]-z, (P'),                      (8)
+            a, p,                     b, p,   p. a
+                                                                            with
+ where cabc are the structure constants of a com-                                                         z, (p') wo
+ pact Lie group and Ta Ag the antisymmetric
+ generators of the group in the representation de-                          and
+ fined by the pg.                                                                           m[I-Z, (m')]-Z, (m') = O.
+    Suppose that in the vacuum &yBi)to for some
+ 8' Then th.e propagator of QA BiTn ABIpA
+                                                                              We define the gauage-invariant                    current    4 5 by
+                                                                            using Johnson's method
+
+                                                                                       J = -glim/'(x+ ()y y p'(x),
+            (a)                                                                                           0
+ FIG. 1. Broken-symmetry diagram leading to a
+mass for the gauge field. Short-dashed line, (y&);
+long-dashed         line,            propagator; wavy line,                           y'(x) =exp[ —iJ            s)8 (y)dy       y ]g(x)
+                            fI()'2
+                                                               A& propa-
+gator. (a)-(2~)4ie g» (p&), (b)--(2~) ie {q&q„/q )
+                                                                            This gives for the polarization                tensor of the
+VOLUME         13, NUMBER 9                PHYSICAL REVIEW LETTERS                                        3 I AUGUST 1964
+
+
+pseudovector           field                                       troduced in the first place in order to extend the
+                                                                   symmetry group to transformations which were
+ll
+     /lV
+           '(q) =   rl',i TrjS(p-qq)r (p-qq; p+
+                      27                   v5
+                                                          qq)      different at various space-time points. Thus one
+                                                                   expects that when the group transformations be-
+                    xS(p+ k)y y5                                   come homogeneous in space-time, that is q-0,
+                                                                   no dynamical manifestation of these fields should
+                                                                   appear. This means that it should cost no energy
+                     -S(p)[aS-'(p}lap ]S(p)y ]d'p,          (10)   to create a Yang-Mills quantum at q = 0 and thus
+                                                                   the mass is zero. However, if we break gauge
+where the vertex function I 5 = y @5+A 5 satis-                    invariance of the first kind and still maintain
+fies the Nard identity'                                            gauge invariance of the second kind this reason-
+             (p-k p+k) =Z(p k)-y +y             Z(p    +4), (11)   ing is obviously incorrect. Indeed, in Fig. 1,
+                                                                   one sees that the A propagator connects to in-
+which for low q reads                                              termediate states, which are "rotated" vacua.
+                                                                    This is seen most clearly by writing (y, ) =([Qy, ])
+                                                                    where Q is the group generator. This effect can-
+            q I"     =q y y    [1-Z ]+2Z y
+                                                                    not vanish in the limit q-0.
+
+
+                           -2(qg )(y p )(aZ2/ap')y5.
+                                                                     «This work has been supported in part by the U. S.
+   The singularity in the longitudinal I'„5 vertex                 Air Force under grant No. AFEOAR 63-51 and moni-
+due to the broken-symmetry      term 2Z, y, in the                 tored by the European Office of Aerospace Research.
+Nard identity leads to a nonvanishing gauge-                          J. Schwinger, Phys. Rev. 125, 397 (1962).
+invariant II „'(q) in the limit q-0, while the                        C. N. Yang and R. L. Mills, Phys. Rev. 96, 191
+usual spurious "photon mass" drops because of                      (1954) .
+the second term in (10). The mass of the pseudo-                      J. J. Sakurai, Ann. Phys. (N. Y. ) 11, 1 (1960).
+vector field is roughly q m' as can be checked by                     Y. Nambu, Phys. Bev. Letters 4, 380 (1960).
+                                                                      Y. Nambu and G. Jona-Lasinio, Phys. Bev. 122,
+inserting into (10) the lowest approximation for                   345 (1961).
+I ~5 consistant with the %Vard identity.                              "Broken symmetry" has been extensively discussed
+   Thus, in this case the general feature of the                   by various authors in the Proceedings of the Seminar
+phenomenologica, l boson system survives. %e                       on Unified Theories of Elementary Particles, Univer-
+would like to emphasize that here the symmetry                     sity of Rochester, Rochester, New York, 1963 (unpub-
+is broken through the gauge fields themselves.                     lished).
+One might hope that such a feature is quite gen-                      J.  Goldstone, A. Salam, and S. steinberg, Phys.
+eral and is possibly instrumenta, l in the realiza-                Rev. 127, 965 (1962).
+tion of Sakurai's program. '
+                                                                       S. A. Bludman and A. Klein, Phys. Rev. 131, 2364
+                                                                   (1963) .
+   (2) We present below a simple argument which                        A. Klein, reference 6.
+indicates why the gauge vector field need not                          R. Utiyama, Phys. Rev. 101, 1597 (1956).
+have zero mass in the presence of broken sym-                        ' K. A. Johnson, reference 6.
+ metry. Let us recall that these fields were in-                       K. A. Johnson, reference 6.
+

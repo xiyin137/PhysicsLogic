@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of MacKinnon and Kramer's 1981 localization-scaling paper.">
+  <title>One-Parameter Scaling of Localization Length and Conductance — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 112</span></div>
+      <p class="kicker">Formal reconstruction · quasi-one-dimensional Anderson bars, end-to-end resolvent recursion, controlled finite-size data collapse, sampled two-dimensional localization, three-dimensional branch separation, Landauer-based conductance reconstruction, and qualified one-parameter scaling evidence</p>
+      <h1>One-Parameter Scaling of Localization Length and Conductance in Disordered Systems</h1>
+      <p class="subtitle">From controlled finite-bar recursion to dimension-dependent flow—within finite numerical and transport-assumption boundaries</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> A. MacKinnon and B. Kramer</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.MacKinnonKramer1981</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">A stabilized exact recursion with explicit variance and stopping control produces quantitatively controlled localization lengths for finite Anderson bars, without making finite extrapolation exact. The selected finite-bar result retains exact recursion and a separately stated negative decay normalization; the literal positive printed rate is kept as an incompatible comparison target. Over the reported two- and three-dimensional disorder and width ranges, a fitted disorder-only scale collapses the finite-size data onto dimension-dependent scaling functions whose shapes were not assumed beforehand; this is a controlled numerical collapse, not a proof of one-parameter scaling. The selected collapse retains both the equation-(3) equality and equation-(4) large-width approximation. The sampled two-dimensional lower branch contains only localized states for W at least 4 and leaves any unseen transition below that range. In three dimensions the fitted collapse separates localized and conducting branches and yields an estimated continuous Anderson transition with fitted, nonexact critical data. Exponential transmission, an imported Landauer relation, fixed aspect ratio, transmission-only conductance, and a dominant-channel assumption then support a reconstructed conductance beta flow retaining equations (5)-(9). Its numerical continuity, monotonicity, negative sampled two-dimensional flow, and single-variable behavior provide a posteriori evidence rather than microscopic or infinite-volume proof. All conclusions remain restricted to sampled and explicitly extrapolated regimes.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">8 routes · 23 semantic claims · 23 sourced steps · 1 independent finite-bar root · 1 finite-size-collapse route · 2 dimensional branches · 1 conditional conductance reconstruction · 1 a posteriori support route · 1 open-scope route · 1 complete assessment · 2 grounded shared model adapters · conditional paper-level theory/world transfer · 17 formal countermodels · 6 status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal reconstruction begins with a finite quasi-one-dimensional Anderson bar. The literal printed large-N rate is compared with the negative normalization for physical attenuation, while the inverse-resolvent matrices obey the exact slice recursion. Those equations are separated from the numerical stabilization, frequency check, variance estimate, stopping criterion, and finite extrapolation needed to obtain controlled data.</p>
+        <p>A numerical scale depending only on disorder collapses the sampled two- and three-dimensional finite-size data through <code>lambda(W,M)/M = f_d(lambda_infinity(W)/M)</code>. The selected conducting branch separately keeps the large-width approximation <code>lambda(W,M)/M ~ M/lambda_infinity(W)</code>. The lower two-dimensional branch is localized only over the sampled range. The three-dimensional data split into localized and conducting branches and support estimated critical values and exponents with stated errors. No critical datum is promoted to an exact theorem.</p>
+        <p>Conductance flow requires additional transport assumptions, including the Landauer relation. The selected route retains <code>T = exp(-2N/lambda)</code>, the large-conductance approximation, sigma(W) = 1/lambda_infinity(W), the logarithmic differential, and the beta-chain formula before smooth fitted beta functions support continuity, monotonicity, and a single scaling variable. The Lean semantics explicitly denies microscopic derivation and unconditional infinite-volume localization. The complete result is therefore a conjunction of controlled numerical outputs and their limitations, not an unqualified scaling theorem.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement below comes only from <code>MacKinnonKramer1981.lean</code>, <code>SourceMap.lean</code>, <code>Coverage.lean</code>, and <code>Fidelity.lean</code>. The Lean semantics retains literal equation (1) as a comparison target and a physical reconstruction of equations (1)-(9): separately interpreted negative decay normalization, exact matrix recursion, finite-size collapse, conducting asymptotic, transmission, large-conductance approximation, conductivity, logarithmic differential, and beta chain. The two source tildes remain explicit approximation relations rather than false equalities. The two-length and fixed-aspect chain rules are checked from actual fitted-function derivative inputs. Matrix algebra, numerical fitting, Landauer physics, and asymptotic applicability remain imported paper-local calculations; the rate-sign reconstruction is explicitly labeled.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#finite-bar">2 · Finite bar</a><a href="#resolvent-normalization">2a · Rate normalization</a><a href="#longitudinal-limits">2b · Limits and onset</a><a href="#collapse">3 · Data collapse</a><a href="#dimensional-branches">4 · Dimensional branches</a><a href="#conductance">5 · Conductance flow</a><a href="#actual-scale-flow">5a · Actual derivatives</a><a href="#support">6 · Numerical support</a><a href="#scope">7 · Scope and result</a><a href="#shared-semantics">8 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>One controlled numerical root feeds three branches and a scoped synthesis</h2></div>
+        <p class="lead dropcap">The route graph has one independent root: controlled finite-bar localization data. The finite-size collapse depends on that root. It then forks into a sampled two-dimensional localization result, a three-dimensional transition result, and a conductance reconstruction. The conductance branch supplies numerical scaling evidence. A scope route audits the finite-bar, collapse, dimensional, and support claims, and a final route assembles all outputs.</p>
+
+        <p>The shared framework now records why this numerical route explains its sampled dimensional-flow conclusion. A typed finite-size source derivation retains exact recursion in equation (2), a separate physical decay interpretation of equation (1), collapse in equation (3), branch separation in Figure 1, conductance reconstruction in equations (4)-(9), numerical beta support in Figure 2, and the finite-range scope. Executing those separately supplied components produces the sampled two-dimensional localized branch and three-dimensional unstable separator directly. The source-facing adapter accepts no terminal paper result, and the explanation assumes neither the completed scaling endpoint nor exact infinite-volume or critical data.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>Controlled finite-bar localization length</strong><span>Anderson bar · end-to-end resolvent · exact recursion · stabilization · error control · separate decay interpretation</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ sampled ranges and fitted scale change</div>
+          <div class="route-node entropy"><strong>One-parameter finite-size collapse</strong><span>2D and 3D scaling functions · no prior shape assumption · not a proof of the hypothesis</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ three dependent branches</div>
+          <div class="route-independent">
+            <div class="route-node mode"><strong>Sampled 2D branch</strong><span>finite large-width localization length · W ≥ 4 only</span></div>
+            <div class="route-node extension"><strong>3D transition branch</strong><span>localized/conducting separation · estimated critical data</span></div>
+            <div class="route-node warning"><strong>Conductance reconstruction</strong><span>transmission · imported Landauer relation · beta asymptotics</span></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ conductance branch only</div>
+          <div class="route-node entropy"><strong>A posteriori scaling support</strong><span>numerical continuity and monotonicity · negative sampled 2D flow · single variable</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ finite-range audit and assembly</div>
+          <div class="route-independent"><div class="route-node warning"><strong>Qualified scope</strong><span>finite precision · nonexhaustive ranges · nonunique extrapolation</span></div><div class="route-node primary"><strong>Complete scoped result</strong><span>all seven substantive outputs retained together</span></div></div>
+          <figcaption id="route-caption">Figure 1. Eight routes. The complete result is deliberately scoped; it includes rather than erases the negative and nonexact clauses.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Exact resolvent identity to finite-bar data</td><td><span class="status approximation">controlled numerical calculation and reconstructed rate interpretation</span></td><td>Stabilization, variance, stopping error, nonexact extrapolation, and the separate negative normalization remain explicit.</td></tr>
+          <tr><td>Raw finite-size data to collapse</td><td><span class="status approximation">controlled fit</span></td><td>The curve shape is not assumed, but collapse does not prove the scaling hypothesis.</td></tr>
+          <tr><td>Collapsed 2D lower branch to localization</td><td><span class="status approximation">sampled inference</span></td><td>The claim stops at W ≥ 4 and finite sampled widths.</td></tr>
+          <tr><td>3D branch separation to transition</td><td><span class="status approximation">fitted inference</span></td><td>Critical disorder and exponents carry error and are not exact.</td></tr>
+          <tr><td>Localization scaling to conductance flow</td><td><span class="status imported">imported Landauer bridge</span></td><td>Transmission, aspect-ratio, dependence, and channel assumptions are all required.</td></tr>
+          <tr><td>Numerical beta functions to scaling principles</td><td><span class="status interpretation">a posteriori evidence</span></td><td>No microscopic continuity proof or infinite-volume localization proof follows.</td></tr>
+          <tr><td>All numerical outputs to global claims</td><td><span class="status open">scope restriction</span></td><td>Ranges are not exhaustive and the fitted collapse need not be unique outside them.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="finite-bar">
+        <div class="section-head"><span class="section-number">02</span><h2>Localization length is extracted from an end-to-end resolvent with separate numerical control</h2></div>
+        <p class="lead">The selected system is a long quasi-one-dimensional bar built from the Anderson tight-binding model. Its longitudinal length is much larger than its transverse width. Diagonal disorder is rectangular with width W, nearest-neighbor hopping is normalized, transverse boundaries are periodic, and the bar is decomposed into slices.</p>
+
+        <div class="equation" id="eq-bar-setup">
+          Anderson bar: L much greater than M,
+          &nbsp; rectangular diagonal disorder W,
+          <br>
+          normalized nearest-neighbor hopping,
+          &nbsp; periodic transverse boundary,
+          &nbsp; sliced Hamiltonian.
+          <span class="condition"><code>FiniteBarSetup</code>; journal pp. 1546–1547</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The finite-bar localization length is related to transmission encoded by the resolvent connecting the first and last slices. Equation (2) supplies an exact inverse-resolvent recursion identity. The naive recursion is numerically unstable, so regular multiplication stabilizes it; varying the stabilization frequency checks accuracy. The physical sign of the defining rate is a separate reconstruction premise, audited below against literal equation (1).</p>
+
+        <div class="equation" id="eq-recursion-control">
+          A<sub>N</sub> = (E-H<sub>N</sub>)A<sub>N-1</sub> - A<sub>N-2</sub>;
+          <br>
+          regular stabilization + variance and stopping control + separate decay interpretation
+          ⇒ quantitatively controlled finite-bar localization length.
+          <span class="condition"><code>SelectedRecursionAlgebraPackageAt</code> · <code>ResolventDecayInterpretationAt</code>; exact equation (2) and an explicit physical reading of equation (1)</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>The result explicitly includes the negation that exact recursion makes finite extrapolation exact. Thus “exact” modifies the algebraic recursion identity, not every numerical or infinite-size conclusion.</p>
+
+        <div class="equation conclusion" id="eq-finite-bar-result">
+          exact recursion identity + stabilized computation + controlled relative error + separate decay interpretation,
+          <br>
+          but finite extrapolation remains nonexact.
+          <span class="condition"><code>EstablishedControlledFiniteBarLocalizationLength</code></span>
+          <span class="eqno">(3)</span>
+        </div>
+      </section>
+
+      <section id="resolvent-normalization">
+        <div class="section-head"><span class="section-number">02a</span><h2>The literal printed rate and physical attenuation have opposite signs</h2></div>
+        <p class="lead">The literal positive rate is retained for comparison, not assumed by the physical finite-bar route.</p>
+        <div class="equation" id="eq-resolvent-rate-signs">
+          rho<sub>N</sub> = Tr |G<sub>1N</sub>|<sup>2</sup> &gt; 0 for N &ge; 2,
+          &nbsp; q<sub>N</sub> = ln(rho<sub>N</sub>)/[2(N-1)].
+          <br>Literal equation (1): q<sub>N</sub> &rarr; +1/lambda.
+          <br>Physical decay interpretation: q<sub>N</sub> &rarr; -1/lambda, &nbsp; lambda &gt; 0.
+        </div>
+        <p>The negative decay normalization is a separate reconstructed premise, not an author-approved erratum. The selected length is a defining rate parameter, not an exact finite noisy estimate.</p>
+        <div class="equation" id="eq-resolvent-attenuation">
+          Positive lambda and positive rho<sub>N</sub>:
+          <br>q<sub>N</sub> &rarr; -1/lambda &rArr; rho<sub>N</sub> &rarr; 0;
+          <br>q<sub>N</sub> &rarr; +1/lambda &rArr; rho<sub>N</sub> &rarr; infinity.
+          <span class="condition">The two rates cannot describe the same positive-length kernel.</span>
+        </div>
+        <p>The full resolvent norm sequence is calibrated to the selected kernel, not just one finite value. The stabilized-recursion calculation supplies neither the normalization premise nor the finished attenuation claim. The physical result derives attenuation and separately rejects identifying its rate with literal equation (1).</p>
+        <p>Attenuation here holds at fixed disorder and transverse width, not in an unspecified infinite-volume limit. The shared spatial-decay adapter consumes this actual limiting behavior before the separately supplied sampled-branch interpretation establishes localization.</p>
+        <div class="equation" id="eq-resolvent-sign-controls">
+          a<sub>N</sub> = exp[-(N-1)], &nbsp; b<sub>N</sub> = exp[N-1], &nbsp; b<sub>N</sub>a<sub>N</sub> = 1.
+          <br>|a<sub>N</sub>|<sup>2</sup> = exp[-2(N-1)], &nbsp; q<sub>a,N</sub> = -1;
+          <br>|b<sub>N</sub>|<sup>2</sup> = exp[2(N-1)], &nbsp; q<sub>b,N</sub> = +1 &nbsp; for N &ge; 2.
+          <span class="condition">The decaying control has defining length 1; independently assigning length 2 fails its rate condition.</span>
+        </div>
+        <p>The complex-amplitude controls do not construct a microscopic Anderson Hamiltonian.</p>
+        <span class="source-anchor"><code>the_controlled_finite_bar_result_exhibits_actual_resolvent_decay</code> · <code>the_physical_finite_bar_result_rejects_the_literal_positive_rate</code> · <code>the_actual_decay_control_has_an_inhabited_positive_kernel</code> · <code>actual_decay_does_not_supply_an_independently_assigned_localization_length</code></span>
+      </section>
+
+      <section id="longitudinal-limits">
+        <div class="section-head"><span class="section-number">02b</span><h2>Fixed-width attenuation does not determine a fixed-aspect limit</h2></div>
+        <p class="lead">Fixed transverse width and fixed aspect ratio are different limiting prescriptions.</p>
+        <p>Widths and lengths in these diagnostics are lattice counts. The actual aspect ratio is N/M, with the displayed control evaluated at N/M = 100. The defining logarithmic rate still uses N-1, as in the preceding section. The first family is the squared norm of the complex amplitude exp[-(N-1)/M<sup>2</sup>].</p>
+        <div class="equation" id="eq-longitudinal-orders">
+          M = m + 1, &nbsp; N = rM, &nbsp; r = 100 in the control.
+          <br>&rho;(M,N) = exp[-2(N-1)/M<sup>2</sup>].
+          <br>For each fixed M: &rho;(M,N) &rarr; 0 as N &rarr; infinity;
+          <br>along N = 100M: &rho;(M,100M) &rarr; 1 as M &rarr; infinity.
+        </div>
+        <p>Uniform attenuation requires one longitudinal cutoff that works at every transverse width. The order of the quantifiers is essential: choosing a new cutoff after fixing each width is only pointwise control.</p>
+        <div class="equation conclusion" id="eq-uniform-longitudinal-tail">
+          For every epsilon &gt; 0, there exists N<sub>0</sub> such that
+          <br>for every M &ge; 1 and every N &ge; N<sub>0</sub>: |&rho;(M,N)| &lt; epsilon.
+          <br>This implies &rho;(M,rM) &rarr; 0 for every fixed positive integer r.
+        </div>
+        <p>This uniformity condition is sufficient, not asserted necessary for every fixed-aspect limit. A width-independent attenuating family satisfies it, so the sufficient condition is inhabited.</p>
+        <p>Equal asymptotic rates at each fixed width do not control how their onset varies with width. A second complex amplitude exp[-max(0,N-1-M<sup>2</sup>)] has positive squared norm at most 1. Its fixed-width tail has a width-dependent prefactor even though its defining localization length is always 1.</p>
+        <div class="equation" id="eq-common-rate-delayed-onset">
+          &eta;(M,N) = exp[-2 max(0,N-1-M<sup>2</sup>)], &nbsp; 0 &lt; &eta;(M,N) &le; 1.
+          <br>For every fixed M: ln(&eta;(M,N))/[2(N-1)] &rarr; -1 and &eta;(M,N) &rarr; 0.
+          <br>Nevertheless, &eta;(M,100M) &rarr; 1 as M &rarr; infinity.
+        </div>
+        <p>These diagnostics do not construct Anderson Hamiltonians or refute the paper's separately qualified conclusions. They replace an independently assigned proof-residual flag with actual functions and limits; attenuation is not itself a spectral localization theorem.</p>
+        <span class="source-anchor"><code>the_length_path_has_the_actual_selected_aspect</code> · <code>fixed_width_decay_does_not_imply_fixed_aspect_decay</code> · <code>uniform_width_control_supplies_fixed_aspect_attenuation</code> · <code>a_common_asymptotic_rate_does_not_supply_uniform_tail_control</code></span>
+      </section>
+
+      <section id="collapse">
+        <div class="section-head"><span class="section-number">03</span><h2>A disorder-only rescaling collapses the sampled data without proving the scaling hypothesis</h2></div>
+        <p class="lead">The selected two-dimensional data cover W = 4 to 15 and transverse widths M up to 32. The selected three-dimensional data cover W = 10 to 28 and M up to 7. Width-one periodic data are retained as dimension dependent.</p>
+
+        <div class="equation" id="eq-sampled-ranges">
+          2D: 4 ≤ W ≤ 15 and M ≤ 32,
+          <br>
+          3D: 10 ≤ W ≤ 28 and M ≤ 7.
+          <span class="condition"><code>SampledDataSetup</code>; journal p. 1547</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>A scale change depending only on disorder is introduced and chosen by minimizing the collapse variance. The raw finite-bar localization data then lie on separate two- and three-dimensional scaling functions. The width exponent is selected by the raw data, and no scaling-function shape is assumed before fitting.</p>
+
+        <div class="equation conclusion" id="eq-collapse">
+          lambda(W,M)/M = f<sub>d</sub>(lambda<sub>∞</sub>(W)/M),
+          <br>
+          W &lt; W<sub>c</sub> ⇒ lambda(W,M)/M ~ M/lambda<sub>∞</sub>(W) at large M;
+          <br>
+          disorder-only scale parameter chosen by variance minimization
+          ⇒ fitted 2D and 3D collapse.
+          <span class="condition"><code>SelectedFiniteSizeFormulaPackageAt</code> · <code>EstablishedOneParameterFiniteSizeCollapse</code>; Eqs. (3)–(4), Fig. 1</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>The result also states that the collapse does not prove one-parameter scaling. The formal countermodel <code>finite_size_collapse_does_not_prove_one_parameter_scaling</code> blocks that upgrade.</p>
+      </section>
+
+      <section id="dimensional-branches">
+        <div class="section-head"><span class="section-number">04</span><h2>The same collapse supports different, carefully bounded conclusions in two and three dimensions</h2></div>
+        <h3>Two dimensions: localization over the sampled range</h3>
+        <p>The two-dimensional scaling function is monotone on the lower branch. Its large-width interpretation gives a finite infinite-system localization length for the selected disorder values. No singularity is seen down to W = 4, and every sampled state is localized.</p>
+
+        <div class="equation conclusion" id="eq-two-dimensional">
+          monotone lower branch
+          + finite large-width localization length
+          + no observed singularity down to W = 4
+          <br>
+          ⇒ only localized states in the sampled 2D range;
+          any transition, if present, lies below W = 4.
+          <span class="condition"><code>EstablishedSampledTwoDimensionalLocalization</code>; journal pp. 1547–1548</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>The conclusion explicitly denies that all two-dimensional disorders have thereby been proved localized.</p>
+
+        <h3>Three dimensions: branch separation and fitted critical behavior</h3>
+        <p>The three-dimensional scaling curve has two branches separated by a singular value. The lower branch flows toward localization and the upper branch toward conduction. The numerical fit estimates the critical disorder, finds conductivity dropping continuously there, fits localization and conductivity exponents, and finds the exponents equal within the stated error.</p>
+
+        <div class="equation conclusion" id="eq-three-dimensional">
+          lower localized branch
+          + upper conducting branch
+          + singular separator
+          <br>
+          ⇒ estimated continuous 3D Anderson transition,
+          with fitted critical disorder and exponents carrying uncertainty.
+          <span class="condition"><code>EstablishedThreeDimensionalAndersonTransition</code>; Fig. 1 and journal p. 1548</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>The exact critical value and exact exponents are not established. <code>branch_separation_does_not_make_critical_values_exact</code> records that non-implication directly.</p>
+      </section>
+
+      <section id="conductance">
+        <div class="section-head"><span class="section-number">05</span><h2>Conductance flow is reconstructed only after adding a transport contract</h2></div>
+        <p class="lead">The collapse does not itself define conductance. The transport route adds exponential decay of long-bar transmission with localization length, an imported Landauer relation, fixed aspect ratio, dependence of conductance only on transmission, and a dominant-channel assumption.</p>
+
+        <div class="equation" id="eq-conductance-contract">
+          T = exp[-2N/lambda(W,M)],
+          &nbsp; g ~ M<sup>2</sup>/(N lambda<sub>∞</sub>(W)),
+          &nbsp; sigma(W) = 1/lambda<sub>∞</sub>(W),
+          <br>
+          + Landauer relation + fixed L/M + transmission-only conductance
+          + dominant channel.
+          <span class="condition"><code>SelectedTransportFormulaPackageAt</code> · <code>ConductanceReconstructionSetup</code>; Eqs. (5)–(7)</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>Under this contract, the calculation obtains a large-conductance relation, identifies conductivity as inverse to the disorder scaling parameter, and derives the conductance beta function from the fitted localization-length scaling function. It supplies separate localized, sampled two-dimensional, and sampled three-dimensional asymptotics.</p>
+
+        <div class="equation conclusion" id="eq-conductance-flow">
+          d ln g = (∂ ln g/∂ ln N)d ln N + (∂ ln g/∂ ln M)d ln M,
+          <br>
+          x = lambda<sub>∞</sub>(W)/M,
+          &nbsp; beta<sub>d</sub>(g) = beta<sub>1</sub>(g) d ln f<sub>d</sub>(x)/d ln x;
+          <br>
+          fitted localization scaling + transport contract
+          ⇒ reconstructed conductivity and beta flow.
+          <span class="condition"><code>conductance_flow_retains_reconstructed_equations_with_the_literal_rate_separate</code>; Eqs. (8)–(9), Fig. 2</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p><code>transmission_decay_does_not_supply_landauer_relation</code> shows why exponential transmission cannot replace the imported Landauer input. Likewise, fixed aspect ratio alone does not prove width-independent dominant-channel counting.</p>
+      </section>
+
+      <section id="actual-scale-flow">
+        <div class="section-head"><span class="section-number">05a</span><h2>The derivative depends on the fitted function and the chosen variation</h2></div>
+        <p class="lead">The reconstructed derivative belongs to the selected fitted scaling function, not directly to the raw samples.</p>
+        <div class="equation" id="eq-calibrated-transport-curve">
+          x = xi/M, &nbsp; kappa = d ln f<sub>d</sub>(x)/d ln x,
+          <br>T = exp[-2(N/M)/f<sub>d</sub>(x)], &nbsp; g = G(T).
+          <span class="condition">Positive geometry, the selected scaling equality, transmission, and actual derivatives calibrate the curve.</span>
+        </div>
+        <p>The whole fitted scaling function and transport function are calibrated, not just one selected value. Here xi is the disorder-dependent scaling parameter; this calculation alone does not establish an infinite-volume localization length.</p>
+        <div class="equation" id="eq-actual-two-length-chain">
+          d ln g = beta<sub>1</sub> d ln N + beta<sub>1</sub>(kappa - 1) d ln M,
+          <br>fixed N/M: &nbsp; d ln N = d ln M &rArr; beta<sub>d</sub> = beta<sub>1</sub> kappa.
+          <span class="condition">Both length and width vary when the aspect ratio is held fixed.</span>
+        </div>
+        <p>The shared positive-trajectory contract receives the actual derivative of this calibrated readout. The chain rule does not require the large-conductance approximation or the printed resolvent limit as derivative premises. A fixed point is equivalent to zero fitted logarithmic slope only when the one-dimensional beta factor is nonzero.</p>
+        <div class="logic-note warning">
+          <h3>Finite values do not determine slopes</h3>
+          <p>Two positive scaling functions can agree at two sampled points and have opposite actual beta signs. The constructed profiles <code>Phi(u) = u</code> and <code>Psi(u) = -u - 2u^2</code> agree at <code>u = -1, 0</code>, but have slopes <code>+1</code> and <code>-1</code> at zero. With <code>f(x) = exp(profile(ln x))</code> and the same one-channel <code>G(T) = T/(1-T)</code>, their calibrated fixed-aspect derivatives have opposite signs.</p>
+          <p>Holding length fixed gives a different derivative from fixed-aspect scaling. The unit-slope control has zero width-only derivative at fixed length but a negative fixed-aspect beta. These controls do not establish an Anderson spectrum or exact infinite-volume localization.</p>
+        </div>
+        <span class="source-anchor"><code>equation_eight_is_the_actual_two_length_differential</code> · <code>two_exact_finite_scaling_values_do_not_determine_the_actual_beta_sign</code> · <code>changing_width_at_fixed_length_is_not_the_fixed_aspect_beta</code> · <code>the_reconstructed_flow_has_a_calibrated_actual_nonvacuous_beta</code></span>
+      </section>
+
+      <section id="support">
+        <div class="section-head"><span class="section-number">06</span><h2>Smooth numerical beta functions support the scaling picture a posteriori</h2></div>
+        <p class="lead">Differentiating the smooth fitted scaling functions yields beta functions that are numerically continuous and monotone in both selected dimensions. The sampled two-dimensional beta function is negative throughout its flow, and the combined scaling function and beta flow support a single scaling variable.</p>
+
+        <div class="equation conclusion" id="eq-scaling-support">
+          smooth fitted beta flow:
+          continuous and monotone in sampled 2D and 3D,
+          <br>
+          negative throughout sampled 2D,
+          and consistent with one scaling variable.
+          <span class="condition"><code>EstablishedNumericalScalingSupport</code>; journal pp. 1548–1549</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <p>The same calculation analyzes the large-width channel count and supports multichannel use of Landauer conductance. Its epistemic meaning remains evidential: numerical continuity does not microscopically derive continuity or monotonicity, and finite numerics do not prove infinite-volume localization.</p>
+
+        <div class="logic-note"><h3>A posteriori, not microscopic</h3><p>The source-map role of <code>supportResult</code> is <em>evidence</em>. The theorem <code>numerical_beta_supports_but_does_not_prove_scaling_assumptions</code> retains the positive numerical observations together with the negative proof claims.</p></div>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">07</span><h2>The complete result includes finite precision, nonexhaustive ranges, and nonunique extrapolation</h2></div>
+        <p class="lead">The scope assessment is downstream of the finite-bar, collapse, dimensional, and support routes. It states that the sampled ranges do not exhaust all disorders and widths, finite-precision effects have not been eliminated, and the fitted collapse need not be unique outside the sampled range.</p>
+
+        <div class="equation conclusion" id="eq-qualified-scope">
+          controlled but finite precision,
+          &nbsp; finite widths and disorder intervals,
+          <br>
+          fitted extrapolation not uniquely fixed outside those intervals,
+          <br>
+          therefore conclusions are restricted to sampled and explicitly extrapolated regimes.
+          <span class="condition"><code>EstablishedQualifiedScope</code>; journal pp. 1546–1549</span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <p>The declared main conclusion is the complete scoped result: controlled finite-bar data, finite-size collapse, sampled two-dimensional localization, the estimated three-dimensional transition, reconstructed conductance flow, a posteriori scaling support, and the scope restriction all hold together.</p>
+
+        <div class="equation conclusion" id="eq-complete-result">
+          finite-bar result
+          + collapse
+          + 2D branch
+          + 3D branch
+          + conductance flow
+          + scaling support
+          + qualified scope.
+          <span class="condition"><code>CompleteScopedResult</code>; declared main conclusion</span>
+          <span class="eqno">(12)</span>
+        </div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">08</span><h2>Two shared models preserve scaling flow and resolvent-decay localization separately</h2></div>
+        <h3>One-parameter localization scaling</h3>
+        <p>The first adapter selects the disordered system, transverse width as observation scale, Landauer conductance as scaling variable, conductance beta as flow function, the two dimensions, the three-dimensional separator, and the finite-size numerical-reconstruction route. It retains collapse, the transport contract, continuous and monotone numerical flow, localized and diffusive asymptotics, negative sampled 2D flow, the sampled 2D localized branch, and the 3D unstable separator.</p>
+
+        <div class="equation" id="eq-shared-scaling">
+          single-variable finite-size closure
+          + reconstructed flow
+          + dimension-specific asymptotics and branches
+          + retained scope
+          <br>
+          ⇒ established shared one-parameter localization scaling,
+          without microscopic derivation, unconditional infinite-volume localization, or exact critical data.
+          <span class="condition">shared <code>OneParameterLocalizationScaling</code> route</span>
+          <span class="eqno">(13)</span>
+        </div>
+
+        <p>The theorem <code>complete_result_exhibits_nonvacuous_shared_one_parameter_localization_scaling</code> makes this endpoint output-led: the selected finite bar and direct closure, reconstructed flow, numerical regularity, asymptotic, sampled dimensional, and qualified-scope outputs must hold together. The implication-valued collapse and reconstruction calculations are reconstructed rather than stored in the endpoint.</p>
+        <p><code>finite_size_source_inputs_realize_structural_dimensional_localization_flow</code> gives the ordinary shared explanation from the qualified scaling route. <code>finite_size_source_inputs_realize_source_structural_dimensional_localization_flow</code> separately retains the typed recursion, collapse, and conductance reconstruction derivation, so the finite-size provenance is not hidden in the ordinary physical constraint.</p>
+
+        <h3>Resolvent-decay localization</h3>
+        <p>The second adapter is narrower. In the sampled two-dimensional regime it selects the end-to-end bar resolvent as propagation kernel and the controlled finite-bar localization length as descriptor. The recursion route uses its separate negative-rate interpretation to establish actual calibrated kernel decay; the sampled lower branch identifies localization; and the scope retains both a possible transition below the sampled disorder and the absence of an all-disorder theorem.</p>
+
+        <div class="equation" id="eq-shared-resolvent">
+          selected end-to-end resolvent
+          + controlled localization descriptor
+          + sampled 2D decay and branch interpretation
+          <br>
+          ⇒ established shared resolvent-decay localization,
+          scoped against unqualified all-state localization.
+          <span class="condition">shared <code>ResolventDecayLocalization</code> route</span>
+          <span class="eqno">(14)</span>
+        </div>
+
+        <p>The theorem <code>sampled_localization_exhibits_nonvacuous_shared_resolvent_decay_localization</code> makes this endpoint output-led: the selected finite bar, calculated descriptor and resolvent decay, sampled localization, retained numerical scope, and rejected all-disorder overclaim must hold together. The calculation and interpretation contracts are reconstructed rather than stored.</p>
+
+        <p><code>macKinnonKramerResolventDecayDerivationObtains</code> separately records the stabilized recursion, decay-normalization premise, error-controlled finite-bar data, sampled dimensional ranges, scaling calculation, and qualified two-dimensional branch. <code>macKinnonKramer_source_inputs_realize_source_structural_resolvent_decay_localization_explanation</code> requires that raw numerical derivation as well as the shared route, so the output-led localization endpoint cannot retroactively supply its source.</p>
+
+        <p><code>macKinnonKramerResolventDecayDerivationObtains</code> retains the typed recursive finite-bar source route. <code>macKinnonKramer_source_inputs_establish_sampled_localization</code> first derives the paper-local sampled localization result from the stabilized recursion, separate decay normalization, sampled ranges, collapse, and lower-branch inputs. <code>macKinnonKramer_source_inputs_make_shared_resolvent_decay_route_applicable</code> then enters the shared route. The conclusions <code>macKinnonKramer_source_inputs_realize_structural_resolvent_decay_localization_explanation</code> and <code>macKinnonKramer_source_inputs_realize_source_structural_resolvent_decay_localization_explanation</code> keep the mechanism-neutral explanation distinct from the explanation that retains the MacKinnon--Kramer derivation witness.</p>
+
+        <p>Both adapters can be grounded in the theory of recursive finite-size localization scaling and a disordered-electronic-material world, but only after exact selected semantics, the finite Anderson-bar setup, the sampled two-dimensional range, and explicit theory-use, world-representation, and claim-transfer bridges are supplied. <code>SharedResolventDecayLocalizationGroundingSetup</code> contains no recursive output, decay, localization, or scope result. <code>finite_bar_inputs_make_shared_finite_scale_setup</code> separately witnesses the broader scaling setup without importing collapse, beta-flow, or dimensional outputs. The paper-level <code>TheoryModelGrounding</code> remains separate from technical completion in both directions.</p>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-bar" data-concept-definition><h3>Finite Anderson bar</h3><p>A long sliced tight-binding system with rectangular diagonal disorder, normalized hopping, and periodic transverse boundary.</p><span class="source-anchor"><code>FiniteBarSetup</code></span></article>
+          <article class="concept-entry" id="concept-recursion" data-concept-definition><h3>Controlled resolvent recursion</h3><p>An exact inverse-resolvent identity made numerically usable by stabilization, variance calculation, and target-error stopping.</p><span class="source-anchor"><code>RecursiveLocalizationCalculation</code></span></article>
+          <article class="concept-entry" id="concept-collapse" data-concept-definition><h3>Finite-size scaling collapse</h3><p>A disorder-only rescaling that collapses sampled finite-bar localization data without proving the underlying hypothesis.</p><span class="source-anchor"><code>EstablishedOneParameterFiniteSizeCollapse</code></span></article>
+          <article class="concept-entry" id="concept-2d" data-concept-definition><h3>Sampled two-dimensional localization</h3><p>Finite localization length and only localized states over W ≥ 4 and the selected finite widths, with weaker disorder left open.</p><span class="source-anchor"><code>EstablishedSampledTwoDimensionalLocalization</code></span></article>
+          <article class="concept-entry" id="concept-3d" data-concept-definition><h3>Three-dimensional branch separation</h3><p>Localized and conducting fitted branches separated by estimated, nonexact critical data.</p><span class="source-anchor"><code>EstablishedThreeDimensionalAndersonTransition</code></span></article>
+          <article class="concept-entry" id="concept-conductance" data-concept-definition><h3>Reconstructed conductance flow</h3><p>Conductivity and beta flow obtained from localization scaling under transmission, Landauer, aspect-ratio, and channel assumptions.</p><span class="source-anchor"><code>EstablishedReconstructedConductanceFlow</code></span></article>
+          <article class="concept-entry" id="concept-support" data-concept-definition><h3>A posteriori scaling support</h3><p>Numerical continuity, monotonicity, negative sampled 2D flow, and single-variable behavior treated as evidence.</p><span class="source-anchor"><code>EstablishedNumericalScalingSupport</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Qualified numerical scope</h3><p>Finite precision, nonexhaustive disorder and width ranges, and nonunique extrapolation outside the data.</p><span class="source-anchor"><code>EstablishedQualifiedScope</code></span></article>
+          <article class="concept-entry" id="concept-shared-scaling" data-concept-definition><h3>Shared one-parameter scaling model</h3><p>The reusable finite-size setup and direct closure, flow, regularity, asymptotic, dimensional, and qualified-scope semantics, separated from grounding.</p><span class="source-anchor"><code>sharedLocalizationScalingModel</code> · <code>NonvacuousOneParameterLocalizationScalingAt</code></span></article>
+          <article class="concept-entry" id="concept-shared-resolvent" data-concept-definition><h3>Shared resolvent-decay model</h3><p>The reusable kernel-decay, localization identification, sampled scope, grounding, and transfer semantics.</p><span class="source-anchor"><code>sharedResolventDecayLocalizationModel</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory/world grounding</h3><p>Exact-model and finite-bar setup witnesses plus explicit bridges connecting model claims to a scaling theory and a disordered-material world, without supplying scaling outputs.</p><span class="source-anchor"><code>finite_bar_inputs_make_shared_finite_scale_setup</code> · <code>TheoryModelGrounding</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, blocked shortcuts, and provenance</h2></div>
+        <p>The source map declares eight routes, twenty-three claims, and twenty-three sourced steps. Coverage assigns every atom paper-local semantics, certifies every route, and proves exhaustive realization. The complete scoped result is the declared main conclusion.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Controlled finite-bar localization</td><td>—</td><td>Controlled, nonexact finite-bar data and rejection of the literal positive rate</td><td><span class="status approximation">numerical root with separate rate interpretation</span></td></tr>
+          <tr><td>One-parameter finite-size collapse</td><td>Finite bar</td><td>2D and 3D fitted scaling collapse</td><td><span class="status approximation">main numerical result</span></td></tr>
+          <tr><td>Sampled 2D localization</td><td>Collapse</td><td>Localized sampled branch; weaker disorder open</td><td><span class="status approximation">bounded inference</span></td></tr>
+          <tr><td>3D Anderson transition</td><td>Collapse</td><td>Two branches and estimated critical behavior</td><td><span class="status approximation">fitted inference</span></td></tr>
+          <tr><td>Reconstructed conductance flow</td><td>Collapse</td><td>Conductivity, beta, and dimensional asymptotics</td><td><span class="status imported">Landauer-dependent route</span></td></tr>
+          <tr><td>Numerical scaling support</td><td>Conductance flow</td><td>A posteriori support with negative proof clauses</td><td><span class="status interpretation">evidence route</span></td></tr>
+          <tr><td>Qualified scope</td><td>Finite bar; collapse; 2D; 3D; support</td><td>Finite-range and extrapolation restrictions</td><td><span class="status open">open-obligation audit</span></td></tr>
+          <tr><td>Complete scoped result</td><td>All seven routes above</td><td>Complete conjunction of outputs</td><td><span class="status interpretation">declared main route</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Finite bar · <code>finite_bar_route_is_semantically_realized</code></summary><div>Certifies the Anderson-bar setup, recursion, stabilization, variance, error, and nonexactness calculation under a separate negative-rate interpretation. The reconstructed result derives actual attenuation and rejects the literal positive rate.</div></details>
+        <details><summary>Collapse · <code>collapse_route_is_semantically_realized</code></summary><div>Consumes controlled finite-bar data and certifies sampled ranges, both collapse functions, data-selected exponent, no assumed shape, and no proof upgrade.</div></details>
+        <details><summary>Two dimensions · <code>two_dimensional_route_is_semantically_realized</code></summary><div>Consumes the collapse and retains finite localization, sampled localization, a possible transition below range, and no all-disorder theorem.</div></details>
+        <details><summary>Three dimensions · <code>three_dimensional_route_is_semantically_realized</code></summary><div>Consumes the collapse and certifies the two branches, separator, critical estimate, exponent fit, and nonexactness.</div></details>
+        <details><summary>Conductance · <code>conductance_route_is_semantically_realized</code></summary><div>Consumes the collapse and adds the entire transport contract before reconstructing the flow.</div></details>
+        <details><summary>Scaling support · <code>support_route_is_semantically_realized</code></summary><div>Consumes reconstructed conductance and retains both the positive numerical beta properties and negative microscopic/infinite-volume claims.</div></details>
+        <details><summary>Scope · <code>scope_route_is_semantically_realized</code></summary><div>Audits the finite-bar, collapse, dimensional, and support routes and certifies the restricted domain of conclusion.</div></details>
+        <details><summary>Complete result · <code>complete_route_is_semantically_realized</code></summary><div>Consumes every route certificate and assembles the seven substantive outputs without strengthening any one of them.</div></details>
+
+        <h3>All twenty-three source-mapped claims</h3>
+        <table><thead><tr><th>Claims</th><th>Source anchor</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Finite-bar setup; recursion calculation; separate decay normalization; controlled finite-bar result; literal-rate audit</td><td>pp. 1546–1547, Eqs. (1)–(2); p. 1548, Eq. (5)</td><td>Physical setup, paper calculation, reconstructed interpretation, controlled approximation, checked sign comparison</td></tr>
+          <tr><td>Sampled-range local data; sampled-data setup; collapse calculation; collapse result</td><td>p. 1547, Eq. (3), Fig. 1</td><td>Range selection and controlled approximation</td></tr>
+          <tr><td>2D branch calculation and sampled localization result</td><td>pp. 1547–1548</td><td>Controlled approximation</td></tr>
+          <tr><td>3D branch calculation and transition result</td><td>abstract and pp. 1547–1548</td><td>Controlled approximation</td></tr>
+          <tr><td>Conductance-local data, setup, calculation, and result</td><td>p. 1548, Eqs. (4)–(9), Fig. 2</td><td>Imported Landauer input and controlled reconstruction</td></tr>
+          <tr><td>Support calculation and evidence result</td><td>pp. 1548–1549</td><td>Controlled differentiation and interpretive evidence</td></tr>
+          <tr><td>Scope assessment and qualified result</td><td>pp. 1546–1549</td><td>Open obligation</td></tr>
+          <tr><td>Distinct dimensional-sector input; complete scoped result</td><td>pp. 1546–1549</td><td>Physical selection and interpretive assembly</td></tr>
+        </tbody></table>
+
+        <h3>Seventeen formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Named localization-scaling output</td><td>The printed equations (1)-(9)</td><td><code>named_scaling_output_does_not_supply_printed_equations</code></td></tr>
+          <tr><td>Positive, actually attenuating complex kernel</td><td>The literal positive defining rate</td><td><code>the_actual_decay_control_has_an_inhabited_positive_kernel</code></td></tr>
+          <tr><td>The positive printed rate for an inverse-amplitude control</td><td>Attenuation of that same squared norm</td><td><code>the_literal_sign_control_has_a_genuinely_growing_squared_norm</code></td></tr>
+          <tr><td>Actual kernel attenuation</td><td>An independently assigned localization length</td><td><code>actual_decay_does_not_supply_an_independently_assigned_localization_length</code></td></tr>
+          <tr><td>Two matching positive finite scaling values</td><td>A unique sign of the actual beta derivative</td><td><code>two_exact_finite_scaling_values_do_not_determine_the_actual_beta_sign</code></td></tr>
+          <tr><td>Width variation at fixed length</td><td>The fixed-aspect beta derivative</td><td><code>changing_width_at_fixed_length_is_not_the_fixed_aspect_beta</code></td></tr>
+          <tr><td>Exact recursion identity</td><td>Exact numerical extrapolation</td><td><code>exact_recursion_does_not_make_numerical_extrapolation_exact</code></td></tr>
+          <tr><td>Finite-size collapse</td><td>Proof of one-parameter scaling</td><td><code>finite_size_collapse_does_not_prove_one_parameter_scaling</code></td></tr>
+          <tr><td>Sampled 2D localization</td><td>Localization at all weaker disorders</td><td><code>sampled_two_dimensional_localization_does_not_cover_weaker_disorder</code></td></tr>
+          <tr><td>3D branch separation</td><td>Exact critical values and exponents</td><td><code>branch_separation_does_not_make_critical_values_exact</code></td></tr>
+          <tr><td>Exponential transmission decay</td><td>The Landauer relation</td><td><code>transmission_decay_does_not_supply_landauer_relation</code></td></tr>
+          <tr><td>Numerically continuous beta</td><td>Microscopic derivation of continuity</td><td><code>numerical_continuity_does_not_microscopically_derive_continuity</code></td></tr>
+          <tr><td>Actual attenuation at every fixed transverse width</td><td>Attenuation along the exact aspect N/M = 100</td><td><code>fixed_width_decay_does_not_imply_fixed_aspect_decay</code></td></tr>
+          <tr><td>A common asymptotic decay rate at all widths</td><td>A single tail cutoff valid uniformly across widths</td><td><code>a_common_asymptotic_rate_does_not_supply_uniform_tail_control</code></td></tr>
+          <tr><td>Fixed aspect ratio</td><td>Width-independent dominant-channel count</td><td><code>fixed_aspect_ratio_does_not_prove_channel_independence</code></td></tr>
+          <tr><td>Sampled range</td><td>Exhaustion of all widths and disorders</td><td><code>sampled_ranges_do_not_exhaust_all_widths_and_disorders</code></td></tr>
+          <tr><td>Complete technical result</td><td>Theory/world grounding</td><td><code>technical_completion_does_not_supply_theory_world_grounding</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Value-level countermodel boundary</h3><p>The named scaling witness retains positive disorder, width, length, both localization lengths, an admissible dimension and recursion index, and positive resolvent norms while zero transmission falsifies the exponential transport relation. The non-implication therefore does not rely on a truth-value label.</p></div>
+
+        <h3>Six epistemic-status audits</h3><p><code>finite_bar_result_retains_controlled_numerical_status</code> and <code>collapse_retains_controlled_numerical_status</code> preserve both numerical approximations. <code>the_physical_finite_bar_route_retains_the_separate_decay_interpretation</code> retains the reconstructed normalization premise and checked literal-rate comparison. <code>conductance_flow_retains_imported_landauer_input</code> preserves the external transport relation. <code>scaling_support_retains_evidential_interpretation</code> preserves the support claim's status. <code>scope_retains_open_obligations</code> preserves the finite-range limitations.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify the source graph. <code>routes_have_exact_predecessor_graph</code>, <code>source_contracts_and_local_data_are_independent_hypotheses</code>, and <code>setup_and_result_steps_apply_exact_semantic_inputs</code> check the premise boundary. <code>every_source_claim_has_semantics</code> covers all twenty-three claims, and <code>route_semantic_realization_is_exhaustive</code> covers all eight routes. Separate theorems establish, ground, and transfer every claim of both shared adapters when their explicit interpretation bridges are supplied.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>A. MacKinnon and B. Kramer, <em>One-Parameter Scaling of Localization Length and Conductance in Disordered Systems</em>, <em>Physical Review Letters</em> 47 (1981) 1546–1549.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+        <p><strong>Checked paper-local theorems:</strong> <code>fixed_aspect_scaling_derivatives_give_the_actual_beta</code>, <code>positive_geometry_identifies_the_two_attenuation_coordinates</code>, <code>the_two_length_differential_is_an_actual_directional_derivative</code>, <code>positive_localization_length_separates_decay_from_the_printed_sign</code>, <code>a_negative_normalized_log_rate_forces_actual_kernel_attenuation</code>, <code>the_positive_printed_rate_forces_growth_of_the_selected_kernel</code>, <code>equation_nine_is_an_actual_fixed_aspect_derivative</code>, <code>equation_eight_is_the_actual_two_length_differential</code>, <code>a_nonzero_one_dimensional_beta_places_a_fixed_point_at_a_zero_scaling_slope</code>, <code>the_fixed_aspect_trajectory_has_the_selected_physical_conductance</code>, <code>reconstructed_conductance_calibrates_a_nonvacuous_beta_derivative</code>, <code>reconstructed_source_formulas_exclude_the_literal_positive_rate</code>, <code>equation_five_makes_selected_transmission_positive</code>, <code>equation_seven_makes_selected_conductivity_positive</code>, <code>named_scaling_output_does_not_supply_printed_equations</code>, <code>landauer_has_the_actual_logarithmic_attenuation_derivative</code>, <code>the_reference_transmission_and_conductance_are_physical</code>, <code>the_reference_one_dimensional_beta_is_strictly_negative</code>, <code>the_local_scaling_readout_has_positive_geometry</code>, <code>the_local_scaling_readout_has_the_actual_fitted_derivatives</code>, <code>the_local_scaling_readout_realizes_both_printed_differential_relations</code>, <code>the_local_scaling_readout_has_the_selected_localization_ratio</code>, <code>the_local_scaling_readout_has_a_nonvacuous_derivative_at_the_selected_width</code>, <code>the_localized_profile_has_unit_logarithmic_slope</code>, <code>the_alternative_profile_has_negative_unit_logarithmic_slope</code>, <code>two_exact_finite_scaling_values_do_not_determine_the_actual_beta_sign</code>, <code>fixed_length_variation_retains_the_actual_differential_relations</code>, <code>changing_width_at_fixed_length_is_not_the_fixed_aspect_beta</code>, <code>inverse_amplitude_is_the_actual_inverse</code>, <code>decaying_amplitude_has_the_actual_squared_norm</code>, <code>growing_inverse_has_the_actual_squared_norm</code>, <code>both_sign_controls_retain_positive_geometry_and_actual_squared_norms</code>, <code>decaying_readout_has_the_actual_negative_log_rate</code>, <code>growing_readout_has_the_actual_positive_log_rate</code>, <code>a_genuinely_decaying_kernel_rejects_the_literal_positive_sign</code>, <code>applying_the_printed_sign_to_the_inverse_is_not_decay_of_the_kernel</code>, <code>the_literal_sign_control_has_a_genuinely_growing_squared_norm</code>, <code>actual_decay_does_not_supply_an_independently_assigned_localization_length</code>, <code>the_actual_decay_control_has_an_inhabited_positive_kernel</code>, <code>selected_formula_packages_reconstruct_source_formula</code>, <code>exact_recursion_and_error_control_establish_finite_bar_data</code>, <code>finite_bar_result_retains_recursive_formula_package</code>, <code>the_controlled_finite_bar_result_exhibits_actual_resolvent_decay</code>, <code>the_physical_finite_bar_result_rejects_the_literal_positive_rate</code>, <code>finite_bar_result_and_sampled_ranges_yield_sampled_data_setup</code>, <code>raw_finite_size_data_establish_scaling_collapse</code>, <code>finite_size_collapse_retains_formula_package</code>, <code>lower_branch_establishes_localization_only_in_sampled_two_dimensional_range</code>, <code>two_branches_and_fits_establish_three_dimensional_transition</code>, <code>scaling_collapse_and_conductance_data_yield_reconstruction_setup</code>, <code>transmission_and_scaling_collapse_establish_conductance_flow</code>, <code>conductance_flow_retains_transport_formula_package</code>, <code>the_reconstructed_flow_has_a_calibrated_actual_nonvacuous_beta</code>, <code>conductance_flow_retains_reconstructed_equations_with_the_literal_rate_separate</code>, <code>numerical_beta_supports_but_does_not_prove_scaling_assumptions</code>, <code>finite_ranges_and_numerical_status_limit_the_conclusions</code>, <code>all_routes_establish_complete_scoped_result</code>, <code>complete_result_and_grounding_establish_grounded_result</code>, <code>grounded_result_transfers_every_claim</code>, <code>one_parameter_localization_scaling_model_retains_paper_semantics</code>, <code>finite_bar_inputs_make_shared_finite_scale_setup</code>, <code>source_inputs_make_shared_scaling_route_applicable</code>, <code>complete_result_realizes_shared_scaling_route_applicability</code>, <code>finite_size_source_inputs_realize_structural_dimensional_localization_flow</code>, <code>finite_size_source_inputs_realize_source_structural_dimensional_localization_flow</code>, <code>complete_result_realizes_shared_one_parameter_localization_scaling</code>, <code>complete_result_exhibits_nonvacuous_shared_one_parameter_localization_scaling</code>, <code>complete_result_realizes_two_sector_rg_flow_topology</code>, <code>finite_size_scaling_model_inputs_establish_theory_model_grounding</code>, <code>established_shared_scaling_and_grounding_establish_grounded_result</code>, <code>complete_result_and_model_inputs_establish_grounded_shared_scaling</code>, <code>grounded_shared_scaling_transfers_every_claim</code>, <code>resolvent_decay_localization_model_retains_paper_semantics</code>, <code>macKinnonKramer_source_inputs_establish_sampled_localization</code>, <code>sampled_localization_realizes_selected_decay_setup</code>, <code>sampled_localization_makes_shared_decay_route_applicable</code>, <code>macKinnonKramer_source_inputs_make_shared_resolvent_decay_route_applicable</code>, <code>macKinnonKramer_source_inputs_realize_structural_resolvent_decay_localization_explanation</code>, <code>macKinnonKramer_source_inputs_realize_source_structural_resolvent_decay_localization_explanation</code>, <code>sampled_localization_realizes_shared_resolvent_decay_localization</code>, <code>sampled_localization_exhibits_nonvacuous_shared_resolvent_decay_localization</code>, <code>resolvent_decay_model_inputs_establish_theory_model_grounding</code>, <code>paper_routes_establish_grounded_sampled_localization</code>, <code>grounded_sampled_localization_transfers_every_shared_claim</code>, <code>exact_recursion_does_not_make_numerical_extrapolation_exact</code>, <code>finite_size_collapse_does_not_prove_one_parameter_scaling</code>, <code>sampled_two_dimensional_localization_does_not_cover_weaker_disorder</code>, <code>branch_separation_does_not_make_critical_values_exact</code>, <code>transmission_decay_does_not_supply_landauer_relation</code>, <code>numerical_continuity_does_not_microscopically_derive_continuity</code>, <code>the_length_path_has_the_actual_selected_aspect</code>, <code>the_family_uses_actual_complex_squared_norms</code>, <code>every_kernel_value_is_positive</code>, <code>every_fixed_width_has_actual_attenuation</code>, <code>the_normalized_rate_is_set_by_the_width</code>, <code>the_fixed_aspect_norm_is_an_actual_width_dependent_value</code>, <code>fixed_aspect_growth_has_a_nonzero_limit</code>, <code>fixed_width_decay_does_not_imply_fixed_aspect_decay</code>, <code>uniform_width_control_supplies_fixed_aspect_attenuation</code>, <code>the_actual_family_has_no_width_uniform_decay_bound</code>, <code>an_actual_width_independent_family_realizes_uniform_control</code>, <code>delayed_family_uses_actual_complex_squared_norms</code>, <code>delayed_norms_are_positive_and_bounded</code>, <code>the_delayed_tail_has_a_width_dependent_prefactor</code>, <code>every_delayed_fixed_width_has_actual_attenuation</code>, <code>every_delayed_fixed_width_has_the_same_asymptotic_rate</code>, <code>sufficiently_wide_delayed_fixed_aspect_values_are_one</code>, <code>every_delayed_fixed_aspect_limit_is_one</code>, <code>a_common_asymptotic_rate_does_not_supply_uniform_tail_control</code>, <code>fixed_aspect_ratio_does_not_prove_channel_independence</code>, <code>sampled_ranges_do_not_exhaust_all_widths_and_disorders</code>, <code>technical_completion_does_not_supply_theory_world_grounding</code>.</p>
+        <p><strong>Checked route-realization theorems:</strong> <code>every_source_claim_has_semantics</code>, <code>finite_bar_route_is_semantically_realized</code>, <code>collapse_route_is_semantically_realized</code>, <code>two_dimensional_route_is_semantically_realized</code>, <code>three_dimensional_route_is_semantically_realized</code>, <code>conductance_route_is_semantically_realized</code>, <code>support_route_is_semantically_realized</code>, <code>scope_route_is_semantically_realized</code>, <code>complete_route_is_semantically_realized</code>, <code>route_semantic_realization_is_exhaustive</code>.</p>
+        <p><strong>Checked source-map theorems:</strong> <code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>source_contracts_and_local_data_are_independent_hypotheses</code>, <code>setup_and_result_steps_apply_exact_semantic_inputs</code>, <code>finite_bar_result_retains_controlled_numerical_status</code>, <code>the_physical_finite_bar_route_retains_the_separate_decay_interpretation</code>, <code>collapse_retains_controlled_numerical_status</code>, <code>conductance_flow_retains_imported_landauer_input</code>, <code>scaling_support_retains_evidential_interpretation</code>, <code>scope_retains_open_obligations</code>.</p>
+        <p><strong>Semantic atoms:</strong> <code>finiteBarSetup</code>, <code>recursiveLocalizationCalculation</code>, <code>resolventDecayInterpretation</code>, <code>establishedControlledFiniteBarLocalizationLength</code>, <code>literalResolventRateExcluded</code>, <code>sampledRangeLocalData</code>, <code>sampledDataSetup</code>, <code>finiteSizeScalingCalculation</code>, <code>establishedOneParameterFiniteSizeCollapse</code>, <code>twoDimensionalBranchCalculation</code>, <code>establishedSampledTwoDimensionalLocalization</code>, <code>threeDimensionalBranchCalculation</code>, <code>establishedThreeDimensionalAndersonTransition</code>, <code>conductanceReconstructionLocalData</code>, <code>conductanceReconstructionSetup</code>, <code>conductanceFlowCalculation</code>, <code>establishedReconstructedConductanceFlow</code>, <code>numericalSupportCalculation</code>, <code>establishedNumericalScalingSupport</code>, <code>scopeAssessment</code>, <code>establishedQualifiedScope</code>, <code>distinctDimensionalSectors</code>, <code>completeScopedResult</code>.</p>
+        <p><strong>Source claims:</strong> <code>finiteBarSetup</code>, <code>recursionCalculation</code>, <code>decayInterpretation</code>, <code>finiteBarResult</code>, <code>literalRateAudit</code>, <code>sampledRangeData</code>, <code>sampledDataSetup</code>, <code>collapseCalculation</code>, <code>collapseResult</code>, <code>twoDimensionalCalculation</code>, <code>twoDimensionalResult</code>, <code>threeDimensionalCalculation</code>, <code>threeDimensionalResult</code>, <code>conductanceData</code>, <code>conductanceSetup</code>, <code>conductanceCalculation</code>, <code>conductanceResult</code>, <code>supportCalculation</code>, <code>supportResult</code>, <code>scopeCalculation</code>, <code>scopeResult</code>, <code>distinctSectors</code>, <code>completeResult</code>.</p>
+        <p><strong>Source-ordered inference steps:</strong> <code>selectFiniteAndersonBar</code>, <code>calculateRecursiveLocalizationLength</code>, <code>interpretResolventDecayNormalization</code>, <code>deriveControlledFiniteBarResult</code>, <code>auditLiteralResolventRate</code>, <code>selectSampledDataRanges</code>, <code>deriveSampledDataSetup</code>, <code>calculateFiniteSizeCollapse</code>, <code>deriveFiniteSizeCollapse</code>, <code>calculateTwoDimensionalBranch</code>, <code>deriveSampledTwoDimensionalLocalization</code>, <code>calculateThreeDimensionalBranches</code>, <code>deriveThreeDimensionalTransition</code>, <code>selectConductanceReconstructionAssumptions</code>, <code>deriveConductanceReconstructionSetup</code>, <code>calculateConductanceFlow</code>, <code>deriveConductanceFlow</code>, <code>calculateNumericalScalingSupport</code>, <code>deriveNumericalScalingSupport</code>, <code>assessFiniteRangeAndNumericalScope</code>, <code>deriveQualifiedScope</code>, <code>selectDistinctDimensionalSectors</code>, <code>assembleCompleteResult</code>.</p>
+        <p><strong>Independent argument routes:</strong> <code>controlledFiniteBarLocalizationLength</code>, <code>oneParameterFiniteSizeCollapse</code>, <code>sampledTwoDimensionalLocalization</code>, <code>threeDimensionalAndersonTransition</code>, <code>reconstructedConductanceFlow</code>, <code>numericalScalingSupport</code>, <code>qualifiedScope</code>, <code>completeScopedResult</code>.</p>
+        <p><strong>Argument-route classifications:</strong> <code>recursiveResolventAndErrorControl</code>, <code>numericalFiniteSizeCollapse</code>, <code>sampledTwoDimensionalLowerBranch</code>, <code>threeDimensionalBranchSeparation</code>, <code>landauerConductanceReconstruction</code>, <code>aPosterioriScalingEvidence</code>, <code>finiteRangeAndNumericalScope</code>, <code>completePaperAssessment</code>.</p>
+        </div>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (112)</h3><p class="identifier-run"><code>fixed_aspect_scaling_derivatives_give_the_actual_beta</code>, <code>positive_geometry_identifies_the_two_attenuation_coordinates</code>, <code>the_two_length_differential_is_an_actual_directional_derivative</code>, <code>positive_localization_length_separates_decay_from_the_printed_sign</code>, <code>a_negative_normalized_log_rate_forces_actual_kernel_attenuation</code>, <code>the_positive_printed_rate_forces_growth_of_the_selected_kernel</code>, <code>equation_nine_is_an_actual_fixed_aspect_derivative</code>, <code>equation_eight_is_the_actual_two_length_differential</code>, <code>a_nonzero_one_dimensional_beta_places_a_fixed_point_at_a_zero_scaling_slope</code>, <code>the_fixed_aspect_trajectory_has_the_selected_physical_conductance</code>, <code>reconstructed_conductance_calibrates_a_nonvacuous_beta_derivative</code>, <code>reconstructed_source_formulas_exclude_the_literal_positive_rate</code>, <code>equation_five_makes_selected_transmission_positive</code>, <code>equation_seven_makes_selected_conductivity_positive</code>, <code>named_scaling_output_does_not_supply_printed_equations</code>, <code>landauer_has_the_actual_logarithmic_attenuation_derivative</code>, <code>the_reference_transmission_and_conductance_are_physical</code>, <code>the_reference_one_dimensional_beta_is_strictly_negative</code>, <code>the_local_scaling_readout_has_positive_geometry</code>, <code>the_local_scaling_readout_has_the_actual_fitted_derivatives</code>, <code>the_local_scaling_readout_realizes_both_printed_differential_relations</code>, <code>the_local_scaling_readout_has_the_selected_localization_ratio</code>, <code>the_local_scaling_readout_has_a_nonvacuous_derivative_at_the_selected_width</code>, <code>the_localized_profile_has_unit_logarithmic_slope</code>, <code>the_alternative_profile_has_negative_unit_logarithmic_slope</code>, <code>two_exact_finite_scaling_values_do_not_determine_the_actual_beta_sign</code>, <code>fixed_length_variation_retains_the_actual_differential_relations</code>, <code>changing_width_at_fixed_length_is_not_the_fixed_aspect_beta</code>, <code>inverse_amplitude_is_the_actual_inverse</code>, <code>decaying_amplitude_has_the_actual_squared_norm</code>, <code>growing_inverse_has_the_actual_squared_norm</code>, <code>both_sign_controls_retain_positive_geometry_and_actual_squared_norms</code>, <code>decaying_readout_has_the_actual_negative_log_rate</code>, <code>growing_readout_has_the_actual_positive_log_rate</code>, <code>a_genuinely_decaying_kernel_rejects_the_literal_positive_sign</code>, <code>applying_the_printed_sign_to_the_inverse_is_not_decay_of_the_kernel</code>, <code>the_literal_sign_control_has_a_genuinely_growing_squared_norm</code>, <code>actual_decay_does_not_supply_an_independently_assigned_localization_length</code>, <code>the_actual_decay_control_has_an_inhabited_positive_kernel</code>, <code>selected_formula_packages_reconstruct_source_formula</code>, <code>exact_recursion_and_error_control_establish_finite_bar_data</code>, <code>finite_bar_result_retains_recursive_formula_package</code>, <code>the_controlled_finite_bar_result_exhibits_actual_resolvent_decay</code>, <code>the_physical_finite_bar_result_rejects_the_literal_positive_rate</code>, <code>finite_bar_result_and_sampled_ranges_yield_sampled_data_setup</code>, <code>raw_finite_size_data_establish_scaling_collapse</code>, <code>finite_size_collapse_retains_formula_package</code>, <code>lower_branch_establishes_localization_only_in_sampled_two_dimensional_range</code>, <code>two_branches_and_fits_establish_three_dimensional_transition</code>, <code>scaling_collapse_and_conductance_data_yield_reconstruction_setup</code>, <code>transmission_and_scaling_collapse_establish_conductance_flow</code>, <code>conductance_flow_retains_transport_formula_package</code>, <code>the_reconstructed_flow_has_a_calibrated_actual_nonvacuous_beta</code>, <code>conductance_flow_retains_reconstructed_equations_with_the_literal_rate_separate</code>, <code>numerical_beta_supports_but_does_not_prove_scaling_assumptions</code>, <code>finite_ranges_and_numerical_status_limit_the_conclusions</code>, <code>all_routes_establish_complete_scoped_result</code>, <code>complete_result_and_grounding_establish_grounded_result</code>, <code>grounded_result_transfers_every_claim</code>, <code>one_parameter_localization_scaling_model_retains_paper_semantics</code>, <code>finite_bar_inputs_make_shared_finite_scale_setup</code>, <code>source_inputs_make_shared_scaling_route_applicable</code>, <code>complete_result_realizes_shared_scaling_route_applicability</code>, <code>finite_size_source_inputs_realize_structural_dimensional_localization_flow</code>, <code>finite_size_source_inputs_realize_source_structural_dimensional_localization_flow</code>, <code>complete_result_realizes_shared_one_parameter_localization_scaling</code>, <code>complete_result_exhibits_nonvacuous_shared_one_parameter_localization_scaling</code>, <code>complete_result_realizes_two_sector_rg_flow_topology</code>, <code>finite_size_scaling_model_inputs_establish_theory_model_grounding</code>, <code>established_shared_scaling_and_grounding_establish_grounded_result</code>, <code>complete_result_and_model_inputs_establish_grounded_shared_scaling</code>, <code>grounded_shared_scaling_transfers_every_claim</code>, <code>resolvent_decay_localization_model_retains_paper_semantics</code>, <code>macKinnonKramer_source_inputs_establish_sampled_localization</code>, <code>sampled_localization_realizes_selected_decay_setup</code>, <code>sampled_localization_makes_shared_decay_route_applicable</code>, <code>macKinnonKramer_source_inputs_make_shared_resolvent_decay_route_applicable</code>, <code>macKinnonKramer_source_inputs_realize_structural_resolvent_decay_localization_explanation</code>, <code>macKinnonKramer_source_inputs_realize_source_structural_resolvent_decay_localization_explanation</code>, <code>sampled_localization_realizes_shared_resolvent_decay_localization</code>, <code>sampled_localization_exhibits_nonvacuous_shared_resolvent_decay_localization</code>, <code>resolvent_decay_model_inputs_establish_theory_model_grounding</code>, <code>paper_routes_establish_grounded_sampled_localization</code>, <code>grounded_sampled_localization_transfers_every_shared_claim</code>, <code>exact_recursion_does_not_make_numerical_extrapolation_exact</code>, <code>finite_size_collapse_does_not_prove_one_parameter_scaling</code>, <code>sampled_two_dimensional_localization_does_not_cover_weaker_disorder</code>, <code>branch_separation_does_not_make_critical_values_exact</code>, <code>transmission_decay_does_not_supply_landauer_relation</code>, <code>numerical_continuity_does_not_microscopically_derive_continuity</code>, <code>the_length_path_has_the_actual_selected_aspect</code>, <code>the_family_uses_actual_complex_squared_norms</code>, <code>every_kernel_value_is_positive</code>, <code>every_fixed_width_has_actual_attenuation</code>, <code>the_normalized_rate_is_set_by_the_width</code>, <code>the_fixed_aspect_norm_is_an_actual_width_dependent_value</code>, <code>fixed_aspect_growth_has_a_nonzero_limit</code>, <code>fixed_width_decay_does_not_imply_fixed_aspect_decay</code>, <code>uniform_width_control_supplies_fixed_aspect_attenuation</code>, <code>the_actual_family_has_no_width_uniform_decay_bound</code>, <code>an_actual_width_independent_family_realizes_uniform_control</code>, <code>delayed_family_uses_actual_complex_squared_norms</code>, <code>delayed_norms_are_positive_and_bounded</code>, <code>the_delayed_tail_has_a_width_dependent_prefactor</code>, <code>every_delayed_fixed_width_has_actual_attenuation</code>, <code>every_delayed_fixed_width_has_the_same_asymptotic_rate</code>, <code>sufficiently_wide_delayed_fixed_aspect_values_are_one</code>, <code>every_delayed_fixed_aspect_limit_is_one</code>, <code>a_common_asymptotic_rate_does_not_supply_uniform_tail_control</code>, <code>fixed_aspect_ratio_does_not_prove_channel_independence</code>, <code>sampled_ranges_do_not_exhaust_all_widths_and_disorders</code>, <code>technical_completion_does_not_supply_theory_world_grounding</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (10)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>finite_bar_route_is_semantically_realized</code>, <code>collapse_route_is_semantically_realized</code>, <code>two_dimensional_route_is_semantically_realized</code>, <code>three_dimensional_route_is_semantically_realized</code>, <code>conductance_route_is_semantically_realized</code>, <code>support_route_is_semantically_realized</code>, <code>scope_route_is_semantically_realized</code>, <code>complete_route_is_semantically_realized</code>, <code>route_semantic_realization_is_exhaustive</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (12)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>source_contracts_and_local_data_are_independent_hypotheses</code>, <code>setup_and_result_steps_apply_exact_semantic_inputs</code>, <code>finite_bar_result_retains_controlled_numerical_status</code>, <code>the_physical_finite_bar_route_retains_the_separate_decay_interpretation</code>, <code>collapse_retains_controlled_numerical_status</code>, <code>conductance_flow_retains_imported_landauer_input</code>, <code>scaling_support_retains_evidential_interpretation</code>, <code>scope_retains_open_obligations</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (23)</h3><p class="identifier-run"><code>finiteBarSetup</code>, <code>recursiveLocalizationCalculation</code>, <code>resolventDecayInterpretation</code>, <code>establishedControlledFiniteBarLocalizationLength</code>, <code>literalResolventRateExcluded</code>, <code>sampledRangeLocalData</code>, <code>sampledDataSetup</code>, <code>finiteSizeScalingCalculation</code>, <code>establishedOneParameterFiniteSizeCollapse</code>, <code>twoDimensionalBranchCalculation</code>, <code>establishedSampledTwoDimensionalLocalization</code>, <code>threeDimensionalBranchCalculation</code>, <code>establishedThreeDimensionalAndersonTransition</code>, <code>conductanceReconstructionLocalData</code>, <code>conductanceReconstructionSetup</code>, <code>conductanceFlowCalculation</code>, <code>establishedReconstructedConductanceFlow</code>, <code>numericalSupportCalculation</code>, <code>establishedNumericalScalingSupport</code>, <code>scopeAssessment</code>, <code>establishedQualifiedScope</code>, <code>distinctDimensionalSectors</code>, <code>completeScopedResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (23)</h3><p class="identifier-run"><code>finiteBarSetup</code>, <code>recursionCalculation</code>, <code>decayInterpretation</code>, <code>finiteBarResult</code>, <code>literalRateAudit</code>, <code>sampledRangeData</code>, <code>sampledDataSetup</code>, <code>collapseCalculation</code>, <code>collapseResult</code>, <code>twoDimensionalCalculation</code>, <code>twoDimensionalResult</code>, <code>threeDimensionalCalculation</code>, <code>threeDimensionalResult</code>, <code>conductanceData</code>, <code>conductanceSetup</code>, <code>conductanceCalculation</code>, <code>conductanceResult</code>, <code>supportCalculation</code>, <code>supportResult</code>, <code>scopeCalculation</code>, <code>scopeResult</code>, <code>distinctSectors</code>, <code>completeResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (23)</h3><p class="identifier-run"><code>selectFiniteAndersonBar</code>, <code>calculateRecursiveLocalizationLength</code>, <code>interpretResolventDecayNormalization</code>, <code>deriveControlledFiniteBarResult</code>, <code>auditLiteralResolventRate</code>, <code>selectSampledDataRanges</code>, <code>deriveSampledDataSetup</code>, <code>calculateFiniteSizeCollapse</code>, <code>deriveFiniteSizeCollapse</code>, <code>calculateTwoDimensionalBranch</code>, <code>deriveSampledTwoDimensionalLocalization</code>, <code>calculateThreeDimensionalBranches</code>, <code>deriveThreeDimensionalTransition</code>, <code>selectConductanceReconstructionAssumptions</code>, <code>deriveConductanceReconstructionSetup</code>, <code>calculateConductanceFlow</code>, <code>deriveConductanceFlow</code>, <code>calculateNumericalScalingSupport</code>, <code>deriveNumericalScalingSupport</code>, <code>assessFiniteRangeAndNumericalScope</code>, <code>deriveQualifiedScope</code>, <code>selectDistinctDimensionalSectors</code>, <code>assembleCompleteResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (8)</h3><p class="identifier-run"><code>controlledFiniteBarLocalizationLength</code>, <code>oneParameterFiniteSizeCollapse</code>, <code>sampledTwoDimensionalLocalization</code>, <code>threeDimensionalAndersonTransition</code>, <code>reconstructedConductanceFlow</code>, <code>numericalScalingSupport</code>, <code>qualifiedScope</code>, <code>completeScopedResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (8)</h3><p class="identifier-run"><code>recursiveResolventAndErrorControl</code>, <code>numericalFiniteSizeCollapse</code>, <code>sampledTwoDimensionalLowerBranch</code>, <code>threeDimensionalBranchSeparation</code>, <code>landauerConductanceReconstruction</code>, <code>aPosterioriScalingEvidence</code>, <code>finiteRangeAndNumericalScope</code>, <code>completePaperAssessment</code></p></div>
+      </section>
+    </details>
+          <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="controlledFiniteBarLocalizationLength">
+        <h3 data-route-field="identifier"><code>controlledFiniteBarLocalizationLength</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>recursiveResolventAndErrorControl</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>selectFiniteAndersonBar</code>, <code>calculateRecursiveLocalizationLength</code>, <code>interpretResolventDecayNormalization</code>, <code>deriveControlledFiniteBarResult</code>, <code>auditLiteralResolventRate</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>finiteBarResult</code>, <code>literalRateAudit</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="oneParameterFiniteSizeCollapse">
+        <h3 data-route-field="identifier"><code>oneParameterFiniteSizeCollapse</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>numericalFiniteSizeCollapse</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>controlledFiniteBarLocalizationLength</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>selectSampledDataRanges</code>, <code>deriveSampledDataSetup</code>, <code>calculateFiniteSizeCollapse</code>, <code>deriveFiniteSizeCollapse</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>collapseResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="sampledTwoDimensionalLocalization">
+        <h3 data-route-field="identifier"><code>sampledTwoDimensionalLocalization</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>sampledTwoDimensionalLowerBranch</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>oneParameterFiniteSizeCollapse</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateTwoDimensionalBranch</code>, <code>deriveSampledTwoDimensionalLocalization</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>twoDimensionalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="threeDimensionalAndersonTransition">
+        <h3 data-route-field="identifier"><code>threeDimensionalAndersonTransition</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>threeDimensionalBranchSeparation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>oneParameterFiniteSizeCollapse</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateThreeDimensionalBranches</code>, <code>deriveThreeDimensionalTransition</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>threeDimensionalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="reconstructedConductanceFlow">
+        <h3 data-route-field="identifier"><code>reconstructedConductanceFlow</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>landauerConductanceReconstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>oneParameterFiniteSizeCollapse</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>selectConductanceReconstructionAssumptions</code>, <code>deriveConductanceReconstructionSetup</code>, <code>calculateConductanceFlow</code>, <code>deriveConductanceFlow</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>conductanceResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="numericalScalingSupport">
+        <h3 data-route-field="identifier"><code>numericalScalingSupport</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>aPosterioriScalingEvidence</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>reconstructedConductanceFlow</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateNumericalScalingSupport</code>, <code>deriveNumericalScalingSupport</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>supportResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="qualifiedScope">
+        <h3 data-route-field="identifier"><code>qualifiedScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>finiteRangeAndNumericalScope</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>controlledFiniteBarLocalizationLength</code>, <code>oneParameterFiniteSizeCollapse</code>, <code>sampledTwoDimensionalLocalization</code>, <code>threeDimensionalAndersonTransition</code>, <code>numericalScalingSupport</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assessFiniteRangeAndNumericalScope</code>, <code>deriveQualifiedScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeScopedResult">
+        <h3 data-route-field="identifier"><code>completeScopedResult</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>controlledFiniteBarLocalizationLength</code>, <code>oneParameterFiniteSizeCollapse</code>, <code>sampledTwoDimensionalLocalization</code>, <code>threeDimensionalAndersonTransition</code>, <code>reconstructedConductanceFlow</code>, <code>numericalScalingSupport</code>, <code>qualifiedScope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>selectDistinctDimensionalSectors</code>, <code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving eight routes, twenty-three claims, one independent root, the reconstructed equations (1)-(9) spine and separate literal-rate audit, controlled recursion and collapse status, sampled 2D scope, nonexact 3D critical data, the imported Landauer bridge, actual fixed-aspect derivatives with fitted-function inputs, complete range restrictions, two conditional shared-model groundings, seventeen countermodels covering actual decay and uniform onset, and six status audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/MacKinnonKramer1981.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/MacKinnonKramer1981/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/MacKinnonKramer1981/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-bar","label":"Model: finite Anderson bar","terms":["finite Anderson bar","quasi-one-dimensional bar","Anderson bar","sliced Hamiltonian"]},
+      {"target":"concept-recursion","label":"Numerics: controlled resolvent recursion","terms":["controlled resolvent recursion","exact inverse-resolvent recursion","stabilization frequency","target relative error","end-to-end resolvent"]},
+      {"target":"concept-collapse","label":"Scaling: finite-size collapse","terms":["finite-size scaling collapse","finite-size collapse","disorder-only rescaling","fitted scaling curve","collapse does not prove"]},
+      {"target":"concept-2d","label":"2D: sampled localization","terms":["sampled two-dimensional localization","sampled 2D range","two-dimensional lower branch","weaker disorder"]},
+      {"target":"concept-3d","label":"3D: branch separation","terms":["three-dimensional branch separation","3D Anderson transition","localized and conducting branches","critical disorder","critical data"]},
+      {"target":"concept-conductance","label":"Transport: reconstructed conductance flow","terms":["reconstructed conductance flow","conductance reconstruction","transport contract","Landauer relation","conductance beta"]},
+      {"target":"concept-support","label":"Evidence: a posteriori scaling support","terms":["a posteriori scaling support","numerical scaling evidence","numerical continuity","numerical beta functions","single scaling variable"]},
+      {"target":"concept-scope","label":"Scope: finite numerical range","terms":["qualified numerical scope","scope restriction","nonexhaustive ranges","nonunique extrapolation","sampled and explicitly extrapolated regimes"]},
+      {"target":"concept-shared-scaling","label":"Shared semantics: one-parameter flow","terms":["shared one-parameter scaling model","OneParameterLocalizationScaling","first adapter"]},
+      {"target":"concept-shared-resolvent","label":"Shared semantics: resolvent decay","terms":["shared resolvent-decay model","ResolventDecayLocalization","second adapter"]},
+      {"target":"concept-grounding","label":"Interpretation: theory/world grounding","terms":["theory/world grounding","TheoryModelGrounding","theory-use","world-representation"]},
+      {"target":"eq-bar-setup","label":"Equation 1: Anderson bar","terms":["L much greater than M","rectangular diagonal disorder"]},
+      {"target":"eq-recursion-control","label":"Equation 2: recursive calculation","terms":["variance computed with the mean"]},
+      {"target":"eq-finite-bar-result","label":"Equation 3: controlled finite data","terms":["finite extrapolation remains nonexact"]},
+      {"target":"eq-sampled-ranges","label":"Equation 4: sampled ranges","terms":["4 ≤ W ≤ 15","10 ≤ W ≤ 28"]},
+      {"target":"eq-collapse","label":"Equation 5: finite-size collapse","terms":["one fitted finite-size scaling curve"]},
+      {"target":"eq-two-dimensional","label":"Equation 6: sampled 2D branch","terms":["any transition, if present"]},
+      {"target":"eq-three-dimensional","label":"Equation 7: estimated 3D transition","terms":["estimated continuous 3D"]},
+      {"target":"eq-conductance-contract","label":"Equation 8: transport assumptions","terms":["transmission decays exponentially","fixed L/M"]},
+      {"target":"eq-conductance-flow","label":"Equation 9: reconstructed flow","terms":["localized, 2D, and 3D asymptotic"]},
+      {"target":"eq-scaling-support","label":"Equation 10: numerical evidence","terms":["negative throughout sampled 2D"]},
+      {"target":"eq-qualified-scope","label":"Equation 11: retained limits","terms":["controlled but finite precision"]},
+      {"target":"eq-complete-result","label":"Equation 12: complete scoped result","terms":["finite-bar result","qualified scope"]},
+      {"target":"eq-shared-scaling","label":"Equation 13: shared scaling","terms":["dimension-specific asymptotics"]},
+      {"target":"eq-shared-resolvent","label":"Equation 14: shared localization","terms":["sampled 2D decay"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

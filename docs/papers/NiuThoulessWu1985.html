@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Niu, Thouless, and Wu's 1985 topological Hall paper.">
+  <title>Quantized Hall Conductance as a Topological Invariant — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 122</span></div>
+      <p class="kicker">Formal reconstruction · interacting disordered many-body Hall system, twisted boundary torus, Kubo curvature response, thermodynamic boundary insensitivity, first Chern invariant, gap-preserving stability, conditional fractional averaging, nonrigorous parent-state scenario, bulk transport scope, and explicit edge exclusion</p>
+      <h1>Quantized Hall Conductance as a Topological Invariant</h1>
+      <p class="subtitle">From the many-body Kubo formula to integer bulk quantization—and the additional hypotheses and unresolved scenario behind the fractional extension</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Qian Niu, David J. Thouless, and Yong-Shi Wu</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.NiuThoulessWu1985</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">For a two-dimensional interacting and possibly disordered many-electron system in a bulk geometry, gauge-covariant boundary twists form a closed two-cycle. With a nondegenerate ground state and a finite gap at every twist, the many-body Kubo calculation expresses the fixed-boundary Hall response as ground-state curvature in twist space. Absence of long-range ground-state correlations and the thermodynamic limit, together with an explicit boundary-insensitivity calculation, identify that response with its twist average and the curvature integral. Return of the ground state up to phase around the twist torus makes the integral a first Chern class and hence an integer invariant, fixing the bulk Hall response in conductance units. The integer value is stable under continuous changes of potential, interaction, and disorder only while the gap remains open. A separate conditional fractional route averages a topological curvature sum over a finite macroscopically separated ground space and additionally requires degeneracy, discrete symmetry breaking, and an interaction-generated gap. The proposed parent-state construction predicts the needed sectors but is explicitly nonrigorous and leaves geometry and even-denominator questions open. The transport interpretation is bulk only, uses an adiabatic twist cycle, treats Laughlin's comparison as requiring an additional approximation, does not calculate edge currents, and records rather than independently proves a mobility-gap extension.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">8 routes · 27 semantic claims · 27 sourced steps · 2 independent roots · 5 value-level formula packages · 1 fixed-twist Kubo route · 1 imported thermodynamic boundary-control route · 1 integer Chern route · 1 gap-preserving stability route · 1 independent controlled and interpretive fractional route · 1 expectational nonrigorous parent-state route · 1 bulk-scope route · 1 seven-part synthesis · 1 conditionally grounded shared integer topological-response model · 9 formal countermodels · 4 status audits · 3 dependency audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal reconstruction follows the integer argument in three stages. The Kubo formula becomes twist-space curvature at fixed boundary phase. Short-range correlations and a thermodynamic boundary-insensitivity input permit twist averaging. A nondegenerate gapped ground-state line bundle over the twist torus then supplies the integer first Chern invariant.</p>
+        <p>Topological stability is conditional on the gap remaining open; allowing interactions and disorder does not prove such a gap. The result is a bulk thermodynamic statement, not pointwise finite-volume quantization and not an edge-current calculation.</p>
+        <p>The fractional branch is not obtained from the nondegenerate integer theorem. It introduces a finite macroscopically separated ground space, a topological sum over that space, and division by its degeneracy, together with discrete symmetry breaking and an interaction-generated gap. The parent-state construction is retained only as a nonrigorous scenario.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement below comes only from <code>NiuThoulessWu1985.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The Kubo manipulation, boundary estimate, thermodynamic limit, Chern calculation, degenerate average, and parent-state construction remain explicit proposition-valued inputs. The displayed coefficient formulas are the value-level propositions retained by <code>HallTopologicalFormulaReadout</code>; the spectral sums and integrals are selected imported values, not silently evaluated here.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#twists">2 · Twisted Kubo response</a><a href="#averaging">3 · Thermodynamic averaging</a><a href="#integer">4 · Integer topology</a><a href="#fractional">5 · Fractional route</a><a href="#parent-state">6 · Parent-state scenario</a><a href="#bulk-scope">7 · Transport scope</a><a href="#shared-semantics">8 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Two compatible methods, but two distinct ground-space routes</h2></div>
+        <p class="lead dropcap">The nondegenerate integer branch begins with the twisted-boundary Kubo calculation, then passes through thermodynamic averaging to integer quantization, stability, and bulk transport scope. The fractional branch is a second independent root: it repeats the applicable twisted-boundary, finite-gap, short-range-correlation, and thermodynamic-limit hypotheses under a degenerate ground-space setup, then yields a conditional fractional result and a nonrigorous parent-state scenario. A final route assembles all seven preceding outputs.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>Twisted-boundary Kubo response</strong><span>interactions and disorder allowed · unique gapped ground state at every twist · fixed-twist curvature</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ short-range correlations plus thermodynamic boundary control</div>
+          <div class="route-node entropy"><strong>Twist-averaged curvature response</strong><span>boundary sensitivity exponentially small · fixed twist equals average in the limit</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ integer branch; the fractional branch starts independently with analogous averaging hypotheses</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node primary"><strong>Integer nondegenerate route</strong><span>phase return · first Chern class · integer response</span></div><div class="route-arrow" aria-hidden="true">↓</div><div class="route-node extension"><strong>Gap-preserving stability</strong><span>potential · interaction · disorder</span></div><div class="route-node extension"><strong>Bulk transport scope</strong><span>flux insertion · transported charge · no edge calculation</span></div></div>
+            <div class="route-branch"><div class="route-node warning"><strong>Conditional fractional route</strong><span>finite degeneracy · topological Chern sum · symmetry breaking · interaction gap</span></div><div class="route-arrow" aria-hidden="true">↓</div><div class="route-node warning"><strong>Parent-state scenario</strong><span>magnetic-translation sectors · proposed switching · explicitly nonrigorous</span></div></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ all seven results</div>
+          <div class="route-node primary"><strong>Complete scoped result</strong><span>integer theorem, stability, conditional fraction, parent-state status, and bulk qualifications retained</span></div>
+          <figcaption id="route-caption">Figure 1. Eight routes. The integer and fractional branches use analogous boundary-averaging logic but do not inherit one another's incompatible ground-space hypotheses.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Many-body Kubo formula to twist curvature</td><td><span class="status paper-derivation">paper calculation</span></td><td>Nondegeneracy and a finite gap at every twist are explicit setup assumptions.</td></tr>
+          <tr><td>Fixed twist to twist average</td><td><span class="status imported">imported boundary control</span></td><td>Short-range correlations and the thermodynamic limit are required.</td></tr>
+          <tr><td>Curvature integral to integer response</td><td><span class="status paper-derivation">Chern calculation</span></td><td>The ground state must return up to phase around the twist torus.</td></tr>
+          <tr><td>Integer response under deformation</td><td><span class="status paper-derivation">deformation argument</span></td><td>Stability lasts only while the gap remains open.</td></tr>
+          <tr><td>Degenerate curvature sum to fractional response</td><td><span class="status approximation">controlled and interpretive</span></td><td>Degeneracy alone does not supply the topological sum.</td></tr>
+          <tr><td>Parent-state counting to physical ground space</td><td><span class="status expectation">author scenario</span></td><td>The paper explicitly disclaims a rigorous proof.</td></tr>
+          <tr><td>Bulk invariant to measured transport</td><td><span class="status interpretation">qualified transport reading</span></td><td>Edge currents are excluded and Laughlin's comparison adds an approximation.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="twists">
+        <div class="section-head"><span class="section-number">02</span><h2>Boundary phases turn velocity response into geometry on a twist torus</h2></div>
+        <p class="lead">The setup selects a two-dimensional many-body electron system in a perpendicular magnetic field. The Hamiltonian may include many-body interactions, substrate disorder, and a nonperiodic substrate potential. The geometry is bulk and explicitly excludes edge current from this calculation.</p>
+
+        <p>Gauge-covariant boundary twists form a closed two-cycle. The transformed Hamiltonian depends on those twists, and its velocity operators are twist derivatives. The selected ground state spans a ground sector that is nondegenerate and separated from excitations by a finite gap for every twist, in a weak-field zero-temperature regime.</p>
+
+        <div class="equation conclusion" id="eq-fixed-twist">
+          <span class="formula">sigma(theta, phi) = i (e^2 hbar / A) S_2.1(theta, phi)</span>
+          <br>
+          <span class="formula">= i (e^2 / (A hbar)) S_2.6(theta, phi)</span>
+          <br>
+          <span class="formula">= i (e^2 / hbar) B(theta, phi)</span>,
+          where both spectral sums are computed from Hamiltonian-domain operators, eigenvectors, energies, and occupations; B is the antisymmetric inner product of actual ground-state derivatives.
+          <span class="condition"><code>EquationTwoOneAt</code>, <code>EquationTwoSixAt</code>, <code>EquationTwoEightAt</code>, and <code>KuboTwistResult</code>; journal pp. 3373–3374, equations (2.1), (2.6), and (2.8)</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>Interactions and disorder are admitted into the Hamiltonian setup; they do not establish the assumed gap. The spectral data retain a self-adjoint Hamiltonian, a complete orthonormal eigenbasis, a nonempty occupied and excited sector, Hermitian perturbations, and convergence of the transition sum. A unitary identification acts on both eigenvectors and operator actions. The exact perturbative sum-to-state-derivative identity remains a mathematical input; <code>spectral_reduction_derives_fixed_twist_formulas</code> derives the two subsequent response normalizations from it.</p>
+        <p>The dimensionless bracket uses theta and phi derivatives, following the first line of printed Eq. (2.8) and theta = alpha L1, phi = beta L2. The final derivative in the printed second line is labelled alpha; that typographical discrepancy is not silently treated as a different coordinate convention.</p>
+      </section>
+
+      <section id="averaging">
+        <div class="section-head"><span class="section-number">03</span><h2>Thermodynamic boundary insensitivity permits twist averaging</h2></div>
+        <p class="lead">The fixed-boundary curvature formula still depends on a chosen twist. The averaging route adds absence of long-range ground-state correlations and takes the thermodynamic limit. Its supplied boundary-control calculation makes boundary sensitivity exponentially small in the bulk.</p>
+
+        <div class="equation conclusion" id="eq-averaging">
+          <span class="formula">0 &lt;= theta, phi &lt;= 2 pi</span>,
+          <span class="formula">sigma(theta, phi) = sigma_bar</span> in the boundary-insensitive thermodynamic limit,
+          <br>
+          <span class="formula">C = (1/(2 pi i)) integral [-B(theta, phi)] dtheta dphi</span>,
+          <span class="formula">sigma_bar = g C</span>, with <span class="formula">g = e^2/h</span>.
+          <span class="condition"><code>TwistTorusRangesAt</code>, <code>NormalizedTwistCurvatureIntegralAt</code>, <code>EquationTwoNineAt</code>, <code>ConductanceUnitAt</code>, and <code>ThermodynamicAveragingResult</code>; journal p. 3374, equation (2.9), and Appendix</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>Equation (2.9) reverses the derivative bracket in Eq. (2.8). Lean retains this minus sign, actual iterated interval integrals, and explicit integrability. The averaged normalization is derived using hbar = h/(2 pi); it is not supplied as an independent conclusion. A nonzero constant-curvature probe retains the fixed and averaged formulas while rejecting the unreversed bracket. Boundary insensitivity remains a separate imported thermodynamic input, and the result does not establish pointwise quantization at finite volume.</p>
+      </section>
+
+      <section id="integer">
+        <div class="section-head"><span class="section-number">04</span><h2>A nondegenerate gapped ground state makes the curvature integral an integer invariant</h2></div>
+        <p class="lead">The integer route adds the requirement that the ground state return to itself up to phase around cycles of the twist torus. The topological calculation identifies the curvature integral with a first Chern class, identifies that class with the selected integer invariant, and calculates the response normalization in the selected conductance unit.</p>
+
+        <div class="equation conclusion" id="eq-integer-response">
+          <span class="formula">C = c</span> with <span class="formula">c</span> an integer first-Chern invariant,
+          <br>
+          <span class="formula">sigma_bar = (e^2/h) c</span>.
+          <span class="condition"><code>IntegerChernNormalizationAt</code>, <code>equation_two_nine_and_Chern_integrality_force_integer_response</code>, and <code>IntegerQuantizedBulkHallResult</code>; journal pp. 3372, 3374</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>The nondegenerate integer route does not produce a fractional response. <code>integer_calculation_retains_printed_formula_package</code> requires the conductance unit and Chern normalization before the integer result is built. Its robustness also has a precise condition: a continuous deformation may vary substrate potential, interaction, and disorder, but the finite gap must remain open throughout.</p>
+
+        <div class="equation" id="eq-stability">
+          integer Chern response + continuous deformation + open gap throughout
+          <br>
+          ⇒ invariant and Hall value remain stable,
+          whether the retained gap is magnetic, periodic-potential, or interaction generated.
+          <span class="condition"><code>DeformationStabilityResult</code>; journal pp. 3372, 3374</span>
+          <span class="eqno">(4)</span>
+        </div>
+      </section>
+
+      <section id="fractional">
+        <div class="section-head"><span class="section-number">05</span><h2>The fractional route averages a topological sum over a finite ground space</h2></div>
+        <p class="lead">The intended fractional generalization replaces the unique state by a finite set of macroscopically separated ground states. The supplied calculation makes the sum of their curvature integrals topological, divides the integer value by the degeneracy in the response normalization, and records three necessary features of this route: degeneracy, discrete symmetry breaking, and an interaction-generated gap.</p>
+
+        <div class="equation conclusion" id="eq-fractional-response">
+          <span class="formula">C_sum = sum_j (1/(2 pi i)) integral B_j(theta, phi) dtheta dphi</span>,
+          <span class="formula">sigma_frac = g C_sum / d</span>, with <span class="formula">g = e^2/h</span>,
+          <br>
+          requiring degeneracy, discrete symmetry breaking, and an interaction-generated gap.
+          <span class="condition"><code>DegenerateNormalizedCurvatureTermsAt</code>, <code>EquationThreeOneAt</code>, and <code>ConditionalFractionalTopologicalResult</code>; journal pp. 3374–3375, equation (3.1)</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>Degeneracy alone is insufficient: the topological Chern sum and its normalization are separate calculation inputs. The source graph therefore marks the result as both controlled and interpretive. <code>fractional_calculation_retains_printed_formula_package</code> keeps the generic <span class="formula">d</span>-fold Section III formula separate from both the nondegenerate integer package and the later parent-state <span class="formula">c/p</span> package.</p>
+
+        <div class="logic-note"><h3>An independent degenerate setup</h3><p><code>FractionalDegenerateSetup</code> now states its own interacting twisted-boundary system, finite gap, short-range correlations, thermodynamic limit, finite degeneracy, and macroscopic separation. Its calculation supplies the boundary-insensitive twist average and degenerate Chern sum directly. The checked theorem <code>fractional_route_does_not_inherit_nondegenerate_integer_route</code> prevents the fractional branch from silently importing the incompatible nondegenerate conclusion.</p></div>
+      </section>
+
+      <section id="parent-state">
+        <div class="section-head"><span class="section-number">06</span><h2>Parent-state counting is a proposed mechanism, not a rigorous ground-state derivation</h2></div>
+        <p class="lead">The parent-state route assumes the conditional fractional result and constructs parent states at filling <span class="formula">1/p</span> on the twist torus. The scenario places them in distinct magnetic-translation sectors, proposes adiabatic switching of the interaction, and predicts both the degeneracy degree and discrete symmetry breaking. Only here does the formalization identify the generic degree <span class="formula">d</span> with <span class="formula">p</span>, extend the theta range to <span class="formula">0 &lt;= theta &lt;= 2 pi p</span>, and retain Eq. (3.12).</p>
+
+        <div class="equation conclusion" id="eq-parent-state">
+          fractional-filling parent states in distinct translation sectors
+          + proposed adiabatic interaction switching
+          <br>
+          ⇒ <span class="formula">d = p</span>,
+          <span class="formula">C_ext = (1/(2 pi i)) integral_0^(2 pi p) integral_0^(2 pi) B_ext(theta, phi) dtheta dphi = c</span>,
+          <span class="formula">sigma_frac = (e^2/h) c/p</span>,
+          plus predicted degeneracy and symmetry breaking,
+          but not a rigorous ground-state derivation;
+          even-denominator and geometry questions remain open.
+          <span class="condition"><code>ParentStateFillingDenominatorAt</code>, <code>ExtendedZoneRangesAt</code>, <code>ExtendedZoneNormalizedCurvatureIntegralAt</code>, <code>EquationThreeTwelveAt</code>, and <code>ParentStateScenarioAssessment</code>; journal pp. 3375–3376, equations (3.11)–(3.12)</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p><code>parent_state_calculation_retains_printed_formula_package</code> keeps the extended-zone <span class="formula">c/p</span> formula attached to the exact parent-state premises rather than the generic degenerate route. <code>equation_three_twelve_reduces_to_integer_at_degree_one</code> checks only the denominator-one algebraic reduction. The authors' nonrigorous disclaimer is itself a source-mapped evidence claim. Both the calculation and its limitation survive into the complete result; the formal countermodel blocks any promotion from counting scenario to proof.</p>
+      </section>
+
+      <section id="bulk-scope">
+        <div class="section-head"><span class="section-number">07</span><h2>The invariant is interpreted as transported bulk charge, with edge and mobility qualifications retained</h2></div>
+        <p class="lead">Starting from the integer result, a cycle around the twist torus represents adiabatic flux insertion, and the twist-averaged response is identified with transported charge per cycle.</p>
+
+        <div class="equation conclusion" id="eq-bulk-scope">
+          twist cycle ↔ adiabatic flux insertion,
+          &nbsp; averaged Hall response ↔ transported charge per cycle,
+          <br>
+          with an additional approximation in Laughlin's argument,
+          no edge-current calculation,
+          and a stated mobility-gap extension.
+          <span class="condition"><code>BulkTransportScopeResult</code>; journal pp. 3373, 3376–3377</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>The mobility-gap extension is represented as an asserted scope statement, not as an additional derivation in this Lean module. Likewise, a bulk topological result cannot be used to infer an edge-current calculation.</p>
+
+        <div class="equation" id="eq-complete-result">
+          complete scoped result
+          = fixed-twist Kubo curvature + thermodynamic averaging
+          + integer quantization + gap-preserving stability
+          + conditional fractional route + nonrigorous parent scenario
+          + qualified bulk transport interpretation.
+          <span class="condition"><code>CompleteScopedResult</code>; declared main conclusion</span>
+          <span class="eqno">(8)</span>
+        </div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">08</span><h2>The integer route realizes the reusable topological transverse-response model</h2></div>
+        <p class="lead">The shared adapter selects the many-body description, system, twist torus, ground sector, averaged response, curvature integral, integer invariant, conductance unit, and thermodynamic regime. The integer result directly conjoins the gapped two-parameter family, response–curvature identity, integrality output, and response normalization. The implication-valued route is reconstructed from that output-led result.</p>
+
+        <div class="equation" id="eq-shared-topology">
+          established nondegenerate integer Hall result
+          <br>
+          ⇒ established shared topological transverse response.
+          <span class="condition"><code>integer_result_establishes_shared_topological_response</code></span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>The shared stability adapter separately exposes the continuous potential variation and actual open-gap setup through <code>deformation_inputs_select_shared_gap_preserving_stability_setup</code>. The paper-local calculation realizes the conditional shared rule, while <code>open_gap_inputs_establish_shared_gap_preserving_stability</code> and <code>deformation_result_establishes_shared_gap_preserving_stability</code> reach the output-led stability endpoint. That endpoint stores the open-gap deformation and stable response, then reconstructs the implication-valued route.</p>
+
+        <p>The source-sensitive adapter retains the route that produced the common integer response. <code>NTWTopologicalTransverseResponseDerivationObtains</code> interprets a distinct many-body token by the raw fixed-twist Kubo, thermodynamic boundary-insensitivity, twist-average, and first-Chern contracts. <code>many_body_twist_average_and_Chern_inputs_make_shared_topological_response_route_applicable</code> executes those stages without a shared established endpoint. <code>many_body_twist_average_and_Chern_inputs_realize_structural_topological_response_explanation</code> gives the ordinary explanation, and <code>many_body_twist_average_and_Chern_inputs_realize_source_structural_topological_response_explanation</code> retains NTW's derivational source. <code>many_body_Chern_and_open_gap_inputs_realize_source_protected_topological_response_transfer</code> additionally consumes the explicit open-gap deformation setup and stability calculation.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Source-sensitive many-body topology</span><span class="status deduction">fixed-twist Kubo + thermodynamic average + first Chern class</span></div><p>The shared integer endpoint does not turn NTW's many-body twist-torus derivation into TKNN's magnetic-band phase-winding argument.</p><span class="source-anchor">journal pp. 3373-3374 · Eqs. (2.1)-(2.9) · Appendix boundary estimate</span></div>
+
+        <p>The model is not automatically grounded. Grounding in the interacting disordered many-body Hall theory and the selected bulk Hall world requires the twisted-boundary family, selected ground sector, finite gap, fixed-twist response selection, weak-field regime, explicit theory use, world representation, and theory/world claim-transfer bridges. It does not consume boundary averaging, the response–curvature identity, integrality, or normalization. With those inputs, <code>integer_result_and_model_inputs_establish_grounded_shared_topological_response</code> establishes the grounded result and every shared claim transfers to both semantics.</p>
+
+        <p>The adapter exports the integer core. It does not convert the conditional fractional route, parent-state scenario, edge exclusion, or mobility-gap assertion into generic topological-response theorems.</p>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-twists" data-concept-definition><h3>Twisted boundary torus</h3><p>The closed two-parameter family of gauge-covariant boundary phases used to differentiate the many-body Hamiltonian.</p><span class="source-anchor"><code>TwistedBoundarySetup</code></span></article>
+          <article class="concept-entry" id="concept-kubo" data-concept-definition><h3>Fixed-twist Kubo curvature</h3><p>The many-body Hall response rewritten as ground-state curvature with respect to the two twists.</p><span class="source-anchor"><code>KuboTwistResult</code></span></article>
+          <article class="concept-entry" id="concept-average" data-concept-definition><h3>Thermodynamic twist average</h3><p>The boundary-insensitive bulk limit equating fixed-twist response, twist average, and curvature integral.</p><span class="source-anchor"><code>ThermodynamicAveragingResult</code></span></article>
+          <article class="concept-entry" id="concept-integer" data-concept-definition><h3>Integer Chern response</h3><p>The nondegenerate gapped route from the twist-space first Chern class to integer bulk Hall response.</p><span class="source-anchor"><code>IntegerQuantizedBulkHallResult</code></span></article>
+          <article class="concept-entry" id="concept-stability" data-concept-definition><h3>Gap-preserving stability</h3><p>Constancy of the integer invariant and response under continuous variation while the finite gap remains open.</p><span class="source-anchor"><code>DeformationStabilityResult</code></span></article>
+          <article class="concept-entry" id="concept-fractional" data-concept-definition><h3>Conditional fractional route</h3><p>The degenerate-ground-space topological average with symmetry-breaking and interaction-gap requirements.</p><span class="source-anchor"><code>ConditionalFractionalTopologicalResult</code></span></article>
+          <article class="concept-entry" id="concept-parent" data-concept-definition><h3>Nonrigorous parent-state scenario</h3><p>Translation-sector counting and proposed interaction switching retained as expectation with open geometry questions.</p><span class="source-anchor"><code>ParentStateScenarioAssessment</code></span></article>
+          <article class="concept-entry" id="concept-bulk" data-concept-definition><h3>Bulk transport scope</h3><p>Flux-cycle transport interpretation with Laughlin approximation, edge exclusion, and mobility-gap assertion.</p><span class="source-anchor"><code>BulkTransportScopeResult</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared integer topological response</h3><p>The reusable gapped two-parameter, curvature, integrality, normalization, grounding, and transfer semantics.</p><span class="source-anchor"><code>sharedTopologicalResponseModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, blocked shortcuts, and provenance</h2></div>
+        <p>The source map declares eight routes, twenty-seven claims, and twenty-seven sourced steps. Coverage interprets every claim, certifies every route, and proves exhaustive realization. Five extra claims and steps retain the Kubo, averaging, integer, generic fractional, and parent-state formula packages from exact stage inputs before the corresponding result steps run. The seven-part scoped conjunction is the declared main conclusion.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Twisted-boundary Kubo</td><td>—</td><td>Kubo formula package + fixed-twist curvature response</td><td><span class="status paper-derivation">independent many-body root</span></td></tr>
+          <tr><td>Thermodynamic averaging</td><td>Twisted Kubo</td><td>Averaging formula package + twist-averaged curvature integral</td><td><span class="status imported">boundary-insensitivity input</span></td></tr>
+          <tr><td>Integer quantization</td><td>Thermodynamic averaging</td><td>Integer formula package + integer bulk Hall response</td><td><span class="status paper-derivation">nondegenerate Chern route</span></td></tr>
+          <tr><td>Deformation stability</td><td>Integer quantization</td><td>Gap-preserving integer stability</td><td><span class="status paper-derivation">topological deformation</span></td></tr>
+          <tr><td>Fractional degenerate ground space</td><td>—</td><td>Fractional formula package + conditional fractional response</td><td><span class="status approximation">independent, controlled, and interpretive</span></td></tr>
+          <tr><td>Parent-state scenario</td><td>Fractional route</td><td>Parent-state formula package + nonrigorous scenario assessment</td><td><span class="status expectation">expectation plus open obligation</span></td></tr>
+          <tr><td>Bulk transport scope</td><td>Integer quantization</td><td>Qualified bulk transport result</td><td><span class="status interpretation">bulk-only interpretation</span></td></tr>
+          <tr><td>Complete scoped result</td><td>Stability; parent scenario; bulk scope</td><td>Seven-part paper conclusion</td><td><span class="status deduction">transitive synthesis</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Twisted Kubo · <code>twisted_boundary_Kubo_route_is_semantically_realized</code></summary><div>Certifies the full interacting/disordered bulk setup, Kubo calculation, twist derivatives, and fixed-twist curvature result.</div></details>
+        <details><summary>Thermodynamic averaging · <code>thermodynamic_averaging_route_is_semantically_realized</code></summary><div>Consumes the Kubo route and certifies short-range correlation, thermodynamic limit, imported boundary control, and curvature average.</div></details>
+        <details><summary>Integer quantization · <code>integer_quantization_route_is_semantically_realized</code></summary><div>Consumes averaging and certifies phase return, first Chern class, integrality, and response normalization.</div></details>
+        <details><summary>Deformation stability · <code>deformation_stability_route_is_semantically_realized</code></summary><div>Consumes the integer route and certifies continuous variation, open gap, invariant stability, and allowed gap mechanisms.</div></details>
+        <details><summary>Fractional route · <code>fractional_degenerate_ground_space_route_is_semantically_realized</code></summary><div>Independently certifies its degenerate finite-gap, short-range-correlated thermodynamic setup, boundary average, topological sum, fractional normalization, symmetry breaking, and interaction-gap requirements.</div></details>
+        <details><summary>Parent states · <code>parent_state_scenario_route_is_semantically_realized</code></summary><div>Consumes the fractional route and certifies the proposed construction, its separate extended-zone c-over-p formula package, and its nonrigorous and open status.</div></details>
+        <details><summary>Bulk scope · <code>bulk_transport_scope_route_is_semantically_realized</code></summary><div>Consumes the integer route and certifies flux-cycle transport, Laughlin approximation, edge exclusion, and mobility-gap assertion.</div></details>
+        <details><summary>Complete paper · <code>complete_scoped_result_route_is_semantically_realized</code></summary><div>Consumes the three terminal branch certificates and assembles all seven substantive results.</div></details>
+
+        <h3>All twenty-seven source-mapped claims</h3>
+        <table><thead><tr><th>Claim group</th><th>Source anchor</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Twisted setup, Kubo calculation, printed Kubo package, and fixed-twist result</td><td>journal pp. 3372–3374; equations (2.1), (2.6), and (2.8)</td><td>Physical setup, value-level formula, and paper derivation</td></tr>
+          <tr><td>Averaging setup, boundary calculation, printed averaging package, and thermodynamic result</td><td>pp. 3373–3374, 3377; equation (2.9) and Appendix</td><td>Physical setup, imported control, value-level formula, derivation</td></tr>
+          <tr><td>Integer setup, Chern calculation, printed integer package, and quantized result</td><td>pp. 3372, 3374</td><td>Physical setup, value-level formula, and paper derivation</td></tr>
+          <tr><td>Deformation setup, calculation, and stability result</td><td>pp. 3372, 3374</td><td>Gap-preserving deformation argument</td></tr>
+          <tr><td>Fractional setup, calculation, printed generic d-fold package, and conditional result</td><td>pp. 3372, 3374–3375; equation (3.1)</td><td>Controlled approximation, value-level formula, and interpretation</td></tr>
+          <tr><td>Parent setup, calculation, printed c-over-p package, nonrigorous evidence, and assessment</td><td>pp. 3375–3376; equations (3.2)–(3.12)</td><td>Author expectation, value-level formula, and open obligation</td></tr>
+          <tr><td>Bulk scope calculation and result</td><td>pp. 3373–3374, 3376–3377</td><td>Interpretation and controlled scope</td></tr>
+          <tr><td>Complete scoped result</td><td>pp. 3372–3377</td><td>Logical assembly</td></tr>
+        </tbody></table>
+
+        <h3>Eight formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Finite gap</td><td>Boundary-twist independence</td><td><code>a_finite_gap_does_not_by_itself_supply_boundary_twist_independence</code></td></tr>
+          <tr><td>Integer twist average</td><td>Pointwise finite-volume quantization</td><td><code>an_integer_twist_average_does_not_imply_pointwise_finite_volume_quantization</code></td></tr>
+          <tr><td>Nondegenerate integer route</td><td>Fractional response</td><td><code>the_nondegenerate_integer_route_does_not_produce_fractional_response</code></td></tr>
+          <tr><td>Ground-space degeneracy</td><td>A topological Chern sum</td><td><code>degeneracy_alone_does_not_supply_a_topological_Chern_sum</code></td></tr>
+          <tr><td>Parent-state counting</td><td>Rigorous ground-state derivation</td><td><code>a_parent_state_counting_scenario_is_not_a_rigorous_ground_state_derivation</code></td></tr>
+          <tr><td>Bulk topological result</td><td>Edge-current calculation</td><td><code>a_bulk_topological_result_does_not_calculate_edge_currents</code></td></tr>
+          <tr><td>Interactions and disorder allowed</td><td>Existence of a gap</td><td><code>allowing_interactions_and_disorder_does_not_prove_that_a_gap_exists</code></td></tr>
+          <tr><td>Named topological-Hall output</td><td>The printed Kubo, averaging, integer, generic fractional, and parent-state formulas</td><td><code>named_topological_Hall_output_does_not_supply_printed_formulas</code></td></tr>
+        </tbody></table>
+
+        <h3>Four epistemic-status audits and three dependency audits</h3>
+        <p><code>averaging_result_retains_imported_boundary_control</code> preserves the imported boundary estimate. <code>fractional_result_retains_controlled_and_interpretive_status</code> preserves both approximation and interpretation. <code>parent_state_result_retains_expectational_and_open_status</code> preserves expectation and unresolved status. <code>complete_result_retains_fractional_open_scope</code> propagates that open obligation into the declared complete result. <code>fractional_route_does_not_inherit_nondegenerate_integer_route</code>, <code>integer_result_depends_on_Kubo_and_averaging_routes</code>, and <code>complete_result_depends_on_every_scoped_branch</code> audit the route graph itself. <code>formula_packages_are_retained_from_exact_stage_inputs</code> separately audits all five value-level formula steps.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source structure. <code>every_source_claim_has_semantics</code> covers all twenty-seven claims, and <code>all_routes_are_semantically_realizable</code> together with <code>route_semantic_realization_is_exhaustive</code> covers all eight routes. The shared adapter separately establishes the integer topological-response core and conditionally grounds and transfers it when four explicit interpretation bridges are supplied.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>Q. Niu, D. J. Thouless, and Y.-S. Wu, <em>Quantized Hall Conductance as a Topological Invariant</em>, <em>Physical Review B</em> 31 (1985), 3372–3377.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems and adapters (40)</h3>
+            <p class="identifier-run"><code>equation_two_nine_and_Chern_integrality_force_integer_response</code><span aria-hidden="true"> · </span><code>equation_three_twelve_reduces_to_integer_at_degree_one</code><span aria-hidden="true"> · </span><code>named_topological_Hall_output_does_not_supply_printed_formulas</code><span aria-hidden="true"> · </span><code>Kubo_calculation_retains_printed_formula_package</code><span aria-hidden="true"> · </span><code>boundary_insensitivity_calculation_retains_printed_formula_package</code><span aria-hidden="true"> · </span><code>integer_calculation_retains_printed_formula_package</code><span aria-hidden="true"> · </span><code>fractional_calculation_retains_printed_formula_package</code><span aria-hidden="true"> · </span><code>parent_state_calculation_retains_printed_formula_package</code></p>
+            <p class="identifier-run"><code>deformation_inputs_select_shared_gap_preserving_stability_setup</code><span aria-hidden="true"> · </span><code>deformation_calculation_realizes_shared_stability_calculation</code><span aria-hidden="true"> · </span><code>open_gap_inputs_establish_shared_gap_preserving_stability</code><span aria-hidden="true"> · </span><code>deformation_result_establishes_shared_gap_preserving_stability</code><span aria-hidden="true"> · </span><code>deformation_result_exhibits_nonvacuous_shared_stability</code><span aria-hidden="true"> · </span><code>deformation_result_realizes_protected_prediction_transfer</code></p>
+            <p class="identifier-run"><code>many_body_twist_average_and_Chern_inputs_make_shared_topological_response_route_applicable</code><span aria-hidden="true"> · </span><code>many_body_twist_average_and_Chern_inputs_realize_structural_topological_response_explanation</code><span aria-hidden="true"> · </span><code>many_body_twist_average_and_Chern_inputs_realize_source_structural_topological_response_explanation</code><span aria-hidden="true"> · </span><code>many_body_Chern_and_open_gap_inputs_realize_source_protected_topological_response_transfer</code></p>
+            <p class="identifier-run"><code>many_body_Kubo_formula_yields_twist_curvature_response</code><span aria-hidden="true"> · </span><code>short_range_correlations_and_thermodynamic_limit_justify_twist_average</code><span aria-hidden="true"> · </span><code>nondegenerate_gapped_ground_state_yields_integer_bulk_Hall_response</code><span aria-hidden="true"> · </span><code>open_gap_preserves_the_integer_topological_response</code><span aria-hidden="true"> · </span><code>degenerate_ground_space_gives_a_conditional_fractional_invariant_route</code><span aria-hidden="true"> · </span><code>parent_state_counting_remains_a_nonrigorous_fractional_scenario</code><span aria-hidden="true"> · </span><code>transport_interpretation_retains_bulk_edge_and_approximation_scope</code><span aria-hidden="true"> · </span><code>independent_routes_establish_complete_scoped_result</code><span aria-hidden="true"> · </span><code>topological_response_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>twisted_boundary_inputs_select_shared_topological_response_setup</code><span aria-hidden="true"> · </span><code>integer_result_establishes_shared_topological_response</code><span aria-hidden="true"> · </span><code>integer_result_exhibits_nonvacuous_shared_topological_transverse_response</code><span aria-hidden="true"> · </span><code>topological_response_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>integer_result_and_model_inputs_establish_grounded_shared_topological_response</code><span aria-hidden="true"> · </span><code>grounded_shared_topological_response_transfers_every_claim</code><span aria-hidden="true"> · </span><code>a_finite_gap_does_not_by_itself_supply_boundary_twist_independence</code><span aria-hidden="true"> · </span><code>an_integer_twist_average_does_not_imply_pointwise_finite_volume_quantization</code><span aria-hidden="true"> · </span><code>the_nondegenerate_integer_route_does_not_produce_fractional_response</code><span aria-hidden="true"> · </span><code>degeneracy_alone_does_not_supply_a_topological_Chern_sum</code><span aria-hidden="true"> · </span><code>a_parent_state_counting_scenario_is_not_a_rigorous_ground_state_derivation</code><span aria-hidden="true"> · </span><code>a_bulk_topological_result_does_not_calculate_edge_currents</code><span aria-hidden="true"> · </span><code>allowing_interactions_and_disorder_does_not_prove_that_a_gap_exists</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (10)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>twisted_boundary_Kubo_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>thermodynamic_averaging_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>integer_quantization_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>deformation_stability_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>fractional_degenerate_ground_space_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>parent_state_scenario_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>bulk_transport_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_scoped_result_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (18)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>routes_have_exact_dependency_closure</code><span aria-hidden="true"> · </span><code>early_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>middle_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>late_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>formula_packages_are_retained_from_exact_stage_inputs</code><span aria-hidden="true"> · </span><code>early_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>late_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>averaging_result_retains_imported_boundary_control</code><span aria-hidden="true"> · </span><code>fractional_result_retains_controlled_and_interpretive_status</code><span aria-hidden="true"> · </span><code>fractional_route_does_not_inherit_nondegenerate_integer_route</code><span aria-hidden="true"> · </span><code>parent_state_result_retains_expectational_and_open_status</code><span aria-hidden="true"> · </span><code>integer_result_depends_on_Kubo_and_averaging_routes</code><span aria-hidden="true"> · </span><code>complete_result_retains_fractional_open_scope</code><span aria-hidden="true"> · </span><code>complete_result_depends_on_every_scoped_branch</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (27)</h3>
+            <p class="identifier-run"><code>twistedBoundarySetup</code><span aria-hidden="true"> · </span><code>KuboTwistCalculation</code><span aria-hidden="true"> · </span><code>KuboFormulaPackage</code><span aria-hidden="true"> · </span><code>KuboTwistResult</code><span aria-hidden="true"> · </span><code>thermodynamicAveragingSetup</code><span aria-hidden="true"> · </span><code>boundaryInsensitivityCalculation</code><span aria-hidden="true"> · </span><code>averagingFormulaPackage</code><span aria-hidden="true"> · </span><code>thermodynamicAveragingResult</code><span aria-hidden="true"> · </span><code>integerQuantizationSetup</code><span aria-hidden="true"> · </span><code>integerTopologicalCalculation</code><span aria-hidden="true"> · </span><code>integerFormulaPackage</code><span aria-hidden="true"> · </span><code>integerQuantizedBulkHallResult</code><span aria-hidden="true"> · </span><code>deformationStabilitySetup</code><span aria-hidden="true"> · </span><code>deformationStabilityCalculation</code><span aria-hidden="true"> · </span><code>deformationStabilityResult</code><span aria-hidden="true"> · </span><code>fractionalDegenerateSetup</code><span aria-hidden="true"> · </span><code>fractionalDegenerateCalculation</code><span aria-hidden="true"> · </span><code>fractionalFormulaPackage</code><span aria-hidden="true"> · </span><code>conditionalFractionalTopologicalResult</code><span aria-hidden="true"> · </span><code>parentStateSetup</code><span aria-hidden="true"> · </span><code>parentStateCalculation</code><span aria-hidden="true"> · </span><code>parentStateFormulaPackage</code><span aria-hidden="true"> · </span><code>parentStateNonrigorousStatus</code><span aria-hidden="true"> · </span><code>parentStateScenarioAssessment</code><span aria-hidden="true"> · </span><code>bulkTransportScopeCalculation</code><span aria-hidden="true"> · </span><code>bulkTransportScopeResult</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (27)</h3>
+            <p class="identifier-run"><code>twistedBoundarySetup</code><span aria-hidden="true"> · </span><code>KuboTwistCalculation</code><span aria-hidden="true"> · </span><code>KuboFormula</code><span aria-hidden="true"> · </span><code>KuboTwistResult</code><span aria-hidden="true"> · </span><code>thermodynamicAveragingSetup</code><span aria-hidden="true"> · </span><code>boundaryInsensitivityCalculation</code><span aria-hidden="true"> · </span><code>averagingFormula</code><span aria-hidden="true"> · </span><code>thermodynamicAveragingResult</code><span aria-hidden="true"> · </span><code>integerQuantizationSetup</code><span aria-hidden="true"> · </span><code>integerTopologicalCalculation</code><span aria-hidden="true"> · </span><code>integerFormula</code><span aria-hidden="true"> · </span><code>integerQuantizedBulkHallResult</code><span aria-hidden="true"> · </span><code>deformationStabilitySetup</code><span aria-hidden="true"> · </span><code>deformationStabilityCalculation</code><span aria-hidden="true"> · </span><code>deformationStabilityResult</code><span aria-hidden="true"> · </span><code>fractionalDegenerateSetup</code><span aria-hidden="true"> · </span><code>fractionalDegenerateCalculation</code><span aria-hidden="true"> · </span><code>fractionalFormula</code><span aria-hidden="true"> · </span><code>conditionalFractionalTopologicalResult</code><span aria-hidden="true"> · </span><code>parentStateSetup</code><span aria-hidden="true"> · </span><code>parentStateCalculation</code><span aria-hidden="true"> · </span><code>parentStateFormula</code><span aria-hidden="true"> · </span><code>parentStateNonrigorousStatus</code><span aria-hidden="true"> · </span><code>parentStateScenarioAssessment</code><span aria-hidden="true"> · </span><code>bulkTransportScopeCalculation</code><span aria-hidden="true"> · </span><code>bulkTransportScopeResult</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (27)</h3>
+            <p class="identifier-run"><code>stateTwistedBoundarySetup</code><span aria-hidden="true"> · </span><code>calculateKuboTwistResponse</code><span aria-hidden="true"> · </span><code>retainKuboFormula</code><span aria-hidden="true"> · </span><code>deriveKuboTwistResult</code><span aria-hidden="true"> · </span><code>stateThermodynamicAveragingSetup</code><span aria-hidden="true"> · </span><code>calculateBoundaryInsensitivity</code><span aria-hidden="true"> · </span><code>retainAveragingFormula</code><span aria-hidden="true"> · </span><code>deriveThermodynamicAveragingResult</code><span aria-hidden="true"> · </span><code>stateIntegerQuantizationSetup</code><span aria-hidden="true"> · </span><code>calculateIntegerTopology</code><span aria-hidden="true"> · </span><code>retainIntegerFormula</code><span aria-hidden="true"> · </span><code>deriveIntegerQuantizedBulkHallResult</code><span aria-hidden="true"> · </span><code>stateDeformationStabilitySetup</code><span aria-hidden="true"> · </span><code>calculateDeformationStability</code><span aria-hidden="true"> · </span><code>deriveDeformationStabilityResult</code><span aria-hidden="true"> · </span><code>stateFractionalDegenerateSetup</code><span aria-hidden="true"> · </span><code>calculateDegenerateChernAverage</code><span aria-hidden="true"> · </span><code>retainFractionalFormula</code><span aria-hidden="true"> · </span><code>deriveConditionalFractionalTopologicalResult</code><span aria-hidden="true"> · </span><code>stateParentStateSetup</code><span aria-hidden="true"> · </span><code>calculateParentStateScenario</code><span aria-hidden="true"> · </span><code>retainParentStateFormula</code><span aria-hidden="true"> · </span><code>recordParentStateNonrigorousStatus</code><span aria-hidden="true"> · </span><code>deriveParentStateScenarioAssessment</code><span aria-hidden="true"> · </span><code>calculateBulkTransportScope</code><span aria-hidden="true"> · </span><code>deriveBulkTransportScopeResult</code><span aria-hidden="true"> · </span><code>assembleCompleteScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (8)</h3>
+            <p class="identifier-run"><code>twistedBoundaryKubo</code><span aria-hidden="true"> · </span><code>thermodynamicAveraging</code><span aria-hidden="true"> · </span><code>integerQuantization</code><span aria-hidden="true"> · </span><code>deformationStability</code><span aria-hidden="true"> · </span><code>fractionalDegenerateGroundSpace</code><span aria-hidden="true"> · </span><code>parentStateScenario</code><span aria-hidden="true"> · </span><code>bulkTransportScope</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (8)</h3>
+            <p class="identifier-run"><code>manyBodyTwistDerivativeResponse</code><span aria-hidden="true"> · </span><code>boundaryConditionInsensitivity</code><span aria-hidden="true"> · </span><code>nondegenerateChernQuantization</code><span aria-hidden="true"> · </span><code>gapPreservingTopologicalStability</code><span aria-hidden="true"> · </span><code>degenerateGroundSpaceAverage</code><span aria-hidden="true"> · </span><code>nonrigorousFractionalParentConstruction</code><span aria-hidden="true"> · </span><code>transportAndEdgeQualification</code><span aria-hidden="true"> · </span><code>completePaperAssessment</code></p>
+          </div>
+        </div>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (47)</h3><p class="identifier-run"><code>fixed_twist_curvature_and_actual_average_derive_equation_two_nine</code>, <code>equation_two_nine_and_Chern_integrality_force_integer_response</code>, <code>equation_three_twelve_reduces_to_integer_at_degree_one</code>, <code>named_topological_Hall_output_does_not_supply_printed_formulas</code>, <code>nonzero_curvature_retains_response_but_rejects_same_order_normalization</code>, <code>spectral_reduction_derives_fixed_twist_formulas</code>, <code>Kubo_calculation_retains_printed_formula_package</code>, <code>many_body_Kubo_formula_yields_twist_curvature_response</code>, <code>kubo_result_has_nonvacuous_many_body_spectral_response</code>, <code>kubo_result_has_a_single_ground_state_at_each_twist</code>, <code>kubo_result_retains_coherent_twist_hamiltonian</code>, <code>averaging_result_retains_integrable_oriented_curvature</code>, <code>boundary_insensitivity_calculation_retains_printed_formula_package</code>, <code>short_range_correlations_and_thermodynamic_limit_justify_twist_average</code>, <code>integer_calculation_retains_printed_formula_package</code>, <code>nondegenerate_gapped_ground_state_yields_integer_bulk_Hall_response</code>, <code>open_gap_preserves_the_integer_topological_response</code>, <code>fractional_calculation_retains_printed_formula_package</code>, <code>degenerate_ground_space_gives_a_conditional_fractional_invariant_route</code>, <code>parent_state_calculation_retains_printed_formula_package</code>, <code>parent_state_counting_remains_a_nonrigorous_fractional_scenario</code>, <code>transport_interpretation_retains_bulk_edge_and_approximation_scope</code>, <code>independent_routes_establish_complete_scoped_result</code>, <code>topological_response_model_retains_paper_semantics</code>, <code>twisted_boundary_inputs_select_shared_topological_response_setup</code>, <code>integer_result_establishes_shared_topological_response</code>, <code>many_body_twist_average_and_Chern_inputs_make_shared_topological_response_route_applicable</code>, <code>many_body_twist_average_and_Chern_inputs_realize_structural_topological_response_explanation</code>, <code>many_body_twist_average_and_Chern_inputs_realize_source_structural_topological_response_explanation</code>, <code>integer_result_exhibits_nonvacuous_shared_topological_transverse_response</code>, <code>deformation_inputs_select_shared_gap_preserving_stability_setup</code>, <code>deformation_calculation_realizes_shared_stability_calculation</code>, <code>open_gap_inputs_establish_shared_gap_preserving_stability</code>, <code>deformation_result_establishes_shared_gap_preserving_stability</code>, <code>deformation_result_exhibits_nonvacuous_shared_stability</code>, <code>deformation_result_realizes_protected_prediction_transfer</code>, <code>many_body_Chern_and_open_gap_inputs_realize_source_protected_topological_response_transfer</code>, <code>topological_response_model_inputs_establish_theory_model_grounding</code>, <code>integer_result_and_model_inputs_establish_grounded_shared_topological_response</code>, <code>grounded_shared_topological_response_transfers_every_claim</code>, <code>a_finite_gap_does_not_by_itself_supply_boundary_twist_independence</code>, <code>an_integer_twist_average_does_not_imply_pointwise_finite_volume_quantization</code>, <code>the_nondegenerate_integer_route_does_not_produce_fractional_response</code>, <code>degeneracy_alone_does_not_supply_a_topological_Chern_sum</code>, <code>a_parent_state_counting_scenario_is_not_a_rigorous_ground_state_derivation</code>, <code>a_bulk_topological_result_does_not_calculate_edge_currents</code>, <code>allowing_interactions_and_disorder_does_not_prove_that_a_gap_exists</code></p></div>
+      </section>
+    </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="twistedBoundaryKubo">
+        <h3 data-route-field="identifier"><code>twistedBoundaryKubo</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>manyBodyTwistDerivativeResponse</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateTwistedBoundarySetup</code>, <code>calculateKuboTwistResponse</code>, <code>retainKuboFormula</code>, <code>deriveKuboTwistResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>KuboFormula</code>, <code>KuboTwistResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="thermodynamicAveraging">
+        <h3 data-route-field="identifier"><code>thermodynamicAveraging</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>boundaryConditionInsensitivity</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>twistedBoundaryKubo</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateThermodynamicAveragingSetup</code>, <code>calculateBoundaryInsensitivity</code>, <code>retainAveragingFormula</code>, <code>deriveThermodynamicAveragingResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>averagingFormula</code>, <code>thermodynamicAveragingResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="integerQuantization">
+        <h3 data-route-field="identifier"><code>integerQuantization</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>nondegenerateChernQuantization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>thermodynamicAveraging</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateIntegerQuantizationSetup</code>, <code>calculateIntegerTopology</code>, <code>retainIntegerFormula</code>, <code>deriveIntegerQuantizedBulkHallResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>integerFormula</code>, <code>integerQuantizedBulkHallResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="deformationStability">
+        <h3 data-route-field="identifier"><code>deformationStability</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>gapPreservingTopologicalStability</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>integerQuantization</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDeformationStabilitySetup</code>, <code>calculateDeformationStability</code>, <code>deriveDeformationStabilityResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>deformationStabilityResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="fractionalDegenerateGroundSpace">
+        <h3 data-route-field="identifier"><code>fractionalDegenerateGroundSpace</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>degenerateGroundSpaceAverage</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFractionalDegenerateSetup</code>, <code>calculateDegenerateChernAverage</code>, <code>retainFractionalFormula</code>, <code>deriveConditionalFractionalTopologicalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>fractionalFormula</code>, <code>conditionalFractionalTopologicalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="parentStateScenario">
+        <h3 data-route-field="identifier"><code>parentStateScenario</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>nonrigorousFractionalParentConstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>fractionalDegenerateGroundSpace</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateParentStateSetup</code>, <code>calculateParentStateScenario</code>, <code>retainParentStateFormula</code>, <code>recordParentStateNonrigorousStatus</code>, <code>deriveParentStateScenarioAssessment</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>parentStateFormula</code>, <code>parentStateScenarioAssessment</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="bulkTransportScope">
+        <h3 data-route-field="identifier"><code>bulkTransportScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>transportAndEdgeQualification</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>integerQuantization</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateBulkTransportScope</code>, <code>deriveBulkTransportScopeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>bulkTransportScopeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeScopedResult">
+        <h3 data-route-field="identifier"><code>completeScopedResult</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>deformationStability</code>, <code>parentStateScenario</code>, <code>bulkTransportScope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteScopedResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeScopedResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving eight routes, twenty-seven claims, five value-level formula packages, the interacting/disordered twisted-boundary setup, fixed-twist curvature, imported thermodynamic averaging, integer Chern response, open-gap stability, an independent conditional fractional route, explicitly nonrigorous parent-state scenario, bulk and edge scope, one conditionally grounded shared integer model, eight countermodels, four status audits, and three dependency audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/NiuThoulessWu1985.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/NiuThoulessWu1985/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/NiuThoulessWu1985/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-twists","label":"Geometry: twist torus","terms":["twisted boundary torus","twist torus","boundary twists","closed two-cycle","twist-space"]},
+      {"target":"concept-kubo","label":"Response: Kubo curvature","terms":["fixed-twist Kubo curvature","fixed-twist curvature response","many-body Kubo formula","ground-state curvature"]},
+      {"target":"concept-average","label":"Limit: thermodynamic averaging","terms":["thermodynamic twist average","thermodynamic averaging","boundary insensitivity","twist average","boundary sensitivity"]},
+      {"target":"concept-integer","label":"Topology: integer Chern response","terms":["integer Chern response","integer quantization","integer bulk Hall response","first Chern class","integer invariant"]},
+      {"target":"concept-stability","label":"Robustness: open gap","terms":["gap-preserving stability","gap-preserving variation","gap remains open","open gap throughout"]},
+      {"target":"concept-fractional","label":"Extension: conditional fraction","terms":["conditional fractional route","fractional route","conditional fractional response","degenerate-ground-space topological average","topological Chern sum"]},
+      {"target":"concept-parent","label":"Scenario: parent states","terms":["nonrigorous parent-state scenario","parent-state scenario","parent-state counting","parent states","magnetic-translation sectors"]},
+      {"target":"concept-bulk","label":"Scope: bulk transport","terms":["bulk transport scope","bulk transport interpretation","edge currents","mobility-gap extension","adiabatic flux insertion"]},
+      {"target":"concept-shared","label":"Shared semantics: integer topology","terms":["shared integer topological response","shared topological transverse response","shared adapter","shared integer topological-response model"]},
+      {"target":"eq-fixed-twist","label":"Equation 1: fixed-twist curvature","terms":["velocity operators as twist derivatives"]},
+      {"target":"eq-averaging","label":"Equation 2: twist average","terms":["fixed-twist response = twist average"]},
+      {"target":"eq-integer-response","label":"Equation 3: integer response","terms":["returning up to phase"]},
+      {"target":"eq-stability","label":"Equation 4: stability","terms":["magnetic, periodic-potential"]},
+      {"target":"eq-fractional-response","label":"Equation 5: fractional average","terms":["ground-space degeneracy"]},
+      {"target":"eq-parent-state","label":"Equation 6: parent scenario","terms":["proposed adiabatic interaction switching"]},
+      {"target":"eq-bulk-scope","label":"Equation 7: transport scope","terms":["transported charge per cycle"]},
+      {"target":"eq-complete-result","label":"Equation 8: complete result","terms":["nonrigorous parent scenario"]},
+      {"target":"eq-shared-topology","label":"Equation 9: shared integer core","terms":["established nondegenerate integer"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

@@ -1,0 +1,340 @@
+     VOLUME                              APRIL 1, 1960                                        NUMBER 7
+
+
+
+
+                                 APPARENT WEIGHT OF PHOTONS
+                                   R. V. Pound and G. A. Rebka, Jr.
+                Lyman Laboratory of Physics, Harvard University, Cambridge,   Massachusetts
+                                         (Received March 9, 1960)
+
+
+  As we proposed a few months ago, ' we have now       solutely necessary to measure a change in the
+measured the effect, originally hypothesized by        relative frequency that is produced by the per-
+Einstein, ' of gravitational potential on the ap-      turbation being studied. Observation of a fre-
+parent frequency of electromagnetic radiation by       quency difference between a given source and
+using the sharply defined energy of recoil-free        absorber cannot be uniquely attributed to this
+y rays emitted and absorbed in solids, as dis-         perturbation.   More recently, we have discovered
+covered by Mossbauer. ' We have already re-            and explained a variation of frequency with tem-
+ported' a detailed study of the shape and width of     perature of either the source or absorber. ' We
+the line obtained at room temperature for the          conclude that the temperature difference between
+14.4-kev, O. 1 -microsecond level in Fe". Partic-      the source and absorber must be accurately
+ular attention was paid to finding the conditions      known and its effect considered before any mean-
+required to obtain a narrow line. We found that        ing can be extracted from even a change observed
+
+                                     "
+the line had a Lorentzian shape with a fractional
+full-width at half-height of 1.13 x10     when the
+                                                       when the perturbation is altered.
+                                                          The basic elements of the apparatus finally
+source was carefully prepared according to a           developed to measure the gravitational shift in
+prescription developed from experience. We have        frequency were a carefully prepared source
+also investigated the 93-kev, 9.4-microsecond           containing 0.4 curie of 270-day Co", and a care-
+level of Zn" at liquid helium and liquid nitrogen      fully prepared, rigidly supported, iron film ab-
+temperatures using several combinations of              sorber. Using the results of our initial experi-
+source and absorber environment, -but have not          ment, we requested the Nuclear Science and
+observed a usable resonant absorption. That work       Engineering Corporation to repurify their nickel
+will be reported later. The fractional width and        cyclotron target by ion exchange to reduce cobalt
+intensity of the absorption in Fe" seemed suffi-        carrier. Following the bombardment, in a special
+cient to measure the gravitational effect in the       run in the high-energy    proton beam of the high-
+laboratory.                                            current cyclotron at the Oak Ridge National
+  As a preliminary, we sought possible sources         Laboratory, they electroplated the separated
+of systematic error that would interfere with          Co'7 onto one side of a 2-in. diameter, 0.005-in.
+measurements of small changes in frequency using       thick disk of Armco iron according to our pre-
+this medium. Early in our development of the in-       scription. After this disk was received, it was
+strumentation necessary for this experiment, we        heated to 900 -1000 C for one hour in a hydrogen
+concluded that there were asymmetries in, or           atmosphere' to diffuse the cobalt into the iron
+frequency differences between, the lines of given      foil about 3x10 ' cm.
+combinations of source and absorber which vary           The absorber made by Nuclear Metals Inc. ,
+from one combination to another. Thus it is ab-        was composed of seven separate units. Each
+VOI. UMS 4, NUMSaR 7                           PHYSICAL RKVI EW LETTERS                                                                            A@Rid.   1, 1960
+
+
+unit consisted of about 80 mg of iron, enriched                                       The absorption of the 14.4-kev y ray by air in
+in Fe" to 31.9%, electroplated onto a polished                                     the path was reduced by running a 16-in. diam-
+side of a 3-in. diameter, 0.040-in. thick disk of                                  eter, cylindrical, Mylar bag with thin end win-
+beryllium. The electroplating technique required                                   dows and filled with helium through most of the
+considerable development to produce films with                                     distance between source and absorber. To
+absorption lines of width and strength that satis-                                 sweep out small amounts of air diffusing into the
+fied our tests. The films finally accepted, reso-                                  bag, the helium was kept flowing through it at a
+nantly absorbed about 1/3 the recoil-free y rays                                   rate of about 30 liters/hr.
+from our source. Each unit of the absorber was                                        The over-all experiment is described by the
+mounted over the 0.001-in. Al window of a                                          block diagram of Fig. 1. The source was moved
+3 in. x1/4 in. NaI(T1) scintillation crystal in-                                   sinusoidally by either a ferroelectric or a moving-
+tegrally mounted on a Dumont 6363 multiplier                                       coil magnetic transducer. During the quarter of
+phototube. The multiplier supply voltages were                                     the modulation cycle centered about the time of
+separately adjusted to equalize their conversion                                   maximum velocity the pulses from the scintilla-
+gains, and their outputs were mixed.                                               tion spectrometer, adjusted to select the j.4.4-
+   The required stable vertical baseline was con-                                  kev y-ray line, were fed into one sealer while,
+veniently obtained in the enclosed, isolated tower                                 during the opposite quarter cycle, they were fed
+of the Jefferson Physical Laboratory. ' A statis-                                  into another. The difference in counts recorded
+tical argument suggests that the precision of a                                    was a measure of the asymmetry in, or frequency-
+measurement of the gravitational frequency shift                                   shift between, the emission and absorption lines.
+should be independent of the height. Instrumental                                  As a precaution the relative phase of the gating
+instability but more significantly the sources of                                  pulses and the sinusoidal modulation were dis-
+systematic error mentioned above are less criti-                                   played continuously.    The data were found to be
+cal compared to the larger fractional shifts ob-                                   insensitive to phase changes much larger than
+tained with an increased height. Our net operating                                 the drifts of phase observed.
+baseline of 74 feet required only conveniently                                        A completely duplicate system of electronics,
+                                                                                       -
+
+
+
+realizable control over these sources of error.                                    controlled by the same gating pulses, recorded
+
+
+                                                       HYDRAULIC    MASTER
+
+                    v~v
+
+
+
+
+                                  ~HYDRAULIC                                    RACK       8    PI NION
+                                     SLAVE TRANSDUCER                           CLOCK          DR I VE
+           SOURCE
+                                      HERMO-
+                                      OUPLE
+                                             "" —              HP
+                                                            OSCILLATOR                             V              IV   "V
+                                      Yq
+                                                              PHASE
+                                                              SHIFT
+                FLOWING
+                                                            8 SQUARE
+                                                               WAVE
+                HE LIUM                                                        TRIGGER
+                                                                              p PFR
+                                                                              CYCLE
+                          NTP                                 GATE
+                                                                                                                                     GATE PHASE
+                                                            GENERATOR                                                                    DISPLAY
+                                                                         i
+
+
+
+
+                                                   MONITOR         CHANNEL
+                                                                              AMPLIFIER
+                                                                                 AND
+                                                                                                    COINC I DENCE
+                                                                                                          CIRCUIT      MERCURY
+                                                                                                                                 —
+                                                                                                                                 L   I
+                                                                                                                                         COUNTER
+                                                               l
+                                                                             PULSE HEIGHT                     8        RELAYS
+                                             CHART
+                                            RECORDER
+                                                             CHART             SELECTOR             PISCRIMINATOR                    ] COUNTER I
+                                                           RECORDER
+                                  Fe
+                                  THERMO-
+                                  COUPLE       SIGNAL     CHANNEL             AMPLIFIER              COINCIDENCE
+                          Na I                                                   AND                      C I R CUIT   MERCURY
+                           8                                                 PULSE HEIGHT                     8        REL AYS
+                          P. M.                                                SELECTOR             P I SCR IMINATOR                 ~COUNTERI
+
+
+
+          FIG. l. A block diagram of the over-all experimental arrangement.   The source and ab-
+        sorber-detector units were frequently interchanged.  Sometimes a ferroelectric and some-
+        times a moving-coil magnetic transducer was used with frequencies ranging from 10 to 50 cps.
+VOLUME   4, NUMBER 7            PHYSICAL REVI EW LETTERS                                    APRIL   I, 1960
+
+data from a counter having a 1-in. diameter,          correction for temperature difference. All data
+0.015-in. thick NaI(T1) scintillation crystal cov-    are expressed as fractional frequency shift &10".
+ered by an absorber similar to the main absorb-       The difference of the shift seen with y rays rising
+er. This absorber and crystal unit was mounted        and that with y rays falling should be the result
+to see the source from only three feet away.          of gravity. The average for the two directions
+This monitor channel measured the stability of        of travel should measure an effective shift of
+the over-all modulation system, and, because of       other origin, and this is about four times the
+its higher counting rate, had a smaller statistical   difference between the shifts. We confirmed that
+uncertainty.                                          this shift was an inherent property of the particu-
+   The relation between the counting rate differ-     lar combination of source and absorber by meas-
+ence and relative frequency shifts between the        uring the shift for each absorber unit in turn,
+emission and absorption lines was measured            with temperature correction, when it was six
+directly by adding a Doppler shift several times      inches from the source. Although this test was
+the size of the gravitational shift to the emission   not exact because only about half the area of each
+line. The necessary constant velocity was intro-      absorber was involved, the weighted mean shift
+duced by coupling a hydraulic cylinder of large       from this test for the combination of all absorber
+bore carrying the transducer and source to a          units agreed wel. l with that observed in the main
+master cylinder of small bore connected to a          experiment. The individual fractional frequency
+rack-and-pinion driven by a clock.                    shifts found for these, for the monitor absorber,
+   Combining data from two periods having Dop-        as well as for a 11.7-mg/cm' Armco iron foil,
+pler shifts of equal magnitude, but opposite sign,    are displayed in Table G. The considerable var-
+allowed measurement of both sensitivity and           iation among them is as striking as the size of
+relative frequency shift. Because no sacrifice        the weighted mean shift. Such shifts could result
+of valuable data resulted, the sensitivity was        from differences in a range of about 11% in ef-
+calibrated about 1/3 of the operating time which      fective Debye temperature through producing
+was as often as convenient without recording the      differences in net second order Doppler effect.
+data automatically.    In this way we were able to    Other explanations based on hyperfine structure
+eliminate errors due to drifts in sensitivity such    including electric quadrupole interactions are
+as would be anticipated from gain or discrimina-      also plausible. Although heat treatment might be
+tor drift, changes in background, or changes in       expected to change these shifts for the iron-plated
+modulation swing.                                     beryllium absorbers, experience showed that the
+   The second order Doppler shift resulting from      line width was materially increased by such
+lattice vibrations required that the temperature      treatment, probably owing to interdiffusion.    The
+difference between the source and absorber be         presence of a significant shift for even the Armco
+controlled or monitored. A difference of 1 C          foil relative to the source, both of which had re-
+would produce a shift as large as that sought, so     ceived heat treatments, suggests that it is unlikely
+the potential difference of a thermocouple with       one would have, without test, a shift of this sort
+one junction at the source and the other at the       smaller than the gravitational effect expected in
+main absorber was recorded. An identical sys-         even our "two-way" baseline of 148 feet. The
+tem was provided for the monitor channel. The         apparently fortuitous smallness of the shift of
+recorded temperature data were integrated over        the monitor absorber relative to our source cor-
+a counting period, and the average determined         responds to the shift expected for about 30 feet
+to 0.03 C. The temperature coefficient of fre-        of height difference.
+quency which we have used to correct the data,           Recently Cranshaw, Schiffer, and Whitehead
+was calculated from the specific heat of a lattice    claimed to have measured the gravitational shift
+having a Debye temperature of 420 K. Although         using the y ray of Fe". They state that they be-
+at room temperature this coefficient is but weakly    lieve their 43% statistical uncertainty represents
+dependent on the Debye temperature,      residual     the major error. Two much larger sources of
+error in the correction for, or control of, the       error apparently have not been considered: (1)
+temperature difference limits the ability to meas-    the temperature difference between the source
+ure frequency shifts and favors the use of a large    and absorber, and (2) the frequency difference
+height difference for the gravitational experiment.   inherent in a given combination of source and
+   Data typical of those collected are shown in       absorber. From the above discussion, only 0.6'C
+Table I. The right-hand column is the data after      of temperature difference would produce a shift
+
+                                                                                                      339
+VOLUME     4, NUMBER 7                      P HY SIC%I. REVI EW                 LETTERS                                 APRIL 1, 1960
+
+
+  Table I. Data from the first four days of counting. The data are expressed as fractional frequency differences
+between source and absorber multiplied by 10 ~, as derived from the appropriate sensitivity calibration. The
+negative signs mean that the y ray has a frequency lower than the frequency of maximum absorption at the ab-
+sorber.
+                                                    Shift                        Temperature                           Net
+              Period                              observed                        correction                           shift
+
+                                                             Source at bottom
+          Feb. 22, 5 p. m.                       -11.5+ 3. 0                            -9.2                       -20. 7+ 3. 0
+                                                 -16.4+ 2. 2                            -5. 9                      -22. 3 + 2. 2
+                                                 -13.8+ 1.3                             -5. 3                      -19.1 + 1.3
+                                                 -11.9 +2. 1                            -8. 0                      -19.9 +2. 1
+                                                  -8. 7+ 2. Oa                         -10.5                       -19.2 +2. 0
+          Feb. 23, 10 p. m.                      -10.5 + 2. 0                          -10.6                       -21. 0 +2. 0
+                                                                                                Weighted average = -19.7 + 0. 8
+                                                                Source at top
+          Feb. 24, 0 a. m.                       -12. 0 +4. 1                           -8. 6                      -20. 6 + 4. 1
+                                                  -5. 7 +].4                            -9. 6                     -15.3 + 1.4
+                                                  -7. 4 6 2. 1a                         -7.4                      -14. 8+ 2. 1
+                                                  -6. 5 + 2. 1a                         -5. 8                     -12.3 + 2. 1
+                                                 -13.9 3 ] a                            -7. 5                     -21.4+ 3. 1
+                                                  -6. 6 +3. 0                           -5. 7                     -12. 3 +3. 0
+          Feb. 25, 6 p. m.                        -6. 5 +2. 0a                          -8. 9                     -15.4 + 2. 0
+                                                 -10.0 + 2. 6                           -7. 9                     -17.9+ 2. 6
+                                                                                              Weighted average = -15.5 ~ 0. 8
+                                                                                                     Mean shift = -17.6 + 0. 6
+                                                                                        Difference of averages = -4. 2 + 1.1
+
+  aThese data were taken simultaneously           with a sensitivity    calibration.
+
+
+  Table II. Data on asymmetries            of various absorb-           of inherent frequency difference. Their stated
+ers in apparent fractional frequency shift multiplied                   disappointment with the over-all line width ob-
+by 10~5. In the third column we tabulate the Debye                      served would seem to add to the probability of
+temperature increase of the absorber above that of the
+                                                                        existence of such a shift. They mention this
+source which could account for the shift.
+                                                                        broadening in connection with its possible influ-
+      Absorber               (b, p/p)xlo         &0~ in K               ence on the sensitivity, derived rather than
+                                                                        measured, owing to a departure from Lorentzian
+  No. 1                      -8.4 + 2. 5           +15 +4               shape. Clearly such a departure is even more
+  No. 2                       -24 + 3. 5           +41~ 6               important in allowing asymmetry.
+  No. 3                       -28 + 3. 5           +48 +6                  Our experience shows that no conclusion can
+  No. 4                       -19 + 3. 5           +33+ 6               be drawn from the experiment of Cranshaw et al.
+  No. 5                       -24 + 3. 5           +41+ 6
+                               -17 + 2. 5          +29+ 4                  If the frequency-shift inherent in our source-
+  No. 6
+  No. 7                        -19+ 3. 5           +33 +6               absorber combination is not affected by inversion
+  Weighted mean                                                         of the relative positions, the difference between
+  of No. 1-No. 7           -19 + 3. 0              +33+5                shifts observed with rising and falling y rays
+  Monitor absorber       +0. 55+ 0. 15          -0. 95 + 0. 26          measures the effect of gravity. All data collected
+  Armco foil               +10+ 3. 5               -17 +6               since recognizing the need for temperature cor-
+                                                                        rection, yield a net fractional shift, -(5.13 + 0. 51)
+                                                                        &&10    ". The error assigned is the rms statistical
+                                                                        deviation including that of independent sensitivity
+as large as the whole effect observed. Their                            calibrations taken as representative of their re-
+additional experiment at the shortened height dif-                      spective periods of operation. The shift observed
+ference of three meters does not, without con-                          agrees with -4. 92 x10          ",
+                                                                                                     the predicted gravita-
+comitant temperature data, resolve the question                         tional shift for this "two-way" height difference.
+
+340
+VOLUME   4, NUMBER 7                         PHYSICAL REVI EW LETTERS                                                   APRIL 1, 1960
+
+
+Expressed in this unit, the result is                                      been pr'eoccupied with it.
+         (hv)         /(b, v)           =+ 1.05+ 0. 10,
+                exp             theor
+                                                                              Supported in part by the joint program of the office
+where the plus sign indicates that the frequency                           of Naval Research and the U. S. Atomic Energy Com-
+increases in falling, as expected.                                         mission and by a grant from the Higgins Scientific
+  These data were collected in about 10 days of                            Trust.
+operation. We expect to continue counting with                              ~R. V. Pound and G. A. Bebka, Jr. , Phys. Rev.
+some improvements in sensitivity, and to reduce                           Letters 3, 439 (1959).
+the statistical uncertainty about fourfold. With                            2A. Einstein, Ann. Physik 35, 898 (1911).
+                                                                            3R. L. Mossbauer, Z. Physik 151, 124 (1958);
+our present experimental arrangement this should
+result in a comparable reduction in error in the                          Naturwissenschaften   45, 538 (1958); Z. Naturforsch.
+                                                                          14a, 211 (1959).
+measurement since we believe we can take ade-                               4B. V. Pound and G. A. Rebka, Jr. , Phys. Rev.
+quate steps to avoid systematic errors on the re-                         Letters 3, 554 (1959).
+sulting scale. A higher baseline or possibly a                              SR. V. Pound and G. A. Bebka, Jr. , Phys. Rev.
+narrower y ray would seem to be required to                               Letters 4, 274 (1960).
+extend the precision by a factor much larger than                           6We wish to thank Mr. F. Bosebury of the Research
+this.                                                                     Laboratory of Electronics, Massachusetts Institute of
+  We wish to express deep appreciation for the                            Technology, for providing his facilities for this treat-
+                                                                          ment.
+generosity, encouragement, and assistance with                               See E. H. Hall, Phys. Rev. 17, 245 (1903), first
+details of the experiment accorded us by our                              paragraph.
+colleagues and the entire technical staff of these                          ST. E. Cranshaw, J. P. Schiffer, and A. B. White-
+laboratories during the three months we have                              head, Phys. Rev. Letters 4, 163 (1960).
+
+
+
+
+                 TEMPERATURE-DEPENDENT                            SHIFT OF y RAYS EMITTED BY A SOLID
+                                                                B. D. Josephson
+                                                 Trinity College, Cambridge, England
+                                                       (Received March 11, 1960)
+
+
+
+  Recent experiments by Mossbauer' have shown
+that when low-energy y rays are emitted from                               by
+                                                                             The change in energy,      I,   of the solid is given
+
+nuclei in a solid a certain proportion of them are
+                                                                                  0E = (aH) = 0(P.'/2m. ) = -5m. (P.'/2m. ')
+unaffected by the Doppler effect. It is the pur-                                                                i   Z       i
+pose of this Letter to show that they are never-
+theless subject to a temperature-dependent    shift
+to lower energy which can be attributed to the
+                                                                          where Tz is the expectation value of the kinetic
+relativistic time dilatation caused by the motion
+of the nuclei.                                                            energy of the ith atom. The energy of the y ray
+                                                                          must accordingly be reduced by 5Z so there is a
+  Let us regard the solid as a system of inter-
+                                                                          shift of relative magnitude 0E/E =Tg/mtc'. The
+acting atoms with the Hamiltonian
+                                                                          same formula can be deduced by regarding the
+           H =Qp. '/2m. + V(r,
+                        2         g
+                                            r,   ~   ~ ~
+                                                           ).             shift as due to a relativistic time dilatation.
+                                                                             To estimate Ti we make the following assump-
+The Mossbauer effect is due to those processes                            tions: (i) The atoms all have the same mass,
+in which the phonon occupation numbers do not                             and the kinetic energy is equally distributed
+change. It might appear that in such cases the                            among them. (ii) The kinetic energy is half the
+energy of the solid is unaltered, but this is not                         total lattice energy, i.e. , we assume that the
+so, as the nucleus which emits the y ray changes                          forces coupling the atoms are harmonic. Under
+its mass, and this affects the lattice vibrations.                        these assumptions Tf/m; = -,'U, where U is the
+Suppose the nucleus of the ith atom emits a y ray
+of energy E, its mass changing by Dmin =                        E/c'-     lattice energy per unit mass. The relative shift
+                                                                          is thus given by 0E/E = U/2c'. For Fe at 300'K
+
+                                                                                                                                 341
+

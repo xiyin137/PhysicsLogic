@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lean-checked reconstruction of Nyquist thermal noise: selective-filter balance, finite modes and ordered limits, Joule power, impedance, and a source-qualified Planck substitution.">
+  <title>Thermal Agitation of Electric Charge in Conductors — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 125</span></div>
+      <p class="kicker">Formal reconstruction · equal-temperature exchange, second-law frequency balance, nondissipative selective filters, matched transmission lines, natural-mode counting, equipartition, voltage-noise readout, equilibrium impedance networks, current-noise transfer, microscopic carrier scope, gas-receiver analogy, and a qualified Planck-energy replacement</p>
+      <h1>Thermal Agitation of Electric Charge in Conductors</h1>
+      <p class="subtitle">From frequency-local equilibrium to a dissipation-controlled voltage-noise law, its network extension, gas-receiver analogy, and experimentally qualified quantum replacement</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Harry Nyquist</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Nyquist1928</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">Balance before and after an admitted lossless notch yields balance in its frequency band. Actual standing-mode counts, two quadratic equipartition moments, a long-line limit, and the source-to-line power correspondence derive the classical voltage variance 4RkT times bandwidth. Local spectral representation then permits the general-impedance law with Re Z, complex transfer modulus squared, and the ordinary-to-angular frequency Jacobian. Finite response is required for total current noise. Literal equation (8) and the expression reconstructed from equation (7) are recorded separately; neither historical experimental indistinguishability nor the unperformed gas-receiver calculation is promoted to an exact identity.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">6 routes · 26 semantic claims · 26 sourced steps · 3 independent roots · 1 second-law frequency-balance route · 1 matched-line classical route deriving equation (1) and shared noise–dissipation output · 1 equilibrium-network extension retaining equations (4)–(6) · 1 independent microscopic-carrier interpretation · 1 independent qualified gas-receiver analogy · 1 controlled Planck replacement · classical voltage-noise law declared as the source-map main conclusion · 1 grounded shared equilibrium noise–dissipation adapter · 3 epistemic-status audits</span></div>
+      </div>
+
+      <div class="abstract" id="abstract">
+        <h2>Abstract</h2>
+        <p>The formal argument starts with spectra and actual power integrals. Equal total power alone does not imply equal power in each band: the selective-filter premise is essential. A separate local spectral-representation input connects shrinking band averages to a pointwise density; all measurable band integrals alone identify densities only almost everywhere. The ideal line has computed positive standing frequencies, a finite floor-difference mode count, and an endpoint error smaller than one mode. Equipartition assigns kT/2 to each quadratic energy. Summing the two energies and dividing trapped energy by twice the transit time gives a controlled long-line limit. Source correspondence and actual Joule heating then derive the factor 4RkT, instead of accepting it as a calculation output. The network route derives dissipative voltage noise and finite current noise from lower power-balance and transfer inputs. Twenty independently specified fidelity boundaries include actual noncommuting length/bandwidth limits, reactive impedance, imaginary admittance, and divergent white-noise response. The quantum branch distinguishes the literal print from its substitution-consistent reconstruction.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> This edition explains the data, definitions, and deductions in <code>Nyquist1928.lean</code> and its source, coverage, and fidelity files. The original four-page paper is archived and visually checked. The ideal standing-mode representation, thermalization, source-to-line correspondence, local spectral representation, and exact Planck-energy evaluation remain explicit inputs. No microscopic circuit solution, canonical phase-space distribution, historical raw measurement, or author-approved correction is claimed. Route certificates establish predecessor availability; substantive routes recover their exact <code>ClaimsHold</code> premises.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#frequency-balance">2 · Frequency balance</a><a href="#classical-law">3 · Matched-line law</a><a href="#network">4 · General impedance</a><a href="#carrier-scope">5 · Carrier scope</a><a href="#gas-receiver">6 · Gas receiver</a><a href="#planck">7 · Planck replacement</a><a href="#shared-semantics">8 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Thermodynamic balance feeds the classical law, then the argument separates into four qualifications and extensions</h2></div>
+        <p class="lead dropcap">The source map has three independent roots. The principal root is equal-temperature exchange: a second-law filter calculation yields frequency-local equilibrium, which supports the matched-line classical law. That law feeds both the general-impedance extension and the Planck replacement. The other roots are an assessment of microscopic carrier data and a qualified gas-receiver analogy.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node primary"><strong>Second-law frequency balance</strong><span>equal temperature · selective nondissipative filter · balanced exchange in every selected sector</span></div><div class="route-arrow" aria-hidden="true">↓ matched line, modes, equipartition, and readouts</div><div class="route-node entropy"><strong>Classical voltage-noise law</strong><span>represented voltage fluctuation fixed by represented resistance and temperature</span></div></div>
+            <div class="route-branch"><div class="route-node warning"><strong>Independent carrier assessment</strong><span>charge, number, and mass absent explicitly · all influence resistance</span></div></div>
+            <div class="route-branch"><div class="route-node warning"><strong>Gas-receiver analogy</strong><span>gas bombardment · statistical equilibrium · expected but unperformed kinetic theory</span></div></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ two descendants of the classical result</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node extension"><strong>General impedance network</strong><span>bidirectional power balance · voltage noise · transfer-admittance current noise</span></div></div>
+            <div class="route-branch"><div class="route-node warning"><strong>Planck-energy replacement</strong><span>controlled substitution · no zero-point term · no then-accessible distinction</span></div></div>
+          </div>
+          <figcaption id="route-caption">Figure 1. Six routes. The classical matched-line law is the declared main conclusion; the network, carrier, gas-receiver, and Planck results retain separate dependencies and statuses rather than being folded into a synthetic total theorem.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Equal-temperature exchange setup</td><td><span class="status principle">physical principle</span></td><td>Both conductors are valid, connected, uniformly isothermal, and individually in equilibrium.</td></tr>
+          <tr><td>Total balance to frequency-local balance</td><td><span class="status paper-derivation">second-law calculation</span></td><td>A nondissipative filter must be able to select every sector under discussion.</td></tr>
+          <tr><td>Matched line to mode energy and directional power</td><td><span class="status paper-derivation">mode calculation</span></td><td>The standing-mode representation and thermal moments are inputs; finite counting, energy summation, and the long-line power limit are derived.</td></tr>
+          <tr><td>Modes and readouts to classical law</td><td><span class="status paper-derivation">paper calculation</span></td><td>The source-to-line vanishing power discrepancy and actual voltage readout are inputs; the noise coefficient is derived.</td></tr>
+          <tr><td>Classical conductor to general network</td><td><span class="status paper-derivation">network calculation</span></td><td>Pointwise spectral representation, bidirectional balance, complex transfer, and finite response are required.</td></tr>
+          <tr><td>Carrier properties to resistance-only scope</td><td><span class="status interpretation">interpretive assessment</span></td><td>Absence from the explicit law is distinguished from influence on resistance.</td></tr>
+          <tr><td>Gas-receiver equilibrium to kinetic-theory alternative</td><td><span class="status expectation">interpretive analogy + expectation</span></td><td>The gas setup is typed, equilibrium is retained, and the kinetic-theory calculation remains expected, unperformed, and less direct.</td></tr>
+          <tr><td>Equipartition energy to Planck mean energy</td><td><span class="status approximation">controlled replacement</span></td><td>Literal print, reconstructed substitution, zero-point absence, and source-scoped experimental assessment remain distinct.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="frequency-balance">
+        <div class="section-head"><span class="section-number">02</span><h2>Lossless filtering makes the frequency-local inference explicit</h2></div>
+        <p class="lead">The selected conductors are in equilibrium at the same temperature. For the finite-power filter argument they have the same positive resistance, nonnegative voltage spectra, and integrable spectra on positive ordinary frequency. A filter transmits and reflects power without absorbing it.</p>
+
+        <div class="equation conclusion" id="eq-frequency-balance">
+          R&gt;0; S_1,S_2&gt;=0; both spectra are integrable on (0,infinity).<br>
+          p(nu)=[S_1(nu)-S_2(nu)]/(4*R); P=integral p dnu.<br>
+          For a measurable band B and 0&lt;a&lt;=1: t=1-a*1_B; r=a*1_B; t+r=1.<br>
+          P_transmitted+P_reflected=P; P_reflected=a*integral_B p dnu.<br>
+          P=0 and P_transmitted=0 imply integral_B p dnu=0.
+          <span class="condition"><code>equilibrium_before_and_after_selective_attenuation_forces_band_balance</code>; source p. 110. Equilibrium before and after the admitted notch is the thermodynamic input, not a derived second law.</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p><code>FrequencyBalanceCalculation</code> supplies that before/after restriction and the band-integral readout representation. The paper theorem derives band balance and equality of the two actual band averages. It no longer accepts band balance as the output of an otherwise opaque filter calculation.</p>
+
+        <div class="equation" id="eq-frequency-boundary">
+          Constructed spectra: R=1; S_1=4*1_(0,1]; S_2=4*1_(1,2].<br>
+          Both total transferred powers equal 1, but net power in (0,1] equals 1.<br>
+          If every measurable notch preserves balance, S_1=S_2 almost everywhere.<br>
+          A change at a single frequency can leave every band integral unchanged.
+          <span class="condition"><code>equal_total_transferred_power_does_not_establish_frequency_local_balance</code> and <code>no_net_power_for_all_admitted_notches_determines_the_spectrum_almost_everywhere</code>. The unequal-band control is not an equilibrium realization; the point change is not a spectral atom.</span>
+          <span class="eqno">(2)</span>
+        </div>
+      </section>
+
+      <section id="classical-law">
+        <div class="section-head"><span class="section-number">03</span><h2>Finite modes and Joule heating derive the classical coefficient</h2></div>
+        <p class="lead">The line is specified by positive length and distributed inductance and capacitance. Initially both resistive terminations match its characteristic impedance. Subsequent shorting, used to represent trapped standing modes, has a different reflection condition. The formalization does not infer a complete electromagnetic mode basis from endpoint nodes alone.</p>
+
+        <div class="equation" id="eq-modes">
+          ell,L,C&gt;0; v=1/sqrt(L*C); Z_0=sqrt(L/C); tau=ell/v.<br>
+          Gamma(R)=(R-Z_0)/(R+Z_0); Gamma(Z_0)=0; Gamma(0)=-1.<br>
+          nu_n=n*v/(2*ell), n&gt;0; sin(n*pi*x/ell) vanishes at x=0 and x=ell.<br>
+          B=(nu_0,nu_0+dnu]; nu_0&gt;=0; dnu&gt;0.<br>
+          N=floor[2*ell*(nu_0+dnu)/v]-floor[2*ell*nu_0/v].<br>
+          |N-2*ell*dnu/v|&lt;1; the finite count need not equal the continuum count.
+          <span class="condition"><code>matching_and_shorting_have_different_reflection_conditions</code>, <code>mode_membership_is_the_actual_frequency_window</code>, and <code>the_actual_finite_mode_count_has_a_strict_endpoint_error</code>; source p. 112.</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="equation" id="eq-mode-energy">
+          Magnetic energy=p^2/(2*m); electric energy=m*(2*pi*nu)^2*q^2/2.<br>
+          One probability law, positive m,nu,k,T, and both energy moments are required.<br>
+          Mean magnetic energy=k*T/2; mean electric energy=k*T/2; mean total energy=k*T.<br>
+          U_ell=sum_(n in B) mean energy_n=N*k*T; P_ell=U_ell/(2*tau).<br>
+          |P_ell-k*T*dnu|&lt;=k*T/(2*tau); ell_s=(s+1)*ell.<br>
+          At fixed positive bandwidth, P_ell_s tends to k*T*dnu.
+          <span class="condition"><code>equipartition_sums_the_actual_modes_without_counting_each_quadrature_twice</code> and <code>thermalized_line_power_has_the_classical_long_line_limit</code>. The two equipartition moments are input; their sum, finite count, error, and limit are checked deductions.</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-classical-law">
+          R&gt;0; V has a probability law, mean zero, and finite first and second moments.<br>
+          I=V/(2*R); P_load=mean(R*I^2)=mean(V^2)/(4*R).<br>
+          Source correspondence: P_load-P_ell_s tends to zero.<br>
+          Therefore mean(V^2)=4*R*k*T*dnu and S_band=mean(V^2)/dnu=4*R*k*T.
+          <span class="condition"><code>equipartition_trapping_and_joule_heating_derive_equation_one</code> and <code>the_computed_line_limit_and_actual_voltage_readout_derive_the_classical_relation</code>; source equation (1).</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>The source correspondence is a physical assumption about equilibration and trapping, stated as a vanishing power discrepancy. It is not an exact finite-line continuum count or a required uniform bound on total boundary energy. A thermalized line can coexist with an unrelated zero-voltage source law, so thermal mode moments alone do not supply this correspondence. A constructed family of two-point phase and voltage distributions inhabits the lower physical contracts; it is a moment model, not a claimed canonical Gibbs distribution.</p>
+
+        <div class="equation" id="eq-local-spectrum">
+          Refined bands have the same lower frequency, positive widths dnu_m, and dnu_m tending to zero.<br>
+          Each refined band stays in the selected sector with the same matched resistance.<br>
+          An explicit local representation identifies lim_m S_band_m with S_V(nu).<br>
+          The derived band law then gives S_V(nu)=4*R*k*T.
+          <span class="condition"><code>ContinuumVoltageRepresentationAt</code>. Band averages are not silently treated as pointwise densities.</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="equation" id="eq-ordered-limits">
+          Constructed unit line: ell_s=s+1; v=1; mean mode energy=1; dnu_m=1/[2*(m+1)].<br>
+          D(s,m)=N(s,m)/[2*ell_s*dnu_m].<br>
+          lim_m lim_s D(s,m)=1; lim_s lim_m D(s,m)=0.<br>
+          Both approaches are genuine natural-number limits; the two orders do not commute.
+          <span class="condition"><code>the_actual_line_length_and_spectral_resolution_limits_do_not_commute</code> uses the actual finite mode count. The shared <code>OrderedLimits</code> theorem rejects interchange. This constructed diagnostic is not an additional theorem attributed to Nyquist.</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>The source theorem retains pure resistance, linear dissipation, thermal voltage fluctuations, and the one-sided positive-frequency convention. Its numerical values are real quantities, and its classical prediction is the computed expression 4RkT. The shared framework deliberately retains only the represented noise–dissipation relation, not a universal circuit coefficient.</p>
+      </section>
+
+      <section id="network">
+        <div class="section-head"><span class="section-number">04</span><h2>Complex impedance and a finite readout determine the network noise</h2></div>
+        <p class="lead">The established band law reaches a selected network only through its explicit local spectral representation. The two source spectra and the complex impedance are actual data; bidirectional Joule power balance is the input from which the network voltage law is derived.</p>
+
+        <div class="equation conclusion" id="eq-network">
+          R_ref&gt;0; Re Z&gt;=0; both voltage densities are nonnegative.<br>
+          D=(R_ref+Re Z)^2+(Im Z)^2&gt;0.<br>
+          P_forward=S_ref*Re Z/D; P_backward=S_network*R_ref/D.<br>
+          P_forward=P_backward and S_ref=4*R_ref*k*T imply S_network=4*Re Z*k*T.
+          <span class="condition"><code>bidirectional_joule_power_balance_derives_the_real_impedance_noise_law</code>; source equations (2)–(4). Pure reactance Z=i has |Z|=1 but Re Z=0 and zero derived dissipative noise.</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-current-transfer">
+          S_I_nu(nu)=S_V(nu)*|Y(2*pi*nu)|^2; |Y|^2=(Re Y)^2+(Im Y)^2.<br>
+          omega=2*pi*nu; S_I_omega(omega)=S_I_nu(omega/(2*pi))/(2*pi).<br>
+          S_I_omega(omega)=(2/pi)*k*T*R(omega)*|Y(omega)|^2 for omega&gt;0.<br>
+          The classical voltage law is required only where the transfer modulus is nonzero.
+          <span class="condition"><code>modulus_squared_transfer_and_frequency_jacobian_derive_equation_five</code>; source equation (5). The actual imaginary transfer Y=i cannot be replaced by its vanishing real part.</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-finite-current">
+          Integral_(0,infinity) S_I_omega domega = integral_(0,infinity) S_I_nu dnu.<br>
+          Finite response requires integrable ordinary current density and integrable R*|Y|^2.<br>
+          Then mean(I^2)=(2/pi)*k*T*integral_(0,infinity) R(omega)*|Y(omega)|^2 domega.<br>
+          An unfiltered nonzero white spectrum does not satisfy this finite-response domain.
+          <span class="condition"><code>the_selected_network_and_finite_current_readout_derive_equations_four_five_and_six</code>; source equation (6). The coverage route retains both these equations and their finite-integral domain.</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <p><code>GeneralImpedanceCalculation</code> supplies physical coupling, balanced power, spectral identification, and the continuous transfer/readout domain. It does not supply the final voltage or current noise equalities. The selected network output now retains the angular density and total integral, in addition to the frequency-labelled results.</p>
+      </section>
+
+      <section id="carrier-scope">
+        <div class="section-head"><span class="section-number">05</span><h2>Microscopic carrier data disappear from the explicit law but remain inside the resistance</h2></div>
+        <p class="lead">This route is independent of the thermodynamic and transmission-line chain. Its assessment separately names carrier charge, carrier number, and carrier mass.</p>
+
+        <div class="equation conclusion" id="eq-carriers">
+          carrier-scope assessment
+          <br>
+          ⇒ charge, number, and mass do not appear explicitly
+          in the universal noise law,
+          while charge, number, and mass each influence
+          the selected conductor's resistance.
+          <span class="condition"><code>microscopic_carrier_data_enter_only_through_resistance</code>; Physical Review p. 112</span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <p>The logical distinction is the point: universal macroscopic form does not mean microscopic irrelevance. The carrier properties affect the dissipative quantity through which the law is evaluated.</p>
+      </section>
+
+      <section id="gas-receiver">
+        <div class="section-head"><span class="section-number">06</span><h2>The gas-receiver analogy remains an expected alternative, not a completed derivation</h2></div>
+        <p class="lead">Nyquist next introduces a separate physical analogy: a gas at the selected temperature fills a semi-infinite tube; a weightless inflexible piston forms the diaphragm of an ideal nondissipative telephone receiver with no magnetic leakage; and the receiver is chosen so its electrical impedance matches the conductor resistance at the selected frequency.</p>
+
+        <p>The supplied equilibrium calculation retains that molecular bombardment of the diaphragm produces a receiver electromotive force in statistical equilibrium with the conductor's thermal voltage noise. A separate scope assessment retains Nyquist's wording that a kinetic-theory calculation should be possible, but it is not completed and would not be as direct as the transmission-line calculation.</p>
+
+        <div class="equation conclusion" id="eq-gas-receiver">
+          gas-filled tube + weightless piston + ideal receiver
+          + matched electrical impedance
+          + supplied equilibrium calculation
+          + qualified kinetic-theory assessment
+          <br>
+          ⇒ gas bombardment produces receiver electromotive force
+          in statistical equilibrium with conductor noise,
+          while kinetic-theory calculability remains expected,
+          uncompleted, and less direct than the transmission-line route.
+          <span class="condition"><code>gas_receiver_equilibrium_and_scope_retain_qualified_kinetic_theory_analogy</code>; Physical Review p. 113</span>
+          <span class="eqno">(12)</span>
+        </div>
+
+        <p><code>gas_receiver_equilibrium_does_not_supply_completed_kinetic_theory_calculation</code> keeps the epistemic boundary live: equilibrium in the analogy can hold while no kinetic-theory derivation has been completed. This branch remains paper-local and is not an input to the shared noise–dissipation adapter.</p>
+        <div class="logic-note"><h3>Value-level countermodel boundary</h3><p>The equation-(1) witness retains positive interval width, temperature, and Boltzmann constant with nonnegative resistance while falsifying the voltage-noise coefficient. The gas-receiver witness retains positive temperature, nonnegative receiver resistance, and equal nonnegative gas-bombardment and conductor noise while its kinetic-theory evaluation count is zero. Neither boundary is a renamed truth-value case.</p></div>
+      </section>
+
+      <section id="planck">
+        <div class="section-head"><span class="section-number">07</span><h2>The literal Planck print and its energy substitution are distinct</h2></div>
+        <p class="lead">The original page 113 is retained without silently correcting its equation (8). Its numerator contains h, while substituting equation (7) into the preceding power argument produces h times frequency. The resistance subscript is not an additional frequency factor.</p>
+
+        <div class="equation" id="eq-planck-print">
+          Positive h,nu,k,T,dnu; nonnegative R_nu; x=h*nu/(k*T).<br>
+          Equation (7): mean thermal energy=h*nu/(exp(x)-1).<br>
+          Literal equation (8): S_print*dnu=4*R_nu*h*dnu/(exp(x)-1).<br>
+          Substitution-consistent expression: S_sub*dnu=4*R_nu*h*nu*dnu/(exp(x)-1).<br>
+          These are separately stored spectra; no author-approved correction is asserted.
+          <span class="condition"><code>EquationSevenPlanckOscillatorEnergyAt</code>, <code>EquationEightPlanckVoltageNoiseAt</code>, and <code>EquationSevenSubstitutionVoltageNoiseAt</code>; archived original, p. 113.</span>
+          <span class="eqno">(13)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-planck">
+          Imported equation-(7) energy evaluation + R_nu&gt;0 + S_sub/(4*R_nu)=mean thermal energy<br>
+          imply S_sub=4*R_nu*h*nu/(exp(x)-1).<br>
+          Zero-point contribution=0; a positive h*nu/2 term is excluded.<br>
+          Experimental indistinguishability is a separate source-scoped assessment, not S_sub=S_classical.
+          <span class="condition"><code>ReplacementInputsAt</code> and <code>planck_replacement_retains_nyquists_experimental_qualification</code>. The oscillator evaluation, matched-power representation, literal printed record, and empirical scope are explicit lower inputs.</span>
+          <span class="eqno">(14)</span>
+        </div>
+
+        <div class="equation" id="eq-planck-boundary">
+          Constructed h=k=T=R=dnu=1 and nu=2:<br>
+          S_print=4/(exp(2)-1); S_sub=8/(exp(2)-1); S_print!=S_sub.<br>
+          At numerical nu=1 these expressions coincide, which does not establish a universal identity.
+          <span class="condition"><code>the_literal_equation_eight_is_not_its_equation_seven_substitution</code>. No finite-band constancy of the varying quantum spectrum is claimed.</span>
+          <span class="eqno">(15)</span>
+        </div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">08</span><h2>The classical route realizes and grounds a reusable equilibrium noise–dissipation relation</h2></div>
+        <p class="lead">The shared adapter selects conductor I, the equilibrium regime, the chosen temperature and frequency sectors, resistance as the dissipation value, and voltage fluctuation as the noise value. It separately retains Nyquist's one-sided positive-frequency mean-square convention rather than replacing the paper's spectrum with a convention-free generic value.</p>
+
+        <p>Applicability requires a pure linearly dissipative conductor with thermal voltage fluctuations, established frequency-local equilibrium, the matched line, a witnessed member of the selected frequency sector, mode counting, resistance and noise readouts, the selected spectral convention, and the classical relation calculation. The bridges use the newly derived finite-mode result and source/readout deduction, while preserving the selected convention and physical representation inputs.</p>
+
+        <div class="equation conclusion" id="eq-shared-relation">
+          pure linear resistance + equilibrium voltage fluctuations
+          + frequency balance + matched-line mode calculation
+          + dissipation readout + noise readout
+          + one-sided positive-frequency convention + relation calculation
+          <br>
+          ⇒ an established equilibrium noise–dissipation relation.
+          <span class="condition"><code>nyquist_classical_law_realizes_shared_noise_dissipation</code> · <code>shared_relation_retains_one_sided_positive_frequency_voltage_spectrum</code></span>
+          <span class="eqno">(16)</span>
+        </div>
+
+        <p>The paper-local interpretation assigns this model to classical equilibrium circuit theory and to the world of the selected pure resistive conductor. Theory use retains the equal-temperature exchange and matched-line setups; world representation retains pure resistance, linear dissipation, and thermal voltage fluctuations.</p>
+
+        <div class="equation" id="eq-grounded-relation">
+          established shared relation
+          + theory use + selected-world representation
+          + paper-local claim-transfer bridges
+          <br>
+          ⇒ a theory–model grounded equilibrium noise–dissipation relation,
+          whose every shared claim transfers to both theory entailment
+          and truth in the selected conductor world.
+          <span class="condition"><code>nyquist_route_establishes_theory_model_grounded_noise_dissipation</code> and <code>grounded_nyquist_relation_transfers_every_shared_claim</code></span>
+          <span class="eqno">(17)</span>
+        </div>
+
+        <p>This adapter exports the classical pure-resistance core. It does not turn the arbitrary-network extension or the controlled Planck replacement into premises of the shared classical relation.</p>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-equilibrium" data-concept-definition><h3>Equal-temperature exchange</h3><p>Two valid connected conductors at one uniform temperature, each in thermal equilibrium in the selected regime.</p><span class="source-anchor"><code>EqualTemperatureExchangeSetup</code></span></article>
+          <article class="concept-entry" id="concept-frequency" data-concept-definition><h3>Frequency-local balance</h3><p>Total equilibrium strengthened sector by sector using a selectable nondissipative filter and the second-law obstruction.</p><span class="source-anchor"><code>EstablishedFrequencyLocalEquilibrium</code></span></article>
+          <article class="concept-entry" id="concept-line" data-concept-definition><h3>Matched transmission line</h3><p>Positive distributed parameters fix speed and impedance. Both loaded ends match; subsequent shorted endpoints reflect. Trapping is represented separately.</p><span class="source-anchor"><code>MatchedTransmissionLineSetup</code></span></article>
+          <article class="concept-entry" id="concept-modes" data-concept-definition><h3>Mode and equipartition calculation</h3><p>Positive standing frequencies give an actual finite mode set. Two quadratic thermal moments give one kT per mode; counting, directional power, and the long-line limit are derived.</p><span class="source-anchor"><code>ModeCountingCalculation</code></span></article>
+          <article class="concept-entry" id="concept-classical" data-concept-definition><h3>Classical voltage-noise law</h3><p>The represented frequency-resolved noise value equated to the paper-local classical function of temperature, frequency, and represented resistance, together with Nyquist's retained interval formula <em>E</em><sup>2</sup>dν = 4RkTdν.</p><span class="source-anchor"><code>EstablishedClassicalVoltageNoiseLaw</code> · <code>PrintedEquationOneClassicalVoltageNoiseFormula</code></span></article>
+          <article class="concept-entry" id="concept-network" data-concept-definition><h3>General impedance extension</h3><p>Re Z governs dissipative voltage noise. Complex modulus-squared transfer, spectral representation, and finite integrals determine the current readout.</p><span class="source-anchor"><code>GeneralImpedanceCalculation</code></span></article>
+          <article class="concept-entry" id="concept-carriers" data-concept-definition><h3>Microscopic carrier scope</h3><p>Charge, number, and mass are absent from the explicit universal relation but each influences the resistance.</p><span class="source-anchor"><code>CarrierScopeAssessment</code></span></article>
+          <article class="concept-entry" id="concept-gas-receiver" data-concept-definition><h3>Qualified gas-receiver analogy</h3><p>A gas-filled tube, piston, and ideal receiver give an equilibrium analogy while the kinetic-theory alternative remains expected, unperformed, and less direct.</p><span class="source-anchor"><code>EstablishedQualifiedGasReceiverAnalogy</code></span></article>
+          <article class="concept-entry" id="concept-planck" data-concept-definition><h3>Qualified Planck replacement</h3><p>The h-numerator literal print and h-nu substitution are distinct. Zero-point absence and experimental scope remain explicit.</p><span class="source-anchor"><code>PlanckReplacementCalculation</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared noise–dissipation relation</h3><p>The reusable classical model connecting represented equilibrium voltage fluctuations to represented resistance.</p><span class="source-anchor"><code>equilibriumNoiseDissipationModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, semantic boundaries, and provenance</h2></div>
+        <p>The source map declares six routes, twenty-six claims, and twenty-six sourced steps. Coverage interprets every atom with paper-local proposition-valued semantics, certifies every route, and proves exhaustive route realization. Route certificates establish predecessor availability only; every nontrivial result step reopens its exact <code>ClaimsHold</code> map. Local resistance, fluctuation, line, network, carrier, and gas-receiver inputs remain independent; result steps alone combine them with checked frequency or classical outputs. The printed equation-(1) atom is extracted from the exact frequency, line, mode, and relation premises before the classical-law result consumes it. The shared result is a parallel projection of the raw frequency, line, mode, readout, and relation route rather than a consequence harvested from the completed classical-law endpoint. One countermodel keeps a named classical-noise relation from supplying the printed coefficient; the gas-receiver countermodel keeps equilibrium in the analogy from supplying a completed kinetic-theory calculation.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared outputs</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Second-law frequency balance</td><td>—</td><td>Established frequency-local equilibrium</td><td><span class="status paper-derivation">independent thermodynamic root</span></td></tr>
+          <tr><td>Classical voltage noise</td><td>Frequency balance</td><td>Classical law and shared noise–dissipation result</td><td><span class="status paper-derivation">matched-line mode calculation</span></td></tr>
+          <tr><td>General impedance</td><td>Classical voltage noise</td><td>Network voltage and current density, angular conversion, and finite total-noise integral</td><td><span class="status paper-derivation">equilibrium network extension</span></td></tr>
+          <tr><td>Microscopic carrier scope</td><td>—</td><td>Explicit absence and indirect resistance dependence</td><td><span class="status interpretation">independent interpretation</span></td></tr>
+          <tr><td>Gas-receiver analogy</td><td>—</td><td>Qualified equilibrium analogy and kinetic-theory scope</td><td><span class="status interpretation">independent qualified analogy</span></td></tr>
+          <tr><td>Planck replacement</td><td>Classical voltage noise</td><td>Qualified Planck noise relation</td><td><span class="status approximation">controlled replacement</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Frequency balance · <code>frequency_balance_route_is_semantically_realized</code></summary><div>Recovers equal-temperature exchange and the selective-filter calculation from <code>ClaimsHold</code> before certifying frequency-local balance.</div></details>
+        <details><summary>Classical voltage noise · <code>classical_voltage_noise_route_is_semantically_realized</code></summary><div>Uses the frequency certificate only for availability, then recovers the exact matched-line inputs twice: once for the classical law and once for the raw shared projection.</div></details>
+        <details><summary>General impedance · <code>general_impedance_route_is_semantically_realized</code></summary><div>Uses certificates only for availability, then recovers the classical law, network setup, and calculation from <code>ClaimsHold</code>.</div></details>
+        <details><summary>Carrier scope · <code>carrier_scope_route_is_semantically_realized</code></summary><div>Recovers the independent interpretive assessment from <code>ClaimsHold</code> before certifying indirect resistance dependence.</div></details>
+        <details><summary>Gas-receiver analogy · <code>gas_receiver_analogy_route_is_semantically_realized</code></summary><div>Recovers the setup, equilibrium calculation, and expected-but-unperformed alternative from <code>ClaimsHold</code>.</div></details>
+        <details><summary>Planck replacement · <code>planck_replacement_route_is_semantically_realized</code></summary><div>Uses certificates only for availability, then recovers the classical law and controlled replacement from <code>ClaimsHold</code>.</div></details>
+
+        <h3>All twenty-six source-mapped claims</h3>
+        <table><thead><tr><th>Claim group</th><th>Source anchor</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Equal-temperature setup, frequency calculation, and frequency-local result</td><td>Physical Review p. 110</td><td>Physical setup and paper derivation</td></tr>
+          <tr><td>Pure resistance, linear dissipation, voltage fluctuation, line setup, mode calculation, two readouts, classical calculation, printed equation (1), classical result, and shared result</td><td>pp. 110–112, equation (1)</td><td>Physical premises and paper calculations</td></tr>
+          <tr><td>Equilibrium network setup, general-impedance calculation, and voltage/current result</td><td>p. 112</td><td>Physical setup and paper calculation</td></tr>
+          <tr><td>Carrier assessment and carrier-scope result</td><td>p. 112</td><td>Interpretive inference</td></tr>
+          <tr><td>Gas-receiver setup, equilibrium calculation, kinetic-theory assessment, and qualified result</td><td>p. 113</td><td>Physical setup, reconstructed step, and author expectation</td></tr>
+          <tr><td>Planck replacement inputs, literal/reconstructed formulas, and qualified result</td><td>p. 113</td><td>Controlled approximation</td></tr>
+        </tbody></table>
+
+        <h3>Three epistemic-status audits</h3>
+        <p><code>planck_replacement_retains_controlled_status</code> propagates controlled-approximation status into the Planck result. <code>carrier_scope_retains_interpretive_status</code> preserves the microscopic-carrier conclusion as interpretation rather than an additional mode calculation. <code>gas_receiver_result_retains_interpretive_and_expectation_status</code> keeps the analogy interpretive and the kinetic-theory alternative an author expectation rather than a completed derivation.</p>
+
+        <h3>Shared-framework audit</h3>
+        <p><code>equilibrium_noise_dissipation_model_retains_exact_paper_semantics</code> verifies the exact selected model. <code>nyquist_classical_law_realizes_shared_noise_dissipation</code> directly assembles the inhabited setup, three completed calculations, resistance and voltage-noise readouts, one-sided positive-frequency convention, and sector-wide classical equality. <code>nyquist_inputs_make_shared_noise_dissipation_route_applicable</code> separately records the reconstructible implication-valued route. <code>nyquist_raw_source_inputs_make_shared_noise_dissipation_route_applicable</code> starts earlier: it derives frequency-local equilibrium from the equal-temperature setup and second-law filter calculation. <code>nyquist_raw_source_inputs_realize_source_structural_noise_dissipation_explanation</code> then retains the typed <code>secondLawFilterAndTransmissionLineModes</code> derivation rather than only its output. <code>nyquist_inputs_establish_theory_model_grounding</code> connects only the exact pre-output setup to classical equilibrium circuit theory and the selected pure-resistive-conductor world. The grounded theorem then supports transfer of every <code>EquilibriumNoiseDissipationClaim</code>.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Source-input structural explanation</span><span class="status deduction">typed derivation</span></div><p>The equal-temperature setup and second-law filter calculation first establish frequency-local balance. Matched-line mode counting, resistance and one-sided voltage-noise readouts, and the classical relation then explain the represented spectrum while retaining Nyquist's typed circuit derivation.</p><span class="source-anchor"><code>nyquist_raw_source_inputs_make_shared_noise_dissipation_route_applicable</code> · <code>nyquist_raw_source_inputs_realize_source_structural_noise_dissipation_explanation</code> · Physical Review pp. 110–112</span></div>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source structure. Exact-predecessor, independent-contract, local-input, printed-formula, result-application, and certified-output audits prevent calculations from being recorded as consequences of their own antecedents. Coverage policy rejects certificate extraction and ignored premise maps, checks every route's selected <code>ClaimsHold</code> atoms and paper-local bridges, and keeps the shared result on the raw route rather than behind the completed classical endpoint. <code>every_source_claim_has_semantics</code> covers all twenty-six claims, and <code>route_semantic_realization_is_exhaustive</code> covers all six routes. Thermodynamic before/after balance, the ideal mode representation, equipartition moments, source correspondence, physical readouts, local spectral representation, transfer and finite-response inputs, gas-receiver scope, and Planck-energy evaluation remain visible. Finite counting, power limits, equation (1), and network equations (4)–(6) are derived; they are not cached calculation outputs.</p></div>
+
+        <h3 id="fidelity-boundaries">Twenty independent fidelity boundaries</h3>
+        <p>The eight retained boundaries cover shared representation and spectral convention, pure-resistance scope, missing formula content, gas-receiver noncompletion, and the distinct quantum energy convention. Twelve additional cases test actual spectra, integrals, probability laws, finite modes, complex circuit values, and ordered limits.</p>
+        <table><caption class="table-caption">New physical controls</caption><thead><tr><th>Retained content</th><th>Stronger conclusion rejected</th></tr></thead><tbody>
+          <tr><td>Finite equal total powers in distinct bands</td><td>Frequency-local balance without the filter premise</td></tr>
+          <tr><td>Equal band integrals after a singleton change</td><td>Pointwise equality of density representatives</td></tr>
+          <tr><td>Positive-width frequency band and finite line</td><td>Exact continuum count: width 1/8 on the unit line contains no modes, while its continuum count is 1/4</td></tr>
+          <tr><td>Actual thermal moments for every standing mode</td><td>Identification of an unrelated zero-voltage source</td></tr>
+          <tr><td>Actual finite-count family and both nontrivial limit filters</td><td>Commutation of the length and bandwidth limits</td></tr>
+          <tr><td>Passive purely reactive impedance</td><td>Noise proportional to impedance modulus instead of its real part</td></tr>
+          <tr id="fidelity-transfer-boundary"><td>Imaginary transfer admittance</td><td>Replacing modulus squared by real part squared</td></tr>
+          <tr><td>Nonzero white spectral transfer</td><td>Finite total-noise integral without its domain</td></tr>
+          <tr><td>Positive Planck domain and both recorded formulas</td><td>Literal equation (8) identified with the energy substitution</td></tr>
+          <tr><td>Initially matched line</td><td>Reflection-free subsequent shorting</td></tr>
+          <tr><td>Two quadratic equipartition moments</td><td>Two kT per mode</td></tr>
+          <tr><td>Computed trapped energy and transit time</td><td>Counting both propagation directions as one-way power</td></tr>
+        </tbody></table>
+        <p>The ordered-limit family genuinely invokes the public <code>PhysicsLogic.Paradigm.OrderedLimits</code> semantics. The separate existing statistical-mechanics consumer exercises that API on its own rate/time family without importing paper files; this stage does not add another consumer or promote the circuit-specific core to a new shared framework.</p>
+
+        <h3>Lean-encoded bibliographic record</h3><p>H. Nyquist, <em>Thermal Agitation of Electric Charge in Conductors</em>, <em>Physical Review</em> 32 (1928), 110–113.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (101)</h3>
+            <p class="identifier-run"><code>a_physical_band_contains_only_positive_frequencies</code><span aria-hidden="true"> · </span><code>a_positive_width_band_has_an_actual_frequency</code><span aria-hidden="true"> · </span><code>a_passive_notch_retains_transmitted_and_reflected_power</code><span aria-hidden="true"> · </span><code>physical_spectra_have_integrable_power_difference</code><span aria-hidden="true"> · </span><code>the_actual_net_power_is_the_difference_of_transferred_powers</code><span aria-hidden="true"> · </span><code>a_lossless_filter_retains_the_removed_power</code><span aria-hidden="true"> · </span><code>notch_reflection_is_the_actual_attenuated_band_power</code><span aria-hidden="true"> · </span><code>notch_transmitted_and_reflected_powers_are_integrable</code><span aria-hidden="true"> · </span><code>equilibrium_before_and_after_selective_attenuation_forces_band_balance</code><span aria-hidden="true"> · </span><code>no_net_power_for_all_admitted_notches_determines_the_spectrum_almost_everywhere</code><span aria-hidden="true"> · </span><code>balanced_band_power_identifies_the_two_actual_voltage_band_integrals</code><span aria-hidden="true"> · </span><code>positive_line_parameters_give_positive_speed_impedance_and_transit_time</code><span aria-hidden="true"> · </span><code>matching_and_shorting_have_different_reflection_conditions</code><span aria-hidden="true"> · </span><code>the_positive_modes_have_actual_end_nodes</code><span aria-hidden="true"> · </span><code>the_mode_count_is_the_floor_difference</code><span aria-hidden="true"> · </span><code>mode_membership_is_the_actual_frequency_window</code><span aria-hidden="true"> · </span><code>the_actual_finite_mode_count_has_a_strict_endpoint_error</code><span aria-hidden="true"> · </span><code>length_extension_keeps_the_same_physical_propagation</code><span aria-hidden="true"> · </span><code>counting_both_directions_once_gives_the_bulk_power_and_endpoint_residual</code><span aria-hidden="true"> · </span><code>the_finite_length_power_error_has_the_actual_inverse_transit_bound</code><span aria-hidden="true"> · </span><code>inverse_transit_error_vanishes_in_the_actual_long_line_family</code><span aria-hidden="true"> · </span><code>the_finite_mode_power_converges_to_the_continuum_band_power</code><span aria-hidden="true"> · </span><code>electric_and_magnetic_equipartition_give_one_full_thermal_energy_per_mode</code><span aria-hidden="true"> · </span><code>the_two_series_resistances_give_the_actual_load_power</code><span aria-hidden="true"> · </span><code>band_voltage_mean_square_is_nonnegative</code><span aria-hidden="true"> · </span><code>equipartition_sums_the_actual_modes_without_counting_each_quadrature_twice</code><span aria-hidden="true"> · </span><code>thermalized_directional_power_is_the_actual_finite_mode_power</code><span aria-hidden="true"> · </span><code>thermalized_line_power_has_the_classical_long_line_limit</code><span aria-hidden="true"> · </span><code>the_trapping_correspondence_identifies_the_measured_source_power</code><span aria-hidden="true"> · </span><code>equipartition_trapping_and_joule_heating_derive_equation_one</code><span aria-hidden="true"> · </span><code>passive_network_and_positive_reference_give_a_regular_circuit_denominator</code><span aria-hidden="true"> · </span><code>bidirectional_joule_power_balance_derives_the_real_impedance_noise_law</code><span aria-hidden="true"> · </span><code>modulus_squared_transfer_and_frequency_jacobian_derive_equation_five</code><span aria-hidden="true"> · </span><code>the_angular_jacobian_preserves_the_actual_positive_frequency_integral</code><span aria-hidden="true"> · </span><code>finite_linear_response_gives_equation_six_with_its_integrability_domain</code><span aria-hidden="true"> · </span><code>the_two_point_law_is_normalized</code><span aria-hidden="true"> · </span><code>every_real_statistic_is_integrable_for_the_two_point_law</code><span aria-hidden="true"> · </span><code>the_two_point_expectation_is_computed_from_its_actual_masses</code><span aria-hidden="true"> · </span><code>a_nonnegative_unit_band_uses_the_actual_positive_frequency_measure</code><span aria-hidden="true"> · </span><code>a_finite_voltage_band_has_an_integrable_spectrum</code><span aria-hidden="true"> · </span><code>integrating_a_unit_voltage_band_recovers_its_actual_spectral_weight</code><span aria-hidden="true"> · </span><code>the_two_distinct_voltage_bands_have_positive_resistance_and_finite_power</code><span aria-hidden="true"> · </span><code>equal_total_transferred_power_does_not_establish_frequency_local_balance</code><span aria-hidden="true"> · </span><code>selective_attenuation_detects_the_equal_total_but_unequal_band_exchange</code><span aria-hidden="true"> · </span><code>the_point_changed_density_is_zero_almost_everywhere</code><span aria-hidden="true"> · </span><code>every_band_power_can_agree_without_pointwise_density_agreement</code><span aria-hidden="true"> · </span><code>the_constructed_line_has_positive_physical_parameters</code><span aria-hidden="true"> · </span><code>matching_the_loaded_line_does_not_make_the_shorted_line_reflection_free</code><span aria-hidden="true"> · </span><code>the_constructed_mode_realizes_both_quadrature_thermal_means</code><span aria-hidden="true"> · </span><code>two_quadratures_share_one_thermal_mode_energy_instead_of_two</code><span aria-hidden="true"> · </span><code>the_measured_band_voltage_law_is_centered_and_has_finite_moments</code><span aria-hidden="true"> · </span><code>the_actual_voltage_distribution_has_the_computed_band_mean_square</code><span aria-hidden="true"> · </span><code>the_band_experiment_has_actual_physical_and_thermal_inputs</code><span aria-hidden="true"> · </span><code>the_constructed_experiment_realizes_the_long_line_source_correspondence</code><span aria-hidden="true"> · </span><code>the_classical_noise_derivation_has_an_inhabited_physical_domain</code><span aria-hidden="true"> · </span><code>thermal_line_modes_do_not_identify_an_unrelated_source_voltage_law</code><span aria-hidden="true"> · </span><code>a_finite_line_with_positive_bandwidth_need_not_have_any_mode_in_that_band</code><span aria-hidden="true"> · </span><code>counting_both_propagation_directions_as_one_doubles_the_computed_power</code><span aria-hidden="true"> · </span><code>the_constructed_bandwidths_are_positive_and_shrink_to_zero</code><span aria-hidden="true"> · </span><code>the_long_line_first_limit_has_unit_noise_per_unit_bandwidth</code><span aria-hidden="true"> · </span><code>a_fixed_line_eventually_has_no_modes_in_the_shrinking_band</code><span aria-hidden="true"> · </span><code>the_bandwidth_first_limit_has_zero_noise_per_unit_bandwidth</code><span aria-hidden="true"> · </span><code>the_actual_line_length_and_spectral_resolution_limits_do_not_commute</code><span aria-hidden="true"> · </span><code>the_shared_ordered_limit_paradigm_rejects_interchanging_the_line_and_bandwidth_limits</code><span aria-hidden="true"> · </span><code>a_reactive_impedance_has_no_dissipative_noise_even_though_its_modulus_is_nonzero</code><span aria-hidden="true"> · </span><code>imaginary_transfer_has_nonzero_noise_and_requires_the_modulus_square</code><span aria-hidden="true"> · </span><code>an_unfiltered_white_spectrum_does_not_define_a_finite_total_noise</code><span aria-hidden="true"> · </span><code>mode_energy_and_matched_power_determine_the_substituted_density</code><span aria-hidden="true"> · </span><code>mode_energy_and_matched_power_derive_the_substitution_without_relabeling_the_print</code><span aria-hidden="true"> · </span><code>equation_seven_makes_selected_thermal_energy_positive</code><span aria-hidden="true"> · </span><code>equation_seven_excludes_a_positive_half_quantum_zero_point</code><span aria-hidden="true"> · </span><code>named_planck_replacement_does_not_supply_equations_seven_and_eight</code><span aria-hidden="true"> · </span><code>nyquist_planck_formula_does_not_include_callen_welton_zero_point</code><span aria-hidden="true"> · </span><code>the_literal_equation_eight_is_not_its_equation_seven_substitution</code><span aria-hidden="true"> · </span><code>second_law_filter_argument_yields_frequency_local_balance</code><span aria-hidden="true"> · </span><code>equipartition_and_line_geometry_derive_the_mode_counting_result</code><span aria-hidden="true"> · </span><code>the_computed_line_limit_and_actual_voltage_readout_derive_the_classical_relation</code><span aria-hidden="true"> · </span><code>classical_relation_calculation_retains_printed_equation_one</code><span aria-hidden="true"> · </span><code>transmission_line_modes_establish_classical_voltage_noise</code><span aria-hidden="true"> · </span><code>the_long_line_band_law_and_local_representation_determine_the_pointwise_spectrum</code><span aria-hidden="true"> · </span><code>equilibrium_power_balance_extends_noise_to_general_impedance</code><span aria-hidden="true"> · </span><code>the_selected_network_and_finite_current_readout_derive_equations_four_five_and_six</code><span aria-hidden="true"> · </span><code>microscopic_carrier_data_enter_only_through_resistance</code><span aria-hidden="true"> · </span><code>gas_receiver_equilibrium_and_scope_retain_qualified_kinetic_theory_analogy</code><span aria-hidden="true"> · </span><code>printed_planck_formula_excludes_half_quantum_zero_point</code><span aria-hidden="true"> · </span><code>planck_calculation_retains_printed_equations_seven_and_eight</code><span aria-hidden="true"> · </span><code>planck_replacement_retains_nyquists_experimental_qualification</code><span aria-hidden="true"> · </span><code>equilibrium_noise_dissipation_model_retains_exact_paper_semantics</code><span aria-hidden="true"> · </span><code>nyquist_inputs_make_shared_noise_dissipation_route_applicable</code><span aria-hidden="true"> · </span><code>nyquist_raw_source_inputs_make_shared_noise_dissipation_route_applicable</code><span aria-hidden="true"> · </span><code>nyquist_raw_source_inputs_realize_source_structural_noise_dissipation_explanation</code><span aria-hidden="true"> · </span><code>nyquist_source_inputs_realize_structural_noise_dissipation_explanation</code><span aria-hidden="true"> · </span><code>nyquist_classical_law_realizes_shared_noise_dissipation</code><span aria-hidden="true"> · </span><code>nyquist_classical_law_realizes_structural_noise_dissipation_explanation</code><span aria-hidden="true"> · </span><code>nyquist_route_exhibits_nonvacuous_shared_noise_dissipation</code><span aria-hidden="true"> · </span><code>shared_relation_retains_one_sided_positive_frequency_voltage_spectrum</code><span aria-hidden="true"> · </span><code>nyquist_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>nyquist_route_establishes_theory_model_grounded_noise_dissipation</code><span aria-hidden="true"> · </span><code>grounded_nyquist_relation_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>named_classical_noise_relation_does_not_supply_equation_one</code><span aria-hidden="true"> · </span><code>gas_receiver_equilibrium_does_not_supply_completed_kinetic_theory_calculation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (8)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>frequency_balance_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>classical_voltage_noise_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>general_impedance_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>carrier_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>gas_receiver_analogy_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>planck_replacement_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (17)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>routes_have_exact_dependency_closure</code><span aria-hidden="true"> · </span><code>routes_expose_only_terminal_outputs</code><span aria-hidden="true"> · </span><code>calculation_and_assessment_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>local_setup_and_scope_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>printed_equation_one_step_applies_exact_calculation_inputs</code><span aria-hidden="true"> · </span><code>printed_planck_equation_step_applies_exact_calculation_inputs</code><span aria-hidden="true"> · </span><code>central_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>downstream_results_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>planck_result_depends_on_printed_equations_seven_and_eight</code><span aria-hidden="true"> · </span><code>planck_replacement_retains_controlled_status</code><span aria-hidden="true"> · </span><code>carrier_scope_retains_interpretive_status</code><span aria-hidden="true"> · </span><code>gas_receiver_result_retains_interpretive_and_expectation_status</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (26)</h3>
+            <p class="identifier-run"><code>equalTemperatureSetup</code><span aria-hidden="true"> · </span><code>frequencyBalanceCalculation</code><span aria-hidden="true"> · </span><code>frequencyLocalEquilibrium</code><span aria-hidden="true"> · </span><code>pureResistance</code><span aria-hidden="true"> · </span><code>linearDissipation</code><span aria-hidden="true"> · </span><code>thermalVoltageFluctuation</code><span aria-hidden="true"> · </span><code>matchedLineSetup</code><span aria-hidden="true"> · </span><code>modeCountingCalculation</code><span aria-hidden="true"> · </span><code>resistanceReadoutCalculation</code><span aria-hidden="true"> · </span><code>circuitNoiseReadoutCalculation</code><span aria-hidden="true"> · </span><code>classicalRelationCalculation</code><span aria-hidden="true"> · </span><code>printedEquationOneClassicalVoltageNoiseFormula</code><span aria-hidden="true"> · </span><code>classicalVoltageNoiseLaw</code><span aria-hidden="true"> · </span><code>sharedNoiseDissipation</code><span aria-hidden="true"> · </span><code>equilibriumNetworkSetup</code><span aria-hidden="true"> · </span><code>generalImpedanceCalculation</code><span aria-hidden="true"> · </span><code>generalImpedanceAndCurrentResult</code><span aria-hidden="true"> · </span><code>carrierScopeAssessment</code><span aria-hidden="true"> · </span><code>carrierScopeResult</code><span aria-hidden="true"> · </span><code>gasReceiverAnalogySetup</code><span aria-hidden="true"> · </span><code>gasReceiverEquilibriumCalculation</code><span aria-hidden="true"> · </span><code>kineticTheoryAlternativeAssessment</code><span aria-hidden="true"> · </span><code>qualifiedGasReceiverAnalogy</code><span aria-hidden="true"> · </span><code>planckReplacementCalculation</code><span aria-hidden="true"> · </span><code>printedEquationsSevenAndEightPlanckNoiseFormula</code><span aria-hidden="true"> · </span><code>planckReplacementResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (26)</h3>
+            <p class="identifier-run"><code>temperatureSetup</code><span aria-hidden="true"> · </span><code>frequencyCalculation</code><span aria-hidden="true"> · </span><code>frequencyResult</code><span aria-hidden="true"> · </span><code>pureResistance</code><span aria-hidden="true"> · </span><code>linearDissipation</code><span aria-hidden="true"> · </span><code>voltageFluctuation</code><span aria-hidden="true"> · </span><code>lineSetup</code><span aria-hidden="true"> · </span><code>modeCalculation</code><span aria-hidden="true"> · </span><code>resistanceReadout</code><span aria-hidden="true"> · </span><code>noiseReadout</code><span aria-hidden="true"> · </span><code>classicalCalculation</code><span aria-hidden="true"> · </span><code>equationOneFormula</code><span aria-hidden="true"> · </span><code>classicalResult</code><span aria-hidden="true"> · </span><code>sharedResult</code><span aria-hidden="true"> · </span><code>networkSetup</code><span aria-hidden="true"> · </span><code>networkCalculation</code><span aria-hidden="true"> · </span><code>networkResult</code><span aria-hidden="true"> · </span><code>carrierAssessment</code><span aria-hidden="true"> · </span><code>carrierResult</code><span aria-hidden="true"> · </span><code>gasReceiverSetup</code><span aria-hidden="true"> · </span><code>gasReceiverEquilibrium</code><span aria-hidden="true"> · </span><code>kineticTheoryAssessment</code><span aria-hidden="true"> · </span><code>gasReceiverResult</code><span aria-hidden="true"> · </span><code>planckCalculation</code><span aria-hidden="true"> · </span><code>equationsSevenAndEightFormula</code><span aria-hidden="true"> · </span><code>planckResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (26)</h3>
+            <p class="identifier-run"><code>stateTemperatureSetup</code><span aria-hidden="true"> · </span><code>supplyFrequencyCalculation</code><span aria-hidden="true"> · </span><code>deriveFrequencyResult</code><span aria-hidden="true"> · </span><code>statePureResistance</code><span aria-hidden="true"> · </span><code>stateLinearDissipation</code><span aria-hidden="true"> · </span><code>stateVoltageFluctuation</code><span aria-hidden="true"> · </span><code>stateLineSetup</code><span aria-hidden="true"> · </span><code>supplyModeCalculation</code><span aria-hidden="true"> · </span><code>supplyResistanceReadout</code><span aria-hidden="true"> · </span><code>supplyNoiseReadout</code><span aria-hidden="true"> · </span><code>supplyClassicalCalculation</code><span aria-hidden="true"> · </span><code>retainEquationOneFormula</code><span aria-hidden="true"> · </span><code>deriveClassicalResult</code><span aria-hidden="true"> · </span><code>realizeSharedResult</code><span aria-hidden="true"> · </span><code>stateNetworkSetup</code><span aria-hidden="true"> · </span><code>supplyNetworkCalculation</code><span aria-hidden="true"> · </span><code>deriveNetworkResult</code><span aria-hidden="true"> · </span><code>stateCarrierAssessment</code><span aria-hidden="true"> · </span><code>deriveCarrierResult</code><span aria-hidden="true"> · </span><code>stateGasReceiverSetup</code><span aria-hidden="true"> · </span><code>supplyGasReceiverEquilibrium</code><span aria-hidden="true"> · </span><code>stateKineticTheoryAssessment</code><span aria-hidden="true"> · </span><code>deriveGasReceiverResult</code><span aria-hidden="true"> · </span><code>supplyPlanckCalculation</code><span aria-hidden="true"> · </span><code>retainEquationsSevenAndEightFormula</code><span aria-hidden="true"> · </span><code>derivePlanckResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (6)</h3>
+            <p class="identifier-run"><code>frequencyBalance</code><span aria-hidden="true"> · </span><code>classicalVoltageNoise</code><span aria-hidden="true"> · </span><code>generalImpedance</code><span aria-hidden="true"> · </span><code>carrierScope</code><span aria-hidden="true"> · </span><code>gasReceiverAnalogy</code><span aria-hidden="true"> · </span><code>planckReplacement</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (6)</h3>
+            <p class="identifier-run"><code>secondLawFrequencyBalance</code><span aria-hidden="true"> · </span><code>transmissionLineModeCalculation</code><span aria-hidden="true"> · </span><code>equilibriumNetworkExtension</code><span aria-hidden="true"> · </span><code>microscopicCarrierQualification</code><span aria-hidden="true"> · </span><code>qualifiedKineticTheoryAnalogy</code><span aria-hidden="true"> · </span><code>quantumEnergyReplacement</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="frequencyBalance">
+        <h3 data-route-field="identifier"><code>frequencyBalance</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>secondLawFrequencyBalance</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateTemperatureSetup</code>, <code>supplyFrequencyCalculation</code>, <code>deriveFrequencyResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>frequencyResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="classicalVoltageNoise">
+        <h3 data-route-field="identifier"><code>classicalVoltageNoise</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>transmissionLineModeCalculation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>frequencyBalance</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePureResistance</code>, <code>stateLinearDissipation</code>, <code>stateVoltageFluctuation</code>, <code>stateLineSetup</code>, <code>supplyModeCalculation</code>, <code>supplyResistanceReadout</code>, <code>supplyNoiseReadout</code>, <code>supplyClassicalCalculation</code>, <code>retainEquationOneFormula</code>, <code>deriveClassicalResult</code>, <code>realizeSharedResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>classicalResult</code>, <code>sharedResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="generalImpedance">
+        <h3 data-route-field="identifier"><code>generalImpedance</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>equilibriumNetworkExtension</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>classicalVoltageNoise</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateNetworkSetup</code>, <code>supplyNetworkCalculation</code>, <code>deriveNetworkResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>networkResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="carrierScope">
+        <h3 data-route-field="identifier"><code>carrierScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>microscopicCarrierQualification</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCarrierAssessment</code>, <code>deriveCarrierResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>carrierResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="gasReceiverAnalogy">
+        <h3 data-route-field="identifier"><code>gasReceiverAnalogy</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedKineticTheoryAnalogy</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateGasReceiverSetup</code>, <code>supplyGasReceiverEquilibrium</code>, <code>stateKineticTheoryAssessment</code>, <code>deriveGasReceiverResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>gasReceiverResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="planckReplacement">
+        <h3 data-route-field="identifier"><code>planckReplacement</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>quantumEnergyReplacement</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>classicalVoltageNoise</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyPlanckCalculation</code>, <code>retainEquationsSevenAndEightFormula</code>, <code>derivePlanckResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>planckResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving six routes, twenty-six claims, three independent roots, finite-power filter reasoning, computed line modes and limits, the derived classical law, finite network-current readout, twenty fidelity boundaries, distinct literal and reconstructed Planck formulas, empirical qualifications, and shared semantic reuse.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Nyquist1928.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Nyquist1928/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Nyquist1928/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-equilibrium","label":"Setup: equal-temperature exchange","terms":["equal-temperature exchange","equal-temperature equilibrium exchange","same uniform temperature","connected conductors"]},
+      {"target":"concept-frequency","label":"Thermodynamics: frequency balance","terms":["frequency-local balance","frequency-local equilibrium","second-law frequency balance","frequency-local power balance","selective-filter thought experiment"]},
+      {"target":"concept-line","label":"Construction: matched line","terms":["matched transmission line","matched, reflection-free line","nondissipative transmission line","matched-line setup"]},
+      {"target":"concept-modes","label":"Calculation: modes and energy","terms":["mode and equipartition calculation","mode counting and equipartition","mode-counting calculation","natural-mode count"]},
+      {"target":"concept-classical","label":"Result: classical noise law","terms":["classical voltage-noise law","classical law","classical conductor law","classical value relation","PrintedEquationOneClassicalVoltageNoiseFormula","E² dν = 4 R k T dν"]},
+      {"target":"concept-network","label":"Extension: impedance network","terms":["general impedance extension","general impedance network","equilibrium impedance network","network extension"]},
+      {"target":"concept-carriers","label":"Scope: microscopic carriers","terms":["microscopic carrier scope","carrier-scope assessment","microscopic carrier data","carrier properties"]},
+      {"target":"concept-gas-receiver","label":"Analogy: gas receiver","terms":["qualified gas-receiver analogy","gas-receiver analogy","gas-filled tube","kinetic-theory alternative"]},
+      {"target":"concept-planck","label":"Qualification: Planck replacement","terms":["qualified Planck replacement","Planck-energy replacement","Planck mean-energy replacement","Planck substitution"]},
+      {"target":"concept-shared","label":"Shared semantics: noise and dissipation","terms":["shared noise–dissipation relation","equilibrium noise–dissipation relation","noise–dissipation output","shared classical relation"]},
+      {"target":"eq-frequency-balance","label":"Equation 1: sector balance","terms":["filter selectability"]},
+      {"target":"eq-modes","label":"Equation 3: mode result","terms":["one-direction power value"]},
+      {"target":"eq-classical-law","label":"Equation 5: Nyquist equation (1)","terms":["V_noise(I,f)","E² dν = 4 R k T dν"]},
+      {"target":"eq-network","label":"Equation 8: network relation","terms":["V_network(f)"]},
+      {"target":"eq-carriers","label":"Equation 11: carrier scope","terms":["do not appear explicitly"]},
+      {"target":"eq-gas-receiver","label":"Equation 12: gas-receiver analogy","terms":["statistical equilibrium with conductor noise"]},
+      {"target":"eq-planck","label":"Equation 14: Planck relation","terms":["N_Planck"]},
+      {"target":"eq-shared-relation","label":"Equation 16: shared relation","terms":["pure linear resistance"]},
+      {"target":"eq-grounded-relation","label":"Equation 17: grounding and transfer","terms":["selected conductor world"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Einstein's 1911 gravitational light-propagation paper.">
+  <title>On the Influence of Gravitation on the Propagation of Light — The Logical Anatomy of Einstein 1911</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 044</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Gravitation and light</p>
+      <h1>On the Influence of Gravitation on the Propagation of Light</h1>
+      <p class="subtitle">
+        The logical anatomy of accelerated-frame equivalence, the weight of
+        energy, gravitational clock comparison, position-dependent coordinate
+        light speed, and first-order solar deflection
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Albert Einstein</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.Einstein1911</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">Universal free fall in a homogeneous gravitational field and a matching uniformly accelerated gravity-free frame gives mechanical equivalence; a separate physical hypothesis extends this equivalence to all processes, while explicitly excluding elimination of an arbitrary gravitational field by one frame. Under this scoped equivalence, cyclic radiation transfer gives equality of inertial and gravitational mass for energy; accelerated-frame signal comparison gives a first-order frequency shift, unequal local clock rates, and a solar spectral prediction; those unequal rates make coordinate light speed potential-dependent; and a distinct Huygens calculation gives curvature toward lower potential, a nonzero 0.83-arcsecond solar-grazing deflection, and eclipse testability. The entire conclusion remains first order and does not establish a full theory.</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">6 routes · 22 semantic claims · 8 independent fidelity boundaries · 3 shared-framework realizations · first-order calculations with separate evidential and foundational cautions</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization separates six routes. The equivalence route selects
+          a valid first-order regime, a homogeneous gravitational frame, a uniformly
+          accelerated gravity-free frame whose acceleration matches the gravitational
+          field, and universal free fall. A supplied mechanical calculation makes a
+          selected body follow the same free-fall motion in both frames and establishes
+          mechanical equivalence. Extension from mechanics to all physical processes
+          is not derived: it is a separate physical hypothesis. The route simultaneously
+          retains the limitation that no single accelerated frame eliminates an
+          arbitrary gravitational field.
+        </p>
+        <p>
+          The energy route sends radiation between stationary systems at different
+          potentials and assigns the energy an inertial mass. Given full-process
+          equivalence, a deferred Doppler and cyclic-balance calculation says the
+          radiation energy changes across the potential, the cycle balances, the
+          energy has gravitational mass, and that mass equals its inertial mass. The
+          frequency route instead compares same-kind local clocks at lower and upper
+          locations during a static signal transfer. A controlled first-order
+          accelerated-frame calculation supplies the Doppler relation, the frequency
+          shift relative to the local clocks, unequal local clock rates, and a solar
+          spectral shift. Its retained scalar package includes the printed
+          first-order relations
+          <var>&nu;<sub>1</sub></var> =
+          <var>&nu;<sub>2</sub></var>(1 +
+          <var>&gamma;h</var>/<var>c</var><sup>2</sup>) and
+          <var>&nu;<sub>1</sub></var> =
+          <var>&nu;<sub>2</sub></var>(1 +
+          <var>&Phi;</var>/<var>c</var><sup>2</sup>), together with the reported
+          solar relative redshift
+          (<var>&nu;<sub>0</sub></var> - <var>&nu;</var>) /
+          <var>&nu;<sub>0</sub></var> =
+          -<var>&Phi;</var>/<var>c</var><sup>2</sup> =
+          2 / 10<sup>6</sup>. A separate empirical-assessment route retains
+          pressure and temperature confounds and the inconclusive solar-line test.
+          This assessment is not an output of the frequency calculation or an
+          input to the later optical derivation.
+        </p>
+        <p>
+          A separate coordinate-time calculation interprets unequal local clock rates
+          as potential dependence of coordinate light speed and denies global
+          constancy of that coordinate speed. Its retained printed relation is
+          <var>c</var> =
+          <var>c</var><sub>0</sub>(1 +
+          <var>&Phi;</var>/<var>c</var><sup>2</sup>), with the source's local
+          coordinate-speed denominator kept explicit. This result alone does not
+          bend a ray.
+          The final route additionally assumes a valid first-order description, a
+          transverse ray, and an applied Huygens construction. Its controlled
+          calculation retains the local wavefront increment, the curvature forms
+          -(<var>1/c</var>)&part;<var>c</var>/&part;<var>n'</var> and
+          -(<var>1/c</var><sup>2</sup>)&part;<var>&Phi;</var>/&part;<var>n'</var>,
+          equation (4),
+          <var>&alpha;</var> = -(<var>1/c</var><sup>2</sup>)
+          &int;(&part;<var>&Phi;</var>/&part;<var>n'</var>) d<var>s</var>,
+          and the point-mass reduction
+          <var>&alpha;</var> = 2<var>kM</var> /
+          (<var>c</var><sup>2</sup><var>&Delta;</var>). It makes the ray curve
+          toward lower potential, predicts the exact paper datum
+          4 / 10<sup>6</sup> = 83 hundredths of an arcsecond for a
+          solar-grazing ray, and says an eclipse observation can test the
+          prediction. The same calculation states that a full theory has not been
+          established. Three shared semantic
+          embeddings separately ground the accelerated-frame comparison, frequency
+          shift, and ray deflection; the energy and coordinate-speed routes remain
+          paper-local.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement, dependency,
+        equation-level paraphrase, and epistemic qualifier in this edition is taken
+        only from <code>Einstein1911.lean</code>, <code>SourceMap.lean</code>, and
+        <code>Coverage.lean</code>. Doppler comparison, cyclic energy balance,
+        coordinate-time interpretation, Huygens construction, and solar integration
+        remain named proposition-valued hypotheses. The frequency and coordinate-speed
+        contracts now also retain proposition-valued scalar readouts for equations
+        (2), (2a), the solar 2 / 10<sup>6</sup> report, equation (3), local
+        Huygens curvature, equation (4), the point-mass solar reduction, and the
+        4 / 10<sup>6</sup> = 0.83-arcsecond report, with selected-physics
+        bindings and checked countermodels. The source map declares the
+        implication-shaped contracts independently and lets only their application
+        steps inherit the exact earlier outputs they consume; no claims or numerical
+        values beyond the named Lean routes are introduced.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#equivalence">2 · Scoped equivalence</a>
+      <a href="#energy">3 · Weight of energy</a>
+      <a href="#frequency">4 · Frequency and clocks</a>
+      <a href="#light-speed">5 · Coordinate light speed</a>
+      <a href="#deflection">6 · Ray deflection</a>
+      <a href="#shared-semantics">7 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>One scoped equivalence hypothesis supports two branches, and only one reaches ray deflection</h2>
+        </div>
+
+        <p class="lead dropcap">
+          Mechanical comparison is extended to all processes by an explicit physical
+          premise. The resulting scoped equivalence independently supports the energy-
+          weight argument and the frequency/clock argument. The latter continues to
+          potential-dependent coordinate light speed and then, with a separate
+          Huygens calculation, to solar deflection. The route graph therefore does
+          not let universal free fall prove every later optical claim by itself.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy"><strong>Scoped equivalence</strong><span>homogeneous gravity · matching accelerated frame · universal free fall · mechanical calculation · all-process extension · arbitrary-field limitation</span></div>
+          <div class="route-independent">
+            <div class="route-node mode"><strong>Cyclic energy branch</strong><span>radiation transfer · potential difference · inertial mass · energy balance → equal inertial and gravitational mass</span></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ optical branch</div>
+          <div class="route-node extension"><strong>First-order frequency and clock comparison</strong><span>equations (2), (2a) · solar 2 / 10<sup>6</sup> readout · local frequency shift · unequal clock rates · confounded test</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node mode"><strong>Coordinate light speed</strong><span>equation (3) · potential-dependent · not globally constant</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ + transverse ray + Huygens calculation</div>
+          <div class="route-node primary"><strong>First-order solar deflection</strong><span>equation (4) · 2kM/(c²Δ) · 4 / 10<sup>6</sup> = 0.83 arcseconds · eclipse test · full theory not established</span></div>
+          <figcaption id="route-caption">
+            Figure 1. The five source-mapped routes. Energy weight branches directly
+            from equivalence. Deflection inherits the full optical chain and adds its
+            own first-order construction and foundational scope statement.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>Retained qualification</th></tr></thead>
+          <tbody>
+            <tr><td>Universal free fall to mechanical equivalence</td><td><span class="status paper-derivation">mechanical calculation</span></td><td>Applies in the selected homogeneous first-order comparison.</td></tr>
+            <tr><td>Mechanical equivalence to all processes</td><td><span class="status interpretation">physical principle</span></td><td>Full-process equivalence is not derived from free fall.</td></tr>
+            <tr><td>Equivalence and radiation cycle to weight of energy</td><td><span class="status deferred">deferred Doppler/energy calculation</span></td><td>The cyclic balance and potential-transfer setup are explicit inputs.</td></tr>
+            <tr><td>Accelerated-frame comparison to frequency and clock results</td><td><span class="status approximation">controlled first-order calculation</span></td><td>The result is interpreted as local clock-rate difference and solar redshift.</td></tr>
+            <tr><td>Solar spectral prediction to observational test</td><td><span class="status open">open evidential status</span></td><td>Pressure and temperature shifts prevent conclusiveness.</td></tr>
+            <tr><td>Unequal clock rates to coordinate-speed variation</td><td><span class="status interpretation">coordinate-time interpretation</span></td><td>The result concerns coordinate light speed, not a globally measured local constant.</td></tr>
+            <tr><td>Variable coordinate speed to solar ray deflection</td><td><span class="status approximation">controlled first-order Huygens calculation</span></td><td>Variable speed alone does not perform the ray construction.</td></tr>
+            <tr><td>Final optical conclusion</td><td><span class="status open">foundational scope retained</span></td><td>The valid first-order prediction is paired with failure to establish a full theory.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="equivalence">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>Universal free fall gives mechanical agreement; all-process equivalence is a separate hypothesis</h2>
+        </div>
+
+        <p class="lead">
+          The comparison uses a homogeneous gravitational frame and a gravity-free,
+          uniformly accelerated frame whose acceleration matches the gravitational
+          field. Universal free fall holds in the gravitational frame. The mechanical
+          calculation says the selected free body has the same motion in both frames
+          and declares the frames mechanically equivalent.
+        </p>
+
+        <div class="equation" id="eq-equivalence">
+          homogeneous gravitational frame
+          + matching uniformly accelerated gravity-free frame
+          + universal free fall
+          <br>
+          ⇒ same free-body motion ⇒ mechanical equivalence,
+          <br>
+          mechanical equivalence + full-process hypothesis
+          ⇒ physical equivalence for all processes.
+          <span class="condition">the final arrow is a physical principle, not a result of the mechanical calculation</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Scoped-equivalence theorem</span><span class="status interpretation">mechanical derivation + physical extension</span></div>
+          <p>The setup, mechanical calculation, and full-process hypothesis establish both mechanical and all-process equivalence in the selected regime.</p>
+          <span class="source-anchor"><code>universal_free_fall_supports_the_scoped_equivalence_hypothesis</code> · Annalen der Physik pp. 898–900</span>
+        </div>
+
+        <p>
+          Scope is conjunctive, not implicit. With the additional limitation premise,
+          the theory retains all-process equivalence for the selected homogeneous
+          comparison while denying that one frame can eliminate an arbitrary
+          gravitational field.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Nonuniform-field limitation</span><span class="status open">scope premise retained</span></div>
+          <p>The all-process comparison and the impossibility of eliminating an arbitrary field are proved together without conflating them.</p>
+          <span class="source-anchor"><code>scoped_equivalence_retains_nonuniform_field_limitation</code> · journal p. 899</span>
+        </div>
+      </section>
+
+      <section id="energy">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>A closed radiation-transfer argument assigns equal inertial and gravitational mass to energy</h2>
+        </div>
+
+        <p class="lead">
+          Radiation energy is sent from the lower to the upper location across a
+          specified gravitational-potential difference, and the selected energy is
+          assigned an inertial mass. Full-process equivalence permits the accelerated-
+          frame Doppler reasoning to enter the gravitational cycle.
+        </p>
+
+        <div class="equation" id="eq-energy-weight">
+          radiation transferred across a potential difference
+          + cyclic energy balance
+          + scoped equivalence
+          <br>
+          ⇒ radiation energy changes across the potential,
+          <br>
+          m<sub>gravitational</sub>(energy)
+          = m<sub>inertial</sub>(energy).
+          <span class="condition">schematic statement of equations (1)–(1b) outputs</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Weight-of-energy theorem</span><span class="status deferred">Lean checked from cyclic calculation</span></div>
+          <p>Equivalence, transfer setup, and the energy-weight calculation establish energy change, cycle balance, gravitational mass, and equality with inertial mass.</p>
+          <span class="source-anchor"><code>equivalence_and_energy_balance_give_energy_equal_gravitational_mass</code> · journal pp. 901–903</span>
+        </div>
+      </section>
+
+      <section id="frequency">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>The first-order frequency comparison becomes both a clock statement and a solar-spectrum prediction</h2>
+        </div>
+
+        <p class="lead">
+          The setup chooses lower and upper clocks of the same kind when colocated,
+          places them at two locations in a static gravitational comparison, and
+          transfers a signal between them. Given full-process equivalence, the
+          controlled calculation supplies an accelerated-frame Doppler relation and
+          transfers its result to the gravitational comparison.
+        </p>
+
+        <div class="equation" id="eq-frequency">
+          &nu;<sub>1</sub> =
+          &nu;<sub>2</sub>(1 + &gamma;h / c<sup>2</sup>),
+          &nbsp;&nbsp;
+          &nu;<sub>1</sub> =
+          &nu;<sub>2</sub>(1 + &Phi; / c<sup>2</sup>),
+          <br>
+          (&nu;<sub>0</sub> - &nu;) / &nu;<sub>0</sub>
+          = -&Phi; / c<sup>2</sup> = 2 / 10<sup>6</sup>,
+          <br>
+          with selected signal, locations, accelerated-frame comparison,
+          potential, reference speed, and solar phenomenon bound in Lean.
+          <span class="condition">literal first-order equations (2)–(2a) and solar report retained by <code>FrequencyFormulaPackageAt</code></span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Frequency-and-clock theorem</span><span class="status approximation">controlled first-order calculation + interpretation</span></div>
+          <p>Equivalence, the stationary clock setup, and the supplied calculation establish the shift, unequal clock rates, and solar prediction. They do not establish the observational status of the spectral test.</p>
+          <span class="source-anchor"><code>accelerated_frame_frequency_comparison_yields_redshift_and_clock_rate</code> · journal pp. 903–906</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Printed frequency-formula retention</span><span class="status paper-derivation">source formula package</span></div>
+          <p>The checked calculation also exports equations (2), (2a), their positive-reference-speed and nonzero-emitted-frequency domain, and the solar 2 / 10<sup>6</sup> relative-redshift relation. The finite countermodel retains that domain, the acceleration-potential identification, equations (2)/(2a), and the solar value while falsifying the separate coordinate-speed equation (3).</p>
+          <span class="source-anchor"><code>frequency_shift_calculation_retains_printed_formula_package</code> · journal pp. 903–905</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>Prediction is not confirmation</h3>
+          <p><code>the_calibrated_record_determines_sign_but_not_exact_gravity</code> makes a further distinction: at contamination bound 1 / 10<sup>6</sup>, a record 2 / 10<sup>6</sup> constrains gravity to be positive without identifying its exact magnitude. Gravitational contributions 2 / 10<sup>6</sup> and 1 / 10<sup>6</sup>, the latter accompanied by pressure shift 1 / 10<sup>6</sup>, fit the same record. The shared <code>RecordConstrainsValueAt</code> keeps this positive property separate from <code>RecordDeterminesValueAt</code>. No achieved 1911 calibration or historical measurement is asserted.</p>
+          <p><code>SolarSpectralEvidenceStatus</code> independently supplies the pressure and temperature confounds and the inconclusive test status. <code>solar_spectral_assessment_route_is_semantically_realized</code> certifies this premise-free empirical route. <code>optical_inputs_do_not_depend_on_the_solar_test_assessment</code> proves that changing the assessment relation leaves the frequency setup and calculation unchanged.</p>
+          <p><code>ShiftDecomposition</code> separates gravitational, pressure, and thermal contributions to one relative shift. Two synthetic decompositions match the same record 2 / 10<sup>6</sup> and the same contamination bound: one assigns it to gravity, the other to pressure and temperature equally. <code>this_record_neither_establishes_nor_refutes_positive_gravity</code> rejects both uniform conclusions. A strictly smaller bound resolves the sign, with an inhabited calibrated class. These controls illustrate identification logic, not historical data or a complete line-formation model.</p>
+        </div>
+      </section>
+
+      <section id="light-speed">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>Unequal local clock rates make one stationary coordinate light speed position-dependent</h2>
+        </div>
+
+        <p class="lead">
+          The coordinate-light-speed calculation consumes the established difference
+          between local clock rates. Defining one stationary coordinate time from
+          those unequal rates yields a coordinate speed that depends on gravitational
+          potential and is not globally constant in the selected regime.
+        </p>
+
+        <div class="equation" id="eq-coordinate-speed">
+          c<sub>coordinate</sub>
+          = c<sub>0</sub>(1 + &Phi; / c<sub>coordinate</sub><sup>2</sup>),
+          <br>
+          with potential, reference speed, and selected local coordinate speed
+          bound in Lean.
+          <span class="condition">printed first-order equation (3), retaining the source's local-speed denominator</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Coordinate-speed theorem</span><span class="status interpretation">Lean checked from clock-rate input</span></div>
+          <p>Unequal local clock rates and the supplied coordinate-time calculation establish both potential dependence and failure of global constancy.</p>
+          <span class="source-anchor"><code>unequal_local_clock_rates_make_coordinate_light_speed_position_dependent</code> · journal p. 906</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Printed coordinate-speed retention</span><span class="status paper-derivation">source formula package</span></div>
+          <p>The coordinate-time calculation exports the literal equation (3) package rather than only the named conclusion that coordinate light speed depends on potential.</p>
+          <span class="source-anchor"><code>coordinate_light_speed_calculation_retains_printed_equation_three</code> · journal p. 906</span>
+        </div>
+      </section>
+
+      <section id="deflection">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>A separate Huygens construction turns variable coordinate speed into a 0.83-arcsecond prediction</h2>
+        </div>
+
+        <p class="lead">
+          The final route requires a valid first-order description, the already
+          established potential-dependent coordinate speed, a transverse selected
+          ray, and an explicitly applied Huygens construction. The ray calculation
+          and solar integral then supply four outputs.
+        </p>
+
+        <div class="equation" id="eq-deflection">
+          curvature / path length
+          = -(1 / c) &part;c / &part;n'
+          = -(1 / c<sup>2</sup>) &part;&Phi; / &part;n',
+          <br>
+          &alpha; = -(1 / c<sup>2</sup>)
+          &int; (&part;&Phi; / &part;n') d<var>s</var>,
+          <br>
+          &alpha; = 2kM / (c<sup>2</sup>&Delta;),
+          &nbsp;&nbsp;4 / 10<sup>6</sup> = 0.83 arcseconds,
+          <br>
+          with the path integral retained as a selected scalar readout.
+          <span class="condition">p. 907 local Huygens curvature, equation (4), and p. 908 solar reduction retained by <code>DeflectionFormulaPackageAt</code></span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>First-order light-deflection theorem</span><span class="status approximation">controlled Huygens calculation</span></div>
+          <p>Validity, variable coordinate speed, transverse-ray setup, Huygens premise, and the supplied calculation establish curvature, the numerical prediction, eclipse testability, and foundational incompleteness.</p>
+          <span class="source-anchor"><code>variable_coordinate_light_speed_and_huygens_yield_first_order_deflection</code> · journal pp. 906–908</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Printed deflection-formula retention</span><span class="status paper-derivation">source formula package</span></div>
+          <p>The checked Huygens calculation also exports the local wavefront increment, both local-curvature expressions, equation (4), the point-mass solar reduction, and the reported radian/arcsecond magnitude. The finite countermodel retains the valid domain, wavefront, curvature, equation-(4), and point-mass relations while falsifying the independently reported solar magnitude.</p>
+          <span class="source-anchor"><code>light_deflection_calculation_retains_printed_formula_package</code> · journal pp. 907–908</span>
+        </div>
+
+        <p>
+          The numerical object <code>solarDeflection1911</code> stores 83 hundredths,
+          and <code>solarDeflection1911_is_nonzero</code> proves it is nonzero. That
+          arithmetic fact does not supply the physical Huygens calculation. The
+          countermodel <code>position_dependent_light_speed_does_not_perform_huygens_calculation</code>
+          makes this dependency gap explicit.
+        </p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>Three shared models ground three different physical inferences</h2>
+        </div>
+
+        <p class="lead">
+          The primary Lean file realizes three reusable frameworks. They are not one
+          monolithic equivalence-principle wrapper: each selects different objects,
+          setup facts, calculation bridges, and theory/world roles.
+        </p>
+
+        <table>
+          <caption class="table-caption">Shared semantic realizations</caption>
+          <thead><tr><th>Shared model</th><th>Selected content</th><th>Grounded result</th></tr></thead>
+          <tbody>
+            <tr><td>Accelerated-frame gravity</td><td>Gravitational and accelerated frames, selected body, first-order regime, matching acceleration, universal free fall, same motion, mechanical equivalence</td><td>The equivalence-based first-order theory and the exact accelerated-frame comparison world receive every shared claim</td></tr>
+            <tr><td>Gravitational frequency shift</td><td>Description, regime, emitter, receiver, signal, clocks, static transfer, frequency shift, clock-rate and spectral bridges</td><td>The first-order theory and selected stationary clock-comparison world receive every shared shift claim</td></tr>
+            <tr><td>Gravitational ray deflection</td><td>Description, regime, selected ray, variable coordinate speed, transverse/Huygens setup, curvature, nonzero 0.83-arcsecond value</td><td>The first-order theory and selected solar-grazing-ray world receive every shared deflection claim</td></tr>
+          </tbody>
+        </table>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Grounded accelerated-frame theorem</span><span class="status deduction">semantic realization and transfer</span></div>
+          <p>The selected homogeneous-field comparison and universal free fall ground the represented setup without assuming either output. The separate mechanical calculation then supplies reproduced motion and scoped mechanical equivalence, yielding the grounded shared route.</p>
+          <span class="source-anchor"><code>einstein_1911_route_establishes_theory_model_grounded_accelerated_frame_gravity</code> · <code>grounded_einstein_1911_accelerated_frame_gravity_transfers_every_shared_claim</code></span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Grounded frequency-shift theorem</span><span class="status deduction">semantic realization and transfer</span></div>
+          <p>The primitive stationary comparison grounds the exact shared setup without assuming any shift output. The Doppler calculation and clock/spectral interpretations then establish the output-led result and transfer every selected claim.</p>
+          <span class="source-anchor"><code>frequency_comparison_setup_realizes_shared_selected_setup</code> · <code>first_order_frequency_route_establishes_theory_model_grounded_shift</code> · <code>grounded_first_order_frequency_shift_transfers_every_shared_claim</code></span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Ordinary and source-sensitive frequency explanations</span><span class="status deduction">pre-endpoint structural explanation</span></div>
+          <p>The exact stationary comparison and complete shared route first realize the ordinary explanation without retaining paper provenance. Full-process equivalence and the accelerated-frame Doppler calculation then realize the separate 1911 derivation token and yield the stronger source-sensitive explanation, without assuming the completed frequency-shift result or treating ordinary explanation as provenance.</p>
+          <span class="source-anchor"><code>first_order_source_inputs_realize_structural_gravitational_frequency_shift</code> · <code>first_order_source_inputs_realize_source_structural_gravitational_frequency_shift</code> · journal pp. 903–905</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Grounded ray-deflection theorem</span><span class="status deduction">semantic realization and transfer</span></div>
+          <p>First-order validity, coordinate-speed variation, and the transverse-ray setup ground the selected model. The independent Huygens calculation and nonzero-value assessment then establish the output-led deflection result, after which every shared claim transfers.</p>
+          <span class="source-anchor"><code>first_order_route_establishes_theory_model_grounded_ray_deflection</code> · <code>grounded_first_order_ray_deflection_transfers_every_shared_claim</code></span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Ordinary and source-sensitive ray-deflection explanations</span><span class="status deduction">pre-endpoint structural explanation</span></div>
+          <p>The valid first-order description, variable coordinate light speed, transverse ray, Huygens construction, and paper calculation first realize the ordinary shared explanation. The typed 1911 derivation then reconstructs the same route and yields the stronger source-sensitive explanation, without assuming the established deflection result or treating the ordinary explanation as provenance.</p>
+          <span class="source-anchor"><code>first_order_huygens_source_inputs_realize_structural_gravitational_ray_deflection</code> · <code>einstein_1911_ray_deflection_source_derivation_makes_shared_route_applicable</code> · <code>coordinate_light_speed_huygens_solar_deflection_realizes_source_structural_gravitational_ray_deflection_explanation</code> · journal pp. 906–908</span>
+        </div>
+
+        <p>The shared source readouts additionally preserve the original equations (2), (2a), and (3), the distinction between coordinate and locally measured light speed, the assumed nonuniform-field extension, the printed solar redshift with pressure/temperature confounds, and the Huygens point-mass bending value of 0.83 arcseconds. They do not upgrade either proposed solar test to an observed confirmation, nor retrofit the spatial-metric contribution that appears only in the later 1916 calculation.</p>
+
+        <p>The cyclic energy calculation and coordinate-light-speed interpretation remain paper-local and are not outputs of these shared models.</p>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Concept guide</h2>
+        </div>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-equivalence" data-concept-definition><h3>Scoped equivalence</h3><p>Mechanical agreement in the selected homogeneous comparison, extended to all processes by a separate physical hypothesis and paired with an arbitrary-field limitation.</p><span class="source-anchor"><code>FullProcessEquivalenceHypothesis</code></span></article>
+          <article class="concept-entry" id="concept-free-fall" data-concept-definition><h3>Universal free fall</h3><p>The shared mechanical premise that free bodies follow the selected gravitational motion independently of the later all-process extension.</p><span class="source-anchor"><code>EquivalenceSetup</code></span></article>
+          <article class="concept-entry" id="concept-energy" data-concept-definition><h3>Weight of energy</h3><p>The cyclic-transfer conclusion that radiation energy has gravitational mass equal to its inertial mass.</p><span class="source-anchor"><code>EnergyWeightCalculation</code></span></article>
+          <article class="concept-entry" id="concept-frequency" data-concept-definition><h3>Gravitational frequency shift</h3><p>The first-order shift obtained by transferring the accelerated-frame Doppler comparison to same-kind local clocks at different locations.</p><span class="source-anchor"><code>FrequencyShiftCalculation</code></span></article>
+          <article class="concept-entry" id="concept-clock" data-concept-definition><h3>Unequal local clock rates</h3><p>The interpretation that stationary same-kind clocks at different gravitational locations run at different rates.</p><span class="source-anchor"><code>localClockRatesDiffer</code></span></article>
+          <article class="concept-entry" id="concept-redshift" data-concept-definition><h3>Confounded solar redshift</h3><p>A predicted spectral shift whose test is not conclusive because pressure and temperature also move spectral lines.</p><span class="source-anchor"><code>spectralTestConclusive</code></span></article>
+          <article class="concept-entry" id="concept-coordinate-speed" data-concept-definition><h3>Coordinate light speed</h3><p>The position-dependent speed defined using one stationary coordinate time built from unequal local clocks.</p><span class="source-anchor"><code>CoordinateLightSpeedCalculation</code></span></article>
+          <article class="concept-entry" id="concept-huygens" data-concept-definition><h3>Huygens construction</h3><p>The separate ray calculation needed to turn coordinate-speed variation into curvature and a solar integral.</p><span class="source-anchor"><code>LightDeflectionCalculation</code></span></article>
+          <article class="concept-entry" id="concept-deflection" data-concept-definition><h3>1911 solar deflection</h3><p>The encoded prediction of 83 hundredths of an arcsecond for the selected solar-grazing ray.</p><span class="source-anchor"><code>solarDeflection1911</code></span></article>
+          <article class="concept-entry" id="concept-first-order" data-concept-definition><h3>First-order scope</h3><p>Validity of the selected approximation together with the explicit statement that a full theory is not established.</p><span class="source-anchor"><code>fullTheoryEstablished</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory–model grounding</h3><p>Explicit theory-use and world-representation bridges for the accelerated-frame, frequency, and deflection calculation models.</p><span class="source-anchor"><code>toAcceleratedFrameGravityInterpretation</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory, non-implications, and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares six routes and twenty-two semantic claims. Coverage
+          interprets every atom in the paper-local light/gravity framework and
+          certifies every route from thirteen raw paper-local inputs.
+          Calculation and extension contracts are independent inputs; the result
+          steps recover their exact checked premise maps before applying them to
+          scoped equivalence, local setups, clock results, and the inherited
+          coordinate-light-speed result.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared outputs</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Equivalence</td><td>—</td><td>Scoped all-process equivalence with arbitrary-field limitation</td><td><span class="status interpretation">mechanical derivation + physical principle</span></td></tr>
+            <tr><td>Energy weight</td><td>Equivalence</td><td>Radiation energy change, cyclic balance, equal inertial/gravitational mass</td><td><span class="status deferred">deferred energy calculation</span></td></tr>
+            <tr><td>Frequency shift</td><td>Equivalence</td><td>Clock comparison, printed equations (2)/(2a), fractional-redshift identity and solar readout, frequency/clock/spectrum result</td><td><span class="status approximation">first-order calculation + interpretation</span></td></tr>
+            <tr><td>Solar spectral assessment</td><td>None</td><td>Independent pressure/temperature confounds and inconclusive test status</td><td><span class="status open">open empirical assessment</span></td></tr>
+            <tr><td>Coordinate light speed</td><td>Frequency shift</td><td>Printed equation (3), potential-dependent, non-globally-constant coordinate speed</td><td><span class="status interpretation">coordinate-clock interpretation</span></td></tr>
+            <tr><td>Light deflection</td><td>Frequency shift; coordinate light speed</td><td>Equation (4), solar reduction, 0.83-arcsecond prediction, and first-order theory scope</td><td><span class="status open">controlled calculation + foundational caution</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Equivalence · <code>equivalence_route_is_semantically_realized</code></summary><div>Certifies the two-frame setup, mechanical calculation, all-process physical hypothesis, and arbitrary-field limitation.</div></details>
+        <details><summary>Energy weight · <code>energy_weight_route_is_semantically_realized</code></summary><div>Consumes scoped equivalence and certifies every cyclic energy-transfer output.</div></details>
+        <details><summary>Frequency shift · <code>frequency_shift_route_is_semantically_realized</code></summary><div>Consumes scoped equivalence and certifies the stationary clock comparison, first-order shift, and predicted solar spectrum, without any empirical-assessment input.</div></details>
+        <details><summary>Solar spectral assessment · <code>solar_spectral_assessment_route_is_semantically_realized</code></summary><div>Retains the independent observational limitation. It has no predecessor route and is not a prerequisite for coordinate speed or deflection.</div></details>
+        <details><summary>Coordinate light speed · <code>coordinate_light_speed_route_is_semantically_realized</code></summary><div>Consumes the clock-rate result and certifies potential dependence and failure of global constancy.</div></details>
+        <details><summary>Light deflection · <code>light_deflection_route_is_semantically_realized</code></summary><div>Consumes the full optical ancestry, certifies the Huygens result, and retains first-order foundational scope.</div></details>
+
+        <h3>Selected formal non-implications</h3>
+        <p>The summary counts the independent Lean fidelity inventory. This table illustrates selected paper-local or shared-framework witnesses; it does not define that inventory.</p>
+        <table>
+          <thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead>
+          <tbody>
+            <tr><td>Universal free fall and mechanical frame equivalence</td><td>Physical equivalence for every process</td><td><code>universal_free_fall_does_not_entail_full_process_equivalence</code></td></tr>
+            <tr><td>Valid frequency comparison, potential identification, equations (2)/(2a), and the solar value</td><td>The independent coordinate-speed equation (3) is supplied</td><td><code>named_optical_calculation_does_not_supply_printed_equations_two_two_a_and_three</code></td></tr>
+            <tr><td>One relative-shift record with an unresolved contamination bound</td><td>All compatible decompositions have positive gravity, or all lack it</td><td><code>this_record_neither_establishes_nor_refutes_positive_gravity</code></td></tr>
+            <tr><td>Coordinate light speed depends on potential</td><td>The Huygens ray calculation has been performed</td><td><code>position_dependent_light_speed_does_not_perform_huygens_calculation</code></td></tr>
+            <tr><td>Valid Huygens wavefront, curvature, equation (4), and point-mass reduction</td><td>The independently reported solar magnitude is supplied</td><td><code>named_deflection_calculation_does_not_supply_printed_formulas</code></td></tr>
+          </tbody>
+        </table>
+
+        <p>The countermodels retain the source's value-level first-order distinctions. The optical and deflection-formula witnesses preserve their valid domains and the printed frequency, wavefront, curvature, and point-mass relations while falsifying the independent coordinate-speed equation or reported solar magnitude. The equivalence witness has distinct gravitational and accelerated frames, two distinct free bodies, equal acceleration value one for both bodies and both frames, and one mechanically matched process; two physical processes are selected but only one is matched, and an arbitrary field has two components while one frame eliminates only one. The empirical fidelity witness uses the two same-record additive decompositions above, not an assigned count of conclusive lines. It preserves positive gravitational shift in one case and zero gravitational shift in another, under identical unresolved observational constraints. The Huygens witness has positive reference speed one, potential difference -2 / 10^6, distinct lower and upper coordinate speeds 1 - 2 / 10^6 and one, phase-point separation one, and time increment one, but zero normal derivatives, curvature, path integral, and angle; the wavefront increment is nonzero while its Huygens right-hand side is zero. No proposition pair, status enum, or Unit-carrier truth table replaces these distinctions.</p>
+
+        <div class="logic-note">
+          <h3>Machine-checked audit boundary</h3>
+          <p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source-map structure. The exact-predecessor, independent-contract, selected-input, <code>result_steps_apply_exact_semantic_inputs</code>, and certified-output audits prevent implication-shaped calculations from being recorded as conclusions of their own antecedents. Coverage reconstructs every nonempty-premise result from <code>ClaimsHold</code>; route certificates establish availability but are not mined for semantic witnesses. The formula-retention steps separately reconstruct <code>FrequencyFormulaPackageAt</code>, <code>CoordinateLightSpeedFormulaPackageAt</code>, and <code>DeflectionFormulaPackageAt</code> from the checked calculation premises. <code>route_semantic_realization_is_exhaustive</code> constructs every route from thirteen raw inputs. The independent empirical route has only its own open-evidence status and no optical predecessor. The frequency adapter exposes six selected physical indices; the ray adapter exposes four, and its calculation rejects a foreign description. The remaining audits preserve physical-principle, first-order, open-evidence, and foundational-open statuses rather than promoting them to proved foundations.</p>
+          <p>The accelerated-frame adapter now also reaches <code>einstein_1911_route_exhibits_nonvacuous_shared_accelerated_frame_gravity</code>, which directly retains setup, universal free fall, reproduced motion, and scoped equivalence at one selected model.</p>
+          <p><code>einstein1911AcceleratedFrameDerivationObtains</code> separately retains the homogeneous-field, matched-acceleration setup and mechanical comparison. <code>einstein_1911_source_inputs_realize_source_structural_accelerated_frame_gravity_explanation</code> requires this raw route in addition to shared applicability, so the completed equivalence output cannot certify its own source.</p>
+          <p>The shared grounding audit additionally requires the comparison setup and universal free fall, while a setup-complete countermodel shows that grounding alone supplies neither reproduced motion nor equivalence.</p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>A. Einstein, <em>Über den Einfluß der Schwerkraft auf die Ausbreitung des Lichtes</em>, Annalen der Physik 35 (1911), 898–908. All page and equation locators above are stored in <code>SourceMap.lean</code>.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (85)</h3>
+            <p class="identifier-run"><code>a_resolved_positive_record_establishes_positive_gravity</code><span aria-hidden="true"> · </span><code>a_calibrated_record_constrains_positive_gravity</code><span aria-hidden="true"> · </span><code>the_same_positive_record_has_two_admissible_explanations</code><span aria-hidden="true"> · </span><code>unresolved_contamination_makes_this_record_inconclusive</code><span aria-hidden="true"> · </span><code>this_record_neither_establishes_nor_refutes_positive_gravity</code><span aria-hidden="true"> · </span><code>failure_of_the_resolution_condition_is_not_a_refutation</code><span aria-hidden="true"> · </span><code>restricting_to_a_calibrated_nuisance_class_resolves_the_record</code><span aria-hidden="true"> · </span><code>the_calibrated_class_is_nonempty_and_excludes_the_alternative</code><span aria-hidden="true"> · </span><code>the_calibrated_record_determines_sign_but_not_exact_gravity</code><span aria-hidden="true"> · </span><code>the_shared_record_constraint_retains_gravity_for_each_compatible_case</code><span aria-hidden="true"> · </span><code>solarDeflection1911_is_nonzero</code><span aria-hidden="true"> · </span><code>equation_two_a_derives_fractional_gravitational_redshift</code><span aria-hidden="true"> · </span><code>equation_two_a_has_positive_redshift_iff_negative_potential</code><span aria-hidden="true"> · </span><code>equation_two_a_and_solar_readout_derive_reported_redshift</code><span aria-hidden="true"> · </span><code>frequency_source_inputs_derive_full_reported_redshift_formula</code><span aria-hidden="true"> · </span><code>equation_two_and_potential_identification_yield_equation_two_a</code><span aria-hidden="true"> · </span><code>equation_two_a_at_zero_potential_recovers_equal_frequencies</code><span aria-hidden="true"> · </span><code>equation_three_at_zero_potential_recovers_reference_speed</code><span aria-hidden="true"> · </span><code>solar_report_gives_positive_redshift_magnitude</code><span aria-hidden="true"> · </span><code>equation_two_a_with_positive_potential_does_not_predict_redshift</code><span aria-hidden="true"> · </span><code>named_optical_calculation_does_not_supply_printed_equations_two_two_a_and_three</code><span aria-hidden="true"> · </span><code>equation_four_at_zero_gradient_integral_recovers_zero_angle</code><span aria-hidden="true"> · </span><code>solar_point_mass_reduction_at_zero_mass_recovers_zero_angle</code><span aria-hidden="true"> · </span><code>reported_solar_radian_magnitude_is_positive</code><span aria-hidden="true"> · </span><code>named_deflection_calculation_does_not_supply_printed_formulas</code><span aria-hidden="true"> · </span><code>equivalence_setup_realizes_nonvacuous_weak_equivalence</code><span aria-hidden="true"> · </span><code>universal_free_fall_supports_the_scoped_equivalence_hypothesis</code><span aria-hidden="true"> · </span><code>scoped_equivalence_retains_nonuniform_field_limitation</code><span aria-hidden="true"> · </span><code>accelerated_frame_gravity_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>equivalence_setup_realizes_shared_accelerated_comparison_setup</code><span aria-hidden="true"> · </span><code>accelerated_frame_universal_free_fall_realizes_weak_equivalence</code><span aria-hidden="true"> · </span><code>mechanical_equivalence_realizes_shared_gravitational_motion_bridge</code><span aria-hidden="true"> · </span><code>mechanical_equivalence_realizes_shared_description_equivalence_bridge</code><span aria-hidden="true"> · </span><code>einstein_1911_inputs_make_shared_accelerated_frame_gravity_route_applicable</code><span aria-hidden="true"> · </span><code>einstein_1911_source_inputs_make_shared_accelerated_frame_gravity_route_applicable</code><span aria-hidden="true"> · </span><code>einstein_1911_source_inputs_realize_structural_accelerated_frame_gravity_explanation</code><span aria-hidden="true"> · </span><code>einstein_1911_source_inputs_realize_source_structural_accelerated_frame_gravity_explanation</code><span aria-hidden="true"> · </span><code>einstein_1911_route_realizes_shared_accelerated_frame_gravity</code><span aria-hidden="true"> · </span><code>einstein_1911_route_exhibits_nonvacuous_shared_accelerated_frame_gravity</code><span aria-hidden="true"> · </span><code>einstein_1911_accelerated_frame_route_exports_nonvacuous_weak_equivalence</code><span aria-hidden="true"> · </span><code>einstein_1911_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>einstein_1911_route_establishes_theory_model_grounded_accelerated_frame_gravity</code><span aria-hidden="true"> · </span><code>grounded_einstein_1911_accelerated_frame_gravity_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>equivalence_and_energy_balance_give_energy_equal_gravitational_mass</code><span aria-hidden="true"> · </span><code>frequency_comparison_setup_uses_distinct_locations</code><span aria-hidden="true"> · </span><code>optical_inputs_do_not_depend_on_the_solar_test_assessment</code><span aria-hidden="true"> · </span><code>accelerated_frame_frequency_comparison_yields_redshift_and_clock_rate</code><span aria-hidden="true"> · </span><code>frequency_shift_calculation_retains_printed_formula_package</code><span aria-hidden="true"> · </span><code>frequency_shift_calculation_derives_fractional_redshift_identity</code><span aria-hidden="true"> · </span><code>first_order_frequency_shift_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>frequency_comparison_setup_realizes_shared_selected_setup</code><span aria-hidden="true"> · </span><code>first_order_frequency_shift_model_retains_all_physical_indices</code><span aria-hidden="true"> · </span><code>doppler_and_equivalence_realize_shared_frequency_calculation</code><span aria-hidden="true"> · </span><code>clock_interpretation_realizes_shared_clock_bridge</code><span aria-hidden="true"> · </span><code>solar_spectrum_realizes_shared_spectral_bridge</code><span aria-hidden="true"> · </span><code>first_order_inputs_make_shared_frequency_route_applicable</code><span aria-hidden="true"> · </span><code>first_order_source_inputs_realize_structural_gravitational_frequency_shift</code><span aria-hidden="true"> · </span><code>first_order_source_inputs_realize_source_structural_gravitational_frequency_shift</code><span aria-hidden="true"> · </span><code>first_order_frequency_route_realizes_shared_gravitational_shift</code><span aria-hidden="true"> · </span><code>first_order_frequency_route_exhibits_nonvacuous_shared_gravitational_shift</code><span aria-hidden="true"> · </span><code>first_order_frequency_shift_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>first_order_frequency_route_establishes_theory_model_grounded_shift</code><span aria-hidden="true"> · </span><code>grounded_first_order_frequency_shift_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>unequal_local_clock_rates_make_coordinate_light_speed_position_dependent</code><span aria-hidden="true"> · </span><code>coordinate_light_speed_calculation_retains_printed_equation_three</code><span aria-hidden="true"> · </span><code>variable_coordinate_light_speed_and_huygens_yield_first_order_deflection</code><span aria-hidden="true"> · </span><code>light_deflection_calculation_retains_printed_formula_package</code><span aria-hidden="true"> · </span><code>gravitational_ray_deflection_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>gravitational_ray_deflection_model_retains_all_physical_indices</code><span aria-hidden="true"> · </span><code>huygens_calculation_realizes_shared_deflection_bridge</code><span aria-hidden="true"> · </span><code>paper_value_realizes_shared_nonzero_deflection_assessment</code><span aria-hidden="true"> · </span><code>first_order_inputs_make_shared_ray_deflection_route_applicable</code><span aria-hidden="true"> · </span><code>first_order_huygens_source_inputs_realize_structural_gravitational_ray_deflection</code><span aria-hidden="true"> · </span><code>einstein_1911_ray_deflection_source_derivation_makes_shared_route_applicable</code><span aria-hidden="true"> · </span><code>coordinate_light_speed_huygens_solar_deflection_realizes_source_structural_gravitational_ray_deflection_explanation</code><span aria-hidden="true"> · </span><code>first_order_route_realizes_shared_gravitational_ray_deflection</code><span aria-hidden="true"> · </span><code>first_order_route_exhibits_nonvacuous_shared_gravitational_ray_deflection</code><span aria-hidden="true"> · </span><code>first_order_clock_and_huygens_routes_realize_composed_solar_optics</code><span aria-hidden="true"> · </span><code>first_order_clock_and_huygens_realize_source_sensitive_composed_solar_optics</code><span aria-hidden="true"> · </span><code>gravitational_ray_deflection_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>first_order_route_establishes_theory_model_grounded_ray_deflection</code><span aria-hidden="true"> · </span><code>grounded_first_order_ray_deflection_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>universal_free_fall_does_not_entail_full_process_equivalence</code><span aria-hidden="true"> · </span><code>predicted_spectral_shift_need_not_be_empirically_conclusive</code><span aria-hidden="true"> · </span><code>position_dependent_light_speed_does_not_perform_huygens_calculation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (8)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>equivalence_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>energy_weight_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>frequency_shift_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>solar_spectral_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>coordinate_light_speed_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>light_deflection_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (20)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>routes_have_exact_dependency_closure</code><span aria-hidden="true"> · </span><code>calculation_and_hypothesis_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>local_setup_and_scope_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>equivalence_energy_and_frequency_results_apply_selected_inputs</code><span aria-hidden="true"> · </span><code>light_speed_and_deflection_results_apply_selected_inputs</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>full_process_equivalence_retains_physical_principle_status</code><span aria-hidden="true"> · </span><code>frequency_shift_retains_first_order_calculation</code><span aria-hidden="true"> · </span><code>frequency_formula_retains_printed_source_status</code><span aria-hidden="true"> · </span><code>solar_redshift_test_retains_open_evidential_status</code><span aria-hidden="true"> · </span><code>solar_evidence_and_optical_derivation_have_independent_premises</code><span aria-hidden="true"> · </span><code>coordinate_light_speed_formula_retains_printed_source_status</code><span aria-hidden="true"> · </span><code>deflection_retains_first_order_approximation</code><span aria-hidden="true"> · </span><code>deflection_formula_retains_printed_source_status</code><span aria-hidden="true"> · </span><code>final_scope_retains_foundational_open_obligation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (22)</h3>
+            <p class="identifier-run"><code>equivalenceSetup</code><span aria-hidden="true"> · </span><code>mechanicalEquivalenceCalculation</code><span aria-hidden="true"> · </span><code>fullProcessEquivalenceHypothesis</code><span aria-hidden="true"> · </span><code>equivalenceScopeLimitation</code><span aria-hidden="true"> · </span><code>scopedEquivalence</code><span aria-hidden="true"> · </span><code>energyTransferSetup</code><span aria-hidden="true"> · </span><code>energyWeightCalculation</code><span aria-hidden="true"> · </span><code>energyHasEqualGravitationalMass</code><span aria-hidden="true"> · </span><code>frequencyComparisonSetup</code><span aria-hidden="true"> · </span><code>frequencyShiftCalculation</code><span aria-hidden="true"> · </span><code>frequencyFormulaPackage</code><span aria-hidden="true"> · </span><code>fractionalGravitationalRedshiftIdentity</code><span aria-hidden="true"> · </span><code>frequencyClockAndSpectrumResult</code><span aria-hidden="true"> · </span><code>spectralTestConfounded</code><span aria-hidden="true"> · </span><code>coordinateLightSpeedCalculation</code><span aria-hidden="true"> · </span><code>coordinateLightSpeedFormulaPackage</code><span aria-hidden="true"> · </span><code>coordinateLightSpeedVaries</code><span aria-hidden="true"> · </span><code>lightDeflectionSetup</code><span aria-hidden="true"> · </span><code>lightDeflectionCalculation</code><span aria-hidden="true"> · </span><code>lightDeflectionFormulaPackage</code><span aria-hidden="true"> · </span><code>solarDeflectionPrediction</code><span aria-hidden="true"> · </span><code>firstOrderTheoryScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (22)</h3>
+            <p class="identifier-run"><code>equivalenceSetup</code><span aria-hidden="true"> · </span><code>mechanicalCalculation</code><span aria-hidden="true"> · </span><code>processHypothesis</code><span aria-hidden="true"> · </span><code>equivalenceLimitation</code><span aria-hidden="true"> · </span><code>equivalenceResult</code><span aria-hidden="true"> · </span><code>energySetup</code><span aria-hidden="true"> · </span><code>energyCalculation</code><span aria-hidden="true"> · </span><code>energyResult</code><span aria-hidden="true"> · </span><code>frequencySetup</code><span aria-hidden="true"> · </span><code>frequencyCalculation</code><span aria-hidden="true"> · </span><code>frequencyFormula</code><span aria-hidden="true"> · </span><code>fractionalRedshiftIdentity</code><span aria-hidden="true"> · </span><code>frequencyResult</code><span aria-hidden="true"> · </span><code>redshiftStatus</code><span aria-hidden="true"> · </span><code>lightSpeedCalculation</code><span aria-hidden="true"> · </span><code>lightSpeedFormula</code><span aria-hidden="true"> · </span><code>lightSpeedResult</code><span aria-hidden="true"> · </span><code>deflectionSetup</code><span aria-hidden="true"> · </span><code>deflectionCalculation</code><span aria-hidden="true"> · </span><code>deflectionFormula</code><span aria-hidden="true"> · </span><code>deflectionResult</code><span aria-hidden="true"> · </span><code>theoryScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (22)</h3>
+            <p class="identifier-run"><code>stateEquivalenceSetup</code><span aria-hidden="true"> · </span><code>supplyMechanicalCalculation</code><span aria-hidden="true"> · </span><code>stateProcessHypothesis</code><span aria-hidden="true"> · </span><code>retainEquivalenceLimitation</code><span aria-hidden="true"> · </span><code>deriveScopedEquivalence</code><span aria-hidden="true"> · </span><code>stateEnergySetup</code><span aria-hidden="true"> · </span><code>supplyEnergyCalculation</code><span aria-hidden="true"> · </span><code>deriveEnergyWeight</code><span aria-hidden="true"> · </span><code>stateFrequencySetup</code><span aria-hidden="true"> · </span><code>supplyFrequencyCalculation</code><span aria-hidden="true"> · </span><code>deriveFrequencyResult</code><span aria-hidden="true"> · </span><code>retainRedshiftStatus</code><span aria-hidden="true"> · </span><code>retainFrequencyFormula</code><span aria-hidden="true"> · </span><code>deriveFractionalRedshiftIdentity</code><span aria-hidden="true"> · </span><code>supplyLightSpeedCalculation</code><span aria-hidden="true"> · </span><code>deriveVariableLightSpeed</code><span aria-hidden="true"> · </span><code>retainLightSpeedFormula</code><span aria-hidden="true"> · </span><code>stateDeflectionSetup</code><span aria-hidden="true"> · </span><code>supplyDeflectionCalculation</code><span aria-hidden="true"> · </span><code>deriveSolarDeflection</code><span aria-hidden="true"> · </span><code>retainDeflectionFormula</code><span aria-hidden="true"> · </span><code>retainFirstOrderScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (6)</h3>
+            <p class="identifier-run"><code>equivalence</code><span aria-hidden="true"> · </span><code>energyWeight</code><span aria-hidden="true"> · </span><code>frequencyShift</code><span aria-hidden="true"> · </span><code>solarSpectralAssessment</code><span aria-hidden="true"> · </span><code>coordinateLightSpeed</code><span aria-hidden="true"> · </span><code>lightDeflection</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (6)</h3>
+            <p class="identifier-run"><code>equivalenceHypothesis</code><span aria-hidden="true"> · </span><code>cyclicEnergyArgument</code><span aria-hidden="true"> · </span><code>acceleratedFrameFrequencyComparison</code><span aria-hidden="true"> · </span><code>independentSpectralAssessment</code><span aria-hidden="true"> · </span><code>coordinateClockInterpretation</code><span aria-hidden="true"> · </span><code>firstOrderHuygensDeflection</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="equivalence">
+        <h3 data-route-field="identifier"><code>equivalence</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>equivalenceHypothesis</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateEquivalenceSetup</code>, <code>supplyMechanicalCalculation</code>, <code>stateProcessHypothesis</code>, <code>retainEquivalenceLimitation</code>, <code>deriveScopedEquivalence</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>equivalenceResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="energyWeight">
+        <h3 data-route-field="identifier"><code>energyWeight</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>cyclicEnergyArgument</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>equivalence</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateEnergySetup</code>, <code>supplyEnergyCalculation</code>, <code>deriveEnergyWeight</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>energyResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="frequencyShift">
+        <h3 data-route-field="identifier"><code>frequencyShift</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>acceleratedFrameFrequencyComparison</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>equivalence</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFrequencySetup</code>, <code>supplyFrequencyCalculation</code>, <code>deriveFrequencyResult</code>, <code>retainFrequencyFormula</code>, <code>deriveFractionalRedshiftIdentity</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>frequencySetup</code>, <code>frequencyFormula</code>, <code>fractionalRedshiftIdentity</code>, <code>frequencyResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="solarSpectralAssessment">
+        <h3 data-route-field="identifier"><code>solarSpectralAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>independentSpectralAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>retainRedshiftStatus</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>redshiftStatus</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="coordinateLightSpeed">
+        <h3 data-route-field="identifier"><code>coordinateLightSpeed</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>coordinateClockInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>frequencyShift</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyLightSpeedCalculation</code>, <code>deriveVariableLightSpeed</code>, <code>retainLightSpeedFormula</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>lightSpeedFormula</code>, <code>lightSpeedResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="lightDeflection">
+        <h3 data-route-field="identifier"><code>lightDeflection</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>firstOrderHuygensDeflection</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>frequencyShift</code>, <code>coordinateLightSpeed</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDeflectionSetup</code>, <code>supplyDeflectionCalculation</code>, <code>deriveSolarDeflection</code>, <code>retainDeflectionFormula</code>, <code>retainFirstOrderScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>deflectionFormula</code>, <code>deflectionResult</code>, <code>theoryScope</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong> This edition translates
+      proposition-valued Lean content into expository physics prose while preserving
+      route boundaries, physical hypotheses, first-order scope, and evidential status.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/Einstein1911.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/Einstein1911/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/Einstein1911/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-equivalence","label":"Principle: scoped equivalence","terms":["scoped equivalence","all-process equivalence","full-process equivalence"]},
+      {"target":"concept-free-fall","label":"Mechanics: universal free fall","terms":["universal free fall","same free-body motion"]},
+      {"target":"concept-energy","label":"Result: weight of energy","terms":["weight of energy","energy-weight argument","gravitational mass for energy"]},
+      {"target":"concept-frequency","label":"Result: frequency shift","terms":["gravitational frequency shift","frequency shift","frequency-and-clock"]},
+      {"target":"concept-clock","label":"Interpretation: clock rates","terms":["unequal local clock rates","local clock-rate difference","local clock rates"]},
+      {"target":"concept-redshift","label":"Evidence: confounded redshift","terms":["confounded solar redshift","solar spectral prediction","solar-line test"]},
+      {"target":"concept-coordinate-speed","label":"Interpretation: coordinate light speed","terms":["coordinate light speed","coordinate-speed variation","potential-dependent coordinate speed"]},
+      {"target":"concept-huygens","label":"Calculation: Huygens construction","terms":["Huygens construction","Huygens calculation","ray construction"]},
+      {"target":"concept-deflection","label":"Prediction: 1911 deflection","terms":["1911 solar deflection","solar-grazing deflection","0.83-arcsecond"]},
+      {"target":"concept-first-order","label":"Scope: first order","terms":["first-order scope","first-order theory scope","full theory has not been established"]},
+      {"target":"concept-grounding","label":"Framework: grounding","terms":["theory–model grounding","shared semantic embeddings","shared models"]},
+      {"target":"eq-equivalence","label":"Equation 1: scoped equivalence","terms":["mechanical equivalence","physical equivalence for all processes"]},
+      {"target":"eq-energy-weight","label":"Equation 2: energy mass","terms":["cyclic energy balance","equal inertial and gravitational mass"]},
+      {"target":"eq-frequency","label":"Equation 3: clock comparison","terms":["stationary clock comparison","same-kind local clocks"]},
+      {"target":"eq-coordinate-speed","label":"Equation 4: coordinate speed","terms":["not globally constant","depends on gravitational potential"]},
+      {"target":"eq-deflection","label":"Equation 5: solar deflection","terms":["83 hundredths of an arcsecond","eclipse observation"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

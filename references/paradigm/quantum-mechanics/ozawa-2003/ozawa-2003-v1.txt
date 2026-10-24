@@ -1,0 +1,407 @@
+                                        Universally valid reformulation of the Heisenberg uncertainty principle on noise and
+                                                                    disturbance in measurement
+
+                                                                                                Masanao Ozawa
+                                                      Graduate School of Information Sciences, Tôhoku University, Aoba-ku, Sendai, 980-8579, Japan
+
+
+                                                                                                              γ-ray thought experiment, Heisenberg [1, 2] argued that
+                                           The Heisenberg uncertainty principle [1] states that the           the product of the noise in a position measurement and
+                                       product of the noise in a position measurement and the mo-             the momentum disturbance caused by that measurement
+                                       mentum disturbance caused by that measurement should be
+                                                                                                              should be no less than h̄/2. This relation is generally
+                                       no less than the limit set by Planck’s constant, h̄/2, as demon-
+                                                                                                              formulated as follows: For any apparatus A to measure
+                                       strated by Heisenberg’s thought experiment using a γ-ray
+                                       microscope [2]. Here I show that this common assumption is
+                                                                                                              an observable A, the relation
+
+
+
+
+arXiv:quant-ph/0207121v1 19 Jul 2002
+                                       false: a universally valid trade-off relation between the noise                                         |hψ|[A, B]|ψi|
+                                       and the disturbance has an additional correlation term, which                  ǫ(A, ψ, A)η(B, ψ, A) ≥                        (2)
+                                       is redundant when the intervention brought by the measure-
+                                                                                                                                                     2
+                                       ment is independent of the measured object, but which allows           holds for any input state ψ and any observable B, where
+                                       the noise-disturbance product much below Planck’s constant             ǫ(A, ψ, A) stands for the noise of the A measurement
+                                       when the intervention is dependent. A model of measuring               in state ψ using apparatus A and η(B, ψ, A) stands for
+                                       interaction with dependent intervention shows that Heisen-             the disturbance of B in state ψ caused by apparatus A.
+                                       berg’s lower bound for the noise-disturbance product is vio-           We refer to the above relation as the Heisenberg noise-
+                                       lated even by a nearly nondisturbing, precise position mea-            disturbance uncertainty relation. We shall investigate the
+                                       suring instrument. An experimental implementation is also              validity of this relation to solve such questions as: When
+                                       proposed to realize the above model in the context of opti-
+                                                                                                              does this relation hold and when does not? What relation
+                                       cal quadrature measurement with currently available linear
+                                                                                                              can be considered a universally valid generalization of
+                                       optical devices.
+                                                                                                              this relation? How can we experimentally observe the
+                                       PACS numbers: 03.65.Ta, 04.80.Nn, 03.67.-a                             violation of this relation?
+                                                                                                                 Closely related to the above relation, the Heisenberg
+                                                                                                              uncertainty relation for joint measurements is generally
+                                                                                                              formulated as follows: For any apparatus A with two
+                                       I. THREE FORMULATIONS OF UNCERTAINTY                                   outputs for the joint measurement of A and B, the rela-
+                                                     PRINCIPLE                                                tion
+                                                                                                                                               |hψ|[A, B]|ψi|
+                                          The uncertainty principle has been known as one of                          ǫ(A, ψ, A)ǫ(B, ψ, A) ≥                        (3)
+                                                                                                                                                     2
+                                       the most fundamental principles in quantum mechanics.
+                                       However, there is still ambiguity in formulation; we have              holds for any input state ψ, where ǫ(X, ψ, A) stands for
+                                       at least three different formulations of the “uncertainty              the noise of the X measurement in state ψ using ap-
+                                       principle”.                                                            paratus A for X = A, B. This relation was proven
+                                          The Robertson uncertainty relation is generally formu-              mathematically [6–9] under the joint unbiasedness con-
+                                       lated as the relation                                                  dition requiring that the (experimental) mean values of
+                                                                        |hψ|[A, B]|ψi|                        the outcome x of the A measurement and the outcome y
+                                                   σ(A, ψ)σ(B, ψ) ≥                                (1)        of the B measurement should coincide with the (theoreti-
+                                                                              2                               cal) mean values of observables A and B, respectively, on
+                                       for any observables A, B and any state ψ, where the stan-              any input state ψ. It is a common opinion that currently
+                                       dard deviation σ(X, ψ) of an observable X in state ψ is                available measuring devices satisfy this relation [10–12].
+                                       defined by σ(X, ψ)2 = hψ|X 2 |ψi − hψ|X|ψi2 . This rela-                  There is a logical relationship between the noise-
+                                       tion was proven mathematically from fundamental postu-                 disturbance relation, (2), and the joint measurement re-
+                                       lates of quantum mechanics [3, 4]. Nevertheless, this re-              lation, (3). Suppose that the A measurement using the
+                                       lation describes the limitation on preparing microscopic               apparatus A is followed immediately by a measurement
+                                       objects but has no direct relevance to the limitation of               of the observable B using a noiseless measuring appara-
+                                       accuracy of measuring devices [5].                                     tus B. Then, combining the two apparatuses, we have a
+                                          It is a common understanding that the uncertainty                   new apparatus C to jointly measure A and B on the in-
+                                       principle implies or is implied by a limitation on measur-             put state of apparatus A. Since B carries out a noiseless
+                                       ing a system without disturbing it as a position measure-              measurement on its own input state, the noise of B mea-
+                                       ment typically disturbs the momentum. However, the                     surement in the outcome of apparatus C is equal to the
+                                       limitation has eluded a correct quantitative expression                B disturbance caused by apparatus A. Thus, we have
+                                       on the trade-off between noise and disturbance. By the                 the relations
+
+                                                                                                          1
+              ǫ(A, ψ, A) = ǫ(A, ψ, C),                 (4a)        Aout = U † (A ⊗ I)U , and M out = U † (I ⊗ M )U . Since
+              η(B, ψ, A) = ǫ(B, ψ, C).                 (4b)        the output of this measurement is obtained by the pre-
+                                                                   cise measurement of observable M at time t + ∆t, the
+By applying the uncertainty relation for joint measure-            probability distribution of the output variable x is given
+ments to the apparatus C, we can conclude that the                 by
+noise-disturbance relation, (2), holds if apparatus C sat-                                            out
+isfies the joint unbiasedness condition for observables A                         Pr{x ∈ ∆} = hE M          (∆)i,            (6)
+and B. However, there are two deficiencies of the above
+approach: (i) Even for noiseless measuring apparatus A             where h· · ·i stands for hψ ⊗ ξ| · · · |ψ ⊗ ξi throughout this
+to measure A one cannot ensure that the combined ap-               paper.
+paratus C satisfies the joint unbiasedness condition. (ii)           The noise ǫ(A, ψ, A), or ǫ(A) for short, of the A mea-
+                                                                   surement on input state ψ using apparatus A is defined
+The above argument does not give a universally valid
+trade-off relation between noise and disturbance. Thus,            as the root-mean-square deviation of the experimental
+                                                                   variable M out from the theoretical variable Ain , i.e.,
+we can conclude that the validity of the noise-disturbance
+relation, (2), cannot be reduced to the current formula-                      ǫ(A, ψ, A) = h(M out − Ain )2 i1/2 .           (7)
+tion of the Heisenberg uncertainty relation for joint mea-
+surements, (3).                                                    Then, we can prove that ǫ(A) = 0 on any input state ψ if
+                                                                   and only if apparatus A measures observable A precisely.
+                                                                   This ensures that “precise apparatuses” and “noiseless
+         II. MEASUREMENT NOISE AND                                 apparatuses” are equivalent. Let B be an observable of
+                 DISTURBANCE                                       S.
+                                                                      The disturbance η(B, ψ, A), or η(B) for short, of ob-
+   Now, let us analyze noise and disturbance in a most             servable B on input state ψ caused by apparatus A is
+general description of measurement [13–15] in detail. Let          defined as the root-mean-square of the change in the ob-
+A be a measuring apparatus with (macroscopic) output               servable B during the measuring interaction, i.e.,
+variable x to measure an observable A of a quantum sys-
+tem S. Then, apparatus A measures observable A pre-                           η(B, ψ, A) = h(B out − B in )2 i1/2 .          (8)
+cisely if and only if the (experimental) probability distri-
+                                                                   Then, we can prove that η(B) = 0 on any input state
+bution of x coincides with the (theoretical) probability
+                                                                   ψ if and only if apparatus A does not change the proba-
+distribution of A; or rigorously the probability of the                                                               in
+
+event that the output x of apparatus A is in an interval           bility distribution of the observable B, i.e., hE B (∆)i =
+                                                                        out
+∆ satisfies the Born statistical formula (BSF) for observ-         hE B (∆)i for every interval ∆ on any input state ψ.
+able A, i.e.,                                                      Thus, apparatuses not disturbing the observable B and
+                                                                   apparatuses with zero disturbance, η(B) ≡ 0, are equiv-
+              Pr{x ∈ ∆} = hψ|E A (∆)|ψi                 (5)        alent notions. It should be also noted that the above
+                                                                   definitions of noise and disturbance are consistent with
+on every input state ψ, where E A (∆) stands for the spec-         the standard formulation for the Heisenberg uncertainty
+tral projection of A corresponding to interval ∆. Other-           relation for joint measurements, Eq. (3), with Eq. (4).
+wise, we consider apparatus A to measure observable A              Thus, the above definitions of noise and disturbance can
+with some noise. In order to evaluate the noise, we need           be considered standard.
+to describe the measuring process. The measuring inter-
+action is supposed to turn on at a time t, the time of
+measurement, and to turn off at time t + ∆t between the               III. UNIVERSALLY VALID UNCERTAINTY
+object S and a quantum subsystem P, called the probe,                              PRINCIPLE
+of the (large) apparatus A. Denote by U the unitary
+operator representing the time evolution of the compos-              Under the above general definitions of noise and dis-
+ite system S + P for the time interval (t, t + ∆t). We             turbance, we can rigorously investigate the validity of
+assume that the object and any part of the apparatus               the Heisenberg noise-disturbance uncertainty relation,
+do not interact before t nor after t + ∆t. At the time             Eq. (2). For this purpose, we introduce the noise op-
+of measurement the object is supposed to be in an arbi-            erator N (A) and the disturbance operator D(B) by
+trary state ψ and the probe is in a fixed state ξ. Thus,
+the composite system S + P is in the state ψ ⊗ ξ at                                M out = Ain + N (A),                      (9)
+time t. Just after the measuring interaction has turned                            B out = B in + D(B).                     (10)
+off, the probe is subjected to a precise local measure-
+ment of an observable M of the probe, called the probe             Since M and B are observables in different systems, we
+observable, and its output is recorded by the output vari-         have [M out , B out ] = 0, and hence we have the follow-
+able x. In the Heisenberg picture with the original state          ing commutation relation for the noise operator and the
+ψ ⊗ ξ at time t, we write Ain = A ⊗ I, M in = I ⊗ M ,              disturbance operator,
+
+                                                               2
+        [N (A), D(B)] + [N (A), B in ] + [Ain , D(B)]                                                         |hψ|[A, B]|ψi|
+                                                                       ǫ(A)η(B) + ǫ(A)σ(B) + σ(A)η(B) ≥                      .
+             = −[Ain , B in ].                           (11)                                                       2
+                                                                                                                           (15)
+Taking the modulus of means of the both sides and ap-
+plying the triangular inequality, we have                            The above relation holds for any apparatus A (specified
+                                                                     by any probe state ξ, any unitary operator U , and any
+   |h[N (A), D(B)]i| + |h[N (A), B in ]i + h[Ain , D(B)]i|           probe observable M ), any observables A, B, and any in-
+        ≥ |hψ|[A, B]|ψi|.                                (12)        put state ψ, and hence ultimately generalizes the Heisen-
+                                                                     berg noise-disturbance uncertainty relation, Eq. (2), to
+Since the variance is not greater than the mean square,              arbitrary measurements.
+we have                                                                Under the finite energy constraint, i.e., σ(Q), σ(P ) <
+                                                                     ∞, the above relation excludes the possibility of having
+              ǫ(A, ψ, A) ≥ σ(N (A), ψ ⊗ σ),                          both ǫ(Q) = 0 and η(P ) = 0. However, ǫ(Q) = 0 is
+              η(B, ψ, A) ≥ σ(D(B), ψ ⊗ σ),                           possible with σ(Q)η(P ) ≥ h̄/2 and η(P ) = 0 is possible
+                                                                     with ǫ(Q)σ(P ) ≥ h̄/2. In particular, even the case where
+and hence by the Heisenberg uncertainty principle,                   ǫ(Q) = 0 and η(P ) < ε with arbitrarily small ε is possible
+Eq. (1), we have                                                     for some input state with σ(Q) > h̄/2ε, and also the case
+                                                                     where η(P ) = 0 and ǫ(Q) < ε is possible for some input
+                          |h[N (A), D(B)]i|                          state with σ(P ) > h̄/2ε. Such extreme cases occur in
+            ǫ(A)η(B) ≥                      .            (13)
+                                  2                                  compensation for large uncertainties in the input state,
+                                                                     while in the minimum uncertainty state with σ(Q) =
+Thus, we obtain the universally valid noise-disturbance              σ(P ) = (h̄/2)1/2 , we have
+uncertainty relation for the pair (A, B),
+                                                                                           r
+                                                                                              h̄                 h̄
+                   |h[N (A), B in ]i + h[Ain , D(B)]i|                        ǫ(Q)η(P ) +        [ǫ(Q) + η(P )] ≥ .        (16)
+       ǫ(A)η(B) +                                                                             2                  2
+                                     2
+              |hψ|[A, B]|ψi|                                         Even in this case, it is allowed to have ǫ(Q)η(P ) = 0
+            ≥                .                           (14)
+                    2                                                with ǫ(Q) = 0 and η(P ) ≥ (h̄/2)1/2 or with η(P ) = 0
+                                                                     and ǫ(Q) ≥ (h̄/2)1/2 .
+The above relation shows that the Heisenberg noise-
+disturbance uncertainty relation, Eq. (2), holds if the
+correlation term |h[N (A), B in ]i + h[Ain , D(B)]i| vanishes.            IV. VIOLATION OF THE HEISENBERG
+In order to characterize a class of measurements satisfy-                            INEQUALITY
+ing Eq. (2), we introduce the following definition. The
+measuring interaction is said to be of independent in-
+tervention for the pair (A, B) if the noise and the dis-                Now let us consider the problem as to whether one
+turbance are independent of the object system; or pre-               can implement, under the current experimental tech-
+cisely if there is observables N and D of probe P such               nique, a good measuring apparatus with small noise-
+that N (A) = 1 ⊗ N and D(B) = 1 ⊗ D. In this case,                   disturbance product beyond the original Heisenberg
+we have [N (A), B in ] = [Ain , D(B)] = 0. Therefore, we             lower bound. The controversy [17] on the sensitivity
+conclude that if the measuring interaction U is of inde-             limit of gravitational wave detectors suggested that the
+pendent intervention for the pair (A, B), the Heisenberg             Heisenberg noise-disturbance uncertainty relation is not
+noise-disturbance uncertainty relation for the pair (A, B),          universally valid. In fact, based on the Heisenberg noise-
+Eq. (2), holds for any object state ψ and any probe state            disturbance uncertainty relation, Braginsky, Caves, and
+ξ. The above conclusion was previously suggested in part             others [18, 19] claimed that there is a sensitivity limit,
+by Braginsky and Khalili [16] with a limited justification           called the standard quantum limit (SQL), for monitoring
+and now fully justified.                                             the free-mass position that leads to a quantum mechan-
+   The universally valid uncertainty relation shows that             ical sensitivity limit on interferometer type gravitational
+for measurements of dependent intervention, the lower                wave detectors. However, Yuen [20] proposed the idea
+bound of the noise-disturbance product depends on the                of “contractive state measurements” to break the SQL
+pre-measurement uncertainties (standard deviations) of               and Ozawa [21, 22] found an explicit Hamiltonian real-
+A and B. In order to obtain the trade-off among the noise            ization of a contractive state measurement that breaks
+ǫ(A), the disturbance η(B), and the pre-measurement                  the SQL. Consequently, the above measuring interaction
+uncertainties σ(A) and σ(B), we apply the Heisenberg                 violates the Heisenberg noise-disturbance uncertainty re-
+uncertainty principle, Eq. (1), to all terms in the left-            lation. Direct computaions on the position-measuring-
+hand-side of the universally valid noise-disturbance un-             niose and momentum-disturbance was given in [23] show-
+certainty relation, Eq. (14). Then, we now obtain the                ing the violation of the Heisenberg noise-disturbance un-
+generalized noise-disturbance uncertainty relation,                  certainty relation.
+
+
+                                                                 3
+  In what follows, modifying the above interaction in the                          Xaout = Xain − Xbin ,                 (20a)
+context of optical quadrature measurement, I will show                             Xbout = Xain ,                        (20b)
+that the small noise-disturbance product can be achieved
+                                                                                   Yaout = −Ybin ,                       (20c)
+beyond Heisenberg’s lower bound by an apparatus carry-
+ing out a precise and nearly non-disturbing quadrature                             Ybout = Ybin + Yain .                 (20d)
+measurement with currently available linear optical de-
+vices.                                                             In this case, the measuring interaction U is called the
+                                                                   noiseless quadrature transducer. In order to measure Xa ,
+                                                                   the probe observable is chosen to be M = Xb . The Xa -
+  V. BACKACTION EVADING QUADRATURE                                 noise operator, the Xa -disturbance operator, and the Ya -
+              AMPLIFIERS                                           disturbance operator are given by
+
+                                                                                N (Xa ) = 0,                             (21a)
+   Consider the case where the system S and the probe P
+                                                                                D(Xa ) = −Xbin,                          (21b)
+are two optical modes represented by annihilation opera-
+tors a and b, respectively. The quadrature component                            D(Ya ) = −(Yain + Ybin ).                (21c)
+field operators Xa , Ya , Xb , Yb are self-adjoint operators
+satisfying a = Xa + iYa and b = Xb + iYb , for which               The condition N (Xa ) = 0 is characteristic of the noiseless
+we have [Xa , Ya ] = i/2 and [Xb , Yb ] = i/2.                     transducer. Hence, the measurement is a noiseless Xa -
+   A measuring interaction U on S + P is called a back-            measurement regardless of the probe preparation ξ. From
+action evading (BAE) quadrature amplifier [24] with gain           (21b), if the probe is prepared nearly in the Xb eigenstate
+G if we have                                                       |Xb = 0i, the measurement is a noiseless (ǫ(Xa ) = 0) and
+                                                                   nearly nondisturbing (η(Xa ) ≈ 0) measurement of Xa .
+               Xaout = Xain ,                         (17a)        Since ǫ(Xa ) = 0, we have
+               Xbout = Xbin + GXain ,                 (17b)                           ǫ(Xa )η(Ya ) = 0                    (22)
+               Yaout = Yain − GYbin ,                 (17c)
+                                                                   for any states ψ and ξ, so that Heisenberg’s lower bound
+               Ybout = Ybin .                         (17d)
+                                                                   for the noise-disturbance product can be overcome by a
+In order to measure Xa , the probe observable is chosen            noiseless and nearly nondisturbing quadrature measure-
+best to be M = Xb /G. Then we have                                 ment, if one can implement a noiseless quadrature trans-
+                                                                   ducer. The above model also suggests that the linear-
+                                 1 in                              ity of measuring interaction does not ensure the validity
+                M out = Xain +    X .                  (18)        of the Heisenberg noise-disturbance uncertainty relation,
+                                 G b
+                                                                   despite a prevailing claim that linear measurements, mea-
+The Xa -noise operator, the Xa -disturbance operator, and          surements closely connected to linear systems, obey the
+the Ya -disturbance operator are given by                          Heisenberg noise-disturbance uncertainty relation [16].
+                           1 in
+                 N (Xa ) =   X ,                      (19a)
+                          G b                                       VII. EXPERIMENTAL REALIZATION OF THE
+                 D(Xa ) = 0,                          (19b)         NOISELESS QUADRATURE TRANSDUCERS
+                 D(Ya ) = −GYbin .                    (19c)
+                                                                      The noiseless quadrature transducer can be imple-
+The condition D(Xa ) = 0 is characteristic of BAE am-              mented, in principle, as follows. Consider two degenerate
+plifiers. If the probe is prepared nearly in the Xb eigen-         modes a, the signal, and b, the probe, with frequency
+state |Xb = 0i, the measurement is a nearly noiseless              ω and orthogonal polarization, which undergo succes-
+(ǫ(Xa ) ≈ 0) and nondisturbing (η(Xa ) = 0) measure-               sive parametric interactions in the following 5 steps; see
+ment of Xa . From the above, BAE amplifiers are of                 Refs. [24–28] for similar implementations of BAE ampli-
+independent intervention for the pair (Xa , Ya ). Thus,            fiers.
+the Heisenberg noise-disturbance uncertainty relation for             (i) The two polarization modes undergo a mixing in-
+the pair (Xa , Ya ) holds. If the b-mode is prepared in            teraction using a polarization rotator which rotates the
+the vacuum, ξ = |0i, the noise and disturbance satisfy             angle of polarization by θ. The operation of the polar-
+ǫ(Xa ) = 1/2 and η(Ya ) = 1/2, so that the minimum                 ization rotator is represented by the mixing operator
+noise-disturbance product attains as ǫ(Xa )η(Ya ) = 1/4.
+                                                                                 T (θ) = exp[θ(ab† − a† b)].              (23)
+
+VI. NOISELESS QUADRATURE TRANSDUCERS                                 (ii) The mixture of the signal and the probe fields will
+                                                                   propagate along each of the ordinary and orthogonal ex-
+  Consider the following input-output relations                    traordinary axis of a KTP crystal pumped by a pulsed
+                                                                   intense classical field. This interaction is a nondegenerate
+
+                                                               4
+parametric amplifier described by the two-mode squeeze                 the resulting unitary operator U = U (r, θ) realizes the
+operator                                                               noiseless quadrature transducer, Eq. (20).
+                                                                          Thus, if r and θ are chosen as Eq. (29), the para-
+               S(r) = exp[r(ab − a† b† )],                  (24)       metric process (i)–(v) realizes the noiseless quadrature
+                                                                       transducer. Therefore, this process followed immediately
+where r corresponds to the squeezing parameter.                        by the homodyne detection of the Xb component imple-
+   (iii) After the amplification step the fields pass through          ments a nearly nondisturbing and noiseless measurement
+a second polarization rotator with the mixing angle 2θ so              of the Xa quadrature component that disturbs the con-
+that the operation is represented by T (2θ) = T (θ)2 .                 jugate observable Ya much less than the quantum limit
+   (iv) The mixture of the signal and the probe fields                 set by Heisenberg’s lower bound for the noise-disturbance
+undergoes the second parametric amplification described                product, ǫ(Xa )η(Ya ) ≥ 1/4.
+by the two-mode squeeze operator S(−r).
+   (v) After the second amplification step the field pass
+through a third polarization rotator with the mixing an-                                VIII. CONCLUSION
+gle θ so that the operation is represented by T (θ).
+   Thus this process defines the measuring interaction op-
+                                                                          In this paper, I have proposed new relations, (14) and
+erator                                                                 (15), universally valid for the trade-off between the mea-
+       U (r, θ) = T (θ)S(−r)T (θ)T (θ)S(r)T (θ).            (25)       surement noise and disturbance. These relations demon-
+                                                                       strates that the prevailing Heisenberg’s lower bound for
+We shall determine the parameters θ and r for U (r, θ) to              the noise-disturbance product is valid for measurements
+realize a noiseless quadrature transducer, Eq. (20). Sup-              with independent intervention, but can be circumvented
+pose that θ and r satisfies the relation sin 2θ = tanh r. In           by a measurement with dependent intervention. An ex-
+this case, it is well-known [24–28] that the unitary oper-             perimental confirmation of the violation of Heisenberg’s
+ator U− = T (θ)S(−r)T (θ) realizes the BAE quadrature                  lower bound is proposed for a measurement of optical
+amplifier with G = 2 sinh r, i.e.,                                     quadrature with currently available techniques in quan-
+                                                                       tum optics. The new relation will not only bring a new in-
+           †
+          U− Xa U− = Xa ,                              (26a)           sight on fundamental limitations on measurements set by
+           †
+                                                                       quantum mechanics but also advance a frontier of preci-
+          U− Xb U− = Xb + 2(sinh r)Xa ,                (26b)           sion measurement technology such as gravitational wave
+           †
+          U− Ya U− = Ya − 2(sinh r)Yb ,                 (26c)          detection and quantum information processing.
+            †
+           U− Yb U− = Yb .                             (26d)
+                                                                                      ACKNOWLEDGMENTS
+Similarly, the unitary operator U+ = T (θ)S(r)T (θ) real-
+izes the conjugate BAE quadrature amplifier, i.e.,
+                                                                          Acknowledgments. The author thanks F. De Mar-
+           †
+          U+ Xa U+ = Xa − 2(sinh r)Xb ,                (27a)           tini, S. Takeuchi, and I. Ojima for useful discussions.
+           †
+                                                                       This work was supported by the programme “R&D on
+          U+ Xb U+ = Xb ,                              (27b)           Quantum Communication Technology” of the MPHPT
+            †
+           U+ Ya U+ = Ya ,                              (27c)          of Japan, by the CREST project of the JST, and by the
+            †
+                                                                       Grant-in-Aid for Scientific Research of the JSPS.
+           U+ Yb U+ = Yb + 2(sinh r)Ya .               (27d)
+
+Combining the above equations, we have the input-
+output relations for the unitary operator U (r, θ) =
+U− U+ ,
+
+U (r, θ)† Xa U (r, θ) = Xa − 2(sinh r)Xb ,                   (28a)      [1] Heisenberg, W. Über den anschaulichen Inhalt der quan-
+U (r, θ)† Xb U (r, θ) = (1 − 4 sinh2 r)Xb + 2(sinh r)Xa ,    (28b)          tentheoretischen Kinematik und Mechanik. Z. Phys. 43,
+U (r, θ)† Ya U (r, θ) = (1 − 4 sinh2 r)Ya − 2(sinh r)Yb ,    (28c)          172–198 (1927); The physical content of quantum kine-
+                                                                            matics and mechanics (Engl. Trans.), in Quantum Theory
+U (r, θ)† Yb U (r, θ) = Yb + 2(sinh r)Ya .                   (28d)          and Measurement (eds Wheeler, J. A. & Zurek, W. H.)
+                                                                            (Princeton Univ. Press, Princeton, 1983).
+Thus, if sinh r = 1/2, i.e.,                                            [2] Heisenberg, W. The Physical Principles of the Quantum
+                             √                                              Theory, (Univ. of Chicago Press, Chicago, 1930; Dover,
+                          1+ 5                                              New York, 1949, 1967).
+                  r = log                              (29a)
+                            2                                           [3] Kennard, E. H. Zur quantenmechanik einfacher bewe-
+                      1    −1 1                                             gungstypen. Z. Phys. 44, 326–352 (1927).
+                  θ = sin √ ,                          (29b)
+                      2        5
+
+
+                                                                   5
+ [4] Robertson, H. P. The uncertainty principle. Phys. Rev.                  Soc. Am. B 2, 732–738 (1985).
+     34, 163–164 (1929).                                                [25] La Porta, A., Slusher, R. E. & Yurke, B. Back-action
+ [5] Ballentine, L. E. The statistical interpretation of quan-               evading measurements of an optical field using paramet-
+     tum mechanics. Rev. Mod. Phys. 42, 358–381 (1970).                      ric down conversion. Phys. Rev. Lett. 62, 28–31 (1989).
+ [6] Arthurs, E. & Kelly, Jr., J. L. On the simultaneous mea-           [26] Song, S., Caves, C. M., & Yurke, B. Generation of su-
+     surement of a pair of conjugate observables. Bell. Syst.                perposition of classically distinguishable quantum states
+     Tech. J. 44, 725–729 (1965).                                            from optical back-action evasion. Phys. Rev. A 41, 5261–
+ [7] Arthurs, E. & Goodman, M. S. Quantum correlations: A                    5264 (1990).
+     generalized Heisenberg uncertainty relation. Phys. Rev.            [27] Pereira, S. F., Ou Z. Y., & Kimble, H. J. Backaction evad-
+     Lett. 60, 2447–2449 (1988).                                             ing measurements for quantum nondemolition detection
+ [8] Ozawa, M. Quantum limits of measurements and uncer-                     and quantum optical tapping. Phys. Rev. Lett. 72, 214–
+     tainty principle, in Quantum Aspects of Optical Commu-                  217 (1994).
+     nications (eds Bendjaballah, C., Hirota, O. and Reynaud,           [28] Grangier, P., Levenson, J. A. & Poiszat, J-P. Quantum
+     S.) 3–17 (Springer, Berlin, 1991).                                      non-demolition measurements in optics. Nature (London)
+ [9] Ishikawa, S. Uncertainty relations in simultaneous mea-                 396, 537–542 (1998).
+     surements for arbitrary observables. Rep. Math. Phys.
+     29, 257–273 (1991).
+[10] She, C. Y. & Heffner, H. Simultaneous measurement of
+     noncommuting observables. Phys. Rev. 152, 1103–1110
+     (1966).
+[11] Yuen, H. P. Generalized quantum measurements and ap-
+     proximate simultaneous measurements of noncommuting
+     observables. Phys. Lett. A 91, 101–104 (1982).
+[12] Yamamoto, Y. & Haus, H. A. Preparation, measurement
+     and information capacity of optical quantum states. Rev.
+     Mod. Phys. 58, 1001–1020 (1986).
+[13] Ozawa, M. Measurements of nondegenerate discrete ob-
+     servables. Phys. Rev. A 62, 062101(1–13) (2000).
+[14] Ozawa, M. Operations, disturbance, and simultaneous
+     measurability. Phys. Rev. A 63, 032109(1-15) (2001).
+[15] Ozawa, M. Conservation laws, uncertainty relations, and
+     quantum limits of measurements. Phys. Rev. Lett. 88,
+     050402(1-4) (2002).
+[16] Braginsky, V. B. & Khalili, F. Y. Quantum Measurement
+     (Cambridge Univ. Press, Cambridge, 1992): Chapter V.
+[17] Maddox, J. Beating the quantum limits. Nature (London)
+     331, 559–559 (1988).
+[18] Braginsky, V. B. & Vorontsov, Y. I. Quantum-mechanical
+     limitations in macroscopic experiments and modern ex-
+     perimental technique. Usp. Fiz. Nauk 114, 41–53 (1974)
+     [Sov. Phys. Usp. 17, 644–650 (1975)].
+[19] Caves, C. M., Thorne, K. S., Drever, R. W. P., Sandberg,
+     V. D. & Zimmermann., M. On the measurement of a
+     weak classical force coupled with a quantum mechanical
+     oscillator, I, Issues of principle. Rev. Mod. Phys. 52, 341–
+     392 (1980).
+[20] Yuen, H. P. Contractive states and the standard quantum
+     limit for monitoring free-mass positions. Phys. Rev. Lett.
+     51, 719–722 (1983).
+[21] Ozawa, M. Measurement breaking the standard quantum
+     limit for free-mass position. Phys. Rev. Lett. 60, 385–388
+     (1988).
+[22] Ozawa, M. Realization of measurement and the standard
+     quantum limit, in Squeezed and Nonclassical Light (eds
+     P. Tombesi and E. R. Pike) 263–286 (Plenum, New York,
+     1989).
+[23] Ozawa. M. Position measuring interactions and the
+     Heisenberg uncertainty principle. Phys. Lett. A 299, 1–7
+     (2002).
+[24] Yurke, B. Optical back-action-evading amplifiers. J. Opt.
+
+
+
+                                                                    6
+

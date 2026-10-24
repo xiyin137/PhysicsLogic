@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Lean-derived logical reconstruction of Formal Logic of Jaynes 1957.">
+  <title>Formal Logic of Jaynes 1957 - Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic - Paper-first edition</span><span>Lean-extracted article 92</span></div>
+      <p class="kicker">Formal reconstruction - source-grounded physical definitions - explicit assumptions - checked inference routes</p>
+      <h1>Formal Logic of Jaynes 1957</h1>
+      <p class="subtitle">A reconstruction derived directly from proposition-valued Lean definitions and checked theorems</p>
+      <div class="byline"><span><strong>Original source:</strong> E. T. Jaynes, Information Theory and Statistical Mechanics, Physical Review 106 (1957) 620-630</span><span><strong>Edition:</strong> formal-logic reconstruction</span></div>
+      <div class="abstract"><h2>Abstract</h2><p>This module parses the logic of both parts of E. T. Jaynes&#x27;s 1957 information-theoretic statistical-mechanics program. It keeps statistical inference, physical state enumeration, macroscopic concentration, thermodynamic interpretation, microscopic dynamics, information loss, and controlled relaxation approximations logically distinct.</p><p>Shannon uniqueness, constrained optimization, matrix algebra, concentration estimates, the subjective H theorem, spectral calculations, and perturbation theory occur as named proposition-valued hypotheses with exact outputs. The printed discrete expectation, normalization, Shannon entropy, canonical weight, logarithmic normalization, and partition-sum equations are retained as real-valued propositions. Lean checks the deductions from those outputs without claiming to reproduce the calculations.</p></div>
+      <p class="source-discipline"><strong>Source discipline.</strong> This edition is derived only from <a href="../../PhysicsLogic/Papers/Jaynes1957.lean">the paper-local semantics</a>, <a href="../../PhysicsLogic/Papers/Jaynes1957/SourceMap.lean">the source map</a>, and <a href="../../PhysicsLogic/Papers/Jaynes1957/Coverage.lean">the exhaustive coverage proof</a>. Imported mathematics and physical calculations remain explicit theorem hypotheses.</p>
+    </header>
+    <nav class="toc" aria-label="Contents"><a href="#semantic-content">1 - Physical semantics</a><a href="#printed-original-physics">2 - Printed source physics</a><a href="#logical-routes">3 - Logical routes</a><a href="#formal-ledger">A - Formal ledger</a></nav>
+    <main id="article">
+      <section id="semantic-content">
+        <div class="section-head"><span class="section-number">01</span><h2>Physical definitions and checked implications</h2></div>
+        <article class="semantic-entry"><h3><code>EquationTwoOneExpectationConstraintFormulaAt</code> <span>(def)</span></h3><p>The boundary extension of the printed term p_i log p_i. Jaynes works with probability values, so the zero-probability boundary contributes zero rather than asking Lean&#x27;s totalized logarithm to carry that convention silently. -/ noncomputable def shannonEntropyTermValue (probability : Real) : Real := if probability = 0 then 0 else probability * Real.log probability /-- Jaynes&#x27;s p. 621 equation (2.1): the known expectation of f(x) is the finite probability-weighted sum over the selected discrete possibilities.</p></article>
+        <article class="semantic-entry"><h3><code>EquationTwoTwoNormalizationFormulaAt</code> <span>(def)</span></h3><p>Jaynes&#x27;s p. 621 equation (2.2): the selected probability values normalize to one over the same discrete possibility enumeration.</p></article>
+        <article class="semantic-entry"><h3><code>ProbabilityValuesNonnegativeOnEnumeratedPossibilitiesAt</code> <span>(def)</span></h3><p>The probability-domain hypothesis implicit in equations (2.1)-(2.3). The finite list is separately certified as the selected possibility enumeration, and every displayed p_i is a nonnegative real probability.</p></article>
+        <article class="semantic-entry"><h3><code>ProbabilityAssignmentOnEnumeratedPossibilitiesAt</code> <span>(def)</span></h3><p>A candidate probability assignment on Jaynes&#x27;s selected finite possibility list. This is the domain on which the printed Shannon functional is asserted before the constrained optimizer chooses the selected assignment.</p></article>
+        <article class="semantic-entry"><h3><code>EquationTwoThreeShannonEntropyFormulaAt</code> <span>(def)</span></h3><p>Jaynes&#x27;s p. 622 equation (2.3): Shannon entropy is S(p) = -K sum_i p_i log p_i, with K strictly positive, for every probability assignment on the selected discrete possibility list.</p></article>
+        <article class="semantic-entry"><h3><code>EquationsTwoOneAndTwoConstraintFormulaAt</code> <span>(def)</span></h3><p>The p. 621 constraint data: a finite possibility enumeration, genuine nonnegative probability values, and the printed equations (2.1) and (2.2).</p></article>
+        <article class="semantic-entry"><h3><code>EquationsTwoOneTwoAndThreeMaximumEntropyFormulaAt</code> <span>(def)</span></h3><p>The value-level maximum-entropy formula bundle retained by the selected inference: the given constraints (2.1)-(2.2) and Shannon&#x27;s entropy (2.3).</p></article>
+        <article class="semantic-entry"><h3><code>EquationTwoFourCanonicalWeightFormulaAt</code> <span>(def)</span></h3><p>Jaynes&#x27;s p. 623 equation (2.4) one-constraint weight exp(-lambda - mu f(x_i)), specialized here to the selected energy constraint. This helper is isolated so a finite countermodel can distinguish the printed value from a named canonical-exponential predicate. -/ noncomputable def equationTwoFourCanonicalWeightValue (normalizationMultiplier energyMultiplier energyValue : Real) : Real := Real.exp (-normalizationMultiplier - energyMultiplier * energyValue) /-- Jaynes&#x27;s p. 623 equation (2.7), specialized to the selected enumerated energy states: Z(mu) = sum_i exp(-mu E_i). -/ noncomputable def equationTwoSevenPartitionValueAt (framework : JaynesFramework T) : Real := (framework.enumeratedEnergyStates.map fun state =&gt; Real.exp (-framework.canonicalEnergyMultiplierValueAt framework.selectedEnergy * framework.energyLevelValueAt framework.selectedEnergy state)).sum /-- Jaynes&#x27;s p. 623 equation (2.4), specialized to each state in the selected energy-level enumeration.</p></article>
+        <article class="semantic-entry"><h3><code>EquationTwoSixNormalizationFormulaAt</code> <span>(def)</span></h3><p>Jaynes&#x27;s p. 623 equation (2.6): the normalization multiplier is lambda = ln Z(mu).</p></article>
+        <article class="semantic-entry"><h3><code>EquationTwoSevenPartitionFormulaAt</code> <span>(def)</span></h3><p>Jaynes&#x27;s p. 623 equation (2.7), with a positive selected partition value and the explicit finite sum over the selected energy-state list.</p></article>
+        <article class="semantic-entry"><h3><code>EquationsTwoFourSixAndSevenCanonicalFormulaAt</code> <span>(def)</span></h3><p>The paper-local value bundle retained by the selected canonical calculation. The state list is certified separately as an energy-level enumeration; these equalities do not pretend to redo Jaynes&#x27;s constrained optimization.</p></article>
+        <article class="semantic-entry"><h3><code>shannon_uniqueness_retains_equation_two_three</code> <span>(theorem)</span></h3><p>Appendix A&#x27;s imported uniqueness calculation retains the literal equation (2.3), not only the name of the Shannon rule.</p></article>
+        <article class="semantic-entry"><h3><code>maximum_entropy_inference_retains_equations_two_one_two_and_three</code> <span>(theorem)</span></h3><p>The selected maximum-entropy result retains the actual equations (2.1)-(2.3), not only a named maximum-entropy predicate.</p></article>
+        <article class="semantic-entry"><h3><code>canonical_calculation_retains_equations_two_four_six_and_seven</code> <span>(theorem)</span></h3><p>The imported canonical calculation retains Jaynes&#x27;s literal p. 623 equations (2.4), (2.6), and (2.7), not only named exponential and partition relations.</p></article>
+        <article class="semantic-entry"><h3><code>ArrayProbabilityDeterminedByDensityAndStateAt</code> <span>(def)</span></h3><p>Equation (7.12): once the density matrix and candidate state are fixed, the candidate&#x27;s minimal-array weight is independent of which other states appear in the array.</p></article>
+        <article class="semantic-entry"><h3><code>CandidateArrayProbabilityResult</code> <span>(def)</span></h3><p>Equations (7.12)-(7.13): the candidate weight in a minimal array and the probability of finding that state in a measurement are distinct quantities. The calculation retains Jaynes&#x27;s inequality and exact eigenstate equality criterion rather than identifying the two probabilities by name.</p></article>
+      </section>
+      <section id="printed-original-physics">
+        <div class="section-head"><span class="section-number">02</span><h2>Original thermometry, rotating-spin, density-matrix, and correlation physics</h2></div>
+        <p>The Part I p. 628 thermometer route retains the physical dense-level bath, weak energy-only contact, equations (5.4)-(5.10), the factorization <span>Z_joint=Z_system Z_bath</span> and <code>p_ij=p_i p_j</code>, entropy additivity, and <span>lambda=dS_bath/dE_bath=1/T</span>. Its inhabited finite witness has <span>Z_system=Z_bath=2</span>, <span>Z_joint=4</span>, joint probability <code>1/4</code>, and <code>T=2</code>.</p>
+        <p>The original p. 629 rotating nuclear-spin calculation has equal spin energies, zero spin-energy transfer, and zero applied magnetic field. Its real source equations retain <code>beta=1/(kT)</code>, <code>lambda=-hbar omega/(kT)</code>, the two normalized <code>m=-1/2,+1/2</code> weights, and the checked result <code>&lt;m&gt;=-(1/2)tanh(lambda/2)</code>. The nonzero witness has <code>omega=1</code> and <code>lambda=-1</code>; Larmor equivalence does not assert a magnetic mechanism.</p>
+        <p>The Part II density route retains <code>rho_ab=sum_i w_i a_ia a_ib*</code>. The different normalized arrays <code>(1,0),(0,1)</code> and <code>(3/5,4/5),(-4/5,3/5)</code> both produce density diagonals <code>(1/2,1/2)</code> and zero coherence. A separate witness has identical diagonal predictions but distinct coherences <code>1/4</code> and zero.</p>
+        <p>Equations (11.3)-(11.5) transform the correlated joint state <code>(1/2,0,0,1/2)</code> into the product state <code>(1/4,1/4,1/4,1/4)</code>. Both retain additive mean one, while connected correlation falls from <code>1/4</code> to zero and coarse entropy increases from <code>log 2</code> to <code>2 log 2</code>; exact unitary entropy stays constant. The independent fidelity matrix has <strong>25 physically inhabited boundaries</strong>.</p>
+      </section>
+      <section id="logical-routes">
+        <div class="section-head"><span class="section-number">03</span><h2>Source-ordered inference routes</h2></div>
+        <article class="route-entry" data-route-id="maximumEntropyInference">
+        <h3 data-route-field="identifier"><code>maximumEntropyInference</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>constrainedStatisticalInference</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMaximumEntropySetup</code>, <code>stateMaximumEntropyConstraintFormula</code>, <code>supplyShannonCalculation</code>, <code>deriveShannonEntropyFormula</code>, <code>supplyOptimizationCalculation</code>, <code>deriveMaximumEntropyResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>maxResult</code>, <code>maxConstraintFormula</code>, <code>shannonEntropyFormula</code></span>.</p>
+        </article>
+        <article class="route-entry" data-route-id="canonicalInference">
+        <h3 data-route-field="identifier"><code>canonicalInference</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>equilibriumInference</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>maximumEntropyInference</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCanonicalSetup</code>, <code>supplyCanonicalCalculation</code>, <code>deriveCanonicalFormula</code>, <code>retainCanonicalScope</code>, <code>deriveCanonicalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>canonicalResult</code>, <code>canonicalFormula</code></span>.</p>
+        </article>
+        <article class="route-entry" data-route-id="macroscopicPrediction">
+        <h3 data-route-field="identifier"><code>macroscopicPrediction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>macroscopicTypicalityAndDiagnosis</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>maximumEntropyInference</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMacroscopicSetup</code>, <code>assessBroadDistribution</code>, <code>supplyUniformityBridge</code>, <code>assessSharpFailure</code>, <code>deriveMacroscopicResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>macroResult</code></span>.</p>
+        </article>
+        <article class="route-entry" data-route-id="thermodynamicDictionary">
+        <h3 data-route-field="identifier"><code>thermodynamicDictionary</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>thermodynamicInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>maximumEntropyInference</code>, <code>canonicalInference</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateConjugacySetup</code>, <code>supplyConjugacyCalculation</code>, <code>stateThermometerSetup</code>, <code>supplyFactorizationCalculation</code>, <code>supplyEntropyDictionary</code>, <code>deriveThermodynamicResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>thermodynamicResult</code></span>.</p>
+        </article>
+        <article class="route-entry" data-route-id="rotationalPolarization">
+        <h3 data-route-field="identifier"><code>rotationalPolarization</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>generalizedEnsemblePrediction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>thermodynamicDictionary</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePolarizationSetup</code>, <code>supplyPolarizationCalculation</code>, <code>retainPolarizationScope</code>, <code>derivePolarizationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>polarizationResult</code></span>.</p>
+        </article>
+        <article class="route-entry" data-route-id="densityMatrixRepresentation">
+        <h3 data-route-field="identifier"><code>densityMatrixRepresentation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>densityMatrixRepresentation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDensitySetup</code>, <code>supplyDensityPrediction</code>, <code>calculateCandidateArrayProbability</code>, <code>supplyOrthogonalEntropy</code>, <code>deriveDensityResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>densityResult</code></span>.</p>
+        </article>
+        <article class="route-entry" data-route-id="statisticalComplementarity">
+        <h3 data-route-field="identifier"><code>statisticalComplementarity</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>probabilityInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>densityMatrixRepresentation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateComplementaritySetup</code>, <code>supplyComplementarityArgument</code>, <code>deriveComplementarityResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>complementarityResult</code></span>.</p>
+        </article>
+        <article class="route-entry" data-route-id="quantumMaximumEntropy">
+        <h3 data-route-field="identifier"><code>quantumMaximumEntropy</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>quantumStatisticalInference</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>densityMatrixRepresentation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateQuantumSetup</code>, <code>supplyQuantumCalculation</code>, <code>deriveQuantumResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>quantumResult</code></span>.</p>
+        </article>
+        <article class="route-entry" data-route-id="informationLoss">
+        <h3 data-route-field="identifier"><code>informationLoss</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>informationLossBound</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>densityMatrixRepresentation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateUnitarySetup</code>, <code>supplyUnitaryCalculation</code>, <code>stateDiscardingSetup</code>, <code>supplyHCalculation</code>, <code>retainLossInterpretation</code>, <code>deriveLossResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>lossResult</code></span>.</p>
+        </article>
+        <article class="route-entry" data-route-id="informationGame">
+        <h3 data-route-field="identifier"><code>informationGame</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>temporalCompletenessObstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>informationLoss</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateGameSetup</code>, <code>retainTransferOrder</code>, <code>deriveGameResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>gameResult</code></span>.</p>
+        </article>
+        <article class="route-entry" data-route-id="stepRelaxation">
+        <h3 data-route-field="identifier"><code>stepRelaxation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>spectralRelaxation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>informationLoss</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateStepSetup</code>, <code>supplyStepCalculation</code>, <code>retainStepScope</code>, <code>deriveStepResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>stepResult</code></span>.</p>
+        </article>
+        <article class="route-entry" data-route-id="markovApproximation">
+        <h3 data-route-field="identifier"><code>markovApproximation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>controlledMarkovApproximation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>informationGame</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyHistoryDependence</code>, <code>stateMarkovSetup</code>, <code>supplyMarkovCalculation</code>, <code>deriveMarkovResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>markovResult</code></span>.</p>
+        </article>
+        <article class="route-entry" data-route-id="exactDephasing">
+        <h3 data-route-field="identifier"><code>exactDephasing</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactDephasingBenchmark</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>markovApproximation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDephasingSetup</code>, <code>supplyDephasingCalculation</code>, <code>supplyResetComparison</code>, <code>deriveDephasingResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>dephasingResult</code></span>.</p>
+        </article>
+        <article class="route-entry" data-route-id="perturbativeRates">
+        <h3 data-route-field="identifier"><code>perturbativeRates</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>perturbativeRateApproximation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>markovApproximation</code>, <code>thermodynamicDictionary</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRateSetup</code>, <code>supplySemiclassicalCalculation</code>, <code>stateQuantumBathSetup</code>, <code>supplyQuantumBathCalculation</code>, <code>retainQuantumBathScope</code>, <code>deriveRateResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>rateResult</code></span>.</p>
+        </article>
+        <article class="route-entry" data-route-id="reducedPrediction">
+        <h3 data-route-field="identifier"><code>reducedPrediction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>reducedObservablePrediction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>statisticalComplementarity</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateReducedSetup</code>, <code>supplyReducedCalculation</code>, <code>retainReducedScope</code>, <code>deriveReducedResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>reducedResult</code></span>.</p>
+        </article>
+        <article class="route-entry" data-route-id="completeAssessment">
+        <h3 data-route-field="identifier"><code>completeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedProgramAssembly</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>maximumEntropyInference</code>, <code>canonicalInference</code>, <code>macroscopicPrediction</code>, <code>thermodynamicDictionary</code>, <code>rotationalPolarization</code>, <code>densityMatrixRepresentation</code>, <code>statisticalComplementarity</code>, <code>quantumMaximumEntropy</code>, <code>informationLoss</code>, <code>informationGame</code>, <code>stepRelaxation</code>, <code>markovApproximation</code>, <code>exactDephasing</code>, <code>perturbativeRates</code>, <code>reducedPrediction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Exhaustive Lean semantic ledger</h2></div>
+        <p><strong>Checked paper-local theorems:</strong> <code>information_game_witness_excludes_temporal_completeness</code>, <code>history_dependence_excludes_state_local_rate_law</code>, <code>shannon_uniqueness_retains_equation_two_three</code>, <code>shannon_consistency_and_constrained_optimization_establish_maximum_entropy_inference</code>, <code>maximum_entropy_inference_retains_equations_two_one_two_and_three</code>, <code>canonical_calculation_retains_equations_two_four_six_and_seven</code>, <code>energy_enumeration_and_maximum_entropy_yield_scoped_canonical_inference</code>, <code>printed_canonical_equations_determine_normalized_boltzmann_weights</code>, <code>printed_canonical_equations_normalize_the_enumerated_probability_sum</code>, <code>maximum_entropy_canonical_inference_realizes_nonvacuous_gibbs_normalization</code>, <code>maximum_entropy_canonical_inputs_realize_source_gibbs_explanation</code>, <code>shared_source_jaynes_gibbs_route_retains_original_derivation</code>, <code>canonical_gibbs_realization_preserves_jaynes_epistemic_and_nondynamical_scope</code>, <code>sharp_prediction_requires_uniformity_and_failure_diagnoses_physical_enumeration</code>, <code>heat_bath_factorization_supplies_the_thermodynamic_dictionary</code>, <code>thermodynamic_dictionary_retains_printed_thermometer_equations</code>, <code>calibrated_energy_conjugate_is_reciprocal_temperature</code>, <code>printed_spin_half_weights_give_original_tanh_polarization</code>, <code>angular_momentum_bath_calculation_yields_scoped_rotation_polarization</code>, <code>rotational_polarization_retains_original_spin_and_bath_equations</code>, <code>rotational_polarization_gives_original_spin_half_tanh_formula</code>, <code>rotational_polarization_requires_no_spin_energy_exchange_or_magnetic_field</code>, <code>normalized_array_gives_unit_density_trace</code>, <code>candidate_minimal_array_calculation_establishes_probability_distinction</code>, <code>candidate_array_probability_equals_measurement_probability_iff_eigenstate</code>, <code>non_eigenstate_candidate_has_distinct_array_and_measurement_probabilities</code>, <code>array_equivalence_and_entropy_minimization_establish_density_matrix_semantics</code>, <code>density_representation_retains_distinct_arrays_and_printed_matrix_entries</code>, <code>density_representation_has_unit_trace_from_normalized_array</code>, <code>restricted_verifiability_and_complete_prediction_are_statistically_complementary</code>, <code>constrained_density_matrix_maximization_handles_noncommuting_information</code>, <code>product_replacement_has_zero_connected_correlation</code>, <code>unitary_preservation_and_unknown_perturbations_yield_subjective_H_scope</code>, <code>information_loss_retains_printed_partial_trace_and_correlation_removal</code>, <code>correlation_removal_preserves_additive_means_but_erases_correlations</code>, <code>lost_array_perturbation_correlations_make_density_matrix_temporally_incomplete</code>, <code>spectral_modes_determine_step_relaxation_without_finite_temperature_claim</code>, <code>history_dependence_and_time_scale_separation_yield_only_approximate_rate_dynamics</code>, <code>commuting_gaussian_perturbation_exposes_correlation_reset_error</code>, <code>perturbative_rates_separate_semiclassical_symmetry_from_quantum_bath_equilibrium</code>, <code>subsystem_projection_preserves_additive_mean_but_not_reliability_information</code>, <code>independent_routes_establish_complete_jaynes_program</code>, <code>thermodynamic_dictionary_realizes_scoped_entropy_as_information</code>, <code>maximum_entropy_result_realizes_epistemic_probability_role</code>, <code>complete_program_retains_epistemic_probability_role</code>, <code>thermometer_dictionary_realizes_selected_entropy_agreement</code>, <code>semiclassical_rate_description_is_regime_restricted</code>, <code>calibrated_heat_bath_realizes_original_thermometer_equations</code>, <code>partition_factorization_does_not_identify_an_uncalibrated_conjugate_with_temperature</code>, <code>factorized_canonical_weights_do_not_supply_energy_only_thermal_contact</code>, <code>energy_only_transfer_does_not_supply_weak_thermal_contact</code>, <code>normalized_subsystem_probabilities_do_not_determine_independent_joint_probabilities</code>, <code>rotating_spin_realizes_original_energy_degenerate_polarization</code>, <code>larmor_equivalent_rotational_polarization_does_not_supply_a_magnetic_mechanism</code>, <code>rotating_bath_polarization_does_not_require_spin_energy_exchange</code>, <code>rotating_angular_momentum_bath_does_not_supply_the_printed_conjugate_formula</code>, <code>distinct_normalized_arrays_realize_the_same_printed_density_matrix</code>, <code>the_density_matrix_does_not_determine_its_pure_state_array</code>, <code>normalized_pure_states_do_not_supply_the_printed_density_matrix</code>, <code>diagonal_observable_predictions_do_not_determine_quantum_coherence</code>, <code>correlated_joint_state_realizes_original_partial_trace_and_product_formulas</code>, <code>preserving_subsystem_predictions_does_not_preserve_joint_correlations</code>, <code>exact_unitary_entropy_conservation_does_not_prevent_coarse_grained_entropy_growth</code>, <code>named_maximum_entropy_does_not_supply_equations_two_one_two_and_three</code>, <code>named_canonical_exponential_does_not_supply_equation_two_four_weight</code>, <code>test_probability_equality_iff_eigenstate</code>, <code>non_eigenstate_array_weight_need_not_equal_measurement_probability</code>, <code>maximum_entropy_epistemic_probability_does_not_establish_objective_chance</code>, <code>numerically_typed_entropy_notions_need_not_agree</code>, <code>maximum_entropy_alone_does_not_supply_macroscopic_uniformity_or_sharp_prediction</code>, <code>equilibrium_inference_does_not_supply_time_dependent_dynamics</code>, <code>unitary_exchange_can_preserve_fine_grained_entropy</code>, <code>entropy_can_stay_above_its_initial_value_without_being_monotone</code>, <code>same_density_and_perturbation_knowledge_need_not_fix_temporal_predictions</code>, <code>identical_instantaneous_density_need_not_fix_the_rate</code>, <code>approximate_composition_does_not_establish_an_exact_group_law</code>, <code>symmetric_semiclassical_rates_do_not_establish_finite_temperature_equilibrium</code>, <code>reduced_mean_recovery_does_not_supply_prediction_reliability</code>, <code>semiclassical_calculation_does_not_erase_deferred_quantum_bath_scope</code>.</p>
+        <p><strong>Checked route-realization theorems:</strong> <code>every_source_claim_has_semantics</code>, <code>maximum_entropy_inference_route_is_semantically_realized</code>, <code>canonical_inference_route_is_semantically_realized</code>, <code>macroscopic_prediction_route_is_semantically_realized</code>, <code>thermodynamic_dictionary_route_is_semantically_realized</code>, <code>rotational_polarization_route_is_semantically_realized</code>, <code>density_matrix_representation_route_is_semantically_realized</code>, <code>statistical_complementarity_route_is_semantically_realized</code>, <code>quantum_maximum_entropy_route_is_semantically_realized</code>, <code>information_loss_route_is_semantically_realized</code>, <code>information_game_route_is_semantically_realized</code>, <code>step_relaxation_route_is_semantically_realized</code>, <code>markov_approximation_route_is_semantically_realized</code>, <code>exact_dephasing_route_is_semantically_realized</code>, <code>perturbative_rates_route_is_semantically_realized</code>, <code>reduced_prediction_route_is_semantically_realized</code>, <code>complete_assessment_route_is_semantically_realized</code>, <code>all_routes_are_semantically_realizable</code>.</p>
+        <p><strong>Checked source-map theorems:</strong> <code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, <code>routes_expose_only_terminal_outputs</code>, <code>part_I_source_local_contracts_are_independent_hypotheses</code>, <code>part_II_representation_contracts_are_independent_hypotheses</code>, <code>part_II_dynamical_contracts_are_independent_hypotheses</code>, <code>part_I_dependent_setups_use_only_selected_predecessor_results</code>, <code>part_II_representation_setups_use_only_selected_predecessor_results</code>, <code>part_II_dynamical_setups_use_only_selected_predecessor_results</code>, <code>part_I_result_steps_apply_selected_inputs_and_contracts</code>, <code>part_II_representation_result_steps_apply_selected_inputs_and_contracts</code>, <code>part_II_dynamical_result_steps_apply_selected_inputs_and_contracts</code>, <code>maximum_entropy_result_retains_imported_mathematics</code>, <code>maximum_entropy_route_exposes_equations_two_one_two_and_three</code>, <code>canonical_result_retains_interpretive_scope</code>, <code>canonical_route_exposes_equations_two_four_six_and_seven</code>, <code>macroscopic_result_retains_physical_and_interpretive_bridges</code>, <code>thermodynamic_result_retains_physical_dictionary</code>, <code>information_loss_result_retains_H_calculation_and_interpretation</code>, <code>markov_result_retains_controlled_approximation</code>, <code>rate_result_retains_approximation_and_open_quantum_scope</code>, <code>complete_result_retains_imported_interpretive_approximate_and_open_inputs</code>.</p>
+        <p><strong>Semantic atoms:</strong> <code>maximumEntropySetup</code>, <code>maximumEntropyConstraintFormula</code>, <code>shannonUniquenessCalculation</code>, <code>shannonEntropyFormula</code>, <code>constrainedOptimizationCalculation</code>, <code>maximumEntropyResult</code>, <code>canonicalSetup</code>, <code>canonicalCalculation</code>, <code>canonicalFormula</code>, <code>canonicalScope</code>, <code>canonicalResult</code>, <code>macroscopicSetup</code>, <code>broadDistributionAssessment</code>, <code>macroscopicUniformityBridge</code>, <code>sharpFailureAssessment</code>, <code>macroscopicResult</code>, <code>conjugacySetup</code>, <code>conjugacyCalculation</code>, <code>thermometerSetup</code>, <code>thermometerFactorization</code>, <code>entropyDictionary</code>, <code>thermodynamicResult</code>, <code>polarizationSetup</code>, <code>polarizationCalculation</code>, <code>polarizationMechanismScope</code>, <code>polarizationResult</code>, <code>densityMatrixSetup</code>, <code>densityPredictionCalculation</code>, <code>candidateArrayProbabilityCalculation</code>, <code>orthogonalEntropyCalculation</code>, <code>densityMatrixResult</code>, <code>complementaritySetup</code>, <code>complementarityArgument</code>, <code>complementarityResult</code>, <code>quantumMaximumEntropySetup</code>, <code>quantumMaximumEntropyCalculation</code>, <code>quantumMaximumEntropyResult</code>, <code>unitarySetup</code>, <code>unitaryEntropyCalculation</code>, <code>informationDiscardingSetup</code>, <code>subjectiveHCalculation</code>, <code>informationLossInterpretation</code>, <code>informationLossResult</code>, <code>informationGameSetup</code>, <code>informationTransferOrder</code>, <code>informationGameResult</code>, <code>stepRelaxationSetup</code>, <code>stepRelaxationCalculation</code>, <code>stepThermalScope</code>, <code>stepRelaxationResult</code>, <code>exactHistoryDependence</code>, <code>stochasticMarkovSetup</code>, <code>markovCalculation</code>, <code>markovResult</code>, <code>dephasingSetup</code>, <code>exactDephasingCalculation</code>, <code>resetComparison</code>, <code>dephasingResult</code>, <code>perturbativeRateSetup</code>, <code>semiclassicalRateCalculation</code>, <code>quantumBathSetup</code>, <code>quantumBathCalculation</code>, <code>quantumBathScope</code>, <code>perturbativeRateResult</code>, <code>reducedPredictionSetup</code>, <code>reducedMeanCalculation</code>, <code>reducedReliabilityScope</code>, <code>reducedPredictionResult</code>, <code>completeResult</code>.</p>
+        <p><strong>Source claims:</strong> <code>maxSetup</code>, <code>maxConstraintFormula</code>, <code>shannonCalculation</code>, <code>shannonEntropyFormula</code>, <code>optimizationCalculation</code>, <code>maxResult</code>, <code>canonicalSetup</code>, <code>canonicalCalculation</code>, <code>canonicalFormula</code>, <code>canonicalScope</code>, <code>canonicalResult</code>, <code>macroSetup</code>, <code>broadAssessment</code>, <code>uniformityBridge</code>, <code>failureAssessment</code>, <code>macroResult</code>, <code>conjugacySetup</code>, <code>conjugacyCalculation</code>, <code>thermometerSetup</code>, <code>factorizationCalculation</code>, <code>entropyDictionary</code>, <code>thermodynamicResult</code>, <code>polarizationSetup</code>, <code>polarizationCalculation</code>, <code>polarizationScope</code>, <code>polarizationResult</code>, <code>densitySetup</code>, <code>densityPrediction</code>, <code>candidateArrayProbability</code>, <code>orthogonalEntropy</code>, <code>densityResult</code>, <code>complementaritySetup</code>, <code>complementarityArgument</code>, <code>complementarityResult</code>, <code>quantumSetup</code>, <code>quantumCalculation</code>, <code>quantumResult</code>, <code>unitarySetup</code>, <code>unitaryCalculation</code>, <code>discardingSetup</code>, <code>hCalculation</code>, <code>lossInterpretation</code>, <code>lossResult</code>, <code>gameSetup</code>, <code>transferOrder</code>, <code>gameResult</code>, <code>stepSetup</code>, <code>stepCalculation</code>, <code>stepScope</code>, <code>stepResult</code>, <code>historyDependence</code>, <code>markovSetup</code>, <code>markovCalculation</code>, <code>markovResult</code>, <code>dephasingSetup</code>, <code>dephasingCalculation</code>, <code>resetComparison</code>, <code>dephasingResult</code>, <code>rateSetup</code>, <code>semiclassicalCalculation</code>, <code>quantumBathSetup</code>, <code>quantumBathCalculation</code>, <code>quantumBathScope</code>, <code>rateResult</code>, <code>reducedSetup</code>, <code>reducedCalculation</code>, <code>reducedScope</code>, <code>reducedResult</code>, <code>completeResult</code>.</p>
+        <p><strong>Source-ordered inference steps:</strong> <code>stateMaximumEntropySetup</code>, <code>stateMaximumEntropyConstraintFormula</code>, <code>supplyShannonCalculation</code>, <code>deriveShannonEntropyFormula</code>, <code>supplyOptimizationCalculation</code>, <code>deriveMaximumEntropyResult</code>, <code>stateCanonicalSetup</code>, <code>supplyCanonicalCalculation</code>, <code>deriveCanonicalFormula</code>, <code>retainCanonicalScope</code>, <code>deriveCanonicalResult</code>, <code>stateMacroscopicSetup</code>, <code>assessBroadDistribution</code>, <code>supplyUniformityBridge</code>, <code>assessSharpFailure</code>, <code>deriveMacroscopicResult</code>, <code>stateConjugacySetup</code>, <code>supplyConjugacyCalculation</code>, <code>stateThermometerSetup</code>, <code>supplyFactorizationCalculation</code>, <code>supplyEntropyDictionary</code>, <code>deriveThermodynamicResult</code>, <code>statePolarizationSetup</code>, <code>supplyPolarizationCalculation</code>, <code>retainPolarizationScope</code>, <code>derivePolarizationResult</code>, <code>stateDensitySetup</code>, <code>supplyDensityPrediction</code>, <code>calculateCandidateArrayProbability</code>, <code>supplyOrthogonalEntropy</code>, <code>deriveDensityResult</code>, <code>stateComplementaritySetup</code>, <code>supplyComplementarityArgument</code>, <code>deriveComplementarityResult</code>, <code>stateQuantumSetup</code>, <code>supplyQuantumCalculation</code>, <code>deriveQuantumResult</code>, <code>stateUnitarySetup</code>, <code>supplyUnitaryCalculation</code>, <code>stateDiscardingSetup</code>, <code>supplyHCalculation</code>, <code>retainLossInterpretation</code>, <code>deriveLossResult</code>, <code>stateGameSetup</code>, <code>retainTransferOrder</code>, <code>deriveGameResult</code>, <code>stateStepSetup</code>, <code>supplyStepCalculation</code>, <code>retainStepScope</code>, <code>deriveStepResult</code>, <code>supplyHistoryDependence</code>, <code>stateMarkovSetup</code>, <code>supplyMarkovCalculation</code>, <code>deriveMarkovResult</code>, <code>stateDephasingSetup</code>, <code>supplyDephasingCalculation</code>, <code>supplyResetComparison</code>, <code>deriveDephasingResult</code>, <code>stateRateSetup</code>, <code>supplySemiclassicalCalculation</code>, <code>stateQuantumBathSetup</code>, <code>supplyQuantumBathCalculation</code>, <code>retainQuantumBathScope</code>, <code>deriveRateResult</code>, <code>stateReducedSetup</code>, <code>supplyReducedCalculation</code>, <code>retainReducedScope</code>, <code>deriveReducedResult</code>, <code>assembleCompleteResult</code>.</p>
+        <p><strong>Independent argument routes:</strong> <code>maximumEntropyInference</code>, <code>canonicalInference</code>, <code>macroscopicPrediction</code>, <code>thermodynamicDictionary</code>, <code>rotationalPolarization</code>, <code>densityMatrixRepresentation</code>, <code>statisticalComplementarity</code>, <code>quantumMaximumEntropy</code>, <code>informationLoss</code>, <code>informationGame</code>, <code>stepRelaxation</code>, <code>markovApproximation</code>, <code>exactDephasing</code>, <code>perturbativeRates</code>, <code>reducedPrediction</code>, <code>completeAssessment</code>.</p>
+        <p><strong>Argument-route classifications:</strong> <code>constrainedStatisticalInference</code>, <code>equilibriumInference</code>, <code>macroscopicTypicalityAndDiagnosis</code>, <code>thermodynamicInterpretation</code>, <code>generalizedEnsemblePrediction</code>, <code>densityMatrixRepresentation</code>, <code>probabilityInterpretation</code>, <code>quantumStatisticalInference</code>, <code>informationLossBound</code>, <code>temporalCompletenessObstruction</code>, <code>spectralRelaxation</code>, <code>controlledMarkovApproximation</code>, <code>exactDephasingBenchmark</code>, <code>perturbativeRateApproximation</code>, <code>reducedObservablePrediction</code>, <code>qualifiedProgramAssembly</code>.</p>
+      </section>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="maximumEntropyInference">
+        <h3 data-route-field="identifier"><code>maximumEntropyInference</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>constrainedStatisticalInference</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMaximumEntropySetup</code>, <code>stateMaximumEntropyConstraintFormula</code>, <code>supplyShannonCalculation</code>, <code>deriveShannonEntropyFormula</code>, <code>supplyOptimizationCalculation</code>, <code>deriveMaximumEntropyResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>maxResult</code>, <code>maxConstraintFormula</code>, <code>shannonEntropyFormula</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="canonicalInference">
+        <h3 data-route-field="identifier"><code>canonicalInference</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>equilibriumInference</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>maximumEntropyInference</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCanonicalSetup</code>, <code>supplyCanonicalCalculation</code>, <code>deriveCanonicalFormula</code>, <code>retainCanonicalScope</code>, <code>deriveCanonicalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>canonicalResult</code>, <code>canonicalFormula</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="macroscopicPrediction">
+        <h3 data-route-field="identifier"><code>macroscopicPrediction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>macroscopicTypicalityAndDiagnosis</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>maximumEntropyInference</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMacroscopicSetup</code>, <code>assessBroadDistribution</code>, <code>supplyUniformityBridge</code>, <code>assessSharpFailure</code>, <code>deriveMacroscopicResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>macroResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="thermodynamicDictionary">
+        <h3 data-route-field="identifier"><code>thermodynamicDictionary</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>thermodynamicInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>maximumEntropyInference</code>, <code>canonicalInference</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateConjugacySetup</code>, <code>supplyConjugacyCalculation</code>, <code>stateThermometerSetup</code>, <code>supplyFactorizationCalculation</code>, <code>supplyEntropyDictionary</code>, <code>deriveThermodynamicResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>thermodynamicResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="rotationalPolarization">
+        <h3 data-route-field="identifier"><code>rotationalPolarization</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>generalizedEnsemblePrediction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>thermodynamicDictionary</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePolarizationSetup</code>, <code>supplyPolarizationCalculation</code>, <code>retainPolarizationScope</code>, <code>derivePolarizationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>polarizationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="densityMatrixRepresentation">
+        <h3 data-route-field="identifier"><code>densityMatrixRepresentation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>densityMatrixRepresentation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDensitySetup</code>, <code>supplyDensityPrediction</code>, <code>calculateCandidateArrayProbability</code>, <code>supplyOrthogonalEntropy</code>, <code>deriveDensityResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>densityResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="statisticalComplementarity">
+        <h3 data-route-field="identifier"><code>statisticalComplementarity</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>probabilityInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>densityMatrixRepresentation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateComplementaritySetup</code>, <code>supplyComplementarityArgument</code>, <code>deriveComplementarityResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>complementarityResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="quantumMaximumEntropy">
+        <h3 data-route-field="identifier"><code>quantumMaximumEntropy</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>quantumStatisticalInference</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>densityMatrixRepresentation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateQuantumSetup</code>, <code>supplyQuantumCalculation</code>, <code>deriveQuantumResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>quantumResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="informationLoss">
+        <h3 data-route-field="identifier"><code>informationLoss</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>informationLossBound</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>densityMatrixRepresentation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateUnitarySetup</code>, <code>supplyUnitaryCalculation</code>, <code>stateDiscardingSetup</code>, <code>supplyHCalculation</code>, <code>retainLossInterpretation</code>, <code>deriveLossResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>lossResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="informationGame">
+        <h3 data-route-field="identifier"><code>informationGame</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>temporalCompletenessObstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>informationLoss</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateGameSetup</code>, <code>retainTransferOrder</code>, <code>deriveGameResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>gameResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="stepRelaxation">
+        <h3 data-route-field="identifier"><code>stepRelaxation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>spectralRelaxation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>informationLoss</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateStepSetup</code>, <code>supplyStepCalculation</code>, <code>retainStepScope</code>, <code>deriveStepResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>stepResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="markovApproximation">
+        <h3 data-route-field="identifier"><code>markovApproximation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>controlledMarkovApproximation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>informationGame</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyHistoryDependence</code>, <code>stateMarkovSetup</code>, <code>supplyMarkovCalculation</code>, <code>deriveMarkovResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>markovResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="exactDephasing">
+        <h3 data-route-field="identifier"><code>exactDephasing</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactDephasingBenchmark</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>markovApproximation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDephasingSetup</code>, <code>supplyDephasingCalculation</code>, <code>supplyResetComparison</code>, <code>deriveDephasingResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>dephasingResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="perturbativeRates">
+        <h3 data-route-field="identifier"><code>perturbativeRates</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>perturbativeRateApproximation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>markovApproximation</code>, <code>thermodynamicDictionary</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRateSetup</code>, <code>supplySemiclassicalCalculation</code>, <code>stateQuantumBathSetup</code>, <code>supplyQuantumBathCalculation</code>, <code>retainQuantumBathScope</code>, <code>deriveRateResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>rateResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="reducedPrediction">
+        <h3 data-route-field="identifier"><code>reducedPrediction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>reducedObservablePrediction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>statisticalComplementarity</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateReducedSetup</code>, <code>supplyReducedCalculation</code>, <code>retainReducedScope</code>, <code>deriveReducedResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>reducedResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeAssessment">
+        <h3 data-route-field="identifier"><code>completeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedProgramAssembly</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>maximumEntropyInference</code>, <code>canonicalInference</code>, <code>macroscopicPrediction</code>, <code>thermodynamicDictionary</code>, <code>rotationalPolarization</code>, <code>densityMatrixRepresentation</code>, <code>statisticalComplementarity</code>, <code>quantumMaximumEntropy</code>, <code>informationLoss</code>, <code>informationGame</code>, <code>stepRelaxation</code>, <code>markovApproximation</code>, <code>exactDephasing</code>, <code>perturbativeRates</code>, <code>reducedPrediction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+  </article>
+</body>
+</html>

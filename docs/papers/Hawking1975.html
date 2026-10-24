@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Hawking's 1975 black-hole particle-creation paper.">
+  <title>Particle Creation by Black Holes — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 078</span></div>
+      <p class="kicker">Formal reconstruction · Collapse, thermal emission, back-reaction, and qualified evaporation</p>
+      <h1>Particle Creation by Black Holes</h1>
+      <p class="subtitle">Semiclassical control, collapse-dependent Bogoliubov mixing, universal late-time thermality, spin and mass extensions, rotating charged spectra, renormalized flux balance, quasi-stationary evaporation, black-hole entropy, and the unresolved Planck-scale endpoint</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> S. W. Hawking</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Hawking1975</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">In a collapse spacetime whose exterior remains below Planck curvature, quantum matter on a classical metric admits an in/out mode comparison. A nonzero negative-frequency Bogoliubov component gives a positive represented outgoing occupation, which an explicit interpretation identifies with particles at future null infinity. A selected backward ray trace reaches its last escaping advanced time; the retained scalar package keeps λ = −C exp(−κu), the pre-escape logarithmic phase, and vanishing support after v<sub>0</sub> before a selected late-time packet dominated by high incoming frequencies enters the deferred Fourier calculation. This yields late-time greybody thermal emission at surface gravity over two pi, independent of collapse details. Statistics, rest mass, rotation, and charge modify this spectrum in controlled ways. Conserved integrated stress-energy flux balances the positive outward emission by negative inward horizon energy; in the large-mass quasi-stationary regime this drives accelerating mass loss until the classical metric description fails near Planck mass. Thermal emission supports the area-quarter entropy assignment and generalized entropy nondecrease only through explicit compensation and conclusion bridges. Disappearance and the proposed baryon-to-photon consequence remain qualified expectations, not calculated endpoints.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">11 routes · 37 semantic claims · 37 sourced steps · 1 retained horizon ray-trace formula package · 2 independent roots for semiclassical control and the heuristic pair picture · collapse-to-thermality spine · species and Kerr–Newman branches · thermal thermodynamic branch kept separate from back-reaction · evaporation and endpoint continuation · complete scoped synthesis · 9 independent fidelity boundaries · 2 shared semantic adapters with explicit theory/world grounding</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formalization begins by delimiting the semiclassical regime: the metric is classical, matter is quantum, the exterior curvature is sub-Planckian, and any high-curvature region is hidden by an event horizon. A named calculation then controls the local ambiguities of particle number and energy density relative to curvature.</p>
+        <p>The particle-creation route retains the entire formation history. Incoming vacuum modes and outgoing modes are related through a Bogoliubov expansion; a nonzero negative-frequency row and its occupation-norm calculation establish positive outgoing occupation. A separate interpretive premise turns that positive represented occupation into particles emitted to future null infinity.</p>
+        <p>A selected backward ray trace has a last escaping advanced time. The retained value-level package keeps equation (2.16)'s λ = −C exp(−κu), equation (2.17)'s logarithmic phase for v &lt; v<sub>0</sub>, and equation (2.18)'s vanishing support after v<sub>0</sub>. Geometric-optics propagation and a selected late-time wave packet dominated by high incoming frequencies then enter the imported Fourier calculation, producing a universal thermal spectrum with a greybody factor. Independent extensions handle field statistics and mass, and angular momentum and charge. A conserved renormalized-flux route then gives negative energy into the horizon and decreasing area.</p>
+        <p>Large black holes evaporate through a controlled quasi-stationary approximation only up to Planck-scale breakdown. The p. 203 thermodynamic route uses steady thermality together with mechanical analogies, explicit entropy bookkeeping, and two bridges to derive generalized entropy nondecrease; the later back-reaction calculation remains separate and feeds evaporation. The endpoint route deliberately stops short of a microscopic calculation.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every physical statement, dependency, equation-level paraphrase, and epistemic qualifier below comes only from <code>Hawking1975.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The selected ray-trace readout retains equations (2.16)-(2.18) while wave-equation solutions, geometric-optics propagation, Fourier transforms, Bogoliubov coefficients, greybody factors, renormalized fluxes, entropy compensation, and lifetime estimates remain named proposition-valued inputs. No unencoded spectrum, stress tensor, or endpoint mechanism is supplied.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#semiclassical">2 · Semiclassical regime</a><a href="#creation">3 · Particle creation</a><a href="#thermal">4 · Thermal spectrum</a><a href="#extensions">5 · Species and charge</a><a href="#backreaction">6 · Back-reaction</a><a href="#evaporation">7 · Evaporation</a><a href="#thermodynamics">8 · Thermodynamics</a><a href="#endpoint">9 · Endpoint and scope</a><a href="#shared">10 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The calculation has a spine, three branches, and one deliberately open end</h2></div>
+        <p class="lead dropcap">Semiclassical validity licenses the collapse calculation; collapse mixing licenses late-time thermality. Thermality then supports separate species and rotating-charge extensions and, with a renormalized-flux calculation, the back-reaction route. Back-reaction leads to quasi-stationary evaporation, while thermality independently supports the p. 203 thermodynamic interpretation through explicit entropy bookkeeping. The heuristic pair picture begins independently and is never used as the derivation.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy"><strong>Semiclassical validity</strong><span>classical metric · quantum field · curvature-controlled reliability</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary"><strong>Collapse and Bogoliubov creation</strong><span>incoming vacuum · nonzero negative-frequency mixing · positive represented occupation · particle interpretation</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary"><strong>Late-time thermality</strong><span>last-escaping ray trace · logarithmic phase · high-frequency late packet · Fourier continuation · greybody thermal spectrum</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ three direct continuations</div>
+          <div class="route-independent"><div class="route-node extension"><strong>Spin and mass</strong><span>Bose and Fermi statistics · massive suppression</span></div><div class="route-node extension"><strong>Rotation and charge</strong><span>shifted horizon frequency · bosonic superradiance</span></div><div class="route-node primary"><strong>Renormalized back-reaction</strong><span>positive outward flux · negative inward balance · area decrease</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ back-reaction branch</div>
+          <div class="route-independent"><div class="route-node extension"><strong>Quasi-stationary evaporation</strong><span>large-mass control · accelerating emission · Planck breakdown</span></div><div class="route-node extension"><strong>Black-hole thermodynamics</strong><span>thermality · entropy compensation · generalized nondecrease</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ evaporation only</div>
+          <div class="route-node warning"><strong>Qualified endpoint</strong><span>open Planck regime · expected disappearance · speculative baryon-to-photon consequence</span></div>
+          <div class="route-independent"><div class="route-node warning"><strong>Independent heuristic picture</strong><span>virtual pair and tunnelling language · explicitly not the mathematical justification</span></div><div class="route-node primary"><strong>Complete scoped result</strong><span>all ten physical routes assembled without erasing their qualifications</span></div></div>
+          <figcaption id="route-caption">Figure 1. Direct route structure. Species and rotation branch from thermality; evaporation branches from back-reaction; p. 203 thermodynamics branches from thermality without absorbing the later back-reaction calculation; the heuristic pair picture is independent.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>What Lean preserves</th></tr></thead><tbody>
+          <tr><td>Semiclassical setup to curvature-controlled result</td><td><span class="status deferred">deferred calculation</span></td><td>Frequency-splitting and local energy-density estimates are explicit inputs to a checked composition.</td></tr>
+          <tr><td>Bogoliubov data to emitted particles</td><td><span class="status interpretation">interpretive inference</span></td><td>Positive represented occupation is calculated; its particle meaning is supplied separately.</td></tr>
+          <tr><td>Horizon ray tracing to thermal emission</td><td><span class="status deferred">deferred calculation</span></td><td>The selected last-escaping trace, logarithmic phase, and high-frequency late packet are retained before Fourier continuation, greybody weighting, and the thermal factor are supplied as outputs.</td></tr>
+          <tr><td>Thermality to species extensions</td><td><span class="status deferred">deferred calculation</span></td><td>Statistics and rest-mass changes are recalculated rather than inferred from scalar thermality alone.</td></tr>
+          <tr><td>Thermality to rotating charged emission</td><td><span class="status imported">imported setup + deferred calculation</span></td><td>The charged Kerr regime and classical first law are imported before the shifted-spectrum calculation.</td></tr>
+          <tr><td>Virtual-pair picture</td><td><span class="status interpretation">author picture + qualification</span></td><td>The picture is offered and simultaneously marked as non-derivational.</td></tr>
+          <tr><td>Thermal spectrum to horizon back-reaction</td><td><span class="status deferred">renormalized-flux calculation</span></td><td>Conservation and admissible renormalization control only the integrated flux conclusion.</td></tr>
+          <tr><td>Back-reaction to evaporation</td><td><span class="status approximation">controlled approximation</span></td><td>The quasi-stationary sequence requires mass large compared with Planck mass and ends at classical breakdown.</td></tr>
+          <tr><td>Thermal emission to generalized entropy nondecrease</td><td><span class="status interpretation">imported + interpretive + bridges</span></td><td>Mechanical analogies, entropy bookkeeping, compensation, and the final conclusion bridge all remain visible.</td></tr>
+          <tr><td>Planck-scale regime to disappearance</td><td><span class="status open">open + expected + interpretive</span></td><td>Disappearance and the baryon speculation are qualified assessments, not calculated dynamics.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="semiclassical">
+        <div class="section-head"><span class="section-number">02</span><h2>The approximation is controlled by curvature, not by a globally sharp particle concept</h2></div>
+        <p class="lead">The setup treats the metric classically and the matter field quantum mechanically. The field obeys a covariant wave equation, the metric is sourced by expected stress-energy, exterior curvature is below the Planck scale, and any high-curvature region is hidden by the event horizon.</p>
+        <p>The calculation makes a deliberately asymmetric statement about observables. At short wavelength the positive- versus negative-frequency split is approximately unique; at long wavelength local particle number remains ambiguous. What is controlled is the ambiguity in local energy density relative to curvature, sufficient for semiclassical validity outside the Planck region.</p>
+
+        <div class="equation" id="eq-semiclassical">
+          classical geometry + quantum matter + sub-Planck exterior curvature
+          <br>
+          + curvature-relative ambiguity estimates
+          → reliable semiclassical approximation outside the Planck region.
+          <span class="condition">local particle number need not be unambiguous at long wavelength</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Curvature-scale control</span><span class="status deduction">checked composition</span></div><p>Given the complete setup and the named calculation, the theorem returns all four components of the semiclassical result, including the retained long-wavelength ambiguity.</p><span class="source-anchor"><code>curvature_scale_controls_the_semiclassical_approximation</code> · Section 1, journal pages 199–201</span></div>
+      </section>
+
+      <section id="creation">
+        <div class="section-head"><span class="section-number">03</span><h2>Formation history, negative-frequency mixing, and interpretation are all necessary</h2></div>
+        <p class="lead">The collapse route assumes an asymptotically flat past, formation of a Schwarzschild black hole, complete field data on past null infinity, positive-frequency incoming and outgoing modes at their respective infinities, a complete exterior horizon-plus-outgoing basis, and the incoming vacuum. The stationary final geometry does not replace this collapse history.</p>
+        <p>A selected outgoing mode is expanded in the incoming basis. The calculation retains a nonzero negative-frequency Bogoliubov row, represents the outgoing number expectation by a selected occupation, and identifies that occupation with the norm of the selected mixing data. The final step from positive occupation to emitted particles is a separate proposition.</p>
+
+        <div class="equation" id="eq-creation">
+          outgoing mode = positive-frequency part + negative-frequency part,
+          <br>
+          represented occupation = norm-squared of the selected negative-frequency row,
+          <br>
+          nonzero row → positive occupation,
+          <br>
+          positive represented occupation + particle interpretation
+          → particles at future null infinity.
+          <span class="condition">the expansion alone is insufficient</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Collapse–Bogoliubov particle creation</span><span class="status interpretation">calculation + interpretation</span></div><p>The proof composes expansion, nonzero mixing, number representation, norm equality, calculated positivity, and the explicit future-null-infinity interpretation.</p><span class="source-anchor"><code>collapse_bogoliubov_mixing_creates_outgoing_particles</code> · equations (2.3)–(2.10), journal pages 206–207</span></div>
+      </section>
+
+      <section id="thermal">
+        <div class="section-head"><span class="section-number">04</span><h2>Exponential horizon kinematics turns creation into universal late-time thermality</h2></div>
+        <p class="lead">Particle creation is only the entrance condition. The thermal route selects one backward ray trace, requires its last escaping advanced time, retains the exponential affine-retarded relation and the resulting logarithmic phase before that escape, and carries the selected outgoing mode through the collapse by geometric optics. It separately selects a late-time wave packet built from that mode and dominated by high incoming frequencies.</p>
+        <p>The deferred calculation Fourier-continues the same selected ray trace, relates its positive- and negative-frequency pieces, identifies the greybody factor with the absorption fraction, produces the bosonic thermal factor, fixes the temperature by surface gravity, and shows that the late-time result is independent of collapse details.</p>
+
+        <div class="equation" id="eq-thermal">
+          λ = −C exp(−κu),
+          <br>
+          phase(v) = −(ω/κ)[log(v<sub>0</sub>−v) − log D − log C] for v &lt; v<sub>0</sub>,
+          <br>
+          traced mode(v) = 0 for v &gt; v<sub>0</sub>,
+          <br>
+          selected last-escaping backward trace
+          + selected high-frequency late packet
+          + Fourier continuation
+          → absorption fraction × bosonic thermal factor,
+          <br>
+          T<sub>H</sub> = surface gravity / (2π).
+          <span class="condition">late-time spectrum independent of collapse details; greybody transmission retained</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Selected trace and packet are retained</span><span class="status deduction">logical retention</span></div><p>The setup does not compress horizon kinematics into a slogan: it retains the selected last-escaping ray trace, the printed scalar package, and the selected high-frequency late packet before any Fourier calculation is invoked. Checked consequences certify that the logarithm argument is positive, the affine parameter stays negative, and the traced mode vanishes after the last escape.</p><span class="source-anchor"><code>thermal_setup_retains_horizon_ray_trace_and_late_packet</code> · <code>horizon_ray_tracing_setup_retains_printed_formula_package</code> · <code>selected_log_argument_is_positive</code> · <code>equation_two_sixteen_keeps_affine_parameter_negative</code> · <code>equation_two_eighteen_vanishes_after_last_escape</code> · equations (2.16)–(2.22), journal pages 208–210</span></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Universal late-time thermality</span><span class="status deferred">ray tracing + Fourier calculation</span></div><p>The theorem Fourier-continues that selected trace and returns Fourier mixing, absorption-fraction greybody weighting, bosonic thermality, the surface-gravity temperature, and collapse-detail independence as one result. The calculation exposes both the final equations (2.28)–(2.29) and the complete selected equations (2.16)–(2.29) package.</p><span class="source-anchor"><code>thermal_calculation_retains_equations_two_twenty_eight_and_twenty_nine</code> · <code>thermal_calculation_retains_complete_ray_trace_and_thermal_formula</code> · <code>horizon_ray_tracing_gives_universal_late_time_thermality</code> · equations (2.16)–(2.29), journal pages 208–213</span></div>
+        <div class="logic-note"><h3>Domains do not replace formulas or the packet calculation</h3><p>One reduced countermodel keeps positive frequency, surface gravity, affine/phase scales, pre-escape ordering, and post-escape support while falsifying the affine formula. A second retains the exact exponential trace but has zero packet width and no high incoming frequency. A third keeps the physical thermal/greybody domain while falsifying the coefficient ratio and Bose occupation. These prevent horizon kinematics or domain conditions alone from supplying the source formulas or packet step.</p><span class="source-anchor"><code>named_horizon_ray_trace_does_not_supply_printed_formulas</code> · <code>exponential_horizon_ray_trace_does_not_supply_late_time_wave_packet</code> · <code>named_thermal_factor_does_not_supply_equations_two_twenty_eight_and_twenty_nine</code></span></div>
+      </section>
+
+      <section id="extensions">
+        <div class="section-head"><span class="section-number">05</span><h2>Statistics, rest mass, rotation, and charge change the spectrum in distinct ways</h2></div>
+        <h3>Field species and rest mass</h3>
+        <p class="lead">The species setup classifies the scalar, photon, and graviton as Bose species, the neutrino as Fermi, and a selected massive field as massive. A new asymptotic calculation—not scalar thermality by itself—extends the result.</p>
+        <div class="equation" id="eq-species">
+          common electromagnetic and gravitational asymptotics
+          + Fermi denominator-sign change
+          + well-defined massive asymptotic states
+          → thermal photon, graviton, and neutrino emission,
+          <br>
+          with massive emission suppressed below rest mass.
+          <span class="condition">Bose, Fermi, and massive cases remain separate predicates</span>
+          <span class="eqno">(4)</span>
+        </div>
+        <div class="theorem-box"><div class="theorem-title"><span>Spin, statistics, and mass extension</span><span class="status deferred">species calculation</span></div><p>The result includes the shared bosonic asymptotics, fermionic sign change, massive-state condition, suppression, and thermal emission of all three massless species.</p><span class="source-anchor"><code>spin_statistics_and_rest_mass_extend_the_thermal_result</code> · Section 2, journal pages 211–212</span></div>
+
+        <h3>Rotating and charged black holes</h3>
+        <p>The second extension replaces the final Schwarzschild state by a rotating charged regime and imports the classical black-hole first law. The horizon frequency receives angular-velocity and electrostatic-potential shifts. Bosonic weak-energy reasoning gives superradiance, whereas positive fermionic probability flux excludes it.</p>
+        <div class="equation" id="eq-rotation">
+          horizon frequency = asymptotic frequency
+          − angular-velocity shift − electrostatic-potential shift,
+          <br>
+          shifted thermal spectrum → emission of angular momentum and charge.
+          <span class="condition">bosons superradiate; fermions do not in the encoded route</span>
+          <span class="eqno">(5)</span>
+        </div>
+        <div class="theorem-box"><div class="theorem-title"><span>Angular-momentum and charge shift</span><span class="status imported">first-law setup + spectral calculation</span></div><p>The theorem retains both horizon-frequency shifts, the chemical-potential-shifted spectrum, the statistics-dependent superradiance distinction, and spin or charge loss.</p><span class="source-anchor"><code>angular_momentum_and_charge_shift_the_emission_spectrum</code> · equations (3.1)–(3.8), journal pages 213–215</span></div>
+
+        <div class="logic-note"><h3>The pair picture is explanatory imagery, not a substitute calculation</h3><p>A virtual positive–negative energy pair and tunnelling picture is offered, but the formal conclusion includes the statement that it is not the mathematical justification. The Section 2 mode calculation remains the derivation.</p><span class="source-anchor"><code>virtual_pair_tunnelling_is_a_heuristic_picture_not_the_derivation</code> · journal page 202</span></div>
+      </section>
+
+      <section id="backreaction">
+        <div class="section-head"><span class="section-number">06</span><h2>Conserved integrated flux fixes the horizon balance without fixing the local stress tensor</h2></div>
+        <p class="lead">The back-reaction route consumes the certified thermal result and combines it with local regularity assumptions for a freely falling observer and an admissible renormalization: conserved, stationary in the final region, agreeing with normal ordering near future infinity, and regular at the horizon.</p>
+        <p>The calculation is global. Particle creation is not localized at the collapse. Integrated flux through an exterior surface is independent of the admissible renormalization, the outward flux equals the thermal emission, conservation supplies a negative inward balance, and that inward flux decreases the horizon area.</p>
+
+        <div class="equation" id="eq-backreaction">
+          positive outward thermal flux
+          + conserved integrated stress-energy balance
+          → negative inward horizon flux
+          → decreasing horizon area.
+          <span class="condition">integrated flux is controlled; the local renormalized stress tensor is not thereby fixed</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Renormalized back-reaction</span><span class="status deferred">conserved integrated-flux calculation</span></div><p>The result is explicitly global and carries the admissible-renormalization independence, outward thermal identification, negative balance, and area decrease.</p><span class="source-anchor"><code>conserved_integrated_flux_gives_negative_horizon_energy</code> · equations (4.1)–(4.10), journal pages 216–219</span></div>
+      </section>
+
+      <section id="evaporation">
+        <div class="section-head"><span class="section-number">07</span><h2>Evaporation is controlled only while the hole is large compared with the Planck mass</h2></div>
+        <p class="lead">The approximation begins with the back-reaction result and a black-hole mass large compared with the Planck mass. Evaporation is then slow compared with the light-crossing time, so the history may be treated as a quasi-stationary sequence.</p>
+        <p>Positive outward flux decreases the mass; decreasing mass raises the temperature; higher temperature raises the emission rate. The encoded lifetime estimate scales cubically with mass, and the corresponding primordial threshold would already have evaporated. The same calculation explicitly marks the point where the classical metric description fails.</p>
+
+        <div class="equation" id="eq-evaporation">
+          M ≫ Planck mass
+          → slow quasi-stationary mass loss,
+          <br>
+          decreasing M → increasing T<sub>H</sub> → increasing emission rate,
+          <br>
+          lifetime ∝ M<sup>3</sup>, until classical geometry breaks down near Planck mass.
+          <span class="condition">controlled large-mass approximation; no Planck-regime continuation</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Quasi-stationary evaporation</span><span class="status approximation">controlled approximation + deferred calculation</span></div><p>The theorem reaches Planck-scale breakdown, not through it. Its conclusion includes slow evolution, feedback, lifetime scaling, the primordial threshold, and the failure boundary.</p><span class="source-anchor"><code>quasi_stationary_backreaction_drives_evaporation_to_planck_breakdown</code> · journal pages 201–203 and 219</span></div>
+      </section>
+
+      <section id="thermodynamics">
+        <div class="section-head"><span class="section-number">08</span><h2>Thermal radiation completes the thermodynamic analogy only through explicit entropy bookkeeping</h2></div>
+        <p class="lead">This route depends directly on thermality, not on the later renormalized back-reaction calculation. It imports the analogy between the mechanical and thermodynamic first laws and between classical area increase and the second law. It also selects a black-hole process with defined exterior and black-hole entropy accounts, exchange across the horizon, and negligible statistical fluctuations.</p>
+        <p>The interpretation says that steady emission is needed for the generalized second law, identifies one quarter of horizon area as black-hole entropy, and calculates the compensating exterior entropy. The shared compensation adapter first rebuilds Hawking's local thermodynamic setup from shared process, entropy-account, horizon-exchange, and fluctuation facts plus the paper-local mechanical and area-law analogies. That statement must still be translated into the shared compensation inequality, and the resulting shared nondecrease must be translated back into the paper-local generalized-second-law conclusion.</p>
+
+        <div class="equation" id="eq-entropy">
+          thermal emission + negative horizon-energy balance
+          + defined entropy accounts + negligible fluctuations
+          <br>
+          + compensation bridge
+          → ΔS<sub>outside</sub> + ΔS<sub>black hole</sub> ≥ 0,
+          <br>
+          with S<sub>black hole</sub> identified as one quarter of horizon area.
+          <span class="condition">the final paper-local law also requires the explicit conclusion bridge</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Black-hole entropy and generalized second law</span><span class="status interpretation">imported analogies + interpretation + two bridges</span></div><p>The theorem returns steady emission's role, the area-quarter entropy assignment, thermal entropy compensation, and generalized entropy nondecrease. None is silently identified with another.</p><span class="source-anchor"><code>thermal_emission_supports_black_hole_entropy_and_generalized_second_law</code> · journal page 203</span></div>
+      </section>
+
+      <section id="endpoint">
+        <div class="section-head"><span class="section-number">09</span><h2>The formal argument stops at Planck breakdown and records only a qualified endpoint expectation</h2></div>
+        <p class="lead">The endpoint route consumes the certified evaporation result and adds the local condition excluding a negative-mass naked-singularity endpoint. From there, an author expectation proposes disappearance and speculates that primordial black-hole disappearance might convert baryon rest energy into radiation. Lean retains those statements only under the open setup.</p>
+
+        <div class="equation" id="eq-endpoint">
+          quasi-stationary evaporation to Planck breakdown
+          + exclusion of a negative-mass naked-singularity endpoint
+          + author expectation
+          → qualified disappearance assessment and baryon-to-photon speculation.
+          <span class="condition">not a microscopic endpoint calculation</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Qualified Planck-scale endpoint</span><span class="status open">open obligation + expectation + interpretation</span></div><p>The theorem applies the stated expectation to the endpoint setup. It does not strengthen the expectation into a derived physical mechanism.</p><span class="source-anchor"><code>planck_scale_endpoint_remains_a_qualified_expectation</code> · journal page 219</span></div>
+
+        <h3>Six formal separations delimit what the paper does not establish</h3>
+        <p>A normalized zero-beta expansion does not establish creation; a stationary final metric does not supply collapse mixing; a balanced positive/negative-energy pair picture does not supply the Bose calculation; two distinct local stress distributions can share the same outgoing integrated flux; large-mass slow evaporation does not control Planckian endpoint curvature; and positive thermal emission alone does not ensure nonnegative exterior-plus-hole entropy change.</p>
+
+        <div class="equation" id="eq-complete">
+          ten qualified physical results
+          → one complete scoped result,
+          <br>
+          without converting interpretations, approximations, open obligations, or expectations into calculations.
+          <span class="condition">logical assembly only</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Complete scoped paper result</span><span class="status deduction">ten-part checked conjunction</span></div><p>The final theorem conjoins semiclassical validity, creation, thermality, both spectrum extensions, the heuristic qualification, back-reaction, evaporation, thermodynamics, and endpoint assessment.</p><span class="source-anchor"><code>independent_routes_establish_complete_scoped_result</code></span></div>
+      </section>
+
+      <section id="shared">
+        <div class="section-head"><span class="section-number">10</span><h2>Two reusable frameworks expose where model calculation ends and world-directed interpretation begins</h2></div>
+        <table><caption class="table-caption">Shared semantic adapters</caption><thead><tr><th>Adapter</th><th>Paper-local realization</th><th>Additional boundary</th></tr></thead><tbody>
+          <tr><td>Bogoliubov particle production</td><td>Incoming vacuum, mode expansion, nonzero mixing, number representation, mixing norm, positivity, particle interpretation, an ordinary structural explanation, and a source-sensitive explanation carrying Hawking's typed asymptotic beta-row derivation</td><td>The incoming-vacuum setup and a separate grounding proposition connect every selected-model claim to the Hawking theory and collapse spacetime. The later ray trace, thermal spectrum, greybody factor, and evaporation route are absent from the source-sensitive shared theorem.</td></tr>
+          <tr><td>Generalized entropy balance</td><td>Selected thermodynamic process, two entropy accounts, horizon exchange, negligible fluctuations, compensation inequality, and a source-sensitive explanation carrying Hawking's typed steady-emission derivation</td><td>Exact selection plus the inhabited thermodynamic setup grounds the model before compensation. The typed source reconstructs semiclassical mode mixing, ray-traced thermality, temperature, quarter-area entropy, and compensation; the heuristic pair picture is absent.</td></tr>
+        </tbody></table>
+
+        <div class="equation" id="eq-shared">
+          exact selected Bogoliubov model + collapse inputs + particle interpretation
+          → established shared particle production,
+          <br>
+          complete selected mode-mixing route
+          → structural explanation of vacuum-to-outgoing-particle production,
+          <br>
+          realized asymptotic beta-row source + complete selected mode-mixing route
+          → source-sensitive structural explanation,
+          <br>
+          exact selected entropy model + thermodynamic setup + compensation bridge
+          → established shared entropy balance,
+          <br>
+          realized steady-emission/temperature/area-entropy source + complete compensation route
+          → source-sensitive structural explanation of generalized nondecrease,
+          <br>
+          model grounding → every shared claim transfers to theory and represented world.
+          <span class="condition">calculation, interpretation, and grounding remain distinct layers</span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Shared particle-production realization</span><span class="status deduction">model realization + source-sensitive structural explanation + setup-bounded grounding</span></div><p>The adapter preserves Hawking's selected state, modes, number operator, beta row, and occupation. Its ordinary structural explanation keeps the beta-row mixing and norm calculation in the constraint while placing the incoming vacuum, represented positive occupation, and emitted particles in a distinct phenomenon. The stronger source-sensitive explanation additionally requires <code>asymptoticModeExpansionVacuumAndBetaRowOccupation</code> through <code>HawkingBogoliubovParticleProductionDerivationObtains</code>. It stops at equations (2.5)-(2.10): backward ray tracing, late packets, thermality, greybody factors, and evaporation remain separate. A common completed endpoint cannot reconstruct this derivation. A separate bridge reaches description-relative particle content, while grounding requires the actual incoming vacuum and an explicit theory/world premise.</p><span class="source-anchor"><code>hawking_collapse_route_realizes_shared_particle_production</code> · <code>hawking_inputs_realize_structural_bogoliubov_particle_production_explanation</code> · <code>hawking_inputs_realize_source_structural_bogoliubov_particle_production_explanation</code> · <code>hawking_shared_production_realizes_description_relative_particle_content</code> · <code>hawking_collapse_route_establishes_grounded_particle_production</code></span></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Shared generalized-entropy realization</span><span class="status deduction">source-sensitive explanation + output-led balance + setup-bounded grounding</span></div><p>The endpoint stores the selected setup, compensation, and total nondecrease directly and realizes the nonvacuous statistical second-law foundation. The stronger theorem requires <code>steadyThermalEmissionTemperatureAreaEntropyCompensation</code>, reconstructing the semiclassical, Bogoliubov, ray-tracing, thermal, temperature, area-entropy, and compensation chain before invoking the shared source theorem. It excludes the heuristic pair picture as a derivational premise. Grounding remains pre-compensation and the paper-local conclusion remains mediated by its conclusion bridge.</p><span class="source-anchor"><code>hawking_source_derivation_exposes_steady_thermal_result</code> · <code>hawking_source_derivation_makes_shared_generalized_entropy_route_applicable</code> · <code>hawking_source_derivation_realizes_source_structural_generalized_entropy_balance_explanation</code> · <code>hawking_source_derivation_exposes_thermal_and_thermodynamic_results</code> · <code>hawking_thermodynamic_route_establishes_grounded_entropy_balance</code></span></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-semiclassical" data-concept-definition><h3>Semiclassical validity</h3><p>Classical geometry with quantum matter, reliable outside hidden Planck-curvature regions under explicit ambiguity estimates.</p><span class="source-anchor"><code>SemiclassicalResult</code></span></article>
+          <article class="concept-entry" id="concept-bogoliubov" data-concept-definition><h3>Bogoliubov mixing</h3><p>An outgoing mode's expansion in the incoming basis, with a selected nonzero negative-frequency component.</p><span class="source-anchor"><code>BogoliubovCalculation</code></span></article>
+          <article class="concept-entry" id="concept-creation" data-concept-definition><h3>Particle-creation interpretation</h3><p>The bridge from positive represented outgoing occupation to particles emitted at future null infinity.</p><span class="source-anchor"><code>ParticleInterpretation</code></span></article>
+          <article class="concept-entry" id="concept-thermal" data-concept-definition><h3>Late-time thermality</h3><p>Greybody-weighted bosonic thermal emission at surface gravity over two pi, independent of collapse details.</p><span class="source-anchor"><code>ThermalResult</code></span></article>
+          <article class="concept-entry" id="concept-species" data-concept-definition><h3>Species extension</h3><p>Bose and Fermi emission together with suppression of massive emission below rest mass.</p><span class="source-anchor"><code>SpeciesResult</code></span></article>
+          <article class="concept-entry" id="concept-rotation" data-concept-definition><h3>Rotating charged spectrum</h3><p>Angular-velocity and electrostatic-potential shifts, with bosonic but not fermionic superradiance.</p><span class="source-anchor"><code>RotationChargeResult</code></span></article>
+          <article class="concept-entry" id="concept-heuristic" data-concept-definition><h3>Heuristic pair picture</h3><p>Virtual-pair and tunnelling language explicitly separated from the mathematical derivation.</p><span class="source-anchor"><code>HeuristicPictureResult</code></span></article>
+          <article class="concept-entry" id="concept-backreaction" data-concept-definition><h3>Renormalized back-reaction</h3><p>Conserved integrated flux balancing outward thermal energy by negative inward horizon energy.</p><span class="source-anchor"><code>BackreactionResult</code></span></article>
+          <article class="concept-entry" id="concept-evaporation" data-concept-definition><h3>Quasi-stationary evaporation</h3><p>Controlled large-mass evolution through rising temperature and emission rate up to Planck breakdown.</p><span class="source-anchor"><code>EvaporationResult</code></span></article>
+          <article class="concept-entry" id="concept-entropy" data-concept-definition><h3>Generalized entropy balance</h3><p>Nondecrease of exterior plus black-hole entropy after explicit compensation and conclusion bridges.</p><span class="source-anchor"><code>ThermodynamicResult</code></span></article>
+          <article class="concept-entry" id="concept-endpoint" data-concept-definition><h3>Qualified endpoint</h3><p>Expected disappearance and baryon-to-photon speculation retained beyond an open Planck-regime obligation.</p><span class="source-anchor"><code>EndpointAssessment</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory–world grounding</h3><p>Separate assumptions transporting selected-model claims to the paper's theory and represented spacetime or process.</p><span class="source-anchor"><code>BogoliubovProductionGrounding</code> · <code>GeneralizedEntropyGrounding</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, formal separations, and provenance</h2></div>
+        <p>The source map declares eleven routes and thirty-seven claims. Coverage interprets every atom, certifies every route under its explicit direct and transitive dependencies, and proves semantic realization exhaustive. The emission-to-outgoing-nonvacuum bridge remains a local interpretation premise; only the description-relative conclusion consumes certified creation.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependency</th><th>Output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Semiclassical validity</td><td>—</td><td>Curvature-controlled approximation</td><td><span class="status deferred">deferred calculation</span></td></tr>
+          <tr><td>Collapse Bogoliubov creation</td><td>Semiclassical validity</td><td>Particles at future null infinity</td><td><span class="status interpretation">calculation + interpretation</span></td></tr>
+          <tr><td>Late-time thermality</td><td>Collapse creation</td><td>Universal greybody thermal spectrum</td><td><span class="status deferred">ray-tracing calculation</span></td></tr>
+          <tr><td>Spin and mass extensions</td><td>Late-time thermality</td><td>Bose, Fermi, and massive-field results</td><td><span class="status deferred">species calculation</span></td></tr>
+          <tr><td>Angular momentum and charge</td><td>Late-time thermality</td><td>Shifted spectrum and spin or charge loss</td><td><span class="status imported">imported setup + calculation</span></td></tr>
+          <tr><td>Heuristic pair picture</td><td>—</td><td>Explicitly non-derivational picture</td><td><span class="status interpretation">expectation + qualification</span></td></tr>
+          <tr><td>Renormalized back-reaction</td><td>Late-time thermality</td><td>Negative horizon energy and area decrease</td><td><span class="status deferred">integrated-flux calculation</span></td></tr>
+          <tr><td>Quasi-stationary evaporation</td><td>Renormalized back-reaction</td><td>Evaporation to Planck breakdown</td><td><span class="status approximation">controlled approximation</span></td></tr>
+          <tr><td>Black-hole thermodynamics</td><td>Thermality</td><td>Area entropy and generalized nondecrease</td><td><span class="status interpretation">imported + interpretive</span></td></tr>
+          <tr><td>Qualified endpoint</td><td>Quasi-stationary evaporation</td><td>Qualified disappearance assessment</td><td><span class="status open">open + expected + interpretive</span></td></tr>
+          <tr><td>Complete scoped result</td><td>All ten physical routes</td><td>Full qualified conjunction</td><td><span class="status deduction">logical assembly</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Semiclassical validity · <code>semiclassical_validity_route_is_semantically_realized</code></summary><div>Certifies setup, deferred ambiguity calculation, and curvature-scale result as an independent route.</div></details>
+        <details><summary>Collapse creation · <code>collapse_bogoliubov_route_is_semantically_realized</code></summary><div>Extracts the semiclassical result from its certificate, combines it with local collapse data, preserves the separate particle interpretation, and keeps the emission-to-nonvacuum bridge local before applying it to certified creation.</div></details>
+        <details><summary>Late-time thermality · <code>late_time_thermality_route_is_semantically_realized</code></summary><div>Extracts particle creation from the collapse certificate, then certifies the selected last-escaping trace, logarithmic phase, selected high-frequency late packet, Fourier calculation, and thermal output.</div></details>
+        <details><summary>Species extension · <code>spin_mass_extensions_route_is_semantically_realized</code></summary><div>Extracts the certified thermal result and combines it with local Bose, Fermi, and massive-field premises.</div></details>
+        <details><summary>Rotation and charge · <code>angular_momentum_charge_route_is_semantically_realized</code></summary><div>Extracts the certified thermal result before applying local Kerr-Newman setup, shifted-spectrum calculation, and superradiance distinction.</div></details>
+        <details><summary>Heuristic picture · <code>heuristic_pair_picture_route_is_semantically_realized</code></summary><div>Independently certifies both the offered picture and its non-derivational qualification.</div></details>
+        <details><summary>Back-reaction · <code>renormalized_backreaction_route_is_semantically_realized</code></summary><div>Extracts the certified thermal result, then certifies global creation, renormalization-independent integrated flux, negative inward balance, and area decrease.</div></details>
+        <details><summary>Evaporation · <code>quasi_stationary_evaporation_route_is_semantically_realized</code></summary><div>Extracts certified back-reaction before applying the controlled large-mass approximation, feedback, lifetime estimate, and Planck boundary.</div></details>
+        <details><summary>Thermodynamics · <code>black_hole_thermodynamics_route_is_semantically_realized</code></summary><div>Extracts the thermal result together with local mechanical and entropy-account premises, interpretation, and both entropy bridges; the later back-reaction certificate remains with evaporation.</div></details>
+        <details><summary>Endpoint · <code>qualified_endpoint_route_is_semantically_realized</code></summary><div>Extracts certified evaporation, preserves the open local setup and expectation, and certifies only the qualified assessment.</div></details>
+        <details><summary>Complete result · <code>complete_scoped_result_route_is_semantically_realized</code></summary><div>Consumes all ten physical route certificates and certifies their complete conjunction.</div></details>
+
+        <h3>Selected formal non-implications</h3>
+        <p>The summary counts the independent Lean fidelity inventory. This table illustrates selected paper-local or shared-framework witnesses; it does not define that inventory.</p>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Incoming vacuum with zero beta and represented occupation</td><td>Particle creation</td><td><code>a_bogoliubov_expansion_does_not_by_itself_establish_creation</code></td></tr>
+          <tr><td>A stationary final metric</td><td>Collapse mixing</td><td><code>stationary_final_geometry_does_not_remove_the_collapse_route</code></td></tr>
+          <tr><td>Positive ray domain and post-escape support</td><td>The printed equations (2.16)–(2.18)</td><td><code>named_horizon_ray_trace_does_not_supply_printed_formulas</code></td></tr>
+          <tr><td>An exact exponential horizon ray trace</td><td>A positive-width high-frequency wave packet</td><td><code>exponential_horizon_ray_trace_does_not_supply_late_time_wave_packet</code></td></tr>
+          <tr><td>Physical coefficient/greybody/occupation domain</td><td>The printed equations (2.28)–(2.29)</td><td><code>named_thermal_factor_does_not_supply_equations_two_twenty_eight_and_twenty_nine</code></td></tr>
+          <tr><td>Balanced positive/negative-energy pair picture</td><td>The thermal calculation</td><td><code>the_heuristic_pair_picture_does_not_supply_the_thermal_calculation</code></td></tr>
+          <tr><td>Two local stress distributions with the same outgoing flux</td><td>A unique local stress tensor</td><td><code>outgoing_thermal_flux_does_not_by_itself_fix_local_stress_energy</code></td></tr>
+          <tr><td>Large-mass, slow quasi-stationary evaporation</td><td>The Planck-scale endpoint</td><td><code>quasi_stationary_evaporation_does_not_determine_the_planck_endpoint</code></td></tr>
+          <tr><td>Positive thermal emission with negative total entropy change</td><td>The generalized second law</td><td><code>thermal_emission_does_not_by_itself_prove_the_generalized_second_law</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify graph structure. <code>routes_have_exact_predecessor_graph</code>, <code>local_setup_steps_do_not_claim_unearned_predecessors</code>, <code>dependent_steps_name_inherited_outputs</code>, and <code>dependent_routes_consume_certified_predecessor_outputs</code> pin the source-shaped graph, keep the interpretation bridge local, and require dependent calculations to name and consume certified outputs. <code>every_source_claim_has_semantics</code> covers all thirty-seven claims, and <code>route_semantic_realization_is_exhaustive</code> covers all eleven routes. Dedicated status theorems preserve interpretive particle creation; expected and interpretive heuristic status; approximate and deferred evaporation status; imported and interpretive thermodynamic status; and the endpoint's open, expected, and interpretive status. <code>thermodynamic_route_keeps_later_backreaction_separate</code> checks that the p. 203 branch consumes thermality while p. 219 back-reaction remains the evaporation input. <code>causal_thermal_chain_depends_on_certified_predecessors</code>, <code>thermal_descendants_depend_on_the_thermal_route</code>, and <code>complete_result_depends_on_every_scoped_branch</code> audit the certified-output dependency graph.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>S. W. Hawking, <em>Particle Creation by Black Holes</em>, Communications in Mathematical Physics 43 (1975), 199–220.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (62)</h3>
+            <p class="identifier-run"><code>selected_log_argument_is_positive</code><span aria-hidden="true"> · </span><code>equation_two_sixteen_keeps_affine_parameter_negative</code><span aria-hidden="true"> · </span><code>equation_two_eighteen_vanishes_after_last_escape</code><span aria-hidden="true"> · </span><code>named_horizon_ray_trace_does_not_supply_printed_formulas</code><span aria-hidden="true"> · </span><code>curvature_scale_controls_the_semiclassical_approximation</code><span aria-hidden="true"> · </span><code>collapse_bogoliubov_mixing_creates_outgoing_particles</code><span aria-hidden="true"> · </span><code>collapse_result_realizes_description_relative_particle_content</code><span aria-hidden="true"> · </span><code>hawking_particle_vacuum_status_is_not_description_invariant</code><span aria-hidden="true"> · </span><code>collapse_result_establishes_particle_content_relativity</code><span aria-hidden="true"> · </span><code>bogoliubov_particle_production_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>collapse_setup_realizes_shared_incoming_vacuum</code><span aria-hidden="true"> · </span><code>collapse_calculation_realizes_shared_mode_mixing</code><span aria-hidden="true"> · </span><code>collapse_calculation_realizes_shared_nonzero_mixing</code><span aria-hidden="true"> · </span><code>collapse_calculation_realizes_shared_number_expectation</code><span aria-hidden="true"> · </span><code>collapse_calculation_realizes_shared_occupation_norm</code><span aria-hidden="true"> · </span><code>collapse_calculation_realizes_shared_positive_occupation</code><span aria-hidden="true"> · </span><code>collapse_interpretation_realizes_shared_particle_interpretation</code><span aria-hidden="true"> · </span><code>hawking_inputs_make_shared_bogoliubov_route_applicable</code><span aria-hidden="true"> · </span><code>hawking_collapse_route_realizes_shared_particle_production</code><span aria-hidden="true"> · </span><code>hawking_collapse_route_exhibits_nonvacuous_shared_particle_production</code><span aria-hidden="true"> · </span><code>hawking_inputs_realize_structural_bogoliubov_particle_production_explanation</code><span aria-hidden="true"> · </span><code>hawking_inputs_realize_source_structural_bogoliubov_particle_production_explanation</code><span aria-hidden="true"> · </span><code>hawking_shared_production_realizes_description_relative_particle_content</code><span aria-hidden="true"> · </span><code>hawking_grounding_establishes_theory_model_grounding</code><span aria-hidden="true"> · </span><code>hawking_collapse_route_establishes_grounded_particle_production</code><span aria-hidden="true"> · </span><code>grounded_hawking_production_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>thermal_setup_retains_horizon_ray_trace_and_late_packet</code><span aria-hidden="true"> · </span><code>horizon_ray_tracing_setup_retains_printed_formula_package</code><span aria-hidden="true"> · </span><code>thermal_calculation_retains_equations_two_twenty_eight_and_twenty_nine</code><span aria-hidden="true"> · </span><code>thermal_calculation_retains_complete_ray_trace_and_thermal_formula</code><span aria-hidden="true"> · </span><code>horizon_ray_tracing_gives_universal_late_time_thermality</code><span aria-hidden="true"> · </span><code>spin_statistics_and_rest_mass_extend_the_thermal_result</code><span aria-hidden="true"> · </span><code>angular_momentum_and_charge_shift_the_emission_spectrum</code><span aria-hidden="true"> · </span><code>virtual_pair_tunnelling_is_a_heuristic_picture_not_the_derivation</code><span aria-hidden="true"> · </span><code>conserved_integrated_flux_gives_negative_horizon_energy</code><span aria-hidden="true"> · </span><code>quasi_stationary_backreaction_drives_evaporation_to_planck_breakdown</code><span aria-hidden="true"> · </span><code>generalized_entropy_balance_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>hawking_source_derivation_exposes_steady_thermal_result</code><span aria-hidden="true"> · </span><code>hawking_thermodynamic_setup_realizes_shared_entropy_setup</code><span aria-hidden="true"> · </span><code>hawking_thermodynamic_setup_realizes_shared_selected_entropy_setup</code><span aria-hidden="true"> · </span><code>hawking_thermal_interpretation_realizes_shared_compensation</code><span aria-hidden="true"> · </span><code>hawking_inputs_make_shared_generalized_entropy_route_applicable</code><span aria-hidden="true"> · </span><code>hawking_source_derivation_makes_shared_generalized_entropy_route_applicable</code><span aria-hidden="true"> · </span><code>hawking_source_derivation_realizes_source_structural_generalized_entropy_balance_explanation</code><span aria-hidden="true"> · </span><code>hawking_thermodynamic_route_establishes_shared_entropy_balance</code><span aria-hidden="true"> · </span><code>hawking_thermodynamic_route_exhibits_nonvacuous_shared_entropy_balance</code><span aria-hidden="true"> · </span><code>hawking_emission_realizes_nonvacuous_statistical_second_law</code><span aria-hidden="true"> · </span><code>hawking_entropy_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>hawking_thermodynamic_route_establishes_grounded_entropy_balance</code><span aria-hidden="true"> · </span><code>grounded_hawking_balance_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>thermal_emission_supports_black_hole_entropy_and_generalized_second_law</code><span aria-hidden="true"> · </span><code>hawking_source_derivation_exposes_thermal_and_thermodynamic_results</code><span aria-hidden="true"> · </span><code>planck_scale_endpoint_remains_a_qualified_expectation</code><span aria-hidden="true"> · </span><code>independent_routes_establish_complete_scoped_result</code><span aria-hidden="true"> · </span><code>named_thermal_factor_does_not_supply_equations_two_twenty_eight_and_twenty_nine</code><span aria-hidden="true"> · </span><code>exponential_horizon_ray_trace_does_not_supply_late_time_wave_packet</code><span aria-hidden="true"> · </span><code>a_bogoliubov_expansion_does_not_by_itself_establish_creation</code><span aria-hidden="true"> · </span><code>stationary_final_geometry_does_not_remove_the_collapse_route</code><span aria-hidden="true"> · </span><code>the_heuristic_pair_picture_does_not_supply_the_thermal_calculation</code><span aria-hidden="true"> · </span><code>outgoing_thermal_flux_does_not_by_itself_fix_local_stress_energy</code><span aria-hidden="true"> · </span><code>quasi_stationary_evaporation_does_not_determine_the_planck_endpoint</code><span aria-hidden="true"> · </span><code>thermal_emission_does_not_by_itself_prove_the_generalized_second_law</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (14)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>semiclassical_validity_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>collapse_bogoliubov_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>late_time_thermality_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>spin_mass_extensions_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>angular_momentum_charge_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>heuristic_pair_picture_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>renormalized_backreaction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>quasi_stationary_evaporation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>black_hole_thermodynamics_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>qualified_endpoint_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_scoped_result_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (22)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>local_setup_steps_do_not_claim_unearned_predecessors</code><span aria-hidden="true"> · </span><code>early_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>late_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>dependent_steps_name_inherited_outputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>creation_result_retains_interpretive_status</code><span aria-hidden="true"> · </span><code>thermal_route_exposes_equations_two_twenty_eight_and_twenty_nine</code><span aria-hidden="true"> · </span><code>thermal_route_exposes_complete_ray_trace_and_thermal_formula</code><span aria-hidden="true"> · </span><code>particle_content_relativity_retains_interpretive_status</code><span aria-hidden="true"> · </span><code>heuristic_result_retains_expected_and_interpretive_status</code><span aria-hidden="true"> · </span><code>evaporation_result_retains_approximate_and_deferred_status</code><span aria-hidden="true"> · </span><code>thermodynamic_result_retains_imported_and_interpretive_status</code><span aria-hidden="true"> · </span><code>thermodynamic_route_keeps_later_backreaction_separate</code><span aria-hidden="true"> · </span><code>causal_thermal_chain_depends_on_certified_predecessors</code><span aria-hidden="true"> · </span><code>thermal_descendants_depend_on_the_thermal_route</code><span aria-hidden="true"> · </span><code>endpoint_assessment_retains_open_expected_and_interpretive_status</code><span aria-hidden="true"> · </span><code>complete_result_depends_on_every_scoped_branch</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (37)</h3>
+            <p class="identifier-run"><code>semiclassicalSetup</code><span aria-hidden="true"> · </span><code>semiclassicalCalculation</code><span aria-hidden="true"> · </span><code>semiclassicalResult</code><span aria-hidden="true"> · </span><code>collapseSetup</code><span aria-hidden="true"> · </span><code>bogoliubovCalculation</code><span aria-hidden="true"> · </span><code>particleInterpretation</code><span aria-hidden="true"> · </span><code>particleCreationResult</code><span aria-hidden="true"> · </span><code>particleContentInterpretation</code><span aria-hidden="true"> · </span><code>particleContentRelativity</code><span aria-hidden="true"> · </span><code>thermalSetup</code><span aria-hidden="true"> · </span><code>thermalCalculation</code><span aria-hidden="true"> · </span><code>thermalFormula</code><span aria-hidden="true"> · </span><code>thermalResult</code><span aria-hidden="true"> · </span><code>speciesSetup</code><span aria-hidden="true"> · </span><code>speciesCalculation</code><span aria-hidden="true"> · </span><code>speciesResult</code><span aria-hidden="true"> · </span><code>rotationChargeSetup</code><span aria-hidden="true"> · </span><code>rotationChargeCalculation</code><span aria-hidden="true"> · </span><code>rotationChargeResult</code><span aria-hidden="true"> · </span><code>heuristicPictureSetup</code><span aria-hidden="true"> · </span><code>heuristicQualification</code><span aria-hidden="true"> · </span><code>heuristicPictureResult</code><span aria-hidden="true"> · </span><code>backreactionSetup</code><span aria-hidden="true"> · </span><code>backreactionCalculation</code><span aria-hidden="true"> · </span><code>backreactionResult</code><span aria-hidden="true"> · </span><code>evaporationSetup</code><span aria-hidden="true"> · </span><code>evaporationCalculation</code><span aria-hidden="true"> · </span><code>evaporationResult</code><span aria-hidden="true"> · </span><code>thermodynamicSetup</code><span aria-hidden="true"> · </span><code>thermodynamicInterpretation</code><span aria-hidden="true"> · </span><code>thermalEntropyCompensationBridge</code><span aria-hidden="true"> · </span><code>sharedGeneralizedEntropyConclusionBridge</code><span aria-hidden="true"> · </span><code>thermodynamicResult</code><span aria-hidden="true"> · </span><code>endpointSetup</code><span aria-hidden="true"> · </span><code>endpointExpectation</code><span aria-hidden="true"> · </span><code>endpointAssessment</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (37)</h3>
+            <p class="identifier-run"><code>semiclassicalSetup</code><span aria-hidden="true"> · </span><code>semiclassicalCalculation</code><span aria-hidden="true"> · </span><code>semiclassicalResult</code><span aria-hidden="true"> · </span><code>collapseSetup</code><span aria-hidden="true"> · </span><code>bogoliubovCalculation</code><span aria-hidden="true"> · </span><code>particleInterpretation</code><span aria-hidden="true"> · </span><code>creationResult</code><span aria-hidden="true"> · </span><code>particleContentInterpretation</code><span aria-hidden="true"> · </span><code>particleContentRelativity</code><span aria-hidden="true"> · </span><code>thermalSetup</code><span aria-hidden="true"> · </span><code>thermalCalculation</code><span aria-hidden="true"> · </span><code>thermalFormula</code><span aria-hidden="true"> · </span><code>thermalResult</code><span aria-hidden="true"> · </span><code>speciesSetup</code><span aria-hidden="true"> · </span><code>speciesCalculation</code><span aria-hidden="true"> · </span><code>speciesResult</code><span aria-hidden="true"> · </span><code>rotationSetup</code><span aria-hidden="true"> · </span><code>rotationCalculation</code><span aria-hidden="true"> · </span><code>rotationResult</code><span aria-hidden="true"> · </span><code>heuristicSetup</code><span aria-hidden="true"> · </span><code>heuristicQualification</code><span aria-hidden="true"> · </span><code>heuristicResult</code><span aria-hidden="true"> · </span><code>backreactionSetup</code><span aria-hidden="true"> · </span><code>backreactionCalculation</code><span aria-hidden="true"> · </span><code>backreactionResult</code><span aria-hidden="true"> · </span><code>evaporationSetup</code><span aria-hidden="true"> · </span><code>evaporationCalculation</code><span aria-hidden="true"> · </span><code>evaporationResult</code><span aria-hidden="true"> · </span><code>thermodynamicSetup</code><span aria-hidden="true"> · </span><code>thermodynamicInterpretation</code><span aria-hidden="true"> · </span><code>thermodynamicCompensationBridge</code><span aria-hidden="true"> · </span><code>thermodynamicConclusionBridge</code><span aria-hidden="true"> · </span><code>thermodynamicResult</code><span aria-hidden="true"> · </span><code>endpointSetup</code><span aria-hidden="true"> · </span><code>endpointExpectation</code><span aria-hidden="true"> · </span><code>endpointAssessment</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (37)</h3>
+            <p class="identifier-run"><code>stateSemiclassicalSetup</code><span aria-hidden="true"> · </span><code>supplySemiclassicalCalculation</code><span aria-hidden="true"> · </span><code>deriveSemiclassicalResult</code><span aria-hidden="true"> · </span><code>stateCollapseSetup</code><span aria-hidden="true"> · </span><code>supplyBogoliubovCalculation</code><span aria-hidden="true"> · </span><code>stateParticleInterpretation</code><span aria-hidden="true"> · </span><code>interpretParticleCreation</code><span aria-hidden="true"> · </span><code>stateParticleContentInterpretation</code><span aria-hidden="true"> · </span><code>deriveParticleContentRelativity</code><span aria-hidden="true"> · </span><code>stateThermalSetup</code><span aria-hidden="true"> · </span><code>supplyThermalCalculation</code><span aria-hidden="true"> · </span><code>deriveThermalFormula</code><span aria-hidden="true"> · </span><code>deriveThermalResult</code><span aria-hidden="true"> · </span><code>stateSpeciesSetup</code><span aria-hidden="true"> · </span><code>supplySpeciesCalculation</code><span aria-hidden="true"> · </span><code>deriveSpeciesResult</code><span aria-hidden="true"> · </span><code>stateRotationSetup</code><span aria-hidden="true"> · </span><code>supplyRotationCalculation</code><span aria-hidden="true"> · </span><code>deriveRotationResult</code><span aria-hidden="true"> · </span><code>stateHeuristicPicture</code><span aria-hidden="true"> · </span><code>stateHeuristicQualification</code><span aria-hidden="true"> · </span><code>qualifyHeuristicPicture</code><span aria-hidden="true"> · </span><code>stateBackreactionSetup</code><span aria-hidden="true"> · </span><code>supplyBackreactionCalculation</code><span aria-hidden="true"> · </span><code>deriveBackreactionResult</code><span aria-hidden="true"> · </span><code>stateEvaporationSetup</code><span aria-hidden="true"> · </span><code>supplyEvaporationCalculation</code><span aria-hidden="true"> · </span><code>deriveEvaporationResult</code><span aria-hidden="true"> · </span><code>stateThermodynamicSetup</code><span aria-hidden="true"> · </span><code>interpretThermodynamics</code><span aria-hidden="true"> · </span><code>supplyThermodynamicCompensationBridge</code><span aria-hidden="true"> · </span><code>supplyThermodynamicConclusionBridge</code><span aria-hidden="true"> · </span><code>deriveThermodynamicResult</code><span aria-hidden="true"> · </span><code>stateEndpointSetup</code><span aria-hidden="true"> · </span><code>stateEndpointExpectation</code><span aria-hidden="true"> · </span><code>deriveEndpointAssessment</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (11)</h3>
+            <p class="identifier-run"><code>semiclassicalValidity</code><span aria-hidden="true"> · </span><code>collapseBogoliubovCreation</code><span aria-hidden="true"> · </span><code>lateTimeThermality</code><span aria-hidden="true"> · </span><code>spinMassExtensions</code><span aria-hidden="true"> · </span><code>angularMomentumAndCharge</code><span aria-hidden="true"> · </span><code>heuristicPairPicture</code><span aria-hidden="true"> · </span><code>renormalizedBackreaction</code><span aria-hidden="true"> · </span><code>quasiStationaryEvaporation</code><span aria-hidden="true"> · </span><code>blackHoleThermodynamics</code><span aria-hidden="true"> · </span><code>qualifiedEndpoint</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (11)</h3>
+            <p class="identifier-run"><code>curvatureScaleSemiclassicalControl</code><span aria-hidden="true"> · </span><code>collapseInOutModeMixing</code><span aria-hidden="true"> · </span><code>horizonRayTracingAndWavePackets</code><span aria-hidden="true"> · </span><code>statisticsAndMassExtension</code><span aria-hidden="true"> · </span><code>kerrNewmanFrequencyShift</code><span aria-hidden="true"> · </span><code>explicitlyHeuristicMechanism</code><span aria-hidden="true"> · </span><code>conservedIntegratedFlux</code><span aria-hidden="true"> · </span><code>quasiStationaryMassLoss</code><span aria-hidden="true"> · </span><code>thermodynamicInterpretation</code><span aria-hidden="true"> · </span><code>planckScaleOpenEndpoint</code><span aria-hidden="true"> · </span><code>completePaperAssessment</code></p>
+          </div>
+        </div>
+      </details>
+          <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="semiclassicalValidity">
+        <h3 data-route-field="identifier"><code>semiclassicalValidity</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>curvatureScaleSemiclassicalControl</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSemiclassicalSetup</code>, <code>supplySemiclassicalCalculation</code>, <code>deriveSemiclassicalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>semiclassicalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="collapseBogoliubovCreation">
+        <h3 data-route-field="identifier"><code>collapseBogoliubovCreation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>collapseInOutModeMixing</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>semiclassicalValidity</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCollapseSetup</code>, <code>supplyBogoliubovCalculation</code>, <code>stateParticleInterpretation</code>, <code>interpretParticleCreation</code>, <code>stateParticleContentInterpretation</code>, <code>deriveParticleContentRelativity</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>creationResult</code>, <code>particleContentInterpretation</code>, <code>particleContentRelativity</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="lateTimeThermality">
+        <h3 data-route-field="identifier"><code>lateTimeThermality</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>horizonRayTracingAndWavePackets</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>collapseBogoliubovCreation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateThermalSetup</code>, <code>supplyThermalCalculation</code>, <code>deriveThermalFormula</code>, <code>deriveThermalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>thermalResult</code>, <code>thermalFormula</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="spinMassExtensions">
+        <h3 data-route-field="identifier"><code>spinMassExtensions</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>statisticsAndMassExtension</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>lateTimeThermality</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSpeciesSetup</code>, <code>supplySpeciesCalculation</code>, <code>deriveSpeciesResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>speciesResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="angularMomentumAndCharge">
+        <h3 data-route-field="identifier"><code>angularMomentumAndCharge</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>kerrNewmanFrequencyShift</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>lateTimeThermality</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRotationSetup</code>, <code>supplyRotationCalculation</code>, <code>deriveRotationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>rotationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="heuristicPairPicture">
+        <h3 data-route-field="identifier"><code>heuristicPairPicture</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>explicitlyHeuristicMechanism</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateHeuristicPicture</code>, <code>stateHeuristicQualification</code>, <code>qualifyHeuristicPicture</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>heuristicResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="renormalizedBackreaction">
+        <h3 data-route-field="identifier"><code>renormalizedBackreaction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conservedIntegratedFlux</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>lateTimeThermality</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateBackreactionSetup</code>, <code>supplyBackreactionCalculation</code>, <code>deriveBackreactionResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>backreactionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="quasiStationaryEvaporation">
+        <h3 data-route-field="identifier"><code>quasiStationaryEvaporation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>quasiStationaryMassLoss</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>renormalizedBackreaction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateEvaporationSetup</code>, <code>supplyEvaporationCalculation</code>, <code>deriveEvaporationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>evaporationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="blackHoleThermodynamics">
+        <h3 data-route-field="identifier"><code>blackHoleThermodynamics</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>thermodynamicInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>lateTimeThermality</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateThermodynamicSetup</code>, <code>interpretThermodynamics</code>, <code>supplyThermodynamicCompensationBridge</code>, <code>supplyThermodynamicConclusionBridge</code>, <code>deriveThermodynamicResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>thermodynamicResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="qualifiedEndpoint">
+        <h3 data-route-field="identifier"><code>qualifiedEndpoint</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>planckScaleOpenEndpoint</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>quasiStationaryEvaporation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateEndpointSetup</code>, <code>stateEndpointExpectation</code>, <code>deriveEndpointAssessment</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>endpointAssessment</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeScopedResult">
+        <h3 data-route-field="identifier"><code>completeScopedResult</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>semiclassicalValidity</code>, <code>collapseBogoliubovCreation</code>, <code>lateTimeThermality</code>, <code>spinMassExtensions</code>, <code>angularMomentumAndCharge</code>, <code>heuristicPairPicture</code>, <code>renormalizedBackreaction</code>, <code>quasiStationaryEvaporation</code>, <code>blackHoleThermodynamics</code>, <code>qualifiedEndpoint</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving eleven routes, thirty-seven claims, collapse-dependent creation, selected last-escaping ray tracing, the equations (2.16)–(2.18) scalar package, high-frequency late packets, universal late-time thermality, two spectrum extensions, heuristic separation, integrated-flux back-reaction, controlled evaporation, bridged thermodynamics, the open endpoint, nine formal non-implications, eight dependency audits, and two grounded shared models.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Hawking1975.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Hawking1975/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Hawking1975/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-semiclassical","label":"Regime: semiclassical validity","terms":["semiclassical validity","semiclassical approximation","sub-Planck exterior curvature","curvature-controlled reliability"]},
+      {"target":"concept-bogoliubov","label":"Calculation: Bogoliubov mixing","terms":["Bogoliubov mixing","Bogoliubov expansion","negative-frequency mixing","negative-frequency row"]},
+      {"target":"concept-creation","label":"Interpretation: particle creation","terms":["particle-creation interpretation","particles at future null infinity","positive represented occupation"]},
+      {"target":"concept-thermal","label":"Spectrum: late-time thermality","terms":["late-time thermality","greybody thermal spectrum","surface gravity over two pi","collapse-detail independence"]},
+      {"target":"concept-species","label":"Extension: species","terms":["species extension","Bose and Fermi emission","massive suppression"]},
+      {"target":"concept-rotation","label":"Extension: rotation and charge","terms":["rotating charged spectrum","horizon-frequency shifts","bosonic superradiance","Kerr–Newman"]},
+      {"target":"concept-heuristic","label":"Picture: heuristic pairs","terms":["heuristic pair picture","virtual-pair picture","tunnelling picture"]},
+      {"target":"concept-backreaction","label":"Flux: back-reaction","terms":["renormalized back-reaction","negative inward horizon flux","conserved integrated flux"]},
+      {"target":"concept-evaporation","label":"Approximation: evaporation","terms":["quasi-stationary evaporation","large-mass approximation","Planck breakdown"]},
+      {"target":"concept-entropy","label":"Thermodynamics: entropy balance","terms":["generalized entropy balance","generalized entropy nondecrease","area-quarter entropy","entropy compensation"]},
+      {"target":"concept-endpoint","label":"Scope: endpoint","terms":["qualified endpoint","expected disappearance","baryon-to-photon speculation","Planck-scale endpoint"]},
+      {"target":"concept-grounding","label":"Semantics: grounding","terms":["theory–world grounding","selected-model claims","represented world"]},
+      {"target":"eq-semiclassical","label":"Equation 1: validity regime","terms":["curvature-relative ambiguity estimates","long-wavelength ambiguity"]},
+      {"target":"eq-creation","label":"Equation 2: creation route","terms":["represented occupation","norm-squared"]},
+      {"target":"eq-thermal","label":"Equation 3: thermal route","terms":["exponential horizon relation","absorption fraction","Fourier continuation"]},
+      {"target":"eq-species","label":"Equation 4: species","terms":["Fermi denominator-sign change","rest mass"]},
+      {"target":"eq-rotation","label":"Equation 5: shifted spectrum","terms":["angular-velocity shift","electrostatic-potential shift"]},
+      {"target":"eq-backreaction","label":"Equation 6: flux balance","terms":["positive outward thermal flux","decreasing horizon area"]},
+      {"target":"eq-evaporation","label":"Equation 7: mass loss","terms":["lifetime ∝ M³","increasing emission rate"]},
+      {"target":"eq-entropy","label":"Equation 8: entropy","terms":["defined entropy accounts","compensation bridge","conclusion bridge"]},
+      {"target":"eq-endpoint","label":"Equation 9: endpoint scope","terms":["negative-mass naked-singularity endpoint","author expectation"]},
+      {"target":"eq-complete","label":"Equation 10: complete scope","terms":["complete scoped result","ten qualified physical results"]},
+      {"target":"eq-shared","label":"Equation 11: shared models","terms":["shared particle production","shared entropy balance","model grounding"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

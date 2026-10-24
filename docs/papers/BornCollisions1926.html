@@ -1,0 +1,1223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Born's 1926 collision paper.">
+  <title>Quantum Mechanics of Collision Processes — The Logical Anatomy of Born 1926</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 026</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Quantum collision theory</p>
+      <h1>Quantum Mechanics of Collision Processes</h1>
+      <p class="subtitle">
+        The logical anatomy of interpretive test scope, superposition weights,
+        continuum frequencies, scattering channels, elastic and inelastic
+        probabilities, thresholds, practical indeterminism, and an open
+        radiation program
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Max Born</span>
+        <span><strong>Original title:</strong> <em>Quantenmechanik der Stoßvorgänge</em></span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.BornCollisions1926</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">Aperiodic stationary collisions remain only a partial test of the guiding-field interpretation; within that scope, conservation laws restrict admissible paths without selecting an individual path, and calculated amplitude weights acquire ensemble-frequency and collision-outcome roles through separate interpretation steps, yielding normalized channel probabilities, elastic and inelastic transition laws, energy thresholds, and practical rather than demonstrated ontic indeterminism</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">13 routes · 41 semantic claims · 13 formal countermodels · 5 regimes · 2 probability roles · 1 open radiation extension</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization reconstructs Born’s 1926 paper as thirteen
+          logically distinct routes. An independent introductory route says that
+          periodic processes are unsuitable for testing the guiding-field
+          interpretation, that the aperiodic stationary collisions studied here
+          provide only a partial test, and that the decisive nonstationary
+          interference question remains open. For a periodic state expanded in a normalized
+          complete stationary basis, a complex mode coefficient receives the real norm-square weight |c<sub>n</sub>|<sup>2</sup>;
+          that weight represents the frequency of the state in an ensemble,
+          weights add, and mean energy is calculated from them. The continuum
+          route then uses mean normalization and a finite periodic limit to fix a
+          momentum cell of unit weight, interpreting a continuum coefficient as a
+          momentum frequency and fixing the incoming distribution. In one
+          dimension, a short-range potential, convergent perturbation series, and
+          asymptotic decomposition determine reflected and transmitted amplitudes.
+          A separate flux calculation divides the incoming intensity and makes
+          the two outcome probabilities sum to one. In three dimensions, a
+          spherical asymptotic produces a direction-dependent amplitude whose
+          calculated weight is interpreted as particle frequency by direction.
+          Under an admissible first Born approximation, the elastic amplitude and
+          its weight become a directional scattering probability while particle
+          number is conserved. Coupling the incident electron to a stationary
+          atomic spectrum yields channel equations, energy balance, inelastic
+          amplitudes, and transition probabilities between atomic states. Ordered
+          levels imply elastic scattering alone below the first excitation
+          threshold; at a separately selected energy between the first and second
+          thresholds, the elastic and first inelastic channels are both open.
+          De-excitation transfers the atomic energy jump to the electron. A
+          tentative noncentral dipole approximation
+          makes the transition weight proportional to an induced-radiation
+          coefficient, but does not identify it with a spontaneous coefficient;
+          first order is insufficient for elastic scattering, higher order is
+          required, and the Ramsauer effect is not covered. Observed interference
+          supports the diffraction interpretation without quantitatively testing
+          the formula. Energy and momentum conservation restrict admissible
+          collision paths without selecting an individual one. The guiding field
+          evolves causally and assigns path probabilities within that remaining
+          scope, while the theory does not determine an individual outcome.
+          Hidden phase parameters may determine it, but their values are
+          unspecified, so the formal conclusion is practical indeterminism rather
+          than exclusion of deterministic completion. An analogy with radiation
+          is expected; free emission is retained as a decay initial-value problem
+          for coupled matter and electromagnetic equations, yet the coupling law,
+          lifetime theory, radiation-transition probabilities, damping, and
+          linewidth theory remain open.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement,
+        dependency, equation-level paraphrase, and epistemic qualifier in this
+        edition is taken only from <code>BornCollisions1926.lean</code>,
+        <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The article
+        displays the encoded amplitude-to-weight relations, including p. 805
+        equation (4), p. 816 equation (19), p. 819 equation (11), and p. 822
+        equations (9)-(10), but does not import other
+        closed-form cross sections, matrix elements, or perturbation formulas that
+        these Lean files leave as named calculation hypotheses.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#weights">2 · Discrete and continuum</a>
+      <a href="#one-dimensional">3 · Flux balance</a>
+      <a href="#directional-elastic">4 · Directional and elastic</a>
+      <a href="#inelastic-thresholds">5 · Inelastic thresholds</a>
+      <a href="#dipole-evidence">6 · Dipole and evidence</a>
+      <a href="#interpretation">7 · Probability interpretation</a>
+      <a href="#radiation-complete">8 · Open extension</a>
+      <a href="#shared-semantics">9 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>The probability interpretation is built in stages, not read directly from a wave amplitude</h2>
+        </div>
+
+        <p class="lead dropcap">
+          Born first limits what his own calculation can test: periodic processes
+          are unsuitable, the stationary collision problem is only a partial
+          test, and the decisive nonstationary question remains open. Within that
+          scope, the formal argument has three logically separate bridges. First,
+          an amplitude represents a component of a state. Second, a calculation
+          turns that amplitude into a weight. Third, an interpretation assigns
+          the weight a physical role—as an ensemble frequency or as a probability
+          for a collision outcome. The collision chain branches after the
+          continuum construction, and several later conclusions are qualified
+          assessments rather than new scattering calculations.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-independent">
+            <div class="route-node extension">
+              <strong>Independent interpretation-test scope</strong>
+              <span>periodic unsuitable · aperiodic stationary partial · nonstationary decisive and open</span>
+            </div>
+          </div>
+          <div class="route-node entropy">
+            <strong>Discrete frequency route</strong>
+            <span>normalized complete basis · amplitude coefficient · calculated weight · ensemble state frequency · mean energy</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary">
+            <strong>Continuum frequency route</strong>
+            <span>mean normalization · finite periodic limit · unit momentum cell · momentum frequency · known incoming distribution</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-columns">
+            <div class="route-node mode">
+              <strong>One-dimensional flux</strong>
+              <span>asymptotic channels · reflected/transmitted amplitudes · intensity split · probabilities sum to one</span>
+            </div>
+            <div class="route-node mode">
+              <strong>Three-dimensional direction</strong>
+              <span>spherical asymptotic · direction-dependent amplitude · directional particle frequency</span>
+            </div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary">
+            <strong>Elastic → inelastic collision chain</strong>
+            <span>first Born approximation · elastic probability · atomic channels · energy-shifted transition probabilities</span>
+          </div>
+          <div class="route-independent">
+            <div class="route-columns">
+              <div class="route-node extension"><strong>Threshold and dipole branches</strong><span>open-channel classification · induced-transition comparison · elastic failure retained</span></div>
+              <div class="route-node extension"><strong>Evidence and interpretation branches</strong><span>directional-frequency evidence · conservation-restricted path scope · transition-weight probability input · causal probability evolution · practical indeterminism</span></div>
+            </div>
+          </div>
+          <div class="route-independent">
+            <div class="route-node extension">
+              <strong>Independent radiation extension</strong>
+              <span>analogy expected · decay initial-value problem · coupling and prediction program open</span>
+            </div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary">
+            <strong>Complete ordered result</strong>
+            <span>twelve substantive results assembled without erasing deferred calculations, approximations, interpretations, or open obligations</span>
+          </div>
+          <figcaption id="route-caption">
+            Figure 1. The thirteen source-mapped routes. The one-dimensional branch
+            and the directional branch both descend from continuum frequencies.
+            Elastic scattering continues from the directional branch, and the
+            inelastic route reuses its established scattering method. Threshold,
+            dipole, and interpretation consume selected inelastic outputs;
+            evidence separately returns to directional frequency. The radiation
+            route and the interpretation-test scope are independent; the
+            thirteenth route merely assembles all twelve substantive results.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>Retained qualification</th></tr></thead>
+          <tbody>
+            <tr><td>Interpretation-test scope</td><td><span class="status open">partial test + open obligation</span></td><td>Periodic processes are unsuitable; stationary collisions are partial; the decisive nonstationary interference question remains open.</td></tr>
+            <tr><td>Periodic and continuum weights</td><td><span class="status paper-derivation">deferred calculation + paper derivation</span></td><td>Normalization, cell limit, coefficient weights, additivity, and mean energy are explicit calculation inputs.</td></tr>
+            <tr><td>One-dimensional channel balance</td><td><span class="status approximation">short-range setup + deferred asymptotics</span></td><td>Potential falloff and perturbation convergence remain explicit.</td></tr>
+            <tr><td>Directional frequency</td><td><span class="status interpretation">calculation + interpretive inference</span></td><td>A calculated directional weight is separately interpreted as particle frequency.</td></tr>
+            <tr><td>Elastic scattering</td><td><span class="status approximation">controlled first Born approximation</span></td><td>Admissibility of the approximation and amplitude calculation are hypotheses.</td></tr>
+            <tr><td>Inelastic transitions and thresholds</td><td><span class="status paper-derivation">physical reduction + paper derivation</span></td><td>Channel equations, matrix elements, energy balance, and distinct below- and above-threshold selections are explicit.</td></tr>
+            <tr><td>Dipole comparison</td><td><span class="status approximation">controlled approximation</span></td><td>Noncentral restriction, elastic failure, need for higher order, and excluded Ramsauer scope remain visible.</td></tr>
+            <tr><td>Experimental evidence</td><td><span class="status interpretation">interpretive evidence</span></td><td>Diffraction is supported qualitatively; no quantitative formula test is claimed.</td></tr>
+            <tr><td>Practical indeterminism</td><td><span class="status interpretation">interpretive assessment</span></td><td>Possible hidden determination is not excluded; hidden parameter values are unspecified.</td></tr>
+            <tr><td>Radiation analogy</td><td><span class="status open">expectation + open obligation</span></td><td>Decay is an initial-value problem, while coupling, lifetime, transition-probability, damping, and linewidth theories remain open.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note">
+          <h3>The calculation is not promoted into its own decisive test</h3>
+          <p>
+            The introduction-level theorem
+            <code>aperiodic_stationary_scope_retains_open_nonstationary_decisive_test</code>
+            keeps periodic unsuitability, the partial aperiodic stationary scope,
+            the present paper’s scope, the required nonstationary regime, the
+            apparently spacetime-free coupling phenomena, and the still-unestablished
+            damped-wave explanation together. The countermodel
+            <code>aperiodic_stationary_success_does_not_supply_nonstationary_decisive_test</code>
+            blocks the tempting but unearned upgrade from successful stationary
+            scattering to a decisive interpretation test.
+            <span class="source-anchor">journal pp. 804–805</span>
+          </p>
+        </div>
+      </section>
+
+      <section id="weights">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>Discrete ensemble frequencies are established before the continuum collision problem is introduced</h2>
+        </div>
+
+        <p class="lead">
+          The periodic route begins inside a regime where the selected description
+          is valid. A selected system belongs to an ensemble, a periodic state is
+          chosen, the stationary basis is normalized and complete, and the chosen
+          mode belongs to that basis. These are the conditions under which the
+          periodic coefficient receives its statistical role.
+        </p>
+
+        <div class="equation" id="eq-periodic">
+          normalized complete basis + selected mode and periodic state
+          <br>
+          ⇒ amplitude as mode coefficient
+          → calculated real weight = normSq(amplitude) = |c<sub>n</sub>|<sup>2</sup>
+          → ensemble state frequency,
+          <br>
+          with additive state weights and mean energy calculated from them.
+          <span class="condition">the discrete-state frequency role encoded in the periodic calculation</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Periodic state-frequency theorem</span><span class="status paper-derivation">Lean checked from supplied calculation</span></div>
+          <p>The valid periodic setup and its calculation establish the coefficient, explicit norm-square weight, ensemble-frequency, additivity, and mean-energy clauses together. <code>equation_four_weight_is_squared_coefficient</code> exposes the equality, while <code>equation_four_weight_is_nonnegative</code> derives its nonnegativity.</p>
+          <span class="source-anchor"><code>equation_four_weight_is_squared_coefficient</code> · <code>equation_four_weight_is_nonnegative</code> · <code>normalized_superposition_weights_define_periodic_state_frequencies</code> · journal pp. 805–806</span>
+        </div>
+
+        <h3>A finite periodic limit fixes the continuum cell</h3>
+        <p>
+          The continuum route depends on the complete periodic result. It adds a
+          valid continuum regime, a selected aperiodic state and mode, and a
+          stationary particle current. Mean normalization and a finite periodic
+          limit then fix a selected momentum cell, to which unit weight is
+          assigned. The continuum amplitude is a mode coefficient; its calculated
+          weight represents frequency in that cell, and the incoming channel
+          distribution is known.
+        </p>
+
+        <div class="equation" id="eq-continuum">
+          periodic frequency rule + continuum state + stationary current
+          <br>
+          + mean normalization + finite periodic limit
+          <br>
+          ⇒ unit momentum cell + continuum coefficient weight
+          → momentum frequency + known incoming distribution.
+          <span class="condition">the continuum rule is a reduction from the periodic result, not an independent postulate</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Continuum frequency theorem</span><span class="status paper-derivation">Lean checked from supplied limit</span></div>
+          <p>The continuum setup and calculation establish normalization, cell selection, unit weight, coefficient status, calculated weight, momentum-frequency interpretation, and incoming distribution.</p>
+          <span class="source-anchor"><code>periodic_limit_and_mean_normalization_define_continuum_frequencies</code> · journal pp. 806–809</span>
+        </div>
+      </section>
+
+      <section id="one-dimensional">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>In one dimension, asymptotic amplitudes and flux conservation do different logical work</h2>
+        </div>
+
+        <p class="lead">
+          The one-dimensional setup assumes the continuum-frequency result, a wave
+          equation for potential scattering, a potential decaying faster than the
+          inverse square, one incoming channel, and reflected and transmitted
+          outgoing channels. The source map classifies this short-range channel
+          setup as a controlled approximation.
+        </p>
+
+        <p>
+          The asymptotic calculation first supplies convergence of the perturbation
+          series, decomposition into the three channels, and the outgoing
+          amplitudes calculated from the incoming amplitude. Only after all three
+          statements are available may the flux calculation be applied. It
+          supplies the wave-energy flux, the splitting of incoming intensity, the
+          particle’s reflected/transmitted alternative, and normalization of the
+          two outcome probabilities.
+        </p>
+
+        <div class="equation" id="eq-flux">
+          convergent short-range scattering series
+          → incoming/reflected/transmitted asymptotic decomposition
+          → outgoing amplitudes,
+          <br>
+          then flux identity
+          → incoming intensity split
+          → reflection or transmission,
+          <br>
+          P(reflected) + P(transmitted) = 1.
+          <span class="condition">amplitude asymptotics and probability normalization are separate supplied calculations</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>One-dimensional flux-balance theorem</span><span class="status paper-derivation">Lean checked</span></div>
+          <p>The theorem threads the outputs of the asymptotic calculation into the flux calculation and retains the setup, convergence, decomposition, amplitudes, flux, intensity split, outcome alternative, and unit probability balance.</p>
+          <span class="source-anchor"><code>asymptotic_channels_and_flux_conservation_fix_outcome_balance</code> · journal pp. 809–813</span>
+        </div>
+      </section>
+
+      <section id="directional-elastic">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>Three-dimensional asymptotics create a directional weight; the first Born route interprets an elastic one as probability</h2>
+        </div>
+
+        <p class="lead">
+          The directional route starts again from continuum frequencies rather
+          than from the one-dimensional flux result. In a valid asymptotic regime,
+          it selects three-dimensional free motion, a state, and a direction. A
+          spherical asymptotic is calculated in that direction, the amplitude is
+          direction dependent, and equation (19) retains the selected
+          solid-angle weight as |c(s)|²dω. The final step separately interprets
+          this weight as the frequency of particles in the selected direction.
+        </p>
+
+        <div class="equation" id="eq-directional">
+          three-dimensional free state + selected direction
+          → spherical asymptotic amplitude
+          → Φ<sub>s</sub>dω = |c(s)|²dω
+          → particle frequency by direction.
+          <span class="condition">the equation-(19) value and the last interpretive arrow are distinct source-map claims</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Directional-frequency theorem</span><span class="status interpretation">calculation plus interpretation</span></div>
+          <p>The setup and spherical calculation first expose the value-level equation-(19) weight, then establish the asymptotic amplitude, its directional dependence, its weight, and the ensemble-frequency interpretation.</p>
+          <span class="source-anchor"><code>directional_scattering_calculation_retains_equation_nineteen</code> · <code>spherical_asymptotics_assign_directional_particle_frequencies</code> · <code>established_directional_scattering_retains_equation_nineteen</code> · journal pp. 813–816</span>
+        </div>
+
+        <p>
+          The countermodel <code>directional_weight_label_does_not_supply_equation_nineteen</code>
+          keeps nonzero amplitude-square and solid-angle data while falsifying
+          their displayed product. This is why equation (19)
+          is an explicit formula claim rather than an alias for the calculation.
+        </p>
+
+        <h3>Elastic scattering adds a controlled approximation and a new probability role</h3>
+        <p>
+          The elastic setup requires the directional result, an electron–atom
+          elastic channel, the potential-scattering wave equation, and admissibility
+          of the first Born approximation. Its calculation supplies the elastic
+          amplitude for the potential and direction, the equation-(11) weight
+          π²k²|f<sub>0</sub><sup>∞</sup>(−kϑ)|²dω,
+          the interpretation of that weight as the elastic scattering probability,
+          and conservation of particle number in the channel.
+        </p>
+
+        <div class="equation" id="eq-elastic">
+          admissible first Born approximation + elastic potential scattering
+          <br>
+          → elastic directional amplitude
+          → Φdω = π²k²|f<sub>0</sub><sup>∞</sup>(−kϑ)|²dω
+          → scattering probability,
+          <br>
+          with particle number conserved.
+          <span class="condition">representation, calculation, and probability interpretation remain distinct predicates</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Elastic scattering-probability theorem</span><span class="status approximation">controlled first Born route</span></div>
+          <p>The directional result, elastic setup, and supplied first-order calculation establish the elastic amplitude, the value-level equation-(11) weight, its probability interpretation, and particle-number conservation without proving the analytic amplitude formula inside Lean.</p>
+          <span class="source-anchor"><code>first_born_asymptotics_assign_elastic_scattering_probability</code> · <code>established_elastic_scattering_retains_equation_eleven</code> · journal pp. 816–819</span>
+        </div>
+
+        <div class="logic-note warning">
+          <h3>Two bridges that cannot be skipped</h3>
+          <p>
+            <code>represented_amplitude_does_not_supply_weight_calculation</code>
+            shows that representing a state by an amplitude does not calculate a
+            weight. <code>calculated_weight_does_not_supply_probability_interpretation</code>
+            shows that even a calculated weight does not, by itself, represent an
+            outcome probability.
+          </p>
+        </div>
+      </section>
+
+      <section id="inelastic-thresholds">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>Atomic matrix elements open inelastic channels, while energy balance classifies which channels are possible</h2>
+        </div>
+
+        <p class="lead">
+          The inelastic route recovers the complete elastic result from its
+          exact checked premise map, while the predecessor certificate only
+          establishes availability. It then projects only the established
+          scattering method that section 7 reuses. Its local setup places the
+          selected electron and atom in the system, assumes that the stationary
+          atomic spectrum is known, selects initial and final atomic states from
+          its basis, and supplies the interaction matrix element between them.
+        </p>
+
+        <p>
+          The channel calculation derives the equation coupling the two states,
+          records its reduction to the previously established scattering method,
+          states the abstract balance between initial electron energy, final
+          electron energy, and the atomic energy jump, then retains equation (9):
+          W<sup>e</sup><sub>nm</sub> = h²k²<sub>nm</sub>/(8π²μ)
+          = hν<sup>a</sup><sub>nm</sub> + W<sup>e</sup>. It calculates the
+          inelastic amplitude for the selected channel and direction, retains
+          equation (10), Φ<sub>nm</sub> = π²k²<sub>nm</sub>|f<sup>∞</sup><sub>0</sub>(−k<sub>nm</sub>s)|²,
+          and only then interprets that weight as the transition probability
+          from the initial atomic state to the final one.
+        </p>
+
+        <div class="equation" id="eq-inelastic">
+          established scattering method
+          + known atomic spectrum + initial/final states + interaction matrix element
+          <br>
+          → reduced channel equation
+          → W<sup>e</sup><sub>nm</sub> = h²k²<sub>nm</sub>/(8π²μ)
+          = hν<sup>a</sup><sub>nm</sub> + W<sup>e</sup>
+          → inelastic amplitude
+          → Φ<sub>nm</sub> = π²k²<sub>nm</sub>|f<sup>∞</sup><sub>0</sub>(−k<sub>nm</sub>s)|²
+          → state-to-state transition probability.
+          <span class="condition">equations (9)-(10) are selected value-level outputs; energy conservation still does not calculate the amplitude</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Inelastic transition theorem</span><span class="status paper-derivation">Lean checked from channel calculation</span></div>
+          <p>The electron–atom setup and supplied channel calculation first expose equations (9)-(10), then establish the channel equation, energy shift, inelastic amplitude, calculated weight, and transition-probability interpretation.</p>
+          <span class="source-anchor"><code>inelastic_channel_calculation_retains_equations_nine_and_ten</code> · <code>matrix_element_channels_assign_energy_shifted_transition_probabilities</code> · <code>established_inelastic_transition_retains_equations_nine_and_ten</code> · <code>established_inelastic_energy_balance_retains_equation_nine</code> · <code>established_inelastic_transition_weight_retains_equation_ten</code> · journal pp. 819–822</span>
+        </div>
+
+        <p>
+          The countermodel <code>energy_balance_does_not_calculate_channel_amplitude</code>
+          isolates the key non-implication: knowing that an outcome respects
+          energy balance leaves its dynamical amplitude uncalculated.
+          The separate countermodel
+          <code>inelastic_transition_label_does_not_supply_equations_nine_and_ten</code>
+          keeps nonzero kinetic-energy and probability-formula data while
+          falsifying the selected channel-energy and probability relations.
+        </p>
+
+        <h3>Ordered levels classify both the elastic-only region and the first newly open excitation channel</h3>
+        <p>
+          The threshold route projects only the energy-balance output of the
+          inelastic result, then adds an ordering of the atom’s energy levels and
+          identifies the selected inelastic channel as the first excitation
+          channel. The theorem also receives, as a separate premise, that the incident electron
+          energy lies below the first excitation. It separately receives a second
+          selected incident energy between the first and second excitation
+          thresholds. The threshold calculation then makes only the elastic
+          channel open in the first regime, keeps the elastic channel open and
+          opens the selected first inelastic channel in the second, requires a
+          definite energy threshold for excitation, and transfers the atomic
+          energy jump to the electron in de-excitation.
+        </p>
+
+        <div class="equation" id="eq-threshold">
+          ordered atomic levels + selected first excitation channel
+          + incident energy below first excitation
+          + incident energy between first and second excitations
+          <br>
+          ⇒ elastic channel only below threshold;
+          <br>
+          elastic + selected inelastic channels open above the first threshold;
+          <br>
+          excitation requires the channel’s energy jump,
+          while de-excitation transfers that energy to the electron.
+          <span class="condition">the below- and above-threshold selections are separate theorem inputs</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Excitation-threshold theorem</span><span class="status paper-derivation">Lean checked</span></div>
+          <p>The inelastic result, ordered levels, both selected energy regimes, and channel-classification calculation yield the complete threshold structure. <code>threshold_structure_retains_discrete_channel_opening</code> exposes the elastic-only and newly open-channel clauses directly.</p>
+          <span class="source-anchor"><code>channel_energy_balance_yields_excitation_thresholds</code> · journal pp. 822–823</span>
+        </div>
+
+        <p>
+          <code>below_threshold_elasticity_does_not_supply_higher_channel_opening</code>
+          blocks the shortcut from the low-energy conclusion to the distinct
+          above-threshold channel-opening claim.
+        </p>
+      </section>
+
+      <section id="dipole-evidence">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>The dipole comparison succeeds for induced transitions while explicitly failing as a general elastic account</h2>
+        </div>
+
+        <p class="lead">
+          The dipole branch projects the calculated transition weight from the
+          inelastic result. It assumes the dipole approximation is admissible in
+          its own regime and restricts the comparison to noncentral collisions.
+          Its calculation makes the inelastic transition weight proportional to
+          an induced-radiation coefficient, but explicitly denies identification
+          with a spontaneous coefficient.
+        </p>
+
+        <div class="equation" id="eq-dipole">
+          admissible noncentral dipole regime
+          → transition weight proportional to induced-radiation coefficient,
+          <br>
+          but not identified with a spontaneous coefficient;
+          <br>
+          first order insufficient for elastic scattering,
+          higher order required,
+          Ramsauer effect not covered.
+          <span class="condition">a controlled, qualified comparison rather than a universal dipole result</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Dipole assessment theorem</span><span class="status approximation">controlled approximation retained</span></div>
+          <p>The inelastic result, dipole setup, and calculation establish the induced proportionality together with all four negative or limiting clauses.</p>
+          <span class="source-anchor"><code>dipole_approximation_matches_induced_transitions_but_not_elastic_scope</code> · journal pp. 823–825</span>
+        </div>
+
+        <h3>Interference is supporting evidence, not a quantitative test of the scattering formula</h3>
+        <p>
+          The evidence route returns to the directional scattering result and
+          interprets its angular dependence as diffraction. The assessment records
+          observed interference maxima for electron–atom collisions and says this
+          supports the diffraction interpretation. It simultaneously denies that
+          a quantitative test of the directional formula has been completed.
+        </p>
+
+        <div class="equation" id="eq-evidence">
+          directional dependence interpreted as diffraction
+          + observed interference maxima
+          <br>
+          ⇒ qualitative support for the diffraction interpretation,
+          <br>
+          not quantitative validation of the exact formula.
+          <span class="condition">evidential support with an explicit deferred test</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Qualified evidence theorem</span><span class="status interpretation">interpretive evidence</span></div>
+          <p>The evidence result retains the directional setup, observed maxima, diffraction support, and the negation of a completed quantitative formula test.</p>
+          <span class="source-anchor"><code>interference_evidence_supports_diffraction_without_testing_formula</code> · journal pp. 825–826</span>
+        </div>
+
+        <p>
+          <code>qualitative_interference_evidence_does_not_test_exact_formula</code>
+          supplies an explicit countermodel for precisely this distinction.
+        </p>
+      </section>
+
+      <section id="interpretation">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>Causal evolution of the probability field coexists with practical indeterminism of individual collisions</h2>
+        </div>
+
+        <p class="lead">
+          The interpretation route consumes the established inelastic transition
+          weight rather than merely the directional branch. Its local setup states
+          that a guiding field obeys the wave equation, while the electron itself
+          carries energy and momentum. A separate source-local premise says that
+          energy and momentum conservation restrict the admissible inelastic
+          channel without selecting the individual channel. The field assigns
+          the established weight to a path within that remaining scope, and the
+          evolution of those probabilities is causally determined. Nevertheless,
+          the selected quantum description does not determine the individual
+          inelastic outcome.
+        </p>
+
+        <p>
+          The assessment leaves a deterministic completion logically open: an
+          additional hidden phase parameter may determine the outcome. What it
+          denies is that the parameter’s value is specifiable in the selected
+          regime. The conclusion is therefore practical indeterminism of the
+          description, not a theorem that nature has no underlying determining
+          parameters.
+        </p>
+
+        <div class="equation" id="eq-interpretation">
+          energy-momentum conservation restricts admissible channels
+          + conservation does not select the individual channel
+          <br>
+          + guiding field obeys wave equation
+          + probability evolution causally determined
+          <br>
+          + theory does not determine the individual channel
+          + hidden phase may determine it
+          + phase value not specifiable
+          <br>
+          ⇒ practical indeterminism.
+          <span class="condition">deterministic completion remains possible in the encoded assessment</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Practical-indeterminism theorem</span><span class="status interpretation">qualified interpretation</span></div>
+          <p>The causally evolving probability setup and hidden-phase assessment establish possible additional determination, non-specifiability of its value, and practical indeterminism together.</p>
+          <span class="source-anchor"><code>causal_probability_evolution_retains_practical_indeterminism</code> · journal pp. 803–805, 826–827</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Conservation-restricted channel theorem</span><span class="status interpretation">retained physical scope</span></div>
+          <p>The probabilistic setup retains both sides of Born’s distinction: energy-momentum conservation restricts the admissible channel, and it does not select the individual channel. The probability law is therefore not silently replaced by a conservation law.</p>
+          <span class="source-anchor"><code>probabilistic_interpretation_retains_conservation_restricted_channel_scope</code> · journal p. 804</span>
+        </div>
+
+        <h3>The paper contains two probability roles</h3>
+        <p>
+          A separate theorem combines the periodic result with the collision
+          interpretation. The periodic weight realizes an ensemble frequency for
+          a stationary state; the inelastic weight realizes a predictive path
+          probability assigned by the guiding field. The Lean result deliberately
+          calls these roles distinct rather than reducing one to the other.
+        </p>
+
+        <div class="equation" id="eq-roles">
+          periodic weight → ensemble frequency of a state,
+          <br>
+          collision weight → predictive probability of a channel.
+          <span class="condition">coexisting roles, not an asserted identity between frequency and prediction</span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Distinct probability-role theorem</span><span class="status deduction">semantic comparison</span></div>
+          <p>The periodic-frequency result and probabilistic collision setup jointly realize the ensemble-frequency and predictive-probability predicates.</p>
+          <span class="source-anchor"><code>periodic_frequency_and_collision_prediction_realize_distinct_probability_roles</code></span>
+        </div>
+
+        <p>
+          If the elastic and inelastic channels are distinct and both carry
+          positive weight, <code>selected_elastic_and_inelastic_weights_predictively_branch</code>
+          proves predictive branching. The countermodel
+          <code>predictive_branching_does_not_by_itself_imply_ontic_branching</code>
+          prevents that formal fact from being promoted into ontic indeterminism.
+        </p>
+      </section>
+
+      <section id="radiation-complete">
+        <div class="section-head">
+          <span class="section-number">08</span>
+          <h2>The radiation analogy becomes a decay initial-value problem, but its coupling and predictions remain open</h2>
+        </div>
+
+        <p class="lead">
+          The radiation route is independent of every collision route. Its setup
+          states that an analogy between the guiding field and the radiation field
+          is expected, identifies free radiation as a decay process and therefore
+          an initial-value problem, requires coupled matter and electromagnetic
+          equations, and explicitly denies that their coupling law is known. A
+          separate open-program input denies available theories of lifetime,
+          radiation-transition probability, damping, and linewidth. The result
+          preserves each clause instead of flattening them into a generic
+          “unknown radiation theory.”
+        </p>
+
+        <div class="equation" id="eq-radiation">
+          expected analogy between electron and light-quantum motion
+          <br>
+          + free emission as decay initial-value problem
+          + coupled matter/electromagnetic equations required
+          <br>
+          + unknown matter–radiation coupling
+          + unavailable lifetime, transition-probability,
+          damping, and linewidth theories
+          <br>
+          ⇒ open radiation extension.
+          <span class="condition">author expectation and open obligation, not a completed unification</span>
+          <span class="eqno">(12)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Open radiation-extension theorem</span><span class="status open">expectation + open obligation</span></div>
+          <p>The expected analogy does not close the unknown coupling or any of the four named prediction classes. <code>open_radiation_extension_retains_initial_value_problem_and_open_predictions</code> exposes the decay, initial-value, coupled-equation, and open-program clauses directly.</p>
+          <span class="source-anchor"><code>expected_radiation_analogy_does_not_close_unknown_coupling</code> · journal p. 827</span>
+        </div>
+
+        <p>
+          The countermodel <code>expected_radiation_analogy_does_not_supply_coupling_law</code>
+          isolates one missing inference. The separate
+          <code>initial_value_structure_does_not_complete_radiation_predictions</code>
+          prevents the initial-value reformulation from masquerading as a
+          completed predictive theory. The source-map audit goes further by
+          proving that the radiation result inherits both author-expectation and
+          open-obligation ancestry.
+        </p>
+
+        <div class="equation" id="eq-complete">
+          interpretation-test scope + periodic + continuum
+          + one-dimensional flux + directional
+          + elastic + inelastic
+          <br>
+          + thresholds + dipole + evidence + practical indeterminism
+          + open radiation extension
+          <br>
+          ⇒ complete ordered paper result.
+          <span class="condition">twelve substantive conjunctions assembled without changing their status</span>
+          <span class="eqno">(13)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Complete Born 1926 result</span><span class="status deduction">Lean-checked synthesis</span></div>
+          <p>The theorem receives all twelve route results independently and returns their conjunction. It does not turn the partial stationary scope into a decisive test, derive any deferred calculation, or close the radiation program.</p>
+          <span class="source-anchor"><code>paper_conclusions_from_distinct_routes</code> · journal pp. 803–827</span>
+        </div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head">
+          <span class="section-number">09</span>
+          <h2>The elastic route realizes a reusable amplitude-to-outcome-probability pattern</h2>
+        </div>
+
+        <p class="lead">
+          The Lean module finally maps its selected continuum state, direction,
+          elastic amplitude, elastic channel, elastic weight, and asymptotic regime
+          into a shared framework. This adapter retains the paper’s semantics and
+          keeps three stages separate: setup and admissibility, calculation of a
+          weight from an amplitude, and interpretation of the weight as an outcome
+          probability.
+        </p>
+
+        <table>
+          <caption class="table-caption">Paper-local realization of shared amplitude probability</caption>
+          <thead><tr><th>Shared stage</th><th>Born realization</th><th>Logical role</th></tr></thead>
+          <tbody>
+            <tr><td>Selected setup</td><td>Valid continuum state, selected direction and elastic outcome, calculated admissible first Born amplitude</td><td>Fixes the state and direction to which the amplitude belongs</td></tr>
+            <tr><td>Amplitude–weight calculation</td><td>Elastic weight calculated from elastic amplitude in the selected direction</td><td>Supplies the mathematical bridge</td></tr>
+            <tr><td>Probability interpretation</td><td>Elastic weight represents scattering probability for the elastic channel</td><td>Supplies the physical bridge</td></tr>
+          </tbody>
+        </table>
+
+        <div class="equation" id="eq-shared">
+          admissible amplitude associated with the selected scattering state
+          <br>
+          + weight calculated from that amplitude
+          + weight interpreted for the selected outcome
+          <br>
+          ⇒ exact selected semantics + direct amplitude–outcome probability.
+          <span class="condition">the output-led result stores setup and outputs; it reconstructs rather than stores the implication-valued bridges</span>
+          <span class="eqno">(14)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Ordinary and source-sensitive scattering explanations</span><span class="status deduction">pre-endpoint structural explanation</span></div>
+          <p>The elastic-scattering setup and implication-valued asymptotic calculation first supply the admissible amplitude setup and raw shared route, which realizes the ordinary structural explanation. Born's distinct asymptotic-scattering token separately reconstructs that route and then realizes the stronger source-sensitive explanation of the calculated directional weight and its solid-angle probability interpretation, without assuming the completed elastic result, shared endpoint, or ordinary explanation.</p>
+          <span class="source-anchor"><code>elastic_source_inputs_supply_amplitude_probability_setup</code> · <code>born_elastic_source_inputs_make_shared_amplitude_probability_route_applicable</code> · <code>born_elastic_source_inputs_realize_structural_amplitude_probability_explanation</code> · <code>born_amplitude_probability_source_derivation_makes_shared_route_applicable</code> · <code>asymptotic_elastic_scattering_realizes_source_structural_amplitude_probability_explanation</code> · journal p. 819, equations (9)–(11)</span>
+        </div>
+
+        <p>
+          The established elastic result makes this shared route applicable and
+          yields the direct output-led result. Its grounding uses only the elastic
+          setup and calculated admissible amplitude, not the elastic weight or its
+          probability interpretation. The interpretation then names Schrödinger
+          collision mechanics as the theory and the selected electron–atom
+          collision as the world. Grounding and a
+          universal transfer theorem carry every shared claim both to theory
+          entailment and to truth in that selected world. This is semantic
+          transport of the encoded elastic result, not additional experimental
+          confirmation.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Grounded amplitude-probability theorem</span><span class="status deduction">semantic transport</span></div>
+          <p>The established elastic result realizes the output-led shared route. A separate setup-only certificate grounds it, after which every shared claim transfers to the theory and selected collision world.</p>
+          <span class="source-anchor"><code>established_elastic_scattering_supplies_amplitude_probability_setup</code> · <code>born_amplitude_probability_inputs_supply_shared_setup</code> · <code>born_elastic_probability_establishes_grounded_shared_result</code> · <code>grounded_born_amplitude_probability_transfers_every_shared_claim</code></span>
+        </div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Concept guide</h2>
+        </div>
+
+        <p>
+          Terms linked throughout the article resolve to these paper-local
+          definitions and results.
+        </p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-test-scope" data-concept-definition>
+            <h3>Interpretation-test scope</h3>
+            <p>The distinction between unsuitable periodic processes, partially testing aperiodic stationary collisions, and the decisive nonstationary interference question left open.</p>
+            <span class="source-anchor"><code>InterpretationTestScope</code></span>
+          </article>
+          <article class="concept-entry" id="concept-periodic" data-concept-definition>
+            <h3>Periodic state frequency</h3>
+            <p>The ensemble-frequency role of a weight calculated from a stationary-basis coefficient in the periodic regime.</p>
+            <span class="source-anchor"><code>EstablishedPeriodicStateFrequencies</code></span>
+          </article>
+          <article class="concept-entry" id="concept-continuum" data-concept-definition>
+            <h3>Continuum momentum frequency</h3>
+            <p>The frequency assigned to a selected momentum cell after mean normalization and a finite periodic limit.</p>
+            <span class="source-anchor"><code>EstablishedContinuumFrequencies</code></span>
+          </article>
+          <article class="concept-entry" id="concept-flux" data-concept-definition>
+            <h3>One-dimensional flux balance</h3>
+            <p>The reflected/transmitted outcome alternative and unit probability sum obtained after asymptotic amplitudes and wave-energy flux are supplied.</p>
+            <span class="source-anchor"><code>EstablishedOneDimensionalFluxBalance</code></span>
+          </article>
+          <article class="concept-entry" id="concept-directional" data-concept-definition>
+            <h3>Directional particle frequency</h3>
+            <p>The interpretation of a direction-dependent weight from a spherical asymptotic as particle frequency in that direction.</p>
+            <span class="source-anchor"><code>EstablishedDirectionalScattering</code></span>
+          </article>
+          <article class="concept-entry" id="concept-first-born" data-concept-definition>
+            <h3>First Born approximation</h3>
+            <p>The controlled elastic-scattering approximation whose admissibility and amplitude calculation are explicit premises.</p>
+            <span class="source-anchor"><code>firstBornApproximationAdmissibleAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-elastic" data-concept-definition>
+            <h3>Elastic scattering probability</h3>
+            <p>The outcome role assigned to the calculated elastic amplitude weight for the selected channel and direction.</p>
+            <span class="source-anchor"><code>EstablishedElasticScattering</code></span>
+          </article>
+          <article class="concept-entry" id="concept-inelastic" data-concept-definition>
+            <h3>Inelastic transition probability</h3>
+            <p>The state-to-state channel probability obtained from a matrix element, channel equation, energy balance, amplitude, and weight.</p>
+            <span class="source-anchor"><code>EstablishedInelasticTransition</code></span>
+          </article>
+          <article class="concept-entry" id="concept-threshold" data-concept-definition>
+            <h3>Excitation threshold</h3>
+            <p>The ordered-level channel structure in which only elastic scattering is open below the first excitation energy, while the elastic and selected first inelastic channels are open between the first and second thresholds.</p>
+            <span class="source-anchor"><code>EstablishedThresholdStructure</code></span>
+          </article>
+          <article class="concept-entry" id="concept-dipole" data-concept-definition>
+            <h3>Qualified dipole assessment</h3>
+            <p>An induced-transition proportionality restricted to a noncentral dipole regime and accompanied by explicit elastic and Ramsauer failures.</p>
+            <span class="source-anchor"><code>EstablishedDipoleAssessment</code></span>
+          </article>
+          <article class="concept-entry" id="concept-evidence" data-concept-definition>
+            <h3>Qualified diffraction evidence</h3>
+            <p>Observed interference supporting the diffraction reading without a completed quantitative test of the directional formula.</p>
+            <span class="source-anchor"><code>EstablishedQualifiedEvidence</code></span>
+          </article>
+          <article class="concept-entry" id="concept-guiding" data-concept-definition>
+            <h3>Guiding field</h3>
+            <p>A wave-equation field whose probability evolution is causal and whose weights assign probabilities to collision paths.</p>
+            <span class="source-anchor"><code>ProbabilisticInterpretationSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-indeterminism" data-concept-definition>
+            <h3>Practical indeterminism</h3>
+            <p>Failure of the selected description to determine individual outcomes when possible hidden determining parameters remain unspecifiable.</p>
+            <span class="source-anchor"><code>EstablishedPracticalIndeterminism</code></span>
+          </article>
+          <article class="concept-entry" id="concept-roles" data-concept-definition>
+            <h3>Distinct probability roles</h3>
+            <p>Ensemble frequency for periodic states and predictive channel probability for collisions, both realized without being identified.</p>
+            <span class="source-anchor"><code>DistinctProbabilityRoleResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-branching" data-concept-definition>
+            <h3>Predictive branching</h3>
+            <p>Two distinct positive-weight outcome channels in a probabilistic description, which by itself does not establish ontic branching.</p>
+            <span class="source-anchor"><code>selected_elastic_and_inelastic_weights_predictively_branch</code></span>
+          </article>
+          <article class="concept-entry" id="concept-radiation" data-concept-definition>
+            <h3>Open radiation extension</h3>
+            <p>The expected electron/light-quantum analogy recast as a coupled decay initial-value problem, with coupling, lifetime, transition-probability, damping, and linewidth theories still unavailable.</p>
+            <span class="source-anchor"><code>EstablishedOpenRadiationExtension</code></span>
+          </article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition>
+            <h3>Shared amplitude–outcome probability</h3>
+            <p>The reusable separation of amplitude-state association, weight calculation, and outcome-probability interpretation.</p>
+            <span class="source-anchor"><code>selectedAmplitudeOutcomeProbabilityModel</code></span>
+          </article>
+          <article class="concept-entry" id="concept-complete" data-concept-definition>
+            <h3>Complete ordered result</h3>
+            <p>The conjunction of twelve scope, periodic, continuum, scattering, threshold, approximation, evidential, interpretive, and open-extension results.</p>
+            <span class="source-anchor"><code>CompletePaperResult</code></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares thirteen routes and forty-one semantic claims.
+          Coverage interprets every atom through the paper-local framework and
+          certifies every route from explicit setup, calculation, assessment, and
+          open-scope inputs.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Direct dependencies</th><th>Principal output</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Interpretation-test scope</td><td>—</td><td>Partial stationary scope and open decisive nonstationary test</td><td><span class="status open">open obligation</span></td></tr>
+            <tr><td>Periodic frequencies</td><td>—</td><td>Discrete ensemble state frequencies</td><td><span class="status paper-derivation">definition + deferred calculation</span></td></tr>
+            <tr><td>Continuum frequencies</td><td>Periodic</td><td>Momentum-cell frequency and incoming distribution</td><td><span class="status paper-derivation">limit reduction + deferred calculation</span></td></tr>
+            <tr><td>One-dimensional flux</td><td>Continuum</td><td>Reflected/transmitted probability balance</td><td><span class="status approximation">controlled setup + two calculations</span></td></tr>
+            <tr><td>Directional scattering</td><td>Continuum</td><td>Directional particle frequency</td><td><span class="status interpretation">deferred calculation + interpretation</span></td></tr>
+            <tr><td>Elastic scattering</td><td>Directional</td><td>First Born elastic probability</td><td><span class="status approximation">controlled approximation</span></td></tr>
+            <tr><td>Inelastic transition</td><td>Elastic</td><td>Energy-shifted state-transition probability</td><td><span class="status paper-derivation">physical reduction + deferred calculation</span></td></tr>
+            <tr><td>Threshold structure</td><td>Inelastic</td><td>Below- and above-threshold channels, excitation threshold, de-excitation transfer</td><td><span class="status paper-derivation">physical premises + calculation</span></td></tr>
+            <tr><td>Dipole assessment</td><td>Inelastic</td><td>Induced proportionality with explicit failures</td><td><span class="status approximation">controlled approximation</span></td></tr>
+            <tr><td>Qualified evidence</td><td>Directional</td><td>Qualitative diffraction support</td><td><span class="status interpretation">interpretive evidence</span></td></tr>
+            <tr><td>Practical indeterminism</td><td>Inelastic</td><td>Qualified individual-outcome indeterminism</td><td><span class="status interpretation">physical + interpretive assessment</span></td></tr>
+            <tr><td>Open radiation extension</td><td>—</td><td>Decay initial-value structure with open coupling and prediction program</td><td><span class="status open">expectation + open obligation</span></td></tr>
+            <tr><td>Complete paper</td><td>All twelve prior routes</td><td>Complete ordered conjunction</td><td><span class="status deduction">logical synthesis</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Interpretation-test scope route · <code>interpretation_test_scope_route_is_semantically_realized</code></summary><div>Independently certifies periodic unsuitability, partial aperiodic stationary scope, the present paper’s scope, and the open decisive nonstationary interference question.</div></details>
+        <details><summary>Periodic route · <code>periodic_frequency_route_is_semantically_realized</code></summary><div>Certifies the normalized discrete setup, coefficient-weight calculation, and ensemble-frequency result.</div></details>
+        <details><summary>Continuum route · <code>continuum_frequency_route_is_semantically_realized</code></summary><div>Uses the periodic certificate for availability, recovers the periodic result plus local finite-cell premises from <code>ClaimsHold</code>, and certifies the continuum frequency result.</div></details>
+        <details><summary>One-dimensional route · <code>one_dimensional_flux_route_is_semantically_realized</code></summary><div>Recovers the continuum result and its local setup, asymptotic calculation, and flux calculation from <code>ClaimsHold</code> before certifying normalized alternatives.</div></details>
+        <details><summary>Directional route · <code>directional_scattering_route_is_semantically_realized</code></summary><div>Recovers the continuum result and local spherical-asymptotic premises from <code>ClaimsHold</code> before certifying directional frequency.</div></details>
+        <details><summary>Elastic route · <code>elastic_scattering_route_is_semantically_realized</code></summary><div>Recovers the directional result and local first-Born premises from <code>ClaimsHold</code> before certifying amplitude, weight, probability, and number conservation.</div></details>
+        <details><summary>Inelastic route · <code>inelastic_transition_route_is_semantically_realized</code></summary><div>Recovers the elastic result from <code>ClaimsHold</code>, projects only its established scattering method, then certifies the atomic channel equation, explicit reduction, energy balance, amplitude, weight, and transition probability.</div></details>
+        <details><summary>Threshold route · <code>threshold_structure_route_is_semantically_realized</code></summary><div>Recovers the inelastic result from <code>ClaimsHold</code>, projects only energy balance, and certifies separate below-first-threshold and between-first-and-second-threshold premises before the complete channel classification.</div></details>
+        <details><summary>Dipole route · <code>dipole_assessment_route_is_semantically_realized</code></summary><div>Recovers the inelastic result from <code>ClaimsHold</code>, projects only transition weight, and certifies the controlled dipole comparison and all retained failures.</div></details>
+        <details><summary>Evidence route · <code>qualified_evidence_route_is_semantically_realized</code></summary><div>Recovers the directional result and local evidence premises from <code>ClaimsHold</code> before certifying qualitative diffraction support without formula validation.</div></details>
+        <details><summary>Interpretation route · <code>practical_indeterminism_route_is_semantically_realized</code></summary><div>Recovers the inelastic result from <code>ClaimsHold</code>, projects only transition weight, adds the independently sourced conservation-restricted-but-not-selected channel scope, and certifies the guiding-field setup, hidden-phase assessment, and practical-indeterminism result.</div></details>
+        <details><summary>Radiation route · <code>open_radiation_extension_route_is_semantically_realized</code></summary><div>Independently certifies the expected analogy, decay initial-value structure, coupled-equation requirement, unknown coupling, four unavailable prediction theories, and open result.</div></details>
+        <details><summary>Complete route · <code>complete_paper_route_is_semantically_realized</code></summary><div>Uses all twelve route certificates for availability, recovers all twelve selected route outputs from <code>ClaimsHold</code>, and certifies the complete paper conjunction.</div></details>
+
+        <h3>Formal non-implications</h3>
+        <table>
+          <thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead>
+          <tbody>
+            <tr><td>A selected amplitude label</td><td>The equation-(4) norm-square weight</td><td><code>amplitude_label_does_not_supply_equation_four_weight</code></td></tr>
+            <tr><td>A named directional-weight calculation</td><td>The equation-(19) amplitude-norm-square solid-angle value</td><td><code>directional_weight_label_does_not_supply_equation_nineteen</code></td></tr>
+            <tr><td>A named elastic-weight calculation</td><td>The equation-(11) π²k² amplitude-square solid-angle product</td><td><code>elastic_weight_label_does_not_supply_equation_eleven</code></td></tr>
+            <tr><td>A named inelastic-transition calculation</td><td>The equation-(9) channel energy and equation-(10) transition-probability values</td><td><code>inelastic_transition_label_does_not_supply_equations_nine_and_ten</code></td></tr>
+            <tr><td>Amplitude represents a state</td><td>Weight has been calculated</td><td><code>represented_amplitude_does_not_supply_weight_calculation</code></td></tr>
+            <tr><td>Weight has been calculated</td><td>Weight represents outcome probability</td><td><code>calculated_weight_does_not_supply_probability_interpretation</code></td></tr>
+            <tr><td>Channel obeys energy balance</td><td>Channel amplitude has been calculated</td><td><code>energy_balance_does_not_calculate_channel_amplitude</code></td></tr>
+            <tr><td>Energy-momentum conservation restricts possible paths</td><td>Conservation selects an individual path</td><td><code>conservation_restriction_does_not_select_an_individual_path</code></td></tr>
+            <tr><td>Elastic-only scattering below threshold</td><td>Inelastic channel is open at a higher energy</td><td><code>below_threshold_elasticity_does_not_supply_higher_channel_opening</code></td></tr>
+            <tr><td>Interference observed</td><td>Exact formula quantitatively tested</td><td><code>qualitative_interference_evidence_does_not_test_exact_formula</code></td></tr>
+            <tr><td>Aperiodic stationary scattering succeeds</td><td>Decisive nonstationary interpretation test is complete</td><td><code>aperiodic_stationary_success_does_not_supply_nonstationary_decisive_test</code></td></tr>
+            <tr><td>Radiation analogy expected</td><td>Radiation coupling law known</td><td><code>expected_radiation_analogy_does_not_supply_coupling_law</code></td></tr>
+            <tr><td>Radiation has initial-value structure</td><td>Radiation prediction program is complete</td><td><code>initial_value_structure_does_not_complete_radiation_predictions</code></td></tr>
+            <tr><td>Prediction branches into weighted outcomes</td><td>Reality branches ontically</td><td><code>predictive_branching_does_not_by_itself_imply_ontic_branching</code></td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note">
+          <h3>Value-level countermodels retain the physical distinctions</h3>
+          <p>
+            The formula witnesses keep nonzero scattering-domain data while the
+            displayed equations fail. Separate finite models retain amplitude
+            support, norm-square weight, reported weight, and interpretation;
+            balance an atomic energy jump without calculating its amplitude;
+            and conserve total energy and momentum for two distinct electron
+            directions. The scope witnesses retain a raised-but-still-subthreshold
+            energy, observed maxima without quantitative comparisons, stationary
+            success without nonstationary interference data, and coupled
+            initial data without a supplied radiation coupling or its four
+            promised prediction classes. A quantitative test is not identified
+            with agreement.
+          </p>
+        </div>
+
+        <div class="logic-note">
+          <h3>Exhaustive coverage and inherited status</h3>
+          <p>
+            <code>route_semantic_realization_is_exhaustive</code> covers all thirteen
+            route identifiers once their certificates are supplied. Dedicated
+            source-map audits prove the exact predecessor graph, that local setup
+            and direct threshold/radiation inputs do not claim unearned outputs,
+            that implication-valued calculation and assessment contracts enter as
+            independent source hypotheses, and that result steps apply those
+            contracts to their selected inputs. Semantic coverage uses route
+            certificates only for predecessor availability: every nontrivial
+            result step recovers its inherited and local atoms from the exact
+            <code>ClaimsHold</code> premise map before applying its paper-local
+            bridge. They also prove that the dipole result retains
+            controlled approximation, the evidence result retains interpretive
+            ancestry, the radiation result retains both expectation and open
+            obligation, the interpretation-test scope retains its open obligation,
+            and the complete result retains that scope.
+          </p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>
+          M. Born, <em>Quantenmechanik der Stoßvorgänge</em>, Zeitschrift für
+          Physik 38 (1926), 803–827. All page and section locators above are stored
+          in <code>SourceMap.lean</code>.
+        </p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (63)</h3>
+            <p class="identifier-run"><code>equation_four_weight_is_squared_coefficient</code><span aria-hidden="true"> · </span><code>equation_four_weight_is_nonnegative</code><span aria-hidden="true"> · </span><code>equation_nineteen_directional_weight_is_nonnegative</code><span aria-hidden="true"> · </span><code>equation_nine_channel_energy_retains_kinetic_and_jump_values</code><span aria-hidden="true"> · </span><code>equation_ten_inelastic_probability_is_nonnegative</code><span aria-hidden="true"> · </span><code>periodic_weight_setup_realizes_regime_validity</code><span aria-hidden="true"> · </span><code>normalized_superposition_weights_define_periodic_state_frequencies</code><span aria-hidden="true"> · </span><code>periodic_limit_and_mean_normalization_define_continuum_frequencies</code><span aria-hidden="true"> · </span><code>asymptotic_channels_and_flux_conservation_fix_outcome_balance</code><span aria-hidden="true"> · </span><code>directional_scattering_calculation_retains_equation_nineteen</code><span aria-hidden="true"> · </span><code>spherical_asymptotics_assign_directional_particle_frequencies</code><span aria-hidden="true"> · </span><code>established_directional_scattering_retains_equation_nineteen</code><span aria-hidden="true"> · </span><code>first_born_asymptotics_assign_elastic_scattering_probability</code><span aria-hidden="true"> · </span><code>established_elastic_scattering_retains_equation_eleven</code><span aria-hidden="true"> · </span><code>established_elastic_scattering_supplies_scattering_method</code><span aria-hidden="true"> · </span><code>matrix_element_channels_assign_energy_shifted_transition_probabilities</code><span aria-hidden="true"> · </span><code>inelastic_channel_calculation_retains_equations_nine_and_ten</code><span aria-hidden="true"> · </span><code>established_inelastic_transition_retains_equations_nine_and_ten</code><span aria-hidden="true"> · </span><code>established_inelastic_transition_supplies_energy_balance</code><span aria-hidden="true"> · </span><code>established_inelastic_transition_supplies_transition_weight</code><span aria-hidden="true"> · </span><code>established_inelastic_energy_balance_retains_equation_nine</code><span aria-hidden="true"> · </span><code>established_inelastic_transition_weight_retains_equation_ten</code><span aria-hidden="true"> · </span><code>channel_energy_balance_yields_excitation_thresholds</code><span aria-hidden="true"> · </span><code>threshold_structure_retains_discrete_channel_opening</code><span aria-hidden="true"> · </span><code>dipole_approximation_matches_induced_transitions_but_not_elastic_scope</code><span aria-hidden="true"> · </span><code>interference_evidence_supports_diffraction_without_testing_formula</code><span aria-hidden="true"> · </span><code>aperiodic_stationary_scope_retains_open_nonstationary_decisive_test</code><span aria-hidden="true"> · </span><code>probabilistic_interpretation_retains_conservation_restricted_channel_scope</code><span aria-hidden="true"> · </span><code>causal_probability_evolution_retains_practical_indeterminism</code><span aria-hidden="true"> · </span><code>periodic_frequency_and_collision_prediction_realize_distinct_probability_roles</code><span aria-hidden="true"> · </span><code>selected_elastic_and_inelastic_weights_predictively_branch</code><span aria-hidden="true"> · </span><code>expected_radiation_analogy_does_not_close_unknown_coupling</code><span aria-hidden="true"> · </span><code>open_radiation_extension_retains_initial_value_problem_and_open_predictions</code><span aria-hidden="true"> · </span><code>paper_conclusions_from_distinct_routes</code><span aria-hidden="true"> · </span><code>elastic_source_inputs_supply_amplitude_probability_setup</code><span aria-hidden="true"> · </span><code>established_elastic_scattering_supplies_amplitude_probability_setup</code><span aria-hidden="true"> · </span><code>shared_amplitude_probability_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>born_amplitude_probability_inputs_supply_shared_setup</code><span aria-hidden="true"> · </span><code>born_elastic_source_inputs_make_shared_amplitude_probability_route_applicable</code><span aria-hidden="true"> · </span><code>born_elastic_inputs_make_shared_amplitude_probability_route_applicable</code><span aria-hidden="true"> · </span><code>born_elastic_source_inputs_realize_structural_amplitude_probability_explanation</code><span aria-hidden="true"> · </span><code>born_amplitude_probability_source_derivation_makes_shared_route_applicable</code><span aria-hidden="true"> · </span><code>asymptotic_elastic_scattering_realizes_source_structural_amplitude_probability_explanation</code><span aria-hidden="true"> · </span><code>born_elastic_probability_realizes_shared_amplitude_outcome_probability</code><span aria-hidden="true"> · </span><code>born_shared_amplitude_probability_realizes_predictive_probability</code><span aria-hidden="true"> · </span><code>born_elastic_probability_exhibits_nonvacuous_shared_amplitude_outcome_probability</code><span aria-hidden="true"> · </span><code>born_amplitude_probability_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>born_elastic_probability_establishes_grounded_shared_result</code><span aria-hidden="true"> · </span><code>grounded_born_amplitude_probability_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>amplitude_label_does_not_supply_equation_four_weight</code><span aria-hidden="true"> · </span><code>elastic_weight_label_does_not_supply_equation_eleven</code><span aria-hidden="true"> · </span><code>directional_weight_label_does_not_supply_equation_nineteen</code><span aria-hidden="true"> · </span><code>inelastic_transition_label_does_not_supply_equations_nine_and_ten</code><span aria-hidden="true"> · </span><code>represented_amplitude_does_not_supply_weight_calculation</code><span aria-hidden="true"> · </span><code>calculated_weight_does_not_supply_probability_interpretation</code><span aria-hidden="true"> · </span><code>energy_balance_does_not_calculate_channel_amplitude</code><span aria-hidden="true"> · </span><code>conservation_restriction_does_not_select_an_individual_path</code><span aria-hidden="true"> · </span><code>below_threshold_elasticity_does_not_supply_higher_channel_opening</code><span aria-hidden="true"> · </span><code>qualitative_interference_evidence_does_not_test_exact_formula</code><span aria-hidden="true"> · </span><code>aperiodic_stationary_success_does_not_supply_nonstationary_decisive_test</code><span aria-hidden="true"> · </span><code>expected_radiation_analogy_does_not_supply_coupling_law</code><span aria-hidden="true"> · </span><code>initial_value_structure_does_not_complete_radiation_predictions</code><span aria-hidden="true"> · </span><code>predictive_branching_does_not_by_itself_imply_ontic_branching</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (16)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>interpretation_test_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>periodic_frequency_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>continuum_frequency_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>one_dimensional_flux_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>directional_scattering_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>elastic_scattering_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>inelastic_transition_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>threshold_structure_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>dipole_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>qualified_evidence_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>practical_indeterminism_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>open_radiation_extension_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_paper_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (17)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>local_setup_steps_do_not_claim_unearned_predecessors</code><span aria-hidden="true"> · </span><code>late_local_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>threshold_and_radiation_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>early_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>middle_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>late_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>dependent_steps_name_inherited_outputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>dipole_result_retains_controlled_approximation</code><span aria-hidden="true"> · </span><code>evidence_result_retains_interpretive_status</code><span aria-hidden="true"> · </span><code>radiation_result_retains_expectation_and_open_obligation</code><span aria-hidden="true"> · </span><code>interpretation_test_scope_retains_open_obligation</code><span aria-hidden="true"> · </span><code>complete_result_retains_interpretation_test_scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (41)</h3>
+            <p class="identifier-run"><code>interpretationTestScope</code><span aria-hidden="true"> · </span><code>periodicSetup</code><span aria-hidden="true"> · </span><code>periodicCalculation</code><span aria-hidden="true"> · </span><code>periodicResult</code><span aria-hidden="true"> · </span><code>continuumSetup</code><span aria-hidden="true"> · </span><code>continuumCalculation</code><span aria-hidden="true"> · </span><code>continuumResult</code><span aria-hidden="true"> · </span><code>oneDimensionalSetup</code><span aria-hidden="true"> · </span><code>asymptoticCalculation</code><span aria-hidden="true"> · </span><code>fluxCalculation</code><span aria-hidden="true"> · </span><code>oneDimensionalResult</code><span aria-hidden="true"> · </span><code>directionalSetup</code><span aria-hidden="true"> · </span><code>directionalCalculation</code><span aria-hidden="true"> · </span><code>directionalFormula</code><span aria-hidden="true"> · </span><code>directionalResult</code><span aria-hidden="true"> · </span><code>elasticSetup</code><span aria-hidden="true"> · </span><code>elasticCalculation</code><span aria-hidden="true"> · </span><code>elasticResult</code><span aria-hidden="true"> · </span><code>inelasticSetup</code><span aria-hidden="true"> · </span><code>inelasticCalculation</code><span aria-hidden="true"> · </span><code>inelasticFormula</code><span aria-hidden="true"> · </span><code>inelasticResult</code><span aria-hidden="true"> · </span><code>thresholdSetup</code><span aria-hidden="true"> · </span><code>belowFirstThreshold</code><span aria-hidden="true"> · </span><code>aboveFirstThreshold</code><span aria-hidden="true"> · </span><code>thresholdCalculation</code><span aria-hidden="true"> · </span><code>thresholdResult</code><span aria-hidden="true"> · </span><code>dipoleSetup</code><span aria-hidden="true"> · </span><code>dipoleCalculation</code><span aria-hidden="true"> · </span><code>dipoleResult</code><span aria-hidden="true"> · </span><code>evidenceSetup</code><span aria-hidden="true"> · </span><code>evidenceAssessment</code><span aria-hidden="true"> · </span><code>evidenceResult</code><span aria-hidden="true"> · </span><code>conservationRestrictedChannelScope</code><span aria-hidden="true"> · </span><code>interpretationSetup</code><span aria-hidden="true"> · </span><code>interpretationAssessment</code><span aria-hidden="true"> · </span><code>interpretationResult</code><span aria-hidden="true"> · </span><code>radiationSetup</code><span aria-hidden="true"> · </span><code>radiationOpen</code><span aria-hidden="true"> · </span><code>radiationResult</code><span aria-hidden="true"> · </span><code>completePaperResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (41)</h3>
+            <p class="identifier-run"><code>interpretationTestScope</code><span aria-hidden="true"> · </span><code>periodicSetup</code><span aria-hidden="true"> · </span><code>periodicCalculation</code><span aria-hidden="true"> · </span><code>periodicResult</code><span aria-hidden="true"> · </span><code>continuumSetup</code><span aria-hidden="true"> · </span><code>continuumCalculation</code><span aria-hidden="true"> · </span><code>continuumResult</code><span aria-hidden="true"> · </span><code>oneDimensionalSetup</code><span aria-hidden="true"> · </span><code>asymptoticCalculation</code><span aria-hidden="true"> · </span><code>fluxCalculation</code><span aria-hidden="true"> · </span><code>oneDimensionalResult</code><span aria-hidden="true"> · </span><code>directionalSetup</code><span aria-hidden="true"> · </span><code>directionalCalculation</code><span aria-hidden="true"> · </span><code>directionalFormula</code><span aria-hidden="true"> · </span><code>directionalResult</code><span aria-hidden="true"> · </span><code>elasticSetup</code><span aria-hidden="true"> · </span><code>elasticCalculation</code><span aria-hidden="true"> · </span><code>elasticResult</code><span aria-hidden="true"> · </span><code>inelasticSetup</code><span aria-hidden="true"> · </span><code>inelasticCalculation</code><span aria-hidden="true"> · </span><code>inelasticFormula</code><span aria-hidden="true"> · </span><code>inelasticResult</code><span aria-hidden="true"> · </span><code>thresholdSetup</code><span aria-hidden="true"> · </span><code>belowFirstThreshold</code><span aria-hidden="true"> · </span><code>aboveFirstThreshold</code><span aria-hidden="true"> · </span><code>thresholdCalculation</code><span aria-hidden="true"> · </span><code>thresholdResult</code><span aria-hidden="true"> · </span><code>dipoleSetup</code><span aria-hidden="true"> · </span><code>dipoleCalculation</code><span aria-hidden="true"> · </span><code>dipoleResult</code><span aria-hidden="true"> · </span><code>evidenceSetup</code><span aria-hidden="true"> · </span><code>evidenceAssessment</code><span aria-hidden="true"> · </span><code>evidenceResult</code><span aria-hidden="true"> · </span><code>conservationRestrictedChannelScope</code><span aria-hidden="true"> · </span><code>interpretationSetup</code><span aria-hidden="true"> · </span><code>interpretationAssessment</code><span aria-hidden="true"> · </span><code>interpretationResult</code><span aria-hidden="true"> · </span><code>radiationSetup</code><span aria-hidden="true"> · </span><code>radiationOpen</code><span aria-hidden="true"> · </span><code>radiationResult</code><span aria-hidden="true"> · </span><code>completePaperResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (41)</h3>
+            <p class="identifier-run"><code>stateInterpretationTestScope</code><span aria-hidden="true"> · </span><code>statePeriodicSetup</code><span aria-hidden="true"> · </span><code>supplyPeriodicCalculation</code><span aria-hidden="true"> · </span><code>derivePeriodicResult</code><span aria-hidden="true"> · </span><code>stateContinuumSetup</code><span aria-hidden="true"> · </span><code>supplyContinuumCalculation</code><span aria-hidden="true"> · </span><code>deriveContinuumResult</code><span aria-hidden="true"> · </span><code>stateOneDimensionalSetup</code><span aria-hidden="true"> · </span><code>supplyAsymptoticCalculation</code><span aria-hidden="true"> · </span><code>supplyFluxCalculation</code><span aria-hidden="true"> · </span><code>deriveOneDimensionalResult</code><span aria-hidden="true"> · </span><code>stateDirectionalSetup</code><span aria-hidden="true"> · </span><code>supplyDirectionalCalculation</code><span aria-hidden="true"> · </span><code>deriveDirectionalFormula</code><span aria-hidden="true"> · </span><code>deriveDirectionalResult</code><span aria-hidden="true"> · </span><code>stateElasticSetup</code><span aria-hidden="true"> · </span><code>supplyElasticCalculation</code><span aria-hidden="true"> · </span><code>deriveElasticResult</code><span aria-hidden="true"> · </span><code>stateInelasticSetup</code><span aria-hidden="true"> · </span><code>supplyInelasticCalculation</code><span aria-hidden="true"> · </span><code>deriveInelasticFormula</code><span aria-hidden="true"> · </span><code>deriveInelasticResult</code><span aria-hidden="true"> · </span><code>stateThresholdSetup</code><span aria-hidden="true"> · </span><code>stateBelowFirstThreshold</code><span aria-hidden="true"> · </span><code>stateAboveFirstThreshold</code><span aria-hidden="true"> · </span><code>supplyThresholdCalculation</code><span aria-hidden="true"> · </span><code>deriveThresholdResult</code><span aria-hidden="true"> · </span><code>stateDipoleSetup</code><span aria-hidden="true"> · </span><code>supplyDipoleCalculation</code><span aria-hidden="true"> · </span><code>deriveDipoleResult</code><span aria-hidden="true"> · </span><code>stateEvidenceSetup</code><span aria-hidden="true"> · </span><code>supplyEvidenceAssessment</code><span aria-hidden="true"> · </span><code>deriveEvidenceResult</code><span aria-hidden="true"> · </span><code>stateConservationRestrictedChannelScope</code><span aria-hidden="true"> · </span><code>stateInterpretationSetup</code><span aria-hidden="true"> · </span><code>supplyInterpretationAssessment</code><span aria-hidden="true"> · </span><code>deriveInterpretationResult</code><span aria-hidden="true"> · </span><code>stateRadiationSetup</code><span aria-hidden="true"> · </span><code>stateRadiationOpen</code><span aria-hidden="true"> · </span><code>deriveRadiationResult</code><span aria-hidden="true"> · </span><code>assembleCompletePaper</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (13)</h3>
+            <p class="identifier-run"><code>interpretationTestScope</code><span aria-hidden="true"> · </span><code>periodicFrequencies</code><span aria-hidden="true"> · </span><code>continuumFrequencies</code><span aria-hidden="true"> · </span><code>oneDimensionalFlux</code><span aria-hidden="true"> · </span><code>directionalScattering</code><span aria-hidden="true"> · </span><code>elasticScattering</code><span aria-hidden="true"> · </span><code>inelasticTransition</code><span aria-hidden="true"> · </span><code>thresholdStructure</code><span aria-hidden="true"> · </span><code>dipoleAssessment</code><span aria-hidden="true"> · </span><code>qualifiedEvidence</code><span aria-hidden="true"> · </span><code>practicalIndeterminism</code><span aria-hidden="true"> · </span><code>openRadiationExtension</code><span aria-hidden="true"> · </span><code>completePaper</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (13)</h3>
+            <p class="identifier-run"><code>openNonstationaryDecisiveTest</code><span aria-hidden="true"> · </span><code>normalizedDiscreteWeights</code><span aria-hidden="true"> · </span><code>continuumCellLimit</code><span aria-hidden="true"> · </span><code>asymptoticFluxBalance</code><span aria-hidden="true"> · </span><code>sphericalDirectionalWeight</code><span aria-hidden="true"> · </span><code>elasticBornApproximation</code><span aria-hidden="true"> · </span><code>inelasticChannelReduction</code><span aria-hidden="true"> · </span><code>energyThresholdClassification</code><span aria-hidden="true"> · </span><code>qualifiedDipoleComparison</code><span aria-hidden="true"> · </span><code>diffractionEvidenceAssessment</code><span aria-hidden="true"> · </span><code>probabilisticInterpretation</code><span aria-hidden="true"> · </span><code>expectedButOpenExtension</code><span aria-hidden="true"> · </span><code>completeAssessment</code></p>
+          </div>
+        </div>
+      </details>
+          <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="interpretationTestScope">
+        <h3 data-route-field="identifier"><code>interpretationTestScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>openNonstationaryDecisiveTest</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateInterpretationTestScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>interpretationTestScope</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="periodicFrequencies">
+        <h3 data-route-field="identifier"><code>periodicFrequencies</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>normalizedDiscreteWeights</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePeriodicSetup</code>, <code>supplyPeriodicCalculation</code>, <code>derivePeriodicResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>periodicResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="continuumFrequencies">
+        <h3 data-route-field="identifier"><code>continuumFrequencies</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>continuumCellLimit</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>periodicFrequencies</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateContinuumSetup</code>, <code>supplyContinuumCalculation</code>, <code>deriveContinuumResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>continuumResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="oneDimensionalFlux">
+        <h3 data-route-field="identifier"><code>oneDimensionalFlux</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>asymptoticFluxBalance</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>continuumFrequencies</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateOneDimensionalSetup</code>, <code>supplyAsymptoticCalculation</code>, <code>supplyFluxCalculation</code>, <code>deriveOneDimensionalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>oneDimensionalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="directionalScattering">
+        <h3 data-route-field="identifier"><code>directionalScattering</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>sphericalDirectionalWeight</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>continuumFrequencies</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDirectionalSetup</code>, <code>supplyDirectionalCalculation</code>, <code>deriveDirectionalFormula</code>, <code>deriveDirectionalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>directionalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="elasticScattering">
+        <h3 data-route-field="identifier"><code>elasticScattering</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>elasticBornApproximation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>directionalScattering</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateElasticSetup</code>, <code>supplyElasticCalculation</code>, <code>deriveElasticResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>elasticResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="inelasticTransition">
+        <h3 data-route-field="identifier"><code>inelasticTransition</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>inelasticChannelReduction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>elasticScattering</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateInelasticSetup</code>, <code>supplyInelasticCalculation</code>, <code>deriveInelasticFormula</code>, <code>deriveInelasticResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>inelasticResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="thresholdStructure">
+        <h3 data-route-field="identifier"><code>thresholdStructure</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>energyThresholdClassification</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>inelasticTransition</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateThresholdSetup</code>, <code>stateBelowFirstThreshold</code>, <code>stateAboveFirstThreshold</code>, <code>supplyThresholdCalculation</code>, <code>deriveThresholdResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>thresholdResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="dipoleAssessment">
+        <h3 data-route-field="identifier"><code>dipoleAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedDipoleComparison</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>inelasticTransition</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDipoleSetup</code>, <code>supplyDipoleCalculation</code>, <code>deriveDipoleResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>dipoleResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="qualifiedEvidence">
+        <h3 data-route-field="identifier"><code>qualifiedEvidence</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>diffractionEvidenceAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>directionalScattering</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateEvidenceSetup</code>, <code>supplyEvidenceAssessment</code>, <code>deriveEvidenceResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>evidenceResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="practicalIndeterminism">
+        <h3 data-route-field="identifier"><code>practicalIndeterminism</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>probabilisticInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>inelasticTransition</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateConservationRestrictedChannelScope</code>, <code>stateInterpretationSetup</code>, <code>supplyInterpretationAssessment</code>, <code>deriveInterpretationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>interpretationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="openRadiationExtension">
+        <h3 data-route-field="identifier"><code>openRadiationExtension</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>expectedButOpenExtension</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRadiationSetup</code>, <code>stateRadiationOpen</code>, <code>deriveRadiationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>radiationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completePaper">
+        <h3 data-route-field="identifier"><code>completePaper</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completeAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>interpretationTestScope</code>, <code>periodicFrequencies</code>, <code>continuumFrequencies</code>, <code>oneDimensionalFlux</code>, <code>directionalScattering</code>, <code>elasticScattering</code>, <code>inelasticTransition</code>, <code>thresholdStructure</code>, <code>dipoleAssessment</code>, <code>qualifiedEvidence</code>, <code>practicalIndeterminism</code>, <code>openRadiationExtension</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompletePaper</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completePaperResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong>
+      This edition translates proposition-valued Lean content into expository
+      physics prose while preserving route boundaries and epistemic qualifiers.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/BornCollisions1926.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/BornCollisions1926/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/BornCollisions1926/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>
+    ← Return to reading
+  </button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-test-scope","label":"Scope: interpretation test","terms":["interpretation-test scope","aperiodic stationary","partial test","nonstationary decisive test","damped probability-wave interference","spacetime-free coupling"]},
+      {"target":"concept-periodic","label":"Probability role: periodic frequency","terms":["periodic state frequency","discrete ensemble frequencies","periodic frequency rule","ensemble state frequency"]},
+      {"target":"concept-continuum","label":"Probability role: continuum frequency","terms":["continuum momentum frequency","continuum frequencies","momentum frequency","momentum cell"]},
+      {"target":"concept-flux","label":"Route: one-dimensional flux balance","terms":["one-dimensional flux balance","flux calculation","reflected/transmitted outcome alternative","wave-energy flux"]},
+      {"target":"concept-directional","label":"Result: directional particle frequency","terms":["directional particle frequency","directional frequency","spherical asymptotic","direction-dependent weight"]},
+      {"target":"concept-first-born","label":"Approximation: first Born","terms":["first Born approximation","first Born route","first-order calculation"]},
+      {"target":"concept-elastic","label":"Result: elastic scattering probability","terms":["elastic scattering probability","elastic probability","elastic amplitude","elastic weight"]},
+      {"target":"concept-inelastic","label":"Result: inelastic transition probability","terms":["inelastic transition probability","inelastic transition","inelastic amplitude","transition probability"]},
+      {"target":"concept-threshold","label":"Result: excitation threshold","terms":["excitation threshold","threshold structure","below the first excitation","between first and second thresholds","de-excitation"]},
+      {"target":"concept-dipole","label":"Assessment: qualified dipole","terms":["qualified dipole assessment","dipole approximation","noncentral dipole regime","induced-radiation coefficient"]},
+      {"target":"concept-evidence","label":"Evidence: qualified diffraction","terms":["qualified diffraction evidence","diffraction interpretation","interference maxima","quantitative formula test"]},
+      {"target":"concept-guiding","label":"Interpretation: guiding field","terms":["guiding field","causal probability evolution","probabilities to collision paths","conservation-restricted channel","conservation does not select"]},
+      {"target":"concept-indeterminism","label":"Interpretation: practical indeterminism","terms":["practical indeterminism","hidden phase parameter","deterministic completion","individual outcome"]},
+      {"target":"concept-roles","label":"Semantics: distinct probability roles","terms":["distinct probability roles","ensemble-frequency role","predictive path probability","predictive-probability predicates"]},
+      {"target":"concept-branching","label":"Semantics: predictive branching","terms":["predictive branching","ontic branching","distinct positive-weight outcome channels"]},
+      {"target":"concept-radiation","label":"Scope: open radiation extension","terms":["open radiation extension","radiation analogy","decay initial-value problem","matter–radiation coupling","lifetime theory","damping","linewidth"]},
+      {"target":"concept-shared","label":"Framework: amplitude to outcome probability","terms":["shared amplitude–outcome probability","shared amplitude-to-outcome route","amplitude-to-outcome-probability pattern","outcome-probability interpretation"]},
+      {"target":"concept-complete","label":"Conclusion: complete ordered result","terms":["complete ordered result","complete paper conjunction","twelve substantive results"]},
+      {"target":"eq-periodic","label":"Equation 1: periodic weights","terms":["normalized complete basis","squared-coefficient weight","additive state weights"]},
+      {"target":"eq-continuum","label":"Equation 2: continuum limit","terms":["mean normalization","finite periodic limit","known incoming distribution"]},
+      {"target":"eq-flux","label":"Equation 3: channel balance","terms":["perturbation series","asymptotic decomposition","incoming intensity"]},
+      {"target":"eq-directional","label":"Equation 4: spherical direction","terms":["selected direction","three-dimensional free motion"]},
+      {"target":"eq-elastic","label":"Equation 5: elastic probability","terms":["particle number conserved","elastic potential scattering"]},
+      {"target":"eq-inelastic","label":"Equation 6: inelastic channel","terms":["atomic spectrum","interaction matrix element","channel equation","energy balance"]},
+      {"target":"eq-threshold","label":"Equation 7: energy thresholds","terms":["ordered atomic levels","only the elastic channel","selected inelastic channel open"]},
+      {"target":"eq-dipole","label":"Equation 8: dipole limits","terms":["spontaneous coefficient","higher order","Ramsauer effect"]},
+      {"target":"eq-evidence","label":"Equation 9: evidence scope","terms":["qualitative support","exact formula"]},
+      {"target":"eq-interpretation","label":"Equation 10: practical indeterminism","terms":["probability evolution","theory does not determine"]},
+      {"target":"eq-roles","label":"Equation 11: probability roles","terms":["ensemble frequency of a state","predictive probability of a channel"]},
+      {"target":"eq-radiation","label":"Equation 12: open radiation program","terms":["decay initial-value problem","coupled matter/electromagnetic equations","unknown coupling","unavailable lifetime theory","transition probability","damping","linewidth"]},
+      {"target":"eq-complete","label":"Equation 13: complete synthesis","terms":["logical synthesis","all twelve"]},
+      {"target":"eq-shared","label":"Equation 14: shared probability route","terms":["amplitude representing the selected state","weight calculated from that amplitude"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+                                                                                  Similarity Renormalization Group
+                                                                                  for Nucleon-Nucleon Interactions
+                                                                              S.K. Bogner,∗ R.J. Furnstahl,† and R.J. Perry‡
+                                                                 Department of Physics, The Ohio State University, Columbus, OH 43210
+                                                                                        (Dated: February 9, 2020)
+                                                       The similarity renormalization group (SRG) is based on unitary transformations that suppress
+                                                    off-diagonal matrix elements, forcing the hamiltonian towards a band-diagonal form. A simple
+                                                    SRG transformation applied to nucleon-nucleon interactions leads to greatly improved convergence
+                                                    properties while preserving observables, and provides a method to consistently evolve many-body
+                                                    potentials and other operators.
+
+                                                    PACS numbers: 21.30.-x,05.10.Cc,13.75.Cs
+
+
+
+
+arXiv:nucl-th/0611045v1 13 Nov 2006
+                                         Progress on the nuclear many-body problem has been           tions. The success of the SRG combined with advances
+                                      hindered for decades because nucleon-nucleon (NN) po-           in chiral effective field theory (EFT) [12, 13] opens the
+                                      tentials that reproduce elastic scattering phase shifts typ-    door to the consistent construction and RG evolution of
+                                      ically exhibit strong short-range repulsion as well as a        many-body potentials and other operators.
+                                      strong tensor force. This leads to strongly correlated             The similarity RG approach was developed indepen-
+                                      many-body wave functions and highly nonperturbative             dently by Glazek and Wilson [8] and by Wegner [9]. We
+                                      few- and many-body systems. But recent work shows               follow Wegner’s formulation in terms of a flow equation
+                                      how a cutoff on relative momentum can be imposed                for the hamiltonian. The initial hamiltonian in the center
+                                      and evolved to lower values using renormalization group         of mass H = Trel + V , where Trel is the relative kinetic
+                                      (RG) methods, thus eliminating the troublesome high-            energy, is transformed by the unitary operator U (s) ac-
+                                      momentum modes [1, 2]. The evolved NN potentials                cording to
+                                      are energy-independent and preserve two-nucleon observ-
+                                      ables for relative momenta up to the cutoff. Such po-                          Hs = U (s)HU † (s) ≡ Trel + Vs ,                (1)
+                                      tentials, known generically as Vlow k , are more pertur-
+                                                                                                      where s is the flow parameter. This also defines the
+                                      bative and generate much less correlated wave functions
+                                                                                                      evolved potential Vs , with Trel taken to be independent
+                                      [2, 3, 4, 5, 6, 7], vastly simplifying the many-body prob-
+                                                                                                      of s. Then Hs evolves according to
+                                      lem. However, a full RG evolution of essential few-body
+                                      potentials has not yet been achieved.                                                  dHs
+                                                                                                                                 = [η(s), Hs ] ,                     (2)
+                                         An alternative path to decoupling high-momentum                                      ds
+                                      from low-momentum physics is the similarity renormal-
+                                                                                                      with
+                                      ization group (SRG), which is based on unitary transfor-
+                                      mations that suppress off-diagonal matrix elements, driv-                               dU (s) †
+                                      ing the hamiltonian towards a band-diagonal form [8, 9,                        η(s) =         U (s) = −η † (s) .               (3)
+                                                                                                                               ds
+                                      10, 11]. The SRG potentials are automatically energy in-
+                                      dependent and have the feature that high-energy phase           Choosing η(s) specifies the transformation.             Here we
+                                      shifts (and other high-energy NN observables), while typ-       make perhaps the simplest choice [10],
+                                      ically highly model dependent, are preserved, unlike the                                η(s) = [Trel , Hs ] ,                  (4)
+                                      case with Vlow k as usually implemented. Most impor-
+                                      tant, the same transformations renormalize all operators,       which gives the flow equation,
+                                      including many-body operators, and the class of trans-
+                                      formations can be tailored for effectiveness in particular                          dHs
+                                                                                                                              = [[Trel , Hs ], Hs ] .                (5)
+                                      problems.                                                                            ds
+                                         Here we make the first exploration of SRG for nucleon-       Other choices will be studied elsewhere [14].
+                                      nucleon interactions, using a particularly simple choice of       For any given partial wave in the space of relative mo-
+                                      SRG transformation, which nevertheless works exceed-            mentum NN states, Eq. (5) means that the potential in
+                                      ingly well. We find the same benefits of Vlow k : more          momentum
+                                                                                                            R ∞ space evolves as (with normalization so that
+                                      perturbative interactions and lessened correlations, with       1 = π2 0 |qiq 2 dqhq| and in units where ~2 /M = 1),
+                                      improved convergence in few- and many-body calcula-
+                                                                                                             dVs (k, k ′ )
+                                                                                                                           = −(k 2 − k ′2 )2 Vs (k, k ′ )
+                                                                                                                 ds               Z
+                                                                                                                               2 ∞ 2
+                                      ∗ Electronic address: bogner@mps.ohio-state.edu                                        +         q dq (k 2 + k ′2 − 2q 2 )
+                                      † Electronic address: furnstahl.1@osu.edu                                                π 0
+                                      ‡ Electronic address: perry.6@osu.edu                                                             × Vs (k, q) Vs (q, k ′ ) .   (6)
+                                                                                                                                          2
+
+
+
+
+FIG. 1: Contour plots illustrating the evolution of the 1 S0 (left) and 3 S1 (right) potentials with λ ≡ s−1/4 . The initial potential
+on the left is a chiral N3 LO potential with a 600 MeV cutoff [12] and on the right is an N3 LO potential with a 550 MeV cutoff
+on the Lippmann-Schwinger equation and a 600 MeV cutoff on a regularized spectral representation of two-pion exchange [13].
+
+
+                    60                                                                75
+                                                            1                                                                 3
+                                                             S0                       50                                       S1
+                    30
+
+
+      δ(E) [deg]                                                        δ(E) [deg]
+                                                                                      25
+                     0                                                                 0
+                               3
+                              N LO [550/600]                                         −25         3
+                                                                                                N LO [550/600]
+                   −30         3                                                                 3
+                              N LO [600]                                                        N LO [600]
+                                                                                     −50
+                   −60
+                         0   100   200      300       400   500   600                      0   100   200      300       400   500   600
+                                         Elab [MeV]                                                        Elab [MeV]
+
+FIG. 2: S-wave phase shifts after evolving in λ starting from the two chiral EFT N3 LO potentials from Fig. 1. For each initial
+potential, the phase shifts for different λ agree to within the widths of the lines at all energies shown.
+
+
+(The additional matrix structure of Vs in coupled chan-                 the high-momentum diagonal, and on the right is the S-
+nels such as 3 S1 –3 D1 is implicit.) For matrix elements               wave part of the 3 S1 –3 D1 coupled channel starting from
+far from the diagonal, the first term on the right side of              one of the potentials from Ref. [13], which has more far
+Eq. (6) evidently dominates and exponentially suppresses                off-diagonal strength initially and comparatively weaker
+these elements as s increases. The parameter λ ≡ s−1/4                  higher-momentum strength on the diagonal. The initial
+provides a measure of the spread of off-diagonal strength.              momentum-space potential differs significantly among in-
+While further analytic analysis is possible, we instead                 teractions that are phase-equivalent up to the NN in-
+turn to a numerical demonstration that the flow toward                  elastic threshold, but these examples show characteristic
+the diagonal is a general result. By discretizing the rel-              features of the evolution in λ. In particular, we see a
+ative momentum space on a grid of gaussian integration                  systematic suppression of off-diagonal strength, as antic-
+points, we obtain a simple (but nonlinear) system of first-             ipated, with the width of the diagonal scaling as λ2 .
+order coupled differential equations, with the boundary
+condition that Vs (k, k ′ ) at the initial s (or λ) is equal to           Since the SRG transformation is unitary, observables
+the initial potential.                                                  are unchanged at all energies, up to numerical errors.
+                                                                        This is shown by Fig. 2, in which phase shifts for the two
+   The evolution of the hamiltonian according to Eq. (6)                chiral EFT potentials are plotted, including the values
+as s increases (or λ decreases) is illustrated in Fig. 1,               at high energies where they are not constrained by data
+using two initial chiral EFT potentials [12, 13]. On the                (above Elab = 300 MeV). For a given potential, there is
+left is 1 S0 starting from the harder (600 MeV cutoff) po-              no visible variation with λ. Similarly, the binding en-
+tential from Ref. [12], which has significant strength near             ergy and asymptotic normalizations for the deuteron are
+                                                                                                                                                                                       3
+
+independent of λ [14].                                                                                                     0
+   As λ is lowered, different initial potentials flow to sim-
+                                                                                                                                       1
+ilar forms at low momentum while remaining distinct at                                                                                     S0
+higher momentum. The low-momentum parts also be-                                                           ην(0)       −1
+come similar to Vlow k potentials. These observations are
+illustrated in Fig. 3 for two particular slices of the poten-                                                          −2
+tials from Fig. 1. They will be explored in much greater
+detail in Ref. [14].                                                                                                       0
+
+
+                 1.0                                                                                       ην(0)       −1              3        3
+                           1
+                                                                                                                                           S1− D1
+
+  V(k,k) [fm]
+                           S0
+                 0.0
+                                                                                                                       −2
+                −1.0                                                                                                           1                    2        3         4       5
+                                                                                                                                                                 −1
+                                                                                                                                                        λ [fm ]
+                −2.0
+                 0.0                                                                      FIG. 4: The largest repulsive Weinberg eigenvalues as a func-
+                           3                                                              tion of λ in the 1 S0 channel and the 3 S1 –3 D1 coupled channel
+
+
+  V(0,k) [fm]
+                           S1                                                             for the same initial potentials as in Fig. 1.
+                −1.0                                        −1
+                                                    λ = 2 fm [600 MeV]
+                                                            −1
+                                                    λ = 2 fm [550/600 MeV]
+                −2.0                                                       −1
+                                                    Vlow k with Λ = 2 fm                  Weinberg eigenvalues at zero energy are shown as a func-
+                                                                                          tion of λ in Fig. 4 for the 1 S0 channel and the 3 S1 –3 D1
+                −3.0
+                       0           1        2         3          4              5         coupled channel. In both channels, the large negative
+                                                      −1                                  eigenvalues at large λ reflect the repulsive core of the ini-
+                                                 k [fm ]
+                                                                                          tial potentials. They rapidly evolves to small values as λ
+FIG. 3: Matrix elements of the evolved SRG potentials at λ =                              decreases to 2 fm−1 and below, as also observed with the
+2 fm−1 for 1 S0 (top, diagonal elements) and 3 S1 (bottom, off-                           Vlow k evolution [6]. However, the intermediate increase
+diagonal elements) for the same initial potentials as in Fig. 1.                          for the sub-leading eigenvalues in 1 S0 is a new feature of
+Also shown is the Vlow k potential with a smooth (exponential)                            the SRG that merits further study [14].
+regulator for momentum cutoff Λ = 2 fm−1 , from the two
+potentials (600 MeV above and 550/600 MeV below).
+                                                                                                                       0
+                                                                                                                 10                3
+                                                                                                                               N LO [550/600]
+   We can quantify the perturbativeness of the potential
+as we evolve to lower λ by using the eigenvalue analysis                                                              −1
+                                                                                                                 10
+introduced long ago by Weinberg [15] and recently ap-
+
+
+                                                                                             |Ed - Evar| [MeV]
+plied in an analysis of Vlow k potentials [6]. Consider the
+operator Born series for the T -matrix at energy E (for                                                               −2
+                                                                                                                 10
+simplicity we assume E ≤ 0):
+
+                                                    1                                                                 −3
+                               T (E) = Vs + Vs            Vs + · · ·                (7)                          10
+                                                 E − Trel                                                                                                              Nmax = 6
+                                                                                                                      −4                                               Nmax = 10
+By finding the eigenvalues and eigenvectors of                                                                   10
+                                                                                                                                                                       Nmax = 16
+                                   1
+                                         Vs |Γν i = ην (E)|Γν i ,                   (8)                               −5
+                                E − Trel                                                                         10                         1            2             3           4
+                                                                                                                                                                  −1
+and then acting with T (E) on the eigenvectors,                                                                                                         λ [fm ]
+
+                       T (E)|Γν i = Vs |Γν i(1 + ην + ην2 + · · · ) ,               (9)   FIG. 5: The absolute error vs. λ of the predicted deuteron
+                                                                                          binding energy from a variational calculation in a fixed-size
+it follows that nonperturbative behavior at energy E is                                   basis of harmonic oscillators (Nmax ~ω excitations). The ini-
+signaled by one or more eigenvalues with |ην (E)| ≥ 1                                     tial potential is from Ref. [13].
+[15]. (See Ref. [6] for a more detailed discussion in the
+context of evolving Vlow k potentials.)                                                     The more perturbative potentials at lower λ induce
+   It suffices for our purposes to consider a single energy                               weaker short-range correlations in few- and many-body
+(e.g., E = 0), and to consider only the negative eigenval-                                wave functions, which in turn leads to greatly improved
+ues, which are associated with the short-range repulsion.                                 convergence in variational calculations. This is illus-
+                                                                                                                               4
+
+trated via calculations of the binding energy of the               evolution of the net three-body contribution, follows a
+deuteron and triton by diagonalization in a harmonic os-           similar pattern to that seen with Vlow k [4, 7]: a slow de-
+cillator basis, as shown in Figs. 5 and 6. For a fixed basis       crease as λ decreases, reaching a minimum for λ between
+size, a more accurate estimate is obtained with smaller λ          1.5 fm−1 and 2 fm−1 , and then a rapid increase.
+or, conversely, at fixed λ the convergence with basis size            The consistent RG evolution of few-body interactions
+becomes more rapid. The improvement in convergence                 is an important unsolved problem for low-momentum po-
+is similar to that found with smoothly regulated Vlow k            tentials. In Vlow k calculations to date, an approximate
+potentials [7]. At finite density, analogous effects led to        evolution is made by fitting the leading chiral EFT three-
+perturbative behavior in nuclear matter for Vlow k poten-          body force at each cutoff while evolving the two-body
+tials [5]. Preliminary results support a similar conclusion        interaction exactly [4]. Generalizing the RG evolution
+for the SRG potentials [14].                                       to include the three-body interaction is, at least, techni-
+                                                                   cally challenging. However, in contrast to the machinery
+             −5.0                                                  used to construct Vlow k , the SRG method does not re-
+                                                initial
+                                                         −1        quire the solution of the full three-nucleon problem (i.e.,
+                                                λ = 4 fm
+             −5.5                                        −1        bound state wave functions plus all scattering wave func-
+                                                λ = 3 fm
+                                                         −1        tions in all breakup channels) to consistently evolve the
+                                                λ = 2 fm
+             −6.0                                        −1        three-nucleon interactions. Thus, the concomitant evo-
+                                                λ = 1 fm
+                                                                   lution of three-nucleon interactions becomes practical by
+
+  Et [MeV]
+             −6.5                                                  applying Eq. (5) in the three-particle space.
+                          600 MeV             550/600 MeV             In summary, the SRG applied to nucleon-nucleon po-
+             −7.0
+                                                                   tentials works as advertised even for a simple choice of
+             −7.5
+                                                                   transformation, driving the hamiltonian (in momentum
+                                                                   space) towards the diagonal, making it more perturbative
+             −8.0                                                  and more convergent in few-body calculations. There is
+                                                                   much to explore, such as the nature of the decoupling
+             −8.5                                                  of high- and low-energy physics implied by Fig. 1 and
+                                                                   whether other choices of η in Eq. (4) could be more effec-
+                    10    20        30   10     20        30       tive in making the hamiltonian diagonal. For example,
+                         Nmax                 Nmax
+                                                                   the replacement Trel → Hd , where Hd is the diagonal part
+                                                                   of the hamiltonian, or some function of Trel [14] are easily
+FIG. 6: The variational binding energy for selected λ of the       implemented. Most important is the consistent evolution
+triton with two-nucleon interactions only, as a function of the
+                                                                   of non-hamiltonian and three-body operators.
+size of the harmonic oscillator space (Nmax ~ω excitations), for
+the same initial potentials as in Fig. 1.
+
+   In Fig. 6, the calculations for different λ converge to                             Acknowledgments
+different values for the binding energy of the triton. This
+reflects the contributions of the omitted (and evolving)              We thank A. Schwenk for useful comments. This work
+three-body interaction. The evolution with λ of the bind-          was supported in part by the National Science Founda-
+ing energy with NN interactions only, which is also the            tion under Grant No. PHY–0354916.
+
+
+
+
+ [1] E. Epelbaum, W. Glöckle, A. Krüger and U.G. Meißner,        [10] S. Szpigel and R. J. Perry, in Quantum Field Theory, A
+     Nucl. Phys. A645, 413 (1999).                                      20th Century Profile ed. A.N. Mitra, Hindustan Publish-
+ [2] S. K. Bogner, T. T. S. Kuo and A. Schwenk, Phys. Rept.             ing Com., New Delhi, 2000), arXiv:hep-ph/0009071.
+     386, 1 (2003).                                                [11] An alternative non-RG use of unitary transformations
+ [3] S. K. Bogner, A. Schwenk, T. T. S. Kuo and G. E. Brown,            to reduce correlations in many-body wave functions is
+     nucl-th/0111042.                                                   described in R. Roth, H. Hergert, P. Papakonstantinou,
+ [4] A. Nogga, S. K. Bogner and A. Schwenk, Phys. Rev. C                T. Neff and H. Feldmeier, Phys. Rev. C 72, 034002
+     70, 061002(R) (2004).                                              (2005), and references therein.
+ [5] S. K. Bogner, A. Schwenk, R. J. Furnstahl and A. Nogga,       [12] D. R. Entem and R. Machleidt, Phys. Rev. C 68,
+     Nucl. Phys. A763, 59 (2005).                                       041001(R) (2003).
+ [6] S. K. Bogner, R. J. Furnstahl, S. Ramanan and A.              [13] E. Epelbaum, W. Glöckle and U. G. Meißner, Nucl. Phys.
+     Schwenk, Nucl. Phys. A773, 203 (2006).                             A747, 362 (2005).
+ [7] S. K. Bogner, R. J. Furnstahl, S. Ramanan and                 [14] S. K. Bogner, R. J. Furnstahl, and R. J. Perry, in prepa-
+     A. Schwenk, arXiv:nucl-th/0609003.                                 ration.
+ [8] S. D. Glazek and K. G. Wilson, Phys. Rev. D 48, 5863          [15] S. Weinberg, Phys. Rev. 131, 440 (1963).
+     (1993); Phys. Rev. D 49, 4214 (1994).
+ [9] F. Wegner, Ann. Phys. (Leipzig) 3, 77 (1994).
+

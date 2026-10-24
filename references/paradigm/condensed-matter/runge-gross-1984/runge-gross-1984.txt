@@ -1,0 +1,312 @@
+VOLUME 52, NUMBER 12                       PHYSICAL REVIEW LETTERS                                                 19 MARCH 1984
+
+
+                          Density-Functional            Theory for Time-Dependent                 Systems
+
+                                                 Erich Runge and E. K. U. Gross
+
+                                                        (Received 16 August 1983)
+                     A density-functional   formalism comparable to the Hohenberg-Kohn-Sham              theory of the
+                  ground state is developed for arbitrary time-dependent systems. It is proven that the single-
+                  particle potential v( r t) leading to a given v-representabie density n ( r t) is uniquely deter-
+                  mined so that the corresponding map v          n is invertible. On the basis of this theorem, three
+                  schemes are derived to calculate the density: a set of hydrodynamical equations, a stationary
+                  action principle, and an effective single-particle Schrodinger equation.
+
+                  PACS numbers:   31.10. +z, 03.65.-w
+
+
+   Density-functional methods have become an im-                      theorem should look in a general td situation. The
+portant tool in the treatment of many-body prob-                      starting point is the td Schrodinger equation (SE)
+lems in atomic, molecular, solid state, and nuclear
+physics. ' The successful application to stationary
+                                                                             l Be(t)/Bt   =H(t)e(t), e(tp) = ep
+systems has recently sparked new interest in treat-                   (atomic units are used throughout this paper). The
+ing time-dependent     (td) problems in terms of den-                 Hamiltonian    H(t) = T+ V(t)+ 8' is assumed to
+sity functionals:    Atomic2 and nuclear3 scattering                  consist of the kinetic energy
+processes, photoabsorption       in atoms, 4 and the
+dynamical response of inhomogeneous metallic sys-
+tems's have been successfully discussed.
+                                                                             T = X,JI d'r   j, ( r ) ( — '7') j,( r ),
+                                                                                                        —,
+
+
+                                                                      a td, local, and spin-independent        single-particle   po-
+   However, as yet, a fundamental existence the-
+                                                                      tential
+orem comparable to the theorem of Hohenberg and
+Kohn7 (HK) could not be demonstrated for arbi-
+trary td systems. To illustrate the difficulties in-
+                                                                             V(t) = X, d'r v( r t)     j, ( r )j,( ),
+                                                                                                                    r
+
+volved we shall first give an outline of how such a                    and some spin-independent        particle-particle   interac-
+                                                                       tion
+      ))'=   —,
+                  gX, fd'r fd'r iI, ( r ) 0, ( r ')'N ( r, r ')0, ( r ') j ( r ).
+                                                    ,                    ,
+
+
+By solving the td SE (1) with various potentials
+v( r t) and a fixed initial state 4p we obtain a map                  provided   0 contains no time derivatives).
+F:v( r t) C)(t). Next we calculate the densities                         The proof of the traditional HK theorem is based
+n ( r t) = (4 (t) n ( r ) ~C (t)) with n ( r ) = g,
+                     ~
+
+
+
+
+x Q, ( r ) for all the td wave functions resulting
+                                                         j,
+                                                         (r)          on the Rayleigh-Ritz principle. The difficulty for td
+                                                                      systems arises from the fact that no minimum prin-
+from      I'.     This    defines    another     map          6:      ciple is available; the action integral
+v( r t)       n( r t). In order to establish a td version
+of the HK theorem one has to show that G is inver-
+tible. Of course, we cannot expect an exact 1-1
+                                                                             A   =„I, dt(@(t)i B/Bt H(t)'iC        (t))—
+correspondence since for two potentials V(t) and                      provides only a stationary point (but, in general, no
+ V(t) differing by an additive merely td scalar func-                 minimum) at the solution of the td SE (1). So far,
+tion C(t) the corresponding wave functions will                       a HK-type theorem has been proven only for two
+differ by a merely td phase C)(t) = e ' ' 4(t) with                   special casess: (a) If the potentials v(r t) are re-
+u(t) = C(t), so that the resulting densities will be                  stricted to functions having a periodic dependence
+identical, n( r t) = n( r t) However, if .it is possi-                on time the proof can be based either on the
+ble to establish the invertibility of        6
+                                             up to such an            Rayleigh-Ritz principle for steady states9 or on the
+additive td function then the wave function is fixed                  minimum property of the "adiabatic" td ground-
+by the density          up to a td phase via 4 ( t)                   state energy. 'p (b) For potentials consisting of a
+ = FG 'n ( r t) and any expectation                    value          fixed static part and a small td perturbation
+ (4(t) ~0~4(t))       can be  regarded  as a  functional
+the density (the ambiguity in the phase cancels out
+                                                           of         v( r t) =vp( r )+v, „,( r t) the inverse of G can be
+                                                                      constructed within linear-response theory.    '       "
+                                            1984 The American Physical Society
+VOLUME 52, NUMBER 12                                PHYSICAL REVIEW LETTERS                                                  19 MARcH 1984
+
+   The aim of this paper is to establish a general                              which differ by more than a td function, i. e. ,
+theory for v-representable densities which applies                              v( r t) —v'( r t) W c(t). This does of course not
+to arbitrary td situations: In the first part (theorem                          exclude that the potentials are identical at t= to.
+1) we shall prove the invertibility of G. Except for                            However, since the potentials can be expanded into
+the requirement of being expandable into a Taylor                               a Taylor series around to, there must exist some
+series with respect to the time coordinate, no re-                              minimal nonnegative integer k such that
+strictions will be imposed on the set of admissible
+                                                                                          k
+potentials. The second part of the paper (consisting
+of three further theorems) will provide a theoretical                                     „[v( r t) —v'( r t) ] ~,t~ ,to ~ const.
+                                                                                        ~tk
+                                                                                                                                          (3)
+basis for practical schemes to calculate the td densi-
+ty.                                                                                 The only thing to prove is that the densities n ( r t)
+                         —
+    Theorem 1. For every single-particle       potential                            and n'( r t) corresponding to v( r t) and v'( r t) are
+v( r t) which can be expanded into a Taylor series                                  different if (3) is fulfilled with some k~0, In a
+with respect to the time coordinate around t = to, a                                first step, we show that the corresponding current
+map G:v( r t)       n ( r t) is defined by solving the                              densities j(  r t) and j'( r t) are different. It should
+time-dependent     Schrodinger equation with a fixed                                be noted that the particle and current densities cor-
+initial state 4(tp) =Op and calculating the corre-                                  responding to v( r t) and v'( r t) are of course
+sponding densities n ( r t) This. map can be invert-                                identical at the initial time to since we consider only
+ed up to an additive merely time-dependent func-                                    wave functions which evolve from a fixed initial
+tion in the potential.                                                              state Co.
+                —
+    Proof. Let v( r t) and v'( r t) be two potentials                                  The time evolution of the current density is most
+                                                                                    easily discussed by means of the equation of motion
+
+      i
+          dt
+                        —
+               (@(t)~O(t) )4 (t)} = (C (t) ~i
+                                                        6t
+                                                                   —
+                                                             O(t)+ [O(t), H(t)]C (t)}.                                                    (4)
+
+Using          j ( r t) = (4(t) j ( r ) ~4(t) } with
+                                   ~
+
+
+
+
+          j (r ) =(2i)        'X, {[&p,'(r )lp, (r) —p,'(r )[&p, (r )1),
+one obtains
+
+      ir) j (r t)/Ot=(a(t)~[j                    (r), H( )t]~ C(t)}.
+Since &b(t) and &0'(t) evolve from the same initial state C&p, Eq. (5) leads to
+
+      i        [j ( r t)   —j'(                       4p~ [ j ( r ),H(tp) —H'( tp) ] ~4p} = in ( r tp)'7 [v ( r tp)
+                                       r t) ] ~, , = (—                                                                              ]—
+                                                                                                                            v'( r tp) .
+
+If the potentials differ at t = t&[i.e. , if (3) holds for k = 0] then the right-hand side of this equation will be
+different from zero and thus j ( r t) and j '( r t) will become different infinitesimally later than tp If                                the.
+minimum integer k for which (3) holds is greater than zero then Eq. (4) has to be applied k times. Deriva-
+tives of the potentials with respect to space coordinates [as far as required to calculate the commutators in
+(4)] are assumed to exist. After some straightforward algebra one obtains
+                    +                                                          'k
+          i              [j (—
+                             rt) —j '( t)1, , =in( tp)vr
+                                             r                 r       i
+                                                                           t
+                                                                                       —
+                                                                                    [v( r t) —v'( r t)]~, , WO.
+
+Again this means that j ( r t) and j '( r t) will become different infinitesimally later than tp which completes
+the proof for the current vectors.
+   Next we consider the corresponding densities. By use of the continuity equation we have
+          (8/Bt) [n( r t) —n'( r t)] = —div[ j ( r t) —j '( r t) ].
+Taking the              (k+1)st derivative          of this equation and using the above result for the current densities we ob-
+tain
+              k+2
+              tk+'2 [n( r t)                        .
+                                 —n'( r t)]~. . = —divn( r tp) '7
+
+998
+VOLUME 52, NUMBER 12                       PHYSICAL REVIEW LETTERS                                                   19 MARCH 1984
+
+
+It remains to be shown that the right-hand side of (6) cannot vanish if (3) holds. The proof is by reductto ad
+absurdum: Assume that div[n ( r tp)'7u ( r ) ] = 0 with u ( r ) N const; then
+
+    0=    &
+              d r u ( r ) div[n ( r tp)'7u ( r ) ) = —JI d3r n ( r tp) [V u ( r ) ]2+ —,II)n ( r to)       [~ u2( r ) ]
+If the initial densityn ( r tp) falls off rapidly enough
+to ensure that the surface integral vanishes we can                 in the sense that the same dependence on n ( r t)
+conclude n( r to) ['7u(r)]2=—0. This is in contra-                  holds for all external potentials v( r t) A. [n] has a
+                          ~
+diction to u ( r ) const provided             n ( r to)             stationary point at the exact density of the system,
+reasonably well behaved (we merely have to ex-                      i.e. , the exact density can be computed from the
+clude that the initial density vanishes in precisely                Euler equation
+those subregions of space where u = const, if such                       W/Sn( r t) =0.                                              (11)
+regions exist at all). Thus, the right-hand side of
+(6) cannot vanish which proves that the densities                      Proof. —Although  the wave function            is       (I) (t)
+
+n( r t) and n'( r t) become different infinitesimally               fixed by the density only within a td phase factor,
+later than to.                                                      the matrix element
+                      —
+   Theorem 2. There exists a three-component                             (C (t) l]a/et      IV —v-(t) le (t) }
+                                                                                          T —
+density    functional    P [n] ( r t) which       depends
+                                                                    is uniquely determined since the function C (t) con-
+parametrically on ( r t) such that the exact particle
+                                                                    tained in the potential V (t) is precisely cancelled by
+and current densities can be determined from a set
+                                                                    the time derivative of the phase u(t) =C(t) [see
+of "hydrodynamical" equations
+                                                                    discussion following Eq. (I)]. Therefore, the action
+    9 n ( r t)/ "rlt = —div j ( r t),                       (7)      (2) is a unique functional of the density and can be
+                                                                    written as (10) if B [n] is chosen as
+    rl   j ( r t)/Bt = P[n]( r t),                          (8)
+with initial conditions      n ( r tp) = (coin ( r ) leap}              B [n] =   „dt (+ [n] (t) 6/Bt —T—
+                                                                                                       I
+                                                                                                           i              IVI Ir [n](t)   }.
+and j ( «o) = (@ol j ( r ) lCp}.                                                                                                     (12)
+                           e—
+   Proof. Since the xact particle and current den-
+sities always satisfy the continuity equation (7) it is
+                                                                       The universality of 8 follows trivially from the
+sufficient to prove Eq. (8). From theorem 1 we                      construction. Since the action (2) is stationary for
+know that the potential is determined by the density
+                                                                    the exact solution of the td SE (1), the correspond-
+                                                                    ing density functional (10) must be stationary for
+up to an additive td function C(t) This in .turn
+fixes the wave function within a td phase factor:                   the exact td density of the system.
+         =e ' 'V[n](t) where 0"                                        In order to derive a practical scheme comparable
+C)(t)                                [n](t) is defined as
+the wave function obtained for the choice C(t) = 0.                 to the Kohn-Sham formalism'           we first define
+                                                                    another density functional by
+By insertion into (S) the desired Eq. (8) is immedi-
+ately obtained if the functional P is chosen as
+                                                                         S[n]= J], dt(+[n](t)lirl/et —Tl+[n](t)}
+    P[ n]( r t)
+                                                                                                                                     (13)
+         = —i(+[n](t) [ j ( r ),H(t)]l'Ir[n](t)}. (9)
+                                                                    which is, of course, universal  in the same sense as
+                              l
+
+
+
+
+  Theorem        3.—The action integral           (2) can be        B[n]. It should     be pointed out that the particle-
+represented as a functional of the density A [n]. If                particle interaction has been kept fixed so far. If we
+the potential v( r t) is chosen such that no additive               compare two different interactions W and W' then
+time-dependent function can be split, the total ac-
+tion can be written as
+                                                                    the corresponding functionals Sz[n) and             [n]      S,
+                                                                    will in general be different. Now let Sp[n] be the
+
+                          f   t)
+    3 [n]=B] ] — nCtfd r n( r t)n(rt),                    ()0)      particular functional (13) for the case W=—0, i.e. ,
+                                                                    for noninteracting particles. Then, in analogy to the
+where     B[n] is a universa/      functional   of the density      stationary case, the "exchange-correlation" part of
+                                                                    the action can be defined as
+                  pt]
+    A„,[n]=J~           dt(%[n](t)lIVl+[n](t)} ——,Ji         dtJI d rJI d r'n(r   t)w(r, r')n(r't)+Sp[n] —S~[n].
+                                                                                                                                     (14)
+  Theorem 4.     —The exact time-dependent density of the system can be computed from
+    n( r t) = XPJ'( r t)@,( r t),                                                                                                    (IS)
+                                                                                                                                         999
+VOLUME 52, NUMBER 12                     PHYSICAL REVIEW LETTERS                                                19 MARcH 1984
+
+where the single-particle     orbitals QJ ( r t) fulfill the time-dependent       Schrodinger equation
+    (ir)/"t)t+   , V—)p,(r t) =v, «[r t;n(r t)]@,(r t)                                                                      (16)
+with an effective one-particle      potential given by
+
+    v«r[ r t n ( r t ) ] = v ( r t ) + J 13r' n ( r 't ) tv ( r, r ) + 8A „,/8n ( r t ).
+                                                                '
+                                                                                                                            (17)
+   Proof. Wi—  th use of the definition of the exchange-correlation             functional   (14), the stationary action princi-
+ple (11) yields
+
+    5A/8 n ( r t) = 0 = 5So/5 n ( r t) —[v ( r t) + „d3r' n ( r 't) w ( r, r ') + BA „JBn ( r t) ].
+This is precisely the Euler equation for a system of
+independent particles moving in the effective poten-                 ties is provided by the td Kohn-Sham scheme
+tial (17). Therefore, the exact density of the sys-                  (theorem 4) since it will produce a quantum
+tern can be obtained from a set of single-particle or-               mechanical (wiggle) structure in the most natural
+bitals fulfilling the effective td SE (16).                          way.
+   It should be emphasized that the functionals                        This work was supported             by   the   Deutsche
+P[n], B[n], and A„,[n] as given by (9), (12), and                    Forschungsgemeinschaft.
+(14), respectively, are defined only for v-
+representable densities. The functionals remain un-
+defined for those densities n ( r t) which do not cor-
+respond to some potential v( r t) This . fact may                      ]For a recent review, the reader is referred to A. K.
+cause mathematical problems, e.g. , when variations                  Rajagopal, Adv. Chem. Phys. 41, 59 (1980).
+SA [n] with respect to arbitrary densities are re-                      M. Horbatsch and R. M. Dreizler, Z. Phys. A 300, 119
+                                                                     (1982), and 308, 329 (1982).
+quired. At present, it is not clear how large the set                  36. Holzwarth, Phys. Lett. 66B, 29 (1977).
+of v-representable td densities is.                                    4P. Malzacher and R. M. Dreizler, Z. Phys. A 307, 211
+    In the theory presented here, 40 is an arbitrary                 (1982) .
+but fixed initial state. Therefore, the functionals                    5S. C. Ying, Nuovo Cimento B 23, 270 (1974).
+P[n], B[n], etc. , are defined only for td densities                   66. Mukhopadhyay and S. Lundqvist, Nuovo Cimento
+which all have the same initial shape n( r tp)             For. B 27, (1975).
+                                                                            1
+                                                                       7P. Hohenberg
+this reason, td theory presented above cannot be                                           and W. Kohn, Phys. Rev.    136, B864
+compared directly to the stationary Hohenberg-                       (1964).
+Kohn-Sham theory since the initial densities corre-                     8A third case has been discussed by A. K. Rajagopal
+sponding to stationary ground states are of course                   and J. Callaway, Phys. Rev. B 7, 1912 (1973). In a field-
+all different. However, if the initial state 40 is al-               theoretical context, they prove a HK theorem for the
+                                                                     ground state of a system of rnatter and electromagnetic
+lowed to vary within the set of nondegenerate
+                                                                     fields, However, in the situation being of interest here,
+ground-state wave functions, it is easy to prove in-                 their argument remains valid only for static external
+vertibility of the extended map G:(@o,v( r t))                       fields. This point has been discussed by Peuckert
+      n( r t). '4 For the set of densities obtained in               [V. Peuckert, J. Phys. C 11, 4945 (1978)].
+this way, theorems 2, 3, and 4 hold in precisely the                    98. M. Deb and S. K. , Ghosh, J. Chem. Phys. 77, 342
+form given above and can be shown to reduce to                       (1982).
+the common Hohenberg-Kohn-Sham            theory in the               tttL. J. Bartolotti, Phys. Rev. A 24, 1661 (1981), and
+limit of stationary ground states. '5                                26, 2243 (1982).
+   Theorems 2, 3, and 4 provide a theoretical basis                   ~'Peuckert, Ref. 8.
+for three different practical schemes: If one is able                   S. Chakravarty, M. B. Fogel, and W. Kohn, Phys.
+to construct the functionals P[n), 8[n], or A„, [n]                  Rev. Lett. 43, 775 (1979).
+                                                                       3W. Kohn and L. J. Sham, Phys. Rev. 140, A1133
+within a reasonable approximation then the corre-
+                                                                     (1965).
+sponding densities can be calculated from (7) and                      t4It should be noted that for each potential v( r t) this
+ (8), (11), and (15) —(17), respectively. On the ex-                 is still an infinite number of initial states 4p.
+act level the three schemes proven here are, of                        &5E. K. U. Gross and R. M. Dreizler in "Density Func-
+course, completely equivalent. However, the most                     tional Methods in Physics,    "    edited by R. M. Dreizler
+attractive alternative to calculate approximate densi-               (Plenum, New York, to be published).
+
+
+
+
+1000
+

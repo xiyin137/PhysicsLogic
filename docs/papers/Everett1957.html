@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Everett's 1957 relative-state paper.">
+  <title>The “Relative State” Formulation of Quantum Mechanics — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 053</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Quantum measurement and relative states</p>
+      <h1>The “Relative State” Formulation of Quantum Mechanics</h1>
+      <p class="subtitle">
+        The logical anatomy of closed-system applicability, universal linear
+        dynamics, relative subsystem states, correlated observer records,
+        branching repeatability, square-amplitude measure, statistical
+        typicality, and multiple-observer consistency
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Hugh Everett III</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.Everett1957</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">An observer treated as a physical subsystem inside an isolated closed system exposes the limited domain of an external-observation and Process-1 projection formulation. Pure wave mechanics is proposed as a complete internal model: universal linear Process-2 dynamics with no fundamental collapse. In a composite state, a selected state of one subsystem determines a unique correlated relative state of the other, while no independent absolute subsystem state is generally assigned. A calibrated measurement interaction maps two distinct eigenstates to distinct observer memories; linearity produces both correlated components, definite records relative to each component, and no selected global outcome. Repetition yields agreeing records within every retained branch, a branching memory tree, simultaneous retention of all branches, and no possible-to-actual transition. Positivity, phase independence, orthogonal additivity, and branching conservation uniquely select square-amplitude measure up to normalization. With product sequence measure and an imported limiting probability result, exceptional memory sequences have measure tending to zero and Process-1 frequencies and averages hold almost everywhere in the infinite-observation limit. Communicating observers agree; a noncommuting intervention breaks repeat correlation; remote observation of a correlated noninteracting system leaves the first observer’s repeated result unchanged. The final equivalence of predictions is interpretive and scoped.</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">9 routes · 32 semantic claims · 20 source contracts · 12 exact joins · 35 independent fidelity boundaries · 1 grounded shared relative-measurement model</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization begins with applicability. An isolated universe may
+          contain an observer or apparatus, and that observer is itself a physical
+          system. There is then no external vantage point. A paper-local obstruction
+          says external observation and Process 1 do not apply to the closed universe,
+          approximate measurements are not generally covered, and the external-
+          observer description does not cover the closed system. This limitation
+          motivates but does not logically imply the next route.
+        </p>
+        <p>
+          The pure-wave route postulates a wave function for the closed universe,
+          linear Process-2 dynamics, and embedding of every externally observed
+          system into a larger isolated system. A supplied completion calculation
+          makes this a complete mathematical and physical description with universal
+          linear evolution and no fundamental collapse. An imported composite-state
+          setup then supports relative-state calculation: subsystems generally lack
+          independent absolute states, while a chosen state of one subsystem defines
+          a unique correlated state of the other.
+        </p>
+        <p>
+          Measurement is a distinct route. A calibrated “good observation” maps two
+          distinct object eigenstates to distinct observer states, records, and
+          branches. Linearity maps a superposed input to a correlated sum. A separate
+          interpretation makes each record definite relative to its component and
+          denies selection of one global outcome. Repeating the same observation
+          produces matching records within every retained branch, branching observer
+          memory, simultaneous branch retention, and no transition from merely
+          possible to uniquely actual.
+        </p>
+        <p>
+          Statistical recovery requires two further routes. Four measure axioms—
+          positivity, phase independence, orthogonal additivity, and conservation
+          under later branching—feed a supplied uniqueness calculation selecting
+          square amplitude up to normalization. That checked result joins an
+          independent product-memory-sequence contract to form the typicality setup;
+          an imported asymptotic probability theorem and a separate exceptional-set
+          bridge then recover Process-1 weights, frequencies, and averages for almost
+          all infinite sequences. Separately, a multiple-observer
+          calculation establishes agreement after communication, failure of repeat
+          correlation after a noncommuting intervention, and locality of the first
+          observer’s repeat record under remote observation. The final route combines
+          universal linear relative-state dynamics, continuous state-function
+          evolution of the composite observer system, asymptotic statistics, and
+          observer agreement as a qualified interpretive assessment.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement, dependency,
+        equation-level paraphrase, and epistemic qualifier in this edition is taken
+        only from <code>Everett1957.lean</code>, its imported shared semantics,
+        <code>SourceMap.lean</code>, and <code>Coverage.lean</code>.
+        Composite-state decomposition and limiting
+        probability are retained as imported results. The finite record component
+        now derives measurement and communication coefficients from calibrated
+        linear maps. Their physical realization, repeated-observation inputs,
+        local intervention, and remote noninteraction remain separately explicit;
+        equations (27)–(31) are displayed below because the Lean file now retains
+        their positive domain, additive component measure, and value-level
+        square-amplitude formula. Relative-record and final-scope claims remain
+        interpretations.
+        No later “many-worlds” terminology, decoherence theory, decision theory, or
+        stronger probability claim is introduced.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#closed-system">2 · Closed systems</a>
+      <a href="#relative-state">3 · Relative states</a>
+      <a href="#measurement">4 · Linear measurement</a>
+      <a href="#repeatability">5 · Repetition and branches</a>
+      <a href="#measure-statistics">6 · Measure and statistics</a>
+      <a href="#observers-conclusion">7 · Observers and scope</a>
+      <a href="#shared-semantics">8 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>Universal dynamics, relative records, and statistical typicality are successive—not interchangeable—claims</h2>
+        </div>
+
+        <p class="lead dropcap">
+          Everett presents the external-observation limitation, pure Process-2
+          proposal, relative states, calibrated measurement, repetition, measure,
+          and multiple-observer cases in a conceptual sequence. The source map does
+          not turn that chronology into entailment: those seven routes begin from
+          independent paper-local contracts. The checked cross-route edges are
+          narrower. Square-amplitude output plus product-sequence data constructs
+          the typicality setup, and the final conclusion combines pure dynamics,
+          typicality, observer agreement, and an explicit universal-realization
+          bridge.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy"><strong>Closed-system limitation</strong><span>observer inside isolated system · no external observation · Process 1 inapplicable · external formulation incomplete</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ proposed internal completion</div>
+          <div class="route-node extension"><strong>Pure Process-2 wave mechanics</strong><span>complete universal description · deterministic linear dynamics · no fundamental collapse</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ composite subsystem formalism</div>
+          <div class="route-node mode"><strong>Relative states and calibrated measurement</strong><span>unique relative subsystem state · correlated records in two retained components · no global outcome selection</span></div>
+          <div class="route-independent">
+            <div class="route-node mode"><strong>Two downstream branches</strong><span>repeatability → branching memory → square-amplitude measure → typicality &nbsp;│&nbsp; multiple observers → communication/intervention consistency</span></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary"><strong>Qualified relative-state conclusion</strong><span>universal linear relative states · orthodox statistics almost everywhere · observer agreement</span></div>
+          <figcaption id="route-caption">
+            Figure 1. The paper's expository order. The checked route graph keeps
+            the first seven route families independent, joins measure output to
+            product-sequence data only at typicality, and joins pure dynamics,
+            typicality, and observer agreement only at the qualified conclusion.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>Retained qualification</th></tr></thead>
+          <tbody>
+            <tr><td>Closed observer system to external-formulation limit</td><td><span class="status paper-derivation">obstruction</span></td><td>The limitation does not by itself construct pure wave mechanics.</td></tr>
+            <tr><td>Pure Process 2 to universal completion</td><td><span class="status paper-derivation">physical postulate + calculation</span></td><td>Completeness and absence of collapse are explicit outputs.</td></tr>
+            <tr><td>Composite state to relative subsystem states</td><td><span class="status deferred">imported setup + calculation</span></td><td>A unique state is relative to a chosen state of the other subsystem.</td></tr>
+            <tr><td>Linear interaction to definite records</td><td><span class="status interpretation">calculation + relative-record interpretation</span></td><td>Definiteness is branch-relative; no global outcome is selected.</td></tr>
+            <tr><td>Repeated observation to branching memory</td><td><span class="status paper-derivation">calculation</span></td><td>Every retained branch is repeatable; no possible-to-actual transition occurs.</td></tr>
+            <tr><td>Measure axioms to square amplitude</td><td><span class="status paper-derivation">uniqueness calculation</span></td><td>Positivity alone is insufficient; all four axioms are used.</td></tr>
+            <tr><td>Product measure to Process-1 statistics</td><td><span class="status deferred">imported asymptotic limit</span></td><td>The result is almost everywhere and exact only in the infinite-observation limit.</td></tr>
+            <tr><td>Pure dynamics and statistics to final scope</td><td><span class="status interpretation">interpretive assessment</span></td><td>Equivalence of predictions is asserted within the paper’s stated domain.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="closed-system">
+        <div class="section-head"><span class="section-number">02</span><h2>An observer inside a closed system cannot be treated from an external vantage point</h2></div>
+        <p class="lead">The universe system is isolated and contains the observer system, which is explicitly both an observer and a physical system. The limitation calculation denies external observation, denies applicability of Process 1 to the closed system, and says neither approximate measurement in general nor the closed universe is covered by the external-observer description.</p>
+
+        <div class="equation" id="eq-limitation">
+          observer ⊂ isolated universe
+          ⇒ no external observer position,
+          <br>
+          Process 1 not applicable to the total closed system
+          and external-observation formulation insufficient.
+          <span class="condition">applicability obstruction, not yet an alternative dynamical theory</span>
+          <span class="eqno">(1)</span>
+        </div>
+        <div class="theorem-box"><div class="theorem-title"><span>Closed-system limitation theorem</span><span class="status paper-derivation">domain obstruction</span></div><p>The physical-observer setup and limitation establish all four failures of external-observation coverage.</p><span class="source-anchor"><code>external_observation_formulation_does_not_cover_closed_observer_systems</code> · RMP pp. 454–455</span></div>
+
+        <p>The proposed completion assigns a universal wave function to the closed system, makes it obey the linear wave equation, and embeds any externally observed subsystem in a larger isolated system.</p>
+        <div class="equation" id="eq-process-two">
+          universal wave description + linear Process-2 evolution
+          <br>
+          ⇒ complete model for every isolated system
+          + universal deterministic linear dynamics
+          + no fundamental collapse.
+          <span class="condition">paper’s pure-wave postulate and completion calculation</span>
+          <span class="eqno">(2)</span>
+        </div>
+        <div class="theorem-box"><div class="theorem-title"><span>Pure-wave completion theorem</span><span class="status paper-derivation">postulate + checked composition</span></div><p>The setup and completion calculation establish mathematical completeness, representational completeness, linear universal dynamics, and absence of collapse.</p><span class="source-anchor"><code>pure_process_two_supplies_the_internal_closed_system_theory</code> · RMP p. 455</span></div>
+      </section>
+
+      <section id="relative-state">
+        <div class="section-head"><span class="section-number">03</span><h2>A composite state determines correlated relative states, not independent absolute subsystem states</h2></div>
+        <p class="lead">The imported setup identifies an object and observer as subsystems of one composite system. Given a selected state of the object, the calculation constructs a state of the observer relative to it, proves uniqueness of that relative state, records subsystem correlation, and denies assignment of the selected independent absolute object state.</p>
+
+        <div class="equation" id="eq-relative-state">
+          composite state |Ψ<sub>object+observer</sub>⟩
+          + chosen object state |s<sub>i</sub>⟩
+          <br>
+          ⇒ unique observer state relative to |s<sub>i</sub>⟩,
+          <br>
+          while the subsystem generally has no independent absolute state.
+          <span class="condition">schematic relative-state construction of RMP p. 456</span>
+          <span class="eqno">(3)</span>
+        </div>
+        <div class="theorem-box"><div class="theorem-title"><span>Relative-state theorem</span><span class="status deferred">imported composite formalism + calculation</span></div><p>The composite setup and calculation establish non-absolute assignment, relative assignment, uniqueness, and correlation.</p><span class="source-anchor"><code>composite_formalism_yields_unique_relative_not_absolute_subsystem_state</code> · RMP p. 456</span></div>
+      </section>
+
+      <section id="measurement">
+        <div class="section-head"><span class="section-number">04</span><h2>Linearity turns a calibrated observation into correlated relative records without global selection</h2></div>
+        <p class="lead">A good measurement has two distinct eigenstates, observer states, records, and branches. The interaction is calibrated so each eigenstate leaves the object value stable and produces its corresponding memory symbol. The input object state superposes the two eigenstates, and Process-2 linearity applies.</p>
+
+        <div class="equation" id="eq-measurement">
+          (c₁|s₁⟩ + c₂|s₂⟩)|O₀⟩
+          → c₁|s₁⟩|O₁, record 1⟩ + c₂|s₂⟩|O₂, record 2⟩,
+          <br>
+          each record definite relative to its component,
+          but no single global outcome selected.
+          <span class="condition">schematic equations (10)–(12); coefficients remain abstract paper-local objects</span>
+          <span class="eqno">(4)</span>
+        </div>
+        <div class="theorem-box"><div class="theorem-title"><span>Linear relative-record theorem</span><span class="status interpretation">calculation + interpretation</span></div><p>The calibrated setup, linear calculation, and relative-record bridge establish both contained branches, both relative definite records, and absence of global selection.</p><span class="source-anchor"><code>linear_measurement_produces_correlated_relative_records_without_selection</code> · RMP pp. 457–458</span></div>
+
+        <p>The operational-observer adapter adds a useful semantic check: the observer role is realized through physical status, calibrated interaction, produced information, and an available record. Consciousness or a bare observer label is not used as sufficient evidence.</p>
+        <div class="theorem-box"><div class="theorem-title"><span>Operational observer theorem</span><span class="status deduction">semantic realization</span></div><p>A correlated definite memory record realizes observation of the object by the physical observer system.</p><span class="source-anchor"><code>correlated_memory_record_realizes_operational_observer_role</code></span></div>
+      </section>
+
+      <section id="repeatability">
+        <div class="section-head"><span class="section-number">05</span><h2>A repeated observation agrees within every retained branch and extends the memory tree</h2></div>
+        <p class="lead">The observer measures the same quantity again while both original branches remain in the state. Applying the interaction branch by branch produces two record sequences, and each new record agrees with the earlier record in its own branch.</p>
+
+        <div class="equation" id="eq-repeatability">
+          record 1 → record 1, record 1;
+          &nbsp;&nbsp;record 2 → record 2, record 2,
+          <br>
+          observer memory forms a branching tree,
+          all branches remain retained,
+          and no possible-to-actual transition occurs.
+          <span class="condition">branch-relative repeatability of equations (19)–(23)</span>
+          <span class="eqno">(5)</span>
+        </div>
+        <div class="theorem-box"><div class="theorem-title"><span>Branching-repeatability theorem</span><span class="status paper-derivation">linear repeated-observation calculation</span></div><p>The repeated setup and calculation establish agreement in both branches, branching memory, simultaneous branch retention, and absence of outcome actualization.</p><span class="source-anchor"><code>repeated_observation_is_repeatable_within_every_retained_branch</code> · RMP pp. 458–459</span></div>
+
+        <p>The countermodel <code>two_correlated_branches_do_not_select_one_global_outcome</code> makes the intended non-implication explicit: correlation and branch existence do not provide a unique globally selected outcome.</p>
+      </section>
+
+      <section id="measure-statistics">
+        <div class="section-head"><span class="section-number">06</span><h2>Square amplitude follows from four measure axioms; orthodox frequencies require a further asymptotic theorem</h2></div>
+        <p class="lead">The branch measure is required to be positive, insensitive to phase, additive over orthogonal components, and conserved under later branching. A supplied functional calculation then identifies square amplitude as the unique measure up to normalization and assigns measures to the two selected coefficients.</p>
+
+        <div class="equation" id="eq-measure">
+          positivity + phase independence + orthogonal additivity
+          + conservation under branching
+          <br>
+          ⇒ m(a) = c |a|<sup>2</sup>,
+          <br>
+          |a<sub>12</sub>|<sup>2</sup>
+          = |a<sub>1</sub>|<sup>2</sup> + |a<sub>2</sub>|<sup>2</sup>,
+          &nbsp;&nbsp;
+          m(a<sub>12</sub>) = m(a<sub>1</sub>) + m(a<sub>2</sub>).
+          <span class="condition">equations (27)–(31), with positive c and nonnegative squared amplitudes, up to normalization</span>
+          <span class="eqno">(6)</span>
+        </div>
+        <div class="theorem-box"><div class="theorem-title"><span>Measure-uniqueness theorem</span><span class="status paper-derivation">functional calculation</span></div><p>The stronger source result retains orthogonal additivity and <code>m(a) = c |a|^2</code> beside the generic square-amplitude conclusion and selected coefficient measures. The older theorem remains a projection used by downstream typicality.</p><span class="source-anchor"><code>additive_branch_conserved_measure_retains_equations_twenty_seven_through_thirty_one</code> · <code>additive_branch_conserved_measure_is_square_amplitude</code> · RMP p. 460</span></div>
+
+        <p>For repeated observations, each memory sequence receives the product of its component square-amplitude measures. The limiting probability statement is imported: exceptional sequences have measure tending to zero. Only with that limit do Process-1 independent weights, averages, frequencies, and apparent validity follow almost everywhere.</p>
+        <div class="equation" id="eq-typicality">
+          sequence measure = product of branch square amplitudes
+          + infinite-sequence probability limit
+          <br>
+          ⇒ measure(exceptional sequences) → 0,
+          <br>
+          Process-1 averages and frequencies hold for almost all sequences.
+          <span class="condition">asymptotic and almost-everywhere recovery, not a finite-sequence identity</span>
+          <span class="eqno">(7)</span>
+        </div>
+        <div class="theorem-box"><div class="theorem-title"><span>Statistical-typicality theorem</span><span class="status deferred">imported probability limit</span></div><p>Square-amplitude product measure and the imported limit establish independent weights, a vanishing exceptional set, Process-1 averages outside it, and apparent validity to the observer.</p><span class="source-anchor"><code>product_measure_and_limit_recover_process_one_statistics_almost_everywhere</code> · RMP p. 461</span></div>
+
+        <div class="logic-note"><h3>Three missing shortcuts</h3><p><code>positivity_alone_does_not_identify_square_amplitude</code> requires the remaining measure axioms. <code>named_square_amplitude_measure_does_not_supply_equations_twenty_seven_through_thirty_one</code> keeps a name and two-component additivity from substituting for equation (31). <code>finite_sequence_data_does_not_supply_the_asymptotic_limit</code> requires the imported infinite-sequence result.</p></div>
+      </section>
+
+      <section id="observers-conclusion">
+        <div class="section-head"><span class="section-number">07</span><h2>Observer agreement survives communication, while noncommuting intervention has a distinct effect</h2></div>
+        <p class="lead">The multiple-observer setup includes separate observation of the same quantity, subsequent communication, an intervention measuring a noncommuting observable, and a remote system correlated but noninteracting with the first. Calibrated linear maps now derive record agreement. The other intervention results remain separate physical inputs, not consequences of agreement alone.</p>
+
+        <div class="equation" id="eq-actual-record-dynamics">
+          U e_i=e_(i,i); V e_(i,j)=e_(i,j,j), for every basis input.
+          <br>
+          psi=U a; Psi=V psi; psi(i,i)=Psi(i,i,i)=a(i).
+          <br>
+          sum |a(i)|^2=1 implies ||psi||^2=||Psi||^2=1.
+          <span class="condition">The same complex coefficients are retained. These are maps on ready-apparatus subspaces, not arbitrary-state cloning or a derived physical Hamiltonian.</span>
+        </div>
+        <div class="equation" id="eq-physical-record-access">
+          A={(i,j,k): Psi(i,j,k)!=0}; r_O(i,j,k)=j; r_P(i,j,k)=k.
+          <br>
+          A is nonempty; every admitted configuration has i=j=k.
+          <br>
+          A record determines v only if its compatible set is nonempty
+          and every compatible configuration has value v.
+          <span class="condition">Agreement is derived from calibration and actual support, not supplied as an endpoint. Agreement alone does not establish true value determination or select a single-outcome quantum state.</span>
+        </div>
+        <p>The process uses the selected initial object state and the selected measurement and communication interactions. Exact representation inputs attach its two coefficient states to the paper's correlated-measurement and multiple-observer states. The selected numerical records refer to one supported configuration of this same process.</p>
+        <span class="source-anchor"><code>observer_comparison_derives_actual_record_access</code> · <code>OriginalObserverInterventionSourceInputs</code> · RMP pp. 458, 461-462</span>
+
+        <div class="equation" id="eq-coherent-record-control">
+          Illustrative input: a(0)=3/5; a(1)=4i/5.
+          <br>
+          Psi(0,0,0)*conj(Psi(1,1,1))=-12i/25 != 0.
+          <br>
+          An unread receiving register instead has Psi_unread(1,1,0)=4i/5:
+          norm one, but records do not agree.
+          <span class="condition">Finite physical controls, not numerical data reported by Everett. Communication preserves this coherence; no Born rule or outcome ontology is inferred.</span>
+        </div>
+        <span class="source-anchor"><code>record_agreement_does_not_produce_a_single_outcome_state</code> · <code>correlated_measurement_does_not_supply_communication</code> · <code>communicating_records_do_not_remove_global_coherence</code></span>
+
+        <div class="equation" id="eq-observers">
+          same-quantity observations + communication ⇒ records agree,
+          <br>
+          noncommuting intervention ⇒ repeat correlation not preserved,
+          <br>
+          remote observation of correlated noninteracting system
+          ⇒ first observer’s local repeat result unchanged.
+          <span class="condition">combined Rules 1–2 calculation of RMP pp. 461–462</span>
+          <span class="eqno">(8)</span>
+        </div>
+        <div class="theorem-box"><div class="theorem-title"><span>Multiple-observer theorem</span><span class="status paper-derivation">combined observer-memory calculation</span></div><p>The setup and calculation establish communication agreement, intervention-sensitive repeatability, and remote-record stability.</p><span class="source-anchor"><code>multiple_observers_agree_with_the_qualified_intervention_rules</code> · RMP pp. 461–462</span></div>
+
+        <p>The final scope requires four established ingredients: universal linear relative-state dynamics applied to an actual physical observer with an actual retained branch and branch-relative definite record, continuous state-function evolution of the selected composite observer system, Process-1 statistics appearing valid in the asymptotic regime, and agreement between communicating observers. Universal clauses over empty system or branch scopes do not realize this commitment, and universal-linear labels alone do not supply continuity.</p>
+        <div class="theorem-box"><div class="theorem-title"><span>Qualified relative-state theorem</span><span class="status interpretation">final interpretive assessment</span></div><p>The setup and assessment preserve the paper’s claim that continuous pure Process-2 evolution covers closed systems and observer interactions while retaining standard statistical predictions within the encoded scope.</p><span class="source-anchor"><code>relative_state_formulation_has_the_paper_s_qualified_scope</code> · <code>qualified_conclusion_retains_continuous_state_evolution</code> · RMP p. 462</span></div>
+
+        <p><code>everett_route_recovers_orthodox_statistics_without_process_one_dynamics</code> makes the central combination explicit: no fundamental collapse and no global outcome selection coexist with recovered asymptotic statistics.</p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">08</span><h2>The shared model isolates calibrated linear measurement and relative records</h2></div>
+        <p class="lead">The existing reusable linear-relative-state model selects the object and observer, two object states, two observer states, two records, two branches, the calibrated interaction, correlated output, and measurement regime. A separate finite coefficient component now derives actual record comparison and is also used by Rovelli. Neither component absorbs measure uniqueness, typicality, or the separate intervention conclusions.</p>
+
+        <table><caption class="table-caption">Shared realization boundary</caption><thead><tr><th>Included</th><th>Paper-local and excluded</th></tr></thead><tbody><tr><td>Distinct inputs and records, calibrated interaction, linear two-branch correlation, relative definite records, no global selection</td><td>Closed-universe motivation, repeated branching, square-amplitude derivation, statistical limit, multiple-observer rules, final scope</td></tr></tbody></table>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Grounded relative-measurement theorem</span><span class="status deduction">semantic realization and transfer</span></div><p>The calibrated setup, linear calculation, and relative-record interpretation establish the direct fifteen-fact shared endpoint. Explicit theory/world interpretation grounds the good-measurement setup independently of correlation and record outputs, then transfers every shared claim. Calculation and interpretation contracts are reconstructed from the output-led result.</p><span class="source-anchor"><code>everett_measurement_model_inputs_establish_theory_model_grounding</code> · <code>everett_measurement_establishes_grounded_shared_relative_measurement</code> · <code>grounded_everett_measurement_transfers_every_shared_claim</code></span></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Process-2 source explanation</span><span class="status deduction">source-sensitive structural explanation</span></div><p>The raw source relation retains the good-observation calibration, Process-2 linear correlation, and relative-memory interpretation. It makes the shared route applicable and realizes both the ordinary structural explanation and the stronger explanation that exposes Everett's derivation. The completed branch route reaches the operational-observer role only through its separate physical-memory bridge.</p><span class="source-anchor"><code>everettLinearRelativeStateMeasurementDerivationObtains</code> · <code>everett_source_inputs_make_shared_relative_measurement_route_applicable</code> · <code>everett_source_inputs_realize_structural_linear_relative_state_measurement_explanation</code> · <code>everett_source_inputs_realize_source_structural_linear_relative_state_measurement_explanation</code> · <code>first_shared_relative_record_realizes_operational_observer_bridge</code> · <code>shared_relative_measurement_realizes_operational_observer_role</code> · RMP pp. 457–458</span></div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-closed" data-concept-definition><h3>Closed observer system</h3><p>An isolated physical system containing its own physical observer, with no external observation position.</p><span class="source-anchor"><code>ExternalObservationProblemSetup</code></span></article>
+          <article class="concept-entry" id="concept-process2" data-concept-definition><h3>Universal Process 2</h3><p>A complete deterministic linear wave dynamics for every isolated system, with no fundamental collapse.</p><span class="source-anchor"><code>PureWaveCompletionCalculation</code></span></article>
+          <article class="concept-entry" id="concept-relative" data-concept-definition><h3>Relative subsystem state</h3><p>The unique state of one subsystem conditional on a selected state of the other, replacing a generally unavailable independent absolute state.</p><span class="source-anchor"><code>RelativeStateCalculation</code></span></article>
+          <article class="concept-entry" id="concept-records" data-concept-definition><h3>Correlated relative records</h3><p>Distinct observer memories correlated with object eigenstates and definite relative to their retained components.</p><span class="source-anchor"><code>RelativeRecordInterpretation</code></span></article>
+          <article class="concept-entry" id="concept-noselection" data-concept-definition><h3>No global outcome selection</h3><p>The explicit denial that the correlated measurement state selects one independent global outcome.</p><span class="source-anchor"><code>globallySelectsSingleOutcome</code></span></article>
+          <article class="concept-entry" id="concept-branching" data-concept-definition><h3>Branching memory</h3><p>Repeatable branch-relative record histories with all branches retained and no possible-to-actual transition.</p><span class="source-anchor"><code>RepeatedObservationCalculation</code></span></article>
+          <article class="concept-entry" id="concept-measure" data-concept-definition><h3>Square-amplitude measure</h3><p>The unique normalized form selected by positivity, phase independence, orthogonal additivity, and branching conservation, with equations (27)–(31) retained as explicit value relations.</p><span class="source-anchor"><code>SquareAmplitudeMeasureResult</code> · <code>SquareAmplitudeFormulaReadout</code></span></article>
+          <article class="concept-entry" id="concept-typicality" data-concept-definition><h3>Statistical typicality</h3><p>Almost-everywhere recovery of Process-1 weights, averages, and frequencies under product measure in the infinite-sequence limit.</p><span class="source-anchor"><code>StatisticalTypicalityCalculation</code></span></article>
+          <article class="concept-entry" id="concept-observers" data-concept-definition><h3>Multiple-observer consistency</h3><p>Agreement after communication, intervention-sensitive repeat correlation, and stability under remote noninteracting observation.</p><span class="source-anchor"><code>MultipleObserverCalculation</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Qualified relative-state scope</h3><p>The interpretive conjunction of nonvacuously realized universal linear dynamics, an actual retained observer branch, apparent orthodox statistics, and observer agreement.</p><span class="source-anchor"><code>QualifiedConclusionCalculation</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared relative-measurement model</h3><p>The reusable calibrated linear correlation and relative-record structure.</p><span class="source-anchor"><code>relativeMeasurementModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Route inventory, non-implications, and formal provenance</h2></div>
+        <p>The source map declares nine routes and thirty-two semantic claims. Twenty source-contract steps are premise-free; twelve deductions reopen exact premise maps. Coverage interprets every atom and certifies every route without extracting semantic outputs from route certificates.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Closed-system applicability</td><td>—</td><td>External-observation formulation insufficient</td><td><span class="status paper-derivation">obstruction</span></td></tr>
+          <tr><td>Internal Process-2 completion</td><td>Independent</td><td>Universal pure-wave theory</td><td><span class="status paper-derivation">physical postulate</span></td></tr>
+          <tr><td>Composite subsystem relativity</td><td>Independent</td><td>Unique correlated relative states, no absolute assignment</td><td><span class="status deferred">imported setup + calculation</span></td></tr>
+          <tr><td>Calibrated linear observation</td><td>Independent</td><td>Relative records without global selection</td><td><span class="status interpretation">calculation + interpretation</span></td></tr>
+          <tr><td>Branch-relative repeatability</td><td>Independent</td><td>Repeatability and retained branching memory</td><td><span class="status paper-derivation">calculation</span></td></tr>
+          <tr><td>Branch-measure derivation</td><td>Independent</td><td>Square-amplitude measure</td><td><span class="status paper-derivation">uniqueness calculation</span></td></tr>
+          <tr><td>Asymptotic statistical recovery</td><td>Measure uniqueness</td><td>Process-1 statistics almost everywhere</td><td><span class="status deferred">imported probability limit</span></td></tr>
+          <tr><td>Observer communication consistency</td><td>Independent</td><td>Qualified multiple-observer rules</td><td><span class="status paper-derivation">calculation</span></td></tr>
+          <tr><td>Interpretive scope</td><td>Pure wave; typicality; observers</td><td>Qualified relative-state conclusion</td><td><span class="status interpretation">interpretive assessment</span></td></tr>
+        </tbody></table>
+
+        <details><summary>External limit · <code>external_observation_limit_route_is_semantically_realized</code></summary><div>Certifies the physical observer setup and all four limits of external observation.</div></details>
+        <details><summary>Pure wave · <code>pure_wave_theory_route_is_semantically_realized</code></summary><div>Certifies universal linear completion without collapse.</div></details>
+        <details><summary>Relative state · <code>relative_state_route_is_semantically_realized</code></summary><div>Certifies relative assignment, uniqueness, correlation, and non-absolute status.</div></details>
+        <details><summary>Linear measurement · <code>linear_measurement_route_is_semantically_realized</code></summary><div>Certifies branch containment and relative records without global selection from setup, linear calculation, and the explicit relative-record interpretation.</div></details>
+        <details><summary>Repeated branching · <code>repeated_branching_route_is_semantically_realized</code></summary><div>Certifies repeatability, memory tree, retention, and no actualization transition.</div></details>
+        <details><summary>Measure · <code>measure_uniqueness_route_is_semantically_realized</code></summary><div>Certifies the four axioms and square-amplitude uniqueness.</div></details>
+        <details><summary>Typicality · <code>statistical_typicality_route_is_semantically_realized</code></summary><div>Builds the setup from checked square-amplitude output and independent product-measure data, then certifies the imported limit, exceptional-set bridge, and almost-everywhere statistics.</div></details>
+        <details><summary>Multiple observers · <code>multiple_observers_route_is_semantically_realized</code></summary><div>Certifies communication, intervention, and remote-observation outputs.</div></details>
+        <details><summary>Qualified conclusion · <code>qualified_conclusion_route_is_semantically_realized</code></summary><div>Consumes pure-wave, typicality, and observer outputs plus the explicit universal-realization bridge, then certifies final scope.</div></details>
+
+        <h3>Selected formal non-implications</h3>
+        <p>The summary counts the independent Lean fidelity inventory. This table illustrates selected paper-local or shared-framework witnesses; it does not define that inventory.</p>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>External formulation fails for a closed observer system</td><td>Pure-wave completion</td><td><code>closed_system_limitation_does_not_supply_pure_wave_completion</code></td></tr>
+          <tr><td>Two correlated branches exist</td><td>One globally selected outcome</td><td><code>two_correlated_branches_do_not_select_one_global_outcome</code></td></tr>
+          <tr><td>A branch measure is positive</td><td>Square-amplitude form</td><td><code>positivity_alone_does_not_identify_square_amplitude</code></td></tr>
+          <tr><td>A named additive measure has a nonnegative selected value</td><td>Equations-(27)-(31) square-amplitude package</td><td><code>named_square_amplitude_measure_does_not_supply_equations_twenty_seven_through_thirty_one</code></td></tr>
+          <tr><td>Finite memory-sequence data</td><td>The asymptotic limiting theorem</td><td><code>finite_sequence_data_does_not_supply_the_asymptotic_limit</code></td></tr>
+          <tr><td>An aggregate small exceptional set and an outside sequence</td><td>The individual frequency bridge</td><td><code>bulk_typicality_does_not_supply_the_individual_sequence_bridge</code></td></tr>
+          <tr><td>Universal and linear dynamics labels</td><td>Continuous composite-system state evolution</td><td><code>universal_linear_dynamics_labels_do_not_supply_continuous_state_evolution</code></td></tr>
+        </tbody></table>
+
+        <p>The witnesses are value-bearing: one isolated observer system has zero external runs and no internal model; two calibrated alternatives retain both correlated branches; normalized weights one-half and one-half disagree with squared amplitudes one-quarter and three-quarters; a length-two product sequence has a nonvanishing one-half exceptional tail; an outside length-four sequence has frequency zero, outside the one-quarter tolerance around the one-half expected weight; and two linearly evolved states have zero continuous histories. No proposition pair or Unit-carrier truth table replaces these distinctions.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>route_order_is_valid</code>, and <code>route_outputs_are_produced</code> certify source-map structure. <code>routes_have_exact_predecessor_graph</code>, the two source-contract audits, the two result-input audits, and <code>cross_route_joins_apply_exact_semantic_inputs</code> pin the premise graph. <code>route_semantic_realization_is_exhaustive</code> constructs all nine routes from source inputs. The status audits retain the imported typicality limit and interpretive final scope.</p></div>
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>H. Everett III, <em>“Relative State” Formulation of Quantum Mechanics</em>, Reviews of Modern Physics 29 (1957), 454–462. All page and equation locators above are stored in <code>SourceMap.lean</code>.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (93)</h3>
+            <p class="identifier-run"><code>original_unequal_composite_coefficients_have_distinct_normalized_relative_states</code><span aria-hidden="true"> · </span><code>original_two_retained_observer_branches_have_unequal_phase_insensitive_weights</code><span aria-hidden="true"> · </span><code>original_product_measure_differs_from_branch_counting_and_retains_finite_exceptions</code><span aria-hidden="true"> · </span><code>original_selected_exceptional_tail_is_positive_at_every_finite_depth</code><span aria-hidden="true"> · </span><code>original_noncommuting_observation_disturbs_local_repeat_but_remote_observation_does_not</code><span aria-hidden="true"> · </span><code>equations_twenty_seven_through_thirty_one_retain_square_amplitude_additivity</code><span aria-hidden="true"> · </span><code>original_normalized_square_amplitude_measure_has_unequal_branch_weights</code><span aria-hidden="true"> · </span><code>named_square_amplitude_measure_does_not_supply_equations_twenty_seven_through_thirty_one</code><span aria-hidden="true"> · </span><code>physical_observer_role_iff_declared_role_and_physical_system</code><span aria-hidden="true"> · </span><code>closed_system_setup_realizes_physical_observer_role</code><span aria-hidden="true"> · </span><code>external_observation_formulation_does_not_cover_closed_observer_systems</code><span aria-hidden="true"> · </span><code>pure_process_two_supplies_the_internal_closed_system_theory</code><span aria-hidden="true"> · </span><code>composite_formalism_yields_unique_relative_not_absolute_subsystem_state</code><span aria-hidden="true"> · </span><code>relative_state_route_retains_original_normalized_conditional_coefficients</code><span aria-hidden="true"> · </span><code>linear_measurement_produces_correlated_relative_records_without_selection</code><span aria-hidden="true"> · </span><code>measurement_route_retains_original_unequal_relative_memory_branches</code><span aria-hidden="true"> · </span><code>correlated_memory_record_realizes_operational_observer_role</code><span aria-hidden="true"> · </span><code>operational_observer_exposes_a_supported_pointer_record</code><span aria-hidden="true"> · </span><code>zero_output_measurement_cannot_realize_an_operational_observer</code><span aria-hidden="true"> · </span><code>zero_input_preserves_calibration_but_cannot_realize_a_record</code><span aria-hidden="true"> · </span><code>repeated_observation_is_repeatable_within_every_retained_branch</code><span aria-hidden="true"> · </span><code>additive_branch_conserved_measure_is_square_amplitude</code><span aria-hidden="true"> · </span><code>additive_branch_conserved_measure_retains_equations_twenty_seven_through_thirty_one</code><span aria-hidden="true"> · </span><code>square_amplitude_measure_result_retains_equations_twenty_seven_through_thirty_one</code><span aria-hidden="true"> · </span><code>square_amplitude_result_and_product_measures_establish_typicality_setup</code><span aria-hidden="true"> · </span><code>memory_sequence_bridge_realizes_shared_typical_property_bridge</code><span aria-hidden="true"> · </span><code>product_measure_and_limit_recover_process_one_statistics_almost_everywhere</code><span aria-hidden="true"> · </span><code>statistical_route_retains_original_product_measure_and_finite_exceptions</code><span aria-hidden="true"> · </span><code>statistical_route_distinguishes_selected_history_from_exceptional_set_limit</code><span aria-hidden="true"> · </span><code>statistical_limit_realizes_shared_typical_property</code><span aria-hidden="true"> · </span><code>typical_memory_sequence_inherits_process_one_averages</code><span aria-hidden="true"> · </span><code>multiple_observers_agree_with_the_qualified_intervention_rules</code><span aria-hidden="true"> · </span><code>observer_comparison_derives_actual_record_access</code><span aria-hidden="true"> · </span><code>observer_route_retains_original_local_disturbance_and_remote_stability</code><span aria-hidden="true"> · </span><code>paper_commitments_realize_universal_linear_relative_state</code><span aria-hidden="true"> · </span><code>prior_outputs_and_universal_bridge_establish_qualified_conclusion_setup</code><span aria-hidden="true"> · </span><code>relative_state_formulation_has_the_paper_s_qualified_scope</code><span aria-hidden="true"> · </span><code>qualified_conclusion_retains_continuous_state_evolution</code><span aria-hidden="true"> · </span><code>everett_route_recovers_orthodox_statistics_without_process_one_dynamics</code><span aria-hidden="true"> · </span><code>linear_relative_state_measurement_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>good_measurement_realizes_shared_calibrated_setup</code><span aria-hidden="true"> · </span><code>linear_calculation_realizes_shared_branch_correlation</code><span aria-hidden="true"> · </span><code>relative_records_realize_shared_interpretation</code><span aria-hidden="true"> · </span><code>everett_source_inputs_make_shared_relative_measurement_route_applicable</code><span aria-hidden="true"> · </span><code>everett_source_inputs_realize_structural_linear_relative_state_measurement_explanation</code><span aria-hidden="true"> · </span><code>everett_source_inputs_realize_source_structural_linear_relative_state_measurement_explanation</code><span aria-hidden="true"> · </span><code>everett_inputs_make_shared_relative_measurement_route_applicable</code><span aria-hidden="true"> · </span><code>everett_measurement_realizes_shared_relative_state_measurement</code><span aria-hidden="true"> · </span><code>everett_measurement_exhibits_nonvacuous_shared_two_branch_route</code><span aria-hidden="true"> · </span><code>first_shared_relative_record_realizes_operational_observer_bridge</code><span aria-hidden="true"> · </span><code>shared_relative_measurement_realizes_operational_observer_role</code><span aria-hidden="true"> · </span><code>everett_measurement_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>everett_measurement_establishes_grounded_shared_relative_measurement</code><span aria-hidden="true"> · </span><code>grounded_everett_measurement_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>closed_system_limitation_does_not_supply_pure_wave_completion</code><span aria-hidden="true"> · </span><code>two_correlated_branches_do_not_select_one_global_outcome</code><span aria-hidden="true"> · </span><code>positivity_alone_does_not_identify_square_amplitude</code><span aria-hidden="true"> · </span><code>finite_sequence_data_does_not_supply_the_asymptotic_limit</code><span aria-hidden="true"> · </span><code>a_vanishing_selected_product_history_does_not_make_the_whole_exceptional_set_vanish</code><span aria-hidden="true"> · </span><code>bulk_typicality_does_not_supply_the_individual_sequence_bridge</code><span aria-hidden="true"> · </span><code>universal_linear_dynamics_labels_do_not_supply_continuous_state_evolution</code><span aria-hidden="true"> · </span><code>a_nonzero_composite_coefficient_does_not_fix_relative_state_normalization</code><span aria-hidden="true"> · </span><code>normalization_does_not_make_a_composite_state_nonfactorizable</code><span aria-hidden="true"> · </span><code>the_first_conditioned_subsystem_state_does_not_fix_the_second</code><span aria-hidden="true"> · </span><code>distinct_relative_states_do_not_supply_an_independent_absolute_state</code><span aria-hidden="true"> · </span><code>calibration_of_one_eigenstate_does_not_calibrate_the_other</code><span aria-hidden="true"> · </span><code>preserving_one_superposition_coefficient_does_not_preserve_the_other</code><span aria-hidden="true"> · </span><code>two_retained_relative_branches_do_not_select_one_global_outcome</code><span aria-hidden="true"> · </span><code>one_definite_relative_memory_does_not_delete_the_other_branch</code><span aria-hidden="true"> · </span><code>two_equally_counted_branches_do_not_have_equal_square_amplitude_weight</code><span aria-hidden="true"> · </span><code>an_amplitude_phase_reversal_does_not_preserve_the_signed_amplitude</code><span aria-hidden="true"> · </span><code>repeatability_in_one_relative_branch_does_not_prove_the_other_branch</code><span aria-hidden="true"> · </span><code>normalized_single_observation_weights_do_not_supply_a_sequence_product</code><span aria-hidden="true"> · </span><code>one_sequence_product_does_not_fix_the_reverse_sequence_weight</code><span aria-hidden="true"> · </span><code>counting_mixed_branches_does_not_give_their_square_amplitude_measure</code><span aria-hidden="true"> · </span><code>a_normalized_product_measure_does_not_remove_positive_measure_finite_exceptions</code><span aria-hidden="true"> · </span><code>a_vanishing_asymptotic_exceptional_measure_does_not_vanish_at_finite_length</code><span aria-hidden="true"> · </span><code>a_decreasing_exceptional_tail_does_not_remove_the_next_finite_exception</code><span aria-hidden="true"> · </span><code>one_finite_memory_sequence_need_not_have_the_born_frequency</code><span aria-hidden="true"> · </span><code>a_small_finite_exceptional_measure_does_not_eliminate_exceptional_sequences</code><span aria-hidden="true"> · </span><code>one_correct_sequence_product_does_not_normalize_all_memory_sequences</code><span aria-hidden="true"> · </span><code>observer_agreement_does_not_prevent_a_noncommuting_local_disturbance</code><span aria-hidden="true"> · </span><code>a_noncommuting_local_disturbance_does_not_disturb_a_remote_repeat</code><span aria-hidden="true"> · </span><code>remote_noninteraction_does_not_make_local_observables_commute</code><span aria-hidden="true"> · </span><code>uninterrupted_repeatability_does_not_survive_a_noncommuting_intervention</code><span aria-hidden="true"> · </span><code>unequal_complex_process_has_actual_calibrated_inputs</code><span aria-hidden="true"> · </span><code>unequal_complex_process_retains_two_nonzero_amplitudes</code><span aria-hidden="true"> · </span><code>actual_communication_derives_record_agreement</code><span aria-hidden="true"> · </span><code>record_agreement_does_not_produce_a_single_outcome_state</code><span aria-hidden="true"> · </span><code>unread_register_keeps_the_actual_norm</code><span aria-hidden="true"> · </span><code>correlated_measurement_does_not_supply_communication</code><span aria-hidden="true"> · </span><code>actual_records_retain_complex_interbranch_coherence</code><span aria-hidden="true"> · </span><code>communicating_records_do_not_remove_global_coherence</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Shared observer and source-explanation identifiers (6)</h3>
+            <p class="identifier-run"><code>first_shared_relative_record_realizes_operational_observer_bridge</code><span aria-hidden="true"> · </span><code>shared_relative_measurement_realizes_operational_observer_role</code><span aria-hidden="true"> · </span><code>everettLinearRelativeStateMeasurementDerivationObtains</code><span aria-hidden="true"> · </span><code>everett_source_inputs_make_shared_relative_measurement_route_applicable</code><span aria-hidden="true"> · </span><code>everett_source_inputs_realize_structural_linear_relative_state_measurement_explanation</code><span aria-hidden="true"> · </span><code>everett_source_inputs_realize_source_structural_linear_relative_state_measurement_explanation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (13)</h3>
+            <p class="identifier-run"><code>observer_consistency_atom_retains_actual_record_access</code><span aria-hidden="true"> · </span><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>square_amplitude_measure_atom_retains_equations_twenty_seven_through_thirty_one</code><span aria-hidden="true"> · </span><code>external_observation_limit_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>pure_wave_theory_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>relative_state_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>linear_measurement_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>repeated_branching_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>measure_uniqueness_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>statistical_typicality_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>multiple_observers_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>qualified_conclusion_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (16)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>route_order_is_valid</code><span aria-hidden="true"> · </span><code>route_outputs_are_produced</code><span aria-hidden="true"> · </span><code>reductio_scopes_are_route_local</code><span aria-hidden="true"> · </span><code>route_outputs_discharge_temporary_assumptions</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>early_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>late_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>early_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>late_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>cross_route_joins_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>typicality_retains_imported_limit_status</code><span aria-hidden="true"> · </span><code>individual_sequence_result_retains_limit_and_bridge_status</code><span aria-hidden="true"> · </span><code>final_scope_retains_interpretive_status</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (32)</h3>
+            <p class="identifier-run"><code>closedObserverSystemSetup</code><span aria-hidden="true"> · </span><code>externalObservationLimitation</code><span aria-hidden="true"> · </span><code>externalFormulationInsufficient</code><span aria-hidden="true"> · </span><code>pureWaveTheorySetup</code><span aria-hidden="true"> · </span><code>universalCompletionCalculation</code><span aria-hidden="true"> · </span><code>pureProcessTwoTheory</code><span aria-hidden="true"> · </span><code>relativeStateSetup</code><span aria-hidden="true"> · </span><code>relativeStateCalculation</code><span aria-hidden="true"> · </span><code>relativeSubsystemStates</code><span aria-hidden="true"> · </span><code>goodMeasurementSetup</code><span aria-hidden="true"> · </span><code>linearMeasurementCalculation</code><span aria-hidden="true"> · </span><code>relativeRecordInterpretation</code><span aria-hidden="true"> · </span><code>relativeRecordsWithoutSelection</code><span aria-hidden="true"> · </span><code>repeatedObservationSetup</code><span aria-hidden="true"> · </span><code>repeatedObservationCalculation</code><span aria-hidden="true"> · </span><code>branchingRepeatability</code><span aria-hidden="true"> · </span><code>measureAxioms</code><span aria-hidden="true"> · </span><code>measureUniquenessCalculation</code><span aria-hidden="true"> · </span><code>squareAmplitudeMeasure</code><span aria-hidden="true"> · </span><code>memorySequenceProductMeasures</code><span aria-hidden="true"> · </span><code>statisticalTypicalitySetup</code><span aria-hidden="true"> · </span><code>statisticalLimitCalculation</code><span aria-hidden="true"> · </span><code>memorySequenceTypicalityBridge</code><span aria-hidden="true"> · </span><code>processOneStatisticsAlmostEverywhere</code><span aria-hidden="true"> · </span><code>typicalMemorySequenceProcessOneAverages</code><span aria-hidden="true"> · </span><code>multipleObserverSetup</code><span aria-hidden="true"> · </span><code>multipleObserverCalculation</code><span aria-hidden="true"> · </span><code>observerConsistency</code><span aria-hidden="true"> · </span><code>qualifiedUniversalRealizationBridge</code><span aria-hidden="true"> · </span><code>qualifiedConclusionSetup</code><span aria-hidden="true"> · </span><code>qualifiedConclusionCalculation</code><span aria-hidden="true"> · </span><code>qualifiedRelativeStateConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (32)</h3>
+            <p class="identifier-run"><code>externalSetup</code><span aria-hidden="true"> · </span><code>externalCalculation</code><span aria-hidden="true"> · </span><code>externalResult</code><span aria-hidden="true"> · </span><code>pureSetup</code><span aria-hidden="true"> · </span><code>pureCalculation</code><span aria-hidden="true"> · </span><code>pureResult</code><span aria-hidden="true"> · </span><code>relativeSetup</code><span aria-hidden="true"> · </span><code>relativeCalculation</code><span aria-hidden="true"> · </span><code>relativeResult</code><span aria-hidden="true"> · </span><code>measurementSetup</code><span aria-hidden="true"> · </span><code>measurementCalculation</code><span aria-hidden="true"> · </span><code>measurementInterpretation</code><span aria-hidden="true"> · </span><code>measurementResult</code><span aria-hidden="true"> · </span><code>repeatSetup</code><span aria-hidden="true"> · </span><code>repeatCalculation</code><span aria-hidden="true"> · </span><code>repeatResult</code><span aria-hidden="true"> · </span><code>measureSetup</code><span aria-hidden="true"> · </span><code>measureCalculation</code><span aria-hidden="true"> · </span><code>measureResult</code><span aria-hidden="true"> · </span><code>typicalityProducts</code><span aria-hidden="true"> · </span><code>typicalitySetup</code><span aria-hidden="true"> · </span><code>typicalityCalculation</code><span aria-hidden="true"> · </span><code>typicalityBridge</code><span aria-hidden="true"> · </span><code>typicalityResult</code><span aria-hidden="true"> · </span><code>typicalSequenceResult</code><span aria-hidden="true"> · </span><code>observersSetup</code><span aria-hidden="true"> · </span><code>observersCalculation</code><span aria-hidden="true"> · </span><code>observersResult</code><span aria-hidden="true"> · </span><code>conclusionBridge</code><span aria-hidden="true"> · </span><code>conclusionSetup</code><span aria-hidden="true"> · </span><code>conclusionCalculation</code><span aria-hidden="true"> · </span><code>conclusionResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (32)</h3>
+            <p class="identifier-run"><code>stateExternalSetup</code><span aria-hidden="true"> · </span><code>supplyExternalCalculation</code><span aria-hidden="true"> · </span><code>deriveExternalResult</code><span aria-hidden="true"> · </span><code>statePureSetup</code><span aria-hidden="true"> · </span><code>supplyPureCalculation</code><span aria-hidden="true"> · </span><code>derivePureResult</code><span aria-hidden="true"> · </span><code>stateRelativeSetup</code><span aria-hidden="true"> · </span><code>supplyRelativeCalculation</code><span aria-hidden="true"> · </span><code>deriveRelativeResult</code><span aria-hidden="true"> · </span><code>stateMeasurementSetup</code><span aria-hidden="true"> · </span><code>supplyMeasurementCalculation</code><span aria-hidden="true"> · </span><code>supplyMeasurementInterpretation</code><span aria-hidden="true"> · </span><code>deriveMeasurementResult</code><span aria-hidden="true"> · </span><code>stateRepeatSetup</code><span aria-hidden="true"> · </span><code>supplyRepeatCalculation</code><span aria-hidden="true"> · </span><code>deriveRepeatResult</code><span aria-hidden="true"> · </span><code>stateMeasureSetup</code><span aria-hidden="true"> · </span><code>supplyMeasureCalculation</code><span aria-hidden="true"> · </span><code>deriveMeasureResult</code><span aria-hidden="true"> · </span><code>supplyTypicalityProducts</code><span aria-hidden="true"> · </span><code>deriveTypicalitySetup</code><span aria-hidden="true"> · </span><code>supplyTypicalityCalculation</code><span aria-hidden="true"> · </span><code>stateTypicalityBridge</code><span aria-hidden="true"> · </span><code>deriveTypicalityResult</code><span aria-hidden="true"> · </span><code>deriveTypicalSequenceResult</code><span aria-hidden="true"> · </span><code>stateObserversSetup</code><span aria-hidden="true"> · </span><code>supplyObserversCalculation</code><span aria-hidden="true"> · </span><code>deriveObserversResult</code><span aria-hidden="true"> · </span><code>supplyConclusionBridge</code><span aria-hidden="true"> · </span><code>deriveConclusionSetup</code><span aria-hidden="true"> · </span><code>supplyConclusionCalculation</code><span aria-hidden="true"> · </span><code>deriveConclusionResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (9)</h3>
+            <p class="identifier-run"><code>externalObservationLimit</code><span aria-hidden="true"> · </span><code>pureWaveTheory</code><span aria-hidden="true"> · </span><code>relativeState</code><span aria-hidden="true"> · </span><code>linearMeasurement</code><span aria-hidden="true"> · </span><code>repeatedBranching</code><span aria-hidden="true"> · </span><code>measureUniqueness</code><span aria-hidden="true"> · </span><code>statisticalTypicality</code><span aria-hidden="true"> · </span><code>multipleObservers</code><span aria-hidden="true"> · </span><code>qualifiedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (9)</h3>
+            <p class="identifier-run"><code>closedSystemApplicability</code><span aria-hidden="true"> · </span><code>internalProcessTwoCompletion</code><span aria-hidden="true"> · </span><code>compositeSubsystemRelativity</code><span aria-hidden="true"> · </span><code>calibratedLinearObservation</code><span aria-hidden="true"> · </span><code>branchRelativeRepeatability</code><span aria-hidden="true"> · </span><code>branchMeasureDerivation</code><span aria-hidden="true"> · </span><code>asymptoticStatisticalRecovery</code><span aria-hidden="true"> · </span><code>observerCommunicationConsistency</code><span aria-hidden="true"> · </span><code>interpretiveScope</code></p>
+          </div>
+        </div>
+      </details>
+      <section id="original-source-valued-physics" class="appendix-section">
+        <div class="section-head"><span class="section-number">C</span><h2>Relative coefficients, product histories, and physical observers</h2></div>
+        <p>The selected normalized composite amplitudes are 3/5 and 4/5; the two conditioned subsystem vectors are (1,0) and (0,1), with no independently assigned absolute subsystem state. The corresponding retained observer-memory branches have unequal weights 9/25 and 16/25. Reversing the sign of the first amplitude preserves its weight.</p>
+        <p>For two observations the four sequence weights are 81/625, 144/625, 144/625, and 256/625. The mixed-history measure is 288/625, not the equal branch-counting fraction 1/2. One finite exceptional history retains positive measure 81/625 under frequency tolerance 1/2; its actual Born-product tail (9/25)^(n+2) stays positive at every finite depth and converges to zero. A separate countermodel retains that decaying history while the entire exceptional set has nonvanishing measure 1/2.</p>
+        <p>Communicating observers agree, a noncommuting local measurement changes the repeated local record, and a remote noninteracting measurement does not. These reconstructed instances preserve the paper's original asymptotic and observer distinctions through 32 physically inhabited boundaries.</p>
+      </section>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="externalObservationLimit">
+        <h3 data-route-field="identifier"><code>externalObservationLimit</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>closedSystemApplicability</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateExternalSetup</code>, <code>supplyExternalCalculation</code>, <code>deriveExternalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>externalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="pureWaveTheory">
+        <h3 data-route-field="identifier"><code>pureWaveTheory</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>internalProcessTwoCompletion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePureSetup</code>, <code>supplyPureCalculation</code>, <code>derivePureResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>pureResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="relativeState">
+        <h3 data-route-field="identifier"><code>relativeState</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>compositeSubsystemRelativity</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRelativeSetup</code>, <code>supplyRelativeCalculation</code>, <code>deriveRelativeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>relativeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="linearMeasurement">
+        <h3 data-route-field="identifier"><code>linearMeasurement</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>calibratedLinearObservation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMeasurementSetup</code>, <code>supplyMeasurementCalculation</code>, <code>supplyMeasurementInterpretation</code>, <code>deriveMeasurementResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>measurementResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="repeatedBranching">
+        <h3 data-route-field="identifier"><code>repeatedBranching</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>branchRelativeRepeatability</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRepeatSetup</code>, <code>supplyRepeatCalculation</code>, <code>deriveRepeatResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>repeatResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="measureUniqueness">
+        <h3 data-route-field="identifier"><code>measureUniqueness</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>branchMeasureDerivation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMeasureSetup</code>, <code>supplyMeasureCalculation</code>, <code>deriveMeasureResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>measureResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="statisticalTypicality">
+        <h3 data-route-field="identifier"><code>statisticalTypicality</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>asymptoticStatisticalRecovery</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>measureUniqueness</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyTypicalityProducts</code>, <code>deriveTypicalitySetup</code>, <code>supplyTypicalityCalculation</code>, <code>stateTypicalityBridge</code>, <code>deriveTypicalityResult</code>, <code>deriveTypicalSequenceResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>typicalityResult</code>, <code>typicalSequenceResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="multipleObservers">
+        <h3 data-route-field="identifier"><code>multipleObservers</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>observerCommunicationConsistency</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateObserversSetup</code>, <code>supplyObserversCalculation</code>, <code>deriveObserversResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>observersResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="qualifiedConclusion">
+        <h3 data-route-field="identifier"><code>qualifiedConclusion</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>interpretiveScope</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>pureWaveTheory</code>, <code>statisticalTypicality</code>, <code>multipleObservers</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyConclusionBridge</code>, <code>deriveConclusionSetup</code>, <code>supplyConclusionCalculation</code>, <code>deriveConclusionResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>conclusionResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving applicability, imported results, branch-relative interpretation, measure derivation, asymptotic scope, and observer consistency.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/Everett1957.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/Everett1957/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/Everett1957/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-closed","label":"Problem: closed observer system","terms":["closed observer system","isolated universe","external-observation limitation"]},
+      {"target":"concept-process2","label":"Theory: universal Process 2","terms":["universal Process 2","pure Process-2 wave mechanics","pure-wave completion"]},
+      {"target":"concept-relative","label":"State: relative subsystem","terms":["relative subsystem state","relative state","correlated relative states"]},
+      {"target":"concept-records","label":"Measurement: relative records","terms":["correlated relative records","relative definite records","observer memories"]},
+      {"target":"concept-noselection","label":"Scope: no global selection","terms":["no global outcome selection","no selected global outcome","absence of global selection"]},
+      {"target":"concept-branching","label":"Result: branching memory","terms":["branching memory","branching memory tree","all branches retained"]},
+      {"target":"concept-measure","label":"Measure: square amplitude","terms":["square-amplitude measure","square amplitude","measure uniqueness"]},
+      {"target":"concept-typicality","label":"Statistics: typicality","terms":["statistical typicality","almost-everywhere statistics","exceptional memory sequences"]},
+      {"target":"concept-observers","label":"Result: observer consistency","terms":["multiple-observer consistency","observer agreement","communicating observers"]},
+      {"target":"concept-scope","label":"Interpretation: final scope","terms":["qualified relative-state scope","qualified relative-state conclusion","final scope"]},
+      {"target":"concept-shared","label":"Framework: relative measurement","terms":["shared relative-measurement model","shared model","linear-relative-state model"]},
+      {"target":"eq-limitation","label":"Equation 1: external limit","terms":["Process 1 not applicable","external formulation insufficient"]},
+      {"target":"eq-process-two","label":"Equation 2: pure dynamics","terms":["no fundamental collapse","universal deterministic linear dynamics"]},
+      {"target":"eq-relative-state","label":"Equation 3: relative state","terms":["unique observer state","independent absolute state"]},
+      {"target":"eq-measurement","label":"Equation 4: correlated records","terms":["calibrated observation","correlated measurement state"]},
+      {"target":"eq-repeatability","label":"Equation 5: repeatability","terms":["possible-to-actual transition","simultaneous branch retention"]},
+      {"target":"eq-measure","label":"Equation 6: branch measure","terms":["orthogonal additivity","conservation under branching","m(a) = c |a|^2","equation 31"]},
+      {"target":"eq-typicality","label":"Equation 7: asymptotic statistics","terms":["product measure","infinite-sequence probability limit"]},
+      {"target":"eq-observers","label":"Equation 8: observer rules","terms":["noncommuting intervention","remote observation"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

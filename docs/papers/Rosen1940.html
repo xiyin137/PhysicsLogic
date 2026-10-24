@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Rosen's paired 1940 flat-space relativity papers.">
+  <title>General Relativity and Flat Space I–II — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 146</span></div>
+      <p class="kicker">Formal reconstruction · Two metrics, covariant tensor energy, supplementary conditions, physical flat geometry, variable mass, scoped empirical agreement, absolute-frame discrimination, cosmology, and open foundations</p>
+      <h1>General Relativity and Flat Space, Parts I and II</h1>
+      <p class="subtitle">From a purely formal flat auxiliary metric to a physically fixed background—keeping covariance, interpretation, empirical agreement, discriminating prediction, and unfinished theory construction logically separate</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Nathan Rosen</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Rosen1940</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">Part I places a distinct flat metric beside the gravitational metric at every point, while explicitly treating the flat metric as a formal auxiliary that adds no physical postulate. A supplied covariance calculation yields a two-metric covariant formalism; further tensor calculations make the connection difference, curvature rewrite, and gravitational energy density tensorial and express total energy conservation covariantly. Exact supplementary conditions relate the field-free gravitational metric to the flat metric and restrict solution ambiguity. Part II then makes a separate interpretive move: the flat metric becomes physical geometry, while the gravitational metric becomes a source-governed field and Einstein’s field equations are retained provisionally. The resulting theory is covariant but has a fixed physical background and is therefore not background independent. Motion can be rewritten with the flat interval and variable proper mass. The two interpretations agree on a selected package of three crucial tests and gravitational redshift only at the coordinate level, not at the interval or interpretive level. An absolute-frame prediction distinguishes them; a possible Miller explanation is merely suggested and its analysis deferred. Cosmology is reinterpreted in flat space, while alternative field equations and independent postulates remain open programs.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">9 routes · 26 semantic claims · 26 sourced steps · 1 independent formal root · 2 Part-I descendants · 1 interpretive Part-II fork with fixed-background output · 3 physical descendants (motion/agreement/discrimination, cosmology) · 1 complete route containing 2 explicit open programs · 12 physical fidelity boundaries · 4 inherited-status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The Lean formalization makes the transition between Rosen’s two papers explicit. Part I introduces two distinct coexisting metrics: the usual gravitational metric determines invariant interval and obeys the field law, while the second metric is flat but only formally auxiliary. A supplied calculation establishes covariance of the law form. Dependent calculations then rewrite the connection difference, curvature, gravitational energy, and conservation law tensorially, and impose exact covariant supplementary conditions that restrict a selected solution.</p>
+        <p>Part II does not follow from those formulas alone. An explicit interpretive assessment assigns physical geometry to the flat metric and treats the gravitational metric as a field, while retaining Einstein’s equations provisionally. From this assessment and the Part-I covariance result, Lean derives a fixed-background classification: the flat metric is physical, dynamically relevant, and source-independent; the gravitational metric is physical and dynamical but field-equation governed and not source-independent. Thus covariant law form coexists with failure of background independence.</p>
+        <p>Later routes depend on that physical reinterpretation. A supplied motion calculation retains the exact Part II equations m = m₀dσ/ds = m₀/w = m₀√(γ₄₄/g₄₄), the separately sampled weak-field approximation m ≈ m₀(1-φ), and equality of inertial and gravitational mass without asserting constant mass. A comparison calculation yields agreement on selected classic tests and redshift but limits equivalence to coordinates rather than intervals. A later assessment separates the interpretations through an absolute-frame prediction, retaining the Miller explanation only as an author suggestion and its analysis as an open obligation. A sibling cosmological assessment distinguishes matter expansion in fixed flat space from expanding physical geometry. The final route conjoins these results only after separately accepting two unresolved programs: alternative field equations and an independent postulate-based construction.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement, equation-level paraphrase, route dependency, and qualifier below comes only from <code>Rosen1940.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The files retain Part I equations (7)–(10) as a selected finite-index component package and Part II equations (6), (10), (12), and (13) as exact interval/metric mass laws plus a separate weak-field approximation. Surrounding tensor calculus, differential equations, empirical comparisons, and cosmological assessments remain explicit imported hypotheses. Reader notation distinguishes the gravitational and flat metrics; no unencoded coordinate formula, test value, or cosmological solution is imported.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#formal">2 · Formal two metrics</a>
+      <a href="#tensor">3 · Tensor reformulation</a>
+      <a href="#conditions">4 · Covariant conditions</a>
+      <a href="#physical">5 · Physical reinterpretation</a>
+      <a href="#motion">6 · Motion and mass</a>
+      <a href="#empirical">7 · Agreement and discrimination</a>
+      <a href="#cosmology">8 · Cosmology</a>
+      <a href="#open-synthesis">9 · Open scope and synthesis</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The physical flat space of Part II is an added interpretation, not a consequence of Part I</h2></div>
+        <p class="lead dropcap">The formal two-metric route is the sole independent root. One Part-I branch proceeds through tensor reformulation to exact covariant conditions. A second branch applies the Part-II physical reinterpretation directly to the formal result and also classifies the theory as covariant with a fixed background. Motion and empirical comparison descend from that physical branch, with discrimination following agreement; cosmology is a sibling descendant of the physical interpretation. The complete route consumes all eight prior route certificates plus two explicit open-foundation inputs.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>Part I: formal two-metric construction</strong><span>distinct coexisting metrics · flat auxiliary · gravitational invariant interval · field-law covariance · no new physical postulate</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ two branches</div>
+          <div class="route-columns">
+            <div class="route-branch">
+              <div class="route-node entropy"><strong>Tensor reformulation</strong><span>connection difference · curvature rewrite · tensorial gravitational energy · covariant conservation</span></div>
+              <div class="route-arrow" aria-hidden="true">↓</div>
+              <div class="route-node mode"><strong>Covariant conditions</strong><span>field-free limit · exact supplementary condition · restricted solution ambiguity</span></div>
+            </div>
+            <div class="route-branch">
+              <div class="route-node warning"><strong>Part II: physical reinterpretation</strong><span>flat metric becomes geometry · gravitational metric becomes field · covariant fixed background</span></div>
+              <div class="route-arrow" aria-hidden="true">↓</div>
+              <div class="route-node extension"><strong>Motion → agreement → discrimination</strong><span>variable mass · selected tests and redshift · coordinate-only equivalence · absolute-frame prediction · Miller qualification</span></div>
+              <div class="route-independent"><div class="route-node extension"><strong>Cosmological consequences</strong><span>flat asymptotics · expansion as matter motion · no homogeneity requirement · geometrization abandoned</span></div></div>
+            </div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ all eight routes + two open programs</div>
+          <div class="route-node conclusion"><strong>Complete qualified assessment</strong><span>formal, physical, empirical, discriminating, cosmological, and unresolved foundational scopes retained together</span></div>
+          <figcaption id="route-caption">Figure 1. Nine source-mapped routes. The two open programs enter the complete route as explicit obligations, not as derived conclusions.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Second flat metric to covariant formalism</td><td><span class="status paper-derivation">formal setup + supplied calculation</span></td><td>Part I explicitly adds no physical postulate.</td></tr>
+          <tr><td>Formal result to physical flat geometry</td><td><span class="status interpretation">Part-II interpretive assessment</span></td><td>Formal auxiliary status does not entail physical geometry.</td></tr>
+          <tr><td>Physical metrics to background classification</td><td><span class="status deduction">shared-framework deduction</span></td><td>Covariance survives, but a fixed physical background blocks background independence.</td></tr>
+          <tr><td>Field interpretation to particle motion</td><td><span class="status paper-derivation">deferred motion calculation</span></td><td>The variable-mass law and consistency check remain explicit.</td></tr>
+          <tr><td>Shared equations to empirical agreement</td><td><span class="status paper-derivation">scoped comparison</span></td><td>Agreement covers selected predictions and coordinates, not intervals or physical identity.</td></tr>
+          <tr><td>Absolute frame to Miller explanation</td><td><span class="status expectation">author suggestion</span></td><td>The promised analysis remains deferred.</td></tr>
+          <tr><td>Physical flat space to cosmology</td><td><span class="status interpretation">interpretive assessment</span></td><td>These are consequences within the selected interpretation.</td></tr>
+          <tr><td>Alternative equations and independent foundations</td><td><span class="status open">open obligations</span></td><td>Neither program is constructed in the paper.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="formal">
+        <div class="section-head"><span class="section-number">02</span><h2>Part I introduces two metrics while withholding a second physical geometry</h2></div>
+        <p class="lead">Let g denote the gravitational metric and f the second, flat metric. The Lean setup says that g and f are distinct and coexist at every point. The curvature of f vanishes. The metric g defines the invariant interval and is determined by the selected field law. By contrast, f is introduced as a formal auxiliary and explicitly adds no physical postulate in Part I.</p>
+
+        <div class="equation" id="eq-formal-setup">
+          g ≠ f, &nbsp; g and f coexist pointwise,
+          &nbsp; curvature(f) = 0;
+          <br>
+          g defines the invariant interval and obeys the field law,
+          while f is a formal auxiliary only.
+          <span class="condition"><code>FormalTwoMetricSetup</code>; Part I, Physical Review pp. 147–148</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>A supplied covariance calculation rewrites the formalism using the flat-metric covariant derivative and establishes covariance of the law form. The checked theorem retains both the setup and this result.</p>
+
+        <div class="equation conclusion" id="eq-formal-result">
+          formal two-metric setup + covariance calculation
+          → covariant law form,
+          with f still carrying no physical postulate.
+          <span class="condition"><code>formal_flat_metric_and_covariance_establish_two_metric_result</code> · <code>FormalTwoMetricResult</code></span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>The countermodel <code>formal_auxiliary_status_does_not_supply_physical_geometry</code> is the formal firewall between the two papers.</p>
+      </section>
+
+      <section id="tensor">
+        <div class="section-head"><span class="section-number">03</span><h2>The metric difference turns connection and energy expressions into tensors</h2></div>
+        <p class="lead">The tensor route depends on the formal two-metric result. Before its named outputs are accepted, Lean ties the component readout to the selected metrics and tensors, then retains the formulas printed as equations (7)–(10): the gravitational connection equals the flat connection plus the difference tensor, the difference tensor is written from metric derivatives, Ricci curvature is rewritten from that tensor and its flat derivative, and κ is the square root of the determinant ratio. The supplied calculation then establishes four outputs: the difference is tensorial; curvature is rewritten from it; the selected gravitational energy density is a tensor relative to the two metrics; and total energy conservation is expressed covariantly.</p>
+
+        <div class="equation" id="eq-part-i-tensor-formulas">
+          {λ}<sub>μν</sub> = Γ<sup>λ</sup><sub>μν</sub> + Δ<sup>λ</sup><sub>μν</sub>
+          <br>
+          Δ<sup>λ</sup><sub>μν</sub> = 1/2 Σ<sub>α</sub> g<sup>λα</sup>(g<sub>μα,ν</sub> + g<sub>να,μ</sub> − g<sub>μν,α</sub>)
+          <br>
+          R<sub>μν</sub> = −Σ<sub>α</sub>Δ<sup>α</sup><sub>μν,α</sub> + Σ<sub>α</sub>Δ<sup>α</sup><sub>αμ,ν</sub> − Σ<sub>αβ</sub>Δ<sup>α</sup><sub>αβ</sub>Δ<sup>β</sup><sub>μν</sub> + Σ<sub>αβ</sub>Δ<sup>α</sup><sub>βμ</sub>Δ<sup>β</sup><sub>αν</sub>
+          <br>
+          κ = √(g/γ).
+          <span class="condition"><code>SelectedPartITensorFormulaAt</code> · Part I, equations (7)–(10)</span>
+          <span class="eqno">(3a)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-tensor">
+          formal two-metric covariance
+          + calculated connection difference C(g,f)
+          <br>
+          → C is a tensor
+          → curvature rewritten through C
+          → gravitational energy density tensorial
+          → total energy conservation covariant.
+          <span class="condition"><code>TensorReformulationCalculation</code>; Part I, equations (6)–(21)</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Covariant energy reformulation</span><span class="status paper-derivation">tensor calculation + retained equations</span></div><p>Lean first projects <code>tensor_calculation_retains_part_i_equations_seven_through_ten</code> from the exact formal result and tensor calculation. The established result then consumes that checked formula package and returns the four named tensor/conservation outputs.</p><span class="source-anchor"><code>tensor_calculation_yields_covariant_energy_reformulation</code> · <code>TensorReformulationResult</code></span></div>
+        <p>The computed <code>partIReadout</code> now instantiates all four displayed equations from actual metric values and first and second derivatives. Its comma derivatives are auxiliary-covariant. Rosen's equation-(28) spherical flat metric, evaluated at r=1 and theta=pi/2, has zero full curvature and a Christoffel coefficient <code>-1</code>. A different gravitational metric beside a flat auxiliary has contracted-curvature component <code>-3</code>; the tensor rewrite preserves that value and does not select vacuum. If the auxiliary itself is curved, its curvature term cannot be dropped merely because a connection difference has been formed.</p>
+        <span class="source-anchor"><code>computed_formal_flat_geometry_realizes_paper_and_shared_contract</code> · <code>original_spherical_auxiliary_has_nonzero_coordinate_connection</code> · <code>original_formal_flat_rewrite_does_not_impose_vacuum</code> · <code>connection_difference_alone_cannot_erase_auxiliary_curvature</code></span>
+      </section>
+
+      <section id="conditions">
+        <div class="section-head"><span class="section-number">04</span><h2>Exact covariant supplementary conditions restrict the allowed solution form</h2></div>
+        <p class="lead">The condition route depends on the tensor result. The supplied calculation says that g approaches f in the absence of the gravitational field, constructs an exact condition covariant in both metrics, shows that the condition restricts coordinate ambiguity in the selected solution, and verifies that the solution satisfies it.</p>
+
+        <div class="equation conclusion" id="eq-conditions">
+          tensor reformulation
+          + field-free limit g → f
+          + exact two-metric covariant condition
+          <br>
+          → coordinate ambiguity restricted
+          + selected solution satisfies the condition.
+          <span class="condition"><code>CovariantConditionCalculation</code>; Part I, equations (23)–(31)</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Covariant-condition result</span><span class="status paper-derivation">exact condition + selected solution calculation</span></div><p>The result records the limit, covariance, restriction, and satisfaction relations without supplying an unencoded coordinate formula.</p><span class="source-anchor"><code>additional_covariant_conditions_restrict_solution_form</code> · <code>CovariantConditionResult</code></span></div>
+      </section>
+
+      <section id="physical">
+        <div class="section-head"><span class="section-number">05</span><h2>Part II changes the ontology while retaining the equations provisionally</h2></div>
+        <p class="lead">The physical route returns to the formal two-metric result and adds an explicit assessment. In the flat-space interpretation, f is assigned physical geometry and g represents a gravitational field rather than geometry. Einstein’s field equations are provisionally retained. Both metrics remain physical and dynamically relevant, but f is fixed independently of sources while g is governed by the field equation and is not fixed independently of sources. The flat-space and Einstein interpretations remain distinct.</p>
+
+        <div class="equation conclusion" id="eq-physical">
+          Part-I formal result
+          + Part-II interpretive assessment
+          <br>
+          → f = physical flat geometry, fixed independently of source;
+          <br>
+          g = physical dynamical gravitational field,
+          field-equation governed and source dependent;
+          <br>
+          flat-space and Einstein interpretations remain distinct.
+          <span class="condition"><code>PhysicalReinterpretationAssessment</code> · <code>part_ii_reinterpretation_makes_flat_metric_physical</code></span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>This exact division realizes a general spacetime-background pattern. Covariant law form coexists with a fixed physical background f and a dynamical structure g. Because a fixed physical background exists, background independence is negated.</p>
+
+        <div class="equation conclusion" id="eq-background">
+          covariant law form
+          + fixed physical background f
+          + dynamical field structure g
+          → covariant fixed-background theory
+          → not background independent.
+          <span class="condition"><code>physical_flat_metric_and_dynamical_gravitational_metric_realize_covariant_fixed_background</code> · <code>CovariantFixedBackgroundResult</code></span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="logic-note"><h3>Covariance is not background independence</h3><p>The result preserves general covariance while proving the failure of background independence from the physical and source-independent status assigned to f.</p></div>
+      </section>
+
+      <section id="motion">
+        <div class="section-head"><span class="section-number">06</span><h2>Motion is rewritten with a flat interval and field-dependent proper mass</h2></div>
+        <p class="lead">The motion route requires the physical reinterpretation. Its supplied calculation rewrites the geodesic equation using the flat interval, retains Part II's actual interval, scalar, rest-frame, and weak-field mass formulas, preserves equality of inertial and gravitational mass without imposing constant mass, and checks consistency of a particle stream with the retained field equations.</p>
+
+        <div class="equation" id="eq-part-ii-exact-and-weak-field-mass">
+          m = m<sub>0</sub>dσ/ds = m<sub>0</sub>/w
+          = m<sub>0</sub>√(γ<sub>44</sub>/g<sub>44</sub>),
+          <br>
+          m<sub>inertial</sub> = m<sub>gravitational</sub> = m,
+          &nbsp;&nbsp;m<sub>weak</sub> ≈ m<sub>0</sub>(1 - φ).
+          <span class="condition"><code>SelectedPartIIMotionFormulaAt</code> · Part II, p. 151, equations (6), (10), (12), and (13); the weak-field sample is independent of the exact strong-field sample</span>
+          <span class="eqno">(7a)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-motion">
+          physical flat geometry f + gravitational field g
+          + supplied motion calculation
+          <br>
+          → geodesic motion rewritten with the flat interval
+          + variable proper mass m(g)
+          + inertial mass = gravitational mass
+          + particle-stream consistency with the field equations.
+          <span class="condition"><code>FlatSpaceMotionCalculation</code>; Part II, equations (1)–(21)</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Flat-space motion and source-valued mass</span><span class="status paper-derivation">motion calculation + retained original equations</span></div><p>The checked result retains the exact interval and rest-frame laws together with the separate weak-field approximation. With reference mass two, γ₄₄ = 1, and g₄₄ = 4, proper, inertial, and gravitational masses are all one; the separate φ = 1/4 weak-field sample gives approximate mass 3/2. A two-configuration witness has proper masses two and one while preserving inertial/gravitational equality at both points.</p><span class="source-anchor"><code>flat_interval_rewrite_yields_variable_mass_motion</code> · <code>variable_mass_motion_retains_part_ii_printed_mass_formulas</code> · <code>equal_inertial_and_gravitational_mass_does_not_imply_constant_mass</code></span></div>
+
+        <div class="logic-note"><h3>Equal mass labels do not supply a printed law</h3><p><code>equal_mass_labels_do_not_supply_printed_rest_frame_mass_formula</code> rejects inertial/gravitational equality without the metric-ratio relation, while <code>weak_field_mass_approximation_is_not_an_exact_strong_field_mass</code> prevents equation (13) from being substituted for the exact rest-frame mass in a different field.</p></div>
+      </section>
+
+      <section id="empirical">
+        <div class="section-head"><span class="section-number">07</span><h2>Agreement on selected tests does not identify the two physical interpretations</h2></div>
+        <p class="lead">A supplied comparison begins from the established motion result. The selected prediction package includes three crucial tests, and both interpretations agree on it. Gravitational redshift is included and likewise shared. But the equivalence is explicitly valid for coordinates rather than intervals.</p>
+
+        <div class="equation conclusion" id="eq-agreement">
+          shared motion equations
+          → agreement on the selected three-test package
+          + agreement on gravitational redshift,
+          <br>
+          with equivalence restricted to coordinates, not intervals.
+          <span class="condition"><code>ScopedEmpiricalAgreementCalculation</code> · <code>shared_motion_equations_give_only_scoped_empirical_agreement</code></span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>The countermodel <code>scoped_prediction_agreement_does_not_identify_physical_interpretations</code> shows why this scope matters: the same selected predictions can coexist with physically distinct interpretations. <code>shared_coordinate_motion_does_not_identify_physical_intervals</code> separately retains a common coordinate history with unequal flat and gravitational intervals.</p>
+
+        <h3>A later prediction separates them</h3>
+        <p>The discrimination assessment assigns an absolute-frame prediction to the flat-space interpretation and says the Einstein interpretation excludes the corresponding ether drift. A source-valued countermodel retains zero local gravitational force together with nonzero potential and the proposed light-drag discriminator. The interpretations therefore remain distinct even after their earlier agreement. Rosen’s suggestion that the effect may account for the principal Miller results is kept as an author expectation; the actual Miller analysis is explicitly deferred.</p>
+
+        <div class="equation conclusion" id="eq-discrimination">
+          scoped empirical agreement
+          + flat-space absolute-frame prediction
+          + Einstein exclusion of ether drift
+          → discriminating prediction and distinct interpretations;
+          <br>
+          possible Miller explanation = author suggestion,
+          Miller analysis = open obligation.
+          <span class="condition"><code>later_prediction_separates_the_interpretations_but_retains_deferred_test</code></span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>The audits <code>miller_suggestion_retains_author_expectation</code> and <code>miller_analysis_retains_open_obligation</code> preserve those two different statuses.</p>
+      </section>
+
+      <section id="cosmology">
+        <div class="section-head"><span class="section-number">08</span><h2>Cosmology is re-read inside physical flat space rather than derived anew</h2></div>
+        <p class="lead">A sibling route begins directly from the physical reinterpretation. Its assessment declares the cosmological term incompatible with flat asymptotics, reads cosmic expansion as motion of matter in flat space, removes the requirement of cosmological homogeneity, and abandons the geometrization of gravity.</p>
+
+        <div class="equation conclusion" id="eq-cosmology">
+          physical flat-space interpretation
+          + cosmological assessment
+          <br>
+          → cosmological term incompatible with flat asymptotics
+          + expansion reinterpreted as matter motion in flat space
+          + cosmological homogeneity not required
+          + geometrization of gravity abandoned.
+          <span class="condition"><code>physical_flat_space_reinterprets_cosmological_scope</code> · <code>CosmologicalResult</code></span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <p>These are interpretation-scoped outputs. <code>expanding_matter_in_flat_space_does_not_imply_expanding_geometry</code> keeps the matter distribution's expansion separate from the fixed physical flat geometry. The Lean files do not encode a separate cosmological solution calculation.</p>
+      </section>
+
+      <section id="open-synthesis">
+        <div class="section-head"><span class="section-number">09</span><h2>The complete result ends with two unfinished construction programs</h2></div>
+        <p class="lead">The covariant-condition branch leaves alternative field equations available but their investigation deferred. The physical-reinterpretation branch admits that independent postulates have not yet been supplied and defers an independent construction. Together these form the open foundational result.</p>
+
+        <div class="equation" id="eq-open">
+          alternative field equations available + investigation deferred
+          <br>
+          + independent postulates absent + independent construction deferred
+          → open foundational scope.
+          <span class="condition"><code>OpenFoundationalResult</code>; explicit inputs to the complete-route certificate</span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <p>The final theorem then conjoins nine results without turning the open programs into completed theory.</p>
+
+        <div class="equation conclusion" id="eq-complete">
+          formal two-metric covariance
+          + tensor energy reformulation
+          + covariant conditions
+          + physical reinterpretation and fixed background
+          + variable-mass motion
+          + scoped empirical agreement
+          + discriminating prediction
+          + cosmological reinterpretation
+          + open foundational scope
+          → complete paper result.
+          <span class="condition"><code>paper_routes_preserve_formal_physical_empirical_and_open_scopes</code> · <code>CompletePaperResult</code></span>
+          <span class="eqno">(12)</span>
+        </div>
+
+        <p><code>complete_result_retains_open_foundational_scope</code> confirms that open obligations remain in the final result’s ancestry.</p>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Terms linked throughout the article resolve to these paper-local meanings.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-formal-metric" data-concept-definition><h3>Formal flat metric</h3><p>The distinct curvature-free metric introduced in Part I as a mathematical auxiliary with no new physical postulate.</p><span class="source-anchor"><code>FormalTwoMetricSetup</code></span></article>
+          <article class="concept-entry" id="concept-covariance" data-concept-definition><h3>Two-metric covariance</h3><p>Covariance of the law form after the formalism is rewritten using the selected two-metric construction.</p><span class="source-anchor"><code>FormalTwoMetricResult</code></span></article>
+          <article class="concept-entry" id="concept-tensor" data-concept-definition><h3>Tensor energy reformulation</h3><p>The tensorial connection difference, curvature rewrite, gravitational energy density, and covariant total-energy conservation.</p><span class="source-anchor"><code>TensorReformulationResult</code></span></article>
+          <article class="concept-entry" id="concept-conditions" data-concept-definition><h3>Covariant supplementary conditions</h3><p>Exact two-metric conditions that encode the field-free limit and restrict coordinate ambiguity of a selected solution.</p><span class="source-anchor"><code>CovariantConditionResult</code></span></article>
+          <article class="concept-entry" id="concept-physical-flat" data-concept-definition><h3>Physical flat geometry</h3><p>The Part-II interpretation assigning geometry to the flat metric and field status to the gravitational metric.</p><span class="source-anchor"><code>PhysicalReinterpretationResult</code></span></article>
+          <article class="concept-entry" id="concept-fixed-background" data-concept-definition><h3>Covariant fixed background</h3><p>A covariant theory with source-independent physical flat geometry and a source-governed dynamical gravitational field, hence not background independent.</p><span class="source-anchor"><code>CovariantFixedBackgroundResult</code></span></article>
+          <article class="concept-entry" id="concept-motion" data-concept-definition><h3>Flat-interval variable-mass motion</h3><p>The geodesic rewrite, field-dependent proper mass, equality of inertial and gravitational mass, and stream consistency.</p><span class="source-anchor"><code>FlatSpaceMotionResult</code></span></article>
+          <article class="concept-entry" id="concept-agreement" data-concept-definition><h3>Scoped empirical agreement</h3><p>Agreement on a selected three-test package and redshift, restricted to coordinates rather than intervals.</p><span class="source-anchor"><code>ScopedEmpiricalAgreementResult</code></span></article>
+          <article class="concept-entry" id="concept-discrimination" data-concept-definition><h3>Absolute-frame discrimination</h3><p>The prediction asserted by the flat-space interpretation and excluded by the Einstein interpretation.</p><span class="source-anchor"><code>DiscriminatingPredictionResult</code></span></article>
+          <article class="concept-entry" id="concept-miller" data-concept-definition><h3>Miller qualification</h3><p>A possible explanation retained as author expectation together with a separately deferred analysis.</p><span class="source-anchor"><code>millerResultExplanationSuggested</code> · <code>millerResultAnalysisDeferred</code></span></article>
+          <article class="concept-entry" id="concept-cosmology" data-concept-definition><h3>Flat-space cosmological interpretation</h3><p>The asymptotic-flatness, expansion, homogeneity, and non-geometrization assessment made within physical flat space.</p><span class="source-anchor"><code>CosmologicalResult</code></span></article>
+          <article class="concept-entry" id="concept-open" data-concept-definition><h3>Open foundational scope</h3><p>Deferred alternative field equations and an independent construction still lacking supplied postulates.</p><span class="source-anchor"><code>OpenFoundationalResult</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route, claim, step, and non-implication inventory</h2></div>
+        <p>The source map declares nine routes, twenty-six claims, and twenty-six sourced steps. Coverage gives every atom paper-local semantics, certifies each route from exactly its declared predecessors, and proves exhaustive realization; twelve independently inhabited boundaries separate the actual physical alternatives.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependency</th><th>Declared output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Formal two-metric</td><td>—</td><td>Covariant formal construction</td><td><span class="status paper-derivation">formal setup + calculation</span></td></tr>
+          <tr><td>Tensor reformulation</td><td>Formal</td><td>Equations (7)–(10), tensorial energy, and conservation</td><td><span class="status paper-derivation">tensor calculation + formula retention</span></td></tr>
+          <tr><td>Covariant conditions</td><td>Tensor</td><td>Restricted solution form</td><td><span class="status paper-derivation">exact condition calculation</span></td></tr>
+          <tr><td>Physical reinterpretation</td><td>Formal</td><td>Physical flat space and fixed-background classification</td><td><span class="status interpretation">interpretive assessment + deduction</span></td></tr>
+          <tr><td>Motion and mass</td><td>Physical</td><td>Variable-mass flat-interval motion and original equations (6), (10), (12), (13)</td><td><span class="status paper-derivation">motion calculation + formula retention</span></td></tr>
+          <tr><td>Empirical agreement</td><td>Motion</td><td>Coordinate-scoped selected-prediction agreement</td><td><span class="status paper-derivation">comparison calculation</span></td></tr>
+          <tr><td>Discriminating predictions</td><td>Agreement</td><td>Absolute-frame discriminator, suggestion, and deferral</td><td><span class="status open">interpretation + expectation + open obligation</span></td></tr>
+          <tr><td>Cosmological consequences</td><td>Physical</td><td>Flat-space cosmological assessment</td><td><span class="status interpretation">interpretive inference</span></td></tr>
+          <tr><td>Complete assessment</td><td>All eight routes</td><td>Nine-part result including open foundations</td><td><span class="status open">logical assembly + open inputs</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Formal · <code>formal_two_metric_route_is_semantically_realized</code></summary><div><code>stateFormalSetup</code>, <code>supplyCovarianceCalculation</code>, and <code>deriveFormalResult</code> certify the independent root.</div></details>
+        <details><summary>Tensor · <code>tensor_reformulation_route_is_semantically_realized</code></summary><div><code>supplyTensorCalculation</code>, <code>retainTensorFormula</code>, and <code>deriveTensorResult</code> consume the formal certificate; the result step also consumes the checked equations-(7)–(10) claim.</div></details>
+        <details><summary>Conditions · <code>covariant_conditions_route_is_semantically_realized</code></summary><div><code>supplyConditionCalculation</code> and <code>deriveConditionResult</code> consume tensor and inherited formal certificates.</div></details>
+        <details><summary>Physical · <code>physical_reinterpretation_route_is_semantically_realized</code></summary><div><code>statePhysicalAssessment</code>, <code>derivePhysicalResult</code>, and <code>deriveFixedBackgroundResult</code> consume the formal certificate and certify both outputs.</div></details>
+        <details><summary>Motion · <code>motion_and_mass_route_is_semantically_realized</code></summary><div><code>supplyMotionCalculation</code> and <code>deriveMotionResult</code> consume physical and inherited formal certificates; <code>retainMotionFormula</code> then exposes the checked Part II equations (6), (10), (12), and (13) from that result.</div></details>
+        <details><summary>Agreement · <code>empirical_agreement_route_is_semantically_realized</code></summary><div><code>supplyAgreementCalculation</code> and <code>deriveAgreementResult</code> consume motion, physical, and formal certificates.</div></details>
+        <details><summary>Discrimination · <code>discriminating_predictions_route_is_semantically_realized</code></summary><div><code>stateDiscriminationAssessment</code>, <code>deriveDiscriminationResult</code>, <code>retainMillerSuggestion</code>, and <code>retainMillerDeferral</code> preserve all three outputs.</div></details>
+        <details><summary>Cosmology · <code>cosmological_consequences_route_is_semantically_realized</code></summary><div><code>stateCosmologyAssessment</code> and <code>deriveCosmologyResult</code> consume physical and formal certificates.</div></details>
+        <details><summary>Complete · <code>complete_assessment_route_is_semantically_realized</code></summary><div><code>retainAlternativeEquationScope</code>, <code>retainIndependentFoundationScope</code>, <code>assembleOpenFoundations</code>, and <code>assembleCompleteResult</code> combine all route outputs with both explicit open inputs.</div></details>
+
+        <h3>All twenty-six source-mapped claims</h3>
+        <table><thead><tr><th>Claim</th><th>Paper-local meaning</th><th>Role/status</th></tr></thead><tbody>
+          <tr><td><code>formalTwoMetricSetup</code></td><td>Two distinct metrics; flat one formally auxiliary</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>covarianceCalculation</code></td><td>Two-metric covariant rewrite</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>formalTwoMetricResult</code></td><td>Covariant formal construction</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>tensorReformulationCalculation</code></td><td>Connection, curvature, energy, and conservation calculation</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>partITensorFormula</code></td><td>Selected, physically bridged equations (7)–(10) component package</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>tensorReformulationResult</code></td><td>Tensorial energy reformulation</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>covariantConditionCalculation</code></td><td>Supplementary-condition and solution calculation</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>covariantConditionResult</code></td><td>Restricted solution ambiguity</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>physicalReinterpretationAssessment</code></td><td>Part-II flat-geometry assessment</td><td>Intermediate · interpretive inference</td></tr>
+          <tr><td><code>physicalReinterpretationResult</code></td><td>Physical flat metric and field-like gravitational metric</td><td>Main conclusion · logical rule</td></tr>
+          <tr><td><code>covariantFixedBackgroundResult</code></td><td>Covariance with a fixed physical background</td><td>Main conclusion · logical rule</td></tr>
+          <tr><td><code>flatSpaceMotionCalculation</code></td><td>Flat-interval motion and mass calculation</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>flatSpaceMotionResult</code></td><td>Variable-mass motion and field consistency</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>partIIMotionFormula</code></td><td>Selected interval, reciprocal scalar, rest-frame metric, and separate weak-field mass equations</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>scopedEmpiricalAgreementCalculation</code></td><td>Selected-test and redshift comparison</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>scopedEmpiricalAgreementResult</code></td><td>Coordinate-scoped empirical agreement</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>discriminatingPredictionAssessment</code></td><td>Absolute-frame versus ether-drift comparison</td><td>Intermediate · interpretive inference</td></tr>
+          <tr><td><code>discriminatingPredictionResult</code></td><td>Prediction separating the interpretations</td><td>Main conclusion · logical rule</td></tr>
+          <tr><td><code>millerExplanationSuggested</code></td><td>Possible explanation of Miller results</td><td>Main conclusion · author expectation</td></tr>
+          <tr><td><code>millerAnalysisDeferred</code></td><td>Promised separate analysis</td><td>Main conclusion · open obligation</td></tr>
+          <tr><td><code>cosmologicalAssessment</code></td><td>Flat-space cosmological interpretation</td><td>Intermediate · interpretive inference</td></tr>
+          <tr><td><code>cosmologicalResult</code></td><td>Asymptotics, expansion, homogeneity, and geometrization claims</td><td>Main conclusion · logical rule</td></tr>
+          <tr><td><code>alternativeEquationsDeferred</code></td><td>Alternative equations available but uninvestigated</td><td>Main conclusion · open obligation</td></tr>
+          <tr><td><code>independentFoundationsOpen</code></td><td>Independent postulates and construction absent</td><td>Main conclusion · open obligation</td></tr>
+          <tr><td><code>openFoundationalResult</code></td><td>Combined unresolved programs</td><td>Main conclusion · logical assembly</td></tr>
+          <tr><td><code>completePaperResult</code></td><td>Complete formal, physical, empirical, cosmological, and open result</td><td>Main conclusion · logical assembly</td></tr>
+        </tbody></table>
+
+        <h3>Twelve formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Agreement on selected predictions</td><td>Physical identity of interpretations</td><td><code>scoped_prediction_agreement_does_not_identify_physical_interpretations</code></td></tr>
+          <tr><td>Formal auxiliary metric</td><td>Physical geometry</td><td><code>formal_auxiliary_status_does_not_supply_physical_geometry</code></td></tr>
+          <tr><td>Named tensor reformulation</td><td>Physically bridged printed equations (7)–(10)</td><td><code>named_tensor_reformulation_does_not_supply_part_i_equations_seven_through_ten</code></td></tr>
+          <tr><td>Defined square root of determinant ratio</td><td>Nondegenerate gravitational metric</td><td><code>square_root_domain_does_not_supply_nondegenerate_gravitational_metric</code></td></tr>
+          <tr><td>Equal inertial and gravitational mass labels</td><td>Printed rest-frame metric-ratio mass law</td><td><code>equal_mass_labels_do_not_supply_printed_rest_frame_mass_formula</code></td></tr>
+          <tr><td>Equal inertial and gravitational masses in each field</td><td>Constant proper mass across fields</td><td><code>equal_inertial_and_gravitational_mass_does_not_imply_constant_mass</code></td></tr>
+          <tr><td>Separate weak-field approximation</td><td>Exact strong-field proper mass</td><td><code>weak_field_mass_approximation_is_not_an_exact_strong_field_mass</code></td></tr>
+          <tr><td>Covariant laws and a dynamical gravitational field</td><td>Background independence</td><td><code>covariant_dynamical_gravity_does_not_remove_a_fixed_physical_background</code></td></tr>
+          <tr><td>Dynamical gravitational metric</td><td>Geometrization of gravity</td><td><code>dynamical_gravitational_metric_does_not_restore_geometrized_gravity</code></td></tr>
+          <tr><td>Shared coordinate motion</td><td>Identical physical intervals</td><td><code>shared_coordinate_motion_does_not_identify_physical_intervals</code></td></tr>
+          <tr><td>Vanishing local gravitational force</td><td>Exclusion of an absolute-frame light-drag proposal</td><td><code>vanishing_gravitational_force_does_not_exclude_absolute_frame_light_drag</code></td></tr>
+          <tr><td>Expanding matter in flat space</td><td>Expanding physical geometry</td><td><code>expanding_matter_in_flat_space_does_not_imply_expanding_geometry</code></td></tr>
+        </tbody></table>
+
+        <h3>Inherited-status audits</h3>
+        <p><code>physical_result_retains_interpretive_status</code> preserves the Part-II assessment in the physical result’s ancestry. <code>miller_suggestion_retains_author_expectation</code> and <code>miller_analysis_retains_open_obligation</code> separate the qualified suggestion from the deferred test. <code>complete_result_retains_open_foundational_scope</code> keeps both unfinished construction programs in the final result.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source structure. <code>every_source_claim_has_semantics</code> covers all twenty-five claims, and <code>route_semantic_realization_is_exhaustive</code> covers all nine routes. Part I equations (7)–(10) are selected value-level propositions; the surrounding tensor algebra, supplementary-condition solutions, motion calculations, empirical comparisons, interpretive assessments, and open programs remain explicit theorem inputs.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>Nathan Rosen, <em>General Relativity and Flat Space. I–II</em>, <em>Physical Review</em> 57 (1940), 147–153.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (37)</h3>
+            <p class="identifier-run"><code>source_formula_retains_equations_seven_through_ten</code><span aria-hidden="true"> · </span><code>kappa_is_nonnegative</code><span aria-hidden="true"> · </span><code>kappa_is_positive_for_nondegenerate_metrics</code><span aria-hidden="true"> · </span><code>named_tensor_reformulation_does_not_supply_part_i_equations_seven_through_ten</code><span aria-hidden="true"> · </span><code>square_root_domain_does_not_supply_nondegenerate_gravitational_metric</code><span aria-hidden="true"> · </span><code>exact_interval_mass_law_agrees_with_rest_frame_formula</code><span aria-hidden="true"> · </span><code>formal_flat_metric_and_covariance_establish_two_metric_result</code><span aria-hidden="true"> · </span><code>tensor_calculation_retains_part_i_equations_seven_through_ten</code><span aria-hidden="true"> · </span><code>tensor_calculation_yields_covariant_energy_reformulation</code><span aria-hidden="true"> · </span><code>formal_flat_tensor_calculation_realizes_nonvacuous_metric_connection_curvature</code><span aria-hidden="true"> · </span><code>formal_flat_source_realizes_source_metric_curvature_explanation</code><span aria-hidden="true"> · </span><code>shared_rosen_metric_curvature_retains_formal_background_and_original_formulas</code><span aria-hidden="true"> · </span><code>additional_covariant_conditions_restrict_solution_form</code><span aria-hidden="true"> · </span><code>part_ii_reinterpretation_makes_flat_metric_physical</code><span aria-hidden="true"> · </span><code>physical_flat_metric_and_dynamical_gravitational_metric_realize_covariant_fixed_background</code><span aria-hidden="true"> · </span><code>flat_interval_rewrite_yields_variable_mass_motion</code><span aria-hidden="true"> · </span><code>variable_mass_motion_retains_part_ii_printed_mass_formulas</code><span aria-hidden="true"> · </span><code>shared_motion_equations_give_only_scoped_empirical_agreement</code><span aria-hidden="true"> · </span><code>later_prediction_separates_the_interpretations_but_retains_deferred_test</code><span aria-hidden="true"> · </span><code>physical_flat_space_reinterprets_cosmological_scope</code><span aria-hidden="true"> · </span><code>paper_routes_preserve_formal_physical_empirical_and_open_scopes</code><span aria-hidden="true"> · </span><code>part_ii_exact_and_weak_field_variable_mass_formulas_are_inhabited</code><span aria-hidden="true"> · </span><code>scoped_prediction_agreement_does_not_identify_physical_interpretations</code><span aria-hidden="true"> · </span><code>formal_auxiliary_status_does_not_supply_physical_geometry</code><span aria-hidden="true"> · </span><code>equal_inertial_and_gravitational_mass_does_not_imply_constant_mass</code><span aria-hidden="true"> · </span><code>equal_mass_labels_do_not_supply_printed_rest_frame_mass_formula</code><span aria-hidden="true"> · </span><code>weak_field_mass_approximation_is_not_an_exact_strong_field_mass</code><span aria-hidden="true"> · </span><code>covariant_dynamical_gravity_does_not_remove_a_fixed_physical_background</code><span aria-hidden="true"> · </span><code>dynamical_gravitational_metric_does_not_restore_geometrized_gravity</code><span aria-hidden="true"> · </span><code>shared_coordinate_motion_does_not_identify_physical_intervals</code><span aria-hidden="true"> · </span><code>vanishing_gravitational_force_does_not_exclude_absolute_frame_light_drag</code><span aria-hidden="true"> · </span><code>expanding_matter_in_flat_space_does_not_imply_expanding_geometry</code><span aria-hidden="true"> · </span><code>computed_metric_values_supply_original_part_i_formulas</code><span aria-hidden="true"> · </span><code>computed_formal_flat_geometry_realizes_paper_and_shared_contract</code><span aria-hidden="true"> · </span><code>original_spherical_auxiliary_has_nonzero_coordinate_connection</code><span aria-hidden="true"> · </span><code>original_formal_flat_rewrite_does_not_impose_vacuum</code><span aria-hidden="true"> · </span><code>connection_difference_alone_cannot_erase_auxiliary_curvature</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (11)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>formal_two_metric_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>tensor_reformulation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>covariant_conditions_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>physical_reinterpretation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>motion_and_mass_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>empirical_agreement_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>discriminating_predictions_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>cosmological_consequences_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (17)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>routes_have_exact_dependency_closure</code><span aria-hidden="true"> · </span><code>routes_expose_only_terminal_outputs</code><span aria-hidden="true"> · </span><code>early_source_inputs_and_contracts_are_premise_free</code><span aria-hidden="true"> · </span><code>late_source_inputs_and_contracts_are_premise_free</code><span aria-hidden="true"> · </span><code>early_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>late_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>tensor_route_exposes_part_i_equations_seven_through_ten</code><span aria-hidden="true"> · </span><code>motion_route_exposes_part_ii_variable_mass_formulas</code><span aria-hidden="true"> · </span><code>physical_result_retains_interpretive_status</code><span aria-hidden="true"> · </span><code>miller_suggestion_retains_author_expectation</code><span aria-hidden="true"> · </span><code>miller_analysis_retains_open_obligation</code><span aria-hidden="true"> · </span><code>complete_result_retains_open_foundational_scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (26)</h3>
+            <p class="identifier-run"><code>formalTwoMetricSetup</code><span aria-hidden="true"> · </span><code>covarianceCalculation</code><span aria-hidden="true"> · </span><code>formalTwoMetricResult</code><span aria-hidden="true"> · </span><code>tensorReformulationCalculation</code><span aria-hidden="true"> · </span><code>partITensorFormula</code><span aria-hidden="true"> · </span><code>tensorReformulationResult</code><span aria-hidden="true"> · </span><code>covariantConditionCalculation</code><span aria-hidden="true"> · </span><code>covariantConditionResult</code><span aria-hidden="true"> · </span><code>physicalReinterpretationAssessment</code><span aria-hidden="true"> · </span><code>physicalReinterpretationResult</code><span aria-hidden="true"> · </span><code>covariantFixedBackgroundResult</code><span aria-hidden="true"> · </span><code>flatSpaceMotionCalculation</code><span aria-hidden="true"> · </span><code>flatSpaceMotionResult</code><span aria-hidden="true"> · </span><code>partIIMotionFormula</code><span aria-hidden="true"> · </span><code>scopedEmpiricalAgreementCalculation</code><span aria-hidden="true"> · </span><code>scopedEmpiricalAgreementResult</code><span aria-hidden="true"> · </span><code>discriminatingPredictionAssessment</code><span aria-hidden="true"> · </span><code>discriminatingPredictionResult</code><span aria-hidden="true"> · </span><code>millerExplanationSuggested</code><span aria-hidden="true"> · </span><code>millerAnalysisDeferred</code><span aria-hidden="true"> · </span><code>cosmologicalAssessment</code><span aria-hidden="true"> · </span><code>cosmologicalResult</code><span aria-hidden="true"> · </span><code>alternativeEquationsDeferred</code><span aria-hidden="true"> · </span><code>independentFoundationsOpen</code><span aria-hidden="true"> · </span><code>openFoundationalResult</code><span aria-hidden="true"> · </span><code>completePaperResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (26)</h3>
+            <p class="identifier-run"><code>formalSetup</code><span aria-hidden="true"> · </span><code>covarianceCalculation</code><span aria-hidden="true"> · </span><code>formalResult</code><span aria-hidden="true"> · </span><code>tensorCalculation</code><span aria-hidden="true"> · </span><code>tensorFormula</code><span aria-hidden="true"> · </span><code>tensorResult</code><span aria-hidden="true"> · </span><code>conditionCalculation</code><span aria-hidden="true"> · </span><code>conditionResult</code><span aria-hidden="true"> · </span><code>physicalAssessment</code><span aria-hidden="true"> · </span><code>physicalResult</code><span aria-hidden="true"> · </span><code>fixedBackgroundResult</code><span aria-hidden="true"> · </span><code>motionCalculation</code><span aria-hidden="true"> · </span><code>motionResult</code><span aria-hidden="true"> · </span><code>motionFormula</code><span aria-hidden="true"> · </span><code>agreementCalculation</code><span aria-hidden="true"> · </span><code>agreementResult</code><span aria-hidden="true"> · </span><code>discriminationAssessment</code><span aria-hidden="true"> · </span><code>discriminationResult</code><span aria-hidden="true"> · </span><code>millerSuggestion</code><span aria-hidden="true"> · </span><code>millerDeferred</code><span aria-hidden="true"> · </span><code>cosmologyAssessment</code><span aria-hidden="true"> · </span><code>cosmologyResult</code><span aria-hidden="true"> · </span><code>alternativeEquations</code><span aria-hidden="true"> · </span><code>independentFoundations</code><span aria-hidden="true"> · </span><code>openFoundations</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (26)</h3>
+            <p class="identifier-run"><code>stateFormalSetup</code><span aria-hidden="true"> · </span><code>supplyCovarianceCalculation</code><span aria-hidden="true"> · </span><code>deriveFormalResult</code><span aria-hidden="true"> · </span><code>supplyTensorCalculation</code><span aria-hidden="true"> · </span><code>retainTensorFormula</code><span aria-hidden="true"> · </span><code>deriveTensorResult</code><span aria-hidden="true"> · </span><code>supplyConditionCalculation</code><span aria-hidden="true"> · </span><code>deriveConditionResult</code><span aria-hidden="true"> · </span><code>statePhysicalAssessment</code><span aria-hidden="true"> · </span><code>derivePhysicalResult</code><span aria-hidden="true"> · </span><code>deriveFixedBackgroundResult</code><span aria-hidden="true"> · </span><code>supplyMotionCalculation</code><span aria-hidden="true"> · </span><code>deriveMotionResult</code><span aria-hidden="true"> · </span><code>retainMotionFormula</code><span aria-hidden="true"> · </span><code>supplyAgreementCalculation</code><span aria-hidden="true"> · </span><code>deriveAgreementResult</code><span aria-hidden="true"> · </span><code>stateDiscriminationAssessment</code><span aria-hidden="true"> · </span><code>deriveDiscriminationResult</code><span aria-hidden="true"> · </span><code>retainMillerSuggestion</code><span aria-hidden="true"> · </span><code>retainMillerDeferral</code><span aria-hidden="true"> · </span><code>stateCosmologyAssessment</code><span aria-hidden="true"> · </span><code>deriveCosmologyResult</code><span aria-hidden="true"> · </span><code>retainAlternativeEquationScope</code><span aria-hidden="true"> · </span><code>retainIndependentFoundationScope</code><span aria-hidden="true"> · </span><code>assembleOpenFoundations</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (9)</h3>
+            <p class="identifier-run"><code>formalTwoMetric</code><span aria-hidden="true"> · </span><code>tensorReformulation</code><span aria-hidden="true"> · </span><code>covariantConditions</code><span aria-hidden="true"> · </span><code>physicalReinterpretation</code><span aria-hidden="true"> · </span><code>motionAndMass</code><span aria-hidden="true"> · </span><code>empiricalAgreement</code><span aria-hidden="true"> · </span><code>discriminatingPredictions</code><span aria-hidden="true"> · </span><code>cosmologicalConsequences</code><span aria-hidden="true"> · </span><code>completeAssessment</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (9)</h3>
+            <p class="identifier-run"><code>formalAuxiliaryTwoMetric</code><span aria-hidden="true"> · </span><code>tensorEnergyReformulation</code><span aria-hidden="true"> · </span><code>exactCovariantCondition</code><span aria-hidden="true"> · </span><code>physicalFlatSpaceReinterpretation</code><span aria-hidden="true"> · </span><code>flatIntervalVariableMass</code><span aria-hidden="true"> · </span><code>scopedEmpiricalEquivalence</code><span aria-hidden="true"> · </span><code>absoluteFrameDiscrimination</code><span aria-hidden="true"> · </span><code>flatSpaceCosmology</code><span aria-hidden="true"> · </span><code>completeQualifiedAssessment</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="formalTwoMetric">
+        <h3 data-route-field="identifier"><code>formalTwoMetric</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>formalAuxiliaryTwoMetric</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFormalSetup</code>, <code>supplyCovarianceCalculation</code>, <code>deriveFormalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>formalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="tensorReformulation">
+        <h3 data-route-field="identifier"><code>tensorReformulation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>tensorEnergyReformulation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>formalTwoMetric</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyTensorCalculation</code>, <code>retainTensorFormula</code>, <code>deriveTensorResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>tensorFormula</code>, <code>tensorResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="covariantConditions">
+        <h3 data-route-field="identifier"><code>covariantConditions</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactCovariantCondition</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>tensorReformulation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyConditionCalculation</code>, <code>deriveConditionResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>conditionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="physicalReinterpretation">
+        <h3 data-route-field="identifier"><code>physicalReinterpretation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>physicalFlatSpaceReinterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>formalTwoMetric</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePhysicalAssessment</code>, <code>derivePhysicalResult</code>, <code>deriveFixedBackgroundResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>physicalResult</code>, <code>fixedBackgroundResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="motionAndMass">
+        <h3 data-route-field="identifier"><code>motionAndMass</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>flatIntervalVariableMass</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>physicalReinterpretation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyMotionCalculation</code>, <code>deriveMotionResult</code>, <code>retainMotionFormula</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>motionResult</code>, <code>motionFormula</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="empiricalAgreement">
+        <h3 data-route-field="identifier"><code>empiricalAgreement</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>scopedEmpiricalEquivalence</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>motionAndMass</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyAgreementCalculation</code>, <code>deriveAgreementResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>agreementResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="discriminatingPredictions">
+        <h3 data-route-field="identifier"><code>discriminatingPredictions</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>absoluteFrameDiscrimination</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>empiricalAgreement</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDiscriminationAssessment</code>, <code>deriveDiscriminationResult</code>, <code>retainMillerSuggestion</code>, <code>retainMillerDeferral</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>discriminationResult</code>, <code>millerSuggestion</code>, <code>millerDeferred</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="cosmologicalConsequences">
+        <h3 data-route-field="identifier"><code>cosmologicalConsequences</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>flatSpaceCosmology</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>physicalReinterpretation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCosmologyAssessment</code>, <code>deriveCosmologyResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>cosmologyResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeAssessment">
+        <h3 data-route-field="identifier"><code>completeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completeQualifiedAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>formalTwoMetric</code>, <code>tensorReformulation</code>, <code>covariantConditions</code>, <code>physicalReinterpretation</code>, <code>motionAndMass</code>, <code>empiricalAgreement</code>, <code>discriminatingPredictions</code>, <code>cosmologicalConsequences</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>retainAlternativeEquationScope</code>, <code>retainIndependentFoundationScope</code>, <code>assembleOpenFoundations</code>, <code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving nine routes, twenty-five claims and sourced steps, the formal-to-physical hinge between Parts I and II, Part I equations (7)–(10), tensor and supplementary-condition calculations, the covariant fixed-background classification, variable-mass motion, coordinate-scoped empirical agreement, physical non-equivalence, absolute-frame discrimination, expectation-qualified Miller suggestion, deferred analysis, cosmological interpretation, two open foundational programs, three countermodels, and four status audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Rosen1940.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Rosen1940/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Rosen1940/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-formal-metric","label":"Part I: formal flat metric","terms":["formal flat metric","formal auxiliary","second, flat metric","flat auxiliary metric","formal auxiliary metric"]},
+      {"target":"concept-covariance","label":"Part I: two-metric covariance","terms":["two-metric covariance","covariant formalism","covariant law form","formal two-metric result"]},
+      {"target":"concept-tensor","label":"Part I: tensor reformulation","terms":["tensor energy reformulation","tensor reformulation","connection difference","gravitational energy density"]},
+      {"target":"concept-conditions","label":"Part I: supplementary conditions","terms":["covariant supplementary conditions","exact covariant supplementary conditions","covariant conditions","field-free limit","restricted solution ambiguity"]},
+      {"target":"concept-physical-flat","label":"Part II: physical flat geometry","terms":["physical flat geometry","physical reinterpretation","flat-space interpretation","physical flat space"]},
+      {"target":"concept-fixed-background","label":"Classification: fixed background","terms":["covariant fixed background","fixed physical background","background independence","background independent"]},
+      {"target":"concept-motion","label":"Dynamics: variable-mass motion","terms":["flat-interval variable-mass motion","variable-mass motion","flat interval","proper mass"]},
+      {"target":"concept-agreement","label":"Evidence: scoped agreement","terms":["scoped empirical agreement","selected tests","three crucial tests","gravitational redshift","coordinate-only equivalence"]},
+      {"target":"concept-discrimination","label":"Prediction: absolute frame","terms":["absolute-frame discrimination","absolute-frame prediction","ether drift","discriminating prediction"]},
+      {"target":"concept-miller","label":"Qualification: Miller","terms":["Miller qualification","Miller explanation","Miller analysis","Miller results"]},
+      {"target":"concept-cosmology","label":"Interpretation: cosmology","terms":["flat-space cosmological interpretation","cosmological reinterpretation","cosmological term","cosmic expansion","cosmological homogeneity"]},
+      {"target":"concept-open","label":"Scope: open foundations","terms":["open foundational scope","open programs","alternative field equations","independent postulates","independent construction"]},
+      {"target":"eq-formal-setup","label":"Equation 1: two metrics","terms":["gravitational metric and flat metric","distinct and coexist"]},
+      {"target":"eq-formal-result","label":"Equation 2: formal covariance","terms":["covariance calculation","no physical postulate"]},
+      {"target":"eq-part-i-tensor-formulas","label":"Equation 3a: Part I formulas","terms":["equations (7)-(10)","connection difference formula","Ricci rewrite","determinant ratio"]},
+      {"target":"eq-tensor","label":"Equation 3: tensor energy","terms":["curvature rewrite","total energy conservation"]},
+      {"target":"eq-conditions","label":"Equation 4: supplementary condition","terms":["coordinate ambiguity","selected solution"]},
+      {"target":"eq-physical","label":"Equation 5: physical reinterpretation","terms":["source-independent","source governed","Einstein’s field equations"]},
+      {"target":"eq-background","label":"Equation 6: background classification","terms":["dynamical field structure"]},
+      {"target":"eq-motion","label":"Equation 7: motion and mass","terms":["inertial and gravitational mass","particle stream"]},
+      {"target":"eq-agreement","label":"Equation 8: scoped agreement","terms":["coordinates rather than intervals"]},
+      {"target":"eq-discrimination","label":"Equation 9: discriminating prediction","terms":["Einstein exclusion","author suggestion","open obligation"]},
+      {"target":"eq-cosmology","label":"Equation 10: cosmological scope","terms":["flat asymptotics","matter motion in flat space","geometrization of gravity"]},
+      {"target":"eq-open","label":"Equation 11: open programs","terms":["investigation deferred","construction deferred"]},
+      {"target":"eq-complete","label":"Equation 12: complete assessment","terms":["complete qualified assessment","nine results"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

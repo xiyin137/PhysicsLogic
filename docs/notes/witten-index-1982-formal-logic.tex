@@ -1,0 +1,892 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Nat}{\mathbb{N}}
+\newcommand{\Int}{\mathbb{Z}}
+\newcommand{\absnat}[1]{\left|#1\right|_{\Nat}}
+\newcommand{\periodic}{\mathrm{per}}
+\newcommand{\twisted}{\mathrm{tw}}
+\newcommand{\calcper}{r_{\mathrm{per}}^{\mathrm{calc}}}
+\newcommand{\zeroper}{r_{\mathrm{per}}^{0}}
+\newcommand{\calctw}{r_{\mathrm{tw}}^{\mathrm{calc}}}
+\newcommand{\Einfty}{E_{\infty}}
+\newcommand{\Index}{\mathcal{I}}
+\newcommand{\SUSY}{\mathrm{SUSY}}
+
+\title{The Formal Logic of a Supersymmetric-Index Argument\\
+\large A mathematical note reconstructed solely from a Lean module}
+\author{PhysicsLogic}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This note presents the deductive theory encoded in the Lean module
+\path{PhysicsLogic.Papers.WittenIndex1982}.  The Lean file is the sole source
+for the exposition: no claim is supplied, strengthened, or interpreted by
+consulting the physical paper named by the module.  The formal theory has two
+independent routes from finite-volume index calculations to the absence of
+dynamical supersymmetry breaking.  A periodic route computes an index up to a
+parity sign, while a twisted route computes an exact positive index and then
+uses boundary-condition independence.  A separate conditional argument relates
+finite-volume multiplicity to a discrete-chiral vacuum count.  The technical
+physics calculations, deformation principles, and infinite-volume principles
+are explicit assumptions.  The consequences connecting them are proved by
+integer arithmetic and propositional deduction.
+\end{abstract}
+
+{\small\tableofcontents}
+
+\section{Scope and method}
+
+The object of study is not a physical paper but a formal theory already encoded
+in Lean. This is a selected exposition of the \texttt{IndexSystem} routes,
+not an exhaustive specification of the module's later operator and spectral
+refinements. Its graded-counting section is synchronized with the revised
+reported-grade route. Accordingly, this note follows three rules.
+
+\begin{enumerate}[label=(\arabic*)]
+  \item Every primitive object and physical predicate comes from the
+  \texttt{IndexSystem} structure.
+  \item Every physical calculation or limiting principle that is a proposition
+  in Lean remains an assumption here.
+  \item Only conclusions represented by checked Lean theorems are called
+  derived results.
+\end{enumerate}
+
+The resulting theory concerns a family of systems labelled by three types:
+a type \(V\) of finite volumes, a type \(R\) of regimes, and a type
+\(\mathcal E\) of energy values.  No topology, order, metric, Hilbert space, or
+field content is built into these types.  All such physical meaning enters
+through named functions and predicates.
+
+\section{The semantic signature}
+
+\subsection{Regimes, index, and energy}
+
+An index system supplies periodic and twisted regimes
+\[
+  \periodic:V\to R,
+  \qquad
+  \twisted:V\to R,
+\]
+together with three distinguished calculational regimes:
+\[
+  \calcper,\qquad \zeroper,\qquad \calctw\in R.
+\]
+The first is the calculable periodic regime, the second is its zero-mode
+theory, and the third is the calculable twisted regime.
+
+For every regime \(r\in R\), the system has
+\[
+  \Index(r)\in\Int,\qquad b(r),f(r)\in\Nat,
+\]
+where \(b(r)\) and \(f(r)\) are the bosonic and fermionic zero-energy
+multiplicities.  It also supplies a ground-state energy \(E_0(r)\in\mathcal E\),
+a distinguished zero energy \(0_{\mathcal E}\), and infinite-volume energies
+\[
+  \Einfty(\periodic),\ \Einfty(\twisted)\in\mathcal E.
+\]
+Only equality in \(\mathcal E\) is used.
+
+\subsection{Physical predicates and numerical data}
+
+The remaining primitive fields fall into five groups.
+
+\begin{description}[style=nextline,leftmargin=0pt]
+\item[Finite-volume index data.]
+Predicates state that a regime has finite spatial volume, common
+boson--fermion boundary conditions, supersymmetry-preserving boundary
+conditions, discrete spectrum, a graded-trace definition of the index,
+beta-independent heat-kernel regularization, and positive-energy
+boson--fermion pairing.
+
+\item[Deformation data.]
+Predicates state that a deformation preserves supersymmetry, preserves
+large-field asymptotics, and excludes states entering from infinity in field
+space.
+
+\item[Periodic calculation data.]
+There are predicates for weak coupling, commuting Cartan-valued flat
+connections, the scales \(1/L\) and \(g^2/L\), and reduction to zero-mode
+quantization.  Separate predicates record periodic gauge shifts of the
+Cartan coordinates, periodic Cartan variables, identity-connected Weyl
+transformations, the Gauss-law gauge constraint, and Weyl-invariant physical
+states. Numerical functions record the \(SU(N)\) rank, the bosonic zero-mode
+ground-state count, and the number of fermionic Cartan zero-mode pairs.
+Structures record the terminating invariant pair tower and the
+pseudo-invariant multiplet; a predicate records the unresolved sign in the
+Weyl-vacuum representation.
+
+\item[Twisted calculation data.]
+Predicates state that the zero-momentum gauge mode is eliminated and that
+classical zero-energy configurations are pure gauge.  Numerical functions
+record the number of bosonic ground states per perturbative sector and the
+number of fixed-theta perturbative sectors.
+
+\item[Flux-sector data.]
+Separate sector-index functions record ordinary zero and nonzero electric
+flux and twisted flux transverse or parallel to the magnetic flux. Predicates
+retain supersymmetry commutation, Cartan-coordinate shifts, zero-mode
+wavefunctions independent of those coordinates, zero-flux support, transverse
+invariance, and the parallel-flux eigenstate orbit.
+
+\item[Chiral data.]
+The system records a classical chiral symmetry, the order of its anomaly-free
+discrete subgroup, nonvanishing of a bilinear condensate, the order of the
+unbroken subgroup, the number of infinite-volume chiral vacua, expected
+zero-mode charges, the transformation law of Fourier combinations, and the
+identification of finite-volume ground states with large-volume chiral vacua.
+\end{description}
+
+Finally, the target scope predicate is
+\[
+  \mathrm{Pure}_{N}
+  \quad:\Longleftrightarrow\quad
+  \text{the system is pure \(N=1\), \(SU(N)\) Yang--Mills}
+  \ \wedge\ 2\leq N.
+\]
+The phrase before the conjunction is itself a primitive proposition; it is
+not unpacked further by the formal theory.
+
+\section{Index arithmetic}
+
+\begin{definition}[Index realized by zero-energy counts]
+For \(b,f\in\Nat\), define
+\[
+  \operatorname{ind}(b,f)=\operatorname{ofNat}(b)
+  -\operatorname{ofNat}(f)\in\Int.
+\]
+A regime \(r\) satisfies \(\mathrm{Realized}(r)\) when
+\[
+  \Index(r)=\operatorname{ind}(b(r),f(r)).
+\]
+It has a zero-energy state when \(b(r)\neq0\) or \(f(r)\neq0\).
+\end{definition}
+
+\begin{proposition}[Zero index is logically inconclusive]
+The equation \(\operatorname{ind}(b,f)=0\), considered by itself, is compatible
+both with absence of zero-energy states and with their presence.
+\end{proposition}
+
+\begin{proof}
+For absence, take \(b=f=0\).  For presence, take \(b=f=1\).  Both pairs have
+zero integer difference.
+\end{proof}
+
+\begin{proposition}[Meaning of a realized zero index]
+If \(\mathrm{Realized}(r)\), then
+\[
+  \Index(r)=0\quad\Longleftrightarrow\quad b(r)=f(r).
+\]
+\end{proposition}
+
+\begin{proof}
+Substitute the realization equation.  Equality of the two embedded natural
+numbers is equivalent to vanishing of their integer difference.
+\end{proof}
+
+\begin{proposition}[A nonzero index forces a zero-energy state]
+If \(\mathrm{Realized}(r)\) and \(\Index(r)\neq0\), then
+\[
+  b(r)\neq0\quad\text{or}\quad f(r)\neq0.
+\]
+\end{proposition}
+
+\begin{proof}
+If both counts vanished, the realization equation would give
+\(\Index(r)=0\).
+\end{proof}
+
+\begin{definition}[Total zero-energy multiplicity]
+Let
+\[
+  Z(r)=b(r)+f(r).
+\]
+The assertion that \(r\) has at least \(N\) zero-energy states means
+\(N\leq Z(r)\).
+\end{definition}
+
+\begin{theorem}[Index magnitude bounds multiplicity]
+If \(\mathrm{Realized}(r)\) and
+\(\absnat{\Index(r)}=N\), then \(N\leq Z(r)\).
+\end{theorem}
+
+\begin{proof}
+By realization and the triangle inequality in \(\Int\),
+\[
+  N
+  =\absnat{\operatorname{ofNat}(b(r))-\operatorname{ofNat}(f(r))}
+  \leq b(r)+f(r)
+  =Z(r).
+\]
+\end{proof}
+
+\section{Finite-volume realization and deformation}
+
+\begin{definition}[Supersymmetric finite-volume setup]
+A regime \(r\) has a supersymmetric finite-volume setup if it has finite
+spatial volume, its bosons and fermions obey the same boundary condition, and
+that boundary condition preserves supersymmetry.
+\end{definition}
+
+\begin{assumption}[Positive-energy cancellation principle]
+For every \(r\in R\), discreteness, a graded-trace index, and
+positive-energy boson--fermion pairing first imply beta-independent
+regularization.  With that regulator, the same inputs imply
+\(\mathrm{Realized}(r)\).
+\end{assumption}
+
+The periodic finite-volume setup asserts, for every \(v\in V\), all of the
+following at \(\periodic(v)\): a supersymmetric finite-volume setup, discrete
+spectrum, a graded-trace index, and positive-energy pairing.  The twisted
+setup makes the same assertions at
+\(\twisted(v)\).
+
+\begin{proposition}[Finite-volume index realization]
+The periodic setup gives beta-independence at every periodic volume.
+With the setup and cancellation principle, this projection implies
+\[
+  \mathrm{Realized}(\periodic(v))
+\]
+for every \(v\).  The twisted setup projects to the corresponding
+beta-independent fact, and the corresponding twisted assumptions imply
+\(\mathrm{Realized}(\twisted(v))\) for every \(v\).
+\end{proposition}
+
+\begin{remark}
+The formal proof of this proposition uses discreteness, the graded-trace
+property, beta-independent regularization, and positive-energy pairing.  The
+supersymmetric setup is retained in the finite-volume hypothesis but is not
+needed by this particular implication.  A finite countermodel separately
+shows that the zero-energy difference does not itself supply the
+beta-independent regulator.
+\end{remark}
+
+\begin{definition}[Admissible deformation]
+A deformation \(r\leadsto r'\) is admissible when it preserves supersymmetry,
+preserves large-field asymptotics, and excludes states entering from infinity.
+\end{definition}
+
+\begin{assumption}[Deformation invariance]
+If \(r\leadsto r'\) is admissible, then
+\[
+  \Index(r)=\Index(r').
+\]
+\end{assumption}
+
+The periodic connectivity assumption states that every \(\periodic(v)\)
+admits an admissible deformation to \(\calcper\).  The twisted connectivity
+assumption similarly connects every \(\twisted(v)\) to \(\calctw\).
+
+\section{The periodic calculation route}
+
+\subsection{Imported calculation interface}
+
+The periodic calculation is deliberately split into reduction data, Cartan
+gauge-constraint data, zero-mode data, and an evaluation rule.
+
+\begin{assumption}[Weak-coupling reduction]
+At \(\calcper\), the finite-volume setup is supersymmetric, the system is
+weakly coupled, flat connections are commuting Cartan constants, nonzero
+momentum modes have scale \(1/L\), zero modes have scale \(g^2/L\), and the
+low-energy theory reduces from \(\calcper\) to the zero-mode regime
+\(\zeroper\).
+\end{assumption}
+
+\begin{assumption}[Periodic Cartan gauge constraints]
+At \(\zeroper\), let \(S\) state that periodic gauge shifts identify the
+Cartan coordinates, \(G\) state that Gauss' law requires invariance under
+identity-connected gauge transformations, \(P\) state that the Cartan zero
+modes are periodic variables, \(W\) state that Weyl transformations are
+identity-connected gauge transformations, and \(I_W\) state that physical
+states are Weyl invariant. The supplied constraint data have the form
+\[
+  S\ \wedge\ G\ \wedge\ (S\to G\to P)\ \wedge\
+  W\ \wedge\ (W\to G\to I_W).
+\]
+Consequently Lean derives both \(P\) and \(I_W\) before the deferred
+zero-mode evaluation may be used.
+\end{assumption}
+
+\begin{assumption}[Periodic zero-mode data for \(N\)]
+Writing \(r_N\) for the supplied \(SU(N)\) rank, the calculation data are
+\[
+\begin{aligned}
+  r_N+1 &= N,\\
+  \text{bosonic zero-mode ground states at \(\zeroper\)} &=1,\\
+  \text{fermionic Cartan zero-mode pairs at \(\zeroper\)} &=r_N.
+\end{aligned}
+\]
+In addition, the invariant pair tower has \(r_N+1\) levels with a terminal
+pair-creation action, the pseudo-invariant multiplet has \(r_N+1\) components
+and twice-spin \(r_N\), and the Weyl-vacuum representation has an unresolved
+sign. At level \(p\), the true-branch fermion number is \(2p\). The
+pseudo-invariant multiplet's reported common grade \(f_N\) is separate from
+its component count and spin; the calculation data do not fix \(f_N=N\).
+The full Lean data also retain the source operator-algebra constraints.
+\end{assumption}
+
+\begin{assumption}[Periodic zero-mode evaluation]
+For every \(N\), if \(\mathrm{Pure}_N\), the weak-coupling reduction holds, and
+the Cartan gauge constraints and periodic zero-mode data hold, then
+\[
+  \Index(\calcper)=\sum_{p=0}^{r_N}(-1)^{2p}
+  \quad\text{or}\quad
+  \Index(\calcper)=\sum_{j=0}^{r_N}(-1)^{f_N}.
+\]
+\end{assumption}
+
+Define the reported pseudo-invariant branch
+\[
+  P(N)=(-1)^{f_N} N.
+\]
+The separately retained literal formula is \(P_{\rm print}(N)=(-1)^N N\).
+It equals the reported branch under the additional hypothesis \(f_N=N\).
+The spin-parity predicate instead requires
+\((-1)^{f_N}=(-1)^{r_N}\). With \(r_N+1=N\), the printed grade disagrees
+with that predicate, while both grades retain magnitude \(N\). These are
+consequences of the Lean definitions, not a silent choice of physical grading.
+
+\begin{theorem}[Periodic calculational result]
+Under \(\mathrm{Pure}_N\), the weak-coupling reduction, gauge constraints,
+zero-mode data, and evaluation assumptions above,
+\[
+  \Index(\calcper)=N
+  \quad\text{or}\quad
+  \Index(\calcper)=P(N).
+\]
+\end{theorem}
+
+\begin{proof}
+Evaluate the first finite sum using even fermion number and the second using
+its common reported grade. Then substitute \(r_N+1=N\).
+\end{proof}
+
+\begin{corollary}[Magnitude and nonvanishing]
+The periodic calculational result implies
+\[
+  \absnat{\Index(\calcper)}=N.
+\]
+If \(\mathrm{Pure}_N\), then \(\Index(\calcper)\neq0\).
+\end{corollary}
+
+\begin{proof}
+Both \(N\) and \((-1)^{f_N} N\) have natural absolute value \(N\).
+The scope condition gives \(2\leq N\), hence \(N\neq0\).
+\end{proof}
+
+\subsection{Transport to every finite volume}
+
+\begin{theorem}[Periodic transport]
+Assume deformation invariance, periodic connectivity, and supersymmetric
+finite-volume setup at the source and every target. If
+\[
+  \Index(\calcper)=N
+  \quad\text{or}\quad
+  \Index(\calcper)=P(N),
+\]
+then for every \(v\in V\),
+\[
+  \Index(\periodic(v))=N
+  \quad\text{or}\quad
+  \Index(\periodic(v))=P(N).
+\]
+Consequently,
+\[
+  \absnat{\Index(\periodic(v))}=N.
+\]
+If \(\mathrm{Pure}_N\), then every such index is nonzero.
+\end{theorem}
+
+\begin{proof}
+Admissibility and invariance give
+\(\Index(\periodic(v))=\Index(\calcper)\).  Substitute either calculated
+branch.  The magnitude and nonvanishing statements follow as above.
+\end{proof}
+
+\begin{corollary}[Periodic finite-volume multiplicity]
+Assume the cancellation principle, the periodic finite-volume setup,
+deformation invariance, periodic connectivity, and the periodic calculational
+result.  Then
+\[
+  N\leq Z(\periodic(v))
+\]
+for every finite volume \(v\).
+\end{corollary}
+
+\begin{proof}
+The cancellation principle realizes the index by zero-energy counts, while
+periodic transport gives index magnitude \(N\).  Apply the
+index-magnitude bound.
+\end{proof}
+
+\section{The twisted calculation route}
+
+\subsection{Imported calculation interface}
+
+\begin{assumption}[Twisted-sector data for \(N\)]
+At \(\calctw\), the setup is supersymmetric, the zero-momentum gauge mode is
+eliminated, classical zero-energy configurations are pure gauge, there is one
+bosonic ground state per perturbative sector, and there are \(N\) fixed-theta
+perturbative sectors.
+\end{assumption}
+
+\begin{assumption}[Twisted-sector evaluation]
+For every \(N\), if \(\mathrm{Pure}_N\) and the twisted-sector data hold, then
+\[
+  \Index(\calctw)=N.
+\]
+\end{assumption}
+
+\begin{theorem}[Twisted calculational result]
+Under the twisted-sector data and evaluation assumptions,
+\[
+  \Index(\calctw)=N.
+\]
+If \(\mathrm{Pure}_N\), this index is nonzero.
+\end{theorem}
+
+The first statement is a direct specialization of the evaluation assumption.
+The second follows from \(2\leq N\).
+
+\begin{theorem}[Twisted transport]
+Assume deformation invariance, twisted connectivity, and
+\(\Index(\calctw)=N\).  Then for every \(v\in V\),
+\[
+  \Index(\twisted(v))=N.
+\]
+If \(\mathrm{Pure}_N\), every such index is nonzero.
+\end{theorem}
+
+\begin{proof}
+Admissibility and invariance give
+\(\Index(\twisted(v))=\Index(\calctw)\).  Substitute the exact calculation.
+\end{proof}
+
+\section{Electric-flux sector refinement}
+
+The Lean file keeps the ordinary and magnetically twisted flux sectors
+paper-local.  Let \(I_{\mathrm{per}}(0)\) and
+\(I_{\mathrm{per}}(\ne 0)\) denote the ordinary zero and nonzero
+electric-flux sector indices.  Let \(I_{\mathrm{tw}}(\perp)\) and
+\(I_{\mathrm{tw}}(\parallel)\) denote twisted sectors with electric flux
+transverse and parallel to the selected magnetic flux.
+
+\begin{assumption}[Electric-flux data]
+Electric flux commutes with supersymmetry in both calculation regimes.
+In the ordinary zero-mode regime, flux operators shift the Cartan
+coordinates and the zero-energy wavefunctions are independent of those
+coordinates.  The supplied data contain the implication from those two
+facts to support only in the zero electric-flux sector.  In the twisted
+regime, zero-energy states are invariant under transverse flux and the
+parallel \(T_z\) orbit supplies every parallel-flux eigenvalue.
+\end{assumption}
+
+\begin{assumption}[Electric-flux evaluation]
+After the ordinary and twisted index calculations have both been supplied,
+the flux evaluation returns
+\[
+\begin{aligned}
+ I_{\mathrm{per}}(0) &= \Index(\calcper),&
+ I_{\mathrm{per}}(\ne 0) &= 0,\\
+ I_{\mathrm{tw}}(\perp) &= 0,&
+ I_{\mathrm{tw}}(\parallel) &= 1.
+\end{aligned}
+\]
+It also records zero ground-state energy for the ordinary zero-flux and
+twisted parallel-flux sectors.
+\end{assumption}
+
+\begin{theorem}[Ordinary zero-flux branch retention]
+The ordinary zero electric-flux sector inherits rather than resolves the
+periodic ambiguity:
+\[
+ I_{\mathrm{per}}(0)=N
+ \quad\text{or}\quad
+ I_{\mathrm{per}}(0)=P(N).
+\]
+\end{theorem}
+
+\begin{proof}
+The flux evaluation identifies \(I_{\mathrm{per}}(0)\) with
+\(\Index(\calcper)\).  Substitute the two already established periodic
+branches.
+\end{proof}
+
+\begin{theorem}[Twisted directional sector result]
+The twisted refinement keeps the directional distinction:
+\[
+ I_{\mathrm{tw}}(\perp)=0,
+ \qquad
+ I_{\mathrm{tw}}(\parallel)=1,
+\]
+and the parallel sector has zero ground-state energy.
+\end{theorem}
+
+\section{From finite volume to supersymmetry}
+
+\begin{assumption}[Zero state fixes ground-state energy]
+For every regime \(r\), if \(b(r)\neq0\) or \(f(r)\neq0\), then
+\[
+  E_0(r)=0_{\mathcal E}.
+\]
+\end{assumption}
+
+\begin{assumption}[Periodic zero-energy limit]
+If \(E_0(\periodic(v))=0_{\mathcal E}\) for every finite volume \(v\), then
+\[
+  \Einfty(\periodic)=0_{\mathcal E}.
+\]
+\end{assumption}
+
+\begin{assumption}[Twisted zero-energy limit]
+If \(E_0(\twisted(v))=0_{\mathcal E}\) for every finite volume \(v\), then
+\[
+  \Einfty(\twisted)=0_{\mathcal E}.
+\]
+\end{assumption}
+
+\begin{definition}[Infinite-volume supersymmetry breaking]
+The formal theory defines dynamical supersymmetry breaking by
+\[
+  \mathrm{Broken}_{\infty}
+  \quad:\Longleftrightarrow\quad
+  \Einfty(\periodic)\neq0_{\mathcal E}.
+\]
+\end{definition}
+
+\begin{lemma}[Finite-volume zero energy]
+Under either the periodic or twisted finite-volume hypotheses, a realized
+nonzero index implies a zero-energy state and therefore ground-state energy
+\(0_{\mathcal E}\) in every corresponding finite volume.
+\end{lemma}
+
+\begin{proof}
+Use the nonzero-index proposition of Section~3, followed by the zero-state
+ground-energy assumption.
+\end{proof}
+
+\begin{theorem}[No dynamical supersymmetry breaking: periodic route]
+Suppose:
+\begin{enumerate}[label=(\roman*)]
+  \item \(\mathrm{Pure}_N\);
+  \item positive-energy cancellation and the periodic finite-volume setup;
+  \item deformation invariance and periodic connectivity;
+  \item the periodic calculational result;
+  \item a zero-energy state fixes the ground-state energy;
+  \item the periodic zero-energy limit principle.
+\end{enumerate}
+Then
+\[
+  \neg\mathrm{Broken}_{\infty}.
+\]
+\end{theorem}
+
+\begin{proof}
+The periodic calculation has magnitude \(N\), and \(N\geq2\), so transport
+gives a nonzero index in every periodic finite volume.  Cancellation realizes
+each index by zero-energy counts.  Hence every periodic finite volume has a
+zero-energy state and ground-state energy \(0_{\mathcal E}\).  The periodic
+limit principle gives
+\(\Einfty(\periodic)=0_{\mathcal E}\), contradicting the definition of
+\(\mathrm{Broken}_{\infty}\).
+\end{proof}
+
+\begin{corollary}[Fully exposed periodic route]
+The same conclusion follows when item (iv) is replaced by the weak-coupling
+reduction, periodic zero-mode data, and periodic zero-mode evaluation.
+\end{corollary}
+
+\begin{proof}
+Those assumptions imply the periodic calculational result.
+\end{proof}
+
+\begin{assumption}[Infinite-volume boundary-condition independence]
+\[
+  \Einfty(\periodic)=\Einfty(\twisted).
+\]
+\end{assumption}
+
+\begin{theorem}[No dynamical supersymmetry breaking: twisted route]
+Suppose:
+\begin{enumerate}[label=(\roman*)]
+  \item \(\mathrm{Pure}_N\);
+  \item positive-energy cancellation and the twisted finite-volume setup;
+  \item deformation invariance and twisted connectivity;
+  \item the twisted calculational result;
+  \item a zero-energy state fixes the ground-state energy;
+  \item the twisted zero-energy limit principle;
+  \item infinite-volume boundary-condition independence.
+\end{enumerate}
+Then
+\[
+  \neg\mathrm{Broken}_{\infty}.
+\]
+\end{theorem}
+
+\begin{proof}
+The exact twisted index \(N\) is nonzero.  Transport and cancellation therefore
+produce a zero-energy state at every twisted finite volume.  The ground-state
+energy is zero there, and the twisted limit principle gives
+\(\Einfty(\twisted)=0_{\mathcal E}\).  Boundary-condition independence then
+gives \(\Einfty(\periodic)=0_{\mathcal E}\).
+\end{proof}
+
+\begin{corollary}[Fully exposed twisted route]
+The same conclusion follows when item (iv) is replaced by the twisted-sector
+data and twisted-sector evaluation.
+\end{corollary}
+
+\section{The conditional chiral-vacuum interpretation}
+
+This route is logically separate from the two nonbreaking arguments.
+
+\begin{assumption}[Chiral anomaly data]
+There is a classical \(U(1)\) chiral symmetry, and the order \(A(N)\) of the
+anomaly-free discrete chiral group satisfies
+\[
+  A(N)=2N.
+\]
+\end{assumption}
+
+\begin{assumption}[Condensate breaking hypothesis]
+The bilinear condensate is nonzero, and the order \(U(N)\) of the unbroken
+discrete chiral group satisfies
+\[
+  U(N)=2.
+\]
+\end{assumption}
+
+\begin{assumption}[Discrete-symmetry vacuum counting]
+If the anomaly and condensate assumptions hold, then the number \(C(N)\) of
+infinite-volume chiral vacua satisfies
+\[
+  C(N)\,U(N)=A(N).
+\]
+\end{assumption}
+
+\begin{theorem}[Chiral vacuum count]
+Under the three preceding assumptions,
+\[
+  C(N)=N.
+\]
+\end{theorem}
+
+\begin{proof}
+Substitution gives \(2C(N)=2N\), hence \(C(N)=N\) in \(\Nat\).
+\end{proof}
+
+\begin{assumption}[Chiral charge evidence]
+The finite-volume zero-mode tower has the expected chiral charges, and its
+Fourier combinations have the stipulated vacuum transformation law.
+\end{assumption}
+
+\begin{assumption}[Large-volume identification]
+The finite-volume ground states approach the chiral vacua.
+\end{assumption}
+
+\begin{theorem}[Supported chiral-vacuum interpretation]
+Assume the hypotheses of periodic finite-volume multiplicity, the three
+chiral-counting assumptions, the charge evidence, and the large-volume
+identification.  Then all four of the following hold:
+\begin{enumerate}[label=(\roman*)]
+  \item every periodic finite volume has at least \(N\) zero-energy states;
+  \item the infinite-volume chiral vacuum count is \(N\);
+  \item the chiral charge evidence holds;
+  \item the finite-volume ground states approach the chiral vacua.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Item (i) is the periodic multiplicity corollary.  Item (ii) is the chiral
+vacuum-count theorem.  Items (iii) and (iv) are explicit assumptions.
+\end{proof}
+
+\begin{remark}
+The theorem proves a conjunction containing finite-volume multiplicity,
+a conditional symmetry-breaking count, charge evidence, and a large-volume
+identification.
+It does not derive the condensate, the charge evidence, or the identification
+from the index.
+\end{remark}
+
+\section{Logical architecture}
+
+The periodic route has the dependency chain
+\[
+\begin{gathered}
+  \text{weak-coupling reduction}
+  +\text{zero-mode data}
+  +\text{evaluation}\\
+  \Downarrow\\
+  \Index(\calcper)\in\{N,P(N)\}\\
+  \Downarrow\quad\text{deformation invariance}\\
+  \absnat{\Index(\periodic(v))}=N\\
+  \Downarrow\quad\text{cancellation}\\
+  N\leq b(\periodic(v))+f(\periodic(v))\\
+  \Downarrow\quad\text{energy and limit principles}\\
+  \Einfty(\periodic)=0_{\mathcal E}.
+\end{gathered}
+\]
+
+The twisted route has the dependency chain
+\[
+\begin{gathered}
+  \text{twisted-sector data}
+  +\text{evaluation}\\
+  \Downarrow\\
+  \Index(\calctw)=N\\
+  \Downarrow\quad\text{deformation invariance and cancellation}\\
+  E_0(\twisted(v))=0_{\mathcal E}\quad\text{for all \(v\)}\\
+  \Downarrow\quad\text{twisted limit}\\
+  \Einfty(\twisted)=0_{\mathcal E}\\
+  \Downarrow\quad\text{boundary independence}\\
+  \Einfty(\periodic)=0_{\mathcal E}.
+\end{gathered}
+\]
+
+The chiral route combines, but does not identify, two deductions:
+\[
+  \absnat{\Index}=N
+  \Longrightarrow
+  \text{at least \(N\) finite-volume zero-energy states},
+\]
+and
+\[
+  A(N)=2N,\quad U(N)=2,\quad C(N)U(N)=A(N)
+  \Longrightarrow C(N)=N.
+\]
+The bridge between those two statements is an explicit large-volume
+identification hypothesis.
+
+\section{Proof and assumption ledger}
+
+\begin{center}
+\begin{tabular}{p{0.42\textwidth}p{0.48\textwidth}}
+\toprule
+\textbf{Derived in Lean} & \textbf{Assumed through named propositions}\\
+\midrule
+Zero index is compatible with both zero and paired nonzero counts
+&
+The graded trace and positive-energy cancellation realize the index
+\\[3pt]
+Nonzero realized index implies a zero-energy state
+&
+Admissible deformations preserve the index
+\\[3pt]
+\(\absnat{\Index}=N\) implies at least \(N\) zero-energy states
+&
+Finite-volume regimes connect to calculable regimes
+\\[3pt]
+The periodic zero-mode output reduces to the two \(N\)-branches
+&
+Weak-coupling reduction, zero-mode data, and their evaluation
+\\[3pt]
+The periodic and twisted values transport to every finite volume
+&
+Twisted-sector classification and evaluation
+\\[3pt]
+Either complete route implies absence of infinite-volume breaking
+&
+Zero-state energy and finite-to-infinite-volume principles
+\\[3pt]
+The chiral group-order equations imply \(N\) vacua
+&
+Anomaly, condensate, counting, charge, and identification claims
+\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{What the formal theory does not claim}
+
+By construction, the theory does not prove any of the following:
+
+\begin{itemize}
+  \item that a concrete quantum field theory instantiates the
+  \texttt{IndexSystem} structure;
+  \item the analytic existence or convergence of the graded trace;
+  \item positive-energy boson--fermion pairing;
+  \item invariance of the index under the specified deformations;
+  \item the periodic zero-mode or twisted-sector calculations;
+  \item either finite-to-infinite-volume principle;
+  \item boundary-condition independence at infinite volume;
+  \item condensate formation or spontaneous chiral-symmetry breaking;
+  \item identification of finite-volume states with infinite-volume vacua.
+\end{itemize}
+
+Instead, it proves that once these statements are provided with their exact
+formal outputs, the advertised conclusions follow.  Its central content is
+therefore the dependency structure: which physical premises are needed by
+which conclusions, and which portions of the argument reduce to checked
+integer arithmetic and propositional logic.
+
+\appendix
+
+\section{Correspondence with Lean declarations}
+
+\begin{center}
+\small
+\begin{tabular}{
+  >{\raggedright\arraybackslash}p{0.48\textwidth}
+  >{\raggedright\arraybackslash}p{0.43\textwidth}}
+\toprule
+\textbf{Lean declaration} & \textbf{Role in this note}\\
+\midrule
+\path{indexFromZeroEnergyCounts} & Integer index from zero-state counts\\
+\path{ZeroIndexIsLogicallyInconclusive} & Two models of a zero index\\
+\path{IndexSystem} & Primitive semantic signature\\
+\path{IndexRealizedAt} & Index realization equation\\
+\path{PositiveEnergyCancellationPrinciple} & Cancellation interface\\
+\path{AdmissibleDeformation} & Three-part deformation condition\\
+\path{IndexInvariantUnderAdmissibleDeformation} & Index transport rule\\
+\path{PeriodicWeakCouplingReduction} & Periodic reduction assumptions\\
+\path{PeriodicCartanGaugeConstraintData} & Gauge-shift, Gauss-law, and Weyl constraints\\
+\path{PeriodicZeroModeCalculationData} & Exact zero-mode data\\
+\path{PeriodicZeroModeIndexEvaluation} & Imported periodic evaluation\\
+\path{PeriodicIndexCalculation} & Two periodic \(N\)-branches\\
+\path{TwistedSectorCalculationData} & Exact twisted-sector data\\
+\path{TwistedSectorIndexEvaluation} & Imported twisted evaluation\\
+\path{ElectricFluxSectorCalculationData} & Flux commutation, shift, and orbit data\\
+\path{ElectricFluxSectorIndexEvaluation} & Imported flux-sector evaluation\\
+\path{calculated_index_bounds_zero_energy_multiplicity}
+& Index-to-multiplicity theorem\\
+\path{periodic_cartan_gauge_constraints_force_periodicity_and_weyl_invariance}
+& Checked gauge-constraint consequences\\
+\path{electric_flux_data_locates_ordinary_zero_energy_states}
+& Checked ordinary zero-flux support\\
+\path{ordinary_zero_flux_sector_retains_periodic_index_branches}
+& Branch-preserving flux refinement\\
+\path{no_dynamical_supersymmetry_breaking_from_zero_mode_route}
+& Complete periodic route\\
+\path{no_dynamical_supersymmetry_breaking_from_twisted_sector_route}
+& Complete twisted route\\
+\path{chiral_breaking_predicts_n_vacua}
+& Conditional chiral count\\
+\path{finite_volume_multiplicity_supports_chiral_vacuum_interpretation}
+& Combined conditional interpretation\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

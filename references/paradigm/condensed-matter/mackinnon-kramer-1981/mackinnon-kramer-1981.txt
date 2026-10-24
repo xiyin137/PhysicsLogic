@@ -1,0 +1,289 @@
+VOLUME   47, NUMBER 21            PHYSICAL REVIEW LETTERS                                      23 NovEMBER i/81
+
+
+       One-Parameter     Scaling of Localization Length and Conductance in Disordered Systems
+                                       A. MacKinnon and B. Kramer
+           Physikalisch -Technische Bundesanstalt, D-3300 Bxaunschuei g, Federal Republic of Germany
+                                           (Received 8 September 1981)
+               The localization length for disordered systems is calculated with a new recursive
+             method. The scaling behavior of the conductance is determined. The assumptions about
+             the P function made in recent analytical work are confirmed. Only localized states are
+             found for two dimensions.     In three dimensions there is an Anderson transition at a
+             critical disorder of W, = 16+0.5 with critical exponents for the conductivity and the
+             localization length of s = v = 1.2+ 0.3, respectively.
+             PACS numbers:    71.50.+t, 71.10.+x, 71.30.+h, 71.55.Jv
+
+
+   Recent theoretical studies of localization have        neighbors and zero otherwise. Boundary condi-
+been focused on the scaling behavior of the con-          tions are periodic in the y and z directions. For
+ ductance"' and on numerical investigations of the        N large compared with M the system is essen-
+ electronic states and the conductivity. ' ' There        tially one dimensional. Thus, we may define a
+ is considerable inconsistency, particularly be-          localization length A. depending on M and 8' via
+tween analytical and numerical results in two di-         the transmission coefficient, i.e.,
+ mensions. Here scaling theory predicts, under
+ certain assumptions, localization for any disor-              ~ '=»m    [2(N-1)] 'lnTrI(1IG(N)IN) I'. (1)
+der, ' the dependence of the conductance as a
+function of the spatial dimensions of the sample           Here (1I G(N)IN) denotes the M~ '-dimensional
+changing from exponentially to logarithmically             matrix of the resolvent [E —II(N)] ' between the
+decreasing at some critical disorder. The pre-             site states in the first and Nth slice of the sys-
+dictions from numerical data range from the ex-            tem.
+istence of an Anderson transition" to localiza-             The matrix elements of the resolvent may be
+tion for any disorder but with a power-law de-            obtained from recursion relations. '    'The sim-
+crease of the states for weak disorder, ' and loga-       plest possibility is to calculate the inverse of
+rithmic scaling of the conductance. ' However, in         (1I G(N) I   », &„  f»m
+all of the numerical calculations the error bars,
+if taken seriously, were such that no definite con-                                                           (2)
+clusion was possible. '                                   which involves the Hamiltonian H„of the Nth iso-
+   We present numerical results for the localiza-         lated slice of the system. This is faster than the
+tion length and the conductivity in two and three         method of Ref. 7, because it invo1. ves no matrix
+dimensions, the accuracy of which exceeds that            inversion, but it tends to numerical instability.
+of the earlier work by orders of magnitude. More-         Since the eigenvalues of A„rise exponentially
+over, the accuracy is quantitatively controllable         with N at different rates, the smallest of them is
+and only limited by the accuracy of the computer          lost when its ratio to the largest becomes com-
+since the method used is an implementation of             parable with the accuracy of our computer. The
+exact analytical relations. The data support the          smallest eigenvalue, however, contributes dom-
+assumptions made in the scaling theory of Abra-           inantly to (1I G(N)IN). This problem can be
+hams etal. ' and indicate that for d & 3 only local-      overcome by regularly multiplying Eq. (2) from
+ized states exist independent of the degree of dis-       the right-hand side by (1I G(N) IN). The numeri-
+order, whereas for d = 3 there is an Anderson             cal implications of this can be tested by varying
+transition at a finite critical disorder with a con-      the frequency of this operation. In practice, in
+tinuous drop of the conductivity.                         order to maintain an accuracy of the localization
+   We consider a system of length X in, say, the          length of 1%, it is sufficient at every tenth itera-
+x direction, and lateral dimensions M" ' in the           tion, on a machine with a word length of 48 bits.
+y and z directions described by the usual Ander-          The statistical accuracy of A. can be controlled by
+                                                          noting that as N-~ its variance is given by
+son tight-binding Hamiltonian with site diagonal
+matrix elements, which are rectangularly dis-                                                    "
+                                                          ( 6 X'(N)) = 2(A(N)) /N (for fixed M). We have
+tributed with width 9". The off-diagonal matrix           checked this by calculating ~X' simultaneously
+elements are taken as unity between nearest               with X in each step. N was increased until aA/A.
+
+1S46                                    1981 The American Physical Society
+VOLUME 47, NUMBER 21                                                 PHYSICAL REVIEW LETTERS                                                                                        23 NovEMBER 1981
+
+=1% was reached. For W=5 in two dimensions                                                                      lie at the heart of the following discussion. We
+and M =32 this required %=3&10', but conver-                                                                    investigate first the meaning of A. „(W).
+gence is somewhat faster for A. «M.                                                                                We first note that         f,
+                                                                                                                                          is monotonically increasing
+  We calculated the localization length A(W, M)                                                                 with A„(w)/M, whereas                      f,
+                                                                                                                                               is singular at &(W, M)/
+for d = 2 with 4 & W &15 and M= 1, 2, 4, 8, 16, 32,                                                             M=0. 65 ~0. 1 such that for W&16 the data scale
+and for d = 3 with 10 & W & 28 and M = 1-7. Because                                                             on the lower branch, whereas for W~16 they
+of the periodic boundary conditions our data for                                                                scale on the upper branch. Since (x) -x as x                        f,
+M = 1 do not agree for d = 2 and 3, and are differ-                                                             -0 we identify A. „(w) =lim~ „A(w, M). The same
+ent from the d =1 limit.                    "
+                             In order to investigate                                                            holds for the lower branch of . Thus, A. „(W) is          f,
+the behavior of A. with large M we introduced a                                                                 the (finite) localization length in the infinitely
+scale change M-M/A (W), where the scaling                                                                       large systems. In 2D the data do not show singu-
+parameter A„(W) depends only on the disorder.                                                                   lar behavior down to S'=4. Any Anderson transi-
+Minimizing the variance of the 1nl A. „(w)/Mj val-                                                              tion would have to occur at R'&4. This is in con-
+ues which correspond to a given value of A(W,                                                                   trast to the recent work by Pichard and Sarma. '
+M)/M, we found the following scaling laws:                                                                      They interpret their data as showing a transition
+                                                                                                                to power-law localization at W = 6. We believe
+     ~(W, M)/M =f, (Z„(W)/M                                ),                                                   that this discrepancy is due to the restriction of
+which are shown in Fig. 1. d = 2, 3 means two-                                                                  their calculations for d=2 to M&16. In 3D the
+dimensional (2D) and three-dimensional     (3D), re-                                                            above interpretation of A. „(w) as a localization
+spectively. No assumption about the form of                                                           f,        length is only valid above the critical disorder of
+was made, except that the exponent of M in the                                                                  W, =16+ 0. 5. In the upper branch of        we ob-                        f,
+left-hand side of Eq. (3) was fixed at 1, since                                                                 serve that A(w, M)/M increases with increasing
+only this yielded scaling within the accuracy of                                                                M. From Fig. 1 we deduce for W & W', and large
+the raw data. For d =1 the scaling function is                                                                  M approximately
+f, (x) =x, trivially. The scaling laws of Fig. 1
+are the most important result of this work and                                                                      ~(W, M)/M -M/~ „(W).
+
+
+
+                                                                                                        W                                                                                 W
+                                                                                                      El 4. 0                                                                        E 28. 0
+                                      (a)                                                             6 4.5                       (b)
+                                                                                                                                                                                     S 26. 0
+                                                                                                      + 5.0                                                                          & 24. 0
+                                                                                                      + 6.0                                                                          + 22. 0
+                                                                                                      X 7.p                                                                          X 21.0
+                                                                                                      8 8.P                                                                          C' 20. 0
+                                                                                                      + 9.0                                                                          + 19.0
+                                                                                                      Z 10.0                                                                         X 18.0
+                                                                                                      Z 11.0                                                                         Z17 5    ~
+
+
+
+             10'—                                                                                     Y 12.0
+                                                                                                      X13 0 ~
+                                                                                                                                                                                     Y 17.0
+                                                                                                                                                                                     X 16.5
+                                                                                                      X 14.0
+                                                                                                      Z 15.0
+                                                                                                                 10'     =                                                           3K   16.P
+                                                                                                                                                                                     Z 15.5
+                                                                                                                                                                                     I  15.0
+                                                                                                                                                                                     El 14.5
+                                                                                                                                                                                     8 14.0
+                                                                                                                                                                                     + 13.0
+                                                                                                                                                                                     + 12.0
+                                                                                                                                                                                     X 11.0
+                                                                                                                                              W                                      C' 10.0
+                2—                                         0              10             20                                              10            20                  30
+                                                                                           10                                                                                10
+                                                                E!
+                                                                                                                                                  +z
+            10" — Y                                              +
+                                                                                    ==       102                             El                    X
+                                                                                                                                                                          = 10"
+                               X                                                                                                                   +~
+                              3K                                                             1 01
+                             Z                                                                                                            +                             6 13-
+                                                                                                                                         X
+                                                                                                                1 0-1
+                     I   I I IIIIII   I   I I IIIIII   I             I   IIIIIII   IlltII
+                                                                                                 0o                      I                             &   I   rl   I   IIII' &o
+               1   0-' 1 0-"                 1 0o              10" 10               'l
+                                                                                         0
+                                                                                             &
+
+                                                                                                                    10            1 00         1 01                       1 02
+                                                                                                                                                                                &
+
+
+
+
+  FIG. 1. Scaling function && /&~ vs ~ /&~ for the localization length && of a system of thickness kl for (a) d = 2 (k1
+~ 4) and (b) d=3 (~~ 3). Insets show the scaling parameter & as a function of the disorder 8'.
+
+                                                                                                                                                                                                  1547
+VOLUME 47, NUMBER 21                        PHYSICAL REVIEW LETTERS                              23 NOVEMBER 1981
+
+What does A. (W) mean in this case? The trans-             they scale to the limit of extended states for in-
+mission coefficient T of a very long bar may be            creasing M, and below which they scale to zero.
+written as                                                 This is in accord with the predictions of Ref. 2.
+                                                           Since P, (g) does not change its sign, the behavior
+       T = exp[-2N/A. ( W, M) ].
+                                                           of P, is solely determined by the second factor
+Taking Landauer's relation between the conduc-             in Eq. (9) and the exact definition of G(T) is not
+tance g and T as valid"'" we have for large g              very important. Since we have a large number
+   g-M /NX„(W) .                                           of points in Fig. 1 and f~(x) is smooth we may
+                                                           calculate the derivative in Eq. (9) very accurately.
+Comparison with the classical relations between            Results, which were obtained with use of the
+g and the conductivity 0 of a rod of length N              Landauer form of G(T), are shown in Fig. 2.
+cross section M' yields finally                            They are consistent with those of Ref. 2. In par-
+       o(W) =1/x„(W).
+                                                           ticular, f~(x) -x for f~  -0 in all dimensions gives
+                                                           P, (g) -lng, which is characteristic of localiza-
+  The data for A. as a function of the disorder            tion. In the limit of large g, which corresponds
+are shown in the insets in Fig. 1. For d =3 the                   -
+                                                           to f, ~, we get P, (g) = + 1 for d =1 and 3, re-
+critical exponents v and s for the localization            spectively, because f,(x) =x and f, (x) -x ' as x
+length and the conductivity were determined.                -0,   in the conducting regime. In 2D our data
+They were found to be equal and s = v=1. 2+0. 3,           are consistent with f,(x) -lnx as x     -™.'"
+                                                                                                       This im-
+the error bar resulting mainly from the uncer-             plies P(g) -1/g, as predicted analytically.
+tainty in the position of 8', . In view of the in-         Since the behavior of our numerically determined
+trinsic difficulties in a numerical determination          P function depends crucially on the scaling func-
+of these exponents we consider our result as in            tions for the localization length, which were de-
+          "
+good agreement with those of Vollhardt and
+Wolf le, who derived analytically v = s = 1. For
+                                                           rived uithout any a priori assumption about the
+
+d =2 we find it very difficult to assign a power-
+law behavior for A. „(W) as W decreases. A fit
+by an essential singularity of the kind proposed
+in Ref. 14 turned out to be successful, implying
+that X„(W) -[exp(const/W')]/W'.       However, the
+data are also consistent with A. „(W) -exp(const/
+
+ We may calculate the scaling behavior of the
+conductance of a very long bar using
+                 ~lng            ~lng
+       ding =           ding+           dlnM.
+                                &lnM
+
+Eliminating one length scale by setting dlnN
+=dlnM, i.e. , N/M remains constant, and assum-
+ing g to depend only on T, i.e. , g= G(T), we ob-
+tain
+                ding            dlnf, (x)
+                         ~( )                        (9)
+                                  mm
+Here x =A. (W)/M and P, (g) is the P function of
+the case where A(W, M) is independent of M, i.e. ,
+d= 1. The result (7) suggests that, in the con-
+ducting regime, the relative values of M and N
+are unimportant.    This is also true for X (W)
+«M in the localized regime. Therefore we take
+N =IVI in what follows.
+                                                             FlG. 2. Scaling function P (g) for the conductance g.
+  Since, as noted earlier, there is a critical             Full line is for d = 1. Triangles and plusses are for
+value of A. (W, M)/M in SD; there are also critical        d = 2 and d = 3, respectively, as calculated from the
+values of T and correspondingly g above which              data in Fig. 1.
+
+1548
+Vox. vME 47, NvMsxR 21               PHYSICAL REVIEW LETTERS                                             23 NOVEMBER 1981
+
+shapes of f, purely from the numerical data, we                  Wirtschaft and the Deutsche Forschungsgemein-
+may consider the present results as an a Poster                  schaft.
+iori justification of the assumptions of continuity
+and monotonicity of P(g) in Ref. 2 and as support-
+ing the existence of a single scaling variable.
+Since the conductivity of a macroscopically large                   F. Wegner, Z. Phys. B 25, 327 (1976).
+                                                                    E. Abrahams, P. W. Anderson, D. C. Licciardello,
+system is a meaningful quantity, and the ana, -                  and T. V. Ramakrishnan, Phys. Rev. Lett. 42, 673
+lysis of Eqs. (4) to (7) does not depend on the                  (1979).
+assumPtion of only one dominant channel, the                        3P. Lee, Phys. Rev. Lett. 42, 1492 (1979).
+number of contributing channels must not depend                    4J. Stein and U. Krey, Z. Phys. B 37, 13 (1980).
+on M for a very large square or cube; i.e. , the                    'B. Kramer, A. MacKinnon, and D. Weaire, Phys.
+number of channels for which X(W, M) -N' must                    Rev. B 23, 6357 (1981).
+                                                                    6J. L. Pichard and G. Sarma, J. Phys. C 14, L127
+become independent of M when M- ~. This
+                                                                 (1981).
+strongly supports the assumption of only one                        ~P. A. Lee and D. S. Fisher, Phys. Rev. Lett. 47,
+dominant channel and therefore the use of the                    882 (1981).
+Landauer formula for G also in the case of a
+multichannel system.     "                                         8A. MacKinnon, J. Phys. C 13, L1031 (1980).
+                                                                   BD. J. Thouless snd S. Kirkpatrick, J. Phys. C 14,
+  Useful discussions with Wolfgang Woger, J. L.                  235 (1981).
+ Pichard (A. M. ), and D. Vollhardt (B. K.) are                   'OJ. Sak and B. Kramer, Phys. Rev. B 24, 1761 (1981).
+                                                                  ~~6. Czycholl, B. Kramer, and A. MacKinnon, Z.
+gratefully acknowledged.     The paper was finished
+                                                                 Phys. B 43, 5 (1981).
+during a stay of B. K. at Aspen Center for Phys-                  ' R. Landauer, Philos. Msg. 21, 863 (1970).
+ics and has benefited much from discussion with                  ~3P. W. Anderson, D. J. Thouless, E. Abrahams,          and
+the participants of the workshop on localization                D. S. Fisher, Phys. Rev. B 22, 3519 (1980).
+and interactions in impure metals. The work                       ~4D. Vollhardt   and   P. Wolfe, to be published.
+was supported by the Bundesministerium      fur                       ~P. %. Anderson,   Phys. Rev. B 23, 4828 (1981).
+
+
+
+
+                   Anomalous    Frequency-Dependent             Conductivity        of Polyacetylene
+                     A. J. Epstein, H. Rommelmann,         M. Abkowitz, and H. W. Gibson
+                             Xerox &ebster Research Center, webster, Ne~ York 14580
+                                             (Received 10 August 1981)
+               The frequency   (f) and temperature              conductivity (o') is reported for cis-
+                                                      (T) dependent
+             (CH), trans-(CH)„,     and ammonia-compensated  (CH)„. A strongly T-dependent dc o to-
+             gether with a weakly T-dependent ac c were observed for predominantly ris-(CH)„and
+             for NH&-compensated samples, similar to &(f,t ) of many semiconductors. The trans
+             (CH)„has a larger ' weakly T-dependent dc c and anomalous strongly T-dependent ac o'.
+             The latter results are in good agreement with Kivelson's theory of charge transport via
+             intersoliton electron hopping.
+             PACS numbers:      72.20. Fr, 71.30.+h
+
+ Recently,   considerable    experimental"      and             tral with spin —,'. If the state is doubly occupied
+theoretical" interest has focused on the two                    or empty the soliton is charged and spinless. For
+                                             "
+isomers of polyacetylene, ' trans -(CH) „and cis-
+(CH)„. According to the soliton model,     un-
+doped (CH)„ is a semiconductor due to a com-
+                                                                the cis-(CH)„ the two possible phases of dimer
+                                                                ization (cis transoid and tran-s cisoid ) are -not
+                                                                degenerate in energy. Hence the formation of
+mensurate Peierls distortion. For the teams                     solitons is not favored energetically in cis-(CH)„.
+isomer, the two possible phases of the dimeriza-                Magnetic, ' ' infrared, ' luminescence,      "
+                                                                                                          and photo-
+tion are degenerate in energy, and a soliton is                 conductivity" studies have been intepreted as
+the boundary between regions of the two phases.                 evidence for the presence of solitons in the trans
+The energy level associated with the soliton is at              isomer and their absence in the cis isomer.
+midgap. When singly occupied the soliton is neu-                  In this Letter we report the results of an exten-
+
+                                          1981 The American Physical Society                                         1549
+

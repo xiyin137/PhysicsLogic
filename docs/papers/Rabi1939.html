@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Rabi, Millman, Kusch, and Zacharias's 1939 molecular-beam resonance paper.">
+  <title>The Molecular Beam Resonance Method for Measuring Nuclear Magnetic Moments — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 149</span></div>
+      <p class="kicker">Formal reconstruction · driven magnetic transitions, gradient-field refocusing, calibrated detector minima, cross-molecule isotope assignment, nuclear moments, precision scope, and qualified theory comparison</p>
+      <h1>The Molecular Beam Resonance Method for Measuring Nuclear Magnetic Moments</h1>
+      <p class="subtitle">How a weak transverse drive becomes a calibrated nuclear-moment measurement—while deferred calculations, representation bridges, line-shape obligations, sign limitations, and unresolved interpretations remain visible</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> I. I. Rabi, S. Millman, P. Kusch, and J. R. Zacharias</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Rabi1939</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">A molecule carrying a nucleus with angular momentum and magnetic moment traverses a known homogeneous field and a weak perpendicular oscillating field. Supplied Larmor and transition calculations distinguish cumulative on-resonance reorientation from small off-resonance reorientation. Geometry-weighted opposite gradients refocus an unchanged magnetic projection. A positive populated set of detector-resolved transitions lowers the mean intensity under explicit preparation and detector-control conditions. Observed readings require separate accuracy bounds; locating a field-scan minimum remains observational. With alignment, baseline, frequency, and field calibration, minima and curves are recorded for Li-6, Li-7, and F-19. Constant frequency-to-field ratios, recurrence across molecular carriers, abundance evidence, known spins, and the retained p. 533 conversion law assign the resonances and establish represented moments whose Table II displays are 0.820, 3.250, and 2.622 nuclear magnetons. The Li-7 formula supplies a performed, represented estimate, without identifying it as the exact physical moment. Precision claims retain a symmetric-broadening assumption; detailed line shapes remain open, and the method determines neither moment sign nor angular momentum. The comparison with hyperfine inference leaves physical-effect and experimental-error alternatives unresolved and treats the apparently better alpha-particle model only as a qualified interpretation.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">6 dependent routes · 36 semantic claims · 36 sourced steps · 5 deferred calculations · 2 retained value-level formula bundles · full magnetic-sublevel transition kernel · molecular energy-gap control · reported approximations and a separate tentative judgment · 2 open-obligation inputs · 2 interpretive inputs · 8-part complete conclusion · 3 philosophy-layer bridges · grounded and source-sensitive shared spectroscopy · 52 formal countermodels</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal argument begins before any resonance curve is read. Distinct magnetic states, a molecular carrier, a nucleus with angular momentum and moment, a known homogeneous field, and a weak perpendicular radiofrequency field define the transition problem. A deferred calculation supplies the Larmor relation, rotating- and oscillating-field transition probabilities, their physical interpretation, the higher-spin extension, resonance selectivity, counter-rotating decomposition, and insensitivity to moment sign. Its selected real-valued readout now retains the paper's equation (1), ν = μH<sub>0</sub>/(Jh), and the spin-one-half weak-oscillating-field equation (2), with Δ = H<sub>1</sub>/(2H<sub>0</sub>) and q = f/ν. The next calculation supplies beam-preparation, probability-interpretation, integral-domain, and calibration inputs. Lean composes actual paraxial ray maps, derives refocusing for unchanged projections, and computes mean signal loss from a positive measure of detector-resolved transitions. Finite-aperture acceptance and readout errors prevent identifying any projection change or arbitrary lower reading with an established transition.</p>
+        <p>Observation and inference remain separate routes. Alignment and equal-weakening checks establish a baseline; a fixed-frequency field scan, frequency calibration, field calibration, stability, and reproducibility then support three observed minima and recorded curves. A further deferred calculation combines ratios and cross-molecule recurrence with abundance, known spins, and the g-factor-to-moment calculation. Its selected real-valued readout retains the printed conversion g = (4π/(e/Mc))(f/H) = 1.3122×10<sup>-3</sup>(f/H), the exact μ = gi step, and the finite-resolution Table II values for Li-6, Li-7, and F-19. A paper-local representation bridge records the accepted Li-7 mathematical assignment without asserting exact physical equality to its value; operational accessibility and actual performance are also distinguished.</p>
+        <p>The last two routes are deliberately qualified. Absolute and relative precision are accepted only with a controlled assumption that unmodeled broadening does not shift the minimum asymmetrically. The simple model does not describe the detailed line shape, whose interactions are deferred. The method is sign-insensitive and presupposes rather than measures angular momentum. Finally, a direct–hyperfine discrepancy admits two distinct interpretations—physical effect or experimental error—without selecting either. A more satisfactory alpha-particle model is noted without claiming its improvement is nonaccidental. The complete theorem preserves all seven results and all of these epistemic boundaries.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> The semantics and provenance come from <code>Rabi1939.lean</code>, <code>SourceMap.lean</code>, <code>Coverage.lean</code>, and <code>Fidelity.lean</code>; the separately labeled constructed client is checked in <code>CheckIndependentReuse.lean</code>. The Larmor and weak-field pulse formulas, reconstructed Majorana kernel, and ratio-to-moment readout retain their actual mathematical content. Physical identification of the effective spin evolution, calibration, isotope assignment, uncertainty, and comparison remain explicit hypotheses. Original Majorana 1932 equation (4), Rabi 1937 equation (17), and Rabi 1939 equation (3) are distinguished rather than silently harmonized. Each coverage step reconstructs its conclusion from the exact premise map; route certificates are not mined for output witnesses.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#dynamics">2 · Driven dynamics</a>
+      <a href="#readout">3 · Beam readout</a>
+      <a href="#observation">4 · Calibration</a>
+      <a href="#moments">5 · Isotope moments</a>
+      <a href="#precision">6 · Representation and scope</a>
+      <a href="#discussion">7 · Qualified comparison</a>
+      <a href="#synthesis">8 · Synthesis and grounding</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Six routes carry a transition from magnetic dynamics to a qualified physical conclusion</h2></div>
+        <p class="lead dropcap">The argument is a dependency chain, but it is not a chain of one epistemic kind. Driven dynamics, beam readout, calibrated observation, and moment inference each require a supplied calculation. The four function-shaped calculation contracts are independent hypotheses; each established physical output still consumes its selected setup together with the corresponding contract. Precision adds a controlled approximation and an open line-shape obligation. The final discussion combines direct comparison evidence with two interpretations and an unresolved choice. Only after those distinctions are retained does the source map compose the complete conclusion.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>1 · Resonant transition dynamics</strong><span>known field · weak transverse drive · Larmor and transition calculations · sign-insensitive response</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node mode"><strong>2 · Beam refocusing readout</strong><span>ordered regions · weighted gradient matching · finite aperture · mean signal loss</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node entropy"><strong>3 · Calibrated observation</strong><span>alignment · baseline · fixed-frequency field scan · three minima and curves · performed measurement</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node conclusion"><strong>4 · Isotope assignment and moment extraction</strong><span>constant f/H · cross-molecule recurrence · printed g law · known spins · estimated moments · value-bearing Li-7 formula</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node warning"><strong>5 · Precision and method scope</strong><span>controlled broadening assumption · detailed line shape open · sign and angular momentum limits</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node warning"><strong>6 · Qualified discussion and complete synthesis</strong><span>direct–hyperfine discrepancy · two unselected alternatives · qualified model comparison · all seven results retained</span></div>
+          <figcaption id="route-caption">Figure 1. The six source-mapped routes. The final route receives earlier claims through the certified dependency graph and reconstructs the complete result from its checked premise list, even though its direct dependency is the precision route.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status in the source map</th><th>What remains explicit</th></tr></thead><tbody>
+          <tr><td>Known-field setup to driven-transition output</td><td><span class="status deferred">deferred calculation with retained formula</span></td><td>Value-level equations (1)-(2), plus rotating-field, representation, higher-spin, resonance, decomposition, and sign-insensitivity facts.</td></tr>
+          <tr><td>Projection-sensitive apparatus to lower mean signal</td><td><span class="status deferred">explicit model inputs and checked deduction</span></td><td>Prepared beam measure, interpreted probabilities, integral domains, localized drive, populated aperture rejection, and detector control; observed readings have separate error bounds.</td></tr>
+          <tr><td>Aligned apparatus to recorded minima</td><td><span class="status deferred">deferred observational calculation</span></td><td>Scan, calibrations, stability, reproducibility, minima, and curves.</td></tr>
+          <tr><td>Cross-molecule observations to isotope moments</td><td><span class="status deferred">deferred calculation with retained formula</span></td><td>Ratios, recurrence, assignments, the printed f/H-to-g law, exact g-times-spin relation, finite-resolution Table II values, and estimated moment magnitudes.</td></tr>
+          <tr><td>Curve width to precision bound</td><td><span class="status approximation">controlled approximation</span></td><td>No asymmetric shift from unmodeled broadening is assumed.</td></tr>
+          <tr><td>Recorded minimum to detailed profile</td><td><span class="status open">open obligation</span></td><td>The simple model is explicitly insufficient; interaction analysis is deferred.</td></tr>
+          <tr><td>Discrepancy to possible explanations</td><td><span class="status interpretation">interpretive inference</span></td><td>Physical effect and experimental error are distinct proposals, neither selected.</td></tr>
+          <tr><td>Apparently improved nuclear model</td><td><span class="status interpretation">interpretive inference</span></td><td>Improvement is not known to be nonaccidental.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="dynamics">
+        <div class="section-head"><span class="section-number">02</span><h2>A weak transverse drive turns a known-field magnetic system into a selective transition problem</h2></div>
+        <p class="lead">The setup fixes two distinct magnetic states, a LiCl molecule carrying Li-7, the selected angular momentum, a homogeneous field in the resonance region, and a weaker oscillating field perpendicular to it. These are physical premises; the transition theory is supplied separately.</p>
+
+        <div class="equation" id="eq-dynamics-setup">
+          distinct magnetic states + LiCl carrying Li-7 + angular momentum and moment
+          <br>
+          + known homogeneous field H + weak transverse oscillating field H<sub>1</sub>
+          → driven-transition setup.
+          <span class="condition"><code>ResonanceDynamicsSetup</code>; journal pp. 526–528</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The deferred calculation returns ten logically separate outputs: a calculated Larmor relation; rotating-field and weak-oscillating-field transition calculations; a statement that the calculated probability represents the physical state transition; a higher-spin extension; cumulative reorientation on resonance; small net reorientation off resonance; decomposition of the oscillating field into counter-rotating components; insensitivity of a pure oscillating field to the sign of the moment; and the selected value-level equation bundle.</p>
+
+        <div class="equation" id="eq-rabi-formulas">
+          ν = μH<sub>0</sub>/(Jh),
+          <br>
+          Δ = H<sub>1</sub>/(2H<sub>0</sub>), q = f/ν,
+          <br>
+          p_aux = Δ<sup>2</sup>/((1-q)<sup>2</sup> + Δ<sup>2</sup>)
+          · sin<sup>2</sup>(πtf √((1-q)<sup>2</sup> + Δ<sup>2</sup>)).
+          <span class="condition">journal p. 527 equation (1), journal p. 529 equation (2) · <code>EquationsOneAndTwoResonanceFormulaAt</code></span>
+          <span class="eqno">(R1-R2)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-dynamics">
+          setup + supplied Larmor/transition calculation
+          <br>
+          → computed ν<sub>L</sub> and controlled resonant response
+          + P_selected is a physically interpreted entry of the higher-spin matrix
+          + off-resonance response remains small
+          + moment sign remains unresolved.
+          <span class="condition"><code>ResonanceDynamicsCalculation</code> · <code>resonance_dynamics_calculation_retains_equations_one_and_two</code> · <code>larmor_and_transition_calculations_establish_resonance_dynamics</code></span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>The printed probability now has an actual complex two-state realization. <code>printedPulseMatrix</code> uses the normalized coefficients Delta/sqrt((1-q)<sup>2</sup>+Delta<sup>2</sup>) and (1-q)/sqrt((1-q)<sup>2</sup>+Delta<sup>2</sup>), with the literal printed phase. <code>equation_two_realizes_actual_coherent_pulse</code> proves that its unitary evolution has the selected Born probability. This is an effective realization, not an exact laboratory solution. <code>oscillating_laboratory_generator_has_both_rotating_components</code> retains the co-rotating and counter-rotating terms, and a weak resonant example with field ratio 1/100 and probability one still rejects equality with the co-rotating Hamiltonian.</p>
+        <p><code>physical_corotating_source_realizes_nonvacuous_frame_dynamics</code> separately derives an exact laboratory solution for the retained rotating component. It differentiates the actual frame phases, keeps the resulting diagonal correction, and restores an arbitrary entrance vector at its specified entrance time. In the literal 1939 convention, the physical generalized frequency is 2 pi nu sqrt((1-f/nu)<sup>2</sup>+Delta<sup>2</sup>); the printed effective frequency has f in place of nu. <code>physical_corotating_frequency_agrees_with_printed_frequency_only_at_resonance</code> proves the distinction rather than silently replacing the printed formula.</p>
+        <p><code>exact_corotating_history_is_not_the_full_oscillating_history</code> tests the actual equations of motion. Starting from the populated lower state, the omitted counterrotating term changes the upper-state derivative at entrance. Thus the normalized exact corotating trajectory does not solve the full oscillating-field equation, even for the weak resonant control. <code>established_resonance_dynamics_retains_the_corotating_auxiliary_boundary</code> exposes this result for the source's spin-one-half reference. These are exact statements within a constant-drive segment, not a rotating-wave error bound or an exact replacement of the experimental field.</p>
+        <p>The cited 1937 source uses the reciprocal frequency ratio nu/f. <code>the_two_printed_frequency_ratio_conventions_agree_only_at_resonance</code> keeps that convention distinct from the 1939 prose's f/nu. The formalization neither silently repairs the printed equation nor promotes the weak near-resonance approximation to an exact result. The certified dynamics route retains the concrete pulse through <code>certified_resonance_route_retains_actual_coherent_pulse</code>.</p>
+
+        <h3>Auxiliary probability and actual higher-spin transitions</h3>
+        <p><code>MagneticSublevels</code> supplies actual finite sublevels and moment projections. The auxiliary spin-half system has the target gyromagnetic ratio, not its magnetic moment. The Li-7 interpretation identifies the source states with J=3/2 sublevels and connects its selected transition to an entry of the full matrix. These are physical interpretation hypotheses with explicit content; the matrix is not an assigned detector response.</p>
+        <div class="equation" id="eq-rabi-magnetic-sublevels">
+          N=2J; i,j in {0,...,N}; m_i=J-i; mu_i=(mu/J)m_i.<br>
+          J_aux=1/2; mu_aux=mu/(2J); mu_aux/J_aux=mu/J.<br>
+          A nonzero moment distinguishes every magnetic sublevel.<br>
+          The selected Li-7 matrix has N=3, not two target states.
+        </div>
+        <div class="equation" id="eq-rabi-majorana-kernel">
+          F_ij=(N-i)! i! (N-j)! j!; e_nu=2nu+i-j.<br>
+          D_nu=nu! (nu+i-j)! (N-i-nu)! (j-nu)!.<br>
+          Admissible terms satisfy j&lt;=nu+i&lt;=N and nu&lt;=j.<br>
+          P_ij=F_ij [sum_nu (-1)^nu c^(N-e_nu) s^e_nu / D_nu]^2.<br>
+          c=sqrt(1-p_aux); s=sqrt(p_aux); 0&lt;=p_aux&lt;=1.<br>
+          Every probability is nonnegative; rows sum to one for N=1,2,3.<br>
+          The polynomial is continuous, including c=0; its tangent form requires c!=0.
+        </div>
+        <p>The reconstruction follows the original Majorana four-factorial expression. Rabi 1939 equation (3) omits the factorial on (nu-m+m'); Rabi 1937 equation (17) instead changes the third factorial to (J-m-nu)!. Separate literal diagnostics retain these differences: the former is undefined on the extremal test, and the latter fails a spin-half transition comparison under a finite-support reading. This is not an author-approved erratum. General-spin row normalization remains an explicit external mathematical obligation; all entries and row sums for the three source nuclear spins are proved.</p>
+        <div class="logic-note"><h3>Calculation is not representation</h3><p><code>larmor_relation_does_not_supply_transition_calculation</code> keeps the Larmor relation distinct from a driven-transition calculation. <code>calculated_probability_does_not_supply_transition_representation</code> keeps a computed probability distinct from the claim that it represents the physical transition. <code>named_resonance_outputs_do_not_supply_equations_one_and_two</code> retains positive fields/frequencies, an admissible probability, and positive detuning while falsifying the two printed equalities.</p></div>
+      </section>
+
+      <section id="readout">
+        <div class="section-head"><span class="section-number">03</span><h2>Actual beam transport connects a projection change to detector loss</h2></div>
+        <p class="lead">The readout uses one constant-gradient paraxial apparatus and one beam measure. The two deflecting gradients have opposite signs; the magnetic fields themselves need not point in opposite directions. The chosen ray passes through an ideal point collimating slit before entering the second magnet.</p>
+        <p>The free drifts and magnet maps compose actual transverse position and slope. Their derivatives satisfy the constant-curvature equations. Here l_0 is the source drift, l_A and l_B are magnet lengths, l_1 and l_2 border the slit, and l_3 is the final detector drift. Positive mass and longitudinal speed, ordered nonnegative drifts, and positive magnet lengths are explicit.</p>
+        <div class="equation" id="eq-rabi-ray-transport">
+          Drift_L(z,theta)=(z+L theta,theta).<br>
+          Magnet_(L,k)(z,theta)=(z+L theta+k L^2/2,theta+k L).<br>
+          k_A=mu_before g_A/(m v^2); k_B=-mu_after g_B/(m v^2).<br>
+          The selected initial slope passes through the collimating slit.
+        </div>
+        <div class="equation" id="eq-rabi-deflection">
+          S=l_0+l_A+l_1; T=l_2+l_B+l_3.<br>
+          G_A=l_A(2l_0+l_A)T/S; G_B=l_B(l_B+2l_3).<br>
+          z_D=mu_before g_A G_A/(2m v^2)-mu_after g_B G_B/(2m v^2).<br>
+          If g_A G_A=g_B G_B, z_D=(mu_before-mu_after)g_A G_A/(2m v^2).<br>
+          These G factors are a constant-gradient, point-source/slit reconstruction of the printed deflections.
+        </div>
+        <p><code>composed_ray_transport_has_the_printed_detector_deflection</code> derives the two deflections from that transport. <code>matched_fields_refocus_exactly_the_unchanged_projection</code> proves exact return to the reference point precisely when the two projections agree. This uses the weighted products g_A G_A and g_B G_B, not equality of the gradients alone. Finite source width, slit width, fringe fields, nonparaxial motion, and numerical accuracy of the idealization are not established by this reconstruction.</p>
+        <h3>Total molecular force and the nuclear-only reduction</h3>
+        <p>The projections in the deflection formulas are total molecular branch projections. The same spectator energy that cancels in a nuclear transition frequency can contribute to force. The new joint-state model uses the very same spectrum as the high-field precision argument, but requires separate force and transport controls. The derivative-force correspondence is an explicit adiabatic input inside the chosen constant-gradient paraxial approximation.</p>
+        <div class="equation" id="eq-rabi-molecular-force">
+          E_i,s(B)=-h gamma B m_i+E_s(B)+V_i,s(B).<br>
+          mu_A(i,s)=h gamma m_i-E'_s(B_A)-V'_i,s(B_A).<br>
+          mu_B(j,t)=h gamma m_j-E'_t(B_B)-V'_j,t(B_B).<br>
+          Adiabatic force law: F_A=mu_A g_A; F_B=-mu_B g_B.<br>
+          The force-derived ray uses mu_before=F_A/g_A and mu_after=-F_B/g_B.<br>
+          Accurate nuclear energy gaps alone do not identify these total forces.
+          <span class="condition"><code>AdiabaticForceAt</code> · <code>the_spectral_calculations_determine_both_actual_forces</code></span>
+        </div>
+        <div class="equation" id="eq-rabi-joint-population-readout">
+          At each v,i: w_s is a spectator PMF and K_(j,t|i,s) is a joint outgoing PMF.<br>
+          The discrete spectator support need not be finite; 0&lt;=eta_i,s&lt;=1.<br>
+          I_0^mol=integral sum_i rho_i sum_s w_s eta_i,s A_(i,s;i,s) dnu(v).<br>
+          I_R^mol=integral sum_i rho_i sum_s w_s eta_i,s sum_(j,t) K_(j,t|i,s) A_(i,s;j,t) dnu(v).<br>
+          Spectator-dependent preparation, joint transitions, and aperture acceptance are averaged separately.<br>
+          Conditional expectations and the outer speed integrals have explicit integrability results.
+          <span class="condition">incoherent joint preparation · <code>ConditionalExpectationsDefinedAt</code></span>
+        </div>
+        <div class="equation" id="eq-rabi-molecular-reduction">
+          Match g_A G_A=g_B G_B and the nuclear scale mu=J h gamma.<br>
+          In the selected secular model V'_A=V'_B=0; baseline spectator slopes agree.<br>
+          On populated outgoing support, E'_s(B_A)=E'_t(B_B).<br>
+          For every populated spectator branch, sum_t K_(j,t|i,s)=P_ij.<br>
+          Calculate eta_i=sum_s w_s eta_i,s from the actual prepared beam.<br>
+          Then z_D^mol=z_D^nuc on controlled channels and I_0^mol=I_0, I_R^mol=I_R.<br>
+          These are required readout inputs, not consequences of a high-field moment-error bound.
+          <span class="condition"><code>EstablishedMolecularBeamReduction</code> · <code>JointReadoutCalculationAt</code></span>
+        </div>
+        <p>The reduction preserves a spectator's contribution to the entrance-slit selection. It cancels that contribution only in the matched detector endpoint under the stated conditions. The nuclear marginal must be calculated for each populated spectator branch: averaging an auxiliary probability before applying a higher-spin kernel is not justified. A physical-interpretation input identifies the selected molecular model, and the measured mean signals are calibrated to that model before the nuclear-only formulas are used.</p>
+        <div class="equation" id="eq-rabi-force-error-margin">
+          C(v)=g_A G_A/(2m v^2)&gt;0.<br>
+          Delta=E'_s(B_A)+V'_i,s(B_A)-E'_t(B_B)-V'_j,t(B_B).<br>
+          z_D^mol-z_D^nuc=-C(v) Delta; |Delta|&lt;=d implies |z_D^mol-z_D^nuc|&lt;=C(v)d.<br>
+          If |z_D^nuc|+C(v)d&lt;=w, the molecular ray is accepted.<br>
+          If w+C(v)d&lt;|z_D^nuc|, the molecular ray is rejected.<br>
+          No unchanged-aperture conclusion follows inside the unresolved boundary band.<br>
+          This is a force-slope budget, not a frequency-gap budget or a bound on fringe-field errors.
+          <span class="condition"><code>a_force_error_budget_preserves_aperture_decisions_only_with_a_margin</code></span>
+        </div>
+        <div class="equation" id="eq-rabi-force-controls">
+          Constructed J=1 target and spin-half spectator: nu_n=B, nu_s=2B.<br>
+          Deleting spectator energy preserves the nuclear gaps but changes total force.<br>
+          The separate spectator-resonant pulse U=I_3 tensor (-i sigma_x) is unitary and supplies the actual joint Born kernel.<br>
+          It leaves the nucleus unchanged while S_0=1 and S_R=0; the bare nuclear model gives both means 1.<br>
+          A conserved spectator has the same matched endpoint but initial slopes -1/2 and 0 for molecular and bare rays.<br>
+          A source-direction window [-3/4,1/4] transmits one of two equally populated spectator branches: mean eta=1/2, not 1.<br>
+          In a mismatched apparatus, zero mean spectator projection coexists with mean acceptance 0 and bare-ray acceptance 1.<br>
+          The spectator-resonant drive is not the source's selected nuclear-resonant drive; these are constructed diagnostics.
+        </div>
+        <div class="equation" id="eq-rabi-independent-force-readout">
+          Independent joint client: J=3/2, h=2, gamma=1/2, mu=3/2; mass=2 and v=2.<br>
+          G_A=G_B=5; g_A=g_B=2; w=1/2; B_A=5000 and B_B=7000.<br>
+          Three spectator weights are (1/2,1/3,1/6), with transmissions (1,1/2,0); mean eta=2/3.<br>
+          An actual auxiliary pulse has p_aux=1/4; the populated extremal nuclear row is (27/64,27/64,9/64,1/64).<br>
+          The aperture accepts only unchanged nuclear sublevels; I_0=2/3 and I_R=9/32.<br>
+          Gain 6 and background 2 give S_0=6 and S_R=59/16 for the full joint molecular model.<br>
+          Readings 6 and 59/16 with separate errors 1/10 resolve some populated nuclear reorientation.<br>
+          Fresh data exercise the force and joint-state APIs without importing production countermodels.
+        </div>
+        <p>The sixteen-theorem RabiForceClient constructs this spin-three-half beam with three spectator states and nonuniform slit transmission. It checks the auxiliary effective generator, all nuclear transition rows, actual spectral forces, conditional joint probabilities, and resolved readout. It does not provide a microscopic LiF Hamiltonian, a full laboratory propagator, arbitrary incoming quantum coherences, or a validated error budget for the apparatus approximation.</p>
+        <p>After this reduction, the nuclear-only detector formulas below use finite half-width w and the same finite speed measure nu on both branches. At each speed, rho_i are normalized nonnegative initial sublevel populations and eta_i are the calculated effective transmission factors. Every final sublevel has its computed probability P_ij and ray acceptance A_ij. The same field history and interaction length set the auxiliary pulse time L/v, and a physical interpretation identifies the entire target matrix. The integrals predict mean fluxes, not individual counts.</p>
+        <div class="equation" id="eq-rabi-aperture-and-counts">
+          rho_i(v)&gt;=0; sum_i rho_i(v)=1; 0&lt;=eta_i(v)&lt;=1.<br>
+          A_ij(v)=1_{|z_D(v,i,j)|&lt;=w}; P_ij(v)=Majorana_N(p_aux(L/v);i,j).<br>
+          I_0=integral sum_i rho_i eta_i A_ii dnu(v).<br>
+          I_R=integral sum_i rho_i eta_i sum_j P_ij A_ij dnu(v).<br>
+          Matched fields give A_ii=1; normalized rows give sum_j P_ij=1.<br>
+          I_0-I_R=integral sum_i rho_i eta_i sum_j P_ij(1-A_ij) dnu(v).
+        </div>
+        <p><code>the_actual_signal_loss_sums_over_all_initial_and_final_sublevels</code> derives the loss identity using the same populations and matrix as the forward readout. A changed projection can still hit the aperture. Strict loss requires positive measure of speeds having a populated, transmitted, positive-probability rejected channel; existence of a hypothetical channel is insufficient.</p>
+        <div class="equation conclusion" id="eq-readout">
+          nu{v: exists i,j with rho_i&gt;0, eta_i&gt;0, P_ij&gt;0, |z_D(v,i,j)|&gt;w}&gt;0 implies I_R&lt;I_0.<br>
+          S_0=g I_0+b_0; S_R=g I_R+b_R.<br>
+          With g&gt;0 and b_R=b_0, the same beam loss gives S_R&lt;S_0.<br>
+          A controlled drop excludes: for almost every v, rho_i P_ij=0 for every i!=j.<br>
+          This indicates some populated reorientation, not one identified pair.<br>
+          Locating a minimum in the field scan remains a separate observational step.
+        </div>
+        <p><code>a_populated_resolved_multiplet_lowers_the_controlled_signal</code> derives both mean inequalities. <code>a_controlled_multiplet_signal_drop_requires_populated_reorientation</code> supplies the qualified inverse inference. The original fixed-frequency scan avoids a frequency-dependent amplifier offset; this does not eliminate every possible background change.</p>
+        <div class="equation" id="eq-rabi-mean-and-observed">
+          I_0 and I_R are mean fluxes; S_0 and S_R are mean signals, not individual readings.<br>
+          eps_0&gt;=0; eps_R&gt;=0; |Y_0-S_0|&lt;=eps_0; |Y_R-S_R|&lt;=eps_R.<br>
+          eps_0+eps_R&lt;S_0-S_R implies Y_R&lt;Y_0.<br>
+          eps_0+eps_R&lt;Y_0-Y_R implies S_R&lt;S_0.<br>
+          Under the multiplet and detector controls, resolved observed loss requires some populated reorientation.<br>
+          These are conditional deterministic bounds, not asserted statistical coverage.
+        </div>
+        <p><code>SignalObservation</code> separates readings from the molecule- and regime-indexed model means. <code>MultipletBeam.Data.ObservationAccurateAt</code> supplies the two absolute-error bounds for the full population model. The forward theorem needs a mean loss exceeding both errors; the inverse theorem needs resolved observed loss. Neither premise supplies an empirical error estimate or finite-shot sampling law. The same reading data remain usable by the older selected-channel diagnostic.</p>
+        <div class="equation" id="eq-rabi-baseline-law">
+          Normalized rho and eta_i(v)=eta_0&gt;0 almost everywhere give I_0=eta_0 I_ref.<br>
+          Normalized baseline speed averages equal the reference averages.<br>
+          Equality of normalized velocity laws does not imply I_0=I_ref.<br>
+          The 19/20 control is illustrative; the source reports about 95 percent, not an exact fraction.
+        </div>
+        <p>Velocity-independent transmission is a sufficient preparation condition, not a consequence of matched ray geometry or a claim inferred from the approximate reported recovery. The ideal eta_0=1 case and a nonperfect experimental baseline remain distinct. The actual driven distribution can also be velocity-selected even when the baseline distribution is preserved.</p>
+        <p>The retained selected-channel controls below test limited binary response models. They are not the main higher-spin beam model.</p>
+        <div class="equation" id="eq-rabi-readout-controls">
+          Equal gradient magnitudes do not compensate unequal geometric factors.<br>
+          With m=1, v=3, mu_before=1, mu_after=-1, g_A G_A=2, w=1/4: z_D=2/9, so the changed ray is accepted.<br>
+          At populated v=3 with P=1/2, I_0=I_R=1: positive transition probability alone gives no loss.<br>
+          A resolvable v=1 transition has no source weight in a beam supported only at v=3.<br>
+          For speeds 1 and 3 with P=1/2, I_0=2 and I_R=3/2; mean detected speeds are 2 and 7/3.<br>
+          Uniform eta=19/20 preserves the baseline velocity law while I_0=19/10 and I_ref=2.<br>
+          With P=0, unchanged beam mean intensities, and drifting background, S_0=3 and S_R=2.<br>
+          Equal zero transmission through the separate magnets need not imply g_A G_A=g_B G_B.<br>
+          S_0=2, S_R=3/2; Y_0=Y_R=7/4 with errors 1/4: mean loss need not order readings.<br>
+          With P=0 and controlled background, S_0=S_R=2; Y_0=21/10, Y_R=19/10 with errors 1/10: the observed drop is unresolved.
+        </div>
+        <div class="equation" id="eq-rabi-multiplet-controls">
+          For J=3/2 and p_aux=1/2, the extremal row is (1/8,3/8,3/8,1/8).<br>
+          The slow beam has unit baseline and loss 7/8, not p_aux=1/2 or full reversal 1/8.<br>
+          The same field history gives p_aux=1/2 at speeds 1 and 5; the fast aperture accepts every final sublevel.<br>
+          Different initial sublevels give the same detector loss but different selected-pair intensities.<br>
+          Mean signals 1 and 1/8 admit equal readings 9/16 with errors 7/16.<br>
+          A zero-pulse beam has both means 1 and no reorientation; readings 11/10 and 9/10 with errors 1/10 have an unresolved drop.
+        </div>
+        <p><code>BeamReadoutCalculation</code> supplies preparation, physical interpretation of the multiplet and velocity-resolved matrix, localized drive, integrability, uniform baseline transmission, responsive population, and calibration to the joint molecular mean signals. Its explicit molecular force setup and calculation are required by the source route. It does not supply the desired loss. Distinct nuclear projection values and the molecular reduction are derived before the detector inference. The shared spectroscopy adapter still describes a selected transition probability, but its detector condition indicates some multiplet reorientation, not equality of signal loss with that pair's probability.</p>
+        <div class="equation" id="eq-rabi-independent-multiplet">
+          Independent client: J=3/2, mu=3/2, mass=2; G_A=4, G_B=3; g_A=3, g_B=4; w=1/5.<br>
+          Speed weights are 1 at v=1 and 2 at v=5; rho=(2/3,1/3,0,0); eta=3/4.<br>
+          One length L=5/6 computes p_aux(v)=sin(5pi/(6v))^2, equal to 1/4 at both speeds.<br>
+          The slow aperture accepts only i=j; the fast aperture accepts |j-i|&lt;=1.<br>
+          Driven densities are 57/256 and 163/256; I_ref=3, I_0=9/4, I_R=383/256; loss=193/256.<br>
+          Gain 2 and background 5 give S_0=19/2 and S_R=1023/128.<br>
+          Readings 47/5 and 81/10 with errors 1/8 resolve some populated reorientation.<br>
+          This constructed client imports no production countermodel and is not historical data.
+        </div>
+        <p>The independent RabiMultipletClient checks these values using public paper-local APIs. It supplements the retained twenty-theorem binary client rather than relabeling it as higher-spin dynamics. Neither is a new primary-paper benchmark or an additional external-consumer package.</p>
+      </section>
+
+      <section id="observation">
+        <div class="section-head"><span class="section-number">04</span><h2>Alignment, calibration, and a field scan turn the readout mechanism into observations</h2></div>
+        <p class="lead">The observation route adds an operational measurement setup: the resonance procedure measures the Li-7 moment quantity in LiCl; the apparatus implements the procedure and is accessible to the selected agent; and the agent performs it. The apparatus is aligned, equal separate weakening of the two gradient fields is satisfied, and a refocused baseline is established.</p>
+
+        <div class="equation" id="eq-operational">
+          procedure measures quantity + apparatus implements procedure
+          + agent can access apparatus + agent performs procedure
+          <br>
+          → operational accessibility + measurement performed.
+          <span class="condition"><code>apparatus_and_performance_realize_operational_measurement</code></span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>The supplied observational calculation holds the radiofrequency fixed while scanning the homogeneous field, calibrates frequency and field, keeps the frequency stable through the Li-7 primary curve, and requires field reproducibility. It then records minima and curves for Li-6 and Li-7 in LiCl and F-19 in NaF.</p>
+
+        <div class="equation conclusion" id="eq-observation">
+          established readout + operational setup + alignment + baseline
+          <br>
+          + fixed-frequency field scan + frequency/field calibration
+          → calibrated Li-6, Li-7, and F-19 minima and resonance curves.
+          <span class="condition"><code>CalibrationAndObservationCalculation</code> · <code>aligned_apparatus_and_calibrations_establish_observed_resonances</code>; journal pp. 530–533</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p><code>li7_moment_operational_access_exposes_foundation_relation</code> identifies the accessibility claim with the exact access context. Actual performance is supplied separately by the operational setup and the performance context. The paper carries no generic observer-independent existence relation.</p>
+      </section>
+
+      <section id="moments">
+        <div class="section-head"><span class="section-number">05</span><h2>Constant ratios and recurrence across molecules support isotope assignment and moment extraction</h2></div>
+        <p class="lead">The inference setup supplements the three primary observations with confirming minima: Li-6 in Li<sub>2</sub>, Li-7 in LiF, and F-19 in LiF. It also supplies the frequency-to-field ratio attached to each primary observation.</p>
+
+        <p>The deferred inference calculation establishes that all three ratios remain constant under field variation. For Li-7, the constant ratio identifies nuclear reorientation and excludes a molecular transition. The same nuclear ratio recurs across the primary and confirming molecular carriers for all three nuclei. Abundance and intensity support the Li-7 assignment, while a definite assignment for each isotope requires two molecules. The calculation then assigns all observations, computes g factors from the ratios, uses known spins, computes the moments, and retains them as calibrated estimates.</p>
+
+        <div class="equation" id="eq-moment-formula">
+          g = (4π/(e/Mc))(f/H) = 1.3122×10<sup>-3</sup>(f/H),
+          <br>
+          μ = gi,
+          <br>
+          Table II: (g, i, μ)<sub>Li-6</sub> = (0.820, 1, 0.820),
+          (g, i, μ)<sub>Li-7</sub> = (2.167, 3/2, 3.250),
+          (g, i, μ)<sub>F-19</sub> = (5.243, 1/2, 2.622).
+          <span class="condition">journal p. 533 and p. 534 Table II · <code>NuclearMomentExtractionSourceFormulaAt</code> · displayed decimals retained at three-decimal resolution, not asserted as false exact products</span>
+          <span class="eqno">(R3)</span>
+        </div>
+
+        <p>The source graph stores this retained formula as atom <code>nuclearMomentFormula</code>, claim <code>momentFormula</code>, and step <code>retainNuclearMomentFormula</code>. <code>moment_route_exposes_ratio_g_factor_and_moment_formula</code> checks that the step consumes the selected moment setup and calculation, while <code>moment_route_recovers_ratio_g_factor_and_moment_source_formula</code> reconstructs the formula from those checked premises. Within the value-level readout, <code>li7_moment_uses_known_three_halves_spin</code> recovers the exact Li-7 relation before the three-decimal display is applied.</p>
+
+        <div class="equation conclusion" id="eq-moments">
+          constant f/H under variation + same ratio across molecular carriers
+          + abundance/intensity evidence + two-carrier requirement
+          <br>
+          → nuclear assignment → g factor + known spin → represented moment estimate,
+          <br>
+          Table II displays the magnitudes 0.820 (Li-6), 3.250 (Li-7),
+          and 2.622 (F-19) nuclear magnetons, not exact physical values.
+          <span class="condition">values and dependency chain encoded by <code>NuclearMomentInferenceCalculation</code> and its source map · <code>nuclear_moment_inference_calculation_retains_ratio_g_factor_and_moment_formula</code> · <code>cross_molecule_resonances_and_known_spins_establish_nuclear_moments</code></span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>The theorem <code>established_nuclear_moments_retain_li7_assignment_and_calculated_estimate</code> extracts two facts needed downstream: the Li-7 observation is assigned to the Li-7 nucleus, and the Li-7 moment estimate has been calculated from its g factor and known spin.</p>
+
+        <h3>A calculated moment becomes a recorded estimate</h3>
+        <p>The Li-7 representation route requires an accepted primary observation, an admissible moment formula, and a formula calculation assigning the selected moment. The observation, nuclear assignment, formula, and represented value form a concrete value-bearing instance; the performed detector record supplies the operational record link. This proves a represented estimate, not exact physical possession. The source does not supply a universal exact assignment-soundness law.</p>
+
+        <div class="equation conclusion" id="eq-representation">
+          accepted Li-7 observation + nuclear assignment
+          + admissible calculated formula + performed detector record
+          <br>
+          → value-bearing assigned representation + recorded moment estimate.
+          <span class="condition"><code>calculated_li7_moment_realizes_assigned_quantity_representation</code> · <code>calibrated_record_and_representation_record_li7_estimate</code></span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p><code>complete_result_does_not_depend_on_exact_moment_possession</code> proves that the complete source result is unchanged when the independent exact-moment relation changes. <code>recorded_estimate_allows_a_distinct_physical_moment</code> retains an actual recorded estimate and an inhabited different physical value while rejecting exact-value establishment. It does not assert that an arbitrary alternative satisfies every separately supplied dynamics or calibration model. The optional <code>recorded_li7_estimate_and_faithfulness_establish_exact_value</code> requires a separate soundness premise.</p>
+
+        <div class="logic-note"><h3>Absolute calibration versus relative precision</h3><p>The actual and calibrated fields enter the same Larmor conversion differently: the inferred moment is the physical moment multiplied by H<sub>actual</sub>/H<sub>calibrated</sub>. A common scale cancels in a ratio but not in either absolute value. <code>FieldCalibration</code> checks this implication and three inhabited failures: a source-sized common error preserves the estimates while changing the actual moments; internal ratio agreement does not control the absolute standard; and two bounded but unequal scale errors fail to cancel.</p><p><code>ReportedMomentPrecisionAt</code> retains the nominal 0.5% absolute and 0.1% relative assessments. These are not certified hard bounds or statistical coverage. The calibration countermodels isolate one error source; they do not assert that frequency, line-center, field-shape or reproducibility errors vanish experimentally. The actual extracted source values enter <code>the_source_moment_estimates_allow_an_absolute_scale_ambiguity</code>, while the molecular dynamics use an independently interpreted physical moment rather than the estimated central value.</p></div>
+
+        <p><code>one_molecule_minimum_does_not_supply_definite_isotope_assignment</code>, <code>named_nuclear_moment_calculation_does_not_supply_ratio_g_factor_and_moment_formula</code>, and <code>mathematical_assignment_does_not_supply_physical_moment</code> make the assignment, formula, and physical-value boundaries explicit. The formula countermodel retains positive moment magnitudes and exact <code>moment = g × spin</code> relations while falsifying the independent frequency-field conversion and Table-II spin/display readout.</p>
+      </section>
+
+      <section id="precision">
+        <div class="section-head"><span class="section-number">06</span><h2>Precision is conditional, detailed line shape is open, and the method has two built-in limits</h2></div>
+        <h3>Electronic sector, molecular spectrum, and moment error</h3>
+        <p>The molecular high-field argument on original p. 529 now enters the precision route through separate setup and interaction-calculation claims. A nonempty electronic sector is specified by its actual projector and moment operator, not a term label. The effective molecular spectrum has an explicit physical-interpretation premise. Its h, spin, signed moment, and field agree with the selected Li-7 readout.</p>
+        <div class="equation" id="eq-rabi-electronic-sector">
+          P^dagger=P; P^2=P; P!=0; mu_e^dagger=mu_e; P mu_e P=0.<br>
+          First-order neutrality is a restriction to a nonempty electronic sector.<br>
+          It does not imply mu_e P=0: coupling to other sectors may remain.
+          <span class="condition"><code>ElectronicSector.FirstOrderNeutralAt</code> · <code>a_nonempty_first_order_neutral_sector_retains_couplings_to_other_states</code></span>
+        </div>
+        <div class="equation" id="eq-rabi-molecular-spectrum">
+          N=2J; m_i=N/2-i; E_i,s(B)=-h gamma B m_i+E_s(B)+V_i,s(B).<br>
+          nu_i,s=gamma B+(V_(i+1),s-V_i,s)/h; positive frequency=|nu_i,s|.<br>
+          Adjacent sublevels have unit spacing; the same spectator energy cancels.<br>
+          h&gt;0, B&gt;0, N&gt;0, gamma!=0; |V_(i+1),s-V_i,s|&lt;=h D for every branch and spectator.<br>
+          mu=(N/2)h|gamma|; mu_hat=(N/2)h|nu_i,s|/B.<br>
+          |mu_hat-mu|/mu&lt;=D/(|gamma|B)&lt;epsilon when B&gt;D/(|gamma|epsilon), epsilon&gt;0.<br>
+          This controls individual spectral moment estimates, not a measured line minimum or a pulse probability.
+          <span class="condition"><code>MolecularHighFieldSetup</code> · <code>MolecularInteractionCalculation</code> · <code>molecular_regime_and_interaction_control_establish_relative_moment_precision</code></span>
+        </div>
+        <div class="equation" id="eq-rabi-valid-field-family">
+          Uniform gap control for every valid B, plus: for every threshold R there is a valid B&gt;R.<br>
+          Together these imply: for every epsilon&gt;0 there is a valid field with relative moment error&lt;epsilon.<br>
+          A result at one high field does not supply unbounded valid-field access.<br>
+          Constructed bounded regime: 0&lt;B&lt;=1000; relative error=4/B.<br>
+          At B=1000 it meets tolerance 1/200, but no valid field meets tolerance 1/251.
+          <span class="condition"><code>a_uniform_interaction_bound_and_unbounded_valid_fields_allow_any_relative_precision</code> · <code>selected_high_field_precision_does_not_supply_arbitrary_precision_in_the_valid_regime</code></span>
+        </div>
+        <div class="equation" id="eq-rabi-molecular-pulse-boundary">
+          Constructed effective model: h=2pi, J=1/2, gamma=1/(2pi), V=-4m; angular resonance=B+4.<br>
+          The inferred relative moment error is 4/B, arbitrarily small at sufficiently large B.<br>
+          Driving at angular frequency B with Rabi rate 3 for time pi gives P_shifted=9/25.<br>
+          Deleting the interaction gives P_ideal=1; their difference remains 16/25.<br>
+          Both selected rotating-frame generators have checked Schrodinger solutions.<br>
+          Small relative moment error does not imply accurate unshifted-pulse prediction.
+          <span class="condition"><code>arbitrarily_small_relative_carrier_shift_does_not_control_transition_probability</code> · constructed model, not historical data or exact laboratory evolution</span>
+        </div>
+        <div class="equation" id="eq-rabi-independent-molecular-regime">
+          Independent client: J=3/2, h=3, gamma=2; a spin-1 spectator; V=-6 m_n m_s+m_n^2.<br>
+          The nine adjacent interaction gaps have magnitude at most 8; frequency budget D=8/3.<br>
+          A rank-two electronic projector has P mu_e P=0 but mu_e P!=0.<br>
+          At B=1000 within 0&lt;B&lt;2000, every relative moment error is below 1/700.<br>
+          A selected inferred moment is 2253/250 instead of 9, with relative error 1/750.<br>
+          These are computed from fresh data through the public molecular API, not imported countermodel witnesses.
+        </div>
+        <p>RabiMolecularClient supplies independent spectator, interaction, and electronic-sector data. Its twelve checked theorems exercise the actual gap, regime, and moment inference. The conditional force and joint-state reduction above does not supply microscopic validity of this spectrum, quantitative laboratory pulse-error control, or the observed curve minimum.</p>
+
+        <p class="lead">The reported 0.5 percent absolute and 0.1 percent relative precision are distinct from the tentative 0.2 or 0.3 percent line-shift assessment. Relative precision assumes that unmodeled broadening does not shift the minimum asymmetrically. Separately, the roughly 1 percent half-widths and symmetric appearance motivate the authors&#39; judgment that a larger displacement seems unlikely. No numerical probability or certified physical bound follows.</p>
+
+        <div class="equation" id="eq-precision">
+          reported absolute precision (0.5%) + relative precision (0.1%)
+          + the stated no-asymmetric-broadening assumption
+          + separate tentative line-shift assessment (0.2-0.3%)
+          <br>
+          → scoped precision assessment, not a certified line-center bound.
+          <span class="condition"><code>PrecisionCalculationAssessment</code> · reported approximation plus tentative support</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="logic-note"><h3>Symmetry does not fix the line center</h3><p><code>LineMinimumProfile</code> supplies a diagnostic dip with a positive 1 percent half-width, nonnegative signal, and a unique minimum displaced by 0.4 percent. Its signal is symmetric about that minimum and reaches half-depth one half-width away. These physical properties do not imply displacement below 0.3 percent. This is not a historical fit or a refutation of the authors&#39; tentative judgment; it blocks treating width and symmetry alone as a deductive bound.</p><p>The paper adapter separately uses <code>EvidentialStatusContext</code> for the supported judgment and <code>EstablishmentStatusContext</code> for the actual shift inequality. Changing the independent shift leaves the complete source result unchanged. No arbitrary shift is asserted to solve the separately supplied molecular dynamics.</p></div>
+
+        <p>The line-shape scope contains a negation and a deferral: the simple model does not describe the detailed Li-7 line shape, and the required interaction analysis is deferred. Separately, the pure oscillating field is insensitive to moment sign. The selected angular momentum is known input, while the procedure does not measure it.</p>
+
+        <p><code>established_precision_realizes_open_scoped_uncertainty_assessment</code> classifies absolute calibration and relative reproducibility as distinct assessed sources. It proves stability only in that selected scope and retains detailed line-shape interactions as a relevant unquantified source, so the precision result is explicitly nonexhaustive.</p>
+
+        <div class="equation conclusion" id="eq-scope">
+          recorded moment estimates + qualified precision assessment
+          + molecular high-field moment bound
+          + open detailed-line-shape scope
+          + sign and angular-momentum limitations
+          → established precision scope with all qualifications retained.
+          <span class="condition"><code>established_moments_and_qualifications_retain_precision_scope</code> · <code>precision_scope_retains_open_line_shape_and_method_limitations</code></span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p><code>pure_oscillating_field_does_not_determine_moment_sign</code>, <code>relative_precision_does_not_supply_absolute_calibration</code>, and <code>resonance_location_does_not_supply_detailed_line_shape</code> prohibit three familiar overreadings.</p>
+      </section>
+
+      <section id="discussion">
+        <div class="section-head"><span class="section-number">07</span><h2>The direct–hyperfine discrepancy produces alternatives, not a selected explanation</h2></div>
+        <p class="lead">The paper-local comparison takes the direct lithium-isotope moment ratio and a hyperfine-derived ratio, compares them, and records a discrepancy. Two distinct interpretations are then proposed: a physical effect or an experimental error.</p>
+
+        <p>The unresolved-comparison scope explicitly negates unique selection of either alternative and requires further work. In a separate model comparison, the alpha-particle model is judged more satisfactory, but its improvement is not known to be nonaccidental; other differences among theories remain within claimed accuracy.</p>
+
+        <div class="equation conclusion" id="eq-discussion">
+          direct and hyperfine-based ratios compared + discrepancy observed
+          → {physical effect, experimental error} proposed as distinct alternatives,
+          <br>
+          but neither uniquely selected + further work required;
+          <br>
+          alpha-particle model more satisfactory,
+          but nonaccidental improvement not established.
+          <span class="condition"><code>comparison_retains_open_physical_and_error_alternatives</code> · evidence, interpretation, and open obligation remain distinct</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <p><code>lithium_discrepancy_open_alternatives_expose_foundation_status</code> realizes the pair as an open-alternative relation. <code>qualified_discussion_retains_open_and_model_comparison_scope</code> preserves both the open comparison and qualified model assessment, while <code>qualified_discussion_separates_interpretation_from_open_obligation</code> extracts their distinct statuses. The countermodel <code>two_discrepancy_explanations_do_not_select_one</code> blocks explanatory overclaim.</p>
+      </section>
+
+      <section id="synthesis">
+        <div class="section-head"><span class="section-number">08</span><h2>The complete result preserves eight conclusions and realizes a grounded shared spectroscopy route</h2></div>
+        <p class="lead">The complete conclusion is not merely “moments were measured.” It is the conjunction of established resonance dynamics, beam readout, calibrated observation, nuclear moment estimates, assigned Li-7 representation, recorded estimate, qualified precision scope, and qualified discussion.</p>
+
+        <div class="equation conclusion" id="eq-complete">
+          dynamics + readout + calibrated observation + nuclear moments
+          + assigned Li-7 representation + recorded estimate + precision scope + qualified discussion
+          → complete scoped Rabi conclusion.
+          <span class="condition"><code>all_routes_establish_complete_rabi_conclusion</code> · <code>CompleteRabiConclusion</code></span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <h3>Controlled experimental inference</h3>
+        <p>The theorem <code>calibrated_resonance_realizes_controlled_experimental_detection</code> maps the paired frequency and field calibrations, observed Li-7 minimum, strong-field suppression of uncontrolled path transitions, detector interpretation, and magnetic-projection-changing transition into the neutral experimental-inference paradigm. The observed minimum, its physical interpretation, and detection of the selected transition remain separate propositions.</p>
+
+        <h3>Shared resonant-transition spectroscopy</h3>
+        <p>The primary Lean file then maps the paper-local result into a reusable spectroscopy framework. The selected shared model consists of LiCl, the two magnetic states, the oscillating drive and its frequency, the Larmor frequency, transition probability, detector minimum, Li-7 moment, and selected regime. <code>resonance_dynamics_setup_realizes_shared_selected_transition_setup</code> maps the distinct states and applied weak perpendicular drive into the shared pre-output setup. The adapter preserves the paper semantics and consumes each shared predecessor in order: the shared controlled setup is replayed through the retained resonance-dynamics calculation; the shared driven transition is replayed through retained gradient-readout and calibrated-observation calculations; and the shared located readout supplies the Li-7 minimum and Larmor relation used by quantity extraction. The output-led result stores the realized chain and reconstructs its calculation route.</p>
+        <p><code>rabi_spectroscopy_stages_make_shared_route_applicable</code> is the narrow stage adapter used by the legacy complete-result wrapper. The source-sensitive theorem <code>single_region_refocusing_realizes_source_structural_spectroscopy_explanation</code> starts earlier: raw weak-drive, gradient-refocusing, calibration, cross-molecule assignment, and Li-7 formula conditions construct every established stage internally. It retains <code>singleRegionGradientRefocusingAndCrossMoleculeMomentExtraction</code> and does not accept <code>CompleteRabiConclusion</code> or an established shared spectroscopy endpoint.</p>
+
+        <div class="equation" id="eq-shared">
+          complete paper-local result
+          → shared spectroscopy route applicable
+          → established direct nonvacuous resonant-transition spectroscopy.
+          <span class="condition"><code>resonant_transition_spectroscopy_model_retains_paper_semantics</code> · <code>resonance_dynamics_setup_realizes_shared_selected_transition_setup</code> · <code>complete_rabi_result_makes_shared_spectroscopy_route_applicable</code> · <code>complete_rabi_result_realizes_shared_resonant_spectroscopy</code> · <code>complete_rabi_result_exhibits_nonvacuous_shared_resonant_spectroscopy</code></span>
+          <span class="eqno">(12)</span>
+        </div>
+
+        <p>A second adapter relates the molecular-beam magnetic-resonance theory and the lithium-beam apparatus world to that same model. Grounding reuses the actual resonance-dynamics setup but consumes no Larmor, response, detector, or moment output. Combining that setup-bounded grounding with the established shared spectroscopy transfers every shared claim both to theory entailment and truth in the represented world.</p>
+
+        <div class="equation conclusion" id="eq-grounding">
+          established shared spectroscopy + theory/model/world grounding
+          → grounded shared spectroscopy
+          → every shared claim is transferred to theory and represented world.
+          <span class="condition"><code>rabi_spectroscopy_model_inputs_establish_theory_model_grounding</code> · <code>complete_rabi_result_establishes_grounded_shared_spectroscopy</code> · <code>grounded_rabi_spectroscopy_transfers_every_shared_claim</code></span>
+          <span class="eqno">(13)</span>
+        </div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Terms linked throughout the article resolve to these paper-local meanings.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-transition-setup" data-concept-definition><h3>Driven-transition setup</h3><p>Distinct magnetic states in LiCl, a Li-7 nucleus with angular momentum and moment, a known homogeneous field, and a weaker perpendicular oscillating field.</p><span class="source-anchor"><code>ResonanceDynamicsSetup</code></span></article>
+          <article class="concept-entry" id="concept-dynamics" data-concept-definition><h3>Resonant transition dynamics</h3><p>The supplied Larmor, transition, probability-representation, higher-spin, selectivity, decomposition, and sign-insensitivity results.</p><span class="source-anchor"><code>EstablishedResonanceDynamics</code></span></article>
+          <article class="concept-entry" id="concept-probability" data-concept-definition><h3>Represented transition probability</h3><p>A calculated weak-drive probability together with the separate proposition that it represents the selected physical state transition.</p><span class="source-anchor"><code>calculatedProbabilityRepresentsTransitionAt</code></span></article>
+          <article class="concept-entry" id="concept-refocusing" data-concept-definition><h3>Gradient-field refocusing</h3><p>Geometry-weighted opposite gradients refocus an unchanged projection to the reference point. A changed projection has nonzero displacement, but may still hit a finite detector.</p><span class="source-anchor"><code>EstablishedBeamResonanceReadout</code></span></article>
+          <article class="concept-entry" id="concept-minimum" data-concept-definition><h3>Mean detector loss and observed minimum</h3><p>Resolved populated transition weight lowers the controlled mean signal. Separate accurate readings must exceed their combined error budget to infer some multiplet reorientation, not a unique pair. Locating a field-scan minimum and assigning its isotope require further inputs.</p><span class="source-anchor"><code>detectorMinimumIndicatesSomeMultipletTransitionAt</code></span></article>
+          <article class="concept-entry" id="concept-calibration" data-concept-definition><h3>Calibrated observation</h3><p>An aligned apparatus, established baseline, fixed-frequency field scan, frequency and field calibration, stability, reproducibility, minima, and recorded curves.</p><span class="source-anchor"><code>EstablishedCalibratedResonanceObservation</code></span></article>
+          <article class="concept-entry" id="concept-operational" data-concept-definition><h3>Operational measurement</h3><p>A measuring procedure implemented by an accessible apparatus and actually performed by the selected agent; accessibility, performance, and existence remain distinct.</p><span class="source-anchor"><code>OperationalMeasurementSetup</code></span></article>
+          <article class="concept-entry" id="concept-assignment" data-concept-definition><h3>Cross-molecule isotope assignment</h3><p>Constant frequency-to-field ratios recur across carriers and are combined with abundance, intensity, and a two-molecule requirement to assign nuclei.</p><span class="source-anchor"><code>NuclearMomentInferenceCalculation</code></span></article>
+          <article class="concept-entry" id="concept-moment" data-concept-definition><h3>Established nuclear moments</h3><p>Assigned observations, the retained f/H-to-g conversion, known spins, exact g-times-spin calculation, finite-resolution Table II values, and calibrated moment estimates for Li-6, Li-7, and F-19.</p><span class="source-anchor"><code>EstablishedNuclearMoments</code></span></article>
+          <article class="concept-entry" id="concept-representation" data-concept-definition><h3>Assigned Li-7 representation</h3><p>The bridge from an accepted observation and admissible calculated formula to a performed, represented Li-7 estimate; exact physical possession remains independent.</p><span class="source-anchor"><code>AssignedLi7MomentRepresentation</code></span></article>
+          <article class="concept-entry" id="concept-precision" data-concept-definition><h3>Controlled precision assessment</h3><p>Absolute and relative uncertainty claims conditional on symmetric broadening and absence of an asymmetric minimum shift.</p><span class="source-anchor"><code>PrecisionCalculationAssessment</code></span></article>
+          <article class="concept-entry" id="concept-lineshape" data-concept-definition><h3>Open line-shape scope</h3><p>The explicit failure of the simple model to describe detailed shape and the deferral of interaction analysis.</p><span class="source-anchor"><code>LineShapeOpenScope</code></span></article>
+          <article class="concept-entry" id="concept-method" data-concept-definition><h3>Method limitations</h3><p>The procedure does not measure moment sign or angular momentum; angular momentum is supplied as known input.</p><span class="source-anchor"><code>MethodLimitationScope</code></span></article>
+          <article class="concept-entry" id="concept-alternatives" data-concept-definition><h3>Open discrepancy alternatives</h3><p>Physical effect and experimental error are distinct proposed interpretations, neither uniquely selected, with further work required.</p><span class="source-anchor"><code>LithiumDiscrepancyOpenAlternatives</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Grounded shared spectroscopy</h3><p>The adapter from the complete paper-local result to a direct nonvacuous reusable resonant-transition result and its explicit theory/model/world interpretation.</p><span class="source-anchor"><code>complete_rabi_result_establishes_grounded_shared_spectroscopy</code></span></article>
+          <article class="concept-entry" id="concept-complete" data-concept-definition><h3>Complete Rabi conclusion</h3><p>The eight-part conjunction of dynamics, readout, observation, moment estimates, assigned representation, recorded estimate, precision scope, and qualified discussion.</p><span class="source-anchor"><code>CompleteRabiConclusion</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route, claim, step, theorem, and non-implication inventory</h2></div>
+        <p>The source map declares six routes, twenty-five claims, and twenty-five sourced steps. Coverage assigns every atom proposition-valued paper-local semantics and certifies each route from its declared predecessor outputs plus explicit hypotheses, while every result and predecessor-bearing setup is rebuilt from its checked premise map.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependency</th><th>Output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Driven dynamics<br><code>resonantTransitionDynamics</code><br><code>larmorAndDrivenTransition</code></td><td>—</td><td>Equation (1)-(2) formula bundle and dynamics result</td><td><span class="status deferred">physical setup + deferred calculation + retained formula projection</span></td></tr>
+          <tr><td>Beam readout<br><code>beamRefocusingReadout</code><br><code>gradientRefocusingAndIntensityMinimum</code></td><td>Driven dynamics</td><td>Readout result</td><td><span class="status deferred">apparatus principles + deferred calculation</span></td></tr>
+          <tr><td>Calibrated observation<br><code>calibratedObservation</code><br><code>alignedCalibratedFieldScan</code></td><td>Beam readout</td><td>Observation result</td><td><span class="status deferred">operational setup + deferred evidence calculation</span></td></tr>
+          <tr><td>Isotope moments<br><code>isotopeMomentInference</code><br><code>crossMoleculeAssignmentAndMomentExtraction</code></td><td>Calibrated observation</td><td>Moments and Li-7 representation</td><td><span class="status deferred">cross-carrier inputs + deferred inference</span></td></tr>
+          <tr><td>Precision and method<br><code>precisionAndMethodScope</code><br><code>precisionLineShapeAndMethodLimits</code></td><td>Isotope moments</td><td>Precision scope</td><td><span class="status approximation">approximate + tentative + open and physical scope</span></td></tr>
+          <tr><td>Qualified discussion<br><code>qualifiedDiscussion</code><br><code>openComparisonWithHyperfineTheory</code></td><td>Precision and method</td><td>Discussion and complete conclusion</td><td><span class="status interpretation">evidence + interpretations + open obligation + logical synthesis</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Driven dynamics · <code>resonant_transition_dynamics_route_is_semantically_realized</code></summary><div><code>stateDynamicsSetup</code> and <code>supplyDynamicsCalculation</code> establish the independent inputs; <code>retainResonanceFormula</code> reconstructs both checked premises and exposes <code>dynamicsFormula</code>; <code>deriveDynamicsResult</code> then certifies the established dynamics.</div></details>
+        <details><summary>Beam readout · <code>beam_refocusing_readout_route_is_semantically_realized</code></summary><div><code>stateReadoutSetup</code> reconstructs established dynamics from its checked premise before adjoining the ordered-gradient apparatus facts; <code>supplyReadoutCalculation</code> stays independent, and <code>deriveReadoutResult</code> then consumes only the checked setup and calculation.</div></details>
+        <details><summary>Calibrated observation · <code>calibrated_observation_route_is_semantically_realized</code></summary><div><code>stateObservationSetup</code> reconstructs the readout result from its checked premise before adjoining operational, alignment, weakening, and baseline facts; <code>supplyObservationCalculation</code> stays independent, and <code>deriveObservationResult</code> then consumes only the checked setup and calculation.</div></details>
+        <details><summary>Isotope moments · <code>isotope_moment_inference_route_is_semantically_realized</code></summary><div><code>stateMomentSetup</code> and <code>stateRepresentationSetup</code> reconstruct their inherited observation and moment claims from checked premises. <code>supplyMomentCalculation</code> stays independent; <code>deriveMomentResult</code> consumes the checked moment setup and calculation; and <code>deriveRepresentationResult</code> uses <code>li7_formula_setup_establishes_representation_and_recorded_estimate</code> to produce both route outputs from the checked formula setup.</div></details>
+        <details><summary>Precision and method · <code>precision_and_method_scope_route_is_semantically_realized</code></summary><div><code>stateReportedPrecision</code> and <code>stateTentativeShiftAssessment</code> separately retain the reported approximation and author expectation. <code>statePrecisionAssessment</code> combines their exact checked premises; the later precision result inherits the tentative, open, and physical qualifications.</div></details>
+        <details><summary>Qualified discussion · <code>qualified_discussion_route_is_semantically_realized</code></summary><div><code>stateDirectComparison</code>, <code>stateAlternativeInterpretation</code>, <code>stateUnresolvedComparison</code>, and <code>stateModelComparison</code> remain independent local inputs. <code>deriveDiscussionResult</code> reconstructs precision and all four discussion inputs from its checked premise map. <code>composeCompleteConclusion</code> reconstructs all seven declared predecessor claims before producing the final conjunction.</div></details>
+
+        <h3>Core source-mapped claims</h3>
+        <table><thead><tr><th>Atom</th><th>Paper-local meaning</th><th>Role/status</th></tr></thead><tbody>
+          <tr><td><code>resonanceDynamicsSetup</code></td><td>Known-field weak transverse-drive problem</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>resonanceDynamicsCalculation</code></td><td>Larmor and transition calculation</td><td>Intermediate · deferred calculation</td></tr>
+          <tr><td><code>resonanceFormula</code></td><td>Value-level equations (1)-(2) for the selected Larmor and weak-drive readout</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>establishedResonanceDynamics</code></td><td>Selective transition dynamics and sign scope</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>beamReadoutSetup</code></td><td>Ordered matched-gradient apparatus</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>beamReadoutCalculation</code></td><td>Beam preparation, probability interpretation, integral domains, and calibration</td><td>Intermediate · explicit model inputs</td></tr>
+          <tr><td><code>establishedBeamResonanceReadout</code></td><td>Refocusing, baseline velocity law, and controlled mean detector loss</td><td>Main conclusion · checked deduction</td></tr>
+          <tr><td><code>calibratedObservationSetup</code></td><td>Operational, aligned, baseline apparatus</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>calibrationAndObservationCalculation</code></td><td>Scan, calibration, stability, minima, curves</td><td>Evidence · deferred calculation</td></tr>
+          <tr><td><code>establishedCalibratedResonanceObservation</code></td><td>Calibrated performed observations</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>nuclearMomentInferenceSetup</code></td><td>Primary and confirming carrier observations</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>nuclearMomentInferenceCalculation</code></td><td>Ratio, assignment, g-factor, spin, and moment inference</td><td>Intermediate · deferred calculation</td></tr>
+          <tr><td><code>establishedNuclearMoments</code></td><td>Assigned isotope moment estimates</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>li7FormulaSetup</code></td><td>Accepted Li-7 observation and admissible calculated formula</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>establishedLi7MomentRepresentation</code></td><td>Assigned formula and recorded moment estimate</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>reportedPrecisionAssessment</code></td><td>Absolute/relative precision with the stated broadening assumption</td><td>Intermediate · reported approximation</td></tr>
+          <tr><td><code>tentativeLineShiftAssessment</code></td><td>Tentative support for a 0.2-0.3 percent shift scale</td><td>Evidence · author expectation</td></tr>
+          <tr><td><code>precisionCalculationAssessment</code></td><td>Composition retaining both inputs and their different scales</td><td>Intermediate · checked deduction</td></tr>
+          <tr><td><code>lineShapeOpenScope</code></td><td>Simple profile insufficient; interactions deferred</td><td>Intermediate · open obligation</td></tr>
+          <tr><td><code>methodLimitationScope</code></td><td>No sign or angular-momentum measurement</td><td>Intermediate · physical principle</td></tr>
+          <tr><td><code>establishedPrecisionScope</code></td><td>Moments with precision and method qualifications</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>directHyperfineComparison</code></td><td>Direct/hyperfine ratio comparison and discrepancy</td><td>Evidence · paper derivation</td></tr>
+          <tr><td><code>alternativeInterpretationScope</code></td><td>Physical-effect and experimental-error proposals</td><td>Intermediate · interpretive inference</td></tr>
+          <tr><td><code>unresolvedComparisonScope</code></td><td>Neither proposal selected; further work</td><td>Intermediate · open obligation</td></tr>
+          <tr><td><code>modelComparisonScope</code></td><td>Qualified alpha-particle-model assessment</td><td>Intermediate · interpretive inference</td></tr>
+          <tr><td><code>establishedQualifiedDiscussion</code></td><td>Comparison with interpretation and open scope separated</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>completeRabiConclusion</code></td><td>Eight-part complete scoped result</td><td>Main conclusion · logical rule</td></tr>
+        </tbody></table>
+
+        <p>The corresponding <code>ClaimId</code> values, in the same order as the atom table, are <code>dynamicsSetup</code>, <code>dynamicsCalculation</code>, <code>dynamicsFormula</code>, <code>dynamicsResult</code>, <code>readoutSetup</code>, <code>readoutCalculation</code>, <code>readoutResult</code>, <code>observationSetup</code>, <code>observationCalculation</code>, <code>observationResult</code>, <code>momentSetup</code>, <code>momentCalculation</code>, <code>momentResult</code>, <code>representationSetup</code>, <code>representationResult</code>, <code>reportedPrecision</code>, <code>tentativeShiftAssessment</code>, <code>precisionAssessment</code>, <code>lineShapeScope</code>, <code>methodScope</code>, <code>precisionResult</code>, <code>directComparison</code>, <code>alternativeInterpretation</code>, <code>unresolvedComparison</code>, <code>modelComparison</code>, <code>discussionResult</code>, and <code>completeConclusion</code>.</p>
+
+        <h3>Ten formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Positive resonance domain, admissible probability, and positive detuning</td><td>Printed equations (1)-(2)</td><td><code>named_resonance_outputs_do_not_supply_equations_one_and_two</code></td></tr>
+          <tr><td>Larmor relation</td><td>Driven-transition calculation</td><td><code>larmor_relation_does_not_supply_transition_calculation</code></td></tr>
+          <tr><td>Calculated weak-drive probability</td><td>Physical transition representation</td><td><code>calculated_probability_does_not_supply_transition_representation</code></td></tr>
+          <tr><td>Transition probability</td><td>Detector minimum</td><td><code>transition_probability_does_not_supply_detector_minimum</code></td></tr>
+          <tr><td>Pure oscillating-field response</td><td>Moment sign</td><td><code>pure_oscillating_field_does_not_determine_moment_sign</code></td></tr>
+          <tr><td>One molecular-carrier minimum</td><td>Definite isotope assignment</td><td><code>one_molecule_minimum_does_not_supply_definite_isotope_assignment</code></td></tr>
+          <tr><td>Mathematical formula assignment</td><td>Physical moment</td><td><code>mathematical_assignment_does_not_supply_physical_moment</code></td></tr>
+          <tr><td>Relative precision</td><td>Absolute calibration</td><td><code>relative_precision_does_not_supply_absolute_calibration</code></td></tr>
+          <tr><td>Resonance location</td><td>Detailed line shape</td><td><code>resonance_location_does_not_supply_detailed_line_shape</code></td></tr>
+          <tr><td>Two proposed explanations</td><td>Selection of one</td><td><code>two_discrepancy_explanations_do_not_select_one</code></td></tr>
+        </tbody></table>
+
+        <h3>Primary theorem inventory beyond the six route conclusions</h3>
+        <p>The measurement and representation bridges are <code>li7_moment_operational_access_exposes_foundation_relation</code>, <code>apparatus_and_performance_realize_operational_measurement</code>, <code>recorded_li7_moment_iff_shared_assignment</code>, <code>calibrated_record_and_representation_record_li7_estimate</code>, <code>li7_formula_setup_establishes_representation_and_recorded_estimate</code>, <code>calibrated_li7_formula_faithfully_represents_physical_moment</code>, <code>lithium_discrepancy_open_alternatives_expose_foundation_status</code>, <code>established_nuclear_moments_retain_li7_assignment_and_calculated_estimate</code>, <code>calculated_li7_moment_realizes_assigned_quantity_representation</code>, and <code>assigned_li7_representation_exposes_foundation_assignment</code>. Scope and discussion are retained by <code>established_moments_and_qualifications_retain_precision_scope</code>, <code>precision_scope_retains_open_line_shape_and_method_limitations</code>, <code>comparison_retains_open_physical_and_error_alternatives</code>, <code>qualified_discussion_retains_open_and_model_comparison_scope</code>, and <code>qualified_discussion_separates_interpretation_from_open_obligation</code>. The paper-local synthesis is <code>all_routes_establish_complete_rabi_conclusion</code>.</p>
+
+        <p>The shared adapters are checked by <code>calibrated_resonance_realizes_controlled_experimental_detection</code>, <code>established_precision_realizes_open_scoped_uncertainty_assessment</code>, <code>resonant_transition_spectroscopy_model_retains_paper_semantics</code>, <code>resonance_dynamics_setup_realizes_shared_selected_transition_setup</code>, <code>rabi_spectroscopy_stages_make_shared_route_applicable</code>, <code>complete_rabi_result_makes_shared_spectroscopy_route_applicable</code>, <code>single_region_refocusing_realizes_source_structural_spectroscopy_explanation</code>, <code>complete_rabi_result_realizes_shared_resonant_spectroscopy</code>, <code>complete_rabi_result_exhibits_nonvacuous_shared_resonant_spectroscopy</code>, <code>complete_rabi_shared_spectroscopy_realizes_li7_moment_operational_access</code>, <code>rabi_spectroscopy_model_inputs_establish_theory_model_grounding</code>, <code>complete_rabi_result_establishes_grounded_shared_spectroscopy</code>, and <code>grounded_rabi_spectroscopy_transfers_every_shared_claim</code>.</p>
+
+        <h3>Inherited-status audits</h3>
+        <p><code>routes_have_exact_predecessor_graph</code> fixes the six-route chain, and <code>routes_have_exact_dependency_closure</code> fixes its transitive closure. <code>dynamics_route_exposes_equations_one_and_two</code> verifies that the formula projection consumes the selected setup and calculation and is advertised as a dynamics-route output. <code>transition_calculations_retain_deferred_status</code> preserves the deferred transition calculation. <code>local_inputs_are_independent_hypotheses</code> and <code>calculation_contracts_are_independent_hypotheses</code> keep local propositions and all four function-shaped calculations independent. <code>dependent_setup_steps_consume_predecessor_semantics</code>, <code>established_results_consume_setup_and_calculation</code>, <code>downstream_results_apply_selected_inputs</code>, and <code>dependent_routes_consume_certified_predecessor_outputs</code> fix the checked dependency direction. <code>precision_result_retains_controlled_assumption</code> preserves the controlled approximation. <code>line_shape_retains_open_obligation</code> preserves the line-shape obligation. <code>alternative_pair_retains_interpretive_status</code> preserves the status of the two proposals. <code>comparison_retains_open_obligation</code> carries nonselection into the discussion result. <code>model_comparison_retains_interpretive_status</code> keeps the model assessment interpretive.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify the source structure. <code>every_source_claim_has_semantics</code> covers all 31 claims. Every nontrivial coverage step recovers semantics with <code>atomOfPremise</code>, and <code>all_routes_are_semantically_realizable</code>, aliased by <code>route_semantic_realization_is_exhaustive</code>, constructs all six routes from raw paper-local inputs rather than accepting completed route certificates. The five deferred calculations, molecular regime, controlled broadening assumption, open obligations, and interpretive inputs remain explicit. The molecular error bound is derived from its setup and interaction calculation; it does not discharge pulse-error or line-minimum physics.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>I. I. Rabi, S. Millman, P. Kusch, and J. R. Zacharias, <em>The Molecular Beam Resonance Method for Measuring Nuclear Magnetic Moments</em>, <em>Physical Review</em> 55 (1939), 526–535.</p>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (310)</h3><p class="identifier-run"><code>magnetic_sublevels_lie_between_minus_and_plus_spin</code>, <code>equal_magnetic_quantum_numbers_are_the_same_sublevel</code>, <code>a_nonzero_moment_distinguishes_every_magnetic_sublevel</code>, <code>admitted_terms_have_unsaturated_factorial_indices</code>, <code>each_factorial_denominator_is_strictly_positive</code>, <code>the_missing_factorial_makes_the_extremal_printed_expression_undefined</code>, <code>totalizing_the_undefined_extremal_row_gives_zero</code>, <code>a_nonzero_cosine_clears_the_admissible_tangent_power</code>, <code>the_majorana_tangent_formula_agrees_with_the_polynomial_on_its_domain</code>, <code>the_polynomial_transition_probability_is_nonnegative</code>, <code>the_polynomial_transition_kernel_is_continuous</code>, <code>row_normalization_bounds_each_actual_transition</code>, <code>the_general_spin_half_kernel_has_the_two_state_entries</code>, <code>the_general_spin_one_kernel_has_all_nine_entries</code>, <code>the_general_spin_three_half_kernel_has_all_sixteen_entries</code>, <code>the_actual_spin_half_kernel_is_row_normalized</code>, <code>the_actual_spin_one_kernel_is_row_normalized</code>, <code>the_actual_spin_three_half_kernel_is_row_normalized</code>, <code>an_admissible_auxiliary_probability_selects_a_normalized_rotation</code>, <code>the_three_source_nuclear_spins_have_normalized_transition_rows</code>, <code>the_three_source_nuclear_spins_have_bounded_transition_probabilities</code>, <code>spin_three_half_probabilities_depend_on_the_auxiliary_probability</code>, <code>the_general_kernel_recovers_the_extremal_half_probability_column</code>, <code>the_1937_printed_index_change_does_not_reproduce_spin_half_transfer</code>, <code>the_polynomial_endpoint_has_full_reversal_despite_totalized_tangent_zero</code>, <code>physical_field_domain_has_positive_detuning_factor</code>, <code>physical_field_domain_bounds_transition_envelope</code>, <code>transition_envelope_is_maximal_iff_drive_matches_larmor</code>, <code>the_spin_half_reference_retains_the_actual_gyromagnetic_ratios</code>, <code>a_physical_target_supplies_a_physical_spin_half_reference</code>, <code>the_spin_half_reference_has_the_same_larmor_frequency</code>, <code>the_target_parameter_formula_is_a_spin_half_auxiliary_calculation</code>, <code>physical_formula_domain_realizes_normalized_transition_outcomes</code>, <code>equation_two_transition_probability_is_bounded_by_resonance_envelope</code>, <code>equation_two_derives_admissible_transition_probability</code>, <code>equation_two_realizes_normalized_transition_outcomes</code>, <code>printed_equation_two_mixing_is_normalized</code>, <code>equation_two_realizes_actual_coherent_pulse</code>, <code>printed_pulse_solves_its_effective_schrodinger_equation</code>, <code>the_two_printed_frequency_ratio_conventions_agree_only_at_resonance</code>, <code>physical_corotating_frequency_agrees_with_printed_frequency_only_at_resonance</code>, <code>corotating_frame_restores_the_physical_laboratory_generator</code>, <code>physical_corotating_source_realizes_nonvacuous_frame_dynamics</code>, <code>exact_corotating_history_is_not_the_full_oscillating_history</code>, <code>oscillating_laboratory_generator_has_both_rotating_components</code>, <code>nonzero_oscillating_field_is_not_exactly_its_corotating_component</code>, <code>equation_one_has_nonzero_signed_magnetic_moment</code>, <code>oscillating_source_formula_admits_opposite_signed_moment</code>, <code>weak_resonant_source_satisfies_the_printed_transition_formula</code>, <code>coherent_weak_field_probability_does_not_supply_exact_laboratory_evolution</code>, <code>weak_detuned_source_does_not_identify_reciprocal_frequency_ratios</code>, <code>positive_fields_do_not_imply_admissible_transition_probability</code>, <code>bounded_transition_probability_does_not_supply_outcome_complement</code>, <code>opposite_signed_moments_have_identical_oscillating_observations</code>, <code>paper_signed_moment_ambiguity_realizes_shared_source_specific_witness</code>, <code>rotating_field_direction_distinguishes_the_two_signed_moments</code>, <code>signed_moment_cannot_replace_its_positive_measured_magnitude</code>, <code>positive_magnitude_does_not_permit_a_zero_signed_physical_moment</code>, <code>a_single_rotating_sense_does_not_retain_both_moment_signs</code>, <code>named_resonance_outputs_do_not_supply_equations_one_and_two</code>, <code>li7_moment_uses_known_three_halves_spin</code>, <code>named_nuclear_moment_calculation_does_not_supply_ratio_g_factor_and_moment_formula</code>, <code>larmor_conversion_exposes_the_field_scale</code>, <code>the_estimate_ratio_retains_the_differential_scale</code>, <code>common_scale_cancels_from_the_moment_ratio</code>, <code>positive_estimates_allow_a_nonexact_common_scale</code>, <code>source_sized_common_error_preserves_estimates_but_not_exact_moments</code>, <code>internal_ratio_agreement_does_not_bound_the_absolute_standard</code>, <code>two_bounded_scale_errors_need_not_cancel_in_a_ratio</code>, <code>the_signal_is_symmetric_about_its_center</code>, <code>the_signal_is_nonnegative</code>, <code>a_positive_width_gives_a_unique_minimum</code>, <code>a_narrow_symmetric_dip_does_not_bound_its_displacement</code>, <code>magnet_transport_satisfies_the_actual_constant_gradient_equations</code>, <code>physical_geometry_has_positive_slit_distance</code>, <code>physical_geometry_has_positive_deflection_factors</code>, <code>the_selected_initial_slope_passes_through_the_actual_slit</code>, <code>composed_ray_transport_has_the_printed_detector_deflection</code>, <code>matched_gradient_geometry_computes_the_projection_difference</code>, <code>matched_fields_refocus_exactly_the_unchanged_projection</code>, <code>matched_fields_transmit_each_unchanged_positive_speed_ray</code>, <code>aperture_acceptance_is_a_bounded_indicator</code>, <code>a_resolved_projection_change_misses_the_actual_detector</code>, <code>actual_refocusing_makes_baseline_acceptance_one</code>, <code>the_actual_readout_loss_is_the_rejected_transition_integral</code>, <code>a_populated_resolved_transition_has_strictly_positive_loss</code>, <code>populated_resolved_transitions_lower_the_controlled_detector_signal</code>, <code>uniform_transmission_computes_the_actual_baseline_flux</code>, <code>uniform_baseline_loss_preserves_the_actual_velocity_law</code>, <code>zero_transition_probability_preserves_the_actual_beam_intensity</code>, <code>a_controlled_signal_drop_excludes_an_almost_everywhere_absent_transition</code>, <code>the_control_geometry_has_actual_positive_unequal_geometric_factors</code>, <code>the_unequal_gradients_match_the_actual_geometry</code>, <code>equal_gradient_magnitudes_do_not_establish_refocusing</code>, <code>a_changed_projection_need_not_miss_a_finite_detector</code>, <code>the_two_speed_integral_uses_both_actual_packets</code>, <code>every_two_speed_integrand_is_integrable</code>, <code>the_two_speed_beam_is_inhabited_physical_and_integrable</code>, <code>the_actual_aperture_distinguishes_slow_and_fast_changed_rays</code>, <code>the_beam_integrates_its_actual_baseline_driven_and_rejected_weights</code>, <code>the_resolved_subset_of_the_actual_beam_has_positive_source_measure</code>, <code>the_generic_readout_deduction_applies_to_the_partly_resolved_beam</code>, <code>the_resonant_loss_changes_the_actual_detected_velocity_mean</code>, <code>a_uniform_baseline_loss_preserves_velocity_shape_but_not_total_intensity</code>, <code>a_detector_signal_drop_alone_does_not_establish_quantum_transitions</code>, <code>a_positive_populated_probability_does_not_supply_resolved_detector_loss</code>, <code>an_unpopulated_resolvable_transition_does_not_reduce_an_inhabited_beam</code>, <code>equal_separate_weakening_does_not_universally_establish_matched_geometry</code>, <code>matched_baseline_velocity_statistics_do_not_survive_resonant_selection</code>, <code>a_mean_loss_larger_than_the_error_budget_forces_observed_ordering</code>, <code>a_resolved_observed_loss_implies_a_mean_signal_loss</code>, <code>a_controlled_resolved_observed_loss_excludes_absent_transitions</code>, <code>a_positive_mean_signal_loss_need_not_order_every_admissible_reading</code>, <code>an_unresolved_observed_drop_does_not_establish_transitions_even_with_controlled_background</code>, <code>the_source_spins_have_actual_normalized_multiplet_transitions</code>, <code>every_multiplet_channel_has_nonnegative_probability</code>, <code>every_unchanged_sublevel_refocuses</code>, <code>normalized_rows_give_the_population_weighted_loss_identity</code>, <code>the_actual_signal_loss_sums_over_all_initial_and_final_sublevels</code>, <code>every_rejected_population_density_is_nonnegative</code>, <code>an_actually_populated_resolved_channel_has_positive_density</code>, <code>a_populated_resolved_multiplet_lowers_the_controlled_signal</code>, <code>absent_populated_reorientation_has_zero_rejected_density</code>, <code>a_controlled_multiplet_signal_drop_requires_populated_reorientation</code>, <code>uniform_transmission_computes_the_multiplet_baseline_density</code>, <code>uniform_transmission_computes_the_multiplet_baseline_flux</code>, <code>an_incoherent_normalized_population_preserves_the_uniform_baseline_velocity_law</code>, <code>a_resolved_multiplet_mean_loss_orders_accurate_readings</code>, <code>a_resolved_observed_loss_requires_a_multiplet_mean_loss</code>, <code>a_controlled_resolved_multiplet_readout_requires_populated_reorientation</code>, <code>the_common_source_pulse_has_the_target_larmor_frequency</code>, <code>the_two_speeds_receive_the_same_auxiliary_probability_from_one_field_history</code>, <code>the_auxiliary_half_spin_has_a_different_moment_but_the_same_ratio</code>, <code>the_constructed_beam_uses_the_source_pulse_moment_and_auxiliary_probability</code>, <code>the_beam_has_an_actual_normalized_initial_population</code>, <code>the_finite_multiplet_beam_is_physical_and_integrable</code>, <code>the_actual_ray_deflection_is_set_by_the_two_sublevels</code>, <code>the_slow_beam_detector_accepts_exactly_unchanged_sublevels</code>, <code>the_fast_beam_detector_accepts_every_final_sublevel</code>, <code>the_half_auxiliary_probability_fills_the_actual_spin_three_half_matrix</code>, <code>the_dirac_beam_integral_uses_its_actual_speed</code>, <code>the_slow_beam_densities_include_every_final_sublevel</code>, <code>the_fast_beam_densities_include_every_final_sublevel</code>, <code>the_slow_beam_loss_is_neither_auxiliary_nor_full_reversal_probability</code>, <code>a_fast_reorienting_multiplet_need_not_lower_the_detector_signal</code>, <code>the_same_multiplet_loss_does_not_identify_a_particular_populated_pair</code>, <code>a_multiplet_mean_loss_need_not_order_accurate_readings</code>, <code>the_zero_pulse_has_a_physical_multiplet_and_no_populated_reorientation</code>, <code>an_unresolved_multiplet_observed_drop_need_not_be_reorientation</code>, <code>adjacent_magnetic_sublevels_have_unit_spacing</code>, <code>the_actual_adjacent_gap_retains_the_interaction_correction</code>, <code>the_interaction_gap_controls_the_oriented_ratio_error</code>, <code>the_positive_frequency_controls_the_magnitude_ratio_error</code>, <code>the_known_nuclear_spin_converts_the_ratio_bound_to_a_moment_bound</code>, <code>the_physical_moment_magnitude_is_strictly_positive</code>, <code>the_relative_moment_error_is_controlled_by_the_internal_to_zeeman_ratio</code>, <code>a_valid_high_field_threshold_supplies_the_requested_relative_moment_precision</code>, <code>a_nonempty_first_order_neutral_sector_retains_couplings_to_other_states</code>, <code>electronic_suppression_and_controlled_gap_calculations_establish_moment_precision</code>, <code>the_established_precision_retains_a_populated_spectator_and_valid_regime</code>, <code>a_uniform_interaction_bound_and_unbounded_valid_fields_allow_any_relative_precision</code>, <code>both_nuclear_spectra_are_physical</code>, <code>the_actual_internal_energy_gap_has_a_field_independent_bound</code>, <code>the_actual_spectra_determine_the_two_rotating_frame_detunings</code>, <code>the_two_spectra_produce_the_actual_pulses</code>, <code>the_measured_positive_frequency_has_the_actual_relative_moment_error</code>, <code>both_effective_pulses_are_actual_schrodinger_solutions</code>, <code>the_same_drive_and_duration_give_distinct_actual_transition_probabilities</code>, <code>arbitrarily_small_relative_carrier_shift_does_not_control_transition_probability</code>, <code>the_bounded_field_regime_has_a_genuine_controlled_precision_result</code>, <code>selected_high_field_precision_does_not_supply_arbitrary_precision_in_the_valid_regime</code>, <code>average_const</code>, <code>average_mul_const</code>, <code>average_congr_on_support</code>, <code>average_map</code>, <code>average_finite</code>, <code>average_pure</code>, <code>bounded_branch_observables_have_genuine_probability_averages</code>, <code>differentiating_the_actual_spectrum_retains_both_corrections</code>, <code>the_adiabatic_force_law_and_energy_slope_determine_the_transverse_force</code>, <code>the_spectral_calculations_determine_both_actual_forces</code>, <code>the_force_readout_ray_uses_the_actual_spectral_projections</code>, <code>the_joint_transition_acceptance_is_a_genuine_bounded_expectation</code>, <code>bounded_spectator_transmission_gives_defined_conditional_expectations</code>, <code>the_same_signed_moment_calibrates_the_spectral_nuclear_projection</code>, <code>the_detector_correction_retains_actual_spectator_and_interaction_slopes</code>, <code>a_force_slope_budget_bounds_the_actual_detector_position_error</code>, <code>a_force_error_budget_preserves_aperture_decisions_only_with_a_margin</code>, <code>matched_forces_and_conserved_spectator_projection_reduce_the_detector_position</code>, <code>conserved_spectator_projection_reduces_actual_aperture_acceptance</code>, <code>the_joint_transition_average_uses_the_source_nuclear_marginal</code>, <code>actual_spectator_preparation_reduces_the_baseline_density</code>, <code>joint_marginals_and_spectator_control_reduce_the_driven_density</code>, <code>force_and_joint_population_controls_reduce_both_measured_densities</code>, <code>the_molecular_baseline_and_driven_integrals_have_actual_integration_domains</code>, <code>the_spectator_resolved_beam_has_the_derived_nuclear_only_mean_signals</code>, <code>controlled_molecular_signal_loss_requires_populated_nuclear_reorientation</code>, <code>a_resolved_observed_molecular_loss_requires_populated_nuclear_reorientation</code>, <code>both_spin_spectra_are_physical_with_exact_nuclear_gap_control</code>, <code>both_spectra_give_the_same_actual_nuclear_frequencies</code>, <code>the_positive_frequency_infers_the_exact_intrinsic_nuclear_moment</code>, <code>the_total_projection_is_derived_from_the_actual_energy</code>, <code>deleting_spectator_energy_changes_the_actual_force_projection</code>, <code>every_constructed_ray_uses_the_spectral_energy_slopes</code>, <code>matched_transport_retains_both_nuclear_and_spectator_changes</code>, <code>a_conserved_spectator_cancels_at_the_matched_detector</code>, <code>the_spectator_resonance_is_distinct_from_the_target_nuclear_resonance</code>, <code>a_selected_unitary_pulse_really_flips_the_spectator</code>, <code>the_spectator_pulse_has_an_actual_rotating_frame_generator</code>, <code>the_apparatuses_are_physical_but_only_one_is_matched</code>, <code>exact_nuclear_frequency_and_matching_do_not_exclude_a_spectator_only_deflection</code>, <code>cancellation_of_the_endpoint_does_not_preserve_the_selected_initial_ray</code>, <code>the_spectator_population_is_normalized_and_has_zero_mean_projection</code>, <code>the_mismatched_aperture_resolves_both_spectator_branches</code>, <code>zero_mean_spectator_moment_does_not_justify_averaging_before_aperture_selection</code>, <code>the_zero_drive_nuclear_kernel_is_the_identity</code>, <code>the_nuclear_reference_beam_has_physical_normalized_preparation_and_controlled_detection</code>, <code>the_joint_force_rays_are_the_spectrally_calculated_molecular_rays</code>, <code>the_joint_beam_satisfies_the_actual_spectral_force_calculations</code>, <code>the_joint_beam_realizes_adiabatic_forces_in_both_magnets</code>, <code>both_joint_beams_have_correct_nuclear_marginals_and_preparation</code>, <code>the_unchanged_spectator_model_satisfies_all_joint_readout_controls</code>, <code>the_spectator_flip_model_violates_the_actual_joint_control</code>, <code>neither_joint_beam_has_any_nuclear_reorientation</code>, <code>the_reference_and_static_spectator_beams_have_unit_mean_signals</code>, <code>the_spectator_only_flip_lowers_the_actual_joint_beam_signal</code>, <code>the_spectator_only_joint_pulse_is_actually_unitary</code>, <code>the_joint_flip_kernel_is_the_actual_born_probability_of_the_unitary_pulse</code>, <code>the_source_direction_filter_selects_one_of_two_populated_spectator_branches</code>, <code>matching_with_unchanged_spectators_does_not_supply_the_prepared_source_weights</code>, <code>a_computed_force_error_budget_without_aperture_margin_does_not_preserve_acceptance</code>, <code>the_velocity_resolved_source_formula_normalizes_the_actual_target_matrix</code>, <code>li7_moment_operational_access_exposes_foundation_relation</code>, <code>apparatus_and_performance_realize_operational_measurement</code>, <code>recorded_li7_moment_iff_shared_assignment</code>, <code>recorded_li7_estimate_and_faithfulness_establish_exact_value</code>, <code>calibrated_li7_formula_faithfully_represents_physical_moment</code>, <code>lithium_discrepancy_open_alternatives_expose_foundation_status</code>, <code>the_source_formula_normalizes_the_auxiliary_and_li7_transition_matrix</code>, <code>resonance_formula_derives_opposite_signed_moment_ambiguity</code>, <code>larmor_and_transition_calculations_establish_resonance_dynamics</code>, <code>resonance_dynamics_calculation_retains_equations_one_and_two</code>, <code>established_resonance_dynamics_realizes_normalized_transition_outcomes</code>, <code>established_resonance_dynamics_realizes_actual_coherent_pulse</code>, <code>established_resonance_dynamics_retains_the_corotating_auxiliary_boundary</code>, <code>established_resonance_dynamics_uses_the_auxiliary_spin_half_system</code>, <code>established_resonance_dynamics_has_the_actual_li7_transition_matrix</code>, <code>established_resonance_dynamics_retains_actual_magnetic_projections</code>, <code>molecular_force_and_joint_calculations_establish_the_actual_detector_reduction</code>, <code>beam_calculation_retains_explicit_molecular_force_and_population_inputs</code>, <code>beam_model_inputs_derive_the_actual_readout_output</code>, <code>matched_gradients_and_projection_change_establish_detector_minimum</code>, <code>established_readout_has_the_actual_rejected_transition_identity</code>, <code>established_readout_has_positive_rejected_transition_weight</code>, <code>established_readout_retains_the_actual_baseline_velocity_law</code>, <code>established_readout_has_the_actual_baseline_transmission_factor</code>, <code>established_readout_excludes_an_absent_actual_transition</code>, <code>established_readout_retains_the_molecular_force_and_joint_population_controls</code>, <code>established_readout_requires_distinct_magnetic_states</code>, <code>established_readout_calibrates_the_actual_detector_signals</code>, <code>aligned_apparatus_and_calibrations_establish_observed_resonances</code>, <code>calibrated_resonance_realizes_controlled_experimental_detection</code>, <code>the_source_moment_estimates_allow_an_absolute_scale_ambiguity</code>, <code>cross_molecule_resonances_and_known_spins_establish_nuclear_moments</code>, <code>nuclear_moment_inference_calculation_retains_ratio_g_factor_and_moment_formula</code>, <code>established_nuclear_moments_retain_li7_assignment_and_calculated_estimate</code>, <code>calculated_li7_moment_realizes_assigned_quantity_representation</code>, <code>assigned_li7_representation_exposes_foundation_assignment</code>, <code>calibrated_record_and_representation_record_li7_estimate</code>, <code>li7_formula_setup_establishes_representation_and_recorded_estimate</code>, <code>molecular_regime_and_interaction_control_establish_relative_moment_precision</code>, <code>the_molecular_spectrum_retains_the_same_li7_moment_parameter</code>, <code>established_molecular_precision_bounds_the_actual_li7_moment_error</code>, <code>the_molecular_precision_result_retains_the_conditional_arbitrary_precision_extension</code>, <code>reported_precision_and_tentative_shift_assemble_assessment</code>, <code>precision_assessment_retains_distinct_reported_accuracy_scales</code>, <code>precision_assessment_retains_tentative_shift_support_at_a_distinct_scale</code>, <code>established_precision_realizes_open_scoped_uncertainty_assessment</code>, <code>established_moments_and_qualifications_retain_precision_scope</code>, <code>precision_scope_retains_open_line_shape_and_method_limitations</code>, <code>established_precision_retains_the_molecular_high_field_error_bound</code>, <code>comparison_retains_open_physical_and_error_alternatives</code>, <code>qualified_discussion_retains_open_and_model_comparison_scope</code>, <code>qualified_discussion_separates_interpretation_from_open_obligation</code>, <code>complete_result_does_not_depend_on_exact_moment_possession</code>, <code>complete_result_does_not_establish_the_actual_line_shift</code>, <code>tentative_shift_support_is_not_a_certified_actual_bound</code>, <code>recorded_estimate_allows_a_distinct_physical_moment</code>, <code>all_routes_establish_complete_rabi_conclusion</code>, <code>resonant_transition_spectroscopy_model_retains_paper_semantics</code>, <code>resonance_dynamics_setup_realizes_shared_selected_transition_setup</code>, <code>rabi_spectroscopy_stages_make_shared_route_applicable</code>, <code>complete_rabi_result_makes_shared_spectroscopy_route_applicable</code>, <code>single_region_refocusing_realizes_source_structural_spectroscopy_explanation</code>, <code>complete_rabi_result_realizes_shared_resonant_spectroscopy</code>, <code>complete_rabi_result_exhibits_nonvacuous_shared_resonant_spectroscopy</code>, <code>complete_rabi_result_exhibits_normalized_shared_resonant_spectroscopy</code>, <code>complete_rabi_shared_spectroscopy_realizes_li7_moment_operational_access</code>, <code>rabi_spectroscopy_model_inputs_establish_theory_model_grounding</code>, <code>complete_rabi_result_establishes_grounded_shared_spectroscopy</code>, <code>grounded_rabi_spectroscopy_transfers_every_shared_claim</code>, <code>larmor_relation_does_not_supply_transition_calculation</code>, <code>calculated_probability_does_not_supply_transition_representation</code>, <code>transition_probability_does_not_supply_detector_minimum</code>, <code>pure_oscillating_field_does_not_determine_moment_sign</code>, <code>one_molecule_minimum_does_not_supply_definite_isotope_assignment</code>, <code>mathematical_assignment_does_not_supply_physical_moment</code>, <code>relative_precision_does_not_supply_absolute_calibration</code>, <code>resonance_location_does_not_supply_detailed_line_shape</code>, <code>two_discrepancy_explanations_do_not_select_one</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (17)</h3><p class="identifier-run"><code>dynamics_atom_retains_actual_coherent_pulse</code>, <code>molecular_precision_atom_retains_the_actual_li7_moment_error_bound</code>, <code>molecular_precision_atom_retains_the_conditional_valid_field_family_extension</code>, <code>molecular_force_atom_retains_the_actual_joint_readout_and_integration_domains</code>, <code>every_source_claim_has_semantics</code>, <code>resonant_transition_dynamics_route_is_semantically_realized</code>, <code>beam_refocusing_readout_route_is_semantically_realized</code>, <code>calibrated_observation_route_is_semantically_realized</code>, <code>isotope_moment_inference_route_is_semantically_realized</code>, <code>moment_route_recovers_ratio_g_factor_and_moment_source_formula</code>, <code>precision_and_method_scope_route_is_semantically_realized</code>, <code>qualified_discussion_route_is_semantically_realized</code>, <code>all_routes_are_semantically_realizable</code>, <code>readout_atom_retains_the_actual_detector_count_identity</code>, <code>readout_atom_retains_the_actual_baseline_velocity_law</code>, <code>readout_atom_excludes_an_absent_actual_transition</code>, <code>dynamics_atom_retains_the_actual_higher_spin_transition_matrix</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (23)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, <code>transition_calculations_retain_deferred_status</code>, <code>dynamics_route_exposes_equations_one_and_two</code>, <code>dynamics_route_exposes_opposite_signed_moment_ambiguity</code>, <code>moment_route_exposes_ratio_g_factor_and_moment_formula</code>, <code>molecular_precision_requires_its_regime_and_interaction_calculation</code>, <code>the_readout_route_requires_the_molecular_force_and_joint_population_reduction</code>, <code>local_inputs_are_independent_hypotheses</code>, <code>precision_scope_retains_a_separate_tentative_judgment</code>, <code>calculation_contracts_are_independent_hypotheses</code>, <code>dependent_setup_steps_consume_predecessor_semantics</code>, <code>established_results_consume_setup_and_calculation</code>, <code>downstream_results_apply_selected_inputs</code>, <code>dependent_routes_consume_certified_predecessor_outputs</code>, <code>precision_result_retains_controlled_assumption</code>, <code>line_shape_retains_open_obligation</code>, <code>alternative_pair_retains_interpretive_status</code>, <code>comparison_retains_open_obligation</code>, <code>model_comparison_retains_interpretive_status</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (36)</h3><p class="identifier-run"><code>resonanceDynamicsSetup</code>, <code>resonanceDynamicsCalculation</code>, <code>resonanceFormula</code>, <code>normalizedDrivenTransitionOutcomes</code>, <code>oscillatingSignedMomentAmbiguity</code>, <code>establishedResonanceDynamics</code>, <code>beamReadoutSetup</code>, <code>beamReadoutCalculation</code>, <code>molecularBeamForceSetup</code>, <code>molecularBeamForceCalculation</code>, <code>establishedMolecularBeamReduction</code>, <code>establishedBeamResonanceReadout</code>, <code>calibratedObservationSetup</code>, <code>calibrationAndObservationCalculation</code>, <code>establishedCalibratedResonanceObservation</code>, <code>nuclearMomentInferenceSetup</code>, <code>nuclearMomentInferenceCalculation</code>, <code>nuclearMomentFormula</code>, <code>establishedNuclearMoments</code>, <code>li7FormulaSetup</code>, <code>establishedLi7MomentRepresentation</code>, <code>molecularHighFieldSetup</code>, <code>molecularInteractionCalculation</code>, <code>establishedMolecularMomentPrecision</code>, <code>reportedPrecisionAssessment</code>, <code>tentativeLineShiftAssessment</code>, <code>precisionCalculationAssessment</code>, <code>lineShapeOpenScope</code>, <code>methodLimitationScope</code>, <code>establishedPrecisionScope</code>, <code>directHyperfineComparison</code>, <code>alternativeInterpretationScope</code>, <code>unresolvedComparisonScope</code>, <code>modelComparisonScope</code>, <code>establishedQualifiedDiscussion</code>, <code>completeRabiConclusion</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (36)</h3><p class="identifier-run"><code>dynamicsSetup</code>, <code>dynamicsCalculation</code>, <code>dynamicsFormula</code>, <code>dynamicsProbability</code>, <code>dynamicsSignAmbiguity</code>, <code>dynamicsResult</code>, <code>readoutSetup</code>, <code>readoutCalculation</code>, <code>forceSetup</code>, <code>forceCalculation</code>, <code>forceReduction</code>, <code>readoutResult</code>, <code>observationSetup</code>, <code>observationCalculation</code>, <code>observationResult</code>, <code>momentSetup</code>, <code>momentCalculation</code>, <code>momentFormula</code>, <code>momentResult</code>, <code>representationSetup</code>, <code>representationResult</code>, <code>molecularSetup</code>, <code>molecularCalculation</code>, <code>molecularPrecision</code>, <code>reportedPrecision</code>, <code>tentativeShiftAssessment</code>, <code>precisionAssessment</code>, <code>lineShapeScope</code>, <code>methodScope</code>, <code>precisionResult</code>, <code>directComparison</code>, <code>alternativeInterpretation</code>, <code>unresolvedComparison</code>, <code>modelComparison</code>, <code>discussionResult</code>, <code>completeConclusion</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (36)</h3><p class="identifier-run"><code>stateDynamicsSetup</code>, <code>supplyDynamicsCalculation</code>, <code>retainResonanceFormula</code>, <code>deriveNormalizedTransitionProbability</code>, <code>deriveOscillatingSignedMomentAmbiguity</code>, <code>deriveDynamicsResult</code>, <code>stateReadoutSetup</code>, <code>supplyReadoutCalculation</code>, <code>stateMolecularBeamForceSetup</code>, <code>supplyMolecularBeamForceCalculation</code>, <code>deriveMolecularBeamReduction</code>, <code>deriveReadoutResult</code>, <code>stateObservationSetup</code>, <code>supplyObservationCalculation</code>, <code>deriveObservationResult</code>, <code>stateMomentSetup</code>, <code>supplyMomentCalculation</code>, <code>retainNuclearMomentFormula</code>, <code>deriveMomentResult</code>, <code>stateRepresentationSetup</code>, <code>deriveRepresentationResult</code>, <code>stateMolecularHighFieldSetup</code>, <code>supplyMolecularInteractionCalculation</code>, <code>deriveMolecularMomentPrecision</code>, <code>stateReportedPrecision</code>, <code>stateTentativeShiftAssessment</code>, <code>statePrecisionAssessment</code>, <code>stateLineShapeScope</code>, <code>stateMethodScope</code>, <code>derivePrecisionResult</code>, <code>stateDirectComparison</code>, <code>stateAlternativeInterpretation</code>, <code>stateUnresolvedComparison</code>, <code>stateModelComparison</code>, <code>deriveDiscussionResult</code>, <code>composeCompleteConclusion</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (6)</h3><p class="identifier-run"><code>resonantTransitionDynamics</code>, <code>beamRefocusingReadout</code>, <code>calibratedObservation</code>, <code>isotopeMomentInference</code>, <code>precisionAndMethodScope</code>, <code>qualifiedDiscussion</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (6)</h3><p class="identifier-run"><code>larmorAndDrivenTransition</code>, <code>gradientRefocusingAndIntensityMinimum</code>, <code>alignedCalibratedFieldScan</code>, <code>crossMoleculeAssignmentAndMomentExtraction</code>, <code>precisionLineShapeAndMethodLimits</code>, <code>openComparisonWithHyperfineTheory</code></p></div>
+      </section>
+    </section>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="resonantTransitionDynamics">
+        <h3 data-route-field="identifier"><code>resonantTransitionDynamics</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>larmorAndDrivenTransition</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDynamicsSetup</code>, <code>supplyDynamicsCalculation</code>, <code>retainResonanceFormula</code>, <code>deriveNormalizedTransitionProbability</code>, <code>deriveOscillatingSignedMomentAmbiguity</code>, <code>deriveDynamicsResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>dynamicsFormula</code>, <code>dynamicsProbability</code>, <code>dynamicsSignAmbiguity</code>, <code>dynamicsResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="beamRefocusingReadout">
+        <h3 data-route-field="identifier"><code>beamRefocusingReadout</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>gradientRefocusingAndIntensityMinimum</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>resonantTransitionDynamics</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateReadoutSetup</code>, <code>supplyReadoutCalculation</code>, <code>stateMolecularBeamForceSetup</code>, <code>supplyMolecularBeamForceCalculation</code>, <code>deriveMolecularBeamReduction</code>, <code>deriveReadoutResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>forceReduction</code>, <code>readoutResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="calibratedObservation">
+        <h3 data-route-field="identifier"><code>calibratedObservation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>alignedCalibratedFieldScan</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>beamRefocusingReadout</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateObservationSetup</code>, <code>supplyObservationCalculation</code>, <code>deriveObservationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>observationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="isotopeMomentInference">
+        <h3 data-route-field="identifier"><code>isotopeMomentInference</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>crossMoleculeAssignmentAndMomentExtraction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>calibratedObservation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMomentSetup</code>, <code>supplyMomentCalculation</code>, <code>retainNuclearMomentFormula</code>, <code>deriveMomentResult</code>, <code>stateRepresentationSetup</code>, <code>deriveRepresentationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>momentFormula</code>, <code>momentResult</code>, <code>representationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="precisionAndMethodScope">
+        <h3 data-route-field="identifier"><code>precisionAndMethodScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>precisionLineShapeAndMethodLimits</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>isotopeMomentInference</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMolecularHighFieldSetup</code>, <code>supplyMolecularInteractionCalculation</code>, <code>deriveMolecularMomentPrecision</code>, <code>stateReportedPrecision</code>, <code>stateTentativeShiftAssessment</code>, <code>statePrecisionAssessment</code>, <code>stateLineShapeScope</code>, <code>stateMethodScope</code>, <code>derivePrecisionResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>molecularPrecision</code>, <code>precisionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="qualifiedDiscussion">
+        <h3 data-route-field="identifier"><code>qualifiedDiscussion</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>openComparisonWithHyperfineTheory</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>precisionAndMethodScope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDirectComparison</code>, <code>stateAlternativeInterpretation</code>, <code>stateUnresolvedComparison</code>, <code>stateModelComparison</code>, <code>deriveDiscussionResult</code>, <code>composeCompleteConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>discussionResult</code>, <code>completeConclusion</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition preserves six routes, the declared claims and sourced steps, equations (1)-(2), the reconstructed higher-spin kernel with separate literal-source diagnostics, full population-weighted detector readout, finite-reading error bounds, the ratio-to-moment calculation, explicit molecular regime and interaction-energy control, observable-specific precision, operational access and performance, calibrated minima, separate isotope assignment, represented moments, precision and line-shape scope, sign and angular-momentum limits, unresolved discrepancy interpretations, shared spectroscopy grounding, and 52 inhabited fidelity boundaries. Conditional non-implication lemmas are not counted as additional realized countermodels.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Rabi1939.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Rabi1939/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Rabi1939/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-transition-setup","label":"Setup: known field and weak drive","terms":["driven-transition setup","known-field magnetic system","weak transverse drive","known homogeneous field","weak perpendicular oscillating field"]},
+      {"target":"concept-dynamics","label":"Dynamics: resonant transition","terms":["resonant transition dynamics","Larmor and transition calculations","Larmor relation","resonance selectivity","sign-insensitive response"]},
+      {"target":"concept-probability","label":"Meaning: represented probability","terms":["represented transition probability","calculated probability represents","physical state transition","transition probability"]},
+      {"target":"concept-refocusing","label":"Apparatus: gradient refocusing","terms":["gradient-field refocusing","matched gradient fields","matched opposite gradients","unchanged projection refocuses","failed refocusing"]},
+      {"target":"concept-minimum","label":"Readout: detector minimum","terms":["detector minimum","detector-intensity minimum","resonance minimum","lower detector intensity"]},
+      {"target":"concept-calibration","label":"Evidence: calibrated observation","terms":["calibrated observation","fixed-frequency field scan","frequency and field calibration","field reproducibility","recorded curves"]},
+      {"target":"concept-operational","label":"Measurement: access and performance","terms":["operational measurement","operational accessibility","actual performance","measurement performed"]},
+      {"target":"concept-assignment","label":"Inference: isotope assignment","terms":["cross-molecule isotope assignment","cross-molecule recurrence","two-molecule requirement","nuclear assignment","assign the resonances"]},
+      {"target":"concept-moment","label":"Result: nuclear moments","terms":["established nuclear moments","physical moments","represented moments","moment extraction"]},
+      {"target":"concept-representation","label":"Bridge: recorded estimate","terms":["assigned Li-7 representation","faithfully represents","faithful quantity representation","represented physical value"]},
+      {"target":"concept-precision","label":"Approximation: precision scope","terms":["controlled precision assessment","controlled approximation","symmetric-broadening assumption","absolute and relative precision","precision scope"]},
+      {"target":"concept-lineshape","label":"Open: detailed line shape","terms":["open line-shape scope","detailed line shape","line-shape obligation","interaction analysis is deferred"]},
+      {"target":"concept-method","label":"Scope: method limits","terms":["method limitations","moment sign","angular momentum limitations","sign-insensitive"]},
+      {"target":"concept-alternatives","label":"Interpretation: open alternatives","terms":["open discrepancy alternatives","physical effect","experimental error","unselected alternatives","neither selected"]},
+      {"target":"concept-grounding","label":"Adapter: grounded spectroscopy","terms":["grounded shared spectroscopy","shared resonant-transition spectroscopy","shared spectroscopy adapter","theory-model grounding"]},
+      {"target":"concept-complete","label":"Conclusion: complete result","terms":["complete Rabi conclusion","complete scoped Rabi conclusion","eight-part complete conclusion"]},
+      {"target":"eq-dynamics-setup","label":"Equation 1: transition setup","terms":["LiCl carrying Li-7","angular momentum and moment"]},
+      {"target":"eq-dynamics","label":"Equation 2: dynamics","terms":["on-resonance reorientation","off-resonance response"]},
+      {"target":"eq-readout","label":"Equation 3: beam readout","terms":["changed projection","baseline signal"]},
+      {"target":"eq-operational","label":"Equation 4: operational measurement","terms":["apparatus implements procedure","agent performs procedure"]},
+      {"target":"eq-observation","label":"Equation 5: calibrated minima","terms":["Li-6, Li-7, and F-19 minima"]},
+      {"target":"eq-moments","label":"Equation 6: isotope moments","terms":["constant f/H","g factor","known spin","nuclear magnetons"]},
+      {"target":"eq-representation","label":"Equation 7: recorded estimate","terms":["admissible calculated formula","recorded moment estimate"]},
+      {"target":"eq-precision","label":"Equation 8: conditional precision","terms":["0.5% absolute","0.1% relative","no asymmetric shift"]},
+      {"target":"eq-scope","label":"Equation 9: retained scope","terms":["open detailed-line-shape scope"]},
+      {"target":"eq-discussion","label":"Equation 10: unresolved comparison","terms":["direct ratio","hyperfine-based comparison value","further work required"]},
+      {"target":"eq-complete","label":"Equation 11: complete conjunction","terms":["dynamics + readout","qualified discussion"]},
+      {"target":"eq-shared","label":"Equation 12: shared route","terms":["shared spectroscopy route applicable"]},
+      {"target":"eq-grounding","label":"Equation 13: theory and world","terms":["represented world","transfers every shared claim"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

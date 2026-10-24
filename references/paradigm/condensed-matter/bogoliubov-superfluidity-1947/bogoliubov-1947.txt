@@ -1,0 +1,600 @@
+Vo). X I, N o. 1                             J O U R N A L of P H YSIC S                                      19 4 7
+
+
+
+
+                             ON THE THEORY OF SUPERFLUIDITY *
+
+                                             By N . BOGOLUBOV
+
+                   Mathematical Inst i tut e, Academy of Sciences of the Ukrainian SSR
+                                       and Moscow State University
+
+                                          (Received October 12, 1946)
+
+
+          This paper presents an attempt of explaining the phenomenon of superfluidity on the basis
+       of the theory of degeneracy of a non-perfect Bose-Einstein gas.
+            B y using the method of the second quantization together with an approximation procedure
+       we show that in the case of the small interaction between molecules the low excited states of the
+       gas can be described as a perfect Bose-Einstein gas of certain “ quasi-particles” representing
+       the elementary excitations, which cannot be identified with the individual molecules.
+            The special form of the energy of a quasi-particle as a function of its momentum is shown to be
+       connected with the superfluidity.
+
+   The object of this paper is an attempt to           of this phenomenon being based on a certain
+construct a consistent molecular theory explain­       sim plified scheme.
+ing the phenomenon of superfluidity w ithout              A really essential objection one can make
+assumptions concerning the structure of the            against this idea is the follow ing one. The
+energy spectrum.                                       particles of a degenerate perfect Bose-Einstein
+   The most natural starting point for such            gas in the ground state cannot possess the
+a theory seems to be the scheme of a non­              property of superfluidity, since nothing pre­
+perfect Bose-Einstein gas with a weak inter­           vents them from exchanging their momenta
+action between its particles.                          with excited particles colliding with them,
+   It should be noted that similar attempts            and, therefore, from friction in their m ove­
+•were done some time ago by Tisza and London           ment through the liqu id .
+to explain the phenomenon of superfluidity                In the present paper we try to overcome
+on the basis of the degeneracy of a perfect            this d ifficu lty and to show that under cer­
+Bose-Einstein gas, but these attempts raised           tain conditions the “ degenerate condensate”
+a counterblast of objections.                          of a “ nearly perfect” Bose-Einstein gas can
+    It has been pointed out, for exam ple, that        move without any friction with respect to
+helium II has nothing to do with a perfect             the elementary excitations, with an arbit­
+gas, because of the strong interaction between         rary, sufficiently small v e lo city . It is to be
+its molecules. However, this objection cannot          pointed out that the necessity o f considering
+be regarded as an essential one. Indeed, it            the collective elementary excitations rather
+is clear that a rigorous theoretical com puta­         than individual m olecules was suggested by
+tion of the properties of a real liquid is hope­       L . Landau in his w ell known paper “Theory
+ lessly beyond the reach of a pure molecular            of Superfluidity of Helium I I ” where he, by
+theory based on usual “ m icroscopic” equations         postulating their existence in form of pho-
+of quantum mechanics. A ll we can require               nons and rotons, was enabled to explain the
+from a molecular theory of superfluidity, at            property of the superfluidity.
+least at the first stage of investigation, is to           In our theory the existence and the pro­
+ be able to account for the qualitative picture         perties of the elementary excitations follow
+                                                        directly from the basic equations describing
+   *     Presented to the Session of the Physical Mathe­
+                                                        the Bose-Einstein condensation of non per­
+matical Department of the Academy of Sciences of the
+U SSR on October 21, 1946.                              fect gases.
+                                                    —   23   —
+24                                                                   N . BOGOLUBOV
+
+
+   1. Let us consider a system of N iden­                                   where {n19 n2, n3) are integers, and I denotes
+tical monoatomic molecules enclosed in a cer­                               the side of a cube of the volume V .
+tain macroscopic volum e V and subjected to                                    H ow ever, since we are going to deal
+Bose statistics.                                                            w ith thermodynamic volume properties of the
+   Suppose the Hamiltonian of our system to                                 system, we have to bear in mind a limiting
+be, as usually, of the form:                                                process, such that when jV—>oo, the boundary
+                                                                            of the container tends to infinity, V—>oo,
+     я= =      2       T (p^+              2            ф (1                but the volume per molecule v = VIN remains
+                                    (1<J                                    constant. Therefore, we sh a ll‘pass over in the
+                                                                            final results to a continuous spectrum, replac­
+where
+                                                                            ing the sums ^F( f ) by integrals
+                                                                                             /
+                   T ( p . ) = ’ p" =              У
+                     KPl)        2rn               Jd      2m
+
+represents the kinetic energy of the ith m o­                                  Equations (1) are the exact equations of
+lecule and Ф (| Qj— q] |) — the mutual poten­                               the problem of N bodies. It becomes, therefore,
+tial energy of the pair (it /) .                                            a necessity in order to push forward the in­
+   A pplying then the method of second quan­                                vestigation of the motion of the considered
+tization, let us present the basic equation in                              system, to apply some approximation method
+the form :                                                                  based on a supposition that the energy of
+                                                                            interaction is sufficiently small. According
+                                                                            to this supposition, the potential function
+                                                                            Ф(г) is assumed to be proportional to a certain
+       + 5 Ф(1 ? - ? ' ! ) * * ( 9 ' ) ( 1 )                                small parameter s.
+                                                                               Later on we shall see what dimensionless
+whereby                                                                     quantity-can be chosen for s. For the present
+                                                                            it suffices to notice that the above supposition,
+                                                                            strictly speaking, corresponds to a neglection
+                   /                                f                       of the finiteness of molecular radius, since we
+Here a,ff a* are conjugated operators with                                  do not take into account the intensive increa­
+commutation rules of the well-known type:                                   se of <P(r) for small r, which causes the impe­
+                                                                            netrability of m olecules. W e shall see, how­
+                         ajaf, — af,df = 0;                                 ever, that the results, which w ill be obtained,
+               *        * _л               _       \ *’ /= = /'             can be generalized so as to include the case
+            atar'      af ,a1 —       /'           | 0( / ф f               of a finite molecular radius.
+                                                                               Now let us turn to the formulation of an
+and {<pf (q)} is a com plete                        orthonormal set         approximate method. If there be no interaction
+of functions:                                                               at all, i. e. if a be exactly zero, we could put
+                                                                            at zero temperature: N 0 — N, Nf = 0 (/=£0).
+                    ^ 9f{Q)?t. { Q) d 4 = b t , r -                            But in the case under consideration, when
+                                                                            s is small and the gas is in a weakly excited
+  For the sake of sim plicity, we shall fur­                                state, these relations are valid approxim ately,
+ther em ploy the system of eigenfunctions of                                which means that the momenta of the over­
+the momentum operator of a single particle:                                 whelming m ajority of molecules approach zero.
+                                                                            Of course, the fact, that zero momentum is the
+     ? /(? )= i        e l_ ? r ;      (/-9 )= =              2             limiting one for particles in the ground state,
+                                                          (l<$a<3)          is due to a specific choice of the coordinate
+                                                                            system: nam ely, we choose the system wTith
+the operator Nf = a*af then representing the
+                                                                            respect to which our “ condensate” is at rest.
+number of molecules w ith momentum / . For
+                                                                               Our approximation m ethod, based on the
+fin ite V vector f is obviously quantized. For
+                                                                             above considerations, runs as follow s.
+example, under usual boundary conditions of
+                                                                               1)    Since iV0= a\aQis very large as compared
+the periodicity type,
+                                                                            with unity, the expression:
+                            4a__2nn«%
+                           I —         г       ,
+                                                                                                    Mo     ^y
+                                                       T H E O R Y OF SU P ER FLU ID ITY                                      25.
+
+
+
+is small as compared with al, a0 themselves,
+                                                                                           ^0 = - °у- Ф
+                                                                                           E          ^0»
+which enables us to treat them as ordinary
+numbers* neglecting their non-com m utability.                           whence on setting
+   2) Let us put
+                                                                                           Eо
+                                    Af-d)                                                       6/;
+                                                                                                            4 °f.
+                                                                                                      a0 = e1'^ b            (4)
+                                >== 7 f 2              aie
+                                      *       (/¥=0)                     we get:
+                                                                                db.
+and consider & as a “ correction term of the
+first order” . Neglecting all the terms in equa­
+                                                                                                                             (5)
+tion (1), involving the second and higher po­
+wers of       this being permissible since the
+                                                                         ~ ^ ~дГ =         y (/) ^/ + { ^ (/) + ~7°'v (/) | blf .
+excitations are supposed to be weak, we obtain
+the follow in g basic approximate equations:
+                                                                           Solving this system of two differential
+                                                                         equations with constant coefficients, we find
+                          J il до. _i_ On ф j j .
+           l%dt =         2m              V                              that the operators bff b* depend upon the
+                                                                         time by means of a linear com bination of
+                                                                         exponentials possessing the form
+        +тг $                                          +
+                                                                  (2 )
+                                                                         where *
+                                __        ф
+                                                                                                                             (6 )
+                           at        v        0 09
+where
+                                                                            Now let us observe that the inequality:
+
+                                                                                      v (0 )= \ <£(\q\)dq>0,                 (7)
+  In order to pass from the operator wave
+function & to operator amplitudes let us
+apply F ou rier’ s expansion;                                            im plies the positiveness of the expression
+                                                                         under the sign of the radical (6) since e is
+                                     . (f-q-q')                          considered to be sufficiently small; thus bh
+      Ф(|я — ?'|) = 2         г в'            %                   (3)    bf prove to be periodical functions of time.
+                                                                         On the contrary, if v (0) < 0, this expression
+  From the radial sym m etry of the poten­                               is ^negative for small momenta and, there­
+tial function it follow s that the amplitudes                            fore, E (/) receives com plex values. As a
+of this expansion:                                                       consequence, bf , b} w ill involve a real expo­
+                                                                         nential increasing with time, whence it fo l­
+                                              , u-q)                     lows that the states with small Nf = b*bf are
+            v ( / ) = $[ф(|?|)е_< ft dq,                                 unstable.
+                                                                            In order to be sure in the stability of the
+depend upon the length |/| of vector / only.                             excited states, let us restrict the class of pos­
+  The substitution of (3) into equation (2)                              sible types of interaction forces, supposing
+gives:                                                                   inequality (7) to be satisfied for all types
+                                                                         we shall consider. It is interesting to note
+       i%d
+         - £ = [ T { f ) + E0 +               f v t /) } « /+            that the inequality (7) just represents the
+                                                                         condition of thermodynamic stability of a
+                       al                                                gas at absolute zero.
+                     + у v (/) aif\
+                                                              *     W e may remark that if we form the correspond­
+    *     A similar procedure was used by Dirac in his ing frequency o> = & £ ( /) and put: Tv -> 0, f / % = k -
+book “ The Principles of Quantum Mechanics” (second      = const we obtain the classical formula for the
+edition), cf. the end. of § 63: W aves and Bose-Einstein dispersion of the frequency deduced by A . V 1 a-
+particles.                                               s o v , cf. Journal of Physics, 9 , 25 (1945).
+
+i   Journal of Physics   V o l. X I , N o . 1
+26                                                      N. BOGOLUBOV
+
+
+
+   Indeed, at absolute zero the free energy                       T (/) of a single molecule for sufficiently
+coincides with the mean energy. The main                          large momenta.
+term of the latter has the form                                      Returning now to equations (5), let us
+                                                                  introduce new m utually conjugated operators
+              E = ~r\b{\q\)dq,                                    с/, If instead of fy, Щ by means of the fol­
+                                                                  lowing relations
+since the correction terms (for instance, the                                b f - Lf b ^                b+ — L+b_f
+mean kinetic energy) are proportional to                                                                 bf    f f              (10)
+higher powers of s.                                                         / 1-1 Lf |2                / 1 - 1 Lf \* ’
+  Therefore, the pressure P is expressed by                       where Lf are         numbers determined                by the
+the follow in g formula:                                          equalities:
+
+                                                                               Fb2
+
+
+where p = Nm/ V represents the density of
+the gas.                                                          so that
+  This proves that the inequality (7) is
+equivalent to the condition of thermodyna­
+                                                                                     E V ) + T O ) + ( N 0/ V H f ) r ) ’   =
+mic stability:
+                                                                                                                                (H)
+                       £ > 0 .                                      i _ i l i2 = __________2EA0.__________
+                                                                        14 \         E ( , ) + T (/) + (JV,/F)v(/)
+
+  F inally, let us note that we can write
+instead of (6), w ith the same degree of ac­                      Reversing (10) we obtain:
+curacy:
+                                                                             4 + LK T                   C + Lf
+      £ ( / ) = / 2 T (/) ~p v (/) + Тг (f) =                                                    h * = .:/ ! - L-----           (12)
+                                                                     bt - vV l- ILf г             f
+                        I / 1*v 7 /) T T /f
+               =   /               +                     ( 6 ')
+                                                                  The substitution of            these expressions into
+since we take into account the main terms                         equations (5) gives:
+only; it follow s from (6 ') for small momenta:
+
+                                                                     in ±
+                                                                        d      = E{W f           - i h -d^ = E { № *            (13)
+         E { f ) = [ / VJ£>
+                        mo I / | ( i +        •• • )—
+
+                                                                    It can be im m ediately v erified that the
+                                                                  new operators satisfy the same commutation
+                                                                  relations as the operators af, a*f \
+where by dots are denoted the terms vanish­
+ing together with / .
+  In what follow s we shall attribute the                                                   0;   Щ. — i f ^ = Дл ;              (14)
+positive sign to each square root we shall
+deal w ith. W e thus have for small momenta:                      This alone suffices to conclude that the
+                                                                  excited states of the given assemblage of
+             E( f ) = c \ f \ ( i + . . . ) ,             (8)     molecules can be treated as a perfect gas
+where с denotes the v elocity of sound at                         composed of “ elementary excitations” — “ quasi-
+absolute zero.                                                    particles” w ith energy depending on the mo­
+   On the contrary, for sufficiently large                        mentum by means of the relation: E = E (f).
+momenta E{ f ) can be expanded in powers                          These quasi-particles are described b y the
+of s:                                                             operators         in the same way as m olecu­
+                                                                  les were described by the operators a^, a*,
+          E{ f )       Ъп
+                                                          (9)     and, therefore, they are also subjected to
+                                                                  Bose statistics. The operator
+Since v ( /) tends to zero with increasing |/|,
+E (/) is seen to approach the kinetic energy
+                                         T H E O R Y OF          U P E R FL U ID IT Y                                         27
+
+
+
+represents the number of quasi-particles with the momentum / .
+  The above conclusion becomes quite clear if we consider the total energy
+
+                                                Я = Я к1п + Я pot
+where
+
+
+
+            H   ot = ~ ^ ф(I q — q’ I)             (?)          (?') ^ (?)(?' ) dqdq' =
+                        =2f 2             ^e'                                           ^(q ')dq dq ' •
+
+For the kinetic energy we obtain
+
+                                      Hbin= '2lT(f)a}af = '2iT(f)b}bh
+                                               f                          f
+
+In order to compute the potential energy with the                             assumed degree         of accuracy, we shall
+disregard in the expression:
+
+  W' (q) W*( q' ) 4'{q) V (q’) = ( ^ = + Г ( ? ) ) ( ^                  + » + ( ? ') ) ( 7 7 + ° (? )) ( ] 7 f + & ( ? ' })    '
+
+all terms of the third and higher order w ith respect to 0, &\ This gives
+
+    tfpot =Фо{ i ^ + T22 b]b,}+£ 2 vW 6->+1ПГ 2 vM 6/6-/+T 2 v^ 6/6/.
+                               /¥=0                   (фО                               (ФО                 }ф0
+Noticing here that
+
+                                         2ь;ь/=2лг/=л “ ^-
+                                         1ф0               )фц
+
+we can write with the same degree of accuracy:
+                                         1 N*             N0 v           _    l   N*
+                                         T 7 ~ + T Z b>bt ~ Y 7                         •
+                                                            /=*0
+Hence
+
+        #=IPф»+1? 2 vw w - f +^ 2 vw bib-t+T 2 vw 6/ + 2 71 w
+                        /¥=0                              /^0                          /^0              /
+Replacing here the operators bj.t bf by the operators                         £/, £/        with the aid of relations (12),
+we obtain fin ally
+
+                               я = я 0+ 2            £ (/)* /;               nt = W4>                                    (15)
+                                               {фЧ
+where
+                          # 0 = 1 71 !ф о + 2                                                    =
+                                                   /^ 0
+
+                        “ ¥ T * - + i(SS?$                                                                               <16>
+  Thus we see that the total energy of the considered non-ideal gas consists of the energy
+of the ground state and* the individual energies of each of the quasi-particles. It means
+that the quasi-particles do not interact with each other and thus form a perfect Bose-Ein­
+stein gas. The absence of interaction between the quasi-particles is evidently caused by the
+admitted approxim ation, namely by neglecting the terms of the third and higher order with
+28                                                         N. BOGOLUBOV
+
+
+
+respect to       f involved in the expression for energy. Therefore, the above results are
+                i+
+v alid for w eakly excited states only.
+   On having taken into account the disregarded third-order terms in the expression for
+energy or the second-order terms in equations (13) which are to be considered as a sm all
+perturbation, we could discover a weak interaction between the quasi-particles. This in­
+teraction enables the assemblage of quasi-particles to attain the state of statistical equi­
+librium . Proceeding to the study of this state, let us first observe that the total momentum
+of quasi-particles: 2 f nf>      conserved. To prove this consider the components of the
+                              /
+total momentum. From
+
+                          2       p i = 5 ¥+ (? ) { — in                     \ d4 = 2 ^ a*ai= 2 f*bibf
+                     (1                                               q              f         f
+it follow s, according to            the       transformation             relations       (12),        that
+
+
+
+
+The invariance of L ), Lf w ith respect to the replacement of / by                                             — / im plies:
+
+                                                     T*~   f                   т
+                                           у    /«     CzllL = V                             = 0
+                                                >    1 - 1 Lf ?       jmi     i — \ L f \*         ’
+
+
+
+                     V                          _ V fa ILf I2                      !) _        V fa
+                     Zt1          \-\Lf\*            Zi'                              “        Zk’            l —i Lr\;- •
+
+
+Hence we conclude that
+                                                                            lim it. In fact, since all average occupation
+                                                                            numbers have to be positive, the inequality
+                 2            я = 2 ? л/ ’
+                                                                            and, therefore, the inequality
+i . e. that the total momentum of the assem­                                                E{f)>\f\-\u\
+blage of molecules is equal to that of the                                  is satisfied for all f ф 0 .
+assemblage of quasi-particles. Since the for­                                  But from the above properties of E (/) it
+mer   is conserved,           the sum 2 f nf proves to                      follow s that the ratio
+be conserved too.                                                                                             E JJ)
+  It is also easy to see that the total num­                                                     "I/I
+                                                                            is a continuous p ositiv e function of j / [ .
+ber of quasi-particles            2 nf         ri0t invariant;
+                                                                            This function is equal to с > 0 at |/| = 0
+quasi-particles can appear and disappear.                                   and is increasing as |/|2/2m , for |/ 1— > o o ;
+  For this reason we obtain in the usual                                    therefore, the minimum value of the consi­
+way the follow in g formula for average occu­                               dered ratio is essentially positive. Hence the
+pation numbers n f ( f Ф 0) in the state of                                 condition for the positiveness of     is equi­
+statistical equilibrium :                                                   valent to inequality
+                                                                                                       \ u \ ^ m in ~ y ~ .    (1 8 )
+nf = | A exp E                       1 1 i; A = i 9            (17)
+                                                                              If the decrease of E (/) for small momenta
+                                                                            be proportional not to the momentum itself,
+where 0 is the temperature modulus, w hile                                  but to its square (as it is the case for tЫ
+и denotes an arbitrary vector. However, the                                 kinetic energy of a molecule), the right
+length of this vector must have an upper                                    hand side of the obtained inequality would
+                                        TH E O R Y OF SU PER F L U ID IT Y                                   29
+
+
+be equal to zero, this value being the only          Suppose, further, F (/) to be an arbitrary
+possible one for u. But in the case under          continuous function of the momentum. For
+consideration the vector и can be chosen           the mean value of a dynam ical variable
+arbitrarily, provided that its length is suf­
+ficie n tly sm all.                                                         2       P M ’
+   Now let us note that from the momentum                               (i < ^ N )
+distribu tion over the gas, composed of
+quasi-particles, given b y form ula (17), it       we then obtain obviou sly:
+follows that this gas is m oving as a whole
+with the velocity u. At first, we have chosen                       N ^ F ( f ) W (/) df.                   (20)
+such a coordinate system with respect to which
+the condensate (i. e. the assemblage of m ole­
+cules in the ground state) is at rest. Inversely, On the other hand, we have for the same
+by transition to a coordinate system with res­ mean value:
+pect to which the quasi-particle gas, as a w hole,
+is at rest, we can discover the motion of the
+condensate with the velocity и.                                                                             (21)
+                                                           f
+   This relative m otion goes on stationarily
+in the state of statistical equilibrium without Thus the com parison of expressions (20), (21)
+any external forces. Hence we see that it is gives:
+not accompanied by friction and thus repre­
+sents the property of superfluidity*.
+   As we have seen, the energy of a quasi-
+particle is asym ptotically equal to c\f\ for      whence we obtain, b y expressing bf, bf through
+small momenta, с being the v elocity of sound. 5 /,
+Therefore, a quasi-particle for small momenta                                W{ f ) =
+is just a phonon. When the momentum is
+increasing, the kinetic energy becomes large
+as compared with the binding energy of a
+                                                              _       „     nf + \ L f \*(n_f + l )
+m olecule, and the energy of a quasi-particle
+tends continuously toward the individual                         (2rcft)3           \ — \Lf I2      ’       ^ >
+energy of a molecule T (/).
+                                                   where, in virtue of (17)
+   Thus we see that no division of quasi-par­
+ticles into two different types, phonons and
+                                                         nj = |exp            ( / ) ~ ( / -'-ц)) — 1 j " 1. (23)
+rotons, can even be spoken of.
+   2.     Now let us consider the distribution of
+momenta over an assemblage of molecules, Expression (22), obtained for the distribution
+m the state of statistical equilibrium . W e       function, holds evidently only for f Ф 0.
+introduce a function W (/) defined in such Therefore, the complete expression for the
+a way that N W (/) df represents the ave­ momentum distribu tion function is seen to
+rage number of molecules whose momenta             be, in virtue of the norm alization co n d i­
+belong to an elem entary volume df of the          tion (19):
+momentum space. This function is seen to
+be normalized b y means of
+                                                     w (; ) - 6 o ( / ) + ( W -------—            ’ (24)
+
+                  ^ W ( f ) d f = 1.              (19)    where 3 (/) is Dirac’ s о-function, and the num-
+                                                          ber С is determined by the equation:
+
+     *     By using the argument pointed out by Landau         с —    1----------
+                                                                            [ nr + \Lf\2(n-f+l ) df (oK\
+in §4 of his paper “ Theory of Superfluidity of Helium                (2rt)8 J      1 -1 £/> I2    h ' '
+I I ” it may be noted that the existence of superfluidity
+is directly evident from the above mentioned pro­
+perties of the function E (f), following from the in­
+                                                          С is obviously equal to N 0jN since CN re­
+equality: v (0) > 0. This inequality can thus be consi­   presents the average number of molecules
+dered as the condition ot superfluidity.                  w ith zero momentum.
+30                                                N. BOGOLUBOV
+
+
+     It follows from (11) that                                 Transforming (27) to the dimensionless v a ­
+                                                             riables and reducing the three-dimensional
+                                                             integral to the one-dim ensional one, we get:
+
+4— I        Ist
+                                                             N - N 9__v       1    7              7]Cl)2 (#) X dx
+                                                      (26)   • N
+                                                               jy          (2*)aJ a{x) {ха (#) + я24- 4<*>(«)> , (28)
+                                                                           ‘
+       4          Я ( /) + Г ( /) + ^ у ( / )
+
+                            2 £ ( /)                         where
+
+Hence the momentum distribution                 function                    a (#) = \ r x2+ 2t]cd (x) ;
+at absolute zero is of the form :                                          _ ( « 7 ) Ф ,              (#■?/*) Ф .
+                                                                                  Ъ,г/2тг%
+                       W(f) = C 4 f ) +
+                                                                Now it is be easy to see that for small
+                                                             values of rj the integral in (28) is of the
+                                                             order of у v\, and hence the condition of the
+       +
+                                                             valid ity of our method m ay be represented
+                                                             b y the inequalities:
+
+whereby
+                                                                                             r0
+                             1— C =
+                                                             i. e.
+
+                              ( t ^ y           df.   (27)                                                      2mrl
+                                                                                                                       (29)
+     (2 « b )3
+                  2EU )h(f) + T
+
+                                                                For 0 > 0 an analogous consideration of
+                                                             the general form ula (24) leads us to a sup­
+    W e thus see that even at 0 = 0 only a                   plementary condition of the weakness of the
+fraction of molecules possesses momenta w hich               excitation which requires the temperature
+are ex a ctly zero, the rest being continuously              to be small as compared with the X-point
+distributed over the whole momentum spec­                    temperature.
+trum .                                                          It is to be pointed out that the inequalities
+    As we have pointed out, our approxim a­                  (29) automatically exclude the possibility of
+tion method holds only when (N— N 0)jN =                     accounting for the short-range repulsion for­
+ = 1 — C < 1, and, therefore, the interaction                ces, since this would require to admit the
+of molecules must be su fficiently small in                  strong increment of <D(r) in the v icin ity of
+order to secure the smallness of the inte­                   r = 0.
+gral (27).                                                      It seems nevertheless possible to m odify
+    W e can now make clear the meaning of                    the obtained results in the way to get them
+the assumed smallness of the interaction.                    extended to the more real case of a low density
+    Les us put Ф {г) = ФтР (r/r0)f where F (p)               gas of molecules possessing a finite radius.
+is a function assuming together with its de­                    T o this aim we observe that the potential
+rivatives the values of the order of unity                   function Ф(г) appears in our final formula
+for p ~ l and rapidly approaching zero as                    only in the form of the expression:
+[j — > o o . Then
+
+                                                                                                      (/•«)
+                   ’( /) = 3 V >       (Щ г)>                                                                          (30)
+                                                                          ’ ( / ) = $ ф (1 9 1) e* * dq,
+
+ >(я) being          a function assuming the values
+ чЛ for                 ra p id ly approaching zero as       proportional to the amplitude of Born’ s
+                                                             collision probability for binary collision.
+                                      T H E O R Y OF S U P E R F L U ID IT Y                                    31
+
+
+
+  Hence, as the interaction of molecules for
+the low density gas reveals itself principally                        $ — ~t        jj ф (1 д I) G(! д l)^g.   (ззу
+by means of these binary collisions, it seems
+that expression (30) is to be replaced* by the
+                                                           where T is the mean kinetic energy of one
+corresponding expression proportional to the
+                                                           m olecule and G(r) is the m olecular distribu­
+amplitude of the exact probability of the
+                                                           tion function normalized in the way that
+binary collisions, calculated for the lim iting
+                                                           G{ r) —> 1 as г —> o o . On the other hand, b y
+rase of zero density, i. e. we have to put:
+                                                           using the virial theorem we see that the
+                                                           pressure P can be determined b y the formula
+          v ( / ) = ^Ф(|д|У<р(д,/)<*              (31)
+                                                                ^ = 4 ^ - ^ Д ф '(!д !)!д |С (| д |)< / д .    (34)
+
+where <p(g, f) is the solution of the Schro-
+                                                             L et us now remark that for 0 = 0 the prin­
+dinger equation for the relative movement
+                                                           cip al term in the expansion of the m olecu­
+of an isolated pair of molecules:
+                                                           lar distribution function in powers of density
+                                                           is obviou sly equal to <p2 (| q |). Therefore, by
+                                                           neglecting in (33), (34) the terms of the se­
+        — -^-д? + { ф (|д1)— £ } ? = ° ,                   cond order in density one gets:
+
+                   . (/ - q)                                      £ = T + l\<S>{\q\)tf{\q\)dq-,
+                   1—
+going over into e        at infinity. The repla­
+cement of (31) instead of (30) in the formula
+                                                                 P v = * T - l - \ ® ' i},q\)\q\tf{\q\)dq.
+for E (/) w ill lead us to the results, referring
+to low density gases.
+  This being admitted we see, e. g., that the                  Hence, taking in to account that
+ ondition of the superfluidity v (0) > 0 may
+be written in the form :
+
+
+                                                           we obtain the equation for the evaluation
+            $ ф (|д 1 М |?|)< /д > о .            (32)
+                                                           of the principal term in the expression for T .
+                                                           Iu this w ay one gets:
+where <p(| q |) is the radially sym m etric solu­
+tion of the equation:                                         < £ = | $ ф (| д | Ы | д | К д = ^     ,    ? = •&>
+
+                                                            and thus the condition of superfluidity in
+                  Д? + Ф( 1? 1) ? = о
+                                                            the considered case of low density gas is
+                                                            also equivalent to the usual condition of the
+zoing over into unity at in fin ity.                        thermodynamic sta b ility at absolute zero:
+   In order to connect, as before, inequa­
+lity (32) with the condition of the therm o­
+dynamic sta b ility let us compute the prin­
+cipal term in the expansion of the free energy                It can also be seen that the energy of a
+in powers of density at the absolute zero of                quasi-particle goes over again into c\f\ for
+temperature. The free energy at absolute zero               small / .
+being equal to the mean energy, we have                       Consider now, for instance, the model o f
+the follow in g expression for this energy per              hard impenetrable spheres of the radius r0/2
+one m olecule:                                              and put:
+
+                                                                               Ф(г)=+оо,       r < r 0;
+   *    I am indebted to L, D.   Landau for this impor­
+tant remark.                                                                   Ф(г)=0,         r < r 0.
+32                                       N. BOGOLUBOV
+
+
+
+Then by simple calculation we get:
+                                                        v (0) = 2 k   -f- 2tc ^ г2Ф (г) dr.
+               v(0) = 2rc—                                                  Го
+                '   1    m
+
+
+  If a weak attraction between molecules is        Thus, the superfluidity in the considered
+admitted here in the way that                   gas model is conditioned b y the play of
+                                                repulsion and attraction forces, the first
+                                                “ encouraging” and the latter “ hindering’ ' it.
+        Ф(г)=+оо,             r < r 0;
+                                                   Let us note in conclusion that the exten­
+        Ф(r) = еФ0 (r) < 0,   r > r 0.          sion of the present theory to the case of the
+                                                real liquid seems possible if we be permitted
+                                                to use such semi-phenomenological concep­
+  s being a small parameter, we obtain, up      tions as that of the free energy of sligh tly
+to the terms of the order of a2:                non-equilibrium states.
+

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Lean-derived logical reconstruction of Mermin-Wagner 1966.">
+  <title>Mermin-Wagner 1966 - Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic - Paper-first edition</span><span>Lean-extracted article 122</span></div>
+      <p class="kicker">Formal reconstruction - source-grounded physical definitions - explicit assumptions - checked inference routes</p>
+      <h1>Mermin-Wagner 1966</h1>
+      <p class="subtitle">A reconstruction derived directly from proposition-valued Lean definitions and checked theorems</p>
+      <div class="byline"><span><strong>Original source:</strong> N. D. Mermin and H. Wagner, Absence of Ferromagnetism or Antiferromagnetism in One- or Two-Dimensional Isotropic Heisenberg Models, Physical Review Letters 17, 1133-1136 (1966)</span><span><strong>Edition:</strong> formal-logic reconstruction</span></div>
+      <div class="abstract"><h2>Abstract</h2><p>This module formalizes the logical route in Mermin and Wagner&#x27;s proof that a one- or two-dimensional isotropic Heisenberg model has neither spontaneous magnetization nor spontaneous sublattice magnetization at positive temperature. The finite operator estimate, the passage from the finite Brillouin-zone sum to the thermodynamic integral, and the infrared evaluation are separate hypotheses. In particular, a finite-box statement is never silently promoted to a thermodynamic conclusion.</p><p>The definitions retain the physical content of equations (3) and (7)-(14): the Bogoliubov inequality, the two ordering channels, the mode-denominator bound and spin sum rule, the finite and infinite infrared estimates, the logarithmic two-dimensional bound and arctangent one-dimensional bound, and their different small-field scalings. The paper&#x27;s finite-second-moment qualification, anisotropic exception, susceptibility caveat, crystalline comparison, and classical-spin remark remain separate from the magnetic no-order theorem.</p></div>
+      <p class="source-discipline"><strong>Source discipline.</strong> This edition is derived only from <a href="../../PhysicsLogic/Papers/MerminWagner1966.lean">the paper-local semantics</a>, <a href="../../PhysicsLogic/Papers/MerminWagner1966/SourceMap.lean">the source map</a>, and <a href="../../PhysicsLogic/Papers/MerminWagner1966/Coverage.lean">the exhaustive coverage proof</a>. Imported mathematics and physical calculations remain explicit theorem hypotheses.</p>
+    </header>
+    <nav class="toc" aria-label="Contents"><a href="#semantic-content">1 - Physical semantics</a><a href="#ordered-limits">2 - Actual ordered limits</a><a href="#field-response">3 - Field response</a><a href="#logical-routes">4 - Logical routes</a><a href="#formal-ledger">A - Formal ledger</a></nav>
+    <main id="article">
+      <section id="semantic-content">
+        <div class="section-head"><span class="section-number">01</span><h2>Physical definitions and checked implications</h2></div>
+        <article class="semantic-entry"><h3><code>OrderChannel</code> <span>(inductive)</span></h3><p>Uniform magnetization and the alternating two-sublattice order channel.</p></article>
+        <article class="semantic-entry"><h3><code>Description</code> <span>(inductive)</span></h3><p>A finite periodic spin box or its selected infinite-volume description.</p></article>
+        <article class="semantic-entry"><h3><code>Regime</code> <span>(inductive)</span></h3><p>Regimes explicitly separated by the source&#x27;s scope discussion.</p></article>
+        <article class="semantic-entry"><h3><code>Model</code> <span>(structure)</span></h3><p>The physical readouts used in the letter. `exchangeSecondMoment` represents the sum of `R^2 |J(R)|`; the separate convergence relation retains the footnote&#x27;s weakening of finite range. Mode readouts are indexed by a real wave-number magnitude, while `finiteInfraredSum` and `infiniteInfraredIntegral` retain the Brillouin-zone sum and integral.</p></article>
+        <article class="semantic-entry"><h3><code>AdmissibleExchange</code> <span>(def)</span></h3><p>Finite range or the weaker second-moment condition controls the exchange. In either branch the reported moment must equal its actual weighted sum.</p></article>
+        <article class="semantic-entry"><h3><code>AxialAnisotropicException</code> <span>(def)</span></h3><p>The source&#x27;s explicitly stated anisotropic exception: `J_y = J_z != J_x`, with an aligning field in the `z` direction. Its calculation is separate from the isotropic theorem.</p></article>
+        <article class="semantic-entry"><h3><code>SourceScope</code> <span>(def)</span></h3><p>The positive-temperature, low-dimensional isotropic source scope.</p></article>
+        <article class="semantic-entry"><h3><code>MagneticSourceScopeWithoutIsotropy</code> <span>(def)</span></h3><p>The common positive-temperature and exchange scope before isotropy.</p></article>
+        <article class="semantic-entry"><h3><code>AxialAnisotropicSourceScope</code> <span>(def)</span></h3><p>The source&#x27;s qualified anisotropic aligning-field scope.</p></article>
+        <article class="semantic-entry"><h3><code>UniformOrderingChannelAt</code> <span>(def)</span></h3><p>The uniform channel has `K = 0` and no alternating sublattice sign.</p></article>
+        <article class="semantic-entry"><h3><code>StaggeredOrderingChannelAt</code> <span>(def)</span></h3><p>The antiferromagnetic channel has a two-sublattice sign taking both values `+1` and `-1`, as in the source&#x27;s `exp(i K R)` prescription.</p></article>
+        <article class="semantic-entry"><h3><code>BravaisPeriodicExchangeSetupAt</code> <span>(def)</span></h3><p>Periodic Bravais boxes with `J(0) = 0` and even exchange `J(-R) = J(R)`.</p></article>
+        <article class="semantic-entry"><h3><code>FirstBrillouinZoneAt</code> <span>(def)</span></h3><p>Every momentum used by the source calculation lies in the first zone.</p></article>
+        <article class="semantic-entry"><h3><code>OperatorAveragesExistAt</code> <span>(def)</span></h3><p>Existence and positivity of the three thermal operator readouts.</p></article>
+        <article class="semantic-entry"><h3><code>BogoliubovInequalityAt</code> <span>(def)</span></h3><p>Equation (3), written without division or an implicit existence claim.</p></article>
+        <article class="semantic-entry"><h3><code>BogoliubovCalculationAt</code> <span>(def)</span></h3><p>The source&#x27;s inner-product and Schwarz-inequality derivation of (3).</p></article>
+        <article class="semantic-entry"><h3><code>FiniteModeBogoliubovBoundAt</code> <span>(def)</span></h3><p>Equation (8) after choosing `C = S_+(k)` and `A = S_-(-k-K)`. The strictly positive denominator is retained explicitly; the product form avoids a totalized inverse at a zero denominator.</p></article>
+        <article class="semantic-entry"><h3><code>DenominatorUpperBoundAt</code> <span>(def)</span></h3><p>The domain-inclusive nonstrict upper estimate underlying corrected (9), retaining zero-mode equality rather than extending the printed strict sign to that boundary.</p></article>
+        <article class="semantic-entry"><h3><code>SpinSumRuleAt</code> <span>(def)</span></h3><p>Equation (10) and the elementary spin bound used after the mode sum.</p></article>
+        <article class="semantic-entry"><h3><code>EquationElevenAt</code> <span>(def)</span></h3><p>Equation (11), retaining the finite Brillouin-zone infrared sum.</p></article>
+        <article class="semantic-entry"><h3><code>EquationTwelveAt</code> <span>(def)</span></h3><p>Equation (12), with the spin-density factor `1/rho` made explicit.</p></article>
+        <article class="semantic-entry"><h3><code>InfraredScale</code> <span>(def)</span></h3><p>The source&#x27;s scale `omega = S(S+1) k_0^2 sum_R R^2 |J(R)|`.</p></article>
+        <article class="semantic-entry"><h3><code>EquationThirteenAt</code> <span>(def)</span></h3><p>Equation (13) on its positive-omega, nonzero-field domain. Multiplying out a denominator does not extend the ratio formula to zero exchange.</p></article>
+        <article class="semantic-entry"><h3><code>EquationFourteenAt</code> <span>(def)</span></h3><p>Corrected equation (14) uses the positive square-root infrared ratio. The original erratum on p. 1307 and the nondegenerate domain are explicit.</p></article>
+        <article class="semantic-entry"><h3><code>TwoDimensionalSmallFieldBoundAt</code> <span>(def)</span></h3><p>The two-dimensional small-field scaling stated in equation (1).</p></article>
+        <article class="semantic-entry"><h3><code>OneDimensionalSmallFieldBoundAt</code> <span>(def)</span></h3><p>The corrected one-dimensional scaling in (2), with a common coefficient on a positive small-field neighborhood.</p></article>
+        <article class="semantic-entry"><h3><code>finiteVolumeContext</code> <span>(def)</span></h3><p>Finite-family and uniform-bound bookkeeping. Actual magnetization convergence is retained separately in the thermodynamic-transfer contract.</p></article>
+        <article class="semantic-entry"><h3><code>FiniteVolumeBogoliubovPackageAt</code> <span>(def)</span></h3><p>The finite-box package needed for the thermodynamic passage. It retains the finite mode bound, denominator bound, spin sum rule, and the uniform equation-(11) family as distinct inputs.</p></article>
+        <article class="semantic-entry"><h3><code>FiniteModeInputsAt</code> <span>(def)</span></h3><p>All finite mode, denominator, and spin-sum inputs used before (11).</p></article>
+        <article class="semantic-entry"><h3><code>FiniteEstimateCalculationAt</code> <span>(def)</span></h3><p>The finite calculation from (3), (8)-(10) to the uniform estimate (11).</p></article>
+        <article class="semantic-entry"><h3><code>ThermodynamicEquationTransferAt</code> <span>(def)</span></h3><p>Actual convergence of finite magnetizations to the thermodynamic readout, together with the preservation bridge from equation (11) to (12).</p></article>
+        <article class="semantic-entry"><h3><code>LowDimensionalInfraredCalculationAt</code> <span>(def)</span></h3><p>The scoped calculation supplies the dimension-specific estimates, not their vanishing limit. Lean derives that limit at fixed positive temperature and then identifies spontaneous magnetization through the actual successive limits.</p></article>
+        <article class="semantic-entry"><h3><code>SpontaneousLimitAt</code> <span>(def)</span></h3><p>The selected spontaneous magnetization is obtained by actual volume-then-field limits of one finite-volume family.</p></article>
+        <article class="semantic-entry"><h3><code>AxialAnisotropicNoOrderCalculationAt</code> <span>(def)</span></h3><p>The separate calculation asserted for the source&#x27;s axial exception.</p></article>
+        <article class="semantic-entry"><h3><code>CrystallineComparisonCalculationAt</code> <span>(def)</span></h3><p>The similar, but distinct, crystalline no-order argument asserted on p. 1135.</p></article>
+        <article class="semantic-entry"><h3><code>ClassicalSpinComparisonCalculationAt</code> <span>(def)</span></h3><p>The separate purely classical-spin argument asserted in the source.</p></article>
+        <article class="semantic-entry"><h3><code>finite_estimate_inputs_establish_bogoliubov_package</code> <span>(theorem)</span></h3><p>The finite calculation cannot be applied without its actual inputs.</p></article>
+        <article class="semantic-entry"><h3><code>source_chain_establishes_infrared_bounds_and_suppression</code> <span>(theorem)</span></h3><p>The source chain first establishes the infinite-volume inequality and the appropriate dimension-specific infrared bounds, then obtains suppression.</p></article>
+        <article class="semantic-entry"><h3><code>no_magnetic_order_from_source_chain</code> <span>(theorem)</span></h3><p>Uniqueness of the post-thermodynamic small-field limit removes the order.</p></article>
+        <article class="semantic-entry"><h3><code>neither_ferromagnetic_nor_antiferromagnetic</code> <span>(theorem)</span></h3><p>The exact two-channel conclusion stated in the abstract and on p. 1133.</p></article>
+        <article class="semantic-entry"><h3><code>sourceValidity</code> <span>(def)</span></h3><p>The compatibility interface records a restricted argument scope, not invalidity of an underlying theory outside that scope.</p></article>
+        <article class="semantic-entry"><h3><code>isotropicNoOrderArgument</code> <span>(def)</span></h3><p>A shared scoped argument with the actual isotropic, finite-volume, thermodynamic, infrared, and spontaneous-limit premises. Its physical conclusion is zero magnetic order; <code>the_isotropic_argument_is_sound</code> uses the complete checked source chain.</p></article>
+        <div class="logic-note"><h3>Outside an argument's scope is not a refutation</h3><p>On p. 1135, the source's axial exception has J_y = J_z != J_x and a z-aligning field. Its separate calculation can establish the same no-order conclusion despite failure of the isotropic premises. <code>the_axial_exception_can_establish_the_conclusion_outside_isotropic_premises</code> checks that implication; <code>an_axial_zero_order_readout_is_outside_the_isotropic_argument</code> supplies the inhabited parameter/readout control used in the twenty-third fidelity boundary. This is not a complete anisotropic Heisenberg ensemble. Failed sufficient premises alone establish neither magnetic order nor inconclusiveness over a class of systems.</p></div>
+        <article class="semantic-entry"><h3><code>magneticBreakingContext</code> <span>(def)</span></h3><p>The magnetic order parameter witnesses a moved state of spin rotation.</p></article>
+        <article class="semantic-entry"><h3><code>toInfraredOrderSuppressionContext</code> <span>(def)</span></h3><p>Mermin-Wagner&#x27;s shared context selects the thermodynamic spin system, the spin-rotation symmetry, one magnetic channel, and the post-thermodynamic positive small-field limit. The nonmagnetic order readout is retained.</p></article>
+        <article class="semantic-entry"><h3><code>toInfraredOrderSuppressionInterpretation</code> <span>(def)</span></h3><p>Paper-local interpretation of the shared route in the selected spin model.</p></article>
+      </section>
+      <section id="ordered-limits">
+        <div class="section-head"><span class="section-number">02</span><h2>Actual limits and source certification have different roles</h2></div>
+        <p class="lead">The source defines magnetization in the infinite-volume system before sending the positive field to zero. The Lean realization now connects those two stages to the same finite-volume readout; an assigned thermodynamic value alone cannot supply the connection.</p>
+
+        <div class="equation-card">
+          <div class="equation-label">One family, two successive limits</div>
+          <div class="equation" id="eq-common-magnetic-limits">
+            m_N(h) -&gt; m_infinity(h) as N-&gt;infinity, eventually as h-&gt;0+.<br>
+            m_infinity(h) -&gt; m_sp as h-&gt;0+.<br>
+            Both approach filters are nontrivial; the inner limit uses the same finite-volume magnetization.
+          </div>
+          <div class="equation-note">The actual thermodynamic limit is an explicit input, separate from the preservation of the infrared bound. The outer suppression calculation alone does not create this inner limit.</div>
+        </div>
+
+        <div class="equation-card">
+          <div class="equation-label">Normalized control with noncommuting limits</div>
+          <div class="equation" id="eq-two-phase-magnetic-control">
+            Z(b)=exp(b)+exp(-b); p_+(b)=exp(b)/Z(b); p_-(b)=exp(-b)/Z(b).<br>
+            p_+(b)&gt;0; p_-(b)&gt;0; p_+(b)+p_-(b)=1; s(b)=p_+(b)-p_-(b).<br>
+            m_N(h)=s((N+1)h); m_N(0)=0.<br>
+            lim_(h-&gt;0+) lim_(N-&gt;infinity) m_N(h)=1; lim_(N-&gt;infinity) lim_(h-&gt;0+) m_N(h)=0.<br>
+            This two-phase control is not a short-range Heisenberg realization of the theorem's full hypotheses.
+          </div>
+          <div class="equation-note">Finite zero-field symmetry alone cannot give the thermodynamic no-order conclusion. Both limiting results are proved from these normalized weights.</div>
+        </div>
+
+        <div class="equation-card">
+          <div class="equation-label">Mathematical commutation versus source certification</div>
+          <div class="equation" id="eq-magnetic-order-certification">
+            Noninteracting spin-half control: m_N(h)=m_infinity(h)=s(h/2)/2; m_sp=0.<br>
+            Both actual iterated limits equal 0.<br>
+            The source certifies volume before field, not the reverse; lack of certification does not imply noncommutation.
+          </div>
+          <div class="equation-note">This is a normalized one-spin readout repeated through the finite-volume family, not a construction of every finite lattice operator used in the full magnetic theorem.</div>
+        </div>
+
+        <div class="equation-card">
+          <div class="equation-label">An assigned infinite-volume value is insufficient</div>
+          <div class="equation" id="eq-assigned-magnetic-limit-failure">
+            Assigned readouts: m_N(h)=0 for all N,h, while m_infinity(h)=1 for all h.<br>
+            The finite-volume limit is 0, so this assignment does not realize the claimed thermodynamic limit.
+          </div>
+          <div class="equation-note">The independent countermodel separates a description tag and a reported value from actual convergence.</div>
+        </div>
+      </section>
+      <section id="field-response">
+        <div class="section-head"><span class="section-number">03</span><h2>Corrected estimates, actual response, and logical boundaries</h2></div>
+        <p class="lead">The original article and the author's original erratum are separate archived sources. The infrared calculation, small-field deduction, and susceptibility response have separate formal roles. Neither a named susceptibility flag nor the desired zero-field limit is an input to the estimate-to-suppression deduction.</p>
+        <p>The corrections are anchored to <a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.17.1307">Physical Review Letters 17, 1307 (1966)</a>. The logical consequences below do not reconstruct every microscopic finite-spin Hamiltonian or prove the imported spin-sum and integral calculations.</p>
+        <div class="equation-card">
+          <div class="equation-label">A derived zero-field limit</div>
+          <div class="equation" id="eq-mw-corrected-small-field">
+            At fixed T&gt;0, choose one radius r&gt;0 and coefficient C&gt;0 before varying h with 0&lt;|h|&lt;r.<br>
+            d=1: |m(h)|^3 T^2 &lt; C^3 |h|; d=2: |m(h)| sqrt(T) sqrt(|log |h||) &lt; C.<br>
+            Each bound implies m(h)-&gt;0 as h-&gt;0+; this limit is derived, not part of the infrared-calculation input.<br>
+            Equation (2) uses the author's erratum, PRL 17, 1307; uniformity across different temperatures is not asserted.
+          </div>
+          <div class="equation-note"><code>dimension_specific_bounds_force_zero_field_limit</code> supplies the new dependency between the two source claims. The coefficient cannot vary independently with the field.</div>
+        </div>
+        <div class="equation-card">
+          <div class="equation-label">Vanishing order with divergent actual susceptibility</div>
+          <div class="equation" id="eq-mw-actual-susceptibility">
+            m_c(h)=sgn(h) sqrt(|h|)/(4(1+sqrt(|h|))); m_c(0)=0; |m_c(h)|&lt;1/4.<br>
+            For h&gt;0, chi_c(h)=m_c'(h)=1/(8 sqrt(h)(1+sqrt(h))^2).<br>
+            Both corrected bounds hold at T=1, with r=C=1; m_c(h)-&gt;0 while chi_c(h)-&gt;infinity.<br>
+            Susceptibility requires an actual derivative eventually near zero; this response is not a microscopic Heisenberg construction.
+          </div>
+          <div class="equation-note">The derivative formula is proved using <code>HasDerivAt</code>. Uniqueness of the actual derivative excludes a simultaneous finite susceptibility limit, without reading a totalized derivative at the endpoint.</div>
+        </div>
+        <div class="equation-card">
+          <div class="equation-label">Which weakened premises fail?</div>
+          <div class="equation" id="eq-mw-response-boundaries">
+            The ordered response is -1/4 for h&lt;0, zero at h=0, and 1/4 for h&gt;0.<br>
+            At T=0 both estimate forms hold but the positive-field limit is 1/4.<br>
+            The uncorrected extra-field form |h m(h)|^3 T^2 &lt; C^3 |h| permits this nonzero limit at T=1.<br>
+            Allowing a different coefficient for every field does not supply one common two-dimensional bound.
+          </div>
+          <div class="equation-note">These constructed functions refute the weakened inferences. They are not counterexamples to the corrected positive-temperature theorem.</div>
+        </div>
+        <div class="equation-card">
+          <div class="equation-label">Exchange and formula domains</div>
+          <div class="equation" id="eq-mw-source-domain">
+            In both exchange branches, the reported moment is HasSum_R |R|^2 |J(R)|; finite support alone cannot identify its value.<br>
+            The denominator estimate uses &lt;=, retaining zero-mode equality. Ratio formulas (13)-(14) require omega&gt;0, h!=0, and m(h)!=0.<br>
+            The corrected arctangent argument is sqrt(omega/|h m(h)|), not its reciprocal.<br>
+            Zero-exchange normalized spin-half readouts have m(h)&gt;0 at positive h and m(h)-&gt;0; the positive-omega ratio formulas do not apply there.
+          </div>
+          <div class="equation-note">A finite exchange cutoff does not repair a wrong numerical moment. Zero-exchange spin polarization also prevents denominator multiplication from manufacturing zero finite-field magnetization.</div>
+        </div>
+        <div class="equation-card">
+          <div class="equation-label">Energy eigenvectors belong to the selected Hamiltonian</div>
+          <div class="equation" id="eq-mw-energy-coordinates">
+            U=U(channel,h), U<sup>&dagger;</sup>U=UU<sup>&dagger;</sup>=I;<br>
+            U<sup>&dagger;</sup>H(channel,h)U=diag(E_i), A_E=U<sup>&dagger;</sup>AU.<br>
+            w_i=exp(-beta E_i)/Z; &lt;A&gt;=sum_i w_i (A_E)_{ii}=Tr[A U diag(w_i) U<sup>&dagger;</sup>].<br>
+            (A,B)=sum_{E_i != E_j} conjugate((A_E)_{ij})(B_E)_{ij}(w_i-w_j)/(E_j-E_i).
+          </div>
+          <div class="equation-note">Original p. 1134 uses the energy eigenstates of the selected Hamiltonian. A common diagonal basis for all fields is not assumed. The <a href="../review/OrderedMagneticLimits.html">Lean-grounded review</a> exposes completeness, reconstruction and a finite noncommuting two-field Gibbs diagnostic; the diagnostic is not a Heisenberg lattice or a no-order calculation.</div>
+        </div>
+        <div class="equation-card">
+          <div class="equation-label">Cartesian spin observables and their ladder adjoints</div>
+          <div class="equation" id="eq-mw-spin-observables">
+            S_x<sup>&dagger;</sup>=S_x, S_y<sup>&dagger;</sup>=S_y, S_z<sup>&dagger;</sup>=S_z;<br>
+            S_+=S_x+iS_y, S_-=S_x-iS_y imply S_+<sup>&dagger;</sup>=S_- and S_-<sup>&dagger;</sup>=S_+.<br>
+            A<sup>&dagger;</sup>=A implies Im&lt;A&gt;=0 in the selected Gibbs state.<br>
+            Diagnostic D=diag(2,1): S'_a=D S_a D<sup>-1</sup> retains commutators and the Casimir,<br>
+            but psi=(3/5,4i/5) has norm squared 1 and &lt;psi|S'_x|psi&gt;=9i/25.
+          </div>
+          <div class="equation-note">The spin contract makes explicit the Cartesian-observable interpretation used in original pp. 1134-1135. The arbitrary A and C in the Bogoliubov inequality need not be Hermitian, and the ladder operators are mutual adjoints rather than individually Hermitian. The <a href="../review/OrderedMagneticLimits.html">Lean-grounded review</a> contains the positive spin-half control and the rejected nonunitary diagnostic, including its valid selected zero-Hamiltonian Gibbs state. These one-site tests do not realize the full Fourier lattice or establish a no-order theorem. Human semantic review is pending.</div>
+        </div>
+        <div class="equation-card">
+          <div class="equation-label">Selected thermal readouts determine the mode normalization</div>
+          <div class="equation" id="eq-mw-finite-mode-normalization">
+            m_N=Re&lt; S_z(K) &gt;/N; doubleCommutatorMean=4D; commutatorMeanSquared=4N^2 m_N^2.<br>
+            With transverseSpinWeight=anticommutatorMean and D&gt;0, the Bogoliubov inequality gives (1/2) transverseSpinWeight D &gt;= N^2 k_B T m_N^2.<br>
+            These are readouts of the selected thermal operators; the complete finite spin-sum and integral calculations remain explicit inputs.
+          </div>
+          <div class="equation-note"><code>selected_readouts_and_bogoliubov_derive_the_finite_mode_bound</code> uses the corrected squared numerator and the same magnetization and denominator throughout.</div>
+        </div>
+        <div class="equation-card">
+          <div class="equation-label">An independent response with finite susceptibility</div>
+          <div class="equation" id="eq-mw-independent-response">
+            Fresh client: m(h)=h/(3(1+|h|)); |m(h)|&lt;1/3; m(h)&gt;0 for h&gt;0.<br>
+            At T=3 both corrected estimates hold with r=C=1, and each library theorem independently derives m(h)-&gt;0.<br>
+            For h&gt;0 the actual derivative is 1/(3(1+h)^2), tending to 1/3; divergent susceptibility is excluded.<br>
+            The client uses paper-local public lemmas without production diagnostic witnesses; no new framework or microscopic realization is claimed.
+          </div>
+          <div class="equation-note">The independent proof constructs its own function and derivative in <code>scripts/CheckIndependentReuse.lean</code>. Four audited public-API dependencies test the two limit deductions, the logarithmic weight, and derivative-limit incompatibility.</div>
+        </div>
+      </section>
+      <section id="logical-routes">
+        <div class="section-head"><span class="section-number">04</span><h2>Source-ordered inference routes</h2></div>
+        <article class="route-entry" data-route-id="magneticNoOrder">
+        <h3 data-route-field="identifier"><code>magneticNoOrder</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>bogoliubovInfraredSuppression</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSourceScope</code>, <code>selectOrderingChannels</code>, <code>stateOperatorAverages</code>, <code>supplyBogoliubovCalculation</code>, <code>deriveBogoliubovInequality</code>, <code>supplyFiniteModeInputs</code>, <code>supplyFiniteEstimateCalculation</code>, <code>deriveFiniteBogoliubovPackage</code>, <code>supplyThermodynamicTransfer</code>, <code>deriveInfiniteVolumeEquation</code>, <code>supplyInfraredCalculation</code>, <code>deriveDimensionSpecificBounds</code>, <code>deriveMagneticOrderSuppression</code>, <code>stateSpontaneousLimit</code>, <code>deriveFerromagneticAbsence</code>, <code>deriveAntiferromagneticAbsence</code>, <code>deriveBothMagneticOrdersAbsent</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>dimensionSpecificBounds</code>, <code>ferromagneticAbsence</code>, <code>antiferromagneticAbsence</code>, <code>bothMagneticOrdersAbsent</code></span>.</p>
+        </article>
+        <article class="route-entry" data-route-id="scopeQualifications">
+        <h3 data-route-field="identifier"><code>scopeQualifications</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>sourceScopeAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSecondMomentQualification</code>, <code>stateAxialAnisotropicScope</code>, <code>supplyAxialAnisotropicCalculation</code>, <code>deriveAxialMagneticOrderAbsence</code>, <code>stateOtherOrderAndSusceptibilityCaveat</code>, <code>supplyCrystallineComparisonCalculation</code>, <code>supplyClassicalSpinComparisonCalculation</code>, <code>retainQualifiedScopeConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>secondMomentQualification</code>, <code>axialMagneticOrderAbsent</code>, <code>otherOrderAndSusceptibilityCaveat</code>, <code>crystallineComparisonCalculation</code>, <code>classicalSpinComparisonCalculation</code>, <code>qualifiedScopeConclusion</code></span>.</p>
+        </article>
+      </section>
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Exhaustive Lean semantic ledger</h2></div>
+        <p><strong>Checked paper-local theorems:</strong> <code>admissible_exchange_has_the_actual_reported_moment</code>, <code>an_actual_exchange_moment_is_nonnegative</code>, <code>source_scope_retains_physical_exchange_support_or_convergence</code>, <code>positive_fields_are_eventually_below_any_fixed_radius</code>, <code>positive_small_fields_are_eventually_in_the_source_range</code>, <code>the_one_dimensional_bound_forces_zero_magnetization</code>, <code>the_two_dimensional_logarithmic_weight_diverges</code>, <code>the_two_dimensional_bound_forces_zero_magnetization</code>, <code>the_sqrt_log_weight_is_bounded_after_the_field_factor</code>, <code>divergent_susceptibility_excludes_a_finite_susceptibility_limit</code>, <code>source_spin_ladders_are_mutual_adjoints</code>, <code>source_gibbs_weights_are_positive_and_normalized</code>, <code>source_gibbs_energy_coordinates_reconstruct_the_hamiltonian</code>, <code>source_gibbs_thermal_average_is_the_fixed_coordinate_trace</code>, <code>source_gibbs_average_of_hermitian_observable_is_real</code>, <code>source_spin_components_have_real_thermal_averages</code>, <code>ordering_setup_retains_heisenberg_hamiltonian_spin_algebra_and_fourier</code>, <code>operator_averages_retain_gibbs_spectral_inner_product_and_selected_readouts</code>, <code>selected_readouts_and_bogoliubov_derive_the_finite_mode_bound</code>, <code>dimension_specific_bounds_force_zero_field_limit</code>, <code>finite_volume_and_small_field_limits_define_one_magnetic_result</code>, <code>source_scope_and_limit_establish_ordered_magnetization_value</code>, <code>ordered_magnetization_value_exposes_source_limit</code>, <code>an_established_magnetic_order_retains_the_actual_finite_volume_family</code>, <code>source_ordered_magnetization_limit_does_not_certify_reverse</code>, <code>spontaneous_limit_realizes_selected_volume_then_field_order</code>, <code>finite_second_moment_is_an_admissible_exchange_scope</code>, <code>axial_anisotropic_calculation_establishes_qualified_no_order</code>, <code>equation_twelve_from_finite_volume_route</code>, <code>finite_estimate_inputs_establish_bogoliubov_package</code>, <code>source_chain_establishes_infrared_bounds_and_suppression</code>, <code>no_magnetic_order_from_source_chain</code>, <code>source_chain_establishes_ordered_magnetic_absence</code>, <code>neither_ferromagnetic_nor_antiferromagnetic</code>, <code>two_channel_no_order_retains_physical_exchange_assumption</code>, <code>the_isotropic_argument_is_sound</code>, <code>the_axial_exception_can_establish_the_conclusion_outside_isotropic_premises</code>, <code>source_result_is_regime_restricted</code>, <code>spontaneous_magnetic_breaking_implies_nonzero_order</code>, <code>source_chain_blocks_spontaneous_magnetic_breaking</code>, <code>infrared_order_suppression_model_retains_paper_semantics</code>, <code>magnetic_scope_and_ordering_make_shared_infrared_setup</code>, <code>infrared_bounds_realize_shared_magnetic_expectation_suppression</code>, <code>spontaneous_limit_realizes_shared_no_breaking_bridge</code>, <code>mermin_wagner_inputs_make_shared_infrared_route_applicable</code>, <code>mermin_wagner_source_inputs_realize_source_structural_infrared_order_suppression_explanation</code>, <code>mermin_wagner_route_establishes_shared_infrared_no_order</code>, <code>mermin_wagner_route_exhibits_nonvacuous_infrared_order_suppression</code>, <code>magnetic_infrared_model_inputs_establish_theory_model_grounding</code>, <code>mermin_wagner_route_establishes_grounded_shared_infrared_no_order</code>, <code>grounded_mermin_wagner_infrared_no_order_transfers_every_shared_claim</code>, <code>the_two_gibbs_weights_are_positive_and_normalized</code>, <code>polarization_is_a_genuine_bounded_gibbs_expectation</code>, <code>polarization_has_the_stable_exponential_form</code>, <code>polarization_is_continuous</code>, <code>zero_bias_has_zero_polarization</code>, <code>an_unbounded_positive_bias_selects_the_up_orientation</code>, <code>every_finite_two_phase_system_has_zero_field_limit_zero</code>, <code>a_fixed_positive_field_selects_a_phase_at_infinite_volume</code>, <code>the_actual_two_phase_family_has_distinct_iterated_magnetizations</code>, <code>critical_response_at_zero</code>, <code>critical_response_magnitude</code>, <code>critical_response_is_bounded</code>, <code>critical_response_at_positive_field</code>, <code>critical_response_is_odd</code>, <code>critical_response_is_at_most_the_sqrt_scale</code>, <code>critical_response_satisfies_the_one_dimensional_bound</code>, <code>critical_response_satisfies_the_two_dimensional_bound</code>, <code>critical_response_has_zero_positive_field_limit</code>, <code>the_positive_field_critical_derivative_is_computed</code>, <code>the_actual_critical_susceptibility_diverges</code>, <code>the_critical_response_has_an_actual_divergent_derivative</code>, <code>both_source_bounds_and_zero_order_allow_infinite_susceptibility</code>, <code>ordered_response_magnitude_at_nonzero_field</code>, <code>ordered_response_at_positive_field</code>, <code>ordered_response_has_a_nonzero_positive_field_limit</code>, <code>ordered_response_does_not_have_zero_positive_field_limit</code>, <code>zero_temperature_bounds_do_not_suppress_the_ordered_response</code>, <code>the_printed_extra_field_allows_a_nonzero_ordered_response</code>, <code>field_dependent_coefficients_do_not_supply_the_source_bound</code>, <code>both_corrected_bounds_allow_an_actual_infinite_susceptibility</code>, <code>empty_list_origin_does_not_exclude_physical_on_site_exchange</code>, <code>one_site_source_box_retains_actual_lattice_and_reciprocal_data</code>, <code>spin_half_matrices_realize_noncommutative_physical_spin_algebra</code>, <code>finite_reciprocal_box_does_not_supply_spin_fourier_transform</code>, <code>finite_bravais_box_does_not_supply_noncommutative_spin_algebra</code>, <code>periodic_spin_box_does_not_supply_heisenberg_hamiltonian</code>, <code>positive_partition_function_does_not_supply_gibbs_weights</code>, <code>one_state_source_gibbs_ensemble_is_nonvacuous</code>, <code>reciprocal_mode_does_not_supply_selected_ladder_operators</code>, <code>selected_ladder_operators_do_not_supply_thermal_scalar_readouts</code>, <code>gibbs_ensemble_does_not_supply_degenerate_pair_exclusion</code>, <code>finite_zero_magnetization_does_not_imply_thermodynamic_no_order</code>, <code>independently_assigned_finite_and_infinite_values_do_not_realize_a_thermodynamic_limit</code>, <code>the_noninteracting_control_uses_normalized_spin_half_weights</code>, <code>the_noninteracting_control_has_an_actual_thermodynamic_family</code>, <code>the_noninteracting_control_has_actual_zero_field_suppression</code>, <code>the_noninteracting_control_has_both_actual_magnetic_limit_orders</code>, <code>source_selected_magnetic_limit_does_not_certify_reversed_order</code>, <code>no_magnetic_order_does_not_exclude_other_order_or_susceptibility</code>, <code>magnetic_no_order_does_not_imply_no_other_order_or_finite_susceptibility</code>, <code>finite_second_moment_without_isotropy_does_not_forbid_magnetic_order</code>, <code>positive_range_label_does_not_bound_exchange_couplings</code>, <code>nonnegative_reported_moment_does_not_supply_actual_exchange_sum</code>, <code>axial_exception_is_distinct_from_isotropic_and_generic_anisotropy</code>, <code>an_axial_zero_order_readout_is_outside_the_isotropic_argument</code>, <code>finite_exchange_support_does_not_repair_a_wrong_reported_moment</code>, <code>the_noninteracting_positive_field_response_is_positive</code>, <code>zero_exchange_does_not_force_zero_magnetization_at_nonzero_field</code>.</p>
+        <p><strong>Checked route-realization theorems:</strong> <code>spontaneous_atom_retains_common_finite_volume_and_field_limits</code>, <code>source_scope_atom_retains_physical_exchange_support_or_convergence</code>, <code>ordering_atom_retains_dimension_correct_origin_and_source_operators</code>, <code>operator_average_atom_retains_source_gibbs_and_bogoliubov_construction</code>, <code>operator_average_atom_proves_positive_normalized_boltzmann_weights</code>, <code>every_source_claim_has_semantics</code>, <code>magnetic_no_order_route_is_semantically_realized</code>, <code>scope_qualifications_route_is_semantically_realized</code>, <code>route_semantic_realization_is_exhaustive</code>.</p>
+        <p><strong>Checked source-map theorems:</strong> <code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>source_calculations_and_scope_inputs_are_premise_free</code>, <code>source_qualification_inputs_are_premise_free</code>, <code>result_steps_apply_exact_physical_predecessors</code>, <code>scope_qualifications_form_an_independent_route</code>.</p>
+        <p><strong>Semantic atoms:</strong> <code>sourceScopeHolds</code>, <code>orderingChannelsAreSelected</code>, <code>operatorAveragesExist</code>, <code>bogoliubovCalculationHolds</code>, <code>bogoliubovInequalityHolds</code>, <code>finiteModeInputsHold</code>, <code>finiteEstimateCalculationHolds</code>, <code>finiteBogoliubovPackageHolds</code>, <code>thermodynamicTransferHolds</code>, <code>infiniteVolumeEquationHolds</code>, <code>infraredCalculationHolds</code>, <code>dimensionSpecificBoundsHold</code>, <code>magneticOrderExpectationIsSuppressed</code>, <code>spontaneousLimitHolds</code>, <code>ferromagneticOrderIsAbsent</code>, <code>antiferromagneticOrderIsAbsent</code>, <code>bothMagneticOrdersAreAbsent</code>, <code>secondMomentQualificationHolds</code>, <code>axialAnisotropicScopeHolds</code>, <code>axialAnisotropicCalculationHolds</code>, <code>axialMagneticOrderIsAbsent</code>, <code>otherOrderAndSusceptibilityRemainPossible</code>, <code>crystallineComparisonCalculationHolds</code>, <code>classicalSpinComparisonCalculationHolds</code>, <code>qualifiedScopeConclusionHolds</code>.</p>
+        <p><strong>Source claims:</strong> <code>sourceScope</code>, <code>orderingChannels</code>, <code>operatorAverages</code>, <code>bogoliubovCalculation</code>, <code>bogoliubovInequality</code>, <code>finiteModeInputs</code>, <code>finiteEstimateCalculation</code>, <code>finiteBogoliubovPackage</code>, <code>thermodynamicTransfer</code>, <code>infiniteVolumeEquation</code>, <code>infraredCalculation</code>, <code>dimensionSpecificBounds</code>, <code>magneticOrderSuppression</code>, <code>spontaneousLimit</code>, <code>ferromagneticAbsence</code>, <code>antiferromagneticAbsence</code>, <code>bothMagneticOrdersAbsent</code>, <code>secondMomentQualification</code>, <code>axialAnisotropicScope</code>, <code>axialAnisotropicCalculation</code>, <code>axialMagneticOrderAbsent</code>, <code>otherOrderAndSusceptibilityCaveat</code>, <code>crystallineComparisonCalculation</code>, <code>classicalSpinComparisonCalculation</code>, <code>qualifiedScopeConclusion</code>.</p>
+        <p><strong>Source-ordered inference steps:</strong> <code>stateSourceScope</code>, <code>selectOrderingChannels</code>, <code>stateOperatorAverages</code>, <code>supplyBogoliubovCalculation</code>, <code>deriveBogoliubovInequality</code>, <code>supplyFiniteModeInputs</code>, <code>supplyFiniteEstimateCalculation</code>, <code>deriveFiniteBogoliubovPackage</code>, <code>supplyThermodynamicTransfer</code>, <code>deriveInfiniteVolumeEquation</code>, <code>supplyInfraredCalculation</code>, <code>deriveDimensionSpecificBounds</code>, <code>deriveMagneticOrderSuppression</code>, <code>stateSpontaneousLimit</code>, <code>deriveFerromagneticAbsence</code>, <code>deriveAntiferromagneticAbsence</code>, <code>deriveBothMagneticOrdersAbsent</code>, <code>stateSecondMomentQualification</code>, <code>stateAxialAnisotropicScope</code>, <code>supplyAxialAnisotropicCalculation</code>, <code>deriveAxialMagneticOrderAbsence</code>, <code>stateOtherOrderAndSusceptibilityCaveat</code>, <code>supplyCrystallineComparisonCalculation</code>, <code>supplyClassicalSpinComparisonCalculation</code>, <code>retainQualifiedScopeConclusion</code>.</p>
+        <p><strong>Independent argument routes:</strong> <code>magneticNoOrder</code>, <code>scopeQualifications</code>.</p>
+        <p><strong>Argument-route classifications:</strong> <code>bogoliubovInfraredSuppression</code>, <code>sourceScopeAssessment</code>.</p>
+      </section>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="magneticNoOrder">
+        <h3 data-route-field="identifier"><code>magneticNoOrder</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>bogoliubovInfraredSuppression</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSourceScope</code>, <code>selectOrderingChannels</code>, <code>stateOperatorAverages</code>, <code>supplyBogoliubovCalculation</code>, <code>deriveBogoliubovInequality</code>, <code>supplyFiniteModeInputs</code>, <code>supplyFiniteEstimateCalculation</code>, <code>deriveFiniteBogoliubovPackage</code>, <code>supplyThermodynamicTransfer</code>, <code>deriveInfiniteVolumeEquation</code>, <code>supplyInfraredCalculation</code>, <code>deriveDimensionSpecificBounds</code>, <code>deriveMagneticOrderSuppression</code>, <code>stateSpontaneousLimit</code>, <code>deriveFerromagneticAbsence</code>, <code>deriveAntiferromagneticAbsence</code>, <code>deriveBothMagneticOrdersAbsent</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>dimensionSpecificBounds</code>, <code>ferromagneticAbsence</code>, <code>antiferromagneticAbsence</code>, <code>bothMagneticOrdersAbsent</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scopeQualifications">
+        <h3 data-route-field="identifier"><code>scopeQualifications</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>sourceScopeAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSecondMomentQualification</code>, <code>stateAxialAnisotropicScope</code>, <code>supplyAxialAnisotropicCalculation</code>, <code>deriveAxialMagneticOrderAbsence</code>, <code>stateOtherOrderAndSusceptibilityCaveat</code>, <code>supplyCrystallineComparisonCalculation</code>, <code>supplyClassicalSpinComparisonCalculation</code>, <code>retainQualifiedScopeConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>secondMomentQualification</code>, <code>axialMagneticOrderAbsent</code>, <code>otherOrderAndSusceptibilityCaveat</code>, <code>crystallineComparisonCalculation</code>, <code>classicalSpinComparisonCalculation</code>, <code>qualifiedScopeConclusion</code></span>.</p>
+        </article>
+      </section>
+    </main>
+  </article>
+</body>
+</html>

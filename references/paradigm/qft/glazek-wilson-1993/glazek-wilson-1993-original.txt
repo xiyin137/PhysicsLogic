@@ -1,0 +1,755 @@
+PHYSICAL REVIEW D                                     VOLUME 48, NUMBER 12                                          15 DECEMBER 1993
+
+
+                                              Renormalization         of Hamiltonians
+                                                          Stanigaw D. Glazek
+                      Institute   of Theoretical Physics, Warsaw Uniuersity,   ul. Hoza 69, 00-681 Warsaw, Poland
+
+                                                          Kenneth G. Wilson
+                Department   of Physics, The Ohio State Uniuersity, I 74 West 18th Avenue, Columbus, Ohio 43210-1106
+                                                         {Received 28 April 1993)
+                 This paper presents a new renormalization procedure for Hamiltonians such as those of light-front
+              field theory. The bare Hamiltonian with an arbitrarily large, but finite cutoff, is transformed by a spe-
+              cially chosen similarity transformation.   The similarity transformation has two desirable features. First,
+              the transformed Hamiltonian is band diagonal: in particular, all matrix elements vanish which would
+              otherwise have caused transitions with big energy jumps, such as from a state of bounded energy to a
+              state with an energy of the order of the cutoff. At the same time, neither the similarity transformation
+              nor the transformed Hamiltonian, computed in perturbation theory, contain vanishing or near-vanishing
+              energy denominators.      Instead, energy differences in denominators can be replaced by energy sums for
+              purposes of order of magnitude estimates needed to determine cutoff dependences. These two properties
+              make it possible to determine relatively easily the list of counterterms needed to obtain finite low energy
+              results (such as for eigenvalues). A simple model Hamiltonian is discussed to illustrate the method.
+
+              PACS number(s): 11.10.Gh
+
+
+
+                    I. INTRODUCTION                                     light-front dynamics makes it impossible to create parti-
+                                                                        cles from a bare vacuum by a translationally      invariant
+   Light-front field theory raises very complex renormal-               Hamiltonian and in addition the number of constituents
+ization issues. Furthermore, traditional Lagrangian ap-                 in a given eigenstate is limited. Light-front counterterms
+proaches to renormalization do not apply because light-                 to the longitudinal infrared cutoff dependence become a
+front field theories are defined instead by their Hamiltoni-            possible alternative source for features normally associat-
+an. This paper explains a new formalism for renormal-                   ed in standard equal-time dynamics with a nontrivial vac-
+ization of Hamiltonians including determination of the                  uum structure, including spontaneous symmetry breaking
+required cutoff-dependent counterterms.        Our interest in          and confinement.
+the formalism is stimulated by its potential applicability                 Powerful methods for finding counterterms in light-
+to light-front QCD.                                                     front Hamiltonians     are necessary to verify these hy-
+   The basic reasons for investigating the new method of                potheses. Even if it turns out that the light-front coun-
+constructing counterterms in light-front Hamiltonians                   terterms are not able to solve all problems, we may still
+are the following.                                                      learn about why they fail.
+   The light-front Fock space description of elementary                    We consider a Hamiltonian H =Hp+HI Hp is as-     ~
+
+
+
+
+particles is a natural basis for explaining the Feynman                 sumed to be well understood and its eigenstates ~i ) and
+parton model of hadrons. However, this is not yet ac-                   corresponding eigenvalues E, are known. HI is an in-
+complished because severe divergences appear in light-                  teraction which requires a solution. The analysis in per-
+front dynamics. There is an urgent need for powerful                    turbation theory of divergences generated from Hl is
+methods of constructing Hamiltonian counterterms in or-                 complicated by the presence of vanishing energy denomi-
+der to understand the field-theoretical light-front basis of            nators due to nearly degenerate eigenstates of Hp. These
+the parton model of hadrons.                                            vanishing denominators make it hard to construct upper
+   The light-front counterterms have complex structure                  bounds on complex perturbative formulas, bounds that
+and contain free functions, not just a few free parameters              are useful to separate divergent from convergent terms.
+in their finite parts. Physically required values of the                At the same time, the terms in HI that cause the diver-
+functions have to be found in part by fitting experimental              gences in perturbation theory involve large jumps in ener-
+data. But, the functions can be severely constrained by                 gy. The reason for this is that they involve the creation
+symmetry      requirements.     Full rotational     symmetry,           or destruction of high-energy virtual particles in interac-
+which is not explicitly satisfied in the light-front formula-           tion with low energy constituents. A simple 3 X 3 matrix
+tion, provides the most powerful constraints. In turn, the              Hamiltonian in a basis of eigenstates of Hp will illustrate
+counterterms are surely necessary to obtain rotational in-              the problem:
+variance.                                                                            A    gA gA
+   The infrared longitudinal cutoff properties of light-
+front theory suggest another fundamental role for the
+                                                                               H= gA       m   gm
+counterterms. Namely, the longitudinal infrared cutoff in                           gA gm       m
+
+0556-2821/93/48(12)/5863(10)/$06. 00                            48     5863                      1993 The American Physical Society
+5864                              STANISQAW D. GKAZEK AND KENNETH G. WILSON                                               48
+
+In this matrix, there are two low-energy degenerate              small energy denominators,     e.g. , the denominators in-
+eigenstates of IIo with eigenvalue m and one high-energy         volving differences of the highest energy kept minus the
+state whose eigenvalue A defines the cutoff. Then the            lowest energy eliminated.     A need for renormalization
+source of the divergences in such H would be the off-            procedures in Hamiltonian calculations of the S-matrix
+diagonal matrix elements gA which jump from the ener-            elements has been recently exemplified in Refs. [7,8]. Ex-
+gies order m to the energies order A, while the source of        amples of original and review articles which discuss the
+vanishing energy denominators would be the off-diagonal          light-front and closely related infinite momentum frame
+terms gm between the two degenerate states of energies           dynamics can be found in Ref. [9].
+order rn. In this simple case, one would use degenerate             The new renormalization formalism is introduced in
+perturbation theory for small enough g to compute per-           Sec. II. Section III describes the application to an ele-
+turbative corrections to the low-energy states, thereby          mentary model. Details of the model analysis to all or-
+avoiding any problems with vanishing energy denomina-            ders in perturbation theory are given in Appendix A.
+tors. The question is how to avoid similar problems when         Section IV concludes the paper. Appendix 8 provides an
+one has a Aeld theory with a continuum of energy eigen-          example of nonperturbative       divergences   in a band-
+values rather than isolated degenerate subsets as in the         diagonal Hamiltonian.
+example.
+    In this paper, a formalism will be developed which
+converts an arbitrary Hamiltonian          H to a "band-
+diagonal" H' so that the "far off-diagonal" terms that are            II. SIMILARITY RENORMALIZATION SCHEME
+the cause of perturbative divergences will be eliminated.
+We will give a precise definition of "band-diagonal" later           Let us consider a Hamiltonian
+but the intent is that a matrix element H lies in the band
+if E, and E either are of the same order of magnitude or                      IIo+III                                   (2. 1)
+are both below a threshold energy Eo. In contrast, a "far        with a cutoff A, where Hl includes both a bare interac-
+off-diagonal" matrix element has E,       ))E.    or E ))E,      tion and any necessary counterterms.      Strong A depen-
+with at least one energy much greater than Eo. Given a           dence of the eigenvalues and eigenvectors of H will be
+Hamiltonian that is "band diagonal" and where the off-           generated in perturbation theory unless one has found the
+diagonal terms inside the band are treatable by perturba-        structure of the necessary counterterms, because the bare
+tion theory, no ultraviolet divergences can arise in pertur-     interaction couples states below a Axed energy A, to all
+bation expansions to any finite order. The reason for this       states from between I, and A with growing strength. The
+is that if one starts with an external state of Axed energy,     similarity renormalization scheme is based on the obser-
+and one applies the interaction Hl of the banded Hamil-          vation that if those couplings with large energy jumps
+tonian only a finite number of times to this state, the re-      were removed, the divergences could not be generated in
+sulting state has a finite upper bound on the energies it        finite orders of perturbation theory. So, we consider a
+contains and so no divergent integrals (i.e. , integrals sen-    similarity transformation    of the Hamiltonian matrix H
+sitive to the cutoff' A) can occur in any finite order of per-   such that the transformed Hamiltonian matrix H' has all
+turbation theory. If a Hamiltonian is "band-diagonal"            troublesome elements far away from its diagonal equal
+but its immediate off-diagonal terms within the band are         zero. A dependence appears in the transformed Hamil-
+not small enough for perturbation theory to be valid,            tonian in the nonzero matrix elements which are close to
+there can still be nonperturbative divergences. An exam-         diagonal. The cutoff dependence can be removed from
+ple is given in Appendix B. We apply our formalism to a          these matrix elements by introducing counterterms. The
+simplified model to demonstrate how one can use it to            similarity matrix should approach unity when the trou-
+find a generally valid structure of Hamiltonian counter-         blesome interaction is zero, since we work in the basis of
+terms in perturbation theory to all orders.                      eigenstates of Ho and Ho is therefore already "band diag-
+    In two previous papers on renormalization-group              onal" too. Similarity transformations preserve eigenval-
+methods applied to Hamiltonians, a simpler approach to           ues and therefore the transformed Hamiltonian H' has
+renormalization     was used, where all eigenstates of Ho        the same spectrum as H.
+with energies above a finite bound A, are eliminated, leav-         The new Hamiltonian H' is given by the formula
+ing an effective Hamiltonian for the remaining lower en-
+ergy states [1,2]. (This simpler renormalization-group                                                                  (2.2)
+method was applied to light-front field theory in Ref. [3].)     where S is the similarity   matrix which is unitary,
+An example of studies of transverse cutoff dependence            S '=S~. S can be written as
+and low-order counterterms        in a light-front Yukawa
+model can be found in Ref. [4], where one can also find              S =1+T,                                         (2.3)
+references to the growing literature           on light-front
+theories. A closely related model of the effective Hamil-        where T —+0 when Hl ~0. Unitarity of S implies that
+tonian renormalization      procedure for transverse light-            T + T~+ T~T =0 .                                 (2.4)
+front divergences is discussed in Ref. [5]. The mass coun-
+terterms in Fock space representation          for light-front   We        introduce
+                                                                                   two parts      of T:     the Hermitian
+Hamiltonians are discussed in Ref. [6]. Unfortunately,           h   = '(T+T"),
+                                                                      —,           and    anti-Hermitian,     a = —,'(T —T ).
+the simpler effective Hamiltonian approach suffers from          Equation (2.4) can be rewritten as
+48                                      RENORMALIZATION             OF HAMILTONIANS
+
+                                                          (2.5)            [a, HO]=DR(HI+ [Ho, h ]+ T HI+HIT+ T HT) .
+Thus, h and a are not independent and h is of higher or-                                                                  (2. 13)
+der in the bare interaction than a.                                 From this condition we can find the similarity matrix re-
+  The new interaction        Hamiltonian is defined   as
+                                                                    cursively in perturbation theory to all orders in the in-
+HI=H' —Ho, so that the new free Hamiltonian is the                  teraction HI since we know the eigenstates and eigenval-
+same as the old one and we have
+                                                                    ues of Ho. The commutator of a with Ho is the lowest-
+     HI=HI+T H+HT+T HT .                                 (2.6)      order term in Eq. (2. 12) involving the similarity matrix
+                                                                    and it may be used to begin the recursion. Then, it fol-
+Then, we demand that HI is "band diagonal,           "
+                                                     which          lows that
+means that the matrix elements of HI which are far away
+from the diagonal are zero. In order to define what we
+                                                                    HI =DP [HI + [Ho, h ] + T HI +HI T + TtHT]            (2. 14)
+mean by the matrix elements which are far away from the
+diagonal we introduce notions of diagonal remotum of a
+matrix M, denoted DR[M], and diagonal proximum of                   since DP[a]=0 by definition. We observe that the argu-
+M, denoted DP[M]. Diagonal proximum refers to the                   ments of DR and DP in Eqs. (2. 13) and (2. 14) are the
+"band-diagonal" part of a matrix and diagonal remotum               same. We denote this argument by Q.
+to the "far off-diagonal" part.                                        For the purpose of carrying out the renormalization
+   Suppose    an operator       M has matrix elements               program in perturbation theory to all orders we rewrite Q
+                                                                    in a different form. Namely, we use the inverse of the
+M, =(i~M~j)
+    .               between     the   eigenstates of Ho,
+                                                                    similarity relation from Eq. (2.2) and the unitarity condi-
+Ho~i ) =E, ~i ). The indices i and  j   run from 0 to some
+                                                                    tion from Eq. (2.4) to express HI by HI in all terms of Q
+big number determined by the cutoff A which defines the
+size of the matrix M. The diagonal remotum of M has                 except for the erst term which is HI itself:
+the same matrix elements as M when i is far away from           j
+in some prescribed       way, and the matrix elements
+                                        j
+DR[M];J for the close indices i and are equal to zero.                     Q =HI
+                                                                                  —[Ho, h ]+HI(a —h) —(a +h)HI'
+Then, DP[M]=M —         DR[M], i.e. , DP[M]; are the same                      + (a + h)H'(a —Ii) .                       (2. 15)
+                          j
+as M," when indices i and are close to each other in the
+prescribed way. For example, we may choose
+                                                                    The similarity  renormalization scheme is defined recur-
+     DP[M],) =M;                                          (2.7)
+                                                                    sively in powers of the bare interaction Hamiltonian in
+when                                                                the following way.
+                                                                       Let us assume for simplicity that the bare interaction
+     (0+ 1) lE, E, ((P 1)(E, +—
+                   l          E, )—
+                                  +2EO,                   (2. 8)    Hamiltonian is proportional to a coupling constant g,
+where Il& 1, E, and E are the eigenvalues of Ho (as-                with counterterms of higher order:
+sumed to be positive), and Eo is some fixed constant.
+Equation (2. 8) implies that (2.7) holds when                              HI =g~I +g'~2+g'~3+                             (2. 16)
+                       E —Eo
+     PE, +ED&E, &                                         (2.9)      g VI is the bare interaction projected on the space limited
+                                                                     by the cutoff A and Vz for k =2, 3, . . . denote the coun-
+Otherwise DP[M]; =0. The above choice removes the                    terterms. Correspondingly,
+possibility that small energy difFerences appear in the
+denominators of perturbation theory. This becomes clear                    HI' =g ~'I   +g'~z+g'~3+                        (2. 17)
+in further discussion.
+                                                                     and
+   The new interaction Hamiltonian      must satisfy the
+proximity condition                                                        a =ga, +g a2+g'a3+                              (2. 18)
+     HI = DP [HI ],                                      (2. 10)     The matrix h is of order     g,
+which implies the following    condition    on the similarity              h =g h2+g h3+                                   (2. 19)
+matrix through Eq. (2.6):
+                                                                     where, from Eq. (2.5),
+       DR[HI+ T H +HT+T HT]=0 .                          (2. 11)
+                                                                           h„=—                 (akai —hkhi) .
+                                                                              1
+                                                                                                                           (2.20)
+This equation may be slightly rewritten                                            k, l;k+1=n
+
+DR[HI+ [Ho, h]+[Ho, a]+T HJ+HIT+T HT]=0,                                In order to define the recursion formulas for the coun-
+                                                                     terterms we rewrite Q from Eq. (2. 15) as a series in g,
+                                                         (2. 12)
+                                                                           Q =gQi+g'Q2+g'Q3+                               (2.21)
+and then satisfied by imposing the following condition on
+the matrix a:                                                        so that
+5866                                                   STANISKAW D. GKAZEK AND KENNETH G. WILSON                                                         48
+
+                                              n   —1                   n   —1                         n   —1
+                                h„„)—g (a„k+h„k)Vt+ g (ak+h1, )Hp(a„k —h„k)
+       Q„= V„—IHo, h„]+ g Vk(a„„—
+                                              k=1                      k=1                            k=1
+                            n   —2n —1 —k
+                   +g               g (ak+hi, )V('(a„k        )
+                                                                  —h„k () .                                                                          (2.22)
+                            k=1 /=1
+
+   Equation (2.22) is our basic result. It is visible that the                      Thus, the unitarity condition is not manifest in the first
+structure of Q„ is generated by terms involving only Vk,                            approximation.    The nonperturbative iterative procedure
+ak, and hk with k (n, except for V„and one term on the                              is defined by
+right-hand side of Eq. (2.22) which involves h„. h„ is ex-
+pressed by lower-order terms through Eq. (2.20) and V„                                    Q„+,=H, („+,) [H„—
+                                                                                                           hN ]+HIN(aN                     hN )—
+completes the definition of Q„by eliminating the diver-                                                    (aN+ hN )HIN + (aN+ hN )HN(aN          hN )
+gent cutoff dependence of other terms. Now, since all Vk
+and ak for k = 1, 2, . .. , n —1 are generated            from                                                                                      (2.30)
+Qk, k = 1, 2, ... , n
+                      —1, we have the recursion which
+                                                                                    where the (%+1)th approximation                to the counterterm in
+expresses Q„by Qk, k = 1, 2, .. . , n —1. Expression (2.22)
+                                                                                    Hl~~+, )=gV, + V~+, is defined                to remove all diver-
+for Q„ is designed in such a form, that the counterterm                             gences in QN+, . The complementary                recursive relations
+ V„appears in it only once and linearly, added to poten-                            are
+tially divergent terms. Thus, the necessary structure of
+ V„which makes Q„ independent of the big A can be                                         HI(N+ ) )
+                                                                                                      = DP [QN+ 1]                                  (2.31)
+determined from the knowledge of finite Q's of lower or-
+ders and operators appearing in Eq. (2.22).                                               [aN+) Ho]             DR[QN+1]                            (2. 32)
+   Finally, we obtain expressions for V„' and a„. Namely,                           and
+       V„'    =DP[Q„]                                                      (2.23)         hN+1            (aN    hN )                               (2.33)
+and                                                                                 If a limit of this procedure when            X~
+                                                                                                                           ~ exists, the result-
+                        DR[Q„],                                                     ing limiting matrices for large X provide a solution to the
+       anij                                                                (2.24)   renormalization problem for the initial Hamiltonian H.
+                                J    I
+                                                                                    It is visible that the unitarity constraints on the similarity
+This is the only equation which involves energy denomi-                             matrix are satisfied only in the limit X —    +        ~.
+                                                                                                                                        Equation
+nators. Since DR[Q„]; vanishes unless E, and E lie                                  (2.33) implies unitarity constraints if hN+1 —   hN. One has
+outside the band condition from Eq. (2.8) one can verify                            to verify this procedure on a case by case basis, since it is
+that                                                                                not possible to generally determine if it is convergent.
+                p —1 (E,          2Ep                                               When the unitarity condition is satisfied the Hamiltonian
+                         ' +E,
+                             ' &+       '          (2.25)                           H' is Hermitian and has the same spectrum as H.
+                                    +1                   +1
+                                                                                       Although H' does not introduce cutoff dependence to a
+which confirms our claim that energy differences are of                             desired order of perturbation theory for a sufficiently
+order their sums.                                                                   large A it may still happen that H' has large off-diagonal
+   The induction to all orders in g defines the similarity                          matrix elements so that its eigenstates may depend on the
+renormalization scheme in perturbation theory. We are                               cutoff A in a genuinely nonperturbative way. An exam-
+interested in construction of the counterterms         V„ for                       ple of such situation is considered in Appendix B.
+n    2y 3)    x)
+              ~   ~ ~
+                        y       ~
+                                                                                       The bare Hamiltonian may be cut off in various ways,
+   Knowing the generally valid structure of counterterms,                           not necessarily only by restricting its domain. One may
+one can use Eqs. (2.5), (2. 13), and (2. 14) to find the new                        consider the initial Hamiltonian to have built in diagonal
+Hamiltonian H' for some values of P and Eo in Eq. (2.8)                             proximity bounds with Eo-A and/or p very large in
+in an iterative procedure which is not confined to pertur-
+                                                                                    comparison to 1. Then, one can reduce the bounds to
+bation theory. In the first approximation one has                                   finite Ep and p in the same renormalization scheme. The
+                                                                                    resulting Hamiltonians H' for different parameters Eo
+       Qi =gV1 .                                                           (2.26)
+                                                                                    and p are related by a new renormalization-group          rela-
+Neither divergences nor counterterms appear in this case.                           tion.
+The first approximation to a new interaction is                                        We proceed to explain               how   the similarity   method
+                                                                                    works in a model.
+       HI(=DP[gV1                        ],                                (2.27)
+and the similarity matrix is                                                                               III. MODEL APPLICATION
+       [a„Hp] =DR[gV, ],                                                   (2.28)      In this section we present application of the similarity
+together with                                                                       renormalization scheme to the model from Appendix B 1
+                                                                                    of Ref. [5]. Our interest in the model was stimulated by a
+                                                                           (2.29)   special case of the two-fermion bound-state eigenvalue
+                                         RENORMALIZATION           OF HAMILTONIANS                                                          5867
+
+problem in light-front quantum field theory. The model                    8it(z, z')=1 —8p(z, z') .                                         (3.8)
+is exactly solvable and provides a well-understood testing
+ground.                                                             For example, the above definitions imply that 8~(z, z') = 1
+   The eigenvalue problem of the model is given in a form          when
+of the equation                                                                                   z' —b
+                                                                          pz'+b)z &                                                         (3.9)
+    (z + m)P(z) —g      I dz'P(z') =M/(z)
+                         0
+                                               .          (3. 1)
+                                                                    where
+Originally, z denoted the square of the relative transverse
+momentum of two fermions,        I was the square of the fer-
+mion mass, and g was the square of the fermion-boson
+                                                                                P —1
+                                                                                   2
+                                                                                                                                        (3.10)
+coupling constant multiplied by the appropriate factors             and
+emerging in a one boson exchange effective interaction.
+M was the eigenvalue, equal to the mass squared of the
+corresponding      eigenstate.  P(z) was a wave function                  c=2 m+                                                        (3. 11)
+describing the relative motion of fermions. In the present
+consideration those facts are mentioned merely for pro-             Thus, 8~(z, z')=1 when
+viding connection between the model and its origin [4,5].
+The original Hamiltonian eigenvalue equation in quan-                      E, E, = —
+                                                                                   ~z
+                                                                                      —z'~                  —(z+z'+c),
+                                                                                                             1
+                                                                                                                                        (3. 12)
+turn field theory involved complicated dynamics in a lon-
+                                                                                                            8
+gitudinal direction. All these complications, including             where
+spin degrees of freedom, are removed here for simplicity.
+   The important feature of the eigenvalue problem in Eq.
+                                                                                   +1                                      (3.13)
+(3. 1) is that the integral extends to infinity and generates                 P —1
+divergences in the spectrum. An easy way to see a diver-            Equation (3. 12) is important, since it implies that the en-
+gence is to notice that the wave function P(z) falls off            ergy differences in denominators of perturbation theory
+asymptotically as z ' and the integral is logarithmically           are on the order of the energies themselves. Therefore,
+divergent.      Renormalization     of this model using             one is able to make estimates in perturbation theory
+differential equations in the effective Hamiltonian renor-          without encountering problems with small denominators.
+malization scheme is explained in Ref. [5]. Now, we shall              We consider expressions for operators V, Q, V', a, and
+test the similarity renormalization      scheme armed with          h order by order in the coupling constant g. We need to
+that experience.                                                    explicitly discuss some features of Q up to third order in
+   We introduce the Hamiltonian H0 and its eigenstates,             g in order to discover the structure of divergences and
+                                                                    observe cancellations which occur in the similarity ma-
+    H ~z) =(z+m)         z),                              (3.2)     trix T or its Hermitian conjugate. Then, the induction to
+and the bare interaction     V with the matrix elements             all orders in g is explained.
+                                                                       We begin with first-order terms. From Eq. (2.22) we
+                                                          (3.3)     find that
+Thus, our eigenvalue problem takes the form                               Q, (z, z')= V, (z, z')=
+                                                                                                            —1 .                        (3. 14)
+                                                                    Consequently,         from Eq. (2.23),
+                                                          (3.4)
+                                                                          Vi (z, z') = —8+(z, z'),                                      (3. 15)
+It is convenient to denote matrix elements of all operators
+as functions of two arguments. For example,                         and from Eq. (2.24), we obtain that
+
+    (Z~H ~z') =H (z, z') =h (z)5(z —       z'),           (3.5)                           8~ (z, z')
+                                                                          a, (z, z') =        Z   —Z'                                   (3.16)
+where ho(z) =z +m, or
+                                                                    No divergence appears in the first order and there is no
+     (Z~DP[ V]~z') =8p(z, z') V(z, z'),                   (3.6)     first order counterterm.    In higher-order terms we need
+                                                                    estimates on various first-order quantities. For example,
+where V(z, z') = (z~ V~z') and 8&(z, z') is a diagonal prox-
+imum factor. The latter is defined as                                       Q, (z, z')~   (c, ,                                         (3. 17)
+                        —1             — 2Eo                        where—  c, is a finite positive constant.               From Eqs. (3. 12)
+    8p(z, z') =8
+                   /3
+                                . )+
+                   P+1 (E,' +E,'     +1 ~E, E,
+                                               ,
+                                                                    and (3. 16) it follows that
+
+                                                          (3.7)
+                                                                            a, (z, z')~   (          C)
+                                                                                                                                        (3.18)
+where, according to Eq. (2.8), E, =z +m, E, =z'+m, Eo
+is a finite energy constant, and 0 is the step function. The        where this time c,              =8 and d, =c. Similar estimates for
+precise value of Eo is not important. P must be greater             higher-order  terms                 involve    powers   of logarithms      of
+than 1. The corresponding diagonal remotum factor is                Z +Z     +C.
+5868                                             STANISKAW D. GKAZEK AND KENNETH G. WILSON                                                                                    48
+
+   Our convention for using constants as c, and d is fol-                                                                             z +z'+c
+                                                                                    &
+                                                                                                       I   Q2(z, z')     I    c2 ln                                        (3.25)
+lowing. When we consider estimates at certain order, for                                                                                  2
+example, n, , and derive a new bound which contains a
+                                                                                                 where c2 and d2 are some suitable positive constants.
+constant, for example c„, which is similar to a constant
+denoted earlier by the same symbol c„ in the already                                             Equation (3.25) implies a similar bound on V2, since
+found bounds in this order, we replace the previous con-                                         Vz = DP [ Q z ]. Moreover, for illustration, since
+stant everywhere in the nth-order bounds by the new con-
+stant if the new constant gives bigger bounds. Thus, c& is
+a supremum of the sufficiently large constants from vari-
+                                                                                                       a2(z, z')     =,—     0~(z, z')
+                                                                                                                              z' z Q2(z, z'),                              (3.26)
+
+ous bounds in first-order operators, and d is an infimum          &
+                                                                                                 and the energy difference in the denominator is bounded
+of the sufficiently small constants. We use this conven-                                         from below by the diagonal remotum condition, we have
+                                                                                                 a useful bound of the type
+tion in higher orders. We do not need to write the con-
+stants explicitly. We only need to know that such finite
+constants exist, since we do not yet consider the conver-
+gence of the series expansions in g. The convergence is-
+sue in this model is settled later.
+                                                                                                       la2(z, z')            ~,
+                                                                                                                              Z+Z +
+                                                                                                                                      2
+                                                                                                                                              ln
+                                                                                                                                                   z +z'+c
+                                                                                                                                                                           (3.27)
+
+                                                                                                 which can be used in perturbative analysis to all orders in
+   The second-order term in Eq. (2.22) reads                                                     g (see Appendix A).
+       Q2= V2 —[Ho, hi j+ V', a, —a, V1+a1Ho                               1            (   19      The third-order term in Q involves features which need
+                                                                                                 to be discussed. From Eq. (2.22),
+From Eq. (2.20) we have h 2 = —,' a1 and                                                                     —[Ho, h3 j + V', (a2 —hz) —(az+h2)V', + V2a,
+                                                                                                 Q3        V3
+
+       hz(z, z') =      — dy                                                            (3.20)             —a, V2+a, Ho(a2 —h2)+(a2+h2)Hoa, +a, V', a, .
+                        2       0       Z    y     y     Z
+
+The integral for h 2 is convergent and [Ho, h z j is not sen-                                                                                                              (3.28)
+sitive to the cutoff. Terms involving V& are finite thanks                                       Terms involving products of three operators are diver-
+to the diagonal proximity condition on the transformed                                           gent. For example, consider the term —       a, Hphp The              ~
+
+
+Hamiltonian, since the integration variables cannot reach                                        divergence originates from the region where Hp in the in-
+the cutoff for finite arguments of Qz(z, z'). The fifth term                                     termediate state is order A. From Eq. (3.20) one can see
+on the right-hand side (RHS) of Eq. (3.19) produces a                                            that h2(y, z') for y -A contains terms of the form
+divergence. Therefore, the counterterm V2 is introduced.
+ V2 is defined by the condition that it removes the big A                                                  1         z'        1
+dependence from the fifth term. We need to find a form
+                                                                                                                ln           + —                                           (3.29)
+                                                                                                           2y        b        P 1
+of the divergence and discover the corresponding struc-
+ture of V2. Using Eqs. (3.5) and (3. 16), we write                                               and   such term leads to a logarithmic divergence in
+                                                                                                 (zl —a1Hoh2lz ) which is multiplied by the logarithmic
+a, Hoa, (z, z') =       f   0
+                                dy
+                                     6R (z, y)
+                                      z—y
+                                          (y      +m),
+                                                    —
+                                                     z')     Hz (y,
+
+                                                              y       z'       .        (3.21)   function of z'. However, this z' dependent divergence is
+                                                                                                 canceled when one adds the term a &Hpa2. This is a gen-
+                                                                                                 eric cancellation. It occurs in the matrix elements
+For sufficiently large y the 0 functions equal 1 and it is
+visible that there is a logarithmic divergence independent                                             —r (y, z')=(yl(a —h)lz')
+of z and z'. Therefore, the counterterm must be indepen-
+dent of z and z' also:                                                                           when the left y is much larger than the right z' and in
+
+                                                                                                       T(z, y)=(zl(a +h)ly )
+       Vz(z, z')=vz .                                                                   (3.22)
+                                                                                                 when the right y is much bigger than the left z. For ex-
+In order to cancel the logarithmic                     A dependence                the con-      ample, consider the matrix element
+stant u2 must be of the form
+                                                                                                 (yl(ai —h2)lz')=                         (ylHo(az —hz)lz') .
+                                                                                                                                      1
+                                                                                                                                                                           (3.30)
+                A                                                                                                                boy
+       u2= ln                                                                           (3.23)
+                Xp
+                                                                                                 Using Eqs. (2. 13) and (2. 15),
+where xp is an arbitrary                    finite scale.      A useful way of
+writing u2 is                                                                                    Ho(az —h2)= —DR[Qz] —[Ho, h2 j                           (+h    +) 2Ho(3. 31)
+                                                                                                                                                                2a
+
+       v,   =f, — ola1Hoa1lo),
+                    &                                                                   (3.24)
+                                                                                                 and for sufficiently large y the diagonal remotum factor
+                                                                                                 Oz (y, z') equals 1, so that the matrix element of DR[Q~]
+where f2 denotes an arbitrary finite constant and the                                            equals the matrix element of Qz itself. Then,
+second term cancels the logarithmic divergence in the
+fifth term. Thus, we obtain a conclusion that the z- and                                         (ylH (a —h )lz')
+z'-independent   counterterm     Vz, defined by Eqs. (3.22)                                            = &yl [ —V2              Vla 1+a1Vl           a 1Hoa1
+and (3.24), removes the big A dependence from Q2. Eval-
+uation of the integrals establishes that                                                                                 +(a2+hi)Ho]lz') .                                 (3.32)
+48                                                      RENORMALIZATION      OF HAMILTONIANS                                          5869
+
+An examination of this formula shows that a2 —   h2 no                       which we have also adopted in Ref. [5]. Namely, the
+longer contains any z' dependence in order 1/y, despite                      counterterms remove A dependence from matrix ele-
+such a term in h2. One can compare the matrix element                        ments of an operator       0
+                                                                                                      and produce finite matrix ele-
+in Eq. (3.32) with                                                           ments of a new subtracted operator 0 in the following
+                                                                             generic way:
+     &ylH, (a, —h, )lo&
+                                                                                   &zlo lz'&   = &z l0lz'&+of —&ol0lo&,              (3.37)
+and see that the difference is order y ', so that the ma-
+trix element in Eq. (3.30) does not contain a z'-dependent                   where of denotes an arbitrary finite part. Equation (3.37)
+term order y ', since the inverse of ho(y) provides anoth-                   can be rewritten as
+er factor of y ' and the divergence in
+                                                                                   &zlolz'&=of+(&z —&ol)o z'&
+                —h2)lz'
+     &zla&HO(a2
+                                                                                               +&olo(lz'& —lo&) .
+                                      &
+                                                                                                                                     (3.38)
+is independent              of z'. These cancellations suggest that we
+                                                                             Therefore,    it is useful to consider bounds on the
+should consider matrices a and h together, in the sums
+                                                                             differences of matrix elements of the type appearing on
+and differences. It is convenient to consider a and h
+                                                                             the RHS of Eq. (3.38), and use these bounds in proving
+without separating them despite that h is expressed by a
+through Eqs. (2.5) or (2.20), since it helps to see that the
+                                                                             finiteness of subtracted operators in the limit A   ~
+                                                                                                                                ~.
+                                                                                At this point it is demonstrated that constant counter-
+divergences are independent of the external states' ener-
+                                                                             terms of second and third order remove divergences from
+gies, i.e., independent of z and z'. Thus,
+                                                                             Q2 and Q3, respectively. Q, is given by the bare interac-
+     V3(z, z') = U3 ,                                               (3.33)   tion and contains no counterterm. A proof by mathemat-
+                                                                             ical induction that the constant counterterms remove the
+where                                                                        big cutoff dependence from the "band-diagonal" Hamil-
+     U3     f   3       &   ol [a, HO(a, —h, )+(a, +h2 )Hoa )                tonian matrix elements to all orders in the coupling con-
+                                                                             stant g is sketched in Appendix A.
+                               +a, V', a, ] 0&,                     (3.34)
+                                                                                                    IV. CONCLUSION
+in analogy to Eqs. (3.22) to (3.24). A comment is in order
+about the last term. Terms of such structure do not ap-                         It is recursively established for all powers of the cou-
+pear in Q, and Q2. The last term is divergent because                        pling constant g that a constant counterterm is sufficient
+there are two intermediate variables to integrate over, for                  to remove the cutoff dependence from the matrix ele-
+example, x and y. Although the two variables have to be                      ments of the Hamiltonian H for finite indices. There-
+close to each other according to the diagonal proximum                       fore, one can always make the cutoff A big enough so that
+condition on V&, the width of 8&(x,y) grows with x +y.                       all terms in perturbation theory up to an arbitrary order
+Therefore, this term is logarithmically divergent, since                     p are independent of the cutoff. Suppose we consider
+a (z, x) and a (y, z') fall off as only one inverse power of a
+ &                      &
+                                                                             correction to a state of a free energy E. Then, using the
+big argument. However, the counterterm V3, in particu-                       diagonal proximum condition from Eq. (3.9), we see that
+lar its part —&ola, V', a, lo&, removes the divergence. As                   for large A the new interaction Hamiltonian V' cannot
+a result,                                                                    reach the cutoff until sufficiently high-order terms of per-
+                                                                             turbation expansions are considered. For example, no
+                                                                             cutoff dependence appears up to the order g ~ when
+     l   Q3(z, z') ~ c3 ln
+                    l
+                                                                    (3.35)   A ~x„(E), where the function x is explained in Eqs. (A9)
+                                          3                                  and (Alo) in Appendix A. Thus, making the cutofF A
+                                                                             infinitely large removes the cutoff dependence from the
+
+                        ~,
+and also
+                                                                             eigenvalue problem of the Hamiltonian H to all orders of
+                                                    I
+                                 C3                                          the perturbation theory.
+     la3(z, z')l                              ln                    (3.36)
+                             z +z'+d3              d3                           One possible way of proceeding further is to try to con-
+                                                                             struct the effective Hamiltonian H in the iteration pro-
+                                                                             cedure described in Eqs. (2.26) to (2.33), and solve this
+   Equations (3.24) and (3.34) suggest a general method of                   Hamiltonian with a sufficiently large cutoff A. The coun-
+estimating   matrix elements of subtracted operators,                        terterm V&+i is defined through its matrix elements:
+
+
+     &zl V~+( z'&             =f~+(       &ol[     [~0 hx]+HI+(ax      hx)   (   x+ahx)H x+1(a~+h~)H        (   ~~
+                                                                                                                     —
+                                                                                                                     ah~)] 10&        (4. 1)
+
+
+Various choices of Eo and /3 in the definition of the diago-                 parametrized by Eo and P. It is interesting to note that
+nal proximum lead to corresponding Hamiltonians with                         the diagonal proximum structure of the effective renor-
+various widths and slopes of their "band-diagonal" struc-                    malized Hamiltonian resembles to some extent phenome-
+ture. These Hamiltonians are related by a new kind of                        nologically useful vertex form factors which limit allowed
+renormalization-group     transformation        which      is                momentum and/or energy transfers in acts of emission or
+5870                              STANISKAW D. GKAZEK AND KENNETH G. WILSON
+
+absorption of particles.                                        the limit A~                     ~.
+   One can also proceed in a more direct way without               Following the analysis of low order terms, we write Q„,
+constructing the "band-diagonal" Hamiltonians.       Name-      for n = 1, 2, 3, .. . , N as
+ly, one can write the Hamiltonian H which contains an                                        n —
+                                                                                                     —          g 'r„, g l„,
+                                                                                                1
+
+arbitrary counterterm constant v in its kernel in addition      Q„= V„—f Hp, h„] +                V,         V,
+                                                                                                                '
+
+to the coupling constant g. Then, one can solve the ei-
+genvalue problem for the Hamiltonian H, calculate some                        n    —1                              n   —2n —1 —i
+low energy observable and try to vary the big A. One                        + g 1, Hpr„, + g                                           I; V'r„
+may observe that when A is suKciently large, it is enough
+to keep changing the constant U together with changing          where k;=a;+h; and r, =a; —         h, for all i. The counter-
+A in order to always obtain a fixed value of the chosen         terms V„ for n =2, 3, . . . , N have the matrix elements
+observable, independently of A. This way one generates a
+function v of A. The arbitrary magnitude of the constant                &zi V„z'&                =u„,                                                               (A2)
+v can be fixed by requesting a definite value of the chosen
+observable for some value of the cutoff, A = Ap.                where the constants                        vn      are
+   This conclusion can be verified by analytic calcula-                       n —1
+
+tions. The result, given in Ref. [5], Eq. (B4), is                  u„=f„—g &O~l, Hpr„, ~0&
+                                                                                                 i=1
+       u(A)=
+             f —g (f +g) lnA/Ap                         (4.2)                      +y
+                                                                                        n    —2n —1 —i
+               1+(f +g) lnA/Ap                                                                        y        &   o~t, v,'r„      ,       , ~0   &   ,             (A3)
+
+where    f=u (Ap) is an arbitrary finite constant to be fixed   and f„are arbitrary finite numbers.
+by the preferred value for the chosen observable. With             The following bounds are assumed to be valid for ma-
+this choice for the function u (A) all observables become       trix elements of various operators for n = 1, 2, . . . , N in
+independent of A when      A~~.      At this point we have      the hmit A~                      ~:
+also settled the convergence issue in the model, since the
+series expansion from Eq. (2. 16) sums up to the result in
+                                                                        IQ     (
+Eq. (4.2). Namely,                                                                                                            dn
+
+       &z~ V~z'&=
+                  —g —u(A) .                            (4.3)                                             Cn
+                                                                                                                                                  I
+                                                                        il (z z')i                                        ln"                                       (A5)
+   The simplified test model is solvable analytically and
+                                                                                                  Z+Z +d„
+contains only one free parameter which needs to be ad-
+justed when the cutoff is changed. In more complicated
+                                                                                    ,
+                                                                                            )~
+                                                                                                 ( z +z'+d„ „,z+z'+c
+                                                                                                           cn
+
+models the situation is different and there is little hope
+that adjusting a single parameter somewhere in a Hamil-
+                                                                            l„(z,y) —l„(o,y)
+                                                                                                                       c„h,(z) ln" z+ +c                            (A7)
+tonian removes cutoff dependence from its eigenvalue                    i                                  i
+
+
+                                                                                                                              „                                n
+problem. The similarity renormalization scheme helps in
+finding the structure of required counterterms and decid-       for y       ) x„(z), and
+ing what is allowed to depend on the cutoff. One tries to
+construct or fit the cutoff dependence of the counterterms      lr„(y, ') —„(y,o)l                        ( c„hp(z')
+                                                                                                            y "py
+                                                                                                                                                      +z +c
+so that the resulting observables are independent of the                                                                                                  dn
+cutoff. The cutoff independence hinges on the accuracy
+of a procedure.
+                                                                for y       )x„(z'), where
+                 ACKNOWI. EDGMENTS
+                                                                    x„(z)=x,                     [x„,(z)]                                                           (A9)
+
+  The work of S.D.G. was supported in part by Komitet
+Badan Naukowych under Grant No. KBN 2 P302 031                      x, (z)=gz+b .                                                                                  (A 1 0)
+05.                                                             The above bounds imply that we also assume that
+                       APPENDIX A
+                                                                                                                       tv+i
+                                                                                                                                       1
+                                                                                                                                           i„z+z +c                (A 1 1)
+  It is explained in Sec. III that constant counterterms of                                               Z +Z         +dN+ 1
+second and third order remove divergences from Q2 and
+                                                                Then, we define Qiv+,
+Q3, respectively. Qi is given by the bare interaction and
+contains no counterterm. In this Appendix we sketch a
+proof for that knowing N —1 constant counterterms V2,               Q~+i=v~+i                              IHp         hiv+i]+ g V
+ V3, . . . , VN „and VN, which make matrix elements of                                            N
+Q2, Q3, . . . , Q~ „and Q& with finite indices become                                             g 1~+i; Vi'+ g I, Hpr
+independent of the big cutoff A —   + ~, respectively, one
+can define the next order counterterm, VN+1, which is                                            N —1N —i
+also constant and makes the matrix elements of Qi„+,                                         +&                                                                    (A12)
+with finite indices become independent of the big cutoff in                                       i =1    j=l
+                                                                   RENORMALIZATION             OF HAMILTONIANS                                                           5871
+
+Matrix elements of the counterterm                                VN+1 are                                                        APPENDIX B
+                                                                                                  This appendix contains an example of a "band-
+    (zl I iv+ilz') =Uiv+i                                                              (A13)   diagonal" Hamiltonian which exhibits nonperturbative
+                                                                                               cutoff dependence due to large off-diagonal matrix ele-
+and the constant vN+1 is                                                                       ments. The N XN Hamiltonian matrix is
+                                                                                                          co       a
+                 N
+    Univ+i=fr+i
+                —X (Olli~o"tv+i —                                                                         a        Ace       Aa
+                                                                                                                                                                         (81)
+                                                                   ~
+
+
+
+                                                                                                                   AQ     Ace         Aa
+                      N —1N —
+                                 y (OII, &,'r„. . .lo& .
+                             i
+                 +y                                                                    (A14)                              A,     a    A,    co
+                      i =1       j=1
+                                                                                               and its eigenvector is
+
+f~+, is an arbitrary finite number.                                                                           0
+   One can follow discussion of Eqs. (3.30) —(3.32) in Sec.
+III and show that the bounds from Eqs. (A4) to (All) and                                                  02
+the above definition of the counterterm VN+, imply the                                                                                      "cog„+
+following bounds on matrix elements of various operators                                                 0N
+of the order g +' in the limit A —+                           ~:                               The eigenvalue equations are
+                                 NZ +Z +C
+    I   Qiv+i(z, z') ~ catv+ i »                                                       (A15)       E P„=A, " 'a          g„,+          A,         A,   "a P„+, .         (83)
+
+                            ~,
+                            l
+
+
+
+                                                     N+1
+                                                                                               Solving these equations                by elimination        starting with giv
+                                       CN+1                   NZ +Z       +C
+        liv+, (z, z')                                    ln                            (A16)   and denoting
+    l
+
+
+                                 Z     Z   +                           N+1
+                                                                                                                                                                         (84)
+                                       CN+1                   NZ +Z       +C
+    lriv+, (z, z')      l
+                                                         ln                            (A17)
+                                                                                               one has
+                                               N+1                     N+1
+                                                    ca+i ho(z)               ivz+y+c                                              Q
+    l4+1(z y) —4+1(0»)l ~                                                                                EX&Ra                                                           (85)
+                                                         "o y                    derv+i
+
+                                                                                       (A18)   and yN+1=0.             If E is bounded           and n is large with    A,   )   1
+
+                                                                                               then
+fory ~xiv+, (z), and
+                                                                                                               Q             1
+                                                         ho(z')                +z'+c               yn                                                                    (86)
+lr~+, (y, z') —r~~i(y, o)l                 ~ catv+i                      ivy                                        CO+ Qyn +1
+                                               y         "o y                  div+i
+                                                                                               One can make a plot which shows how y„depends on
+                                                                                       (A19)   y„+1, which is a hyperbola with its vertical asymptote at
+for y ~ xiv+, (z'), where                                                                      y„+, = —co/a. One can use this plot to show that if the
+                                                                                               fixed points y*,
+    x~+, (z) —x, [x~(z)] .                                                             (A20)                   a         1
+                                                                                                                                                                         (87)
+These bounds imply that                                                                                             co+a y
+                                                                                               are real then the smaller of the two is stable and all se-
+         (    I)l &
+                                     %+2
+                                                1
+                                                     N        1   ++z+zc               (A21)   quences y„converge to this stable fixed point unless one
+                        Z       +Z +dN+2                           dN+2                        starts at the unstable point. If a is large enough the fixed
+                                                                                               points are complex and all sequences cycle chaotically
+   Thus, by mathematical induction, we know that a con-                                        forever.
+stant counterterm can remove the cutoff dependence                                                If the sequence of y„'s converges then the eigenvalue
+from the matrix elements of Q to all orders in the cou-                                        equation has a limit for               X~
+                                                                                                                              ~ as predicted by perturba-
+pling constant g. Therefore, it also removes the cutoff                                        tion theory. The opposite case corresponds to the situa-
+dependence from the Hamiltonian H' to all orders in g,                                         tion when the matrix H has large negative eigenvalues
+since the cutoff independence of the matrix elements of Q                                      which is undesirable for other reasons. This could imply
+implies the cutoff independence for the matrix elements                                        only that new counterterms are needed for the theory to
+with finite indices of the new interaction Hamiltonian,                                        make sense, including an overall energy shift to bring the
+V'=DP[Q].                                                                                      lowest energy to be at order 1 instead of large.
+5872                              STANISKAW D. GKAZEK AND KENNETH G. WILSON
+
+
+ [1] K. Wilson, Phys. Rev. 140, B445 (1965).                           Theories in Algebraic      Non-covariant Gauges (World
+ [2] K. G. Wilson, Phys. Rev. D 2, 1438 (1970).                        Scientific, Singapore, 1991).
+ [3] St. D. GJazek and R. J. Perry, Phys. Rev. D 45, 3734          [8] M. Burkardt and A. Langnau, Phys. Rev. D 44, 3857
+     (1992).                                                          (1991).
+ [4] St. GJ'azek, A. Harindranath, S. Pinsky, J. Shigenutsu, and   [9] P. A. M. Dirac, Rev. Mod. Phys. 21, 392 (1949); S. Wein-
+     K. Wilson, Phys. Rev. D 47, 1599 (1993).                          berg, Phys. Rev. 150, 1313 (1966); J. B. Kogut and L.
+ [5] St. D. GJazek and K. G. Wilson, Phys. Rev. D 47, 4657             Susskind, Phys. Rep. SC, 75 (1973); T.-M. Yan, Phys. Rev.
+     (1993).                                                           D 7, 1780 (1973); S. J. Brodsky and G. P. Lepage, ibid. 22,
+ [6] R. J. Perry, A. Harindranath, and K. G. Wilson, Phys.             2157 (1980); S. J. Brodsky, G. McCartor, H. C. Pauli, and
+     Rev. Lett. 65, 2959 (1990); R. J. Perry and A. Harin-             S. S. Pinsky, Part. World 3, 109 (1993). Some of the most
+     dranath, Phys. Rev. D 43, 4051 (1991).                            recent light-front literature can be traced in an electronic
+ [7] A. Bassetto, G. Nardelli,   and   R. Soldati,   Yang Mills-       library at the electronic address 1Aib~fuw. edu. pl.
+

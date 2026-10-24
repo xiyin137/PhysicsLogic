@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Linde, Linde, and Mezhlumian's 1993 stationary-universe paper.">
+  <title>From the Big Bang Theory to the Theory of a Stationary Universe — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 109</span></div>
+      <p class="kicker">Formal reconstruction · random-phase Hubble steps, flat-potential diffusion, sub-Planckian self-reproduction, local stationarity, physical-volume branching, forward and backward equations, high-field boundary policy, spectral stationarity, comoving/volume measure distinction, clock sensitivity, post-inflationary inheritance, runaway models, and open invariant interpretation</p>
+      <h1>From the Big Bang Theory to the Theory of a Stationary Universe</h1>
+      <p class="subtitle">What is stationary, under which measure and clock, for which potentials and boundaries—and what the stochastic-inflation argument leaves open</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Andrei Linde, Dmitri Linde, and Arthur Mezhlumian</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.LindeLindeMezhlumian1993</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">In a controlled flat-potential regime, random-phase coarse-grained field increments occur once per Hubble time, directional bias is removed, successive steps are independent, field variance grows linearly with time, rms spread grows as the square root of time, and the comoving field distribution obeys an ordinary diffusion equation. This route is distinct from self-reproduction: a sufficiently large sub-Planckian inflating h-region repeatedly creates causally independent daughter domains and thereby supports local or microstationarity, but not global stationarity. Physical-volume weighting changes the equation itself. A first-order expansion split, a Langevin diffusion generator, an endpoint-density derivative, and an adjoint operator produce expected-volume, backward, and forward branching-diffusion equations containing the positive reproduction term. The unnormalized physical-volume density grows exponentially; only its normalized leading eigenmode can be stationary. That normalized stationarity requires a high-field boundary policy, a regular spectral problem, a solved quartic or exponential potential class, and an explicitly deferred spectral calculation. Under those assumptions, normalized stationary distributions exist for both proper-time and scale-factor-time clocks. This is the formal main conclusion only when paired with the fact that the two detailed distributions differ: qualitative existence is robust across the selected clocks, but the distribution is clock sensitive. The comoving distribution remains nonstationary in the selected realistic models, so comoving and normalized physical-volume weighting have different status. A stationary high-field normalized source can pass stationary relative fractions to post-inflationary regions after a fixed delay. Conversely, asymptotically flat runaway potentials whose unbounded field direction avoids the suppressing boundary can have no global stationary normalized physical-volume distribution. The paper therefore establishes neither universal macrostationarity nor a clock-independent invariant formulation or exact quantum interpretation.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">8 routes · 39 semantic claims · 39 checked sourced steps · 4 independent roots · 1 controlled ordinary-diffusion route · 1 sub-Planckian microstationarity route · 1 physical-volume branching-diffusion route · 1 boundary-controlled deferred normalized spectral-stationarity route · 1 comoving/volume measure distinction · 1 clock-dependence main route · 1 post-inflationary inheritance route · 1 runaway/open-scope route · 1 grounded shared random-displacement diffusion model · 23 physically inhabited boundaries · 2 status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal reconstruction distinguishes ordinary comoving diffusion, local self-reproduction, and physical-volume branching diffusion. The positive volume-growth term is not present in ordinary diffusion and cannot be inferred from it.</p>
+        <p>Normalized stationarity appears only after boundary conditions and a model-specific spectral calculation. Raw physical-volume density grows exponentially; only the normalized physical-volume eigenmode is stationary for the solved quartic and exponential classes. Proper time and scale-factor time both admit normalized stationary distributions, yet select different detailed distributions. Comoving weighting remains nonstationary.</p>
+        <p>The conclusion is therefore qualified twice: local stationarity does not imply global stationarity, and stationary existence for selected clocks does not identify one common clock-independent distribution. Runaway potentials provide an explicit nonstationary global class, while invariant formulation and exact quantum interpretation remain open.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement below comes only from <code>LindeLindeMezhlumian1993.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The Langevin, beta-dependent comoving Fokker–Planck, continuity, backward-generator, adjoint-generator, expected-volume, endpoint-density, and backward/forward branching equations are now literal value-level propositions over distinct <var>P_c</var>, <code>u</code>, and <var>P_p</var> readouts. Their differentiability and admissible-test-function conditions remain explicit imported hypotheses. Spectral solutions, clock comparison, inheritance, and runaway analysis remain named proposition-valued inputs rather than silently reconstructed mathematics.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#ordinary-diffusion">2 · Ordinary diffusion</a><a href="#microstationarity">3 · Local stationarity</a><a href="#branching">4 · Branching diffusion</a><a href="#boundary-stationarity">5 · Boundary stationarity</a><a href="#measure-clock">6 · Measure and clock</a><a href="#inheritance">7 · Downstream inheritance</a><a href="#runaway-scope">8 · Runaway and scope</a><a href="#shared-semantics">9 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Four independent roots answer four different questions</h2></div>
+        <p class="lead dropcap">Ordinary diffusion asks how a coarse-grained field spreads at a comoving point. Microstationarity asks whether self-reproduction makes local domains statistically repeat. Branching diffusion asks how expected physical volume evolves. The runaway/scope route asks when global stationarity fails and which interpretations remain open. Only the branching root feeds the boundary-controlled stationary distributions that support the formal main conclusion.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-independent"><div class="route-node primary"><strong>Ordinary diffusion</strong><span>flat potential · random Hubble steps · linear variance · comoving Fokker–Planck</span></div><div class="route-node mode"><strong>Microstationarity</strong><span>sub-Planckian self-reproduction · independent daughters · local statistics</span></div><div class="route-node entropy"><strong>Branching diffusion</strong><span>expected volume · positive reproduction term · forward/backward equations</span></div><div class="route-node warning"><strong>Runaway and scope</strong><span>nonuniversal macrostationarity · invariant measure and quantum meaning open</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ branching branch only</div>
+          <div class="route-node extension"><strong>Boundary-controlled spectral stationarity</strong><span>quartic/exponential models · proper-time and scale-factor-time stationary distributions</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ three assessments</div>
+          <div class="route-independent"><div class="route-node primary"><strong>Measure distinction</strong><span>comoving nonstationary · physical volume stationary</span></div><div class="route-node entropy"><strong>Clock dependence</strong><span>existence under both clocks · detailed distributions differ</span></div><div class="route-node mode"><strong>Post-inflationary inheritance</strong><span>stationary high-field source · fixed-delay relative fractions</span></div></div>
+          <figcaption id="route-caption">Figure 1. Eight routes. The declared main conclusion is clock-robust existence together with clock-sensitive distributional detail.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Random Hubble steps to ordinary diffusion</td><td><span class="status approximation">controlled flat-potential calculation</span></td><td>Negligible drift, random phases, and independent steps are explicit premises.</td></tr>
+          <tr><td>Self-reproduction to local stationarity</td><td><span class="status deduction">paper calculation</span></td><td>Local statistical repetition does not establish global stationarity.</td></tr>
+          <tr><td>Ordinary diffusion to branching diffusion</td><td><span class="status deduction">separate volume calculation</span></td><td>The positive reproduction term requires physical-volume weighting.</td></tr>
+          <tr><td>Branching equation to stationary volume distribution</td><td><span class="status open">deferred spectral input</span></td><td>Boundary policy and solved quartic/exponential model class are required.</td></tr>
+          <tr><td>Proper-time to scale-factor-time stationarity</td><td><span class="status deduction">clock comparison</span></td><td>Existence survives; detailed distributions differ.</td></tr>
+          <tr><td>High-field stationarity to post-inflationary fractions</td><td><span class="status deduction">inheritance calculation</span></td><td>The feed relation and common growth rate after a fixed delay are explicit inputs.</td></tr>
+          <tr><td>Self-reproduction to universal global stationarity</td><td><span class="status open">blocked by runaway class</span></td><td>Some potentials avoid the suppressing high-field boundary.</td></tr>
+          <tr><td>Selected-clock distributions to invariant measure</td><td><span class="status open">open formulation</span></td><td>No clock-independent invariant construction or exact quantum interpretation is established.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="ordinary-diffusion">
+        <div class="section-head"><span class="section-number">02</span><h2>Random-phase Hubble steps give Brownian spread in the flat-potential regime</h2></div>
+        <p class="lead">The selected stochastic description is valid in a flat-potential regime where classical drift is negligible. Coarse-grained field increments of characteristic size H/(2π) occur once per Hubble time; random phases remove directional bias; successive steps are statistically independent.</p>
+
+        <div class="equation" id="eq-brownian-steps">
+          one random field step per Hubble time,
+          &nbsp; step scale ≈ H/(2π),
+          <br>
+          negligible drift + unbiased independent increments.
+          <span class="condition"><code>OrdinaryDiffusionSetup</code>; chapters 2–3</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The Brownian step count and a separate Langevin/Fokker–Planck calculation have three outputs. The original printed source values are delta_phi=H/(2 pi), delta_t=H^-1, N=Ht, variance=H^3t/(4 pi^2), and D=H^3/(8 pi^2); the separate light-mass equilibrium variance is 3H^4/(8 pi^2 m^2). The inhabited model has H=2 pi, N=2, variance=2, diffusion coefficient=pi, light mass=pi/10, and massive variance=600. The calculation also retains the paper's literal stochastic equations through <code>ComovingFormulaBundleAt</code>. Hubble positivity is explicit, the chapter-3 convention parameter satisfies β = 1/2 or β = 1, and the subsequent analysis selects β = 1/2 rather than erasing the Ito/Stratonovich choice.</p>
+
+        <div class="equation conclusion" id="eq-ordinary-diffusion">
+          field variance ∝ elapsed time,
+          &nbsp; rms spread ∝ √(elapsed time),
+          <span class="condition"><code>BrownianStepSpreadCalculation</code> + <code>ComovingDiffusionCalculation</code></span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="equation" id="eq-langevin">
+          dφ/dt = −V′(φ)/(3H(φ)) + H(φ)<sup>3/2</sup> ξ(t)/(2π).
+          <span class="condition"><code>LangevinEquationAt</code>; original TeX equation m1</span>
+          <span class="eqno">(2a)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-comoving-fp">
+          ∂<sub>t</sub>P<sub>c</sub>(φ,t)
+          = ∂<sub>φ</sub>[ H(φ)<sup>3(1−β)</sup>/(8π<sup>2</sup>)
+          ∂<sub>φ</sub>(H(φ)<sup>3β</sup>P<sub>c</sub>(φ,t))
+          + V′(φ)P<sub>c</sub>(φ,t)/(3H(φ)) ],
+          <br>
+          ∂<sub>t</sub>P<sub>c</sub> + ∂<sub>φ</sub>J<sub>c</sub> = 0,
+          &nbsp; J<sub>c</sub> = −[the displayed flux bracket].
+          <span class="condition"><code>ComovingFokkerPlanckEquationAt</code> + <code>ComovingContinuityEquationAt</code>; E3711 and E37111a–b</span>
+          <span class="eqno">(2b)</span>
+        </div>
+
+        <p>The result is scoped to the flat-potential approximation. <code>comoving_diffusion_calculation_retains_langevin_and_fokker_planck_formulas</code> projects the literal bundle from the selected calculation, while a countermodel blocks transfer of the linear-variance statement to a regime with field-dependent drift.</p>
+      </section>
+
+      <section id="microstationarity">
+        <div class="section-head"><span class="section-number">03</span><h2>Sub-Planckian self-reproduction gives local, not global, stationarity</h2></div>
+        <p class="lead">The initial h-region carries a sub-Planckian field value that supports inflation and self-reproduction. Repeated production and no-hair separation make daughter domains causally independent after a Hubble time and statistically alike.</p>
+
+        <div class="equation" id="eq-microstationarity">
+          sub-Planckian self-reproducing h-region
+          + causally independent daughter domains
+          <br>
+          &Longrightarrow; locally statistically stationary inflationary domains.
+          <span class="condition"><code>MicrostationarityCalculation</code>; chapters 2–3 and p. 63</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>This is microstationarity: local statistical conditions reproduce. One Hubble expansion creates e^3 total daughters, of which e^3/2 fluctuate upward; two generations give (e^3/2)^2 and growth exponent=3-log(2). The selected quantum rise=1 exceeds the separate classical drop=1/4. This route neither chooses a global distribution nor proves macrostationarity. The formal countermodels separately reject missing upward selection, absent quantum dominance, incorrect two-step multiplication, and an incorrect growth exponent.</p>
+      </section>
+
+      <section id="branching">
+        <div class="section-head"><span class="section-number">04</span><h2>Physical-volume weighting turns ordinary diffusion into branching diffusion</h2></div>
+        <p class="lead">The expected-volume variable counts the expected number or physical volume of h-regions in a field interval. A controlled first-order time split separates diffusion of the parent from independent volume expansion. The selected Stratonovich Langevin equation supplies a backward diffusion generator, and its adjoint is kept separately for the forward equation.</p>
+
+        <div class="equation" id="eq-diffusion-generator">
+          Lf(χ) = H(χ)<sup>3/2</sup>/(8π<sup>2</sup>)
+          ∂<sub>χ</sub>[H(χ)<sup>3/2</sup>∂<sub>χ</sub>f(χ)]
+          − V′(χ)∂<sub>χ</sub>f(χ)/(3H(χ)),
+          <br>
+          L<sup>†</sup>f(φ) = ∂<sub>φ</sub>[H(φ)<sup>3/2</sup>/(8π<sup>2</sup>)
+          ∂<sub>φ</sub>(H(φ)<sup>3/2</sup>f(φ))
+          + V′(φ)f(φ)/(3H(φ))].
+          <span class="condition"><code>DiffusionGeneratorFormulaAt</code> + <code>AdjointDiffusionGeneratorFormulaAt</code>; equations (5.9), (5.15)–(5.16)</span>
+          <span class="eqno">(4a)</span>
+        </div>
+
+        <div class="equation" id="eq-expected-volume">
+          ∂<sub>t</sub>u(χ,t,D) = L<sub>χ</sub>u(χ,t,D) + 3H(χ)u(χ,t,D).
+          <span class="condition"><code>ExpectedVolumeEquationAt</code> retained by <code>ExpectedVolumeEvolutionEquation</code>; equation (5.10)</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>Differentiating expected volume with respect to the field-interval endpoint defines the physical-volume density. With the imported adjoint relation between the diffusion operators, the Kolmogorov calculation produces backward and forward equations. The formula bundle keeps the initial field χ and final field φ in different slots; it does not identify the two operators or move the reproduction factor between them.</p>
+
+        <div class="equation" id="eq-density-endpoint">
+          P<sub>p</sub>(φ,t|χ) = ∂<sub>φ</sub>u(χ,t,D(φ)).
+          <span class="condition"><code>DensityEndpointDefinitionAt</code>; equation (5.11)</span>
+          <span class="eqno">(4b)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-branching-pair">
+          backward: ∂<sub>t</sub>P<sub>p</sub>(φ,t|χ)
+          = L<sub>χ</sub>P<sub>p</sub>(φ,t|χ) + 3H(χ)P<sub>p</sub>(φ,t|χ),
+          <br>
+          forward: ∂<sub>t</sub>P<sub>p</sub>(φ,t|χ)
+          = L<sup>†</sup><sub>φ</sub>P<sub>p</sub>(φ,t|χ) + 3H(φ)P<sub>p</sub>(φ,t|χ).
+          <span class="condition"><code>BackwardBranchingEquationAt</code> + <code>ForwardBranchingEquationAt</code>; equations (5.12)–(5.17)</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p><code>kolmogorov_calculation_retains_expected_backward_and_forward_formulas</code> projects <code>BranchingFormulaBundleAt</code> from the selected Kolmogorov calculation. Ordinary comoving diffusion does not contain the positive branching term. One formal countermodel blocks the shortcut from equation (2) to equations (4)–(5); another, <code>named_outputs_do_not_supply_comoving_or_branching_formulas</code>, keeps the old names true while falsifying the displayed formula bundles.</p>
+      </section>
+
+      <section id="boundary-stationarity">
+        <div class="section-head"><span class="section-number">05</span><h2>Stationary normalized physical volume requires boundaries, a solved model class, and a spectral calculation</h2></div>
+        <p class="lead">The diffusion approximation is valid between the inflationary exit field and the Planck field, while the classical spacetime description fails above the Planck field. A selected boundary policy suppresses high-field reproduction and makes the spectral problem regular. The solved stationary class is restricted to quartic or exponential potentials.</p>
+
+        <div class="equation" id="eq-boundary-setup">
+          controlled diffusion interval
+          + high-field suppression/cutoff
+          + regular spectral boundary conditions
+          + quartic or exponential potential.
+          <span class="condition"><code>BoundaryControlledSetup</code> + <code>SolvedStationaryModelClass</code></span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>An imported spectral calculation—classified as deferred—selects the growing leading eigenmode and its normalized stationary distribution separately for proper time and scale-factor time. The original equation is P_p(phi,t|chi)=exp(lambda_1 t)psi_1(chi)pi_1(phi), with tilde P_p=exp(-lambda_1 t)P_p. The inhabited model has lambda_1=2, lambda_2=1, psi_1=3, pi_1=5, raw P_p(t)=15 exp(2t), and stationary tilde P_p(t)=15. Its inverse-gap relaxation time=1, and the two absorbing Planck-boundary eigenfunctions vanish separately.</p>
+
+        <div class="equation conclusion" id="eq-two-clock-stationarity">
+          stationary<sub>normalized physical volume</sub>(proper-time distribution),
+          <br>
+          stationary<sub>normalized physical volume</sub>(scale-factor-time distribution),
+          <br>
+          raw P_p(t)=15 exp(2t), while normalized tilde P_p(t)=15.
+          <span class="condition"><code>StationaryVolumeCalculation</code>; chapters 5–6</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>The result is model- and boundary-scoped. The source-map audit ensures the normalized physical-volume stationarity conclusion still depends on the deferred spectral input and never identifies it with stationarity of raw P_p.</p>
+      </section>
+
+      <section id="measure-clock">
+        <div class="section-head"><span class="section-number">06</span><h2>Measure choice changes stationarity; clock choice preserves existence but changes detail</h2></div>
+        <p class="lead">For the selected realistic inflationary model, the comoving distribution is not stationary under proper time, whereas the normalized physical-volume distribution is stationary under the same clock; raw physical volume continues to grow.</p>
+        <p>The paper-local <code>stationaryUnder</code> relation records that a distribution is stationary under a specified measure and clock. It does not identify different measures, clocks, or distributions, and no generic measure-invariance interface is inferred from this paper alone.</p>
+
+        <div class="equation" id="eq-measure-distinction">
+          P<sub>c</sub>: nonstationary under comoving weighting,
+          <br>
+          normalized tilde P<sub>p</sub>: stationary under physical-volume weighting;
+          raw P<sub>p</sub>: exponentially growing.
+          <span class="condition"><code>comoving_and_physical_volume_weighting_have_distinct_stationarity_status</code></span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>Changing from proper time to scale-factor time preserves the existence of some stationary normalized physical-volume distribution. It does not preserve the detailed distribution: the selected proper-time density=15 and scale-factor density=7.</p>
+
+        <div class="equation conclusion" id="eq-main-clock-result">
+          ∃ stationary tilde P<sub>p</sub><sup>proper</sup>
+          and ∃ stationary tilde P<sub>p</sub><sup>scale</sup>,
+          <br>
+          but tilde P<sub>p</sub><sup>proper</sup> and tilde P<sub>p</sub><sup>scale</sup> differ in detail.
+          <span class="condition"><code>selected_clock_stationarity_is_qualitatively_robust_but_distribution_sensitive</code>; formal main conclusion</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="logic-note"><h3>Existence is not an invariant distribution</h3><p>The theorem supplies one stationary candidate for each selected clock and a proof that the detailed candidates differ. It does not select a clock-independent distribution; a formal countermodel makes that non-implication explicit.</p></div>
+      </section>
+
+      <section id="inheritance">
+        <div class="section-head"><span class="section-number">07</span><h2>A stationary high-field source can pass stationary relative fractions downstream</h2></div>
+        <p class="lead">Rolling and diffusion feed low-field and post-inflationary regions from the stationary normalized high-field distribution. If that normalized high-field source is stationary and the feed relation holds, a supplied fixed-delay/common-growth-rate calculation transfers stationarity to post-inflationary relative physical-volume fractions.</p>
+
+        <div class="equation" id="eq-inheritance">
+          stationary high-field normalized tilde P<sub>p</sub>
+          + feed to post-inflationary regions
+          + common exponential growth after fixed delay
+          <br>
+          &Longrightarrow; stationary relative post-inflationary volume fractions.
+          <span class="condition"><code>PostInflationaryInheritanceCalculation</code>; p. 66</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <p>This route depends on boundary-controlled stationarity. It is not a general consequence of local self-reproduction.</p>
+      </section>
+
+      <section id="runaway-scope">
+        <div class="section-head"><span class="section-number">08</span><h2>Runaway potentials defeat universal macrostationarity, and invariant interpretation remains open</h2></div>
+        <p class="lead">An asymptotically flat runaway potential can possess an unbounded field direction that avoids the selected suppressing boundary. The runaway calculation then excludes any proper-time stationary normalized physical-volume distribution describing that model.</p>
+
+        <div class="equation conclusion" id="eq-runaway">
+          asymptotically flat runaway potential
+          + unbounded direction avoids high-field boundary
+          <br>
+          &Longrightarrow; no global proper-time stationary normalized physical-volume distribution for that model.
+          <span class="condition"><code>RunawayCalculation</code>; p. 65</span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <p>Thus global or macrostationarity may or may not exist and does not follow from self-reproduction alone. The paper closes with two further negative scope statements: no invariant clock-independent formulation is established, and no exact quantum interpretation is established.</p>
+
+        <div class="equation" id="eq-open-scope">
+          universal global stationarity: false for the runaway class,
+          <br>
+          invariant clock-independent formulation: open,
+          &nbsp; exact quantum interpretation: open.
+          <span class="condition"><code>PaperScopeAssessment</code>; p. 75</span>
+          <span class="eqno">(12)</span>
+        </div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">09</span><h2>The ordinary-diffusion root realizes a grounded shared random-displacement model</h2></div>
+        <p class="lead">The shared adapter selects the stochastic description, coarse-grained inflaton system, Hubble-step model, time, and flat-potential regime. Its setup records validity, controlled coarse steps, negligible drift, unbiased random phases, and controlled inter-step dependence. This inhabited pre-output setup grounds the selected model without assuming either the Brownian step-counting calculation or the comoving Fokker–Planck calculation; those independent calculations establish the output-led diffusion result afterward.</p>
+
+        <div class="equation" id="eq-shared-diffusion">
+          controlled unbiased independent displacement steps
+          + spread calculation
+          + diffusive-transport calculation
+          <br>
+          &Longrightarrow; linear mean-square spread,
+          square-root rms spread,
+          and ordinary diffusion.
+          <span class="condition">shared <code>RandomDisplacementDiffusion</code> route</span>
+          <span class="eqno">(13)</span>
+        </div>
+
+        <p>The exact selected model is grounded in semiclassical stochastic inflation and the selected coarse-grained inflaton process; every shared claim transfers to both. The adapter ends at ordinary comoving diffusion. Branching, boundary stationarity, measure and clock dependence, inheritance, runaway behavior, and open invariant scope remain paper-local.</p>
+
+        <p>The source-sensitive route names <code>LLMRandomDisplacementDiffusionDerivation</code> and selects <code>randomPhaseHubbleStepsAndLangevinFokkerPlanck</code>. The proposition <code>llmRandomDisplacementDiffusionDerivationObtains</code> retains the ordinary flat-potential setup, Brownian step-counting calculation, and comoving diffusion calculation. <code>random_phase_hubble_steps_and_langevin_fokker_planck_realize_source_structural_random_displacement_explanation</code> combines those raw source inputs with route applicability; it does not infer this derivation from the common endpoint or import physical-volume branching.</p>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-ordinary" data-concept-definition><h3>Ordinary comoving diffusion</h3><p>The controlled flat-potential random walk with linear variance, square-root rms spread, and no volume branching.</p><span class="source-anchor"><code>OrdinaryDiffusionSetup</code></span></article>
+          <article class="concept-entry" id="concept-micro" data-concept-definition><h3>Local microstationarity</h3><p>Statistical repetition of causally independent self-reproduced sub-Planckian h-regions.</p><span class="source-anchor"><code>MicrostationarityCalculation</code></span></article>
+          <article class="concept-entry" id="concept-branching" data-concept-definition><h3>Physical-volume branching diffusion</h3><p>The expected-volume, density-derivative, backward, and forward equations with a positive reproduction term.</p><span class="source-anchor"><code>ExpectedVolumeEvolutionEquation</code></span></article>
+          <article class="concept-entry" id="concept-boundary" data-concept-definition><h3>Boundary-controlled stationarity</h3><p>Stationarity conditional on the diffusion interval, Planck-boundary policy, regular spectral problem, and solved model class.</p><span class="source-anchor"><code>BoundaryControlledSetup</code></span></article>
+          <article class="concept-entry" id="concept-measure" data-concept-definition><h3>Comoving versus volume weighting</h3><p>Nonstationary comoving probability contrasted with stationary normalized physical-volume weighting and exponentially growing raw physical volume.</p><span class="source-anchor"><code>ComovingNonstationarityAssessment</code></span></article>
+          <article class="concept-entry" id="concept-clock" data-concept-definition><h3>Clock-robust, distribution-sensitive stationarity</h3><p>Stationary existence under proper and scale-factor time together with different detailed distributions.</p><span class="source-anchor"><code>ClockDependenceCalculation</code></span></article>
+          <article class="concept-entry" id="concept-inheritance" data-concept-definition><h3>Post-inflationary inheritance</h3><p>The transfer of stationary relative fractions from a stationary high-field source through a fixed-delay feed.</p><span class="source-anchor"><code>PostInflationaryInheritanceCalculation</code></span></article>
+          <article class="concept-entry" id="concept-runaway" data-concept-definition><h3>Runaway nonstationarity</h3><p>The asymptotically flat, boundary-avoiding field direction that prevents a global stationary distribution.</p><span class="source-anchor"><code>RunawayCalculation</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Open invariant scope</h3><p>The absent clock-independent formulation and absent exact quantum interpretation.</p><span class="source-anchor"><code>PaperScopeAssessment</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared random-displacement model</h3><p>The reusable controlled-step, unbiasedness, independence, spread, ordinary diffusion, grounding, and transfer semantics.</p><span class="source-anchor"><code>randomDisplacementModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, blocked shortcuts, and provenance</h2></div>
+        <p>The source map declares eight routes, thirty-nine claims, and thirty-nine sourced steps. Coverage interprets every atom, keeps nine implication-valued calculation contracts premise-free, and reconstructs every nonempty result step from exact <code>ClaimsHold</code> premises. The two added formula steps project literal comoving and branching bundles from their calculations before the named outputs are used. Route certificates certify dependency availability only; they do not extract physical-volume, measure, clock, or inherited stationarity conclusions. Clock-robust existence with distributional clock sensitivity is the declared main conclusion.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared outputs</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Ordinary diffusion</td><td>—</td><td>Linear variance, square-root spread, literal Langevin/comoving formulas, comoving diffusion</td><td><span class="status approximation">controlled root</span></td></tr>
+          <tr><td>Microstationarity</td><td>—</td><td>Independent daughters and local stationarity</td><td><span class="status deduction">root route</span></td></tr>
+          <tr><td>Branching diffusion</td><td>—</td><td>Expected-volume, generator, endpoint-density, backward, and forward formulas</td><td><span class="status approximation">root calculation</span></td></tr>
+          <tr><td>Boundary stationarity</td><td>Branching diffusion</td><td>Clock-selected and stationary normalized physical-volume distributions</td><td><span class="status open">deferred spectral input</span></td></tr>
+          <tr><td>Measure distinction</td><td>Boundary stationarity</td><td>Comoving nonstationarity versus normalized physical-volume stationarity</td><td><span class="status deduction">measure comparison</span></td></tr>
+          <tr><td>Clock dependence</td><td>Boundary stationarity</td><td>Stationary existence for two clocks; detailed distributions differ</td><td><span class="status deduction">formal main route</span></td></tr>
+          <tr><td>Post-inflationary inheritance</td><td>Boundary stationarity</td><td>Stationary downstream physical-volume fractions</td><td><span class="status deduction">flow inheritance</span></td></tr>
+          <tr><td>Runaway and scope</td><td>—</td><td>Nonuniversal global stationarity and two open formulations</td><td><span class="status open">independent root</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Ordinary diffusion · <code>ordinary_diffusion_route_is_semantically_realized</code></summary><div>Reconstructs the controlled flat-potential setup with independent Brownian-spread and comoving Fokker-Planck contracts, projects <code>comovingFormula</code> through <code>retainComovingFormula</code>, and only then produces each output.</div></details>
+        <details><summary>Microstationarity · <code>microstationarity_route_is_semantically_realized</code></summary><div>Reconstructs sub-Planckian self-reproduction and the independent daughter-domain/no-hair contract before producing independent daughters and local stationarity.</div></details>
+        <details><summary>Branching diffusion · <code>branching_diffusion_route_is_semantically_realized</code></summary><div>Reconstructs expected-volume meaning, first-order split, generator, endpoint derivative, adjointness, and independent equation contracts, projects <code>branchingFormula</code> through <code>retainBranchingFormula</code>, and only then produces expected-volume, backward, and forward equations.</div></details>
+        <details><summary>Boundary stationarity · <code>boundary_stationarity_route_is_semantically_realized</code></summary><div>Reconstructs the inherited forward equation plus boundary control, solved model class, and deferred spectral contract before producing clock selections and normalized physical-volume stationarity alongside raw-volume growth.</div></details>
+        <details><summary>Measure distinction · <code>measure_distinction_route_is_semantically_realized</code></summary><div>Reconstructs checked normalized physical-volume stationarity and the separate comoving nonstationarity assessment before producing the measure distinction.</div></details>
+        <details><summary>Clock dependence · <code>clock_dependence_route_is_semantically_realized</code></summary><div>Reconstructs both inherited clock-selected stationary distributions and the independent clock-dependence contract before producing robust existence with differing details.</div></details>
+        <details><summary>Post-inflationary inheritance · <code>post_inflationary_inheritance_route_is_semantically_realized</code></summary><div>Reconstructs proper-time normalized physical-volume stationarity, the high-field feed relation, and inheritance contract before producing stationary downstream relative fractions.</div></details>
+        <details><summary>Runaway and scope · <code>runaway_and_scope_route_is_semantically_realized</code></summary><div>Reconstructs the boundary-avoiding runaway setup and contract, then separately reconstructs the open interpretation scope.</div></details>
+
+        <h3>Five formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Named comoving and branching outputs</td><td>The literal derivative formula bundles</td><td><code>named_outputs_do_not_supply_comoving_or_branching_formulas</code></td></tr>
+          <tr><td>Ordinary diffusion</td><td>Physical-volume branching diffusion</td><td><code>ordinary_diffusion_does_not_supply_branching_diffusion</code></td></tr>
+          <tr><td>Local statistical stationarity</td><td>Global stationarity</td><td><code>local_stationarity_does_not_imply_global_stationarity</code></td></tr>
+          <tr><td>Existence of a stationary distribution</td><td>A clock-independent distribution</td><td><code>stationary_existence_does_not_identify_a_clock_independent_distribution</code></td></tr>
+          <tr><td>Linear variance in the flat regime</td><td>The same statement with field-dependent drift</td><td><code>flat_regime_variance_does_not_transfer_to_field_dependent_drift</code></td></tr>
+        </tbody></table>
+
+        <h3>Epistemic-status audits</h3><p><code>stationary_volume_conclusion_retains_deferred_spectral_input</code> preserves the omitted spectral calculation in the normalized physical-volume stationarity result. The certificate realizes 23 physically inhabited boundaries, separating Hubble kicks, Brownian variance, diffusion normalization, daughter-domain counting, raw growth, normalized stationarity, spectral relaxation, both Planck boundaries, clock dependence, and comoving decay. <code>invariant_scope_remains_an_open_obligation</code> preserves the open status of the clock-independent and exact-quantum formulation problem.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify graph structure. <code>routes_have_exact_predecessor_graph</code>, <code>calculation_contracts_are_independent_hypotheses</code>, the three exact-result audits, <code>formula_routes_expose_comoving_and_branching_equations</code>, and <code>dependent_routes_consume_checked_outputs</code> pin the premise-aware boundary. <code>every_source_claim_has_semantics</code> covers all thirty-nine claims, and <code>route_semantic_realization_is_exhaustive</code> covers all eight routes. The ordinary-diffusion root separately realizes and grounds the shared random-displacement model and transfers every selected shared claim.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>A. Linde, D. Linde, and A. Mezhlumian, <em>From the Big Bang Theory to the Theory of a Stationary Universe</em>, arXiv:gr-qc/9306035v1 (1993).</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (51)</h3>
+            <p class="identifier-run"><code>original_hubble_kicks_variance_diffusion_and_massive_limit_are_inhabited</code><span aria-hidden="true"> · </span><code>original_e_cubed_daughters_have_a_growing_half_and_positive_reproduction</code><span aria-hidden="true"> · </span><code>original_leading_eigenmode_grows_while_its_normalized_density_is_stationary</code><span aria-hidden="true"> · </span><code>named_outputs_do_not_supply_comoving_or_branching_formulas</code><span aria-hidden="true"> · </span><code>random_phase_hubble_steps_yield_ordinary_comoving_diffusion</code><span aria-hidden="true"> · </span><code>brownian_route_retains_original_hubble_step_variance_and_light_mass_limit</code><span aria-hidden="true"> · </span><code>comoving_diffusion_calculation_retains_langevin_and_fokker_planck_formulas</code><span aria-hidden="true"> · </span><code>subplanckian_self_reproduction_yields_local_stationarity</code><span aria-hidden="true"> · </span><code>reproduction_route_retains_original_e_cubed_growing_hubble_domains</code><span aria-hidden="true"> · </span><code>expansion_weighting_turns_diffusion_into_branching_diffusion</code><span aria-hidden="true"> · </span><code>kolmogorov_calculation_retains_expected_backward_and_forward_formulas</code><span aria-hidden="true"> · </span><code>boundary_control_and_spectral_calculation_yield_scoped_stationarity</code><span aria-hidden="true"> · </span><code>stationary_route_retains_growing_raw_volume_and_normalized_spectral_mode</code><span aria-hidden="true"> · </span><code>comoving_and_physical_volume_weighting_have_distinct_stationarity_status</code><span aria-hidden="true"> · </span><code>selected_clocks_support_stationary_distribution_existence</code><span aria-hidden="true"> · </span><code>selected_clock_stationarity_is_qualitatively_robust_but_distribution_sensitive</code><span aria-hidden="true"> · </span><code>stationary_post_inflationary_fractions_are_inherited_from_the_high_field_source</code><span aria-hidden="true"> · </span><code>global_stationarity_is_model_scoped_and_invariant_formulation_remains_open</code><span aria-hidden="true"> · </span><code>random_displacement_model_retains_paper_selected_data</code><span aria-hidden="true"> · </span><code>flat_potential_setup_realizes_shared_random_displacement_setup</code><span aria-hidden="true"> · </span><code>brownian_step_count_realizes_shared_spread_calculation</code><span aria-hidden="true"> · </span><code>fokker_planck_calculation_realizes_shared_diffusive_transport</code><span aria-hidden="true"> · </span><code>llm_inputs_make_shared_random_displacement_route_applicable</code><span aria-hidden="true"> · </span><code>ordinary_diffusion_route_realizes_structural_random_displacement_explanation</code><span aria-hidden="true"> · </span><code>random_phase_hubble_steps_and_langevin_fokker_planck_realize_source_structural_random_displacement_explanation</code><span aria-hidden="true"> · </span><code>ordinary_diffusion_route_realizes_shared_random_displacement_diffusion</code><span aria-hidden="true"> · </span><code>ordinary_diffusion_route_exhibits_nonvacuous_shared_random_displacement_diffusion</code><span aria-hidden="true"> · </span><code>llm_diffusion_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>ordinary_diffusion_route_establishes_theory_model_grounded_diffusion</code><span aria-hidden="true"> · </span><code>grounded_ordinary_diffusion_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>ordinary_diffusion_does_not_supply_branching_diffusion</code><span aria-hidden="true"> · </span><code>local_stationarity_does_not_imply_global_stationarity</code><span aria-hidden="true"> · </span><code>stationary_existence_does_not_identify_a_clock_independent_distribution</code><span aria-hidden="true"> · </span><code>flat_regime_variance_does_not_transfer_to_field_dependent_drift</code><span aria-hidden="true"> · </span><code>positive_expansion_does_not_fix_the_hubble_over_two_pi_quantum_kick</code><span aria-hidden="true"> · </span><code>the_hubble_kick_does_not_supply_the_source_brownian_variance</code><span aria-hidden="true"> · </span><code>brownian_variance_does_not_fix_the_factor_of_two_diffusion_coefficient</code><span aria-hidden="true"> · </span><code>a_positive_inflaton_mass_does_not_supply_the_light_field_regime</code><span aria-hidden="true"> · </span><code>a_light_mass_does_not_supply_the_late_massive_variance_limit</code><span aria-hidden="true"> · </span><code>e_cubed_total_domains_do_not_select_the_rising_field_half</code><span aria-hidden="true"> · </span><code>the_growing_domain_half_does_not_supply_quantum_drift_dominance</code><span aria-hidden="true"> · </span><code>one_hubble_generation_does_not_supply_two_step_reproduction</code><span aria-hidden="true"> · </span><code>the_rising_domain_fraction_does_not_fix_its_growth_exponent</code><span aria-hidden="true"> · </span><code>positive_leading_volume_growth_does_not_supply_a_spectral_gap</code><span aria-hidden="true"> · </span><code>a_positive_spectral_gap_does_not_fix_the_relaxation_time</code><span aria-hidden="true"> · </span><code>stationary_normalized_volume_does_not_make_raw_volume_stationary</code><span aria-hidden="true"> · </span><code>growing_raw_volume_does_not_supply_normalized_stationarity</code><span aria-hidden="true"> · </span><code>a_spectral_gap_does_not_supply_the_initial_planck_boundary</code><span aria-hidden="true"> · </span><code>the_initial_planck_boundary_does_not_supply_the_final_planck_boundary</code><span aria-hidden="true"> · </span><code>a_normalized_stationary_volume_mode_does_not_identify_clock_densities</code><span aria-hidden="true"> · </span><code>a_normalized_stationary_volume_mode_does_not_stop_comoving_decay</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (10)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>ordinary_diffusion_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>microstationarity_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>branching_diffusion_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>boundary_stationarity_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>measure_distinction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>clock_dependence_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>post_inflationary_inheritance_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>runaway_and_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (12)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>calculation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>diffusion_and_branching_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>formula_routes_expose_comoving_and_branching_equations</code><span aria-hidden="true"> · </span><code>stationarity_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>scope_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_checked_outputs</code><span aria-hidden="true"> · </span><code>stationary_volume_conclusion_retains_deferred_spectral_input</code><span aria-hidden="true"> · </span><code>invariant_scope_remains_an_open_obligation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (39)</h3>
+            <p class="identifier-run"><code>ordinaryDiffusionSetup</code><span aria-hidden="true"> · </span><code>brownianStepSpreadCalculation</code><span aria-hidden="true"> · </span><code>linearFieldVariance</code><span aria-hidden="true"> · </span><code>rootTimeFieldSpread</code><span aria-hidden="true"> · </span><code>comovingDiffusionCalculation</code><span aria-hidden="true"> · </span><code>comovingFormula</code><span aria-hidden="true"> · </span><code>ordinaryComovingDiffusion</code><span aria-hidden="true"> · </span><code>selfReproductionSetup</code><span aria-hidden="true"> · </span><code>microstationarityCalculation</code><span aria-hidden="true"> · </span><code>independentDaughterDomains</code><span aria-hidden="true"> · </span><code>localStationarity</code><span aria-hidden="true"> · </span><code>expectedVolumeMeaning</code><span aria-hidden="true"> · </span><code>firstOrderExpansionSplit</code><span aria-hidden="true"> · </span><code>generatorIdentification</code><span aria-hidden="true"> · </span><code>expectedVolumeCalculation</code><span aria-hidden="true"> · </span><code>expectedVolumeEquation</code><span aria-hidden="true"> · </span><code>densityDerivative</code><span aria-hidden="true"> · </span><code>adjointOperators</code><span aria-hidden="true"> · </span><code>kolmogorovCalculation</code><span aria-hidden="true"> · </span><code>branchingFormula</code><span aria-hidden="true"> · </span><code>backwardBranchingEquation</code><span aria-hidden="true"> · </span><code>forwardBranchingEquation</code><span aria-hidden="true"> · </span><code>boundaryControlledSetup</code><span aria-hidden="true"> · </span><code>solvedStationaryModelClass</code><span aria-hidden="true"> · </span><code>stationaryVolumeCalculation</code><span aria-hidden="true"> · </span><code>clockSelectedDistributions</code><span aria-hidden="true"> · </span><code>physicalVolumeStationarity</code><span aria-hidden="true"> · </span><code>comovingNonstationarity</code><span aria-hidden="true"> · </span><code>distinctMeasureStatus</code><span aria-hidden="true"> · </span><code>clockDependenceCalculation</code><span aria-hidden="true"> · </span><code>clockRobustSensitiveStationarity</code><span aria-hidden="true"> · </span><code>highFieldDistributionFeedsPostInflation</code><span aria-hidden="true"> · </span><code>inheritanceCalculation</code><span aria-hidden="true"> · </span><code>postInflationaryStationarity</code><span aria-hidden="true"> · </span><code>runawaySetup</code><span aria-hidden="true"> · </span><code>runawayCalculation</code><span aria-hidden="true"> · </span><code>noUniversalGlobalStationarity</code><span aria-hidden="true"> · </span><code>paperScopeAssessment</code><span aria-hidden="true"> · </span><code>unresolvedInvariantScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (39)</h3>
+            <p class="identifier-run"><code>ordinaryDiffusionSetup</code><span aria-hidden="true"> · </span><code>brownianStepSpreadCalculation</code><span aria-hidden="true"> · </span><code>linearFieldVariance</code><span aria-hidden="true"> · </span><code>rootTimeFieldSpread</code><span aria-hidden="true"> · </span><code>comovingDiffusionCalculation</code><span aria-hidden="true"> · </span><code>comovingFormula</code><span aria-hidden="true"> · </span><code>ordinaryComovingDiffusion</code><span aria-hidden="true"> · </span><code>selfReproductionSetup</code><span aria-hidden="true"> · </span><code>microstationarityCalculation</code><span aria-hidden="true"> · </span><code>independentDaughterDomains</code><span aria-hidden="true"> · </span><code>localStationarity</code><span aria-hidden="true"> · </span><code>expectedVolumeMeaning</code><span aria-hidden="true"> · </span><code>firstOrderExpansionSplit</code><span aria-hidden="true"> · </span><code>generatorIdentification</code><span aria-hidden="true"> · </span><code>expectedVolumeCalculation</code><span aria-hidden="true"> · </span><code>expectedVolumeEquation</code><span aria-hidden="true"> · </span><code>densityDerivative</code><span aria-hidden="true"> · </span><code>adjointOperators</code><span aria-hidden="true"> · </span><code>kolmogorovCalculation</code><span aria-hidden="true"> · </span><code>branchingFormula</code><span aria-hidden="true"> · </span><code>backwardBranchingEquation</code><span aria-hidden="true"> · </span><code>forwardBranchingEquation</code><span aria-hidden="true"> · </span><code>boundaryControlledSetup</code><span aria-hidden="true"> · </span><code>solvedStationaryModelClass</code><span aria-hidden="true"> · </span><code>stationaryVolumeCalculation</code><span aria-hidden="true"> · </span><code>clockSelectedDistributions</code><span aria-hidden="true"> · </span><code>physicalVolumeStationarity</code><span aria-hidden="true"> · </span><code>comovingNonstationarity</code><span aria-hidden="true"> · </span><code>distinctMeasureStatus</code><span aria-hidden="true"> · </span><code>clockDependenceCalculation</code><span aria-hidden="true"> · </span><code>clockRobustSensitiveStationarity</code><span aria-hidden="true"> · </span><code>highFieldDistributionFeedsPostInflation</code><span aria-hidden="true"> · </span><code>inheritanceCalculation</code><span aria-hidden="true"> · </span><code>postInflationaryStationarity</code><span aria-hidden="true"> · </span><code>runawaySetup</code><span aria-hidden="true"> · </span><code>runawayCalculation</code><span aria-hidden="true"> · </span><code>noUniversalGlobalStationarity</code><span aria-hidden="true"> · </span><code>paperScopeAssessment</code><span aria-hidden="true"> · </span><code>unresolvedInvariantScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (39)</h3>
+            <p class="identifier-run"><code>stateOrdinaryDiffusionSetup</code><span aria-hidden="true"> · </span><code>supplyBrownianStepSpreadCalculation</code><span aria-hidden="true"> · </span><code>deriveLinearFieldVariance</code><span aria-hidden="true"> · </span><code>deriveRootTimeFieldSpread</code><span aria-hidden="true"> · </span><code>supplyComovingDiffusionCalculation</code><span aria-hidden="true"> · </span><code>retainComovingFormula</code><span aria-hidden="true"> · </span><code>deriveOrdinaryComovingDiffusion</code><span aria-hidden="true"> · </span><code>stateSelfReproductionSetup</code><span aria-hidden="true"> · </span><code>supplyMicrostationarityCalculation</code><span aria-hidden="true"> · </span><code>deriveIndependentDaughters</code><span aria-hidden="true"> · </span><code>deriveLocalStationarity</code><span aria-hidden="true"> · </span><code>defineExpectedVolumeMeaning</code><span aria-hidden="true"> · </span><code>stateFirstOrderSplit</code><span aria-hidden="true"> · </span><code>identifyDiffusionGenerator</code><span aria-hidden="true"> · </span><code>supplyExpectedVolumeCalculation</code><span aria-hidden="true"> · </span><code>deriveExpectedVolumeEquation</code><span aria-hidden="true"> · </span><code>identifyDensityDerivative</code><span aria-hidden="true"> · </span><code>identifyAdjointOperators</code><span aria-hidden="true"> · </span><code>supplyKolmogorovCalculation</code><span aria-hidden="true"> · </span><code>retainBranchingFormula</code><span aria-hidden="true"> · </span><code>deriveBackwardEquation</code><span aria-hidden="true"> · </span><code>deriveForwardEquation</code><span aria-hidden="true"> · </span><code>stateBoundaryControlledSetup</code><span aria-hidden="true"> · </span><code>selectSolvedModelClass</code><span aria-hidden="true"> · </span><code>supplyStationaryVolumeCalculation</code><span aria-hidden="true"> · </span><code>deriveClockSelections</code><span aria-hidden="true"> · </span><code>derivePhysicalVolumeStationarity</code><span aria-hidden="true"> · </span><code>establishComovingNonstationarity</code><span aria-hidden="true"> · </span><code>distinguishMeasureStatus</code><span aria-hidden="true"> · </span><code>supplyClockDependenceCalculation</code><span aria-hidden="true"> · </span><code>deriveClockRobustSensitiveStationarity</code><span aria-hidden="true"> · </span><code>stateHighFieldFeed</code><span aria-hidden="true"> · </span><code>supplyInheritanceCalculation</code><span aria-hidden="true"> · </span><code>derivePostInflationaryStationarity</code><span aria-hidden="true"> · </span><code>stateRunawaySetup</code><span aria-hidden="true"> · </span><code>supplyRunawayCalculation</code><span aria-hidden="true"> · </span><code>deriveNoUniversalGlobalStationarity</code><span aria-hidden="true"> · </span><code>statePaperScope</code><span aria-hidden="true"> · </span><code>retainUnresolvedInvariantScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (8)</h3>
+            <p class="identifier-run"><code>ordinaryDiffusion</code><span aria-hidden="true"> · </span><code>microstationarity</code><span aria-hidden="true"> · </span><code>branchingDiffusion</code><span aria-hidden="true"> · </span><code>boundaryStationarity</code><span aria-hidden="true"> · </span><code>measureDistinction</code><span aria-hidden="true"> · </span><code>clockDependence</code><span aria-hidden="true"> · </span><code>postInflationaryInheritance</code><span aria-hidden="true"> · </span><code>runawayAndScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (8)</h3>
+            <p class="identifier-run"><code>randomPhaseFieldDiffusion</code><span aria-hidden="true"> · </span><code>localSelfReproduction</code><span aria-hidden="true"> · </span><code>physicalVolumeBranching</code><span aria-hidden="true"> · </span><code>boundaryControlledSpectralStationarity</code><span aria-hidden="true"> · </span><code>comovingVersusVolumeWeighting</code><span aria-hidden="true"> · </span><code>timeParametrizationComparison</code><span aria-hidden="true"> · </span><code>stationaryFlowInheritance</code><span aria-hidden="true"> · </span><code>nonuniversalityAndOpenObligations</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="ordinaryDiffusion">
+        <h3 data-route-field="identifier"><code>ordinaryDiffusion</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>randomPhaseFieldDiffusion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateOrdinaryDiffusionSetup</code>, <code>supplyBrownianStepSpreadCalculation</code>, <code>deriveLinearFieldVariance</code>, <code>deriveRootTimeFieldSpread</code>, <code>supplyComovingDiffusionCalculation</code>, <code>retainComovingFormula</code>, <code>deriveOrdinaryComovingDiffusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>linearFieldVariance</code>, <code>rootTimeFieldSpread</code>, <code>comovingFormula</code>, <code>ordinaryComovingDiffusion</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="microstationarity">
+        <h3 data-route-field="identifier"><code>microstationarity</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>localSelfReproduction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSelfReproductionSetup</code>, <code>supplyMicrostationarityCalculation</code>, <code>deriveIndependentDaughters</code>, <code>deriveLocalStationarity</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>independentDaughterDomains</code>, <code>localStationarity</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="branchingDiffusion">
+        <h3 data-route-field="identifier"><code>branchingDiffusion</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>physicalVolumeBranching</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>defineExpectedVolumeMeaning</code>, <code>stateFirstOrderSplit</code>, <code>identifyDiffusionGenerator</code>, <code>supplyExpectedVolumeCalculation</code>, <code>deriveExpectedVolumeEquation</code>, <code>identifyDensityDerivative</code>, <code>identifyAdjointOperators</code>, <code>supplyKolmogorovCalculation</code>, <code>retainBranchingFormula</code>, <code>deriveBackwardEquation</code>, <code>deriveForwardEquation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>expectedVolumeEquation</code>, <code>branchingFormula</code>, <code>backwardBranchingEquation</code>, <code>forwardBranchingEquation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="boundaryStationarity">
+        <h3 data-route-field="identifier"><code>boundaryStationarity</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>boundaryControlledSpectralStationarity</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>branchingDiffusion</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateBoundaryControlledSetup</code>, <code>selectSolvedModelClass</code>, <code>supplyStationaryVolumeCalculation</code>, <code>deriveClockSelections</code>, <code>derivePhysicalVolumeStationarity</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>clockSelectedDistributions</code>, <code>physicalVolumeStationarity</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="measureDistinction">
+        <h3 data-route-field="identifier"><code>measureDistinction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>comovingVersusVolumeWeighting</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>boundaryStationarity</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>establishComovingNonstationarity</code>, <code>distinguishMeasureStatus</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>distinctMeasureStatus</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="clockDependence">
+        <h3 data-route-field="identifier"><code>clockDependence</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>timeParametrizationComparison</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>boundaryStationarity</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyClockDependenceCalculation</code>, <code>deriveClockRobustSensitiveStationarity</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>clockRobustSensitiveStationarity</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="postInflationaryInheritance">
+        <h3 data-route-field="identifier"><code>postInflationaryInheritance</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>stationaryFlowInheritance</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>boundaryStationarity</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateHighFieldFeed</code>, <code>supplyInheritanceCalculation</code>, <code>derivePostInflationaryStationarity</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>postInflationaryStationarity</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="runawayAndScope">
+        <h3 data-route-field="identifier"><code>runawayAndScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>nonuniversalityAndOpenObligations</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRunawaySetup</code>, <code>supplyRunawayCalculation</code>, <code>deriveNoUniversalGlobalStationarity</code>, <code>statePaperScope</code>, <code>retainUnresolvedInvariantScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>noUniversalGlobalStationarity</code>, <code>unresolvedInvariantScope</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving eight routes, thirty-nine claims, thirty-nine checked steps, four roots, literal comoving and branching formula bundles, ordinary/micro/branching distinctions, boundary- and model-scoped stationarity, the comoving/volume measure split, clock-sensitive detail, post-inflationary inheritance, runaway nonuniversality, two open formulations, one grounded shared diffusion model, and five countermodels.<div class="footer-files"><a href="../../PhysicsLogic/Papers/LindeLindeMezhlumian1993.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/LindeLindeMezhlumian1993/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/LindeLindeMezhlumian1993/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-ordinary","label":"Diffusion: comoving random walk","terms":["ordinary comoving diffusion","ordinary diffusion","flat-potential regime","random-phase Hubble steps","linear variance","square-root rms"]},
+      {"target":"concept-micro","label":"Locality: microstationarity","terms":["local microstationarity","microstationarity","local stationarity","self-reproduction","daughter domains"]},
+      {"target":"concept-branching","label":"Volume: branching diffusion","terms":["physical-volume branching diffusion","branching diffusion","expected volume","positive reproduction term","forward and backward equations"]},
+      {"target":"concept-boundary","label":"Stationarity: boundary control","terms":["boundary-controlled stationarity","boundary stationarity","Planck-boundary policy","spectral calculation","quartic or exponential"]},
+      {"target":"concept-measure","label":"Measure: comoving versus volume","terms":["comoving versus volume weighting","measure distinction","comoving distribution","physical-volume distribution","volume weighting"]},
+      {"target":"concept-clock","label":"Clock: robust existence, sensitive detail","terms":["clock-robust, distribution-sensitive stationarity","clock dependence","proper time","scale-factor time","detailed distributions differ","formal main conclusion"]},
+      {"target":"concept-inheritance","label":"Flow: post-inflationary inheritance","terms":["post-inflationary inheritance","stationary high-field source","post-inflationary regions","fixed delay"]},
+      {"target":"concept-runaway","label":"Counterexample: runaway model","terms":["runaway nonstationarity","runaway potentials","unbounded field direction","global stationarity"]},
+      {"target":"concept-scope","label":"Scope: invariant formulation","terms":["open invariant scope","clock-independent invariant formulation","exact quantum interpretation","future problems"]},
+      {"target":"concept-shared","label":"Shared semantics: random displacement","terms":["shared random-displacement model","random-displacement diffusion model","shared diffusion model","coarse-grained inflaton process"]},
+      {"target":"eq-brownian-steps","label":"Equation 1: Hubble steps","terms":["H/(2π)","unbiased independent increments"]},
+      {"target":"eq-ordinary-diffusion","label":"Equation 2: Brownian spread","terms":["variance ∝ elapsed time","rms spread ∝"]},
+      {"target":"eq-langevin","label":"Equation 2a: Langevin law","terms":["dφ/dt","white noise","H(φ)3/2","Langevin"]},
+      {"target":"eq-comoving-fp","label":"Equation 2b: comoving Fokker-Planck","terms":["beta-dependent","Stratonovich","Ito","comoving probability current"]},
+      {"target":"eq-microstationarity","label":"Equation 3: local repetition","terms":["causally independent daughter","locally statistically stationary"]},
+      {"target":"eq-diffusion-generator","label":"Equation 4a: generators","terms":["backward generator","adjoint generator","L†"]},
+      {"target":"eq-expected-volume","label":"Equation 4: volume growth","terms":["∂tu = L u + 3H u","expected-volume"]},
+      {"target":"eq-density-endpoint","label":"Equation 4b: endpoint density","terms":["Pp(φ,t|χ)","endpoint derivative"]},
+      {"target":"eq-branching-pair","label":"Equation 5: branching pair","terms":["backward:","forward:","L†"]},
+      {"target":"eq-boundary-setup","label":"Equation 6: stationary scope","terms":["controlled diffusion interval","regular spectral"]},
+      {"target":"eq-two-clock-stationarity","label":"Equation 7: two clocks","terms":["stationaryphysical volume","scale-factor-time distribution"]},
+      {"target":"eq-measure-distinction","label":"Equation 8: two measures","terms":["Pc: nonstationary","Pp: stationary"]},
+      {"target":"eq-main-clock-result","label":"Equation 9: main clock result","terms":["stationary Pp","differ in detail"]},
+      {"target":"eq-inheritance","label":"Equation 10: downstream flow","terms":["common exponential growth","relative post-inflationary volume fractions"]},
+      {"target":"eq-runaway","label":"Equation 11: no global stationary measure","terms":["avoids high-field boundary","no global proper-time"]},
+      {"target":"eq-open-scope","label":"Equation 12: unresolved formulation","terms":["universal global stationarity","invariant clock-independent"]},
+      {"target":"eq-shared-diffusion","label":"Equation 13: shared diffusion","terms":["controlled unbiased independent displacement steps","linear mean-square spread"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

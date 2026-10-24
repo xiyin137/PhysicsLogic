@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Penzias and Wilson's 1965 excess-antenna-temperature paper.">
+  <title>A Measurement of Excess Antenna Temperature at 4080 Mc/s — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 134</span></div>
+      <p class="kicker">Formal reconstruction · horn-reflector radiometry, liquid-helium reference, total antenna temperature, atmospheric secant law, ohmic loss, ground back lobe, residual uncertainty, instrumental checks, excess-background detection, isotropy, polarization, seasonal stability, proof-stage spectral exclusion, and a possible companion interpretation with a separate support assessment</p>
+      <h1>A Measurement of Excess Antenna Temperature at 4080 Mc/s</h1>
+      <p class="subtitle">How calibrated temperature accounting and failed contaminant explanations establish an excess radio background without deriving its cosmological origin</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Arno A. Penzias and Robert W. Wilson</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.PenziasWilson1965</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">A 20-foot horn reflector measures the zenith sky at 4080 Mc/s with a maser radiometer switched against a liquid-helium reference; impedance mismatch is negligible and a total antenna signal is recorded. A supplied absolute calibration yields the total antenna temperature and uncertainty. Separate calculations estimate atmospheric emission by elevation and the secant law, along with ohmic loss and ground back-lobe pickup. Subtracting those selected contaminants leaves an unaccounted residual of 3.5 ± 1.0 K. Uncertainty is assigned to the residual, seam-leakage and rotary-joint tests are negative, the ground back lobe is bounded, and the residual remains stable across the selected checks; the modeled contaminants are therefore insufficient. Two explicit interpretive bridges then turn the separated robust residual into an admissible detection claim and a detected excess background. The performed procedure supports the residual model and, through a named transfer, the calibrated radio-observation theory. Within the observations, the excess is isotropic, unpolarized, and seasonally stable. A note added in proof combines the prior 404 Mc/s, 16 K minimum with the 4080 Mc/s, 3.5 K residual, retains the no-steeper-than λ<sup>0.7</sup> two-frequency ratio, and only then excludes radio-source populations whose spectra would be much steeper. The companion cosmological-background account is recorded as a possible explanation. Its support assessment is separate: the observational route neither supplies nor negates that assessment. Mathematical residual temperature, operational measurement, physical background existence, evidential support, and theory–world grounding remain distinct Lean bridges.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">7 routes · 19 semantic claims · 19 sourced steps · 1 independent route root · 1 calibrated-measurement route · 1 contaminant-accounting route · 1 robust residual-detection route with three declared outputs · 3 parallel descendants for sky characterization, proof-stage spectrum, and tentative explanation · 1 complete synthesis retaining all eight declared predecessor claims · excess-background detection, rather than the synthesis, declared as the source-map main conclusion · 1 value-bearing residual-temperature estimate · 1 operational-access realization · 1 evidential transfer · 1 conditionally grounded shared detection adapter · 17 formal countermodels · 1 expectation-status audit</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal argument is an accounting chain. Reference calibration establishes a total antenna temperature. Atmospheric, ohmic, and back-lobe contributions are then calculated and removed. A residual with assigned uncertainty survives a suite of instrumental and sky checks, and only then is it interpreted as a detected excess background.</p>
+        <p>Directional, polarization, temporal, and spectral analyses characterize the detected component but do not substitute for calibration and subtraction. In particular, apparent isotropy cannot by itself establish that instrumental and atmospheric contributions were accounted for.</p>
+        <p>The article's evidence supports calibrated radio observation. The cosmological account cited in the companion letter is possible but not identified by this observational argument. The source map retains the possibility qualifier; the Lean result does not turn a missing derivation into a negation of evidential support.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement below comes only from <code>PenziasWilson1965.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Absolute calibration, atmospheric secant-law, antenna-loss, residual, uncertainty, instrumental, directional, polarization, seasonal, and radio-source comparison calculations remain proposition-valued source contracts; they are not conclusions earned merely by listing their antecedents. The proof note separately retains a value-level package for 404 Mc/s, 16 K, 4080 Mc/s, 3.5 K, and the λ<sup>0.7</sup> two-frequency inequality. Each result step reconstructs its conclusion from the exact checked premise map; route certificates establish predecessor availability but are not mined for output witnesses. The numerical residual comes from the source-map semantics; the displayed budget is a semantic schema for the encoded subtraction.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#instrument">2 · Instrument and calibration</a><a href="#accounting">3 · Temperature accounting</a><a href="#detection">4 · Robust detection</a><a href="#sky">5 · Sky and spectrum</a><a href="#explanation">6 · Explanation status</a><a href="#meaning">7 · Measurement and value</a><a href="#shared-semantics">8 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Calibration and foreground accounting feed one detection route with three independent descendants</h2></div>
+        <p class="lead dropcap">The route graph is a measurement pipeline. Instrument setup and reference calibration form the single independent root. Foreground accounting consumes that result. Residual detection then adds uncertainty, robustness checks, interpretation, and evidence transfer. Once detection is established, sky characterization, proof-stage spectral exclusion, and the tentative companion explanation proceed in parallel. A final route retains the calibrated measurement and conjoins all declared predecessor outputs, while the source map names excess detection itself as the principal conclusion.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>Horn setup and reference calibration</strong><span>4080 Mc/s zenith observation · helium load · total antenna temperature</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node extension"><strong>Atmospheric and antenna accounting</strong><span>secant law · ohmic loss · back lobe · 3.5 ± 1.0 K residual</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ uncertainty, checks, interpretation, evidence transfer</div>
+          <div class="route-node entropy"><strong>Detected excess background</strong><span>robust separated residual · residual-model evidence · calibrated-observation evidence</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ three descendants</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node primary"><strong>Sky characterization</strong><span>isotropy · unpolarized · seasonal stability</span></div></div>
+            <div class="route-branch"><div class="route-node primary"><strong>Proof-stage spectrum</strong><span>404 Mc/s minimum · two-frequency bound · known-source steepness · exclusion</span></div></div>
+            <div class="route-branch"><div class="route-node warning"><strong>Companion explanation</strong><span>cosmological account possible · support assessment independent</span></div></div>
+          </div>
+          <figcaption id="route-caption">Figure 1. Seven routes. Sky properties and spectrum are downstream checks; neither replaces the prior calibration and contaminant accounting.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Recorded signal to total antenna temperature</td><td><span class="status paper-derivation">reference-calibration calculation</span></td><td>The helium reference and assigned uncertainty remain explicit.</td></tr>
+          <tr><td>Total temperature to residual</td><td><span class="status paper-derivation">foreground calculation</span></td><td>Atmosphere and antenna terms must be calculated separately.</td></tr>
+          <tr><td>Separated residual to detected background</td><td><span class="status interpretation">robustness + two interpretation bridges</span></td><td>A numerical remainder is not silently made a physical detection.</td></tr>
+          <tr><td>Performed measurement to theory support</td><td><span class="status paper-derivation">explicit evidence transfer</span></td><td>The calibrated-observation transfer leaves the cosmological assessment open.</td></tr>
+          <tr><td>Detected excess to sky characterization</td><td><span class="status paper-derivation">directional, polarization, temporal calculation</span></td><td>Claims remain within the observations.</td></tr>
+          <tr><td>Detected excess to known-source exclusion</td><td><span class="status paper-derivation">proof-stage spectrum calculation</span></td><td>The 404 Mc/s minimum and 4080 Mc/s residual first produce a bound; exclusion is restricted to source types then known whose spectra are steeper.</td></tr>
+          <tr><td>Detected excess to cosmological explanation</td><td><span class="status expectation">possible explanation</span></td><td>Possibility is preserved without deciding the support assessment.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="instrument">
+        <div class="section-head"><span class="section-number">02</span><h2>The horn–maser system makes a calibrated zenith measurement against a helium reference</h2></div>
+        <p class="lead">The setup selects the 20-foot horn-reflector antenna, the zenith observation at 4080 Mc/s, a maser radiometer switching against a liquid-helium reference termination, the raw antenna signal, a contaminant model, and a suite of instrumental and sky checks. Impedance mismatch is negligible in the selected regime.</p>
+
+        <div class="equation conclusion" id="eq-calibration">
+          horn-reflector zenith observation
+          + maser switching against helium reference
+          + negligible mismatch + recorded signal
+          + absolute reference-calibration calculation
+          <br>
+          ⇒ a measured total antenna temperature with assigned calibration uncertainty.
+          <span class="condition"><code>ReferenceCalibrationCalculation</code> and <code>reference_calibration_establishes_calibrated_measurement</code>; journal pp. 419–420</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The Lean setup also realizes an available measurement procedure and records that it was actually performed. Those operational facts precede any conclusion that a physical background exists.</p>
+      </section>
+
+      <section id="accounting">
+        <div class="section-head"><span class="section-number">03</span><h2>The excess is a residual only after atmospheric and antenna contributions are subtracted</h2></div>
+        <p class="lead">The foreground calculation uses elevation dependence and the atmospheric secant law to estimate atmospheric emission. It separately calculates ohmic heating and back-lobe pickup. The residual-temperature predicate then relates the total signal, selected contaminants, excess component, residual value, and uncertainty. <code>ReportedAccountingValuesAt</code> keeps the printed frequency and temperature budget as real-valued assignments rather than leaving the numbers only in prose.</p>
+        <p>The 0.8 K ohmic value is a central estimate with a reported 0.4 K error, not an exact physical loss. <code>ForegroundErrors</code> distinguishes reported centers, physical offsets and their explicit bounds. Subtracting central values with a strictly sub-0.1 K backlobe gives (3.5, 3.6] K; this is not the physical residual interval. If all three offsets obey the supplied component bounds, <code>reported_component_bounds_control_actual_subtraction_error</code> bounds the deviation from central subtraction by 1 K. The resulting conditional physical interval is (2.5, 4.6] K.</p>
+        <p>Concrete controls preserve every center and component bound. A 0.4 K ohmic offset gives a 1.2 K physical ohmic loss, 1.25 K antenna contribution and 3.15 K residual at a diagnostic 0.05 K backlobe. Opposed component offsets give 4.55 K, outside the separately reported 3.5 +/- 1.0 K interval. These are consequences of a specified additive hard-bound model, not new observations or a refutation of the paper's uncertainty estimate. The aggregate error model is independent; no confidence level or statistical independence is inferred.</p>
+
+        <div class="equation conclusion" id="eq-budget">
+          <i>T</i><sub>total</sub>
+          = <i>T</i><sub>atmosphere</sub>
+          + <i>T</i><sub>antenna loss and back lobe</sub>
+          + <i>T</i><sub>residual</sub>
+          <br>
+          6.7 K = 2.3 K + 0.9 K + 3.5 K
+          <br>
+          supplied calibration + atmospheric and antenna accounting
+          <br>
+          ⇒ <i>T</i><sub>residual</sub> = 3.5 ± 1.0 K at 4080 Mc/s,
+          separated from the selected contaminant contributions.
+          <span class="condition"><code>instrument_and_foreground_calculations_establish_accounting</code>; journal p. 420</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>The numerical budget is not obtained from the total temperature alone. <code>total_temperature_does_not_supply_atmospheric_accounting</code> formally blocks that shortcut when the secant-law calculation is missing. <code>reported_accounting_values_balance_total_temperature</code> checks the literal <code>6.7 = 2.3 + 0.9 + 3.5</code> arithmetic, while <code>established_accounting_retains_reported_temperature_values</code> projects the printed values from the checked accounting conclusion. <code>reported_residual_uncertainty_interval_is_strictly_positive</code> proves that the entire 2.5-to-4.5 K reported uncertainty interval remains positive, and <code>established_accounting_retains_uncertainty_robust_positive_excess</code> exposes this genuine excess from the completed accounting. <code>reported_calibration_and_foregrounds_realize_measured_residual</code> additionally realizes the actual 4080 Mc/s calibration, 0.3 K total uncertainty, 2.3 ± 0.3 K atmosphere, 0.8 ± 0.4 K ohmic loss, below-0.1 K back-lobe bound, rounded 0.9 K combined antenna contribution, and 3.5 ± 1.0 K residual. <code>named_accounting_does_not_supply_reported_residual_value</code> preserves that same measured calibration and foreground budget while setting only the candidate residual to zero; it is a physical countermodel, not a Boolean label. <code>EstablishedCalibrationAndAccounting</code> also retains the resulting background-separation fact, so later uncertainty and detection steps consume the checked accounting conclusion rather than replaying the subtraction.</p>
+      </section>
+
+      <section id="detection">
+        <div class="section-head"><span class="section-number">04</span><h2>Uncertainty, failed instrumental explanations, and explicit interpretation turn the residual into a detection</h2></div>
+        <p class="lead">After foreground separation, an uncertainty calculation assigns the residual uncertainty. The robustness calculation records negative seam-leakage and rotary-joint tests, bounds ground back-lobe pickup, applies the selected check suite, verifies residual stability, and concludes that the selected contaminants are insufficient within that uncertainty.</p>
+        <div class="logic-note"><h3>A positive residual need not have an exactly determined temperature</h3><p><code>established_accounting_constrains_residual_without_exact_temperature</code> exports the reported interval through the shared <code>RecordConstrainsValueAt</code>. A residual plus an additive error produces the record; all compatible residuals are positive, but 3 K with error 0.5 K and 4 K with error -0.5 K give the same 3.5 K record within the 1 K bound. <code>the_reported_positive_interval_does_not_determine_exact_temperature</code> rejects exact identification without refuting the excess. These are diagnostic error-model alternatives, not additional observations, a coverage probability, or a guarantee that the actual sky lies inside the interval.</p></div>
+
+        <p>Detection still has two logical stages. First, a stable separated residual with insufficient contaminant account makes a background interpretation admissible. Second, a bridge turns that admissible interpretation into the physical predicate that the excess background is detected.</p>
+
+        <div class="equation conclusion" id="eq-detection">
+          calibrated residual + assigned uncertainty
+          + negative leakage tests + bounded ground pickup
+          + stability across checks + insufficient selected contaminants
+          <br>
+          ⇒ admissible residual interpretation
+          ⇒ detected excess antenna-temperature background.
+          <span class="condition"><code>calibrated_accounting_establishes_excess_background_detection</code>; journal pp. 419–420</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>This detected excess is the source map's declared main conclusion. <code>retained_accounting_and_detection_contracts_establish_excess_background_detection</code> and <code>retained_accounting_and_detection_contracts_record_residual_estimate</code> rebuild detection and the operational residual value from retained accounting plus the declared uncertainty, robustness, interpretation, and bridge contracts. The route additionally establishes evidence for the residual model and transfers that evidence to the calibrated-observation theory through a named bridge.</p>
+      </section>
+
+      <section id="sky">
+        <div class="section-head"><span class="section-number">05</span><h2>The detected component is characterized by sky checks and a proof-stage spectral bound</h2></div>
+        <h3>Directional, polarization, and seasonal checks</h3>
+        <p>The sky-characterization calculation consumes detection. Within the observations, the residual is isotropic, unpolarized, and stable over the observing interval.</p>
+
+        <div class="equation conclusion" id="eq-sky">
+          detected excess + directional, polarization, and temporal checks
+          <br>
+          ⇒ isotropic within the observations,
+          unpolarized within the observations,
+          and seasonally stable over the selected interval.
+          <span class="condition"><code>detected_excess_and_checks_establish_sky_characterization</code>; journal pp. 419–420</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>The qualifiers matter. Isotropy is a characterization of the already accounted residual; it does not itself supply instrumental or atmospheric accounting. The countermodel <code>isotropy_does_not_supply_instrumental_accounting</code> preserves that direction of inference.</p>
+
+        <h3>Note added in proof</h3>
+        <p>A separate calculation retains the previous 404 Mc/s minimum-temperature measurement, the literal 16 K minimum, the 4080 Mc/s and 3.5 K residual values, and the source's no-steeper-than λ<sup>0.7</sup> ratio. The frequency ratio is the inverse-wavelength ratio; the formalization keeps the inequality as a sourced two-frequency bound, not a broadband fit. <code>named_proof_stage_spectrum_does_not_supply_reported_formula</code> retains both measured frequencies, both temperatures, and the positive formula domain while substituting exponent zero, showing that the measured comparison cannot manufacture the printed 0.7 exponent. Only then does the sourced route exclude radio-source classes then known because the spectra they would require are steeper.</p>
+
+        <div class="equation conclusion" id="eq-spectrum">
+          ν<sub>low</sub> = 404 Mc/s, T<sub>low</sub> = 16 K,
+          ν<sub>high</sub> = 4080 Mc/s, T<sub>high</sub> = 3.5 K
+          <br>
+          T<sub>low</sub>/T<sub>high</sub> ≤
+          (ν<sub>high</sub>/ν<sub>low</sub>)<sup>0.7</sup>
+          <br>
+          detected excess + retained two-frequency bound + known-source steepness
+          <br>
+          ⇒ known radio-source spectra are excluded as the account of the residual.
+          <span class="condition"><code>ProofStageSpectrumFormulaAt</code>, <code>proof_stage_exclusion_retains_reported_spectrum_formula</code>, and <code>proof_note_spectrum_excludes_known_radio_sources</code>; journal p. 421, note added in proof</span>
+          <span class="eqno">(5)</span>
+        </div>
+        <p>The exclusion is now a Lean deduction, not an output assumed in <code>ProofStageSpectralExclusionCalculation</code>. Each candidate population has actual antenna-temperature values at the two selected frequencies. To account for the whole residual it must supply the high-frequency residual and contribute a nonnegative low-frequency temperature no larger than the observed minimum. A strictly steeper candidate then contradicts the retained temperature-ratio bound. Membership in the compared known-source family and its spectra are independent inputs; that family is required to be inhabited.</p>
+        <p>The <a href="../review/ResidualInference.html">interactive review</a> includes two constructed controls: equality at the spectral bound permits a whole explanation, and a smaller steep component can remain inside both temperature budgets. The 2 K comparison used in these controls is not the historical 16 K and 3.5 K observation. The result does not exclude every partial radio contribution, establish a broadband power law, or identify a cosmological origin.</p>
+      </section>
+
+      <section id="explanation">
+        <div class="section-head"><span class="section-number">06</span><h2>A possible cosmological explanation is not an assertion of absent support</h2></div>
+        <p class="lead">The article states that the companion Dicke et al. letter offers a possible explanation. The corrected Lean evidence relation leaves cosmological support to a separate assessment. Under the performed horn setup, <code>companion_support_iff_separate_assessment</code> identifies that remaining input exactly. The source does not supply its negation.</p>
+
+        <div class="equation conclusion" id="eq-explanation">
+          detected residual + companion cosmological explanation considered possible
+          <br>
+          ⇒ detected residual with a retained possible companion explanation.
+          <span class="condition"><code>detected_residual_retains_tentative_companion_explanation</code> and <code>tentative_companion_explanation_retains_possibility_status</code>; journal p. 420</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p><code>complete_result_does_not_depend_on_companion_support_assessment</code> proves that changing this assessment leaves the complete paper result unchanged; the shared detection context is also definitionally unchanged. This structural independence does not decide support in either direction. <code>companion_model_assignment_iff_separate_model_use</code> likewise leaves cosmological model assignment to the existing explicit theory/model-use relation; it is not excluded by a constructor test.</p>
+        <p><code>ResidualOrigin.originRecordAccess</code> supplies concrete scalar-attribution controls. Nonnegative cosmological/other components (3.5, 0) K and (0, 3.5) K yield the same 3.5 K residual. The record therefore forces neither a positive cosmological contribution nor its absence, and cannot identify an exact cosmological temperature. <code>established_accounting_residual_does_not_identify_its_origin</code> connects the actual retained residual value to those alternatives. They are not complete competing cosmologies, nor asserted solutions of the separate spectral assumptions. The other contribution is not the already-subtracted atmosphere or antenna loss, and is not identified with a known radio-source population.</p>
+        <p>A separate strict upper bound on all other residual contributions would force a positive cosmological remainder. The conditional Lean deduction retains that extra premise; the possibility statement supplies no such bound.</p>
+      </section>
+
+      <section id="meaning">
+        <div class="section-head"><span class="section-number">07</span><h2>The formalization distinguishes a calculated residual, an operational measurement, and a physical background value</h2></div>
+        <h3>Mathematical residual and physical value</h3>
+        <p>The residual-temperature functional is a mathematical object tied to the selected description. The recorded raw signal, foreground separation, detection interpretation, valid functional, and assigned residual form a concrete value-bearing estimate. Its center is not thereby the exact physical temperature. The actual-temperature relation is independent of the calculation; only a separately supplied faithfulness premise permits exact-value establishment.</p>
+
+        <div class="equation conclusion" id="eq-value">
+          calibrated separated signal + assigned residual temperature
+          + admissible physical interpretation + detected background
+          <br>
+          ⇒ a represented residual estimate, not exact physical equality
+          of the actual temperature to the reported center.
+          <span class="condition"><code>calibrated_route_assigns_residual_temperature_estimate</code></span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p><code>complete_result_does_not_depend_on_exact_physical_temperature</code> proves that changing the independent actual-temperature relation preserves the complete source result. <code>recorded_estimate_allows_a_distinct_physical_temperature</code> retains the same performed estimate and an inhabited alternative physical value while rejecting exact-value establishment. This does not assert that an arbitrary alternative is compatible with the error model. The stronger <code>recorded_estimate_and_faithfulness_establish_exact_residual_value</code> requires a separate faithfulness premise.</p>
+
+        <h3>Operational access and evidence</h3>
+        <p>The horn setup realizes an accessible procedure and an actually performed measurement. Adding the calibrated detection route yields the formal observer-independent-existence predicate for the excess background. The performed measurement supports the residual model, while an explicit transfer theorem carries that support to calibrated radio observation.</p>
+
+        <div class="equation conclusion" id="eq-evidence">
+          accessible and performed horn observation + established detection
+          <br>
+          ⇒ operational measurement + physical background existence;
+          <br>
+          residual-model support + explicit transfer
+          ⇒ support for the calibrated-observation theory.
+          <span class="condition"><code>calibrated_route_realizes_operational_measurement_and_physical_background</code> and <code>calibrated_detection_realizes_residual_evidence_transfer</code></span>
+          <span class="eqno">(8)</span>
+        </div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">08</span><h2>The shared detection adapter keeps calibration, subtraction, checking, interpretation, and grounding explicit</h2></div>
+        <p class="lead">The shared model selects the description, horn, zenith observation, helium reference, raw signal, excess component, contaminant set, check suite, uncertainty, and regime. Applicability requires exact selected semantics and six successive inputs: setup, calibration, background separation, uncertainty assignment, robustness checks, detection interpretation, and the final detection bridge. At each calculated stage the adapter rebuilds the horn setup from shared validity, observation, reference, raw-record, contaminant, and check-suite facts plus the paper-local horn, switching, and impedance facts before rerunning the paper-local calculation.</p>
+
+        <div class="equation conclusion" id="eq-shared-detection">
+          selected setup + reference calibration + foreground separation
+          + uncertainty + applied checks + stable unexplained residual
+          + admissible interpretation + detection bridge
+          <br>
+          ⇒ established shared calibrated residual-background detection,
+          realizing every shared detection claim.
+          <span class="condition"><code>paper_inputs_make_shared_detection_route_applicable</code>, <code>calibrated_accounting_establishes_excess_background_detection</code>, and <code>established_excess_realizes_every_shared_claim</code></span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>The output-led established result is exact selected semantics plus <code>NonvacuousCalibratedResidualBackgroundDetectionAt</code>. It keeps the actual horn setup and all eight consumed detection outputs at one shared model; the six implication-valued calculations or bridges are reconstructed afterward.</p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Direct nonvacuous shared-detection theorem</span><span class="status deduction">completed observational route</span></div>
+          <p>The paper-local horn-calibration and foreground-accounting inputs derive the model-native shared detection proposition with setup and completed outputs retained together.</p>
+          <span class="source-anchor"><code>calibrated_accounting_exhibits_nonvacuous_shared_background_detection</code></span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Horn-source structural explanation</span><span class="status deduction">typed observational provenance</span></div>
+          <p>The ordinary explanation requires the complete calibrated-detection route. The source-sensitive explanation additionally retains <code>hornReferenceSwitchingAndForegroundAccounting</code> through <code>penziasWilsonResidualDetectionDerivationObtains</code>: horn setup, helium-reference calibration, atmospheric and antenna accounting, uncertainty, instrument and sky checks, interpretation, and detection bridge. It does not use the established endpoint, operational residual value, or tentative cosmological account.</p>
+          <span class="source-anchor"><code>horn_accounting_inputs_realize_structural_residual_detection_explanation</code> · <code>horn_accounting_inputs_realize_source_structural_residual_detection_explanation</code></span>
+        </div>
+
+        <p><code>calibrated_excess_realizes_controlled_experimental_detection</code> projects the same established route into the neutral experimental-inference paradigm. The helium-reference calibration, separated residual, witnessed check suite, selected contaminant insufficiency, admissible interpretation, and physical detection are retained as distinct stages; no exhaustive claim about unselected contaminants is added.</p>
+
+        <p>The final theory–world step is conditional. <code>horn_setup_realizes_shared_selected_setup</code> first combines exact model retention with the actual horn setup. Grounding then separately requires that calibrated radio-observation theory use the selected model, that the model represent the selected zenith sky, and that every model claim transfer to both theory and physical-world predicates; no detection output is a premise.</p>
+
+        <div class="equation conclusion" id="eq-grounding">
+          established detection + theory use + world representation
+          + theory-claim and world-claim transfer bridges
+          <br>
+          ⇒ theory–model grounded excess detection,
+          with every shared claim true in the calibrated theory and represented sky.
+          <span class="condition"><code>paper_routes_establish_grounded_excess_detection</code> and <code>grounded_excess_detection_transfers_every_shared_claim</code></span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <p>The separate <code>CompletePaperResult</code> retains <code>EstablishedCalibratedMeasurement</code> and then conjoins accounting, detection, operational residual value, evidence transfer, sky characterization, spectral exclusion, and tentative explanation. The source-mapped main conclusion remains the detected excess itself.</p>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-horn" data-concept-definition><h3>Horn radiometer setup</h3><p>The selected horn-reflector, maser switching system, zenith observation, helium reference, raw signal, contaminants, and check suite.</p><span class="source-anchor"><code>HornRadiometerSetup</code></span></article>
+          <article class="concept-entry" id="concept-calibration" data-concept-definition><h3>Reference calibration</h3><p>The calculation assigning an absolute total antenna temperature and uncertainty by comparison with the helium reference, retained as an established calibrated measurement.</p><span class="source-anchor"><code>ReferenceCalibrationCalculation</code> · <code>EstablishedCalibratedMeasurement</code></span></article>
+          <article class="concept-entry" id="concept-accounting" data-concept-definition><h3>Foreground accounting</h3><p>The atmospheric secant-law, ohmic-loss, and back-lobe calculations separating the residual from selected contaminants.</p><span class="source-anchor"><code>ForegroundAccountingCalculation</code></span></article>
+          <article class="concept-entry" id="concept-residual" data-concept-definition><h3>Excess residual</h3><p>The uncertainty-qualified 3.5 K antenna-temperature component left after calibrated atmospheric and antenna subtraction, with the separation conclusion retained for downstream detection.</p><span class="source-anchor"><code>EstablishedCalibrationAndAccounting</code></span></article>
+          <article class="concept-entry" id="concept-robustness" data-concept-definition><h3>Robustness checks</h3><p>The leakage, rotary-joint, ground-pickup, stability, and contaminant-insufficiency checks applied before interpretation.</p><span class="source-anchor"><code>InstrumentAndSkyRobustnessCalculation</code></span></article>
+          <article class="concept-entry" id="concept-detection" data-concept-definition><h3>Detected excess background</h3><p>The physical conclusion reached only after separation, uncertainty, checks, admissible interpretation, and the detection bridge.</p><span class="source-anchor"><code>calibrated_accounting_establishes_excess_background_detection</code></span></article>
+          <article class="concept-entry" id="concept-sky" data-concept-definition><h3>Qualified sky characterization</h3><p>Isotropy, lack of polarization, and seasonal stability within the selected observations.</p><span class="source-anchor"><code>EstablishedSkyCharacterization</code></span></article>
+          <article class="concept-entry" id="concept-spectrum" data-concept-definition><h3>Proof-stage spectral exclusion</h3><p>The literal 404 Mc/s, 16 K minimum and 4080 Mc/s, 3.5 K residual enter the retained no-steeper-than λ<sup>0.7</sup> two-frequency inequality; known radio-source spectra are excluded only after they are compared with that bound and found steeper.</p><span class="source-anchor"><code>ProofStageSpectrumFormulaAt</code> · <code>EstablishedProofStageSpectralExclusion</code></span></article>
+          <article class="concept-entry" id="concept-companion" data-concept-definition><h3>Tentative companion explanation</h3><p>The detected background with the cosmological account retained as possible; its evidential assessment is neither supplied nor negated.</p><span class="source-anchor"><code>TentativeCompanionExplanation</code></span></article>
+          <article class="concept-entry" id="concept-value" data-concept-definition><h3>Recorded residual estimate</h3><p>A performed signal record and represented residual assignment, retaining the reported uncertainty without asserting exact equality to the actual temperature.</p><span class="source-anchor"><code>detected_residual_temperature_functional_is_value_bearing</code></span></article>
+          <article class="concept-entry" id="concept-evidence" data-concept-definition><h3>Evidence transfer</h3><p>The explicit transfer from support for the residual model to support for calibrated radio-observation theory.</p><span class="source-anchor"><code>EstablishedResidualEvidenceTransfer</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory–world grounding</h3><p>The conditional bridge from the selected detection model to calibrated-observation theory and the represented zenith sky.</p><span class="source-anchor"><code>background_model_inputs_establish_theory_model_grounding</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, blocked shortcuts, and provenance</h2></div>
+        <p>The source map declares seven routes, nineteen claims, and nineteen sourced steps. Coverage interprets every atom, certifies every route, and proves exhaustive realization. Excess-background detection is the declared main conclusion; the complete route additionally assembles all later characterizations and explanatory status.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Calibrated measurement</td><td>—</td><td>Setup and calibrated total antenna temperature</td><td><span class="status paper-derivation">independent instrumental root</span></td></tr>
+          <tr><td>Contaminant accounting</td><td>Calibrated measurement</td><td>Atmospheric/antenna calculations and residual</td><td><span class="status paper-derivation">foreground subtraction</span></td></tr>
+          <tr><td>Residual detection</td><td>Calibration, accounting</td><td>Detected excess plus model and theory evidence</td><td><span class="status interpretation">robust residual + explicit interpretation</span></td></tr>
+          <tr><td>Sky characterization</td><td>Residual detection</td><td>Qualified isotropy, unpolarized signal, seasonal stability</td><td><span class="status paper-derivation">observational checks</span></td></tr>
+          <tr><td>Proof-stage spectrum</td><td>Residual detection</td><td>404/4080 Mc/s spectral bound and known radio-source exclusion</td><td><span class="status paper-derivation">later spectral calculation</span></td></tr>
+          <tr><td>Tentative companion explanation</td><td>Residual detection</td><td>Cosmological possibility without an inferred support assessment</td><td><span class="status expectation">author expectation</span></td></tr>
+          <tr><td>Complete paper</td><td>All six prior routes</td><td>All eight declared predecessor claims</td><td><span class="status deduction">logical synthesis</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Calibration · <code>calibrated_measurement_route_is_semantically_realized</code></summary><div>Certifies the full horn setup, reference calculation, total-temperature measurement, and calibrated result.</div></details>
+        <details><summary>Accounting · <code>contaminant_accounting_route_is_semantically_realized</code></summary><div>Consumes calibration and certifies atmospheric, ohmic, back-lobe, residual-temperature, and background-separation calculations.</div></details>
+        <details><summary>Detection · <code>residual_detection_route_is_semantically_realized</code></summary><div>Consumes calibration and accounting and certifies uncertainty, robustness, interpretation, detection, residual-model evidence, and calibrated-theory evidence.</div></details>
+        <details><summary>Sky · <code>sky_characterization_route_is_semantically_realized</code></summary><div>Consumes detection and certifies qualified isotropy, polarization, and seasonal results.</div></details>
+        <details><summary>Spectrum · <code>proof_stage_spectrum_route_is_semantically_realized</code></summary><div>Consumes detection and certifies other-frequency consistency, the measured 404 Mc/s minimum, the 404/4080 Mc/s average-spectrum bound, the known-source steepness comparison, and the resulting exclusion.</div></details>
+        <details><summary>Companion · <code>tentative_companion_explanation_route_is_semantically_realized</code></summary><div>Consumes detection and the separate possibility premise; it neither certifies nor negates cosmological support.</div></details>
+        <details><summary>Complete paper · <code>complete_paper_route_is_semantically_realized</code></summary><div>Uses route certificates only for availability, then reconstructs the complete paper result from the eight checked predecessor claims.</div></details>
+
+        <h3>All nineteen source-mapped claims</h3>
+        <table><thead><tr><th>Claim group</th><th>Primary anchor</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Horn setup, reference calibration, calibrated measurement</td><td>pp. 419–420</td><td>Physical principle and paper calculations</td></tr>
+          <tr><td>Foreground calculation and calibrated accounting</td><td>p. 420</td><td>Paper calculation and residual result</td></tr>
+          <tr><td>Uncertainty, robustness, interpretation, detection</td><td>pp. 419–420</td><td>Paper calculations and checked detection</td></tr>
+          <tr><td>Residual-model and calibrated-theory evidence</td><td>pp. 419–420</td><td>Evidential support with explicit transfer</td></tr>
+          <tr><td>Sky calculation and characterization</td><td>pp. 419–420</td><td>Paper calculation and qualified result</td></tr>
+          <tr><td>Spectrum calculation and known-source exclusion</td><td>p. 421, note added in proof</td><td>Paper calculation and exclusion</td></tr>
+          <tr><td>Companion possibility and tentative explanation</td><td>p. 420</td><td>Author expectation</td></tr>
+          <tr><td>Complete result</td><td>pp. 419–421</td><td>Checked logical synthesis</td></tr>
+        </tbody></table>
+
+        <h3>Five formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Measured total antenna temperature</td><td>Atmospheric and antenna accounting</td><td><code>total_temperature_does_not_supply_atmospheric_accounting</code></td></tr>
+          <tr><td>A positive central residual estimate with positive measurement uncertainty</td><td>Positive excess throughout an uncertainty interval that includes zero</td><td><code>positive_central_residual_without_uncertainty_control_can_include_zero</code></td></tr>
+          <tr><td>The same positive scalar residual</td><td>Either necessary or excluded cosmological origin</td><td><code>the_reported_record_constrains_neither_presence_nor_absence_of_cosmology</code></td></tr>
+          <tr><td>Observed isotropy</td><td>Instrumental and foreground accounting</td><td><code>isotropy_does_not_supply_instrumental_accounting</code></td></tr>
+          <tr><td>Other-frequency consistency alone</td><td>Proof-note known-source exclusion</td><td><code>other_frequency_consistency_does_not_supply_proof_note_exclusion</code></td></tr>
+        </tbody></table>
+
+        <h3>Expectation-status audit</h3>
+        <p><code>companion_result_retains_author_expectation</code> proves that the tentative companion account depends on author-expectation status even after it is included in the complete paper result.</p>
+
+        <h3>Representation, access, evidence, and grounding audit</h3>
+        <p><code>background_model_retains_paper_semantics</code> identifies the exact shared model. <code>horn_setup_realizes_shared_selected_setup</code> adds the inhabited pre-analysis setup required for grounding. <code>detected_residual_temperature_functional_is_value_bearing</code> keeps mathematical assignment and physical value separate. <code>horn_setup_realizes_operational_access_and_performance</code> uses distinct access and performance contexts, while the calibrated route separately establishes physical existence. <code>recorded_residual_temperature_iff_shared_assignment</code>, <code>calibrated_record_and_representation_record_residual_estimate</code>, and <code>retained_accounting_and_detection_contracts_record_residual_estimate</code> connect the recorded measurement to the qualified residual estimate without dropping the retained accounting premise. <code>residual_model_support_transfers_to_calibrated_observation_theory</code> requires an explicit evidence bridge. Theory–world grounding remains conditional on setup, model use, representation, and claim-transfer inputs.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source structure. Dedicated source-map guards fix the exact predecessor graph, keep local inputs and implication-valued experimental calculations independent, require calibrated, detection, descendant, and complete results to apply selected inputs and contracts, and require dependent routes to consume certified predecessor outputs. Coverage then reconstructs every nontrivial result from its checked premise map rather than extracting atoms from route certificates. <code>every_source_claim_has_semantics</code> covers all nineteen claims, and <code>route_semantic_realization_is_exhaustive</code> covers all seven routes. Calibration, foreground, uncertainty, robustness, sky, spectrum, interpretation, and grounding inputs remain explicit theorem parameters.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>A. A. Penzias and R. W. Wilson, <em>A Measurement of Excess Antenna Temperature at 4080 Mc/s</em>, <em>Astrophysical Journal</em> 142 (1965), 419–421.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (97)</h3>
+            <p class="identifier-run"><code>record_retains_uncertainty_interval</code><span aria-hidden="true"> · </span><code>record_constraint_iff_interval</code><span aria-hidden="true"> · </span><code>a_resolved_record_constrains_positive_residual</code><span aria-hidden="true"> · </span><code>the_reported_positive_interval_does_not_determine_exact_temperature</code><span aria-hidden="true"> · </span><code>the_reported_scalar_residual_allows_both_component_attributions</code><span aria-hidden="true"> · </span><code>a_positive_reported_residual_does_not_require_cosmological_origin</code><span aria-hidden="true"> · </span><code>the_same_reported_residual_does_not_exclude_cosmological_origin</code><span aria-hidden="true"> · </span><code>the_reported_record_constrains_neither_presence_nor_absence_of_cosmology</code><span aria-hidden="true"> · </span><code>the_reported_record_does_not_determine_a_cosmological_temperature</code><span aria-hidden="true"> · </span><code>a_separate_bound_on_other_contributions_forces_a_positive_cosmological_remainder</code><span aria-hidden="true"> · </span><code>a_steeper_spectrum_cannot_account_for_the_whole_residual</code><span aria-hidden="true"> · </span><code>actual_subtraction_error_is_bounded</code><span aria-hidden="true"> · </span><code>zero_component_errors_recover_only_central_subtraction</code><span aria-hidden="true"> · </span><code>residual_record_compatibility_iff</code><span aria-hidden="true"> · </span><code>bounded_components_give_a_recentered_residual_record</code><span aria-hidden="true"> · </span><code>component_box_fits_residual_record_iff</code><span aria-hidden="true"> · </span><code>source_central_values_allow_a_different_physical_ohmic_loss</code><span aria-hidden="true"> · </span><code>a_central_antenna_allowance_need_not_bound_actual_antenna_loss</code><span aria-hidden="true"> · </span><code>bounded_component_errors_do_not_preserve_the_central_residual_interval</code><span aria-hidden="true"> · </span><code>a_component_error_box_does_not_supply_the_reported_aggregate_interval</code><span aria-hidden="true"> · </span><code>background_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>detected_residual_temperature_functional_is_value_bearing</code><span aria-hidden="true"> · </span><code>recorded_residual_temperature_iff_shared_assignment</code><span aria-hidden="true"> · </span><code>recorded_estimate_and_faithfulness_establish_exact_residual_value</code><span aria-hidden="true"> · </span><code>horn_setup_realizes_shared_setup</code><span aria-hidden="true"> · </span><code>horn_setup_realizes_shared_selected_setup</code><span aria-hidden="true"> · </span><code>horn_setup_realizes_operational_access_and_performance</code><span aria-hidden="true"> · </span><code>reported_component_bounds_control_actual_subtraction_error</code><span aria-hidden="true"> · </span><code>reported_allowance_bounds_central_ohmic_plus_backlobe</code><span aria-hidden="true"> · </span><code>reported_allowance_is_not_exact_central_foreground_sum</code><span aria-hidden="true"> · </span><code>reported_components_bound_central_subtraction</code><span aria-hidden="true"> · </span><code>reported_component_bounds_give_a_conditional_actual_residual_interval</code><span aria-hidden="true"> · </span><code>reported_component_uncertainties_sum_to_residual_budget</code><span aria-hidden="true"> · </span><code>reported_residual_uncertainty_interval_is_strictly_positive</code><span aria-hidden="true"> · </span><code>reported_residual_record_constrains_positive_temperature</code><span aria-hidden="true"> · </span><code>reported_residual_record_does_not_determine_exact_temperature</code><span aria-hidden="true"> · </span><code>reported_accounting_values_balance_total_temperature</code><span aria-hidden="true"> · </span><code>reference_calibration_establishes_calibrated_measurement</code><span aria-hidden="true"> · </span><code>paper_inputs_make_shared_detection_route_applicable</code><span aria-hidden="true"> · </span><code>horn_accounting_inputs_realize_structural_residual_detection_explanation</code><span aria-hidden="true"> · </span><code>horn_accounting_inputs_realize_source_structural_residual_detection_explanation</code><span aria-hidden="true"> · </span><code>calibrated_accounting_establishes_excess_background_detection</code><span aria-hidden="true"> · </span><code>calibrated_accounting_exhibits_nonvacuous_shared_background_detection</code><span aria-hidden="true"> · </span><code>horn_measurement_realizes_selected_reference_calibration</code><span aria-hidden="true"> · </span><code>calibrated_excess_realizes_controlled_experimental_detection</code><span aria-hidden="true"> · </span><code>calibrated_route_realizes_operational_measurement_and_physical_background</code><span aria-hidden="true"> · </span><code>calibrated_route_assigns_residual_temperature_estimate</code><span aria-hidden="true"> · </span><code>calibrated_record_and_representation_record_residual_estimate</code><span aria-hidden="true"> · </span><code>residual_model_support_transfers_to_calibrated_observation_theory</code><span aria-hidden="true"> · </span><code>calibrated_detection_realizes_residual_evidence_transfer</code><span aria-hidden="true"> · </span><code>established_excess_realizes_every_shared_claim</code><span aria-hidden="true"> · </span><code>background_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>paper_routes_establish_grounded_excess_detection</code><span aria-hidden="true"> · </span><code>grounded_excess_detection_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>instrument_and_foreground_calculations_establish_accounting</code><span aria-hidden="true"> · </span><code>established_accounting_retains_reported_temperature_values</code><span aria-hidden="true"> · </span><code>established_accounting_residual_does_not_identify_its_origin</code><span aria-hidden="true"> · </span><code>established_accounting_retains_source_foreground_components</code><span aria-hidden="true"> · </span><code>established_accounting_retains_source_component_uncertainties</code><span aria-hidden="true"> · </span><code>established_accounting_retains_conservative_foreground_allowance</code><span aria-hidden="true"> · </span><code>established_accounting_retains_uncertainty_robust_positive_excess</code><span aria-hidden="true"> · </span><code>established_accounting_constrains_residual_without_exact_temperature</code><span aria-hidden="true"> · </span><code>retained_accounting_and_detection_contracts_establish_excess_background_detection</code><span aria-hidden="true"> · </span><code>retained_accounting_and_detection_contracts_record_residual_estimate</code><span aria-hidden="true"> · </span><code>detected_excess_and_checks_establish_sky_characterization</code><span aria-hidden="true"> · </span><code>established_sky_characterization_retains_bounded_observed_samples</code><span aria-hidden="true"> · </span><code>established_sky_characterization_requires_distinct_observed_controls</code><span aria-hidden="true"> · </span><code>established_sky_characterization_retains_ten_month_temporal_scope</code><span aria-hidden="true"> · </span><code>proof_note_spectrum_excludes_known_radio_sources</code><span aria-hidden="true"> · </span><code>proof_stage_exclusion_retains_reported_spectrum_formula</code><span aria-hidden="true"> · </span><code>companion_model_assignment_iff_separate_model_use</code><span aria-hidden="true"> · </span><code>companion_support_iff_separate_assessment</code><span aria-hidden="true"> · </span><code>detected_residual_retains_tentative_companion_explanation</code><span aria-hidden="true"> · </span><code>tentative_companion_explanation_retains_possibility_status</code><span aria-hidden="true"> · </span><code>detection_context_does_not_depend_on_companion_support_assessment</code><span aria-hidden="true"> · </span><code>recorded_estimate_does_not_depend_on_exact_physical_temperature</code><span aria-hidden="true"> · </span><code>complete_result_does_not_depend_on_exact_physical_temperature</code><span aria-hidden="true"> · </span><code>recorded_estimate_allows_a_distinct_physical_temperature</code><span aria-hidden="true"> · </span><code>complete_result_does_not_depend_on_companion_support_assessment</code><span aria-hidden="true"> · </span><code>independent_routes_establish_complete_penzias_wilson_result</code><span aria-hidden="true"> · </span><code>observed_directional_agreement_does_not_establish_global_isotropy</code><span aria-hidden="true"> · </span><code>observed_ten_month_stability_does_not_establish_future_stability</code><span aria-hidden="true"> · </span><code>positive_central_residual_without_uncertainty_control_can_include_zero</code><span aria-hidden="true"> · </span><code>reported_calibration_and_foregrounds_realize_measured_residual</code><span aria-hidden="true"> · </span><code>named_accounting_does_not_supply_reported_residual_value</code><span aria-hidden="true"> · </span><code>source_foreground_components_are_nonvacuously_realized</code><span aria-hidden="true"> · </span><code>exact_rounded_foreground_sum_does_not_supply_strict_backlobe_bound</code><span aria-hidden="true"> · </span><code>strict_backlobe_bound_does_not_make_rounded_allowance_exact</code><span aria-hidden="true"> · </span><code>rounded_allowance_does_not_supply_reported_ohmic_loss</code><span aria-hidden="true"> · </span><code>aggregate_uncertainty_does_not_supply_source_component_breakdown</code><span aria-hidden="true"> · </span><code>source_component_uncertainties_do_not_supply_residual_budget</code><span aria-hidden="true"> · </span><code>rounded_residual_is_not_exact_central_foreground_subtraction</code><span aria-hidden="true"> · </span><code>named_proof_stage_spectrum_does_not_supply_reported_formula</code><span aria-hidden="true"> · </span><code>total_temperature_does_not_supply_atmospheric_accounting</code><span aria-hidden="true"> · </span><code>missing_companion_possibility_excludes_tentative_result</code><span aria-hidden="true"> · </span><code>isotropy_does_not_supply_instrumental_accounting</code><span aria-hidden="true"> · </span><code>other_frequency_consistency_does_not_supply_proof_note_exclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (15)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>reported_accounting_atom_retains_source_foreground_components</code><span aria-hidden="true"> · </span><code>reported_accounting_atom_retains_conservative_foreground_allowance</code><span aria-hidden="true"> · </span><code>reported_accounting_atom_retains_component_uncertainty_budget</code><span aria-hidden="true"> · </span><code>complete_paper_atom_retains_source_foreground_components</code><span aria-hidden="true"> · </span><code>calibrated_measurement_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>contaminant_accounting_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>residual_detection_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>sky_characterization_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>proof_stage_spectrum_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>proof_stage_spectrum_atom_retains_reported_formula</code><span aria-hidden="true"> · </span><code>tentative_companion_explanation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_paper_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (11)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>local_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>calculation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>calibration_accounting_and_detection_results_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>descendant_results_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>companion_result_retains_author_expectation</code><span aria-hidden="true"> · </span><code>accounting_route_exposes_reported_temperature_values</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (19)</h3>
+            <p class="identifier-run"><code>hornRadiometerSetup</code><span aria-hidden="true"> · </span><code>referenceCalibrationCalculation</code><span aria-hidden="true"> · </span><code>calibratedMeasurement</code><span aria-hidden="true"> · </span><code>foregroundAccountingCalculation</code><span aria-hidden="true"> · </span><code>calibratedAccounting</code><span aria-hidden="true"> · </span><code>reportedAccountingValues</code><span aria-hidden="true"> · </span><code>uncertaintyCalculation</code><span aria-hidden="true"> · </span><code>robustnessCalculation</code><span aria-hidden="true"> · </span><code>residualDetectionCalculation</code><span aria-hidden="true"> · </span><code>excessBackgroundDetected</code><span aria-hidden="true"> · </span><code>residualModelSupported</code><span aria-hidden="true"> · </span><code>calibratedObservationTheorySupported</code><span aria-hidden="true"> · </span><code>skyCharacterizationCalculation</code><span aria-hidden="true"> · </span><code>skyCharacterization</code><span aria-hidden="true"> · </span><code>proofStageSpectrumCalculation</code><span aria-hidden="true"> · </span><code>knownRadioSourcesExcluded</code><span aria-hidden="true"> · </span><code>companionExplanationPossible</code><span aria-hidden="true"> · </span><code>tentativeCompanionExplanation</code><span aria-hidden="true"> · </span><code>completePaperResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (19)</h3>
+            <p class="identifier-run"><code>setup</code><span aria-hidden="true"> · </span><code>calibrationCalculation</code><span aria-hidden="true"> · </span><code>calibrated</code><span aria-hidden="true"> · </span><code>accountingCalculation</code><span aria-hidden="true"> · </span><code>accounting</code><span aria-hidden="true"> · </span><code>reportedValues</code><span aria-hidden="true"> · </span><code>uncertaintyCalculation</code><span aria-hidden="true"> · </span><code>robustnessCalculation</code><span aria-hidden="true"> · </span><code>detectionCalculation</code><span aria-hidden="true"> · </span><code>detected</code><span aria-hidden="true"> · </span><code>residualModelEvidence</code><span aria-hidden="true"> · </span><code>observationTheoryEvidence</code><span aria-hidden="true"> · </span><code>skyCalculation</code><span aria-hidden="true"> · </span><code>skyResult</code><span aria-hidden="true"> · </span><code>spectrumCalculation</code><span aria-hidden="true"> · </span><code>spectrumResult</code><span aria-hidden="true"> · </span><code>companionPossible</code><span aria-hidden="true"> · </span><code>companionResult</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (19)</h3>
+            <p class="identifier-run"><code>stateSetup</code><span aria-hidden="true"> · </span><code>supplyCalibrationCalculation</code><span aria-hidden="true"> · </span><code>deriveCalibratedMeasurement</code><span aria-hidden="true"> · </span><code>supplyForegroundAccountingCalculation</code><span aria-hidden="true"> · </span><code>deriveAccounting</code><span aria-hidden="true"> · </span><code>deriveReportedValues</code><span aria-hidden="true"> · </span><code>supplyUncertaintyCalculation</code><span aria-hidden="true"> · </span><code>supplyRobustnessCalculation</code><span aria-hidden="true"> · </span><code>supplyResidualDetectionCalculation</code><span aria-hidden="true"> · </span><code>deriveResidualDetection</code><span aria-hidden="true"> · </span><code>deriveResidualModelEvidence</code><span aria-hidden="true"> · </span><code>deriveObservationTheoryEvidence</code><span aria-hidden="true"> · </span><code>supplySkyCharacterizationCalculation</code><span aria-hidden="true"> · </span><code>deriveSkyCharacterization</code><span aria-hidden="true"> · </span><code>supplyProofStageSpectrumCalculation</code><span aria-hidden="true"> · </span><code>deriveRadioSourceExclusion</code><span aria-hidden="true"> · </span><code>stateCompanionPossibility</code><span aria-hidden="true"> · </span><code>deriveTentativeExplanation</code><span aria-hidden="true"> · </span><code>deriveCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (7)</h3>
+            <p class="identifier-run"><code>calibratedMeasurement</code><span aria-hidden="true"> · </span><code>contaminantAccounting</code><span aria-hidden="true"> · </span><code>residualDetection</code><span aria-hidden="true"> · </span><code>skyCharacterization</code><span aria-hidden="true"> · </span><code>proofStageSpectrum</code><span aria-hidden="true"> · </span><code>tentativeCompanionExplanation</code><span aria-hidden="true"> · </span><code>completePaper</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (7)</h3>
+            <p class="identifier-run"><code>referenceCalibratedRadiometry</code><span aria-hidden="true"> · </span><code>atmosphericAndAntennaAccounting</code><span aria-hidden="true"> · </span><code>robustUnaccountedResidual</code><span aria-hidden="true"> · </span><code>directionalPolarizationTemporalChecks</code><span aria-hidden="true"> · </span><code>proofStageSpectralExclusion</code><span aria-hidden="true"> · </span><code>possibleCompanionInterpretation</code><span aria-hidden="true"> · </span><code>completeScopedArgument</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="calibratedMeasurement">
+        <h3 data-route-field="identifier"><code>calibratedMeasurement</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>referenceCalibratedRadiometry</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSetup</code>, <code>supplyCalibrationCalculation</code>, <code>deriveCalibratedMeasurement</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>setup</code>, <code>calibrated</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="contaminantAccounting">
+        <h3 data-route-field="identifier"><code>contaminantAccounting</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>atmosphericAndAntennaAccounting</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>calibratedMeasurement</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyForegroundAccountingCalculation</code>, <code>deriveAccounting</code>, <code>deriveReportedValues</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>accounting</code>, <code>reportedValues</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="residualDetection">
+        <h3 data-route-field="identifier"><code>residualDetection</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>robustUnaccountedResidual</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>calibratedMeasurement</code>, <code>contaminantAccounting</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyUncertaintyCalculation</code>, <code>supplyRobustnessCalculation</code>, <code>supplyResidualDetectionCalculation</code>, <code>deriveResidualDetection</code>, <code>deriveResidualModelEvidence</code>, <code>deriveObservationTheoryEvidence</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>detected</code>, <code>residualModelEvidence</code>, <code>observationTheoryEvidence</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="skyCharacterization">
+        <h3 data-route-field="identifier"><code>skyCharacterization</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>directionalPolarizationTemporalChecks</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>residualDetection</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplySkyCharacterizationCalculation</code>, <code>deriveSkyCharacterization</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>skyResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="proofStageSpectrum">
+        <h3 data-route-field="identifier"><code>proofStageSpectrum</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>proofStageSpectralExclusion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>residualDetection</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyProofStageSpectrumCalculation</code>, <code>deriveRadioSourceExclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>spectrumResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="tentativeCompanionExplanation">
+        <h3 data-route-field="identifier"><code>tentativeCompanionExplanation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>possibleCompanionInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>residualDetection</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCompanionPossibility</code>, <code>deriveTentativeExplanation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>companionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completePaper">
+        <h3 data-route-field="identifier"><code>completePaper</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completeScopedArgument</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>calibratedMeasurement</code>, <code>contaminantAccounting</code>, <code>residualDetection</code>, <code>skyCharacterization</code>, <code>proofStageSpectrum</code>, <code>tentativeCompanionExplanation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>deriveCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving seven routes, nineteen claims, calibrated temperature accounting with the literal p. 420 budget and strictly positive reported uncertainty interval, explicit detection interpretation, qualified sky results, the explicit 404/4080 Mc/s, 16/3.5 K, λ<sup>0.7</sup> spectral-exclusion chain, companion possibility with an independent support assessment, mathematical/physical value separation, operational and evidence bridges, grounded shared semantics, seventeen independent fidelity boundaries, and the expectation audit.<div class="footer-files"><a href="../../PhysicsLogic/Papers/PenziasWilson1965.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/PenziasWilson1965/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/PenziasWilson1965/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-horn","label":"Setup: horn radiometer","terms":["horn radiometer setup","horn–maser system","horn-reflector","maser radiometer","helium reference"]},
+      {"target":"concept-calibration","label":"Calculation: reference calibration","terms":["reference calibration","reference-calibration","absolute calibration","calibrated measurement"]},
+      {"target":"concept-accounting","label":"Calculation: foreground accounting","terms":["foreground accounting","temperature accounting","atmospheric secant law","ohmic loss","back-lobe"]},
+      {"target":"concept-residual","label":"Quantity: excess residual","terms":["excess residual","unaccounted residual","residual temperature","3.5 ± 1.0 K"]},
+      {"target":"concept-robustness","label":"Checks: robustness","terms":["robustness checks","robustness calculation","seam-leakage","ground back lobe","insufficient contaminants"]},
+      {"target":"concept-detection","label":"Conclusion: detected background","terms":["detected excess background","detected excess","excess background","background is detected"]},
+      {"target":"concept-sky","label":"Result: sky characterization","terms":["qualified sky characterization","sky characterization","isotropic","unpolarized","seasonally stable"]},
+      {"target":"concept-spectrum","label":"Result: spectral exclusion","terms":["proof-stage spectral exclusion","proof-stage spectrum","404 Mc/s minimum","4080 Mc/s residual","two-frequency bound","known radio-source","spectrum calculation"]},
+      {"target":"concept-companion","label":"Status: companion explanation","terms":["tentative companion explanation","companion cosmological account","companion cosmology","support assessment","possible explanation"]},
+      {"target":"concept-value","label":"Bridge: residual value","terms":["recorded residual estimate","physical background value","mathematical residual","physically represented value"]},
+      {"target":"concept-evidence","label":"Bridge: evidence transfer","terms":["evidence transfer","residual-model evidence","calibrated-observation theory","supports calibrated radio observation"]},
+      {"target":"concept-grounding","label":"Bridge: theory–world grounding","terms":["theory–world grounding","theory–model grounded","represented zenith sky","world representation"]},
+      {"target":"eq-calibration","label":"Equation 1: calibrated total","terms":["measured total antenna temperature"]},
+      {"target":"eq-budget","label":"Equation 2: temperature budget","terms":["antenna loss and back lobe"]},
+      {"target":"eq-detection","label":"Equation 3: detection chain","terms":["admissible residual interpretation"]},
+      {"target":"eq-sky","label":"Equation 4: sky checks","terms":["temporal checks"]},
+      {"target":"eq-spectrum","label":"Equation 5: spectrum","terms":["consistent 404 Mc/s comparison","measured 404 Mc/s minimum","two-frequency lambda 0.7 bound","known-source steepness"]},
+      {"target":"eq-explanation","label":"Equation 6: explanation status","terms":["no observational-route support"]},
+      {"target":"eq-value","label":"Equation 7: represented value","terms":["recorded value assignment"]},
+      {"target":"eq-evidence","label":"Equation 8: access and evidence","terms":["operational measurement"]},
+      {"target":"eq-shared-detection","label":"Equation 9: shared detection","terms":["selected setup + reference calibration"]},
+      {"target":"eq-grounding","label":"Equation 10: grounded detection","terms":["theory-claim and world-claim"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

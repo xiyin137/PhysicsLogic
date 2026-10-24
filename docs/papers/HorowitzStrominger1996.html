@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Horowitz and Strominger's 1996 near-extremal black-hole state count.">
+  <title>Counting States of Near-Extremal Black Holes — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 084</span></div>
+      <p class="kicker">Formal reconstruction · Near-extremal black strings, D-brane state counting, and a qualified weak/strong comparison</p>
+      <h1>Counting States of Near-Extremal Black Holes</h1>
+      <p class="subtitle">The six-dimensional black-string entropy, the low-density D-string–fivebrane count, their leading same-sector agreement, its later phase-transition interpretation, perturbative scattering unitarity, and the limits that survive the comparison</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> G. Horowitz and A. Strominger</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.HorowitzStrominger1996</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">A reliable strong-coupling six-dimensional black string and a reliable weak-coupling D-string–fivebrane effective string independently yield the same leading near-extremal entropy formula in one selected charge sector. The author-TeX definitions P=2πn/L, n<sub>R</sub>=L(δE+P)/(4π), and n<sub>L</sub>=L(δE−P)/(4π) are retained literally, tied to the stored energy and momentum densities, and checked to recover n<sub>L</sub>+n=n<sub>R</sub>. The microscopic count is performed at fivebrane charge one, with four times the D-string charge massless bosons, the same number of fermions, and effective central charge six times the D-string charge. The weak/strong comparison retains nonoverlap, failure of direct non-BPS protection, and leading coupling independence. Only after the leading match is established does a separate route retain the degree-changing-transition obstruction, the no-transition expectation, and the paper's evidential interpretation. A perturbative D-brane scattering premise yields a unitary perturbative Hawking-process description, while nonperturbative information loss and beyond-leading agreement remain unresolved.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">6 routes · 23 semantic claims · 23 checked steps · 2 independent entropy calculations · 1 retained chiral-momentum formula claim · 1 qualified weak/strong comparison · 1 phase-transition evidence route · 1 perturbative-scattering consequence · 1 scoped synthesis · 6 formal countermodels · 1 shared black-hole microstate model</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The macroscopic route begins with positive D-string and fivebrane charges, admissible density coordinates, literal author-TeX definitions of total excitation energy, ADM momentum, n<sub>R</sub>, and n<sub>L</sub>, the checked n<sub>R</sub>−n<sub>L</sub> momentum relation, an explicit low-density near-extremal hypothesis, type-IIB compactification on T<sup>4</sup> or K3, a six-dimensional charged black-string solution, quantized charges and momenta, a constant-scalar entropy representative, a valid near-extremal expansion, negligible alpha-prime corrections, an applicable area law, and a reliable strong-coupling description. A supplied thermodynamic calculation then identifies the black-string entropy.</p>
+        <p>Independently, the microscopic route fixes fivebrane charge to one and adds positive chiral momenta, an explicit large-momentum thermodynamic-counting hypothesis, a same-mass-and-charge D-string–fivebrane bound state, the small internal compact space that makes it a six-dimensional string, internal four-space motion supplying the species, the right-moving BPS seed count, its nonextremal two-chirality extension, negligible left/right interactions at low density, a large-circle limit, and a reliable weak-coupling description. Supplied species and state-counting calculations give the same leading entropy. The subsequent match does not transport a protected BPS quantity across coupling: it retains nonoverlap of the validity regimes, failure of direct non-BPS protection, and assumed leading coupling independence. A separate later route then retains the degree-changing-transition obstruction, no-transition expectation, and evidential role of the agreement.</p>
+        <p>The perturbative route adds a unitary D-brane scattering description and a calculation carrying that unitarity to the perturbative Hawking process. The final route keeps the leading entropy match and perturbative conclusion together with four qualifications: other fivebrane charges need a different count, their extension is only expected by duality, beyond-leading comparison needs strong-coupling control, and nonperturbative information loss is not resolved.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every physical statement, formula, dependency, and qualifier below comes only from <code>HorowitzStrominger1996.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The P, n<sub>R</sub>, and n<sub>L</sub> equations are literal proposition-valued formulae; the black-string solution, thermodynamic expansion, two-dimensional state count, weak/strong comparison, and scattering implication remain explicit imported physical inputs. No later protection argument or information-loss claim is imported.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#sector">2 · Charge sector</a><a href="#macroscopic">3 · Black string</a><a href="#microscopic">4 · D-brane count</a><a href="#comparison">5 · Weak/strong match</a><a href="#unitarity">6 · Perturbative unitarity</a><a href="#scope">7 · Scope</a><a href="#shared">8 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Two controlled calculations meet before their agreement is interpreted</h2></div>
+        <p class="lead dropcap">The source map does not treat equality of formulas as self-justifying. It first certifies a strong-coupling black-string calculation and a weak-coupling D-brane count. A third route requires the same conserved sector and qualified weak/strong comparison control. A fourth route consumes the established match before recording the no-transition expectation and its evidential reading. Perturbative unitarity uses the match plus a separate scattering premise, and the main conclusion finally attaches every stated limitation.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-columns"><div class="route-node entropy"><strong>Black-string thermodynamics</strong><span>printed chiral-momentum definitions · strong-coupling solution · controlled near-extremal expansion · area law · leading entropy</span></div><div class="route-node mode"><strong>D-brane state counting</strong><span>weak-coupling bound state · fivebrane charge one · species calculation · left/right count</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ same sector + qualified comparison</div>
+          <div class="route-node warning"><strong>Leading entropy match</strong><span>nonoverlapping regimes · no direct non-BPS protection · coupling-independence premise</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ two distinct consequences of the match</div>
+          <div class="route-columns"><div class="route-node warning"><strong>Phase-transition assessment</strong><span>degree-changing-transition obstruction · no-transition expectation · established match interpreted as evidence, not proof</span></div><div class="route-node extension"><strong>Perturbative Hawking-process unitarity</strong><span>unitary D-brane scattering · supplied transfer to the perturbative process</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ both retained + explicit qualifications</div>
+          <div class="route-node primary"><strong>Complete scoped result</strong><span>leading match + transition evidence + perturbative unitarity + charge, strong-coupling, and nonperturbative limits</span></div>
+          <figcaption id="route-caption">Figure 1. Six source-mapped routes. The two entropy routes are independent; phase-transition evidence and perturbative unitarity are separate descendants of the match, and every later certificate records its dependencies rather than silently inheriting a stronger coupling or unitarity claim.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status in the source map</th><th>What remains explicit</th></tr></thead><tbody>
+          <tr><td>Black-string setup to entropy</td><td><span class="status approximation">controlled approximation + paper calculation</span></td><td>The printed P, n<sub>R</sub>, and n<sub>L</sub> equations are retained; solution, expansion, correction control, area law, and strong-regime reliability remain hypotheses.</td></tr>
+          <tr><td>D-brane setup to entropy</td><td><span class="status approximation">controlled approximation + paper calculation</span></td><td>Charge-one count, thermodynamic limit, weak-regime reliability, species, and state count are hypotheses.</td></tr>
+          <tr><td>Weak/strong comparison</td><td><span class="status approximation">controlled approximation + paper calculation</span></td><td>Direct non-BPS protection is unavailable; nonoverlap and leading coupling independence are retained premises.</td></tr>
+          <tr><td>Match to transition evidence</td><td><span class="status expectation">author expectation + paper interpretation</span></td><td>The degree-changing-transition obstruction and no-transition expectation are separate, and the established agreement supplies evidence rather than proving absence.</td></tr>
+          <tr><td>Perturbative scattering to Hawking process</td><td><span class="status paper-derivation">physical principle + checked composition</span></td><td>The scattering unitarity and its transfer implication are explicit inputs.</td></tr>
+          <tr><td>Complete scoped conclusion</td><td><span class="status open">open obligation + checked composition</span></td><td>Other charges, beyond-leading control, and nonperturbative information loss remain qualified.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="sector">
+        <div class="section-head"><span class="section-number">02</span><h2>The selected sector carries charges, a momentum quantum, chiral momenta, and density data</h2></div>
+        <p class="lead">Let Q<sub>1</sub> and Q<sub>5</sub> denote the nonzero D-string and fivebrane charges, n the longitudinal momentum quantum, n<sub>L</sub> and n<sub>R</sub> the left- and right-moving momenta, L the circle length, δE the total excitation energy, P the ADM momentum, ε the excitation-energy density, and p the momentum density. The author-TeX definitions and their checked consequence are encoded as</p>
+
+        <div class="equation" id="eq-regime">
+          δE = εL, &nbsp;&nbsp; P = pL = 2πn/L,
+          <br>
+          n<sub>R</sub> = L(δE + P)/(4π),
+          &nbsp;&nbsp; n<sub>L</sub> = L(δE − P)/(4π),
+          <br>
+          therefore n<sub>R</sub> − n<sub>L</sub> = n
+          and n<sub>L</sub> + n = n<sub>R</sub>.
+          <span class="condition">literal author-TeX lines 259-265 and 344-349; positivity, low density, and n<sub>L,R</sub> ≫ 1 remain separate proposition-valued hypotheses</span>
+          <span class="eqno">(P, nL, nR)</span>
+        </div>
+
+        <p>The primary Lean file defines an effective charge and a single near-extremal entropy value used by both descriptions:</p>
+
+        <div class="equation" id="eq-entropy">
+          Q<sub>eff</sub> = √(2 Q<sub>1</sub> Q<sub>5</sub>),
+          <br>
+          S<sub>near</sub> = π Q<sub>eff</sub>
+          [√(2 n<sub>L</sub>) + √(2 n<sub>R</sub>)] .
+          <span class="condition">exactly the real-valued definitions <code>effectiveCharge</code> and <code>nearExtremalEntropyFormula</code></span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="logic-note"><h3>A defined target is not yet a calculated entropy</h3><p>Equation (2) merely names the common target value. Each physical description acquires that value only after its own setup and calculation proposition is supplied.</p></div>
+      </section>
+
+      <section id="macroscopic">
+        <div class="section-head"><span class="section-number">03</span><h2>The black-string result is conditional on the full strong-coupling thermodynamic setup</h2></div>
+        <p class="lead">The macroscopic setup selects type IIB on T<sup>4</sup> or K3 and a charged six-dimensional black string. It retains admissible density coordinates, the literal P/n<sub>L,R</sub> formula package, the checked n<sub>L</sub> + n = n<sub>R</sub> relation, and an explicit low-density near-extremal hypothesis before requiring integer charge and momentum quantization, a constant-scalar representative sufficient for the entropy, applicability of the near-extremal expansion, negligible alpha-prime corrections, applicability of the Bekenstein–Hawking area law, and reliability of the strong black-string description.</p>
+
+        <div class="equation" id="eq-macro">
+          complete strong black-string setup
+          + supplied near-extremal entropy calculation
+          <br>
+          ⇒ S<sub>black string</sub> = S<sub>near</sub> .
+          <span class="condition">controlled physical calculation, not a theorem from charge positivity alone</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Established macroscopic entropy</span><span class="status approximation">controlled setup + supplied calculation</span></div><p>Lean checks that an applicable macroscopic route contains both the complete setup and the resulting equality to (2), then separately retains the printed chiral-momentum formula package from that established result.</p><span class="source-anchor"><code>black_string_inputs_establish_macroscopic_entropy</code> · <code>established_macroscopic_entropy_retains_printed_chiral_momentum_formulae</code> · author TeX lines 253–358</span></div>
+      </section>
+
+      <section id="microscopic">
+        <div class="section-head"><span class="section-number">04</span><h2>The microscopic count is a fivebrane-charge-one, low-density thermodynamic result</h2></div>
+        <p class="lead">The D-brane route fixes Q<sub>5</sub> = 1. It retains the same printed P/n<sub>L,R</sub> package, selects the same mass and charges, positive chiral momenta satisfying n<sub>L</sub> + n = n<sub>R</sub>, a D-string–fivebrane bound state, the small internal compact space that makes the bound state a six-dimensional string, internal four-space motion supplying the massless species, the right-moving extremal BPS seed count, the nonextremal extension to both chiralities, an explicit large-n<sub>L,R</sub> thermodynamic-counting hypothesis, negligible left/right interactions at low density, a circle large enough to maintain the thermodynamic limit near extremality, and a reliable weak-coupling description.</p>
+
+        <p>The supplied species calculation produces</p>
+
+        <div class="equation" id="eq-species">
+          N<sub>boson</sub> = 4 Q<sub>1</sub>,
+          &nbsp;&nbsp; N<sub>fermion</sub> = 4 Q<sub>1</sub>,
+          &nbsp;&nbsp; c<sub>eff</sub> = 6 Q<sub>1</sub>,
+          <br>
+          c<sub>eff</sub> = 6 Q<sub>1</sub>
+          + supplied left/right state count
+          ⇒ S<sub>stat</sub> = S<sub>near</sub> .
+          <span class="condition">the encoded count is not a count for arbitrary fivebrane charge</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Established microscopic entropy</span><span class="status approximation">charge-one count + supplied calculations</span></div><p>Lean composes the setup with the species result and then passes the effective central charge into the entropy calculation, retaining all three species equalities and the statistical entropy.</p><span class="source-anchor"><code>dbrane_counting_inputs_establish_microscopic_entropy</code> · author TeX lines 360–414</span></div>
+      </section>
+
+      <section id="comparison">
+        <div class="section-head"><span class="section-number">05</span><h2>The leading agreement crosses nonoverlapping regimes without claiming protected transport</h2></div>
+        <p class="lead">The comparison begins only after both entropy routes have been established and the descriptions are selected at the same mass and charges. Its control proposition says that the reliable regimes do not overlap, a direct non-BPS protection argument is not applicable, and the leading entropy is coupling independent. Crucially, the degree-changing-transition obstruction, the no-transition expectation, and the agreement's evidential role are all kept out of the match premise.</p>
+
+        <div class="equation" id="eq-comparison">
+          S<sub>black string</sub> = S<sub>near</sub>
+          and S<sub>stat</sub> = S<sub>near</sub>
+          <br>
+          + same mass and charges
+          + nonoverlapping validity regimes
+          + no direct non-BPS protection
+          <br>
+          + leading coupling-independence premise
+          + agreement calculation
+          <br>
+          ⇒ leading near-extremal entropy agreement.
+          <span class="condition">qualified comparison control, not protected BPS transport</span>
+          <span class="eqno">(5a)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Same-sector leading entropy match</span><span class="status approximation">qualified comparison</span></div><p>The checked deduction applies the supplied comparison calculation to the two established entropies, the same-sector premise, and the comparison control. Its ancestry retains the controlled approximations but does not consume the later transition interpretation.</p><span class="source-anchor"><code>same_sector_calculations_establish_leading_entropy_match</code> · <code>leading_match_retains_controlled_approximations</code> · author TeX lines 131–140, 403–414, 453–477</span></div>
+
+        <div class="equation" id="eq-phase-transition">
+          established leading entropy agreement
+          + degree-changing transition as the only stated obstruction
+          + no degree-changing phase transition expected
+          <br>
+          + [agreement with that obstruction implies evidence against such a transition]
+          <br>
+          ⇒ expected-no-transition assessment with evidence.
+          <span class="condition">the agreement is evidence for the expectation; it is not a proof that no transition occurs</span>
+          <span class="eqno">(5b)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Phase-transition evidence assessment</span><span class="status expectation">expectation + evidential interpretation</span></div><p>Lean requires the already established leading match before applying the paper-local evidence bridge. The source-map audit checks that the author expectation belongs to this later route rather than being smuggled into the entropy-match premise.</p><span class="source-anchor"><code>leading_match_supplies_phase_transition_evidence</code> · <code>phase_transition_evidence_retains_author_expectation</code> · author TeX lines 481–484</span></div>
+      </section>
+
+      <section id="unitarity">
+        <div class="section-head"><span class="section-number">06</span><h2>The unitarity conclusion is deliberately perturbative</h2></div>
+        <p class="lead">The scattering route assumes a unitary perturbative D-brane scattering description and a separate implication carrying that result to the perturbative Hawking-process description. The entropy match is retained as a dependency, but it does not itself entail unitarity.</p>
+
+        <div class="equation" id="eq-unitarity">
+          established leading entropy match
+          + perturbatively unitary D-brane scattering
+          <br>
+          + [D-brane scattering unitarity implies perturbative Hawking-process unitarity]
+          <br>
+          ⇒ unitary perturbative Hawking-process description.
+          <span class="condition">no nonperturbative information-recovery conclusion follows</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Perturbative unitarity theorem</span><span class="status paper-derivation">physical premise + checked implication</span></div><p>Lean applies the supplied implication to the perturbative scattering premise and packages the result with its complete route.</p><span class="source-anchor"><code>dbrane_scattering_establishes_perturbative_unitarity</code> · author TeX lines 418–430</span></div>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">07</span><h2>The main conclusion is the results together with their unresolved perimeter</h2></div>
+        <p class="lead">The source map names the scoped synthesis—not an unrestricted entropy or unitarity claim—as its main conclusion. Four qualifications remain first-class propositions.</p>
+
+        <table><caption class="table-caption">Qualifications retained in the conclusion</caption><thead><tr><th>Boundary</th><th>Encoded status</th><th>Consequence</th></tr></thead><tbody>
+          <tr><td>Fivebrane charge</td><td>A different count is needed when Q<sub>5</sub> ≠ 1.</td><td>The performed microscopic calculation does not count every charge sector.</td></tr>
+          <tr><td>Duality extension</td><td>Other fivebrane charges are expected by duality.</td><td>Expectation is not substituted for the missing count.</td></tr>
+          <tr><td>Order in the expansion</td><td>Beyond-leading comparison requires strong-coupling control.</td><td>The leading match does not establish decay-rate or subleading agreement.</td></tr>
+          <tr><td>Information loss</td><td>Nonperturbative information loss is unresolved.</td><td>Perturbative process unitarity remains a scoped result.</td></tr>
+        </tbody></table>
+
+        <div class="equation" id="eq-scope">
+          leading entropy match
+          + expected-no-transition assessment with evidence
+          + perturbative Hawking-process unitarity
+          + all four qualifications
+          <br>
+          ⇒ complete scoped result.
+          <span class="condition">the limitations are conjuncts of the result, not editorial caveats outside it</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Epistemically scoped synthesis</span><span class="status open">established results + open scope</span></div><p>The final paper-local theorem joins the leading match and perturbative unitarity to the complete qualification record. The source-map audit proves that the conclusion still depends on an open obligation.</p><span class="source-anchor"><code>complete_argument_retains_epistemic_scope</code> · <code>scoped_conclusion_retains_open_scope</code> · author TeX lines 379–382, 418–488</span></div>
+      </section>
+
+      <section id="shared">
+        <div class="section-head"><span class="section-number">08</span><h2>The shared microstate model keeps description, regime, sector, calculation, and grounding distinct</h2></div>
+        <p class="lead">The paper-local data instantiate the shared black-hole microstate semantics with a six-dimensional black string in the strong regime and a D-string–fivebrane effective string in the weak regime. <code>SelectedNearExtremalBlackStringEntropyComparisonSetupAt</code> retains the full low-density gravitational setup, thermodynamic counting setup, and common mass-and-charge sector before either entropy is calculated. Shared comparison control contains nonoverlap, failed direct BPS protection, and leading coupling independence. The transition obstruction, no-transition expectation, and evidence route stay paper-local. The raw route separately realizes <code>paper_inputs_realize_structural_microstate_entropy_explanation</code>. A typed <code>chiralEffectiveStringThermodynamicCount</code> relation retains the charge-one species and left/right-moving thermodynamic calculation, and <code>paper_inputs_realize_source_structural_microstate_entropy_explanation</code> executes that source-sensitive explanation without deriving provenance from the completed entropy match, ordinary explanation, or either reduction projection.</p>
+
+        <div class="equation" id="eq-shared">
+          paper-local macroscopic and microscopic certificates
+          + same conserved sector + comparison control + agreement
+          <br>
+          ⇒ established shared microstate-entropy match,
+          <br>
+          selected type-IIB theory + selected near-extremal world
+          ⇒ independently grounded model,
+          <br>
+          established match + grounding
+          ⇒ transfer of every shared claim to theory and represented world.
+          <span class="condition">grounding does not promote the later phase-transition evidence into a premise of the shared match</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Shared realization and grounding</span><span class="status deduction">paper-local adapters + checked transfer</span></div><p>A checked bridge maps the source-native setup into the selected shared grounding boundary. Grounding consumes no entropy or weak/strong-comparison output; the output-led endpoint reconstructs its contracts and transfers all shared claims.</p><span class="source-anchor"><code>microstate_entropy_model_retains_paper_semantics</code> · <code>paper_setup_makes_shared_selected_entropy_comparison_setup</code> · <code>established_shared_match_exposes_selected_source_setup</code> · <code>paper_inputs_realize_shared_microstate_entropy_match</code> · <code>microstate_entropy_model_inputs_establish_grounding</code> · <code>established_shared_entropy_match_establishes_grounded_match</code> · <code>grounded_shared_entropy_match_transfers_every_claim</code></span></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-sector" data-concept-definition><h3>Near-extremal charge sector</h3><p>The paper-local package of D-string and fivebrane charges, longitudinal momentum quantum, left/right momenta, circle length, total excitation energy, ADM momentum, excitation-energy density, and momentum density.</p><span class="source-anchor"><code>ChargeSector</code></span></article>
+          <article class="concept-entry" id="concept-low-density" data-concept-definition><h3>Low-density near-extremal regime</h3><p>Admissible density coordinates are separated from the literal P/n<sub>L,R</sub> formula package, the physical low-density hypothesis, and the explicit large-momentum thermodynamic-counting condition.</p><span class="source-anchor"><code>ChargeSector.AdmissibleDensityCoordinates</code> · <code>ChargeSector.PrintedChiralMomentumDefinitionFormulae</code> · <code>lowDensityNearExtremalRegime</code> · <code>largeLeftRightMomentaForThermodynamicCount</code></span></article>
+          <article class="concept-entry" id="concept-macro" data-concept-definition><h3>Macroscopic black-string route</h3><p>The strong-regime solution, approximation controls, area-law input, and calculation establishing the black-string entropy.</p><span class="source-anchor"><code>MacroscopicEntropyRouteApplicableAt</code></span></article>
+          <article class="concept-entry" id="concept-micro" data-concept-definition><h3>Microscopic D-brane route</h3><p>The fivebrane-charge-one weak-regime bound-state setup, species calculation, and left/right state count.</p><span class="source-anchor"><code>MicroscopicEntropyRouteApplicableAt</code></span></article>
+          <article class="concept-entry" id="concept-comparison" data-concept-definition><h3>Weak/strong comparison</h3><p>Qualified comparison control linking nonoverlapping reliable descriptions without direct non-BPS protection, while retaining leading coupling independence.</p><span class="source-anchor"><code>WeakStrongComparisonControlAt</code></span></article>
+          <article class="concept-entry" id="concept-leading-match" data-concept-definition><h3>Leading entropy match</h3><p>The same-sector agreement predicate obtained only after both calculations and the complete comparison control, before the later evidence interpretation.</p><span class="source-anchor"><code>EstablishedLeadingNearExtremalEntropyMatchAt</code></span></article>
+          <article class="concept-entry" id="concept-phase-transition" data-concept-definition><h3>Phase-transition assessment</h3><p>The later paper-local result combining the degree-changing-transition obstruction and no-transition expectation with evidence obtained from the already established leading match.</p><span class="source-anchor"><code>EstablishedPhaseTransitionAssessmentAt</code></span></article>
+          <article class="concept-entry" id="concept-unitarity" data-concept-definition><h3>Perturbative unitarity</h3><p>Unitarity of the perturbative Hawking-process description derived from a unitary D-brane scattering premise and an explicit transfer implication.</p><span class="source-anchor"><code>EstablishedPerturbativeUnitarityAt</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Scope qualifications</h3><p>The charge-one boundary, duality expectation, need for beyond-leading strong-coupling control, and unresolved nonperturbative information loss.</p><span class="source-anchor"><code>ScopeQualificationsAt</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared microstate model</h3><p>The explicit strong black-string and weak effective-string descriptions, their selected sector and entropies, controlled comparison, and theory–world grounding.</p><span class="source-anchor"><code>microstateEntropyContext</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, formal separations, and provenance</h2></div>
+        <p>The source map declares six routes, 23 claims, and 23 steps. Coverage gives every atom paper-local semantics, reconstructs every nonempty result step from its exact <code>ClaimsHold</code> premises, and certifies the route inventory exhaustively. Route certificates establish predecessor availability only; they are not used as shortcuts for extracting semantic conclusions.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Macroscopic entropy</td><td>—</td><td>Established black-string entropy and retained printed chiral-momentum formulae</td><td><span class="status approximation">black-string thermodynamics</span></td></tr>
+          <tr><td>Microscopic entropy</td><td>—</td><td>Species data and established statistical entropy</td><td><span class="status approximation">D-brane state counting</span></td></tr>
+          <tr><td>Entropy match</td><td>Macroscopic; microscopic</td><td>Leading same-sector agreement</td><td><span class="status approximation">qualified weak/strong comparison</span></td></tr>
+          <tr><td>Phase-transition assessment</td><td>Entropy match</td><td>Expected-no-transition assessment with evidence</td><td><span class="status expectation">phase-transition interpretation</span></td></tr>
+          <tr><td>Perturbative unitarity</td><td>Entropy match</td><td>Unitary perturbative Hawking-process description</td><td><span class="status paper-derivation">perturbative scattering</span></td></tr>
+          <tr><td>Scoped conclusion</td><td>Entropy match; phase-transition assessment; perturbative unitarity</td><td>Results together with all qualifications</td><td><span class="status open">qualified interpretation</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Macroscopic entropy · <code>macroscopic_entropy_route_is_semantically_realized</code></summary><div>Reconstructs black-string setup and the supplied entropy calculation from checked premises, establishes the entropy output, then retains the printed chiral-momentum formula claim from that result.</div></details>
+        <details><summary>Microscopic entropy · <code>microscopic_entropy_route_is_semantically_realized</code></summary><div>Reconstructs the charge-one bound-state setup, species calculation, and left/right entropy calculation before establishing the statistical entropy output.</div></details>
+        <details><summary>Leading match · <code>entropy_match_route_is_semantically_realized</code></summary><div>Reconstructs both inherited entropy outputs plus the same-sector, comparison-control, and agreement-calculation inputs without consuming the later evidence conclusion.</div></details>
+        <details><summary>Phase-transition assessment · <code>phase_transition_assessment_route_is_semantically_realized</code></summary><div>Reconstructs the established match, obstruction, separate no-transition expectation, and evidence calculation before certifying the interpretation.</div></details>
+        <details><summary>Perturbative unitarity · <code>perturbative_unitarity_route_is_semantically_realized</code></summary><div>Reconstructs the established match, perturbative scattering premise, and transfer implication before establishing the perturbative Hawking-process result.</div></details>
+        <details><summary>Scoped conclusion · <code>scope_qualifications_route_is_semantically_realized</code></summary><div>Reconstructs the match, transition evidence, perturbative result, charge-one boundary, beyond-leading boundary, and nonperturbative boundary before attaching the complete scope proposition.</div></details>
+
+        <h3>Six formal countermodels</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Matching leading entropies</td><td>Absence of a phase transition</td><td><code>matching_leading_entropies_does_not_prove_a_phase_transition_absent</code></td></tr>
+          <tr><td>A chiral-momentum definition is merely named</td><td>The printed P, n<sub>R</sub>, and n<sub>L</sub> formulae</td><td><code>named_chiral_momentum_definition_does_not_supply_printed_formulae</code></td></tr>
+          <tr><td>Matching leading entropies alone</td><td>Evidence against a phase transition</td><td><code>matching_leading_entropies_do_not_supply_phase_transition_evidence</code></td></tr>
+          <tr><td>A count at fivebrane charge one</td><td>A count for all fivebrane charges</td><td><code>a_count_at_fivebrane_charge_one_does_not_count_all_charges</code></td></tr>
+          <tr><td>Perturbative unitarity</td><td>Resolution of nonperturbative information loss</td><td><code>perturbative_unitarity_does_not_resolve_nonperturbative_information_loss</code></td></tr>
+          <tr><td>A leading entropy match</td><td>Agreement of decay rates</td><td><code>a_leading_match_does_not_supply_decay_rate_agreement</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify graph structure. <code>every_source_claim_has_semantics</code> covers all 23 claims, and <code>route_semantic_realization_is_exhaustive</code> covers all six routes. <code>routes_have_exact_predecessor_graph</code>, <code>calculation_contracts_are_independent_hypotheses</code>, <code>result_steps_apply_exact_semantic_inputs</code>, <code>printed_chiral_momentum_formulae_are_retained_from_macroscopic_result</code>, and <code>downstream_routes_consume_checked_outputs</code> pin the premise-aware boundary, while the expectation, controlled-approximation, and open-scope audits prevent the human-readable narrative from strengthening the Lean result.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>G. Horowitz and A. Strominger, <em>Counting States of Near-Extremal Black Holes</em> (1996), original arXiv hep-th/9602051v1 author TeX.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (30)</h3>
+            <p class="identifier-run"><code>ChargeSector.printed_chiral_momentum_formulae_imply_real_difference</code><span aria-hidden="true"> · </span><code>ChargeSector.printed_chiral_momentum_formulae_recover_quantum_difference</code><span aria-hidden="true"> · </span><code>black_string_inputs_establish_macroscopic_entropy</code><span aria-hidden="true"> · </span><code>established_macroscopic_entropy_retains_printed_chiral_momentum_formulae</code><span aria-hidden="true"> · </span><code>microscopic_counting_setup_retains_printed_chiral_momentum_formulae</code><span aria-hidden="true"> · </span><code>dbrane_counting_inputs_establish_microscopic_entropy</code><span aria-hidden="true"> · </span><code>same_sector_calculations_establish_leading_entropy_match</code><span aria-hidden="true"> · </span><code>leading_match_supplies_phase_transition_evidence</code><span aria-hidden="true"> · </span><code>dbrane_scattering_establishes_perturbative_unitarity</code><span aria-hidden="true"> · </span><code>complete_argument_retains_epistemic_scope</code><span aria-hidden="true"> · </span><code>microstate_entropy_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>paper_setup_makes_shared_selected_entropy_comparison_setup</code><span aria-hidden="true"> · </span><code>established_shared_match_exposes_selected_source_setup</code><span aria-hidden="true"> · </span><code>paper_inputs_make_shared_microstate_entropy_route_applicable</code><span aria-hidden="true"> · </span><code>paper_inputs_realize_microstate_entropy_derivational_reduction</code><span aria-hidden="true"> · </span><code>paper_inputs_realize_structural_microstate_entropy_explanation</code><span aria-hidden="true"> · </span><code>paper_inputs_realize_source_microstate_entropy_derivational_reduction</code><span aria-hidden="true"> · </span><code>paper_inputs_realize_source_structural_microstate_entropy_explanation</code><span aria-hidden="true"> · </span><code>paper_inputs_realize_shared_microstate_entropy_match</code><span aria-hidden="true"> · </span><code>paper_inputs_exhibit_nonvacuous_shared_microstate_entropy_match</code><span aria-hidden="true"> · </span><code>microstate_entropy_model_inputs_establish_grounding</code><span aria-hidden="true"> · </span><code>established_shared_entropy_match_establishes_grounded_match</code><span aria-hidden="true"> · </span><code>grounded_shared_entropy_match_transfers_every_claim</code><span aria-hidden="true"> · </span><code>named_chiral_momentum_definition_does_not_supply_printed_formulae</code><span aria-hidden="true"> · </span><code>complete_reduced_horowitz_strominger_readout_realizes_source_boundaries</code><span aria-hidden="true"> · </span><code>matching_leading_entropies_does_not_prove_a_phase_transition_absent</code><span aria-hidden="true"> · </span><code>matching_leading_entropies_do_not_supply_phase_transition_evidence</code><span aria-hidden="true"> · </span><code>a_count_at_fivebrane_charge_one_does_not_count_all_charges</code><span aria-hidden="true"> · </span><code>perturbative_unitarity_does_not_resolve_nonperturbative_information_loss</code><span aria-hidden="true"> · </span><code>a_leading_match_does_not_supply_decay_rate_agreement</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (8)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>macroscopic_entropy_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>microscopic_entropy_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>entropy_match_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>phase_transition_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>perturbative_unitarity_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>scope_qualifications_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (11)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>calculation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>printed_chiral_momentum_formulae_are_retained_from_macroscopic_result</code><span aria-hidden="true"> · </span><code>downstream_routes_consume_checked_outputs</code><span aria-hidden="true"> · </span><code>phase_transition_evidence_retains_author_expectation</code><span aria-hidden="true"> · </span><code>leading_match_retains_controlled_approximations</code><span aria-hidden="true"> · </span><code>scoped_conclusion_retains_open_scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (23)</h3>
+            <p class="identifier-run"><code>macroscopicSetup</code><span aria-hidden="true"> · </span><code>macroscopicEntropyCalculation</code><span aria-hidden="true"> · </span><code>macroscopicResult</code><span aria-hidden="true"> · </span><code>printedChiralMomentumFormulae</code><span aria-hidden="true"> · </span><code>microscopicSetup</code><span aria-hidden="true"> · </span><code>microscopicSpeciesCalculation</code><span aria-hidden="true"> · </span><code>microscopicEntropyCalculation</code><span aria-hidden="true"> · </span><code>microscopicResult</code><span aria-hidden="true"> · </span><code>sameSectorSelection</code><span aria-hidden="true"> · </span><code>weakStrongComparisonControl</code><span aria-hidden="true"> · </span><code>leadingAgreementCalculation</code><span aria-hidden="true"> · </span><code>entropyMatch</code><span aria-hidden="true"> · </span><code>transitionObstruction</code><span aria-hidden="true"> · </span><code>noTransitionExpectation</code><span aria-hidden="true"> · </span><code>entropyEvidenceCalculation</code><span aria-hidden="true"> · </span><code>phaseTransitionEvidence</code><span aria-hidden="true"> · </span><code>perturbativeScattering</code><span aria-hidden="true"> · </span><code>scatteringToHawkingCalculation</code><span aria-hidden="true"> · </span><code>perturbativeUnitarity</code><span aria-hidden="true"> · </span><code>otherChargeScope</code><span aria-hidden="true"> · </span><code>beyondLeadingScope</code><span aria-hidden="true"> · </span><code>nonperturbativeScope</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (23)</h3>
+            <p class="identifier-run"><code>macroSetup</code><span aria-hidden="true"> · </span><code>macroCalculation</code><span aria-hidden="true"> · </span><code>macroEntropy</code><span aria-hidden="true"> · </span><code>chiralMomentumFormulae</code><span aria-hidden="true"> · </span><code>microSetup</code><span aria-hidden="true"> · </span><code>microSpeciesCalculation</code><span aria-hidden="true"> · </span><code>microEntropyCalculation</code><span aria-hidden="true"> · </span><code>microEntropy</code><span aria-hidden="true"> · </span><code>sameSector</code><span aria-hidden="true"> · </span><code>comparisonControl</code><span aria-hidden="true"> · </span><code>agreementCalculation</code><span aria-hidden="true"> · </span><code>leadingMatch</code><span aria-hidden="true"> · </span><code>degreeChangingObstruction</code><span aria-hidden="true"> · </span><code>transitionExpectation</code><span aria-hidden="true"> · </span><code>evidenceCalculation</code><span aria-hidden="true"> · </span><code>evidenceAgainstTransition</code><span aria-hidden="true"> · </span><code>scatteringDescription</code><span aria-hidden="true"> · </span><code>scatteringCalculation</code><span aria-hidden="true"> · </span><code>unitaryDescription</code><span aria-hidden="true"> · </span><code>otherChargeQualification</code><span aria-hidden="true"> · </span><code>beyondLeadingQualification</code><span aria-hidden="true"> · </span><code>nonperturbativeQualification</code><span aria-hidden="true"> · </span><code>scopedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (23)</h3>
+            <p class="identifier-run"><code>stateMacroSetup</code><span aria-hidden="true"> · </span><code>supplyMacroCalculation</code><span aria-hidden="true"> · </span><code>deriveMacro</code><span aria-hidden="true"> · </span><code>retainChiralMomentumFormulae</code><span aria-hidden="true"> · </span><code>stateMicroSetup</code><span aria-hidden="true"> · </span><code>supplyMicroSpeciesCalculation</code><span aria-hidden="true"> · </span><code>supplyMicroEntropyCalculation</code><span aria-hidden="true"> · </span><code>deriveMicro</code><span aria-hidden="true"> · </span><code>stateSameSector</code><span aria-hidden="true"> · </span><code>stateComparisonControl</code><span aria-hidden="true"> · </span><code>supplyAgreementCalculation</code><span aria-hidden="true"> · </span><code>deriveMatch</code><span aria-hidden="true"> · </span><code>stateTransitionObstruction</code><span aria-hidden="true"> · </span><code>stateTransitionExpectation</code><span aria-hidden="true"> · </span><code>supplyEvidenceCalculation</code><span aria-hidden="true"> · </span><code>derivePhaseTransitionEvidence</code><span aria-hidden="true"> · </span><code>stateScattering</code><span aria-hidden="true"> · </span><code>supplyScatteringCalculation</code><span aria-hidden="true"> · </span><code>deriveUnitarity</code><span aria-hidden="true"> · </span><code>stateOtherChargeScope</code><span aria-hidden="true"> · </span><code>stateBeyondLeadingScope</code><span aria-hidden="true"> · </span><code>stateNonperturbativeScope</code><span aria-hidden="true"> · </span><code>deriveScopedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (6)</h3>
+            <p class="identifier-run"><code>macroscopicEntropy</code><span aria-hidden="true"> · </span><code>microscopicEntropy</code><span aria-hidden="true"> · </span><code>entropyMatch</code><span aria-hidden="true"> · </span><code>phaseTransitionAssessment</code><span aria-hidden="true"> · </span><code>perturbativeUnitarity</code><span aria-hidden="true"> · </span><code>scopedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (6)</h3>
+            <p class="identifier-run"><code>blackStringThermodynamics</code><span aria-hidden="true"> · </span><code>dbraneStateCounting</code><span aria-hidden="true"> · </span><code>qualifiedWeakStrongComparison</code><span aria-hidden="true"> · </span><code>phaseTransitionInterpretation</code><span aria-hidden="true"> · </span><code>perturbativeScattering</code><span aria-hidden="true"> · </span><code>qualifiedInterpretation</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="macroscopicEntropy">
+        <h3 data-route-field="identifier"><code>macroscopicEntropy</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>blackStringThermodynamics</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMacroSetup</code>, <code>supplyMacroCalculation</code>, <code>deriveMacro</code>, <code>retainChiralMomentumFormulae</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>macroEntropy</code>, <code>chiralMomentumFormulae</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="microscopicEntropy">
+        <h3 data-route-field="identifier"><code>microscopicEntropy</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>dbraneStateCounting</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMicroSetup</code>, <code>supplyMicroSpeciesCalculation</code>, <code>supplyMicroEntropyCalculation</code>, <code>deriveMicro</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>microEntropy</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="entropyMatch">
+        <h3 data-route-field="identifier"><code>entropyMatch</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedWeakStrongComparison</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>macroscopicEntropy</code>, <code>microscopicEntropy</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSameSector</code>, <code>stateComparisonControl</code>, <code>supplyAgreementCalculation</code>, <code>deriveMatch</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>leadingMatch</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="phaseTransitionAssessment">
+        <h3 data-route-field="identifier"><code>phaseTransitionAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>phaseTransitionInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>entropyMatch</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateTransitionObstruction</code>, <code>stateTransitionExpectation</code>, <code>supplyEvidenceCalculation</code>, <code>derivePhaseTransitionEvidence</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>evidenceAgainstTransition</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="perturbativeUnitarity">
+        <h3 data-route-field="identifier"><code>perturbativeUnitarity</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>perturbativeScattering</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>entropyMatch</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScattering</code>, <code>supplyScatteringCalculation</code>, <code>deriveUnitarity</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>unitaryDescription</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scopedConclusion">
+        <h3 data-route-field="identifier"><code>scopedConclusion</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>entropyMatch</code>, <code>phaseTransitionAssessment</code>, <code>perturbativeUnitarity</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateOtherChargeScope</code>, <code>stateBeyondLeadingScope</code>, <code>stateNonperturbativeScope</code>, <code>deriveScopedConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopedConclusion</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving six routes, 23 claims, 23 checked steps, the literal chiral-momentum formula package, the exact charge-one species count, explicit thermodynamic hypotheses, two separately controlled entropy calculations, the qualified non-BPS comparison, the later phase-transition evidence assessment, perturbative-only unitarity, four scope qualifications, six countermodels, and the shared microstate-entropy grounding layer.<div class="footer-files"><a href="../../PhysicsLogic/Papers/HorowitzStrominger1996.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/HorowitzStrominger1996/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/HorowitzStrominger1996/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-sector","label":"Sector: near-extremal charges","terms":["near-extremal charge sector","selected charge sector","longitudinal momentum quantum","left- and right-moving momenta"]},
+      {"target":"concept-low-density","label":"Regime: low density","terms":["low-density near-extremal regime","thermodynamic counting regime","large-momentum thermodynamic count","large-circle limit"]},
+      {"target":"concept-macro","label":"Route: black string","terms":["macroscopic black-string route","black-string thermodynamics","strong black-string description"]},
+      {"target":"concept-micro","label":"Route: D-brane count","terms":["microscopic D-brane route","D-brane state counting","fivebrane charge one","D-string–fivebrane bound state"]},
+      {"target":"concept-comparison","label":"Assessment: weak/strong","terms":["weak/strong comparison","comparison control","nonoverlapping validity regimes","non-BPS protection"]},
+      {"target":"concept-leading-match","label":"Result: leading match","terms":["leading entropy match","leading near-extremal entropy agreement","same-sector agreement"]},
+      {"target":"concept-phase-transition","label":"Assessment: transition evidence","terms":["phase-transition assessment","evidence against a phase transition","no-transition expectation"]},
+      {"target":"concept-unitarity","label":"Result: perturbative unitarity","terms":["perturbative unitarity","perturbative Hawking-process description","D-brane scattering"]},
+      {"target":"concept-scope","label":"Boundary: qualifications","terms":["scope qualifications","beyond-leading comparison","nonperturbative information loss"]},
+      {"target":"concept-shared","label":"Semantics: microstate model","terms":["shared microstate model","shared black-hole microstate semantics","theory–world grounding"]},
+      {"target":"eq-regime","label":"Printed chiral-momentum formulas","terms":["P equals 2 pi n over L","n_R and n_L definitions","chiral momentum relation"]},
+      {"target":"eq-entropy","label":"Equation 2: entropy formula","terms":["near-extremal entropy formula","effective charge","common target value"]},
+      {"target":"eq-macro","label":"Equation 3: black-string result","terms":["black-string entropy","area-law input"]},
+      {"target":"eq-species","label":"Equation 4: species count","terms":["species calculation","effective central charge","statistical entropy"]},
+      {"target":"eq-comparison","label":"Equation 5a: leading comparison","terms":["coupling-independence premise"]},
+      {"target":"eq-phase-transition","label":"Equation 5b: transition evidence","terms":["degree-changing-transition obstruction","no-transition expectation","agreement as evidence"]},
+      {"target":"eq-unitarity","label":"Equation 6: unitarity route","terms":["scattering unitarity","transfer implication"]},
+      {"target":"eq-scope","label":"Equation 7: scoped synthesis","terms":["complete scoped result","four qualifications"]},
+      {"target":"eq-shared","label":"Equation 8: shared grounding","terms":["established shared microstate-entropy match","grounded model","transfer of every shared claim"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

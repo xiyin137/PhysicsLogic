@@ -1,0 +1,2275 @@
+
+===== page-01-psm3.txt =====
+®
+
+Check for
+updates
+
+J. Phys. Soc. Jon.
+
+Downloaded from journals,jps,jp by Univ of California, San Diego (UCSD) on 10/30/19
+
+JOURNAL OF. THE PHYSICAL SOCIETY OF JAPAN Vol. 12, No. 6, JUNE, 1957
+
+Statistical-Mechanical Theory of Irreversible Processes. I.
+
+General Theory and Simple Applications to. Magnetic.
+and Conduction Problems
+
+By Ryogo KuBO
+Department of Physics, University of Tokyo
+(Received March 2, 1957)
+
+A general type of fluctuation-dissipation theorem is discussed to show
+that the physical quantities such as complex susceptibility of magnetic
+or electric polarization and complex conductivity for electric conduction
+are rigorously expressed in terms of time-fluctuation of dynamical variables
+associated with such irreversible processes. This is a generalization of
+statistical mechanics which affords exact formulation as the basis of
+calculation of such irreversible quantities from-atomistic theory. The
+general formalism of this ‘statistical-mechanical theory is examined in
+detail. The response, relaxation, and correlation functions are defined
+in quantummechanical way and their relations are investigated. The
+formalism is illustrated by simple examples of magnetic and conduction
+
+problems.. Certain sum rules are discussed for these examples. Final-
+ly it is pointed out that this theory may be looked as a generalization
+
+of the Einstein relation.
+
+§1. Introduction
+
+The principal purpose of the present paper
+is to develop a general scheme for the calcu-
+lation: of kinetic coefficient, or admittance for
+external forces such as electric or magnetic
+susceptibility for alternating field, electric
+conductivity, heat conductivity and so on.
+The most common method traditionally emp-
+loyed to calculate such non-equilibrium quan-
+tities is to set up the so-called kinetic equa-
+tion or transport equation for the molecular
+distribution functions. This will be solved
+for stationary or periodic conditions. It is
+however to be remineded that the kinetic
+equation is itself an approximation and can-
+not be derived without a certain condition
+which is rather strict and is not often satis-
+fied.» For weakly interacting particles, it
+may be justified if the nature of interaction
+is appropriate. But certainly it is not always
+true, and we may not be able even to write
+down any equation of that sort.
+
+On the other hand, the recent development
+of the thermodynamic of irreversible proces-
+ses» indicates the possibility of constructing
+a general statistical-mechanical theory at
+least for those irreversible processes which
+are not far apart from thermal equilibrium.
+In fact, there have been a number of at-
+tempts in this direction». A remarkable pro-
+
+gress has been made by Kirkwood® who
+showed that the friction constant, for instance,
+of a Brownian particle is determined by the
+correlation of forces acting on the particle.
+This may be looked as a particular case of
+the so-called dissipation-fluctuation theorem.
+As was discussed from a general point of
+view by Callen, Welton,» Takahasi® and
+others, the general admittance for an external
+disturbance is related to the expectation of
+the square of Fourier component of certain
+physical quantity which fluctuates in time in
+thermal equilibrium. Thus it is shown that,
+as far as linear responses are concerned, the
+admittance is reduced to the calculation of
+time-fluctuations in equilibrium.
+
+This idea was used by the present author
+as the basis of the theory of magnetic re-
+sonance problem. In a previous paper”? the
+author developed a quantum-mechanical theory
+of this and has shown a certain method of
+practical application. A straightforward ap-
+plication of this theory was made by Nakano»
+for the conduction problem. He showed that
+the simplest approximation of the fundamental
+expression of conductivity gives the well-
+known Griineisen’s formula.
+
+A generalized form of Nyquist’s theorem
+can be easily derived by application of per-
+turbation theory either classical or quantum-
+
+970
+
+===== page-02-psm3.txt =====
+J. Phys. Soc. Jon.
+Downloaded from journals,jps,jp by Univ of California, San Diego (UCSD) on 10/30/19
+
+1957)
+
+mechanical. The complete conductivity tensor
+for a given frequency of applied electric field
+can be rigorously expressed in terms of
+electric current components fluctuating spon-
+taneously in equilibrium state. We empha-
+size here that this expression is quite rigorous
+though admittedly somewhat abstract. It is
+however of great value, because the tradi-
+tional theory of conductivity has not been
+aware of existence of such rigorous expres-
+sion (although the Heisenberg-Kramers disper-
+sion formula is an equivalent). The abstract
+nature of the formula may be compared to
+that of general theory of statistical mechanics.
+The statistical mechanics can give a rigorous
+expression for the equation of state in terms
+of partition function. but its calculation is not
+necessarily easy.
+
+This theory of electric conduction has been
+actively discussed in last two years in Japan
+since the appearance of our paper on magnetic
+resonance” and its application to conduction
+problem by Nakano. Feynman also discussed
+this when he visited Japan in the summer
+of 1955. Also it has been discussed by Lax,
+Luttinger, Kohn, and possibly by some others
+in the United States. Recently Mori? has
+published a paper on the same problem.
+
+In the present paper, which will be the first
+part of a series of papers devoted to the
+development of statistical mechanics of  ir-
+reversible processes along this line and to its
+applications, we shall examine in detail the
+implications of this new method.
+
+In §2, we-shall treat the response of a
+system to an external force by simple per-
+turbation method. In order to make the idea
+clearer we first discuss the classical case.
+Quantum-mechanical formulation is quite in
+parallel with this classical theory. However,
+we notice a difficult problem of quantum-
+mechanical observation which might disturb
+the natural development of the motion. It
+will be pointed out that the logical basis
+of the whole theory is closely related to the
+ergodic properties of the system and the
+physical quantities we are concerned with.
+This is discussed in § 3 in connection with the
+definition of relaxation functions which des-
+cribe the relaxation of the system after re-
+moval of external disturbance.
+
+In §4, the correlation functions are intro-
+duced which describe the time correlation of
+
+Statistical-Mechanical Theory of Irreversible Processes. I
+
+571
+
+two quantities. at different time points. The
+relation between the correlation function and
+the relaxation function is derived. This is
+somewhat complicated in quantum-mechanical
+case.
+
+_§5 is devoted to the application of general
+argument to simple examples of magnetic and
+conduction phenomena. This is mostly to
+illustrate the general idea. The symmetry of
+the relaxation and response functions is dis-
+cussed in §6. The Onsager’s reciprocity is
+seen most clearly by this formalism. The
+complete form of fluctuation-dissipation theo-
+rem will be given in §7 taking the example
+of conductivity tensor.
+
+As an interesting application of the theory,
+some general rules for the admittance is dis-
+cussed in § 8. The most general sum rule is
+mentioned with regard to the symmetric part
+of conductivity tensor. The integration of
+this over the whole range of frequency must be
+constant irrespective of the presence of inter-
+actions or magnetic field and at any tempe-
+rature. Another type of sum rule is derived
+for the antisymmetric part of conductivity.
+An interesting sum rule for the magnetic
+problem is that the integrated absorption in-
+tensity, of circular wave by magnetic media
+is directly related to the gyromagnetic ratio
+of magnetic particles.
+
+In § 9, it will be pointed out that the theory
+may be looked as a generalization of Einstein
+relation which relates the mobility and the
+diffusion constant. The general nature of
+Einstein relation is thus most clearly revealed.
+
+In the present paper we confined ourselves
+to such type of, external disturbance which
+can be expressed definitely as an additional
+term in the Hamiltonian of the system. Thus
+the heat flow, or mass flow phenomena under
+the gradient of temperature or chemical
+potential is logically out of the frame of this
+treatment. This problem has been treated
+recently by Mori. We shall, however,
+discuss this in a forthcoming paper from a
+somewhat different point of view.
+
+We also have applied the present theory to
+the galvanomagnetic effect at high magnetic
+field. This is an example for which the
+traditional transport equation has to be modi-
+fied. Our theory will be reported in another
+paper.
+
+===== page-03-psm3.txt =====
+; ___. J Phys. Soc, Jpn.
+Downloaded from journals,jps,jp by Univ of California, San Diego (UCSD) on 10/30/19
+
+972
+
+Response Function and Admittance of
+an Isolated System
+
+§ 2.
+
+Let us consider an isolated system, the
+Hamiltonian of which is denoted by #. The
+dynamical motion of the system determined
+by & is called the “natural motion” of the
+system. We suppose that an external force
+F(t) is applied to the system, the effect of
+which is represented by the perturbation
+energy,
+
+KH’ (Hh=—-AF (2). (2.1)
+The motion of the system is perturbed by
+this force, but the perturbation is small if
+the force is weak. We confine ourselves to
+weak perturbation and ask for the response
+of the system in the linear approximation.
+The response is observed through the change
+4B(2) of a physical quantity B. The problem
+is now to express 4B(Z) in terms of the
+natural motion of the system. |
+
+First, we shall treat this in classical
+mechanics. We conceive a statistical ensem-
+ble which is represented by a distribution
+function {(~,q) in the phase space. The
+‘natural motion is described by the equation
+of motion,
+
+Of Of OFF Of OF \_,e
+0 = (aq op ~ ap 0g EP?
+
+(2.2)
+
+where p and g mean the set of the canonical
+moments and coordinates and the bracket
+means the Poisson bracket,
+0AOB OAOB
+,By=d (2222 2a
+(A. B=3 (50 ap ~ op oa)
+We assume that the distribution function is
+given by f at 4=—oo, that is, at the infinite
+past. It is assumed to be in equilibrium,
+that is, (4 f)=0. The perturbation (2.1) is
+inserted adiabatically at f=—oo(F(—0oo)=0).
+The distribution function f’(¢) obeys the
+equation
+Of’) Cc v is 7 :
+gp (SE LOH f)-
+Since we take the linear approximation, we
+put
+
+(2.3)
+
+(2.4)
+
+Sf O=f+4f
+and replace (2.4) by
+OAS _ (92, Af)—F LA
+
+The solution is easily found to be
+
+Ryogo KUBO
+
+(Vol. 12,
+
+Af (t)= -|' (2.6)
+
+ei -tOL( A, f) Fit’) dt’
+
+where the operator Z is defined by the opera-
+tion®
+
+iLg=(S7,9) . (2.7)
+Therefore, the change 4B (¢) of a dynamical
+quantity B is statistically given by
+
+AB(t)= [ar@-Bo, gar
+=—lar\' fereern(A, /} FEB at
+
+—_ far (A, f)BU—t) F(t) dt’ ,
+
+(2.8)
+
+dl’ being the volume element of the phase
+space. The last expression is obtained from
+the second remembering that the transforma-
+tion exp (#¢Zf) is the natural motion which
+conserves the measure of the phase space and
+that B(é) means the dynamical motion of the
+phase function B(p, qg) which follows the
+equation
+
+Bb, Q=(B, FH) .
+
+This corresponds to the Heisenberg equation
+of motion in quantum-mechanics. Eq. (2.8)
+means that the response 4B(z) is a super-
+position of the effects of pulses F(?’) dt’,
+—o<?’<t. The response for an unit pulse
+will be called the vesponse function or the
+after-effect function $an(t). From Eq. (2.8)
+we find at once that it is given by
+
+bnall)= -| ar(A, f)B (2.9)
+
+which describes the response 4B at the time
+Z after the pulse. The response 4B(d), (2.8),
+is written as
+
+aBe=\" bnat—t’) Fv) dt’. (2.10)
+
+The above consideration applies even when
+the initial distribution is very sharp, as far
+the perturbation is weak enough. But our
+aim is rather to apply this for a macroscopic
+system, in which case the statistical average
+itself acquires a realistic meaning. If A and
+B are both macroscopic quantities, we may
+think the ensemble average 4B(Z) is what we
+actually observe, because a macroscopic
+system can be conceived to consist of smaller
+systems so that observed value of 4B is a
+
+sum of a number of components and has only
+
+===== page-04-psm3.txt =====
+; ___. J Phys. Soc, Jpn.
+Downloaded from journals,jps,jp by Univ of California, San Diego (UCSD) on 10/30/19
+
+1957)
+
+a very small relative fluctuation.
+
+Let us now turn to quantum mechanics.
+The distribution function in phase space is
+now replaced by the density matrix o. The
+initial ensemble which represents statistically
+the initial state of the system is specified by
+the density matrix o satisfying (4H, o|=0,
+whereas the motion of the ensemble under
+the perturbation (2.1) is represented by 0’ (2),
+which obeys the equation,
+
+a o’ (2) = FAX +, p’(é)} . (2.11)
+With the initial condition
+0’ (—)=0,
+we expand o’(z) as
+o'(£)=p+4ptd) .
+
+The same procedure as we used for (2.5) leads
+us at once to
+
+40(=— <4).
+
+exp (—7¢-1) & /h)[A, 0]
+
+xexp @(t—-t’) K/h) F(t’) dt’. (2.12)
+
+Incidentally, we note that it is sometimes
+very convenient to introduce the operator a*
+operating on another operator b by following
+definition, i.e.,
+
+a*b=[a, bl, (2.13)
+for which one find the rule,
+e** b=erbe- (2.14)
+
+With this notation, Eq. (2.11) and (2.12) can
+be written as
+
+p' O= LP x4 SP" (t)*) 0 (2) (2.15)
+
+Ap(t)= al,
+
+exp (—i(t—)  */h) x
+
+x[A, op] F@’) dt’ (2.16)
+This will make clear the similarity of Eqs.
+(2.6) and (2.12).
+The response 4B(z) of the quantity B is
+statistically
+
+AB(t)=Tr 4o(t)B
+—, Tr [" exp (—t¢—-l) & [h)
+
+x[A, ol exp @¢—-0) & |h) BFW’) at’
+_ al [A, p] B¢—t’) F(t’) dt’
+
+(2.17)
+where B(z) is the Heisenberg representation
+of B following the equation
+
+I
+
+Statistical-Mechanical Theory of Irreversible Processes. I
+
+573
+
+B= * (BQ), 4], BO=B. — (2.18)
+
+Eq. (2.17) corresponds to Eq. (2.8)
+The response function or the after-effect
+function is now
+
+bna(t)=— i Tr[A, 0] BQ) (2.19)
+
+corresponding to Eq. (2.9). We naturally
+have Eq. (2.10) for (2.17) with the use of
+response function (2.19). If the force is
+periodic, i.e.,
+
+FQ=F)i cos ot,
+the response 4B (¢) will be conveniently writ-
+ten as
+4B(t)=Re x2a(o) Fy e'** (2.20)
+
+with the complex admittance yz4(w), for which
+we have from Eq. (2.10)
+
+{n4(0) = \; bnalt) e-'* dt , (2.21)
+
+or more exactly
+
+WBA (o)=tim|" bnalt) e-*t-*t dt
+
+e-0+ Jo
+
+We summarize the above by the theorem:
+
+Theorem 1. The linear response of a phy-
+sical quantity B to an external force F(t) ts
+represented by Eq. (2.10) as the superpost-
+tion of after-effects. The after-effect function
+or the response function ts given by
+
+bra={ar¢ f, A) BO) (classical) (2.22a)
+
+=< Trlo, Al Bit) (quantal). (2.22b)
+The admittance yn4(w) ts given by
+zoa(o)=lim|” en tot—tt alarcy, A) Bi)
+
+230+ Jo
+
+(classical) (2.23a)
+
+20+ Jo th
+(quantal)
+
+=tim|"e - dt Tr [p, A] BO).
+
+(2.23b)
+Eqs. (2.22) may be written as
+
+brO=\ dl’ f(A, B(t)) (classical) (2.24a)
+
+=+ Tro[A, BO] (quantal) (2.24b)
+
+which are sometimes more convenient. One
+must however be careful about the boundary
+conditions of -f or o, which may, however,
+
+===== page-05-psm3.txt =====
+; ___. J Phys. Soc, Jpn.
+Downloaded from journals,jps,jp by Univ of California, San Diego (UCSD) on 10/30/19
+
+574
+
+be replaced by a suitable potential under
+certain circumstances.
+
+As we mentioned before, there is no dif-
+ficulty in classical cases. to interprete. the
+response thus obtained as the average which
+approximates closely the .actual observation
+for large systems. In quantum-mechanical
+cases, however, we must note that there ex-
+ists a certain difficulty. 4B as given by Eq.
+(2.17) is the quantum-mechanical expectation
+of the first order change of B at the time z.
+This means that we prepare at ¢=—co an
+ensemble of systems which corresponds to
+the statistical operator p. At.a certain time
+z, we pick up a number of systems and ob-
+serve B. The average of the observed values
+will be AB(Z). We shall not follow these
+systems after this observation: Ata later
+time point 2’, we choose different systems
+which have not been observed before. This
+is the way to follow the time change 4B(d)
+to avoid the quantum-mechanical disturbance
+of observation process.
+
+For the most of practical applications, we
+are rather interested in a continuous obser-
+vation of a particular system, which’ is
+however macroscopic. The use of ensemble
+average for the actual observation will be
+justified by the same argument we made
+for the classical case. But the quantum-
+mechanical disturbance of observation is ano-
+ther thing. We may, however, expect: for
+most of macroscopic quantities which we ob-
+serve this disturbance can be neglected. This
+is a condition for macroscopic observations.
+Unfortunately, exact conditions for the ex-
+istence of such quantities are not known.
+
+Thus we shall rather introduce without
+proof the assumption that the identification
+of the statistically calculated 4B(¢) with the
+actully observed time variation is legitimate
+at least for those macroscopic quantities we
+
+t chy
+
+PO=S4 3} \
+
+—0 co
+
+Ryogo KUBO.
+
+te-1 GL (t—-t
+{ ikl 1)
+
+(Vol. 12,
+
+shall be concerned with. We-should however
+make reservation: that’ this assumption may
+not be necessary for the identification of -the
+admittance calculated by Eq. (2.23b) with
+what will be actually observed, because the
+observation of .admittance, for example, the
+refractivity and absorption -in‘optical problems,
+is not the observation of the response func-
+tion-itself. As a matter of fact, Eq. (2.23b)
+is equivalent to the well known dispérsion
+formula of Heisenberg and. Kramers! plus
+the absorption calculated’ by time-dependent
+perturbation method.” The dispersion formula
+represents the oscillation of expectation value
+of dipole moments if the formula is applied
+to optical problems. This is not - directly
+observed. We observe the refraction by
+measuring the number of photons passed
+through the material. The logical relation
+between this and that is not clear enough,
+but the most common apologize is the use of
+correspondence principle. Any further analysis
+of this delicate problem .is not our main
+purpose in this paper so we shall leave it for
+a future occasion.
+
+Before concluding this section, we remark
+that the method employed here is also ap-
+plicable to higher approximations than the
+linear. For this: purpose we note Eq. (2.5)
+can be used for successive approximation,
+namely
+
+uh =(L, Aef)-F(UY(A, deaf);
+
+(2.25)
+where 4.f means the k-th term ofthe ex-
+pansion
+
+S'O=F+AS +A tes. (2.26)
+The solution of Eq. (2.25) has the same from
+as Eq. (2.6), f being replaced by 4x-1f (’).
+Therefore we obtain the complete solution of
+Eq. (2.4) as
+
+(4 o ra-t) (A, tea Wy fy). -)
+
+Xx F(ty) F (ty): ++ F (tx) dt, + dt
+
+ty k-
+
+J
+
+0°
+
+where A(Z) is defined by
+A(t)= ACh, q:) ’
+
+‘ e"(A@), (A(t), «+ (Ado), A) Fit):  F(tdty««+dte.
+
+(2.27)
+
+pi=y=P » U=0-4.
+
+===== page-06-psm3.txt =====
+; ; J. Phys. Soc. Jpn.
+Downloaded from journals,jps,jp by Univ of California, San Diego (UCSD) on 10/30/19
+
+1957)
+
+Statistical-Mechanical Theory of Trreversible Processes, I
+
+The same expression is obtained for quantum-mechanical case, namely
+
+© 1\«ct ch te-1
+=e +2 (-in) | | “exp (— i */h) A(ts)* A(te)* +++ A(te)* oF(h): + -F(te) dts ++ dte
+
+—0o J -co J —0o
+
+(2.28)
+
+where the cross means the commutator operation with the operation on its right hand side
+
+(see Eqs. (2.13) and (2.14)).
+
+These solutions allow us to write down the expression of re-
+
+sponses in higher approximation. For instance, the second order change of B at the time
+
+z~ can be written as
+
+aBO=(,) Te) i" [A(h—t)[A, pl] Bit) F(t) F (ta) dtydt,
+
+—oo J -co
+
+(2.29)
+
+The corresponding classical formula is similar so that it is omitted here.
+
+§3. Relaxation Function and Other Useful
+
+Formulae for Canonical Ensemble
+
+In the following we consider quantum-
+mechanical problems, because the classical
+limit is easily obtained from quantum-
+mechanical formulae by replacing [ , ]/¢h by
+Poission bracket or by making h#->0.
+
+’ First let us observe the behavior of the
+response function ¢z4(£) in the limit foo.
+It may approach to a limiting value or may
+
+not approach to any definite value. If it
+does, we must have
+lim $x4(é)=0 (if the limit exists). (3.1)
+too
+This is evident from Abel’s theorem
+lim @y4(d)=lim an dnaé)edt (3.2)
+to 30+ 0
+
+which holds if the left hand side exists. The
+right hand side is zero unless ¢s4(¢) has a
+finite Fourier-amplitude at zero frequency. If
+géza(t) has finite Fourier components for a set
+of discrete frequencies, ¢z.(¢) will oscillate
+indefinitely and does not have any limit. But,
+for calculation of admittance we have the
+convergence factor e-*' so that we may even
+in this case regard the relation (3.1) to hold.
+If ¢za(é) is expressed by a Fourier integral
+with continuous Fourier spectrum, Eq. (3.1)
+is generally true. This corresponds to actual
+cases of large systems, because the com-
+plicated interaction within the system is
+always enough to split the energy levels into
+a structure so fine that the observation can
+not discriminate. The error in the observa-
+tion of frequency certainly introduces an
+average which allows us to replace the
+originally discrete Fourier spectrum by con-
+tinuous spectrum. Classically this corresponds
+
+to ellimination of long Poincaré cycles.
+
+If the perturbation is applied continuously
+from ¢=—co up-to ¢=0 and is cut off at
+z#=0, then the response 4B will relax following
+the formula
+
+aB)=|" bnalt—U)dt F
+
+= PY" baat)de, t>0. (3.3)
+t
+Therefore, the function
+Orlin) dant) ent df’ (3.4)
+80+ Jt
+
+describes the relaxation of 4B after removal
+of the outer disturbance. This will be called
+the relaxation function.
+
+Here, for later reference we note the theo-
+rem:
+
+Theorem 2. The admittance %z4(w) can be
+calculated by the following formulae;
+
+UBA (o)=lim |” dza(t) e-tet—8t Gt
+20+ Jo
+
+=lim 1 —
+20420 +E
+
+= 240)—io| Ona(t) e-** db.
+0
+
+{oo (0)+ Rizo e-te-tratl
+
+(3.5)
+
+These transformations are rather evident.
+
+The expression of ¢z4(Z) has already been
+given by Eq. (2.22). We note here that other
+functions bza(t) and @,4(t) have convenient
+transform if the statistical ensemble is as-
+sumed to be canonical. For this purpose,
+we observe the identity
+
+[A, exp(—8%)]
+=exp(-8)\" exp USPS, Al
+Xexp (—A HX) di
+
+===== page-07-psm3.txt =====
+J. Phys. Soc. Jon.
+Downloaded from journals,jps,jp by Univ of California, San Diego (UCSD) on 10/30/19
+
+576
+
+=Aexp (-2%)\" exp (a) A
+0
+xexp (ASE) dh
+= a exp 9)" A(—aha) da (3.6)
+0
+or
+
+Lop, Al=ih\" opA(— tha) dl 3.7)
+0
+
+which is easily seen by writing the expression
+in matrix form in the representation dia-
+gonalizing &.
+
+Let us now assume that the system we
+observe is statistically represented by the
+canonical density matrix,
+
+o=exp(—B(S—Y¥)), B=l/kT ,.
+exp (—B¥)= Tr exp (-B&H*) .
+By Eq. (2.22b) we have
+
+bral) =% Tr[o, AJB)
+
+(3.8)
+
+= \, Tr pA(—iha)BU) da
+0
+
+B .
+=-| Tr pA(—tha) Bit) da (3.9)
+0
+and also
+
+dbnalt)= stil AIBW)
+
+= tro[A, BOl= >! Tr LA, BO!
+th th
+
+= i Tr pA(—tha) B(t) da (3.10)
+0
+
+One may use any of these expressions
+depending on the nature of the quantities
+A and B. This will be illustrated later by
+examples.
+
+With the aid of Eq. (3.9), the relaxation
+is transformed into
+
+Ox4(t)= aN, Tr p[BW), A] dt’ (3.11a)
+
+= \. Tr pA(—thd) BOdi—BTrpA°B?
+‘ (8.11b)
+
+where A® and B® are the diagonal: parts of A
+B with respect to #. The second term on
+the right hand side of Eq. (3.11) is the limit
+
+B
+lima Tr pA(—tha) Bit) da
+30
+
+t—00
+
+B
+= tim 7 ae| Tr pA(—th2) Bid) a
+0 0
+
+te
+
+=B Tr pA°B® (3.12)
+
+Ryogo .KUBO
+
+(Vol. 12,
+
+because this limit process selects the zero-
+frequency component of B(#). The limit of
+the first expression, if it exists, must be equal
+to the last.
+
+We may also define the function
+
+Od), Tr pA(—iha(B-B) (3.13)
+
+which we shall call the excitation function for
+convenience, because this describes the in-
+crease of 4B(¢) when a constant force is
+applied from ¢=0. Thus
+
+lim @° p4()=Oy,4 (0).
+
+t—-00
+
+(3.14)
+In particular, for ¢=0, we have from Eq.
+(3.11) and Eq. (3.5)
+
+7240) = 92.4(0) = Op ,4(0)
+
+B
+-| Tr pA(—ih2) BdA—B Tr pA°BO
+0
+
+-\"r o(A(—éha)—A°(B—B) da
+0
+
+(3.15)
+
+where %24(0) is the static admittance.
+Eq. (3.15) is a little embarrassing, since the
+isothermal admittance, %z.47, is
+
+eat = ie o(A(—ihd)— A)(B—B) di (3.16)
+0
+
+where A and B and the equilibrium expecta-
+tions of A and B in thermal equilibrium with
+F=0.
+
+Eq. (3.16) is obtained by using the expansion
+
+exp{—Ah(S¥ —FA}
+=exp(—B H {1+ (" A(—tha) di F+0(F*)}
+~0
+
+for the expression
+
+4B
+_Trexp{—B(°—FA)}B_ Tr exp(—827)B
+Trexp{—@(G“—FA)}  Trexp(-BH&) "
+%ena? is defined by
+a4" =AB/F .
+Expressions (3.15) and (3.16) are different
+unless
+
+Tr pA°B°= AB=Tr pA-Tr oB.
+
+(3.17)
+
+This will not however hold without certain
+restrictions imposed on A and B. In fact,
+ypa(0) as given by Eq. (3.15) is the static
+admittance of an isolated system on which
+the force F is inserted adiabatically. On the
+other hand ys47, Eq. (3.16), is isothermal,
+
+===== page-08-psm3.txt =====
+J. Phys. Soc. Jon.
+Downloaded from journals,jps,jp by Univ of California, San Diego (UCSD) on 10/30/19
+
+1957)
+
+that gives the response when the system is
+in thermal contact with the heat reservoir.
+Thus they need not be equal.
+
+But, there are situations in which the dif-
+ference is quite negligible. For instance,
+suppose a magnetic system is magnetized by
+external field. If the magnetic energy is only
+a very small fraction of the total energy, the
+magnetization process treated by Eq. (3.15)
+is practically isothermal. This means that,
+if the heat capacities associated with A and
+B are only a small fraction of total heat
+capacity, the equality (3.17) must be practical-
+ly satisfied.
+
+It is noted here that this is concerned with
+the ergodic property of the system. Khin-
+chin’ has shown that the ergodicity for a
+quantity A, namely
+
+<AY= lim - ,|\,40 dt (3.18)
+
+must hold if the autocorrelation of A satisfies
+the relation
+
+lim <AO)A@)> = <A>? . (3.19)
+
+Here <A> means the phase average of a
+phase function A(p, g) over a microcanonical
+ensemble. The ergodicity of A, (3.18), means
+that the time average of A starting from
+any point P on the ergodic surface approaches
+to <A> independent of the initial point P.
+This will hold on the assumption of (3.19)
+for almost all of P except a set of measure
+zero. This Khintchin’s theorem can be re-
+versed. It can be proved that the correlation
+function < A(0)A(@)) satisfies Eq. (3.19) if
+(3.18) holds uniformly.
+In classical limit, (3.11b) in replaced by
+Dn) =B{KAOBO)—LA'BY} , (8.20)
+where < > means the phase average, and
+A® means the invariant part of A(p:,, @:) with
+respect to the natural motion. Eq. (3.16)
+becomes classically
+
+tna” =B((A—<A)>)(B-<B))>. (3.21)
+In general we must expect
+Oz4(0)= @24°() =4z4(0)
+=B((A—A°)(B—B)> sya". (3.22)
+
+The left hand side is the static admittance for
+an isolated system. This means that
+
+lim (A(0)(B)> == <A B> (3.23)
+
+and hence that the ergodicity (3.18) does not
+
+Statistical-Mechanical Theory of Irreversible Processes. I
+
+577
+
+hold. This is quite true as one would easily
+understand by the example of magnetization
+process of an ideal magnetic system. The
+isothermal and adiabatic susceptibilities are
+different, the later being zero.
+
+However, our aim is to apply the whole
+theory to realistic systems which contain
+various interactions. As we have mentioned
+before, we should expect that
+
+424 (0) = (3.24)
+
+will hold if the total system is large enough
+compared to the degrees of freedom associat-
+ed with the observed quantities A and B.
+
+For a very large system, the canonical
+distribution is almost equivalent to a micro-
+canonical distribution, the relative fluctuation
+being very small. The ensemble average in
+Eqs. (8.20), etc., can be regarded as that over
+an ergodic surface. Therefore, Eq. (3.24)
+must hold if the quantities A, B, and A(0)B)
+are ergodic, namely
+
+Xba"
+
+<Ad= lim — 44,40 dt,
+
+(BY =lim
+
+tow
+
++i, BQ) dt,
+
+<A(0) BY) = im | CAE) BU +8)) at’
+(3.25)
+
+Here the right hand sides of the equations are
+primarily determined by the location of the
+initial point of time average, but they do not
+depend on that. That is the assertion of
+ergodicity.
+
+If the requirement of ergodicity, (3.25), is
+fulfilled, we shall have
+
+lim <A(0) B®)
+=lim lim 4 aN (A(t) +2) dt’
+1 , , ’
+=tim Pal \ (A(t) BU +0) dt’ dt
+
+= (<A) BY) =< AB).
+Thus Eq. (8.22) holds.
+
+The above arguments apply to quantum-
+mechanical cases with small modifications
+
+B
+that the function | <A(—7hA) B()) da enters
+
+0
+in place of the correlation function.
+Let us consider a magnetic system for
+illustration. The system, M, of the magnetic
+units are embedded in another large system,
+
+(3.26)
+
+===== page-09-psm3.txt =====
+; ___. J Phys. Soc, Jpn.
+Downloaded from journals,jps,jp by Univ of California, San Diego (UCSD) on 10/30/19
+
+578
+
+R, with a certain interaction between M and
+R. The total system S we consider is M+R.
+If the heat capacity of R is large compared
+with M, R is a sort of heat bath for M. If
+we treat only M, assuming a canonical dis-
+tribution and ignore the interaction between
+M and R, the relaxation function calculated
+by (3.11) describes only the internal process
+inside the subsystem M. The magnetic sus-
+ceptibility, for instance, obtained from this,
+is adiabatic. For this canonical distribution,
+the ergodicity such as (3.25) will not hold.
+
+If we consider the interaction and suppose,
+for instance, that it induces a Markoffian
+process for the transition of M among its
+various states, the ergodicity (3.25) will be-
+come true; the Markoffian assumption makes
+it easy to treat the relaxation process. The
+Markoffian assumption may be adequate if
+the interaction is weak and satisfies certain
+conditions which may be required. If such
+conditions are not satisfied, we are forced to
+deal directly with the combined system M+R.
+The relaxation function. or the response
+function has to be treated with the complete
+Hamiltonian for M+R. In this case, the
+ergodicity (8.25) may be approximately true
+if the subsystem M is small compared to R.
+A rigorous formulation of mathematical proof
+of this is not easy, so that we merely anti-
+cipate this.
+
+§ 4. Correlation Functions
+
+We have seen in the previous section that
+the relations function @z, (Z) in classical case
+for canonical ensemble is essentially the cor-
+relation function of A and B; namely
+
+On4(t)=B(AO)B(D>— BX A°B®Y (classical)
+(4.1)
+where the bracket means the phase average
+over the canonical distribution. Or, the ex-
+citation function is
+
+On.4° (t)=B(AO(B—BO)) . (4.2)
+
+Other functions, for example, the response
+functions, are also proportional to certain cor-
+relation functions; e.g.
+
+b24(t)=—B(A() BU) . (4.3)
+
+These are also valid for the microcanonical
+ensemble provided that the system in ques-
+tion is large.
+
+Now the question arises how the correlation
+
+Ryogo KUBO
+
+(Vol. 12,
+
+functions are defined in quantum-mechanics.
+We may define this by
+
+¥ nA(H=Tr p[AOBO}=Tr p{Ady) B+}
+(4.4)
+where op is the equilibrium density matrix,
+either canonical or microcanonical. The
+bracket means the symmetrized product,
+
+(AB}=-|(AB+BA)
+
+We may call this the time correlation of B
+and A at the time interval ¢, although it is
+not the correlation of two sets of actually
+observed values of B and A at different time
+points. The disturbance due to the observa-
+tion is not taken into account. If the nature
+of the system and of A and B is such that
+this disturbance is not serious, which will be
+true for macrosopic systems and macroscopic
+observations, the function (4.4) describes the
+actual correlation. Since po is equilibrium
+density matrix, the time variation of A and
+B makes a stochastic time series which is
+stationary in time. For the sake of brevity,
+we rewrite the relaxation function as
+
+O,)=(,Tr o(A(—sh2)—A%(B—B?) di
+
+(4.5)
+and in the following we shall deal with quan-
+tities A and B which satisfy the condition
+
+Tr pA= Tr pB=0, (4.6)
+which is achieved merely by substracting the
+invariant part from each of the quantities.
+
+We can show easily that the relaxation
+function and the correlation function are
+
+-mutually connected by the following theorem:
+
+Theorem 3. Let the Fourier transforms of
+Oza(t) and ¥ pad) be
+
+| fro"
+
+Osa(t) e- dé ,
+
+Vpa(t)e- dt, (4.7)
+
+gza(o)= "
+
+then we have
+
+Jpa(w)= Ego) faa(w) (4.8)
+where Es(w) is the average energy of the
+
+oscillator with the frequency w at temperature
+T=1/kB,
+
+B9(0)= "9 coth Phe,
+
+Eq. (4.8) is equivalent to
+
+(4.9)
+
+===== page-10-psm3.txt =====
+J. Phys. Soc. Jon.
+Downloaded from journals,jps,jp by Univ of California, San Diego (UCSD) on 10/30/19
+
+1957)
+Ons o-(" P(t—t)¥ nat’) dt’ (4.10)
+where I(t) ts defined
+1? et 2 Tw
+rhj)=— a = a
+(¢3) on " E(w) dw ha log coths Oh a
+(4.11)
+or to
+Fa) =Es( Se) Opa(t). (4.12)
+tdt
+
+The easiest way of the proof is to write
+first the functions ®z4(¢) and ¥za(t) as double
+series over the quantum states of ~# and
+rearrange the double sum. An alternative
+method is to assume a function-theoretical
+conditions, i.e.,
+
+lim Tr pAB@)=0, (4.13)
+Ret-»boeo
+and that Tr pAB(Z) is analytic in the domain
+0<Imix ph.
+
+The condition (4.13) is fulfilled if one extends
+the meaning of the limit process as was dis-
+cussed in § 2 and §3. The second condition
+is equivalent to the existence TrpAB and
+Tr oBA.
+
+Now Eq. (4.8) is derived as follows.
+definition we can write
+
+Sna(@)
+o 8
+= 30 Tr pAB(t+éhd) exp(—tt)dddt
+-oJo
+
+By
+
+o (Bp
+=3,\ ( Tr pAB(E+iha)
+Qn -oJ0
+xexp {—t(¢t+7hi)— Aho} didt
+B
+=5:\ dl exp(— Aho)
+27),
+co +ihA
+x | Tr oAB(d) exp (—éut) dt .
+~ co Liha
+
+Thus interchanging the order of integration
+and shifting the path of integration, we obtain
+by the above-mentioned assumptions
+
+_ 1—exp (—Bho)
+FSra(o)= ho
+xe" Tr pAB(t) exp (éwt) dt. (4.14)
+
+Similarly we can show that
+
+\" Tr pAB(We-* de
+
+co
+
+Tr pBi) A exp (—iwt) dt
+
+(4.15)
+by shifting the integration path to —zhB—oo
+
+=exp (bho) \
+
+Statistical-Mechanical Theory of Irreversible Processes. I
+
+579
+
+to —zhB+oo. In the above transformations,
+we took p as canonical given by Eq. (3.8).
+Eqs. (4.15) gives
+
+“ tot = 2
+
+[ot pAB Oe dt= a5 gna),
+so that Eq. (4.14) leads Eq. (4.8).
+
+Eq. (4.10) is easily obtained from (4.8). The
+kernel (Z), (4.11) is calculated using the
+partial fraction expansion of tanhz/z. We
+note further that it has the property
+
+lim P'(4)=8d(d), (4.16)
+n-0
+
+which in naturally to be expected.
+
+§5. Simple Examples
+
+It will be adequate to insert here simple
+examples to illustrate the general idea deve-
+loped in the previous sections. The author
+has applied this in a previous paper” to the
+problem of magnetic resonance absorption.
+An uniform magnetic field H(f) is applied to
+a magnetic system, the total magnetic moment
+of which is denoted by M. The perturbation
+energy due to H(#) is now
+
+I '())=—MH(!) . 6.1)
+The natural motion of the magnetic moment
+in the absence of the external field is repre-
+sented by M(z). Then, the response function
+out) for the magnetization in y-direction
+when the external field H(z) lies in v-direc-
+tion, is by Eq. (2.22).
+
+bu)=* <IM.@®), Mol)
+
+= \< M,(-ih)M,®)d, 6.2)
+0
+
+and the relaxation function is, by Eq. (3.11),
+
+Ou (t)= \, < (M,(—ih2)—M,") (Mu (t)—M,) ) da
+
+(5.3)
+where M,° and M,° mean the diagonal parts
+of M, and M, with respect to the unperturb-
+ed Hamiltonian %.
+
+If we consider a system with unit volume,
+the admittance becomes the magnetic sus-
+ceptibility. Thus the complex magnetic
+susceptibility tensor can be expressed either
+by @uz) or Oyu(Z). The convenient expres-
+sion is, by Eq. (8.5)
+
+tol) = 0 »(0)—to |” Ow(t)e- dt. (5.4)
+
+The static susceptibility is, in particular,
+
+===== page-11-psm3.txt =====
+J. Phys. Soc. Jon.
+Downloaded from journals,jps,jp by Univ of California, San Diego (UCSD) on 10/30/19
+
+580
+
+tv O)= |" (M —1h2)—M, (M,.—M,.)) d2
+
+0
+(5.5)
+which is the susceptibility for the isolated
+system and is not necessarily equal to the
+isothermal susceptibility,
+
+tus” = { <M,(—1ha)M,di—B(M, <M,).
+
+(5.6)
+In the expression for yu.(0), the diagonal parts
+of M, and M, are substracted. This cor-
+responds to the fact the magnetization in an
+isolated system proceeds adiabatically, the
+occupation probabilities of the levels remain-
+ing unchanged. On the other hand they are
+changed in isothermal process for yuy™. The
+difference becomes smaller if the environment
+is taken into account in greater extent.
+
+In the classical limit, Eq. (5.5) becomes
+
+_ 1
+Xuy (0) = RT
+
+while Eq. (5.6) becomes
+
+Zuo = <M < My) Mu <M) >. (6.8)
+
+<(M,—M,)(Mu—M,")> . (9.7)
+
+The last expression is first noticed by Kirk-
+wood! for the classical theory of dielectric
+polarization. Eq. (5.7) is its extension to ad-
+iabatic susceptibility, and Eq. (5.4) to general
+complex susceptibility for non-equilibrium
+states. It is evident that the similar formulae
+are obtained for dielectric polarizations.
+
+As a second example we shall consider the
+electric conductivity. For an-electric E(d),
+the perturbation energy is
+
+FE! Hh= a eink?) (5.7)
+
+where e; is the charge of the 7-th particle in
+the system and rm its position vector. The
+response of current in y-direction when a
+pulse of electric field is applied in v-direction
+at ¢=0 is, by Eq. (2.22) or Eq. (3.9)
+
+bwlt)=— Tr [o, Seren] Ser dul)
+
+= \ < Ju (tha) Jud) da (5.10)
+
+where
+Ju = SCs Bip
+is the total current in the system.
+If we take the volume of the system as
+unity, the conductivity tensor c¢y,(w) for
+periodic field is given by
+
+Ryogo KUBO
+
+(Vol. 12,
+
+oul) = [ee dt \; dh Jihad) Jud) > .
+(5.11)
+
+This is an exact expression for the con-
+ductivity. In particular, for the static con-
+ductivity we have
+
+~('B
+w= | dd<J,(-ihdD Jul). 6.12)
+0 JO
+This may be expressed in another form,
+duv=lim 2 {suc {" buy (t) e-** au (5.13)
+0
+
+soo+ S
+
+where
+
+bu (t)=—- 7 Tr oly, Jul) -
+
+The above expressions of conductivity tensor
+are, as a matter of fact, what one would
+obtain by simple application of dispersion
+formula of Heisenberg and Kramers. But
+they are more convenient and much clearer
+for physical interpretation. Nakano® has
+shown that the Griineisen formula is obtained
+from (5.11) as the first approximation. We
+emphasize again that the formulae given in
+the above are exact although they are ad-
+mittedly rather abstract and have to be ap-
+proximated in some way to deduce useful
+answers for assumed physical models. We
+can show that the usual method of employing
+Boltzmann-Bloch type transport equations
+makes a certain approximation to calculate
+these exact expressions. But the transport
+equation can not always be justified since the
+Markoffian assumption involved is only valid
+under rather strict conditions for the scattering
+processes.» The exact theory will certainly
+give a starting point of actual calculations
+when the traditional methods are not justified.
+A good example of this is provided by the
+problem of electronic conduction in strong
+magnetic field.4Y This will be treated in a
+forthcoming paper.
+
+(5.14)
+
+§6. Symmetry Relations
+
+We note here some symmetry properties of
+the response and relaxation functions and those
+of the admittance. Let us consider for con-
+venience the relaxtion function defined by Eq.
+(3.11), for which we have the theorem:
+
+Theorem 4. The relaxation function Oza(t)
+has the following properties;
+
+1) @za(t) és real (6.1)
+
+===== page-12-psm3.txt =====
+; ___. J Phys. Soc, Jpn.
+Downloaded from journals,jps,jp by Univ of California, San Diego (UCSD) on 10/30/19
+
+1957)
+
+2) Dgs(—b) =O.1z(h) (6.2)
+
+3) reciprocity law: if a static magnetic
+field His present, the reversal of the
+direction of H results in
+
+Dest, H)=E4620n4(—t, —H)
+=€4€;0.42(t, —H) (6.3)
+
+where &4 or € is +1 or —1 according to the
+quantity A or B is even or odd with respect
+to the reversal of time.
+
+The proof is simple. The complex con-
+jugate of @z4(2) is calculated as follows,
+
+Dxa(t)= i, Tr pB(t) A(éha)da
+= \ Tr pB(t—iha) Adi
+0
+= \' Tr pB(t—ih(B—A)) Add
+0
+
+B
+=| Tr pAB(t+iht)dh=Ona(d) .
+0
+
+The transformation from the second to the
+third line is simply the change of integration
+variable from 2 to B—2.
+
+Similarly, we may proceed as
+
+B
+Dna o-| Tr pAB(—t-+iha)da
+0
+B
+-| Tr pA(t—iha) Bada
+0
+
+= \, Tr pBA(t+iha)dl=Op.ld).
+0
+
+Eq. (6.3) follows from the fact that the
+simultaneous reversal of ¢ and H changes the
+q-representation of the Hamiltonian and the
+wave function to their complex conjugates.
+A corollary of the theorem is the symmetry
+of other functions such as ¢24(4)=—Qzu (2).
+This is clear and so is omitted here.
+
+The second corollary is the symmetry of
+admittance. We write down here the sym-
+metry of the quantity defined by
+
+onal) = \. Oa (t) et dt (6.4)
+0
+for which we have
+Re oz4(@)= Re oz4(—o), (6.5)
+Im oza(o)=—Imozas(—o), (6.6)
+Oxs(@, —H)=E4€xo42(0, A). (6.7)
+
+Eq. (6.7) is the well-known Onsager’s rela-
+tion.) The derivation here made is very
+simple.
+
+Statistical-Mechanical Theory of Irreversible Processes. I
+
+581
+
+As examples, we note the symmetry of
+magnetic susceptibility tensor and that of the
+conductivity tensor. The susceptibility tensor
+has the symmetry
+
+Re yu(w, H)= Re xu.(—o, H)
+
+=Re XLylo, —H) ?
+=Imy..(0, -—H). (6.8)
+
+For the conductivity tensor we have the same
+relations
+
+Re op, H)= Re on,(—a, A)
+
+= Re Oy (@, —H) ’
+Im ono, H)=—Im op(—o, A)
+
+Thus, for the change w to —a, the real part
+is even while the imaginary part is odd.
+For the reversal of H, the symmetric part is
+even and the antisymmetric part is odd.
+
+Fluctuation-Dissipation Theorems
+
+§ 7.
+
+We have shown in §4 that the response and
+relaxation functions can be expressed by cor-
+relation functions. Thus the admittance can
+also be expressed in terms of correlation
+functions. This is rather trivial for classical
+cases, but in quantum mechanics it becomes
+rather complicated. The relation between
+the admittance and the Fourier components
+correlation functions is usually called the
+fluctuation-dissipation theorem. Thus our
+aim here is to give this theorem in its com-
+plete form.
+
+We treat as a typical example the case of
+electric conduction. Let us rewrite Eq. (5.11)
+in terms of the Fourier component of re-
+sponse function ¢yy (2), i.e.,
+
+Foloy= 9 \"
+
+uy (£) e~*” dé. (7.1)
+Eq. (5.11) is transformed as
+
+Guo) = |. buy (t) eo" df
+0
+
+= \, at\" du’ SFurv(w’) gie’t-tot
+0 oO
+
+= rfuloyeiy tO da’ . (7.2)
+
+Thus we obtain at once
+
+Re o'n,(o)= afin (= 5 { fio) + fou )
+
+===== page-13-psm3.txt =====
+. J. Phys. Soc. Jon.
+Downloaded from journals,jps,jp by Univ of California, San Diego (UCSD) on 10/30/19
+
+582
+
+Im o%ys(0)= Fi twhoy= Ff fo (o)— fon (o)}
+
+(7.3)
+Im 6p, (@)= \" Flo) do’
+
+—0co —-@
+Re o%u,(0) =i" Lek) day , (7.4)
+
+where the superscript s or @ means the sym-
+metric or the anti-symmetric part of the
+tensor. By the theorem 4 one has the sym-
+metry
+
+fay (0) = fon (@) 5 (7.5)
+
+which shows /f*ny(w) is real while f%,(w) is
+purely imaginary. Eqs. (7.3) and (7.4) give the
+well-known Kramers-Kronig relation. Note
+that it holds for each of the symmetric and
+antisymmetric parts separately.
+Now let us introduce the correlation func-
+tion of current components,
+Vuy Q=Tr ol jr 0) ju}, (7.6)
+
+which describes the correlation of spontaneous
+current fluctuating in equilibrium. We can
+show the following theorem:
+
+Theorem 5. The conductivity tensor oy.(w)
+ts connected with correlation function of cur-
+rent components, (7.6), by the following re-
+lations :
+
+Ee) Re 6u(@) = 295 n(@)
+= \. W*y,(t)cos wt dt (7.7a)
+0
+
+E(w) Im I wl(o=—9" wh)
+= —\PPl sin wtdt (7.7b)
+0
+
+V5, (t= J, Boo) Re o°,,(w) cos wt dw
+- (7.8)
+We, (t)=— : [Bow Im o%m(w) sin wt do ,
+(7.8b)
+
+and
+
+Ime'n(o)=|
+
+SL Fw) a5
+-o Epo’) | wo
+
+= -2" r(c) coswrds |" Ws, (t) sin ot dt
+0 T
+
+-2{" r(c)sin ord: "Py (t) cos wt dt
+0 0
+(7.9a)
+
+Ryogo KUBO
+
+(Vol. 12,
+
+j \_. Es(w’) w’—o
+
+Re awfo)=— 5)" Cay
+
+= 2” I'(t)cos wrdt a (2) cos wt dt
+0 T
+
+-2\" P(c)sin wrdr
+
+0
+
+\ ¥%,, (2) sin wt dt
+0
+
+(7.9b)
+Ws yy (t)= 2 (tm 5% 4,(w) Re Alo, t) do
+
+(7.10a)
+V4,,(t)= “Re o%yy(o) Im Ae, #) do ,
+(7.10)
+where the kernel A(w, t) is defined by
+Alo, ae te Ep(we. (7.11)
+
+These expressions reduce, in classical limit,
+to
+
+Re Su) = \, Puy (2) cos wt dt
+0
+
+Im o(0)=— [ov ()sinwtdt (7.12)
+0
+
+First we note that the symmetry of &y,(é)
+is the same as that we have for ¢y,(Z)
+(Theorem 4). Eqs. (7.7) and the first parts
+of (7.9a) and (7.9b) are obvious from Eq. (4.8).
+Eq. (7.8a, b) is simply the inverse of Eq.
+(7.7a, b). We need some calculation to derive
+(7.9) and (7.10) but the details are omitted
+here. Only we note for the convenience of
+reference that the function (7.11) can be
+transformed to
+
+Re A(w, t)=—Eg(w) sin wf-sign ¢
+1 & (mx)? exp (—2nz|t|/Bh)
+(27)? + (Bho)?/4
+
+(7.13a)
+
++—
+
+TB n=1
+
+Im A(a, 2)= Eg (w) cos wt- sign t
+1 &, (mm/2) Bhw exp (—2nz|t\/Bh) _.
+EB (nm t(Bhayi4 SBE
+(7.13b)
+An useful corollary of the theorem is the
+expression of static conductivity cyy(0). We
+have the formulae;
+
+py o=8\ Vs ,,(t) dt=? \" W(t) dt
+0 —o
+
+2
+(7.14)
+6% ny o=alr (r) de\" Ww (t) dt
+=2\" Y(t) \ ‘Tie de. (7.15)
+
+===== page-14-psm3.txt =====
+J. Phys. Soc. Jon.
+Downloaded from journals,jps,jp by Univ of California, San Diego (UCSD) on 10/30/19
+
+1957)
+
+Thus the symmetric part of the static con-
+ductivity is calculated either as the integra-
+tion of the response function or as that of
+the correlation function. The situation is
+more complicated for the antisymmetric part.
+If one wishes to use the correlation function
+instead of the response function, one has to
+be careful about a quantum effect which
+appears as I(r) in Eq. (7.15).
+
+Another remark is that, even at finite fre-
+quencies, the symmetric part is easily obtain-
+ed if the correlation function is known. This
+is, of particular interest, for instance, in the
+case of magnetic problem”. For a linearly
+polarized radiation, the absorption is deter-
+mined by the imaginary part of susceptibility
+tensor, for which we have from Eq. (5.4)
+
+2x W) =—Im Awa
+
+<{Mz(0)M2(t)}) cos wt dt .
+
+(7.16)
+The corresponding expression for conduction
+is (7.7a) itself, i.e.,
+1
+aBslay \__<TAOIOD 08 wt
+(7.17)
+The last equation is the well-known Niquist’s
+theorem’. If the fluctuating current is ex-
+panded into the Fourier components, Eq. (7.17)
+reduces to
+
+—E, ( ta
+
+Cuz (w)=
+
+x(w)|? >. (7.18)
+
+§8. Sum Rules
+
+It is interesting that the exact expressions
+of admittance derived in the above give
+proof of certain general laws. The simplest
+example of this is the well-known sum-rule of
+oscillator strength.. This is generalized in the
+following way.
+
+We consider the expression (6.4),
+which we obtain
+
+al. ona(o) do =2 \, Dna (t)0(2) dt=Wn4(0)-
+_ (8.1)
+
+from
+
+and .
+
+@n4(0) (8.2)
+
+lim #@ ¢624(@)=
+
+@—»00
+
+by Abel’s theorem if the left hand side does
+exist.
+
+Let us now apply this for electric conduc-
+tion. By Eq. (5.10) one can write
+
+Statistical-Mechanical Theory of Irreversible Processes. I
+
+583
+
+dm)= - yt 0 [= Civ, D1; inl |
+
+(8.3)
+If the Hamiltonian & has the general form
+
+A being the vector potential we have the
+commutation rule
+
+[2105 dn] = 015 Bn (8.4)
+which gives
+N 9,2 2
+bu(0)= en Ouy= a (8.5)
+
+where 7 means the species of charge carriers,
+m, being the number of carriers of 7-th kind.
+
+Eq. (8.3) is derived from Eq. (5.10) by
+changing the order in the trace operation.
+One might doubt whether this is justfied or
+not, pointing out that the operators 2, may
+be singular if one uses the Born-Karman
+boundary conditions. As a matter of fact
+this will not affect the validity of the proof,
+because the commutators are actually regular
+operators. It might be worth while to see
+what one has in classical case. Classically
+we may proceed as (see Eq. (2.22a))
+
+$uy(€)= lars, Si et aiy) Ses dyuld)
+
+= —far py tig Dy Gj Gil)
+
+=\ar FTDeaes- sy. (8.6)
+
+0
+e;. Diy
+
+Thus we have
+<4, 9 :
+b= \arF ES eotsgy | du 2 Aulr)}
+
+=\ar f Der | mi buy (8.7)
+This is exactly the same as Eq. (8.5). This
+does not prove directly the validity of (8.3),
+but will be enough to make it convincing.
+As as proof one may introduce a suitable
+potential to avoid the difficulty of singular
+operators wy, and make it vanish if one
+wants.
+Thus we have proved the sum rule
+
+€2,.Ty.
+
+“l Re on(o)do= = "buy (8.8)
+
+Myr
+
+and
+
+===== page-15-psm3.txt =====
+J. Phys. Soc. Jon.
+Downloaded from journals,jps,jp by Univ of California, San Diego (UCSD) on 10/30/19
+
+584 Ryogo Kuso (Vol. 12,
+i a e, 2 1(*
+lim o Im oyy=— 3 Oy (8.9) — Im 672,(@) odw
+@—>00 r r T )J-2
+: . : : Ne? FT,
+which hold for any system irrespective of =lim 076%2y(@)=— >. (8.16)
+@—>00 r MyC
+
+the interaction of particles, the temperature,
+the statistics and even in the presence of
+magnetic field. This is the most general
+form of the sum rule.
+
+For a system of electrons, Eqs. (8.8) and
+(8.9) are written as
+
+2 \ Re 6% uy(w) daa Buy (8.10)
+Jo m
+en
+Im o°y(@)> ———-Buy (w-00). (8.11)
+mo
+
+Here we should remember that is the true
+mass of electrons. The integration of o(w)
+has to be carried over all range of frequencies.
+
+If one considers electrons in a crystal and
+confines himself to the electrons in a particular
+
+band neglecting interband transitions, the
+sum rule has to be modified to
+2 \; Re o°x,(w) dw
+Jo
+=—lim ow Im o%py ()
+= Tr {0-0E(p)/OP,Opu} . (8.12)
+
+This holds if the electron system is described
+by the Hamiltonian
+
+A = , E (pb)+V(%, + ++ 1) (8.13)
+
+where £(p) is the energy of an electron with
+the crystal moments p. Also one has to
+omit the interband elements of the potential
+V. The theorem (8.12) is wider- than that
+usually given in text books only for the
+oscillator strength connecting one-electron
+states.
+
+Another interesting result is obtained from
+the second expression of (3.5) when applied
+to conduction problem. This give
+
+al. {iou() 0— buy (0)}do
+
+= —lim | Opy(w) Fe} = buy (0)
+
+(8.14)
+The tensor
+
+bu = Tr 0 Lu Fl (8.15)
+
+is antisymmetric.
+written as
+
+Therefore Eq. (8.14) is re-
+
+Both sides of this equation are identically
+zero unless the system is in a magnetic field
+(or rotating, in which case e,H./m,c must be
+replaced by the angular frequency of the
+rotation). This is seen from the fact that the
+
+velocity of charged particles
+
+field is
+_~1/, 2
+am C cA )
+
+and the commutation rule is now
+
+[vz, vy] = — Cis fe .
+mc t
+
+in magnetic
+
+(8.17)
+This gives
++ Tr 0 (Je, Jul =i mer? H.m;2c , (8.18)
+
+which is the last expression in Eq. (8.16).
+In particular, for electrons we have
+
+ay Im 6%u,(@)wdo = —lim w?o%yy()
+0 @—>00
+
+ne®
+
+i (8.19)
+This is another type of sum-rule which holds
+quite generally, but is not usually remarked.
+Eq. (8.19) may also be written as
+
+ne®
+3 Im CR JelX 1 ull) =—
+(8.20)
+for a system of 2 electrons.
+
+Similar arguments can also be made for
+tensors of other kinds. For instance, the
+magnetic susceptibility tensor satisfies the
+rules,
+
+- | Im x'n(0)  =2,,(0), (8.21)
+TT ju @
+lim Re y°ny(w)=0, (8.22)
+1 0
+| Re x2n(w) dw
+T J—co
+
+=—lim oIm  wlo)= Tr o[M,, M,].
+
+(8.23)
+The relation (8.21) is well-known. This states
+that the properly weighted integration of
+absorption intensity for linearly polarized
+radiation is equal to the static susceptibility.
+The third relation, (8.23), requires more at-
+
+===== page-16-psm3.txt =====
+J. Phys. Soc. Jon.
+Downloaded from journals,jps,jp by Univ of California, San Diego (UCSD) on 10/30/19
+
+1957)
+
+tention.
+If M, is written as
+
+Mu= x rilin ,
+
+where J is the angular momentum associated
+with the magnetic moment, we have
+
+> [M., MyJ=—Sir2 hi.
+Therefore Eq. (8.23) can be written as
+
+1 \ Re xay(0) deo
+2 Jo
+
+=—lim oIm Layo) =->) relie= — 77M:
+(8.24)
+
+where M,, means the magnetization due to
+v-th component in the system.
+
+For circularly polarized radiation, the rate
+of energy absorption per unit volume is
+
+Q = EMH on —X yz + vA ” coat + wy
+
+Af, being the amplitude of the magnetic field
+of radiation. Thus, Re%%z,(w) is related to
+the absorption intensity of circular waves.
+The total integration of the absorption in-
+tensity is directly connected with the gyro-
+magnetic ratio y. This may not. be of much
+value if 7 can be measured accurately by
+sharp resonance. But one has to remember
+that (8.24) is generally valid even in the pre-
+sence of strong interaction between magnetic
+moments. Thus the effects related to the ab-
+sorption of circular wave may be used for
+the determination of 7, for instance, for elec-
+tronic magnetic moments in ferromagnets or
+paramagnets. This sort of experiments may
+be considered to corresponds in a sense to
+those of gyromagnetic effects.
+
+§ 9. Einstein Relations
+
+We note here that the expression of con-
+ductivity given by Eq. (5.12) or (7.14) is the
+most general form of Einstein relation, which
+connects the conductivity or the mobility with
+the diffusion constant.
+
+To see this, let us take the simplest ex-
+ample of charged particles which are moving
+independently. By Eq. (7.14), the conducti-
+vity is
+
+w= ar, < v4(0) v4(d) > de ,
+
+if we regard the system to be classical. If
+
+(9.1)
+
+Statistical-Mechanical Theory of Irreversible Processes. I
+
+isi
+ive)
+on
+
+we admit
+lim (dy (0)Op(2)> =(0 Xd =0
+
+we can transform the right hand side of Eq.
+(9.1) as
+
+\, (v,(O)uu(e)> dé
+0
+. 1 (7(7 , /
+=lim ye |, \ (y(t vu(t)> dé dé
+Stim < (w(D)—2.0)) (aul T)—w4(0)) >
+T-00 2T
+=Dyy . (9.2)
+where Duy is the diffusion constant defined by
+the third expression of Eq. (9.2). Eqs. (9.2)
+and (9.1) give at once
+py =O2MDyy/ RT (9.3)
+
+which is the well known Einstein relation.
+For a system of interacting particles, the
+exact form of Einstein relation is
+
+Orny => e?An? Dyuy[kT
+
+22 On
+~e Dov /( on ),
+
+where Duy is the diffusion constant in iso-
+
+(9.4a)
+(9.4b)
+
+thermal conditions, 4? the average fluctua-
+tion of particle density, and s the chemical
+potential of the particle. This relation gives,
+for the diffusion constant,
+
+Ou ° B .
+Diy =( ) { at\ Tr pl(—th)LAt)da
+On T So 0
+
+-( en ) ; \". dt Tr phi} (9.5)
+
+where
+= Dy Viv
+a
+
+is the total particle flow per unit volume.
+Eq. (9.5) can be used for the calculation of
+diffusion constant in gases and also condens-
+ed phases. This will be discussed further in
+a forthcoming paper.
+
+It might be worth while to note that Eq.
+(9.4) indicates at once how the factor 1/kT
+appearing in the expression of electric con-
+ductivity, Eq. (7.14) cancels out for degenerate
+
+Fermi particles. In this case, 4”? is propor-
+tional to T, or in other words (0u/On)7 is a
+constant of the order of “/”, “ty being the
+Fermi-level at the absolute zero.
+
+Acknowledgements
+The author wishes to express appreciation
+
+===== page-17-psm3.txt =====
+586
+
+. J. Phys. Soc. Jon.
+Downloaded from journals,jps,jp by Univ of California, San Diego (UCSD) on 10/30/19
+
+Ryogo KuBOo
+
+to Dr. N. Hashitsume and other members of
+our research group at University of Tokyo
+
+for valuable discussions.
+
+This study was
+
+financed by the Scientific Research Fund of
+the Ministry of Education.
+
+1)
+
+2)
+
+3)
+
+4)
+5)
+
+6)
+2)
+
+8)
+
+References
+
+J. Prigogine: Proceedings of the International
+Conference on Electron Transport in Metals
+and Solids, Canadian J. Physics, 34, Nol2A
+(1956) 1236; L. Van Hove: Physica 21 (1955)
+517, 22 (1956) 343.
+
+See for instance, S. R. de Groot, Thermo-
+
+dynamics of Irreversible Processes, North
+Holland Pub. Co. 1952.
+See for instance, R. T. Cox, Statistical
+
+Mechanisc of Irreversible Change.
+
+J. G. Kirkwood: J. Chem. Phys. 14 (1946) 180.
+H. B. Callen and T., A. Welton: Phys. Rev.
+83 (1951) 34.
+H. Takahasi:
+439.
+
+R. Kubo and K. Tomita:
+9 (1954) 888.
+H. Nakano:
+
+J. Phys. Soc. Japan 7 (1952)
+J. Phys. Soc. Japan
+
+Prog. Theor. Phys. 15 (1956) 77,
+
+9)
+
+10)
+11)
+12)
+13)
+14)
+
+15)
+
+16)
+
+(Vol. 12,
+
+Busseiron-Kenkyu (in Japanese) 84 (1955) 25,
+88 (1955) 53.
+
+The preliminary reports by the author; R.
+Kubo: Proceedings of the International Conf.
+on Electron Transport in Metals and Solids.
+Canadian J. Phys. 34 Nol2A (1956) 1274,
+Kagaku (in Japanese) 27 (1957) 58, Busseiron-
+Kenkyu (in Japanese) 89 (1955) 79, R. Kubo
+and M. Yokota: ibid. 89 (1955), 99, R. Kubo,
+N. Hashitsume and M. Yokota: ibid. 91 (1955)
+32.
+
+H. Mori: J. Phys. Soc. Japan 11 (1956) 1029.
+Reported by R. Kubo at the Conference on
+Physics of Magnetic Phenomena, Moskow,
+1956 May.
+
+See for instance, G. Placzek: Handbuch der
+Radiologie, Bd VI, Teil ii, p. 211.
+
+A. I. Khintchin: Mathematical Foundations of
+Statistical Mechanics.
+
+J. Kirkwood: J. Chem. Phys. 7 (1939) 911,
+H. Frohlich: Theory of Dielectrics, 1949.
+L. Onsager: Phys. Rev. 37 (1931) 405, 38
+
+(1931) 2265.
+H. B. G. Casimir:
+343.
+
+H. Nyquist:
+
+Rev. Mod. Phys. 17 (1945)
+
+Phys. Rev. 32 (1928) 110.

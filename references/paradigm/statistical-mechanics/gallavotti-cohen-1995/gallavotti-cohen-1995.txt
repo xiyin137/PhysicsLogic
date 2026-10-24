@@ -1,0 +1,304 @@
+VOLUME 74, NUMBER 14                      PH YS ICAL REVIEW                    LETTERS                                     3 APRIL 1995
+
+
+                     Dynamical Ensembles in Nonequilibrium                         Statistical Mechanics
+                                               G. Gallavotti'   and E. G. D. Cohen
+                          'Dipartimento  di Fisica, Universita di Roma,   I.
+                                                                        a Sapienza, 00185 Roma, ItaIy
+                                     2The Rockefeller University, New York, New York l002l
+                                                   (Received 2 November        1994)
+                 Ruelle's principle for turbulence leading to what is usually called the Sinai-Ruelle-Bowen (SRB)
+             distribution is applied to the statistical mechanics of many particle systems in nonequilibrium    stationary
+             states. A specific prediction, obtained without the need to construct explicitly the SRB itself, is shown
+             to be in agreement with a recent computer experiment on a strongly sheared fluid. This presents the
+             first test of the principle on a many particle system far from equilibrium.  A possible application to quid
+             mechanics is also discussed.
+
+             PACS numbers: 47.52.+j, 05.45.+b, 05.70.Ln, 47.70.—n
+
+    In his treatment of strange attractors Ruelle introduced,         stationary state, driven by an external shear rate y =
+as a principle (R): the time averages of observables, on             Bu„/6y ("forcing"), where u is the horizontal local
+motions with initial data randomly sampled with the Liou-            velocity u = iyy (and I is the x axis unit vector, y is the y
+ville distribution p, o, are described by a stationary proba-        ordinate from the baricenter) and coupled to a thermostat.
+bility distribution p, obtained by attributing a .suitable           The equations of motion are the SLLOD equations [11,12]
+probability density to the surface elements of the unsta
+ble manifolds of the points in phase space [I]. In hyper-               q, = p, /m     + iyyj,       pj = Fj      I'Ypyj      ~pj   ~    (1)
+bolic systems this leads, as a theorem, to identifying p, with        where j = 1, . . . , W labels the W quid particles with mass
+the Sinai-Ruelle-Bowen (SRB) distribution on the attractor            m; p~/m is the peculiar velocity of particle           j,
+                                                                                                                            i.e. , its
+[1]. (R) was based on important previous results [2 —6].              velocity with respect to the local IIuid velocity u(q, ) =
+    The unstable manifolds are quite difficult to obtain: It          iyy, ; p, is the peculiar momentum relative to the bari-
+has been questioned whether (R) has any predictive value              center; and F, is the interparticle force on particle         j,
+                                                                                                                                  due
+when it cannot be a priori proved [7]. It is implicit,                to a purely repulsive pair potential p(r), where r is the
+we think, in Ruelle's ideas that the principle should be              interparticle distance (e.g. , an inverse power potential).
+applied by assuming suitable properties making (R) valid              If x = (p~ pzqI . qz) denotes the phase of the sys-
+and then retain the consequences concerning the large                 tem, the variable a is defined by requiring the internal
+scale (in time and size) behavior. A similar situation
+arises in statistical mechanics where the equilibrium
+                                                                      energy Ho(x) =     g,   pj/2m + 4(q&. . . qz) to be a con-
+                                                                      stant of motion, where C&(q~. . . qz) = g;», p(~q; —q, ~)
+statistics is accepted on the basis of the ergodic principle          and a can be easily computed [10]. The model is stud-
+(usually called hypothesis) and one derives the "heat                 ied in [10,12, 13] with periodic (Lees-Edwards) boundary
+theorem" (second law) and the thermodynamic properties.               conditions, which we replace here by simpler ones: hori-
+Analogous consequences, which would turn (R) into a                   zontally periodic boundary conditions and vertically elas-
+tool for predictions, proved difficult to find in the case            tic wall rellections [14].
+of turbulence.       But recently [8] have shown that (R)                For a dynamical description of this system one can
+does imply macroscopic consequences, e.g. , the Einstein              suppose that the total (peculiar) momentum P~~ and the
+relation for the diffusion and conductivity coefficients in           center of mass position X~~ in the shear direction vanish.
+systems similar to ours in the linear regime where (R) can            If the observations are made in discrete time by observing
+even be proven for a single particle system.                          subsequent particle collisions, then, with the constant
+    In this Letter we present consequences of a different             energy, the system can be described in a phase space C
+nature that can be derived from (R) and subjected to                  of 4N —4 dimensions. The Liouville distribution can
+experimental      tests, particularly for non-small forcing,          be projected on C giving a distribution p, o (to which
+without having to compute rather difficult dynamical                  we refer with the same name), but p, „ is stationary only
+quantities like Lyapunov exponents as in [8] and without              for y = 0. The evolution will be a map S related to
+the need to compute, even approximately, p, [9].                      the solution operator t        S, x of (1) and to the time
+    Although our considerations appear to be quite general,           t(x) elapsing between a timing event x E C and the
+this Letter is written with the theoretical interpretation of         next: Sx = S,~„~x. The phase space volume variation
+a numerical experiment in mind: the entropy production                rate, which is also the entropy production rate for this
+fluctuations in a shearing many particle fIuid in a nonequi-          system [8, 15], is the divergence of the right-hand side
+librium stationary state far from equilibrium [10].                   (rhs) of Eq. (1) and equals (2N —2)o. , with cr close
+    We first define the model of the shearing fluid we treat.         to o. , in fact, one finds, after a brief computation, o- =
+The two-dimensional shearing Quid is in a nonequilibrium              n + y g~ p, ~pyj/(N —1) gl p~ = n + yO(N '). The
+
+2694                0031-9007/95/74(14) /2694(4) $06.00                   1995 The American Physical Society
+VOLUME 74, NUMBER       14              PH YS ICAL REVIEW               LETTERS                                               3 APRIL 1995
+
+average entropy production rate is (2N —2) (cr), where           of C with suitable small sets E called "parallelograms,                "
+the brackets denote a (forward) time average over an             naturally related to the stable and unstable manifolds
+infinite time.                                                   (with their "axes" parallel to the stable and to the
+    The many particle statistical mechanical system in           unstable manifolds); see [3,4] for a complete description.
+Eq. (1) exhibits the following features: (A) Dissipation:        A property that always holds is the time invariance of
+    )
+(a.) 0 [16]; (B) time reversal invariance: the map
+               ~                                      ~
+                                                                 the MP: If    S   is a MP also the partition SS obtained
+i (x, y, p„p~)      (x, —y, —p„p~) is such that if t      x(t)   by evolving in time the elements of                      S
+                                                                                                                    is such. A
+is a solution of (1), so is i(x( —t)) [10,11].                   key property of MP is that the partition obtained by
+    We note that (A) implies the existence of an invari-         considering the intersections of all the tiles of two MP
+ant set A, which we will call the attractor, of 0 Liouville      is still a MP. Hence, given a MP                S,
+                                                                                                            one can construct
+probability (if y 4 0) but probability 1 with respect to the     other much finer ones: A typical method is to consider
+asymptotic statistics p, of the motions with random initial                         S
+                                                                 the partitions S~ and to define the partition ST obtained
+data (with the Liouville distribution), so that p, (A) = 1.      by intersecting all the tiles of all the partitions SqX' with
+Property (B) implies a direct relation between the sta-
+tistical properties of the forward (t  ~     ~) and backward
+                                                                       ( (
+                                                                 —T q T. The parallelograms of the finer partitions
+                                                                 may become as small as desired by taking T large (by
+(t      —~) motions, although described in general by dif-       the hyperbolicity).     The description of the statistics p,
+ferent statistics, e.g. , they have the same set of Lyapunov     of the Liouville distribution, in terms of the family of finer
+exponents.                                                       partitions XT, associated with X, is done as follows: (1)
+    To apply Ruelle' s principle in the spirit discussed         Given two times ~ and T, let E, be the parallelograms of
+above, we assume that, in view of the particle collisions,       'ET labeled by    j, and let x, be a point in E, (arbitrarily
+the behavior on A is as if A were hyperbolic.           There                                                         ,
+                                                                 fixed); define a probability distribution p, r by attributing
+may well be corrections to this: proceeding by ignoring          to each E, E ST a weight:
+such possibilities is our interpretation of (R). In practice
+                                                                                                             —
+this means that we suppose that the corrections become                          A. , (x, ) =                A i (Sk
+negligible as N    ~    ~ [17]. The strongest form of the                                      I   = —~/2
+hyperbolicity assumption is as follows. (C) (a) at every         where A, (x) is the absolute value of the determinant of
+point x of C one can define stable and unstable manifolds        the Jacobian matrix of S as a map of W„" to Ws, so
+W„', W„" dense in C, transversal, and covariant (i.e. , they
+                                                                 that the weight A„(x~) is the inverse of the expansion
+form an angle bounded away from 0, ~ when they cross
+                                                                 coefficient of the map S' evaluated at S '/ x, , i.e. , at
+and SW»P = Ws„,   P
+                      P = u, s). (b) The tangent planes to       the initial point of a motion spending half of the time
+W» vary continuously        with x. (c) Line elements at x are   "before" reaching x, and half "after.                "
+                                                                                                               For later use
+uniformly reduced in length by a factor at least Ce
+                                                                 we define corresponding quantities associated with the
+under the action of S" if tangent to W, , or under the action
+of S " if tangent to W„", for n  )    0 with C, A)   0. (d) If
+                                                                 stable manifold, denoted by A, (x) and A, (x). (2) After
+                                                                 normalization the above weights define a distribution p,
+                                                                                                                          ,
+the sign of n is changed, corresponding properties hold
+                                                                 by requiring that the average of any (smooth) function G
+with expansions replacing contractions.
+
+
+                                                                                                              ',
+                                                                 with respect to the distribution p, T will be
+    Such a system has been considered in [2] (Anosov
+system) and it can be shown that it admits a distribu-                                          P, A, , (x, )G(xi)
+tion p, describing the statistics of random data chosen                       p,   , r(dx)G(x) = ' A„,(x, ) .                          (3)
+initially with the Liouville distribution and that p, veri-                                                 g,
+fies (R), being uniquely determined by the property stated       (3) Consider the limit as ~, T             ~
+                                                                                                          ~, with T      ~ fast  ~
+in (R) [18].                                                     enough compared to ~, so that in each parallelogram the
+   We note that (B) and (C) imply that there are 2N —2           weights in Eq. (3) have a small relative variation.
+positive Lyapunov exponents for S (S ') and that W„"                It follows then from Sinai's work [2] and from [3,4]
+(W„') have the symmetry       property W„' = i W,    "„Fur-.     that the limit exists and is the statistics p, of the Liouville
+thermore, A (and iA) are dense in C, although we                 distribution [22] and the p, does indeed verify (R). The E,
+anticipate, from the pairing property in [12] and the            may be interpreted as the dynamicalstates        of [10],. The
+expected smoothness of the Lyapunov spectrum [21], that            ,
+                                                                 p, T in Eq. (3) plays the role of the finite volume Gibbs
+the Kaplan-Yorke fractal dimension of A, Ref. [6], is            distributions in statistical mechanics.
+y20(N) smaller than the dimension of C (i.e. , "dimen-              We now turn to the numerical experiment in [10]:
+sional reduction" occurs).                                       (i) The main results concern properties of the entropy
+   Most results derived from (C) really come from the            production over a generic time interval 7 to, during which
+fact that (C) implies the existence of Markov partitions         the trajectory moves between S / x and S / x, if to is the
+(MP), which permit us to give a rather simple description        average time interval between two successive collisions
+of the distribution p, [the SRB, see Eq. (3) below], upon        [23] (x is the middle point of this trajectory segment).
+which all our deductions are based. The MP are tilings     S     The entropy production         is defined here, following
+
+
+                                                                                                                                     2695
+VOLUME 74, NUMBER         14            PHYSICAL REVIEW LETTERS                                                         3 ApkrL 1995
+
+[15], by tp   g,    t2 (2N
+                            —2) o. (Si x). It will be con-         as
+venient to rewrite the latter expression           by setting
+(2N —2)rtp(o) (x) = (2N —2)rtp(o. )a, (x), where (o.),
+                                                                               .            .
+                                                                          Ze , (., )=, A. (x, )        XE,a, (x )=p A       (x J)
+denotes the time average of the entropy production rate                                      ,
+                                                                          QEJ, ~, (x, )= p A, (x, )    ZE. , &, (x )=& As, 7 (xj)
+     over the above time interval 7. to. This defines a
+Iluctuation variable a, (x) with (forward) average equal to           Then the ratios between corresponding terms in Eq. (5)
+1 [because the infinite time average of (o.), is the above         are equal to +, (x, ) =    —A„,(x, )A, (x, ). This is almost
+                                                                                                            ,
+defined (o-); see (A)]. The exponential        +,  (x) of the      +, (xt)   =
+                                                                             — e"  ("~)(2~ 2)( '"', which is
+                                                                                                                j  independent     [be-
+entropy production is the reciprocal of the phase space            cause a, (x, ) = p]. In fact, the latter is the reciprocal of
+contraction itself. (ii) For such an observable, which is          the determinant of the Jacobian matrix of 5, i.e. , the re-
+strongly ~ dependent, it may be doubtful to use p, T to            ciprocal of the total phase space volume variation, while
+estimate the probabilities relative to p, , even if 7. , T are     F, (x, ) is only the reciprocal of the product of the varia-
+very large [24]. However, it is possible to prove, if (C)          tions of two surface elements tangent to the stable and to
+
+                                        j, +,                                                                                +
+holds ([22]), that not only the average of       but even the      the unstable manifold in x, . Hence F, (x) and              (x) dif-
+                                           '
+
+probabilities of the various values of       can be computed       fer by a factor related to the angles between the mani-
+by using p, r of Eq. (3). The error on the probability             folds at S 't2x and at S't2x. But assumption (C) im-
+attributed to each individual E, would then consist of a           plies transversality of their intersections, so that the ratio
+factor bounded, above and below, by a ~-independent                between +, (x) and F, (x) is bounded away from 0 and
+positive constant.                                                  +~ by (x, r)-independent constants. Therefore the ratio
+    In the computer experiment [10] one measures the en-           Fq (4) is eq. ual to e"(          '"', as well as to that found in
+tropy production In+, (x), as seen on a stretch of time            [10], up to a factor bounded above and below by a (r, p)-
+7 short compared      to the experiment duration T, repeat-        independent constant, i.e. , to leading order as ~          ~ ~.
+edly T/r times (see also [13]). This amounts to study-                We note that this result can be considered as a large
+ing the p, distribution of the fluctuation a, (x) in (i). The      deviation result (both in N and tpr): Its peculiarity is
+main experimental result corresponds in the present con-           the linearity in p. On general grounds one might ex-
+text to the computation of the logarithm of the ratio of           pect that the deviations of [1/(2N —2)tpr]1n+, (x), or of
+the probability that a, (x) = p to that of a, (x) = —p.            p, from its average value 1 have a probability density
+The result, Fig. 2 of [10], is that this quantity as a func-
+tion of p is a precise straight line with slope     2Nrtp(o).      vr(p) expressible in terms of some "free energy" function
+                                                                   g(p) as 7r(p) = e &(")'". Here g(p) describes the multi-
+for 7. large.
+    We now use the very formal expression of p, defined
+via Eq. (3) to study some statistical properties of
+and compare the result with [10]. We argue that the
+                                                       +,
+ratio of the probability of a, (x) E [p, p + dp] to that
+                                                           (x)     bution e &(t')
+                                                                      —
+                                                                   g( p)     =
+                                                                                   "—
+                                                                               [I/rtp]
+                                                                                      :
+                                                                   fractal nature of the observable +, : A "nonmultifractal"
+                                                                   distribution would correspond to a delta function distri-
+                                                                                           B(p — 1). Noting that e(p) =
+                                                                                         ln7r(p)/7r(    p)  is an   —
+                                                                                                                    odd
+                                                                   p, we expect e(p) = c(o.) (p + s3p + sqp + . . ), with
+                                                                                                                           —g(p)—
+                                                                                                                         function    of
+of a, (x) ~ [—p, —p + dp] is, using the notations and              c ~ 0 and s, 4 0, since there is no reason, a priori, to
+the approximation to p, in Eq. (3),                                expect a "simple" (i.e. , with linear odd part) multifractal
+                                                                   [25]. Thus p linearity (i e , si =      —0) .is. a key test of the
+                      g, , („) A„,(x, )                            theory and a quite unexpected result from the latter view-
+                        .
+                      g, („)= „A, , (x))
+                                                             (4)
+                                                                   point. Recall, however, that, as noted in remark (ii) after
+                                                                   Eq. (3), the exponent (2N —2)tpr(o)p is correct u. p to
+We evaluate Eq. (4) by establishing a one to one corre-            terms of O(1) in r (i.e. , deviations at small p must be ex-
+spondence between addends in the. numerator and in the             pected). This shows that Ruelle's principle can indeed be
+denominator, aiming at showing that corresponding (i.e. ,          tested on many particle systems in statistical mechanics
+with the same    j)   addends have a constant ratio which          and in fact is in agreement with the computer results ob-
+will, therefore, be the value of the ratio in Eq. (4). This        tained in [10]. The same theory would also apply to other
+is made possible by the time reversal symmetry which               models like the ones in [8] or in the time reversible case
+is the extra information we have with respect to [2—4).            in [27] for which, to date, no corresponding experimental
+In fact, the time reversal symmetry (B) can be shown               results exist [28,29].
+to imply that, with S, iS is also a MP. Since the in-                 A similar test might even apply to fluid dynamics, for
+tersections of MP are still MP, we can assume that S,              which (R) was originally devised.             In fact, the above
+hence also ST, will be time reversal symmetric, i.e. , that        linear multifractality      [of the odd part of g(p)] might
+for each  j   there is a j' such that i Ej = E, . By using         be observable in the high turbulence regime in fluid
+the identities S '(S'x) = x and S '(iS x) = ix (time               mechanics at least in numerical experiments for models
+reversal) and iW„' = W „, one can deduce, with A, (x)    ,         in which no friction acts in the inertial range. The fluid is
+defined after Eq. (2): a, (x) = —a, (ix) and A„,(ix) =             then described in the inertial range by the reversible Euler
+A, , (x) '. The ratio Eq. (4) can therefore be rewritten           equations, while the dissipation below the Kolmogorov
+
+2696
+VOLUME 74, NUMBER 14                      PH YS ICAL REVIEW                 LETTERS                                      3 APRir 1995
+
+scale can be modeled by a Gaussian thermostat, thus                      can be seen from the fact that they imply (R) above
+making the equations describing the system analogous to                  [2,4], and (hence) the ergodic hypothesis if y = 0 [2, 19].
+Eq. (I) (see also [29,30]).                                              The density in C could be replaced by the requirement
+   We are grateful to J. L. Lebowitz, G. L. Eyink, and                   of density in A alone; this would be more general
+Y. Sinai for explaining their work [8,27] and for impor-                 without affecting our conclusions. Furthermore, our main
+                                                                         conclusions could still be reached under far weaker
+tant comments.     E. G. D. C. acknowledges support from
+                                                                         assumptions, as we think that the consequences of (C)
+DOE Grant No. DE-FG02-88-ER13847, and G. G ac-                           relevant for our analysis naturally follow in the frame of
+knowledges partial financial support from Rutgers Uni-                   the theory of singular hyperbolic systems of [20].
+versity, Rockefeller University, and CNR-GNFM.                      [19] Y. Sinai, Russ. Math. Surv. 25, 137 (1970).
+                                                                    [20] Y. Pesin, Erg. The. Dyn. Sys. 12, 123 (1992).
+                                                                    [21] R. Livi, A. Politi, and S. Ruffo, J. Phys. A 19, 2033
+ [1] D. Ruelle, Ann. N. Y. Acad. Sci. 357, 1 (1980).                     (1986).
+ [2] Y. Sinai, Lectures in Ergodic Theory (Princeton Univer-        [22] G. Gallavotti,   Lectures at the school "Numerical Meth-
+     sity, Princeton, 1977); Funct. An. Appl. 2, 61 (1968); ibid         ods and Applications,    "   Granada, Spain, September 1994
+     2, 245 (1968).                                                      [mp are@math. utexas. edu, ¹94-333].
+ [3] R. Bowen, Am. J. Math. 92, 725 (1970).                         [23] We identify this with the actual time interval between
+ [4] D. Ruelle, Am. J. Math. 98, 619 (1976).                             them, neglecting its Iluctuations (which could be easily
+ [5] D. Ruelle, Chaotic Evolution and Strange Attractors,                taken into account leading to the same end result).
+     edited by S. Isola and Lezioni Lincee (Cambridge Uni-          [24] This is just as in the Ising model where one cannot
+     versity Press, Cambridge, 1989).                                    compute correctly the thermodynamic limit average of the
+ [6] J. Eckmann and D. Ruelle, Rev. Mod. Phys. 57, 617                   magnetization (or the average of any extensive quantity)
+     (1985).                                                             for a finite volume ~ be using the finite volume Gibbs
+ [7] (R) cannot be proved   in general. Motion hyperbolicity is          distribution with the same volume r (without incurring
+     usually unknown.                                                    large, size dependent, errors). One must use a larger
+ [8] N. I. Chernov, G. L. Eyink, J. L. Lebowitz, and Y. Sinai,           volume    0»    7, except in one dimension where it is
+     Commun. Math. Phys. 154, 569 (1993).                                well known [4] that the probability distribution of the
+ [9] A task possible in the N = 1 case as is considered in [8]           magnetization would be off "only" by a factor bounded
+     but essentially beyond our capabilities in slightly more            above and below for each spin configuration                 by a
+     general systems, certainly in the nonlinear regime.                 ~-independent     constant. Our case is very similar, as
+[10] D. J. Evans, E. G. D. Cohen, and G. P. Morriss, Phys. Rev.          follows from the thermodynamic formalism [2,4] (see [22]
+     Lett. 71, 2401 (1993).                                              for a treatment in the frame of the present problem).
+[11] D. J. Evans   and   G. P. Morriss,   Statistical   Mechanics   [25] Recall, Ref. [26], that an observable G, has a multifrac-
+     of Nonequilibrium Fluids (Academic Press, New York,                 tal behavior if z(P) = lim,           r ' ln J p, (dx)G, (x)~ is
+     1990).
+[12] D. J. Evans, E. G. D. Cohen, and G. P. Morriss, Phys. Rev.
+                                                                         not linear in P      )    0. If the probability for lnG, (x)
+                                                                         E [p, p + dp]r is denoted e t ~'dp, then z(P) =
+     A 42, 5990 (1990).                                                  —min ~[/(p) —P p] and a trivial case arises when
+[13] S. Sarman, D. J. Evans, and G. P. Morriss, Phys. Rev.               j(p) has a sharp maximum at some po, so that z(P) =
+     A 45, 2233 (1992); D. Evans and D. Searles (to be                   ppP + const. In our case one experimentally                  sees
+     published).                                                         the tail of g( p); hence our p, is, not surprisingly,           a
+[14] Modeled by a strong wall repulsion.                                 multifractal (i.e. , it has a continuum of time scales).
+[15] H. A. Posh and W. G. Hoover, Phys. Rev. A 38, 473              [26] U. Frisch and G. Parisi, in Turbulence and Predictability,
+     (1988); in Molecular Liquids: New Perspectives, edited              edited by M. Ghil, R. Benzi, and G. Parisi (North Holland,
+     by J. Teixeira-Dias (Kluwer Academic, Dordrecht, 1992).             Amsterdam, 1985), p. 84.
+[16] Positivity rests on numerical evidence [12].                   [27] N. I. Chernov and J. L. Lebowitz (to be published).
+[17] This is usually also assumed in dealing with the ergodic       [28] G. Gallavotti, J. Stat. Phys. [mp are@math. utexas. edu,
+     hypothesis,    or more generally with principles which              ¹94-66].
+     cannot be assumed to be independent from the basic laws             G. Gallavotti and E. G. D. Cohen, J. Stat. Phys. (to be
+     of motion.                                                          published).
+[18] The assumptions (C) may just be too strong and/or              [30] Zhen-Su She and E. Jackson, Phys. Rev. Lett. 70, 1255
+     difficult to verify for the model in Eq. (I). Their strength        (1993).
+
+
+
+
+                                                                                                                                    2697
+

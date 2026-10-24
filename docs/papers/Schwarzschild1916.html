@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Schwarzschild's 1916 exterior point-mass solution.">
+  <title>On the Gravitational Field of a Point Mass — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 151</span></div>
+      <p class="kicker">Formal reconstruction · exterior point-mass conditions, unit-Jacobian polar variables, reduced vacuum equations, exact integration, continuity and uniqueness, finite approximations, Mercury motion, circular orbits, and conditional molecular analogy</p>
+      <h1>On the Gravitational Field of a Point Mass According to Einstein’s Theory</h1>
+      <p class="subtitle">An exact exterior vacuum construction and its orbital consequences—without importing a black-hole or event-horizon interpretation</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> K. Schwarzschild</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Schwarzschild1916</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">For the vacuum exterior of a static point mass at the origin, impose vanishing time–space cross terms, spherical symmetry, asymptotic Minkowski behavior, and the determinant condition. A unit-Jacobian transformation to polar variables preserves the field-equation form and supports a polar metric ansatz. Supplied connection, reduction, and exact-integration calculations produce a coefficient family, fix its scale, link its two constants by exact continuity, place the discontinuity at the origin, select an exact line element, and establish uniqueness among admissible metrics. A finite-order approximation may satisfy the retained conditions while leaving the constants apparently independent; it therefore does not prove exact uniqueness. From the exact metric, a supplied geodesic calculation gives the motion and orbit equations, matches Einstein’s perihelion equation, and imports the Mercury result. The exact solution, orbit equation, and Einstein agreement yield the exact radial substitution; its order-twelve correction supports the practical adequacy of Einstein’s approximation. Specializing the exact orbit equation to circular motion yields an exact frequency law, unobservable deviation down to the solar surface, a finite limiting angular frequency, and a solar-mass scale of 10,000 per second. Possible molecular relevance consumes that finite limit but remains conditional on an analogous force law and an author expectation.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">7 routes · 39 semantic claims · 39 sourced steps · 9 deferred calculations · 1 imported Mercury result · 9 controlled-approximation steps · 2 author-expectation steps · 1 interpretive conclusion · 2 shared framework adapters · 10 formal countermodels · 6 source-dependency audits · 5 inherited-status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal argument begins with the exterior point-mass problem and a coordinate choice. The selected metric is static and spherically symmetric, has no time–space cross terms, approaches the Minkowski metric, and obeys a determinant condition in Cartesian coordinates. A deferred unit-Jacobian polar construction preserves the vacuum-equation form; a separate deferred calculation derives the connection, reduces the field equations, and retains the determinant equation. These are inputs to—not consequences of—the exact integration.</p>
+        <p>The integration route supplies a two-constant coefficient family. Boundary behavior fixes the scale, while exact continuity links the constants, makes their relation visible, and places the discontinuity at the point source. The selected metric is physical, dynamically relevant, governed by the field equation, source-dependent, vacuum outside the point mass, and unique under the stated conditions. Its exact line element is now retained as the literal p. 194 equation (14): the areal-radius substitution and four diagonal metric coefficients are value-level paper-local propositions. A parallel route explains why finite-order agreement does not establish uniqueness: truncation can leave the constants apparently independent even when exact continuity removes the freedom.</p>
+        <p>The remaining routes are downstream. A free test worldline and deferred geodesic calculation yield first integrals, the orbit equation, agreement with Einstein’s equation, and the imported Mercury perihelion result. The p. 195 first integrals and reciprocal-radius equation are now retained as value-level equations (15)–(18), with the regular exterior divisions and <code>x = 1/R</code> domain explicit. A controlled radial comparison makes Einstein’s approximation practically adequate. Exact circular motion yields a finite small-radius frequency limit and a solar-mass estimate. The final molecular remark is not a prediction of actual molecular physics; it is conditional on an analogous force law. The Lean file contains no black-hole or event-horizon claim.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every premise, number, dependency, and qualifier below comes only from <code>Schwarzschild1916.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Equation (14)'s areal-radius substitution and diagonal coefficients are encoded directly from the original p. 194 scan; equations (15)–(18)'s equatorial first integrals and reciprocal-radius orbit equation are encoded directly from the original p. 195 scan. The reduced differential equations, connection components, circular frequency law, and numerical estimates remain abstract proposition-valued calculations. Each nonempty source step recovers its declared premises through <code>ClaimsHold</code>; route certificates establish predecessor availability only. This edition therefore does not insert familiar modern formulas or certificate-derived physics.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#problem">2 · Problem and coordinates</a>
+      <a href="#exact-solution">3 · Exact solution</a>
+      <a href="#approximation">4 · Exact versus finite</a>
+      <a href="#orbit">5 · Orbit and Mercury</a>
+      <a href="#practical-circular">6 · Practical and circular</a>
+      <a href="#molecular">7 · Conditional analogy</a>
+      <a href="#shared">8 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The exact solution is the main conclusion; six further routes audit its meaning and consequences</h2></div>
+        <p class="lead dropcap">The source graph names the exact point-mass solution—not a later physical interpretation—as its main conclusion. The independent problem-and-coordinate route feeds exact integration. From that exact result branch the finite-approximation audit and orbital motion. Orbital motion then supports a practical Mercury approximation and exact circular motion; the circular finite-limit result supports only a conditional molecular expectation.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>1 · Problem and coordinates</strong><span>point-mass exterior · symmetry and boundary conditions · unit-Jacobian polar variables · reduced vacuum equations</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node conclusion"><strong>2 · Exact integration and selection</strong><span>coefficient family · linked constants · visible continuity relation · equation (14) line element · uniqueness</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ two branches</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node warning"><strong>3 · Exact versus finite approximation</strong><span>finite-order conditions · apparent independent constants · no exact uniqueness proof</span></div></div>
+            <div class="route-branch"><div class="route-node mode"><strong>4 · Orbital motion</strong><span>free worldline · equations (15)–(18) · Einstein agreement · imported Mercury result</span></div><div class="route-arrow" aria-hidden="true">↓</div><div class="route-columns"><div class="route-node entropy"><strong>5 · Practical Mercury comparison</strong><span>exact radial substitution · inverse-power order 12 · controlled adequacy</span></div><div class="route-node extension"><strong>6 · Exact circular orbits</strong><span>frequency law · solar-surface estimate · finite limit · 10,000 s⁻¹ scale</span></div></div><div class="route-arrow" aria-hidden="true">circular finite limit ↓</div><div class="route-node warning"><strong>7 · Molecular expectation</strong><span>analogous force law assumed · possible relevance only conditionally</span></div></div>
+          </div>
+          <figcaption id="route-caption">Figure 1. Seven source-mapped routes. The approximation route is an audit of what truncation cannot prove; the molecular route is an expectation, not another exact consequence of the metric.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Coordinates and field equations</td><td><span class="status deferred">two deferred calculations</span></td><td>Unit Jacobian, polar ansatz, connection, reduction, and determinant equation are supplied.</td></tr>
+          <tr><td>Reduced equations to exact metric</td><td><span class="status paper-derivation">deferred integration + checked composition</span></td><td>Uniqueness is only among admissible metrics under the stated conditions.</td></tr>
+          <tr><td>Finite approximation to uniqueness assessment</td><td><span class="status approximation">controlled approximation + deferred comparison</span></td><td>Finite-order satisfaction does not identify the exact metric.</td></tr>
+          <tr><td>Exact metric to Mercury</td><td><span class="status deferred">geodesic calculation</span> <span class="status paper-derivation">+ imported result</span></td><td>Equations (15)–(18) are retained before the orbit equation is checked to match Einstein’s; the perihelion result is transported.</td></tr>
+          <tr><td>Exact radial substitution to practical adequacy</td><td><span class="status approximation">controlled approximation</span></td><td>The adequacy judgment is specific to the Mercury calculation.</td></tr>
+          <tr><td>Circular law to solar estimates</td><td><span class="status approximation">exact law + controlled estimates</span></td><td>Unobservability and the numerical scale are evidential estimates.</td></tr>
+          <tr><td>Finite limit to molecular relevance</td><td><span class="status expectation">author expectation</span> <span class="status interpretation">+ interpretation</span></td><td>Requires an analogous molecular force law.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="problem">
+        <div class="section-head"><span class="section-number">02</span><h2>The problem is an exterior vacuum field with explicit geometric and boundary conditions</h2></div>
+        <p class="lead">The selected situation contains a point mass at the origin and only its exterior; matter is absent there. The metric is static, has vanishing time–space cross terms, is spherically symmetric, approaches Minkowski behavior, and satisfies the determinant condition in the selected Cartesian coordinates.</p>
+
+        <div class="equation" id="eq-conditions">
+          point mass at origin + exterior vacuum
+          + static metric + g<sub>0i</sub> = 0
+          + spherical symmetry + asymptotic Minkowski behavior
+          + determinant condition
+          → point-mass problem conditions.
+          <span class="condition"><code>PointMassProblemConditions</code>; academy pp. 189–190</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The polar construction is separate. Its coordinate map has unit Jacobian, transforms the selected Cartesian variables to polar variables, preserves the vacuum-equation form, and supports the polar metric ansatz. A further supplied calculation obtains the connection from variation, reduces the vacuum equations in those coordinates, and includes the determinant equation in the reduced system.</p>
+
+        <div class="equation conclusion" id="eq-reduction">
+          unit-Jacobian polar map + preserved vacuum form + polar ansatz
+          + calculated connection
+          → reduced vacuum-equation system including determinant equation.
+          <span class="condition"><code>VolumePreservingPolarConstruction</code> · <code>ReducedFieldEquationCalculation</code>; both calculation inputs remain explicit</span>
+          <span class="eqno">(2)</span>
+        </div>
+      </section>
+
+      <section id="exact-solution">
+        <div class="section-head"><span class="section-number">03</span><h2>Boundary behavior and exact continuity remove the apparent second freedom</h2></div>
+        <p class="lead">The imported integration solves the reduced system with a coefficient family. It fixes the family’s scale from the boundary condition, links the first and second integration constants, makes that exact relation visible, places the discontinuity at the origin, selects the metric from the family, and returns the exact point-mass solution.</p>
+
+        <p>The source map records Schwarzschild’s constant relation as ρ = α³. The primary semantics deliberately abstracts this as <code>continuityLinksConstants</code>; what matters logically is that continuity relates rather than leaves the two constants independent.</p>
+
+        <div class="equation conclusion" id="eq-exact">
+          problem conditions + polar construction + field reduction
+          + exact integration
+          <br>
+          → coefficient family solves reduced equations
+          + boundary scale fixed + ρ = α³ by continuity
+          + discontinuity at origin
+          → selected exact line element unique among admissible metrics.
+          <span class="condition"><code>boundary_and_continuity_yield_unique_exact_solution</code> · <code>ExactPointMassSolutionAt</code></span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-line-element">
+          R = (r<sup>3</sup> + alpha<sup>3</sup>)<sup>1/3</sup>,
+          <br>
+          ds<sup>2</sup> = (1 - alpha/R)dt<sup>2</sup>
+          - dR<sup>2</sup>/(1 - alpha/R)
+          - R<sup>2</sup>(dtheta<sup>2</sup> + sin<sup>2</sup>(theta)dphi<sup>2</sup>).
+          <span class="condition"><code>equationFourteenArealRadiusValueAt</code> · <code>equationFourteenTimeCoefficientValue</code> · <code>EquationFourteenLineElementFormulaAt</code>; original academy p. 194 equation (14)</span>
+          <span class="eqno">(3a)</span>
+        </div>
+
+        <p><code>exact_point_mass_solution_retains_equation_fourteen_line_element</code> projects this formula from <code>ExactPointMassSolutionAt</code>, while <code>exact_integration_retains_equation_fourteen_line_element</code> shows the imported integration exposes it after the problem, coordinate, and reduced-equation premises are supplied. The established solution also says the metric is physical and dynamically relevant, is not fixed independently of the source, is governed by the field equation, and satisfies the vacuum equation in the matter-free exterior. <code>exact_solution_retains_paper_derivation_status</code> confirms that the conclusion depends both on a deferred integration and on the paper’s subsequent logical composition.</p>
+      </section>
+
+      <section id="approximation">
+        <div class="section-head"><span class="section-number">04</span><h2>A finite approximation can satisfy the problem without proving the exact metric unique</h2></div>
+        <p class="lead">The finite approximation is allowed to satisfy the stated conditions to its retained order while leaving the two integration constants apparently independent. The exact continuity relation is nevertheless visible in the exact route. A supplied comparison calculation then negates the claim that the finite approximation establishes a unique solution.</p>
+
+        <div class="equation conclusion" id="eq-nonuniqueness">
+          finite-order satisfaction + apparently independent constants
+          + exact continuity relation + comparison calculation
+          <br>
+          → finite approximation does not establish exact uniqueness.
+          <span class="condition"><code>finite_approximation_does_not_establish_exact_uniqueness</code> · <code>ApproximationUniquenessAssessment</code></span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>The formal countermodel <code>named_exact_line_element_does_not_supply_equation_fourteen_formula</code> retains four selected coefficients and a positive areal radius while assigning the wrong equation-(14) time coefficient. Separately, <code>finite_order_agreement_does_not_identify_an_exact_metric</code> exhibits two candidate metrics with the same finite-order coefficient but distinct continuity constants, matching Schwarzschild's observation that approximation does not reveal the exact relation. The source-map audit <code>approximation_route_retains_exact_uniqueness_limitation</code> preserves the exact continuity step, controlled approximations, and deferred comparison behind this negative result.</p>
+      </section>
+
+      <section id="orbit">
+        <div class="section-head"><span class="section-number">05</span><h2>The exact line element supplies the motion route, but Mercury remains an imported result</h2></div>
+        <p class="lead">For the selected exact point-mass solution and a selected free test worldline, the source-sensitive orbital calculation supplies satisfaction of the metric’s motion equation, three first integrals, a derived orbit equation, agreement with the equation used by Einstein, and recovery of the Mercury perihelion anomaly.</p>
+
+        <div class="equation conclusion" id="eq-equatorial-orbit">
+          (1 − alpha/R)(dt/ds)<sup>2</sup>
+          − (dR/ds)<sup>2</sup>/(1 − alpha/R)
+          − R<sup>2</sup>(dphi/ds)<sup>2</sup> = h,
+          <br>
+          R<sup>2</sup>dphi/ds = c,
+          &nbsp;&nbsp;(1 − alpha/R)dt/ds = 1,
+          <br>
+          x = 1/R,
+          &nbsp;&nbsp;(dx/dphi)<sup>2</sup> =
+          (1 − h)/c<sup>2</sup> + (h alpha/c<sup>2</sup>)x
+          − x<sup>2</sup> + alpha x<sup>3</sup>.
+          <span class="condition"><code>EquatorialOrbitFormulaReadout</code> · <code>EquationFifteenAt</code> · <code>EquationSixteenAt</code> · <code>EquationSeventeenAt</code> · <code>EquationEighteenAt</code>; original academy p. 195 equations (15)–(18)</span>
+          <span class="eqno">(5a)</span>
+        </div>
+
+        <p><code>source_formula_retains_equations_fifteen_through_eighteen</code> exposes all four printed relations, <code>reciprocal_areal_radius_is_positive</code> checks the regular positive-radius domain consequence, and <code>exact_orbital_calculation_retains_equations_fifteen_through_eighteen</code> binds the readout to the exact metric, selected worldline, derived orbit equation, and situation. The countermodel <code>named_exact_orbit_equation_does_not_supply_equations_fifteen_through_eighteen</code> stays in the regular exterior domain while falsifying equation (18), so an orbit label cannot replace the printed formulas.</p>
+
+        <div class="equation conclusion" id="eq-orbit">
+          exact point-mass solution + free worldline + geodesic calculation
+          <br>
+          → metric motion equation + three first integrals + exact orbit equation
+          → Einstein orbit-equation agreement
+          → Mercury perihelion result transported unchanged.
+          <span class="condition"><code>ExactOrbitalGeodesicCalculation</code> · <code>exact_solution_and_exact_orbital_calculation_yield_motion_orbit_and_mercury</code>; the last step has <code>importedResult</code> status</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p><code>mercury_result_depends_on_exact_solution_route</code> audits all three indispensable ingredients: the exact solution, the supplied orbital calculation, and the imported-result justification.</p>
+      </section>
+
+      <section id="practical-circular">
+        <div class="section-head"><span class="section-number">06</span><h2>Exact radial and circular calculations support two differently qualified consequences</h2></div>
+
+        <h3>Practical adequacy for Mercury</h3>
+        <p>The exact radial variable is derived from the exact solution, exact orbit equation, and agreement with Einstein’s equation. A deferred numerical calculation then returns the inverse-power order-twelve radial difference, and a separate controlled assessment turns that tiny correction into the practical-adequacy judgment.</p>
+
+        <div class="equation" id="eq-practical">
+          exact solution + exact orbit equation + Einstein agreement
+          + radial-substitution calculation
+          <br>
+          → exact radial substitution
+          → order-12 Mercury correction
+          → Einstein approximation practically adequate for Mercury.
+          <span class="condition"><code>exact_solution_and_orbit_yield_radial_substitution</code> · <code>exact_radial_substitution_yields_mercury_correction</code> · <code>mercury_correction_justifies_practical_approximation</code></span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <h3>Exact circular frequency law</h3>
+        <p>For a circular orbit, a separate calculation specializes the already derived exact orbit equation and obtains the exact frequency law. Independent contracts then use that law for the solar-surface estimate and finite limit, and use the finite limit for the solar-mass scale of 10,000 per second.</p>
+
+        <div class="equation conclusion" id="eq-circular">
+          exact orbit equation + circular orbit + circular calculation
+          <br>
+          → exact frequency law
+          → solar-surface deviation unobservable
+          + finite small-radius angular-frequency limit
+          → solar-mass limiting scale = 10,000 s<sup>−1</sup>.
+          <span class="condition"><code>exact_orbit_yields_circular_frequency_law</code> · <code>circular_frequency_law_yields_finite_limit</code> · <code>finite_limit_yields_solar_mass_frequency_scale</code></span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p><code>practical_adequacy_retains_controlled_approximation_status</code> keeps the practical conclusion tied to the deferred calculation and controlled estimate.</p>
+      </section>
+
+      <section id="molecular">
+        <div class="section-head"><span class="section-number">07</span><h2>Molecular relevance is conditional twice over</h2></div>
+        <p class="lead">The final route first extracts the certified finite-frequency limit, then separately supposes that molecular forces obey a law analogous to the derived circular frequency law and retains Schwarzschild’s conditional expectation. Lean derives possible molecular relevance only from all three inputs.</p>
+
+        <div class="equation conclusion" id="eq-molecular">
+          finite circular-frequency limit
+          + analogous molecular force law
+          + author expects the finite limit to matter under that analogy
+          <br>
+          → molecular-scale effect may be relevant.
+          <span class="condition"><code>analogous_molecular_force_law_would_make_limit_relevant</code> · expectation and interpretive inference, not established molecular physics</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p><code>molecular_relevance_remains_an_author_expectation</code> prevents the conditional remark from being upgraded into a prediction.</p>
+      </section>
+
+      <section id="shared">
+        <div class="section-head"><span class="section-number">08</span><h2>Two narrow shared adapters preserve the exact solution and its dynamics</h2></div>
+        <p class="lead">The first adapter selects the point source, exterior vacuum, and volume-preserving polar construction as its physical setup. Reduced equations and exact integration remain paper-local calculations; their outputs supply vacuum satisfaction, the exact line element, asymptotic reference, and exterior continuity scope. The four shared output certificates are siblings rather than a forced chronology: asymptotic behavior comes from Schwarzschild's original problem conditions, while continuity and the exact line element come from the integration.</p>
+
+        <div class="equation" id="eq-shared-solution">
+          paper-local conditions + coordinates + reduction + exact integration
+          → shared exact exterior-vacuum route applicable
+          → established direct nonvacuous solution
+          → theory/world-grounded exterior solution.
+          <span class="condition"><code>exact_integration_makes_shared_exterior_solution_route_applicable</code> · <code>exact_integration_establishes_shared_exterior_vacuum_solution</code> · <code>exact_integration_exhibits_nonvacuous_shared_exterior_vacuum_solution</code> · <code>exact_integration_establishes_grounded_shared_exterior_solution</code></span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>The model and its interpretation are audited by <code>exact_exterior_vacuum_metric_model_retains_paper_semantics</code>, <code>paper_setup_realizes_shared_selected_exterior_vacuum_setup</code>, <code>exact_integration_exhibits_nonvacuous_shared_exterior_vacuum_solution</code>, <code>exterior_solution_model_inputs_establish_theory_model_grounding</code>, and <code>grounded_exact_exterior_solution_transfers_every_shared_claim</code>. Grounding consumes only the selected physical setup, not the reduced equations, vacuum verification, line element, asymptotic match, or continuity output. The established result directly requires setup and all four outputs; its implication-valued calculations are reconstructed. <code>exact_integration_realizes_structural_exact_exterior_vacuum_metric_explanation</code> instead executes the applicable route directly into the ordinary structural explanation.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Source-sensitive spherical integration</span><span class="status deduction">Lean checked from four raw source contracts</span></div><p>The paper-specific theorem proves <code>schwarzschildExteriorMetricDerivationObtains</code> for the typed determinant-preserving spherical integration, exact continuity, and point-source derivation. It consumes the original problem conditions, volume-preserving polar construction, reduced field-equation calculation, and exact integration contract, but no established shared solution or ordinary explanation.</p><span class="source-anchor"><code>volume_preserving_spherical_integration_realizes_source_structural_exact_exterior_vacuum_metric_explanation</code> · original academy pp. 189–194</span></div>
+
+        <p>The second adapter is narrower in a different direction: it combines the physical metric, matter-free vacuum equation, free worldline, and motion equation. The exact solution realizes the vacuum-equation bridge; the orbital calculation realizes the motion bridge. It deliberately does not transfer uniqueness, spherical symmetry, the coordinate construction, the explicit orbit formula, or the Mercury result through the shared framework.</p>
+
+        <div class="equation" id="eq-shared-dynamics">
+          exact solution + free worldline + orbital calculation
+          → shared vacuum-metric dynamics applicable
+          → exact selection + direct output-led metric dynamics
+          → theory/model/world-grounded metric dynamics.
+          <span class="condition"><code>exterior_metric_inputs_realize_shared_selected_vacuum_metric_setup</code> · <code>exact_solution_realizes_shared_vacuum_equation_bridge</code> · <code>orbital_calculation_realizes_shared_motion_bridge</code> · <code>exact_solution_and_orbit_make_shared_metric_route_applicable</code> · <code>exact_vacuum_solution_and_orbit_realize_shared_metric_dynamics</code></span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <p><code>vacuum_metric_model_retains_paper_semantics</code>, <code>exterior_metric_model_inputs_establish_theory_model_grounding</code>, <code>exact_vacuum_solution_and_orbit_establish_theory_model_grounded_dynamics</code>, and <code>grounded_exact_metric_dynamics_transfers_every_shared_claim</code> check the corresponding semantic and grounding transfers.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Source-sensitive exact metric and orbit</span><span class="status paper-derivation">original academy pp. 189-195 retained</span></div><p>The typed source relation begins from the exterior point-mass conditions, determinant-preserving polar variables, reduced vacuum equations, and exact integration with continuity, then adds the free orbit calculated from the resulting line element. It reconstructs raw shared applicability before realizing the source-sensitive vacuum-metric explanation, without consuming the established shared endpoint or ordinary explanation.</p><span class="source-anchor"><code>SchwarzschildVacuumMetricDynamicsDerivation.volumePreservingSphericalIntegrationAndMetricSelectedOrbit</code> · <code>schwarzschildVacuumMetricDynamicsDerivationObtains</code> · <code>schwarzschild_vacuum_metric_source_derivation_makes_shared_route_applicable</code> · <code>volume_preserving_spherical_integration_and_metric_selected_orbit_realize_source_structural_vacuum_metric_dynamics_explanation</code></span></div>
+
+        <div class="logic-note"><h3>Historical scope</h3><p>The Lean formalization states explicitly that the paper does not formulate a black-hole or event-horizon interpretation. Neither concept belongs to this article’s logical conclusion.</p></div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Terms linked throughout the article resolve to these paper-local meanings.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-problem" data-concept-definition><h3>Point-mass problem conditions</h3><p>The static, spherically symmetric, asymptotically Minkowskian matter-free exterior with no time–space cross terms and the determinant condition.</p><span class="source-anchor"><code>PointMassProblemConditions</code></span></article>
+          <article class="concept-entry" id="concept-coordinates" data-concept-definition><h3>Volume-preserving polar construction</h3><p>A unit-Jacobian coordinate map preserving the vacuum-equation form and supporting the polar metric ansatz.</p><span class="source-anchor"><code>VolumePreservingPolarConstruction</code></span></article>
+          <article class="concept-entry" id="concept-reduction" data-concept-definition><h3>Reduced field equations</h3><p>The calculated connection, reduced vacuum system, and included determinant equation.</p><span class="source-anchor"><code>ReducedFieldEquationCalculation</code></span></article>
+          <article class="concept-entry" id="concept-integration" data-concept-definition><h3>Exact integration</h3><p>The supplied differential-equation result producing the coefficient family, boundary scale, continuity relation, selected metric, and exact solution.</p><span class="source-anchor"><code>ExactIntegrationCalculation</code></span></article>
+          <article class="concept-entry" id="concept-exact" data-concept-definition><h3>Exact point-mass solution</h3><p>A physical source-dependent exterior vacuum metric retaining equation (14)'s areal-radius substitution and diagonal line-element coefficients, plus uniqueness among admissible metrics.</p><span class="source-anchor"><code>ExactPointMassSolutionAt</code> · <code>EquationFourteenLineElementFormulaAt</code></span></article>
+          <article class="concept-entry" id="concept-continuity" data-concept-definition><h3>Exact continuity relation</h3><p>The relation linking the two integration constants and removing their apparent independent freedom.</p><span class="source-anchor"><code>continuityLinksConstants</code></span></article>
+          <article class="concept-entry" id="concept-finite" data-concept-definition><h3>Finite-approximation limitation</h3><p>A truncated solution may satisfy retained conditions while leaving constants independent and therefore cannot establish exact uniqueness.</p><span class="source-anchor"><code>ApproximationUniquenessAssessment</code></span></article>
+          <article class="concept-entry" id="concept-orbit" data-concept-definition><h3>Orbital geodesic calculation</h3><p>Free motion, value-level equations (15)–(18), the exact orbit equation, comparison with Einstein, and the Mercury consequence.</p><span class="source-anchor"><code>OrbitalGeodesicCalculation</code> · <code>EquatorialOrbitFormulaReadout</code></span></article>
+          <article class="concept-entry" id="concept-mercury" data-concept-definition><h3>Mercury result</h3><p>The anomalous perihelion conclusion transported from agreement with Einstein’s orbit equation; source-map status is imported result.</p><span class="source-anchor"><code>mercuryPerihelionAnomalyRecoveredAt</code></span></article>
+          <article class="concept-entry" id="concept-practical" data-concept-definition><h3>Practical approximation</h3><p>The exact-orbit-derived radial substitution, inverse-power order-twelve correction, and separate controlled adequacy judgment for Mercury.</p><span class="source-anchor"><code>ExactRadialSubstitutionCalculation</code> · <code>PracticalApproximationCalculation</code> · <code>PracticalAdequacyAssessment</code></span></article>
+          <article class="concept-entry" id="concept-circular" data-concept-definition><h3>Exact circular-orbit law</h3><p>The orbit-derived frequency law, separate solar-surface estimate, finite limiting frequency, and solar-mass scale.</p><span class="source-anchor"><code>ExactCircularOrbitCalculation</code> · <code>FiniteAngularFrequencyCalculation</code> · <code>SolarMassLimitingFrequencyCalculation</code></span></article>
+          <article class="concept-entry" id="concept-molecular" data-concept-definition><h3>Conditional molecular analogy</h3><p>Possible molecular relevance only from the certified finite limit, an analogous force law, and the author’s expectation.</p><span class="source-anchor"><code>MolecularAnalogyExpectation</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared exterior-vacuum semantics</h3><p>Two adapters for the integrated exterior solution and physical vacuum-metric dynamics, with direct output-led endpoints and setup-bounded theory/model/world grounding independent of the equation and orbit calculations.</p><span class="source-anchor"><code>selectedExactExteriorVacuumMetricContext</code> · <code>exterior_metric_inputs_realize_shared_selected_vacuum_metric_setup</code></span></article>
+          <article class="concept-entry" id="concept-historical" data-concept-definition><h3>Historical interpretation boundary</h3><p>The formalized paper contains an exterior point-mass metric and does not state a black-hole or event-horizon interpretation.</p><span class="source-anchor"><code>Schwarzschild1916</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route, claim, step, theorem, and status inventory</h2></div>
+        <p>The source map declares seven routes, thirty-nine claims, and thirty-nine sourced steps. Coverage interprets every atom and realizes each route from explicit physical, calculation, approximation, imported-result, expectation, and interpretation hypotheses. Every nonempty result step recovers its exact declared atoms through <code>ClaimsHold</code>; route certificates establish predecessor availability only. The source-sensitive orbital contract explicitly consumes the exact solution and free worldline before equations (15)–(18), motion, orbit, agreement, or Mercury outputs are produced.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route and kind</th><th>Direct dependency</th><th>Outputs</th><th>Profile</th></tr></thead><tbody>
+          <tr><td><code>problemAndCoordinates</code><br><code>exactVacuumReduction</code></td><td>—</td><td>Conditions, coordinates, reduction</td><td><span class="status deferred">physical setup + two deferred calculations</span></td></tr>
+          <tr><td><code>exactSolution</code><br><code>exactIntegrationAndSelection</code></td><td>Problem and coordinates</td><td>Family, constant relation, visibility, solution, equation (14), uniqueness</td><td><span class="status paper-derivation">deferred integration + derivation</span></td></tr>
+          <tr><td><code>approximationUniqueness</code><br><code>exactVersusFiniteApproximation</code></td><td>Exact solution</td><td>Finite premises and nonuniqueness conclusion</td><td><span class="status approximation">controlled approximation + obstruction</span></td></tr>
+          <tr><td><code>orbitalMotion</code><br><code>exactMetricGeodesicCalculation</code></td><td>Exact solution</td><td>Equations (15)–(18), motion, orbit, agreement, Mercury</td><td><span class="status deferred">deferred calculation + imported result</span></td></tr>
+          <tr><td><code>practicalApproximation</code><br><code>controlledPracticalComparison</code></td><td>Orbital motion</td><td>Order-twelve correction and adequacy</td><td><span class="status approximation">deferred calculation + controlled estimate</span></td></tr>
+          <tr><td><code>circularOrbits</code><br><code>exactCircularOrbitCalculation</code></td><td>Orbital motion</td><td>Law, solar estimate, limit, scale</td><td><span class="status paper-derivation">exact calculation + controlled estimates</span></td></tr>
+          <tr><td><code>molecularExpectation</code><br><code>conditionalPhysicalAnalogy</code></td><td>Circular orbits</td><td>Conditional relevance</td><td><span class="status expectation">author expectation + interpretation</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Problem and coordinates · <code>problem_and_coordinates_route_is_semantically_realized</code></summary><div><code>stateProblemConditions</code>, <code>statePolarConstruction</code>, and <code>stateFieldReduction</code> certify the independent route.</div></details>
+        <details><summary>Exact solution · <code>exact_solution_route_is_semantically_realized</code></summary><div><code>stateExactIntegration</code>, <code>deriveCoefficientSolution</code>, <code>deriveConstantRelation</code>, <code>exposeContinuityRelation</code>, and <code>deriveExactSolution</code> each apply the exact integration to the recovered problem, coordinate, and reduction premises; <code>projectEquationFourteenFormula</code> exposes the line-element formula retained by the exact solution, and <code>deriveUniqueness</code> projects the uniqueness already retained by that solution.</div></details>
+        <details><summary>Approximation audit · <code>approximation_uniqueness_route_is_semantically_realized</code></summary><div><code>stateFiniteApproximation</code>, <code>stateIndependentConstants</code>, <code>stateApproximationCalculation</code>, and <code>deriveApproximationNonuniqueness</code> use the exact continuity output.</div></details>
+        <details><summary>Orbital motion · <code>orbital_motion_route_is_semantically_realized</code></summary><div><code>stateFreeWorldline</code> and <code>stateOrbitalCalculation</code> remain independent inputs; <code>retainOrbitFormula</code>, <code>deriveMetricMotion</code>, <code>deriveOrbitEquation</code>, <code>deriveEinsteinAgreement</code>, and <code>deriveMercuryResult</code> each recover the exact solution, free worldline, and <code>ExactOrbitalGeodesicCalculation</code> before applying the paper-local bridge.</div></details>
+        <details><summary>Practical comparison · <code>practical_approximation_route_is_semantically_realized</code></summary><div><code>stateRadialSubstitutionCalculation</code>, <code>deriveRadialSubstitution</code>, <code>statePracticalCalculation</code>, <code>deriveRadialCorrection</code>, <code>statePracticalAssessment</code>, and <code>derivePracticalAdequacy</code> apply the certified exact solution, orbit equation, and Einstein agreement instead of the Mercury result.</div></details>
+        <details><summary>Circular orbits · <code>circular_orbits_route_is_semantically_realized</code></summary><div><code>stateCircularSetup</code>, <code>stateCircularCalculation</code>, <code>deriveFrequencyLaw</code>, <code>stateSolarDeviationCalculation</code>, <code>deriveSolarDeviation</code>, <code>stateFiniteLimitCalculation</code>, <code>deriveFiniteLimit</code>, <code>stateSolarLimitCalculation</code>, and <code>deriveSolarLimitValue</code> apply the certified exact orbit equation and keep each later estimate separate.</div></details>
+        <details><summary>Molecular expectation · <code>molecular_expectation_route_is_semantically_realized</code></summary><div><code>stateMolecularAnalogy</code> and <code>stateMolecularExpectation</code> are independent conditional inputs; <code>deriveMolecularRelevance</code> combines them with the certified finite limit.</div></details>
+
+        <h3>All thirty-nine source-mapped claims</h3>
+        <table><thead><tr><th>Atom</th><th>Paper-local meaning</th><th>Role/status</th></tr></thead><tbody>
+          <tr><td><code>pointMassProblemConditions</code></td><td>Static symmetric asymptotically flat exterior problem</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>volumePreservingPolarConstruction</code></td><td>Unit-Jacobian polar variables and ansatz</td><td>Intermediate · deferred calculation</td></tr>
+          <tr><td><code>reducedFieldEquationCalculation</code></td><td>Connection and reduced vacuum equations</td><td>Intermediate · deferred calculation</td></tr>
+          <tr><td><code>exactIntegrationCalculation</code></td><td>Integrated family, boundary, continuity, metric</td><td>Intermediate · deferred calculation</td></tr>
+          <tr><td><code>coefficientFamilySolvesReducedEquations</code></td><td>Family solves reduced system</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>continuityLinksIntegrationConstants</code></td><td>Exact relation between two constants</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>exactContinuityRelationVisible</code></td><td>Relation exposed only by exact treatment</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>exactPointMassSolution</code></td><td>Exact physical exterior metric</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>equationFourteenLineElementFormula</code></td><td>Areal-radius substitution and four diagonal coefficients of equation (14)</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>uniqueExactPointMassSolution</code></td><td>Uniqueness among admissible metrics</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>finiteApproximationSatisfiesProblem</code></td><td>Conditions satisfied to finite order</td><td>Setup · controlled approximation</td></tr>
+          <tr><td><code>approximationLeavesConstantsIndependent</code></td><td>Apparent independent constants after truncation</td><td>Intermediate · controlled approximation</td></tr>
+          <tr><td><code>approximationUniquenessCalculation</code></td><td>Exact-versus-finite comparison</td><td>Intermediate · deferred calculation</td></tr>
+          <tr><td><code>finiteApproximationDoesNotEstablishUniqueness</code></td><td>Negated exact-uniqueness claim</td><td>Main conclusion · obstruction</td></tr>
+          <tr><td><code>freeTestWorldline</code></td><td>Selected free material point</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>orbitalGeodesicCalculation</code></td><td>Exact-solution-bounded first-integral and orbit calculation</td><td>Intermediate · deferred calculation</td></tr>
+          <tr><td><code>equatorialOrbitSourceFormula</code></td><td>Value-level equations (15)–(18) for the selected equatorial orbit</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>worldlineSatisfiesMetricMotionEquation</code></td><td>Motion in exact metric</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>exactOrbitEquationDerived</code></td><td>Displayed exact orbit equation</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>orbitEquationMatchesEinstein</code></td><td>Agreement with Einstein’s equation</td><td>Evidence · paper derivation</td></tr>
+          <tr><td><code>mercuryPerihelionRecovered</code></td><td>Anomalous perihelion result carried over</td><td>Main conclusion · imported result</td></tr>
+          <tr><td><code>exactRadialSubstitutionCalculation</code></td><td>Exact solution and orbit comparison imply radial replacement</td><td>Intermediate · deferred calculation</td></tr>
+          <tr><td><code>exactRadialSubstitution</code></td><td>Exact radial variable derived and inserted</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>practicalApproximationCalculation</code></td><td>Numerical Mercury comparison</td><td>Intermediate · deferred calculation</td></tr>
+          <tr><td><code>mercuryRadialCorrectionOrder</code></td><td>Inverse-power order twelve</td><td>Evidence · controlled approximation</td></tr>
+          <tr><td><code>practicalAdequacyAssessment</code></td><td>Tiny correction implies practical adequacy</td><td>Intermediate · controlled approximation</td></tr>
+          <tr><td><code>einsteinApproximationPracticallyAdequate</code></td><td>Adequate for Mercury</td><td>Main conclusion · controlled approximation</td></tr>
+          <tr><td><code>circularOrbitSetup</code></td><td>Exact circular motion</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>exactCircularOrbitCalculation</code></td><td>Orbit equation specialized to circular motion</td><td>Intermediate · deferred calculation</td></tr>
+          <tr><td><code>exactCircularFrequencyLaw</code></td><td>Exact Kepler-type circular law</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>solarSurfaceDeviationCalculation</code></td><td>Solar-surface deviation estimate contract</td><td>Intermediate · controlled approximation</td></tr>
+          <tr><td><code>solarSurfaceDeviationUnobservable</code></td><td>Solar-surface deviation estimate</td><td>Evidence · controlled approximation</td></tr>
+          <tr><td><code>finiteAngularFrequencyCalculation</code></td><td>Small-radius limit calculation</td><td>Intermediate · deferred calculation</td></tr>
+          <tr><td><code>finiteAngularFrequencyLimit</code></td><td>Finite small-radius angular-frequency limit</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>solarMassLimitingFrequencyCalculation</code></td><td>Solar-mass scale estimate contract</td><td>Intermediate · controlled approximation</td></tr>
+          <tr><td><code>solarMassLimitingFrequency</code></td><td>10,000 per second solar-mass scale</td><td>Evidence · controlled approximation</td></tr>
+          <tr><td><code>analogousMolecularForceLaw</code></td><td>Supposed analogous force law</td><td>Setup · author expectation</td></tr>
+          <tr><td><code>molecularAnalogyExpectation</code></td><td>Conditional relevance expectation</td><td>Intermediate · author expectation</td></tr>
+          <tr><td><code>molecularScaleRelevance</code></td><td>Possible relevance under the analogy</td><td>Interpretation</td></tr>
+        </tbody></table>
+
+        <p>The corresponding <code>ClaimId</code> values, in the same order, are <code>problemConditions</code>, <code>polarConstruction</code>, <code>fieldReduction</code>, <code>integrationCalculation</code>, <code>coefficientSolution</code>, <code>constantRelation</code>, <code>continuityVisibility</code>, <code>exactSolution</code>, <code>lineElementFormula</code>, <code>uniqueness</code>, <code>finiteApproximation</code>, <code>independentConstants</code>, <code>approximationCalculation</code>, <code>approximationNonuniqueness</code>, <code>freeWorldline</code>, <code>orbitalCalculation</code>, <code>orbitFormula</code>, <code>metricMotion</code>, <code>orbitEquation</code>, <code>einsteinAgreement</code>, <code>mercuryResult</code>, <code>radialSubstitutionCalculation</code>, <code>radialSubstitution</code>, <code>practicalCalculation</code>, <code>radialCorrection</code>, <code>practicalAssessment</code>, <code>practicalAdequacy</code>, <code>circularSetup</code>, <code>circularCalculation</code>, <code>frequencyLaw</code>, <code>solarDeviationCalculation</code>, <code>solarDeviation</code>, <code>finiteLimitCalculation</code>, <code>finiteLimit</code>, <code>solarLimitCalculation</code>, <code>solarLimitValue</code>, <code>molecularAnalogy</code>, <code>molecularExpectation</code>, and <code>molecularRelevance</code>.</p>
+
+        <h3>Primary theorem inventory</h3>
+        <p>The exact construction and first shared adapter are checked by <code>exact_point_mass_solution_retains_equation_fourteen_line_element</code>, <code>exact_integration_retains_equation_fourteen_line_element</code>, <code>boundary_and_continuity_yield_unique_exact_solution</code>, <code>exact_exterior_vacuum_metric_model_retains_paper_semantics</code>, <code>paper_setup_realizes_shared_selected_exterior_vacuum_setup</code>, <code>exact_integration_makes_shared_exterior_solution_route_applicable</code>, <code>exact_integration_establishes_shared_exterior_vacuum_solution</code>, <code>exact_integration_realizes_structural_exact_exterior_vacuum_metric_explanation</code>, <code>volume_preserving_spherical_integration_realizes_source_structural_exact_exterior_vacuum_metric_explanation</code>, <code>exterior_solution_model_inputs_establish_theory_model_grounding</code>, <code>exact_integration_establishes_grounded_shared_exterior_solution</code>, and <code>grounded_exact_exterior_solution_transfers_every_shared_claim</code>. The downstream paper theorems are <code>source_formula_retains_equations_fifteen_through_eighteen</code>, <code>reciprocal_areal_radius_is_positive</code>, <code>exact_orbital_calculation_retains_equations_fifteen_through_eighteen</code>, <code>finite_approximation_does_not_establish_exact_uniqueness</code>, <code>exact_solution_and_exact_orbital_calculation_yield_motion_orbit_and_mercury</code>, <code>exact_solution_yields_orbit_equation_and_mercury_result</code>, <code>exact_solution_and_orbit_yield_radial_substitution</code>, <code>exact_radial_substitution_yields_mercury_correction</code>, <code>mercury_correction_justifies_practical_approximation</code>, <code>exact_radial_substitution_justifies_practical_approximation</code>, <code>exact_orbit_yields_circular_frequency_law</code>, <code>circular_frequency_law_yields_solar_surface_estimate</code>, <code>circular_frequency_law_yields_finite_limit</code>, <code>finite_limit_yields_solar_mass_frequency_scale</code>, <code>exact_metric_yields_circular_orbit_law_and_finite_limit</code>, and <code>analogous_molecular_force_law_would_make_limit_relevant</code>.</p>
+
+        <p>The dynamics adapter is checked by <code>vacuum_metric_model_retains_paper_semantics</code>, <code>exact_solution_realizes_shared_vacuum_equation_bridge</code>, <code>orbital_calculation_realizes_shared_motion_bridge</code>, <code>exact_solution_and_orbit_make_shared_metric_route_applicable</code>, <code>schwarzschild_vacuum_metric_source_derivation_makes_shared_route_applicable</code>, <code>volume_preserving_spherical_integration_and_metric_selected_orbit_realize_source_structural_vacuum_metric_dynamics_explanation</code>, <code>exact_vacuum_solution_and_orbit_realize_shared_metric_dynamics</code>, <code>exact_vacuum_solution_and_orbit_exhibit_nonvacuous_shared_metric_dynamics</code>, <code>exterior_metric_model_inputs_establish_theory_model_grounding</code>, <code>exact_vacuum_solution_and_orbit_establish_theory_model_grounded_dynamics</code>, and <code>grounded_exact_metric_dynamics_transfers_every_shared_claim</code>. The non-implication theorems are <code>named_exact_orbit_equation_does_not_supply_equations_fifteen_through_eighteen</code>, <code>named_exact_line_element_does_not_supply_equation_fourteen_formula</code>, and <code>finite_order_agreement_does_not_identify_an_exact_metric</code>.</p>
+
+        <h3>Source-dependency and inherited-status audits</h3>
+        <p><code>routes_have_exact_predecessor_graph</code> fixes the seven route dependencies. <code>upstream_local_inputs_and_contracts_are_independent_hypotheses</code> keeps problem, integration, finite-order, free-worldline, and orbital contracts premise-free. <code>exact_and_approximation_result_steps_apply_selected_inputs_and_contracts</code> checks exact integration and finite-order application sites; <code>exact_solution_route_exposes_equation_fourteen_formula</code> checks that the p. 194 formula is projected from and exported by the exact-solution route. <code>orbital_result_steps_apply_selected_inputs_and_contracts</code> pins the exact-solution, free-worldline, and orbital-contract inputs of all five orbital outputs, while <code>orbital_route_exposes_equations_fifteen_through_eighteen</code> checks that the p. 195 package is exported. <code>downstream_local_inputs_and_contracts_are_independent_hypotheses</code> and <code>downstream_result_steps_apply_selected_inputs_and_contracts</code> do the same for radial, circular, and molecular routes. <code>downstream_routes_consume_certified_predecessor_outputs</code> checks the exact-solution, orbit-equation, and finite-limit inheritance. <code>exact_solution_retains_paper_derivation_status</code> preserves deferred integration and paper derivation. <code>approximation_route_retains_exact_uniqueness_limitation</code> preserves exact continuity, controlled approximation, and deferred comparison. <code>mercury_result_depends_on_exact_solution_route</code> preserves the exact metric, orbital calculation, and imported-result status. <code>practical_adequacy_retains_controlled_approximation_status</code> preserves deferred calculation and controlled approximation. <code>molecular_relevance_remains_an_author_expectation</code> carries the conditional expectation into the interpretation.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source structure. The dependency guards additionally certify exact predecessor routes, independent upstream and downstream inputs, equation-(14) projection, equations-(15)–(18) projection, exact integration, approximation, orbital, radial, circular, and molecular result-step applications, and certified predecessor-output use. <code>every_source_claim_has_semantics</code> covers all thirty-nine claims. <code>route_semantic_realization_is_exhaustive</code> covers all seven routes. Equations (14)–(18) are value-level; the integrations, circular-frequency calculation, and numerical estimates remain named hypotheses.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>K. Schwarzschild, <em>Über das Gravitationsfeld eines Massenpunktes nach der Einsteinschen Theorie</em> (1916), academy article, pp. 189–196.</p>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (44)</h3><p class="identifier-run"><code>source_formula_retains_equations_fifteen_through_eighteen</code>, <code>reciprocal_areal_radius_is_positive</code>, <code>named_exact_orbit_equation_does_not_supply_equations_fifteen_through_eighteen</code>, <code>vacuum_metric_model_retains_paper_semantics</code>, <code>exact_point_mass_solution_retains_equation_fourteen_line_element</code>, <code>exact_integration_retains_equation_fourteen_line_element</code>, <code>boundary_and_continuity_yield_unique_exact_solution</code>, <code>exact_exterior_vacuum_metric_model_retains_paper_semantics</code>, <code>paper_setup_realizes_shared_selected_exterior_vacuum_setup</code>, <code>exact_integration_makes_shared_exterior_solution_route_applicable</code>, <code>exact_integration_establishes_shared_exterior_vacuum_solution</code>, <code>exact_integration_exhibits_nonvacuous_shared_exterior_vacuum_solution</code>, <code>exact_integration_realizes_structural_exact_exterior_vacuum_metric_explanation</code>, <code>volume_preserving_spherical_integration_realizes_source_structural_exact_exterior_vacuum_metric_explanation</code>, <code>exterior_solution_model_inputs_establish_theory_model_grounding</code>, <code>exact_integration_establishes_grounded_shared_exterior_solution</code>, <code>grounded_exact_exterior_solution_transfers_every_shared_claim</code>, <code>finite_approximation_does_not_establish_exact_uniqueness</code>, <code>exact_solution_and_exact_orbital_calculation_yield_motion_orbit_and_mercury</code>, <code>exact_orbital_calculation_retains_equations_fifteen_through_eighteen</code>, <code>exact_solution_yields_orbit_equation_and_mercury_result</code>, <code>exact_solution_and_orbit_yield_radial_substitution</code>, <code>exact_radial_substitution_yields_mercury_correction</code>, <code>mercury_correction_justifies_practical_approximation</code>, <code>exact_radial_substitution_justifies_practical_approximation</code>, <code>exact_orbit_yields_circular_frequency_law</code>, <code>circular_frequency_law_yields_solar_surface_estimate</code>, <code>circular_frequency_law_yields_finite_limit</code>, <code>finite_limit_yields_solar_mass_frequency_scale</code>, <code>exact_metric_yields_circular_orbit_law_and_finite_limit</code>, <code>analogous_molecular_force_law_would_make_limit_relevant</code>, <code>exact_solution_realizes_shared_vacuum_equation_bridge</code>, <code>orbital_calculation_realizes_shared_motion_bridge</code>, <code>exact_solution_and_orbit_make_shared_metric_route_applicable</code>, <code>schwarzschild_vacuum_metric_source_derivation_makes_shared_route_applicable</code>, <code>volume_preserving_spherical_integration_and_metric_selected_orbit_realize_source_structural_vacuum_metric_dynamics_explanation</code>, <code>exact_vacuum_solution_and_orbit_realize_shared_metric_dynamics</code>, <code>exact_vacuum_solution_and_orbit_exhibit_nonvacuous_shared_metric_dynamics</code>, <code>exterior_metric_inputs_realize_shared_selected_vacuum_metric_setup</code>, <code>exterior_metric_model_inputs_establish_theory_model_grounding</code>, <code>exact_vacuum_solution_and_orbit_establish_theory_model_grounded_dynamics</code>, <code>grounded_exact_metric_dynamics_transfers_every_shared_claim</code>, <code>named_exact_line_element_does_not_supply_equation_fourteen_formula</code>, <code>finite_order_agreement_does_not_identify_an_exact_metric</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (9)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>problem_and_coordinates_route_is_semantically_realized</code>, <code>exact_solution_route_is_semantically_realized</code>, <code>approximation_uniqueness_route_is_semantically_realized</code>, <code>orbital_motion_route_is_semantically_realized</code>, <code>practical_approximation_route_is_semantically_realized</code>, <code>circular_orbits_route_is_semantically_realized</code>, <code>molecular_expectation_route_is_semantically_realized</code>, <code>route_semantic_realization_is_exhaustive</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (17)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>upstream_local_inputs_and_contracts_are_independent_hypotheses</code>, <code>exact_and_approximation_result_steps_apply_selected_inputs_and_contracts</code>, <code>exact_solution_route_exposes_equation_fourteen_formula</code>, <code>orbital_result_steps_apply_selected_inputs_and_contracts</code>, <code>orbital_route_exposes_equations_fifteen_through_eighteen</code>, <code>downstream_local_inputs_and_contracts_are_independent_hypotheses</code>, <code>downstream_result_steps_apply_selected_inputs_and_contracts</code>, <code>downstream_routes_consume_certified_predecessor_outputs</code>, <code>exact_solution_retains_paper_derivation_status</code>, <code>approximation_route_retains_exact_uniqueness_limitation</code>, <code>mercury_result_depends_on_exact_solution_route</code>, <code>practical_adequacy_retains_controlled_approximation_status</code>, <code>molecular_relevance_remains_an_author_expectation</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (39)</h3><p class="identifier-run"><code>pointMassProblemConditions</code>, <code>volumePreservingPolarConstruction</code>, <code>reducedFieldEquationCalculation</code>, <code>exactIntegrationCalculation</code>, <code>coefficientFamilySolvesReducedEquations</code>, <code>continuityLinksIntegrationConstants</code>, <code>exactContinuityRelationVisible</code>, <code>exactPointMassSolution</code>, <code>equationFourteenLineElementFormula</code>, <code>uniqueExactPointMassSolution</code>, <code>finiteApproximationSatisfiesProblem</code>, <code>approximationLeavesConstantsIndependent</code>, <code>approximationUniquenessCalculation</code>, <code>finiteApproximationDoesNotEstablishUniqueness</code>, <code>freeTestWorldline</code>, <code>orbitalGeodesicCalculation</code>, <code>equatorialOrbitSourceFormula</code>, <code>worldlineSatisfiesMetricMotionEquation</code>, <code>exactOrbitEquationDerived</code>, <code>orbitEquationMatchesEinstein</code>, <code>mercuryPerihelionRecovered</code>, <code>exactRadialSubstitutionCalculation</code>, <code>exactRadialSubstitution</code>, <code>practicalApproximationCalculation</code>, <code>mercuryRadialCorrectionOrder</code>, <code>practicalAdequacyAssessment</code>, <code>einsteinApproximationPracticallyAdequate</code>, <code>circularOrbitSetup</code>, <code>exactCircularOrbitCalculation</code>, <code>exactCircularFrequencyLaw</code>, <code>solarSurfaceDeviationCalculation</code>, <code>solarSurfaceDeviationUnobservable</code>, <code>finiteAngularFrequencyCalculation</code>, <code>finiteAngularFrequencyLimit</code>, <code>solarMassLimitingFrequencyCalculation</code>, <code>solarMassLimitingFrequency</code>, <code>analogousMolecularForceLaw</code>, <code>molecularAnalogyExpectation</code>, <code>molecularScaleRelevance</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (39)</h3><p class="identifier-run"><code>problemConditions</code>, <code>polarConstruction</code>, <code>fieldReduction</code>, <code>integrationCalculation</code>, <code>coefficientSolution</code>, <code>constantRelation</code>, <code>continuityVisibility</code>, <code>exactSolution</code>, <code>lineElementFormula</code>, <code>uniqueness</code>, <code>finiteApproximation</code>, <code>independentConstants</code>, <code>approximationCalculation</code>, <code>approximationNonuniqueness</code>, <code>freeWorldline</code>, <code>orbitalCalculation</code>, <code>orbitFormula</code>, <code>metricMotion</code>, <code>orbitEquation</code>, <code>einsteinAgreement</code>, <code>mercuryResult</code>, <code>radialSubstitutionCalculation</code>, <code>radialSubstitution</code>, <code>practicalCalculation</code>, <code>radialCorrection</code>, <code>practicalAssessment</code>, <code>practicalAdequacy</code>, <code>circularSetup</code>, <code>circularCalculation</code>, <code>frequencyLaw</code>, <code>solarDeviationCalculation</code>, <code>solarDeviation</code>, <code>finiteLimitCalculation</code>, <code>finiteLimit</code>, <code>solarLimitCalculation</code>, <code>solarLimitValue</code>, <code>molecularAnalogy</code>, <code>molecularExpectation</code>, <code>molecularRelevance</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (39)</h3><p class="identifier-run"><code>stateProblemConditions</code>, <code>statePolarConstruction</code>, <code>stateFieldReduction</code>, <code>stateExactIntegration</code>, <code>deriveCoefficientSolution</code>, <code>deriveConstantRelation</code>, <code>exposeContinuityRelation</code>, <code>deriveExactSolution</code>, <code>projectEquationFourteenFormula</code>, <code>deriveUniqueness</code>, <code>stateFiniteApproximation</code>, <code>stateIndependentConstants</code>, <code>stateApproximationCalculation</code>, <code>deriveApproximationNonuniqueness</code>, <code>stateFreeWorldline</code>, <code>stateOrbitalCalculation</code>, <code>retainOrbitFormula</code>, <code>deriveMetricMotion</code>, <code>deriveOrbitEquation</code>, <code>deriveEinsteinAgreement</code>, <code>deriveMercuryResult</code>, <code>stateRadialSubstitutionCalculation</code>, <code>deriveRadialSubstitution</code>, <code>statePracticalCalculation</code>, <code>deriveRadialCorrection</code>, <code>statePracticalAssessment</code>, <code>derivePracticalAdequacy</code>, <code>stateCircularSetup</code>, <code>stateCircularCalculation</code>, <code>deriveFrequencyLaw</code>, <code>stateSolarDeviationCalculation</code>, <code>deriveSolarDeviation</code>, <code>stateFiniteLimitCalculation</code>, <code>deriveFiniteLimit</code>, <code>stateSolarLimitCalculation</code>, <code>deriveSolarLimitValue</code>, <code>stateMolecularAnalogy</code>, <code>stateMolecularExpectation</code>, <code>deriveMolecularRelevance</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (7)</h3><p class="identifier-run"><code>problemAndCoordinates</code>, <code>exactSolution</code>, <code>approximationUniqueness</code>, <code>orbitalMotion</code>, <code>practicalApproximation</code>, <code>circularOrbits</code>, <code>molecularExpectation</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (7)</h3><p class="identifier-run"><code>exactVacuumReduction</code>, <code>exactIntegrationAndSelection</code>, <code>exactVersusFiniteApproximation</code>, <code>exactMetricGeodesicCalculation</code>, <code>controlledPracticalComparison</code>, <code>exactCircularOrbitCalculation</code>, <code>conditionalPhysicalAnalogy</code></p></div>
+      </section>
+    </section>
+          <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="problemAndCoordinates">
+        <h3 data-route-field="identifier"><code>problemAndCoordinates</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactVacuumReduction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateProblemConditions</code>, <code>statePolarConstruction</code>, <code>stateFieldReduction</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>problemConditions</code>, <code>polarConstruction</code>, <code>fieldReduction</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="exactSolution">
+        <h3 data-route-field="identifier"><code>exactSolution</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactIntegrationAndSelection</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>problemAndCoordinates</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateExactIntegration</code>, <code>deriveCoefficientSolution</code>, <code>deriveConstantRelation</code>, <code>exposeContinuityRelation</code>, <code>deriveExactSolution</code>, <code>projectEquationFourteenFormula</code>, <code>deriveUniqueness</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>coefficientSolution</code>, <code>constantRelation</code>, <code>continuityVisibility</code>, <code>exactSolution</code>, <code>lineElementFormula</code>, <code>uniqueness</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="approximationUniqueness">
+        <h3 data-route-field="identifier"><code>approximationUniqueness</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactVersusFiniteApproximation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>exactSolution</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFiniteApproximation</code>, <code>stateIndependentConstants</code>, <code>stateApproximationCalculation</code>, <code>deriveApproximationNonuniqueness</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>finiteApproximation</code>, <code>independentConstants</code>, <code>approximationNonuniqueness</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="orbitalMotion">
+        <h3 data-route-field="identifier"><code>orbitalMotion</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactMetricGeodesicCalculation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>exactSolution</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFreeWorldline</code>, <code>stateOrbitalCalculation</code>, <code>retainOrbitFormula</code>, <code>deriveMetricMotion</code>, <code>deriveOrbitEquation</code>, <code>deriveEinsteinAgreement</code>, <code>deriveMercuryResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>freeWorldline</code>, <code>orbitFormula</code>, <code>metricMotion</code>, <code>orbitEquation</code>, <code>einsteinAgreement</code>, <code>mercuryResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="practicalApproximation">
+        <h3 data-route-field="identifier"><code>practicalApproximation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>controlledPracticalComparison</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>orbitalMotion</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRadialSubstitutionCalculation</code>, <code>deriveRadialSubstitution</code>, <code>statePracticalCalculation</code>, <code>deriveRadialCorrection</code>, <code>statePracticalAssessment</code>, <code>derivePracticalAdequacy</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>radialCorrection</code>, <code>practicalAdequacy</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="circularOrbits">
+        <h3 data-route-field="identifier"><code>circularOrbits</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactCircularOrbitCalculation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>orbitalMotion</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCircularSetup</code>, <code>stateCircularCalculation</code>, <code>deriveFrequencyLaw</code>, <code>stateSolarDeviationCalculation</code>, <code>deriveSolarDeviation</code>, <code>stateFiniteLimitCalculation</code>, <code>deriveFiniteLimit</code>, <code>stateSolarLimitCalculation</code>, <code>deriveSolarLimitValue</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>frequencyLaw</code>, <code>solarDeviation</code>, <code>finiteLimit</code>, <code>solarLimitValue</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="molecularExpectation">
+        <h3 data-route-field="identifier"><code>molecularExpectation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conditionalPhysicalAnalogy</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>circularOrbits</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMolecularAnalogy</code>, <code>stateMolecularExpectation</code>, <code>deriveMolecularRelevance</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>molecularRelevance</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving seven routes, thirty-nine claims and sourced steps, equation-(14) line-element values, equations-(15)–(18) equatorial-orbit values, exact-premise recovery, the source-sensitive orbital contract, the exact exterior problem, unit-Jacobian coordinate construction, deferred reduction and integration, continuity-based uniqueness, finite-approximation obstruction, orbital and imported Mercury result, compositional radial comparison, orbit-derived circular law and estimates, conditional molecular expectation, two shared semantic adapters, three countermodels, nine source-dependency audits, five status audits, and the absence of a black-hole interpretation.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Schwarzschild1916.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Schwarzschild1916/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Schwarzschild1916/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-problem","label":"Setup: exterior point mass","terms":["point-mass problem conditions","exterior point-mass problem","static point mass","matter-free exterior","stated conditions"]},
+      {"target":"concept-coordinates","label":"Coordinates: unit Jacobian","terms":["volume-preserving polar construction","unit-Jacobian polar variables","unit-Jacobian coordinate map","polar construction"]},
+      {"target":"concept-reduction","label":"Calculation: reduced equations","terms":["reduced field equations","reduced vacuum equations","reduced vacuum-equation system","calculated connection"]},
+      {"target":"concept-integration","label":"Calculation: exact integration","terms":["exact integration","imported integration","integration route","integrated family"]},
+      {"target":"concept-exact","label":"Result: exact metric","terms":["exact point-mass solution","unique exact exterior point-mass metric","exact exterior point-mass metric","exact solution","exact line element"]},
+      {"target":"concept-continuity","label":"Proof: continuity and constants","terms":["exact continuity relation","continuity links","linked constants","apparent second freedom","ρ = α³"]},
+      {"target":"concept-finite","label":"Limit: finite approximation","terms":["finite-approximation limitation","finite approximation","finite-order agreement","exact uniqueness","apparently independent"]},
+      {"target":"concept-orbit","label":"Dynamics: geodesic orbit","terms":["orbital geodesic calculation","geodesic calculation","orbit equation","three first integrals","orbital motion"]},
+      {"target":"concept-mercury","label":"Result: Mercury perihelion","terms":["Mercury result","Mercury perihelion result","perihelion anomaly","Mercury calculation"]},
+      {"target":"concept-practical","label":"Approximation: practical adequacy","terms":["practical approximation","practical adequacy","inverse-power order twelve","order 12"]},
+      {"target":"concept-circular","label":"Result: circular frequency law","terms":["exact circular-orbit law","exact circular motion","exact frequency law","finite limiting angular frequency","10,000 per second"]},
+      {"target":"concept-molecular","label":"Expectation: molecular analogy","terms":["conditional molecular analogy","molecular relevance","analogous molecular force law","molecular expectation"]},
+      {"target":"concept-shared","label":"Adapters: shared metric semantics","terms":["shared exterior-vacuum semantics","shared exact exterior-vacuum","shared vacuum-metric dynamics","shared adapters","theory/model/world"]},
+      {"target":"concept-historical","label":"Scope: no horizon claim","terms":["historical interpretation boundary","black-hole or event-horizon interpretation","black-hole interpretation"]},
+      {"target":"eq-conditions","label":"Equation 1: problem conditions","terms":["asymptotic Minkowski behavior","determinant condition","spherical symmetry"]},
+      {"target":"eq-reduction","label":"Equation 2: field reduction","terms":["polar metric ansatz","determinant equation"]},
+      {"target":"eq-exact","label":"Equation 3: exact solution","terms":["coefficient family","boundary scale fixed","discontinuity at origin","unique among admissible metrics"]},
+      {"target":"eq-line-element","label":"Equation 3a: equation (14)","terms":["areal-radius substitution","diagonal line-element coefficients","equation (14)"]},
+      {"target":"eq-nonuniqueness","label":"Equation 4: finite-order limit","terms":["does not establish exact uniqueness"]},
+      {"target":"eq-orbit","label":"Equation 5: orbit and Mercury","terms":["Einstein orbit-equation agreement","transported unchanged"]},
+      {"target":"eq-practical","label":"Equation 6: Mercury approximation","terms":["exact radial substitution","Einstein approximation"]},
+      {"target":"eq-circular","label":"Equation 7: circular limit","terms":["solar-surface deviation","solar-mass limiting scale"]},
+      {"target":"eq-molecular","label":"Equation 8: conditional relevance","terms":["may be relevant"]},
+      {"target":"eq-shared-solution","label":"Equation 9: shared solution","terms":["grounded exterior solution"]},
+      {"target":"eq-shared-dynamics","label":"Equation 10: shared dynamics","terms":["grounded metric dynamics"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

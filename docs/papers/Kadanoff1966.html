@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Kadanoff's 1966 cell-scaling argument.">
+  <title>Scaling Laws for Ising Models Near Tc — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 089</span></div>
+      <p class="kicker">Formal reconstruction · Reduced temperature, weak field, two-valued cell spins, effective Ising data, restored scale, singular free energy, long-distance correlations, and qualified exponent relations</p>
+      <h1>Scaling Laws for Ising Models Near T<sub>c</sub></h1>
+      <p class="subtitle">The controlled cell construction, scale-matched prediction sector, free-energy and correlation homogeneity, coherence-length scaling, direct exponent relations, and an independent less-confident above/below regularity extension</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> L. P. Kadanoff</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Kadanoff1966</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">Near the selected Ising critical regime, cells are assumed microscopically large but smaller than the coherence length, internally aligned, and representable by a two-valued cell magnetization. Reduced temperature, weak external field, cell site count, cell average spin, and the cell variable remain selected paper-local data. Equations (4)–(9) calculate the cell-spin sum, effective magnetic field, and nearest-neighbor effective Ising description; equations (10)–(11) retain the free-energy decomposition and long-distance correlation replacement. Only then does a controlled block transformation followed by restoration of the comparison scale preserve predictions in the selected sector of singular free energy and long-distance correlation. The singular-term comparison retains the power-law branch and displayed scaling formulas in equations (12a), (13), (14a–b), and (16)–(18) before establishing homogeneous singular free energy. The logarithmic route retains its one-sided and two-sided formulas, and the correlation/exponent routes retain scoped equations (22)-(29), (31), and (32), with the printed field power (30) recorded and tested separately, before establishing homogeneous long-distance correlation, coherence-length scaling, and six direct experimental exponent relations. A separate route assumes—less confidently—that the effective coupling is regular in temperature and conditionally retains equation (15) together with equality of the above/below correlation-length and specific-heat exponents.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">6 routes · 21 semantic claims · 21 sourced steps · 2 independent roots · 1 controlled cell-variable construction with value-level equations (4)–(11) · 1 dependent scaling transformation · 1 value-level power-law homogeneity bundle for equations (12a)–(18) · 1 value-level one-sided/two-sided logarithmic branch for equations (12b)–(21) · 1 scoped observable/correlation/exponent layer for equations (22)-(29), (31), (32) and a separate printed-(30) compatibility audit · 3 fixed nonzero physical normalization factors · 2 selected observables · 3 dependent scaling outputs feeding the main exponent relation · 1 independent author-expectation extension · raw-input all-route certification · 14 paper-local countermodels · shared coarse-graining, scale-matching, and theory–world grounding adapters</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The cell construction begins with a scale hierarchy: the cell is large compared with microscopic structure yet small compared with the coherence length. Spins predominantly align inside it, so its magnetization is represented by a two-valued variable. The formalization now retains the reduced temperature, weak external field, site count, cell-spin sum, effective field, nearest-neighbor effective Ising description, free-energy decomposition, and long-distance correlation replacement as a checked paper-local construction.</p>
+        <p>Only after that construction is established does a supplied transformation calculation map the original Ising description to a block description and restore the comparison scale. It establishes scaled predictions for exactly two observables: singular free energy and long-distance correlation. A dependent comparison retains the nonlogarithmic singular-free-energy formulas in equations (12a)–(18) and yields free-energy homogeneity. A further route combines that result with correlation homogeneity and coherence-length scaling to obtain the paper’s direct critical-exponent relations.</p>
+        <p>The regularity of the effective coupling in temperature is not part of this chain. It begins a separate route with author-expectation status and yields only conditional above/below exponent equalities, including the exact equation-(15) equality. The shared adapters realize the controlled cell step as coarse-grained scaling and as reexpressed scale matching, then ground its claims in a selected critical-cell theory and critical Ising world.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every physical assumption, dependency, and qualifier below comes only from <code>Kadanoff1966.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The Lean semantics retains equations (4)–(11) as value-level propositions with selected scale, parameter, spin, free-energy, correlation, and imported sum maps. It also retains the nonlogarithmic equations (12a), (13), (14a–b), and (16)–(18), the conditional equation-(15) equality, the one-sided/two-sided logarithmic formulas (12b)–(21), and the observable/correlation/exponent formulas (22)–(32) as value-level propositions. The literal field power (30) is separate from the derived bundle; its length-covariance audit has an independent explicit premise. Equations (22)–(23) use three fixed nonzero temperature-and-field-independent normalization factors rather than opaque proportionality predicates or unit-normalization equalities. Imported sums and derivatives remain explicit operations rather than hidden proofs. Composite setup and implication-valued calculation contracts enter independently; result steps apply them to selected setups and checked <code>ClaimsHold</code> predecessor maps. This edition does not reconstruct formulas absent from those files.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#cells">2 · Cell construction</a><a href="#scaling">3 · Scaling bridge</a><a href="#homogeneity">4 · Free-energy homogeneity</a><a href="#logarithmic">5 · Logarithmic branch</a><a href="#correlations">6 · Correlations and exponents</a><a href="#connected-transport">6a &middot; Connected transport</a><a href="#tail-control">6b &middot; Tail control</a><a href="#tentative">7 · Tentative equalities</a><a href="#shared">8 · Shared semantics</a><a href="#actual-probability-projection">9 &middot; Actual laws</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The main scaling chain and the tentative regularity extension begin independently</h2></div>
+        <p class="lead dropcap">The paper-local cell-variable construction is the root of the main argument. A separate scaling transformation consumes its checked output before free-energy homogeneity may use checked sector scaling. Correlation and exponent relations consume both checked scaling and homogeneity premises. The effective-coupling regularity route has no dependencies and is not used by the main exponent result.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>Controlled cell construction</strong><span>scale hierarchy · reduced temperature · weak field · two-valued cell spin · effective Ising data · equations (10)–(11)</span></div>
+          <div class="route-independent"><div class="route-node warning"><strong>Logarithmic specific-heat branch</strong><span>one-sided equations (12b), (19), (20) · conditional equation (12c) and (21) · modified homogeneity</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ established cell-variable construction</div>
+          <div class="route-node mode"><strong>Scaling transformation</strong><span>block description · restored comparison scale · selected free-energy/correlation sector</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ singular-sector comparison</div>
+          <div class="route-node entropy"><strong>Free-energy homogeneity</strong><span>scaled singular-free-energy prediction · equations (12a)–(18) · homogeneous singular term</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ correlation and differentiation calculations</div>
+          <div class="route-node extension"><strong>Correlation, coherence, and direct exponents</strong><span>homogeneous long-distance correlation · coherence-length scaling · six direct experimental relations</span></div>
+          <div class="route-independent"><div class="route-node warning"><strong>Independent tentative route</strong><span>less-confident effective-coupling regularity → conditional equality of above/below exponents</span></div></div>
+          <figcaption id="route-caption">Figure 1. Six source-mapped routes. The logarithmic branch remains separate from the main direct-exponent route, and the tentative equalities remain an independent extension.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Microscopic spins to effective cell model</td><td><span class="status approximation">controlled approximation</span></td><td>Two-valued magnetization, effective field, nearest-neighbor closure, and equations (10)–(11) remain explicit paper-local inputs.</td></tr>
+          <tr><td>Established cell construction to sector scaling</td><td><span class="status paper-derivation">supplied paper calculation</span></td><td>Only singular free energy and long-distance correlation form the selected sector.</td></tr>
+          <tr><td>Scaling to homogeneity and exponents</td><td><span class="status paper-derivation">supplied comparisons and differentiation</span></td><td>Equations (12a)-(18), (22)-(29), (31), and (32) are value-level calculation outputs. The printed field power (30) is retained separately and tested for compatibility with an explicit length-covariance premise.</td></tr>
+          <tr><td>Effective-coupling regularity</td><td><span class="status expectation">author expectation</span></td><td>Its exact equation-(15) equality and above/below exponent outputs are explicitly more tenuous and independent of the main chain.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="cells">
+        <div class="section-head"><span class="section-number">02</span><h2>A useful cell lies between microscopic and coherence scales</h2></div>
+        <p class="lead">Let L denote the selected cell scale and ξ the coherence length named by the model. The setup does not assign numerical values; it requires the qualitative scale separation</p>
+
+        <div class="equation" id="eq-scale-hierarchy">
+          microscopic length ≪ L &lt; ξ
+          <span class="condition">cell microscopically large, yet smaller than the coherence length in the selected critical regime</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>Within such a cell, spins predominantly align and the cell magnetization is represented by a two-valued variable. Between cells, a nearest-neighbor description is assumed sufficient and no additional long-range cell interaction is needed. The setup also requires regular finite-cell free energy, transformed parameters that remain critical, long-range correlations in the transformed problem, and controlled block and scale-restoration operations.</p>
+
+        <div class="equation" id="eq-cell-closure">
+          internal alignment
+          → two-valued cell magnetization,
+          <br>
+          neighboring-cell closure sufficient
+          + no additional long-range cell interaction,
+          <br>
+          transformed parameters remain critical
+          + transformed correlations remain long ranged.
+          <span class="condition">the full controlled-approximation setup, not a derived microscopic theorem</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>The formal route does not stop at the word “two-valued.” It selects the reduced temperature, weak external magnetic field, cell site count, cell average spin, and cell-spin variable, then requires a supplied calculation of the cell-spin sum, effective field, nearest-neighbor effective Ising description, free-energy decomposition, and long-distance correlation replacement.</p>
+
+        <div class="equation conclusion" id="eq-cell-variable-construction">
+          reduced temperature + weak field + cell site count
+          + aligned two-valued cell spin
+          <br>
+          sum<sub>r in alpha</sub> sigma<sub>r</sub> = mu<sub>alpha</sub> &lt;sigma&gt;<sub>L</sub> L<sup>s</sup>,
+          &nbsp; h-tilde = h &lt;sigma&gt;<sub>L</sub> L<sup>s</sup>,
+          <br>
+          f(epsilon,h) = f<sub>L</sub>(epsilon) + sL<sup>-s</sup>f<sub>int</sub>(epsilon,L)
+          + L<sup>-s</sup>f(epsilon-tilde,h-tilde),
+          <br>
+          g(epsilon,h,r) = &lt;sigma&gt;<sub>L</sub><sup>2</sup>
+          g(epsilon-tilde,h-tilde,r/L),
+          <br>
+          → effective magnetic field + effective Ising cell description
+          + free-energy decomposition + long-distance correlation replacement.
+          <span class="condition"><code>EstablishedCellVariableConstruction</code>; journal pp. 264–265, equations (1)–(11); imported cell and neighbor sums remain hypotheses</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p><code>cell_spin_construction_retains_effective_ising_data</code> establishes this paper-local result. <code>established_cell_construction_retains_equations_four_through_eleven</code> projects the value-level bundle before the shared scaling adapter is used, while <code>established_cell_construction_retains_free_energy_and_correlation_equations</code> still exposes the paper-local comparison predicates. The finite countermodel <code>two_valued_cell_spin_does_not_supply_effective_scaling_equations</code> blocks treating a bare binary cell label as if it already supplied the effective field and scaling comparisons; <code>two_valued_spin_does_not_supply_equation_four_spin_sum</code> separately blocks a two-valued spin from manufacturing equation (4)'s numeric equality.</p>
+      </section>
+
+      <section id="scaling">
+        <div class="section-head"><span class="section-number">03</span><h2>Block transformation and scale restoration compare predictions at a common scale</h2></div>
+        <p class="lead">The scaling route starts only after <code>EstablishedCellVariableConstruction</code> is available. It maps the original Ising description to a reduced block description at scale L, then restores the comparison scale and produces an effective description. Observables and values are rescaled in parallel. The selected sector contains exactly the singular free energy and long-distance correlation.</p>
+
+        <div class="equation" id="eq-scaling-bridge">
+          microscopic Ising description
+          → block description at L
+          → restored-scale effective description,
+          <br>
+          controlled transformations + supplied comparison
+          → prediction scaling for singular free energy and long-distance correlation.
+          <span class="condition">reexpressed scale matching, not literal identity of microscopic and block descriptions</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Established sector scaling</span><span class="status approximation">cell construction + supplied transformation</span></div><p>The established paper-local cell construction and transformation calculation make the shared coarse-graining route applicable, establish scaling for both selected observables, and realize the renormalization-group paradigm of reexpressed scale matching.</p><span class="source-anchor"><code>scaling_transformation_route_is_semantically_realized</code> · <code>cell_model_establishes_free_energy_and_correlation_scaling</code> · <code>established_cell_scaling_realizes_reexpressed_scale_matching</code> · journal pp. 264–265</span></div>
+      </section>
+
+      <section id="homogeneity">
+        <div class="section-head"><span class="section-number">04</span><h2>Comparison of the singular terms yields free-energy homogeneity</h2></div>
+        <p class="lead">Once the singular free-energy prediction is known to scale across the block-and-restoration step, the supplied homogeneity calculation compares the singular terms in the cell relation. The Lean calculation now retains the nonlogarithmic source formulas themselves before returning the paper-local homogeneous-free-energy proposition.</p>
+
+        <div class="equation" id="eq-free-energy-homogeneity">
+          f<sub>sing</sub>(epsilon,0) = f<sub>2</sub> epsilon<sup>2-alpha</sup>
+          &nbsp;[above T<sub>c</sub>],&nbsp;
+          f<sub>sing</sub>(epsilon,0) = f'<sub>2</sub> |epsilon|<sup>2-alpha'</sup>
+          &nbsp;[below T<sub>c</sub>],<br>
+          epsilon-tilde = epsilon L<sup>1/nu</sup>
+          &nbsp;or&nbsp; epsilon L<sup>1/nu'</sup>,&nbsp;
+          s nu = 2 - alpha,&nbsp; s nu' = 2 - alpha',<br>
+          f<sub>sing</sub>(epsilon,h) =
+          L<sup>-s</sup> f<sub>sing</sub>(epsilon-tilde,h-tilde),&nbsp;
+          &lt;sigma&gt;<sub>L</sub> = L<sup>-psi</sup>,<br>
+          f<sub>sing</sub>(epsilon,h) =
+          epsilon<sup>2-alpha</sup>
+          F(epsilon<sup>(s-psi)nu</sup>/h)
+          &nbsp;or&nbsp;
+          |epsilon|<sup>2-alpha'</sup>
+          F'(|epsilon|<sup>(s-psi)nu'</sup>/h),<br>
+          established cell scaling + singular-term comparison
+          <br>
+          → homogeneous singular free energy.
+          <span class="condition">value-level equations (12a), (13), (14a)–(14b), and (16)–(18); the logarithmic alternatives remain separate</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Free-energy homogeneity route</span><span class="status paper-derivation">sector scaling + singular-term comparison</span></div><p>Coverage reconstructs the sector-scaling premise from the checked dependency map and passes its singular-free-energy prediction to the homogeneity calculation. <code>scaling_comparisons_retain_equations_twelve_a_through_eighteen</code> separately projects the full value-level bundle, so the named homogeneity output cannot stand in for missing formulas.</p><span class="source-anchor"><code>free_energy_homogeneity_route_is_semantically_realized</code> · <code>scaling_comparisons_retain_equations_twelve_a_through_eighteen</code> · journal pp. 266–267</span></div>
+      </section>
+
+      <section id="logarithmic">
+        <div class="section-head"><span class="section-number">05</span><h2>The logarithmic alternative keeps one-sided compensation separate from two-sided amplitude equality</h2></div>
+        <p class="lead">When the above-critical specific heat is logarithmic, the supplied calculation retains the displayed above-critical singular term, the extra scale logarithm generated by equation (13), and its regular-cell compensation. The below-critical logarithmic formula and amplitude equality are not available until the second logarithmic branch is supplied.</p>
+
+        <div class="equation" id="eq-logarithmic-branch">
+          f<sub>sing</sub>(epsilon,0) =
+          1/2 epsilon<sup>2</sup>[B - A log epsilon]
+          &nbsp;[above T<sub>c</sub>],<br>
+          epsilon-tilde<sup>2</sup>L<sup>-s</sup>
+          [B - A log epsilon-tilde] =
+          epsilon<sup>2</sup>
+          [B - A log epsilon - A log L<sup>1/nu</sup>],<br>
+          f<sub>L</sub><sup>(2)</sup> =
+          A log L<sup>1/nu</sup> + regular terms,<br>
+          below-critical logarithmic branch
+          → f<sub>sing</sub>(epsilon,0) =
+          1/2 epsilon<sup>2</sup>[B' - A' log |epsilon|]
+          + A = A'.
+          <span class="condition">value-level equations (12b), (19), and (20) are one-sided; equations (12c) and (21) require the two-sided branch</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Logarithmic branch</span><span class="status paper-derivation">case split preserved</span></div><p><code>logarithmic_specific_heat_branch_retains_above_formula_bundle</code> projects the one-sided formulas, while <code>two_sided_logarithmic_specific_heat_branch_retains_formula_bundle</code> projects the below-critical formula and amplitude equality only under the additional branch premise. <code>above_logarithmic_formula_does_not_supply_equation_twenty_one</code> numerically blocks the shortcut from equation (12b) to equation (21).</p><span class="source-anchor"><code>logarithmic_specific_heat_route_is_semantically_realized</code> · journal pp. 266–267</span></div>
+      </section>
+
+      <section id="correlations">
+        <div class="section-head"><span class="section-number">06</span><h2>Long-distance correlation scaling and free-energy homogeneity feed the direct exponent relations</h2></div>
+        <p class="lead">The correlation calculation consumes the scaled long-distance-correlation prediction and retains scoped equations (27)-(29) and (31). Its main outputs carry the actual correlation and zero-field coherence formulas. The exponent calculation consumes those scoped outputs with homogeneous singular free energy and retains equations (22)-(26) and (32). The printed field power (30) remains a separate assertion outside this derivation.</p>
+
+        <div class="equation" id="eq-correlation-exponents">
+          M proportional to &lt;sigma&gt; proportional to
+          partial f / partial h,&nbsp;
+          chi proportional to partial &lt;sigma&gt; / partial h,<br>
+          &lt;sigma&gt; = |epsilon|<sup>beta</sup>,&nbsp;
+          chi = epsilon<sup>-gamma</sup> or |epsilon|<sup>-gamma'</sup>,&nbsp;
+          &lt;sigma&gt; = |h|<sup>1/delta</sup>,<br>
+          alpha' + beta(1 + delta) = 2,&nbsp;
+          gamma' + 2 beta + alpha' = 2,&nbsp;
+          gamma'/gamma = (2-alpha')/(2-alpha),&nbsp;
+          2 psi = s - gamma/nu,<br>
+          g(epsilon,h,r) = L<sup>-2psi</sup>
+          g(epsilon L<sup>1/nu</sup>, h L<sup>s-psi</sup>, r/L),<br>
+          g(epsilon,h,r) =
+          r<sup>-2psi</sup>
+          G(epsilon<sup>nu(s-psi)</sup>/h, r epsilon<sup>nu</sup>)
+          &nbsp;or below-critical G',<br>
+          xi = epsilon<sup>-nu</sup> or |epsilon|<sup>-nu'</sup>,<br>
+          g(0,0,r) = 1/r<sup>s-2+eta</sup>,&nbsp;
+          gamma = (2-eta)nu,<br>
+          scaled correlation + homogeneity + exponent calculations
+          → correlation homogeneity + coherence scaling + direct exponent relations.
+          <span class="condition">scoped equations (27)-(29), (31), and exponent equations (22)-(26), (32); normalizations, derivatives, and scaling calculations remain explicit inputs. The printed (30) is separate.</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Direct scaling consequences</span><span class="status paper-derivation">correlation comparison + exponent calculation</span></div><p>The combined paper theorem returns free-energy homogeneity, scoped correlation homogeneity, zero-field coherence scaling, and direct exponent relations; <code>scaling_comparisons_retain_scoped_correlation_and_exponent_formulas</code> exposes both formula bundles. The source-route interpretation also retains the exponent formulas, not just their name. The finite model <code>equation_thirty_two_does_not_supply_equation_twenty_five_a</code> blocks replacing the thermodynamic calculation with the correlation relation alone.</p><span class="source-anchor"><code>scaling_comparisons_yield_homogeneity_and_direct_exponent_relations</code> &middot; <code>scaling_comparisons_retain_scoped_correlation_and_exponent_formulas</code> &middot; <code>correlation_and_exponents_route_is_semantically_realized</code> &middot; journal pp. 268-269</span></div>
+
+        <h3>Admissible comparison points and actual coordinate agreement</h3>
+        <p>Equation (27) inherits the cell hierarchy and the original and transformed near-critical parameters from equation (11). Equations (28)-(29) are restricted to their corresponding critical windows. Equation (31) uses a long-distance window without assigning a finite coherence length to the exact critical point.</p>
+        <div class="equation" id="eq-critical-correlation-window">
+          0 &lt; theta &lt; 1; 0 &lt; delta &lt; 1; L &gt; 0; r &gt; 0; xi(epsilon,h) &gt; 0.<br>
+          1/L &lt;= theta; L/xi(epsilon,h) &lt;= theta; L/r &lt;= theta.<br>
+          epsilon &gt; 0; nu != 0; y = s - psi.<br>
+          |epsilon| &lt;= delta; |h| &lt;= delta; |epsilon L^(1/nu)| &lt;= delta; |h L^y| &lt;= delta.<br>
+          g(epsilon,h,r) = L^(-2 psi) g(epsilon L^(1/nu),h L^y,r/L).<br>
+          <span class="condition">The comparison domain is inhabited. The tolerances are declared inputs, not source-supplied numerical thresholds or error estimates.</span>
+        </div>
+
+        <p><code>selected_cell_equations_give_the_scoped_correlation_reexpression</code> combines equations (4), (9), (11), (13), and (17) at the selected point. The separate <code>SelectedCorrelationCoordinateAgreementAt</code> identifies the actual temperature coordinate and the original and blocked correlation readouts. A shared real-valued codomain alone does not establish these identifications, and one selected comparison does not prove a universal scaling law.</p>
+        <span class="source-anchor"><code>CorrelationRegimeWindow</code> &middot; <code>correlation_window_retains_the_actual_length_hierarchy</code> &middot; <code>equation_twenty_seven_contains_an_admissible_correlation_comparison</code> &middot; journal pp. 264-269</span>
+
+        <h3>The printed field power is recorded and separately tested</h3>
+        <p>The original page 269 prints the exponent -(s-psi), not its reciprocal. The formalization preserves that statement in <code>EquationThirtyCoherenceLengthFieldFormulaAt</code>. Its compatibility with length rescaling is a separate conditional question, not a replacement formula attributed to the source.</p>
+        <div class="equation" id="eq-field-power-compatibility">
+          Printed (30): xi(0,h) = |h|^(-y), with y = s - psi.<br>
+          Separate covariance premise: xi(0,h) = L xi(0,h L^y).<br>
+          For xi(0,h) = A h^p, A != 0, h &gt; 0, L &gt; 1: covariance requires y p = -1.<br>
+          For y &gt; 0: p = -1/y.<br>
+          For y &gt; 0 and y != 1, the printed power and inhabited length covariance cannot both hold.<br>
+          <span class="condition">This is a compatibility audit, not a corrected quotation or a deduction from (27) alone.</span>
+        </div>
+
+        <p>With L = 2, theta = 1/2, delta = 1/4, and field weight y = 2, both test profiles admit h = 1/16. The printed profile xi = |h|^(-2) fails covariance; the reciprocal profile xi = 1/sqrt(|h|) satisfies it but fails the printed power. At h = 1/8 the original field remains in the window while its transformed value h' = 1/2 leaves it. These are inhabited function-valued diagnostics, not constructed microscopic Ising measures.</p>
+        <p>The exponent route consumes the scoped correlation formulas and the zero-field coherence law (29). Neither the printed field power nor the independent covariance diagnostic is supplied as a premise of that route.</p>
+        <span class="source-anchor"><code>field_covariance_rejects_the_printed_equation_thirty</code> &middot; <code>an_original_critical_field_can_leave_the_transformed_window</code> &middot; <code>printed_field_profile_is_inhabited_but_not_scale_covariant</code> &middot; <code>reciprocal_field_profile_is_covariant_but_not_the_printed_power</code> &middot; journal p. 269; conditional compatibility audit</span>
+      </section>
+
+      <section id="connected-transport">
+        <div class="section-head"><span class="section-number">06a</span><h2>Connected correlations and successive scales</h2></div>
+        <p>The paper describes a correlation range without specifying this exponential convention. The Lean refinement computes the connected channel from the raw spin product and the average spin, then uses an eventually nonzero logarithmic decay rate. Raw-tail scaling and consistent mean-square scaling together supply the connected-tail identity.</p>
+        <div class="equation" id="eq-connected-length">
+          C(r) = g(r) - m^2; xi &gt; 0; C(r) != 0 eventually.<br>
+          lim_{r-&gt;infinity} [-log |C(r)|/r] = 1/xi.<br>
+          C0(r) = a C1(r/L) eventually implies xi0 = L xi1.<br>
+          <span class="condition">Both finite-length interpretations, a != 0, L &gt; 0, and exact connected-tail scaling are required. This is a declared exponential-length convention, not the source's definition or a consequence of (27) on the critical isotherm.</span>
+        </div>
+        <p>A profile with mean spin 1/2 has a nonzero raw plateau but a finite connected length. Two exponentially suppressed profiles can also agree asymptotically in absolute error while having different lengths. These profile tests do not construct microscopic critical Ising measures. Critical-isotherm raw scaling, mean-square scaling, and finite-length meaning remain additional inputs.</p>
+        <span class="source-anchor"><code>connectedCorrelationValueAt</code> &middot; <code>correlation_tails_and_finite_length_meaning_give_length_covariance</code> &middot; <code>critical_isotherm_correlations_with_finite_length_meaning_give_field_covariance</code> &middot; conditional refinement of journal pp. 264 and 268-269</span>
+
+        <h3>Two cell comparisons need the intermediate window</h3>
+        <div class="equation" id="eq-composed-cell-transport">
+          a1 = L1^(-2 psi1); a2 = L2^(-2 psi2).<br>
+          D12 = {r in D1 : r/L1 in D2}.<br>
+          For r in D12: g0(r) = a1 a2 g2((r/L1)/L2).<br>
+          With supplied residuals: E12 = E1 + |a1| E2.<br>
+          <span class="condition">D12 must be inhabited; transformed temperature and field and the common intermediate correlation readout are explicit. The paper does not supply the residual budgets.</span>
+        </div>
+        <p>The shared numerical transport interface composes actual distance maps and weights, while the Kadanoff adapter retains both parameter transformations. The equality and residual routes separately identify their intermediate correlation readout; neither is an assertion of microscopic reconstruction or automatic effective-model closure.</p>
+        <span class="source-anchor"><code>correlationTransport</code> &middot; <code>two_cell_scalings_compose_through_the_actual_transformed_window</code> &middot; <code>supplied_cell_residuals_compose_with_the_correlation_prefactor</code></span>
+      </section>
+
+      <section id="tail-control">
+        <div class="section-head"><span class="section-number">06b</span><h2>Which approximation preserves a correlation length?</h2></div>
+        <p>For the separately declared exponential-length convention, the relevant error is multiplicative in the connected tail. A correction may grow or shrink algebraically and need not approach a nonzero constant; its logarithm must instead be sublinear in distance.</p>
+        <div class="equation" id="eq-subexponential-tail-control">
+          C_s(r) = a e(r) C_t(r/L) eventually; a != 0; L &gt; 0.<br>
+          e(r) != 0 eventually; lim_{r-&gt;infinity} log|e(r)|/r = 0.<br>
+          FiniteExponentialLength(C_t,xi) implies FiniteExponentialLength(C_s,L xi).<br>
+          |C_s(r)-C_t(r)| &lt;= delta |C_t(r)| eventually, 0 &lt;= delta &lt; 1, preserves the same finite length.<br>
+          <span class="condition">The target has an eventually nonzero connected tail and positive finite exponential length. Two-sided bounds away from zero suffice; r^p is subexponential for every real p. The source's quantitative error bounds and critical-isotherm continuation remain additional inputs.</span>
+        </div>
+        <p>The proof uses actual logarithmic rates, not an interpretation label or an assumed equality of lengths. Absolute tail error is insufficient, as before; even relative error is insufficient if it is measured against the uncentered observable.</p>
+        <div class="equation" id="eq-raw-relative-length-control">
+          g_a(r) = 1/4 + (1/400) exp(-r/a); C_a(r) = g_a(r)-1/4.<br>
+          |g_1(r)-g_2(r)| &lt;= (1/100) |g_2(r)| eventually.<br>
+          FiniteExponentialLength(C_1,1) and FiniteExponentialLength(C_2,2), but not FiniteExponentialLength(C_1,2).<br>
+          <span class="condition">Scalar ordered-state correlation controls with mean 1/2 and variance 1/400; not normalized unit-spin correlators or constructed microscopic critical Ising measures.</span>
+        </div>
+        <span class="source-anchor"><code>distance_rescaling_with_subexponential_error_transports_finite_length</code> &middot; <code>relative_connected_tail_control_preserves_finite_length</code> &middot; <code>algebraic_prefactors_are_subexponential</code> &middot; <code>one_percent_raw_agreement_does_not_identify_connected_decay_length</code> &middot; conditional refinement, not an error estimate attributed to the original paper</span>
+      </section>
+
+      <section id="tentative">
+        <div class="section-head"><span class="section-number">07</span><h2>The above/below equalities depend on a separate, less-confident regularity assumption</h2></div>
+        <p class="lead">The final route assumes that the effective coupling of the selected cell model is regular in temperature. The source map classifies this premise and the resulting equalities with author-expectation status. A supplied calculation then retains the exact equation-(15) relation nu = nu' and yields equality of the correlation-length exponents above and below T<sub>c</sub>, and likewise for the specific-heat exponents.</p>
+
+        <div class="equation" id="eq-tentative">
+          expected regularity of the effective coupling in temperature
+          + tentative regularity calculation
+          <br>
+          → nu = nu'
+          + equal above/below correlation-length exponents
+          + equal above/below specific-heat exponents.
+          <span class="condition">conditional and more tenuous; independent of the main exponent route</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Tentative regularity extension</span><span class="status expectation">author expectation + conditional calculation</span></div><p>The theorem does not prove the regularity assumption. It merely applies the supplied implication once that assumption is given. <code>doubtful_effective_coupling_regularity_retains_equation_fifteen</code> projects the numeric equality, while <code>equations_fourteen_do_not_supply_tentative_equation_fifteen</code> gives a finite model satisfying both equation-(14) relations with unequal nu and nu'.</p><span class="source-anchor"><code>doubtful_effective_coupling_regularity_yields_only_conditional_equalities</code> · <code>doubtful_effective_coupling_regularity_retains_equation_fifteen</code> · <code>tentative_equalities_retain_author_expectation</code> · journal pp. 265, 267, 269</span></div>
+      </section>
+
+      <section id="shared">
+        <div class="section-head"><span class="section-number">08</span><h2>The shared adapters distinguish coarse-graining, restored-scale matching, and theory–world grounding</h2></div>
+        <p class="lead">The coarse-grained model stores microscopic, reduced, and restored effective descriptions separately. Its setup certifies the selected critical regime and control of both block transformation and scale restoration. The scaling bridge transfers only the selected-sector predictions.</p>
+
+        <div class="equation" id="eq-shared">
+          controlled block step + controlled scale restoration
+          + paper transformation calculation
+          → established selected-sector scaling
+          → reexpressed scale matching,
+          <br>
+          explicit theory use + critical-world representation
+          + claim-by-claim interpretation bridge
+          → grounded scaling and transfer of every shared claim.
+          <span class="condition">grounding requires explicit theory and world propositions; it is not inferred from formal scale matching alone</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Ordinary and source-sensitive scale-matching explanations</span><span class="status paper-derivation">cell construction + equations (10)-(11)</span></div><p>The established cell-variable construction and transformation calculation first realize ordinary selected-sector matching. The typed Kadanoff derivation then reconstructs the controlled route and yields the stronger source-sensitive explanation. Neither theorem consumes the already established scaling endpoint, treats ordinary explanation as provenance, or claims a generic fixed point or universality result.</p><span class="source-anchor"><code>KadanoffScaleMatchingDerivationObtains</code> · <code>cell_source_inputs_realize_structural_scale_matching</code> · <code>kadanoff_scale_matching_source_derivation_makes_shared_route_applicable</code> · <code>cell_free_energy_and_correlation_reexpression_realizes_source_structural_scale_matching</code> · journal pp. 264-265</span></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Grounded shared cell scaling</span><span class="status deduction">paper-local adapter + explicit interpretation</span></div><p>The selected cell setup supplies exact controlled and inhabited semantics before any scaling output is used. The later calculation realizes coarse-grained scaling and reexpressed scale matching, and all nine shared claims transfer only after explicit theory use, world representation, and interpretation premises.</p><span class="source-anchor"><code>cell_model_setup_realizes_selected_scaling_setup</code> · <code>cell_model_establishes_theory_model_grounded_scaling</code> · <code>grounded_cell_scaling_transfers_every_shared_claim</code></span></div>
+      </section>
+
+      <section id="actual-probability-projection">
+        <div class="section-head"><span class="section-number">09</span><h2>Exact cell laws do not supply model closure</h2></div>
+        <p class="lead">The actual-law refinement separates an exact statistical projection from the physical model assumptions used by the scaling route. A measurable map q assigns actual two-valued configurations to microscopic states. Normalization gives a genuine retained probability law, not an empty prediction relation.</p>
+        <div class="equation" id="eq-actual-cell-probability-law">
+          mu_cell = q_* mu; mu is a probability law and q is measurable.<br>
+          sigma_c is in {-1,1}; O_lr(sigma) = sigma_l sigma_r.<br>
+          (O_lr)_* mu_cell = (O_lr o q)_* mu.<br>
+          With integrability: integral O_lr dmu_cell = integral (O_lr o q) dmu.<br>
+          <span class="condition">Projection alone establishes neither nearest-neighbor model closure nor the microscopic-spin replacement in equation (11).</span>
+        </div>
+        <p>This theorem concerns cell-pair observables pulled back through q. It does not identify them with original microscopic-spin correlations, determine the cell-average magnitude, or derive the nearest-neighbor ansatz. Those source assumptions and calculations remain in the preceding routes.</p>
+        <p>Here nonvacuity means an actual normalized observable law; it does not require a nonzero mean. Integrability is a separate hypothesis for the expectation identity.</p>
+        <span class="source-anchor"><code>actual_cell_projection_retains_the_cell_pair_probability_law</code> &middot; <code>actual_cell_pair_mean_is_the_projected_microscopic_mean</code> &middot; journal pp. 264-265; conditional kinematic refinement</span>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-critical" data-concept-definition><h3>Selected critical regime</h3><p>The regime in which transformed parameters remain critical and correlations extend over many cells.</p><span class="source-anchor"><code>criticalRegime</code></span></article>
+          <article class="concept-entry" id="concept-cell" data-concept-definition><h3>Cell scale</h3><p>A block scale large microscopically but smaller than the coherence length.</p><span class="source-anchor"><code>CellModelSetup</code></span></article>
+          <article class="concept-entry" id="concept-variable" data-concept-definition><h3>Two-valued cell magnetization</h3><p>The effective binary cell variable justified by predominant alignment of microscopic spins inside a cell.</p><span class="source-anchor"><code>cellMagnetizationIsTwoValued</code></span></article>
+          <article class="concept-entry" id="concept-effective" data-concept-definition><h3>Effective cell construction</h3><p>The selected reduced temperature, weak field, site count, cell-spin sum, effective field, effective Ising description, free-energy decomposition, and correlation replacement.</p><span class="source-anchor"><code>EstablishedCellVariableConstruction</code></span></article>
+          <article class="concept-entry" id="concept-closure" data-concept-definition><h3>Nearest-neighbor cell closure</h3><p>The explicit assumption that neighboring cells suffice and no additional long-range cell interaction is needed.</p><span class="source-anchor"><code>neighboringCellClosureSuffices</code></span></article>
+          <article class="concept-entry" id="concept-restoration" data-concept-definition><h3>Scale restoration</h3><p>The controlled reexpression of the reduced block description at a comparison scale.</p><span class="source-anchor"><code>restoreComparisonScale</code></span></article>
+          <article class="concept-entry" id="concept-sector" data-concept-definition><h3>Selected scaling sector</h3><p>Exactly the singular free energy and long-distance correlation observables.</p><span class="source-anchor"><code>ScalingSector</code></span></article>
+          <article class="concept-entry" id="concept-free" data-concept-definition><h3>Singular free-energy homogeneity</h3><p>The named output of comparing the singular free-energy prediction across the cell transformation, accompanied by the value-level power-law formulas in equations (12a)–(18).</p><span class="source-anchor"><code>HomogeneityCalculation</code></span></article>
+          <article class="concept-entry" id="concept-correlation" data-concept-definition><h3>Correlation homogeneity</h3><p>The homogeneous scaling output for the long-distance spin correlation, accompanied by equations (27), (28), and (31).</p><span class="source-anchor"><code>CorrelationCalculation</code></span></article>
+          <article class="concept-entry" id="concept-coherence" data-concept-definition><h3>Coherence-length scaling</h3><p>The zero-field length law (29) is a scoped output of the correlation calculation. The printed field law (30) is preserved separately and tested against an independently supplied length-covariance premise.</p><span class="source-anchor"><code>ScopedCoherenceScalingAt</code> &middot; <code>FieldCoherenceLengthCovarianceAt</code></span></article>
+          <article class="concept-entry" id="concept-exponents" data-concept-definition><h3>Direct exponent relations</h3><p>The six experimental critical-exponent relations obtained from free-energy, correlation, and coherence scaling, with equations (22)–(26) and (32) retained as formulas.</p><span class="source-anchor"><code>directCriticalExponentRelations</code></span></article>
+          <article class="concept-entry" id="concept-tentative" data-concept-definition><h3>Tentative regularity extension</h3><p>The author-qualified effective-coupling assumption and its conditional equation-(15) value equality and above/below exponent equalities.</p><span class="source-anchor"><code>TentativeRegularityCalculation</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared coarse-grained scaling</h3><p>The microscopic, reduced, and restored descriptions, inhabited selected sector, controlled operations, output-led scale matching, and setup-bounded theory–world grounding.</p><span class="source-anchor"><code>cell_model_setup_realizes_selected_scaling_setup</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory and provenance</h2></div>
+        <p>The source map declares six routes, twenty-one claims, and twenty-one steps. Coverage gives every atom paper-local semantics and certifies all route outputs from checked premise maps. Certificates establish predecessor availability only. The source-map guards fix the exact route graph, independent setup and calculation-contract supply, and the result steps where those contracts are applied. The two status audits preserve the controlled approximation and author expectation boundaries, and fourteen paper-local countermodels block shortcuts from bare cell spin to scaling equations, from a binary label to equation (4), from pointwise proportionality to one fixed physical normalization, from fixed nonzero normalization to literal equality, from equations (14a)–(14b) to tentative equation (15), from an above-critical logarithmic formula to equation (21), from equation (32) to equation (25a), and from one-sided equation-(20) compensation to two-sided amplitude equality. The three new profile boundaries separate original from transformed field validity, the printed field power from covariance, and covariance from the printed power.</p>
+        <p>All fourteen witnesses retain physical domains and source-shaped formulas. Positive site count and binary spin coexist with a wrong effective field and nonzero comparison residuals; pointwise factors <code>2</code> and <code>3</code> cannot provide one fixed normalization, while a fixed factor of <code>2</code> does not imply equality; the exponent witnesses retain positive correlation-length exponents. The logarithmic formula is evaluated at the positive reduced temperature <code>epsilon = exp(1)</code>, so its logarithm is nonzero, and the compensation witness retains the explicit <code>log(L^(1/nu))</code> term. The additional positive length profiles are inhabited function-valued diagnostics, not microscopic Ising measures. No enum truth table, constant proposition, or assumed countermodel conclusion is used.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Outputs</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Cell construction</td><td>—</td><td>Setup and established cell-variable construction</td><td><span class="status approximation">approximate cell reduction</span></td></tr>
+          <tr><td>Scaling transformation</td><td>Cell construction</td><td>Established selected-sector scaling</td><td><span class="status paper-derivation">controlled scaling comparison</span></td></tr>
+          <tr><td>Free-energy homogeneity</td><td>Scaling transformation</td><td>Homogeneous singular free energy</td><td><span class="status paper-derivation">singular-term comparison</span></td></tr>
+          <tr><td>Logarithmic specific heat</td><td>Cell construction</td><td>One-sided formulas (12b), (19), (20); conditional modified homogeneity; two-sided formulas (12c), (21)</td><td><span class="status paper-derivation">logarithmic branch</span></td></tr>
+          <tr><td>Correlation and exponents</td><td>Scaling transformation; free-energy homogeneity</td><td>Scoped formulas (22)-(29), (31), (32), correlation homogeneity, zero-field coherence scaling, direct exponent relations</td><td><span class="status paper-derivation">long-distance scaling</span></td></tr>
+          <tr><td>Tentative regularity</td><td>—</td><td>Conditional above/below exponent equalities</td><td><span class="status expectation">qualified regularity extension</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Cell construction · <code>cell_construction_route_is_semantically_realized</code></summary><div>Certifies the full cell setup, selected reduced temperature and field, cell-spin construction, effective field, effective Ising description, free-energy decomposition, and correlation replacement.</div></details>
+        <details><summary>Scaling transformation · <code>scaling_transformation_route_is_semantically_realized</code></summary><div>Reconstructs the cell construction from checked premises and certifies the transformation calculation and selected-sector scaling output.</div></details>
+        <details><summary>Free-energy homogeneity · <code>free_energy_homogeneity_route_is_semantically_realized</code></summary><div>Reconstructs checked sector scaling and applies the supplied singular-free-energy comparison, whose output includes the value-level equations-(12a)-(18) bundle.</div></details>
+        <details><summary>Logarithmic specific heat · <code>logarithmic_specific_heat_route_is_semantically_realized</code></summary><div>Reconstructs the cell construction and above-critical logarithmic branch, retains the one-sided value formulas, then keeps regular compensation, modified-homogeneity continuation, and the two-sided formula bundle as distinct conditional outputs.</div></details>
+        <details><summary>Correlation and exponents · <code>correlation_and_exponents_route_is_semantically_realized</code></summary><div>Reconstructs checked scaling and homogeneity premises, retains the correlation and exponent formula bundles, and certifies all three main scaling outputs.</div></details>
+        <details><summary>Tentative regularity · <code>tentative_regularity_route_is_semantically_realized</code></summary><div>Independently certifies only the assumption-conditioned equation-(15) equality and above/below equalities.</div></details>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, and <code>routes_have_exact_predecessor_graph</code> certify graph structure. <code>local_setups_and_scope_are_independent_hypotheses</code> keeps the composite cell-variable setup and tentative scope local; <code>source_contracts_are_independent_hypotheses</code> prevents implication-valued calculations from masquerading as route consequences. <code>early_result_steps_apply_selected_inputs_and_contracts</code>, <code>late_result_steps_apply_selected_inputs_and_contracts</code>, and <code>result_steps_apply_exact_semantic_inputs</code> check where those contracts are applied, while <code>dependent_routes_consume_certified_predecessor_outputs</code> checks the remaining inherited-output chain. Coverage reconstructs those outputs from <code>ClaimsHold</code> rather than directly unpacking certificates. <code>every_source_claim_has_semantics</code> covers all twenty-one claims, and <code>route_semantic_realization_is_exhaustive</code> covers all six routes. <code>cell_model_retains_controlled_approximation_status</code> and <code>tentative_equalities_retain_author_expectation</code> prevent the scaling model and tentative equalities from being narrated as unconditional microscopic theorems. <code>two_valued_cell_spin_does_not_supply_effective_scaling_equations</code> blocks collapsing the cell-spin representation into later outputs, <code>two_valued_spin_does_not_supply_equation_four_spin_sum</code> blocks the value-level cell shortcut, <code>equations_fourteen_do_not_supply_tentative_equation_fifteen</code> blocks erasing the regularity premise, <code>above_logarithmic_formula_does_not_supply_equation_twenty_one</code> blocks erasing the second logarithmic branch, and <code>equation_thirty_two_does_not_supply_equation_twenty_five_a</code> blocks collapsing correlation and thermodynamic exponent calculations.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>L. P. Kadanoff, <em>Scaling Laws for Ising Models Near Tc</em>, Physics Physique Fizika 2 (1966), 263–272.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (81)</h3>
+            <p class="identifier-run"><code>cell_scale_domain_has_a_nontrivial_block_length</code><span aria-hidden="true"> · </span><code>transport_domain_retains_the_actual_length_hierarchy</code><span aria-hidden="true"> · </span><code>a_nonzero_power_law_and_one_length_rescaling_fix_the_field_exponent</code><span aria-hidden="true"> · </span><code>a_relevant_field_requires_the_reciprocal_length_power</code><span aria-hidden="true"> · </span><code>the_printed_field_power_conflicts_with_length_rescaling</code><span aria-hidden="true"> · </span><code>inhabited_length_covariance_excludes_the_printed_field_power</code><span aria-hidden="true"> · </span><code>printed_power_window_has_an_actual_admissible_nonzero_field</code><span aria-hidden="true"> · </span><code>printed_field_profile_is_inhabited_but_not_scale_covariant</code><span aria-hidden="true"> · </span><code>an_original_critical_field_can_leave_the_transformed_window</code><span aria-hidden="true"> · </span><code>reciprocal_power_window_has_an_actual_admissible_nonzero_field</code><span aria-hidden="true"> · </span><code>reciprocal_field_profile_is_covariant_but_not_the_printed_power</code><span aria-hidden="true"> · </span><code>correlation_window_retains_the_actual_length_hierarchy</code><span aria-hidden="true"> · </span><code>cell_spin_construction_retains_effective_ising_data</code><span aria-hidden="true"> · </span><code>established_cell_construction_retains_free_energy_and_correlation_equations</code><span aria-hidden="true"> · </span><code>established_cell_construction_retains_equations_four_through_eleven</code><span aria-hidden="true"> · </span><code>cell_scaling_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>cell_model_setup_makes_scaling_step_applicable</code><span aria-hidden="true"> · </span><code>cell_model_setup_realizes_selected_scaling_setup</code><span aria-hidden="true"> · </span><code>cell_transformation_realizes_shared_scaling_bridge</code><span aria-hidden="true"> · </span><code>cell_model_and_calculation_make_shared_scaling_route_applicable</code><span aria-hidden="true"> · </span><code>cell_source_inputs_realize_structural_scale_matching</code><span aria-hidden="true"> · </span><code>kadanoff_scale_matching_source_derivation_makes_shared_route_applicable</code><span aria-hidden="true"> · </span><code>cell_free_energy_and_correlation_reexpression_realizes_source_structural_scale_matching</code><span aria-hidden="true"> · </span><code>cell_model_establishes_free_energy_and_correlation_scaling</code><span aria-hidden="true"> · </span><code>cell_scaling_exhibits_nonvacuous_controlled_sector_matching</code><span aria-hidden="true"> · </span><code>established_cell_scaling_realizes_reexpressed_scale_matching</code><span aria-hidden="true"> · </span><code>cell_scaling_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>cell_model_establishes_theory_model_grounded_scaling</code><span aria-hidden="true"> · </span><code>grounded_cell_scaling_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>logarithmic_specific_heat_branch_retains_regular_compensation_and_conditional_outputs</code><span aria-hidden="true"> · </span><code>logarithmic_specific_heat_branch_retains_above_formula_bundle</code><span aria-hidden="true"> · </span><code>two_sided_logarithmic_specific_heat_branch_yields_equal_amplitudes</code><span aria-hidden="true"> · </span><code>two_sided_logarithmic_specific_heat_branch_retains_formula_bundle</code><span aria-hidden="true"> · </span><code>equation_twenty_two_magnetization_vanishes_iff_average_spin_vanishes</code><span aria-hidden="true"> · </span><code>equation_twenty_two_average_spin_vanishes_iff_free_energy_derivative_vanishes</code><span aria-hidden="true"> · </span><code>equation_twenty_three_susceptibility_vanishes_iff_derivative_vanishes</code><span aria-hidden="true"> · </span><code>equation_twenty_seven_contains_an_admissible_correlation_comparison</code><span aria-hidden="true"> · </span><code>selected_cell_equations_give_the_scoped_correlation_reexpression</code><span aria-hidden="true"> · </span><code>field_covariance_rejects_the_printed_equation_thirty</code><span aria-hidden="true"> · </span><code>exponent_formula_bundle_retains_fixed_nonzero_observable_normalizations</code><span aria-hidden="true"> · </span><code>correlation_calculation_retains_scoped_main_outputs</code><span aria-hidden="true"> · </span><code>scaling_comparisons_yield_homogeneity_and_direct_exponent_relations</code><span aria-hidden="true"> · </span><code>scaling_comparisons_retain_scoped_correlation_and_exponent_formulas</code><span aria-hidden="true"> · </span><code>scaling_comparisons_retain_fixed_nonzero_observable_normalizations</code><span aria-hidden="true"> · </span><code>scaling_comparisons_retain_equations_twelve_a_through_eighteen</code><span aria-hidden="true"> · </span><code>doubtful_effective_coupling_regularity_yields_only_conditional_equalities</code><span aria-hidden="true"> · </span><code>doubtful_effective_coupling_regularity_retains_equation_fifteen</code><span aria-hidden="true"> · </span><code>pointwise_proportionality_does_not_supply_fixed_observable_normalization</code><span aria-hidden="true"> · </span><code>fixed_nonzero_observable_normalization_does_not_imply_literal_equality</code><span aria-hidden="true"> · </span><code>two_valued_cell_spin_does_not_supply_effective_scaling_equations</code><span aria-hidden="true"> · </span><code>two_valued_spin_does_not_supply_equation_four_spin_sum</code><span aria-hidden="true"> · </span><code>equations_fourteen_do_not_supply_tentative_equation_fifteen</code><span aria-hidden="true"> · </span><code>above_logarithmic_formula_does_not_supply_equation_twenty_one</code><span aria-hidden="true"> · </span><code>equation_thirty_two_does_not_supply_equation_twenty_five_a</code><span aria-hidden="true"> · </span><code>one_sided_logarithmic_branch_does_not_supply_amplitude_equality</code><span aria-hidden="true"> · </span><code>actual_cell_projection_retains_the_cell_pair_probability_law</code><span aria-hidden="true"> · </span><code>actual_cell_pair_mean_is_the_projected_microscopic_mean</code><span aria-hidden="true"> · </span><code>finite_exponential_length_is_unique</code><span aria-hidden="true"> · </span><code>nonzero_prefactor_and_distance_rescaling_transport_finite_length</code><span aria-hidden="true"> · </span><code>rescaled_correlations_fix_the_ratio_of_finite_lengths</code><span aria-hidden="true"> · </span><code>an_exponential_profile_has_its_declared_length</code><span aria-hidden="true"> · </span><code>a_nonzero_large_distance_plateau_excludes_every_finite_length</code><span aria-hidden="true"> · </span><code>the_connected_profile_has_finite_length_but_the_raw_profile_does_not</code><span aria-hidden="true"> · </span><code>absolute_tail_agreement_does_not_identify_the_decay_length</code><span aria-hidden="true"> · </span><code>CorrelationRegimeWindow.transport_window_contains_an_eventual_distance_tail</code><span aria-hidden="true"> · </span><code>raw_and_mean_square_scaling_give_connected_correlation_scaling</code><span aria-hidden="true"> · </span><code>correlation_tails_and_finite_length_meaning_give_length_covariance</code><span aria-hidden="true"> · </span><code>equation_twenty_seven_gives_an_above_critical_correlation_tail</code><span aria-hidden="true"> · </span><code>critical_isotherm_correlations_with_finite_length_meaning_give_field_covariance</code><span aria-hidden="true"> · </span><code>equation_twenty_seven_establishes_nonvacuous_observable_transport</code><span aria-hidden="true"> · </span><code>two_cell_scalings_compose_through_the_actual_transformed_window</code><span aria-hidden="true"> · </span><code>supplied_cell_residuals_compose_with_the_correlation_prefactor</code><span aria-hidden="true"> · </span><code>a_subexponential_multiplicative_correction_preserves_finite_length</code><span aria-hidden="true"> · </span><code>distance_rescaling_with_subexponential_error_transports_finite_length</code><span aria-hidden="true"> · </span><code>two_sided_uniform_tail_bounds_give_subexponential_control</code><span aria-hidden="true"> · </span><code>relative_error_below_one_bounds_the_actual_tail_ratio</code><span aria-hidden="true"> · </span><code>relative_connected_tail_control_preserves_finite_length</code><span aria-hidden="true"> · </span><code>algebraic_prefactors_are_subexponential</code><span aria-hidden="true"> · </span><code>algebraically_modified_exponential_profiles_retain_their_length</code><span aria-hidden="true"> · </span><code>arbitrarily_small_raw_relative_error_can_hide_different_connected_lengths</code><span aria-hidden="true"> · </span><code>one_percent_raw_agreement_does_not_identify_connected_decay_length</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (9)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>cell_construction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>scaling_transformation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>free_energy_homogeneity_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>logarithmic_specific_heat_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>correlation_and_exponents_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>tentative_regularity_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (14)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>local_setups_and_scope_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>early_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>late_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>logarithmic_branch_keeps_compensation_and_case_outputs_separate</code><span aria-hidden="true"> · </span><code>logarithmic_branch_retains_case_assumption_status</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>cell_model_retains_controlled_approximation_status</code><span aria-hidden="true"> · </span><code>tentative_equalities_retain_author_expectation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (21)</h3>
+            <p class="identifier-run"><code>cellModelSetup</code><span aria-hidden="true"> · </span><code>cellVariableSetup</code><span aria-hidden="true"> · </span><code>cellVariableCalculation</code><span aria-hidden="true"> · </span><code>establishedCellVariableConstruction</code><span aria-hidden="true"> · </span><code>cellTransformationCalculation</code><span aria-hidden="true"> · </span><code>establishedCellScaling</code><span aria-hidden="true"> · </span><code>homogeneityCalculation</code><span aria-hidden="true"> · </span><code>singularFreeEnergyHomogeneous</code><span aria-hidden="true"> · </span><code>aboveLogarithmicSpecificHeat</code><span aria-hidden="true"> · </span><code>logarithmicSpecificHeatCalculation</code><span aria-hidden="true"> · </span><code>logarithmicRegularCompensation</code><span aria-hidden="true"> · </span><code>conditionalModifiedHomogeneity</code><span aria-hidden="true"> · </span><code>conditionalTwoSidedLogAmplitudeEquality</code><span aria-hidden="true"> · </span><code>correlationCalculation</code><span aria-hidden="true"> · </span><code>correlationHomogeneous</code><span aria-hidden="true"> · </span><code>coherenceLengthScaling</code><span aria-hidden="true"> · </span><code>exponentCalculation</code><span aria-hidden="true"> · </span><code>directExponentRelations</code><span aria-hidden="true"> · </span><code>effectiveCouplingRegularity</code><span aria-hidden="true"> · </span><code>tentativeRegularityCalculation</code><span aria-hidden="true"> · </span><code>tentativeAboveBelowEqualities</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (21)</h3>
+            <p class="identifier-run"><code>setup</code><span aria-hidden="true"> · </span><code>cellVariableSetup</code><span aria-hidden="true"> · </span><code>cellVariableCalculation</code><span aria-hidden="true"> · </span><code>cellVariableConstruction</code><span aria-hidden="true"> · </span><code>transformation</code><span aria-hidden="true"> · </span><code>scaling</code><span aria-hidden="true"> · </span><code>homogeneityCalculation</code><span aria-hidden="true"> · </span><code>freeEnergyHomogeneity</code><span aria-hidden="true"> · </span><code>aboveLogSetup</code><span aria-hidden="true"> · </span><code>logarithmicCalculation</code><span aria-hidden="true"> · </span><code>logarithmicCompensation</code><span aria-hidden="true"> · </span><code>modifiedHomogeneityContinuation</code><span aria-hidden="true"> · </span><code>logAmplitudeEquality</code><span aria-hidden="true"> · </span><code>correlationCalculation</code><span aria-hidden="true"> · </span><code>correlationHomogeneity</code><span aria-hidden="true"> · </span><code>coherenceScaling</code><span aria-hidden="true"> · </span><code>exponentCalculation</code><span aria-hidden="true"> · </span><code>exponentRelations</code><span aria-hidden="true"> · </span><code>couplingRegularity</code><span aria-hidden="true"> · </span><code>tentativeCalculation</code><span aria-hidden="true"> · </span><code>tentativeEqualities</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (21)</h3>
+            <p class="identifier-run"><code>stateCellSetup</code><span aria-hidden="true"> · </span><code>stateCellVariableSetup</code><span aria-hidden="true"> · </span><code>supplyCellVariableConstructionCalculation</code><span aria-hidden="true"> · </span><code>deriveCellVariableConstruction</code><span aria-hidden="true"> · </span><code>supplyTransformationCalculation</code><span aria-hidden="true"> · </span><code>establishScaling</code><span aria-hidden="true"> · </span><code>supplyHomogeneityCalculation</code><span aria-hidden="true"> · </span><code>deriveFreeEnergyHomogeneity</code><span aria-hidden="true"> · </span><code>stateAboveLogarithmicSpecificHeat</code><span aria-hidden="true"> · </span><code>supplyLogarithmicSpecificHeatCalculation</code><span aria-hidden="true"> · </span><code>deriveLogarithmicCompensation</code><span aria-hidden="true"> · </span><code>deriveModifiedHomogeneityContinuation</code><span aria-hidden="true"> · </span><code>deriveTwoSidedLogAmplitudeEquality</code><span aria-hidden="true"> · </span><code>supplyCorrelationCalculation</code><span aria-hidden="true"> · </span><code>deriveCorrelationHomogeneity</code><span aria-hidden="true"> · </span><code>deriveCoherenceScaling</code><span aria-hidden="true"> · </span><code>supplyExponentCalculation</code><span aria-hidden="true"> · </span><code>deriveExponentRelations</code><span aria-hidden="true"> · </span><code>assumeCouplingRegularity</code><span aria-hidden="true"> · </span><code>supplyTentativeRegularityCalculation</code><span aria-hidden="true"> · </span><code>deriveTentativeEqualities</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (6)</h3>
+            <p class="identifier-run"><code>cellConstruction</code><span aria-hidden="true"> · </span><code>scalingTransformation</code><span aria-hidden="true"> · </span><code>freeEnergyHomogeneity</code><span aria-hidden="true"> · </span><code>logarithmicSpecificHeat</code><span aria-hidden="true"> · </span><code>correlationAndExponents</code><span aria-hidden="true"> · </span><code>tentativeRegularity</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (6)</h3>
+            <p class="identifier-run"><code>approximateCellReduction</code><span aria-hidden="true"> · </span><code>controlledScalingComparison</code><span aria-hidden="true"> · </span><code>singularFreeEnergyComparison</code><span aria-hidden="true"> · </span><code>logarithmicSpecificHeatBranch</code><span aria-hidden="true"> · </span><code>longDistanceCorrelationScaling</code><span aria-hidden="true"> · </span><code>qualifiedRegularityExtension</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="cellConstruction">
+        <h3 data-route-field="identifier"><code>cellConstruction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>approximateCellReduction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCellSetup</code>, <code>stateCellVariableSetup</code>, <code>supplyCellVariableConstructionCalculation</code>, <code>deriveCellVariableConstruction</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>setup</code>, <code>cellVariableConstruction</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scalingTransformation">
+        <h3 data-route-field="identifier"><code>scalingTransformation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>controlledScalingComparison</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>cellConstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyTransformationCalculation</code>, <code>establishScaling</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scaling</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="freeEnergyHomogeneity">
+        <h3 data-route-field="identifier"><code>freeEnergyHomogeneity</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>singularFreeEnergyComparison</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>scalingTransformation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyHomogeneityCalculation</code>, <code>deriveFreeEnergyHomogeneity</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>freeEnergyHomogeneity</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="logarithmicSpecificHeat">
+        <h3 data-route-field="identifier"><code>logarithmicSpecificHeat</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>logarithmicSpecificHeatBranch</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>cellConstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateAboveLogarithmicSpecificHeat</code>, <code>supplyLogarithmicSpecificHeatCalculation</code>, <code>deriveLogarithmicCompensation</code>, <code>deriveModifiedHomogeneityContinuation</code>, <code>deriveTwoSidedLogAmplitudeEquality</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>logarithmicCompensation</code>, <code>modifiedHomogeneityContinuation</code>, <code>logAmplitudeEquality</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="correlationAndExponents">
+        <h3 data-route-field="identifier"><code>correlationAndExponents</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>longDistanceCorrelationScaling</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>scalingTransformation</code>, <code>freeEnergyHomogeneity</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyCorrelationCalculation</code>, <code>deriveCorrelationHomogeneity</code>, <code>deriveCoherenceScaling</code>, <code>supplyExponentCalculation</code>, <code>deriveExponentRelations</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>correlationHomogeneity</code>, <code>coherenceScaling</code>, <code>exponentRelations</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="tentativeRegularity">
+        <h3 data-route-field="identifier"><code>tentativeRegularity</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedRegularityExtension</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assumeCouplingRegularity</code>, <code>supplyTentativeRegularityCalculation</code>, <code>deriveTentativeEqualities</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>tentativeEqualities</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving six routes, twenty-one claims, the selected reduced temperature and field, cell site count, two-valued cell-spin construction, value-level equations (4)–(11), (12a)–(18), the one-sided/two-sided logarithmic formulas (12b)–(21), observable/correlation/exponent formulas (22)-(29), (31), (32) with three fixed nonzero physical normalization factors and the separately recorded and audited printed equation (30), effective Ising data, the two-observable scaling sector, free-energy and correlation homogeneity, coherence and exponent outputs, the independent tentative regularity extension with value-level equation (15), fourteen countermodels, and the shared scale-matching and grounding layers.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Kadanoff1966.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Kadanoff1966/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Kadanoff1966/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-critical","label":"Regime: critical","terms":["selected critical regime","critical Ising system","remain critical"]},
+      {"target":"concept-cell","label":"Scale: cells","terms":["cell scale","cell construction","scale hierarchy"]},
+      {"target":"concept-variable","label":"Variable: cell magnetization","terms":["two-valued cell magnetization","cell variable","internal alignment"]},
+      {"target":"concept-effective","label":"Construction: effective cell data","terms":["effective magnetic field","effective Ising description","cell site count","cell-spin sum","free-energy decomposition","correlation replacement"]},
+      {"target":"concept-closure","label":"Assumption: cell closure","terms":["nearest-neighbor cell closure","neighboring cells","additional long-range cell interaction"]},
+      {"target":"concept-restoration","label":"Operation: scale restoration","terms":["scale restoration","restored-scale effective description","comparison scale"]},
+      {"target":"concept-sector","label":"Sector: selected observables","terms":["selected scaling sector","two selected observables","selected sector"]},
+      {"target":"concept-free","label":"Result: free-energy homogeneity","terms":["singular free-energy homogeneity","homogeneous singular free energy"]},
+      {"target":"concept-correlation","label":"Result: correlation scaling","terms":["correlation homogeneity","homogeneous long-distance correlation"]},
+      {"target":"concept-coherence","label":"Result: coherence scaling","terms":["coherence-length scaling","coherence scaling"]},
+      {"target":"concept-exponents","label":"Result: exponent relations","terms":["direct exponent relations","six direct experimental exponent relations","main exponent result"]},
+      {"target":"concept-tentative","label":"Scope: tentative regularity","terms":["tentative regularity extension","effective-coupling regularity","above/below exponent equalities"]},
+      {"target":"concept-shared","label":"Semantics: coarse-grained scaling","terms":["shared coarse-grained scaling","coarse-graining route","reexpressed scale matching","theory–world grounding"]},
+      {"target":"eq-scale-hierarchy","label":"Equation 1: scale hierarchy","terms":["microscopic length","smaller than the coherence length"]},
+      {"target":"eq-cell-closure","label":"Equation 2: cell assumptions","terms":["transformed correlations remain long ranged","two-valued"]},
+      {"target":"eq-cell-variable-construction","label":"Equation 3: effective cell construction","terms":["effective magnetic field","effective Ising cell description","free-energy decomposition"]},
+      {"target":"eq-scaling-bridge","label":"Equation 4: scaling bridge","terms":["block description","prediction scaling"]},
+      {"target":"eq-free-energy-homogeneity","label":"Equation 5: free-energy result","terms":["comparison of singular terms","equations (16)–(18)"]},
+      {"target":"eq-correlation-exponents","label":"Equation 6: direct consequences","terms":["correlation comparison","exponent calculation"]},
+      {"target":"eq-tentative","label":"Equation 7: tentative equalities","terms":["more tenuous","conditional above/below"]},
+      {"target":"eq-shared","label":"Equation 8: grounded scaling","terms":["controlled block step","claim-by-claim interpretation bridge"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

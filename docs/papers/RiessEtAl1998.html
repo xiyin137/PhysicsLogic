@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Riess et al.'s 1998 supernova acceleration paper.">
+  <title>Observational Evidence from Supernovae for an Accelerating Universe — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 143</span></div>
+      <p class="kicker">Formal reconstruction · Type-Ia sample construction, cross-band light curves, luminosity distances, scoped FRW likelihood, acceleration interpretation, named systematics, age, and cosmic fate</p>
+      <h1>Observational Evidence from Supernovae for an Accelerating Universe and a Cosmological Constant</h1>
+      <p class="subtitle">From classified high-redshift supernovae to a qualified positive-Λ preference—without confusing statistical fit, interpretation, and exhaustive certainty</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Adam G. Riess and collaborators</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.RiessEtAl1998</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">A 15-object primary spectroscopic Type-Ia sample is constructed from ten new high-redshift candidates and compared with 34 nearby supernovae after redshift assignment, calibrated and host-subtracted photometry, and exclusion of an uncertain highest-redshift object. Phase- and color-aware cross-band corrections and two principal light-curve methods yield luminosity-distance data 0.25–0.28 magnitude above the low-density Λ=0 prediction. Within the scoped FRW family, the fit gives 3–4σ evidence for positive Λ and flat-universe estimates ΩΛ = 0.68 ± 0.10 and 0.84 ± 0.09. A separate two-component bridge yields current acceleration at 2.8–3.9σ and q0 = −1.0 ± 0.4. Named systematic checks preserve the sign but leave evolution serious and possible alternatives open. The separate consequence route retains an age of 14.2 ± 1.5 Gyr and eternal expansion at 3–4σ.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">6 routes · 19 semantic claims · 19 sourced steps · 1 independent observational root · 6 independent calculation contracts · 5 typed source equations · 1 explicit deceleration relation · output-led established results · 2 sibling post-fit routes (robustness and age/fate) · 1 complete assembly · 1 grounded shared standard-candle adapter · 1 source-sensitive shared structural explanation · 20 formal countermodels · 4 epistemic-status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The Lean formalization reconstructs an observational inference chain rather than treating the supernova result as a single measurement. Spectral classification, host redshifts, calibrated photometry, host subtraction, and an explicit exclusion first define the primary sample. Cross-band corrections and two light-curve methods then produce luminosity distances with uncertainties, while the snapshot route remains separately qualified.</p>
+        <p>The cosmological inference is model-scoped. A selected FRW distance family, nonnegative-matter restriction, exclusion of bouncing non-big-bang models, likelihood assumptions, peculiar-velocity treatment, and nuisance distance scale define each method's likelihood. Proper normalization and the actual Hubble-parameter marginal retain separate positive-Lambda and acceleration events. The acceleration interpretation requires the latter probability calculation as well as the two-component relation; positive Lambda alone is insufficient.</p>
+        <p>Robustness and consequences branch after the fit. Named systematic checks preserve the preference but leave evolution and unquantified alternatives open. Dynamical age and eternal-expansion fate are calculated from the fitted parameters and retained as logically distinct consequences, with the age keeping its distance-scale systematic.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> This edition follows <code>RiessEtAl1998.lean</code>, its <code>DistancePrediction.lean</code> helper, source map, coverage, fidelity certificate, and the imported <code>StandardCandleSelection</code> semantics in <code>Framework/StandardCandleAccelerationInference.lean</code>. The explicitly identified independent numerical diagnostic is checked in <code>scripts/CheckIndependentReuse.lean</code>. The displayed sample count, magnitude excess, density estimates, significance ranges, q0 estimate, age, eternal-expansion significance, luminosity-distance definition, FRW luminosity-distance integral, predicted distance-modulus equation, chi-square equation, and two-component deceleration equation are proposition-valued Lean outputs. Their calculations remain imported hypotheses; established results retain only setup and direct outputs. The five printed equations and named deceleration relation are explicit source claims rather than hidden theorem parameters. Route certificates witness predecessor availability only; each substantive result recovers its selected atoms from <code>ClaimsHold</code>. The source-sensitive shared theorem begins from raw observation, distance-reduction, likelihood, deceleration, and robustness premises rather than an established terminal package.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#sample">2 · Sample and distances</a>
+      <a href="#fit">3 · Cosmological inference</a>
+      <a href="#robustness">4 · Systematics</a>
+      <a href="#consequences">5 · Age, fate, synthesis</a>
+      <a href="#shared-semantics">6 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Evidence, calibration, fit, interpretation, robustness, and consequence are six different stages</h2></div>
+        <p class="lead dropcap">The route graph starts with sample construction and passes through a deferred light-curve reduction to calibrated distances. A scoped FRW likelihood calculation then produces a parameter preference, while an interpretive bridge supplies the acceleration reading. Robustness and age/fate are sibling routes that consume the cosmological inference. The final route conjoins distance data, inference, robustness, and consequences without turning statistical preference into unconditional physical truth.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>Classified observational sample</strong><span>10 new high-z candidates · 34 nearby events · Type-Ia spectra · redshifts · calibrated host-subtracted photometry · uncertain-object exclusion</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node entropy"><strong>Calibrated luminosity distances</strong><span>cross-band phase/color corrections · two light-curve methods · consistent samples · qualified snapshot route · uncertainties</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ scoped model and likelihood</div>
+          <div class="route-node mode"><strong>Normalized method posteriors</strong><span>Λ=0 reference disfavored · separate positive-Lambda and acceleration-region calculations</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ two-component acceleration bridge</div>
+          <div class="route-node conclusion"><strong>Current-acceleration inference</strong><span>interpretation within the selected FRW family</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ two consequences</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node extension"><strong>Qualified robustness</strong><span>methods and cuts stable · named systematics assessed · evolution serious · alternatives remain</span></div></div>
+            <div class="route-branch"><div class="route-node extension"><strong>Age and fate</strong><span>dynamical age with distance-scale systematic · eternal expansion · distinct from current acceleration</span></div></div>
+          </div>
+          <figcaption id="route-caption">Figure 1. Six source-mapped routes, including final assembly. Robustness and age/fate do not depend on one another.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Sample to luminosity distances</td><td><span class="status deferred">deferred empirical reduction</span></td><td>Cross-band, light-curve, snapshot, and uncertainty calculations remain explicit.</td></tr>
+          <tr><td>Distances to parameter preference</td><td><span class="status deferred">deferred likelihood calculation</span></td><td>The selected FRW family and likelihood assumptions define the domain.</td></tr>
+          <tr><td>Posterior acceleration region to physical acceleration</td><td><span class="status interpretation">two-component interpretation</span></td><td>The separate acceleration integral and its normalization are required; positive Lambda alone does not suffice.</td></tr>
+          <tr><td>Named checks to robustness</td><td><span class="status open">assessed, not exhaustive</span></td><td>Evolution remains serious and all alternatives are not excluded.</td></tr>
+          <tr><td>Fitted parameters to age and fate</td><td><span class="status deferred">separate calculations</span></td><td>Age keeps a distance-scale systematic; age/fate are distinct from acceleration.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="sample">
+        <div class="section-head"><span class="section-number">02</span><h2>The cosmological fit begins only after a classified sample becomes calibrated distance data</h2></div>
+        <p class="lead">The observational setup records ten new high-redshift candidates, a final 15-object spectroscopic sample, and a nearby sample of 34. The spectroscopic sample lies in the selected high-redshift window; spectra identify its Type-Ia members and assign host redshifts. Photometry is calibrated, host-galaxy light is subtracted, the uncertain highest-redshift object is excluded from the primary sample, and the final sample is explicitly constructed.</p>
+
+        <div class="equation conclusion" id="eq-sample">
+          10 new candidates + 15-object spectroscopic sample + 34 nearby events + redshift window
+          + Type-Ia spectral classification and host redshifts
+          + calibrated host-subtracted photometry
+          + uncertain-object exclusion
+          ⇒ primary observational sample.
+          <span class="condition"><code>discovery_classification_and_photometry_construct_primary_sample</code>; author TeX lines 322–546</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The source-printed definition of luminosity distance is retained separately from the empirical reduction. It constrains the paper-local distance readout on the nonnegative-luminosity, positive-flux domain; it does not pretend to derive the photometry.</p>
+
+        <div class="equation" id="eq-luminosity-definition">
+          D<sub>L</sub> = sqrt(L / (4πF)), with L ≥ 0 and F &gt; 0.
+          <span class="condition"><code>PrintedLuminosityDistanceDefinitionOne</code> · <code>established_distance_data_retain_printed_luminosity_distance_definition_one</code>; source equation (1), author TeX lines 727–730</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>The distance calculation then applies cross-band corrections using phase and color, treats nearby and distant samples consistently, applies two light-curve methods, and keeps snapshot distances separately qualified. It derives luminosity distances and assigns their uncertainties, including the encoded 0.25–0.28 magnitude excess over the low-density Λ=0 prediction.</p>
+
+        <div class="equation conclusion" id="eq-distance">
+          constructed Type-Ia sample
+          + phase/color cross-band corrections
+          + two principal light-curve methods
+          + consistent nearby/distant treatment
+          + qualified snapshot route
+          <br>
+          ⇒ luminosity-distance data with assigned uncertainties
+          and 0.25–0.28 magnitude excess over the reference prediction.
+          <span class="condition"><code>calibrated_light_curves_establish_distance_data</code>; author TeX lines 547–721</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Calibrated-distance theorem</span><span class="status deferred">empirical reduction supplied, composition checked</span></div><p>The result retains the complete sample, the printed luminosity-distance definition, and every direct calibration, distance, uncertainty, and magnitude-excess output. It does not retain the implication-valued calculation contract.</p><span class="source-anchor"><code>EstablishedDistanceData</code> · <code>established_distance_data_retain_printed_luminosity_distance_definition_one</code> · <code>established_distance_data_retain_reported_distance_excess</code></span></div>
+
+        <p><code>calibrated_distances_do_not_supply_a_cosmological_fit</code> formally separates evidence construction from the next inferential stage.</p>
+      </section>
+
+      <section id="fit">
+        <div class="section-head"><span class="section-number">03</span><h2>The likelihood preference becomes acceleration only through a scoped physical bridge</h2></div>
+        <p class="lead">The model setup selects an FRW luminosity-distance family valid over the chosen redshift window and a Λ=0 reference within it. The reference is declared nonaccelerating under the selected interpretation. The allowed domain keeps nonnegative matter and separately excludes bouncing non-big-bang models for which the paper says its luminosity-distance equation is not solvable. The likelihood treats distance measurements as Gaussian and independent, includes peculiar-velocity uncertainty, and marginalizes the nuisance distance scale.</p>
+
+        <p>The selected FRW family is not merely named. The paper's curvature-dependent luminosity-distance formula carries the curvature identity, radial integral, and <em>sinn</em> branch. Because its displayed nonflat factor is singular at zero curvature while the paper also fits flat universes, the Lean proposition keeps the flat continuous-limit branch explicitly.</p>
+
+        <div class="equation" id="eq-frw-distance">
+          D<sub>L</sub> = c H<sub>0</sub><sup>−1</sup>(1+z)|Ω<sub>k</sub>|<sup>−1/2</sup>
+          sinn(|Ω<sub>k</sub>|<sup>1/2</sup> ∫<sub>0</sub><sup>z</sup>
+          [(1+z)²(1+Ω<sub>M</sub>z) − z(2+z)Ω<sub>Λ</sub>]<sup>−1/2</sup> dz),
+          with Ω<sub>k</sub> = 1 − Ω<sub>M</sub> − Ω<sub>Λ</sub>;
+          sinh for Ω<sub>k</sub> &gt; 0, sin for Ω<sub>k</sub> &lt; 0,
+          and an explicit flat limit at Ω<sub>k</sub> = 0.
+          <span class="condition"><code>PrintedFRWLuminosityDistanceEquationTwo</code> · <code>established_inference_retains_printed_frw_luminosity_distance_equation_two</code>; source equation (2), author TeX lines 739–746</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>The FRW equation is required on the image of the allowed posterior parameter domain, at each fitted observation. The paper then turns a positive predicted luminosity distance in megaparsecs into a predicted distance modulus. The actual unit, positivity, and logarithmic equality must all hold there. It next defines the chi-square statistic as a finite sum of squared predicted-minus-observed modulus residuals divided by the observational and peculiar-velocity variance.</p>
+
+        <div class="equation" id="eq-predicted-modulus">
+          μ<sub>p</sub> = 5 log<sub>10</sub> D<sub>L</sub> + 25,
+          with D<sub>L</sub> &gt; 0 and actual Mpc units at every selected fit input.
+          <span class="condition"><code>PrintedPredictedDistanceModulusEquationThree</code> · <code>established_inference_retains_printed_predicted_distance_modulus_equation_three</code>; source equation (3), author TeX lines 745–747</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="equation" id="eq-selected-geometric-likelihood">
+          theta in allowed posterior domain, i in fit sample:<br>
+          unit(theta,i)=Mpc and D_L(theta,i)&gt;0;<br>
+          mu_p(theta,i)=5 log10 D_L(theta,i)+25.<br>
+          chi_m^2(theta)=sum_i [5 log10 D_L(theta,i)+25-mu_0,m,i]^2 / v_m,i &gt;=0.
+          <span class="condition">v_m,i&gt;0; m selects the actual method data and fit</span>
+        </div>
+        <div class="logic-note" id="selected-distance-scope">
+          <p><code>DistancePrediction.lean</code> supplies actual unit conversion and selected-input semantics. <code>established_inference_uses_selected_geometric_distances_in_the_likelihood</code> checks the connection from the retained paper equations and method representation to this geometric chi-square. Excluded numerical continuations are not certified physical predictions.</p>
+          <p>A nonempty parsec-valued sample can satisfy a conditional Mpc formula without having any Mpc input. The stronger selected-input contract rejects it. Another witness has valid selected predictions and a negative distance at an excluded model. Positivity along the observed redshift interval does not itself prove a complete nonbouncing cosmological history.</p>
+          <p>An independent two-observation client uses distances 20 and 40 Mpc, residuals 1 and 2, and variances 1 and 4. The public deduction gives geometric chi-square 2; this is not a reconstruction of the historical fit or a new acceleration probability.</p>
+        </div>
+
+        <div class="logic-note" id="absolute-calibration-normalization">
+          <h3>Relative normalization and absolute calibration are different inputs</h3>
+          <p>Multiplying the actual flat or nonflat FRW distance by H<sub>0</sub> cancels its explicit inverse-Hubble factor. The remaining shape uses the same radial integral and curvature branch. With an explicit absolute magnitude M, the shared calculation gives m = M + 5 log<sub>10</sub>d<sub>L</sub> + 25 and calM = M - 5 log<sub>10</sub>H<sub>0</sub> + 25.</p>
+          <p>Scaling H<sub>0</sub> by s &gt; 0 and distance by 1/s changes the distance modulus by -5 log<sub>10</sub>s. The apparent magnitude stays fixed only when M changes along with it. At fixed FRW shape and fixed absolute calibration, equal distance moduli instead identify H<sub>0</sub>. This exact conditional statement is not a claim of zero measurement uncertainty and does not remove the source's independent Cepheid calibration.</p>
+          <p>A separate countermodel keeps the printed modulus and weighted-residual arithmetic but changes distance from 100 to 200 Mpc while leaving its stored logarithm at 2. It is rejected: the logarithm must belong to the actual distance.</p>
+          <span class="source-anchor"><code>printed_frw_distance_cancels_explicit_hubble_normalization</code> · <code>fixed_absolute_calibration_identifies_hubble_scale_at_fixed_frw_shape</code> · <code>an_independent_log_readout_does_not_realize_the_distance_modulus</code>; author TeX lines 739-747 and 842-882</span>
+          <p><code>positive_hubble_nuisance_pushforward_retains_domain_and_cosmological_posterior</code> transports the same posterior under a positive H0-coordinate scaling. It preserves the positive nuisance domain and cosmological marginal, but makes no claim about a refit with a newly chosen prior.</p>
+        </div>
+
+        <div class="equation" id="eq-chi-square">
+          χ² = Σ<sub>i</sub> (μ<sub>p,i</sub> − μ<sub>0,i</sub>)² /
+          (σ<sub>μ0,i</sub>² + σ<sub>v</sub>²),
+          with every variance denominator positive.
+          <span class="condition"><code>PrintedChiSquareEquationFour</code> · <code>established_inference_retains_printed_chi_square_equation_four</code>; source equation (4), author TeX lines 757–763</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>A supplied likelihood calculation takes those printed formulas together with calibrated data and the scoped model setup, then returns the likelihood, disfavoring of the Λ=0 reference, preference for a positive-Λ region at 3–4σ, and the two method-dependent flat-universe estimates ΩΛ = 0.68 ± 0.10 and 0.84 ± 0.09.</p>
+
+        <div class="equation" id="eq-fit">
+          calibrated distance data
+          + scoped FRW luminosity-distance family
+          + nonnegative-matter domain
+          + excluded bouncing/non-big-bang domain
+          + Gaussian independent-distance likelihood
+          + peculiar-velocity uncertainty
+          + marginalized distance scale
+          <br>
+          ⇒ Λ=0 reference disfavored
+          and positive-Λ region preferred at 3–4σ,
+          with flat-universe ΩΛ = 0.68 ± 0.10 and 0.84 ± 0.09.
+          <span class="condition"><code>CosmologicalFitCalculation</code>; equations (5)–(15), author TeX lines 722–1003</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>The acceleration conclusion requires another premise: a two-component deceleration relation for the selected model family. Its source-printed value-level equation is retained separately, so the relation name cannot silently stand in for the formula.</p>
+
+        <div class="equation" id="eq-deceleration-formula">
+          q<sub>0</sub> = Ω<sub>M</sub> / 2 − Ω<sub>Λ</sub>
+          in the selected two-component model.
+          <span class="condition"><code>PrintedTwoComponentDecelerationEquation</code> · <code>established_inference_retains_printed_two_component_deceleration_equation</code>; author TeX lines 1019–1024</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>The two methods use separate data and chi-square functions. Their prior measure is uniform on the declared physical parameter domain, with matter, Lambda, and Hubble coordinates explicitly identified with the fitted cosmology. The normalization is an actual integral and must be nonzero and finite.</p>
+
+        <div class="equation" id="eq-posterior-normalization">
+          L_m(theta)=exp(-chi_m^2(theta)/2); Z_m=integral L_m d pi_m.
+          <br>0&lt;Z_m&lt;infinity; mu_m(A)=integral_A L_m d pi_m / Z_m.
+          <br>pi_m is the restricted uniform prior; m selects MLCS or template data.
+          <span class="condition"><code>posteriorLikelihood</code> · <code>PosteriorModelSetup</code> · <code>AccelerationPosteriorCalculation</code>; source equations (4)-(10), author TeX lines 757-841; proper normalization is an explicit calculation input</span>
+          <span class="eqno">(8a)</span>
+        </div>
+
+        <div class="equation" id="eq-actual-acceleration-probability">
+          A={Lambda&gt;M/2}; nu_m(A)=mu_m(A x R_H0).
+          <br>P_MLCS(q0&lt;0)&gt;=0.995; P_template(q0&lt;0)&gt;0.999.
+          <br>Positive-Lambda probability is a different event.
+          <span class="condition"><code>the_actual_hubble_marginal_retains_the_joint_acceleration_integral</code> · <code>the_two_source_probability_calculations_establish_actual_acceleration_evidence</code>; author TeX lines 1019-1047; quoted probabilities are imported numerical calculations, not inferred from sigmas</span>
+          <span class="eqno">(8b)</span>
+        </div>
+
+        <div class="equation" id="eq-posterior-boundaries">
+          nu_m(q0&lt;=0)=nu_m(q0&lt;0)+nu_m(q0=0).
+          <br>A density gives the coasting line zero mass; a coasting atom need not.
+          <br>A separate flat prior uses Lambda&gt;1/3, not Lambda&gt;0.
+          <span class="condition"><code>the_joint_density_justifies_the_printed_weak_acceleration_boundary</code> · <a href="../../PhysicsLogic/Framework/StandardCandleAccelerationInference.lean">shared flat-prior threshold theorem</a>; the flat branch is not the primary two-dimensional posterior</span>
+          <span class="eqno">(8c)</span>
+        </div>
+
+        <p>The interpretation bridge takes the full fit setup, actual acceleration posterior evidence, named two-component relation, and printed equation. The main result retains that evidence, including both method-specific bounds. Sigma conversion and the point estimate remain separate reported outputs, not mathematical consequences of the sign alone. The constructed probability controls and independent finite client are not historical fitted distributions or a new supernova analysis.</p>
+
+        <div class="equation conclusion" id="eq-acceleration">
+          normalized method-specific acceleration probabilities
+          + two-component deceleration relation
+          + explicit interpretation bridge
+          ⇒ fit preference interpreted as current acceleration at 2.8–3.9σ
+          with q0 = −1.0 ± 0.4.
+          <span class="condition"><code>scoped_likelihood_and_two_component_bridge_establish_acceleration_preference</code>; Table 8 and Figures 6–7</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p><code>established_inference_retains_actual_acceleration_posterior_evidence</code> makes the posterior evidence available after the full paper route. The shared adapter also requires it; the old positive-Lambda interpretation flag cannot bypass the region calculation.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Scoped cosmological-inference theorem</span><span class="status interpretation">likelihood + physical interpretation</span></div><p>The result retains the distance result, model setup, printed FRW-distance, distance-modulus, and chi-square equations, both physical-domain restrictions, direct fit outputs, named deceleration relation, printed deceleration equation, acceleration reading, significance ranges, and q0 estimate. It does not retain fit or interpretation calculation contracts.</p><span class="source-anchor"><code>EstablishedCosmologicalInference</code> · <code>established_inference_retains_printed_frw_luminosity_distance_equation_two</code> · <code>established_inference_retains_printed_predicted_distance_modulus_equation_three</code> · <code>established_inference_retains_printed_chi_square_equation_four</code> · <code>established_inference_retains_printed_two_component_deceleration_equation</code> · <code>established_inference_retains_reported_quantitative_results</code></span></div>
+
+        <p><code>a_preferred_parameter_region_does_not_by_itself_supply_acceleration</code> protects the bridge, while <code>acceleration_retains_interpretive_status</code> audits its ancestry.</p>
+      </section>
+
+      <section id="robustness">
+        <div class="section-head"><span class="section-number">04</span><h2>Robustness to assessed systematics is not exhaustive certainty</h2></div>
+        <p class="lead">The robustness calculation begins from the established cosmological inference. The two distance methods agree on the sign; removing the uncertain highest-redshift object preserves the conclusion; and a high-confidence sample cut also preserves it.</p>
+
+        <p>The source map anchors the named assessment to evolution, extinction, selection, a local void, lensing, fitting method, and contamination. Those assessed effects fail to reconcile the Λ=0 reference, and the acceleration conclusion is robust to them. But evolution remains a serious concern, and the proposition that all possible systematics have been excluded is explicitly negated.</p>
+
+        <p>The shared <code>StandardCandleSelection</code> semantics separates peak magnitude, detection-phase dimming, shape correction, and residual scatter. Selection reweights the population by detection efficiency. With positive detected weight, standardization removes the modeled shape term and the remaining distance error is the residual. The selection shift is its selected mean minus its population mean; the relative comparison retains the high-redshift shift minus the low-redshift shift.</p>
+        <p><code>exact_shape_standardization_removes_luminosity_selection_when_no_residual_scatter_remains</code> makes the zero-residual condition explicit. A sharp-limit population selects a bright tail yet has zero standardized-distance bias. Zero detected weight, by contrast, cannot supply an observed population even though totalized division returns a number. These finite controls do not reproduce the survey simulations, and zero selection shift does not imply exact absolute calibration.</p>
+
+        <div class="equation conclusion" id="eq-robustness">
+          two methods agree on sign
+          + uncertain-object and high-confidence cuts preserve result
+          + named systematic alternatives assessed
+          + assessed effects fail to restore Λ=0 reference
+          <br>
+          ⇒ preference robust to assessed systematics,
+          while evolution remains serious
+          and exhaustive exclusion is false.
+          <span class="condition"><code>assessed_systematics_preserve_preference_but_not_exhaustive_certainty</code>; Section 5</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Qualified robustness theorem</span><span class="status open">named checks + residual obligation</span></div><p>The source-map audit <code>robustness_retains_open_systematic_obligation</code> makes the residual concern part of the conclusion’s ancestry.</p><span class="source-anchor"><code>EstablishedRobustnessAssessment</code></span></div>
+
+        <p><code>robustness_to_named_systematics_does_not_exclude_every_alternative</code> supplies the formal non-implication.</p>
+      </section>
+
+      <section id="consequences">
+        <div class="section-head"><span class="section-number">05</span><h2>Cosmic age and fate are consequences of the fitted parameters, not restatements of acceleration</h2></div>
+        <p class="lead">A separate calculation uses the established cosmological inference to derive a dynamical age of 14.2 ± 1.5 Gyr and eternal expansion at 3–4σ. The age retains a distance-scale systematic. An explicit distinction says that age and fate are different conclusions from the current-acceleration interpretation.</p>
+
+        <div class="equation conclusion" id="eq-consequences">
+          established scoped cosmological fit
+          ⇒ dynamical age 14.2 ± 1.5 Gyr with retained distance-scale systematic
+          + eternal-expansion fate at 3–4σ;
+          <br>
+          age and fate remain distinct from current acceleration.
+          <span class="condition"><code>fitted_parameters_yield_separate_age_and_fate_consequences</code>; author TeX lines 939–1147</span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <p>The final theorem joins four results—the calibrated distances, cosmological inference, robustness assessment, and age/fate consequences—without adding a new physical claim.</p>
+
+        <div class="equation conclusion" id="eq-complete">
+          calibrated distance data
+          + scoped acceleration inference
+          + qualified robustness
+          + separate age and fate consequences
+          ⇒ complete Riess et al. paper result.
+          <span class="condition"><code>paper_conclusions_from_distinct_observation_fit_robustness_and_consequence_routes</code></span>
+          <span class="eqno">(12)</span>
+        </div>
+
+        <p><code>complete_result_retains_deferred_interpretive_and_open_status</code> confirms that deferred calculations, interpretation, and open systematic obligations all remain in the final result’s ancestry.</p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">06</span><h2>The paper realizes a grounded standard-candle acceleration-inference pattern</h2></div>
+        <p class="lead">The shared adapter selects the description, spectroscopic sample, calibration, distance evidence, FRW family, Λ=0 reference, fit, systematic assessment, acceleration interpretation, and regime. Its model-family-validity relation now consumes both Riess-specific domain restrictions, then maps the paper’s sample and distance predicates into observational accessibility and obtaining of evidence; maps the fit outputs into model support and reference disfavor; and maps the robustness result into assessed named systematics plus unquantified remaining alternatives.</p>
+
+        <div class="equation conclusion" id="eq-shared">
+          constructed standard-candle evidence
+          + scoped model/reference setup
+          + calculated fit
+          + acceleration interpretation
+          + assessed-but-nonexhaustive robustness
+          ⇒ established shared standard-candle acceleration inference.
+          <span class="condition"><code>paper_results_realize_shared_standard_candle_acceleration_inference</code></span>
+          <span class="eqno">(13)</span>
+        </div>
+
+        <p>The ordinary shared explanation retains the complete five-stage route. The stronger source-sensitive explanation additionally records Riess's typed MLCS/template/snapshot distance, scoped-likelihood, two-component-deceleration, and qualified-robustness derivation. <code>riess_calculation_stages_make_shared_standard_candle_route_applicable</code> executes those raw stages, and <code>two_method_distance_likelihood_realizes_source_structural_acceleration_explanation</code> then enters the shared explanation framework; neither consumes <code>EstablishedDistanceData</code>, an established cosmological inference, or the shared endpoint. A finite framework countermodel proves that the same acceleration output and ordinary explanation need not carry this source derivation.</p>
+
+        <p>The interpretation names calibrated supernova cosmology as the theory and the observed supernova universe as the represented world. Grounding requires the exact calibrated-distance and scoped FRW-comparison setup through <code>riess_inputs_realize_selected_standard_candle_setup</code>, but no likelihood, acceleration, or robustness output. Combining it with the independently established inference transfers every shared claim to theory entailment and truth in that world.</p>
+
+        <div class="equation conclusion" id="eq-grounded">
+          established shared inference
+          + calibrated-distance and FRW-comparison setup grounding
+          + observed-supernova-universe representation
+          ⇒ grounded inference
+          ⇒ every shared claim transfers to theory and world.
+          <span class="condition"><code>riess_inputs_realize_selected_standard_candle_setup</code> · <code>paper_results_establish_grounded_shared_standard_candle_inference</code> · <code>grounded_standard_candle_result_transfers_every_shared_claim</code></span>
+          <span class="eqno">(14)</span>
+        </div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Terms linked throughout the article resolve to these paper-local definitions and results.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-sample" data-concept-definition><h3>Primary Type-Ia sample</h3><p>The classified, redshifted, calibrated, host-subtracted spectroscopic sample with the uncertain highest-redshift object excluded.</p><span class="source-anchor"><code>ObservationalSampleSetup</code></span></article>
+          <article class="concept-entry" id="concept-distance" data-concept-definition><h3>Calibrated distance data</h3><p>The luminosity distances and uncertainties obtained through cross-band corrections, two light-curve methods, and separately qualified snapshots, with the printed luminosity-distance definition and a 0.25–0.28 magnitude excess over the reference prediction retained.</p><span class="source-anchor"><code>EstablishedDistanceData</code> · <code>PrintedLuminosityDistanceDefinitionOne</code></span></article>
+          <article class="concept-entry" id="concept-model" data-concept-definition><h3>Scoped FRW fit</h3><p>The selected distance family, retained curvature-dependent FRW distance equation, nonaccelerating Λ=0 reference, nonnegative-matter domain, excluded bouncing/non-big-bang region, likelihood, velocity uncertainty, and marginalized scale.</p><span class="source-anchor"><code>CosmologicalModelSetup</code> · <code>PrintedFRWLuminosityDistanceEquationTwo</code> · <code>bouncingNoBigBangRegionExcludedAt</code></span></article>
+          <article class="concept-entry" id="concept-preference" data-concept-definition><h3>Positive-Λ preference</h3><p>The 3–4σ likelihood preference with flat-universe method estimates ΩΛ = 0.68 ± 0.10 and 0.84 ± 0.09, using the retained FRW-distance, predicted-modulus, and chi-square equations.</p><span class="source-anchor"><code>CosmologicalFitCalculation</code> · <code>PrintedFRWLuminosityDistanceEquationTwo</code> · <code>PrintedPredictedDistanceModulusEquationThree</code> · <code>PrintedChiSquareEquationFour</code></span></article>
+          <article class="concept-entry" id="concept-acceleration" data-concept-definition><h3>Current-acceleration inference</h3><p>The 2.8–3.9σ acceleration reading with q0 = −1.0 ± 0.4, obtained through the named two-component relation, its printed equation, and explicit bridge.</p><span class="source-anchor"><code>EstablishedCosmologicalInference</code> · <code>PrintedTwoComponentDecelerationEquation</code></span></article>
+          <article class="concept-entry" id="concept-robustness" data-concept-definition><h3>Qualified robustness</h3><p>Stability under two methods, sample cuts, and named systematic checks, with evolution and unquantified alternatives retained.</p><span class="source-anchor"><code>EstablishedRobustnessAssessment</code></span></article>
+          <article class="concept-entry" id="concept-consequences" data-concept-definition><h3>Age and fate consequences</h3><p>A 14.2 ± 1.5 Gyr dynamical age with distance-scale systematic and a 3–4σ eternal-expansion result, explicitly distinct from acceleration.</p><span class="source-anchor"><code>EstablishedCosmologicalConsequences</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared standard-candle inference</h3><p>The reusable evidence-to-fit-to-interpretation-to-qualified-robustness pattern realized by the paper.</p><span class="source-anchor"><code>selectedStandardCandleAccelerationModel</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Grounded supernova semantics</h3><p>The exact calibrated-evidence and FRW-comparison setup interpreted in calibrated supernova cosmology and the observed universe, without importing fit output.</p><span class="source-anchor"><code>riess_inputs_realize_selected_standard_candle_setup</code> · <code>toStandardCandleAccelerationInterpretation</code></span></article>
+          <article class="concept-entry" id="concept-complete" data-concept-definition><h3>Complete paper result</h3><p>The conjunction of calibrated distances, acceleration inference, robustness, and age/fate consequences.</p><span class="source-anchor"><code>CompletePaperResult</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, blocked shortcuts, and provenance</h2></div>
+        <p>The source map declares six routes, nineteen claims, and nineteen sourced steps. Coverage interprets every atom, uses route certificates only for predecessor availability, recovers each nontrivial result's exact selected atoms from <code>ClaimsHold</code>, and proves exhaustive realization.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Principal output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Observational sample</td><td>—</td><td>Classified calibrated primary sample</td><td><span class="status paper-derivation">observation construction</span></td></tr>
+          <tr><td>Calibrated distances</td><td>Sample</td><td>Distance data and uncertainties</td><td><span class="status deferred">light-curve reduction</span></td></tr>
+          <tr><td>Cosmological inference</td><td>Distances</td><td>Positive-Λ preference interpreted as acceleration</td><td><span class="status interpretation">deferred fit + bridge</span></td></tr>
+          <tr><td>Robustness assessment</td><td>Inference</td><td>Assessed robustness with residual concern</td><td><span class="status open">named but nonexhaustive systematics</span></td></tr>
+          <tr><td>Age and fate</td><td>Inference</td><td>Age and eternal-expansion consequences</td><td><span class="status deferred">separate calculations</span></td></tr>
+          <tr><td>Complete paper</td><td>All five routes</td><td>Four-part conjunction</td><td><span class="status deduction">logical assembly</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Sample · <code>observational_sample_route_is_semantically_realized</code></summary><div>Certifies the fully constructed observational sample as a premise-free source input.</div></details>
+        <details><summary>Distances · <code>calibrated_distances_route_is_semantically_realized</code></summary><div>Uses the sample certificate only for availability, then recovers the sample, distance calculation, and printed luminosity-distance definition from <code>ClaimsHold</code>.</div></details>
+        <details><summary>Inference · <code>cosmological_inference_route_is_semantically_realized</code></summary><div>Recovers calibrated distances, model setup, printed FRW-distance formula, printed distance-modulus formula, printed chi-square formula, fit, interpretation bridge, named deceleration relation, and printed deceleration equation from <code>ClaimsHold</code> before certifying the scoped conclusion.</div></details>
+        <details><summary>Robustness · <code>robustness_assessment_route_is_semantically_realized</code></summary><div>Recovers the checked inference and systematics calculation from <code>ClaimsHold</code> before certifying qualified robustness.</div></details>
+        <details><summary>Consequences · <code>age_and_fate_route_is_semantically_realized</code></summary><div>Recovers the checked inference and separate consequence calculation from <code>ClaimsHold</code> before certifying age and fate.</div></details>
+        <details><summary>Complete paper · <code>complete_paper_route_is_semantically_realized</code></summary><div>Uses all five certificates only for availability, then recovers the four selected route outputs from <code>ClaimsHold</code>.</div></details>
+
+        <h3>Source-mapped claim groups</h3>
+        <table><thead><tr><th>Claim group</th><th>Primary anchor</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Observational sample</td><td>Author TeX lines 322–546</td><td>Physical/observational setup</td></tr>
+          <tr><td>Distance definition, calculation, and data</td><td>Lines 547–730, source equation (1)</td><td>Printed formula + deferred calculation + evidence</td></tr>
+          <tr><td>Fit setup, FRW-distance, distance-modulus and chi-square formulas, calculation, bridge, deceleration relation and formula, inference</td><td>Lines 722–1050, source equations (2)–(4), equations (5)–(15), Table 8, Figures 6–7</td><td>Four printed formulas + deferred fit + interpretation + named relation</td></tr>
+          <tr><td>Separate normalized acceleration-posterior calculation</td><td>Lines 757-841 and 1004-1050</td><td>Imported method-specific region integrals</td></tr>
+          <tr><td>Robustness calculation and assessment</td><td>Lines 1148–1819, Section 5</td><td>Open obligation + qualified evidence</td></tr>
+          <tr><td>Consequence calculation and result</td><td>Lines 939–1147, 1779–1810</td><td>Deferred calculation + separate conclusion</td></tr>
+          <tr><td>Complete result</td><td>Complete author manuscript</td><td>Logical assembly</td></tr>
+        </tbody></table>
+
+        <h3>Nine formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Vacuously true implication with absent setup</td><td>Any terminal result</td><td><code>vacuous_calculation_does_not_establish_terminal_result</code></td></tr>
+          <tr><td>Named luminosity-distance relation</td><td>Printed source equation (1)</td><td><code>named_luminosity_distance_does_not_supply_printed_definition_one</code></td></tr>
+          <tr><td>Named FRW-distance relation</td><td>Printed source equation (2)</td><td><code>named_frw_distance_relation_does_not_supply_printed_equation_two</code></td></tr>
+          <tr><td>Named predicted-distance-modulus relation</td><td>Printed source equation (3)</td><td><code>named_distance_modulus_relation_does_not_supply_printed_equation_three</code></td></tr>
+          <tr><td>Named chi-square relation</td><td>Printed source equation (4)</td><td><code>named_chi_square_relation_does_not_supply_printed_equation_four</code></td></tr>
+          <tr><td>Named two-component deceleration relation</td><td>Printed q0 equation</td><td><code>named_deceleration_relation_does_not_supply_printed_two_component_equation</code></td></tr>
+          <tr><td>Calibrated luminosity distances</td><td>Cosmological fit</td><td><code>calibrated_distances_do_not_supply_a_cosmological_fit</code></td></tr>
+          <tr><td>Preferred parameter region</td><td>Acceleration interpretation</td><td><code>a_preferred_parameter_region_does_not_by_itself_supply_acceleration</code></td></tr>
+          <tr><td>Robustness to named systematics</td><td>Exclusion of every alternative</td><td><code>robustness_to_named_systematics_does_not_exclude_every_alternative</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Value-level countermodel boundary</h3><p>The formula witnesses retain nonnegative intrinsic luminosity and positive flux, the FRW and distance-modulus domains, and a positive variance denominator. The route witnesses retain fifteen calibrated distances, an admissible FRW family and likelihood stages, the explicit two-component relation with nonnegative matter and negative interpreted <em>q</em><sub>0</sub>, six assessed systematic classes, and one open alternative. These blocked shortcuts therefore remain meaningful after renaming: none is a feature-label truth table.</p></div>
+
+        <h3>Inherited-status audits</h3>
+        <p><code>calculation_contracts_are_independent_hypotheses</code> introduces all five function-shaped calculations without falsely deriving them from their setups. <code>dependent_setups_are_local_to_their_routes</code> keeps the luminosity-distance definition local to the distance route and the FRW-distance, distance-modulus, chi-square, named deceleration, and printed deceleration formulas local to the fit route. <code>robustness_retains_open_systematic_obligation</code> preserves residual uncertainty. <code>acceleration_retains_interpretive_status</code> preserves the bridge. <code>complete_result_retains_deferred_interpretive_and_open_status</code> confirms that all three epistemic statuses reach the final result.</p>
+
+        <h3>Shared-framework audit</h3>
+        <p><code>shared_standard_candle_model_retains_paper_semantics</code> identifies the exact selected model. Distance, inference, and robustness results make the generic route applicable and establish it. Applicability retains calculation contracts; the established shared fit, acceleration, and final inference retain only setup and direct outputs. <code>paper_results_realize_open_scoped_uncertainty_assessment</code> treats the named systematic checks as selected assessment while retaining evolution and unexcluded alternatives as relevant unquantified sources.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source structure. Exact-graph and result-premise audits pin the declared route logic. Coverage policy rejects certificate extraction and ignored premise maps, checks each route's selected <code>ClaimsHold</code> atoms and paper-local bridge, and requires all five printed equations plus the named deceleration relation. <code>every_source_claim_has_semantics</code> covers all nineteen claims, and <code>route_semantic_realization_is_exhaustive</code> covers all six routes. Empirical reductions, likelihoods, robustness checks, and consequences remain explicit theorem parameters.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>A. G. Riess et al., <em>Observational Evidence from Supernovae for an Accelerating Universe and a Cosmological Constant</em>, astro-ph/9805201v1; <em>Astronomical Journal</em> 116 (1998), 1009–1038.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (54)</h3>
+            <p class="identifier-run"><code>exact_shape_standardization_removes_luminosity_selection_when_no_residual_scatter_remains</code><span aria-hidden="true"> · </span><code>residual_selection_differences_survive_light_curve_standardization</code><span aria-hidden="true"> · </span><code>discovery_classification_and_photometry_construct_primary_sample</code><span aria-hidden="true"> · </span><code>printed_frw_distance_cancels_explicit_hubble_normalization</code><span aria-hidden="true"> · </span><code>printed_frw_and_modulus_equations_retain_calibration_normalization</code><span aria-hidden="true"> · </span><code>printed_distance_inputs_exhibit_nonvacuous_shared_calibration</code><span aria-hidden="true"> · </span><code>fixed_absolute_calibration_identifies_hubble_scale_at_fixed_frw_shape</code><span aria-hidden="true"> · </span><code>positive_hubble_nuisance_pushforward_retains_domain_and_cosmological_posterior</code><span aria-hidden="true"> · </span><code>predicted_distances_determine_method_chi_square</code><span aria-hidden="true"> · </span><code>the_uniform_restricted_prior_retains_nonnegative_matter</code><span aria-hidden="true"> · </span><code>the_likelihood_posterior_retains_the_physical_parameter_domain</code><span aria-hidden="true"> · </span><code>the_actual_hubble_marginal_retains_the_joint_acceleration_integral</code><span aria-hidden="true"> · </span><code>the_joint_density_justifies_the_printed_weak_acceleration_boundary</code><span aria-hidden="true"> · </span><code>the_two_source_probability_calculations_establish_actual_acceleration_evidence</code><span aria-hidden="true"> · </span><code>riess_calculation_exhibits_nonvacuous_shared_acceleration_posterior</code><span aria-hidden="true"> · </span><code>calibrated_light_curves_establish_distance_data</code><span aria-hidden="true"> · </span><code>established_distance_data_retain_printed_luminosity_distance_definition_one</code><span aria-hidden="true"> · </span><code>established_distance_data_retain_reported_distance_excess</code><span aria-hidden="true"> · </span><code>scoped_likelihood_and_two_component_bridge_establish_acceleration_preference</code><span aria-hidden="true"> · </span><code>established_inference_retains_actual_acceleration_posterior_evidence</code><span aria-hidden="true"> · </span><code>established_inference_retains_the_method_likelihood_representation</code><span aria-hidden="true"> · </span><code>established_inference_retains_printed_frw_luminosity_distance_equation_two</code><span aria-hidden="true"> · </span><code>established_inference_retains_printed_predicted_distance_modulus_equation_three</code><span aria-hidden="true"> · </span><code>established_inference_retains_calibration_normalization</code><span aria-hidden="true"> · </span><code>established_inference_uses_selected_geometric_distances_in_the_likelihood</code><span aria-hidden="true"> · </span><code>established_inference_retains_printed_chi_square_equation_four</code><span aria-hidden="true"> · </span><code>established_inference_retains_printed_two_component_deceleration_equation</code><span aria-hidden="true"> · </span><code>scoped_fit_retains_the_nonnegative_and_nonbouncing_domain</code><span aria-hidden="true"> · </span><code>assessed_systematics_preserve_preference_but_not_exhaustive_certainty</code><span aria-hidden="true"> · </span><code>fitted_parameters_yield_separate_age_and_fate_consequences</code><span aria-hidden="true"> · </span><code>established_inference_retains_reported_quantitative_results</code><span aria-hidden="true"> · </span><code>established_consequences_retain_reported_age</code><span aria-hidden="true"> · </span><code>paper_conclusions_from_distinct_observation_fit_robustness_and_consequence_routes</code><span aria-hidden="true"> · </span><code>shared_standard_candle_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>riess_inputs_realize_selected_standard_candle_setup</code><span aria-hidden="true"> · </span><code>paper_results_make_shared_standard_candle_route_applicable</code><span aria-hidden="true"> · </span><code>riess_calculation_stages_make_shared_standard_candle_route_applicable</code><span aria-hidden="true"> · </span><code>two_method_distance_likelihood_realizes_source_structural_acceleration_explanation</code><span aria-hidden="true"> · </span><code>paper_results_realize_shared_standard_candle_acceleration_inference</code><span aria-hidden="true"> · </span><code>riess_results_exhibit_nonvacuous_shared_standard_candle_acceleration_inference</code><span aria-hidden="true"> · </span><code>paper_results_realize_open_scoped_uncertainty_assessment</code><span aria-hidden="true"> · </span><code>standard_candle_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>paper_results_establish_grounded_shared_standard_candle_inference</code><span aria-hidden="true"> · </span><code>grounded_standard_candle_result_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>an_independent_log_readout_does_not_realize_the_distance_modulus</code><span aria-hidden="true"> · </span><code>named_luminosity_distance_does_not_supply_printed_definition_one</code><span aria-hidden="true"> · </span><code>named_frw_distance_relation_does_not_supply_printed_equation_two</code><span aria-hidden="true"> · </span><code>named_distance_modulus_relation_does_not_supply_printed_equation_three</code><span aria-hidden="true"> · </span><code>named_chi_square_relation_does_not_supply_printed_equation_four</code><span aria-hidden="true"> · </span><code>named_deceleration_relation_does_not_supply_printed_two_component_equation</code><span aria-hidden="true"> · </span><code>vacuous_calculation_does_not_establish_terminal_result</code><span aria-hidden="true"> · </span><code>calibrated_distances_do_not_supply_a_cosmological_fit</code><span aria-hidden="true"> · </span><code>a_preferred_parameter_region_does_not_by_itself_supply_acceleration</code><span aria-hidden="true"> · </span><code>robustness_to_named_systematics_does_not_exclude_every_alternative</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (8)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>observational_sample_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>calibrated_distances_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>cosmological_inference_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>robustness_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>age_and_fate_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_paper_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (11)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>dependent_setups_are_local_to_their_routes</code><span aria-hidden="true"> · </span><code>calculation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>robustness_retains_open_systematic_obligation</code><span aria-hidden="true"> · </span><code>acceleration_retains_interpretive_status</code><span aria-hidden="true"> · </span><code>complete_result_retains_deferred_interpretive_and_open_status</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (19)</h3>
+            <p class="identifier-run"><code>observationalSampleSetup</code><span aria-hidden="true"> · </span><code>distanceReductionCalculation</code><span aria-hidden="true"> · </span><code>printedLuminosityDistanceDefinitionOne</code><span aria-hidden="true"> · </span><code>establishedDistanceData</code><span aria-hidden="true"> · </span><code>cosmologicalModelSetup</code><span aria-hidden="true"> · </span><code>printedFRWLuminosityDistanceEquationTwo</code><span aria-hidden="true"> · </span><code>printedPredictedDistanceModulusEquationThree</code><span aria-hidden="true"> · </span><code>printedChiSquareEquationFour</code><span aria-hidden="true"> · </span><code>cosmologicalFitCalculation</code><span aria-hidden="true"> · </span><code>accelerationPosteriorCalculation</code><span aria-hidden="true"> · </span><code>accelerationInterpretationBridge</code><span aria-hidden="true"> · </span><code>twoComponentDecelerationRelation</code><span aria-hidden="true"> · </span><code>printedTwoComponentDecelerationEquation</code><span aria-hidden="true"> · </span><code>establishedCosmologicalInference</code><span aria-hidden="true"> · </span><code>robustnessAssessmentCalculation</code><span aria-hidden="true"> · </span><code>establishedRobustnessAssessment</code><span aria-hidden="true"> · </span><code>consequenceCalculation</code><span aria-hidden="true"> · </span><code>establishedCosmologicalConsequences</code><span aria-hidden="true"> · </span><code>completePaperResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (19)</h3>
+            <p class="identifier-run"><code>observationalSample</code><span aria-hidden="true"> · </span><code>distanceCalculation</code><span aria-hidden="true"> · </span><code>distanceDefinition</code><span aria-hidden="true"> · </span><code>distanceData</code><span aria-hidden="true"> · </span><code>modelSetup</code><span aria-hidden="true"> · </span><code>frwDistanceFormula</code><span aria-hidden="true"> · </span><code>distanceModulusFormula</code><span aria-hidden="true"> · </span><code>chiSquareFormula</code><span aria-hidden="true"> · </span><code>fitCalculation</code><span aria-hidden="true"> · </span><code>posteriorCalculation</code><span aria-hidden="true"> · </span><code>accelerationBridge</code><span aria-hidden="true"> · </span><code>decelerationRelation</code><span aria-hidden="true"> · </span><code>decelerationFormula</code><span aria-hidden="true"> · </span><code>cosmologicalInference</code><span aria-hidden="true"> · </span><code>robustnessCalculation</code><span aria-hidden="true"> · </span><code>robustnessAssessment</code><span aria-hidden="true"> · </span><code>consequenceCalculation</code><span aria-hidden="true"> · </span><code>cosmologicalConsequences</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (19)</h3>
+            <p class="identifier-run"><code>constructObservationalSample</code><span aria-hidden="true"> · </span><code>calculateDistanceData</code><span aria-hidden="true"> · </span><code>stateLuminosityDistanceDefinition</code><span aria-hidden="true"> · </span><code>deriveDistanceData</code><span aria-hidden="true"> · </span><code>stateCosmologicalModelSetup</code><span aria-hidden="true"> · </span><code>statePrintedFRWLuminosityDistanceEquation</code><span aria-hidden="true"> · </span><code>statePrintedPredictedDistanceModulusEquation</code><span aria-hidden="true"> · </span><code>statePrintedChiSquareEquation</code><span aria-hidden="true"> · </span><code>calculateCosmologicalFit</code><span aria-hidden="true"> · </span><code>calculateAccelerationPosterior</code><span aria-hidden="true"> · </span><code>interpretAcceleration</code><span aria-hidden="true"> · </span><code>stateDecelerationRelation</code><span aria-hidden="true"> · </span><code>statePrintedDecelerationEquation</code><span aria-hidden="true"> · </span><code>deriveCosmologicalInference</code><span aria-hidden="true"> · </span><code>assessSystematics</code><span aria-hidden="true"> · </span><code>deriveRobustnessAssessment</code><span aria-hidden="true"> · </span><code>calculateAgeAndFate</code><span aria-hidden="true"> · </span><code>deriveCosmologicalConsequences</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (6)</h3>
+            <p class="identifier-run"><code>observationalSample</code><span aria-hidden="true"> · </span><code>calibratedDistances</code><span aria-hidden="true"> · </span><code>cosmologicalInference</code><span aria-hidden="true"> · </span><code>robustnessAssessment</code><span aria-hidden="true"> · </span><code>ageAndFateConsequences</code><span aria-hidden="true"> · </span><code>completePaper</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (6)</h3>
+            <p class="identifier-run"><code>classifiedCalibratedSample</code><span aria-hidden="true"> · </span><code>lightCurveDistanceReduction</code><span aria-hidden="true"> · </span><code>scopedFrwFitAndAccelerationInterpretation</code><span aria-hidden="true"> · </span><code>assessedSystematicsWithResidualConcern</code><span aria-hidden="true"> · </span><code>fittedAgeAndEternalExpansion</code><span aria-hidden="true"> · </span><code>completeAssessment</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="observationalSample">
+        <h3 data-route-field="identifier"><code>observationalSample</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>classifiedCalibratedSample</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>constructObservationalSample</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>observationalSample</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="calibratedDistances">
+        <h3 data-route-field="identifier"><code>calibratedDistances</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>lightCurveDistanceReduction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>observationalSample</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateDistanceData</code>, <code>stateLuminosityDistanceDefinition</code>, <code>deriveDistanceData</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>distanceCalculation</code>, <code>distanceDefinition</code>, <code>distanceData</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="cosmologicalInference">
+        <h3 data-route-field="identifier"><code>cosmologicalInference</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>scopedFrwFitAndAccelerationInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>calibratedDistances</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCosmologicalModelSetup</code>, <code>statePrintedFRWLuminosityDistanceEquation</code>, <code>statePrintedPredictedDistanceModulusEquation</code>, <code>statePrintedChiSquareEquation</code>, <code>calculateCosmologicalFit</code>, <code>calculateAccelerationPosterior</code>, <code>interpretAcceleration</code>, <code>stateDecelerationRelation</code>, <code>statePrintedDecelerationEquation</code>, <code>deriveCosmologicalInference</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>modelSetup</code>, <code>frwDistanceFormula</code>, <code>distanceModulusFormula</code>, <code>chiSquareFormula</code>, <code>fitCalculation</code>, <code>posteriorCalculation</code>, <code>accelerationBridge</code>, <code>decelerationRelation</code>, <code>decelerationFormula</code>, <code>cosmologicalInference</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="robustnessAssessment">
+        <h3 data-route-field="identifier"><code>robustnessAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>assessedSystematicsWithResidualConcern</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>cosmologicalInference</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assessSystematics</code>, <code>deriveRobustnessAssessment</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>robustnessCalculation</code>, <code>robustnessAssessment</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="ageAndFateConsequences">
+        <h3 data-route-field="identifier"><code>ageAndFateConsequences</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>fittedAgeAndEternalExpansion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>cosmologicalInference</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateAgeAndFate</code>, <code>deriveCosmologicalConsequences</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>consequenceCalculation</code>, <code>cosmologicalConsequences</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completePaper">
+        <h3 data-route-field="identifier"><code>completePaper</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completeAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>observationalSample</code>, <code>calibratedDistances</code>, <code>cosmologicalInference</code>, <code>robustnessAssessment</code>, <code>ageAndFateConsequences</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving six routes, nineteen claims, five typed source equations, independent calculation contracts, an explicit two-component deceleration relation, output-led established results, exact sample and quantitative fit outputs, scoped FRW assumptions, selected physical distance inputs, named-but-nonexhaustive systematics, distinct age and fate, grounded shared semantics, twenty fidelity boundaries, and four epistemic audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/RiessEtAl1998.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/RiessEtAl1998/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/RiessEtAl1998/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-sample","label":"Evidence: Type-Ia sample","terms":["Primary Type-Ia sample","primary observational sample","spectroscopic sample","uncertain highest-redshift object"]},
+      {"target":"concept-distance","label":"Evidence: calibrated distances","terms":["Calibrated distance data","calibrated luminosity distances","luminosity-distance data","cross-band corrections","two light-curve methods"]},
+      {"target":"concept-model","label":"Setup: scoped FRW fit","terms":["Scoped FRW fit","FRW luminosity-distance family","Λ=0 reference","Gaussian independent-distance likelihood","marginalized distance scale"]},
+      {"target":"concept-preference","label":"Fit: positive Lambda preference","terms":["Positive-Λ preference","positive-Λ region","parameter preference","reference disfavored"]},
+      {"target":"concept-acceleration","label":"Interpretation: acceleration","terms":["Current-acceleration inference","current acceleration","acceleration interpretation","two-component deceleration relation"]},
+      {"target":"concept-robustness","label":"Scope: qualified robustness","terms":["Qualified robustness","robustness assessment","named systematic effects","evolution remains a serious concern","all possible systematics"]},
+      {"target":"concept-consequences","label":"Consequences: age and fate","terms":["Age and fate consequences","dynamical age","eternal-expansion fate","distance-scale systematic"]},
+      {"target":"concept-shared","label":"Framework: standard-candle inference","terms":["Shared standard-candle inference","standard-candle acceleration-inference pattern","standard-candle adapter"]},
+      {"target":"concept-grounding","label":"Framework: grounded supernova semantics","terms":["Grounded supernova semantics","calibrated supernova cosmology","observed supernova universe"]},
+      {"target":"concept-complete","label":"Conclusion: complete result","terms":["Complete paper result","complete Riess et al. paper result","final result"]},
+      {"target":"eq-sample","label":"Equation 1: sample construction","terms":["ten new high-redshift candidates","34 nearby supernovae","host-galaxy light"]},
+      {"target":"eq-luminosity-definition","label":"Equation 2: luminosity definition","terms":["luminosity-distance definition","intrinsic luminosity","observed flux"]},
+      {"target":"eq-distance","label":"Equation 3: distance reduction","terms":["nearby/distant treatment","snapshot route","assigned uncertainties"]},
+      {"target":"eq-frw-distance","label":"Equation 4: FRW distance","terms":["curvature-dependent FRW distance","radial integral","flat-curvature limit"]},
+      {"target":"eq-predicted-modulus","label":"Equation 5: predicted modulus","terms":["predicted distance modulus","positive Mpc luminosity distance","base-ten logarithm"]},
+      {"target":"eq-chi-square","label":"Equation 6: chi-square","terms":["weighted residual sum","distance-modulus variance","peculiar-velocity variance"]},
+      {"target":"eq-fit","label":"Equation 7: fit preference","terms":["peculiar-velocity uncertainty","nonnegative-matter domain","bouncing non-big-bang domain"]},
+      {"target":"eq-deceleration-formula","label":"Equation 8: deceleration formula","terms":["two-component deceleration equation","matter density","vacuum density"]},
+      {"target":"eq-acceleration","label":"Equation 9: acceleration bridge","terms":["fit preference interpreted"]},
+      {"target":"eq-robustness","label":"Equation 10: systematic scope","terms":["high-confidence cuts","exhaustive exclusion"]},
+      {"target":"eq-consequences","label":"Equation 11: age and fate","terms":["fitted parameters"]},
+      {"target":"eq-complete","label":"Equation 12: synthesis","terms":["four results"]},
+      {"target":"eq-shared","label":"Equation 13: shared inference","terms":["assessed-but-nonexhaustive"]},
+      {"target":"eq-grounded","label":"Equation 14: grounded transfer","terms":["theory entailment","truth in that world"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

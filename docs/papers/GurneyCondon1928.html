@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Gurney and Condon's Wave Mechanics and Radioactive Disintegration.">
+  <title>Wave Mechanics and Radioactive Disintegration — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 070</span></div>
+      <p class="kicker">Formal reconstruction · Wave overlap and radioactive escape</p>
+      <h1>Wave Mechanics and Radioactive Disintegration</h1>
+      <p class="subtitle">The logical anatomy of classically confined alpha motion, exponentially decaying interior and exterior waves, small finite overlap, chance-governed escape, a conditional energy-rate comparison, an independent scattering check, and a carefully bounded field-emission analogy</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> R. W. Gurney and E. U. Condon</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.GurneyCondon1928</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">A radioactive nucleus has an attractive interior orbit and exterior Coulomb motion separated by a finite barrier above the selected alpha energy, so classical motion remains confined inside. Wave mechanics supplies an interior wave and an exterior wave, each exponentially decreasing under the barrier; their overlap is small but finite. A supplied calculation turns that overlap into positive escape probability, a positive decay rate, and spontaneous chance-governed emission. The route is carried out independently for lower- and higher-energy nuclei. If their potential profiles are comparable, the higher alpha energy gives greater wave overlap and a faster decay rate, furnishing a qualitative and explicitly conditional Geiger–Nuttall trend and an account of broad lifetime variation. A separate incoming-scattering calculation says an insufficiently energetic alpha climbs the exterior Coulomb hill, turns back, and never reaches the nuclear region, preserving inverse-square scattering consistency. Field emission is retained only as an analogous finite-barrier escape; nuclear decay is interpreted as the alpha slipping away without explosive ejection.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">6 routes · 12 semantic claims · 30 physically inhabited boundaries · 2 independent wave-pair decay routes · conditional comparison · independent scattering branch · independent analogy/mechanism scope · shared finite-barrier decay realization · explicit theory/world grounding</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formalization begins with history-independent exponential radioactivity governed by chance, nuclear-scale relevance of wavelength, an attractive interior orbit, exterior Coulomb motion, and a finite barrier above the selected energy. Classical motion is confined to the interior. The setup also records the role of a prior special-instability postulate.</p>
+        <p>For one selected nucleus, an interior wave and an exterior wave both decay exponentially under the barrier and overlap by a small but finite amount. A supplied calculation maps this overlap to positive escape probability, a decay rate, rate positivity, and spontaneous chance-governed escape. The same theorem is applied independently to a second selected nucleus with its own potential, state, channel, barrier, energy, wave pair, and rate.</p>
+        <p>The comparison route requires both decay results. It additionally supplies overlap and barrier sensitivity, comparable potential profiles, and an energy ordering. Only under those conditions does higher energy imply greater overlap and faster decay, yielding a qualitative Geiger–Nuttall trend and an explanation of broad lifetime range.</p>
+        <p>The scattering route branches from the lower decay alone and checks incoming rather than outgoing motion. A separate interpretive route treats field emission as an analogy and rejects explosive ejection as necessary. Lean checks this complete dependency structure; wave construction, overlap, rate extraction, comparison, and scattering calculations remain explicit inputs.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every physical statement, dependency, and qualifier below comes only from <code>GurneyCondon1928.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The implication-valued wave-overlap, comparison, and scattering calculations enter as independent source contracts; only the result steps apply them to selected setups or certified decay outputs. The established overlap-decay result retains direct attenuation, overlap, rate, chance, and selected real-value outputs rather than storing the calculation contract. The original letter prints no analytic wavefunctions or numerical rate formula, so Lean retains source-faithful inequalities instead: positive overlap below an explicit selected smallness scale, an escape-chance value strictly between zero and one, and conditional strict energy/overlap/rate ordering.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#decay">2 · Wave-overlap decay</a><a href="#comparison">3 · Energy-rate comparison</a><a href="#scattering">4 · Scattering check</a><a href="#interpretation">5 · Interpretation</a><a href="#shared">6 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Two decay routes feed a conditional comparison; scattering and analogy remain separate</h2></div>
+        <p class="lead dropcap">Lower- and higher-energy radioactive systems are each given a full setup and wave-overlap calculation. Their results reunite in the rate comparison. The lower route separately supports an incoming-scattering consistency check. The field-emission analogy is independent. The final route conjoins comparison, scattering, and interpretive scope.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-independent"><div class="route-node entropy"><strong>Lower-energy wave-overlap decay</strong><span>finite barrier · two exponential tails · small finite overlap · positive rate</span></div><div class="route-node entropy"><strong>Higher-energy wave-overlap decay</strong><span>independent system · state · channel · potential · wave pair · positive rate</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ both decay results</div>
+          <div class="route-node primary"><strong>Conditional energy-rate comparison</strong><span>comparable profiles · higher energy · greater overlap · faster decay · qualitative trend</span></div>
+          <div class="route-independent"><div class="route-node extension"><strong>Scattering consistency</strong><span>depends only on lower decay · exterior turning point · no nuclear contact · inverse-square behavior</span></div><div class="route-node warning"><strong>Interpretive scope</strong><span>field emission analogous · alpha slips away · explosive ejection unnecessary</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ scoped synthesis</div>
+          <div class="route-node primary"><strong>Complete result</strong><span>comparison + scattering + interpretation, with their nested decay prerequisites</span></div>
+          <figcaption id="route-caption">Figure 1. Direct dependencies encoded in <code>routes</code>. Neither the scattering check nor the field-emission analogy derives the nuclear wave-overlap mechanism.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Qualification</th></tr></thead><tbody>
+          <tr><td>Potential picture to classical confinement</td><td><span class="status principle">physical setup</span></td><td>The interior, exterior, finite barrier, and below-barrier energy are explicit premises.</td></tr>
+          <tr><td>Under-barrier waves to overlap</td><td><span class="status paper-derivation">wave calculation</span></td><td>Both selected wave tails and their small finite overlap are supplied.</td></tr>
+          <tr><td>Overlap to spontaneous decay</td><td><span class="status interpretation">interpretive inference</span></td><td>Positive escape probability and rate are explicit calculation outputs.</td></tr>
+          <tr><td>Energy ordering to rate ordering</td><td><span class="status interpretation">conditional comparison</span></td><td>Comparable potential profiles and both realized decays are required.</td></tr>
+          <tr><td>Outgoing decay to incoming scattering</td><td><span class="status interpretation">separate consistency check</span></td><td>The incoming turning-point calculation is not contained in the decay route.</td></tr>
+          <tr><td>Field emission to nuclear mechanism</td><td><span class="status interpretation">analogy only</span></td><td>The analogy motivates a picture but is not the nuclear derivation.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="decay">
+        <div class="section-head"><span class="section-number">02</span><h2>Classical confinement coexists with a small finite wave overlap</h2></div>
+        <p class="lead">For each selected nucleus, the nuclear description is valid and radioactivity is history-independent and chance governed. An attractive potential supports an interior orbit; the exterior follows Coulomb motion; and a finite barrier separates the interior state from the outgoing channel. Since the selected energy lies below the barrier, classical motion remains confined inside.</p>
+
+        <div class="equation" id="eq-classical">
+          attractive interior orbit | finite barrier | exterior Coulomb channel,
+          <br>
+          selected alpha energy below barrier
+          → classical motion confined to the interior.
+          <span class="condition">full potential-and-radioactivity setup for one selected system</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>Wave mechanics assigns two distinct objects: an interior wave decaying exponentially into the barrier and an exterior wave decaying exponentially inward through it. The calculation asserts that the two tails overlap and that the overlap is small but finite.</p>
+
+        <h3>The observed exponential law determines actual residual-lifetime probabilities</h3>
+        <p>The first-paragraph observation is represented by a selected probability law of decay-time records, with its rate bound to the same selected wave-overlap readout. Lower and higher nuclei have separate record laws. The conditional future functions are computed from events, not independently assigned fields; the observed tail and the author's history/chance assessment remain separate inputs.</p>
+        <div class="equation derivation" id="eq-decay-records">
+          S_t={record | t&lt;T(record)}; S(t)=mu(S_t).
+          <br>
+          mu is a probability measure; T is measurable; S(0)=1.
+          <br>
+          C(a,u)=mu(S_a intersect S_(a+u))/S(a).
+          <br>
+          P_escape(a,u)=mu(S_a minus S_(a+u))/S(a).
+          <br>
+          a&gt;=0, u&gt;=0, S(a)&gt;0.
+          <br>
+          Observed input: S(t)=exp(-lambda*t), t&gt;=0, lambda&gt;0.
+          <br>
+          Derived: C(a,u)=exp(-lambda*u); P_escape(a,u)=1-exp(-lambda*u).
+          <br>
+          Age independence is conditional on survival, not arbitrary histories or interventions.
+          <span class="condition"><code>RecordedExponentialLawAt</code> · <code>recorded_exponential_law_derives_selected_survival</code> · <code>selected_recorded_law_exhibits_nonvacuous_decay_times</code> · Nature p. 439, first paragraph; event formulas are the mathematical realization</span>
+        </div>
+        <p>Both actual future-event sets have positive probability for positive duration. <code>established_overlap_decay_has_actual_decay_time_records</code> recovers the selected law and this nonvacuous result from the completed source route. None of these statistical facts derives a numerical tunneling formula or an objective-chance ontology.</p>
+        <div class="equation derivation" id="eq-record-boundaries">
+          mu=Dirac(1), T=id: S(0)=1, S(1)=0.
+          <br>
+          This normalized positive-lifetime law has no positive exponential tail.
+          <br>
+          S(a)=0 makes the totalized ratios C(a,u)=P_escape(a,u)=0, not C+P_escape=1.
+          <span class="condition"><code>a_normalized_record_law_does_not_supply_the_observed_exponential_law</code> · <code>an_empty_survivor_sample_does_not_define_future_chances</code> · statistical countermodels, not measured nuclei</span>
+        </div>
+        <p>The older scalar counterexample with inconsistent age-dependent conditional values tests an invalid interface assignment, not a genuine joint probability law. The separate library consumer constructs actual exponential component laws whose mixture fails memorylessness; that is an independent diagnostic, not a calculation attributed to this letter.</p>
+
+        <div class="equation" id="eq-overlap">
+          exponentially decaying interior tail
+          + exponentially decaying exterior tail
+          → small but finite overlap,
+          <br>
+          0 &lt; overlap &lt; selected smallness scale &lt; 1,
+          &nbsp; 0 &lt; escape chance &lt; 1,
+          <br>
+          overlap → positive escape probability
+          → positive decay rate
+          → spontaneous chance-governed escape.
+          <span class="condition">wave-overlap and rate relations are supplied calculation outputs; <code>WaveOverlapChanceReadout</code> retains only the source's small-finite inequalities, not an invented tunneling formula</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Wave-overlap decay theorem</span><span class="status interpretation">setup + wave/rate calculation</span></div><p>For any selected system, potential, and wave pair, the setup and calculation establish attenuation, finite overlap, positive escape probability, a positive decay rate, spontaneous emission, and the selected source-value package.</p><span class="source-anchor"><code>overlapping_interior_and_exterior_waves_establish_spontaneous_decay</code> · <code>established_overlap_decay_retains_selected_source_value_package</code> · Nature p. 439</span></div>
+
+        <div class="logic-note"><h3>Applied twice</h3><p>The lower and higher results are separately certified. The second is not inferred merely by analogy with the first; it has its own selected setup, wave-overlap calculation, and real-value package. <code>source_value_exposes_positive_overlap_and_escape_chance</code> checks the positive content, while <code>named_overlap_output_does_not_supply_small_finite_source_values</code> keeps the positive-energy/smallness-scale domain but deletes overlap and chance, showing that domain data alone cannot supply the source inequalities.</p></div>
+      </section>
+
+      <section id="comparison">
+        <div class="section-head"><span class="section-number">03</span><h2>The energy-rate trend is conditional on comparable potential profiles</h2></div>
+        <p class="lead">The comparison calculation first says that decay rate is sensitive to overlap and overlap to barrier height, explaining a broad range of lifetimes. It then assumes the two potential profiles and barriers are comparable and that the higher selected alpha energy exceeds the lower one.</p>
+
+        <div class="equation" id="eq-comparison">
+          comparable potential profiles
+          + higher alpha energy
+          <br>
+          E<sub>lower</sub> &lt; E<sub>higher</sub>,
+          &nbsp; overlap<sub>lower</sub> &lt; overlap<sub>higher</sub>,
+          &nbsp; rate-chance<sub>lower</sub> &lt; rate-chance<sub>higher</sub>
+          <br>
+          → greater interior/exterior overlap
+          → faster decay rate
+          → qualitative Geiger–Nuttall trend.
+          <span class="condition">conditional two-system comparison with strict selected inequalities, not an exact logarithmic law</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Conditional energy-rate theorem</span><span class="status interpretation">two decays + supplied comparison</span></div><p>The two established wave-overlap decays and comparison calculation establish overlap sensitivity, broad lifetime range, energy/overlap/rate ordering, the qualitative trend, and the selected strict-order package.</p><span class="source-anchor"><code>overlap_sensitivity_establishes_the_conditional_energy_rate_trend</code> · <code>established_overlap_comparison_retains_conditional_value_ordering</code> · Nature p. 439</span></div>
+
+        <p><code>ordering_exposes_energy_overlap_and_rate_inequalities</code> projects all three strict comparisons. <code>named_comparison_does_not_supply_value_ordering</code> keeps two individually admissible small-finite wave pairs and strict energy ordering but reverses overlap/rate ordering, so the qualified trend remains an independent conclusion.</p>
+      </section>
+
+      <section id="scattering">
+        <div class="section-head"><span class="section-number">04</span><h2>Incoming alpha scattering tests the exterior barrier from the other side</h2></div>
+        <p class="lead">The original letter selects an emitted alpha of 4 million volts and a uranium alpha range of 2.7 cm. Its independent scattering experiment uses a faster incident alpha whose energy still remains below the exterior Coulomb barrier. The supplied calculation says it climbs the exterior Coulomb hill, reaches an exterior turning point, and returns without reaching the nuclear particles.</p>
+
+        <p>The inhabited source readout has emitted energy=4, uranium range=27/10, incident energy=5, Coulomb scale=10, nuclear radius=1, exterior turning radius=2, barrier height=10, and inverse-square turning force=5/2. The certified scattering result retains all of these values through <code>scattering_route_retains_original_alpha_energy_range_and_exterior_turning</code>.</p>
+
+        <div class="equation" id="eq-scattering">
+          incident alpha with insufficient energy
+          → climbs exterior Coulomb potential and returns
+          → does not reach nuclear particles
+          → consistency with inverse-square scattering.
+          <span class="condition">independent incoming-particle calculation</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Scattering-consistency theorem</span><span class="status interpretation">lower decay + separate turning-point calculation</span></div><p>The lower decay result and incoming-scattering calculation establish all four consistency statements.</p><span class="source-anchor"><code>exterior_turning_point_establishes_scattering_consistency</code> · Nature p. 439</span></div>
+        <p>The reduced countermodel retains positive sub-barrier emitted energy and strictly interior escape chance but selects a faster incident alpha that crosses the Coulomb barrier and reaches inside the nuclear radius. A completed decay calculation therefore cannot supply the independent scattering check.</p>
+      </section>
+
+      <section id="interpretation">
+        <div class="section-head"><span class="section-number">05</span><h2>Field emission is an analogy; the nuclear interpretation is “slipping away”</h2></div>
+        <p class="lead">The independent scope route says field emission uses an analogous finite-barrier escape mechanism. It interprets alpha decay as the particle slipping away and explicitly denies that explosive ejection is required.</p>
+
+        <div class="equation" id="eq-interpretation">
+          analogous field-emission barrier escape
+          + alpha “slips away” interpretation
+          + no required explosive ejection
+          → interpretive scope.
+          <span class="condition">analogy and mechanism interpretation, not a derivation premise</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>The complete theorem conjoins the established comparison, scattering consistency, and interpretive scope. Because the two decay results are nested in the comparison and the lower decay in scattering, the final proposition retains every prerequisite without restating them as new conclusions.</p>
+        <p>The analogy countermodel retains a positive attractive slope, a stronger applied-field slope, and positive reversal distance while setting nuclear overlap to zero. Field reversal can make atomic escape analogous without deriving nuclear decay.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Complete scoped-result theorem</span><span class="status deduction">checked synthesis</span></div><p>Comparison, scattering, and interpretive scope jointly establish the full paper result.</p><span class="source-anchor"><code>decay_comparison_scattering_and_scope_establish_complete_result</code></span></div>
+      </section>
+
+      <section id="shared">
+        <div class="section-head"><span class="section-number">06</span><h2>The two wave pairs realize a shared finite-barrier decay comparison</h2></div>
+        <p class="lead">The shared adapter packages each interior/exterior wave pair as one wave configuration. Attractive interior motion and exterior Coulomb motion provide the metastable state and outgoing channel. The two exponential tails realize barrier attenuation; their small finite overlap realizes nonzero coupling; and the local rate calculation realizes positive spontaneous decay.</p>
+
+        <p>The two local decay results then support the shared comparison: comparable profiles and energy ordering, greater overlap, faster rate, and qualitative energy-rate trend. A separate source-valued framework witness also preserves the history-independent finite chance, distinct exponential wave tails, independently analyzed incoming-scattering turning point, and field-emission analogy without making them prerequisites of generic barrier decay. The original Nature letter is not assigned Gamow's quantitative tunneling exponent, complex energy, or an exact Geiger-Nuttall law.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Ordinary and source-sensitive mechanistic explanations</span><span class="status deduction">Lean checked before comparison results</span></div><p>The raw route helper executes the lower and higher potential-and-radioactivity setups and their wave-overlap calculations independently. The ordinary theorem applies the shared one-decay mechanism twice. The stronger theorem proves the proposition-valued source relation for distinct lower and higher interior/exterior wave-overlap constructors and retains each derivation in its explanation. It consumes neither the conditional overlap comparison, a shared established endpoint, the ordinary mechanism when proving the stronger result, nor an objective-chance bridge.</p><span class="source-anchor"><code>gurney_condon_source_inputs_make_both_shared_decay_routes_applicable</code> · <code>gurney_condon_source_inputs_realize_both_mechanistic_decay_explanations</code> · <code>interior_exterior_wave_overlaps_realize_both_source_mechanistic_decay_explanations</code> · Nature 122 p. 439</span></div>
+
+        <div class="equation" id="eq-shared">
+          lower established overlap decay
+          + higher established overlap decay
+          + comparable barriers and energy ordering
+          + overlap and rate comparisons
+          → shared finite-barrier metastable-decay comparison.
+          <span class="condition">paper-local wave pairs retained exactly</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>Theory/model grounding separately requires that wave-mechanical radioactivity use the selected comparison, that the comparison represent radioactive nuclei, and that every shared claim transfer to theory and world.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Shared comparison and grounding theorems</span><span class="status deduction">semantic realization + explicit grounding</span></div><p>The two potential setups, comparable profiles, and energy ordering establish the shared pre-output setup. The local overlap comparison establishes the output-led result; supplied theory/world bridges ground the setup without assuming overlap or decay outputs.</p><span class="source-anchor"><code>potential_and_radioactivity_setups_realize_shared_selected_comparable_decay_setup</code> · <code>local_overlap_comparison_establishes_shared_finite_barrier_decay</code> · <code>local_overlap_comparison_exhibits_nonvacuous_shared_decay</code> · <code>shared_decay_establishes_theory_model_grounding</code> · <code>local_result_establishes_grounded_shared_decay</code> · <code>grounded_gurney_condon_decay_transfers_every_shared_claim</code></span></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-setup" data-concept-definition><h3>Radioactivity setup</h3><p>Chance-governed exponential decay, nuclear-scale wavelength, interior attraction, exterior Coulomb motion, finite barrier, and classical confinement.</p><span class="source-anchor"><code>PotentialAndRadioactivitySetupAt</code></span></article>
+          <article class="concept-entry" id="concept-overlap" data-concept-definition><h3>Wave overlap</h3><p>Small finite overlap between separately selected interior and exterior waves that both decay exponentially under the barrier.</p><span class="source-anchor"><code>WaveOverlapCalculationAt</code></span></article>
+          <article class="concept-entry" id="concept-decay" data-concept-definition><h3>Spontaneous overlap decay</h3><p>Positive escape probability and rate obtained from the wave overlap and interpreted as chance-governed emission.</p><span class="source-anchor"><code>EstablishedWaveOverlapDecayAt</code></span></article>
+          <article class="concept-entry" id="concept-comparison" data-concept-definition><h3>Conditional energy-rate trend</h3><p>Comparable profiles plus higher energy giving greater overlap and a faster rate.</p><span class="source-anchor"><code>EstablishedOverlapRateComparison</code></span></article>
+          <article class="concept-entry" id="concept-scattering" data-concept-definition><h3>Scattering consistency</h3><p>An insufficiently energetic incident alpha turns on the exterior Coulomb hill and never reaches the nuclear region.</p><span class="source-anchor"><code>EstablishedScatteringConsistency</code></span></article>
+          <article class="concept-entry" id="concept-analogy" data-concept-definition><h3>Field-emission analogy</h3><p>An analogous finite-barrier escape picture kept separate from the nuclear derivation.</p><span class="source-anchor"><code>InterpretiveScope</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared finite-barrier model</h3><p>The reusable lower/higher decay comparison built from two wave-pair configurations.</p><span class="source-anchor"><code>finiteBarrierDecayModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Route inventory, countermodels, and formal provenance</h2></div>
+        <p>The source map declares six routes and twelve semantic claims. Coverage interprets every atom, certifies premise-free source contracts only as premise-free steps, reconstructs every nonempty-premise conclusion from its checked map, and builds the exhaustive six-route realization from raw inputs.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Lower wave-overlap decay</td><td>—</td><td>Lower spontaneous decay</td><td><span class="status interpretation">physical setup + calculation + interpretation</span></td></tr>
+          <tr><td>Higher wave-overlap decay</td><td>—</td><td>Higher spontaneous decay</td><td><span class="status interpretation">physical setup + calculation + interpretation</span></td></tr>
+          <tr><td>Overlap-rate comparison</td><td>Both decay routes</td><td>Conditional energy-rate trend</td><td><span class="status interpretation">paper calculation + interpretation</span></td></tr>
+          <tr><td>Scattering consistency</td><td>Lower decay</td><td>Exterior turning-point check</td><td><span class="status interpretation">separate calculation</span></td></tr>
+          <tr><td>Interpretive scope</td><td>—</td><td>Analogy and slipping-away picture</td><td><span class="status interpretation">interpretive inference</span></td></tr>
+          <tr><td>Complete scoped result</td><td>Comparison; scattering; scope</td><td>Full qualified conjunction</td><td><span class="status deduction">paper synthesis</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Lower decay · <code>lower_wave_overlap_decay_route_is_semantically_realized</code></summary><div>Independently certifies lower setup and wave calculation, then applies the calculation to the two checked premises to establish spontaneous decay.</div></details>
+        <details><summary>Higher decay · <code>higher_wave_overlap_decay_route_is_semantically_realized</code></summary><div>Independently certifies the second selected setup and calculation, then applies them through the checked premise map.</div></details>
+        <details><summary>Comparison · <code>overlap_rate_comparison_route_is_semantically_realized</code></summary><div>Extracts both certified decay results and the independent comparison calculation from its checked map before establishing the conditional trend.</div></details>
+        <details><summary>Scattering · <code>scattering_consistency_route_is_semantically_realized</code></summary><div>Extracts lower decay and the independent scattering calculation from its checked map before establishing incoming turning-point consistency.</div></details>
+        <details><summary>Interpretive scope · <code>interpretive_scope_route_is_semantically_realized</code></summary><div>Independently certifies analogy, slipping-away interpretation, and nonrequirement of explosive ejection.</div></details>
+        <details><summary>Complete result · <code>complete_scoped_result_route_is_semantically_realized</code></summary><div>Extracts comparison, scattering, and scope from its checked map and certifies the final conjunction; <code>all_routes_are_semantically_realizable</code> constructs every route from raw inputs.</div></details>
+
+        <h3>Representative non-implications from 30 physically inhabited boundaries</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>A normalized measurable positive-lifetime law</td><td>An observed positive-rate exponential tail</td><td><code>a_normalized_record_law_does_not_supply_the_observed_exponential_law</code></td></tr>
+          <tr><td>A normalized law with zero surviving probability</td><td>A normalized conditional law of future outcomes</td><td><code>an_empty_survivor_sample_does_not_define_future_chances</code></td></tr>
+          <tr><td>Positive-energy/smallness-scale domain</td><td>Small finite overlap and escape-chance values</td><td><code>named_overlap_output_does_not_supply_small_finite_source_values</code></td></tr>
+          <tr><td>Two admissible wave pairs and strict energy ordering</td><td>Strict selected overlap/rate ordering</td><td><code>named_comparison_does_not_supply_value_ordering</code></td></tr>
+          <tr><td>Positive-width classically forbidden barrier</td><td>Wavefunction overlap</td><td><code>classical_confinement_does_not_supply_wavefunction_overlap</code></td></tr>
+          <tr><td>Sub-barrier decay with strictly interior escape chance</td><td>The scattering consistency check</td><td><code>a_decay_calculation_does_not_supply_the_scattering_consistency_check</code></td></tr>
+          <tr><td>Applied-field potential reversal</td><td>The nuclear decay derivation</td><td><code>field_emission_analogy_is_not_the_nuclear_decay_derivation</code></td></tr>
+        </tbody></table>
+
+        <p>The complete independent certificate also distinguishes the original alpha energy from the uranium range, each interior/exterior attenuated wave tail from the other, finite overlap from an invented quantitative tunneling exponent or complex energy, higher alpha energy from comparable nuclear potentials, exterior turning from nuclear penetration and an inverse-square scattering derivation, and the field-emission analogy from nuclear escape.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, and <code>wave_and_comparison_routes_expose_source_value_packages</code> certify graph structure and value-package visibility. Dedicated source-map guards fix the exact predecessor graph and transitive closure, keep local inputs and implication-valued calculation contracts independent, require result steps to apply selected inputs and contracts, and require dependent routes to consume certified predecessor outputs. <code>lower_decay_result_retains_selected_source_value_package</code>, <code>higher_decay_result_retains_selected_source_value_package</code>, and <code>comparison_result_retains_conditional_value_ordering_package</code> project the packages from route outputs. <code>all_routes_are_semantically_realizable</code> builds all six routes from raw inputs, with <code>route_semantic_realization_is_exhaustive</code> preserved as its alias. Status theorems preserve interpretive status in both decay results, the conditional comparison, and the analogy route.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>R. W. Gurney and E. U. Condon, <em>Wave Mechanics and Radioactive Disintegration</em>, Nature 122 (1928), 439. All anchors above refer to the single journal page recorded in <code>SourceMap.lean</code>.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (61)</h3>
+            <p class="identifier-run"><code>source_value_exposes_positive_overlap_and_escape_chance</code><span aria-hidden="true"> · </span><code>named_overlap_output_does_not_supply_small_finite_source_values</code><span aria-hidden="true"> · </span><code>finite_escape_chance_does_not_supply_a_positive_observation_duration</code><span aria-hidden="true"> · </span><code>ordering_exposes_energy_overlap_and_rate_inequalities</code><span aria-hidden="true"> · </span><code>named_comparison_does_not_supply_value_ordering</code><span aria-hidden="true"> · </span><code>original_four_million_volt_alpha_turns_outside_the_uranium_nuclear_region</code><span aria-hidden="true"> · </span><code>recorded_exponential_law_derives_selected_survival</code><span aria-hidden="true"> · </span><code>selected_recorded_law_exhibits_nonvacuous_decay_times</code><span aria-hidden="true"> · </span><code>overlapping_interior_and_exterior_waves_establish_spontaneous_decay</code><span aria-hidden="true"> · </span><code>established_overlap_decay_retains_selected_source_value_package</code><span aria-hidden="true"> · </span><code>established_overlap_decay_retains_selected_exponential_survival_law</code><span aria-hidden="true"> · </span><code>established_overlap_decay_has_actual_decay_time_records</code><span aria-hidden="true"> · </span><code>established_overlap_decay_exhibits_history_independent_escape_probability</code><span aria-hidden="true"> · </span><code>overlap_sensitivity_establishes_the_conditional_energy_rate_trend</code><span aria-hidden="true"> · </span><code>established_overlap_comparison_retains_conditional_value_ordering</code><span aria-hidden="true"> · </span><code>exterior_turning_point_establishes_scattering_consistency</code><span aria-hidden="true"> · </span><code>scattering_route_retains_original_alpha_energy_range_and_exterior_turning</code><span aria-hidden="true"> · </span><code>decay_comparison_scattering_and_scope_establish_complete_result</code><span aria-hidden="true"> · </span><code>finite_barrier_decay_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>potential_and_radioactivity_setups_realize_shared_selected_comparable_decay_setup</code><span aria-hidden="true"> · </span><code>overlap_decay_realizes_memoryless_finite_barrier_decay</code><span aria-hidden="true"> · </span><code>local_overlap_comparison_establishes_shared_finite_barrier_decay</code><span aria-hidden="true"> · </span><code>local_overlap_comparison_realizes_both_mechanistic_decay_explanations</code><span aria-hidden="true"> · </span><code>gurney_condon_source_inputs_make_both_shared_decay_routes_applicable</code><span aria-hidden="true"> · </span><code>gurney_condon_source_inputs_realize_both_mechanistic_decay_explanations</code><span aria-hidden="true"> · </span><code>interior_exterior_wave_overlaps_realize_both_source_mechanistic_decay_explanations</code><span aria-hidden="true"> · </span><code>local_overlap_comparison_exhibits_nonvacuous_shared_decay</code><span aria-hidden="true"> · </span><code>gurney_condon_decay_realizes_physical_probability_branching</code><span aria-hidden="true"> · </span><code>local_overlap_comparison_realizes_both_objective_decay_chances</code><span aria-hidden="true"> · </span><code>shared_decay_establishes_theory_model_grounding</code><span aria-hidden="true"> · </span><code>local_result_establishes_grounded_shared_decay</code><span aria-hidden="true"> · </span><code>grounded_gurney_condon_decay_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>a_normalized_record_law_does_not_supply_the_observed_exponential_law</code><span aria-hidden="true"> · </span><code>an_empty_survivor_sample_does_not_define_future_chances</code><span aria-hidden="true"> · </span><code>a_positive_escape_rate_does_not_supply_exponential_survival</code><span aria-hidden="true"> · </span><code>exponential_survival_without_conditioning_does_not_ensure_history_independence</code><span aria-hidden="true"> · </span><code>classical_confinement_does_not_supply_wavefunction_overlap</code><span aria-hidden="true"> · </span><code>a_decay_calculation_does_not_supply_the_scattering_consistency_check</code><span aria-hidden="true"> · </span><code>field_emission_analogy_is_not_the_nuclear_decay_derivation</code><span aria-hidden="true"> · </span><code>the_four_million_volt_alpha_example_does_not_fix_the_uranium_range</code><span aria-hidden="true"> · </span><code>the_uranium_range_does_not_supply_a_sub_barrier_incoming_alpha</code><span aria-hidden="true"> · </span><code>sub_barrier_incident_energy_does_not_fix_the_exterior_turning_point</code><span aria-hidden="true"> · </span><code>an_exterior_turning_point_does_not_fix_the_inverse_square_force</code><span aria-hidden="true"> · </span><code>forbidden_alpha_energy_does_not_supply_nonzero_wave_overlap</code><span aria-hidden="true"> · </span><code>positive_overlap_does_not_make_it_small_relative_to_the_source_scale</code><span aria-hidden="true"> · </span><code>positive_overlap_does_not_supply_positive_escape_chance</code><span aria-hidden="true"> · </span><code>positive_overlap_does_not_keep_escape_probability_below_one</code><span aria-hidden="true"> · </span><code>the_exterior_wave_tail_does_not_supply_the_independent_interior_tail</code><span aria-hidden="true"> · </span><code>the_interior_wave_tail_does_not_supply_the_independent_exterior_tail</code><span aria-hidden="true"> · </span><code>finite_escape_probability_does_not_supply_history_independence</code><span aria-hidden="true"> · </span><code>finite_escape_chance_does_not_require_an_arbitrary_instability_postulate</code><span aria-hidden="true"> · </span><code>a_finite_overlap_does_not_print_a_quantitative_tunneling_formula</code><span aria-hidden="true"> · </span><code>a_finite_overlap_does_not_supply_gamows_complex_energy_calculation</code><span aria-hidden="true"> · </span><code>higher_alpha_energy_does_not_supply_similar_nuclear_potentials</code><span aria-hidden="true"> · </span><code>comparable_potentials_do_not_establish_universal_energy_rate_ordering</code><span aria-hidden="true"> · </span><code>a_sub_barrier_incoming_alpha_does_not_reach_the_nuclear_region</code><span aria-hidden="true"> · </span><code>incoming_sub_barrier_energy_does_not_supply_the_turning_calculation</code><span aria-hidden="true"> · </span><code>an_exterior_turning_point_does_not_prove_inverse_square_scattering</code><span aria-hidden="true"> · </span><code>atomic_field_reversal_does_not_derive_nuclear_alpha_escape</code><span aria-hidden="true"> · </span><code>a_finite_nuclear_escape_chance_does_not_require_explosive_ejection</code><span aria-hidden="true"> · </span><code>an_exterior_turning_point_does_not_supply_independent_scattering_analysis</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (11)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>lower_wave_overlap_decay_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>higher_wave_overlap_decay_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>overlap_rate_comparison_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>lower_decay_result_retains_selected_source_value_package</code><span aria-hidden="true"> · </span><code>higher_decay_result_retains_selected_source_value_package</code><span aria-hidden="true"> · </span><code>comparison_result_retains_conditional_value_ordering_package</code><span aria-hidden="true"> · </span><code>scattering_consistency_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>interpretive_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_scoped_result_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (13)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>wave_and_comparison_routes_expose_source_value_packages</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>routes_have_exact_dependency_closure</code><span aria-hidden="true"> · </span><code>local_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>calculation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>decay_results_retain_interpretive_status</code><span aria-hidden="true"> · </span><code>comparison_retains_conditional_interpretive_status</code><span aria-hidden="true"> · </span><code>scope_retains_analogy_interpretive_status</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (12)</h3>
+            <p class="identifier-run"><code>lowerRadioactivitySetup</code><span aria-hidden="true"> · </span><code>lowerWaveOverlapCalculation</code><span aria-hidden="true"> · </span><code>lowerWaveOverlapDecay</code><span aria-hidden="true"> · </span><code>higherRadioactivitySetup</code><span aria-hidden="true"> · </span><code>higherWaveOverlapCalculation</code><span aria-hidden="true"> · </span><code>higherWaveOverlapDecay</code><span aria-hidden="true"> · </span><code>overlapRateComparisonCalculation</code><span aria-hidden="true"> · </span><code>establishedOverlapRateComparison</code><span aria-hidden="true"> · </span><code>scatteringConsistencyCalculation</code><span aria-hidden="true"> · </span><code>establishedScatteringConsistency</code><span aria-hidden="true"> · </span><code>interpretiveScope</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (12)</h3>
+            <p class="identifier-run"><code>lowerSetup</code><span aria-hidden="true"> · </span><code>lowerWaveCalculation</code><span aria-hidden="true"> · </span><code>lowerDecayResult</code><span aria-hidden="true"> · </span><code>higherSetup</code><span aria-hidden="true"> · </span><code>higherWaveCalculation</code><span aria-hidden="true"> · </span><code>higherDecayResult</code><span aria-hidden="true"> · </span><code>comparisonCalculation</code><span aria-hidden="true"> · </span><code>comparisonResult</code><span aria-hidden="true"> · </span><code>scatteringCalculation</code><span aria-hidden="true"> · </span><code>scatteringResult</code><span aria-hidden="true"> · </span><code>interpretiveScope</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (12)</h3>
+            <p class="identifier-run"><code>stateLowerRadioactivitySetup</code><span aria-hidden="true"> · </span><code>supplyLowerWaveOverlapCalculation</code><span aria-hidden="true"> · </span><code>deriveLowerDecay</code><span aria-hidden="true"> · </span><code>stateHigherRadioactivitySetup</code><span aria-hidden="true"> · </span><code>supplyHigherWaveOverlapCalculation</code><span aria-hidden="true"> · </span><code>deriveHigherDecay</code><span aria-hidden="true"> · </span><code>supplyOverlapRateComparisonCalculation</code><span aria-hidden="true"> · </span><code>deriveEnergyRateTrend</code><span aria-hidden="true"> · </span><code>supplyScatteringConsistencyCalculation</code><span aria-hidden="true"> · </span><code>deriveScatteringConsistency</code><span aria-hidden="true"> · </span><code>retainInterpretiveScope</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (6)</h3>
+            <p class="identifier-run"><code>lowerWaveOverlapDecay</code><span aria-hidden="true"> · </span><code>higherWaveOverlapDecay</code><span aria-hidden="true"> · </span><code>overlapRateComparison</code><span aria-hidden="true"> · </span><code>scatteringConsistency</code><span aria-hidden="true"> · </span><code>interpretiveScope</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (5)</h3>
+            <p class="identifier-run"><code>waveOverlapEscape</code><span aria-hidden="true"> · </span><code>conditionalEnergyRateTrend</code><span aria-hidden="true"> · </span><code>incomingScatteringConsistency</code><span aria-hidden="true"> · </span><code>analogyAndMechanismInterpretation</code><span aria-hidden="true"> · </span><code>completePaperAssessment</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="lowerWaveOverlapDecay">
+        <h3 data-route-field="identifier"><code>lowerWaveOverlapDecay</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>waveOverlapEscape</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateLowerRadioactivitySetup</code>, <code>supplyLowerWaveOverlapCalculation</code>, <code>deriveLowerDecay</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>lowerSetup</code>, <code>lowerWaveCalculation</code>, <code>lowerDecayResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="higherWaveOverlapDecay">
+        <h3 data-route-field="identifier"><code>higherWaveOverlapDecay</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>waveOverlapEscape</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateHigherRadioactivitySetup</code>, <code>supplyHigherWaveOverlapCalculation</code>, <code>deriveHigherDecay</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>higherSetup</code>, <code>higherWaveCalculation</code>, <code>higherDecayResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="overlapRateComparison">
+        <h3 data-route-field="identifier"><code>overlapRateComparison</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conditionalEnergyRateTrend</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>lowerWaveOverlapDecay</code>, <code>higherWaveOverlapDecay</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyOverlapRateComparisonCalculation</code>, <code>deriveEnergyRateTrend</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>comparisonCalculation</code>, <code>comparisonResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scatteringConsistency">
+        <h3 data-route-field="identifier"><code>scatteringConsistency</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>incomingScatteringConsistency</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>lowerWaveOverlapDecay</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyScatteringConsistencyCalculation</code>, <code>deriveScatteringConsistency</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scatteringCalculation</code>, <code>scatteringResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="interpretiveScope">
+        <h3 data-route-field="identifier"><code>interpretiveScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>analogyAndMechanismInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>retainInterpretiveScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>interpretiveScope</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeScopedResult">
+        <h3 data-route-field="identifier"><code>completeScopedResult</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>overlapRateComparison</code>, <code>scatteringConsistency</code>, <code>interpretiveScope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving both independent wave-pair routes, selected small-finite overlap/escape-chance inequalities, conditional strict energy/overlap/rate ordering, the overlap-to-rate calculation, separate scattering check, analogy boundary, shared finite-barrier realization, and explicit theory/world grounding without inventing an absent numerical tunneling formula.<div class="footer-files"><a href="../../PhysicsLogic/Papers/GurneyCondon1928.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/GurneyCondon1928/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/GurneyCondon1928/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-setup","label":"Setup: radioactive barrier","terms":["radioactivity setup","classical confinement","attractive interior orbit","exterior Coulomb motion"]},
+      {"target":"concept-overlap","label":"Calculation: wave overlap","terms":["wave overlap","small finite overlap","small finite overlap value","escape chance value","interior wave","exterior wave","exponential tails"]},
+      {"target":"concept-decay","label":"Result: spontaneous decay","terms":["spontaneous overlap decay","positive escape probability","chance-governed emission"]},
+      {"target":"concept-comparison","label":"Comparison: energy and rate","terms":["conditional energy-rate trend","qualitative Geiger–Nuttall trend","comparable potential profiles","strict energy overlap rate ordering","broad lifetime range"]},
+      {"target":"concept-scattering","label":"Check: incoming scattering","terms":["scattering consistency","uranium scattering experiment","exterior turning point","inverse-square scattering"]},
+      {"target":"concept-analogy","label":"Interpretation: field emission","terms":["field-emission analogy","alpha slips away","explosive ejection"]},
+      {"target":"concept-shared","label":"Framework: finite-barrier decay","terms":["shared finite-barrier model","shared finite-barrier decay comparison","two wave-pair configurations"]},
+      {"target":"eq-classical","label":"Equation 1: classical barrier","terms":["selected alpha energy below barrier","classical motion confined"]},
+      {"target":"eq-overlap","label":"Equation 2: overlap decay","terms":["positive decay rate","exponentially decaying"]},
+      {"target":"eq-comparison","label":"Equation 3: conditional trend","terms":["greater interior/exterior overlap","faster decay rate"]},
+      {"target":"eq-scattering","label":"Equation 4: scattering check","terms":["incident alpha","Coulomb potential"]},
+      {"target":"eq-interpretation","label":"Equation 5: interpretation","terms":["analogous field-emission barrier escape","no required explosive ejection"]},
+      {"target":"eq-shared","label":"Equation 6: shared comparison","terms":["lower established overlap decay","higher established overlap decay"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

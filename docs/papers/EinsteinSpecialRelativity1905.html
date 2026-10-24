@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Einstein's 1905 special-relativity paper.">
+  <title>On the Electrodynamics of Moving Bodies — The Logical Anatomy of Einstein 1905</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 047</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Special relativity and electrodynamics</p>
+      <h1>On the Electrodynamics of Moving Bodies</h1>
+      <p class="subtitle">
+        The logical anatomy of operational time, relative simultaneity,
+        Lorentz kinematics, moving rods and clocks, velocity composition,
+        electromagnetic covariance, optics, radiation, charge, and electrons
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Albert Einstein</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.EinsteinSpecialRelativity1905</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">Two uniformly related inertial frames, covariance of the selected law, and a finite invariant light structure support an operational light-signal synchronization of distant clocks. The definition-level necessity premise says that common distant time is not physically defined unless this light-clock arrangement is specified; the complete synchronization result supplies both the meaning and the procedure. A moving-rod clock comparison then establishes frame-relative simultaneity. A separate linear coordinate calculation retains Einstein's section-3 beta factor, the initially unfixed common phi(v) scale, its reciprocal/transverse/positive-length normalization to one, and the final tau, xi, eta, zeta formulas. Together with reciprocity and a no-preferred-frame bridge, it establishes an admissible Lorentz transformation relating the frames, mapping two coordinate representations of one event, preserving the light structure, and excluding a preferred inertial frame. Distinct calculations yield longitudinal contraction and clock lag; subluminal, light-speed-preserving velocity composition with a group property; covariant Maxwell–Hertz equations with electric–magnetic mixing and removal of the magnet–conductor asymmetry; Doppler, aberration, and amplitude transformations; light-energy transformation and radiation pressure; convection-current transformation with invariant total charge; and, under a controlled slow-acceleration premise and a rest-frame force law, velocity-dependent electron dynamics, kinetic energy, an unbounded energy requirement at the invariant speed, definition-dependent longitudinal/transverse masses, and experimental relations.</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">11 routes · 36 semantic claims · 12 independent fidelity boundaries · 1 operational-meaning adapter · 1 shared inertial-frame realization with source-sensitive derivation semantics · explicit definitions, physical principles, deferred calculations, and a controlled electron approximation</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization begins with operational time rather than a ready-
+          made spacetime formula. Its postulate setup contains two inertial frames in
+          uniform relative motion, covariance of a selected law, a finite invariant
+          light structure, and two frame representations of the same physical
+          situation. One comparison event receives one coordinate tuple in the
+          stationary frame and another in the moving frame; the event is not
+          identified with either tuple. Identical local clocks at two places exchange
+          a light signal. A distinct definition-level premise states that distant
+          time, if physically defined, requires this synchronization arrangement.
+          A deferred round-trip calculation then establishes symmetric travel times,
+          synchronization, and distant time in one frame. The full result therefore
+          realizes procedure-grounded meaning: distant time is present and its
+          procedure is specified. Only after this construction does a moving-rod clock calculation establish that two
+          events simultaneous in the stationary frame are non-simultaneous in the
+          moving frame.
+        </p>
+        <p>
+          Lorentz kinematics is a separate route. A supplied linear transformation
+          calculation now retains the subluminal domain, Einstein's beta value, the
+          common pre-normalized phi(v) equations, reciprocal composition,
+          transverse-length symmetry, positive scale, and the checked deduction of
+          unit scale before producing the final four coordinate values. It also
+          establishes an admissible map between frames and event coordinates,
+          preservation of the invariant light structure, and reciprocal inertial
+          status. A physical bridge from reciprocal descriptions of the same
+          situation excludes a preferred inertial frame. From this result branch two
+          kinematic calculations: one yields measured moving length, longitudinal
+          contraction, lag of a transported clock, and a closed-path clock lag; the
+          other composes two subluminal velocities, preserves the light-speed bound
+          and invariant speed, and gives a group property for parallel
+          transformations.
+        </p>
+        <p>
+          Electrodynamics forms the trunk of the second half. Stationary-frame
+          Maxwell–Hertz equations and a supplied field transformation yield the
+          moving-frame equations, mixing of electric and magnetic components,
+          removal of the magnet–conductor asymmetry, and interpretation of
+          electromotive force as a frame-dependent auxiliary. Three routes then
+          branch from this covariance. A plane-wave calculation gives Doppler
+          frequency, aberration, and amplitude transformation; an energy and
+          reflection calculation adds transformed light energy and radiation
+          pressure. A charge-distribution calculation transforms convection current
+          and preserves total charge. A controlled slowly accelerated electron setup,
+          rest-frame force law, and separate dynamics calculation produce the full
+          encoded electron result.
+        </p>
+        <p>
+          The eleventh route does no new physics: it assembles the ten independently
+          checked result atoms into one complete paper conclusion. Route
+          certificates establish their availability, but the conclusion record is
+          built from the exact <code>ClaimsHold</code> premise map. A shared inertial-
+          frame model separately extracts the repeated core of inertial frames,
+          covariance, admissible transformation, preserved finite light structure,
+          and absence of a preferred frame. Five countermodels prevent common
+          overreadings: local clock readings do not synchronize distant clocks;
+          light constancy alone does not calculate the Lorentz transformation;
+          spherical-light preservation alone does not fix unit coordinate scale;
+          measured contraction is not absolute body deformation; and velocity
+          composition does not supply electron dynamics.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement, dependency,
+        equation-level paraphrase, and epistemic qualifier in this edition is taken
+        only from <code>EinsteinSpecialRelativity1905.lean</code>,
+        <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Synchronization,
+        moving-clock comparison, beta/phi coordinate normalization, rod and clock
+        effects, velocity addition, field transformation, optical transformation,
+        energy balance, current integration, and electron dynamics remain explicit
+        proposition-valued calculation hypotheses. Equations below summarize their
+        named outputs; implication-valued calculations and bridges are independent
+        source contracts whose result steps recover and apply exact
+        <code>ClaimsHold</code> inputs. Route certificates establish predecessor
+        availability only. No
+        textbook coefficient or formula absent from these Lean files is supplied.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#time-events">2 · Time and events</a>
+      <a href="#kinematics">3 · Lorentz kinematics</a>
+      <a href="#rods-velocities">4 · Rods, clocks, velocities</a>
+      <a href="#electromagnetism">5 · Electromagnetic covariance</a>
+      <a href="#optics-radiation">6 · Optics and radiation</a>
+      <a href="#charge-electron">7 · Charge and electrons</a>
+      <a href="#shared-semantics">8 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>Operational time precedes kinematics, and kinematics precedes the electrodynamic branches</h2>
+        </div>
+
+        <p class="lead dropcap">
+          Synchronization is the common root. Relative simultaneity and Lorentz
+          kinematics then separate: the former uses a moving-rod comparison, while
+          the latter uses the two postulates, a linear transformation calculation,
+          and a no-preferred-frame bridge. Rod/clock effects and velocity composition
+          branch from kinematics. Electromagnetic covariance is another kinematic
+          branch, and it in turn supports optics, radiation, charge transport, and
+          electron dynamics. The final route merely gathers their outputs.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy"><strong>Operational synchronization</strong><span>two postulates · two inertial frames · same event in two coordinate representations · definition necessity · identical clocks · light round trip → procedure-grounded distant frame time</span></div>
+          <div class="route-independent">
+            <div class="route-node mode"><strong>Moving-rod clock comparison</strong><span>synchronized frame time + supplied comparison → relative simultaneity</span></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ postulates + linear calculation + frame bridge</div>
+          <div class="route-node extension"><strong>Lorentz kinematics</strong><span>admissible frame map · event-coordinate map · preserved light structure · reciprocity · no preferred inertial frame</span></div>
+          <div class="route-independent">
+            <div class="route-node mode"><strong>Kinematic consequences</strong><span>moving rods and clocks &nbsp;│&nbsp; velocity composition and invariant speed</span></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ Maxwell–Hertz input + field calculation</div>
+          <div class="route-node primary"><strong>Electromagnetic covariance</strong><span>moving-frame equations · electric/magnetic mixing · magnet–conductor symmetry</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ three branches</div>
+          <div class="route-node mode"><strong>Optics and radiation · charge transport · electron dynamics</strong><span>Doppler/aberration/amplitude → light energy/pressure &nbsp;│&nbsp; invariant total charge &nbsp;│&nbsp; controlled electron calculation</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ all ten substantive outputs</div>
+          <div class="route-node primary"><strong>Complete paper assessment</strong><span>logical assembly only; no route is collapsed or strengthened</span></div>
+          <figcaption id="route-caption">
+            Figure 1. The eleven source-mapped routes. The complete-paper route
+            depends on all ten substantive routes and introduces no additional
+            physical calculation.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>Retained qualification</th></tr></thead>
+          <tbody>
+            <tr><td>Relativity and invariant-light postulates</td><td><span class="status interpretation">physical principles</span></td><td>The postulates are inputs, not conclusions of synchronization.</td></tr>
+            <tr><td>Light round trip to distant frame time</td><td><span class="status deferred">definition necessity + operational setup + deferred calculation</span></td><td>Physical meaning and procedure specification are separate; local readings alone do not define distant synchronization.</td></tr>
+            <tr><td>Synchronized time to relative simultaneity</td><td><span class="status deferred">moving-rod clock calculation</span></td><td>The conclusion compares the same selected events in two frames.</td></tr>
+            <tr><td>Postulates to Lorentz kinematics</td><td><span class="status deferred">linear calculation + physical bridge</span></td><td>Invariant light speed alone does not supply the transformation or no-preference result.</td></tr>
+            <tr><td>Lorentz kinematics to rod/clock effects</td><td><span class="status deferred">transformed rod-and-clock calculation</span></td><td>Contraction is a frame-relative measurement, not absolute deformation.</td></tr>
+            <tr><td>Lorentz kinematics to velocity composition</td><td><span class="status deferred">velocity-addition calculation</span></td><td>Both input velocities must be subluminal for the encoded closure result.</td></tr>
+            <tr><td>Stationary Maxwell–Hertz laws to moving-frame covariance</td><td><span class="status deferred">field transformation</span></td><td>Electric/magnetic mixing and asymmetry removal are explicit outputs.</td></tr>
+            <tr><td>Electromagnetic covariance to optics, charge, and dynamics</td><td><span class="status deferred">three distinct calculations</span></td><td>Plane wave, charge distribution, and electron rest law are separate inputs.</td></tr>
+            <tr><td>Electron rest law to moving electron dynamics</td><td><span class="status approximation">controlled approximation + deferred calculation</span></td><td>The electron is slowly accelerated so an instantaneous rest frame may be used.</td></tr>
+            <tr><td>Ten route results to complete paper</td><td><span class="status deduction">logical assembly</span></td><td>The assembly theorem contributes no new physical premise.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="time-events">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>Distant time is built by light exchange, while events remain distinct from their coordinates</h2>
+        </div>
+
+        <p class="lead">
+          The postulate setup selects stationary and moving inertial frames in uniform
+          relative motion. The selected law is covariant, a finite invariant light
+          structure is available, and both frames represent the same situation. One
+          comparison event has stationary coordinates and moving coordinates. The
+          representation layer proves these are two physically sound mathematical
+          representations of one event—not two events and not an identification of
+          the event with a tuple.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Event-representation theorem</span><span class="status deduction">representation semantics</span></div>
+          <p>One frame-invariant physical event admits a coordinate value in each frame, and each coordinate tuple is a physically sound representation in the selected situation.</p>
+          <span class="source-anchor"><code>postulate_setup_realizes_same_event_in_two_frames</code> · <code>postulate_setup_realizes_one_event_in_two_frame_representations</code></span>
+        </div>
+
+        <p>
+          To define time across space, operationally identical clocks are placed at
+          two locations in the stationary frame. Physical meaning and procedure
+          specification remain separate relations: the definition-level necessity
+          claim says that if common distant time is defined, this selected clock-and-
+          light arrangement must be specified. A selected light signal travels from
+          the emission event at the first place to a reflection event at the second,
+          then returns. The supplied calculation establishes round-trip symmetry,
+          clock synchronization, and distant time in that frame.
+        </p>
+
+        <div class="equation" id="eq-synchronization">
+          distant frame time defined ⇒ selected light-clock procedure specified,
+          <br>
+          identical local clocks + outward and return light signals
+          + invariant finite light structure
+          <br>
+          ⇒ symmetric round-trip times
+          ⇒ synchronized clocks ⇒ distant frame time.
+          <span class="condition">necessity of the convention is a definition-level premise; production of distant time additionally uses the postulates and deferred calculation</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Synchronization theorem</span><span class="status deferred">Lean checked from operational calculation</span></div>
+          <p>The postulates, clock-and-signal setup, definition necessity, and round-trip calculation establish synchronized distant time. The result realizes both the general necessity of a specified procedure and procedure-grounded meaning for the selected places, frame, and regime.</p>
+          <span class="source-anchor"><code>light_round_trip_defines_synchronized_distant_time</code> · <code>synchronization_definition_realizes_meaning_necessity</code> · <code>synchronized_frame_time_realizes_procedure_grounded_meaning</code> · journal pp. 892–895, §1</span>
+        </div>
+
+        <p>
+          A second supplied calculation compares endpoint clocks on a moving rod. It
+          makes the selected emission and reflection events simultaneous in the
+          stationary frame but non-simultaneous in the moving frame. Relativity of
+          simultaneity is thus downstream of operational synchronization.
+        </p>
+
+        <div class="equation" id="eq-simultaneity">
+          established synchronized frame time
+          + moving-rod endpoint clock comparison
+          <br>
+          ⇒ simultaneous<sub>stationary</sub>(event 1, event 2)
+          and non-simultaneous<sub>moving</sub>(event 1, event 2).
+          <span class="condition">frame-relative statement about the same selected events</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Relativity-of-simultaneity theorem</span><span class="status paper-derivation">Lean checked from supplied comparison</span></div>
+          <p>Synchronized frame time and the moving-rod calculation establish stationary-frame simultaneity together with moving-frame non-simultaneity.</p>
+          <span class="source-anchor"><code>moving_rod_clock_comparison_establishes_relative_simultaneity</code> · journal pp. 895–897, §2</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>Local readings are not distant time</h3>
+          <p><code>local_clock_readings_do_not_define_distant_synchronization</code> gives a model with local readings but no distant synchronization. The light-exchange convention and its calculation are therefore indispensable.</p>
+        </div>
+      </section>
+
+      <section id="kinematics">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>The Lorentz transformation requires a calculation and a no-preferred-frame bridge</h2>
+        </div>
+
+        <p class="lead">
+          The kinematic route returns to the postulate setup rather than deriving the
+          transformation from relative simultaneity. Its supplied calculation uses
+          linearity, light propagation, reciprocity, and coordinates. It first keeps
+          the common undetermined <code>phi(v)</code> scale in all four equations,
+          records <code>phi(v) phi(-v) = 1</code>, transverse evenness, and positive
+          length scale, then checks <code>phi(v) = 1</code> and obtains the final
+          coordinate values. It also produces an admissible transformation relating
+          the two frames, maps the two coordinate representations of the comparison
+          event, preserves the selected light structure, and establishes reciprocal
+          inertial status.
+        </p>
+
+        <p>
+          Absence of a preferred frame enters through a distinct physical bridge. If
+          the two frames represent the same physical situation and possess reciprocal
+          inertial status, the bridge concludes that neither is preferred. The
+          transformation calculation and this interpretive step remain separately
+          visible in the theorem signature.
+        </p>
+
+        <div class="equation" id="eq-lorentz">
+          on <code>0 &lt; V</code> and <code>|v| &lt; V</code>:
+          <code>beta = 1/sqrt(1 - (v/V)^2)</code>
+          <br>
+          unfixed common <code>phi(v)</code> equations
+          + <code>phi(v) phi(-v) = 1</code>
+          + transverse evenness + positive scale
+          <br>
+          ⇒ <code>phi(v) = 1</code>,
+          <code>tau = beta(t - vx/V^2)</code>,
+          <code>xi = beta(x - vt)</code>,
+          <code>eta = y</code>, <code>zeta = z</code>,
+          <br>
+          plus admissible mapped coordinates and preserved light structure;
+          <br>
+          same physical situation + reciprocal inertial status
+          ⇒ no preferred inertial frame.
+          <span class="condition"><code>reciprocal_scale_transverse_symmetry_and_positive_scale_fix_phi_to_one</code>, <code>unfixed_section_three_formula_and_unit_scale_yield_final_formula</code>, and <code>section_three_retains_scale_fixing_and_lorentz_coordinate_values</code>; journal pp. 897–902, §3</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Lorentz-kinematics theorem</span><span class="status deferred">calculation + physical bridge</span></div>
+          <p>The postulates, kinematic transformation calculation, and no-preferred-frame bridge jointly establish the complete encoded Lorentz-kinematic result. The packaged result still exposes the pre-normalized equations, scale-fixing chain, and final coordinate values.</p>
+          <span class="source-anchor"><code>postulates_and_linear_calculation_establish_lorentz_kinematics</code> · <code>section_three_retains_scale_fixing_and_lorentz_coordinate_values</code> · journal pp. 897–902, §3</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>One postulate does not do all the work</h3>
+          <p>The formal witness <code>light_constancy_alone_does_not_supply_the_lorentz_transformation</code> makes invariant light speed true while withholding a coordinate transformation. The value-level witness <code>spherical_light_wave_preservation_does_not_fix_unit_coordinate_scale</code> preserves the spherical light equation at zero relative speed under a common factor of two while failing unit scale. Linearity, reciprocity, transverse normalization, the relativity postulate, and the explicit calculation cannot be silently omitted.</p>
+        </div>
+      </section>
+
+      <section id="rods-velocities">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>Moving rods, transported clocks, and composed velocities are two distinct consequences</h2>
+        </div>
+
+        <p class="lead">
+          The length-and-clock route selects a longitudinal body at rest in the
+          moving frame and gives it a rest length there. A supplied transformation
+          calculation returns the body’s measured stationary-frame length,
+          longitudinal contraction, lag of a transported clock relative to the
+          comparison clock, and lag after a closed clock path.
+        </p>
+
+        <div class="equation" id="eq-rods-clocks">
+          established Lorentz kinematics
+          + body at rest in moving frame + defined rest length
+          <br>
+          ⇒ frame-relative moving length + longitudinal contraction
+          + transported-clock lag + closed-path lag.
+          <span class="condition">the Lean output records relations, not an explicit contraction factor</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Length-and-clock theorem</span><span class="status deferred">transformed measurement calculation</span></div>
+          <p>Lorentz kinematics, body-rest and rest-length premises, and the supplied calculation establish all four moving-rod and clock outputs.</p>
+          <span class="source-anchor"><code>lorentz_kinematics_yields_length_and_clock_effects</code> · journal pp. 902–904, §4</span>
+        </div>
+
+        <p>
+          The velocity route instead assumes that the relative and secondary
+          velocities are each below the invariant light velocity. Its calculation
+          composes them, keeps the result subluminal, preserves the invariant light
+          speed under composition, and makes parallel transformations form a group.
+        </p>
+
+        <div class="equation" id="eq-velocity">
+          u below c + v below c + Lorentz composition
+          <br>
+          ⇒ composed velocity w below c,
+          &nbsp;&nbsp;c invariant under composition,
+          <br>
+          and parallel transformations form a group.
+          <span class="condition">logical content of section 5; no unencoded addition formula is introduced</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Velocity-composition theorem</span><span class="status deferred">Lean checked from addition calculation</span></div>
+          <p>Lorentz kinematics, two subluminal premises, and the supplied composition calculation establish the composed velocity, closure below light speed, invariant-speed property, and group structure.</p>
+          <span class="source-anchor"><code>lorentz_transform_composition_preserves_the_speed_bound</code> · journal pp. 904–907, §5</span>
+        </div>
+
+        <p>
+          The countermodel
+          <code>measured_length_contraction_is_not_absolute_body_deformation</code>
+          separates a frame-relative contracted measurement from an absolute change
+          in the body. The Lean claim is the former.
+        </p>
+      </section>
+
+      <section id="electromagnetism">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>Field transformation preserves the Maxwell–Hertz form and removes the magnet–conductor asymmetry</h2>
+        </div>
+
+        <p class="lead">
+          The stationary-frame Maxwell–Hertz equations are a physical input. Given
+          Lorentz kinematics, a separate field calculation transforms the stationary
+          field into the moving field. The output is richer than a bare covariance
+          label: the same equations hold in the moving frame, electric and magnetic
+          components mix with relative velocity, the magnet–conductor asymmetry is
+          removed, and electromotive force is treated as a frame-dependent auxiliary.
+        </p>
+
+        <div class="equation" id="eq-fields">
+          Maxwell–Hertz equations<sub>stationary</sub>
+          + Lorentz field transformation
+          <br>
+          ⇒ Maxwell–Hertz equations<sub>moving</sub>
+          + electric/magnetic component mixing
+          <br>
+          ⇒ no magnet–conductor asymmetry
+          and frame-dependent auxiliary electromotive force.
+          <span class="condition">structural field-transformation result of section 6</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Electromagnetic-covariance theorem</span><span class="status deferred">field transformation</span></div>
+          <p>Lorentz kinematics, the stationary equations, and the supplied field calculation establish the moving equations and every encoded interpretive field output.</p>
+          <span class="source-anchor"><code>field_transformation_removes_magnet_conductor_asymmetry</code> · journal pp. 907–910, §6</span>
+        </div>
+      </section>
+
+      <section id="optics-radiation">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>A transformed plane wave yields optical observables; a further balance yields energy and pressure</h2>
+        </div>
+
+        <p class="lead">
+          A selected plane wave in the stationary field is added to established
+          electromagnetic covariance. The supplied optical calculation transforms
+          its observed frequency, direction, and amplitude in the moving frame. These
+          three outputs are kept together but do not yet include a light-complex
+          energy or radiation pressure.
+        </p>
+
+        <div class="equation" id="eq-optics">
+          covariant electromagnetic field + stationary-frame plane wave
+          <br>
+          ⇒ Doppler frequency<sub>moving</sub>
+          + calculated aberration + calculated amplitude transformation.
+          <span class="condition">named outputs of section 7; explicit coefficients remain in the supplied calculation</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Optical-transformation theorem</span><span class="status deferred">plane-wave calculation</span></div>
+          <p>Electromagnetic covariance, the plane-wave setup, and the supplied optical calculation establish Doppler, aberration, and amplitude outputs.</p>
+          <span class="source-anchor"><code>transformed_plane_wave_yields_doppler_aberration_and_amplitude</code> · journal pp. 910–912, §7</span>
+        </div>
+
+        <p>
+          The radiation route adds the wave’s stationary-frame light-complex energy.
+          A separate energy, reflection, and pressure calculation transforms that
+          energy into the moving frame, establishes that it remains a light-complex
+          energy there, and produces radiation pressure.
+        </p>
+
+        <div class="equation" id="eq-radiation">
+          transformed plane wave + stationary light-complex energy
+          + energy/reflection balance
+          <br>
+          ⇒ transformed light energy + moving-frame light-complex energy
+          + radiation pressure.
+          <span class="condition">logical content of section 8</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Light-energy-and-pressure theorem</span><span class="status deferred">energy-balance calculation</span></div>
+          <p>The optical result, stationary energy premise, and supplied balance establish the energy transformation and radiation pressure.</p>
+          <span class="source-anchor"><code>optical_transform_and_energy_balance_yield_radiation_pressure</code> · journal pp. 913–915, §8</span>
+        </div>
+      </section>
+
+      <section id="charge-electron">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>Charge covariance and electron dynamics are parallel electromagnetic branches</h2>
+        </div>
+
+        <p class="lead">
+          The charge route selects a charge distribution and its total stationary-
+          frame charge. A supplied convection-current transformation and volume
+          integration establish the transformed current, the same selected total
+          charge in the moving frame, and charge invariance between frames.
+        </p>
+
+        <div class="equation" id="eq-charge">
+          electromagnetic covariance + charge distribution
+          + stationary total charge + transformed current/integration
+          <br>
+          ⇒ convection-current transformation
+          + equal total charge in both frames.
+          <span class="condition">charge-current result of section 9</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Charge-current theorem</span><span class="status deferred">current transformation and integration</span></div>
+          <p>Electromagnetic covariance, distribution and stationary-charge premises, and the supplied calculation establish transformed current and invariant total charge.</p>
+          <span class="source-anchor"><code>transformed_convection_current_preserves_total_charge</code> · journal pp. 916–918, §9</span>
+        </div>
+
+        <p>
+          The electron route does not descend from velocity composition. It begins
+          from electromagnetic covariance, assumes the selected electron is
+          accelerated slowly enough to use an instantaneous rest frame, and supplies
+          a rest-frame electron force law. A distinct transformed equation-of-motion
+          and kinetic-energy calculation then establishes six outputs.
+        </p>
+
+        <div class="equation" id="eq-electron">
+          electromagnetic covariance + slowly accelerated electron
+          + rest-frame force law + transformed dynamics calculation
+          <br>
+          ⇒ transformed motion + velocity-dependent dynamics
+          + kinetic energy
+          <br>
+          + unbounded energy required at invariant speed
+          + definition-dependent longitudinal/transverse masses
+          + experimental relations.
+          <span class="condition">controlled instantaneous-rest-frame use plus deferred section 10 calculation</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Electron-dynamics theorem</span><span class="status approximation">controlled approximation + calculation</span></div>
+          <p>Electromagnetic covariance, slow acceleration, the rest-frame law, and the supplied calculation establish all six encoded electron-dynamical outputs.</p>
+          <span class="source-anchor"><code>rest_frame_law_and_transform_yield_relativistic_electron_dynamics</code> · journal pp. 919–921, §10</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>Kinematics does not manufacture dynamics</h3>
+          <p><code>velocity_composition_does_not_supply_electron_dynamics</code> gives velocity composition without an electron force law. The source map separately audits that the electron conclusion retains both the controlled-approximation and deferred-calculation statuses.</p>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Complete-paper theorem</span><span class="status deduction">assembly of ten established results</span></div>
+          <p>The full theorem constructs one conclusion record containing synchronized time, relative simultaneity, Lorentz kinematics, rods and clocks, velocity composition, electromagnetic covariance, optics, radiation, charge covariance, and electron dynamics.</p>
+          <span class="source-anchor"><code>paper_conclusions_from_distinct_calculation_routes</code> · journal pp. 891–921</span>
+        </div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head">
+          <span class="section-number">08</span>
+          <h2>The shared model extracts only the inertial-frame core</h2>
+        </div>
+
+        <p class="lead">
+          The paper-local context realizes a reusable inertial-frame kinematics
+          framework. It selects the two frames, Lorentz transformation, law,
+          situation, light structure, and regime. The shared setup retains inertial
+          status, representation of the same situation, and finite light structure;
+          its calculation retains admissibility, frame reexpression, and light-
+          structure preservation; covariance and the no-preferred-frame bridge remain
+          separate inputs.
+        </p>
+
+        <table>
+          <caption class="table-caption">Semantic bridges</caption>
+          <thead><tr><th>Bridge</th><th>What it preserves</th><th>What it does not add</th></tr></thead>
+          <tbody>
+            <tr><td>Event representation</td><td>One physical event, two frame-relative coordinate tuples, sound mathematical representation</td><td>No identification of event with coordinates</td></tr>
+            <tr><td>Covariance context</td><td>Admissible frame reexpression and law satisfaction</td><td>No represented-situation premise or calculation of the Lorentz map</td></tr>
+            <tr><td>Shared inertial-frame model</td><td>Inertial frames, covariant law, admissible transformation, finite preserved light structure, no preferred frame</td><td>No rods, clocks, optical, charge, or electron conclusion</td></tr>
+          </tbody>
+        </table>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Shared inertial-frame theorem</span><span class="status deduction">semantic realization</span></div>
+          <p>The exact postulate setup first supplies an inhabited setup with two distinct inertial representations and finite light. Together with the kinematic calculation, covariance, and frame bridge, it makes the route applicable. The established result retains the direct selected kinematic outputs; a complete route contract is reconstructible from them.</p>
+          <p>The source-sensitive theorem additionally retains the original pp. 892-902 light-clock synchronization setup, definition necessity, synchronization calculation, two postulates, linear transformation calculation, and reciprocal-frame bridge under the typed <code>operationalSynchronizationAndLinearTransformation</code> token. It constructs the shared route rather than assuming an established endpoint.</p>
+          <span class="source-anchor"><code>einstein_postulates_supply_shared_inertial_frame_setup</code> · <code>einstein_source_inputs_realize_source_structural_inertial_frame_kinematics_explanation</code> · <code>einstein_inputs_establish_shared_inertial_frame_kinematics</code></span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Theory–model grounding theorem</span><span class="status deduction">explicit grounding and transfer</span></div>
+          <p>Given the postulate-supplied two-frame setup plus explicit theory-use, world-representation, and claim-transfer bridges, established inertial kinematics becomes theory–model grounded and every shared claim transfers to both theory and world. Grounding does not assume the transformation calculation, covariance, no-preference bridge, route, or established result.</p>
+          <span class="source-anchor"><code>einstein_inputs_establish_grounded_shared_inertial_kinematics</code> · <code>grounded_einstein_inertial_kinematics_transfers_every_shared_claim</code></span>
+        </div>
+
+        <p>
+          Grounding is deliberately parameterized by an interpretation, a theory,
+          and a world. The Lean file does not smuggle those bridges into the model or
+          infer them from kinematics alone.
+        </p>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Concept guide</h2>
+        </div>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-postulates" data-concept-definition><h3>Two-postulate setup</h3><p>Uniformly related inertial frames, covariance of the selected law, and a finite invariant light structure, together with shared-situation and event-coordinate data.</p><span class="source-anchor"><code>PostulateSetup</code></span></article>
+          <article class="concept-entry" id="concept-event" data-concept-definition><h3>Event representation</h3><p>A physical event remains one event while receiving different mathematical coordinate representatives in different frames.</p><span class="source-anchor"><code>event_coordinate_representation_is_sound</code></span></article>
+          <article class="concept-entry" id="concept-sync" data-concept-definition><h3>Operational synchronization</h3><p>Definition of distant time by identical clocks, an outward and return light exchange, and a symmetric round-trip calculation.</p><span class="source-anchor"><code>SynchronizationSetup</code></span></article>
+          <article class="concept-entry" id="concept-time-meaning" data-concept-definition><h3>Procedure-grounded distant time</h3><p>The separation of physical meaning from procedure specification: defined distant time requires a synchronization procedure, and the established selected construction contains both.</p><span class="source-anchor"><code>operationalTimeMeaningContext</code> · <code>SynchronizationDefinitionNecessity</code></span></article>
+          <article class="concept-entry" id="concept-simultaneity" data-concept-definition><h3>Relative simultaneity</h3><p>The same pair of selected events is simultaneous in the stationary frame and non-simultaneous in the moving frame.</p><span class="source-anchor"><code>EstablishedRelativityOfSimultaneity</code></span></article>
+          <article class="concept-entry" id="concept-lorentz" data-concept-definition><h3>Lorentz kinematics</h3><p>An admissible transformation retaining beta, the pre-normalized phi(v) coordinate equations, the checked unit-scale argument, and the final four coordinate values while preserving the invariant light structure and reciprocal inertial status.</p><span class="source-anchor"><code>EstablishedLorentzKinematics</code> · <code>section_three_retains_scale_fixing_and_lorentz_coordinate_values</code></span></article>
+          <article class="concept-entry" id="concept-no-preference" data-concept-definition><h3>No preferred inertial frame</h3><p>The physical bridge from reciprocal descriptions of the same situation to absence of absolute inertial privilege.</p><span class="source-anchor"><code>NoPreferredFrameBridge</code></span></article>
+          <article class="concept-entry" id="concept-rods-clocks" data-concept-definition><h3>Rod and clock effects</h3><p>Frame-relative length measurement, longitudinal contraction, transported-clock lag, and closed-path clock lag.</p><span class="source-anchor"><code>EstablishedLengthAndClockEffects</code></span></article>
+          <article class="concept-entry" id="concept-velocity" data-concept-definition><h3>Velocity composition</h3><p>Subluminal closure, invariant light speed, and group composition for the selected parallel transformations.</p><span class="source-anchor"><code>EstablishedVelocityComposition</code></span></article>
+          <article class="concept-entry" id="concept-em" data-concept-definition><h3>Electromagnetic covariance</h3><p>Moving-frame Maxwell–Hertz equations, electric–magnetic mixing, and removal of the magnet–conductor asymmetry.</p><span class="source-anchor"><code>EstablishedElectromagneticCovariance</code></span></article>
+          <article class="concept-entry" id="concept-optics" data-concept-definition><h3>Optical transformation</h3><p>Doppler frequency, aberration, and amplitude transformation for the selected plane wave.</p><span class="source-anchor"><code>EstablishedOpticalTransformation</code></span></article>
+          <article class="concept-entry" id="concept-radiation" data-concept-definition><h3>Light energy and pressure</h3><p>Transformation of a light-complex energy and calculation of radiation pressure.</p><span class="source-anchor"><code>EstablishedLightEnergyAndPressure</code></span></article>
+          <article class="concept-entry" id="concept-charge" data-concept-definition><h3>Charge-current covariance</h3><p>Transformation of convection current together with invariant integrated total charge.</p><span class="source-anchor"><code>EstablishedChargeCurrentCovariance</code></span></article>
+          <article class="concept-entry" id="concept-electron" data-concept-definition><h3>Electron dynamics</h3><p>The controlled instantaneous-rest-frame route to transformed motion, velocity-dependent dynamics, kinetic energy, limiting-speed energy, mass conventions, and experimental relations.</p><span class="source-anchor"><code>EstablishedElectronDynamics</code></span></article>
+          <article class="concept-entry" id="concept-complete" data-concept-definition><h3>Complete paper conclusion</h3><p>A record that assembles the ten substantive route results without replacing their premises or epistemic statuses.</p><span class="source-anchor"><code>PaperConclusions</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared inertial-frame model</h3><p>The narrow reusable semantics for inertial frames, covariance, a light-preserving transformation, and no preferred frame.</p><span class="source-anchor"><code>selectedInertialFrameModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory, non-implications, and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares eleven routes and thirty-six semantic claims.
+          Coverage interprets every source atom and certifies every route under its
+          exact inherited and explicit premises. Every nonempty result step recovers
+          its selected atoms from <code>ClaimsHold</code>; route certificates only
+          establish predecessor availability. The final route recovers all ten prior
+          results from one checked premise map and packages them into the paper
+          conclusion.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared output</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Operational synchronization</td><td>—</td><td>Postulate setup, definition necessity, and synchronized distant frame time</td><td><span class="status deferred">principles + definition + calculation</span></td></tr>
+            <tr><td>Moving-rod clock comparison</td><td>Synchronization</td><td>Relative simultaneity</td><td><span class="status deferred">deferred comparison</span></td></tr>
+            <tr><td>Postulate-and-linearity derivation</td><td>Synchronization</td><td>Lorentz kinematics and no preferred frame</td><td><span class="status deferred">calculation + physical bridge</span></td></tr>
+            <tr><td>Transformed rod and clock calculation</td><td>Lorentz kinematics</td><td>Length contraction and two clock-lag results</td><td><span class="status deferred">calculation</span></td></tr>
+            <tr><td>Velocity addition</td><td>Lorentz kinematics</td><td>Subluminal composition, invariant speed, group property</td><td><span class="status deferred">calculation</span></td></tr>
+            <tr><td>Electromagnetic field transformation</td><td>Lorentz kinematics</td><td>Electromagnetic covariance and asymmetry removal</td><td><span class="status deferred">physical law + calculation</span></td></tr>
+            <tr><td>Plane-wave transformation</td><td>Electromagnetic covariance</td><td>Doppler, aberration, and amplitude result</td><td><span class="status deferred">calculation</span></td></tr>
+            <tr><td>Light-energy balance</td><td>Optical transformation</td><td>Transformed light energy and radiation pressure</td><td><span class="status deferred">calculation</span></td></tr>
+            <tr><td>Convection-current transformation</td><td>Electromagnetic covariance</td><td>Transformed current and invariant total charge</td><td><span class="status deferred">calculation</span></td></tr>
+            <tr><td>Transformed electron dynamics</td><td>Electromagnetic covariance</td><td>Six electron-dynamical outputs</td><td><span class="status approximation">controlled approximation + calculation</span></td></tr>
+            <tr><td>Complete assessment</td><td>All ten substantive routes</td><td>Complete paper conclusion</td><td><span class="status deduction">logical assembly</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Synchronization · <code>synchronization_route_is_semantically_realized</code></summary><div>Certifies the two-postulate setup, operational clock setup, definition necessity, round-trip calculation, and synchronized distant time.</div></details>
+        <details><summary>Relative simultaneity · <code>simultaneity_route_is_semantically_realized</code></summary><div>Recovers synchronized time and the local comparison calculation from <code>ClaimsHold</code> before certifying the frame-dependent event comparison.</div></details>
+        <details><summary>Lorentz kinematics · <code>kinematics_route_is_semantically_realized</code></summary><div>Recovers the postulate output, transformation calculation, and no-preferred-frame bridge from <code>ClaimsHold</code> before certifying beta, phi-normalization, final coordinate values, light preservation, and no preferred frame.</div></details>
+        <details><summary>Length and clocks · <code>length_clock_route_is_semantically_realized</code></summary><div>Recovers Lorentz kinematics and local body, length, and calculation premises from <code>ClaimsHold</code> before certifying measured length and clock effects.</div></details>
+        <details><summary>Velocity composition · <code>velocity_route_is_semantically_realized</code></summary><div>Recovers Lorentz kinematics, two subluminal premises, and the composition calculation from <code>ClaimsHold</code>.</div></details>
+        <details><summary>Electromagnetic covariance · <code>electromagnetic_route_is_semantically_realized</code></summary><div>Recovers Lorentz kinematics, stationary Maxwell-Hertz equations, and the field calculation from <code>ClaimsHold</code> before certifying covariance.</div></details>
+        <details><summary>Optical transformation · <code>optical_route_is_semantically_realized</code></summary><div>Recovers electromagnetic covariance, plane-wave setup, and optical calculation from <code>ClaimsHold</code> before certifying Doppler, aberration, and amplitude.</div></details>
+        <details><summary>Light energy and pressure · <code>energy_route_is_semantically_realized</code></summary><div>Recovers optics, stationary light energy, and the energy-pressure calculation from <code>ClaimsHold</code> before certifying radiation pressure.</div></details>
+        <details><summary>Charge and current · <code>charge_route_is_semantically_realized</code></summary><div>Recovers electromagnetic covariance and local distribution, charge, and current-calculation premises from <code>ClaimsHold</code> before certifying current transformation and charge invariance.</div></details>
+        <details><summary>Electron dynamics · <code>electron_route_is_semantically_realized</code></summary><div>Recovers electromagnetic covariance and local slow-electron, rest-law, and calculation premises from <code>ClaimsHold</code> before certifying the controlled electron route.</div></details>
+        <details><summary>Complete paper · <code>complete_paper_route_is_semantically_realized</code></summary><div>Uses all ten route certificates for availability, recovers all ten selected outputs from <code>ClaimsHold</code>, and certifies their exact conclusion record.</div></details>
+
+        <h3>Selected formal non-implications</h3>
+        <p>The summary counts the independent Lean fidelity inventory. This table illustrates selected paper-local or shared-framework witnesses; it does not define that inventory.</p>
+        <table>
+          <thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead>
+          <tbody>
+            <tr><td>Readings of local clocks</td><td>Distant-clock synchronization</td><td><code>local_clock_readings_do_not_define_distant_synchronization</code></td></tr>
+            <tr><td>Invariant light speed</td><td>The coordinate transformation</td><td><code>light_constancy_alone_does_not_supply_the_lorentz_transformation</code></td></tr>
+            <tr><td>Spherical light equation preserved under a common scale</td><td>Unit-normalized coordinate scale</td><td><code>spherical_light_wave_preservation_does_not_fix_unit_coordinate_scale</code></td></tr>
+            <tr><td>A frame-relative contracted length is measured</td><td>Absolute deformation of the body</td><td><code>measured_length_contraction_is_not_absolute_body_deformation</code></td></tr>
+            <tr><td>Velocities compose according to the kinematic route</td><td>An electron force law or electron dynamics</td><td><code>velocity_composition_does_not_supply_electron_dynamics</code></td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note">
+          <h3>Machine-checked audit boundary</h3>
+          <p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source-map structure. <code>routes_have_exact_predecessor_graph</code>, <code>early_local_setup_inputs_are_independent_hypotheses</code>, <code>late_local_setup_inputs_are_independent_hypotheses</code>, <code>early_calculation_and_bridge_contracts_are_independent_hypotheses</code>, <code>late_calculation_contracts_are_independent_hypotheses</code>, <code>early_result_steps_apply_selected_inputs_and_contracts</code>, <code>late_result_steps_apply_selected_inputs_and_contracts</code>, and <code>dependent_routes_consume_certified_predecessor_outputs</code> make the source graph and contract/result boundary queryable. Coverage policy rejects certificate extraction and ignored premise maps, and checks each route's selected <code>ClaimsHold</code> atoms and paper-local bridge. <code>every_source_claim_has_semantics</code> covers all thirty-six claims, and <code>route_semantic_realization_is_exhaustive</code> covers all eleven routes. <code>electron_result_retains_approximation_and_calculation_status</code> proves that the electron result still depends on both the controlled approximation and the deferred calculation after all downstream composition.</p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>A. Einstein, <em>Zur Elektrodynamik bewegter Körper</em>, Annalen der Physik 17 (1905), 891–921. All page and section locators above are stored in <code>SourceMap.lean</code>.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (35)</h3>
+            <p class="identifier-run"><code>event_coordinate_representation_is_sound</code><span aria-hidden="true"> · </span><code>postulate_setup_realizes_same_event_in_two_frames</code><span aria-hidden="true"> · </span><code>postulate_setup_realizes_one_event_in_two_frame_representations</code><span aria-hidden="true"> · </span><code>light_round_trip_defines_synchronized_distant_time</code><span aria-hidden="true"> · </span><code>synchronization_definition_realizes_meaning_necessity</code><span aria-hidden="true"> · </span><code>synchronized_frame_time_realizes_procedure_grounded_meaning</code><span aria-hidden="true"> · </span><code>moving_rod_clock_comparison_establishes_relative_simultaneity</code><span aria-hidden="true"> · </span><code>reciprocal_scale_transverse_symmetry_and_positive_scale_fix_phi_to_one</code><span aria-hidden="true"> · </span><code>unfixed_section_three_formula_and_unit_scale_yield_final_formula</code><span aria-hidden="true"> · </span><code>postulates_and_linear_calculation_establish_lorentz_kinematics</code><span aria-hidden="true"> · </span><code>section_three_retains_scale_fixing_and_lorentz_coordinate_values</code><span aria-hidden="true"> · </span><code>established_lorentz_kinematics_realizes_nonvacuous_law_covariance</code><span aria-hidden="true"> · </span><code>lorentz_kinematics_yields_length_and_clock_effects</code><span aria-hidden="true"> · </span><code>lorentz_transform_composition_preserves_the_speed_bound</code><span aria-hidden="true"> · </span><code>field_transformation_removes_magnet_conductor_asymmetry</code><span aria-hidden="true"> · </span><code>transformed_plane_wave_yields_doppler_aberration_and_amplitude</code><span aria-hidden="true"> · </span><code>optical_transform_and_energy_balance_yield_radiation_pressure</code><span aria-hidden="true"> · </span><code>transformed_convection_current_preserves_total_charge</code><span aria-hidden="true"> · </span><code>rest_frame_law_and_transform_yield_relativistic_electron_dynamics</code><span aria-hidden="true"> · </span><code>paper_conclusions_from_distinct_calculation_routes</code><span aria-hidden="true"> · </span><code>shared_inertial_frame_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>einstein_postulates_supply_shared_inertial_frame_setup</code><span aria-hidden="true"> · </span><code>einstein_inputs_make_shared_inertial_frame_route_applicable</code><span aria-hidden="true"> · </span><code>einstein_source_inputs_realize_source_structural_inertial_frame_kinematics_explanation</code><span aria-hidden="true"> · </span><code>einstein_inputs_establish_shared_inertial_frame_kinematics</code><span aria-hidden="true"> · </span><code>einstein_inputs_exhibit_nonvacuous_shared_inertial_frame_kinematics</code><span aria-hidden="true"> · </span><code>einstein_inertial_frame_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>einstein_inputs_establish_grounded_shared_inertial_kinematics</code><span aria-hidden="true"> · </span><code>grounded_einstein_inertial_kinematics_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>symmetric_light_exchange_fixes_reflection_time_to_midpoint</code><span aria-hidden="true"> · </span><code>local_clock_readings_do_not_define_distant_synchronization</code><span aria-hidden="true"> · </span><code>spherical_light_wave_preservation_does_not_fix_unit_coordinate_scale</code><span aria-hidden="true"> · </span><code>light_constancy_alone_does_not_supply_the_lorentz_transformation</code><span aria-hidden="true"> · </span><code>measured_length_contraction_is_not_absolute_body_deformation</code><span aria-hidden="true"> · </span><code>velocity_composition_does_not_supply_electron_dynamics</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (14)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>synchronization_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>simultaneity_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>kinematics_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>length_clock_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>velocity_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>electromagnetic_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>optical_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>energy_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>charge_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>electron_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_paper_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (12)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>early_local_setup_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>late_local_setup_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>early_calculation_and_bridge_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>late_calculation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>early_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>late_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>electron_result_retains_approximation_and_calculation_status</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (36)</h3>
+            <p class="identifier-run"><code>postulateSetup</code><span aria-hidden="true"> · </span><code>synchronizationSetup</code><span aria-hidden="true"> · </span><code>synchronizationDefinitionNecessity</code><span aria-hidden="true"> · </span><code>synchronizationCalculation</code><span aria-hidden="true"> · </span><code>synchronizedFrameTime</code><span aria-hidden="true"> · </span><code>simultaneityCalculation</code><span aria-hidden="true"> · </span><code>relativeSimultaneity</code><span aria-hidden="true"> · </span><code>kinematicCalculation</code><span aria-hidden="true"> · </span><code>noPreferredFrameBridge</code><span aria-hidden="true"> · </span><code>lorentzKinematics</code><span aria-hidden="true"> · </span><code>bodyRestSetup</code><span aria-hidden="true"> · </span><code>restLengthSetup</code><span aria-hidden="true"> · </span><code>lengthClockCalculation</code><span aria-hidden="true"> · </span><code>lengthClockEffects</code><span aria-hidden="true"> · </span><code>firstVelocityBelowLight</code><span aria-hidden="true"> · </span><code>secondVelocityBelowLight</code><span aria-hidden="true"> · </span><code>velocityCalculation</code><span aria-hidden="true"> · </span><code>velocityComposition</code><span aria-hidden="true"> · </span><code>stationaryMaxwellEquations</code><span aria-hidden="true"> · </span><code>electromagneticCalculation</code><span aria-hidden="true"> · </span><code>electromagneticCovariance</code><span aria-hidden="true"> · </span><code>planeWaveSetup</code><span aria-hidden="true"> · </span><code>opticalCalculation</code><span aria-hidden="true"> · </span><code>opticalTransformation</code><span aria-hidden="true"> · </span><code>stationaryLightEnergy</code><span aria-hidden="true"> · </span><code>energyPressureCalculation</code><span aria-hidden="true"> · </span><code>lightEnergyAndPressure</code><span aria-hidden="true"> · </span><code>chargeDistributionSetup</code><span aria-hidden="true"> · </span><code>stationaryTotalCharge</code><span aria-hidden="true"> · </span><code>chargeCurrentCalculation</code><span aria-hidden="true"> · </span><code>chargeCurrentCovariance</code><span aria-hidden="true"> · </span><code>slowElectronSetup</code><span aria-hidden="true"> · </span><code>electronRestLaw</code><span aria-hidden="true"> · </span><code>electronCalculation</code><span aria-hidden="true"> · </span><code>electronDynamics</code><span aria-hidden="true"> · </span><code>completePaperConclusions</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (36)</h3>
+            <p class="identifier-run"><code>postulateSetup</code><span aria-hidden="true"> · </span><code>synchronizationSetup</code><span aria-hidden="true"> · </span><code>synchronizationDefinitionNecessity</code><span aria-hidden="true"> · </span><code>synchronizationCalculation</code><span aria-hidden="true"> · </span><code>synchronizedFrameTime</code><span aria-hidden="true"> · </span><code>simultaneityCalculation</code><span aria-hidden="true"> · </span><code>relativeSimultaneity</code><span aria-hidden="true"> · </span><code>kinematicCalculation</code><span aria-hidden="true"> · </span><code>noPreferredFrameBridge</code><span aria-hidden="true"> · </span><code>lorentzKinematics</code><span aria-hidden="true"> · </span><code>bodyRestSetup</code><span aria-hidden="true"> · </span><code>restLengthSetup</code><span aria-hidden="true"> · </span><code>lengthClockCalculation</code><span aria-hidden="true"> · </span><code>lengthClockEffects</code><span aria-hidden="true"> · </span><code>firstVelocityBelowLight</code><span aria-hidden="true"> · </span><code>secondVelocityBelowLight</code><span aria-hidden="true"> · </span><code>velocityCalculation</code><span aria-hidden="true"> · </span><code>velocityComposition</code><span aria-hidden="true"> · </span><code>stationaryMaxwellEquations</code><span aria-hidden="true"> · </span><code>electromagneticCalculation</code><span aria-hidden="true"> · </span><code>electromagneticCovariance</code><span aria-hidden="true"> · </span><code>planeWaveSetup</code><span aria-hidden="true"> · </span><code>opticalCalculation</code><span aria-hidden="true"> · </span><code>opticalTransformation</code><span aria-hidden="true"> · </span><code>stationaryLightEnergy</code><span aria-hidden="true"> · </span><code>energyPressureCalculation</code><span aria-hidden="true"> · </span><code>lightEnergyAndPressure</code><span aria-hidden="true"> · </span><code>chargeDistributionSetup</code><span aria-hidden="true"> · </span><code>stationaryTotalCharge</code><span aria-hidden="true"> · </span><code>chargeCurrentCalculation</code><span aria-hidden="true"> · </span><code>chargeCurrentCovariance</code><span aria-hidden="true"> · </span><code>slowElectronSetup</code><span aria-hidden="true"> · </span><code>electronRestLaw</code><span aria-hidden="true"> · </span><code>electronCalculation</code><span aria-hidden="true"> · </span><code>electronDynamics</code><span aria-hidden="true"> · </span><code>completePaperConclusions</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (36)</h3>
+            <p class="identifier-run"><code>statePostulates</code><span aria-hidden="true"> · </span><code>stateSynchronizationSetup</code><span aria-hidden="true"> · </span><code>stateSynchronizationDefinitionNecessity</code><span aria-hidden="true"> · </span><code>calculateSynchronization</code><span aria-hidden="true"> · </span><code>deriveSynchronizedTime</code><span aria-hidden="true"> · </span><code>stateSimultaneityCalculation</code><span aria-hidden="true"> · </span><code>deriveRelativeSimultaneity</code><span aria-hidden="true"> · </span><code>stateKinematicCalculation</code><span aria-hidden="true"> · </span><code>stateNoPreferredFrameBridge</code><span aria-hidden="true"> · </span><code>deriveLorentzKinematics</code><span aria-hidden="true"> · </span><code>stateBodyRest</code><span aria-hidden="true"> · </span><code>stateRestLength</code><span aria-hidden="true"> · </span><code>calculateLengthAndClockEffects</code><span aria-hidden="true"> · </span><code>deriveLengthAndClockEffects</code><span aria-hidden="true"> · </span><code>stateFirstVelocityBound</code><span aria-hidden="true"> · </span><code>stateSecondVelocityBound</code><span aria-hidden="true"> · </span><code>calculateVelocityComposition</code><span aria-hidden="true"> · </span><code>deriveVelocityComposition</code><span aria-hidden="true"> · </span><code>stateStationaryMaxwellEquations</code><span aria-hidden="true"> · </span><code>calculateFieldTransformation</code><span aria-hidden="true"> · </span><code>deriveElectromagneticCovariance</code><span aria-hidden="true"> · </span><code>statePlaneWave</code><span aria-hidden="true"> · </span><code>calculateOptics</code><span aria-hidden="true"> · </span><code>deriveOpticalTransformation</code><span aria-hidden="true"> · </span><code>stateStationaryLightEnergy</code><span aria-hidden="true"> · </span><code>calculateEnergyAndPressure</code><span aria-hidden="true"> · </span><code>deriveLightEnergyAndPressure</code><span aria-hidden="true"> · </span><code>stateChargeDistribution</code><span aria-hidden="true"> · </span><code>stateStationaryCharge</code><span aria-hidden="true"> · </span><code>calculateChargeAndCurrent</code><span aria-hidden="true"> · </span><code>deriveChargeCurrentCovariance</code><span aria-hidden="true"> · </span><code>stateSlowElectron</code><span aria-hidden="true"> · </span><code>stateElectronRestLaw</code><span aria-hidden="true"> · </span><code>calculateElectronDynamics</code><span aria-hidden="true"> · </span><code>deriveElectronDynamics</code><span aria-hidden="true"> · </span><code>assembleCompletePaper</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (11)</h3>
+            <p class="identifier-run"><code>synchronization</code><span aria-hidden="true"> · </span><code>relativeSimultaneity</code><span aria-hidden="true"> · </span><code>lorentzKinematics</code><span aria-hidden="true"> · </span><code>lengthAndClockEffects</code><span aria-hidden="true"> · </span><code>velocityComposition</code><span aria-hidden="true"> · </span><code>electromagneticCovariance</code><span aria-hidden="true"> · </span><code>opticalTransformation</code><span aria-hidden="true"> · </span><code>lightEnergyAndPressure</code><span aria-hidden="true"> · </span><code>chargeCurrentCovariance</code><span aria-hidden="true"> · </span><code>electronDynamics</code><span aria-hidden="true"> · </span><code>completePaper</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (11)</h3>
+            <p class="identifier-run"><code>operationalSynchronization</code><span aria-hidden="true"> · </span><code>movingRodClockComparison</code><span aria-hidden="true"> · </span><code>postulateAndLinearityDerivation</code><span aria-hidden="true"> · </span><code>transformedRodAndClockCalculation</code><span aria-hidden="true"> · </span><code>velocityAdditionCalculation</code><span aria-hidden="true"> · </span><code>electromagneticFieldTransformation</code><span aria-hidden="true"> · </span><code>planeWaveTransformation</code><span aria-hidden="true"> · </span><code>lightEnergyBalance</code><span aria-hidden="true"> · </span><code>convectionCurrentTransformation</code><span aria-hidden="true"> · </span><code>transformedElectronDynamics</code><span aria-hidden="true"> · </span><code>completeAssessment</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="synchronization">
+        <h3 data-route-field="identifier"><code>synchronization</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>operationalSynchronization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePostulates</code>, <code>stateSynchronizationSetup</code>, <code>stateSynchronizationDefinitionNecessity</code>, <code>calculateSynchronization</code>, <code>deriveSynchronizedTime</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>postulateSetup</code>, <code>synchronizationDefinitionNecessity</code>, <code>synchronizedFrameTime</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="relativeSimultaneity">
+        <h3 data-route-field="identifier"><code>relativeSimultaneity</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>movingRodClockComparison</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>synchronization</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSimultaneityCalculation</code>, <code>deriveRelativeSimultaneity</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>relativeSimultaneity</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="lorentzKinematics">
+        <h3 data-route-field="identifier"><code>lorentzKinematics</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>postulateAndLinearityDerivation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>synchronization</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateKinematicCalculation</code>, <code>stateNoPreferredFrameBridge</code>, <code>deriveLorentzKinematics</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>lorentzKinematics</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="lengthAndClockEffects">
+        <h3 data-route-field="identifier"><code>lengthAndClockEffects</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>transformedRodAndClockCalculation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>lorentzKinematics</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateBodyRest</code>, <code>stateRestLength</code>, <code>calculateLengthAndClockEffects</code>, <code>deriveLengthAndClockEffects</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>lengthClockEffects</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="velocityComposition">
+        <h3 data-route-field="identifier"><code>velocityComposition</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>velocityAdditionCalculation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>lorentzKinematics</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFirstVelocityBound</code>, <code>stateSecondVelocityBound</code>, <code>calculateVelocityComposition</code>, <code>deriveVelocityComposition</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>velocityComposition</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="electromagneticCovariance">
+        <h3 data-route-field="identifier"><code>electromagneticCovariance</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>electromagneticFieldTransformation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>lorentzKinematics</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateStationaryMaxwellEquations</code>, <code>calculateFieldTransformation</code>, <code>deriveElectromagneticCovariance</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>electromagneticCovariance</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="opticalTransformation">
+        <h3 data-route-field="identifier"><code>opticalTransformation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>planeWaveTransformation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>electromagneticCovariance</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePlaneWave</code>, <code>calculateOptics</code>, <code>deriveOpticalTransformation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>opticalTransformation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="lightEnergyAndPressure">
+        <h3 data-route-field="identifier"><code>lightEnergyAndPressure</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>lightEnergyBalance</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>opticalTransformation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateStationaryLightEnergy</code>, <code>calculateEnergyAndPressure</code>, <code>deriveLightEnergyAndPressure</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>lightEnergyAndPressure</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="chargeCurrentCovariance">
+        <h3 data-route-field="identifier"><code>chargeCurrentCovariance</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>convectionCurrentTransformation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>electromagneticCovariance</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateChargeDistribution</code>, <code>stateStationaryCharge</code>, <code>calculateChargeAndCurrent</code>, <code>deriveChargeCurrentCovariance</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>chargeCurrentCovariance</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="electronDynamics">
+        <h3 data-route-field="identifier"><code>electronDynamics</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>transformedElectronDynamics</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>electromagneticCovariance</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSlowElectron</code>, <code>stateElectronRestLaw</code>, <code>calculateElectronDynamics</code>, <code>deriveElectronDynamics</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>electronDynamics</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completePaper">
+        <h3 data-route-field="identifier"><code>completePaper</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completeAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>synchronization</code>, <code>relativeSimultaneity</code>, <code>lorentzKinematics</code>, <code>lengthAndClockEffects</code>, <code>velocityComposition</code>, <code>electromagneticCovariance</code>, <code>opticalTransformation</code>, <code>lightEnergyAndPressure</code>, <code>chargeCurrentCovariance</code>, <code>electronDynamics</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompletePaper</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completePaperConclusions</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong> This edition translates
+      proposition-valued Lean content into expository physics prose while preserving
+      operational definitions and their procedure-necessity semantics, section-3
+      beta/phi normalization and final coordinate values, route boundaries,
+      deferred calculations, frame-relative interpretation, and the controlled
+      electron approximation.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/EinsteinSpecialRelativity1905.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/EinsteinSpecialRelativity1905/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/EinsteinSpecialRelativity1905/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-postulates","label":"Setup: two postulates","terms":["two-postulate setup","two postulates","postulate setup"]},
+      {"target":"concept-event","label":"Semantics: event representation","terms":["event representation","same event","coordinate representations"]},
+      {"target":"concept-sync","label":"Operation: synchronization","terms":["operational synchronization","distant synchronization","synchronized distant time"]},
+      {"target":"concept-time-meaning","label":"Meaning: distant time","terms":["procedure-grounded distant time","procedure-grounded meaning","definition necessity","physical meaning and procedure specification"]},
+      {"target":"concept-simultaneity","label":"Result: relative simultaneity","terms":["relative simultaneity","relativity of simultaneity","frame-relative simultaneity"]},
+      {"target":"concept-lorentz","label":"Result: Lorentz kinematics","terms":["Lorentz kinematics","Lorentz transformation","Lorentz-kinematic result"]},
+      {"target":"concept-no-preference","label":"Principle: no preferred frame","terms":["no preferred inertial frame","absence of a preferred frame","no-preferred-frame bridge"]},
+      {"target":"concept-rods-clocks","label":"Result: rods and clocks","terms":["rod and clock effects","moving rods and clocks","length-and-clock"]},
+      {"target":"concept-velocity","label":"Result: velocity composition","terms":["velocity composition","velocity addition","composed velocities"]},
+      {"target":"concept-em","label":"Result: electromagnetic covariance","terms":["electromagnetic covariance","magnet–conductor asymmetry","electric–magnetic mixing"]},
+      {"target":"concept-optics","label":"Result: optical transformation","terms":["optical transformation","Doppler, aberration, and amplitude","plane-wave calculation"]},
+      {"target":"concept-radiation","label":"Result: light energy and pressure","terms":["light energy and pressure","radiation pressure","light-complex energy"]},
+      {"target":"concept-charge","label":"Result: charge covariance","terms":["charge-current covariance","invariant total charge","charge transport"]},
+      {"target":"concept-electron","label":"Result: electron dynamics","terms":["electron dynamics","electron-dynamical outputs","controlled electron route"]},
+      {"target":"concept-complete","label":"Assembly: complete paper","terms":["complete paper conclusion","complete-paper theorem","complete paper assessment"]},
+      {"target":"concept-shared","label":"Framework: inertial frames","terms":["shared inertial-frame model","shared inertial-frame theorem","inertial-frame kinematics framework"]},
+      {"target":"eq-synchronization","label":"Equation 1: synchronized time","terms":["symmetric round-trip times","light exchange"]},
+      {"target":"eq-simultaneity","label":"Equation 2: simultaneity","terms":["moving-rod endpoint clock comparison","moving-frame non-simultaneity"]},
+      {"target":"eq-lorentz","label":"Equation 3: Lorentz route","terms":["linear coordinate calculation","preserved light structure"]},
+      {"target":"eq-rods-clocks","label":"Equation 4: rods and clocks","terms":["longitudinal contraction","closed-path lag"]},
+      {"target":"eq-velocity","label":"Equation 5: velocity composition","terms":["subluminal closure","group property"]},
+      {"target":"eq-fields","label":"Equation 6: field covariance","terms":["moving-frame equations","field transformation"]},
+      {"target":"eq-optics","label":"Equation 7: optics","terms":["Doppler frequency","amplitude transformation"]},
+      {"target":"eq-radiation","label":"Equation 8: radiation","terms":["energy/reflection balance","transformed light energy"]},
+      {"target":"eq-charge","label":"Equation 9: total charge","terms":["convection-current transformation","equal total charge"]},
+      {"target":"eq-electron","label":"Equation 10: electron dynamics","terms":["slowly accelerated electron","unbounded energy required"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

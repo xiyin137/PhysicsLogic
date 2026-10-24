@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Einstein's 1905 Brownian-motion paper.">
+  <title>On the Motion of Small Particles Suspended in Liquids at Rest — The Logical Anatomy of Einstein 1905</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 046</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Brownian motion and molecular theory</p>
+      <h1>On the Motion of Small Particles Suspended in Liquids at Rest Required by the Molecular-Kinetic Theory of Heat</h1>
+      <p class="subtitle">
+        The logical anatomy of dilute osmotic pressure, drift–diffusion balance,
+        mesoscopic random steps, Gaussian spreading, predictive frequency,
+        molecular-count recovery, and a deliberately conditional experimental
+        conclusion
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Albert Einstein</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.EinsteinBrownian1905</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">The molecular osmotic-pressure route determines the diffusion coefficient, while a separate mesoscopic transition and point-source route gives the Gaussian displacement law. Actual derivatives, finite-step residuals, individual coordinate origins, and expected population counts retain their distinct meanings. Disjoint nonempty displacement intervals have derived positive probabilities for actual history events; predictive interpretation remains separate from ontology. The coefficient and ensemble moment determine a prospective molecular-count method. Finite records require distinct calibration and sampling-accuracy conditions for an inference interval, not exact equality with an ensemble value. The paper's Brownian identification and evidential conclusions remain conditional.</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">7 routes · 26 semantic claims · 27 independent fidelity boundaries · 2 grounded shared transport models · actual mesoscopic processes, population correspondence, and finite-step readout inference · explicit calculations, approximation conditions, and interpretive scope</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization separates two independent beginnings. The first is
+          thermodynamic. It selects a dilute suspension of visible, well-separated
+          particles, a membrane permeable to the fluid but not the particles, and a
+          regime in which both molecular-kinetic and classical descriptions are
+          valid. Classical thermodynamics predicts no wall force, whereas the
+          molecular description treats the suspension like a dissolved substance.
+          A deferred phase-integral calculation supplies complete state variables
+          and an ideal osmotic-pressure result. A second deferred calculation then
+          combines that pressure with a position-dependent, time-independent force,
+          an equilibrium profile, Stokes mobility, drift, opposing diffusive flux,
+          and flux cancellation. Its output retains the paper’s pointwise
+          thermodynamic balance, pointwise drift–diffusion balance, and literal
+          diffusion-coefficient value in addition to the named coefficient relation.
+        </p>
+        <p>
+          The other beginning is mesoscopic and does not depend on osmotic pressure.
+          Molecular theory is assumed valid on a selected scale; the step interval
+          is short relative to observation; successive displacements are independent;
+          and their law is normalized, symmetric, concentrated on small steps, and
+          has finite second moment. A controlled Taylor expansion, with higher terms
+          neglected, yields the original transition convolution, the second-moment
+          definition of the diffusion coefficient, and the retained continuum
+          diffusion equation. The finite-step density keeps its actual remainder;
+          it is not identified with the reduced density. Recentring each particle
+          at its own initial position gives the relative point-source condition.
+          A separate deferred solution calculation gives the Gaussian displacement-count
+          and frequency densities, the exact one-dimensional mean-square formula
+          <em>2Dt</em>, and the root-mean-square formula <em>√(2Dt)</em>.
+        </p>
+        <p>
+          The Gaussian law is also used in a separate predictive route. Lean
+          selects disjoint nonempty displacement intervals at positive time, keeps the use of the
+          frequency law as a prediction in an explicit interpretation hypothesis,
+          and derives the actual history-event probabilities from the Gaussian law.
+          These ingredients establish predictive
+          branching. They do not establish ontic branching, completeness of the
+          selected state, or a sound bridge from positive frequency to physical
+          possibility.
+        </p>
+        <p>
+          The experimental route joins the coefficient branch and the spreading
+          branch. Lean derives the ensemble inverse-moment formula and a prospective
+          finite-observation method. Instrument error and sampling error constrain
+          different quantities and give a conditional molecular-count interval.
+          Numerical estimation and the proposed observation's testability remain
+          explicit experimental inputs; recovery is no longer supplied as an endpoint.
+          The final route joins that result with predictive branching and an
+          independent scope assessment. It denies that the motion is already
+          observed or securely identified with Brownian motion; says confirmation
+          would restrict the exactness of classical thermodynamics; says failure
+          would count against molecular-kinetic theory; and denies that agreement
+          would establish a unique microscopic mechanism. The final conclusion is
+          therefore an interpretive, conditional experimental claim, not an
+          unconditional identification.
+        </p>
+        <p>
+          Two reusable semantic realizations sit beside the seven paper routes. A
+          random-displacement model packages the controlled step description,
+          symmetry, independence, linear mean-square spread, square-root root-mean-
+          square spread, and diffusive transport. A thermal-drag Brownian-transport
+          model joins that established diffusion process to dilute validity,
+          thermodynamic drive, Stokes drag, the coefficient relation, and the spread
+          relation. Neither shared model erases the paper-local molecular-count
+          elimination or its qualified evidential scope.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement, dependency,
+        equation-level paraphrase, and epistemic qualifier in this edition is taken
+        only from <code>EinsteinBrownian1905.lean</code>, <code>SourceMap.lean</code>,
+        <code>Coverage.lean</code>, and <code>Fidelity.lean</code>. Phase integration,
+        Stokes transport, continuum reduction, homogeneous particle transfer,
+        point-source solution, predictive interpretation, and numerical estimation
+        remain explicit inputs. Actual Gaussian moments, interval probabilities,
+        coefficient elimination, finite-sample expectations, and conditional inverse
+        bounds are checked deductions. The extra error conditions are a formal
+        reconstruction of the proposed inference, not quantitative bounds quoted
+        from Einstein.
+        Coverage reconstructs every premise-bearing semantic input from its checked
+        premise map; route certificates establish inherited availability only.
+        The pp. 554–555 transport formulas, the pp. 556–558 transition-law spine,
+        and the pp. 558–559 Gaussian and spread formulas are encoded directly as
+        value-level propositions. The numerical-estimate obligation remains
+        explicit. No unencoded
+        numerical displacement or later empirical result is added.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#osmosis">2 · Osmotic contrast</a>
+      <a href="#coefficient">3 · Transport coefficient</a>
+      <a href="#transition">4 · Random-step diffusion</a>
+      <a href="#spread">5 · Gaussian spread</a>
+      <a href="#prediction">6 · Predictive frequency</a>
+      <a href="#experiment">7 · Molecular count and test</a>
+      <a href="#shared-semantics">8 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>Two independent physical beginnings meet only at the molecular-count experiment</h2>
+        </div>
+
+        <p class="lead dropcap">
+          The coefficient route begins with dilute molecular osmosis. The spreading
+          route begins independently with controlled mesoscopic steps. Neither route
+          can replace the other: the coefficient alone does not provide a measured
+          displacement, and square-root spreading alone does not provide the
+          thermodynamic relation to molecular count. Their outputs first meet in the
+          elimination calculation. Separately, the Gaussian law becomes a predictive
+          branch through a frequency interpretation and actual disjoint interval
+          events with derived probabilities; the final assessment consumes both
+          branches before determining what any successful or failed observation
+          would mean.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy"><strong>Molecular-statistical osmosis</strong><span>dilute visible particles · selective membrane · classical no-wall-force result · molecular solution analogy · deferred phase-integral calculation → ideal osmotic pressure</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node extension"><strong>Thermodynamic–hydrodynamic balance</strong><span>stationary force profile · equations (1) and (2), then the unnumbered coefficient display · Stokes mobility · drift and diffusion cancellation → coefficient relation</span></div>
+          <div class="route-independent">
+            <div class="route-node mode"><strong>Independent mesoscopic branch</strong><span>short independent symmetric small steps · normalized law · finite second moment · controlled expansion → diffusion equation and variance rate</span></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ point-source condition</div>
+          <div class="route-node mode"><strong>Gaussian spreading</strong><span>explicit point-source solution · checked Gaussian moments · actual relative-coordinate laws and expected counts</span></div>
+          <div class="route-independent">
+            <div class="route-node mode"><strong>Predictive Gaussian branch</strong><span>disjoint nonempty intervals · derived event probabilities · explicit predictive interpretation · no ontic conclusion</span></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ coefficient branch + spread branch</div>
+          <div class="route-node primary"><strong>Prospective molecular-count experiment</strong><span>ensemble inversion · finite readouts · calibration and sampling accuracy · derived interval · proposed test</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ molecular count + predictive branch + independent scope assessment</div>
+          <div class="route-node extension"><strong>Qualified experimental conclusion</strong><span>Brownian identity unresolved · asymmetric confirmation/failure consequences · no proof of a unique mechanism</span></div>
+          <figcaption id="route-caption">
+            Figure 1. The seven source-mapped routes. The transition-law branch is
+            independent of the osmotic branch; the molecular-count route requires
+            both, the Gaussian-frequency route retains its interpretation and
+            derives interval positivity from its predecessor, and evidential meaning is added by the final
+            scope route.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>Retained qualification</th></tr></thead>
+          <tbody>
+            <tr><td>Dilute molecular setup to ideal osmotic pressure</td><td><span class="status deferred">deferred statistical calculation</span></td><td>The phase-integral evaluation is supplied, not proved internally.</td></tr>
+            <tr><td>Equilibrium and Stokes transport to coefficient relation</td><td><span class="status deferred">deferred transport calculation</span></td><td>Force balance, mobility, drift, opposing flux, cancellation, and the three displayed pp. 554–555 values are explicit outputs.</td></tr>
+            <tr><td>Mesoscopic steps to diffusion equation</td><td><span class="status approximation">controlled approximation</span></td><td>Symmetry and independence are distinct premises; higher-order terms are declared negligible.</td></tr>
+            <tr><td>Point-source diffusion to Gaussian spread</td><td><span class="status deferred">explicit solution, checked moments</span></td><td>Individual origins and the homogeneous transfer are explicit; normalized moments are computed from the solved law.</td></tr>
+            <tr><td>Gaussian frequency law to predictive branching</td><td><span class="status interpretation">prediction bridge + derived interval probabilities</span></td><td>Positive time and disjoint nonempty intervals determine actual events; no ontic conclusion follows.</td></tr>
+            <tr><td>Coefficient and spread to molecular count</td><td><span class="status paper-derivation">derived prospective inference</span></td><td>Ensemble inversion and conditional finite-readout bounds are proved. Calibration, sampling accuracy, numerical estimation, and proposed testability retain their explicit scope.</td></tr>
+            <tr><td>Testable prediction to evidential meaning</td><td><span class="status open">open identification</span></td><td>The proposed motion is not asserted to be observed or to be Brownian motion.</td></tr>
+            <tr><td>Final experimental conclusion</td><td><span class="status interpretation">interpretive inference</span></td><td>Confirmation and failure have stated consequences, but confirmation does not prove uniqueness.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="osmosis">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>The molecular description turns a classical no-wall-force contrast into ideal osmotic pressure</h2>
+        </div>
+
+        <p class="lead">
+          The selected system is a dilute suspension of microscopically visible,
+          sufficiently separated particles. A semipermeable membrane passes the
+          fluid but not those particles. Both the molecular-kinetic and classical
+          thermodynamic descriptions are valid in the selected dilute regime, but
+          they begin with contrasting physical treatments: the classical description
+          predicts no wall force, while the molecular description treats suspended
+          particles like dissolved molecules.
+        </p>
+
+        <div class="equation" id="eq-osmotic">
+          dilute suspension + selective membrane
+          + molecular treatment as a dilute solution
+          + supplied phase-integral evaluation
+          <br>
+          ⇒ complete state variables + ideal osmotic pressure,
+          <br>
+          while the classical description predicts no wall force.
+          <span class="condition">logical form of the encoded osmotic contrast; no unencoded pressure formula is inserted</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Osmotic-contrast theorem</span><span class="status paper-derivation">Lean checked from setup and supplied calculation</span></div>
+          <p>The dilute setup and osmotic calculation jointly retain the classical no-wall-force result and establish complete state variables, a supplied phase integral, and ideal osmotic pressure.</p>
+          <span class="source-anchor"><code>classical_and_molecular_descriptions_yield_osmotic_contrast</code> · journal pp. 549–553, §§1–2</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>The contrast is not an implication</h3>
+          <p>Classical absence of wall force does not itself produce the molecular setup or ideal osmotic pressure. The formal witness <code>classical_no_wall_force_does_not_supply_molecular_osmotic_pressure</code> makes that missing premise visible.</p>
+        </div>
+      </section>
+
+      <section id="coefficient">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>Stationary drift–diffusion balance fixes the coefficient relation</h2>
+        </div>
+
+        <p class="lead">
+          The second route inherits ideal osmotic pressure and adds a position-
+          dependent but time-independent force together with a thermodynamic
+          equilibrium profile. Its supplied calculation resolves the equilibrium
+          into a chain of physical statements: the osmotic gradient balances the
+          force; Stokes mobility is calculated for the particle and fluid; the force
+          produces drift at that mobility; diffusion produces an opposing flux; and
+          the two fluxes cancel.
+        </p>
+
+        <div class="equation" id="eq-coefficient">
+          −Kν + (RT/N) ∂ν/∂x = 0,
+          <br>
+          νK/(6πkP) − D ∂ν/∂x = 0,
+          <br>
+          D = (RT/N) · 1/(6πkP).
+          <span class="condition">direct rendering of <code>equationOneThermodynamicBalanceValueAt</code>, <code>equationTwoDriftDiffusionBalanceValueAt</code>, and <code>equationEightDiffusionCoefficientValue</code>; derivatives remain supplied values</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Diffusion-coefficient theorem</span><span class="status deferred">Lean checked from explicit transport calculation</span></div>
+          <p>Dynamic equilibrium and the supplied drift–diffusion calculation establish osmotic force balance, Stokes mobility, drift, opposing diffusion, flux cancellation, the selected coefficient relation, and the three value-level displayed formulas. <code>drift_diffusion_calculation_retains_equations_one_two_and_eight</code> projects those formulas without proving the imported calculus.</p>
+          <span class="source-anchor"><code>osmotic_balance_stokes_drag_and_flux_cancellation_fix_diffusion</code> · journal pp. 553–555, section 3, equations (1)-(2) and the unnumbered coefficient display</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>A name is not the coefficient formula</h3>
+          <p><code>named_einstein_relation_does_not_supply_equation_eight_value</code> keeps a named coefficient relation true while falsifying the displayed value, so downstream elimination must consume the literal coefficient formula. The legacy Lean name contains <code>equationEightDiffusionCoefficientValue</code>; the original p. 555 display is unnumbered.</p>
+        </div>
+      </section>
+
+      <section id="transition">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>A controlled random-step expansion yields diffusion independently of the osmotic route</h2>
+        </div>
+
+        <p class="lead">
+          The mesoscopic interval is short relative to the observation time but is
+          chosen so that successive displacements are independent. The displacement
+          law is normalized and symmetric, concentrated on small steps, and has a
+          finite second moment. These are separate premises: independence does not
+          imply symmetry, and small steps do not by themselves establish a second-
+          order continuum equation.
+        </p>
+
+        <div class="equation" id="eq-mesoscopic-clock">
+          tau = timeValueAt(step); t_obs = timeValueAt(observation).<br>
+          0 &lt; t_dec &lt;= tau &lt;= epsilon t_obs &lt; t_obs; 0 &lt; epsilon &lt; 1.<br>
+          t_obs = M tau; M &gt; 1.
+          <span class="condition">The decorrelation floor and separation ratio are selected formal parameters, not numerical values supplied by the source. Clock ordering does not derive increment independence.</span>
+        </div>
+        <p><code>mesoscopic_setup_uses_distinct_clock_readings</code> derives positive, ordered durations and a nontrivial observation mesh. The time labels are evaluated by one clock map; the source's chosen separation does not become a numerical decorrelation theorem.</p>
+
+        <div class="equation" id="eq-mesh-process">
+          Delta q_(i,j) = q_i((j+1) tau) - q_i(j tau).<br>
+          Jointly independent increments: Law(Delta q_(i,j)) = kappa for every particle i and step j.<br>
+          mu_(i,0) = Dirac(0); mu_(i,j+1) = mu_(i,j) * kappa.
+          <span class="condition">The convolution uses increments and relative observations from the same histories and probability law. Independence between particles is separate from temporal independence.</span>
+        </div>
+        <p><code>mesoscopic_setup_derives_actual_history_convolution</code> and <code>certified_transition_route_retains_actual_mesoscopic_process</code> retain actual increments, normalization, stationarity, and convolution. The convolution is derived from joint temporal independence, not supplied as a law for unrelated random variables.</p>
+
+        <div class="equation" id="eq-process-boundaries">
+          q(t) = t Z: every unit increment has Law(Z), but successive increments repeat Z.<br>
+          q(t) = sqrt(t) Z: Law(q(t)) = Gaussian(0,t) for every t &gt; 0.<br>
+          Delta q_0 = Z; Delta q_1 = (sqrt(2)-1) Z; these increments are not independent.
+          <span class="condition">Z is one shared standard Gaussian variable. A separated clock and stationary marginals do not imply independence; even all diffusive Gaussian one-time laws do not determine independent dynamics.</span>
+        </div>
+        <p><code>separated_clocks_and_stationary_marginals_do_not_supply_independence</code> and <code>all_gaussian_marginals_do_not_determine_independent_dynamics</code> are inhabited process countermodels. The separate consumer reconstructs the all-prefix Gaussian probe through public moment and independence APIs, without importing the paper.</p>
+
+        <div class="equation" id="eq-transition">
+          τ &gt; 0, &nbsp;φ(Δ) ≥ 0, &nbsp;∫φ(Δ)dΔ = 1, &nbsp;φ(Δ) = φ(−Δ),
+          <br>
+          f<sub>step</sub>(x,t+τ) = ∫f<sub>step</sub>(x+Δ,t)φ(Δ)dΔ,
+          <br>
+          D = (1/τ)∫(Δ<sup>2</sup>/2)φ(Δ)dΔ,
+          &nbsp;&nbsp;∂f<sub>ret</sub>/∂t = D ∂<sup>2</sup>f<sub>ret</sub>/∂x<sup>2</sup>.
+          <span class="condition">Original journal pp. 556-558: the reduced description retains the first temporal and second spatial orders. The finite-step and reduced densities are distinct; all evolution statements are on t &gt; 0.</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Mesoscopic diffusion theorem</span><span class="status approximation">controlled expansion</span></div>
+          <p><code>TransitionExpansionInputAt</code> supplies a normalized nonnegative symmetric kernel, an exact finite-step convolution, regularity of the actual functions, and a separate retained Taylor balance. It does not supply the final PDE package. <code>transition_expansion_derives_actual_residual_and_reduced_diffusion</code> derives the finite-step remainder identity and the reduced diffusion equation. The source's judgment that omitted terms are negligible remains explicit; no numerical error bound is attributed to the paper.</p>
+          <span class="source-anchor"><code>symmetric_independent_steps_yield_diffusion_equation</code> · original journal pp. 556–558, transition convolution, second-moment display, and diffusion equation (1)</span>
+        </div>
+
+        <div class="equation" id="eq-finite-step-residual">
+          R_t = f_step(x,t+tau) - f_step(x,t) - tau d_t f_step(x,t).<br>
+          R_s(Delta) = f_step(x+Delta,t) - f_step(x,t) - Delta d_x f_step(x,t) - (Delta^2/2) d_xx f_step(x,t).<br>
+          d_t f_step - D d_xx f_step = (integral R_s(Delta) phi(Delta) dDelta - R_t) / tau.<br>
+          Exact finite-step diffusion requires integral R_s phi = R_t.
+          <span class="condition">Actual derivatives and integrable weighted remainders; tau &gt; 0. This identity reconstructs the omitted terms on pp. 557-558, not an error estimate quoted from the source.</span>
+          <span class="eqno">(3a)</span>
+        </div>
+        <p><code>finite_step_balance_retains_actual_residual</code> and <code>exact_diffusion_requires_residual_cancellation</code> keep the exact finite-step obligation separate from <code>retained_balance_derives_diffusion_equation</code>. <code>retained_diffusion_uses_actual_density_derivatives</code> rules out unrelated assigned derivative values. <code>certified_transition_route_retains_actual_residual_and_reduced_diffusion</code> retains both descriptions and the actual normalized step measure.</p>
+
+        <div class="equation" id="eq-controlled-rate-boundary">
+          |integral R_s phi| &lt;= tau e_s, |R_t| &lt;= tau e_t<br>
+          imply |d_t f_step - D d_xx f_step| &lt;= e_s + e_t.<br>
+          f_step(x,t) = 2 + a sin(2 pi t), phi = Gaussian density(0,2), tau = D = 1.<br>
+          For 0 &lt; a &lt;= 1: exact finite-step balance, but d_t f_step(0,1) = 2 pi a and d_xx f_step(0,1) = 0.
+          <span class="condition">The quantitative comparison requires extra bounds on a nonempty positive-time region. The periodic local-density countermodel is not a finite-particle point-source solution; it rejects inference of an exact PDE from finite-step balance or small rate error alone.</span>
+          <span class="eqno">(3b)</span>
+        </div>
+        <p><code>bounded_remainders_give_controlled_rate_approximation</code> uses the shared regime/approximation semantics, and <code>controlled_rate_approximation_has_an_actual_comparison</code> extracts a genuine matched rate prediction. This is not a bound on the difference between complete density evolutions. The inhabited boundaries <code>finite_transition_does_not_imply_exact_diffusion</code> and <code>arbitrarily_small_rate_control_is_not_exact_diffusion</code> prevent promotion to an exact PDE.</p>
+
+        <div class="equation" id="eq-paired-population">
+          nu_step(t) = sum_(i in S) Law(X_step_i(t)) = f_step(x,t) dx.<br>
+          nu_ret(t) = sum_(i in S) Law(X_ret_i(t)) = f_ret(x,t) dx.<br>
+          nu_step(0) = nu_ret(0) = sum_(i in S) Dirac(a_i).<br>
+          nu_step(t)(R) = nu_ret(t)(R) = card(S).
+          <span class="condition">The same selected population and fixed initial laboratory positions bind two distinct history models. Density identities apply at positive mesh times for the finite model and positive times for the retained model; later laws are not assumed equal.</span>
+        </div>
+        <p><code>PopulationModelCorrespondenceAt</code> binds actual laboratory count measures to a common population and initial preparation. Equal relative laws and equal total mass alone do not align initial profiles: <code>equal_relative_laws_and_population_mass_do_not_align_initial_profiles</code> compares translated descriptions. This tests the need to align coordinates and preparations, not an observable difference between equivalent coordinate conventions.</p>
+
+        <div class="equation" id="eq-density-transfer">
+          E_density(t_obs) = integral |f_step(x,t_obs)-f_ret(x,t_obs)| dx.<br>
+          For every measurable bin B: |nu_step(t_obs)(B)-nu_ret(t_obs)(B)| &lt;= E_density(t_obs).<br>
+          E_density(t_obs) &lt;= e implies nu_ret(t_obs)(B)-e &lt;= nu_step(t_obs)(B) &lt;= nu_ret(t_obs)(B)+e.
+          <span class="condition">Both nonnegative densities must be integrable. The density error bound is additional input, not a consequence of the instantaneous rate-residual bound.</span>
+        </div>
+        <p><code>a_density_comparison_bounds_the_same_population_observation</code> and <code>certified_gaussian_route_transfers_actual_population_error_bounds</code> propagate a supplied density error to the actual selected observation. They do not establish that the source's neglected terms produce any particular evolution error.</p>
+
+        <div class="equation" id="eq-density-error-boundary">
+          f_step = 1; f_ret = 2 on R: the absolute difference is not integrable.<br>
+          Lean_totalized_integral(|f_step-f_ret|) = 0; nu_step((0,1)) = 1 and nu_ret((0,1)) = 2.
+          <span class="condition">This is a totalization counterexample, not a zero L1 distance. The infinite homogeneous-density probe is not a finite-population point-source model.</span>
+        </div>
+        <p><code>a_totalized_zero_density_integral_is_not_an_error_estimate</code> protects the integrability requirement using unequal actual local bin counts.</p>
+
+        <div class="logic-note">
+          <h3>Independence is not zero drift</h3>
+          <p>The countermodel <code>independent_steps_do_not_supply_zero_drift_symmetry</code> has independent but biased steps. It therefore blocks the full mesoscopic setup and prevents the exposition from silently replacing symmetry by independence. Separately, <code>named_transition_result_does_not_supply_original_diffusion_formulas</code> keeps a named transition result true while denying the literal convolution, moment, and PDE package.</p>
+        </div>
+      </section>
+
+      <section id="spread">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>The point-source solution is Gaussian and spreads with the square root of time</h2>
+        </div>
+
+        <p class="lead">
+          The diffusion equation is not yet a displacement law. The fourth route
+          changes the origin separately for each particle to its own initial
+          position. Every initial displacement is zero, even when the laboratory
+          positions differ. An explicit homogeneous independent-particle transfer
+          applies the reduced diffusion description to relative-displacement counts;
+          a separate supplied calculation solves the resulting point-source problem.
+        </p>
+
+        <div class="equation" id="eq-spread">
+          f(x,t) = n/[√(4πD)√t] · exp(−x<sup>2</sup>/(4Dt)),
+          <br>
+          p(x,t) = 1/[√(4πD)√t] · exp(−x<sup>2</sup>/(4Dt)),
+          <br>
+          ⟨x<sup>2</sup>⟩ = 2Dt,
+          &nbsp;&nbsp;λ<sub>x</sub> = √(2Dt).
+          <span class="condition">literal value-level package for D &gt; 0, n &gt; 0, and t &gt; 0 from original journal pp. 558–559; solving the PDE remains supplied</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="equation" id="eq-actual-gaussian-moments">
+          mu_t = Gaussian(0, 2 D t), t &gt; 0, D &gt; 0.<br>
+          integral p(x,t) dx = 1; f(x,t) = n p(x,t).<br>
+          E_mu_t[x^2] = 2 D t; RMS_mu_t(x) = sqrt(2 D t).<br>
+          E_mu_t[x] = 0; central variance = 2 D t &gt; 0.
+          <span class="condition"><code>ActualGaussianMomentResultAt</code> binds the scalar readouts to actual measure integrals; the PDE solution remains an explicit input.</span>
+          <span class="eqno">(4a)</span>
+        </div>
+        <p><code>gaussian_pdf_is_printed_density</code> identifies the printed frequency with the Gaussian measure density. <code>original_gaussian_scalar_readouts_match_actual_probability_moments</code> checks the MSD and RMS bindings, and <code>original_gaussian_particle_density_is_normalized_frequency_times_count</code> preserves the distinction between particle density and probability density. <code>certified_gaussian_route_retains_actual_probability_moments</code> recovers all of this from the certified route, not from an unrelated helper.</p>
+
+        <div class="equation" id="eq-point-source-boundary">
+          mu_t({x}) = 0 despite p(x,t) &gt; 0 for t &gt; 0.<br>
+          mu_0 = Dirac(0); the zero-time density substitution has total mass 0, not 1.
+          <span class="condition">Positive density is not positive atomic probability. The printed positive-time expression is not an ordinary initial density.</span>
+          <span class="eqno">(4b)</span>
+        </div>
+        <p><code>positive_gaussian_density_is_not_atomic_probability</code> and <code>zero_time_point_source_does_not_normalize_displayed_density</code> are inhabited measure-level fidelity boundaries. A law at one time also does not specify a joint trajectory law or prove independent increments.</p>
+
+        <div class="equation" id="eq-relative-origin">
+          q_i(t,omega) = X_i(t,omega) - X_i(0,omega).<br>
+          q_i(0,omega) = 0; Law(q_i(0)) = Dirac(0).<br>
+          X_i(t,omega) -&gt; X_i(t,omega) + a_i leaves q_i and its law unchanged.
+          <span class="condition">Original p. 558 uses individual origins, not physical co-location. Independence between particle motions and the homogeneous diffusion transfer are explicit inputs, distinct from independence of successive steps.</span>
+          <span class="eqno">(4c)</span>
+        </div>
+        <p><code>ActualRelativeCoordinateResultAt</code> binds the Gaussian laws to actual relative trajectories. <code>initial_displacement_law_is_dirac</code> and <code>changing_individual_origins_preserves_displacement_laws</code> derive the origin statements. <code>point_source_displacements_do_not_imply_spatial_colocation</code> retains normalized laws for two distinct laboratory positions. The certified route exposes these facts through <code>certified_gaussian_route_retains_particle_relative_statistics</code>.</p>
+
+        <div class="equation" id="eq-expected-population">
+          n = card(P) &gt; 0; C_B(omega,t) = sum_(i in P) 1_B(q_i(t,omega)).<br>
+          E[C_B] = sum_(i in P) P(q_i in B) = n mu_t(B) = integral_B f_relative(x,t) dx.<br>
+          Independent two-particle probe: E[C_{1}] = 1; history (false,false) has probability 1/4 and observed count 0.
+          <span class="condition">The Gaussian count density represents expected bin counts, not an exactly Gaussian realized finite histogram. The displayed two-particle probe tests this inference with a discrete law, not a Gaussian law.</span>
+          <span class="eqno">(4d)</span>
+        </div>
+        <p><code>CountedPopulationAt</code> binds the count to the selected finite particle set. <code>expected_bin_count_is_the_integral_of_realized_counts</code> proves the expectation identity, and <code>relative_density_counts_the_selected_population_in_expectation</code> identifies the count-density measure with those expectations. <code>certified_gaussian_route_retains_expected_population_counts</code> preserves the result. <code>expected_count_does_not_fix_realized_count</code> rejects almost-sure equality with the expected count even for independent particle motions.</p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Gaussian-spread theorem</span><span class="status deferred">Lean checked from supplied solution</span></div>
+          <p>The point-source setup and solution calculation establish that the solution is calculated, the law is Gaussian, one-dimensional mean-square displacement is linear, root-mean-square displacement follows a square-root law, and <code>OriginalGaussianSpreadFormulaPackageAt</code> retains the exact displayed densities and factors. <code>original_rms_formula_squares_to_mean_square_displacement</code> checks that the encoded RMS formula squares back to the encoded mean-square formula. <code>original_gaussian_formulas_derive_root_time_scaling</code> derives the actual two-time scaling law, and <code>quadrupling_time_doubles_original_rms_displacement</code> proves that four times the observation duration gives twice, not four times, the original rms displacement.</p>
+          <span class="source-anchor"><code>point_source_solution_gives_gaussian_and_square_root_spread</code> · original journal pp. 558-559, relative point-source, Gaussian, and root-mean-square displays</span>
+        </div>
+
+        <p>
+          Scaling does not identify dynamics. The countermodel
+          <code>square_root_spread_does_not_identify_diffusion_equation</code> makes
+          the square-root law true while denying that the selected equation governs
+          number density. Thus the observed scaling cannot be read backward as a
+          proof of the diffusion equation without the transition route.
+        </p>
+        <p>
+          Conversely,
+          <code>one_time_diffusive_fit_does_not_exclude_ballistic_scaling</code>
+          constructs a positive physical readout agreeing with the diffusion
+          variance at one observation time but moving ballistically at a later
+          time. The two-time law is substantive information, not a consequence
+          of fitting one displacement.
+        </p>
+        <p>
+          A Gaussian name is not the printed formula either.
+          <code>named_gaussian_spread_does_not_supply_original_spread_formulas</code>
+          keeps a named Gaussian-spread result true while denying the exact density,
+          mean-square, and root-mean-square package.
+        </p>
+      </section>
+
+      <section id="prediction">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>The Gaussian frequency law branches predictions without settling ontology</h2>
+        </div>
+
+        <p class="lead">
+          Einstein calls the Gaussian law a frequency distribution of
+          displacements, with counts assigned to displacement intervals. The
+          selected labels now denote actual intervals of a particle's relative
+          coordinate. Their positivity is derived from the solved law, and their
+          event probabilities are obtained by pushing forward the same history law.
+          The interpretation that these probabilities are used predictively
+          remains an explicit premise.
+        </p>
+
+        <div class="equation" id="eq-prediction">
+          D &gt; 0, t &gt; 0; B_i = (a_i,b_i), a_i &lt; b_i; B_1 intersect B_2 = empty.
+          <br>
+          E_i = {omega | q_selected(t,omega) in B_i}.
+          <br>
+          P(E_i) = mu_t(B_i); 0 &lt; P(E_i) &lt; 1.
+          <br>
+          Actual interval events + predictive interpretation imply predictive branching, not ontic branching.
+          <span class="condition">The positive interval probabilities are derived, not supplied as an independent hypothesis. These are disjoint nonempty intervals, not positive mass at exact points; no completeness or probability-to-possibility bridge is added.</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Predictive-branching theorem</span><span class="status interpretation">checked prediction bridge</span></div>
+          <p><code>GaussianIntervalProbabilityResultAt</code> is derived by <code>gaussian_law_derives_positive_interval_probabilities</code>. The checked prediction theorem retains actual measurable disjoint events, probabilities strictly between zero and one, and distinct coordinate realizations. <code>certified_prediction_route_retains_actual_measurable_events</code> projects that content from the certified paper route.</p>
+          <span class="source-anchor"><code>gaussian_frequency_density_yields_predictive_displacement_branching</code> · original journal p. 558, Gaussian frequency display</span>
+        </div>
+
+        <p>
+          <code>distinct_labels_do_not_separate_actual_displacement_events</code>
+          gives two labels the same positive-probability interval.
+          <code>zero_time_point_source_does_not_supply_two_positive_bin_probabilities</code>
+          keeps the zero-time Dirac law normalized but rejects positive probability
+          in both selected disjoint bins. These controls test the actual geometry
+          and probability law, not merely the names of outcomes.
+        </p>
+        <p>
+          Three countermodels keep the boundary honest.
+          <code>positive_frequency_density_does_not_supply_predictive_use</code>
+          blocks positivity from inventing an interpretation;
+          <code>gaussian_label_and_positive_density_do_not_branch_without_distinct_outcomes</code>
+          blocks a singleton displacement type from branching; and
+          <code>predictive_branching_does_not_by_itself_imply_ontic_branching</code>
+          blocks prediction from becoming ontology without a complete state and a
+          soundness bridge.
+        </p>
+
+        <div class="equation" id="eq-finite-bin-transfer">
+          p_B = mu_ret(t_obs)(B) &gt; 0; e_B = |mu_step(t_obs)(B)-mu_ret(t_obs)(B)|.<br>
+          e_B &lt;= p_B/2 implies P_step(q_selected(t_obs) in B) &gt; 0.
+          <span class="condition">These are actual relative-coordinate laws and finite-model history events. A positive tolerance exists, but satisfying its error bound remains an additional hypothesis, not a consequence of Gaussian positivity.</span>
+        </div>
+        <p><code>positive_gaussian_bins_admit_conditional_finite_model_transfer</code> constructs a positive error tolerance from the retained Gaussian bin mass. <code>certified_gaussian_route_retains_conditional_finite_bin_transfer</code> preserves the additional finite-model comparison condition.</p>
+      </section>
+
+      <section id="experiment">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>Coefficient elimination makes the molecular count observable, but not the mechanism unique</h2>
+        </div>
+
+        <p class="lead">
+          The experimental calculation consumes the named Einstein relation, the
+          literal unnumbered p. 555 coefficient value from the thermodynamic branch, and
+          the literal root-mean-square spread package from the mesoscopic branch.
+          Lean first eliminates the diffusion coefficient algebraically and proves
+          the displacement and ensemble molecular-count formulas. It also derives
+          the finite-sample expectation and a conditional inference interval for a
+          possible calibrated record. The separate experimental calculation supplies
+          a numerical-estimation obligation and proposed testability, not an assumed
+          recovery result. The p. 560 proposal is not an already completed experiment.
+        </p>
+
+        <div class="equation" id="eq-molecular-count">
+          D = (RT/N) · 1/(6πkP)
+          + λ<sub>x</sub> = √(2Dt)
+          <br>
+          ⇒ λ<sub>x</sub><sup>2</sup> = RTt/(3πkPN),
+          <br>
+          ⇒ λ<sub>x</sub> = √[RTt/(3πkPN)],
+          &nbsp;&nbsp;N = RTt/(3πkPλ<sub>x</sub><sup>2</sup>).
+          <span class="condition">The section-5 inversion is proved for t &gt; 0 and the ensemble RMS. A finite recorded RMS needs the separate accuracy conditions below; no exact finite-sample recovery is asserted.</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Molecular-count theorem</span><span class="status paper-derivation">derived ensemble and finite-readout inference</span></div>
+          <p><code>original_coefficient_and_gaussian_spread_derive_molecular_count_formula</code> derives the ensemble inversion. <code>coefficient_and_gaussian_particle_statistics_give_a_prospective_inference_method</code> retains actual finite-sample statistics and propagates explicit readout accuracy into count bounds. <code>zero_duration_displacement_does_not_determine_molecular_count</code> prevents inversion at zero elapsed time.</p>
+          <span class="source-anchor"><code>coefficient_and_spread_make_molecular_count_observable</code> · journal pp. 559–560, §5</span>
+        </div>
+
+        <div class="equation" id="eq-finite-mesh-inference">
+          E[Delta q] = 0; E[Delta q^2] = 2 D tau; independent stationary increments.<br>
+          E_step[q_i(M tau)^2] = M E[Delta q^2] = 2 D t_obs.<br>
+          E_step[M_S(t_obs)] = 2 D t_obs; N = C(t_obs)/(2 D t_obs).<br>
+          The same conditional inverse-moment interval applies to readouts of finite-step histories.
+          <span class="condition">This is an exact mesh-moment corollary of the source assumptions, not an assumption of a Gaussian finite-step law or a proof of a continuum limit. Calibration and sampling accuracy remain separate inputs.</span>
+        </div>
+        <p><code>actual_transition_process_determines_finite_observation_moments</code> uses the public independent-step moment theorem and the actual selected mesh to derive the finite-population ensemble moment. <code>certified_transition_route_derives_exact_finite_observation_moments</code> obtains it without the Gaussian-spread route. <code>certified_molecular_count_route_retains_finite_step_readout_inference</code> retains the conditional inference on this finite-step model as well as the original retained-model method. An ensemble identity is still not an exactly measured finite record.</p>
+
+        <h3>Finite arithmetic means and prospective error conditions</h3>
+        <div class="equation" id="eq-finite-sample-moments">
+          n = card(S) &gt; 0; M_S(omega,t) = sum_(i in S) q_i(t,omega)^2 / n.
+          <br>
+          E[M_S] = m(t) = 2 D t; RMS_S(omega,t) = sqrt(M_S(omega,t)).
+          <br>
+          M_hat = sum_(i in S) r_i^2 / n; recorded_RMS = sqrt(M_hat).
+          <span class="condition">Equal one-particle Gaussian laws determine the expectation without requiring independence for linearity. A finite realized arithmetic mean is not identified with its ensemble expectation.</span>
+        </div>
+        <p><code>sampleMeanSquare</code> and <code>DisplacementReadout</code> distinguish actual histories from measured coordinates. <code>gaussian_particle_laws_determine_finite_sample_moments</code> retains the nonempty population, probability normalization, integrability, expectation, and finite RMS relation. <code>certified_molecular_count_route_retains_actual_finite_sample_moments</code> recovers these facts from the molecular-count route.</p>
+
+        <div class="equation" id="eq-calibrated-inference">
+          C(t) = R T t / (3 pi k P); N = C(t)/m(t); N_hat = C(t)/M_hat.
+          <br>
+          e_meas &gt;= 0, e_sample &gt;= 0; |M_hat - M_S| &lt;= e_meas; |M_S - m(t)| &lt;= e_sample.
+          <br>
+          e = e_meas + e_sample &lt; M_hat.
+          <br>
+          0 &lt; M_hat - e &lt;= m(t) &lt;= M_hat + e.
+          <br>
+          C(t)/(M_hat + e) &lt;= N &lt;= C(t)/(M_hat - e).
+          <br>
+          N_hat = N if and only if M_hat = m(t).
+          <span class="condition">These are prospective conditional bounds, not error bounds supplied by the original paper. Instrument calibration and sampling accuracy are separate inputs; no confidence level, realized record, or guaranteed finite-sample precision is inferred.</span>
+        </div>
+        <p><code>AccuracyAt</code> compares the measured record with its actual history and that history with the ensemble. <code>accuracy_gives_a_positive_estimate_and_inverse_moment_interval</code> derives the reciprocal bounds. <code>molecularCountExperimentallyRecoverable</code> is now a defined prospective method for the selected observation, not a free framework predicate. <code>certified_molecular_count_route_retains_prospective_inference</code> retains that method in the certified result.</p>
+
+        <div class="equation" id="eq-sampling-boundaries">
+          C = N = m = 1; noiseless x in (0,1/2) gives M_hat = x^2 &lt; 1/4 and N_hat &gt; 4.
+          <br>
+          For x in (1,2), e_meas = 0 and e_sample = x^2 - 1 give a valid interval but N_hat &lt; 1.
+          <span class="condition">Each interval is a positive-probability Gaussian family. These are fixed-time sampling probes, not continuous Brownian constructions; perfect instrument calibration is not exact ensemble recovery.</span>
+        </div>
+        <p><code>perfect_calibration_does_not_guarantee_exact_molecular_count</code> and <code>finite_accuracy_intervals_do_not_make_recovery_exact</code> reject almost-sure overclaims using actual Gaussian measures. The independent consumer separately treats a two-particle empirical record through the public observation API and proves positive-probability sampling error despite noiseless coordinate readouts.</p>
+
+        <h3>The paper’s empirical conclusion is intentionally asymmetric</h3>
+        <p>
+          The scope assessment is independent of the mathematical calculations. It
+          states five things at once: the predicted motion has not already been
+          observed; it has not been identified with Brownian motion; confirmation
+          would limit the exactness of classical thermodynamics; failure would count
+          against the molecular-kinetic description; and confirmation would not
+          prove a unique microscopic mechanism.
+        </p>
+
+        <p>
+          The final source-mapped route consumes the molecular-count result, the
+          separate predictive-branching result, and this scope assessment. It does
+          not let experimental recoverability stand in for a probabilistic
+          prediction, or let predictive branching stand in for Brownian
+          identification.
+        </p>
+
+        <div class="equation" id="eq-scope">
+          observed agreement
+          ⇒ pressure on classical thermodynamic exactness,
+          <br>
+          observed failure
+          ⇒ evidence against the molecular-kinetic theory,
+          <br>
+          but agreement ⇏ unique microscopic mechanism
+          and prediction ⇏ established Brownian identification.
+          <span class="condition">conditional evidential assessment, not a dynamical calculation</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Qualified-scope theorem</span><span class="status open">open identification + interpretation</span></div>
+          <p>The formal theorem preserves all five scope statements without converting testability into prior observation, Brownian identity, or uniqueness of mechanism.</p>
+          <span class="source-anchor"><code>paper_scope_retains_conditional_experimental_status</code> · journal introduction and conclusion, pp. 549–550 and 560</span>
+        </div>
+
+        <p>
+          The final countermodel,
+          <code>experimental_testability_does_not_prove_unique_mechanism</code>,
+          realizes the exact logical gap: the proposed observation can test the
+          predicted motion while confirmation still fails to establish uniqueness.
+        </p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head">
+          <span class="section-number">08</span>
+          <h2>Two shared models expose the reusable transport structure without swallowing the paper</h2>
+        </div>
+
+        <p class="lead">
+          The primary Lean file embeds selected parts of Einstein’s argument into two
+          reusable frameworks. The first isolates random-displacement diffusion. The
+          second places that established diffusion inside a thermal-drive and drag
+          balance. Its drag/coefficient and rms-spread calculations are siblings:
+          Einstein obtains the coefficient first, while Smoluchowski has the
+          opposite order. Both are grounded by explicit links from the
+          molecular-kinetic theory to a selected suspended-particle process.
+        </p>
+
+        <table>
+          <caption class="table-caption">Shared semantic realizations</caption>
+          <thead><tr><th>Shared model</th><th>Paper-local content retained</th><th>What the realization establishes</th></tr></thead>
+          <tbody>
+            <tr><td>Random-displacement diffusion</td><td>Molecular validity; controlled coarse steps; symmetry; independence; linear mean-square spread; square-root root-mean-square spread; diffusion of number density</td><td>The inhabited mesoscopic setup grounds the selected pre-output model; the transition calculation, point-source condition, and point solution then establish the output-led diffusion result whose shared claims transfer to theory and selected world</td></tr>
+            <tr><td>Thermal-drag Brownian transport</td><td>The established random-displacement process; dilute validity; dynamic osmotic equilibrium; Stokes mobility; coefficient relation; root-mean-square transport relation</td><td>The shared setup is unpacked into dynamic equilibrium and nested diffusion, then sibling drift and point-source calculations establish grounded thermal-drag transport and transfer every selected shared claim</td></tr>
+          </tbody>
+        </table>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Grounded random-displacement theorem</span><span class="status deduction">semantic realization and transfer</span></div>
+          <p>The exact mesoscopic inputs establish the shared diffusion route; model-selection, theory-use, and world-representation inputs ground it; and every shared claim transfers to the selected theory and physical process.</p>
+          <span class="source-anchor"><code>einstein_route_establishes_theory_model_grounded_diffusion</code> · <code>grounded_einstein_diffusion_transfers_every_shared_claim</code></span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Einstein source-sensitive diffusion theorem</span><span class="status deduction">derivational provenance retained</span></div>
+          <p><code>EinsteinRandomDisplacementDiffusionDerivation</code> selects <code>symmetricTransitionExpansionAndPointSourceSolution</code>. The relation <code>einsteinRandomDisplacementDiffusionDerivationObtains</code> requires the mesoscopic setup, transition expansion, point-source condition, and point-source solution. From those raw inputs and the applicable shared route, <code>symmetric_transition_expansion_and_point_source_solution_realize_source_structural_random_displacement_explanation</code> establishes the source-sensitive explanation without consuming the established diffusion endpoint or ordinary explanation.</p>
+          <span class="source-anchor">original journal pp. 556–559 · transition convolution, diffusion equation (1), Gaussian, and root-mean-square displays</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Grounded thermal-drag theorem</span><span class="status deduction">semantic realization and transfer</span></div>
+          <p>Established diffusion, dilute validity, and dynamic equilibrium form the shared setup. The adapter unpacks that setup before separately supplying the drift/coefficient and point-source spread calculations; the grounded result transfers every selected transport claim to theory and world.</p>
+          <span class="source-anchor"><code>einstein_routes_establish_grounded_shared_thermal_drag_transport</code> · <code>grounded_einstein_thermal_drag_transport_transfers_every_shared_claim</code></span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Einstein source-mechanism theorem</span><span class="status deduction">source-sensitive mechanistic realization</span></div>
+          <p>The typed source <code>EinsteinThermalDragDerivation</code>, with constructor <code>osmoticPressureStokesFluxBalanceAndGaussianSpread</code>, retains Einstein’s actual dependency order. <code>DynamicEquilibriumConditions</code> supplies only the force and stationary-profile premises; <code>einstein_source_inputs_make_shared_thermal_drag_route_applicable</code> first obtains osmotic pressure, builds dynamic equilibrium, and independently derives nested diffusion from the transition law and point-source solution. The proposition-valued relation <code>einsteinThermalDragDerivationObtains</code> records those raw inputs, and <code>osmotic_stokes_balance_realizes_source_mechanistic_thermal_drag_explanation</code> concludes <code>DirectSourceMechanisticThermalDragExplanationAt</code> without assuming an established diffusion or thermal-drag endpoint. <code>einstein_source_inputs_realize_source_diffusion_and_thermal_drag_explanations</code> keeps that mechanism together with the source-sensitive transition-law/point-source diffusion explanation, without making diffusion alone a drag mechanism.</p>
+          <span class="source-anchor"><code>einstein_source_inputs_make_shared_thermal_drag_route_applicable</code> · <code>osmotic_stokes_balance_realizes_source_mechanistic_thermal_drag_explanation</code> · <code>einstein_source_inputs_realize_source_diffusion_and_thermal_drag_explanations</code> · journal pp. 549–559</span>
+        </div>
+
+        <p><strong>Explanation projections.</strong> <code>einstein_route_realizes_structural_random_displacement_explanation</code> retains the controlled transition-law and point-source structure of the stochastic route. <code>einstein_thermal_drag_route_realizes_shared_mechanistic_explanation</code> separately realizes the ordinary thermal-drive/drag mechanism; neither theorem substitutes for the source-sensitive derivation above.</p>
+
+        <p>
+          The exact coefficient formula, molecular-count elimination, numerical
+          estimate, and conditional empirical assessment remain paper-local. The
+          shared abstractions organize repeated transport logic; they do not add or
+          strengthen Einstein’s conclusion.
+        </p>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Concept guide</h2>
+        </div>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-dilute" data-concept-definition><h3>Dilute suspension</h3><p>A regime in which visible suspended particles are sufficiently separated, molecular and classical descriptions are both valid, and a selective membrane distinguishes fluid from particles.</p><span class="source-anchor"><code>DiluteSuspensionSetup</code></span></article>
+          <article class="concept-entry" id="concept-osmosis" data-concept-definition><h3>Osmotic contrast</h3><p>The coexistence of a classical no-wall-force prediction with a molecular-statistical ideal osmotic-pressure result.</p><span class="source-anchor"><code>OsmoticPressureCalculation</code></span></article>
+          <article class="concept-entry" id="concept-equilibrium" data-concept-definition><h3>Dynamic equilibrium</h3><p>Ideal osmotic pressure, a stationary position-dependent force, and an equilibrium concentration profile.</p><span class="source-anchor"><code>DynamicEquilibriumSetup</code></span></article>
+          <article class="concept-entry" id="concept-stokes" data-concept-definition><h3>Stokes mobility</h3><p>The calculated mobility that translates the selected force into particle drift through the selected fluid.</p><span class="source-anchor"><code>stokesMobilityCalculated</code></span></article>
+          <article class="concept-entry" id="concept-einstein-relation" data-concept-definition><h3>Einstein coefficient relation</h3><p>The selected relation is kept both abstractly for shared transport and value by value as D = (RT/N) · 1/(6πkP).</p><span class="source-anchor"><code>coefficientSatisfiesEinsteinRelation</code> · <code>equationEightDiffusionCoefficientValue</code></span></article>
+          <article class="concept-entry" id="concept-steps" data-concept-definition><h3>Mesoscopic step control</h3><p>Short, normalized, symmetric, small, finite-variance displacements with independence between successive steps.</p><span class="source-anchor"><code>MesoscopicStepSetup</code></span></article>
+          <article class="concept-entry" id="concept-diffusion" data-concept-definition><h3>Diffusion equation</h3><p>The equation governing number density after a controlled second-order expansion, with coefficient identified as a step-variance rate.</p><span class="source-anchor"><code>TransitionLawExpansionCalculation</code></span></article>
+          <article class="concept-entry" id="concept-point-source" data-concept-definition><h3>Point-source problem</h3><p>Each particle's displacement is initially zero relative to its own origin; the homogeneous diffusion transfer and solution are explicit. Physical starting positions need not coincide.</p><span class="source-anchor"><code>PointSourceSetup</code></span></article>
+          <article class="concept-entry" id="concept-gaussian" data-concept-definition><h3>Gaussian spread</h3><p>The supplied point-source solution with Gaussian displacement law, linear mean-square displacement, and square-root root-mean-square displacement.</p><span class="source-anchor"><code>PointSourceSolutionCalculation</code></span></article>
+          <article class="concept-entry" id="concept-count" data-concept-definition><h3>Prospective molecular-count inference</h3><p>Ensemble inversion and a conditional finite-readout interval, with separate instrument and sampling accuracy and no assertion of a completed exact measurement.</p><span class="source-anchor"><code>MolecularCountInferenceMethodAt</code></span></article>
+          <article class="concept-entry" id="concept-prediction-bin" data-concept-definition><h3>Measured displacement outcome</h3><p>A nonempty interval of actual relative coordinates whose history event has positive probability. Disjoint geometry determines distinct outcomes; label inequality alone does not.</p><span class="source-anchor"><code>ActualPredictiveBinResultAt</code></span></article>
+          <article class="concept-entry" id="concept-brownian" data-concept-definition><h3>Open Brownian identification</h3><p>The formal denial that the predicted motion is already observed or securely identified with Brownian motion.</p><span class="source-anchor"><code>ScopeAssessment</code></span></article>
+          <article class="concept-entry" id="concept-conditional" data-concept-definition><h3>Conditional empirical conclusion</h3><p>The asymmetric evidential assessment: confirmation and failure bear differently on the theories, and agreement does not establish a unique mechanism.</p><span class="source-anchor"><code>paper_scope_retains_conditional_experimental_status</code></span></article>
+          <article class="concept-entry" id="concept-random-model" data-concept-definition><h3>Random-displacement model</h3><p>The shared model retaining controlled steps, symmetry, independence, spreading laws, and diffusive transport.</p><span class="source-anchor"><code>randomDisplacementModel</code></span></article>
+          <article class="concept-entry" id="concept-drag-model" data-concept-definition><h3>Thermal-drag transport model</h3><p>The shared model joining established random displacement to thermal drive, hydrodynamic drag, coefficient relation, and spread.</p><span class="source-anchor"><code>thermalDragBrownianTransportModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory, non-implications, and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares seven routes and twenty-six semantic claims. Coverage
+          interprets every atom in the paper-local Brownian framework and certifies
+          every route under its exact explicit and inherited premises. The route graph
+          stores direct dependencies; the semantic certificates also carry the full
+          transitive ancestry needed by downstream routes. Certificates establish
+          availability only; each premise-bearing step reconstructs its physical
+          inputs from the checked premise map before applying the paper-local theorem.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared output</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Molecular-statistical osmosis</td><td>—</td><td>Classical/molecular contrast and ideal osmotic-pressure result</td><td><span class="status deferred">physical setup + deferred calculation</span></td></tr>
+            <tr><td>Thermodynamic–hydrodynamic balance</td><td>Osmotic pressure</td><td>Equations (1)-(2) and the unnumbered diffusion-coefficient formula</td><td><span class="status deferred">physical setup + deferred calculation</span></td></tr>
+            <tr><td>Symmetric mesoscopic transition</td><td>—</td><td>Actual history convolution and exact mesh moments, finite-step residual, and separately retained continuum diffusion equation</td><td><span class="status approximation">explicit mesoscopic assumptions and continuum reduction</span></td></tr>
+            <tr><td>Point-source diffusion solution</td><td>Transition law</td><td>Value-level Gaussian number and frequency densities, mean-square formula, and root-mean-square formula</td><td><span class="status deferred">initial condition + deferred solution</span></td></tr>
+            <tr><td>Gaussian frequency prediction</td><td>Gaussian spread</td><td>Actual disjoint measurable events with derived positive probabilities and explicit predictive use</td><td><span class="status interpretation">interpretation + checked probability calculation</span></td></tr>
+            <tr><td>Coefficient-elimination experiment</td><td>Diffusion coefficient; Gaussian spread</td><td>Retained-model and finite-step readout inference, numerical-estimation obligation, and proposed testability</td><td><span class="status paper-derivation">derived methods with explicit accuracy conditions</span></td></tr>
+            <tr><td>Conditional empirical assessment</td><td>Molecular count; Gaussian frequency prediction</td><td>Qualified experimental conclusion</td><td><span class="status open">open obligation + interpretation</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Osmotic pressure · <code>osmotic_pressure_route_is_semantically_realized</code></summary><div>Reconstructs the dilute setup and supplied statistical calculation from checked premises before certifying the ideal osmotic-pressure contrast.</div></details>
+        <details><summary>Diffusion coefficient · <code>diffusion_coefficient_route_is_semantically_realized</code></summary><div>Uses the osmotic certificate only for availability, rebuilds dynamic equilibrium from the osmotic-result premise plus raw force and profile facts, and reconstructs the setup and drift–diffusion calculation before certifying equations (1)-(2) and the unnumbered coefficient formula.</div></details>
+        <details><summary>Transition law · <code>transition_law_route_is_semantically_realized</code></summary><div>Reconstructs the clock, actual stationary independent increments, and separate density models from checked premises. It derives history convolution, finite-step residuals, exact mesh moments, and the retained continuum PDE without identifying those claims.</div></details>
+        <details><summary>Gaussian spread · <code>gaussian_spread_route_is_semantically_realized</code></summary><div>Uses the transition certificate only for availability, rebuilds the point-source setup from the diffusion-result premise, and reconstructs the setup and solution calculation before certifying the named spread result together with the original Gaussian densities and exact spread formulas.</div></details>
+        <details><summary>Predictive probability · <code>predictive_displacement_branching_route_is_semantically_realized</code></summary><div>Reconstructs the actual particle laws and disjoint positive-time interval selection, derives interval probabilities, and retains their separate predictive interpretation. The result contains measurable events and actual distinct coordinate realizations.</div></details>
+        <details><summary>Molecular count · <code>molecular_count_route_is_semantically_realized</code></summary><div>Reconstructs the coefficient, solved Gaussian laws, selected population, and inherited finite-step process. It derives separate prospective readout methods for the retained and finite-step models; numerical estimation, proposed testability, calibration, and sampling accuracy remain explicit inputs.</div></details>
+        <details><summary>Experimental scope · <code>experimental_scope_route_is_semantically_realized</code></summary><div>Uses molecular-count and predictive certificates only for availability, reconstructs both results and the independent scope assessment from checked premises, and certifies the final qualified conclusion.</div></details>
+
+        <h3>Selected formal non-implications</h3>
+        <p>The summary counts the independent Lean fidelity inventory. This table illustrates selected paper-local or shared-framework witnesses; it does not define that inventory.</p>
+        <table>
+          <thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead>
+          <tbody>
+            <tr><td>Zero classical wall force with positive density and thermal inputs</td><td>The molecular ideal-osmotic-pressure equality</td><td><code>classical_no_wall_force_does_not_supply_molecular_osmotic_pressure</code></td></tr>
+            <tr><td>Positive R, T, molecular count, friction, and radius</td><td>The literal unnumbered inverse-Stokes diffusion coefficient</td><td><code>named_einstein_relation_does_not_supply_equation_eight_value</code></td></tr>
+            <tr><td>Normalized, fully factorized two-step probabilities</td><td>Equal positive/negative step weights or zero drift</td><td><code>independent_steps_do_not_supply_zero_drift_symmetry</code></td></tr>
+            <tr><td>Positive step/coefficient, normalization, convolution, and second moment</td><td>The local diffusion PDE</td><td><code>named_transition_result_does_not_supply_original_diffusion_formulas</code></td></tr>
+            <tr><td>Root-mean-square displacement obeys a square-root law</td><td>The selected diffusion equation governs number density</td><td><code>square_root_spread_does_not_identify_diffusion_equation</code></td></tr>
+            <tr><td>Positive rms spread with the exact mean-square/rms relation</td><td>The original Gaussian density and normalized frequency law</td><td><code>named_gaussian_spread_does_not_supply_original_spread_formulas</code></td></tr>
+            <tr><td>Gaussian density is positive</td><td>The frequency law is used predictively</td><td><code>positive_frequency_density_does_not_supply_predictive_use</code></td></tr>
+            <tr><td>A Gaussian label and positive density</td><td>Branching without two distinct outcomes</td><td><code>gaussian_label_and_positive_density_do_not_branch_without_distinct_outcomes</code></td></tr>
+            <tr><td>Predictive branching</td><td>Ontic branching without completeness and soundness</td><td><code>predictive_branching_does_not_by_itself_imply_ontic_branching</code></td></tr>
+            <tr><td>An observation can test the predicted motion</td><td>Confirmation proves a unique microscopic mechanism</td><td><code>experimental_testability_does_not_prove_unique_mechanism</code></td></tr>
+            <tr><td>Two labels with positive-probability Gaussian intervals</td><td>The corresponding coordinate events are disjoint</td><td><code>distinct_labels_do_not_separate_actual_displacement_events</code></td></tr>
+            <tr><td>Normalized zero-time Dirac law and disjoint nonempty bins</td><td>Both bins have positive probability</td><td><code>zero_time_point_source_does_not_supply_two_positive_bin_probabilities</code></td></tr>
+            <tr><td>Noiseless finite record with the correct Gaussian ensemble mean</td><td>Almost-sure exact inverse-moment recovery</td><td><code>perfect_calibration_does_not_guarantee_exact_molecular_count</code></td></tr>
+            <tr><td>Actual calibration and sampling accuracy with valid reciprocal bounds</td><td>The point estimate is exactly the ensemble molecular count</td><td><code>finite_accuracy_intervals_do_not_make_recovery_exact</code></td></tr>
+
+            <tr><td>Separated clock and stationary Gaussian step marginals</td><td>Successive increments are independent</td><td><code>separated_clocks_and_stationary_marginals_do_not_supply_independence</code></td></tr>
+            <tr><td>Diffusive Gaussian laws at every positive time</td><td>The joint process has independent increments</td><td><code>all_gaussian_marginals_do_not_determine_independent_dynamics</code></td></tr>
+            <tr><td>Equal relative laws and total population mass</td><td>Initial laboratory profiles are aligned</td><td><code>equal_relative_laws_and_population_mass_do_not_align_initial_profiles</code></td></tr>
+            <tr><td>A zero totalized integral for a nonintegrable density difference</td><td>Actual local bin counts agree</td><td><code>a_totalized_zero_density_integral_is_not_an_error_estimate</code></td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note">
+          <h3>Machine-checked audit boundary</h3>
+          <p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source-map structure. <code>routes_have_exact_predecessor_graph</code>, <code>independent_setup_steps_are_premise_free</code>, <code>dependent_setup_steps_consume_predecessor_semantics</code>, and <code>dependent_routes_consume_certified_predecessor_outputs</code> audit the dependency graph. <code>route_semantic_realization_is_exhaustive</code> starts from thirteen raw paper-local inputs and covers all seven routes. Coverage uses <code>atomOfPremise</code> and <code>certifyPremiseAwareStep</code> so result steps are rebuilt from checked premises rather than mined from route certificates. <code>calculation_contracts_are_independent_hypotheses</code> keeps implication-shaped calculations independent of the selected setups, <code>predictive_frequency_interpretation_is_independent_hypothesis</code> keeps prediction separate from the Gaussian formula, and <code>derived_outputs_consume_selected_inputs_and_contracts</code> checks where those ingredients are applied. <code>positive_interval_probabilities_consume_the_gaussian_law_and_selection</code> records that interval positivity is derived, not a separate raw input. <code>transition_route_retains_controlled_approximation</code>, <code>point_solution_retains_deferred_calculation</code>, <code>predictive_branching_retains_density_calculation</code>, <code>predictive_branching_retains_distinct_outcome_selection</code>, <code>predictive_branching_retains_frequency_interpretation</code>, <code>brownian_identification_retains_open_status</code>, and <code>final_conclusion_retains_interpretive_status</code> ensure that downstream composition does not erase the original epistemic qualifications.</p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>A. Einstein, <em>Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen</em>, Annalen der Physik 322 (1905), 549–560. All page, section, and equation locators above are stored in <code>SourceMap.lean</code>.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (207)</h3>
+            <p class="identifier-run"><code>variance_parameter_retains_positive_diffusive_value</code><span aria-hidden="true"> · </span><code>gaussian_pdf_is_printed_density</code><span aria-hidden="true"> · </span><code>printed_density_is_positive</code><span aria-hidden="true"> · </span><code>printed_density_is_integrable_and_normalized</code><span aria-hidden="true"> · </span><code>gaussian_observation_is_physical</code><span aria-hidden="true"> · </span><code>gaussian_observation_has_actual_second_moment</code><span aria-hidden="true"> · </span><code>gaussian_observation_has_actual_rms</code><span aria-hidden="true"> · </span><code>gaussian_observation_realizes_nonvacuous_spreading</code><span aria-hidden="true"> · </span><code>gaussian_observation_has_zero_mean_vector</code><span aria-hidden="true"> · </span><code>gaussian_observation_has_actual_positive_dispersion</code><span aria-hidden="true"> · </span><code>positive_density_does_not_give_positive_singleton_probability</code><span aria-hidden="true"> · </span><code>zero_time_point_source_is_not_the_positive_time_density</code><span aria-hidden="true"> · </span><code>printed_frequency_identifies_the_actual_probability_law</code><span aria-hidden="true"> · </span><code>displacement_bin_is_measurable</code><span aria-hidden="true"> · </span><code>nonempty_displacement_bin_has_positive_gaussian_probability</code><span aria-hidden="true"> · </span><code>bounded_displacement_bin_has_probability_less_than_one</code><span aria-hidden="true"> · </span><code>disjoint_nonempty_bins_are_distinct</code><span aria-hidden="true"> · </span><code>admissible_clock_has_positive_step</code><span aria-hidden="true"> · </span><code>admissible_clock_separates_step_and_observation</code><span aria-hidden="true"> · </span><code>admissible_clock_has_more_than_one_step</code><span aria-hidden="true"> · </span><code>admissible_clock_retains_the_selected_ratio</code><span aria-hidden="true"> · </span><code>initial_relative_position_is_zero</code><span aria-hidden="true"> · </span><code>relative_positions_ignore_individual_constant_origins</code><span aria-hidden="true"> · </span><code>initial_displacement_law_is_dirac</code><span aria-hidden="true"> · </span><code>changing_individual_origins_preserves_displacement_laws</code><span aria-hidden="true"> · </span><code>mesh_increment_is_measurable</code><span aria-hidden="true"> · </span><code>mesh_increments_sum_to_the_same_trajectory</code><span aria-hidden="true"> · </span><code>mesh_observation_is_the_actual_relative_position</code><span aria-hidden="true"> · </span><code>independent_mesh_increments_separate_the_past_and_next_step</code><span aria-hidden="true"> · </span><code>independent_stationary_mesh_laws_give_actual_convolution</code><span aria-hidden="true"> · </span><code>a_common_mesh_kernel_determines_common_relative_laws</code><span aria-hidden="true"> · </span><code>independent_mesh_process_has_pairwise_independent_steps</code><span aria-hidden="true"> · </span><code>fixed_origins_recover_actual_positions</code><span aria-hidden="true"> · </span><code>fixed_origins_give_measurable_positions</code><span aria-hidden="true"> · </span><code>position_law_is_the_shifted_displacement_law</code><span aria-hidden="true"> · </span><code>actual_position_count_measure_has_selected_population_mass</code><span aria-hidden="true"> · </span><code>fixed_origin_initial_position_law_is_dirac</code><span aria-hidden="true"> · </span><code>expected_bin_count_is_the_integral_of_realized_counts</code><span aria-hidden="true"> · </span><code>common_displacement_law_determines_expected_bin_counts</code><span aria-hidden="true"> · </span><code>sample_mean_square_is_nonnegative</code><span aria-hidden="true"> · </span><code>finite_sample_rms_squares_to_the_observed_arithmetic_mean</code><span aria-hidden="true"> · </span><code>gaussian_displacement_law_gives_integrable_squares</code><span aria-hidden="true"> · </span><code>gaussian_displacement_law_fixes_actual_square_expectation</code><span aria-hidden="true"> · </span><code>finite_sample_square_expectation_equals_the_common_moment</code><span aria-hidden="true"> · </span><code>recorded_rms_squares_to_the_recorded_arithmetic_mean</code><span aria-hidden="true"> · </span><code>calibration_and_sampling_accuracy_bound_the_ensemble_moment</code><span aria-hidden="true"> · </span><code>accuracy_gives_a_positive_estimate_and_inverse_moment_interval</code><span aria-hidden="true"> · </span><code>exact_inverse_estimate_requires_the_actual_ensemble_moment</code><span aria-hidden="true"> · </span><code>separated_particles_have_physical_displacement_laws</code><span aria-hidden="true"> · </span><code>point_source_displacements_do_not_imply_spatial_colocation</code><span aria-hidden="true"> · </span><code>fair_coin_law_is_probability</code><span aria-hidden="true"> · </span><code>independent_trial_relative_position</code><span aria-hidden="true"> · </span><code>independent_trials_have_physical_displacement_laws</code><span aria-hidden="true"> · </span><code>trial_particle_motions_are_independent</code><span aria-hidden="true"> · </span><code>independent_trial_expected_count_is_one</code><span aria-hidden="true"> · </span><code>independent_trial_empty_bin_has_positive_probability</code><span aria-hidden="true"> · </span><code>expected_count_does_not_fix_realized_count</code><span aria-hidden="true"> · </span><code>distinct_labels_do_not_separate_actual_displacement_events</code><span aria-hidden="true"> · </span><code>zero_time_point_source_does_not_supply_two_positive_bin_probabilities</code><span aria-hidden="true"> · </span><code>gaussian_sampling_particle_is_physical</code><span aria-hidden="true"> · </span><code>gaussian_sampling_displacement_law_at_one</code><span aria-hidden="true"> · </span><code>gaussian_single_sample_mean_square</code><span aria-hidden="true"> · </span><code>gaussian_finite_sample_expectation_is_one</code><span aria-hidden="true"> · </span><code>exact_gaussian_readout_has_no_instrument_error</code><span aria-hidden="true"> · </span><code>gaussian_sampling_interval_has_positive_probability</code><span aria-hidden="true"> · </span><code>small_gaussian_draw_has_noiseless_but_inaccurate_inverse_estimate</code><span aria-hidden="true"> · </span><code>perfect_calibration_does_not_guarantee_exact_molecular_count</code><span aria-hidden="true"> · </span><code>controlled_gaussian_readout_is_accurate_but_not_exact</code><span aria-hidden="true"> · </span><code>finite_accuracy_intervals_do_not_make_recovery_exact</code><span aria-hidden="true"> · </span><code>separated_clock_is_admissible</code><span aria-hidden="true"> · </span><code>standard_gaussian_square_integral_is_one</code><span aria-hidden="true"> · </span><code>a_nonconstant_gaussian_is_not_independent_of_itself</code><span aria-hidden="true"> · </span><code>gaussian_sampling_mesh_increment</code><span aria-hidden="true"> · </span><code>repeated_gaussian_mesh_has_stationary_step_laws</code><span aria-hidden="true"> · </span><code>repeated_gaussian_mesh_is_not_independent</code><span aria-hidden="true"> · </span><code>separated_clocks_and_stationary_marginals_do_not_supply_independence</code><span aria-hidden="true"> · </span><code>gaussian_marginal_paths_are_physical</code><span aria-hidden="true"> · </span><code>gaussian_marginal_paths_have_fixed_origins</code><span aria-hidden="true"> · </span><code>gaussian_marginal_paths_match_every_diffusive_one_time_law</code><span aria-hidden="true"> · </span><code>gaussian_marginal_paths_fail_mesh_independence</code><span aria-hidden="true"> · </span><code>all_gaussian_marginals_do_not_determine_independent_dynamics</code><span aria-hidden="true"> · </span><code>shifted_gaussian_paths_are_physical</code><span aria-hidden="true"> · </span><code>shifted_gaussian_paths_have_shifted_origins</code><span aria-hidden="true"> · </span><code>equal_relative_laws_and_population_mass_do_not_align_initial_profiles</code><span aria-hidden="true"> · </span><code>physical_kernel_defines_a_probability_law</code><span aria-hidden="true"> · </span><code>symmetric_kernel_has_zero_first_moment</code><span aria-hidden="true"> · </span><code>physical_kernel_integral_is_the_weighted_density_integral</code><span aria-hidden="true"> · </span><code>physical_step_law_has_zero_mean</code><span aria-hidden="true"> · </span><code>physical_step_law_has_integrable_squared_displacement</code><span aria-hidden="true"> · </span><code>physical_step_law_has_square_integrable_displacement</code><span aria-hidden="true"> · </span><code>physical_step_law_has_the_source_second_moment</code><span aria-hidden="true"> · </span><code>actual_mesh_steps_have_probability_moments</code><span aria-hidden="true"> · </span><code>actual_mesh_steps_are_centered</code><span aria-hidden="true"> · </span><code>actual_mesh_steps_have_the_source_second_moment</code><span aria-hidden="true"> · </span><code>actual_mesh_process_has_exact_linear_mean_square</code><span aria-hidden="true"> · </span><code>actual_mesh_history_has_exact_diffusive_square_expectation</code><span aria-hidden="true"> · </span><code>retained_polynomial_is_integrable</code><span aria-hidden="true"> · </span><code>integrating_retained_orders_gives_diffusion_term</code><span aria-hidden="true"> · </span><code>finite_step_balance_retains_actual_residual</code><span aria-hidden="true"> · </span><code>retained_balance_derives_diffusion_equation</code><span aria-hidden="true"> · </span><code>exact_diffusion_requires_residual_cancellation</code><span aria-hidden="true"> · </span><code>bounded_residuals_control_rate_error</code><span aria-hidden="true"> · </span><code>bounded_remainders_give_controlled_rate_approximation</code><span aria-hidden="true"> · </span><code>controlled_rate_approximation_has_an_actual_comparison</code><span aria-hidden="true"> · </span><code>periodic_density_kernel_has_positive_diffusivity</code><span aria-hidden="true"> · </span><code>periodic_density_has_actual_derivatives</code><span aria-hidden="true"> · </span><code>periodic_density_is_smooth</code><span aria-hidden="true"> · </span><code>periodic_density_is_positive</code><span aria-hidden="true"> · </span><code>periodic_density_satisfies_exact_finite_transition</code><span aria-hidden="true"> · </span><code>periodic_density_realizes_positive_finite_step_evolution</code><span aria-hidden="true"> · </span><code>periodic_density_has_nonzero_diffusion_defect</code><span aria-hidden="true"> · </span><code>periodic_density_retains_actual_remainders</code><span aria-hidden="true"> · </span><code>finite_transition_does_not_imply_exact_diffusion</code><span aria-hidden="true"> · </span><code>arbitrarily_small_rate_control_is_not_exact_diffusion</code><span aria-hidden="true"> · </span><code>actual_count_in_a_bin_is_the_density_integral</code><span aria-hidden="true"> · </span><code>integrated_density_error_controls_actual_bin_counts</code><span aria-hidden="true"> · </span><code>bounded_density_error_gives_an_actual_bin_count_interval</code><span aria-hidden="true"> · </span><code>a_positive_continuum_bin_requires_a_smaller_transfer_error</code><span aria-hidden="true"> · </span><code>constant_density_has_finite_local_bin_count</code><span aria-hidden="true"> · </span><code>a_totalized_zero_density_integral_is_not_an_error_estimate</code><span aria-hidden="true"> · </span><code>classical_and_molecular_descriptions_yield_osmotic_contrast</code><span aria-hidden="true"> · </span><code>equilibrium_balances_and_nonzero_gradient_determine_diffusion_coefficient</code><span aria-hidden="true"> · </span><code>osmotic_balance_stokes_drag_and_flux_cancellation_fix_diffusion</code><span aria-hidden="true"> · </span><code>drift_diffusion_calculation_retains_nontrivial_equilibrium_gradient</code><span aria-hidden="true"> · </span><code>drift_diffusion_calculation_retains_equations_one_two_and_eight</code><span aria-hidden="true"> · </span><code>mesoscopic_setup_derives_actual_history_convolution</code><span aria-hidden="true"> · </span><code>mesoscopic_setup_uses_distinct_clock_readings</code><span aria-hidden="true"> · </span><code>transition_expansion_derives_actual_residual_and_reduced_diffusion</code><span aria-hidden="true"> · </span><code>retained_diffusion_uses_actual_density_derivatives</code><span aria-hidden="true"> · </span><code>symmetric_independent_steps_yield_diffusion_equation</code><span aria-hidden="true"> · </span><code>transition_calculation_retains_original_diffusion_formulas</code><span aria-hidden="true"> · </span><code>counted_population_has_positive_particle_count</code><span aria-hidden="true"> · </span><code>transition_and_relative_coordinates_give_point_source_setup</code><span aria-hidden="true"> · </span><code>point_source_setup_retains_paired_population_models</code><span aria-hidden="true"> · </span><code>a_density_comparison_bounds_the_same_population_observation</code><span aria-hidden="true"> · </span><code>original_gaussian_formulas_identify_actual_probability_law</code><span aria-hidden="true"> · </span><code>original_gaussian_formulas_realize_nonvacuous_probability_spreading</code><span aria-hidden="true"> · </span><code>original_gaussian_scalar_readouts_match_actual_probability_moments</code><span aria-hidden="true"> · </span><code>original_gaussian_particle_density_is_normalized_frequency_times_count</code><span aria-hidden="true"> · </span><code>original_gaussian_formulas_realize_actual_moment_result</code><span aria-hidden="true"> · </span><code>gaussian_count_density_is_the_scaled_displacement_law</code><span aria-hidden="true"> · </span><code>relative_density_counts_the_selected_population_in_expectation</code><span aria-hidden="true"> · </span><code>relative_coordinates_and_gaussian_solution_determine_particle_statistics</code><span aria-hidden="true"> · </span><code>gaussian_particle_laws_determine_finite_sample_moments</code><span aria-hidden="true"> · </span><code>actual_transition_process_determines_finite_observation_moments</code><span aria-hidden="true"> · </span><code>point_source_solution_gives_gaussian_and_square_root_spread</code><span aria-hidden="true"> · </span><code>point_source_solution_retains_original_gaussian_spread_formulas</code><span aria-hidden="true"> · </span><code>original_rms_formula_squares_to_mean_square_displacement</code><span aria-hidden="true"> · </span><code>original_gaussian_formulas_derive_root_time_scaling</code><span aria-hidden="true"> · </span><code>quadrupling_time_doubles_original_rms_displacement</code><span aria-hidden="true"> · </span><code>original_coefficient_and_gaussian_spread_derive_molecular_count_formula</code><span aria-hidden="true"> · </span><code>positive_gaussian_bins_admit_conditional_finite_model_transfer</code><span aria-hidden="true"> · </span><code>gaussian_law_derives_positive_interval_probabilities</code><span aria-hidden="true"> · </span><code>separated_prediction_bins_determine_distinct_outcome_labels</code><span aria-hidden="true"> · </span><code>actual_prediction_event_probability_is_gaussian_interval_probability</code><span aria-hidden="true"> · </span><code>gaussian_frequency_density_yields_predictive_displacement_branching</code><span aria-hidden="true"> · </span><code>gaussian_predictive_branching_entails_ontic_branching_only_through_complete_state_and_soundness</code><span aria-hidden="true"> · </span><code>physical_coefficient_gives_positive_molecular_count_scale</code><span aria-hidden="true"> · </span><code>original_ensemble_moment_determines_molecular_count</code><span aria-hidden="true"> · </span><code>physical_coefficient_identifies_the_diffusive_inverse_moment</code><span aria-hidden="true"> · </span><code>coefficient_and_finite_observation_moments_give_a_prospective_inference_method</code><span aria-hidden="true"> · </span><code>coefficient_and_gaussian_particle_statistics_give_a_prospective_inference_method</code><span aria-hidden="true"> · </span><code>coefficient_and_spread_make_molecular_count_observable</code><span aria-hidden="true"> · </span><code>paper_scope_retains_conditional_experimental_status</code><span aria-hidden="true"> · </span><code>random_displacement_model_retains_paper_selected_data</code><span aria-hidden="true"> · </span><code>mesoscopic_setup_realizes_shared_random_displacement_setup</code><span aria-hidden="true"> · </span><code>transition_and_point_solution_realize_shared_spread_calculation</code><span aria-hidden="true"> · </span><code>transition_law_realizes_shared_diffusive_transport_calculation</code><span aria-hidden="true"> · </span><code>einstein_inputs_make_shared_random_displacement_route_applicable</code><span aria-hidden="true"> · </span><code>einstein_route_realizes_structural_random_displacement_explanation</code><span aria-hidden="true"> · </span><code>symmetric_transition_expansion_and_point_source_solution_realize_source_structural_random_displacement_explanation</code><span aria-hidden="true"> · </span><code>einstein_route_realizes_shared_random_displacement_diffusion</code><span aria-hidden="true"> · </span><code>einstein_route_exhibits_nonvacuous_shared_random_displacement_diffusion</code><span aria-hidden="true"> · </span><code>einstein_diffusion_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>einstein_route_establishes_theory_model_grounded_diffusion</code><span aria-hidden="true"> · </span><code>grounded_einstein_diffusion_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>thermal_drag_model_retains_exact_paper_semantics</code><span aria-hidden="true"> · </span><code>einstein_thermal_drag_setup_realizes_shared_setup</code><span aria-hidden="true"> · </span><code>einstein_drift_calculation_realizes_shared_drag_transport</code><span aria-hidden="true"> · </span><code>einstein_point_solution_realizes_shared_drag_spread</code><span aria-hidden="true"> · </span><code>einstein_inputs_make_shared_thermal_drag_route_applicable</code><span aria-hidden="true"> · </span><code>einstein_source_inputs_make_shared_thermal_drag_route_applicable</code><span aria-hidden="true"> · </span><code>osmotic_stokes_balance_realizes_source_mechanistic_thermal_drag_explanation</code><span aria-hidden="true"> · </span><code>einstein_source_inputs_realize_source_diffusion_and_thermal_drag_explanations</code><span aria-hidden="true"> · </span><code>symmetric_diffusion_and_osmotic_stokes_balance_realize_source_sensitive_brownian_transport</code><span aria-hidden="true"> · </span><code>einstein_routes_establish_shared_thermal_drag_transport</code><span aria-hidden="true"> · </span><code>einstein_routes_exhibit_nonvacuous_shared_thermal_drag_transport</code><span aria-hidden="true"> · </span><code>einstein_thermal_drag_route_realizes_shared_mechanistic_explanation</code><span aria-hidden="true"> · </span><code>established_einstein_thermal_drag_transport_realizes_every_shared_claim</code><span aria-hidden="true"> · </span><code>einstein_thermal_drag_model_inputs_establish_grounding</code><span aria-hidden="true"> · </span><code>einstein_routes_establish_grounded_shared_thermal_drag_transport</code><span aria-hidden="true"> · </span><code>grounded_einstein_thermal_drag_transport_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>positive_gaussian_density_is_not_atomic_probability</code><span aria-hidden="true"> · </span><code>zero_time_point_source_does_not_normalize_displayed_density</code><span aria-hidden="true"> · </span><code>named_einstein_relation_does_not_supply_equation_eight_value</code><span aria-hidden="true"> · </span><code>uniform_equilibrium_balances_do_not_determine_diffusion_coefficient</code><span aria-hidden="true"> · </span><code>named_transition_result_does_not_supply_original_diffusion_formulas</code><span aria-hidden="true"> · </span><code>named_gaussian_spread_does_not_supply_original_spread_formulas</code><span aria-hidden="true"> · </span><code>one_time_diffusive_fit_does_not_exclude_ballistic_scaling</code><span aria-hidden="true"> · </span><code>zero_duration_displacement_does_not_determine_molecular_count</code><span aria-hidden="true"> · </span><code>classical_no_wall_force_does_not_supply_molecular_osmotic_pressure</code><span aria-hidden="true"> · </span><code>independent_steps_do_not_supply_zero_drift_symmetry</code><span aria-hidden="true"> · </span><code>square_root_spread_does_not_identify_diffusion_equation</code><span aria-hidden="true"> · </span><code>positive_frequency_density_does_not_supply_predictive_use</code><span aria-hidden="true"> · </span><code>gaussian_label_and_positive_density_do_not_branch_without_distinct_outcomes</code><span aria-hidden="true"> · </span><code>predictive_branching_does_not_by_itself_imply_ontic_branching</code><span aria-hidden="true"> · </span><code>experimental_testability_does_not_prove_unique_mechanism</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (10)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>osmotic_pressure_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>diffusion_coefficient_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>transition_law_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>gaussian_spread_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>predictive_displacement_branching_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>molecular_count_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>experimental_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (18)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>independent_setup_steps_are_premise_free</code><span aria-hidden="true"> · </span><code>dependent_setup_steps_consume_predecessor_semantics</code><span aria-hidden="true"> · </span><code>calculation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>positive_interval_probabilities_consume_the_gaussian_law_and_selection</code><span aria-hidden="true"> · </span><code>predictive_frequency_interpretation_is_independent_hypothesis</code><span aria-hidden="true"> · </span><code>derived_outputs_consume_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>transition_route_retains_controlled_approximation</code><span aria-hidden="true"> · </span><code>point_solution_retains_deferred_calculation</code><span aria-hidden="true"> · </span><code>predictive_branching_retains_density_calculation</code><span aria-hidden="true"> · </span><code>predictive_branching_retains_distinct_outcome_selection</code><span aria-hidden="true"> · </span><code>predictive_branching_retains_frequency_interpretation</code><span aria-hidden="true"> · </span><code>brownian_identification_retains_open_status</code><span aria-hidden="true"> · </span><code>final_conclusion_retains_interpretive_status</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (26)</h3>
+            <p class="identifier-run"><code>diluteSuspensionSetup</code><span aria-hidden="true"> · </span><code>osmoticPressureCalculation</code><span aria-hidden="true"> · </span><code>idealOsmoticPressureResult</code><span aria-hidden="true"> · </span><code>dynamicEquilibriumSetup</code><span aria-hidden="true"> · </span><code>driftDiffusionCalculation</code><span aria-hidden="true"> · </span><code>einsteinCoefficientResult</code><span aria-hidden="true"> · </span><code>equationOneThermodynamicBalance</code><span aria-hidden="true"> · </span><code>equationTwoDriftDiffusionBalance</code><span aria-hidden="true"> · </span><code>nontrivialEquilibriumDensityGradient</code><span aria-hidden="true"> · </span><code>equationEightDiffusionCoefficient</code><span aria-hidden="true"> · </span><code>mesoscopicStepSetup</code><span aria-hidden="true"> · </span><code>transitionExpansionCalculation</code><span aria-hidden="true"> · </span><code>diffusionEquationResult</code><span aria-hidden="true"> · </span><code>pointSourceSetup</code><span aria-hidden="true"> · </span><code>pointSourceSolutionCalculation</code><span aria-hidden="true"> · </span><code>gaussianSpreadResult</code><span aria-hidden="true"> · </span><code>diffusiveRootTimeScaling</code><span aria-hidden="true"> · </span><code>distinctDisplacementSelection</code><span aria-hidden="true"> · </span><code>predictiveFrequencyInterpretation</code><span aria-hidden="true"> · </span><code>positiveGaussianDensityCalculation</code><span aria-hidden="true"> · </span><code>predictiveDisplacementBranching</code><span aria-hidden="true"> · </span><code>sectionFiveMolecularCountFormula</code><span aria-hidden="true"> · </span><code>molecularCountCalculation</code><span aria-hidden="true"> · </span><code>molecularCountResult</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>qualifiedExperimentalConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (26)</h3>
+            <p class="identifier-run"><code>diluteSetup</code><span aria-hidden="true"> · </span><code>osmoticCalculation</code><span aria-hidden="true"> · </span><code>osmoticResult</code><span aria-hidden="true"> · </span><code>equilibriumSetup</code><span aria-hidden="true"> · </span><code>coefficientCalculation</code><span aria-hidden="true"> · </span><code>coefficientResult</code><span aria-hidden="true"> · </span><code>equationOneFormula</code><span aria-hidden="true"> · </span><code>equationTwoFormula</code><span aria-hidden="true"> · </span><code>equilibriumGradient</code><span aria-hidden="true"> · </span><code>equationEightFormula</code><span aria-hidden="true"> · </span><code>stepSetup</code><span aria-hidden="true"> · </span><code>transitionCalculation</code><span aria-hidden="true"> · </span><code>diffusionResult</code><span aria-hidden="true"> · </span><code>pointSetup</code><span aria-hidden="true"> · </span><code>pointCalculation</code><span aria-hidden="true"> · </span><code>spreadResult</code><span aria-hidden="true"> · </span><code>rootTimeScaling</code><span aria-hidden="true"> · </span><code>displacementSelection</code><span aria-hidden="true"> · </span><code>frequencyInterpretation</code><span aria-hidden="true"> · </span><code>positiveDensityCalculation</code><span aria-hidden="true"> · </span><code>predictiveBranching</code><span aria-hidden="true"> · </span><code>molecularCountFormula</code><span aria-hidden="true"> · </span><code>countCalculation</code><span aria-hidden="true"> · </span><code>countResult</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>qualifiedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (26)</h3>
+            <p class="identifier-run"><code>stateDiluteSetup</code><span aria-hidden="true"> · </span><code>supplyOsmoticCalculation</code><span aria-hidden="true"> · </span><code>deriveOsmoticPressure</code><span aria-hidden="true"> · </span><code>stateEquilibriumSetup</code><span aria-hidden="true"> · </span><code>supplyCoefficientCalculation</code><span aria-hidden="true"> · </span><code>deriveCoefficientRelation</code><span aria-hidden="true"> · </span><code>deriveEquationOneFormula</code><span aria-hidden="true"> · </span><code>deriveEquationTwoFormula</code><span aria-hidden="true"> · </span><code>retainNontrivialEquilibriumGradient</code><span aria-hidden="true"> · </span><code>deriveEquationEightFormula</code><span aria-hidden="true"> · </span><code>stateMesoscopicSteps</code><span aria-hidden="true"> · </span><code>supplyTransitionExpansion</code><span aria-hidden="true"> · </span><code>deriveDiffusionEquation</code><span aria-hidden="true"> · </span><code>statePointSource</code><span aria-hidden="true"> · </span><code>supplyPointSourceSolution</code><span aria-hidden="true"> · </span><code>deriveGaussianSpread</code><span aria-hidden="true"> · </span><code>deriveRootTimeScaling</code><span aria-hidden="true"> · </span><code>selectDistinctDisplacements</code><span aria-hidden="true"> · </span><code>interpretFrequencyLawPredictively</code><span aria-hidden="true"> · </span><code>supplyPositiveGaussianDensity</code><span aria-hidden="true"> · </span><code>derivePredictiveDisplacementBranching</code><span aria-hidden="true"> · </span><code>deriveMolecularCountFormula</code><span aria-hidden="true"> · </span><code>supplyCountCalculation</code><span aria-hidden="true"> · </span><code>deriveMolecularCount</code><span aria-hidden="true"> · </span><code>stateScopeAssessment</code><span aria-hidden="true"> · </span><code>retainQualifiedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (7)</h3>
+            <p class="identifier-run"><code>osmoticPressure</code><span aria-hidden="true"> · </span><code>diffusionCoefficient</code><span aria-hidden="true"> · </span><code>transitionLaw</code><span aria-hidden="true"> · </span><code>gaussianSpread</code><span aria-hidden="true"> · </span><code>predictiveProbability</code><span aria-hidden="true"> · </span><code>molecularCount</code><span aria-hidden="true"> · </span><code>experimentalScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (7)</h3>
+            <p class="identifier-run"><code>molecularStatisticalOsmosis</code><span aria-hidden="true"> · </span><code>thermodynamicHydrodynamicBalance</code><span aria-hidden="true"> · </span><code>symmetricMesoscopicTransition</code><span aria-hidden="true"> · </span><code>pointSourceDiffusionSolution</code><span aria-hidden="true"> · </span><code>gaussianFrequencyPrediction</code><span aria-hidden="true"> · </span><code>coefficientEliminationExperiment</code><span aria-hidden="true"> · </span><code>conditionalEmpiricalAssessment</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="osmoticPressure">
+        <h3 data-route-field="identifier"><code>osmoticPressure</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>molecularStatisticalOsmosis</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDiluteSetup</code>, <code>supplyOsmoticCalculation</code>, <code>deriveOsmoticPressure</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>osmoticResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="diffusionCoefficient">
+        <h3 data-route-field="identifier"><code>diffusionCoefficient</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>thermodynamicHydrodynamicBalance</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>osmoticPressure</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateEquilibriumSetup</code>, <code>supplyCoefficientCalculation</code>, <code>deriveCoefficientRelation</code>, <code>deriveEquationOneFormula</code>, <code>deriveEquationTwoFormula</code>, <code>retainNontrivialEquilibriumGradient</code>, <code>deriveEquationEightFormula</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>coefficientResult</code>, <code>equationOneFormula</code>, <code>equationTwoFormula</code>, <code>equilibriumGradient</code>, <code>equationEightFormula</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="transitionLaw">
+        <h3 data-route-field="identifier"><code>transitionLaw</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>symmetricMesoscopicTransition</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMesoscopicSteps</code>, <code>supplyTransitionExpansion</code>, <code>deriveDiffusionEquation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>diffusionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="gaussianSpread">
+        <h3 data-route-field="identifier"><code>gaussianSpread</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>pointSourceDiffusionSolution</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>transitionLaw</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePointSource</code>, <code>supplyPointSourceSolution</code>, <code>deriveGaussianSpread</code>, <code>deriveRootTimeScaling</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>spreadResult</code>, <code>rootTimeScaling</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="predictiveProbability">
+        <h3 data-route-field="identifier"><code>predictiveProbability</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>gaussianFrequencyPrediction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>gaussianSpread</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>selectDistinctDisplacements</code>, <code>interpretFrequencyLawPredictively</code>, <code>supplyPositiveGaussianDensity</code>, <code>derivePredictiveDisplacementBranching</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>predictiveBranching</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="molecularCount">
+        <h3 data-route-field="identifier"><code>molecularCount</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>coefficientEliminationExperiment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>diffusionCoefficient</code>, <code>gaussianSpread</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>deriveMolecularCountFormula</code>, <code>supplyCountCalculation</code>, <code>deriveMolecularCount</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>molecularCountFormula</code>, <code>countResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="experimentalScope">
+        <h3 data-route-field="identifier"><code>experimentalScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conditionalEmpiricalAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>molecularCount</code>, <code>predictiveProbability</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScopeAssessment</code>, <code>retainQualifiedConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>qualifiedConclusion</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong> This edition translates
+      proposition-valued Lean content into expository physics prose while preserving
+      independent route beginnings, supplied calculations, controlled approximation,
+      predictive probability without ontic promotion, experimental
+      non-identification, and the final interpretive scope.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/EinsteinBrownian1905.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/EinsteinBrownian1905/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/EinsteinBrownian1905/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-dilute","label":"Setup: dilute suspension","terms":["dilute suspension","dilute regime","visible suspended particles"]},
+      {"target":"concept-osmosis","label":"Result: osmotic contrast","terms":["osmotic contrast","ideal osmotic pressure","molecular-statistical osmosis"]},
+      {"target":"concept-equilibrium","label":"Setup: dynamic equilibrium","terms":["dynamic equilibrium","equilibrium profile","stationary force balance"]},
+      {"target":"concept-stokes","label":"Transport: Stokes mobility","terms":["Stokes mobility","hydrodynamic drag"]},
+      {"target":"concept-einstein-relation","label":"Result: coefficient relation","terms":["Einstein coefficient relation","coefficient relation","Einstein relation"]},
+      {"target":"concept-steps","label":"Approximation: mesoscopic steps","terms":["mesoscopic step control","mesoscopic steps","controlled mesoscopic steps"]},
+      {"target":"concept-diffusion","label":"Result: diffusion equation","terms":["diffusion equation","step-variance rate","variance-rate result"]},
+      {"target":"concept-point-source","label":"Setup: point source","terms":["point-source problem","point-source initial condition","point-source condition"]},
+      {"target":"concept-gaussian","label":"Result: Gaussian spread","terms":["Gaussian spread","Gaussian displacement law","square-root law"]},
+      {"target":"concept-count","label":"Experiment: molecular count","terms":["molecular-count recovery","molecular count recoverable","recoverable molecular count"]},
+      {"target":"concept-brownian","label":"Open status: Brownian identity","terms":["open Brownian identification","identified with Brownian motion","Brownian identity unresolved"]},
+      {"target":"concept-conditional","label":"Interpretation: conditional conclusion","terms":["conditional empirical conclusion","qualified experimental conclusion","conditional experimental claim"]},
+      {"target":"concept-random-model","label":"Framework: random displacement","terms":["random-displacement model","random-displacement diffusion","random displacement model"]},
+      {"target":"concept-drag-model","label":"Framework: thermal drag","terms":["thermal-drag transport model","thermal-drag Brownian transport","thermal-drive and drag balance"]},
+      {"target":"eq-osmotic","label":"Equation 1: osmotic contrast","terms":["classical no-wall-force result","phase-integral evaluation"]},
+      {"target":"eq-coefficient","label":"Equation 2: coefficient relation","terms":["drift–diffusion balance","flux cancellation","unnumbered coefficient display","diffusion coefficient value"]},
+      {"target":"eq-transition","label":"Equation 3: transition law","terms":["controlled transition-law expansion","Taylor expansion"]},
+      {"target":"eq-spread","label":"Equation 4: spreading law","terms":["linear mean-square displacement","root-mean-square displacement"]},
+      {"target":"eq-molecular-count","label":"Equation 5: count elimination","terms":["coefficient elimination","displacement observation"]},
+      {"target":"eq-scope","label":"Equation 6: evidential scope","terms":["unique microscopic mechanism","experimental meaning"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Steane's 1996 multiple-particle interference and quantum error-correction paper.">
+  <title>Multiple Particle Interference and Quantum Error Correction — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 164</span></div>
+      <p class="kicker">Formal reconstruction · global parity interference, related classical codes, coset encoding, complementary-basis syndrome recovery, exact environmental decoupling, rate conjecture, stochastic reliability, and noisy-correction scope</p>
+      <h1>Multiple Particle Interference and Quantum Error Correction</h1>
+      <p class="subtitle">Exact recovery of arbitrary supported defections is proved inside the code model; code-family rates and long computation remain separately conjectural, conditional, and noise-model dependent</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> A. Steane</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Steane1996</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">An interference phase hidden from every proper particle subset is revealed by a full parity measurement and generalized by classical linear-code checks. Given related binary codes C+K, C, and C⊥ with the required two distances and nonoverlapping cosets, the code subspace has dual coset descriptions in complementary bases, encodes an arbitrary K-qubit logical state, and comes with parity-matrix encoding and syndrome procedures. A completely general defection on support correctable at both distances may be entangled with an environment. First-basis syndrome recovery corrects all logical cosets in parallel without revealing their superposition; complementary-basis recovery removes the residual entanglement. A final factorization returns the encoded computer to its initial state and disentangles it from both apparatuses and the environment. Rate analysis retains proved Hamming and classical Gilbert–Varshamov bounds, a conjecture about simultaneous related-code existence, an imported equal-distance proof, and a conditional quantum lower bound. Independent stochastic defections yield exponentially falling failure with polynomial resources only when correction itself is noiseless. Full noisy-channel capacity, noisy correction, and physical adequacy of the stochastic model remain unresolved.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">9 routes · 27 semantic claims · 27 sourced steps · 39 primary theorems · 11 coverage theorems · 2 imported-result steps · 1 author-expectation step · 4 controlled-approximation steps · 1 interpretive-inference step · 1 open-obligation step · 7 paper-local countermodels · 19 independently audited fidelity boundaries · 15 source-map audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>Steane first interprets multiple-particle interference as globally stored parity information: no proper subset reveals the phase, while a full measurement in the complementary basis exposes it through a parity check. The interpretation motivates classical coding language but is not itself a code-construction theorem. Theorem 5 begins independently from a related-code setup and constructs a quantum code whose basis-one states are cosets of one classical code and whose complementary-basis states are cosets of the dual. The same parity-check matrices specify physical encoding and syndrome extraction.</p>
+        <p>Theorem 6 treats a completely general supported defection, including environment entanglement. In the first basis, the encoded state is decomposed by defecting-qubit values, the environment response is independent of the logical coset, and a syndrome identifies the error without revealing the logical state. Recovery corrects every coset component in parallel but may leave residual entanglement. Rewriting that residual state uses equation Cij's signed finite syndrome sum through an explicit normalization bridge. The actual two-basis recovery operations then factor the entire logical superposition from a common environment vector. The final calculation supplies physical isometries and normalized input, from which the environment normalization and restored reduced density follow.</p>
+        <p>Exact supported-error recovery does not settle asymptotic code existence or noisy computation. Hamming upper bounds and classical existence bounds are established inputs. Simultaneous satisfaction by the required related codes remains a general conjecture, though an imported later clarification proves the equal-distance weakly self-dual case. The quantum lower-rate claim is conditional. Exponential reliability additionally assumes independent stochastic qubit defections and correction operations that introduce no further errors. Noise during correction and full noisy-channel capacity remain open.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every code relation, recovery dependency, rate formula, epistemic status, and reliability qualification below comes only from <code>Steane1996.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The Lean semantics retain the printed binary entropy, related-code dimension identity, two-distance Hamming upper bound, conjecture-qualified lower bound, equal-distance inverse-entropy window, and numerical estimates. Unproved coding and probability calculations remain explicit inputs; nonempty-premise steps rebuild their conclusions from checked claims.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#parity">2 · Global parity</a>
+      <a href="#code">3 · Coset code</a>
+      <a href="#recovery">4 · Two-basis recovery</a>
+      <a href="#rates">5 · Rates and existence</a>
+      <a href="#reliability">6 · Reliability and scope</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Parity interpretation and code construction are independent roots; recovery, rates, and reliability branch from the code</h2></div>
+        <p class="lead dropcap">The global-parity route explains interference in coding language. The code-construction route starts separately. From the constructed code, recovery proceeds through first-basis correction, complementary-basis reduction, and exact restoration. Rate analysis is a separate source-local assessment of related-code families rather than a consequence of a completed code certificate. Stochastic reliability depends on exact recovery and on three explicit controlled assumptions: a defection model, independent qubits, and noiseless correction. Qualified scope is an independent root. The final route joins the six terminal claims without upgrading any status.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node primary"><strong>1 · Global parity interpretation</strong><span>phase hidden from proper subsets · full parity reveals phase · multiple linear checks</span></div></div>
+            <div class="route-branch"><div class="route-node entropy"><strong>2 · Classical-coset quantum code</strong><span>related binary codes · two distances · dual basis descriptions · encoding and syndrome procedures</span></div><div class="route-arrow" aria-hidden="true">↓ recovery chain</div><div class="route-node mode"><strong>3 · First-basis recovery</strong><span>general supported error · environment-independent logical coset · private syndrome · parallel correction</span></div><div class="route-arrow" aria-hidden="true">↓</div><div class="route-node mode"><strong>4 · Complementary-basis reduction</strong><span>second syndrome · residual entanglement removed · arbitrary supported defection reduced</span></div><div class="route-arrow" aria-hidden="true">↓</div><div class="route-node primary"><strong>5 · Exact arbitrary recovery</strong><span>initial encoded state restored · computer independent of environment and both apparatuses</span></div><div class="route-arrow" aria-hidden="true">↓ model assumption</div><div class="route-node warning"><strong>7 · Stochastic reliability</strong><span>independent defects · noiseless correction · binomial estimate · exponential failure suppression · polynomial resources</span></div></div>
+            <div class="route-branch"><div class="route-node warning"><strong>6 · Rate and existence scope</strong><span>proved bounds · general simultaneous-code conjecture · equal-distance proof · conditional lower rate · noisy capacity open</span></div></div>
+          </div>
+          <div class="route-independent"><div class="route-node warning"><strong>8 · Qualified scope</strong><span>general conjecture retained · capacity open · noiseless correction assumed · noise during correction unanalyzed</span></div></div>
+          <div class="route-arrow" aria-hidden="true">six substantive outputs + scope ↓</div>
+          <div class="route-node primary"><strong>9 · Complete scoped result</strong><span>interference + code + exact recovery + rate assessment + conditional reliability + unresolved noisy-correction scope</span></div>
+          <figcaption id="route-caption">Figure 1. Nine source-mapped routes. Direct dependencies are minimal and transitive closure remains explicit: exact restoration inherits both recovery stages and the code, while reliability inherits the entire exact-recovery chain.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Statement</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Global parity as the content of interference</td><td><span class="status interpretation">interpretive inference</span></td><td>Does not construct an error-correcting code.</td></tr>
+          <tr><td>Coset code and two-basis recovery</td><td><span class="status paper-derivation">paper calculations</span></td><td>Exact for the declared correctable error family and support.</td></tr>
+          <tr><td>Environment disentanglement</td><td><span class="status deduction">exact checked composition</span></td><td>Derived from actual two-basis component equations and physical normalization, not assumed as a final output.</td></tr>
+          <tr><td>Hamming and classical existence bounds</td><td><span class="status deferred">imported result</span></td><td>Do not prove simultaneous existence of the related code pair.</td></tr>
+          <tr><td>General related-code existence</td><td><span class="status expectation">author conjecture</span></td><td>Equal-distance proof covers only the weakly self-dual special case.</td></tr>
+          <tr><td>Quantum lower-rate conclusion</td><td><span class="status approximation">conditional calculation</span></td><td>Depends on the simultaneous-code assumption.</td></tr>
+          <tr><td>Exponential long-computation reliability</td><td><span class="status approximation">stochastic model</span></td><td>Independent errors and noiseless correction are assumptions.</td></tr>
+          <tr><td>Noisy correction and full capacity</td><td><span class="status open">open obligations</span></td><td>Neither is analyzed or established by exact supported-error recovery.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="parity">
+        <div class="section-head"><span class="section-number">02</span><h2>Interference phase is stored globally and read through parity</h2></div>
+        <p class="lead">The selected n-particle interference state is considered in two mutually rotated single-qubit bases. No measurement of a proper subset reveals the phase. A full measurement in the second basis does reveal it, but only through the parity of all results.</p>
+
+        <div class="equation conclusion" id="eq-parity">
+          every proper subset: phase inaccessible,
+          <br>
+          full complementary-basis measurement: phase encoded in global parity,
+          <br>
+          one parity check → multiple classical linear-code checks.
+          <span class="condition"><code>global_parity_carries_interference_hidden_from_proper_subsets</code></span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The formal result conjoins the state setup, subset invisibility, full-parity visibility, a classical parity-check description, and its generalization to multiple checks. The step from this calculation to “multiple-particle interference is globally stored parity information” is explicitly interpretive. <code>parity_interference_does_not_itself_construct_an_error_correcting_code</code> blocks the stronger inference.</p>
+      </section>
+
+      <section id="code">
+        <div class="section-head"><span class="section-number">03</span><h2>Theorem 5 builds a quantum code from related classical cosets in two complementary bases</h2></div>
+        <p class="lead">The construction selects three binary linear codes: C+K, its Kth-order subcode C, and the dual C⊥. The first and dual codes have the two required minimum distances, and nonoverlapping cosets encode distinct logical alternatives. An arbitrary logical state is part of the setup.</p>
+
+        <div class="equation" id="eq-coset-code">
+          C ⊂ C+K,
+          &nbsp;&nbsp; C⊥ = dual(C),
+          <br>
+          quantum code = span of C+K cosets in basis 1
+          = span of C⊥ cosets in basis 2,
+          <br>
+          arbitrary logical state → encoded coset superposition.
+          <span class="condition"><code>EstablishedCosetCodeConstruction</code></span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>The supplied construction calculation also says that parity-check matrices specify the encoder and the two syndrome-extraction procedures. <code>theorem_five_constructs_coset_code_and_physical_correction_procedures</code> packages these data with the related-code hypotheses; it does not infer that suitable code pairs exist asymptotically in every parameter regime.</p>
+        <p><code>original_simplex_code_realizes_private_complementary_coset_recovery</code> retains the paper's actual simplex generator rows <code>0001111</code>, <code>0110011</code>, and <code>1010101</code>, together with its displayed parity rows <code>0111100</code>, <code>1011010</code>, and <code>1101001</code>. The two logical states occupy disjoint eight-word complementary cosets. Every computed single-error syndrome identifies its physical qubit without revealing the logical state, and syndrome-directed recovery restores every coset word. A first-plus-second-qubit error aliases the third-qubit syndrome and makes the one-error decoder return the opposite logical coset.</p>
+      </section>
+
+      <section id="recovery">
+        <div class="section-head"><span class="section-number">04</span><h2>Two private syndrome measurements restore any declared supported defection and decouple the environment</h2></div>
+        <p class="lead">The selected defection may be completely general and may entangle the encoded computer with an environment. Its support must lie in the correctable family for both code distances. “Arbitrary” therefore refers to the error action on that declared support, not to an error of unlimited weight.</p>
+
+        <h3>First basis: identify the error without reading the computation</h3>
+        <p>The encoded state is decomposed by the values of defecting qubits. The environment response is independent of the logical coset. A basis-one syndrome identifies the supported error, does not reveal the logical state, is recorded by its apparatus, and drives one recovery that corrects every coset component in parallel.</p>
+
+        <div class="equation" id="eq-first-basis">
+          syndrome 1 identifies the correctable error
+          but reveals no logical-state information,
+          <br>
+          recovery 1 corrects all logical cosets in parallel,
+          while residual environment entanglement may remain.
+          <span class="condition"><code>first_basis_correction_repairs_all_cosets_without_reading_logical_state</code></span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <h3>Complementary basis: remove the residual component</h3>
+        <p>The residual state is rewritten as basis-two error syndromes using the dual-code description. The second syndrome is likewise private, its apparatus records it, and the second recovery removes the residual entanglement and reduces the arbitrary supported defection.</p>
+
+        <div class="equation" id="eq-cij">
+          |Ci<sub>j</sub>⟩ =
+          Σ<sub>l=0</sub><sup>2<sup>x</sup>-1</sup>
+          |Ci / <sup>2</sup>S<sub>l</sub>⟩
+          (-1)<sup>wt(j · l)</sup>.
+          <span class="condition"><code>EquationCijCosetDecompositionFormulaAt</code> · finite syndrome range, Hamming-weight bound, nonempty coordinate domain, and complex amplitude equality retained</span>
+          <span class="eqno">(source Cij)</span>
+        </div>
+
+        <p>The displayed Cij equation retains the author's notation, which
+          explicitly suppresses overall normalization. It is not substituted
+          directly into a normalized-state equation. The typed
+          <code>NormalizedPrintedCosetCalibrationAt</code> relates the printed
+          amplitudes to the actual restricted code vectors, with the nonzero
+          scale and inverse Fourier factor retained.</p>
+
+        <div class="equation" id="eq-normalized-cij">
+          P_j |C_i&gt; = 2^(-x) sum_l (-1)^(wt(j and l)) Z_l |C_i&gt;.
+          <span class="condition">Normalized binary projection and phase actions;
+            <code>printed_cij_and_normalization_derive_coherent_expansion</code></span>
+        </div>
+
+        <div class="equation" id="eq-two-basis">
+          first-basis recovery
+          + complementary-basis syndrome and recovery
+          <br>
+          ⇒ arbitrary defection on the doubly correctable support is reduced.
+          <span class="condition"><code>second_basis_correction_retains_equation_cij</code> · <code>second_basis_correction_reduces_arbitrary_supported_defection</code></span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>The first and second correction equations and this calibrated
+          expansion derive a common environment factor for every complex
+          superposition. The final <code>ExactRestorationCalculation</code>
+          supplies only encoding/recovery isometries, norm-preserving local
+          noise, and normalized input. It does not supply restoration or
+          disentanglement as an assumption.</p>
+
+        <div class="equation conclusion" id="eq-exact-recovery">
+          R_2 R_1 D_E Enc(c) = Enc(c) tensor eta_E,
+          for every logical amplitude c,
+          <br>
+          ||eta_E||^2 = 1,
+          &nbsp; rho_recovered = rho_encoded.
+          <br>
+          The same eta_E contains both apparatuses and the environment,
+          independently of the logical state.
+          <span class="condition"><code>theorem_six_restores_computer_and_disentangles_environment</code></span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p><code>certified_two_basis_reduction_retains_cij_and_coherent_calculation</code>
+          exposes the source's algebraic predecessor.
+          <code>certified_exact_recovery_restores_density_and_decouples_environment</code>
+          retains the actual reduced density and normalized common environment.
+          Isometric basis-recording and relative-phase controls show why basis
+          densities and input-independent apparatus probabilities do not alone
+          establish this result.</p>
+
+        <h3>A derived corollary preserves an untouched reference</h3>
+        <p>The same two correction stages act on the encoded system for every
+          reference coefficient. A normalized joint input and the source's
+          common environment factor therefore determine the whole reference-code
+          density matrix, including its off-diagonal correlations.</p>
+        <div class="equation" id="eq-reference-recovery">
+          Σ<sub>r,l</sub>|a<sub>rl</sub>|<sup>2</sup> = 1;
+          &nbsp; |Ψ<sub>RQ</sub>&gt; = (I<sub>R</sub> ⊗ V)|Ψ<sub>RL</sub>&gt;.
+          <br>
+          (I<sub>R</sub> ⊗ R<sub>2</sub>R<sub>1</sub>D<sub>E</sub>V)|Ψ<sub>RL</sub>&gt;
+          = |Ψ<sub>RQ</sub>&gt; ⊗ |η<sub>A1A2E</sub>&gt;,
+          &nbsp; ||η<sub>A1A2E</sub>||<sup>2</sup> = 1.
+          <br>
+          ρ<sub>RQ</sub><sup>out</sup> = Tr<sub>A1A2E</sub>|output&gt;&lt;output|
+          = ρ<sub>RQ</sub><sup>in</sup>.
+          <br>
+          Separable(ρ<sub>RQ</sub><sup>out</sup>) ↔ Separable(ρ<sub>RQ</sub><sup>in</sup>).
+          <span class="condition">One fixed recovery and common environment; arbitrary finite reference; no reference-separability premise</span>
+        </div>
+        <span class="source-anchor"><code>source_component_calculation_restores_every_reference_input</code></span>
+        <p>A positive calibrated partial-transpose witness before recovery also
+          yields the shared entanglement result after recovery through
+          <code>source_component_calculation_preserves_reference_entanglement</code>.
+          This is a checked consequence of the original factorization, not a
+          claim that the paper used a partial-transpose test.</p>
+        <div class="equation" id="eq-reference-marginal-control">
+          B|b&gt; = |b&gt; ⊗ |b&gt;, b = 0,1, is an isometry.
+          <br>
+          ρ<sub>RQ</sub><sup>in</sup> = |Φ<sup>+</sup>&gt;&lt;Φ<sup>+</sup>|;
+          &nbsp; ρ<sub>RQ</sub><sup>out</sup>
+          = (|00&gt;&lt;00| + |11&gt;&lt;11|)/2.
+          <br>
+          ρ<sub>R</sub><sup>out</sup> = ρ<sub>R</sub><sup>in</sup> = I/2,
+          &nbsp; ρ<sub>Q</sub><sup>out</sup> = ρ<sub>Q</sub><sup>in</sup> = I/2.
+          <br>
+          The input is nonseparable; the output is separable.
+          <span class="condition">Basis densities and both local marginals agree, but the joint quantum state is not restored</span>
+        </div>
+        <span class="source-anchor"><code>basis_density_and_local_marginals_do_not_preserve_reference_entanglement</code></span>
+        <div class="equation" id="eq-noise-reference-separation">
+          ρ<sub>RQA</sub> = |Φ<sup>+</sup>&gt;&lt;Φ<sup>+</sup>| ⊗ |0&gt;&lt;0|<sub>A</sub>
+          is a normalized density matrix.
+          <br>
+          Tr<sub>A</sub>ρ<sub>RQA</sub> = |Φ<sup>+</sup>&gt;&lt;Φ<sup>+</sup>|,
+          &nbsp; not separable across R:Q.
+          <span class="condition">The auxiliary factor A is exactly decoupled while reference-code entanglement remains</span>
+        </div>
+        <span class="source-anchor"><code>environment_decoupling_does_not_erase_reference_entanglement</code></span>
+        <p>These two small diagnostic models distinguish the recovery claims.
+          They are not the paper's code construction and do not establish
+          correction at every unknown error location or noisy fault tolerance.</p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Source-sensitive coset and parity-check derivation</span><span class="status deduction">Lean checked without a terminal endpoint</span></div>
+          <p><code>steane_source_inputs_make_shared_recovery_route_applicable</code> executes the coset-code construction, supported defection, basis-one recovery, basis-two recovery, and exact restoration from the raw contracts. The source-sensitive theorem additionally proves <code>steaneRecoveryDerivationObtains</code> for the typed parity-check derivation. It preserves the residual entanglement after basis-one correction and requires the second basis plus the final factorization for complete disentanglement.</p>
+          <span class="source-anchor"><code>coset_parity_check_recovery_realizes_source_mechanistic_exact_recovery_explanation</code> · Theorems 5 and 6 in source order</span>
+        </div>
+
+        <p>The shared exact-recovery adapter preserves the code, arbitrary logical state, selected error family, both private syndromes, both recoveries, restoration, and environment independence. <code>theorem_six_exhibits_nonvacuous_shared_exact_recovery</code> establishes the output-led model-native proposition requiring those relations themselves, without importing rate or noisy-correction claims. <code>theorem_six_realizes_mechanistic_recovery_explanation</code> remains the compatibility projection for clients that already possess Theorem 6's terminal result. <code>steane_source_inputs_realize_mechanistic_recovery_explanation</code> retains the ordinary common mechanism directly from source inputs but deliberately forgets the typed derivation provenance. Grounding additionally consumes the direct coset-encoding and environment-coupled-defection setup exposed by Theorem 6, but none of its syndrome, correction, restoration, or disentanglement outputs.</p>
+      </section>
+
+      <section id="rates">
+        <div class="section-head"><span class="section-number">05</span><h2>Proved bounds, a general conjecture, a special-case proof, and a conditional rate are kept distinct</h2></div>
+        <p class="lead">The rate route is a source-local assessment of the related-code family. It imports a Hamming upper-rate bound and two classical Gilbert–Varshamov existence bounds. The paper then conjectures that the two existence conditions can be satisfied simultaneously by the related code pair.</p>
+
+        <table><caption class="table-caption">Rate and existence statements</caption><thead><tr><th>Statement</th><th>Formal status</th><th>Scope</th></tr></thead><tbody>
+          <tr><td>Hamming upper rate bound</td><td>Imported result</td><td>Two selected distances</td></tr>
+          <tr><td>Classical Gilbert–Varshamov existence bounds</td><td>Imported result</td><td>Each classical code separately</td></tr>
+          <tr><td>Simultaneous related-code existence</td><td>Author conjecture</td><td>General unequal-distance setting</td></tr>
+          <tr><td>Weakly self-dual equal-distance existence</td><td>Imported later proof</td><td>Calderbank–Shor special case</td></tr>
+          <tr><td>Quantum lower-rate/error-fraction conclusion</td><td>Controlled conditional calculation</td><td>Assumes simultaneous related-code existence</td></tr>
+          <tr><td>Full noisy-channel capacity</td><td>Not established</td><td>Explicitly outside the result</td></tr>
+        </tbody></table>
+
+        <div class="equation" id="eq-source-entropy-bounds">
+          H(x) = x log<sub>2</sub>(1/x)
+          + (1-x) log<sub>2</sub>(1/(1-x)),
+          &nbsp; k<sub>1</sub> + k<sub>2</sub> = n + K
+          <br>
+          K/n &le; 1 - H(d<sub>1</sub>/(2n)) - H(d<sub>2</sub>/(2n))
+          <br>
+          K/n &ge; 1 - H(d<sub>1</sub>/n) - H(d<sub>2</sub>/n)
+          &nbsp; only under the general related-code conjecture.
+          <span class="condition">Original equations (35), (38), (39), and (40)</span>
+        </div>
+
+        <div class="equation" id="eq-source-inverse-entropy-window">
+          d<sub>1</sub> = d<sub>2</sub> = d,
+          &nbsp; H(d/n) &ge; (1-K/n)/2 &ge; H(d/(2n))
+          <br>
+          H<sup>-1</sup>(1/2) &le; d/n &le; 2H<sup>-1</sup>(1/2),
+          &nbsp; H<sup>-1</sup>(1/2) &asymp; 0.110028,
+          &nbsp; d/n &lt; 0.22006.
+          <span class="condition">Original equations (41)-(42), equal-distance proof, and n much greater than K</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-rate-scope">
+          established classical bounds
+          + conjectured simultaneous dual-code existence
+          + proved equal-distance special case
+          <br>
+          ⇒ conditional quantum lower-rate conclusion,
+          <br>
+          not a full noisy-channel capacity theorem.
+          <span class="condition"><code>rate_analysis_retains_conjecture_and_equal_distance_proof_separately</code></span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p><code>equal_distance_existence_does_not_logically_discharge_general_conjecture</code> prevents the special case from being silently promoted to the general code-pair theorem.</p>
+      </section>
+
+      <section id="reliability">
+        <div class="section-head"><span class="section-number">06</span><h2>Exponential reliability is conditional on independent errors and noiseless correction</h2></div>
+        <p class="lead">The stochastic model assigns each qubit a probability p of defecting during an interval, separately assumes independence between qubits, and separately assumes that both recovery operations introduce no additional defection. These are three controlled model premises, not consequences of exact recovery.</p>
+
+        <div class="equation conclusion" id="eq-reliability">
+          independent per-qubit defections
+          + correctable distance greater than mean errors
+          + correction introduces no additional error
+          <br>
+          ⇒ binomial correctable-probability estimate
+          ⇒ failure probability falls exponentially,
+          <br>
+          while resources grow polynomially
+          ⇒ reliable computation within the assumed model.
+          <span class="condition"><code>stochastic_independent_errors_give_conditional_exponential_reliability</code></span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>The qualified scope retains four statements together: the general simultaneous-code conjecture, failure to establish full noisy-channel capacity, the noiseless-correction premise, and failure to analyze noise during correction. <code>exact_recovery_under_noiseless_correction_does_not_analyze_noisy_recovery</code> blocks the obvious shortcut.</p>
+
+        <div class="equation conclusion" id="eq-complete">
+          parity interpretation + constructed code + exact supported recovery
+          + scoped rates + model-conditional reliability + noisy-correction limits
+          <br>
+          ⇒ complete scoped paper result.
+          <span class="condition"><code>interference_recovery_rate_model_and_scope_assemble_complete_result</code></span>
+          <span class="eqno">(8)</span>
+        </div>
+      </section>
+
+      <section id="concept-guide">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Highlighted concepts in the article link to these paper-local meanings.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-parity" data-concept-definition><h3>Global parity interference</h3><p>An interference phase inaccessible to every proper subset but revealed by the parity of a full complementary-basis measurement.</p><span class="source-anchor"><code>EstablishedParityInterpretation</code></span></article>
+          <article class="concept-entry" id="concept-code" data-concept-definition><h3>Related-code coset encoding</h3><p>A quantum code spanned by cosets in basis one and dual-code cosets in basis two, with parity matrices specifying encoding and syndromes.</p><span class="source-anchor"><code>EstablishedCosetCodeConstruction</code></span></article>
+          <article class="concept-entry" id="concept-support" data-concept-definition><h3>Declared supported defection</h3><p>A general environment-coupled error belonging to the selected family whose support is correctable at both code distances.</p><span class="source-anchor"><code>DeclaredSupportedDefection</code></span></article>
+          <article class="concept-entry" id="concept-private" data-concept-definition><h3>Private syndrome recovery</h3><p>A syndrome that identifies a correctable error without revealing the logical state, followed by parallel correction of all cosets.</p><span class="source-anchor"><code>EstablishedBasisOneRecovery</code></span></article>
+          <article class="concept-entry" id="concept-complementary" data-concept-definition><h3>Complementary-basis reduction</h3><p>The second syndrome and recovery remove the residual error component left after basis-one correction.</p><span class="source-anchor"><code>EstablishedTwoBasisDefectionReduction</code></span></article>
+          <article class="concept-entry" id="concept-exact" data-concept-definition><h3>Exact supported-error recovery</h3><p>Restoration of the initial encoded state and complete independence from the environment and both measuring apparatuses.</p><span class="source-anchor"><code>EstablishedExactArbitraryDefectionRecovery</code></span></article>
+          <article class="concept-entry" id="concept-conjecture" data-concept-definition><h3>Simultaneous-code conjecture</h3><p>The author expectation that the two classical existence conditions can be met simultaneously by the required related code pair.</p><span class="source-anchor"><code>simultaneousDualCodeExistenceConjecturedAt</code></span></article>
+          <article class="concept-entry" id="concept-equal" data-concept-definition><h3>Equal-distance special case</h3><p>The imported Calderbank–Shor proof for weakly self-dual equal-distance codes, kept separate from the general conjecture.</p><span class="source-anchor"><code>equalDistanceWeaklySelfDualExistenceProvedAt</code></span></article>
+          <article class="concept-entry" id="concept-reliability" data-concept-definition><h3>Model-conditional reliability</h3><p>Exponential failure suppression with polynomial resource growth under independent stochastic errors and noiseless correction.</p><span class="source-anchor"><code>EstablishedModelConditionalReliability</code></span></article>
+          <article class="concept-entry" id="concept-noisy" data-concept-definition><h3>Noisy-correction scope</h3><p>The explicit boundary that correction-induced noise and full noisy-channel capacity are not analyzed or established.</p><span class="source-anchor"><code>QualifiedScope</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory/model grounding</h3><p>The direct encoded-state and declared-defection setup plus separate bridges connecting the shared model to the selected theory and encoded-computer world; no recovery output is assumed.</p><span class="source-anchor"><code>SelectedExactRecoverySetup</code> · <code>TheoryModelGroundingAt</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route, claim, step, theorem, and non-implication inventory</h2></div>
+        <p>The source map declares nine routes, twenty-seven claims, and twenty-seven sourced steps. Coverage interprets every atom, reconstructs each result from exact checked premises, and certifies every direct and transitive route dependency from twenty-three raw paper-local inputs.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route and kind</th><th>Direct dependencies</th><th>Output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td><code>parityInterpretation</code><br><code>globalParityMultipleInterference</code></td><td>—</td><td>Established parity interpretation</td><td>Calculation + interpretive inference</td></tr>
+          <tr><td><code>codeConstruction</code><br><code>classicalCosetQuantumEncoding</code></td><td>—</td><td>Established coset code</td><td>Physical setup + paper derivation</td></tr>
+          <tr><td><code>basisOneRecovery</code><br><code>firstBasisParallelSyndromeRecovery</code></td><td>Code</td><td>Established first-basis recovery</td><td>Exact paper calculation</td></tr>
+          <tr><td><code>twoBasisReduction</code><br><code>complementaryBasisErrorReduction</code></td><td>First basis</td><td>Established two-basis reduction</td><td>Exact paper calculation</td></tr>
+          <tr><td><code>exactArbitraryRecovery</code><br><code>arbitraryDefectionEnvironmentalDecoupling</code></td><td>Two-basis reduction</td><td>Established exact recovery</td><td>Exact factorization calculation</td></tr>
+          <tr><td><code>rateBoundsAndExistence</code><br><code>provedConjecturalAndConditionalRateAssessment</code></td><td>—</td><td>Complete rate scope</td><td>Imported + conjectural + conditional</td></tr>
+          <tr><td><code>stochasticReliability</code><br><code>stochasticIndependentErrorReliability</code></td><td>Exact recovery</td><td>Model-conditional reliability</td><td>Controlled model + paper calculation</td></tr>
+          <tr><td><code>qualifiedScope</code><br><code>noisyCorrectionAndCapacityScope</code></td><td>—</td><td>Noisy-correction and capacity boundary</td><td>Open obligation</td></tr>
+          <tr><td><code>completeScopedResult</code><br><code>completePaperAssessment</code></td><td>Parity; code; exact; rate; reliability; scope</td><td>Complete scoped result</td><td>Paper assembly preserving status</td></tr>
+        </tbody></table>
+
+        <details><summary>Parity · <code>parity_interpretation_route_is_semantically_realized</code></summary><div><code>stateInterferenceSetup</code>, <code>calculateParityInterference</code>, and <code>deriveParityInterpretation</code>.</div></details>
+        <details><summary>Code · <code>code_construction_route_is_semantically_realized</code></summary><div><code>stateCodeConstruction</code>, <code>calculateCosetCode</code>, and <code>deriveCosetCode</code>.</div></details>
+        <details><summary>First basis · <code>basis_one_recovery_route_is_semantically_realized</code></summary><div><code>stateSupportedDefection</code>, <code>calculateBasisOneRecovery</code>, and <code>deriveBasisOneRecovery</code>.</div></details>
+        <details><summary>Two bases · <code>two_basis_reduction_route_is_semantically_realized</code></summary><div><code>calculateBasisTwoRecovery</code> and <code>deriveTwoBasisReduction</code>.</div></details>
+        <details><summary>Exact restoration · <code>exact_arbitrary_recovery_route_is_semantically_realized</code></summary><div><code>calculateExactRestoration</code> and <code>deriveExactRecovery</code>.</div></details>
+        <details><summary>Rates · <code>rate_bounds_and_existence_route_is_semantically_realized</code></summary><div><code>calculateClassicalBounds</code>, <code>retainBinaryEntropyHammingFormula</code>, <code>retainGeneralExistenceConjecture</code>, <code>importEqualDistanceProof</code>, <code>calculateEqualDistanceEntropyWindow</code>, <code>deriveConditionalQuantumRate</code>, and <code>assembleRateScope</code>; the conditional lower calculation consumes the general conjecture, while the equal-distance window does not.</div></details>
+        <details><summary>Reliability · <code>stochastic_reliability_route_is_semantically_realized</code></summary><div><code>stateStochasticModel</code>, <code>stateIndependentDefection</code>, <code>stateNoiselessCorrection</code>, <code>calculateStochasticReliability</code>, and <code>deriveModelConditionalReliability</code>.</div></details>
+        <details><summary>Scope · <code>qualified_scope_route_is_semantically_realized</code></summary><div><code>retainQualifiedScope</code>.</div></details>
+        <details><summary>Complete result · <code>complete_scoped_result_route_is_semantically_realized</code></summary><div><code>assembleCompleteResult</code>.</div></details>
+
+        <h3>All twenty-seven source-mapped claims and steps</h3>
+        <table><thead><tr><th>Claim / atom</th><th>Source step</th><th>Meaning</th><th>Role · justification</th></tr></thead><tbody>
+          <tr><td><code>interferenceSetup</code> / <code>interferenceSetup</code></td><td><code>stateInterferenceSetup</code></td><td>Selected interference state and two bases</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>parityCalculation</code> / <code>parityInterferenceCalculation</code></td><td><code>calculateParityInterference</code></td><td>Subset invisibility and full parity visibility</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>parityResult</code> / <code>establishedParityInterpretation</code></td><td><code>deriveParityInterpretation</code></td><td>Interference as global classical-code parity</td><td>Main · interpretive inference</td></tr>
+          <tr><td><code>codeSetup</code> / <code>codeConstructionSetup</code></td><td><code>stateCodeConstruction</code></td><td>Related codes, duality, distances, cosets, logical state</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>codeCalculation</code> / <code>cosetCodeCalculation</code></td><td><code>calculateCosetCode</code></td><td>Two-basis coset code and procedures</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>codeResult</code> / <code>establishedCosetCode</code></td><td><code>deriveCosetCode</code></td><td>Established K-qubit encoding</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>supportedDefection</code> / <code>declaredSupportedDefection</code></td><td><code>stateSupportedDefection</code></td><td>General environment-coupled error on doubly correctable support</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>basisOneCalculation</code> / <code>basisOneRecoveryCalculation</code></td><td><code>calculateBasisOneRecovery</code></td><td>Private syndrome and parallel coset correction</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>basisOneResult</code> / <code>establishedBasisOneRecovery</code></td><td><code>deriveBasisOneRecovery</code></td><td>First-basis recovery with residual entanglement retained</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>basisTwoCalculation</code> / <code>basisTwoRecoveryCalculation</code></td><td><code>calculateBasisTwoRecovery</code></td><td>Equation Cij, complementary syndrome, and recovery</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>basisTwoResult</code> / <code>establishedTwoBasisReduction</code></td><td><code>deriveTwoBasisReduction</code></td><td>Arbitrary supported defection reduced</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>restorationCalculation</code> / <code>exactRestorationCalculation</code></td><td><code>calculateExactRestoration</code></td><td>Physical recovery isometries and coupling/input normalization</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>exactResult</code> / <code>establishedExactRecovery</code></td><td><code>deriveExactRecovery</code></td><td>Computer restored and environment disentangled</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>establishedClassicalBounds</code> / <code>hammingAndClassicalExistenceBounds</code></td><td><code>calculateClassicalBounds</code></td><td>Hamming and separate classical existence bounds</td><td>Intermediate · imported result</td></tr>
+          <tr><td><code>entropyHammingFormula</code> / <code>binaryEntropyHammingRateFormula</code></td><td><code>retainBinaryEntropyHammingFormula</code></td><td>Printed entropy, code dimensions, rate, and two-distance Hamming upper formula</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>generalExistenceConjecture</code> / <code>simultaneousDualExistenceConjecture</code></td><td><code>retainGeneralExistenceConjecture</code></td><td>Simultaneous related-code existence</td><td>Intermediate · author expectation</td></tr>
+          <tr><td><code>equalDistanceProof</code> / <code>equalDistanceExistenceProof</code></td><td><code>importEqualDistanceProof</code></td><td>Weakly self-dual equal-distance special case</td><td>Intermediate · imported result</td></tr>
+          <tr><td><code>equalDistanceEntropyWindow</code> / <code>equalDistanceInverseEntropyWindowFormula</code></td><td><code>calculateEqualDistanceEntropyWindow</code></td><td>Equal-distance inverse-entropy interval and printed numerical bounds</td><td>Intermediate · imported proof and paper calculation</td></tr>
+          <tr><td><code>conditionalRate</code> / <code>conditionalQuantumRateConclusion</code></td><td><code>deriveConditionalQuantumRate</code></td><td>Conditional quantum lower rate and error fraction</td><td>Main · controlled approximation</td></tr>
+          <tr><td><code>rateScope</code> / <code>completeRateScope</code></td><td><code>assembleRateScope</code></td><td>Complete proved/conjectural/conditional rate assessment</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>stochasticModel</code> / <code>stochasticDefectionAssumption</code></td><td><code>stateStochasticModel</code></td><td>Stochastic per-qubit defection model</td><td>Setup · controlled approximation</td></tr>
+          <tr><td><code>independentDefection</code> / <code>independentDefectionAssumption</code></td><td><code>stateIndependentDefection</code></td><td>Defections on different qubits are independent</td><td>Setup · controlled approximation</td></tr>
+          <tr><td><code>noiselessCorrection</code> / <code>noiselessCorrectionAssumption</code></td><td><code>stateNoiselessCorrection</code></td><td>Recovery introduces no additional defection</td><td>Setup · controlled approximation</td></tr>
+          <tr><td><code>stochasticCalculation</code> / <code>stochasticReliabilityCalculation</code></td><td><code>calculateStochasticReliability</code></td><td>Binomial and large-number reliability estimate</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>reliabilityResult</code> / <code>establishedModelConditionalReliability</code></td><td><code>deriveModelConditionalReliability</code></td><td>Exponential stabilization with polynomial resources in model</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>scope</code> / <code>qualifiedScope</code></td><td><code>retainQualifiedScope</code></td><td>Noisy correction, capacity, and model adequacy unresolved</td><td>Intermediate · open obligation</td></tr>
+          <tr><td><code>completeResult</code> / <code>completeScopedResult</code></td><td><code>assembleCompleteResult</code></td><td>Complete scoped paper assessment</td><td>Main · paper derivation</td></tr>
+        </tbody></table>
+
+        <h3>Primary semantic theorems (39)</h3>
+        <p><strong>Paper-local deductions.</strong> <code>global_parity_carries_interference_hidden_from_proper_subsets</code>, <code>theorem_five_constructs_coset_code_and_physical_correction_procedures</code>, <code>first_basis_correction_repairs_all_cosets_without_reading_logical_state</code>, <code>second_basis_correction_reduces_arbitrary_supported_defection</code>, <code>second_basis_correction_retains_equation_cij</code>, <code>theorem_six_restores_computer_and_disentangles_environment</code>, <code>rate_analysis_retains_conjecture_and_equal_distance_proof_separately</code>, <code>stochastic_independent_errors_give_conditional_exponential_reliability</code>, and <code>interference_recovery_rate_model_and_scope_assemble_complete_result</code>.</p>
+
+        <p><strong>Shared exact-recovery semantics and grounding.</strong> <code>exact_recovery_model_retains_paper_semantics</code>, <code>established_exact_recovery_exposes_selected_setup</code>, <code>paper_inputs_make_shared_selected_recovery_setup</code>, <code>steane_source_inputs_make_shared_recovery_route_applicable</code>, <code>theorem_six_realizes_shared_exact_recovery</code>, <code>theorem_six_exhibits_nonvacuous_shared_exact_recovery</code>, <code>theorem_six_realizes_mechanistic_recovery_explanation</code>, <code>steane_source_inputs_realize_mechanistic_recovery_explanation</code>, <code>coset_parity_check_recovery_realizes_source_mechanistic_exact_recovery_explanation</code>, <code>recovery_model_inputs_establish_shared_grounding</code>, <code>theorem_six_establishes_grounded_shared_recovery</code>, and <code>grounded_steane_recovery_transfers_every_shared_claim</code>.</p>
+
+        <p><strong>Paper-local countermodels and independent fidelity boundaries.</strong> <code>parity_interference_does_not_itself_construct_an_error_correcting_code</code>, <code>equal_distance_existence_does_not_logically_discharge_general_conjecture</code>, <code>named_quantum_rate_does_not_supply_hamming_entropy_formula</code>, <code>conditional_entropy_window_does_not_prove_general_code_existence</code>, <code>entropy_rate_window_does_not_establish_noisy_channel_capacity</code>, <code>exact_recovery_under_noiseless_correction_does_not_analyze_noisy_recovery</code>, and <code>named_complementary_basis_reduction_does_not_supply_equation_cij</code>.</p>
+
+        <p>The witnesses retain a three-particle full-parity check with zero proper-subset phase signals and no constructed code, the proved distance-three equal-distance family with an unproved distinct-distance pair, a named quantum rate inconsistent with its printed entropy formula, a conjectural rate window with no proved general code pair, a rate interval with no established noisy-channel capacity, one supported defection corrected in both bases with zero residual entanglement and no noisy-correction trial, and the two-term signed syndrome sum for one defecting qubit with an inconsistent coset amplitude. Additional independent boundaries reject Boolean parity certificates without the printed matrix, privacy flags without a real syndrome record, unsupported two-error recovery, and mixed complementary logical cosets. No proposition pair or Unit truth table replaces these distinctions.</p>
+
+        <h3>Coverage and inherited-status audits</h3>
+        <p><code>every_source_claim_has_semantics</code> covers all twenty-seven claims. The nine route certificates are <code>parity_interpretation_route_is_semantically_realized</code>, <code>code_construction_route_is_semantically_realized</code>, <code>basis_one_recovery_route_is_semantically_realized</code>, <code>two_basis_reduction_route_is_semantically_realized</code>, <code>exact_arbitrary_recovery_route_is_semantically_realized</code>, <code>rate_bounds_and_existence_route_is_semantically_realized</code>, <code>stochastic_reliability_route_is_semantically_realized</code>, <code>qualified_scope_route_is_semantically_realized</code>, and <code>complete_scoped_result_route_is_semantically_realized</code>. <code>all_routes_are_semantically_realizable</code> constructs all nine certificates from twenty-three raw inputs; <code>route_semantic_realization_is_exhaustive</code> remains its compatibility alias.</p>
+
+        <p>The source-structure checks are <code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, <code>local_input_steps_are_premise_free</code>, <code>calculation_contract_steps_are_premise_free</code>, <code>result_steps_apply_exact_semantic_inputs</code>, <code>routes_expose_only_terminal_outputs</code>, and <code>dependent_routes_consume_certified_predecessor_outputs</code>. The three status audits are <code>rate_scope_retains_general_conjecture_and_imported_equal_case</code>, <code>reliability_retains_stochastic_model_status</code>, and <code>complete_result_retains_noisy_correction_open_obligation</code>.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p>The final result contains an exact theorem for arbitrary defections only inside the declared correctable support. It does not derive the code from parity interpretation, prove the general simultaneous-code conjecture from the equal-distance case, infer unconditional asymptotic rates, analyze correction-induced noise, or establish full noisy-channel capacity. Each tempting shortcut is either structurally absent or formally countermodeled.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>A. Steane, <em>Multiple Particle Interference and Quantum Error Correction</em>, <em>Proceedings of the Royal Society of London A</em> 452 (1996), 2551–2577, <code>quant-ph/9601029v3</code>.</p>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (39)</h3><p class="identifier-run"><code>upper_and_lower_bounds_imply_equal_distance_entropy_inequality</code>, <code>named_quantum_rate_does_not_supply_hamming_entropy_formula</code>, <code>conditional_entropy_window_does_not_prove_general_code_existence</code>, <code>entropy_rate_window_does_not_establish_noisy_channel_capacity</code>, <code>algebraic_recovery_and_physical_normalization_give_coherent_recovery</code>, <code>source_component_calculation_restores_every_reference_input</code>, <code>source_component_calculation_preserves_reference_entanglement</code>, <code>source_component_calculation_retains_nonseparable_reference_state</code>, <code>coherent_recovery_derives_source_restoration_outputs</code>, <code>global_parity_carries_interference_hidden_from_proper_subsets</code>, <code>theorem_five_constructs_coset_code_and_physical_correction_procedures</code>, <code>first_basis_correction_repairs_all_cosets_without_reading_logical_state</code>, <code>printed_cij_and_normalization_derive_coherent_expansion</code>, <code>source_coset_inputs_give_coherent_algebraic_recovery</code>, <code>second_basis_correction_reduces_arbitrary_supported_defection</code>, <code>second_basis_correction_retains_equation_cij</code>, <code>established_exact_recovery_exposes_selected_setup</code>, <code>theorem_six_restores_computer_and_disentangles_environment</code>, <code>exact_recovery_retains_operator_level_coherent_recovery</code>, <code>rate_analysis_retains_conjecture_and_equal_distance_proof_separately</code>, <code>stochastic_independent_errors_give_conditional_exponential_reliability</code>, <code>interference_recovery_rate_model_and_scope_assemble_complete_result</code>, <code>exact_recovery_model_retains_paper_semantics</code>, <code>paper_inputs_make_shared_selected_recovery_setup</code>, <code>steane_source_inputs_make_shared_recovery_route_applicable</code>, <code>steane_source_inputs_realize_mechanistic_recovery_explanation</code>, <code>coset_parity_check_recovery_realizes_source_mechanistic_exact_recovery_explanation</code>, <code>coset_recovery_and_independent_no_cloning_realize_source_sensitive_compatibility</code>, <code>theorem_six_realizes_shared_exact_recovery</code>, <code>theorem_six_exhibits_nonvacuous_shared_exact_recovery</code>, <code>theorem_six_realizes_mechanistic_recovery_explanation</code>, <code>recovery_model_inputs_establish_shared_grounding</code>, <code>theorem_six_establishes_grounded_shared_recovery</code>, <code>grounded_steane_recovery_transfers_every_shared_claim</code>, <code>original_simplex_code_realizes_private_complementary_coset_recovery</code>, <code>parity_interference_does_not_itself_construct_an_error_correcting_code</code>, <code>equal_distance_existence_does_not_logically_discharge_general_conjecture</code>, <code>exact_recovery_under_noiseless_correction_does_not_analyze_noisy_recovery</code>, <code>named_complementary_basis_reduction_does_not_supply_equation_cij</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (11)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>parity_interpretation_route_is_semantically_realized</code>, <code>code_construction_route_is_semantically_realized</code>, <code>basis_one_recovery_route_is_semantically_realized</code>, <code>two_basis_reduction_route_is_semantically_realized</code>, <code>exact_arbitrary_recovery_route_is_semantically_realized</code>, <code>rate_bounds_and_existence_route_is_semantically_realized</code>, <code>stochastic_reliability_route_is_semantically_realized</code>, <code>qualified_scope_route_is_semantically_realized</code>, <code>complete_scoped_result_route_is_semantically_realized</code>, <code>all_routes_are_semantically_realizable</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (15)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, <code>local_input_steps_are_premise_free</code>, <code>calculation_contract_steps_are_premise_free</code>, <code>result_steps_apply_exact_semantic_inputs</code>, <code>routes_expose_only_terminal_outputs</code>, <code>dependent_routes_consume_certified_predecessor_outputs</code>, <code>rate_scope_retains_general_conjecture_and_imported_equal_case</code>, <code>conditional_rate_depends_on_explicit_general_existence_conjecture</code>, <code>equal_distance_window_depends_on_proof_not_general_conjecture</code>, <code>reliability_retains_stochastic_model_status</code>, <code>complete_result_retains_noisy_correction_open_obligation</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (27)</h3><p class="identifier-run"><code>interferenceSetup</code>, <code>parityInterferenceCalculation</code>, <code>establishedParityInterpretation</code>, <code>codeConstructionSetup</code>, <code>cosetCodeCalculation</code>, <code>establishedCosetCode</code>, <code>declaredSupportedDefection</code>, <code>basisOneRecoveryCalculation</code>, <code>establishedBasisOneRecovery</code>, <code>basisTwoRecoveryCalculation</code>, <code>establishedTwoBasisReduction</code>, <code>exactRestorationCalculation</code>, <code>establishedExactRecovery</code>, <code>hammingAndClassicalExistenceBounds</code>, <code>binaryEntropyHammingRateFormula</code>, <code>simultaneousDualExistenceConjecture</code>, <code>equalDistanceExistenceProof</code>, <code>equalDistanceInverseEntropyWindowFormula</code>, <code>conditionalQuantumRateConclusion</code>, <code>completeRateScope</code>, <code>stochasticDefectionAssumption</code>, <code>independentDefectionAssumption</code>, <code>noiselessCorrectionAssumption</code>, <code>stochasticReliabilityCalculation</code>, <code>establishedModelConditionalReliability</code>, <code>qualifiedScope</code>, <code>completeScopedResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (27)</h3><p class="identifier-run"><code>interferenceSetup</code>, <code>parityCalculation</code>, <code>parityResult</code>, <code>codeSetup</code>, <code>codeCalculation</code>, <code>codeResult</code>, <code>supportedDefection</code>, <code>basisOneCalculation</code>, <code>basisOneResult</code>, <code>basisTwoCalculation</code>, <code>basisTwoResult</code>, <code>restorationCalculation</code>, <code>exactResult</code>, <code>establishedClassicalBounds</code>, <code>entropyHammingFormula</code>, <code>generalExistenceConjecture</code>, <code>equalDistanceProof</code>, <code>equalDistanceEntropyWindow</code>, <code>conditionalRate</code>, <code>rateScope</code>, <code>stochasticModel</code>, <code>independentDefection</code>, <code>noiselessCorrection</code>, <code>stochasticCalculation</code>, <code>reliabilityResult</code>, <code>scope</code>, <code>completeResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (27)</h3><p class="identifier-run"><code>stateInterferenceSetup</code>, <code>calculateParityInterference</code>, <code>deriveParityInterpretation</code>, <code>stateCodeConstruction</code>, <code>calculateCosetCode</code>, <code>deriveCosetCode</code>, <code>stateSupportedDefection</code>, <code>calculateBasisOneRecovery</code>, <code>deriveBasisOneRecovery</code>, <code>calculateBasisTwoRecovery</code>, <code>deriveTwoBasisReduction</code>, <code>calculateExactRestoration</code>, <code>deriveExactRecovery</code>, <code>calculateClassicalBounds</code>, <code>retainBinaryEntropyHammingFormula</code>, <code>retainGeneralExistenceConjecture</code>, <code>importEqualDistanceProof</code>, <code>calculateEqualDistanceEntropyWindow</code>, <code>deriveConditionalQuantumRate</code>, <code>assembleRateScope</code>, <code>stateStochasticModel</code>, <code>stateIndependentDefection</code>, <code>stateNoiselessCorrection</code>, <code>calculateStochasticReliability</code>, <code>deriveModelConditionalReliability</code>, <code>retainQualifiedScope</code>, <code>assembleCompleteResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (9)</h3><p class="identifier-run"><code>parityInterpretation</code>, <code>codeConstruction</code>, <code>basisOneRecovery</code>, <code>twoBasisReduction</code>, <code>exactArbitraryRecovery</code>, <code>rateBoundsAndExistence</code>, <code>stochasticReliability</code>, <code>qualifiedScope</code>, <code>completeScopedResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (9)</h3><p class="identifier-run"><code>globalParityMultipleInterference</code>, <code>classicalCosetQuantumEncoding</code>, <code>firstBasisParallelSyndromeRecovery</code>, <code>complementaryBasisErrorReduction</code>, <code>arbitraryDefectionEnvironmentalDecoupling</code>, <code>provedConjecturalAndConditionalRateAssessment</code>, <code>stochasticIndependentErrorReliability</code>, <code>noisyCorrectionAndCapacityScope</code>, <code>completePaperAssessment</code></p></div>
+      </section>
+    </section>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="parityInterpretation">
+        <h3 data-route-field="identifier"><code>parityInterpretation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>globalParityMultipleInterference</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateInterferenceSetup</code>, <code>calculateParityInterference</code>, <code>deriveParityInterpretation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>parityResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="codeConstruction">
+        <h3 data-route-field="identifier"><code>codeConstruction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>classicalCosetQuantumEncoding</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCodeConstruction</code>, <code>calculateCosetCode</code>, <code>deriveCosetCode</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>codeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="basisOneRecovery">
+        <h3 data-route-field="identifier"><code>basisOneRecovery</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>firstBasisParallelSyndromeRecovery</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>codeConstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSupportedDefection</code>, <code>calculateBasisOneRecovery</code>, <code>deriveBasisOneRecovery</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>basisOneResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="twoBasisReduction">
+        <h3 data-route-field="identifier"><code>twoBasisReduction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>complementaryBasisErrorReduction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>basisOneRecovery</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateBasisTwoRecovery</code>, <code>deriveTwoBasisReduction</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>basisTwoResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="exactArbitraryRecovery">
+        <h3 data-route-field="identifier"><code>exactArbitraryRecovery</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>arbitraryDefectionEnvironmentalDecoupling</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>twoBasisReduction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateExactRestoration</code>, <code>deriveExactRecovery</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>exactResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="rateBoundsAndExistence">
+        <h3 data-route-field="identifier"><code>rateBoundsAndExistence</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>provedConjecturalAndConditionalRateAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateClassicalBounds</code>, <code>retainBinaryEntropyHammingFormula</code>, <code>retainGeneralExistenceConjecture</code>, <code>importEqualDistanceProof</code>, <code>calculateEqualDistanceEntropyWindow</code>, <code>deriveConditionalQuantumRate</code>, <code>assembleRateScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>rateScope</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="stochasticReliability">
+        <h3 data-route-field="identifier"><code>stochasticReliability</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>stochasticIndependentErrorReliability</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>exactArbitraryRecovery</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateStochasticModel</code>, <code>stateIndependentDefection</code>, <code>stateNoiselessCorrection</code>, <code>calculateStochasticReliability</code>, <code>deriveModelConditionalReliability</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>reliabilityResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="qualifiedScope">
+        <h3 data-route-field="identifier"><code>qualifiedScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>noisyCorrectionAndCapacityScope</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>retainQualifiedScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scope</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeScopedResult">
+        <h3 data-route-field="identifier"><code>completeScopedResult</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>parityInterpretation</code>, <code>codeConstruction</code>, <code>exactArbitraryRecovery</code>, <code>rateBoundsAndExistence</code>, <code>stochasticReliability</code>, <code>qualifiedScope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition preserves nine routes, twenty-seven claims and steps, global parity interpretation, Theorem 5 code construction, the complete two-basis Theorem 6 recovery, source-faithful entropy bounds, separate rate conjecture and special-case proof, controlled stochastic reliability, noisy-correction scope, setup-bounded shared exact-recovery grounding, and independently audited fidelity boundaries.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Steane1996.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Steane1996/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Steane1996/Coverage.lean">Coverage proof</a><a href="../../PhysicsLogic/Papers/Steane1996/Fidelity.lean">Independent fidelity proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-parity","label":"Interpretation: global parity","terms":["global parity interference","global parity","globally stored parity information","parity interpretation"]},
+      {"target":"concept-code","label":"Construction: coset code","terms":["related-code coset encoding","classical-coset quantum code","coset code","related codes"]},
+      {"target":"concept-support","label":"Scope: supported defection","terms":["declared supported defection","supported defection","correctable support","declared correctable support"]},
+      {"target":"concept-private","label":"Recovery: private syndrome","terms":["private syndrome recovery","private syndrome","without revealing the logical state","syndrome identifies the error"]},
+      {"target":"concept-complementary","label":"Recovery: complementary basis","terms":["complementary-basis reduction","complementary-basis recovery","second recovery","two-basis calculation"]},
+      {"target":"concept-exact","label":"Conclusion: exact recovery","terms":["exact supported-error recovery","exact recovery","exact restoration","environment disentanglement"]},
+      {"target":"concept-conjecture","label":"Conjecture: simultaneous codes","terms":["simultaneous-code conjecture","general related-code existence","simultaneous related-code existence","general conjecture"]},
+      {"target":"concept-equal","label":"Proof: equal-distance case","terms":["equal-distance special case","equal-distance proof","weakly self-dual special case"]},
+      {"target":"concept-reliability","label":"Model: conditional reliability","terms":["model-conditional reliability","exponential reliability","stochastic reliability","reliable computation within the assumed model"]},
+      {"target":"concept-noisy","label":"Open: noisy correction","terms":["noisy-correction scope","noise during correction","full noisy-channel capacity","noisy correction"]},
+      {"target":"concept-grounding","label":"Meaning: theory/model grounding","terms":["theory/model grounding","theory-model grounding","shared exact-recovery adapter","grounding"]},
+      {"target":"eq-parity","label":"Equation 1: parity interference","terms":["phase hidden from every proper particle subset","full parity measurement"]},
+      {"target":"eq-coset-code","label":"Equation 2: two-basis coset code","terms":["dual coset descriptions","encoded coset superposition","parity-check matrices"]},
+      {"target":"eq-first-basis","label":"Equation 3: first-basis recovery","terms":["corrects every coset component in parallel","first-basis correction"]},
+      {"target":"eq-cij","label":"Source equation Cij: complementary coset sum","terms":["signed syndrome sum","inverse coset decomposition","basis-two syndrome-error copies"]},
+      {"target":"eq-two-basis","label":"Equation 4: two-basis reduction","terms":["residual entanglement","second syndrome"]},
+      {"target":"eq-exact-recovery","label":"Equation 5: exact restoration","terms":["initial encoded state","both measuring apparatuses"]},
+      {"target":"eq-rate-scope","label":"Equation 6: scoped rate result","terms":["conditional quantum lower-rate","Hamming upper-rate bound","classical existence bounds"]},
+      {"target":"eq-reliability","label":"Equation 7: conditional reliability","terms":["independent stochastic defects","noiseless correction","exponentially falling failure"]},
+      {"target":"eq-complete","label":"Equation 8: complete result","terms":["complete scoped result","complete scoped paper result"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

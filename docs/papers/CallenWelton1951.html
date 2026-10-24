@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Callen and Welton's 1951 generalized-noise paper.">
+  <title>Irreversibility and Generalized Noise — The Logical Anatomy of Callen–Welton 1951</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 030</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Statistical mechanics and linear response</p>
+      <h1>Irreversibility and Generalized Noise</h1>
+      <p class="subtitle">
+        The logical anatomy of perturbative dissipation, spontaneous equilibrium
+        fluctuations, the quantum noise–resistance relation, its classical limit,
+        and Brownian, electromagnetic, and acoustic specializations
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> H. B. Callen and T. A. Welton</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.CallenWelton1951</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">The same equilibrium spectral construction governs the real dissipative response to a weak periodic force and the spontaneous generalized-force noise, yielding a quantum noise–dissipation relation with zero-point contribution and a classical/Nyquist limit at high temperature or low frequency</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">7 routes · 24 semantic claims · 3 applications · 2 independent spectral calculations · 1 checked equation-(4.8)-(4.11) formula output · 1 inhabited classical limit · 1 two-system interpretation · 1 open future program · 45 formal physical countermodels</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formalization separates the driven absorption and zero-force fluctuation calculations, then derives their quantum noise relation from the same canonical state and Hermitian coordinate. Actual cycle averaging supplies the peak-amplitude coefficient; the Heisenberg derivative supplies the velocity matrix; the energy-gap change supplies the frequency Jacobian. The main route retains a genuine angular-frequency measure and finite integrals. Its classical conclusion is a quantitative error estimate, with control required across the response band, not an exact equality at finite frequency. Physical spectral reconstruction, the dense-spectrum/golden-rule power correspondence, and measured readout identifications remain explicit inputs. Brownian, electromagnetic, acoustic, and two-system coherence routes remain separate; their application calculations and interpretive scope are not replaced by a proof of general irreversibility. Constructed finite and continuum controls test which assumptions are indispensable.</p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement,
+        dependency, equation-level relation, and epistemic qualifier in this
+        edition is taken only from <code>CallenWelton1951.lean</code>,
+        <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The Lean module
+        retains equations (4.8)–(4.11) through a value-level readout: the
+        positive-frequency <span class="math">2/π</span> integral, the explicit
+        oscillator factor
+        <span class="math">ℏω/2 + ℏω/(exp(ℏω/kT) − 1)</span>, its
+        high-temperature approximation to <span class="math">kT</span>, and
+        the resulting classical integral. The approximation remains a relation,
+        not an exact equality.
+        The source map projects this selected formula package only after the
+        established generalized relation has been checked.
+        Implication-shaped calculation contracts are independent hypotheses; only
+        their result steps inherit the exact earlier outputs they consume.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#dissipation">2 · Dissipation</a>
+      <a href="#fluctuation">3 · Equilibrium noise</a>
+      <a href="#generalized-relation">4 · Generalized relation</a>
+      <a href="#brownian">5 · Brownian motion</a>
+      <a href="#vacuum">6 · Vacuum radiation</a>
+      <a href="#acoustic">7 · Acoustic pressure</a>
+      <a href="#interpretation">8 · Interpretation and scope</a>
+      <a href="#shared-semantics">9 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>Driven dissipation and zero-force equilibrium noise are calculated separately before their spectra are identified</h2>
+        </div>
+
+        <p class="lead dropcap">
+          The formal logic does not assume fluctuation–dissipation as a single
+          primitive law. One route perturbs the system and extracts dissipative
+          response. A second route removes the applied force and computes
+          spontaneous equilibrium fluctuation. A third route compares their
+          spectral sums and establishes the quantum relation and its classical
+          limit. Brownian motion, electromagnetic vacuum noise, acoustic pressure,
+          and the coherence interpretation are downstream applications, not
+          premises of the generalized theorem.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy">
+            <strong>Perturbative dissipation</strong>
+            <span>small periodic perturbation · dense levels · transition sums · Boltzmann weights · quadratic power · real impedance</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node mode">
+            <strong>Zero-force equilibrium fluctuation</strong>
+            <span>thermal equilibrium · no applied force · spontaneous response matrix sum · conversion to generalized-force noise</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary">
+            <strong>Generalized quantum noise–dissipation relation</strong>
+            <span>common spectral construct · oscillator mean energy · zero-point contribution · classical/Nyquist limit</span>
+          </div>
+          <div class="route-independent">
+            <div class="route-columns">
+              <div class="route-node extension"><strong>Brownian specialization</strong><span>viscous friction · force noise · classical limit · high-frequency nonwhite scope</span></div>
+              <div class="route-node extension"><strong>Vacuum-radiation specialization</strong><span>dipole resistance · field noise · isotropic density · zero point + Planck</span></div>
+            </div>
+            <div class="route-columns">
+              <div class="route-node extension"><strong>Acoustic specialization</strong><span>sphere impedance · volume pressure · wall pressure · thermodynamic high-frequency form</span></div>
+              <div class="route-node extension"><strong>Coherence interpretation</strong><span>isolated periodic source · dense-spectrum partner · fluctuation backreaction · lost motion/coherence · energy transfer · future theory</span></div>
+            </div>
+          </div>
+          <figcaption id="route-caption">
+            Figure 1. The seven source-mapped routes. Every application depends on
+            the complete generalized relation. The paper’s declared main conclusion
+            is the relation itself, not a conjunction of every application.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>Retained qualification</th></tr></thead>
+          <tbody>
+            <tr><td>Periodic perturbation to dissipation</td><td><span class="status paper-derivation">quantum transition calculation</span></td><td>Dense spectrum, matrix sums, Boltzmann weighting, and impedance identification are explicit.</td></tr>
+            <tr><td>Zero applied force to equilibrium noise</td><td><span class="status paper-derivation">equilibrium matrix calculation</span></td><td>Spontaneous fluctuation and response-to-force conversion are separately supplied.</td></tr>
+            <tr><td>Generalized relation</td><td><span class="status paper-derivation">spectral comparison</span></td><td>The quantum equality is sector-wise; the classical form needs high temperature or low frequency.</td></tr>
+            <tr><td>Brownian application</td><td><span class="status approximation">controlled frequency scope</span></td><td>Classical white noise is explicitly denied at high frequency.</td></tr>
+            <tr><td>Vacuum application</td><td><span class="status paper-derivation">radiation calculation</span></td><td>Both the zero-point and Planck pieces remain in the energy density.</td></tr>
+            <tr><td>Acoustic application</td><td><span class="status approximation">controlled frequency scope</span></td><td>The thermodynamic pressure expression is conditional on high frequency.</td></tr>
+            <tr><td>Coherence and irreversibility</td><td><span class="status open">interpretation + open obligation</span></td><td>The two-system backreaction chain is retained; the broad theory of irreversible processes is future work.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="dissipation">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>A weak periodic perturbation turns transition probabilities into a real dissipative impedance</h2>
+        </div>
+
+        <p class="lead">
+          The general system is valid in the selected equilibrium regime. The
+          chosen generalized force is conjugate to a selected extensive
+          thermodynamic coordinate. A small periodic perturbation at a selected
+          frequency belonging to the declared spectral sector then couples that
+          force to its response, and the unperturbed Hamiltonian has densely
+          distributed energy levels. These clauses form the dissipation setup.
+        </p>
+
+        <p>
+          The supplied perturbative calculation computes the transition matrix-
+          element sum, applies Boltzmann weights, relates upward and downward
+          transitions, and obtains power quadratic in the perturbation. It defines
+          impedance from the force and response and identifies the dissipation
+          value with the real part of that impedance. The system is then linear
+          dissipative, and its dissipation value represents the physical
+          dissipation at every selected frequency.
+        </p>
+
+        <div class="equation" id="eq-dissipation">
+          small periodic force–response perturbation + dense spectrum
+          <br>
+          → transition sums + Boltzmann detailed weighting
+          → quadratic dissipated power
+          <br>
+          → impedance Z(ω)
+          → represented dissipation D(ω) = real part of Z(ω).
+          <span class="condition">the driven linear-response route</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="equation" id="eq-periodic-cycle-power">
+          F=-i V0; U=F/Zimp; V(t)=Re(F exp(i omega t)); u(t)=Re(U exp(i omega t)).<br>
+          V(t)=V0 sin(omega t); omega&gt;0 and Zimp!=0.<br>
+          P_cycle=integral_0^(2*pi/omega) V(t) u(t) dt / (2*pi/omega).<br>
+          P_cycle=V0^2 Re(Zimp)/(2 |Zimp|^2).
+          <span class="condition">The actual period average derives (2.13); peak amplitude is not RMS amplitude. <code>the_actual_period_average_derives_equation_two_thirteen</code></span>
+        </div>
+
+        <div class="equation" id="eq-canonical-absorption-power">
+          Gamma_abs=pi V0^2 C_forward/(2 hbar).<br>
+          Gamma_emit=pi V0^2 C_backward/(2 hbar).<br>
+          Gamma_emit=exp(-hbar*omega/(kT)) Gamma_abs.<br>
+          P_abs=hbar*omega*(Gamma_abs-Gamma_emit)=pi V0^2 omega Cminus/2.<br>
+          P_cycle=P_abs and V0!=0 imply Re(Zimp)=pi omega |Zimp|^2 Cminus.
+          <span class="condition">The dense-spectrum, golden-rule power correspondence remains a physical input; the coefficient comparison is checked. <code>a_nonzero_drive_compares_quantum_absorption_with_actual_cycle_power</code></span>
+        </div>
+
+        <div class="equation" id="eq-reactance-and-peak-control">
+          Force phasor i and velocity phasor 1 have zero average power, although |i|^2=1.<br>
+          Force and velocity phasors both 1 have average power 1/2, not 1.<br>
+          Dissipation uses the in-phase response and the peak-amplitude cycle coefficient.
+          <span class="condition">Actual periodic waves distinguish reactive impedance from dissipation and peak from RMS conventions. <code>a_reactive_periodic_response_has_no_in_phase_dissipation</code></span>
+        </div>
+
+        <div class="equation" id="eq-zero-probe-control">
+          Two-level Gibbs weights are (2/3,1/3); hbar=kT=1; omega=log(2).<br>
+          R0=3/(pi log(2)); choose Zimp=2R0 and V0=0.<br>
+          P_cycle=P_abs=0, but N=36/pi^2 while (2/pi) Re(Zimp) E=18/pi^2.
+          <span class="condition">This finite canonical response control explains why extracting resistance requires a nonzero probe. It is not a continuum golden-rule realization. <code>zero_drive_power_balance_does_not_determine_the_noise_resistance_relation</code></span>
+        </div>
+
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Perturbative dissipation theorem</span><span class="status paper-derivation">Lean checked from supplied calculation</span></div>
+          <p>The setup and transition calculation establish every matrix-sum, weighting, power, impedance, linearity, and represented-dissipation clause. The setup separately projects the extensive coordinate and conjugate-force premise.</p>
+          <span class="source-anchor"><code>dissipation_setup_retains_extensive_coordinate_and_conjugate_force</code> · <code>quantum_transition_calculation_establishes_linear_dissipation</code> · <code>established_dissipation_retains_extensive_coordinate_and_conjugate_force</code> · Physical Review pp. 34–36</span>
+        </div>
+
+        <p><code>generalized_force_label_does_not_supply_extensive_conjugacy</code> blocks the name-only shortcut from a generalized-force label to Callen and Welton's extensive/intensive thermodynamic pairing.</p>
+        <div class="logic-note"><h3>Value-level countermodel boundary</h3><p>The thermodynamic-force witness retains a selected generalized force, an explicit extensive-coordinate count, an extensive variation, and a work increment; the force can be selected while the coordinate and conjugacy equation are absent. The generalized-Nyquist formula witness separately retains positive frequency, temperature, reduced Planck and Boltzmann constants, and nonnegative dissipation while falsifying the oscillator factor. The blocked shortcuts are physical non-implications, not feature labels.</p></div>
+      </section>
+
+      <section id="fluctuation">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>With the applied force removed, the same equilibrium system exhibits spontaneous generalized-force noise</h2>
+        </div>
+
+        <p class="lead">
+          The fluctuation setup retains the complete perturbative-dissipation
+          result, places the system in thermal equilibrium at the selected
+          temperature, removes the applied generalized force, and states that the
+          chosen force is the system’s generalized force.
+        </p>
+
+        <p>
+          Its calculation establishes spontaneous equilibrium fluctuation,
+          computes a response-fluctuation matrix sum, converts that response
+          fluctuation through the impedance into force noise, and supplies a
+          represented positive-frequency mean-square spectral value for every
+          frequency in the selected sector.
+        </p>
+
+        <div class="equation" id="eq-fluctuation">
+          established linear dissipation + thermal equilibrium + zero applied force
+          <br>
+          → spontaneous response fluctuation
+          → equilibrium matrix sum
+          → represented generalized-force noise N(ω).
+          <span class="condition">an independent zero-force calculation, not the driven power result reused by name</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="equation" id="eq-commutator-velocity-readout">
+          Qdot_ij=(i/hbar)(E_i-E_j) Q_ij is the derivative of Q_ij(t) at t=0.<br>
+          Energy-diagonal entries have Qdot_ii=0.<br>
+          At gap hbar*omega, each ordered Qdot spectrum equals omega^2 times its Q spectrum.<br>
+          For a finite positive-gap integral: integral f(Delta) dDelta=hbar integral f(hbar*omega) domega.
+          <span class="condition">The velocity square and the change of reference measure are separate, checked factors in (3.1)-(3.6). <code>velocity_squares_and_the_energy_gap_jacobian_give_the_original_noise_prefactor</code></span>
+        </div>
+
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Equilibrium fluctuation theorem</span><span class="status paper-derivation">Lean checked from supplied matrix sum</span></div>
+          <p>The zero-force setup and calculation establish spontaneous fluctuation, response-noise conversion, and represented noise across the frequency sector.</p>
+          <span class="source-anchor"><code>zero_force_matrix_sum_establishes_spontaneous_force_noise</code> · Physical Review p. 36</span>
+        </div>
+      </section>
+
+      <section id="generalized-relation">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>The generalized relation identifies the common spectral sum and keeps the zero-point term</h2>
+        </div>
+
+        <p class="lead">
+          The comparison calculation receives both complete results. Its
+          value-level readout keeps the paper's printed oscillator factor rather
+          than merely naming a quantum-noise function. At every positive selected
+          frequency, the first term is the zero-point contribution and the second
+          is the Planck occupation contribution. The same readout then records
+          the positive-frequency resistance-times-energy integral for the
+          mean-square generalized force.
+        </p>
+
+        <div class="equation" id="eq-quantum-relation">
+          F(ω,T) = ℏω/2 + ℏω/(exp(ℏω/kT) − 1)
+          <br>
+          ⟨V<sup>2</sup>⟩ = (2/π) ∫<sub>0</sub><sup>∞</sup>
+          R(ω) F(ω,T) dω
+          <br>
+          and the positive-frequency spectrum is
+          (2/π) R(ω) F(ω,T).
+          <span class="condition">equations (4.8)–(4.9), retained as value-level propositions</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="equation" id="eq-measured-frequency-integral">
+          The readout uses an actual measure mu; pushforward by omega is Lebesgue measure on (0,infinity).<br>
+          N_total=integral N(omega) domega; N_classical_total=integral (2/pi) R(omega) kT domega.<br>
+          N, R*E, and R are integrable in the finite readout.<br>
+          N_total=(2/pi) integral R(omega) E(omega) domega is derived from the pointwise relation.
+          <span class="condition">The main route retains the angular reference and finite measured integral, not an arbitrary integration function. <code>canonical_source_calculations_derive_the_actual_spectral_formula</code></span>
+        </div>
+
+        <p>The pointwise theorem <code>separate_power_and_noise_readouts_derive_the_quantum_relation</code> needs no frequency-integral convergence assumption. Equations for a real mean-square readout are additional finite-domain conclusions. The later radiation discussion of an infinite zero-point contribution is not thereby reinterpreted as a finite observable. The final finite formula package retains both its physical readout domain and its positive-frequency scope.</p>
+
+
+        <p>The selected spectral realization now computes its populations and transition weights. <code>HasCanonicalTransitionRepresentation</code> binds the readout to a normalized ensemble, actual complex matrix elements, a common energy gap, and a convergent transition integral. Identifying that measure with the source's density-of-states integral remains an explicit spectral-representation input.</p>
+
+        <div class="equation" id="eq-canonical-transition-weights">
+          Z = integral exp(-beta E(s)) dmu(s).<br>
+          p(s) = exp(-beta E(s))/Z; integral p(s) dmu(s) = 1.<br>
+          Integrable Boltzmann weight; Z &gt; 0; beta = 1/(kT) &gt; 0.
+          <span class="condition"><code>generalized_relation_retains_normalized_canonical_law</code>; the base measure counts states or supplies their density</span>
+        </div>
+
+        <div class="equation" id="eq-fixed-hamiltonian-coordinate">
+          All frequency slices share E_n, beta, and Q_ij.<br>
+          Q_ij(t) = exp(i(E_i-E_j)t/hbar) Q_ij.<br>
+          The selected hbar and k match the generalized-Nyquist readout.
+          <span class="condition"><code>OriginalFixedHamiltonianRepresentationAt</code> and <code>generalized_noise_line_has_the_original_hamiltonian_time_phase</code>; the energy-basis interpretation remains explicit</span>
+        </div>
+
+        <div class="equation" id="eq-fixed-coordinate-reversal-control">
+          Same H and p=(2/3,1/3), Q=sigma_x: F_positive=2/3, F_negative=1/3.<br>
+          Replacing Q by 2Q only on the negative slice gives F_negative=4/3.<br>
+          Its local thermal FDT still holds, but the original fixed-Q line matching fails.
+          <span class="condition"><code>pointwise_thermal_fdt_does_not_fix_opposite_observable_lines</code>; fixed data and physical spectral resolution are separate requirements</span>
+        </div>
+
+        <div class="equation" id="eq-positive-canonical-response">
+          At the selected positive gap Delta=hbar*omega, C_full=K_beta(Delta) J!=0.<br>
+          K_beta(Delta)=(1-exp(-beta Delta))/Delta; C_full=f at nonzero gap.<br>
+          This shared-kernel corollary does not extend the force-noise formula to zero gap.
+          <span class="condition"><code>positive_frequency_noise_retains_nonvacuous_canonical_response</code>; a derived corollary, not an imaginary-time argument attributed to the 1951 source</span>
+        </div>
+
+        <div class="equation" id="eq-positive-atomic-density-control">
+          E=(0,log(2)), beta=1, Q=sigma_x: the positive spectral atom has mass 2/3.<br>
+          An ordinary integrable energy-gap density gives every singleton mass zero.<br>
+          The finite line cannot itself realize the source's continuous density-of-states model.
+          <span class="condition"><code>active_positive_line_is_not_an_ordinary_energy_density</code>; no obstruction to a separately justified continuum or coarse-grained limit is asserted</span>
+        </div>
+
+        <div class="equation" id="eq-canonical-band-reconstruction">
+          For every measurable band B inside W: F_resolved(B)=F_canonical(B) and B_resolved(B)=B_canonical(B).<br>
+          Canonical weights integrate p_i Q_ij Q_ji and p_j Q_ij Q_ji over E_j-E_i in B.<br>
+          Both kernels are integrable; the resulting complex spectral measures agree on W.<br>
+          The source J uses an energy-gap reference: dDelta=hbar*domega.
+          <span class="condition"><code>OriginalCanonicalBandRepresentationAt</code> and <code>generalized_relation_reconstructs_both_coordinate_spectral_measures</code>; reconstruction is an explicit source input, not a spectral-theorem proof</span>
+        </div>
+
+        <div class="equation" id="eq-full-coordinate-band">
+          B lies in the positive energy window W.<br>
+          Cplus_canonical(B) = 2 integral_{Delta in B} E_beta(Delta) f(Delta) dnu.<br>
+          The energy factor stays inside the integral; the weighted integrand is integrable.<br>
+          This is coordinate spectral weight, not the force-noise variance.
+          <span class="condition"><code>generalized_coordinate_band_has_the_full_transition_sum</code>; impedance, Q-dot, and Jacobian readouts remain separate</span>
+        </div>
+
+        <div class="equation" id="eq-band-multiplicity-control">
+          Fixed H, beta, Q=sigma_x: canonical total forward weight=1.<br>
+          Replacing only the reference measure nu by 2nu gives total forward weight=2.<br>
+          Every local nonzero-gap FDT survives; canonical band reconstruction fails.
+          <span class="condition"><code>fixed_system_local_fdt_does_not_fix_spectral_multiplicity</code>; a finite line control, not the continuous energy-density source model</span>
+        </div>
+
+        <div class="equation" id="eq-canonical-spectral-balance">
+          Delta = E(final)-E(initial) = hbar omega &gt; 0 almost everywhere.<br>
+          J = integral p(initial)|Q_initial,final|^2 dnu.<br>
+          r = exp(-beta Delta); Cminus = (1-r)J; Cplus = (1+r)J.<br>
+          Hermiticity and integrability are explicit; J &gt; 0 selects an active frequency.
+          <span class="condition"><code>canonical_transitions_derive_original_detailed_balance_and_sums</code>; (2.8), (4.3)-(4.5)</span>
+        </div>
+
+        <div class="equation" id="eq-source-matrix-prefactors">
+          R = pi omega |Zimp|^2 Cminus.<br>
+          N = |Zimp|^2 hbar omega^2 Cplus.
+          <span class="condition"><code>HasOriginalMatrixElementReadouts</code>; selected (4.6)-(4.7) readouts derived from cycle-power correspondence and the independent Q-dot spectrum</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-derived-force-noise">
+          N = (2/pi) R E_beta(Delta).<br>
+          E_beta(Delta) = Delta/2 + Delta/(exp(beta Delta)-1).<br>
+          Classical comparison is separate, not exact at finite gap.
+          <span class="condition"><code>original_matrix_element_readouts_derive_quantum_noise_relation</code>; the quantum equality is derived, not assumed in these inputs</span>
+        </div>
+
+        <div class="equation" id="eq-full-versus-symmetrized-control">
+          Two-level Gibbs probabilities: (2/3, 1/3); Delta = log(2).<br>
+          For Q = sigma_x: Cplus = 1, but the symmetrized half-sum is 1/2.<br>
+          This finite control is not a dense-spectrum golden-rule realization.
+          <span class="condition"><code>full_transition_sum_is_not_the_symmetrized_half_sum</code>; the convention distinction is an actual spectral counterexample</span>
+        </div>
+
+        <p>
+          A second output keeps the approximation step distinct. In the
+          high-temperature or low-frequency regime, the oscillator factor is
+          related approximately to <span class="math">kT</span>; only then does
+          the classical generalized-Nyquist integral follow, and the electrical
+          specialization recovers Nyquist’s result.
+        </p>
+
+        <div class="equation" id="eq-classical-limit">
+          kT ≫ ℏω ⇒ F(ω,T) ∼ kT
+          <br>
+          ⟨V<sup>2</sup>⟩<sub>classical</sub>
+          = (2/π) kT ∫<sub>0</sub><sup>∞</sup> R(ω) dω
+          <br>
+          and the electrical specialization is Nyquist’s relation.
+          <span class="condition">equations (4.10)–(4.11); approximation, not the general quantum statement</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="equation" id="eq-classical-error-control">
+          tau=kT&gt;0; Delta=hbar*omega&gt;0; E=tau plus a controlled quantum correction.<br>
+          |E-tau| &lt;= Delta/2.<br>
+          Delta &lt;= 2 epsilon tau and R&gt;=0 imply |N-N_classical| &lt;= epsilon N_classical.
+          <span class="condition">A conservative error estimate is derived from the exponential formula. It is not an exact classical equality or an error formula printed in the original paper. <code>a_selected_small_quantum_gap_controls_the_classical_spectral_error</code></span>
+        </div>
+
+        <div class="equation" id="eq-integrated-classical-control">
+          epsilon&gt;=0; almost everywhere with R(omega)!=0, hbar*omega &lt;= 2 epsilon kT.<br>
+          Together with finite integrals, |N_total-N_classical_total| &lt;= epsilon N_classical_total.<br>
+          The exact quantum route does not require this classical regime.
+          <span class="condition">The whole response band must be controlled; one selected frequency is insufficient for the integrated comparison. <code>generalized_relation_retains_the_controlled_integrated_classical_error</code></span>
+        </div>
+
+        <div class="equation" id="eq-finite-classical-controls">
+          A finite bin with kT=1, hbar*omega=log(2), R=pi has N_total=3 log(2) and N_classical_total=2.<br>
+          It satisfies the epsilon=1/2 comparison but these two values are unequal.<br>
+          At kT=1/2 the quantum formula still holds, while the same selected classical criterion fails.<br>
+          The bin uses a Dirac measure; it is not Lebesgue angular-frequency measure.
+          <span class="condition">The oscillator factor and both integrals are computed, rather than assigning unrelated quantum and classical values. <code>a_controlled_classical_approximation_is_not_an_exact_quantum_equality</code></span>
+        </div>
+
+        <div class="equation" id="eq-selected-band-error-control">
+          Two finite bins have kT=hbar=R=1 and frequencies log(2), 8 log(2).<br>
+          The first bin satisfies the epsilon=1/2 small-gap condition.<br>
+          The actual summed noise violates the epsilon=1/2 integrated classical bound.
+          <span class="condition">Both bins have finite, computed quantum spectra; the failure comes from the uncontrolled high-frequency contribution. <code>one_low_selected_frequency_does_not_control_the_integrated_classical_error</code></span>
+        </div>
+
+        <div class="equation" id="eq-nonintegrable-quantum-control">
+          On the actual positive angular-frequency continuum, take hbar=kT=R=1.<br>
+          N(omega)=(2/pi) E(omega) satisfies the pointwise quantum relation.<br>
+          This N is not integrable: the relation alone does not define a finite total force variance.
+          <span class="condition">A totalized Lean integral at a divergent spectrum is not treated as an observed zero variance. <code>a_pointwise_quantum_relation_does_not_make_the_continuum_noise_integrable</code></span>
+        </div>
+
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Generalized quantum noise–dissipation theorem</span><span class="status paper-derivation">Lean-checked spectral comparison</span></div>
+          <p>The established absorption and fluctuation predecessors are consumed to derive the quantum equality. The comparison input no longer supplies the final noise formula. The attached package retains the actual angular measure, finite equations (4.8)-(4.9), and the conditional error bounds interpreting (4.10)-(4.11).</p>
+          <span class="source-anchor"><code>common_spectral_sums_establish_generalized_quantum_noise_relation</code> · Physical Review pp. 36–37</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Printed formula retention</span><span class="status paper-derivation">Lean-checked projection and countermodel</span></div>
+          <p>The established generalized relation projects the selected formula package and therefore the printed equations. A finite countermodel keeps a named generalized-relation output true while falsifying the oscillator formula, so the name alone cannot discharge the source equations.</p>
+          <span class="source-anchor"><code>generalized_relation_retains_printed_equations_four_eight_through_four_eleven</code> · <code>named_generalized_relation_does_not_supply_printed_nyquist_formula</code></span>
+        </div>
+        <div class="logic-note">
+          <h3>Response and classical-limit boundaries</h3>
+          <p>These are constructed controls. Finite Gibbs slices and bins do not stand in for the source's dense-spectrum dynamics; the prescribed continuum readout tests integrability rather than a microscopic reservoir model.</p>
+          <table id="response-boundary-table">
+            <thead><tr><th>Retained content</th><th>Rejected inference</th></tr></thead>
+            <tbody>
+              <tr><td>Canonical fluctuations and zero driven power</td><td>A determined noise-resistance relation without a nonzero probe</td></tr>
+              <tr><td>Nonzero reactive impedance</td><td>Its modulus is dissipative resistance</td></tr>
+              <tr><td>Actual sinusoidal cycle average</td><td>Peak and RMS power coefficients agree</td></tr>
+              <tr><td>Exact finite quantum formula</td><td>A selected classical regime is necessary</td></tr>
+              <tr><td>Controlled classical approximation</td><td>Quantum and classical noise are exactly equal</td></tr>
+              <tr><td>Computed oscillator energy in that regime</td><td>Exact equipartition at nonzero gap</td></tr>
+              <tr><td>Finite spectral-bin formula</td><td>The reference is continuous angular Lebesgue measure</td></tr>
+              <tr><td>One small selected gap</td><td>A bound on the integrated noise error</td></tr>
+              <tr><td>Exact continuum pointwise relation</td><td>A finite total force variance</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <section id="brownian">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>Viscous drag gives Brownian force noise, but the classical white spectrum has a frequency boundary</h2>
+        </div>
+
+        <p class="lead">
+          The Brownian system is valid and in equilibrium, with viscous drag
+          characterized by a selected friction value. Its calculation identifies
+          that friction with dissipation, calculates Brownian force noise, and
+          recovers the classical Brownian relation under the same high-temperature
+          or low-frequency condition.
+        </p>
+
+        <div class="equation" id="eq-brownian">
+          generalized relation + viscous friction η
+          → Brownian force-noise spectrum,
+          <br>
+          high T or low ω → classical Brownian relation,
+          <br>
+          high ω → classical white-noise spectrum is not valid.
+          <span class="condition">the controlled qualification is part of the theorem output</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Qualified Brownian-noise theorem</span><span class="status approximation">controlled frequency scope</span></div>
+          <p>For every selected frequency, the theorem retains calculated Brownian noise, conditional classical recovery, and the high-frequency failure of the white-spectrum description.</p>
+          <span class="source-anchor"><code>viscous_drag_implies_qualified_brownian_force_noise</code> · Physical Review p. 37</span>
+        </div>
+      </section>
+
+      <section id="vacuum">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>Dipole radiation resistance turns the generalized relation into vacuum electric-field fluctuations</h2>
+        </div>
+
+        <p class="lead">
+          The electromagnetic application selects a valid electric dipole that
+          radiates in the equilibrium regime. Its calculation obtains the dipole
+          radiation resistance, computes the vacuum electric-field fluctuation,
+          identifies field noise with generalized-force noise, and constructs the
+          isotropic field energy density.
+        </p>
+
+        <div class="equation" id="eq-vacuum">
+          generalized relation + radiating electric dipole
+          → radiation resistance
+          → vacuum electric-field noise
+          <br>
+          → isotropic field energy density
+          = zero-point contribution + Planck contribution.
+          <span class="condition">both pieces are retained by the formal result</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Vacuum-radiation theorem</span><span class="status paper-derivation">Lean checked from impedance calculation</span></div>
+          <p>At every selected frequency, the theorem retains the field fluctuation, isotropic energy density, zero-point term, and Planck term. Radiation resistance and the field-to-force bridge remain explicit outputs of the underlying calculation.</p>
+          <span class="source-anchor"><code>radiation_resistance_yields_vacuum_field_and_planck_spectrum</code> · Physical Review p. 38</span>
+        </div>
+      </section>
+
+      <section id="acoustic">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>Acoustic impedance yields distinct volume and wall pressure fluctuations</h2>
+        </div>
+
+        <p class="lead">
+          The acoustic system is a valid oscillating sphere radiating into a gas.
+          Its calculation obtains acoustic radiation impedance, volume pressure
+          fluctuation, agreement with a direct acoustic-mode calculation, wall
+          radiation resistance, and wall pressure fluctuation. The wall variance
+          is twice the volume variance; at high frequency, the volume pressure can
+          also be expressed through the selected thermodynamic quantity.
+        </p>
+
+        <div class="equation" id="eq-acoustic">
+          generalized relation + acoustic radiation from a sphere
+          <br>
+          → volume pressure noise = direct mode result,
+          <br>
+          wall pressure noise = 2 × volume pressure noise,
+          <br>
+          high ω → thermodynamic pressure expression.
+          <span class="condition">the factor two and the high-frequency condition are separate outputs</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Acoustic pressure-noise theorem</span><span class="status approximation">controlled high-frequency scope</span></div>
+          <p>For every selected frequency, the theorem retains the volume calculation, direct-mode agreement, wall calculation, factor of two, and conditional thermodynamic expression.</p>
+          <span class="source-anchor"><code>acoustic_impedance_yields_volume_wall_and_thermodynamic_pressure_noise</code> · Physical Review pp. 38–39</span>
+        </div>
+      </section>
+
+      <section id="interpretation">
+        <div class="section-head">
+          <span class="section-number">08</span>
+          <h2>Loss of coherence is an interpretation of dissipation, while the broad irreversible theory remains future work</h2>
+        </div>
+
+        <p class="lead">
+          The interpretive route keeps two systems distinct. The source is
+          initially isolated from the generalized dissipative system, has internal
+          energy, is simple and periodic, and has internal coherence. It supplies
+          the selected periodic force to the same dense-spectrum system already
+          established by the generalized relation, and is later coupled to it.
+          The supplied calculation says that equilibrium fluctuations of the
+          dissipative system act back on the source, destroy periodic motion and
+          coherence, transfer energy away, randomize the remaining source energy
+          to equilibrium, and support the paper's macroscopic interpretation of
+          dissipation as fluctuation-induced loss of coherence.
+        </p>
+
+        <p>
+          The separate future-theory assessment denies that the broad theory of
+          irreversible processes is completed in the paper and affirms that it is
+          proposed for later work. The packaged theorem retains the entire
+          two-system chain and both scope clauses; a separate projection theorem
+          exposes the initial source conditions, dense-spectrum partner, force
+          supply, coupling, fluctuation backreaction, loss of motion and
+          coherence, energy transfer, randomization, interpretation, and open
+          future program.
+        </p>
+
+        <div class="equation" id="eq-interpretation">
+          isolated energetic periodic coherent source
+          <br>
+          + selected force supplied to dense-spectrum dissipative system + later coupling
+          <br>
+          → equilibrium fluctuations act back
+          → periodic motion and coherence lost + energy transferred and randomized
+          <br>
+          → dissipation interpreted as fluctuation-induced loss of coherence,
+          <br>
+          while general irreversible theory is not completed and is proposed for future work.
+          <span class="condition">interpretation plus explicit open obligation</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Coherence-interpretation and scope theorem</span><span class="status open">interpretation + future program</span></div>
+          <p>The generalized relation, coherent periodic-source setup, dense-spectrum coupling, interpretation calculation, and future assessment establish the scoped result; the projection theorem verifies that none of the two-system backreaction clauses disappears inside the package.</p>
+          <span class="source-anchor"><code>coherent_periodic_source_coupling_establishes_fluctuation_backreaction_interpretation</code> · <code>coherence_interpretation_does_not_complete_future_irreversibility_theory</code> · <code>complete_interpretation_retains_two_system_backreaction_and_open_scope</code> · Physical Review pp. 39–40</span>
+        </div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head">
+          <span class="section-number">09</span>
+          <h2>The generalized relation realizes a reusable equilibrium noise–dissipation pattern</h2>
+        </div>
+
+        <p class="lead">
+          The module maps its general system, equilibrium regime, temperature,
+          force, frequency sector, dissipation values, and noise values into a
+          shared framework. The paper-local dissipation, fluctuation, and relation
+          results serve as the three calculations required by that shared model.
+          The selected driving frequency witnesses that the shared sector is
+          nonempty.
+        </p>
+
+        <table>
+          <caption class="table-caption">Paper-local realization of shared equilibrium noise</caption>
+          <thead><tr><th>Shared requirement</th><th>Callen–Welton realization</th></tr></thead>
+          <tbody>
+            <tr><td>Valid linear dissipative equilibrium system</td><td>Perturbative transition calculation and real impedance</td></tr>
+            <tr><td>Spontaneous generalized-force noise</td><td>Zero-applied-force equilibrium fluctuation calculation</td></tr>
+            <tr><td>Represented dissipation and noise values</td><td>Sector-wise readout predicates from the two calculations</td></tr>
+            <tr><td>Selected noise convention</td><td>Positive-frequency mean-square generalized-force spectrum</td></tr>
+            <tr><td>Noise predicted from dissipation</td><td>The generalized quantum equality at every selected frequency</td></tr>
+          </tbody>
+        </table>
+
+        <p>
+          The established generalized relation directly realizes the shared
+          output: inhabited setup, completed calculations, represented
+          dissipation and noise readouts, the positive-frequency convention,
+          and the sector-wide quantum relation. The implication-valued route
+          remains separately reconstructible. Grounding identifies generalized
+          quantum noise theory as the theory and the selected equilibrium
+          generalized system as the represented world. The grounding uses only
+          the dissipation setup, equilibrium, linearity, absence of applied
+          force, generalized-force status, spontaneous fluctuation, and an
+          inhabited selected sector, with no calculation or noise-dissipation
+          output. Every shared claim then
+          transfers both to theory entailment and to truth in that world.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Source-input structural explanation</span><span class="status deduction">staged pre-endpoint route</span></div>
+          <p>The perturbative dissipation calculation, zero-force equilibrium fluctuation calculation, and common-spectral-sum relation are executed in source order. The source-sensitive theorem retains the typed <code>transitionAndEquilibriumSpectralSums</code> derivation before the applicable shared route explains the represented positive-frequency force-noise relation.</p>
+          <span class="source-anchor"><code>callen_welton_raw_source_inputs_make_shared_noise_dissipation_route_applicable</code> · <code>callen_welton_source_inputs_realize_source_structural_noise_dissipation_explanation</code> · Physical Review pp. 35–37</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Grounded shared noise–dissipation theorem</span><span class="status deduction">semantic transport</span></div>
+          <p>The paper-local generalized relation establishes and grounds the shared result, retaining the positive-frequency mean-square force-spectrum convention, after which every shared claim transfers to theory and world predicates.</p>
+          <span class="source-anchor"><code>shared_relation_retains_positive_frequency_mean_square_force_spectrum</code> · <code>callen_welton_route_establishes_theory_model_grounded_noise_dissipation</code> · <code>grounded_callen_welton_relation_transfers_every_shared_claim</code></span>
+        </div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Concept guide</h2>
+        </div>
+
+        <p>
+          Terms linked throughout the article resolve to these paper-local
+          definitions and results.
+        </p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-dissipation" data-concept-definition>
+            <h3>Perturbative dissipation</h3>
+            <p>Linear dissipative response obtained from weak periodic driving, transition sums, Boltzmann weighting, and the real part of impedance.</p>
+            <span class="source-anchor"><code>EstablishedPerturbativeDissipation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-impedance" data-concept-definition>
+            <h3>Generalized impedance</h3>
+            <p>The force–response quantity whose real part represents the selected system’s dissipation value.</p>
+            <span class="source-anchor"><code>dissipationValueIsRealImpedancePartAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-fluctuation" data-concept-definition>
+            <h3>Equilibrium force noise</h3>
+            <p>Spontaneous generalized-force fluctuation calculated with no applied force and represented spectrally.</p>
+            <span class="source-anchor"><code>EstablishedEquilibriumFluctuation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-generalized" data-concept-definition>
+            <h3>Generalized noise–dissipation relation</h3>
+            <p>The sector-wise equality of equilibrium noise with the quantum prediction from represented dissipation.</p>
+            <span class="source-anchor"><code>EstablishedGeneralizedNoiseDissipation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-zero-point" data-concept-definition>
+            <h3>Zero-point contribution</h3>
+            <p>The quantum mean-energy component retained in the general relation and in the vacuum field energy density.</p>
+            <span class="source-anchor"><code>zeroPointContributionIncludedAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-classical" data-concept-definition>
+            <h3>Classical/Nyquist limit</h3>
+            <p>The high-temperature or low-frequency specialization equating noise to the classical dissipation prediction.</p>
+            <span class="source-anchor"><code>highTemperatureOrLowFrequencyAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-brownian" data-concept-definition>
+            <h3>Qualified Brownian noise</h3>
+            <p>Viscous-force noise with classical recovery in its limit and explicit failure of the classical white spectrum at high frequency.</p>
+            <span class="source-anchor"><code>BrownianApplicationCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-vacuum" data-concept-definition>
+            <h3>Vacuum electric-field noise</h3>
+            <p>Dipole-radiation specialization producing an isotropic field energy density with zero-point and Planck terms.</p>
+            <span class="source-anchor"><code>VacuumRadiationCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-planck" data-concept-definition>
+            <h3>Planck contribution</h3>
+            <p>The thermal-radiation term retained alongside the vacuum zero-point contribution.</p>
+            <span class="source-anchor"><code>vacuumEnergyDensityContainsPlanckTermAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-acoustic" data-concept-definition>
+            <h3>Acoustic pressure noise</h3>
+            <p>Volume and rigid-wall pressure fluctuations obtained from acoustic radiation impedance.</p>
+            <span class="source-anchor"><code>AcousticApplicationCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-wall" data-concept-definition>
+            <h3>Wall factor of two</h3>
+            <p>The result that the selected wall pressure variance is twice the volume pressure variance.</p>
+            <span class="source-anchor"><code>wallPressureIsTwiceVolumePressureAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-coherence" data-concept-definition>
+            <h3>Fluctuation-induced loss of coherence</h3>
+            <p>The two-system interpretation in which an initially isolated periodic source couples to the dense-spectrum dissipative system, receives equilibrium-fluctuation backreaction, loses motion and coherence, and transfers and randomizes energy.</p>
+            <span class="source-anchor"><code>CoherentPeriodicSourceSetup</code> · <code>SourceDissipativeCouplingSetup</code> · <code>CoherenceInterpretationCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-future" data-concept-definition>
+            <h3>Future irreversible theory</h3>
+            <p>The broader theory of linear irreversible processes proposed for later work and explicitly not completed here.</p>
+            <span class="source-anchor"><code>FutureTheoryAssessment</code></span>
+          </article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition>
+            <h3>Shared equilibrium-noise model</h3>
+            <p>The reusable pattern connecting represented dissipation, spontaneous equilibrium noise, and a calculation predicting noise from dissipation.</p>
+            <span class="source-anchor"><code>equilibriumNoiseDissipationModel</code></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares seven routes and twenty-four semantic claims.
+          Coverage interprets every atom through the paper-local generalized-noise
+          framework and certifies every route from its explicit calculations.
+          Local equilibrium, application, and source-coupling inputs remain local;
+          certified dissipation or generalized-relation outputs are recombined with
+          them only when the corresponding result theorem is applied.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Direct dependencies</th><th>Principal outputs</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Perturbative dissipation</td><td>—</td><td>Linear response, impedance, represented dissipation</td><td><span class="status paper-derivation">quantum transition calculation</span></td></tr>
+            <tr><td>Equilibrium fluctuation</td><td>Dissipation</td><td>Spontaneous represented force noise</td><td><span class="status paper-derivation">zero-force matrix calculation</span></td></tr>
+            <tr><td>Generalized relation</td><td>Equilibrium fluctuation</td><td>Quantum relation, selected equations (4.8)-(4.11) package, classical limit, shared result</td><td><span class="status paper-derivation">spectral comparison</span></td></tr>
+            <tr><td>Brownian motion</td><td>Generalized relation</td><td>Force noise, classical limit, high-frequency failure</td><td><span class="status approximation">controlled scope</span></td></tr>
+            <tr><td>Vacuum radiation</td><td>Generalized relation</td><td>Field noise, isotropic density, zero-point and Planck terms</td><td><span class="status paper-derivation">radiation calculation</span></td></tr>
+            <tr><td>Acoustic pressure</td><td>Generalized relation</td><td>Volume/wall noise, factor two, thermodynamic form</td><td><span class="status approximation">controlled scope</span></td></tr>
+            <tr><td>Interpretation and scope</td><td>Generalized relation</td><td>Decoherence interpretation and future program</td><td><span class="status open">interpretive + open</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Dissipation route · <code>perturbative_dissipation_route_is_semantically_realized</code></summary><div>Independently certifies the weak-driving setup, transition calculation, real impedance, linearity, and represented dissipation.</div></details>
+        <details><summary>Fluctuation route · <code>equilibrium_fluctuation_route_is_semantically_realized</code></summary><div>Consumes dissipation and certifies thermal zero-force setup, spontaneous fluctuation, matrix sum, conversion, and represented noise.</div></details>
+        <details><summary>Generalized route · <code>generalized_noise_dissipation_route_is_semantically_realized</code></summary><div>Recovers actual dissipation and fluctuation claims from the predecessor proofs, derives the quantum relation, and retains its measured finite-integral formula. The classical comparison is conditional and quantitative; source certificates establish availability, not physical content.</div></details>
+        <details><summary>Brownian route · <code>brownian_motion_route_is_semantically_realized</code></summary><div>Consumes the complete relation chain and certifies the viscous specialization with its high-frequency qualification.</div></details>
+        <details><summary>Vacuum route · <code>vacuum_radiation_route_is_semantically_realized</code></summary><div>Consumes the complete relation chain and certifies dipole radiation resistance, field noise, and both energy-density components.</div></details>
+        <details><summary>Acoustic route · <code>acoustic_pressure_route_is_semantically_realized</code></summary><div>Consumes the complete relation chain and certifies volume and wall pressure noise, direct-mode agreement, factor two, and conditional thermodynamic expression.</div></details>
+        <details><summary>Interpretation route · <code>interpretation_scope_route_is_semantically_realized</code></summary><div>Consumes the complete relation chain and certifies an initially isolated periodic source, force supply to the dense-spectrum partner, later coupling, fluctuation backreaction, lost motion and coherence, energy transfer and randomization, and the unfinished future program.</div></details>
+
+        <div class="logic-note">
+          <h3>Exhaustive coverage and inherited status</h3>
+          <p>
+            <code>all_routes_are_semantically_realizable</code> constructs all
+            seven certificates from raw paper-local inputs, while
+            <code>route_semantic_realization_is_exhaustive</code> projects an
+            arbitrary declared route. Source-map
+            audits preserve the exact route graph, independent calculation
+            contracts, local setup scope, the checked formula projection in
+            <code>relation_route_exposes_selected_nyquist_formula_package</code>,
+            and certified predecessor consumption.
+            They also preserve controlled high-frequency scope in both Brownian
+            and acoustic results, open-obligation status in the future-theory
+            assessment, and interpretive rather than deductive status for the
+            final two-system conclusion.
+          </p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>
+          H. B. Callen and T. A. Welton, <em>Irreversibility and Generalized
+          Noise</em>, Physical Review 83 (1951), 34–40. All page locators above
+          are stored in <code>SourceMap.lean</code>.
+        </p>
+      </section>
+      <section id="original-source-valued-physics" class="appendix-section">
+        <h2>Original source-valued quantum noise, applications, and scope</h2>
+        <p>The earlier scalar readout fixture, distinct from the normalized two-level transition model above, sets hbar=k=T=1, omega=log(2), and resistance pi. Its upper/lower-population Boltzmann ratio is 1/2; the dissipative difference is C_-=1, the fluctuation sum is C_+=3, and C_+/C_-=3. The separate zero-point and Planck energies are log(2)/2 and log(2), giving oscillator energy 3log(2)/2, quantum force spectrum 3log(2), and classical prediction 2. The classical regime log(2)&lt;1 is inhabited, but its bounded approximation is not an exact equality.</p>
+        <p>Viscous friction eta=3 produces distinct Brownian spectra 9log(2)/pi and 10log(2)/pi rather than high-frequency white noise. Electric dipole data e=2, c=2, omega=2 give radiation resistance 4/3 and isotropic density 3=1+2, with separate zero-point and Planck terms. Acoustic volume pressure 3/(2pi^2) and wall pressure 3/pi^2 differ by exactly two; the rigid wall has a velocity node and the independent adiabatic sound relation gives c^2=4.</p>
+        <p>The initially isolated source and dissipative system are distinct. Their later coupling erases source periodicity and coherence while respecting energy balance 10=2+8; zero completed and one proposed general irreversibility theory retain the original open scope. These reconstructed physical instances, the transition-sum control, the fixed-coordinate frequency control, and the atomic-density distinction are protected by 38 physically inhabited Callen-Welton boundaries.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (136)</h3>
+            <p class="identifier-run"><code>the_thermal_occupation_is_positive_and_bounded_by_equipartition</code><span aria-hidden="true"> · </span><code>the_exact_quantum_energy_has_a_controlled_classical_error</code><span aria-hidden="true"> · </span><code>a_small_quantum_to_thermal_ratio_gives_a_relative_error_bound</code><span aria-hidden="true"> · </span><code>the_energy_factor_is_the_existing_canonical_spectral_factor</code><span aria-hidden="true"> · </span><code>the_cycle_mean_is_the_actual_in_phase_power</code><span aria-hidden="true"> · </span><code>complex_impedance_separates_dissipation_from_reactance</code><span aria-hidden="true"> · </span><code>complex_force_response_gives_the_original_peak_amplitude_coefficient</code><span aria-hidden="true"> · </span><code>the_force_has_the_original_sinusoidal_time_dependence</code><span aria-hidden="true"> · </span><code>positive_frequency_has_a_positive_period</code><span aria-hidden="true"> · </span><code>the_time_average_equals_the_phase_cycle_average</code><span aria-hidden="true"> · </span><code>the_actual_period_average_derives_equation_two_thirteen</code><span aria-hidden="true"> · </span><code>absorption_and_emission_rates_have_the_actual_canonical_ratio</code><span aria-hidden="true"> · </span><code>rate_difference_and_energy_transfer_derive_quadratic_absorption</code><span aria-hidden="true"> · </span><code>a_nonzero_drive_compares_quantum_absorption_with_actual_cycle_power</code><span aria-hidden="true"> · </span><code>the_original_matrix_prefactors_derive_quantum_force_noise</code><span aria-hidden="true"> · </span><code>canonical_absorption_is_passive_even_when_a_selected_matrix_element_vanishes</code><span aria-hidden="true"> · </span><code>the_heisenberg_coordinate_derivative_is_the_commutator_velocity</code><span aria-hidden="true"> · </span><code>energy_diagonal_coordinate_entries_have_zero_velocity</code><span aria-hidden="true"> · </span><code>the_two_velocity_matrix_elements_supply_the_squared_gap</code><span aria-hidden="true"> · </span><code>the_velocity_transition_spectra_are_the_coordinate_spectra_times_frequency_squared</code><span aria-hidden="true"> · </span><code>velocity_squares_and_the_energy_gap_jacobian_give_the_original_noise_prefactor</code><span aria-hidden="true"> · </span><code>a_positive_energy_gap_change_has_the_actual_planck_jacobian</code><span aria-hidden="true"> · </span><code>the_spectral_relation_gives_the_finite_original_noise_integral</code><span aria-hidden="true"> · </span><code>the_classical_reference_is_an_actual_resistance_integral</code><span aria-hidden="true"> · </span><code>the_classical_reference_is_integrable</code><span aria-hidden="true"> · </span><code>the_quantum_to_classical_spectral_error_is_controlled_in_the_response_band</code><span aria-hidden="true"> · </span><code>a_passband_classical_regime_controls_the_actual_integrated_noise_error</code><span aria-hidden="true"> · </span><code>the_angular_reference_integrates_actual_positive_frequencies</code><span aria-hidden="true"> · </span><code>the_calculated_pointwise_spectrum_also_represents_the_measured_spectral_integral</code><span aria-hidden="true"> · </span><code>the_calculated_spectrum_and_actual_readout_derive_equations_four_eight_through_four_eleven</code><span aria-hidden="true"> · </span><code>equation_four_nine_makes_selected_oscillator_energy_positive</code><span aria-hidden="true"> · </span><code>the_one_bin_formula_readout_has_actual_finite_integrals</code><span aria-hidden="true"> · </span><code>the_one_bin_noise_is_the_calculated_quantum_spectrum</code><span aria-hidden="true"> · </span><code>original_quantum_nyquist_formula_and_inhabited_classical_regime_are_consistent</code><span aria-hidden="true"> · </span><code>named_generalized_relation_does_not_supply_printed_nyquist_formula</code><span aria-hidden="true"> · </span><code>the_two_level_response_has_positive_physical_parameters</code><span aria-hidden="true"> · </span><code>the_two_level_response_compares_actual_cycle_power_and_absorbed_energy</code><span aria-hidden="true"> · </span><code>the_two_level_force_noise_is_computed_and_strictly_positive</code><span aria-hidden="true"> · </span><code>a_nonzero_canonical_probe_has_the_actual_quantum_noise_relation</code><span aria-hidden="true"> · </span><code>the_unprobed_system_has_the_same_canonical_fluctuations</code><span aria-hidden="true"> · </span><code>zero_drive_power_balance_does_not_determine_the_noise_resistance_relation</code><span aria-hidden="true"> · </span><code>a_reactive_periodic_response_has_no_in_phase_dissipation</code><span aria-hidden="true"> · </span><code>peak_amplitude_and_rms_amplitude_do_not_have_the_same_power_coefficient</code><span aria-hidden="true"> · </span><code>the_finite_bin_uses_an_actual_measure_and_computed_quantum_formula</code><span aria-hidden="true"> · </span><code>the_exact_quantum_formula_is_valid_outside_the_selected_classical_regime</code><span aria-hidden="true"> · </span><code>a_controlled_classical_approximation_is_not_an_exact_quantum_equality</code><span aria-hidden="true"> · </span><code>the_computed_oscillator_energy_is_not_exactly_classical_in_the_comparison_regime</code><span aria-hidden="true"> · </span><code>a_finite_spectral_bin_is_not_the_original_continuum_frequency_measure</code><span aria-hidden="true"> · </span><code>the_two_frequency_bins_have_finite_actual_quantum_noise</code><span aria-hidden="true"> · </span><code>the_two_bin_means_are_the_sums_of_their_actual_spectral_weights</code><span aria-hidden="true"> · </span><code>one_low_selected_frequency_does_not_control_the_integrated_classical_error</code><span aria-hidden="true"> · </span><code>the_unfiltered_continuum_has_the_actual_angular_measure_and_pointwise_quantum_relation</code><span aria-hidden="true"> · </span><code>a_pointwise_quantum_relation_does_not_make_the_continuum_noise_integrable</code><span aria-hidden="true"> · </span><code>canonical_transitions_derive_original_detailed_balance_and_sums</code><span aria-hidden="true"> · </span><code>original_matrix_element_readouts_derive_quantum_noise_relation</code><span aria-hidden="true"> · </span><code>canonical_matrix_elements_and_classical_comparison_retain_original_scope</code><span aria-hidden="true"> · </span><code>original_boltzmann_difference_sum_zero_point_and_classical_scope_are_inhabited</code><span aria-hidden="true"> · </span><code>original_brownian_nonwhite_dipole_planck_and_double_wall_noise_are_inhabited</code><span aria-hidden="true"> · </span><code>original_distinct_source_loses_coherence_without_completing_irreversibility_theory</code><span aria-hidden="true"> · </span><code>dissipation_setup_retains_extensive_coordinate_and_conjugate_force</code><span aria-hidden="true"> · </span><code>quantum_transition_calculation_establishes_linear_dissipation</code><span aria-hidden="true"> · </span><code>established_dissipation_retains_extensive_coordinate_and_conjugate_force</code><span aria-hidden="true"> · </span><code>zero_force_matrix_sum_establishes_spontaneous_force_noise</code><span aria-hidden="true"> · </span><code>established_dissipation_supplies_canonical_response_inputs</code><span aria-hidden="true"> · </span><code>established_fluctuation_supplies_the_coordinate_noise_readout</code><span aria-hidden="true"> · </span><code>separate_power_and_noise_readouts_derive_the_quantum_relation</code><span aria-hidden="true"> · </span><code>canonical_dissipation_makes_the_measured_resistance_nonnegative</code><span aria-hidden="true"> · </span><code>the_oscillator_readout_retains_the_selected_energy_and_zero_point</code><span aria-hidden="true"> · </span><code>raw_source_readouts_and_canonical_power_derive_the_selected_spectral_balance</code><span aria-hidden="true"> · </span><code>canonical_source_calculations_derive_the_actual_spectral_formula</code><span aria-hidden="true"> · </span><code>a_selected_small_quantum_gap_controls_the_classical_spectral_error</code><span aria-hidden="true"> · </span><code>common_spectral_sums_establish_generalized_quantum_noise_relation</code><span aria-hidden="true"> · </span><code>generalized_relation_retains_selected_nyquist_formula_package</code><span aria-hidden="true"> · </span><code>generalized_relation_retains_printed_equations_four_eight_through_four_eleven</code><span aria-hidden="true"> · </span><code>generalized_relation_exposes_the_actual_angular_frequency_integral</code><span aria-hidden="true"> · </span><code>generalized_relation_retains_the_finite_energy_to_frequency_jacobian</code><span aria-hidden="true"> · </span><code>generalized_relation_retains_the_controlled_integrated_classical_error</code><span aria-hidden="true"> · </span><code>generalized_relation_retains_original_detailed_balance_and_quantum_noise</code><span aria-hidden="true"> · </span><code>generalized_relation_retains_actual_canonical_transition_noise</code><span aria-hidden="true"> · </span><code>generalized_relation_retains_normalized_canonical_law</code><span aria-hidden="true"> · </span><code>positive_frequency_noise_retains_nonvacuous_canonical_response</code><span aria-hidden="true"> · </span><code>generalized_relation_retains_one_hamiltonian_and_coordinate</code><span aria-hidden="true"> · </span><code>generalized_relation_reconstructs_both_coordinate_spectral_measures</code><span aria-hidden="true"> · </span><code>generalized_coordinate_band_has_the_full_transition_sum</code><span aria-hidden="true"> · </span><code>active_coordinate_band_has_nonzero_canonical_weight</code><span aria-hidden="true"> · </span><code>generalized_noise_line_has_the_original_hamiltonian_time_phase</code><span aria-hidden="true"> · </span><code>viscous_drag_implies_qualified_brownian_force_noise</code><span aria-hidden="true"> · </span><code>brownian_route_retains_original_friction_and_nonwhite_quantum_spectrum</code><span aria-hidden="true"> · </span><code>radiation_resistance_yields_vacuum_field_and_planck_spectrum</code><span aria-hidden="true"> · </span><code>vacuum_route_retains_original_dipole_resistance_and_split_energy_density</code><span aria-hidden="true"> · </span><code>acoustic_impedance_yields_volume_wall_and_thermodynamic_pressure_noise</code><span aria-hidden="true"> · </span><code>acoustic_route_retains_original_double_wall_noise_and_adiabatic_sound</code><span aria-hidden="true"> · </span><code>coherent_periodic_source_coupling_establishes_fluctuation_backreaction_interpretation</code><span aria-hidden="true"> · </span><code>coherence_interpretation_does_not_complete_future_irreversibility_theory</code><span aria-hidden="true"> · </span><code>complete_interpretation_retains_two_system_backreaction_and_open_scope</code><span aria-hidden="true"> · </span><code>coherence_route_retains_original_two_system_transfer_and_open_program</code><span aria-hidden="true"> · </span><code>equilibrium_noise_dissipation_model_retains_exact_paper_semantics</code><span aria-hidden="true"> · </span><code>callen_welton_inputs_make_shared_noise_dissipation_route_applicable</code><span aria-hidden="true"> · </span><code>callen_welton_raw_source_inputs_make_shared_noise_dissipation_route_applicable</code><span aria-hidden="true"> · </span><code>callen_welton_source_inputs_realize_structural_noise_dissipation_explanation</code><span aria-hidden="true"> · </span><code>callen_welton_source_inputs_realize_source_structural_noise_dissipation_explanation</code><span aria-hidden="true"> · </span><code>callen_welton_relation_realizes_shared_noise_dissipation</code><span aria-hidden="true"> · </span><code>callen_welton_relation_realizes_structural_noise_dissipation_explanation</code><span aria-hidden="true"> · </span><code>callen_welton_route_exhibits_nonvacuous_shared_noise_dissipation</code><span aria-hidden="true"> · </span><code>shared_relation_retains_positive_frequency_mean_square_force_spectrum</code><span aria-hidden="true"> · </span><code>callen_welton_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>callen_welton_route_establishes_theory_model_grounded_noise_dissipation</code><span aria-hidden="true"> · </span><code>grounded_callen_welton_relation_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>generalized_force_label_does_not_supply_extensive_conjugacy</code><span aria-hidden="true"> · </span><code>positive_temperature_does_not_fix_the_boltzmann_transition_ratio</code><span aria-hidden="true"> · </span><code>detailed_balance_does_not_supply_the_dissipative_transition_difference</code><span aria-hidden="true"> · </span><code>dissipative_transition_difference_does_not_supply_fluctuation_sum</code><span aria-hidden="true"> · </span><code>fluctuation_transition_sum_does_not_supply_boltzmann_detailed_balance</code><span aria-hidden="true"> · </span><code>correct_spectral_sums_do_not_supply_the_zero_point_energy</code><span aria-hidden="true"> · </span><code>positive_zero_point_energy_does_not_supply_the_planck_occupation_term</code><span aria-hidden="true"> · </span><code>positive_planck_occupation_does_not_supply_the_zero_point_term</code><span aria-hidden="true"> · </span><code>positive_resistance_does_not_supply_the_quantum_noise_spectrum</code><span aria-hidden="true"> · </span><code>exact_quantum_noise_does_not_imply_the_classical_noise_value</code><span aria-hidden="true"> · </span><code>low_frequency_regime_does_not_make_the_quantum_oscillator_exactly_classical</code><span aria-hidden="true"> · </span><code>positive_friction_does_not_supply_the_brownian_force_spectrum</code><span aria-hidden="true"> · </span><code>correct_low_frequency_brownian_noise_does_not_make_high_frequency_noise_white</code><span aria-hidden="true"> · </span><code>brownian_force_noise_does_not_supply_electric_dipole_radiation_resistance</code><span aria-hidden="true"> · </span><code>dipole_radiation_resistance_does_not_supply_electric_field_variance</code><span aria-hidden="true"> · </span><code>electric_field_variance_does_not_supply_the_isotropic_energy_density</code><span aria-hidden="true"> · </span><code>vacuum_zero_point_density_does_not_supply_the_planck_density</code><span aria-hidden="true"> · </span><code>vacuum_planck_density_does_not_supply_the_zero_point_density</code><span aria-hidden="true"> · </span><code>positive_volume_pressure_does_not_supply_the_doubled_wall_pressure</code><span aria-hidden="true"> · </span><code>doubled_wall_pressure_does_not_supply_the_rigid_wall_velocity_node</code><span aria-hidden="true"> · </span><code>a_rigid_wall_velocity_node_does_not_supply_the_adiabatic_sound_formula</code><span aria-hidden="true"> · </span><code>distinct_source_and_dissipative_systems_do_not_imply_initial_isolation</code><span aria-hidden="true"> · </span><code>initial_source_coherence_does_not_supply_later_system_coupling</code><span aria-hidden="true"> · </span><code>later_system_coupling_does_not_supply_equilibrium_fluctuation_backreaction</code><span aria-hidden="true"> · </span><code>fluctuation_backreaction_does_not_by_itself_erase_source_coherence</code><span aria-hidden="true"> · </span><code>loss_of_source_coherence_does_not_supply_the_energy_transfer_balance</code><span aria-hidden="true"> · </span><code>transferred_source_energy_does_not_supply_a_positive_thermal_remainder</code><span aria-hidden="true"> · </span><code>a_proposed_future_irreversibility_program_is_not_a_completed_theory</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (11)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>generalized_relation_atom_retains_selected_nyquist_formula_package</code><span aria-hidden="true"> · </span><code>perturbative_dissipation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>equilibrium_fluctuation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>generalized_noise_dissipation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>brownian_motion_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>vacuum_radiation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>acoustic_pressure_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>interpretation_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (14)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>calculation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>local_setup_and_scope_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>central_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>relation_route_exposes_selected_nyquist_formula_package</code><span aria-hidden="true"> · </span><code>application_and_interpretation_results_apply_selected_inputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>brownian_route_retains_controlled_high_frequency_scope</code><span aria-hidden="true"> · </span><code>acoustic_route_retains_controlled_high_frequency_scope</code><span aria-hidden="true"> · </span><code>future_theory_retains_open_obligation_status</code><span aria-hidden="true"> · </span><code>interpretation_result_retains_interpretive_status</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (24)</h3>
+            <p class="identifier-run"><code>dissipationSetup</code><span aria-hidden="true"> · </span><code>perturbativeDissipationCalculation</code><span aria-hidden="true"> · </span><code>establishedDissipation</code><span aria-hidden="true"> · </span><code>equilibriumFluctuationSetup</code><span aria-hidden="true"> · </span><code>equilibriumFluctuationCalculation</code><span aria-hidden="true"> · </span><code>establishedEquilibriumFluctuation</code><span aria-hidden="true"> · </span><code>generalizedRelationCalculation</code><span aria-hidden="true"> · </span><code>establishedGeneralizedRelation</code><span aria-hidden="true"> · </span><code>generalizedNyquistFormulaPackage</code><span aria-hidden="true"> · </span><code>sharedNoiseDissipation</code><span aria-hidden="true"> · </span><code>brownianSetup</code><span aria-hidden="true"> · </span><code>brownianCalculation</code><span aria-hidden="true"> · </span><code>brownianResult</code><span aria-hidden="true"> · </span><code>vacuumRadiationSetup</code><span aria-hidden="true"> · </span><code>vacuumRadiationCalculation</code><span aria-hidden="true"> · </span><code>vacuumRadiationResult</code><span aria-hidden="true"> · </span><code>acousticSetup</code><span aria-hidden="true"> · </span><code>acousticCalculation</code><span aria-hidden="true"> · </span><code>acousticResult</code><span aria-hidden="true"> · </span><code>coherentSource</code><span aria-hidden="true"> · </span><code>sourceDissipativeCoupling</code><span aria-hidden="true"> · </span><code>coherenceInterpretationCalculation</code><span aria-hidden="true"> · </span><code>futureTheoryAssessment</code><span aria-hidden="true"> · </span><code>interpretationAndScopeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (24)</h3>
+            <p class="identifier-run"><code>dissipationSetup</code><span aria-hidden="true"> · </span><code>dissipationCalculation</code><span aria-hidden="true"> · </span><code>dissipationResult</code><span aria-hidden="true"> · </span><code>fluctuationSetup</code><span aria-hidden="true"> · </span><code>fluctuationCalculation</code><span aria-hidden="true"> · </span><code>fluctuationResult</code><span aria-hidden="true"> · </span><code>relationCalculation</code><span aria-hidden="true"> · </span><code>relationResult</code><span aria-hidden="true"> · </span><code>relationFormula</code><span aria-hidden="true"> · </span><code>sharedResult</code><span aria-hidden="true"> · </span><code>brownianSetup</code><span aria-hidden="true"> · </span><code>brownianCalculation</code><span aria-hidden="true"> · </span><code>brownianResult</code><span aria-hidden="true"> · </span><code>vacuumSetup</code><span aria-hidden="true"> · </span><code>vacuumCalculation</code><span aria-hidden="true"> · </span><code>vacuumResult</code><span aria-hidden="true"> · </span><code>acousticSetup</code><span aria-hidden="true"> · </span><code>acousticCalculation</code><span aria-hidden="true"> · </span><code>acousticResult</code><span aria-hidden="true"> · </span><code>coherentSource</code><span aria-hidden="true"> · </span><code>coupling</code><span aria-hidden="true"> · </span><code>interpretationCalculation</code><span aria-hidden="true"> · </span><code>futureAssessment</code><span aria-hidden="true"> · </span><code>interpretationResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (24)</h3>
+            <p class="identifier-run"><code>stateDissipationSetup</code><span aria-hidden="true"> · </span><code>supplyDissipationCalculation</code><span aria-hidden="true"> · </span><code>deriveDissipationResult</code><span aria-hidden="true"> · </span><code>stateFluctuationSetup</code><span aria-hidden="true"> · </span><code>supplyFluctuationCalculation</code><span aria-hidden="true"> · </span><code>deriveFluctuationResult</code><span aria-hidden="true"> · </span><code>supplyRelationCalculation</code><span aria-hidden="true"> · </span><code>deriveRelationResult</code><span aria-hidden="true"> · </span><code>retainRelationFormulaPackage</code><span aria-hidden="true"> · </span><code>realizeSharedResult</code><span aria-hidden="true"> · </span><code>stateBrownianSetup</code><span aria-hidden="true"> · </span><code>supplyBrownianCalculation</code><span aria-hidden="true"> · </span><code>deriveBrownianResult</code><span aria-hidden="true"> · </span><code>stateVacuumSetup</code><span aria-hidden="true"> · </span><code>supplyVacuumCalculation</code><span aria-hidden="true"> · </span><code>deriveVacuumResult</code><span aria-hidden="true"> · </span><code>stateAcousticSetup</code><span aria-hidden="true"> · </span><code>supplyAcousticCalculation</code><span aria-hidden="true"> · </span><code>deriveAcousticResult</code><span aria-hidden="true"> · </span><code>stateCoherentSource</code><span aria-hidden="true"> · </span><code>stateCoupling</code><span aria-hidden="true"> · </span><code>supplyInterpretationCalculation</code><span aria-hidden="true"> · </span><code>stateFutureAssessment</code><span aria-hidden="true"> · </span><code>deriveInterpretationResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (7)</h3>
+            <p class="identifier-run"><code>perturbativeDissipation</code><span aria-hidden="true"> · </span><code>equilibriumFluctuation</code><span aria-hidden="true"> · </span><code>generalizedNoiseDissipation</code><span aria-hidden="true"> · </span><code>brownianMotion</code><span aria-hidden="true"> · </span><code>vacuumRadiation</code><span aria-hidden="true"> · </span><code>acousticPressure</code><span aria-hidden="true"> · </span><code>interpretationScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (7)</h3>
+            <p class="identifier-run"><code>quantumTransitionDissipation</code><span aria-hidden="true"> · </span><code>zeroForceEquilibriumFluctuation</code><span aria-hidden="true"> · </span><code>generalizedQuantumNyquistRelation</code><span aria-hidden="true"> · </span><code>viscousDragSpecialization</code><span aria-hidden="true"> · </span><code>dipoleRadiationSpecialization</code><span aria-hidden="true"> · </span><code>acousticRadiationSpecialization</code><span aria-hidden="true"> · </span><code>coherenceInterpretationAndFutureProgram</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="perturbativeDissipation">
+        <h3 data-route-field="identifier"><code>perturbativeDissipation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>quantumTransitionDissipation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDissipationSetup</code>, <code>supplyDissipationCalculation</code>, <code>deriveDissipationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>dissipationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="equilibriumFluctuation">
+        <h3 data-route-field="identifier"><code>equilibriumFluctuation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>zeroForceEquilibriumFluctuation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>perturbativeDissipation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFluctuationSetup</code>, <code>supplyFluctuationCalculation</code>, <code>deriveFluctuationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>fluctuationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="generalizedNoiseDissipation">
+        <h3 data-route-field="identifier"><code>generalizedNoiseDissipation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>generalizedQuantumNyquistRelation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>equilibriumFluctuation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyRelationCalculation</code>, <code>deriveRelationResult</code>, <code>retainRelationFormulaPackage</code>, <code>realizeSharedResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>relationFormula</code>, <code>relationResult</code>, <code>sharedResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="brownianMotion">
+        <h3 data-route-field="identifier"><code>brownianMotion</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>viscousDragSpecialization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>generalizedNoiseDissipation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateBrownianSetup</code>, <code>supplyBrownianCalculation</code>, <code>deriveBrownianResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>brownianResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="vacuumRadiation">
+        <h3 data-route-field="identifier"><code>vacuumRadiation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>dipoleRadiationSpecialization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>generalizedNoiseDissipation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateVacuumSetup</code>, <code>supplyVacuumCalculation</code>, <code>deriveVacuumResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>vacuumResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="acousticPressure">
+        <h3 data-route-field="identifier"><code>acousticPressure</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>acousticRadiationSpecialization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>generalizedNoiseDissipation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateAcousticSetup</code>, <code>supplyAcousticCalculation</code>, <code>deriveAcousticResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>acousticResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="interpretationScope">
+        <h3 data-route-field="identifier"><code>interpretationScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>coherenceInterpretationAndFutureProgram</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>generalizedNoiseDissipation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCoherentSource</code>, <code>stateCoupling</code>, <code>supplyInterpretationCalculation</code>, <code>stateFutureAssessment</code>, <code>deriveInterpretationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>interpretationResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong>
+      This edition translates proposition-valued Lean content into expository
+      physics prose while preserving route boundaries and epistemic qualifiers.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/CallenWelton1951.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/CallenWelton1951/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/CallenWelton1951/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>
+    ← Return to reading
+  </button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-dissipation","label":"Route: perturbative dissipation","terms":["perturbative dissipation","driven dissipation","linear dissipation","linear dissipative response"]},
+      {"target":"concept-impedance","label":"Concept: generalized impedance","terms":["generalized impedance","impedance","real part of that impedance","real dissipative impedance"]},
+      {"target":"concept-fluctuation","label":"Route: equilibrium force noise","terms":["equilibrium force noise","spontaneous equilibrium fluctuation","zero-force equilibrium noise","represented noise"]},
+      {"target":"concept-generalized","label":"Result: generalized noise–dissipation","terms":["generalized noise–dissipation relation","generalized quantum noise–dissipation theorem","generalized relation","quantum equality"]},
+      {"target":"concept-zero-point","label":"Quantum term: zero point","terms":["zero-point contribution","zero point","zero-point term"]},
+      {"target":"concept-classical","label":"Limit: classical and Nyquist","terms":["classical/Nyquist limit","classical limit","Nyquist specialization","high-temperature or low-frequency"]},
+      {"target":"concept-brownian","label":"Application: Brownian noise","terms":["qualified Brownian noise","Brownian force noise","Brownian specialization","classical Brownian relation"]},
+      {"target":"concept-vacuum","label":"Application: vacuum field","terms":["vacuum electric-field noise","vacuum electric-field fluctuations","vacuum-radiation specialization","isotropic field energy density"]},
+      {"target":"concept-planck","label":"Quantum term: Planck contribution","terms":["Planck contribution","Planck term","Planck radiation term"]},
+      {"target":"concept-acoustic","label":"Application: acoustic pressure","terms":["acoustic pressure noise","acoustic specialization","volume pressure fluctuation","wall pressure fluctuation"]},
+      {"target":"concept-wall","label":"Result: wall factor of two","terms":["wall factor of two","twice the volume variance","wall pressure variance"]},
+      {"target":"concept-coherence","label":"Interpretation: loss of coherence","terms":["fluctuation-induced loss of coherence","loss of coherence","coherence destruction","periodic motion destroyed","energy randomization"]},
+      {"target":"concept-future","label":"Scope: future irreversible theory","terms":["future irreversible theory","future-theory assessment","general theory of irreversible processes","future work"]},
+      {"target":"concept-shared","label":"Framework: shared equilibrium noise","terms":["shared equilibrium-noise model","shared framework","shared result","shared noise–dissipation pattern"]},
+      {"target":"eq-dissipation","label":"Equation 1: driven response","terms":["transition matrix-element sum","Boltzmann weights","quadratic dissipated power"]},
+      {"target":"eq-fluctuation","label":"Equation 2: spontaneous noise","terms":["no applied generalized force","response-fluctuation matrix sum"]},
+      {"target":"eq-quantum-relation","label":"Equation 3: quantum relation","terms":["quantum-noise function","common spectral construct","oscillator mean-energy factor"]},
+      {"target":"eq-classical-limit","label":"Equation 4: classical limit","terms":["classical-noise function","Nyquist’s relation"]},
+      {"target":"eq-brownian","label":"Equation 5: Brownian scope","terms":["viscous friction","white-noise spectrum","high frequency"]},
+      {"target":"eq-vacuum","label":"Equation 6: vacuum radiation","terms":["dipole radiation resistance","radiating electric dipole"]},
+      {"target":"eq-acoustic","label":"Equation 7: acoustic pressure","terms":["acoustic radiation impedance","direct acoustic-mode calculation","thermodynamic pressure expression"]},
+      {"target":"eq-interpretation","label":"Equation 8: coherence interpretation","terms":["initially coherent source","dense dissipative system"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

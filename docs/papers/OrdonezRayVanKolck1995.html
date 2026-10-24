@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Ordóñez, Ray, and van Kolck's 1995 chiral two-nucleon potential paper.">
+  <title>The Two-Nucleon Potential from Chiral Lagrangians — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 128</span></div>
+      <p class="kicker">Formal reconstruction · low-energy degrees of freedom, chiral power counting, irreducible diagrams, reducible iteration, third-order momentum-space potential, one- and two-pion exchange, Delta intermediate states, Gaussian cutoff, contact absorption, coordinate-space derivatives, radial Schrödinger equations, scattering and deuteron observables, empirical fit, and explicit scope limits</p>
+      <h1>The Two-Nucleon Potential from Chiral Lagrangians</h1>
+      <p class="subtitle">A finite-order perturbative potential, a nonperturbative dynamical solution, and the precise empirical and regulator qualifications retained by the Lean formalization</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> C. Ordóñez, L. Ray, and U. van Kolck</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.OrdonezRayVanKolck1995</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">At low energy, soft pions, nucleons, and the Delta isobar are retained while heavy mesons and higher baryons are integrated out; momenta are soft relative to the hard scale and baryons are nonrelativistic. The paper-local counting readout now retains ν=4−A+2L−2C+Σ<sub>i</sub>V<sub>i</sub>Δ<sub>i</sub>, Δ<sub>i</sub>=d<sub>i</sub>+f<sub>i</sub>/2−2, Δ<sub>i</sub>≥0, and the two-nucleon A=2, C=1 specialization ν=2L+Σ<sub>i</sub>V<sub>i</sub>Δ<sub>i</sub>. A supplied chiral-index calculation, together with natural couplings and the nonnegative vertex bound, yields sound power counting complete through third order. Two-nucleon irreducible contributions define the potential, while reducible nucleon-only intermediate states return through iteration: the potential is constructed perturbatively, but the full amplitude is nonperturbative and requires solving the dynamical equation. The momentum route now retains the literal p. 10 scalar matrix-element shadow of V<sup>(0)</sup>: static one-pion exchange with the −(2g<sub>A</sub>/F<sub>π</sub>)<sup>2</sup> coefficient, isospin and spin-momentum factors, pion denominator, and C<sub>S</sub>/C<sub>T</sub> contacts, together with V<sup>(1)</sup>=0. A supplied momentum-space calculation also gives second-order derivative contacts, two-pion exchange, Delta and recoil contributions, and a third-order nonlinear chiral term; higher orders are explicitly omitted. A controlled Gaussian regulator below the hard scale handles potential and iteration divergences, contacts absorb regulator dependence through the computed order, and a Fourier calculation yields a smooth coordinate potential containing first- and second-derivative operators. Radial singlet and coupled-triplet equations, an auxiliary removal of first derivatives, and scattering or negative-energy boundary conditions select scattering and deuteron values. Fits are mostly quantitative through 100 MeV, mostly qualitative from 100 to 300 MeV, and qualitatively stable over the stated cutoff range. These results do not establish regulator independence, reliable short-range wave-function components, or controlled higher-energy predictions; improved accuracy or energy reach requires higher chiral orders.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">7 routes · 31 semantic claims · 31 sourced steps · 1 independent power-counting root · 1 irreducible/reducible organization route · 1 third-order momentum-potential route · 1 regulated coordinate-space route · 1 nonperturbative Schrödinger-iteration route · 1 empirical-fit route · 1 explicit-scope route whose higher-order obligation is the declared main conclusion · 1 grounded shared mixed interaction/dynamics adapter · 9 formal countermodels · 3 epistemic-status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal reconstruction separates the potential from the dynamics it generates. Before the shared soundness contract is used, the Lean readout retains the original vertex-index sum, the vertex formula, the nonnegativity requirement, and the two-nucleon specialization. Chiral counting then organizes a finite-order sum of irreducible diagrams. Nucleon-only reducible diagrams are not included in that potential; they are regenerated by iteration. Thus perturbative potential construction coexists with nonperturbative full dynamics.</p>
+        <p>The p. 10 leading and first-order potential formulas are retained as a selected scalar matrix-element package before the named order outputs are used. Momentum-space diagram evaluation, spin/isospin operator algebra, regularization and Fourier transformation, radial reduction, numerical solution, and empirical fitting remain explicit calculation inputs. Lean checks the resulting order structure, coordinate operator, observables, and scope statements without reproducing those calculations.</p>
+        <p>The empirical result is deliberately local. Quantitative low-energy agreement, qualitative higher-energy behavior, and qualitative cutoff stability do not imply a controlled higher-energy expansion, regulator-independent prediction, or realistic short-range components. The formal main conclusion is the need for omitted higher orders.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement below comes only from <code>OrdonezRayVanKolck1995.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Diagram sums, Fourier transforms, numerical integrations, and fits remain independent named proposition-valued inputs; result steps combine them with selected local facts or certified predecessor outputs. No later EFT renormalization claim or numerical formula is imported.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#counting">2 · Degrees and counting</a><a href="#organization">3 · Potential versus dynamics</a><a href="#momentum">4 · Momentum-space orders</a><a href="#regularization">5 · Coordinate potential</a><a href="#iteration">6 · Schrödinger iteration</a><a href="#fit-scope">7 · Fit and scope</a><a href="#shared-semantics">8 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The argument is a seven-stage pipeline from low-energy selection to an explicit higher-order obligation</h2></div>
+        <p class="lead dropcap">Power counting is the sole independent route root. Inside every route, the supplied calculation remains a separate source hypothesis rather than a consequence of page order. The counting output feeds the irreducible/reducible organization, which in turn supports the explicit third-order potential. That potential is regularized and Fourier transformed, then iterated through radial Schrödinger equations. Scattering and bound-state outputs feed the fit. The final scope route draws on omitted momentum orders and the empirical assessment.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>Low-energy chiral counting</strong><span>selected pions, nucleons, Delta · ν formula · Δ<sub>i</sub>≥0 · sound and complete through third order</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ classify intermediate states</div>
+          <div class="route-node entropy"><strong>Potential / dynamics separation</strong><span>irreducible diagrams in the potential · reducible diagrams restored by iteration</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ supplied diagram calculation</div>
+          <div class="route-node entropy"><strong>Momentum potential through order three</strong><span>leading, vanishing first, second, and third orders · higher orders omitted</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ cutoff, contacts, and Fourier transform</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node extension"><strong>Coordinate potential</strong><span>regulated · smooth origin · first- and second-derivative terms</span></div><div class="route-arrow" aria-hidden="true">↓ radial solution</div><div class="route-node primary"><strong>Scattering and deuteron values</strong><span>nonperturbative iteration · channel projection · boundary conditions</span></div></div>
+            <div class="route-branch"><div class="route-node warning"><strong>Empirical and scope assessment</strong><span>quantitative low energy · qualitative higher energy · partial cutoff compensation · short-range warning · higher orders required</span></div></div>
+          </div>
+          <figcaption id="route-caption">Figure 1. Seven routes. The source map chooses the higher-order requirement as its main conclusion, making the truncation boundary part of the paper's formal result.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Low-energy fields to sound power counting</td><td><span class="status deferred">deferred counting calculation</span></td><td>Naturalness alone does not supply soundness or completeness.</td></tr>
+          <tr><td>Diagram classes to potential/full-amplitude organization</td><td><span class="status paper-derivation">definition and paper reduction</span></td><td>Perturbative potential construction is distinct from full dynamics.</td></tr>
+          <tr><td>Counting to explicit potential orders</td><td><span class="status deferred">deferred diagram calculation</span></td><td>Order four and higher contributions remain uncalculated.</td></tr>
+          <tr><td>Divergent loops to coordinate potential</td><td><span class="status approximation">controlled cutoff construction</span></td><td>Contacts absorb dependence through the calculated order, not exactly at all orders.</td></tr>
+          <tr><td>Coordinate potential to observables</td><td><span class="status deferred">deferred numerical solution</span></td><td>The potential must be iterated nonperturbatively.</td></tr>
+          <tr><td>Calculated values to empirical agreement</td><td><span class="status deferred">deferred fit</span></td><td>Quantitative and qualitative energy domains are distinct.</td></tr>
+          <tr><td>Cutoff comparison to independence</td><td><span class="status approximation">qualitative stability only</span></td><td>Partial compensation by refitting is not regulator independence.</td></tr>
+          <tr><td>Fit to physical scope</td><td><span class="status open">explicit limitations</span></td><td>Short-range reliability and omitted higher orders remain open obligations.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="counting">
+        <div class="section-head"><span class="section-number">02</span><h2>The low-energy theory retains the literal chiral-index formula before abstract power counting</h2></div>
+        <p class="lead">The setup marks soft pions, nucleons, and the Delta isobar as relevant in the low-energy regime. Heavy mesons and higher baryons are integrated out. The Lagrangian shares the underlying symmetries, soft momenta are small relative to the hard scale, and baryons are treated nonrelativistically.</p>
+
+        <p><code>ChiralVertexIndexReadout</code> stores one interaction type's multiplicity V<sub>i</sub>, derivative or pion-mass count d<sub>i</sub>, fermion-field count f<sub>i</sub>, and index Δ<sub>i</sub>. <code>ChiralIndexFormulaReadout</code> stores A, L, C, the finite vertex list, and ν. Its proposition-valued clauses <code>EquationTwoAt</code>, <code>EquationOneAt</code>, <code>EquationThreeAt</code>, <code>TwoNucleonScopeAt</code>, and <code>EquationFourteenAt</code> retain the source formulas:</p>
+
+        <div class="equation" id="eq-chiral-index">
+          Δ<sub>i</sub> = d<sub>i</sub> + f<sub>i</sub>/2 − 2,
+          &nbsp;&nbsp; Δ<sub>i</sub> ≥ 0,
+          <br>
+          ν = 4 − A + 2L − 2C + Σ<sub>i</sub>V<sub>i</sub>Δ<sub>i</sub>,
+          <br>
+          A = 2, C = 1
+          &nbsp;&nbsp;⇒&nbsp;&nbsp;
+          ν = 2L + Σ<sub>i</sub>V<sub>i</sub>Δ<sub>i</sub> ≥ 0.
+          <span class="condition"><code>SourceFormulaAt</code> · <code>EquationFourteenAt</code>; preprint pp. 4–5 and p. 9, equations (1)–(3) and (14)</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p><code>FormulaDomainAt</code> keeps f<sub>i</sub>/2 untruncated by requiring even fermion counts. <code>equation_one_specializes_to_equation_fourteen</code> checks the A=2, C=1 reduction. <code>equation_three_and_fourteen_make_two_nucleon_index_nonnegative</code> checks the lower bound, while <code>source_formula_and_two_nucleon_scope_retain_equation_fourteen_and_nonnegative_index</code> packages both consequences. The countermodel <code>equations_one_two_and_fourteen_do_not_supply_nonnegative_index_without_equation_three</code> has one negative-index vertex: equations (1), (2), and (14) hold, but ν is negative when equation (3) is removed.</p>
+
+        <p>The framework bridge <code>ChiralIndexSourceFormulaAt</code> is retained by <code>chiral_power_counting_derivation_retains_source_formula</code> and exposed as <code>chiralIndexSourceFormula</code> through <code>retainChiralIndexSourceFormula</code>. <code>chiral_index_source_formula_retains_equations_one_through_three_and_fourteen</code> projects its checked formula consequences. The separate chiral-counting derivation still assumes natural couplings and supplies soundness and completeness through third order; the source equations do not manufacture that shared contract by themselves.</p>
+
+        <div class="equation conclusion" id="eq-counting">
+          low-energy field selection + chiral symmetry and scale separation
+          + natural couplings + supplied index calculation
+          <br>
+          ⇒ sound power counting complete through third order.
+          <span class="condition"><code>chiral_setup_realizes_sound_complete_power_counting</code>; preprint pp. 2–6, equations (1)–(3)</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>The derivation, not the word “natural,” establishes the formal counting properties. <code>naturalness_label_does_not_supply_sound_power_counting</code> keeps a positive bound on a dimensionless coefficient while leaving a separate ordering residual nonzero.</p>
+      </section>
+
+      <section id="organization">
+        <div class="section-head"><span class="section-number">03</span><h2>Irreducible diagrams define the potential; reducible diagrams return through iteration</h2></div>
+        <p class="lead">The diagram setup distinguishes intermediate states. Irreducible contributions contain a pion or Delta; reducible contributions contain only nucleons. The organization calculation makes the third-order potential the sum of irreducible contributions and regenerates the reducible sector by iteration.</p>
+
+        <div class="equation conclusion" id="eq-organization">
+          complete finite-order counting + intermediate-state classification
+          + supplied organization calculation
+          <br>
+          ⇒ potential = sum of irreducible contributions through third order,
+          reducible contributions and the full amplitude generated by iteration,
+          potential constructed perturbatively,
+          full dynamics not perturbative,
+          and iteration required.
+          <span class="condition"><code>finite_order_counting_and_diagram_classification_organize_potential_dynamics</code>, <code>irreducible_diagrams_define_potential_while_reducible_diagrams_return_by_iteration</code>, and <code>perturbative_potential_and_nonperturbative_dynamics_are_distinct</code>; preprint p. 6</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>Two formal countermodels protect this division. Their finite witness retains a third-order irreducible contribution while its reducible iteration parameter is of order one and its amplitude residual is nonzero: perturbative potential construction neither implies perturbative full dynamics nor supplies the full amplitude without iteration.</p>
+      </section>
+
+      <section id="momentum">
+        <div class="section-head"><span class="section-number">04</span><h2>The supplied diagram calculation fixes four order statements and leaves the next orders open</h2></div>
+        <p class="lead">The momentum-space calculation is an explicit deferred input covering the declared diagrams through order three.</p>
+
+        <table><caption class="table-caption">Order-by-order potential content encoded in Lean</caption><thead><tr><th>Order</th><th>Formal output</th><th>Content retained</th></tr></thead><tbody>
+          <tr><td>Leading</td><td>Leading potential formula</td><td>Static one-pion exchange and leading contacts, with equation (15) retained as a selected matrix element</td></tr>
+          <tr><td>First</td><td>Zero potential</td><td>Correction forbidden by parity, with equation (16) retained as a zero matrix element</td></tr>
+          <tr><td>Second</td><td>Second-order formula</td><td>Derivative contacts, two-pion exchange, Delta intermediate exchange, recoil correction</td></tr>
+          <tr><td>Third</td><td>Third-order formula</td><td>Nonlinear chiral exchange</td></tr>
+          <tr><td>Higher</td><td>Omitted contributions begin</td><td>Two-loop graphs and new fourth-order vertices not included</td></tr>
+        </tbody></table>
+
+        <div class="equation" id="eq-leading-potential">
+          V<sup>(0)</sup> =
+          −(2g<sub>A</sub>/F<sub>π</sub>)<sup>2</sup>
+          (t<sub>1</sub>·t<sub>2</sub>)
+          ((σ<sub>1</sub>·q)(σ<sub>2</sub>·q))/(q<sup>2</sup>+m<sub>π</sub><sup>2</sup>)
+          + C<sub>S</sub> + C<sub>T</sub>(σ<sub>1</sub>·σ<sub>2</sub>),
+          <br>
+          V<sup>(1)</sup> = 0.
+          <span class="condition"><code>SourceFormulaAt</code>, <code>SelectedMomentumPotentialFormulaAt</code>; preprint p. 10, equations (15)–(16)</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p><code>MomentumPotentialFormulaReadout</code> stores one selected real matrix element of the operator-valued source formula. <code>SelectedMomentumPotentialFormulaAt</code> identifies its leading and first-order potential objects with the paper's selected orders and ties its displayed values to <code>potentialMatrixElementValueAt</code>. <code>selected_equation_fifteen_retains_leading_potential_matrix_element</code> and <code>selected_equation_sixteen_makes_first_order_matrix_element_zero</code> project the two source equations. The formula does not pretend to evaluate spin/isospin matrices or diagram integrals.</p>
+
+        <div class="equation conclusion" id="eq-momentum">
+          sound complete counting + irreducible potential organization
+          + supplied momentum-space diagram calculation
+          <br>
+          ⇒ leading, zero first-order, second-order, and third-order formulas fixed,
+          with the potential constructed perturbatively through third order
+          and higher contributions explicitly omitted.
+          <span class="condition"><code>chiral_counting_and_diagram_calculation_fix_potential_through_third_order</code>; preprint pp. 9–14, equations (14)–(25)</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>Leading one-pion exchange is one ingredient, not the complete potential. The existing countermodel states exactly that. <code>named_momentum_potential_does_not_supply_equations_fifteen_and_sixteen</code> separately blocks replacing the displayed OPE/contact coefficient and parity-zero correction by a name-only leading/first-order potential.</p>
+      </section>
+
+      <section id="regularization">
+        <div class="section-head"><span class="section-number">05</span><h2>A common cutoff regulates potential loops and nonperturbative iteration before Fourier transformation</h2></div>
+        <p class="lead">The regularization input records a divergent second-order loop and ultraviolet divergences from iteration. A Gaussian cutoff below the hard scale regulates both potential loops through third order and iteration of the third-order potential. Contact operators absorb regulator dependence through that computed order.</p>
+
+        <div class="equation conclusion" id="eq-coordinate">
+          divergent loop and iteration sectors
+          + selected below-hard-scale Gaussian regulator
+          + contact absorption through third order
+          + supplied Fourier calculation
+          <br>
+          ⇒ regulated coordinate potential = regulated Fourier transform,
+          smooth at the origin,
+          with first- and second-derivative terms.
+          <span class="condition"><code>regulator_contact_and_fourier_calculations_yield_coordinate_potential</code>; preprint pp. 13–15, equations (27)–(30)</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>“Absorbed through the computed order” is not “regulator independent.” The later fit finds only partial compensation of cutoff variation by refitting, and an explicit countermodel prevents upgrading that statement.</p>
+      </section>
+
+      <section id="iteration">
+        <div class="section-head"><span class="section-number">06</span><h2>Radial Schrödinger iteration turns the coordinate potential into scattering and bound-state values</h2></div>
+        <p class="lead">The supplied solution calculation projects the smooth coordinate potential into singlet and coupled-triplet radial equations. Because the operator contains first derivatives, an auxiliary transformation removes them and produces a standard second-order problem.</p>
+
+        <p>Asymptotic scattering boundary conditions select the scattering observable and its S-matrix value. Negative-energy bound-state conditions select the deuteron value.</p>
+
+        <div class="equation conclusion" id="eq-iteration">
+          irreducible potential organization + regulated coordinate operator
+          + supplied radial Schrödinger calculation
+          <br>
+          ⇒ singlet and triplet radial equations,
+          auxiliary removal of first derivatives,
+          scattering value from scattering asymptotics,
+          and deuteron value from bound-state asymptotics.
+          <span class="condition"><code>iterated_coordinate_potential_yields_scattering_and_bound_state_values</code>; preprint pp. 15–16, equations (31)–(34)</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>The result explicitly retains iteration as necessary. The finite-order interaction is not identified with the full scattering amplitude.</p>
+      </section>
+
+      <section id="fit-scope">
+        <div class="section-head"><span class="section-number">07</span><h2>The empirical support is quantitative at low energy and intentionally weaker beyond the fitted regime</h2></div>
+        <p class="lead">The supplied fit uses both scattering and deuteron observables and is restricted to the low-energy regime. Most fitted phase shifts agree quantitatively through 100 MeV. Predictions from 100 to 300 MeV are mostly qualitative. Cutoffs from 2.5 to 5 inverse femtometers yield qualitatively similar descriptions.</p>
+
+        <div class="equation conclusion" id="eq-fit">
+          iterated scattering and bound-state values + supplied fit
+          <br>
+          ⇒ quantitative agreement for most low-energy channels,
+          qualitative higher-energy agreement,
+          and qualitative cutoff stability.
+          <span class="condition"><code>LowEnergyFitCalculation</code>; preprint pp. 17–19</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>The final scope assessment joins those fit outputs to three limitations. The converse witness has zero low-energy fit residual but an order-one higher-energy expansion parameter, two close yet unequal cutoff predictions, and a nonzero omitted potential contribution despite nonzero leading one-pion exchange.</p>
+
+        <div class="equation" id="eq-scope">
+          empirical assessment + regulated potential + omitted orders
+          <br>
+          ⇒ cutoff variation only partly compensated by refitting,
+          short-range wave-function components not claimed physically reliable,
+          and higher chiral orders required for higher energy or improved accuracy.
+          <span class="condition"><code>fit_supports_scoped_low_energy_description_without_short_range_upgrade</code>; preprint pp. 18–20</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>The higher-order requirement is the source map's declared main conclusion. A good low-energy fit does not establish controlled higher-energy expansion; qualitative cutoff stability does not establish regulator independence.</p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">08</span><h2>The potential organization realizes a grounded mixed interaction/dynamics model</h2></div>
+        <p class="lead">The shared adapter selects the low-energy regime, third order, the power-counting context, the third-order potential, and the typed full NN scattering amplitude. Its finite interaction component requires soundness, completeness through third order, and perturbative construction. Its dynamical component requires nonperturbative treatment of that same amplitude, iteration of that same potential for it, and generation of the amplitude by that iteration.</p>
+
+        <div class="equation conclusion" id="eq-shared-dynamics">
+          sound complete third-order counting
+          + perturbatively constructed irreducible potential
+          + full dynamics nonperturbative
+          + required iteration generating the full amplitude
+          <br>
+          ⇒ direct nonvacuous finite-interaction / iterative-dynamics result;
+          the complete route and mixed organization are reconstructed from it.
+          <span class="condition"><code>chiral_potential_organization_realizes_shared_mixed_dynamics</code></span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <p>The paper-local theory is the potential-first two-nucleon description; the represented world is low-energy scattering and bound-state dynamics. Grounding requires the exact selected model and its nonvacuously counted, perturbatively constructed finite potential, but not nonperturbative dynamics or a completed iteration. The latter claims enter only through the direct established result and transfer at the pair consisting of the selected amplitude and low-energy regime.</p>
+
+        <div class="equation" id="eq-grounded-dynamics">
+          established mixed organization + paper-local theory/world interpretation
+          <br>
+          ⇒ theory–model grounded effective dynamics,
+          with every shared full-dynamics claim transferred
+          to both theory entailment and truth in the selected world.
+          <span class="condition"><code>chiral_potential_organization_establishes_theory_model_grounded_dynamics</code> and <code>grounded_chiral_potential_organization_transfers_every_shared_dynamics_claim</code></span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <p>The derivational projection starts from the raw p. 5-6 route. <code>OrdonezEffectiveInteractionDerivationObtains</code> records the distinct <code>irreducibleChiralPotentialAndLippmannSchwingerIteration</code> token. <code>chiral_potential_inputs_realize_effective_interaction_derivational_reduction</code> gives the ordinary finite-potential-to-full-dynamics reduction, while <code>ordonez_source_inputs_realize_source_effective_interaction_derivational_reduction</code> retains its provenance. The same raw route now gives <code>chiral_potential_inputs_realize_structural_effective_interaction_dynamics_explanation</code>; <code>ordonez_source_inputs_realize_source_structural_effective_interaction_dynamics_explanation</code> adds the typed source relation without consuming the endpoint, ordinary explanation, or reduction. Neither lane imports coordinate-space regulation, later radial outputs, fitting, or scope assessment.</p>
+
+        <p>The shared model exports only the technical potential/iteration distinction. It does not add regulator independence, short-range realism, or high-energy control.</p>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-degrees" data-concept-definition><h3>Low-energy degrees of freedom</h3><p>Soft pions, nucleons, and the Delta retained; heavy mesons and higher baryons integrated out.</p><span class="source-anchor"><code>LowEnergyDegreesOfFreedomSetup</code></span></article>
+          <article class="concept-entry" id="concept-counting" data-concept-definition><h3>Sound finite-order counting</h3><p>The natural-coupling, nonnegative-index chiral organization proven sound and complete through third order.</p><span class="source-anchor"><code>ChiralPowerCountingCalculation</code></span></article>
+          <article class="concept-entry" id="concept-organization" data-concept-definition><h3>Irreducible potential organization</h3><p>The separation of pion/Delta-containing irreducible contributions from nucleon-only reducible iterations.</p><span class="source-anchor"><code>IrreduciblePotentialOrganization</code></span></article>
+          <article class="concept-entry" id="concept-nonperturbative" data-concept-definition><h3>Nonperturbative full dynamics</h3><p>The full two-nucleon amplitude generated by iterating a potential that was itself constructed perturbatively.</p><span class="source-anchor"><code>PotentialOrganizationCalculation</code></span></article>
+          <article class="concept-entry" id="concept-orders" data-concept-definition><h3>Potential through third order</h3><p>The leading, vanishing first, second, and third-order momentum-space outputs plus omitted higher orders.</p><span class="source-anchor"><code>MomentumSpacePotentialCalculation</code></span></article>
+          <article class="concept-entry" id="concept-regulator" data-concept-definition><h3>Regulated coordinate potential</h3><p>The common below-hard-scale cutoff, contact absorption, Fourier transform, smooth origin, and derivative operator.</p><span class="source-anchor"><code>RegularizedCoordinatePotentialCalculation</code></span></article>
+          <article class="concept-entry" id="concept-schrodinger" data-concept-definition><h3>Radial Schrödinger solution</h3><p>Singlet and triplet channel equations, auxiliary derivative removal, and scattering/bound-state boundary conditions.</p><span class="source-anchor"><code>SchrodingerSolutionCalculation</code></span></article>
+          <article class="concept-entry" id="concept-fit" data-concept-definition><h3>Scoped empirical support</h3><p>Quantitative low-energy agreement, qualitative higher-energy behavior, and qualitative cutoff stability.</p><span class="source-anchor"><code>LowEnergyFitCalculation</code></span></article>
+          <article class="concept-entry" id="concept-limitations" data-concept-definition><h3>Explicit EFT limitations</h3><p>Partial cutoff compensation, unreliable short-range components, and the requirement of higher orders.</p><span class="source-anchor"><code>ScopeAssessment</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared mixed interaction dynamics</h3><p>The reusable finite-order-interaction plus iterative-full-dynamics semantics with the generated full NN amplitude retained as a typed object.</p><span class="source-anchor"><code>sharedEffectiveInteractionModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, blocked shortcuts, and provenance</h2></div>
+        <p>The source map declares seven routes, thirty-one claims, and thirty-one sourced steps. Coverage interprets every atom, certifies every route, and proves exhaustive realization. The requirement for higher orders is the declared main conclusion.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared outputs</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Low-energy power counting</td><td>—</td><td>Setup, literal chiral-index formula, and sound complete counting</td><td><span class="status deferred">independent counting root</span></td></tr>
+          <tr><td>Irreducible potential organization</td><td>Power counting</td><td>Potential / iteration distinction</td><td><span class="status paper-derivation">diagram classification</span></td></tr>
+          <tr><td>Momentum-space potential</td><td>Counting; organization</td><td>Equations (15)–(16), four order statements, and omitted orders</td><td><span class="status deferred">diagram calculation plus retained source formula and open truncation</span></td></tr>
+          <tr><td>Regularized coordinate potential</td><td>Momentum potential</td><td>Regulation, contacts, Fourier operator, derivatives</td><td><span class="status approximation">controlled cutoff construction</span></td></tr>
+          <tr><td>Schrödinger iteration</td><td>Organization; coordinate potential</td><td>Radial reduction, transformation, scattering and bound-state values</td><td><span class="status deferred">nonperturbative numerical solution</span></td></tr>
+          <tr><td>Empirical fit</td><td>Schrödinger iteration</td><td>Low/high-energy agreement and cutoff stability</td><td><span class="status interpretation">quantitative, qualitative, and approximate evidence</span></td></tr>
+          <tr><td>Scope</td><td>Momentum potential; empirical fit</td><td>Partial compensation, short-range warning, higher-order obligation</td><td><span class="status open">explicit limitations</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Power counting · <code>low_energy_power_counting_route_is_semantically_realized</code></summary><div>Certifies the selected degrees of freedom, deferred counting derivation, retained equations (1)–(3)/(14), soundness, and completeness through third order. <code>counting_route_exposes_chiral_index_source_formula</code> separately exposes the formula atom.</div></details>
+        <details><summary>Organization · <code>irreducible_potential_organization_route_is_semantically_realized</code></summary><div>Consumes counting and certifies the irreducible/reducible classification and perturbative-potential/nonperturbative-dynamics result.</div></details>
+        <details><summary>Momentum potential · <code>momentum_space_potential_route_is_semantically_realized</code></summary><div>Consumes counting and organization, projects the checked equations-(15)–(16) formula package through <code>momentum_route_exposes_leading_and_first_order_source_formula</code>, and certifies the leading through third-order potential outputs and omitted higher orders.</div></details>
+        <details><summary>Coordinate potential · <code>regularized_coordinate_potential_route_is_semantically_realized</code></summary><div>Consumes the momentum chain and certifies common regulation, contact absorption, Fourier transformation, origin behavior, and derivative structure.</div></details>
+        <details><summary>Schrödinger iteration · <code>schrodinger_iteration_route_is_semantically_realized</code></summary><div>Consumes organization and the coordinate operator and certifies both radial channels, the auxiliary transformation, and selected scattering and deuteron values.</div></details>
+        <details><summary>Empirical fit · <code>empirical_fit_route_is_semantically_realized</code></summary><div>Consumes the iterated observables and certifies the fit calculation and its three differently qualified evidence outputs.</div></details>
+        <details><summary>Scope · <code>scope_route_is_semantically_realized</code></summary><div>Consumes omitted orders and fit results, combines them with the independent local scope assessment, and certifies partial compensation, short-range nonreliability, and higher-order need.</div></details>
+
+        <h3>All thirty-one source-mapped claims</h3>
+        <table><thead><tr><th>Claim group</th><th>Source anchor</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Low-energy setup, counting calculation, chiral-index source formula, and sound complete result</td><td>preprint pp. 2–6 and p. 9, equations (1)–(3) and (14)</td><td>Physical setup, deferred calculation, retained formula, deduction</td></tr>
+          <tr><td>Diagram setup, organization calculation, and potential/iteration result</td><td>pp. 4–6</td><td>Definition and paper derivation</td></tr>
+          <tr><td>Momentum calculation; equations (15)–(16) source formula; leading, zero first, second/third, and omitted-order outputs</td><td>pp. 9–14, equations (14)–(25)</td><td>Deferred diagram calculation, retained formula, deductions, open obligation</td></tr>
+          <tr><td>Regularization calculation, regulated potential, contact absorption, coordinate potential, derivative structure</td><td>pp. 13–15, equations (27)–(30)</td><td>Controlled approximation and paper derivation</td></tr>
+          <tr><td>Schrödinger calculation, radial equations, auxiliary transform, scattering and bound-state values</td><td>pp. 15–16, equations (31)–(34)</td><td>Deferred numerical calculation and deductions</td></tr>
+          <tr><td>Fit calculation, low-energy agreement, higher-energy agreement, cutoff stability</td><td>pp. 17–19</td><td>Deferred fit, evidence, interpretation, approximation</td></tr>
+          <tr><td>Scope assessment, partial compensation, short-range limitation, higher-order requirement</td><td>pp. 14, 18–20</td><td>Interpretation, controlled approximation, open obligations</td></tr>
+        </tbody></table>
+
+        <h3>Eight formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Equations (1), (2), and (14) without Δ<sub>i</sub>≥0</td><td>Nonnegative two-nucleon chiral index</td><td><code>equations_one_two_and_fourteen_do_not_supply_nonnegative_index_without_equation_three</code></td></tr>
+          <tr><td>Named leading and first-order potential</td><td>Printed equations (15)–(16)</td><td><code>named_momentum_potential_does_not_supply_equations_fifteen_and_sixteen</code></td></tr>
+          <tr><td>Naturalness assumption</td><td>Sound power counting</td><td><code>naturalness_label_does_not_supply_sound_power_counting</code></td></tr>
+          <tr><td>Perturbative potential</td><td>Perturbative full dynamics</td><td><code>perturbative_potential_does_not_imply_perturbative_full_dynamics</code></td></tr>
+          <tr><td>Irreducible potential</td><td>Full amplitude without iteration</td><td><code>irreducible_potential_without_iteration_does_not_supply_full_amplitude</code></td></tr>
+          <tr><td>Good low-energy fit</td><td>Controlled higher-energy expansion</td><td><code>low_energy_fit_does_not_establish_high_energy_control</code></td></tr>
+          <tr><td>Partial cutoff compensation</td><td>Regulator-independent prediction</td><td><code>partial_cutoff_compensation_does_not_establish_regulator_independence</code></td></tr>
+          <tr><td>Leading one-pion exchange</td><td>Complete potential</td><td><code>leading_one_pion_exchange_does_not_supply_complete_potential</code></td></tr>
+        </tbody></table>
+
+        <h3>Three epistemic-status audits</h3>
+        <p><code>momentum_potential_retains_deferred_diagram_calculation</code> keeps the second- and third-order result dependent on the supplied diagram evaluation. <code>cutoff_stability_retains_controlled_approximation</code> preserves qualitative cutoff status. <code>scope_retains_open_short_range_and_higher_order_obligations</code> preserves both the short-range warning and the need for omitted orders.</p>
+
+        <h3>Shared-framework audit</h3>
+        <p><code>effective_interaction_model_retains_paper_semantics</code> verifies the selected model. The paper endpoint assembles the direct finite-order and iterative output from separate components, while <code>established_chiral_potential_organization_realizes_every_shared_technical_claim</code> reconstructs every technical claim, including the route. Model grounding consumes the finite-potential setup and identifies the potential-first chiral theory and low-energy scattering/bound-state world without importing iteration, regulator, or high-energy claims.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source structure. <code>routes_have_exact_predecessor_graph</code> fixes the seven direct route edges. <code>local_inputs_are_independent_hypotheses</code> and <code>calculation_inputs_are_independent_hypotheses</code> keep local setups, scope, diagram, regularization, Schrödinger, and fit inputs from inheriting page order. <code>early_result_steps_apply_selected_inputs_and_calculations</code>, <code>counting_route_exposes_chiral_index_source_formula</code>, <code>momentum_route_exposes_leading_and_first_order_source_formula</code>, <code>late_result_steps_apply_selected_inputs_and_calculations</code>, and <code>dependent_routes_consume_certified_predecessor_outputs</code> audit where those facts are actually combined. <code>every_source_claim_has_semantics</code> covers all thirty-one claims, and <code>route_semantic_realization_is_exhaustive</code> covers all seven routes.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>C. Ordóñez, L. Ray, and U. van Kolck, <em>The Two-Nucleon Potential from Chiral Lagrangians</em>, hep-ph/9511380v3 (1995), preprint pp. 1–38.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (43)</h3>
+            <p class="identifier-run"><code>equation_one_specializes_to_equation_fourteen</code><span aria-hidden="true"> · </span><code>equation_three_and_fourteen_make_two_nucleon_index_nonnegative</code><span aria-hidden="true"> · </span><code>source_formula_and_two_nucleon_scope_retain_equation_fourteen_and_nonnegative_index</code><span aria-hidden="true"> · </span><code>equations_one_two_and_fourteen_do_not_supply_nonnegative_index_without_equation_three</code><span aria-hidden="true"> · </span><code>source_formula_retains_equations_fifteen_and_sixteen</code><span aria-hidden="true"> · </span><code>named_momentum_potential_does_not_supply_equations_fifteen_and_sixteen</code><span aria-hidden="true"> · </span><code>effective_interaction_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>selected_momentum_formula_retains_equations_fifteen_and_sixteen</code><span aria-hidden="true"> · </span><code>selected_equation_fifteen_retains_leading_potential_matrix_element</code><span aria-hidden="true"> · </span><code>selected_equation_sixteen_makes_first_order_matrix_element_zero</code><span aria-hidden="true"> · </span><code>chiral_power_counting_derivation_retains_source_formula</code><span aria-hidden="true"> · </span><code>chiral_index_source_formula_retains_equations_one_through_three_and_fourteen</code><span aria-hidden="true"> · </span><code>momentum_space_potential_calculation_retains_equations_fifteen_and_sixteen</code><span aria-hidden="true"> · </span><code>chiral_setup_realizes_sound_complete_power_counting</code><span aria-hidden="true"> · </span><code>chiral_setup_realizes_nonvacuous_sound_complete_power_counting</code><span aria-hidden="true"> · </span><code>selected_second_order_contacts_are_suppressed_relative_to_leading_exchange</code><span aria-hidden="true"> · </span><code>finite_order_counting_and_diagram_classification_organize_potential_dynamics</code><span aria-hidden="true"> · </span><code>chiral_potential_realizes_shared_finite_order_interaction</code><span aria-hidden="true"> · </span><code>iteration_realizes_shared_full_dynamics_completion</code><span aria-hidden="true"> · </span><code>chiral_potential_inputs_make_shared_mixed_dynamics_route_applicable</code><span aria-hidden="true"> · </span><code>chiral_potential_inputs_realize_effective_interaction_derivational_reduction</code><span aria-hidden="true"> · </span><code>chiral_potential_inputs_realize_structural_effective_interaction_dynamics_explanation</code><span aria-hidden="true"> · </span><code>ordonez_source_inputs_realize_source_effective_interaction_derivational_reduction</code><span aria-hidden="true"> · </span><code>ordonez_source_inputs_realize_source_structural_effective_interaction_dynamics_explanation</code><span aria-hidden="true"> · </span><code>chiral_potential_organization_realizes_shared_mixed_dynamics</code><span aria-hidden="true"> · </span><code>chiral_potential_organization_exhibits_nonvacuous_shared_effective_interaction_route</code><span aria-hidden="true"> · </span><code>established_chiral_potential_organization_realizes_every_shared_technical_claim</code><span aria-hidden="true"> · </span><code>chiral_potential_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>chiral_potential_organization_establishes_theory_model_grounded_dynamics</code><span aria-hidden="true"> · </span><code>grounded_chiral_potential_organization_transfers_every_shared_dynamics_claim</code><span aria-hidden="true"> · </span><code>irreducible_diagrams_define_potential_while_reducible_diagrams_return_by_iteration</code><span aria-hidden="true"> · </span><code>perturbative_potential_and_nonperturbative_dynamics_are_distinct</code><span aria-hidden="true"> · </span><code>chiral_counting_and_diagram_calculation_fix_potential_through_third_order</code><span aria-hidden="true"> · </span><code>counted_organization_and_diagram_calculation_fix_potential_through_third_order</code><span aria-hidden="true"> · </span><code>regulator_contact_and_fourier_calculations_yield_coordinate_potential</code><span aria-hidden="true"> · </span><code>iterated_coordinate_potential_yields_scattering_and_bound_state_values</code><span aria-hidden="true"> · </span><code>fit_supports_scoped_low_energy_description_without_short_range_upgrade</code><span aria-hidden="true"> · </span><code>naturalness_label_does_not_supply_sound_power_counting</code><span aria-hidden="true"> · </span><code>perturbative_potential_does_not_imply_perturbative_full_dynamics</code><span aria-hidden="true"> · </span><code>irreducible_potential_without_iteration_does_not_supply_full_amplitude</code><span aria-hidden="true"> · </span><code>low_energy_fit_does_not_establish_high_energy_control</code><span aria-hidden="true"> · </span><code>partial_cutoff_compensation_does_not_establish_regulator_independence</code><span aria-hidden="true"> · </span><code>leading_one_pion_exchange_does_not_supply_complete_potential</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (12)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>low_energy_power_counting_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>counting_route_exposes_chiral_index_source_formula</code><span aria-hidden="true"> · </span><code>irreducible_potential_organization_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>momentum_space_potential_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>momentum_route_exposes_leading_and_first_order_source_formula</code><span aria-hidden="true"> · </span><code>regularized_coordinate_potential_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>schrodinger_iteration_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>empirical_fit_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (13)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>local_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>calculation_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>early_result_steps_apply_selected_inputs_and_calculations</code><span aria-hidden="true"> · </span><code>counting_route_exposes_chiral_index_source_formula</code><span aria-hidden="true"> · </span><code>late_result_steps_apply_selected_inputs_and_calculations</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>momentum_potential_retains_deferred_diagram_calculation</code><span aria-hidden="true"> · </span><code>cutoff_stability_retains_controlled_approximation</code><span aria-hidden="true"> · </span><code>scope_retains_open_short_range_and_higher_order_obligations</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (31)</h3>
+            <p class="identifier-run"><code>lowEnergySetup</code><span aria-hidden="true"> · </span><code>powerCountingCalculation</code><span aria-hidden="true"> · </span><code>chiralIndexSourceFormula</code><span aria-hidden="true"> · </span><code>soundCompletePowerCounting</code><span aria-hidden="true"> · </span><code>irreducibleReducibleSetup</code><span aria-hidden="true"> · </span><code>organizationCalculation</code><span aria-hidden="true"> · </span><code>potentialIterationDistinction</code><span aria-hidden="true"> · </span><code>momentumPotentialCalculation</code><span aria-hidden="true"> · </span><code>leadingAndFirstOrderSourceFormula</code><span aria-hidden="true"> · </span><code>leadingPotential</code><span aria-hidden="true"> · </span><code>firstOrderZero</code><span aria-hidden="true"> · </span><code>secondAndThirdOrderPotential</code><span aria-hidden="true"> · </span><code>higherOrdersOmitted</code><span aria-hidden="true"> · </span><code>regularizationCalculation</code><span aria-hidden="true"> · </span><code>regulatedPotential</code><span aria-hidden="true"> · </span><code>contactAbsorption</code><span aria-hidden="true"> · </span><code>coordinatePotential</code><span aria-hidden="true"> · </span><code>derivativeStructure</code><span aria-hidden="true"> · </span><code>schrodingerCalculation</code><span aria-hidden="true"> · </span><code>radialEquations</code><span aria-hidden="true"> · </span><code>auxiliaryTransformation</code><span aria-hidden="true"> · </span><code>scatteringValue</code><span aria-hidden="true"> · </span><code>boundStateValue</code><span aria-hidden="true"> · </span><code>fitCalculation</code><span aria-hidden="true"> · </span><code>lowEnergyAgreement</code><span aria-hidden="true"> · </span><code>higherEnergyQualitativeAgreement</code><span aria-hidden="true"> · </span><code>cutoffStability</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>partialCutoffCompensation</code><span aria-hidden="true"> · </span><code>shortRangeNotReliable</code><span aria-hidden="true"> · </span><code>higherOrdersRequired</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (31)</h3>
+            <p class="identifier-run"><code>lowEnergySetup</code><span aria-hidden="true"> · </span><code>countingCalculation</code><span aria-hidden="true"> · </span><code>chiralIndexSourceFormula</code><span aria-hidden="true"> · </span><code>countingResult</code><span aria-hidden="true"> · </span><code>diagramSetup</code><span aria-hidden="true"> · </span><code>organizationCalculation</code><span aria-hidden="true"> · </span><code>organizationResult</code><span aria-hidden="true"> · </span><code>momentumCalculation</code><span aria-hidden="true"> · </span><code>leadingAndFirstOrderSourceFormula</code><span aria-hidden="true"> · </span><code>leadingPotential</code><span aria-hidden="true"> · </span><code>firstOrderZero</code><span aria-hidden="true"> · </span><code>higherPotential</code><span aria-hidden="true"> · </span><code>omittedOrders</code><span aria-hidden="true"> · </span><code>regularizationCalculation</code><span aria-hidden="true"> · </span><code>regulatedPotential</code><span aria-hidden="true"> · </span><code>contactAbsorption</code><span aria-hidden="true"> · </span><code>coordinatePotential</code><span aria-hidden="true"> · </span><code>derivativeStructure</code><span aria-hidden="true"> · </span><code>schrodingerCalculation</code><span aria-hidden="true"> · </span><code>radialEquations</code><span aria-hidden="true"> · </span><code>auxiliaryTransformation</code><span aria-hidden="true"> · </span><code>scatteringValue</code><span aria-hidden="true"> · </span><code>boundStateValue</code><span aria-hidden="true"> · </span><code>fitCalculation</code><span aria-hidden="true"> · </span><code>lowEnergyAgreement</code><span aria-hidden="true"> · </span><code>higherEnergyAgreement</code><span aria-hidden="true"> · </span><code>cutoffStability</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>partialCutoffCompensation</code><span aria-hidden="true"> · </span><code>shortRangeLimitation</code><span aria-hidden="true"> · </span><code>higherOrderRequirement</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (31)</h3>
+            <p class="identifier-run"><code>stateLowEnergySetup</code><span aria-hidden="true"> · </span><code>supplyCountingCalculation</code><span aria-hidden="true"> · </span><code>retainChiralIndexSourceFormula</code><span aria-hidden="true"> · </span><code>deriveCountingResult</code><span aria-hidden="true"> · </span><code>stateDiagramSetup</code><span aria-hidden="true"> · </span><code>supplyOrganizationCalculation</code><span aria-hidden="true"> · </span><code>deriveOrganizationResult</code><span aria-hidden="true"> · </span><code>supplyMomentumCalculation</code><span aria-hidden="true"> · </span><code>retainLeadingAndFirstOrderSourceFormula</code><span aria-hidden="true"> · </span><code>deriveLeadingPotential</code><span aria-hidden="true"> · </span><code>deriveFirstOrderZero</code><span aria-hidden="true"> · </span><code>deriveHigherPotential</code><span aria-hidden="true"> · </span><code>retainOmittedOrders</code><span aria-hidden="true"> · </span><code>supplyRegularizationCalculation</code><span aria-hidden="true"> · </span><code>deriveRegulatedPotential</code><span aria-hidden="true"> · </span><code>deriveContactAbsorption</code><span aria-hidden="true"> · </span><code>deriveCoordinatePotential</code><span aria-hidden="true"> · </span><code>deriveDerivativeStructure</code><span aria-hidden="true"> · </span><code>supplySchrodingerCalculation</code><span aria-hidden="true"> · </span><code>deriveRadialEquations</code><span aria-hidden="true"> · </span><code>deriveAuxiliaryTransformation</code><span aria-hidden="true"> · </span><code>deriveScatteringValue</code><span aria-hidden="true"> · </span><code>deriveBoundStateValue</code><span aria-hidden="true"> · </span><code>supplyFitCalculation</code><span aria-hidden="true"> · </span><code>deriveLowEnergyAgreement</code><span aria-hidden="true"> · </span><code>deriveHigherEnergyAgreement</code><span aria-hidden="true"> · </span><code>deriveCutoffStability</code><span aria-hidden="true"> · </span><code>stateScopeAssessment</code><span aria-hidden="true"> · </span><code>retainPartialCutoffCompensation</code><span aria-hidden="true"> · </span><code>retainShortRangeLimitation</code><span aria-hidden="true"> · </span><code>retainHigherOrderRequirement</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (7)</h3>
+            <p class="identifier-run"><code>lowEnergyPowerCounting</code><span aria-hidden="true"> · </span><code>irreduciblePotentialOrganization</code><span aria-hidden="true"> · </span><code>momentumSpacePotential</code><span aria-hidden="true"> · </span><code>regularizedCoordinatePotential</code><span aria-hidden="true"> · </span><code>schrodingerIteration</code><span aria-hidden="true"> · </span><code>empiricalFit</code><span aria-hidden="true"> · </span><code>scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (7)</h3>
+            <p class="identifier-run"><code>finiteOrderChiralCounting</code><span aria-hidden="true"> · </span><code>potentialDynamicsSeparation</code><span aria-hidden="true"> · </span><code>diagrammaticPotentialCalculation</code><span aria-hidden="true"> · </span><code>cutoffAndFourierConstruction</code><span aria-hidden="true"> · </span><code>nonperturbativeDynamicalSolution</code><span aria-hidden="true"> · </span><code>scopedEmpiricalSupport</code><span aria-hidden="true"> · </span><code>explicitLimitations</code></p>
+          </div>
+        </div>
+      </details>
+          <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="lowEnergyPowerCounting">
+        <h3 data-route-field="identifier"><code>lowEnergyPowerCounting</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>finiteOrderChiralCounting</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateLowEnergySetup</code>, <code>supplyCountingCalculation</code>, <code>retainChiralIndexSourceFormula</code>, <code>deriveCountingResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>lowEnergySetup</code>, <code>chiralIndexSourceFormula</code>, <code>countingResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="irreduciblePotentialOrganization">
+        <h3 data-route-field="identifier"><code>irreduciblePotentialOrganization</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>potentialDynamicsSeparation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>lowEnergyPowerCounting</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDiagramSetup</code>, <code>supplyOrganizationCalculation</code>, <code>deriveOrganizationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>organizationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="momentumSpacePotential">
+        <h3 data-route-field="identifier"><code>momentumSpacePotential</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>diagrammaticPotentialCalculation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>lowEnergyPowerCounting</code>, <code>irreduciblePotentialOrganization</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyMomentumCalculation</code>, <code>retainLeadingAndFirstOrderSourceFormula</code>, <code>deriveLeadingPotential</code>, <code>deriveFirstOrderZero</code>, <code>deriveHigherPotential</code>, <code>retainOmittedOrders</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>leadingAndFirstOrderSourceFormula</code>, <code>leadingPotential</code>, <code>firstOrderZero</code>, <code>higherPotential</code>, <code>omittedOrders</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="regularizedCoordinatePotential">
+        <h3 data-route-field="identifier"><code>regularizedCoordinatePotential</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>cutoffAndFourierConstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>momentumSpacePotential</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyRegularizationCalculation</code>, <code>deriveRegulatedPotential</code>, <code>deriveContactAbsorption</code>, <code>deriveCoordinatePotential</code>, <code>deriveDerivativeStructure</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>regularizationCalculation</code>, <code>regulatedPotential</code>, <code>contactAbsorption</code>, <code>coordinatePotential</code>, <code>derivativeStructure</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="schrodingerIteration">
+        <h3 data-route-field="identifier"><code>schrodingerIteration</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>nonperturbativeDynamicalSolution</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>irreduciblePotentialOrganization</code>, <code>regularizedCoordinatePotential</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplySchrodingerCalculation</code>, <code>deriveRadialEquations</code>, <code>deriveAuxiliaryTransformation</code>, <code>deriveScatteringValue</code>, <code>deriveBoundStateValue</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>radialEquations</code>, <code>auxiliaryTransformation</code>, <code>scatteringValue</code>, <code>boundStateValue</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="empiricalFit">
+        <h3 data-route-field="identifier"><code>empiricalFit</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>scopedEmpiricalSupport</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>schrodingerIteration</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyFitCalculation</code>, <code>deriveLowEnergyAgreement</code>, <code>deriveHigherEnergyAgreement</code>, <code>deriveCutoffStability</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>fitCalculation</code>, <code>lowEnergyAgreement</code>, <code>higherEnergyAgreement</code>, <code>cutoffStability</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scope">
+        <h3 data-route-field="identifier"><code>scope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>explicitLimitations</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>momentumSpacePotential</code>, <code>empiricalFit</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScopeAssessment</code>, <code>retainPartialCutoffCompensation</code>, <code>retainShortRangeLimitation</code>, <code>retainHigherOrderRequirement</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>partialCutoffCompensation</code>, <code>shortRangeLimitation</code>, <code>higherOrderRequirement</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving seven routes, thirty-one claims, the literal chiral-index equations (1)–(3) and (14), the selected matrix-element equations (15)–(16), low-energy field selection, sound finite-order counting, potential/dynamics separation, order-by-order content, omitted orders, common regulation, coordinate derivatives, nonperturbative radial solution, scoped fit evidence, three limitations, grounded shared semantics, eight countermodels, and three audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/OrdonezRayVanKolck1995.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/OrdonezRayVanKolck1995/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/OrdonezRayVanKolck1995/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-degrees","label":"Fields: low-energy degrees","terms":["low-energy degrees of freedom","low-energy field selection","soft pions, nucleons, and the Delta","heavy modes integrated out"]},
+      {"target":"concept-counting","label":"Organization: chiral counting","terms":["sound finite-order counting","sound power counting","chiral power counting","complete through third order"]},
+      {"target":"concept-organization","label":"Potential: irreducible diagrams","terms":["irreducible potential organization","irreducible diagrams","irreducible contributions","intermediate-state classification"]},
+      {"target":"concept-nonperturbative","label":"Dynamics: iteration","terms":["nonperturbative full dynamics","full dynamics not perturbative","full amplitude generated by iteration","reducible diagrams"]},
+      {"target":"concept-orders","label":"Calculation: orders zero to three","terms":["potential through third order","third-order potential","order-by-order potential","higher contributions explicitly omitted","leading one-pion exchange"]},
+      {"target":"concept-regulator","label":"Construction: regulated coordinate potential","terms":["regulated coordinate potential","Gaussian regulator","common cutoff","contact absorption","Fourier transform"]},
+      {"target":"concept-schrodinger","label":"Solution: radial Schrödinger dynamics","terms":["radial Schrödinger solution","radial Schrödinger calculation","singlet and triplet radial equations","auxiliary transformation"]},
+      {"target":"concept-fit","label":"Evidence: scoped fit","terms":["scoped empirical support","empirical agreement","quantitative low-energy agreement","qualitative higher-energy agreement","qualitative cutoff stability"]},
+      {"target":"concept-limitations","label":"Scope: explicit limitations","terms":["explicit EFT limitations","partial cutoff compensation","short-range warning","higher-order requirement","higher chiral orders required"]},
+      {"target":"concept-shared","label":"Shared semantics: mixed dynamics","terms":["shared mixed interaction dynamics","mixed finite-order interaction","shared model"]},
+      {"target":"eq-chiral-index","label":"Equation 1: chiral index","terms":["vertex index","two-nucleon specialization","Delta_i nonnegative"]},
+      {"target":"eq-counting","label":"Equation 2: power counting","terms":["nonnegative vertex index"]},
+      {"target":"eq-organization","label":"Equation 3: potential and amplitude","terms":["sum of irreducible contributions"]},
+      {"target":"eq-leading-potential","label":"Equation 4: leading potential","terms":["static one-pion exchange","V^(1)=0","leading contacts"]},
+      {"target":"eq-momentum","label":"Equation 5: potential orders","terms":["zero first-order"]},
+      {"target":"eq-coordinate","label":"Equation 6: coordinate operator","terms":["smooth at the origin"]},
+      {"target":"eq-iteration","label":"Equation 7: observables","terms":["deuteron value"]},
+      {"target":"eq-fit","label":"Equation 8: fit evidence","terms":["quantitative agreement for most"]},
+      {"target":"eq-scope","label":"Equation 9: scope boundary","terms":["not claimed physically reliable"]},
+      {"target":"eq-shared-dynamics","label":"Equation 10: mixed organization","terms":["required iteration generating"]},
+      {"target":"eq-grounded-dynamics","label":"Equation 11: grounding and transfer","terms":["selected world"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

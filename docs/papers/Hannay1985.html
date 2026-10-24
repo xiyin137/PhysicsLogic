@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Hannay's classical adiabatic angle holonomy.">
+  <title>Angle Variable Holonomy — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 076</span></div>
+      <p class="kicker">Formal reconstruction · Classical adiabatic curvature and angle holonomy</p>
+      <h1>Angle Variable Holonomy in Adiabatic Excursion</h1>
+      <p class="subtitle">Qualified action invariance, dynamical and geometrical angle change, convention-dependent connection and invariant curvature, three physical illustrations, the integrable many-freedom extension, and the boundary at mixed dynamics</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> J. H. Hannay</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Hannay1985</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">For bound one-freedom classical motion with action equal to normalized phase-plane area, fixed contour topology, and a slow closed parameter excursion, angle averaging together with exact Liouville area conservation yields adiabatic action invariance. The averaging principle is explicitly physical and not rigorous without further assumptions, whereas Liouville conservation applies at any change rate. During a closed excursion the angle change splits into a dynamical time integral of instantaneous frequency and an extra circuit-dependent term. The extra angle depends on the conserved action and the path, but not traversal duration or initial angle. Its local connection depends on the angle-origin convention; the curvature, its representative value, and the closed-cycle holonomy are invariant. A retraced one-parameter reversal gives no holonomy. The result is illustrated by a quadratic oscillator, a slowly rotating hoop whose extra angle is exactly −8π<sup>2</sup>A/L<sup>2</sup> and whose circular L<sup>2</sup> = 4πA geometry yields −2π, and a driven symmetric top, then extended to finite-many-freedom integrable systems. No generic extension is claimed for mixed chaotic-torus dynamics, and the semiclassical relation to Berry phase is reported as a suggestion externally confirmed rather than derived in this paper.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">7 routes · 22 semantic claims · qualified action invariance → angle holonomy · 4 sibling branches for oscillator, hoop, top, and integrable many-freedom systems · final scope synthesis depending on all illustrations · controlled adiabatic and slow-rotation approximations · 1 shared adiabatic-holonomy realization with explicit grounding · 24 physically inhabited boundaries</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formalization first separates two ingredients often compressed into “adiabatic invariance.” Liouville area conservation is exact and rate independent. Angle averaging is a physical adiabatic principle, assumed rather than proved unconditionally, and is valid only while the slowly transported contour remains on one instantaneous contour without topology change.</p>
+        <p>For a closed slow excursion returning the Hamiltonian, the formalization now retains Hannay’s equations (1)–(9) as selected real-valued relations: exact and adiabatic trajectories are distinct and have actual derivative hypotheses, the dynamical and connection terms are interval integrals, the contour average is an integral over the angle, and the curvature formula is a second action derivative of a double angle integral. Exact and averaged evolution split total angle into a dynamical integral and an extra line integral of a connection. Open-path angle comparison is convention dependent. Closing the circuit restores comparable angle coordinates; changing the angle origin changes the connection but not its exterior-derivative curvature or the resulting closed-cycle holonomy.</p>
+        <p>Three examples realize the geometry differently. A quadratic oscillator has radial inverse-square curvature and directional-circuit holonomy. A bead on a rotating hoop acquires the value-level angle −8π<sup>2</sup>A/L<sup>2</sup>; imposing circular geometry L<sup>2</sup> = 4πA derives minus one full turn. A driven symmetric top acquires the enclosed solid angle through parallel transport.</p>
+        <p>Finite-many-freedom integrable systems inherit adiabatic action invariance and one extra change for every angle. Mixed chaotic-torus systems do not receive this extension. The final scope also separates the paper’s classical derivation from suggested and externally reported semiclassical and WKB connections.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every assertion, formula, dependency, and qualifier below comes only from <code>Hannay1985.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Equations (1)–(9) are retained by <code>HannayAngleFormulaReadout</code> with distinct exact and adiabatic real trajectories, <code>HasDerivAt</code> hypotheses, and interval integrals. Angle averaging, the distributional phase-plane form of equation (6), the coordinate-free differential-form calculation, and the model calculations remain explicit proposition-valued inputs; the prose does not import later geometric-phase formalism beyond what those files encode. Local setups, the qualified principle contract, and calculation contracts are independent source hypotheses; only result steps apply them to selected route inputs.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#action">2 · Action invariance</a><a href="#holonomy">3 · Angle holonomy</a><a href="#convention">4 · Connection and curvature</a><a href="#examples">5 · Three examples</a><a href="#generalization">6 · Many freedoms</a><a href="#scope">7 · Scope</a><a href="#shared">8 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The central holonomy route supports four independent illustrations and one scoped synthesis</h2></div>
+        <p class="lead dropcap">Action invariance is the sole independent route. Angle holonomy depends on it. The oscillator, hoop, top, and integrable-many-freedom routes each depend directly on angle holonomy but not on one another. The scope route requires all four and retains the mixed-system and semiclassical boundaries.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy"><strong>Qualified action invariance</strong><span>angle averaging assumed · Liouville exact · fixed contour topology</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ closed slow circuit</div>
+          <div class="route-node primary"><strong>Angle holonomy</strong><span>dynamical integral + extra connection integral · invariant curvature · generally nonzero cycle angle</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ four sibling realizations</div>
+          <div class="route-independent"><div class="route-node extension"><strong>Quadratic oscillator</strong><span>phase-space curvature · directional circuit</span></div><div class="route-node extension"><strong>Rotating hoop</strong><span>real-space shape formula · circular check</span></div></div>
+          <div class="route-independent"><div class="route-node extension"><strong>Driven top</strong><span>parallel transport · solid angle</span></div><div class="route-node extension"><strong>Integrable many freedoms</strong><span>all actions invariant · every angle shifted</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ all four examples</div>
+          <div class="route-node warning"><strong>Scoped conclusion</strong><span>no mixed-system generalization · semiclassical question not answered here · external and WKB connections recorded</span></div>
+          <figcaption id="route-caption">Figure 1. Direct route dependencies. The examples test the central structure in different physical settings; none supplies the general holonomy theorem.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Ingredient</th><th>Status</th><th>Qualification</th></tr></thead><tbody>
+          <tr><td>Liouville area conservation</td><td><span class="status principle">exact principle</span></td><td>Applies at any parameter-change rate.</td></tr>
+          <tr><td>Adiabatic angle averaging</td><td><span class="status approximation">physical assumption</span></td><td>Not rigorous without further assumptions and requires slow single-contour transport.</td></tr>
+          <tr><td>Averaged angle evolution</td><td><span class="status approximation">controlled adiabatic calculation</span></td><td>Separates dynamical and circuit-dependent contributions.</td></tr>
+          <tr><td>Connection-to-curvature analysis</td><td><span class="status paper-derivation">paper calculation</span></td><td>Distinguishes convention-dependent local data from invariant curvature.</td></tr>
+          <tr><td>Rotating-hoop result</td><td><span class="status approximation">slow-rotation approximation</span></td><td>Uses equality of spatial and temporal average speeds in the slow limit.</td></tr>
+          <tr><td>Mixed-system and semiclassical statements</td><td><span class="status interpretation">scope and external connection</span></td><td>No mixed-system extension or in-paper semiclassical derivation is claimed.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="action">
+        <div class="section-head"><span class="section-number">02</span><h2>Adiabatic action invariance combines an exact theorem with a qualified physical principle</h2></div>
+        <p class="lead">The selected system is classical, bound, and one-dimensional in phase space. The Hamiltonian depends on parameters; the selected contour belongs to it, retains its topology during the slow excursion, and encloses the normalized action area. Action–angle coordinates exist.</p>
+
+        <div class="equation" id="eq-action">
+          exact Liouville area conservation
+          + adiabatic angle averaging on one instantaneous contour
+          → averaged action-coordinate rate = 0
+          → action adiabatically conserved.
+          <span class="condition">contour topology fixed; averaging is a physical assumption, not an unconditional theorem</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="equation">
+          I = (2π)<sup>−1</sup> × enclosed area,
+          <br>
+          İ = −∂H/∂θ + Ṙ · ∂I/∂R,
+          <br>
+          adiabatically: İ = 0 + Ṙ · ⟨∂I/∂R⟩ = 0.
+          <span class="condition">source equations (2), (4), and (6), with dots tied to derivatives and ⟨·⟩ tied to a contour integral</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Qualified action-invariance theorem</span><span class="status approximation">exact Liouville + controlled averaging</span></div><p>The result returns action conservation together with the physical-assumption status, lack of unconditional rigor, rate independence of Liouville conservation, and fixed-topology requirement.</p><span class="source-anchor"><code>angle_averaging_and_liouville_yield_qualified_action_invariance</code> · journal pp. 222–224</span></div>
+      </section>
+
+      <section id="holonomy">
+        <div class="section-head"><span class="section-number">03</span><h2>A closed excursion separates ordinary dynamical evolution from a circuit-dependent extra angle</h2></div>
+        <p class="lead">The parameter loop is slow, closed, returns the Hamiltonian, and lies in a parameter space supporting nontrivial loops. A simple one-parameter return obtained by retracing the path is explicitly excluded as a holonomy-producing circuit.</p>
+
+        <div class="equation" id="eq-angle">
+          ∫<sub>0</sub><sup>T</sup> ∂H(q(t),p(t),t)/∂I dt = ∫<sub>0</sub><sup>T</sup> ∂H(I,t)/∂I dt,
+          <br>
+          θ̇ = ∂H/∂I + Ṙ · ∂θ/∂R,
+          <br>
+          Δθ<sub>extra</sub> = ∫<sub>0</sub><sup>T</sup> Ṙ · ⟨∂θ/∂R⟩ dt = ∮ ⟨∂θ/∂R⟩ · dR,
+          <br>
+          Δθ<sub>total</sub> = Δθ<sub>dynamical</sub> + Δθ<sub>extra</sub>.
+          <span class="condition">source equations (1), (3), (5), and (7); traversal frequency is (2π)<sup>−1</sup>∂H/∂I while the dynamical angular rate is ∂H/∂I</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>The extra angle depends on the conserved action and on the circuit. It is independent of traversal duration and initial angle. The nonadiabatic evolution, by contrast, can depend on both initial action and initial angle.</p>
+
+        <p>The jointly inhabited original equation package has action=1, dynamical angle=1, geometric angle=1, total angle=2, actual double-angle integral=4 pi^2 I^2, and curvature=4 pi^2. The exact and averaged trajectories, their derivatives, contour averages, and both connection integrals are all checked in the same nonzero model.</p>
+
+        <div class="equation" id="eq-dependence">
+          extra angle = function of conserved action and closed circuit,
+          <br>
+          independent of duration and initial angle;
+          <br>
+          retraced one-parameter reversal → no holonomy.
+          <span class="condition">closed adiabatic comparison</span>
+          <span class="eqno">(3)</span>
+        </div>
+      </section>
+
+      <section id="convention">
+        <div class="section-head"><span class="section-number">04</span><h2>The local connection is conventional; curvature and closed-cycle holonomy are not</h2></div>
+        <p class="lead">The angle origin is arbitrary. Consequently, comparing angle coordinates along an open path depends on convention, and the local angle connection changes when the origin changes. Closing the path restores a meaningful comparison between initial and final coordinates.</p>
+
+        <div class="equation" id="eq-curvature">
+          change of angle-origin representative → changed local connection,
+          <br>
+          d⟨dθ⟩ = ∂<sub>x</sub>⟨dθ<sub>y</sub>⟩ − ∂<sub>y</sub>⟨dθ<sub>x</sub>⟩,
+          <br>
+          d⟨dθ⟩ = ½ d<sup>2</sup>/dI<sup>2</sup> ∫<sub>0</sub><sup>2π</sup>dθ′ ∫<sub>0</sub><sup>2π</sup>dχ [dI(θ′−χ) ∧ dI(θ′)],
+          <br>
+          closed-circuit curvature integral → extra angle, generally nonzero.
+          <span class="condition">source equations (8)–(9), evaluated on one selected local two-plane; the coordinate-free form remains an explicit paper calculation</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Angle-holonomy theorem</span><span class="status paper-derivation">controlled evolution + curvature calculation</span></div><p>The theorem returns sixteen statements: the dynamical/geometric split, all dependence properties, the closed/open and retracing distinctions, connection convention dependence, curvature and representative invariance, the curvature formula, generally nonzero holonomy, and the selected value-level equations (1)–(9). <code>angle_holonomy_result_retains_original_equations_one_through_nine</code> projects the complete formula package from the result.</p><span class="source-anchor"><code>closed_adiabatic_excursion_yields_angle_holonomy</code> · <code>angle_holonomy_result_retains_original_equations_one_through_nine</code> · journal pp. 223–225</span></div>
+      </section>
+
+      <section id="examples">
+        <div class="section-head"><span class="section-number">05</span><h2>Three examples expose phase-space, real-space, and parallel-transport geometry</h2></div>
+        <h3>Quadratic oscillator</h3>
+        <p class="lead">For a generalized quadratic oscillator with elliptic contours and slowly cycled coefficients, the connection and curvature are calculated. The curvature is radial and inverse-square, and the holonomy depends only on the directional circuit.</p>
+        <div class="equation" id="eq-oscillator">
+          full rotation of the elliptic coefficients
+          → signed extra angle = −π × (axis ratio + reciprocal axis ratio).
+          <span class="condition">phase-space illustration with calculated radial inverse-square curvature</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>The elliptic source witness has X=4, Y=0, Z=1, determinant=4, axis ratio=2, connection=-5/4, full signed holonomy=-5 pi/2, and curvature=-1/32.</p>
+
+        <h3>Rotating hoop</h3>
+        <p>A frictionless bead moves on a planar hoop of area A and perimeter L while the hoop turns slowly through one revolution. The rotating-frame momentum and action are calculated, and slow rotation equates the relevant spatial and temporal average speeds. Lean retains A, L, and the selected angle as real-valued observables rather than treating the displayed formula as an opaque success label.</p>
+        <div class="equation" id="eq-hoop">
+          extra angle = −8π<sup>2</sup>A/L<sup>2</sup>,
+          <br>
+          circular hoop → −2π → one fewer relative turn.
+          <span class="condition">shape-dependent real-space illustration under the slow-rotation approximation</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>The two hoop systems are explicitly distinct. The noncircular source has A=1, L=4, canonical momentum=3, action=5/pi, and extra angle=-pi^2/2. The distinct circular specialization has A=pi, L=2 pi, action=3, and extra angle=-2 pi; only that second system satisfies L^2=4 pi A.</p>
+
+        <h3>Driven symmetric top</h3>
+        <p>A fixed-base symmetric top has its axis driven around a closed circuit enclosing a solid angle. Gravity is irrelevant because the axis is externally driven. Axial angular velocity remains exactly invariant; the dynamical rotation is rate times duration.</p>
+        <div class="equation" id="eq-top">
+          parallel transport of the driven axis around a closed circuit
+          → extra top angle = enclosed solid angle,
+          <br>
+          with unit-sphere curvature.
+          <span class="condition">parallel-transport illustration</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>The spinning witness has omega=3, duration=2, dynamical angle=6, geometric angle=1/2, and total angle=13/2. The independent omega=0 top still has geometric angle=1/2; parallel transport therefore does not depend on nonzero axial spin.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Three illustration theorems</span><span class="status paper-derivation">independent calculations</span></div><p>Each theorem consumes only the central holonomy route and its own setup/calculation; their conclusions are not cross-derived. For the hoop, <code>rotating_hoop_shape_formula_retains_equation_21</code> exposes the exact −8π<sup>2</sup>A/L<sup>2</sup> equality, <code>circular_hoop_specialization_retains_minus_two_pi</code> retains the circle geometry and result, and <code>rotating_hoop_shape_formula_and_circular_geometry_yield_minus_two_pi</code> derives the latter from the former.</p><span class="source-anchor"><code>quadratic_oscillator_calculation_yields_directional_holonomy</code> · <code>rotating_hoop_shape_formula_retains_equation_21</code> · <code>circular_hoop_specialization_retains_minus_two_pi</code> · <code>rotating_hoop_shape_formula_and_circular_geometry_yield_minus_two_pi</code> · <code>rotating_hoop_action_calculation_yields_shape_dependent_angle</code> · <code>driven_top_parallel_transport_yields_solid_angle_holonomy</code></span></div>
+      </section>
+
+      <section id="generalization">
+        <div class="section-head"><span class="section-number">06</span><h2>Integrability extends the construction to finitely many actions and angles</h2></div>
+        <p class="lead">For a finite-many-freedom integrable Hamiltonian system admitting action–angle variables and a closed slow excursion, the indexed calculation gives a many-freedom curvature formula.</p>
+
+        <div class="equation" id="eq-many">
+          finite-many-freedom integrability + action–angle variables + closed slow cycle
+          → all actions are adiabatic invariants
+          + every angle receives an extra closed-cycle change.
+          <span class="condition">integrable-system extension only</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Integrable generalization</span><span class="status paper-derivation">indexed curvature calculation</span></div><p>The theorem establishes all-action invariance, every-angle holonomy, and the many-freedom curvature formula.</p><span class="source-anchor"><code>integrability_extends_action_and_angle_holonomy_to_many_freedoms</code> · journal pp. 227–228</span></div>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">07</span><h2>Mixed dynamics and semiclassical correspondence lie outside the classical derivation</h2></div>
+        <p class="lead">For a generic system mixing chaotic regions and invariant tori, no adiabatic invariants are known and no angle-holonomy generalization is supplied. The semiclassical-limit question is not answered in this paper.</p>
+
+        <p>The scope assessment nevertheless records a suggested relation: the Hannay angle equals minus Planck’s reduced constant times the action derivative of the Berry phase. An external semiclassical analysis is reported to confirm it. Separately, a WKB equation is recast as auxiliary classical motion; a slowly varying potential permits quadratic analysis, and a spatial WKB phase-holonomy connection is reported.</p>
+
+        <div class="equation" id="eq-scope">
+          classical angle holonomy does not by itself establish a mixed-system extension or semiclassical derivation;
+          <br>
+          Berry-phase derivative and WKB links are suggested or externally reported connections.
+          <span class="condition">interpretive scope, not an additional paper-local derivation</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Scoped paper conclusion</span><span class="status interpretation">six routes + explicit qualifications</span></div><p>The final theorem conjoins action invariance, central holonomy, all three examples, the integrable extension, and the complete nine-part scope assessment.</p><span class="source-anchor"><code>paper_routes_and_scope_yield_scoped_angle_holonomy_conclusion</code></span></div>
+      </section>
+
+      <section id="shared">
+        <div class="section-head"><span class="section-number">08</span><h2>The central routes realize a shared adiabatic-holonomy model</h2></div>
+        <p class="lead">The shared adapter retains the Hamiltonian family, parameter space, closed cycle, conserved action sector, extra angle, curvature, angle representative, and its redundancy relation. The paper’s action setup, evolution calculation, and curvature calculation realize local continuation, connection dependence, invariant curvature, circuit holonomy, duration independence, and physical significance. The checked nonvacuous projection requires all of them at one selected model.</p>
+
+        <div class="equation" id="eq-shared">
+          slow closed family + locally continued action–angle coordinates
+          + convention-dependent connection + invariant curvature
+          + nonzero closed-cycle significance
+          → established shared adiabatic holonomy,
+          <br>
+          exact selected classical model + inhabited slow closed-cycle setup → theory/world grounding → all shared claims transfer.
+          <span class="condition">representative invariance and common redundancy orbit are explicit calculation outputs</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Shared realization and grounding</span><span class="status deduction">output-led realization + setup-bounded grounding</span></div><p>The central Hannay routes establish the direct shared result; the action-invariance and closed-excursion setups ground the exact model before evolution, curvature, and nonzero-holonomy outputs are supplied.</p><span class="source-anchor"><code>action_and_excursion_setups_realize_shared_holonomy_setup</code> · <code>hannay_routes_realize_shared_adiabatic_holonomy</code> · <code>hannay_routes_exhibit_nonvacuous_shared_adiabatic_holonomy</code> · <code>hannay_routes_establish_theory_model_grounded_adiabatic_holonomy</code> · <code>hannay_routes_transfer_every_shared_holonomy_claim</code></span></div>
+        <div class="logic-note"><h3>Ordinary and source-sensitive holonomy explanation</h3><p><code>hannay_holonomy_route_realizes_structural_adiabatic_holonomy_explanation</code> explains the shared extra-angle phenomenon directly from raw action, excursion, evolution, and curvature inputs. <code>HannayAdiabaticHolonomyDerivation</code>, at constructor <code>actionAngleAveragingClosedCircuitCurvature</code>, is realized by <code>HannayAdiabaticHolonomyDerivationObtains</code> only from the raw action setup, qualified principles, averaging calculation, closed excursion, angle evolution, and convention/curvature calculation. <code>hannay_holonomy_source_derivation_makes_shared_route_applicable</code> first derives qualified action invariance; <code>hannay_holonomy_source_derivation_realizes_source_structural_adiabatic_holonomy_explanation</code> then adds source-sensitive provenance without consuming an established or nonvacuous endpoint.</p></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-action" data-concept-definition><h3>Adiabatic action invariant</h3><p>The normalized enclosed phase-space area conserved under qualified slow contour transport.</p><span class="source-anchor"><code>ActionInvarianceResult</code></span></article>
+          <article class="concept-entry" id="concept-holonomy" data-concept-definition><h3>Hannay angle</h3><p>The extra closed-cycle angle beyond the dynamical frequency integral, dependent on action and circuit.</p><span class="source-anchor"><code>AngleHolonomyResult</code></span></article>
+          <article class="concept-entry" id="concept-connection" data-concept-definition><h3>Angle connection</h3><p>The local, angle-origin-dependent object whose loop integral gives the extra angle.</p><span class="source-anchor"><code>AngleEvolutionCalculation</code></span></article>
+          <article class="concept-entry" id="concept-curvature" data-concept-definition><h3>Angle curvature</h3><p>The convention-independent exterior derivative governing closed-cycle holonomy.</p><span class="source-anchor"><code>ConventionAndCurvatureCalculation</code></span></article>
+          <article class="concept-entry" id="concept-oscillator" data-concept-definition><h3>Quadratic oscillator illustration</h3><p>Elliptic phase-space motion with radial inverse-square curvature and directional-circuit holonomy.</p><span class="source-anchor"><code>QuadraticOscillatorCalculation</code></span></article>
+          <article class="concept-entry" id="concept-hoop" data-concept-definition><h3>Rotating-hoop illustration</h3><p>A slowly rotated planar hoop with selected area A and perimeter L has extra angle −8π<sup>2</sup>A/L<sup>2</sup>; circular geometry L<sup>2</sup> = 4πA then yields −2π.</p><span class="source-anchor"><code>rotatingHoopShapeAngleValue</code> · <code>circularHoopGeometryAt</code> · <code>RotatingHoopCalculation</code></span></article>
+          <article class="concept-entry" id="concept-top" data-concept-definition><h3>Driven-top illustration</h3><p>Parallel-transport holonomy equal to the solid angle enclosed by the driven symmetry axis.</p><span class="source-anchor"><code>DrivenTopCalculation</code></span></article>
+          <article class="concept-entry" id="concept-many" data-concept-definition><h3>Integrable many-freedom extension</h3><p>All actions remain invariant and every angle acquires a geometric cycle change.</p><span class="source-anchor"><code>IntegrableGeneralizationCalculation</code></span></article>
+          <article class="concept-entry" id="concept-mixed" data-concept-definition><h3>Mixed-system boundary</h3><p>No encoded generic extension to systems combining chaos and invariant tori.</p><span class="source-anchor"><code>ScopeAssessment</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared adiabatic holonomy</h3><p>The reusable cycle, connection, curvature, redundancy, duration independence, and significance pattern.</p><span class="source-anchor"><code>adiabaticHolonomyModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory and formal provenance</h2></div>
+        <p>The source map declares seven routes and twenty-two claims. Coverage interprets every atom, certifies every route with its inherited certificates, and proves semantic realization exhaustive. The independent fidelity certificate contains 24 physically inhabited boundaries separating closed/open paths, connection/curvature, elliptic/hyperbolic contours, momentum/action, genuinely distinct hoop geometries, and spin-independent top holonomy.</p>
+        <p>Local setup propositions introduce only their own physical regimes. The angle-holonomy route extracts qualified action invariance from its certified predecessor; each example extracts the central holonomy result; and the final scope route extracts all six substantive outputs before assembling the conclusion.</p>
+        <p>The source graph does not pretend that Hannay's qualified adiabatic principle or an implication-valued calculation was derived from the setup it later consumes. Those contracts are independent hypotheses, and each result step explicitly applies the appropriate contract to its local setup and any certified predecessor output.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependency</th><th>Output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Action invariance</td><td>—</td><td>Qualified adiabatic invariant</td><td><span class="status approximation">physical principle + controlled averaging</span></td></tr>
+          <tr><td>Angle holonomy</td><td>Action invariance</td><td>Dynamical/geometric split and invariant curvature result</td><td><span class="status approximation">controlled evolution + paper calculation</span></td></tr>
+          <tr><td>Quadratic oscillator</td><td>Angle holonomy</td><td>Directional curvature and full-rotation value</td><td><span class="status paper-derivation">phase-space illustration</span></td></tr>
+          <tr><td>Rotating hoop</td><td>Angle holonomy</td><td>Shape formula and circular check</td><td><span class="status approximation">slow-rotation calculation</span></td></tr>
+          <tr><td>Driven top</td><td>Angle holonomy</td><td>Solid-angle parallel-transport result</td><td><span class="status paper-derivation">exact invariant + geometry</span></td></tr>
+          <tr><td>Integrable generalization</td><td>Angle holonomy</td><td>All-action and every-angle many-freedom result</td><td><span class="status paper-derivation">integrable extension</span></td></tr>
+          <tr><td>Scope</td><td>All four branches</td><td>Complete qualified conclusion</td><td><span class="status interpretation">external and negative scope</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Action invariance · <code>action_invariance_route_is_semantically_realized</code></summary><div>Independently certifies the physical setup, qualified principles, averaging calculation, and action result.</div></details>
+        <details><summary>Angle holonomy · <code>angle_holonomy_route_is_semantically_realized</code></summary><div>Extracts action invariance from its certified route, then certifies evolution, convention, curvature, and the central result.</div></details>
+        <details><summary>Quadratic oscillator · <code>quadratic_oscillator_route_is_semantically_realized</code></summary><div>Extracts the holonomy result, then certifies the local phase-space illustration.</div></details>
+        <details><summary>Rotating hoop · <code>rotating_hoop_route_is_semantically_realized</code></summary><div>Extracts the holonomy result, then certifies the local shape-dependent result while preserving slow-rotation status.</div></details>
+        <details><summary>Driven top · <code>driven_top_route_is_semantically_realized</code></summary><div>Extracts the holonomy result, then certifies local exact axial invariance and solid-angle holonomy.</div></details>
+        <details><summary>Integrable generalization · <code>integrable_generalization_route_is_semantically_realized</code></summary><div>Extracts the holonomy result, then certifies the local finite-many-freedom indexed extension.</div></details>
+        <details><summary>Scope · <code>scope_route_is_semantically_realized</code></summary><div>Extracts all six prior outputs, keeps the scope assessment local, and certifies the scoped synthesis.</div></details>
+
+        <h3>Representative countermodels from 24 physically inhabited boundaries</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Positive duration/area, normalized action, and dynamical-plus-geometric split</td><td>The local curl equation (8), hence the value-level equations (1)–(9)</td><td><code>named_angle_holonomy_output_does_not_supply_equations_one_through_nine</code></td></tr>
+          <tr><td>Positive-area, positive-perimeter generic hoop formula</td><td>The circular −2π specialization</td><td><code>generic_hoop_shape_formula_does_not_supply_circular_specialization</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify graph structure. Dedicated guards require the exact predecessor graph, independent local setups and scope, independent principle and calculation contracts, and result steps that apply selected inputs and contracts. <code>every_source_claim_has_semantics</code> covers all twenty-two claims, and <code>route_semantic_realization_is_exhaustive</code> covers all seven routes. Status theorems preserve controlled adiabatic evolution, the hoop approximation, and the interpretive external connections. The central formula guard requires equations (1)–(9), derivative hypotheses, interval integrals, selected-token attachment, and the positive-duration/positive-area countermodel that fails the curl equation; the hoop guard separately requires the exact real-valued equation-(21) data and blocks regression to opaque formula fields. Dependency audits prove that holonomy and its examples consume certified predecessors, that the scope assessment is local, and that the scoped conclusion depends on every route output.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>J. H. Hannay, <em>Angle Variable Holonomy in Adiabatic Excursion of an Integrable Hamiltonian</em>, Journal of Physics A 18 (1985), 221–230.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (60)</h3>
+            <p class="identifier-run"><code>original_formula_package_retains_equation_seven</code><span aria-hidden="true"> · </span><code>original_formula_package_retains_equation_nine</code><span aria-hidden="true"> · </span><code>contour_angle_average_of_a_constant</code><span aria-hidden="true"> · </span><code>physical_double_angle_wedge_integral</code><span aria-hidden="true"> · </span><code>physical_holonomy_has_integrable_source_domain</code><span aria-hidden="true"> · </span><code>original_nonzero_holonomy_realizes_printed_equations_one_through_nine</code><span aria-hidden="true"> · </span><code>original_elliptic_oscillator_retains_hamiltonian_connection_and_signed_holonomy</code><span aria-hidden="true"> · </span><code>original_noncircular_hoop_realizes_momentum_action_and_general_shape_angle</code><span aria-hidden="true"> · </span><code>original_circular_hoop_realizes_one_negative_full_relative_turn</code><span aria-hidden="true"> · </span><code>original_driven_top_retains_distinct_dynamical_and_solid_angle_rotations</code><span aria-hidden="true"> · </span><code>a_nonspinning_driven_top_still_has_nonzero_parallel_transport_holonomy</code><span aria-hidden="true"> · </span><code>selected_central_formula_package_retains_original_equations_one_through_nine</code><span aria-hidden="true"> · </span><code>adiabatic_holonomy_model_retains_exact_paper_semantics</code><span aria-hidden="true"> · </span><code>angle_averaging_and_liouville_yield_qualified_action_invariance</code><span aria-hidden="true"> · </span><code>closed_adiabatic_excursion_yields_angle_holonomy</code><span aria-hidden="true"> · </span><code>angle_holonomy_result_retains_original_equations_one_through_nine</code><span aria-hidden="true"> · </span><code>angle_curvature_calculation_realizes_shared_representation_semantics</code><span aria-hidden="true"> · </span><code>nonzero_angle_holonomy_realizes_shared_significance_bridge</code><span aria-hidden="true"> · </span><code>action_and_excursion_setups_realize_shared_holonomy_setup</code><span aria-hidden="true"> · </span><code>hannay_inputs_make_shared_holonomy_route_applicable</code><span aria-hidden="true"> · </span><code>hannay_holonomy_source_derivation_makes_shared_route_applicable</code><span aria-hidden="true"> · </span><code>hannay_holonomy_route_realizes_structural_adiabatic_holonomy_explanation</code><span aria-hidden="true"> · </span><code>hannay_holonomy_source_derivation_realizes_source_structural_adiabatic_holonomy_explanation</code><span aria-hidden="true"> · </span><code>hannay_routes_realize_shared_adiabatic_holonomy</code><span aria-hidden="true"> · </span><code>hannay_routes_exhibit_nonvacuous_shared_adiabatic_holonomy</code><span aria-hidden="true"> · </span><code>established_hannay_holonomy_realizes_every_shared_claim</code><span aria-hidden="true"> · </span><code>hannay_holonomy_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>hannay_routes_establish_theory_model_grounded_adiabatic_holonomy</code><span aria-hidden="true"> · </span><code>hannay_routes_transfer_every_shared_holonomy_claim</code><span aria-hidden="true"> · </span><code>quadratic_oscillator_calculation_yields_directional_holonomy</code><span aria-hidden="true"> · </span><code>oscillator_route_retains_elliptic_hamiltonian_connection_and_curvature</code><span aria-hidden="true"> · </span><code>rotating_hoop_shape_formula_retains_equation_21</code><span aria-hidden="true"> · </span><code>circular_hoop_specialization_retains_minus_two_pi</code><span aria-hidden="true"> · </span><code>rotating_hoop_shape_formula_and_circular_geometry_yield_minus_two_pi</code><span aria-hidden="true"> · </span><code>rotating_hoop_action_calculation_yields_shape_dependent_angle</code><span aria-hidden="true"> · </span><code>rotating_hoop_route_retains_distinct_noncircular_and_circular_systems</code><span aria-hidden="true"> · </span><code>driven_top_parallel_transport_yields_solid_angle_holonomy</code><span aria-hidden="true"> · </span><code>driven_top_route_retains_independent_spin_and_solid_angle_rotations</code><span aria-hidden="true"> · </span><code>integrability_extends_action_and_angle_holonomy_to_many_freedoms</code><span aria-hidden="true"> · </span><code>paper_routes_and_scope_yield_scoped_angle_holonomy_conclusion</code><span aria-hidden="true"> · </span><code>named_angle_holonomy_output_does_not_supply_equations_one_through_nine</code><span aria-hidden="true"> · </span><code>generic_hoop_shape_formula_does_not_supply_circular_specialization</code><span aria-hidden="true"> · </span><code>a_slow_open_excursion_does_not_restore_comparable_angle_coordinates</code><span aria-hidden="true"> · </span><code>invariant_curvature_does_not_make_open_path_angles_convention_independent</code><span aria-hidden="true"> · </span><code>a_retraced_one_parameter_excursion_has_no_geometric_holonomy</code><span aria-hidden="true"> · </span><code>an_enclosed_parameter_area_does_not_supply_nonzero_curvature_holonomy</code><span aria-hidden="true"> · </span><code>normalized_phase_plane_area_does_not_supply_the_exact_action_rate</code><span aria-hidden="true"> · </span><code>the_printed_dynamical_angle_does_not_exhaust_closed_cycle_rotation</code><span aria-hidden="true"> · </span><code>positive_quadratic_diagonal_terms_do_not_exclude_hyperbolic_contours</code><span aria-hidden="true"> · </span><code>elliptic_contours_do_not_supply_the_axis_ratio_connection</code><span aria-hidden="true"> · </span><code>the_elliptic_connection_does_not_supply_radial_inverse_square_curvature</code><span aria-hidden="true"> · </span><code>one_complete_rotation_of_a_noncircular_hoop_is_not_one_negative_turn</code><span aria-hidden="true"> · </span><code>the_general_hoop_shape_angle_does_not_supply_rotating_frame_momentum</code><span aria-hidden="true"> · </span><code>rotating_frame_momentum_does_not_supply_the_hoop_action_integral</code><span aria-hidden="true"> · </span><code>circular_hoop_geometry_does_not_supply_the_signed_rotation_angle</code><span aria-hidden="true"> · </span><code>the_general_hoop_source_witness_is_genuinely_noncircular</code><span aria-hidden="true"> · </span><code>axial_spin_does_not_supply_parallel_transport_solid_angle</code><span aria-hidden="true"> · </span><code>zero_axial_spin_does_not_remove_geometric_top_rotation</code><span aria-hidden="true"> · </span><code>a_spinning_driven_top_has_more_than_its_dynamical_rotation</code><span aria-hidden="true"> · </span><code>absence_of_gravity_does_not_supply_unit_sphere_parallel_transport</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (9)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>action_invariance_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>angle_holonomy_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>quadratic_oscillator_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>rotating_hoop_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>driven_top_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>integrable_generalization_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (15)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>local_setups_and_scope_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>principle_and_calculation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>action_result_retains_controlled_adiabatic_principle</code><span aria-hidden="true"> · </span><code>holonomy_result_retains_controlled_adiabatic_evolution</code><span aria-hidden="true"> · </span><code>hoop_result_retains_slow_rotation_approximation</code><span aria-hidden="true"> · </span><code>holonomy_and_examples_depend_on_certified_predecessors</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>scope_assessment_is_local_to_the_qualification_stage</code><span aria-hidden="true"> · </span><code>scoped_conclusion_depends_on_every_route_output</code><span aria-hidden="true"> · </span><code>scoped_conclusion_retains_interpretive_external_connections</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (22)</h3>
+            <p class="identifier-run"><code>actionSetup</code><span aria-hidden="true"> · </span><code>actionPrinciples</code><span aria-hidden="true"> · </span><code>actionCalculation</code><span aria-hidden="true"> · </span><code>actionResult</code><span aria-hidden="true"> · </span><code>holonomySetup</code><span aria-hidden="true"> · </span><code>angleEvolutionCalculation</code><span aria-hidden="true"> · </span><code>conventionCurvatureCalculation</code><span aria-hidden="true"> · </span><code>holonomyResult</code><span aria-hidden="true"> · </span><code>oscillatorSetup</code><span aria-hidden="true"> · </span><code>oscillatorCalculation</code><span aria-hidden="true"> · </span><code>oscillatorResult</code><span aria-hidden="true"> · </span><code>hoopSetup</code><span aria-hidden="true"> · </span><code>hoopCalculation</code><span aria-hidden="true"> · </span><code>hoopResult</code><span aria-hidden="true"> · </span><code>topSetup</code><span aria-hidden="true"> · </span><code>topCalculation</code><span aria-hidden="true"> · </span><code>topResult</code><span aria-hidden="true"> · </span><code>manyFreedomSetup</code><span aria-hidden="true"> · </span><code>manyFreedomCalculation</code><span aria-hidden="true"> · </span><code>manyFreedomResult</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>scopedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (22)</h3>
+            <p class="identifier-run"><code>actionSetup</code><span aria-hidden="true"> · </span><code>actionPrinciples</code><span aria-hidden="true"> · </span><code>actionCalculation</code><span aria-hidden="true"> · </span><code>actionResult</code><span aria-hidden="true"> · </span><code>holonomySetup</code><span aria-hidden="true"> · </span><code>angleEvolutionCalculation</code><span aria-hidden="true"> · </span><code>conventionCurvatureCalculation</code><span aria-hidden="true"> · </span><code>holonomyResult</code><span aria-hidden="true"> · </span><code>oscillatorSetup</code><span aria-hidden="true"> · </span><code>oscillatorCalculation</code><span aria-hidden="true"> · </span><code>oscillatorResult</code><span aria-hidden="true"> · </span><code>hoopSetup</code><span aria-hidden="true"> · </span><code>hoopCalculation</code><span aria-hidden="true"> · </span><code>hoopResult</code><span aria-hidden="true"> · </span><code>topSetup</code><span aria-hidden="true"> · </span><code>topCalculation</code><span aria-hidden="true"> · </span><code>topResult</code><span aria-hidden="true"> · </span><code>manyFreedomSetup</code><span aria-hidden="true"> · </span><code>manyFreedomCalculation</code><span aria-hidden="true"> · </span><code>manyFreedomResult</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>scopedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (22)</h3>
+            <p class="identifier-run"><code>stateActionSetup</code><span aria-hidden="true"> · </span><code>stateActionPrinciples</code><span aria-hidden="true"> · </span><code>supplyActionCalculation</code><span aria-hidden="true"> · </span><code>deriveActionResult</code><span aria-hidden="true"> · </span><code>stateHolonomySetup</code><span aria-hidden="true"> · </span><code>supplyAngleEvolutionCalculation</code><span aria-hidden="true"> · </span><code>supplyConventionCurvatureCalculation</code><span aria-hidden="true"> · </span><code>deriveHolonomyResult</code><span aria-hidden="true"> · </span><code>stateOscillatorSetup</code><span aria-hidden="true"> · </span><code>supplyOscillatorCalculation</code><span aria-hidden="true"> · </span><code>deriveOscillatorResult</code><span aria-hidden="true"> · </span><code>stateHoopSetup</code><span aria-hidden="true"> · </span><code>supplyHoopCalculation</code><span aria-hidden="true"> · </span><code>deriveHoopResult</code><span aria-hidden="true"> · </span><code>stateTopSetup</code><span aria-hidden="true"> · </span><code>supplyTopCalculation</code><span aria-hidden="true"> · </span><code>deriveTopResult</code><span aria-hidden="true"> · </span><code>stateManyFreedomSetup</code><span aria-hidden="true"> · </span><code>supplyManyFreedomCalculation</code><span aria-hidden="true"> · </span><code>deriveManyFreedomResult</code><span aria-hidden="true"> · </span><code>stateScopeAssessment</code><span aria-hidden="true"> · </span><code>deriveScopedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (7)</h3>
+            <p class="identifier-run"><code>actionInvariance</code><span aria-hidden="true"> · </span><code>angleHolonomy</code><span aria-hidden="true"> · </span><code>quadraticOscillator</code><span aria-hidden="true"> · </span><code>rotatingHoop</code><span aria-hidden="true"> · </span><code>drivenTop</code><span aria-hidden="true"> · </span><code>integrableGeneralization</code><span aria-hidden="true"> · </span><code>scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (7)</h3>
+            <p class="identifier-run"><code>qualifiedAdiabaticInvariant</code><span aria-hidden="true"> · </span><code>connectionAndCurvature</code><span aria-hidden="true"> · </span><code>phaseSpaceIllustration</code><span aria-hidden="true"> · </span><code>realSpaceIllustration</code><span aria-hidden="true"> · </span><code>parallelTransportIllustration</code><span aria-hidden="true"> · </span><code>integrableManyFreedomExtension</code><span aria-hidden="true"> · </span><code>qualificationAndExternalConnections</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="actionInvariance">
+        <h3 data-route-field="identifier"><code>actionInvariance</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedAdiabaticInvariant</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateActionSetup</code>, <code>stateActionPrinciples</code>, <code>supplyActionCalculation</code>, <code>deriveActionResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>actionSetup</code>, <code>actionPrinciples</code>, <code>actionCalculation</code>, <code>actionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="angleHolonomy">
+        <h3 data-route-field="identifier"><code>angleHolonomy</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>connectionAndCurvature</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>actionInvariance</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateHolonomySetup</code>, <code>supplyAngleEvolutionCalculation</code>, <code>supplyConventionCurvatureCalculation</code>, <code>deriveHolonomyResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>holonomySetup</code>, <code>angleEvolutionCalculation</code>, <code>conventionCurvatureCalculation</code>, <code>holonomyResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="quadraticOscillator">
+        <h3 data-route-field="identifier"><code>quadraticOscillator</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>phaseSpaceIllustration</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>angleHolonomy</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateOscillatorSetup</code>, <code>supplyOscillatorCalculation</code>, <code>deriveOscillatorResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>oscillatorSetup</code>, <code>oscillatorCalculation</code>, <code>oscillatorResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="rotatingHoop">
+        <h3 data-route-field="identifier"><code>rotatingHoop</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>realSpaceIllustration</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>angleHolonomy</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateHoopSetup</code>, <code>supplyHoopCalculation</code>, <code>deriveHoopResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>hoopSetup</code>, <code>hoopCalculation</code>, <code>hoopResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="drivenTop">
+        <h3 data-route-field="identifier"><code>drivenTop</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>parallelTransportIllustration</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>angleHolonomy</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateTopSetup</code>, <code>supplyTopCalculation</code>, <code>deriveTopResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>topSetup</code>, <code>topCalculation</code>, <code>topResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="integrableGeneralization">
+        <h3 data-route-field="identifier"><code>integrableGeneralization</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>integrableManyFreedomExtension</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>angleHolonomy</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateManyFreedomSetup</code>, <code>supplyManyFreedomCalculation</code>, <code>deriveManyFreedomResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>manyFreedomSetup</code>, <code>manyFreedomCalculation</code>, <code>manyFreedomResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scope">
+        <h3 data-route-field="identifier"><code>scope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualificationAndExternalConnections</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>quadraticOscillator</code>, <code>rotatingHoop</code>, <code>drivenTop</code>, <code>integrableGeneralization</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScopeAssessment</code>, <code>deriveScopedConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopeAssessment</code>, <code>scopedConclusion</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving seven routes, twenty-two claims, value-level equations (1)–(9), the exact/adiabatic distinction, connection/curvature convention boundary, distinct noncircular and circular rotating hoops, all three independently inhabited examples, the integrable extension, mixed-system and semiclassical scope, 24 physically inhabited boundaries, and shared holonomy grounding.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Hannay1985.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Hannay1985/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Hannay1985/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-action","label":"Invariant: adiabatic action","terms":["adiabatic action invariant","action invariance","normalized phase-plane area","Liouville area conservation"]},
+      {"target":"concept-holonomy","label":"Result: Hannay angle","terms":["Hannay angle","angle holonomy","extra angle","closed-cycle holonomy"]},
+      {"target":"concept-connection","label":"Local data: angle connection","terms":["angle connection","connection line integral","angle-origin convention"]},
+      {"target":"concept-curvature","label":"Invariant data: curvature","terms":["angle curvature","convention-independent curvature","exterior derivative"]},
+      {"target":"concept-oscillator","label":"Example: oscillator","terms":["quadratic oscillator illustration","quadratic oscillator","radial inverse-square curvature"]},
+      {"target":"concept-hoop","label":"Example: rotating hoop","terms":["rotating-hoop illustration","rotating hoop","one fewer relative turn","shape-dependent angle","circular specialization"]},
+      {"target":"concept-top","label":"Example: driven top","terms":["driven-top illustration","driven symmetric top","solid angle"]},
+      {"target":"concept-many","label":"Extension: many freedoms","terms":["integrable many-freedom extension","finite-many-freedom","every angle"]},
+      {"target":"concept-mixed","label":"Boundary: mixed dynamics","terms":["mixed-system boundary","mixed chaotic-torus","semiclassical-limit question"]},
+      {"target":"concept-shared","label":"Framework: adiabatic holonomy","terms":["shared adiabatic holonomy","redundancy orbit"]},
+      {"target":"eq-action","label":"Equation 1: action invariance","terms":["averaged action-coordinate rate","fixed contour topology"]},
+      {"target":"eq-angle","label":"Equation 2: angle split","terms":["total angle","dynamical angle"]},
+      {"target":"eq-dependence","label":"Equation 3: dependence","terms":["independent of duration","retraced one-parameter reversal"]},
+      {"target":"eq-curvature","label":"Equation 4: curvature holonomy","terms":["changed local connection","closed-circuit curvature integral"]},
+      {"target":"eq-oscillator","label":"Equation 5: oscillator circuit","terms":["axis ratio","full rotation"]},
+      {"target":"eq-hoop","label":"Equation 6: hoop shape","terms":["−8π²A/L²","circular hoop","−2π"]},
+      {"target":"eq-top","label":"Equation 7: top solid angle","terms":["unit-sphere curvature","parallel transport"]},
+      {"target":"eq-many","label":"Equation 8: integrable extension","terms":["all actions","extra closed-cycle change"]},
+      {"target":"eq-scope","label":"Equation 9: scope boundary","terms":["Berry-phase derivative","WKB links"]},
+      {"target":"eq-shared","label":"Equation 10: shared holonomy","terms":["local continuation","nonzero closed-cycle significance"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

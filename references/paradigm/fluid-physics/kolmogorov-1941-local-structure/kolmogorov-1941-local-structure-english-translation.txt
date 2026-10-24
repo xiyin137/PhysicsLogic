@@ -1,0 +1,173 @@
+SOVIET PHYSICS USPEKHI                                    VOLUME 10, NUMBER 6                                             MAY-JUNE, 1968
+
+532.507
+      LOCAL      STRUCTURE              OF TURBULENCE             IN AN INCOMPRESSIBLE                      VISCOUS FLUID              AT
+                                           VER Y HIGH REYNOLDS                      NUMBERS*
+
+                                                      A. N. KOLMOGOROV
+                                          Usp. Fiz. Nauk 93, 476-481 (November, 1967)
+
+    We shall denote by                                                 are independent of t t0) , i.e., that there is stationarity in
+                                                                       time, and more broadly in that the limitation is im-
+                           x2, x3, t), s = l, 2, 3,                    posed only upon the distribution laws for velocity differ-
+the velocity components at time t in a point with rec-                 ences and not for the velocities themselves.
+tangular Cartesian coordinates x 1; x2, x3. When studying                  2. The isotropy hypothesis in Taylor's sense is well
+turbulence it is natural to consider the velocity com-                 verified experimentally in the case of turbulence caused
+ponents U a (P( in each point P = (x1; x2, x 3 , t) of a region        by the passage of a current through a lattice (see [ 3 ] ).
+G under consideration of the four-dimensional space                    In the majority of other cases of practical interest it
+(xi, x2, x3, t) as random variables in the sense in which              can be considered only as a very rough approximation
+this is done in the theory of probability (see the paper               to reality even for small regions G and very large
+by Millionshchikov'13 concerning such an approach).                    Reynolds numbers.
+   Denoting by A the mathematical expectation of the                       In contrast it seems to the author very plausible that
+random quantity A, we assume that                                      in an arbitrary turbulent flow with sufficiently large
+                                                                       Reynolds number* R = LU/V in sufficiently small reg-
+                       K and (ff)2                                     ions G of the four-dimensional space (xj., x2, x3, t) which
+                                                                       are not too close to the boundaries of the flow or to
+are finite and bounded in each bounded subdomain of the                other singularities of it, to a good approximation the
+region G.                                                              local isotropy hypothesis is realized. Under "small
+    We introduce in the four-dimensional space                         region" we understand a region the linear dimensions
+(xi, x2, x3, t) new coordinates                                        of which are small compared with L and the time dimen-
+                                                         (1)           sions small compared with T = U/L.
+          w       u)   u)    ui   luJ                                      It is natural that in such a general and somewhat un-
+where P ' = (x{ , x 2 , xj , t ) is a fixed point in the               defined formulation the assumption now put forward can
+region G. We note that the coordinates ya in an arbi-                  not be proved rigorously .t To make possible its experi-
+trary point P depend on the random quantities U Q ^ P ' 0 ' )          mental verification for different specific cases we show
+and thus themselves are random variables. The velocity                 in the following a few consequences of the hypothesis of
+components are in the new coordinates equal to                         local isotropy.
+                  Wa(P) = Ua(P)-Ua(P"»).                         (2)
+                       k
+    Let the points p( ), k = 1, 2, ..., n, which in the sys-
+tem of coordinates (1) have the coordinates yW and                          *L and U denote here typical scales for length and velocity for the
+s' ), lie in the region G for some fixed values of the                 flow as a whole.
+quantities U a (P ). We can then define a 3n-dimensional                   t We give here only a few general considerations in aid of the pro-
+conditional probability distribution law F n for the quan-             posed hypothesis. For very large R one can represent turbulentflowas
+tities WW = W a (p( k )), a = 1, 2, 3, k = 1, 2, ..., n, for           follows: on the average flow (characterized by the mathematical expec-
+                                                                       tations Ua) are superimposed "first orderripples"consisting in disor-
+given U^°> = U a (P <0) ).                                             dered shifts of different volumes of the fluid with diameters of order
+    Generally speaking the distribution law F n depends                /(!)=/ (where / is the Prandtl mixing length) with respect to one an-
+on the parameters x^,m\, t tn\, U in\ v(k)
+                                        t\r\ /1r\ ll                   other; the order of magnitude of the velocities of these relative shifts
+                                                                       are denoted by v( l); first orderripplesfor very large R turn out in
+    Definition 1. Turbulence is called locally homogene-               turn to be unstable and superimposed upon them are "second order"
+ous in the region G if for any fixed n, y(k), and s(k) the             ripples with a mixing length K2) < /(D and relative velocities v(2> <
+                                            a
+                                                                       v( i); such a process of a consecutive reduction of turbulentripplesgoes
+distribution law F n is independent of x^", t, and U^' JSO             on until forripplesof some sufficiently large order n the Reynolds num-
+long as all points P(k) are located in G.                              ber
+    Definition 2. Turbulence is called locally isotropic
+in the region G if it is homogeneous and if moreover the
+distribution laws mentioned in definition 1 are invariant                turns out to be sufficiently small that the influence of the viscosity on
+under rotation and mirror reflection of the original sys-                the n-th orderripplebe already appreciable and would prevent the
+                                                                         formation on them of ripples of n + 1 st order.
+tem of coordinate axes (xi, x2, x 3 ).                                       From the energy point of view the process of turbulent shifts can
+    Compared with the concept of isotropic turbulence                    naturally be represented as follows: first orderripplesabsorb energy
+introduced by Taylor [2: our definition of locally iso-                  from the average motion and transfer it successively to higher order
+tropic turbulence is different first of all in that in our               ripples, while the energy of the smallestripplesis scattered into thermal
+definition it is necessary that the distribution laws F n                motion thanks to viscosity.
+                                                                             Because of the random mechanism of transferring motion from lower
+                                                                         orderripplesto higher orderripplesit is natural to postulate that within
+    *Reprinted from Dokl. Akad. Nauk SSSR 30, 299 (1941), Sub-           regions of space which are small compared to /d) the small higher order
+mitted originally December 28, 1940.                                     ripples are approximately subject to a statistical regime which is spatially
+
+                                                                   734
+                                                       LOCAL STRUCTURE OF                                 TURBULENCE                                                                    735
+
+    3. We shall denote by y the vector with components
+yi, y2, y3 and we consider the random quantities
+       Wcu(y) = Wa(yi, 1/2, y3) = Ua(xi + yi, x2 + y,_, x3-y3, t)                                                                                                 = 15™2.               (14)
+                      — Ua(xi, x2, x3, t).                        (3)
+                                                                                                      4. We consider a coordinate transformation
+   Because of the assumption of local isotropy their
+distribution laws are independent of Xi, x2, x3, and t.                                                                                                                                 (15)
+For the first moments of the quantities W a (y) it follows
+                                                                                                       The v e l o c i t i e s , k i n e m a t i c v i s c o s i t y , and a v e r a g e en-
+from local isotropy that
+                                                                                                 e r g y s c a t t e r i n g , a r e i n t h e n e w s e t of c o o r d i n a t e s e x -
+                        Wl(y) = 0.                  (4)                                          p r e s s e d by t h e f o l l o w i n g e q u a t i o n s
+We turn therefore to a study of the second moments*                                                                   Wa = Wa—,            v' = v-2-,          e^e—                      U6)
+                                                                                        (5)
+                                                                                                      We m a k e now the following h y p o t h e s i s :
+From local isotropy it follows that                                                                   F i r s t s i m i l a r i t y h y p o t h e s i s . The d i s t r i b u t i o n s F n for
+                                                                                                 locally isotropic turbulence uniquely d e t e r m i n e the
+                                                                                                 q u a n t i t i e s v a n d "e.
+                                        ym-y'",         y'"~ya')\.                      (6)           T h e c o o r d i n a t e t r a n s f o r m a t i o n (15) w i t h
+
+   This equation allows us to restrict ourselves to sec-                                                                                                                                (17)
+                                                                                                                                T) = A,=
+ond moments of the form BaJ3(y, y). For them
+                                                                                                 and
+where                                                                                                                                      1 ,y/ v—
+                                                                                                                                      or = —                                            (18)
+       ri
+            = y\ + y\ + 2/3,     !/<« = '• cos 9 a ,   6 aB = 0 w h e n    a^p,
+                                                                                                                                           aV -
+                                                                                                 l e a d s t o t h e q u a n t i t i e s v' = 1, e ' = 1. T h e r e f o r e by v i r -
+                                 SaB = l w h e n a = p\                                  (8)     t u e of t h e s i m i l a r i t y h y p o t h e s i s w h i c h w e h a v e a s s u m e d ,
+                                                                                                 the c o r r e s p o n d i n g function
+                               Bid (r) --lwt (r, 0, 0)]*, )                                                                         Bid(r') = R,,,(O                                     (I9)
+                               5 m ( r ) ^ [W2(r, 0, 0)] 2 . i                          ^ '      m u s t b e t h e s a m e f o r a l l c a s e s of l o c a l l y i s o t r o p i c t u r -
+                                                                                                 bulence. The equation
+For r = 0 we have
+                                                                                                                                         = ^viB,,m                                       (20)
+                  Bid (0) = Bnn (0)^-^Bdd(0)             = -^Bnn(0)       - 0,         (10)
+                                                                                                 s h o w s i n c o n n e c t i o n with w h a t w e h a v e d o n e e a r l i e r t h a t
+                                                                                      (ID        t h e s e c o n d m o m e n t s B a | 3 ( y u ) , y l 2 ) ) in t h e c a s e of l o c a l l y
+                                                                                                 i s o t r o p i c t u r b u l e n c e a r e u n i q u e l y e x p r e s s e d in t e r m s of
+                                                                                                 v, 1, a n d t h e u n i v e r s a l function /3{j d .
+                                                                                                        5. T o d e t e r m i n e t h e b e h a v i o r of t h e f u n c t i o n j 3 d d ( r )
+      W e o b t a i n e d E q s . (6) t o (11) w i t h o u t u s i n g t h e a s s u m p -
+                                                                                                 for l a r g e r ' w e i n t r o d u c e o n e m o r e h y p o t h e s i s :
+t i o n t h a t t h e fluid i s i n c o m p r e s s i b l e . F r o m t h a t a s s u m p -
+                                                                                                       S e c o n d s i m i l a r i t y h y p o t h e s i s . * If t h e a b s o l u t e m a g -
+tion follows the equation
+                                                                                                 n i t u d e s of t h e v e c t o r s y w a n d t h e i r d i f f e r e n c e s
+                                       r i £ * L = _ 2 £ ,                     (12)              y ( k ) _ y ( k ) ( w h e r e k ^ k ' ) a r e l a r g e c o m p a r e d to X t h e n
+                                                                               x
+                                       Or                                         '
+                                                                                                 the distribution laws F n will uniquely d e t e r m i n e the
+w h i c h m a k e s it p o s s i b l e t o e x p r e s s B n n in t e r m s of
+B d d . F r o m (12) a n d (11) f o l l o w s t h a t                                            q u a n t i t i e s "e a n d w i l l b e i n d e p e n d e n t of v,.
+                                                                                                       We p u t
+                                            a\ = la\                                   (13)
+                                                                                                                                   y - a ^        S" = 1 _ ,                            (21)
+It i s , m o r e o v e r , e a s y to c a l c u l a t e t h a t ( a s s u m i n g i n c o m -
+p r e s s i b i l i t y ) t h e a v e r a g e s c a t t e r i n g of e n e r g y p e r u n i t   w h e r e y'a a n d s ' a r e d e f i n e d i n a c c o r d a n c e w i t h E q s .
+t i m e a n d u n i t m a s s i s e q u a l to                                                   (15), (17), a n d (18). S i n c e for any k
+
+                                                                                                                                         e ' - e " . - 1,
+isotropic. Within small time intervals it is natural to assume this regime                       f o r r ' l a r g e c o m p a r e d t o X' = 1 w e h a v e by v i r t u e of t h e
+to be approximately stationary even in the case when the flow as a whole                         hypothesis assumed here
+is not stationary.
+    Since for very large R the differences Wa(P) = Ua(P) - Ua(P<°>) of
+the velocity components in neighboring points P and P'°) of the four-
+dimensional space (xt ,x2 ,x3, t) are determined almost exclusively by
+the higher order ripples, the scheme proposed here leads us also to the                              *In terms of the schematic exposition of turbulence given in foot-
+local isotropy hypothesis in small regions G in the sense of the defini-                         note *, X is the scale of the smallest ripples the energy of which is
+tions of Sees. 1 and 2.                                                                          directly scattered into thermal motion due to viscosity. The meaning of
+     *A11 results of Sec. 3 and completely analogous to those obtained                           the second similarity hypothesis lies in the fact that the mechanism of
+in ['],[2],and [" ] for the case of isotropic turbulence in Taylor's                             energy transfer from larger  to smaller ripples is for ripples of intermedi-
+                                                                                                 ate order, for which /*k' is larger than X, independent of the viscosity.
+736                                          A. N . KOLMOGOROV
+
+
+On the other hand, it follows from Eq. (21) that                                         th i s l a s t f o r m u l a that for
+                                                                We note in connection with
+              „„ , „ 1 D, . ,, I . . ,.                     r small compared to X because of (13) the following re-
+              Bdd (O = wBdd (r ) == w pdd (r ).              ^ ^ holdg
+Thus, for large r'                                                              ^ {r) ^ M a (r)                             (25)
+
+
+
+                                                               1M
+whence                                                            - Millionshchikov, Dokl. Akad. Nauk SSSR 22, 236
+                                       2                    (1939).
+                      pdd(r')^C(r')\                (22)       2G_ L T a y l o r > P r o c > Roy _ Soc _ ( Lon don) A151, 429
+where C is an absolute constant. By virtue of (17), (20),   ^ *„''„ , , x          ^ j > ,, ^       ^   ,     A . „, . ,
+                                                                S
+and (20) for r large compared to X,                         n     " G 0 1 ^ 1 1 1 f d - ) , Mode rn Development s i n Elm
+                                                            Dynamics, Oxford University Press, Vol. 1, S 95 (1938).
+                                                              4
+                             -lrl                   (23)        T. V. Karman, J. Aeronaut. Sc. 4, 131 (1937).
+From (23) and (12) we conclude easily that for r large
+compared to X                                               Translated by D. ter Haar
+

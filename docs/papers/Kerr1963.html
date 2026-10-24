@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Kerr's 1963 spinning-mass metric paper.">
+  <title>Gravitational Field of a Spinning Mass — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 092</span></div>
+      <p class="kicker">Formal reconstruction · Algebraic speciality, null tetrads, integrability branches, exact vacuum geometry, asymptotics, and qualified physical identification</p>
+      <h1>Gravitational Field of a Spinning Mass as an Example of Algebraically Special Metrics</h1>
+      <p class="subtitle">The route from an imported Goldberg–Sachs characterization to a diverging twisting ansatz, two field-equation branches, the exact stationary axisymmetric vacuum metric, its asymptotic and analytic scope, and the limited identification of mass and angular momentum</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> R. P. Kerr</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Kerr1963</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">In exact empty space, an imported algebraic-speciality characterization selects a geodesic, shear-free, diverging ray congruence that need not be hypersurface orthogonal. A complex null tetrad and coordinate ansatz reduce Einstein’s vacuum equations. One branch treats nonzero mass with nonvanishing auxiliary data and extracts integrability conditions. A sibling degenerate branch transforms coordinates and, when its constant vanishes, makes the time derivative a Killing vector. Its stationary, axially symmetric specialization has vanishing second branch function, real mass and rotation parameters, is Type D, contains Schwarzschild as a member, retains Kerr’s displayed stationary line element, and satisfies the vacuum field equation exactly. A further coordinate transformation retains the transformed expression, Euclidean radius relation, and quartic implicit radial equation before making the exterior asymptotically flat and analytic away from the exceptional ring, which remains explicitly exceptional. Only a controlled third-order Einstein–Infeld–Hoffmann comparison identifies the mass parameter with physical mass and the mass–rotation product with axial angular momentum. The calculation excludes higher multipoles only within that approximation; an invariant exact multipole definition and exact higher multipoles remain unavailable but expected small, while an interior solution remains unconstructed and desired.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">8 routes · 24 semantic claims · 24 sourced steps · 1 independent root · 2 sibling field-equation branches after coordinate choice A · 1 exact stationary-vacuum branch · 1 asymptotic/analytic continuation · 1 controlled physical-identification route · 1 scoped all-routes synthesis as the main conclusion · 1 grounded shared exterior-solution model · 11 formal countermodels</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The construction begins in the exact empty-space regime. The selected metric is algebraically special, and an imported Goldberg–Sachs characterization supplies a geodesic and shear-free ray congruence. Kerr’s chosen class additionally diverges and is not hypersurface orthogonal. A complex null tetrad defines the metric and produces a general coordinate ansatz. With coordinate choice A, a supplied field-equation calculation records a conditional massless classification: if the mass function vanishes, the equations are integrable and the solution is Type III or null with nonzero divergence.</p>
+        <p>The nonzero-mass and degenerate cases then branch. In the former, nonzero mass together with nonvanishing auxiliary data permits an integrability reduction: conditions are imposed, the mass function is solved, substituted back, and further conditions are extracted. In the degenerate case both auxiliary quantities vanish. A transformation to coordinate choice B reduces the equations; if the remaining branch constant vanishes, the time derivative is Killing. Selecting the stationary and axially symmetric specialization yields the exact Type-D vacuum metric and its Schwarzschild member.</p>
+        <p>The exact geometric result is kept separate from its physical parameter reading. A transformed exterior expression is asymptotically flat and analytic only away from the exceptional ring. A third-order EIH expansion then identifies parameters with mass and angular momentum under controlled approximation. It does not determine exact invariant multipoles or construct an interior. The final source-map conclusion is deliberately scoped: it combines exact construction, asymptotic restriction, approximate identification, and open obligations without flattening their different epistemic statuses.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every premise, branch dependency, output, and qualifier below comes only from <code>Kerr1963.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Tensor, tetrad, integrability, field-equation, coordinate, analyticity, and EIH calculations remain independent implication-valued proposition contracts; selected results apply those contracts to certified setups. Lean retains value-level scalar shadows of Kerr’s displayed stationary line element, transformed equation-(5) Kerr–Schild line element and one-form, and quartic implicit radial equation, without claiming to prove the omitted tensor calculation. No later notions of horizons, ergoregions, maximal extensions, or global causal structure are introduced.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#ansatz">2 · Algebraic ansatz</a><a href="#branches">3 · Field-equation branches</a><a href="#stationary">4 · Exact stationary metric</a><a href="#asymptotic">5 · Asymptotic scope</a><a href="#identification">6 · Physical identification</a><a href="#synthesis">7 · Scoped synthesis</a><a href="#shared">8 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The field equations split before the stationary solution is selected</h2></div>
+        <p class="lead dropcap">The null-tetrad ansatz is the sole independent root. Coordinate choice A follows it and then supports two sibling branches. The nonzero-mass branch supplies its own integrability reduction. The degenerate branch instead feeds the stationary metric, asymptotic coordinates, and approximate physical identification. The final assessment requires certificates from both siblings and every later route.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>Diverging twisting ansatz</strong><span>imported Goldberg–Sachs input · geodesic/shear-free congruence · divergence · non-orthogonality · complex null tetrad</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ coordinate choice A and field equations</div>
+          <div class="route-node entropy"><strong>Conditional massless result</strong><span>if mass function vanishes: integrability · Type III or null · nonzero divergence</span></div>
+          <div class="route-independent"><div class="route-node mode"><strong>Nonzero-mass branch</strong><span>integrability conditions · solved mass function · substitution · further conditions</span></div><div class="route-node extension"><strong>Degenerate branch</strong><span>both auxiliary data vanish · choice-B reduction · zero branch constant gives Killing time derivative</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ only the degenerate branch feeds this chain</div>
+          <div class="route-node primary"><strong>Exact stationary exterior</strong><span>stationary · axial · vanished branch function · real m,a · Type D · Schwarzschild member · displayed line element · vacuum equation</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ asymptotic transformation, then controlled EIH comparison</div>
+          <div class="route-node warning"><strong>Scoped physical assessment</strong><span>asymptotic flatness and ring exception · approximate mass/spin identification · exact multipole and interior obligations</span></div>
+          <figcaption id="route-caption">Figure 1. Eight routes. The complete assessment synthesizes both field-equation branches with the exact, asymptotic, approximate, and open-scope results.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Ingredient</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Goldberg–Sachs characterization</td><td><span class="status imported">imported result</span></td><td>The tetrad ansatz and every downstream result retain this external premise.</td></tr>
+          <tr><td>Tetrad, field-equation, integrability, and coordinate calculations</td><td><span class="status paper-derivation">supplied paper calculations</span></td><td>Their exact outputs are theorem hypotheses; the tensor algebra is not proved locally.</td></tr>
+          <tr><td>Stationary axisymmetric vacuum metric</td><td><span class="status deduction">exact empty-space result</span></td><td>Vacuum satisfaction, displayed line element, Type D, Killing symmetry, and Schwarzschild membership are separate outputs.</td></tr>
+          <tr><td>Asymptotic and analytic claims</td><td><span class="status deduction">asymptotic exterior scope</span></td><td>The Kerr–Schild line element, one-form, Euclidean radius, and quartic radial relation are retained; analyticity is explicitly restricted away from the exceptional ring.</td></tr>
+          <tr><td>Mass and angular-momentum identification</td><td><span class="status approximation">controlled third-order EIH approximation</span></td><td>Parameter identification and absence of higher multipoles are approximation-scoped.</td></tr>
+          <tr><td>Exact multipoles and interior</td><td><span class="status open">open obligations</span></td><td>No invariant exact definition or exact determination is supplied; no interior is constructed.</td></tr>
+          <tr><td>Technical solution to physical world</td><td><span class="status principle">explicit grounding</span></td><td>Vacuum-GR theory use and representation of the selected spinning-mass exterior are additional premises.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="ansatz">
+        <div class="section-head"><span class="section-number">02</span><h2>Algebraic speciality selects a diverging, non-orthogonal null congruence</h2></div>
+        <p class="lead">In the exact empty-space regime, the setup selects Einstein’s vacuum equation and an algebraically special metric. The imported characterization identifies a geodesic, shear-free ray congruence. Kerr’s class further requires divergence and denies hypersurface orthogonality. A supplied calculation locates the known orthogonal examples, records NUT as the only known general example there, and then chooses a complex null tetrad for the non-orthogonal class.</p>
+
+        <div class="equation" id="eq-ansatz">
+          exact vacuum + algebraic speciality + imported characterization
+          <br>
+          → geodesic, shear-free, diverging, non-hypersurface-orthogonal congruence
+          <br>
+          → complex null tetrad → general coordinate metric ansatz.
+          <span class="condition">equation (1) is retained as an abstract calculated metric form</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Diverging twisting ansatz</span><span class="status imported">Goldberg–Sachs input + tetrad calculation</span></div><p>The checked theorem retains the full exact-vacuum setup and returns tetrad selection, metric definition, coordinate ansatz, and calculated metric form.</p><span class="source-anchor"><code>null_tetrad_calculation_establishes_diverging_twisting_ansatz</code> · journal p. 237</span></div>
+      </section>
+
+      <section id="branches">
+        <div class="section-head"><span class="section-number">03</span><h2>Coordinate choice A produces a conditional massless result and two sibling continuations</h2></div>
+        <p class="lead">After selecting coordinate choice A, the supplied calculation writes the corresponding field equations. The massless statement is conditional: only if the mass function vanishes does this calculation return integrability, a Type-III-or-null classification, and nonzero divergence.</p>
+
+        <div class="equation" id="eq-choice-a">
+          choice-A field equations + vanishing mass function
+          <br>
+          → integrable equations + Type III or null solution + nonzero divergence.
+          <span class="condition">conditional massless branch; not the stationary spinning-mass metric</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>For nonzero mass, if either the auxiliary delta quantity or the congruence derivative is nonzero, a separate calculation imposes massive integrability conditions, solves the mass function, substitutes it back, and extracts further conditions. This branch is retained in the final synthesis but does not feed the stationary specialization.</p>
+
+        <div class="equation" id="eq-massive">
+          nonzero mass function + at least one nonvanishing auxiliary datum
+          <br>
+          → integrability conditions → solved mass function
+          → substitution into field equations → further conditions.
+          <span class="condition">nonzero-mass integrability reduction</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>The sibling degenerate branch instead sets both auxiliary data to zero. A coordinate transformation to choice B yields reduced equations. If the remaining branch constant vanishes, the time derivative is a Killing vector.</p>
+
+        <div class="equation" id="eq-degenerate">
+          delta and congruence derivative both vanish
+          → choice-B coordinate reduction,
+          <br>
+          zero branch constant → time derivative is Killing.
+          <span class="condition">the conditional gateway to the stationary route</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Branch reductions</span><span class="status paper-derivation">three supplied field-equation calculations</span></div><p>The source map certifies the massless conditional, massive reduction, and degenerate reduction as distinct outputs with distinct premises.</p><span class="source-anchor"><code>choice_a_calculation_retains_conditional_massless_classification</code> · <code>nonzero_mass_conditions_establish_integrability_reduction</code> · <code>vanishing_branch_data_establishes_reduced_equations_and_killing_rule</code> · journal pp. 237–238</span></div>
+      </section>
+
+      <section id="stationary">
+        <div class="section-head"><span class="section-number">04</span><h2>The stationary and axial specialization is an exact vacuum metric</h2></div>
+        <p class="lead">The setup selects a physical metric valid in exact empty space, imposes the vacuum equation, the zero branch constant, stationarity, and axial symmetry. The supplied specialization makes the time derivative Killing, classifies the metric as Type D, sets the second branch function to zero, and takes the mass and rotation parameters real.</p>
+
+        <div class="equation" id="eq-stationary">
+          &rho;<sup>2</sup> = r<sup>2</sup> + a<sup>2</sup> cos<sup>2</sup>&theta;,
+          <br>
+          ds<sup>2</sup> =
+          &rho;<sup>2</sup>(d&theta;<sup>2</sup> + sin<sup>2</sup>&theta; d&phi;<sup>2</sup>)
+          + 2(du + a sin<sup>2</sup>&theta; d&phi;)(dr + a sin<sup>2</sup>&theta; d&phi;)
+          <br>
+          − (1 − 2mr/&rho;<sup>2</sup>)(du + a sin<sup>2</sup>&theta; d&phi;)<sup>2</sup>.
+          <span class="condition">value-level source formula at selected differentials; &rho;<sup>2</sup> &ne; 0; exact empty-space geometry</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Exact stationary axisymmetric vacuum metric</span><span class="status deduction">selected geometry + supplied specialization</span></div><p>The theorem returns the vanished second branch function, real mass and rotation parameters, the displayed line-element formula, and each exact geometric property separately. <code>stationary_metric_retains_vanishing_branch_and_real_parameters</code> exposes the parameter route, while <code>stationary_metric_retains_displayed_line_element_formula</code> exposes the source formula from the established result. The source map then projects that checked proposition as the distinct <code>stationaryLineElementFormula</code> output. Stationary and axial labels alone are not accepted as evidence of the vacuum equation, exact Type-D vacuum status alone does not supply real rotation data, and a named exact-expression predicate alone does not supply the displayed formula.</p><span class="source-anchor"><code>stationary_axisymmetric_specialization_establishes_exact_vacuum_metric</code> · journal p. 238</span></div>
+      </section>
+
+      <section id="asymptotic">
+        <div class="section-head"><span class="section-number">05</span><h2>A coordinate transformation exposes asymptotic flatness and a ring-shaped analytic exception</h2></div>
+        <p class="lead">The asymptotic route depends on the exact stationary metric and selects a separate exterior regime. Its calculation applies the asymptotically flat coordinate transformation, retains the transformed equation-(5) Kerr–Schild expression and defining one-form, then keeps the implicit radial relation before stating both flatness and the exact boundary of the analytic claim.</p>
+
+        <div class="equation" id="eq-asymptotic">
+          exact stationary metric + asymptotic coordinate transformation
+          <br>
+          → ds<sup>2</sup> = dx<sup>2</sup> + dy<sup>2</sup> + dz<sup>2</sup> − dt<sup>2</sup>
+          + [2mr<sup>3</sup>/(r<sup>4</sup> + a<sup>2</sup>z<sup>2</sup>)]k<sup>2</sup>,
+          <br>
+          (r<sup>2</sup> + a<sup>2</sup>)rk
+          = r<sup>2</sup>(x dx + y dy)
+          + ar(x dy − y dx)
+          + (r<sup>2</sup> + a<sup>2</sup>)(z dz + r dt),
+          <br>
+          R<sup>2</sup> = x<sup>2</sup> + y<sup>2</sup> + z<sup>2</sup>,
+          <br>
+          r<sup>4</sup> − (R<sup>2</sup> − a<sup>2</sup>)r<sup>2</sup> − a<sup>2</sup>z<sup>2</sup> = 0
+          → asymptotic flatness,
+          <br>
+          analytic away from the ring R = a, z = 0,
+          while that ring remains exceptional.
+          <span class="condition">the transformed equation-(5) Kerr–Schild formula and radial quartic are retained explicitly; exterior analyticity is not global analyticity</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Asymptotic and analytic scope</span><span class="status deduction">coordinate calculation in the exterior regime</span></div><p>The checked result preserves transformation, transformed metric expression, the equation-(5) Kerr–Schild line element and one-form, implicit radial relation, the displayed Euclidean-radius and quartic formulas, asymptotic matching, analyticity away from the ring, and exception at the ring as separate claims. <code>asymptotic_scope_retains_coordinate_and_radial_construction</code> exposes the coordinate-construction chain, <code>asymptotic_scope_retains_equation_five_kerr_schild_formula</code> exposes the transformed line element and one-form, and <code>asymptotic_scope_retains_equation_five_radial_quartic_formula</code> exposes the actual quartic. <code>asymptotic_scope_retains_equation_five_source_formula_package</code> joins those two checked formulas as <code>EquationFiveSourceFormulaPackageAt</code>, which the source map projects as the distinct <code>equationFiveSourceFormulaPackage</code> output. A named transformed expression cannot manufacture the Kerr–Schild formula, asymptotic flatness alone does not manufacture the radial relation, and a named radial relation alone does not manufacture the quartic formula.</p><span class="source-anchor"><code>asymptotic_transformation_establishes_flatness_and_ring_scope</code> · journal p. 238</span></div>
+      </section>
+
+      <section id="identification">
+        <div class="section-head"><span class="section-number">06</span><h2>Mass and spin are identified only through a controlled third-order comparison</h2></div>
+        <p class="lead">The physical-identification route first expands the stationary metric in its mass and rotation parameters, assigns the mass parameter order two and the rotation parameter order one, and selects the third-order Einstein–Infeld–Hoffmann comparison.</p>
+
+        <div class="equation" id="eq-identification">
+          order(mass parameter) = 2,
+          &nbsp; order(rotation parameter) = 1,
+          <br>
+          third-order EIH comparison
+          → mass parameter identifies physical mass,
+          <br>
+          mass parameter × rotation parameter identifies axial angular momentum,
+          <br>
+          and no higher multipoles occur within that approximation.
+          <span class="condition">all three physical statements are approximation-qualified</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>The same calculation records the limits. No invariant exact multipole definition is available and exact higher multipoles are not determined, although they are expected to be small. An interior solution is not constructed, and one is explicitly desired. The established identification theorem retains the actual comparison, the approximate mass, angular momentum, and multipole statements, the expected-small assessment, and the desired-but-unconstructed interior scope.</p>
+
+        <div class="equation" id="eq-open-scope">
+          approximation-scoped multipole statement
+          does not provide an invariant exact multipole result,
+          <br>
+          exact higher multipoles remain undetermined,
+          &nbsp; interior solution remains open and desired.
+          <span class="condition">open scope inherited by the complete paper assessment</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Qualified physical identification</span><span class="status approximation">controlled EIH comparison + open obligations</span></div><p>The theorem identifies physical mass and angular momentum only at the selected approximation and refuses to promote the approximate multipole result to an exact invariant one. <code>qualified_identification_retains_eih_comparison_and_open_interior_scope</code> confirms that the EIH comparison, expected-small assessment, and desired-but-unconstructed interior all survive in the established result.</p><span class="source-anchor"><code>eih_comparison_identifies_mass_and_spin_with_qualified_scope</code> · journal p. 238</span></div>
+      </section>
+
+      <section id="synthesis">
+        <div class="section-head"><span class="section-number">07</span><h2>The main conclusion is a scoped synthesis, not a stronger global spacetime theorem</h2></div>
+        <p class="lead">The complete route takes seven certified results as inputs: the ansatz, coordinate-A/massless result, massive reduction, degenerate reduction, stationary metric, asymptotic scope, and qualified identification. It adds no new physical calculation. Its conclusion is exactly their conjunction.</p>
+
+        <div class="equation" id="eq-synthesis">
+          all exact construction certificates
+          + asymptotic and ring scope
+          + controlled EIH identification
+          + exact-multipole and interior limitations
+          <br>
+          → complete scoped result.
+          <span class="condition">inherits imported, approximate, and open premises without strengthening them</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Complete scoped assessment</span><span class="status deduction">all-routes logical synthesis</span></div><p>The source-map audits prove that the final result still relies on the imported characterization, controlled approximation, and open obligations.</p><span class="source-anchor"><code>independent_routes_establish_complete_scoped_result</code> · <code>complete_result_retains_imported_approximate_and_open_inputs</code></span></div>
+
+        <div class="logic-note"><h3>Grounding is not inside technical completion</h3><p>The primary file defines a grounded complete assessment only by adjoining two further propositions: vacuum general relativity uses the stationary metric, and that metric represents the selected exterior spinning-mass world. <code>complete_result_and_grounding_establish_grounded_assessment</code> composes those premises with the scoped result; it does not derive them.</p></div>
+      </section>
+
+      <section id="shared">
+        <div class="section-head"><span class="section-number">08</span><h2>The shared exterior-solution model excludes the approximate parameter reading</h2></div>
+        <p class="lead">The reusable component selects the exact stationary metric, exterior spinning-mass situation, exceptional ring, and null-tetrad construction. Choice-A equations, transformed branch equations, vacuum verification, and asymptotic calculations remain route evidence rather than grounding premises. The output certificates are siblings rather than an imposed chronology: Kerr's stationary route supplies vacuum satisfaction with the exact expression and retained displayed line element, while the transformed-coordinate route supplies asymptotic flatness with ring-delimited analyticity. The Kerr–Schild equation-(5) formula, quartic radial relation, EIH identification, and unresolved exact multipoles remain outside this exact-solution component.</p>
+
+        <div class="equation" id="eq-shared">
+          exact stationary route + asymptotic route
+          → established direct nonvacuous shared exterior vacuum metric solution,
+          <br>
+          explicit vacuum-GR theory use + representation of the selected exterior world
+          → grounded solution and claim-by-claim transfer.
+          <span class="condition">technical completion alone does not supply theory–world grounding</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Grounded exact exterior solution</span><span class="status deduction">setup + exact routes + theory/world bridges</span></div><p><code>stationary_route_supplies_shared_exterior_vacuum_grounding_setup</code> extracts only the physical metric, selected empty-space equation, exact-regime validity, and null tetrad. <code>paper_setup_realizes_shared_selected_exterior_vacuum_setup</code> grounds that setup without any final output. The stationary and asymptotic routes separately establish the direct nonvacuous result, from which the calculation contracts are reconstructed.</p><span class="source-anchor"><code>stationary_and_asymptotic_routes_exhibit_nonvacuous_shared_exterior_solution</code> · <code>exact_routes_and_grounding_establish_grounded_shared_exterior_solution</code> · <code>grounded_exact_exterior_solution_transfers_every_shared_claim</code></span></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Source-sensitive null-congruence derivation</span><span class="status deduction">Lean checked from retained stationary and asymptotic routes</span></div><p><code>stationary_and_asymptotic_routes_realize_structural_exact_exterior_vacuum_metric_explanation</code> executes the applicable route directly into the ordinary explanation. The stronger theorem proves <code>kerrExteriorMetricDerivationObtains</code> for the typed algebraically special null-congruence, degenerate stationary branch, asymptotically flat transformation, and ring-scope derivation. It consumes neither the established shared solution nor the ordinary explanation.</p><span class="source-anchor"><code>null_congruence_stationary_route_realizes_source_structural_exact_exterior_vacuum_metric_explanation</code> · Physical Review Letters pp. 237–238</span></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-algebraic" data-concept-definition><h3>Algebraically special setup</h3><p>The exact-vacuum metric, imported Goldberg–Sachs characterization, and selected geodesic, shear-free, diverging, non-orthogonal congruence.</p><span class="source-anchor"><code>AlgebraicallySpecialSetup</code></span></article>
+          <article class="concept-entry" id="concept-tetrad" data-concept-definition><h3>Complex null-tetrad ansatz</h3><p>The tetrad, coordinate choice A, and calculated general metric form used to reduce the field equations.</p><span class="source-anchor"><code>EstablishedDivergingTwistingAnsatz</code></span></article>
+          <article class="concept-entry" id="concept-massless" data-concept-definition><h3>Conditional massless branch</h3><p>The Type-III-or-null, nonzero-divergence result obtained only when the mass function vanishes.</p><span class="source-anchor"><code>EstablishedChoiceAAndMasslessBranch</code></span></article>
+          <article class="concept-entry" id="concept-massive" data-concept-definition><h3>Massive integrability branch</h3><p>The nonzero-mass reduction with solved mass function, substitution, and further integrability conditions.</p><span class="source-anchor"><code>EstablishedMassiveIntegrabilityReduction</code></span></article>
+          <article class="concept-entry" id="concept-degenerate" data-concept-definition><h3>Degenerate branch</h3><p>The vanishing-auxiliary-data branch, its coordinate-choice-B reduction, and conditional Killing rule.</p><span class="source-anchor"><code>EstablishedDegenerateBranchReduction</code></span></article>
+          <article class="concept-entry" id="concept-stationary" data-concept-definition><h3>Exact stationary vacuum metric</h3><p>The stationary, axially symmetric, Type-D metric with vanished second branch function, real mass and rotation parameters, displayed stationary line element, Schwarzschild member, and exact vacuum equation.</p><span class="source-anchor"><code>EstablishedStationaryAxisymmetricVacuumMetric</code></span></article>
+          <article class="concept-entry" id="concept-ring" data-concept-definition><h3>Exceptional ring</h3><p>The coordinate-transformed exterior with retained Kerr–Schild, Euclidean-radius, and quartic implicit radial formulas, whose analyticity claim excludes and explicitly retains the exceptional ring.</p><span class="source-anchor"><code>EstablishedAsymptoticAndAnalyticScope</code></span></article>
+          <article class="concept-entry" id="concept-eih" data-concept-definition><h3>Third-order EIH identification</h3><p>The controlled comparison that assigns physical mass and axial angular momentum to the selected parameter combinations.</p><span class="source-anchor"><code>PhysicalIdentificationSetup</code></span></article>
+          <article class="concept-entry" id="concept-multipoles" data-concept-definition><h3>Exact multipole limitation</h3><p>The absence of an invariant exact definition and exact determination, despite an approximation-scoped no-higher-multipole result.</p><span class="source-anchor"><code>EstablishedQualifiedPhysicalIdentification</code></span></article>
+          <article class="concept-entry" id="concept-interior" data-concept-definition><h3>Open interior solution</h3><p>The explicit combination of no constructed interior and a request for one, retained by the qualified identification result.</p><span class="source-anchor"><code>EstablishedQualifiedPhysicalIdentification</code></span></article>
+          <article class="concept-entry" id="concept-complete" data-concept-definition><h3>Complete scoped result</h3><p>The conjunction of all exact branches, asymptotic scope, approximate identification, and open limitations.</p><span class="source-anchor"><code>CompleteScopedResult</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared exact exterior solution</h3><p>The exact construction and exterior regularity component with a direct nonvacuous stopping proposition, excluding the EIH parameter interpretation.</p><span class="source-anchor"><code>selectedExactExteriorVacuumMetricContext</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory–world grounding</h3><p>The explicit claims that vacuum general relativity uses the metric and that the metric represents the selected exterior spinning-mass world.</p><span class="source-anchor"><code>TheoryModelGrounding</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, non-implications, and provenance</h2></div>
+        <p>The source map declares eight routes, twenty-four claims, and twenty-four sourced steps. Coverage gives every atom paper-local semantics and certifies every route. Each downstream setup reconstructs its inherited component from a predecessor certificate, the stationary and asymptotic formula outputs are projected only from checked results, and the complete-assessment route extracts all seven substantive outputs from certificates rather than accepting them again as free premises.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependency</th><th>Declared output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Diverging twisting ansatz</td><td>—</td><td>Null tetrad and general metric ansatz</td><td><span class="status imported">imported characterization + calculation</span></td></tr>
+          <tr><td>Choice A and massless branch</td><td>Ansatz</td><td>Field equations and conditional Type-III-or-null result</td><td><span class="status paper-derivation">coordinate calculation</span></td></tr>
+          <tr><td>Massive integrability</td><td>Choice A</td><td>Nonzero-mass reduction and further conditions</td><td><span class="status paper-derivation">sibling branch</span></td></tr>
+          <tr><td>Degenerate branch</td><td>Choice A</td><td>Choice-B reduction and conditional Killing rule</td><td><span class="status paper-derivation">sibling branch</span></td></tr>
+          <tr><td>Stationary axisymmetric metric</td><td>Degenerate branch</td><td>Real-parameter exact Type-D exterior vacuum metric plus a distinct displayed-line-element output</td><td><span class="status deduction">exact empty-space solution</span></td></tr>
+          <tr><td>Asymptotic analytic scope</td><td>Stationary metric</td><td>Asymptotic/ring scope plus a distinct equation-(5) Kerr–Schild and Euclidean-radius-quartic package</td><td><span class="status deduction">exterior coordinate result</span></td></tr>
+          <tr><td>Physical identification</td><td>Asymptotic scope</td><td>Approximate mass/spin reading and open exact scope</td><td><span class="status approximation">controlled EIH comparison + open obligations</span></td></tr>
+          <tr><td>Complete assessment</td><td>All seven routes</td><td>Complete scoped result</td><td><span class="status deduction">logical synthesis</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Ansatz · <code>diverging_twisting_ansatz_route_is_semantically_realized</code></summary><div>Certifies the imported characterization, selected congruence, tetrad, and coordinate ansatz.</div></details>
+        <details><summary>Choice A · <code>choice_a_massless_route_is_semantically_realized</code></summary><div>Consumes the ansatz and certifies the field equations and conditional massless classification.</div></details>
+        <details><summary>Massive integrability · <code>massive_integrability_route_is_semantically_realized</code></summary><div>Consumes choice A and certifies all nonzero-mass reduction outputs.</div></details>
+        <details><summary>Degenerate branch · <code>degenerate_branch_route_is_semantically_realized</code></summary><div>Consumes choice A and certifies the coordinate transformation, reduced equations, and Killing implication.</div></details>
+        <details><summary>Stationary metric · <code>stationary_metric_route_is_semantically_realized</code></summary><div>Consumes the degenerate branch, certifies the vanished branch function, real parameters, and exact stationary axisymmetric vacuum metric, then projects the displayed line element as its own checked output.</div></details>
+        <details><summary>Asymptotic scope · <code>asymptotic_scope_route_is_semantically_realized</code></summary><div>Consumes the stationary metric, certifies transformed Kerr–Schild expression, defining one-form, Euclidean-radius quartic relation, flatness, analytic exterior, and exceptional ring, then projects the two displayed formula components as one checked source package.</div></details>
+        <details><summary>Physical identification · <code>physical_identification_route_is_semantically_realized</code></summary><div>Consumes the asymptotic certificate and preserves the EIH comparison, controlled-approximation status, expected-small assessment, and open interior obligation.</div></details>
+        <details><summary>Complete assessment · <code>complete_assessment_route_is_semantically_realized</code></summary><div>Extracts every substantive output from its route certificate and certifies their exact scoped conjunction.</div></details>
+
+        <h3>Eleven formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Stationary and axial labels</td><td>Vacuum-field-equation satisfaction</td><td><code>stationary_and_axial_labels_do_not_supply_vacuum_equation</code></td></tr>
+          <tr><td>Exact Type-D vacuum metric</td><td>Real rotation parameter</td><td><code>exact_type_d_vacuum_metric_does_not_supply_real_rotation_parameter</code></td></tr>
+          <tr><td>Named exact metric expression</td><td>Displayed stationary line-element formula</td><td><code>named_exact_metric_expression_does_not_supply_stationary_line_element_formula</code></td></tr>
+          <tr><td>Named transformed metric expression</td><td>Equation-(5) Kerr–Schild formula</td><td><code>named_transformed_metric_expression_does_not_supply_equation_five_kerr_schild_formula</code></td></tr>
+          <tr><td>A selected parameter</td><td>Its physical identification</td><td><code>selected_parameter_does_not_supply_physical_identification</code></td></tr>
+          <tr><td>Asymptotic flatness</td><td>Implicit radial relation</td><td><code>asymptotic_flatness_does_not_supply_implicit_radial_relation</code></td></tr>
+          <tr><td>Named implicit radial relation</td><td>Quartic radial formula</td><td><code>named_implicit_radial_relation_does_not_supply_quartic_formula</code></td></tr>
+          <tr><td>Analyticity somewhere in the exterior</td><td>Global analyticity</td><td><code>analytic_exterior_does_not_establish_global_analyticity</code></td></tr>
+          <tr><td>Approximation-scoped multipole result</td><td>Exact invariant multipole result</td><td><code>approximation_multipole_result_does_not_supply_exact_invariant_result</code></td></tr>
+          <tr><td>Desired interior solution</td><td>Constructed interior solution</td><td><code>desired_interior_does_not_supply_constructed_interior</code></td></tr>
+          <tr><td>Completed technical routes</td><td>Theory–world grounding</td><td><code>completed_technical_routes_do_not_supply_theory_model_grounding</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify graph structure. <code>routes_have_exact_predecessor_graph</code>, <code>calculation_contracts_are_premise_free</code>, <code>local_setup_steps_are_premise_free</code>, <code>result_steps_apply_exact_semantic_inputs</code>, <code>formula_routes_expose_checked_source_formulae</code>, and <code>dependent_routes_consume_certified_predecessor_outputs</code> preserve source-contract, formula-projection, and certificate-consumption boundaries. <code>every_source_claim_has_semantics</code> covers all twenty-four claims, <code>all_routes_are_semantically_realizable</code> constructs them from raw inputs, and <code>route_semantic_realization_is_exhaustive</code> covers all eight routes. <code>ansatz_retains_imported_goldberg_sachs_input</code>, <code>identification_retains_controlled_approximation</code>, <code>identification_retains_open_exact_multipole_and_interior_scope</code>, and <code>complete_result_retains_imported_approximate_and_open_inputs</code> preserve the crucial status boundaries.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>R. P. Kerr, <em>Gravitational Field of a Spinning Mass as an Example of Algebraically Special Metrics</em>, Physical Review Letters 11 (1963), 237–238.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (38)</h3>
+            <p class="identifier-run"><code>null_tetrad_calculation_establishes_diverging_twisting_ansatz</code><span aria-hidden="true"> · </span><code>choice_a_calculation_retains_conditional_massless_classification</code><span aria-hidden="true"> · </span><code>nonzero_mass_conditions_establish_integrability_reduction</code><span aria-hidden="true"> · </span><code>vanishing_branch_data_establishes_reduced_equations_and_killing_rule</code><span aria-hidden="true"> · </span><code>stationary_axisymmetric_specialization_establishes_exact_vacuum_metric</code><span aria-hidden="true"> · </span><code>stationary_metric_retains_vanishing_branch_and_real_parameters</code><span aria-hidden="true"> · </span><code>stationary_metric_retains_displayed_line_element_formula</code><span aria-hidden="true"> · </span><code>asymptotic_transformation_establishes_flatness_and_ring_scope</code><span aria-hidden="true"> · </span><code>asymptotic_scope_retains_coordinate_and_radial_construction</code><span aria-hidden="true"> · </span><code>asymptotic_scope_retains_equation_five_kerr_schild_formula</code><span aria-hidden="true"> · </span><code>asymptotic_scope_retains_equation_five_radial_quartic_formula</code><span aria-hidden="true"> · </span><code>asymptotic_scope_retains_equation_five_source_formula_package</code><span aria-hidden="true"> · </span><code>exact_exterior_vacuum_metric_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>stationary_route_supplies_shared_exterior_vacuum_grounding_setup</code><span aria-hidden="true"> · </span><code>paper_setup_realizes_shared_selected_exterior_vacuum_setup</code><span aria-hidden="true"> · </span><code>stationary_and_asymptotic_routes_make_shared_exterior_solution_applicable</code><span aria-hidden="true"> · </span><code>stationary_and_asymptotic_routes_establish_shared_exterior_solution</code><span aria-hidden="true"> · </span><code>stationary_and_asymptotic_routes_exhibit_nonvacuous_shared_exterior_solution</code><span aria-hidden="true"> · </span><code>stationary_and_asymptotic_routes_realize_structural_exact_exterior_vacuum_metric_explanation</code><span aria-hidden="true"> · </span><code>null_congruence_stationary_route_realizes_source_structural_exact_exterior_vacuum_metric_explanation</code><span aria-hidden="true"> · </span><code>exterior_solution_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>exact_routes_and_grounding_establish_grounded_shared_exterior_solution</code><span aria-hidden="true"> · </span><code>grounded_exact_exterior_solution_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>eih_comparison_identifies_mass_and_spin_with_qualified_scope</code><span aria-hidden="true"> · </span><code>qualified_identification_retains_eih_comparison_and_open_interior_scope</code><span aria-hidden="true"> · </span><code>independent_routes_establish_complete_scoped_result</code><span aria-hidden="true"> · </span><code>complete_result_and_grounding_establish_grounded_assessment</code><span aria-hidden="true"> · </span><code>stationary_and_axial_labels_do_not_supply_vacuum_equation</code><span aria-hidden="true"> · </span><code>exact_type_d_vacuum_metric_does_not_supply_real_rotation_parameter</code><span aria-hidden="true"> · </span><code>named_exact_metric_expression_does_not_supply_stationary_line_element_formula</code><span aria-hidden="true"> · </span><code>named_transformed_metric_expression_does_not_supply_equation_five_kerr_schild_formula</code><span aria-hidden="true"> · </span><code>selected_parameter_does_not_supply_physical_identification</code><span aria-hidden="true"> · </span><code>asymptotic_flatness_does_not_supply_implicit_radial_relation</code><span aria-hidden="true"> · </span><code>named_implicit_radial_relation_does_not_supply_quartic_formula</code><span aria-hidden="true"> · </span><code>analytic_exterior_does_not_establish_global_analyticity</code><span aria-hidden="true"> · </span><code>approximation_multipole_result_does_not_supply_exact_invariant_result</code><span aria-hidden="true"> · </span><code>desired_interior_does_not_supply_constructed_interior</code><span aria-hidden="true"> · </span><code>completed_technical_routes_do_not_supply_theory_model_grounding</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (14)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>stationary_result_atom_retains_displayed_line_element_formula</code><span aria-hidden="true"> · </span><code>asymptotic_result_atom_retains_equation_five_kerr_schild_formula</code><span aria-hidden="true"> · </span><code>asymptotic_result_atom_retains_equation_five_source_formula_package</code><span aria-hidden="true"> · </span><code>diverging_twisting_ansatz_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>choice_a_massless_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>massive_integrability_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>degenerate_branch_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>stationary_metric_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>asymptotic_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>physical_identification_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (13)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>calculation_contracts_are_premise_free</code><span aria-hidden="true"> · </span><code>local_setup_steps_are_premise_free</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>formula_routes_expose_checked_source_formulae</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>ansatz_retains_imported_goldberg_sachs_input</code><span aria-hidden="true"> · </span><code>identification_retains_controlled_approximation</code><span aria-hidden="true"> · </span><code>identification_retains_open_exact_multipole_and_interior_scope</code><span aria-hidden="true"> · </span><code>complete_result_retains_imported_approximate_and_open_inputs</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (24)</h3>
+            <p class="identifier-run"><code>algebraicallySpecialSetup</code><span aria-hidden="true"> · </span><code>nullTetradAnsatzCalculation</code><span aria-hidden="true"> · </span><code>divergingTwistingAnsatz</code><span aria-hidden="true"> · </span><code>choiceAFieldEquationSetup</code><span aria-hidden="true"> · </span><code>choiceAFieldEquationCalculation</code><span aria-hidden="true"> · </span><code>choiceAAndMasslessBranch</code><span aria-hidden="true"> · </span><code>massiveIntegrabilitySetup</code><span aria-hidden="true"> · </span><code>massiveIntegrabilityCalculation</code><span aria-hidden="true"> · </span><code>massiveIntegrabilityReduction</code><span aria-hidden="true"> · </span><code>degenerateBranchSetup</code><span aria-hidden="true"> · </span><code>degenerateBranchCalculation</code><span aria-hidden="true"> · </span><code>degenerateBranchReduction</code><span aria-hidden="true"> · </span><code>stationaryAxisymmetricSetup</code><span aria-hidden="true"> · </span><code>stationaryAxisymmetricCalculation</code><span aria-hidden="true"> · </span><code>stationaryAxisymmetricVacuumMetric</code><span aria-hidden="true"> · </span><code>stationaryLineElementFormula</code><span aria-hidden="true"> · </span><code>asymptoticAnalyticSetup</code><span aria-hidden="true"> · </span><code>asymptoticAnalyticCalculation</code><span aria-hidden="true"> · </span><code>asymptoticAndAnalyticScope</code><span aria-hidden="true"> · </span><code>equationFiveSourceFormulaPackage</code><span aria-hidden="true"> · </span><code>physicalIdentificationSetup</code><span aria-hidden="true"> · </span><code>physicalIdentificationCalculation</code><span aria-hidden="true"> · </span><code>qualifiedPhysicalIdentification</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (24)</h3>
+            <p class="identifier-run"><code>algebraicSetup</code><span aria-hidden="true"> · </span><code>tetradCalculation</code><span aria-hidden="true"> · </span><code>ansatzResult</code><span aria-hidden="true"> · </span><code>choiceASetup</code><span aria-hidden="true"> · </span><code>choiceACalculation</code><span aria-hidden="true"> · </span><code>choiceAResult</code><span aria-hidden="true"> · </span><code>massiveSetup</code><span aria-hidden="true"> · </span><code>massiveCalculation</code><span aria-hidden="true"> · </span><code>massiveResult</code><span aria-hidden="true"> · </span><code>degenerateSetup</code><span aria-hidden="true"> · </span><code>degenerateCalculation</code><span aria-hidden="true"> · </span><code>degenerateResult</code><span aria-hidden="true"> · </span><code>stationarySetup</code><span aria-hidden="true"> · </span><code>stationaryCalculation</code><span aria-hidden="true"> · </span><code>stationaryResult</code><span aria-hidden="true"> · </span><code>stationaryFormula</code><span aria-hidden="true"> · </span><code>asymptoticSetup</code><span aria-hidden="true"> · </span><code>asymptoticCalculation</code><span aria-hidden="true"> · </span><code>asymptoticResult</code><span aria-hidden="true"> · </span><code>asymptoticFormula</code><span aria-hidden="true"> · </span><code>identificationSetup</code><span aria-hidden="true"> · </span><code>identificationCalculation</code><span aria-hidden="true"> · </span><code>identificationResult</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (24)</h3>
+            <p class="identifier-run"><code>stateAlgebraicSetup</code><span aria-hidden="true"> · </span><code>supplyTetradCalculation</code><span aria-hidden="true"> · </span><code>deriveAnsatzResult</code><span aria-hidden="true"> · </span><code>stateChoiceASetup</code><span aria-hidden="true"> · </span><code>supplyChoiceACalculation</code><span aria-hidden="true"> · </span><code>deriveChoiceAResult</code><span aria-hidden="true"> · </span><code>stateMassiveSetup</code><span aria-hidden="true"> · </span><code>supplyMassiveCalculation</code><span aria-hidden="true"> · </span><code>deriveMassiveResult</code><span aria-hidden="true"> · </span><code>stateDegenerateSetup</code><span aria-hidden="true"> · </span><code>supplyDegenerateCalculation</code><span aria-hidden="true"> · </span><code>deriveDegenerateResult</code><span aria-hidden="true"> · </span><code>stateStationarySetup</code><span aria-hidden="true"> · </span><code>supplyStationaryCalculation</code><span aria-hidden="true"> · </span><code>deriveStationaryResult</code><span aria-hidden="true"> · </span><code>retainStationaryLineElementFormula</code><span aria-hidden="true"> · </span><code>stateAsymptoticSetup</code><span aria-hidden="true"> · </span><code>supplyAsymptoticCalculation</code><span aria-hidden="true"> · </span><code>deriveAsymptoticResult</code><span aria-hidden="true"> · </span><code>retainEquationFiveSourceFormulaPackage</code><span aria-hidden="true"> · </span><code>stateIdentificationSetup</code><span aria-hidden="true"> · </span><code>supplyIdentificationCalculation</code><span aria-hidden="true"> · </span><code>deriveIdentificationResult</code><span aria-hidden="true"> · </span><code>combineCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (8)</h3>
+            <p class="identifier-run"><code>divergingTwistingAnsatz</code><span aria-hidden="true"> · </span><code>choiceAAndMasslessBranch</code><span aria-hidden="true"> · </span><code>massiveIntegrability</code><span aria-hidden="true"> · </span><code>degenerateBranch</code><span aria-hidden="true"> · </span><code>stationaryAxisymmetricMetric</code><span aria-hidden="true"> · </span><code>asymptoticAnalyticScope</code><span aria-hidden="true"> · </span><code>physicalIdentification</code><span aria-hidden="true"> · </span><code>completeAssessment</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (8)</h3>
+            <p class="identifier-run"><code>importedCharacterizationAndTetradAnsatz</code><span aria-hidden="true"> · </span><code>coordinateFieldEquationsAndConditionalClassification</code><span aria-hidden="true"> · </span><code>massiveIntegrabilityReduction</code><span aria-hidden="true"> · </span><code>degenerateCoordinateReduction</code><span aria-hidden="true"> · </span><code>stationaryAxisymmetricVacuumSolution</code><span aria-hidden="true"> · </span><code>asymptoticTransformationAndAnalyticScope</code><span aria-hidden="true"> · </span><code>approximationQualifiedPhysicalIdentification</code><span aria-hidden="true"> · </span><code>scopedSynthesis</code></p>
+          </div>
+        </div>
+      </details>
+          <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="divergingTwistingAnsatz">
+        <h3 data-route-field="identifier"><code>divergingTwistingAnsatz</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>importedCharacterizationAndTetradAnsatz</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateAlgebraicSetup</code>, <code>supplyTetradCalculation</code>, <code>deriveAnsatzResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>ansatzResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="choiceAAndMasslessBranch">
+        <h3 data-route-field="identifier"><code>choiceAAndMasslessBranch</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>coordinateFieldEquationsAndConditionalClassification</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>divergingTwistingAnsatz</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateChoiceASetup</code>, <code>supplyChoiceACalculation</code>, <code>deriveChoiceAResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>choiceAResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="massiveIntegrability">
+        <h3 data-route-field="identifier"><code>massiveIntegrability</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>massiveIntegrabilityReduction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>choiceAAndMasslessBranch</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMassiveSetup</code>, <code>supplyMassiveCalculation</code>, <code>deriveMassiveResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>massiveResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="degenerateBranch">
+        <h3 data-route-field="identifier"><code>degenerateBranch</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>degenerateCoordinateReduction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>choiceAAndMasslessBranch</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDegenerateSetup</code>, <code>supplyDegenerateCalculation</code>, <code>deriveDegenerateResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>degenerateResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="stationaryAxisymmetricMetric">
+        <h3 data-route-field="identifier"><code>stationaryAxisymmetricMetric</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>stationaryAxisymmetricVacuumSolution</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>degenerateBranch</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateStationarySetup</code>, <code>supplyStationaryCalculation</code>, <code>deriveStationaryResult</code>, <code>retainStationaryLineElementFormula</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>stationaryFormula</code>, <code>stationaryResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="asymptoticAnalyticScope">
+        <h3 data-route-field="identifier"><code>asymptoticAnalyticScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>asymptoticTransformationAndAnalyticScope</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>stationaryAxisymmetricMetric</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateAsymptoticSetup</code>, <code>supplyAsymptoticCalculation</code>, <code>deriveAsymptoticResult</code>, <code>retainEquationFiveSourceFormulaPackage</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>asymptoticFormula</code>, <code>asymptoticResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="physicalIdentification">
+        <h3 data-route-field="identifier"><code>physicalIdentification</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>approximationQualifiedPhysicalIdentification</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>asymptoticAnalyticScope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateIdentificationSetup</code>, <code>supplyIdentificationCalculation</code>, <code>deriveIdentificationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>identificationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeAssessment">
+        <h3 data-route-field="identifier"><code>completeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>scopedSynthesis</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>divergingTwistingAnsatz</code>, <code>choiceAAndMasslessBranch</code>, <code>massiveIntegrability</code>, <code>degenerateBranch</code>, <code>stationaryAxisymmetricMetric</code>, <code>asymptoticAnalyticScope</code>, <code>physicalIdentification</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>combineCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving eight routes, twenty-four claims, both field-equation branches, the exact-vacuum and asymptotic regimes, distinct stationary and equation-(5) formula outputs, ring-qualified analyticity, approximation-qualified mass/spin identification, exact-multipole and interior obligations, explicit theory–world grounding, and eleven formal countermodels.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Kerr1963.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Kerr1963/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Kerr1963/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-algebraic","label":"Setup: algebraic speciality","terms":["algebraically special setup","algebraic speciality","Goldberg–Sachs characterization","geodesic, shear-free"]},
+      {"target":"concept-tetrad","label":"Construction: null tetrad","terms":["complex null-tetrad ansatz","complex null tetrad","diverging twisting ansatz","general coordinate ansatz"]},
+      {"target":"concept-massless","label":"Branch: massless","terms":["conditional massless branch","massless classification","Type III or null"]},
+      {"target":"concept-massive","label":"Branch: nonzero mass","terms":["massive integrability branch","nonzero-mass branch","integrability reduction","solved mass function"]},
+      {"target":"concept-degenerate","label":"Branch: degenerate","terms":["degenerate branch","choice-B reduction","Killing rule","zero branch constant"]},
+      {"target":"concept-stationary","label":"Result: exact vacuum metric","terms":["exact stationary vacuum metric","stationary axisymmetric vacuum metric","exact Type-D vacuum metric","Schwarzschild member"]},
+      {"target":"concept-ring","label":"Scope: exceptional ring","terms":["exceptional ring","ring-shaped analytic exception","ring-qualified analyticity"]},
+      {"target":"concept-eih","label":"Approximation: EIH","terms":["third-order EIH identification","Einstein–Infeld–Hoffmann comparison","controlled EIH comparison"]},
+      {"target":"concept-multipoles","label":"Scope: exact multipoles","terms":["exact multipole limitation","invariant exact multipole","exact higher multipoles","approximation-scoped multipole"]},
+      {"target":"concept-interior","label":"Open: interior solution","terms":["open interior solution","interior solution remains open","no interior is constructed"]},
+      {"target":"concept-complete","label":"Synthesis: scoped result","terms":["complete scoped result","complete scoped assessment","scoped synthesis"]},
+      {"target":"concept-shared","label":"Semantics: exact exterior","terms":["shared exact exterior solution","shared exterior-solution model","exact-solution component"]},
+      {"target":"concept-grounding","label":"Semantics: grounding","terms":["theory–world grounding","theory use","world representation","vacuum general relativity"]},
+      {"target":"eq-ansatz","label":"Equation 1: tetrad ansatz","terms":["non-hypersurface-orthogonal congruence","equation (1)"]},
+      {"target":"eq-choice-a","label":"Equation 2: massless conditional","terms":["choice-A field equations","vanishing mass function"]},
+      {"target":"eq-massive","label":"Equation 3: massive reduction","terms":["nonvanishing auxiliary data","further conditions"]},
+      {"target":"eq-degenerate","label":"Equation 4: degenerate reduction","terms":["both auxiliary data vanish","time derivative is Killing"]},
+      {"target":"eq-stationary","label":"Equation 5: exact metric","terms":["vacuum-field-equation satisfaction","explicit metric expression"]},
+      {"target":"eq-asymptotic","label":"Equation 6: asymptotic scope","terms":["asymptotic flatness","implicit radial relation","global analyticity"]},
+      {"target":"eq-identification","label":"Equation 7: parameter reading","terms":["physical mass","axial angular momentum","no higher multipoles"]},
+      {"target":"eq-open-scope","label":"Equation 8: open scope","terms":["exact multipoles remain undetermined","interior request"]},
+      {"target":"eq-synthesis","label":"Equation 9: scoped synthesis","terms":["all exact construction certificates","inherits imported, approximate, and open"]},
+      {"target":"eq-shared","label":"Equation 10: grounded exterior","terms":["grounded solution","claim-by-claim transfer","technical completion"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

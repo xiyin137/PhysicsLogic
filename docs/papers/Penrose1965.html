@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Penrose's 1965 gravitational-collapse and singularity paper.">
+  <title>Gravitational Collapse and Space-Time Singularities — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 133</span></div>
+      <p class="kicker">Formal reconstruction · symmetry limitations, controlled nonspherical collapse, future-trapped surfaces, null energy, optical-scalar focusing, finite affine caustics, compact causal boundary, noncompact-Cauchy topology obstruction, future null incompleteness, physical alternatives, and stronger claims left open</p>
+      <h1>Gravitational Collapse and Space-Time Singularities</h1>
+      <p class="subtitle">From a controlled trapped-surface construction to a global topological contradiction—and no farther than future null geodesic incompleteness</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Roger Penrose</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Penrose1965</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">Highly symmetric exact collapse models motivate but do not settle generic nonsymmetric collapse. In a governed critical-collapse regime with nonnegative local energy and controlled departure from a spherical reference, a supplied calculation constructs a closed future-trapped surface and supplies the null-energy condition. The global theorem separately assumes a valid regular time-oriented Lorentzian spacetime with a noncompact Cauchy hypersurface. To test future null completeness, select the two families of future-directed null generators orthogonal to the trapped surface. The optical branch now retains Penrose's literal p. 59 square-root-area chain: the second affine derivative of <i>A</i><sup>1/2</sup> equals minus the derivative of <i>A</i><sup>1/2</sup>ρ, equals −<i>A</i><sup>1/2</sup>(|σ|<sup>2</sup> + Φ), and is nonpositive, with Φ = −R<sub>μν</sub>l<sup>μ</sup>l<sup>ν</sup>/2 ≥ 0 and trapped-surface convergence ρ &gt; 0. Under the temporary completeness hypothesis, every indexed normal-area profile has an actual zero. Continuity of the initial convergence across the compact surface supplies one positive lower margin, hence one common finite affine bound. A separate geometric interpretation identifies each zero with its own caustic; no selected-generator result is extrapolated to the other normals. A supplied global-causal calculation then makes the future causal boundary compact. A deferred degree argument says that this compact boundary cannot project with the required degree onto a noncompact Cauchy hypersurface. The contradiction discharges—not retains—the completeness hypothesis, proving future-directed null geodesic incompleteness. A separate interpretive route lists four physical alternatives: negative local energy, violation of the field equations, null incompleteness, or breakdown of the spacetime concept at high curvature. The qualified conclusion explicitly does not calculate curvature divergence, establish a black hole, or settle visibility and cosmic-censorship questions.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">5 routes · 25 semantic claims · 25 sourced steps · 2 independent roots · 1 symmetry-scope motivation · 1 controlled trapped-surface construction · 1 fourteen-step global reductio containing an explicit congruence-focusing subroute, printed optical-formula output, and compact-boundary bridge · 1 conditional physical-alternatives route · 1 directional-scope route declared as the main conclusion · 3 grounded shared adapters for trapped-surface stability, congruence focusing, and trapped-surface incompleteness · 23 formal countermodels · 6 dependency audits · 6 provenance and status audits</span></div>
+      </div>
+
+      <div class="abstract" id="paper-abstract">
+        <h2>Abstract</h2>
+        <div>
+        <p>The formal reconstruction separates formation of a trapped surface from the global incompleteness theorem. The first is a controlled collapse calculation. The second begins only after regular causal structure, a noncompact Cauchy hypersurface, the null-energy condition, and the trapped surface are supplied.</p>
+        <p>Future null completeness is introduced locally for reductio. Matching every normal-area curve derives its initial convergence. Transverse continuity and compactness give one positive margin for both families; the indexed optical identities and continuation give an actual area zero within one common bound for every normal. A separate global-causal input supplies the compact boundary. The degree obstruction contradicts noncompact Cauchy geometry, so the checked output rejects future null completeness.</p>
+        <p>The Lean semantics deliberately stop there. Physical alternatives and theory–world grounding are explicit bridges. Curvature divergence, black-hole existence, and visibility of a singularity are not consequences of the incompleteness route.</p>
+        </div>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> This edition reflects the Lean paper, source map, coverage, and fidelity files. The original Schwarzschild metric and round-sphere area fix the reference expansions. A separate compact two-surface readout computes both expansions from actual normal-area curves, and a strict relative perturbation bound derives nonspherical target trapping. The optical calculation matches every initial normal-area curve and derives initial convergence and concavity. Ambient geometry, source estimates for collapse, the differential-geometric optical equation, every-normal continuation, transverse continuity, affine-coordinate representation, caustic identification, the compact-boundary bridge, and the geometric degree construction remain explicit inputs. The common all-normal bound is derived, not supplied as an aggregation implication. No global Lorentzian spacetime or complete nonspherical collapse solution is constructed by these local calculations.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#collapse">2 · Collapse and trapping</a><a href="#global">3 · Global assumptions</a><a href="#focusing">4 · Null focusing</a><a href="#topology">5 · Compactness contradiction</a><a href="#alternatives">6 · Physical alternatives</a><a href="#scope">7 · Exact scope</a><a href="#shared-semantics">8 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Two independent roots lead to a trapped surface, a reductio, and a qualified conclusion</h2></div>
+        <p class="lead dropcap">The symmetry route is motivational: exact symmetric examples do not decide generic collapse. The physical proof begins independently with a controlled nonspherical-collapse construction of a trapped surface. From that surface, one branch builds the global incompleteness reductio and then applies the paper's strict scope; another gives a conditional interpretation in terms of four physical alternatives. The final source-mapped conclusion is the scoped incompleteness result, not the alternatives disjunction.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node warning"><strong>Symmetry scope</strong><span>spherical reference · no radiation · generic collapse unresolved</span></div></div>
+            <div class="route-branch"><div class="route-node primary"><strong>Controlled nonspherical collapse</strong><span>field equations · local energy · critical condition · trapped surface</span></div><div class="route-arrow" aria-hidden="true">↓ two descendants</div><div class="route-node entropy"><strong>Global incompleteness reductio</strong><span>focusing · compact boundary · Cauchy topology contradiction</span></div><div class="route-arrow" aria-hidden="true">↓</div><div class="route-node conclusion"><strong>Directional scope</strong><span>future null incomplete · stronger claims not supplied</span></div><div class="route-node extension"><strong>Physical alternatives</strong><span>conditional four-way interpretation</span></div></div>
+          </div>
+          <figcaption id="route-caption">Figure 1. Five source-mapped routes. The trapped-surface construction is the shared input to the global theorem and the physical-alternatives interpretation; the symmetry route remains independent motivation.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Symmetric exact solutions to generic collapse</td><td><span class="status interpretation">interpretive scope assessment</span></td><td>The models motivate the question but do not settle it.</td></tr>
+          <tr><td>Critical collapse to a future-trapped surface</td><td><span class="status approximation">controlled deformation calculation</span></td><td>The nonspherical departure is explicitly controlled.</td></tr>
+          <tr><td>Negative expansion and null energy to finite focusing</td><td><span class="status paper-derivation">optical-scalar calculation</span></td><td>Completeness is temporarily assumed only to run the reductio.</td></tr>
+          <tr><td>Every normal's optical evolution to one caustic bound</td><td><span class="status deduction">indexed focusing and compactness</span></td><td>Transverse continuity, affine representation, and area-to-caustic interpretation remain explicit inputs.</td></tr>
+          <tr><td>Finite focusing to compact causal boundary</td><td><span class="status paper-derivation">global-causal calculation</span></td><td>Compactness remains a supplied theorem hypothesis.</td></tr>
+          <tr><td>Compact boundary to contradiction</td><td><span class="status deferred">deferred degree argument</span></td><td>The exact topological theorem is not proved locally.</td></tr>
+          <tr><td>Contradiction to future null incompleteness</td><td><span class="status deduction">reductio discharge</span></td><td>The temporary completeness assumption is absent from the output.</td></tr>
+          <tr><td>Trapped collapse to four physical alternatives</td><td><span class="status interpretation">conditional interpretation</span></td><td>Exhaustiveness is a separate explicit premise.</td></tr>
+          <tr><td>Incompleteness to “singularity” language</td><td><span class="status open">open scope obligations</span></td><td>No curvature, horizon, or visibility theorem follows.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="collapse">
+        <div class="section-head"><span class="section-number">02</span><h2>Symmetry motivates the problem; controlled critical collapse constructs the trapped surface</h2></div>
+        <h3>Why symmetric solutions are not enough</h3>
+        <p>The motivating reference is an exact spherical collapse model with high symmetry and no gravitational radiation. The selected nonspherical collapse is assumed to resemble that reference in the relevant regime. A separate assessment then states that the exact symmetric model does not settle generic nonsymmetric collapse.</p>
+
+        <div class="equation conclusion" id="eq-symmetry">
+          exact spherical collapse + high symmetry + no gravitational radiation
+          + qualitative resemblance of the selected nonspherical model
+          <br>
+          ⇒ the spherical reference does not settle generic nonsymmetric collapse.
+          <span class="condition"><code>symmetric_exact_solutions_do_not_settle_generic_collapse</code>; journal p. 57</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <h3>Controlled trapped-surface construction</h3>
+        <p>The constructive route selects a validity regime, field equations, equations of state, nonnegative local energy, a critical-collapse condition, and a realized nonspherical model. Its calculation supplies represented regular surface data and a quantitative relative bound on both area expansions. The checked argument derives target trapping from that bound and the computed interior reference.</p>
+
+        <div class="equation" id="eq-reference-metric">
+          F=1-2m/r; ds^2=F dv^2-2 dr dv-r^2(dtheta^2+sin(theta)^2 dphi^2).
+          <br>
+          Radial coordinates are (v,r): l=(1,F/2), n=(0,-1).
+          <br>
+          g(l,l)=g(n,n)=0; g(l,n)=1.
+          <br>
+          T=l+n; g(T,T)=2; g(T,l)=g(T,n)=1.
+          <br>
+          The same printed metric fixes nullness, orthogonality, and the future orientation.
+        </div>
+
+        <div class="equation" id="eq-reference-area">
+          A(r)=integral_0^pi integral_0^(2pi) r^2 sin(theta) dphi dtheta=4pi r^2.
+          <br>
+          theta_l=(1-2m/r)/r; theta_n=-2/r; rho=-theta/2.
+          <br>
+          For r&gt;0: both future expansions are negative if and only if r&lt;2m.
+          <br>
+          At m=2,r=3: A=36pi, rho_l=1/18, rho_n=1/3.
+          <br>
+          These values are computed from the metric and area variation, not independently assigned.
+        </div>
+
+        <div class="equation" id="eq-general-null-surface">
+          S is a nonempty compact Hausdorff C1 two-manifold.
+          <br>
+          At every p: the tangent plane is spacelike; both normals are null, future, and orthogonal.
+          <br>
+          g(n_0,n_1)&gt;0; gamma_(p,b)(s0)=0; gamma'_(p,b)(s0)=n_b(p).
+          <br>
+          A_(p,b)(s)=a_p(gamma_(p,b)(s)); a_p is differentiable at 0; a_p(0)&gt;0.
+          <br>
+          theta_(p,b)=A'_(p,b)(s0)/a_p(0); rho_(p,b)=-theta_(p,b)/2.
+          <br>
+          Future trapping requires theta_(p,b)&lt;0 for every p and both b.
+          <br>
+          No Schwarzschild-radius condition is imposed on the general surface.
+          <br>
+          The local area density, tangent frame, and normal curves require an explicit ambient-geometric interpretation.
+        </div>
+
+        <div class="equation" id="eq-controlled-area-departure">
+          Positive reference mass and radius, with r&lt;2m, give theta_ref(b)&lt;0.
+          <br>
+          0&lt;=delta&lt;1; |theta_target(p,b)-theta_ref(b)|&lt;=delta*(-theta_ref(b)) for every p and b.
+          <br>
+          Therefore theta_target(p,b)&lt;0 for every p and b.
+          <br>
+          The collapse input supplies regular represented geometry and the relative bound; target trapping is derived.
+          <br>
+          This is a sufficient reconstruction of small departure, not a metric-norm estimate proved in the original paper.
+        </div>
+
+        <div class="equation" id="eq-point-dependent-control">
+          For the m=2,r=3 reference: q(p)=p_0^2/[4(1+p_0^2)], with 0&lt;=q(p)&lt;=1/4.
+          <br>
+          The actual area curves give theta_target(p,b)=theta_ref(b)*(1+q(p)).
+          <br>
+          At the north pole theta_target(out)=-1/8; at the equator it is -1/9.
+          <br>
+          The point-dependent readout satisfies the strict relative bound and is future trapped.
+          <br>
+          This local geometric control is not a constructed global nonspherical collapse spacetime.
+        </div>
+
+        <div class="equation" id="eq-actual-geometry-controls">
+          Exterior reference m=1,r=3: one future family contracts, but the surface is not future trapped.
+          <br>
+          Reference horizon m=2,r=4: theta_out=0, theta_in=-1/2; strict trapping fails.
+          <br>
+          Both families contracting at one point does not establish contraction everywhere.
+          <br>
+          At a relative budget delta=1, the m=3/2,r=3 target can be marginal.
+          <br>
+          Reversing the outgoing area-curve parameter changes its tangent to -n_out; future normal labels do not repair that mismatch.
+        </div>
+
+        <div class="equation conclusion" id="eq-trapped-surface">
+          governed critical nonspherical collapse
+          + nonnegative local energy
+          + controlled departure from the spherical reference
+          + trapped-surface construction calculation
+          <br>
+          ⇒ a closed future-trapped surface in the selected spacetime
+          and the null-energy condition for the global route.
+          <span class="condition"><code>critical_nonspherical_collapse_produces_a_future_trapped_surface</code>; journal p. 58 and Fig. 1</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>The source map classifies the construction as a controlled approximation. It is not a theorem that every arbitrary nonsymmetric perturbation forms a trapped surface.</p>
+      </section>
+
+      <section id="global">
+        <div class="section-head"><span class="section-number">03</span><h2>The global theorem begins with regular causal structure and temporarily supposes future null completeness</h2></div>
+        <p class="lead">The global setup is separate from collapse dynamics. It requires the selected description to be valid in its regime; the spacetime to be nonsingular Lorentzian and time-oriented; the selected hypersurface to be a noncompact Cauchy hypersurface; and the null-energy condition to hold. The previously constructed closed future-trapped surface is then supplied as a second setup.</p>
+
+        <div class="equation" id="eq-global-setup">
+          regular time-oriented Lorentzian spacetime
+          + noncompact Cauchy hypersurface
+          + null-energy condition
+          + closed future-trapped surface
+          <br>
+          + temporary hypothesis: every future-directed null geodesic is complete.
+          <span class="condition"><code>GlobalCausalSetup</code>, <code>FutureTrappedSurfaceSetup</code>; journal pp. 58–59, assumptions (i)–(v)</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>The last line is not an assumption of the final theorem. It is introduced for contradiction and is discharged once compact-boundary topology fails.</p>
+      </section>
+
+      <section id="focusing">
+        <div class="section-head"><span class="section-number">04</span><h2>Geometric initial convergence feeds the selected optical-scalar route</h2></div>
+        <p class="lead">Choose a future-directed null geodesic congruence orthogonal to the trapped surface. At the initial affine parameter the surface is a congruence section, its transverse-area profile is positive, and trappedness supplies Penrose's positive convergence ρ &gt; 0, equivalently negative expansion in the later convention.</p>
+
+        <p><code>PrintedOpticalScalarEvolutionAt</code> supplies the derivative equalities and shear/Ricci signs on a regular generator domain. The surface and optical profiles must share their affine origin and agree locally. Derivative uniqueness then identifies their convergence values; actual trapping gives positive initial convergence. The second-order equalities and source signs separately imply concavity. Neither sign conclusion is supplied as an independent optical-calculation input.</p>
+
+        <div class="equation" id="eq-initial-convergence-identification">
+          The surface curve and optical profile have the same affine origin and agree in a neighborhood of it.
+          <br>
+          (sqrt A)'_geometry=-sqrt(A0)*rho_geometry.
+          <br>
+          (sqrt A)'_optical=-sqrt(A0)*rho_optical.
+          <br>
+          A0&gt;0 and derivative uniqueness imply rho_optical=rho_geometry&gt;0.
+          <br>
+          The raw optical input contains neither positive initial rho nor the derived concavity inequality.
+          <br>
+          Two trapped references with r=3 and masses 2 and 3 have the same initial area but different outgoing area derivatives.
+        </div>
+
+        <div class="equation conclusion" id="eq-optical">
+          (<i>A</i><sup>1/2</sup>)′ = −<i>A</i><sup>1/2</sup>ρ,
+          <br>
+          (<i>A</i><sup>1/2</sup>)″
+          = −(<i>A</i><sup>1/2</sup>ρ)′
+          = −<i>A</i><sup>1/2</sup>(|σ|<sup>2</sup> + Φ)
+          ≤ 0
+          <br>
+          Φ = −R<sub>μν</sub>l<sup>μ</sup>l<sup>ν</sup>/2 ≥ 0,
+          |σ|<sup>2</sup> ≥ 0,
+          ρ(λ<sub>0</sub>) &gt; 0.
+          <span class="condition"><code>PrintedOpticalScalarFocusingFormulaAt</code>, retained for every normal by <code>optical_scalar_evolution_retains_every_normal_focusing_formula</code>; journal p. 59</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p><code>printed_optical_formula_implies_initial_contraction</code> and <code>printed_optical_formula_implies_nonpositive_second_variation</code> are deductions about actual derivatives, not independently supplied implications. The countermodel <code>second_order_optical_chain_does_not_supply_area_transport</code> shows why the first-order relation is indispensable: incompatible constant area and convergence data can satisfy the second-order chain without describing a physical converging congruence.</p>
+
+        <p>With <code>ActualNormalAreaContinuationToFocusingBoundAt</code> for each point and family, <code>each_normal_area_reaches_zero_before_its_inverse_convergence</code> finds an actual area zero after the common initial parameter and no later than that normal's inverse initial convergence bound. The extension is continuous and the area nonnegative; optical regularity is required only while the square-root area remains positive. No smoothness through a caustic is assumed. The older selected-profile calculation remains a checked diagnostic, but its result is not a sufficient premise for the all-normal conclusion.</p>
+
+        <div class="equation conclusion" id="eq-caustic">
+          shared congruence setup + optical focusing evolution
+          + temporary completeness
+          + finite-affine collapse calculation
+          + area-to-caustic interpretation
+          <br>
+          ⇒ the selected orthogonal null congruence focuses at finite affine parameter.
+          <span class="condition"><code>penrose_optical_scalar_route_realizes_shared_congruence_focusing</code> and <code>penrose_optical_scalar_route_exhibits_nonvacuous_shared_congruence_focusing</code></span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p><code>OrthogonalFamilyFocusingInterpretation</code> now supplies only transverse continuity and a typed representation of future real affine coordinates. It contains no area zero or completed focusing claim. <code>optical_scalar_route_supplies_null_focusing_calculation</code> derives the common bound by applying the actual optical calculation and the shared focusing framework to every point and both families. Its source step consumes eight raw premises: global setup, trapping, temporary completeness, indexed congruence setup, indexed optical evolution, continuation, caustic interpretation, and uniformity inputs. Ambient embedding and geodesic interpretation, the compact-boundary construction, and geometric degree transport remain explicit obligations.</p>
+
+        <h3>A common bound for the entire normal family</h3>
+
+        <div class="equation" id="eq-uniform-normal-margin">
+          S is compact; rho_(p,b)&gt;0 for every p and b in {0,1}.
+          <br>
+          For each b, p -&gt; rho_(p,b) is continuous on S.
+          <br>
+          Therefore there exists delta&gt;0 such that delta&lt;=rho_(p,b) for every p and both b.
+          <br>
+          The common affine bound is s0+1/delta, using 1/rho_(p,b)&lt;=1/delta.
+          <br>
+          Pointwise differentiability along normal curves does not supply transverse continuity.
+        </div>
+
+        <div class="equation" id="eq-all-normal-focusing">
+          Each (p,b) has its own represented normal congruence and actual area profile A_(p,b).
+          <br>
+          Matched affine origins and local area curves identify optical rho_(p,b) with the geometric value.
+          <br>
+          Every-normal optical evolution and continuation give s0&lt;s_(p,b)&lt;=s0+1/rho_(p,b), with A_(p,b)(s_(p,b))=0.
+          <br>
+          Typed affine representation and the explicit area-zero-to-caustic bridge interpret each such zero.
+          <br>
+          Thus every normal has a represented caustic within the same bound s0+1/delta.
+          <br>
+          A selected profile's focusing result is not the premise of this all-normal derivation.
+        </div>
+
+        <div class="equation" id="eq-uniformity-controls">
+          On the actual unit sphere, h(p)=1 at p_0=1 and h(p)=(1-p_0)^2 elsewhere.
+          <br>
+          The represented area rates give rho_(p,b)=h(p)&gt;0 in both families.
+          <br>
+          There is no delta&gt;0 bounding all h(p) below, and the values 1/h(p) are unbounded.
+          <br>
+          This readout is discontinuous across the surface; it is not a smooth-spacetime counterexample.
+          <br>
+          Unbounded inverse-convergence bounds do not assert unbounded actual caustic times.
+        </div>
+
+        <div class="equation" id="eq-family-profile-control">
+          The reference has radius 1 and rho_(p,b)=1 for both normal families.
+          <br>
+          A_0(s)=4pi(1-s)^2; A_1(s)=4pi f(s)^2.
+          <br>
+          f(s)=1-s for s&lt;=1/2; f(s)=(1/2)exp[-2(s-1/2)] for s&gt;1/2.
+          <br>
+          Both area profiles are continuous and agree locally with their actual normal-area curves at s=0.
+          <br>
+          A_0(1)=0, but A_1(s)&gt;0 for every s; one focusing profile does not focus the other family.
+          <br>
+          The other family's full optical evolution is not supplied; this is a local profile diagnostic.
+        </div>
+
+        <div class="equation" id="eq-independent-normal-bound">
+          Independent reference m=5,r=7 and target m=19/4,r=7 satisfy the strict relative area budget 1/4.
+          <br>
+          The target's computed convergences are rho_out=5/196 and rho_in=1/7 at every point.
+          <br>
+          Continuity and compactness supply a positive common margin; delta=5/196 is an explicit bound.
+          <br>
+          Every target normal-area curve has a zero in (0,196/5]: outgoing at 196/5, ingoing at 7.
+          <br>
+          These are local represented area zeros, not a constructed complete spacetime or a proved ambient caustic.
+        </div>
+
+        <p>The uniform-margin and all-normal arguments explicitly reconstruct the compact system of finite segments used on journal p. 59. The displayed quantitative bounds are Lean deductions, not additional equations printed in the Letter. The independent metric example is checked in the paper-API client; it is not a new framework-only external consumer.</p>
+
+      </section>
+
+      <section id="topology">
+        <div class="section-head"><span class="section-number">05</span><h2>Finite focusing makes the future boundary compact; noncompact Cauchy topology makes that impossible</h2></div>
+        <p class="lead">The compact-boundary theorem is a named global-causal bridge, distinct from its result. Given the regular global setup, trapped surface, temporary completeness, and finite focusing of every orthogonal generator, the result step applies that bridge to identify the future causal boundary and prove it compact.</p>
+
+        <div class="equation conclusion" id="eq-compact-boundary">
+          temporary future null completeness
+          + finite-affine focusing of every orthogonal generator
+          + supplied compact-boundary bridge
+          <br>
+          ⇒ the future causal boundary generated by those finite null segments is compact.
+          <span class="condition"><code>CompactBoundaryCalculation</code> supplied as <code>compactBoundaryBridge</code>; journal p. 59</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>The final topological input is a degree obstruction: the compact boundary cannot have the required degree-one projection onto a noncompact Cauchy hypersurface. The source map explicitly classifies the detailed degree theorem as deferred.</p>
+
+        <div class="equation conclusion" id="eq-reductio">
+          suppose future null completeness
+          <br>
+          ⇒ finite focusing ⇒ compact future causal boundary
+          <br>
+          ⇒ contradiction with the noncompact-Cauchy degree obstruction
+          <br>
+          ⇒ the selected spacetime is not future null complete.
+          <span class="condition"><code>trapped_surface_and_global_assumptions_force_future_null_incompleteness</code>; journal pp. 58–59</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p><code>incompleteness_reductio_is_route_local</code> confines the supposition to this route. <code>incompleteness_output_discharges_future_completeness</code> verifies that the final incompleteness claim no longer relies on the reductio hypothesis.</p>
+      </section>
+
+      <section id="alternatives">
+        <div class="section-head"><span class="section-number">06</span><h2>The four physical alternatives form a separate conditional interpretation</h2></div>
+        <p class="lead">Once a future-trapped surface is present, the paper supplies an assessment with four possibilities: negative local energy occurs, the field equations fail, future null completeness fails, or the spacetime concept breaks down at high curvature.</p>
+
+        <div class="equation conclusion" id="eq-alternatives">
+          future-trapped collapse
+          + explicit four-way assessment
+          + explicit premise that the assessment is exhaustive
+          <br>
+          ⇒ negative local energy
+          or field-equation violation
+          or future null incompleteness
+          or breakdown of the spacetime concept at high curvature.
+          <span class="condition"><code>trapped_collapse_supports_the_papers_physical_alternatives</code>; journal p. 58</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>This route is interpretive and depends on its own exhaustiveness premise. It does not replace the global reductio, which derives the specific incompleteness branch under retained global assumptions.</p>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">07</span><h2>Future null incompleteness is not curvature divergence, a black-hole theorem, or cosmic censorship</h2></div>
+        <p class="lead">The formal conclusion is directional: at least one future-directed null geodesic cannot be extended through the full affine range required by completeness. A separate paper-scope premise records three stronger claims that the Letter does not establish.</p>
+
+        <div class="equation conclusion" id="eq-scope">
+          established future null incompleteness + explicit paper scope
+          <br>
+          ⇒ future null incompleteness,
+          no calculated curvature divergence,
+          no established black-hole existence,
+          and no settled visible-singularity question.
+          <span class="condition"><code>paper_scope_keeps_incompleteness_distinct_from_stronger_claims</code>; journal p. 59 and footnote 9</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>The negatives after the first line are retained scope obligations, not conclusions generated by the topology proof. The countermodel <code>null_incompleteness_does_not_supply_curvature_or_black_hole_claims</code> blocks both upgrades, while <code>exact_spherical_collapse_does_not_settle_generic_collapse</code> protects the opening symmetry boundary.</p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">08</span><h2>Three shared adapters expose stability, focusing, and incompleteness without collapsing their logical levels</h2></div>
+
+        <p>The oriented normal-area component in <code>PhysicsLogic.Framework.NullSurfaceGeometry</code> is now independently used by Penrose's future collapse geometry and Hawking's past cosmological geometry. It differentiates actual area curves along their actual normals and derives a common convergence margin from compactness and continuity. <code>an_interior_metric_reference_realizes_nonvacuous_shared_normal_geometry</code> constructs Penrose's shared witness from the positive-radius interior metric condition, not an assumed trapping result. A separate framework-only flat-spacetime consumer has closed spacelike geometry and ingoing focusing but fails future trapping. This reuse does not identify the two papers' metrics, optical equations, or global interpretation, and local component readouts still require ambient representation.</p>
+        <h3>Controlled trapped-surface stability</h3>
+        <p>The stability adapter identifies an exact spherical reference carrying a trapped surface, a realized nonspherical target, and controlled departure between them. <code>penrose_inputs_realize_selected_stability_setup</code> packages exactly those realized inputs for grounding, without the later stability calculation or target output. The paper-local construction supplies closedness and future trapping of the target. This establishes shared trapped-surface stability, projects to a direct nonvacuous stability model, and grounds every shared stability claim in a controlled-collapse theory and represented collapse world.</p>
+
+        <div class="equation conclusion" id="eq-shared-stability">
+          trapped spherical reference + controlled realized target
+          + target trapped-surface calculation
+          <br>
+          ⇒ established and theory–world grounded trapped-surface stability.
+          <span class="condition"><code>controlled_nonspherical_collapse_exhibits_nonvacuous_shared_trapped_surface_stability</code>, <code>controlled_nonspherical_collapse_establishes_grounded_stability</code>, and <code>grounded_penrose_stability_transfers_every_shared_claim</code></span>
+          <span class="eqno">(10)</span>
+        </div>
+        <div class="theorem-box"><div class="theorem-title"><span>Source-sensitive controlled-collapse stability</span><span class="status paper-derivation">spherical reference + controlled nonspherical construction</span></div><p><code>penrose_inputs_realize_structural_trapped_surface_stability_explanation</code> executes the selected spherical-reference, controlled-target, and target-trapping calculation as an ordinary structural explanation. <code>penrose_stability_source_derivation_makes_shared_route_applicable</code> separately retains the paper-local controlled-collapse construction, and <code>controlled_nonspherical_collapse_source_inputs_realize_source_structural_trapped_surface_stability_explanation</code> adds that typed provenance without consuming established stability or the later incompleteness route. Forgetting provenance leaves the ordinary explanation; target trapping alone cannot reconstruct Penrose's source.</p><span class="source-anchor"><code>penroseTrappedSurfaceStabilityDerivationObtains</code> · <code>penrose_inputs_realize_structural_trapped_surface_stability_explanation</code> · <code>penrose_stability_source_derivation_makes_shared_route_applicable</code> · <code>controlled_nonspherical_collapse_source_inputs_realize_source_structural_trapped_surface_stability_explanation</code> · Physical Review Letters p. 58 and Fig. 1</span></div>
+
+        <h3>Congruence focusing</h3>
+        <p>The focusing adapter keeps setup, evolution, finite-parameter collapse, and collapse interpretation separate. Its direct projection requires those realized outputs to hold together at one selected model rather than merely as implication-valued clauses. Grounding additionally requires that the null optical-scalar theory use the selected model and that the model represent a geodesic congruence orthogonal to the selected trapped surface.</p>
+
+        <div class="equation conclusion" id="eq-shared-focusing">
+          output-led established finite-parameter focusing
+          + geodesic and orthogonality model inputs
+          <br>
+          ⇒ grounded shared focusing,
+          with every shared focusing claim transferred to theory and world.
+          <span class="condition"><code>penrose_optical_scalar_route_exhibits_nonvacuous_shared_congruence_focusing</code>, <code>penrose_optical_scalar_route_establishes_grounded_shared_focusing</code>, and <code>grounded_penrose_focusing_transfers_every_shared_claim</code></span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Ordinary and source-sensitive conditional focusing explanations</span><span class="status paper-derivation">trapped surface + optical scalar + temporary completeness</span></div><p>The global and trapped-surface setups, orthogonal null-generator selection, optical-scalar calculation, temporary future null completeness, finite-affine area collapse, and caustic interpretation realize a typed Penrose derivation and the shared focusing route. The ordinary structural theorem stays internal to that completeness branch; the stronger source-sensitive theorem additionally exposes and uses the typed Penrose derivation. Neither consumes established focusing or the later incompleteness conclusion.</p><span class="source-anchor"><code>PenroseCongruenceFocusingDerivationObtains</code> · <code>penrose_source_inputs_make_shared_focusing_route_applicable</code> · <code>trapped_surface_source_inputs_realize_structural_congruence_focusing</code> · <code>trapped_surface_source_inputs_realize_source_structural_congruence_focusing</code> · Physical Review Letters pp. 58-59</span></div>
+
+        <h3>Trapped-surface incompleteness</h3>
+        <p>The output-led established stability result is admissible only as the trapped-surface input to the incompleteness adapter. It supplies none of the later focusing, compact-boundary, topology, or reductio premises. Those are added independently before the shared route proves directional incompleteness. The source-order projection then retains the direct nonvacuous stability child, established stability result, admissibility bridge, actual trapped-surface setup, and direct future-incompleteness endpoint together.</p>
+
+        <div class="equation conclusion" id="eq-shared-incompleteness">
+          compatible trapped-surface stability
+          + global causal setup + focusing under completeness
+          + compact-boundary bridge + noncompact-Cauchy obstruction
+          <br>
+          ⇒ established trapped-surface incompleteness;
+          governed collapse and represented-spacetime inputs then ground every route claim.
+          <span class="condition"><code>controlled_nonspherical_stability_composes_into_shared_incompleteness</code>, <code>controlled_nonspherical_stability_exhibits_nonvacuous_stability_supported_incompleteness</code>, <code>penrose_route_exhibits_nonvacuous_shared_directional_null_incompleteness</code>, <code>penrose_route_establishes_theory_model_grounded_incompleteness</code>, and <code>grounded_penrose_incompleteness_transfers_every_shared_claim</code></span>
+          <span class="eqno">(12)</span>
+        </div>
+
+        <p>These bridges make the layer boundaries machine-visible: stability constructs trapping, optical dynamics constructs focusing, and global causal topology constructs incompleteness. The generic direct projection keeps actual global setup, actual trapping, the conditional reductio laws, and rejected future completeness at one selected model; it does not pretend that the discharged complete branch is actual. The stability-supported projection is stronger because it also keeps the lower direct stability result and admissibility bridge as present logical content.</p>
+        <div class="theorem-box"><div class="theorem-title"><span>Source-sensitive original incompleteness derivation</span><span class="status paper-derivation">Penrose optical scalar + compact boundary + degree obstruction</span></div><p><code>penrose_original_source_inputs_make_shared_incompleteness_route_applicable</code> rebuilds finite focusing from the granular orthogonal-congruence, optical-scalar, finite-affine-collapse, caustic, compact-boundary, and topology inputs. <code>penrose_inputs_realize_structural_incompleteness_explanation</code> retains the source-blind shared route, while <code>penrose_original_reductio_realizes_source_structural_incompleteness_explanation</code> additionally records that this is Penrose's original future-directed derivation. Neither theorem consumes an established or nonvacuous incompleteness endpoint.</p><span class="source-anchor"><code>PenroseDirectionalNullIncompletenessDerivationObtains</code> · <code>penrose_original_source_inputs_make_shared_incompleteness_route_applicable</code> · <code>penrose_original_reductio_realizes_source_structural_incompleteness_explanation</code> · Physical Review Letters pp. 58-59</span></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-symmetry" data-concept-definition><h3>Symmetry limitation</h3><p>The failure of highly symmetric exact collapse models, which exclude gravitational radiation, to decide generic nonsymmetric collapse.</p><span class="source-anchor"><code>SymmetryScopeAssessment</code></span></article>
+          <article class="concept-entry" id="concept-trapped" data-concept-definition><h3>Future-trapped surface</h3><p>A closed spacelike surface whose two future-directed orthogonal null families converge in the selected spacetime.</p><span class="source-anchor"><code>FutureTrappedSurfaceSetup</code></span></article>
+          <article class="concept-entry" id="concept-energy" data-concept-definition><h3>Null-energy condition</h3><p>The sign condition controlling the Ricci contribution to the optical-scalar evolution and supporting future focusing.</p><span class="source-anchor"><code>OpticalScalarEvolutionCalculation</code></span></article>
+          <article class="concept-entry" id="concept-completeness" data-concept-definition><h3>Future null completeness</h3><p>The temporary reductio hypothesis that every future-directed null generator extends through the required affine range.</p><span class="source-anchor"><code>NullFocusingCalculation</code></span></article>
+          <article class="concept-entry" id="concept-focusing" data-concept-definition><h3>Congruence focusing</h3><p>Finite-parameter collapse of the transverse profile for the null congruence orthogonal to the trapped surface.</p><span class="source-anchor"><code>SharedFiniteCollapseCalculation</code></span></article>
+          <article class="concept-entry" id="concept-caustic" data-concept-definition><h3>Caustic interpretation</h3><p>The explicit physical-geometric bridge from zero transverse profile to a caustic and focused congruence.</p><span class="source-anchor"><code>AreaCollapseCausticInterpretation</code></span></article>
+          <article class="concept-entry" id="concept-boundary" data-concept-definition><h3>Compact causal boundary</h3><p>The future boundary generated, under temporary completeness, by the compact family of finite orthogonal null segments.</p><span class="source-anchor"><code>CompactBoundaryCalculation</code></span></article>
+          <article class="concept-entry" id="concept-topology" data-concept-definition><h3>Noncompact-Cauchy obstruction</h3><p>The deferred degree argument excluding the required projection from the compact causal boundary to a noncompact Cauchy hypersurface.</p><span class="source-anchor"><code>NoncompactCauchyDegreeObstruction</code></span></article>
+          <article class="concept-entry" id="concept-incompleteness" data-concept-definition><h3>Future null incompleteness</h3><p>The discharged-reductio conclusion that the selected spacetime is not complete toward the future null direction.</p><span class="source-anchor"><code>trapped_surface_and_global_assumptions_force_future_null_incompleteness</code></span></article>
+          <article class="concept-entry" id="concept-alternatives" data-concept-definition><h3>Four physical alternatives</h3><p>Negative energy, field-equation failure, null incompleteness, or high-curvature breakdown of the spacetime concept.</p><span class="source-anchor"><code>PhysicalAlternativesAssessment</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Paper scope</h3><p>The explicit separation of null incompleteness from curvature divergence, black-hole existence, and visibility questions.</p><span class="source-anchor"><code>PaperScope</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory–world grounding</h3><p>The explicit transfer of stability, focusing, and incompleteness claims from selected models to their containing theories and represented collapse worlds.</p><span class="source-anchor"><code>incompleteness_model_inputs_establish_theory_model_grounding</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, blocked shortcuts, and provenance</h2></div>
+        <p>The source map declares five routes, twenty-five claims, and twenty-five sourced steps. Coverage interprets every atom, certifies every route, and proves exhaustive realization. Setup, scope, and reductio context stay explicit; implication-valued calculations and interpretations are independent hypotheses applied only by the result steps. The printed optical formula is projected from the checked optical branch and exported with the reductio result. The compact-boundary bridge is separate from the compact-boundary result it produces. The qualified directional conclusion is the declared main conclusion.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Symmetry scope</td><td>—</td><td>Symmetric exact models do not settle generic collapse</td><td><span class="status interpretation">independent motivation</span></td></tr>
+          <tr><td>Trapped surface</td><td>—</td><td>Controlled critical collapse produces future trapping</td><td><span class="status approximation">independent controlled construction</span></td></tr>
+          <tr><td>Global incompleteness</td><td>Trapped surface</td><td>Future null completeness is false; printed optical formula retained</td><td><span class="status deferred">reductio with deferred topology detail</span></td></tr>
+          <tr><td>Physical alternatives</td><td>Trapped surface</td><td>One of four interpreted alternatives</td><td><span class="status interpretation">conditional physical assessment</span></td></tr>
+          <tr><td>Scope</td><td>Global incompleteness</td><td>Directional incompleteness with stronger claims excluded</td><td><span class="status open">open obligations + interpretation</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Symmetry · <code>symmetry_scope_route_is_semantically_realized</code></summary><div>Certifies the exact spherical reference, symmetry and no-radiation motivation, interpretive comparison, and generic-scope limitation.</div></details>
+        <details><summary>Trapped surface · <code>trapped_surface_route_is_semantically_realized</code></summary><div>Certifies the governed matter setup, controlled nonspherical construction, closed surface, future trapping, and null-energy result.</div></details>
+        <details><summary>Global incompleteness · <code>global_incompleteness_route_is_semantically_realized</code></summary><div>Consumes trapped-surface certification and certifies the global setup, temporary completeness hypothesis, full optical focusing subroute, retained printed p. 59 formula, compact boundary, deferred topology obstruction, and discharged incompleteness result.</div></details>
+        <details><summary>Physical alternatives · <code>physical_alternatives_route_is_semantically_realized</code></summary><div>Consumes trapped-surface certification and certifies the four-way assessment, its explicit exhaustiveness premise, and interpreted alternatives conclusion.</div></details>
+        <details><summary>Qualified scope · <code>scope_route_is_semantically_realized</code></summary><div>Consumes trapped-surface and incompleteness certificates and preserves the explicit exclusions of curvature divergence, black-hole existence, and singularity visibility.</div></details>
+
+        <h3>All twenty-five source-mapped claims</h3>
+        <table><thead><tr><th>Claim group</th><th>Primary anchor</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Symmetry setup, assessment, and generic-scope result</td><td>p. 57</td><td>Physical principle, interpretive inference, paper conclusion</td></tr>
+          <tr><td>Collapse setup, trapped-surface calculation, result</td><td>p. 58 and Fig. 1</td><td>Physical principle, controlled approximation, paper conclusion</td></tr>
+          <tr><td>Global setup and temporary completeness</td><td>pp. 58–59, assumptions (i)–(v)</td><td>Physical principle and local reductio hypothesis</td></tr>
+          <tr><td>Congruence setup, optical evolution, printed optical formula, finite collapse</td><td>p. 59</td><td>Paper calculations plus value-level formula retention under explicit global inputs</td></tr>
+          <tr><td>Caustic interpretation, shared focusing, family interpretation</td><td>p. 59</td><td>Interpretive bridge, normalized calculation, interpretive family promotion</td></tr>
+          <tr><td>Family focusing, compact-boundary bridge and result, topology obstruction, incompleteness</td><td>p. 59</td><td>Paper calculation, independent bridge plus result, deferred topology, logical reductio</td></tr>
+          <tr><td>Alternatives assessment, exhaustiveness, result</td><td>p. 58</td><td>Interpretive inference, physical principle, interpretive conclusion</td></tr>
+          <tr><td>Paper scope and qualified conclusion</td><td>pp. 58–59 and footnote 9</td><td>Open obligation and interpretive retention</td></tr>
+        </tbody></table>
+
+        <h3>Three formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Exact spherical collapse with positive density/radius and a genuine nonspherical perturbation</td><td>Vanishing nonspherical field and trapping residuals</td><td><code>exact_spherical_collapse_does_not_settle_generic_collapse</code></td></tr>
+          <tr><td>Positive area, focusing signs, initial convergence, and the first optical-scalar equality</td><td>The remaining printed square-root-area equality</td><td><code>optical_scalar_setup_with_one_equality_does_not_supply_full_focusing_formula</code></td></tr>
+          <tr><td>Finite-affine future null incompleteness with bounded sampled curvature</td><td>Curvature divergence or a positive-area horizon solution</td><td><code>null_incompleteness_does_not_supply_curvature_or_black_hole_claims</code></td></tr>
+        </tbody></table>
+
+        <h3>Six dependency audits and six provenance/status audits</h3>
+        <p><code>routes_have_exact_predecessor_graph</code> fixes the five-route dependency graph. <code>setup_scope_and_reductio_inputs_are_explicit</code> separates independent setup and scope from the local reductio hypothesis. <code>calculation_and_interpretation_contracts_are_independent_hypotheses</code> keeps implication-valued source contracts independent. <code>result_steps_apply_selected_inputs_and_contracts</code> checks the printed-formula, shared-focusing, family-focusing, boundary, reductio, alternatives, and scope applications. <code>dependent_routes_consume_certified_predecessor_outputs</code> checks the formula, trapped-surface, and incompleteness inheritance. <code>global_route_exposes_printed_optical_scalar_formula</code> fixes the formula as an explicit global-route output.</p>
+        <p><code>incompleteness_retains_deferred_topology_detail</code> preserves the unproved degree step. <code>incompleteness_reductio_is_route_local</code> confines the temporary completeness hypothesis. <code>incompleteness_output_discharges_future_completeness</code> proves the output independent of that hypothesis. <code>trapped_surface_retains_controlled_deformation_status</code> preserves the nonspherical-control qualification. <code>focusing_retains_reductio_calculation_and_interpretation</code> retains all three ingredients of family focusing. <code>conclusion_retains_open_and_interpretive_scope</code> preserves the stronger open questions.</p>
+
+        <h3>Shared-framework audit</h3>
+        <p><code>stability_model_retains_paper_semantics</code>, <code>focusing_model_retains_paper_semantics</code>, and <code>incompleteness_model_retains_paper_semantics</code> identify the exact selected models. The grounding bridges additionally require <code>penrose_inputs_realize_selected_stability_setup</code> and <code>penrose_inputs_realize_selected_incompleteness_setup</code>, the latter retaining the actual global and future-trapped-surface setup without any later reductio output. Stability is admissible only for the trapped-surface input through <code>established_penrose_stability_is_admissible_for_incompleteness_trapping</code>; the later reductio premises remain separate. Each adapter has explicit theory use, world representation, and claim-transfer theorems.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source structure. The dependency guards certify exact route predecessors, explicit setup/reductio context, independent contracts, result applications, and inherited outputs. <code>every_source_claim_has_semantics</code> covers all twenty-five claims, and <code>route_semantic_realization_is_exhaustive</code> covers all five routes. Collapse, optical, compact-boundary bridge, topology, interpretation, and scope inputs remain explicit theorem parameters.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>R. Penrose, <em>Gravitational Collapse and Space-Time Singularities</em>, <em>Physical Review Letters</em> 14 (1965), 57–59.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (167)</h3>
+            <p class="identifier-run"><code>the_radial_metric_is_symmetric</code><span aria-hidden="true"> · </span><code>the_radial_form_is_the_restriction_of_the_printed_metric</code><span aria-hidden="true"> · </span><code>the_radial_normals_are_orthogonal_to_every_angular_tangent</code><span aria-hidden="true"> · </span><code>the_round_angular_metric_is_spacelike_on_a_regular_chart</code><span aria-hidden="true"> · </span><code>the_round_area_is_the_actual_angular_integral</code><span aria-hidden="true"> · </span><code>the_two_printed_null_directions_have_positive_cross_normalization</code><span aria-hidden="true"> · </span><code>the_common_time_axis_is_timelike_and_both_normals_are_future</code><span aria-hidden="true"> · </span><code>positive_radius_gives_positive_round_area</code><span aria-hidden="true"> · </span><code>the_actual_round_area_variation</code><span aria-hidden="true"> · </span><code>the_relative_area_variation_computes_the_expansion</code><span aria-hidden="true"> · </span><code>both_expansions_follow_from_the_same_metric_and_area</code><span aria-hidden="true"> · </span><code>rescaling_the_normal_rescales_the_actual_area_expansion</code><span aria-hidden="true"> · </span><code>positive_normal_rescaling_preserves_strict_contraction</code><span aria-hidden="true"> · </span><code>both_future_normals_contract_exactly_inside_the_reference_radius</code><span aria-hidden="true"> · </span><code>an_exterior_round_sphere_has_only_one_contracting_future_family</code><span aria-hidden="true"> · </span><code>the_reference_horizon_is_marginal_not_strictly_future_trapped</code><span aria-hidden="true"> · </span><code>an_actual_interior_round_reference_is_strictly_future_trapped</code><span aria-hidden="true"> · </span><code>reversing_an_exterior_normal_fakes_contraction_but_reverses_its_time_orientation</code><span aria-hidden="true"> · </span><code>actual_trapping_has_a_nonempty_compact_two_surface</code><span aria-hidden="true"> · </span><code>actual_trapping_has_both_future_null_normals_at_every_point</code><span aria-hidden="true"> · </span><code>actual_trapping_gives_positive_computed_convergence</code><span aria-hidden="true"> · </span><code>each_normal_curve_starts_at_the_same_surface_element</code><span aria-hidden="true"> · </span><code>the_area_profile_derivative_uses_the_actual_null_normal</code><span aria-hidden="true"> · </span><code>the_expansion_is_the_directional_area_derivative_along_the_same_normal</code><span aria-hidden="true"> · </span><code>the_two_families_share_the_actual_initial_area</code><span aria-hidden="true"> · </span><code>the_initial_area_derivative_is_negative_for_both_families</code><span aria-hidden="true"> · </span><code>computed_convergence_is_the_actual_initial_square_root_area_transport</code><span aria-hidden="true"> · </span><code>reversing_the_actual_normal_reverses_its_directional_expansion</code><span aria-hidden="true"> · </span><code>actual_future_trapping_excludes_past_trapping</code><span aria-hidden="true"> · </span><code>compactness_and_continuous_trapping_supply_a_uniform_positive_margin</code><span aria-hidden="true"> · </span><code>the_round_parameter_surface_is_genuinely_compact_and_two_dimensional</code><span aria-hidden="true"> · </span><code>the_round_readout_has_actual_regular_future_null_geometry</code><span aria-hidden="true"> · </span><code>the_round_area_profile_is_a_pullback_along_its_actual_normal_curve</code><span aria-hidden="true"> · </span><code>the_round_initial_area_is_computed_from_the_same_local_area_field</code><span aria-hidden="true"> · </span><code>the_round_readout_expansion_is_computed_from_its_area</code><span aria-hidden="true"> · </span><code>the_height_is_positive_at_every_point</code><span aria-hidden="true"> · </span><code>the_computed_convergence_is_the_positive_height</code><span aria-hidden="true"> · </span><code>the_whole_compact_surface_is_pointwise_future_trapped</code><span aria-hidden="true"> · </span><code>the_rational_sphere_path_computes_the_small_height</code><span aria-hidden="true"> · </span><code>the_sphere_has_points_with_arbitrarily_small_positive_convergence</code><span aria-hidden="true"> · </span><code>pointwise_trapping_on_a_compact_surface_does_not_supply_a_uniform_margin</code><span aria-hidden="true"> · </span><code>the_counterexample_is_not_continuous_across_the_surface</code><span aria-hidden="true"> · </span><code>pointwise_inverse_convergence_bounds_need_not_be_uniform</code><span aria-hidden="true"> · </span><code>the_reference_has_two_future_contracting_normals_at_every_point</code><span aria-hidden="true"> · </span><code>the_reference_convergence_is_continuous_across_the_surface</code><span aria-hidden="true"> · </span><code>the_positive_tail_root_is_continuous</code><span aria-hidden="true"> · </span><code>both_actual_area_profiles_are_continuous</code><span aria-hidden="true"> · </span><code>both_profiles_agree_locally_with_their_actual_normal_area_curves</code><span aria-hidden="true"> · </span><code>the_other_normal_area_stays_strictly_positive</code><span aria-hidden="true"> · </span><code>one_focusing_profile_with_all_initial_matches_does_not_focus_the_other_family</code><span aria-hidden="true"> · </span><code>the_null_coordinate_map_preserves_the_printed_metric</code><span aria-hidden="true"> · </span><code>the_null_coordinate_map_recovers_every_reference_vector_on_a_regular_chart</code><span aria-hidden="true"> · </span><code>the_printed_normals_are_the_same_two_normals_in_the_surface_frame</code><span aria-hidden="true"> · </span><code>the_reference_surface_readout_retains_the_printed_metric_in_its_actual_null_frame</code><span aria-hidden="true"> · </span><code>the_reference_area_is_the_same_actual_angular_integral</code><span aria-hidden="true"> · </span><code>the_reference_readout_has_regular_geometry_at_positive_radius</code><span aria-hidden="true"> · </span><code>the_reference_expansions_are_computed_from_the_two_source_normals</code><span aria-hidden="true"> · </span><code>the_reference_surface_is_future_trapped_exactly_inside_two_mass</code><span aria-hidden="true"> · </span><code>an_interior_metric_reference_realizes_nonvacuous_shared_normal_geometry</code><span aria-hidden="true"> · </span><code>the_reference_expansion_is_the_same_computed_area_derivative</code><span aria-hidden="true"> · </span><code>a_strictly_interior_reference_has_two_strict_expansion_margins</code><span aria-hidden="true"> · </span><code>controlled_area_departure_preserves_both_future_null_families</code><span aria-hidden="true"> · </span><code>the_interior_reference_has_a_genuine_compact_trapped_surface</code><span aria-hidden="true"> · </span><code>the_interior_reference_has_computed_area_and_convergences</code><span aria-hidden="true"> · </span><code>one_actual_contracting_future_family_does_not_trap_the_surface</code><span aria-hidden="true"> · </span><code>the_actual_reference_horizon_is_marginal_not_future_trapped</code><span aria-hidden="true"> · </span><code>the_same_compact_surface_contracts_at_north_but_expands_at_south</code><span aria-hidden="true"> · </span><code>checking_both_families_at_one_surface_point_does_not_establish_trapping</code><span aria-hidden="true"> · </span><code>reversing_the_outgoing_clock_changes_the_actual_pulled_back_area</code><span aria-hidden="true"> · </span><code>the_past_parameterized_outgoing_curve_has_two_negative_area_rates</code><span aria-hidden="true"> · </span><code>the_reversed_outgoing_curve_has_the_opposite_actual_tangent</code><span aria-hidden="true"> · </span><code>future_normal_labels_do_not_fix_a_reversed_area_curve</code><span aria-hidden="true"> · </span><code>both_equal_area_references_have_actual_future_trapped_geometry</code><span aria-hidden="true"> · </span><code>the_two_references_have_the_same_actual_initial_area</code><span aria-hidden="true"> · </span><code>equal_initial_area_does_not_identify_the_local_null_area_curve</code><span aria-hidden="true"> · </span><code>a_closed_full_margin_budget_can_reach_an_actual_marginal_surface</code><span aria-hidden="true"> · </span><code>the_actual_point_dependent_variation_has_a_uniform_quarter_bound</code><span aria-hidden="true"> · </span><code>the_controlled_expansion_is_computed_from_the_nonconstant_area_curve</code><span aria-hidden="true"> · </span><code>the_point_dependent_surface_realizes_strict_relative_control</code><span aria-hidden="true"> · </span><code>the_controlled_point_dependent_surface_is_future_trapped</code><span aria-hidden="true"> · </span><code>the_surface_area_deformation_is_genuinely_point_dependent</code><span aria-hidden="true"> · </span><code>future_trapped_surface_requires_both_negative_null_expansions</code><span aria-hidden="true"> · </span><code>original_two_family_trapped_surface_is_nonvacuously_realized</code><span aria-hidden="true"> · </span><code>compact_degree_one_projection_contradicts_noncompact_cauchy_surface</code><span aria-hidden="true"> · </span><code>original_degree_transport_is_nonvacuously_realized</code><span aria-hidden="true"> · </span><code>selected_geometry_establishes_both_shared_trapping_predicates</code><span aria-hidden="true"> · </span><code>the_normal_profile_has_the_same_positive_initial_area</code><span aria-hidden="true"> · </span><code>the_selected_profile_has_the_same_positive_initial_area</code><span aria-hidden="true"> · </span><code>optical_equations_and_source_signs_give_nonpositive_second_variation</code><span aria-hidden="true"> · </span><code>printed_optical_formula_implies_initial_contraction</code><span aria-hidden="true"> · </span><code>printed_optical_formula_implies_nonpositive_second_variation</code><span aria-hidden="true"> · </span><code>incompleteness_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>focusing_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>symmetric_exact_solutions_do_not_settle_generic_collapse</code><span aria-hidden="true"> · </span><code>controlled_nonspherical_area_data_derives_selected_trapping</code><span aria-hidden="true"> · </span><code>critical_nonspherical_collapse_produces_a_future_trapped_surface</code><span aria-hidden="true"> · </span><code>trapped_surface_construction_retains_both_future_null_expansions</code><span aria-hidden="true"> · </span><code>stability_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>spherical_metric_reference_realizes_shared_trapped_surface_setup</code><span aria-hidden="true"> · </span><code>collapse_setup_realizes_shared_controlled_target</code><span aria-hidden="true"> · </span><code>penrose_inputs_realize_selected_stability_setup</code><span aria-hidden="true"> · </span><code>trapped_surface_construction_realizes_shared_stability_calculation</code><span aria-hidden="true"> · </span><code>penrose_inputs_make_shared_stability_route_applicable</code><span aria-hidden="true"> · </span><code>penrose_inputs_realize_structural_trapped_surface_stability_explanation</code><span aria-hidden="true"> · </span><code>penrose_stability_source_derivation_makes_shared_route_applicable</code><span aria-hidden="true"> · </span><code>controlled_nonspherical_collapse_source_inputs_realize_source_structural_trapped_surface_stability_explanation</code><span aria-hidden="true"> · </span><code>controlled_nonspherical_collapse_realizes_shared_trapped_surface_stability</code><span aria-hidden="true"> · </span><code>controlled_nonspherical_collapse_exhibits_nonvacuous_shared_trapped_surface_stability</code><span aria-hidden="true"> · </span><code>penrose_stability_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>controlled_nonspherical_collapse_establishes_grounded_stability</code><span aria-hidden="true"> · </span><code>grounded_penrose_stability_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>shared_trapped_setup_retains_the_actual_selected_surface_geometry</code><span aria-hidden="true"> · </span><code>penrose_inputs_realize_shared_congruence_setup</code><span aria-hidden="true"> · </span><code>each_initial_optical_convergence_is_computed_from_its_surface_normal</code><span aria-hidden="true"> · </span><code>the_initial_optical_convergence_is_computed_from_the_selected_surface</code><span aria-hidden="true"> · </span><code>optical_scalar_evolution_retains_printed_focusing_formula</code><span aria-hidden="true"> · </span><code>optical_scalar_evolution_retains_every_normal_focusing_formula</code><span aria-hidden="true"> · </span><code>optical_scalar_calculation_realizes_shared_focusing_evolution</code><span aria-hidden="true"> · </span><code>actual_null_area_reaches_zero_before_inverse_convergence</code><span aria-hidden="true"> · </span><code>each_normal_area_reaches_zero_before_its_inverse_convergence</code><span aria-hidden="true"> · </span><code>complete_generator_realizes_shared_finite_collapse_calculation</code><span aria-hidden="true"> · </span><code>area_caustic_interpretation_realizes_shared_collapse_interpretation</code><span aria-hidden="true"> · </span><code>penrose_source_inputs_make_shared_focusing_route_applicable</code><span aria-hidden="true"> · </span><code>trapped_surface_source_inputs_realize_structural_congruence_focusing</code><span aria-hidden="true"> · </span><code>trapped_surface_source_inputs_realize_source_structural_congruence_focusing</code><span aria-hidden="true"> · </span><code>penrose_optical_scalar_route_realizes_shared_congruence_focusing</code><span aria-hidden="true"> · </span><code>penrose_optical_scalar_route_exhibits_nonvacuous_shared_congruence_focusing</code><span aria-hidden="true"> · </span><code>established_penrose_focusing_realizes_every_shared_claim</code><span aria-hidden="true"> · </span><code>penrose_focusing_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>penrose_optical_scalar_route_establishes_grounded_shared_focusing</code><span aria-hidden="true"> · </span><code>grounded_penrose_focusing_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>each_normal_zero_realizes_shared_congruence_focusing</code><span aria-hidden="true"> · </span><code>optical_scalar_route_supplies_null_focusing_calculation</code><span aria-hidden="true"> · </span><code>original_degree_projection_realizes_shared_topology_obstruction</code><span aria-hidden="true"> · </span><code>established_penrose_stability_is_admissible_for_incompleteness_trapping</code><span aria-hidden="true"> · </span><code>stable_penrose_inputs_make_shared_incompleteness_route_applicable</code><span aria-hidden="true"> · </span><code>stable_penrose_route_realizes_shared_trapped_surface_incompleteness</code><span aria-hidden="true"> · </span><code>controlled_nonspherical_stability_composes_into_shared_incompleteness</code><span aria-hidden="true"> · </span><code>controlled_nonspherical_stability_exhibits_nonvacuous_stability_supported_incompleteness</code><span aria-hidden="true"> · </span><code>penrose_inputs_make_shared_incompleteness_route_applicable</code><span aria-hidden="true"> · </span><code>penrose_route_realizes_shared_trapped_surface_incompleteness</code><span aria-hidden="true"> · </span><code>penrose_inputs_realize_structural_incompleteness_explanation</code><span aria-hidden="true"> · </span><code>penrose_original_source_inputs_make_shared_incompleteness_route_applicable</code><span aria-hidden="true"> · </span><code>penrose_original_reductio_realizes_source_structural_incompleteness_explanation</code><span aria-hidden="true"> · </span><code>controlled_future_collapse_and_optical_degree_reductio_realize_source_sensitive_incompleteness</code><span aria-hidden="true"> · </span><code>penrose_route_exhibits_nonvacuous_shared_directional_null_incompleteness</code><span aria-hidden="true"> · </span><code>established_penrose_incompleteness_realizes_every_shared_claim</code><span aria-hidden="true"> · </span><code>penrose_inputs_realize_selected_incompleteness_setup</code><span aria-hidden="true"> · </span><code>incompleteness_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>penrose_route_establishes_theory_model_grounded_incompleteness</code><span aria-hidden="true"> · </span><code>grounded_penrose_incompleteness_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>trapped_surface_and_global_assumptions_force_future_null_incompleteness</code><span aria-hidden="true"> · </span><code>trapped_collapse_supports_the_papers_physical_alternatives</code><span aria-hidden="true"> · </span><code>paper_scope_keeps_incompleteness_distinct_from_stronger_claims</code><span aria-hidden="true"> · </span><code>second_order_optical_chain_does_not_supply_area_transport</code><span aria-hidden="true"> · </span><code>optical_scalar_setup_with_one_equality_does_not_supply_full_focusing_formula</code><span aria-hidden="true"> · </span><code>exact_spherical_collapse_does_not_settle_generic_collapse</code><span aria-hidden="true"> · </span><code>null_incompleteness_does_not_supply_curvature_or_black_hole_claims</code><span aria-hidden="true"> · </span><code>a_future_trapped_surface_is_not_a_past_trapped_surface</code><span aria-hidden="true"> · </span><code>noncompact_degree_one_transport_does_not_have_compact_image</code><span aria-hidden="true"> · </span><code>local_boundary_degree_one_does_not_supply_degree_transport</code><span aria-hidden="true"> · </span><code>noncompact_cauchy_coordinates_do_not_supply_signed_degree_formula</code><span aria-hidden="true"> · </span><code>signed_degree_one_does_not_require_a_unique_preimage</code><span aria-hidden="true"> · </span><code>compact_projection_image_does_not_make_cauchy_surface_noncompact</code><span aria-hidden="true"> · </span><code>finite_null_caustic_does_not_make_its_geodesic_inextendible</code><span aria-hidden="true"> · </span><code>incompleteness_does_not_imply_negative_local_energy</code><span aria-hidden="true"> · </span><code>incompleteness_does_not_imply_field_equation_violation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (15)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>trapped_surface_atom_retains_both_future_null_families</code><span aria-hidden="true"> · </span><code>trapped_surface_atom_has_negative_area_derivatives_at_every_point</code><span aria-hidden="true"> · </span><code>optical_evolution_atoms_identify_the_initial_geometric_convergence</code><span aria-hidden="true"> · </span><code>optical_evolution_atoms_identify_every_initial_geometric_convergence</code><span aria-hidden="true"> · </span><code>focusing_atom_has_one_actual_zero_bound_for_every_normal</code><span aria-hidden="true"> · </span><code>focusing_atom_has_a_genuine_compact_surface_domain</code><span aria-hidden="true"> · </span><code>topology_atom_retains_original_signed_degree_projection</code><span aria-hidden="true"> · </span><code>symmetry_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>trapped_surface_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>global_incompleteness_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>physical_alternatives_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (15)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>setup_scope_and_reductio_inputs_are_explicit</code><span aria-hidden="true"> · </span><code>calculation_and_interpretation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>global_route_exposes_printed_optical_scalar_formula</code><span aria-hidden="true"> · </span><code>incompleteness_retains_deferred_topology_detail</code><span aria-hidden="true"> · </span><code>incompleteness_reductio_is_route_local</code><span aria-hidden="true"> · </span><code>incompleteness_output_discharges_future_completeness</code><span aria-hidden="true"> · </span><code>trapped_surface_retains_controlled_deformation_status</code><span aria-hidden="true"> · </span><code>focusing_retains_reductio_calculation_and_interpretation</code><span aria-hidden="true"> · </span><code>conclusion_retains_open_and_interpretive_scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (25)</h3>
+            <p class="identifier-run"><code>symmetryMotivationSetup</code><span aria-hidden="true"> · </span><code>symmetryScopeAssessment</code><span aria-hidden="true"> · </span><code>genericCollapseNotSettled</code><span aria-hidden="true"> · </span><code>collapseAndMatterSetup</code><span aria-hidden="true"> · </span><code>trappedSurfaceConstruction</code><span aria-hidden="true"> · </span><code>futureTrappedSurface</code><span aria-hidden="true"> · </span><code>globalCausalSetup</code><span aria-hidden="true"> · </span><code>futureNullCompletenessHypothesis</code><span aria-hidden="true"> · </span><code>orthogonalNullCongruenceSetup</code><span aria-hidden="true"> · </span><code>opticalScalarEvolutionCalculation</code><span aria-hidden="true"> · </span><code>printedOpticalScalarFocusingFormula</code><span aria-hidden="true"> · </span><code>finiteAffineAreaCollapseCalculation</code><span aria-hidden="true"> · </span><code>areaCollapseCausticInterpretation</code><span aria-hidden="true"> · </span><code>sharedCongruenceFocusing</code><span aria-hidden="true"> · </span><code>orthogonalFamilyFocusingInterpretation</code><span aria-hidden="true"> · </span><code>nullFocusingCalculation</code><span aria-hidden="true"> · </span><code>compactBoundaryBridge</code><span aria-hidden="true"> · </span><code>compactBoundaryCalculation</code><span aria-hidden="true"> · </span><code>noncompactCauchyDegreeObstruction</code><span aria-hidden="true"> · </span><code>futureNullIncompleteness</code><span aria-hidden="true"> · </span><code>physicalAlternativesAssessment</code><span aria-hidden="true"> · </span><code>alternativesExhaustive</code><span aria-hidden="true"> · </span><code>physicalAlternatives</code><span aria-hidden="true"> · </span><code>paperScope</code><span aria-hidden="true"> · </span><code>qualifiedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (25)</h3>
+            <p class="identifier-run"><code>symmetrySetup</code><span aria-hidden="true"> · </span><code>symmetryAssessment</code><span aria-hidden="true"> · </span><code>symmetryResult</code><span aria-hidden="true"> · </span><code>collapseSetup</code><span aria-hidden="true"> · </span><code>trappedCalculation</code><span aria-hidden="true"> · </span><code>trappedResult</code><span aria-hidden="true"> · </span><code>globalSetup</code><span aria-hidden="true"> · </span><code>futureCompletenessHypothesis</code><span aria-hidden="true"> · </span><code>nullCongruenceSetup</code><span aria-hidden="true"> · </span><code>opticalScalarEvolution</code><span aria-hidden="true"> · </span><code>opticalScalarFormula</code><span aria-hidden="true"> · </span><code>finiteAffineCollapse</code><span aria-hidden="true"> · </span><code>causticInterpretation</code><span aria-hidden="true"> · </span><code>sharedFocusing</code><span aria-hidden="true"> · </span><code>familyInterpretation</code><span aria-hidden="true"> · </span><code>focusingCalculation</code><span aria-hidden="true"> · </span><code>boundaryBridge</code><span aria-hidden="true"> · </span><code>boundaryCalculation</code><span aria-hidden="true"> · </span><code>topologyObstruction</code><span aria-hidden="true"> · </span><code>incompletenessResult</code><span aria-hidden="true"> · </span><code>alternativesAssessment</code><span aria-hidden="true"> · </span><code>alternativesExhaustive</code><span aria-hidden="true"> · </span><code>alternativesResult</code><span aria-hidden="true"> · </span><code>scope</code><span aria-hidden="true"> · </span><code>conclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (25)</h3>
+            <p class="identifier-run"><code>stateSymmetrySetup</code><span aria-hidden="true"> · </span><code>assessSymmetryScope</code><span aria-hidden="true"> · </span><code>deriveGenericScope</code><span aria-hidden="true"> · </span><code>stateCollapseSetup</code><span aria-hidden="true"> · </span><code>supplyTrappedCalculation</code><span aria-hidden="true"> · </span><code>deriveTrappedSurface</code><span aria-hidden="true"> · </span><code>stateGlobalSetup</code><span aria-hidden="true"> · </span><code>supposeFutureNullCompleteness</code><span aria-hidden="true"> · </span><code>selectOrthogonalNullCongruence</code><span aria-hidden="true"> · </span><code>supplyOpticalScalarEvolution</code><span aria-hidden="true"> · </span><code>retainPrintedOpticalScalarFormula</code><span aria-hidden="true"> · </span><code>supplyFiniteAffineCollapse</code><span aria-hidden="true"> · </span><code>interpretAreaCollapseAsCaustic</code><span aria-hidden="true"> · </span><code>realizeSharedCongruenceFocusing</code><span aria-hidden="true"> · </span><code>stateOrthogonalFamilyInterpretation</code><span aria-hidden="true"> · </span><code>supplyFocusingCalculation</code><span aria-hidden="true"> · </span><code>supplyBoundaryBridge</code><span aria-hidden="true"> · </span><code>supplyBoundaryCalculation</code><span aria-hidden="true"> · </span><code>supplyTopologyObstruction</code><span aria-hidden="true"> · </span><code>deriveFutureIncompleteness</code><span aria-hidden="true"> · </span><code>stateAlternativesAssessment</code><span aria-hidden="true"> · </span><code>stateAlternativesExhaustive</code><span aria-hidden="true"> · </span><code>derivePhysicalAlternatives</code><span aria-hidden="true"> · </span><code>statePaperScope</code><span aria-hidden="true"> · </span><code>retainQualifiedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (5)</h3>
+            <p class="identifier-run"><code>symmetryScope</code><span aria-hidden="true"> · </span><code>trappedSurface</code><span aria-hidden="true"> · </span><code>globalIncompleteness</code><span aria-hidden="true"> · </span><code>physicalAlternatives</code><span aria-hidden="true"> · </span><code>scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (5)</h3>
+            <p class="identifier-run"><code>nonsymmetricCollapseMotivation</code><span aria-hidden="true"> · </span><code>criticalCollapseConstruction</code><span aria-hidden="true"> · </span><code>trappedSurfaceTopologyContradiction</code><span aria-hidden="true"> · </span><code>conditionalPhysicalInterpretation</code><span aria-hidden="true"> · </span><code>directionalIncompletenessScope</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="symmetryScope">
+        <h3 data-route-field="identifier"><code>symmetryScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>nonsymmetricCollapseMotivation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSymmetrySetup</code>, <code>assessSymmetryScope</code>, <code>deriveGenericScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>symmetryResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="trappedSurface">
+        <h3 data-route-field="identifier"><code>trappedSurface</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>criticalCollapseConstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCollapseSetup</code>, <code>supplyTrappedCalculation</code>, <code>deriveTrappedSurface</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>trappedResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="globalIncompleteness">
+        <h3 data-route-field="identifier"><code>globalIncompleteness</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>trappedSurfaceTopologyContradiction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>trappedSurface</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateGlobalSetup</code>, <code>supposeFutureNullCompleteness</code>, <code>selectOrthogonalNullCongruence</code>, <code>supplyOpticalScalarEvolution</code>, <code>retainPrintedOpticalScalarFormula</code>, <code>supplyFiniteAffineCollapse</code>, <code>interpretAreaCollapseAsCaustic</code>, <code>realizeSharedCongruenceFocusing</code>, <code>stateOrthogonalFamilyInterpretation</code>, <code>supplyFocusingCalculation</code>, <code>supplyBoundaryBridge</code>, <code>supplyBoundaryCalculation</code>, <code>supplyTopologyObstruction</code>, <code>deriveFutureIncompleteness</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>incompletenessResult</code>, <code>opticalScalarFormula</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="physicalAlternatives">
+        <h3 data-route-field="identifier"><code>physicalAlternatives</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conditionalPhysicalInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>trappedSurface</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateAlternativesAssessment</code>, <code>stateAlternativesExhaustive</code>, <code>derivePhysicalAlternatives</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>alternativesResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scope">
+        <h3 data-route-field="identifier"><code>scope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>directionalIncompletenessScope</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>globalIncompleteness</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePaperScope</code>, <code>retainQualifiedConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>conclusion</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving five routes, twenty-five claims, two independent roots, controlled trapped-surface formation, actual first- and second-order optical transport, the explicit scalar focusing bound, the complete optical and topology reductio, the compact-boundary bridge, discharged completeness, four physical alternatives, exact directional scope, three grounded shared adapters, independent countermodels, six dependency audits, and six provenance/status audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Penrose1965.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Penrose1965/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Penrose1965/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-symmetry","label":"Scope: symmetry limitation","terms":["symmetry limitation","symmetry scope","symmetric exact solutions","spherical reference"]},
+      {"target":"concept-trapped","label":"Geometry: future-trapped surface","terms":["future-trapped surface","future trapping","trapped surface","trapped-surface construction"]},
+      {"target":"concept-energy","label":"Condition: null energy","terms":["null-energy condition","null energy","null Ricci"]},
+      {"target":"concept-completeness","label":"Reductio: null completeness","terms":["future null completeness","temporary completeness","completeness hypothesis","future-directed null geodesic is complete"]},
+      {"target":"concept-focusing","label":"Dynamics: congruence focusing","terms":["congruence focusing","finite focusing","optical focusing","finite-affine focusing","transverse-area profile"]},
+      {"target":"concept-caustic","label":"Interpretation: caustic","terms":["caustic interpretation","area-to-caustic interpretation","caustic"]},
+      {"target":"concept-boundary","label":"Global: compact boundary","terms":["compact causal boundary","compact future causal boundary","compact boundary","causal-boundary calculation"]},
+      {"target":"concept-topology","label":"Obstruction: Cauchy topology","terms":["noncompact-Cauchy obstruction","noncompact Cauchy topology","degree obstruction","degree-one projection"]},
+      {"target":"concept-incompleteness","label":"Conclusion: null incompleteness","terms":["future null incompleteness","future-directed null geodesic incompleteness","directional incompleteness","not future null complete"]},
+      {"target":"concept-alternatives","label":"Interpretation: four alternatives","terms":["four physical alternatives","physical alternatives","four-way assessment"]},
+      {"target":"concept-scope","label":"Boundary: paper scope","terms":["paper scope","qualified conclusion","curvature divergence","black-hole existence","visible-singularity"]},
+      {"target":"concept-grounding","label":"Bridge: theory–world grounding","terms":["theory–world grounding","grounded shared","ground every route claim","theory use"]},
+      {"target":"eq-symmetry","label":"Equation 1: symmetry boundary","terms":["does not settle generic"]},
+      {"target":"eq-trapped-surface","label":"Equation 2: trapped surface","terms":["governed critical nonspherical collapse"]},
+      {"target":"eq-global-setup","label":"Equation 3: reductio setup","terms":["regular time-oriented Lorentzian"]},
+      {"target":"eq-optical","label":"Equation 4: printed optical chain","terms":["future-concave","square-root area","optical-scalar formula","Phi"]},
+      {"target":"eq-caustic","label":"Equation 5: finite caustic","terms":["selected orthogonal null congruence"]},
+      {"target":"eq-compact-boundary","label":"Equation 6: boundary compactness","terms":["finite null segments is compact"]},
+      {"target":"eq-reductio","label":"Equation 7: incompleteness reductio","terms":["contradiction with the noncompact-Cauchy"]},
+      {"target":"eq-alternatives","label":"Equation 8: alternatives","terms":["breakdown of the spacetime concept"]},
+      {"target":"eq-scope","label":"Equation 9: exact scope","terms":["no settled visible-singularity"]},
+      {"target":"eq-shared-stability","label":"Equation 10: stability grounding","terms":["trapped spherical reference"]},
+      {"target":"eq-shared-focusing","label":"Equation 11: focusing grounding","terms":["geodesic and orthogonality"]},
+      {"target":"eq-shared-incompleteness","label":"Equation 12: incompleteness grounding","terms":["compatible trapped-surface stability"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

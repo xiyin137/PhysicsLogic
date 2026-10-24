@@ -1,0 +1,1445 @@
+                                                                       ~ ""g7
+
+    VO1.UME 20, NUMBER 2                                                                                    Aran. , 1948
+
+
+
+         Space- . . ime A~~~iroac. i 1:o .5 on-. le. .a1:ivistic
+                       4 uantuns .V. :ec.zanies
+                                                     R. P. I EvNMAN
+                                        Cornell University,      Ithaca, Veto York
+
+                 Non-relativistic quantum mechanics is formulated here in a different way. It is, however,
+              mathematically equivalent to the familiar formulation. In quantum mechanics the probability
+              of an event which can happen in several different ways is the absolute square of a sum of
+              complex contributions, one from each alternative way. The probability that a particle will be
+              found to have a path x(t) lying somewhere within a region of space time is the square of a sum
+              of contributions, one from each path in the region. The contribution from a single path is
+              postulated to be an exponential whose (imaginary) phase is the classical action (in units of h)
+              for the path in question. The total contribution from all paths reaching x, t from the past is the
+              wave function P(x, t). This is shown to satisfy Schroedinger's equation. The relation to matrix
+              and operator algebra is discussed. Applications are indicated, in particular to eliminate the
+              coordinates of the field oscillators from the equations of quantum electrodynamics.
+
+
+
+                   I. INTRODUCTION                               classical action' to quantum mechanics. A proba-
+; 'I is a curious historical          fact that modern           bility amplitude is associated with an entire
+& - quantum    mechanics began with two quite                    motion of a particle as a function of time, rather
+di8'erent mathematical formulations: the differ-                 than simply with a position of the particle at a
+ential equation of Schroedinger, and the matrix                  particular time.
+algebra of Heisenberg. The two, apparently dis-                     The formulation is mathematically equivalent
+similar approaches, were proved to be mathe-                     to the more usual formulations. There are,
+matically equivalent. These two points of view                   therefore, no fundamentally      new results. How-
+                                                                 ever, there is a pleasure in recognizing old things
+were, destined to complement one another and
+                                                                 from a new point of view. Also, there are prob-
+to be ultimately synthesized in Dirac's trans-
+                                                                 lems for which the new point of view offers a
+formation theory.
+                                                                 distinct advantage. For example, if two systems
+   This paper will describe what is essentially a
+                                                                 A and 8 interact, the coordinates of one of the
+third formulation of non-relativistic quantum
+                                                                 systems, say 8, may be eliminated from the
+theory. This formulation was suggested by some
+                                                                 equations describing the motion of A. The inter-
+of Dirac's' ' remarks concerning the relation of
+                                                                    3 Throughout  this paper the term "action" will be used
+    ' P. A. M. Dirac, The Principles of Quantum   3Eeohanics     for the time integral of the Lagrangian along a path.
+(The Clarendon Press, Oxford, 1935), second edition,             %'hen this path is the one actually taken by a particle,
+Section 33; also, Physik. Zeits. Sowjetunion 3, 64 (1933).       moving classically, the integral should more properly be
+  ' P. A. M. Dirac, Rev. Mod. Phys. 1'7, 195 (1945).             called Hamilton's 6rst principle function.
+                                                               367
+                                          R. P. FEYNMAN
+action with 8 is represented by a change in the        changes in physical outlook required by the
+formula for the probability amplitude associated       transition from classical to quantum physics.
+with a motion of A. It is analogous to the classical      For this purpose, consider an imaginary experi-
+situation in which the effect of 8 can be repre-       ment in which we can make three measurements
+sented by a change in the equations of motion          successive in time: first of a quantity A, then
+of 2 (by the introduction of terms representing        of 8, and then of C. There is really no need for
+forces acting on A). In this way the coordinates       these to be of diferent quantities, and it will do
+of the transverse, as well as of the longitudinal      just as well if the example of three successive
+field oscillators, may be eliminated from the          position measurements is kept in mind. Suppose
+equations of quantum electrodynamics.                  that a is one of a number of possible results which
+    In addition, there is always the hope that the     could come from measurement A, b is a result
+new point of view will inspire an idea for the         that could arise from 8, and c is a result possible
+modification of present theories, a modification       from the third measurement C. 4 We shall assume
+necessary to encompass present experiments.            that the measurements A, 8, and C are the type
+   Ke first discuss the general concept of the         of measurements that completely specify a state
+superposition of probability amplitudes in quan-       in the quantum-mechanical         case. That is, for
+tum mechanics. We then show how this concept           example, the state for vAich 8 has the value b is
+can be directly extended to define a probability       not degenerate.
+amplitude for any motion or path (position vs.            It is well known that quantum mechanics deals
+time) in space-time. The ordinary quantum              with probabilities, but naturally this is not the
+mechanics is shown to result from the postulate        whole picture. In order to exhibit, even more
+that this probability amplitude has a phase pro-       clearly, the relationship between classical and
+portional to the action, computed classically, for     quantum theory, we could suppose that classi-
+this path. This is true when the action is the time    cally we are also dealing with probabilities but
+integral of a quadratic function of velocity. The      that all probabilities either are zero or one.
+relation to matrix and operator algebra is dis-        A better alternative is to imagine in the classical
+cussed in a way that stays as close to the language    case that the probabilities are in the sense of
+of the new formulation as possible. There is no        classical statistical mechanics (where, possibly,
+practical advantage to this, but the formulae are      internal coordinates are not completely specified).
+very suggestive if a generalization to a wider            We define I', b as the probability that if meas-
+class of action functionals       is contemplated.     urement A gave the result u, then measurement 8
+Finally, we discuss applications of the formula-       will give the result b. Similarly, Pb, is the proba-
+tion. As a particular illustration, we show how        bility that if measurement        8
+                                                                                         gives the result b,
+the coordinates of a harmonic oscillator may be        then measurement C gives c. Further, let P„be
+eliminated from the equations of motion of a           the chance that if A gives a, then C gives c.
+system with which it interacts. This can be ex-        Finally, denote by I', b, the probability of all
+tended directly for application to quantum elec-       three, i.e, , if A gives a, then 8 gives b, and C
+trodynamics. A formal extension which includes         gives c. If the events between a and b are inde-
+the effects of spin and relativity is described.       pendent of those between b and c, then
+   2. THE SUPERPOSITION OF PROBABILITY
+                    AMPLITUDES
+                                                                           I   abc   PabI bc
+
+                                                       This is true according to quantum mechanics
+  The formulation    to be presented contains as
+its essential idea the concept of a probability
+                                                       when the statement that          8
+                                                                                   is b is a complete
+                                                       specification of the state.
+amplitude associated with a completely specified
+motion as a function of time. It is, therefore,
+                                                           For our discussion it is not important that certain
+worthwhile to review in detail the quantum-            values of a, b, or c might be excluded by quantum me-
+mechanical concept of the superposition of proba-      chanics but not by classical mechanics. For simplicity,
+                                                       assume the values are the same for both but that the
+bility amplitudes. We shall examine the essential      probability of certain values may be zero.
+                        NON- RELATI VISTI C                    Q UANTUM          MECHANICS
+   In any event, we expect the relation                         disturbing the situation any further. 1he experi-
+                                                                ments which gave a and c can, therefore, be
+                       P., = Q P,b, .                    (2)    separated into groups depending on the value
+                                      b
+                                                                of b.
+This is because, if initially measurement A gives                  Looking at probability from a frequency point
+a and the system is later found to give the result              of view (4) simply results from the statement
+c to measurement C, the quantity 8 must have                     that in each experiment giving a and c, 8 had
+had some value at the time intermediate to A                    some value. The only way (4) could be wrong is
+and C. The probability that it was b is P,b, .                                                             "
+                                                                the statement, "8 had some value, must some-
+We sum, or integrate, over all the mutually                     times be meaningless. Noting that (5) replaces
+exclusive alternatives for b (symbolized by pb).                 (4) only under the circumstance that we make
+   Now, the essential difference between classical              no attempt to measure 8, we are led to say that
+and quantum physics lies in Eq. (2). In classical               the statement, "8 had some value,              "
+                                                                                                            may be
+mechanics it is always true. In quantum me-                     meaningless whenever we make no attempt to
+chanics it is often false. We shall denote the                  measure    8. '
+quantum-mechanical    probability that a measure-                  Hence, we have diR'erent results for the corre-
+ment of C results in c when it follows a measure-               lation of a and c, namely, Eq. (4) or Eq. (5),
+ment of A giving tb by P„&. Equation (2) is                     depending upon whether we do or do not attempt
+replaced in quantum mechanics by this remark-                   to measure      8.
+                                                                                No matter how subtly one tries,
+able law: There exist complex numbers p, b, qb. ,               the attempt to measure 8 must disturb the
+q„such that                                                     system, at least enough to change the results
+P.» = ~.b ', Pb = ~b. ' and
+       I    I          I      I
+                                           P-' = ~" I'. (3)     from those given by (5) to those of (4).7 That
+                                                                measurements do, in fact, cause the necessary
+                                                  I
+
+
+
+
+The classical law, obtained               by combining   (I)    disturbances, and that, essentially, (4) could be
+and (2),                                                        false was erst clearly enunciated by Heisenberg
+                      Pac     P PabPbc
+                                  b
+                                                         (4)    in his uncertainty principle. The law (5) is a
+                                                                result of the work of Schroedinger, the statistical
+is replaced by
+                            = P Pab&Pbc.                        interpretation  of Born and Jordan, and the
+                                                                transformation theory of Dirac. '
+                      @ac
+                                  b
+
+                                                                   Equation (5) is a typical representation of the
+   If (5) is correct, ordinarily (4) is incorrect. 'I he        wave nature of matter. Here, the chance of
+logical error made in deducing (4) consisted, of                finding a particle going from a to c through
+course, in assuming that to get from a to c the                 several diferent routes (values of b) may, if no
+system had to go through a condition such that                  attempt is made to determine the route, be
+8 had to have some definite value, b.                           represented as the square of a sum of several
+   If an attempt is made to verify this, i.e. , if 8
+is measured between the experiments A and C,
+                                                                complex quantities    —
+                                                                                      one for each available route.
+
+then formula (4) is, in fact, correct. More pre-                   6 It does not
+                                                                                  help to point out that we could have
+cisely, if the apparatus to measure               8
+                                           is set up            measured 8 had we wished. The fact is that we did not.
+                                                                   r How (4) actually results from
+and used, but no attempt is made to utilize the                                                     (5) when measurements
+                                                                disturb the system has been studied particularly by J. von
+results of the    8
+                  measurement in the sense that                 Neumann (3fathematisctte Gtundtagen der Quantenmeckanik
+                                                                (Dover Publications, New York, 1943)). The effect of
+only the 2 to C correlation is recorded and                     perturbation of the measuring equipment is effectively to
+studied, then (4) is correct. This is because the 8             change the phase of the interfering components, by 8&, say,
+                                                                so that (5) becomes q„=Zb e'ebe, blab. However, as. von
+measuring machine has done its job; if we wish,                 Neumann shows, the phase shifts must remain unknown
+we could read the meters at any time without                    if B is measured so that the resulting probability    P,  is
+                                                                the square of p„averaged over all phases, 8&. This results
+                                                                in (4).
+   5 We have assumed b is
+                            a non-degenerate state, and that       ~ If A and B are the
+                                                                                        operators corresponding to measure-
+therefore (1) is true. Presumably, if in some generalization    ments A and 8, and if p and pf, are solutions of Ap =a&
+of quantum mechanics (1) were not true, even for pure           and BXb=bXb, then e,b = JXb*p,dx= (Xb*,'p, ). Thus, rp, b is
+states b, (2) could be expected to be replaced by: There        an element (a~b) of the transformation        matrix for the
+are complex numbers Ipab. such that P, b. = gob. ~'. Theana-    transformation    from a representation      in which A is
+log of (5) is then y„=Zb q„b,.
+                                              ~
+
+
+
+                                                                diagonal to one in which B is diagonal.
+370
+
+Probability can show the typical phenomena                      Assume that we have a particle which can
+of interference, usually associated with waves,              take up various values of a coordinate x. Imagine
+whose intensity is given by the square of the                that we make an enormous number of successive
+sum of contributions from different sources. The             position measurements, let us say separated by a
+electron acts as a wave, (5), so to speak, as long           small time interval e. Then a succession of
+as no attempt is made to verify that it is a                 measurements such as A, 8, C, . might be the
+particle; yet one can determine, if one wishes,              succession of measurements of the coordinate x
+by what route it travels just as though it were a            at successive times tt, t2, t3, . , where t;+i = t;+ e.
+particle; but when one does that, (4) applies and            Let the value, which might result from measure-
+it does act like a particle.                                 ment of the coordinate at time t;, be x;. Thus,
+   These things are, of course, well known. They             if A is a measurement of x at t~ then x~ is what
+have already been explained many times. 9 How-               we previously denoted by a. From a classical
+ever, it seems worth while to emphasize the fact             point of view, the successive values, x~, x2, x3,
+that they are all simply direct consequences of              of the coordinate practically define a path x(t).
+Eq. (5), for it is essentially Fq. (5) that is funda-        Even. tually, we expect to go the limit ~~0.
+mental in my formulation of quantum mechanics.                  The probability of such a path is a function
+   The generalization of Eqs. (4) and (5) to a               of x„x.    .    . x..     . say P( x, , x,+l,        ).
+large number of measurements, say A, 8, C, D,                The probability that the path lies in a particular
+~  . , X, is, of course, that the probability of the         region E. of space-time is obtained classically by
+sequence a, b, c, d,       , k is                            integrating I' over that region. Thus, the proba-
+                                                             bility that x; lies between a; and fj, , and x;+i lies
+                 I   abed" k       1
+                                       +abed   "k 12
+                                                  1
+                                                             between a;+~ and b,+~, etc. , is
+The probability of the result a, c, k, for example,               ~bt',
+                                                                          ~ by+a
+if 6, d, - . are measured, is the classical formula:                               I'(    x    x";        )   . dxdx"i
+               +ask = Q
+                         b
+                               2
+                               d
+                                        '   +abed" k~
+                                                                          I
+                                                                              P(   x;, x;+i,    )    dx, dx, +i
+while the probability of the same sequence a, c., k                       R
+if no measurements are made between A and C
+and between C and X is                                       the symbol J& meaning that the integration is
+                                                             to be taken over those ranges of the variables
+                                                             which lie within the region R. This is simply
+                         b     d
+                                                             Eq. (6) with a, b,       replaced by xi, x2,    and
+The quantity y b, d. ..~, we can call the probability        integration replacing summation.
+amplitude for the condition A =a, 8 = b, C=c,                   In quantum mechanics this is the correct
+D = d,     , E = k. (It is, of course, expressible as        formula for the case that x~, x2, ~, x;, ~
+                                                                                                            were  ~   ~   ~
+
+
+
+a pl oduct &pabgbrgcd ' ' ' &pjk )                           actually all measured, and then only those paths
+                                                             lying within R were taken. We would expect the
+      3. THE PROBABILITY AMPLITUDE FOR A                     result to be different if no such detailed measure-
+                  SPACE-TIME PATH
+                                                             ments had been performed. Suppose a measure-
+   The physical ideas of the last section may be             ment is made which is capable only of deter-
+readily extended to define a probability ampli-              mining that the path lies somewhere within R.
+tude for a particular completely specified space-               The measurement is to be what we might call
+time path. To explain how this may be done, we               an "ideal measurement. " We suppose that no
+shall limit ourselves to a one-dimensional prob-             further details could be obtained from the same
+lem, as the generalization to several dimensions             measurement without further disturbance to the
+is obvious.                                                  system. I have not been able to find a precise
+                                                             definition. We are trying to avoid the extra
+   'See, for example, W. Heisenberg, The Physical I'rin-     uncertainties that must be averaged over if, for
+ciples of the Quantum Theory (University of Chicago Press,
+Chicago, 1930), particularly Chapter IV.                     example, more information were measured but
+                       NON —RELATIVISTIC                      QUANTUM         MECHANICS
+
+not utilized. We wish to use Eq. (5) or (7) for shall be normalized to unity. It may not be best
+all x; and have no residual part to sum over in . to do so, but we have left this weight factor in a
+the manner of Eq. (4).                                    proportionality constant in the second postulate.
+   We expect that the probability that the par- The limit s~o must be taken at the end of a
+ticle is found by our "ideal measurement" to be, calculation.
+indeed, in the region R is the square of a complex           When the system has several degrees of free-
+number     ~ y(R) ~'. The number p(R), which we dom the coordinate space x has several dimen-
+may call the probability amplitude for region R sions so that the symbol x will represent a set of
+is given by Eq. (7) with a, b,             replaced by coordinates (x&'& x&"               x&"&) for a system with
+
+x;, x,+i,      - and summation replaced by            in- k degrees    of  freedom.     A     path is a sequence
+tegration:                                                of  configurations    for   successive     times and is
+                                                          described by giving the configuration               x; or
+       =
+e~(R) Lim                                                 (x"'   x &"       x;&si), i.e. ,  the  value   of each of
+          c—4 j~                                          the k coordinates for each time t;. The symbol d&&
+                                                                                              the volume element
+           XC'(      x, , x,+i )     dx, dx, +i    . (9) will be understood to mean
+                                                          in k dimensional configuration space (at time t;).
+The complex number C(. x, , x,+i . ) is a func- The statement of the postulates is independent.
+tion of the variables x; defining the path.               of the coordinate system which is used.
+Actually, we imagine that the time spacing e ap-             The postulate is limited to defining the results
+proaches zero so that C essentially depends on of position measurements. It does not say what
+the entire path x(t) rather than only on just the must be done to define the result of a momentum
+values of x; at the particular times t;, x;=x(t;). measurement,             for example. This is not a real
+We might call C the probability amplitude func- limitation, however, because in principle the
+tional of paths x(t).                                     measurement of momentum of one particle can
+   We may summarize these           ideas   in  our first be performed in terms of position measurements
+postulate:                                                of other particles, e.g. , meter indicators. Thus,
+   I. If an ideal measurement is performed to an analysis of such an experiment will determine
+determine tohether a particle has a path tysng in a what it is about the first particle which deter-
+region of space time, t-hen the probability that the      mines its momentum.
+result mill be affirmatitie is the absolute sctuare of a
+sum of comp/ex contributions, one from each path            4. THE CALCULATION OF THE PROBABILITY
+                                                                            AMPLITUDE FOR A PATH
+in the region.
+   The statement of the postulate is incomplete.                  The first postulate prescribes the type of
+The meaning of a sum of terms one for "each"                   mathematical framework required by quantum
+path is ambiguous. The precise meaning given                   mechanics for the calculation of probabilities.
+in Eq. (9) is this: A path is first defined only by            The second postulate gives a particular content
+the positions x; through which it goes at a                    to this framework by prescribing how to compute
+sequence of equally spaced times,          "
+                                          t, =t, &+s.          the important quantity C for each path:
+Then all values of  the coordinates  within   R have              II. The paths contribute equally in magnitude,
+an equal weight. The actual magnitude of the                   but the phase of their contribution is the classical
+weight depends upon e and can be so chosen                     action (in units of 5); i e , the ti.m. e integral of the
+that the probability of an event which is certain              Lagrangian taken along the path.
+   ~oThere are very interesting mathematical      problems
+                                                                                                             j
+                                                               That is to say, the contribution 4 t x(t) from a
+involved in the attempt to avoid the subdivision and           given path x(t) is proportional to exp(i/h) Sgx(t) $,
+limiting processes. Some sort of complex measure is being
+associated with the space of functions x(t). Finite results                               j
+                                                               where the action SLx(t) = J'L(x(t), x(t))dt is the
+                                                                                                                 I
+can be obtained under unexpected circumstances because         time integral of the classical Lagrangian          (x, x)
+the measure is not positive everywhere, but the contribu-      taken along the path in question. The Lagrangian,
+tions from most of the paths largely cancel out. These
+curious mathematical problems are sidestepped by the sub-      which may be an explicit function of the time,
+division process. However, one feels as Cavalieri must         is a function of position and velocity. If we
+have felt calculating the volume of a pyramid before the
+inven tion of calculus.                                        suppose it to be a quadratic function of the
+                                         R. P. FEYN MAN
+velocities, we can show the mathematical equiva-         Combining     the two postulates        and using Eq.
+lence of the postulates here and the more usual        (10), we find
+formulation of quantum mechanics.
+   To interpret the first postulate it was necessary
+                                                       y(R) =Lim
+to define a path by giving only the succession of
+points x; through which the path passes at
+                                        f
+successive times t;. To compute S= L(x, x)dt
+we need to know the path at all points, not just
+                                                           Xexp —
+                                                                  z
+                                                                    g S(x,~i, x;)
+                                                                  IE'
+                                                                                       dx.+y dx;
+                                                                                         2        A
+                                                                                                          (12)
+at x, . We shall assume that the function x(t) in
+the interval between t; and t;+~ is the path fol-      where we have let the normalization factor be
+lowed by a classical particle, with the Lagrangian     split into a factor 1/A (whose exact value we
+I,  which starting from x; at t; reaches x;+~ at       shall presently determine) for each instant of
+                                                       time. The integration is just over those values
+t;+~. This assumption is required to interpret the
+second postulate for discontinuous paths. The          x;, x;+~, . which lie in the region R. This
+quantity 4 (      x, , x,+i, . ) can be normalized     equation, the definition (11) of S(x;+i, x;), and
+(for  various e) if desired, so that the probability   the physical interpretation   of &p(R) ~' as the
+                                                                                             ~
+
+
+
+
+of an event which is certain is normalized to          probability that the particle will be found in R,
+          —
+unity as e &0.                                         complete our formulation of quantum mechanics.
+   There is no difficulty in carrying out the action
+integral because of the sudden changes of velocity         5. DEFINITION OF THE WAVE FUNCTION
+encountered at the times t; as long as L, does not         We now proceed to show the equivalence of
+depend upon any higher time derivatives of the         these postulates to the ordinary formulation of
+position than the first. Furthermore, unless I. is     quantum mechanics. This we do in two steps.
+restricted in this way the end points are not          We show in this section how the wave function
+sufficient to define the classical path. Since the     may be defined from the new point of view. In
+classical path is the one which makes the action       the next section we shall show that this func-
+a minimum, we can write                                tion satisfies Schroedinger's        differential wave
+                                                       equation.
+                S=Q S(x,+i, x;),                (10)       We shall see that it is the possibility, (10), of
+                                                       expressing S as a sum, and hence 4 as a product,
+where
+                                                       of contributions from successive sections of the
+     S(x,~i, x,) = Min.                                path, which leads to the possibility of defining
+                                                       a quantity having the properties of a wave
+                                                       function.
+Written in this way, the only appeal to classical          To make this clear, let us imagine that we
+mechanics is to supply us wi&h a Lagrangian            choose a particular time t and divide the region R
+function. Indeed, one could consider postulate         in Eq. (12) into pieces, future and past relative
+two as simply saying, "C is the exponential of i       to t. We imagine that R can be split into: (a) a
+times the integral of a real function of x(t) and      region R', restricted in any way in space, but
+its first time derivative. " Then the classical        lying entirely earlier in time than some t', such
+equations of motion might be derived latei as          that t'(t;   (b) a region R" arbitrarily restricted
+the limit for large dimensions. The function of x      in space but lying entirely later in time than t",
+and  i  then could be shown to be the classical        such that  t")    t; (c) the region between t' and t"
+Lagrangian within a constant factor.                   in which all the values of x coordinates are un-
+   Actually, the sum in (10), even for finite e, is    restricted, i.e. , all of space-time between t' and t".
+infinite and hence meaningless (because of the         The region (c) is not absolutely necessary. It can
+infinite extent of time). This reflects a further      be taken as narrow in time as desired. However,
+incompleteness of the postulates. We shall have        it is convenient in letting us consider varying t a
+to restrict ourselves to a finite, but arbitrarily     little. without having to redefine R' and R".
+long, time interval.                                   Then &p(R', R") ~' is the probability that the
+                                                              ~
+                    NON —RELATIVISTIC               QUANTUM             MECHANICS
+path occupies R' and R". Because R' is entirely        where
+previous to R", considering the time t as the
+present, we can express this as the probability        1t(xi„ t) =Lim
+that the path had been in region R' and will be                   e — e Jg,
+in region R". If we divide by a factor, the proba-                    g—1                    dxII,
+bility that the path is in R', to renormalize the           X exp — Q S(x,+i, x, )                         (15)
+probability we find: y(R', R") ' is the (relative)
+                                  ~
+                                                                  k~- —~                       A
+probability that if the system were in region R'      and
+it will be found later in R".                                                        Z
+
+   This is, of course, the important quantity in       y*(xi„ t) =Lim            exp —Q S(x,+i, x~)
+                                                                         dg. r       $ i=a
+predicting the results of many experiments. We
+prepare the system in a certain way (e.g. , it was                                       1 dXyc+1 dXyc+2
+in region R') and then measure some other                                                                  (16)
+                                                                                         A     A     A
+property (e.g. , will it be found in region R"?).
+What does (12) say about computing this                  The symbol R' is placed on the integral for It
+quantity, or rather the quantity p(R', R") of         to indicate that the coordinates are integrated
+which it is the square)                               over the region R', and, for t; between t' and t,
+   Let us suppose in Eq. (12) that the time t         over all space. In like manner, the integral for x*
+corresponds to one particular point k of the sub-     is over R" and over all space for those coordinates
+division of time into steps e, i.e. , assume t=tI„,   corresponding to times between t and t". The
+the index k, of course, depending upon the            asterisl- on x* denotes complex conjugate, as it
+subdivision e. Then, the exponential being the        will be found more convenient to define (16) as
+exponential of a sum may be split into a product      the complex conjugate of some quantity, x.
+of two factors                                           The quantity P depends only upon the region
+                                                      R' previous to 5, and is completely defined if
+      $00                                             that region is known. It does not depend, in
+exp —Q S(x;~i, x;)                                    any way, upon what will be done to the system
+      $ i=7'
+                                                      after time I,. This latter information is contained
+                            Ai —1                     in x. Thus, with P and x we have separated the
+                       exp — P S(x,+„x,) . (13) past history from the future experiences of the
+                                                      system. This permits us to speak of the relation
+                                                      of past and future in the conventional manner.
+   The first factor contains only coordinates with Thus, if a particle has been in a
+                                                                                           region of space-
+index k or higher, while the second contains only     time R' it may at time t be said to be in a certain
+coordinates with index k or lower. This split is condition, or state, determined
+                                                                                          only by its past
+possible because of Eq. ('10), which results essen-   and described by the so-called wave function
+tially from the fact that the Lagrangian is a P(x, t). This function contains all that is needed
+function only of positions and velocities. First, to predict future probabilities. For, suppose, in
+the integration on all variables x; for i&k can another situation, the region R' were different,
+be performed on the first factor resulting in a say r', and possibly the Lagrangian for times
+function of x~ (times the second factor). Next,       before t were also altered. But, nevertheless,
+the integration on all variables x; for i &k can suppose the quantity from Eq. (15) turned out
+be performed on the second factor also, giving a to be the same. Then, according to (14) the
+function of xj, . Finally, the integration on xl, can probability of ending in any region R" is the
+be performed. That is, y(R', R") can be written       same for R' as for r'. Therefore, future measure-
+as the integral over xI, of the product of two ments will not distinguish whether the system
+factors. We will call these x*(xi„ t) and P(xi„ t):   had occupied R' or r'. Thus, the wave function
+                                                      1t(x, t) is sufficient to define those attributes
+             q(R', R") = x*(x, t)P(x, t)dx,           which are left from past history which determine
+                                                      future behavior.
+                                         R. P. FEYN MAN
+   Likewise, the function x*(x, t) characterizes        we were to compute     f at the next instant of time:
+the experience, or, let us say, experiment to
+                                                                                     a
+which the system is to be subjected. If a different                              z
+                                                        P(x«+i, t+«) =        exp — Q        S(x;+„x;)
+region, r" and different Lagrangian after t, were                        R&
+
+to give the same x*(x, t) via Eq. (16), as does
+region R", then no matter what the preparation,                                              dxIt, dxjg   ]
+                                                                                         X                    ~
+                                                                                                                      (15')
+P, Eq. (14) says that the chance of finding the
+system in R" is always the same as finding it
+in r". The two "experiments" R" and r" are              This is similar to (15) except for the integration
+equivalent, as they yield the same results. We          over the additional variable xl, and the extra
+shall say loosely that these experiments are to         term in the sum in the exponent. This term
+determine with what probability the system is           means that the integral of (15') is the same
+in state X. Actually, this terminology is poor.         as the integral of (15) except for the factor
+The system is really in state   f. The reason we        (1/A) exp(i/Ii) S(xi~i, xi). Since this does not
+can associate a state with an experiment is, of         contain any of the variables x, for i less than k,
+course, that for an ideal experiment there turns        all of the integrations on dx; up to dxl, y can be
+out to be a unique state (whose wave function is        performed with this factor left out. However,
+x(x, t)) for which the experiment succeeds with         the result of these integrations is by (15) simply
+certainty.                                              P(xi, t). Hence, we find from (15') the relation
+   Thus, we can say: the probability that a
+                f
+system in state will be found by an experiment          P(xi+i, t+ «)
+whose characteristic state is x (or, more loosely,
+the chance that a system in state P will appear                          z
+                                                                    exp —S(x~+i, xi) P(xp, t)dxk/A.                   (18)
+to be in x) is
+
+                                                        This relation giving the development of with              f
+                                                        time will be shown, for simple examples, with
+                                                        suitable choice of A, to be equivalent             to
+   These results agree, of course, with the prin-       Schroedinger's equation. Actually, Eq. (18) is not
+ciples of ordinary quantum mechanics. They are          exact, but is only true in the limit &~0 and we
+a consequence of the fact that the Lagrangian           shall derive the Schroedinger equation by assum-
+is a function of position, velocity, and time only.     ing (18) is valid to first order in «. The Eq. (18)
+                                                        need only be true for small e to the first order in &.
+            6. THE WAVE EQUATION                        For if we consider the factors in (15) which carry
+   To complete the proof of the equivalence with        us over a finite interval of time, 1, the number
+the ordinary formulation we shall have to show          of factors is T/«. If an error of order «' is made in
+that the wave function defined in the previous sec-     each, the resulting error will not accumulate
+tion by Eq. (15) actually satisfies the Schroedinger    beyond the order «'(T/«) or T«, which vanishes
+wave equation. Actually, we shall only succeed          in the limit.
+in doing this when the Lagrangian I. in (11) is a          We shall illustrate the relation of (18) to
+quadratic, but perhaps inhomogeneous, form in           Schroedinger's equation by applying it to the
+the velocities x(t). This is not a limitation, how-     simple case of a particle moving in one dimension
+ever, as it includes all the cases for which the        in a potential V(x). Before we do this, however,
+Schroedinger equation has been verified by ex-          we would like to discuss some approximations to
+periment.                                               the value S(x,+i, x;) given in (11) which will be
+   The wave equation describes the development          sufficient for expression (18).
+of the wave function with time. We may expect              The expression defined in (11) for S(x;+i, x;) is
+to approach it by noting that, for finite «, Eq. (15)   difficult to calculate exactly for arbitrary e from
+permits a simple recursive relation to be de-           classical mechanics. Actually, it is only necessary
+veloped. Consider the appearance of Eq. (15) if         that an approximate expression for S(x;+i, x,) be
+                              NON —RELATIVISTIC                                               QUANTUM            MECHANICS
+
+used in (18), provided the error of the approxi-                                                  For this example, then, Eq. (18) becomes
+mation be of an order smaller than the first in e.
+We limit ourselves to the case that the Lagrangian
+                                                                                                                               z'e        zrz     (xs+t —xi) '
+is a quadratic, but perhaps inhomogeneous, form
+                                                                                               l//(xsyt,   I+ e) = ~ exp
+                                                                                                                                  a
+in the velocities x(t). As we shall see later, the
+paths which are important are those for which                                                                        —V(xs+t)                     $(xs, t)dxs/A.      (23)
+x;+~ — x, is of order el. Under these circumstances,
+it is sufficient to calculate the integral in (11)
+over the classical path taken by a free particle.                                        " Let us call xt~t —x and xs+t —xs= $ so that
+   In Cartesian coordinates" the path of a free                                                xs=x —f T.hen (23) becomes
+particle is a straight line so the integral of (11)                                                                     zizz)'
+can be taken along a straight line. Under these                                                P(x, I+e) =        exp
+circumstances it is suf6ciently accurate to replace                                                                     e ~ 25
+the integral by the trapezoidal rule                                                                                              ze V(x)—            .          dP
+                                                                                                                                                    P(x —&, t)           .    '
+                                                                                                                    ' exp                                             (—24)
+               e       (X;+i —X,.                                                                                                        IE                      A
+5(x,+t, x,) = I.   (
+                                          —
+                                          —,x,+i               (
+               2                                                                                  The integral on         will converge if P(x, t)
+                                                                                                                              g
+                                                                                               falls off sufficiently   for large x (certainly if
+                                                       (X~+i             X'
+                                                                                       (Iq)    J'P*(x)P(x)dx= 1). In the integration on g, since
+                                               2       E                                       e is very small, the exponential of zzzzP/2he oscil-
+                                                                                               lates extremely rapidly except in the region
+or, if it proves more convenient,                                                              about )=0 (P of order (Ae/zzz)&). Since the func-
+                                                                                               tion P(x —g, t) is a relatively smooth function
+                                      (x;+i —x, x,+t+x, )
+        S(x,+t, x;) = eL~
+                                      E            e
+                                                       —,               2
+                                                                                  (.   (20)
+                                                                                               of g (since e may be taken as small as desired),
+                                                                                               the region where the exponential oscillates rapidly
+                                                                                               will contribute very little because of the almost
+                                                                                               complete cancelation of positive and negative
+These are not valid in a general coordinate
+                                                                                               contributions. Since only small $ are efFective,
+system, e.g. , spherical. An even simpler approxi-
+mation may be. used if, in addition, there is no
+                                                                                               f(x g, I) may—be expanded as a Taylor series.
+                                                                                               Hence,
+                                                                                                                    ze V(x)—
+vector potential or other terms linear in the
+velocity (see page 376):                                                                       P(x, t+e) =exp~
+                                                                                                                    (       q
+
+                                                                                                                                              )
+                                          (x,+i —x;
+           5(x;+t, x,) = sL~                                       I   xr+1            (21)                          (zzzz)')
+                                                                                                                                                      "8$(x, t)
+                                                                                                                                                     —,
+                                                                                                           X) exp~ 42ke)             )   P(x, t)
+                                                                                                                                                           ax
+   Thus, for the simple example of a particle of                                                                          P O'P(x, I)
+mass zzz moving in one dimension under a poten-                                                                                                            dg/A.      (25)
+                                                                                                                          2              Bx
+tial V(x), we can set                                                                          Now
+
+                       zzze       (x,+i —x, p 2 —                                                     exp(imp'/2fis)dg        = (27rhei/m) &,
+      S(x,+t, x;) =                                                    e V(x,   ~t). (22)
+                        2
+                              ~
+
+                                  I
+                                           e           )   ~
+
+
+
+
+  "  It is assumed that the "forces" enter through a scalar                                           exp(imP/2IIs) )d) = 0,                                          (26)
+and vector potential and not in terms involving the square
+of the velocity. More generally, what is meant by a free
+particle is one for which the Lagrangian is altered by
+omission of the terms linear in, and those independent of,                                            exp (imP'/2IIe) P'd $ = (IIei/zrz) (2zrksi/m)~,
+  "
+the velocities.
+     More generally, coordinates for which the terms
+quadratic in the velocity in L(i, x) appear with constant
+coefficients.                                                                                  while the integral        containing                 P is zero, for like
+376                                                                R. P. FEYNMAN
+the one with g it possesses an odd integrand,                                               This example shows that most of the contribu-
+and the ones with P are of at least the order e                                          tion to P(xi+i, t+s) comes from values of xs in
+smaller than the ones kept here. If we expand          "                                 P(x&, t) which are quite close to x&+i (distant of
+the left-hand side to first order in t (25) becomes    e
+                                                                                         order s') so that the integral equation (23) can, in
+                                                                                         the limit, be replaced by a differential equation.
+            r)lf (x, t)
+                                                                                         The "velocities,     "  (xs~i — xs)/e which are im-
+P(x, I)+e
+                                                                                         portant are very high, being of order (k/me)'*
+                                                                                         which diverges as a~0. The paths involved are,
+                             t'e V—
+             =exp(
+                                  (x)      ) (2m. ftei/m)'*                              therefore, continuous but possess no derivative.
+                                                       A                                 They are of a type familiar from study of
+                                                                                         Brownian motion.
+               &&   lf(x, &)+              —
+                                    hei i)iP(x, I)
+                                                  —
+                                                           +                      (»)       It is these large velocities which make it
+                                                                                         so necessary to be careful in approximating
+                                   2 SS           Bx
+                                                                                                                          "
+                                                                                         S(xt,+i, xi) from Eq. (11). To replace V(xs~i)
+ln order that both sides may agree to sero order                                         by V(x&) would, of course, change the exponent
+in e, we must set                                                                        in (18) by ieL V(x&) —U(x&+i) j/5 which is of order
+                          A = (2s-hei/m)i.                                        (28)   s(xt, +i —xt, ), and thus lead to unimportant     terms
+                                                                                         of higher order than e on the right-hand side
+Then expanding the exponential containing                                        V(x),   of (29). It is for this reason that (20) and (21) are
+we get
+                                                                                         equally satisfactory approximations to S(x,'+i x,)
+                                                                                         when there is no vector potential. A term, linear
+                                                                                         in velocity, however,         arising from a vector
+                                       (
+                               XI S(', t)+             —Bx']
+                                                       Items'   ri"-P)
+                                                                             ~    (29)
+                                                                                         potential, as Amdt must be handled more care-
+                                                                                         fully. Here a term in S(x&+i, x&) such as A(xsq i)
+                                                                                          )&(xi+i —  xs) differs from A(xt, )(xi+i —
+                                                                         I
+                                                       2nt                                                                           xt, ) by a
+                                                                                         term of order (xt, +i —     xs)', and, therefore, of
+Canceling f(x, t) from both sides, and com-
+                                                                                         order e. Such a term would lead to a change in
+paring terms to first order in ~ and multiplying
+by —  )t/i one obtains
+                                                                                         the resulting wave equation. For this reason the
+                                                                                         approximation (21) is not a sufficiently accurate
+               Itr)&        1 f'5 8
+                               I
+                                   —.
+                                        —)'4+ V(x)4,
+                                              (                                   (30)
+                                                                                         approximation to (11) and one like (20), (or (19)
+                                                                                         from which (20) differs by terms of order higher
+               s at        2m&a'        ax)
+                                                                                         than e) must be used. If A represents the vector
+which is Schroedinger's equation for the problem                                         potential and p= (5/f)V, the momentum oper-
+in question.                                                                             ator, then (20) gives, in the Hamiltonian operator,
+   The equation for x* can be developed in the                                           a term (1/2m) (p —(e/c) A) (p —(e/c) A), while
+same way, but adding a factor decreases the time                                         (21) gives (I/2nz)(p y —(2e/c)A p+(e'/c')A A).
+by one step, i.e. , x* satisfies an equation like (30)                                   These two expressions dier by (I'te/2imc)V A
+but with the sign of the time reversed. By taking
+complex conjugates we can conclude that                                                  is, there would be no state into which a system may be put
+satisfies the same equation as P, i.e. , an experi-                                      for which a particular experiment gives certainty for a
+                                                                                         result. The class of functions g is not identical to the class
+ment can be defined by the particular state x to
+which it corresponds.              "                                                     of available states P. This would result if, for example,
+                                                                                         x satisfied a different equation than p.
+                                                                                            "Equation (18) is actually exact when (11) is used for
+                                                                                         S(x;+z, x;) for arbitrary e for cases in which the potential
+    ~ Really, these integrals are oscillatory and not defined,                           does not involve x to higher powers than the second
+but they may be defined by using a convergence factor.                                   (e.g. , free particle, harmonic oscillator). It is necessary,
+Such a factor is automatically provided by it(x —g, t) in                                however, to use a more accurate value of A. One can
+(24). If a more formal procedure is desired replace 5 by                                 define A in this way. Assume classical particles with k
+h(1 —ib), for example, where 8 is a small positive number,                               degrees of freedom start from the point x;, t; with uniform
+and then let 8~0.                                                                        density in momentum space. Write the number of particles
+      Dr. Hartland Snyder has pointed out to me, in private                              having a given component of momentum in range dp as
+conversation, the very interesting possibility that there                                dp/pp with p0 constant. Then A = (2xki/p0)~~2p &, where p
+may be a generalization of quantum mechanics in which the                                is the density in k dimensional coordinate space x, +~ of
+states measured by experiment cannot be prepared; that                                   these particles at time t;+I.
+                       NON —RELATIVISTI C QUANTUM                            MECHANICS                              377
+
+  which may not be zero. The question is still                describe what can be described by non-relativistic
+  more important in the coefficient of terms which            quantum mechanics, neglecting spin.
+  are quadratic in the velocities. In these terms
+  (19) and (20) are not sufticiently accurate repre-             '7. DISCUSSION     OF THE WAVE EQUATION
+  sentations of (11) in general. It is when the                               The Classical Limit
+  coefficients are constant that (19) or (20) can be
+  substituted for (11). If an expression such as                 This completes the demonstration of the equiv-
+  (19) is used, say for spherical coordinates, when           alence of the new and old formulations. We
+  it is not a valid approximation to (11), one                should like to include in this section a few re-
+  obtains a Schroedinger equation in which the                marks about the important equation (18).
+  Hamiltonian operator has some of the momentum                  This equation gives the development of the
+  operators and coordinates in the wrong order.               wave function during a small time interval. It is
+  Equation (11) then resolves the ambiguity in the            easily interpreted physically as the expression of
+  usual rule to replace p and g by the non-com-               Huygens' principle for matter waves. In geo-
+  muting quantities (A/i) (8/Bq) and g in the classi-         metrical optics the rays in an inhomogeneous
+  cal Hamiltonian II(p, g).                                   medium satisfy Fermat's principle of least time.
+      It is clear that the statement (11) is inde-            We may state Huygens' principle in wave optics
+  pendent of the coordinate system. Therefore, to             in this way: If the amplitude of the wave is
+  find the differential wave equation it gives in             known on a given surface, the amplitude at a
+  any coordinate system, the easiest procedure is             near by point can be considered as a sum of con-
+  first to find the equations in Cartesian coordinates        tributions from all points of the surface. Each
+  and then to. transform the coordinate system to             contribution is delayed in phase by an amount
+  the one desired. It su%ces, therefore, to show the          proportional to the time it mould take the light to
+  relation of the postulates and Schroedinger's               get from the surface to the point along the ray of
+  equation in rectangular coordinates.                        least time of geometrical optics. We can consider
+      The derivation given here for one dimension             (22) in an analogous manner starting with
+  can be extended directly to the case of three-              Hamilton's     first principle of least action for
+  dimensional Cartesian coordinates for any num-              classical or "geometrical" mechanics. If the
+  ber, E, of particles interacting through potentials         amplitude of the wave P is known on a given
+  with one another, and in a magnetic field,                  "surface, " in particular the "surface" consisting
+  described by a vector potential. The terms in               of all x at time t, its value at a particular nearby
+  the vector potential require completing the square          point at time t+ e, is a. sum of contributions from
+   in the exponent in the usual way for Gaussian              all points of the surface at t. Each contribution is
+   integrals. The variable x must be replaced by              delayed in phase by an amount proportional to
+  the set x&'& to x&'~~ where x&" x&" x&'& are the            the action it would require to get from the surface
+  coordinates of the first particle of mass m~, x&4',         to the point along the path of least action of
+  x~", x~" of the second of mass m2, etc. The
+                                               dx&'x& and
+                                                              classical mechanics.   "
+   symbol dx is replaced by dx&'&dx&'&                            Actually Huygens' principle is not correct in
+  the integration over dx is replaced by a 3E-fold            optics. It is replaced by KirchoS's modification
+   integral. The constant A has, in this case, the            which requires that both the amplitude and its
+  value A = (2xkei/e~)'(2~5ei/m2):       . . (2xfiei/mx) &.
+                                                              derivative must be known on the adjacent sur-
+   The Lagrangian is the classical Lagrangian for             face. This is a consequence of the fact that the
+   the same problem, and the Schi oedinger equation           wave equation in optics is second order in the
+'
+   resulting will be that which corresponds to                time. The wave equation of quantum mechanics
+   the classical Hamiltonian,      derived from this
+                                                              is first order in the time; therefore, Huygens'
+   Lagrangian. The equations in any other coordi-
+                                                               principle is correct for matter waves, action re-
+   nate system may be obtained by transformation.
+                                                               placing time.
+   Since this includes all cases for which Schroed-
+   inger's equation has been checked with experi-               "See in this connection the very interesting   remarks of
+   ment, we may say our postulates are able to                Schroedinger, Ann. d. Physik 79, 489 (1926).
+                                                    R. P. FEYNMAN
+    The equation can also be compared mathe-                        First we note that the wave function at x" at
+ matically to quantities appearing in the usual                  time t" can be obtained from that at x' at time
+ formulations. In Schroedinger's method the de-                  t' by
+ velopment of the wave function with time is
+ given by                                                        lp(x, t ) =Lllll
+                          58$
+                                  Ht I                   (31)
+                                                                               Xexp —Q S(x,+i, x.;)
+                                                                                        @'=0                 J
+ which has the solution         (for any     e   if H is time
+ independent)                                                                                     dxo dxz         dx~
+                                                                                     Xf(x', t')             ...         ,   (35)
+         P(x, t+e) =exp( —i'/h)g(x, t).
+                                                                                                  A   A
+                                                         (32)
+Therefore, Eq. (18} expresses the operator                       where we put xo—   = x' and x;=—x" where           —]'
+                                                                                                                    je=]"
+                                                                 (between the times t' and t" we assume no re-
+exp( — i'/h) by an approximate integral oper-
+ator for small e.                                                striction is being put on the region of integration) .
+   From the point of view of Heisenberg one con-                This can be seen either by repeated applications
+siders the position at time I, for example, as an               of (18) or directly from Eq. (15). Now we ask, as
+                                                                h—   +0 what values of the intermediate coordinates
+operator x. The position x' at a later time t+ e can
+be expressed in terms of that at time t by the                  x; contribute most strongly to the integral? These
+                                                                will be the values most likely to be found by ex-
+operator equation
+                                                                periment and therefore will determine, in the
+          x'       e=xp(ieH/k) xexp       (—
+                                           i eH/0) .     (33)   limit, the classical path. If k is very small, the
+                                                                exponent will be a very rapidly varying function
+The transformation     theory of Dirac allows us to             of any of its variables x;. As x; varies, the positive
+consider the wave function at time t+ e, P(x', t+ e),           and negative contributions         of the exponent
+as representing a state in a representation in                  nearly cancel. The region at which x; contributes
+which x' is diagonal, while P(x, t) represents the              most strongly is that at which the phase of the
+same state in a representation       in which x is              exponent varies least rapidly with x; (method of
+diagonal. They are, therefore, related through the              stationary phase). Call the sum in the ex-
+transformation    function (x' x), which relates
+                                      ~
+                                                                ponent S;
+these representations:
+                                                                                    S= P S(x;+„x,).                         (36)
+                                                                                       i=0
+
+                                                                Then the classical orbit passes, approximately,
+Therefore, the content of Eq. (18) is to show that              through those points x; at which the rate of
+for small ~ we can set                                          change of S with x; is small, or in the limit of
+         (x' x), = (1/A) exp(iS(x', x)/Ii)
+               ~
+                                                        (34)    small 5, zero, i.e. , the classical orbit passes
+                                                                through the points at which BS/Bx;=0 for all x, .
+with S(x', x) defined as in (11).                               Taking the limit &~0, (36) becomes in view
+   The close analogy between (x'~x), and the                    of (11)
+quantity exp(iS(x', x)/Pi) has been pointed out on
+several occasions by Dirac. ' In fact, we now see
+that to sufficient approximations the two quanti-                                        1.(x(t), x(t))dt.
+ties may be taken to be proportional to each
+other. Dirac's remarks were the starting point of               Ke see then that the classical path is that for
+the present development. The points he makes                    which the integral (37) suffers no first-order
+concerning the passage to the classical limit k —+0             change on varying the path. This is Hamilton's
+are very beautiful, and I may perhaps be excused                principle and leads directly to the Lagrangian
+for brieRy reviewing them here.                                 equations of motion.
+                     NON —RELAY I V ISTI C gUAN rUM                        MECHAN1CS
+              8. OPERATOR ALGEBRA                        we discuss how it changes with changes in the
+                 Matrix E1ements                         preparation R' or the experiment R".
+                                                            The state at time t' is defined completely by the
+    Given the wave function and Schroedinger's           preparation R'. It can be specified by a wave
+equation, of course all of the machinery of              function P(x', t') obtained as in (15), but con-
+operator or matrix algebra can be developed. It          taining only integrals up to the time t . Likewise,
+ is, however, rather interesting to express these        the state characteristic of the experiment (region
+concepts in a somewhat diferent language more            R") can be defined by a function x(x", t") ob-
+closely related to that used in stating the postu-       tained from (16) with integrals only beyond t".
+lates. Little will be gained by this in elucidating      The wave function P(x", t") a.t time t" can, of
+operator algebra. In fact, the results are simply a      course, also be gotten by appropriate use of (15).
+translation of simple operator equations into a          It can also be gotten from P(x', t') by (35). Ac-
+somewhat more cumbersome notation. On the                cording to (17) with t" used instead of t, the
+other hand, the new notation and point of view
+are very useful in certain applications described
+                                                         probability of being found in x if prepared in is           f
+                                                         the square of what we shall call the transition
+in the introduction. Furthermore, the form of the        amplitude J'x*(x", t")P(x", t")dx" We .wish to
+equations permits natural extension to a wider           express this in terms of x at t" and P at t'. This we
+class of operators than is usually considered            can do with the aid of (35). Thus, the chance that
+ (e.g. , ones involving quantities referring to two or   a system prepared in state fi at time t' will be
+more different times). If any generalization to a        found after t" to be in a state p& is the square of
+wider class of action functionals is possible, the       the transition amplitude
+formulae to be developed will play an important
+role.                                                                                 .'
+                                                         (x,"l1lp, )B=Lim                   X*(x", t")
+
+
+                                                                                                  '—
+    We discuss these points in the next three
+sections. This section is concerned mainly with
+definitions. , We shall define a quantity which we                                          dxp   dx&
+call a transition element between two states. It                     &(exp(i5/A)P(x', t')                     dx;,   (38)
+                                                                                                   A
+is essentially a matrix element. But instead of
+being the matrix element between a state P and           where we have used the abbreviation (36).
+another x corresponding to the same time, these             In the language of ordinary quantum me-
+two states will refer to different times. In the         chanics if the Hamiltonian,       H, is constant,
+following section a fundamental relation between         P(x, t") = expl — i(t" —t')H/h]f(x, t') so that (38)
+transition elements will be developed from which         is the matrix element of expL —   i(t" —t')H/hj be-
+the usual commutation rules between coordinate           tween states xi and        .f,
+and momentum           may be deduced. The same             If I' is any function of the coordinates x; for
+relation also yields Newton's equation of motion         t'&t;&t", we shall define the transition element
+in matrix form. Finally, in Section 10 we discuss        of F between the states P at t' and x at t" for the
+the relation of the Hamiltonian to the operation                        = x;, x'=xo):
+                                                         action 5 as (x"—
+of displacement in time.
+    We begin by defining a transition element in
+terms of the probability of transition from one               F P&')s —Lim
+                                                                 I
+                                                                                 ~
+state to another. More precisely, suppose we have
+a situation similar to that described in deriving                        yx*(x", t") F(xo, xi      x.)
+(17).The region R consists of a region R' previous
+to t', all space between t' and t" and the region R"          z j—1                     dxp        dx    &'
+
+
+                                                          exp — S(x.;+i, x.;) P(x', t')                       —dxi. (39)
+after t". We shall study the probability that a               g i=p
+                                                                     P
+system in region R' is later found in region R".
+This is given by (17). We shall discuss in this          In the limit e —+0, F is a functional of the path x(t).
+section how it changes with changes in the form            We shall see presently why such quantities are
+of the Lagrangian between t' and t". In Section 10       important. It will be easier to understand if we
+                                                  R. P. FEY' MAN
+stop for a moment to find out what the quantities             restricted class because the action must remain a
+correspond to in conventional notation. Suppose               quadratic function of velocities. From one ob-
+Ii is simply x~ where k corresponds to some time              servable functional others may be derived, for
+t=te. Then on the right-hand side of (39) the                 example, by
+integrals from xo to xI, 1 may be performed to
+produce p(x)„ t) or expL —  t'(t —t') H/k)p t. . In like      (x(" J'I g«()s
+                                                                   I
+
+
+
+
+                                          j
+manner the integrals on x, for &~ i & k give
+                                                                               x, " F exp —Q U(x;, t;) P;
+                                                                                          26
+x*(x)„ t) or Iexpl —«'(t" —t)H/h)x(" I*. Thus, the                                                                       (42)
+transition element of xA, ,                                                                                         s
+                                                              which is obtained from (39).
+(xi-IFlpt)s                                                      Incidentally,  (41) leads directly to a.n im-
+                                                              portant perturbation formula. If the effect of U
+            „ee—((l«)H( &"—&)~e—((I«)H(& —&')P, de            is small the exponential can be expanded to first
+                                                              order in U and we find
+
+                                                       (40)   (x -Illa'   )'=(x -Illa' ).
+is the matrix element of x at time t =tj, between                                  +—(x(-I 2 «ff(&' «) I4i)
+                                                                                               'll
+                                                                                                                         (43)
+the state which would develop at time t from P,                                                      I
+
+
+
+at t' and the state which will develop from time t            Of particular importance is the case that x& is a
+to x~ at t". It is, therefore, the matrix element
+      ~
+                                                              state in which P& would not be found at all were
+of x(t) between these states.                                 it not for the disturbance, U (i.e. , (xt" & lif()s   I
+
+
+   Likewise, according to (39) with j'=x),+i, the              =0). Then
+transition element of xI,+1 is the matrix element of
+x(t+ «). The transition element of F = (xI+t —x&)/«                       —
+                                                                          1
+                                                                            l(x("I 2 «U(~', t~) Ikey)sl'                 (44)
+is the matrix element of (x(t+«) —       x(t))/«or of                     A2
+i(Hx —   xH)/h, as is easily shown from (40). We
+can call this the matrix element of velocity x(t).            is the probability of transition as induced to first
+   Suppose we consider a second problem which                 order by the perturbation. In ordinary notation,
+differs from the first because, for example, the
+                                                              (x "IE «~(~;, t;)I4 )8
+potential is augmented by a small amount U(, xt).
+Then in the new problem the quantity replacing                                    —       &"—&)Ue —(fl)))H(& —&')P,
+5 is S'=5++;      «U(x;, t~). Substitution into (38)                      X „*e (fl«)H(                                 dg
+leads directly to
+                                                              so that (44) reduces to the usual expression" for
+(x(-I~lpt)s                                                   time dependent perturbations.
+
+                x" exp —i=1
+                         Z6
+                        2 &(~', «) 4          ~
+
+
+
+                                                   8
+                                                       (4~)                9. NEWTON'S EQUATIONS
+                                                                          The Commutation                Relation
+Thus, transition elements such as (39) are im-                   In this section we find that different func-
+portant insofar as Ji may arise in some way from              tionals may give identical results when taken
+a change 85 in an action expression. &Ve denote,              between any two states. This equivalence be-
+by observable functionals, those functionals I'               tween functionals is the statement of. operator
+which can be defined, (possibly indirectly) in                equations in the new language.
+terms of the changes which are produced by                       If Ii depends on the various coordinates, we
+possible changes in the action S. The condition               can, of course, define a new functional ()) /c)x(,
+that a functional be observable is somewhat
+similar to the condition that an operator be                    "P.  A. M. Dirac, The Principtes of Quantum Mechanics
+                                                              (The Clarendon Press, Oxford, 1935), second edition,
+Hermitian. The observable funrtionals are a                   Section 4'I, Eq. (20).
+                                    NON —RELATIVISTIC                                    QUANTUM               MECHANICS                                                             381
+
+by differentiating it with respect to one of its                                          potential, or force. Then (47) becomes
+variables,    say x/, (0 & k & j). If we calculate
+                                                                                            5 BF           (x/, ~i                      x—
+(y/" ~&F/Bxa~f/)e by (39) the integral on the
+right-hand side will contain 8F/Bx/, . The only
+                                                                                                      ~F —m(—                            /,
+
+
+                                                                                             2 BX)c
+other place tha, t the variable x/, appears is in S.                                                                                  — j)
+                                                                                                                                 XL         XA,.
+Thus, the integration on xj, can be performed                                                                                              —eV'(x, ) .                               (48)
+by parts. The integrated part vanishes (as-
+                                                                                                                                                        ~
+
+
+
+
+suming wave functions vanish at infinity) and we
+are left with the quantity          F(8/— Bx/, ) exp(iS/It)                               If Ii does not depend on the variable x~„-, this gives
+in the integral.        However,     (c//Bx~) exp(iS/&)
+                                                                                          Newton's equations of motion. For example, if                                                   I
+ = (i/It) (BS/Bx/, ) exp(iS/h), so the right side repre-                                  is constant, say unity, (48) just gives (dividing
+sents the transition element of —(i/It) F(BS/Bx/, ),                                      by e)
+i.e. ,
+                8F                        i
+                                    = —— X/" F
+                                                            BS
+                                                                                               0
+                                                                                                   s
+                                                                                                       ——(xi+i
+                                                                                                           m
+                                                                                                               i
+                                                                                                                    ——   —x/
+                                                                                                                                      —x/;
+                                                                                                                                                   —x/;-il
+                                                                                                                                                                   i
+                                                                                                                                                                       —V'(x, ).
+                         4/                                       It'/            (45)
+                    xa          8                           ~&k               S           Thus, the transition element of mass times accel-
+                                                                                          eration L(x/+i —  x/)/e —(» — x/, i)/ej/e between
+This very important relation shows that two                                               any two states is equal to the transition element
+di8'erent functionals may give the same result for                                        of force —V'(x/, ) between the same states. This
+the transition element between any two states.                                            is the matrix expression of Newton's law which
+We say they are equivalent and symbolize the                                              holds in quantum mechanics.
+relation by                                                                                  What happens if I' does depend upon xI, ? For
+                                                                                          example, let F = x/, . Then (48) gives, since
+                                              ~8 p BS                             (46)    BF/Bx/, =1,
+
+                                                                                                                     —
+                                                        7
+
+                                    $8xI,        Bxg,
+                                                                                                                                                                  . if
+the symbol               ~S emphasizing the fact that func-                                ——&-+x/, —m~ (xi;y],                   x/g
+                                                                                                                                        —     x/g           x/g
+                                                                                                                                                                         (
+                                                                                                                                                                             —eV'(x/, )
+                                                                                                                             e
+
+tionals equivalent under one action may not be
+                                                                                          or, neglecting terms of order e,
+equivalent under another. The quantities in (46)
+need not be observable. The equivalence is,                                                        (»+i            xa1       — (»                    x/~          il/—-
+nevertheless, true. Making use of (36) one can
+write
+                                                                                                                     )
+                                                                                                                         '
+                                                                                                                                        (           e             ] 'i
+                                                                                          In order to transfer an equation such as (49) into
+            B   F             BS(xi+i, xg)        clS(x]g, xi            i)               conventional notation, we shall have to discover
+                         p                                                        (47)
+         z Bxttt;   s               Bxg                      BXI/c                        what matrix corresponds to a quantity such as
+                                                                                          x/. x/, +i. It is clear from a study of (39) that if F is
+This equation is true to zero and first order in e                                        set equal to, say, f(x/, )g(x/, +&), the corresponding
+and has as consequences the commutation rela-                                             operator in (40) is
+tions of momentum and coordinate, as well as the
+                                                                                                                   '/Hg (x) e     ///   "i ~Hf (x) e
+Newtonian equations of motion in matrix form.
+   In the case of our simple one-dimensional             the matrix element being taken between the
+problem, S(x;+i, x;) is given by the expression          states x, and P/ . The operators corresponding~
+
+
+(15), so that                                            to functions of xI,+~ will appear to the left of the
+       BS(x/+i, x/, )/Bx/, =m(xi+i —    x,)/e,        —  operators   corresponding to functions of xj„ i.e. ,
+                                                        the order of terms in a matrix operator product
+and                                                      corresponds to an order in time of the corresponding
+  BS(x/„x/, i)/Bx/,           —
+                       +m(x/, —x/, i)/e —  eV'(x/, );   factors  in a functional. Thus, if the functional can
+                                                        and is written in such a way that in each term
+where we write V'(x) for the derivative of the          factors corresponding to later times appear to the
+382                                             R. P. FE YN MAN
+left of factors corresponding to earlier terms, the                the derivative of which gives an expression like
+corresponding     operator can immediately        be               (51). But the change in m changes the nor'maliza-
+written down if the order of the operators is kept                 tion constant 1/A corresponding         to dxl, as
+the same as in the functional.            "
+                                    Obviously, the                 well as the action. The constant is changed
+order of factors in a functional is of no conse-                   from (2mhei/m) '* to (2mkei/m(1+8)) l or by
+quence. The ordering just facilitates translation                  i28(2vrkei/m)  to first order in 8. The total eKect
+                                                                                  '*
+
+
+
+into conventional operator notation. To write                      of the change in mass in Eq. (38) to the first
+Eq. (49) in the way desired for easy translation                   order in 6 is
+would require the factors in the second term on
+the left to be reversed in order. We see, therefore,                     «~- 2i~~&~L(«+i —x«)/~7/&+2~I y~ &.
+                                                                              I
+
+
+
+
+that it corresponds to                                             Ke expect the change of order b lasting for a time
+                        px —
+                                                               '
+                            xp = h, /i                             e to be of order be. Hence, dividing by hei/5, we
+                                                                   can dehne the kinetic energy functional as
+where we have written p for the operator mx.
+   The relation between functionals and the                                K.E. =-,'mL(xI+i —xjt)/e]'+A/2&i.        (52)
+corresponding operators is defined above in terms
+of the order of the factors in time. It should be                  This is finite as e —+0 in view of (50). By making
+remarked that this rule must be especially care-                   use of an equation which results from substituting
+fully adhered to when quantities involving veloci-                 nz(x~+i — xl, )/e for F in (48) we can also show that
+ties or higher derivatives are involved. The cor-                  the expression (52) is equal (to order e) to
+rect functional to represent the operator (x)' is
+actually (xI+i — xI.)/e. (xg — xI. i)/e rather than
+                                                                                       /xk+i —xi, l (xk   xi   i1—- (53)
+       —
+L(xi+i xi)/ej'. The latter quantity diverges as                                             E
+
+1/e as a~0. This may be seen by replacing the
+second term in (49) by its value xi, +i m(xi+i —xq) /e             That is, the easiest way to produce observable
+calculated an instant e later in time. This does                   functionals involving powers of the velocities is
+not change the equation to zero order in e. We                     to replace these powers by a product of velocities,
+then obtain (dividing by e)                                        each factor of which is taken at a slightly different
+                                                                   time.
+                  (xI+i —xl & ' —         ——
+                                 &    +                 (50)                      Io. THE HAMILTONIAN
+                         a        s       ime
+                                                                                       Momentum
+This gives the result expressed earlier that the
+root mean square of the "velocity" (x&+i —xz)/e                       The Hamiltonian operator is of central im-
+between two successive positions of the path is                    portance in the usual formulation of quantum
+of order e &.                                                      mechanics. We shall study in this section the
+   It will not do then to write the functional for                 functional corresponding to this operator. We
+kinetic energy, say, simply as                                     could immediately define the Hamiltonian func-
+                                                                   tional by adding the kinetic energy functional
+                 'mL(x„, —x„)/.]2
+                   —,
+                                                                   (52) or (53) to the potential energy. This method
+for this quantity is infinite as —+0. In fact, it is
+                                          &                        is artificial and does not exhibit the important
+not an observable functional.                                      relationship of the Hamiltonian to time. We shall
+      One can obtain the kinetic energy as an ob-                  define the Hamiltonian functional by the changes
+servable functional by considering the erst-order                  made in a state when it is displaced in time.
+change in transition amplitude occasioned by a                        To do this we shall have to digress a moment to
+change in the mass of the particle. Let m be                       point out that the subdivision of time into equal
+changed to m(1+ 8) for a short time, say e, around
+II, . The change in the action is ~ benz((xi+i xl      )/e$'—      intervals is not necessary. Clearly, any subdivi-
+                                                                   sion into instants t; will be satisfactory; the
+  "   Dirac has also studied operators containing quantities
+                                                                   limits are to be taken as the largest spacing,
+                                                                   5,+~ — t;, approaches zero. The total action 5 must
+referring to differed& times. See reference 2.
+                         NO N —RE LA T I V I ST I C QUANTUM                           MECHANICS                                             383
+
+now be represented        as a sum                                 is changed to S(xi+i, 4+i, xi, 4 —8). The constant
+                                                                   1/A for the integration on dxi, is also altered to
+                 S = Q S(x,pi, t,+i, x, , t~),                     (2s.hi(4+i — 4+ 8)/nz) I. The effect of these
+where                                                              changes on the transition element is given to the
+                                                                   first order in 5 by
+   S(x;~i, I,~i, x;, I,) =              I.(x(I), x(t))dt,   (55)
+                               eJ ] ~
+
+                                                                           (x I110)s —(x 1 A)» =I       I
+                                                                                                                   —(x III~ IV) s       (57)
+the integral being taken along the classical path                                                                   k
+between x; at I; and x,+i at t,+i. For the simple
+                                                                   here the Hamiltonian                      functional     Hl, is defined
+one-dimensional    example this becomes, with
+sufficient accuracy,                                                y
+                                                                                 &S(xk+i, 4~i, xi„4)                           h
+S(x;~i, t,+i, x;, t;)                                                                                             +                  . (58)
+          tB (x;+i —x, )
+                                                                                           t9)y                        2i(4+i —4)
+                               —V(x;+i) (I;+i —t,);         (56)
+                           l
+                                                                   The last term is due to the change in 1/A and
+                                                                   serves to keep II~ finite as &~0. For example, for
+the corresponding normalization           constant for             the expression (56) this becomes
+integration on dx, is A = (2n.ki(t, +i —   t;)/m)
+   The relation of II to the change in a state with
+displacement in time can now be studied. Con-
+                                                                        IIi:=
+                                                                                rg. (xk+i —
+                                                                                  l
+                                                                                      — — +-
+                                                                                2 0 4+i
+                                                                                           xy)
+                                                                                           fl       )
+                                                                                                    l
+                                                                                                                  ——
+                                                                                                              2$(4+i      4)
+                                                                                                                               + V(xkpi),
+sider a state P(t) defined by a space-time region
+R'. Now imagine that we consider another state                     which is just the sum of the kinetic energy func-
+at time t, fq(t), defined by another region Rq'.                   tional (52) and that of the potential energy
+Suppose the region R~' is exactly the same as R'                   V(x&+1) ~
+except that it is earlier by a time 5, i.e. , displaced               The wave function fq(x, t) represents, of course,
+bodily toward the past by a time b. All the                        the same state as f(x, t) will be after time b, i.e. ,
+apparatus to prepare the system for R~' is                         P(x, t+ h). Hence, (57) is intimately related to the
+identical to that for R' but is operated a time 8                  operator equation (31).
+             I
+sooner. If depends explicitly on time, it, too, is                    One could also consider changes occasioned by
+to be displaced, i.e. , the state Pq is obtained from              a time shift in the final state x. Of course, nothing
+     I
+the used for state P except that the time I in q             I     new results in this way for it is only the relative
+is replaced by t+ 8. We ask how does the sta. te f&                shift of x and II which counts. One obtains an
+differ from f? In any measurement the chance of                    alternative expression
+                                                  "
+finding the system in a fixed region E. is different
+for R' and Rq'. Consider the change in the                                       BS(xk+i, 4+i xi, 4)                           II
+
+                                                                                                                                    ta)—
+                                                                                                        ',
+
+
+
+
+transition element (xli [gq)sq produced by the
+                                                                                                                  +                  . (59)
+                                                                                          84+i                         2i (4+ i
+shift 5. We can consider this shift as effected by
+decreasing all values of t, by 5 for i ~& k and leaving            This differs from (58) only by terms of order e.
+all t, fixed for i &0, where the time I, lies in the                  The time rate of change of a functional can be
+                                         "
+interval between tg, +~ and tI, . This change will                 computed by considering the effect of shifting
+have no effect on S(x;+i, t,+&,'x;, t;) as defined by              both initial and final state together. This has the
+(55) as long as both t,+i and t; are changed by the                same eRect as calculating the transition element
+same amount. On the other hand, S(xi,~i, 4+i I xi„ tl, )           of the functional referring to a later time. What
+                                                                   results is the analog of the operator equation
+   "From the point of view of mathematical rigor, if 8 is
+finite, as e 0 one gets into difficulty in that, for example,
+the interval tf+y — tj, is kept finite. This can be straightened
+out by assuming b to vary with time and to be turned on
+smoothly before t=t& and turned off smoothly after t=tI, .
+Then keeping the time variation of 8 fixed, let e 0. Then
+seek the first-order change as b~0. The result is essentially        The momentum functional pl, can be defined in
+the same as that of the crude procedure used above.                an analagous way by considering the changes
+                                                      R. I'. 5'E YN MAN
+made by displacements             of position:                          needs, in addition, an appropriate measure for
+                                                                        the space of the argument functions x(t) of the
+                                                                        functionals."
+                                                                           It is also incomplete from the physical stand-
+The state ll s is prepared from a region Rq' which                      point. One of the most important characteristics
+is identical to region R' except that it is moved a                    of quantum mechanics is its invariance under
+distance 6 in space. (The Lagrangian, if it de-                         unitary transformations. These correspond to the
+pends explicitly on x, must be altered to                              canonical transformations of classical mechanics.
+I r, = I.(x, x
+               —6) for times previous to t. ) One                      Of course, the present formulation, being equiva-
+finds"                                                                 lent to ordinary formulations, can be mathe-
+                                                                       matically demonstrated to be invariant under
+                                        85(xI,+i, xI,)                 these transformations. However, it has not been
+                                                               (60)
+                                                                       formulated in such a way that it is physt'catly
+                                                                       obvious that it is invariant. This incompleteness
+Since Pz(x, t) is equal to P(x —    6, t), the close con-              shows itself in a definite way. No direct procedure
+nection between ps and the x-derivative of the
+                                                                       has been outlined to describe measurements of
+wave function is established.
+                                                                       quantities other than position. Measurements of
+   Angular momentum operators are related in an
+                                                                       momentum, for example, of one particle, can be
+analogous way to rotations.
+                                                                       defined in terms of measurements of positions of
+   The derivative with respect to t,+~ of
+                                                                       other particles. The result of the analysis of such
+5(x;+i, l,+i, x, , t ~) appears in the definition of 11,.              a situation does show the connection of mo-
+The derivative with respect to x;+i defines p, .
+                                                                       mentum measurements to the Fourier transform
+But the derivative with respect to t;+~ of
+                                                                       of the wave function. But this is a rather rounda-
+5(x;~i, t;+i, x, , t, ) is related to the derivative                   bout method to obtain such an important
+with respect to x;+i, for the function 5(x,+i, t,+i,
+                                                                       physical result. It is to be expected that the
+x;, 1,) defined by (55) satisfies the Hamilton-
+                                                                       postulates can be generalized by the replacement
+Jacobi equation. Thus, the Hamilton-Jacobi
+                                                                       of the idea of "paths in a region of space-time R"
+equation is an equation expressing II; in terms of                                           "
+                                                                       to "paths of class R, or "paths having property
+the p;. In other words, it expresses the fact that                       "
+                                                                       R. But which properties correspond to which
+time displacements of states are related to space
+                                                                       physical measurements has not been formulated
+displacements of the same states. This idea leads
+                                                                       in a general way.
+directly to a derivation of the Schroedinger
+equation which is far more elegant than the one                                12. A POSSIBLE GENERALIZATION
+exhibited in deriving Eq. (30).
+                                                                          The formulation suggests an obvious generali-
+    11. INADEQUACIES OF THE FORMULATION                                zation. There are interesting classical problems
+                                                                       which satisfy a principle of least action but for
+   The formulation given here suffers from a seri-                     which the action cannot be written as an integral
+ous drawback. The mathematical concepts needed                         of a function of positions and velocities. The
+are new. At present, it requires an unnatural and                      action may involve accelerations, for example.
+cumbersome subdivision of the time interval to                         Or, again, if interactions are not instantaneous, it
+make the meaning of the equations clear. Con-                          may involve the product of coordinates at two
+siderable improvement can be made through the                          different times, such as I'x(t) x (l+ T) Ck. The
+use of the notation and concepts of the mathe-                         action, then, cannot be broken up into a sum of
+matics of functionals. However, it was thought                         small contributions as in (10). As a consequence,
+best to avoid this in a first presentation. One                        no wave function is available to describe a state.
+   "We did not immediately substitute p; from (60) into                Nevertheless, a transition probability can be de-
+(47) because (47) would then no longer have been valid to              fined for getting from a region R' into another
+both zero order and the first order in e. We could derive
+the commutation       relations, but not the equations of              R". Most of the theory of the transition elements
+motion. The two expressions in (60) represent the momenta              (x~" 1~1$~)s can be carried over. One simply
+at each end of the interval I,; to E;+1. They differ by e V'(xI, +&)
+because of the force acting during the time e.                         invents a symbol, such as (8"1F1R')s by an
+                      NON —RELATIVISTIC                       QUANTUM             MECHANICS                              385
+
+equation such as (39) but with the expressions                 could also be eliminated. This presents an almost
+(19) and (20) for P and x substituted, and                     insurmountable      problem in the conventional
+the more general action substituted         for 5.             quantum mechanics. We expect that the motion
+Hamiltonian and momentum functionals can be                    of a particle c at one time depends upon the
+defined as in section (10). Further details may be             motion of b at a previous time, and vice versa. A
+found in a thesis by the author.      "                        wave function P(x„x&, t), however, can only
+                                                               describe the behavior of both particles at one
+         13. APPLICATION: TO ELIMINATE                         time. There is no way to keep track of what b did
+               FIELD OSCILLATORS
+                                                               in the past in order to determine the behavior of
+   One characteristic of the present formulation is            a. The only way is to specify the state of the set
+that it can give one a sort of bird' s-eye view of             of oscillators at t, which serve to "remember"
+the space-time relationships in a given situation.             what b (and a) had been doing.
+Before the integrations on the x; are performed in                The present formulation permits the solution
+an expression such as (39) one has a sort of                   of the motion of all the oscillators and their com-
+format into which various Ji functionals may be                plete elimination from the equations describing
+inserted. One can study how what goes on in the                the particles. This is easily done. One must
+quantum-mechanical       system at different times is          simply solve for the motion of the oscillators be-
+interrelated. To make these vague remarks some-                fore one integrates over the various variables x;
+what more definite, we discuss an example.                     for the particles. It is the integration over x;,
+   In classical electrodynamics       the fields de-           which tries to condense the past history into a
+scribing, for instance, the interaction of two                 single state function. This we wish to avoid. Of
+particles can be represented as a set of oscillators.          course, the result depends upon the initial and
+The equations of motion of these oscillators may               final states of the oscillator. If they are specified,
+be solved and the oscillators essentially elimi-               the result is an equation for (x, 1 lP, ) like (38),
+                                                                                                      l
+
+
+nated (Lienard and Wiechert potentials). The                   but containing as a factor, besides exp(iS/5)
+interactions which result involve relationships of             another functional 6 depending only on the
+the motion of one particle at one time, and of the             coordinates describing the paths of the particles.
+other particle at another time. In quantum                        We illustrate briefly how this is done in a very
+electrodynamics the field is again represented as a            simple case. Suppose a particle, coordinate x(t),
+set of oscillators. But the motion of the oscillators          Lagrangian 1.(x, x) interacts with an oscillator,
+cannot be worked out and the oscillators elimi-                coordinate q(t), Lagrangian —,   '(j' —aipq'), through
+nated. It is true that the oscillators representing            a term y(x, t) q(t) in the Lagrangian for the
+longitudinal waves may be eliminated. The result               system. Here y(x, t) is any function of the
+is instantaneous     electrostatic interaction. The            coordinate x(t) of the particle and the time.               "
+electrostatic elimination is very instructive as it            Suppose we desire the probability of a transition
+shows up the diAiculty of self-interaction very                from a state at time $', in which the particle's
+distinctly. In fact, it shows it up so clearly that            wave function is f& and the oscillator is in energy
+there is no ambiguity in deciding what term is                 level n, to a state at t" with the particle in x&            ~
+
+
+
+incorrect and should be omitted, This entire                   and oscillator in level m. This is the square of
+process is not relativistically invariant, nor is the
+omitted term. It would seem to be very desirable
+                                                               (x "w   l
+                                                                           Ill 'w )s„+sp+sr
+if the oscillators, representing transverse waves,
+   "The theory of electromagnetism described by J. A.
+Wheeler and R. P. Feynman, Rev. Mod. Phys. 1'7, 157                                z
+{&945) can be expressed in a principle of least action in-                 &&   exp —(S +Sp+Sr)g, (xp) (p„(qp)
+volving the coordinates of particles alone. It was an
+attempt to quantize this theory, without reference to the
+fields, which led the author to study the formulation of                               dxodgo   dx, sdg,      &
+
+quantum mechanics given here. The extension of the                                                            dx,dq, .   (61)
+ideas to cover the case of more general action functions
+was developed in his Ph. n. thesis, "The principle of least
+                                                                                       A.   a    2        a
+action in quantum mechanics" submi tted to Princeton             "The generalization to the case that y depends on the
+University, 1942.                                              velocity, i; of the particle presents no problem.
+                                                                     R. P. FEY„N,MAN
+Here po„(g) is the wave function for the oscillator                                  be split into Riemann            sums and the quantity
+in state n, 5„ is the action                                                         y(x;, t, ) substituted for y(t;). Thus, Q depends on
+                                                                                     the coordinates of the particle at all times through
+                                                                                     the y(x;, t;) and on that of the oscillator at times
+                                P S„(x;+i, x, )
+                                i=p                                                  t' and t" only. Thus, the quantity (61) becomes
+
+calculated for the particle as though the oscillator
+were absent,
+
+                   i-~          p   (q;+z       g,   )     p~'
+                                                                                                          (~S„q
+                                                                                                                                 . .dx; dx;
+                                                                 q'+~'                                                     dxo          g
+
+                    *-p     2E              p        )      2                                 X exp   l
+
+                                                                                                          &a)   Ig~ (xo)
+
+
+that of the oscillator alone, and
+                                                                                                                                  =h "IG-I4 )s„
+                                                                                     which    now contains the coordinates of the
+                                                                                     particle only, the quantity G being given by
+(where y;=y(x;, t;)) is the action of interaction
+between the particle and the oscillator. The
+normalizing     constant, u, for the oscillator is
+                                                   '
+                                                                                     G    = (2m% sinooT/(o)        '', q„'(q,
+                                                                                                                     t'
+                                                                                                                                    )
+(2n. pi/lt) &. Now the exponential depends quad-
+ratically upon all the g;. Hence, the integrations                                                           X exp(iQ(g, qo)/&) po (qo)dq, &qo.
+over all the variables g, for        can easily be   0(i(j                               Proceeding in an analogous manner one finds
+performed. One is integrating a sequence of
+Gaussian integrals.                                                                  that all of the oscillators of the electromagnetic
+   The result of these integrations is, writing                                      field can be eliminated from a description of the
+T=t t, (2priItsinooT/(d) ~expi(S&+Q(g&, gp))/lt,                                     motion of the charges.
+where Q(q;, gp) turns out to be just the classical
+action for the forced harmonic oscillator (see                                                  14. STATISTICAL MECHANICS
+reference 15). Explicitly it is                                                                           Syin and Relativity
+                                                                                        Problems in the theory of measurement and
+Q(gy, qp) =                         (cos(oT) (qP+qoo) —2q;qp                         statistical quantum mechanics are often simpli-
+              2 sinuT                                                                fied when set up from the point of view described
+                                                                                     here. For example, the inHuence of a perturbing
+        +
+              2gp
+
+                     ~ t'
+                                    y(t) since(t         t')dt—                      measuring instrument can be integrated out in
+                                                                                     principle as we did in detail for the oscillator. The
+                                                                                     statistical density matrix has a fairly obvious and
+            2q                                                                       useful generalization. It results from considering
+        +                           y(t) sin(u(t" —t)dt                              the square of (38). It is an expression similar to
+              CO     4 ti
+                                                                                     (38) but containing integrations over two sets of
+                         gl I         g                                              variables dx; and dx, '. The exponential is re-
+                                          y(t)p(s) sinoo(t" —t)                      placed by expi(S —S')/h, where S' is the same
+                                                                                     function of the x as S is of x;. It is required, for
+                                                                                     example, to describe the result of the elimination
+                                                         X sinoo(s       t')dsdt .    —the field oscillators where, say, the final state of
+                                                                                     of
+                                                                                     the oscillators is unspecified and one desires only
+                                                                                     the sum over all final states m.
+It has been written as though p(t) were a continu-                                      Spin may be included in a formal way. The
+ous function of time. The integrals really should                                    Pauli spin equation can be obtained in thjs way:
+                    NON —RELATIVISTIC                   QUANTUM           MECHANICS
+
+One replaces the vector potential         interaction    sponding time. The Lagrangian    used is
+term in S(x;+~, x,),
+                                                                 P' Ddx"/dr)'+(e/c)(dx"/dr)A„j,
+    —
+    e
+      (x;+& —
+                         e
+             x, ) A(x~)+ — (x, —x,) A(x;+&)
+                                 +&
+                                                                p,   =l
+    2c                      2c
+                                                         where A„ is the 4-vector potential and the terms
+arising from expression     (13) by the expression       in the sum for p = 1, 2, 3 are taken with reversed
+                                                         sign. If one seeks a wave function which depends
+—
+e
+   (e (x;+& —x;))(e A(x, ))                              upon 7. periodically, one can show this must
+2c                                                       satisfy the Klein Gordon equation. The Dirac
+
+                    +—
+                       e                                 equation results from a modification of the
+                          (e A(x;+~)) (e. (x,+~ —x,)).   Lagrangian used for the Klein Gordon equation,
+                       2G
+                                                         which is analagous to the modification of the
+Here A is the vector potential, x;+~ and x; the          non-relativistic   Lagrangian    required   for the
+vector positions of a particle at times t;+~ and I;      Pauli equation. What results directly is the
+and a is Pauli's spin vector matrix. The quantity        square of the usual Dirac operator.
+C must now be expressed as       g;expiS(x;+$ x ')/k        These results for spin and relativity are purely
+for this differs from the exponential of the sum of      formal and add nothing to the understanding of
+S(x;+~, x;). Thus, C is now a spin matrix.               these equations. There are other ways of ob-
+   The Klein Gordon relativistic equation can            taining the Dirac equation which offer some
+also be obtained formally by adding a fourth             promise of giving a clearer physical interpretation
+coordinate to specify a path. One considers a            to that important and beautiful equation.
+"path" as being specified by four functions                 The author sincerely appreciates the helpful
+x~1'~(r) of a parameter ~ The pa.rameter r now           advice of Professor and Mrs. H. C. Corben and of
+goes in steps e as the variable t went previously.       Professor H. A. Bethe. He wishes to thank
+The quantities x&" (t), x&'&(t), x&@(t) are the space    Professor J. A. Wheeler for very many discussions
+coordinates of a particle and x "&(I) is a corre-        during the early stages of the work.
+

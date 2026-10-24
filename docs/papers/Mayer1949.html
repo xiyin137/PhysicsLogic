@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Mayer's 1949 nuclear shell paper.">
+  <title>On Closed Shells in Nuclei II — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 114</span></div>
+      <p class="kicker">Formal reconstruction · odd-nucleus spin and magnetic-moment evidence, qualified Table I ordering, strong angular-momentum-dependent spin–orbit splitting, higher-j level reordering, shell capacities, magic closures, Table II evidence scope, isotope assignments, near-degenerate crossing and pair-filling caveats, isomerism, and the qualified individual-particle interpretation</p>
+      <h1>On Closed Shells in Nuclei. II</h1>
+      <p class="subtitle">How strong spin–orbit ordering produces the higher magic numbers—and how far the 1949 evidence supports the particle picture</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Maria Goeppert Mayer</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Mayer1949</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">Spin and magnetic-moment assignments of odd nuclei, with their stated low-mass exceptions, support a preference for the higher-total-angular-momentum member of a spin–orbit pair. Starting from a square-well independent-particle ordering, strong spin–orbit coupling that increases with angular momentum lowers the f₇⁄₂, g₉⁄₂, h₁₁⁄₂, and i₁₃⁄₂ partners without requiring major non-spin–orbit crossings. Mayer also qualifies Table I: levels within a shell are close and need not follow its exact order, while same-l spin partners keep their order. Their respective capacities 8, 10, 12, and 14 produce high-j breaks and the higher shell closures 28, 50, 82, and 126. Table II retains known and unambiguous assignments through 83, while data beyond 83 are limited even though no later exceptions are reported. The isotope assignments and observed stability pattern agree satisfactorily while retaining explicit doubtful or contrary cases, the near-degenerate thallium h₁₁⁄₂–3s crossing, and the pair-only h₁₁⁄₂ caveat. The spin–orbit scheme accounts for the observed higher closures and supports a shell-end isomerism interpretation through adjacent levels with very different spins and expected different parity. All the stated evidence and ordering qualifications remain in the result.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">4 routes · 20 semantic claims · 20 sourced steps · 2 independent roots · 1 odd-nucleus evidence route · 1 controlled strong-spin–orbit shell calculation · 1 dependent isotope assessment · 1 qualified interpretive conclusion · 1 conditionally grounded shared shell-closure model · 16 formal countermodel boundaries · 6 dependency audits · 6 status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal reconstruction separates motivation from calculation. Odd-nucleus spins and magnetic moments support higher-j ordering but do not themselves define a level scheme. The shell route independently starts from a square-well individual-particle approximation, introduces strong spin–orbit splitting, and calculates capacities and ordered filling.</p>
+        <p>The selected f, g, h, and i partner pairs retain common orbital values and doubled total-angular-momentum values, so their j = l ± ½ relation is checked rather than inferred from names. The high-j partners f₇⁄₂, g₉⁄₂, h₁₁⁄₂, and i₁₃⁄₂ separate from their parent groups. Their Table I capacities are checked as 2j + 1 multiplicities and ordered filling assembles the displayed sequence 2, 8, 20, 28, 50, 82, 126; the shared higher pattern 28, 50, 82, 126 is a checked projection of that sequence. The calculation retains Mayer's warning that close within-shell levels need not follow Table I exactly. A subsequent isotope-by-isotope comparison retains Table II's known-and-unambiguous boundary through 83 and limited later data while keeping named exception classes, the thallium crossing, and pair-only h₁₁⁄₂ caveat explicit.</p>
+        <p>The complete conclusion is intentionally qualified. Spin–orbit splitting accounts for the observed higher closure pattern and helps explain shell-end isomerism. Named isotope exceptions, limited later data, nonfixed within-shell order, paired filling, and expected parity differences remain explicit; no claim about the state of many-body theory is part of this conclusion.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> The physics exposition follows <code>Mayer1949.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Partner energies are computed from common effective central energies and spin-orbit coefficients. Potential applicability, qualified table ordering, Table II scope, moment extractions, isotope assignments, thallium crossing, paired filling, and isomerism interpretation remain explicit inputs. The effective angular model is a reconstruction, not a microscopic-force calculation attributed to Mayer.</p>
+      <p class="source-discipline"><strong>Article boundary.</strong> The upper left column of journal p. 1969 ends the separate Feenberg-Hammack-Nordheim letter. Its discussion of competing schemes, Coulomb corrections, many-body improvements, and the spin–orbit mechanism is excluded from Mayer's formalization. Mayer begins below her own title; her continuation and tables remain included. The following erratum on p. 1970 is also excluded.</p>
+      <p class="source-discipline"><strong>Finite witnesses.</strong> The boundary 83 and h11/2-versus-3s1/2 angular momenta and opposite parities are original-source data. The 20/18 assignment counts, 12/3 later samples, unit one-body and residual-interaction energies, and zero energy-gap bound are logical countermodels, not historical measurements. The energy diagnostic does not attribute a many-body correction or a theory-scope assertion to Mayer.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#spin-evidence">2 · Spin evidence</a><a href="#level-ordering">3 · Level ordering</a><a href="#shell-filling">4 · Shell filling</a><a href="#isotopes">5 · Isotope assessment</a><a href="#scope">6 · Interpretation and scope</a><a href="#shared-semantics">7 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Empirical motivation and shell calculation begin independently, then meet in the qualified conclusion</h2></div>
+        <p class="lead dropcap">The source graph has two roots. The first reads odd-nucleus spin and magnetic-moment data as evidence favoring higher-j states. The second calculates shell closures within a strong-spin–orbit independent-particle model. The isotope assessment depends only on the calculated shell route. The final interpretation brings spin evidence, calculated closures, and isotope agreement together while preserving Mayer's evidence and ordering qualifications.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-independent">
+            <div class="route-node mode"><strong>Odd-nucleus evidence</strong><span>spin and magnetic moments · higher-j preference · low-mass exceptions</span></div>
+            <div class="route-node primary"><strong>Spin–orbit shell calculation</strong><span>square-well ordering · qualified Table I order · strong splitting · capacities · closures 28, 50, 82, 126</span></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ shell calculation feeds empirical comparison</div>
+          <div class="route-node entropy"><strong>Isotope assessment</strong><span>Table II scope · orbital assignments · observed stability · thallium crossing · pair-filling caveat · satisfactory agreement with explicit exceptions</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ all three routes combine</div>
+          <div class="route-node warning"><strong>Qualified shell and isomerism conclusion</strong><span>closure account · isotope exceptions · limited data · qualified ordering · paired filling · expected parity difference</span></div>
+          <figcaption id="route-caption">Figure 1. Four routes. Observed magic numbers are compared with a calculated ordering; they do not supply that ordering by themselves.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Odd-nucleus moments to higher-j preference</td><td><span class="status interpretation">interpretive evidence</span></td><td>Stated low-mass violations remain part of the result.</td></tr>
+          <tr><td>Square-well scheme to spin–orbit ordering</td><td><span class="status approximation">controlled particle model</span></td><td>Strong angular-momentum dependence, no major unrelated crossings, and the nonfixed within-shell table order are explicit.</td></tr>
+          <tr><td>Level ordering to magic closures</td><td><span class="status paper-derivation">capacity and filling calculation</span></td><td>The high-j separations and four capacities are all required.</td></tr>
+          <tr><td>Isotope assignments to satisfactory agreement</td><td><span class="status interpretation">qualified empirical inference</span></td><td>Known and unambiguous assignments stop at 83; later data are limited, and doubtful or contrary assignments, the near-degenerate crossing, and pair-filling caveat remain explicit.</td></tr>
+          <tr><td>Level break to shell-end isomerism</td><td><span class="status paper-derivation">interpretive calculation</span></td><td>Adjacent high-spin differences and parity expectations are additional premises.</td></tr>
+          <tr><td>Qualified fit to universal exact agreement</td><td><span class="status interpretation">not inferred</span></td><td>Named exceptions and limited later data remain; the independent energy countermodel is a diagnostic, not a Mayer theory-scope claim.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="spin-evidence">
+        <div class="section-head"><span class="section-number">02</span><h2>Odd-nucleus spins and moments favor higher total angular momentum</h2></div>
+        <p class="lead">The evidence setup keeps reported nuclear spin separate from an optional orbital assignment inferred from magnetic moments. Manganese-55 has reported spin 5/2, which does not uniquely identify an f orbital. Cobalt-59's moment instead indicates g7/2 rather than the expected f7/2, despite agreement in total spin. These interpretations are conditional on identifying the odd particle's j with nuclear spin.</p>
+
+        <div class="equation" id="eq-source-spin-records">
+          Na-23: I=3/2 disagrees with the expected 5/2 spin.
+          <br>Mn-55: I=5/2 permits l=2 or l=3; orbital parity differs.
+          <br>Co-59: I=7/2, moment l=4, not expected l=3.
+          <br>Eu-153: I=5/2, moment l=3, not expected l=2.
+          <br>Nb-93: I=9/2, moment l=4 selects the higher-j g partner.
+          <br>Mo-95: reported I=1/2 is doubtful, not a confirmed exception.
+          <span class="condition">The six selected records include Na-23. They do not replace the global compiled-data interpretation, which remains an explicit input.</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-spin-evidence">
+          extracted odd-particle angular momenta
+          + compiled spin and magnetic-moment comparison
+          <br>
+          ⇒ evidence favoring the higher-j member of a spin–orbit pair,
+          with the stated low-mass exceptions retained.
+          <span class="condition"><code>EstablishedSpinEvidence</code>; journal p. 1969</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>This route motivates the ordering but does not calculate it. The countermodel <code>observed_magic_numbers_do_not_supply_a_level_ordering</code> captures the same logical separation in its most elementary form.</p>
+      </section>
+
+      <section id="level-ordering">
+        <div class="section-head"><span class="section-number">03</span><h2>Strong spin–orbit coupling lowers the higher-j partners</h2></div>
+        <p class="lead">The shell calculation starts from a valid nuclear-shell description, an individual-particle approximation, and square-well level ordering. Levels with the same radial node are assumed not to cross before spin–orbit splitting is introduced.</p>
+
+        <p>The supplied calculation requires positive partner binding-energy gaps that increase with orbital angular momentum. This does not assert that the magnitude of an effective coefficient itself increases. Lean retains l = 3, 4, 5, 6 for the f, g, h, i pairs and doubled 2j = 7/5, 9/7, 11/9, 13/11, checking all eight j = l ± ½ instances through shared <code>SpinHalfOrbitalPartnerRule</code>. Each pair also shares one parent-level central energy and interaction coefficient.</p>
+
+        <div class="equation" id="eq-level-ordering">
+          f₇⁄₂ below f₅⁄₂,
+          &nbsp; g₉⁄₂ below g₇⁄₂,
+          <br>
+          h₁₁⁄₂ below h₉⁄₂,
+          &nbsp; i₁₃⁄₂ below i₁₁⁄₂,
+          <br>
+          without requiring a major non-spin–orbit crossing.
+          <span class="condition"><code>SpinOrbitLevelCalculation</code> + <code>selected_partner_quantum_numbers_realize_j_equals_l_plus_or_minus_half</code>; journal p. 1969</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="equation" id="eq-effective-spin-orbit">
+          E(j)=E0+c[j(j+1)-l(l+1)-3/4]/2; B(j)=-E(j).
+          <br>For l&gt;0: E_high=E0+c*l/2; E_low=E0-c*(l+1)/2.
+          <br>E_low-E_high=-c*(2*l+1)/2; E_high&lt;E_low iff c&lt;0.
+          <span class="condition">Fixed-orbital effective reconstruction, not a microscopic force or radial calculation performed in the original letter.</span>
+        </div>
+
+        <div class="equation" id="eq-actual-shell-controls">
+          c=-1 for l=3,4,5,6 gives gaps 7/2,9/2,11/2,13/2 without growing |c|.
+          <br>Actual f/g doublets with c=-4,-1 favor higher j but have decreasing gaps 14,9/2.
+          <br>A constructed 20-state core plus f/p doublets fills 28 states at mu=1 for f-coupling -1, but 26 for +1.
+          <span class="condition">These are interaction-derived finite controls, not empirical nuclear energies or a full radial-force solution.</span>
+        </div>
+
+        <div class="precision-note">
+          <strong>Table I is not an exact within-shell ordering.</strong>
+          Mayer keeps close within-shell energies, denies that every level must
+          follow the displayed table order, and still preserves the ordering of
+          same-l spin partners. The checked theorem
+          <code>within_shell_close_levels_qualify_table_order_without_erasing_partner_order</code>
+          keeps those three propositions together instead of turning a successful
+          closure calculation into a total level-order claim.
+        </div>
+      </section>
+
+      <section id="shell-filling">
+        <div class="section-head"><span class="section-number">04</span><h2>The separated high-j levels carry exactly the capacities needed for the higher closures</h2></div>
+        <p class="lead">The filling calculation requires each favored high-j level to separate from its parent group. It then assigns the standard level capacity stored by the Lean propositions and fills the ordered scheme.</p>
+
+        <div class="equation" id="eq-capacities">
+          capacity(f₇⁄₂) = 7 + 1 = 8,
+          &nbsp; capacity(g₉⁄₂) = 9 + 1 = 10,
+          <br>
+          capacity(h₁₁⁄₂) = 11 + 1 = 12,
+          &nbsp; capacity(i₁₃⁄₂) = 13 + 1 = 14.
+          <span class="condition"><code>TableOneHighJCapacityFormulaAt</code> · <code>TableOneSelectedHighJCapacityFormulaeAt</code> · <code>selected_high_j_twice_j_values_and_capacities_retain_table_one_formulae</code>; Table I</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>The arithmetic is retained as a paper-local formula rather than inferred from the orbital names. The source-map atom <code>tableOneHighJCapacityFormulae</code>, claim <code>tableOneCapacityFormulae</code>, and step <code>retainTableOneHighJCapacityFormulae</code> project it from the established shell result through <code>table_one_high_j_capacity_formulae_are_retained_from_shell_result</code> and <code>established_shell_closure_retains_table_one_high_j_capacity_formulae</code>. The countermodel <code>named_table_one_state_count_does_not_supply_twice_j_capacity_formula</code> retains the correct f₇⁄₂ assignment but an incorrect state count; the partner countermodel conversely retains a correct multiplicity while falsifying its orbital assignment.</p>
+
+        <p>Ordered filling first feeds an explicit assembly bridge to the full displayed closure pattern. The common higher pattern is then obtained by erasing 2, 8, and 20, while the separate paper-local statement that the higher magic numbers occur at spin–orbit breaks remains distinct. None of this overrides the earlier within-shell qualification by claiming every line of Table I is an exact energy order.</p>
+
+        <div class="equation conclusion" id="eq-magic-closures">
+          displayed closures: 2, 8, 20, 28, 50, 82, 126,
+          <br>
+          higher spin–orbit closures: 28, 50, 82, 126.
+          <span class="condition"><code>EstablishedShellClosure</code>; journal p. 1969</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p><code>strong_spin_orbit_calculation_establishes_level_order_outputs</code> first applies the strong-spin–orbit calculation to the square-well setup and retains increasing coupling, partner splitting, explicit partner quantum numbers, four higher-j preferences, and absence of a required unrelated crossing as one named level-order output. <code>established_level_order_and_filling_yield_higher_magic_closures</code> then consumes that output together with the independent filling contract to obtain four level separations, four capacities, ordered filling, the full displayed pattern, its checked higher projection, and the resulting break interpretation. <code>strong_spin_orbit_ordering_and_filling_yield_higher_magic_closures</code> remains the source-input wrapper around those two stages.</p>
+      </section>
+
+      <section id="isotopes">
+        <div class="section-head"><span class="section-number">05</span><h2>The isotope comparison supports the scheme over the available data, not without exception</h2></div>
+        <p class="lead">The empirical assessment begins only after the shell closure has been calculated and enhanced stability has been observed at 28, 50, 82, and 126. It then tracks orbital assignments across the reported nuclei while retaining the source's own evidence boundary.</p>
+
+        <div class="precision-note">
+          <strong>Table II is not a complete late-nucleus survey.</strong>
+          Mayer lists known and unambiguous assignments through 83, then says
+          data beyond 83 are limited while no later exceptions appear. The
+          theorem <code>table_two_data_scope_retains_known_assignments_and_limited_tail</code>
+          keeps those three propositions together, so sparse nonexceptions do
+          not become complete post-83 evidence.
+        </div>
+
+        <table><caption class="table-caption">Encoded isotope checks</caption><thead><tr><th>Check</th><th>Role in the comparison</th></tr></thead><tbody>
+          <tr><td>f₇⁄₂ appears at particle numbers 21 and 23</td><td>Supports early filling of the favored f partner.</td></tr>
+          <tr><td>f₇⁄₂ is filled at 28</td><td>Places the first higher magic closure.</td></tr>
+          <tr><td>Calcium-48 stability is supported by the subshell</td><td>Connects the assignment to enhanced stability.</td></tr>
+          <tr><td>First g₉⁄₂ assignment at 41 in niobium-93</td><td>Tracks the next favored high-j level.</td></tr>
+          <tr><td>g₉⁄₂ assignments at 49</td><td>Supports completion near the closure at 50.</td></tr>
+          <tr><td>Absence of forbidden orbitals</td><td>Checks the ordering against missing assignments.</td></tr>
+          <tr><td>Thallium h₁₁⁄₂–3s crossing</td><td>Retains the indicated near-degenerate crossing rather than reading “no major crossing” as no crossing at all.</td></tr>
+          <tr><td>Pair-only h₁₁⁄₂ appearance</td><td>Retains Mayer's stated caveat and her judgment that it is not a serious drawback.</td></tr>
+          <tr><td>Listed assignment exceptions retained</td><td>Prevents “satisfactory” from meaning exception-free.</td></tr>
+        </tbody></table>
+
+        <div class="equation conclusion" id="eq-empirical-agreement">
+          calculated higher closures match the observed stability pattern,
+          <br>
+          and the orbital assignments agree satisfactorily,
+          while known and unambiguous data stop at 83, later data remain
+          limited, and every listed doubtful or contrary assignment, the
+          thallium crossing, and pair-filling qualification remain explicit.
+          <span class="condition"><code>EstablishedEmpiricalAssessment</code>; journal pp. 1969–1970</span>
+          <span class="eqno">(5)</span>
+        </div>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">06</span><h2>The closure and isomerism interpretations retain the actual evidence qualifications</h2></div>
+        <p class="lead">The interpretation calculation says that the strong spin–orbit scheme accounts for the observed higher closures. Adjacent large-spin differences near shell ends support a shell-end isomerism explanation, and corresponding states are expected to have different parity.</p>
+
+        <div class="equation" id="eq-isomerism">
+          spin–orbit level break
+          + adjacent high-spin differences near the shell end
+          + expected parity difference
+          <br>
+          ⇒ shell-end isomerism explanation.
+          <span class="condition"><code>InterpretationAndScopeCalculation</code></span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p><code>complete_result_retains_mayers_evidence_and_ordering_qualifications</code> checks that the final result still contains qualified within-shell ordering, low-mass and listed isotope exceptions, the limited-data boundary, paired filling, and the expected parity difference. The neighboring letter's discussion of unresolved theory is not a premise or an output.</p>
+
+        <div class="equation conclusion" id="eq-complete-result">
+          higher-j evidence
+          + calculated closures
+          + qualified isotope agreement
+          + spin-orbit account and isomerism interpretation,
+          <br>
+          with stated exceptions, limited data, qualified ordering, paired filling, and expected different parity.
+          <span class="condition"><code>CompleteScopedResult</code>; declared main conclusion</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>Observed magic numbers do not supply an ordering. A listed state multiplicity does not supply the j = l ± ½ rule, a correct f₇⁄₂ assignment does not supply the 2j + 1 capacity relation, and ordered filling without an assembly bridge does not supply a displayed pattern. Calculated closures do not fix an exact within-shell table order, a shell assignment can fit many observations without determining exact many-body energies, no reported exceptions beyond 83 do not supply complete tail data, and a level break alone does not explain isomerism without the adjacency premise. These shortcuts have finite value-backed countermodels; their existence does not make them quotations or historical claims of the paper.</p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">07</span><h2>The closure route realizes a reusable spin–orbit shell model, with grounding supplied separately</h2></div>
+        <p class="lead">The shared adapter selects the nucleon species, square-well central scheme, strong spin–orbit scheme, projected calculated and observed higher-closure pattern {28, 50, 82, 126}, and nuclear-shell regime. Its partner-splitting relation consumes the checked j = l ± ½ instances, whose doubled-j arithmetic now delegates to shared <code>SpinHalfOrbitalPartnerRule</code>; its filling relation consumes the full displayed sequence and checked higher-pattern projection. It retains higher-j reordering, capacities, empirical matching, and the claim that spin–orbit splitting accounts for the observed pattern. Mayer's qualified Table I order, Table II evidence boundary, limited post-83 data, thallium crossing, and pair-filling caveat stay paper-local because the Haxel-Jensen-Suess comparison does not independently earn those semantics.</p>
+
+        <div class="equation" id="eq-shared-closure">
+          valid independent-particle central scheme
+          + strong spin–orbit reordering
+          + split-level capacities and filling
+          + observed stability match
+          <br>
+          ⇒ established shared spin–orbit shell closure.
+          <span class="condition">shared <code>SpinOrbitShellClosure</code> route</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>The shared route needs the established shell calculation, empirical assessment, and qualified interpretation. <code>mayer_inputs_realize_selected_spin_orbit_shell_closure_setup</code> first combines exact model retention with the valid independent-particle square-well setup; both route applicability and grounding consume this named pre-output boundary. The terminal shared result stores exact selected semantics and the twelve inhabited physical facts, not the implication-valued calculation, comparison, or interpretation functions; a checked shared theorem reconstructs those functions from the outputs when route claims are requested. Grounding in the strong-spin-orbit independent-particle theory and the world of observed odd-mass nuclei additionally requires explicit theory use, world representation, and claim-transfer bridges. Once supplied, every shared claim transfers to both theory and world semantics.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Ordinary and source-sensitive structural explanations</span><span class="status deduction">square-well calculation and qualified data route</span></div><p>Mayer's square-well shell setup, qualified level order, strong-spin–orbit and ordered-filling calculations, observed stability, bounded Table II assessment, ordering qualifications, and scoped interpretation execute the shared route as an ordinary structural explanation. The stronger source-sensitive theorem additionally exposes and uses Mayer's typed derivation. The explained phenomenon retains closure agreement and the qualified spin–orbit account, but not the source calculation that earns them.</p><span class="source-anchor"><code>mayerSpinOrbitClosureDerivationObtains</code> · <code>mayer_source_inputs_realize_structural_spin_orbit_closure_explanation</code> · <code>mayer_source_inputs_realize_source_structural_spin_orbit_closure_explanation</code> · journal pages 1969–1970</span></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-spin-evidence" data-concept-definition><h3>Odd-nucleus spin evidence</h3><p>Spin and magnetic-moment assignments interpreted as support for the higher-j member, with low-mass exceptions retained.</p><span class="source-anchor"><code>EstablishedSpinEvidence</code></span></article>
+          <article class="concept-entry" id="concept-square-well" data-concept-definition><h3>Square-well particle scheme</h3><p>The controlled independent-particle starting ordering before the strong spin–orbit splitting is applied.</p><span class="source-anchor"><code>ShellClosureSetup</code></span></article>
+          <article class="concept-entry" id="concept-qualified-table" data-concept-definition><h3>Qualified Table I order</h3><p>Close within-shell levels need not follow the table exactly, while same-l spin-partner order is preserved.</p><span class="source-anchor"><code>LevelOrderQualification</code></span></article>
+          <article class="concept-entry" id="concept-higher-j" data-concept-definition><h3>Higher-j reordering</h3><p>The preference and separation of f₇⁄₂, g₉⁄₂, h₁₁⁄₂, and i₁₃⁄₂ from their lower-j partners, with their doubled-j spin–orbit rule checked.</p><span class="source-anchor"><code>SpinOrbitLevelCalculation</code> · <code>SelectedPartnersSatisfySpinOrbitRuleAt</code></span></article>
+          <article class="concept-entry" id="concept-closures" data-concept-definition><h3>Higher magic closures</h3><p>The checked projection of the full displayed sequence to the spin–orbit shell breaks at 28, 50, 82, and 126.</p><span class="source-anchor"><code>commonHigherMagicClosures</code> · <code>ProjectedCommonHigherClosurePatternAt</code></span></article>
+          <article class="concept-entry" id="concept-data-scope" data-concept-definition><h3>Table II evidence scope</h3><p>Known and unambiguous assignments through 83, limited data beyond 83, and only a qualified report of no later exceptions.</p><span class="source-anchor"><code>EmpiricalDataScopeQualification</code></span></article>
+          <article class="concept-entry" id="concept-isotopes" data-concept-definition><h3>Qualified isotope agreement</h3><p>Satisfactory orbital and stability agreement over the selected data with all listed exceptions preserved.</p><span class="source-anchor"><code>EstablishedEmpiricalAssessment</code></span></article>
+          <article class="concept-entry" id="concept-crossing-caveat" data-concept-definition><h3>Crossing and pair-filling caveat</h3><p>The thallium h₁₁⁄₂–3s crossing and pair-only h₁₁⁄₂ appearance remain qualified empirical evidence.</p><span class="source-anchor"><code>EmpiricalOrderingQualificationCalculation</code></span></article>
+          <article class="concept-entry" id="concept-isomerism" data-concept-definition><h3>Shell-end isomerism</h3><p>The interpretation requiring a spin–orbit break, adjacent high-spin differences, and expected parity differences.</p><span class="source-anchor"><code>shellEndIsomerismExplainedAt</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Qualified shell and isomerism interpretation</h3><p>The closure account and shell-end isomerism interpretation together with the actual isotope, data-scope, ordering, paired-filling, and expected-parity qualifications.</p><span class="source-anchor"><code>CompleteScopedResult</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared spin–orbit closure model</h3><p>The reusable exact selected setup, reordering, capacity, filling, empirical match, explanation, grounding, and transfer semantics.</p><span class="source-anchor"><code>mayer_inputs_realize_selected_spin_orbit_shell_closure_setup</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, blocked shortcuts, and provenance</h2></div>
+        <p>The source map declares four routes, twenty claims, and twenty sourced steps. Coverage assigns every claim proposition-valued semantics, certifies all routes, and proves exhaustive realization. The qualified complete result is the declared main conclusion.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared outputs</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Spin and moment evidence</td><td>—</td><td>Setup, evidence calculation, higher-j preference</td><td><span class="status interpretation">independent evidence root</span></td></tr>
+          <tr><td>Spin–orbit shell closure</td><td>—</td><td>Setup, qualified table order, level and filling calculations, higher closures</td><td><span class="status approximation">independent controlled root</span></td></tr>
+          <tr><td>Isotope assessment</td><td>Shell closure</td><td>Empirical setup, Table II scope, isotope calculation, crossing/pairing qualification, qualified agreement</td><td><span class="status interpretation">dependent evidence route</span></td></tr>
+          <tr><td>Qualified conclusion</td><td>Spin evidence; shell closure; isotope assessment</td><td>Interpretive scope and complete result</td><td><span class="status interpretation">qualified shell and isomerism interpretation</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Spin evidence · <code>spin_moment_evidence_route_is_semantically_realized</code></summary><div>Certifies the selected assignments, higher-j support, and retained low-mass exceptions.</div></details>
+        <details><summary>Shell closure · <code>spin_orbit_shell_closure_route_is_semantically_realized</code></summary><div>Certifies the square-well setup, qualified Table I order, independent level-ordering contract, applied high-j level-order output, independent filling contract, all four separations and capacities, ordered filling, full displayed pattern assembly, and checked higher projection.</div></details>
+        <details><summary>Isotope assessment · <code>isotope_assessment_route_is_semantically_realized</code></summary><div>Reconstructs the closure result and observed enhanced stability from checked premises, assembles the empirical setup, and certifies Table II's evidence scope, every orbital, absence, exception, near-degenerate crossing, pair-filling caveat, agreement, and pattern-match output.</div></details>
+        <details><summary>Qualified conclusion · <code>qualified_conclusion_route_is_semantically_realized</code></summary><div>Reconstructs spin, shell, empirical, and interpretation inputs from checked premises and certifies the explanatory claims while preserving Mayer's own evidence, ordering, pairing, and parity qualifications.</div></details>
+
+        <h3>Source-mapped claim groups</h3>
+        <table><thead><tr><th>Claim group</th><th>Source anchor</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Spin setup, calculation, and higher-j evidence</td><td>journal p. 1969</td><td>Physical selection, evidence, interpretive inference</td></tr>
+          <tr><td>Shell setup, qualified table order, level calculation and applied result, binding-energy preference, filling calculation, closure result, and capacity formulae</td><td>journal p. 1969 and Table I</td><td>Controlled approximation and paper derivation</td></tr>
+          <tr><td>Empirical setup, Table II data scope, isotope calculation, crossing/pairing qualification, and qualified agreement</td><td>journal pp. 1969–1970</td><td>Physical comparison, evidence, interpretive inference</td></tr>
+          <tr><td>Interpretive scope and complete result</td><td>journal pp. 1969–1970, Mayer's own opening and final paragraphs</td><td>Interpretive inference and qualified assembly</td></tr>
+        </tbody></table>
+
+        <h3>Ten formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Correct higher-j quantum numbers</td><td>The physical binding-energy preference</td><td><code>higher_j_quantum_numbers_do_not_determine_binding_energy_order</code></td></tr>
+          <tr><td>Positive partner binding preferences</td><td>Splittings increasing with orbital angular momentum</td><td><code>positive_higher_j_preferences_do_not_supply_increasing_spin_orbit_splitting</code></td></tr>
+          <tr><td>Correct listed state multiplicity</td><td>The j = l ± ½ rule</td><td><code>named_spin_orbit_partners_do_not_supply_the_j_rule</code></td></tr>
+          <tr><td>Correct f₇⁄₂ assignment</td><td>The doubled-j capacity formula</td><td><code>named_table_one_state_count_does_not_supply_twice_j_capacity_formula</code></td></tr>
+          <tr><td>Ordered filling without assembly</td><td>A displayed closure pattern</td><td><code>ordered_filling_without_assembly_does_not_supply_a_displayed_pattern</code></td></tr>
+          <tr><td>Observed magic numbers</td><td>A level ordering</td><td><code>observed_magic_numbers_do_not_supply_a_level_ordering</code></td></tr>
+          <tr><td>Calculated shell closures</td><td>An exact within-shell Table I ordering</td><td><code>calculated_shell_closures_do_not_fix_exact_within_shell_table_order</code></td></tr>
+          <tr><td>Satisfactory shell assignments</td><td>An exact many-body energy</td><td><code>a_shell_assignment_can_fit_many_data_without_being_exact</code></td></tr>
+          <tr><td>No reported exceptions beyond 83</td><td>Complete post-83 assignment data</td><td><code>no_reported_exceptions_beyond_eighty_three_do_not_supply_complete_tail_data</code></td></tr>
+          <tr><td>A spin–orbit level break</td><td>Isomerism without adjacent high-spin levels</td><td><code>a_spin_orbit_level_break_does_not_explain_isomerism_without_adjacency</code></td></tr>
+        </tbody></table>
+
+        <h3>Six dependency audits</h3><p><code>routes_have_exact_predecessor_graph</code>, <code>local_inputs_do_not_claim_unearned_predecessors</code>, <code>calculation_and_interpretation_contracts_are_independent_hypotheses</code>, <code>source_ordered_result_steps_apply_selected_inputs_and_contracts</code>, <code>table_one_high_j_capacity_formulae_are_retained_from_shell_result</code>, and <code>filling_and_empirical_routes_consume_established_intermediates</code> keep the source order explicit: contracts enter independently, the filling result uses the applied level-order output, Table I capacity formulae project from the established shell result, and the empirical setup uses both calculated closure and observed stability. Coverage realizes those rules through <code>ClaimsHold</code>; route certificates establish availability only.</p>
+        <h3>Six epistemic-status audits</h3><p><code>shell_result_retains_controlled_model_status</code> preserves the approximation behind the closure calculation. <code>shell_result_retains_qualified_table_order</code> prevents the shell result from dropping Mayer's within-shell qualification. <code>empirical_result_retains_interpretive_status</code> preserves the qualified status of the isotope agreement. <code>empirical_result_retains_crossing_and_pairing_qualification</code> keeps the thallium and pair-filling caveats in that result. <code>empirical_result_retains_data_scope_qualification</code> keeps the known-through-83 and limited-tail evidence boundary in the same result. <code>complete_result_retains_interpretation_without_neighboring_open_obligations</code> preserves the interpretive status without importing the neighboring article's open-obligation status.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source structure. The nonempty result rules reconstruct their exact semantic inputs from <code>ClaimsHold</code>; neither isotope assessment nor the qualified conclusion restates inherited results as fresh theorem inputs. <code>every_source_claim_has_semantics</code> covers all twenty claims, <code>all_routes_are_semantically_realizable</code> constructs all four routes from raw inputs, and <code>route_semantic_realization_is_exhaustive</code> covers every route identifier. The shared closure route separately establishes every reusable claim and, with explicit grounding premises, transfers them to theory and observed-world semantics. These checks do not replace direct review of the original article boundary.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>Maria Goeppert Mayer, <em>On Closed Shells in Nuclei. II</em>, <em>Physical Review</em> 75 (1949), 1969–1970.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (68)</h3>
+            <p class="identifier-run"><code>a_supplied_moment_assignment_fixes_the_orbital_label</code><span aria-hidden="true"> · </span><code>manganese_spin_allows_both_d_and_f_orbitals</code><span aria-hidden="true"> · </span><code>manganese_spin_does_not_establish_an_f_five_half_assignment</code><span aria-hidden="true"> · </span><code>cobalt_spin_agreement_does_not_supply_the_expected_f_orbital</code><span aria-hidden="true"> · </span><code>europium_spin_agreement_does_not_supply_the_expected_d_orbital</code><span aria-hidden="true"> · </span><code>niobium_report_selects_the_higher_j_g_partner</code><span aria-hidden="true"> · </span><code>doubtful_molybdenum_spin_is_not_a_confirmed_assignment_exception</code><span aria-hidden="true"> · </span><code>physical_pair_has_positive_orbital_angular_momentum</code><span aria-hidden="true"> · </span><code>binding_energies_are_the_same_interaction_doublet</code><span aria-hidden="true"> · </span><code>physical_partner_pair_exhibits_nonvacuous_interaction_spectrum</code><span aria-hidden="true"> · </span><code>favored_binding_order_fixes_the_sign_of_the_interaction</code><span aria-hidden="true"> · </span><code>selected_high_j_twice_j_values_and_capacities_retain_table_one_formulae</code><span aria-hidden="true"> · </span><code>selected_spin_reports_retain_the_low_mass_discrepancies</code><span aria-hidden="true"> · </span><code>selected_moment_reports_retain_exceptions_despite_matching_spins</code><span aria-hidden="true"> · </span><code>odd_nucleus_data_support_high_j_ordering_with_stated_exceptions</code><span aria-hidden="true"> · </span><code>established_spin_evidence_preserves_partial_orbital_information</code><span aria-hidden="true"> · </span><code>within_shell_close_levels_qualify_table_order_without_erasing_partner_order</code><span aria-hidden="true"> · </span><code>strong_spin_orbit_calculation_establishes_level_order_outputs</code><span aria-hidden="true"> · </span><code>level_order_derives_higher_j_partner_binding_energy_preferences</code><span aria-hidden="true"> · </span><code>level_order_retains_strictly_increasing_spin_orbit_binding_gaps</code><span aria-hidden="true"> · </span><code>favored_partner_has_same_orbital_l_and_positive_binding_gap</code><span aria-hidden="true"> · </span><code>established_level_order_and_filling_yield_higher_magic_closures</code><span aria-hidden="true"> · </span><code>strong_spin_orbit_ordering_and_filling_yield_higher_magic_closures</code><span aria-hidden="true"> · </span><code>selected_partner_quantum_numbers_realize_j_equals_l_plus_or_minus_half</code><span aria-hidden="true"> · </span><code>ordered_filling_assembles_displayed_closure_pattern</code><span aria-hidden="true"> · </span><code>displayed_closure_pattern_projects_common_higher_closures</code><span aria-hidden="true"> · </span><code>established_shell_closure_retains_table_one_high_j_capacity_formulae</code><span aria-hidden="true"> · </span><code>established_shell_closure_retains_higher_j_binding_energy_preferences</code><span aria-hidden="true"> · </span><code>established_shell_closure_exhibits_actual_spin_orbit_spectra</code><span aria-hidden="true"> · </span><code>established_shell_closure_requires_negative_spin_orbit_coefficients</code><span aria-hidden="true"> · </span><code>established_shell_closure_retains_strictly_increasing_spin_orbit_binding_gaps</code><span aria-hidden="true"> · </span><code>table_two_data_scope_retains_known_assignments_and_limited_tail</code><span aria-hidden="true"> · </span><code>thallium_crossing_and_pair_filling_remain_qualified</code><span aria-hidden="true"> · </span><code>isotope_assignments_and_ordering_qualifications_support_the_scheme</code><span aria-hidden="true"> · </span><code>isotope_assignments_and_retained_ordering_evidence_support_the_scheme</code><span aria-hidden="true"> · </span><code>shell_closures_and_data_support_qualified_shell_and_isomerism_interpretation</code><span aria-hidden="true"> · </span><code>complete_result_retains_mayers_evidence_and_ordering_qualifications</code><span aria-hidden="true"> · </span><code>qualified_interpretation_accounts_for_observed_higher_closures</code><span aria-hidden="true"> · </span><code>spin_orbit_shell_closure_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>mayer_inputs_realize_selected_spin_orbit_shell_closure_setup</code><span aria-hidden="true"> · </span><code>established_shell_closure_makes_shared_route_applicable</code><span aria-hidden="true"> · </span><code>mayer_source_inputs_realize_structural_spin_orbit_closure_explanation</code><span aria-hidden="true"> · </span><code>mayer_source_inputs_realize_source_structural_spin_orbit_closure_explanation</code><span aria-hidden="true"> · </span><code>established_shell_closure_establishes_shared_spin_orbit_closure</code><span aria-hidden="true"> · </span><code>established_shell_closure_exhibits_nonvacuous_shared_spin_orbit_shell_closure</code><span aria-hidden="true"> · </span><code>mayer_shell_closure_realizes_shared_mechanistic_explanation</code><span aria-hidden="true"> · </span><code>established_mayer_closure_realizes_every_shared_claim</code><span aria-hidden="true"> · </span><code>mayer_shell_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>established_shell_closure_establishes_grounded_shared_closure</code><span aria-hidden="true"> · </span><code>grounded_mayer_closure_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>positive_higher_j_preferences_do_not_supply_increasing_spin_orbit_splitting</code><span aria-hidden="true"> · </span><code>higher_j_quantum_numbers_do_not_determine_binding_energy_order</code><span aria-hidden="true"> · </span><code>named_table_one_state_count_does_not_supply_twice_j_capacity_formula</code><span aria-hidden="true"> · </span><code>named_spin_orbit_partners_do_not_supply_the_j_rule</code><span aria-hidden="true"> · </span><code>ordered_filling_without_assembly_does_not_supply_a_displayed_pattern</code><span aria-hidden="true"> · </span><code>observed_magic_numbers_do_not_supply_a_level_ordering</code><span aria-hidden="true"> · </span><code>calculated_shell_closures_do_not_fix_exact_within_shell_table_order</code><span aria-hidden="true"> · </span><code>reported_evidence_boundary_retains_nonzero_many_body_interaction</code><span aria-hidden="true"> · </span><code>a_shell_assignment_can_fit_many_data_without_being_exact</code><span aria-hidden="true"> · </span><code>no_reported_exceptions_beyond_eighty_three_do_not_supply_complete_tail_data</code><span aria-hidden="true"> · </span><code>source_h_and_s_levels_realize_isomerism_adjacency</code><span aria-hidden="true"> · </span><code>a_spin_orbit_level_break_does_not_explain_isomerism_without_adjacency</code><span aria-hidden="true"> · </span><code>increasing_splittings_do_not_require_increasing_coupling_magnitudes</code><span aria-hidden="true"> · </span><code>actual_higher_j_preferences_do_not_supply_increasing_splittings</code><span aria-hidden="true"> · </span><code>both_f_interactions_have_physical_nonzero_spectra</code><span aria-hidden="true"> · </span><code>reversing_the_interaction_preserves_labels_but_not_binding_order</code><span aria-hidden="true"> · </span><code>reversing_the_f_interaction_changes_the_actual_filled_shell</code><span aria-hidden="true"> · </span><code>a_nonzero_f_splitting_does_not_supply_the_twenty_eight_closure</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (7)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>spin_moment_evidence_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>spin_orbit_shell_closure_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>isotope_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>qualified_conclusion_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (15)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>local_inputs_do_not_claim_unearned_predecessors</code><span aria-hidden="true"> · </span><code>calculation_and_interpretation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>source_ordered_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>table_one_high_j_capacity_formulae_are_retained_from_shell_result</code><span aria-hidden="true"> · </span><code>filling_and_empirical_routes_consume_established_intermediates</code><span aria-hidden="true"> · </span><code>shell_result_retains_controlled_model_status</code><span aria-hidden="true"> · </span><code>shell_result_retains_qualified_table_order</code><span aria-hidden="true"> · </span><code>empirical_result_retains_interpretive_status</code><span aria-hidden="true"> · </span><code>empirical_result_retains_crossing_and_pairing_qualification</code><span aria-hidden="true"> · </span><code>empirical_result_retains_data_scope_qualification</code><span aria-hidden="true"> · </span><code>complete_result_retains_interpretation_without_neighboring_open_obligations</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (20)</h3>
+            <p class="identifier-run"><code>spinEvidenceSetup</code><span aria-hidden="true"> · </span><code>spinEvidenceCalculation</code><span aria-hidden="true"> · </span><code>highJOrderingEvidence</code><span aria-hidden="true"> · </span><code>shellClosureSetup</code><span aria-hidden="true"> · </span><code>levelOrderQualification</code><span aria-hidden="true"> · </span><code>spinOrbitLevelCalculation</code><span aria-hidden="true"> · </span><code>spinOrbitLevelOrderOutputs</code><span aria-hidden="true"> · </span><code>higherJBindingEnergyPreference</code><span aria-hidden="true"> · </span><code>shellFillingCalculation</code><span aria-hidden="true"> · </span><code>higherMagicClosures</code><span aria-hidden="true"> · </span><code>tableOneHighJCapacityFormulae</code><span aria-hidden="true"> · </span><code>observedHigherClosureStability</code><span aria-hidden="true"> · </span><code>empiricalAssessmentSetup</code><span aria-hidden="true"> · </span><code>empiricalDataScopeQualification</code><span aria-hidden="true"> · </span><code>isotopeAssignmentCalculation</code><span aria-hidden="true"> · </span><code>empiricalOrderingQualificationCalculation</code><span aria-hidden="true"> · </span><code>qualifiedOrderingEvidence</code><span aria-hidden="true"> · </span><code>qualifiedEmpiricalAgreement</code><span aria-hidden="true"> · </span><code>interpretationAndScope</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (20)</h3>
+            <p class="identifier-run"><code>spinSetup</code><span aria-hidden="true"> · </span><code>spinCalculation</code><span aria-hidden="true"> · </span><code>spinResult</code><span aria-hidden="true"> · </span><code>shellSetup</code><span aria-hidden="true"> · </span><code>tableOrderQualification</code><span aria-hidden="true"> · </span><code>levelCalculation</code><span aria-hidden="true"> · </span><code>levelResult</code><span aria-hidden="true"> · </span><code>bindingEnergyOrder</code><span aria-hidden="true"> · </span><code>fillingCalculation</code><span aria-hidden="true"> · </span><code>shellResult</code><span aria-hidden="true"> · </span><code>tableOneCapacityFormulae</code><span aria-hidden="true"> · </span><code>observedStability</code><span aria-hidden="true"> · </span><code>empiricalSetup</code><span aria-hidden="true"> · </span><code>dataScopeQualification</code><span aria-hidden="true"> · </span><code>isotopeCalculation</code><span aria-hidden="true"> · </span><code>orderingQualificationCalculation</code><span aria-hidden="true"> · </span><code>orderingQualificationEvidence</code><span aria-hidden="true"> · </span><code>empiricalResult</code><span aria-hidden="true"> · </span><code>interpretationScope</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (20)</h3>
+            <p class="identifier-run"><code>stateSpinSetup</code><span aria-hidden="true"> · </span><code>supplySpinCalculation</code><span aria-hidden="true"> · </span><code>deriveSpinResult</code><span aria-hidden="true"> · </span><code>stateShellSetup</code><span aria-hidden="true"> · </span><code>stateTableOrderQualification</code><span aria-hidden="true"> · </span><code>supplyLevelCalculation</code><span aria-hidden="true"> · </span><code>deriveLevelResult</code><span aria-hidden="true"> · </span><code>deriveBindingEnergyOrder</code><span aria-hidden="true"> · </span><code>supplyFillingCalculation</code><span aria-hidden="true"> · </span><code>deriveShellResult</code><span aria-hidden="true"> · </span><code>retainTableOneHighJCapacityFormulae</code><span aria-hidden="true"> · </span><code>stateObservedStability</code><span aria-hidden="true"> · </span><code>assembleEmpiricalSetup</code><span aria-hidden="true"> · </span><code>stateDataScopeQualification</code><span aria-hidden="true"> · </span><code>supplyIsotopeCalculation</code><span aria-hidden="true"> · </span><code>supplyOrderingQualificationCalculation</code><span aria-hidden="true"> · </span><code>deriveOrderingQualificationEvidence</code><span aria-hidden="true"> · </span><code>deriveEmpiricalResult</code><span aria-hidden="true"> · </span><code>supplyInterpretationScopeCalculation</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (4)</h3>
+            <p class="identifier-run"><code>spinMomentEvidence</code><span aria-hidden="true"> · </span><code>spinOrbitShellClosure</code><span aria-hidden="true"> · </span><code>isotopeAssessment</code><span aria-hidden="true"> · </span><code>qualifiedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (4)</h3>
+            <p class="identifier-run"><code>oddNucleusSpinEvidence</code><span aria-hidden="true"> · </span><code>strongSpinOrbitLevelFilling</code><span aria-hidden="true"> · </span><code>isotopeAssignmentComparison</code><span aria-hidden="true"> · </span><code>qualifiedShellAndIsomerismInterpretation</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="spinMomentEvidence">
+        <h3 data-route-field="identifier"><code>spinMomentEvidence</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>oddNucleusSpinEvidence</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSpinSetup</code>, <code>supplySpinCalculation</code>, <code>deriveSpinResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>spinSetup</code>, <code>spinCalculation</code>, <code>spinResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="spinOrbitShellClosure">
+        <h3 data-route-field="identifier"><code>spinOrbitShellClosure</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>strongSpinOrbitLevelFilling</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateShellSetup</code>, <code>stateTableOrderQualification</code>, <code>supplyLevelCalculation</code>, <code>deriveLevelResult</code>, <code>deriveBindingEnergyOrder</code>, <code>supplyFillingCalculation</code>, <code>deriveShellResult</code>, <code>retainTableOneHighJCapacityFormulae</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>shellSetup</code>, <code>tableOrderQualification</code>, <code>levelCalculation</code>, <code>levelResult</code>, <code>bindingEnergyOrder</code>, <code>fillingCalculation</code>, <code>shellResult</code>, <code>tableOneCapacityFormulae</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="isotopeAssessment">
+        <h3 data-route-field="identifier"><code>isotopeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>isotopeAssignmentComparison</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>spinOrbitShellClosure</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateObservedStability</code>, <code>assembleEmpiricalSetup</code>, <code>stateDataScopeQualification</code>, <code>supplyIsotopeCalculation</code>, <code>supplyOrderingQualificationCalculation</code>, <code>deriveOrderingQualificationEvidence</code>, <code>deriveEmpiricalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>observedStability</code>, <code>empiricalSetup</code>, <code>dataScopeQualification</code>, <code>isotopeCalculation</code>, <code>orderingQualificationCalculation</code>, <code>orderingQualificationEvidence</code>, <code>empiricalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="qualifiedConclusion">
+        <h3 data-route-field="identifier"><code>qualifiedConclusion</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedShellAndIsomerismInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>spinMomentEvidence</code>, <code>spinOrbitShellClosure</code>, <code>isotopeAssessment</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyInterpretationScopeCalculation</code>, <code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>interpretationScope</code>, <code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition preserves four routes, twenty claims, two independent roots, higher-j evidence with exceptions, explicit doubled-j partner semantics, qualified Table I ordering, the spin–orbit ordering and filling calculation, seven displayed closures, the higher-pattern projection, separately supplied observed stability, Table II's limited-data scope, the thallium crossing and pair-filling caveat, and the isomerism and expected-parity interpretation. The neighboring letter is not part of Mayer's conclusion. The shared model, ten countermodels, and source and semantic audits retain their distinct roles.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Mayer1949.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Mayer1949/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Mayer1949/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-spin-evidence","label":"Evidence: odd-nucleus spins","terms":["odd-nucleus spin evidence","spin and magnetic-moment","higher-j states","low-mass exceptions"]},
+      {"target":"concept-square-well","label":"Model: square-well particle scheme","terms":["square-well particle scheme","square-well ordering","independent-particle approximation","particle model"]},
+      {"target":"concept-qualified-table","label":"Qualification: Table I order","terms":["qualified Table I order","within-shell levels","exact table order","same-l spin partners"]},
+      {"target":"concept-higher-j","label":"Mechanism: higher-j reordering","terms":["higher-j reordering","higher-j partners","strong spin–orbit coupling","spin–orbit splitting"]},
+      {"target":"concept-closures","label":"Result: higher magic closures","terms":["higher magic closures","higher closures","magic numbers","28, 50, 82, and 126"]},
+      {"target":"concept-data-scope","label":"Evidence: Table II scope","terms":["Table II evidence scope","known and unambiguous assignments","limited data beyond 83","no later exceptions"]},
+      {"target":"concept-isotopes","label":"Comparison: qualified isotope agreement","terms":["qualified isotope agreement","isotope comparison","orbital assignments","satisfactory agreement"]},
+      {"target":"concept-crossing-caveat","label":"Qualification: crossing and pairs","terms":["thallium crossing","near-degenerate crossing","pair-only h11/2","pair-filling caveat"]},
+      {"target":"concept-isomerism","label":"Interpretation: shell-end isomerism","terms":["shell-end isomerism","isomerism explanation","adjacent high-spin","parity difference"]},
+      {"target":"concept-scope","label":"Scope: qualified shell interpretation","terms":["qualified shell and isomerism interpretation","evidence qualifications","ordering qualifications","expected parity"]},
+      {"target":"concept-shared","label":"Shared semantics: shell closure","terms":["shared spin–orbit closure model","shared shell-closure model","shared adapter"]},
+      {"target":"eq-spin-evidence","label":"Equation 1: higher-j evidence","terms":["evidence favoring the higher-j"]},
+      {"target":"eq-level-ordering","label":"Equation 2: partner ordering","terms":["f₇⁄₂ below","g₉⁄₂ below"]},
+      {"target":"eq-capacities","label":"Equation 3: level capacities","terms":["capacity(f₇⁄₂)","capacity(i₁₃⁄₂)"]},
+      {"target":"eq-magic-closures","label":"Equation 4: closure pattern","terms":["displayed closures"]},
+      {"target":"eq-empirical-agreement","label":"Equation 5: empirical assessment","terms":["doubtful or contrary assignment"]},
+      {"target":"eq-isomerism","label":"Equation 6: isomerism interpretation","terms":["spin–orbit level break"]},
+      {"target":"eq-complete-result","label":"Equation 7: qualified conclusion","terms":["with stated exceptions, limited data"]},
+      {"target":"eq-shared-closure","label":"Equation 8: shared shell route","terms":["split-level capacities"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

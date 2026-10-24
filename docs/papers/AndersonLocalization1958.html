@@ -1,0 +1,1112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Anderson's 1958 localization paper.">
+  <title>Absence of Diffusion in Certain Random Lattices — The Logical Anatomy of Anderson 1958</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 010</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Disordered quantum transport</p>
+      <h1>Absence of Diffusion in Certain Random Lattices</h1>
+      <p class="subtitle">
+        The logical anatomy of locator statistics, multiple-scattering convergence,
+        probabilistic localization, and qualified no diffusion
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> P. W. Anderson</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.AndersonLocalization1958</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">In an isolated dilute random-site model with sufficiently short-range coupling and dominant disorder, a typical state is probabilistically localized and the model exhibits no diffusion</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">10 routes · 32 semantic claims · 3 controlled approximation layers · 4 interpretive routes</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization separates ten routes. The selected system is
+          an isolated three-dimensional family of regular or random sites with
+          independent random site energies, specified disorder width and
+          density, one initially localized excitation, and transfer couplings.
+          Its source-level setup retains the value equation
+          <em>i</em> d<em>a</em><sub>j</sub>/d<em>t</em> =
+          <em>E</em><sub>j</sub><em>a</em><sub>j</sub> +
+          Σ<sub><em>k</em> ≠ <em>j</em></sub>
+          <em>V</em><sub><em>j</em><em>k</em></sub><em>a</em><sub><em>k</em></sub>
+          together with unit initial amplitude on the selected site and zero
+          amplitude elsewhere.
+          The first-order branch also retains
+          <em>X</em>(<em>s</em>) =
+          Σ<sub><em>j</em> ≠ 0</sub>
+          |<em>V</em><sub>0<em>j</em></sub>|<sup>2</sup> /
+          (<em>s</em><sup>2</sup> + <em>E</em><sub><em>j</em></sub><sup>2</sup>)
+          and Im <em>V</em><sub>0</sub>(<em>s</em>) =
+          −<em>sX</em>(<em>s</em>) before the probability distribution is
+          imported.
+          It now also retains the Markoff-Holtsmark Fourier representation
+          <em>P</em>(<em>X</em>) =
+          ∫ exp(<em>ixX</em>) φ(<em>x</em>) d<em>x</em>, the exponent
+          integral defining φ, equation (32)'s small-<em>x</em>
+          approximation, and equation (33)'s large-<em>X</em>
+          <em>X</em><sup>−3/2</sup> density.
+          In the faster-than-inverse-cube regime, the first locator calculation
+          gives a finite typical locator and no first-order decay even though
+          the mean diverges because of rare resonances; an averaged transition
+          rate is therefore not accepted as typical transport. A distinct
+          controlled random-distance calculation identifies inverse-cube decay
+          as the interaction-range boundary but explicitly does not determine a
+          quantitative critical disorder ratio. For the all-orders route,
+          coherent virtual returns to the initial state are separated from
+          real transitions, with the former resummed into a diagonal wave
+          matrix and the latter retained in the model operator. Repeated
+          indices are then resummed into dressed denominators, the remaining
+          expansion runs over nonrepeating paths, and finite-connectivity and
+          flat-energy-distribution approximations enter a critical-ratio
+          estimate. At selected low-density, disorder-dominated parameters,
+          high-order terms are exponentially small with high probability and
+          the locator series converges. Localization is then an interpretive
+          spectral step, not a synonym for convergence: at an independently
+          chosen energy in a finite random lattice, Green-function poles,
+          finite pole amplitudes, distance decay, and suppressed distant
+          eigenstate amplitudes yield a localized typical exact state and a
+          qualified infinite-system limit. A typical perturbed state is
+          localized with probability one, while neither a global site-to-
+          eigenstate correspondence nor unqualified localization of every state
+          is established. A further interpretation turns spatial confinement,
+          a separately supplied uniform spatial-tail interpretation, and a
+          positive infinite-volume spectral pole weight into no diffusion for
+          the isolated short-range model. The pole weight is computed from a
+          finite normalized locator limit; its infinite-volume persistence
+          needs uniform control and a tracked-weight limit. It is not a lower
+          bound on the instantaneous return amplitude. The
+          inverse-cube case is separate: its locator diverges logarithmically,
+          its self-energy remains finite, and long jumps produce only a rough,
+          exponentially small estimate of very slow nonexponential transport.
+          Baths, high density, strong coupling, long virtual paths, transfer to
+          experimental systems, and universality of the critical ratio remain
+          explicit limitations.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> The paper reconstruction draws its
+        physical statements, dependencies, equations, epistemic qualifiers,
+        and source locators from <code>AndersonLocalization1958.lean</code>,
+        <code>AndersonLocalization1958/SourceMap.lean</code>, and
+        <code>AndersonLocalization1958/Coverage.lean</code>, with independent
+        boundary checks in <code>AndersonLocalization1958/Fidelity.lean</code>.
+        Separately labeled reuse examples draw from the
+        <a href="../../scripts/CheckIndependentReuse.lean">independent Lean clients</a>.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#model-first-order">2 · Model and first order</a>
+      <a href="#range-high-order">3 · Range and all orders</a>
+      <a href="#localization">4 · Spectral localization</a>
+      <a href="#no-diffusion">5 · No diffusion</a>
+      <a href="#inverse-cube">6 · Inverse-cube boundary</a>
+      <a href="#qualified-scope">7 · Qualified scope</a>
+      <a href="#boundaries">8 · Logical boundaries</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>No diffusion is the end of a multi-scale argument, not the first-order locator result</h2>
+        </div>
+
+        <p class="lead dropcap">
+          The formalization insists on five separations. Typical behavior is not
+          the mean of a heavy-tailed locator distribution. First-order nondecay
+          is not all-orders convergence. A coherent virtual return is not a
+          real transition merely because it is resummed. Convergent locator and Green-function
+          expansions are not yet localization without a spectral interpretation.
+          Localization is not yet no diffusion without a dynamical confinement
+          bridge. The paper’s conclusion emerges only after these boundaries
+          are crossed explicitly.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy">
+            <strong>Isolated random-site model and short-range regime</strong>
+            <span>three dimensions · independent random energies · equation (1) · one-site initial amplitudes · no thermal reservoir · coupling faster than inverse cube</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-columns">
+            <div class="route-node mode">
+              <strong>Typical first-order nontransport</strong>
+              <span>finite typical locator · divergent mean from rare resonances · no first-order decay</span>
+            </div>
+            <div class="route-node mode">
+              <strong>Interaction-range boundary</strong>
+              <span>controlled random-distance estimate · inverse cube versus faster decay · no quantitative threshold</span>
+            </div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary">
+            <strong>High-order path convergence</strong>
+            <span>coherent virtual returns versus real transitions · repeated-index resummation · nonrepeating paths · controlled critical-ratio estimate · exponentially probable suppression</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node extension">
+            <strong>Green-function interpretation → probabilistic localization → no diffusion</strong>
+            <span>fixed independent energy · finite-system poles · distance decay · qualified infinite limit · spatial confinement</span>
+          </div>
+          <div class="route-independent">
+            <div class="route-columns">
+              <div class="route-node">
+                <strong>Inverse-cube boundary route</strong>
+                <span>logarithmic locator divergence · finite self-energy · long-jump slow nonexponential transport</span>
+              </div>
+              <div class="route-node">
+                <strong>Qualified scope and complete assessment</strong>
+                <span>baths · density · coupling · long paths · experimental transfer · nonuniversal threshold</span>
+              </div>
+            </div>
+          </div>
+          <figcaption id="route-caption">
+            Figure 1. The ten source-mapped routes. The inverse-cube calculation
+            branches directly from the common model and is not part of the
+            short-range no-diffusion chain. The complete route conjoins seven
+            established outputs without erasing their qualifications.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger of the main transitions</caption>
+          <thead><tr><th>Transition</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Random lattice, short-range, high-order, and inverse-cube setups</td><td><span class="status principle">physical premises</span></td></tr>
+            <tr><td>First-order locator distribution and typical nondecay</td><td><span class="status paper-derivation">paper calculation</span></td></tr>
+            <tr><td>Power-law range boundary</td><td><span class="status approximation">controlled approximation</span></td></tr>
+            <tr><td>Coherent virtual returns to real transitions</td><td><span class="status paper-derivation">paper calculation</span></td></tr>
+            <tr><td>Multiple-scattering resummation and critical-ratio estimate</td><td><span class="status approximation">controlled approximation</span></td></tr>
+            <tr><td>Green-function convergence to localization</td><td><span class="status interpretation">interpretive inference</span></td></tr>
+            <tr><td>Localization to model-internal no diffusion</td><td><span class="status interpretation">interpretive bridge</span></td></tr>
+            <tr><td>Inverse-cube transport rate and behavior</td><td><span class="status approximation">controlled approximation</span></td></tr>
+            <tr><td>Scope assessment and complete paper assessment</td><td><span class="status interpretation">interpretive inferences</span></td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note">
+          <h3>What Lean checks</h3>
+          <p>
+            Lean checks the exact dependency structure among all ten routes and
+            thirty-two semantic claims. It retains equation (1) and the one-site
+            initial amplitudes through actual future derivatives and a
+            summable hopping action restricted to sites <em>k</em> ≠ <em>j</em>.
+            Hermitian compatibility yields finite-site probability conservation. It
+            also retains equations (9), (11), and (28) as a paper-local
+            squared-coupling locator sum and imaginary-self-energy relation,
+            plus equations (29)-(33) as explicit Fourier, characteristic,
+            radial-energy, approximation, and large-tail formulas. Their
+            analytic integral evaluation remains imported mathematics. Lean
+            does not reproduce repeated-scattering resummation, path
+            counting, probability estimates, or spectral analysis. Each remains
+            an explicit proposition-valued calculation with its full output.
+          </p>
+        </div>
+      </section>
+
+      <section id="model-first-order">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>The selected model isolates one excitation in a random energy landscape</h2>
+        </div>
+
+        <p class="lead">
+          The common setup selects a three-dimensional site family whose
+          positions may themselves be regular or random. The localized site
+          basis carries independent random site energies with a specified
+          distribution width and density. Couplings transfer a single
+          excitation, initially localized on one site, and the amplitude obeys
+          the selected evolution equation. The setup is assembled only after
+          the actual amplitude dynamics and the one-site initial amplitudes are
+          supplied; the opaque equation and localization labels alone do not
+          provide those formulas. The model is isolated from any external
+          thermal reservoir. Hermitian off-diagonal matrix elements are an
+          explicit compatibility condition for its closed Hamiltonian in the
+          orthogonal site basis, not a consequence of the no-bath label alone.
+        </p>
+
+        <div class="equation" id="eq-amplitude-dynamics">
+          <em>i</em> d<em>a</em><sub>j</sub>(<em>t</em>)/d<em>t</em>
+          = <em>E</em><sub>j</sub><em>a</em><sub>j</sub>(<em>t</em>)
+          + Σ<sub><em>k</em> ≠ <em>j</em></sub>
+          <em>V</em><sub><em>j</em><em>k</em></sub>
+          <em>a</em><sub><em>k</em></sub>(<em>t</em>),
+          <br><em>a</em><sub>0</sub>(0) = 1,
+          &nbsp;&nbsp;<em>a</em><sub>j</sub>(0) = 0 for <em>j</em> ≠ 0.
+          <span class="condition">frequency-unit dynamics for t &gt;= 0; actual amplitude derivatives and a summable hopping action</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+<div class="equation" id="eq-anderson-defined-evolution">
+          h_j(t)=sum_(k!=j) V_jk*a_k(t), with a summable row.<br>
+          a_j'(t)=-i*(E_j*a_j(t)+h_j(t)), t&gt;=0; E_j real; hbar=1.<br>
+          a_j(0)=delta_(j,j0).
+          <span class="condition">The derivative belongs to the actual amplitude, not an independent readout.</span>
+          <span class="condition">At t=0 the derivative is taken within the future-time domain.</span>
+        </div>
+
+<div class="equation" id="eq-anderson-probability-flow">
+          P_j(t)=|a_j(t)|^2; P_j'(t)=2*Im(conj(a_j(t))*h_j(t)).<br>
+          J_(j&lt;-k)=2*Im(conj(a_j)*V_jk*a_k), for k!=j.<br>
+          V_jk=conj(V_kj) gives J_(j&lt;-k)=-J_(k&lt;-j).<br>
+          For finite site sets: sum_j P_j'(t)=0 and sum_j P_j(t)=1.
+          <span class="condition">Normalization is derived from actual evolution, Hermitian hopping, and the single-site initial datum.</span>
+          <span class="condition">No infinite-sum derivative interchange or general infinite-site norm theorem is inferred.</span>
+        </div>
+
+<div class="equation" id="eq-anderson-evolution-controls">
+          Frozen a=(1,0), H=[[0,1],[1,0]]: sum_j |a_j|^2=1.<br>
+          An assigned d=-i*H*a satisfies i*d=H*a, but d is not da/dt.<br>
+          One-way H=[[0,0],[1,0]], a=(1,-i*t): i*da/dt=H*a.<br>
+          Its total probability is 1+t^2, and H is not Hermitian.<br>
+          On one site with E=0 and V_jj=5+2*i, the off-diagonal action is zero.
+          <span class="condition">Including V_jj changes the source equation; its diagonal contribution is excluded.</span>
+          <span class="condition">These are constructed dynamics controls, not realizations of Anderson's random-disorder localization.</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Random-lattice formula-retention theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The local model, equation (1), and single-site amplitudes establish
+            the selected random-lattice setup. The setup and the first-order
+            result both retain the two formulas, exposed by
+            <code>random_lattice_setup_retains_equation_one_and_initial_amplitudes</code>
+            and <code>first_order_nontransport_retains_equation_one_and_initial_amplitudes</code>.
+            The same setup now derives the actual local probability-flow law
+            and, for finite site sets, unit total probability. An unbounded
+            coherent lattice supplies a positive realization of the actual
+            hopping-sum interface. An independent three-site client uses
+            conjugate imaginary hoppings 3i and -3i with sine/cosine amplitudes
+            to check current signs and conservation without production control witnesses.
+          </p>
+          <span class="source-anchor"><code>random_lattice_local_setup_equation_one_and_initial_amplitudes_establish_setup</code> · Physical Review p. 1493, equation (1); pp. 1493-1494, single-site preparation</span>
+        </div>
+
+        <div class="notation-strip">
+          <h3>Paper-local regime labels</h3>
+          <dl>
+            <div><dt>W</dt><dd>disorder width</dd></div>
+            <div><dt>ρ</dt><dd>site density</dd></div>
+            <div><dt>J(r)</dt><dd>schematic transfer-coupling tail</dd></div>
+          </dl>
+        </div>
+
+        <h3>Typical and mean locators answer different questions</h3>
+        <p>
+          For coupling tails falling faster than inverse cube, the first-order
+          calculation Laplace-transforms the amplitude equation, expands the
+          self-energy, identifies the locator controlling its imaginary part,
+          and computes the locator distribution. Rare resonances make the mean
+          diverge even though the typical locator remains finite.
+        </p>
+
+        <div class="equation" id="eq-first-order-locator">
+          <em>X</em>(<em>s</em>) =
+          Σ<sub><em>j</em> ≠ 0</sub>
+          |<em>V</em><sub>0<em>j</em></sub>|<sup>2</sup> /
+          (<em>s</em><sup>2</sup> + <em>E</em><sub><em>j</em></sub><sup>2</sup>),
+          <br>Im <em>V</em><sub>0</sub>(<em>s</em>) =
+          −<em>sX</em>(<em>s</em>), &nbsp;&nbsp;<em>s</em> &gt; 0.
+          <span class="condition">the sum remains off-diagonal; each denominator is positive and the imaginary self-energy is nonpositive</span>
+          <span class="eqno">(9), (11), (28)</span>
+        </div>
+
+        <div class="equation" id="eq-markoff-holtsmark">
+          <em>P</em>(<em>X</em>) =
+          ∫ exp(<em>ixX</em>) φ(<em>x</em>) d<em>x</em>,
+          &nbsp;&nbsp; φ(<em>x</em>) = exp[−<em>nI</em>(<em>x</em>,<em>s</em>)],
+          <br><em>I</em> =
+          ∫ <em>P</em>(<em>E</em>) d<em>E</em> 4π
+          ∫<sub>0</sub><sup>∞</sup> <em>r</em><sup>2</sup> d<em>r</em>
+          [1 − exp(<em>ixV</em>(<em>r</em>)<sup>2</sup> /
+          (<em>E</em><sup>2</sup> + <em>s</em><sup>2</sup>))].
+          <span class="condition">equations (29)-(31); Bochner integrability remains an explicit imported hypothesis</span>
+          <span class="eqno">(29)-(31)</span>
+        </div>
+
+        <div class="equation" id="eq-heavy-tail">
+          <em>P</em>(<em>X</em>) =
+          <em>n</em>⟨<em>V</em>⟩ /
+          (<em>W X</em><sup>3/2</sup>)
+          exp[−(2<em>n</em>Γ(1/2)⟨<em>V</em>⟩/<em>W</em>)<sup>2</sup> /
+          <em>X</em>].
+          <span class="condition">equation (32) remains a small-x approximation; equation (33) is retained only on the declared large-X range</span>
+          <span class="eqno">(32), (33)</span>
+        </div>
+
+        <div class="equation" id="eq-first-order">
+          locator<sub>typical</sub> finite,
+          &nbsp;&nbsp; mean(locator) divergent because of rare resonances,
+          <br>averaged transition rate ≠ typical transport,
+          &nbsp;&nbsp; first-order decay absent.
+          <span class="condition">all four distinctions are retained outputs of the first-order calculation</span>
+          <span class="eqno">route output</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Typical first-order nontransport theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The short-range setup and locator calculation establish finite
+            typical behavior, a divergent rare-resonance mean, failure of the
+            averaged rate as a typical diagnostic, and no first-order decay.
+            The established result also retains the Laplace transform,
+            self-energy expansion, locator control, distribution calculation,
+            finite-typical-locator nondecay bridge, and the literal locator
+            and probability source formulas; these are exposed by
+            <code>first_order_nontransport_retains_source_formula</code> and
+            <code>first_order_nontransport_retains_probability_source_formula</code>
+            together with
+            <code>first_order_nontransport_retains_laplace_locator_and_nondecay_bridge</code>.
+            At positive Laplace scale,
+            <code>first_order_locator_source_formula_retains_nonpositive_imaginary_self_energy</code>
+            checks the sign consequence.
+            For large <em>X</em>,
+            <code>first_order_probability_source_formula_retains_large_x_density_envelope</code>
+            checks the inverse-three-halves envelope.
+          </p>
+          <span class="source-anchor"><code>typical_locator_distribution_establishes_first_order_nontransport</code> · Physical Review pp. 1494–1499, equations (2)–(36)</span>
+        </div>
+
+        <div class="precision-note">
+          <strong>Statistical caution.</strong> A divergent mean is not read as
+          typical transport. The heavy tail records rare resonances; the route’s
+          typical-state conclusion is controlled by the finite typical locator.
+        </div>
+      </section>
+
+      <section id="range-high-order">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>The inverse-cube threshold identifies the range class, while a separate path calculation supplies convergence</h2>
+        </div>
+
+        <p class="lead">
+          A random-distance power-law calculation tests the large-distance
+          coupling tail. It separates faster-than-inverse-cube decay from the
+          marginal inverse-cube case. Because correlations among nonrepeating
+          paths are ignored in this estimate, the route refuses to promote the
+          result into a quantitative critical disorder ratio.
+        </p>
+
+        <div class="equation" id="eq-range-boundary">
+          short-range no-diffusion branch: |J(r)| falls faster than r<sup>−3</sup>;
+          <br>boundary branch: |J(r)| falls as r<sup>−3</sup>.
+          <span class="condition">range classification only; the random-distance calculation does not determine the critical ratio</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Interaction-range boundary theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The controlled calculation identifies and separates the range classes while preserving its nonquantitative limitation. <code>range_boundary_retains_random_distance_calculation</code> confirms that the random-distance power-law calculation survives in the established boundary result.</p>
+          <span class="source-anchor"><code>random_distance_calculation_establishes_only_range_boundary</code> · Physical Review pp. 1497–1503, equations (66)–(81)</span>
+        </div>
+
+        <h3>From repeated scattering to nonrepeating paths</h3>
+        <p>
+          The all-orders setup requires both the first-order result and the
+          short-range boundary, plus density below a selected critical density,
+          low-density dominance of disorder over coupling, and the need to
+          resum repeated indices. Before the path estimate, the p. 1499
+          multiple-scattering calculation separates coherent virtual returns
+          to the initial state from real transitions. The coherent returns are
+          resummed into a diagonal wave matrix; real-transition effects remain
+          in the model operator. The calculation then absorbs repetitions
+          into dressed denominators and leaves a nonrepeating path expansion.
+          Its product distribution and path count use finite-connectivity and
+          flat-energy-distribution approximations.
+        </p>
+
+        <div class="equation" id="eq-high-order">
+          coherent virtual returns separated from real transitions
+          + repeated indices resummed + nonrepeating paths
+          + finite-connectivity and flat-distribution approximations
+          + selected disorder criterion
+          <br>⟹ high-order terms exponentially small with high probability
+          ⟹ locator series convergent.
+          <span class="condition">controlled estimate at low density with disorder dominating the typical coupling</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>High-order path-convergence theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The setup and multiple-scattering calculation establish resummation,
+            the nonrepeating expansion, finite-connectivity and flat-energy
+            approximations, path-term statistics, the estimated and selected
+            critical criterion, high-probability exponential suppression, its
+            convergence bridge, and convergence. The retained mechanism is
+            exposed by <code>high_order_convergence_retains_coherent_return_separation</code>
+            and <code>high_order_convergence_retains_path_statistics_and_convergence_bridge</code>.
+          </p>
+          <span class="source-anchor"><code>resummation_and_path_statistics_establish_high_order_convergence</code> · Physical Review pp. 1495–1504</span>
+        </div>
+      </section>
+
+      <section id="localization">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>Convergence becomes localization only after a fixed-energy Green-function interpretation</h2>
+        </div>
+
+        <p class="lead">
+          The localization route chooses an energy independently of the random
+          site-energy distribution and first works on a finite random lattice.
+          The paper then interprets the convergent locator expansion through a
+          Green function defined from the Laplace transform. Exact energies are
+          its poles. The actual diagonal resolvent, selected root, pole
+          extraction, and imaginary-part asymptotic reduction are explicit
+          inputs. A finite nonnegative limit of the normalized locator then
+          computes a positive bounded pole weight. Passing from independently
+          selected energies to disorder-dependent poles remains a separate
+          probabilistic interpretation, not a proved exchange of quantifiers.
+        </p>
+
+        <div class="proof-chain" aria-label="Green-function localization route">
+          <div class="proof-step">
+            <span class="eyebrow">fixed energy</span>
+            <strong>Control the series probabilistically</strong>
+            <p>First terms converge with probability one; the high-order tail is suppressed with high probability.</p>
+          </div>
+          <div class="chain-arrow" aria-hidden="true">→</div>
+          <div class="proof-step">
+            <span class="eyebrow">finite lattice</span>
+            <strong>Read exact energies as Green-function poles</strong>
+            <p>Finite pole amplitude and a distance-decaying model operator suppress distant eigenstate amplitudes.</p>
+          </div>
+          <div class="chain-arrow" aria-hidden="true">→</div>
+          <div class="proof-step">
+            <span class="eyebrow">qualified limit</span>
+            <strong>Infer typical-state localization</strong>
+            <p>The finite state localizes and the infinite limit preserves localization for most states.</p>
+          </div>
+        </div>
+
+        <div class="equation" id="eq-probabilistic-localization">
+          convergent fixed-energy self-energy + Green-function pole structure
+          + distance-decaying operator
+          <br>⟹ probability(typical perturbed state localized) = 1,
+          <br>but no global site↔eigenstate correspondence and no unqualified claim for every state.
+          <span class="condition">interpretive inference through finite-system spectral semantics and a qualified infinite-system limit</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="equation" id="eq-anderson-spectral-pole">
+          G(E,sigma)=1/(E+i*sigma-E_j-Sigma(sigma)); E-E_j-Re Sigma(0)=0.<br>
+          p=lim_(sigma-&gt;0+) i*sigma*G(E,sigma).<br>
+          Im Sigma(sigma)=-sigma*X(sigma); X(sigma)-&gt;X0, with 0&lt;=X0&lt;infinity.<br>
+          The imaginary-part limiting reduction gives p=1/(1+X0), hence 0&lt;p&lt;=1.
+          <span class="condition">The reduction is asymptotic, not an exact finite-broadening identity. The Green representation and pole extraction remain explicit calculation inputs.</span>
+          <span class="eqno">(4a)</span>
+        </div>
+
+        <div class="equation" id="eq-anderson-transform-sign">
+          Printed (86): s=sigma+i*E, so i*s=i*sigma-E.<br>
+          The right side of (88) instead uses i*sigma+E; these agree only at E=0.<br>
+          s=sigma-i*E gives the positive resolvent energy convention.
+          <span class="condition">The mismatch is recorded without silently repairing the original. The pole readout uses the right-hand resolvent convention of (88).</span>
+          <span class="eqno">(4b)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Probabilistic localization theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The localization setup and interpretation calculation establish all
+            thirteen spectral and probabilistic outputs, including both negative
+            qualifications in equation (4).
+          </p>
+          <span class="source-anchor"><code>convergent_green_function_establishes_probabilistic_localization</code> · Physical Review pp. 1504–1505, equations (86)–(95)</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>Shared resolvent-decay semantics</h3>
+          <p>
+            <code>toResolventDecayLocalizationContext</code> transfers the
+            finite-system Green function, pole amplitudes, distance suppression,
+            finite-state localization, and qualified limit into the shared
+            localization framework. Theory/model/world grounding is separate:
+            technical localization alone does not establish that the model
+            represents the isolated dilute random lattice.
+            <code>SharedResolventDecayLocalizationGroundingSetup</code> requires
+            only the random-lattice setup and finite-lattice spectral
+            interpretation; no decay or localization output enters grounding.
+            The theorem
+            <code>probabilistic_localization_exhibits_nonvacuous_shared_resolvent_decay_localization</code>
+            requires the actual selected setup, calculated descriptor and
+            decay, localized typical-state conclusion, retained scope, and
+            rejected all-state overclaim to hold together. The implication-
+            valued calculation and interpretation are reconstructed rather
+            than stored in that endpoint.
+            <code>andersonResolventDecayDerivationObtains</code> separately
+            records the coherent-return, nonrepeating-path, fixed-energy, and
+            finite-lattice Green-function route. The theorem
+            <code>anderson_source_inputs_realize_source_structural_resolvent_decay_localization_explanation</code>
+            requires that raw source relation as well as shared route
+            applicability; the ordinary localization endpoint cannot certify
+            its own derivation.
+          </p>
+          <p>
+            The typed source route is retained by
+            <code>andersonResolventDecayDerivationObtains</code>.
+            <code>anderson_source_inputs_establish_probabilistic_localization</code>
+            first derives the paper-local localization result from the locator,
+            path, fixed-energy, and finite-lattice inputs.
+            <code>anderson_source_inputs_make_shared_resolvent_decay_route_applicable</code>
+            then enters the shared route. The distinct conclusions
+            <code>anderson_source_inputs_realize_structural_resolvent_decay_localization_explanation</code>
+            and
+            <code>anderson_source_inputs_realize_source_structural_resolvent_decay_localization_explanation</code>
+            separate the mechanism-neutral explanation from the explanation
+            that still carries Anderson's derivation witness.
+          </p>
+        </div>
+      </section>
+
+      <section id="no-diffusion">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>Localization is connected to no diffusion by an explicit dynamical interpretation</h2>
+        </div>
+
+        <p class="lead">
+          The no-diffusion route consumes the common setup, first-order result,
+          all-orders convergence, and probabilistic localization. It then adds
+          a separate dynamical interpretation of spatial confinement. The
+          normalized locator is uniformly bounded along a tracked finite-volume
+          pole family, and its weights have an explicit limit. Lean derives a
+          positive limiting spectral weight and then applies the conditional
+          confinement-to-transport bridge. Neither that positivity nor the zero
+          rate is supplied as a calculation output. No positive all-late-times
+          instantaneous-return bound follows.
+        </p>
+
+        <div class="equation" id="eq-no-diffusion">
+          probabilistic localization + spatial confinement
+          + late-time amplitude decreasing with distance
+          + positive infinite-volume spectral pole weight
+          <br>⟹ no diffusion in the isolated short-range model.
+          <span class="condition">model-internal conclusion under the short-range, low-density, disorder-dominated assumptions</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="equation" id="eq-anderson-volume-control">
+          p_N=1/(1+X_N); 0&lt;=X_N; eventually X_N&lt;=C, with 0&lt;=C.<br>
+          If p_N-&gt;p_infinity, then 0&lt;1/(1+C)&lt;=p_infinity&lt;=1.
+          <span class="condition">The uniform bound and tracked-weight limit are explicit inputs. Positive finite-volume weights alone do not establish positive infinite-volume persistence.</span>
+          <span class="eqno">(6a)</span>
+        </div>
+
+        <div class="equation" id="eq-anderson-coherent-return">
+          a_0(t)=(1+exp(-i*omega*t))/2; a_1(t)=(1-exp(-i*omega*t))/2.<br>
+          H=(omega/2)*[[1,-1],[-1,1]]; i*da/dt=H*a; sum_j |a_j(t)|^2=1.<br>
+          The two separated energies 0 and omega each have pole weight 1/2.<br>
+          |a_0(t)|^2=(1+cos(omega*t))/2.<br>
+          For omega&gt;0, the actual time mean tends to 1/2; at omega=1, a_0((2n+1)*pi)=0.
+          <span class="condition">Adding decoupled sites gives an unbounded lattice with uniform two-site confinement. This is a constructed coherent control, not the full Anderson random lattice.</span>
+          <span class="eqno">(6b)</span>
+        </div>
+
+        <div class="equation" id="eq-anderson-degenerate-energy">
+          Pole weights group all modes with the same energy before squaring.<br>
+          At omega=0, two mode weights 1/2 combine into one pole weight 1.<br>
+          The mode-square sum is 1/2, but the actual return probability and its mean are 1.
+          <span class="condition">The finite spectral extraction is proved for grouped energies. A generic spectral-to-time-average theorem is not silently assumed.</span>
+          <span class="eqno">(6c)</span>
+        </div>
+
+        <div class="equation" id="eq-anderson-vanishing-volume">
+          N+1 normalized modes each have weight 1/(N+1); only one has energy zero.<br>
+          Its selected pole has p_N=1/(N+1)&gt;0 at every finite N, but p_N-&gt;0.
+          <span class="condition">These weights are computed from actual overlaps and a finite spectral Green function. Finite positivity is not a uniform lower bound.</span>
+          <span class="eqno">(6d)</span>
+        </div>
+
+        <div class="theorem-box primary-theorem">
+          <div class="theorem-title"><span>Short-range no-diffusion theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            All predecessor results and the no-diffusion interpretation
+            calculation jointly establish the full confinement and transport
+            conclusion. No reservoir or experimental transfer is included.
+          </p>
+          <span class="source-anchor"><code>probabilistic_localization_establishes_model_internal_no_diffusion</code> · abstract and Physical Review pp. 1492–1495, 1504–1505</span>
+        </div>
+      </section>
+
+      <section id="inverse-cube">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>The inverse-cube boundary supports exceptionally slow transport, not the short-range no-diffusion result</h2>
+        </div>
+
+        <p class="lead">
+          At the marginal inverse-cube tail, the first-order locator diverges
+          logarithmically while the self-energy remains finite. The paper obtains
+          a transport theory controlled by long single jumps. Decay is slower
+          than exponential, and the transport time receives only a rough rate
+          estimate that is exponentially small in the selected parameters.
+        </p>
+
+        <div class="equation" id="eq-inverse-cube">
+          J(r) ∼ r<sup>−3</sup>
+          ⟹ locator diverges logarithmically, self-energy remains finite,
+          <br>long jumps control a very slow, nonexponential transport estimate;
+          <br>the estimated rate is neither exact nor ordinary exponential diffusion.
+          <span class="condition">controlled boundary-case calculation, kept outside the no-diffusion theorem</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Qualified inverse-cube transport theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The inverse-cube setup and calculation establish the transport
+            theory, logarithmic locator divergence, finite self-energy,
+            long-jump mechanism, slower-than-exponential decay, rough
+            exponentially small estimate, and both negative qualifications.
+            <code>inverse_cube_transport_retains_locator_and_self_energy_boundary</code>
+            exposes the retained marginal-boundary mechanism.
+          </p>
+          <span class="source-anchor"><code>inverse_cube_boundary_establishes_slow_nonexponential_transport</code> · Physical Review pp. 1493, 1495, 1498</span>
+        </div>
+      </section>
+
+      <section id="qualified-scope">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>The isolated-model conclusion does not automatically transfer to baths or experimental systems</h2>
+        </div>
+
+        <p class="lead">
+          The scope route consumes both the short-range no-diffusion result and
+          the inverse-cube transport result. Its assessment then records eight
+          qualifications rather than extrapolating the lattice model beyond its
+          domain.
+        </p>
+
+        <table>
+          <caption class="table-caption">Qualifications retained in the complete result</caption>
+          <thead><tr><th>Issue</th><th>Lean-encoded assessment</th></tr></thead>
+          <tbody>
+            <tr><td>Strong coupling or high density</td><td>Invalidates the selected disorder criterion</td></tr>
+            <tr><td>Long virtual paths</td><td>Can produce transport</td></tr>
+            <tr><td>External reservoir</td><td>Can control transport in the open experimental regime</td></tr>
+            <tr><td>Inhomogeneously broadened spin system</td><td>The model is intended to approximate it, but no-diffusion transfer is not automatic</td></tr>
+            <tr><td>Dilute impurity band</td><td>The model is intended to approximate it, but no-diffusion transfer is not automatic</td></tr>
+            <tr><td>Critical disorder ratio</td><td>Estimated, not exact and universal</td></tr>
+          </tbody>
+        </table>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Qualified-scope theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The two transport branches and the assessment establish all model, density, bath, path, transfer, and threshold qualifications.</p>
+          <span class="source-anchor"><code>baths_density_and_range_limit_the_no_diffusion_result</code> · Physical Review pp. 1492–1505</span>
+        </div>
+
+        <div class="equation" id="eq-complete-result">
+          typical first-order nontransport
+          ∧ short-range boundary
+          ∧ high-order convergence
+          ∧ probabilistic localization
+          <br>∧ short-range no diffusion
+          ∧ qualified inverse-cube transport
+          ∧ qualified scope.
+          <span class="condition">the source map’s main conclusion is this complete scoped conjunction</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box primary-theorem">
+          <div class="theorem-title"><span>Complete scoped result</span><span class="status deduction">Lean checked</span></div>
+          <p>Seven independently established outputs assemble into the exact main conclusion without strengthening any component.</p>
+          <span class="source-anchor"><code>all_routes_establish_complete_scoped_result</code></span>
+        </div>
+      </section>
+
+      <section id="boundaries">
+        <div class="section-head">
+          <span class="section-number">08</span>
+          <h2>Checked boundaries distinguish spectral persistence from dynamical overclaims</h2>
+        </div>
+
+        <p class="lead">
+          The Lean file states each major non-implication directly. Together
+          they explain why the complete result needs all seven components and a
+          separate theory/model/world grounding. Four additional constructed
+          controls bring the independent fidelity matrix to 22 cases; the
+          table below is a selection of logical distinctions, not a replacement
+          for that certificate.
+        </p>
+
+        <table>
+          <caption class="table-caption">Available fact versus conclusion not licensed by that fact alone</caption>
+          <thead><tr><th>Available result</th><th>Not thereby established</th></tr></thead>
+          <tbody>
+            <tr><td>Positive pole weight, positive mean return, normalized confined evolution</td><td>A positive instantaneous-return lower bound at every late time</td></tr>
+            <tr><td>Positive computed pole weight at every finite cutoff</td><td>A positive infinite-volume limiting weight</td></tr>
+            <tr><td>Two normalized modes at the same energy</td><td>Time-averaged return equal to their ungrouped mode-square sum</td></tr>
+            <tr><td>The printed positive-sign Laplace substitution</td><td>The positive-energy resolvent denominator for nonzero energy</td></tr>
+            <tr><td>Named first-order locator-distribution output</td><td>The literal equations (9), (11), and (28)</td></tr>
+            <tr><td>Named heavy-tail output</td><td>The literal large-X density in equation (33)</td></tr>
+            <tr><td>Finite typical locator</td><td>Finite mean locator</td></tr>
+            <tr><td>Divergent mean locator</td><td>Typical transport represented by the averaged rate</td></tr>
+            <tr><td>No first-order decay</td><td>Convergence of the all-orders locator series</td></tr>
+            <tr><td>Coherent virtual return resummed into a wave matrix</td><td>A real transition or transport event</td></tr>
+            <tr><td>Faster-than-inverse-cube tail</td><td>Satisfaction of the weak-coupling/disorder criterion</td></tr>
+            <tr><td>High-order suppression</td><td>A global correspondence between sites and exact eigenstates</td></tr>
+            <tr><td>Localization of a typical state with probability one</td><td>Unqualified localization of every perturbed state</td></tr>
+            <tr><td>No diffusion in the isolated model</td><td>Transport behavior of the open spin system</td></tr>
+            <tr><td>Inverse-cube transport theory</td><td>Ordinary exponential diffusion</td></tr>
+            <tr><td>Rough inverse-cube transport time</td><td>An exact transport coefficient</td></tr>
+            <tr><td>Estimated critical disorder ratio</td><td>An exact and universal threshold</td></tr>
+            <tr><td>Complete technical result</td><td>Theory/model/world grounding</td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note"><h3>Value-level countermodel boundary</h3><p>The named locator witness retains nonnegative squared couplings and a nonnegative positive-Laplace locator while falsifying the imaginary-self-energy relation. The heavy-tail witness retains positive site density, disorder width, coupling scale, cutoffs, and nonnegative probability density while falsifying the printed large-X law. These non-implications therefore do not rely on truth-value labels.</p></div>
+
+        <div class="logic-note">
+          <h3>The title’s “absence” is conditional</h3>
+          <p>
+            The formal paper does establish no diffusion, but only for the
+            selected isolated, dilute, short-range, disorder-dominated model and
+            through a qualified probabilistic localization argument. It also
+            establishes a different slow-transport result at the inverse-cube
+            boundary and explicitly withholds automatic transfer to the physical
+            systems the model is intended to approximate.
+          </p>
+        </div>
+      </section>
+
+      <div class="appendix-break" role="separator" aria-label="Appendices">
+        <span>Appendices</span>
+      </div>
+
+      <section id="concept-guide" class="appendix-section" data-concept-definition>
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Linked concepts and notation</h2>
+        </div>
+
+        <p class="concept-intro">
+          Linked terms lead to their controlling paper-local definition,
+          theorem, or equation. Probability and regime qualifiers are part of
+          each concept’s meaning.
+        </p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-random-lattice">
+            <h3>Isolated random lattice</h3>
+            <p>The three-dimensional single-excitation site model with independent random energies and no external thermal reservoir.</p>
+            <span class="source-anchor"><code>RandomLatticeSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-typical-locator">
+            <h3>Typical locator</h3>
+            <p>The Laplace/self-energy locator construction and first-order typical statistic that remains finite even though rare resonances make the mean diverge.</p>
+            <span class="source-anchor"><code>EstablishedTypicalFirstOrderNontransport</code></span>
+          </article>
+          <article class="concept-entry" id="concept-rare-resonances">
+            <h3>Rare resonances</h3>
+            <p>The heavy-tail events responsible for mean-locator divergence and the failure of an averaged rate to represent typical transport.</p>
+            <span class="source-anchor"><code>meanDivergenceCausedByRareResonancesAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-range-boundary">
+            <h3>Inverse-cube range boundary</h3>
+            <p>The retained random-distance calculation distinguishing faster-than-inverse-cube coupling from the marginal inverse-cube tail.</p>
+            <span class="source-anchor"><code>EstablishedShortRangeBoundary</code></span>
+          </article>
+          <article class="concept-entry" id="concept-resummation">
+            <h3>Repeated-index resummation</h3>
+            <p>The separation of coherent virtual returns from real transitions, followed by absorption of repeated scattering indices into dressed denominators before counting nonrepeating paths.</p>
+            <span class="source-anchor"><code>CoherentReturnSeparationResult</code> and <code>MultipleScatteringPathCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-high-order">
+            <h3>High-order convergence</h3>
+            <p>Finite-connectivity and flat-energy path statistics, selected criterion, exponential smallness of nonrepeating-path terms, and consequent locator-series convergence.</p>
+            <span class="source-anchor"><code>EstablishedHighOrderPathConvergence</code></span>
+          </article>
+          <article class="concept-entry" id="concept-green-function">
+            <h3>Green-function spectral interpretation</h3>
+            <p>The finite-lattice reading of exact energies as Green-function poles with finite and spatially suppressed amplitudes.</p>
+            <span class="source-anchor"><code>LocalizationInterpretationCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-probabilistic-localization">
+            <h3>Probabilistic localization</h3>
+            <p>Localization of a typical perturbed state with probability one, qualified by the absence of global labeling and an every-state claim.</p>
+            <span class="source-anchor"><code>EstablishedProbabilisticLocalization</code></span>
+          </article>
+          <article class="concept-entry" id="concept-no-diffusion">
+            <h3>Model-internal no diffusion</h3>
+            <p>A separately supplied uniform spatial-tail interpretation, a derived positive infinite-volume spectral weight, and a conditional transport bridge in the isolated short-range model.</p>
+            <span class="source-anchor"><code>EstablishedShortRangeNoDiffusion</code></span>
+          </article>
+          <article class="concept-entry" id="concept-inverse-cube">
+            <h3>Inverse-cube slow transport</h3>
+            <p>The marginal long-jump regime with logarithmic locator divergence, finite self-energy, and a rough, nonexponential transport estimate.</p>
+            <span class="source-anchor"><code>EstablishedInverseCubeQualifiedTransport</code></span>
+          </article>
+          <article class="concept-entry" id="concept-critical-ratio">
+            <h3>Critical disorder criterion</h3>
+            <p>The finite-connectivity estimate used for selected parameters, explicitly not an exact universal threshold.</p>
+            <span class="source-anchor"><code>criticalDisorderRatioEstimatedAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-qualified-scope">
+            <h3>Qualified scope</h3>
+            <p>The retained limitations from baths, density, coupling, long paths, experimental transfer, and threshold nonuniversality.</p>
+            <span class="source-anchor"><code>ScopeAssessment</code></span>
+          </article>
+          <article class="concept-entry" id="concept-grounding">
+            <h3>Theory/model/world grounding</h3>
+            <p>The separate relation tying the locator theory and its technical results to the isolated dilute random-lattice world.</p>
+            <span class="source-anchor"><code>TheoryModelGrounding</code></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares ten routes and thirty-two semantic atoms.
+          Coverage interprets every atom and certifies each route from its exact
+          predecessor outputs. The final route is a conjunction certificate,
+          not a replacement for the preceding calculations.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Dependencies</th><th>Principal output</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Random lattice setup</td><td>—</td><td>Local model plus equation (1) and one-site initial amplitudes</td><td><span class="status principle">physical premise and checked assembly</span></td></tr>
+            <tr><td>Short-range regime setup</td><td>Model setup</td><td>Faster-than-inverse-cube first-order regime</td><td><span class="status principle">physical premise</span></td></tr>
+            <tr><td>Typical first-order nontransport</td><td>Short-range setup</td><td>Laplace/self-energy locator route, finite typical locator, and no first-order decay</td><td><span class="status paper-derivation">calculation</span></td></tr>
+            <tr><td>Interaction-range boundary</td><td>Model setup</td><td>Random-distance inverse-cube range threshold, nonquantitative</td><td><span class="status approximation">controlled approximation</span></td></tr>
+            <tr><td>High-order path convergence</td><td>First order; range boundary</td><td>Coherent-return separation plus resummed path-statistics route to convergent locator series</td><td><span class="status approximation">paper derivation and controlled calculation</span></td></tr>
+            <tr><td>Probabilistic localization</td><td>High-order convergence</td><td>Qualified typical-state localization</td><td><span class="status interpretation">spectral interpretation</span></td></tr>
+            <tr><td>Short-range no diffusion</td><td>Setup; first order; high order; localization</td><td>Model-internal absence of diffusion</td><td><span class="status interpretation">interpretive bridge</span></td></tr>
+            <tr><td>Inverse-cube qualified transport</td><td>Model setup</td><td>Logarithmic-locator, finite-self-energy slow transport</td><td><span class="status approximation">controlled approximation</span></td></tr>
+            <tr><td>Qualified scope</td><td>No diffusion; inverse-cube transport</td><td>Bath, density, transfer, and threshold limits</td><td><span class="status interpretation">scope interpretation</span></td></tr>
+            <tr><td>Complete scoped result</td><td>All seven substantive outputs</td><td>Complete paper assessment</td><td><span class="status interpretation">assembly</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Setup route · <code>random_lattice_setup_route_is_semantically_realized</code></summary><div>Certifies the local isolated random-site model, equation (1), and single-site initial amplitudes, then reconstructs the selected setup from exactly those three inputs.</div></details>
+        <details><summary>Short-range setup route · <code>short_range_setup_route_is_semantically_realized</code></summary><div>Consumes the model certificate and selects the faster-than-inverse-cube first-order regime.</div></details>
+        <details><summary>First-order route · <code>first_order_route_is_semantically_realized</code></summary><div>Certifies the Laplace/self-energy locator construction, typical/mean distinction, rare-resonance explanation, diagnostic warning, nondecay bridge, and nondecay.</div></details>
+        <details><summary>Range route · <code>interaction_range_route_is_semantically_realized</code></summary><div>Certifies the random-distance calculation and controlled inverse-cube boundary without a quantitative critical ratio.</div></details>
+        <details><summary>High-order route · <code>high_order_route_is_semantically_realized</code></summary><div>Consumes first-order and range certificates and certifies coherent virtual-return separation, diagonal wave-matrix resummation, retained real-transition model-operator effects, path statistics, selected criterion, suppression bridge, and convergence.</div></details>
+        <details><summary>Localization route · <code>localization_route_is_semantically_realized</code></summary><div>Consumes the high-order certificate and certifies every finite-system, fixed-energy, and qualified infinite-limit output.</div></details>
+        <details><summary>No-diffusion route · <code>no_diffusion_route_is_semantically_realized</code></summary><div>Consumes all required short-range predecessors and certifies spatial confinement and no diffusion.</div></details>
+        <details><summary>Inverse-cube route · <code>inverse_cube_route_is_semantically_realized</code></summary><div>Certifies logarithmic locator divergence, finite self-energy, the marginal long-jump transport result, and its two negative qualifications.</div></details>
+        <details><summary>Scope route · <code>scope_route_is_semantically_realized</code></summary><div>Consumes both transport branches and certifies all model and transfer limitations.</div></details>
+        <details><summary>Complete route · <code>complete_route_is_semantically_realized</code></summary><div>Consumes the seven substantive certificates and certifies the complete scoped conjunction.</div></details>
+
+        <div class="logic-note">
+          <h3>Exhaustive semantic coverage</h3>
+          <p>
+            <code>route_semantic_realization_is_exhaustive</code> covers every
+            route identifier. Nineteen source-map audits check the exact
+            dependency graph, premise-free source contracts, setup and result
+            input lists, retention of equation (1) and the initial amplitudes,
+            first-order derivational status, controlled status for the range,
+            high-order, and inverse-cube routes, coherent-return separation,
+            and interpretive status for localization and scope.
+          </p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>
+          P. W. Anderson, <em>Absence of Diffusion in Certain Random Lattices</em>,
+          Physical Review 109 (1958), 1492–1505. All section, page, and equation
+          locators above are stored in <code>SourceMap.lean</code>.
+        </p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (160)</h3>
+            <p class="identifier-run"><code>equation_eleven_denominator_is_positive</code><span aria-hidden="true"> · </span><code>equation_nine_and_nonnegative_locator_make_imaginary_self_energy_nonpositive</code><span aria-hidden="true"> · </span><code>named_first_order_locator_distribution_does_not_supply_equations_nine_and_eleven</code><span aria-hidden="true"> · </span><code>gamma_half_source_value_is_positive</code><span aria-hidden="true"> · </span><code>equation_nineteen_energy_density_is_positive_inside_disorder_band</code><span aria-hidden="true"> · </span><code>equation_nineteen_energy_density_vanishes_outside_disorder_band</code><span aria-hidden="true"> · </span><code>equation_nineteen_box_width_and_height_are_normalized</code><span aria-hidden="true"> · </span><code>source_formula_retains_exact_gamma_half_coefficient</code><span aria-hidden="true"> · </span><code>equation_thirty_three_density_is_positive_on_large_x</code><span aria-hidden="true"> · </span><code>equation_thirty_three_density_is_bounded_by_inverse_three_halves_envelope</code><span aria-hidden="true"> · </span><code>normalized_box_disorder_realizes_source_width_height_and_gamma</code><span aria-hidden="true"> · </span><code>positive_gamma_parameter_does_not_determine_source_gamma_half</code><span aria-hidden="true"> · </span><code>positive_disorder_width_does_not_fix_box_height</code><span aria-hidden="true"> · </span><code>correct_central_density_does_not_fix_finite_box_support</code><span aria-hidden="true"> · </span><code>positive_disorder_width_does_not_supply_nonzero_energy_density</code><span aria-hidden="true"> · </span><code>normalized_box_distribution_does_not_fix_gamma_half_coefficient</code><span aria-hidden="true"> · </span><code>exact_gamma_half_coefficient_does_not_fix_flat_box_distribution</code><span aria-hidden="true"> · </span><code>named_heavy_tail_output_does_not_supply_equation_thirty_three</code><span aria-hidden="true"> · </span><code>the_positive_broadening_ratio_is_inverse_one_plus_locator</code><span aria-hidden="true"> · </span><code>the_imaginary_pole_ratio_has_the_computed_limit</code><span aria-hidden="true"> · </span><code>the_source_pole_weight_is_computed_from_the_locator</code><span aria-hidden="true"> · </span><code>a_finite_nonnegative_locator_gives_a_positive_bounded_pole_weight</code><span aria-hidden="true"> · </span><code>finite_source_calculations_determine_the_finite_pole_weights</code><span aria-hidden="true"> · </span><code>uniform_locator_control_preserves_a_positive_infinite_volume_weight</code><span aria-hidden="true"> · </span><code>phase_has_unit_norm</code><span aria-hidden="true"> · </span><code>the_spectral_evolution_preserves_the_actual_norm</code><span aria-hidden="true"> · </span><code>a_normalized_initial_state_stays_normalized</code><span aria-hidden="true"> · </span><code>a_normalized_state_has_unit_initial_return</code><span aria-hidden="true"> · </span><code>return_is_the_actual_initial_evolved_overlap</code><span aria-hidden="true"> · </span><code>the_green_function_extracts_the_grouped_energy_weight</code><span aria-hidden="true"> · </span><code>each_mode_has_the_computed_half_weight</code><span aria-hidden="true"> · </span><code>the_initial_spectral_state_is_normalized</code><span aria-hidden="true"> · </span><code>the_return_uses_both_actual_spectral_phases</code><span aria-hidden="true"> · </span><code>separated_energies_have_two_positive_half_poles</code><span aria-hidden="true"> · </span><code>the_two_site_imaginary_self_energy_has_the_normalized_locator</code><span aria-hidden="true"> · </span><code>the_two_site_locator_has_a_finite_limit</code><span aria-hidden="true"> · </span><code>the_actual_two_site_resolvent_has_the_half_pole</code><span aria-hidden="true"> · </span><code>the_two_site_green_function_obeys_the_diagonal_resolvent_equation</code><span aria-hidden="true"> · </span><code>the_two_site_data_realizes_the_source_pole_calculation</code><span aria-hidden="true"> · </span><code>the_constant_volume_family_has_actual_finite_poles_and_a_uniform_limit</code><span aria-hidden="true"> · </span><code>the_two_actual_amplitudes_are_normalized</code><span aria-hidden="true"> · </span><code>the_excitation_starts_on_the_initial_site</code><span aria-hidden="true"> · </span><code>the_return_probability_contains_the_interference_term</code><span aria-hidden="true"> · </span><code>the_finite_time_mean_has_an_actual_oscillatory_correction</code><span aria-hidden="true"> · </span><code>the_actual_long_time_mean_is_half</code><span aria-hidden="true"> · </span><code>the_phase_solves_the_actual_energy_equation</code><span aria-hidden="true"> · </span><code>the_amplitudes_solve_the_actual_two_site_schrodinger_equations</code><span aria-hidden="true"> · </span><code>coincident_energies_must_be_grouped_before_squaring</code><span aria-hidden="true"> · </span><code>odd_pi_phases_cancel_the_return</code><span aria-hidden="true"> · </span><code>the_return_has_arbitrarily_late_exact_zeros</code><span aria-hidden="true"> · </span><code>no_positive_bound_holds_at_all_late_times</code><span aria-hidden="true"> · </span><code>the_unbounded_lattice_state_obeys_the_actual_schrodinger_equation</code><span aria-hidden="true"> · </span><code>the_unbounded_lattice_state_has_total_probability_one</code><span aria-hidden="true"> · </span><code>the_actual_lattice_is_unbounded_but_the_wave_is_uniformly_confined</code><span aria-hidden="true"> · </span><code>nonzero_spectral_poles_and_positive_mean_do_not_prevent_late_return_zeros</code><span aria-hidden="true"> · </span><code>each_spreading_mode_has_the_actual_weight</code><span aria-hidden="true"> · </span><code>the_spreading_initial_state_is_normalized</code><span aria-hidden="true"> · </span><code>the_selected_spreading_pole_has_the_computed_weight</code><span aria-hidden="true"> · </span><code>positive_finite_volume_spectral_weights_can_vanish_in_the_limit</code><span aria-hidden="true"> · </span><code>the_printed_substitution_matches_the_printed_resolvent_energy_only_at_zero</code><span aria-hidden="true"> · </span><code>the_retarded_parameter_has_the_positive_resolvent_energy</code><span aria-hidden="true"> · </span><code>a_selected_hopping_sum_is_mathematically_defined</code><span aria-hidden="true"> · </span><code>the_evolution_retains_the_actual_future_derivative</code><span aria-hidden="true"> · </span><code>the_source_equation_holds_for_the_actual_derivative</code><span aria-hidden="true"> · </span><code>actual_evolution_makes_each_future_amplitude_continuous</code><span aria-hidden="true"> · </span><code>self_hopping_does_not_enter_the_source_sum</code><span aria-hidden="true"> · </span><code>the_probability_derivative_is_the_actual_incoming_current</code><span aria-hidden="true"> · </span><code>hermitian_hopping_gives_opposite_bond_currents</code><span aria-hidden="true"> · </span><code>the_finite_incoming_current_is_the_sum_of_bond_currents</code><span aria-hidden="true"> · </span><code>finite_hermitian_bond_currents_cancel</code><span aria-hidden="true"> · </span><code>finite_hermitian_evolution_has_zero_total_probability_derivative</code><span aria-hidden="true"> · </span><code>a_single_site_initial_state_has_total_probability_one</code><span aria-hidden="true"> · </span><code>finite_hermitian_evolution_preserves_the_initial_total_probability</code><span aria-hidden="true"> · </span><code>finite_closed_single_site_evolution_stays_normalized</code><span aria-hidden="true"> · </span><code>a_fabricated_derivative_satisfies_the_numeric_equation</code><span aria-hidden="true"> · </span><code>the_frozen_state_has_the_actual_initial_data_and_hermitian_hopping</code><span aria-hidden="true"> · </span><code>the_frozen_state_has_unit_probability_at_every_time</code><span aria-hidden="true"> · </span><code>the_frozen_state_is_not_an_actual_solution</code><span aria-hidden="true"> · </span><code>one_way_hopping_has_actual_future_schrodinger_evolution</code><span aria-hidden="true"> · </span><code>one_way_hopping_starts_from_the_actual_single_site_state</code><span aria-hidden="true"> · </span><code>one_way_hopping_is_not_hermitian</code><span aria-hidden="true"> · </span><code>one_way_hopping_has_growing_total_probability</code><span aria-hidden="true"> · </span><code>actual_evolution_and_initial_normalization_do_not_supply_closed_probability_conservation</code><span aria-hidden="true"> · </span><code>diagonal_only_data_obey_the_actual_offdiagonal_source_equation</code><span aria-hidden="true"> · </span><code>the_source_hopping_sum_does_not_include_the_diagonal</code><span aria-hidden="true"> · </span><code>coherent_hopping_vanishes_outside_the_selected_pair</code><span aria-hidden="true"> · </span><code>the_coherent_lattice_hopping_rows_are_summable</code><span aria-hidden="true"> · </span><code>the_defined_hopping_sum_recovers_the_actual_lattice_hamiltonian</code><span aria-hidden="true"> · </span><code>the_unbounded_coherent_lattice_realizes_the_actual_source_evolution</code><span aria-hidden="true"> · </span><code>the_unbounded_coherent_lattice_has_the_source_initial_state</code><span aria-hidden="true"> · </span><code>the_unbounded_coherent_lattice_has_hermitian_hopping</code><span aria-hidden="true"> · </span><code>the_defined_unbounded_evolution_is_nonvacuous_and_normalized</code><span aria-hidden="true"> · </span><code>first_order_locator_source_formula_retains_nonpositive_imaginary_self_energy</code><span aria-hidden="true"> · </span><code>first_order_probability_source_formula_retains_exact_gamma_half</code><span aria-hidden="true"> · </span><code>first_order_probability_source_formula_retains_large_x_density_envelope</code><span aria-hidden="true"> · </span><code>random_lattice_local_setup_equation_one_and_initial_amplitudes_establish_setup</code><span aria-hidden="true"> · </span><code>random_lattice_setup_retains_equation_one_and_initial_amplitudes</code><span aria-hidden="true"> · </span><code>random_lattice_setup_retains_hermitian_hopping</code><span aria-hidden="true"> · </span><code>random_lattice_setup_has_a_defined_hopping_sum</code><span aria-hidden="true"> · </span><code>random_lattice_setup_uses_the_actual_amplitude_derivative</code><span aria-hidden="true"> · </span><code>random_lattice_setup_derives_the_actual_local_probability_flow</code><span aria-hidden="true"> · </span><code>finite_random_lattice_setup_derives_unit_total_probability</code><span aria-hidden="true"> · </span><code>random_lattice_and_short_range_local_setup_establish_short_range_setup</code><span aria-hidden="true"> · </span><code>typical_locator_distribution_establishes_first_order_nontransport</code><span aria-hidden="true"> · </span><code>first_order_locator_calculation_retains_source_formula</code><span aria-hidden="true"> · </span><code>first_order_locator_calculation_retains_probability_source_formula</code><span aria-hidden="true"> · </span><code>first_order_nontransport_retains_source_formula</code><span aria-hidden="true"> · </span><code>first_order_nontransport_retains_probability_source_formula</code><span aria-hidden="true"> · </span><code>first_order_nontransport_retains_laplace_locator_and_nondecay_bridge</code><span aria-hidden="true"> · </span><code>first_order_nontransport_retains_equation_one_and_initial_amplitudes</code><span aria-hidden="true"> · </span><code>random_lattice_and_range_local_setup_establish_range_setup</code><span aria-hidden="true"> · </span><code>random_distance_calculation_establishes_only_range_boundary</code><span aria-hidden="true"> · </span><code>range_boundary_retains_random_distance_calculation</code><span aria-hidden="true"> · </span><code>first_order_range_and_local_setup_establish_high_order_path_setup</code><span aria-hidden="true"> · </span><code>resummation_and_path_statistics_establish_high_order_convergence</code><span aria-hidden="true"> · </span><code>high_order_convergence_retains_coherent_return_separation</code><span aria-hidden="true"> · </span><code>high_order_convergence_retains_path_statistics_and_convergence_bridge</code><span aria-hidden="true"> · </span><code>high_order_convergence_retains_equation_nineteen_flat_disorder</code><span aria-hidden="true"> · </span><code>high_order_convergence_retains_normalized_disorder_width_and_height</code><span aria-hidden="true"> · </span><code>high_order_and_local_setup_establish_localization_setup</code><span aria-hidden="true"> · </span><code>convergent_green_function_establishes_probabilistic_localization</code><span aria-hidden="true"> · </span><code>established_localization_retains_the_computed_finite_pole_weights</code><span aria-hidden="true"> · </span><code>probabilistic_localization_establishes_model_internal_no_diffusion</code><span aria-hidden="true"> · </span><code>established_no_diffusion_retains_unbounded_late_time_amplitude_decay</code><span aria-hidden="true"> · </span><code>established_no_diffusion_retains_nonzero_initial_site_spectral_weight</code><span aria-hidden="true"> · </span><code>established_no_diffusion_has_zero_isolated_transport_rate</code><span aria-hidden="true"> · </span><code>random_lattice_and_inverse_cube_local_setup_establish_boundary_setup</code><span aria-hidden="true"> · </span><code>inverse_cube_boundary_establishes_slow_nonexponential_transport</code><span aria-hidden="true"> · </span><code>inverse_cube_transport_retains_locator_and_self_energy_boundary</code><span aria-hidden="true"> · </span><code>baths_density_and_range_limit_the_no_diffusion_result</code><span aria-hidden="true"> · </span><code>all_routes_establish_complete_scoped_result</code><span aria-hidden="true"> · </span><code>complete_result_and_grounding_establish_grounded_result</code><span aria-hidden="true"> · </span><code>grounded_result_transfers_every_claim</code><span aria-hidden="true"> · </span><code>resolvent_decay_localization_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>anderson_source_inputs_establish_probabilistic_localization</code><span aria-hidden="true"> · </span><code>probabilistic_localization_realizes_selected_decay_setup</code><span aria-hidden="true"> · </span><code>probabilistic_localization_makes_shared_decay_route_applicable</code><span aria-hidden="true"> · </span><code>anderson_source_inputs_make_shared_resolvent_decay_route_applicable</code><span aria-hidden="true"> · </span><code>anderson_source_inputs_realize_structural_resolvent_decay_localization_explanation</code><span aria-hidden="true"> · </span><code>anderson_source_inputs_realize_source_structural_resolvent_decay_localization_explanation</code><span aria-hidden="true"> · </span><code>probabilistic_localization_realizes_shared_resolvent_decay_localization</code><span aria-hidden="true"> · </span><code>probabilistic_localization_exhibits_nonvacuous_shared_resolvent_decay_localization</code><span aria-hidden="true"> · </span><code>resolvent_decay_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>paper_routes_establish_grounded_probabilistic_localization</code><span aria-hidden="true"> · </span><code>grounded_probabilistic_localization_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>localized_amplitude_and_retained_initial_site_do_not_set_transport_rate</code><span aria-hidden="true"> · </span><code>amplitude_equation_label_does_not_supply_equation_one</code><span aria-hidden="true"> · </span><code>localized_state_label_does_not_supply_initial_amplitudes</code><span aria-hidden="true"> · </span><code>finite_typical_locator_does_not_force_finite_mean</code><span aria-hidden="true"> · </span><code>divergent_mean_does_not_force_typical_transport</code><span aria-hidden="true"> · </span><code>first_order_nondecay_does_not_force_all_order_convergence</code><span aria-hidden="true"> · </span><code>coherent_return_resummation_does_not_supply_real_transition</code><span aria-hidden="true"> · </span><code>short_range_tail_does_not_force_weak_coupling_criterion</code><span aria-hidden="true"> · </span><code>high_order_suppression_does_not_supply_global_eigenstate_bijection</code><span aria-hidden="true"> · </span><code>localization_with_probability_one_is_not_unqualified_every_state</code><span aria-hidden="true"> · </span><code>isolated_model_no_diffusion_does_not_set_open_system_transport</code><span aria-hidden="true"> · </span><code>inverse_cube_transport_need_not_be_exponential_diffusion</code><span aria-hidden="true"> · </span><code>rough_inverse_cube_rate_does_not_supply_exact_transport_coefficient</code><span aria-hidden="true"> · </span><code>estimated_critical_ratio_need_not_be_exact_or_universal</code><span aria-hidden="true"> · </span><code>technical_completion_does_not_supply_theory_world_grounding</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (21)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>random_lattice_setup_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>short_range_setup_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>first_order_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>first_order_route_exposes_locator_source_formula</code><span aria-hidden="true"> · </span><code>first_order_route_exposes_probability_source_formula</code><span aria-hidden="true"> · </span><code>first_order_route_exposes_exact_gamma_half_coefficient</code><span aria-hidden="true"> · </span><code>interaction_range_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>high_order_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>high_order_route_exposes_normalized_finite_width_disorder_box</code><span aria-hidden="true"> · </span><code>localization_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>localization_route_exposes_computed_finite_pole_weights</code><span aria-hidden="true"> · </span><code>no_diffusion_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>no_diffusion_route_derives_spectral_persistence_and_the_interpreted_rate</code><span aria-hidden="true"> · </span><code>random_lattice_source_inputs_derive_actual_probability_flow</code><span aria-hidden="true"> · </span><code>finite_random_lattice_source_inputs_derive_probability_conservation</code><span aria-hidden="true"> · </span><code>inverse_cube_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (19)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>local_setup_contracts_are_premise_free</code><span aria-hidden="true"> · </span><code>calculation_contracts_are_premise_free</code><span aria-hidden="true"> · </span><code>setup_assembly_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>setup_route_retains_equation_one_and_initial_amplitudes</code><span aria-hidden="true"> · </span><code>first_order_result_retains_typical_distribution_derivation</code><span aria-hidden="true"> · </span><code>first_order_route_retains_locator_source_formula</code><span aria-hidden="true"> · </span><code>first_order_route_retains_probability_source_formula</code><span aria-hidden="true"> · </span><code>range_boundary_retains_controlled_approximation</code><span aria-hidden="true"> · </span><code>high_order_result_retains_controlled_approximation</code><span aria-hidden="true"> · </span><code>high_order_result_retains_coherent_return_separation</code><span aria-hidden="true"> · </span><code>inverse_cube_result_retains_controlled_approximation</code><span aria-hidden="true"> · </span><code>localization_result_retains_interpretive_status</code><span aria-hidden="true"> · </span><code>scope_result_retains_interpretive_status</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (32)</h3>
+            <p class="identifier-run"><code>randomLatticeLocalSetup</code><span aria-hidden="true"> · </span><code>equationOneAmplitudeEvolution</code><span aria-hidden="true"> · </span><code>singleSiteInitialAmplitude</code><span aria-hidden="true"> · </span><code>randomLatticeSetup</code><span aria-hidden="true"> · </span><code>shortRangeFirstOrderLocalSetup</code><span aria-hidden="true"> · </span><code>shortRangeFirstOrderSetup</code><span aria-hidden="true"> · </span><code>firstOrderLocatorCalculation</code><span aria-hidden="true"> · </span><code>firstOrderLocatorSourceFormula</code><span aria-hidden="true"> · </span><code>firstOrderProbabilitySourceFormula</code><span aria-hidden="true"> · </span><code>establishedTypicalFirstOrderNontransport</code><span aria-hidden="true"> · </span><code>interactionRangeLocalSetup</code><span aria-hidden="true"> · </span><code>interactionRangeSetup</code><span aria-hidden="true"> · </span><code>interactionRangeCalculation</code><span aria-hidden="true"> · </span><code>establishedShortRangeBoundary</code><span aria-hidden="true"> · </span><code>highOrderPathLocalSetup</code><span aria-hidden="true"> · </span><code>highOrderPathSetup</code><span aria-hidden="true"> · </span><code>coherentReturnSeparationCalculation</code><span aria-hidden="true"> · </span><code>multipleScatteringPathCalculation</code><span aria-hidden="true"> · </span><code>establishedHighOrderPathConvergence</code><span aria-hidden="true"> · </span><code>localizationInterpretationLocalSetup</code><span aria-hidden="true"> · </span><code>localizationInterpretationSetup</code><span aria-hidden="true"> · </span><code>localizationInterpretationCalculation</code><span aria-hidden="true"> · </span><code>establishedProbabilisticLocalization</code><span aria-hidden="true"> · </span><code>noDiffusionInterpretationCalculation</code><span aria-hidden="true"> · </span><code>establishedShortRangeNoDiffusion</code><span aria-hidden="true"> · </span><code>inverseCubeBoundaryLocalSetup</code><span aria-hidden="true"> · </span><code>inverseCubeBoundarySetup</code><span aria-hidden="true"> · </span><code>inverseCubeBoundaryCalculation</code><span aria-hidden="true"> · </span><code>establishedInverseCubeQualifiedTransport</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>establishedQualifiedScope</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (32)</h3>
+            <p class="identifier-run"><code>localSetup</code><span aria-hidden="true"> · </span><code>equationOne</code><span aria-hidden="true"> · </span><code>singleSiteInitialAmplitude</code><span aria-hidden="true"> · </span><code>setup</code><span aria-hidden="true"> · </span><code>shortRangeLocalSetup</code><span aria-hidden="true"> · </span><code>shortRangeSetup</code><span aria-hidden="true"> · </span><code>firstOrderCalculation</code><span aria-hidden="true"> · </span><code>firstOrderLocatorSourceFormula</code><span aria-hidden="true"> · </span><code>firstOrderProbabilitySourceFormula</code><span aria-hidden="true"> · </span><code>firstOrderResult</code><span aria-hidden="true"> · </span><code>rangeLocalSetup</code><span aria-hidden="true"> · </span><code>rangeSetup</code><span aria-hidden="true"> · </span><code>rangeCalculation</code><span aria-hidden="true"> · </span><code>rangeBoundary</code><span aria-hidden="true"> · </span><code>highOrderLocalSetup</code><span aria-hidden="true"> · </span><code>highOrderSetup</code><span aria-hidden="true"> · </span><code>coherentSeparationCalculation</code><span aria-hidden="true"> · </span><code>highOrderCalculation</code><span aria-hidden="true"> · </span><code>highOrderResult</code><span aria-hidden="true"> · </span><code>localizationLocalSetup</code><span aria-hidden="true"> · </span><code>localizationSetup</code><span aria-hidden="true"> · </span><code>localizationCalculation</code><span aria-hidden="true"> · </span><code>localizationResult</code><span aria-hidden="true"> · </span><code>noDiffusionCalculation</code><span aria-hidden="true"> · </span><code>noDiffusionResult</code><span aria-hidden="true"> · </span><code>inverseCubeLocalSetup</code><span aria-hidden="true"> · </span><code>inverseCubeSetup</code><span aria-hidden="true"> · </span><code>inverseCubeCalculation</code><span aria-hidden="true"> · </span><code>inverseCubeResult</code><span aria-hidden="true"> · </span><code>scopeCalculation</code><span aria-hidden="true"> · </span><code>scopeResult</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (32)</h3>
+            <p class="identifier-run"><code>selectRandomLatticeLocalSetup</code><span aria-hidden="true"> · </span><code>stateEquationOneAmplitudeEvolution</code><span aria-hidden="true"> · </span><code>stateSingleSiteInitialAmplitude</code><span aria-hidden="true"> · </span><code>assembleRandomLatticeSetup</code><span aria-hidden="true"> · </span><code>selectShortRangeFirstOrderLocalSetup</code><span aria-hidden="true"> · </span><code>assembleShortRangeFirstOrderSetup</code><span aria-hidden="true"> · </span><code>calculateFirstOrderLocatorDistribution</code><span aria-hidden="true"> · </span><code>retainFirstOrderLocatorSourceFormula</code><span aria-hidden="true"> · </span><code>retainFirstOrderProbabilitySourceFormula</code><span aria-hidden="true"> · </span><code>deriveTypicalFirstOrderNontransport</code><span aria-hidden="true"> · </span><code>selectInteractionRangeLocalSetup</code><span aria-hidden="true"> · </span><code>assembleInteractionRangeSetup</code><span aria-hidden="true"> · </span><code>calculateInteractionRangeBoundary</code><span aria-hidden="true"> · </span><code>deriveShortRangeBoundary</code><span aria-hidden="true"> · </span><code>selectHighOrderPathLocalSetup</code><span aria-hidden="true"> · </span><code>assembleHighOrderPathSetup</code><span aria-hidden="true"> · </span><code>separateCoherentReturnsFromRealTransitions</code><span aria-hidden="true"> · </span><code>calculateMultipleScatteringPaths</code><span aria-hidden="true"> · </span><code>deriveHighOrderConvergence</code><span aria-hidden="true"> · </span><code>selectLocalizationInterpretationLocalSetup</code><span aria-hidden="true"> · </span><code>assembleLocalizationInterpretationSetup</code><span aria-hidden="true"> · </span><code>interpretGreenFunctionConvergence</code><span aria-hidden="true"> · </span><code>deriveProbabilisticLocalization</code><span aria-hidden="true"> · </span><code>interpretLocalizationAsNoDiffusion</code><span aria-hidden="true"> · </span><code>deriveShortRangeNoDiffusion</code><span aria-hidden="true"> · </span><code>selectInverseCubeBoundaryLocalSetup</code><span aria-hidden="true"> · </span><code>assembleInverseCubeBoundarySetup</code><span aria-hidden="true"> · </span><code>calculateInverseCubeBoundary</code><span aria-hidden="true"> · </span><code>deriveInverseCubeTransport</code><span aria-hidden="true"> · </span><code>assessBathDensityAndCriterionScope</code><span aria-hidden="true"> · </span><code>deriveQualifiedScope</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (10)</h3>
+            <p class="identifier-run"><code>randomLatticeSetup</code><span aria-hidden="true"> · </span><code>shortRangeRegimeSetup</code><span aria-hidden="true"> · </span><code>typicalFirstOrderNontransport</code><span aria-hidden="true"> · </span><code>interactionRangeBoundary</code><span aria-hidden="true"> · </span><code>highOrderPathConvergence</code><span aria-hidden="true"> · </span><code>probabilisticLocalization</code><span aria-hidden="true"> · </span><code>shortRangeNoDiffusion</code><span aria-hidden="true"> · </span><code>inverseCubeQualifiedTransport</code><span aria-hidden="true"> · </span><code>qualifiedScope</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (10)</h3>
+            <p class="identifier-run"><code>isolatedRandomSiteModel</code><span aria-hidden="true"> · </span><code>shortRangeInteractionRegime</code><span aria-hidden="true"> · </span><code>locatorDistributionAndRareResonances</code><span aria-hidden="true"> · </span><code>powerLawRangeThreshold</code><span aria-hidden="true"> · </span><code>resummedNonrepeatingPathConvergence</code><span aria-hidden="true"> · </span><code>greenFunctionLocalizationInterpretation</code><span aria-hidden="true"> · </span><code>localizedStateToNoDiffusion</code><span aria-hidden="true"> · </span><code>inverseCubeSlowTransport</code><span aria-hidden="true"> · </span><code>modelAndApproximationScope</code><span aria-hidden="true"> · </span><code>completePaperAssessment</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="randomLatticeSetup">
+        <h3 data-route-field="identifier"><code>randomLatticeSetup</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>isolatedRandomSiteModel</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>selectRandomLatticeLocalSetup</code>, <code>stateEquationOneAmplitudeEvolution</code>, <code>stateSingleSiteInitialAmplitude</code>, <code>assembleRandomLatticeSetup</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>setup</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="shortRangeRegimeSetup">
+        <h3 data-route-field="identifier"><code>shortRangeRegimeSetup</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>shortRangeInteractionRegime</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>randomLatticeSetup</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>selectShortRangeFirstOrderLocalSetup</code>, <code>assembleShortRangeFirstOrderSetup</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>shortRangeSetup</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="typicalFirstOrderNontransport">
+        <h3 data-route-field="identifier"><code>typicalFirstOrderNontransport</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>locatorDistributionAndRareResonances</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>shortRangeRegimeSetup</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateFirstOrderLocatorDistribution</code>, <code>retainFirstOrderLocatorSourceFormula</code>, <code>retainFirstOrderProbabilitySourceFormula</code>, <code>deriveTypicalFirstOrderNontransport</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>firstOrderLocatorSourceFormula</code>, <code>firstOrderProbabilitySourceFormula</code>, <code>firstOrderResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="interactionRangeBoundary">
+        <h3 data-route-field="identifier"><code>interactionRangeBoundary</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>powerLawRangeThreshold</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>randomLatticeSetup</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>selectInteractionRangeLocalSetup</code>, <code>assembleInteractionRangeSetup</code>, <code>calculateInteractionRangeBoundary</code>, <code>deriveShortRangeBoundary</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>rangeBoundary</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="highOrderPathConvergence">
+        <h3 data-route-field="identifier"><code>highOrderPathConvergence</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>resummedNonrepeatingPathConvergence</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>typicalFirstOrderNontransport</code>, <code>interactionRangeBoundary</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>selectHighOrderPathLocalSetup</code>, <code>assembleHighOrderPathSetup</code>, <code>separateCoherentReturnsFromRealTransitions</code>, <code>calculateMultipleScatteringPaths</code>, <code>deriveHighOrderConvergence</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>highOrderResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="probabilisticLocalization">
+        <h3 data-route-field="identifier"><code>probabilisticLocalization</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>greenFunctionLocalizationInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>highOrderPathConvergence</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>selectLocalizationInterpretationLocalSetup</code>, <code>assembleLocalizationInterpretationSetup</code>, <code>interpretGreenFunctionConvergence</code>, <code>deriveProbabilisticLocalization</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>localizationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="shortRangeNoDiffusion">
+        <h3 data-route-field="identifier"><code>shortRangeNoDiffusion</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>localizedStateToNoDiffusion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>randomLatticeSetup</code>, <code>typicalFirstOrderNontransport</code>, <code>highOrderPathConvergence</code>, <code>probabilisticLocalization</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>interpretLocalizationAsNoDiffusion</code>, <code>deriveShortRangeNoDiffusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>noDiffusionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="inverseCubeQualifiedTransport">
+        <h3 data-route-field="identifier"><code>inverseCubeQualifiedTransport</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>inverseCubeSlowTransport</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>randomLatticeSetup</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>selectInverseCubeBoundaryLocalSetup</code>, <code>assembleInverseCubeBoundarySetup</code>, <code>calculateInverseCubeBoundary</code>, <code>deriveInverseCubeTransport</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>inverseCubeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="qualifiedScope">
+        <h3 data-route-field="identifier"><code>qualifiedScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>modelAndApproximationScope</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>shortRangeNoDiffusion</code>, <code>inverseCubeQualifiedTransport</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assessBathDensityAndCriterionScope</code>, <code>deriveQualifiedScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeScopedResult">
+        <h3 data-route-field="identifier"><code>completeScopedResult</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>typicalFirstOrderNontransport</code>, <code>interactionRangeBoundary</code>, <code>highOrderPathConvergence</code>, <code>probabilisticLocalization</code>, <code>shortRangeNoDiffusion</code>, <code>inverseCubeQualifiedTransport</code>, <code>qualifiedScope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong>
+      This edition translates proposition-valued Lean content into expository
+      physics prose while preserving route boundaries and epistemic qualifiers.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/AndersonLocalization1958.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/AndersonLocalization1958/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/AndersonLocalization1958/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>
+    ← Return to reading
+  </button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-random-lattice","label":"Model: isolated random lattice","terms":["isolated random lattice","isolated random-site model","random-site model","random lattice"]},
+      {"target":"concept-typical-locator","label":"Concept: typical locator","terms":["typical locator","finite typical locator","typical behavior"]},
+      {"target":"concept-rare-resonances","label":"Concept: rare resonances","terms":["rare resonances","rare-resonance mean","heavy tail"]},
+      {"target":"concept-range-boundary","label":"Concept: inverse-cube range boundary","terms":["inverse-cube range boundary","interaction-range boundary","range threshold"]},
+      {"target":"concept-resummation","label":"Concept: repeated-index resummation","terms":["repeated-index resummation","repeated indices","dressed denominators","nonrepeating paths","coherent virtual returns","diagonal wave matrix","real transitions","model operator"]},
+      {"target":"concept-high-order","label":"Concept: high-order convergence","terms":["high-order convergence","high-order path convergence","locator-series convergence"]},
+      {"target":"concept-green-function","label":"Concept: Green-function interpretation","terms":["Green-function spectral interpretation","Green-function poles","spectral interpretation"]},
+      {"target":"concept-probabilistic-localization","label":"Concept: probabilistic localization","terms":["probabilistic localization","typical-state localization","localized with probability one"]},
+      {"target":"concept-no-diffusion","label":"Conclusion: model-internal no diffusion","terms":["model-internal no diffusion","short-range no diffusion","absence of diffusion"]},
+      {"target":"concept-inverse-cube","label":"Boundary: inverse-cube slow transport","terms":["inverse-cube slow transport","inverse-cube transport","marginal inverse-cube"]},
+      {"target":"concept-critical-ratio","label":"Approximation: critical disorder criterion","terms":["critical disorder criterion","critical disorder ratio","critical-ratio estimate"]},
+      {"target":"concept-qualified-scope","label":"Scope: qualifications","terms":["qualified scope","scope assessment","model limitations"]},
+      {"target":"concept-grounding","label":"Concept: theory/model/world grounding","terms":["theory/model/world grounding","shared resolvent-decay semantics","physical grounding"]},
+      {"target":"eq-amplitude-dynamics","label":"Equation 1: site-amplitude dynamics","terms":["site-amplitude dynamics","single-site initial amplitudes","off-diagonal sum"]},
+      {"target":"eq-first-order","label":"Equation 2: first-order statistics","terms":["first-order nontransport","averaged transition rate"]},
+      {"target":"eq-range-boundary","label":"Equation 3: range boundary","terms":["faster than inverse cube","falls as inverse cube"]},
+      {"target":"eq-high-order","label":"Equation 4: high-order suppression","terms":["exponentially small with high probability","multiple-scattering calculation","coherent virtual returns separated from real transitions"]},
+      {"target":"eq-probabilistic-localization","label":"Equation 5: probabilistic localization","terms":["global site-to-eigenstate correspondence","every perturbed state"]},
+      {"target":"eq-no-diffusion","label":"Equation 6: no diffusion","terms":["spatial confinement","positive infinite-volume spectral pole weight"]},
+      {"target":"eq-inverse-cube","label":"Equation 7: inverse-cube transport","terms":["logarithmic locator divergence","long single jumps","rough rate estimate"]},
+      {"target":"eq-complete-result","label":"Equation 8: complete scoped result","terms":["complete scoped result","complete paper assessment"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Young's 1979 vector-Coulomb-gas melting paper.">
+  <title>Melting and the Vector Coulomb Gas in Two Dimensions — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 161</span></div>
+      <p class="kicker">Formal reconstruction · triangular two-dimensional solid, bound dislocation pairs, vector Coulomb gas, dilute self-consistent recursion, independent periodic-substrate elasticity, defect unbinding, orientational liquid crystal, critical separatrix, elastic response, essential singularities, and explicit approximation scope</p>
+      <h1>Melting and the Vector Coulomb Gas in Two Dimensions</h1>
+      <p class="subtitle">How bound dislocations renormalize a rigid solid, how a dilute recursion flow is interpreted as a dislocation-unbinding transition, and why the high-density flow and later disclination transition remain outside the theorem</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> A. P. Young</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Young1979</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">A triangular two-dimensional solid is described at long distances by continuum elasticity and a neutral vector Coulomb gas of unit-Burgers-vector dislocations with equal radial and angular interactions. At low temperature, bound pairs screen and renormalize the coupling; harmonic elasticity becomes exact at long distances with renormalized constants, the shear modulus remains nonzero, and positional correlations decay as a power law. In a distinct dilute-charge continuum regime, a supplied self-consistent calculation derives physical triangular-lattice and general vector-gas recursion relations and retains the printed equations (25a)-(25b) for the selected stiffness and fugacity flows. Independently, a selected periodic-substrate model with orientational bias but no translational pinning, three selected elastic-modulus slots, and a vector-gas dislocation Hamiltonian with radial and angular interactions not identified yields a second recursion result; a separate bridge compares the two results and records their agreement. The supplied flow analysis sends dislocation fugacity to zero below the transition, but sends fugacity large and the renormalized elastic coupling to zero above it. An explicit physical bridge interprets that flow as dislocation-pair unbinding, shear relaxation, zero shear modulus, exponential positional decay, power-law angular decay, and an orientational liquid-crystal phase. A separate critical calculation retains equations (26a)-(29) for the reduced flow and separatrix, then gives a universal radial coupling value 2/π, a selected approach exponent, interaction-ratio dependence in the general gas, common shear and bulk approach exponent, finite nonuniversal critical moduli, a universal inverse elastic relation, and essential singularities. The conclusion retains the dilute approximation, an unexcluded high-density flow, incomplete square-lattice treatment, and an unanalyzed later disclination transition.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">7 routes · 22 semantic claims · 22 sourced steps · 2 retained value-level formula bundles · 1 inherited-solid/local-recursion setup assembly · 1 bound-pair screening calculation · 1 controlled recursion calculation · 1 independent periodic-substrate elasticity calculation · 1 explicit recursion-consistency bridge · 1 controlled flow calculation · 1 interpretive unbinding bridge · 1 checked transition composition · 1 deferred critical calculation with 9 outputs · 1 six-part scope assessment · 1 shared defect-unbinding realization and grounding</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal argument begins with a triangular two-dimensional solid in which unit dislocations occur as neutral, bound pairs. A supplied bound-pair calculation screens the interaction and replaces the bare elastic description by a long-distance harmonic theory with renormalized constants and power-law positional order.</p>
+        <p>The recursion route is deliberately narrower. It inherits the selected triangular-solid/vector-gas setup, then independently assumes a dilute vector-charge density and a large-distance continuum approximation while retaining only unit Burgers vectors. A checked assembly theorem combines those inputs before a supplied calculation gives self-consistent coupling and fugacity equations for both the physical triangular lattice and a general vector gas. For the selected triangular branch, Lean retains equations (25a)-(25b) with explicit modified-Bessel-function inputs. A separate flow calculation distinguishes the low-temperature stable flow from the runaway flow above the transition. A further physical interpretation—not the recursion equations alone—identifies runaway fugacity and vanishing elastic coupling with free dislocations, shear relaxation, and the nonrigid orientational phase.</p>
+        <p>Appendix B is separated into an independent periodic-substrate elasticity derivation and a later comparison with the general vector-gas recursion result. Critical behavior and scope remain separate routes: the critical calculation retains the reduced-variable equations (26a)-(29) before supplying the later separatrix and elastic-response conclusions, while the scope route records incompleteness, density, and phase-range caveats without consuming the transition, critical, or substrate-consistency conclusions. Lean checks every dependency and the reusable defect-unbinding theorem, but it does not turn the dilute recursion analysis into an exclusive theory of two-dimensional melting.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every premise, equation, dependency, and qualifier below comes only from <code>Young1979.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Lean now retains the selected triangular-lattice equations (25a)-(25b) and reduced critical equations (26a)-(29) through <code>YoungRecursionFormulaReadout</code>; the modified Bessel functions remain explicit imported mathematical functions. General-vector-gas, substrate, later elastic-response, and numerical-exponent calculations remain named propositions. No later KTHNY formulas or external numerical exponent values are added.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#solid">2 · Renormalized solid</a>
+      <a href="#recursions">3 · Recursions</a>
+      <a href="#substrate">4 · Substrate check</a>
+      <a href="#transition">5 · Unbinding transition</a>
+      <a href="#critical">6 · Critical behavior</a>
+      <a href="#scope">7 · Scope</a>
+      <a href="#shared-semantics">8 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The melting argument keeps derivation, comparison, interpretation, and scope apart</h2></div>
+        <p class="lead dropcap">The source graph prevents a familiar compression. Bound-pair elasticity establishes the low-temperature solid. The recursion route inherits the selected solid setup but adds independent dilute-continuum data before self-consistent screening establishes recursion systems. Appendix B independently derives substrate recursions before a separate comparison joins the two methods. The transition route then needs both a flow calculation and a physical unbinding interpretation, while the critical route needs an additional separatrix and elastic-response calculation. The scope route retains recursion assumptions and caveats without depending on those downstream conclusions.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>1 · Renormalized solid</strong><span>triangular elastic solid + neutral bound dislocation pairs + screening → long-distance rigid solid with power-law positional order</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ selected solid setup fixes the physical starting point</div>
+          <div class="route-node mode"><strong>2 · Self-consistent recursions</strong><span>inherited solid setup + independent dilute unit-vector/continuum scope → equations (25a)-(25b) and physical/general recursion relations</span></div>
+          <div class="route-node primary"><strong>3 · Periodic-substrate derivation</strong><span>selected periodic substrate + orientational bias without translational pinning + three selected elastic constants → independent substrate recursions</span></div>
+          <div class="route-arrow" aria-hidden="true">general recursion result + independent substrate result ↓</div>
+          <div class="route-node conclusion"><strong>4 · Consistency check</strong><span>explicit comparison bridge → identical recursion results</span></div>
+          <div class="route-arrow" aria-hidden="true">recursion result also supports three separate readings ↓</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node entropy"><strong>5 · Dislocation transition</strong><span>flow calculation + unbinding bridge → nonrigid orientational phase</span></div></div>
+            <div class="route-branch"><div class="route-node primary"><strong>6 · Critical behavior</strong><span>equations (26a)-(29) + elastic response → universal and nonuniversal critical data</span></div></div>
+          </div>
+          <div class="route-node conclusion"><strong>7 · Scope and caveats</strong><span>retained approximation scope + open alternatives → bounded conclusion</span></div>
+          <figcaption id="route-caption">Figure 1. Seven source-mapped routes. The periodic-substrate derivation is independent; only the comparison route consumes both recursion results. Transition, critical, and scope routes do not consume that comparison.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Bound-pair model to renormalized solid</td><td><span class="status approximation">controlled calculation</span></td><td>Screening and long-distance harmonic behavior are supplied physics.</td></tr>
+          <tr><td>Dilute vector gas to self-consistent recursions</td><td><span class="status approximation">controlled approximation with retained formula</span></td><td>Dilute charge and continuum assumptions remain visible; equations (25a)-(25b) are value-level outputs.</td></tr>
+          <tr><td>Periodic-substrate elasticity to a second recursion result</td><td><span class="status approximation">controlled alternative calculation</span></td><td>Selected periodicity, orientational bias, absent translational pinning, and three elastic-modulus slots remain explicit.</td></tr>
+          <tr><td>Two recursion results to agreement</td><td><span class="status deduction">checked comparison</span></td><td>The identity claim needs both derivations and a paper-local bridge.</td></tr>
+          <tr><td>Recursions to stable and runaway flows</td><td><span class="status approximation">controlled flow calculation</span></td><td>Flow behavior is not derived inside Lean.</td></tr>
+          <tr><td>Runaway fugacity and lost coupling to melted phase</td><td><span class="status interpretive">physical interpretation</span></td><td>Free-dislocation unbinding is an explicit bridge.</td></tr>
+          <tr><td>Recursions to critical response</td><td><span class="status deferred">deferred calculation with retained formula</span></td><td>Equations (26a)-(29) are retained; later elasticity outputs remain theorem parameters.</td></tr>
+          <tr><td>Recursion assumptions to bounded applicability</td><td><span class="status open">open scope assessment</span></td><td>High-density alternatives and the later transition are not closed.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="solid">
+        <div class="section-head"><span class="section-number">02</span><h2>Bound dislocation pairs renormalize, but do not destroy, the low-temperature solid</h2></div>
+        <p class="lead">The selected lattice is triangular and two dimensional. Its long-distance description combines continuum elasticity with a neutral vector Coulomb gas of unit-Burgers-vector dislocations. Radial and angular interactions are both included and are equal in the selected physical model. At low temperature the dislocation pairs are bound and the shear modulus is nonzero.</p>
+
+        <div class="equation" id="eq-solid-setup">
+          triangular 2D elasticity
+          + neutral unit vector charges
+          + equal radial and angular interactions
+          + bound dislocation pairs
+          + nonzero shear modulus
+          → low-temperature solid setup.
+          <span class="condition"><code>SolidSetup</code>; PRB pp. 1855–1857</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The supplied screening calculation says that bound pairs renormalize the coupling. With those renormalized constants, the harmonic description is exact at long distance and positional correlations decay by a power law.</p>
+
+        <div class="equation conclusion" id="eq-solid-result">
+          bound-pair screening
+          → renormalized elastic coupling,
+          <br>
+          exact long-distance harmonic behavior,
+          and power-law positional correlations.
+          <span class="condition"><code>bound_dislocation_pairs_yield_the_renormalized_solid</code> · <code>SolidCalculation</code>; pp. 1855–1858</span>
+          <span class="eqno">(2)</span>
+        </div>
+      </section>
+
+      <section id="recursions">
+        <div class="section-head"><span class="section-number">03</span><h2>The recursion calculation lives in a distinct dilute continuum regime</h2></div>
+        <p class="lead">The perturbative description is required to be valid in a dilute-dislocation regime. The route independently assumes low vector-charge density, makes a large-distance continuum approximation, and retains unit Burgers vectors. These local assumptions are not consequences of the low-temperature solid result; <code>solid_setup_and_recursion_local_setup_yield_recursion_setup</code> instead joins them to the already selected triangular-solid/vector-gas setup.</p>
+
+        <p>The supplied calculation makes both the renormalized-coupling equation and dislocation-fugacity equation self-consistent. For the triangular lattice, two unit Burgers vectors can combine to form a third unit vector; the calculation retains this composite-charge term. It derives the physical triangular recursion system, a general vector-gas system with separate radial and angular interactions, and the recovery of the physical case from the general one.</p>
+
+        <div class="equation" id="eq-recursions">
+          dK<sup>-1</sup>/dℓ =
+          12π<sup>3</sup>y<sup>2</sup>[I<sub>0</sub>(πK) - 1/2 I<sub>1</sub>(πK)],
+          <br>
+          dy/dℓ = (2 - πK)y + 2πI<sub>0</sub>(πK)y<sup>2</sup>.
+          <span class="condition">journal p. 1859 equations (25a)-(25b) · <code>EquationsTwentyFiveRecursionFormulaAt</code> · <code>recursion_calculation_retains_equations_twenty_five_a_and_b</code></span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Recursion result</span><span class="status deduction">checked collection</span></div><p>The controlled recursion input jointly supplies self-consistent coupling and fugacity equations, the triangular composite-charge structure, physical and general recursion relations, recovery of the physical equations from the general gas, and the selected value-level formula bundle.</p><span class="source-anchor"><code>self_consistent_screening_yields_physical_and_general_recursions</code></span></div>
+
+        <div class="logic-note"><h3>Value-level countermodel boundary</h3><p><code>named_flow_outputs_do_not_supply_equations_twenty_five_through_twenty_nine</code> retains the admissible critical domain, fugacity recursion, reduced-variable definitions, and both near-critical flow equations while the inverse-stiffness recursion and critical-coefficient/separatrix conditions fail. The non-implication therefore does not rely on a truth-value label.</p></div>
+      </section>
+
+      <section id="substrate">
+        <div class="section-head"><span class="section-number">04</span><h2>Appendix B is an independent derivation before it becomes a check</h2></div>
+        <p class="lead">The periodic-substrate route begins from a distinct selected description: the substrate is selected as periodic, applies an orientational bias, but does not pin translational degrees of freedom. Three selected elastic-modulus slots describe it, and its dislocation Hamiltonian has the vector-gas form with radial and angular interactions not identified. These are setup propositions, not consequences of the earlier recursion route.</p>
+
+        <div class="equation" id="eq-substrate">
+          orientational substrate bias
+          + no translational pinning
+          + three selected elastic constants
+          + vector-gas dislocation Hamiltonian with unequal interactions
+          <br>
+          → independently derived substrate recursion relations.
+          <span class="condition"><code>PeriodicSubstrateSetup</code> · <code>PeriodicSubstrateCalculation</code> · <code>periodic_substrate_elasticity_independently_yields_recursions</code>; pp. 1856, 1865–1866</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>Only after the general vector-gas recursion result and the substrate recursion result are both available does <code>PeriodicSubstrateConsistencyBridge</code> compare them. The checked conclusion is that the two derivations give the same recursion relations. This comparison is a positive consistency result, not a premise for the melting transition or the later scope caveats.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Independent consistency check</span><span class="status deduction">checked comparison</span></div><p>The substrate elasticity route and the general vector-gas route remain separate until an explicit bridge consumes both results and establishes their agreement.</p><span class="source-anchor"><code>periodic_substrate_derivation_checks_general_vector_gas_recursions</code></span></div>
+      </section>
+
+      <section id="transition">
+        <div class="section-head"><span class="section-number">05</span><h2>The flow changes stability, and an explicit bridge turns that change into melting</h2></div>
+        <p class="lead">The flow calculation consumes the physical triangular recursion relations. In the low-temperature regime the dislocation fugacity flows to zero. Above the transition the fugacity grows large while the renormalized coupling flows to zero.</p>
+
+        <div class="equation" id="eq-flow">
+          low temperature: y(ℓ) → 0,
+          <br>
+          above transition: y(ℓ) → large,
+          &nbsp;&nbsp;K(ℓ) → 0.
+          <span class="condition"><code>FlowCalculation</code>; pp. 1859–1860, 1863–1864</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>The <code>UnbindingBridge</code> supplies the physical meaning of the runaway flow. Large fugacity and vanishing renormalized coupling imply that dislocation pairs unbind and free defects permit shear relaxation. The phase above the transition has zero shear modulus, exponentially decaying positional correlations, power-law angular correlations, and is identified as an orientational liquid crystal.</p>
+
+        <div class="equation conclusion" id="eq-transition">
+          y → large and K → 0
+          + unbinding interpretation
+          <br>
+          → free dislocations + shear relaxation + zero shear modulus
+          <br>
+          → exponential positional order loss
+          + power-law angular order
+          + orientational liquid-crystal phase.
+          <span class="condition"><code>recursion_instability_yields_the_nonrigid_orientational_phase</code></span>
+          <span class="eqno">(6)</span>
+        </div>
+      </section>
+
+      <section id="critical">
+        <div class="section-head"><span class="section-number">06</span><h2>A separate separatrix calculation supplies the critical data</h2></div>
+        <p class="lead">The recursion result alone does not supply the critical response. <code>CriticalBehaviorCalculation</code> is an explicit deferred input that consumes both the physical triangular recursion relations and the general vector-gas relations. Its selected real-valued readout retains the reduced variables, coefficient, flow, and separatrix equations before the later elastic conclusions are collected.</p>
+
+        <div class="equation" id="eq-critical-flow">
+          x = 2 - πK,
+          &nbsp;&nbsp;Y = πyI<sub>0</sub>(2)/α,
+          <br>
+          α<sup>2</sup> = I<sub>0</sub>(2)/48
+          [1 - 1/2 I<sub>1</sub>(2)/I<sub>0</sub>(2)]<sup>-1</sup>,
+          <br>
+          dx/dℓ = Y<sup>2</sup>,
+          &nbsp;&nbsp;dY/dℓ = xY + 2αY<sup>2</sup>,
+          <br>
+          m<sup>2</sup> - 2αm - 1 = 0.
+          <span class="condition">journal p. 1859 equations (26a)-(29) · <code>EquationsTwentySixThroughTwentyNineCriticalFormulaAt</code> · <code>critical_calculation_retains_equations_twenty_six_through_twenty_nine</code></span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="equation" id="eq-critical-coupling">
+          K<sub>critical</sub> = 2/π,
+          &nbsp;&nbsp;K approaches criticality with the selected physical exponent,
+          <br>
+          while the general-gas exponent varies with V<sub>r</sub>/V<sub>a</sub>.
+          <span class="condition">Encoded by <code>criticalCouplingHasFiniteUniversalValue</code>, <code>twoOverPi</code>, <code>criticalApproachHasExponent</code>, and <code>exponentVariesWithInteractionRatio</code>.</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>The shear and bulk moduli approach with the same selected exponent. Their critical values are finite and nonuniversal, yet they satisfy a universal inverse elastic relation at the transition. The correlation length has an essential singularity, and the free energy has only an essential singularity in the critical region.</p>
+
+        <div class="equation conclusion" id="eq-critical-result">
+          separatrix analysis + elastic-response analysis
+          <br>
+          → universal radial coupling
+          + selected and interaction-dependent exponents
+          + finite nonuniversal critical moduli
+          <br>
+          + universal inverse elastic relation
+          + essential correlation-length and free-energy singularities.
+          <span class="condition"><code>separatrix_and_elastic_response_yield_critical_behavior</code>; pp. 1859–1864</span>
+          <span class="eqno">(9)</span>
+        </div>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">07</span><h2>The formal conclusion keeps the approximation and the competing possibilities in view</h2></div>
+        <p class="lead">The scope route retains the same dilute-charge and continuum assumptions used by the recursion calculation. It does not inherit the transition, critical, or periodic-substrate consistency conclusions merely because those discussions occur nearby in the paper.</p>
+
+        <p>Five negative or restrictive statements remain. The square-lattice calculation is incomplete. Larger Burgers vectors are not found to change the critical results, but dilute initial density is not guaranteed for a real solid. An alternate high-density flow is not excluded. The discussion is restricted to the solid side through the first transition, and the higher disclination transition is not analyzed.</p>
+
+        <div class="equation conclusion" id="eq-scope">
+          dilute continuum route
+          + incomplete square-lattice analysis
+          + no guaranteed dilute initial density
+          + unexcluded high-density flow
+          <br>
+          + solid-side restriction
+          + unanalyzed disclination transition
+          → scoped result, not an exclusive melting theory.
+          <span class="condition"><code>paper_scope_retains_caveats_and_the_unanalyzed_second_transition</code> · <code>ScopeAssessment</code></span>
+          <span class="eqno">(9)</span>
+        </div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">08</span><h2>The paper realizes a grounded shared defect-unbinding transition</h2></div>
+        <p class="lead">The primary Lean file maps Young’s selected description, ordered and unbound phases, low- and high-temperature regimes, dislocation, fugacity, and renormalized stiffness into a reusable defect-unbinding model.</p>
+
+        <p>The low-temperature setup and flow realize the shared bound-defect phase. The recursion flow realizes the shared unbinding calculation. The paper’s physical bridge realizes the shared unbinding interpretation. Their conjunction makes the reusable route applicable and establishes the output-led shared transition: exact selected semantics plus the realized direct endpoint. The complete route remains reconstructible from those facts.</p>
+
+        <div class="equation" id="eq-shared">
+          bound pairs + low-temperature rigidity + y → 0
+          <br>
+          + above-transition y → large and K → 0
+          + physical unbinding bridge
+          <br>
+          → established defect-unbinding transition
+          → direct nonvacuous selected-model endpoint.
+          <span class="condition"><code>young_route_realizes_shared_defect_unbinding_transition</code> · <code>young_route_exhibits_nonvacuous_shared_defect_unbinding_transition</code></span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <p>The complete route also realizes the ordinary mechanistic explanation of dislocation unbinding. Its source-sensitive refinement additionally requires Young's bound-pair screening, self-consistent coupling and fugacity equations, and the independent periodic-substrate derivation. The source theorem executes the consistency bridge and proves that the substrate and general vector-gas recursions agree before admitting the source activity.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Source-sensitive mechanism</span><span class="status deduction">independent derivation check retained</span></div><p>The source mechanism is obtained from Young's raw vector-gas and substrate inputs, not from the established shared transition or ordinary mechanism.</p><span class="source-anchor"><code>young_route_realizes_mechanistic_defect_unbinding_explanation</code> · <code>youngDefectUnbindingDerivationObtains</code> · <code>self_consistent_vector_gas_and_substrate_check_realize_source_mechanistic_defect_unbinding_explanation</code></span></div>
+
+        <p>Grounding is intentionally weaker than the transition theorem: the inhabited selected bound-dislocation phase, triangular lattice, continuum elasticity, and vector Coulomb gas connect the model to <code>vectorCoulombGasMeltingTheory</code> and the <code>selectedTriangularTwoDimensionalSolid</code>. Grounding does not presuppose the high-temperature unbinding flow, interpretation bridge, or transition output.</p>
+
+        <div class="equation conclusion" id="eq-grounding">
+          established shared transition
+          + triangular-lattice continuum vector-gas grounding
+          <br>
+          → every shared claim transfers to both theory and represented solid.
+          <span class="condition"><code>young_route_establishes_theory_model_grounded_transition</code> · <code>grounded_young_transition_transfers_every_shared_claim</code></span>
+          <span class="eqno">(11)</span>
+        </div>
+      </section>
+
+      <section id="original-source-valued-physics" class="appendix-section">
+        <div class="section-head"><span class="section-number">S</span><h2>Original source-valued triangular-defect and critical physics</h2></div>
+        <p>The equations-(25a)-(25b) witness uses genuine angular-integral modified Bessel functions and nonzero fugacity <code>y=1/10</code>. Primitive triangular vectors obey <code>(1,0)+(0,-1)=(1,-1)</code>, with all three vectors having unit triangular length. In contrast, the square-lattice sum <code>(1,0)+(0,1)=(1,1)</code> has squared length <code>2</code>, so the triangular quadratic fugacity channel does not exist there.</p>
+        <p>Equal radial and angular forces retain the printed physical critical exponent <code>nu=0.3696...</code>. Free dislocations remove shear rigidity without eliminating orientational correlations. Vacancy and interstitial contributions distinguish the true bulk modulus from the computed dislocation-only <var>B_R</var> without determining the correction sign.</p>
+        <p>The analysis remains on the solid side <code>T&lt;=T_c</code>, does not calculate the later disclination transition, and does not exclude competing first-order melting. These distinctions are independently inhabited by <strong>twenty-one Young physical boundaries</strong>.</p>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Terms linked throughout the article resolve to these paper-local meanings.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-solid" data-concept-definition><h3>Renormalized solid</h3><p>The low-temperature triangular phase with bound dislocation pairs, nonzero shear modulus, renormalized long-distance harmonic elasticity, and power-law positional correlations.</p><span class="source-anchor"><code>SolidSetup</code> · <code>SolidCalculation</code></span></article>
+          <article class="concept-entry" id="concept-gas" data-concept-definition><h3>Vector Coulomb gas</h3><p>The long-distance defect description with neutral unit Burgers-vector charges and radial and angular interactions.</p><span class="source-anchor"><code>vectorCoulombGasDescription</code></span></article>
+          <article class="concept-entry" id="concept-recursions" data-concept-definition><h3>Self-consistent recursions</h3><p>The controlled dilute-continuum calculation of coupling and fugacity equations for the triangular solid and a general vector gas, with the selected equations (25a)-(25b) retained at value level.</p><span class="source-anchor"><code>RecursionCalculation</code> · <code>EquationsTwentyFiveRecursionFormulaAt</code></span></article>
+          <article class="concept-entry" id="concept-substrate" data-concept-definition><h3>Periodic-substrate consistency</h3><p>An independent three-elastic-constant substrate derivation, followed by a separate comparison with the general vector-gas recursion result.</p><span class="source-anchor"><code>PeriodicSubstrateSetup</code> · <code>PeriodicSubstrateConsistencyBridge</code></span></article>
+          <article class="concept-entry" id="concept-flow" data-concept-definition><h3>Stable and runaway flows</h3><p>Fugacity flowing to zero at low temperature, versus large fugacity and vanishing renormalized coupling above the transition.</p><span class="source-anchor"><code>FlowCalculation</code></span></article>
+          <article class="concept-entry" id="concept-unbinding" data-concept-definition><h3>Unbinding bridge</h3><p>The physical interpretation that converts runaway fugacity and lost stiffness into free dislocations, shear relaxation, and the nonrigid phase.</p><span class="source-anchor"><code>UnbindingBridge</code></span></article>
+          <article class="concept-entry" id="concept-phase" data-concept-definition><h3>Orientational liquid crystal</h3><p>The phase above the transition with zero shear modulus, exponential positional decay, and power-law angular decay.</p><span class="source-anchor"><code>recursion_instability_yields_the_nonrigid_orientational_phase</code></span></article>
+          <article class="concept-entry" id="concept-critical" data-concept-definition><h3>Critical behavior</h3><p>The nine-output separatrix and elastic-response calculation, including retained equations (26a)-(29), the 2/π coupling value, exponent statements, elastic relations, and essential singularities.</p><span class="source-anchor"><code>CriticalBehaviorCalculation</code> · <code>EquationsTwentySixThroughTwentyNineCriticalFormulaAt</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Approximation scope</h3><p>The retained dilute and continuum assumptions, lattice and density caveats, unexcluded alternative flow, and unanalyzed later transition.</p><span class="source-anchor"><code>ScopeAssessment</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared defect-unbinding transition</h3><p>The reusable bound-phase, unbinding-flow, interpretation, and nonrigid-phase result instantiated by Young’s model.</p><span class="source-anchor"><code>toDefectUnbindingTransitionContext</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory–world grounding</h3><p>The explicit interpretation of the shared model in vector-Coulomb-gas melting theory and the selected triangular two-dimensional solid.</p><span class="source-anchor"><code>toDefectUnbindingInterpretation</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route, claim, step, theorem, and status inventory</h2></div>
+        <p>The source map declares seven routes, twenty-two claims, and twenty-two sourced steps. Coverage assigns every atom paper-local semantics, certifies each route from its declared predecessor outputs and explicit inputs, and proves exhaustive realization.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependency</th><th>Declared outputs</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Renormalized solid<br><code>renormalizedSolid</code></td><td>Independent</td><td>Solid setup; calculation; result</td><td><code>boundPairElasticity</code></td></tr>
+          <tr><td>Self-consistent recursions<br><code>selfConsistentRecursions</code></td><td>Renormalized solid</td><td>Local scope; assembled recursion setup; calculation; equation-(25) formula; result</td><td><code>vectorGasRenormalization</code></td></tr>
+          <tr><td>Periodic-substrate derivation<br><code>periodicSubstrateDerivation</code></td><td>Independent</td><td>Substrate setup; calculation; result</td><td><code>alternateSubstrateElasticity</code></td></tr>
+          <tr><td>Periodic-substrate consistency check<br><code>periodicSubstrateConsistencyCheck</code></td><td>Recursions; substrate derivation</td><td>Comparison bridge; agreement result</td><td><code>recursionConsistencyCheck</code></td></tr>
+          <tr><td>Dislocation transition<br><code>dislocationTransition</code></td><td>Recursions</td><td>Flow calculation; unbinding bridge; transition</td><td><code>defectFlowInterpretation</code></td></tr>
+          <tr><td>Critical behavior<br><code>criticalBehavior</code></td><td>Recursions</td><td>Critical calculation; equations-(26)-(29) formula; result</td><td><code>separatrixAndElasticResponse</code></td></tr>
+          <tr><td>Scope and caveats<br><code>scopeAndCaveats</code></td><td>Recursions</td><td>Scope setup; assessment; result</td><td><code>approximationScopeAssessment</code></td></tr>
+        </tbody></table>
+
+        <h3>All twenty-two sourced steps</h3>
+        <details><summary>Route 1 · <code>renormalized_solid_route_is_semantically_realized</code></summary><div><code>stateSolidSetup</code> introduces <code>solidSetup</code>; <code>supplySolidCalculation</code> supplies <code>solidCalculation</code>; and <code>deriveSolidResult</code> establishes <code>solidResult</code>.</div></details>
+        <details><summary>Route 2 · <code>self_consistent_recursions_route_is_semantically_realized</code></summary><div><code>stateRecursionLocalSetup</code> introduces independent <code>recursionLocalSetup</code>; <code>deriveRecursionSetup</code> combines it with <code>solidSetup</code>; <code>supplyRecursionCalculation</code> supplies the implication-valued calculation contract; <code>retainRecursionFormula</code> projects <code>recursionFormula</code> from the exact checked setup and calculation; and <code>deriveRecursionResult</code> applies that contract to the checked setup.</div></details>
+        <details><summary>Route 3 · <code>periodic_substrate_derivation_route_is_semantically_realized</code></summary><div><code>statePeriodicSubstrateSetup</code> introduces <code>periodicSubstrateSetup</code>; <code>supplyPeriodicSubstrateCalculation</code> supplies <code>periodicSubstrateCalculation</code>; and <code>derivePeriodicSubstrateResult</code> establishes <code>periodicSubstrateResult</code>.</div></details>
+        <details><summary>Route 4 · <code>periodic_substrate_consistency_check_route_is_semantically_realized</code></summary><div><code>statePeriodicSubstrateConsistencyBridge</code> supplies <code>periodicSubstrateConsistencyBridge</code>; and <code>derivePeriodicSubstrateConsistencyResult</code> compares the general and substrate recursion results.</div></details>
+        <details><summary>Route 5 · <code>dislocation_transition_route_is_semantically_realized</code></summary><div><code>supplyFlowCalculation</code> supplies <code>flowCalculation</code>; <code>stateUnbindingBridge</code> supplies <code>unbindingBridge</code>; and <code>deriveTransitionResult</code> applies both to the checked <code>recursionResult</code>.</div></details>
+        <details><summary>Route 6 · <code>critical_behavior_route_is_semantically_realized</code></summary><div><code>supplyCriticalCalculation</code> supplies <code>criticalCalculation</code>; <code>retainCriticalFormula</code> projects <code>criticalFormula</code> from the checked <code>recursionResult</code> and calculation; and <code>deriveCriticalResult</code> applies it to the checked <code>recursionResult</code>.</div></details>
+        <details><summary>Route 7 · <code>scope_and_caveats_route_is_semantically_realized</code></summary><div><code>retainScopeSetup</code> projects <code>scopeSetup</code> from the checked <code>recursionSetup</code>; <code>stateScopeAssessment</code> supplies <code>scopeAssessment</code>; and <code>deriveScopeResult</code> applies both exact premises.</div></details>
+
+        <h3>All twenty-two source-mapped claims</h3>
+        <table><thead><tr><th>Claim id and atom</th><th>Role</th><th>Paper-local content</th></tr></thead><tbody>
+          <tr><td><code>solidSetup</code></td><td>Setup premise</td><td>Triangular continuum elastic vector-gas solid with bound unit dislocations</td></tr>
+          <tr><td><code>solidCalculation</code></td><td>Controlled calculation</td><td>Bound-pair screening and renormalized long-distance elasticity</td></tr>
+          <tr><td><code>solidResult</code></td><td>Main conclusion</td><td>Renormalized harmonic solid with power-law positional order</td></tr>
+          <tr><td><code>recursionLocalSetup</code></td><td>Setup premise</td><td>Independent dilute unit-charge continuum scope</td></tr>
+          <tr><td><code>recursionSetup</code></td><td>Checked assembly</td><td>Selected solid setup combined with local recursion scope</td></tr>
+          <tr><td><code>recursionCalculation</code></td><td>Controlled calculation</td><td>Self-consistent physical and general vector-gas recursions</td></tr>
+          <tr><td><code>recursionFormula</code></td><td>Intermediate formula</td><td>Value-level triangular-lattice equations (25a)-(25b)</td></tr>
+          <tr><td><code>recursionResult</code></td><td>Intermediate result</td><td>Triangular composite term and physical/general specialization</td></tr>
+          <tr><td><code>periodicSubstrateSetup</code></td><td>Setup premise</td><td>Selected periodic substrate, orientational bias without translational pinning, three selected elastic constants, unequal interactions</td></tr>
+          <tr><td><code>periodicSubstrateCalculation</code></td><td>Controlled calculation</td><td>Independent Appendix B substrate-elasticity derivation</td></tr>
+          <tr><td><code>periodicSubstrateResult</code></td><td>Intermediate result</td><td>Substrate recursion relations</td></tr>
+          <tr><td><code>periodicSubstrateConsistencyBridge</code></td><td>Paper comparison</td><td>Comparison of general vector-gas and substrate recursion results</td></tr>
+          <tr><td><code>periodicSubstrateConsistencyResult</code></td><td>Main conclusion</td><td>The two derivations give identical recursion results</td></tr>
+          <tr><td><code>flowCalculation</code></td><td>Controlled calculation</td><td>Stable low-temperature and runaway above-transition flows</td></tr>
+          <tr><td><code>unbindingBridge</code></td><td>Interpretive inference</td><td>Runaway screening becomes free dislocations and lost shear</td></tr>
+          <tr><td><code>transitionResult</code></td><td>Main conclusion</td><td>Nonrigid orientational phase with exponential positional and power-law angular correlations</td></tr>
+          <tr><td><code>criticalCalculation</code></td><td>Deferred calculation</td><td>Critical separatrix and elastic response</td></tr>
+          <tr><td><code>criticalFormula</code></td><td>Intermediate formula</td><td>Value-level reduced-flow equations (26a)-(29)</td></tr>
+          <tr><td><code>criticalResult</code></td><td>Main conclusion</td><td>Universal coupling, exponents, elastic data, and essential singularities</td></tr>
+          <tr><td><code>scopeSetup</code></td><td>Controlled setup</td><td>Dilute-charge and continuum approximation retained</td></tr>
+          <tr><td><code>scopeAssessment</code></td><td>Open-obligation assessment</td><td>Lattice and density caveats, alternate flow, and phase-range limit</td></tr>
+          <tr><td><code>scopeResult</code></td><td>Main scoped conclusion</td><td>No exclusive melting theory; later disclination transition unanalyzed</td></tr>
+        </tbody></table>
+
+        <h3>Primary theorem inventory</h3>
+        <p>The paper-local deductions are <code>bound_dislocation_pairs_yield_the_renormalized_solid</code>, <code>solid_setup_and_recursion_local_setup_yield_recursion_setup</code>, <code>self_consistent_screening_yields_physical_and_general_recursions</code>, <code>recursion_calculation_retains_equations_twenty_five_a_and_b</code>, <code>periodic_substrate_elasticity_independently_yields_recursions</code>, <code>periodic_substrate_derivation_checks_general_vector_gas_recursions</code>, <code>recursion_instability_yields_the_nonrigid_orientational_phase</code>, <code>recursion_result_flow_and_unbinding_bridge_yield_the_nonrigid_orientational_phase</code>, <code>separatrix_and_elastic_response_yield_critical_behavior</code>, <code>recursion_result_and_critical_calculation_yield_critical_behavior</code>, <code>critical_calculation_retains_equations_twenty_six_through_twenty_nine</code>, <code>recursion_setup_yields_scope_setup</code>, and <code>paper_scope_retains_caveats_and_the_unanalyzed_second_transition</code>.</p>
+
+        <p>The shared model is audited by <code>defect_unbinding_model_retains_paper_semantics</code>. Its three paper-specific components are <code>solid_and_flow_realize_shared_bound_defect_phase</code>, <code>recursion_flow_realizes_shared_unbinding_calculation</code>, and <code>paper_bridge_realizes_shared_unbinding_interpretation</code>. Applicability, establishment, direct nonvacuity, ordinary mechanism, source-sensitive mechanism, and all-claim realization are <code>young_inputs_make_shared_unbinding_route_applicable</code>, <code>young_route_realizes_shared_defect_unbinding_transition</code>, <code>young_route_exhibits_nonvacuous_shared_defect_unbinding_transition</code>, <code>young_route_realizes_mechanistic_defect_unbinding_explanation</code>, <code>self_consistent_vector_gas_and_substrate_check_realize_source_mechanistic_defect_unbinding_explanation</code>, and <code>established_young_transition_realizes_every_shared_claim</code>.</p>
+
+        <p>The theory–world connection is supplied by <code>defect_unbinding_model_inputs_establish_theory_model_grounding</code>, which requires the selected bound-dislocation phase but no high-temperature flow or unbinding output. The grounded transition and transfer results are <code>young_route_establishes_theory_model_grounded_transition</code> and <code>grounded_young_transition_transfers_every_shared_claim</code>.</p>
+
+        <h3>Inherited-status and dependency audits</h3>
+        <p><code>recursion_result_retains_controlled_approximation</code> preserves the dilute approximation. <code>periodic_substrate_result_retains_controlled_calculation</code> preserves the independent Appendix B calculation, and <code>periodic_substrate_consistency_retains_controlled_calculation</code> carries that status into the comparison result. <code>transition_result_retains_interpretive_bridge</code> preserves the physical unbinding inference. <code>critical_result_retains_deferred_calculation</code> preserves the supplied separatrix and elastic calculation. <code>scope_result_retains_open_high_density_alternative</code> preserves the unexcluded alternate flow.</p>
+        <p><code>routes_have_exact_predecessor_graph</code>, <code>formula_routes_expose_equations_twenty_five_through_twenty_nine</code>, <code>early_source_contracts_and_local_data_are_independent_hypotheses</code>, <code>late_source_contracts_are_independent_hypotheses</code>, <code>early_result_steps_apply_exact_semantic_inputs</code>, and <code>late_result_steps_apply_exact_semantic_inputs</code> make the premise boundary machine-checkable. <code>periodic_substrate_derivation_route_is_independent</code>, <code>periodic_substrate_consistency_compares_independent_routes</code>, and <code>scope_route_does_not_require_transition_or_critical_results</code> retain the corrected dependency directions. <code>periodic_substrate_consistency_does_not_require_transition_or_critical_results</code> and <code>named_flow_outputs_do_not_supply_equations_twenty_five_through_twenty_nine</code> supply proposition-valued countermodels.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source structure. <code>every_source_claim_has_semantics</code> covers all twenty-two claims. The route certificates are <code>renormalized_solid_route_is_semantically_realized</code>, <code>self_consistent_recursions_route_is_semantically_realized</code>, <code>periodic_substrate_derivation_route_is_semantically_realized</code>, <code>periodic_substrate_consistency_check_route_is_semantically_realized</code>, <code>dislocation_transition_route_is_semantically_realized</code>, <code>critical_behavior_route_is_semantically_realized</code>, and <code>scope_and_caveats_route_is_semantically_realized</code>; <code>route_semantic_realization_is_exhaustive</code> covers all seven. Screening, recursion, substrate elasticity, comparison, flow, critical response, unbinding interpretation, and scope remain explicit theorem parameters, and every consequence proof reopens its declared premise map.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>A. P. Young, <em>Melting and the Vector Coulomb Gas in Two Dimensions</em>, <em>Physical Review B</em> 19 (1979), 1855–1866.</p>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (63)</h3><p class="identifier-run"><code>imported_modified_bessel_i0_is_positive</code>, <code>original_nonzero_fugacity_realizes_both_genuine_bessel_recursions</code>, <code>named_flow_outputs_do_not_supply_equations_twenty_five_through_twenty_nine</code>, <code>triangular_unit_burgers_fusion_has_a_genuine_quadratic_channel_absent_on_the_square_lattice</code>, <code>original_exponent_shear_loss_bulk_correction_and_unanalyzed_transition_are_inhabited</code>, <code>defect_unbinding_model_retains_paper_semantics</code>, <code>bound_dislocation_pairs_yield_the_renormalized_solid</code>, <code>solid_setup_realizes_shared_neutral_dislocation_configuration</code>, <code>solid_setup_realizes_nonvacuous_neutral_dislocations</code>, <code>solid_setup_realizes_source_structural_neutral_defect_configuration_explanation</code>, <code>solid_setup_realizes_shared_logarithmic_defect_thermodynamics</code>, <code>solid_setup_realizes_nonvacuous_logarithmic_thermodynamics</code>, <code>solid_setup_realizes_source_structural_logarithmic_defect_thermodynamics_explanation</code>, <code>solid_setup_realizes_shared_dipole_screening_response</code>, <code>positive_solid_shell_realizes_nonvacuous_dipole_screening</code>, <code>positive_solid_shell_realizes_source_structural_dipole_screening_response_explanation</code>, <code>solid_setup_and_recursion_local_setup_yield_recursion_setup</code>, <code>self_consistent_screening_yields_physical_and_general_recursions</code>, <code>recursion_calculation_retains_equations_twenty_five_a_and_b</code>, <code>recursion_route_retains_triangular_burgers_fusion_and_genuine_quadratic_channel</code>, <code>solid_and_flow_realize_shared_bound_defect_phase</code>, <code>recursion_flow_realizes_shared_unbinding_calculation</code>, <code>paper_bridge_realizes_shared_unbinding_interpretation</code>, <code>young_inputs_make_shared_unbinding_route_applicable</code>, <code>young_route_realizes_shared_defect_unbinding_transition</code>, <code>young_route_exhibits_nonvacuous_shared_defect_unbinding_transition</code>, <code>self_consistent_vector_gas_realizes_composed_defect_unbinding</code>, <code>young_route_realizes_mechanistic_defect_unbinding_explanation</code>, <code>established_young_transition_realizes_every_shared_claim</code>, <code>defect_unbinding_model_inputs_establish_theory_model_grounding</code>, <code>young_route_establishes_theory_model_grounded_transition</code>, <code>grounded_young_transition_transfers_every_shared_claim</code>, <code>recursion_instability_yields_the_nonrigid_orientational_phase</code>, <code>recursion_result_flow_and_unbinding_bridge_yield_the_nonrigid_orientational_phase</code>, <code>separatrix_and_elastic_response_yield_critical_behavior</code>, <code>recursion_result_and_critical_calculation_yield_critical_behavior</code>, <code>critical_calculation_retains_equations_twenty_six_through_twenty_nine</code>, <code>critical_route_retains_original_exponent_shear_loss_and_true_bulk_correction</code>, <code>periodic_substrate_elasticity_independently_yields_recursions</code>, <code>periodic_substrate_derivation_checks_general_vector_gas_recursions</code>, <code>recursion_setup_yields_scope_setup</code>, <code>paper_scope_retains_caveats_and_the_unanalyzed_second_transition</code>, <code>scope_route_leaves_disclination_and_first_order_alternatives_unproved</code>, <code>self_consistent_vector_gas_and_substrate_check_realize_source_mechanistic_defect_unbinding_explanation</code>, <code>self_consistent_vector_gas_realizes_source_sensitive_composed_defect_unbinding</code>, <code>periodic_substrate_consistency_does_not_require_transition_or_critical_results</code>, <code>single_recursion_coefficient_does_not_establish_full_substrate_equivalence</code>, <code>periodic_substrate_consistency_does_not_exclude_first_order_transition</code>, <code>triangular_unit_burgers_fusion_does_not_exist_for_two_square_unit_vectors</code>, <code>triangular_lattice_geometry_does_not_by_itself_supply_unit_burgers_fusion</code>, <code>unit_burgers_fusion_does_not_supply_the_physical_angular_force</code>, <code>unit_vector_fusion_does_not_supply_a_nonzero_dislocation_fugacity</code>, <code>nonzero_dislocation_fugacity_does_not_supply_the_composite_charge_channel</code>, <code>the_physical_angular_force_cannot_be_identified_with_a_radial_only_model</code>, <code>the_triangular_quadratic_fugacity_channel_is_absent_on_the_square_lattice</code>, <code>the_physical_equal_force_exponent_is_not_the_scalar_coulomb_gas_exponent</code>, <code>equal_radial_and_angular_forces_do_not_by_themselves_fix_the_critical_exponent</code>, <code>dislocation_shear_relaxation_does_not_make_the_true_bulk_modulus_vanish</code>, <code>dislocation_shear_relaxation_does_not_destroy_orientational_correlations</code>, <code>the_dislocation_only_bulk_response_is_not_the_true_bulk_modulus</code>, <code>a_distinct_vacancy_corrected_bulk_modulus_does_not_determine_the_correction_sign</code>, <code>a_solid_side_recursion_does_not_analyze_the_later_disclination_transition</code>, <code>the_physical_critical_exponent_does_not_exclude_competing_first_order_melting</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (12)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>solid_setup_atom_retains_shared_neutral_dislocation_configuration</code>, <code>solid_setup_atom_retains_shared_logarithmic_defect_thermodynamics</code>, <code>solid_setup_atom_retains_shared_dipole_screening_response</code>, <code>renormalized_solid_route_is_semantically_realized</code>, <code>self_consistent_recursions_route_is_semantically_realized</code>, <code>periodic_substrate_derivation_route_is_semantically_realized</code>, <code>periodic_substrate_consistency_check_route_is_semantically_realized</code>, <code>dislocation_transition_route_is_semantically_realized</code>, <code>critical_behavior_route_is_semantically_realized</code>, <code>scope_and_caveats_route_is_semantically_realized</code>, <code>route_semantic_realization_is_exhaustive</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (18)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>early_source_contracts_and_local_data_are_independent_hypotheses</code>, <code>late_source_contracts_are_independent_hypotheses</code>, <code>early_result_steps_apply_exact_semantic_inputs</code>, <code>formula_routes_expose_equations_twenty_five_through_twenty_nine</code>, <code>late_result_steps_apply_exact_semantic_inputs</code>, <code>recursion_result_retains_controlled_approximation</code>, <code>transition_result_retains_interpretive_bridge</code>, <code>critical_result_retains_deferred_calculation</code>, <code>periodic_substrate_result_retains_controlled_calculation</code>, <code>periodic_substrate_consistency_retains_controlled_calculation</code>, <code>scope_result_retains_open_high_density_alternative</code>, <code>periodic_substrate_derivation_route_is_independent</code>, <code>periodic_substrate_consistency_compares_independent_routes</code>, <code>scope_route_does_not_require_transition_or_critical_results</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (22)</h3><p class="identifier-run"><code>solidSetup</code>, <code>solidCalculation</code>, <code>solidResult</code>, <code>recursionLocalSetup</code>, <code>recursionSetup</code>, <code>recursionCalculation</code>, <code>recursionFormula</code>, <code>recursionResult</code>, <code>periodicSubstrateSetup</code>, <code>periodicSubstrateCalculation</code>, <code>periodicSubstrateResult</code>, <code>periodicSubstrateConsistencyBridge</code>, <code>periodicSubstrateConsistencyResult</code>, <code>flowCalculation</code>, <code>unbindingBridge</code>, <code>transitionResult</code>, <code>criticalCalculation</code>, <code>criticalFormula</code>, <code>criticalResult</code>, <code>scopeSetup</code>, <code>scopeAssessment</code>, <code>scopeResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (22)</h3><p class="identifier-run"><code>solidSetup</code>, <code>solidCalculation</code>, <code>solidResult</code>, <code>recursionLocalSetup</code>, <code>recursionSetup</code>, <code>recursionCalculation</code>, <code>recursionFormula</code>, <code>recursionResult</code>, <code>periodicSubstrateSetup</code>, <code>periodicSubstrateCalculation</code>, <code>periodicSubstrateResult</code>, <code>periodicSubstrateConsistencyBridge</code>, <code>periodicSubstrateConsistencyResult</code>, <code>flowCalculation</code>, <code>unbindingBridge</code>, <code>transitionResult</code>, <code>criticalCalculation</code>, <code>criticalFormula</code>, <code>criticalResult</code>, <code>scopeSetup</code>, <code>scopeAssessment</code>, <code>scopeResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (22)</h3><p class="identifier-run"><code>stateSolidSetup</code>, <code>supplySolidCalculation</code>, <code>deriveSolidResult</code>, <code>stateRecursionLocalSetup</code>, <code>deriveRecursionSetup</code>, <code>supplyRecursionCalculation</code>, <code>retainRecursionFormula</code>, <code>deriveRecursionResult</code>, <code>statePeriodicSubstrateSetup</code>, <code>supplyPeriodicSubstrateCalculation</code>, <code>derivePeriodicSubstrateResult</code>, <code>statePeriodicSubstrateConsistencyBridge</code>, <code>derivePeriodicSubstrateConsistencyResult</code>, <code>supplyFlowCalculation</code>, <code>stateUnbindingBridge</code>, <code>deriveTransitionResult</code>, <code>supplyCriticalCalculation</code>, <code>retainCriticalFormula</code>, <code>deriveCriticalResult</code>, <code>retainScopeSetup</code>, <code>stateScopeAssessment</code>, <code>deriveScopeResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (7)</h3><p class="identifier-run"><code>renormalizedSolid</code>, <code>selfConsistentRecursions</code>, <code>periodicSubstrateDerivation</code>, <code>periodicSubstrateConsistencyCheck</code>, <code>dislocationTransition</code>, <code>criticalBehavior</code>, <code>scopeAndCaveats</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (7)</h3><p class="identifier-run"><code>boundPairElasticity</code>, <code>vectorGasRenormalization</code>, <code>alternateSubstrateElasticity</code>, <code>recursionConsistencyCheck</code>, <code>defectFlowInterpretation</code>, <code>separatrixAndElasticResponse</code>, <code>approximationScopeAssessment</code></p></div>
+      </section>
+    </section>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="renormalizedSolid">
+        <h3 data-route-field="identifier"><code>renormalizedSolid</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>boundPairElasticity</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSolidSetup</code>, <code>supplySolidCalculation</code>, <code>deriveSolidResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>solidSetup</code>, <code>solidCalculation</code>, <code>solidResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="selfConsistentRecursions">
+        <h3 data-route-field="identifier"><code>selfConsistentRecursions</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>vectorGasRenormalization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>renormalizedSolid</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRecursionLocalSetup</code>, <code>deriveRecursionSetup</code>, <code>supplyRecursionCalculation</code>, <code>retainRecursionFormula</code>, <code>deriveRecursionResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>recursionLocalSetup</code>, <code>recursionSetup</code>, <code>recursionCalculation</code>, <code>recursionFormula</code>, <code>recursionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="periodicSubstrateDerivation">
+        <h3 data-route-field="identifier"><code>periodicSubstrateDerivation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>alternateSubstrateElasticity</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePeriodicSubstrateSetup</code>, <code>supplyPeriodicSubstrateCalculation</code>, <code>derivePeriodicSubstrateResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>periodicSubstrateSetup</code>, <code>periodicSubstrateCalculation</code>, <code>periodicSubstrateResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="periodicSubstrateConsistencyCheck">
+        <h3 data-route-field="identifier"><code>periodicSubstrateConsistencyCheck</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>recursionConsistencyCheck</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>selfConsistentRecursions</code>, <code>periodicSubstrateDerivation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePeriodicSubstrateConsistencyBridge</code>, <code>derivePeriodicSubstrateConsistencyResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>periodicSubstrateConsistencyBridge</code>, <code>periodicSubstrateConsistencyResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="dislocationTransition">
+        <h3 data-route-field="identifier"><code>dislocationTransition</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>defectFlowInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>selfConsistentRecursions</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyFlowCalculation</code>, <code>stateUnbindingBridge</code>, <code>deriveTransitionResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>flowCalculation</code>, <code>unbindingBridge</code>, <code>transitionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="criticalBehavior">
+        <h3 data-route-field="identifier"><code>criticalBehavior</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>separatrixAndElasticResponse</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>selfConsistentRecursions</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyCriticalCalculation</code>, <code>retainCriticalFormula</code>, <code>deriveCriticalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>criticalCalculation</code>, <code>criticalFormula</code>, <code>criticalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scopeAndCaveats">
+        <h3 data-route-field="identifier"><code>scopeAndCaveats</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>approximationScopeAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>selfConsistentRecursions</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>retainScopeSetup</code>, <code>stateScopeAssessment</code>, <code>deriveScopeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopeSetup</code>, <code>scopeAssessment</code>, <code>scopeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving seven routes, twenty-two source-mapped claims and steps, value-level equations (25a)-(29), explicit inherited-solid/local-recursion setup assembly, the renormalized low-temperature solid, controlled dilute recursion, independent substrate elasticity and comparison, flow calculations, explicit unbinding interpretation, nonrigid orientational phase, deferred critical response, approximation and high-density caveats, shared defect-unbinding realization, direct nonvacuity, grounding, and premise-aware dependency audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Young1979.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Young1979/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Young1979/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-solid","label":"Phase: renormalized solid","terms":["renormalized solid","low-temperature solid","bound dislocation pairs","power-law positional order"]},
+      {"target":"concept-gas","label":"Model: vector Coulomb gas","terms":["vector Coulomb gas","neutral unit vector charges","unit Burgers vectors"]},
+      {"target":"concept-recursions","label":"Calculation: recursions","terms":["self-consistent recursions","recursion calculation","physical triangular recursion system","general vector gas"]},
+      {"target":"concept-substrate","label":"Check: periodic substrate","terms":["periodic-substrate consistency","independent substrate derivation","three selected elastic constants","no translational pinning","unequal radial and angular interactions"]},
+      {"target":"concept-flow","label":"Calculation: flow","terms":["stable and runaway flows","flow calculation","runaway flow","vanishing renormalized coupling"]},
+      {"target":"concept-unbinding","label":"Bridge: unbinding","terms":["unbinding bridge","physical unbinding interpretation","free dislocations","shear relaxation"]},
+      {"target":"concept-phase","label":"Phase: orientational liquid crystal","terms":["orientational liquid crystal","nonrigid orientational phase","exponential positional decay","power-law angular decay"]},
+      {"target":"concept-critical","label":"Calculation: critical behavior","terms":["critical behavior","critical separatrix","elastic response","essential singularities"]},
+      {"target":"concept-scope","label":"Boundary: approximation scope","terms":["approximation scope","scope assessment","alternate high-density flow","later disclination transition"]},
+      {"target":"concept-shared","label":"Framework: defect unbinding","terms":["shared defect-unbinding transition","reusable defect-unbinding model","established defect-unbinding transition"]},
+      {"target":"concept-grounding","label":"Framework: grounding","terms":["theory–world grounding","represented solid","vector-Coulomb-gas melting theory"]},
+      {"target":"eq-solid-setup","label":"Equation 1: solid setup","terms":["equal radial and angular interactions","nonzero shear modulus"]},
+      {"target":"eq-solid-result","label":"Equation 2: solid result","terms":["renormalized elastic coupling","long-distance harmonic behavior"]},
+      {"target":"eq-recursions","label":"Equation 3: triangular recursion formulas","terms":["coupling equation","fugacity equation","composite-charge term","equations 25a and 25b"]},
+      {"target":"eq-substrate","label":"Equation 4: substrate derivation","terms":["orientational substrate bias","three selected elastic constants","unequal interactions","substrate recursion relations"]},
+      {"target":"eq-flow","label":"Equation 5: flow directions","terms":["fugacity flows to zero","fugacity grows large"]},
+      {"target":"eq-transition","label":"Equation 6: unbinding transition","terms":["zero shear modulus","positional order loss"]},
+      {"target":"eq-critical-flow","label":"Equation 7: reduced critical flow","terms":["reduced variables","near-critical flow","separatrix equation"]},
+      {"target":"eq-critical-coupling","label":"Equation 8: critical coupling","terms":["2/π","interaction-ratio dependence","selected physical exponent"]},
+      {"target":"eq-critical-result","label":"Equation 9: critical outputs","terms":["finite nonuniversal critical moduli","universal inverse elastic relation"]},
+      {"target":"eq-scope","label":"Equation 10: scoped result","terms":["incomplete square-lattice analysis","alternate high-density flow"]},
+      {"target":"eq-shared","label":"Equation 11: shared transition","terms":["bound-defect phase","unbinding flow"]},
+      {"target":"eq-grounding","label":"Equation 12: grounded transfer","terms":["every shared claim"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

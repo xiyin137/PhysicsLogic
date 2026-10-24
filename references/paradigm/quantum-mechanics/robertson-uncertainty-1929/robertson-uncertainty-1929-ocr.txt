@@ -1,0 +1,132 @@
+                                 LETTERS      TO THE EDITOR                                       163
+
+volts dropped very greatly in magnitude             in molecular hydrogen is somewhat greater
+though it never completely disappeared. This        than in atomic hydrogen. This is in general
+critical potential has been previously observed     what would be expected from theoretical con-
+by Jones and Whiddington (Phil. Mag. 6, 889,        siderations. No accurate comparison with the
+1928). The conditions under which they ob-          theory   is possible,   however,   for   molecular
+served it were quite different from those exist-    hydrogen, as the scattering to be expected has
+ing in the present apparatus but the behavior       not been calculated for this case.
+of the peak was quite similar. They attributed         The inelastic scattering in hydrogen has
+it to an energy loss characteristic of the hydro-   also yielded some very interesting results
+gen molecule and this hypothesis seems to           which will be discussed more fully in a forth-
+gain additional support from the present            coming article.     But one point should be
+work. Unfortunately the most recent theo-           mentioned here in as much as one statement
+retical work on the hydrogen molecule con-          made in the PaysicaL REviEw article pre-
+tains no explanation for an energy loss of this     viously referred to has been found to be in
+value. However, it is not contrary to any           error. The decrease in the number of electrons
+experimental work as hydrogen has not pre-          scattered inelastically as one proceeds from
+viously been investigated under the conditions      small to large angles is more rapid than the
+necessary to bring the effect into evidence.        similar decrease in the number of elastically
+   Accurate data has been obtained for the          scattered electrons. The reason for this is not
+angular distribution of scattered electrons         clear, but the same thing has been observed
+with from one hundred to two hundred volts          by Dymond (Proc. Roy. Soc. 122, 571, 1929)
+energy in both atomic and molecular hydro-          for electrons scattered in helium.
+gen. The experimental points obtained for              These results will be reported in full in an
+elastically scattered electrons in atomic hy-       article to appear shortly in the PaysicaL
+drogen lie within the limits of experimental        REVIEW.
+error on the theoretical curve predicted by the                         GAYLorD P. HARNWELL
+new quantum mechanics. This is of a different
+                                                      Palmer Physical Laboratory,
+order of magnitude from the scattering which
+                                                         June 15, 1929.
+would be expected classically. The scattering
+
+                                    The Uncertainty Principle
+
+   The uncertainty principle is one of the             We define the “mean value” Apo of an
+most characteristic and important conse-            (Hermitean) operator A in a system whose
+quences of the new quantum mechanics. This          state is described by the (normal) function y
+principle, as formulated by Heisenberg for          as
+two conjugate quantum-mechanical variables,                           Ay=fyAydr
+states that the accuracy with which two such        where the integral is extended over the entire
+variables can be measured simultaneously is         coordinate space. The Hermitean character
+subject to the restriction that the product of      of A (i.e.
+the uncertainties in the two measurements is
+                                                                   [eAvdr =[yA odr
+at least of order h (Planck’s constant).    Con-
+don* has remarked that an uncertainty rela-         for arbitrary ¢, ¥) insures the reality of Ao.
+tion of this type can not hold in the genera!       The “uncertainty” AA in the value of A is
+case where the two variables under consider-        then defined, in accordance with statistical
+ation are not conjugate, and has stressed the       usage, as the root mean square of the devia-
+desirabilityof obtaining a general formulation      tion of A from this mean, i.e.
+of the principle.    It is the purpose of the                    (AA)? = fy(A — Ao)*¥dr.
+present letter to give such a general formula-      The uncertainty principle for,            variables
+tion, and to apply it in particular to the case     A, B, whose commutator A                     2ri, is
+of angular momentum.                                expressed by
+   * E. U. Condon “Remarks on Uncertainty                          AA-ABEh| Col/4e
+Principles” Science LXIX, p. 573 (May 31,           i.e. the product of the uncertainties in A, B is
+1929), and in conversations with the writer on      not less than half the absolute value of the mean
+this topic.                                         of their commutater.
+          164                             LETTERS      TO THE EDITOR
+
+              We here confine ourselves to sketching the       We obviously obtain Heisenberg’s result if
+           proof of this principle for a one-particle sys-   the two variables are conjugate, for then      C,
+           tem and for quantum mechanical variables          and consequently Co, are +1. As a further
+           A(q, ~), Big, ~) which are linear in the          illustration of the principle, we apply it to the
+           momenta (p., py, pz)! (The proof for the          case of angular momentum. Here we have
+           general case in which the operators can be         M,=yp.—2p,, M:M,— M,M.=—hM;,/2xi
+         - expanded in powers of the momenta can be
+                                                             so the product of the uncertainties in two of the
+           made along exactly the same lines.) Writing
+                                                             components of angular momentum is not less
+                      A =4+4,p:+4ypy+4:ps                    than h/4x times the mean value of the third
+          where p.=(h/2xi)d/dx, etc. and the a’s are         component in the state under consideration.
+          functions of position, the Hermitean character     Consider in particular the state, treated by
+          of A requires that these functions be real and     Condon, defined by
+          that div (a,, a,, a.)=0. The expression for                     v=f(r)e™?P,™(cos 0)
+          (4A)? may be written, on integrating once by
+                                                             where the pole of the spherical coordinates lies
+          parts, using the fact that div (a) =0 and dis-
+                                                             onthe z-axis. Then M,, M*?(=M,?+      M,2+M,)
+          carding the resulting surface integral, in the
+                                                             have the definite values
+          form
+                                                                 M.= M.io=mh/2x, M*=1(1+1)(h/2x)?
+                     (4A)?=f|(A—Ao)y¥|
+                                     dr.
+                                                             the mean values of M,, M, are zero and the
+          We are now in a position         to apply    the   uncertainties are given by
+          Schwarzian inequality?
+                                                             (AM;)?=(AM,)? =4[1(1+1) —m?](h/2x)?,
+          [hit fefaddr |[/(ergs +29282)dr]                                                     AM,=0.
+                                      > |{ign +fege)dr|?     Now from the uncertainty principle for M,z,
+          Taking                                             M, we find
+ee
+ 3 i2s
+ WE
+ Meee
+eS
+Seeae
+  ga         fr=(A—Ao)¥ =fz, 1 = (B—Bo)y =— £2                              L1+1)2m(m-+1)
+                                                             which is in fact the case. This example shows
+          and reducing the integral on the right hand
+          side by integration by parts we find               that for m=/ the equality holds; the in-
+                                                             equality is consequently the most restrictive
+                   AA -AB>}3|f¥(AB—BA)ydr],                  one that can be deduced for angular momenta,
+PIES
+          the required result.                               for we have here a case in which the ultimate
+                                                             limit has (in principle) been reached.
+            1Cf. proof of special case A=p, B=q in                                      H. P. RoBERTSON
+          H. Weyl “Gruppentheorie und Quanten-                  Palmer Physical Laboratory,
+          mechanik” pp. 66, 272.                                  Princeton, N. J.,
+            2 Weyl, |. c. p. 272.                                   June 18, 1929.
+
+                                    The Emission    of Positive Ions from Metals
+
+             During an investigation of the critical         initially but these disappeared after a few
+          potentials in metallic vapors the writer ob-       minutes’ heating. When the temperature of
+          served that considerable positive ion currents     the metals was increased to the point where
+          were obtained when the metals were heated.         vaporization became appreciable, positive ion
+          A study of these currents by positive ray          emissions were again observed. The atomic
+          analysis has yielded the following results. Fe,    weights of these ions check within the limits
+          Ni, Cu, Zr, Pt, Pd give alkaline ions which        of error with the atomic weights of the re-
+          persist for a considerable time when the           spective metals.
+          metals are Jeated. The persistence in iron            It is hoped to extend these results to other
+          was most         t, as a sample of electrolytic    metals as well as to study the emission as a
+          iron si            rable potassium ion emis-       function of the temperature.
+          sion                  n heated for 200 hours                                     H. B. WasLIN
+          ina              8 mm and at a temperature
+                                                               University of Wisconsin,
+            W, Mo, Ta, and Rh gave alkaline ions                 June 24, 1929.
+

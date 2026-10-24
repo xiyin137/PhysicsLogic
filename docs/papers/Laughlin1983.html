@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Laughlin's 1983 fractional quantum Hall paper.">
+  <title>Anomalous Quantum Hall Effect — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 103</span></div>
+      <p class="kicker">Formal reconstruction · Lowest-Landau-level Jastrow state, independent finite-system evidence, one-component-plasma analogy, quasihole flux insertion, screening and state-counting charge routes, approximate quasielectron, excitation-operator algebra, finite compression gap, impurity localization, gauge response, fractional Hall plateau, and explicit scope</p>
+      <h1>Anomalous Quantum Hall Effect: An Incompressible Quantum Fluid with Fractionally Charged Excitations</h1>
+      <p class="subtitle">How an odd-Jastrow variational state leads—through distinct evidence, screening, gap, localization, and gauge routes—to charge <em>e</em>/<em>m</em> and conductance (1/<em>m</em>)<em>e</em><sup>2</sup>/<em>h</em></p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> R. B. Laughlin</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Laughlin1983</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">For a positive odd exponent <em>m</em>, the lowest-Landau-level pair-product and angular-momentum constraints select the monomial pair factor <em>f</em>(<em>z</em>) = <em>z</em><sup>m</sup>, the coordinate-space Jastrow–Gaussian wavefunction, the corresponding Jastrow state, fermionic antisymmetry, and filling 1/<em>m</em>. Independent small-system diagonalization and plasma-energy comparisons robustly support this state as a variational candidate without making it an exact general ground state. The squared norm satisfies |&Psi;<sub>m</sub>|<sup>2</sup> = exp(−&beta;&Phi;) with &beta; = 1/<em>m</em> and the displayed logarithmic OCP potential, then maps to a uniform one-component plasma with particle charge <em>m</em> and coupling 2<em>m</em>; imported phase information plus an explicit classical-to-quantum bridge yields a uniform electronic fluid, not yet incompressibility. Adiabatic insertion of one flux quantum produces a quasihole and a phantom plasma charge. Complete screening gives <em>m q</em> = <em>e</em>; an independent one-orbital state-counting route gives the same charge magnitude <em>q</em> = <em>e</em>/<em>m</em>. The quasielectron receives the same magnitude only within an explicitly approximate construction. Symmetric-polynomial operators generate the fermionic state space. Separately, finite energy to inject an excitation gaps the long-wavelength compression mode, establishes incompressibility, and removes zero-temperature resistive loss. If impurity localization preserves quasihole charge, extra fractional excitations occupy a localized band, and gauge invariance relates charge to conductance, then small density changes leave the Hall response fixed and <em>mσ</em><sub>xy</sub> = <em>e</em><sup>2</sup>/<em>h</em>. The conclusion is limited by variational status, approximate quasielectrons, unknown exact crystallization point, and failure under arbitrary disorder.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">8 routes · 48 semantic claims · 48 sourced steps · 1 root route · 1 trial-state construction · 1 independent-evidence route · 1 plasma-fluid route · 2 independent quasihole charge routes · 1 approximate quasielectron route · 1 excitation-algebra route · 1 transport/localization/gauge/scope route carrying the main Hall-plateau conclusion · 3 grounded shared semantic models · 9 formal countermodels</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal reconstruction separates state construction from evidence. Lowest-Landau and fermionic constraints yield the odd-Jastrow family at filling 1/<em>m</em>, now retaining the actual equation-(6) finite pair product and Gaussian in magnetic-length-one units. Near-unity finite-system projections and lower liquid energy are independent support routes; they do not prove that the variational state is the exact ground state.</p>
+        <p>The plasma analogy now retains the source's equations (7)–(8): a nonempty particle family, positive &beta; = 1/<em>m</em>, |&Psi;<sub>m</sub>|<sup>2</sup> = exp(−&beta;&Phi;), and the logarithmic pair-plus-background potential on noncoincident configurations. It supplies a uniform electronic fluid only after imported one-component-plasma phase information and an explicit interpretation bridge. Fractional quasihole charge is then calculated twice: complete plasma screening of the flux-inserted phantom charge and rigid one-orbital state counting each give <em>m q</em> = <em>e</em>. Functional charge semantics make the two values unique and equal. The derivative quasielectron construction remains controlled but approximate.</p>
+        <p>Incompressibility is established later from finite excitation-creation energy and compression-as-injection, not from plasma uniformity alone. Finally, charge-preserving impurity localization and a gauge charge–conductance relation produce the fractional Hall plateau. Sufficient disorder remains outside the conclusion.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement below comes only from <code>Laughlin1983.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The formalization stores the equation-(6) coordinate-space pair product and Gaussian, the equations-(7)–(8) Boltzmann weight and logarithmic potential, the selected odd monomial, filling denominator, charge equations, and Hall-conductance equation explicitly. The named Jastrow-state constructor remains separate from the value-level wavefunction, and the plasma mapping consumes both while retaining its own formula package. Diagonalizations, plasma energies, screening, counting, symmetric-polynomial spanning, compression, and Hall response remain named proposition-valued inputs.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#trial-state">2 · Trial state</a><a href="#evidence">3 · Evidence</a><a href="#plasma">4 · Plasma fluid</a><a href="#fractional-charge">5 · Fractional charge</a><a href="#algebra-gap">6 · Algebra and gap</a><a href="#hall-plateau">7 · Hall plateau</a><a href="#shared-semantics">8 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The Hall plateau is the end of a multi-route chain, not a property of the ansatz alone</h2></div>
+        <p class="lead dropcap">The trial-state construction is the single route root. Evidence and several physical consequences then branch: plasma uniformity, orbital counting, approximate quasielectrons, and excitation algebra. Plasma screening and state counting independently establish quasihole charge. The final route needs the plasma fluid, both charge certificates, compression, localization, gauge response, and scope.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>Odd-Jastrow trial state</strong><span>lowest Landau level · pair monomial z<sup>m</sup> · fermionic state · filling 1/m</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ independent branches</div>
+          <div class="route-independent"><div class="route-node warning"><strong>Variational support</strong><span>finite diagonalization + energy comparison · not exactness</span></div><div class="route-node mode"><strong>Plasma fluid</strong><span>Boltzmann mapping · imported phase · quantum bridge</span></div><div class="route-node extension"><strong>Counting charge</strong><span>one-orbital shift · e/m</span></div><div class="route-node warning"><strong>Approximate quasielectron</strong><span>projected derivative state · scoped e/m</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ plasma branch and algebraic side branch</div>
+          <div class="route-independent"><div class="route-node entropy"><strong>Screening charge</strong><span>flux insertion · phantom charge · complete screening · e/m</span></div><div class="route-node mode"><strong>Excitation algebra</strong><span>symmetric operators generate fermionic state space</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ fluid + both quasihole charge routes</div>
+          <div class="route-node primary"><strong>Gapped fluid, localization, and Hall plateau</strong><span>finite injection energy · preserved fractional charge · impurity band · gauge relation · scoped conductance</span></div>
+          <figcaption id="route-caption">Figure 1. Eight routes. The formal main conclusion is the fractional Hall plateau; the excitation-algebra and quasielectron routes are independent outputs rather than premises of that conclusion.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Lowest-Landau constraints to odd-Jastrow state</td><td><span class="status deduction">paper calculation</span></td><td>The result is a variational candidate.</td></tr>
+          <tr><td>Small systems and energy comparison to support</td><td><span class="status interpretation">independent evidence</span></td><td>Robust support does not establish exact ground-state status.</td></tr>
+          <tr><td>Jastrow norm to plasma fluid</td><td><span class="status deferred">calculation + imported phase result + interpretation bridge</span></td><td>Uniform electronic fluid is not yet incompressibility.</td></tr>
+          <tr><td>Flux and screening to quasihole charge</td><td><span class="status deduction">paper derivation</span></td><td>Complete screening and represented charge are explicit.</td></tr>
+          <tr><td>Orbital shift to quasihole charge</td><td><span class="status deduction">independent counting calculation</span></td><td>Agreement follows from a functional charge assignment.</td></tr>
+          <tr><td>Derivative state to quasielectron charge</td><td><span class="status approximation">controlled approximation</span></td><td>The approximation status reaches the charge conclusion.</td></tr>
+          <tr><td>Finite injection energy to incompressibility</td><td><span class="status deduction">compression calculation</span></td><td>Gap and lossless transport require separate inputs.</td></tr>
+          <tr><td>Localized charge to Hall plateau</td><td><span class="status open">physical localization/gauge inputs + scoped calculation</span></td><td>Arbitrary disorder does not preserve the Hall effect.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="trial-state">
+        <div class="section-head"><span class="section-number">02</span><h2>Odd lowest-Landau pair factors select a fermionic state at filling (1/m)</h2></div>
+        <p class="lead">Let <em>m</em> be positive and odd. The electron gas is restricted to the lowest Landau level. The selected many-body state uses a polynomial odd pair-product ansatz and is homogeneous at angular momentum <em>mN</em>(<em>N</em>−1)/2.</p>
+
+        <div class="equation" id="eq-trial-setup">
+          N &gt; 0,
+          &nbsp; a<sub>0</sub> = 1,
+          <br>
+          m &gt; 0,
+          &nbsp; m odd,
+          &nbsp; L = m N(N−1)/2,
+          <br>
+          lowest-Landau-level state + polynomial odd pair-product ansatz.
+          <span class="condition"><code>TrialStateSetup</code>; PRL pp. 1395–1396</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The calculation selects the monomial pair factor, retains equation (6)'s coordinate-space wavefunction, and separately identifies the corresponding abstract Jastrow state:</p>
+
+        <div class="equation" id="eq-jastrow">
+          &Psi;(<em>z</em><sub>1</sub>,...,<em>z</em><sub>N</sub>)
+          = &prod;<sub>j&lt;k</sub> <em>f</em>(<em>z</em><sub>j</sub>−<em>z</em><sub>k</sub>)
+          exp[−¼ &Sigma;<sub>j</sub>|<em>z</em><sub>j</sub>|<sup>2</sup>],
+          <br>
+          f(z) = z<sup>m</sup>,
+          &nbsp; &Psi;<sub>selected</sub> = JastrowState(m),
+          <br>
+          &Psi;<sub>selected</sub> is fermionic and antisymmetric,
+          &nbsp; &nu; = 1/m.
+          <span class="condition"><code>selectedEquationSixWavefunctionValueAt</code>; equation (6), p. 1395, and f(z)=z<sup>m</sup>, p. 1396; magnetic length set to one</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Lowest-Landau odd-Jastrow candidate</span><span class="status deduction">checked from setup and calculation</span></div><p>The theorem returns the monomial degree, Jastrow-state identity, coordinate-space equation-(6) wavefunction, antisymmetry, filling denominator, and variational-candidate predicate. <code>trial_state_construction_retains_equation_six_wavefunction</code> projects the value-level formula rather than leaving it behind the state label.</p><span class="source-anchor"><code>lowest_landau_constraints_select_the_odd_jastrow_trial_state</code> · <code>trial_state_construction_retains_equation_six_wavefunction</code> · <code>trial_state_construction_route_is_semantically_realized</code></span></div>
+      </section>
+
+      <section id="evidence">
+        <div class="section-head"><span class="section-number">03</span><h2>Two independent finite-system routes support the ansatz without proving exactness</h2></div>
+        <p class="lead">One evidence item comes from finite-particle diagonalization and nearly unit projection onto the trial state. The other comes from a plasma-energy comparison in which the selected liquid energy lies below the quoted charge-density-wave energy.</p>
+
+        <div class="equation" id="eq-evidence">
+          finite diagonalization + nearly unit projection
+          &Longrightarrow; support for &Psi;<sub>selected</sub>,
+          <br>
+          plasma energy comparison + E<sub>liquid</sub> &lt; E<sub>CDW</sub>
+          &Longrightarrow; independent support.
+          <span class="condition">Table I and quoted m=3,5 energy comparisons, p. 1396</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>If the two evidence items are distinct and independent, Lean packages them as robust support. A formal countermodel blocks the move from variational support to exact ground-state status.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Robust variational support</span><span class="status interpretation">two independent evidence routes</span></div><p>The result belongs to the evidence semantics; it does not alter the trial state's formal role into an exact solution.</p><span class="source-anchor"><code>independent_diagonalization_and_energy_routes_robustly_support_trial_state</code> · <code>variational_support_does_not_establish_exact_ground_state</code></span></div>
+      </section>
+
+      <section id="plasma">
+        <div class="section-head"><span class="section-number">04</span><h2>The plasma analogy yields a uniform electronic fluid through an explicit bridge</h2></div>
+        <p class="lead">The squared norm of the selected Jastrow state is calculated to have the Boltzmann form of a classical one-component plasma. The calculation consumes both the abstract selected-state identity and the coordinate-space equation-(6) wavefunction, then retains equations (7)–(8) as value relations on noncoincident configurations. The mapped plasma has particle charge <em>m</em>, coupling &Gamma; = 2<em>m</em>, and the selected uniform density.</p>
+
+        <div class="equation" id="eq-plasma-map">
+          |&Psi;<sub>m</sub>|<sup>2</sup> = exp(−&beta;&Phi;),
+          &nbsp; &beta; = 1/m,
+          <br>
+          &Phi; = −&Sigma;<sub>j&lt;k</sub> 2m<sup>2</sup> ln|z<sub>j</sub>−z<sub>k</sub>|
+          + (m/2)&Sigma;<sub>j</sub>|z<sub>j</sub>|<sup>2</sup>,
+          <br>
+          plasma charge = m,
+          &nbsp; &Gamma; = 2m,
+          &nbsp; selected plasma density uniform.
+          <span class="condition"><code>EquationsSevenAndEightPlasmaFormulaAt</code>; equations (7)–(8), p. 1396; noncoincident configuration domain</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Literal plasma-formula retention</span><span class="status paper-derivation">checked source boundary</span></div><p>The plasma source result retains a nonempty particle family, positive inverse temperature, &beta; = 1/<em>m</em>, the Boltzmann norm-square equality, and the finite logarithmic potential instead of allowing a named OCP mapping to stand in for the formulas.</p><span class="source-anchor"><code>equations_seven_and_eight_retain_boltzmann_weight_and_logarithmic_potential</code> · <code>plasma_mapping_result_retains_equations_seven_and_eight</code> · <code>boltzmann_plasma_mapping_atom_retains_equations_seven_and_eight</code> · PRL p. 1396</span></div>
+
+        <p>Imported one-component-plasma phase information places the selected small odd <em>m</em> in the fluid regime. A separate interpretation bridge transfers uniformity and fluid behavior back to the electronic state.</p>
+
+        <div class="equation" id="eq-uniform-fluid">
+          Boltzmann mapping + uniform plasma + plasma fluid phase
+          <br>
+          + classical-to-quantum bridge
+          &Longrightarrow; uniform electronic density and electronic fluid state.
+          <span class="condition"><code>PlasmaToQuantumFluidBridge</code>; this result does not yet assert a compression gap</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="logic-note"><h3>Uniform is not yet incompressible</h3><p>The plasma route establishes a uniform electronic fluid. The later compression calculation supplies the gapped long-wavelength mode and incompressibility. <code>named_boltzmann_plasma_mapping_does_not_supply_equations_seven_and_eight</code> blocks replacing &beta; = 1/<em>m</em> by a mapping label, while <code>plasma_mapping_alone_does_not_establish_quantum_incompressibility</code> blocks the later physical shortcut.</p></div>
+      </section>
+
+      <section id="fractional-charge">
+        <div class="section-head"><span class="section-number">05</span><h2>Screening and orbital counting independently give quasihole charge (e/m)</h2></div>
+        <h3>Flux insertion and screening</h3>
+        <p>One flux quantum is inserted adiabatically at a selected point. It acts on every lowest-Landau orbital, deforms the ground state into the quasihole state, represents the selected quasihole excitation, and appears to the mapped plasma as a phantom point charge.</p>
+
+        <div class="equation" id="eq-flux-insertion">
+          one adiabatic flux quantum at z<sub>0</sub>
+          &Longrightarrow; every orbital multiplied by its insertion factor
+          <br>
+          &Longrightarrow; quasihole state + phantom plasma charge at z<sub>0</sub>.
+          <span class="condition">equations (12)–(15), pp. 1396–1397</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>Complete plasma screening produces an opposite local accumulation. Because the plasma particle charge is <em>m</em> while the electronic charge unit has magnitude <em>e</em>, the represented quasihole charge obeys</p>
+
+        <div class="equation conclusion" id="eq-screening-charge">
+          m q<sub>qh</sub> = e,
+          &nbsp; therefore &nbsp; q<sub>qh</sub> = e/m.
+          <span class="condition">screening charge equation and established charge sector</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <h3>Independent state counting</h3>
+        <p>Far from the solenoid, flux insertion shifts the fluid rigidly by exactly one orbital. At filling 1/<em>m</em>, the state-counting calculation independently yields the same equation <em>m q</em><sub>qh</sub> = <em>e</em>.</p>
+
+        <div class="equation" id="eq-counting-charge">
+          &nu; = 1/m + one-orbital rigid shift
+          &Longrightarrow; m q<sub>qh</sub> = e.
+          <span class="condition">independent Schrieffer counting route, p. 1397</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>The charge map is functional, so two occupied charge sectors for the same quasihole and regime are unique. Lean therefore proves that the screening and counting values agree. Both routes also expose the direct shared endpoint: the selected fluid, localized quasihole, inhabited charge relation, identification calculation, exact sector, and strict fractional bounds hold together at one model.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Two source-sensitive charge explanations</span><span class="status paper-derivation">distinct p. 1397 derivations</span></div><p>The screening and orbital-counting arguments construct the same shared charge route from different raw inputs. Their source tokens remain distinct even after both establish <em>q</em> = <em>e</em>/<em>m</em>; neither source theorem consumes an established shared charge or the ordinary structural explanation.</p><span class="source-anchor"><code>laughlinFractionalHallChargeDerivationObtains</code> · <code>plasmaPhantomChargeScreening</code> · <code>fluxInsertionOrbitalStateCounting</code> · <code>screening_inputs_make_shared_fractional_charge_route_applicable</code> · <code>state_counting_inputs_make_shared_fractional_charge_route_applicable</code> · <code>plasma_screening_inputs_realize_source_structural_fractional_hall_charge_explanation</code> · <code>orbital_counting_inputs_realize_source_structural_fractional_hall_charge_explanation</code> · PRL p. 1397</span></div>
+
+        <h3>Approximate quasielectron</h3>
+        <p>The derivative/projected quasielectron state is explicitly approximate. Its supplied charge calculation yields <em>m q</em><sub>qe</sub> = <em>e</em>, but the controlled-approximation status remains part of the conclusion.</p>
+
+        <div class="equation" id="eq-quasielectron">
+          approximate quasielelectron representation
+          + charge calculation
+          &Longrightarrow; |q<sub>qe</sub>| = e/m.
+          <span class="condition">equation (14); approximation retained</span>
+          <span class="eqno">(9)</span>
+        </div>
+      </section>
+
+      <section id="algebra-gap">
+        <div class="section-head"><span class="section-number">06</span><h2>Excitation algebra and incompressibility are distinct consequences</h2></div>
+        <h3>Operator algebra</h3>
+        <p>Expanding quasihole creation produces an elementary symmetric-polynomial operator. An imported algebraic result says these operators span symmetric functions, while every fermionic state factors through the ground state. The paper-local conclusion is that the selected operator and its adjoints generate the full state space and admit an independent-particle creation interpretation.</p>
+
+        <div class="equation" id="eq-algebra">
+          elementary symmetric operators span symmetric functions
+          <br>
+          + every fermionic state factors through &Psi;<sub>m</sub>
+          <br>
+          &Longrightarrow; creation operators generate the fermionic state space.
+          <span class="condition">imported symmetric-polynomial calculation, p. 1397</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <h3>Compression gap and lossless transport</h3>
+        <p>An area change is interpreted as injecting excitations. If quasihole creation has finite energy, the supplied transport calculation moves the long-wavelength compression mode to finite energy.</p>
+
+        <div class="equation conclusion" id="eq-gap">
+          electronic fluid + compression = excitation injection
+          + finite excitation-creation energy
+          <br>
+          &Longrightarrow; incompressible quantum fluid
+          + gapped long-wavelength compression mode
+          <br>
+          + zero-temperature resistive loss absent.
+          <span class="condition"><code>IncompressibilityTransportCalculation</code></span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <p>This route independently realizes and grounds the shared gapped-incompressible-fluid semantics. <code>laughlin_route_exhibits_nonvacuous_shared_gapped_incompressible_fluid</code> additionally projects the valid fluid setup, selected gap, incompressibility, and suppressed dissipation as one direct model proposition rather than only implication-valued clauses.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Calculated-gap source explanation</span><span class="status paper-derivation">finite excitation energy + compression calculation</span></div><p>The source-sensitive theorem starts from the selected electronic fluid, compression as excitation injection, finite quasihole creation energy, and the p. 1397 long-wavelength calculation. It runs the complete shared route directly and therefore preserves Laughlin's calculated-gap provenance without consuming the established gapped-fluid endpoint or the ordinary explanation.</p><span class="source-anchor"><code>laughlinGappedFluidDerivationObtains</code> · <code>laughlin_route_realizes_structural_gapped_fluid_explanation</code> · <code>finite_excitation_compression_route_realizes_source_structural_gapped_fluid_explanation</code> · PRL p. 1397</span></div>
+      </section>
+
+      <section id="hall-plateau">
+        <div class="section-head"><span class="section-number">07</span><h2>Localization turns fractional charge into a plateau only with a gauge-response input</h2></div>
+        <p class="lead">Impurity trapping changes the quasihole position and band energy but, by an explicit preservation premise, not its charge magnitude. The bulk fractional-charge sector is transported into the localized-band regime. Small density changes place extra fractional excitations in an impurity-localized band.</p>
+
+        <div class="equation" id="eq-localized-charge">
+          q<sub>qh</sub>(bulk) = q<sub>qh</sub>(localized band) = e/m,
+          <br>
+          small density variation &Longrightarrow; extra quasiholes localized at impurities.
+          <span class="condition"><code>ChargeMagnitudePreservedUnderLocalization</code> + localization inputs</span>
+          <span class="eqno">(12)</span>
+        </div>
+
+        <p>A separate gauge-invariance premise relates quasiparticle charge to Hall conductance. With localized fractional charge and impurity localization, the Hall calculation yields fixed conductance under small density variation and the exact encoded equation</p>
+
+        <div class="equation conclusion" id="eq-hall-plateau">
+          m &sigma;<sub>xy</sub> = e<sup>2</sup>/h,
+          &nbsp; therefore &nbsp;
+          &sigma;<sub>xy</sub> = (1/m)e<sup>2</sup>/h,
+          <br>
+          unchanged while the extra fractional excitations remain localized.
+          <span class="condition">main source-map conclusion; p. 1398</span>
+          <span class="eqno">(13)</span>
+        </div>
+
+        <p>The final scope assessment retains a controlled quasihole representation, an approximate quasielectron representation, an undetermined exact crystallization point, and the negation that arbitrary disorder preserves the Hall effect.</p>
+
+        <div class="equation" id="eq-scope">
+          quasihole controlled;
+          &nbsp; quasielectron approximate;
+          <br>
+          exact crystallization point not determined;
+          &nbsp; arbitrary disorder does not preserve Hall response.
+          <span class="condition"><code>PaperScopeAssessment</code></span>
+          <span class="eqno">(14)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Scoped fractional Hall plateau</span><span class="status open">gap + localized charge + gauge relation + qualified scope</span></div><p>The main theorem returns incompressibility, the compression gap, zero-temperature losslessness, plateau stability, the conductance equation, and all three decisive scope negations or approximations.</p><span class="source-anchor"><code>incompressibility_fractional_charge_and_localization_yield_scoped_hall_response</code> · <code>hall_plateau_retains_localization_and_gauge_inputs</code> · <code>scope_conclusion_remains_openly_qualified</code></span></div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">08</span><h2>Three shared models expose charge and gap semantics without replacing the paper routes</h2></div>
+        <h3>Functional charge assignment</h3>
+        <p>For any admissible excitation and regime, the paper's charge-magnitude function defines a proof-free charge model. The output-led endpoint directly constructs functional realization, occupancy, and uniqueness. Exact selection plus excitation admissibility separately bounds grounding in the selected framework and represented excitation, after which every shared charge claim transfers.</p>
+        <p>The raw exact-map route also realizes an ordinary structural explanation of the selected carrier-to-charge assignment. Plasma screening and orbital state counting remain distinct typed source relations for the source-sensitive explanation, so their common value does not erase derivational provenance.</p>
+        <span class="source-anchor"><code>admissible_excitation_realizes_structural_functional_charge_assignment_explanation</code> · <code>laughlin_fractional_charge_source_makes_shared_charge_route_applicable</code> · <code>laughlin_fractional_charge_source_realizes_source_structural_functional_charge_assignment_explanation</code></span>
+
+        <h3>Fractional Hall quasihole charge</h3>
+        <p>A specialized shared model selects the Laughlin exponent, filling, quasihole, flux insertion, screening, and charge equation. Both the screening route and the state-counting route independently realize this generic result; the established paper-local charge then grounds the shared model.</p>
+
+        <div class="equation" id="eq-shared-charge">
+          filling 1/m + admissible flux-inserted quasihole
+          <br>
+          + [complete screening or one-orbital counting]
+          &Longrightarrow; m q<sub>qh</sub> = e
+          <br>
+          &Longrightarrow; grounded fractional Hall quasihole charge.
+          <span class="condition"><code>FractionalHallQuasiholeCharge</code> adapter</span>
+          <span class="eqno">(15)</span>
+        </div>
+
+        <h3>Gapped incompressible fluid</h3>
+        <p>The third model selects the ground state as both description and fluid. Electronic-fluid status supplies setup; compression-as-injection, finite excitation energy, and the paper calculation establish the gap, incompressibility, and suppressed low-energy dissipation. Grounding transfers every generic fluid claim to the selected theory and state.</p>
+
+        <div class="logic-note"><h3>Scope of reuse</h3><p>These adapters do not absorb finite-system evidence, the imported plasma-fluid phase, approximate quasielectron, excitation algebra, impurity localization, or Hall conductance. Those dependencies remain visible only in the paper-local routes.</p></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-trial" data-concept-definition><h3>Odd-Jastrow trial state</h3><p>The lowest-Landau, odd-monomial, homogeneous fermionic candidate at filling 1/<em>m</em>, with equation (6)'s pair product and Gaussian retained at configuration level.</p><span class="source-anchor"><code>TrialStateSetup</code> · <code>selectedEquationSixWavefunctionValueAt</code></span></article>
+          <article class="concept-entry" id="concept-evidence" data-concept-definition><h3>Robust variational support</h3><p>Distinct independent support from small-system projection and liquid-versus-density-wave energy comparison.</p><span class="source-anchor"><code>RobustlySupports</code></span></article>
+          <article class="concept-entry" id="concept-plasma" data-concept-definition><h3>One-component plasma mapping</h3><p>The equations-(7)–(8) Boltzmann representation of the Jastrow norm with positive &beta; = 1/<em>m</em>, logarithmic potential, charge <em>m</em>, coupling 2<em>m</em>, and uniform density.</p><span class="source-anchor"><code>EquationsSevenAndEightPlasmaFormulaAt</code> · <code>PlasmaMappingResult</code></span></article>
+          <article class="concept-entry" id="concept-fluid" data-concept-definition><h3>Uniform electronic fluid</h3><p>The electronic interpretation obtained from plasma uniformity and fluid phase through an explicit bridge.</p><span class="source-anchor"><code>PlasmaToQuantumFluidBridge</code></span></article>
+          <article class="concept-entry" id="concept-screening" data-concept-definition><h3>Screening charge route</h3><p>Flux insertion, phantom plasma charge, complete screening, and conversion to quasihole charge <em>e</em>/<em>m</em>.</p><span class="source-anchor"><code>screening_establishes_quasihole_fractional_charge_sector</code></span></article>
+          <article class="concept-entry" id="concept-counting" data-concept-definition><h3>State-counting charge route</h3><p>The independent one-orbital shift argument at filling 1/<em>m</em>.</p><span class="source-anchor"><code>state_counting_independently_establishes_quasihole_fractional_charge</code></span></article>
+          <article class="concept-entry" id="concept-quasielectron" data-concept-definition><h3>Approximate quasielectron</h3><p>The derivative/projected excitation assigned charge magnitude <em>e</em>/<em>m</em> under a controlled approximation.</p><span class="source-anchor"><code>QuasielectronApproximationSetup</code></span></article>
+          <article class="concept-entry" id="concept-algebra" data-concept-definition><h3>Excitation operator algebra</h3><p>The symmetric-polynomial creation operators and adjoints that generate the fermionic state space.</p><span class="source-anchor"><code>ExcitationAlgebraSetup</code></span></article>
+          <article class="concept-entry" id="concept-gap" data-concept-definition><h3>Gapped incompressibility</h3><p>The finite-energy compression mode, incompressible quantum fluid, and absence of zero-temperature resistive loss.</p><span class="source-anchor"><code>IncompressibilityTransportCalculation</code></span></article>
+          <article class="concept-entry" id="concept-localization" data-concept-definition><h3>Charge-preserving localization</h3><p>The transport of the quasihole charge sector from the bulk into an impurity-localized band.</p><span class="source-anchor"><code>ChargeMagnitudePreservedUnderLocalization</code></span></article>
+          <article class="concept-entry" id="concept-plateau" data-concept-definition><h3>Fractional Hall plateau</h3><p>The localization- and gauge-dependent result <em>mσ</em><sub>xy</sub> = <em>e</em><sup>2</sup>/<em>h</em>, stable under small density changes.</p><span class="source-anchor"><code>HallPlateauCalculation</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Paper scope</h3><p>Variational ground state, approximate quasielectron, unknown exact crystallization, and failure under arbitrary disorder.</p><span class="source-anchor"><code>PaperScopeAssessment</code></span></article>
+          <article class="concept-entry" id="concept-shared-charge" data-concept-definition><h3>Shared charge models</h3><p>The functional charge assignment and specialized fractional-Hall quasihole semantics.</p><span class="source-anchor"><code>excitationChargeModel</code> · <code>fractionalHallQuasiholeChargeModel</code></span></article>
+          <article class="concept-entry" id="concept-shared-gap" data-concept-definition><h3>Shared gapped-fluid model</h3><p>The reusable gap, incompressibility, and suppressed-dissipation semantics grounded in the selected state.</p><span class="source-anchor"><code>sharedGappedFluidModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, non-implications, and provenance</h2></div>
+        <p>The source map declares eight routes, forty-eight claims, and forty-eight sourced steps. Coverage interprets every atom through the quantum-Hall framework, certifies every route, and proves exhaustive coverage. The fractional Hall plateau is the main conclusion.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared outputs</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Trial-state construction</td><td>—</td><td>Odd monomial, equation-(6) wavefunction, Jastrow identity, antisymmetry and filling</td><td><span class="status deduction">paper construction</span></td></tr>
+          <tr><td>Variational support</td><td>—</td><td>Robust independent finite-system support</td><td><span class="status interpretation">evidence, not exactness</span></td></tr>
+          <tr><td>Plasma fluid</td><td>Trial state</td><td>Plasma mapping, fluid phase, uniform quantum fluid</td><td><span class="status deferred">imported phase + bridge</span></td></tr>
+          <tr><td>Screening fractional charge</td><td>Plasma fluid</td><td>Flux-inserted quasihole and charge <em>e</em>/<em>m</em></td><td><span class="status deduction">screening derivation</span></td></tr>
+          <tr><td>Counting fractional charge</td><td>Trial state</td><td>Independent quasihole charge <em>e</em>/<em>m</em></td><td><span class="status deduction">orbital counting</span></td></tr>
+          <tr><td>Quasielectron approximation</td><td>Trial state; screening charge</td><td>Scoped quasielectron charge magnitude <em>e</em>/<em>m</em></td><td><span class="status approximation">controlled approximation</span></td></tr>
+          <tr><td>Excitation algebra</td><td>Trial state</td><td>Full state-space generation</td><td><span class="status deferred">imported algebraic span</span></td></tr>
+          <tr><td>Transport, Hall, and scope</td><td>Plasma fluid; screening charge; counting charge</td><td>Charge agreement, gap/losslessness, localized plateau, qualified scope</td><td><span class="status open">main scoped synthesis</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Trial state · <code>trial_state_construction_route_is_semantically_realized</code></summary><div>Certifies the six-step root construction from lowest-Landau setup through the equation-(6) wavefunction and filling.</div></details>
+        <details><summary>Variational support · <code>variational_support_route_is_semantically_realized</code></summary><div>Combines distinct independent diagonalization and energy calculations into robust support.</div></details>
+        <details><summary>Plasma fluid · <code>plasma_fluid_route_is_semantically_realized</code></summary><div>Consumes the Jastrow identity and equation-(6) wavefunction, then supplies the Boltzmann mapping, imported fluid assessment, and explicit quantum bridge.</div></details>
+        <details><summary>Screening charge · <code>screening_fractional_charge_route_is_semantically_realized</code></summary><div>Consumes the plasma route and supplies flux insertion, complete screening, and the charge equation.</div></details>
+        <details><summary>Counting charge · <code>counting_fractional_charge_route_is_semantically_realized</code></summary><div>Consumes trial-state filling and a one-orbital shift calculation, independently certifying the same sector.</div></details>
+        <details><summary>Quasielectron · <code>quasielectron_approximation_route_is_semantically_realized</code></summary><div>Consumes certified filling, Boltzmann mapping, and complete screening while retaining the approximate projected representation.</div></details>
+        <details><summary>Excitation algebra · <code>excitation_algebra_route_is_semantically_realized</code></summary><div>Consumes the certified Jastrow identity and imported symmetric-polynomial generation calculation.</div></details>
+        <details><summary>Transport/Hall/scope · <code>transport_hall_and_scope_route_is_semantically_realized</code></summary><div>Consumes fluid and both quasihole charge routes, then certifies twelve steps through compression, localization, gauge response, Hall plateau, and open scope.</div></details>
+
+        <h3>Five formally blocked shortcuts</h3>
+        <p>The finite witnesses retain a multi-particle positive-exponent Jastrow domain and a positive-particle, positive-inverse-temperature, positive-exponent plasma domain; two independent evidence routes, trial and ground-energy data, and an eigenstate residual; Boltzmann-mapping and screening residuals with a separate compression gap and response; and localized-excitation count, fractional charge, and Hall-response deviation. Thus the rejected inferences remain physical even after their names are removed.</p>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Variational support for the trial state</td><td>Exact ground-state status</td><td><code>variational_support_does_not_establish_exact_ground_state</code></td></tr>
+          <tr><td>A named Jastrow state</td><td>The coordinate-space equation-(6) wavefunction</td><td><code>named_jastrow_state_does_not_supply_equation_six_wavefunction</code></td></tr>
+          <tr><td>A named Boltzmann/plasma mapping</td><td>The equation-(7)-(8) mapping and effective-potential formulas</td><td><code>named_boltzmann_plasma_mapping_does_not_supply_equations_seven_and_eight</code></td></tr>
+          <tr><td>Classical plasma representation</td><td>Quantum incompressibility without a bridge and gap calculation</td><td><code>plasma_mapping_alone_does_not_establish_quantum_incompressibility</code></td></tr>
+          <tr><td>Incompressibility alone</td><td>Localized fractional excitations and a Hall plateau</td><td><code>incompressibility_alone_does_not_establish_fractional_hall_plateau</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify graph structure. <code>routes_have_exact_predecessor_graph</code> and <code>dependent_steps_name_inherited_outputs</code> keep paper order distinct from logical inheritance. <code>every_source_claim_has_semantics</code> covers all forty-eight claims, and <code>route_semantic_realization_is_exhaustive</code> covers all eight routes. Dedicated audits preserve the equation-(6) wavefunction dependency, equations-(7)–(8) plasma formulas, screening calculation, quasielectron approximation, localization/gauge inputs, and open paper scope. The three shared models establish and ground charge assignment, fractional quasihole charge, and gapped incompressibility without erasing the paper-local dependencies of the plateau.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>R. B. Laughlin, <em>Anomalous Quantum Hall Effect: An Incompressible Quantum Fluid with Fractionally Charged Excitations</em>, Physical Review Letters 50 (1983), 1395–1398.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (64)</h3>
+            <p class="identifier-run"><code>excitation_charge_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>excitation_charge_context_is_functionally_realized</code><span aria-hidden="true"> · </span><code>excitation_charge_context_is_realized_by_charge_magnitude</code><span aria-hidden="true"> · </span><code>admissible_excitation_makes_charge_route_applicable</code><span aria-hidden="true"> · </span><code>admissible_excitation_realizes_structural_functional_charge_assignment_explanation</code><span aria-hidden="true"> · </span><code>admissible_excitation_establishes_charge_assignment</code><span aria-hidden="true"> · </span><code>admissible_excitation_exhibits_nonvacuous_shared_charge_assignment</code><span aria-hidden="true"> · </span><code>established_excitation_charge_assignment_realizes_every_shared_claim</code><span aria-hidden="true"> · </span><code>excitation_charge_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>admissible_excitation_establishes_theory_model_grounded_charge_assignment</code><span aria-hidden="true"> · </span><code>admissible_excitation_realizes_faithful_physical_charge_representation</code><span aria-hidden="true"> · </span><code>grounded_excitation_charge_assignment_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>admissible_excitation_has_well_defined_shared_charge</code><span aria-hidden="true"> · </span><code>lowest_landau_constraints_select_the_odd_jastrow_trial_state</code><span aria-hidden="true"> · </span><code>trial_state_construction_retains_equation_six_wavefunction</code><span aria-hidden="true"> · </span><code>equations_seven_and_eight_retain_boltzmann_weight_and_logarithmic_potential</code><span aria-hidden="true"> · </span><code>independent_diagonalization_and_energy_routes_robustly_support_trial_state</code><span aria-hidden="true"> · </span><code>plasma_analogy_and_screening_bridge_yield_uniform_quantum_fluid</code><span aria-hidden="true"> · </span><code>plasma_mapping_result_retains_equations_seven_and_eight</code><span aria-hidden="true"> · </span><code>screening_establishes_quasihole_fractional_charge_sector</code><span aria-hidden="true"> · </span><code>state_counting_independently_establishes_quasihole_fractional_charge</code><span aria-hidden="true"> · </span><code>approximate_quasielectron_route_establishes_scoped_fractional_charge_sector</code><span aria-hidden="true"> · </span><code>two_charge_routes_agree_on_the_selected_quasihole</code><span aria-hidden="true"> · </span><code>fractional_hall_quasihole_charge_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>laughlin_fractional_charge_source_makes_shared_charge_route_applicable</code><span aria-hidden="true"> · </span><code>laughlin_fractional_charge_source_realizes_source_structural_functional_charge_assignment_explanation</code><span aria-hidden="true"> · </span><code>flux_insertion_realizes_shared_hall_quasihole_setup</code><span aria-hidden="true"> · </span><code>exponent_charge_equation_identifies_filling_charge</code><span aria-hidden="true"> · </span><code>screening_inputs_make_shared_fractional_charge_route_applicable</code><span aria-hidden="true"> · </span><code>state_counting_inputs_make_shared_fractional_charge_route_applicable</code><span aria-hidden="true"> · </span><code>screening_realizes_shared_fractional_hall_quasihole_charge</code><span aria-hidden="true"> · </span><code>screening_exhibits_nonvacuous_shared_fractional_hall_quasihole_charge</code><span aria-hidden="true"> · </span><code>screening_realizes_structural_fractional_hall_charge_explanation</code><span aria-hidden="true"> · </span><code>state_counting_realizes_shared_fractional_hall_quasihole_charge</code><span aria-hidden="true"> · </span><code>state_counting_exhibits_nonvacuous_shared_fractional_hall_quasihole_charge</code><span aria-hidden="true"> · </span><code>state_counting_realizes_structural_fractional_hall_charge_explanation</code><span aria-hidden="true"> · </span><code>plasma_screening_inputs_realize_source_structural_fractional_hall_charge_explanation</code><span aria-hidden="true"> · </span><code>orbital_counting_inputs_realize_source_structural_fractional_hall_charge_explanation</code><span aria-hidden="true"> · </span><code>plasma_phantom_screening_realizes_source_sensitive_fractional_hall_charge</code><span aria-hidden="true"> · </span><code>single_orbital_flux_counting_realizes_source_sensitive_fractional_hall_charge</code><span aria-hidden="true"> · </span><code>laughlin_inputs_realize_selected_fractional_hall_quasihole_setup</code><span aria-hidden="true"> · </span><code>established_fractional_charge_establishes_shared_grounding</code><span aria-hidden="true"> · </span><code>screening_establishes_grounded_shared_fractional_hall_quasihole_charge</code><span aria-hidden="true"> · </span><code>grounded_laughlin_fractional_charge_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>localization_transports_the_quasihole_fractional_charge_sector</code><span aria-hidden="true"> · </span><code>symmetric_operator_algebra_generates_the_fermionic_state_space</code><span aria-hidden="true"> · </span><code>gapped_fluid_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>incompressible_fluid_inputs_realize_shared_gapped_fluid_setup</code><span aria-hidden="true"> · </span><code>compression_calculation_realizes_shared_gap_establishment</code><span aria-hidden="true"> · </span><code>compression_calculation_realizes_shared_gap_interpretation</code><span aria-hidden="true"> · </span><code>laughlin_inputs_make_shared_gapped_fluid_route_applicable</code><span aria-hidden="true"> · </span><code>laughlin_route_realizes_shared_gapped_incompressible_fluid</code><span aria-hidden="true"> · </span><code>laughlin_route_exhibits_nonvacuous_shared_gapped_incompressible_fluid</code><span aria-hidden="true"> · </span><code>laughlin_route_realizes_structural_gapped_fluid_explanation</code><span aria-hidden="true"> · </span><code>finite_excitation_compression_route_realizes_source_structural_gapped_fluid_explanation</code><span aria-hidden="true"> · </span><code>laughlin_fluid_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>laughlin_route_establishes_theory_model_grounded_gapped_fluid</code><span aria-hidden="true"> · </span><code>grounded_laughlin_gapped_fluid_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>incompressibility_fractional_charge_and_localization_yield_scoped_hall_response</code><span aria-hidden="true"> · </span><code>named_jastrow_state_does_not_supply_equation_six_wavefunction</code><span aria-hidden="true"> · </span><code>named_boltzmann_plasma_mapping_does_not_supply_equations_seven_and_eight</code><span aria-hidden="true"> · </span><code>variational_support_does_not_establish_exact_ground_state</code><span aria-hidden="true"> · </span><code>plasma_mapping_alone_does_not_establish_quantum_incompressibility</code><span aria-hidden="true"> · </span><code>incompressibility_alone_does_not_establish_fractional_hall_plateau</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (12)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>boltzmann_plasma_mapping_atom_retains_equations_seven_and_eight</code><span aria-hidden="true"> · </span><code>trial_state_construction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>variational_support_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>plasma_fluid_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>screening_fractional_charge_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>counting_fractional_charge_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>quasielectron_approximation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>excitation_algebra_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>transport_hall_and_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (15)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>fractional_charge_retains_screening_calculation</code><span aria-hidden="true"> · </span><code>quasielectron_charge_retains_controlled_approximation</code><span aria-hidden="true"> · </span><code>hall_plateau_retains_localization_and_gauge_inputs</code><span aria-hidden="true"> · </span><code>scope_conclusion_remains_openly_qualified</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>dependent_steps_name_inherited_outputs</code><span aria-hidden="true"> · </span><code>trial_variational_and_plasma_source_contracts_are_premise_free</code><span aria-hidden="true"> · </span><code>charge_and_algebra_source_contracts_are_premise_free</code><span aria-hidden="true"> · </span><code>transport_and_scope_source_contracts_are_premise_free</code><span aria-hidden="true"> · </span><code>trial_variational_and_plasma_result_steps_apply_exact_inputs</code><span aria-hidden="true"> · </span><code>charge_and_algebra_result_steps_apply_exact_inputs</code><span aria-hidden="true"> · </span><code>transport_and_scope_result_steps_apply_exact_inputs</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (48)</h3>
+            <p class="identifier-run"><code>trialStateSetup</code><span aria-hidden="true"> · </span><code>trialStateCalculation</code><span aria-hidden="true"> · </span><code>monomialPairFactor</code><span aria-hidden="true"> · </span><code>jastrowStateIdentity</code><span aria-hidden="true"> · </span><code>equationSixWavefunction</code><span aria-hidden="true"> · </span><code>antisymmetricFillingCandidate</code><span aria-hidden="true"> · </span><code>finiteSystemEvidenceSetup</code><span aria-hidden="true"> · </span><code>smallSystemCalculation</code><span aria-hidden="true"> · </span><code>plasmaEnergyEvidenceSetup</code><span aria-hidden="true"> · </span><code>plasmaEnergyCalculation</code><span aria-hidden="true"> · </span><code>independentEvidenceSetup</code><span aria-hidden="true"> · </span><code>robustVariationalSupport</code><span aria-hidden="true"> · </span><code>plasmaAnalogyCalculation</code><span aria-hidden="true"> · </span><code>boltzmannPlasmaMapping</code><span aria-hidden="true"> · </span><code>plasmaFluidAssessment</code><span aria-hidden="true"> · </span><code>plasmaFluidPhase</code><span aria-hidden="true"> · </span><code>plasmaQuantumBridge</code><span aria-hidden="true"> · </span><code>uniformQuantumFluid</code><span aria-hidden="true"> · </span><code>fluxInsertionSetup</code><span aria-hidden="true"> · </span><code>fluxInsertionCalculation</code><span aria-hidden="true"> · </span><code>quasiholeAndPhantomInsertion</code><span aria-hidden="true"> · </span><code>completeScreening</code><span aria-hidden="true"> · </span><code>screeningChargeCalculation</code><span aria-hidden="true"> · </span><code>screeningFractionalCharge</code><span aria-hidden="true"> · </span><code>stateCountingInputs</code><span aria-hidden="true"> · </span><code>stateCountingSetup</code><span aria-hidden="true"> · </span><code>stateCountingCalculation</code><span aria-hidden="true"> · </span><code>countingFractionalCharge</code><span aria-hidden="true"> · </span><code>quasielectronApproximationSetup</code><span aria-hidden="true"> · </span><code>quasielectronChargeCalculation</code><span aria-hidden="true"> · </span><code>quasielectronFractionalCharge</code><span aria-hidden="true"> · </span><code>chargeRouteAgreement</code><span aria-hidden="true"> · </span><code>excitationAlgebraSetup</code><span aria-hidden="true"> · </span><code>excitationAlgebraCalculation</code><span aria-hidden="true"> · </span><code>stateSpaceGeneration</code><span aria-hidden="true"> · </span><code>compressionInputs</code><span aria-hidden="true"> · </span><code>compressionAndGapSetup</code><span aria-hidden="true"> · </span><code>incompressibilityTransportCalculation</code><span aria-hidden="true"> · </span><code>gappedCompressionAndLosslessTransport</code><span aria-hidden="true"> · </span><code>chargePreservedUnderLocalization</code><span aria-hidden="true"> · </span><code>localizedAdmissibility</code><span aria-hidden="true"> · </span><code>localizedFractionalCharge</code><span aria-hidden="true"> · </span><code>impurityLocalization</code><span aria-hidden="true"> · </span><code>gaugeChargeConductanceRelation</code><span aria-hidden="true"> · </span><code>hallPlateauCalculation</code><span aria-hidden="true"> · </span><code>fractionalHallPlateau</code><span aria-hidden="true"> · </span><code>paperScopeAssessment</code><span aria-hidden="true"> · </span><code>qualifiedScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (48)</h3>
+            <p class="identifier-run"><code>trialSetup</code><span aria-hidden="true"> · </span><code>trialCalculation</code><span aria-hidden="true"> · </span><code>monomialFactor</code><span aria-hidden="true"> · </span><code>jastrowIdentity</code><span aria-hidden="true"> · </span><code>wavefunctionFormula</code><span aria-hidden="true"> · </span><code>antisymmetricFilling</code><span aria-hidden="true"> · </span><code>finiteEvidence</code><span aria-hidden="true"> · </span><code>diagonalizationCalculation</code><span aria-hidden="true"> · </span><code>energyEvidence</code><span aria-hidden="true"> · </span><code>energyCalculation</code><span aria-hidden="true"> · </span><code>evidenceIndependence</code><span aria-hidden="true"> · </span><code>robustSupport</code><span aria-hidden="true"> · </span><code>plasmaCalculation</code><span aria-hidden="true"> · </span><code>plasmaMapping</code><span aria-hidden="true"> · </span><code>fluidAssessment</code><span aria-hidden="true"> · </span><code>fluidPhase</code><span aria-hidden="true"> · </span><code>quantumBridge</code><span aria-hidden="true"> · </span><code>quantumFluid</code><span aria-hidden="true"> · </span><code>fluxSetup</code><span aria-hidden="true"> · </span><code>fluxCalculation</code><span aria-hidden="true"> · </span><code>quasiholeInsertion</code><span aria-hidden="true"> · </span><code>screening</code><span aria-hidden="true"> · </span><code>screeningCalculation</code><span aria-hidden="true"> · </span><code>screeningCharge</code><span aria-hidden="true"> · </span><code>countingInputs</code><span aria-hidden="true"> · </span><code>countingSetup</code><span aria-hidden="true"> · </span><code>countingCalculation</code><span aria-hidden="true"> · </span><code>countingCharge</code><span aria-hidden="true"> · </span><code>quasielectronSetup</code><span aria-hidden="true"> · </span><code>quasielectronCalculation</code><span aria-hidden="true"> · </span><code>quasielectronCharge</code><span aria-hidden="true"> · </span><code>chargeAgreement</code><span aria-hidden="true"> · </span><code>algebraSetup</code><span aria-hidden="true"> · </span><code>algebraCalculation</code><span aria-hidden="true"> · </span><code>stateSpaceGeneration</code><span aria-hidden="true"> · </span><code>compressionInputs</code><span aria-hidden="true"> · </span><code>compressionSetup</code><span aria-hidden="true"> · </span><code>transportCalculation</code><span aria-hidden="true"> · </span><code>transportConclusion</code><span aria-hidden="true"> · </span><code>chargePreservation</code><span aria-hidden="true"> · </span><code>localizedAdmissibility</code><span aria-hidden="true"> · </span><code>localizedCharge</code><span aria-hidden="true"> · </span><code>localization</code><span aria-hidden="true"> · </span><code>gaugeRelation</code><span aria-hidden="true"> · </span><code>hallCalculation</code><span aria-hidden="true"> · </span><code>hallPlateau</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>scopeConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (48)</h3>
+            <p class="identifier-run"><code>stateTrialSetup</code><span aria-hidden="true"> · </span><code>supplyTrialCalculation</code><span aria-hidden="true"> · </span><code>deriveMonomialFactor</code><span aria-hidden="true"> · </span><code>deriveJastrowIdentity</code><span aria-hidden="true"> · </span><code>deriveEquationSixWavefunction</code><span aria-hidden="true"> · </span><code>deriveAntisymmetricFilling</code><span aria-hidden="true"> · </span><code>stateFiniteEvidence</code><span aria-hidden="true"> · </span><code>supplyDiagonalizationCalculation</code><span aria-hidden="true"> · </span><code>stateEnergyEvidence</code><span aria-hidden="true"> · </span><code>supplyEnergyCalculation</code><span aria-hidden="true"> · </span><code>stateEvidenceIndependence</code><span aria-hidden="true"> · </span><code>deriveRobustSupport</code><span aria-hidden="true"> · </span><code>supplyPlasmaCalculation</code><span aria-hidden="true"> · </span><code>derivePlasmaMapping</code><span aria-hidden="true"> · </span><code>supplyFluidAssessment</code><span aria-hidden="true"> · </span><code>deriveFluidPhase</code><span aria-hidden="true"> · </span><code>stateQuantumBridge</code><span aria-hidden="true"> · </span><code>deriveUniformQuantumFluid</code><span aria-hidden="true"> · </span><code>stateFluxSetup</code><span aria-hidden="true"> · </span><code>supplyFluxCalculation</code><span aria-hidden="true"> · </span><code>deriveQuasiholeInsertion</code><span aria-hidden="true"> · </span><code>stateCompleteScreening</code><span aria-hidden="true"> · </span><code>supplyScreeningCalculation</code><span aria-hidden="true"> · </span><code>deriveScreeningCharge</code><span aria-hidden="true"> · </span><code>stateCountingInputs</code><span aria-hidden="true"> · </span><code>stateCountingSetup</code><span aria-hidden="true"> · </span><code>supplyCountingCalculation</code><span aria-hidden="true"> · </span><code>deriveCountingCharge</code><span aria-hidden="true"> · </span><code>stateQuasielectronSetup</code><span aria-hidden="true"> · </span><code>supplyQuasielectronCalculation</code><span aria-hidden="true"> · </span><code>deriveQuasielectronCharge</code><span aria-hidden="true"> · </span><code>deriveChargeAgreement</code><span aria-hidden="true"> · </span><code>stateAlgebraSetup</code><span aria-hidden="true"> · </span><code>supplyAlgebraCalculation</code><span aria-hidden="true"> · </span><code>deriveStateSpaceGeneration</code><span aria-hidden="true"> · </span><code>stateCompressionInputs</code><span aria-hidden="true"> · </span><code>stateCompressionSetup</code><span aria-hidden="true"> · </span><code>supplyTransportCalculation</code><span aria-hidden="true"> · </span><code>deriveTransportConclusion</code><span aria-hidden="true"> · </span><code>stateChargePreservation</code><span aria-hidden="true"> · </span><code>stateLocalizedAdmissibility</code><span aria-hidden="true"> · </span><code>stateLocalizedCharge</code><span aria-hidden="true"> · </span><code>stateImpurityLocalization</code><span aria-hidden="true"> · </span><code>stateGaugeRelation</code><span aria-hidden="true"> · </span><code>supplyHallCalculation</code><span aria-hidden="true"> · </span><code>deriveHallPlateau</code><span aria-hidden="true"> · </span><code>statePaperScope</code><span aria-hidden="true"> · </span><code>retainQualifiedScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (8)</h3>
+            <p class="identifier-run"><code>trialStateConstruction</code><span aria-hidden="true"> · </span><code>variationalSupport</code><span aria-hidden="true"> · </span><code>plasmaFluid</code><span aria-hidden="true"> · </span><code>screeningFractionalCharge</code><span aria-hidden="true"> · </span><code>countingFractionalCharge</code><span aria-hidden="true"> · </span><code>quasielectronApproximation</code><span aria-hidden="true"> · </span><code>excitationAlgebra</code><span aria-hidden="true"> · </span><code>transportHallAndScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (8)</h3>
+            <p class="identifier-run"><code>lowestLandauJastrowConstruction</code><span aria-hidden="true"> · </span><code>independentFiniteSystemEvidence</code><span aria-hidden="true"> · </span><code>plasmaAnalogyWithInterpretationBridge</code><span aria-hidden="true"> · </span><code>fluxInsertionAndScreening</code><span aria-hidden="true"> · </span><code>orbitalShiftStateCounting</code><span aria-hidden="true"> · </span><code>projectedApproximateExcitation</code><span aria-hidden="true"> · </span><code>symmetricOperatorGeneration</code><span aria-hidden="true"> · </span><code>incompressibilityLocalizationAndGaugeResponse</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="trialStateConstruction">
+        <h3 data-route-field="identifier"><code>trialStateConstruction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>lowestLandauJastrowConstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateTrialSetup</code>, <code>supplyTrialCalculation</code>, <code>deriveMonomialFactor</code>, <code>deriveJastrowIdentity</code>, <code>deriveEquationSixWavefunction</code>, <code>deriveAntisymmetricFilling</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>monomialFactor</code>, <code>jastrowIdentity</code>, <code>wavefunctionFormula</code>, <code>antisymmetricFilling</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="variationalSupport">
+        <h3 data-route-field="identifier"><code>variationalSupport</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>independentFiniteSystemEvidence</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFiniteEvidence</code>, <code>supplyDiagonalizationCalculation</code>, <code>stateEnergyEvidence</code>, <code>supplyEnergyCalculation</code>, <code>stateEvidenceIndependence</code>, <code>deriveRobustSupport</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>robustSupport</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="plasmaFluid">
+        <h3 data-route-field="identifier"><code>plasmaFluid</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>plasmaAnalogyWithInterpretationBridge</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>trialStateConstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyPlasmaCalculation</code>, <code>derivePlasmaMapping</code>, <code>supplyFluidAssessment</code>, <code>deriveFluidPhase</code>, <code>stateQuantumBridge</code>, <code>deriveUniformQuantumFluid</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>plasmaMapping</code>, <code>fluidPhase</code>, <code>quantumFluid</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="screeningFractionalCharge">
+        <h3 data-route-field="identifier"><code>screeningFractionalCharge</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>fluxInsertionAndScreening</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>plasmaFluid</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFluxSetup</code>, <code>supplyFluxCalculation</code>, <code>deriveQuasiholeInsertion</code>, <code>stateCompleteScreening</code>, <code>supplyScreeningCalculation</code>, <code>deriveScreeningCharge</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>quasiholeInsertion</code>, <code>screening</code>, <code>screeningCharge</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="countingFractionalCharge">
+        <h3 data-route-field="identifier"><code>countingFractionalCharge</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>orbitalShiftStateCounting</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>trialStateConstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCountingInputs</code>, <code>stateCountingSetup</code>, <code>supplyCountingCalculation</code>, <code>deriveCountingCharge</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>countingCharge</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="quasielectronApproximation">
+        <h3 data-route-field="identifier"><code>quasielectronApproximation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>projectedApproximateExcitation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>trialStateConstruction</code>, <code>screeningFractionalCharge</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateQuasielectronSetup</code>, <code>supplyQuasielectronCalculation</code>, <code>deriveQuasielectronCharge</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>quasielectronCharge</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="excitationAlgebra">
+        <h3 data-route-field="identifier"><code>excitationAlgebra</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>symmetricOperatorGeneration</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>trialStateConstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateAlgebraSetup</code>, <code>supplyAlgebraCalculation</code>, <code>deriveStateSpaceGeneration</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>stateSpaceGeneration</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="transportHallAndScope">
+        <h3 data-route-field="identifier"><code>transportHallAndScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>incompressibilityLocalizationAndGaugeResponse</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>plasmaFluid</code>, <code>screeningFractionalCharge</code>, <code>countingFractionalCharge</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>deriveChargeAgreement</code>, <code>stateCompressionInputs</code>, <code>stateCompressionSetup</code>, <code>supplyTransportCalculation</code>, <code>deriveTransportConclusion</code>, <code>stateChargePreservation</code>, <code>stateLocalizedAdmissibility</code>, <code>stateLocalizedCharge</code>, <code>stateImpurityLocalization</code>, <code>stateGaugeRelation</code>, <code>supplyHallCalculation</code>, <code>deriveHallPlateau</code>, <code>statePaperScope</code>, <code>retainQualifiedScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>chargeAgreement</code>, <code>transportConclusion</code>, <code>hallPlateau</code>, <code>scopeConclusion</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving eight routes, forty-eight claims, the value-level equation-(6) Jastrow–Gaussian wavefunction, the equations-(7)–(8) Boltzmann and logarithmic OCP formulas, variational rather than exact state status, independent evidence, the plasma interpretation bridge, two agreeing quasihole charge calculations, approximate quasielectron, excitation algebra, separate compression-gap route, charge-preserving localization, gauge-dependent fractional Hall plateau, three grounded shared models, and five formal countermodels.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Laughlin1983.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Laughlin1983/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Laughlin1983/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-trial","label":"State: odd-Jastrow candidate","terms":["odd-Jastrow trial state","odd-Jastrow state","trial-state construction","Jastrow state","variational candidate"]},
+      {"target":"concept-evidence","label":"Evidence: finite systems","terms":["robust variational support","independent finite-system evidence","finite-system projections","energy comparison"]},
+      {"target":"concept-plasma","label":"Mapping: one-component plasma","terms":["one-component plasma mapping","plasma analogy","Boltzmann mapping","plasma coupling","beta = 1/m","logarithmic potential"]},
+      {"target":"concept-fluid","label":"Interpretation: uniform electronic fluid","terms":["uniform electronic fluid","electronic fluid state","classical-to-quantum bridge","uniform quantum fluid"]},
+      {"target":"concept-screening","label":"Charge: screening route","terms":["screening charge route","complete plasma screening","phantom plasma charge","screening fractional charge"]},
+      {"target":"concept-counting","label":"Charge: state counting","terms":["state-counting charge route","one-orbital shift","orbital counting","counting fractional charge"]},
+      {"target":"concept-quasielectron","label":"Approximation: quasielectron","terms":["approximate quasielectron","quasielectron approximation","derivative/projected","projected derivative state"]},
+      {"target":"concept-algebra","label":"Algebra: excitation operators","terms":["excitation operator algebra","symmetric-polynomial operators","generate the fermionic state space","creation operators"]},
+      {"target":"concept-gap","label":"Fluid: gapped incompressibility","terms":["gapped incompressibility","compression gap","gapped long-wavelength compression mode","zero-temperature resistive loss"]},
+      {"target":"concept-localization","label":"Transport: localized charge","terms":["charge-preserving localization","impurity localization","localized-band regime","localized fractional charge"]},
+      {"target":"concept-plateau","label":"Main result: fractional Hall plateau","terms":["fractional Hall plateau","Hall plateau","Hall conductance","gauge charge–conductance relation"]},
+      {"target":"concept-scope","label":"Audit: paper scope","terms":["paper scope","scope assessment","exact crystallization point","arbitrary disorder"]},
+      {"target":"concept-shared-charge","label":"Shared semantics: charge","terms":["shared charge models","functional charge assignment","fractional-Hall quasihole","charge sector"]},
+      {"target":"concept-shared-gap","label":"Shared semantics: gapped fluid","terms":["shared gapped-fluid model","gapped-incompressible-fluid semantics","shared gapped fluid"]},
+      {"target":"eq-trial-setup","label":"Equation 1: trial-state inputs","terms":["angular momentum","m positive and odd","pair-product ansatz"]},
+      {"target":"eq-jastrow","label":"Equation 2: selected state","terms":["f(z) = z","filling 1/m","fermionic and antisymmetric"]},
+      {"target":"eq-evidence","label":"Equation 3: independent support","terms":["nearly unit projection","liquid energy","charge-density-wave"]},
+      {"target":"eq-plasma-map","label":"Equation 4: plasma parameters","terms":["|Psi_m|^2 = exp(-beta Phi)","beta = 1/m","logarithmic potential","plasma charge = m","Γ = 2m","uniform plasma density"]},
+      {"target":"eq-uniform-fluid","label":"Equation 5: interpretation bridge","terms":["plasma fluid phase","uniform electronic density"]},
+      {"target":"eq-flux-insertion","label":"Equation 6: quasihole insertion","terms":["adiabatic flux quantum","quasihole state","insertion point"]},
+      {"target":"eq-screening-charge","label":"Equation 7: screening charge","terms":["m qqh = e","q = e/m"]},
+      {"target":"eq-counting-charge","label":"Equation 8: counting charge","terms":["Schrieffer counting","rigid shift"]},
+      {"target":"eq-quasielectron","label":"Equation 9: approximate charge","terms":["quasielectron charge","controlled approximation"]},
+      {"target":"eq-algebra","label":"Equation 10: operator generation","terms":["symmetric functions","factors through the ground state"]},
+      {"target":"eq-gap","label":"Equation 11: gap and losslessness","terms":["compression = excitation injection","finite excitation-creation energy"]},
+      {"target":"eq-localized-charge","label":"Equation 12: localized sector","terms":["charge magnitude preserved","extra quasiholes localized"]},
+      {"target":"eq-hall-plateau","label":"Equation 13: fractional conductance","terms":["mσxy","(1/m)e²/h","small density changes"]},
+      {"target":"eq-scope","label":"Equation 14: limitations","terms":["quasihole controlled","quasielectron approximate"]},
+      {"target":"eq-shared-charge","label":"Equation 15: grounded charge","terms":["admissible flux-inserted quasihole","grounded fractional Hall quasihole charge"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

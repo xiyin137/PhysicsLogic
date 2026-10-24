@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Peters and Regts' 2017 hard-core zero-free-region paper.">
+  <title>On a Conjecture of Sokal Concerning Roots of the Independence Polynomial — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 136</span></div>
+      <p class="kicker">Formal reconstruction · hard-core partition zeros, occupation ratios, cancellation at −1, angular warmup, regular-tree dynamics, uniqueness threshold, parabolic bifurcation, double-log coordinate, uniform contraction, complex invariant domain, Weitz recurrence, vertex-subset induction, univariate exhaustion, external interpolation, multivariate counterexample, and exact scope</p>
+      <h1>On a Conjecture of Sokal Concerning Roots of the Independence Polynomial</h1>
+      <p class="subtitle">How a real tree contraction becomes a complex zero-free domain for every bounded-degree finite graph—and why the endpoint, algorithm, and multivariate product claim remain separate</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Han Peters and Guus Regts</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.PetersRegts2017</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">For finite simple graphs of maximum degree Δ, a vertex split identifies nonvanishing of the hard-core partition function with an occupation ratio avoiding the cancellation value −1. An elementary angular induction gives a warmup zero-free region, with the final degree-Δ vertex treated separately. Below the regular-tree uniqueness threshold by a positive margin, the tree ratio recurrence has an attracting fixed point and regular-tree partition functions do not vanish. An imported parabolic-bifurcation result also produces zeros arbitrarily close to the threshold boundary, making the strict bound optimal without including the endpoint. A paper-selected double-log coordinate normalizes the parabolic endpoint and makes all internal recurrences of arity at most Δ−1 uniformly contract. A supplied complex extension, convex reduction, and cancellation analysis constructs a multivariate invariant domain: internal recurrences preserve it, while the final root of degree at most Δ separately avoids −1. A Weitz telescoping calculation represents general-graph occupation ratios by those two arity classes. Empty-graph base and vertex-subset induction then prove nonvanishing for every graph-indexed assignment in a uniform coordinatewise complex tube. Exhausting positive threshold margins produces one open univariate domain containing the strict real uniqueness interval; every bounded-degree graph has nonzero constant-activity partition function there, establishing the formal main conclusion. Deterministic polynomial-time approximation additionally requires an imported Patel–Regts interpolation bridge. The appendix refutes the literal coordinatewise product version of the univariate theorem. The paper does not establish thermodynamic analyticity, a phase transition, a zero-free-to-correlation-decay theorem, or inclusion of the closed threshold endpoint.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">8 routes · 37 semantic claims · 37 sourced steps · 2 independent route roots · 24 independent source contracts · 13 premise-aware joins · 1 exact independent-set configuration sum · 1 partition/ratio setup · 1 angular warmup · 1 regular-tree and threshold-optimality branch · 1 explicit-coordinate contraction · 1 complex invariant domain · 1 general finite-graph induction with grounded shared nonvanishing semantics · 1 univariate-domain and algorithmic-consequence route · 1 multivariate-limitation and scope route · univariate Sokal-domain result declared as the main conclusion · 8 formal countermodels · 7 premise/dependency audits · 2 imported-result audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The proof translates partition-function nonvanishing into avoidance of a single occupation-ratio cancellation value. Regular trees identify the relevant real threshold and its sharpness. A double-log coordinate then turns the below-threshold recurrence into a uniform contraction.</p>
+        <p>Real contraction is not enough. Complex tube control, convex multivariate reduction, internal invariance, and a separate final-root exclusion are supplied before the Weitz recurrence can be transported to arbitrary bounded-degree graphs. Vertex-subset induction establishes uniform multivariate tube nonvanishing.</p>
+        <p>A union over shrinking margins gives the univariate Sokal domain. Approximation and multivariate product-domain claims require additional, logically independent inputs: external interpolation for the former and an appendix counterexample against the latter.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement below comes only from <code>PetersRegts2017.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Derivative bounds, complex extension, convexity, ratio recurrence, induction step, bifurcation, interpolation, and counterexample calculations remain named proposition-valued inputs. Formulas are schematic presentations of the partition split and recurrence relations explicitly named by Lean; no threshold formula absent from the formalization is introduced.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#ratios">2 · Ratios and warmup</a><a href="#trees">3 · Tree threshold</a><a href="#domain">4 · Complex domain</a><a href="#induction">5 · Finite graphs</a><a href="#univariate">6 · Sokal domain and algorithm</a><a href="#limitations">7 · Limitations</a><a href="#shared-semantics">8 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>A cancellation identity branches into a warmup proof and the sharp tree-threshold route</h2></div>
+        <p class="lead dropcap">The model-and-ratio route is the sole root. One branch gives an elementary angular zero-free region. The main branch studies regular-tree dynamics and threshold optimality, chooses a contracting coordinate, extends that contraction to a complex invariant domain, and combines it with the general-graph occupation recurrence in a finite-size induction. Univariate exhaustion and external interpolation yield two distinct consequences. The appendix then records a multivariate counterexample and the paper's strict scope.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>Partition split and occupation ratio</strong><span>finite bounded-degree graph · cancellation value −1</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ two developments</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node extension"><strong>Angular warmup</strong><span>magnitude/angle invariant · positive real part · final-root bound</span></div></div>
+            <div class="route-branch"><div class="route-node primary"><strong>Regular-tree dynamics</strong><span>attracting fixed point · sharp strict threshold</span></div><div class="route-arrow" aria-hidden="true">↓</div><div class="route-node entropy"><strong>Double-log contraction</strong><span>uniform real derivative control</span></div><div class="route-arrow" aria-hidden="true">↓</div><div class="route-node entropy"><strong>Complex invariant domain</strong><span>internal invariance · separate final-root exclusion</span></div></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ Weitz recurrence + vertex-subset induction</div>
+          <div class="route-node conclusion"><strong>Uniform finite-graph tube nonvanishing</strong><span>all graph-indexed assignments in the selected complex tube</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ univariate exhaustion</div>
+          <div class="route-node primary"><strong>Open Sokal domain</strong><span>strict real threshold interval · constant activity · formal main conclusion</span></div>
+          <figcaption id="route-caption">Figure 1. Eight routes. The approximation algorithm and multivariate counterexample occur after the univariate theorem and are not part of its proof.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Partition split to cancellation criterion</td><td><span class="status paper-derivation">paper calculation</span></td><td>Parent nonvanishing is tied to a defined ratio avoiding −1.</td></tr>
+          <tr><td>Angular bounds to warmup region</td><td><span class="status paper-derivation">inductive calculation</span></td><td>The final degree-Δ vertex has its own bound.</td></tr>
+          <tr><td>Tree attraction to threshold sharpness</td><td><span class="status imported">imported bifurcation input</span></td><td>Zeros approach the boundary; the endpoint is not included.</td></tr>
+          <tr><td>Real contraction to complex domain</td><td><span class="status paper-derivation">complex extension and convexity</span></td><td>Real contraction alone supplies no tube control.</td></tr>
+          <tr><td>Internal domain invariance to partition nonvanishing</td><td><span class="status paper-derivation">separate final-root exclusion</span></td><td>Internal arity Δ−1 does not settle root arity Δ.</td></tr>
+          <tr><td>Finite-graph tube to univariate domain</td><td><span class="status paper-derivation">margin exhaustion</span></td><td>The domain contains only the strict threshold interval.</td></tr>
+          <tr><td>Zero-free domain to approximation</td><td><span class="status imported">external interpolation technology</span></td><td>Zero-freeness alone is not an algorithm.</td></tr>
+          <tr><td>Univariate theorem to multivariate product claim</td><td><span class="status paper-derivation">formal counterexample</span></td><td>The literal coordinatewise product statement is false.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="ratios">
+        <div class="section-head"><span class="section-number">02</span><h2>One vertex split reduces partition cancellation to the occupation ratio −1</h2></div>
+        <p class="lead">The framework selects a finite simple hard-core graph of maximum degree Δ, a graph-indexed activity assignment, and a vertex. A supplied fundamental split separates configurations omitting and occupying that vertex and defines the corresponding occupation ratio.</p>
+        <p>The Lean partition function is the actual complex-valued source sum <span>Z_G(lambda) = sum_{I independent} product_{v in I} lambda_v</span>. Graph simplicity and degree are computed from its edge incidences, adjacent jointly occupied vertices are excluded, and a constant assignment gives the same complex activity at every vertex. Thus <code>partitionNonzeroAt</code> means that this independent-set sum is nonzero; it is not an uninterpreted model label.</p>
+
+        <div class="equation conclusion" id="eq-ratio">
+          parent partition = nonoccupied contribution × (1 + occupation ratio)
+          <br>
+          ⇒ parent partition is nonzero exactly when the defined ratio avoids −1.
+          <span class="condition">semantic schema for <code>fundamental_recurrence_identifies_the_cancellation_value</code>; equations (2.1)–(2.3)</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <h3>Angular warmup</h3>
+        <p>Under small magnitude and argument bounds, an inductive calculation controls the occupation-ratio magnitude and keeps its real part positive. At the final vertex, a distinct degree-Δ angular estimate excludes −1 and therefore excludes partition cancellation.</p>
+
+        <div class="equation conclusion" id="eq-angular">
+          multivariate magnitude/angle bounds
+          + invariant ratio magnitude + positive real part
+          + separate final-root angular exclusion
+          <br>
+          ⇒ elementary multivariate zero-free region.
+          <span class="condition"><code>angular_ratio_induction_gives_the_warmup_zero_free_region</code>; Theorem 2.1</span>
+          <span class="eqno">(2)</span>
+        </div>
+      </section>
+
+      <section id="trees">
+        <div class="section-head"><span class="section-number">03</span><h2>Regular-tree dynamics identifies the strict threshold and shows it is optimal</h2></div>
+        <p class="lead">Fix Δ ≥ 3, a nonnegative real activity, and a positive margin below the regular-tree uniqueness threshold. The selected rational recurrence iterates the tree occupation ratio and has an attracting fixed point there. A supplied calculation concludes that the regular-tree partition functions do not vanish in this attracting region.</p>
+
+        <div class="equation conclusion" id="eq-tree">
+          positive margin below the degree-Δ tree threshold
+          + tree ratio recurrence with attracting fixed point
+          <br>
+          ⇒ regular-tree partition nonvanishing.
+          <span class="condition"><code>attracting_tree_dynamics_gives_regular_tree_nonvanishing</code></span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>Sharpness uses a different input. Imported parabolic-bifurcation technology and a supplied boundary calculation make a nearby tree iterate hit −1. Hence regular-tree zeros occur arbitrarily close to the threshold boundary.</p>
+
+        <div class="equation conclusion" id="eq-optimality">
+          attracting tree dynamics + imported parabolic bifurcation
+          + boundary reachability of −1
+          <br>
+          ⇒ zeros arbitrarily near the tree threshold;
+          the strict bound is optimal, but the endpoint is not included.
+          <span class="condition"><code>parabolic_bifurcation_makes_the_threshold_bound_optimal</code>; Proposition 1.2 and Appendix</span>
+          <span class="eqno">(4)</span>
+        </div>
+      </section>
+
+      <section id="domain">
+        <div class="section-head"><span class="section-number">04</span><h2>A double-log coordinate turns real attraction into a controlled complex invariant domain</h2></div>
+        <p class="lead">The coordinate-selection calculation chooses a double-log coordinate defined near the nonnegative activity axis and normalized at the parabolic endpoint. Uniform derivative estimates then make all conjugated internal recurrences contract below threshold with the selected positive margin.</p>
+
+        <div class="equation conclusion" id="eq-contraction">
+          endpoint-normalized double-log coordinate
+          + degree- and activity-uniform derivative estimates
+          <br>
+          ⇒ every conjugated internal recurrence of arity at most Δ−1
+          contracts uniformly below threshold.
+          <span class="condition"><code>explicit_double_log_coordinate_yields_uniform_real_contraction</code>; Proposition 3.6</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>The next calculation is indispensable: it extends contraction to a positive-radius complex tube, proves convexity of the exponential image, reduces unequal multivariate inputs symmetrically, includes the transformed positive interval, and avoids the cancellation value.</p>
+
+        <div class="equation conclusion" id="eq-domain">
+          uniform real contraction
+          + complex-tube extension + convex symmetric reduction
+          <br>
+          ⇒ internal recurrences of arity ≤ Δ−1 preserve the domain,
+          while the final root of arity ≤ Δ separately avoids cancellation.
+          <span class="condition"><code>real_contraction_extends_to_a_multivariate_invariant_domain</code>; Lemma 4.1</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p><code>real_contraction_does_not_supply_complex_tube_control</code> and <code>internal_invariance_does_not_supply_final_root_exclusion</code> make both missing implications formal.</p>
+      </section>
+
+      <section id="induction">
+        <div class="section-head"><span class="section-number">05</span><h2>The Weitz recurrence and vertex-subset induction transport the domain to every finite graph</h2></div>
+        <p class="lead">A telescoping calculation on vertex-deleted subgraphs represents the occupation ratio for a general bounded-degree graph by the selected recurrence. Recursive internal calls have arity at most Δ−1; the reserved final root can have degree Δ.</p>
+
+        <div class="equation conclusion" id="eq-weitz">
+          nonzero recursive subpartitions
+          + telescoping vertex-deleted ratios
+          <br>
+          ⇒ a defined occupation ratio represented by the recurrence,
+          with internal arity ≤ Δ−1 and final-root arity ≤ Δ.
+          <span class="condition"><code>telescoping_subgraph_ratios_supply_the_weitz_recurrence</code>; Lemma 2.2</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>The induction measure is vertex count. The empty induced graph supplies the base. Assuming nonvanishing for all graphs up to a bound, domain control keeps recursive ratios in the safe region, final-root exclusion keeps the last ratio away from −1, and the partition split prevents parent cancellation.</p>
+
+        <div class="equation conclusion" id="eq-tube">
+          empty-graph base
+          + Weitz recurrence + complex invariant domain
+          + cancellation identity + vertex-count induction step
+          <br>
+          ⇒ there exists a positive radius such that every bounded-degree graph
+          and every graph-indexed assignment in the selected complex tube
+          has nonzero partition function.
+          <span class="condition"><code>vertex_subset_induction_establishes_multivariate_tube_nonvanishing</code>; Theorem 4.2</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>The typed source relation <code>PetersRegtsFinitePartitionDerivationObtains</code> retains this exact double-log, invariant-domain, occupation-ratio, final-root, empty-base, and vertex-subset route. <code>peters_regts_source_derivation_makes_shared_route_applicable</code> reconstructs the common finite base/step interface from those premises, and <code>peters_regts_vertex_subset_inputs_realize_source_structural_finite_partition_nonvanishing_explanation</code> adds the source-sensitive explanation without assuming the shared established endpoint.</p>
+      </section>
+
+      <section id="univariate">
+        <div class="section-head"><span class="section-number">06</span><h2>Exhausting the margin produces the univariate Sokal domain; approximation needs another theorem</h2></div>
+        <p class="lead">For every positive margin below threshold, the finite-graph theorem supplies a complex tube. Taking the union as the margin shrinks constructs one open univariate domain containing the strict positive real threshold interval. Constant activity in this domain is nonvanishing for every bounded-degree graph.</p>
+
+        <div class="equation conclusion" id="eq-sokal">
+          uniform multivariate tube nonvanishing for every positive margin
+          + exhaustion as margin → 0
+          <br>
+          ⇒ an open complex activity domain containing the strict tree-threshold interval,
+          with nonzero constant-activity partition function for every graph of degree ≤ Δ.
+          <span class="condition"><code>epsilon_exhaustion_produces_the_univariate_sokal_domain</code>; Theorem 1.1</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>This <code>SokalConjectureResult</code> is the source map's main conclusion. The checked theorem <code>sokal_domain_establishes_actual_univariate_independence_polynomial_nonvanishing</code> unfolds the constant assignment and derives nonvanishing of the actual constant-activity independent-set sum. A deterministic polynomial-time approximation for fixed nonnegative real activity below threshold requires the separate imported Patel–Regts interpolation bridge.</p>
+
+        <div class="equation conclusion" id="eq-algorithm">
+          univariate zero-free domain + real nonnegative below-threshold activity
+          + external interpolation technology
+          <br>
+          ⇒ deterministic polynomial-time approximation.
+          <span class="condition"><code>zero_free_domain_and_external_interpolation_give_approximation</code></span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <p><code>zero_free_domain_alone_does_not_supply_approximation_algorithm</code> blocks the missing bridge, and <code>algorithmic_result_retains_external_interpolation_technology</code> audits its imported status.</p>
+      </section>
+
+      <section id="limitations">
+        <div class="section-head"><span class="section-number">07</span><h2>The univariate domain is not a literal multivariate product theorem, and zero-freeness is not a phase theorem</h2></div>
+        <p class="lead">The finite-graph result uses graph-indexed assignments in a margin-dependent complex tube. It does not say that independently choosing every vertex activity from the final univariate domain leaves the multivariate partition function nonzero. The appendix constructs a non-autonomous regular-tree recurrence that reaches −1 and refutes that literal product claim.</p>
+
+        <div class="equation conclusion" id="eq-counterexample">
+          univariate domain contains the strict threshold interval
+          + appendix non-autonomous tree calculation reaching −1
+          <br>
+          ⇒ a multivariate product-domain counterexample
+          and failure of the literal coordinatewise product zero-free claim.
+          <span class="condition"><code>appendix_refutes_the_literal_multivariate_product_domain</code>; Appendix, Theorem A.5</span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <p>The scope proposition says the paper concerns finite hard-core partition zeros. It does not establish thermodynamic analyticity, a thermodynamic phase transition, an implication from zero-freeness to correlation decay, or the closed threshold endpoint.</p>
+
+        <div class="equation conclusion" id="eq-scope">
+          established finite-graph zero-free domain
+          + explicit scope assessment
+          <br>
+          ⇒ zero-freeness retained separately from thermodynamic analyticity,
+          phase transition, correlation decay, and endpoint inclusion.
+          <span class="condition"><code>paper_scope_keeps_zero_freeness_distinct_from_phase_and_endpoint</code></span>
+          <span class="eqno">(12)</span>
+        </div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">08</span><h2>The graph-size induction realizes a grounded reusable finite-partition nonvanishing theorem</h2></div>
+        <p class="lead">For each graph-indexed assignment, the shared model selects admissible bounded-degree graphs, tube-admissible parameters, vertex count as complexity, and partition nonvanishing. An actual tube-admissible graph of vertex count zero bounds theory/world grounding before any nonzero base value is assumed. The empty-graph calculation then realizes the base, and the paper's vertex-subset step realizes the generic induction rule. The output-led established result stores selected data, base, step, and uniform finite nonvanishing directly; the direct endpoint additionally records the realized nonzero base.</p>
+
+        <div class="equation conclusion" id="eq-shared">
+          exact selected finite-partition data
+          + empty-graph nonvanishing base
+          + vertex-subset induction step
+          <br>
+          ⇒ established finite-partition nonvanishing for every finite complexity,
+          and with an actual vertex-count-zero graph ⇒ direct nonvacuous base nonvanishing.
+          <span class="condition"><code>complexity_zero_graph_realizes_shared_base_scope</code>, <code>vertex_subset_induction_establishes_shared_finite_partition_nonvanishing</code>, <code>vertex_subset_induction_exhibits_nonvacuous_shared_finite_partition_nonvanishing</code>, and <code>vertex_subset_induction_realizes_every_shared_finite_nonvanishing_claim</code></span>
+          <span class="eqno">(13)</span>
+        </div>
+
+        <p>The theory and finite-world objects both carry the selected hard-core description. Grounding is established independently of the induction proof, then combined with established nonvanishing.</p>
+
+        <div class="equation conclusion" id="eq-grounding">
+          established finite nonvanishing + hard-core model/world grounding
+          <br>
+          ⇒ theory–model grounded nonvanishing,
+          with every shared finite claim transferred to theory and world once the actual base graph is supplied.
+          <span class="condition"><code>vertex_subset_induction_establishes_theory_model_grounded_nonvanishing</code> and <code>grounded_vertex_subset_induction_transfers_every_shared_finite_nonvanishing_claim</code></span>
+          <span class="eqno">(14)</span>
+        </div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-partition" data-concept-definition><h3>Hard-core partition function</h3><p>The multivariate independence polynomial on finite simple bounded-degree graphs whose complex zeros are studied.</p><span class="source-anchor"><code>partitionNonzeroAt</code></span></article>
+          <article class="concept-entry" id="concept-ratio" data-concept-definition><h3>Occupation-ratio criterion</h3><p>The vertex-split relation reducing parent partition nonvanishing to a defined occupation ratio avoiding −1.</p><span class="source-anchor"><code>RatioIdentityResult</code></span></article>
+          <article class="concept-entry" id="concept-angular" data-concept-definition><h3>Angular warmup</h3><p>The elementary zero-free proof based on ratio magnitude, positive real part, and a final angular bound.</p><span class="source-anchor"><code>AngularZeroFreeResult</code></span></article>
+          <article class="concept-entry" id="concept-threshold" data-concept-definition><h3>Strict tree threshold</h3><p>The regular-tree uniqueness boundary approached from below with a positive margin and not asserted at the endpoint.</p><span class="source-anchor"><code>ThresholdSetup</code></span></article>
+          <article class="concept-entry" id="concept-coordinate" data-concept-definition><h3>Double-log coordinate</h3><p>The endpoint-normalized change of coordinates in which all internal recurrence derivatives contract uniformly.</p><span class="source-anchor"><code>CoordinateSelectionResult</code></span></article>
+          <article class="concept-entry" id="concept-domain" data-concept-definition><h3>Complex invariant domain</h3><p>The positive-radius transformed region preserved by internal recurrences with a separate final-root cancellation exclusion.</p><span class="source-anchor"><code>ComplexInvariantDomainResult</code></span></article>
+          <article class="concept-entry" id="concept-weitz" data-concept-definition><h3>Weitz occupation recurrence</h3><p>The telescoping general-graph representation with internal arity at most Δ−1 and final-root arity at most Δ.</p><span class="source-anchor"><code>WeitzOccupationRatioResult</code></span></article>
+          <article class="concept-entry" id="concept-tube" data-concept-definition><h3>Multivariate tube nonvanishing</h3><p>The graph-indexed margin-dependent complex tube in which all finite bounded-degree partition functions are nonzero.</p><span class="source-anchor"><code>UniformMultivariateTubeNonzero</code></span></article>
+          <article class="concept-entry" id="concept-sokal" data-concept-definition><h3>Univariate Sokal domain</h3><p>The open domain obtained by margin exhaustion, containing the strict real threshold interval for constant activity.</p><span class="source-anchor"><code>SokalConjectureResult</code></span></article>
+          <article class="concept-entry" id="concept-algorithm" data-concept-definition><h3>External interpolation bridge</h3><p>The imported Patel–Regts technology needed in addition to zero-freeness for deterministic polynomial-time approximation.</p><span class="source-anchor"><code>PatelRegtsApproximationBridge</code></span></article>
+          <article class="concept-entry" id="concept-product" data-concept-definition><h3>Multivariate product limitation</h3><p>The appendix counterexample showing that the final univariate domain cannot be applied independently at every vertex.</p><span class="source-anchor"><code>MultivariateProductCounterexampleCalculation</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Zero-free scope</h3><p>The separation of finite-graph partition nonvanishing from thermodynamic, correlation-decay, and endpoint claims.</p><span class="source-anchor"><code>ScopeAssessment</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Finite nonvanishing grounding</h3><p>The explicit theory/world realization of the exact selected model together with an actual tube-admissible vertex-count-zero graph, independent of the nonzero base calculation and induction output.</p><span class="source-anchor"><code>hard_core_model_inputs_establish_theory_model_grounding</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, blocked shortcuts, and provenance</h2></div>
+        <p>The source map declares eight routes, thirty-seven claims, and thirty-seven sourced steps. Coverage interprets every atom, rebuilds each dependent result from its exact declared <code>ClaimsHold</code> map, certifies every route, and proves exhaustive realization. The univariate Sokal-domain theorem is the declared main conclusion.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared outputs</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Model and ratio</td><td>—</td><td>Finite hard-core setup, split, and cancellation criterion</td><td><span class="status paper-derivation">independent definition/calculation root</span></td></tr>
+          <tr><td>Angular warmup</td><td>Model and ratio</td><td>Elementary zero-free region</td><td><span class="status paper-derivation">angular induction</span></td></tr>
+          <tr><td>Regular tree and optimality</td><td>—</td><td>Tree nonvanishing and arbitrarily near-boundary zeros</td><td><span class="status imported">independent threshold root + imported bifurcation input</span></td></tr>
+          <tr><td>Explicit coordinate contraction</td><td>Tree/optimality</td><td>Double-log coordinate and uniform real contraction</td><td><span class="status paper-derivation">derivative calculation</span></td></tr>
+          <tr><td>Complex invariant domain</td><td>Coordinate contraction</td><td>Internal invariance and final-root exclusion</td><td><span class="status paper-derivation">complex/convex construction</span></td></tr>
+          <tr><td>Finite-graph induction</td><td>Model/ratio, complex domain</td><td>Weitz recurrence and multivariate tube nonvanishing</td><td><span class="status paper-derivation">vertex-subset induction</span></td></tr>
+          <tr><td>Univariate and algorithmic consequences</td><td>Finite-graph induction</td><td>Sokal domain and polynomial-time approximation</td><td><span class="status imported">paper theorem + external interpolation</span></td></tr>
+          <tr><td>Multivariate limitation and scope</td><td>Univariate consequences</td><td>Product counterexample and exact scope</td><td><span class="status paper-derivation">appendix obstruction</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Model/ratio · <code>model_and_ratio_route_is_semantically_realized</code></summary><div>Combines the finite graph setup, selected witness vertex, and implication-valued ratio calculation into the split and cancellation identity.</div></details>
+        <details><summary>Angular warmup · <code>angular_warmup_route_is_semantically_realized</code></summary><div>Combines checked model/vertex/ratio claims with independent angular setup, invariant, final-angle bound, and cancellation contracts.</div></details>
+        <details><summary>Tree threshold · <code>regular_tree_and_optimality_route_is_semantically_realized</code></summary><div>Independently certifies below-threshold tree dynamics, imported bifurcation, boundary calculation, and optimality.</div></details>
+        <details><summary>Coordinate contraction · <code>explicit_coordinate_contraction_route_is_semantically_realized</code></summary><div>Consumes tree dynamics and certifies coordinate selection, endpoint normalization, and uniform internal contraction.</div></details>
+        <details><summary>Complex domain · <code>complex_invariant_domain_route_is_semantically_realized</code></summary><div>Consumes contraction and certifies the complex extension, convex reduction, internal preservation, and final exclusion.</div></details>
+        <details><summary>Finite graphs · <code>finite_graph_induction_route_is_semantically_realized</code></summary><div>Reopens checked ratio and complex-domain claims, then applies independent Weitz, base, control, cancellation, and induction contracts.</div></details>
+        <details><summary>Univariate/algorithm · <code>univariate_and_algorithmic_consequences_route_is_semantically_realized</code></summary><div>Combines checked tube nonvanishing with independent exhaustion and interpolation contracts, retaining the checked threshold setup for approximation.</div></details>
+        <details><summary>Limitations/scope · <code>multivariate_limitation_and_scope_route_is_semantically_realized</code></summary><div>Combines the checked Sokal result with independent counterexample and exclusion contracts, while scope remains separate.</div></details>
+
+        <h3>All thirty-seven source-mapped claims</h3>
+        <table><thead><tr><th>Claim group</th><th>Primary anchor</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Finite model, witness vertex, ratio calculation, ratio result</td><td>Introduction, Preliminaries, equations (2.1)–(2.3)</td><td>Definition and paper derivation</td></tr>
+          <tr><td>Angular setup, invariant, final-angle bound, final exclusion, result</td><td>Theorem 2.1</td><td>Paper derivation</td></tr>
+          <tr><td>Threshold, tree dynamics, bifurcation, optimality</td><td>Propositions 1.2 and 2.1; Appendix</td><td>Paper derivation with imported bifurcation</td></tr>
+          <tr><td>Coordinate selection and uniform contraction</td><td>Section 3, Proposition 3.6</td><td>Paper derivation</td></tr>
+          <tr><td>Complex domain calculation and result</td><td>Lemma 4.1</td><td>Paper derivation</td></tr>
+          <tr><td>Weitz recurrence, base, control, cancellation, induction, tube</td><td>Lemma 2.2 and Theorem 4.2</td><td>Paper derivation</td></tr>
+          <tr><td>Univariate construction, Sokal result, interpolation, algorithm</td><td>Theorem 1.1 and concluding remarks</td><td>Paper derivation with imported interpolation</td></tr>
+          <tr><td>Product counterexample, exclusion bridge, and scope</td><td>Appendix Theorem A.5 and Introduction</td><td>Paper derivation and scoped conclusion</td></tr>
+        </tbody></table>
+
+        <h3>Eight formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Three independent one-edge configurations</td><td>The four-term unrestricted occupation sum</td><td><code>independent_set_sum_is_not_unrestricted_binary_configuration_sum</code></td></tr>
+          <tr><td>Nonzero constant-activity independent-set sum</td><td>Nonvanishing for arbitrary site-dependent activities</td><td><code>constant_activity_sum_does_not_control_arbitrary_multivariate_sum</code></td></tr>
+          <tr><td>An actual finite independent-set polynomial</td><td>Nonvanishing at its uncontrolled activity root</td><td><code>finite_independent_set_sum_does_not_imply_uncontrolled_nonvanishing</code></td></tr>
+          <tr><td>Uniform real contraction</td><td>Control of a complex tube</td><td><code>real_contraction_does_not_supply_complex_tube_control</code></td></tr>
+          <tr><td>Internal recurrence invariance</td><td>Final-root cancellation exclusion</td><td><code>internal_invariance_does_not_supply_final_root_exclusion</code></td></tr>
+          <tr><td>Open univariate zero-free domain</td><td>Literal multivariate product-domain theorem</td><td><code>univariate_domain_does_not_imply_literal_multivariate_product_domain</code></td></tr>
+          <tr><td>Strict threshold interval</td><td>Inclusion of the threshold endpoint</td><td><code>strict_threshold_interval_does_not_include_the_endpoint</code></td></tr>
+          <tr><td>Zero-free domain</td><td>A polynomial-time approximation algorithm by itself</td><td><code>zero_free_domain_alone_does_not_supply_approximation_algorithm</code></td></tr>
+        </tbody></table>
+        <p>The eight witnesses retain the source's actual configuration sums and value-level hard-core distinctions. One edge has three independent configurations but four unrestricted binary occupations; its site-dependent assignment <code>(1, -2)</code> cancels, and constant activity <code>-1/2</code> is an uncontrolled root. The real-contraction witness selects <code>Delta = 3</code>, exact threshold <code>4</code>, and activity <code>1</code>, with real derivative 50 percent and contraction margin 25 percent, while a nearby derivative of 100 percent violates the same bound. The occupation-ratio witness retains R * denominator = lambda: internal neighbor count two has denominator and ratio one, while final neighbor count three has denominator and ratio <code>-1</code>. The strict-domain witness has one univariate nonzero graph but a two-level regular tree with two distinct in-domain activities, root ratio <code>-1</code>, and multivariate partition value zero. It also has a nearby threshold zero, no endpoint neighborhood, no interpolation bridge, and no approximation algorithm. No proposition pair or Unit-carrier truth table replaces these distinctions.</p>
+
+        <h3>Two imported-result audits</h3>
+        <p><code>optimality_result_retains_imported_bifurcation_input</code> preserves the parabolic-bifurcation dependency of threshold sharpness. <code>algorithmic_result_retains_external_interpolation_technology</code> preserves the external Patel–Regts input to the approximation result.</p>
+
+        <h3>Shared-framework audit</h3>
+        <p><code>finite_partition_model_retains_paper_selected_data</code> identifies the exact assignment-indexed finite model. The paper separately realizes the empty base and induction step, establishes nonvanishing at every finite complexity, exhibits the direct endpoint through <code>vertex_subset_induction_exhibits_nonvacuous_shared_finite_partition_nonvanishing</code>, grounds the model in hard-core theory and finite world, and transfers every shared claim with the explicit base graph.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source structure. Seven additional source-map audits pin the exact route graph, independent source-contract families, and early/late semantic-input lists. <code>every_source_claim_has_semantics</code> covers all thirty-seven claims, and <code>route_semantic_realization_is_exhaustive</code> covers all eight routes. Analytic, recurrence, induction, bifurcation, interpolation, and counterexample calculations remain explicit theorem parameters.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>H. Peters and G. Regts, <em>On a Conjecture of Sokal Concerning Roots of the Independence Polynomial</em>, arXiv:1701.08049v1 (2017).</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (42)</h3>
+            <p class="identifier-run"><code>partition_nonvanishing_is_exactly_independent_set_sum_nonvanishing</code><span aria-hidden="true"> · </span><code>constant_assignment_specializes_the_independence_polynomial</code><span aria-hidden="true"> · </span><code>graph_setup_retains_actual_edges_degree_and_constant_activity</code><span aria-hidden="true"> · </span><code>threshold_setup_realizes_regime_validity</code><span aria-hidden="true"> · </span><code>fundamental_recurrence_identifies_the_cancellation_value</code><span aria-hidden="true"> · </span><code>angular_ratio_induction_gives_the_warmup_zero_free_region</code><span aria-hidden="true"> · </span><code>attracting_tree_dynamics_gives_regular_tree_nonvanishing</code><span aria-hidden="true"> · </span><code>parabolic_bifurcation_makes_the_threshold_bound_optimal</code><span aria-hidden="true"> · </span><code>threshold_setup_and_coordinate_selection_yield_coordinate_result</code><span aria-hidden="true"> · </span><code>coordinate_result_and_contraction_yield_uniform_contraction</code><span aria-hidden="true"> · </span><code>explicit_double_log_coordinate_yields_uniform_real_contraction</code><span aria-hidden="true"> · </span><code>real_contraction_extends_to_a_multivariate_invariant_domain</code><span aria-hidden="true"> · </span><code>telescoping_subgraph_ratios_supply_the_weitz_recurrence</code><span aria-hidden="true"> · </span><code>finite_partition_model_retains_paper_selected_data</code><span aria-hidden="true"> · </span><code>empty_graph_base_realizes_shared_nonvanishing_base</code><span aria-hidden="true"> · </span><code>vertex_subset_step_realizes_shared_nonvanishing_step</code><span aria-hidden="true"> · </span><code>base_and_vertex_subset_step_make_shared_nonvanishing_route_applicable</code><span aria-hidden="true"> · </span><code>peters_regts_source_derivation_makes_shared_route_applicable</code><span aria-hidden="true"> · </span><code>peters_regts_vertex_subset_inputs_realize_source_structural_finite_partition_nonvanishing_explanation</code><span aria-hidden="true"> · </span><code>vertex_subset_induction_establishes_shared_finite_partition_nonvanishing</code><span aria-hidden="true"> · </span><code>complexity_zero_graph_realizes_shared_base_scope</code><span aria-hidden="true"> · </span><code>vertex_subset_induction_exhibits_nonvacuous_shared_finite_partition_nonvanishing</code><span aria-hidden="true"> · </span><code>vertex_subset_induction_realizes_every_shared_finite_nonvanishing_claim</code><span aria-hidden="true"> · </span><code>hard_core_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>vertex_subset_induction_establishes_theory_model_grounded_nonvanishing</code><span aria-hidden="true"> · </span><code>grounded_vertex_subset_induction_transfers_every_shared_finite_nonvanishing_claim</code><span aria-hidden="true"> · </span><code>vertex_subset_induction_establishes_multivariate_tube_nonvanishing</code><span aria-hidden="true"> · </span><code>epsilon_exhaustion_produces_the_univariate_sokal_domain</code><span aria-hidden="true"> · </span><code>sokal_domain_establishes_actual_univariate_independence_polynomial_nonvanishing</code><span aria-hidden="true"> · </span><code>zero_free_domain_and_external_interpolation_give_approximation</code><span aria-hidden="true"> · </span><code>sokal_result_threshold_setup_and_bridge_yield_approximation</code><span aria-hidden="true"> · </span><code>appendix_refutes_the_literal_multivariate_product_domain</code><span aria-hidden="true"> · </span><code>sokal_result_counterexample_and_exclusion_yield_limitation</code><span aria-hidden="true"> · </span><code>paper_scope_keeps_zero_freeness_distinct_from_phase_and_endpoint</code><span aria-hidden="true"> · </span><code>independent_set_sum_is_not_unrestricted_binary_configuration_sum</code><span aria-hidden="true"> · </span><code>constant_activity_sum_does_not_control_arbitrary_multivariate_sum</code><span aria-hidden="true"> · </span><code>finite_independent_set_sum_does_not_imply_uncontrolled_nonvanishing</code><span aria-hidden="true"> · </span><code>real_contraction_does_not_supply_complex_tube_control</code><span aria-hidden="true"> · </span><code>internal_invariance_does_not_supply_final_root_exclusion</code><span aria-hidden="true"> · </span><code>univariate_domain_does_not_imply_literal_multivariate_product_domain</code><span aria-hidden="true"> · </span><code>strict_threshold_interval_does_not_include_the_endpoint</code><span aria-hidden="true"> · </span><code>zero_free_domain_alone_does_not_supply_approximation_algorithm</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (10)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>model_and_ratio_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>angular_warmup_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>regular_tree_and_optimality_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>explicit_coordinate_contraction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complex_invariant_domain_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>finite_graph_induction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>univariate_and_algorithmic_consequences_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>multivariate_limitation_and_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (12)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>model_and_angular_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>tree_coordinate_and_domain_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>finite_induction_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>univariate_and_limitation_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>early_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>late_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>optimality_result_retains_imported_bifurcation_input</code><span aria-hidden="true"> · </span><code>algorithmic_result_retains_external_interpolation_technology</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (37)</h3>
+            <p class="identifier-run"><code>finiteHardCoreModelSetup</code><span aria-hidden="true"> · </span><code>witnessVertexMembership</code><span aria-hidden="true"> · </span><code>ratioIdentityCalculation</code><span aria-hidden="true"> · </span><code>ratioIdentityResult</code><span aria-hidden="true"> · </span><code>angularSmallActivitySetup</code><span aria-hidden="true"> · </span><code>angularInvariantCalculation</code><span aria-hidden="true"> · </span><code>angularFinalBoundCalculation</code><span aria-hidden="true"> · </span><code>angularFinalCancellation</code><span aria-hidden="true"> · </span><code>angularZeroFreeResult</code><span aria-hidden="true"> · </span><code>thresholdRegimeSetup</code><span aria-hidden="true"> · </span><code>regularTreeDynamicsCalculation</code><span aria-hidden="true"> · </span><code>regularTreeDynamicsResult</code><span aria-hidden="true"> · </span><code>parabolicBifurcationInput</code><span aria-hidden="true"> · </span><code>boundaryZeroCalculation</code><span aria-hidden="true"> · </span><code>thresholdOptimalityResult</code><span aria-hidden="true"> · </span><code>coordinateSelectionCalculation</code><span aria-hidden="true"> · </span><code>coordinateSelectionResult</code><span aria-hidden="true"> · </span><code>uniformContractionCalculation</code><span aria-hidden="true"> · </span><code>uniformContractionResult</code><span aria-hidden="true"> · </span><code>complexDomainConstruction</code><span aria-hidden="true"> · </span><code>complexDomainResult</code><span aria-hidden="true"> · </span><code>weitzRatioCalculation</code><span aria-hidden="true"> · </span><code>weitzRatioResult</code><span aria-hidden="true"> · </span><code>emptyGraphBase</code><span aria-hidden="true"> · </span><code>recurrenceDomainControl</code><span aria-hidden="true"> · </span><code>partitionCancellation</code><span aria-hidden="true"> · </span><code>vertexSubsetInductionStep</code><span aria-hidden="true"> · </span><code>multivariateTubeNonzero</code><span aria-hidden="true"> · </span><code>univariateDomainConstruction</code><span aria-hidden="true"> · </span><code>sokalDomainResult</code><span aria-hidden="true"> · </span><code>externalInterpolationBridge</code><span aria-hidden="true"> · </span><code>polynomialTimeApproximation</code><span aria-hidden="true"> · </span><code>multivariateCounterexampleCalculation</code><span aria-hidden="true"> · </span><code>multivariateCounterexampleExclusionBridge</code><span aria-hidden="true"> · </span><code>multivariateCounterexampleResult</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>scopeConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (37)</h3>
+            <p class="identifier-run"><code>modelSetup</code><span aria-hidden="true"> · </span><code>vertexMembership</code><span aria-hidden="true"> · </span><code>ratioCalculation</code><span aria-hidden="true"> · </span><code>ratioResult</code><span aria-hidden="true"> · </span><code>angularSetup</code><span aria-hidden="true"> · </span><code>angularInvariant</code><span aria-hidden="true"> · </span><code>angularFinalBound</code><span aria-hidden="true"> · </span><code>angularFinal</code><span aria-hidden="true"> · </span><code>angularResult</code><span aria-hidden="true"> · </span><code>thresholdSetup</code><span aria-hidden="true"> · </span><code>treeCalculation</code><span aria-hidden="true"> · </span><code>treeResult</code><span aria-hidden="true"> · </span><code>bifurcationInput</code><span aria-hidden="true"> · </span><code>boundaryCalculation</code><span aria-hidden="true"> · </span><code>optimalityResult</code><span aria-hidden="true"> · </span><code>coordinateCalculation</code><span aria-hidden="true"> · </span><code>coordinateResult</code><span aria-hidden="true"> · </span><code>contractionCalculation</code><span aria-hidden="true"> · </span><code>contractionResult</code><span aria-hidden="true"> · </span><code>domainCalculation</code><span aria-hidden="true"> · </span><code>domainResult</code><span aria-hidden="true"> · </span><code>weitzCalculation</code><span aria-hidden="true"> · </span><code>weitzResult</code><span aria-hidden="true"> · </span><code>baseCalculation</code><span aria-hidden="true"> · </span><code>recurrenceControl</code><span aria-hidden="true"> · </span><code>cancellationCalculation</code><span aria-hidden="true"> · </span><code>inductionStep</code><span aria-hidden="true"> · </span><code>tubeResult</code><span aria-hidden="true"> · </span><code>univariateConstruction</code><span aria-hidden="true"> · </span><code>sokalResult</code><span aria-hidden="true"> · </span><code>interpolationBridge</code><span aria-hidden="true"> · </span><code>algorithmResult</code><span aria-hidden="true"> · </span><code>counterexampleCalculation</code><span aria-hidden="true"> · </span><code>counterexampleExclusionBridge</code><span aria-hidden="true"> · </span><code>counterexampleResult</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>scopeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (37)</h3>
+            <p class="identifier-run"><code>stateModelSetup</code><span aria-hidden="true"> · </span><code>stateWitnessVertexMembership</code><span aria-hidden="true"> · </span><code>supplyRatioCalculation</code><span aria-hidden="true"> · </span><code>deriveRatioResult</code><span aria-hidden="true"> · </span><code>stateAngularSetup</code><span aria-hidden="true"> · </span><code>supplyAngularInvariant</code><span aria-hidden="true"> · </span><code>supplyAngularFinalBound</code><span aria-hidden="true"> · </span><code>supplyAngularFinal</code><span aria-hidden="true"> · </span><code>deriveAngularResult</code><span aria-hidden="true"> · </span><code>stateThresholdSetup</code><span aria-hidden="true"> · </span><code>supplyTreeCalculation</code><span aria-hidden="true"> · </span><code>deriveTreeResult</code><span aria-hidden="true"> · </span><code>importBifurcationInput</code><span aria-hidden="true"> · </span><code>supplyBoundaryCalculation</code><span aria-hidden="true"> · </span><code>deriveOptimalityResult</code><span aria-hidden="true"> · </span><code>supplyCoordinateCalculation</code><span aria-hidden="true"> · </span><code>deriveCoordinateResult</code><span aria-hidden="true"> · </span><code>supplyContractionCalculation</code><span aria-hidden="true"> · </span><code>deriveContractionResult</code><span aria-hidden="true"> · </span><code>supplyDomainConstruction</code><span aria-hidden="true"> · </span><code>deriveDomainResult</code><span aria-hidden="true"> · </span><code>supplyWeitzCalculation</code><span aria-hidden="true"> · </span><code>deriveWeitzResult</code><span aria-hidden="true"> · </span><code>supplyEmptyBase</code><span aria-hidden="true"> · </span><code>supplyRecurrenceControl</code><span aria-hidden="true"> · </span><code>supplyCancellationCalculation</code><span aria-hidden="true"> · </span><code>supplyInductionStep</code><span aria-hidden="true"> · </span><code>deriveTubeResult</code><span aria-hidden="true"> · </span><code>supplyUnivariateConstruction</code><span aria-hidden="true"> · </span><code>deriveSokalResult</code><span aria-hidden="true"> · </span><code>importInterpolationBridge</code><span aria-hidden="true"> · </span><code>deriveAlgorithmResult</code><span aria-hidden="true"> · </span><code>supplyCounterexampleCalculation</code><span aria-hidden="true"> · </span><code>supplyCounterexampleExclusionBridge</code><span aria-hidden="true"> · </span><code>deriveCounterexampleResult</code><span aria-hidden="true"> · </span><code>stateScopeAssessment</code><span aria-hidden="true"> · </span><code>deriveScopeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (8)</h3>
+            <p class="identifier-run"><code>modelAndRatio</code><span aria-hidden="true"> · </span><code>angularWarmup</code><span aria-hidden="true"> · </span><code>regularTreeAndOptimality</code><span aria-hidden="true"> · </span><code>explicitCoordinateContraction</code><span aria-hidden="true"> · </span><code>complexInvariantDomain</code><span aria-hidden="true"> · </span><code>finiteGraphInduction</code><span aria-hidden="true"> · </span><code>univariateAndAlgorithmicConsequences</code><span aria-hidden="true"> · </span><code>multivariateLimitationAndScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (8)</h3>
+            <p class="identifier-run"><code>hardCorePartitionAndOccupationRatio</code><span aria-hidden="true"> · </span><code>elementaryAngularZeroFreeRegion</code><span aria-hidden="true"> · </span><code>regularTreeComplexDynamics</code><span aria-hidden="true"> · </span><code>doubleLogCoordinateContraction</code><span aria-hidden="true"> · </span><code>complexInvariantRegion</code><span aria-hidden="true"> · </span><code>vertexSubsetNonvanishingInduction</code><span aria-hidden="true"> · </span><code>sokalDomainAndExternalInterpolation</code><span aria-hidden="true"> · </span><code>multivariateCounterexampleAndScope</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="modelAndRatio">
+        <h3 data-route-field="identifier"><code>modelAndRatio</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>hardCorePartitionAndOccupationRatio</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateModelSetup</code>, <code>stateWitnessVertexMembership</code>, <code>supplyRatioCalculation</code>, <code>deriveRatioResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>modelSetup</code>, <code>vertexMembership</code>, <code>ratioCalculation</code>, <code>ratioResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="angularWarmup">
+        <h3 data-route-field="identifier"><code>angularWarmup</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>elementaryAngularZeroFreeRegion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>modelAndRatio</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateAngularSetup</code>, <code>supplyAngularInvariant</code>, <code>supplyAngularFinalBound</code>, <code>supplyAngularFinal</code>, <code>deriveAngularResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>angularResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="regularTreeAndOptimality">
+        <h3 data-route-field="identifier"><code>regularTreeAndOptimality</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>regularTreeComplexDynamics</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateThresholdSetup</code>, <code>supplyTreeCalculation</code>, <code>deriveTreeResult</code>, <code>importBifurcationInput</code>, <code>supplyBoundaryCalculation</code>, <code>deriveOptimalityResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>thresholdSetup</code>, <code>treeResult</code>, <code>optimalityResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="explicitCoordinateContraction">
+        <h3 data-route-field="identifier"><code>explicitCoordinateContraction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>doubleLogCoordinateContraction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>regularTreeAndOptimality</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyCoordinateCalculation</code>, <code>deriveCoordinateResult</code>, <code>supplyContractionCalculation</code>, <code>deriveContractionResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>coordinateResult</code>, <code>contractionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="complexInvariantDomain">
+        <h3 data-route-field="identifier"><code>complexInvariantDomain</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>complexInvariantRegion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>explicitCoordinateContraction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyDomainConstruction</code>, <code>deriveDomainResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>domainResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="finiteGraphInduction">
+        <h3 data-route-field="identifier"><code>finiteGraphInduction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>vertexSubsetNonvanishingInduction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>modelAndRatio</code>, <code>complexInvariantDomain</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyWeitzCalculation</code>, <code>deriveWeitzResult</code>, <code>supplyEmptyBase</code>, <code>supplyRecurrenceControl</code>, <code>supplyCancellationCalculation</code>, <code>supplyInductionStep</code>, <code>deriveTubeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>weitzResult</code>, <code>tubeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="univariateAndAlgorithmicConsequences">
+        <h3 data-route-field="identifier"><code>univariateAndAlgorithmicConsequences</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>sokalDomainAndExternalInterpolation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>finiteGraphInduction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyUnivariateConstruction</code>, <code>deriveSokalResult</code>, <code>importInterpolationBridge</code>, <code>deriveAlgorithmResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>sokalResult</code>, <code>algorithmResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="multivariateLimitationAndScope">
+        <h3 data-route-field="identifier"><code>multivariateLimitationAndScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>multivariateCounterexampleAndScope</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>univariateAndAlgorithmicConsequences</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyCounterexampleCalculation</code>, <code>supplyCounterexampleExclusionBridge</code>, <code>deriveCounterexampleResult</code>, <code>stateScopeAssessment</code>, <code>deriveScopeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>counterexampleResult</code>, <code>scopeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving eight routes, thirty-seven claims and sourced steps, two independent roots, twenty-four independent source contracts, thirteen premise-aware joins, the actual independent-set partition sum, the −1 cancellation criterion, sharp strict tree threshold, double-log contraction, complex invariant domain, separate final-root exclusion, Weitz recurrence, finite-graph induction, univariate Sokal domain, external algorithmic bridge, multivariate counterexample, exact scope, grounded shared semantics, eight countermodels, seven premise/dependency audits, and two imported-result audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/PetersRegts2017.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/PetersRegts2017/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/PetersRegts2017/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-partition","label":"Object: hard-core partition","terms":["hard-core partition function","independence polynomial","partition function","partition zeros"]},
+      {"target":"concept-ratio","label":"Criterion: occupation ratio","terms":["occupation-ratio criterion","occupation ratio","cancellation value −1","ratio avoiding −1"]},
+      {"target":"concept-angular","label":"Warmup: angular region","terms":["Angular warmup","angular warmup","elementary multivariate zero-free region","angular exclusion"]},
+      {"target":"concept-threshold","label":"Regime: strict tree threshold","terms":["Strict tree threshold","strict tree threshold","regular-tree uniqueness threshold","threshold endpoint","below threshold"]},
+      {"target":"concept-coordinate","label":"Method: double-log coordinate","terms":["Double-log coordinate","double-log coordinate","endpoint-normalized"]},
+      {"target":"concept-domain","label":"Method: complex invariant domain","terms":["Complex invariant domain","complex invariant domain","complex-tube extension","internal recurrences"]},
+      {"target":"concept-weitz","label":"Recurrence: Weitz ratios","terms":["Weitz occupation recurrence","Weitz recurrence","telescoping vertex-deleted ratios","final-root arity"]},
+      {"target":"concept-tube","label":"Result: multivariate tube","terms":["Multivariate tube nonvanishing","multivariate tube nonvanishing","complex tube","graph-indexed assignments"]},
+      {"target":"concept-sokal","label":"Main result: Sokal domain","terms":["Univariate Sokal domain","univariate Sokal domain","Sokal domain","SokalConjectureResult"]},
+      {"target":"concept-algorithm","label":"Bridge: external interpolation","terms":["External interpolation bridge","external interpolation technology","Patel–Regts interpolation","polynomial-time approximation"]},
+      {"target":"concept-product","label":"Limitation: product domain","terms":["Multivariate product limitation","multivariate product-domain counterexample","literal coordinatewise product","product-domain statement"]},
+      {"target":"concept-scope","label":"Scope: finite zero-freeness","terms":["Zero-free scope","zero-free scope","thermodynamic analyticity","phase transition","correlation decay"]},
+      {"target":"concept-grounding","label":"Shared semantics: finite induction","terms":["Finite nonvanishing grounding","grounded nonvanishing","finite-partition nonvanishing"]},
+      {"target":"eq-ratio","label":"Equation 1: cancellation identity","terms":["nonoccupied contribution"]},
+      {"target":"eq-angular","label":"Equation 2: angular warmup","terms":["invariant ratio magnitude"]},
+      {"target":"eq-tree","label":"Equation 3: tree nonvanishing","terms":["tree ratio recurrence"]},
+      {"target":"eq-optimality","label":"Equation 4: sharpness","terms":["boundary reachability"]},
+      {"target":"eq-contraction","label":"Equation 5: real contraction","terms":["degree- and activity-uniform"]},
+      {"target":"eq-domain","label":"Equation 6: complex domain","terms":["convex symmetric reduction"]},
+      {"target":"eq-weitz","label":"Equation 7: graph recurrence","terms":["nonzero recursive subpartitions"]},
+      {"target":"eq-tube","label":"Equation 8: finite graphs","terms":["positive radius"]},
+      {"target":"eq-sokal","label":"Equation 9: univariate domain","terms":["margin → 0"]},
+      {"target":"eq-algorithm","label":"Equation 10: approximation","terms":["real nonnegative below-threshold"]},
+      {"target":"eq-counterexample","label":"Equation 11: multivariate limit","terms":["non-autonomous tree"]},
+      {"target":"eq-scope","label":"Equation 12: exact scope","terms":["endpoint inclusion"]},
+      {"target":"eq-shared","label":"Equation 13: shared induction","terms":["empty-graph nonvanishing base"]},
+      {"target":"eq-grounding","label":"Equation 14: grounded transfer","terms":["hard-core model/world grounding"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

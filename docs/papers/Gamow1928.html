@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Gamow's 1928 wave-mechanical theory of alpha decay.">
+  <title>Wave-Mechanical Alpha Decay — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 064</span></div>
+      <p class="kicker">Formal reconstruction · Finite-barrier metastable decay</p>
+      <h1>Zur Quantentheorie des Atomkernes</h1>
+      <p class="subtitle">The logical anatomy of classically forbidden alpha escape, rectangular-barrier wave matching, quasistationary damping, radial nuclear penetration, the qualified Geiger–Nuttall comparison, and an unresolved transition-to-gamma mechanism</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> George Gamow</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Gamow1928</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">Actual rectangular wave branches, derivatives, and a quadrature travelling wave distinguish standing amplitude from transmitted current. A separate complex-energy outgoing state gives amplitude damping and finite-region survival; actual current, conservation, and an imported leading normalization derive the positive equation-(5) rate. The radial operator and centrifugal term act on a selected complex wave. In a separate Coulomb comparison model, action derivatives give the log-base-corrected slope, its decrease with energy, and a log-law bound combining model-transfer and Taylor errors. Printed derivative and radial-exponent discrepancies remain explicit diagnostics. The unknown potential, approximation regimes, adopted s-wave selection, empirical comparison, and unestablished gamma mechanism retain their separate roles.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">7 routes · 25 semantic claims · 22 independent fidelity boundaries · actual waves and finite-region current balance · two selected radial transfers · distinct literal and comparison exponent readings · quantitative Coulomb-model deductions · independent unknown-potential/transition-gamma scope · grounded shared decay comparison</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formalization starts from a finite nuclear barrier: short-range attraction governs the interior, Coulomb repulsion the exterior, and an alpha particle occupies an interior state whose emitted energy lies below the barrier maximum. Classical escape is therefore excluded, and a proposed neutral-alpha alternative is rejected.</p>
+        <p>The rectangular calculation uses actual analytic branches and derivatives. Equation (3)'s C is the right standing-wave coefficient, with incidence from the right. Quadrature combination gives equation (4a)'s nonzero leftward current. The leading exponential factors are energy ordered only at common barrier data; exact transmission retains additional prefactors. In the separate outgoing state, real energy and nonzero outward flux conflict with conservation. Complex energy derives half-exponent amplitude damping and full-exponent probability decay. Conservation and an explicit finite interior normalization then derive equation (5), rather than receiving that rate formula as an assumption.</p>
+        <p>Two selected radial transfers retain the unknown-potential qualification, actual complex radial equation, integer angular momentum, centrifugal potential, turning-point integrals, and nonzero s-wave binding. The author's prior-transition restriction is adopted separately: stronger centrifugal suppression does not imply exactly zero escape. The literal equation-(6) exponent is kept distinct from the later comparison exponent. Gamma accompaniment and the proposed transition mechanism remain different source claims.</p>
+        <p>The comparison uses a frozen reference charge and prefactor in an actual Coulomb log-rate function. Imported action derivatives determine its slope and its decrease with energy. Separate model-transfer and Taylor error bounds yield the finite log-law error; the short-distance replacement retains its square-root scale. Empirical rate ordering, slope agreement, and interpretation remain independent physical inputs. These are conditional deductions with explicit analytic and approximation obligations, not a proof of the unknown nuclear dynamics or a certification that conflicting printed formulas are one exact law.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> This edition follows the proposition-valued Lean definitions, deductions, source map, coverage, and fidelity controls. Derivatives, integrals, currents, and logarithms are actual operations. General wave matching, leading normalization, nuclear dynamics, Coulomb-action derivatives, and finite approximation estimates remain explicit inputs. The final rate and log-slope deductions are checked. Calculation contracts remain independent hypotheses; dependent steps recover their exact <code>ClaimsHold</code> premises, while route certificates establish predecessor availability only. Literal-reading diagnostics do not silently repair the original paper.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#barrier">2 · Finite barrier</a><a href="#damping">3 · Decay constant</a><a href="#radial">4 · Radial nucleus</a><a href="#comparison">5 · Energy-rate comparison</a><a href="#scope-grounding">6 · Scope and grounding</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Barrier penetration, metastable damping, and nuclear comparison are distinct deductions</h2></div>
+        <p class="lead dropcap">The main chain begins with rectangular penetration and then adds the quasistationary outgoing-flux calculation. It forks into independent lower- and higher-energy radial transfers, each with its own explicit selected barrier setup, which reunite in the Geiger–Nuttall comparison. Beside this chain, an independent scope route records the unknown exact potential, the expected transition-to-gamma association, and the open mechanism. The final route conjoins all six results. Each calculation contract is introduced independently; its physical application occurs only at the checked result step.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy"><strong>Classical obstruction and rectangular matching</strong><span>finite barrier · forbidden interval · oscillatory/exponential waves · nonzero attenuated transmission</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ separate outgoing-flux calculation</div>
+          <div class="route-node mode"><strong>Damped quasistationary decay</strong><span>real-energy conflict · complex energy · damping · positive decay constant</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ two radial transfers</div>
+          <div class="route-independent"><div class="route-node extension"><strong>Lower-energy radial decay</strong><span>radial equation · barrier integral · positive escape</span></div><div class="route-node extension"><strong>Higher-energy radial decay</strong><span>same route · independently selected wave and barrier</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ comparable-potential calculation</div>
+          <div class="route-node primary"><strong>Qualified Geiger–Nuttall result</strong><span>higher energy → greater penetration → faster decay · approximate log law · slope and curvature comparison</span></div>
+          <div class="route-independent"><div class="route-node warning"><strong>Independent scope route</strong><span>unknown exact potential · transition-to-gamma association expected · mechanism open</span></div><div class="route-node primary"><strong>Complete scoped result</strong><span>five technical/evidential results + scope, with no qualification erased</span></div></div>
+          <figcaption id="route-caption">Figure 1. The seven routes encoded in <code>routes</code>. The scope route is independent of the decay chain; only the complete route requires both. Certificates establish transitive route availability, while each deduction consumes the propositions in its own checked premise list.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Qualification retained in Lean</th></tr></thead><tbody>
+          <tr><td>Nuclear picture to classical obstruction</td><td><span class="status principle">physical setup</span></td><td>The finite barrier, below-barrier energy, interior state, exterior channel, and rejected neutral escape are explicit premises.</td></tr>
+          <tr><td>Rectangular barrier to transmission</td><td><span class="status approximation">controlled approximation</span></td><td>General wave matching is supplied. Leading-factor inequalities and the quadrature current are derived; exact scattering controls separately check their wave equations and interfaces.</td></tr>
+          <tr><td>Transmission to spontaneous decay</td><td><span class="status approximation">quasistationary computation</span></td><td>Complex energy, outgoing boundary data, leading interior normalization, and conservation are inputs. Damping, actual flux, the positive rate, and equation (5) follow by checked deduction.</td></tr>
+          <tr><td>Simple model to radial nuclei</td><td><span class="status approximation">barrier-integral approximation</span></td><td>The exact nuclear potential remains unknown; each selected nucleus needs its own setup and calculation.</td></tr>
+          <tr><td>Two decays to energy-rate law</td><td><span class="status approximation">controlled comparison</span></td><td>Comparable potential profiles are required and the logarithmic law is approximate.</td></tr>
+          <tr><td>Agreement to mechanism support</td><td><span class="status interpretation">interpretive inference</span></td><td>Slope order and curvature support the mechanism; they do not turn the approximate law into an exact one.</td></tr>
+          <tr><td>Prior transition to gamma radiation</td><td><span class="status expectation">author expectation</span></td><td>Gamma accompaniment is retained separately; only the proposed causal association with the required transition remains expected and unestablished.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="barrier">
+        <div class="section-head"><span class="section-number">02</span><h2>A finite nuclear barrier forbids classical escape but permits attenuated wave transmission</h2></div>
+        <p class="lead">The selected nuclear description places a short-range attractive region inside and a Coulomb-repulsive region outside. An alpha particle occupies an interior state, an outgoing exterior channel is selected, and a finite barrier separates them. Because the emitted energy lies below the barrier, the connecting interval is classically forbidden. The setup also rejects a neutral-alpha escape proposal.</p>
+
+        <div class="equation" id="eq-potential">
+          short-range attractive interior | finite barrier | Coulomb-repulsive exterior,
+          <br>
+          emitted alpha energy below the barrier
+          → a classically forbidden interval between interior state and outgoing channel.
+          <span class="condition">selected potential values and physical setup; the exact nuclear potential remains unknown</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <h3>Rectangular-barrier model</h3>
+        <p>The first calculation uses a rectangular potential and analytic branch functions, equated with the selected stationary amplitude only in their respective regions. The bulk equation applies away from the two jumps. Interface matching uses actual branch derivatives. C is the right standing-wave amplitude, not a transmitted amplitude. The p. 207 printed cosine on the derivative side is retained as a separate literal-reading diagnostic; actual derivative matching is not replaced by that expression.</p>
+
+        <div class="equation" id="eq-rectangular">
+          ψ(q,t) = Ψ(q) exp(2πiEt/h),
+          <br>
+          Ψ″ + (8π<sup>2</sup>m/h<sup>2</sup>)(E − U)Ψ = 0,
+          <br>
+          k = (2π√(2m)/h)√E,
+          &nbsp;&nbsp;k′ = (2π√(2m)/h)√(U<sub>0</sub> − E),
+          <br>
+          Ψ<sub>I</sub> = A cos(kq + α),
+          &nbsp;&nbsp;Ψ<sub>II</sub> = B<sub>1</sub>e<sup>−k′q</sup> + B<sub>2</sub>e<sup>k′q</sup>,
+          &nbsp;&nbsp;Ψ<sub>III</sub> = C cos(kq + β),
+          <br>
+          Ψ and Ψ′ match at q = 0 and q = l,
+          <br>
+          C<sup>2</sup> = A<sup>2</sup>/(4 sin<sup>2</sup>ϑ)
+          { [1 + (k′/k)<sup>2</sup>] sin<sup>2</sup>(α − ϑ)e<sup>2lk′</sup>
+          − [1 − (k′/k)<sup>2</sup>]2 sin(α − ϑ)sin(α + ϑ)
+          + [1 + (k′/k)<sup>2</sup>] sin<sup>2</sup>(α + ϑ)e<sup>−2lk′</sup> },
+          <br>
+          leading amplitude factor =
+          exp[−(2πl√(2m)/h)√(U<sub>0</sub> − E)].
+          <span class="condition"><code>SimpleBarrierFormulaReadout</code> · equations (1)–(3) and post-equation-(4) factor</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>These are strictly positive and strictly subunit leading factors. Their energy ordering requires equal mass, Planck scale, barrier width, and barrier height. They are not exact transmission coefficients. The actual equation-(4a) wave is derived from the two quadrature standing waves and has positive density and nonzero leftward current when A is nonzero.</p>
+
+        <div class="equation derivation" id="eq-travelling-current">
+          A cos(kq+alpha) + i A cos(kq+alpha-pi/2) = A exp(i(kq+alpha)).
+          <br>
+          j_left = -h*k*A^2/(2*pi*m) &lt; 0; A!=0.
+          <br>
+          Bulk derivatives exclude q=0 and q=l; interfaces use actual branch derivatives.
+          <span class="condition"><code>quadrature_combination_is_the_travelling_left_wave</code> · <code>travelling_left_wave_has_nonzero_outgoing_current</code></span>
+        </div>
+
+        <div class="equation derivation">
+          0 &lt; E<sub>low</sub> &lt; E<sub>high</sub> &lt; U<sub>0</sub>,
+          with the same m, h, l, and U<sub>0</sub>
+          <br>
+          ⇒ 0 &lt; F<sub>low</sub> &lt; F<sub>high</sub> &lt; 1,
+          F(E) = exp[−(2πl√(2m)/h)√(U<sub>0</sub> − E)].
+          <span class="condition"><code>amplitude_barrier_exponent_is_positive</code> · <code>transmission_factor_is_strictly_between_zero_and_one</code> · <code>lower_energy_has_stronger_transmission_suppression</code> · <code>rectangular_penetration_derives_ordered_finite_barrier_transmission</code></span>
+        </div>
+
+        <p>A physical unequal-width countermodel reverses the leading-factor ordering despite strictly ordered sub-barrier energies. A separate family of exact plane/hyperbolic waves satisfies the allowed and forbidden equations and both interface conditions. Its current ratios obey T+R=1 and T=1/cosh(l)^2, not exp(-2*l), for every l&gt;0. Equal densities can also carry opposite currents; a nonzero real standing wave carries zero current.</p>
+
+        <div class="equation derivation" id="eq-scattering-control">
+          k=k'=1; h=2*pi, m=1; any l&gt;0.
+          <br>
+          Phi_left(q)=exp(i*q); Phi_barrier(q)=cosh(q)+i*sinh(q).
+          <br>
+          Phi_right(q)=cosh(l)*exp(i*(q-l))+i*sinh(l)*exp(-i*(q-l)).
+          <br>
+          All three wave equations and both value/derivative matches are checked.
+          <br>
+          j_inc=-cosh(l)^2; j_ref=sinh(l)^2; j_trans=-1.
+          <br>
+          T=1/cosh(l)^2; R=sinh(l)^2/cosh(l)^2; T+R=1; T!=exp(-2*l).
+          <span class="condition"><code>exact_rectangular_waves_match</code> · <code>exact_rectangular_probabilities_sum_to_one</code> · <code>exact_rectangular_transmission_is_not_the_leading_exponential</code></span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Finite-barrier penetration theorem</span><span class="status approximation">rectangular approximation + matching calculation</span></div><p>The classical setup and supplied wave calculation establish the branch equations and matching. Lean derives the ordered leading factors and, separately, the actual travelling wave's nonzero current. It does not identify a leading factor with a full scattering coefficient.</p><span class="source-anchor"><code>finite_barrier_wave_matching_establishes_nonzero_attenuated_penetration</code> · <code>rectangular_penetration_retains_simple_barrier_wave_formulas</code> · <code>rectangular_penetration_derives_ordered_finite_barrier_transmission</code> · journal pp. 204–208</span></div>
+      </section>
+
+      <section id="damping">
+        <div class="section-head"><span class="section-number">03</span><h2>Nonzero penetration becomes a decay law only after a quasistationary calculation</h2></div>
+        <p class="lead">The established rectangular result does not yet supply a decay constant. The second route imposes a purely outgoing boundary condition. Matching such an outgoing state at real energy conflicts with probability conservation, so the calculation introduces a complex energy and a damped quasistationary amplitude.</p>
+
+        <p>The raw calculation supplies the complex energy, actual outgoing boundary values and derivatives, a leading finite-interior normalization, and conservation. It does not supply the desired equation-(5) rate or an arbitrary damping function. The complex time phase gives damping; flux and normalization determine the rate and its positivity. Spontaneous-emission interpretation remains a separate physical input.</p>
+
+        <div class="equation derivation" id="eq-interior-conservation">
+          psi(q,t)=Phi(q)*exp(+2*pi*i*E*t/h).
+          <br>
+          j=-h/(2*pi*m)*Im(conj(psi)*deriv_q(psi)); R=l+q0.
+          <br>
+          N(t)=integral[-R,R] |psi(q,t)|^2 dq; N'(t)+j(R,t)-j(-R,t)=0.
+          <br>
+          N0=A^2/[4 sin(theta)^2]*(1+(k'/k)^2)*exp(2*k'*l)*2*R*chi.
+          <br>
+          F0=h*k*A^2/(pi*m); lambda*N0=F0.
+          <br>
+          Large opacity and small |lambda|*h/E0 remain explicit leading-regime inputs.
+          <span class="condition"><code>quasistationary_inputs_derive_equation_five</code> · selected cutoffs are not certified numerical error bounds</span>
+        </div>
+
+        <div class="equation" id="eq-damping">
+          nonzero barrier transmission
+          + outgoing-wave boundary condition
+          + real-energy conservation conflict
+          <br>
+          → E = E<sub>0</sub> + i hλ/(4π)
+          → amplitude factor exp(−λt/2),
+          <br>
+          λ = [4hk sin<sup>2</sup>ϑ /
+          (πm[1 + (k′/k)<sup>2</sup>]2(l + q<sub>0</sub>)χ)]
+          exp[−(4πl√(2m)/h)√(U<sub>0</sub> − E)],
+          <br>
+          with rate exponent = 2 × transmitted-amplitude exponent
+          → positive decay constant → spontaneous alpha emission.
+          <span class="condition"><code>SimpleBarrierDecayFormulaAt</code> · complex-energy relation and equation (5)</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="equation derivation" id="eq-actual-survival">
+          |time phase|=exp(-lambda*t/2); N(t)=exp(-lambda*t)*N0.
+          <br>
+          S(t)=N(t)/N0=exp(-lambda*t), for t&gt;=0; N0&gt;0.
+          <br>
+          The outgoing profile is distinct from the real-energy standing basis.
+          <br>
+          Finite interior normalization is not global normalization of the outgoing state.
+          <span class="condition"><code>selected_survival_is_actual_interior_probability_ratio</code> · <code>source_formula_conserves_actual_interior_probability</code> · <code>source_formula_rejects_real_energy_with_the_same_outgoing_profile</code></span>
+        </div>
+
+        <h3>Actual lifetime events require a statistical representation</h3>
+        <p>The completed damped result admits a canonical exponential law on time records. This is a mathematical representation of the same finite interior probability ratio, not another derivation of nuclear dynamics. An independently chosen experimental record law needs an explicit representation premise before the ratio acquires residual-lifetime conditioning.</p>
+        <div class="equation derivation" id="eq-decay-records">
+          S_t={record | t&lt;T(record)}; S(t)=mu(S_t).
+          <br>
+          mu is a probability measure; T is measurable; S(0)=1.
+          <br>
+          C(a,u)=mu(S_a intersect S_(a+u))/S(a).
+          <br>
+          P_escape(a,u)=mu(S_a minus S_(a+u))/S(a).
+          <br>
+          a&gt;=0, u&gt;=0, S(a)&gt;0.
+          <br>
+          mu=Exp(lambda), T=id; S(t)=N(t)/N0 for t&gt;=0.
+          <br>
+          lambda&gt;0 implies C(a,u)=exp(-lambda*u) and P_escape(a,u)=1-exp(-lambda*u).
+          <br>
+          A normalized lifetime law is not spatial normalization or a quantum first-exit rule.
+          <span class="condition"><code>damped_result_exhibits_actual_decay_time_records</code> · <code>interior_probability_representation_derives_actual_record_conditioning</code> · statistical corollary of pp. 208-209; physical record identification remains separate</span>
+        </div>
+        <div class="equation derivation" id="eq-coherent-revival">
+          a_in(t)=cos(t); a_out(t)=i*sin(t).
+          <br>
+          a_in'=i*a_out; a_out'=i*a_in; |a_in|^2+|a_out|^2=1.
+          <br>
+          Q(pi/2)=0; Q(pi)=1, where Q(t)=|a_in(t)|^2.
+          <br>
+          Lifetime tails are antitone, so no normalized lifetime law represents this occupation.
+          <span class="condition"><code>normalized_coherent_occupation_does_not_supply_a_decay_time_law</code> · closed two-state diagnostic, not Gamow's nuclear resonance</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Damped-outgoing-state theorem</span><span class="status approximation">controlled quasistationary calculation</span></div><p>Established penetration and the supplied outgoing-flux calculation establish the boundary condition, conservation diagnosis, complex-energy step, damping, current balance, positive rate, and spontaneous emission. <code>damped_decay_retains_simple_barrier_source_formulas</code> keeps the complex-energy, damping, and equation-(5) formulas attached to the result.</p><span class="source-anchor"><code>outgoing_flux_and_damping_establish_a_positive_decay_constant</code> · <code>damped_decay_retains_simple_barrier_source_formulas</code> · journal pp. 208–209</span></div>
+
+        <div class="logic-note"><h3>Forbidden is not yet decaying</h3><p>The first reduced countermodel keeps positive energy, positive barrier width, strict sub-barrier ordering, and positive Planck constant but sets the imaginary energy to zero at positive decay rate, directly falsifying <code>Im(E) = h lambda/(4 pi)</code>. A second keeps positive rate and prefactor with a nonnegative probability exponent while falsifying equation (5), so physical domain data cannot replace the printed formula.</p></div>
+      </section>
+
+      <section id="radial">
+        <div class="section-head"><span class="section-number">04</span><h2>The simple mechanism is transferred twice to the radial nuclear problem</h2></div>
+        <p class="lead">The exact nuclear potential is unknown. Each selected complex radial wave has actual derivatives and spectral energy, an integer angular momentum, and a nonzero s-wave binding. Positive angular momentum raises the actual centrifugal potential. The prior transition to n=0 is an adopted source restriction, not a deduction of exactly zero escape from smaller positive damping.</p>
+
+        <div class="equation" id="eq-radial">
+          U_eff(r)=U(r)+h^2*n*(n+1)/(8*pi^2*m*r^2), for r&gt;0.
+          <br>
+          chi''+(2/r)*chi'+(8*pi^2*m/h^2)*(E_complex-U_eff)*chi=0.
+          <br>
+          radial wave equation + selected s-wave + barrier-integral approximation
+          <br>
+          lambda = D exp[-(2 pi sqrt(2m)/h) integral<sub>r1</sub><sup>r2</sup> sqrt(U(r) - E) dr]
+          <br>
+          → attenuated radial wave
+          + nonzero interior/exterior coupling
+          + positive escape probability
+          <br>
+          → barrier-derived positive decay rate and spontaneous alpha emission.
+          <span class="condition">literal equation (6); actual integrals, integrability, turning-point equations, and nonzero selected radial-wave binding</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>Each route takes two substantive inputs: the previously established damped simple model and a full potential-barrier setup for the selected nucleus. Its radial calculation contains the unknown-potential qualification, radial equation, distinct higher-angular-momentum and s-wave states, raised-potential and smaller-damping claims, required prior transition, and the equation-(6) barrier integral. The selected energy, rate, alpha mass, Planck constant, ordered turning radii, potential integrand, positive prefactor, forbidden-interval inequality, and neglected prefactor-energy dependence are retained alongside attenuation, coupling, escape probability, positivity, and spontaneous emission.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Radial alpha-decay theorem</span><span class="status approximation">one reusable theorem, two selected systems</span></div><p>For either selection, the damped model, its nuclear setup, and its radial calculation establish a positive barrier-mediated alpha-decay result. <code>radial_decay_retains_s_wave_barrier_and_open_potential_scope</code> exposes the unknown potential, radial equation, full angular-momentum preparation branch, and barrier integral; <code>radial_decay_retains_prior_s_wave_preparation_logic</code> projects the p. 210 branch; and <code>radial_decay_retains_equation_six_formula</code> projects the actual value-level exponential formula.</p><span class="source-anchor"><code>radial_barrier_integral_establishes_alpha_decay</code> · journal pp. 209–211</span></div>
+
+        <div class="logic-note"><h3>Parallel, not inferred by analogy</h3><p>The higher-energy result is not projected from the lower-energy result. Coverage certifies two routes, each with its own selected system, state, channel, barrier, energy, wave, decay rate, setup, and calculation, although both depend on the same damped-model route.</p></div>
+        <div class="logic-note"><h3>Suppression is not zero escape</h3><p>The finite centrifugal control has a larger actual barrier action and a smaller but positive rate. Centrifugal suppression does not imply zero escape. The author's prior-transition restriction is kept as a distinct selection input, not inferred from that suppression.</p></div>
+        <div class="logic-note"><h3>Positive rate is not the displayed formula</h3><p><code>positive_decay_rate_does_not_supply_equation_six_exponential_formula</code> keeps a positive selected rate while falsifying the exponential relation. The qualitative output cannot stand in for equation (6).</p></div>
+      </section>
+
+      <section id="comparison">
+        <div class="section-head"><span class="section-number">05</span><h2>Comparable barriers connect alpha energy to decay rate</h2></div>
+        <p class="lead">The comparison begins only after both radial decay results are established. It additionally assumes that the two nuclear potential profiles and barriers are comparable and that the higher selected alpha energy exceeds the lower one.</p>
+
+        <div class="equation" id="eq-ordering">
+          comparable nuclear potential profiles
+          + supplied physical penetration/rate comparison
+          + higher alpha energy
+          → greater barrier penetration
+          → faster decay rate
+          → qualitative Geiger–Nuttall energy-rate trend.
+          <span class="condition">a comparison of two fully realized radial decays</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>The actual comparison model freezes the reference charge and prefactor. The calculation supplies derivatives of its Coulomb action at two positive energies, a short-distance replacement estimate, a bound transferring the selected physical log rate to the model, and a separate Taylor remainder. Lean derives the actual slope, its decrease with energy, and the sum of the two log errors. Empirical slope agreement and interpretation remain independent inputs.</p>
+
+        <div class="equation" id="eq-geiger">
+          C=2*Z*e^2; I_C(E)=integral[0,C/E] sqrt(C/r-E) dr.
+          <br>
+          |I_rad-I_C| &lt;= K*sqrt(r_cut/r2)*|I_C|; DeltaE/E0 and sqrt(r_cut/r2) are small.
+          <br>
+          lambda_C(E)=D0*exp[-(4*pi*sqrt(2m)/h)*I_C(E)].
+          <br>
+          I_C'(E)=-pi*C/(4*E^(3/2)) is a calculation input.
+          <br>
+          b_nat(E)=pi^2*sqrt(2m)*C/(h*E^(3/2)); b_base(E)=b_nat(E)/log(base).
+          <br>
+          L(E)=log(lambda_C(E))/log(base); L'(E0)=b_base(E0).
+          <br>
+          |log_base(lambda_high)-[L(E0)+L'(E0)*DeltaE]| &lt;= delta_model+delta_Taylor.
+          <br>
+          L'(E0+DeltaE)&lt;L'(E0), with fixed positive mass, h, charge, and base&gt;1.
+          <span class="condition"><code>coulomb_derivative_and_remainders_derive_equation_seven</code> · model transfer and Taylor remainder remain separate obligations</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <h3>When the approximation actually resolves a rate ordering</h3>
+        <p>The intercept L(E0) belongs to the reference Coulomb model, not definitionally to the lower-energy nucleus. A separate calibration of that nucleus turns the one-endpoint approximation into a bound on the actual rate ratio. The predicted log increase must exceed the full two-endpoint error budget to guarantee strictly faster decay.</p>
+        <div class="equation derivation" id="eq-calibrated-rate-order">
+          lambda_low&gt;0; lambda_high&gt;0; base&gt;1; b&gt;0; DeltaE&gt;0; errors&gt;=0.
+          <br>
+          |log_base(lambda_low)-L(E0)| &lt;= delta_reference.
+          <br>
+          |log_base(lambda_high)-[L(E0)+b*DeltaE]| &lt;= delta_model+delta_Taylor.
+          <br>
+          |log_base(lambda_high/lambda_low)-b*DeltaE| &lt;= delta_reference+(delta_model+delta_Taylor).
+          <br>
+          delta_reference+(delta_model+delta_Taylor)&lt;b*DeltaE implies lambda_low&lt;lambda_high.
+          <span class="condition"><code>equation_seven_and_calibration_bound_the_actual_log_rate_ratio</code> · <code>equation_seven_with_a_resolved_margin_derives_faster_decay</code> · rates expressed in a common unit</span>
+        </div>
+        <div class="logic-note" id="calibrated-rate-order-scope"><h3>Conditional refinement, not historical error certification</h3><p>These sufficient calibration and strict-margin conditions are not certified numerical estimates in Gamow's paper. The deduction begins from equation-(7) calculation inputs, not an already established faster-decay conclusion. The existing empirical rate-order input remains available independently. Three realized boundaries show that a higher-rate approximation need not calibrate the reference, bounded endpoint errors can permit reversed rates, and a non-strict margin can permit equal rates. These are comparison-inference diagnostics, not solved nuclear resonances.</p></div>
+
+        <div class="logic-note" id="printed-reading-boundaries"><h3>Printed readings remain distinct</h3><p>Literal equation (6) has the 2*pi coefficient; the p. 211 comparison has 4*pi. At common positive action and prefactor, the two rates are unequal. The comparison deduction does not identify them as one exact law. The p. 207 printed cosine derivative is likewise distinct from actual differentiation. These diagnose literal readings, not author-approved errata. The displayed slope has natural-log normalization; choosing another base changes the slope. No historical meaning of every use of lg is asserted.</p></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Qualified Geiger–Nuttall theorem</span><span class="status interpretation">controlled approximation + evidential interpretation</span></div><p>The lower and higher radial results and the comparison calculation establish the energy ordering, penetration and rate ordering, approximate law, slope comparison, predicted curvature, empirical consistency, and support for the barrier mechanism. <code>geiger_nuttall_result_retains_equation_seven_formula</code> projects the Coulomb-integral, logarithm, and slope formula bundle without strengthening either approximation to equality.</p><span class="source-anchor"><code>comparable_radial_barriers_establish_the_qualified_geiger_nuttall_result</code> · journal pp. 211–212</span></div>
+
+        <div class="logic-note"><h3>Trend is not exact law</h3><p>The reduced energy-rate countermodel keeps strictly ordered energies and decay rates with a valid logarithm base while falsifying the exact two-point log-linear relation. The status audit accordingly preserves both controlled-approximation and interpretive-inference dependencies in the comparison result.</p></div>
+      </section>
+
+      <section id="scope-grounding">
+        <div class="section-head"><span class="section-number">06</span><h2>The physical scope and theory/world grounding are explicit</h2></div>
+        <h3>Independent scope route</h3>
+        <p class="lead">The scope route does not depend on the decay calculation. It combines four paper-local statements: the exact nuclear potential is unknown, gamma radiation accompanies alpha emission, the prior transition may cause that radiation, and the proposed causal mechanism is not established.</p>
+
+        <div class="equation" id="eq-scope">
+          unknown exact nuclear potential
+          + gamma radiation accompanies alpha emission
+          + expected transition-to-gamma association
+          + no established transition-to-gamma mechanism
+          → qualified scope.
+          <span class="condition">expectation and open obligation are retained as different statuses</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>The complete result is the conjunction of rectangular penetration, damped outgoing decay, the two radial decays, the qualified Geiger–Nuttall comparison, and this scope. Assembly adds no stronger physical claim.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Complete scoped-result theorem</span><span class="status deduction">checked synthesis</span></div><p>Six independently supplied results establish the six-part complete paper result.</p><span class="source-anchor"><code>independent_calculations_establish_complete_gamow_result</code></span></div>
+
+        <h3>Shared finite-barrier decay realization</h3>
+        <p>The two selected radial results realize the shared finite-barrier mechanism: metastable interior, outgoing channel, classically forbidden finite barrier, attenuated but nonzero coupling, positive escape probability and rate, and spontaneous-decay interpretation. The shared survival law is tied to the actual finite probability ratio. The older scalar and source-flag framework witnesses remain reduced contract diagnostics, not actual wavefunction realizations or certification of conflicting source readings.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Ordinary and source-sensitive mechanistic explanations</span><span class="status deduction">Lean checked before comparison results</span></div><p>The raw route helper executes the classical obstruction, rectangular wave matching, damped outgoing-state calculation, and the lower and higher radial transfers once. The ordinary theorem applies the shared mechanism twice. The stronger theorem proves the proposition-valued source relation for distinct lower and higher damped-outgoing radial-transfer constructors and retains each derivation in its explanation. Neither route consumes the Geiger–Nuttall comparison, a shared established endpoint, the ordinary mechanism when proving the stronger result, or an objective-chance bridge.</p><span class="source-anchor"><code>gamow_source_inputs_make_both_shared_decay_routes_applicable</code> · <code>gamow_source_inputs_realize_both_mechanistic_decay_explanations</code> · <code>damped_outgoing_radial_transfers_realize_both_source_mechanistic_decay_explanations</code> · journal pp. 204–211</span></div>
+
+        <p>The shared adapter stops at the qualitative comparison and separately grounded survival law. Gamow-specific currents, angular-momentum selection, printed discrepancies, Coulomb calculation, and gamma interpretation remain paper local.</p>
+
+        <div class="equation" id="eq-grounding">
+          established lower and higher finite-barrier decays
+          + established energy-rate comparison
+          + theory use and radioactive-family representation
+          + claim-transfer premises
+          → grounded shared decay comparison
+          → every shared claim holds for theory and world.
+          <span class="condition">semantic realization and physical grounding are separate inputs</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Shared-model and grounding theorems</span><span class="status deduction">paper-local adapter + checked transfer</span></div><p>The two local barrier setups, comparable profiles, and energy ordering establish the shared pre-output setup. The local comparison then establishes the output-led finite-barrier result; explicit theory use, world representation, and claim transfers ground the setup without assuming decay outputs.</p><span class="source-anchor"><code>potential_barrier_setups_realize_shared_selected_comparable_decay_setup</code> · <code>local_geiger_nuttall_result_establishes_shared_finite_barrier_decay</code> · <code>local_geiger_nuttall_result_exhibits_nonvacuous_shared_decay</code> · <code>shared_decay_establishes_theory_model_grounding</code> · <code>local_result_establishes_grounded_shared_decay</code> · <code>grounded_gamow_decay_transfers_every_shared_claim</code></span></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Concept references throughout the article link to these paper-local meanings.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-obstruction" data-concept-definition><h3>Classical obstruction</h3><p>An interior alpha state and outgoing channel separated by a finite barrier above the emitted energy.</p><span class="source-anchor"><code>ClassicalObstructionAndRejectedAlternative</code></span></article>
+          <article class="concept-entry" id="concept-rectangular" data-concept-definition><h3>Rectangular penetration</h3><p>The controlled simple-barrier calculation retaining equations (1)–(3), interval-scoped oscillatory and exponential pieces, matched boundaries, and the post-equation-(4) amplitude factor.</p><span class="source-anchor"><code>SimpleBarrierFormulaReadout</code> · <code>EstablishedRectangularBarrierPenetration</code></span></article>
+          <article class="concept-entry" id="concept-quasistationary" data-concept-definition><h3>Quasistationary damping</h3><p>The complex-energy outgoing-state calculation retaining E = E<sub>0</sub> + i hλ/(4π), exp(−λt/2), equation (5), current balance, and a positive decay constant.</p><span class="source-anchor"><code>SimpleBarrierDecayFormulaAt</code> · <code>DampedOutgoingDecayCalculation</code></span></article>
+          <article class="concept-entry" id="concept-radial" data-concept-definition><h3>Radial barrier transfer</h3><p>Application of the unknown-potential radial equation, higher-angular-momentum-to-s-wave preparation branch, and barrier-integral approximation to one selected nuclear system.</p><span class="source-anchor"><code>EstablishedRadialDecayAt</code></span></article>
+          <article class="concept-entry" id="concept-selections" data-concept-definition><h3>Two decay selections</h3><p>Distinct lower- and higher-energy systems, each carrying its own state, channel, barrier, wave, and rate.</p><span class="source-anchor"><code>lowerSelection</code> · <code>higherSelection</code></span></article>
+          <article class="concept-entry" id="concept-swave" data-concept-definition><h3>S-wave selection</h3><p>The adopted prior-transition restriction for the n=0 emission channel. It remains separate from the actual centrifugal barrier and is not deduced from a smaller positive rate.</p><span class="source-anchor"><code>AngularMomentumPreparationResultAt</code></span></article>
+          <article class="concept-entry" id="concept-geiger" data-concept-definition><h3>Qualified Geiger–Nuttall comparison</h3><p>The approximate and interpretive relation among energy, penetration, decay rate, slope order, and slight curvature.</p><span class="source-anchor"><code>EstablishedGeigerNuttallComparison</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Qualified scope</h3><p>The unknown exact potential, reported gamma accompaniment, expected transition-to-gamma association, and explicitly unestablished causal mechanism.</p><span class="source-anchor"><code>QualifiedScope</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared finite-barrier model</h3><p>The reusable two-decay comparison retaining the selected data and qualitative energy-rate trend.</p><span class="source-anchor"><code>finiteBarrierDecayModel</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory/model grounding</h3><p>Explicit theory use, radioactive-family representation, and claim transfer for the shared model.</p><span class="source-anchor"><code>toFiniteBarrierMetastableDecayInterpretation</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Route inventory, countermodels, and formal provenance</h2></div>
+        <p>The source map declares 7 routes and 25 semantic claims. Coverage interprets every atom, recovers each nonempty step's exact <code>ClaimsHold</code> map, and certifies each route under its exact transitive dependency closure. The classical barrier setup and four scope inputs remain independent source roots; a separate audit pins predecessor consumption by damped, radial, comparison, and complete results.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Rectangular penetration</td><td>—</td><td>Attenuated nonzero transmission and energy ordering</td><td><span class="status approximation">physical setup + controlled approximation</span></td></tr>
+          <tr><td>Damped outgoing decay</td><td>Rectangular penetration</td><td>Positive spontaneous-decay constant</td><td><span class="status approximation">quasistationary computation</span></td></tr>
+          <tr><td>Lower radial decay</td><td>Damped decay</td><td>Higher-angular-momentum-to-s-wave preparation, barrier integral, and positive decay for lower selection</td><td><span class="status approximation">controlled radial transfer</span></td></tr>
+          <tr><td>Higher radial decay</td><td>Damped decay</td><td>The same retained preparation branch, barrier integral, and positive decay for higher selection</td><td><span class="status approximation">controlled radial transfer</span></td></tr>
+          <tr><td>Geiger–Nuttall comparison</td><td>Lower and higher radial decays</td><td>Qualified energy-rate evidence</td><td><span class="status interpretation">approximation + interpretation</span></td></tr>
+          <tr><td>Qualified scope</td><td>—</td><td>Unknown potential, gamma accompaniment, expected transition-to-gamma association, and open mechanism</td><td><span class="status open">imported observation + expectation + open obligation</span></td></tr>
+          <tr><td>Complete scoped result</td><td>All six routes</td><td>Full conjunction without status upgrades</td><td><span class="status deduction">paper synthesis</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Rectangular penetration · <code>rectangular_penetration_route_is_semantically_realized</code></summary><div>Independently certifies the classical setup, approximation calculation, printed wave formulas, and source-derived strictly positive, attenuated, same-barrier energy-ordered transmission.</div></details>
+        <details><summary>Damped decay · <code>damped_outgoing_decay_route_is_semantically_realized</code></summary><div>Recovers established penetration and the independent outgoing-state calculation from the checked result-step premise map before certifying decay.</div></details>
+        <details><summary>Lower radial transfer · <code>lower_radial_decay_route_is_semantically_realized</code></summary><div>Recovers the damped result, explicit lower setup, and independent lower calculation from the checked premise map, retaining the radial equation, higher-angular-momentum-to-s-wave branch, and barrier integral.</div></details>
+        <details><summary>Higher radial transfer · <code>higher_radial_decay_route_is_semantically_realized</code></summary><div>Recovers the damped result, explicit higher setup, and independent higher calculation from its checked premise map, retaining the same radial mechanism for that selection.</div></details>
+        <details><summary>Energy-rate comparison · <code>geiger_nuttall_route_is_semantically_realized</code></summary><div>Recovers both radial results and the independent comparison calculation from the checked premise map, then certifies the complete qualified comparison.</div></details>
+        <details><summary>Scope · <code>qualified_scope_route_is_semantically_realized</code></summary><div>Independently certifies unknown potential, gamma accompaniment, expected transition-to-gamma association, and open mechanism, then reconstructs their scope conjunction from the checked premise map.</div></details>
+        <details><summary>Complete result · <code>complete_scoped_result_route_is_semantically_realized</code></summary><div>Recovers all six route outputs from the final checked premise map and certifies the scoped conjunction.</div></details>
+
+        <h3>19 certified physical boundaries</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>A normalized coherent solution with actual occupation revival</td><td>A normalized decay-time law representing that occupation</td><td><code>normalized_coherent_occupation_does_not_supply_a_decay_time_law</code></td></tr>
+          <tr><td>Equal actual wave densities</td><td>Equal probability currents</td><td><code>equal_densities_do_not_determine_probability_current</code></td></tr>
+          <tr><td>A nonzero real standing wave</td><td>Nonzero transmitted current</td><td><code>nonzero_standing_wave_is_not_a_nonzero_transmitted_current</code></td></tr>
+          <tr><td>The actual cosine derivative</td><td>The literal printed cosine derivative term</td><td><code>actual_cosine_derivative_rejects_the_printed_cosine_derivative_term</code></td></tr>
+          <tr><td>Positive outward current with real energy</td><td>Finite-region probability conservation</td><td><code>real_energy_outgoing_chirp_violates_conservation</code></td></tr>
+          <tr><td>Complex-energy damping and conservation</td><td>A narrow-width regime</td><td><code>damped_conservation_does_not_supply_a_narrow_width</code></td></tr>
+          <tr><td>Finite interior probability</td><td>Global integrability of the outgoing density</td><td><code>finite_interior_probability_does_not_globally_normalize_an_outgoing_wave</code></td></tr>
+          <tr><td>Exact matched wave equations and currents</td><td>Transmission equal to the leading exponential squared</td><td><code>exact_rectangular_transmission_is_not_the_leading_exponential</code></td></tr>
+          <tr><td>A computed positive barrier action</td><td>Identification of literal equation (6) with the probability-exponent reading</td><td><code>actual_barrier_action_does_not_identify_the_two_printed_rate_readings</code></td></tr>
+          <tr><td>An actual log-rate derivative</td><td>Base-independent slope</td><td><code>actual_log_rate_slope_depends_on_the_logarithm_base</code></td></tr>
+          <tr><td>A finite centrifugal barrier with stronger suppression</td><td>Exactly zero escape rate</td><td><code>centrifugal_suppression_does_not_make_the_decay_rate_zero</code></td></tr>
+          <tr><td>Strictly ordered sub-barrier energies with different positive barrier widths</td><td>Lower-energy/smaller-transmission ordering</td><td><code>energy_order_without_a_common_width_does_not_order_transmission</code></td></tr>
+          <tr><td>Positive-width forbidden barrier, sub-barrier energy, and positive Planck constant</td><td>The complex-energy decay step</td><td><code>a_classically_forbidden_barrier_does_not_supply_the_complex_energy_step</code></td></tr>
+          <tr><td>Raised partial-wave potential, smaller damping, and positive gamma/transition energies</td><td>An established causal mechanism</td><td><code>an_expected_transition_gamma_association_is_not_an_established_mechanism</code></td></tr>
+          <tr><td>Strict higher-energy/faster-decay trend with a valid log base</td><td>An exact linear logarithmic law</td><td><code>a_qualitative_energy_rate_trend_does_not_supply_an_exact_linear_law</code></td></tr>
+          <tr><td>Ordered energies and individually positive rates</td><td>Faster decay at higher energy</td><td><code>ordered_energies_and_positive_rates_do_not_force_faster_decay</code></td></tr>
+          <tr><td>A positive decay constant</td><td>An exponential survival law</td><td><code>a_positive_decay_constant_does_not_supply_the_survival_law</code></td></tr>
+          <tr><td>A positive decay rate</td><td>The displayed equation-(6) exponential formula</td><td><code>positive_decay_rate_does_not_supply_equation_six_exponential_formula</code></td></tr>
+          <tr><td>Positive equation-(5) rate/prefactor data and a nonnegative exponent</td><td>The displayed equation-(5) simple-barrier formula</td><td><code>named_damped_outgoing_calculation_does_not_supply_equation_five_formula</code></td></tr>
+        </tbody></table>
+
+        <p>The older conditional helpers <code>higher_angular_momentum_damping_does_not_supply_direct_escape</code> and <code>gamma_accompaniment_does_not_supply_transition_causation</code> retain explicit counterassumptions. They are not additional inhabited physical-model boundaries. The new wave and centrifugal controls above test the actual functions and integrals.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>formula_routes_expose_checked_source_formulae</code>, <code>routes_have_exact_predecessor_graph</code>, <code>calculation_contracts_are_independent_hypotheses</code>, <code>radial_setups_are_independent_hypotheses</code>, <code>local_setup_and_scope_inputs_are_independent_hypotheses</code>, <code>result_steps_apply_selected_inputs_and_contracts</code>, and <code>dependent_routes_consume_certified_predecessor_outputs</code> certify graph structure, explicit formula outputs, and the corrected premise boundary. The coverage policy forbids certificate-output replay and legacy route helpers, and requires every route to recover selected <code>ClaimsHold</code> premises. <code>rectangular_result_atom_retains_simple_barrier_wave_formulas</code>, <code>damped_result_atom_retains_simple_barrier_source_formulas</code>, <code>lower_radial_result_atom_retains_equation_six_formula</code>, <code>higher_radial_result_atom_retains_equation_six_formula</code>, and <code>geiger_result_atom_retains_equation_seven_formula</code> keep the printed packages attached to their checked source results; <code>route_semantic_realization_is_exhaustive</code> covers all seven routes. <code>radial_results_retain_prior_s_wave_preparation_steps</code> keeps both radial results attached to their p. 210 calculation steps, while <code>scope_retains_gamma_accompaniment_step</code> keeps the reported accompaniment in the independent scope route; the status theorems preserve controlled approximation in both radial results, approximation and interpretation in the Geiger–Nuttall result, and imported observation, expectation, and open obligation in scope.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>G. Gamow, <em>Zur Quantentheorie des Atomkernes</em>, Zeitschrift für Physik 51 (1928), 204–212. All page, section, figure, and equation locators above are recorded in <code>SourceMap.lean</code>.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (130)</h3>
+            <p class="identifier-run"><code>time_phase_at_zero</code><span aria-hidden="true"> · </span><code>separated_wave_at_zero</code><span aria-hidden="true"> · </span><code>real_energy_time_phase_has_unit_norm</code><span aria-hidden="true"> · </span><code>real_energy_preserves_density</code><span aria-hidden="true"> · </span><code>real_energy_preserves_interior_probability</code><span aria-hidden="true"> · </span><code>real_energy_and_positive_outward_flux_conflict</code><span aria-hidden="true"> · </span><code>complex_energy_time_phase_factors</code><span aria-hidden="true"> · </span><code>complex_energy_gives_amplitude_damping</code><span aria-hidden="true"> · </span><code>complex_energy_gives_density_decay</code><span aria-hidden="true"> · </span><code>complex_energy_gives_interior_probability_decay</code><span aria-hidden="true"> · </span><code>complex_energy_probability_has_decay_derivative</code><span aria-hidden="true"> · </span><code>conservation_identifies_rate_times_interior_probability</code><span aria-hidden="true"> · </span><code>plane_wave_has_derivative</code><span aria-hidden="true"> · </span><code>plane_wave_density</code><span aria-hidden="true"> · </span><code>current_of_phase_derivative</code><span aria-hidden="true"> · </span><code>plane_wave_current</code><span aria-hidden="true"> · </span><code>constant_phase_derivative_solves_allowed_wave_equation</code><span aria-hidden="true"> · </span><code>real_amplitude_has_zero_current</code><span aria-hidden="true"> · </span><code>current_mul_constant</code><span aria-hidden="true"> · </span><code>complex_energy_current_has_full_decay_exponent</code><span aria-hidden="true"> · </span><code>complex_energy_conservation_at_zero_propagates</code><span aria-hidden="true"> · </span><code>equal_densities_do_not_determine_probability_current</code><span aria-hidden="true"> · </span><code>nonzero_standing_wave_is_not_a_nonzero_transmitted_current</code><span aria-hidden="true"> · </span><code>actual_cosine_derivative_rejects_the_printed_cosine_derivative_term</code><span aria-hidden="true"> · </span><code>outgoing_chirp_has_derivative</code><span aria-hidden="true"> · </span><code>outgoing_chirp_has_unit_density</code><span aria-hidden="true"> · </span><code>outgoing_chirp_current</code><span aria-hidden="true"> · </span><code>outgoing_chirp_finite_probability</code><span aria-hidden="true"> · </span><code>real_energy_outgoing_chirp_violates_conservation</code><span aria-hidden="true"> · </span><code>complex_energy_outgoing_chirp_conserves_probability</code><span aria-hidden="true"> · </span><code>damped_conservation_does_not_supply_a_narrow_width</code><span aria-hidden="true"> · </span><code>finite_interior_probability_does_not_globally_normalize_an_outgoing_wave</code><span aria-hidden="true"> · </span><code>rectangular_evanescent_has_derivative</code><span aria-hidden="true"> · </span><code>rectangular_incident_has_derivative</code><span aria-hidden="true"> · </span><code>rectangular_reflected_has_derivative</code><span aria-hidden="true"> · </span><code>rectangular_right_has_derivative</code><span aria-hidden="true"> · </span><code>rectangular_evanescent_solves_forbidden_equation</code><span aria-hidden="true"> · </span><code>rectangular_right_solves_allowed_equation</code><span aria-hidden="true"> · </span><code>exact_rectangular_waves_match</code><span aria-hidden="true"> · </span><code>rectangular_incident_current</code><span aria-hidden="true"> · </span><code>rectangular_reflected_current</code><span aria-hidden="true"> · </span><code>exact_rectangular_transmission_is_inverse_cosh_squared</code><span aria-hidden="true"> · </span><code>exact_rectangular_probabilities_sum_to_one</code><span aria-hidden="true"> · </span><code>exact_rectangular_transmission_is_not_the_leading_exponential</code><span aria-hidden="true"> · </span><code>recurrent_amplitudes_satisfy_the_coupled_schrodinger_equation</code><span aria-hidden="true"> · </span><code>recurrent_interior_probability_is_the_actual_squared_amplitude</code><span aria-hidden="true"> · </span><code>recurrent_amplitudes_have_unit_norm</code><span aria-hidden="true"> · </span><code>the_selected_two_state_solution_has_actual_occupation_revival</code><span aria-hidden="true"> · </span><code>normalized_coherent_occupation_does_not_supply_a_decay_time_law</code><span aria-hidden="true"> · </span><code>probability_coefficient_doubles_amplitude</code><span aria-hidden="true"> · </span><code>literal_equation_six_and_probability_reading_are_distinct</code><span aria-hidden="true"> · </span><code>coulomb_log_rate_is_log_prefactor_minus_action</code><span aria-hidden="true"> · </span><code>coulomb_action_derivative_establishes_log_slope</code><span aria-hidden="true"> · </span><code>coulomb_log_slope_decreases_with_energy</code><span aria-hidden="true"> · </span><code>actual_barrier_action_does_not_identify_the_two_printed_rate_readings</code><span aria-hidden="true"> · </span><code>actual_log_rate_slope_depends_on_the_logarithm_base</code><span aria-hidden="true"> · </span><code>centrifugal_control_has_continuous_integrand</code><span aria-hidden="true"> · </span><code>centrifugal_control_has_finite_integral</code><span aria-hidden="true"> · </span><code>centrifugal_control_raises_potential</code><span aria-hidden="true"> · </span><code>centrifugal_control_increases_actual_barrier_action</code><span aria-hidden="true"> · </span><code>centrifugal_suppression_does_not_make_the_decay_rate_zero</code><span aria-hidden="true"> · </span><code>quadrature_combination_is_the_travelling_left_wave</code><span aria-hidden="true"> · </span><code>travelling_left_wave_has_nonzero_outgoing_current</code><span aria-hidden="true"> · </span><code>complex_energy_relation_derives_damping</code><span aria-hidden="true"> · </span><code>outgoing_boundary_values_determine_actual_flux</code><span aria-hidden="true"> · </span><code>leading_interior_normalization_is_positive</code><span aria-hidden="true"> · </span><code>quasistationary_conservation_determines_rate</code><span aria-hidden="true"> · </span><code>quasistationary_inputs_derive_equation_five</code><span aria-hidden="true"> · </span><code>wave_and_quasistationary_inputs_derive_source_formula</code><span aria-hidden="true"> · </span><code>probability_exponent_is_twice_amplitude_exponent</code><span aria-hidden="true"> · </span><code>region_wave_numbers_identify_both_barrier_exponents</code><span aria-hidden="true"> · </span><code>amplitude_barrier_exponent_is_positive</code><span aria-hidden="true"> · </span><code>transmission_factor_is_strictly_between_zero_and_one</code><span aria-hidden="true"> · </span><code>lower_energy_has_stronger_transmission_suppression</code><span aria-hidden="true"> · </span><code>source_formula_retains_amplitude_to_rate_exponent_doubling</code><span aria-hidden="true"> · </span><code>equation_five_rate_is_prefactor_times_squared_transmission</code><span aria-hidden="true"> · </span><code>energy_order_without_a_common_width_does_not_order_transmission</code><span aria-hidden="true"> · </span><code>source_formula_realizes_memoryless_exponential_survival</code><span aria-hidden="true"> · </span><code>source_formula_distinguishes_amplitude_damping_from_survival_probability</code><span aria-hidden="true"> · </span><code>selected_survival_is_actual_interior_probability_ratio</code><span aria-hidden="true"> · </span><code>source_formula_conserves_actual_interior_probability</code><span aria-hidden="true"> · </span><code>source_formula_rejects_real_energy_with_the_same_outgoing_profile</code><span aria-hidden="true"> · </span><code>positive_angular_momentum_raises_the_actual_radial_potential</code><span aria-hidden="true"> · </span><code>selected_wave_formulas_derive_ordered_finite_barrier_transmission</code><span aria-hidden="true"> · </span><code>finite_barrier_wave_matching_establishes_nonzero_attenuated_penetration</code><span aria-hidden="true"> · </span><code>rectangular_penetration_retains_simple_barrier_wave_formulas</code><span aria-hidden="true"> · </span><code>rectangular_penetration_derives_ordered_finite_barrier_transmission</code><span aria-hidden="true"> · </span><code>outgoing_flux_and_damping_establish_a_positive_decay_constant</code><span aria-hidden="true"> · </span><code>damped_decay_retains_simple_barrier_source_formulas</code><span aria-hidden="true"> · </span><code>damped_outgoing_decay_realizes_memoryless_exponential_survival</code><span aria-hidden="true"> · </span><code>damped_result_exhibits_actual_decay_time_records</code><span aria-hidden="true"> · </span><code>interior_probability_representation_derives_actual_record_conditioning</code><span aria-hidden="true"> · </span><code>literal_radial_result_does_not_identify_the_probability_exponent_reading</code><span aria-hidden="true"> · </span><code>radial_barrier_integral_establishes_alpha_decay</code><span aria-hidden="true"> · </span><code>radial_decay_retains_s_wave_barrier_and_open_potential_scope</code><span aria-hidden="true"> · </span><code>radial_decay_retains_prior_s_wave_preparation_logic</code><span aria-hidden="true"> · </span><code>radial_decay_retains_equation_six_formula</code><span aria-hidden="true"> · </span><code>coulomb_derivative_and_remainders_derive_equation_seven</code><span aria-hidden="true"> · </span><code>equation_seven_with_reference_calibration_establishes_two_endpoint_comparison</code><span aria-hidden="true"> · </span><code>equation_seven_and_calibration_bound_the_actual_log_rate_ratio</code><span aria-hidden="true"> · </span><code>equation_seven_with_a_resolved_margin_derives_faster_decay</code><span aria-hidden="true"> · </span><code>comparable_radial_barriers_establish_the_qualified_geiger_nuttall_result</code><span aria-hidden="true"> · </span><code>geiger_nuttall_result_retains_equation_seven_formula</code><span aria-hidden="true"> · </span><code>geiger_nuttall_result_retains_strict_energy_and_rate_order</code><span aria-hidden="true"> · </span><code>qualified_scope_retains_gamma_accompaniment_and_open_causation</code><span aria-hidden="true"> · </span><code>independent_calculations_establish_complete_gamow_result</code><span aria-hidden="true"> · </span><code>complete_result_retains_strict_energy_and_rate_order</code><span aria-hidden="true"> · </span><code>finite_barrier_decay_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>potential_barrier_setups_realize_shared_selected_comparable_decay_setup</code><span aria-hidden="true"> · </span><code>damped_radial_decay_realizes_memoryless_finite_barrier_decay</code><span aria-hidden="true"> · </span><code>local_geiger_nuttall_result_establishes_shared_finite_barrier_decay</code><span aria-hidden="true"> · </span><code>local_geiger_nuttall_result_realizes_both_mechanistic_decay_explanations</code><span aria-hidden="true"> · </span><code>gamow_source_inputs_make_both_shared_decay_routes_applicable</code><span aria-hidden="true"> · </span><code>gamow_source_inputs_realize_both_mechanistic_decay_explanations</code><span aria-hidden="true"> · </span><code>damped_outgoing_radial_transfers_realize_both_source_mechanistic_decay_explanations</code><span aria-hidden="true"> · </span><code>local_geiger_nuttall_result_exhibits_nonvacuous_shared_decay</code><span aria-hidden="true"> · </span><code>gamow_decay_realizes_physical_probability_branching</code><span aria-hidden="true"> · </span><code>local_geiger_nuttall_result_realizes_both_objective_decay_chances</code><span aria-hidden="true"> · </span><code>shared_decay_establishes_theory_model_grounding</code><span aria-hidden="true"> · </span><code>local_result_establishes_grounded_shared_decay</code><span aria-hidden="true"> · </span><code>grounded_gamow_decay_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>a_positive_decay_constant_does_not_supply_the_survival_law</code><span aria-hidden="true"> · </span><code>higher_angular_momentum_damping_does_not_supply_direct_escape</code><span aria-hidden="true"> · </span><code>gamma_accompaniment_does_not_supply_transition_causation</code><span aria-hidden="true"> · </span><code>a_classically_forbidden_barrier_does_not_supply_the_complex_energy_step</code><span aria-hidden="true"> · </span><code>an_expected_transition_gamma_association_is_not_an_established_mechanism</code><span aria-hidden="true"> · </span><code>a_qualitative_energy_rate_trend_does_not_supply_an_exact_linear_law</code><span aria-hidden="true"> · </span><code>ordered_energies_and_positive_rates_do_not_force_faster_decay</code><span aria-hidden="true"> · </span><code>positive_decay_rate_does_not_supply_equation_six_exponential_formula</code><span aria-hidden="true"> · </span><code>named_damped_outgoing_calculation_does_not_supply_equation_five_formula</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (14)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>rectangular_result_atom_retains_simple_barrier_wave_formulas</code><span aria-hidden="true"> · </span><code>damped_result_atom_retains_simple_barrier_source_formulas</code><span aria-hidden="true"> · </span><code>lower_radial_result_atom_retains_equation_six_formula</code><span aria-hidden="true"> · </span><code>higher_radial_result_atom_retains_equation_six_formula</code><span aria-hidden="true"> · </span><code>geiger_result_atom_retains_equation_seven_formula</code><span aria-hidden="true"> · </span><code>rectangular_penetration_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>damped_outgoing_decay_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>lower_radial_decay_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>higher_radial_decay_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>geiger_nuttall_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>qualified_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_scoped_result_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (15)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>formula_routes_expose_checked_source_formulae</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>calculation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>radial_setups_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>local_setup_and_scope_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>radial_results_retain_controlled_approximation_status</code><span aria-hidden="true"> · </span><code>radial_results_retain_prior_s_wave_preparation_steps</code><span aria-hidden="true"> · </span><code>scope_retains_gamma_accompaniment_step</code><span aria-hidden="true"> · </span><code>geiger_result_retains_approximate_and_interpretive_status</code><span aria-hidden="true"> · </span><code>scope_retains_imported_expectation_and_open_status</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (25)</h3>
+            <p class="identifier-run"><code>classicalBarrierSetup</code><span aria-hidden="true"> · </span><code>rectangularBarrierCalculation</code><span aria-hidden="true"> · </span><code>establishedRectangularPenetration</code><span aria-hidden="true"> · </span><code>simpleBarrierWaveFormula</code><span aria-hidden="true"> · </span><code>orderedFiniteBarrierTransmission</code><span aria-hidden="true"> · </span><code>dampedOutgoingCalculation</code><span aria-hidden="true"> · </span><code>establishedDampedDecay</code><span aria-hidden="true"> · </span><code>simpleBarrierDecayFormula</code><span aria-hidden="true"> · </span><code>lowerRadialSetup</code><span aria-hidden="true"> · </span><code>lowerRadialCalculation</code><span aria-hidden="true"> · </span><code>lowerRadialDecay</code><span aria-hidden="true"> · </span><code>lowerEquationSixFormula</code><span aria-hidden="true"> · </span><code>higherRadialSetup</code><span aria-hidden="true"> · </span><code>higherRadialCalculation</code><span aria-hidden="true"> · </span><code>higherRadialDecay</code><span aria-hidden="true"> · </span><code>higherEquationSixFormula</code><span aria-hidden="true"> · </span><code>geigerNuttallCalculation</code><span aria-hidden="true"> · </span><code>establishedGeigerNuttall</code><span aria-hidden="true"> · </span><code>equationSevenFormula</code><span aria-hidden="true"> · </span><code>unknownExactPotential</code><span aria-hidden="true"> · </span><code>gammaAccompaniment</code><span aria-hidden="true"> · </span><code>expectedTransitionGammaAssociation</code><span aria-hidden="true"> · </span><code>openTransitionGammaMechanism</code><span aria-hidden="true"> · </span><code>qualifiedScope</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (25)</h3>
+            <p class="identifier-run"><code>classicalSetup</code><span aria-hidden="true"> · </span><code>rectangularCalculation</code><span aria-hidden="true"> · </span><code>rectangularResult</code><span aria-hidden="true"> · </span><code>rectangularFormula</code><span aria-hidden="true"> · </span><code>rectangularTransmission</code><span aria-hidden="true"> · </span><code>dampedCalculation</code><span aria-hidden="true"> · </span><code>dampedResult</code><span aria-hidden="true"> · </span><code>dampedFormula</code><span aria-hidden="true"> · </span><code>lowerRadialSetup</code><span aria-hidden="true"> · </span><code>lowerRadialCalculation</code><span aria-hidden="true"> · </span><code>lowerRadialResult</code><span aria-hidden="true"> · </span><code>lowerRadialFormula</code><span aria-hidden="true"> · </span><code>higherRadialSetup</code><span aria-hidden="true"> · </span><code>higherRadialCalculation</code><span aria-hidden="true"> · </span><code>higherRadialResult</code><span aria-hidden="true"> · </span><code>higherRadialFormula</code><span aria-hidden="true"> · </span><code>geigerCalculation</code><span aria-hidden="true"> · </span><code>geigerResult</code><span aria-hidden="true"> · </span><code>geigerFormula</code><span aria-hidden="true"> · </span><code>potentialUnknown</code><span aria-hidden="true"> · </span><code>gammaAccompaniment</code><span aria-hidden="true"> · </span><code>transitionGammaExpectation</code><span aria-hidden="true"> · </span><code>transitionGammaMechanismOpen</code><span aria-hidden="true"> · </span><code>qualifiedScope</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (25)</h3>
+            <p class="identifier-run"><code>stateClassicalBarrier</code><span aria-hidden="true"> · </span><code>calculateRectangularBarrier</code><span aria-hidden="true"> · </span><code>deriveRectangularPenetration</code><span aria-hidden="true"> · </span><code>retainSimpleBarrierWaveFormula</code><span aria-hidden="true"> · </span><code>deriveOrderedFiniteBarrierTransmission</code><span aria-hidden="true"> · </span><code>calculateDampedOutgoingState</code><span aria-hidden="true"> · </span><code>deriveDampedDecay</code><span aria-hidden="true"> · </span><code>retainSimpleBarrierDecayFormula</code><span aria-hidden="true"> · </span><code>stateLowerRadialSetup</code><span aria-hidden="true"> · </span><code>calculateLowerRadialDecay</code><span aria-hidden="true"> · </span><code>deriveLowerRadialDecay</code><span aria-hidden="true"> · </span><code>retainLowerEquationSixFormula</code><span aria-hidden="true"> · </span><code>stateHigherRadialSetup</code><span aria-hidden="true"> · </span><code>calculateHigherRadialDecay</code><span aria-hidden="true"> · </span><code>deriveHigherRadialDecay</code><span aria-hidden="true"> · </span><code>retainHigherEquationSixFormula</code><span aria-hidden="true"> · </span><code>calculateGeigerNuttallRelation</code><span aria-hidden="true"> · </span><code>deriveGeigerNuttallResult</code><span aria-hidden="true"> · </span><code>retainEquationSevenFormula</code><span aria-hidden="true"> · </span><code>retainUnknownPotential</code><span aria-hidden="true"> · </span><code>retainGammaAccompaniment</code><span aria-hidden="true"> · </span><code>retainTransitionGammaExpectation</code><span aria-hidden="true"> · </span><code>retainOpenTransitionGammaMechanism</code><span aria-hidden="true"> · </span><code>assembleQualifiedScope</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (7)</h3>
+            <p class="identifier-run"><code>rectangularPenetration</code><span aria-hidden="true"> · </span><code>dampedOutgoingDecay</code><span aria-hidden="true"> · </span><code>lowerRadialDecay</code><span aria-hidden="true"> · </span><code>higherRadialDecay</code><span aria-hidden="true"> · </span><code>geigerNuttallComparison</code><span aria-hidden="true"> · </span><code>qualifiedScope</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (6)</h3>
+            <p class="identifier-run"><code>classicalObstructionAndBarrierMatching</code><span aria-hidden="true"> · </span><code>quasistationaryOutgoingFlux</code><span aria-hidden="true"> · </span><code>radialBarrierTransfer</code><span aria-hidden="true"> · </span><code>energyRateComparison</code><span aria-hidden="true"> · </span><code>approximationAndExpectationScope</code><span aria-hidden="true"> · </span><code>completePaperAssessment</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="rectangularPenetration">
+        <h3 data-route-field="identifier"><code>rectangularPenetration</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>classicalObstructionAndBarrierMatching</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateClassicalBarrier</code>, <code>calculateRectangularBarrier</code>, <code>deriveRectangularPenetration</code>, <code>retainSimpleBarrierWaveFormula</code>, <code>deriveOrderedFiniteBarrierTransmission</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>classicalSetup</code>, <code>rectangularCalculation</code>, <code>rectangularResult</code>, <code>rectangularFormula</code>, <code>rectangularTransmission</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="dampedOutgoingDecay">
+        <h3 data-route-field="identifier"><code>dampedOutgoingDecay</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>quasistationaryOutgoingFlux</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>rectangularPenetration</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateDampedOutgoingState</code>, <code>deriveDampedDecay</code>, <code>retainSimpleBarrierDecayFormula</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>dampedCalculation</code>, <code>dampedResult</code>, <code>dampedFormula</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="lowerRadialDecay">
+        <h3 data-route-field="identifier"><code>lowerRadialDecay</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>radialBarrierTransfer</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>dampedOutgoingDecay</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateLowerRadialSetup</code>, <code>calculateLowerRadialDecay</code>, <code>deriveLowerRadialDecay</code>, <code>retainLowerEquationSixFormula</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>lowerRadialSetup</code>, <code>lowerRadialCalculation</code>, <code>lowerRadialResult</code>, <code>lowerRadialFormula</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="higherRadialDecay">
+        <h3 data-route-field="identifier"><code>higherRadialDecay</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>radialBarrierTransfer</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>dampedOutgoingDecay</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateHigherRadialSetup</code>, <code>calculateHigherRadialDecay</code>, <code>deriveHigherRadialDecay</code>, <code>retainHigherEquationSixFormula</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>higherRadialSetup</code>, <code>higherRadialCalculation</code>, <code>higherRadialResult</code>, <code>higherRadialFormula</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="geigerNuttallComparison">
+        <h3 data-route-field="identifier"><code>geigerNuttallComparison</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>energyRateComparison</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>lowerRadialDecay</code>, <code>higherRadialDecay</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateGeigerNuttallRelation</code>, <code>deriveGeigerNuttallResult</code>, <code>retainEquationSevenFormula</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>geigerCalculation</code>, <code>geigerResult</code>, <code>geigerFormula</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="qualifiedScope">
+        <h3 data-route-field="identifier"><code>qualifiedScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>approximationAndExpectationScope</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>retainUnknownPotential</code>, <code>retainGammaAccompaniment</code>, <code>retainTransitionGammaExpectation</code>, <code>retainOpenTransitionGammaMechanism</code>, <code>assembleQualifiedScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>potentialUnknown</code>, <code>gammaAccompaniment</code>, <code>transitionGammaExpectation</code>, <code>transitionGammaMechanismOpen</code>, <code>qualifiedScope</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeScopedResult">
+        <h3 data-route-field="identifier"><code>completeScopedResult</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>rectangularPenetration</code>, <code>dampedOutgoingDecay</code>, <code>lowerRadialDecay</code>, <code>higherRadialDecay</code>, <code>geigerNuttallComparison</code>, <code>qualifiedScope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving the separate rectangular, complex-energy, radial, comparison, scope, shared-semantics, and grounding steps; value-level equation-(1)/(2)/(3)/(5)/(6)/(7) content plus the post-equation-(4) amplitude factor; exact premise recovery and transitive predecessor audits; the controlled approximations; the empirical interpretation; and the unresolved transition-to-gamma mechanism.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Gamow1928.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Gamow1928/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Gamow1928/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-obstruction","label":"Setup: classical obstruction","terms":["classical obstruction","classically forbidden escape interval","finite nuclear barrier","neutral-alpha escape"]},
+      {"target":"concept-rectangular","label":"Model: rectangular penetration","terms":["rectangular penetration","rectangular-barrier model","nonzero attenuated transmission","boundary matching","equation (1)","equation (3)","tunneling factor"]},
+      {"target":"concept-quasistationary","label":"Calculation: quasistationary decay","terms":["quasistationary damping","damped quasistationary amplitude","complex energy","outgoing-wave calculation","equation (5)","lambda"]},
+      {"target":"concept-radial","label":"Approximation: radial transfer","terms":["radial barrier transfer","radial nuclear problem","barrier-integral approximation"]},
+      {"target":"concept-selections","label":"Comparison: two selections","terms":["two decay selections","lower-energy family member","higher-energy family member"]},
+      {"target":"concept-swave","label":"Channel: s-wave","terms":["s-wave selection","selected s-wave","angular momentum","prior transition","smaller damping"]},
+      {"target":"concept-geiger","label":"Evidence: Geiger–Nuttall","terms":["qualified Geiger–Nuttall comparison","Geiger–Nuttall comparison","approximate log-linear law","slight curvature"]},
+      {"target":"concept-scope","label":"Scope: expectation and open mechanism","terms":["qualified scope","gamma accompaniment","transition-to-gamma association","unknown exact potential","causal mechanism"]},
+      {"target":"concept-shared","label":"Framework: finite-barrier decay","terms":["shared finite-barrier model","finite-barrier metastable-decay model","qualitative energy-rate trend"]},
+      {"target":"concept-grounding","label":"Grounding: theory and world","terms":["theory/model grounding","radioactive nuclear family","claim transfer"]},
+      {"target":"eq-potential","label":"Equation 1: potential barrier","terms":["short-range attractive interior","Coulomb-repulsive exterior","below the barrier"]},
+      {"target":"eq-rectangular","label":"Equation 2: wave matching","terms":["oscillatory wave","exponential wave","transmitted amplitude","Schrodinger equation","k prime","C squared"]},
+      {"target":"eq-damping","label":"Equation 3: decay constant","terms":["probability-current conservation","positive decay constant","spontaneous alpha emission","complex energy","damping factor","equation (5)"]},
+      {"target":"eq-radial","label":"Equation 4: radial decay","terms":["positive escape probability","interior/exterior coupling","barrier-derived positive decay rate"]},
+      {"target":"eq-ordering","label":"Equation 5: energy ordering","terms":["greater barrier penetration","faster decay rate","comparable nuclear potential profiles"]},
+      {"target":"eq-geiger","label":"Equation 6: approximate law","terms":["logarithm of decay rate","slope order","predicted slight curvature"]},
+      {"target":"eq-scope","label":"Equation 7: qualified scope","terms":["expected transition-to-gamma association","unestablished causal mechanism"]},
+      {"target":"eq-grounding","label":"Equation 8: grounded comparison","terms":["theory use","world representation","every shared claim"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

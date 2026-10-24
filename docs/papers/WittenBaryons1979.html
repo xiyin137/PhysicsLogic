@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Witten's 1979 large-N baryon paper.">
+  <title>Baryons in the 1/N Expansion — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 172</span></div>
+      <p class="kicker">Formal reconstruction · reviewed planar counting, confinement-dependent meson physics, diagnostic phenomenology, baryon combinatorics, the controlled heavy-quark Hartree limit, scattering and collective motion, exponential production suppression, a relativistic bilocal saddle, and a carefully limited monopole analogy</p>
+      <h1>Baryons in the 1/N Expansion</h1>
+      <p class="subtitle">Why weak pair forces build an order-N baryon, why its leading dynamics becomes mean-field, and why that structure resembles—but does not identify it with—a weak-coupling soliton</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> E. Witten</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.WittenBaryons1979</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">At fixed rescaled coupling, reviewed double-line counting suppresses a nonplanar diagram by two powers of the rank and an additional internal quark loop by one, selecting planar diagrams with the minimum number of quark loops. Assuming confinement persists, the imported meson analysis gives single-meson poles, free stable mesons at infinite rank, decay amplitudes of order N<sup>−1/2</sup>, scattering amplitudes of order N<sup>−1</sup>, exact Zweig suppression, and meson–glue decoupling. An SU(N) baryon contains N quarks: each pair force is order 1/N, but order N² pairs produce order-N mass while size and shape have smooth order-one limits. In the very-heavy-quark regime, color antisymmetry leaves a symmetric spatial-spin state; a supplied variational calculation makes a product wavefunction exact at leading order, yields static and time-dependent Hartree equations, and organizes corrections in 1/N. The Hartree result supports smooth baryon scattering and conditional collective quantization. Pair production and fixed-velocity form factors are exponentially suppressed, although threshold annihilation is not forbidden. For light quarks, a two-dimensional bilocal-field construction gives an effective action with an overall factor N, so stationary phase is exact and fluctuations expand in 1/√N; the formalization explicitly retains that no four-dimensional Hartree equation is known. Finally, inverse-coupling mass scaling and rank-independent saddle equations establish a structural analogy with monopoles, never physical identity.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">10 routes · 31 semantic claims · 31 sourced steps · 4 independent roots · 1 imported planar review · 1 confinement-dependent meson review · 1 qualitative phenomenological assessment · 1 baryon-combinatoric derivation with a retained value formula · 1 controlled heavy-quark mean-field limit with a retained static equation · 2 Hartree-dependent dynamics routes · 1 independent production route · 1 independent relativistic saddle-point route · 1 interpretive monopole analogy · 1 shared planar-diagram realization and grounding · 11 independent fidelity boundaries · 3 inherited-status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The large-rank expansion does two logically different jobs. Its reviewed meson sector follows from double-line counting plus an explicit confinement input. Its baryon sector begins anew: an antisymmetric color singlet requires N quarks, and the multiplicity of weak pair forces creates order-N energy rather than a weakly interacting object.</p>
+        <p>For very heavy quarks, the combination of a symmetric spatial-spin state, an order-one total potential per quark, and negligible mean-field fluctuations makes a product ansatz exact at leading order. The supplied variation produces Hartree dynamics and systematic inverse-rank corrections. Separate calculations then control scattering, collective excitations, and production suppression; none follows merely from the mass scaling.</p>
+        <p>The light-quark extension is a separate stationary-phase argument, explicitly realized in two dimensions through a bilocal auxiliary field. Its source route begins from its own many-body-force and bilocal-field setup, establishes a relativistic Hartree route while preserving the absence of an explicit four-dimensional equation, and only later joins the baryon branch in the closing monopole comparison. That comparison is therefore structural: inverse effective coupling controls the mass while the leading saddle equations lose that coupling, but the baryon is not declared to be a monopole.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every premise, equation, dependency, and qualifier below comes only from <code>WittenBaryons1979.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Diagram evaluation, confinement, variational dynamics, stationary phase, periodic-orbit quantization, and phenomenological judgments remain exactly the explicit inputs or qualified conclusions encoded there. Implication-shaped calculation contracts are supplied independently; the result steps are the places where certified inputs are applied to them.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#planar-mesons">2 · Planar review</a>
+      <a href="#phenomenology">3 · Diagnostic evidence</a>
+      <a href="#baryon-counting">4 · Baryon counting</a>
+      <a href="#hartree">5 · Hartree limit</a>
+      <a href="#dynamics">6 · Scattering and levels</a>
+      <a href="#production">7 · Production</a>
+      <a href="#light-quarks">8 · Relativistic saddle</a>
+      <a href="#analogy">9 · Monopole analogy</a>
+      <a href="#shared-semantics">10 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Ten routes grow from four independent logical roots</h2></div>
+        <p class="lead dropcap">The route graph prevents a tempting collapse. The planar review, baryon combinatorics, production argument, and light-quark stationary-phase argument have independent starting points. Hartree dynamics depends on baryon counting; the analogy joins the meson, baryon, and relativistic-saddle branches. Qualitative agreement never becomes quantitative control.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node primary"><strong>Planar review</strong><span>double-line selection</span></div><div class="route-line"></div><div class="route-node mode"><strong>Meson picture</strong><span>plus confinement</span></div><div class="route-line"></div><div class="route-node entropy"><strong>Phenomenology</strong><span>diagnostic only</span></div></div>
+            <div class="route-branch"><div class="route-node primary"><strong>Baryon counting</strong><span>N quarks and N² pairs</span></div><div class="route-line"></div><div class="route-node mode"><strong>Heavy-quark Hartree</strong><span>controlled leading dynamics</span></div><div class="route-line"></div><div class="route-node entropy"><strong>Scattering and excitations</strong><span>dependent consequences</span></div></div>
+          </div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node primary"><strong>Production</strong><span>independent exponential suppression</span></div></div>
+            <div class="route-branch"><div class="route-node primary"><strong>Light-quark saddle</strong><span>independent bilocal stationary phase</span></div></div>
+          </div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node conclusion"><strong>Monopole analogy</strong><span>mesons + baryons + relativistic saddle; analogy ≠ identity</span></div></div>
+          </div>
+          <figcaption id="route-caption">Figure 1. The source map declares ten routes. Arrows represent certified dependencies; production and the light-quark saddle are independent roots, and the final analogy joins three earlier branches without changing their epistemic status.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Input or conclusion</th><th>Status</th><th>Boundary retained by Lean</th></tr></thead><tbody>
+          <tr><td>Planar and meson material</td><td><span class="status principle">imported review</span></td><td>Color counting and meson calculations are supplied results; confinement is a separate premise.</td></tr>
+          <tr><td>Qualitative hadron comparison</td><td><span class="status interpretation">interpretive diagnostic</span></td><td>Plausibility does not supply coefficients, a summed planar series, or finite-rank control.</td></tr>
+          <tr><td>Baryon rank counting</td><td><span class="status paper-derivation">paper derivation</span></td><td>Weak pair strength must be combined with the number of pairs.</td></tr>
+          <tr><td>Heavy-quark Hartree setup</td><td><span class="status approximation">controlled approximation</span></td><td>Very heavy quarks, a nonrelativistic Hamiltonian, and negligible fluctuations remain premises.</td></tr>
+          <tr><td>Collective excitations</td><td><span class="status approximation">conditional quantization</span></td><td>Energy levels require periodic solutions and an action-quantization condition.</td></tr>
+          <tr><td>Light-quark stationary phase</td><td><span class="status approximation">controlled two-dimensional saddle</span></td><td>No explicit four-dimensional Hartree equation is asserted.</td></tr>
+          <tr><td>Baryon–monopole comparison</td><td><span class="status interpretation">structural interpretation</span></td><td>Similarity of scaling roles does not establish physical identity.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="planar-mesons">
+        <div class="section-head"><span class="section-number">02</span><h2>Double-line counting selects planar diagrams; confinement turns that selection into a meson picture</h2></div>
+        <p class="lead">The reviewed setup fixes the rescaled coupling by assigning each vertex a factor proportional to 1/√N, represents gluons by two color lines, and counts each closed color loop with a compensating factor of N.</p>
+
+        <div class="equation-card" id="eq-planar"><div class="equation-label">Reviewed selection rule</div><div class="equation">nonplanar handle ⇒ N<sup>−2</sup>, &nbsp;&nbsp; extra internal quark loop ⇒ N<sup>−1</sup><br>planar + minimum quark loops ⇒ leading at large N</div><div class="equation-note">Equation 1. This is the exact suppression hierarchy named by the Lean predicates; the detailed diagram evaluation remains an imported calculation.</div></div>
+
+        <p>The theorem combines a <a href="#concept-planar">double-line setup</a>, an explicit counting calculation, and facts that the selected diagrams are respectively nonplanar, internally quark-looped, planar, and minimal-boundary. Fixed coupling alone is formally shown not to provide this counting.</p>
+
+        <p>To pass from diagrams to particles, the route adds the independent premise that confinement persists at large rank. A cut leading current diagram then contains a single color singlet, and the supplied meson calculation yields the hierarchy</p>
+
+        <div class="equation-card" id="eq-mesons"><div class="equation-label">Infinite-rank meson sector</div><div class="equation">⟨0|J|M⟩ = O(√N), &nbsp; A<sub>decay</sub> = O(N<sup>−1/2</sup>), &nbsp; A<sub>scatter</sub> = O(N<sup>−1</sup>)</div><div class="equation-note">Equation 2. Meson masses have smooth limits; mesons and glue states are free, stable, noninteracting, and mutually decoupled at infinite rank. The encoded result also includes hadron-tree amplitudes and exact Zweig suppression.</div></div>
+
+        <div class="callout warning"><h3>Confinement is not produced by planarity</h3><p>The formal countermodel <code>planarity_without_confinement_does_not_supply_single_mesons</code> blocks that shortcut. The reviewed meson route depends on both the planar certificate and a separate confinement input.</p></div>
+      </section>
+
+      <section id="phenomenology">
+        <div class="section-head"><span class="section-number">03</span><h2>Phenomenology tests plausibility without manufacturing quantitative control</h2></div>
+        <p class="lead">Suppressed quark seas, Zweig’s rule, resonant decays, and Regge-like qualitative features are compared with the large-rank picture. Their agreement is evidence for usefulness at finite rank, not an error estimate.</p>
+
+        <div class="equation-card" id="eq-phenomenology"><div class="equation-label">Diagnostic inference</div><div class="equation">meson picture + observed features + qualitative match<br>⇒ finite-rank approximation plausible<br>∧ planar coefficients unknown ∧ no quantitative finite-rank control</div><div class="equation-note">Equation 3. The negative clauses are part of the conclusion, not editorial caveats added by this edition.</div></div>
+
+        <p>The route is interpretive at every evidential step. The countermodel <code>qualitative_large_rank_success_does_not_supply_finite_rank_control</code> makes the logical boundary explicit.</p>
+      </section>
+
+      <section id="baryon-counting">
+        <div class="section-head"><span class="section-number">04</span><h2>An N-quark color singlet converts weak pair forces into order-N mass</h2></div>
+        <p class="lead">Complete color antisymmetry requires one quark of each color. The one-body contribution is already order N. Pair forces are individually weak, but the number of pairs is order N².</p>
+
+        <div class="equation-card" id="eq-baryon-counting"><div class="equation-label">Baryon combinatorics</div><div class="equation">n<sub>q</sub> = N, &nbsp; n<sub>pairs, exact</sub> = N(N−1)/2, &nbsp; n<sub>pairs, leading</sub> = N²/2<br>V<sub>pair</sub> = V/N, &nbsp; M<sub>B</sub> = NM + NT + (N²/2)(V/N) = N(M + T + V/2)<br>M<sub>B</sub> = O(N), &nbsp; R<sub>B</sub> = O(1), &nbsp; shape → smooth large-N limit</div><div class="equation-note">Equation 4. <code>PrintedLeadingBaryonMassBalanceFormulaAt</code> retains equation (11) as a value-level leading balance while keeping the exact finite pair count separate; <code>baryon_counting_calculation_retains_printed_leading_mass_balance</code> extracts it from the checked route.</div></div>
+
+        <p>This route is independent of the meson review. Its conclusion supplies the base certificate used by the heavy-quark Hartree route and later supplies the mass-scaling premise of the monopole analogy. The countermodel <code>weak_pair_force_does_not_make_total_baryon_interaction_weak</code> records the essential combinatorial lesson.</p>
+      </section>
+
+      <section id="hartree">
+        <div class="section-head"><span class="section-number">05</span><h2>In the very-heavy-quark regime, the product ansatz becomes exact at leading order</h2></div>
+        <p class="lead">Color antisymmetry makes the residual spatial-spin state symmetric. Although each pair force is order 1/N, every quark sees an order-one total potential. With mean-field fluctuations negligible, a symmetric product wavefunction is the controlled leading ansatz.</p>
+
+        <div class="equation-card" id="eq-hartree"><div class="equation-label">Heavy-quark mean field</div><div class="equation">Ψ(x<sub>1</sub>, …, x<sub>N</sub>) = ∏<sub>i=1</sub><sup>N</sup> φ(x<sub>i</sub>), &nbsp; ∫|φ|² = 1<br>−(1/2M)∇²φ(x) − g²φ(x)∫dy |φ(y)|²/|x−y| = εφ(x)<br>Ψ<sub>product</sub> exact at leading N, with systematic 1/N corrections</div><div class="equation-note">Equation 5. <code>PrintedStaticHeavyQuarkHartreeFormulaAt</code> retains the product ansatz and static equation (17) as explicit values. The variational derivation, time-dependent equation, and leading exactness remain supplied paper-local physics; <code>heavy_quark_calculation_retains_printed_static_hartree_formula</code> prevents a bare Hartree label from standing in for the formula.</div></div>
+
+        <p>The status audit <code>hartree_limit_retains_controlled_approximation</code> ensures that later use of the Hartree result does not erase its regime assumptions. Likewise, order-N mass alone cannot imply exact mean field: <code>order_rank_mass_does_not_by_itself_supply_hartree_exactness</code>.</p>
+      </section>
+
+      <section id="dynamics">
+        <div class="section-head"><span class="section-number">06</span><h2>Relative energy scaling controls scattering; periodic Hartree motion only conditionally controls levels</h2></div>
+        <p class="lead">Baryon–baryon and baryon–antibaryon interactions are order N, but so is baryon kinetic energy. Their ratio therefore has a smooth, nontrivial limit rather than vanishing or diverging.</p>
+
+        <div class="equation-card" id="eq-scattering"><div class="equation-label">Scattering hierarchy</div><div class="equation">V<sub>BB</sub>, V<sub>B B̄</sub>, T<sub>B</sub> = O(N) ⇒ smooth nontrivial baryon scattering<br>V<sub>MB</sub> = O(1) ⇒ baryon fixed at leading order; meson obeys a linear background-field equation</div><div class="equation-note">Equation 6. These are supplied scattering-calculation outputs applied to the certified Hartree state.</div></div>
+
+        <p>Excitations split into one-body promotions and collective motion of a finite fraction of the quarks. The collective statement is implication-shaped, not an unconditional spectrum theorem:</p>
+
+        <div class="equation-card" id="eq-excitations"><div class="equation-label">Conditional collective quantization</div><div class="equation">periodic Hartree orbit + quantized action per period ⇒ energy eigenstate<br>nuclear bound Hartree solution ⇒ periodic orbit<br>baryonium bound Hartree solution ⇒ width → 0 as N → ∞</div><div class="equation-note">Equation 7. Existence of the required bound periodic solutions remains antecedent data.</div></div>
+      </section>
+
+      <section id="production">
+        <div class="section-head"><span class="section-number">07</span><h2>Creating N pairs suppresses fixed-velocity production, but not every crossed limit</h2></div>
+        <p class="lead">The independent production route assumes that baryon–antibaryon creation requires order-N quark pairs and that every additional pair carries a probability strictly below one. Repeating that factor N times produces exponential suppression.</p>
+
+        <div class="equation-card" id="eq-production"><div class="equation-label">Production and form-factor limits</div><div class="equation">p<sub>pair</sub> &lt; 1, N required pairs ⇒ σ<sub>production</sub> ∼ exp(−cN)<br>fixed momentum transfer ⇒ form factor O(N)<br>fixed velocity transfer + spectator overlap &lt; 1 ⇒ exponential suppression</div><div class="equation-note">Equation 8. Crossed processes inherit the suppression, while annihilation near threshold is explicitly not forbidden.</div></div>
+
+        <p>Two countermodels prevent overreach. <code>smooth_scattering_does_not_imply_pair_production_is_unsuppressed</code> separates elastic dynamics from creation, and <code>fixed_momentum_and_fixed_velocity_limits_are_not_interchangeable</code> keeps the two large-rank limits distinct.</p>
+      </section>
+
+      <section id="light-quarks">
+        <div class="section-head"><span class="section-number">08</span><h2>A bilocal auxiliary field turns the light-quark problem into a relativistic large-N saddle</h2></div>
+        <p class="lead">Many-body forces do not disappear: their inverse-rank suppression is compensated by the number of quark tuples, so they renormalize the mean field. The explicit construction then specializes to two dimensions, eliminates the gauge field, and introduces a bilocal auxiliary field. In the source graph this setup is independent of the earlier baryon-counting certificate; only the later analogy consumes both branches.</p>
+
+        <div class="equation-card" id="eq-stationary-phase"><div class="equation-label">Relativistic stationary phase</div><div class="equation">integrate out N quark fields ⇒ S<sub>eff</sub>[σ] = N S̄[σ]<br>N → ∞ ⇒ stationary phase exact, &nbsp; δσ = O(N<sup>−1/2</sup>)</div><div class="equation-note">Equation 9. The supplied calculation also recovers the nonrelativistic Hartree limit and a meson equation linearized about the baryon saddle.</div></div>
+
+        <div class="callout warning"><h3>The four-dimensional equation remains absent</h3><p>The result includes the proposition that an explicit four-dimensional Hartree equation is not known. The route establishes a relativistic Hartree description and a controlled two-dimensional realization; it does not silently upgrade that realization into a solved four-dimensional construction.</p></div>
+      </section>
+
+      <section id="analogy">
+        <div class="section-head"><span class="section-number">09</span><h2>The baryon plays the scaling role of a monopole without becoming one</h2></div>
+        <p class="lead">The meson coupling is order 1/N. Because the baryon mass is order N, it is inverse in that effective coupling, while its leading equations are rank-independent. Weak-coupling monopoles share the pattern: inverse-coupling mass and coupling-independent classical equations.</p>
+
+        <div class="equation-card" id="eq-analogy"><div class="equation-label">Structural comparison</div><div class="equation">g<sub>meson</sub> ∼ 1/N, &nbsp; M<sub>B</sub> ∼ N ∼ 1/g<sub>meson</sub>, &nbsp; EOM<sub>B</sub> independent of N at leading order<br>M<sub>monopole</sub> ∼ 1/g<sub>weak</sub>, &nbsp; EOM<sub>monopole</sub> independent of g<sub>weak</sub><br>⇒ structural analogy ∧ not physical identity</div><div class="equation-note">Equation 10. The final conjunct is supplied explicitly; it is not inferred merely because identity was unproved.</div></div>
+
+        <p>The theorem <code>baryons_are_monopole_analogues_not_identical_monopoles</code> is interpretive, and <code>monopole_conclusion_retains_interpretive_status</code> audits that classification. The countermodel <code>structural_analogy_does_not_establish_physical_identity</code> states the general logical barrier.</p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">10</span><h2>The reviewed planar branch is realized in the shared diagram framework and grounded in the selected meson sector</h2></div>
+        <p class="lead">The paper-local diagram predicates are mapped into the repository’s shared planar-diagram context without weakening or adding physical content. Separate bridge theorems realize the double-line setup, suppression calculation, minimal-boundary setup, and leading-selection calculation.</p>
+
+        <div class="equation-card" id="eq-shared"><div class="equation-label">Shared planar realization</div><div class="equation">paper-local double-line setup + supplied counting + planar minimal boundary<br>⇒ established shared planar large-rank selection</div><div class="equation-note">Equation 11. <code>witten_review_route_realizes_shared_planar_selection</code> composes the four paper-to-framework bridges.</div></div>
+        <p>The source-facing adapter begins before that output-led selection. <code>witten_source_inputs_make_shared_planar_route_applicable</code> constructs the raw shared route from the reviewed setup, counting calculation, fixed trajectory, Fig. 9 witness, Figs. 16-17 witness, and selected planar minimum-boundary candidate. <code>witten_source_inputs_realize_structural_planar_selection_explanation</code> explains only the scoped suppression-and-leading phenomenon. <code>WittenPlanarSelectionDerivation.reviewedLargeNCountingAndPlanarDominance</code> is checked by <code>wittenPlanarSelectionDerivationObtains</code>; <code>witten_planar_source_derivation_makes_shared_route_applicable</code> reconstructs the route from that typed provenance, and <code>witten_source_inputs_realize_source_structural_planar_selection_explanation</code> preserves it without importing confinement or identifying it with ’t Hooft’s index-surface derivation. The separate <code>witten_review_route_realizes_shared_large_rank_organization</code> projection still requires a varying rank family and explicit planarity classification.</p>
+
+        <p>The interpretation then names one theory, <code>reviewedLargeNQCD</code>, and one world, <code>selectedMesonSector</code>. The grounding theorems establish that the model represents both, and the final transfer theorem carries every shared planar claim into theory entailment and world truth.</p>
+
+        <div class="equation-card" id="eq-grounding"><div class="equation-label">Theory–world transfer</div><div class="equation">established selection + model grounding<br>⇒ for every shared planar claim: theory entails it ∧ it is true in the selected meson world</div><div class="equation-note">Equation 12. Grounding is assessment-specific; it is not a global axiom about all gauge theories or sectors.</div></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Linked terms in the article return here for their paper-local meaning.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-planar" data-concept-definition><h3>Reviewed planar selection</h3><p>The fixed-rescaled-coupling double-line result that suppresses handles and extra quark boundaries and selects planar minimal-boundary diagrams.</p><span class="source-anchor"><code>ReviewedPlanarResult</code></span></article>
+          <article class="concept-entry" id="concept-mesons" data-concept-definition><h3>Reviewed meson picture</h3><p>The confinement-dependent infinite-rank claims about poles, free stable mesons, amplitude scaling, Zweig suppression, and glue decoupling.</p><span class="source-anchor"><code>MesonLargeRankResult</code></span></article>
+          <article class="concept-entry" id="concept-phenomenology" data-concept-definition><h3>Diagnostic phenomenology</h3><p>Qualitative agreement supporting finite-rank plausibility while retaining unknown coefficients and absent quantitative control.</p><span class="source-anchor"><code>PhenomenologyResult</code></span></article>
+          <article class="concept-entry" id="concept-baryon-counting" data-concept-definition><h3>Baryon rank counting</h3><p>The combination of N quarks, order-1/N pair forces, and order-N² pair multiplicity that yields order-N mass and order-one size.</p><span class="source-anchor"><code>BaryonCountingResult</code></span></article>
+          <article class="concept-entry" id="concept-hartree" data-concept-definition><h3>Heavy-quark Hartree limit</h3><p>The controlled very-heavy-quark product-state description, exact at leading rank with systematic inverse-rank corrections.</p><span class="source-anchor"><code>HeavyQuarkHartreeResult</code></span></article>
+          <article class="concept-entry" id="concept-scattering" data-concept-definition><h3>Baryon scattering</h3><p>The smooth nontrivial limit from interaction and kinetic energies of the same rank order, plus linear meson motion in a fixed baryon background.</p><span class="source-anchor"><code>BaryonScatteringResult</code></span></article>
+          <article class="concept-entry" id="concept-excitations" data-concept-definition><h3>Collective excitations</h3><p>One-body promotions and conditional periodic-Hartree quantization, with bound-solution antecedents preserved.</p><span class="source-anchor"><code>ExcitationResult</code></span></article>
+          <article class="concept-entry" id="concept-production" data-concept-definition><h3>Exponential production suppression</h3><p>The independent repeated-pair or spectator-overlap argument, distinct from threshold annihilation and fixed-momentum behavior.</p><span class="source-anchor"><code>ProductionResult</code></span></article>
+          <article class="concept-entry" id="concept-light" data-concept-definition><h3>Relativistic Hartree saddle</h3><p>The two-dimensional bilocal-field stationary phase with an overall rank factor and inverse-square-root-rank fluctuations.</p><span class="source-anchor"><code>RelativisticHartreeResult</code></span></article>
+          <article class="concept-entry" id="concept-analogy" data-concept-definition><h3>Monopole analogy</h3><p>A comparison of inverse-coupling masses and coupling-independent leading equations, conjoined with explicit nonidentity.</p><span class="source-anchor"><code>AnalogyResult</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared planar framework</h3><p>The reusable diagram-selection context realized exactly by the paper’s reviewed double-line route.</p><span class="source-anchor"><code>toPlanarDiagramExpansionContext</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory–world grounding</h3><p>The interpretation that connects the selected planar model to reviewed large-N QCD and its meson sector.</p><span class="source-anchor"><code>toPlanarDiagramInterpretation</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route, claim, step, theorem, and status inventory</h2></div>
+        <p>The source map declares ten routes, thirty-one claims, and thirty-one sourced steps. Coverage interprets every atom, certifies each independent or dependent route from explicit inputs, and proves exhaustive realization.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Dependencies and output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td><code>reviewedPlanarCounting</code></td><td>Independent → planar result</td><td><code>reviewedDiagramSelection</code></td></tr>
+          <tr><td><code>reviewedMesonPicture</code></td><td>Planar counting → meson result</td><td><code>confinementAndPlanarity</code></td></tr>
+          <tr><td><code>phenomenologicalAssessment</code></td><td>Meson picture → diagnostic result</td><td><code>diagnosticEvidence</code></td></tr>
+          <tr><td><code>baryonRankCounting</code></td><td>Independent → baryon scaling</td><td><code>baryonCombinatorics</code></td></tr>
+          <tr><td><code>heavyQuarkHartree</code></td><td>Baryon counting → heavy Hartree result</td><td><code>controlledMeanFieldLimit</code></td></tr>
+          <tr><td><code>baryonScattering</code></td><td>Heavy Hartree → scattering result</td><td><code>relativeEnergyScaling</code></td></tr>
+          <tr><td><code>excitedBaryons</code></td><td>Heavy Hartree → excitation result</td><td><code>conditionalCollectiveQuantization</code></td></tr>
+          <tr><td><code>exponentiallySuppressedProduction</code></td><td>Independent → production result</td><td><code>nonperturbativeSuppression</code></td></tr>
+          <tr><td><code>lightQuarkStationaryPhase</code></td><td>Independent → relativistic Hartree result</td><td><code>relativisticSaddlePoint</code></td></tr>
+          <tr><td><code>monopoleAnalogy</code></td><td>Mesons + baryons + light-quark saddle → analogy</td><td><code>structuralInterpretation</code></td></tr>
+        </tbody></table>
+
+        <h3>All thirty-one claims, atoms, and sourced steps</h3>
+        <table><thead><tr><th>Route</th><th>Claim id / atom</th><th>Sourced steps</th></tr></thead><tbody>
+          <tr><td>Planar</td><td><code>planarSetup</code>, <code>planarSelectionInputs</code>, <code>planarCalculation</code>, <code>planarResult</code></td><td><code>statePlanarSetup</code>, <code>statePlanarSelectionInputs</code>, <code>supplyPlanarCalculation</code>, <code>derivePlanarResult</code></td></tr>
+          <tr><td>Mesons</td><td><code>confinementInput</code>, <code>mesonCalculation</code>, <code>mesonResult</code></td><td><code>stateConfinement</code>, <code>supplyMesonCalculation</code>, <code>deriveMesonResult</code></td></tr>
+          <tr><td>Phenomenology</td><td><code>phenomenologyInputs</code>, <code>phenomenologyCalculation</code>, <code>phenomenologyResult</code></td><td><code>statePhenomenologyInputs</code>, <code>supplyPhenomenologyCalculation</code>, <code>derivePhenomenologyResult</code></td></tr>
+          <tr><td>Baryon counting</td><td><code>baryonSetup</code>, <code>baryonCalculation</code>, <code>printedLeadingBaryonMassBalance</code> / <code>baryonMassFormula</code>, <code>baryonResult</code></td><td><code>stateBaryonSetup</code>, <code>supplyBaryonCalculation</code>, <code>deriveBaryonResult</code>, <code>retainPrintedLeadingBaryonMassBalance</code></td></tr>
+          <tr><td>Heavy Hartree</td><td><code>hartreeLocalSetup</code>, <code>hartreeCalculation</code>, <code>printedStaticHartreeFormula</code> / <code>staticHartreeFormula</code>, <code>hartreeResult</code></td><td><code>stateHartreeSetup</code>, <code>supplyHartreeCalculation</code>, <code>deriveHartreeResult</code>, <code>retainPrintedStaticHartreeFormula</code></td></tr>
+          <tr><td>Scattering</td><td><code>scatteringCalculation</code>, <code>scatteringResult</code></td><td><code>supplyScatteringCalculation</code>, <code>deriveScatteringResult</code></td></tr>
+          <tr><td>Excitations</td><td><code>excitationCalculation</code>, <code>excitationResult</code></td><td><code>supplyExcitationCalculation</code>, <code>deriveExcitationResult</code></td></tr>
+          <tr><td>Production</td><td><code>productionInputs</code>, <code>productionCalculation</code>, <code>productionResult</code></td><td><code>stateProductionInputs</code>, <code>supplyProductionCalculation</code>, <code>deriveProductionResult</code></td></tr>
+          <tr><td>Light quarks</td><td><code>lightQuarkSetup</code>, <code>stationaryPhaseCalculation</code>, <code>relativisticHartreeResult</code></td><td><code>stateLightQuarkSetup</code>, <code>supplyStationaryPhaseCalculation</code>, <code>deriveRelativisticHartreeResult</code></td></tr>
+          <tr><td>Analogy</td><td><code>analogyInputs</code>, <code>analogyCalculation</code>, <code>analogyResult</code></td><td><code>stateAnalogyInputs</code>, <code>supplyAnalogyCalculation</code>, <code>deriveAnalogyResult</code></td></tr>
+        </tbody></table>
+
+        <h3>Primary theorem inventory</h3>
+        <p>The ten paper-route theorems are <code>reviewed_double_line_counting_selects_planar_minimal_loop_diagrams</code>, <code>confinement_and_planarity_give_the_reviewed_mesonic_picture</code>, <code>phenomenological_success_is_diagnostic_not_quantitative_control</code>, <code>rank_quark_combinatorics_give_order_rank_mass_and_order_one_size</code>, <code>heavy_quark_variational_route_establishes_the_hartree_limit</code>, <code>relative_order_rank_energies_give_smooth_baryon_scattering</code>, <code>periodic_hartree_motion_supports_conditional_collective_quantization</code>, <code>fixed_velocity_pair_production_is_exponentially_suppressed_but_threshold_annihilation_is_not</code>, <code>bilocal_stationary_phase_establishes_the_relativistic_hartree_route</code>, and <code>baryons_are_monopole_analogues_not_identical_monopoles</code>. The route-retention theorems are <code>baryon_counting_calculation_retains_printed_leading_mass_balance</code> and <code>heavy_quark_calculation_retains_printed_static_hartree_formula</code>.</p>
+
+        <p>Shared large-rank organization is realized by <code>rank_family_and_selected_observable_realize_shared_large_parameter_setup</code>, <code>selected_nonplanar_diagram_realizes_shared_contribution_witness</code>, <code>reviewed_counting_realizes_shared_topological_dominance</code>, and <code>witten_review_realizes_shared_fixed_coupling_asymptotic_organization</code>. Shared planar semantics are realized by <code>witten_planar_diagram_model_retains_exact_paper_semantics</code>, <code>reviewed_planar_setup_realizes_shared_double_line_setup</code>, <code>witten_inputs_realize_selected_planar_diagram_setup</code>, <code>reviewed_counting_realizes_shared_selection_calculation</code>, <code>reviewed_planar_inputs_realize_shared_planar_setup</code>, <code>reviewed_nonplanar_witness_realizes_shared_contribution</code>, <code>reviewed_additional_boundary_witness_realizes_shared_contribution</code>, <code>reviewed_counting_realizes_shared_leading_calculation</code>, <code>witten_review_route_realizes_shared_planar_selection</code>, and <code>witten_review_route_exhibits_nonvacuous_shared_selection</code>. Grounding and transfer are <code>witten_planar_setup_establishes_theory_model_grounding</code>, <code>established_witten_selection_establishes_theory_model_grounding</code>, <code>established_witten_selection_is_theory_model_grounded</code>, and <code>grounded_witten_selection_transfers_every_shared_claim</code>.</p>
+
+        <p>The non-implication checks are <code>fixed_coupling_does_not_supply_planar_counting</code>, <code>named_nonplanar_suppression_without_classification_does_not_cover_every_nonleading_diagram</code>, <code>planarity_without_confinement_does_not_supply_single_mesons</code>, <code>weak_pair_force_does_not_make_total_baryon_interaction_weak</code>, <code>named_baryon_counting_does_not_supply_printed_leading_mass_balance</code>, <code>order_rank_mass_does_not_by_itself_supply_hartree_exactness</code>, <code>named_hartree_calculation_does_not_supply_printed_static_formula</code>, <code>smooth_scattering_does_not_imply_pair_production_is_unsuppressed</code>, <code>fixed_momentum_and_fixed_velocity_limits_are_not_interchangeable</code>, <code>structural_analogy_does_not_establish_physical_identity</code>, and <code>qualitative_large_rank_success_does_not_supply_finite_rank_control</code>.</p>
+
+        <h3>Source-map status and route-coverage inventory</h3>
+        <p>Source-map audits are <code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, <code>routes_expose_only_terminal_outputs</code>, <code>local_inputs_are_independent_hypotheses</code>, <code>calculation_contracts_are_independent_hypotheses</code>, <code>early_result_steps_apply_selected_inputs_and_contracts</code>, <code>late_result_steps_apply_selected_inputs_and_contracts</code>, <code>dependent_routes_consume_certified_predecessor_outputs</code>, <code>formula_claims_are_retained_from_exact_route_inputs</code>, <code>reviewed_material_retains_imported_status</code>, <code>hartree_limit_retains_controlled_approximation</code>, and <code>monopole_conclusion_retains_interpretive_status</code>.</p>
+
+        <p>Semantic coverage consists of <code>every_source_claim_has_semantics</code>, <code>reviewed_planar_counting_route_is_semantically_realized</code>, <code>reviewed_meson_picture_route_is_semantically_realized</code>, <code>phenomenological_assessment_route_is_semantically_realized</code>, <code>baryon_rank_counting_route_is_semantically_realized</code>, <code>heavy_quark_hartree_route_is_semantically_realized</code>, <code>baryon_scattering_route_is_semantically_realized</code>, <code>excited_baryons_route_is_semantically_realized</code>, <code>exponentially_suppressed_production_route_is_semantically_realized</code>, <code>light_quark_stationary_phase_route_is_semantically_realized</code>, <code>monopole_analogy_route_is_semantically_realized</code>, <code>all_routes_are_semantically_realizable</code>, and <code>route_semantic_realization_is_exhaustive</code>.</p>
+
+        <h3>Lean-encoded bibliographic record</h3><p>E. Witten, <em>Baryons in the 1/N Expansion</em>, HUTP-79/A007 (1979), <em>Nuclear Physics B</em> 160, 57–115.</p>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (46)</h3><p class="identifier-run"><code>reviewed_double_line_counting_selects_planar_minimal_loop_diagrams</code>, <code>confinement_and_planarity_give_the_reviewed_mesonic_picture</code>, <code>phenomenological_success_is_diagnostic_not_quantitative_control</code>, <code>rank_quark_combinatorics_give_order_rank_mass_and_order_one_size</code>, <code>baryon_counting_calculation_retains_printed_leading_mass_balance</code>, <code>heavy_quark_variational_route_establishes_the_hartree_limit</code>, <code>heavy_quark_calculation_retains_printed_static_hartree_formula</code>, <code>relative_order_rank_energies_give_smooth_baryon_scattering</code>, <code>periodic_hartree_motion_supports_conditional_collective_quantization</code>, <code>fixed_velocity_pair_production_is_exponentially_suppressed_but_threshold_annihilation_is_not</code>, <code>bilocal_stationary_phase_establishes_the_relativistic_hartree_route</code>, <code>baryons_are_monopole_analogues_not_identical_monopoles</code>, <code>rank_family_and_selected_observable_realize_shared_large_parameter_setup</code>, <code>selected_nonplanar_diagram_realizes_shared_contribution_witness</code>, <code>reviewed_counting_realizes_shared_topological_dominance</code>, <code>witten_review_realizes_shared_fixed_coupling_asymptotic_organization</code>, <code>witten_planar_diagram_model_retains_exact_paper_semantics</code>, <code>reviewed_planar_setup_realizes_shared_double_line_setup</code>, <code>reviewed_counting_realizes_shared_selection_calculation</code>, <code>reviewed_nonplanar_witness_realizes_shared_contribution</code>, <code>reviewed_additional_boundary_witness_realizes_shared_contribution</code>, <code>reviewed_planar_inputs_realize_shared_planar_setup</code>, <code>reviewed_counting_realizes_shared_leading_calculation</code>, <code>witten_source_inputs_make_shared_planar_route_applicable</code>, <code>witten_review_route_realizes_shared_planar_selection</code>, <code>witten_source_inputs_realize_structural_planar_selection_explanation</code>, <code>witten_planar_source_derivation_makes_shared_route_applicable</code>, <code>witten_source_inputs_realize_source_structural_planar_selection_explanation</code>, <code>witten_review_route_exhibits_nonvacuous_shared_selection</code>, <code>witten_review_route_realizes_shared_large_rank_organization</code>, <code>witten_inputs_realize_selected_planar_diagram_setup</code>, <code>witten_planar_setup_establishes_theory_model_grounding</code>, <code>established_witten_selection_establishes_theory_model_grounding</code>, <code>established_witten_selection_is_theory_model_grounded</code>, <code>grounded_witten_selection_transfers_every_shared_claim</code>, <code>named_nonplanar_suppression_without_classification_does_not_cover_every_nonleading_diagram</code>, <code>fixed_coupling_does_not_supply_planar_counting</code>, <code>planarity_without_confinement_does_not_supply_single_mesons</code>, <code>weak_pair_force_does_not_make_total_baryon_interaction_weak</code>, <code>named_baryon_counting_does_not_supply_printed_leading_mass_balance</code>, <code>order_rank_mass_does_not_by_itself_supply_hartree_exactness</code>, <code>named_hartree_calculation_does_not_supply_printed_static_formula</code>, <code>smooth_scattering_does_not_imply_pair_production_is_unsuppressed</code>, <code>fixed_momentum_and_fixed_velocity_limits_are_not_interchangeable</code>, <code>structural_analogy_does_not_establish_physical_identity</code>, <code>qualitative_large_rank_success_does_not_supply_finite_rank_control</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (12)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>reviewed_planar_counting_route_is_semantically_realized</code>, <code>reviewed_meson_picture_route_is_semantically_realized</code>, <code>phenomenological_assessment_route_is_semantically_realized</code>, <code>baryon_rank_counting_route_is_semantically_realized</code>, <code>heavy_quark_hartree_route_is_semantically_realized</code>, <code>baryon_scattering_route_is_semantically_realized</code>, <code>excited_baryons_route_is_semantically_realized</code>, <code>exponentially_suppressed_production_route_is_semantically_realized</code>, <code>light_quark_stationary_phase_route_is_semantically_realized</code>, <code>monopole_analogy_route_is_semantically_realized</code>, <code>all_routes_are_semantically_realizable</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (15)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, <code>routes_expose_only_terminal_outputs</code>, <code>local_inputs_are_independent_hypotheses</code>, <code>calculation_contracts_are_independent_hypotheses</code>, <code>early_result_steps_apply_selected_inputs_and_contracts</code>, <code>late_result_steps_apply_selected_inputs_and_contracts</code>, <code>dependent_routes_consume_certified_predecessor_outputs</code>, <code>formula_claims_are_retained_from_exact_route_inputs</code>, <code>reviewed_material_retains_imported_status</code>, <code>hartree_limit_retains_controlled_approximation</code>, <code>monopole_conclusion_retains_interpretive_status</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (31)</h3><p class="identifier-run"><code>planarSetup</code>, <code>planarSelectionInputs</code>, <code>planarCalculation</code>, <code>planarResult</code>, <code>confinementInput</code>, <code>mesonCalculation</code>, <code>mesonResult</code>, <code>phenomenologyInputs</code>, <code>phenomenologyCalculation</code>, <code>phenomenologyResult</code>, <code>baryonSetup</code>, <code>baryonCalculation</code>, <code>printedLeadingBaryonMassBalance</code>, <code>baryonResult</code>, <code>hartreeLocalSetup</code>, <code>hartreeCalculation</code>, <code>printedStaticHartreeFormula</code>, <code>hartreeResult</code>, <code>scatteringCalculation</code>, <code>scatteringResult</code>, <code>excitationCalculation</code>, <code>excitationResult</code>, <code>productionInputs</code>, <code>productionCalculation</code>, <code>productionResult</code>, <code>lightQuarkSetup</code>, <code>stationaryPhaseCalculation</code>, <code>relativisticHartreeResult</code>, <code>analogyInputs</code>, <code>analogyCalculation</code>, <code>analogyResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (31)</h3><p class="identifier-run"><code>planarSetup</code>, <code>planarSelectionInputs</code>, <code>planarCalculation</code>, <code>planarResult</code>, <code>confinementInput</code>, <code>mesonCalculation</code>, <code>mesonResult</code>, <code>phenomenologyInputs</code>, <code>phenomenologyCalculation</code>, <code>phenomenologyResult</code>, <code>baryonSetup</code>, <code>baryonCalculation</code>, <code>baryonMassFormula</code>, <code>baryonResult</code>, <code>hartreeLocalSetup</code>, <code>hartreeCalculation</code>, <code>staticHartreeFormula</code>, <code>hartreeResult</code>, <code>scatteringCalculation</code>, <code>scatteringResult</code>, <code>excitationCalculation</code>, <code>excitationResult</code>, <code>productionInputs</code>, <code>productionCalculation</code>, <code>productionResult</code>, <code>lightQuarkSetup</code>, <code>stationaryPhaseCalculation</code>, <code>relativisticHartreeResult</code>, <code>analogyInputs</code>, <code>analogyCalculation</code>, <code>analogyResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (31)</h3><p class="identifier-run"><code>statePlanarSetup</code>, <code>statePlanarSelectionInputs</code>, <code>supplyPlanarCalculation</code>, <code>derivePlanarResult</code>, <code>stateConfinement</code>, <code>supplyMesonCalculation</code>, <code>deriveMesonResult</code>, <code>statePhenomenologyInputs</code>, <code>supplyPhenomenologyCalculation</code>, <code>derivePhenomenologyResult</code>, <code>stateBaryonSetup</code>, <code>supplyBaryonCalculation</code>, <code>deriveBaryonResult</code>, <code>retainPrintedLeadingBaryonMassBalance</code>, <code>stateHartreeSetup</code>, <code>supplyHartreeCalculation</code>, <code>deriveHartreeResult</code>, <code>retainPrintedStaticHartreeFormula</code>, <code>supplyScatteringCalculation</code>, <code>deriveScatteringResult</code>, <code>supplyExcitationCalculation</code>, <code>deriveExcitationResult</code>, <code>stateProductionInputs</code>, <code>supplyProductionCalculation</code>, <code>deriveProductionResult</code>, <code>stateLightQuarkSetup</code>, <code>supplyStationaryPhaseCalculation</code>, <code>deriveRelativisticHartreeResult</code>, <code>stateAnalogyInputs</code>, <code>supplyAnalogyCalculation</code>, <code>deriveAnalogyResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (10)</h3><p class="identifier-run"><code>reviewedPlanarCounting</code>, <code>reviewedMesonPicture</code>, <code>phenomenologicalAssessment</code>, <code>baryonRankCounting</code>, <code>heavyQuarkHartree</code>, <code>baryonScattering</code>, <code>excitedBaryons</code>, <code>exponentiallySuppressedProduction</code>, <code>lightQuarkStationaryPhase</code>, <code>monopoleAnalogy</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (10)</h3><p class="identifier-run"><code>reviewedDiagramSelection</code>, <code>confinementAndPlanarity</code>, <code>diagnosticEvidence</code>, <code>baryonCombinatorics</code>, <code>controlledMeanFieldLimit</code>, <code>relativeEnergyScaling</code>, <code>conditionalCollectiveQuantization</code>, <code>nonperturbativeSuppression</code>, <code>relativisticSaddlePoint</code>, <code>structuralInterpretation</code></p></div>
+      </section>
+    </section>
+          <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="reviewedPlanarCounting">
+        <h3 data-route-field="identifier"><code>reviewedPlanarCounting</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>reviewedDiagramSelection</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePlanarSetup</code>, <code>statePlanarSelectionInputs</code>, <code>supplyPlanarCalculation</code>, <code>derivePlanarResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>planarResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="reviewedMesonPicture">
+        <h3 data-route-field="identifier"><code>reviewedMesonPicture</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>confinementAndPlanarity</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>reviewedPlanarCounting</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateConfinement</code>, <code>supplyMesonCalculation</code>, <code>deriveMesonResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>mesonResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="phenomenologicalAssessment">
+        <h3 data-route-field="identifier"><code>phenomenologicalAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>diagnosticEvidence</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>reviewedMesonPicture</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePhenomenologyInputs</code>, <code>supplyPhenomenologyCalculation</code>, <code>derivePhenomenologyResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>phenomenologyResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="baryonRankCounting">
+        <h3 data-route-field="identifier"><code>baryonRankCounting</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>baryonCombinatorics</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateBaryonSetup</code>, <code>supplyBaryonCalculation</code>, <code>deriveBaryonResult</code>, <code>retainPrintedLeadingBaryonMassBalance</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>baryonResult</code>, <code>baryonMassFormula</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="heavyQuarkHartree">
+        <h3 data-route-field="identifier"><code>heavyQuarkHartree</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>controlledMeanFieldLimit</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>baryonRankCounting</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateHartreeSetup</code>, <code>supplyHartreeCalculation</code>, <code>deriveHartreeResult</code>, <code>retainPrintedStaticHartreeFormula</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>hartreeResult</code>, <code>staticHartreeFormula</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="baryonScattering">
+        <h3 data-route-field="identifier"><code>baryonScattering</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>relativeEnergyScaling</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>heavyQuarkHartree</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyScatteringCalculation</code>, <code>deriveScatteringResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scatteringResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="excitedBaryons">
+        <h3 data-route-field="identifier"><code>excitedBaryons</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conditionalCollectiveQuantization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>heavyQuarkHartree</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyExcitationCalculation</code>, <code>deriveExcitationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>excitationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="exponentiallySuppressedProduction">
+        <h3 data-route-field="identifier"><code>exponentiallySuppressedProduction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>nonperturbativeSuppression</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateProductionInputs</code>, <code>supplyProductionCalculation</code>, <code>deriveProductionResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>productionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="lightQuarkStationaryPhase">
+        <h3 data-route-field="identifier"><code>lightQuarkStationaryPhase</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>relativisticSaddlePoint</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateLightQuarkSetup</code>, <code>supplyStationaryPhaseCalculation</code>, <code>deriveRelativisticHartreeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>relativisticHartreeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="monopoleAnalogy">
+        <h3 data-route-field="identifier"><code>monopoleAnalogy</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>structuralInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>reviewedMesonPicture</code>, <code>baryonRankCounting</code>, <code>lightQuarkStationaryPhase</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateAnalogyInputs</code>, <code>supplyAnalogyCalculation</code>, <code>deriveAnalogyResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>analogyResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving ten routes, thirty-one claims and sourced steps, the imported planar and meson review, diagnostic phenomenology, value-level baryon mass balance, the controlled Hartree limit with its static formula, dependent scattering and excitation claims, independent production suppression, the independent two-dimensional relativistic saddle, the structural-not-literal monopole conclusion, shared planar grounding, eleven countermodels, and three inherited-status audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/WittenBaryons1979.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/WittenBaryons1979/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/WittenBaryons1979/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-planar","label":"Review: planar selection","terms":["reviewed planar selection","double-line counting","planar minimal-boundary diagrams","planar review"]},
+      {"target":"concept-mesons","label":"Review: meson picture","terms":["reviewed meson picture","infinite-rank meson sector","meson review","meson–glue decoupling"]},
+      {"target":"concept-phenomenology","label":"Evidence: diagnostic phenomenology","terms":["diagnostic phenomenology","qualitative hadron comparison","finite-rank plausibility"]},
+      {"target":"concept-baryon-counting","label":"Result: baryon counting","terms":["baryon rank counting","baryon combinatorics","weak pair forces","order-N mass"]},
+      {"target":"concept-hartree","label":"Limit: heavy-quark Hartree","terms":["heavy-quark Hartree limit","product ansatz","product wavefunction","mean-field fluctuations"]},
+      {"target":"concept-scattering","label":"Result: baryon scattering","terms":["baryon scattering","smooth nontrivial limit","meson motion"]},
+      {"target":"concept-excitations","label":"Conditional: collective levels","terms":["collective excitations","periodic Hartree motion","conditional collective quantization"]},
+      {"target":"concept-production","label":"Result: production suppression","terms":["exponential production suppression","fixed-velocity production","spectator overlap"]},
+      {"target":"concept-light","label":"Limit: relativistic saddle","terms":["relativistic Hartree saddle","light-quark stationary phase","bilocal auxiliary field","two-dimensional realization"]},
+      {"target":"concept-analogy","label":"Interpretation: monopole analogy","terms":["monopole analogy","structural analogy","not physical identity"]},
+      {"target":"concept-shared","label":"Framework: planar diagrams","terms":["shared planar framework","shared planar realization"]},
+      {"target":"concept-grounding","label":"Framework: grounding","terms":["theory–world grounding","selected meson sector","reviewed large-N QCD"]},
+      {"target":"eq-planar","label":"Equation 1: planar hierarchy","terms":["nonplanar handle","extra internal quark loop"]},
+      {"target":"eq-mesons","label":"Equation 2: meson scaling","terms":["decay amplitudes","scattering amplitudes","single-meson poles"]},
+      {"target":"eq-phenomenology","label":"Equation 3: diagnostic inference","terms":["quantitative finite-rank control","planar coefficients"]},
+      {"target":"eq-baryon-counting","label":"Equation 4: baryon combinatorics","terms":["N quarks","N² pairs","order-one size"]},
+      {"target":"eq-hartree","label":"Equation 5: Hartree limit","terms":["Hartree equations","systematic inverse-rank corrections"]},
+      {"target":"eq-scattering","label":"Equation 6: scattering","terms":["interaction and kinetic energies","background-field equation"]},
+      {"target":"eq-excitations","label":"Equation 7: collective quantization","terms":["quantized action per period","baryonium width"]},
+      {"target":"eq-production","label":"Equation 8: production","terms":["fixed momentum transfer","fixed velocity transfer","threshold annihilation"]},
+      {"target":"eq-stationary-phase","label":"Equation 9: stationary phase","terms":["overall factor N","inverse-square-root-rank fluctuations","four-dimensional Hartree equation"]},
+      {"target":"eq-analogy","label":"Equation 10: analogy","terms":["inverse-coupling mass","coupling-independent classical equations"]},
+      {"target":"eq-shared","label":"Equation 11: shared selection","terms":["established shared planar large-rank selection"]},
+      {"target":"eq-grounding","label":"Equation 12: grounded transfer","terms":["every shared planar claim"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

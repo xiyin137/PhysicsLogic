@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lean-extracted logical reconstruction of Feynman and Cohen's 1956 excitation-spectrum argument for liquid helium.">
+  <title>Energy Spectrum of the Excitations in Liquid Helium - Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic - Paper-first edition</span><span>Lean-extracted article 056</span></div>
+      <p class="kicker">Formal reconstruction - Correlated quantum liquid</p>
+      <h1>Energy Spectrum of the Excitations in Liquid Helium</h1>
+      <p class="subtitle">The complete logical route from Landau's benchmark through current-conserving return flow, controlled correlation data, a fixed-momentum variational bound, and its numerical, regime, thermodynamic, and interpretive limits</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Richard P. Feynman and Michael Cohen</span>
+        <span><strong>Edition:</strong> formal-logic reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.FeynmanCohen1956</code></span></div>
+        <div><span class="meta-label">Architecture</span><span class="meta-value">18 source routes - 36 semantic atoms - 12 checked nonimplications - three staged scalar formula packages - one dependent shared variational adapter</span></div>
+        <div><span class="meta-label">Main result</span><span class="meta-value">A return-flow trial gives a correlation-corrected fixed-momentum upper bound with an optimized 11.5 K roton minimum and a stated 10.9-12.1 K uncertainty interval. The small-momentum phonon result, high-momentum rejection, thermodynamic qualifications, and vortex interpretation remain logically distinct.</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The reconstruction begins with Landau's phonon-maximum-roton-rise spectrum and the thermodynamic 9.6 K gap. The simple density-mode state is a momentum-labelled variational trial: distinct momenta are orthogonal, the center-of-mass translation is excluded in the paper's periodic setting at the selected scale, the small-momentum phonon limit is exact, and the whole trial spectrum lies above the true spectrum. Its typed equation-(9) readout keeps <code>E_1(k) = hbar^2 k^2 / (2 m S(k))</code> and its 19.1 K roton minimum nevertheless disagrees with the thermodynamic estimate.</p>
+        <p>A localized packet made from the simple state moves with group velocity and carries concentrated directed current without appreciable density localization. A stationary packet requires divergence-free current, so the simple packet fails the continuity test. Variation of a phase with vanishing boundary condition produces return flow and lowers the energy; the foreign-atom calculation supplies an independent physical model of the same mechanism and nearly classical strength.</p>
+        <p>The paper first writes an exact symmetrized identical-particle return-flow state, then linearizes its phase factor for numerical tractability and estimates the energy effect of that replacement. A separate data branch retains diffraction normalization, zero-temperature extrapolation, uncertain large-momentum data, the unproved but limit-tested Appendix-B three-body identity, corrected Kirkwood input, residual correlation terms, and numerical quadratures. Norm and numerator are calculated independently before their quotient is compared variationally with the lowest selected sector energy. The typed equation-(61) readout retains the printed correlation-corrected quotient and denominator rather than replacing it with a named calculation.</p>
+        <p>Optimization yields equation (63)'s p<sub>0</sub> / hbar = 1.85 inverse Angstrom and Delta / k = 11.5 K. A separate error budget combines three-body, four-body, and large-momentum-data contributions. The high-momentum one-mode branch is not accepted as the lowest spectrum when a lower two-excitation state exists; the nonlinear improvement there is conjectured rather than calculated. Good energy does not guarantee all observables, and the atom-sized vortex-ring picture remains a qualified interpretation rather than exact ontology.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> This edition is based only on <code>FeynmanCohen1956.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Calculations and assessments are explicit theorem premises. No established paper result stores an implication-valued calculation contract. <code>VariationalEnergyFormulaReadout</code> ties equations (9), (61), and (63) to represented paper-local values, and result-premised retention steps expose all three packages as explicit route outputs. Dependent coverage steps recover selected propositions from their checked <code>ClaimsHold</code> maps; route certificates establish availability only.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 - Architecture</a><a href="#spectrum">2 - Spectrum</a><a href="#backflow">3 - Return flow</a><a href="#correlations">4 - Correlations</a><a href="#variational">5 - Bound</a><a href="#scope">6 - Scope</a><a href="#concept-guide">A - Concepts</a><a href="#formal-ledger">B - Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Eighteen routes preserve the paper's actual dependency structure</h2></div>
+        <p class="lead dropcap">The argument is not one long calculation. Four roots supply Landau's benchmark, the selected simple-state setup, diffraction data, and zero-temperature identities. Physical and calculational routes then branch and rejoin. The source map checks the exact predecessor graph and introduces every calculation contract independently. At each dependent result step, coverage rebuilds the paper-local conclusion from that step's exact checked premise map rather than replaying a conclusion out of a route certificate.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-independent">
+            <div class="route-node entropy"><strong>Spectrum and flow branch</strong><span>Landau benchmark - simple trial - localized packet - return-flow mechanism - symmetrized and linearized trial</span></div>
+            <div class="route-node mode"><strong>Data and correlation branch</strong><span>diffraction scope - zero-temperature identities - corrected Kirkwood input - residual integrals</span></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">down: separate norm and numerator calculations</div>
+          <div class="route-node extension"><strong>Variational branch</strong><span>quotient - selected sector minimum - upper bound - return-flow optimization - roton gap</span></div>
+          <div class="route-arrow" aria-hidden="true">down: independent regime, accuracy, and thermodynamic assessments</div>
+          <div class="route-node primary"><strong>Complete scoped result</strong><span>upper bound retained - uncertainty retained - high-momentum branch rejected - interpretation qualified</span></div>
+          <figcaption id="route-caption">Figure 1. Transitive provenance is certified by semantic route certificates; each physical deduction still consumes the typed propositions selected by its own checked premise list.</figcaption>
+        </figure>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Proof-free established results</span><span class="status deduction">architecture invariant</span></div><p><code>calculation_and_assessment_contracts_are_independent_hypotheses</code> and <code>result_steps_apply_selected_inputs_and_contracts</code> verify that imported calculations are roots of result steps, not values hidden inside established conclusions.</p></div>
+      </section>
+
+      <section id="spectrum">
+        <div class="section-head"><span class="section-number">02</span><h2>The simple spectrum is a valid upper bound and an inadequate roton estimate</h2></div>
+        <p class="lead">The inherited target contains a linear phonon branch, maximum, roton minimum, and high-momentum rise. The density-mode trial uses a selected nonzero momentum and periodic boundary conditions. Its value is ordered above the lowest exact energy in that sector, while its roton gap is approximately 19.1 K rather than 9.6 K.</p>
+
+        <div class="equation" id="eq-benchmark">
+          E<sub>1</sub>(k) = hbar<sup>2</sup> k<sup>2</sup> / (2 m S(k));
+          lowest selected-sector energy &le; simple trial energy;
+          simple roton gap is about 19.1 K; thermodynamic gap is about 9.6 K.
+          <span class="condition">equation (9), variational order, and numerical discrepancy are separate propositions</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Simple benchmark</span><span class="status paper-derivation">paper derivation</span></div><p><code>landau_input_and_density_mode_calculation_establish_simple_benchmark</code> combines the inherited spectrum, selected setup, and paper-local calculation without promoting the trial energy to exact equality. <code>established_simple_benchmark_retains_equation_nine_formula_package</code> keeps the typed equation-(9) package visible, and <code>equation_nine_makes_selected_simple_energy_positive</code> checks its positive selected energy.</p></div>
+
+        <p>The packet route then adds a spatial scale between wavelength and box size, group motion, nearly uniform density, and a concentrated directed current. The current is incompatible with stationarity because it is not divergence free.</p>
+        <div class="theorem-box"><div class="theorem-title"><span>Continuity diagnosis</span><span class="status principle">physical principle</span></div><p><code>simple_trial_packet_calculation_establishes_continuity_failure</code> turns the packet calculation into an established failure of the simple localized picture, not a failure of the fixed-momentum variational inequality.</p></div>
+      </section>
+
+      <section id="backflow">
+        <div class="section-head"><span class="section-number">03</span><h2>Return flow repairs continuity before it improves the energy</h2></div>
+        <p class="lead">The varied phase is selected with a boundary condition at infinity. It produces a divergence-free current and lowers the localized energy. The foreign-atom state supports the mechanism and fixes a strength near the classical-current value.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Return-flow mechanism</span><span class="status principle">physical mechanism</span></div><p><code>continuity_failure_and_variation_establish_return_flow_mechanism</code> preserves the causal order from current failure through variation and foreign-atom support.</p></div>
+
+        <p>The exact many-body return-flow state is symmetrized over identical atoms. The numerical work uses a linearized replacement, with a separately retained estimate of its energy effect. Nonzero state, normalization, orthogonality, selected momentum, and sector admissibility are all explicit.</p>
+        <div class="theorem-box"><div class="theorem-title"><span>Improved trial</span><span class="status approximation">exact construction plus linearization</span></div><p><code>return_flow_mechanism_establishes_symmetrized_linearized_trial</code> keeps the exact and tractable states distinct.</p></div>
+
+        <p>The vortex picture adds atomic-scale radius, distributed return flow, no macroscopic forward drift, quantum-delocalized location, and inertia greater than one atom. The formal conclusion explicitly denies exact ontological identification.</p>
+        <div class="theorem-box"><div class="theorem-title"><span>Qualified vortex picture</span><span class="status interpretation">interpretive inference</span></div><p><code>backflow_trial_and_qualified_assessment_establish_vortex_picture</code> retains all stated qualifications.</p></div>
+      </section>
+
+      <section id="correlations">
+        <div class="section-head"><span class="section-number">04</span><h2>Measured pair data do not become exact higher correlations</h2></div>
+        <p class="lead">The structure factor is normalized against the selected diffraction data, low momentum is extrapolated to zero temperature, and large momentum remains uncertain. The chosen integrals are arranged to reduce sensitivity to that uncertain range. Exact three-body data are unavailable.</p>
+
+        <table><caption class="table-caption">Correlation ancestry</caption><thead><tr><th>Stage</th><th>Retained content</th><th>Protected limit</th></tr></thead><tbody>
+          <tr><td>Diffraction</td><td>pair correlation, normalization adjustment, temperature extrapolation</td><td>large-momentum uncertainty remains</td></tr>
+          <tr><td>Appendix B</td><td>pair-counting identity and used three-body identity</td><td>no rigorous proof claimed for the latter</td></tr>
+          <tr><td>Kirkwood</td><td>superposition, exact error expression, estimated correction</td><td>not exact three-body data</td></tr>
+          <tr><td>Remainders</td><td>method comparison, higher-term estimates or omissions, quadratures</td><td>approximation uncertainty remains</td></tr>
+        </tbody></table>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Corrected correlation input</span><span class="status approximation">controlled approximation</span></div><p><code>diffraction_and_identity_inputs_establish_kirkwood_correction</code> and <code>corrected_kirkwood_input_establishes_controlled_correlation_integrals</code> separate the correction from the remaining numerical controls.</p></div>
+      </section>
+
+      <section id="variational">
+        <div class="section-head"><span class="section-number">05</span><h2>Norm, numerator, quotient, and comparison remain four logical stages</h2></div>
+        <p class="lead">The improved norm is calculated and shown nonzero. The energy numerator is calculated independently. Only then is their quotient identified with the trial energy expectation and compared with the lowest selected-sector excitation.</p>
+
+        <div class="equation" id="eq-quotient">
+          E(k) / E<sub>1</sub>(k) &lt; E<sub>2</sub>(k) / E<sub>1</sub>(k)
+          = [1 + A(0.186 + 1.117 I<sub>2a</sub>(k)) + A<sup>2</sup>(0.0246 + 0.0049 k<sup>2</sup> + 0.108 I<sub>2a</sub>(k))]
+          / [1 + A k I<sub>9</sub>(k) / S(k) + A<sup>2</sup> 0.0049 k<sup>2</sup> / S(k)];
+          improved trial energy = selected energy numerator / selected nonzero norm weight.
+          <span class="condition">equation (61), the quotient, and variational comparison are imported paper calculations</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Separated operands</span><span class="status approximation">two calculations</span></div><p><code>backflow_and_correlations_establish_nonzero_norm</code> and <code>backflow_and_correlations_establish_energy_numerator</code> produce independent established outputs.</p></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Variational spectrum</span><span class="status principle">upper bound</span></div><p><code>norm_numerator_and_variational_calculation_establish_improved_spectrum</code> derives the quotient and upper bound. <code>established_improved_spectrum_retains_equation_sixty_one_formula_package</code> keeps the printed equation-(61) coefficients and denominator attached to that stage. It does not derive exact sector energy or response saturation.</p></div>
+
+        <p>Optimization selects a return-flow strength near the classical value and yields equation (63)'s 1.85 inverse-Angstrom roton momentum and 11.5 K minimum.</p>
+        <div class="theorem-box"><div class="theorem-title"><span>Optimized gap</span><span class="status approximation">numerical result</span></div><p><code>variational_spectrum_and_optimization_establish_roton_gap</code> retains optimization downstream of the upper-bound route. <code>established_optimized_gap_retains_equation_sixty_three_formula_package</code> keeps the printed momentum and gap values attached to the selected optimized result.</p></div>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">06</span><h2>Momentum range, error budget, thermodynamics, and grounding are separate conclusions</h2></div>
+        <p class="lead">The formalization separates exact small-momentum phonon behavior from the numerical intermediate range. At high momentum, a lower two-excitation state defeats the one-mode branch as the lowest spectrum. Linearized backflow returns toward the simple spectrum, while the nonlinear reduction is only conjectured.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Momentum scope</span><span class="status approximation">qualified range</span></div><p><code>optimized_spectrum_and_regime_assessment_establish_momentum_scope</code> proves the scoped result and retains both high-momentum negations.</p></div>
+
+        <p>The uncertainty route separately retains three-body, four-body, and large-momentum-data contributions, their combined uncertainty, the 10.9-12.1 K interval, the failure of energy accuracy to guarantee every observable, and the paper's qualified judgment that the wave function is physically reasonable.</p>
+        <div class="theorem-box"><div class="theorem-title"><span>Accuracy assessment</span><span class="status approximation">error budget</span></div><p><code>correlations_gap_and_error_budget_establish_accuracy_scope</code> combines controlled correlations and the optimized gap without declaring the state exact.</p></div>
+
+        <p>The thermodynamic route retains too-small roton curvature, a lower phonon-roton hump, breakdown of an independent-excitation gas at high population, and the expectation that spectral corrections improve thermodynamics.</p>
+        <div class="theorem-box"><div class="theorem-title"><span>Thermodynamic scope</span><span class="status interpretation">qualified consequence</span></div><p><code>optimized_gap_and_regime_scope_establish_thermodynamic_qualification</code> keeps these statements downstream of both gap and momentum scope.</p></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Shared variational reuse</span><span class="status deduction">dependent client</span></div><p><code>improved_spectrum_realizes_shared_momentum_bound</code> constructs the shared route from direct established outputs. <code>momentum_resolved_variational_model_retains_paper_semantics</code> certifies the context-owned model, and <code>improved_spectrum_exhibits_nonvacuous_shared_momentum_bound</code> exposes the inhabited relation-level endpoint.</p></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Typed dependent provenance</span><span class="status deduction">backflow + controlled correlations</span></div><p>The source-sensitive route requires the symmetrized and linearized backflow trial, controlled correlation inputs, and separate norm, numerator, and quotient calculations. It records <code>symmetrizedLinearizedBackflowWithControlledCorrelationQuotient</code> without treating this dependent refinement as independent framework-extraction evidence.</p><span class="source-anchor"><code>feynmanCohenMomentumResolvedVariationalDerivationObtains</code> - <code>feynman_cohen_source_inputs_make_shared_variational_route_applicable</code> - <code>feynman_cohen_source_inputs_realize_structural_sector_bound_explanation</code> - <code>symmetrized_linearized_backflow_with_controlled_correlations_realizes_source_structural_sector_bound_explanation</code></span></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Setup-bounded grounding</span><span class="status open">inhabited setup + explicit bridges</span></div><p><code>paper_inputs_make_shared_ground_state_momentum_setup</code>, <code>variational_model_inputs_establish_shared_grounding</code>, <code>established_spectrum_and_model_inputs_establish_grounded_shared_bound</code>, <code>improved_spectrum_and_model_inputs_establish_grounded_shared_bound</code>, and <code>grounded_feynman_cohen_bound_transfers_every_shared_claim</code> require the selected description, ground state, nonzero momentum, and density mode while keeping theory use and world representation separate from backflow construction and the energy calculation.</p></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Complete paper</span><span class="status deduction">thirteen outputs assembled</span></div><p><code>all_routes_establish_complete_scoped_result</code>, <code>complete_result_retains_upper_bound_and_error_interval</code>, and <code>complete_result_retains_nonexact_and_high_momentum_scope</code> assemble the result without strengthening it.</p></div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-simple"><h3>Simple benchmark</h3><p>The equation-(9) density-mode energy, upper bound, exact phonon limit, and inaccurate roton minimum.</p><span class="source-anchor"><code>EstablishedSimpleTrialBenchmark</code> - <code>EquationNineFormulaPackageAt</code></span></article>
+          <article class="concept-entry" id="concept-flow"><h3>Return flow</h3><p>The current-conserving phase correction selected before the many-body trial is evaluated.</p><span class="source-anchor"><code>EstablishedReturnFlowMechanism</code></span></article>
+          <article class="concept-entry" id="concept-trial"><h3>Improved trial</h3><p>The exact symmetrized construction and its distinct linearized numerical replacement.</p><span class="source-anchor"><code>EstablishedBackflowTrial</code></span></article>
+          <article class="concept-entry" id="concept-data"><h3>Data scope</h3><p>Diffraction input with normalization, temperature, and momentum qualifications.</p><span class="source-anchor"><code>EstablishedDiffractionDataScope</code></span></article>
+          <article class="concept-entry" id="concept-correlation"><h3>Controlled correlations</h3><p>Appendix-B identity status, corrected Kirkwood input, remainders, and quadratures.</p><span class="source-anchor"><code>EstablishedControlledCorrelationInputs</code></span></article>
+          <article class="concept-entry" id="concept-bound"><h3>Variational bound</h3><p>A nonzero norm, separate numerator, equation-(61) quotient, selected sector minimum, and upper bound.</p><span class="source-anchor"><code>EstablishedImprovedVariationalSpectrum</code> - <code>EquationSixtyOneFormulaPackageAt</code></span></article>
+          <article class="concept-entry" id="concept-gap"><h3>Optimized gap</h3><p>Equation (63)'s 1.85 inverse-Angstrom momentum and 11.5 K minimum before the independent uncertainty assessment.</p><span class="source-anchor"><code>EstablishedOptimizedRotonGap</code> - <code>EquationSixtyThreeFormulaPackageAt</code></span></article>
+          <article class="concept-entry" id="concept-scope"><h3>Momentum scope</h3><p>Exact phonon limit, numerical range, high-momentum rejection, and uncalculated nonlinear conjecture.</p><span class="source-anchor"><code>EstablishedMomentumRegimeScope</code></span></article>
+          <article class="concept-entry" id="concept-vortex"><h3>Vortex picture</h3><p>An atom-sized, delocalized, return-flow interpretation that is not exact ontology.</p><span class="source-anchor"><code>EstablishedQualifiedVortexInterpretation</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Route inventory and protected distinctions</h2></div>
+        <p>The source map declares eighteen routes and thirty-six semantic claims. Coverage interprets every atom and certifies every route.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependency</th><th>Output</th></tr></thead><tbody>
+          <tr><td>Landau benchmark</td><td>none</td><td>selected spectrum and thermodynamic target</td></tr>
+          <tr><td>Simple trial</td><td>Landau benchmark</td><td>density-mode variational benchmark; equation-(9) formula package</td></tr>
+          <tr><td>Localized packet</td><td>simple trial</td><td>continuity diagnosis</td></tr>
+          <tr><td>Return-flow mechanism</td><td>localized packet</td><td>current-conserving energy-lowering mechanism</td></tr>
+          <tr><td>Backflow trial</td><td>return-flow mechanism</td><td>symmetrized and linearized admissible trial</td></tr>
+          <tr><td>Vortex interpretation</td><td>backflow trial</td><td>qualified physical picture</td></tr>
+          <tr><td>Diffraction data</td><td>none</td><td>controlled data scope</td></tr>
+          <tr><td>Correlation identities</td><td>none</td><td>identity and proof-status scope</td></tr>
+          <tr><td>Kirkwood correction</td><td>data and identities</td><td>corrected three-body input</td></tr>
+          <tr><td>Correlation remainders</td><td>Kirkwood correction</td><td>controlled numerical integrals</td></tr>
+          <tr><td>Improved norm</td><td>trial and correlations</td><td>nonzero norm weight</td></tr>
+          <tr><td>Improved numerator</td><td>trial and correlations</td><td>energy numerator</td></tr>
+          <tr><td>Variational spectrum</td><td>norm and numerator</td><td>fixed-momentum upper bound; equation-(61) formula package</td></tr>
+          <tr><td>Optimized gap</td><td>variational spectrum</td><td>strength, momentum, and 11.5 K minimum; equation-(63) formula package</td></tr>
+          <tr><td>Momentum regimes</td><td>optimized gap</td><td>small-, intermediate-, and high-momentum scope</td></tr>
+          <tr><td>Accuracy assessment</td><td>correlations and gap</td><td>error budget and interval</td></tr>
+          <tr><td>Thermodynamic scope</td><td>gap and momentum regimes</td><td>qualified thermodynamic consequences</td></tr>
+          <tr><td>Complete result</td><td>all substantive outputs</td><td>complete scoped conclusion</td></tr>
+        </tbody></table>
+
+        <h3>Formal nonimplications</h3>
+        <p class="identifier-run"><code>named_variational_outputs_do_not_supply_printed_energy_formulas</code> <span aria-hidden="true">-</span> <code>simple_phonon_exactness_does_not_supply_roton_exactness</code> <span aria-hidden="true">-</span> <code>variational_upper_bound_does_not_supply_exact_sector_energy</code> <span aria-hidden="true">-</span> <code>kirkwood_limits_do_not_supply_rigorous_identity_proof</code> <span aria-hidden="true">-</span> <code>pair_diffraction_data_do_not_supply_exact_three_body_data</code> <span aria-hidden="true">-</span> <code>current_conserving_backflow_does_not_supply_vortex_ontology</code> <span aria-hidden="true">-</span> <code>vortex_interpretation_does_not_supply_exact_ontology</code> <span aria-hidden="true">-</span> <code>linearized_high_momentum_limit_does_not_supply_nonlinear_calculation</code> <span aria-hidden="true">-</span> <code>calculated_high_branch_does_not_make_it_lowest</code> <span aria-hidden="true">-</span> <code>good_gap_energy_does_not_guarantee_all_observables</code> <span aria-hidden="true">-</span> <code>reasonable_wave_function_judgment_does_not_supply_exact_energy</code> <span aria-hidden="true">-</span> <code>finite_error_interval_does_not_supply_single_mode_saturation</code></p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>formula_routes_expose_equations_nine_sixty_one_and_sixty_three</code>, <code>routes_have_exact_predecessor_graph</code>, <code>root_inputs_are_independent_hypotheses</code>, <code>result_steps_apply_selected_inputs_and_contracts</code>, <code>complete_result_applies_all_selected_outputs</code>, <code>dependent_routes_consume_certified_predecessor_outputs</code>, <code>return_flow_result_retains_physical_principle</code>, <code>improved_spectrum_retains_controlled_approximations</code>, <code>complete_result_retains_experimental_input</code>, and <code>complete_result_retains_interpretive_scope</code> certify structure, explicit formula outputs, and epistemic ancestry. The coverage policy forbids certificate-output replay and requires each dependent route to reconstruct its selected <code>ClaimsHold</code> premises. <code>simple_benchmark_retains_equation_nine_formula_package</code>, <code>variational_spectrum_retains_equation_sixty_one_formula_package</code>, and <code>optimized_gap_retains_equation_sixty_three_formula_package</code> keep the staged formulas visible; <code>all_routes_are_semantically_realizable</code> constructs all eighteen routes and <code>route_semantic_realization_is_exhaustive</code> exposes that result.</p></div>
+      </section>
+
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This ledger lists every public theorem and every constructor of the five source-map vocabularies; it adds no physical claim.</p>
+
+          <div class="identifier-group"><h3>Primary semantic theorems (45)</h3><p class="identifier-run"><code>equation_nine_makes_selected_simple_energy_positive</code><span aria-hidden="true"> · </span><code>named_variational_outputs_do_not_supply_printed_energy_formulas</code><span aria-hidden="true"> · </span><code>equation_nine_package_exposes_positive_selected_simple_energy</code><span aria-hidden="true"> · </span><code>landau_input_and_density_mode_calculation_establish_simple_benchmark</code><span aria-hidden="true"> · </span><code>established_simple_benchmark_retains_equation_nine_formula_package</code><span aria-hidden="true"> · </span><code>simple_trial_packet_calculation_establishes_continuity_failure</code><span aria-hidden="true"> · </span><code>continuity_failure_and_variation_establish_return_flow_mechanism</code><span aria-hidden="true"> · </span><code>return_flow_mechanism_establishes_symmetrized_linearized_trial</code><span aria-hidden="true"> · </span><code>backflow_trial_and_qualified_assessment_establish_vortex_picture</code><span aria-hidden="true"> · </span><code>diffraction_and_identity_inputs_establish_kirkwood_correction</code><span aria-hidden="true"> · </span><code>corrected_kirkwood_input_establishes_controlled_correlation_integrals</code><span aria-hidden="true"> · </span><code>backflow_and_correlations_establish_nonzero_norm</code><span aria-hidden="true"> · </span><code>backflow_and_correlations_establish_energy_numerator</code><span aria-hidden="true"> · </span><code>norm_numerator_and_variational_calculation_establish_improved_spectrum</code><span aria-hidden="true"> · </span><code>established_improved_spectrum_retains_equation_sixty_one_formula_package</code><span aria-hidden="true"> · </span><code>variational_spectrum_and_optimization_establish_roton_gap</code><span aria-hidden="true"> · </span><code>established_optimized_gap_retains_equation_sixty_three_formula_package</code><span aria-hidden="true"> · </span><code>optimized_spectrum_and_regime_assessment_establish_momentum_scope</code><span aria-hidden="true"> · </span><code>correlations_gap_and_error_budget_establish_accuracy_scope</code><span aria-hidden="true"> · </span><code>optimized_gap_and_regime_scope_establish_thermodynamic_qualification</code><span aria-hidden="true"> · </span><code>all_routes_establish_complete_scoped_result</code><span aria-hidden="true"> · </span><code>momentum_resolved_variational_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>paper_inputs_make_shared_ground_state_momentum_setup</code><span aria-hidden="true"> · </span><code>feynman_cohen_source_inputs_make_shared_variational_route_applicable</code><span aria-hidden="true"> · </span><code>feynman_cohen_source_inputs_realize_structural_sector_bound_explanation</code><span aria-hidden="true"> · </span><code>symmetrized_linearized_backflow_with_controlled_correlations_realizes_source_structural_sector_bound_explanation</code><span aria-hidden="true"> · </span><code>improved_spectrum_realizes_shared_momentum_bound</code><span aria-hidden="true"> · </span><code>improved_spectrum_exhibits_nonvacuous_shared_momentum_bound</code><span aria-hidden="true"> · </span><code>variational_model_inputs_establish_shared_grounding</code><span aria-hidden="true"> · </span><code>established_spectrum_and_model_inputs_establish_grounded_shared_bound</code><span aria-hidden="true"> · </span><code>improved_spectrum_and_model_inputs_establish_grounded_shared_bound</code><span aria-hidden="true"> · </span><code>grounded_feynman_cohen_bound_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>simple_phonon_exactness_does_not_supply_roton_exactness</code><span aria-hidden="true"> · </span><code>variational_upper_bound_does_not_supply_exact_sector_energy</code><span aria-hidden="true"> · </span><code>kirkwood_limits_do_not_supply_rigorous_identity_proof</code><span aria-hidden="true"> · </span><code>pair_diffraction_data_do_not_supply_exact_three_body_data</code><span aria-hidden="true"> · </span><code>current_conserving_backflow_does_not_supply_vortex_ontology</code><span aria-hidden="true"> · </span><code>vortex_interpretation_does_not_supply_exact_ontology</code><span aria-hidden="true"> · </span><code>linearized_high_momentum_limit_does_not_supply_nonlinear_calculation</code><span aria-hidden="true"> · </span><code>calculated_high_branch_does_not_make_it_lowest</code><span aria-hidden="true"> · </span><code>good_gap_energy_does_not_guarantee_all_observables</code><span aria-hidden="true"> · </span><code>reasonable_wave_function_judgment_does_not_supply_exact_energy</code><span aria-hidden="true"> · </span><code>finite_error_interval_does_not_supply_single_mode_saturation</code><span aria-hidden="true"> · </span><code>complete_result_retains_upper_bound_and_error_interval</code><span aria-hidden="true"> · </span><code>complete_result_retains_nonexact_and_high_momentum_scope</code></p></div>
+
+          <div class="identifier-group"><h3>Coverage theorems (24)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>landau_benchmark_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>simple_benchmark_retains_equation_nine_formula_package</code><span aria-hidden="true"> · </span><code>simple_trial_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>localized_packet_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>return_flow_mechanism_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>backflow_trial_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>vortex_interpretation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>diffraction_data_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>correlation_identity_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>kirkwood_correction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>correlation_remainder_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>improved_norm_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>improved_numerator_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>variational_spectrum_retains_equation_sixty_one_formula_package</code><span aria-hidden="true"> · </span><code>variational_spectrum_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>optimized_gap_retains_equation_sixty_three_formula_package</code><span aria-hidden="true"> · </span><code>optimized_gap_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>momentum_regime_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>accuracy_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>thermodynamic_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_scoped_result_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p></div>
+
+          <div class="identifier-group"><h3>Source-map theorems (14)</h3><p class="identifier-run"><code>argument_wellFormed</code> - <code>argument_auditable</code> - <code>routes_wellFormed</code> - <code>formula_routes_expose_equations_nine_sixty_one_and_sixty_three</code> - <code>routes_have_exact_predecessor_graph</code> - <code>calculation_and_assessment_contracts_are_independent_hypotheses</code> - <code>root_inputs_are_independent_hypotheses</code> - <code>result_steps_apply_selected_inputs_and_contracts</code> - <code>complete_result_applies_all_selected_outputs</code> - <code>dependent_routes_consume_certified_predecessor_outputs</code> - <code>return_flow_result_retains_physical_principle</code> - <code>improved_spectrum_retains_controlled_approximations</code> - <code>complete_result_retains_experimental_input</code> - <code>complete_result_retains_interpretive_scope</code></p></div>
+
+          <div class="identifier-group"><h3>Semantic atoms (36)</h3><p class="identifier-run"><code>landauSpectrumBenchmark</code><span aria-hidden="true"> · </span><code>simpleTrialSetup</code><span aria-hidden="true"> · </span><code>simpleTrialCalculation</code><span aria-hidden="true"> · </span><code>establishedSimpleTrialBenchmark</code><span aria-hidden="true"> · </span><code>equationNineFormulaPackage</code><span aria-hidden="true"> · </span><code>localizedPacketDiagnosisCalculation</code><span aria-hidden="true"> · </span><code>establishedLocalizedPacketDiagnosis</code><span aria-hidden="true"> · </span><code>returnFlowMechanismCalculation</code><span aria-hidden="true"> · </span><code>establishedReturnFlowMechanism</code><span aria-hidden="true"> · </span><code>backflowTrialCalculation</code><span aria-hidden="true"> · </span><code>establishedBackflowTrial</code><span aria-hidden="true"> · </span><code>vortexInterpretationAssessment</code><span aria-hidden="true"> · </span><code>establishedQualifiedVortexInterpretation</code><span aria-hidden="true"> · </span><code>establishedDiffractionDataScope</code><span aria-hidden="true"> · </span><code>establishedCorrelationIdentityScope</code><span aria-hidden="true"> · </span><code>kirkwoodCorrectionCalculation</code><span aria-hidden="true"> · </span><code>establishedKirkwoodCorrection</code><span aria-hidden="true"> · </span><code>correlationRemainderCalculation</code><span aria-hidden="true"> · </span><code>establishedControlledCorrelationInputs</code><span aria-hidden="true"> · </span><code>improvedNormCalculation</code><span aria-hidden="true"> · </span><code>establishedImprovedNorm</code><span aria-hidden="true"> · </span><code>improvedNumeratorCalculation</code><span aria-hidden="true"> · </span><code>establishedImprovedNumerator</code><span aria-hidden="true"> · </span><code>improvedVariationalCalculation</code><span aria-hidden="true"> · </span><code>establishedImprovedVariationalSpectrum</code><span aria-hidden="true"> · </span><code>equationSixtyOneFormulaPackage</code><span aria-hidden="true"> · </span><code>optimizedGapCalculation</code><span aria-hidden="true"> · </span><code>establishedOptimizedRotonGap</code><span aria-hidden="true"> · </span><code>equationSixtyThreeFormulaPackage</code><span aria-hidden="true"> · </span><code>momentumRegimeAssessment</code><span aria-hidden="true"> · </span><code>establishedMomentumRegimeScope</code><span aria-hidden="true"> · </span><code>accuracyAssessmentCalculation</code><span aria-hidden="true"> · </span><code>establishedAccuracyAssessment</code><span aria-hidden="true"> · </span><code>thermodynamicScopeAssessment</code><span aria-hidden="true"> · </span><code>establishedThermodynamicScope</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p></div>
+
+          <div class="identifier-group"><h3>Claim identifiers (36)</h3><p class="identifier-run"><code>landauBenchmark</code><span aria-hidden="true"> · </span><code>simpleSetup</code><span aria-hidden="true"> · </span><code>simpleCalculation</code><span aria-hidden="true"> · </span><code>simpleBenchmark</code><span aria-hidden="true"> · </span><code>simpleFormula</code><span aria-hidden="true"> · </span><code>packetCalculation</code><span aria-hidden="true"> · </span><code>packetDiagnosis</code><span aria-hidden="true"> · </span><code>mechanismCalculation</code><span aria-hidden="true"> · </span><code>returnFlowMechanism</code><span aria-hidden="true"> · </span><code>trialCalculation</code><span aria-hidden="true"> · </span><code>backflowTrial</code><span aria-hidden="true"> · </span><code>vortexAssessment</code><span aria-hidden="true"> · </span><code>vortexInterpretation</code><span aria-hidden="true"> · </span><code>diffractionData</code><span aria-hidden="true"> · </span><code>correlationIdentities</code><span aria-hidden="true"> · </span><code>kirkwoodCalculation</code><span aria-hidden="true"> · </span><code>kirkwoodCorrection</code><span aria-hidden="true"> · </span><code>remainderCalculation</code><span aria-hidden="true"> · </span><code>controlledCorrelations</code><span aria-hidden="true"> · </span><code>normCalculation</code><span aria-hidden="true"> · </span><code>improvedNorm</code><span aria-hidden="true"> · </span><code>numeratorCalculation</code><span aria-hidden="true"> · </span><code>improvedNumerator</code><span aria-hidden="true"> · </span><code>variationalCalculation</code><span aria-hidden="true"> · </span><code>improvedSpectrum</code><span aria-hidden="true"> · </span><code>spectrumFormula</code><span aria-hidden="true"> · </span><code>optimizationCalculation</code><span aria-hidden="true"> · </span><code>optimizedGap</code><span aria-hidden="true"> · </span><code>gapFormula</code><span aria-hidden="true"> · </span><code>regimeAssessment</code><span aria-hidden="true"> · </span><code>momentumScope</code><span aria-hidden="true"> · </span><code>accuracyCalculation</code><span aria-hidden="true"> · </span><code>accuracyAssessment</code><span aria-hidden="true"> · </span><code>thermodynamicAssessment</code><span aria-hidden="true"> · </span><code>thermodynamicScope</code><span aria-hidden="true"> · </span><code>completeResult</code></p></div>
+
+          <div class="identifier-group"><h3>Step identifiers (36)</h3><p class="identifier-run"><code>stateLandauBenchmark</code><span aria-hidden="true"> · </span><code>stateSimpleSetup</code><span aria-hidden="true"> · </span><code>importSimpleCalculation</code><span aria-hidden="true"> · </span><code>deriveSimpleBenchmark</code><span aria-hidden="true"> · </span><code>retainEquationNineFormulaPackage</code><span aria-hidden="true"> · </span><code>importPacketCalculation</code><span aria-hidden="true"> · </span><code>derivePacketDiagnosis</code><span aria-hidden="true"> · </span><code>importMechanismCalculation</code><span aria-hidden="true"> · </span><code>deriveReturnFlowMechanism</code><span aria-hidden="true"> · </span><code>importTrialCalculation</code><span aria-hidden="true"> · </span><code>deriveBackflowTrial</code><span aria-hidden="true"> · </span><code>importVortexAssessment</code><span aria-hidden="true"> · </span><code>deriveVortexInterpretation</code><span aria-hidden="true"> · </span><code>stateDiffractionData</code><span aria-hidden="true"> · </span><code>stateCorrelationIdentities</code><span aria-hidden="true"> · </span><code>importKirkwoodCalculation</code><span aria-hidden="true"> · </span><code>deriveKirkwoodCorrection</code><span aria-hidden="true"> · </span><code>importRemainderCalculation</code><span aria-hidden="true"> · </span><code>deriveControlledCorrelations</code><span aria-hidden="true"> · </span><code>importNormCalculation</code><span aria-hidden="true"> · </span><code>deriveImprovedNorm</code><span aria-hidden="true"> · </span><code>importNumeratorCalculation</code><span aria-hidden="true"> · </span><code>deriveImprovedNumerator</code><span aria-hidden="true"> · </span><code>importVariationalCalculation</code><span aria-hidden="true"> · </span><code>deriveImprovedSpectrum</code><span aria-hidden="true"> · </span><code>retainEquationSixtyOneFormulaPackage</code><span aria-hidden="true"> · </span><code>importOptimizationCalculation</code><span aria-hidden="true"> · </span><code>deriveOptimizedGap</code><span aria-hidden="true"> · </span><code>retainEquationSixtyThreeFormulaPackage</code><span aria-hidden="true"> · </span><code>importRegimeAssessment</code><span aria-hidden="true"> · </span><code>deriveMomentumScope</code><span aria-hidden="true"> · </span><code>importAccuracyCalculation</code><span aria-hidden="true"> · </span><code>deriveAccuracyAssessment</code><span aria-hidden="true"> · </span><code>importThermodynamicAssessment</code><span aria-hidden="true"> · </span><code>deriveThermodynamicScope</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p></div>
+
+          <div class="identifier-group"><h3>Route identifiers (18)</h3><p class="identifier-run"><code>landauBenchmark</code><span aria-hidden="true"> · </span><code>simpleTrial</code><span aria-hidden="true"> · </span><code>localizedPacket</code><span aria-hidden="true"> · </span><code>returnFlowMechanism</code><span aria-hidden="true"> · </span><code>backflowTrial</code><span aria-hidden="true"> · </span><code>vortexInterpretation</code><span aria-hidden="true"> · </span><code>diffractionData</code><span aria-hidden="true"> · </span><code>correlationIdentities</code><span aria-hidden="true"> · </span><code>kirkwoodCorrection</code><span aria-hidden="true"> · </span><code>correlationRemainders</code><span aria-hidden="true"> · </span><code>improvedNorm</code><span aria-hidden="true"> · </span><code>improvedNumerator</code><span aria-hidden="true"> · </span><code>variationalSpectrum</code><span aria-hidden="true"> · </span><code>optimizedGap</code><span aria-hidden="true"> · </span><code>momentumRegimes</code><span aria-hidden="true"> · </span><code>accuracyAssessment</code><span aria-hidden="true"> · </span><code>thermodynamicScope</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p></div>
+
+          <div class="identifier-group"><h3>Route kinds (18)</h3><p class="identifier-run"><code>inheritedSpectrumAndThermodynamicBenchmark</code><span aria-hidden="true"> · </span><code>densityModeVariationalBenchmark</code><span aria-hidden="true"> · </span><code>localizedPacketContinuityDiagnosis</code><span aria-hidden="true"> · </span><code>currentConservingReturnFlowMechanism</code><span aria-hidden="true"> · </span><code>symmetrizedLinearizedTrialConstruction</code><span aria-hidden="true"> · </span><code>qualifiedVortexRingInterpretation</code><span aria-hidden="true"> · </span><code>diffractionInputControl</code><span aria-hidden="true"> · </span><code>zeroTemperatureCorrelationIdentities</code><span aria-hidden="true"> · </span><code>correctedKirkwoodApproximation</code><span aria-hidden="true"> · </span><code>residualCorrelationIntegralControl</code><span aria-hidden="true"> · </span><code>normalizationCalculation</code><span aria-hidden="true"> · </span><code>energyNumeratorCalculation</code><span aria-hidden="true"> · </span><code>momentumSectorVariationalComparison</code><span aria-hidden="true"> · </span><code>returnFlowOptimizationAndGap</code><span aria-hidden="true"> · </span><code>momentumRegimeQualification</code><span aria-hidden="true"> · </span><code>numericalErrorBudget</code><span aria-hidden="true"> · </span><code>thermodynamicQualification</code><span aria-hidden="true"> · </span><code>completePaperAssessment</code></p></div>
+        </div>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (14)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>formula_routes_expose_equations_nine_sixty_one_and_sixty_three</code>, <code>routes_have_exact_predecessor_graph</code>, <code>calculation_and_assessment_contracts_are_independent_hypotheses</code>, <code>root_inputs_are_independent_hypotheses</code>, <code>result_steps_apply_selected_inputs_and_contracts</code>, <code>complete_result_applies_all_selected_outputs</code>, <code>dependent_routes_consume_certified_predecessor_outputs</code>, <code>return_flow_result_retains_physical_principle</code>, <code>improved_spectrum_retains_controlled_approximations</code>, <code>complete_result_retains_experimental_input</code>, <code>complete_result_retains_interpretive_scope</code></p></div>
+      </section>
+    </details>
+          <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="landauBenchmark">
+        <h3 data-route-field="identifier"><code>landauBenchmark</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>inheritedSpectrumAndThermodynamicBenchmark</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateLandauBenchmark</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>landauBenchmark</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="simpleTrial">
+        <h3 data-route-field="identifier"><code>simpleTrial</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>densityModeVariationalBenchmark</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>landauBenchmark</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSimpleSetup</code>, <code>importSimpleCalculation</code>, <code>deriveSimpleBenchmark</code>, <code>retainEquationNineFormulaPackage</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>simpleFormula</code>, <code>simpleBenchmark</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="localizedPacket">
+        <h3 data-route-field="identifier"><code>localizedPacket</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>localizedPacketContinuityDiagnosis</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>simpleTrial</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>importPacketCalculation</code>, <code>derivePacketDiagnosis</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>packetDiagnosis</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="returnFlowMechanism">
+        <h3 data-route-field="identifier"><code>returnFlowMechanism</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>currentConservingReturnFlowMechanism</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>localizedPacket</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>importMechanismCalculation</code>, <code>deriveReturnFlowMechanism</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>returnFlowMechanism</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="backflowTrial">
+        <h3 data-route-field="identifier"><code>backflowTrial</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>symmetrizedLinearizedTrialConstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>returnFlowMechanism</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>importTrialCalculation</code>, <code>deriveBackflowTrial</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>backflowTrial</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="vortexInterpretation">
+        <h3 data-route-field="identifier"><code>vortexInterpretation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedVortexRingInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>backflowTrial</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>importVortexAssessment</code>, <code>deriveVortexInterpretation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>vortexInterpretation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="diffractionData">
+        <h3 data-route-field="identifier"><code>diffractionData</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>diffractionInputControl</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDiffractionData</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>diffractionData</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="correlationIdentities">
+        <h3 data-route-field="identifier"><code>correlationIdentities</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>zeroTemperatureCorrelationIdentities</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCorrelationIdentities</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>correlationIdentities</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="kirkwoodCorrection">
+        <h3 data-route-field="identifier"><code>kirkwoodCorrection</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>correctedKirkwoodApproximation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>diffractionData</code>, <code>correlationIdentities</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>importKirkwoodCalculation</code>, <code>deriveKirkwoodCorrection</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>kirkwoodCorrection</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="correlationRemainders">
+        <h3 data-route-field="identifier"><code>correlationRemainders</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>residualCorrelationIntegralControl</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>kirkwoodCorrection</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>importRemainderCalculation</code>, <code>deriveControlledCorrelations</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>controlledCorrelations</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="improvedNorm">
+        <h3 data-route-field="identifier"><code>improvedNorm</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>normalizationCalculation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>backflowTrial</code>, <code>correlationRemainders</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>importNormCalculation</code>, <code>deriveImprovedNorm</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>improvedNorm</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="improvedNumerator">
+        <h3 data-route-field="identifier"><code>improvedNumerator</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>energyNumeratorCalculation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>backflowTrial</code>, <code>correlationRemainders</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>importNumeratorCalculation</code>, <code>deriveImprovedNumerator</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>improvedNumerator</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="variationalSpectrum">
+        <h3 data-route-field="identifier"><code>variationalSpectrum</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>momentumSectorVariationalComparison</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>improvedNorm</code>, <code>improvedNumerator</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>importVariationalCalculation</code>, <code>deriveImprovedSpectrum</code>, <code>retainEquationSixtyOneFormulaPackage</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>spectrumFormula</code>, <code>improvedSpectrum</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="optimizedGap">
+        <h3 data-route-field="identifier"><code>optimizedGap</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>returnFlowOptimizationAndGap</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>variationalSpectrum</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>importOptimizationCalculation</code>, <code>deriveOptimizedGap</code>, <code>retainEquationSixtyThreeFormulaPackage</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>gapFormula</code>, <code>optimizedGap</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="momentumRegimes">
+        <h3 data-route-field="identifier"><code>momentumRegimes</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>momentumRegimeQualification</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>optimizedGap</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>importRegimeAssessment</code>, <code>deriveMomentumScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>momentumScope</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="accuracyAssessment">
+        <h3 data-route-field="identifier"><code>accuracyAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>numericalErrorBudget</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>correlationRemainders</code>, <code>optimizedGap</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>importAccuracyCalculation</code>, <code>deriveAccuracyAssessment</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>accuracyAssessment</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="thermodynamicScope">
+        <h3 data-route-field="identifier"><code>thermodynamicScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>thermodynamicQualification</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>optimizedGap</code>, <code>momentumRegimes</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>importThermodynamicAssessment</code>, <code>deriveThermodynamicScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>thermodynamicScope</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeScopedResult">
+        <h3 data-route-field="identifier"><code>completeScopedResult</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>simpleTrial</code>, <code>localizedPacket</code>, <code>returnFlowMechanism</code>, <code>backflowTrial</code>, <code>vortexInterpretation</code>, <code>diffractionData</code>, <code>correlationIdentities</code>, <code>correlationRemainders</code>, <code>variationalSpectrum</code>, <code>optimizedGap</code>, <code>momentumRegimes</code>, <code>accuracyAssessment</code>, <code>thermodynamicScope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content while preserving variational direction, approximation ancestry, uncertainty, momentum scope, and interpretive limits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/FeynmanCohen1956.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/FeynmanCohen1956/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/FeynmanCohen1956/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-simple","label":"Benchmark: simple trial","terms":["simple benchmark","density-mode upper bound","19.1 K"]},
+      {"target":"concept-flow","label":"Mechanism: return flow","terms":["return flow","continuity failure","foreign-atom calculation"]},
+      {"target":"concept-trial","label":"Construction: improved trial","terms":["symmetrized trial","linearized trial","backflow trial"]},
+      {"target":"concept-data","label":"Input: diffraction data","terms":["diffraction data","structure factor","large-momentum uncertainty"]},
+      {"target":"concept-correlation","label":"Input: correlations","terms":["Kirkwood correction","correlation identities","numerical integrals"]},
+      {"target":"concept-bound","label":"Result: variational bound","terms":["variational bound","norm and numerator","upper bound"]},
+      {"target":"concept-gap","label":"Result: optimized gap","terms":["optimized gap","11.5 K","roton minimum"]},
+      {"target":"concept-scope","label":"Scope: momentum regimes","terms":["phonon limit","high momentum","two-excitation state"]},
+      {"target":"concept-vortex","label":"Interpretation: vortex","terms":["vortex picture","exact ontology","quantum delocalized"]},
+      {"target":"eq-benchmark","label":"Relation 1: benchmark","terms":["9.6 K","simple trial energy"]},
+      {"target":"eq-quotient","label":"Relation 2: quotient","terms":["energy numerator","norm weight","sector energy"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Minkowski's 1908 Space and Time lecture.">
+  <title>Space and Time — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 117</span></div>
+      <p class="kicker">Formal reconstruction · printed finite-c hyperboloid formula, transformation group, invariant quadratic form, covariance, Michelson evidence, independent world postulate, reciprocal contraction, light cones, invariant proper time, four-force mechanics, retarded point-charge geometry, qualified charge–mass gravity analogy, and author expectation</p>
+      <h1>Space and Time</h1>
+      <p class="subtitle">From finite-c inertial reexpression to four-dimensional mechanics—while keeping evidence, postulate, calculation, proposal, and expectation distinct</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Hermann Minkowski</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Minkowski1908</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">A positive c and selected coordinates satisfy the printed upper-sheet equation c²t² − x² − y² − z² = 1; the selected change to (x′,y,z,t′) preserves that value and therefore keeps the transformed point on the upper sheet. The finite positive invariant speed identified with light defines a transformation group preserving the spacetime quadratic form, the light-propagation equation, and natural-law covariance, with the Newtonian group recovered as c tends to infinity. The phenomena underdetermine a preferred reference system and allow different space–time projections. Independently, the Michelson null result counts against a detected preferred time direction, while the world postulate asserts equal physical status for inertial times and a projection-independent four-dimensional world. Together with the world-strip calculation this yields the material speed bound and reciprocal length contraction. Light cones then fix invariant causal order for timelike-separated points, exclude causal reach outside both cones, permit frame-dependent order for spacelike points, and support invariant proper time, normalized four-velocity, orthogonal four-acceleration, and curvature-based acceleration. Further supplied calculations yield four-dimensional point mechanics and retarded point-charge electrodynamics. A charge–mass analogy gives only an inertial-source, declared-order Keplerian approximation; no universal gravity law follows. The closing claim that the world postulate will hold universally and gain future confirmation remains an author expectation, not a derivation.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">9 routes · 30 semantic claims · 30 sourced steps · 3 independent roots · 1 finite-c covariance route · 1 experimental-evidence route · 1 world-line kinematics route · 1 causal/proper-time route · 2 dynamical branches · 1 qualified gravity proposal · 1 independent closing expectation · 1 complete synthesis · 1 conditionally grounded shared inertial-frame model · 1 shared light-signal projection · 29 formal countermodels · 13 source-map audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal reconstruction separates mathematical covariance from physical frame equivalence. Finite-c transformations preserve the selected quadratic form and reexpress laws between inertial frames. The world postulate is a further physical principle. The Michelson result motivates the absence of a preferred direction but does not deductively establish the postulate.</p>
+        <p>World-line kinematics feeds invariant causal geometry. Past and future cone relations, proper time, four-velocity, four-acceleration, and hyperbolic curvature then support four-dimensional mechanics and retarded electrodynamics as separate branches.</p>
+        <p>The <a href="../review/LightConePropagation.html">light-cone semantic review</a> exposes the complete selected readout and independent coordinate diagnostics. Its two timelike readings now refer to the same event under the same positive, normalized, subluminal boost used for the spacelike comparison. Positive labels alone do not satisfy this contract. The paper's universal geometry and light-propagation claims remain explicit hypotheses; the selected numerical witness is not a coordinate realization of every abstract worldpoint.</p>
+        <p>The signal route now requires a global time and Euclidean-three-space chart calibrated to the source's own first-frame coordinate values. Strict timelike interior points and direct-light endpoints on the null boundaries have distinct roles. This interpretation yields actual positive signal travel time and distance/time equal to c, as well as the shared signal-exclusion result. It does not supply coordinate realizations of all worldlines, proper-time derivatives, force laws, or changes of frame.</p>
+        <p>The gravitational analogy and the lecture's closing universal expectation are deliberately not promoted. The former has qualified Keplerian support in a special approximation; the latter remains an expectation whose universal validity is not derived by the paper.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement below comes only from <code>Minkowski1908.lean</code>, its imported <code>CausalCoordinates.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The displayed section-I coordinate equation is now a value-level Lean formula and its quadratic package is an explicit source-route output; transformation-group, contraction, proper-time, force, retarded-field, and gravity calculations remain explicit proposition-valued inputs.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#covariance-evidence">2 · Covariance and evidence</a><a href="#worldline">3 · World-line kinematics</a><a href="#causal-geometry">4 · Causal geometry</a><a href="#dynamics">5 · Four-dimensional dynamics</a><a href="#electrodynamics">6 · Point charges</a><a href="#gravity-closing">7 · Gravity and closing</a><a href="#shared-semantics">8 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Geometry, evidence, postulate, dynamics, proposal, and expectation occupy different routes</h2></div>
+        <p class="lead dropcap">The finite-c group, Michelson evidence, and closing expectation are independent roots. World-line kinematics depends on finite-c invariance but introduces the world postulate independently. Causal proper-time geometry depends on the kinematics. Four-dimensional mechanics and point-charge electrodynamics then branch from the causal route. Gravity is a qualified extension of electrodynamics; the closing expectation mentions the world postulate but is not a logical consequence of the world-line route. A final route assembles all eight outputs.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-independent"><div class="route-node primary"><strong>Finite-c invariance</strong><span>quadratic form · light equation · law covariance · Newtonian limit · differing projections</span></div><div class="route-node mode"><strong>Michelson evidence</strong><span>orientation test · null result · preferred time direction not detected</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ finite-c route plus independent world postulate</div>
+          <div class="route-node entropy"><strong>World-line kinematics</strong><span>timelike motion · speed below light · reciprocal contraction · frame-relative projections</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node extension"><strong>Causal proper-time geometry</strong><span>past/future cones · spacelike exclusion · invariant order · proper time · orthogonal acceleration</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ two branches</div>
+          <div class="route-columns"><div class="route-branch"><div class="route-node primary"><strong>Four-dimensional mechanics</strong><span>momentum · four-force · energy · Newtonian limit</span></div></div><div class="route-branch"><div class="route-node mode"><strong>Point-charge electrodynamics</strong><span>retarded source · potential · field · frame-relative E/B split · four-force</span></div><div class="route-arrow" aria-hidden="true">↓</div><div class="route-node warning"><strong>Qualified gravity analogy</strong><span>charge-to-mass proposal · inertial source · Kepler approximation · no universal law</span></div></div></div>
+          <div class="route-independent"><div class="route-node warning"><strong>Closing expectation</strong><span>universal world postulate expected · future confirmation expected · not derived</span></div><div class="route-node primary"><strong>Complete paper</strong><span>all eight route conclusions assembled without status erasure</span></div></div>
+          <figcaption id="route-caption">Figure 1. Nine routes. The complete conclusion preserves the different evidential and epistemic status of every branch.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Finite-c setup to invariant transformation group</td><td><span class="status deferred">deferred group calculation</span></td><td>Covariance reexpresses laws; it does not alone physically identify frames.</td></tr>
+          <tr><td>Michelson null result to no detected direction</td><td><span class="status interpretation">experimental evidence</span></td><td>The null result does not deduce the world postulate.</td></tr>
+          <tr><td>World postulate plus strip calculation to contraction</td><td><span class="status paper-derivation">paper kinematics</span></td><td>The physical postulate and deferred contraction calculation are both required.</td></tr>
+          <tr><td>Light cones to causal and proper-time geometry</td><td><span class="status deferred">deferred geometric calculation</span></td><td>The world postulate does not itself supply dynamics.</td></tr>
+          <tr><td>Causal geometry to mechanics and electrodynamics</td><td><span class="status imported">supplied calculations</span></td><td>Force and point-charge calculations remain explicit inputs.</td></tr>
+          <tr><td>Point-charge law to gravity</td><td><span class="status expectation">author proposal</span></td><td>Only a special inertial-source approximation is checked.</td></tr>
+          <tr><td>World postulate to universal validity</td><td><span class="status expectation">author expectation</span></td><td>Universal validity and future confirmation are not derivations.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="covariance-evidence">
+        <div class="section-head"><span class="section-number">02</span><h2>Finite-c covariance and Michelson evidence answer different questions</h2></div>
+        <p class="lead">The finite-c setup selects two inertial frames, a transformation belonging to the relativistic group, a finite positive invariant speed identified with light, coordinates for a common worldpoint, and two representations of the same physical situation.</p>
+
+        <div class="equation" id="eq-hyperboloid">
+          c &gt; 0, &nbsp; t &gt; 0, &nbsp; c²t² − x² − y² − z² = 1,
+          <br>
+          (x,y,z,t) → (x′,y,z,t′), &nbsp; t′ &gt; 0,
+          &nbsp; c²t′² − x′² − y² − z² = c²t² − x² − y² − z²,
+          <br>
+          ⇒ c²t′² − x′² − y² − z² = 1 with t′ &gt; 0.
+          <span class="condition"><code>FiniteCQuadraticFormulaPackageAt</code> and <code>finite_c_quadratic_preservation_carries_selected_point_to_upper_hyperboloid</code>; section I, p. 3</span>
+          <span class="eqno">(1a)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-finite-c">
+          finite-c transformation group preserves the spacetime quadratic form,
+          <br>
+          preserves the light-propagation equation and natural-law covariance,
+          <br>
+          tends to the Newtonian group as c tends to infinity,
+          and permits distinct projections of one situation.
+          <span class="condition"><code>EstablishedFiniteCInvariance</code>; section I</span>
+          <span class="eqno">(1b)</span>
+        </div>
+
+        <p>The conclusion includes reference-system underdetermination by phenomena, but physical equivalence is not hidden inside covariance. The countermodel <code>covariance_alone_does_not_identify_frames_physically</code> blocks that shortcut.</p>
+
+        <p>The Michelson route separately assumes a rigid-body orientation test whose preferred-direction effect would be detectable, together with the null result.</p>
+
+        <div class="equation" id="eq-michelson">
+          detectable orientation-dependent preferred direction
+          + Michelson null result
+          <br>
+          ⇒ no preferred time direction was experimentally detected.
+          <span class="condition"><code>michelson_null_result_counts_against_a_distinguished_time_direction</code>; section II</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>This is motivation, not deduction of the world postulate; a formal countermodel says exactly so.</p>
+      </section>
+
+      <section id="worldline">
+        <div class="section-head"><span class="section-number">03</span><h2>The world postulate turns invariant reexpression into frame-relative kinematics</h2></div>
+        <p class="lead">The world postulate combines natural-law covariance, absence of a preferred inertial frame, a four-dimensional world independent of projection, and frame-relative space/time projections. The material setup supplies a timelike worldline, a local rest frame, a body at rest in the second frame, and its rest length.</p>
+
+        <div class="equation" id="eq-world-postulate">
+          one four-dimensional world independent of projection,
+          <br>
+          no preferred inertial frame,
+          &nbsp; space and time decompositions are frame relative.
+          <span class="condition"><code>WorldPostulate</code>; section II</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>The world-strip calculation then gives a material speed below the invariant light speed, the measured contracted length in the other frame, and reciprocal length contraction.</p>
+
+        <div class="equation conclusion" id="eq-worldline-kinematics">
+          finite-c invariance
+          + world postulate
+          + timelike material worldline
+          + contraction calculation
+          <br>
+          ⇒ speed below light and reciprocal, frame-relative length contraction.
+          <span class="condition"><code>EstablishedWorldLineKinematics</code>; sections I–II</span>
+          <span class="eqno">(4)</span>
+        </div>
+      </section>
+
+      <section id="causal-geometry">
+        <div class="section-head"><span class="section-number">04</span><h2>Light cones divide invariant causal order from frame-dependent temporal order</h2></div>
+        <p class="lead">The setup selects past and future cones at an origin, strictly timelike points inside each cone, a point outside both cones, and timelike and spacelike vectors. Separate null endpoints supply a past light signal to the origin and a future light signal from it. The interior points cannot serve as those direct-light endpoints.</p>
+
+        <p><code>HasCausalCoordinateRealization</code> requires a bijective chart with a real time and three Euclidean spatial coordinates. Spacelike separation means c times absolute elapsed time is less than spatial distance; future causal reach means spatial distance is at most c times elapsed time. Available direct-light propagation has positive elapsed time and equality. <code>SourceCoordinateCalibration</code> connects every chart value to the selected first-frame coordinates and identifies strict cone interiors by a strict inequality. The chart is unique relative to these coordinate data, not a preferred frame of nature.</p>
+
+        <div class="equation conclusion" id="eq-causal-order">
+          light signals lie inside causal reach;
+          points outside both cones are causally excluded;
+          <br>
+          timelike-separated past and future retain order in every frame;
+          spacelike-separated order may vary by frame.
+          <span class="condition"><code>EstablishedCausalProperTimeGeometry</code>; section III</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>The same calculation defines proper time along the worldline, four-velocity, and four-acceleration. The velocity is normalized timelike; acceleration is orthogonal to velocity in the invariant form; and its magnitude is represented by the curvature of the associated hyperbola.</p>
+
+        <div class="equation" id="eq-proper-time">
+          invariant proper time ⇒ normalized four-velocity,
+          <br>
+          four-velocity orthogonal to four-acceleration,
+          &nbsp; acceleration magnitude encoded by worldline curvature.
+          <span class="condition"><code>CausalProperTimeCalculation</code></span>
+          <span class="eqno">(6)</span>
+        </div>
+      </section>
+
+      <section id="dynamics">
+        <div class="section-head"><span class="section-number">05</span><h2>Four-dimensional point mechanics is a separate dynamical calculation</h2></div>
+        <p class="lead">Constant mechanical mass and a motive-force vector form the dynamics setup. The supplied calculation makes the motive force orthogonal to four-velocity, constructs momentum from mass and four-velocity, motion force from mass and four-acceleration, and equates motion and motive forces.</p>
+
+        <div class="equation conclusion" id="eq-four-dynamics">
+          four-momentum = mass × four-velocity,
+          &nbsp; motion force = mass × four-acceleration,
+          <br>
+          equation of motion: motion force = motive force,
+          <br>
+          temporal component gives energy conservation;
+          energy is frame dependent and has the Newtonian limit.
+          <span class="condition"><code>EstablishedFourDimensionalDynamics</code>; section IV</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>The countermodel <code>the_world_postulate_does_not_supply_a_force_law</code> ensures that geometry and physical frame equivalence do not silently generate this dynamical input.</p>
+      </section>
+
+      <section id="electrodynamics">
+        <div class="section-head"><span class="section-number">06</span><h2>Retarded worldline geometry packages point-charge electrodynamics in four-dimensional form</h2></div>
+        <p class="lead">Source and test charges follow timelike worldlines. The past cone of the field point intersects the source worldline uniquely at a retarded source point. The imported calculation builds a Liénard–Wiechert potential, obtains the field from it, and constructs the point-charge four-force.</p>
+
+        <div class="equation conclusion" id="eq-point-charge">
+          unique retarded source point
+          → four-potential → electromagnetic field → point-charge four-force,
+          <br>
+          with force orthogonal to test four-velocity
+          and electric/magnetic decomposition dependent on frame.
+          <span class="condition"><code>EstablishedPointChargeElectrodynamics</code>; section V</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>A frame-relative electric/magnetic split does not remove the underlying field; the corresponding countermodel keeps that distinction explicit.</p>
+      </section>
+
+      <section id="gravity-closing">
+        <div class="section-head"><span class="section-number">07</span><h2>The gravitational analogy is approximate, and the universal closing claim is an expectation</h2></div>
+        <p class="lead">Minkowski proposes replacing the product of charges in the point-force construction by a product of masses. With a zero-acceleration source worldline, the controlled calculation finds the correction equal to unity to the declared order, recovers Kepler's laws using proper time, and matches Newtonian observations to that order.</p>
+
+        <div class="equation conclusion" id="eq-gravity-proposal">
+          charge–mass force analogy
+          + inertial source
+          + declared-order approximation
+          <br>
+          ⇒ proper-time Kepler laws and observational agreement to that order,
+          but no universal gravity law.
+          <span class="condition"><code>EstablishedQualifiedGravityProposal</code>; section V</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>The final route records two author expectations: the world postulate will hold without exception, and further mathematical consequences will receive experimental confirmation. It simultaneously records that universal validity was not derived.</p>
+
+        <div class="equation" id="eq-closing-expectation">
+          universal world postulate: expected;
+          &nbsp; future confirmation: expected;
+          <br>
+          universal validity derived in the paper: no.
+          <span class="condition"><code>ClosingInterpretation</code>; closing paragraph</span>
+          <span class="eqno">(10)</span>
+        </div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">08</span><h2>The paper realizes shared inertial-frame and light-signal semantics without extending their scope</h2></div>
+        <p class="lead">The inertial-frame adapter selects the two distinct frames, finite-c transformation, law, situation, invariant quadratic form as light structure, and relativistic regime. Finite-c setup supplies the inhabited two-frame and finite-light setup; the calculation establishes transformation admissibility, reexpression, light-structure preservation, and law covariance; the world postulate supplies the no-preferred-frame bridge.</p>
+        <p>The source-sensitive theorem retains this original separate-print pp. 1-8 route under the typed <code>finiteCGroupAndWorldPostulate</code> token. It requires the finite-c setup, hyperboloid-group calculation, natural-law covariance, and world postulate, then constructs the shared explanation without treating the established common output as derivational provenance.</p>
+
+        <div class="equation" id="eq-shared-frames">
+          distinct inertial representations of one situation
+          + finite light structure
+          + admissible frame transformation
+          + law covariance
+          + no-preferred-frame bridge
+          <br>
+          ⇒ established shared inertial-frame kinematics.
+          <span class="condition">shared <code>InertialFrameKinematics</code> route</span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <p>The established result retains the direct selected kinematic outputs rather than the derivation route, which is reconstructible from those outputs. The model can be grounded and transferred to arbitrary theory/world semantics only from the finite-c setup plus explicit theory-use, representation, and claim-transfer bridges; grounding does not assume the group calculation, covariance, world-postulate bridge, route, or established result. A second, narrower adapter projects the lecture's light-exchange relation into shared causal locality: finite light propagation plus outside-cone causal exclusion yields no spacelike signaling. It does not assert every later notion of causal influence.</p>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-covariance" data-concept-definition><h3>Finite-c covariance</h3><p>Invariant preservation and lawful reexpression under the selected finite-light-speed transformation group.</p><span class="source-anchor"><code>EstablishedFiniteCInvariance</code></span></article>
+          <article class="concept-entry" id="concept-michelson" data-concept-definition><h3>Michelson evidence</h3><p>Experimental non-detection of an orientation-dependent preferred time direction, not a proof of the world postulate.</p><span class="source-anchor"><code>MichelsonEvidenceCalculation</code></span></article>
+          <article class="concept-entry" id="concept-world-postulate" data-concept-definition><h3>World postulate</h3><p>The independent physical principle of a projection-independent four-dimensional world and no preferred inertial frame.</p><span class="source-anchor"><code>WorldPostulate</code></span></article>
+          <article class="concept-entry" id="concept-worldline" data-concept-definition><h3>Frame-relative world-line kinematics</h3><p>Timelike speed bound and reciprocal contraction obtained from invariance, material setup, postulate, and calculation.</p><span class="source-anchor"><code>EstablishedWorldLineKinematics</code></span></article>
+          <article class="concept-entry" id="concept-causal" data-concept-definition><h3>Causal proper-time geometry</h3><p>Light-cone order, spacelike exclusion, proper time, orthogonal acceleration, and curvature.</p><span class="source-anchor"><code>EstablishedCausalProperTimeGeometry</code></span></article>
+          <article class="concept-entry" id="concept-dynamics" data-concept-definition><h3>Four-dimensional mechanics</h3><p>The supplied momentum, force, equation-of-motion, energy, and Newtonian-limit calculation.</p><span class="source-anchor"><code>EstablishedFourDimensionalDynamics</code></span></article>
+          <article class="concept-entry" id="concept-charge" data-concept-definition><h3>Retarded point-charge geometry</h3><p>The unique retarded source point, potential, field, frame-relative E/B split, and four-force.</p><span class="source-anchor"><code>EstablishedPointChargeElectrodynamics</code></span></article>
+          <article class="concept-entry" id="concept-gravity" data-concept-definition><h3>Qualified gravity analogy</h3><p>A charge–mass proposal with special approximate Keplerian support and no universal law.</p><span class="source-anchor"><code>EstablishedQualifiedGravityProposal</code></span></article>
+          <article class="concept-entry" id="concept-closing" data-concept-definition><h3>Closing author expectation</h3><p>Expected universal validity and future confirmation, explicitly distinguished from derivation.</p><span class="source-anchor"><code>ClosingInterpretation</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared inertial and causal semantics</h3><p>The reusable inertial-frame model and the narrow light-signal propagation projection.</p><span class="source-anchor"><code>selectedInertialFrameModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, blocked shortcuts, and provenance</h2></div>
+        <p>The source map declares nine routes, thirty claims, and thirty sourced steps. Coverage assigns every claim proposition-valued semantics, certifies every route from exact checked premise maps, and constructs exhaustive realization from twenty raw paper-local inputs. The complete eight-part synthesis is the declared main conclusion.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Finite-c invariance</td><td>—</td><td>Printed quadratic formula package, covariant inertial reexpression, and projections</td><td><span class="status deferred">independent group-calculation root</span></td></tr>
+          <tr><td>Michelson evidence</td><td>—</td><td>Preferred time direction not detected</td><td><span class="status interpretation">independent experimental root</span></td></tr>
+          <tr><td>World-line kinematics</td><td>Finite-c invariance</td><td>World postulate, speed bound, contraction</td><td><span class="status paper-derivation">postulate plus calculation</span></td></tr>
+          <tr><td>Causal proper-time geometry</td><td>World-line kinematics</td><td>Causal order, proper time, acceleration geometry</td><td><span class="status deferred">geometric calculation</span></td></tr>
+          <tr><td>Four-dimensional dynamics</td><td>Causal geometry</td><td>Four-force mechanics and energy</td><td><span class="status deferred">mechanics calculation</span></td></tr>
+          <tr><td>Point-charge electrodynamics</td><td>Causal geometry</td><td>Retarded field and point-charge force</td><td><span class="status imported">point-charge calculation</span></td></tr>
+          <tr><td>Qualified gravity proposal</td><td>Point-charge electrodynamics</td><td>Approximate Keplerian support, no universal law</td><td><span class="status expectation">charge–mass analogy</span></td></tr>
+          <tr><td>Closing interpretation</td><td>World-line kinematics</td><td>Two expectations plus nonderivation</td><td><span class="status expectation">author expectation</span></td></tr>
+          <tr><td>Complete paper</td><td>All eight routes above</td><td>Complete ordered conclusions</td><td><span class="status deduction">logical synthesis</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Finite-c · <code>finite_c_route_is_semantically_realized</code></summary><div>Certifies the complete transformation, retained printed quadratic formula package, form, light, covariance, limit, underdetermination, and projection result.</div></details>
+        <details><summary>Michelson · <code>michelson_route_is_semantically_realized</code></summary><div>Certifies the experimental setup and the qualified preferred-direction non-detection.</div></details>
+        <details><summary>World line · <code>world_line_route_is_semantically_realized</code></summary><div>Consumes finite-c invariance and adds the independent world postulate, material setup, and contraction calculation.</div></details>
+        <details><summary>Causal geometry · <code>causal_route_is_semantically_realized</code></summary><div>Consumes kinematics and certifies every cone, order, proper-time, velocity, acceleration, orthogonality, and curvature output.</div></details>
+        <details><summary>Dynamics · <code>dynamics_route_is_semantically_realized</code></summary><div>Consumes causal geometry and adds the point-mechanics setup and complete four-dynamics calculation.</div></details>
+        <details><summary>Point charge · <code>point_charge_route_is_semantically_realized</code></summary><div>Consumes causal geometry and adds the source/test worldlines and imported retarded-field calculation.</div></details>
+        <details><summary>Gravity · <code>gravity_route_is_semantically_realized</code></summary><div>Consumes electrodynamics and retains the proposal, inertial-source approximation, calculation, and universal-law limitation.</div></details>
+        <details><summary>Closing · <code>closing_route_is_semantically_realized</code></summary><div>Independently certifies the two author expectations together with nonderivation; earlier kinematics is not a fake page-order premise.</div></details>
+        <details><summary>Complete paper · <code>complete_paper_route_is_semantically_realized</code></summary><div>Consumes the eight checked route-output claims and assembles the distinct conclusions without changing their status.</div></details>
+
+        <h3>All thirty source-mapped claims</h3>
+        <table><thead><tr><th>Claim group</th><th>Source anchor</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Finite-c setup, group calculation, invariance, printed quadratic formula package</td><td>section I, pp. 1–5</td><td>Physical setup, deferred calculation, derivation, retained formula output</td></tr>
+          <tr><td>Michelson setup, calculation, non-detection</td><td>section II, pp. 6–7</td><td>Imported evidence and interpretive inference</td></tr>
+          <tr><td>World postulate, world-line setup, contraction, kinematics</td><td>section II, pp. 5–8</td><td>Physical principle, deferred calculation, derivation</td></tr>
+          <tr><td>Causal setup, calculation, proper-time geometry</td><td>section III, pp. 8–10</td><td>Definition, deferred calculation, derivation</td></tr>
+          <tr><td>Dynamics setup, calculation, result</td><td>section IV, pp. 10–11</td><td>Physical setup, deferred calculation, derivation</td></tr>
+          <tr><td>Point-charge setup, calculation, result</td><td>section V, pp. 11–13</td><td>Physical setup, imported calculation, derivation</td></tr>
+          <tr><td>Gravity proposal, inertial source, approximation, limitation, result</td><td>section V, pp. 13–14</td><td>Author proposal, controlled approximation, open obligation</td></tr>
+          <tr><td>Universal expectation, future expectation, nonderivation, closing result</td><td>section V, p. 14</td><td>Author expectation and open obligation</td></tr>
+          <tr><td>Complete paper conclusions</td><td>sections I–V, pp. 1–14</td><td>Logical assembly</td></tr>
+        </tbody></table>
+
+        <h3>Representative formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Named finite-c group preservation</td><td>The printed upper-hyperboloid formula</td><td><code>named_finite_c_group_preservation_does_not_supply_the_printed_formula</code></td></tr>
+          <tr><td>Michelson null result</td><td>The world postulate</td><td><code>michelson_null_result_does_not_deduce_the_world_postulate</code></td></tr>
+          <tr><td>Covariance</td><td>Physical identification of frames</td><td><code>covariance_alone_does_not_identify_frames_physically</code></td></tr>
+          <tr><td>World postulate and geometry</td><td>A force law</td><td><code>the_world_postulate_does_not_supply_a_force_law</code></td></tr>
+          <tr><td>Frame-relative electric/magnetic split</td><td>Absence of the electromagnetic field</td><td><code>a_frame_relative_electric_magnetic_split_does_not_remove_the_field</code></td></tr>
+          <tr><td>Approximate Kepler agreement</td><td>A universal gravity theory</td><td><code>approximate_kepler_agreement_does_not_establish_universal_gravity</code></td></tr>
+        </tbody></table>
+
+        <h3>Two epistemic-status audits</h3><p><code>gravity_result_retains_approximation_and_open_status</code> preserves both the controlled approximation and missing universal law. <code>closing_result_retains_expectation_and_open_status</code> preserves both the author's expectation and the absence of derivation.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>finite_c_route_exposes_printed_quadratic_formula_package</code>, <code>routes_have_exact_predecessor_graph</code>, and <code>routes_have_exact_dependency_closure</code> certify source structure and the explicit finite-c formula output. <code>early_local_input_steps_are_premise_free</code>, <code>late_local_input_steps_are_premise_free</code>, <code>calculation_contract_steps_are_premise_free</code>, <code>result_steps_apply_exact_semantic_inputs</code>, and <code>dependent_routes_consume_certified_predecessor_outputs</code> separate source contracts from genuine logical edges. <code>every_source_claim_has_semantics</code> covers all thirty claims, and <code>all_routes_are_semantically_realizable</code> constructs all nine routes from twenty raw paper-local inputs while <code>route_semantic_realization_is_exhaustive</code> remains its compatibility alias. Coverage contains no route-certificate output extraction. The shared inertial-frame result can be grounded and transferred when explicit interpretation bridges are supplied; its source-sensitive explanation separately retains the finite-c group/world-postulate derivation. The causal projection independently realizes finite propagation and spacelike signal exclusion.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>H. Minkowski, <em>Raum und Zeit</em>, lecture delivered 21 September 1908, Teubner separate print from <em>Jahresbericht der Deutschen Mathematiker-Vereinigung</em> 18 (1909).</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (70)</h3>
+            <p class="identifier-run"><code>original_nonidentity_boost_preserves_upper_hyperboloid_light_and_reciprocal_rods</code><span aria-hidden="true"> · </span><code>original_cones_have_real_proper_time_orthogonal_acceleration_and_reversible_spacelike_order</code><span aria-hidden="true"> · </span><code>original_four_force_retarded_potential_and_qualified_gravity_analogy_are_inhabited</code><span aria-hidden="true"> · </span><code>finite_c_quadratic_preservation_carries_selected_point_to_upper_hyperboloid</code><span aria-hidden="true"> · </span><code>finite_c_group_calculation_establishes_inertial_reexpression</code><span aria-hidden="true"> · </span><code>established_finite_c_invariance_retains_printed_quadratic_formulas</code><span aria-hidden="true"> · </span><code>finite_c_route_retains_original_nontrivial_boost_light_and_reciprocal_rods</code><span aria-hidden="true"> · </span><code>established_finite_c_invariance_carries_selected_point_to_upper_hyperboloid</code><span aria-hidden="true"> · </span><code>established_finite_c_invariance_realizes_nonvacuous_law_covariance</code><span aria-hidden="true"> · </span><code>finite_c_setup_realizes_same_worldpoint_in_two_frames</code><span aria-hidden="true"> · </span><code>michelson_null_result_counts_against_a_distinguished_time_direction</code><span aria-hidden="true"> · </span><code>world_postulate_and_strip_calculation_establish_frame_relative_kinematics</code><span aria-hidden="true"> · </span><code>source_coordinate_calibration_determines_the_same_first_frame_chart</code><span aria-hidden="true"> · </span><code>light_cones_and_proper_time_establish_invariant_causal_geometry</code><span aria-hidden="true"> · </span><code>causal_route_retains_original_cones_proper_time_and_spacelike_order</code><span aria-hidden="true"> · </span><code>invariant_light_cone_geometry_realizes_shared_signal_exclusion</code><span aria-hidden="true"> · </span><code>coordinate_realization_recovers_the_original_propagation_clauses</code><span aria-hidden="true"> · </span><code>the_source_setup_has_actual_timelike_null_and_spacelike_coordinates</code><span aria-hidden="true"> · </span><code>the_source_setup_requires_distinct_timelike_and_light_endpoints</code><span aria-hidden="true"> · </span><code>source_light_signals_have_the_actual_speed_in_the_unique_first_frame_chart</code><span aria-hidden="true"> · </span><code>causal_setup_and_geometry_realize_nonvacuous_shared_signal_exclusion</code><span aria-hidden="true"> · </span><code>minkowski_light_cones_realize_shared_operational_signal_exclusion</code><span aria-hidden="true"> · </span><code>transformed_motive_force_yields_four_dimensional_point_mechanics</code><span aria-hidden="true"> · </span><code>dynamics_route_retains_original_four_momentum_force_and_energy</code><span aria-hidden="true"> · </span><code>retarded_worldline_geometry_yields_point_charge_electrodynamics</code><span aria-hidden="true"> · </span><code>point_charge_route_retains_original_unique_retarded_null_potential</code><span aria-hidden="true"> · </span><code>charge_mass_analogy_has_only_qualified_keplerian_support</code><span aria-hidden="true"> · </span><code>gravity_route_retains_original_charge_mass_replacement_and_open_scope</code><span aria-hidden="true"> · </span><code>closing_expectation_remains_distinct_from_a_derivation</code><span aria-hidden="true"> · </span><code>paper_conclusions_from_distinct_routes</code><span aria-hidden="true"> · </span><code>shared_inertial_frame_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>minkowski_finite_c_setup_supplies_shared_inertial_frame_setup</code><span aria-hidden="true"> · </span><code>minkowski_inputs_make_shared_inertial_frame_route_applicable</code><span aria-hidden="true"> · </span><code>minkowski_source_inputs_realize_source_structural_inertial_frame_kinematics_explanation</code><span aria-hidden="true"> · </span><code>minkowski_inputs_establish_shared_inertial_frame_kinematics</code><span aria-hidden="true"> · </span><code>minkowski_inputs_exhibit_nonvacuous_shared_inertial_frame_kinematics</code><span aria-hidden="true"> · </span><code>minkowski_inertial_frame_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>minkowski_inputs_establish_grounded_shared_inertial_kinematics</code><span aria-hidden="true"> · </span><code>grounded_minkowski_inertial_kinematics_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>named_finite_c_group_preservation_does_not_supply_the_printed_formula</code><span aria-hidden="true"> · </span><code>michelson_null_result_does_not_deduce_the_world_postulate</code><span aria-hidden="true"> · </span><code>covariance_alone_does_not_identify_frames_physically</code><span aria-hidden="true"> · </span><code>the_world_postulate_does_not_supply_a_force_law</code><span aria-hidden="true"> · </span><code>a_frame_relative_electric_magnetic_split_does_not_remove_the_field</code><span aria-hidden="true"> · </span><code>approximate_kepler_agreement_does_not_establish_universal_gravity</code><span aria-hidden="true"> · </span><code>a_positive_light_speed_does_not_make_a_selected_boost_subluminal</code><span aria-hidden="true"> · </span><code>a_subluminal_boost_does_not_fix_its_hyperbolic_normalization</code><span aria-hidden="true"> · </span><code>hyperbolic_normalization_does_not_supply_the_transformed_spatial_coordinate</code><span aria-hidden="true"> · </span><code>the_transformed_spatial_coordinate_does_not_fix_transformed_time</code><span aria-hidden="true"> · </span><code>preserving_the_quadratic_value_does_not_select_the_upper_hyperboloid_sheet</code><span aria-hidden="true"> · </span><code>preserving_one_timelike_hyperboloid_point_does_not_preserve_a_selected_light_ray</code><span aria-hidden="true"> · </span><code>invariant_light_propagation_does_not_supply_the_selected_rod_contraction</code><span aria-hidden="true"> · </span><code>one_contracted_rod_does_not_supply_the_reciprocal_contraction</code><span aria-hidden="true"> · </span><code>a_timelike_interval_does_not_fix_an_unrelated_proper_time_value</code><span aria-hidden="true"> · </span><code>the_proper_time_value_does_not_fix_the_four_velocity_components</code><span aria-hidden="true"> · </span><code>normalized_four_velocity_does_not_make_an_independent_acceleration_orthogonal</code><span aria-hidden="true"> · </span><code>a_future_null_interval_is_not_a_timelike_interval</code><span aria-hidden="true"> · </span><code>a_spacelike_interval_does_not_by_itself_supply_a_reversing_frame</code><span aria-hidden="true"> · </span><code>future_order_in_one_frame_does_not_validate_an_unconstrained_second_frame</code><span aria-hidden="true"> · </span><code>positive_time_labels_do_not_identify_the_same_boosted_event</code><span aria-hidden="true"> · </span><code>a_selected_spacelike_reversal_does_not_make_a_boost_admissible</code><span aria-hidden="true"> · </span><code>positive_mechanical_mass_does_not_fix_temporal_four_momentum</code><span aria-hidden="true"> · </span><code>temporal_four_momentum_does_not_fix_spatial_four_momentum</code><span aria-hidden="true"> · </span><code>four_momentum_does_not_supply_the_temporal_four_force</code><span aria-hidden="true"> · </span><code>the_temporal_four_force_does_not_make_an_independent_force_orthogonal</code><span aria-hidden="true"> · </span><code>a_null_retarded_separation_does_not_prove_unique_source_intersection</code><span aria-hidden="true"> · </span><code>a_unique_retarded_intersection_does_not_fix_the_charge_over_distance_potential</code><span aria-hidden="true"> · </span><code>the_source_charge_potential_does_not_fix_the_two_charge_product</code><span aria-hidden="true"> · </span><code>the_electric_charge_product_is_not_the_proposed_mass_product</code><span aria-hidden="true"> · </span><code>one_successful_gravity_approximation_does_not_control_an_untested_case</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (11)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>finite_c_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>michelson_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>world_line_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>causal_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>dynamics_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>point_charge_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>gravity_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>closing_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_paper_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (13)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>finite_c_route_exposes_printed_quadratic_formula_package</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>routes_have_exact_dependency_closure</code><span aria-hidden="true"> · </span><code>early_local_input_steps_are_premise_free</code><span aria-hidden="true"> · </span><code>late_local_input_steps_are_premise_free</code><span aria-hidden="true"> · </span><code>calculation_contract_steps_are_premise_free</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>gravity_result_retains_approximation_and_open_status</code><span aria-hidden="true"> · </span><code>closing_result_retains_expectation_and_open_status</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (30)</h3>
+            <p class="identifier-run"><code>finiteCSetup</code><span aria-hidden="true"> · </span><code>finiteCGroupCalculation</code><span aria-hidden="true"> · </span><code>finiteCInvariance</code><span aria-hidden="true"> · </span><code>finiteCQuadraticFormulaPackage</code><span aria-hidden="true"> · </span><code>michelsonEvidenceSetup</code><span aria-hidden="true"> · </span><code>michelsonEvidenceCalculation</code><span aria-hidden="true"> · </span><code>preferredDirectionNotDetected</code><span aria-hidden="true"> · </span><code>worldPostulate</code><span aria-hidden="true"> · </span><code>worldLineKinematicSetup</code><span aria-hidden="true"> · </span><code>contractionCalculation</code><span aria-hidden="true"> · </span><code>worldLineKinematics</code><span aria-hidden="true"> · </span><code>causalGeometrySetup</code><span aria-hidden="true"> · </span><code>causalProperTimeCalculation</code><span aria-hidden="true"> · </span><code>causalProperTimeGeometry</code><span aria-hidden="true"> · </span><code>dynamicsSetup</code><span aria-hidden="true"> · </span><code>fourDynamicsCalculation</code><span aria-hidden="true"> · </span><code>fourDimensionalDynamics</code><span aria-hidden="true"> · </span><code>pointChargeSetup</code><span aria-hidden="true"> · </span><code>pointChargeCalculation</code><span aria-hidden="true"> · </span><code>pointChargeElectrodynamics</code><span aria-hidden="true"> · </span><code>gravityProposal</code><span aria-hidden="true"> · </span><code>inertialSource</code><span aria-hidden="true"> · </span><code>gravityCalculation</code><span aria-hidden="true"> · </span><code>universalGravityNotEstablished</code><span aria-hidden="true"> · </span><code>qualifiedGravityProposal</code><span aria-hidden="true"> · </span><code>universalWorldPostulateExpectation</code><span aria-hidden="true"> · </span><code>futureConfirmationExpectation</code><span aria-hidden="true"> · </span><code>universalWorldPostulateNotDerived</code><span aria-hidden="true"> · </span><code>closingInterpretation</code><span aria-hidden="true"> · </span><code>completePaperConclusions</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (30)</h3>
+            <p class="identifier-run"><code>finiteCSetup</code><span aria-hidden="true"> · </span><code>finiteCGroupCalculation</code><span aria-hidden="true"> · </span><code>finiteCInvariance</code><span aria-hidden="true"> · </span><code>finiteCFormula</code><span aria-hidden="true"> · </span><code>michelsonEvidenceSetup</code><span aria-hidden="true"> · </span><code>michelsonEvidenceCalculation</code><span aria-hidden="true"> · </span><code>preferredDirectionNotDetected</code><span aria-hidden="true"> · </span><code>worldPostulate</code><span aria-hidden="true"> · </span><code>worldLineKinematicSetup</code><span aria-hidden="true"> · </span><code>contractionCalculation</code><span aria-hidden="true"> · </span><code>worldLineKinematics</code><span aria-hidden="true"> · </span><code>causalGeometrySetup</code><span aria-hidden="true"> · </span><code>causalProperTimeCalculation</code><span aria-hidden="true"> · </span><code>causalProperTimeGeometry</code><span aria-hidden="true"> · </span><code>dynamicsSetup</code><span aria-hidden="true"> · </span><code>fourDynamicsCalculation</code><span aria-hidden="true"> · </span><code>fourDimensionalDynamics</code><span aria-hidden="true"> · </span><code>pointChargeSetup</code><span aria-hidden="true"> · </span><code>pointChargeCalculation</code><span aria-hidden="true"> · </span><code>pointChargeElectrodynamics</code><span aria-hidden="true"> · </span><code>gravityProposal</code><span aria-hidden="true"> · </span><code>inertialSource</code><span aria-hidden="true"> · </span><code>gravityCalculation</code><span aria-hidden="true"> · </span><code>universalGravityNotEstablished</code><span aria-hidden="true"> · </span><code>qualifiedGravityProposal</code><span aria-hidden="true"> · </span><code>universalWorldPostulateExpectation</code><span aria-hidden="true"> · </span><code>futureConfirmationExpectation</code><span aria-hidden="true"> · </span><code>universalWorldPostulateNotDerived</code><span aria-hidden="true"> · </span><code>closingInterpretation</code><span aria-hidden="true"> · </span><code>completePaperConclusions</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (30)</h3>
+            <p class="identifier-run"><code>stateFiniteCSetup</code><span aria-hidden="true"> · </span><code>calculateFiniteCGroup</code><span aria-hidden="true"> · </span><code>deriveFiniteCInvariance</code><span aria-hidden="true"> · </span><code>retainFiniteCQuadraticFormulaPackage</code><span aria-hidden="true"> · </span><code>stateMichelsonSetup</code><span aria-hidden="true"> · </span><code>calculateMichelsonEvidence</code><span aria-hidden="true"> · </span><code>inferPreferredDirectionNotDetected</code><span aria-hidden="true"> · </span><code>stateWorldPostulate</code><span aria-hidden="true"> · </span><code>stateWorldLineSetup</code><span aria-hidden="true"> · </span><code>calculateContraction</code><span aria-hidden="true"> · </span><code>deriveWorldLineKinematics</code><span aria-hidden="true"> · </span><code>stateCausalSetup</code><span aria-hidden="true"> · </span><code>calculateCausalProperTimeGeometry</code><span aria-hidden="true"> · </span><code>deriveCausalProperTimeGeometry</code><span aria-hidden="true"> · </span><code>stateDynamicsSetup</code><span aria-hidden="true"> · </span><code>calculateFourDynamics</code><span aria-hidden="true"> · </span><code>deriveFourDynamics</code><span aria-hidden="true"> · </span><code>statePointChargeSetup</code><span aria-hidden="true"> · </span><code>calculatePointChargeElectrodynamics</code><span aria-hidden="true"> · </span><code>derivePointChargeElectrodynamics</code><span aria-hidden="true"> · </span><code>stateGravityProposal</code><span aria-hidden="true"> · </span><code>stateInertialSource</code><span aria-hidden="true"> · </span><code>calculateGravityApproximation</code><span aria-hidden="true"> · </span><code>retainUniversalGravityLimitation</code><span aria-hidden="true"> · </span><code>deriveQualifiedGravityProposal</code><span aria-hidden="true"> · </span><code>stateUniversalExpectation</code><span aria-hidden="true"> · </span><code>stateFutureConfirmationExpectation</code><span aria-hidden="true"> · </span><code>retainWorldPostulateDerivationLimitation</code><span aria-hidden="true"> · </span><code>composeClosingInterpretation</code><span aria-hidden="true"> · </span><code>assembleCompletePaper</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (9)</h3>
+            <p class="identifier-run"><code>finiteCInvariance</code><span aria-hidden="true"> · </span><code>michelsonEvidence</code><span aria-hidden="true"> · </span><code>worldLineKinematics</code><span aria-hidden="true"> · </span><code>causalProperTimeGeometry</code><span aria-hidden="true"> · </span><code>fourDimensionalDynamics</code><span aria-hidden="true"> · </span><code>pointChargeElectrodynamics</code><span aria-hidden="true"> · </span><code>qualifiedGravityProposal</code><span aria-hidden="true"> · </span><code>closingInterpretation</code><span aria-hidden="true"> · </span><code>completePaper</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (9)</h3>
+            <p class="identifier-run"><code>hyperboloidTransformationGroup</code><span aria-hidden="true"> · </span><code>experimentalMotivation</code><span aria-hidden="true"> · </span><code>worldPostulateAndContraction</code><span aria-hidden="true"> · </span><code>lightConeAndProperTimeGeometry</code><span aria-hidden="true"> · </span><code>fourForceMechanics</code><span aria-hidden="true"> · </span><code>retardedPointChargeGeometry</code><span aria-hidden="true"> · </span><code>qualifiedChargeMassAnalogy</code><span aria-hidden="true"> · </span><code>authorExpectation</code><span aria-hidden="true"> · </span><code>completeAssessment</code></p>
+          </div>
+        </div>
+      </details>
+      <section id="original-source-valued-physics" class="appendix-section">
+        <div class="section-head"><span class="section-number">C</span><h2>Nontrivial source-valued spacetime witnesses</h2></div>
+        <p>The selected finite transformation has beta=3/5, gamma=5/4, and upper-sheet event (x,t)=(3/4,5/4) mapped to (0,1). A future null ray (1,1) maps to (1/2,1/2), while both rest rods of length 5 have reciprocal observed length 4.</p>
+        <p>The timelike separation (5,3) has proper time 4 and four-velocity (5/4,3/4); its acceleration (3/4,5/4) is orthogonal. A spacelike time coordinate reverses from 1 to -1/4 without reversing future timelike order.</p>
+        <p>Mass 2 gives four-momentum (5/2,3/2) and four-force (3/2,5/2). The unique retarded null separation is (5,3,4), with scalar potential e/r=2/5. The electric charge product 6 differs from the proposed gravity mass product 10, and the unchecked gravity residual remains nonzero. These reconstructed physical instances are protected by 29 physically inhabited boundaries.</p>
+      </section>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="finiteCInvariance">
+        <h3 data-route-field="identifier"><code>finiteCInvariance</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>hyperboloidTransformationGroup</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFiniteCSetup</code>, <code>calculateFiniteCGroup</code>, <code>deriveFiniteCInvariance</code>, <code>retainFiniteCQuadraticFormulaPackage</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>finiteCFormula</code>, <code>finiteCInvariance</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="michelsonEvidence">
+        <h3 data-route-field="identifier"><code>michelsonEvidence</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>experimentalMotivation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMichelsonSetup</code>, <code>calculateMichelsonEvidence</code>, <code>inferPreferredDirectionNotDetected</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>preferredDirectionNotDetected</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="worldLineKinematics">
+        <h3 data-route-field="identifier"><code>worldLineKinematics</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>worldPostulateAndContraction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>finiteCInvariance</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateWorldPostulate</code>, <code>stateWorldLineSetup</code>, <code>calculateContraction</code>, <code>deriveWorldLineKinematics</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>worldLineKinematics</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="causalProperTimeGeometry">
+        <h3 data-route-field="identifier"><code>causalProperTimeGeometry</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>lightConeAndProperTimeGeometry</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>worldLineKinematics</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCausalSetup</code>, <code>calculateCausalProperTimeGeometry</code>, <code>deriveCausalProperTimeGeometry</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>causalProperTimeGeometry</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="fourDimensionalDynamics">
+        <h3 data-route-field="identifier"><code>fourDimensionalDynamics</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>fourForceMechanics</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>causalProperTimeGeometry</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDynamicsSetup</code>, <code>calculateFourDynamics</code>, <code>deriveFourDynamics</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>fourDimensionalDynamics</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="pointChargeElectrodynamics">
+        <h3 data-route-field="identifier"><code>pointChargeElectrodynamics</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>retardedPointChargeGeometry</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>causalProperTimeGeometry</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePointChargeSetup</code>, <code>calculatePointChargeElectrodynamics</code>, <code>derivePointChargeElectrodynamics</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>pointChargeElectrodynamics</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="qualifiedGravityProposal">
+        <h3 data-route-field="identifier"><code>qualifiedGravityProposal</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedChargeMassAnalogy</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>pointChargeElectrodynamics</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateGravityProposal</code>, <code>stateInertialSource</code>, <code>calculateGravityApproximation</code>, <code>retainUniversalGravityLimitation</code>, <code>deriveQualifiedGravityProposal</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>qualifiedGravityProposal</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="closingInterpretation">
+        <h3 data-route-field="identifier"><code>closingInterpretation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>authorExpectation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateUniversalExpectation</code>, <code>stateFutureConfirmationExpectation</code>, <code>retainWorldPostulateDerivationLimitation</code>, <code>composeClosingInterpretation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>closingInterpretation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completePaper">
+        <h3 data-route-field="identifier"><code>completePaper</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completeAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>finiteCInvariance</code>, <code>michelsonEvidence</code>, <code>worldLineKinematics</code>, <code>causalProperTimeGeometry</code>, <code>fourDimensionalDynamics</code>, <code>pointChargeElectrodynamics</code>, <code>qualifiedGravityProposal</code>, <code>closingInterpretation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompletePaper</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completePaperConclusions</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving nine routes, thirty claims, three roots, the explicit printed finite-c quadratic formula package, covariance/postulate separation, Michelson's evidential status, frame-relative kinematics, causal proper-time geometry, two dynamical branches, the qualified gravity proposal, independent closing expectation, one conditional shared inertial model, one causal projection, twenty-nine countermodels, and thirteen source-map audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Minkowski1908.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Minkowski1908/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Minkowski1908/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-covariance","label":"Geometry: finite-c covariance","terms":["finite-c covariance","finite-c invariance","transformation group","quadratic form","natural-law covariance"]},
+      {"target":"concept-michelson","label":"Evidence: Michelson null result","terms":["Michelson evidence","Michelson null result","preferred time direction","experimental non-detection"]},
+      {"target":"concept-world-postulate","label":"Principle: world postulate","terms":["world postulate","projection-independent four-dimensional world","no preferred inertial frame"]},
+      {"target":"concept-worldline","label":"Kinematics: frame-relative world lines","terms":["frame-relative world-line kinematics","world-line kinematics","reciprocal length contraction","speed below light"]},
+      {"target":"concept-causal","label":"Causality: proper-time geometry","terms":["causal proper-time geometry","light cones","proper time","spacelike exclusion","orthogonal acceleration"]},
+      {"target":"concept-dynamics","label":"Mechanics: four-dimensional dynamics","terms":["four-dimensional mechanics","four-dimensional dynamics","four-force","Newtonian limit"]},
+      {"target":"concept-charge","label":"Electrodynamics: retarded point charge","terms":["retarded point-charge geometry","point-charge electrodynamics","retarded source point","electric/magnetic split"]},
+      {"target":"concept-gravity","label":"Proposal: qualified gravity analogy","terms":["qualified gravity analogy","gravitational analogy","charge–mass analogy","universal gravity law"]},
+      {"target":"concept-closing","label":"Scope: closing expectation","terms":["closing author expectation","closing expectation","future confirmation","universal validity"]},
+      {"target":"concept-shared","label":"Shared semantics: inertial and causal","terms":["shared inertial and causal semantics","inertial-frame adapter","light-signal propagation","shared inertial-frame model"]},
+      {"target":"eq-finite-c","label":"Equation 1: finite-c invariance","terms":["tends to the Newtonian group"]},
+      {"target":"eq-michelson","label":"Equation 2: experimental motivation","terms":["no preferred time direction was"]},
+      {"target":"eq-world-postulate","label":"Equation 3: world postulate","terms":["space and time decompositions"]},
+      {"target":"eq-worldline-kinematics","label":"Equation 4: reciprocal kinematics","terms":["timelike material worldline"]},
+      {"target":"eq-causal-order","label":"Equation 5: cone order","terms":["spacelike-separated order"]},
+      {"target":"eq-proper-time","label":"Equation 6: proper-time geometry","terms":["acceleration magnitude encoded"]},
+      {"target":"eq-four-dynamics","label":"Equation 7: four-force mechanics","terms":["motion force = motive force"]},
+      {"target":"eq-point-charge","label":"Equation 8: retarded field","terms":["four-potential → electromagnetic"]},
+      {"target":"eq-gravity-proposal","label":"Equation 9: gravity approximation","terms":["proper-time Kepler laws"]},
+      {"target":"eq-closing-expectation","label":"Equation 10: expectation versus proof","terms":["universal validity derived"]},
+      {"target":"eq-shared-frames","label":"Equation 11: shared inertial result","terms":["finite light structure"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Landau's 1941 theory of superfluid helium II.">
+  <title>Theory of the Superfluidity of Helium II — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 102</span></div>
+      <p class="kicker">Formal reconstruction · Microscopic liquid operators, assumed potential–vortex ordering, phonon and roton spectrum, excitation thermodynamics, zero-temperature subthreshold flow, rotating-vessel statistics, simultaneous normal and superfluid motions, two-velocity hydrodynamics, second sound, and explicit dissipation and approximation scope</p>
+      <h1>Theory of the Superfluidity of Helium II</h1>
+      <p class="subtitle">How a qualified excitation spectrum supports a selected frictionless-flow channel and a nonliteral two-motion hydrodynamics</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> L. Landau</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.LandauSuperfluidity1941</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">For an interacting quantum liquid with microscopic density, momentum-density, and velocity operators, a supplied commutator and spectrum calculation is combined with the explicit supposition that the potential-motion level lies below the vortex onset. The resulting qualified spectrum conserves potential motion, excludes a continuous potential-to-vortex transition, and decomposes weak nonzero-momentum excitations into positive-energy phonons and rotons: longitudinal sound quanta with &epsilon;<sub>ph</sub>(p)=cp and vortex-spectrum excitations with &epsilon;<sub>rot</sub>(p)=&Delta;+p<sup>2</sup>/(2&mu;). A controlled dilute ideal phonon–roton gas calculation then splits the heat capacity and compares the low-temperature parameters with experiment. Separately, at absolute zero the selected excitations are absent. A supplied energy-per-momentum calculation retains &epsilon;<sub>ph</sub>(p)/p=c, the attained roton minimum &radic;(2&Delta;/&mu;), and the selected critical velocity as their minimum; when the liquid moves relative to capillary walls below it, moving-frame excitation energies remain positive, the wall cannot create the selected phonons or rotons, and the selected momentum-transfer, dissipation, and viscosity channel is absent. This conclusion does not exclude every boundary or vortex dissipation mechanism. The later rotating-vessel calculation consumes the excitation thermodynamics, describes excitations carried by moving walls while ground-state potential motion remains stationary, and decomposes density into normal and superfluid parts. These are not literal atomic species: they are two simultaneous frictionless motions. The normal fraction vanishes at absolute zero and reaches unity at the lambda point. A downstream hydrodynamic calculation gives potential, no-heat, reversible superfluid motion, narrow-aperture selection, two-velocity equations with normal viscosity terms omitted, and two sound modes.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">7 routes · 16 semantic claims · 16 sourced steps · 2 independent roots · 1 quantum-liquid spectrum route · 1 low-temperature excitation-thermodynamics route · 1 independent zero-temperature subthreshold-flow branch · 1 rotating-vessel route consuming thermodynamics · 1 hydrodynamics route downstream of statistics · 1 independent qualification route · 1 six-input complete assessment as main conclusion · 1 grounded shared subthreshold-excitation adapter · 46 formal countermodels</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal reconstruction begins from microscopic operators for an interacting liquid and an assumed ordering between potential and vortex motion. The ordering is not derived: the Lean proposition explicitly contains its truth and the negation of its derivation. Under that premise, the paper's operator and spectrum calculations produce conserved potential motion and a positive phonon–roton elementary spectrum.</p>
+        <p>The zero-temperature route specializes the low-temperature spectrum before applying it to a moving liquid. It retains the branchwise ratios &epsilon;<sub>ph</sub>(p)/p=c and &radic;(2&Delta;/&mu;)&le;&epsilon;<sub>rot</sub>(p)/p, takes the selected critical speed to be their minimum, and uses subthreshold wall-relative velocity to prevent creation of the selected phonon and roton excitations. The conclusion is deliberately local to those excitations and walls; it is not a theorem that all boundary or vortex mechanisms vanish.</p>
+        <p>The excitation-thermodynamics route is independent of the wall-threshold route. It treats the dilute ideal gas and heat-capacity comparison before the zero-temperature wall argument. The later rotating-vessel route consumes that thermodynamic result and interprets carried and stationary fractions as two simultaneous motions. A downstream calculation supplies thermodynamic regularity, linearized hydrodynamic balances, and coupling controls; Lean derives the qualified sound estimates and limits. A separate scope route preserves the spectrum assumption, low-temperature approximation, nonliteral two-fluid language, omitted normal viscosity, and deferred detail.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> The edition follows <code>LandauSuperfluidity1941.lean</code>, its source interpretation, the shared response component, and the independent consumer tests. Numerical controls are formal reconstructions, not observations attributed to Landau. Operator and spectral calculations, thermal integral evaluations, radial moment identities, rotating-vessel equilibrium, and the physical justification of linearized hydrodynamics remain explicit obligations. Heat derivatives and the normal mass fraction are derived from those inputs. The sound route derives estimates and one-sided limits from actual mode balances, thermodynamic regularity and matching, pressure and thermal-prefactor limits, and computed coupling control; terminal sound limits are not supplied as data. The Lean file retains the displayed phonon and roton dispersion formulas and the branchwise energy-per-momentum threshold package, while the source route exports the former from the checked spectrum result through <code>retainSpectrumDispersionFormulas</code>. The original quadratic roton dispersion supplies an algebraic lower bound and an explicit attaining momentum. The page never replaces a selected excitation-channel result by a claim that all dissipation is absent.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#spectrum">2 · Quantum spectrum</a><a href="#threshold">3 · Subthreshold flow</a><a href="#statistics">4 · Thermodynamics and two motions</a><a href="#hydrodynamics">5 · Hydrodynamics</a><a href="#scope">6 · Scope</a><a href="#shared-semantics">7 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The spectrum supports distinct thermodynamic, wall-flow, and rotating-vessel routes</h2></div>
+        <p class="lead dropcap">The spectrum route is one root. It first supports a low-temperature excitation-thermodynamics calculation and, independently, a zero-temperature wall-threshold argument. The later rotating-vessel analysis consumes the thermodynamic result and alone feeds hydrodynamics. The qualification route is a second root, ensuring that the final assessment cannot silently lose the assumed ordering, dilute-gas approximation, nonliteral interpretation, or omitted viscosity.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-independent"><div class="route-node primary"><strong>Quantum-liquid spectrum</strong><span>microscopic operators · assumed ordering · conserved potential motion · phonons and rotons</span></div><div class="route-node warning"><strong>Qualified scope</strong><span>ordering supposition · ideal dilute gas · nonliteral parts · viscosity omitted</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ spectrum route splits by use</div>
+          <div class="route-independent"><div class="route-node mode"><strong>Low-temperature excitation thermodynamics</strong><span>ideal phonon–roton gas · heat capacity · parameter comparison</span></div><div class="route-node entropy"><strong>Zero-temperature subthreshold flow</strong><span>critical speed · positive moving energies · selected wall channel absent</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ thermodynamics only</div>
+          <div class="route-node mode"><strong>Rotating-vessel two-motion statistics</strong><span>carried excitations · stationary ground motion · density decomposition</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ statistics only</div>
+          <div class="route-node extension"><strong>Two-velocity hydrodynamics</strong><span>potential no-heat superflow · narrow aperture · viscosity omitted · two sound modes</span></div>
+          <figcaption id="route-caption">Figure 1. Six substantive or qualifying routes feed the complete assessment. Thermodynamics and zero-temperature wall stability are separate siblings; hydrodynamics depends on the later statistical two-motion result.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Microscopic operators to potential–vortex ordering</td><td><span class="status interpretation">physical supposition</span></td><td>The ordering is explicitly not derived.</td></tr>
+          <tr><td>Setup and ordering to phonon–roton spectrum</td><td><span class="status deduction">paper calculation</span></td><td>Commutators and spectrum classification remain inputs.</td></tr>
+          <tr><td>Spectrum to excitation thermodynamics</td><td><span class="status approximation">controlled dilute ideal-gas approximation</span></td><td>Heat-capacity splitting and parameter comparison are separate from two-motion interpretation.</td></tr>
+          <tr><td>Subthreshold spectrum to absent wall dissipation</td><td><span class="status interpretation">calculation + physical identification</span></td><td>Only the selected phonon–roton channel is excluded.</td></tr>
+          <tr><td>Thermodynamics to rotating-vessel two motions</td><td><span class="status deduction">paper calculation + interpretation</span></td><td>The normal and superfluid parts are not particle species.</td></tr>
+          <tr><td>Two motions to hydrodynamics</td><td><span class="status deduction">paper derivation</span></td><td>Normal viscosity terms are omitted.</td></tr>
+          <tr><td>Six results to complete assessment</td><td><span class="status open">interpretive synthesis + open scope</span></td><td>All assumptions, approximations, omissions, and promised detail remain visible.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="spectrum">
+        <div class="section-head"><span class="section-number">02</span><h2>Microscopic conservation, spectral separation, and physical ordering are distinct</h2></div>
+        <p class="lead">The microscopic route now uses actual operators and normalized states. Density, current, velocity, curl, Hamiltonian, and evolution belong to one selected liquid description and regime. The printed operator relations remain source inputs; the reconstructed domain and limiting conditions are not claimed to be proved in Landau's short paper.</p>
+        <p>Equation (1), p. 356, is interpreted before any statistical averaging. The chosen sufficient reconstruction uses real Schwartz tests and regulated local density inverses, not the inverse of a mean density. Its common wavefunction interpretation and matrix-element limits remain explicit mathematical obligations.</p>
+        <div class="equation" id="eq-landau-microscopic-operators">
+          One whole-liquid wavefunction; p_ai=(hbar/i) partial_ai.<br>
+          rho(f)=sum_a m_a localization_a(f).<br>
+          j_i(f)=(1/2)sum_a[p_ai localization_a(f)+localization_a(f) p_ai].<br>
+          v_reg(R)=(1/2)[rho_reg(R)^(-1) j_reg(R)+j_reg(R) rho_reg(R)^(-1)].<br>
+          Both inverse identities and the delta, density, current, velocity, and inverse-curl limits are explicit inputs.<br>
+          The same wavefunction has the stated L2 inner product; no joint microscopic realization is constructed.
+        </div>
+        <p>The sign of the weak curl follows from spatial differentiation of that same velocity. Equation (2) retains all three commutator identities and the ordering of inverse density relative to curl.</p>
+        <div class="equation" id="eq-landau-equal-time-algebra">
+          [rho(f),rho(g)]=0.<br>
+          [v_i(f),rho(g)]=(hbar/i)(integral f partial_i g) I.<br>
+          Omega_ik(f)=v_i(partial_k f)-v_k(partial_i f).<br>
+          [v_i(f),v_k(g)]=(hbar/i)(rho^(-1) curl v)_ik(f g).<br>
+          Inverse density is on the left of curl in this distributional input.<br>
+          The explicit mixed-derivative pairing identity gives [Omega_ik(f),rho(g)]=0.
+        </div>
+        <p>Zero vorticity means annihilation by every curl probe, not merely a zero expectation value. A weak operator-closure calculation, a closed kernel, and actual Hamiltonian and propagator limits supply the conservation deduction.</p>
+        <div class="equation" id="eq-landau-potential-sector">
+          K=intersection_q ker Omega(q); normalized potential states satisfy norm(psi)=1 and psi in K.<br>
+          [Omega(q),F] is a weak limit of sums A_r Omega(q_r), with curl on the right.<br>
+          H is the actual strong limit of polynomials in the same density and velocity fields.<br>
+          U(t)psi=lim_N sum_(n=0)^N [(-i t/hbar)^n/n!] H^n psi is an explicit implementation input.<br>
+          Closed K and these limits give H K subset K; norm preservation gives normalized potential-motion conservation.<br>
+          Sector invariance alone does not supply a normalized potential state or an energy gap.
+        </div>
+        <p>Existence of stationary sector ground states is separate from invariance. The source's assertion about arbitrarily small vorticity also needs an explicit state-domain reading. The formalization keeps the further energy-separation inference as an open input rather than pretending that it follows from abstract sector conservation.</p>
+        <div class="equation" id="eq-landau-spectral-state-domain">
+          E_p and E_v belong to actual normalized stationary states of the whole liquid.<br>
+          Pure vortex states lie in K_perp; normalized pure-sector energy expectations are bounded below by E_p or E_v.<br>
+          The selected state domain is all normalized states, stationary eigenstates, or the union of the two pure sectors.<br>
+          For probe size integral |f|&lt;=1, separation excludes uniformly small nonzero curl within that selected domain.<br>
+          The extra source inference from ground states and vorticity separation to E_p!=E_v remains an open input.<br>
+          Stationary and pure-sector readings are not silently strengthened to all quantum superpositions.
+        </div>
+        <p>The ordering premise is the actual inequality between the selected whole-liquid levels. There is no additional field assigning whether it was derived; underdetermination is tested by explicit Hamiltonian countermodels.</p>
+        <div class="equation" id="eq-ordering">
+          E_p&lt;E_v is the separate physical supposition for helium.<br>
+          Delta=E_v-E_p&gt;0 uses the actual sector-energy reference.<br>
+          No assigned Boolean or residual records whether the ordering was derived.
+        </div>
+        <p>Weak excitations decompose into elementary modes covering the selected nonzero-momentum spectrum. Phonons are longitudinal sound quanta. The original roton branch has its minimum at zero momentum, with energy measured from the potential ground level.</p>
+        <div class="equation" id="eq-spectrum">
+          phonon branch: &epsilon;<sub>ph</sub>(p) = c p,
+          <br>
+          roton branch: &epsilon;<sub>rot</sub>(p) =
+          &Delta; + p<sup>2</sup>/(2&mu;),
+          <br>
+          &epsilon;(p) &gt; 0 for every covered nonzero-momentum excitation.
+          <span class="condition"><code>PhononRotonDispersionFormulaPackageAt</code> projected from <code>EstablishedQuantumLiquidSpectrum</code></span>
+          <span class="eqno">(2)</span>
+        </div>
+        <div class="theorem-box"><div class="theorem-title"><span>Qualified microscopic and excitation result</span><span class="status deduction">explicit operator, domain, spectral, and ordering inputs</span></div><p>The checked route derives potential-motion conservation and retains actual ground-state minima, a selected vorticity domain, the energy-gap inference, and the physical ordering premise. The branch calculation separately supplies the phonon and roton formulas. Neither a constructed joint microscopic liquid nor unconditional superfluidity follows from this result.</p><span class="source-anchor"><code>operator_quantization_and_spectrum_assumptions_establish_quantum_liquid_spectrum</code>; <code>spectrum_route_retains_actual_sector_ground_states</code>; <code>spectrum_route_excludes_weak_states_only_in_the_selected_domain</code>; <code>spectrum_route_measures_the_roton_gap_from_the_actual_potential_ground_energy</code>; pp. 356-357.</span></div>
+        <p>The finite controls below test individual inferences. They do not purport to realize all of the source liquid's density-velocity commutators.</p>
+        <div class="equation" id="eq-landau-operator-controls">
+          With rho=diag(1,2), p exchanging the basis states, and j=(p rho+rho p)/2, the symmetrized v is not rho^(-1)j.<br>
+          With rho=diag(1,4), p=diag(2,1), and psi=(3/5,4/5), the same construction gives:<br>
+          &lt;rho&gt;=73/25, &lt;j&gt;=82/25, &lt;v&gt;=34/25, while &lt;j&gt;/&lt;rho&gt;=82/73.<br>
+          With H=diag(0,1,1), Omega=diag(0,16,-9), and psi=(0,3/5,4/5): norm(psi)=1 and H psi=psi.<br>
+          Here &lt;Omega&gt;=0 but Omega psi!=0.<br>
+          These normalized finite controls are not a representation of the source liquid's local commutator algebra.
+        </div>
+        <div class="equation" id="eq-landau-spectral-controls">
+          H=diag(2,0), Omega=diag(0,1): both actual sector minima exist and are unequal, but E_p&gt;E_v.<br>
+          H=0, Omega=diag(0,1): normalized pure sectors are conserved and vorticity-separated, but their energies coincide.<br>
+          H=0, Omega=I: commutation and conservation hold, with a normalized stationary state, but no normalized potential state.<br>
+          H=diag(0,1), Omega=diag(0,1): stationary vortex states have curl norm 1.<br>
+          Normalized psi_a=((1-a^2)/(1+a^2),2a/(1+a^2)) nevertheless has arbitrarily small nonzero curl as a-&gt;0+.<br>
+          For 0&lt;a&lt;1 this superposition is not stationary; the separate three-state client has energies 5,5,11 and gap 6.
+        </div>
+      </section>
+
+      <section id="threshold">
+        <div class="section-head"><span class="section-number">03</span><h2>Below the energy–momentum threshold, walls cannot create the selected excitations</h2></div>
+        <p class="lead">The wall argument first specializes the spectrum to absolute zero. The description and microscopic operators remain valid; phonons and rotons still define the elementary content, but neither excitation is initially present. The spectrum covers nonzero momentum and has positive energies.</p>
+
+        <div class="equation" id="eq-zero-temperature">
+          T = 0:
+          &nbsp; phonons absent,
+          &nbsp; rotons absent,
+          <br>
+          elementary nonzero-momentum spectrum remains covered and positive.
+          <span class="condition"><code>ZeroTemperatureExcitationSetup</code></span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>A supplied energy-per-momentum calculation states that the phonon ratio is the constant c, the roton ratio has attained lower bound &radic;(2&Delta;/&mu;), and the selected critical velocity is the minimum of those branch values. It also proves that critical velocity positive. The liquid moves relative to capillary walls at a nonnegative speed below that threshold.</p>
+
+        <div class="equation" id="eq-critical-velocity">
+          &epsilon;<sub>ph</sub>(p)/p = c,
+          &nbsp; &radic;(2&Delta;/&mu;) &le; &epsilon;<sub>rot</sub>(p)/p
+          with equality at some p &gt; 0,
+          <br>
+          v<sub>c</sub> = min(c, &radic;(2&Delta;/&mu;)),
+          &nbsp; v<sub>c</sub> &gt; 0,
+          <br>
+          0 &le; v<sub>flow relative to wall</sub> &lt; v<sub>c</sub>.
+          <span class="condition"><code>EnergyPerMomentumThresholdCalculatedAt</code> and <code>FlowSpeedBelowCriticalAt</code>; p. 357</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>The moving-frame excitation energies remain positive. Therefore the wall cannot create the selected internal phonon or roton excitations; their selected momentum transfer and energy dissipation are absent, and the selected flow has no viscosity in that channel.</p>
+
+        <div class="equation conclusion" id="eq-selected-stability">
+          v &lt; v<sub>c</sub>
+          &Longrightarrow; no selected phonon/roton creation
+          <br>
+          &Longrightarrow; no selected wall momentum transfer
+          &Longrightarrow; no selected energy dissipation
+          &Longrightarrow; no viscosity for the selected flow.
+          <span class="condition">selected wall channel only</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="logic-note"><h3>Not a universal no-dissipation theorem</h3><p>The formal result never asserts that all boundary and vortex dissipation mechanisms are absent. One dedicated countermodel pairs selected-channel stability with the negation of that universal claim; another blocks recovering the branch formulas from a named critical-velocity label alone.</p></div>
+      </section>
+
+      <section id="statistics">
+        <div class="section-head"><span class="section-number">04</span><h2>Excitation thermodynamics precedes the rotating-vessel two-motion inference</h2></div>
+        <p class="lead">The phonon and roton energies, occupations, momentum currents, and thermal families now use common physical data. Phonons are Bose excitations. The original author leaves roton statistics uncertain, suggesting Bose statistics but using a low-temperature Boltzmann approximation independent of that choice. The roton minimum remains at zero momentum, not at the later displaced minimum.</p>
+        <p>Here m_r denotes the original roton effective mass mu, distinct from the chemical potential in the transport section. The shared excitation component supplies actual current differentiation; the paper supplies its units, phase space, physical interpretation, and approximation regime.</p>
+        <div class="equation" id="eq-landau-excitation-response">
+          sigma=1 (Bose), 0 (Boltzmann), or -1 (Fermi); beta=1/(kT)&gt;0; D&gt;0.<br>
+          n_sigma(E)=[exp(beta E)-sigma]^(-1); w_sigma(p)=n_sigma(E(p))(1+sigma n_sigma(E(p))).<br>
+          j_i(v)=integral p_i n_sigma(E(p)-p_j v) dmu/D.<br>
+          M=integral p^2 w_sigma dmu&gt;0; K_ij=integral p_i p_j w_sigma dmu=delta_ij M/3.<br>
+          Actual integral differentiation and isotropy give d_v j_i(0)=delta_ij beta M/(3D).<br>
+          Positive mode energies and integrability are explicit inputs; this is a zero-chemical-potential excitation component.
+        </div>
+        <p>The selected gas uses ordinary three-dimensional momentum volume and the original branch energies. Its phonon energy, roton number, and roton energy integrals are identified with the following fixed-parameter ideal-model families. Their evaluated normalizations are explicit reconstruction inputs, not prefactors printed in the short article and not an assertion of validity at every temperature.</p>
+        <div class="equation" id="eq-landau-thermal-families">
+          Fix positive k,c,Delta,m_r,hbar,rho and integer g&gt;0; take T&gt;0.<br>
+          C=(2 pi hbar)^3; theta=Delta/k; alpha=pi^2 k^4/(30 hbar^3 c^3 rho).<br>
+          A=g(2 pi m_r k)^(3/2)/(C rho).<br>
+          E_ph(T)=alpha T^4; N_rot(T)=A T^(3/2) exp(-theta/T).<br>
+          E_rot(T)=N_rot(T)[Delta+(3/2)kT].<br>
+          E_ph and E_rot are energies per unit mass; N_rot is number per unit mass.<br>
+          The original roton minimum is p=0; the three-dimensional integral evaluation is an explicit input.
+        </div>
+        <p>Heat capacities are actual derivatives of those energy functions, not independently assigned readout values. Differentiation holds at fixed model parameters; it does not identify experimental heat capacities at constant pressure and volume. The source's printed quartic phonon heat statement is retained separately from its quartic energy statement.</p>
+        <div class="equation" id="eq-landau-derived-heat">
+          C_ph=d_T E_ph=4alpha T^3.<br>
+          C_rot=d_T E_rot=N_rot k[(theta/T)^2+3theta/T+15/4].<br>
+          d_T(E_ph+E_rot)=C_ph+C_rot.<br>
+          The printed p. 357 heat statement is proportional to T^4; the p. 358 phonon energy is proportional to T^4.<br>
+          For every U&gt;0, no constant b&gt;0 gives C_ph(T)=b T^4 for all 0&lt;T&lt;U.<br>
+          The two readings remain separate; this is not an author-approved erratum.
+        </div>
+        <div class="theorem-box"><div class="theorem-title"><span>Low-temperature excitation thermodynamics</span><span class="status approximation">explicit ideal-model calculation inputs</span></div><p>The checked thermodynamic route derives both heat laws and their additive split from the same selected energy families, while retaining the measured gap and effective-mass comparison. It does not use the independent absolute-zero wall-flow calculation or infer rotating-wall equilibrium.</p><span class="source-anchor"><code>ideal_phonon_roton_gas_establishes_low_temperature_thermodynamics</code>; <code>the_actual_total_heat_splits_into_the_same_two_energy_derivatives</code>; <code>the_literal_quartic_heat_reading_is_incompatible_with_the_quartic_energy_derivative</code>; pp. 357-358.</span></div>
+
+        <p>The later rotating-vessel calculation consumes that thermodynamic result. Finite-temperature excitations are carried by the moving walls, while the ground-state potential motion remains stationary. The total density decomposes into normal and superfluid parts. The source's nonliteral interpretation is retained separately from the calculated density response: the two parts describe simultaneous motions, not a definite microscopic division inferred from the density arithmetic.</p>
+
+        <div class="equation" id="eq-two-motions">
+          &rho; = &rho;<sub>n</sub> + &rho;<sub>s</sub>,
+          <br>
+          normal and superfluid parts are not literal particle species,
+          <br>
+          but two simultaneous motions with no mutual friction,
+          <br>
+          &rho;<sub>n</sub>(T=0) = 0,
+          &nbsp; &rho;<sub>n</sub>(lambda point) = total density at the lambda point.
+          <span class="condition"><code>EstablishedTwoMotionStatistics</code>; p. 357</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>The density-response route does not assume equation (3) as its calculation output. It uses radial momentum identities, the actual tensor current derivatives, and an explicit identification of the selected normal density with the diagonal mass-current response.</p>
+        <div class="equation" id="eq-landau-normal-mass-fraction">
+          M_ph=integral p^2 w_Bose d^3p; M_rot=g integral p^2 n_Boltzmann d^3p.<br>
+          Imported radial moment identities: beta M_ph=(4/c^2) integral epsilon_ph(p)n_Bose(p) d^3p.<br>
+          beta M_rot=3m_r g integral n_Boltzmann(p) d^3p.<br>
+          rho_n=d_v j_x(0); rho_n/rho=(4/3) E_ph/c^2+m_r N_rot.<br>
+          Both branches use D=C, with roton multiplicity g in its measure; division by rho occurs only in per-mass quantities.<br>
+          The selected liquid, temperature, spectrum, density, and actual current are the same on both sides.
+        </div>
+        <p>The gap bounds the occupation and response-weight differences for Bose, Boltzmann, or Fermi excitations. The quantum normal fraction f_sigma includes the unchanged Bose phonon contribution and the selected roton statistics. Its comparison with the classical approximation uses the same momentum measure and normalization.</p>
+        <div class="equation" id="eq-landau-statistics-error">
+          q=exp(-Delta/(kT)); 0&lt;q&lt;1; delta(q)=q(2+q)/(1-q)^2.<br>
+          For sigma in {1,0,-1}: b(p)=exp(-epsilon_rot(p)/(kT))&lt;=q; w_sigma=b/(1-sigma b)^2.<br>
+          |w_sigma-b|&lt;=delta(q)b.<br>
+          Given quantum response integrability, differentiation, and isotropy: |f_sigma-f_classical|&lt;=delta(q)m_r N_rot.<br>
+          If delta(q)&lt;=epsilon and 0&lt;epsilon&lt;1, the same bound holds with epsilon.<br>
+          This controls the statistics correction only, not interactions or lambda-point extrapolation.
+        </div>
+        <div class="theorem-box"><div class="theorem-title"><span>Two-motion statistical description</span><span class="status deduction">thermodynamics-dependent paper route</span></div><p>The checked result now retains equation (3), its actual mass-current derivative, and a quantitative statistics-error bound. Rotating-wall equilibrium, endpoint data, and the author's nonliteral interpretation remain separate source inputs. In particular, the approximate lambda-temperature estimate is not a proof that the dilute low-temperature expansion remains valid at that transition.</p><span class="source-anchor"><code>the_selected_excitation_calculation_derives_the_original_normal_fraction</code>; <code>the_selected_classical_calculation_retains_controlled_roton_statistics</code>; <code>rotating_vessel_route_retains_actual_normal_density_and_statistics_control</code>; Eq. (3), p. 358.</span></div>
+        <div class="equation" id="eq-landau-thermal-boundary-controls">
+          k=1, c=3, Delta=8, m_r=4, hbar=rho=g=1, T=1/4: delta(q)&lt;=1/100.<br>
+          A cubic phonon energy has a quadratic heat derivative, even when kT&lt;Delta.<br>
+          A single-level Boltzmann population exp(-Delta/(kT)) lacks the three-dimensional T^(3/2) prefactor.<br>
+          For the same gap at T=4 and p=(4,0,0), epsilon_rot=10: kT&lt;Delta, but the Bose response error exceeds 1%.<br>
+          This last ideal-model control does not represent physical helium II at 4 K.<br>
+          The full thermal family with vessel Omega=1 and gas Omega=0 does not establish rotating-wall equilibrium.
+        </div>
+        <p>These inhabited controls distinguish an energy law from its heat derivative, an activation factor from a three-dimensional population, a weak gap inequality from one-percent response accuracy, and equilibrium thermal data from moving-wall equilibration. They are diagnostic models, not full microscopic constructions of the source liquid.</p>
+      </section>
+
+      <section id="hydrodynamics">
+        <div class="section-head"><span class="section-number">05</span><h2>The two motions feed a macroscopic theory with two sound modes</h2></div>
+        <p class="lead">The hydrodynamic route depends on the statistical two-motion certificate. The superfluid motion is potential and thermodynamically reversible. A narrow aperture selects superfluid transport with the normal motion clamped to the aperture frame, so no entropy or reversible thermal flux is carried through that aperture by the superflow.</p>
+
+        <div class="equation" id="eq-superfluid-motion">
+          superfluid motion = potential + no heat transport + reversible,
+          <br>
+          narrow aperture &Longrightarrow; superfluid motion selected.
+          <span class="condition">hydrodynamic-regime predicates</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>The sound calculation now supplies the four linearized balances, actual thermodynamic regularity, and approximation controls. It no longer supplies a terminal sound result or assigns endpoint speeds. The selected acoustic family, liquid, temperature, densities, and mass current are identified with the same hydrodynamic state. The passage from the original nonlinear system to these homogeneous-rest balances and the construction of general modes remain explicit calculation inputs.</p>
+        <div class="equation" id="eq-landau-free-energy-entropy">
+          F_ex(T)=-E_ph(T)/3-k T N_rot(T); E_ex(T)=E_ph(T)+E_rot(T).<br>
+          s=-d_T F_ex; C_v=d_T E_ex; E_ex=F_ex+T s.<br>
+          As T-&gt;0+: s/T^3-&gt;4alpha/3; C_v/T^3-&gt;4alpha; f_n/T^4-&gt;4alpha/(3c^2).<br>
+          For every nonnegative integer m, N_rot(T)/T^m-&gt;0 as T-&gt;0+.<br>
+          B_v(T)=T s(T)^2[1-f_n(T)]/[C_v(T)f_n(T)]-&gt;c^2/3.<br>
+          These fixed-parameter excitation functions are not a complete density-dependent liquid free energy.
+        </div>
+        <p>The excitation free energy is a fixed-parameter ideal-model reconstruction. A separate density-dependent potential supplies pressure and its derivatives. Actual <code>HasDerivAt</code> witnesses, rather than values of a totalized derivative alone, give the thermodynamic coefficients used by the waves.</p>
+        <div class="equation" id="eq-landau-thermodynamic-conventions">
+          F(rho,T): specific Helmholtz free energy; s=-d_T F; E=F+T s; p=rho^2 d_rho F.<br>
+          C_v=(d_T E)_rho; A_T=(d_rho p)_T; p_T=(d_T p)_rho; s_rho=(d_rho s)_T.<br>
+          Take rho_n,rho_s,T,s,C_v,A_T&gt;0; rho=rho_n+rho_s.<br>
+          A_s=A_T-p_T s_rho T/C_v; C_p=C_v-T s_rho p_T/A_T; A_s C_v=A_T C_p.<br>
+          B_v=T s^2 rho_s/(C_v rho_n); B_p=T s^2 rho_s/(C_p rho_n).<br>
+          When C_p&gt;0, A_s B_p=A_T B_v.<br>
+          The printed equation (9) does not specify these held-variable conventions.
+        </div>
+        <div class="equation" id="eq-hydrodynamics">
+          Let r=delta rho and theta=delta T; rho=rho_n+rho_s.<br>
+          J=rho_n V_n+rho_s V_s; delta p=A_T r+p_T theta; delta s=s_rho r+(C_v/T)theta.<br>
+          u r=J; u J=delta p; u V_s=delta p/rho-s theta.<br>
+          u(rho delta s+s r)=rho s V_n.<br>
+          k&gt;0, u&gt;0, (r,theta)!=(0,0); each perturbation has profile cos[k(x-u t)].<br>
+          For nonzero k, these balances are equivalent to four actual linearized differential equations.<br>
+          Positive common amplitude rescaling preserves the speed and balances, with arbitrarily small density, temperature, and velocity fields.
+        </div>
+        <p>The field realization is mathematical propagation in the linearized nondissipative model. Separate bounds retain the physical units of density, temperature, and velocity; the fields are uniformly small in spacetime. This does not assert validity at arbitrary physical frequency or solve a nonlinear vessel boundary problem.</p>
+        <span class="source-anchor"><code>the_selected_sound_modes_admit_arbitrarily_small_actual_fields</code>.</span>
+        <div class="equation" id="eq-landau-coupled-sound">
+          z=u^2; (z-A_T)(z-B_v)+z p_T s_rho T/C_v=0.<br>
+          Equivalently, z^2-(A_s+B_v)z+A_T B_v=0.<br>
+          For r_1!=0: u_1^2-A_T=e_1=p_T theta_1/r_1.<br>
+          For theta_2!=0: u_2^2-B_v=-e_2=-u_2^2 s_rho r_2 T/(C_v theta_2).<br>
+          The computed errors satisfy |e_i|&lt;=epsilon_i, with epsilon_i&gt;=0.<br>
+          If epsilon_1+epsilon_2&lt;A_T-B_v, the positive modes obey u_2&lt;u_1.<br>
+          The decoupled coefficients are controlled estimates, not exact speeds when mixing is nonzero.<br>
+          The computed coupling corrections are unchanged by nonzero amplitude rescaling; small waves do not imply weak thermal mixing.
+        </div>
+        <span class="source-anchor"><code>a_nonzero_propagating_mode_satisfies_the_coupled_sound_characteristic</code>; <code>the_four_balances_and_computed_coupling_derive_the_two_sound_estimates</code>; reconstructed from Eqs. (5)-(9), p. 358.</span>
+        <div class="equation" id="eq-landau-actual-sound-limits">
+          As T-&gt;0+, matching the same excitation entropy, heat, and normal response gives B_v-&gt;c^2/3.<br>
+          With actual modes, A_T-&gt;c^2 and |e_1|,|e_2|-&gt;0 imply u_1-&gt;c and u_2-&gt;c/sqrt(3).<br>
+          As T-&gt;T_lambda-: rho_s-&gt;0 and K(T)=T s^2/(C_v rho_n)-&gt;finite K_0 imply B_v-&gt;0.<br>
+          With actual modes and |e_2|-&gt;0, second sound tends to zero.<br>
+          A finite K_0 is a sufficient condition, not a necessary one.<br>
+          The lambda assumptions do not certify dilute-gas validity at the transition.
+        </div>
+        <span class="source-anchor"><code>source_thermal_scaling_and_vanishing_coupling_derive_both_actual_sound_limits</code>; <code>vanishing_superfluid_density_and_finite_thermal_prefactor_derive_zero_second_sound</code>; <code>hydrodynamic_atom_retains_actual_one_sided_sound_limits</code>.</span>
+        <div class="equation" id="eq-landau-sound-family-controls">
+          F=4 log(rho)-T^4/64; rho=4; s=T^3/16; C_v=3T^3/16; A_T=4; p_T=s_rho=0.<br>
+          With rho_n=T^4/16 and 0&lt;T&lt;sqrt(8): u_1=2 and u_2^2=(4/3)(1-T^4/64).<br>
+          At T=2: rho_n=1, rho_s=3, u_1=2, u_2=1.<br>
+          Second sound tends to 2/sqrt(3) at T-&gt;0+ and to zero below the diagnostic endpoint sqrt(8).<br>
+          Replacing rho_n by T^2/4 keeps the same state and both speeds at T=2, but gives u_2-&gt;0 at T-&gt;0+.<br>
+          The totalized formula value at T=0 is not its right limit or a physical propagating state.<br>
+          These are diagnostic reference-unit models, not fitted helium data or a measured lambda temperature.
+        </div>
+        <div class="equation" id="eq-landau-coupling-and-lambda-controls">
+          For F=(1+T)log(rho)-T^2/2 at rho=T=1: rho_n=1/3, rho_s=2/3, s=C_v=1.<br>
+          A_T=2, A_s=3, C_p=3/2, B_v=2; the actual coupled modes have u_1=2 and u_2=1.<br>
+          Thus one potential does not identify held-variable conventions or make the decoupled estimates exact.<br>
+          For F=4log(rho)-Tlog(T)-T+T^2/2, take rho=1 and rho_n=T near T=1 from below.<br>
+          Then s=log(T)-T+2, C_v=1-T, rho_s=1-T, and K=s^2/(1-T).<br>
+          Actual modes exist in that neighborhood; rho_s-&gt;0 while u_2-&gt;1.<br>
+          Vanishing superfluid density alone therefore does not prove a zero second-sound limit.
+        </div>
+        <div class="equation" id="eq-landau-viscous-wave-controls">
+          R_eta=partial_t J+partial_x(delta p)-eta_L partial_x^2(v_n).<br>
+          For V_n the normal-velocity amplitude: R_eta=R_0+eta_L k^2 V_n cos[k(x-u t)].<br>
+          The leading-family density mode at T=2, eta_L=k=1 has R_eta(0,0)=1/2.<br>
+          At k=0 the profile is constant and does not enforce the propagation balances.<br>
+          An independent client uses F=9log(rho)-T^4/32, rho=28, and rho_n=T^4/4.<br>
+          Its speeds at T=2 are 3 and 2; eta_L=3 and k=2 give R_eta(0,0)=9/7.<br>
+          Neither ideal wave solves its positive-viscosity momentum equation at all spacetime points.
+        </div>
+        <p>These countermodels preserve actual free-energy derivatives and nonzero wave fields while rejecting stronger inferences. They distinguish finite-temperature data from limits, vanishing superfluid density from sufficient prefactor control, nonzero wavelength from a constant profile, and omitted viscosity from an equation with viscosity restored. Their parameter choices are diagnostic, not values attributed to Landau.</p>
+        <span class="source-anchor"><code>the_same_finite_temperature_state_and_waves_do_not_fix_the_low_temperature_limit</code>; <code>actual_coupled_modes_do_not_have_the_decoupled_sound_speeds</code>; <code>vanishing_superfluid_density_does_not_alone_force_zero_second_sound</code>; <code>an_ideal_sound_wave_does_not_solve_the_positive_viscosity_equation</code>.</span>
+
+        <p>An elementary excitation spectrum alone does not supply these equations; another formal countermodel blocks that shortcut.</p>
+      </section>
+
+      <section id="transport-response">
+        <div class="section-head"><span class="section-number">05b</span><h2>Mass response, entropy transport, and the choice of frame</h2></div>
+        <p>The readout now calculates its currents from common densities, temperature, specific entropy, and velocities. Its density and current functions are matched to the selected liquid and regime, including the distinct temperature endpoints. The original equations (4) and (8) use mass density and entropy per unit mass. The conversion to the reversible thermal part is a reconstructed first-order thermodynamic relation, not an additional printed equation.</p>
+        <div class="equation" id="eq-landau-current-laws">
+          rho=rho_n+rho_s; sigma=rho s; rho_n&gt;0; rho_s&gt;0; T&gt;0; s&gt;0.<br>
+          j(v_n,v_s)=rho_n v_n+rho_s v_s; j_S(v_n,v_s)=sigma v_n.<br>
+          J_thermal=T j_S; J_energy_linear=mu j+J_thermal.<br>
+          These are first-order velocity families at the selected thermodynamic state, not full nonlinear energy currents.
+        </div>
+        <div class="equation" id="eq-landau-current-frames">
+          v_bar=j/rho; q_relative=T(j_S-sigma v_bar).<br>
+          For a frame boost b: j'=j-rho b; j_S'=j_S-sigma b.<br>
+          q_relative is unchanged by the boost, while J_thermal generally changes.<br>
+          When j=0: q_relative=J_thermal=T j_S.
+        </div>
+        <p><code>the_selected_linearized_mass_current_uses_the_two_density_responses</code>, <code>the_selected_linearized_entropy_current_uses_total_mass_and_specific_entropy</code>, and <code>zero_selected_mass_current_identifies_the_relative_heat_with_thermal_entropy_flux</code> use the physical-observable correspondence. A zero normal velocity means clamping to the stated aperture frame; it does not make heat relative to mass flow vanish in all frames.</p>
+        <div class="equation" id="eq-landau-small-counterflow">
+          For every B&gt;0 choose v_n=B rho_s/(2rho), v_s=-B rho_n/(2rho).<br>
+          Then j=0; 0&lt;v_n&lt;B; |v_s|&lt;B; j_S&gt;0; J_thermal&gt;0.<br>
+          This is a constitutive comparison within any small speed window, not a solved hydrodynamic boundary-value problem.
+        </div>
+        <div class="equation" id="eq-landau-thermal-controls">
+          rho_n=1; rho_s=3; s=1/2; T=2; v_n=3; v_s=-1.<br>
+          These data give j=0, j_S=6, and J_thermal=q_relative=12.<br>
+          With v_n=0 and v_s=1 instead: j=3; j_S=0; J_thermal=0; q_relative=-3.<br>
+          Heatless transport in the aperture frame is not heatless transport in every frame.
+        </div>
+        <p><code>hydrodynamic_coefficients_admit_arbitrarily_small_heat_counterflow</code> obtains the comparison states from the hydrodynamic coefficient domain. The separate rotating-vessel calculation supplies angular momentum and inertia, not an axial capillary experiment.</p>
+        <div class="equation" id="eq-landau-rotating-response">
+          G&gt;0; L=G(rho_n Omega_n+rho_s Omega_s); I_full=G rho.<br>
+          If Omega_n=Omega_wall&gt;0 and Omega_s=0, then I_carried=L/Omega_wall=G rho_n.<br>
+          Thus I_carried/I_full=rho_n/rho&lt;1; d_Omega[G rho_n Omega]=G rho_n.<br>
+          The zero-temperature and lambda-point fractions use their own positive total densities.<br>
+          Rotating-vessel statistics do not imply a nonzero axial heat flux.
+        </div>
+        <div class="equation" id="eq-landau-phonon-partition">
+          Six phonon modes: p=+/-e_i; E(p)=(log 3)|p|; beta=1; V=1.<br>
+          The Bose occupation is 1/2, and d_(v_j) j_i(0)=(3/2) delta_ij.<br>
+          For N=100 unit-mass atoms: rho=100; rho_n=3/2; rho_s=197/2.<br>
+          No subset A of these atoms has |A|=rho_n V/m=3/2.<br>
+          In contrast, rho_n=1 and rho_s=3 admit an arithmetic partition of four atoms.<br>
+          These tests neither construct microscopic helium nor prove the author's full nonliteral interpretation from density arithmetic.
+        </div>
+        <p>The exact partition test quantifies over all finite atom subsets and matches both masses, instead of rejecting one assigned pair of counts. The fractional coefficient is computed from an actual isotropic Bose-current derivative with the original phonon dispersion shape. Conversely, an integer coefficient can fit an arithmetic subset without establishing microscopic particle species. Landau's nonliteral interpretation is retained as a distinct source input.</p>
+        <span class="source-anchor">Physical Review pp. 357-358, rotating-vessel discussion, capillary transport, and Eqs. (4), (8). Finite phonon and flow controls are diagnostic models, not a microscopic construction of the source liquid.</span>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">06</span><h2>The final result carries a separate qualification certificate</h2></div>
+        <p class="lead">The qualification route is independent and contains five items: the assumed potential–vortex ordering, the dilute excitation gas, the ideal phonon–roton mixture, the negation of literal particle species, and the omission of normal viscosity terms.</p>
+
+        <div class="equation" id="eq-scope">
+          qualified scope
+          = ordering supposition
+          + dilute ideal excitation gas
+          <br>
+          + nonliteral normal/superfluid parts
+          + normal viscosity omitted.
+          <span class="condition"><code>QualifiedScope</code>; premise-free open-obligation route</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-complete">
+          complete Landau result
+          = qualified spectrum + excitation thermodynamics
+          <br>
+          + selected subthreshold flow + two-motion statistics
+          <br>
+          + hydrodynamics + qualified scope.
+          <span class="condition">main source-map conclusion</span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Complete scoped assessment</span><span class="status open">six checked components + explicit open scope</span></div><p>The final theorem is a conjunction. Source-map auditing proves that the independent open-obligation route reaches the complete result.</p><span class="source-anchor"><code>independent_routes_establish_complete_landau_result</code> · <code>final_result_retains_open_scope</code></span></div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">07</span><h2>The zero-temperature wall argument realizes a grounded shared stability pattern</h2></div>
+        <p class="lead">The shared adapter selects helium II, the phonon–roton excitation content, elementary spectrum, wall-relative flow velocity, critical threshold, and zero-temperature regime. It maps the paper-local setup, energy/momentum threshold, subthreshold motion, moving-frame energy, forbidden creation, absent selected dissipation, and frictionless interpretation into reusable semantics.</p>
+
+        <div class="equation" id="eq-shared-stability">
+          excitation spectrum + positive energy/momentum threshold
+          + subthreshold relative motion
+          <br>
+          &Longrightarrow; positive moving energies
+          + selected excitation creation forbidden
+          <br>
+          + selected momentum transfer and dissipation absent
+          + stationary frictionless relative motion.
+          <span class="condition">shared <code>SubthresholdExcitationStability</code> route</span>
+          <span class="eqno">(12)</span>
+        </div>
+
+        <p>The established local flow realizes an output-led shared result: exact selected semantics plus direct spectrum, threshold, motion, and stability outputs. The implication-valued calculations are reconstructed rather than stored. Grounding separately requires <code>SelectedPhononRotonSubthresholdSetup</code>, so the unexcited spectrum and actual wall-relative subthreshold flow are inhabited before theory and world bridges are added; it does not import the positive-threshold or no-dissipation conclusions.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Source-sensitive phenomenological wall route</span><span class="status deduction">Lean checked before terminal results</span></div><p><code>landau_source_inputs_make_shared_subthreshold_route_applicable</code> executes the quantum-liquid setup, non-derived potential-vortex ordering, spectrum calculation, and absolute-zero wall-flow calculation once. The ordinary and stronger explanation theorems consume that checked route. The stronger theorem also proves <code>landauSubthresholdExcitationDerivationObtains</code> for the typed phenomenological spectrum and wall-excitation-threshold derivation, then realizes the source-sensitive structural explanation. It consumes neither <code>EstablishedSubthresholdFlow</code>, a shared established or nonvacuous endpoint, nor the ordinary explanation.</p><span class="source-anchor"><code>phonon_roton_wall_threshold_realizes_source_structural_frictionless_motion_explanation</code> · Physical Review pp. 356–357</span></div>
+
+        <div class="logic-note"><h3>Scope of reuse</h3><p>The shared adapter preserves its own predicate for “all dissipation mechanisms absent,” but Landau's local route does not establish it. The two-motion statistics and hydrodynamic branches also remain paper-local.</p></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-operators" data-concept-definition><h3>Quantum-liquid operator setup</h3><p>The valid low-temperature helium description with microscopic density, momentum-density, and velocity operators.</p><span class="source-anchor"><code>QuantumLiquidSetup</code></span></article>
+          <article class="concept-entry" id="concept-ordering" data-concept-definition><h3>Potential–vortex ordering</h3><p>The explicit, non-derived supposition that the potential-motion level lies below vortex onset.</p><span class="source-anchor"><code>PotentialVortexOrderingAssumption</code></span></article>
+          <article class="concept-entry" id="concept-spectrum" data-concept-definition><h3>Phonon–roton spectrum</h3><p>The positive elementary spectrum with linear longitudinal phonons and gapped-quadratic vortex-spectrum rotons.</p><span class="source-anchor"><code>EstablishedQuantumLiquidSpectrum</code></span></article>
+          <article class="concept-entry" id="concept-threshold" data-concept-definition><h3>Critical velocity</h3><p>The minimum of the phonon ratio c and the attained roton ratio &radic;(2&Delta;/&mu;), not merely a named threshold.</p><span class="source-anchor"><code>EnergyPerMomentumThresholdCalculatedAt</code></span></article>
+          <article class="concept-entry" id="concept-selected" data-concept-definition><h3>Selected wall channel</h3><p>Wall creation, momentum transfer, energy dissipation, and viscosity associated specifically with the selected phonon–roton content.</p><span class="source-anchor"><code>EstablishedSubthresholdFlow</code></span></article>
+          <article class="concept-entry" id="concept-gas" data-concept-definition><h3>Dilute excitation gas</h3><p>The controlled low-temperature ideal mixture of phonons and rotons used first for heat capacity and parameter comparison, then inherited by the rotating-vessel statistics.</p><span class="source-anchor"><code>EstablishedExcitationThermodynamics</code></span></article>
+          <article class="concept-entry" id="concept-two" data-concept-definition><h3>Two simultaneous motions</h3><p>The normal and superfluid density components interpreted as motions rather than literal species of helium atoms.</p><span class="source-anchor"><code>EstablishedTwoMotionStatistics</code></span></article>
+          <article class="concept-entry" id="concept-hydro" data-concept-definition><h3>Landau hydrodynamics</h3><p>Potential, no-heat, reversible superflow and two-velocity equations predicting two sound modes with normal viscosity omitted.</p><span class="source-anchor"><code>EstablishedHydrodynamics</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Qualified scope</h3><p>The independent bundle retaining spectral ordering, dilute/ideal approximation, nonliteral language, and viscosity omission.</p><span class="source-anchor"><code>QualifiedScope</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared subthreshold-stability model</h3><p>The reusable excitation-threshold semantics instantiated by helium II, phonons, rotons, wall-relative speed, and critical velocity.</p><span class="source-anchor"><code>sharedSubthresholdModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, non-implications, and provenance</h2></div>
+        <p>The source map declares seven routes, sixteen claims, and sixteen sourced steps. Coverage interprets every atom in the paper-local helium framework, certifies every route from eight raw inputs, and reconstructs every nonempty-premise result from its checked premise map. Calculation contracts stay independent of their own antecedents; result steps apply them. The spectrum route branches separately to thermodynamics and absolute-zero flow, while only the thermodynamic branch feeds rotating-vessel statistics and later hydrodynamics. The complete scoped result is the main conclusion.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared outputs</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Quantum-liquid spectrum</td><td>—</td><td>Qualified potential/vortex and phonon/roton spectrum</td><td><span class="status interpretation">physical ordering + calculation</span></td></tr>
+          <tr><td>Excitation thermodynamics</td><td>Quantum spectrum</td><td>Dilute ideal gas, heat-capacity split, parameter comparison</td><td><span class="status approximation">controlled low-temperature route</span></td></tr>
+          <tr><td>Subthreshold flow</td><td>Quantum spectrum</td><td>Critical threshold and absent selected wall dissipation/viscosity</td><td><span class="status interpretation">zero-temperature physical identification</span></td></tr>
+          <tr><td>Two-motion statistics</td><td>Excitation thermodynamics</td><td>Rotating-vessel fractions and nonliteral two motions</td><td><span class="status deduction">thermodynamics-dependent paper route</span></td></tr>
+          <tr><td>Hydrodynamics</td><td>Two-motion statistics</td><td>Superflow properties, two-velocity equations, two sound modes</td><td><span class="status deduction">paper derivation</span></td></tr>
+          <tr><td>Qualified scope</td><td>—</td><td>Ordering, approximation, interpretation, and omitted-viscosity bundle</td><td><span class="status open">open-obligation scope</span></td></tr>
+          <tr><td>Complete result</td><td>Spectrum; thermodynamics; flow; statistics; hydrodynamics; scope</td><td>Complete six-part assessment</td><td><span class="status open">scoped synthesis</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Quantum spectrum · <code>quantum_liquid_spectrum_route_is_semantically_realized</code></summary><div>Requires the microscopic setup, non-derived ordering supposition, and complete spectrum calculation.</div></details>
+        <details><summary>Excitation thermodynamics · <code>excitation_thermodynamics_route_is_semantically_realized</code></summary><div>Consumes the spectrum certificate and separately certifies the dilute ideal phonon–roton gas, heat-capacity split, and parameter comparison.</div></details>
+        <details><summary>Subthreshold flow · <code>subthreshold_flow_route_is_semantically_realized</code></summary><div>Consumes the spectrum certificate and supplies the zero-temperature specialization and full selected-channel threshold calculation.</div></details>
+        <details><summary>Two-motion statistics · <code>two_motion_statistics_route_is_semantically_realized</code></summary><div>Consumes the excitation-thermodynamics certificate and supplies the later rotating-vessel calculation.</div></details>
+        <details><summary>Hydrodynamics · <code>hydrodynamics_route_is_semantically_realized</code></summary><div>Consumes the statistical certificate and the hydrodynamic calculation with omitted normal viscosity.</div></details>
+        <details><summary>Qualified scope · <code>qualified_scope_route_is_semantically_realized</code></summary><div>Independently certifies the five-part scope bundle.</div></details>
+        <details><summary>Complete assessment · <code>complete_scoped_result_route_is_semantically_realized</code></summary><div>Consumes every substantive and scope certificate and checks the final conjunction.</div></details>
+
+        <h3>Representative formally blocked shortcuts</h3>
+        <p>The finite witnesses retain a positive potential-vortex energy interval with an independent ordering residual, additive phonon and roton heat capacities without the rotating-vessel statistics calculation, a valid two-branch spectrum without the hydrodynamic momentum equation, stable subthreshold wall flow with a separate vortex loss, a correct phonon dispersion with an incorrect roton dispersion, and a positive selected critical speed with an incorrect roton threshold.</p>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>A finite potential–vortex energy interval</td><td>Derived spectral ordering</td><td><code>a_potential_vortex_gap_does_not_derive_the_spectrum_ordering</code></td></tr>
+          <tr><td>A named elementary spectrum</td><td>The displayed phonon and roton equations</td><td><code>named_elementary_spectrum_does_not_supply_phonon_roton_dispersion_formulas</code></td></tr>
+          <tr><td>Actual thermal families and a moving vessel</td><td>Excitation-gas equilibration with the rotating wall</td><td><code>excitation_thermodynamics_does_not_supply_rotating_wall_equilibrium</code></td></tr>
+          <tr><td>An elementary excitation spectrum</td><td>Two-velocity hydrodynamic equations</td><td><code>an_elementary_spectrum_does_not_supply_two_velocity_hydrodynamics</code></td></tr>
+          <tr><td>Absent selected wall-channel dissipation</td><td>Absence of every boundary and vortex dissipation mechanism</td><td><code>selected_wall_channel_stability_does_not_exclude_every_dissipation_mechanism</code></td></tr>
+          <tr><td>Positive selected critical speed</td><td>Both branch-specific energy-per-momentum thresholds</td><td><code>a_critical_velocity_label_does_not_supply_branch_threshold_formulas</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify graph structure. <code>spectrum_route_exposes_phonon_roton_dispersion_formula_package</code> pins the result-to-formula projection. <code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, <code>calculation_contracts_are_independent_hypotheses</code>, <code>local_setup_ordering_and_scope_inputs_are_independent_hypotheses</code>, <code>derived_results_apply_selected_inputs_and_contracts</code>, <code>result_steps_apply_exact_semantic_inputs</code>, and <code>dependent_routes_consume_certified_predecessor_outputs</code> preserve the proposition-level dependency directions. Coverage rebuilds every nonempty-premise result from <code>ClaimsHold</code>, so route certificates establish availability but are not mined for semantic witnesses. <code>every_source_claim_has_semantics</code> covers all sixteen claims, and <code>all_routes_are_semantically_realizable</code> constructs all seven routes from eight raw inputs; <code>route_semantic_realization_is_exhaustive</code> is its checked exhaustive alias. Dedicated audits preserve the physical ordering input, controlled low-temperature approximation, the source order from thermodynamics to rotating-vessel statistics, interpretive status of the flow result, and open scope of the final result. The shared adapter establishes and grounds selected subthreshold stability without strengthening it to universal absence of dissipation.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>L. Landau, <em>Theory of the Superfluidity of Helium II</em>, Physical Review 60 (1941), 356–358.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (353)</h3>
+            <p class="identifier-run"><code>the_test_product_is_pointwise_multiplication</code><span aria-hidden="true"> · </span><code>the_test_derivative_is_the_actual_spatial_derivative</code><span aria-hidden="true"> · </span><code>commutator_sub_left</code><span aria-hidden="true"> · </span><code>commutator_smul_left</code><span aria-hidden="true"> · </span><code>the_density_uses_the_same_particle_masses_and_localization_operators</code><span aria-hidden="true"> · </span><code>canonical_differentiation_derives_the_actual_momentum_localization_commutator</code><span aria-hidden="true"> · </span><code>a_faithful_wavefunction_representation_separates_actual_operator_states</code><span aria-hidden="true"> · </span><code>the_curl_operator_retains_the_distributional_derivative_sign</code><span aria-hidden="true"> · </span><code>the_actual_curl_is_antisymmetric</code><span aria-hidden="true"> · </span><code>the_diagonal_curl_component_vanishes</code><span aria-hidden="true"> · </span><code>the_velocity_density_algebra_derives_density_curl_commutation</code><span aria-hidden="true"> · </span><code>a_normalized_stationary_state_has_its_actual_energy_expectation</code><span aria-hidden="true"> · </span><code>the_curl_commutator_closure_preserves_the_actual_joint_kernel</code><span aria-hidden="true"> · </span><code>field_polynomials_preserve_the_same_zero_vorticity_sector</code><span aria-hidden="true"> · </span><code>closure_and_actual_hamiltonian_limits_preserve_zero_vorticity</code><span aria-hidden="true"> · </span><code>hamiltonian_powers_preserve_the_actual_potential_sector</code><span aria-hidden="true"> · </span><code>the_schrodinger_partial_sums_preserve_the_actual_potential_sector</code><span aria-hidden="true"> · </span><code>actual_hamiltonian_and_propagator_limits_derive_potential_motion_conservation</code><span aria-hidden="true"> · </span><code>conservation_excludes_an_actual_potential_to_vortex_time_evolution</code><span aria-hidden="true"> · </span><code>the_hamiltonian_commutator_annihilates_each_actual_potential_state</code><span aria-hidden="true"> · </span><code>a_normalized_potential_state_is_a_nonzero_vector</code><span aria-hidden="true"> · </span><code>a_selected_vorticity_separation_excludes_arbitrarily_weak_states_in_that_scope</code><span aria-hidden="true"> · </span><code>the_ordering_supposition_fixes_the_sign_of_the_actual_sector_gap</code><span aria-hidden="true"> · </span><code>actual_lowest_levels_include_nonzero_stationary_states_in_both_sectors</code><span aria-hidden="true"> · </span><code>the_source_energy_interval_step_consumes_its_explicit_extra_inference</code><span aria-hidden="true"> · </span><code>the_microscopic_curl_is_built_from_the_same_velocity_distribution</code><span aria-hidden="true"> · </span><code>the_hamiltonian_generators_are_the_same_particle_density_and_velocity</code><span aria-hidden="true"> · </span><code>explicit_operator_and_domain_inputs_derive_potential_motion_conservation</code><span aria-hidden="true"> · </span><code>spectral_separation_excludes_weak_vorticity_only_in_the_selected_state_domain</code><span aria-hidden="true"> · </span><code>actual_sector_ground_states_inhabit_the_selected_vorticity_state_domain</code><span aria-hidden="true"> · </span><code>diagonal_coordinate</code><span aria-hidden="true"> · </span><code>each_basis_ket_is_an_actual_normalized_state</code><span aria-hidden="true"> · </span><code>the_diagonal_operator_has_its_actual_basis_eigenvectors</code><span aria-hidden="true"> · </span><code>diagonal_operators_commute</code><span aria-hidden="true"> · </span><code>powers_of_the_actual_diagonal_operator_act_coordinatewise</code><span aria-hidden="true"> · </span><code>the_actual_phase_factors_have_unit_norm</code><span aria-hidden="true"> · </span><code>the_actual_phase_evolution_preserves_the_state_norm</code><span aria-hidden="true"> · </span><code>the_actual_phase_evolution_has_the_group_law</code><span aria-hidden="true"> · </span><code>the_diagonal_models_have_actual_curl_commutator_closure</code><span aria-hidden="true"> · </span><code>the_diagonal_model_uses_its_actual_hamiltonian</code><span aria-hidden="true"> · </span><code>the_actual_finite_zero_vorticity_sector_is_closed</code><span aria-hidden="true"> · </span><code>the_finite_schrodinger_series_converges_to_the_actual_phase_evolution</code><span aria-hidden="true"> · </span><code>the_actual_finite_operator_models_preserve_potential_motion</code><span aria-hidden="true"> · </span><code>the_actual_real_diagonal_hamiltonian_is_symmetric</code><span aria-hidden="true"> · </span><code>the_actual_basis_states_are_stationary</code><span aria-hidden="true"> · </span><code>an_actual_nonzero_eigenstate_coordinate_fixes_the_energy</code><span aria-hidden="true"> · </span><code>the_two_level_potential_sector_is_the_actual_zero_curl_kernel</code><span aria-hidden="true"> · </span><code>a_normalized_two_level_potential_state_has_nonzero_potential_coordinate</code><span aria-hidden="true"> · </span><code>the_two_level_ground_states_realize_both_actual_sector_minima</code><span aria-hidden="true"> · </span><code>the_two_level_pure_vortex_sector_is_orthogonal_to_potential_motion</code><span aria-hidden="true"> · </span><code>the_normalized_two_level_potential_state_has_the_actual_potential_energy</code><span aria-hidden="true"> · </span><code>the_normalized_two_level_vortex_state_has_the_actual_vortex_energy</code><span aria-hidden="true"> · </span><code>the_two_level_minima_bound_all_normalized_states_in_each_pure_sector</code><span aria-hidden="true"> · </span><code>the_two_level_models_have_actual_conservation_and_stationary_sectors</code><span aria-hidden="true"> · </span><code>a_nonzero_interval_does_not_select_the_potential_level_as_lower</code><span aria-hidden="true"> · </span><code>actual_conservation_and_both_stationary_sectors_do_not_supply_an_energy_interval</code><span aria-hidden="true"> · </span><code>actual_commutation_and_conservation_do_not_supply_a_potential_state</code><span aria-hidden="true"> · </span><code>commutation_with_the_hamiltonian_does_not_imply_zero_vorticity</code><span aria-hidden="true"> · </span><code>the_balanced_curl_state_is_normalized_and_stationary</code><span aria-hidden="true"> · </span><code>a_zero_vorticity_expectation_does_not_put_the_state_in_the_potential_sector</code><span aria-hidden="true"> · </span><code>every_stationary_vortex_state_in_the_distinct_two_level_model_has_unit_curl</code><span aria-hidden="true"> · </span><code>the_two_level_stationary_vortex_sector_has_an_actual_vorticity_separation</code><span aria-hidden="true"> · </span><code>the_weak_curl_superpositions_are_actual_normalized_vectors</code><span aria-hidden="true"> · </span><code>the_weak_curl_superpositions_have_their_actual_vortex_amplitude</code><span aria-hidden="true"> · </span><code>the_actual_weak_curl_superposition_is_not_stationary</code><span aria-hidden="true"> · </span><code>the_same_two_level_model_has_arbitrarily_weak_normalized_vortex_superpositions</code><span aria-hidden="true"> · </span><code>stationary_vorticity_separation_does_not_exclude_arbitrary_quantum_superpositions</code><span aria-hidden="true"> · </span><code>the_two_level_pure_motion_sectors_have_actual_vorticity_separation</code><span aria-hidden="true"> · </span><code>conserved_separated_motion_sectors_do_not_supply_an_energy_interval</code><span aria-hidden="true"> · </span><code>the_position_control_has_an_actual_two_sided_density_inverse</code><span aria-hidden="true"> · </span><code>the_symmetrized_velocity_is_not_the_one_sided_density_quotient</code><span aria-hidden="true"> · </span><code>the_expectation_control_is_an_actual_normalized_state</code><span aria-hidden="true"> · </span><code>the_expectation_control_has_an_actual_two_sided_density_inverse</code><span aria-hidden="true"> · </span><code>the_density_current_and_velocity_expectations_are_computed_from_the_same_state</code><span aria-hidden="true"> · </span><code>microscopic_velocity_does_not_mean_current_divided_by_mean_density</code><span aria-hidden="true"> · </span><code>both_thermal_normalizations_are_positive</code><span aria-hidden="true"> · </span><code>phonon_energy_has_the_cubic_temperature_derivative</code><span aria-hidden="true"> · </span><code>the_phonon_heat_is_the_derivative_of_the_same_energy</code><span aria-hidden="true"> · </span><code>activation_has_the_actual_temperature_derivative</code><span aria-hidden="true"> · </span><code>the_three_dimensional_temperature_prefactor_has_its_actual_derivative</code><span aria-hidden="true"> · </span><code>classical_roton_number_has_the_actual_temperature_derivative</code><span aria-hidden="true"> · </span><code>classical_roton_energy_has_the_actual_temperature_derivative</code><span aria-hidden="true"> · </span><code>the_roton_heat_retains_the_temperature_prefactors</code><span aria-hidden="true"> · </span><code>the_literal_quartic_heat_law_cannot_match_at_two_temperature_scales</code><span aria-hidden="true"> · </span><code>a_gap_bound_controls_the_statistics_denominator</code><span aria-hidden="true"> · </span><code>the_occupation_error_is_controlled_uniformly_by_the_gap</code><span aria-hidden="true"> · </span><code>the_current_response_error_has_its_own_gap_bound</code><span aria-hidden="true"> · </span><code>the_actual_occupation_is_the_activation_ratio</code><span aria-hidden="true"> · </span><code>the_actual_response_weight_is_the_squared_activation_ratio</code><span aria-hidden="true"> · </span><code>the_phase_space_normalization_is_positive</code><span aria-hidden="true"> · </span><code>the_phonon_moment_calculation_gives_its_specific_energy_response</code><span aria-hidden="true"> · </span><code>the_roton_moment_calculation_gives_its_specific_particle_response</code><span aria-hidden="true"> · </span><code>the_two_moment_calculations_derive_the_original_normal_fraction</code><span aria-hidden="true"> · </span><code>the_same_excitation_gases_supply_the_actual_mass_current_derivative</code><span aria-hidden="true"> · </span><code>momentum_squared_is_nonnegative</code><span aria-hidden="true"> · </span><code>the_original_roton_energy_is_bounded_below_by_its_gap</code><span aria-hidden="true"> · </span><code>the_gap_controls_the_actual_roton_activation_weight</code><span aria-hidden="true"> · </span><code>the_classical_roton_occupation_is_the_same_activation_weight</code><span aria-hidden="true"> · </span><code>the_classical_roton_response_weight_equals_its_occupation</code><span aria-hidden="true"> · </span><code>the_gap_bounds_the_actual_roton_occupation_and_response</code><span aria-hidden="true"> · </span><code>the_actual_momentum_moment_has_the_same_relative_statistics_error</code><span aria-hidden="true"> · </span><code>the_quantum_roton_response_has_controlled_error_in_the_original_normal_fraction</code><span aria-hidden="true"> · </span><code>the_same_phonon_energy_family_has_the_actual_cubic_derivative</code><span aria-hidden="true"> · </span><code>the_same_roton_energy_family_has_the_actual_temperature_derivative</code><span aria-hidden="true"> · </span><code>the_phonon_heat_uses_the_same_energy_family</code><span aria-hidden="true"> · </span><code>the_roton_heat_uses_the_same_energy_and_number_families</code><span aria-hidden="true"> · </span><code>the_actual_total_heat_splits_into_the_same_two_energy_derivatives</code><span aria-hidden="true"> · </span><code>a_quartic_energy_family_rejects_the_literal_quartic_heat_law_on_every_positive_window</code><span aria-hidden="true"> · </span><code>the_temperature_family_calculation_derives_heat_and_the_printed_exponent_boundary</code><span aria-hidden="true"> · </span><code>the_parameter_sample_has_a_positive_physical_domain</code><span aria-hidden="true"> · </span><code>the_sample_activation_factor_is_exponentially_small</code><span aria-hidden="true"> · </span><code>the_sample_controls_the_current_response_statistics_error</code><span aria-hidden="true"> · </span><code>the_sample_has_actual_thermal_calculation_inputs</code><span aria-hidden="true"> · </span><code>the_sample_realizes_the_derived_heat_and_literal_exponent_boundary</code><span aria-hidden="true"> · </span><code>the_temperature_families_derive_the_original_thermal_reconstruction</code><span aria-hidden="true"> · </span><code>original_zero_momentum_roton_threshold_and_dilute_heat_laws_are_inhabited</code><span aria-hidden="true"> · </span><code>total_density_is_positive</code><span aria-hidden="true"> · </span><code>mass_response_coefficients_are_actual_derivatives</code><span aria-hidden="true"> · </span><code>the_superfluid_velocity_does_not_transport_entropy</code><span aria-hidden="true"> · </span><code>a_clamped_normal_motion_carries_no_thermal_current</code><span aria-hidden="true"> · </span><code>zero_mass_flux_identifies_heat_with_temperature_times_entropy_current</code><span aria-hidden="true"> · </span><code>zero_mass_flux_removes_chemical_work_from_the_linear_energy_current</code><span aria-hidden="true"> · </span><code>the_mass_current_has_the_galilean_transformation</code><span aria-hidden="true"> · </span><code>the_entropy_current_has_the_galilean_transformation</code><span aria-hidden="true"> · </span><code>heat_relative_to_mass_flow_is_galilean_invariant</code><span aria-hidden="true"> · </span><code>counterflow_has_zero_mass_current</code><span aria-hidden="true"> · </span><code>positive_normal_counterflow_carries_heat</code><span aria-hidden="true"> · </span><code>the_measured_carried_inertia_is_computed_from_angular_momentum</code><span aria-hidden="true"> · </span><code>wall_rotation_has_the_actual_normal_inertia_derivative</code><span aria-hidden="true"> · </span><code>rotating_setup_derives_the_reduced_inertia_and_normal_fraction</code><span aria-hidden="true"> · </span><code>actual_counterflow_values</code><span aria-hidden="true"> · </span><code>heat_current_is_not_entropy_current</code><span aria-hidden="true"> · </span><code>integral_mass_fractions_can_admit_an_exact_atom_partition</code><span aria-hidden="true"> · </span><code>phonon_modes_have_unit_momentum</code><span aria-hidden="true"> · </span><code>the_energy_uses_the_same_phonon_momentum</code><span aria-hidden="true"> · </span><code>the_phonon_modes_have_half_occupation</code><span aria-hidden="true"> · </span><code>each_phonon_mode_has_the_actual_mass_current_derivative</code><span aria-hidden="true"> · </span><code>the_finite_phonon_gas_has_an_actual_isotropic_mass_response</code><span aria-hidden="true"> · </span><code>the_phonon_normal_mass_is_computed_from_the_current</code><span aria-hidden="true"> · </span><code>the_fractional_phonon_response_has_positive_mass_fractions</code><span aria-hidden="true"> · </span><code>an_actual_phonon_response_does_not_supply_an_exact_atom_partition</code><span aria-hidden="true"> · </span><code>rotating_statistics_does_not_supply_axial_counterflow</code><span aria-hidden="true"> · </span><code>a_clamped_normal_motion_can_transport_mass_without_entropy_or_thermal_flux</code><span aria-hidden="true"> · </span><code>heatless_transport_in_the_wall_frame_is_not_heatless_in_every_frame</code><span aria-hidden="true"> · </span><code>rotating_inputs_derive_the_retained_mass_fractions</code><span aria-hidden="true"> · </span><code>positive_counterflow_has_the_original_transport_relations</code><span aria-hidden="true"> · </span><code>small_counterflow_realizes_heat_transport_within_any_positive_speed_bound</code><span aria-hidden="true"> · </span><code>the_physical_control_has_rotating_inputs</code><span aria-hidden="true"> · </span><code>the_physical_control_retains_rotating_mass_fractions</code><span aria-hidden="true"> · </span><code>the_physical_control_realizes_heat_counterflow</code><span aria-hidden="true"> · </span><code>the_excitation_free_energy_has_the_actual_entropy_derivative</code><span aria-hidden="true"> · </span><code>entropy_is_derived_from_the_same_excitation_free_energy</code><span aria-hidden="true"> · </span><code>heat_is_derived_from_the_same_excitation_energy</code><span aria-hidden="true"> · </span><code>the_same_free_energy_entropy_and_energy_satisfy_the_thermal_identity</code><span aria-hidden="true"> · </span><code>the_classical_roton_population_is_smaller_than_every_temperature_power</code><span aria-hidden="true"> · </span><code>the_normal_mass_fraction_has_its_actual_phonon_leading_term</code><span aria-hidden="true"> · </span><code>entropy_has_the_actual_phonon_low_temperature_asymptotic</code><span aria-hidden="true"> · </span><code>heat_has_the_actual_phonon_low_temperature_asymptotic</code><span aria-hidden="true"> · </span><code>the_same_normal_fraction_tends_to_zero</code><span aria-hidden="true"> · </span><code>the_same_thermal_and_response_families_derive_the_squared_second_sound_limit</code><span aria-hidden="true"> · </span><code>the_same_thermal_and_response_families_derive_the_second_sound_limit</code><span aria-hidden="true"> · </span><code>the_coupled_characteristic_retains_adiabatic_and_isochoric_coefficients</code><span aria-hidden="true"> · </span><code>the_thermodynamic_conventions_have_the_same_pressure_and_heat_ratio</code><span aria-hidden="true"> · </span><code>the_isobaric_sound_estimate_retains_the_thermodynamic_ratio</code><span aria-hidden="true"> · </span><code>absent_thermal_mixing_identifies_the_held_variable_conventions</code><span aria-hidden="true"> · </span><code>the_actual_thermal_derivatives_give_the_entropy_temperature_coefficient</code><span aria-hidden="true"> · </span><code>the_state_coefficients_are_derivatives_of_one_potential</code><span aria-hidden="true"> · </span><code>the_separable_entropy_is_the_actual_thermal_derivative</code><span aria-hidden="true"> · </span><code>the_separable_pressure_is_the_actual_density_derivative</code><span aria-hidden="true"> · </span><code>a_separable_free_energy_has_actual_pressure_and_density_entropy_derivatives</code><span aria-hidden="true"> · </span><code>a_separable_free_energy_derives_the_decoupled_acoustic_coefficients</code><span aria-hidden="true"> · </span><code>a_constant_entropy_perturbation_uses_the_adiabatic_pressure_slope</code><span aria-hidden="true"> · </span><code>a_constant_pressure_perturbation_uses_the_isobaric_heat</code><span aria-hidden="true"> · </span><code>decoupled_thermodynamics_constructs_a_nonzero_density_mode</code><span aria-hidden="true"> · </span><code>decoupled_thermodynamics_constructs_a_nonzero_entropy_mode</code><span aria-hidden="true"> · </span><code>mass_and_momentum_balance_derive_the_density_wave</code><span aria-hidden="true"> · </span><code>all_four_balances_derive_the_entropy_wave</code><span aria-hidden="true"> · </span><code>a_nonzero_propagating_mode_satisfies_the_coupled_sound_characteristic</code><span aria-hidden="true"> · </span><code>the_density_wave_has_the_actual_first_sound_coupling_correction</code><span aria-hidden="true"> · </span><code>the_entropy_wave_has_the_actual_second_sound_coupling_correction</code><span aria-hidden="true"> · </span><code>controlled_coupling_separates_the_two_actual_propagating_modes</code><span aria-hidden="true"> · </span><code>the_actual_wave_profile_has_its_time_derivative</code><span aria-hidden="true"> · </span><code>the_actual_wave_profile_has_its_space_derivative</code><span aria-hidden="true"> · </span><code>the_actual_differential_residual_is_the_amplitude_balance</code><span aria-hidden="true"> · </span><code>a_nonzero_wave_number_recovers_the_balance_from_the_actual_field</code><span aria-hidden="true"> · </span><code>the_balances_are_equivalent_to_actual_nonzero_wave_number_equations</code><span aria-hidden="true"> · </span><code>propagating_modes_are_realized_by_the_actual_wave_fields</code><span aria-hidden="true"> · </span><code>a_propagating_wave_has_an_actual_nonconstant_density_or_temperature_field</code><span aria-hidden="true"> · </span><code>the_normal_velocity_field_has_its_actual_second_spatial_derivative</code><span aria-hidden="true"> · </span><code>the_viscous_correction_is_from_the_actual_spatial_curvature</code><span aria-hidden="true"> · </span><code>the_actual_field_is_bounded_by_its_amplitude</code><span aria-hidden="true"> · </span><code>amplitude_rescaling_preserves_all_four_linearized_balances</code><span aria-hidden="true"> · </span><code>nonzero_amplitude_rescaling_preserves_a_propagating_mode</code><span aria-hidden="true"> · </span><code>nonzero_rescaling_does_not_change_the_computed_coupling_corrections</code><span aria-hidden="true"> · </span><code>actual_propagating_waves_admit_arbitrarily_small_perturbations</code><span aria-hidden="true"> · </span><code>vanishing_pressure_coupling_transfers_the_limit_to_the_actual_first_mode</code><span aria-hidden="true"> · </span><code>vanishing_entropy_coupling_transfers_the_limit_to_the_actual_second_mode</code><span aria-hidden="true"> · </span><code>the_same_thermal_and_response_matching_derives_the_reference_sound_limit</code><span aria-hidden="true"> · </span><code>source_thermal_scaling_and_vanishing_coupling_derive_both_actual_sound_limits</code><span aria-hidden="true"> · </span><code>vanishing_superfluid_density_and_finite_thermal_prefactor_derive_zero_second_sound</code><span aria-hidden="true"> · </span><code>the_leading_free_energy_has_its_actual_derivative</code><span aria-hidden="true"> · </span><code>the_leading_entropy_comes_from_the_same_potential</code><span aria-hidden="true"> · </span><code>the_leading_energy_comes_from_the_same_potential</code><span aria-hidden="true"> · </span><code>the_leading_heat_is_the_derivative_of_the_same_energy</code><span aria-hidden="true"> · </span><code>the_leading_potential_has_actual_thermal_differentiability</code><span aria-hidden="true"> · </span><code>the_actual_potential_derives_the_entropy_coefficient_used_by_the_waves</code><span aria-hidden="true"> · </span><code>every_leading_state_is_realized_by_one_actual_potential</code><span aria-hidden="true"> · </span><code>the_two_families_retain_the_same_thermodynamic_potential</code><span aria-hidden="true"> · </span><code>a_positive_leading_state_has_both_actual_propagating_modes</code><span aria-hidden="true"> · </span><code>both_families_have_the_same_complete_state_at_the_selected_temperature</code><span aria-hidden="true"> · </span><code>both_families_have_two_physical_modes_at_the_selected_temperature</code><span aria-hidden="true"> · </span><code>both_families_have_the_same_two_nonzero_sound_speeds_at_the_selected_temperature</code><span aria-hidden="true"> · </span><code>both_selected_modes_satisfy_actual_nonzero_wave_number_field_equations</code><span aria-hidden="true"> · </span><code>the_leading_response_derives_its_actual_second_sound_formula</code><span aria-hidden="true"> · </span><code>the_changed_response_derives_a_different_actual_second_sound_formula</code><span aria-hidden="true"> · </span><code>the_leading_family_has_the_actual_phonon_sound_limit</code><span aria-hidden="true"> · </span><code>the_changed_response_family_has_zero_low_temperature_sound_limit</code><span aria-hidden="true"> · </span><code>both_families_have_actual_propagating_modes_throughout_a_low_temperature_window</code><span aria-hidden="true"> · </span><code>the_same_finite_temperature_state_and_waves_do_not_fix_the_low_temperature_limit</code><span aria-hidden="true"> · </span><code>the_point_value_at_zero_is_not_the_leading_familys_one_sided_limit</code><span aria-hidden="true"> · </span><code>the_diagnostic_lambda_temperature_is_positive_and_has_fourth_power_sixty_four</code><span aria-hidden="true"> · </span><code>the_leading_family_has_actual_modes_below_its_diagnostic_lambda_temperature</code><span aria-hidden="true"> · </span><code>the_leading_superfluid_density_has_an_actual_zero_lambda_limit</code><span aria-hidden="true"> · </span><code>the_leading_family_has_zero_actual_coupling</code><span aria-hidden="true"> · </span><code>the_actual_lambda_prefactor_of_the_leading_family_is_finite</code><span aria-hidden="true"> · </span><code>the_leading_second_sound_vanishes_as_an_actual_lambda_limit</code><span aria-hidden="true"> · </span><code>a_zero_wave_number_does_not_enforce_the_propagation_balances</code><span aria-hidden="true"> · </span><code>the_coupled_free_energy_has_its_actual_thermal_derivative</code><span aria-hidden="true"> · </span><code>the_coupled_entropy_is_from_the_same_free_energy</code><span aria-hidden="true"> · </span><code>the_coupled_energy_is_from_the_same_free_energy</code><span aria-hidden="true"> · </span><code>the_coupled_heat_is_an_actual_energy_derivative</code><span aria-hidden="true"> · </span><code>the_coupled_pressure_is_from_the_actual_density_derivative</code><span aria-hidden="true"> · </span><code>the_coupled_pressure_has_its_actual_density_and_temperature_derivatives</code><span aria-hidden="true"> · </span><code>the_coupled_entropy_has_its_actual_density_derivative</code><span aria-hidden="true"> · </span><code>the_coupled_state_is_realized_by_the_actual_potential</code><span aria-hidden="true"> · </span><code>the_coupled_potential_admits_two_actual_nonzero_modes</code><span aria-hidden="true"> · </span><code>the_coupled_modes_have_actual_wave_fields</code><span aria-hidden="true"> · </span><code>the_same_potential_does_not_identify_different_held_variable_conventions</code><span aria-hidden="true"> · </span><code>actual_coupled_modes_do_not_have_the_decoupled_sound_speeds</code><span aria-hidden="true"> · </span><code>the_singular_prefactor_free_energy_has_its_actual_derivative</code><span aria-hidden="true"> · </span><code>the_singular_prefactor_entropy_is_from_the_same_free_energy</code><span aria-hidden="true"> · </span><code>the_singular_prefactor_energy_is_from_the_same_free_energy</code><span aria-hidden="true"> · </span><code>the_singular_prefactor_heat_is_an_actual_energy_derivative</code><span aria-hidden="true"> · </span><code>the_singular_prefactor_state_is_realized_by_one_potential</code><span aria-hidden="true"> · </span><code>the_singular_prefactor_entropy_has_a_positive_endpoint_limit</code><span aria-hidden="true"> · </span><code>the_singular_prefactor_has_a_positive_physical_neighborhood</code><span aria-hidden="true"> · </span><code>the_singular_prefactor_family_has_actual_modes_near_its_endpoint</code><span aria-hidden="true"> · </span><code>the_singular_prefactor_family_has_vanishing_superfluid_density</code><span aria-hidden="true"> · </span><code>the_singular_prefactor_family_has_nonvanishing_actual_second_sound</code><span aria-hidden="true"> · </span><code>vanishing_superfluid_density_does_not_alone_force_zero_second_sound</code><span aria-hidden="true"> · </span><code>the_leading_wave_has_a_nonzero_normal_velocity_amplitude</code><span aria-hidden="true"> · </span><code>positive_normal_viscosity_has_an_actual_nonzero_wave_residual</code><span aria-hidden="true"> · </span><code>an_ideal_sound_wave_does_not_solve_the_positive_viscosity_equation</code><span aria-hidden="true"> · </span><code>arbitrarily_small_coupled_waves_do_not_have_the_decoupled_first_sound_speed</code><span aria-hidden="true"> · </span><code>one_regular_potential_derives_all_coefficients_used_by_the_sound_family</code><span aria-hidden="true"> · </span><code>the_four_balances_and_computed_coupling_derive_the_two_sound_estimates</code><span aria-hidden="true"> · </span><code>controlled_sound_fields_retain_omitted_rather_than_zero_physical_viscosity</code><span aria-hidden="true"> · </span><code>the_thermal_and_hydrodynamic_inputs_derive_the_source_qualified_sound_result</code><span aria-hidden="true"> · </span><code>the_phonon_diagnostic_has_actual_mode_calculation_inputs</code><span aria-hidden="true"> · </span><code>original_second_sound_and_temperature_limits_do_not_erase_normal_viscosity</code><span aria-hidden="true"> · </span><code>phonon_dispersion_supplies_constant_energy_per_momentum</code><span aria-hidden="true"> · </span><code>roton_dispersion_supplies_attained_energy_per_momentum_minimum</code><span aria-hidden="true"> · </span><code>energy_per_momentum_threshold_calculation_bounds_both_branches</code><span aria-hidden="true"> · </span><code>operator_quantization_and_spectrum_assumptions_establish_quantum_liquid_spectrum</code><span aria-hidden="true"> · </span><code>spectrum_route_retains_the_actual_microscopic_interpretation</code><span aria-hidden="true"> · </span><code>spectrum_route_retains_actual_sector_ground_states</code><span aria-hidden="true"> · </span><code>spectrum_route_retains_nonzero_stationary_states_in_both_sectors</code><span aria-hidden="true"> · </span><code>spectrum_route_derives_actual_zero_vorticity_conservation</code><span aria-hidden="true"> · </span><code>spectrum_route_excludes_weak_states_only_in_the_selected_domain</code><span aria-hidden="true"> · </span><code>spectrum_route_measures_the_roton_gap_from_the_actual_potential_ground_energy</code><span aria-hidden="true"> · </span><code>spectrum_route_retains_two_distinct_motion_labels</code><span aria-hidden="true"> · </span><code>established_quantum_liquid_spectrum_retains_explicit_dispersion_formulas</code><span aria-hidden="true"> · </span><code>established_quantum_liquid_spectrum_retains_dispersion_formula_package</code><span aria-hidden="true"> · </span><code>the_selected_thermal_integrals_derive_the_temperature_family_result</code><span aria-hidden="true"> · </span><code>the_selected_thermal_reconstruction_derives_the_actual_heat_split</code><span aria-hidden="true"> · </span><code>ideal_phonon_roton_gas_establishes_low_temperature_thermodynamics</code><span aria-hidden="true"> · </span><code>thermodynamic_route_retains_original_roton_dispersion_and_heat_capacity</code><span aria-hidden="true"> · </span><code>zero_temperature_dispersion_derives_positive_critical_threshold</code><span aria-hidden="true"> · </span><code>established_subthreshold_flow_exposes_selected_setup</code><span aria-hidden="true"> · </span><code>selected_wall_setup_derives_attained_roton_minimum</code><span aria-hidden="true"> · </span><code>phonon_roton_threshold_and_minimum_exclude_selected_wall_dissipation</code><span aria-hidden="true"> · </span><code>wall_flow_route_retains_original_phonon_and_roton_thresholds</code><span aria-hidden="true"> · </span><code>phonon_roton_threshold_excludes_selected_wall_dissipation</code><span aria-hidden="true"> · </span><code>established_subthreshold_flow_retains_explicit_branch_thresholds</code><span aria-hidden="true"> · </span><code>the_selected_excitation_calculation_derives_the_original_normal_fraction</code><span aria-hidden="true"> · </span><code>the_selected_classical_calculation_retains_controlled_roton_statistics</code><span aria-hidden="true"> · </span><code>rotating_vessel_statistics_establish_two_motion_description</code><span aria-hidden="true"> · </span><code>rotating_vessel_route_retains_actual_normal_density_and_statistics_control</code><span aria-hidden="true"> · </span><code>rotating_vessel_route_retains_carried_inertia_and_temperature_fractions</code><span aria-hidden="true"> · </span><code>rotating_vessel_route_retains_selected_physical_observables</code><span aria-hidden="true"> · </span><code>the_selected_vessel_angular_momentum_has_the_actual_normal_response</code><span aria-hidden="true"> · </span><code>the_temperature_endpoints_use_their_own_positive_total_densities</code><span aria-hidden="true"> · </span><code>the_selected_thermal_and_wave_calculation_derives_the_sound_result</code><span aria-hidden="true"> · </span><code>the_selected_sound_result_predicts_two_actual_modes_of_the_same_liquid</code><span aria-hidden="true"> · </span><code>two_motion_description_yields_landau_hydrodynamics_and_second_sound</code><span aria-hidden="true"> · </span><code>hydrodynamic_route_retains_original_second_sound_and_viscosity_scope</code><span aria-hidden="true"> · </span><code>hydrodynamic_route_retains_the_same_selected_sound_family_and_state</code><span aria-hidden="true"> · </span><code>hydrodynamic_route_retains_actual_thermodynamic_derivatives</code><span aria-hidden="true"> · </span><code>hydrodynamic_route_retains_actual_one_sided_sound_limits</code><span aria-hidden="true"> · </span><code>hydrodynamic_route_derives_both_coupled_dispersion_relations</code><span aria-hidden="true"> · </span><code>hydrodynamic_route_retains_selected_transport_formulas</code><span aria-hidden="true"> · </span><code>hydrodynamic_route_retains_the_transport_domain</code><span aria-hidden="true"> · </span><code>the_selected_linearized_mass_current_uses_the_two_density_responses</code><span aria-hidden="true"> · </span><code>the_sound_mass_current_is_the_selected_hydrodynamic_current</code><span aria-hidden="true"> · </span><code>the_selected_linearized_entropy_current_uses_total_mass_and_specific_entropy</code><span aria-hidden="true"> · </span><code>zero_selected_mass_current_identifies_the_relative_heat_with_thermal_entropy_flux</code><span aria-hidden="true"> · </span><code>hydrodynamic_coefficients_admit_arbitrarily_small_heat_counterflow</code><span aria-hidden="true"> · </span><code>independent_routes_establish_complete_landau_result</code><span aria-hidden="true"> · </span><code>subthreshold_excitation_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>paper_inputs_make_shared_selected_subthreshold_setup</code><span aria-hidden="true"> · </span><code>subthreshold_flow_realizes_shared_excitation_stability</code><span aria-hidden="true"> · </span><code>subthreshold_flow_exhibits_nonvacuous_shared_excitation_stability</code><span aria-hidden="true"> · </span><code>subthreshold_flow_realizes_structural_frictionless_motion_explanation</code><span aria-hidden="true"> · </span><code>landau_source_inputs_make_shared_subthreshold_route_applicable</code><span aria-hidden="true"> · </span><code>landau_source_inputs_realize_structural_frictionless_motion_explanation</code><span aria-hidden="true"> · </span><code>phonon_roton_wall_threshold_realizes_source_structural_frictionless_motion_explanation</code><span aria-hidden="true"> · </span><code>selected_subthreshold_model_inputs_establish_shared_grounding</code><span aria-hidden="true"> · </span><code>local_flow_establishes_grounded_shared_stability</code><span aria-hidden="true"> · </span><code>grounded_landau_flow_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>a_potential_vortex_gap_does_not_derive_the_spectrum_ordering</code><span aria-hidden="true"> · </span><code>excitation_thermodynamics_does_not_supply_rotating_wall_equilibrium</code><span aria-hidden="true"> · </span><code>named_elementary_spectrum_does_not_supply_phonon_roton_dispersion_formulas</code><span aria-hidden="true"> · </span><code>an_elementary_spectrum_does_not_supply_two_velocity_hydrodynamics</code><span aria-hidden="true"> · </span><code>selected_wall_channel_stability_does_not_exclude_every_dissipation_mechanism</code><span aria-hidden="true"> · </span><code>one_quadratic_roton_momentum_does_not_attain_critical_threshold</code><span aria-hidden="true"> · </span><code>a_critical_velocity_label_does_not_supply_branch_threshold_formulas</code><span aria-hidden="true"> · </span><code>positive_sound_speed_does_not_fix_the_phonon_energy</code><span aria-hidden="true"> · </span><code>phonon_dispersion_does_not_fix_the_quadratic_roton_energy</code><span aria-hidden="true"> · </span><code>the_original_roton_energy_minimum_is_not_the_velocity_minimizing_momentum</code><span aria-hidden="true"> · </span><code>a_quadratic_roton_energy_does_not_select_the_threshold_minimizer</code><span aria-hidden="true"> · </span><code>the_phonon_wall_threshold_does_not_equal_the_roton_threshold</code><span aria-hidden="true"> · </span><code>the_phonon_speed_bound_does_not_exclude_roton_creation</code><span aria-hidden="true"> · </span><code>the_low_temperature_gap_regime_does_not_supply_debye_heat_capacity</code><span aria-hidden="true"> · </span><code>complete_low_temperature_thermodynamics_does_not_supply_the_independent_wall_threshold</code><span aria-hidden="true"> · </span><code>debye_heat_capacity_does_not_supply_the_three_dimensional_roton_population</code><span aria-hidden="true"> · </span><code>the_single_level_control_has_a_positive_population_and_actual_energy_derivative</code><span aria-hidden="true"> · </span><code>the_measured_gap_does_not_fix_the_measured_effective_mass_ratio</code><span aria-hidden="true"> · </span><code>a_two_motion_density_decomposition_is_not_a_partition_of_helium_atoms</code><span aria-hidden="true"> · </span><code>zero_total_mass_current_does_not_mean_zero_entropy_transport</code><span aria-hidden="true"> · </span><code>a_heatless_superfluid_motion_does_not_eliminate_normal_heat_transport</code><span aria-hidden="true"> · </span><code>wall_carried_normal_motion_does_not_rotate_the_whole_liquid</code><span aria-hidden="true"> · </span><code>reduced_carried_inertia_does_not_by_itself_make_superflow_stationary</code><span aria-hidden="true"> · </span><code>the_absolute_zero_normal_fraction_does_not_fix_the_lambda_point_endpoint</code><span aria-hidden="true"> · </span><code>the_first_sound_speed_does_not_equal_the_second_sound_speed</code><span aria-hidden="true"> · </span><code>finite_temperature_second_sound_does_not_fix_its_zero_temperature_limit</code><span aria-hidden="true"> · </span><code>vanishing_lambda_point_sound_does_not_erase_finite_temperature_second_sound</code><span aria-hidden="true"> · </span><code>omitting_normal_viscosity_from_the_displayed_equations_does_not_make_it_zero</code><span aria-hidden="true"> · </span><code>the_selected_sound_modes_admit_arbitrarily_small_actual_fields</code><span aria-hidden="true"> · </span><code>the_literal_quartic_heat_reading_is_incompatible_with_the_quartic_energy_derivative</code><span aria-hidden="true"> · </span><code>the_literal_quartic_heat_reading_is_inhabited</code><span aria-hidden="true"> · </span><code>the_literal_heat_and_energy_families_do_not_supply_thermodynamic_consistency</code><span aria-hidden="true"> · </span><code>the_test_mode_has_positive_momentum_and_the_original_roton_energy</code><span aria-hidden="true"> · </span><code>the_weak_gap_inequality_does_not_give_one_percent_actual_response_accuracy</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (27)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>quantum_liquid_spectrum_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>excitation_thermodynamics_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>subthreshold_flow_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>two_motion_statistics_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>hydrodynamics_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>qualified_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_scoped_result_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>rotating_statistics_atom_retains_actual_inertia_and_temperature_fractions</code><span aria-hidden="true"> · </span><code>hydrodynamic_atom_retains_the_transport_domain</code><span aria-hidden="true"> · </span><code>hydrodynamic_atom_supports_arbitrarily_small_constitutive_counterflow</code><span aria-hidden="true"> · </span><code>rotating_statistics_atom_retains_distinct_temperature_density_normalizations</code><span aria-hidden="true"> · </span><code>thermodynamic_atom_retains_the_same_selected_excitation_gas</code><span aria-hidden="true"> · </span><code>thermodynamic_atom_retains_actual_temperature_families</code><span aria-hidden="true"> · </span><code>thermodynamic_atom_retains_the_actual_heat_capacity_split</code><span aria-hidden="true"> · </span><code>thermodynamic_atom_retains_the_literal_heat_exponent_boundary</code><span aria-hidden="true"> · </span><code>rotating_statistics_atom_retains_actual_normal_density_and_statistics_control</code><span aria-hidden="true"> · </span><code>hydrodynamic_atom_retains_the_same_selected_sound_family</code><span aria-hidden="true"> · </span><code>hydrodynamic_atom_retains_actual_thermodynamic_derivatives</code><span aria-hidden="true"> · </span><code>hydrodynamic_atom_retains_actual_one_sided_sound_limits</code><span aria-hidden="true"> · </span><code>hydrodynamic_atom_retains_both_coupled_dispersion_relations</code><span aria-hidden="true"> · </span><code>hydrodynamic_atom_uses_the_same_actual_mass_current</code><span aria-hidden="true"> · </span><code>microscopic_atom_retains_actual_density_and_velocity_interpretation</code><span aria-hidden="true"> · </span><code>microscopic_atom_retains_actual_sector_energy_minima</code><span aria-hidden="true"> · </span><code>microscopic_atom_retains_the_selected_vorticity_state_domain</code><span aria-hidden="true"> · </span><code>microscopic_atom_retains_the_whole_liquid_excitation_energy_reference</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (17)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>spectrum_route_exposes_phonon_roton_dispersion_formula_package</code><span aria-hidden="true"> · </span><code>flow_route_derives_roton_minimum_before_wall_stability</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>routes_have_exact_dependency_closure</code><span aria-hidden="true"> · </span><code>calculation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>local_setup_ordering_and_scope_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>derived_results_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>spectrum_retains_physical_ordering_input</code><span aria-hidden="true"> · </span><code>statistics_retains_controlled_low_temperature_approximation</code><span aria-hidden="true"> · </span><code>thermodynamics_precedes_rotating_vessel_statistics</code><span aria-hidden="true"> · </span><code>flow_retains_interpretive_identification</code><span aria-hidden="true"> · </span><code>final_result_retains_open_scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (16)</h3>
+            <p class="identifier-run"><code>quantumLiquidSetup</code><span aria-hidden="true"> · </span><code>potentialVortexOrderingAssumption</code><span aria-hidden="true"> · </span><code>quantumLiquidSpectrumCalculation</code><span aria-hidden="true"> · </span><code>establishedQuantumLiquidSpectrum</code><span aria-hidden="true"> · </span><code>phononRotonDispersionFormulaPackage</code><span aria-hidden="true"> · </span><code>excitationThermodynamicCalculation</code><span aria-hidden="true"> · </span><code>establishedExcitationThermodynamics</code><span aria-hidden="true"> · </span><code>subthresholdFlowCalculation</code><span aria-hidden="true"> · </span><code>attainedRotonCriticalVelocityMinimum</code><span aria-hidden="true"> · </span><code>establishedSubthresholdFlow</code><span aria-hidden="true"> · </span><code>twoMotionStatisticalCalculation</code><span aria-hidden="true"> · </span><code>establishedTwoMotionStatistics</code><span aria-hidden="true"> · </span><code>hydrodynamicCalculation</code><span aria-hidden="true"> · </span><code>establishedHydrodynamics</code><span aria-hidden="true"> · </span><code>qualifiedScope</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (16)</h3>
+            <p class="identifier-run"><code>spectrumSetup</code><span aria-hidden="true"> · </span><code>orderingAssumption</code><span aria-hidden="true"> · </span><code>spectrumCalculation</code><span aria-hidden="true"> · </span><code>spectrumResult</code><span aria-hidden="true"> · </span><code>spectrumFormula</code><span aria-hidden="true"> · </span><code>thermodynamicCalculation</code><span aria-hidden="true"> · </span><code>thermodynamicResult</code><span aria-hidden="true"> · </span><code>flowCalculation</code><span aria-hidden="true"> · </span><code>rotonMinimum</code><span aria-hidden="true"> · </span><code>flowResult</code><span aria-hidden="true"> · </span><code>statisticsCalculation</code><span aria-hidden="true"> · </span><code>statisticsResult</code><span aria-hidden="true"> · </span><code>hydrodynamicCalculation</code><span aria-hidden="true"> · </span><code>hydrodynamicResult</code><span aria-hidden="true"> · </span><code>scope</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (16)</h3>
+            <p class="identifier-run"><code>stateQuantumLiquidSetup</code><span aria-hidden="true"> · </span><code>statePotentialVortexOrdering</code><span aria-hidden="true"> · </span><code>calculateQuantumLiquidSpectrum</code><span aria-hidden="true"> · </span><code>deriveQuantumLiquidSpectrum</code><span aria-hidden="true"> · </span><code>retainSpectrumDispersionFormulas</code><span aria-hidden="true"> · </span><code>calculateExcitationThermodynamics</code><span aria-hidden="true"> · </span><code>deriveExcitationThermodynamics</code><span aria-hidden="true"> · </span><code>calculateSubthresholdFlow</code><span aria-hidden="true"> · </span><code>deriveRotonMinimum</code><span aria-hidden="true"> · </span><code>deriveSubthresholdFlow</code><span aria-hidden="true"> · </span><code>calculateTwoMotionStatistics</code><span aria-hidden="true"> · </span><code>deriveTwoMotionStatistics</code><span aria-hidden="true"> · </span><code>calculateHydrodynamics</code><span aria-hidden="true"> · </span><code>deriveHydrodynamics</code><span aria-hidden="true"> · </span><code>retainQualifiedScope</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (7)</h3>
+            <p class="identifier-run"><code>quantumLiquidSpectrum</code><span aria-hidden="true"> · </span><code>excitationThermodynamics</code><span aria-hidden="true"> · </span><code>subthresholdFlow</code><span aria-hidden="true"> · </span><code>twoMotionStatistics</code><span aria-hidden="true"> · </span><code>hydrodynamics</code><span aria-hidden="true"> · </span><code>qualifiedScope</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (7)</h3>
+            <p class="identifier-run"><code>operatorAndPhononRotonSpectrum</code><span aria-hidden="true"> · </span><code>lowTemperaturePhononRotonThermodynamics</code><span aria-hidden="true"> · </span><code>zeroTemperatureWallDissipationThreshold</code><span aria-hidden="true"> · </span><code>rotatingVesselTwoMotionStatistics</code><span aria-hidden="true"> · </span><code>twoVelocityHydrodynamicsAndSecondSound</code><span aria-hidden="true"> · </span><code>approximationAndInterpretiveScope</code><span aria-hidden="true"> · </span><code>completePaperAssessment</code></p>
+          </div>
+        </div>
+      </details>
+      <section id="original-source-valued-physics" class="appendix-section">
+        <div class="section-head"><span class="section-number">C</span><h2>The original quadratic roton, physical counterflow, and second sound</h2></div>
+        <p>The original 1941 roton is epsilon_rot(p)=Delta+p^2/(2 mu), not a later displaced-minimum spectrum. With Delta=8 and mu=4 its energy minimum lies at p=0, but its critical wall-speed minimum is 2 at p=8; the separate phonon threshold is 3. The thermal state at T=1/4 derives heat from its energy families and retains the three-dimensional population prefactor and one-percent statistics-response budget. A complete thermal calculation does not supply the independent wall-flow threshold.</p>
+        <p>Simultaneous motions with rho_n=1, rho_s=3, s=1/2, T=2, v_n=3, and v_s=-1 have mass current 0, entropy current 6, and thermal current 12. A separate rotating probe has carried inertia 3 rather than full inertia 12. These integer density coefficients admit an arithmetic four-atom partition; a different, computed phonon response rules out every exact finite partition. Neither arithmetic observation substitutes for the source's microscopic interpretation.</p>
+        <p>The separate leading-phonon sound diagnostic has u_1=2 and u_2=1 at T=2, with genuine one-sided sound limits derived from its common potential and normal-response family. A matched finite-temperature state does not fix the low-temperature limit, and a vanishing superfluid density does not alone imply vanishing sound. Nonzero thermal coupling distinguishes the thermodynamic conventions and shifts the actual mode speeds. Restoring positive normal viscosity changes the actual wave equation. These reconstructed physical instances are protected by 39 physically inhabited boundaries.</p>
+      </section>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="quantumLiquidSpectrum">
+        <h3 data-route-field="identifier"><code>quantumLiquidSpectrum</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>operatorAndPhononRotonSpectrum</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateQuantumLiquidSetup</code>, <code>statePotentialVortexOrdering</code>, <code>calculateQuantumLiquidSpectrum</code>, <code>deriveQuantumLiquidSpectrum</code>, <code>retainSpectrumDispersionFormulas</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>spectrumFormula</code>, <code>spectrumResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="excitationThermodynamics">
+        <h3 data-route-field="identifier"><code>excitationThermodynamics</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>lowTemperaturePhononRotonThermodynamics</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>quantumLiquidSpectrum</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateExcitationThermodynamics</code>, <code>deriveExcitationThermodynamics</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>thermodynamicResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="subthresholdFlow">
+        <h3 data-route-field="identifier"><code>subthresholdFlow</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>zeroTemperatureWallDissipationThreshold</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>quantumLiquidSpectrum</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateSubthresholdFlow</code>, <code>deriveRotonMinimum</code>, <code>deriveSubthresholdFlow</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>rotonMinimum</code>, <code>flowResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="twoMotionStatistics">
+        <h3 data-route-field="identifier"><code>twoMotionStatistics</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>rotatingVesselTwoMotionStatistics</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>excitationThermodynamics</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateTwoMotionStatistics</code>, <code>deriveTwoMotionStatistics</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>statisticsResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="hydrodynamics">
+        <h3 data-route-field="identifier"><code>hydrodynamics</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>twoVelocityHydrodynamicsAndSecondSound</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>twoMotionStatistics</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateHydrodynamics</code>, <code>deriveHydrodynamics</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>hydrodynamicResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="qualifiedScope">
+        <h3 data-route-field="identifier"><code>qualifiedScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>approximationAndInterpretiveScope</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>retainQualifiedScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scope</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeScopedResult">
+        <h3 data-route-field="identifier"><code>completeScopedResult</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>quantumLiquidSpectrum</code>, <code>excitationThermodynamics</code>, <code>subthresholdFlow</code>, <code>twoMotionStatistics</code>, <code>hydrodynamics</code>, <code>qualifiedScope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving seven routes, sixteen claims, actual microscopic operators and conserved state sectors, explicit domain and spectral-inference obligations, the assumed potential-vortex ordering, explicit phonon and roton dispersions, branchwise energy-per-momentum thresholds, actual thermal families and energy derivatives, the distinct literal heat reading, the per-unit-mass normal response and its statistics-error bound, selected zero-temperature wall threshold, separate rotating-vessel inputs, nonliteral two-motion interpretation, actual two-fluid wave families, thermodynamic derivatives, controlled sound estimates and one-sided limits, omitted normal viscosity, a grounded shared stability model, a shared excitation-response component, and forty-six formal countermodels.<div class="footer-files"><a href="../../PhysicsLogic/Papers/LandauSuperfluidity1941.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/LandauSuperfluidity1941/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/LandauSuperfluidity1941/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-operators","label":"Setup: quantum liquid operators","terms":["quantum-liquid operator setup","microscopic operators","microscopic density","momentum-density"]},
+      {"target":"concept-ordering","label":"Assumption: potential versus vortex","terms":["potential–vortex ordering","potential-vortex ordering","ordering supposition","vortex onset","non-derived ordering"]},
+      {"target":"concept-spectrum","label":"Spectrum: phonons and rotons","terms":["phonon–roton spectrum","phonon-roton spectrum","elementary spectrum","linear longitudinal phonons","gapped-quadratic"]},
+      {"target":"concept-threshold","label":"Threshold: critical velocity","terms":["critical velocity","energy-per-momentum threshold","subthreshold wall-relative velocity","positive threshold"]},
+      {"target":"concept-selected","label":"Scope: selected wall channel","terms":["selected wall channel","selected phonon–roton channel","selected-channel stability","selected wall dissipation","wall cannot create"]},
+      {"target":"concept-gas","label":"Approximation: excitation gas","terms":["dilute excitation gas","dilute ideal phonon–roton mixture","controlled low-temperature ideal-gas","heat capacity"]},
+      {"target":"concept-two","label":"Interpretation: two motions","terms":["two simultaneous motions","two-motion statistical description","normal and superfluid parts","not literal particle species","nonliteral two-fluid"]},
+      {"target":"concept-hydro","label":"Macroscopic: Landau hydrodynamics","terms":["Landau hydrodynamics","two-velocity hydrodynamics","hydrodynamic equations","two sound modes","narrow aperture"]},
+      {"target":"concept-scope","label":"Audit: qualified scope","terms":["qualified scope","qualification route","omitted normal viscosity","normal viscosity terms"]},
+      {"target":"concept-shared","label":"Shared semantics: subthreshold stability","terms":["shared subthreshold-stability model","shared stability pattern","shared adapter","SubthresholdExcitationStability"]},
+      {"target":"eq-ordering","label":"Equation 1: spectral ordering","terms":["potential-motion level","ordering derived"]},
+      {"target":"eq-spectrum","label":"Equation 2: excitation branches","terms":["sound velocity","roton gap","effective mass","positive energies"]},
+      {"target":"eq-zero-temperature","label":"Equation 3: absolute-zero setup","terms":["phonons absent","rotons absent","zero-temperature specialization"]},
+      {"target":"eq-critical-velocity","label":"Equation 4: critical speed","terms":["flow relative to capillary walls","vflow < vc"]},
+      {"target":"eq-selected-stability","label":"Equation 5: selected dissipation chain","terms":["moving-frame excitation energies","momentum transfer absent","energy dissipation absent"]},
+      {"target":"eq-landau-excitation-response","label":"Actual excitation current response","terms":["statistics-dependent weight","integral differentiation","tensor isotropy"]},
+      {"target":"eq-landau-thermal-families","label":"Three-dimensional thermal families","terms":["population prefactor","energy per unit mass","zero-momentum roton"]},
+      {"target":"eq-landau-derived-heat","label":"Energy derivatives and the printed heat reading","terms":["heat-capacity split","quartic heat","cubic derivative"]},
+      {"target":"eq-landau-normal-mass-fraction","label":"Original normal mass fraction","terms":["radial moment identities","normal density","per-unit-mass normalization"]},
+      {"target":"eq-landau-statistics-error","label":"Controlled roton statistics","terms":["quantum statistics","Boltzmann approximation","statistics correction"]},
+      {"target":"eq-landau-thermal-boundary-controls","label":"Thermal boundary controls","terms":["one-percent accuracy","single-level population","rotating-wall equilibrium"]},
+      {"target":"eq-two-motions","label":"Equation 7: density and motions","terms":["normal fraction","lambda point","no mutual friction"]},
+      {"target":"eq-superfluid-motion","label":"Equation 8: superflow properties","terms":["carries no heat","thermodynamically reversible","potential motion"]},
+      {"target":"eq-hydrodynamics","label":"Equations 5-8: linearized sound balances","terms":["normal viscosity omitted","four longitudinal balances"]},
+      {"target":"eq-scope","label":"Equation 10: qualification bundle","terms":["ideal excitation gas","nonliteral normal"]},
+      {"target":"eq-complete","label":"Equation 11: complete assessment","terms":["complete Landau result","six-part assessment"]},
+      {"target":"eq-shared-stability","label":"Equation 12: shared threshold route","terms":["selected excitation creation forbidden","stationary frictionless relative motion"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

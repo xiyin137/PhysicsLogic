@@ -1,0 +1,676 @@
+MARCH      1S, 1939                            PHYSICAL REVIEW                                             VOLUM E      S S
+
+
+
+The Molecular Beam Resonance Method for Measuring Nuclear Magnetic Moments
+                                The Magnetic Moments             of, Li', 3Li' and, F "~
+                     I. I. RABI, S. MIILMAN, P. KUscH, Columbia      University,   New York, New York
+
+                                                          AND
+
+                                 J. R, 7AcHARIAs, Hunter College, New York, New York
+                                              (Received January 20, 1939)
+
+   A new method of measuring nuclear or other magnetic        other nuclear moments and from rotational moments of
+moment is described. The method, which consists essen-        a molecule in a 'Z state, and precess. with their Larmor
+tially in the measurement of a Larmor frequency in known      frequency v = pH/hI. An oscillating field perpendicular to
+magnetic fields, is of very general application and capable   the homogeneous field produces transitions to other states
+of the highest precision in absolute and relative measure-    of space quantization when the frequency of this field is
+ments. The apparatus consists of two magnets in succession    close to f. If such transitions take place the molecule is
+which produce inhomogeneous magnetic fields of oppositely     no longer focused on to the detector by the subsequent
+directed gradients. A molecular beam of the substance to      inhomogeneous    field and the observed intensity dimin-
+be studied possesses a sigmoid path in these magnets and      ishes. The application of the method to the molecules
+is focused on a suitable detector. A third magnet which       LiC1, LiF, NaF and Li2 is described, The nuclear moments
+produces a homogeneous field is placed in the region be-      of Li, Li' and F" were found to be 3.250, 0.820 and 2.622
+tween the two deflecting magnets. In this strong homo-        nuclear magnetons, respectively.
+geneous field the nuclear moments are decoupled from
+
+
+
+
+    'HE magnetic moment of the atomic nucleus                   that of 3Li'; according to the calculations of
+        is one of the few of its important properties           Rose and Bethe' the contribution of the orbital
+which concern both phases of the nuclear prob-                  motions to the moment of this nucleus is about
+lem, the nature of the nuclear forces and the                   10 percent of the total moment. The rest is
+appropriate nuclear model. According to current                 contributed by the intrinsic proton moment.
+theories the anomalous moment of the proton is                  If the nuclear moment were known to only 10
+directly connected with the processes from which                percent, the importance of this datum would be
+nuclear forces arise. The question whether the                  greatly diminished.
+intrinsic moments of the proton and neutron are                    In two letters to this journal, ' ' we reported
+maintained within the nucleus is part of the                    briefly on a new precision method of measuring
+problem of two and multiparticle forces between                 nuclear moment, and on some results. In this
+nuclear constituents. With regard to the atomic                 paper we shall give a more detailed account of
+model it is clear that the nuclear angular                      the method, apparatus and results.
+momentum        does not alone suffice to fix the
+nature of the wave functions which specify the                                           METHoD
+state of the nucleus. The magnetic moment, on                    The principle on which the method is based
+the other hand, is sensitive to the relative contri-
+                                                              applies not only to nuclear magnetic moments
+butions of spin and orbital moment and, with
+                                                              but rather to any system which possesses angular
+the advance of mathematical technique, suffices
+                                                              momentum and a magnetic moment. We con-
+to decide between the different proposed con-                 sider a system with angular momentum, J, in
+figurations.                                                  units of h(2m, and magnetic moment p. In an
+   In the light of these considerations it is par-            external magnetic field IIO the angular mo-
+ticularly desirable that nuclear moments be
+known to high precision because small effect                      ' M. E. Rose and H, A. Bethe, Phys. Rev. 51, 205
+may be of great importance. A case in point i s                 (1937)
+                                                                  ' I. I. Rabi, J. R. 7acharias, S. Millman and P. Kusch,
+                                                                Phys. Rev. 53, 318 (1938).
+  * Publication assisted by the Ernest Kempton Adams              3 I. I. Rabi, S. Millman,  P. Kusch and J. R. 7acharias,
+Fund for Physical Research of Columbia University.              Phys. Rev. 53, 495 (1938).
+                                                          526
+                                NUCLEAR           MAGNETIC            MOM ENTS
+
+
+
+
+                            A magnet                                  B magnet
+
+          Fro. i. Paths of molecules. The two solid curves indicate the paths of two molecules having different
+       moments and velocities and whose moments are not changed during passage through the apparatus.
+       This is indicated by the small gyroscopes drawn on one of these paths, in which the projection of the
+       magnetic moment along the field remains fixed. The two dotted curves in the region of the 8 magnet
+       indicate the paths of two molecules the projection of whose nuclear magnetic moments along the field
+       has been changed in the region of the C magnet. This is indicated by means of the two gyroscopes drawn
+       on the dotted curves, for one of which the projection of the magnetic moment along the field has been
+       increased, and for the other of which the projection has been decreased.
+
+mentum will precess with the Larmor frequency,              small. Furthermore, if the sense of rotation of H~
+v, (in revolutions per sec. ) given by,                     is opposite to that of the precession, the effect
+                                                            will also be small. The smaller the ratio H~/Ho
+                     v   = pHp/Jh, .
+                                                            the sharper this effect will be in its dependence
+Our method consists in the measurement of v in              on the exact agreement between the frequency
+a known field Ho. The measurement of v is the               of precession, v, and the frequency f.
+essential step in this method, since Ho may be                 Any method which enables one to detect this
+measured by conventional      procedures. Using             change in orientation of the angular momentum
+Eq. (1) we obtain the gyromagnetic ratio. If, in            with respect to Ho can therefore utilize this
+addition, the angular momentum,        J, of the            process to measure the precession frequency and
+system is known, we can evaluate the magnetic               therefore the magnetic moment. The general
+moment p. In its present state of development               method here outlined includes not only the
+our method is not suitable for the measurement              magnitude but also the sign of the magnetic
+of J.                                                       moment since the direction of precession de-
+   The process by which the precession frequency            pends on whether the magnetic moment vector
+v is measured     has a rather close analog in              is parallel or antiparallel to    J.
+classical mechanics. To the system described in                The precise form of the initial conditions
+the previous paragraph, we apply an additional              previously described is not important and we
+magnetic field H~, which is much smaller than               may consider H& initially at any angle p with the
+Ho and perpendicular to it in direction. If we              plane determined by Ho and             J
+                                                                                                   but still per-
+consider the initial condition such that H~ is              pendicular to Ho. In fact, according to quantum
+perpendicular to both the angular momentum                  mechanics, we must consider the initial condi-
+and Ho, the additional precession caused by H&              tions of an ensemble of systems with a definite
+will be such as to increase or decrease the angle           projection of    J on Ho as uniformly distributed
+between the angular momentum,          J, and Ho,           over @. This only means that some systems will
+depending    on the r elative directions. If HI
+                                  -
+                                                            increase and other systems will decrease their
+rotates with the frequency v this effect is cumula-         projections in the direction of Ho.
+tive and the change in angle between Ho and            J       In practice it is frequently more convenient to
+can be made large. R is apparent that if the                use an oscillating field H~ rather than a rotating
+frequency of revolution, f, of H& about Ho is               field. Although the situation is not quite as
+markedly different from v, the net effect will be           clear as for the rotating field, it is reasonable to
+528                      RA B I, M ILL MAN,              KUSCH AN D ZA CHAR I AS
+
+expect that the effects will be similar       if the          The factors, (d H /ds) ~G~ and (d IZ /ds) sGs,
+                                                                                        ~     ~                     ~   ~
+
+
+
+
+oscillating field is suAiciently small. A simple              depend only on the geometry of the apparatus
+calculation shows that no change in the magni-                and can be adjusted to have the same value.
+tude of the projection of            J
+                                  on Ho will occur            Thus if a molecule of any velocity has the same
+unless the frequency of oscillation is close to the           p, in both deflecting fields it will be brought
+frequency of precession. The sign of the moment               back to the detector by the 8 field. A simple
+does not affect any processes when a pure                     consideration shows that when the fields A and
+oscillating field is used, since it may be con-               8 are properly adjusted the number of molecules
+sidered as the superposition of two oppositely                which reaches the detector is the same whether
+rotating fields. Hence no information as to the               the magnets A and 8 are on or off. The molecular
+sign of the moment can be obtained when this                  velocity distribution is also the same.
+type of field is substituted for a rotating field.               Magnet C produces the homogeneous field Hp.
+   Although the reorientations       of the system            In addition, there is a device, not pictured in
+under the combined influence of Ho and H& may                 Fig. 1, which produces an oscillating field per-
+be detected in a number of ways, 4 the most                   pendicular to Ho. If the reorientation which we
+delicate and precise is that of molecular beams.              have described takes place in this region the
+   The arrangement used in our experiment is                  conditions for deflecting the molecules back to
+shown schematically       in Fig. 1. A stream of              D by means of the 8 magnet no longer obtain.
+molecules coming from the source, 0, in a high                The molecule will follow one dotted line or the
+vacuum apparatus is defined by a collimating                  other depending on whether p, has become more
+slit, S, and detected by some suitable device at D.           positive or has changed sign. In fact, if any
+The magnets, A and 8, produce inhomogeneous                   change in orientation occurs, the molecule will
+magnetic fields, the gradients of which, d H~ /ds,   ~
+                                                              miss the detector and cause a diminution in its
+are indicated by arrows. When these magnets                   reading. We thus have a means of knowing when
+are turned on, molecules having magnetic mo-                  the reorientation effect occurs.
+ment will be deflected in the direction of the                   Since most of the systems in which one is inter-
+gradient if the projection of the. moment, p              „   ested have small angular momenta ((10lt/2m)
+along the field is positive, and in the opposite              the classical considerations given above have to
+direction if p, is negative. A molecule starting              be reconsidered from the point of view of
+from 0 along the direction OS will be deflected               quantum mechanics. The reorientation process is
+in the s direction by the inhomogeneous A field               more accurately described as one in which the
+and will not pass through the collimating slit                system, originally in some state with magnetic
+unless its projected moment is very small or it               quantum number, m, makes a transition to
+is moving with very high speed. In general, for               another magnetic level, m'. An exact solution for
+a molecule having any moment, p„and any                       the transition probability for the case where H~
+energy, 2mv', it is possible to find an initial               rotates and is arbitrary in magnitude was given
+direction for the velocity of the molecule at the             by Rabi. ' For the particular case of J=2 we
+source such that the molecule will pass through               have,
+the collimating slit. This is indicated by the solid
+lines in the diagram. If d~ denotes the deflection
+at the detector from the line OSD suffered by
+                                                              P~~,    ~&
+                                                                           =   ——
+                                                                                 sin' 0
+                                                                               1+g' —
+                                                                                      —
+                                                                                            2q cos 0
+                                                                                                       sin' 7rtf(1+q'   2q cos tt) ', —
+
+the molecule due to the A field alone, it may be
+                                                              where P~~, ~) is the probability that the system,
+expressed by:                                                                                            '
+                                                              originally in the state m =-, is found in the state
+              d~ —(p, /2mv') (d H /ds) zGz.
+                                 ~    ~
+                                                              m=—     2 after a time t, g the ratio of the frequency
+
+The deflection in the 8 field will be in a direction
+                                                              of revolution
+                                                                  =
+                                                                                    f
+                                                                                  to the frequency of precession
+                                                              v[p p(Hp +Hi ) 1/ Jhj, and tan 8 =Hy/lip.
+opposite to that in the A field and is given by:
+                                                                 For an oscillating field, in the limit where
+              dQ   (tl /2mv') (d ~H   ~
+                                          /ds)sGs.            H&/Hp«1, and in the neighborhood of               v this      f=
+  4   C, J, Gorter, Physica 9, 995 (1936).                      ~   I. I. Rabi, Phys. Rev. 51, 652 (1937).
+                                            NUCLEAR           MAGNETIC                    MOMENTS                                 529
+
+
+
+
+                                       A magnet                              'r            B magnet
+                                                                         RL
+                                                                  L          J
+
+
+
+
+                   Pumps
+                                                                                        Pump
+                                                   FIG. 2. Schematic diagram of apparatus.
+
+formula becomes:                                                                  very convenient length for the oscillating field.
+                           g2                                                        The theoretically simplest systems to which
+ P                 ——                 sin' ~tf L(1 —g) '+ti']i,        (2)        these ideas may be applied in the study of
+                     (1 —&l)'+~'
+     &         )
+                                                                                  nuclear moment are atoms which are normally
+where 6 = Hi/2Hp       one-ha, lf the ratio of the                                in a state with electronic angular momentum
+amplitude of the oscillating field to the static                                  equal to zero. If the electronic    J   is not zero,
+field, and the other symbols retain their meaning.                                the interaction of the nuclear spin with the
+For spins higher than — ', the general formula given                              electronic angular momentum is of the order of
+by Majorana' applies, and                                                         magnitude of its interaction with the applied
+                                                                                  field Ho. Moreover, the electronic magnetic
+P&,           ,    „ —(cos 'a)'~(J+m)!
+                    i           —,
+                                                                                  moment is so much larger than nuclear moment
+X (1+m')!(J—m)!(J—m')!                                                            that the deHections in the A and 8 fields will
+                                              —
+                                                                                  be almost entirely. due to this electronic moment
+         2J                (    1)v(tan l~) 2v m+vv'                              and the apparatus will accordingly be insensitive
+          —m+m') (1+m —v)!( J —m' —v) ! (3)
+         =o v! (v                                                                 to changes in nuclear orientation. Resort must
+                                                                                  therefore be had to atoms in a state    J=   0 or to
+where o. is defined through P&i, n —sin' (n/2).                                   molecules in a 'Z state in which all electronic
+That is, we calculate  o. for a system which has                                  angular momentum is neutralized to the first
+the same ti/l but with a spin of —', and subject to                               order. These considerations do not preclude the
+the same field, and use it in Eq. (3).                                            study, with these methods, of atoms with elec-
+   The orders of magnitude involved can be seen                                   tronic angular momentum, as such, but rather
+from a simple example: consider a system with                                     point out that they are not the most suitable
+      ' arid a moment of 1 nuclear magneton in a
+spin —,                                                                           systems for the investigation of nuclear magnetic
+field of 1000 gauss and an oscillating field of 10                                moment.
+gauss amplitude. We assume that the system is                                        As elementary calculations show, the inter-
+moving at a speed of 10' cm per second which is                                   actions between the nuclear moments of the
+of the order of thermal velocities, and set                                       nuclei' in a molecule in a 'Z state arid the other
+t=l/v=10 ~l. The resonance frequency is                                           angular momentum vectors, such as molecular
+                                                                                  rotation, are of the order of magnitude of 100
+              (0.5X10 ")(10')
+NH
+                                     —~1.5X10' cycles per sec.           ,        gauss or less. External fields of a few thousand
+kl                (6.55X10 ")(-')                                                 gauss will therefore decouple all the nuclear
+                                                                                  spins from each other and from the molecular
+which fortunately is in a very convenient range
+                                                                                  rotation to such a degree that they may be
+of radiofrequencies. To make the sin' terms a
+                                                                                  regarded as free. The other interactions will
+maximum at g = 1 we set
+                                                                                  result in a fine structure of constant or decreasing
+              sr   X10 'lX1.5X10'XO.SX10 '=n/2.                                   width as Ho is increased. These effects on the
+                                                                                  precision can, therefore, be reduced ' to any
+Solving for /, we obtain                   /=6. 6 cm, which           is a        assigned value merely by working at suitably
+  ' E. Majorana, Nuovo Cimento 9, 43 (1932).                                      high field.
+                         RAB I,      M ILLMAN,          KUSCH AND           ZACHARIAS
+
+                        APPARATUS                              the windings and the magnet, is provided by
+                                                               mica. 'The pole faces, separated by a gap of ~~",
+   The apparatus (Fig. 2) is contained in a iong
+                                                               are 10 cm long and 4 cm high. A 6eld of about
+brass-walled tube divided into three distinct
+                                                               23 ga, uss is realized in the gap per ampere of
+chambers) each with its own high vacuum pump-
+                                                               current in the exciting coils.
+ing system. The source chamber contains the
+                                                                  In mounting the magnets in the apparatus,
+oven which is mounted on tungsten pegs. By
+                                                               care must be taken to avoid regions of weak,
+means of a screw the mount may be moved,
+                                                               rapidly changing 6elds between magnets. Such
+under vacuum, in a direction perpendicular to
+                                                               regions cause transitions between quantum states
+the beam axis. Stopcock grease and Apiezon Q
+                                                               of the various magnetic moments associated with
+on the screw preserve vacuum even when the
+                                                               the molecule and prevent good refocusing of the
+screw is turned. The interchamber contains no
+                                                               beam by the 8 field. Although the gradient in
+essential parts of the apparatus, but provides
+adequate vacuum isolation of the receiving
+                                                               the 8    6eld is necessarily in a direction opposite
+                                                               to that in the A fieM, the magnetic 6elds in the
+chamber from the gassing of the heated oven,
+                                                               planes of symmetry of the two magnets are in
+by means of a narrow slit on each end of the
+                                                               the same direction and parallel. to that in the C
+chamber. These slits may be moved under
+                                                               magnet. The magnets are placed as close to each
+vacuum in a manner similar to the oven mount.
+                                                               other as the windings will permit. Moreover
+The receiving chamber contains most of the
+                                                               these windings are completely hidden from the
+essential parts of the apparatus: the two de-                  "view" of the molecular beam by mounting
+Hecting magnets, A and 8, the magnet, C,
+                                                               slabs of iron as extensions on both ends of the C
+which produces the constant field, the radio-
+                                                               magnet and on the ends of the A and 8 magnets
+frequency oscillating 6eld, R, the eollimating
+                                                               facing the C magnet. This arrangement insures a
+slit, S, and the 1-mil tungsten filament de-
+                                                               fairly strong 6eld along the entire path of the
+tector, D.
+                                                               molecular beam where changes in the over-all
+   The A and 8 6elds are electromagnets of the
+                                                               magnetic moment of the molecule affects its
+type described by Millman, Rabi and Zaeharias~
+                                                               position at D, i.e. , from the beginning of the A
+and are 52 cm and 58 cm long, respectively.
+                                                               6eld to the end of the 8 field, and, thus limits
+The gap is bounded by two cylindrical surfaces,
+                                                               transitions between the quantum states to the
+one convex of radius 1.25 mm, and the other
+                                                               region of the R 6eld, where they may be con-
+concave of radius 1.47 mm. The gap width in
+                                                               trolled and studied.
+the plane of symmetry, defined by the axes of
+                                                                  The oscillating 6eld, R, consists of two -,   '"
+the two cylindrical surfaces, is 1.0 mm. The
+                                                               copper tubes, 4 cm long, carrying current in
+nature of the 6eld obtained is approximately the
+                                                               opposite directions. These tubes are Hattened to
+same as that produced by two parallel wires with
+                                                               permit their insertion between the pole faces of
+centers 2.5 mm apart and carrying current in
+                                                               the C magnet when a space of about 1 mm
+opposite directions. Each magnet has four turns                between the tubes is left for the passage of the
+of copper windings; current is supplied by a                   beam. The plane defined by the centers of these
+3000-ampere-hour,    2-volt storage cell. A cur-
+                                                               tubes is horizontal and is adjusted to be closely
+rent of 300 amperes in the windings yields a                   the same as the planes of symmetry of the A
+6eld of over 12,000 gauss and a gradient of about              and 8 magnets. These tubes are supported by
+100,000 gauss/cm in the gap.                                   heavy copper tubing through which electrical and
+  The C magnet, which produces the homo-                       water connections may be made outside the
+geneous 6eld, is made of annealed Armco iron                   apparatus.
+and is of conventional design. It is wound with                   The magnetic field, III, produced by a current
+                   "
+12 turns of —,', square copper rod to which —,',          "    in the tubes is about 2 gauss/amp.           and is
+copper tubing has been soldered for cooling                    approximately      vertical and therefore at right
+purposes. Insulation between turns, and between                angles to the field IIO produced by the C magnet.
+                                                               The high frequency currents in the tubes are
+  7   S. Millman, I. I. Rabi and J. R. Zacharias, Phys. Rev.
+53, 384 (1938).                                                obtained by coupling a loop in series with them
+                             NUCLEAR         MAGNETIC          MOMENTS                                53i
+
+to the tank coil of a conventional Hartley              are to be determined, is placed in an oven. The
+oscillator in which an Eimac 250 TL tube is             oven is completely closed except for a slit about
+used. The frequencies used for these experiments        0.03 mm wide. It is heated by means of spiral
+range from 0.6 to 8 megacycles. The currents            tungsten heaters passed through the oven block
+producing the oscillating field may be varied           and electrically insulated from it by means of
+from 0 to 40 amperes; the higher currents are           quartz tubing. When the temperature of the
+more easily obtained at low frequencies.                oven is sufficiently high so that the sample has a
+                                                        vapor pressure of the order of 1 mm of Hg a beam
+                    PROCEDURE                           may be observed at the detector and a more
+                                                        precise line-up may be initiated.
+    A preliminary line-up of magnets, slits and
+detector is made by optical means while the
+                                                           In the present apparatus the    8     magnet is
+                                                        permanently fixed inside the vacuum chamber
+apparatus is assembled. If this line-up. is suffi-
+                                                        and all other line-up operations are made with
+ciently good, a beam may be sent through the
+                                                       respect to it. By suitable movements of the
+ apparatus and a more precise line-up made by
+                                                       oven, the collimating slit, and the detector, the
+means of a triangulation      process utilizing the
+                                                       beam is shifted until it is cut by each of the
+property of rectilinear motion of the molecules
+                                                       two fiduciary knife edges on the B magnet in
+in the beam.
+                                                       turn. From a knowledge of the distances sep-
+   The A and 8 magnets have knife edges at
+                                                       arating the various elements involved in a cut-
+both ends which overlap the gap on the side of
+                                                       off, it is possible to set the beam parallel to the
+the convex pole face by known amounts and
+                                                       plane defined by the two edges and to ascertain
+extend above the gap into the region above the
+                                                       the distance of the beam from that plane. The
+magnet by a known amount. Since it is impossible
+                                                       only measurements that must be made during
+to sight through the gaps with a telescope, the
+                                                       this line-up process are the readings of detector
+preliminary optical line-up is made by sighting
+                                                       positions by means of a cali:brated tele-micro-
+on the extensions of the edges in the region above
+                                                       scope. By successive movements of the oven,
+the magnets. In this way it is possible to adjust
+                                                       collimating slit and detector the beam can be
+the plane of symmetry of magnet A to coincide
+                                                       translated     parallel to itself by any desired
+with that of magnet B. The optical line-up is
+                                                       amount. It is thus brought into a position at
+sufficient for this purpose, since no very great
+                                                       which one would like to have the plane of the
+precision is needed for this adjustment. It is also
+                                                       edges of the A field. This field is then moved, in
+possible to adjust optically the lateral position
+                                                       a manner similar to that described for the motion
+of the magnets as well as the slits and detector
+                                                       of the oven mount, until its fiduciary edges cut
+to permit a beam to pass through the magnet            the beam. This operation sets the plane defined
+gaps. The C magnet is lined up so that the             by the edges on the A field parallel to the cor-
+median plane of its gap coincides with the                                        8    field and at a pre-
+                                                       responding plane of the
+centers of the gaps of the A and 8 magnets.            determined distance from it. The beam is then
+The two wires which produce the radiofrequency         translated to a position approximately midway
+field, R, are suspended from a brass plate which       between these planes.
+is mounted on top of the vacuum chamber, and              The experimental criterion which determines
+are so constructed that the width of the assem-        the exact position of the beam is that the weak-
+blage is only very slightly less than the width of     ening of a molecular beam at the detector by the
+the gap in the C magnet. The field R is then           A and  8    fields taken separately must be equal.
+arranged in the gap so that it does not short to       This. may easily be accomplished by a 'lateral
+the poles of the C magnet. Since the width of the      displacement of the beam, since for any such
+gap between the two wires is greater than that         displacement the gradient increases in one of the
+of the available working gap in the A and 8            fields and decreases in the other. When this
+magnets, this line-up is sufficient for the field R.   criterion is satisfied the intensity of the re-
+   A sample of the molecular compound, the             focused beam with a current of about 300 amp.
+magnetic moments of whose constituent nuclei           in the windings of each of the two inhomogeneous
+532                              RAB I,      M ILL MAN,        KUSCH AND          ZACHARIAS
+
+                                                                   through the exciting coils was made in the usual
+        &-   [00          0
+                                                                   way by measuring the ballistic deflection of a
+        z 98                                                       galvanometer when a flip coil was pulled from
+                                                                   the magnetic field. The galvanometer          was
+        —96               ).  065 imegacycles
+                                                                   calibrated by the use of a 50-millihenry mutual
+                   1600          I650            l700   1750                            ' percent. Several flip coils
+                                     H (gauss)
+                                                                   inductance, good to —,
+                                                                   were constructed in this laboratory by winding
+    FIG. 3. Resonance curve of the Li' nucleus observed in LiCl.
+                                                                   various types and sizes of insulated wire on
+                                                                   carefully measured brass spools. Errors in the
+    fields is about 95 percent of the beam observed
+                                                                   magnetic field due to uncertainties in flip coil
+    in the absence of fields.
+                                                                   areas are probably not greater than 0.2 percent.
+       As has been pointed out, the refocusing condi-
+    tion obtains only when there is no change in the
+                                                                           Ioo
+    space quantization of any of the moment vectors
+    associated with the molecule. If weak fields occur
+                                                                          &90
+    in the region between the A and 8 fields, transi-
+                                                                          zld
+    tions may occur. The refocusing becomes good
+                                                                            80
+    only when the C field itself is fairly large, and
+    the intensity of the refocused beam is an increas-                    & 70
+    ing function of the C field up to a value of about
+    500 gauss. The resonance minima to be described                                                   5585 niegacycles
+                                                                            60
+    subsequently    are usually observed at fields                            3300 3350         3400      3450 3500
+                                                                                               H gauss&
+    larger than 1000 gauss.
+                                                                   FIG. 4. Resonance curve of the Li' nucleus observed in LiCl.
+        Because the amplifier is not completely
+    shielded from the oscillator and because the
+                                                                   A type K potentiometer was used to measure the
+    steady deflection of the galvanometer associated
+                                                                   potential drop across a shunt in series with the
+    with the amplifier due to the oscillator is a
+                                                                   C magnet windings. The same shunt was used
+    function of the frequency, observations         are
+                                                                   both in the calibration and in subsequent work,
+    made of the beam intensity as a function of the
+                                                                   thereby eliminating the necessity of knowing its
+.   magnetic field, Ho, when the frequency is held
+                                                                   resistance accurately.
+    fixed. Curves relating the beam intensity to the
+    field Ho, taken for 3Li", 3Li' and 9F" are shown in
+                                                                      It is important that the magnetic field always
+                                                                   return to the same value for a given magnetizing
+    Figs. 3, 4 and 5.
+                                                                   current. It was found that when a definite,
+                                                                   reproducible procedure was used for demagnetiz-
+    MAGNETIC          AND       FREQUENCY         MEASUREMENTS
+                                                                   ing the homogeneous field and for bringing it up
+   Since the value of the magnetic moment of                       to any state of magnetization, this condition
+any nucleus is calculated from an observed                         was fulfilled to better than O. i percent.
+magnetic field and an observed frequency it is                        A considerable variation in the value of the
+essential that these quantities be known to a                      mutual inductance was observed, apparently
+high degree of precision. The frequency of the                     depending on the humidity. The absolute value
+oscillating magnetic field is determined to better                 of the magnetic field is indeterminate to about
+than 0.03 percent by measuring the frequency of                    0.5 percent due to the uncertainty in the value
+the oscillator with a General Radio Type 620A                      of the mutual inductance and uncertainty in the
+heterodyne frequency meter. It was found that                      areas of the flip coils. This, of course, introduces a
+the frequency of the oscillator varied by no more                  corresponding uncertainty in the absolute values
+than 0.01 percent during the time required to                      of the magnetic moments.
+obtain data on one resonance curve ( 15
+minutes).                                                                                  RESULTS
+   A calibration of the magnetic field of the                        The first nuclei to be studied by this method
+homogeneous C magnet in terms of the current                       were 3Li', 3Li' and 9Li ' in the LiC1, LiF, NaF and
+                                          NUCLEAR                MAGNETIC      MOMENTS                                      533
+
+ Li2 molecules. The resonance minima which are                        are known from atomic beam measurements,             ""
+ obtained are shown in Figs. 3, 4 and 5. For each                     and that of F" from band spectra" The nuclear
+ nucleus the f/IX values corresponding     to the                     moments are obtained directly by multiplying
+ resonance minima are constant to a very high                         g by i. The nuclear g's, the spins and the magnetic
+ degree for wide variations of frequency. This                        moments are listed in Table II. The values here
+ shows that we are dealing with a change of                           given are about 0.5 percent lower than, and are
+ nuclear orientation and not with some molecular                      to supersede, those published in the preliminary
+transition, since such a transition would not                         report. ' The diHerences are due to the use of a
+ possess a frequency proportional to II. A repre-                     more trustworthy      mutual inductance in the
+sentative sample of the results is shown in Table                     calibration of the magnetic field and to an error
+ I. The constancy of f/H also shows that our                          in the value of the constant 4~/(e/Mc) pre-
+ method of calibration of the C magnet yields                         viously used. The identification of the resonance
+accurate results, at least for relative values of                     minimum with a particular nucleus is made by
+the homogeneous field.                                                using the same element in more than one
+    The nuclear g is obtained from the observed                       molecule. For example, two of the resonance
+f/H values by use of the formula                                      minima, observed for each of the molecules,             "
+                                                                      LiCI, LiF and Lim have f/H values which are
+                          4~   f = 1.3122 X 10 '—,
+                               —                f
+                    g=
+                                                                      the same in all three cases. These must be attri-
+                         e/Mc H                         IZ            buted to the nuclei of the two isotopes of lithium.
+                                                                      Since Li' is about 12 times as abundant as Li'
+which follows immediately from Eq. (1) if the                         and since the intensity drop at resonance for one
+magnetic moment p is measured in units of                             of these minima is as much as 60 percent of the
+eh/4~Me, the nuclear magneton, and =v. The                   f        refocused beam, this minimum          can only be
+specific charge of the proton in electromagnetic                      assigned to Li'. No minimum            is definitely
+                                                                      assigned to a nucleus unless it has been observed
+       IOO                                                            in at least two different molecules.
+                                                                         The accuracy of the nuclear moment values
+                                                                      depends solely on a knowledge of the magnetic
+            95
+      l-                                                              field, IX, at which the Larmor frequency asso-
+      V)
+      z                                                               ciated with the nuclear magnetic moment is
+      ILJ
+
+      zz90                                                            equal to the frequency of the oscillating field.
+                                                                      The absolute moment values depend upon the
+                                                                      absolute calibration of magnetic standards and
+                                                                      cannot at present be taken to be better than
+                                                                      0.5 percent. The relative moment values, on the
+                                                  776 m eg acycle s   other hand, do not depend on such standards
+            80                                                        but merely on the accuracy of the shape of the,
+             IBOO    l850      I   900     I950         2000 2050
+                                    H (gauss)
+                                                                      magnetization curve for the homogeneous field
+Fro. 5. Resonance curve of the F"nucleus observed in NaF.             on the reproducibility of a definite field with the
+                                                                      same current in the exciting coils of the homoge-
+units, e/Mc, is obtained directly from the
+value of the Faraday' (9648.9 e. m. u. ) and the                        "J.  H. Manley and S. Millman, Phys. Rev. 51, 19
+                                                                      (1936).
+atomic weight' of hydrogen (1.0081). Expressed                          » M. Fox and I. I. Rabi, Phys. Rev. 48, 746 (1935).
+in this form our experimental   results do not
+                                                                        "H. G. Gale and G. S. Monk, Astrophys. J. 69, 77
+                                                                      (1929).
+depend upon any inaccuracies in e, k or m/M,                             "The Li2 molecules are obtained by heating lithium
+                                                                      metal to about 1000 K. At vapor pressures of one mm the
+the ratio of the electronic mass to the mass                          beam contains about 0.5 percent molecules. The lithium
+of the proton. The nuclear spins of Li' and Li7                       atoms have magnetic moments of the order of one Bohr
+                                                                      magneton and suffe'r such large deflections in the A field
+  8 R. T. Birge, Rev. Mod. Phys. 1, 1 (1o29).                         that they do not reach the detector. The problem of
+  9
+    Eighth Report of the Committee on Atomic Weights of               working with alkali molecules of the type of Li2 is solely
+the International Union of Chemistry, J Am. Chem. Soc.
+                                                    ~                 one of obtaining enough intensity for the molecular beam.
+60, 737 (1938).                                                       The atoms do not interfere with the experiment in any way.
+534                       RAB I,      M   II. LMAN, KUSCH                  AND      ZACHARIAS
+
+neous field, on the location of a minimum in the                           TABLl: II. Nuclear g s and magnetic moments.
+resonance curve and on the assumption that
+                                                                  NUCLEUS                              SPIN           MOMENT
+any form of interaction tending to broaden the
+resonance curve and not considered in the simple-                   gLi'               0, 820                             0, 820
+                                                                    3Li'               2. 167                             3.250
+theory will introduce no asymmetry into the                          F19               5.243                              2.622
+curve. The criterion for the first three points
+mentioned is the internal consistency of the f/H
+values obtained under varied conditions. This                     nuclear spins of the different nuclei and their
+leads to a precision of about 0. 1 percent for the                interactions with the rest of the molecular
+relative moment values of Li', Li' and F".                        structure. The nature of other perturbations and
+From a consideration of the small half-widths                     the physical information which can be obtained
+observed for the resonance curves ( 1 percent)                    from detailed observation of resonance minima
+                                                                  will be discussed in another paper.
+and their symmetrical character it seems unlikely
+that any interactions are present which will
+                                                                                          DISCUSSION
+tend to shift the minimum by more than 0.2 or
+0.3 percent, if at all.                                                One of the important        objects of nuclear
+   The simple model which we have used to dis-                     moment investigations is to ascertain whether
+cuss the principles of the method is, no doubt,                    the hyperfine structu, re of atomic energy levels
+insufficient to describe the finer details of the                  can be accounted for entirely by the assumption
+results, such as the width and shape of the                        that the nucleus interacts with the external
+resonance curves. For this purpose one must                        electrons as a small magnet. The effects arising
+consider the various interactions between the                      from the finite size of the nucleus and its charge
+                                                                   distribution (isotope effect and electric quadru-
+TABLE I. Representative   values of f/IZ for Li', Li' and   F".    pole moment effect) modify slightly the h. f.s.
+                                                                   predicted from this simple assumption but are
+                          fMEGACYCLES        IE             f      still within the range of electromagnetic inter-
+  NUCLEUS     MOLECULE     PER SECOND      GAUSS            H
+                                                                   actions. There may possibly be some other
+                LiC1         2. 127        3405         624. 6     interactions with the electron which are not
+                             2. 127        3400         625.6
+                             2. 155        3455         623.8      electromagnetic in nature but more like spin
+                             2, 155        3446         625.3      dependent nuclear forces. To this end a com-
+                Li2          1.714         2742         625.0      parison of the ratio of the magnetic moments of
+                             1.714         2744         624. 7     two isotopes measured by our direct methods
+                I.iF         2. 193        3506         625.5     with that obtained from the results of h. f.s.
+                             2. 193        3501         626.5     measurements on the same isotopes is of interest.
+                LiCl         5.611         3399         1651      Since the electronic wave functions are the same
+                             5.610         3400         1650      for two isotopes, the ratio of the h. f.s. separations
+                             6.587         3992         1650
+                             2. 113        1278         1654       (6v) &/(Av) 2 of a given atomic energy state should
+                             5.552         3383         1651      yield the ratio of the moments, p&/p2, very
+                LiF          5.621         3401         1653      accurately if no other effect enteW It is to be
+                             6.580         3981         1653      expected that a discrepancy between these two
+                             3.517         2133         1649
+                                                                  moment ratios will be very small because of the
+                Lip          3, 056        1862         1651      short time which an electron spends in the region
+                             3.084         1879         1652
+                             3.129         1907         1651      very close to the nucleus.
+    F19
+                                                                      The ratio of the moments of the lithium
+                NaF          5.634         1407         4001
+                             5.634         1409         3998      isotopes, pq/p6, found by Manley and Millman'0
+                             7, 799        1949         4001      by the atomic beam zero moment method of
+                             7.799         1953         3992
+                             7.799         1952         3995      measuring h. f.s. separations is 3.89. Our value
+                                                                  is 3.963, which is about two percent higher. It
+                LiF          4.204         1053         3994
+                             4.204         1055         3986      is dificult to be certain, at the present time,
+                                                                  that this difference represents a real physical
+                                 NU'CI. EAR MAGNETIC                      MOMENTS                                   535
+
+effect rather than an experimental error. Al-                  3.33 from the same data. These differences,
+though our value can hardly be off by as much                  though small, may be significant; however, they
+as 0.3 percent, the value given by Manley and                  are, as yet, within the range of accuracy claimed
+Millman may possibly be in error because the                   by the calculations.
+Li' zero moment peak was not completely                           For 9F", Brown and Bartlett' calculate values
+resolved from the Li' background. Further work                 ranging from 1.9 to 3.8 from the h. f.s. data of
+along this line is clearly desirable. Another                  Campbell" which are to be compared with our
+method of studying this question is through                    value of 2.622. For a discussion of the accuracy
+very accurate calculations of atomic wave func-                and reliability of these calculations see the
+tions (particularly in the case of Li) from which              conclusions of the papers by Bartlett and his
+the nuclear moment can be calculated from h. f.s.              co-workers.
+data to a precision comparable with that of our                   From the standpoint of current nuclear theory
+direct measurements. The present status of this                our results for the ratio of the moments pr, ;7 jar, p
+side of the problem is that our value of 3.250                 diverge even more widely from the calculations
+for Li' is to be compared with 3.29 obtained                   of Rose and Bethe, ' than did the previous results
+from the measurements         of Granath" on the               of Manley and Millman. In a recent paper,
+h. f.s. of Li II, and the calculations of Breit and
+Doerman     "   Fox and Rabi" find 3.14" from
+                                                               Bethe" has sought to improve the previous
+                                                               calculation by the use of an n-particle model.
+atomic beam experiments on Li I and the theory
+of Goudsmit'       and that of Fermi and Segre,           "    The agreement with experiment is more satis-
+                                                               factory than for the previous theory of Rose
+while Bartlett, Gibbons and Watson' calculate
+                                                               and Bethe. Whether this result is accidental
+  "L. P. Granath, Phys. Rev. 36, 1018 (1930).                  remains to be seen from future calculations of
+  "G, Breit and F. W. Doerman,        Phys. Rev. 36, 1732
+(1930).                                                        other moments with a similar model.
+   "The value 3.20 cited by Fox and Rabi for the moment           This research has been aided by a grant from
+of Li7 is in error due to a mistake in sign of ds/dn in the
+factor (1 — ds/diaz) of the formula of Fermi and Segre. The    the Research Corporation.
+effect of the correction factor (1 —ds/dn) is to decrease
+the moment and not to increase it.
+  "S.
+  "     Goudsmit, Phys. Rev. 43, 636 (1933).                     "F. W. Brown and J. H. Bartlett, Phys. Rev. 45, 527
+     E. Fermi and E. Segre, Zeits. f. Physik 82, 729 (1933).   (1934),
+  "J.  H. Bartlett, J. J. Gibbons and R. E. Watson, Phys.        "J.
+                                                                 "H.
+                                                                    S. Campbell, Zeits. f. Physik 84, 393 (1933).
+Rev. 50, 315 (1936).                                                                 Rev.
+                                                                         A. Bethe, Phys.   53, 842 (1938).
+

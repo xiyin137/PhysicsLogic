@@ -1,0 +1,207 @@
+{
+  "families": {
+    "classical-fluid-plasma": [
+      "HamiltonGeneralMethod1834", "JacobiPDEReduction1837",
+      "AndersonBergmann1951", "Dirac1950", "Noether1918",
+      "EinsteinSpecialRelativity1905", "Minkowski1908",
+      "KortewegDeVries1895", "Prandtl1904", "Blasius1908",
+      "ForsterNelsonStephen1977", "ZabuskyKruskal1965",
+      "KolmogorovLocalStructure1941", "FermiPastaUlam1955",
+      "Lorenz1963", "Miller1964", "PortegiesZwartBoekholt2014",
+      "BernsteinGreeneKruskal1957", "LandauDamping1946", "Hannay1985"
+    ],
+    "quantum-foundations": [
+      "Bell1964", "Bell1966", "Bohr1935", "CHSH1969", "EPR1935",
+      "KochenSpecker1967", "GRW1986", "Bohm1952",
+      "DurrGoldsteinZanghi1992", "Everett1957", "Zeh1970",
+      "Rovelli1996", "AharonovBohm1959", "Berry1984", "Kennard1927",
+      "Robertson1929", "Heisenberg1927", "Ozawa2003", "Dirac1933",
+      "Feynman1948", "BornCollisions1926"
+    ],
+    "quantum-information": [
+      "CalderbankShor1996", "Steane1996", "CoffmanKunduWootters2000",
+      "Dieks1982", "WoottersZurek1982"
+    ],
+    "particle-quantum-field-theory": [
+      "EnglertBrout1964", "Higgs1964", "AdamsEtAl2006",
+      "GeneralizedGlobalSymmetries2014", "Adler1969",
+      "GoldstoneSalamWeinberg1962", "GarwinLedermanWeinrich1957",
+      "WuEtAl1957", "GlazekWilson1993", "Zamolodchikov1986",
+      "KomargodskiSchwimmer2011", "Creutz1980", "Wilson1974",
+      "THooft1974", "WittenBaryons1979", "KutasovSchwimmer1995",
+      "SeibergDuality1994", "SeibergWitten1994",
+      "WittenDynamicalBreaking1981", "WittenIndex1982", "Wetterich1993"
+    ],
+    "statistical-thermodynamics": [
+      "Jaynes1957", "Metropolis1953", "EinsteinBrownian1905",
+      "SmoluchowskiBrownian1906", "Crooks1999",
+      "EvansCohenMorriss1993", "GallavottiCohen1995", "Jarzynski1997",
+      "Onsager1931", "Casimir1945", "Mori1965", "Zwanzig1973",
+      "Nyquist1928", "CallenWelton1951", "Kubo1957", "Nakano1956",
+      "Kadanoff1966", "Stanley1968", "BiskupBorgsChayesKotecky2004",
+      "LeeYang1952", "LiuSinclairSrivastava2018", "PetersRegts2017",
+      "WegnerHoughton1973"
+    ],
+    "condensed-matter": [
+      "HalperinNelson1978", "KosterlitzThouless1973",
+      "MerminWagner1966", "Young1979",
+      "AbrahamsAndersonLicciardelloRamakrishnan1979",
+      "AndersonLocalization1958", "MacKinnonKramer1981",
+      "BardeenCooperSchrieffer1957", "Nambu1960", "HastingsKoma2006",
+      "LiebRobinson1972", "NachtergaeleSims2006",
+      "BogoliubovSuperfluidity1947", "FeynmanCohen1956",
+      "FeynmanTwoFluid1954", "LandauSuperfluidity1941", "Haldane1988",
+      "LaughlinHall1981", "TKNN1982", "NiuThoulessWu1985",
+      "ThoulessTransport1983", "FuKane2009", "Kitaev2001",
+      "OregRefaelVonOppen2010", "ArovasSchriefferWilczek1984",
+      "GirvinMacDonaldPlatzman1986", "Haldane1983", "Laughlin1983",
+      "WilczekFractionalSpin1982", "HohenbergKohn1964", "KohnSham1965",
+      "RungeGross1984", "Anderson1963"
+    ],
+    "atomic-nuclear": [
+      "Rabi1939", "Ramsey1950", "BedaqueHammerVanKolck1998",
+      "EpelbaumGloeckleMeissner1998", "EpelbaumGloeckleMeissner1999",
+      "KaplanSavageWise1998", "OrdonezRayVanKolck1995", "Thomas1935",
+      "Bethe1949", "BlattJackson1949", "Mayer1949",
+      "HaxelJensenSuess1949", "Gamow1928", "GurneyCondon1928",
+      "BognerFurnstahlPerry2007"
+    ],
+    "gravitation-astrophysics": [
+      "Chandrasekhar1931", "OppenheimerVolkoff1939", "Einstein1916",
+      "Schwarzschild1916", "Kerr1963", "Penrose1965", "Rosen1940",
+      "ReggeWheeler1957", "Vishveshwara1970", "Zerilli1970",
+      "HawkingOpenUniverses1965", "Raychaudhuri1955", "Einstein1911",
+      "Eardley1975", "Choptuik1993", "EvansColeman1994",
+      "HughesRobinsonBeltranLopez1960", "Nordtvedt1968",
+      "PoundRebka1960", "Parker1969", "AMPS2012", "Bekenstein1973",
+      "Hawking1975"
+    ],
+    "cosmology": [
+      "Friedmann1922", "Lemaitre1927", "BondColeEfstathiouKaiser1991",
+      "PressSchechter1974", "Weinberg1987", "Knox1995",
+      "ScottSrednickiWhite1993", "Kibble1976", "Guth1981",
+      "AlbrechtSteinhardt1982", "LindeLindeMezhlumian1993",
+      "Hubble1929", "FixsenEtAl1996", "PenziasWilson1965",
+      "RiessEtAl1998", "PerlmutterEtAl1999"
+    ],
+    "string-holography": [
+      "DeLaOssaQuevedo1992", "GubserKlebanovPolyakov1998",
+      "ItzhakiMaldacenaSonnenscheinYankielowicz1998",
+      "LewkowyczMaldacena2013", "Maldacena1997", "Polchinski1995",
+      "RocekVerlinde1991", "RyuTakayanagi2006",
+      "TownsendSupermembrane1995", "WittenHolography1998",
+      "WittenStringDynamics1995", "StromingerVafa1996",
+      "CallanMaldacena1996", "HorowitzStrominger1996"
+    ]
+  },
+  "singleFamilyFoundationScopes": {
+    "PhysicsLogic.Paradigm.ExperimentalSymmetryInference":
+      "Controlled falsification of particle-physics parity symmetry.",
+    "PhysicsLogic.Paradigm.CoherenceAndDecoherence":
+      "Coherence, environmental decoherence, and quantum collapse.",
+    "PhysicsLogic.Paradigm.QuantumInterpretiveCommitments":
+      "Competing interpretations of quantum measurement.",
+    "PhysicsLogic.Paradigm.EquivalencePrinciples":
+      "Physical and experimental forms of gravitational equivalence.",
+    "PhysicsLogic.Paradigm.FluctuationsAndArrow":
+      "Reversible nonequilibrium statistical fluctuation relations.",
+    "PhysicsLogic.Paradigm.Contextuality":
+      "Quantum hidden-variable and projector-value contextuality.",
+    "PhysicsLogic.Paradigm.QuantumCompletenessDispute":
+      "The EPR-Bohr dispute and Bell's selected correlation premise.",
+    "PhysicsLogic.Paradigm.ParticleContent":
+      "Description-relative particle production in curved spacetime.",
+    "PhysicsLogic.Paradigm.LargeRankLimit":
+      "Fixed-coupling large-rank nonabelian gauge expansions.",
+    "PhysicsLogic.Paradigm.Locality":
+      "Bell-factorization and bipartite no-signalling.",
+    "PhysicsLogic.Paradigm.SpacetimeAndBackground":
+      "Dynamical relativistic spacetime and fixed-background exclusion.",
+    "PhysicsLogic.Paradigm.CosmologicalInference":
+      "One-sky cosmic-variance and ensemble-estimation inference."
+  },
+  "threeFamilyFoundationRequirements": {
+    "PhysicsLogic.Philosophy.Covariance":
+      "Classical inertial-frame laws, gravitational covariance, and quantum gauge-related interference require distinct nonvacuous reexpression scopes.",
+    "PhysicsLogic.Philosophy.DescriptiveCompleteness":
+      "Quantum reality, electronic density theory, and nuclear low-energy EFT have distinct inhabited completeness domains.",
+    "PhysicsLogic.Philosophy.Determination":
+      "Nuclear calibration, condensed-matter reduced variables, and distinct cosmological solution branches test physically restricted determination.",
+    "PhysicsLogic.Philosophy.EpistemicStatus":
+      "Atomic evidence, classical approximation, cosmological alternatives, particle experiments, and quantum interpretations separate proposal from establishment.",
+    "PhysicsLogic.Philosophy.Evidence":
+      "Nuclear scattering, fluid approximations, condensed-matter response, cosmological observation, gravitation, and particle experiments require distinct evidential relations.",
+    "PhysicsLogic.Philosophy.Explanation":
+      "Inflationary target production, nuclear counterterm restoration, and statistical or lattice-gauge sampling use genuinely distinct mechanisms.",
+    "PhysicsLogic.Philosophy.MathematicsAndNature":
+      "Atomic spectroscopy, condensed-matter models, cosmological observations, particle theories, quantum mechanics, and string theory retain separate mathematical and physical roles.",
+    "PhysicsLogic.Philosophy.Measurement":
+      "Quantum disturbance, particle-physics inference, and calibrated cosmological background measurements provide independent measurement roles.",
+    "PhysicsLogic.Philosophy.Observability":
+      "Atomic spectroscopy, relativistic reference frames, cosmological observations, black-hole observers, and quantum measurement distinguish access from existence.",
+    "PhysicsLogic.Philosophy.Observer":
+      "Relativistic frames, quantum observer interpretations, and a massive infalling black-hole observer are distinct physical observer scopes.",
+    "PhysicsLogic.Philosophy.OperationalValue":
+      "Molecular-beam readout, calibrated cosmic background observations, and gamma-microscope postmeasurement records independently realize operational values.",
+    "PhysicsLogic.Philosophy.Probability":
+      "Quantum collisions, Brownian transition descriptions, and finite-barrier nuclear escape distinguish predictive support from physical and ontic branching.",
+    "PhysicsLogic.Philosophy.ProbabilityRoles":
+      "Nuclear decay chances, cosmological ensemble probabilities, and quantum outcome assignments separate numerical probability roles.",
+    "PhysicsLogic.Philosophy.Representation":
+      "Nuclear, classical, condensed-matter, particle, statistical, and string applications distinguish mathematical representations from physical adequacy.",
+    "PhysicsLogic.Philosophy.Symmetry":
+      "Classical variational invariance, condensed-matter breaking, particle experiments, and statistical reciprocity test distinct physical symmetry roles.",
+    "PhysicsLogic.Philosophy.SymmetryAndGauge":
+      "Classical constraints, condensed-matter redundancy, lattice gauge theory, and quantum interference independently separate gauge representatives from physics.",
+    "PhysicsLogic.Philosophy.TheoryModel":
+      "Independently sourced papers across all ten physics families instantiate separate theory, model, world, and truth-transfer relations.",
+    "PhysicsLogic.Paradigm.CausalLocality":
+      "Relativistic light-cone kinematics, condensed-matter finite-velocity bounds, and quantum-information no-signalling retain distinct physical locality scopes.",
+    "PhysicsLogic.Paradigm.Causality":
+      "Classical boundary-layer interventions, weak-decay apparatus controls, and quantum remote-measurement arguments separately test intervention and influence claims.",
+    "PhysicsLogic.Paradigm.ClassicalQuantum":
+      "Stationary-phase quantum mechanics, stochastic macroscopic localization, thermal quantum response, and Maldacena's local large-rank supergravity window retain separate controlled classical recoveries without asserting exact global replacement.",
+    "PhysicsLogic.Paradigm.ComputationalEvidence":
+      "Classical numerical trajectories, statistical sampling, and lattice-gauge simulations distinguish executed calculations from proof and exhaustive validation.",
+    "PhysicsLogic.Paradigm.ContinuumAndHydrodynamicLimits":
+      "Fluid coarse-graining, statistical memory reduction, and regulated lattice-gauge limits require separately scoped continuum approximations.",
+    "PhysicsLogic.Paradigm.Dynamics":
+      "Classical constrained trajectories, cosmological expansion histories, and quantum state evolution realize distinct dynamical state and regime semantics.",
+    "PhysicsLogic.Paradigm.DimensionalAnalysis":
+      "Turbulent inertial-range scaling, black-hole area entropy, and nuclear chiral EFT retain distinct selected inputs, nonempty physical constraints, open coefficients, and source-scoped dimensionless forms.",
+    "PhysicsLogic.Paradigm.EffectiveTheory":
+      "Nuclear low-energy reductions, fluid boundary-layer descriptions, and electronic density theory retain distinct effective domains and omitted structure.",
+    "PhysicsLogic.Paradigm.EntropyAndIrreversibility":
+      "Classical recurrence, thermodynamic ensemble entropy, and black-hole generalized entropy separate physical entropy roles and irreversible claims.",
+    "PhysicsLogic.Paradigm.ExperimentalInference":
+      "Molecular-beam spectroscopy, cosmic-background measurements, and weak-decay controls instantiate separate calibrated experimental inference routes.",
+    "PhysicsLogic.Paradigm.ExplanationModes":
+      "Original papers in all ten physics families use distinct nonvacuous mechanistic, structural, and route-qualified explanations.",
+    "PhysicsLogic.Paradigm.Idealization":
+      "Boundary-layer and plasma approximations, superconducting state constructions, and relativistic stellar models retain distinct idealization scopes.",
+    "PhysicsLogic.Paradigm.LargeParameterLimit":
+      "Infinite-component statistical spins, planar gauge-theory rank, and Strominger-Vafa's explicitly retained electric-charge plus-one offset realize distinct nonempty large-parameter families and genuine nonleading corrections.",
+    "PhysicsLogic.Paradigm.OrderedLimits":
+      "Stanley's unresolved critical versus infinite-component order, Mermin-Wagner's infinite-volume then zero-field magnetization, Witten's circle-decompactification then strong-coupling route, and Wetterich's shape-dependent commuting versus divergent zero-momentum limits realize distinct source-grounded limit orders across statistical mechanics, condensed matter, string theory, and quantum field theory.",
+    "PhysicsLogic.Paradigm.ProtectedPredictionTransfer":
+      "Quantum Hall transport, supersymmetric gauge-theory indices, and black-hole microstate counting retain distinct protected quantities and transfer bridges.",
+    "PhysicsLogic.Paradigm.QuantumNonseparability":
+      "EPR's explicitly nonfactorized two-particle wavefunction, finite-dimensional quantum-information tangle, and the AMPS interior pair instantiate physically distinct inhabited composite-state sectors.",
+    "PhysicsLogic.Paradigm.ReductionAndEmergence":
+      "Nuclear effective descriptions, fluids, cosmological structure, gravitational perturbations, thermodynamics, and holography retain distinct reduction relations.",
+    "PhysicsLogic.Paradigm.ReductionAndOntologyPositions":
+      "Nuclear effective ranges, classical coarse-graining, electronic density reduction, and gravitational collapse distinguish reduction from ontological claims.",
+    "PhysicsLogic.Paradigm.RenormalizationGroup":
+      "Nuclear counterterms, stochastic fluid coarse-graining, condensed-matter localization, quantum-field flow, and statistical blocking realize distinct scale transformations.",
+    "PhysicsLogic.Paradigm.ResponseCausality":
+      "Plasma kinetic damping, equilibrium current-response calculations, and Ramsey's ordered pulse/free/pulse spectroscopy retain distinct physical dependence witnesses without identifying temporal support with deterministic outcomes or relativistic signalling.",
+    "PhysicsLogic.Paradigm.ScaleAndRegime":
+      "Independently sourced papers in all ten physics families retain validity, scale, and approximation scope; Smoluchowski's exact cosine loss, distinct quadratic surrogate, selected physical observable, valid small-particle regime, witnessed target prediction, and numerical error bound explicitly realize controlled approximation without zero-tolerance exactness.",
+    "PhysicsLogic.Paradigm.SymmetryBreakingAndAnomaly":
+      "Condensed-matter ordered phases, quantum-field current anomalies, and Kibble's explicitly realized cosmological vacuum orbits retain separate law symmetry, phase membership, and transformation classification.",
+    "PhysicsLogic.Paradigm.ThermodynamicLimit":
+      "Statistical partition zeros, condensed-matter uniform finite-volume estimates, and Witten's periodic supersymmetric regulator retain distinct nonempty finite families, infinite-volume limits, and physical preservation bridges.",
+    "PhysicsLogic.Paradigm.UncertaintyAssessment":
+      "Atomic spectroscopy, original nebular same-data fit comparison with open Virgo-motion and distance-scale errors, cosmic temperature and acceleration inference, and muon magnetic-moment experiments retain distinct source-scoped uncertainties without inventing exhaustive error closure, statistical independence, or statistical coverage."
+  }
+}

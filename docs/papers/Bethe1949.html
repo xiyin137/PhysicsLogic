@@ -1,0 +1,1556 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Bethe's 1949 effective-range theory.">
+  <title>Theory of the Effective Range in Nuclear Scattering — The Logical Anatomy of Bethe 1949</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 018</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Low-energy nuclear scattering</p>
+      <h1>Theory of the Effective Range in Nuclear Scattering</h1>
+      <p class="subtitle">
+        The logical anatomy of exact radial comparison, controlled low-energy
+        reduction, observable cross sections, bound-state extraction, Coulomb modification, and charge dependence
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Hans A. Bethe</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.Bethe1949</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">Exact finite-range comparison identities, with the literal sine-normalized comparison wave and comparison-minus-exact radial overlap retained, yield controlled two-parameter phase laws, a separately calculated unitarity-scoped S-wave cross section, Bethe's exact deuteron-pole equation before its controlled range replacement, qualified range extraction, and a small but definite proton–neutron force difference</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">16 routes · 52 semantic claims · 52 sourced steps · 38 formal countermodels · 1 unresolved high-energy discrepancy · 2 deferred extensions</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization separates sixteen routes. For finite-range neutral
+          S-wave scattering, actual radial solutions and comparison waves matched
+          outside the force range retain equation (7)'s sine normalization,
+          its explicit <i>k</i> cot δ origin-derivative readout, equation
+          (10)'s comparison-minus-exact overlap, equation (11)'s
+          zero-energy scattering length, and equations (13)-(14)'s
+          energy-dependent and effective-range integrals. Actual one-sided
+          radial derivatives and Lebesgue integrals replace independent
+          derivative and integral readouts. Lean derives equation (10) from
+          finite-radius Wronskian identities and an explicit boundary limit,
+          then derives the exact zero-energy relation. Only after a
+          low-energy condition and a controlled replacement of finite-energy
+          interior waves by zero-energy waves does this become the familiar
+          two-parameter effective-range approximation with a numerical error
+          bound. A separate observable route inserts
+          that phase law into the S-wave cross section, retains the unitarity
+          bound and vanishing-phase maximum, and records that the next term is
+          required near the maximum. A higher-order calculation finds a
+          small shape coefficient and supports the law's accuracy in the stated
+          regime. A sign-sensitive interpretation says upward curvature would
+          indicate a concentrated potential and downward curvature a long-tailed
+          one, while the available deviations are not significant and the phase
+          data do not determine the interaction shape. The formalization also
+          retains that a square well would require different triplet and singlet
+          intrinsic ranges, while a long-tailed potential can accommodate a
+          common intrinsic range without being selected by either channel alone.
+          Deuteron binding first supplies Bethe's exact equation-(19)
+          relation alpha = gamma - (1/2) gamma<sup>2</sup> rho(0,-epsilon).
+          Only a separately supplied range replacement reaches the familiar
+          effective-range form; low-energy scattering data then support the
+          reported neutron–proton triplet effective range. A separate singlet-range
+          qualification records that neutron–proton data do not fix the
+          singlet range accurately, that approximate singlet-force equality
+          is assumed, and that the proton–proton effective range is then
+          separately borrowed for neutron–proton singlet scattering. The charged
+          routes derive the actual regular/irregular Coulomb phase and dimensionless
+          source function by cancelling the common origin logarithm. Charged
+          finite-energy replacement and same-potential Coulomb removal have
+          separate error controls. An independent threshold route derives nuclear
+          suppression only with explicit noncancelling intercept and scattering
+          realization inputs. Imported proton phase-shift data form an accurate linear
+          low-energy plot and yield the reported proton–proton range within
+          uncertainty. A selected higher-energy point departs from that line in
+          the concentrated-potential direction, exceeds the square-well
+          expectation, and is not explained by the proposed tensor-force effect;
+          the discrepancy remains open. The final physical comparison
+          consumes the separate singlet qualification and asks counterfactually
+          what neutral scattering would follow from the same proton–proton
+          nuclear potential. Exact weighted integral identities yield the
+          neutral reciprocal length at a positive matching radius. A separate
+          estimate retains cutoff, fit, wave, and truncation errors. Only a
+          strict gap beyond calculation and measurement errors implies unequal
+          actual inverse lengths. Normalized-solution uniqueness then excludes
+          identical nuclear potentials. A small pointwise potential difference
+          additionally requires the cited depth calculation and common range
+          and shape; an unestablished premise is not a negated premise. The
+          unevaluated exponential/Gaussian bracket remains an author expectation
+          with a conditional calibration requirement, separate from the
+          computed square-well/Yukawa estimates.
+          The complete result also preserves the deferred tensor-force and
+          deuteron photoeffect extensions.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> The paper reconstruction's physical
+        statements, dependencies, equations, qualifiers, and source locators
+        come from <code>Bethe1949.lean</code>,
+        <code>Bethe1949/SourceMap.lean</code>, and
+        <code>Bethe1949/Coverage.lean</code>. Numerical values reported in the
+        historical paper are not invented here when the Lean formalization
+        stores only their named data objects. The marked counterexamples also
+        use <code>Bethe1949/Fidelity.lean</code>; the independently constructed
+        elastic-amplitude diagnostic comes from
+        <code>scripts/CheckIndependentReuse.lean</code>, not from Bethe's paper.
+        The separately marked shared-error consumer comes from
+        <code>tests/consumer/PhysicsLogicConsumer/NuclearScattering.lean</code>
+        and tests the reusable framework rather than adding historical claims.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#neutral-identity">2 · Exact neutral identity</a>
+      <a href="#effective-range-law">3 · Controlled reduction</a>
+      <a href="#cross-section">4 · Observable cross section</a>
+      <a href="#accuracy-shape">5 · Accuracy and shape</a>
+      <a href="#triplet-extraction">6 · Deuteron extraction</a>
+      <a href="#coulomb-theory">7 · Coulomb modification</a>
+      <a href="#proton-data">8 · Proton data</a>
+      <a href="#charge-comparison">9 · Charge comparison</a>
+      <a href="#scope-boundaries">10 · Scope and boundaries</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>Two theoretical trunks support distinct extraction and comparison routes</h2>
+        </div>
+
+        <p class="lead dropcap">
+          The neutral trunk begins with an exact finite-range comparison and then
+          introduces a controlled low-energy replacement. It branches into an
+          observable cross-section assessment, an accuracy/shape assessment,
+          and a deuteron bound-state extraction. A
+          separate singlet-range route records the limited neutron–proton data
+          and the distinct force-equality and borrowed-range assumptions. The charged trunk
+          independently derives the exact source function and controlled charged
+          law, then uses proton data,
+          an independent exact weighted comparison, and controlled inverse
+          readout to assess charge dependence. The singlet qualification and
+          cited depth interpretation are subsequent inputs. Separate Coulomb-removal and threshold
+          routes retain their own assumptions. The final route assembles both trunks with
+          two explicitly deferred extensions.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-columns" style="align-items: start">
+            <div class="route-branch">
+              <div class="route-node entropy">
+                <strong>Exact neutral comparison</strong>
+                <span>finite range · radial solutions · matched comparison waves · overlap identity</span>
+              </div>
+              <div class="route-arrow" aria-hidden="true">↓</div>
+              <div class="route-node primary">
+                <strong>Controlled effective-range reduction</strong>
+                <span>low energy · zero-energy interior replacement · two-parameter law</span>
+              </div>
+              <div class="route-arrow" aria-hidden="true">↓</div>
+              <div class="route-columns">
+                <div class="route-node primary">
+                  <strong>Observable cross section</strong>
+                  <span>phase law · S-wave formula · unitarity bound · maximum · truncation warning</span>
+                </div>
+                <div class="route-node extension">
+                  <strong>Accuracy and shape</strong>
+                  <span>small correction · curvature diagnostic · cross-channel intrinsic range · shape unresolved</span>
+                </div>
+                <div class="route-node mode">
+                  <strong>Triplet extraction</strong>
+                  <span>deuteron binding · scattering data · reported effective range</span>
+                </div>
+              </div>
+            </div>
+            <div class="route-branch">
+              <div class="route-node entropy">
+                <strong>Exact Coulomb comparison</strong>
+                <span>actual F/G basis · common-log cancellation · dimensionless source function</span>
+              </div>
+              <div class="route-arrow" aria-hidden="true">↓</div>
+              <div class="route-node primary">
+                <strong>Controlled charged range</strong>
+                <span>independent energy-overlap replacement · explicit phase error</span>
+              </div>
+              <div class="route-arrow" aria-hidden="true">↓</div>
+              <div class="route-columns">
+                <div class="route-branch" style="align-self: start">
+                  <div class="route-node extension">
+                    <strong>Separate Coulomb removal</strong>
+                    <span>same nuclear potential · second overlap error · additive budgets</span>
+                  </div>
+                </div>
+                <div class="route-branch">
+                  <div class="route-node primary">
+                    <strong>Proton empirical assessment</strong>
+                    <span>low-energy line · range fit · unresolved high-energy excess</span>
+                  </div>
+                  <div class="route-arrow" aria-hidden="true">↓</div>
+                  <div class="route-node primary">
+                    <strong>Controlled neutral-length estimate</strong>
+                    <span>exact weighted result + same Coulomb source + proton fit; four error sources</span>
+                  </div>
+                  <div class="route-arrow" aria-hidden="true">↓</div>
+                  <div class="route-node extension">
+                    <strong>Charge comparison</strong>
+                    <span>strict error separation; singlet qualification; conditional depth-to-potential bound</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="route-independent">
+            <div class="route-node entropy">
+              <strong>Independent weighted charge comparison</strong>
+              <span>actual radial waves; positive cutoff; weighted balance and asymptotic boundary</span>
+            </div>
+            <div class="route-node extension">
+              <strong>Independent singlet qualification</strong>
+              <span>limited neutron-proton data · force equality · borrowed range; used by charge comparison</span>
+            </div>
+            <div class="route-node mode">
+              <strong>Independent Coulomb threshold</strong>
+              <span>actual zero-momentum family · noncancelling intercept · nuclear partial-wave suppression</span>
+            </div>
+            <div class="route-node primary">
+              <strong>Conditional additional-shape assessment</strong>
+              <span>author expectation for exponential/Gaussian bracket; actual calibration still required</span>
+            </div>
+            <div class="route-node primary">
+              <strong>Complete scoped result</strong>
+              <span>twelve physical outputs, including nested weighted/readout results; two deferred extensions</span>
+            </div>
+          </div>
+          <figcaption id="route-caption">
+            Figure 1. The sixteen source-mapped routes. Exact identities precede
+            controlled reductions; empirical evidence enters only in the
+            extraction branches; the singlet qualification is reused by the
+            charge comparison without importing triplet extraction; the
+            threshold is independent of the fit and energy replacement; the
+            weighted comparison is independent of fitting and unweighted range
+            control; the additional-shape expectation does not enter the core
+            force comparison. The high-energy and deferred-extension limits remain part of the final
+            conjunction.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>Retained qualification</th></tr></thead>
+          <tbody>
+            <tr><td>Neutral radial comparison</td><td><span class="status paper-derivation">exact paper derivation</span></td><td>Does not itself justify the low-energy wave replacement.</td></tr>
+            <tr><td>Two-parameter neutral law</td><td><span class="status approximation">controlled approximation</span></td><td>Restricted to energy low relative to the force range.</td></tr>
+            <tr><td>Observable cross section</td><td><span class="status paper-derivation">separate calculation and interpretation</span></td><td>The phase law does not itself supply the observable, and the next term matters near the unitarity maximum.</td></tr>
+            <tr><td>Shape assessment</td><td><span class="status interpretation">calculation, interpretation, controlled accuracy</span></td><td>Curvature and cross-channel intrinsic-range arguments distinguish possibilities without selecting a shape from one channel.</td></tr>
+            <tr><td>Triplet extraction</td><td><span class="status principle">imported data and paper calculation</span></td><td>Bound-state-specific control is not borrowed from positive-energy accuracy.</td></tr>
+            <tr><td>Singlet range qualification</td><td><span class="status interpretation">imported limitation and interpretive borrowing</span></td><td>Limited neutron–proton data do not become a determined singlet range.</td></tr>
+            <tr><td>Coulomb comparison</td><td><span class="status paper-derivation">exact conditional source formula</span></td><td>Actual basis, derivative expansion, and integrated comparison; no range replacement.</td></tr>
+            <tr><td>Charged range law</td><td><span class="status approximation">controlled reduction</span></td><td>Finite-energy overlap error is explicit.</td></tr>
+            <tr><td>Coulomb removal</td><td><span class="status approximation">separate controlled approximation</span></td><td>A second same-potential error budget, not section VII's weighted integral.</td></tr>
+            <tr><td>Coulomb threshold</td><td><span class="status principle">physical and imported regularity inputs</span></td><td>Nuclear strength vanishes only under a noncancelling intercept condition.</td></tr>
+            <tr><td>Proton result</td><td><span class="status interpretation">imported empirical data and fit</span></td><td>Direction, square-well excess, and failed tensor explanation are retained without closing the discrepancy.</td></tr>
+            <tr><td>Weighted charge comparison</td><td><span class="status paper-derivation">exact conditional calculation</span></td><td>Positive cutoff, actual boundary limit, and weighted balance precede the empirical estimate.</td></tr>
+            <tr><td>Neutral-length estimate</td><td><span class="status approximation">controlled approximation</span></td><td>Cutoff, fit, wave, denominator margin, and truncation remainder are explicit.</td></tr>
+            <tr><td>Charge comparison</td><td><span class="status interpretation">error separation and conditional depth inference</span></td><td>Unequal potentials follow from normalized-scattering uniqueness; pointwise closeness additionally requires common range and shape.</td></tr>
+            <tr><td>Additional potential shapes</td><td><span class="status interpretation">author expectation and conditional calibration</span></td><td>The uncorrected bracket is not the corrected bracket or a computed exponential/Gaussian result.</td></tr>
+            <tr><td>Paper scope</td><td><span class="status deferred">deferred calculations</span></td><td>Tensor-force and deuteron photoeffect extensions are not completed.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="neutral-identity">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>Subtracting the radial equations gives an exact finite-range comparison identity</h2>
+        </div>
+
+        <p class="lead">
+          The neutral setup selects the neutron–proton triplet S wave in a
+          finite-range nuclear potential. Actual solutions are supplied at zero
+          and selected low energy, with comparison waves matching them outside
+          the force range. Equation (7) fixes the selected comparison wave by
+          dividing sin(<i>kr</i>+δ) by sin δ, and Lean checks that this really
+          gives value one at the origin. Its actual one-sided derivative is
+          proved to be the same <i>k</i> cot δ phase function used below.
+          The regular interior waves instead vanish at the origin. The common
+          radial dynamics have an integral formulation that permits finite
+          potential steps.
+        </p>
+
+        <div class="equation" id="eq-neutral-identity">
+          ψ(<i>r</i>) = sin(<i>kr</i>+δ)/sin δ,
+          &nbsp;&nbsp;ψ(0)=1,
+          &nbsp;&nbsp;<i>F</i>(<i>k</i>)=<i>k</i> cot δ,
+          <br>
+          <i>k</i> cot δ − <i>k</i><sub>0</sub> cot δ<sub>0</sub>
+          = (<i>k</i><sup>2</sup>−<i>k</i><sub>0</sub><sup>2</sup>)
+          ∫[ψ<sub>0</sub>(<i>r</i>)ψ(<i>r</i>)−<i>u</i><sub>0</sub>(<i>r</i>)<i>u</i>(<i>r</i>)]d<i>r</i>.
+          <span class="condition">equations (7) and (10): normalized comparison wave, explicit phase-function readout, and exact comparison-minus-exact overlap identity</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="equation" id="eq-radial-boundary-control">
+          u_i(r)=s_i*r+integral_0^r (r-t)*(V(t)-k_i^2)*u_i(t) dt, r&gt;=0.<br>
+          u_i(0)=0, psi_i(0)=1; radial derivatives are actual one-sided derivatives.<br>
+          W[f](R)=f_1(R)*f_0'(R)-f_0(R)*f_1'(R); B(R)=W[psi](R)-W[u](R).<br>
+          F_1-F_0=(k_1^2-k_0^2)*integral_0^R (psi_0*psi_1-u_0*u_1) dr-B(R).<br>
+          An integrable overlap and B(R)-&gt;0 give the exact infinite-radius comparison.<br>
+          Control: V=0, k_0^2=0, k_1^2=1, u_0=r, u_1=sin(r), psi_0=1, psi_1=cos(r).<br>
+          Both radial and finite Wronskian identities hold, but B(R)=R*cos(R) does not tend to zero.
+          <span class="condition">The free-wave control deliberately lacks exterior matching; it is not Bethe's selected scattering solution. Exact compact support is not imposed on every short-range potential.</span>
+        </div>
+
+        <p>
+          Specializing one solution to zero energy gives an exact relation for
+          the neutral phase function. Its range quantity is still
+          energy-dependent; no two-parameter approximation has yet been made.
+        </p>
+
+        <div class="equation" id="eq-zero-energy-relation">
+          <i>k</i><sub>0</sub> cot δ<sub>0</sub> = −α = −1/<i>a</i>,
+          <br>
+          ½ρ(0,<i>E</i>)
+          = ∫[ψ<sub>0</sub>(<i>r</i>)ψ(<i>r</i>)−<i>u</i><sub>0</sub>(<i>r</i>)<i>u</i>(<i>r</i>)]d<i>r</i>,
+          <br>
+          <i>k</i> cot δ = −α + ½<i>k</i><sup>2</sup>ρ(0,<i>E</i>).
+          <span class="condition">equations (11)-(13): Lean derives the final relation from the shared overlap integral and k<sub>0</sub><sup>2</sup>=0</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Exact neutral-comparison theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The radial setup, finite identities (6) and (8), convergent overlap, boundary limit, and exact range definitions derive the equations-(7)/(10)/(11)/(13)/(14) readout. The selected scalar readouts must represent those same phase differences and integrals. Equation (10) is a conclusion of this route, not an input named as its own calculation. Finite-radius integration identities retain their explicit analytic obligations.</p>
+          <span class="source-anchor"><code>equation_seven_normalizes_comparison_wave_at_origin</code> · <code>equation_seven_retains_k_cotangent_phase_function</code> · <code>equations_ten_eleven_and_thirteen_yield_zero_energy_relation</code> · <code>radial_comparison_and_formula_readout_yield_exact_neutral_identity</code> · <code>radial_comparison_yields_exact_neutral_identity</code> · Physical Review pp. 38–40, equations (6)–(14)</span>
+        </div>
+      </section>
+
+      <section id="effective-range-law">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>The effective-range law requires a controlled zero-energy interior replacement</h2>
+        </div>
+
+        <p class="lead">
+          At energy low relative to the nuclear-force range, the finite-energy
+          interior wave may be replaced by its zero-energy counterpart under an
+          explicit integral error bound. Equation (14)'s exact square-integral
+          definition of <i>r</i><sub>0</sub> is separate from replacing
+          ρ(0,<i>E</i>) by that constant. The physical phase function and the
+          two-parameter prediction remain different quantities.
+        </p>
+
+        <div class="equation" id="eq-effective-range-law">
+          F(k)=k*cot(delta)=-alpha+k^2*rho(0,E)/2.<br>
+          F_ERE(k)=-alpha+k^2*r0/2.<br>
+          F(k)-F_ERE(k)=k^2*(rho(0,E)/2-r0/2).<br>
+          |F(k)-F_ERE(k)|&lt;=k^2*epsilon, with epsilon&gt;=0.<br>
+          At k!=0, exact phase agreement is equivalent to rho(0,E)=r0.
+          <span class="condition">Equations (12)-(16): an explicit sufficient error budget, not a numerical bound supplied by the paper or an exact all-energy phase law.</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>
+          The paper-local route calculation first produces the controlled
+          interior replacement integral bound. Lean derives the range error
+          and its phase error from that bound and the exact comparison; no
+          additional implication is assumed to supply the desired phase law.
+          A separate identification bridge says that this
+          phase-function relation is the effective-range law in the selected
+          nuclear regime. The formal result retains the inhabited setup,
+          controlled replacement, law, and identification output, but not the
+          implication-valued route calculation or identification bridge.
+          Source-sensitive adapters keep those raw contracts explicit instead
+          of storing them inside the terminal result.
+        </p>
+
+        <div class="theorem-box primary-theorem">
+          <div class="theorem-title"><span>Controlled effective-range theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            Exact comparison, low-energy validity, controlled zero-energy
+            replacement integral control, and the identification
+            bridge establish the two-parameter neutral law without converting
+            the replacement into an exact identity.
+          </p>
+          <span class="source-anchor"><code>controlled_zero_energy_replacement_yields_effective_range_law</code> · Physical Review pp. 39–40, equations (14)–(16)</span>
+        </div>
+
+        <div class="equation" id="eq-interior-integral-control">
+          J(r)=psi_0(r)*(psi_k(r)-psi_0(r))-u_0(r)*(u_k(r)-u_0(r)).<br>
+          rho(0,E)/2-r0/2=integral_0^infinity J(r) dr.<br>
+          J is integrable, epsilon&gt;=0, and integral_0^infinity |J(r)| dr&lt;=epsilon.<br>
+          Therefore |rho(0,E)/2-r0/2|&lt;=epsilon and |F(k)-F_ERE(k)|&lt;=k^2*epsilon.
+          <span class="condition">A sufficient quantitative reconstruction of (14); cancellation may allow weaker controls, but smallness is not an arbitrary predicate or an assigned integral value.</span>
+        </div>
+
+        <div class="equation" id="eq-quartic-rate-control">
+          One R&gt;0 and C&gt;=0 work for every 0&lt;k&lt;R:<br>
+          |rho(0,E)/2-r0/2|&lt;=C*k^2 implies |F(k)-F_ERE(k)|&lt;=C*k^4.<br>
+          Control: rho(k)=2+2*k is continuous, rho(0)=2, and F(k)=-1+k^2+k^3.<br>
+          Its phase error k^3 has no uniform C*k^4 bound near k=0.<br>
+          A nonzero quartic remainder, F(k)=-1+k^2+k^4, can satisfy the controlled approximation without exact equality.
+          <span class="condition">These rate controls are not asserted to arise from a fixed nuclear potential. Continuity alone is weaker than the required uniform quadratic range estimate.</span>
+        </div>
+
+        <div class="equation" id="eq-independent-elastic-control">
+          Independent client: F(k)=-3+2*k^2+2*k^4, rho(k)=4+4*k^2, F_ERE(k)=-3+2*k^2.<br>
+          S(k)=(F(k)+i*k)/(F(k)-i*k) has |S(k)|^2=1 for k&gt;0.<br>
+          At k=1/2 the actual phase residual is 1/8, not zero.<br>
+          The shared approximation rule combines a 1/16 readout error with the 1/8 phase budget to give 3/16.
+          <span class="condition">An independently constructed elastic unitary amplitude, not a proved fixed-potential inverse-scattering realization or empirical error estimate.</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>One radial family, actual limiting coefficients</span><span class="status deduction">shared result</span></div>
+          <p>The uniform radial extension fixes one potential and one zero-energy actual/comparison pair across momenta. Finite Wronskian identities, actual boundary limits, the zero-overlap integral, and a uniform interior L1 error bound derive the shared expansion. The theorem does not take its desired phase bound or coefficient limits as premises.</p>
+          <span class="source-anchor"><code>RadialComparison.Family.uniform_radial_inputs_realize_shared_effective_range_expansion</code> · equations (12)-(16), with explicit sufficient analytic error inputs</span>
+        </div>
+
+        <div class="equation" id="eq-shared-effective-range-expansion">
+          F_ERE(k)=-alpha+(r0/2)*k^2; F(k)=k*cot(delta(k)).<br>
+          Uniform contract: R&gt;0, C&gt;=0, and |F(k)-F_ERE(k)|&lt;=C*k^4 for every 0&lt;k&lt;R.<br>
+          lim_(k-&gt;0+) F(k)=-alpha; lim_(k-&gt;0+) (F(k)+alpha)/k^2=r0/2.<br>
+          Any second controlled expansion of this same F has the same alpha and r0.
+          <span class="condition">The same potential V and zero-energy reference are used at every momentum; the L1 control is an explicit sufficient input.</span>
+        </div>
+
+        <p>Blatt-Jackson reaches this same error/limit contract by a different stationary-functional argument. Uniqueness applies to the coefficients of one phase function, not to the full phase function or a potential. Positive-momentum control supplies no bound-state continuation. The independent shared-API consumer makes the distinction observable:</p>
+
+        <div class="equation" id="eq-shared-independent-scattering">
+          Separate consumer: F(k)=-7+3*k^2+5*k^4; G(k)=F(k)+2*k^4.<br>
+          Both have alpha=7 and r0=6, but f_F(1/2)!=f_G(1/2), where f_H(k)=1/(H(k)-i*k).<br>
+          At k=1/2: F(k)-F_ERE(k)=5/16; for k&gt;0, |f_F(k)-f_ERE(k)|&lt;=5*k^2.<br>
+          Resonant control: H(k)=k^4 versus H0(k)=0; at k=1/2 their phase error is 1/16.<br>
+          The squared amplitude error is 4/65, so the amplitude error exceeds 1/16.
+          <span class="condition">Dimensionless on-shell diagnostics, not fixed-potential reconstructions or measured error estimates. No general fourth-order amplitude bound is ruled out.</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Source-sensitive comparison derivation</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The raw radial-comparison setup, exact comparison calculation,
+            finite-radius analytic inputs and boundary limit,
+            controlled interior replacement, identification bridge, and
+            higher-order assessments realize the typed
+            <code>comparisonIdentityAndInteriorReplacement</code> source. The
+            resulting shared reduction therefore records Bethe's derivation,
+            not merely an effective-range output with matching values.
+          </p>
+          <span class="source-anchor"><code>bethe_source_inputs_make_shared_reduction_applicable</code> · <code>bethe_source_inputs_realize_source_effective_range_derivational_reduction</code> · Physical Review pp. 39–43, equations (10)–(16)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Controlled-phase structural explanation</span><span class="status deduction">source retained</span></div>
+          <p>
+            The raw comparison setup and calculation, controlled interior
+            replacement, identification bridge, and higher-order assessment
+            explain the selected controlled phase behavior without consuming
+            an established shared endpoint or derivational-reduction wrapper.
+            The typed comparison-and-replacement source first reconstructs
+            that raw route, then yields the stricter source-sensitive
+            explanation. Matching low-energy output does not erase Bethe's
+            derivational provenance.
+          </p>
+          <span class="source-anchor"><code>bethe_source_inputs_realize_structural_effective_range_reduction_explanation</code> · <code>bethe_source_derivation_makes_shared_reduction_applicable</code> · <code>bethe_source_inputs_realize_source_structural_effective_range_reduction_explanation</code> · Physical Review pp. 39–43, equations (10)–(16)</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>Shared low-energy reduction</h3>
+          <p>
+            <code>toLowEnergyEffectiveRangeContext</code> retains the S-wave,
+            short-range, low-energy, controlled-reference, two-parameter-law,
+            higher-order-correction, and unresolved-shape semantics. Separate
+            adapter reconstruction keeps Bethe's radial-wave facts local while
+            replaying the retained replacement, reduction, and higher-order
+            contracts from the shared setup and law. The paper-local grounding
+            setup supplies only exact selection, the S-wave and finite-range
+            conditions, and the selected low-energy condition. Grounding uses
+            none of the controlled-reference or law outputs before
+            <code>grounded_bethe_reduction_transfers_every_shared_claim</code>
+            transfers every shared claim.
+          </p>
+        </div>
+      </section>
+
+      <section id="cross-section">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>The phase law reaches the observable cross section through a separate unitarity-scoped calculation</h2>
+        </div>
+
+        <p class="lead">
+          Bethe inserts the established neutral phase function into the S-wave
+          cross-section formula. The formalization keeps this as a separate
+          calculation rather than treating the word “phase” as already denoting
+          an observable. <code>NeutralWaveNumberAndPhaseShiftReadoutAt</code>
+          identifies the selected <code>k² = k · k</code>, requires nonzero
+          <code>sin δ</code>, and identifies the phase function with the
+          same-energy <code>k cot δ</code>. From that physical readout and
+          <code>EquationSeventeenCrossSectionFormulaAt</code>, Lean derives
+          <code>EquationSeventeenSineSquaredCrossSectionFormulaAt</code>:
+          both printed <code>4π sin²(δ) / k²</code> and
+          <code>4π / (k² + (k cot δ)²)</code> forms hold at the actual
+          cross-section energy. The selected classical-energy point retains
+          the S-wave unitarity bound and its maximum exactly when the physical
+          phase shift satisfies <code>cos δ = 0</code>.
+        </p>
+
+        <div class="equation" id="eq-neutral-cross-section">
+          established neutral phase law + S-wave cross-section calculation
+          <br>⟹ σ = 4π sin²(δ) / k² = 4π / (k² + (k cot δ)²);
+          <br>σ satisfies its unitarity bound;
+          σ is maximal ⟺ cos δ = 0.
+          <span class="condition">the observable calculation is distinct from the low-energy phase-law reduction</span>
+          <span class="eqno">(3a)</span>
+        </div>
+
+        <p>
+          Near that maximum, the low-order cross-section expansion cannot be
+          used without qualification. Bethe explicitly notes that the next
+          term is required to keep the result below the permitted maximum.
+          <code>NeutralCrossSectionTruncationInterpretation</code> preserves
+          that warning independently of the calculation contract.
+          <code>named_neutral_cross_section_does_not_supply_equation_seventeen_formula</code>
+          separately blocks a name-only cross-section calculation from
+          supplying the displayed value relation.
+        </p>
+
+        <div class="theorem-box primary-theorem">
+          <div class="theorem-title"><span>Unitarity-scoped cross-section theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The selected phase-law premise, same-energy physical wave/phase readout, cross-section calculation, and truncation interpretation establish both printed observable formulas, the phase-shift characterization of the bound's maximum, and the near-maximum warning together.</p>
+          <span class="source-anchor"><code>effective_range_phase_law_yields_unitarity_scoped_cross_section</code> · <code>established_neutral_cross_section_retains_both_equation_seventeen_forms</code> · <code>established_neutral_cross_section_characterizes_physical_phase_shift_maximum</code> · <code>established_neutral_cross_section_assessment_exposes_complete_route</code> · Physical Review p. 40, equations (17)–(18)</span>
+        </div>
+      </section>
+
+      <section id="accuracy-shape">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>A small higher-order correction supports accuracy but not reconstruction of the force shape</h2>
+        </div>
+
+        <p class="lead">
+          The higher-order calculation expands the exact and comparison waves,
+          evaluates the first shape-dependent correction, finds its coefficient
+          small, and judges the two-parameter approximation accurate in the
+          selected energy range.
+        </p>
+
+        <div class="equation" id="eq-shape-correction">
+          F<sub>0</sub>(k)
+          = −1/a + ½ r<sub>e</sub>k²
+          + small higher-order shape correction.
+          <span class="condition">the Lean semantics records the calculated expansion and small coefficient, not an invented numerical coefficient</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>
+          The interpretation distinguishes sensitivity from determination.
+          Upward curvature of the phase function would indicate a concentrated
+          potential; downward curvature would indicate a long-tailed one.
+          Bethe's selected neutron–proton phase data do not make either
+          deviation significant, so they do not resolve the detailed potential
+          shape.
+        </p>
+
+        <p>
+          The same route retains a second, cross-channel distinction. A square
+          well would require different intrinsic ranges for triplet and singlet
+          scattering, whereas a long-tailed potential can accommodate their
+          different effective ranges with a common intrinsic range. This favors
+          a mode of explanation but does not let either channel’s energy
+          dependence select the potential shape by itself.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Accuracy-without-shape theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The correction calculation, curvature diagnostic, and shape interpretation establish the expansion, small coefficient, accurate approximation, potential-tail discriminating power in principle, absent significant deviation, and failure of present shape determination.</p>
+          <span class="source-anchor"><code>small_shape_correction_supports_accuracy_not_shape_determination</code> · Physical Review pp. 42–44, equations (29)–(36)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Sign-sensitive but unresolved curvature theorem</span><span class="status interpretation">Lean checked</span></div>
+          <p>The completed accuracy scope retains both directional diagnostics and the absence of a significant measured deviation. It therefore does not promote in-principle tail sensitivity into an observed potential-tail classification.</p>
+          <span class="source-anchor"><code>accuracy_scope_retains_sign_sensitive_but_unresolved_curvature</code> · Physical Review p. 43</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Cross-channel intrinsic-range theorem</span><span class="status interpretation">Lean checked</span></div>
+          <p>The completed scope preserves the square-well mismatch, long-tail compatibility, and the failure of single-channel energy dependence to determine the interaction shape.</p>
+          <span class="source-anchor"><code>accuracy_scope_retains_cross_channel_intrinsic_range_distinctions</code> · Physical Review pp. 41–44</span>
+        </div>
+      </section>
+
+      <section id="triplet-extraction">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>Deuteron binding and scattering data extract the triplet effective range</h2>
+        </div>
+
+        <p class="lead">
+          The evidence setup supplies a deuteron bound state in the triplet
+          channel, explicitly retains the deferred tensor-force scope, and
+          supplies its measured binding datum and measured low-energy
+          scattering input. Combined with the established order-<em>k</em><sup>2</sup>
+          neutral law, before the later shape analysis, an
+          explicit bound-energy comparison calculation and a separate explicit
+          parameter-extraction calculation produce the named, qualified
+          reported triplet effective range. The completed result stores the
+          controlled relation, extraction, and qualification outputs; another
+          theorem reconstructs the
+          paired calculation route. The relation control is indexed at the deuteron
+          energy and is not inferred from accuracy of the scattering law at a
+          selected positive energy. Its calculated companion is no longer a
+          label: <code>BoundStateRadialComparisonAt</code> retains the negative
+          wave-number square, zero-energy phase readout, and exact comparison
+          identity. The actual origin derivative of the normalized decaying
+          comparison derives <code>tripletBoundStateRelationCalculatedAt</code>,
+          rather than assuming equation (19) as the calculation's output.
+        </p>
+
+        <div class="equation" id="eq-bound-radial-comparison">
+          psi_g(r)=exp(-gamma*r), gamma&gt;0; psi_g(0)=1 and psi_g'(0)=-gamma.
+          <br>k_bound^2=-gamma^2, k_zero^2=0, K_zero=-alpha.
+          <br>psi_g'(0)-K_zero=(k_bound^2-k_zero^2)*rho/2.
+          <br>Therefore alpha=gamma-gamma^2*rho/2.
+          <span class="condition">The exact overlap identity is an explicit input; the comparison is not the regular interior wave u with u(0)=0.</span>
+          <span class="eqno">(5a)</span>
+        </div>
+
+        <p><code>bound_comparison_retains_normalization_and_actual_origin_derivative</code>
+          differentiates the comparison function itself.
+          <code>bound_comparison_identity_derives_equation_nineteen</code> then
+          executes the bound-energy substitution. Positive gamma also gives
+          an actual nonvacuous decaying comparison mode; it does not prove
+          a full radial matching or tensor-force calculation.</p>
+
+        <div class="equation" id="eq-triplet-extraction">
+          alpha = gamma - (1/2) gamma<sup>2</sup> rho(0,-epsilon)
+          <br>+ explicit range-replacement hypothesis
+          <br>+ {deuteron binding datum, low-energy triplet scattering datum}
+          <br>⟹ controlled effective-range form and qualified estimate of r<sub>e,t</sub>.
+          <span class="condition">equation (19)'s first equality is explicit; its range replacement, shape-correction scope, deferred tensor force, and abstract reported value remain separate</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="equation" id="eq-bound-range-replacement-residual">
+          delta=gamma-alpha-r0*gamma^2/2=gamma^2*(rho-r0)/2.
+          <br>The exact comparison does not set rho=r0.
+          <span class="condition">Positive-energy scattering accuracy does not itself control this bound-energy range replacement.</span>
+          <span class="eqno">(5b)</span>
+        </div>
+
+        <p><code>equation_nineteen_exposes_the_range_replacement_residual</code>
+          keeps the error from replacing the bound-energy range by r0.
+          <code>triplet_extraction_retains_actual_bound_state_asymptotics</code>
+          retains the decaying comparison in the qualified extraction result.</p>
+
+        <div class="theorem-box primary-theorem">
+          <div class="theorem-title"><span>Triplet bound-state extraction theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The data setup, order-<em>k</em><sup>2</sup> law, paired relation/extraction contracts, and bound-energy-specific control yield the qualified triplet-range estimate. <code>equation_nineteen_range_replacement_yields_effective_range_form</code> reaches the second equation-(19) form only after an explicit replacement hypothesis. The established result retains the terminal outputs; a checked theorem reconstructs the contracts for shared replay.</p>
+          <span class="source-anchor"><code>equation_nineteen_range_replacement_yields_effective_range_form</code> · <code>deuteron_and_scattering_data_extract_triplet_effective_range</code> · <code>established_triplet_extraction_exposes_complete_route</code> · Physical Review pp. 40–41, equations (19)–(27)</span>
+        </div>
+
+        <p><code>established_triplet_extraction_retains_bound_state_relation_control</code> directly exposes the distinct control proposition used by the shared adapter, while the adapter reconstructs the parent two-parameter law and replays the recovered contracts from the shared bound state, uncoupled S-wave scope, relation, control, and data.</p>
+
+        <p>The shared endpoint also preserves derivational provenance. <code>bethe_bound_state_source_inputs_make_shared_extraction_applicable</code> constructs the route from the raw comparison identity, controlled interior replacement, deuteron setup, equation-(19) relation calculation, and empirical extraction. <code>bethe_bound_state_source_inputs_realize_source_structural_extraction_explanation</code> records that exact route with a Bethe-specific typed token; it does not identify the derivation with Blatt and Jackson's scattering-matrix continuation merely because both support a qualified triplet-range estimate.</p>
+
+        <p>
+          The singlet statement is deliberately not folded into this theorem.
+          Existing neutron–proton singlet data do not determine the range
+          accurately; a separate bridge retains both approximate equality
+          with the proton–proton singlet force and the distinct borrowing of
+          the proton–proton effective range. This qualification is
+          later consumed by the charge comparison without making the deuteron
+          extraction one of its premises.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Independent singlet-range qualification</span><span class="status deduction">Lean checked</span></div>
+          <p>The imported singlet-data limitation and the separate borrowing bridge establish the qualified singlet-range assessment without upgrading it to a measured range. <code>singlet_range_assessment_retains_force_equality_and_borrowed_range</code> exposes the two retained assumptions separately.</p>
+          <span class="source-anchor"><code>limited_neutron_proton_singlet_data_retain_borrowed_range_assumption</code> · <code>singlet_range_assessment_retains_force_equality_and_borrowed_range</code> · Physical Review p. 41</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>Shared bound-state extraction</h3>
+          <p>
+            The paper also realizes a shared effective-range bound-state model:
+            one binding datum and one scattering datum form an aggregate
+            evidence package that feeds the selected two-parameter law and
+            extracts a qualified range estimate. Its theory/model/world
+            grounding requires the established shared parent two-parameter law,
+            selected deuteron, deferred tensor-force scope, and measured inputs,
+            but neither the bound-state relation calculation nor the extracted
+            and qualified estimate. It remains
+            separate from the paper-local singlet assessment.
+          </p>
+        </div>
+      </section>
+
+      <section id="coulomb-theory">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>Coulomb comparison, two range approximations, and threshold suppression are distinct arguments</h2>
+        </div>
+
+        <p class="lead">
+          The proton-proton singlet setup uses reduced mass M/2, giving the Bohr
+          radius D=2 hbar<sup>2</sup>/(M e<sup>2</sup>), and eta=1/(kD).
+          The positive scattering point is distinct from the zero-energy reference.
+          Integral radial equations on strictly positive intervals admit finite
+          nuclear-potential steps without treating the Coulomb origin as regular.
+        </p>
+
+        <h3>Actual Coulomb waves and their relative phase</h3>
+        <div class="equation" id="eq-coulomb-basis">
+          phi = C<sub>0</sub>(G + F cot delta),
+          &nbsp; C<sub>0</sub><sup>2</sup> =
+          2 pi eta / [exp(2 pi eta) - 1].
+          <span class="condition">normalized regular/irregular pure-Coulomb basis; original equations (42)-(43)</span>
+        </div>
+        <p>
+          The source basis has actual radial equations, origin limits, and
+          sine/cosine asymptotes with one common reference phase. Its combination
+          derives phi's unit origin limit and the relative nuclear phase in both
+          comparison and exterior-matched physical waves. The common phase offset
+          is a basis input; the Gamma-function convention printed in (40) is not
+          silently replaced or independently derived.
+        </p>
+
+        <div class="equation" id="eq-coulomb-source-function">
+          g(eta) = -2 log eta +
+          2 eta<sup>2</sup> &sum;<sub>nu=1</sub><sup>infinity</sup>
+          1/[nu(nu<sup>2</sup>+eta<sup>2</sup>)],<br>
+          f = g + 2 pi cot delta/[exp(2 pi eta)-1],<br>
+          f/D = g/D + C<sub>0</sub><sup>2</sup> k cot delta.
+          <span class="condition">the source series converges; f is dimensionless, f/D is not k cot delta</span>
+        </div>
+        <p>
+          Each comparison derivative contains
+          (2/D)[log(2r/D)+Euler's constant]. It diverges as r approaches zero.
+          The finite derivative difference is obtained by cancelling this common
+          logarithm at the same positive radius before taking the limit.
+          Finite-radius integration and its boundary limits remain explicit
+          analytical inputs, not an assumption of the final phase law.
+        </p>
+        <div class="equation" id="eq-coulomb-origin-log">
+          phi'<sub>E</sub>(r) = (2/D)[log(2r/D)+Euler's constant] + f(E)/D + o(1).<br>
+          phi'<sub>E</sub>(r)-phi'<sub>0</sub>(r) &rarr; [f(E)-f<sub>0</sub>]/D.<br>
+          Each derivative diverges; only the same-radius difference has a finite limit.
+          <span class="condition">f<sub>0</sub> is the zero-energy intercept, not the finite-momentum formula evaluated at k=0.</span>
+        </div>
+
+        <div class="equation" id="eq-coulomb-identity">
+          lim<sub>r &rarr; 0+</sub>[phi'<sub>E</sub>(r)-phi'<sub>0</sub>(r)]
+          = k<sup>2</sup> &int;<sub>0</sub><sup>infinity</sup>
+          [phi<sub>0</sub> phi<sub>E</sub>-w<sub>0</sub> w<sub>E</sub>] dr,<br>
+          f = D[-alpha' + k<sup>2</sup> rho(0,E)/2].
+          <span class="condition">exact charged comparison and dimensionless source formula, before range replacement</span>
+          <span class="eqno">(6)</span>
+        </div>
+        <div class="theorem-box primary-theorem">
+          <div class="theorem-title"><span>Exact charged source formula</span><span class="status deduction">Lean checked</span></div>
+          <p>The actual basis, common-log expansion, integrated derivative comparison, and scalar representations establish the exact source function. This route does not use either range approximation.</p>
+          <span class="source-anchor"><code>the_coulomb_source_formula_is_established_before_range_replacement</code> · <code>the_actual_coulomb_basis_identifies_the_relative_nuclear_phase</code> · Physical Review pp. 43-45, equations (37)-(51)</span>
+        </div>
+
+        <h3>Two independent overlap errors</h3>
+        <p>
+          Replacing the energy-dependent charged overlap by its charged zero-energy
+          value needs an L1 error control epsilon<sub>E</sub>.
+          Removing Coulomb distortion from the zero-energy waves while keeping the
+          same nuclear potential needs another control epsilon<sub>N</sub>.
+          These sufficient quantitative reconstructions are explicit inputs;
+          the paper does not supply the selected numerical tolerances.
+        </p>
+        <div class="equation" id="eq-coulomb-law">
+          |f/D - [-alpha' + k<sup>2</sup> r<sub>C</sub>/2]|
+          &le; k<sup>2</sup> epsilon<sub>E</sub>,<br>
+          |r<sub>C</sub>/2-r<sub>N</sub>/2| &le; epsilon<sub>N</sub>,<br>
+          |f/D - [-alpha' + k<sup>2</sup> r<sub>N</sub>/2]|
+          &le; k<sup>2</sup>(epsilon<sub>E</sub>+epsilon<sub>N</sub>).
+          <span class="condition">the dimensionless f error has an additional factor D; no exact replacement is inferred</span>
+          <span class="eqno">(7)</span>
+        </div>
+        <p>These unweighted overlap bounds do not supply section VII's
+          logarithmically weighted charge-comparison integrals.</p>
+        <div class="theorem-box primary-theorem">
+          <div class="theorem-title"><span>Charged range and separate neutralization</span><span class="status approximation">Controlled approximation</span></div>
+          <p>The energy-replacement theorem derives the first phase error. The neutralization route requires its own same-potential calculation before combining the two budgets.</p>
+          <span class="source-anchor"><code>coulomb_comparison_yields_modified_effective_range_law</code> · <code>the_neutralized_range_requires_its_own_coulomb_removal_calculation</code> · Physical Review p. 45, equation (52)</span>
+        </div>
+
+        <h3>Threshold suppression needs noncancellation</h3>
+        <p>
+          The independent threshold route keeps k=1/(D eta) and actual scattering
+          realizations for one nuclear potential. It assumes a finite limit f<sub>0</sub>,
+          the imported special-function limit g &rarr; 2 Euler's constant, and
+          f<sub>0</sub> different from that limit. Their gap bounds the isolated
+          nuclear partial-wave strength while C<sub>0</sub><sup>2</sup> tends to zero.
+          Neither a finite-energy fit nor the range replacement is a predecessor.
+        </p>
+        <div class="equation" id="eq-coulomb-threshold">
+          k cot delta = (f-g)/(D C<sub>0</sub><sup>2</sup>),<br>
+          |f<sub>N</sub>|<sup>2</sup> =
+          1/[k<sup>2</sup>+(k cot delta)<sup>2</sup>]
+          = sin<sup>2</sup> delta/k<sup>2</sup> &rarr; 0.
+          <span class="condition">conditional nuclear partial-wave conclusion, not a vanishing total charged cross section</span>
+        </div>
+        <p>
+          A separate resonant phase family has delta=pi/2, zero f-g, and increasing
+          nuclear strength despite vanishing penetration. It is a diagnostic
+          on-shell family, not a claimed realization by a fixed nuclear potential.
+          Thus barrier suppression alone cannot replace the threshold regularity.
+        </p>
+        <span class="source-anchor"><code>the_nonresonant_threshold_route_suppresses_only_the_nuclear_partial_wave</code> · <code>an_exponentially_small_penetration_factor_does_not_by_itself_suppress_nuclear_scattering</code> · Physical Review p. 45, equation (51a)</span>
+
+        <h3>Independent public-library use</h3>
+        <p>
+          The nuclear consumer reconstructs the conversion scale D C<sub>0</sub><sup>2</sup>
+          without importing this paper. The public elastic-scattering API gives
+          unitary nuclear amplitudes and an error bound
+          epsilon/(D C<sub>0</sub><sup>2</sup> k<sup>2</sup>).
+          A checked example has plotted-function difference at most 1/4 but squared
+          amplitude distance 8. This tests observable error transfer, not a nuclear
+          potential reconstruction or the total charged cross section.
+        </p>
+        <div class="equation" id="eq-coulomb-amplitude-transfer">
+          K=(f-g)/(D C<sub>0</sub><sup>2</sup>), a<sub>N</sub>(f)=1/(K-i k).<br>
+          |delta f| &le; epsilon implies |delta a<sub>N</sub>| &le; epsilon/(D C<sub>0</sub><sup>2</sup> k<sup>2</sup>).<br>
+          At D=1, k=1/4, K<sub>1</sub>=0, K<sub>2</sub>=1/4:
+          |delta f| &le; 1/4 but |delta a<sub>N</sub>|<sup>2</sup>=8.
+          <span class="condition">The shared g cancels; these unitary on-shell data do not reconstruct a nuclear potential.</span>
+        </div>
+      </section>
+
+      <section id="proton-data">
+        <div class="section-head">
+          <span class="section-number">08</span>
+          <h2>Finite proton data support a calibrated range estimate, not an exact continuum law</h2>
+        </div>
+
+        <p class="lead">
+          The plotted quantity is the dimensionless function f in equation (51),
+          computed from each measured nuclear phase shift. The fit uses laboratory
+          energy, not relative kinetic energy. The finite selected data do not
+          establish a continuum error bound or an exact potential range.
+        </p>
+
+        <div class="equation" id="eq-proton-fit">
+          E_lab=2*hbar^2*k^2/M, D=2*hbar^2/(M*e^2), eta=1/(k*D).<br>
+          f_j=g(eta_j)+2*pi*cot(delta_j)/(exp(2*pi*eta_j)-1).<br>
+          L(E_lab)=A+B*E_lab; alpha_hat=-A/D; r_hat=4*hbar^2*B/(D*M).<br>
+          L(E_lab)=D*(-alpha_hat+k^2*r_hat/2).<br>
+          E_lab&gt;0, k&gt;0, D&gt;0, sin(delta_j)!=0; f_j is dimensionless.
+          <span class="condition">The source energy convention supplies the factor four in the slope-to-range conversion.</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>
+          Two distinct calibration energies constrain the affine model. A
+          disjoint, nonempty finite validation sample tests the same line.
+          Bethe draws it using selected Ragan-Kanne-Taschek and Blair et al.
+          points and checks Herb et al. against it. He separately discusses
+          the off-line Hafstad-Heydenburg-Tuve measurements; the selected-sample
+          claim is not universal agreement of all historical measurements.
+        </p>
+        <div class="equation" id="eq-proton-finite-samples">
+          S_cal and S_val are finite; S_val is nonempty; S_cal intersect S_val is empty.<br>
+          Two points in S_cal have different laboratory energies.<br>
+          |f_j-L(E_j)|&lt;=epsilon_j, epsilon_j&gt;0, for j in S_cal union S_val.<br>
+          Therefore |f_j-D*(-alpha_hat+k_j^2*r_hat/2)|&lt;=epsilon_j on those same samples.
+          <span class="condition">Calibration and validation are distinct data selections, not a claim of statistical independence.</span>
+        </div>
+        <p>
+          The source reports slope 0.942/MeV with accuracy five percent or better,
+          and range (2.71 +/- 0.13) times 10^-13 cm. The fit errors, slope accuracy,
+          and rounding allowance are explicit inputs, not newly certified
+          experimental uncertainties. Lean derives the calibrated residual and
+          propagation of these bounds; it does not identify the estimate with
+          the exact integral-defined range or recompute the historical measurements.
+        </p>
+        <div class="equation" id="eq-proton-range-uncertainty">
+          C_fit=4*hbar^2/(D*M)&gt;0; r_hat=C_fit*B; delta_r=C_fit*delta_B.<br>
+          0&lt;delta_B&lt;=B/20 implies 0&lt;delta_r&lt;=r_hat/20.<br>
+          |B_star-B|&lt;=delta_B and |r_report-r_hat|&lt;=epsilon_round imply<br>
+          |C_fit*B_star-r_report|&lt;=delta_r+epsilon_round.
+          <span class="condition">A candidate slope and reporting error do not assert an exact physical range.</span>
+        </div>
+        <span class="source-anchor"><code>calibrated_finite_samples_give_range_estimates_and_actual_phase_residuals</code> · <code>established_proton_result_propagates_slope_and_rounding_uncertainties</code> · Physical Review pp. 39, 45-46, equations (4), (51), (53)</span>
+
+        <h3>Two different higher-energy outcomes</h3>
+        <p>
+          Wilson's comparison is within its reported error; Dearnley's selected
+          point lies above the line beyond its error. Both lie above the selected
+          low-energy samples, but they are distinct experiments. Dearnley's
+          positive departure exceeds the positive square-well expectation.
+          The potential-direction interpretation, exclusion of the proposed
+          P-wave tensor explanation, and unresolved explanation remain separate
+          physical inputs. The code does not infer a nuclear potential shape
+          from a residual sign or certify the source's approximate fourfold ratio.
+        </p>
+        <div class="equation" id="eq-proton-high-energy">
+          R_j=f_j-L(E_j).<br>
+          |R_W|&lt;=epsilon_W; epsilon_D&lt;R_D; 0&lt;R_square&lt;R_D.<br>
+          E_W and E_D exceed every selected low-energy sample energy.<br>
+          W and D are distinct experiments; the D discrepancy remains unexplained.
+        </div>
+        <span class="source-anchor"><code>established_proton_result_distinguishes_the_two_high_energy_measurements</code> · <code>established_proton_result_retains_detailed_high_energy_diagnostics</code> · Physical Review pp. 46-47, Figure 4</span>
+
+        <h3>What the counterexamples actually test</h3>
+        <p>
+          The constructed phase families are on-shell diagnostics, not fixed-potential
+          realizations or historical measurements. At positive energy the actual
+          Coulomb formula reproduces each chosen curve, with nonzero phase sine
+          and a unitary relative S matrix. The continuous control window is
+          0&lt;E&lt;=1; no zero-energy threshold value is substituted into the singular
+          source formula.
+        </p>
+        <div class="equation" id="eq-proton-curve-controls">
+          L(E)=2+E; f_plus(E)=L(E)+E^2/10; f_minus(E)=L(E)-E^2/10.<br>
+          For 0&lt;E&lt;=1, |f_plus-L| and |f_minus-L| are at most 1/10.<br>
+          Actual second derivatives: f_plus''=1/5 and f_minus''=-1/5.<br>
+          f_plus(4)-L(4)=8/5&gt;1/10.<br>
+          P(E)=(E-1/4)^2*(E-1/2)^2*(E-1)^2; f_sample(E)=L(E)+1024*P(E).<br>
+          f_sample=L at calibration energies 1/4 and 1 and validation energy 1/2,<br>
+          but f_sample(3/4)-L(3/4)=1.<br>
+          At M=2, hbar=1, e^2=1, B=1: the laboratory range is 2, not the relative-energy value 1.
+          <span class="condition">Actual phase/source-function controls replace independently assigned curvature and low/high-energy residual flags.</span>
+        </div>
+        <span class="source-anchor"><code>finite_fitting_and_validation_do_not_control_an_unsampled_low_energy</code> · <code>low_energy_fit_tolerance_does_not_select_the_actual_curvature_sign</code> · <code>a_controlled_low_energy_line_does_not_supply_higher_energy_agreement</code> · <code>the_measured_laboratory_slope_does_not_have_the_relative_energy_range</code></span>
+        <p>The charge readout uses this fitted intercept but requires a separate
+          bound on its difference from the true zero-energy intercept.</p>
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Proton empirical theorem</span><span class="status open">finite-data result, explanation open</span></div>
+          <p>The result retains the Coulomb theory, finite empirical setup, derived range-fit residuals, qualified reported estimate, and both high-energy outcomes. The source map's theory predecessor is not silently promoted to an exact fit at unmeasured energies.</p>
+          <span class="source-anchor"><code>proton_data_support_low_energy_line_but_leave_high_energy_discrepancy</code> · Physical Review pp. 46-47</span>
+        </div>
+      </section>
+
+      <section id="charge-comparison">
+        <div class="section-head">
+          <span class="section-number">09</span>
+          <h2>Weighted comparison, controlled readout, and force interpretation are separate deductions</h2>
+        </div>
+
+        <p class="lead">
+          The comparison asks what neutral scattering would result if the
+          proton-proton singlet nuclear potential were left unchanged while
+          Coulomb repulsion were removed. The charged wave w and counterfactual
+          neutral wave u solve actual zero-energy radial equations for that
+          same nuclear potential. Their comparison waves are phi and
+          psi(r)=1-alpha_P*r. The neutron-proton singlet solution is a distinct
+          channel, not the triplet/deuteron solution from the earlier route.
+        </p>
+
+        <div class="equation" id="eq-charge-weighted">
+          W[a,b](r)=a(r)*b'(r)-b(r)*a'(r), D&gt;0, R&gt;=r1&gt;0.
+          <br>W[u,w](R)-W[u,w](0)=(2/D)*integral_0^R u(r)*w(r)/r dr.
+          <br>W[psi,phi](R)-W[psi,phi](r1)=(2/D)*integral_r1^R psi(r)*phi(r)/r dr.
+          <br>integral_r1^infinity (psi*phi-u*w)/r dr=integral_0^r1 u*w/r dr.
+          <br>B(R)=W[psi,phi](R)-W[u,w](R) tends to zero.
+          <br>Therefore W[psi,phi](r1)=0.
+          <span class="condition">Finite identities, integrability, weighted balance, and the actual boundary limit are distinct inputs.</span>
+          <span class="eqno">(57-59)</span>
+        </div>
+        <div class="equation" id="eq-charge-comparison">
+          psi(r)=1-alpha_P*r; psi'(r)=-alpha_P.
+          <br>At nonzero psi(r1) and phi(r1), psi'(r1)/psi(r1)=phi'(r1)/phi(r1).
+          <br>F(r)=-phi'(r)/(phi(r)-r*phi'(r)); alpha_P=F(r1).
+          <span class="condition">The weighted Wronskian relation and phi(r1)!=0 imply the readout denominator is nonzero.</span>
+          <span class="eqno">(59-60)</span>
+        </div>
+        <span class="source-anchor"><code>the_weighted_charge_comparison_precedes_the_empirical_readout</code> · <code>the_linear_comparison_determines_the_equivalent_neutral_length</code> · Original pp. 47-48</span>
+
+        <h3>The cutoff estimate has its own model and error</h3>
+        <div class="equation" id="eq-charge-radius-reference">
+          Square reference: u0(r)=sin(pi*r/(2*b)) inside b, and u0(r)=1 outside b.
+          <br>r_star=b*exp(-integral_0^b u0(r)^2/r dr).
+          <br>Yukawa trial reference: u0(r)=1-exp(-beta*r); r_star=2/(beta*exp(gamma_E)).
+          <br>r_hat=r_star*(1+c), with c&gt;-1 and the source-series remainder retained.
+          <br>c_square=0.114*alpha_P*b+0.471*alpha_P^2*b^2+R_square.
+          <br>c_tail=-0.245*s/beta-0.051*s^2/beta^2+R_tail.
+          <br>|log(r1)-log(r_hat)|&lt;=e_r; |F(r)-F(t)|&lt;=C*|log(r)-log(t)| on a common positive-radius band.
+          <br>Therefore |F(r1)-F(r_hat)|&lt;=C*e_r.
+          <span class="condition">b is the actual square-well intrinsic range, not an interchangeable finite-length effective range. The tail is a supplied trial profile, not an exact Yukawa solution.</span>
+          <span class="eqno">(62-72a)</span>
+        </div>
+        <p>The original printed tail ansatz and neutral exterior require care about parameter signs. A global matching claim has the following checked obligation; a restricted-domain approximation would instead require its own domain and error.</p>
+        <div class="equation" id="eq-charge-tail-sign">
+          u_trial(r)=1+s*r-exp(-beta*r); psi(r)=1-alpha_P*r.
+          <br>u_trial(r)-psi(r)=(s+alpha_P)*r-exp(-beta*r).
+          <br>For beta&gt;0, u_trial-psi tends to zero at infinity if and only if s=-alpha_P.
+          <span class="condition">This preserves the literal plus sign in (72) and minus sign in (60). It does not declare an author-approved erratum or identify one nonzero parameter in both formulas.</span>
+          <span class="eqno">(60,72)</span>
+        </div>
+        <span class="source-anchor"><code>asymptotic_matching_requires_the_parameter_sign_identification</code> · Original pp. 48-49</span>
+
+        <h3>Fit, wave, and truncation errors do not disappear on inversion</h3>
+        <div class="equation" id="eq-charge-estimate">
+          q=(2/D)*(log(2*r_hat/D)+gamma_E)+f_obs/D.
+          <br>v=1+r_hat*(q-2/D); s_phi=q+(2*r_hat/D)*(q-4/D).
+          <br>alpha_first=-(q+(4*r_hat/D)*(q-2/D)).
+          <br>-s_phi/(v-r_hat*s_phi)=alpha_first+R.
+          <br>R=r_hat^2*(16/D^3-2*q^2/D-r_hat*(8*q^2/D^2-48*q/D^3+64/D^4))/(v-r_hat*s_phi).
+          <br>eV=e_v+|r_hat/D|*e_f; eS=e_s+|(1+2*r_hat/D)/D|*e_f.
+          <br>m&gt;0; m+eV+|r_hat|*eS&lt;=|v-r_hat*s_phi|.
+          <br>E=C*e_r+(|s_phi|*eV+|v|*eS)/(m*|v-r_hat*s_phi|)+|R|.
+          <br>|alpha_P-alpha_first|&lt;=E.
+          <span class="condition">The true intercept is the same zero-energy Coulomb source. Wave errors are controlled against its expansion; e_f separately controls the fitted intercept. These are reconstructed sufficient bounds, not certified numerical error budgets from the paper.</span>
+          <span class="eqno">(55-61)</span>
+        </div>
+        <span class="source-anchor"><code>the_charge_estimate_retains_radius_fit_wave_and_truncation_errors</code> · <code>the_printed_first_order_formula_has_an_explicit_rational_remainder</code></span>
+
+        <div class="equation" id="eq-charge-error-gap">
+          |alpha_N-alpha_N_obs|&lt;=e_N; E+e_N&lt;|alpha_first-alpha_N_obs|.
+          <br>Therefore alpha_P!=alpha_N.
+          <br>|alpha_P-alpha_N|&lt;=|alpha_first-alpha_N_obs|+E+e_N&lt;=q_small/b_P, 0&lt;q_small&lt;=1/20.
+          <span class="condition">The reference inverse range is 1/b_P for the actual selected proton nuclear potential. A non-strict separation margin can still permit equal true lengths.</span>
+          <span class="eqno">(gap)</span>
+        </div>
+        <div class="equation" id="eq-charge-potential-bound">
+          V_i(r)=-g_i*P_i(r/b_i), r&gt;0, g_i&gt;0, b_i&gt;0.
+          <br>Normalized radial admissibility and same-potential readout uniqueness:
+          <br>alpha_P!=alpha_N implies the nuclear potentials are not identical on all positive radii.
+          <br>b_P=b_N, P_P=P_N, and |g_P-g_N|&lt;=epsilon_V*g_N imply
+          <br>|V_P(r)-V_N(r)|&lt;=epsilon_V*|V_N(r)| for every r&gt;0, 0&lt;=epsilon_V&lt;=3/100.
+          <span class="condition">The depth bound is a separate cited calculation. Small inverse-length response is not itself a pointwise potential bound. Common range and shape are unestablished inputs, not negated physical facts.</span>
+          <span class="eqno">(scope)</span>
+        </div>
+
+        <div class="theorem-box primary-theorem">
+          <div class="theorem-title"><span>Qualified charge-dependence theorem</span><span class="status deduction">Lean checked from approximation and interpretation</span></div>
+          <p>
+            The controlled estimate, strict calibrated gap, separate singlet
+            assessment, and normalized-scattering uniqueness yield unequal
+            inverse lengths and nonidentical potentials. The cited depth input
+            gives a conditional three-percent pointwise potential bound only
+            with common range and shape. No opaque force-difference or
+            nonestablishment flag supplies this conclusion.
+          </p>
+          <span class="source-anchor"><code>proton_neutron_comparison_finds_small_but_definite_force_difference</code> · <code>established_charge_comparison_retains_robustness_and_conditions</code> · Original pp. 49-50</span>
+        </div>
+
+        <h3>Reported calculations and author expectation remain distinct</h3>
+        <div class="equation" id="eq-charge-shape-bracket">
+          Reported coordinates, in units of 10^12 inverse centimeters:
+          <br>square uncorrected=-0.585; tail uncorrected=-0.517; neutron singlet=-0.421.
+          <br>square corrected=-0.582; tail corrected=-0.529; corrected gaps=0.161 and 0.108.
+          <br>The exponential/Gaussian expectation is the uncorrected bracket [-0.585,-0.517].
+          <br>A bracketed estimate has a gap in [0.096,0.164] from the reported singlet value.
+          <br>Additional model calibration and total errors below 0.096 times the inverse-length unit preserve a true gap.
+          <span class="condition">The extra shapes are actual exponential/Gaussian potential profiles, but their bracket is an author expectation, not a computed or corrected result. The normalized-model conclusion remains conditional on calibration.</span>
+          <span class="eqno">(reported)</span>
+        </div>
+        <span class="source-anchor"><code>extrapolating_to_other_shapes_retains_the_author_expectation_and_error_budget</code> · <code>the_source_shape_bracket_has_a_gap_before_finite_length_corrections</code> · Original p. 49</span>
+
+        <h3>Independent use of the public scattering library</h3>
+        <div class="equation" id="eq-parameter-amplitude-transfer">
+          K(k)=-alpha+(r0/2)*k^2; f(k)=1/(K(k)-i*k), k&gt;0.
+          <br>|delta_alpha|&lt;=e_alpha and |delta_r0|&lt;=e_range imply
+          <br>|delta_f|&lt;=(e_alpha+(k^2/2)*e_range)/k^2.
+          <br>At k=1, r0=0, alpha=1 and alpha=-1 give different amplitudes (-1+i)/2 and (1+i)/2.
+          <br>Both have the same S-wave cross section 4*pi*|f|^2=2*pi.
+          <span class="condition">The source-only consumer imports public frameworks, not Bethe or production countermodels. These are dimensionless on-shell tests of the two-parameter response, not fixed-potential reconstructions or empirical fits.</span>
+          <span class="eqno">(reuse)</span>
+        </div>
+        <span class="source-anchor"><a href="../../tests/consumer/PhysicsLogicConsumer/NuclearScattering.lean">Independent parameter-error and equal-cross-section tests</a>, using the public elastic S-wave API</span>
+      </section>
+
+      <section id="scope-boundaries">
+        <div class="section-head">
+          <span class="section-number">10</span>
+          <h2>The complete result preserves 38 logical boundaries and two deferred extensions</h2>
+        </div>
+
+        <table>
+          <caption class="table-caption">Formal countermodels to overstrong readings</caption>
+          <thead><tr><th>Available result</th><th>Not thereby established</th><th>Formal witness</th></tr></thead>
+          <tbody>
+            <tr><td>Actual common-potential radial equations and both finite-radius Wronskian identities.</td><td>The asymptotic boundary limit required for the infinite comparison.</td><td><code>actual_free_radial_equations_do_not_supply_the_boundary_limit</code></td></tr>
+            <tr><td>An exact energy-dependent comparison and controlled range replacement.</td><td>Exact agreement of the physical and two-parameter phase functions.</td><td><code>controlled_replacement_does_not_erase_the_actual_phase_remainder</code></td></tr>
+            <tr><td>A continuous range function agreeing with its reference at zero energy.</td><td>A uniform quartic phase-error bound.</td><td><code>continuity_and_zero_energy_agreement_do_not_supply_quartic_accuracy</code></td></tr>
+            <tr><td>A named neutral cross-section calculation with positive wave-number and nonnegative cross-section data.</td><td>Bethe's printed equation-(17) value formula.</td><td><code>named_neutral_cross_section_does_not_supply_equation_seventeen_formula</code></td></tr>
+            <tr><td>The exact equation-(17) equality at zero wave number under totalized division.</td><td>A physical positive-wave-number and positive-cross-section scattering domain.</td><td><code>equation_seventeen_without_positive_wave_number_is_not_physical</code></td></tr>
+            <tr><td>A positive cross section satisfying equation (17) with a nonzero phase function.</td><td>Saturation of the numerical 4 pi / k squared unitarity maximum.</td><td><code>equation_seventeen_without_zero_phase_does_not_reach_maximum</code></td></tr>
+            <tr><td>The exact positive-domain denominator formula with the physical k cot delta.</td><td>The sine-squared equation when the retained k squared is not k times k.</td><td><code>exact_phase_function_without_wave_square_does_not_supply_sine_squared_formula</code></td></tr>
+            <tr><td>The exact positive-domain denominator formula with genuinely squared k.</td><td>The sine-squared equation when the phase function is not the selected k cot delta.</td><td><code>exact_wave_square_without_phase_readout_does_not_supply_sine_squared_formula</code></td></tr>
+            <tr><td>A bare deuteron bound-state label.</td><td>Bethe's exact equation-(19) relation.</td><td><code>bound_state_label_does_not_supply_equation_nineteen</code></td></tr>
+            <tr><td>A nonzero normalized comparison that decays at infinity.</td><td>Regularity at the origin of that extrapolated comparison.</td><td><code>normalized_decaying_comparison_is_not_a_regular_interior_wave</code></td></tr>
+            <tr><td>The actual positive Coulomb function at a pi/2 nuclear phase.</td><td>Equality with a penetration-only cotangent term.</td><td><code>omitting_the_additive_coulomb_function_changes_the_phase</code></td></tr>
+            <tr><td>The dimensionless source plot at D=2.</td><td>Equality with its inverse-length reduction f/D.</td><td><code>the_dimensionless_plot_is_not_the_inverse_length_phase</code></td></tr>
+            <tr><td>Unit leading comparisons with a finite same-radius derivative difference.</td><td>A finite individual comparison derivative at the origin.</td><td><code>each_actual_leading_derivative_diverges_but_their_difference_is_finite</code></td></tr>
+            <tr><td>A controlled error at an actual Coulomb phase readout.</td><td>Exact equality with its two-parameter approximation.</td><td><code>a_controlled_charged_phase_error_need_not_be_zero</code></td></tr>
+            <tr><td>Exact energy replacement and separately controlled neutralization.</td><td>A zero error budget after Coulomb removal.</td><td><code>exact_energy_replacement_does_not_remove_the_neutralization_error</code></td></tr>
+            <tr><td>Vanishing Coulomb penetration and admissible resonant phase data.</td><td>Vanishing nuclear partial-wave strength without noncancellation.</td><td><code>an_exponentially_small_penetration_factor_does_not_by_itself_suppress_nuclear_scattering</code></td></tr>
+            <tr><td>An exact radial comparison identity.</td><td>The controlled low-energy interior-wave replacement.</td><td><code>exact_comparison_identity_does_not_supply_low_energy_replacement</code></td></tr>
+            <tr><td>An accurate two-parameter phase law.</td><td>The detailed potential shape.</td><td><code>accurate_two_parameter_law_does_not_determine_potential_shape</code></td></tr>
+            <tr><td>Physical phases fit finite calibration and validation data.</td><td>A uniform error bound between those samples.</td><td><code>finite_fitting_and_validation_do_not_control_an_unsampled_low_energy</code></td></tr>
+            <tr><td>Actual Coulomb curves satisfy the same low-energy tolerance.</td><td>A definite positive or negative curvature sign.</td><td><code>low_energy_fit_tolerance_does_not_select_the_actual_curvature_sign</code></td></tr>
+            <tr><td>An actual source curve fits throughout a positive low-energy interval.</td><td>Agreement at a higher energy.</td><td><code>a_controlled_low_energy_line_does_not_supply_higher_energy_agreement</code></td></tr>
+            <tr><td>Finite measured phases and the laboratory-energy slope.</td><td>The relative-energy slope-to-range conversion.</td><td><code>the_measured_laboratory_slope_does_not_have_the_relative_energy_range</code></td></tr>
+            <tr><td>A completed proton-side charge calculation.</td><td>The separate neutron–proton singlet-range qualification.</td><td><code>proton_charge_calculation_does_not_supply_singlet_range_qualification</code></td></tr>
+            <tr><td>Approximate equality of the two singlet forces.</td><td>The separate borrowing of the proton–proton effective range.</td><td><code>approximate_singlet_force_equality_does_not_supply_borrowed_range</code></td></tr>
+            <tr><td>Charge independence as a good approximation.</td><td>Exact equality of the proton–proton and neutron–proton interactions.</td><td><code>approximate_charge_independence_does_not_establish_exact_equality</code></td></tr>
+            <tr><td>A controlled two-parameter phase law at the selected energy.</td><td>The observable cross-section calculation.</td><td><code>a_phase_law_does_not_supply_the_observable_cross_section_calculation</code></td></tr>
+            <tr><td>The S-wave unitarity bound at the maximum.</td><td>Control of the same low-order cross-section truncation there.</td><td><code>a_unitarity_bound_does_not_license_the_low_order_truncation_at_its_maximum</code></td></tr>
+            <tr><td>Long-tail compatibility with a common intrinsic range.</td><td>Selection of that shape from one channel.</td><td><code>cross_channel_range_compatibility_does_not_select_a_shape_from_one_channel</code></td></tr>
+            <tr><td>Direction, square-well excess, and tensor-force exclusion.</td><td>An explanation of the high-energy discrepancy.</td><td><code>detailed_high_energy_diagnostics_can_leave_the_discrepancy_unexplained</code></td></tr>
+            <tr><td>A continuous origin-vanishing overlap error with a small global unweighted integral.</td><td>The same bound for its inverse-radius weighted integral.</td><td><code>a_global_unweighted_error_bound_does_not_supply_the_same_coulomb_weighted_bound</code></td></tr>
+            <tr><td>Normalized smooth curves with small value/slope differences and nonzero readout denominators.</td><td>A small reciprocal-length error without a sufficient denominator margin.</td><td><code>small_wave_errors_need_not_give_a_small_inverse_length_error_near_a_pole</code></td></tr>
+            <tr><td>The source's first-order expression and its actual rational readout.</td><td>Zero truncation remainder.</td><td><code>the_source_first_order_truncation_can_have_a_nonzero_remainder</code></td></tr>
+            <tr><td>A sign-reparameterized tail with the required neutral asymptote.</td><td>Global matching with the same nonzero parameter in both literal sign conventions.</td><td><code>reparameterizing_the_tail_sign_matches_but_literal_parameter_reuse_does_not</code></td></tr>
+            <tr><td>A nonzero reported gap and calibrated errors satisfying a non-strict margin.</td><td>Unequal true inverse lengths.</td><td><code>a_nonzero_reported_gap_with_only_nonstrict_error_separation_can_hide_equal_lengths</code></td></tr>
+            <tr><td>A value inside the original uncorrected shape bracket.</td><td>Membership in the corrected bracket.</td><td><code>the_uncorrected_shape_bracket_does_not_supply_the_corrected_bracket</code></td></tr>
+            <tr><td>Physical square wells with equal depth and shape.</td><td>A pointwise relative potential bound when their ranges differ.</td><td><code>equal_depth_and_shape_do_not_control_potentials_with_different_ranges</code></td></tr>
+            <tr><td>Physical potentials with equal depth and range.</td><td>A pointwise relative potential bound when a square profile is replaced by a Gaussian.</td><td><code>equal_depth_and_range_do_not_control_potentials_with_different_shapes</code></td></tr>
+          </tbody>
+        </table>
+
+        <p>The 38 boundaries retain physical domains and source-shaped distinctions. Radial controls use actual solutions, derivatives, and integrals. Charged controls distinguish dimensionless and reduced functions, additive Coulomb correction, divergent origin derivatives, separate approximation budgets, and threshold regularity. The weighted-error and readout diagnostics are not asserted solutions of one fixed nuclear potential. Actual square and Gaussian profiles replace independently assigned range/shape-mismatch flags. The cross-section and bound-state witnesses retain their actual domains and normalization. Empirical controls use actual Coulomb phases, derivatives, finite samples, and computed low/high-energy residuals. No constant proposition, enum truth table, or assumed countermodel conclusion is used.</p>
+
+        <div class="equation" id="eq-charge-physical-controls">
+          J_a(r)=(r/a)^2*(1-r/a)^2 on [0,a], zero outside: integral |J_a|=a/30, integral |J_a/r|=1/12.
+          <br>For a=1/120 the unweighted 1/120 bound holds and the weighted one fails.
+          <br>phi_e(r)=1+(1-e)*r^2: at r=1, e=1/100 versus 1/50 changes value by 1/100 and slope by 1/50, but F by 100.
+          <br>At D=2, r_hat=1/10, q=0: the rational readout is 5/23 while alpha_first=1/5.
+          <span class="condition">Dimensionless, explicitly constructed norm and inversion diagnostics. They test missing controls without claiming a fixed-potential scattering realization.</span>
+          <span class="eqno">(test)</span>
+        </div>
+
+        <p>The cross-section witnesses keep the positive equation-(17) denominator,
+          distinguish exact nonzero-phase scattering from unitarity saturation,
+          and require both the physical wave-number square and same-energy phase
+          readout for the sine-squared formula.</p>
+
+        <div class="scope-grid">
+          <div class="scope-box applies">
+            <h3>Established</h3>
+            <p>Exact neutral and Coulomb comparison identities, controlled low-energy laws, the observable unitarity-scoped cross section, accuracy assessment, triplet and proton range extraction, and the qualified charge comparison.</p>
+          </div>
+          <div class="scope-box excluded">
+            <h3>Explicitly not established</h3>
+            <p>Potential-shape reconstruction, accurate neutron–proton singlet range from the selected data, high-energy agreement, exact charge independence, or equality of intrinsic range and shape.</p>
+          </div>
+          <div class="scope-box unresolved">
+            <h3>Deferred</h3>
+            <p>The tensor-force extension and the deuteron photoelectric and photomagnetic extension are reserved for subsequent work.</p>
+          </div>
+        </div>
+
+        <div class="theorem-box primary-theorem">
+          <div class="theorem-title"><span>Complete scoped result</span><span class="status deduction">Lean checked conjunction</span></div>
+          <p>The final theorem conjoins twelve physical results, including the weighted comparison and estimate inside the charge result, with both deferred extensions. It neither drops the open high-energy discrepancy nor upgrades controlled, imported, interpretive, or author-expectation inputs.</p>
+          <span class="source-anchor"><code>independent_routes_establish_complete_scoped_result</code> · Physical Review pp. 38–50</span>
+        </div>
+      </section>
+
+      <div class="appendix-break" role="separator" aria-label="Appendices">
+        <span>Appendices</span>
+      </div>
+
+      <section id="concept-guide" class="appendix-section" data-concept-definition>
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Linked concepts and notation</h2>
+        </div>
+
+        <p class="concept-intro">
+          Linked terms lead to their controlling paper-local definition,
+          theorem, or equation. Exact, approximate, empirical, interpretive,
+          open, and deferred status are retained.
+        </p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-neutral-comparison">
+            <h3>Exact neutral comparison</h3>
+            <p>The boundary–overlap identity obtained by subtracting finite-range radial equations and their matched comparison equations.</p>
+            <span class="source-anchor"><code>ExactNeutralComparisonIdentityAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-energy-dependent-range">
+            <h3>Energy-dependent range</h3>
+            <p>The exact range function appearing in the zero-energy comparison relation before low-energy replacement.</p>
+            <span class="source-anchor"><code>NeutralZeroEnergyRelationAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-effective-range-law">
+            <h3>Neutral effective-range law</h3>
+            <p>The two-parameter scattering-length and constant-effective-range phase law obtained under controlled replacement.</p>
+            <span class="source-anchor"><code>NeutralEffectiveRangeLawAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-zero-energy-replacement">
+            <h3>Zero-energy interior replacement</h3>
+            <p>The controlled low-energy approximation replacing finite-energy wavefunctions inside the force range by zero-energy waves.</p>
+            <span class="source-anchor"><code>EffectiveRangeReferenceCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-neutral-cross-section">
+            <h3>Unitarity-scoped neutral cross section</h3>
+            <p>The separate observable calculation, unitarity bound, vanishing-phase maximum, and near-maximum truncation warning.</p>
+            <span class="source-anchor"><code>EstablishedNeutralCrossSectionAssessment</code></span>
+          </article>
+          <article class="concept-entry" id="concept-shape-correction">
+            <h3>Higher-order shape correction</h3>
+            <p>The first calculated potential-shape-dependent term, whose small coefficient supports two-parameter accuracy.</p>
+            <span class="source-anchor"><code>HigherOrderCorrectionCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-shape-scope">
+            <h3>Potential-shape scope</h3>
+            <p>Curvature signs and triplet/singlet intrinsic-range compatibility distinguish concentrated and long-tailed possibilities, but no single channel resolves the detailed shape.</p>
+            <span class="source-anchor"><code>CurvatureDiagnosticInterpretation</code> · <code>ShapeSensitivityInterpretation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-triplet-extraction">
+            <h3>Triplet bound-state extraction</h3>
+            <p>The use of deuteron binding and low-energy triplet scattering data, under deferred tensor-force scope, to extract the named qualified effective-range estimate.</p>
+            <span class="source-anchor"><code>TripletExtractionCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-singlet-qualification">
+            <h3>Singlet range qualification</h3>
+            <p>The failure of neutron–proton singlet data to determine the range accurately, followed by distinct assumptions of approximate force equality and a borrowed proton–proton effective range.</p>
+            <span class="source-anchor"><code>SingletRangeAssessment</code></span>
+          </article>
+          <article class="concept-entry" id="concept-coulomb-law">
+            <h3>Coulomb-modified effective-range law</h3>
+            <p>The charged-channel two-parameter law derived from Coulomb comparison waves and controlled interior replacement.</p>
+            <span class="source-anchor"><code>CoulombEffectiveRangeLawAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-proton-fit">
+            <h3>Low-energy proton fit</h3>
+            <p>The empirical straight line of the Coulomb-modified phase function and its extracted proton–proton effective range.</p>
+            <span class="source-anchor"><code>ProtonProtonFitCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-high-energy-open">
+            <h3>Open high-energy discrepancy</h3>
+            <p>The selected data depart in the concentrated-potential direction beyond the square-well expectation; the tensor-force account fails and the discrepancy remains unexplained.</p>
+            <span class="source-anchor"><code>HighEnergyAssessment</code></span>
+          </article>
+          <article class="concept-entry" id="concept-same-potential">
+            <h3>Same-potential counterfactual</h3>
+            <p>The neutral scattering comparison obtained by keeping the proton nuclear potential while removing Coulomb effects.</p>
+            <span class="source-anchor"><code>ChargeComparisonSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-charge-dependence">
+            <h3>Qualified charge dependence</h3>
+            <p>A calibrated nonzero inverse-length gap excludes identical potentials only with normalized radial admissibility and uniqueness. Pointwise closeness requires a separate depth calculation and common range and shape. The additional-shape bracket remains an author expectation.</p>
+            <span class="source-anchor"><code>ChargeDependenceInterpretation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-deferred-scope">
+            <h3>Deferred extensions</h3>
+            <p>Tensor-force and deuteron photoelectric/photomagnetic calculations explicitly left to subsequent work.</p>
+            <span class="source-anchor"><code>PaperScopeQualifications</code></span>
+          </article>
+          <article class="concept-entry" id="concept-grounding">
+            <h3>Theory/model/world grounding</h3>
+            <p>Shared low-energy reduction and bound-state extraction models grounded separately in Bethe's nuclear regime and data-bearing system; the reduction grounding first requires the paper-local S-wave, finite-range, selected-low-energy setup.</p>
+            <span class="source-anchor"><code>shared_grounding_setup_selects_low_energy_effective_range_setup</code> · <code>toEffectiveRangeBoundStateExtractionInterpretation</code></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares ten routes, thirty-eight semantic atoms, and
+          thirty-eight sourced steps.
+          Coverage interprets every atom and certifies each route from its
+          declared dependencies. For every nontrivial step it recovers the
+          exact selected atoms from <code>ClaimsHold</code> before applying the
+          paper-local theorem; route certificates witness dependency
+          availability only.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Dependencies</th><th>Principal output</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Neutral comparison</td><td>—</td><td>Equations (7), (10), (11), (13)-(14), exact finite-range identity, and zero-energy relation</td><td><span class="status paper-derivation">physical setup and exact derivation</span></td></tr>
+            <tr><td>Effective-range reduction</td><td>Neutral comparison</td><td>Neutral two-parameter law</td><td><span class="status approximation">controlled low-energy reduction</span></td></tr>
+            <tr><td>Neutral cross section</td><td>Effective-range reduction</td><td>Observable formula, unitarity maximum, truncation warning</td><td><span class="status paper-derivation">calculation and interpretation</span></td></tr>
+            <tr><td>Accuracy and shape</td><td>Effective-range reduction</td><td>Accurate approximation with unresolved shape</td><td><span class="status interpretation">calculation, interpretation, controlled assessment</span></td></tr>
+            <tr><td>Triplet extraction</td><td>Effective-range reduction</td><td>Reported triplet effective range</td><td><span class="status principle">imported evidence and bound-state calculation</span></td></tr>
+            <tr><td>Singlet range qualification</td><td>—</td><td>Limited data plus distinct force-equality and borrowed-range assumptions</td><td><span class="status interpretation">imported limitation and interpretive borrowing</span></td></tr>
+            <tr><td>Coulomb comparison</td><td>None</td><td>Actual basis, relative phase, and dimensionless source function</td><td><span class="status paper-derivation">exact conditional comparison</span></td></tr>
+            <tr><td>Coulomb theory</td><td>Coulomb comparison</td><td>Modified law with charged energy-replacement error</td><td><span class="status approximation">controlled result</span></td></tr>
+            <tr><td>Coulomb neutralization</td><td>Coulomb comparison; Coulomb theory</td><td>Separate same-potential range error and combined phase budget</td><td><span class="status approximation">independent Coulomb-removal control</span></td></tr>
+            <tr><td>Coulomb threshold</td><td>None</td><td>Conditional zero-momentum nuclear partial-wave suppression</td><td><span class="status principle">physical and imported regularity inputs</span></td></tr>
+            <tr><td>Proton experiment</td><td>Coulomb theory</td><td>Low-energy range fit with high-energy discrepancy</td><td><span class="status open">imported evidence, fit, open assessment</span></td></tr>
+            <tr><td>Charge comparison</td><td>Proton experiment; singlet range qualification</td><td>Small but definite qualified force difference</td><td><span class="status interpretation">controlled counterfactual and interpretation</span></td></tr>
+            <tr><td>Complete scoped result</td><td>All twelve preceding routes</td><td>Eleven physical results and deferred extensions</td><td><span class="status deferred">logical synthesis retaining deferred scope</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Neutral route · <code>neutral_comparison_route_is_semantically_realized</code></summary><div>Replays the finite-range setup, comparison calculation, and equations-(7)/(10)/(11)/(13)/(14) radial formula calculation from the step premises; it derives the formula readout before using it to obtain the exact identity and zero-energy relation.</div></details>
+        <details><summary>Reduction route · <code>effective_range_reduction_route_is_semantically_realized</code></summary><div>Uses the neutral certificate only for availability, then recovers the neutral result, approximation setup, reduction calculation, and identification bridge from the declared premises.</div></details>
+        <details><summary>Cross-section route · <code>neutral_cross_section_route_is_semantically_realized</code></summary><div>Recovers the phase law, branch-local setup, observable calculation, and truncation warning from the assessment step premises, then exposes the retained equation-(17) formula from the checked result.</div></details>
+        <details><summary>Accuracy route · <code>accuracy_and_shape_route_is_semantically_realized</code></summary><div>Recovers the phase law, correction, curvature diagnostic, and shape interpretation before deriving smallness, accuracy, conditional diagnostics, and unresolved shape.</div></details>
+        <details><summary>Triplet route · <code>triplet_extraction_route_is_semantically_realized</code></summary><div>Recovers the effective-range law, evidence setup, and bound-state calculation before deriving the extracted range.</div></details>
+        <details><summary>Singlet route · <code>singlet_range_qualification_route_is_semantically_realized</code></summary><div>Independently replays the neutron–proton data limitation and distinct borrowing bridge from its premise map.</div></details>
+        <details><summary>Coulomb comparison · <code>coulomb_comparison_route_is_semantically_realized</code></summary><div>Recovers the actual charged setup and calculation before deriving the exact source formula, without a range approximation.</div></details>
+        <details><summary>Coulomb range · <code>coulomb_theory_route_is_semantically_realized</code></summary><div>Recovers the established comparison, separate charged replacement, and identification bridge to derive the controlled modified law.</div></details>
+        <details><summary>Coulomb neutralization · <code>coulomb_neutralization_route_is_semantically_realized</code></summary><div>Recovers the comparison, charged law, and independent same-potential Coulomb-removal calculation before combining errors.</div></details>
+        <details><summary>Coulomb threshold · <code>coulomb_threshold_route_is_semantically_realized</code></summary><div>Uses its actual threshold setup and noncancelling regularity input, not the finite-energy fit or range approximation.</div></details>
+        <details><summary>Proton route · <code>proton_experiment_route_is_semantically_realized</code></summary><div>Uses the Coulomb certificate only for availability, then recovers the Coulomb law, phase data, fit, and open high-energy assessment from the result step premises.</div></details>
+        <details><summary>Charge route · <code>charge_comparison_route_is_semantically_realized</code></summary><div>Uses predecessor certificates only for availability, then recovers the proton result, singlet assessment, counterfactual calculation, and interpretation from the declared premises.</div></details>
+        <details><summary>Complete route · <code>complete_scoped_result_route_is_semantically_realized</code></summary><div>Recovers all eleven physical results and both deferred extensions from the final assembly step's premise map.</div></details>
+
+        <div class="logic-note">
+          <h3>Exhaustive coverage and inherited status</h3>
+          <p>
+            <code>route_semantic_realization_is_exhaustive</code> covers all thirteen
+            identifiers. Exact graph, independent-contract, result-application,
+            local-step, inherited-step, and premise-consumption guards
+            preserve both physical trunks. The cross-section, accuracy, and
+            triplet routes are checked as sibling descendants of the reduction,
+            while
+            <code>singlet_borrowing_route_keeps_limitation_and_borrowing_distinct</code>
+            prevents the p. 41 assumptions from collapsing. Dedicated
+            source-map audits retain the identification bridge and controlled
+            status in the neutral law,
+            <code>neutral_result_depends_on_equations_7_10_11_13_and_14</code>
+            keeps the early radial formula readout on the exact neutral route,
+            the cross-section calculation and
+            truncation warning, shape interpretation, imported empirical
+            ancestry in the proton result, open high-energy status, controlled
+            and interpretive ancestry in the charge result, and deferred scope
+            in the complete conclusion.
+          </p>
+          <p>
+            Policy rejects certificate-output replay, atom-output shortcuts,
+            and premise-ignoring step certification in this coverage file, and checks that
+            every result route invokes its paper-local bridge after recovering
+            every selected claim from <code>ClaimsHold</code>.
+          </p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>
+          H. A. Bethe, <em>Theory of the Effective Range in Nuclear
+          Scattering</em>, Physical Review 76 (1949), 38–50. All page, equation,
+          figure, and provenance locators above are stored in
+          <code>SourceMap.lean</code>.
+        </p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Checked paper-local theorems:</strong> <code>the_integral_radial_equation_fixes_its_origin_value</code>, <code>the_regular_actual_waves_and_normalized_comparison_waves_have_distinct_origins</code>, <code>the_finite_radius_comparison_retains_the_boundary_remainder</code>, <code>the_actual_boundary_limit_yields_bethes_comparison_identity</code>, <code>the_replacement_integrand_is_the_actual_overlap_difference</code>, <code>the_actual_phase_residual_is_the_range_replacement_error</code>, <code>controlled_range_replacement_gives_a_phase_error_bound</code>, <code>exact_phase_agreement_at_nonzero_energy_requires_exact_range_agreement</code>, <code>the_actual_integral_error_bounds_the_range_replacement</code>, <code>a_quadratic_range_error_gives_a_quartic_phase_error</code>, <code>uniform_quadratic_range_control_derives_quartic_accuracy</code>, <code>uniform_radial_inputs_realize_shared_effective_range_expansion</code>, <code>the_phase_error_is_a_controlled_observable_approximation</code>, <code>the_weighted_sine_force_has_the_actual_integral</code>, <code>the_weighted_cosine_force_has_the_actual_integral</code>, <code>the_unmatched_free_waves_satisfy_actual_radial_equations</code>, <code>the_four_free_derivatives_are_actual</code>, <code>the_unmatched_boundary_is_not_an_independent_scalar</code>, <code>the_regular_wave_product_has_the_actual_integral</code>, <code>the_unmatched_free_waves_satisfy_both_finite_wronskian_identities</code>, <code>actual_free_radial_equations_do_not_supply_the_boundary_limit</code>, <code>the_nonzero_shape_remainder_obeys_the_exact_range_comparison</code>, <code>the_nonzero_shape_remainder_has_controlled_range_replacement</code>, <code>controlled_replacement_does_not_erase_the_actual_phase_remainder</code>, <code>a_continuous_range_can_approach_its_reference_only_linearly</code>, <code>continuity_and_zero_energy_agreement_do_not_supply_quartic_accuracy</code>, <code>equation_thirty_eight_retains_the_two_proton_reduced_mass</code>, <code>positive_proton_parameters_give_a_positive_bohr_radius</code>, <code>the_scaled_coulomb_potential_is_the_printed_radial_term</code>, <code>the_leading_comparison_has_the_actual_logarithmic_derivative</code>, <code>the_common_logarithmic_derivative_has_no_finite_origin_limit</code>, <code>each_actual_leading_derivative_diverges_but_their_difference_is_finite</code>, <code>the_source_series_is_summable</code>, <code>the_repulsive_coulomb_factor_is_positive_and_below_one</code>, <code>equation_forty_three_has_the_actual_positive_normalization</code>, <code>the_dimensionless_source_function_has_the_printed_coulomb_coefficient</code>, <code>omitting_the_additive_coulomb_function_changes_the_phase</code>, <code>the_dimensionless_plot_is_not_the_inverse_length_phase</code>, <code>a_controlled_charged_phase_error_need_not_be_zero</code>, <code>exact_energy_replacement_does_not_remove_the_neutralization_error</code>, <code>the_repulsive_penetration_factor_vanishes_at_large_eta</code>, <code>the_positive_radius_integral_equation_uses_the_actual_wave_derivative</code>, <code>the_regular_irregular_combination_has_an_actual_unit_origin_limit</code>, <code>the_actual_coulomb_basis_identifies_the_relative_nuclear_phase</code>, <code>the_same_radius_logarithm_cancels_before_the_origin_limit</code>, <code>actual_derivative_comparison_derives_the_charged_range_identity</code>, <code>the_actual_charged_overlap_control_bounds_the_effective_range_replacement</code>, <code>the_charged_range_replacement_controls_the_phase_instead_of_making_it_exact</code>, <code>the_dimensionless_plot_retains_the_bohr_radius_in_its_error_budget</code>, <code>neutralizing_the_same_nuclear_potential_has_its_own_range_error</code>, <code>energy_replacement_and_coulomb_removal_have_separate_error_budgets</code>, <code>a_realized_threshold_point_has_the_actual_relative_coulomb_phase</code>, <code>large_coulomb_parameter_is_an_actual_zero_momentum_limit</code>, <code>a_noncancelling_source_intercept_supplies_the_uniform_gap</code>, <code>the_charged_readout_recovers_the_actual_nuclear_phase_function</code>, <code>the_nuclear_partial_wave_strength_is_sine_squared_over_momentum_squared</code>, <code>a_uniform_gap_bounds_the_nuclear_partial_wave_by_the_penetration_factor</code>, <code>the_nonresonant_source_gap_makes_the_nuclear_contribution_vanish</code>, <code>the_resonant_diagnostic_has_actual_charged_phase_and_partial_wave_strength</code>, <code>an_exponentially_small_penetration_factor_does_not_by_itself_suppress_nuclear_scattering</code>, <code>the_same_potential_regular_waves_have_zero_origin_wronskian</code>, <code>the_finite_weighted_comparison_retains_its_boundary_difference</code>, <code>weighted_balance_and_the_actual_boundary_limit_give_zero_comparison_wronskian</code>, <code>the_neutral_comparison_derivative_is_the_negative_reciprocal_length</code>, <code>a_zero_wronskian_gives_logarithmic_slope_agreement_only_at_nonzero_values</code>, <code>the_linear_comparison_determines_the_equivalent_neutral_length</code>, <code>the_source_weighted_comparison_determines_the_equivalent_neutral_length</code>, <code>actual_wave_errors_control_the_readout_denominator</code>, <code>the_reciprocal_length_difference_uses_both_actual_denominators</code>, <code>controlled_wave_and_slope_errors_bound_the_reciprocal_length</code>, <code>the_printed_first_order_formula_has_an_explicit_rational_remainder</code>, <code>changing_only_the_intercept_has_calculated_value_and_slope_effects</code>, <code>the_controlled_wave_readout_retains_the_first_order_remainder</code>, <code>intercept_calibration_has_distinct_value_and_slope_error_factors</code>, <code>expansion_and_intercept_errors_are_added_before_the_inverse_readout</code>, <code>the_printed_plus_profile_and_minus_exterior_have_an_actual_linear_difference</code>, <code>asymptotic_matching_requires_the_parameter_sign_identification</code>, <code>one_nonzero_parameter_cannot_be_used_in_both_literal_asymptotic_conventions</code>, <code>a_depth_comparison_controls_the_actual_potential_only_with_common_range_and_shape</code>, <code>equal_depth_and_shape_do_not_control_potentials_with_different_ranges</code>, <code>equal_depth_and_range_do_not_control_potentials_with_different_shapes</code>, <code>a_common_shape_realizes_nonzero_but_controlled_potential_difference</code>, <code>different_actual_scattering_lengths_exclude_equal_nuclear_potentials</code>, <code>estimate_and_measurement_errors_require_a_strict_separation_margin</code>, <code>an_observed_length_difference_and_both_errors_bound_the_true_difference</code>, <code>both_reported_corrected_estimates_have_a_small_nonzero_inverse_length_gap</code>, <code>the_source_shape_bracket_has_a_gap_before_finite_length_corrections</code>, <code>any_bracketed_estimate_retains_the_reported_gap</code>, <code>the_source_radius_estimate_is_positive</code>, <code>Data.a_controlled_log_radius_error_has_its_own_reciprocal_length_error</code>, <code>the_diagnostic_slope_is_the_derivative_of_the_normalized_curve</code>, <code>small_wave_errors_need_not_give_a_small_inverse_length_error_near_a_pole</code>, <code>the_source_first_order_truncation_can_have_a_nonzero_remainder</code>, <code>reparameterizing_the_tail_sign_matches_but_literal_parameter_reuse_does_not</code>, <code>a_nonzero_reported_gap_with_only_nonstrict_error_separation_can_hide_equal_lengths</code>, <code>the_uncorrected_shape_bracket_does_not_supply_the_corrected_bracket</code>, <code>the_weight_is_the_actual_inverse_radius</code>, <code>the_overlap_error_is_smooth_and_nonnegative</code>, <code>overlap_primitive_derivative</code>, <code>weighted_primitive_derivative</code>, <code>the_actual_unweighted_integral_is_linear_in_the_radius</code>, <code>the_actual_weighted_integral_is_independent_of_the_radius</code>, <code>arbitrarily_small_unweighted_errors_do_not_give_small_origin_weighted_errors</code>, <code>the_same_unweighted_tolerance_fails_for_a_smooth_origin_regular_profile</code>, <code>the_zero_extension_has_the_actual_positive_axis_integral</code>, <code>the_extended_weight_is_the_actual_inverse_radius</code>, <code>the_zero_extension_is_continuous_and_vanishes_at_its_endpoints</code>, <code>the_zero_extension_and_its_weight_are_nonnegative</code>, <code>the_compact_profile_has_distinct_global_unweighted_and_weighted_norms</code>, <code>a_global_unweighted_error_bound_does_not_supply_the_same_coulomb_weighted_bound</code>, <code>the_laboratory_energy_range_conversion_is_positive</code>, <code>laboratory_energy_calibration_derives_the_effective_range_fit</code>, <code>calibrated_finite_samples_give_range_estimates_and_actual_phase_residuals</code>, <code>slope_uncertainty_propagates_through_the_actual_range_conversion</code>, <code>a_reported_range_retains_separate_slope_and_rounding_errors</code>, <code>positive_laboratory_energy_gives_positive_momentum</code>, <code>the_momentum_has_the_source_laboratory_energy</code>, <code>the_constructed_relative_phase_has_nonzero_sine</code>, <code>the_constructed_phase_realizes_the_actual_coulomb_plot</code>, <code>the_source_curve_is_realized_at_each_positive_energy</code>, <code>the_constructed_phase_matrix_has_unit_norm</code>, <code>positive_energy_realization_retains_the_physical_phase_and_unitarity</code>, <code>the_curved_plot_has_its_actual_first_derivative</code>, <code>the_actual_source_curve_has_the_fitted_derivative</code>, <code>the_actual_source_curve_has_the_quadratic_curvature</code>, <code>each_curvature_sign_is_compatible_with_a_controlled_low_energy_line</code>, <code>a_controlled_low_energy_line_does_not_supply_higher_energy_agreement</code>, <code>low_energy_fit_tolerance_does_not_select_the_actual_curvature_sign</code>, <code>the_control_has_positive_parameters_and_an_actual_laboratory_energy</code>, <code>each_control_curve_has_positive_energy_phase_calibration</code>, <code>each_positive_energy_sample_has_an_actual_phase_and_laboratory_calibration</code>, <code>the_control_sample_is_finite_physical_and_has_held_out_validation</code>, <code>matching_the_three_sample_values_gives_the_finite_fit</code>, <code>finite_fitting_and_validation_do_not_control_an_unsampled_low_energy</code>, <code>the_measured_laboratory_slope_does_not_have_the_relative_energy_range</code>, <code>equation_seven_normalizes_comparison_wave_at_origin</code>, <code>equation_seven_retains_k_cotangent_phase_function</code>, <code>equation_seven_gives_the_actual_comparison_origin_derivative</code>, <code>the_zero_energy_comparison_has_the_actual_scattering_length_slope</code>, <code>lower_radial_inputs_derive_the_infinite_comparison_identity</code>, <code>lower_radial_inputs_derive_the_source_formula_readout</code>, <code>equations_ten_eleven_and_thirteen_yield_zero_energy_relation</code>, <code>radial_comparison_and_formula_readout_yield_exact_neutral_identity</code>, <code>radial_comparison_yields_exact_neutral_identity</code>, <code>the_actual_interior_integral_control_derives_the_range_replacement</code>, <code>the_exact_neutral_comparison_and_controlled_replacement_bound_the_phase_error</code>, <code>controlled_zero_energy_replacement_yields_effective_range_law</code>, <code>the_effective_range_output_is_a_controlled_observable_approximation</code>, <code>the_selected_phase_error_is_quartic_under_quadratic_replacement_control</code>, <code>equation_seventeen_coherent_phase_readout_yields_sine_squared_formula</code>, <code>coherent_phase_function_vanishes_iff_phase_shift_cosine_vanishes</code>, <code>equation_seventeen_at_positive_wave_number_implies_unitarity_bound</code>, <code>equation_seventeen_and_zero_phase_saturate_unitarity_maximum</code>, <code>equation_seventeen_saturates_unitarity_maximum_iff_phase_vanishes</code>, <code>equation_seventeen_saturates_unitarity_maximum_iff_phase_shift_cosine_vanishes</code>, <code>equation_seventeen_nonzero_phase_is_strictly_below_unitarity_maximum</code>, <code>effective_range_phase_law_yields_unitarity_scoped_cross_section</code>, <code>established_neutral_cross_section_retains_equation_seventeen_formula</code>, <code>established_neutral_cross_section_retains_numerical_bound_and_maximum</code>, <code>established_neutral_cross_section_characterizes_saturation_by_zero_phase</code>, <code>established_neutral_cross_section_retains_both_equation_seventeen_forms</code>, <code>established_neutral_cross_section_characterizes_physical_phase_shift_maximum</code>, <code>established_neutral_cross_section_assessment_exposes_complete_route</code>, <code>small_shape_correction_supports_accuracy_not_shape_determination</code>, <code>accuracy_scope_retains_sign_sensitive_but_unresolved_curvature</code>, <code>accuracy_scope_retains_cross_channel_intrinsic_range_distinctions</code>, <code>bound_radial_comparison_has_nonvacuous_decaying_mode</code>, <code>bound_comparison_retains_normalization_and_actual_origin_derivative</code>, <code>bound_radial_comparison_has_negative_wave_number_square</code>, <code>bound_comparison_identity_derives_equation_nineteen</code>, <code>equation_nineteen_exposes_the_range_replacement_residual</code>, <code>equation_nineteen_range_replacement_yields_effective_range_form</code>, <code>limited_neutron_proton_singlet_data_retain_borrowed_range_assumption</code>, <code>singlet_range_assessment_retains_force_equality_and_borrowed_range</code>, <code>deuteron_and_scattering_data_extract_triplet_effective_range</code>, <code>triplet_extraction_retains_actual_bound_state_asymptotics</code>, <code>established_triplet_extraction_exposes_complete_route</code>, <code>established_triplet_extraction_retains_bound_state_relation_control</code>, <code>the_charged_scattering_point_is_distinct_from_its_zero_energy_reference</code>, <code>the_charged_data_retain_the_zero_energy_intercept_definition</code>, <code>actual_coulomb_comparison_inputs_derive_the_exact_boundary_identity</code>, <code>actual_coulomb_comparison_inputs_recover_the_printed_source_function</code>, <code>the_coulomb_source_formula_is_established_before_range_replacement</code>, <code>coulomb_comparison_yields_modified_effective_range_law</code>, <code>established_coulomb_comparison_and_range_control_yield_the_modified_law</code>, <code>the_neutralized_range_requires_its_own_coulomb_removal_calculation</code>, <code>the_charged_law_and_independent_neutralization_control_give_the_combined_error</code>, <code>the_nonresonant_threshold_route_suppresses_only_the_nuclear_partial_wave</code>, <code>proton_data_support_low_energy_line_but_leave_high_energy_discrepancy</code>, <code>established_proton_result_retains_finite_data_and_the_derived_range_fit</code>, <code>established_proton_result_distinguishes_the_two_high_energy_measurements</code>, <code>established_proton_result_propagates_slope_and_rounding_uncertainties</code>, <code>established_proton_result_retains_detailed_high_energy_diagnostics</code>, <code>the_weighted_charge_comparison_precedes_the_empirical_readout</code>, <code>the_charge_readout_uses_the_same_zero_energy_coulomb_source</code>, <code>the_charge_estimate_retains_radius_fit_wave_and_truncation_errors</code>, <code>proton_neutron_comparison_finds_small_but_definite_force_difference</code>, <code>established_charge_comparison_retains_robustness_and_conditions</code>, <code>extrapolating_to_other_shapes_retains_the_author_expectation_and_error_budget</code>, <code>effective_range_reduction_model_retains_paper_semantics</code>, <code>shared_grounding_setup_selects_low_energy_effective_range_setup</code>, <code>shared_low_energy_setup_recovers_neutral_reduction_inputs</code>, <code>shared_established_two_parameter_law_recovers_neutral_effective_range_law</code>, <code>neutral_effective_range_law_establishes_shared_two_parameter_law</code>, <code>neutral_effective_range_routes_make_shared_route_applicable</code>, <code>bethe_source_inputs_make_shared_reduction_applicable</code>, <code>bethe_source_inputs_realize_structural_effective_range_reduction_explanation</code>, <code>bethe_source_derivation_makes_shared_reduction_applicable</code>, <code>bethe_source_inputs_realize_source_structural_effective_range_reduction_explanation</code>, <code>bethe_source_inputs_realize_source_effective_range_derivational_reduction</code>, <code>neutral_effective_range_routes_realize_derivational_reduction</code>, <code>neutral_effective_range_routes_establish_shared_reduction</code>, <code>neutral_effective_range_routes_exhibit_nonvacuous_shared_reduction</code>, <code>neutral_effective_range_routes_realize_controlled_truncation</code>, <code>established_bethe_reduction_realizes_every_shared_claim</code>, <code>bethe_effective_range_model_inputs_establish_shared_grounding</code>, <code>neutral_effective_range_routes_establish_grounded_shared_reduction</code>, <code>grounded_bethe_reduction_transfers_every_shared_claim</code>, <code>effective_range_bound_state_extraction_model_retains_paper_semantics</code>, <code>shared_bound_state_grounding_setup_selects_extraction_setup</code>, <code>triplet_routes_make_shared_bound_state_extraction_applicable</code>, <code>bethe_bound_state_source_inputs_make_shared_extraction_applicable</code>, <code>bethe_bound_state_source_inputs_realize_source_structural_extraction_explanation</code>, <code>bethe_comparison_ground_state_and_triplet_evidence_realize_source_sensitive_bound_state_extraction</code>, <code>triplet_routes_establish_shared_bound_state_extraction</code>, <code>triplet_routes_exhibit_nonvacuous_shared_bound_state_extraction</code>, <code>triplet_routes_realize_qualified_parameter_evidence_support</code>, <code>established_bethe_bound_state_extraction_realizes_every_shared_claim</code>, <code>bethe_bound_state_model_inputs_establish_shared_grounding</code>, <code>triplet_routes_establish_grounded_shared_bound_state_extraction</code>, <code>grounded_bethe_bound_state_extraction_transfers_every_shared_claim</code>, <code>independent_routes_establish_complete_scoped_result</code>, <code>exact_phase_function_without_wave_square_does_not_supply_sine_squared_formula</code>, <code>exact_wave_square_without_phase_readout_does_not_supply_sine_squared_formula</code>, <code>equation_seventeen_without_positive_wave_number_is_not_physical</code>, <code>equation_seventeen_without_zero_phase_does_not_reach_maximum</code>, <code>named_neutral_cross_section_does_not_supply_equation_seventeen_formula</code>, <code>bound_state_label_does_not_supply_equation_nineteen</code>, <code>exact_comparison_identity_does_not_supply_low_energy_replacement</code>, <code>accurate_two_parameter_law_does_not_determine_potential_shape</code>, <code>proton_charge_calculation_does_not_supply_singlet_range_qualification</code>, <code>approximate_singlet_force_equality_does_not_supply_borrowed_range</code>, <code>approximate_charge_independence_does_not_establish_exact_equality</code>, <code>a_phase_law_does_not_supply_the_observable_cross_section_calculation</code>, <code>a_unitarity_bound_does_not_license_the_low_order_truncation_at_its_maximum</code>, <code>cross_channel_range_compatibility_does_not_select_a_shape_from_one_channel</code>, <code>detailed_high_energy_diagnostics_can_leave_the_discrepancy_unexplained</code>.</p>
+          <p><strong>Checked route-realization theorems:</strong> <code>every_source_claim_has_semantics</code>, <code>neutral_comparison_route_is_semantically_realized</code>, <code>effective_range_reduction_route_is_semantically_realized</code>, <code>neutral_cross_section_route_is_semantically_realized</code>, <code>accuracy_and_shape_route_is_semantically_realized</code>, <code>triplet_extraction_route_is_semantically_realized</code>, <code>singlet_range_qualification_route_is_semantically_realized</code>, <code>coulomb_comparison_route_is_semantically_realized</code>, <code>coulomb_theory_route_is_semantically_realized</code>, <code>coulomb_neutralization_route_is_semantically_realized</code>, <code>coulomb_threshold_route_is_semantically_realized</code>, <code>proton_experiment_route_is_semantically_realized</code>, <code>weighted_charge_route_is_semantically_realized</code>, <code>charge_estimate_route_is_semantically_realized</code>, <code>charge_comparison_route_is_semantically_realized</code>, <code>conditional_charge_shape_route_is_semantically_realized</code>, <code>complete_scoped_result_route_is_semantically_realized</code>, <code>all_routes_are_semantically_realizable</code>, <code>source_inputs_derive_the_actual_radial_comparison</code>, <code>source_interior_control_derives_the_physical_phase_error</code>.</p>
+          <p><strong>Checked source-map theorems:</strong> <code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, <code>routes_expose_declared_dependency_outputs</code>, <code>local_setup_steps_do_not_claim_unearned_predecessors</code>, <code>dependent_steps_name_inherited_outputs</code>, <code>calculation_and_interpretation_contracts_are_independent_hypotheses</code>, <code>result_steps_apply_selected_setups_and_contracts</code>, <code>neutral_result_depends_on_equations_7_10_11_13_and_14</code>, <code>cross_section_accuracy_and_triplet_are_siblings_after_reduction</code>, <code>singlet_borrowing_route_keeps_limitation_and_borrowing_distinct</code>, <code>accuracy_route_keeps_curvature_diagnostic_distinct</code>, <code>dependent_routes_consume_certified_predecessor_outputs</code>, <code>effective_range_result_retains_approximate_status</code>, <code>effective_range_result_retains_identification_bridge</code>, <code>cross_section_result_retains_calculation_and_truncation_warning</code>, <code>cross_section_route_exposes_equation_seventeen_formula</code>, <code>accuracy_result_retains_shape_interpretation</code>, <code>the_exact_coulomb_formula_does_not_use_either_range_approximation</code>, <code>neutralization_retains_two_independent_approximation_inputs</code>, <code>threshold_regularity_is_not_an_empirical_fit_or_range_replacement</code>, <code>proton_result_retains_empirical_status</code>, <code>high_energy_assessment_retains_open_status</code>, <code>charge_result_retains_approximate_and_interpretive_status</code>, <code>charge_route_uses_singlet_qualification_without_triplet_extraction</code>, <code>weighted_charge_comparison_is_independent_of_fits_and_unweighted_range_control</code>, <code>charge_estimation_and_force_interpretation_retain_separate_inputs</code>, <code>shape_extrapolation_is_conditional_on_an_author_expectation_not_a_computed_model</code>, <code>complete_result_retains_deferred_scope</code>, <code>complete_result_relies_on_every_substantive_route</code>.</p>
+          <p><strong>Semantic atoms:</strong> <code>neutralComparisonSetup</code>, <code>neutralComparisonCalculation</code>, <code>neutralRadialFormulaCalculation</code>, <code>neutralRadialFormulaReadout</code>, <code>exactNeutralComparison</code>, <code>effectiveRangeApproximationSetup</code>, <code>effectiveRangeReductionCalculation</code>, <code>effectiveRangeIdentificationBridge</code>, <code>neutralEffectiveRangeLaw</code>, <code>neutralCrossSectionSetup</code>, <code>neutralCrossSectionCalculation</code>, <code>neutralCrossSectionTruncationInterpretation</code>, <code>neutralCrossSectionAssessment</code>, <code>equationSeventeenCrossSectionFormula</code>, <code>higherOrderCalculation</code>, <code>curvatureDiagnosticInterpretation</code>, <code>shapeSensitivityInterpretation</code>, <code>accuracyAndShapeScope</code>, <code>tripletExtractionSetup</code>, <code>tripletExtractionCalculation</code>, <code>singletRangeDataLimitation</code>, <code>singletRangeBorrowingBridge</code>, <code>singletRangeAssessment</code>, <code>tripletExtractionResult</code>, <code>coulombComparisonSetup</code>, <code>coulombComparisonCalculation</code>, <code>coulombSourceFormula</code>, <code>coulombRangeReplacementCalculation</code>, <code>coulombIdentificationBridge</code>, <code>coulombEffectiveRangeLaw</code>, <code>coulombNeutralizationCalculation</code>, <code>coulombNeutralizationResult</code>, <code>coulombThresholdSetup</code>, <code>coulombThresholdRegularity</code>, <code>coulombThresholdResult</code>, <code>protonEmpiricalSetup</code>, <code>protonFitCalculation</code>, <code>highEnergyAssessment</code>, <code>protonEmpiricalResult</code>, <code>chargeComparisonSetup</code>, <code>chargeWeightedCalculation</code>, <code>chargeWeightedResult</code>, <code>chargeReadoutCalculation</code>, <code>chargeEstimateResult</code>, <code>chargeComparisonCalculation</code>, <code>chargeDependenceInterpretation</code>, <code>chargeComparisonResult</code>, <code>chargeShapeExpectation</code>, <code>chargeShapeErrorBudget</code>, <code>chargeShapeResult</code>, <code>paperScopeQualifications</code>, <code>completeScopedResult</code>.</p>
+          <p><strong>Source claims:</strong> <code>neutralSetup</code>, <code>neutralCalculation</code>, <code>neutralFormulaCalculation</code>, <code>neutralFormulaReadout</code>, <code>neutralResult</code>, <code>approximationSetup</code>, <code>reductionCalculation</code>, <code>effectiveRangeIdentification</code>, <code>effectiveRangeResult</code>, <code>crossSectionSetup</code>, <code>crossSectionCalculation</code>, <code>crossSectionInterpretation</code>, <code>crossSectionResult</code>, <code>crossSectionFormula</code>, <code>correctionCalculation</code>, <code>curvatureDiagnostic</code>, <code>shapeInterpretation</code>, <code>accuracyResult</code>, <code>tripletSetup</code>, <code>tripletCalculation</code>, <code>singletLimitation</code>, <code>singletBorrowing</code>, <code>singletAssessment</code>, <code>tripletResult</code>, <code>coulombSetup</code>, <code>coulombCalculation</code>, <code>coulombSourceFormula</code>, <code>coulombRangeReplacement</code>, <code>coulombIdentification</code>, <code>coulombResult</code>, <code>coulombNeutralizationCalculation</code>, <code>coulombNeutralizationResult</code>, <code>coulombThresholdSetup</code>, <code>coulombThresholdRegularity</code>, <code>coulombThresholdResult</code>, <code>protonSetup</code>, <code>protonFit</code>, <code>highEnergyAssessment</code>, <code>protonResult</code>, <code>chargeSetup</code>, <code>chargeWeightedCalculation</code>, <code>chargeWeightedResult</code>, <code>chargeReadoutCalculation</code>, <code>chargeEstimateResult</code>, <code>chargeCalculation</code>, <code>chargeInterpretation</code>, <code>chargeResult</code>, <code>chargeShapeExpectation</code>, <code>chargeShapeErrorBudget</code>, <code>chargeShapeResult</code>, <code>scopeQualifications</code>, <code>completeResult</code>.</p>
+          <p><strong>Source-ordered inference steps:</strong> <code>stateNeutralSetup</code>, <code>supplyNeutralCalculation</code>, <code>supplyNeutralRadialFormulaCalculation</code>, <code>deriveNeutralRadialFormulaReadout</code>, <code>deriveNeutralResult</code>, <code>stateApproximationSetup</code>, <code>supplyReductionCalculation</code>, <code>supplyEffectiveRangeIdentification</code>, <code>deriveEffectiveRangeResult</code>, <code>stateCrossSectionSetup</code>, <code>supplyCrossSectionCalculation</code>, <code>supplyCrossSectionInterpretation</code>, <code>deriveCrossSectionAssessment</code>, <code>deriveCrossSectionFormula</code>, <code>supplyCorrectionCalculation</code>, <code>interpretCurvatureDiagnostic</code>, <code>interpretShapeSensitivity</code>, <code>deriveAccuracyResult</code>, <code>stateTripletSetup</code>, <code>supplyTripletCalculation</code>, <code>deriveTripletResult</code>, <code>stateSingletLimitation</code>, <code>supplySingletBorrowing</code>, <code>deriveSingletAssessment</code>, <code>stateCoulombSetup</code>, <code>supplyCoulombCalculation</code>, <code>deriveCoulombSourceFormula</code>, <code>supplyCoulombRangeReplacement</code>, <code>supplyCoulombIdentification</code>, <code>deriveCoulombResult</code>, <code>supplyCoulombNeutralization</code>, <code>deriveCoulombNeutralization</code>, <code>stateCoulombThresholdSetup</code>, <code>supplyCoulombThresholdRegularity</code>, <code>deriveCoulombThreshold</code>, <code>stateProtonSetup</code>, <code>supplyProtonFit</code>, <code>assessHighEnergyData</code>, <code>deriveProtonResult</code>, <code>stateChargeSetup</code>, <code>supplyChargeWeightedCalculation</code>, <code>deriveChargeWeightedResult</code>, <code>supplyChargeReadoutCalculation</code>, <code>deriveChargeEstimate</code>, <code>supplyChargeCalculation</code>, <code>interpretChargeDependence</code>, <code>deriveChargeResult</code>, <code>stateChargeShapeExpectation</code>, <code>supplyChargeShapeErrorBudget</code>, <code>deriveChargeShapeAssessment</code>, <code>stateScopeQualifications</code>, <code>assembleCompleteResult</code>.</p>
+          <p><strong>Independent argument routes:</strong> <code>neutralComparison</code>, <code>effectiveRangeReduction</code>, <code>neutralCrossSection</code>, <code>accuracyAndShape</code>, <code>tripletExtraction</code>, <code>singletRangeQualification</code>, <code>coulombComparison</code>, <code>coulombTheory</code>, <code>coulombNeutralization</code>, <code>coulombThreshold</code>, <code>protonExperiment</code>, <code>chargeWeightedComparison</code>, <code>chargeEstimate</code>, <code>chargeComparison</code>, <code>chargeShapeAssessment</code>, <code>completeScopedResult</code>.</p>
+          <p><strong>Argument-route classifications:</strong> <code>exactFiniteRangeComparison</code>, <code>controlledLowEnergyReduction</code>, <code>sWaveCrossSectionUnitarity</code>, <code>higherOrderErrorAndShapeScope</code>, <code>boundStateDataExtraction</code>, <code>singletRangeDataQualification</code>, <code>exactChargedWaveComparison</code>, <code>coulombModifiedComparison</code>, <code>separateCoulombRemovalApproximation</code>, <code>nonresonantCoulombThreshold</code>, <code>empiricalLowAndHighEnergyAssessment</code>, <code>exactWeightedChargeComparison</code>, <code>controlledChargeReadout</code>, <code>counterfactualInteractionComparison</code>, <code>conditionalShapeExtrapolation</code>, <code>completePaperAssessment</code>.</p>
+        </div>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (248)</h3><p class="identifier-run"><code>the_integral_radial_equation_fixes_its_origin_value</code>, <code>the_regular_actual_waves_and_normalized_comparison_waves_have_distinct_origins</code>, <code>the_finite_radius_comparison_retains_the_boundary_remainder</code>, <code>the_actual_boundary_limit_yields_bethes_comparison_identity</code>, <code>the_replacement_integrand_is_the_actual_overlap_difference</code>, <code>the_actual_phase_residual_is_the_range_replacement_error</code>, <code>controlled_range_replacement_gives_a_phase_error_bound</code>, <code>exact_phase_agreement_at_nonzero_energy_requires_exact_range_agreement</code>, <code>the_actual_integral_error_bounds_the_range_replacement</code>, <code>a_quadratic_range_error_gives_a_quartic_phase_error</code>, <code>uniform_quadratic_range_control_derives_quartic_accuracy</code>, <code>uniform_radial_inputs_realize_shared_effective_range_expansion</code>, <code>the_phase_error_is_a_controlled_observable_approximation</code>, <code>the_weighted_sine_force_has_the_actual_integral</code>, <code>the_weighted_cosine_force_has_the_actual_integral</code>, <code>the_unmatched_free_waves_satisfy_actual_radial_equations</code>, <code>the_four_free_derivatives_are_actual</code>, <code>the_unmatched_boundary_is_not_an_independent_scalar</code>, <code>the_regular_wave_product_has_the_actual_integral</code>, <code>the_unmatched_free_waves_satisfy_both_finite_wronskian_identities</code>, <code>actual_free_radial_equations_do_not_supply_the_boundary_limit</code>, <code>the_nonzero_shape_remainder_obeys_the_exact_range_comparison</code>, <code>the_nonzero_shape_remainder_has_controlled_range_replacement</code>, <code>controlled_replacement_does_not_erase_the_actual_phase_remainder</code>, <code>a_continuous_range_can_approach_its_reference_only_linearly</code>, <code>continuity_and_zero_energy_agreement_do_not_supply_quartic_accuracy</code>, <code>equation_thirty_eight_retains_the_two_proton_reduced_mass</code>, <code>positive_proton_parameters_give_a_positive_bohr_radius</code>, <code>the_scaled_coulomb_potential_is_the_printed_radial_term</code>, <code>the_leading_comparison_has_the_actual_logarithmic_derivative</code>, <code>the_common_logarithmic_derivative_has_no_finite_origin_limit</code>, <code>each_actual_leading_derivative_diverges_but_their_difference_is_finite</code>, <code>the_source_series_is_summable</code>, <code>the_repulsive_coulomb_factor_is_positive_and_below_one</code>, <code>equation_forty_three_has_the_actual_positive_normalization</code>, <code>the_dimensionless_source_function_has_the_printed_coulomb_coefficient</code>, <code>omitting_the_additive_coulomb_function_changes_the_phase</code>, <code>the_dimensionless_plot_is_not_the_inverse_length_phase</code>, <code>a_controlled_charged_phase_error_need_not_be_zero</code>, <code>exact_energy_replacement_does_not_remove_the_neutralization_error</code>, <code>the_repulsive_penetration_factor_vanishes_at_large_eta</code>, <code>the_positive_radius_integral_equation_uses_the_actual_wave_derivative</code>, <code>the_regular_irregular_combination_has_an_actual_unit_origin_limit</code>, <code>the_actual_coulomb_basis_identifies_the_relative_nuclear_phase</code>, <code>the_same_radius_logarithm_cancels_before_the_origin_limit</code>, <code>actual_derivative_comparison_derives_the_charged_range_identity</code>, <code>the_actual_charged_overlap_control_bounds_the_effective_range_replacement</code>, <code>the_charged_range_replacement_controls_the_phase_instead_of_making_it_exact</code>, <code>the_dimensionless_plot_retains_the_bohr_radius_in_its_error_budget</code>, <code>neutralizing_the_same_nuclear_potential_has_its_own_range_error</code>, <code>energy_replacement_and_coulomb_removal_have_separate_error_budgets</code>, <code>a_realized_threshold_point_has_the_actual_relative_coulomb_phase</code>, <code>large_coulomb_parameter_is_an_actual_zero_momentum_limit</code>, <code>a_noncancelling_source_intercept_supplies_the_uniform_gap</code>, <code>the_charged_readout_recovers_the_actual_nuclear_phase_function</code>, <code>the_nuclear_partial_wave_strength_is_sine_squared_over_momentum_squared</code>, <code>a_uniform_gap_bounds_the_nuclear_partial_wave_by_the_penetration_factor</code>, <code>the_nonresonant_source_gap_makes_the_nuclear_contribution_vanish</code>, <code>the_resonant_diagnostic_has_actual_charged_phase_and_partial_wave_strength</code>, <code>an_exponentially_small_penetration_factor_does_not_by_itself_suppress_nuclear_scattering</code>, <code>the_same_potential_regular_waves_have_zero_origin_wronskian</code>, <code>the_finite_weighted_comparison_retains_its_boundary_difference</code>, <code>weighted_balance_and_the_actual_boundary_limit_give_zero_comparison_wronskian</code>, <code>the_neutral_comparison_derivative_is_the_negative_reciprocal_length</code>, <code>a_zero_wronskian_gives_logarithmic_slope_agreement_only_at_nonzero_values</code>, <code>the_linear_comparison_determines_the_equivalent_neutral_length</code>, <code>the_source_weighted_comparison_determines_the_equivalent_neutral_length</code>, <code>actual_wave_errors_control_the_readout_denominator</code>, <code>the_reciprocal_length_difference_uses_both_actual_denominators</code>, <code>controlled_wave_and_slope_errors_bound_the_reciprocal_length</code>, <code>the_printed_first_order_formula_has_an_explicit_rational_remainder</code>, <code>changing_only_the_intercept_has_calculated_value_and_slope_effects</code>, <code>the_controlled_wave_readout_retains_the_first_order_remainder</code>, <code>intercept_calibration_has_distinct_value_and_slope_error_factors</code>, <code>expansion_and_intercept_errors_are_added_before_the_inverse_readout</code>, <code>the_printed_plus_profile_and_minus_exterior_have_an_actual_linear_difference</code>, <code>asymptotic_matching_requires_the_parameter_sign_identification</code>, <code>one_nonzero_parameter_cannot_be_used_in_both_literal_asymptotic_conventions</code>, <code>a_depth_comparison_controls_the_actual_potential_only_with_common_range_and_shape</code>, <code>equal_depth_and_shape_do_not_control_potentials_with_different_ranges</code>, <code>equal_depth_and_range_do_not_control_potentials_with_different_shapes</code>, <code>a_common_shape_realizes_nonzero_but_controlled_potential_difference</code>, <code>different_actual_scattering_lengths_exclude_equal_nuclear_potentials</code>, <code>estimate_and_measurement_errors_require_a_strict_separation_margin</code>, <code>an_observed_length_difference_and_both_errors_bound_the_true_difference</code>, <code>both_reported_corrected_estimates_have_a_small_nonzero_inverse_length_gap</code>, <code>the_source_shape_bracket_has_a_gap_before_finite_length_corrections</code>, <code>any_bracketed_estimate_retains_the_reported_gap</code>, <code>the_source_radius_estimate_is_positive</code>, <code>Data.a_controlled_log_radius_error_has_its_own_reciprocal_length_error</code>, <code>the_diagnostic_slope_is_the_derivative_of_the_normalized_curve</code>, <code>small_wave_errors_need_not_give_a_small_inverse_length_error_near_a_pole</code>, <code>the_source_first_order_truncation_can_have_a_nonzero_remainder</code>, <code>reparameterizing_the_tail_sign_matches_but_literal_parameter_reuse_does_not</code>, <code>a_nonzero_reported_gap_with_only_nonstrict_error_separation_can_hide_equal_lengths</code>, <code>the_uncorrected_shape_bracket_does_not_supply_the_corrected_bracket</code>, <code>the_weight_is_the_actual_inverse_radius</code>, <code>the_overlap_error_is_smooth_and_nonnegative</code>, <code>overlap_primitive_derivative</code>, <code>weighted_primitive_derivative</code>, <code>the_actual_unweighted_integral_is_linear_in_the_radius</code>, <code>the_actual_weighted_integral_is_independent_of_the_radius</code>, <code>arbitrarily_small_unweighted_errors_do_not_give_small_origin_weighted_errors</code>, <code>the_same_unweighted_tolerance_fails_for_a_smooth_origin_regular_profile</code>, <code>the_zero_extension_has_the_actual_positive_axis_integral</code>, <code>the_extended_weight_is_the_actual_inverse_radius</code>, <code>the_zero_extension_is_continuous_and_vanishes_at_its_endpoints</code>, <code>the_zero_extension_and_its_weight_are_nonnegative</code>, <code>the_compact_profile_has_distinct_global_unweighted_and_weighted_norms</code>, <code>a_global_unweighted_error_bound_does_not_supply_the_same_coulomb_weighted_bound</code>, <code>the_laboratory_energy_range_conversion_is_positive</code>, <code>laboratory_energy_calibration_derives_the_effective_range_fit</code>, <code>calibrated_finite_samples_give_range_estimates_and_actual_phase_residuals</code>, <code>slope_uncertainty_propagates_through_the_actual_range_conversion</code>, <code>a_reported_range_retains_separate_slope_and_rounding_errors</code>, <code>positive_laboratory_energy_gives_positive_momentum</code>, <code>the_momentum_has_the_source_laboratory_energy</code>, <code>the_constructed_relative_phase_has_nonzero_sine</code>, <code>the_constructed_phase_realizes_the_actual_coulomb_plot</code>, <code>the_source_curve_is_realized_at_each_positive_energy</code>, <code>the_constructed_phase_matrix_has_unit_norm</code>, <code>positive_energy_realization_retains_the_physical_phase_and_unitarity</code>, <code>the_curved_plot_has_its_actual_first_derivative</code>, <code>the_actual_source_curve_has_the_fitted_derivative</code>, <code>the_actual_source_curve_has_the_quadratic_curvature</code>, <code>each_curvature_sign_is_compatible_with_a_controlled_low_energy_line</code>, <code>a_controlled_low_energy_line_does_not_supply_higher_energy_agreement</code>, <code>low_energy_fit_tolerance_does_not_select_the_actual_curvature_sign</code>, <code>the_control_has_positive_parameters_and_an_actual_laboratory_energy</code>, <code>each_control_curve_has_positive_energy_phase_calibration</code>, <code>each_positive_energy_sample_has_an_actual_phase_and_laboratory_calibration</code>, <code>the_control_sample_is_finite_physical_and_has_held_out_validation</code>, <code>matching_the_three_sample_values_gives_the_finite_fit</code>, <code>finite_fitting_and_validation_do_not_control_an_unsampled_low_energy</code>, <code>the_measured_laboratory_slope_does_not_have_the_relative_energy_range</code>, <code>equation_seven_normalizes_comparison_wave_at_origin</code>, <code>equation_seven_retains_k_cotangent_phase_function</code>, <code>equation_seven_gives_the_actual_comparison_origin_derivative</code>, <code>the_zero_energy_comparison_has_the_actual_scattering_length_slope</code>, <code>lower_radial_inputs_derive_the_infinite_comparison_identity</code>, <code>lower_radial_inputs_derive_the_source_formula_readout</code>, <code>equations_ten_eleven_and_thirteen_yield_zero_energy_relation</code>, <code>radial_comparison_and_formula_readout_yield_exact_neutral_identity</code>, <code>radial_comparison_yields_exact_neutral_identity</code>, <code>the_actual_interior_integral_control_derives_the_range_replacement</code>, <code>the_exact_neutral_comparison_and_controlled_replacement_bound_the_phase_error</code>, <code>controlled_zero_energy_replacement_yields_effective_range_law</code>, <code>the_effective_range_output_is_a_controlled_observable_approximation</code>, <code>the_selected_phase_error_is_quartic_under_quadratic_replacement_control</code>, <code>equation_seventeen_coherent_phase_readout_yields_sine_squared_formula</code>, <code>coherent_phase_function_vanishes_iff_phase_shift_cosine_vanishes</code>, <code>equation_seventeen_at_positive_wave_number_implies_unitarity_bound</code>, <code>equation_seventeen_and_zero_phase_saturate_unitarity_maximum</code>, <code>equation_seventeen_saturates_unitarity_maximum_iff_phase_vanishes</code>, <code>equation_seventeen_saturates_unitarity_maximum_iff_phase_shift_cosine_vanishes</code>, <code>equation_seventeen_nonzero_phase_is_strictly_below_unitarity_maximum</code>, <code>effective_range_phase_law_yields_unitarity_scoped_cross_section</code>, <code>established_neutral_cross_section_retains_equation_seventeen_formula</code>, <code>established_neutral_cross_section_retains_numerical_bound_and_maximum</code>, <code>established_neutral_cross_section_characterizes_saturation_by_zero_phase</code>, <code>established_neutral_cross_section_retains_both_equation_seventeen_forms</code>, <code>established_neutral_cross_section_characterizes_physical_phase_shift_maximum</code>, <code>established_neutral_cross_section_assessment_exposes_complete_route</code>, <code>small_shape_correction_supports_accuracy_not_shape_determination</code>, <code>accuracy_scope_retains_sign_sensitive_but_unresolved_curvature</code>, <code>accuracy_scope_retains_cross_channel_intrinsic_range_distinctions</code>, <code>bound_radial_comparison_has_nonvacuous_decaying_mode</code>, <code>bound_comparison_retains_normalization_and_actual_origin_derivative</code>, <code>bound_radial_comparison_has_negative_wave_number_square</code>, <code>bound_comparison_identity_derives_equation_nineteen</code>, <code>equation_nineteen_exposes_the_range_replacement_residual</code>, <code>equation_nineteen_range_replacement_yields_effective_range_form</code>, <code>equation_nineteen_and_signed_intensity_bound_the_triplet_range_error</code>, <code>limited_neutron_proton_singlet_data_retain_borrowed_range_assumption</code>, <code>singlet_range_assessment_retains_force_equality_and_borrowed_range</code>, <code>deuteron_and_scattering_data_extract_triplet_effective_range</code>, <code>triplet_extraction_retains_actual_bound_state_asymptotics</code>, <code>established_triplet_extraction_exposes_complete_route</code>, <code>established_triplet_extraction_retains_bound_state_relation_control</code>, <code>the_charged_scattering_point_is_distinct_from_its_zero_energy_reference</code>, <code>the_charged_data_retain_the_zero_energy_intercept_definition</code>, <code>actual_coulomb_comparison_inputs_derive_the_exact_boundary_identity</code>, <code>actual_coulomb_comparison_inputs_recover_the_printed_source_function</code>, <code>the_coulomb_source_formula_is_established_before_range_replacement</code>, <code>coulomb_comparison_yields_modified_effective_range_law</code>, <code>established_coulomb_comparison_and_range_control_yield_the_modified_law</code>, <code>the_neutralized_range_requires_its_own_coulomb_removal_calculation</code>, <code>the_charged_law_and_independent_neutralization_control_give_the_combined_error</code>, <code>the_nonresonant_threshold_route_suppresses_only_the_nuclear_partial_wave</code>, <code>proton_data_support_low_energy_line_but_leave_high_energy_discrepancy</code>, <code>established_proton_result_retains_finite_data_and_the_derived_range_fit</code>, <code>established_proton_result_distinguishes_the_two_high_energy_measurements</code>, <code>established_proton_result_propagates_slope_and_rounding_uncertainties</code>, <code>established_proton_result_retains_detailed_high_energy_diagnostics</code>, <code>the_weighted_charge_comparison_precedes_the_empirical_readout</code>, <code>the_charge_readout_uses_the_same_zero_energy_coulomb_source</code>, <code>the_charge_estimate_retains_radius_fit_wave_and_truncation_errors</code>, <code>proton_neutron_comparison_finds_small_but_definite_force_difference</code>, <code>established_charge_comparison_retains_robustness_and_conditions</code>, <code>extrapolating_to_other_shapes_retains_the_author_expectation_and_error_budget</code>, <code>effective_range_reduction_model_retains_paper_semantics</code>, <code>shared_grounding_setup_selects_low_energy_effective_range_setup</code>, <code>shared_low_energy_setup_recovers_neutral_reduction_inputs</code>, <code>shared_established_two_parameter_law_recovers_neutral_effective_range_law</code>, <code>neutral_effective_range_law_establishes_shared_two_parameter_law</code>, <code>neutral_effective_range_routes_make_shared_route_applicable</code>, <code>bethe_source_inputs_make_shared_reduction_applicable</code>, <code>bethe_source_inputs_realize_structural_effective_range_reduction_explanation</code>, <code>bethe_source_derivation_makes_shared_reduction_applicable</code>, <code>bethe_source_inputs_realize_source_structural_effective_range_reduction_explanation</code>, <code>bethe_source_inputs_realize_source_effective_range_derivational_reduction</code>, <code>neutral_effective_range_routes_realize_derivational_reduction</code>, <code>neutral_effective_range_routes_establish_shared_reduction</code>, <code>neutral_effective_range_routes_exhibit_nonvacuous_shared_reduction</code>, <code>neutral_effective_range_routes_realize_controlled_truncation</code>, <code>established_bethe_reduction_realizes_every_shared_claim</code>, <code>bethe_effective_range_model_inputs_establish_shared_grounding</code>, <code>neutral_effective_range_routes_establish_grounded_shared_reduction</code>, <code>grounded_bethe_reduction_transfers_every_shared_claim</code>, <code>effective_range_bound_state_extraction_model_retains_paper_semantics</code>, <code>shared_bound_state_grounding_setup_selects_extraction_setup</code>, <code>triplet_routes_make_shared_bound_state_extraction_applicable</code>, <code>bethe_bound_state_source_inputs_make_shared_extraction_applicable</code>, <code>bethe_bound_state_source_inputs_realize_source_structural_extraction_explanation</code>, <code>bethe_comparison_ground_state_and_triplet_evidence_realize_source_sensitive_bound_state_extraction</code>, <code>triplet_routes_establish_shared_bound_state_extraction</code>, <code>triplet_routes_exhibit_nonvacuous_shared_bound_state_extraction</code>, <code>triplet_routes_realize_qualified_parameter_evidence_support</code>, <code>established_bethe_bound_state_extraction_realizes_every_shared_claim</code>, <code>bethe_bound_state_model_inputs_establish_shared_grounding</code>, <code>triplet_routes_establish_grounded_shared_bound_state_extraction</code>, <code>grounded_bethe_bound_state_extraction_transfers_every_shared_claim</code>, <code>independent_routes_establish_complete_scoped_result</code>, <code>exact_phase_function_without_wave_square_does_not_supply_sine_squared_formula</code>, <code>exact_wave_square_without_phase_readout_does_not_supply_sine_squared_formula</code>, <code>equation_seventeen_without_positive_wave_number_is_not_physical</code>, <code>equation_seventeen_without_zero_phase_does_not_reach_maximum</code>, <code>named_neutral_cross_section_does_not_supply_equation_seventeen_formula</code>, <code>bound_state_label_does_not_supply_equation_nineteen</code>, <code>exact_comparison_identity_does_not_supply_low_energy_replacement</code>, <code>accurate_two_parameter_law_does_not_determine_potential_shape</code>, <code>proton_charge_calculation_does_not_supply_singlet_range_qualification</code>, <code>approximate_singlet_force_equality_does_not_supply_borrowed_range</code>, <code>approximate_charge_independence_does_not_establish_exact_equality</code>, <code>a_phase_law_does_not_supply_the_observable_cross_section_calculation</code>, <code>a_unitarity_bound_does_not_license_the_low_order_truncation_at_its_maximum</code>, <code>cross_channel_range_compatibility_does_not_select_a_shape_from_one_channel</code>, <code>detailed_high_energy_diagnostics_can_leave_the_discrepancy_unexplained</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (20)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>neutral_comparison_route_is_semantically_realized</code>, <code>effective_range_reduction_route_is_semantically_realized</code>, <code>neutral_cross_section_route_is_semantically_realized</code>, <code>accuracy_and_shape_route_is_semantically_realized</code>, <code>triplet_extraction_route_is_semantically_realized</code>, <code>singlet_range_qualification_route_is_semantically_realized</code>, <code>coulomb_comparison_route_is_semantically_realized</code>, <code>coulomb_theory_route_is_semantically_realized</code>, <code>coulomb_neutralization_route_is_semantically_realized</code>, <code>coulomb_threshold_route_is_semantically_realized</code>, <code>proton_experiment_route_is_semantically_realized</code>, <code>weighted_charge_route_is_semantically_realized</code>, <code>charge_estimate_route_is_semantically_realized</code>, <code>charge_comparison_route_is_semantically_realized</code>, <code>conditional_charge_shape_route_is_semantically_realized</code>, <code>complete_scoped_result_route_is_semantically_realized</code>, <code>all_routes_are_semantically_realizable</code>, <code>source_inputs_derive_the_actual_radial_comparison</code>, <code>source_interior_control_derives_the_physical_phase_error</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (32)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, <code>routes_expose_declared_dependency_outputs</code>, <code>local_setup_steps_do_not_claim_unearned_predecessors</code>, <code>dependent_steps_name_inherited_outputs</code>, <code>calculation_and_interpretation_contracts_are_independent_hypotheses</code>, <code>result_steps_apply_selected_setups_and_contracts</code>, <code>neutral_result_depends_on_equations_7_10_11_13_and_14</code>, <code>cross_section_accuracy_and_triplet_are_siblings_after_reduction</code>, <code>singlet_borrowing_route_keeps_limitation_and_borrowing_distinct</code>, <code>accuracy_route_keeps_curvature_diagnostic_distinct</code>, <code>dependent_routes_consume_certified_predecessor_outputs</code>, <code>effective_range_result_retains_approximate_status</code>, <code>effective_range_result_retains_identification_bridge</code>, <code>cross_section_result_retains_calculation_and_truncation_warning</code>, <code>cross_section_route_exposes_equation_seventeen_formula</code>, <code>accuracy_result_retains_shape_interpretation</code>, <code>the_exact_coulomb_formula_does_not_use_either_range_approximation</code>, <code>neutralization_retains_two_independent_approximation_inputs</code>, <code>threshold_regularity_is_not_an_empirical_fit_or_range_replacement</code>, <code>proton_result_retains_empirical_status</code>, <code>high_energy_assessment_retains_open_status</code>, <code>charge_result_retains_approximate_and_interpretive_status</code>, <code>charge_route_uses_singlet_qualification_without_triplet_extraction</code>, <code>weighted_charge_comparison_is_independent_of_fits_and_unweighted_range_control</code>, <code>charge_estimation_and_force_interpretation_retain_separate_inputs</code>, <code>shape_extrapolation_is_conditional_on_an_author_expectation_not_a_computed_model</code>, <code>complete_result_retains_deferred_scope</code>, <code>complete_result_relies_on_every_substantive_route</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (52)</h3><p class="identifier-run"><code>neutralComparisonSetup</code>, <code>neutralComparisonCalculation</code>, <code>neutralRadialFormulaCalculation</code>, <code>neutralRadialFormulaReadout</code>, <code>exactNeutralComparison</code>, <code>effectiveRangeApproximationSetup</code>, <code>effectiveRangeReductionCalculation</code>, <code>effectiveRangeIdentificationBridge</code>, <code>neutralEffectiveRangeLaw</code>, <code>neutralCrossSectionSetup</code>, <code>neutralCrossSectionCalculation</code>, <code>neutralCrossSectionTruncationInterpretation</code>, <code>neutralCrossSectionAssessment</code>, <code>equationSeventeenCrossSectionFormula</code>, <code>higherOrderCalculation</code>, <code>curvatureDiagnosticInterpretation</code>, <code>shapeSensitivityInterpretation</code>, <code>accuracyAndShapeScope</code>, <code>tripletExtractionSetup</code>, <code>tripletExtractionCalculation</code>, <code>singletRangeDataLimitation</code>, <code>singletRangeBorrowingBridge</code>, <code>singletRangeAssessment</code>, <code>tripletExtractionResult</code>, <code>coulombComparisonSetup</code>, <code>coulombComparisonCalculation</code>, <code>coulombSourceFormula</code>, <code>coulombRangeReplacementCalculation</code>, <code>coulombIdentificationBridge</code>, <code>coulombEffectiveRangeLaw</code>, <code>coulombNeutralizationCalculation</code>, <code>coulombNeutralizationResult</code>, <code>coulombThresholdSetup</code>, <code>coulombThresholdRegularity</code>, <code>coulombThresholdResult</code>, <code>protonEmpiricalSetup</code>, <code>protonFitCalculation</code>, <code>highEnergyAssessment</code>, <code>protonEmpiricalResult</code>, <code>chargeComparisonSetup</code>, <code>chargeWeightedCalculation</code>, <code>chargeWeightedResult</code>, <code>chargeReadoutCalculation</code>, <code>chargeEstimateResult</code>, <code>chargeComparisonCalculation</code>, <code>chargeDependenceInterpretation</code>, <code>chargeComparisonResult</code>, <code>chargeShapeExpectation</code>, <code>chargeShapeErrorBudget</code>, <code>chargeShapeResult</code>, <code>paperScopeQualifications</code>, <code>completeScopedResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (52)</h3><p class="identifier-run"><code>neutralSetup</code>, <code>neutralCalculation</code>, <code>neutralFormulaCalculation</code>, <code>neutralFormulaReadout</code>, <code>neutralResult</code>, <code>approximationSetup</code>, <code>reductionCalculation</code>, <code>effectiveRangeIdentification</code>, <code>effectiveRangeResult</code>, <code>crossSectionSetup</code>, <code>crossSectionCalculation</code>, <code>crossSectionInterpretation</code>, <code>crossSectionResult</code>, <code>crossSectionFormula</code>, <code>correctionCalculation</code>, <code>curvatureDiagnostic</code>, <code>shapeInterpretation</code>, <code>accuracyResult</code>, <code>tripletSetup</code>, <code>tripletCalculation</code>, <code>singletLimitation</code>, <code>singletBorrowing</code>, <code>singletAssessment</code>, <code>tripletResult</code>, <code>coulombSetup</code>, <code>coulombCalculation</code>, <code>coulombSourceFormula</code>, <code>coulombRangeReplacement</code>, <code>coulombIdentification</code>, <code>coulombResult</code>, <code>coulombNeutralizationCalculation</code>, <code>coulombNeutralizationResult</code>, <code>coulombThresholdSetup</code>, <code>coulombThresholdRegularity</code>, <code>coulombThresholdResult</code>, <code>protonSetup</code>, <code>protonFit</code>, <code>highEnergyAssessment</code>, <code>protonResult</code>, <code>chargeSetup</code>, <code>chargeWeightedCalculation</code>, <code>chargeWeightedResult</code>, <code>chargeReadoutCalculation</code>, <code>chargeEstimateResult</code>, <code>chargeCalculation</code>, <code>chargeInterpretation</code>, <code>chargeResult</code>, <code>chargeShapeExpectation</code>, <code>chargeShapeErrorBudget</code>, <code>chargeShapeResult</code>, <code>scopeQualifications</code>, <code>completeResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (52)</h3><p class="identifier-run"><code>stateNeutralSetup</code>, <code>supplyNeutralCalculation</code>, <code>supplyNeutralRadialFormulaCalculation</code>, <code>deriveNeutralRadialFormulaReadout</code>, <code>deriveNeutralResult</code>, <code>stateApproximationSetup</code>, <code>supplyReductionCalculation</code>, <code>supplyEffectiveRangeIdentification</code>, <code>deriveEffectiveRangeResult</code>, <code>stateCrossSectionSetup</code>, <code>supplyCrossSectionCalculation</code>, <code>supplyCrossSectionInterpretation</code>, <code>deriveCrossSectionAssessment</code>, <code>deriveCrossSectionFormula</code>, <code>supplyCorrectionCalculation</code>, <code>interpretCurvatureDiagnostic</code>, <code>interpretShapeSensitivity</code>, <code>deriveAccuracyResult</code>, <code>stateTripletSetup</code>, <code>supplyTripletCalculation</code>, <code>deriveTripletResult</code>, <code>stateSingletLimitation</code>, <code>supplySingletBorrowing</code>, <code>deriveSingletAssessment</code>, <code>stateCoulombSetup</code>, <code>supplyCoulombCalculation</code>, <code>deriveCoulombSourceFormula</code>, <code>supplyCoulombRangeReplacement</code>, <code>supplyCoulombIdentification</code>, <code>deriveCoulombResult</code>, <code>supplyCoulombNeutralization</code>, <code>deriveCoulombNeutralization</code>, <code>stateCoulombThresholdSetup</code>, <code>supplyCoulombThresholdRegularity</code>, <code>deriveCoulombThreshold</code>, <code>stateProtonSetup</code>, <code>supplyProtonFit</code>, <code>assessHighEnergyData</code>, <code>deriveProtonResult</code>, <code>stateChargeSetup</code>, <code>supplyChargeWeightedCalculation</code>, <code>deriveChargeWeightedResult</code>, <code>supplyChargeReadoutCalculation</code>, <code>deriveChargeEstimate</code>, <code>supplyChargeCalculation</code>, <code>interpretChargeDependence</code>, <code>deriveChargeResult</code>, <code>stateChargeShapeExpectation</code>, <code>supplyChargeShapeErrorBudget</code>, <code>deriveChargeShapeAssessment</code>, <code>stateScopeQualifications</code>, <code>assembleCompleteResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (16)</h3><p class="identifier-run"><code>neutralComparison</code>, <code>effectiveRangeReduction</code>, <code>neutralCrossSection</code>, <code>accuracyAndShape</code>, <code>tripletExtraction</code>, <code>singletRangeQualification</code>, <code>coulombComparison</code>, <code>coulombTheory</code>, <code>coulombNeutralization</code>, <code>coulombThreshold</code>, <code>protonExperiment</code>, <code>chargeWeightedComparison</code>, <code>chargeEstimate</code>, <code>chargeComparison</code>, <code>chargeShapeAssessment</code>, <code>completeScopedResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (16)</h3><p class="identifier-run"><code>exactFiniteRangeComparison</code>, <code>controlledLowEnergyReduction</code>, <code>sWaveCrossSectionUnitarity</code>, <code>higherOrderErrorAndShapeScope</code>, <code>boundStateDataExtraction</code>, <code>singletRangeDataQualification</code>, <code>exactChargedWaveComparison</code>, <code>coulombModifiedComparison</code>, <code>separateCoulombRemovalApproximation</code>, <code>nonresonantCoulombThreshold</code>, <code>empiricalLowAndHighEnergyAssessment</code>, <code>exactWeightedChargeComparison</code>, <code>controlledChargeReadout</code>, <code>counterfactualInteractionComparison</code>, <code>conditionalShapeExtrapolation</code>, <code>completePaperAssessment</code></p></div>
+      </section>
+    </details>
+          <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="neutralComparison">
+        <h3 data-route-field="identifier"><code>neutralComparison</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactFiniteRangeComparison</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateNeutralSetup</code>, <code>supplyNeutralCalculation</code>, <code>supplyNeutralRadialFormulaCalculation</code>, <code>deriveNeutralRadialFormulaReadout</code>, <code>deriveNeutralResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>neutralFormulaReadout</code>, <code>neutralResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="effectiveRangeReduction">
+        <h3 data-route-field="identifier"><code>effectiveRangeReduction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>controlledLowEnergyReduction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>neutralComparison</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateApproximationSetup</code>, <code>supplyReductionCalculation</code>, <code>supplyEffectiveRangeIdentification</code>, <code>deriveEffectiveRangeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>effectiveRangeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="neutralCrossSection">
+        <h3 data-route-field="identifier"><code>neutralCrossSection</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>sWaveCrossSectionUnitarity</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>effectiveRangeReduction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCrossSectionSetup</code>, <code>supplyCrossSectionCalculation</code>, <code>supplyCrossSectionInterpretation</code>, <code>deriveCrossSectionAssessment</code>, <code>deriveCrossSectionFormula</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>crossSectionResult</code>, <code>crossSectionFormula</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="accuracyAndShape">
+        <h3 data-route-field="identifier"><code>accuracyAndShape</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>higherOrderErrorAndShapeScope</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>effectiveRangeReduction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyCorrectionCalculation</code>, <code>interpretCurvatureDiagnostic</code>, <code>interpretShapeSensitivity</code>, <code>deriveAccuracyResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>accuracyResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="tripletExtraction">
+        <h3 data-route-field="identifier"><code>tripletExtraction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>boundStateDataExtraction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>effectiveRangeReduction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateTripletSetup</code>, <code>supplyTripletCalculation</code>, <code>deriveTripletResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>tripletResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="singletRangeQualification">
+        <h3 data-route-field="identifier"><code>singletRangeQualification</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>singletRangeDataQualification</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSingletLimitation</code>, <code>supplySingletBorrowing</code>, <code>deriveSingletAssessment</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>singletAssessment</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="coulombComparison">
+        <h3 data-route-field="identifier"><code>coulombComparison</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactChargedWaveComparison</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCoulombSetup</code>, <code>supplyCoulombCalculation</code>, <code>deriveCoulombSourceFormula</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>coulombSourceFormula</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="coulombTheory">
+        <h3 data-route-field="identifier"><code>coulombTheory</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>coulombModifiedComparison</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>coulombComparison</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyCoulombRangeReplacement</code>, <code>supplyCoulombIdentification</code>, <code>deriveCoulombResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>coulombResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="coulombNeutralization">
+        <h3 data-route-field="identifier"><code>coulombNeutralization</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>separateCoulombRemovalApproximation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>coulombComparison</code>, <code>coulombTheory</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyCoulombNeutralization</code>, <code>deriveCoulombNeutralization</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>coulombNeutralizationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="coulombThreshold">
+        <h3 data-route-field="identifier"><code>coulombThreshold</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>nonresonantCoulombThreshold</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCoulombThresholdSetup</code>, <code>supplyCoulombThresholdRegularity</code>, <code>deriveCoulombThreshold</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>coulombThresholdResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="protonExperiment">
+        <h3 data-route-field="identifier"><code>protonExperiment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>empiricalLowAndHighEnergyAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>coulombTheory</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateProtonSetup</code>, <code>supplyProtonFit</code>, <code>assessHighEnergyData</code>, <code>deriveProtonResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>protonResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="chargeWeightedComparison">
+        <h3 data-route-field="identifier"><code>chargeWeightedComparison</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactWeightedChargeComparison</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateChargeSetup</code>, <code>supplyChargeWeightedCalculation</code>, <code>deriveChargeWeightedResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>chargeWeightedResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="chargeEstimate">
+        <h3 data-route-field="identifier"><code>chargeEstimate</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>controlledChargeReadout</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>chargeWeightedComparison</code>, <code>coulombComparison</code>, <code>protonExperiment</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyChargeReadoutCalculation</code>, <code>deriveChargeEstimate</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>chargeEstimateResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="chargeComparison">
+        <h3 data-route-field="identifier"><code>chargeComparison</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>counterfactualInteractionComparison</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>chargeEstimate</code>, <code>protonExperiment</code>, <code>singletRangeQualification</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyChargeCalculation</code>, <code>interpretChargeDependence</code>, <code>deriveChargeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>chargeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="chargeShapeAssessment">
+        <h3 data-route-field="identifier"><code>chargeShapeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conditionalShapeExtrapolation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateChargeShapeExpectation</code>, <code>supplyChargeShapeErrorBudget</code>, <code>deriveChargeShapeAssessment</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>chargeShapeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeScopedResult">
+        <h3 data-route-field="identifier"><code>completeScopedResult</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>neutralComparison</code>, <code>effectiveRangeReduction</code>, <code>neutralCrossSection</code>, <code>accuracyAndShape</code>, <code>tripletExtraction</code>, <code>singletRangeQualification</code>, <code>coulombComparison</code>, <code>coulombTheory</code>, <code>coulombNeutralization</code>, <code>coulombThreshold</code>, <code>protonExperiment</code>, <code>chargeWeightedComparison</code>, <code>chargeEstimate</code>, <code>chargeComparison</code>, <code>chargeShapeAssessment</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScopeQualifications</code>, <code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopeQualifications</code>, <code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong>
+      This edition translates proposition-valued Lean content into expository
+      physics prose while preserving route boundaries and epistemic qualifiers.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/Bethe1949.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/Bethe1949/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/Bethe1949/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>
+    ← Return to reading
+  </button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-neutral-comparison","label":"Exact result: neutral comparison","terms":["exact neutral comparison","neutral comparison identity","exact finite-range comparison identity"]},
+      {"target":"concept-energy-dependent-range","label":"Concept: energy-dependent range","terms":["energy-dependent range","exact zero-energy relation"]},
+      {"target":"concept-effective-range-law","label":"Approximation: neutral effective-range law","terms":["neutral effective-range law","two-parameter effective-range law","two-parameter neutral law"]},
+      {"target":"concept-zero-energy-replacement","label":"Approximation: zero-energy replacement","terms":["zero-energy interior replacement","controlled zero-energy replacement","interior-wave replacement"]},
+      {"target":"concept-neutral-cross-section","label":"Calculation: neutral cross section","terms":["neutral cross section","observable cross section","unitarity maximum","truncation warning"]},
+      {"target":"concept-shape-correction","label":"Calculation: shape correction","terms":["higher-order shape correction","shape coefficient","shape-dependent correction"]},
+      {"target":"concept-shape-scope","label":"Scope: potential shape","terms":["potential-shape scope","detailed potential shape","shape determination","upward curvature","downward curvature","significant deviation"]},
+      {"target":"concept-triplet-extraction","label":"Extraction: triplet effective range","terms":["triplet bound-state extraction","triplet extraction","reported triplet effective range"]},
+      {"target":"concept-singlet-qualification","label":"Scope: singlet range","terms":["singlet range qualification","singlet assessment","singlet range"]},
+      {"target":"concept-coulomb-law","label":"Approximation: Coulomb-modified law","terms":["Coulomb-modified effective-range law","Coulomb-modified law","modified low-energy law"]},
+      {"target":"concept-proton-fit","label":"Evidence: low-energy proton fit","terms":["low-energy proton fit","proton empirical assessment","linear low-energy plot"]},
+      {"target":"concept-high-energy-open","label":"Open: high-energy discrepancy","terms":["open high-energy discrepancy","high-energy discrepancy","unexplained high-energy discrepancy"]},
+      {"target":"concept-same-potential","label":"Counterfactual: same potential","terms":["same-potential counterfactual","counterfactual neutralization","counterfactual interaction comparison"]},
+      {"target":"concept-charge-dependence","label":"Interpretation: charge dependence","terms":["qualified charge dependence","small but definite force difference","approximate charge independence"]},
+      {"target":"concept-deferred-scope","label":"Scope: deferred extensions","terms":["deferred extensions","tensor-force extension","deuteron photoeffect extensions"]},
+      {"target":"concept-grounding","label":"Concept: theory/model/world grounding","terms":["theory/model/world grounding","shared low-energy reduction","shared bound-state extraction"]},
+      {"target":"eq-neutral-identity","label":"Equation 1: neutral identity","terms":["boundary–overlap identity","radial overlap"]},
+      {"target":"eq-zero-energy-relation","label":"Equation 2: zero-energy relation","terms":["phase function","reciprocal scattering length"]},
+      {"target":"eq-effective-range-law","label":"Equation 3: effective-range law","terms":["constant effective range","low-energy replacement"]},
+      {"target":"eq-neutral-cross-section","label":"Equation 4: neutral cross section","terms":["S-wave cross section","unitarity bound","cross-section maximum"]},
+      {"target":"eq-shape-correction","label":"Equation 5: shape correction","terms":["accurate approximation","first shape-dependent term"]},
+      {"target":"eq-triplet-extraction","label":"Equation 6: triplet extraction","terms":["deuteron binding datum","low-energy triplet scattering datum"]},
+      {"target":"eq-coulomb-identity","label":"Equation 7: Coulomb identity","terms":["Coulomb boundary–overlap identity","Coulomb comparison waves"]},
+      {"target":"eq-coulomb-law","label":"Equation 8: Coulomb law","terms":["zero-energy barrier suppression","Coulomb interior-wave replacement"]},
+      {"target":"eq-proton-fit","label":"Equation 9: proton fit","terms":["straight line","range extraction"]},
+      {"target":"eq-charge-comparison","label":"Equation 10: charge comparison","terms":["equivalent neutral reciprocal length","beyond experimental uncertainty"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

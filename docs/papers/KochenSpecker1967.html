@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Kochen and Specker's 1967 hidden-variable paper.">
+  <title>The Problem of Hidden Variables in Quantum Mechanics — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 096</span></div>
+      <p class="kicker">Formal reconstruction · Statistical adequacy, functional relations, partial algebras, the finite 117-direction obstruction, spin-one measurement, experimental qualification, a positive spin-half model, von Neumann's extra premise, and quantum logic</p>
+      <h1>The Problem of Hidden Variables in Quantum Mechanics</h1>
+      <p class="subtitle">Why reproducing probabilities is not yet a classical reinterpretation, how a finite family of spin-one propositions defeats context-independent values, and why the result neither erases the paper's positive two-dimensional model nor turns an unperformed proposal into an experiment</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> S. Kochen and E. P. Specker</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.KochenSpecker1967</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">A product hidden-state construction can reproduce the probability distribution of every observable while failing to preserve functions of observables, so statistical agreement alone is not a successful classical reinterpretation. Requiring both statistical adequacy and value preservation under observable functions leads, through a supplied partial-algebra bridge, to a commutative embedding. Restricting such an embedding to proposition projectors would produce a global binary coloring. A supplied finite calculation selects 117 directions and proves that no assignment can choose exactly one projector in every complete compatible context; therefore there is no context-independent projector model, no required commutative embedding, and no successful spin-one reinterpretation of the selected kind. A separate spin-one operator calculation represents each directional zero-spin proposition in prepared orthohelium and turns every orthogonal triple into a complete projector context. A rhombic-field measurement bridge makes each such context testable. Hence every hidden-state global prediction fails the exactly-one condition in some experimentally testable context—the paper's main conclusion. The encoded status remains qualified: related rhombic experiments agree with the calculation, but the direct orthohelium experiment was not performed. Splitting one quantum observable into several classical observables does not evade the obstruction because any nontrivial homomorphic relation would still produce an excluded commutative image. In contrast, a supplied sphere-and-disk spin-half calculation gives a positive restricted classical model preserving observable functions and compatible algebra; stationarity is separately required to extend individual-experiment probabilities through the intervals between experiments. This model exposes unrestricted additivity for noncommeasurable observables as von Neumann's extra premise. Finally, an imported model-theoretic bridge turns the finite coloring obstruction into a classical tautology with a meaningful quantum refutation.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">9 routes · 29 semantic claims · 29 sourced steps · 4 independent roots · 1 rejected statistical-only criterion · 1 finite 117-direction coloring obstruction · 1 partial-algebra embedding no-go · 1 spin-one physical no-go as main conclusion · 1 independently qualified experimental-status route · 1 rejected observable-splitting escape · 1 positive restricted spin-half model · 1 von Neumann premise diagnosis · 1 imported quantum-logic bridge · 1 grounded shared projector-valuation adapter · 14 formal countermodels</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The reconstruction begins by asking what a classical hidden-variable reinterpretation must preserve. Matching every quantum expectation by hidden-state averaging is too weak: independent random variables can reproduce all marginal statistics while violating the functional relation between an observable and a function of that observable. The selected success criterion therefore combines statistical adequacy with value preservation under every observable function.</p>
+        <p>For the spin-one system, a paper-local bridge turns that criterion into an embedding of the commeasurable partial algebra in a commutative algebra. On proposition projectors the embedding would induce a binary valuation. The finite 117-direction construction supplies a family of complete contexts for which no global assignment selects exactly one projector in each context. The spin-one and rhombic-field calculations then convert that combinatorial obstruction into the main physical statement: every context-independent global prediction is contradicted by some context that the proposed apparatus can test.</p>
+        <p>The paper also establishes the limits of that conclusion. The direct orthohelium test is recorded as unperformed. A many-valued or observable-splitting reformulation still reduces to an excluded commutative image. But a restricted spin-half system admits a positive classical construction, and this construction pinpoints unrestricted additivity—not compatible additivity—as the extra premise behind the older von Neumann no-go argument. A final imported correspondence carries the finite obstruction into quantum logic.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every criterion, obstruction, physical bridge, qualification, positive model, and logical consequence below comes only from <code>KochenSpecker1967.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The finite graph construction, spin-one operator relations, rhombic-field calculation, homomorphic reduction, sphere-and-disk/Abel-equation solution, stationarity bridge, von Neumann calculation, and model-theoretic correspondence remain explicit proposition-valued inputs. The edition does not infer a universal ban on hidden variables, identify probability matching with functional preservation, or describe the proposed direct test as completed.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#criterion">2 · Reinterpretation criterion</a><a href="#finite">3 · Finite obstruction</a><a href="#physical">4 · Spin-one realization</a><a href="#splitting">5 · Observable splitting</a><a href="#spin-half">6 · Positive spin-half model</a><a href="#von-neumann">7 · von Neumann premise</a><a href="#quantum-logic">8 · Quantum logic</a><a href="#shared">9 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The finite no-go is central, but it is not the whole paper</h2></div>
+        <p class="lead dropcap">Four routes begin independently: the statistical-criterion critique, the finite projector obstruction, the experimental-status assessment, and the positive spin-half model. The finite obstruction feeds four different consequences—failure of the required commutative embedding, the spin-one physical no-go, rejection of observable splitting, and a quantum-logic separation. The spin-half model separately feeds the von Neumann critique.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-independent"><div class="route-node entropy"><strong>Statistical criterion</strong><span>all marginals reproduced · functional relations fail · statistical agreement rejected as sufficient</span></div><div class="route-node primary"><strong>Finite projector obstruction</strong><span>117 directions · complete contexts · no global exactly-one coloring</span></div><div class="route-node warning"><strong>Experimental status</strong><span>related agreement · direct orthohelium test not performed</span></div><div class="route-node mode"><strong>Spin-half model</strong><span>positive restricted reconstruction · stationarity and sequential probabilities</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ two independent families of consequences</div>
+          <div class="route-independent"><div class="route-node extension"><strong>Finite-obstruction branches</strong><span>no commutative embedding · spin-one testable no-go · no splitting escape · quantum-logic separation</span></div><div class="route-node extension"><strong>Spin-half branch</strong><span>compatible algebra preserved · unrestricted additivity rejected · von Neumann premise identified</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ source-map main conclusion</div>
+          <div class="route-node primary"><strong>Physical prediction no-go</strong><span>every global hidden-state prediction fails in some complete rhombic-field-testable context</span></div>
+          <figcaption id="route-caption">Figure 1. Nine routes and four roots. The physical no-go is the designated main conclusion; the positive spin-half model and experimental qualification remain independent results, not exceptions silently discarded by the synthesis.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Probability reproduction to classical success</td><td><span class="status paper-derivation">counterconstruction</span></td><td>Statistical adequacy does not preserve functions of observables.</td></tr>
+          <tr><td>Successful reinterpretation to commutative embedding</td><td><span class="status principle">paper-local bridge</span></td><td>The no-go targets reinterpretations satisfying the selected functional criterion.</td></tr>
+          <tr><td>Embedding to projector coloring</td><td><span class="status deferred">imported algebraic result</span></td><td>The restriction to binary proposition homomorphisms is an explicit premise.</td></tr>
+          <tr><td>117 directions to no global valuation</td><td><span class="status paper-derivation">finite graph calculation</span></td><td>The graph and value-propagation calculation remain supplied.</td></tr>
+          <tr><td>Finite obstruction to physical spin-one test</td><td><span class="status principle">operator calculation + measurement bridge</span></td><td>Testability requires the separate rhombic-field bridge.</td></tr>
+          <tr><td>Proposed test to experimental status</td><td><span class="status deferred">imported evidence status</span></td><td>Related agreement is retained alongside nonperformance of the direct test.</td></tr>
+          <tr><td>Spin-half construction to sequential adequacy</td><td><span class="status principle">model calculation + stationarity bridge</span></td><td>Individual experiments do not determine between-experiment propagation.</td></tr>
+          <tr><td>Finite obstruction to quantum logic</td><td><span class="status deferred">imported model-theoretic bridge</span></td><td>The bridge, not the coloring theorem alone, supplies the formula-level conclusion.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="criterion">
+        <div class="section-head"><span class="section-number">02</span><h2>A successful reinterpretation must preserve more than averages</h2></div>
+        <p class="lead">Statistical adequacy means that, for every observable, averaging its hidden-state value reproduces the quantum expectation. The paper's product-space construction satisfies that condition for every state by treating observables as independent random variables. Yet at least one hidden state fails the relation between an observable and a function of that observable.</p>
+
+        <div class="equation" id="eq-statistical">
+          hidden-state average of each observable value
+          = corresponding quantum expectation,
+          <br>
+          but for some hidden state and observable:
+          value of f(observable) ≠ f(value of observable).
+          <span class="condition">product hidden-state construction; journal pp. 63–64</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The selected criterion of success therefore has two parts: statistical adequacy at the quantum state and functional preservation at every hidden state. The first part recovers distributions; the second says that changing the mathematical description of the same measurable quantity does not change its assigned physical value.</p>
+
+        <div class="equation" id="eq-success">
+          successful classical reinterpretation
+          = statistical adequacy
+          + preservation of every observable function at every hidden state.
+          <span class="condition">paper-local criterion; not a claim about every conceivable hidden-variable theory</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Statistical reproduction is insufficient</span><span class="status deduction">explicit counterconstruction</span></div><p>The checked theorem returns adequacy for all states while refuting successful reinterpretation at the selected general state through failure of functional preservation.</p><span class="source-anchor"><code>statistical_reproduction_alone_is_not_a_successful_reinterpretation</code> · journal pp. 63–64</span></div>
+      </section>
+
+      <section id="finite">
+        <div class="section-head"><span class="section-number">03</span><h2>Functional preservation leads to a finite projector-coloring contradiction</h2></div>
+        <p class="lead">A supplied bridge says that a successful reinterpretation embeds the partial algebra of commeasurable observables in a commutative algebra. A second, imported algebraic bridge restricts that embedding to proposition idempotents and produces a global binary assignment. Every selected projector has a reference complete context.</p>
+
+        <p>The finite calculation selects 117 directions and the associated projector propositions. A global coloring must assign one binary value to each projector, independent of context, and select exactly one projector in every complete compatible context. The supplied graph construction and value propagation prove that no such coloring exists.</p>
+
+        <div class="equation" id="eq-coloring">
+          commutative embedding
+          → global projector values in {0, 1}
+          with exactly one selected in every complete context,
+          <br>
+          finite 117-direction calculation
+          → no such global assignment exists.
+          <span class="condition">finite coloring obstruction; journal pp. 67–70</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="equation" id="eq-embedding">
+          successful spin-one reinterpretation
+          → commutative embedding
+          → global exactly-one coloring
+          → contradiction,
+          <br>
+          therefore the selected successful spin-one reinterpretation does not exist.
+          <span class="condition">the conclusion retains both algebraic bridge premises</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Finite partial-algebra no-go</span><span class="status deduction">functional criterion + finite obstruction</span></div><p>Separate theorems exclude context-independent projector values, exclude the commutative embedding, and then exclude the selected successful classical reinterpretation of the spin-one state.</p><span class="source-anchor"><code>finite_coloring_calculation_excludes_context_independent_values</code> · <code>finite_coloring_obstruction_excludes_commutative_embedding</code> · <code>finite_obstruction_excludes_successful_spin_one_reinterpretation</code> · journal pp. 67–74</span></div>
+      </section>
+
+      <section id="physical">
+        <div class="section-head"><span class="section-number">04</span><h2>Spin-one operators and a rhombic field make the failed context testable</h2></div>
+        <p class="lead">The physical route supplies a prepared orthohelium spin-one state. For every selected direction there is a projector representing zero spin along that direction. Any orthogonal triple determines a complete projector context containing the three corresponding propositions.</p>
+
+        <p>A separate rhombic-field bridge says that every complete context has a measurement. Given any hidden state, read each projector's proposed global value in its reference context. The finite obstruction selects a complete context where those values fail the exactly-one constraint, and the measurement bridge makes that particular context experimentally testable.</p>
+
+        <div class="equation" id="eq-physical">
+          prepared spin-one orthohelium
+          + directional zero-spin projectors
+          + orthogonal triples as complete contexts
+          + rhombic-field measurement for every complete context
+          <br>
+          → for every hidden-state global prediction,
+          some testable context violates the exactly-one rule.
+          <span class="condition">main physical conclusion; operator and measurement calculations remain explicit inputs</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Spin-one physical prediction no-go</span><span class="status deduction">finite obstruction + physical realization</span></div><p>The designated main theorem returns preparation, the spin-one sector, every directional zero-spin representation, and a testable contradictory context for every hidden state.</p><span class="source-anchor"><code>spin_one_realization_and_finite_obstruction_give_physical_no_go</code> · journal pp. 71–74</span></div>
+
+        <h3>Experimental qualification</h3>
+        <p>The source map keeps experimental status on an independent route. Related nickel-salt rhombic-resonance experiments agree with the analogous calculation. The direct orthohelium experiment is encoded as not performed. Thus testability is established conditionally on the measurement bridge; direct execution is not.</p>
+
+        <div class="equation" id="eq-experimental-status">
+          related rhombic experiment agrees with the calculation,
+          <br>
+          direct orthohelium experiment: not performed.
+          <span class="condition">imported experimental-status calculation; journal p. 73</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Qualified proposed test</span><span class="status deferred">related evidence + direct-test nonperformance</span></div><p>The theorem preserves both sides of the historical status rather than presenting the physical proposal as completed empirical confirmation.</p><span class="source-anchor"><code>proposed_orthohelium_test_retains_experimental_qualification</code></span></div>
+      </section>
+
+      <section id="splitting">
+        <div class="section-head"><span class="section-number">05</span><h2>Splitting one quantum observable into several classical observables does not escape</h2></div>
+        <p class="lead">The many-valued objection proposes a nontrivial homomorphic relation rather than a direct embedding. A supplied reduction takes such a relation to a commutative homomorphic image. An imported proposition bridge would again extract a global binary coloring from that image.</p>
+
+        <div class="equation" id="eq-splitting">
+          nontrivial homomorphic relation
+          → commutative homomorphic image
+          → global projector coloring,
+          <br>
+          finite coloring obstruction → no commutative image,
+          <br>
+          therefore no such observable-splitting relation exists.
+          <span class="condition">Theorem 2 reduction plus the same finite projector obstruction; journal pp. 74–75</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Observable-splitting objection excluded</span><span class="status deduction">homomorphic reduction + finite obstruction</span></div><p>The argument does not merely restate the embedding no-go; it separately excludes the proposed homomorphic-image route.</p><span class="source-anchor"><code>finite_coloring_obstruction_excludes_commutative_homomorphic_image</code> · <code>observable_splitting_does_not_evade_the_obstruction</code> · journal pp. 74–75</span></div>
+      </section>
+
+      <section id="spin-half">
+        <div class="section-head"><span class="section-number">06</span><h2>A restricted spin-half system has a positive classical model</h2></div>
+        <p class="lead">The paper does not infer that every quantum system defeats every classical reconstruction. Its independent spin-half route supplies a sphere-and-disk calculation. For every quantum state the hidden-state average is statistically adequate, and every hidden state preserves observable functions and the sum and product relations of commeasurable observables.</p>
+
+        <div class="equation" id="eq-spin-half">
+          sphere-and-disk hidden-state calculation
+          → statistical adequacy for every state
+          + functional preservation at every hidden state
+          + compatible-algebra preservation,
+          <br>
+          → successful restricted spin-half reinterpretation.
+          <span class="condition">positive two-dimensional model; journal pp. 75–82</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>Agreement for each individual free-spin experiment does not by itself determine what happens between experiments. The route separately supplies stationarity of every free-spin state and a physical bridge from stationarity to constant probabilities during the intervening time.</p>
+
+        <div class="equation" id="eq-sequential">
+          individual-experiment probability agreement
+          + free-spin stationarity
+          + stationarity-to-probability propagation bridge
+          <br>
+          → correct probabilities at experiments and constancy between them.
+          <span class="condition">the temporal claim retains its separate physical bridge</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Positive restricted classical case</span><span class="status deduction">model calculation + stationarity bridge</span></div><p>One theorem establishes successful reinterpretation for every state; another adds individual-experiment recovery and between-experiment probability constancy.</p><span class="source-anchor"><code>spin_half_model_is_a_positive_restricted_classical_case</code> · <code>spin_half_model_covers_probabilities_at_and_between_experiments</code> · journal pp. 75–82</span></div>
+      </section>
+
+      <section id="von-neumann">
+        <div class="section-head"><span class="section-number">07</span><h2>The positive model identifies unrestricted additivity as von Neumann's extra premise</h2></div>
+        <p class="lead">The spin-half model preserves addition and multiplication for commeasurable observables. The von Neumann calculation considers a stronger condition: additive values for every pair of observables, whether or not they are jointly measurable. Combined with functional preservation, that unrestricted condition leads to contradiction.</p>
+
+        <div class="equation" id="eq-von-neumann">
+          positive spin-half model preserves compatible algebra,
+          <br>
+          functional preservation + unrestricted additivity → contradiction,
+          <br>
+          therefore the selected hidden state does not preserve unrestricted additivity.
+          <span class="condition">compatible additivity and unrestricted additivity are distinct predicates</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>von Neumann premise diagnosis</span><span class="status deduction">positive model + no-go calculation</span></div><p>The theorem simultaneously retains compatible-algebra preservation and refutes unrestricted additivity at the selected spin-half hidden state.</p><span class="source-anchor"><code>spin_half_model_identifies_von_neumanns_extra_premise</code> · journal pp. 81–82</span></div>
+      </section>
+
+      <section id="quantum-logic">
+        <div class="section-head"><span class="section-number">08</span><h2>An imported correspondence turns the coloring obstruction into a logic separation</h2></div>
+        <p class="lead">The final route does not claim that a coloring contradiction is automatically a formula of quantum logic. It assumes a paper-local bridge from the projector obstruction to a formula-level separation. With that bridge, the finite calculation yields a formula that is a classical tautology and is meaningfully refutable under a quantum substitution.</p>
+
+        <div class="equation" id="eq-logic">
+          finite projector-coloring obstruction
+          + embedding/validity correspondence
+          <br>
+          → there exists a classical tautology
+          with a meaningful quantum refutation.
+          <span class="condition">imported model-theoretic bridge; journal pp. 84–86</span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Classical–quantum logic separation</span><span class="status deferred">finite calculation + imported bridge</span></div><p>The checked deduction returns the existential formula-level conclusion without inventing a formula not represented in the Lean vocabulary.</p><span class="source-anchor"><code>finite_obstruction_yields_classical_quantum_logic_separation</code> · <code>quantum_logic_separation_exhibits_a_classical_tautology_failure</code> · journal pp. 84–86</span></div>
+      </section>
+
+      <section id="shared">
+        <div class="section-head"><span class="section-number">09</span><h2>The finite construction realizes a grounded shared projector-valuation obstruction</h2></div>
+        <p class="lead">The shared model selects projectors, complete compatible contexts, hidden states, context-indexed binary values, and one complete reference context for every projector. The finite calculation also retains an actual available projector in a complete context, so the no-coloring statement cannot be satisfied by an empty declared context. The shared interface retains six claims: reference-context availability, absence of a global exactly-one coloring, absence of a context-independent model, the corresponding generic contextuality obstruction, the conditional contextual-value consequence, and the direct nonvacuous obstruction.</p>
+
+        <p>Grounding is separate from the combinatorial output. <code>Finite117DirectionProjectorSetup</code> selects the 117-direction family and an inhabited complete context; reference coverage completes the shared pre-output setup. The theory side also retains the embedding-to-coloring bridge. The world side selects the orthohelium measurement situation, spin-one operator realization, and rhombic-field measurement bridge. None of these grounding premises assumes the finite no-coloring result.</p>
+
+        <p>The ordinary explanation is narrower than that grounded physical route. <code>finite_coloring_source_inputs_realize_structural_projector_contextuality</code> uses only the applicable shared route and concludes that every locally consistent context-indexed valuation must vary somewhere between contexts. The separate typed <code>KochenSpeckerProjectorContextualityDerivation.finite117DirectionColoringObstruction</code> retains the reference contexts and finite 117-direction no-coloring calculation. <code>finite_coloring_source_inputs_realize_source_structural_projector_contextuality</code> combines that derivation with the same route to yield the stronger source-sensitive explanation. Neither theorem consumes the established shared obstruction or the later spin-one and rhombic-field interpretation, and neither asserts that no contextual hidden-variable model can exist.</p>
+
+        <div class="equation" id="eq-shared">
+          inhabited complete context + complete reference contexts
+          + finite no-coloring calculation
+          → shared projector-valuation obstruction,
+          <br>
+          selected finite-family setup + complete reference contexts
+          + spin-one theory inputs + orthohelium world representation
+          + operator and measurement bridges
+          → grounded obstruction and claim-by-claim transfer.
+          <span class="condition">the physical world bridge is not supplied by the finite graph alone</span>
+          <span class="eqno">(12)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Grounded projector contextuality</span><span class="status deduction">finite obstruction + explicit theory/world interpretation</span></div><p>The shared adapter first constructs the pre-output setup, then exposes <code>finite_coloring_calculation_exhibits_nonvacuous_shared_projector_obstruction</code>, realizes every projector claim, and transfers each claim to both the selected spin-one theory and orthohelium measurement world.</p><span class="source-anchor"><code>finite_projector_setup_realizes_shared_selected_projector_setup</code> · <code>finite_coloring_calculation_establishes_shared_projector_obstruction</code> · <code>finite_coloring_calculation_exhibits_nonvacuous_shared_projector_obstruction</code> · <code>finite_coloring_calculation_realizes_every_shared_projector_claim</code> · <code>finite_coloring_route_establishes_theory_model_grounded_projector_obstruction</code> · <code>grounded_finite_coloring_route_transfers_every_shared_projector_claim</code></span></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-statistical" data-concept-definition><h3>Statistical adequacy</h3><p>Agreement between each quantum expectation and the hidden-state average of the corresponding assigned observable value.</p><span class="source-anchor"><code>StatisticallyAdequateAt</code></span></article>
+          <article class="concept-entry" id="concept-functions" data-concept-definition><h3>Functional preservation</h3><p>The requirement that the hidden value assigned to a function of an observable equal that function of the value assigned to the observable.</p><span class="source-anchor"><code>PreservesObservableFunctionsAt</code></span></article>
+          <article class="concept-entry" id="concept-success" data-concept-definition><h3>Successful classical reinterpretation</h3><p>The paper-local conjunction of statistical adequacy and functional preservation at every hidden state.</p><span class="source-anchor"><code>SuccessfulClassicalReinterpretationAt</code></span></article>
+          <article class="concept-entry" id="concept-partial" data-concept-definition><h3>Commeasurable partial algebra</h3><p>The sum and product structure required only for compatible observables, which the selected criterion bridges to a commutative embedding.</p><span class="source-anchor"><code>PreservesCompatibleAlgebraAt</code></span></article>
+          <article class="concept-entry" id="concept-coloring" data-concept-definition><h3>Global projector coloring</h3><p>A context-independent binary assignment selecting exactly one projector in every complete compatible context.</p><span class="source-anchor"><code>Finite117DirectionObstructionCalculation</code></span></article>
+          <article class="concept-entry" id="concept-contextual" data-concept-definition><h3>Context-independent value model</h3><p>A hidden-state model whose projector values do not depend on which complete compatible context is used; the finite calculation excludes it.</p><span class="source-anchor"><code>finite_coloring_calculation_excludes_context_independent_values</code></span></article>
+          <article class="concept-entry" id="concept-spin-one" data-concept-definition><h3>Spin-one zero-spin projector</h3><p>The projector representing zero spin along a selected direction in the prepared orthohelium spin-one sector.</p><span class="source-anchor"><code>SpinOneOperatorRealizationCalculation</code></span></article>
+          <article class="concept-entry" id="concept-rhombic" data-concept-definition><h3>Rhombic-field measurement</h3><p>The supplied apparatus bridge making every complete orthogonal projector context experimentally testable.</p><span class="source-anchor"><code>RhombicFieldMeasurementBridge</code></span></article>
+          <article class="concept-entry" id="concept-experimental" data-concept-definition><h3>Experimental qualification</h3><p>Related rhombic-resonance agreement combined with explicit nonperformance of the direct orthohelium experiment.</p><span class="source-anchor"><code>ExperimentalQualificationCalculation</code></span></article>
+          <article class="concept-entry" id="concept-splitting" data-concept-definition><h3>Observable-splitting objection</h3><p>The proposed nontrivial homomorphic relation that reduces to an excluded commutative homomorphic image.</p><span class="source-anchor"><code>HomomorphicRelationReductionCalculation</code></span></article>
+          <article class="concept-entry" id="concept-spin-half" data-concept-definition><h3>Positive spin-half model</h3><p>The restricted sphere-and-disk construction satisfying statistical adequacy, functional preservation, and compatible-algebra relations.</p><span class="source-anchor"><code>SpinHalfClassicalModelCalculation</code></span></article>
+          <article class="concept-entry" id="concept-stationarity" data-concept-definition><h3>Sequential probability adequacy</h3><p>Agreement for each experiment plus stationarity-grounded constancy of probabilities in the intervals between experiments.</p><span class="source-anchor"><code>SequentialExperimentProbabilityAdequacyAt</code></span></article>
+          <article class="concept-entry" id="concept-unrestricted" data-concept-definition><h3>Unrestricted additivity</h3><p>Additive assigned values for all observable pairs, including noncommeasurable pairs; the positive spin-half model does not satisfy it.</p><span class="source-anchor"><code>PreservesUnrestrictedAdditivityAt</code></span></article>
+          <article class="concept-entry" id="concept-logic" data-concept-definition><h3>Quantum-logic separation</h3><p>The existence of a formula that is classically tautological and meaningfully refutable by quantum substitution.</p><span class="source-anchor"><code>QuantumLogicSeparation</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared projector-valuation obstruction</h3><p>The reusable exactly-one coloring obstruction, context-independent-model exclusion, and generic contextuality consequence.</p><span class="source-anchor"><code>toProjectorValuationScenario</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, non-implications, and provenance</h2></div>
+        <p>The source map declares nine routes, twenty-nine claims, and twenty-nine sourced steps. Coverage gives every atom paper-local semantics and certifies every route. The physical spin-one prediction no-go is the designated main conclusion; the experimental status, positive spin-half model, von Neumann critique, and quantum-logic separation retain their own routes and premises.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependency</th><th>Declared output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Statistical criterion</td><td>—</td><td>Statistical adequacy and its insufficiency</td><td><span class="status paper-derivation">counterconstruction</span></td></tr>
+          <tr><td>Finite projector obstruction</td><td>—</td><td>117-direction calculation and no context-independent values</td><td><span class="status paper-derivation">finite coloring no-go</span></td></tr>
+          <tr><td>Partial-algebra embedding</td><td>Finite obstruction</td><td>No successful selected spin-one reinterpretation</td><td><span class="status deferred">physical + imported bridges</span></td></tr>
+          <tr><td>Spin-one physical realization</td><td>Finite obstruction</td><td>Testable contradictory context for every global prediction</td><td><span class="status principle">operator + measurement bridge</span></td></tr>
+          <tr><td>Experimental status</td><td>—</td><td>Related agreement and direct-test nonperformance</td><td><span class="status deferred">imported status</span></td></tr>
+          <tr><td>Homomorphic-relation objection</td><td>Finite obstruction</td><td>No observable-splitting escape</td><td><span class="status deferred">reduction + imported bridge</span></td></tr>
+          <tr><td>Spin-half classical model</td><td>—</td><td>Positive restricted model and sequential adequacy</td><td><span class="status principle">model + stationarity bridge</span></td></tr>
+          <tr><td>von Neumann critique</td><td>Spin-half model</td><td>Compatible algebra without unrestricted additivity</td><td><span class="status paper-derivation">premise diagnosis</span></td></tr>
+          <tr><td>Quantum logic</td><td>Finite obstruction</td><td>Classical tautology / quantum refutation separation</td><td><span class="status deferred">imported model theory</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Statistical criterion · <code>statistical_criterion_route_is_semantically_realized</code></summary><div>Certifies the product construction, statistical adequacy, and failure of functional preservation.</div></details>
+        <details><summary>Finite projector obstruction · <code>finite_projector_obstruction_route_is_semantically_realized</code></summary><div>Certifies reference contexts, the 117-direction calculation, and exclusion of context-independent values.</div></details>
+        <details><summary>Partial-algebra embedding · <code>partial_algebra_embedding_route_is_semantically_realized</code></summary><div>Consumes the finite certificate and certifies the embedding/coloring chain and failed spin-one reinterpretation.</div></details>
+        <details><summary>Spin-one physical realization · <code>spin_one_physical_realization_route_is_semantically_realized</code></summary><div>Consumes the finite certificate and certifies preparation, operator realization, measurement bridge, and a testable failed context for every hidden state.</div></details>
+        <details><summary>Experimental status · <code>experimental_status_route_is_semantically_realized</code></summary><div>Independently certifies related experimental agreement and direct-test nonperformance.</div></details>
+        <details><summary>Homomorphic-relation objection · <code>homomorphic_relation_objection_route_is_semantically_realized</code></summary><div>Consumes the finite certificate and certifies reduction to an excluded commutative image.</div></details>
+        <details><summary>Spin-half classical model · <code>spin_half_classical_model_route_is_semantically_realized</code></summary><div>Certifies the positive model, individual-experiment bridge, stationarity, propagation bridge, and sequential adequacy.</div></details>
+        <details><summary>von Neumann critique · <code>von_neumann_critique_route_is_semantically_realized</code></summary><div>Consumes the spin-half certificate and identifies unrestricted additivity as the failing extra premise.</div></details>
+        <details><summary>Quantum logic · <code>quantum_logic_route_is_semantically_realized</code></summary><div>Consumes the finite certificate and the imported bridge to certify the existential logic separation.</div></details>
+
+        <h3>Four formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Statistical agreement for an observable</td><td>Preservation of its functional relations</td><td><code>statistical_agreement_does_not_preserve_observable_functions</code></td></tr>
+          <tr><td>Compatible additivity relations</td><td>Unrestricted additivity for all observables</td><td><code>compatible_relations_do_not_imply_unrestricted_additivity</code></td></tr>
+          <tr><td>Correct probabilities at every individual experiment</td><td>Probability constancy between experiments</td><td><code>individual_experiment_probabilities_do_not_determine_propagation</code></td></tr>
+          <tr><td>A complete context where a coloring fails</td><td>An experimental test without a measurement bridge</td><td><code>coloring_failure_without_measurement_bridge_is_not_a_test</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify graph structure. <code>every_source_claim_has_semantics</code> covers all twenty-nine claims, and <code>route_semantic_realization_is_exhaustive</code> covers all nine routes. <code>finite_no_go_retains_paper_calculation</code>, <code>physical_no_go_retains_measurement_bridge</code>, <code>sequential_probability_route_retains_stationarity_bridge</code>, and <code>quantum_logic_route_retains_imported_model_theory</code> preserve the decisive calculation, physical-bridge, and imported-result boundaries.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>S. Kochen and E. P. Specker, <em>The Problem of Hidden Variables in Quantum Mechanics</em>, Journal of Mathematics and Mechanics 17 (1967), 59–87.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (53)</h3>
+            <p class="identifier-run"><code>projector_valuation_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>source_nonzero_proposition_and_shared_zero_projector_are_complements</code><span aria-hidden="true"> · </span><code>canonical_spin_one_matrices_realize_source_commutators_and_casimir</code><span aria-hidden="true"> · </span><code>canonical_squared_spin_components_commute_and_have_one_zero_projector</code><span aria-hidden="true"> · </span><code>printed_longitudinal_prefactor_is_not_a_unit_spin_one_eigenvalue</code><span aria-hidden="true"> · </span><code>rhombic_spectroscopy_has_three_distinct_energy_outcomes</code><span aria-hidden="true"> · </span><code>rhombic_spectroscopy_identifies_exactly_one_zero_spin_component</code><span aria-hidden="true"> · </span><code>finite_coloring_calculation_retains_actual_117_direction_geometry</code><span aria-hidden="true"> · </span><code>spin_one_realization_retains_actual_sector_and_projector_algebra</code><span aria-hidden="true"> · </span><code>rhombic_measurement_bridge_retains_hamiltonian_polynomials_and_spectrum</code><span aria-hidden="true"> · </span><code>statistical_reproduction_alone_is_not_a_successful_reinterpretation</code><span aria-hidden="true"> · </span><code>successful_reinterpretation_requires_commutative_embedding</code><span aria-hidden="true"> · </span><code>finite_obstruction_excludes_successful_spin_one_reinterpretation</code><span aria-hidden="true"> · </span><code>finite_coloring_obstruction_excludes_commutative_embedding</code><span aria-hidden="true"> · </span><code>finite_projector_setup_realizes_shared_selected_projector_setup</code><span aria-hidden="true"> · </span><code>finite_coloring_calculation_makes_shared_projector_route_applicable</code><span aria-hidden="true"> · </span><code>finite_coloring_source_inputs_realize_structural_projector_contextuality</code><span aria-hidden="true"> · </span><code>finite_coloring_source_inputs_realize_source_structural_projector_contextuality</code><span aria-hidden="true"> · </span><code>finite_coloring_calculation_establishes_shared_projector_obstruction</code><span aria-hidden="true"> · </span><code>finite_coloring_calculation_exhibits_nonvacuous_shared_projector_obstruction</code><span aria-hidden="true"> · </span><code>finite_coloring_calculation_realizes_every_shared_projector_claim</code><span aria-hidden="true"> · </span><code>kochen_specker_projector_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>finite_coloring_route_establishes_theory_model_grounded_projector_obstruction</code><span aria-hidden="true"> · </span><code>grounded_finite_coloring_route_transfers_every_shared_projector_claim</code><span aria-hidden="true"> · </span><code>finite_coloring_calculation_excludes_context_independent_values</code><span aria-hidden="true"> · </span><code>locally_consistent_projector_values_must_vary_between_contexts</code><span aria-hidden="true"> · </span><code>every_global_prediction_is_contradicted_by_a_testable_context</code><span aria-hidden="true"> · </span><code>spin_one_realization_and_finite_obstruction_give_physical_no_go</code><span aria-hidden="true"> · </span><code>proposed_orthohelium_test_retains_experimental_qualification</code><span aria-hidden="true"> · </span><code>nickel_evidence_retains_fixed_field_and_unperformed_adjustable_test</code><span aria-hidden="true"> · </span><code>finite_coloring_obstruction_excludes_commutative_homomorphic_image</code><span aria-hidden="true"> · </span><code>observable_splitting_does_not_evade_the_obstruction</code><span aria-hidden="true"> · </span><code>spin_half_model_is_a_positive_restricted_classical_case</code><span aria-hidden="true"> · </span><code>spin_half_model_covers_probabilities_at_and_between_experiments</code><span aria-hidden="true"> · </span><code>spin_half_model_identifies_von_neumanns_extra_premise</code><span aria-hidden="true"> · </span><code>finite_obstruction_yields_classical_quantum_logic_separation</code><span aria-hidden="true"> · </span><code>quantum_logic_separation_exhibits_a_classical_tautology_failure</code><span aria-hidden="true"> · </span><code>physical_spin_one_source_sector_and_operator_algebra_are_nonvacuous</code><span aria-hidden="true"> · </span><code>physical_rhombic_hamiltonian_and_three_line_readout_are_nonvacuous</code><span aria-hidden="true"> · </span><code>reported_117_count_does_not_supply_actual_117_direction_geometry</code><span aria-hidden="true"> · </span><code>spin_one_sector_labels_do_not_supply_squared_spin_operator_algebra</code><span aria-hidden="true"> · </span><code>nonzero_squared_spin_does_not_represent_the_zero_spin_projector</code><span aria-hidden="true"> · </span><code>distinct_coefficients_do_not_supply_rhombic_spin_hamiltonian</code><span aria-hidden="true"> · </span><code>rhombic_hamiltonian_does_not_supply_spectroscopic_outcomes</code><span aria-hidden="true"> · </span><code>degenerate_rhombic_branches_do_not_supply_distinct_measurements</code><span aria-hidden="true"> · </span><code>squared_spin_relations_do_not_supply_spin_one_frame_commutators</code><span aria-hidden="true"> · </span><code>spin_operators_and_spectrum_do_not_supply_measurement_bridge</code><span aria-hidden="true"> · </span><code>fixed_nickel_field_is_not_an_adjustable_orthohelium_field</code><span aria-hidden="true"> · </span><code>printed_longitudinal_matrix_is_not_the_physical_spin_one_component</code><span aria-hidden="true"> · </span><code>statistical_agreement_does_not_preserve_observable_functions</code><span aria-hidden="true"> · </span><code>compatible_relations_do_not_imply_unrestricted_additivity</code><span aria-hidden="true"> · </span><code>individual_experiment_probabilities_do_not_determine_propagation</code><span aria-hidden="true"> · </span><code>coloring_failure_without_measurement_bridge_is_not_a_test</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Ordinary and source-sensitive shared explanations (2)</h3>
+            <p class="identifier-run"><code>finite_coloring_source_inputs_realize_structural_projector_contextuality</code><span aria-hidden="true"> · </span><code>finite_coloring_source_inputs_realize_source_structural_projector_contextuality</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (16)</h3>
+            <p class="identifier-run"><code>finite_coloring_atom_retains_actual_117_direction_geometry</code><span aria-hidden="true"> · </span><code>spin_realization_atom_retains_actual_spin_one_projector_algebra</code><span aria-hidden="true"> · </span><code>spin_realization_atom_translates_source_nonzero_to_shared_zero_projector</code><span aria-hidden="true"> · </span><code>measurement_bridge_atom_retains_rhombic_hamiltonian_and_spectrum</code><span aria-hidden="true"> · </span><code>experimental_qualification_atom_retains_fixed_nickel_field</code><span aria-hidden="true"> · </span><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>statistical_criterion_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>partial_algebra_embedding_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>finite_projector_obstruction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>spin_one_physical_realization_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>experimental_status_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>homomorphic_relation_objection_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>spin_half_classical_model_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>von_neumann_critique_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>quantum_logic_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (11)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>routes_have_exact_dependency_closure</code><span aria-hidden="true"> · </span><code>local_inputs_and_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>finite_no_go_retains_paper_calculation</code><span aria-hidden="true"> · </span><code>physical_no_go_retains_measurement_bridge</code><span aria-hidden="true"> · </span><code>sequential_probability_route_retains_stationarity_bridge</code><span aria-hidden="true"> · </span><code>quantum_logic_route_retains_imported_model_theory</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (29)</h3>
+            <p class="identifier-run"><code>statisticalOnlyCalculation</code><span aria-hidden="true"> · </span><code>statisticalAdequacy</code><span aria-hidden="true"> · </span><code>statisticalInsufficiency</code><span aria-hidden="true"> · </span><code>functionalEmbeddingBridge</code><span aria-hidden="true"> · </span><code>embeddingProducesColoringBridge</code><span aria-hidden="true"> · </span><code>finiteObstructionExcludesEmbedding</code><span aria-hidden="true"> · </span><code>spinOneReinterpretationExcluded</code><span aria-hidden="true"> · </span><code>referenceContextsAvailable</code><span aria-hidden="true"> · </span><code>finite117DirectionCalculation</code><span aria-hidden="true"> · </span><code>contextIndependentValuesExcluded</code><span aria-hidden="true"> · </span><code>spinOneOperatorRealization</code><span aria-hidden="true"> · </span><code>rhombicFieldMeasurementBridge</code><span aria-hidden="true"> · </span><code>physicalPredictionNoGo</code><span aria-hidden="true"> · </span><code>experimentalQualificationCalculation</code><span aria-hidden="true"> · </span><code>experimentalQualification</code><span aria-hidden="true"> · </span><code>homomorphicRelationReduction</code><span aria-hidden="true"> · </span><code>homomorphicImageProducesColoringBridge</code><span aria-hidden="true"> · </span><code>commutativeImageExcluded</code><span aria-hidden="true"> · </span><code>observableSplittingExcluded</code><span aria-hidden="true"> · </span><code>spinHalfModelCalculation</code><span aria-hidden="true"> · </span><code>positiveSpinHalfModel</code><span aria-hidden="true"> · </span><code>individualExperimentProbabilityBridge</code><span aria-hidden="true"> · </span><code>freeSpinStationarityCalculation</code><span aria-hidden="true"> · </span><code>stationarityProbabilityPropagationBridge</code><span aria-hidden="true"> · </span><code>sequentialExperimentProbabilityAdequacy</code><span aria-hidden="true"> · </span><code>vonNeumannNoGoCalculation</code><span aria-hidden="true"> · </span><code>vonNeumannExtraPremise</code><span aria-hidden="true"> · </span><code>quantumLogicBridge</code><span aria-hidden="true"> · </span><code>quantumLogicSeparation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (29)</h3>
+            <p class="identifier-run"><code>statisticalCalculation</code><span aria-hidden="true"> · </span><code>statisticalAdequacy</code><span aria-hidden="true"> · </span><code>statisticalInsufficiency</code><span aria-hidden="true"> · </span><code>embeddingBridge</code><span aria-hidden="true"> · </span><code>embeddingColoringBridge</code><span aria-hidden="true"> · </span><code>noEmbedding</code><span aria-hidden="true"> · </span><code>noSpinOneReinterpretation</code><span aria-hidden="true"> · </span><code>referenceAvailability</code><span aria-hidden="true"> · </span><code>finiteCalculation</code><span aria-hidden="true"> · </span><code>noContextIndependentValues</code><span aria-hidden="true"> · </span><code>spinRealization</code><span aria-hidden="true"> · </span><code>measurementBridge</code><span aria-hidden="true"> · </span><code>physicalNoGo</code><span aria-hidden="true"> · </span><code>experimentalStatusCalculation</code><span aria-hidden="true"> · </span><code>experimentalQualification</code><span aria-hidden="true"> · </span><code>homomorphicReduction</code><span aria-hidden="true"> · </span><code>homomorphicImageColoringBridge</code><span aria-hidden="true"> · </span><code>noCommutativeImage</code><span aria-hidden="true"> · </span><code>noObservableSplitting</code><span aria-hidden="true"> · </span><code>spinHalfCalculation</code><span aria-hidden="true"> · </span><code>positiveSpinHalfModel</code><span aria-hidden="true"> · </span><code>individualProbabilityBridge</code><span aria-hidden="true"> · </span><code>freeSpinStationarity</code><span aria-hidden="true"> · </span><code>probabilityPropagationBridge</code><span aria-hidden="true"> · </span><code>sequentialProbabilityAdequacy</code><span aria-hidden="true"> · </span><code>vonNeumannCalculation</code><span aria-hidden="true"> · </span><code>vonNeumannPremise</code><span aria-hidden="true"> · </span><code>logicBridge</code><span aria-hidden="true"> · </span><code>logicSeparation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (29)</h3>
+            <p class="identifier-run"><code>supplyStatisticalCalculation</code><span aria-hidden="true"> · </span><code>exposeStatisticalAdequacy</code><span aria-hidden="true"> · </span><code>rejectStatisticalCriterion</code><span aria-hidden="true"> · </span><code>stateEmbeddingBridge</code><span aria-hidden="true"> · </span><code>stateEmbeddingColoringBridge</code><span aria-hidden="true"> · </span><code>deriveEmbeddingObstruction</code><span aria-hidden="true"> · </span><code>excludeSpinOneReinterpretation</code><span aria-hidden="true"> · </span><code>stateReferenceAvailability</code><span aria-hidden="true"> · </span><code>supplyFiniteCalculation</code><span aria-hidden="true"> · </span><code>excludeContextIndependentValues</code><span aria-hidden="true"> · </span><code>supplySpinRealization</code><span aria-hidden="true"> · </span><code>stateMeasurementBridge</code><span aria-hidden="true"> · </span><code>derivePhysicalNoGo</code><span aria-hidden="true"> · </span><code>supplyExperimentalStatus</code><span aria-hidden="true"> · </span><code>retainExperimentalQualification</code><span aria-hidden="true"> · </span><code>supplyHomomorphicReduction</code><span aria-hidden="true"> · </span><code>stateHomomorphicImageColoringBridge</code><span aria-hidden="true"> · </span><code>deriveCommutativeImageObstruction</code><span aria-hidden="true"> · </span><code>excludeObservableSplitting</code><span aria-hidden="true"> · </span><code>supplySpinHalfCalculation</code><span aria-hidden="true"> · </span><code>establishPositiveSpinHalfModel</code><span aria-hidden="true"> · </span><code>stateIndividualProbabilityBridge</code><span aria-hidden="true"> · </span><code>supplyFreeSpinStationarity</code><span aria-hidden="true"> · </span><code>stateProbabilityPropagationBridge</code><span aria-hidden="true"> · </span><code>establishSequentialProbabilityAdequacy</code><span aria-hidden="true"> · </span><code>supplyVonNeumannCalculation</code><span aria-hidden="true"> · </span><code>identifyVonNeumannPremise</code><span aria-hidden="true"> · </span><code>supplyQuantumLogicBridge</code><span aria-hidden="true"> · </span><code>deriveQuantumLogicSeparation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (9)</h3>
+            <p class="identifier-run"><code>statisticalCriterion</code><span aria-hidden="true"> · </span><code>partialAlgebraEmbedding</code><span aria-hidden="true"> · </span><code>finiteProjectorObstruction</code><span aria-hidden="true"> · </span><code>spinOnePhysicalRealization</code><span aria-hidden="true"> · </span><code>experimentalStatus</code><span aria-hidden="true"> · </span><code>homomorphicRelationObjection</code><span aria-hidden="true"> · </span><code>spinHalfClassicalModel</code><span aria-hidden="true"> · </span><code>vonNeumannCritique</code><span aria-hidden="true"> · </span><code>quantumLogic</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (9)</h3>
+            <p class="identifier-run"><code>rejectedStatisticalCriterion</code><span aria-hidden="true"> · </span><code>partialAlgebraNoGo</code><span aria-hidden="true"> · </span><code>finiteColoringNoGo</code><span aria-hidden="true"> · </span><code>experimentallyRealizedNoGo</code><span aria-hidden="true"> · </span><code>qualifiedExperimentalStatus</code><span aria-hidden="true"> · </span><code>rejectedObservableSplittingEscape</code><span aria-hidden="true"> · </span><code>positiveRestrictedClassicalModel</code><span aria-hidden="true"> · </span><code>rejectedUnrestrictedAdditivity</code><span aria-hidden="true"> · </span><code>classicalQuantumLogicSeparation</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="statisticalCriterion">
+        <h3 data-route-field="identifier"><code>statisticalCriterion</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>rejectedStatisticalCriterion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyStatisticalCalculation</code>, <code>exposeStatisticalAdequacy</code>, <code>rejectStatisticalCriterion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>statisticalAdequacy</code>, <code>statisticalInsufficiency</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="finiteProjectorObstruction">
+        <h3 data-route-field="identifier"><code>finiteProjectorObstruction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>finiteColoringNoGo</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateReferenceAvailability</code>, <code>supplyFiniteCalculation</code>, <code>excludeContextIndependentValues</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>referenceAvailability</code>, <code>finiteCalculation</code>, <code>noContextIndependentValues</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="partialAlgebraEmbedding">
+        <h3 data-route-field="identifier"><code>partialAlgebraEmbedding</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>partialAlgebraNoGo</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>finiteProjectorObstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateEmbeddingBridge</code>, <code>stateEmbeddingColoringBridge</code>, <code>deriveEmbeddingObstruction</code>, <code>excludeSpinOneReinterpretation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>noSpinOneReinterpretation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="spinOnePhysicalRealization">
+        <h3 data-route-field="identifier"><code>spinOnePhysicalRealization</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>experimentallyRealizedNoGo</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>finiteProjectorObstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplySpinRealization</code>, <code>stateMeasurementBridge</code>, <code>derivePhysicalNoGo</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>physicalNoGo</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="experimentalStatus">
+        <h3 data-route-field="identifier"><code>experimentalStatus</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedExperimentalStatus</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyExperimentalStatus</code>, <code>retainExperimentalQualification</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>experimentalQualification</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="homomorphicRelationObjection">
+        <h3 data-route-field="identifier"><code>homomorphicRelationObjection</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>rejectedObservableSplittingEscape</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>finiteProjectorObstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyHomomorphicReduction</code>, <code>stateHomomorphicImageColoringBridge</code>, <code>deriveCommutativeImageObstruction</code>, <code>excludeObservableSplitting</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>noObservableSplitting</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="spinHalfClassicalModel">
+        <h3 data-route-field="identifier"><code>spinHalfClassicalModel</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>positiveRestrictedClassicalModel</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplySpinHalfCalculation</code>, <code>establishPositiveSpinHalfModel</code>, <code>stateIndividualProbabilityBridge</code>, <code>supplyFreeSpinStationarity</code>, <code>stateProbabilityPropagationBridge</code>, <code>establishSequentialProbabilityAdequacy</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>spinHalfCalculation</code>, <code>positiveSpinHalfModel</code>, <code>sequentialProbabilityAdequacy</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="vonNeumannCritique">
+        <h3 data-route-field="identifier"><code>vonNeumannCritique</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>rejectedUnrestrictedAdditivity</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>spinHalfClassicalModel</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyVonNeumannCalculation</code>, <code>identifyVonNeumannPremise</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>vonNeumannPremise</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="quantumLogic">
+        <h3 data-route-field="identifier"><code>quantumLogic</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>classicalQuantumLogicSeparation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>finiteProjectorObstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyQuantumLogicBridge</code>, <code>deriveQuantumLogicSeparation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>logicSeparation</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving nine routes, twenty-nine claims, four independent roots, the statistical/functional distinction, the 117-direction obstruction, the spin-one testability bridge and experimental qualification, the separate observable-splitting no-go, the positive spin-half model and stationarity requirement, the von Neumann premise diagnosis, the imported quantum-logic bridge, one grounded shared projector model, and four formal countermodels.<div class="footer-files"><a href="../../PhysicsLogic/Papers/KochenSpecker1967.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/KochenSpecker1967/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/KochenSpecker1967/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-statistical","label":"Criterion: statistical adequacy","terms":["statistical adequacy","statistically adequate","statistical agreement","reproducing probabilities"]},
+      {"target":"concept-functions","label":"Criterion: functional preservation","terms":["functional preservation","preserve functions of observables","preservation of observable functions","functional relations"]},
+      {"target":"concept-success","label":"Criterion: successful reinterpretation","terms":["successful classical reinterpretation","selected criterion of success","classical success"]},
+      {"target":"concept-partial","label":"Algebra: compatible observables","terms":["commeasurable partial algebra","partial algebra of commeasurable observables","compatible algebra","compatible observables"]},
+      {"target":"concept-coloring","label":"Obstruction: global coloring","terms":["global projector coloring","global binary coloring","global exactly-one coloring","exactly-one constraint"]},
+      {"target":"concept-contextual","label":"Obstruction: context independence","terms":["context-independent value model","context-independent projector values","context-independent model","context-independent values"]},
+      {"target":"concept-spin-one","label":"Physics: spin-one projector","terms":["spin-one zero-spin projector","zero-spin propositions","directional zero-spin projectors","spin-one operator realization"]},
+      {"target":"concept-rhombic","label":"Physics: rhombic measurement","terms":["rhombic-field measurement","rhombic field measurement","measurement bridge","rhombic-field bridge"]},
+      {"target":"concept-experimental","label":"Status: direct experiment","terms":["experimental qualification","direct orthohelium experiment","related nickel-salt","experimental status"]},
+      {"target":"concept-splitting","label":"Objection: observable splitting","terms":["observable-splitting objection","observable splitting","homomorphic relation","commutative homomorphic image"]},
+      {"target":"concept-spin-half","label":"Positive case: spin half","terms":["positive spin-half model","spin-half model","sphere-and-disk calculation","positive restricted classical model"]},
+      {"target":"concept-stationarity","label":"Dynamics: sequential probabilities","terms":["sequential probability adequacy","between-experiment probability constancy","stationarity bridge","between experiments"]},
+      {"target":"concept-unrestricted","label":"Premise: unrestricted additivity","terms":["unrestricted additivity","compatible additivity","von Neumann's extra premise","noncommeasurable observables"]},
+      {"target":"concept-logic","label":"Logic: classical/quantum separation","terms":["quantum-logic separation","classical–quantum logic separation","classical tautology","meaningful quantum refutation"]},
+      {"target":"concept-shared","label":"Semantics: projector obstruction","terms":["shared projector-valuation obstruction","grounded projector contextuality","shared projector model","generic contextuality obstruction"]},
+      {"target":"eq-statistical","label":"Equation 1: statistical counterexample","terms":["hidden-state average","independent random variables"]},
+      {"target":"eq-success","label":"Equation 2: success criterion","terms":["every observable function","paper-local criterion"]},
+      {"target":"eq-coloring","label":"Equation 3: finite coloring","terms":["117 directions","binary values","exactly one selected"]},
+      {"target":"eq-embedding","label":"Equation 4: embedding no-go","terms":["commutative embedding","successful spin-one reinterpretation"]},
+      {"target":"eq-physical","label":"Equation 5: physical no-go","terms":["prepared spin-one orthohelium","testable contradictory context","global hidden-state prediction"]},
+      {"target":"eq-experimental-status","label":"Equation 6: experimental status","terms":["related rhombic experiment","direct test had not been performed"]},
+      {"target":"eq-splitting","label":"Equation 7: splitting objection","terms":["nontrivial homomorphic relation","no commutative image"]},
+      {"target":"eq-spin-half","label":"Equation 8: positive model","terms":["restricted spin-half reinterpretation","sphere-and-disk hidden-state calculation"]},
+      {"target":"eq-sequential","label":"Equation 9: temporal adequacy","terms":["individual-experiment probability agreement","free-spin stationarity","probability propagation"]},
+      {"target":"eq-von-neumann","label":"Equation 10: extra premise","terms":["all observable pairs","preserves compatible algebra"]},
+      {"target":"eq-logic","label":"Equation 11: logic separation","terms":["embedding/validity correspondence","quantum substitution"]},
+      {"target":"eq-shared","label":"Equation 12: grounded obstruction","terms":["orthohelium world representation","claim-by-claim transfer"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

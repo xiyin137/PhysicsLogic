@@ -1,0 +1,3036 @@
+This is a reproduction of a library book that was digitized
+by Google as part of an ongoing effort to preserve the
+information in books and make it universally accessible.
+
+
+
+
+https://books.google.com
+Über dieses Buch
+
+Dies ist ein digitales Exemplar eines Buches, das seit Generationen in den Regalen der Bibliotheken aufbewahrt wurde, bevor es von Google im
+Rahmen eines Projekts, mit dem die Bücher dieser Welt online verfügbar gemacht werden sollen, sorgfältig gescannt wurde.
+Das Buch hat das Urheberrecht überdauert und kann nun öffentlich zugänglich gemacht werden. Ein öffentlich zugängliches Buch ist ein Buch,
+das niemals Urheberrechten unterlag oder bei dem die Schutzfrist des Urheberrechts abgelaufen ist. Ob ein Buch öffentlich zugänglich ist, kann
+von Land zu Land unterschiedlich sein. Öffentlich zugängliche Bücher sind unser Tor zur Vergangenheit und stellen ein geschichtliches, kulturelles
+und wissenschaftliches Vermögen dar, das häufig nur schwierig zu entdecken ist.
+Gebrauchsspuren, Anmerkungen und andere Randbemerkungen, die im Originalband enthalten sind, finden sich auch in dieser Datei – eine Erin-
+nerung an die lange Reise, die das Buch vom Verleger zu einer Bibliothek und weiter zu Ihnen hinter sich gebracht hat.
+
+Nutzungsrichtlinien
+
+Google ist stolz, mit Bibliotheken in partnerschaftlicher Zusammenarbeit öffentlich zugängliches Material zu digitalisieren und einer breiten Masse
+zugänglich zu machen. Öffentlich zugängliche Bücher gehören der Öffentlichkeit, und wir sind nur ihre Hüter. Nichtsdestotrotz ist diese
+Arbeit kostspielig. Um diese Ressource weiterhin zur Verfügung stellen zu können, haben wir Schritte unternommen, um den Missbrauch durch
+kommerzielle Parteien zu verhindern. Dazu gehören technische Einschränkungen für automatisierte Abfragen.
+Wir bitten Sie um Einhaltung folgender Richtlinien:
+
+   + Nutzung der Dateien zu nichtkommerziellen Zwecken Wir haben Google Buchsuche für Endanwender konzipiert und möchten, dass Sie diese
+     Dateien nur für persönliche, nichtkommerzielle Zwecke verwenden.
+   + Keine automatisierten Abfragen Senden Sie keine automatisierten Abfragen irgendwelcher Art an das Google-System. Wenn Sie Recherchen
+     über maschinelle Übersetzung, optische Zeichenerkennung oder andere Bereiche durchführen, in denen der Zugang zu Text in großen Mengen
+     nützlich ist, wenden Sie sich bitte an uns. Wir fördern die Nutzung des öffentlich zugänglichen Materials für diese Zwecke und können Ihnen
+     unter Umständen helfen.
+   + Beibehaltung von Google-Markenelementen Das "Wasserzeichen" von Google, das Sie in jeder Datei finden, ist wichtig zur Information über
+     dieses Projekt und hilft den Anwendern weiteres Material über Google Buchsuche zu finden. Bitte entfernen Sie das Wasserzeichen nicht.
+   + Bewegen Sie sich innerhalb der Legalität Unabhängig von Ihrem Verwendungszweck müssen Sie sich Ihrer Verantwortung bewusst sein,
+     sicherzustellen, dass Ihre Nutzung legal ist. Gehen Sie nicht davon aus, dass ein Buch, das nach unserem Dafürhalten für Nutzer in den USA
+     öffentlich zugänglich ist, auch für Nutzer in anderen Ländern öffentlich zugänglich ist. Ob ein Buch noch dem Urheberrecht unterliegt, ist
+     von Land zu Land verschieden. Wir können keine Beratung leisten, ob eine bestimmte Nutzung eines bestimmten Buches gesetzlich zulässig
+     ist. Gehen Sie nicht davon aus, dass das Erscheinen eines Buchs in Google Buchsuche bedeutet, dass es in jeder Form und überall auf der
+     Welt verwendet werden kann. Eine Urheberrechtsverletzung kann schwerwiegende Folgen haben.
+
+Über Google Buchsuche
+
+Das Ziel von Google besteht darin, die weltweiten Informationen zu organisieren und allgemein nutzbar und zugänglich zu machen. Google
+Buchsuche hilft Lesern dabei, die Bücher dieser Welt zu entdecken, und unterstützt Autoren und Verleger dabei, neue Zielgruppen zu erreichen.
+Den gesamten Buchtext können Sie im Internet unter http://books.google.com durchsuchen.
+                                          RARIES
+
+
+
+
+ ZSCHICHTEN IN FLÜSSIGKEITEN              89
+
+
+
+
+   MIT KLEINER REIBUNG
+
+
+     INAUGURAL - DISSERTATION
+
+  ZUR ERLANGUNG DER DOKTORWÜRDE
+  DER HOHEN PHILOSOPHISCHEN FAKULTÄT
+  DER UNIVERSITÄT GEORGIA AUGUSTA
+            ZU GÖTTINGEN
+
+              VORGELEGT VON
+
+
+
+
+              H. BLASIUS
+                 AUS BERLIN
+
+
+
+
+                    LIBRARY
+                       OF THE
+                 UNIVERSITY
+                        OF
+                   CALIFORNIA
+
+
+
+
+DRUCK VON B. G. TEUBNER IN LEIPZIG 1907
+GR
+    GRENZSCHICHTEN IN FLÜSSIGKEITEN
+          MIT KLEINER REIBUNG
+
+
+             INAUGURAL - DISSERTATION
+
+          ZUR ERLANGUNG DER DOKTORWÜRDE
+:
+          DER HOHEN PHILOSOPHISCHEN FAKULTÄT
+          DER UNIVERSITÄT GEORGIA AUGUSTA
+                    ZU/GÖTTINGEN
+
+                     VORGELEGT VON
+
+
+
+
+                      H. BLASIUS
+                        AUS BERLIN
+
+
+
+
+                        JO AING
+
+                            LIBRARY
+                              OF THE
+
+                         UNIVERSITY
+                               GE
+
+                          CALIFORNI
+
+
+
+        DRUCK VON B. G. TEUBNER IN LEIPZIG 1907
+
+
+    1
+                                      QA910
+                                         EGG
+
+
+
+
+Tag der mündlichen Prüfung: 6. Juni 1907.
+   Referent : Herr Professor Dr. PRANDTL .
+
+
+
+
+     CVTILOBHI
+104
+
+
+
+
+                              Einleitung.
+      1. Die Wirbel, die in strömendem Wasser hinter festen Körpern
+ entstehen, werden weder durch die Lösung der Potentialtheorie, noch
+ durch die Helmholtzschen Strahlen richtig dargestellt: Der Potential-
+ theorie ist es unmöglich, die Bedingung zu erfüllen, daß das Wasser
+ an den benetzten Körpern haftet; und ihre Lösungen der hydrodyna-
+ mischen Grundgleichungen stimmen nicht mit der Beobachtung überein,
+ daß sich an einer bestimmten Stelle die Strömung vom Körper ablöst
+ und eine stark wirbelnde Grenzschicht in die freie Strömung hinaus-
+ sendet.   Die Helmholtzsche Theorie der Strahlen versucht diesen
+ letzteren Effekt in der Weise nachzubilden, daß sie längs einer Strom-
+ kurve zwei Potentialströmungen, Strahl und ruhendes Wasser, nicht-
+ analytisch aneinandersetzt. Die Zulässigkeit dieses Verfahrens wird
+ dadurch begründet, daß beim Drucke Null, der an der genannten
+ Stromkurve herrschen soll, der Zusammenhang der Flüssigkeit und
+ damit der Einfluß benachbarter Teile aufeinander aufgehoben ist. In
+ Wirklichkeit aber ist an diesen Grenzen der Druck durchaus nicht
+ Null, sondern kann sogar beliebig geändert werden. Überdies erfüllt die
+ Helmholtzsche Theorie mit ihren Potentialströmungen nicht die Be-
+ dingung des Haftens und erklärt nicht die Entstehung der Wirbel, denn
+ bei allen diesen Problemen ist nach dem Wirbelsatz die Berücksichtigung
+ der Reibung prinzipiell erforderlich.
+     Wenn wir z. B. einen Zylinder in fließendes Wasser tauchen,
+ so wird vor ihm die Strömung qualitativ dem bekannten Potential
+ entsprechen: an der Zylinderwand dagegen bildet sich, da das Wasser
+ am Zylinder haftet, eine Grenzschicht aus, in der die Geschwindigkeit
+ vom Werte Null an der Wand zu dem durch die Potentialströmung
+ gegebenen Wert ansteigt. In dieser Grenzschicht spielt wegen des
+ starken Geschwindigkeitsgefälles die Reibung eine wesentliche Rolle,
+ von ihr hängt es auch ab, wie weit sich der die Geschwindigkeit
+ vermindernde Einfluß der Wand, der ja durch Schubkräfte vermittelt
+                                                          1
+                                                          *
+
+
+
+
+                             M202165
+CHIA OL
+                                         4
+CVTILOBIT
+ werden muß, in die Flüssigkeit hineinerstreckt, d. h. wie dick die
+ Grenzschicht wird. Daß sich an einer gewissen Stelle die äußere
+ Strömung ablöst, und das an der Grenze in starke Rotation versetzte
+ Wasser ins Freie hinausführt, muß aus den Vorgängen in der Grenz-
+ schicht zu erklären sein.
+     Die exakte Behandlung dieser Frage ist zuerst von Prandtl¹)
+ in Angriff genommen. Seine Erklärung der Ablösung ist unten
+ (3) wiedergegeben. Da die Integration der hydrodynamischen Glei-
+ chungen mit Reibung ein zu schwieriges Problem ist , so ist in
+ der genannten Arbeit die innere Reibung als klein vorausgesetzt,
+ während die Bedingung des Haftens an der Grenzfläche beibehalten
+ wird. In der vorliegenden Arbeit werden im Anschluß an die ge-
+ nannte Abhandlung auf Grund der SO vereinfachten hydrodyna-
+ mischen Gleichungen einige Probleme durchgerechnet, die sich auf
+ die Ausbildung der Grenzschichten an festen Körpern und die Ent-
+ stehung der Ablösung von Strahlen aus diesen Grenzschichten heraus
+ beziehen. Die Anregung zu dieser Arbeit verdanke ich Herrn Prof.
+ Prandtl.
+      2. Wir nehmen also mit Prandtl (1. c.) die Konstante der inneren
+ Reibung als klein an; die Grenzschichten werden dann entsprechend dünn,
+ die Flüssigkeit behält ihre normale (Potential) Geschwindigkeit bis nahe
+ an die Grenzfläche heran bei. Trotzdem muß natürlich der Abfall der Ge-
+ schwindigkeit bis zum Werte Null und, wie die Rechnung zeigen wird, die
+ in dieser Grenzschicht stattfindende Ablösung bestehen bleiben, d. h. wir
+            Fig. 1.
+                            kommen auch bei beliebig kleiner Reibung
+  Y                          nicht vollständig auf die Potentialströmung
+                           x
+                             zurück, sondern die Ablösung und die durch
+                            sie bewirkte Umgestaltung der Strömung
+                            hinter dem Körper bleibt auch bei beliebig
+ kleiner Reibung bestehen. - Wir beschränken uns auf zweidimensionale
+ Probleme und verwenden Koordinaten, die parallel und senkrecht zur
+ Grenze verlaufen (Bogenlänge und normaler Abstand).                 Trotz der
+ Krümmung derselben wird sich der Typus der Grundgleichungen in
+ dem kleinen Raum der Grenzschicht nicht merklich von dem für
+ rechtwinklige Koordinaten entfernen. Die Größenordnung der Dicke
+ der Grenzschicht sei e, dann wird, da die Geschwindigkeit u auf dieser
+                                                        ди       1    ди   1
+
+ Strecke von Null zu normalen Werten ansteigen soll : ду     ~
+
+                                                                 ε ' ду    ‫وع‬
+      ди    ди       ди
+ U,    t'    x ' дх haben normalen Wert, aus der Kontinuitätsgleichung
+                 ,    2
+
+
+
+
+       1) Verhdlg. d. intern. Math. Kongr. 1904.
+                                                  5
+
+                δυ
+ folgt dann ду
+            dy~ 1 , und durch Integration v ~ 8. Die Glieder in den
+Grundgleichungen erhalten hiernach folgende Größenordnung¹) :
+                                                                                          diy m
+                                                                                              o a
+                                                                                                n nsue
+                      ou       ди           ди        др                   ди      y st ien
+                                                                                ) heqduea
+                      dt
+
+                      1    1.1
+                               дх   +++
+                                      +k
+                                         ду
+                                        8.
+                                             1
+
+                                             ε
+                                                  =
+
+
+
+
+                                                      1       (2x² + ay²) twocodnusnensiiee :)
+                                                                  1
+                                                                      2
+
+                                                                           1
+
+                                                                           ‫ع‬2
+
+
+
+
+                     ( +u
+                               δυ
+                               дх   + дуυ   201   =
+                                                      δρ
+                                                      ду
+                                                           +k (
+                                                                      V
+                                                                                    wii , flu
+                                                                           1
+                      ε    1.8           8.1                      ε
+                                                                           ε
+
+
+
+                               ди       δυ
+                                    +             0
+                               მx       ду
+                               1        1
+
+
+     Die Reibung gewinnt Einfluß, wenn wir k ~ & setzen; dies liefert
+uns den Zusammenhang der Dicke der Grenzschicht mit der Kleinheit
+der Reibungskonstante. In der ersten Gleichung fällt dann ou/dx² gegen
+die übrigen Glieder fort; in der zweiten Gleichung bleibt allein stehen:
+dp/ dy ~ & oder bei Berücksichtigung der Koordinatenkrümmung: (vergl.
+Fußnote) ~ 1.         In beiden Fällen ist die Abhängigkeit des Druckes
+von y zu vernachlässigen, da in dem kleinen Raum der Grenzschicht
+die Integration von dploy höchstens zu Druckunterschieden von der
+Größenordnung & oder & Veranlassung geben kann, d. h. Druck und
+Druckgefälle op/dx sind von y unabhängig, werden also der Grenzschicht
+durch die äußere Strömung „eingeprägt." Die Geschwindigkeit der
+äußeren Strömung dicht an der Grenzschicht bezeichnen wir mit ū.
+ū ist nur als Funktion von x zu betrachten, da die eigentlich vorhandene
+Abhängigkeit von y gegen die starken Variationen in der Grenzschicht
+selbst im Sinne obiger Vernachlässigungen ignoriert werden kann; v
+ist nach obigem ~ & = Vk, wird also mit k Null. Es bleiben uns
+also als Grundgleichungen für unsere Grenzschichten:
+                     ди    ди           ди                   Ju            ди
+                     dt
+                                                 =
+
+
+                                                      t
+                                                                      +k
+                                        ду                                 дуг
+                                        ди
+                                        x    + cy = 0 ..
+                                                  = 0.
+      Grenzbedingungen sind:
+für     y       0:         u        0             υ   0
+für     y
+            =
+                ∞:         U       น.
+
+
+
+
+     1) Die Berücksichtigung der Koordinatenkrümmung liefert, wie man durch
+Umformung der Differentialquotienten erkennt, nur in der zweiten Gleichung ein
+nicht zu vernachlässigendes Glied pu³/r, wenn r der Krümmungsradius ist. Dies
+Glied ist von der Größenordnung 1 .
+                                  6
+
+
+     Diese Gleichungen begründen gewissermaßen eine besondere Mechanik
+der Grenzschichten, da die äußere Strömung nur in „eingeprägter" Weise
+eingeht.
+     3. Die qualitative Erklärung für die Ablösung der Strahlen ist
+nach Prandtl (1. c.) folgende: Das Druckgefälle und somit die Be-
+schleunigung ist, vom Reibungsglied abgesehen, durch die Grenzschicht
+hindurch konstant, die Geschwindigkeit dagegen in der Nähe der Wand
+geringer. Daher wird hier bei Druckanstieg die Geschwindigkeit früher
+als draußen den Wert Null unterschreiten und so zur Rückströmung
+und Strahlbildung Veranlassung geben, wie die Geschwindigkeitsprofile
+               Fig. 2.
+                                        in nebenstehender Figur (vergl.
+                                        Prandtl 1. c.) zeigen. Die Ab-
+                                        lösungsstelle selbst ist hiernach
+                                        durch
+                                             ди
+                                                     0   für   y=0
+                                             ду
+
+                                        charakterisiert. Diese Erklärung
+                                        arbeitet nicht, wie die Helm-
+holtzsche Strahlentheorie mit einer ad hoc gemachten Annahme, sondern
+nur mit den Vorstellungen, die unseren hydrodynamischen Gleichungen
+zugrunde liegen. Die Stromlinie, die den abgelösten Teil der Strömung
+begrenzt, geht unter einem gewissen Winkel von der Grenzfläche ab, da
+die Stromfunktion & sich um den Ablösungspunkt [x] herum in folgender
+Weise entwickelt :
+                      ψ = C₁Y³ + C₂ (x - [x]) y² .
+     Als weniger wichtiger Effekt ist noch vorauszusehen, daß infolge
+der durch das Haften bewirkten Aufstauung des Wassers die Strömung
+vom Körper fortgedrängt wird. Hierdurch, sowie durch die hinter dem
+Körper eintretende Umgestaltung der Strömung wird natürlich auch
+die Strömung vor dem Körper beeinflußt, so daß die Annahme der
+Potentialströmung für quantitative Richtigkeit der Resultate nicht aus-
+reicht, und etwa durch experimentelle Aufnahme des Druckverlaufs
+ersetzt werden muß.
+
+
+    I. Grenzschicht für die stationäre Bewegung an einer ebenen
+            parallel den Stromlinien eingetauchten Platte.
+    Die Strömung fließe parallel der x-Achse. Die Platte beginnt im
+Koordinatenanfang und liegt in der positiven x-Achse.
+     In diesem einfachsten Falle ist kein Druckgefälle vorhanden, also
+auch Ablösung nicht zu erwarten.      Wir wollen ihn trotzdem durch
+                                                         7
+
+
+rechnen, schon um zunächst an diesem Fall die später zu benutzenden
+Rechenmethoden zu zeigen. Die Grundgleichungen lauten hier:
+                                           ди                ди                ди
+                                                                           k
+                                   ρ   (uu +
+                                           + v ду                     =
+
+
+
+                                                                               ду
+                                               ди
+                                                     + 0 = 0.
+Die Kontinuitätsgleichung integrieren wir durch Einführung der Strom-
+funktion      :                            θψ
+                                   U                              υ
+                                           ду                                   да
+
+        Grenzbedingungen sind :
+                             für y     =
+                                           0:            u= 0                   v = 0
+
+                             für   y       8:            U            ū,       konstant.
+     1. Nach dem Prinzip der mechanischen Ähnlichkeit können wir
+unsere Gleichungen vereinfachen, wenn wir eine Ähnlichkeitstrans-
+formation kennen, welche Differentialgleichungen und Grenzbedingungen
+in sich überführt: Multiplizieren wir x, y, u, v, 4 mit den Faktoren
+Xo, Yo, Uo, Vo, 4%, so erhalten wir :
+                        0,
+
+
+                  ρυο        k                  UoYo                                            u
+                  Xo
+                                                         ;            ψο
+                                                                       0 = UoYo ;          Uo
+                             y                     Xo
+
+
+als Bedingungen dafür, das erstens das Problem und seine Lösung in sich
+übergeführt wird, und daß zweitens durch die Transformation o, k,
+ū   =
+        1 geworden sind. Die vier soeben gewonnenen Gleichungen lassen
+uns noch einen Freiheitsgrad in der Auswahl der Faktoren xo, Yo, Uo, Vo, Ψo.
+Die drei letzten Gleichungen bestimmen die Faktoren, die u, v, 4 bei
+der Ähnlichkeitstransformation annehmen; die erste sagt aus, daß die
+                                                               ρυ
+gesuchte Lösung des Problems in sich übergeht, wenn nur : kx =1
+ist; d. h.: unter Rücksicht auf die Faktoren, die u, v, 4 annehmen, kann
+der Zustand nur von Quy
+                    kx
+                        abhängen. Durch diese Überlegung haben
+wir die Anzahl der unabhängigen Veränderlichen reduziert. Wir führen
+daraufhin ein:
+                                                             ρυ        y
+                                           ξ   =
+
+
+                                                     V        k
+                                                                      Vx
+                                                         ku
+                                        ψ      =VkVx ..  ρ
+
+
+§ wird dann allein Funktion von § und ferner ist:
+                                   u=           ζ'
+                                                    ku    1
+                                   υ
+                                        2                         (६८′ – ५) .
+                                                     e Vx
+                                                       8
+
+
+Einsetzen in die Differentialgleichung liefert :
+                                               ५५" =            ५"'.
+      Grenzbedingungen:
+          für     § = 0:          ५′ = 0               ५= 0                aus      u   =
+                                                                                            0; υ   =
+                                                                                                       0;
+          für      = ∞:           ζ' = 2                                   aus      U       น.
+
+
+
+     2. Zur Integration dieser und späterer Gleichungen müssen wir
+Reihenentwicklungen benutzen: und zwar Potenzentwicklungen um § = 0,
+asymptotische Näherungen für § ≠ ∞. Da Grenzbedingungen an beiden
+Stellen gegeben sind, so bleiben eine bez. zwei Integrationskonstanten
+in den beiderseitigen Entwicklungen stehen. Sie werden dadurch be-
+stimmt, daß beide Entwicklungen an einem beliebigen Punkt im Funk-
+tionswert ", erstem und zweiten Differentialquotienten übereinstimmen
+müssen. Die Übereinstimmung in sämtlichen Differentialquotienten ist
+dann durch die Differentialgleichung gewährleistet.
+    3. Potenzentwicklung der Lösung obiger Gleichung:
+                                               ५५" = – ५ '
+
+um § = 0 mit den Grenzbedingungen an dieser Stelle :
+                                      ζ'   =
+                                               0                 ζ     =
+
+
+
+
+geschieht durch den Ansatz :
+                                      8
+                                                                  +1
+                                                   n                       3n + 2
+                                 =Σ(-1) (3 + 2) !
+                                       0
+
+
+
+
+der so gewählt ist, daß die zu bestimmenden Koeffizienten en ganze
+positive Zahlen werden, was ihre Berechnung vereinfacht. Der Faktor
+an + 1 bringt die Art des Eingehens der Integrationskonstante a zum
+Ausdruck: Co, welches sonst als solche auftreten würde, kann nunmehr
+=
+
+   1 gesetzt werden. Es ergibt sich für die c₂ die Rekursionsformel:
+                                       n- 1
+
+                                 Cn   =Σ ( 0
+                                                   3       1)          -1-
+Die ersten so berechneten Koeffizienten sind :
+              1              1             C₂ = 11                   C = 375                 C4= 27 897
+          =              =
+     Co             C1
+
+    C = 3 817 137                C6        814 823 115                       C7     =
+                                                                                        255 164 849 103 .
+
+Wegen der Konvergenz ist zu beachten, daß wir in obigen Ansatz
+als Nenner (3n + 2) ! eingestellt haben. ζ' und ζ" sind leicht zu
+bilden.
+                                               9
+
+
+     4. Bei der asymptotischen Näherung für & tritt eine Integrations-
+konstante additiv zu § , da
+                 für      § = ∞:          ५'   =
+                                                   2
+                 also :                   ζ =2             + const. = 2η
+
+ ist, wodurch η als neue, gegen § verschobene Koordinate eingeführt ist.
+      Wir setzen nun, um eine erste Korrektion ₁ zu berechnen :
+                                        ζ = 2η + ζ
+
+ und erhalten unter Vernachlässigung der Quadrate der Korrektionen :
+                                       2ηζ" = - ζ "        1
+
+
+
+
+ und hieraus durch Integration:
+
+              51 = γ dy                   η = γη               e-   dn + 2 e- 17
+                    8          8                       8
+
+
+
+
+                =
+                    γ     e-       η               " = ve- r .
+                                                   1
+
+                    8
+
+
+
+
+       Zur Berechnung weiterer Glieder der asymptotischen Näherung
+  verfährt man allgemein so, daß man weitere kleine Korrektionen
+- hinzufügt und ihre Quadrate vernachlässigt. Man erhalt so lineare
+  Differentialgleichungen für die „, deren linke, homogene Seite stets
+ die gleiche ist, während rechts als „eingeprägte Kraft" der Fehler
+erscheint, den die Summe der vorhergehenden Näherungen, in die
+Differentialgleichung eingesetzt, übrig läßt.
+     5. Wir kommen hier schneller durch folgende Überlegung zum Ziel:
+Die Differentialgleichung für 1:
+                                       2ηζ" = – ζ"         1
+
+
+
+
+geht aus unserer ursprünglichen Gleichung :
+                                       ५५" = – "'
+
+dadurch hervor, daß wir links für    die gröbste Näherung ζ = 2η
+einsetzen. Offenbar hat also  an dieser Stelle den geringsten Ein-
+fluß und wir wollen unsere Differentialgleichung formal so integrieren,
+als ob    an dieser Stelle bekannt wäre.                       Wir erhalten :
+                                                           η
+
+
+
+                               5-Sansane-Szan
+                                   =
+                                                           10
+
+
+     Die 3 Integrationskonstanten stecken in den beliebigen unteren
+Grenzen. Setzen wir rechts ζ = 2η, so erhalten wir links, wie oben,
+ 1; setzen wir dagegen rechts ζ = 2η + ζ₁, so wird:
+                                                                                  η
+
+
+
+                                   5 =SanSane-re-Shan
+oder unter Rücksicht auf die Grenzbedingungen
+
+                         5 = 2n + rSanSaner(1 -Sady)
+                                          8            8
+                                                                                          8
+
+
+
+
+                          =
+                               2η +                Y          dy               e
+
+                                                      8           8
+
+
+
+
+Es ist also die zweite asymptotische Näherung :
+
+                                   2
+                   2                   dn         dn - e- ².                          dn               e- 7²
+                                   8      8                           8           8           08
+
+
+
+
+Durch partielle Integrationen erhalten wir hieraus:
+                                                  η
+                    2                                                         2
+                   7
+           =
+
+
+                   4    (2η² + 1) e- ² e- rdn                         -
+
+
+
+                                                                                  ne- 27²
+                                              8
+
+
+
+
+                                                                  η
+                                                      2                               2
+                                                  γε
+      ζά
+        = -ne-re-ran- (Se-ran}
+               4        e- n²dn " + e-
+                           8
+                                                   4
+                                                           8
+                                                                                                   8
+
+
+                                   η                                      η                                    η
+                                                          2                                   2
+                   3 γ e- n²                          γα
+                   8
+                               8
+                                   e- rdn         -
+
+
+
+
+                                                          4
+                                                              η           e- dn                    +      See- 2 - dn .
+                                                                                                          8
+
+
+
+
+     6. Über solche Integrationen läßt sich allgemein folgendes aus-
+sagen: Nach der durch partielle Integration zu gewinnenden Formel :
+                   η                                                                      η
+                                                                              n- 1
+                   e- rn" dy = -                      -1- " +
+                                                           e
+                                                                               2
+                                                                                              e- rn - 2 dn
+                                                                                      8
+
+
+
+
+läßt sich jedes Integral dieser Form zurückführen auf die beiden
+Funktionen er und                      e- dy, multipliziert mit Potenzen von η. Haben
+                               8
+
+
+
+wir mehrere übereinandergeschachtelte Integrale, wie oben, so formen
+wir zunächst, wenn nötig, das innerste in der angegebenen Weise um:
+Unter dem vorletzten Integralzeichen steht dann als Integrand e- ² oder
+    e- rdn mit           Potenzen multipliziert.                               Ersteres liefert keine neue
+8
+                                                                    11
+
+
+Schwierigkeit , letzteres können wir durch partielle Integration auf
+die beiden Funktionen er und                                           e- rdn zurückführen :
+
+                      η       η
+
+
+
+                  8
+                     SanSo-ray= nSe-ray+ se-p
+                          8
+                                               η
+                                               8
+                                                                   η                   η
+
+
+
+
+                              η                                                        η
+
+
+                              e- rdn      =
+                                                                                           e
+                                                       8
+                          8                                                        8
+                      uplu
+                                                               η
+                                                       3
+                              e- rdn = n                        e                  ne- r² +                 e - η²         usw.
+                          8
+
+
+
+                     upu
+    Kann, wie oben, der Integrand quadratisch in e-                                                              sein, so haben
+wir folgende vier Typen zu unterscheiden:
+                                                                                               2
+
+
+
+                     e-ar, e-re-ran, Se-ray) , Se-aran
+                                                e- 2²dn    η,
+                                                                                               ،
+
+
+
+
+multipliziert mit Potenzen von η. Der erste und vierte Typus liefert
+nichts Neues. Für den zweiten schaffen wir uns durch partielle Inte-
+gration die Formel :
+                                                               η
+                                                                               2
+
+
+
+
+             8
+                 So-ranSe-ran- So-ray) - Se-ran Se-e- ray
+                              8
+                                  e- ²        =
+                                                       dn
+                                                       8                               8
+                                                                                                            η
+                                                                                                            8
+
+
+
+oder:                             η                    η
+
+
+
+
+                              8
+                                  e- ran Se- rdy = {Se-ray}
+                                           8
+                                                     e- dn                2
+                                                                               8
+                                                                                                        8
+
+
+
+
+und weiter:
+                          η                                        η
+
+
+8
+ Sne- ran Se- van-- ze-r Se- rdy +-Je-
+                      8
+                          e- ²
+                                    So-oran
+                                      =
+                                      -
+
+                                       2²dn                η
+
+                                                           8                           8
+
+
+
+    η
+                                                                                                                       2
+
+
+Sre-ranSe-ran-- ne-re-ran + So-ran - e-a
+8
+                     η
+                      8
+                                  η
+                                      =                        η
+
+                                                                8
+                                                                                           4
+                                                                                           4
+
+                                                                                                   8
+                                                                                                        e- ²                   ४
+                                                                                                                                   e- 2²
+
+                                                                   usw.
+
+
+Ebenso für den dritten Typus :
+             η                                             η                                                               η
+                                  2                                        2
+                      e- ²                =η                   e- rdn                                  e- rdn               e- 2² dn
+        08       8                                 8                                       8                           8
+
+
+
+
+                              2                                                2
+                                                   2
+                                                                                                                e- ²
+    8
+             Se-rannan - re-ray}" + ine-re-ran
+             8
+                     e- rdyndy =                                          η
+                                                                                                        8
+
+
+
+
+                                           1
+                                      - {. e- ray }² + -e- 2η²p
+                                           4
+                                                   8
+                                                                                                            usw.
+                                                    12
+
+
+     Da durch diese Formeln neue Typen für Integranden nicht hinzu-
+gekommen sind, so beherrschen wir mit den angedeuteten Formeltafeln
+alle Integrale, in denen er nicht mehr als zweimal vorkommt. Wir
+können über solche Funktionen beliebig viele aufeinanderfolgende
+Integrationen ausführen; die eingehenden Potenzen von η sind un-
+beschränkt. -
+
+
+
+                In dieser Weise sind die Formeln für 2 in (5) gewonnen.
+Auch später werden uns diese Integrationen begegnen. - Da der Typus
+des Integrationsresultates hiermit bekannt ist, kann zur Durchführung
+der Rechnung auch ein Ansatz mit unbestimmten Koeffizienten
+benutzt werden.
+     7. Es gelingt bei dieser Differentialgleichung auch, den Fehler zu
+bestimmen, mit dem infolge der geschehenen Vernachlässigungen unsere
+Lösung behaftet ist. Leicht läßt sich feststellen, daß 2η , 2η + 1 ,
+2η + 1 + 2 unter dem wahren Wert von & bleiben; um nun auch eine
+obere Grenze zu finden, benutzen wir die, in obiger (vgl. 5), etwas ab-
+geänderter Form :
+                                                                             η
+                                        η            η
+                                                                         -       ( ζ- 2η) αη
+                                                                         8
+
+                  ζ = 2η + γ             dy          dne- re
+                                   8            8
+
+
+
+
+gegebene Möglichkeit, aus einer groben Annäherung eine feinere zu
+berechnen : Wir setzen rechts für ζ - 2η eine ziemlich willkürlich
+gewählte obere Grenze, z. B. das erste Glied der semikonvergenten Ent-
+wicklung von 1, - haben also die Gleichung:
+                                                         re- r
+                                       ζ - 2η            4       2
+                                                               η
+
+
+und berechnen aus dieser Annahme eine asymptotisch feinere obere
+Grenze für ζ΄ , ζ΄ , ζ. Solange letztere unterhalb der angenommenen
+bleibt, ist sie garantiert.             Die Ausrechnung ergibt [nach der all-
+gemeinen Formel :
+                      8                                                      8
+
+
+
+                                         e-               1+ 1
+                      e- pdn            1e
+                                                                             e- r_dn
+                                        2       +1           2                     +2
+                              η"            η                                        η
+                  η                                                  "
+
+                                        1e - ²
+                                        2       +1
+                                         η
+
+
+
+                                                               e- r
+                                  (ζ - 2η) η < 8ης = 0
+                          η
+
+                                   η
+                               - (5-2η) αη
+                                   8
+                              e                          < e
+                                                             13
+
+Für e finden wir nach nebenstehender Figur als obere Grenze:
+                                                                          e
+
+                                e < 1 + σθ                            61,         0
+
+
+
+
+wobei der größte vorkommende Wert von & ist, also dem Koordinaten-
+          0
+
+
+wert n, für den ( gerade berechnet werden soll, entspricht. Wir
+erhalten so :
+                       08       8
+                                                                                      Fig. 3.
+                                                                σγε
+      ζ < 2η + γ
+                   η
+                        dy
+                            η
+                                    dne- r(11+ 8 η3                           e
+
+
+
+
+                         σγε ε- 2η²
+       < 2η +          + 128 η          5
+
+
+
+
+Analog für ζ' und ζ΄΄ :
+                                        σγερ- 272
+                ' > 2 +             -                4
+                                        32       η
+
+                                        σγεε- 2η²
+                                             e
+                   ५" <         ' +                  3
+                                        8        η
+
+Durch genauere Ausführung
+der   Integrale        kann          das
+Resultat      leicht    verschärft                                                    ‫ور‬
+
+werden.
+
+      8. Der Anschluß der beiden Entwicklungen und die Bestimmung
+der Integrationskonstanten (α, γ und η - ξ) vollzieht sich nun in
+folgender Weise: In die Potenzentwicklung (3) führen wir ein, um die
+Integrationskonstante a herauszuheben :
+                                             1
+                                     Z=                  ५         X=         αξ
+                                             3
+                                             Va
+und erhalten so :
+                                                 8
+
+
+
+                                                      En
+                                                    82
+                                             Σ(-1) (3n+  2)!:X3 + 2
+                       Z ==
+                                Va
+                                 α
+                                                 0
+
+                                                 8
+
+                   dZ           1
+                                                                       Cn
+                            =
+
+
+                   dX
+                                α3      =        0
+                                                         (-1)" (8 + 1)! X3n + 1
+                                                                      n
+
+
+
+                                                 8
+                  d2Z           1                                     n
+
+                  dX =               " ==                    (-
+                                                             (-1)" (8(3η)!):X3 .
+                                                         n
+                                α
+                                                 0
+
+
+
+
+      Die Verschiebung von η gegen § bringen wir durch Einführung
+der Integrationskonstanten β :
+                                            Να · η = Χ - β
+                                                       14
+
+   zum  Ausdruck. Wenn wir jetzt noch von der asymptotischen
+   Näherung her aus (4) und (5) :
+                                              ζ = 2η + ζ₁ + 2
+                                              ' =2+ 1+ 2
+                                          ५ ″ = 1′ +        '
+
+   aufschreiben, so haben wir den ganzen Formelapparat beisammen.                                            -
+
+
+
+
+   Wir stellen uns nun für Z und seine Differentialquotienten untenstehendes
+   Kurvenbild her, von dem folgende Werte angegeben sein mögen:
+     X = 0 0,8          1,0     1,2      1,4     1,9 2,0 2,05           2,1
+       Z    =
+
+                0   0,317      0,492 0,701              0,938         1,63           1,79       1,8561      1,94
+       dZ
+
+       dX
+            =
+
+
+
+
+                0 0,784 0,961 1,121                     1,257 1,50 1,53 1,5479 1,56
+   dZ
+                1                                       0,639         0,34 0,28 0,2582                      0,23
+   dX
+
+
+   Die Glieder der Potenzreihe wurden bis X** berechnet; weitere Glieder
+                                                                23!
+
+   wurden z. T. aus den Differenzenreihen der Logarithmen der Koeffizienten
+   extrapoliert. Die Lage der Asymptoten ist in der Figur 4 bereits gut zu
+                                                                                 1
+   erkennen; da nun wegen ζ = 2η asymptotisch : Z =                                  (X - ẞ) ist, so kann
+                                                                             R
+
+   man bereits aus der Zeichnung rohe Näherungswerte für a und ẞ ablesen:
+                                                α = 1,30, β = 0,96. Zu
+                            Fig. 4.
+                                                                        η = 1,00            gehört        dann
+                                                                        als          Anschlußkoordinate
+                                                                        ungefähr X = 2,05. Für
+1,67                                                                    y ergibt sich aus den
+                                 az                                     entsprechenden               Werten
+                                 dX                                                  dZ
+                                                                        von dX bez. ζ" : γ=0,92.
+ 1,0                                                                    Die genauere Berechnung
+                                                                        geschieht, indem wir a,
+                                          d
+                                           z
+                                      d
+                                       x                                y und die zu η =
+                                                                                       = 1 ge-
+                                                                        hörige Anschlußkoordi-
+                                                                        nate           X    durch        kleine
+                                                                        Korrektionen                variieren
+                      1,0                        2,0                  ✗ und           diese       dann      aus
+
+
+                                              linearen Gleichungen be-
+   rechnen. Um ein Urteil über die Genauigkeit zu geben, sei mitgeteilt,
+   daß ich für X = 2,05 berechnete :
+                            dZ                         dZ                            d³ Z
+        Z = 1,8561 ,        dx   = 1,5479,             dx   = 0,2582,                dx³
+                                                                                            =
+
+                                                                                                - 0,479 ,
+                                               15
+
+
+wobei die vierte Dezimale nicht mehr sicher ist. Aus der asymptotischen
+                                                                                   8
+
+
+
+
+Näherung ergab sich für η          =
+
+                                       1 : (unter Benutzung von Markoff:          Se-edt).
+                                                                         2
+                     ζ   =
+                             2 + 0,04454 · γ + { 0,00106 | γ
+                                                                         2
+                    ζ΄   =
+                             2 – 0,13940 - γ        -
+
+
+
+
+                                                        {( 0,00076
+                                                           0,00423 |
+                   ५'    =
+
+                             0,36788 - γ + [{ 0,00462
+                                              0,01692 } γº .    2
+
+
+
+
+wobei in den { } die obere Zahl von 2, die untere von der in (7)
+bestimmten oberen Grenze herstammt. (Letztere ist, wie oben erwähnt,
+ziemlich roh. Die „vorläufige Annahme" über die obere Grenze von ζ
+ergibt: < 2 + 0,092 · γ . Die oberen Grenzen sind also garantiert
+vergl. [7]). Es ergibt sich als Resultat:
+         α = 1,3266 ,        X = 2,0494 ,       γ = 0,9227 ,            (β = 0,9508).
+Als gesichert können wir annehmen:
+                        a liegt zwischen 1,326 und 1,327.
+        9. Wir können z. B. hieraus berechnen, welchen Zug eine Platte
+der Breite b und der Länge l erleidet, wenn sie parallel zu den Strom-
+linien in eine mit der Geschwindigkeit u fließende Strömung eingetaucht
+wird.     Pro Flächeneinheit ist derselbe :
+                                   ди                               1
+                         Xy = k            =
+
+
+
+
+                                   ду                         kVx
+                                   α            1
+                               =
+
+                                   4 Vκρής Vx
+
+Durch Integration über die Platte erhalten wir:
+                                       ι
+                                                α
+
+
+
+                               b . SX₁ = bVkplū³,
+                                   0
+                                                2
+
+
+
+
+also, wenn das Wasser auf beiden Seiten der Platte strömt :
+                                                                3
+                               Zug = 1,327 . b           kolū
+
+  II. Berechnung der Ablösungsstelle hinter einem in eine stationäre
+                   Strömung eingetauchten Körper.
+    1. Wir behandeln folgendes Problem: In eine sonst parallele
+Strömung werde ein zur Stromrichtung symmetrischer zylindrischer
+Körper eingetaucht. Unsere Grenzschichtenkoordinaten rechnen wir
+                                               16
+
+vom Teilungspunkt der Strömung an. ū sei als Funktion von x in
+eine Potenzreihe entwickelt. Zur Integration unserer Grundgleichungen :
+                              ди          ди            ди        kou
+                         u         + v          u            +
+                              дх          ду         дх           еду
+                               ди         θυ
+                                     +         = 0
+                                          ду
+                                                    00
+
+
+                                           1 +1zxb K = n
+                                                    0
+
+
+
+
+benutzen wir unter Rücksicht auf die Symmetrieverhältnisse für die
+Stromfunktion & den Ansatz :                                      8
+
+
+
+
+            Fig. 5.                                      ψ = Σίκι(Y)x21 + 1 .
+                                                                  0
+
+
+
+                                   u und verhalten wir hieraus durch Differen-
+             x                     tiation. Den allgemeinen Grenzbedingungen
+                                   gemäß müssen dann die Funktionen x (y) den
+    y                              Grenzbedingungen :
+                                   für y   =
+                                               0:            χί = 0        Χι   0
+
+                                   für y = ∞:                Χί   =
+                                                                      qi
+
+                                   also                      Xi = LY + ri
+genügen, wobei r, Integrationskonstante ist. Durch Einsetzen in die
+erste Grundgleichung ergeben sich dann noch als Differential-
+gleichungen für die x:
+                                                                                    k
+
+      2(21 +1)(χάχι-2- χακί-2) = (22 + 1) 9291-2 + κ ",",
+        0
+                      (κάκι    –
+                                                         0
+                                                                                    ρ
+
+
+
+die für 1 = 0 quadratisch, für 1 > 0 linear in der zu bestimmenden
+Funktion za ist. Zur Lösung dieser Gleichung können wir, wie beim
+vorigen Problem , um y = 0 nach Potenzen entwickeln, bei y =
+asymptotisch annähern und beides aneinander anschließen. Wir werden
+nachher sehen, daß wir uns die asymptotische Näherung ersparen können,
+da bereits die Potenzreihe, wie vorhin, die Asymptote und damit die
+eine Integrationskonstante mit genügender Genauigkeit erkennen läßt.
+Wir beschränken uns auf die Berechnung von to und %1, d. h. auf die
+erste und dritte Potenz von x. Da nämlich die entsprechenden Koef-
+fizienten qo und q₁ in û bereits eine erst zu-, nachher abnehmende
+Geschwindigkeit ergeben, - der Fall, in dem voraussichtlich Ablösung
+eintritt, ist durch go > 0 , 91 < 0 charakterisiert,  so ist der in der
+Einleitung (3) verlangte Typus der Druckverteilung bereits durch die
+ersten beiden Potenzen geliefert; es ist daher zu erwarten, daß auch to
+                                                     17
+
+und 21, wenn auch nicht quantitativ genau, bereits den Effekt der Ab-
+lösung darstellen werden. Bei einem der nachher in ähnlicher Weise
+zu behandelnden Probleme ist auch noch die nächste Näherung be-
+rechnet , und es hat sich dort die Zulässigkeit der Beschränkung auf
+die ersten beiden Potenzen in x herausgestellt.
+     2. Für to und 21 haben wir die Gleichungen:
+                                    2
+                                                                    k
+                                   κό – κοκό – Lỗ + ρ Xő,
+                                                                                    k
+                   κόχι – χοχί + 3 (χίκό – κιλό) = 42021 +                              χΐ .
+Die Art, wie qo 91 ko eingehen, können wir hier noch durch mecha-
+nische Ähnlichkeit feststellen. Auch hierin zeigen die beiden ersten
+Glieder gewissermaßen universelle Bedeutung. Wir schreiben also :
+               u    Lox + q1x3        ψ   Xox + X1 x³
+und führen folgende Größen für x, y, Xo, X1 ein:
+              91                                                    20                         2010
+                           η
+                               =
+
+
+
+
+                                     2k Y             ५०                  Χο
+                                                                                               kqi
+              Lo                                                    kqo
+    Wir erhalten dann :
+
+                                             =V ( ± )91
+
+
+                                        ψ =Vκα
+                                            2091 (५० ± ₁ )
+
+
+                                        u = V ( ± ) usw.  91
+
+   und       genügen als Funktionen von η den Differentialgleichungen:
+                               ५० - ५०५० = 4 + "
+                           461 – 30ζι - 50 = 16 + ५८".
+    Grenzbedingungen :
+für η = 0 :           ζο       0        ५०   =
+                                                 0             ζι    0         ζί   =   0
+
+für η   =
+
+            8:                          ५० = 2                                 ५८   =   2
+
+     3. Für          setzen wir die Potenzreihe an :
+                                                 8
+
+
+
+
+                                        ζ=
+                                                 2
+                                                           μ!
+
+
+     Einsetzen in die Differentialgleichung liefert :
+     b, willkürlich = 1 : da a bereits Integrationskonstante ;
+     αβ₃ = -4 : da wir im Ansatz der Integrationskonstante a auf die
+Inhomogenität der Gleichung für                            keine Rücksicht genommen haben,
+so erscheint a ungewöhnlicherweise auch in dieser Gleichung ;
+                                                                                               2
+                                                              18        -
+
+
+
+
+    ba = 0 : die Krümmung des Geschwindigkeitsprofils ändert sich
+      4
+
+
+zunächst nicht, da die Reibung in ihrer Wirkung der Trägheit um
+zwei Glieder voraus ist; von m = 5 an ist:
+                                    m- 3
+                                            m                       m
+
+                           bm =      2
+                                         [(μ -3)
+                                              1 -(                      μ   3)] bbm-1-
+                                                                                 μ
+
+
+
+
+     Die Koeffizienten dieser Rekursionsformeln können, wie alle in
+dieser Weise aus Binomialkoeffizienten zusammengesetzten Zahlen, aus
+einem Schema ähnlich dem Pascalschen Dreieck berechnet werden,
+dessen Anfang der folgende ist :
+                                    μ             0         1       2        3       4   5        6
+
+          m
+
+              3                            -1         1
+
+
+
+              4                        -1       0           1
+
+
+
+              5                   -1     -1           1         1
+
+
+
+              6              -1      -2         0           2       1
+
+
+
+              7         -1      -3       -2           2         3       1
+
+
+
+          8        -1      -4       -5        0           5         4       1
+
+
+
+
+und in dem jedes Glied die Summe der darüberstehenden ist. Nur
+der eingerahmte Teil kommt gemäß obiger Summengrenzen in Betracht.
+Die 13 ersten Koeffizienten sind (z. T. s. o.)
+                                                                        4
+                  ba
+                   2
+                       =
+                           1                          b3                4                ba
+                                                                                          4
+                                                                                              =
+                                                                                                  0
+
+
+                  b5   =
+                           1                         b = 2bg        3                     b₁ = 26
+                  bg =
+                   8
+                                1                    bo = 463                            b10  =
+                                                                                                - 1663
+                  bu
+                  11
+                       =
+                           27   - 1663              619 = 18163
+                                                       12                                b13 = 84063.
+    4. Außer a kommen noch zwei Integrationskonstanten durch die
+asymptotische Näherung hinein, die wir, wie beim vorigen Problem,
+an die hier berechnete Potenzreihe anschließen müßten.                                                Für unsere
+
+Zwecke (Berechnung des Ablösungspunktes) genügt es jedoch , a zu
+kennen, und wir werden, wie oben bemerkt, sehen, daß sich a mit
+genügender Genauigkeit bereits allein mit Hilfe der Potenzreihe be-
+rechnen läßt .
+                                     1
+     Wir setzen Z =                  α
+                                         ζο, Η= αη und zeichnen dZo
+                                                                dH
+                                                                    als Funktion
+                                                                                                              4
+                                                                                                          =
+
+von H nach der Potenzreihe auf.                                 Es hängt selbst noch von b                     4
+
+
+ab , und soll sich für den richtigen Wert von a der Asymptote:
+dZ        2
+
+dH   = α nähern.
+          2                     Für andere Werte von a nähert es sich überhaupt.
+                                                          19
+
+
+keiner Asymptote, und dadurch wird, wie beiliegende Figur 6 zeigt,
+diese Methode zur Bestimmung von a sogar ziemlich empfindlich. Wir
+erhalten a = 1,515, die letzte Ziffer nicht mehr sicher.
+                                                         Fig. 6.
+          az
+
+            10
+                                                              2 =0,83
+          0,87
+                                                                   0,87
+                                                                   0.88
+
+                                                                   0,90
+
+
+
+
+            05
+                                                           2
+                                                                       1,00
+                                                           a
+
+
+
+
+                                           1,0                                2,0                    H
+
+
+
+
+     5. Die Berechnung von ₁ nach obiger linearer Gleichung und den
+Grenzbedingungen geschieht in analoger Weise : Potenzansatz :
+                                                               8
+
+
+
+
+                                             1
+                                                     δ.            μ     μημ
+                                                              2
+                                                                   μ!
+
+C₂ = 1 , weil d bereits Integrationskonstante; dc₃ = -16; ₁ = 0 ; und
+für m≥ 5 :
+            m- 3
+                              m
+
+     Cm
+          => [- 3(
+             2
+                              μ      2      +4 (m - 2))-(
+                                                       – (m + 3)]αμ+ 1DC
+                                                         μ            bμCn -1-      μ           μ    -1 - μ
+
+
+
+Wie oben, so können auch hier die Koeffizienten in diesen Formeln
+aus einem Schema berechnet werden, dessen erste Zeile (m = 3) aus
+den Zahlen     1, +4,   3 besteht , während die anderen durch Ad-
+dition folgen:
+                          μ              0           1         2              3         4   5       6     7
+m
+ 3                                -1       +4            -3
+
+ 4                         -1          3             1        -3
+
+ 5                    -1        2           4            -2       -3
+
+ 6                -11                6           2           -5         -3
+
+ 7          -1        0         7        8           -3        -8             -3
+
+
+8      -1        -1       7         15           5       -11           -11        -3
+
+
+                                                                                                2*
+                                                20
+
+  Die ersten Koeffizienten werden:
+
+  C2 = 1 ;      83 = - 16 ; C₁ = 0 ; C = 4a³; C = 6ac3 - 8 ; c₁ = - 32 Cg;
+                                                                     3
+  C8 = 17 α°;         C = 30 ° C - 224 α³ ; C10 - 576 α³ C3 - 256 ;
+                                                           =
+
+
+
+
+                                                   9
+  C11
+         =
+
+
+
+             2048 C3 + 294 αθ, C12= 783 αº Cz 5092 α ;
+  C13
+         =
+               17392 ασcc₃ + 59648 α³; €14 = 221952 α³ Cg 315 12 – 136192 ;
+  C15          11025 12 C3 1024000 C3 54864 αθ;
+  C16
+         =
+             174168 αº Cz 221 296 α .
+          6. Auch hier brauchen wir die asymptotische Näherung nicht,
+      sondern bestimmen die Integrationskonstante d daraus, daß                         die
+   Asymptote ₁ = 2 haben muß. Auf beiliegendem Blatt sind zunächst
+                               als Kurven A und B die von c3 freien
+ 5           Fig. 7.
+                               und die mit c3 multiplizierten Glieder
+6,0
+                               der Potenzreihe für       aufgetragen,
+                                                so daß :
+                                                               = δ . Α - 16. В
+5,0
+
+
+                                                ist.   Für verschiedene Werte von d
+                                                ist dann       gezeichnet, und man er-
+40
+                                               kennt aus dieser Kurve, daß bereits
+                                               bei η = 1,6 die Konvergenz unserer
+3,0
+                                               Reihen trotz der großen Anzahl der
+                                                berechneten Koeffizienten c ziemlich
+                    δ:8,30
+                     8,25
+                     8,20                       schlecht ist; immerhin zeigen die
+१०                                              Glieder, wenn man gleiche Potenzen
+                                                von a zusammenfaßt, einen befrie-
+                                                digenden Gang, so daß die Reihen
+1,0                 A                           trotzdem brauchbar sind.           Wir ver-
+
+                     B
+                                                 mögen noch zu erkennen , daß der
+                                                 richtige Wert von d zwischen 8,20
+              0,5
+                             10 12 14 15 1617 →7 und 8,30 liegt. Die Kurve steigt zu-
+                                               nächst      sehr   stark   an und     nähert
+      sich dann von oben ihrer Asymptote. Dieser starke Einfluß auf u in
+      der Nähe von η    O im Vergleich zu η = ∞ erlaubt es auch , daß u
+                               =
+
+
+
+
+      im Ablösungsfalle an der Grenze eher als draußen ein Zeichen wechselt.
+           7. Wir kommen nun zur Berechnung des Ablösungspunktes und
+      erinnern dabei an die Bemerkung (1), daß die Resultate quantitativ
+      nicht genau sind, da wir nur die erste und dritte Potenz von x
+      berücksichtigt haben. Der Ablösungspunkt [§] ist bestimmt durch:
+                              ди
+                      0
+                          ==V8kq1 ( [ ]
+                              бу                       [ ])        für η   =
+                                                                               0
+                                           21
+
+
+oder nach (3) und (5) :                          2
+                                 α³ + δ [§ ] ² = 0 .
+
+Nach (4) bez. (6) ist a = 1,515 , δ = 8,25 ; es ist also im Falle des
+unteren Vorzeichens, der uns hier allein interessiert, die Koordinate
+des Ablösungspunktes :
+                                   [§] = 0,65
+also:
+
+                                   [x] = 0,650
+                                             91
+Dabei war:
+                              u
+                                        Lox - 91x3.
+Das Maximum der Geschwindigkeit (Minimum des Druckes) liegt da-
+her bei:
+                                                      Lo
+                             x = 0,577V ,             21
+
+
+während die Geschwindigkeit Null in der äußeren Strömung erst bei
+x= 1 .
+         V  erreicht würde. Der Ablösungspunkt liegt also hiernach
+            21
+
+um 12% der Gesamtlänge der Grenzschicht hinter dem Druckmaximum.
+Die gewonnenen Zahlen sind von Reibungskonstante und Dichte un-
+abhängig.
+    8. Nach der bei Prandtl gegebenen Zeichnung (vgl. Einleitung 3)
+geht die Stromlinie v = O unter einem bestimmten Winkel von der
+Grenze ab. Wir berechnen diesen in folgender Weise: In der Umgebung
+des Ablösungspunktes lautet die Entwicklung des in (2) gegebenen
+Ausdruckes für 4 :
+          kq     1
+   ψ    =V2091       ( " [§] - " [§]* * + 3 ( ″ – 35′ [§] ) (§ - [§]) n²)
+4 = 0 liefert nun für die abzweigende Stromlinie :
+                                                2
+                         η
+                              =    3 38[ 4] – α³ = 11,5
+                                             3
+                        -[             16 [ §] -4 [ 5 ]
+
+oder in den nicht-reduzierten Koordinaten :
+
+                             y                         2kq1 .
+                                 [x]
+                                       =
+                                           11,5      V2kq
+Diese Formeln sind mit ziemlicher Unsicherheit behaftet, da wir erstens
+nur zwei Glieder der Entwicklung von 4 berechnet haben, und weil
+zweitens die höheren Differentialquotienten, die ja auch subtilere Vor-
+gänge darstellen, stets ungenauer als die früheren berechnet werden.
+                                          22
+
+
+      III. Entstehung der Grenzschicht und der Ablösungsstelle
+        beim plötzlichen Beginn der Bewegung aus der Ruhe.
+    1. Die beiden vorhergehenden Probleme behandelten stationäre
+Strömungen. Wir wenden uns nunmehr dem Problem der Entstehung
+der Grenzschichten zu: Ein Zylinder von beliebigem Querschnitt werde
+in einer ruhenden Flüssigkeit plötzlich in Bewegung gesetzt und von
+t = 0 an dauernd auf konstanter Geschwindigkeit erhalten. Zunächst
+wird sich unter der alleinigen Wirkung der durch den Stoß hergestellten
+Druckverteilung der Zustand der Potentialströmung einstellen; die Dicke
+der Grenzschicht ist im Anfang Null, soweit überhaupt die plötzliche Ge-
+schwindigkeitserteilung ausgeführt werden kann. Die Ausbildung der
+Grenzschicht geschieht in erster Linie unter der Wirkung der Reibung,
+sodann durch die konvectiven Glieder. Als Resultat werden wir erhalten,
+daß nach einer gewissen Zeit die Ablösung an der Rückseite des Körpers
+beginnt und von dort aus langsam fortschreitet. Da unsere Grund-
+gleichungen sich nur auf dünne Grenzschichten beziehen, so wird
+natürlich nur der Beginn des Ablösungsprozesses von ihnen dargestellt,
+ebenso wie die vorigen Probleme die Grenzschicht nur bis zur Ab-
+lösungsstelle betrafen.
+     2. Die jetzt zu benutzenden Gleichungen sind :
+                    ди                    ди             ди        du
+                    dt   ++ v oy = n дх + x ду
+                               θψ                             δψ
+                         u =                       v =
+                               ду                             дх
+
+                                                         k
+x steht hier der Einfachheit halber für
+                                                         ρ
+
+     Die Potentialströmung, die sich zunächst einstellt, liefert uns den
+Randwert ū als Funktion von x. Da der Vorgang für t = 0 singulär
+ist, so ist uns vorläufig die Art der Entwicklung noch unbekannt, sie
+ist erst durch sukzessive Näherung festzustellen. Den Haupteinfluß
+auf die Änderungen hat zunächst (bei kleinem t) die Reibung und wir
+schreiben daher für die erste Näherung u :
+                                дио            ди
+                                    dt       и ду
+Das Integral dieser Gleichung ,
+                                               η
+                                     2u
+                           Uo                            η
+                                     Υπ
+                                         0
+
+
+
+                                         =
+                                               y
+                                    η
+                                             2Vxt
+                                                                                                          Y
+                                                                                                      RAR
+                                                                                                LIB
+                                                                                                 Of the     TY
+                                                                                                   ERSI
+                                                                                               UNIV
+                                                                                                      ORNIA
+                                             23
+                                                                                                CALIOFF
+
+
+genügt unseren Bedingungen , eine für t = 0 verschwindende Grenz-
+schicht zu liefern, und sich für y = ∞ an die äußere Strömung u = ū
+anzuschließen. Die folgende Näherung werden wir erhalten, indem
+wir u in die konvektiven Glieder einsetzen, während Zeit- und Reibungs-
+glied u = u + u₁ erhält. Es kommt so folgende Gleichung für u₁
+heraus:
+                  ди         ди            ди
+                                     + ū                 [Funktion von n.]
+                   dt   = и ду             дх
+
+
+Nach mechanischer Ähnlichkeit genügen wir dieser Gleichung durch
+den Ansatz :
+                                                 ди
+                                     ₁ = tū дх
+                                         tuu.f(n)
+
+der auch der Grenzbedingung u                    =
+                                                          0 für y = 0 und y = ∞ nicht
+widerspricht.
+     Nach weiteren Überlegungen, die insbesondere das Eingehen von x
+betreffen , gelangen wir dazu , u darzustellen in einer Reihe nach
+Potenzen von t, deren Koeffizienten Funktionen von η sind, also auch
+noch t enthalten. Von x hängen diese Funktionen auch noch ab, doch
+geht diesmal x nur als Parameter in die Differentialgleichungen ein.
+     3. Als Ansatz für & ergibt sich hiernach :
+                                                     08
+
+
+
+                             ψ   =
+                                                           t
+                                                     0
+
+
+                                                     y
+                                      η=
+                                                 2Vut
+                                                 8
+
+
+
+
+                                     U   =
+                                                     vtv
+                                                           δη
+
+
+und hieraus für die x die Differentialgleichungen:
+                                          -1
+                                         μ
+                δε Χμ        Ou                          Ομ − 1 − ν δεν                    1
+
+
+    δηςμ + 2η δη
+                                      4
+                   2
+                         4μ τη               0                 δη       θαθη     дх   δη
+
+für μ = 1 tritt zur rechten Seite noch                             Айди
+    Wir beschränken uns, wie im vorigen Abschnitt, auf die beiden
+ersten Glieder und setzen :
+                                                                   ди
+                        Xo   πζο (η)             X1 =
+                                                 Χ₁            u
+                                                                        1 (η),
+so daß also :
+                                                           ди
+                                 u = ugo + tuu
+                                             дх
+                                                1.
+                                                      24
+
+
+     Für             und ₁ erhalten wir dann die Gleichungen :
+                                             "" + 2 ηζ" = 0
+                                                                   2
+                           " + 2 ηζ" – 41 = 4(५० - ० ० – 1).
+    Grenzbedingungen:
+für η   =
+            0:                          ζο = 0                ५०   =    0
+
+                                        ζ1   =
+                                                  0           ζί   =
+                                                                        0
+
+für η            :                     ζό    =
+                                                  1           ζί = 0.
+
+    4. Die Lösungen obiger Differentialgleichungen, die wir auch beim
+folgenden Problem brauchen werden, sind durch Quadratur zu gewinnen,
+wenn die homogenen Gleichungen integriert sind. Letztere Integrale
+erhielt ich durch folgende Überlegung: Die homogenen Teile unserer
+Gleichungen stammen aus dem Zeit- und Reibungsglied, die zusammen
+die Wärmeleitungsgleichung
+                                              cu              ди
+                                                      =k           2
+                                              dt              ду
+
+bilden. Von dieser Gleichung existieren, wie man aus Ähnlichkeits-
+überlegungen erkennt, Integrale der Form :
+                                             un = tfn(n)
+                                                  =
+                                                           y
+                                              η                    ,
+
+                                                          2/kt '
+
+wobei f der Differentialgleichung :
+                                  f" + 2nf - 4nfn = 0 ,
+die also obige Form besitzt, genügt.
+     So ist z. B. (s. o .)
+                                                      -
+                                                          2
+                                  No     fo                        e- rdy.
+                                                      Υπ      8
+
+
+
+
+Für η = 0 ist                      Uo         1       wenn             t> 0
+
+                                   Uo         0        wenn            t < 0.
+
+     un ist für η = 0, d. h. für y = 0, proportional zu t", es muß sich
+also durch Superposition von Lösungen u in folgender Form darstellen
+lassen:
+                      8
+
+
+
+
+                              y                   -1                            y   -1
+    Un = n .
+                                                              =
+                                                                   n
+                            k(t
+                 0                                                 0
+                                                             25
+
+denn für y = O ist dies
+                                                        t
+
+
+
+
+                                          = nt - dt = tr.
+                                             -to- dto
+
+     Zur Auswertung dieses Integrals setzen wir t - to = r,
+                                                             y
+                          Un             n
+                                                                             . (t - τ) -1τ.
+                                          t
+                                                            2/κτ)
+
+     Führen wir hierin ein :
+
+                                         y        =
+                                                                             y    =
+                                                        η;                            ५;
+                                       2
+                                       /kt                               2/κτ
+                                               1 y                               1 y
+                                               2;                        τ =         ;
+                                       t = 4k n²;                                4k
+                                                                          2
+                                                                 1 y
+                                              dr =
+                                                                 2k τα αζ;
+so wird schließlich :
+                                                                                           と
+                               4n
+                                          2n          1/1                1n - 1
+                                       try'n                                               e-92 do.
+                    Un
+                           Υπ
+                                                             2
+
+                                                                                   d&fe
+   Ausrechnung dieser Integrale nach dem binomischen Satze und
+dem früher erwähnten Verfahren der partiellen Integration liefert
+schließlich :
+                     72
+
+
+                                   2"(4)                             e- rdn
+            f -Σ (2μ - 1 ) ... 3.1 ημ
+                =
+
+
+
+
+                     U
+                                                             8
+
+
+                                                                                   n
+                     72        n                                             2-1
+                +
+                    Σ.Σ. (-1) + (2μ – 1)... (24-29 + 1) ην - 10-η².
+                     1
+                                   μ
+                                                                                           2ν
+
+
+
+     Das andere Integral ist algebraisch und zwar gleich obigem Faktor
+        η
+
+
+
+vonSe-rdy:
+    8
+
+
+
+
+                                        =
+                                               72
+                                                              24(2)      μ
+                                   fn
+                                          Σ (2μ - 1) ...3.1 ημ.
+                                              0
+                                                    μ
+
+
+
+
+     5.   wird hiernach in folgender Weise bestimmt:
+     Unter Rücksicht auf die Grenzbedingungen ist :
+                                                                 2
+
+                                        ५०    =
+                                                    1+                    e- rdn.
+                                                             Υπ      8
+                                                 26
+
+
+    Hieraus durch Integration:
+                                                              η
+                              1                 2
+               50
+                          Υπ
+                                  +n +
+                                               Υπ
+                                                        η     e- rdn + e- ²²).
+                                                        8
+
+
+
+
+    Wir brauchen noch:
+                                                    2
+                                                            e-r².
+                                                 Υπ
+
+    Die zweite Differentialgleichung (zweiter Ordnung für (1) erhält
+dann die Form :
+                                  η
+                         16                             8
+ζ + 2ηζί – 451
+                         νπ   Se- ran Υπ ne- 72
+                              8
+
+
+
+
+                                       η                                η
+                                                    2
+                         16
+                     +   π
+
+                                  8
+                                       e-ran - ne-re- ran - e-2p + e-p].
+                                                                    8
+                                                                                    η
+
+
+
+
+    Das Integral der homogenen Gleichung für í ist nach (4):
+                                                                                η
+
+
+          f1   =
+                   α(2η² + 1)               B[ ne-r² + (27° + 1)Se- rdn     8
+
+
+
+
+    Das Integral der inhomogenen Gleichung wäre nunmehr durch
+Quadratur zu erhalten. Wir können aber auch den Umstand verwenden,
+daß durch zweimalige Differentiation die Differentialgleichung schließ-
+lich in
+                         ''''' + 2ηζ"'' = Funktion von η
+übergeht, welche als Gleichung von wesentlich erster Ordnung leichter
+zu integrieren ist. Es wird dann:
+
+                    "' = e-                etn². [Funktion von η] · λη.
+                                  08
+
+
+
+
+Da nach zweimaliger Differentiation die eingeprägte Kraft unserer
+Differentialgleichung in jedem Gliede er enthält, so fällt et hier-
+gegen fort, und wir können erst """ und schließlich ausintegrieren.
+Denn unter den Integralen stehen nur Funktionen, die höchstens
+zweimal e- und außerdem Potenzen von η enthalten und die mehr-
+mals zu integrieren sind, was sich nach den früher I. 6. angegebenen
+Methoden erledigen läßt. Das Resultat der sehr umfangreichen Rech-
+nung lautet:
+                                              -
+                                                       27
+
+                                                                                              2
+
+                 6                                2                                                   2
+             =   π
+                     ne- r       e- rdn + 2 (2² - 1)
+                                                  π
+                                                                                    e- dn             - e- ²
+                                                                                                      π
+
+
+
+                                                  η
+                      1                  4                              4
+                                                                            e- ²
+                 + Vne- ドー Υπ
+                      π
+                                                  e-       dn         3π
+
+
+
+
+                 + α (2 η² + 1) + β ne¯² + (2η² + 1)
+                                                                                     8
+                                                                                         foran],      ,
+
+
+
+
+                                                                                                  2
+                                                  η
+                                                                        8                                 2
+                                                       η                                                      ne- 2η²
+        5"
+        1
+
+                 - (2-1) e- ford-
+                     π
+                             η                                    + πη
+                                                                                80
+                                                                                         e- rdn           π
+
+
+
+
+                      1                                   8
+                                                                   -²
+                           (2η² + 3) e- r² + 3πηρ
+                     Υπ
+
+
+                 + 4an + B 2e-e- r² ++47
+                     4αη         β    4η
+                                         Seran
+Daß hier die Gleichung trotz ihrer Verwandtschaft mit obigen
+stationären Problemen in geschlossener Form integriert werden konnte,
+                                                ди                                   ди
+hat seine Ursache darin, daß dt einfacher als u                                            ist, trotzdem beide
+der Ordnung des Differentialquotienten gemäß „Wärmeleitungscharakter"
+besitzen.
+     Die Bestimmung von a und ẞ aus den Grenzbedingungen                                                           =0
+für η   =
+             O nnd η       =
+                                     liefert:
+                                                              3             4
+                                     α   0,           β=              +         3
+
+                                                              Υπ           3 π2
+
+
+     6. Zur Berechnung der Ablösungsstelle haben wir:
+                          ди         1                                ди
+                 0                                                                                0.
+                                  2Vxt (ūső + [t] ū                         ") für n          =
+                                                                            1
+                          ду                                          x
+
+
+
+Nun ist
+                                         2             "
+                                                                  2             8
+                                 ५० =                 1                 +
+                                         π                    Υπ            3π
+
+Als Bedingung für die Ablösungszeit [t] erhalten wir:
+                                                       4
+
+                                     1+ (1 + ) [ ]                          = 0.
+                      ди                                        ди
+Es muß also                  negativ sein. Wo дх absolut am größten ist, ge-
+schieht die Ablösung am frühesten. Das Resultat gilt für zylindrische
+Körper von beliebigem Querschnitt. u ist die entsprechende Potential-
+strömung.
+                                                    28
+
+
+          IV. Entstehung der Ablösungsstelle aus der Ruhe
+              bei gleichförmig beschleunigter Bewegung.
+     1. Gegen die physikalischen Grundlagen des vorigen Problems kann
+als Bedenken geltend gemacht werden, daß bei dem plötzlichen Stoße
+der Zusammenhang der Flüssigkeit aufgehoben werden könnte. Es sei
+deshalb hier die Lösung des Problems gegeben, daß von der Zeit t = 0
+an der eingetauchte Körper konstanter Beschleunigung unterworfen sei.
+Es ist dann :
+                                           u = tw (x),
+                            1 др          ди         ди
+                            1  p               +ū                w + twow .
+                            o მx          dt         дх                дх
+
+
+    2. Aus ähnlichen Überlegungen heraus wie vorhin machen wir
+für die Lösung unserer Differentialgleichung :
+                        ди           ди         ди               1 др    ди
+                        dt
+                               +u
+                                     Ox
+                                          + v                         +x
+                                                ду               o მx    ду
+den Ansatz :
+                                                8
+
+
+
+
+                           ψ = 2 /utter + 1X2ν + 1 (πη),
+                                               0
+
+                                    8
+
+
+
+
+                                                   0X2 + 1
+                           U   =
+
+
+                                   Σ t2v + 1 δη              ,
+
+
+
+
+                                     y
+                           η
+                                    2Vxt
+
+
+Durch Einsetzen in die Grundgleichung erhalten wir :
+                  θεΧαλ +1                                                 Καλ + 1
+                      θη
+                        3             22 +1 - 4 (2λ + 1)
+                                + 2η δη                                     δη
+                  2-1
+
+                             Χαμ +1 θε Χαλ - 2μ - 1               Χ2λ- 2 - 1 0Χ2μ +1
+          =
+              4
+                Σ [Ο
+                  0
+                               θη          дхду                     дх        δης
+                                                                                 2     ,
+
+
+
+
+für 2 = 0 tritt zur rechten Seite - 4 w, für 2 = 1 tritt - 4 w dw hinzu.
+                                                                                           дх
+
+    Auch hier beschränken wir die Ausrechnung des Zustandes auf
+die beiden ersten Glieder, wobei zu erwähnen ist, daß durch diese
+                                                                                                dw
+beiden Glieder auch gerade die beiden Glieder des Druckes w + tw дх
+berücksichtigt sind. Die eingeprägte Kraft der nächsten Gleichungen
+enthält nur noch frühere Entwicklungskoeffizienten. Für die Schluß-
+gleichung, die uns die Ablösungsstelle liefert, werden wir jedoch auch
+                                                                 29
+
+
+   noch den Koeffizienten des nächsten Gliedes berechnen. Für Z1 und 23
+   können wir die Abhängigkeit von x in folgender Weise einführen:
+                                                                                 ди
+                                      X1    ωζι (η) ,                X3     20
+                                                                                          (η).
+
+   Die Differentialgleichungen für die                                    sind dann:
+               ১                  ১
+                   3    +2η           2
+                                                4           =
+                                                                     4,
+               δης                θη                δη
+                                                                                    10
+
+               δης
+                   3
+                       + 27-12-4 + 4 [( )                    =
+
+
+                                                                                                              ],
+   Grenzbedingungen :
+                                                                     ১
+                        für η = 0 :              ₁ = 0,                     =   0
+                                                                     δη                          u= 0
+                                                                                         aus
+
+                                                                                0
+                                                                                                 υ   =
+                                                                                                         0,
+                                                 3 = 0,               δη
+                                                                            =
+
+
+
+
+                                             θει                            =
+                                                                                0                    = tw.
+                        für η = 8 :            δη
+                                                        =
+                                                            1,        θη
+                                                                                         aus u
+
+
+
+
+           3. Nach den in III (4) angegebenen allgemeinen Lösungen des vor-
+   liegenden Typus von Differentialgleichungen können wir 01
+                                                          δη
+                                                             sofort
+   hinschreiben, da das inhomogene Glied                                            4 durch 25
+                                                                                             ,
+                                                                                            θη
+                                                                                                               =
+
+                                                                                                                   1 erledigt
+   wird.     ₁ erhalten wir durch Integration nach den schon mehrfach an-
+   gewandten Methoden (16) :
+                   ১              4
+
+                   θη
+                             =
+                                           e- r² + 2 η               e-    dn       ,
+
+                                  Υπ                            8
+
+
+
+
+2,26
+                                                            η
+
+20
+                       δη
+                            =1 +           π
+                                                 ne +(1 + 2 ) Poran ,                                η
+
+
+
+                                            2
+                           ₁=η+                         − 1 + ( 1 + n²) e- r²
+                                           3Υπ
+                       Fig. 8.                                      + (3η + 2 η³)
+                                                                                          Se- ran
+ 10-
+                   5
+                                                            Diese Funktionen sind in nebenstehen-
+                    "
+                                                            der Figur quantitativ gezeichnet. Eine
+                                                            Tabelle der Werte befindet sich weiter
+              5
+                                                            unten (6.). Die eingeprägte Kraft auf
+                                                            der rechten Seite der zweiten Gleichung
+       025   0,5            1,0                     7       ist hiernach :
+                                              30      -
+
+
+
+
+             16                      16
+                       e- rdn + 3 π          4η     e- rdn + 2e- r
+             Υπ
+
+             16
+
+         + [(-(− 22 ++ n²)) e- 2 r² ++ (-(- 47
+             3π                             4η + 4 η³) e- ² foran             e- r      η
+
+                                                                          [       2-
+
+
+
+
+                                    + (3 + 4 ) fordy
+    4. Die Integration der zweiten Gleichung gelingt auch hier in
+geschlossener Form nach denselben Methoden, die in III 5 zum Ziele
+führten. Speziell für den in e   quadratischen Teil der eingeprägten
+Kraft ist ein Ansatz mit unbestimmten Koeffizienten :
+                                 2
+                      (a + by² + cn²) e- 2²
+                      + (an + en³ + fn³) e- n² fordy
+                                                                         2
+
+
+
+
+                      + (g + hn² + in⁺ + κη )
+                                                              foran
+empfehlenswert. Dieser Ansatz versagt, wenn die eingeprägte Kraft
+                                                                                                 2
+
+
+Glieder enthält, die über ne-2η², ηεη²
+                                   e
+                                                              Jovan,          η
+                                                                                       foran
+hinausgehen (vgl. III 5). Die Koeffizienten sind aus linearen Gleichungen
+zu bestimmen. Leichter sind die übrigen Anteile von ση zu berechnen.
+  und ১an ergeben sich dann durch Integration und Differentiation.
+Als Resultat erhalten wir schließlich, wenn auch noch die Integrations-
+konstanten richtig bestimmt werden:
+       ১               4              32
+         2
+                             e
+                             -r                e- rdn
+       δη             3 Υπ           15 π
+
+
+
+                  +      [(- 1 + 2η²) e- 2p
+                         + (1 + 2 η² + 8m²)
+                                         n²) e- r² for dy η
+
+
+
+                                                                         2-
+
+
+
+                         + (6η + 8η³ + 8 η5)                   e-in dn
+                             5          16
+
+                  + (    6   π   - 45     π
+                                              )[(16 + 367²η² + 8η²)e- ²
+                                                  +(30g + 80g² + 16g
+                                                  + (60 η + 80 η³ + 16 η5)
+                                                                                  8
+                                                                                       e-   dn
+                                                   31
+
+
+       ১               4
+                                 e- rdn
+       θη             3Υπ
+
+                      16
+                             e- + 2η
+                   15π
+                                          Ser dn
+                                     2
+                 + 9π [(8 + η² + 2 η*) e-22
+                                               3
+
+                           + (24 η + 8 η³ + 8 η5) e- ²         e-   dn
+                                                                                  2
+
+                                                   2     4
+                           + (− 9 + 18 η² + 12 η² + 8η )            Per
+                                                                    e² dn
+                                                                        η
+
+
+                                                                             72
+                +15(61元 -45 元 ) [(337 + 28 η³ + 4 η5) e-"
+                             π            π
+                                               3
+
+
+
+
+                                                   +(15 + 90η²+ 60η²+ 8η²)        e- rdn
+                                                                             ४
+
+und hieraus durch Integration :
+           2
+ 3
+     =- 3/π= [c + 2nfe-ran]
+           8
+
+        15π
+               [ne- ² + (1 + 2η²)         08
+
+
+
+           1
+      + 315 π    (497 + 11 η³ + 1075) e- 2η² + 768
+                                     3
+                                                                 e- 2n² dn
+
+
+                 + (- 537 + 198η² + 64η² + 40 °) e- ² e- na
+                                                                     η
+                                                        5
+                                               e- ² dn
+            + (-3157 + 2107 + 84y² + 4077) {fe-ran}]
+                              16
+                        (24 + 87 η² + 40η² + 4η ) ε- η²
+      +105 (6-457/23)[(24
+                  π              π
+
+
+
+
+                                         + (105η + 210η³ + 84ης + 8η )
+                                                                             8
+                                                                              je-ray]
+                                                                                  dn
+                128              128
+
+      + (161575Υπ³ + 10512 π 14 )
+     Diese drei Funktionen sind in umstehender Figur gezeichnet,
+sie genügen streng den Differentialgleichungen und Grenzbedingungen
+für die Entwicklungskoeffizienten χ.
+                                                                            32
+
+
+               5. Die Bedingung für die Ablösungsstelle hat die Form :
+                                                              1         t
+                              0   =
+
+
+                                      (dyy
+                                        )  =0
+                                                         =
+
+
+                                                              2   V20[ δης +
+                                                                        κ                                 ]
+                                                                                                          η=0
+
+    wobei sich aus obigen Formeln ergibt :
+                                              2
+                                                             4                        31                256
+                                                  2
+                                             δης         Υπ                 δη       15 Υπ          225Υπ 3 ,
+
+  1,0
+                      Wir würden also folgende Gleichung für die Ablösungszeit [t]
+0,964                 erhalten:
+                                                                  31         64           dw
+                                                                                     12
+                                                       1+ ( 0-2 ) [1]
+                                                                  60        225                 0.
+                           Das nächste Glied in der Ablösungsgleichung ди
+                                                                       dy O würde
+                                         1               X5
+ 0,5
+                      lauten:      tods, und um dieses noch berücksichtigen zu
+                              2Vut θη
+                                                                                           können, wollen wir zwar
+                                             Fig. 9.                                       nicht den ganzen Verlauf
+                                                                                           von 25, aber doch den
+0138
+                         23
+                                                                                           Koeffizienten in dieser
+                                                                                           Ablösungsgleichung be-
+                  0,25            0,50                            1,0
+                                                                                     η     rechnen.
+                                         23                                                     Das Entwicklungs-
+                                                                                           glied 25 genügt der Glei-
+                                                                                           chung:
+                         25           20
+                                         дХ5
+                                                             4
+                                                               Гдз д² 1              X1    X3        X1       X3       ds      17
+        δης +27
+                                                        =
+                                                                                                +
+           3
+                                         δη                       δη θαθη
+                                                                                           2
+                                                                                  θα θης ' δη θαθη                     θα δη    ]
+        Das Eingehen von x in %1 und 23 ist bekannt, und durch Ausrechnen
+        der rechten Seite überzeugt man sich, daß 25 die Form:
+                                                                                     до
+
+        erhält.
+                                                  X5
+                                                       =
+
+                                                             w (20)² 55 + 2w² Эх ба
+               Wir erhalten als Bedingung der Ablösung, da sich tw (s. oben)
+        heraushebt :
+
+                         + t до гд
+                                                                                                                S5 a
+        [ ]                       дх     [ ] + (0 ) [0 ]
+                                                      η= 0
+                                                                                          + tw
+                                                                                                200 [0 ] = 0.          η=0
+
+
+               6. Zu leisten ist noch die Berechnung der Koeffizienten
+                  2                                                                                                        δηςη = 0
+        und [ η ]η = 0            :
+
+
+
+        Für        haben wir die Differentialgleichung :
+                   ১                     ১
+                              + 2η δη -2005
+                                              5
+
+                                              2
+                                                                        8061053 – 451 03
+                                                                                      θη - 453
+                                                                                               2251
+                                                                                                    2                  2
+                      δης                 δη                                 δη δη
+                                                                                          = f(n)
+                                                            33
+
+   und die Grenzbedingungen:
+                               255
+                   45   =
+                            0, θη     =
+                                             Ο für η = 0 ;           2δη für η              8 .
+
+
+
+
+        Die eingeprägte Kraft f(n) ist aus den oben angeschriebenen Funk-
+   tionen bekannt. Den gesuchten Koeffizienten [   ] berechnen wir
+                                               δης . η = 0
+   nach dem Greenschen Verfahren in folgender Weise :
+        8
+
+                                                                                                                  8
+
+                                                                                                              5
+        θ
+             δης       + 27-20 )                  η          = [ δη
+                                                                 05-0
+                                                                    δη δη + 2 ηθο
+                                                                      2
+
+
+
+
+                                                             +       δη   (δη - 22 θηθ
+                                                                                   δη
+                                                                                       - 200) dn
+   Lassen wir nun               der adjungierten Differentialgleichung:
+                                                  sl
+
+                                                  θη
+                                                      2     2η
+                                                             η θη     22
+
+                   und den Grenzbedingungen:
+ 0,5-
+                                  + (0) = − 1                             9( ∞)     =
+
+                                                                                           0
+                                                                                                      8
+
+                   genügen, so erhalten wir:                                      2
+
+                                                                                                  =
+
+
+                                                                               [one]
+                                                                                  δη
+                                                                                       2                  9. f . dy
+                                                                                           η =0
+                                 Fig. 10.
+
+
+  0
+            0,25         0,50                         1,0
+                                                                           η
+                                                                                  f(n) ist schon oben
+                                                                                  angegeben; der Ein-
+               f                                                                       flußkoeffizient
+                                                                                  (Greensche Funk-
+                   tion) ergibt sich durch Integration seiner Differential-
+                   gleichung zu :
+-0,5                                 2
+                                                                                                          7
+                                                                      3
+                   θ (η) =                    | (2895η + 5280η³ + 2352η⁵ + 352η² + 16η )
+                                945Υπ
+
+                   +(945+9450η²+ 12600η²+50407 + 720η²+32710)e7²                                              e- dn
+
+
+                            Der Verlauf von & findet sich auf Fig. 10, ebenso das
+-1,0                Produkt          .f. Der Flächeninhalt dieser letzten Kurve liefert
+                   den gesuchten Koeffizienten.
+                                                                            S5a
+        Ebenso haben wir zur Berechnung von                                                die Gleichungen :
+                                                                                    η= 0
+
+                             да
+                        + 2η 05 -2005 = 400η                                                   = g (η)
+                                                                           -
+
+
+
+
+                   3              2                                            53          2
+              δης                                                                     δης
+                                                                 8
+                                             १५
+                                         -        a
+                                         [            η=0
+                                                            =
+
+
+
+
+                                                             0
+                                                                 9.g.dn
+
+                                                                                                  3
+                                                          34
+
+
+       g ist den unten angegebenen Werten nach auf Fig. 10 ge-
+zeichnet .
+       Die berechneten Werte sind folgende :
+       η          0             0,25                 0,50            1,00         1,50
+
+     ζι           0              0,061               0,211           0,638                            η     0,376
+   δει            0              0,450               0,720           0,943                                  1
+     δη
+  δι            2,26             1,396               0,799           0,201       0,035                      0
+   θη
+                  0              0,022               0,060           0,115                                0,138
+
+                  0              0,137               0,150           0,020                                 0
+     δη
+   ১                                                                                                       0
+          2    0,964             0,231            - 0,092            0,156         0,05
+   ση
+
+   f(n)           0              0,315               0,750           0,457                                 0
+
+
+  θ(η)          -1              - 0,327          — 0,112             0,018                                 0
+
+                  0              0,103               0,084           0,008                                 0
+           f
+                  0              0,124               0,240           0,016                                 0
+  g (n)
+          g       0              0,041           -0,027              0,0003                                0
+
+
+
+          Der Flächeninhalt der beiden Kurven ist ungefähr :
+
+                      [ ] = -0,058; [ 5 ] = - 0,023
+                                η=0
+                                                                                          .
+
+
+
+
+          7. Als Ablösungsgleichung erhalten wir daher :
+                       31             256                      202                            w
+                                                                                   W
++π                (1-2225Υπ ) -[ ] ( ):0,058 -[1]
+                      15    π
+                                             3
+                                                               X
+                                                                                              2
+                                                                                                  -0,023 = 0
+oder:
+                                  w                                                      22w
+           1 + 0,427 . [1]             -
+
+
+
+
+                                            0,026. [1] ( 0)           -
+
+
+
+                                                                            0,01 [t] w            2
+                                                                                                      = 0 .
+
+
+Da das neu hinzutretende Korrektionsglied sogar negativ ist, so scheint
+die Existenz der Nullstelle sicher zu sein.
+       Die Lage und Zeit der Ablösung folgt nach der früheren Näherung
+(ohne das zuletzt noch berechnete Glied) zu :
+                                                     ди
+                                            [t]2 дх       =
+                                                               2,34 .
+
+       Mit der neu berechneten Korrektion erhalten wir für den Fall
+eines zur Stromrichtung symmetrischen Zylinders, wo für den hinteren
+Punkt, in dem die Ablösung beginnt, w δω
+                                      дх
+                                         = 0 ist:
+                                                 2   ди
+                                            [t] дх        =
+
+
+                                                               2,08 .
+                                               35
+
+Also ungefähr 10% Fehler. Hiernach läßt sich die Güte der An-
+näherung wohl auch bei den anderen Problemen, bei denen wir nur
+die ersten beiden Potenzen mitgenommen haben, beurteilen.
+
+               V. Anwendung der Resultate der Ablösungsprobleme
+                                auf den Kreiszylinder.
+       1. Beim Kreiszylinder ist :
+                                                      X
+                                       u   2V sinR
+X
+
+R  sei als reduzierte Koordinate X genannt, V ist die Geschwindig-
+keit, mit der die parallele Strömung nach rechts fließt, bez. der Zylinder
+nach links bewegt wird.
+                                                                  Fig. 11.
+       Im stationären Fall tritt
+nach II (7) dieAblösung ein bei
+                   Lo
+             das Maxi-
+                                                     Хул
+XAb 0,65
+       =
+
+
+
+
+          1'
+                                           Yy
+                                                                             K
+mum der Geschwindigkeit
+liegt bei:
+                           Lo                                        X
+        X
+            Max = 0,5777
+                      /10              y
+
+wobei:
+           u     Lox - q1x3.
+Nimmt man die gewöhnliche
+Potenzentwicklung des Sinus,
+                   2V            2V
+so wird qo         R'     91     6R³
+
+                                           0
+      ХА = 1,59 . R, Хды = 9114°;
+                               Abl                  XMax = 1,41 . R,         XMax = 81°.
+Nähert man dagegen den Sinus im Intervall 0 - 7 nach der Methode
+der kleinsten Quadrate an, so wird :
+                                2V                           2V
+                         Lo = R · 0,856 ,           91
+                                                         =
+
+
+                                                             R³   0,093
+                        Хаы = 1,97 . R,         Хлы
+                                                  Abl = 113°
+
+
+                        XMax = 1,75 R,          XMax = 101°.
+Jedenfalls liegt der Ablösungspunkt nach unserer Rechnung um 11-12%
+des ganzen Weges der Grenzschicht hinter dem Maximum der Ge-
+schwindigkeit. Auf Genauigkeit macht diese Angabe freilich keinen
+Anspruch, da nur die beiden ersten Potenzen von x berücksichtigt sind.
+Außerdem zeigen experimentelle Aufnahmen des Druckgefälles , daß
+der Zustand in der Nähe der Ablösung überhaupt schwerlich durch
+                                                                                 3*
+                                                    36
+
+
+Entwicklung vom Anfangspunkt der Grenzschicht aus erreichbar ist,
+da er zu stark durch die Druckverteilung der Wirbelkörper hinter
+dem Zylinder beeinflußt ist. Vorstehende Rechnungen haben daher
+lediglich den Zweck, zu zeigen, daß tatsächlich durch die hydrodyna-
+mischen Gleichungen Ablösung geliefert wird. Die weitere Ausbildung
+der Rechenmethoden, insbesondere für die wichtigeren Probleme der
+Rotationskörper, verspricht daher Erfolg.
+     2. Wird der Zylinder mit konstanter Geschwindigkeit plötzlich in
+Bewegung gesetzt, so ist :
+                                                          ди   2V
+                    u             2V sin X                          cos X.
+                                                          дх    R
+
+
+Die Ablösungszeit [t] ist nach III (6) gegeben durch :
+
+                                   (1+ )    3π                 -1
+                                                                         R
+                                                    [t]   =
+
+
+                                                               0,35 VcosX
+Die Ablösung beginnt bei X = π, cos X =                             1 zur Zeit:
+                                                           R
+                                                =
+
+                                           to       0,35
+
+Der Zylinder hat also bis dahin einen Weg
+                                       S = Vt = 0,35 . R
+zurückgelegt.     Alles dies ist von Geschwindigkeit, Dichte, Reibungs-
+koeffizient unabhängig (natürlich kleine Reibung vorausgesetzt).
+     3. Bei konstanter Beschleunigung ist:
+                                                                    х
+
+                                   u = tw (x) = 2 Vt sinR
+wo jetzt V die Beschleunigung des Zylinders in der Strömung ist.
+Die Ablösungszeit ist (IV 7) für den Beginn der Ablösung:
+                              2
+                                  dw
+                        [t]            =
+                                           - 2,34 bez.                  2,08
+oder:
+                                   R                                           R
+                [t] =         1,17VcosX bez.                        1,04VcosX
+Vom Zylinder zurückgelegter Weg :
+                                             S=           Vt
+
+beim Beginn der Ablösung (X = π)
+                          S = 0,59 R bez. = 0,52 . R.
+                                                   37
+
+
+    4. Wir berechnen noch den Widerstand, den bei konstanter Be-
+schleunigung der Zylinder erfährt. Die Spannungskomponenten sind :
+                                                             δυ
+                                      Yy   =
+                                                   p + 2k
+                                                             ду
+
+
+                                      X = k( + )
+                                                                                       ди
+Infolge der Kleinheit der Reibung fallen δυ und δυ
+                                                              ду            d gegen dy fort,
+und es bleibt als Kraft in Richtung der äußeren Strömung :
+                                      π
+
+
+
+
+                           p cos X + кди                     sin
+                                                                  x) RdX
+                   K= 2.Bf(pcos                         ду
+
+
+wobei B die Breite der Schicht (Höhe des eingetauchten Zylinder-
+teiles) ist.
+      Den Anteil des Druckes berechnen wir so :
+                                  π                                    π
+
+
+
+
+         KDruck =       2BR fpcos XdX =                 - 2BR          ap sin XdX.
+                                                                       дх
+                              0
+
+
+
+Nun ist :
+                    др
+                 --
+                  дх ( +  =
+
+                                               )                   u       tw
+
+
+
+                                                                           2V sin X.
+                          =
+
+
+                              (w + twow)                           W
+
+
+
+
+Das zweite Glied fällt bei der Integration fort, das erste liefert :
+                                  KDruck = 2πρ BRV
+
+also eine Vermehrung der Trägheit um den doppelten Betrag der ver-
+drängten Flüssigkeit. Der Anteil der Reibung ist,
+                                          π
+                                                                   2
+                              2kBR              ১৫
+               Kreibung                    tw                              sin XdX .
+                              2Vxt              an + tw θα δη
+Hierbei war x       =                                                  (
+                        κ/ρ. Auch hier fällt das zweite Glied fort, denn θη
+und         sind ja nur Konstanten, und wir erhalten :
+      δη
+
+                              KReibung = 4/πρkt . BRV.
+      5. Um ein Bild von den Strömungsverhältnissen zu geben, die
+unseren Formeln entsprechen, sollen zum Schluß für ein bestimmtes
+                                                       38
+
+
+Bewegungsstadium des gleichförmig beschleunigten Zylinders die Strom-
+kurven gezeichnet werden. Die Parameter R, V, x sind willkürlich, wir
+müssen daher für x, y, t, 4, u reduzierte Größen einführen, so daß R, V, x
+aus unseren Formeln herausfallen. Dies geschieht durch :
+                                      /Rx              R
+                     x = RX, t=VT, y =VY,
+                     ψ = VR3x²V Ψ ,                           u = VRVU ,
+
+wodurch aus den Formeln (vergl. IV 2 und V 3) :
+                              ψ
+                               4 = 2Vxtw ( 1 + 2
+                                              κ
+                                                                         ),
+                                                             δω θέ
+                               u = tw (051
+                                        δη + 2 δαθη ) ',
+                                           +t                        ,
+
+
+
+
+                                          y
+                              η
+                                       2Vxt'
+                              w = 2V sin
+                                                   R'
+
+                              dw          Vt2           X
+                          t           2           COS
+                              дх          R             R
+
+
+folgende reduzierte Gleichungen entstehen :
+                      Ψ = 4T²½ sin X. ( 1 + 2T2 cos X. 3)
+                                                  10                         ১৫
+                      U = 2T sinX .                     +2 T cos X
+                                                  Αθη
+                                                                         .
+
+
+
+
+                                                                                  ),
+                               Y
+                      η            ,
+
+                              2VT '
+aus denen wir zunächst für eine feste Zeit T für eine Reihe von
+Koordinatenwerten X die Kurve     als Funktion von Y = 2 /T · η
+konstruieren müssen, um dann die Lage der Werte T = const aus
+diesen Kurven ablesen zu können. In Fig. 12 ist der Zylinder von
+X
+    = π/ 2 bis X = n gezeichnet.                            Die Ablösungszeit ist gegeben
+durch 2T2 cos X = 2,34 , also der Beginn der Ablösung durch
+T = 1,08. In nebenstehender Figur ist 2T2 = 5 , also T = 1,58 ge-
+wählt. Für die gewählte Zeit ist der Ablösungspunkt bereits bis über
+60° am Zylinder fortgeschritten, trotzdem ist die Grenzschicht noch
+ziemlich dünn, die Größenverhältnisse entsprechen den Werten R= 10 cm,
+             cm2                          cm
+κ   =
+
+        0,01 sek (Wasser), V= 0,1sek , also einer sehr kleinen Beschleunigung.
+Hiernach ist dann: t = 15,8 sek.
+                                    39
+
+                                  Fig. 12.
+
+
+
+
+                 cm
+    Für V10 sek erhielte man nach obigen Reduktionsformeln vor-
+stehendes Bild nach 1,58 sek.      Die Dicke der Grenzschicht wäre im
+Verhältnis 1 : V10 verkleinert.
+                          Lebenslauf.
+
+
+     Ich, HEINRICH BLASIUS, wurde am 9. August 1883 als Sohn des
+praktischen Arztes Sanitätsrat Dr. H. BLASIUS zu Berlin geboren. Ich
+besuchte bis Michaelis 1898 das Kgl. Prinz Heinrich - Gymnasium zu
+Schöneberg bei Berlin und bis Ostern 1902 das Kgl. Kaiserin Augusta
+Gymnasium zu Charlottenburg, welches ich mit dem Zeugnis der Reife
+verließ. Bis Ostern 1903 studierte ich in Marburg, von da an in
+Göttingen
+    Vorlesungen hörte ich in Marburg bei den Herren: HENSEL,
+HESS , JUNG , KOHL , KÜHNEMANN, NATORP, RICHARZ , SCHAUM , in
+Göttingen bei den Herren: ABRAHAM, AMBRONN, BOSE, HERGLOTZ,
+HILBERT , MINKOWSKI, SCHWARZSCHILD , SIMON , VOIGT , WIECHERT,
+ZERMELO .
+    Allen diesen Herren danke ich für die Förderung, die ich durch
+sie in meinen Studien erfahren habe.   Besonderen Dank aber schulde
+ich Herrn Prof. PRANDTL, der mich durch die Stellung des Problems
+zu der vorliegenden Dissertation und durch seinen Rat bei der Be-
+arbeitung derselben in die wissenschaftliche Arbeit einführte.
+  RETURN              MAIN CIRCULATION
+  TO
+       ALL BOOKS ARE SUBJECT TO RECALL
+       RENEW BOOKS BY CALLING 642-3405
+
+
+               DUE AS STAMPED BELOW
+
+
+ JAN 02 1995          U.C. BERKELEY
+                          SENT ON ILL
+       CCEIVED
+                      JUL 24 2013
+    DEC 07 1995
+                    3 MONTHS LOAN
+  CIRCULATION DO
+
+  OCT 19 2000
+        RETURNED
+
+       NOV 09 1999
+        Conte CruzJitne
+
+
+
+SEINT ON ILL
+
+
+JAN 12 2000
+U. C. BERKELEY
+
+
+
+
+                          UNIVERSITY OF CALIFORNIA, BERKELEY
+  FORM NO . DD6                  BERKELEY, CA 94720
+U. C. BERKELEY LIBRARIES
+
+
+
+
+   C044986889
+

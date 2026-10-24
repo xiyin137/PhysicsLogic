@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Portegies Zwart and Boekholt's 2014 N-body reliability paper.">
+  <title>On the Minimal Accuracy Required for Direct N-Body Simulation — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 138</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · self-gravitating three-body dynamics, arbitrary precision, trajectory divergence, ensemble statistics, and tested-domain limits</p>
+      <h1>On the Minimal Accuracy Required for Simulating Self-Gravitating Systems by Direct N-Body Methods</h1>
+      <p class="subtitle">Why an individual chaotic trajectory can be numerically unreliable while a matched ensemble remains statistically useful</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Simon Portegies Zwart and Tjarda Boekholt</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.PortegiesZwartBoekholt2014</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">In a selected deterministic resonant three-body regime, reducing integration tolerance and increasing word length until the result becomes independent of both controls establishes an arbitrary-precision Brutus reference. A Hermite trajectory begun from the same physical initial realization at finite input resolution can separate from that reference beyond the prediction resolution and disagree in an individual observable. With an explicit reliability bridge, this rules out the selected point prediction. Independently, matched large ensembles compared against the same converged reference can have statistically indistinguishable selected-observable distributions under the stated energy-conservation condition; a separate interpretation then establishes reliability of that ensemble statistic. Individual failure and ensemble recovery are compatible. Extensions to larger particle number, other direct methods, and collisionless systems remain unestablished.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">4 routes · 18 semantic claims · 18 sourced steps · typed equation-(1) convergence readout · 1 independent convergence root · 2 dependent setup reconstructions from the checked reference · 3 outputs on the individual branch · 2 outputs on the ensemble branch · ensemble recovery declared as the main conclusion · 1 independent open scope route · grounded and source-sensitive shared predictability semantics · 13 formal countermodels</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The Lean formalization first isolates what counts as a converged reference integration. In a valid deterministic resonant three-body model, the selected phase-space comparison retains the paper's equation (1), dimensionless N-body units, the explicit <code>6N</code> normalization, and the all-positive-times <code>delta &lt; 10^-p</code> criterion. The Brutus protocol then independently tightens the integration tolerance and increases arithmetic word length. Stability of the requested digits against both controls, together with an unstable-triangle validation, establishes the selected reference solution.</p>
+        <p>Two sibling arguments then use that reference. Each first combines the checked converged-reference output with its own raw same-realization conditions. At the trajectory level, matched finite-resolution initial realizations evolve to states separated beyond the prediction resolution and disagree in an individual observable. A bridge from numerical divergence to predictive meaning turns that calculation into failure of the selected point prediction. At the ensemble level, the same initial realizations are compared in large converged and Hermite ensembles. Under an explicit energy condition, their selected distributions are calculated to be statistically indistinguishable, and an interpretive bridge promotes that agreement to reliability of the selected statistic.</p>
+        <p>The two claims are not contradictory: one concerns a pointwise trajectory, the other a distribution over an ensemble. Energy conservation alone does not prove statistical agreement, and the tested three-body result does not establish extensions to larger N, other algorithms, or collisionless systems.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement below comes only from <code>PortegiesZwartBoekholt2014.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The paper's phase-space equation (1) is retained by <code>PhaseSpaceDistanceFormulaReadout</code> as a finite sum over particles and three coordinate axes; <code>ConvergenceCriterionAt</code> retains the all-times <code>10^-p</code> definition, and the selected route binds <code>N = 3</code>, <code>p = 3</code>. Figures, ensemble sizes, and later numerical comparisons remain separate paper-local predicates. Validation, divergence, distribution, and reliability bridges remain premise-free source contracts, and result steps reopen exact checked premises before using them.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#reference">2 · Converged reference</a>
+      <a href="#individual">3 · Individual trajectory</a>
+      <a href="#ensemble">4 · Ensemble recovery</a>
+      <a href="#compatibility">5 · Compatibility and scope</a>
+      <a href="#shared-trajectory">6 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>A converged reference feeds two logically independent tests</h2></div>
+        <p class="lead dropcap">The arbitrary-precision convergence route is the sole technical root. Once it has produced a reference solution, the graph branches. The individual branch reconstructs its comparison setup from that checked reference and raw same-realization conditions, then applies a point-prediction bridge. The ensemble branch separately reconstructs its matched-ensemble setup and then applies a statistical-reliability bridge. The extrapolation-scope route is an independent caveat, and ensemble recovery—not pointwise failure or scope—is the source map’s declared main conclusion.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>Arbitrary-precision convergence</strong><span>phase-space criterion · lower tolerance · longer words · unstable-triangle validation · control-independent digits</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ shared reference</div>
+          <div class="route-columns">
+            <div class="route-branch">
+              <div class="route-node mode"><strong>Individual trajectory comparison</strong><span>same physical initial realization · finite input resolution · Hermite run · separated final states</span></div>
+              <div class="route-arrow" aria-hidden="true">↓ reliability bridge</div>
+              <div class="route-node extension"><strong>Point prediction unreliable</strong><span>selected system, time, input resolution, and prediction resolution</span></div>
+            </div>
+            <div class="route-branch">
+              <div class="route-node entropy"><strong>Ensemble distribution comparison</strong><span>four 10⁴-member ensembles · matched realizations · energy condition · selected observable</span></div>
+              <div class="route-arrow" aria-hidden="true">↓ interpretation bridge</div>
+              <div class="route-node conclusion"><strong>Ensemble statistic reliable</strong><span>statistically indistinguishable converged and approximate distributions</span></div>
+            </div>
+          </div>
+          <div class="route-node extension"><strong>Independent tested-domain boundary</strong><span>larger N, other methods, and collisionless dynamics remain open</span></div>
+          <figcaption id="route-caption">Figure 1. Four source-mapped routes. Pointwise failure is not a premise of ensemble recovery, ensemble recovery is not used to establish pointwise failure, and the broader-domain caveat is not inferred from either result.</figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead>
+          <tbody>
+            <tr><td>Numerical controls to converged reference</td><td><span class="status paper-derivation">validation calculation</span></td><td>Convergence is only at the selected resolution and regime.</td></tr>
+            <tr><td>Matched initial states to trajectory disagreement</td><td><span class="status paper-derivation">comparison calculation</span></td><td>The result concerns the selected time, prediction resolution, and observable.</td></tr>
+            <tr><td>Divergence to point-prediction failure</td><td><span class="status interpretation">reliability bridge</span></td><td>Numerical separation alone is not silently identified with unreliability.</td></tr>
+            <tr><td>Energy-controlled ensembles to distribution agreement</td><td><span class="status paper-derivation">distribution calculation</span></td><td>Energy control is a setup condition, not a sufficient proof of agreement.</td></tr>
+            <tr><td>Statistical agreement to scientific reliability</td><td><span class="status interpretation">reliability bridge</span></td><td>The interpretation is restricted to the selected ensemble and observable.</td></tr>
+            <tr><td>Three-body evidence to broader N-body claims</td><td><span class="status open">open obligation</span></td><td>No extension to larger N, other direct methods, or collisionless systems is established.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note">
+          <h3>What the framework stores</h3>
+          <p>The paper-local data name the system, states, time, three resolutions, algorithms, runs, ensemble, observable, distributions, energy threshold, and resonant regime. All claims about validity, convergence, divergence, agreement, or reliability remain propositions. Brutus and Hermite enter the checked routes; a Leapfrog algorithm is also stored as paper data but is not consumed by any substantive theorem in this formalization.</p>
+        </div>
+      </section>
+
+      <section id="reference">
+        <div class="section-head"><span class="section-number">02</span><h2>Convergence requires independence from both integration tolerance and arithmetic word length</h2></div>
+        <p class="lead">The convergence setup selects a valid deterministic Newtonian three-body model in a resonant regime and asserts that the selected system is indeed resonant. It also binds <code>SelectedPhaseSpaceDistanceFormulaAt</code> to the reference and approximate final states, selected comparison time, convergence resolution, <code>N = 3</code>, and <code>p = 3</code>. The readout keeps the source equation and decimal criterion before the Brutus validation is applied.</p>
+
+        <p>The validation calculation is deliberately two-dimensional. The Brutus run follows an arbitrary-precision protocol; its integration tolerance is reduced, its word length is increased, and the unstable triangular configuration is used as a validation case. The final digits must be independent of both time-step control and word length at the selected convergence resolution.</p>
+
+        <div class="equation conclusion" id="eq-convergence">
+          valid deterministic resonant three-body setup
+          + dimensionless N-body coordinates
+          <br>
+          &delta;(t)<sup>2</sup> =
+          [1 / (6N)] &Sigma;<sub>i=1</sub><sup>N</sup>
+          [(r<sub>A,i</sub>(t) - r<sub>B,i</sub>(t))<sup>2</sup>
+          + (v<sub>A,i</sub>(t) - v<sub>B,i</sub>(t))<sup>2</sup>]
+          <br>
+          converged to p places
+          &hArr; &forall; t &gt; 0, &delta;(t) &lt; 10<sup>-p</sup>
+          <br>
+          selected N = 3, p = 3, so 10<sup>-p</sup> = 1 / 1000
+          <br>
+          + reduced integration tolerance
+          + increased word length
+          + unstable-triangle validation
+          + independence from both numerical controls
+          <br>
+          ⇒ Brutus reference solution converged at the selected resolution.
+          <span class="condition"><code>convergence_criterion_setup_retains_printed_phase_space_formula</code>; <code>three_decimal_threshold_is_one_thousandth</code></span>
+          <span class="condition"><code>arbitrary_precision_checks_establish_converged_reference</code>; Section 2 and equation (1)</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Converged-reference theorem</span><span class="status deduction">Lean-checked composition</span></div>
+          <p>The result retains the full convergence setup, arbitrary-precision protocol, both control variations, unstable-triangle validation, independence statement, and convergence predicate.</p>
+          <span class="source-anchor"><code>EstablishedConvergedReferenceMethod</code></span>
+        </div>
+
+        <p><code>source_formula_retains_equation_one_and_decimal_criterion</code> checks that the source package exposes both the finite-sum distance and the all-times criterion. Nothing here claims an exact analytic solution. “Reference” means numerically converged under the explicitly encoded tolerance and word-length tests at the selected resolution.</p>
+      </section>
+
+      <section id="individual">
+        <div class="section-head"><span class="section-number">03</span><h2>A finite-resolution Hermite trajectory can disagree with the converged trajectory from the same physical realization</h2></div>
+        <p class="lead">The individual route first combines the checked converged reference with raw comparison conditions: two admissible initial states represent the same physical initial realization and are compatible at the chosen finite input resolution, while Hermite is applied to the approximate run.</p>
+
+        <p>The supplied divergence calculation evolves the converged and approximate initial states to their corresponding final states at the same selected time. Those final states lie beyond the prediction-resolution separation and disagree in the selected individual observable. The source map connects this abstract predicate to Figure 1 and the paper’s report that about half of the selected individual Hermite outcomes diverge in binary and escaper properties.</p>
+
+        <div class="equation conclusion" id="eq-disagreement">
+          same physical initial realization
+          + compatibility at input resolution
+          + converged and Hermite trajectories to the same time
+          <br>
+          + final-state separation beyond prediction resolution
+          ⇒ established individual trajectory disagreement
+          and disagreement in the selected observable.
+          <span class="condition"><code>comparison_with_converged_solution_establishes_individual_disagreement</code>; Section 3 and Figure 1</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <h3>The predictive bridge</h3>
+        <p>Trajectory disagreement becomes a statement about predicting power only through an explicit bridge. The bridge says: if point prediction at the selected system, time, input resolution, and prediction resolution were reliable, then no pair of the relevant converged and approximate trajectories could end beyond the prediction resolution. The calculated pair is a witness to exactly that forbidden divergence.</p>
+
+        <div class="equation conclusion" id="eq-point-failure">
+          reliable selected point prediction
+          ⇒ no admissible converged/approximate trajectory pair separates beyond resolution;
+          <br>
+          calculated separated pair
+          ⇒ contradiction
+          ⇒ selected individual point prediction is unreliable.
+          <span class="condition"><code>individual_divergence_limits_point_prediction</code>; Abstract and Sections 1 and 4</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Individual predictability theorem</span><span class="status interpretation">calculation + reliability bridge</span></div>
+          <p>The conclusion is the negation of a precisely indexed reliability predicate. It is not a claim that Newtonian dynamics is indeterministic; deterministic evolution is part of the setup.</p>
+          <span class="source-anchor"><code>IndividualPointPredictionUnreliable</code></span>
+        </div>
+      </section>
+
+      <section id="ensemble">
+        <div class="section-head"><span class="section-number">04</span><h2>Matched ensembles can recover the selected distribution even when individual trajectories fail</h2></div>
+        <p class="lead">The ensemble route also begins with the checked converged reference, but it does not consume the individual-disagreement result. It combines that reference with raw ensemble conditions: an ensemble generated for the same resonant three-body system, identical initial realizations in the validation and approximate runs, Hermite on the approximate run, and energy conservation within the selected threshold.</p>
+
+        <p>The source map describes four ensembles with 10<sup>4</sup> members each. A supplied calculation produces the selected-observable distribution for both the converged and approximate runs and finds those distributions statistically indistinguishable at or below the paper’s reported numerical-control threshold. The Lean semantics preserve that threshold as named data rather than encoding a numerical value.</p>
+
+        <div class="equation" id="eq-distributions">
+          matched initial realizations
+          + converged validation ensemble
+          + Hermite comparison ensemble
+          + energy conservation within threshold
+          <br>
+          + supplied distribution calculation
+          ⇒ D<sub>reference</sub> and D<sub>approximate</sub> are statistically indistinguishable.
+          <span class="condition">Section 3, Figures 2–3, symmetry and Kolmogorov–Smirnov comparisons</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>Statistical indistinguishability is then interpreted through a separate bridge: under the full ensemble setup, agreement of the two selected distributions implies reliability of the selected ensemble statistic.</p>
+
+        <div class="equation conclusion" id="eq-ensemble-recovery">
+          complete matched-ensemble setup
+          + both calculated distributions
+          + statistical indistinguishability
+          + ensemble-reliability interpretation
+          <br>
+          ⇒ the selected ensemble statistic is reliable.
+          <span class="condition"><code>distribution_calculation_and_bridge_establish_ensemble_recovery</code>; Abstract and Section 4</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Ensemble-recovery theorem</span><span class="status interpretation">distribution evidence + bridge</span></div>
+          <p>The established result retains the complete setup, both distribution predicates, statistical indistinguishability, and reliability of the selected statistic. This is the source map’s declared main conclusion.</p>
+          <span class="source-anchor"><code>EstablishedEnsembleStatisticalRecovery</code></span>
+        </div>
+
+        <div class="logic-note warning">
+          <h3>Energy conservation is necessary here, not sufficient by itself</h3>
+          <p>The formal model <code>energyControlWithoutStatisticalAgreement</code> keeps a small relative energy error within the positive 1/10 tolerance while assigning unequal survival fractions outside statistical tolerance. Hence <code>energy_conservation_alone_does_not_supply_statistical_agreement</code> blocks a common numerical shortcut.</p>
+        </div>
+      </section>
+
+      <section id="compatibility">
+        <div class="section-head"><span class="section-number">05</span><h2>Pointwise failure and ensemble success coexist because they answer different questions</h2></div>
+        <p class="lead">The compatibility theorem simply combines two already established facts: the selected individual point prediction is unreliable, while the selected ensemble statistic is reliable. There is no logical collision because the predicates quantify over different objects and outputs.</p>
+
+        <div class="equation conclusion" id="eq-compatible">
+          unreliable selected individual trajectory prediction
+          ∧ reliable selected ensemble statistic
+          <br>
+          is a consistent joint result.
+          <span class="condition"><code>individual_failure_and_ensemble_recovery_are_compatible</code></span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>The concrete formal witness <code>unreliable_individual_trajectory_is_compatible_with_reliable_ensemble</code> keeps individual phase-space distance above the 1/10 recognition threshold while the selected ensemble fractions agree. It realizes both propositions simultaneously. Ensemble success therefore does not reconstruct a lost point trajectory, and pointwise chaos does not by itself destroy every distributional prediction.</p>
+
+        <h3>Tested-domain boundary</h3>
+        <p>The scope proposition records three negative establishment claims. The selected evidence does not establish extension to larger particle number, to other direct integration methods, or to collisionless systems. The source map classifies this boundary as an open obligation and anchors it to Section 4.</p>
+
+        <div class="equation conclusion" id="eq-scope">
+          tested resonant three-body ensemble result
+          <br>
+          ⇏ established larger-N extension,
+          &nbsp;other-direct-method extension,
+          &nbsp;or collisionless extension.
+          <span class="condition"><code>ExtrapolationScopeQualification</code>; <code>extrapolation_retains_unresolved_status</code></span>
+          <span class="eqno">(7)</span>
+        </div>
+      </section>
+
+      <section id="shared-trajectory">
+        <div class="section-head"><span class="section-number">06</span><h2>The individual route realizes a grounded finite-precision predictability limit</h2></div>
+        <p class="lead">The primary file maps its selected system, paired initial states, time, input resolution, prediction resolution, and resonant regime into the shared finite-precision trajectory framework. <code>individual_setup_and_determinism_realize_shared_selected_setup</code> combines the converged Brutus reference, same-realization condition, Hermite application, finite-resolution compatibility, and explicit Newtonian uniqueness bridge before divergence is calculated. The source-sensitive route begins earlier: <code>validation_and_conditions_establish_individual_comparison_setup</code> constructs that reference and comparison setup from the raw convergence criterion, tolerance/word-length validation, and same-realization Hermite conditions. The adapter then constructs the output-led endpoint directly from the separated final-state pair, unique reference evolution, and point-prediction failure.</p>
+
+        <div class="equation conclusion" id="eq-shared-limit">
+          exact selected finite-precision trajectory data
+          + deterministic Newtonian classification realized as trajectory uniqueness
+          + nearby compatible initial states
+          + calculated divergence beyond prediction resolution
+          + reliable-prediction exclusion bridge
+          <br>
+          ⇒ established shared finite-precision predictability limit.
+          <span class="condition"><code>individual_comparison_realizes_shared_predictability_limit</code></span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>The interpretation identifies the theory as Newtonian three-body dynamics and the represented world as the selected resonant three-body system. Grounding requires the complete individual-comparison setup and explicit forward-uniqueness realization, but consumes no individual divergence, separated final states, or prediction-failure output. The later technical calculation produces nonvacuous unique evolution and the direct output-led endpoint. Combining that result with grounding transfers every shared trajectory claim to theory and world.</p>
+
+        <div class="equation conclusion" id="eq-grounded-limit">
+          established finite-precision limit
+          + deterministic Newtonian theory use
+          + representation of the selected resonant world
+          <br>
+          ⇒ theory–model grounded predictability limit
+          ⇒ every shared claim transfers to theory and world.
+          <span class="condition"><code>individual_comparison_establishes_grounded_predictability_limit</code> and <code>grounded_individual_predictability_transfers_every_shared_claim</code></span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>This reusable adapter belongs only to the individual finite-precision route. It does not turn ensemble recovery into a pointwise theorem or add claims about algorithms outside the paper’s selected comparison.</p>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Terms linked throughout the article resolve to these paper-local definitions and results.</p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-regime" data-concept-definition><h3>Resonant three-body regime</h3><p>The selected deterministic Newtonian system and physical regime in which all convergence and comparison predicates are evaluated.</p><span class="source-anchor"><code>PZBFramework</code></span></article>
+          <article class="concept-entry" id="concept-convergence" data-concept-definition><h3>Convergence criterion</h3><p>The valid-system setup with deterministic evolution, resonant status, the explicit equation-(1) phase-space distance, and the all-times decimal threshold at the selected resolution.</p><span class="source-anchor"><code>SelectedPhaseSpaceDistanceFormulaAt</code> · <code>ConvergenceCriterionSetup</code></span></article>
+          <article class="concept-entry" id="concept-reference" data-concept-definition><h3>Converged Brutus reference</h3><p>The arbitrary-precision solution stable under reduced integration tolerance and increased word length, including the unstable-triangle validation.</p><span class="source-anchor"><code>EstablishedConvergedReferenceMethod</code></span></article>
+          <article class="concept-entry" id="concept-individual-setup" data-concept-definition><h3>Matched individual comparison</h3><p>Two admissible states representing the same physical initial realization and compatible at finite input resolution, with Hermite used for the approximate run.</p><span class="source-anchor"><code>IndividualComparisonSetup</code></span></article>
+          <article class="concept-entry" id="concept-disagreement" data-concept-definition><h3>Individual trajectory disagreement</h3><p>Two trajectories to the selected time whose final states exceed the prediction-resolution separation and disagree in the chosen observable.</p><span class="source-anchor"><code>EstablishedIndividualTrajectoryDisagreement</code></span></article>
+          <article class="concept-entry" id="concept-point" data-concept-definition><h3>Point-prediction failure</h3><p>The negation of reliability for the selected system, reference initial state, time, input resolution, prediction resolution, and regime.</p><span class="source-anchor"><code>IndividualPointPredictionUnreliable</code></span></article>
+          <article class="concept-entry" id="concept-ensemble-setup" data-concept-definition><h3>Matched ensemble comparison</h3><p>The selected ensemble using identical initial realizations in reference and approximate runs, with Hermite and the energy condition.</p><span class="source-anchor"><code>EnsembleComparisonSetup</code></span></article>
+          <article class="concept-entry" id="concept-statistical" data-concept-definition><h3>Statistical indistinguishability</h3><p>The paper-calculated agreement of the selected converged and approximate observable distributions.</p><span class="source-anchor"><code>EnsembleDistributionCalculation</code></span></article>
+          <article class="concept-entry" id="concept-recovery" data-concept-definition><h3>Ensemble statistical recovery</h3><p>The full matched setup, two distributions, their statistical agreement, and reliability of the selected ensemble statistic.</p><span class="source-anchor"><code>EstablishedEnsembleStatisticalRecovery</code></span></article>
+          <article class="concept-entry" id="concept-energy" data-concept-definition><h3>Energy-conservation condition</h3><p>Conservation of energy in the approximate run within the selected threshold; a setup condition that is not alone sufficient for distributional agreement.</p><span class="source-anchor"><code>energyConservationThreshold</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Extrapolation scope</h3><p>The explicit non-establishment of larger-N, other-direct-method, and collisionless extensions.</p><span class="source-anchor"><code>ExtrapolationScopeQualification</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared predictability limit</h3><p>The reusable finite-precision trajectory pattern realized by the paper’s individual comparison, divergence, and reliability bridge.</p><span class="source-anchor"><code>selectedFinitePrecisionTrajectoryModel</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Grounded trajectory semantics</h3><p>The interpretation of the selected model in Newtonian three-body theory and the selected resonant physical world.</p><span class="source-anchor"><code>toSharedTrajectoryInterpretation</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, claim coverage, and provenance</h2></div>
+        <p>The source map declares four routes, eighteen claims, and eighteen sourced steps. Coverage interprets every atom through the paper-local convergence, individual, ensemble, and scope semantics, reconstructs every nonempty result from checked premises, and certifies every route from its exact dependencies.</p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared outputs</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Arbitrary-precision convergence</td><td>—</td><td>Converged Brutus reference</td><td><span class="status paper-derivation">step/word-length validation</span></td></tr>
+            <tr><td>Individual trajectory comparison</td><td>Convergence</td><td>Trajectory disagreement; point failure; shared limit</td><td><span class="status interpretation">calculation + predictive bridge</span></td></tr>
+            <tr><td>Ensemble statistical recovery</td><td>Convergence</td><td>Distribution agreement; reliable selected statistic</td><td><span class="status interpretation">calculation + statistical bridge</span></td></tr>
+            <tr><td>Extrapolation scope</td><td>—</td><td>Three unestablished extensions</td><td><span class="status open">independent tested-domain boundary</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Convergence · <code>arbitrary_precision_convergence_route_is_semantically_realized</code></summary><div>Certifies premise-free convergence and validation contracts, then reopens both checked claims before constructing the stable reference result.</div></details>
+        <details><summary>Individual comparison · <code>individual_trajectory_comparison_route_is_semantically_realized</code></summary><div>Uses the convergence certificate only for dependency availability, reconstructs the comparison setup from the checked reference and raw local conditions, then reopens exact premises for disagreement, point failure, and the shared limit.</div></details>
+        <details><summary>Ensemble recovery · <code>ensemble_statistical_recovery_route_is_semantically_realized</code></summary><div>Uses the convergence certificate only for dependency availability, reconstructs the ensemble setup from the checked reference and raw local conditions, then reopens exact premises for agreement and recovery.</div></details>
+        <details><summary>Scope · <code>extrapolation_scope_route_is_semantically_realized</code></summary><div>Certifies the premise-free open tested-domain boundary independently of the tested ensemble route.</div></details>
+
+        <h3>All eighteen source-mapped claims</h3>
+        <table>
+          <thead><tr><th>Claim group</th><th>Primary anchor</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Convergence setup, validation calculation, reference result</td><td>Section 2, equation (1)</td><td>Definition and paper derivation</td></tr>
+            <tr><td>Individual conditions, reconstructed setup, divergence calculation, disagreement</td><td>Sections 2–3, Figure 1</td><td>Physical conditions, checked setup composition, and paper calculation</td></tr>
+            <tr><td>Prediction bridge and point failure</td><td>Sections 1 and 4; Abstract</td><td>Interpretive inference</td></tr>
+            <tr><td>Shared finite-precision limit</td><td>Sections 1–3</td><td>Reconstructed semantic realization</td></tr>
+            <tr><td>Ensemble conditions, reconstructed setup, distribution calculation, statistical agreement</td><td>Sections 2–3, Figures 2–3</td><td>Physical conditions, checked setup composition, paper calculation, and evidence</td></tr>
+            <tr><td>Ensemble bridge and recovery</td><td>Section 4; Abstract</td><td>Interpretive inference and main conclusion</td></tr>
+            <tr><td>Extrapolation qualification</td><td>Section 4</td><td>Open obligation</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Three formal non-implications and compatibilities</h3>
+        <table>
+          <thead><tr><th>Available fact</th><th>What it does not force</th><th>Lean witness</th></tr></thead>
+          <tbody>
+            <tr><td>Energy conservation within threshold</td><td>Statistical agreement of two distributions</td><td><code>energy_conservation_alone_does_not_supply_statistical_agreement</code></td></tr>
+            <tr><td>Unreliable individual point prediction</td><td>Failure of the selected ensemble statistic</td><td><code>unreliable_individual_trajectory_is_compatible_with_reliable_ensemble</code></td></tr>
+            <tr><td>A named phase-space distance criterion</td><td>The printed equation-(1) finite sum</td><td><code>named_phase_space_distance_does_not_supply_equation_one</code></td></tr>
+          </tbody>
+        </table>
+
+        <h3>Shared-framework audit</h3>
+        <p><code>selected_finite_precision_trajectory_model_retains_paper_semantics</code> identifies the exact selected data. The individual setup, divergence calculation, and bridge separately realize the shared route inputs. <code>arbitrary_precision_comparison_realizes_source_structural_prediction_failure</code> retains <code>arbitraryPrecisionBrutusReferenceAndHermiteTrajectoryDisagreement</code> and does not accept an established reference method or packaged comparison setup. The established limit is grounded in Newtonian three-body dynamics and the selected resonant system, after which every shared claim transfers to theory and world.</p>
+
+        <div class="logic-note">
+          <h3>Machine-checked audit boundary</h3>
+          <p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source structure. <code>routes_have_exact_predecessor_graph</code>, <code>source_contracts_are_independent_hypotheses</code>, <code>dependent_setups_consume_checked_converged_reference</code>, <code>result_steps_apply_exact_semantic_inputs</code>, <code>dependent_routes_consume_checked_outputs</code>, and <code>extrapolation_scope_is_independent_of_tested_recovery</code> guard the premise graph. <code>every_source_claim_has_semantics</code> covers all eighteen claims, and <code>route_semantic_realization_is_exhaustive</code> covers all four routes. <code>convergence_criterion_setup_retains_printed_phase_space_formula</code> keeps equation (1) attached to the route, while <code>named_phase_space_distance_does_not_supply_equation_one</code> keeps positive particle count, nonnegative position/velocity squares, and positive distance square but fails the printed 1/(6N) normalization. <code>extrapolation_retains_unresolved_status</code> preserves the open status of the broader-domain claims.</p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>S. Portegies Zwart and T. Boekholt, <em>On the Minimal Accuracy Required for Simulating Self-Gravitating Systems by Means of Direct N-Body Methods</em>, arXiv:1402.6713v1 (2014).</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (47)</h3>
+            <p class="identifier-run"><code>source_formula_retains_equation_one_and_decimal_criterion</code><span aria-hidden="true"> · </span><code>three_decimal_threshold_is_one_thousandth</code><span aria-hidden="true"> · </span><code>first_dissolution_requires_all_three_independent_escape_conditions</code><span aria-hidden="true"> · </span><code>original_dissolution_criterion_is_nonvacuously_realized</code><span aria-hidden="true"> · </span><code>four_ensembles_contain_forty_thousand_initial_realizations</code><span aria-hidden="true"> · </span><code>reported_energy_control_is_a_majority_not_a_universal_bound</code><span aria-hidden="true"> · </span><code>original_ensemble_protocol_is_nonvacuously_realized</code><span aria-hidden="true"> · </span><code>convergence_criterion_setup_retains_printed_phase_space_formula</code><span aria-hidden="true"> · </span><code>arbitrary_precision_checks_establish_converged_reference</code><span aria-hidden="true"> · </span><code>converged_reference_and_conditions_establish_individual_comparison_setup</code><span aria-hidden="true"> · </span><code>validation_and_conditions_establish_individual_comparison_setup</code><span aria-hidden="true"> · </span><code>comparison_with_converged_solution_establishes_individual_disagreement</code><span aria-hidden="true"> · </span><code>individual_divergence_limits_point_prediction</code><span aria-hidden="true"> · </span><code>ensemble_conditions_retain_original_escape_and_four_class_protocol</code><span aria-hidden="true"> · </span><code>converged_reference_and_conditions_establish_ensemble_comparison_setup</code><span aria-hidden="true"> · </span><code>distribution_calculation_and_bridge_establish_ensemble_recovery</code><span aria-hidden="true"> · </span><code>checked_distribution_outputs_and_bridge_establish_ensemble_recovery</code><span aria-hidden="true"> · </span><code>individual_failure_and_ensemble_recovery_are_compatible</code><span aria-hidden="true"> · </span><code>ensemble_recovery_retains_original_dissolution_and_protocol</code><span aria-hidden="true"> · </span><code>selected_finite_precision_trajectory_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>three_body_determinism_realizes_shared_trajectory_determinism</code><span aria-hidden="true"> · </span><code>individual_setup_realizes_shared_nearby_initial_setup</code><span aria-hidden="true"> · </span><code>individual_setup_and_determinism_realize_shared_selected_setup</code><span aria-hidden="true"> · </span><code>shared_nearby_setup_replays_individual_comparison_setup</code><span aria-hidden="true"> · </span><code>individual_calculation_realizes_shared_divergence_calculation</code><span aria-hidden="true"> · </span><code>point_prediction_bridge_realizes_shared_reliability_exclusion</code><span aria-hidden="true"> · </span><code>paper_inputs_make_shared_predictability_route_applicable</code><span aria-hidden="true"> · </span><code>individual_comparison_realizes_structural_prediction_failure_explanation</code><span aria-hidden="true"> · </span><code>arbitrary_precision_comparison_realizes_source_structural_prediction_failure</code><span aria-hidden="true"> · </span><code>individual_comparison_realizes_shared_predictability_limit</code><span aria-hidden="true"> · </span><code>individual_comparison_exhibits_nonvacuous_shared_predictability_limit</code><span aria-hidden="true"> · </span><code>trajectory_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>individual_comparison_establishes_grounded_predictability_limit</code><span aria-hidden="true"> · </span><code>grounded_individual_predictability_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>energy_conservation_alone_does_not_supply_statistical_agreement</code><span aria-hidden="true"> · </span><code>unreliable_individual_trajectory_is_compatible_with_reliable_ensemble</code><span aria-hidden="true"> · </span><code>pzb_realizes_shared_deterministic_point_and_ensemble_boundary</code><span aria-hidden="true"> · </span><code>named_phase_space_distance_does_not_supply_equation_one</code><span aria-hidden="true"> · </span><code>unbound_energy_does_not_establish_twice_virial_escape_radius</code><span aria-hidden="true"> · </span><code>energy_and_radius_do_not_establish_outward_escape</code><span aria-hidden="true"> · </span><code>qualifying_escape_step_does_not_establish_first_dissolution</code><span aria-hidden="true"> · </span><code>qualifying_escaper_does_not_establish_surviving_bound_binary</code><span aria-hidden="true"> · </span><code>four_initial_condition_classes_do_not_fix_total_sample_count</code><span aria-hidden="true"> · </span><code>majority_energy_control_does_not_bound_every_realization</code><span aria-hidden="true"> · </span><code>positive_timestep_does_not_establish_reported_reliable_threshold</code><span aria-hidden="true"> · </span><code>four_ensemble_protocol_does_not_imply_equal_survival_half_lives</code><span aria-hidden="true"> · </span><code>reported_survival_fit_does_not_extend_to_arbitrary_late_times</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (8)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>ensemble_conditions_atom_retains_escape_and_four_class_protocol</code><span aria-hidden="true"> · </span><code>ensemble_recovery_atom_retains_escape_and_four_class_protocol</code><span aria-hidden="true"> · </span><code>arbitrary_precision_convergence_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>individual_trajectory_comparison_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>ensemble_statistical_recovery_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>extrapolation_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (10)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>dependent_setups_consume_checked_converged_reference</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_checked_outputs</code><span aria-hidden="true"> · </span><code>extrapolation_scope_is_independent_of_tested_recovery</code><span aria-hidden="true"> · </span><code>extrapolation_retains_unresolved_status</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (18)</h3>
+            <p class="identifier-run"><code>convergenceCriterionSetup</code><span aria-hidden="true"> · </span><code>arbitraryPrecisionValidationCalculation</code><span aria-hidden="true"> · </span><code>convergedReferenceMethod</code><span aria-hidden="true"> · </span><code>individualComparisonConditions</code><span aria-hidden="true"> · </span><code>individualComparisonSetup</code><span aria-hidden="true"> · </span><code>trajectoryDeterminismRealization</code><span aria-hidden="true"> · </span><code>individualDivergenceCalculation</code><span aria-hidden="true"> · </span><code>individualTrajectoryDisagreement</code><span aria-hidden="true"> · </span><code>pointPredictionReliabilityBridge</code><span aria-hidden="true"> · </span><code>individualPointPredictionUnreliable</code><span aria-hidden="true"> · </span><code>sharedFinitePrecisionPredictabilityLimit</code><span aria-hidden="true"> · </span><code>ensembleComparisonConditions</code><span aria-hidden="true"> · </span><code>ensembleComparisonSetup</code><span aria-hidden="true"> · </span><code>ensembleDistributionCalculation</code><span aria-hidden="true"> · </span><code>statisticalIndistinguishability</code><span aria-hidden="true"> · </span><code>ensembleReliabilityBridge</code><span aria-hidden="true"> · </span><code>ensembleStatisticalRecovery</code><span aria-hidden="true"> · </span><code>extrapolationScopeQualification</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (18)</h3>
+            <p class="identifier-run"><code>convergenceSetup</code><span aria-hidden="true"> · </span><code>validationCalculation</code><span aria-hidden="true"> · </span><code>convergedReference</code><span aria-hidden="true"> · </span><code>individualConditions</code><span aria-hidden="true"> · </span><code>individualSetup</code><span aria-hidden="true"> · </span><code>trajectoryDeterminism</code><span aria-hidden="true"> · </span><code>divergenceCalculation</code><span aria-hidden="true"> · </span><code>individualDisagreement</code><span aria-hidden="true"> · </span><code>predictionBridge</code><span aria-hidden="true"> · </span><code>pointPredictionFailure</code><span aria-hidden="true"> · </span><code>sharedLimit</code><span aria-hidden="true"> · </span><code>ensembleConditions</code><span aria-hidden="true"> · </span><code>ensembleSetup</code><span aria-hidden="true"> · </span><code>distributionCalculation</code><span aria-hidden="true"> · </span><code>statisticalAgreement</code><span aria-hidden="true"> · </span><code>ensembleBridge</code><span aria-hidden="true"> · </span><code>ensembleRecovery</code><span aria-hidden="true"> · </span><code>scopeQualification</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (18)</h3>
+            <p class="identifier-run"><code>stateConvergenceSetup</code><span aria-hidden="true"> · </span><code>supplyValidationCalculation</code><span aria-hidden="true"> · </span><code>deriveConvergedReference</code><span aria-hidden="true"> · </span><code>stateIndividualConditions</code><span aria-hidden="true"> · </span><code>deriveIndividualSetup</code><span aria-hidden="true"> · </span><code>supplyTrajectoryDeterminism</code><span aria-hidden="true"> · </span><code>supplyDivergenceCalculation</code><span aria-hidden="true"> · </span><code>deriveIndividualDisagreement</code><span aria-hidden="true"> · </span><code>supplyPredictionBridge</code><span aria-hidden="true"> · </span><code>derivePointPredictionFailure</code><span aria-hidden="true"> · </span><code>realizeSharedPredictabilityLimit</code><span aria-hidden="true"> · </span><code>stateEnsembleConditions</code><span aria-hidden="true"> · </span><code>deriveEnsembleSetup</code><span aria-hidden="true"> · </span><code>supplyDistributionCalculation</code><span aria-hidden="true"> · </span><code>deriveStatisticalAgreement</code><span aria-hidden="true"> · </span><code>supplyEnsembleBridge</code><span aria-hidden="true"> · </span><code>deriveEnsembleRecovery</code><span aria-hidden="true"> · </span><code>stateScopeQualification</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (4)</h3>
+            <p class="identifier-run"><code>arbitraryPrecisionConvergence</code><span aria-hidden="true"> · </span><code>individualTrajectoryComparison</code><span aria-hidden="true"> · </span><code>ensembleStatisticalRecovery</code><span aria-hidden="true"> · </span><code>extrapolationScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (4)</h3>
+            <p class="identifier-run"><code>stepAndWordLengthConvergence</code><span aria-hidden="true"> · </span><code>convergedVersusApproximateTrajectory</code><span aria-hidden="true"> · </span><code>distributionLevelValidation</code><span aria-hidden="true"> · </span><code>testedDomainBoundary</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="arbitraryPrecisionConvergence">
+        <h3 data-route-field="identifier"><code>arbitraryPrecisionConvergence</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>stepAndWordLengthConvergence</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateConvergenceSetup</code>, <code>supplyValidationCalculation</code>, <code>deriveConvergedReference</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>convergedReference</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="individualTrajectoryComparison">
+        <h3 data-route-field="identifier"><code>individualTrajectoryComparison</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>convergedVersusApproximateTrajectory</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>arbitraryPrecisionConvergence</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateIndividualConditions</code>, <code>deriveIndividualSetup</code>, <code>supplyTrajectoryDeterminism</code>, <code>supplyDivergenceCalculation</code>, <code>deriveIndividualDisagreement</code>, <code>supplyPredictionBridge</code>, <code>derivePointPredictionFailure</code>, <code>realizeSharedPredictabilityLimit</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>individualDisagreement</code>, <code>pointPredictionFailure</code>, <code>sharedLimit</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="ensembleStatisticalRecovery">
+        <h3 data-route-field="identifier"><code>ensembleStatisticalRecovery</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>distributionLevelValidation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>arbitraryPrecisionConvergence</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateEnsembleConditions</code>, <code>deriveEnsembleSetup</code>, <code>supplyDistributionCalculation</code>, <code>deriveStatisticalAgreement</code>, <code>supplyEnsembleBridge</code>, <code>deriveEnsembleRecovery</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>statisticalAgreement</code>, <code>ensembleRecovery</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="extrapolationScope">
+        <h3 data-route-field="identifier"><code>extrapolationScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>testedDomainBoundary</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScopeQualification</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopeQualification</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving four routes, eighteen claims, equation (1), the all-times decimal criterion, the selected N=3 and p=3 validation branch, the two-control convergence protocol, checked dependent setup reconstruction, individual divergence and its interpretive bridge, independent ensemble recovery, the energy-condition limitation, grounded finite-precision semantics, compatibility of pointwise failure with statistical success, and three open extrapolations.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/PortegiesZwartBoekholt2014.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/PortegiesZwartBoekholt2014/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/PortegiesZwartBoekholt2014/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-regime","label":"Regime: resonant three-body","terms":["Resonant three-body regime","resonant three-body regime","deterministic Newtonian three-body model","selected resonant three-body system"]},
+      {"target":"concept-convergence","label":"Setup: convergence criterion","terms":["Convergence criterion","convergence setup","phase-space comparison","p-decimal-place criterion"]},
+      {"target":"concept-reference","label":"Result: converged reference","terms":["Converged Brutus reference","converged reference","reference solution","arbitrary-precision convergence"]},
+      {"target":"concept-individual-setup","label":"Setup: matched trajectory","terms":["Matched individual comparison","same physical initial realization","finite input resolution","compatible at the chosen finite input resolution"]},
+      {"target":"concept-disagreement","label":"Result: trajectory disagreement","terms":["Individual trajectory disagreement","trajectory disagreement","separated final states","individual observable"]},
+      {"target":"concept-point","label":"Result: point failure","terms":["Point-prediction failure","point prediction is unreliable","individual point prediction","pointwise failure"]},
+      {"target":"concept-ensemble-setup","label":"Setup: matched ensembles","terms":["Matched ensemble comparison","matched ensembles","same initial realizations","four ensembles"]},
+      {"target":"concept-statistical","label":"Evidence: distribution agreement","terms":["Statistical indistinguishability","statistically indistinguishable","distribution agreement","selected distributions"]},
+      {"target":"concept-recovery","label":"Main result: ensemble recovery","terms":["Ensemble statistical recovery","ensemble recovery","ensemble statistic is reliable","reliable selected statistic"]},
+      {"target":"concept-energy","label":"Condition: energy control","terms":["Energy-conservation condition","energy condition","energy conservation within the selected threshold","energy control"]},
+      {"target":"concept-scope","label":"Scope: tested domain","terms":["Extrapolation scope","tested-domain boundary","larger particle number","other direct integration methods","collisionless systems"]},
+      {"target":"concept-shared","label":"Framework: predictability limit","terms":["Shared predictability limit","finite-precision predictability limit","shared finite-precision trajectory framework"]},
+      {"target":"concept-grounding","label":"Framework: grounded trajectory","terms":["Grounded trajectory semantics","theory–model grounded predictability limit","Newtonian three-body dynamics"]},
+      {"target":"eq-convergence","label":"Equation 1: reference convergence","terms":["integration tolerance","word length","unstable triangular configuration"]},
+      {"target":"eq-disagreement","label":"Equation 2: trajectory disagreement","terms":["prediction-resolution separation","Hermite trajectory"]},
+      {"target":"eq-point-failure","label":"Equation 3: reliability reductio","terms":["predictive bridge","forbidden divergence"]},
+      {"target":"eq-distributions","label":"Equation 4: distribution comparison","terms":["Kolmogorov–Smirnov comparisons","approximate distributions"]},
+      {"target":"eq-ensemble-recovery","label":"Equation 5: ensemble reliability","terms":["ensemble-reliability interpretation","selected ensemble statistic"]},
+      {"target":"eq-compatible","label":"Equation 6: compatible outcomes","terms":["different questions","consistent joint result"]},
+      {"target":"eq-scope","label":"Equation 7: scope boundary","terms":["larger-N extension","other-direct-method extension","collisionless extension"]},
+      {"target":"eq-shared-limit","label":"Equation 8: shared limit","terms":["nearby compatible initial states","reliability exclusion bridge"]},
+      {"target":"eq-grounded-limit","label":"Equation 9: grounded transfer","terms":["theory entailment","truth in the selected world"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

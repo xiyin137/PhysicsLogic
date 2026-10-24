@@ -1,0 +1,490 @@
+PHYSICAL REVIEW                                 VOLUME        108, NUMBER             4                     NOVEM B ER     15, 195'l
+
+                                     Stability of a Schwarzschild                 Singularity
+                              TULLIo RKGGK Istitlto Ci Fisica della University di Torino, Torino, Italy
+
+
+
+                     JoHN A. WHKKLKR, Palmer Physical Laboratory, Princeton       University,   Princeton, Nm Jersey
+                                                       (Received July 15, 1957)
+
+                It is shown that a Schwarzschild singularity, spherically symmetrical and endowed with mass, will
+              undergo small vibrations about the spherical form and will therefore remain stable if subjected to a small
+              nonspherical perturbation.
+
+
+           I. INTRODUCTION        AND SUMMARY                       held in the usual way of writing these equations.
+   CHWARZSCHILD found long ago the solution of                      However, the equations can be rearranged' in such a
+    the Einstein equations for the metric around a                  way as to bring into evidence an additional production
+6xed spherically symmetrical center-of-mass:                        of gravitational field by the stress energy tensor of the
+                                                                    gravitational field. On this account the geometrized
+ds'= —(1 —2m%)dT'+ (1 —2rN*/r) 'dr'                                 mass, m*, is not uniquely determined by the geome-
+               +r'(d8'+sin'Hdy') =g dxsdx"                    (1)   trized charge, q*; it only follows that m* is no less than
+                                                                    q*. (5) One can therefore think of the field energy or     —
+with x = T x =r, x2=0, x = p. Here the quantity                                                                   —
+                                                                    the mass and stress that goes with it as in equilibrium
+       no~(cm) =Grl/c'=      (0.74)&10    "cm/g)m(g)          (2)   under its own gravitational attraction.
+                                                                       We have equilibrium, but is it stableP A sphere of
+denotes the value of the mass as expressed in the                   water held together by gravitational forces is stable
+geometric units of length. A similar but more compli-               against small departures from sphericity. A sphere of
+cated expression was found by Reissner and Nordstrom'               water surrounded by a spherical shell of liquid mercury
+for the case where the system appears at a distance not             is also an equilibrium cori6guration for gravitational
+only as a spherically symmetrical center of gravitational           forces, but a situation of unstable equilibrium. Initial
+attraction but also as a spherically symmetrical center             small departures from sphericity at the water-mercury
+of electric lines of force. Such a charge-like solution             interface will grow exponentially,      and the mercury
+permits interpretation in terms of a multiply connected             will concentrate with a rush at the center of the sphere.
+space. ' The lines of force can be considered to emerge             Which situation will more closely correspond to the
+from one mouth of a wormhole, the other end of which                behavior of a Schwarzschild singularity subjected to a
+is located somewhere else in space. This interpretation             small initial perturbation P
+has the following features: (1) There is no real charge                We have investigated this question here up to terms
+present anywhere in space. Lines of force never end.                of the 6rst order in the departures from sphericity.
+The Maxwell 6eld is free of singularity. However, the               In this approximation, as in every other kind of stability
+lines of force are trapped in the topology of space so              problem in physics, the equations are linear and it is
+that their number cannot change and the charge                      possible to analyze the disturbance into proper modes
+remains constant. (2) The other wormhole mouth can                  and find for each its frequency, real (stability) or
+be supposed as far away as one pleases. We shall                    imaginary     (instability). We have determined these
+assume it to be infinitely far away, so that it does not            proper frequencies and find that the Schwarzschild
+disturb the spherical symmetry and dynamics of the                  singularity    is essentially stable because imaginary
+mouth under consideration. Then we can use the                      frequencies would require a clearly unrealistic spatial
+Reissner-Nordstrom     solution as an idealized represen-           behavior of the initial perturbation.
+tation of the metric down to the throat of the wormhole.               We therefore conclude that the object in question,
+(3) The electric field, being divergence-free, has a                built out of the mass-free Einstein 6eld, is stable against
+strength q/r' and an energy density q'/S~r4. Translated             small departures from sphericity. A typical disturbance
+to the units of length, the charge has the value                    from the equilibrium configuration will not grow with
+          q~(cm) = (G&/c') q(electrostatic units).            (3)   time but will oscillate around equilibrium.
+                                                                       The analysis proceeds in the following way: In Sec.
+(4) The stress energy density of this electric field acts           II we write down, following Komar and Eisenhart,
+as a source of gravitational 6eld in Einstein's 6eld                the linear differential equations for small 6rst-order
+equations. There is no other source of the gravitational            departures     from the Schwarzschild      metric. These
+  'H. Reissner, Ann. Physik 50, 106 (1916); G. Nordstrom,           equations ensure that the perturbed 6eld will satisfy
+Proc. Acad. Sci. Amsterdam 20, 1238 (1918).
+  2
+    J. A. Wheeler, Phys. Rev. 9?, 511 (1955); C. W. Misner and      the Einstein equations and represent a mass-free space
+J. A. Wheeler, Ann. Phys. (to be published); also A. Einstein and      ' S. N. Gupts, Phys. Rev. 96, 1683 (1954).
+N. Rosen, Phys. Rev. 48, 73 (1935).
+                                                                1063
+ f064                                 T. REGGE AN D J. A. WHEELER
+of nearly spherical symmetry. We look for those solu-            of matter or distributed energy. These equations                      we
+tions of these difI'erential equations which can be              shall analyze and separate in polar coordinates.
+expressed in the form of a product of four factors, each
+depending upon a single one of the quantities T, r, 0, q.                    Analysis into Spherical Harmonics
+   We find mathematical expressions for a complete
+set of functions of this kind, by superposition of which            We first undertake to separate the solution into a
+one can represent any arbitrary small first-order pertur-        product of four factors, each a function of a single
+bation that satisfies the appropriate boundary condi-            coordinate. This separation is best achieved by general-
+tions.                                                           izing to tensors the well-known development in spherical
+   The typical mode of disturbance of the Einstein field         harmonics,        already firmly established for vectors,
+has the circular frequency co. Here the quantity ~ is an         scalars, and spinors. For all four cases the symmetry of
+eigenvalue parameter to be chosen so that the distur-
+                                                                 the metric allows angular momentum to be defined.
+bance satisfies the radial wave equation with the                The angular momentum is investigated by studying
+                                                                 rotations on the 2-dimensional manifold x'=T=con-
+appropriate boundary conditions for small and large r.
+   In Sec. III we formulate the boundary conditions for          stant, x'=r=constant. Under a rotation of the frame
+                                                                 around the origin, the ten components of the perturbing
+this eigenvalue problem and analyze the radial de-
+                                                                 tensor transform like 3 scalars (hpp, hpl, hit), 2 vectors
+pendence of the functions involved in the problem by                        '
+                                                                 (/1pp, hpp   klp, hip), and a second-order tensor, when con-
+way of the JWKB procedure. In this manner we can
+avoid the problem of securing an exact solution of the           sidered as covariant quantities on the sphere. For the
+radial wave equation and still conclude that the proper          scalar and vector parts we know already how to develop
+                                                                 into spherical harmonics. A typical scalar function has
+frequencies are real.
+                                                                 the form
+    II. DIFFERENTIAL EQUATIONS IN POLAR CO-                                 QL~ —const YL~(xp, xp) = const YL~ (8, q ) .               (6)
+        ORDINATES FOR SMALL FIRST-ORDER
+            CHANGES AWAY FROM THE                                This term belongs to a wave of parity ( —)L and of
+             SCHWARZSCHILD METRIC                                angular momentum L, whose projection on the s axis
+                                                                 is M. For vectors we have two distinct types with
+                    General Equations
+                                                                 opposite parity:
+   We shall indicate here the background metric with                              8
+g„„and the perturbation      in it with h„„. The quantity           QL~     „=
+                                                                            const   YL~(xpxp),  pallty ( )
+                                                                                     Bx'"
+g„„will be later specialized to be the ordinary Schwarzs-
+child metric. The perturbations h„, are supposed to be
+very small as compared with g„„.The contracted Ricci                    pL~, ~= COnStc„"          YL~(X2Xp),     parity ( —) L+'.      (8)
+tensor will be, as usual, called E„„if calculated from                                     l9xy
+g„„and 8„„+oE„„if calculated from g„„+h„„.It is not
+difficult to derive an expression for 8E„,. The calculation      Here the labels p and v run over the values 2 and 3,
+has been made by Eisenhart and independently                     when x'=0, x'= q ., and the e„" represent the quantities
+                                                          by
+Komar. 4 We shall follow here Kisenhart's point of view          epP=epP=O; epP= —  1/sinx', epe=sinx'. Similarly we shall
+as being more suitable for our kind of calculation. His          later introduce the quantities y~2 —1, p23 —      0 = y32,.
+result can be expressed in the form                              p»=sin'x'. Both types of vector carry an angular
+                                                                 momentum I.. For tensors similar properties hold. We
+                 5E„„= 5Fp„„p+5Fp„p,—
+                                    „,              .            outline here only the results. There are three funda-
+                                                                 mental types of tensor of angular momentum I.:
+where the semicolons indicate covariant differentiation
+and where we use the symbol                                      lf z   „„=const Yz, , „„(covariant derivatives),
+             &I' p =-', "(hp, „+h,„, —
+                       g     ,      p hp . „).,
+                                                                                                                     parity ( —) L;    (9)
+Although I' p~ is not a tensor, its variation is a tensor.       QL &„=const'»YL, parity ( —)                                         (10)
+Putting (5) into (4), we get a second-order differential         QL pp= p const[ep+L              ) v+eu+L     xp]
+equation on the h„„ from the condition 6R„„=O. This                                                             parity ( —)  ~'. (11)
+equation is a generalization in a curved space of the
+known Schrodinger equation for a massless particle of            Any one of these terms can obviously be multiplied by
+spin 2 in a Rat space. ' When the background metric is           an arbitrary function of r and T, without changing its
+given by (1), then of course R„„=O.Then the equation             transformation properties under a rotation. It is clear
+8E„„=Gmeans that the perturbed space is also empty               that term (10) is a simple combination of a scalar with
+                                                                 the metric tensor on the sphere, y„„=g„„/r'. Term (8)
+    L. P. Eisenhart, Riemannian Geometry (Princeton University   can be considered as a "Pseudogradient" of YL (xpxp).
+Press, Princeton, j.926), Chap. VI; A. Komar, Ph. D. thesis,
+Princeton, 1956 (unpublished).                                   Similarly (9) and (11) can be obtained by operating
+  ' See for example T. Regge, Nuovo cimento 5, 325 (1%7l.        twice with gradients and pseudogradients. The trace
+                        STAB I L I TY OF                A    SCH WARZSCH IL 0 S I NGULARITY                                                       1065
+
+of (11) is identically     0. The trace of (9) has the value
+                                             gu"iI r,       „,= —1-(1+1)Yl~(8, q) Xconst.
+  From the results that we have just outlined, it follows that the most general perturbation                              belonging to a given
+
+I., M, and parity ( —) ~+' is of the form:
+       0      0               T,r) (8/sin88 (p) Fr, ~
+                           hp(—                                                               hp (T,r) (sin88/88)     Yr~
+       0      0          —h, (T,r) (8/sin88&p) Yz, ~                                          hi(T, r) (sin88/88) Yr, ~
+hpy
+        Sym   Sym        h, (T,r) (8'/sin8888 p       s88/sin'88')
+                                                    co—                Fl~                    Sym
+        Sym   Sym        php(Tir) (8'/sin88pB q+cos88/88 —sin88'/8888) Yz,                            T,r) (sin88'/888
+                                                                                                   hp(—                    '     s88/8 &p) Yi ~
+                                                                                                                               co—
+                                                                                                                                                   (12)
+Here the rows and columns are numbered in the order 0, 1, 2, 3 (T, r, 8, pp). The symbol "Syrn" indicates that
+the missing components of h„„are to be found from the symmetry h„„=h„„. We shall refer to (12) as the "odd"
+type of perturbation.
+                                                                 Even Waves
+  The grouping of the terms of even parity yields the "even" perturbation:
+
+        (1 —2m*/r)Hp(T, r) Yi~         H, (T,r) Yi~               hp(T, r) (8/88) Yi,               iud
+                                                                                                                   hp(T, r) (8/8 pu) Yr, ~
+                                       (1 —                     ~
+                                                  —
+       H, (T,r) Yz, M                      2m~/r) 'Hp(T, r) Yr,   hi(T, r) (8/88) Yi, iLr                          hi(T, r) (8/8 p) Yr~
+        Sym                            Sym                                   '[Z(T, r)                             Sym
+                                                                              +G(T,r) (8'/88') $ Yi ~
+        Sym                            Sym                                 r'G(T, r) (8'/888 y                     r'[E(T, r) sin'8
+                                                                                     8/sin88 p) Yi, ~
+                                                                                 cos8—                                +G(Tr) (8'/8 p 8       p
+                                                                                                                     +sin8 cos88/88) )Yi,
+                                                                                                                                         (13)
+
+      Frequency Analysis; Specialization to M =0                         advantage that p will completely disappear from the
+                                                                         calculations. We are still left with a considerable
+   Owing to the spherical symmetry of the background
+metric, Eqs. (4) and (5) cannot mix terms belonging to                   amount of labor. An odd wave contains three unknown
+diferent I. and parity. To apply quantum language to                     functions of r. Worse, an even wave contains seven
+a classical problem, we can say that I-, M, and the                      unknown functions. Here comes a fact which greatly
+parity are constants of the motion. The existence of                     simplifies and illuminates the calculation.
+still another constant follows from the circumstance
+that the background metric (1) is independent of the                         Gauge or Coordinate Transformations and the
+cotime, T=ct. On this account we can consider a                                    Simyli6cations They Can Bring
+perturbation of a definite frequency, co=bc, so that
+every component of the perturbation h„, will have a
+                                                                             Digerertt waves        car represent      the same physical          phe
+time dependence of the form exp( —       ip&t) =exp(
+                                                     —ihT).              rtomerta   viewed    i' digereet systems of coordinates Con-.
+We therefore proceed to determine completely the form                    sider an infinitesimal            coordinate transformation:
+of the individual solution of specified parity, I. and 3f                                          x' = x
+values, and frequency. The general solution will be a
+                                                                                                              +p      ($ «x ).                     (14)
+superposition of these individual solutions with coeK-                   The infinitesimal displacements f" transform                            like a
+cients adjusted to 6t the appropriate boundary condi-                    vector. In the new frame we shall have:
+tions and initial values.
+   In working out the typical individual solution, we                                    gu   '+hu'=C"+4; +5;u+hu'
+need not occupy ourselves with the angular dependence,                   Now h„„ is defined as the difference between the per-
+which is completely specified by (12) and (13). More-                    turbed metric and the Schwarzschild metric written ie
+over, there is no need to work with an arbitrary M.                      spherical coordirtates. According to this definition, the
+For any specified choice of I., k, and partly all values                 diGerence in the new frame will have the value
+of M (M= I., 1.+1,             I.) w—ill le—ad to the same
+radial equation. We prefer to take 2VI=O with the                                             hu          "=hu:"+hu;. + k.                         (16)
+1066                                  T. REGGE AND                 J. A. WHEELER
+This result    can be interpreted by saying that for               taining the even wave in the canonical form
+infinitesimal changes in the coordinates the h„, undergo
+                                                                   h„„=exp( —ikT)Pz, (cosB)
+a "gauge transformation" quite similar to the well-
+known gauge transformation       for the electromagnetic                   Hp (1   —2m*/r)
+field. We can now use this important circumstance in
+                                                                                                   Hp(1 —2m*/r)         '      0
+order to simplify the description of the perturbation
+and to make it unique.
+   The gauge transformation (16) can be performed on                                                                           0   r'E sin'8
+any individual partial wave. Obviously no real simplifi-
+                                                                                                                                            (20)
+cation will result unless the resulting wave still belongs
+to the original eigenvalues. This requirement limits the           There are therefore two unknown functions of r in the
+possible choices for $ . This vector turns out to be a             odd case (hp and hi) and four unknowns for the even
+spherical harmonic of the same          I
+                                        and parity as the          case (Hp, Hi, H p, and E).
+partial wave in consideration. Such a gauge transfor-
+mation allows us to impose additional simplifying                                         Radial Wave Equations
+conditions on the perturbation, h„„. We have therefore                We now substitute the expressions (18) and (20) for
+chosen to eliminate those terms which contain the                  the first-order perturbation into the first variation of
+derivatives of the highest order with respect to the               the Einstein field equations,
+angles. Then the final radial equations simplify. More-
+over, the desired gauge transformation $ can then be                                           ~l'pv~; p   —~l"ppt'; v=0.                   (21)
+found by the use of finite operations only, without                The resulting equations for the radial factors may be
+arbitrary constants and boundary conditions.                       derived and discussed separately for odd and even
+   The gauge vector P that simplifies the general odd              waves.
+wave (12) must have the form                                          For odd waves the variation bF„p~ vanishes identi-
+                                                                   cally. Out of the 10 Einstein equations only 3 nontrivial
+P=O,        P=O,    @=A(T r) p""(8/Bx")Yl~(B,q),                   ones can be obtained:
+                                            (p, v=2, 3),    (17)                                                                     —
+                                                                   (1 —2m*/r) 'khp+ (d/dr) (1 2m%)—
+                                                                                                  hi 0,
+according to the foregoing arguments. Moreover, the                                                                 from      68~3=0;
+radial function A can be adjusted to annul the radial
+                                                                   (1 — 2m%) 'k(dhp/dr —kh, —2hp/r)
+factor hp(T, r) or that component of the perturbation
+                                                                                            r'=0, from 8Rip —0;
+                                                                          + (I. 1) (I.+2)h /—                                               (22)
+h„„which has the form (11).
+                                                                              —
+                                                                   (d/dr) (khi dhp/dr)+ 2khi/r = r '(1 —2m*/r) '
+        Canonical Form of Odd and Even Waves                                X (4m*hp/r —I-(I.+1)hp),                from              0.
+                                                                                                                               tIEpp ——
+
+  The final canonical form for an odd wave of total                The last equation is a consequence                       of the other two.
+angular momentum I. and projection M=0 is then                     Define
+                                                                                               Q = (1       2m*/r) h, /r,           — (23)
+        0       0       0 hp(r)
+                                                                   eliminate       hp,   and find for Q the second-order                   wave
+        0       0       0 hi(r)                                    equation,
+h„, =
+   ,
+
+
+        0       0       0 0                                                                  dPQ/dr+P+k        i P(r)Q=0                    (24)
+        Sym     Sym     0 0                                        Here we have made the abbreviations
+                    X exp ( —ikT) (sin88/88) Pi, (cosB) .   (18)                               dr*= exp(-,'X ——,' v)dr,
+                                                                   and
+In a similar way we write the gauge transformation                                 k i   '= k' —I.(2+1)e"/r'+6m*e "/r'                      (25)
+that simplifies even waves in the form
+                                                                   where X and           v   are defined by the expression for the
+ /=M p(Tr) Yl~ (8, p); P=Mi(Tr) YI~(B,q);                          metric,
+                                                                               ds'=          e "dT'+e~dr'+r'(dB'—+ sin'Bdy')               (26a)
+ @=M(T,r) (8/88) Yr, ~(B,v);                                (19)
+                                                                   thus,
+ @=M(T)r) (8/sinP88 p)) Yi~(8 p))                                                              e"=e "=1          2m*/r—                    (26b)
+   We adjust the factors Mp, My, and M to a»ul the                   For even waves the 10 Einstein field equations give
+factors G, hp, and h, in expression (13), thereby ob-                         conditions: one algebraic relation; 3 first-
+                                                                   7 nontrivial
+                      STAB ILITY OF          A   SCHWARZSCH ILD SI NGULARITY                                                    1067
+
+order differential equations; and 3 of the second order.       shown to satisfy the relations
+
+                                                                   (d/dr) (K+H)+ (2m*/r') (1 —
+We use one relation,
+                                                                                              2m*/r) 'H = 0
+                       H2=HO=H,                    (27a)
+                                                                                      */r) 'H+2H/r
+                                                               (dH/dr)+ (2m*/r') (1 2m—                                         (30)
+to eliminate IIO from the other 6 equations:                                   + (L —1) (L+2) (K+H)/2m*=0.
+dK/dr+ r '(K—
+            +H)          L(L—+1)Hi/2kr'                        For L=O the solution is trivial. We get the difference
+                         —(1 —2m*/r) 'm*K/r'= 0, (27b)         between the Schwarzschild metrics for the two reduced
+                                                               masses m* and m*+5m*. For L=1 we expect to find a
+              (d/dr) (1 — 2m%) Hi —k (K —H),         (27c)     solution that corresponds to a displacement of the
+kH, —(1 2—m*/r) (d/dr) (K+H) —(2m*/r') H = 0; (27d)
+                                                               center of attraction by the amount bs:
+
+                                              —                            x»~x»+h»;            8—+8   —si n8bs/r;
+(d/dr) (1 2m~/—    r) (2rH+ (d/dr) r'K) L(L+   1)K                                                                              (31)
+                  —2krHi+ k2r'(1 —2m~/r) 'E = 0; (27e)                      r~+cos8bs;      ~q; T~T.
+2k (1 —
+                                                               This transformation is not acceptable (1) because it
+        2m%) (dH, /dr)+ 2km*H i/r'+ k'H                        assumes Euclidean rather than Schwarzschild geometry
+   —(1 —2m"/r)'[(d/r'dr) (r'dH/dr)                             for the displacement and (2) because it leads to a
+   + 2 (d/r'dr) (r'dK/dr) ) (1 —2m*—   /r) [L(L+1)H/r'         change h„„ in the metric which does not have the
+             +4m*(d/r'dr) II+ 2m*(d/r'dr)K] =0; (27f)          diagonal form of (20). The correct infinitesimal coordi-
+           'H/dr'+ (2/r) (1 2m*/r) d—
+(1 2m*/r)'d—                        H/dr          k'H-         nate transformation has the form
+              —
+      L(L+1) (1   —2m*/r)  (H/r') 2km*H, /r-'                              r~+ cos8bs,
+                                                                                                                                (32)
+     —2k (1 —2m%) (d/r'dr) r'H + 2k'K                                      8~8+ (sin8bs/2m*) ln (1 —2m*/r),
+             +2(1—2m*/r) (m*/r') dK/dr = 0.           (27g)    and the two radial factors that satisfy (30) have the
+                                                               values
+We are facing a system of 6 equations in 3 unknowns.
+One will expect that the 3 first-order Eqs. (27b, c,d)                 H2 —Ho —H= —(2m%') 8s/ (1 —2m%);
+will sufIice to determine the solutions, apart from the              K= (bs/m*)[(2m*/r)+ln(1 —2m*/r) j. (33)
+boundary conditions. Actually the second-order Eqs.
+(27e, f, g) contain an additional nontrivial piece of infor-   For L)1 we eliminate (K+H) from Eqs. (30) and
+mation about the solution that is consistent with              obtain an equation for the quantity         M=r(r      2m*)H:—
+(27b, c,d). Specifically, a rather elaborate investigation
+shows that (27e, f, g) can all be deduced from (27b, c,d)
+                                                               (d'M/dr')    [r '+ (r —2m*) '3(dM/dr)
+                                                                               —(L—1) (L+2) M/r (r —2m*) = 0.                   (34)
+plus the algebraic relation
+                                                               The general solution of this equation can be expressed
+[6m*/r+(L —1) (I.+2)]H+[2kr —L(L+1)m*/r' )kHi                  in terms of the associated Legendre functions:
+      +[(2m%)+ (L —1) (L+2)                                                                                                     —
+      —2(1= 2m*/r) '(m*'/r'+k'r')]K=—F =0 (28)                         M = nPi, &@ (1 r/m*)+PQ—
+                                                                                              I.&~ (1 r/m*),                    (35)
+                                                               where
+and conversely, (27b, c,d) and (28) follow from (27e, f,g),
+                                                               P2"'(*)=3(1—x')        P3'"(*)=1»(1—*')
+provided that the frequency k is nonzero. The static
+case will be discussed separately.                             Q
+                                                                 '" (x) = (1 x') (d'/dx') P (3x' —1) arc tanhx —(3x/2)],
+                                                                            —
+   It is remarkable that (28) is an algebraic relation                      —
+                                                               Q '"(x) = (1 x')(d'/dx')P(5x'
+                                                                                                 —3x) arc tanhx
+consistent with (27b, c,d). It can properly be called a                                               —(»'/2)+ (2/3) j,
+                "
+"first integral. Thus, let Et, Ht, H&t be any solution
+of (27b, c,d) and let Ft be the corresponding function
+                                                                 By way of comparison            with     the   solution        (32),
+constructed from (28). We have the following identity:
+                                                               consider the expression,
+          dFt/dr+ (m%') (1 —2m*/r) 'F t =0              (29)           V =Q//r+Q(nl   ~r +pier             ') Yr~(8, (p),        (36)
+If now Iit vanishes at one point —as is possible by an for electrostatic potential in Bat space. Here the terms            o.
+appropriate choice of the arbitrary constants —   then represent the asymmetries in the potential due to re-
+Ii t =0 everywhere.                                            mote sources and the p terms are due to asymmetries
+                                                               in the distribution of internal sources. The origin of
+     Static Case and Its Physical Interyretation               the two kinds of terms in (35) is a little more subtle.
+                                                               We interpret them both as asymmetries in the metric
+  In the static case where k=0 it follows from (27b, c)        arising from remote masses, as follows: (1) masses in
+that H~ vanishes. The other two radial factors can be          the present region of space, and (2) masses in the region
+                                  T. RECCE AN D J. A. WHEELER
+of space which unfolds from the other end of the                It is simplest to analyze first the odd dynamic
+wormhole. Naturally motions of both kinds of sources         disturbances,  as they are governed by the single
+will be demanded~by     the field equations themselves.      relatively simple differential Eq. (24). The general
+In contrast, the field equations of electrostatics are       solution behaves so:
+linear and are not sufhcient in and by themselves to                                                                —
+give the equations of motion. On this account, in the        Q   c sip(r/2m4v       1)sikvvv"+c e i 4(r/—2m'      1) siam*
+expression (36) for the electrostatic potential one is                                                        for r—  &2m*,    (39)
+content to consider the n's and p's as constants. In         Q   cs sin(kr+ri)                                      —
+                                                                                                              for r +~.
+contrast, one might well ask how the n and P in (35)
+can be constant if they represent the eGect of remote        Between these two extreme values of r the behavior of
+masses that will inevitably be set in motion. However,       Q can be found by interpreting  k, &P in (24) in terms of
+we deal always with the metric ieterior to these remote      an effective potential or effective refractive index
+masses. Therefore there is no obvious reason for a           encountered by gravitational    waves. There is little
+change with time in these coefFicients. Moreover, the        di6erence in equations between the analysis here and
+equations themselves say that the solution (35) is static.   that given previously for electromagnetic waves' and
+   Static solutions of odd type also exist. To analyze       for neutrinos' moving under the inftuence of a spheri-
+these solutions, we annul the frequency parameter k in       cally symmetric metric of the form (26b):
+Eqs. (22), note that the radial factor kr must vanish,       k, iP(neutrinos)    = k' —s'e "/r'& (sr 'e" l"
+and find for the other radial factor the second-order                                                    —rcv(v —t)dcvv/dr)
+equation
+                                                                                                   44r                        (40a)
+
+d'kp/dr'+ (1 —2m*/r) '(4m*/r'                                     k, 4P (light) = k' —L(L+1)e "/r'                            (40b)
+                               —L(L+1)/r') kp —0. (37)       k, iP (gravitational    waves)
+Here again the general solution is a linear combination
+                                                                                 =k' L(L+1)—
+                                                                                           e /rv'+6m*e"/r'                    (40c)
+of two terms which reduce at large r to the form r-~         The k' factor on the right-hand side of each expression
+and r +'. These terms are interpreted as before as the
+                                                             plays the part of the energy in the Schrodinger wave
+eBect of asymmetrically distributed masses which are
+                                                             equation, and the quantity subtracted from k' can be
+very remote and located on the one side or the other
+                                                             given the name of effective potential.
+of the wormhole. That solution which behaves asymp-
+                                                                 The eBective potential starts from 0 at the Schwarzs-
+totically as r~+' allows itself to be expressed as a         child radius, rises to a maximum and then falls off
+hypergeometric function that reduces to a polynomial
+                                                             again to zero at very large r. Therefore there are three
+in z=r/2m*:
+                                                             regimes to be considered. In case 1, the quantity k'
+kp
+     —s'F(L+2, 1 L, 4, s)—                                   exceeds the height of the barrier and the solution is
+     =&'+ L(L+2) (1 —L)/4js'                                 everywhere oscillatory. In case 2, the quantity k' is
+      + [(I.+2) (I+3) (1 —I ) (2 I )/2 l4X5—
+                                           ]s4+              still positive, but less than the height of the barrier.
+                                                             The critical barrier height, k„;&, is given by the
+      +[(L+2) (L+3) (2L) (1 —L) (2 —L)                       equation
+           X(—1)/(L —1) 4X5" (L+2) 1 '.              (38)
+                                                             2m*r„;, =-,'+-,'(L+-') —'+
+   We shall not investigate further the behavior of
+static perturbations. We interpret them as the effect of       k„;4—(2.598 X 2m*) '[(L+-', )
+distant masses, producing inhomogeneous        external
+                                                                                              —(9/g)(L+s) '+
+gravitational fields, and thereby deforming the mouth
+of the wormhole that would otherwise be spherically
+                                                             when   I   is large. This case 2 recalls the problem of
+                                                             binding photons in the gravitational 6eld of a geon.
+symmetric. These perturbations have nothing directly
+                                                             The interesting wave either falls o6 or rises exponenti-
+to do with the dynamics or stability of the Schwarzs-
+                                                             ally in the barrier region. The one case, case 2a, corre-
+child metric itself.
+                                                             sponds to gravitational waves which never escape to
+                                                             large r. Such waves are of interest for the theory of
+ III. BOUNDARY CONDITIONS         AND STABILITY OF
+          THE SCHWARZSCHILD       SINGULARITY                gravitational geons: geons which derive all their mass
+                                                             and energy from gravitational waves trapped in the
+ Regularity Conditions; Odd Waves Analyzed Via               metric. Case 2b corresponds to waves which are large
+         the Conceyt of Effective Potential                  outside the barrier. These solutions like the case 1
+   A physically acceptable dynamic variation away            solutions represent freely running gravitational waves
+from the background metric must be represented by            disturbed to a greater or lesser extent by the gravita-
+functions which have at the starting invstant a reason-      tional 6eld of the mass that they encounter.
+ably regular behavior both at the point x=2m* and at          ' J. A. Wheeler, Phys'. Rev. 97, 511 (1955).
+infinity.                                                     r D. Brill snd
+                                                                               J. A. Wheeler, Revs. Modern Phys. 29, 465(1957).
+                   STAB I L I TY OF         A   SCH KARZSCH I L D S I N GULARI TY                                 1069
+
+       Waves that Go through the Wormhole                    child radius. Therefore there is no possibility to join it
+                                                             smoothly to a solution "in the other half of the tunnel"
+   The behavior of the waves will be aRected by the
+                                                            which will be acceptable. Consequently we conclude
+conditions they encounter at small r. The metric acting
+                                                             that there are no unstable solutions for odd waves.
+on the gravitational wave in the present problem is
+                                                               There remains the discussion for the even waves.
+multiply connected, whereas the metric acting on the        Here we have to examine the system (27b, c,d) supple-
+neutrinos and electromagnetic waves in the published
+                                                            mented by the condition (28). Unfortunately, owing to
+examples was topologically equivalent to Euclidean
+                                                            the complication of the equations involved, we were
+space. In those examples there was a definite origin at     not able to establish a convenient "eRective potential"
+which the wave amplitude had to go to zero. By that
+                                                            picture. However, as far as stability is concerned there
+condition the phase of the wave was uniquely deter-
+                                                            is no difhculty in recognizing that the same arguments
+mined, as showed up most readily in the JWKB
+                                                            used for odd waves are still valid.
+approximate representation of the solution. The con-
+                                                               YVe cannot avoid pointing out the essential impor-
+trary will be the case for the present metric. The phase    tance of condition (28) in this analysis. It eliminates
+is not determined as it was for electromagnetic and
+                                                            spurious solutions which do not have the correct be-
+neutrino geons, and as it would be for a gravitational
+                                                            havior on the singular sphere. This can be clearly
+geon. The ambiguity in phase has a clear physical           shown by a power series analysis near r=2m*. Indeed
+significance. The ingoing wave need not equal in
+                                                            to have the correct "wave through the tunnel" behavior
+strength the outgoing wave. The Schwarzschild space
+is to be visualized as not inwardly bounded. ' Instead,
+                                                            it proves essential that the radial factor  E  be small for
+                                                            r 2m* as compared with the other unknowns. This is
+it can be considered as one mouth of a wormhole, the
+                                                            plainly a consequence of (28). Curiously enough the
+other mouth of which emerges elsewhere. Gravitational
+                                                            same equation (28) also demands that the same factor
+waves must be able to propagate through this tunnel
+as they propagate anywhere in space. The undetermined
+                                                            E   has to be negligible for large r, insuring the correct
+                                                            behavior at   ~.   The discussion is then the same as
+phase of this wave gives one the freedom that one can       for the odd waves. Consequently we conclude that
+and must demand for a complete description of such          Schwarzschild's    solution of the gravitational       field
+"waves through the wormhole.    "                           equations is stable.
+
+     Syace Behavior Unacceptable for Waves                                   ACKNOWLEDGMENTS
+            of Imaginary Frequency                             We wish to express our appreciation to Professor S.
+                                                            de Groot for the hospitality of the I orentz Institute of
+   Regime 3 corresponds to negative values of O'. The
+                                                            the University of I-eiden, where we enjoyed a collabo-
+analysis of the space dependence of such solutions shows
+                                                            ration of ten days. Also one of us (T.R.) is indebted to
+that the radial part is uniquely determined by the          the Friends of, Elementary Particle Physics of Princeton
+requirement that it shall not go to infinity at large r.    University for a travel grant. Finally, we are grateful
+The solution that is acceptable because it falls oR for     to Mr. M. Wakano for checking our derivations and
+large r proves, however, to fall oR also at the Schwarzs-   equations.
+

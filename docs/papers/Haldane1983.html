@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Haldane's 1983 hierarchy of incompressible quantum Hall fluids.">
+  <title>Fractional Quantization of the Hall Effect — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 072</span></div>
+      <p class="kicker">Formal reconstruction · Spherical Hall fluids and conditional hierarchy recursion</p>
+      <h1>Fractional Quantization of the Hall Effect</h1>
+      <p class="subtitle">A hierarchy of incompressible quantum fluid states: literal spherical-monopole and lowest-Landau-level formulas, exact and variational parent-state status, bosonic particle–hole defects, fractional charge, recursive candidate fluids, observable relations, and the interaction-dependent existence problem left open</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> F. D. M. Haldane</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Haldane1983</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">In a low-temperature two-dimensional electron gas under a perpendicular magnetic field, a parent quantum fluid with no gapless excitations is interpreted as incompressible and low-loss. A finite sphere carrying Dirac-quantized radial monopole flux retains the source formulas for B = hbar S/(eR²), total flux 2S in units h/e, l = S + n, L², Lambda², cyclotron frequency, lowest-Landau-level energy, 2S + 1 degeneracy, and magnetic length. The parent state separately retains 2S = m(N − 1), finite N/(2S), and the thermodynamic ν → 1/m limit. Hole and particle operators retain their ±1 shifts of 2S and ∓N hbar/2 angular-momentum shifts; fixed-field electron addition retains m produced holes, N + 1 degeneracy, and charges +e/m and −e/m. The state is exact for the selected hard-core interaction and only variational for the general physical interaction. Under an accepted gapped parent approximation, a pure excitation manifold, weak excitation interactions, and an even child exponent, the construction generates a conditional hierarchy. None of this supplies a direct criterion deciding whether a candidate child fluid exists for a specified interaction.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">7 routes · 32 semantic claims · 3 independent roots · spherical geometry → parent state → excitations and charge · gapped fluid + excitations → conditional hierarchy → observables · independent open-existence scope · 32 physically inhabited boundaries · 4 route-composition guards · 3 shared semantic adapters with explicit theory/world grounding</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formalization separates a spectral interpretation from a finite spherical construction. The gapped-fluid route assumes that the selected parent is a quantum fluid with no gapless excitations and applies a principle identifying such a state as incompressible with suppressed low-energy dissipation. The excitation gap retains the status of an author assumption.</p>
+        <p>Independently, radial monopole flux on a finite sphere selects the lowest Landau level and yields a homogeneous rotational state with the correct planar limit. The retained readout gives the radial-field, Dirac-flux, angular-momentum, energy, degeneracy, and magnetic-length equalities before the qualitative geometry conclusion is used. A second readout keeps the finite parent relation 2S = m(N − 1), finite N/(2S), and the thermodynamic ν → 1/m family distinct. An odd-exponent spherical Jastrow state is then assessed through pair angular momentum: exact for a hard-core projection interaction, supported by close-but-nonunit finite-system overlap, and only variational for the general physical interaction.</p>
+        <p>Localized particle and hole operators give symmetric like excitations and noncommuting particle–hole operators. Their ±1 flux-quanta and ∓N hbar/2 angular-momentum shifts are retained before fixed-field addition produces m holes, N + 1 degeneracy, and opposite charges with magnitude e/m. That calculation grounds the selected hole in both generic charge-assignment and fractional-Hall-quasihole semantics.</p>
+        <p>The hierarchy route is conditional. It assumes an accepted gapped parent, a separated pure particle or hole manifold, excitation interactions small compared with the parent gap, and an even exponent appropriate to symmetric defects. It derives a child hierarchy condition and rules for parent dependence and iteration, then obtains odd-denominator filling, fractional charge, and a Hall relation. A separate scope route records that state existence remains interaction dependent and proposes finite-size gap scaling rather than claiming a general existence criterion.</p>
+        <p>The positive source witnesses select N=3, m=3, six monopole flux quanta, and seven lowest-Landau states; finite filling=1/2 differs from thermodynamic filling=1/3, and one fixed-field electron produces three holes of charge e/3. The independent N=6 hierarchy has parent flux=15, positive child flux=19, negative child flux=11, finite child fillings 6/19 and 6/11, continued fractions [3,+2]=2/7 and [3,-2]=2/5, charges e/7 and e/5, and Hall resistances 7/2 and 5/2. All printed hierarchy formulas also hold in a second physical model with child gap=0. The 32 physically inhabited boundaries therefore preserve the unresolved interaction-dependent existence problem.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement, equation, dependency, and qualifier below comes only from <code>Haldane1983.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The radial-field and Dirac-flux readout, lowest-Landau-level spectrum, finite/thermodynamic parent-filling readout, excitation-operator shift readout, fixed-field charge readout, spherical kinematics, pair-angular-momentum analysis, hierarchy recursion, and observable calculation remain explicit proposition-valued inputs. These implication-valued source contracts enter independently; result steps are where they are applied to local setups and certified predecessor outputs. Coverage reconstructs every nonempty result from its checked <code>ClaimsHold</code> premise map; route certificates establish availability only. The displayed relations reproduce only outputs named in those files.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#gap-sphere">2 · Gap and sphere</a><a href="#parent">3 · Parent state</a><a href="#excitations">4 · Excitations and charge</a><a href="#hierarchy">5 · Hierarchy</a><a href="#observables">6 · Observables and scope</a><a href="#shared">7 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Three independent roots feed one conditional hierarchy without closing the existence question</h2></div>
+        <p class="lead dropcap">The gapped-fluid interpretation, spherical construction, and existence-scope assessment are independent. The sphere supports the parent-state assessment, which supports the excitation route. The hierarchy requires both the gapped-fluid result and the excitation result; observables require the constructed hierarchy. The independent scope route prevents construction from being mistaken for existence.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-independent"><div class="route-node entropy"><strong>Gapped-fluid interpretation</strong><span>quantum fluid · assumed spectral gap · incompressible · suppressed dissipation</span></div><div class="route-node warning"><strong>Existence scope</strong><span>no direct interaction criterion · finite-size gap scaling proposed</span></div></div>
+          <div class="route-node entropy"><strong>Spherical geometry</strong><span>finite sphere · radial-field and flux formulas · lowest-Landau spectrum · homogeneous planar limit</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary"><strong>Parent state</strong><span>2S=m(N−1) · ν→1/m · odd-m Jastrow state · hard-core exactness</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node extension"><strong>Excitations and charge</strong><span>operator shifts · m holes · N+1 degeneracy · charges ±e/m</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ excitations + independent gapped-fluid result</div>
+          <div class="route-node primary"><strong>Conditional hierarchy</strong><span>pure manifold · weak interaction approximation · even exponent · parent and child gap conditions</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary"><strong>Hierarchy observables</strong><span>continued-fraction filling · odd denominator · fractional charge · Hall relation</span></div>
+          <figcaption id="route-caption">Figure 1. Direct route dependencies. The existence-scope branch is deliberately independent: it qualifies the whole construction without being used to manufacture the observable result.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Input or inference</th><th>Status</th><th>Logical role</th></tr></thead><tbody>
+          <tr><td>Parent excitation gap</td><td><span class="status expectation">author assumption</span></td><td>Needed before the parent can be classified as a gapped incompressible low-loss fluid.</td></tr>
+          <tr><td>Spherical monopole readout, kinematics, and pair-angular-momentum analysis</td><td><span class="status paper-derivation">paper calculation</span></td><td>Supplied proposition-valued calculations with explicit field, flux, spectrum, and state-assessment outputs.</td></tr>
+          <tr><td>Close-but-nonunit finite overlap</td><td><span class="status imported">reported evidence</span></td><td>Supports variational quality without converting it into exact equality.</td></tr>
+          <tr><td>Accepted parent approximation and lowest bound excitations</td><td><span class="status expectation">author assumption</span></td><td>Defines the parent side of the recursive hierarchy argument.</td></tr>
+          <tr><td>Excitation interaction small relative to parent gap</td><td><span class="status approximation">controlled approximation</span></td><td>Explicitly required by the hierarchy calculation.</td></tr>
+          <tr><td>Observed fractions organized by parent hierarchies</td><td><span class="status imported">observational evidence</span></td><td>Conjoined with the calculated observable relations.</td></tr>
+          <tr><td>Existence of a candidate for a specified interaction</td><td><span class="status open">open obligation</span></td><td>No direct criterion is supplied; finite-size gap scaling is proposed.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="gap-sphere">
+        <div class="section-head"><span class="section-number">02</span><h2>A spectral definition of fluid behavior and a finite spherical geometry remain distinct</h2></div>
+        <h3>Gapped-fluid interpretation</h3>
+        <p class="lead">The opening scope is a two-dimensional electron gas in a perpendicular magnetic field at low temperature in the quantum Hall regime. If the selected parent is a quantum fluid and has no gapless excitations, the paper’s interpretation principle yields incompressibility and suppressed low-energy dissipation.</p>
+
+        <div class="equation" id="eq-gap">
+          quantum fluid state + no gapless excitations
+          → incompressible quantum fluid + suppressed low-energy dissipation.
+          <span class="condition">the gap is an explicit author assumption; the interpretation is an explicit principle</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <h3>Spherical lowest-Landau-level construction</h3>
+        <p>The independent geometry route places finitely many particles on a sphere in a radial monopole field, requires Dirac-quantized total flux, and selects the lowest Landau level. Its readout is attached to the selected sphere, field, electron gas, and flux count rather than floating as an unrelated numerical identity.</p>
+
+        <div class="equation" id="eq-monopole">
+          B = hbar S/(eR²), &nbsp; Phi<sub>0</sub> = 2 pi hbar/e,
+          &nbsp; Phi = 4 pi R² B = (2S) Phi<sub>0</sub>,
+          <br>
+          l = S + n, &nbsp; L² = hbar² l(l + 1),
+          &nbsp; Lambda² = hbar²[n(n + 1) + (2n + 1)S],
+          <br>
+          n = 0: &nbsp; omega<sub>c</sub> = eB/M,
+          &nbsp; E<sub>0</sub> = hbar omega<sub>c</sub>/2,
+          &nbsp; degeneracy = 2S + 1,
+          &nbsp; a<sub>0</sub>² = hbar/(eB).
+          <span class="condition">2S is the stored natural-number flux count; all positive-domain and representation bridges are explicit</span>
+          <span class="eqno">(2a)</span>
+        </div>
+
+        <p>The supplied kinematic calculation retains that formula and separately yields a homogeneous finite-particle state, rotational invariance, Euclidean symmetry in the planar limit, and recovery of the Laughlin droplet.</p>
+
+        <div class="equation" id="eq-sphere">
+          finite sphere + radial monopole field + Dirac-quantized flux + lowest Landau level
+          → homogeneous rotational state
+          → planar Euclidean symmetry and Laughlin-droplet limit.
+          <span class="condition">finite-sphere homogeneity does not itself establish a thermodynamic gap</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Two independent starting theorems</span><span class="status deduction">checked composition</span></div><p>The first classifies a supplied gapped parent fluid. <code>parent_fluid_exhibits_nonvacuous_shared_gapped_incompressible_fluid</code> projects that selected parent setup, assumed gap, incompressibility, and suppressed dissipation as one direct model proposition without converting the assumption into a calculation. The second retains the literal monopole/lowest-Landau formula and separately derives the finite spherical and planar-limit outputs from the geometric setup and kinematic calculation.</p><span class="source-anchor"><code>a_gapped_quantum_fluid_is_incompressible_and_low_energy_lossless</code> · <code>parent_fluid_exhibits_nonvacuous_shared_gapped_incompressible_fluid</code> · <code>spherical_kinematics_retains_monopole_and_lowest_landau_formula</code> · <code>spherical_geometry_route_exposes_monopole_formula</code> · <code>spherical_monopole_geometry_yields_homogeneous_finite_state_and_planar_limit</code> · PRL pp. 605–606</span></div>
+
+        <div class="logic-note"><h3>A monopole label is not a monopole formula</h3><p><code>named_spherical_monopole_outputs_do_not_supply_source_formulas</code> gives a finite readout with a named spherical-monopole output but the wrong radial-field equality. It blocks the formalization from treating terminology as the defining physics.</p></div>
+      </section>
+
+      <section id="parent">
+        <div class="section-head"><span class="section-number">03</span><h2>The parent state is exact for the selected hard-core interaction and only variational in general</h2></div>
+        <p class="lead">For odd exponent m, the parent setup now retains a selected finite relation 2S = m(N − 1), a finite filling N/(2S), and a separate thermodynamic family whose particle number goes to infinity and whose filling tends to 1/m. The pair-angular-momentum calculation then makes the state fermionic, suppresses close-approach pair components, records exact three-particle eigenstate status for the physical interaction, and distinguishes the hard-core and general interactions.</p>
+
+        <div class="equation" id="eq-parent">
+          m odd, 2S = m(N − 1), ν<sub>N</sub> = N/(2S),
+          and ν<sub>N</sub> → 1/m as N → ∞,
+          <br>
+          suppressed close-approach components
+          → exact nondegenerate ground state for the hard-core interaction,
+          <br>
+          but only a good variational state for general short-range repulsion.
+          <span class="condition">finite N/(2S) is not identified with 1/m; the reported finite-system overlap is close to, but not equal to, unity</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>The negative statement is part of the result: the state is not exact for the general physical interaction at all particle numbers. The finite overlap is evidence for approximation quality, not a proof of exact identity.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Parent-state assessment</span><span class="status paper-derivation">formula + calculation + finite evidence</span></div><p><code>parent_state_setup_retains_flux_and_filling_formula</code> first exposes the finite flux relation and thermodynamic filling family. The state theorem then returns fermionic statistics, close-approach suppression, hard-core exactness, general variational quality, close-but-nonunit overlap, and failure of all-particle-number exactness for the general interaction.</p><span class="source-anchor"><code>parent_state_setup_retains_flux_and_filling_formula</code> · <code>parent_state_route_exposes_flux_and_filling_formula</code> · <code>spherical_jastrow_state_is_exact_for_hard_core_but_only_variational_generally</code> · PRL pp. 606–607</span></div>
+
+        <div class="logic-note"><h3>A parent label is not a thermodynamic limit</h3><p><code>named_parent_filling_outputs_do_not_supply_source_formulas</code> keeps a named parent state from supplying either 2S = m(N − 1) or the separate ν → 1/m family without the actual readout.</p></div>
+      </section>
+
+      <section id="excitations">
+        <div class="section-head"><span class="section-number">04</span><h2>Operator algebra and fixed-field counting produce symmetric defects with fractional charge</h2></div>
+        <p class="lead">Hole and particle operators are defined on the parent state. The excitation calculation localizes both on the sphere, makes two holes and two particles separately symmetric, says like operators commute separately, and says particle and hole operators fail to commute with one another. The retained source readout also records that holes and particles change 2S by +1 and −1, while shifting the selected angular momentum by −N hbar/2 and +N hbar/2.</p>
+
+        <p>A separate counting calculation says that adding one electron at fixed field produces m holes, gives the hole degeneracy N + 1, and fixes the charge relations. With e denoting the positive electron-charge magnitude and q<sub>h</sub>, q<sub>p</sub> the encoded charge magnitudes with sign convention, Lean records:</p>
+
+        <div class="equation" id="eq-fixed-field">
+          Δ(2S)<sub>h</sub> = +1, &nbsp; Δ(2S)<sub>p</sub> = −1,
+          &nbsp; ΔL<sub>h</sub> = −N hbar/2, &nbsp; ΔL<sub>p</sub> = +N hbar/2,
+          <br>
+          one electron at fixed field → m holes,
+          &nbsp; degeneracy<sub>h</sub> = N + 1.
+          <span class="condition">operator shifts and fixed-field counting are retained before charge interpretation</span>
+          <span class="eqno">(4a)</span>
+        </div>
+
+        <div class="equation" id="eq-charge">
+          m q<sub>h</sub> = e,
+          &nbsp;&nbsp; q<sub>p</sub> = −q<sub>h</sub>,
+          &nbsp;&nbsp; therefore |q| = e/m.
+          <span class="condition">fixed-field counting and excitation degeneracy are supplied calculation outputs</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Excitation and fractional-charge theorem</span><span class="status paper-derivation">operator + counting calculations</span></div><p><code>fixed_field_charge_calculation_retains_source_formula</code> exposes the shift, hole-count, degeneracy, and charge equations. Like particle and hole defects are symmetric, the mixed operators fail to commute, and the two excitation charges are opposite with parent denominator m.</p><span class="source-anchor"><code>fixed_field_charge_calculation_retains_source_formula</code> · <code>excitations_route_exposes_fixed_field_charge_formula</code> · <code>excitation_operators_yield_bosonic_defects_and_fractional_charge</code> · PRL p. 607</span></div>
+
+        <div class="logic-note"><h3>A fixed-field label is not the charge calculation</h3><p><code>named_fixed_field_charge_outputs_do_not_supply_source_formulas</code> blocks a named fixed-field output from supplying the operator shifts, m-hole count, N + 1 degeneracy, or ±e/m relation.</p></div>
+
+        <p>The fixed-field counting adapter separately exposes <code>fixed_field_counting_exhibits_nonvacuous_shared_fractional_hall_quasihole_charge</code>: the selected parent fluid, localized hole, inhabited charge relation, exact sector, and fractional bounds hold at one model without importing the later hierarchy assumptions.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Spherical fixed-field source explanation</span><span class="status paper-derivation">raw geometry, state, excitation, and counting route</span></div><p>The source-sensitive theorem reconstructs the spherical geometry, parent state, and excitation certificate from their raw calculations before building the common fractional-charge route. It consumes neither a prepackaged established excitation bundle nor the parent-gap and hierarchy conclusions.</p><span class="source-anchor"><code>haldaneFractionalHallChargeDerivationObtains</code> · <code>sphericalFixedFieldParticleExcitationCounting</code> · <code>fixed_field_counting_inputs_make_shared_fractional_charge_route_applicable</code> · <code>fixed_field_counting_inputs_realize_source_structural_fractional_hall_charge_explanation</code> · PRL pp. 606–607</span></div>
+
+        <div class="logic-note"><h3>What fractional charge does not prove</h3><p>A formal countermodel assigns fractional charge while withholding a Hall plateau. Charge is one output of the excitation calculation; it is not by itself the hierarchy, a gap, or a transport plateau.</p></div>
+      </section>
+
+      <section id="hierarchy">
+        <div class="section-head"><span class="section-number">05</span><h2>The recursive hierarchy is conditional on a gapped parent and weak excitation interactions</h2></div>
+        <p class="lead">The parent-side premise accepts the parent-state approximation, treats it as a quantum fluid with a gap, and identifies bound particle–hole pairs as its lowest excitations. A field shift then produces an imbalance and a lowest pure-particle or pure-hole manifold separated from higher states by a gap.</p>
+
+        <p>The recursion adds two premises. First, excitation interactions are small compared with the parent gap—a controlled approximation. Second, the child exponent p is even because like excitations are symmetric. The supplied hierarchy calculation then identifies a child condition and makes the excitation-fluid problem analogous to the parent problem.</p>
+
+        <div class="equation" id="eq-hierarchy">
+          gapped accepted parent + isolated pure excitation manifold
+          + weak excitation interactions + even bosonic exponent p
+          → child hierarchy condition,
+          <br>
+          child existence → parent required,
+          <br>
+          child existence + sufficient child gap → hierarchy may be iterated.
+          <span class="condition">existence and a sufficient child gap occur as antecedents, not derived facts</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Conditional hierarchy theorem</span><span class="status approximation">author assumptions + controlled approximation + calculation</span></div><p>The theorem establishes the child condition, parent–child analogy, parent dependence if a child exists, and iterability only if the existing child also has a sufficient gap.</p><span class="source-anchor"><code>gapped_parent_and_weak_excitation_interactions_open_the_hierarchy_route</code> · PRL p. 607</span></div>
+      </section>
+
+      <section id="observables">
+        <div class="section-head"><span class="section-number">06</span><h2>The hierarchy organizes observables while leaving state existence interaction dependent</h2></div>
+        <p class="lead">Given the child hierarchy condition, the observable calculation returns a continued-fraction filling, an odd denominator, identifies p as the denominator, fixes the child-regime hole charge, and relates that charge to the Hall resistance. The checked theorem retains the continued-fraction, odd-denominator, charge, and Hall-relation outputs and conjoins the reported organization of observed anomalies by the parent hierarchies.</p>
+
+        <div class="equation" id="eq-observables">
+          child hierarchy condition → continued-fraction filling with odd denominator,
+          <br>
+          p q<sub>h,child</sub> = e,
+          &nbsp;&nbsp; plus the encoded charge–Hall-resistance relation.
+          <span class="condition">the Lean vocabulary names the Hall relation but does not expand it into an additional numerical formula</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>The independent scope assessment then states three things together: no direct criterion is available for deciding whether the child state exists under the physical interaction; finite-size gap scaling is proposed; and finite-sphere symmetry is insufficient because a Wigner lattice can remain gapless despite that symmetry.</p>
+
+        <div class="equation" id="eq-scope">
+          hierarchy constructible ≠ child fluid established for a chosen interaction,
+          <br>
+          finite spherical homogeneity ≠ thermodynamic spectral gap.
+          <span class="condition">open interaction-dependent existence problem; finite-size gap scaling is the proposed program</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Observable result and scope theorem</span><span class="status open">calculated relations + explicit open boundary</span></div><p>The observable theorem is the source map’s main conclusion. The separate scope theorem preserves the missing existence criterion and proposed numerical test instead of treating candidate construction as physical realization.</p><span class="source-anchor"><code>hierarchy_condition_yields_odd_denominator_filling_charge_and_hall_relation</code> · <code>hierarchy_construction_retains_the_open_interaction_dependent_existence_problem</code></span></div>
+      </section>
+
+      <section id="shared">
+        <div class="section-head"><span class="section-number">07</span><h2>The parent gap and selected hole realize three shared semantic patterns</h2></div>
+        <p class="lead">The primary file supplies three adapters. The parent state realizes a shared gapped-incompressible-fluid model. The selected admissible hole realizes a generic functional charge assignment. With parent filling 1/m, positive reference charge, localization, and fixed-field counting, the same hole realizes the more specific fractional-Hall-quasihole charge model.</p>
+
+        <table><caption class="table-caption">Shared realizations and their exact extra inputs</caption><thead><tr><th>Shared pattern</th><th>Paper-local realization</th><th>Additional boundary</th></tr></thead><tbody>
+          <tr><td>Gapped incompressible fluid</td><td>Parent fluid + assumed gap + interpretation principle</td><td>Gap establishment is an input, not inferred from spherical homogeneity.</td></tr>
+          <tr><td>Functional charge assignment</td><td>Admissible selected hole + paper’s charge function</td><td>Directly establishes functional realization, occupancy, and a unique charge; the same admissibility bounds grounding.</td></tr>
+          <tr><td>Fractional Hall quasihole charge</td><td>Localized hole at filling 1/m + fixed-field counting</td><td>Requires a proper filling fraction and positive reference charge.</td></tr>
+        </tbody></table>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Assumed-gap source explanation</span><span class="status paper-derivation">parent-gap assumption + no-gapless-mode interpretation</span></div><p>The source-sensitive theorem keeps Haldane's two source steps distinct: p. 605 interprets a fluid without gapless excitations, while p. 607 explicitly assumes the parent excitation gap. It runs the common route from those inputs without turning the assumption into a calculation or consuming the later hierarchy construction.</p><span class="source-anchor"><code>haldaneGappedFluidDerivationObtains</code> · <code>parent_fluid_realizes_structural_gapped_fluid_explanation</code> · <code>assumed_parent_gap_realizes_source_structural_gapped_fluid_explanation</code> · PRL pp. 605, 607</span></div>
+
+        <div class="equation" id="eq-shared">
+          exact selected model + route-specific physical inputs + explicit interpretation
+          → grounded shared result → every shared claim transfers to theory and world.
+          <span class="condition">generic charge assignment and fractional Hall charge are certified separately</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Shared grounding and transfer</span><span class="status deduction">checked semantic realization</span></div><p>Each shared result retains the paper-selected model, proves theory/model grounding, and transfers every declared claim to both the encoded theory and physical carrier. The gapped-fluid route also exposes its direct nonvacuous proposition before grounding is combined.</p><span class="source-anchor"><code>parent_fluid_exhibits_nonvacuous_shared_gapped_incompressible_fluid</code> · <code>parent_fluid_establishes_theory_model_grounded_shared_result</code> · <code>grounded_parent_gapped_fluid_transfers_every_shared_claim</code> · <code>admissible_hole_establishes_theory_model_grounded_charge_assignment</code> · <code>grounded_hole_charge_assignment_transfers_every_shared_claim</code> · <code>fixed_field_counting_establishes_grounded_shared_fractional_charge</code> · <code>grounded_haldane_fractional_charge_transfers_every_shared_claim</code></span></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-gap" data-concept-definition><h3>Gapped incompressible fluid</h3><p>A quantum fluid with no gapless excitations, interpreted as incompressible with suppressed low-energy dissipation.</p><span class="source-anchor"><code>GapInterpretationPrinciple</code></span></article>
+          <article class="concept-entry" id="concept-sphere" data-concept-definition><h3>Spherical monopole geometry</h3><p>A finite sphere with radial Dirac-quantized flux selecting the lowest Landau level and preserving rotational homogeneity.</p><span class="source-anchor"><code>SphericalGeometrySetup</code></span></article>
+          <article class="concept-entry" id="concept-parent" data-concept-definition><h3>Parent Jastrow state</h3><p>An odd-exponent fermionic state exact for the hard-core interaction and variational for the general physical interaction.</p><span class="source-anchor"><code>ParentStateCalculation</code></span></article>
+          <article class="concept-entry" id="concept-excitations" data-concept-definition><h3>Particle and hole defects</h3><p>Localized symmetric like excitations generated by separate operators whose mixed order fails to commute.</p><span class="source-anchor"><code>ExcitationCalculation</code></span></article>
+          <article class="concept-entry" id="concept-charge" data-concept-definition><h3>Fractional hole charge</h3><p>The fixed-field counting result m q = e, with the particle carrying the opposite charge.</p><span class="source-anchor"><code>FractionalChargeCalculation</code></span></article>
+          <article class="concept-entry" id="concept-manifold" data-concept-definition><h3>Pure excitation manifold</h3><p>A field-shifted pure-particle or pure-hole low-energy sector separated from higher states by a gap.</p><span class="source-anchor"><code>ExcitationManifoldCalculation</code></span></article>
+          <article class="concept-entry" id="concept-hierarchy" data-concept-definition><h3>Conditional hierarchy</h3><p>A recursive child construction requiring a gapped parent, weak excitation interactions, an even exponent, child existence, and a sufficient child gap where iteration is claimed.</p><span class="source-anchor"><code>HierarchyConstructionCalculation</code></span></article>
+          <article class="concept-entry" id="concept-observables" data-concept-definition><h3>Hierarchy observables</h3><p>Continued-fraction filling, odd denominator, denominator-controlled charge, and an encoded Hall-resistance relation.</p><span class="source-anchor"><code>HierarchyObservableCalculation</code></span></article>
+          <article class="concept-entry" id="concept-existence" data-concept-definition><h3>Interaction-dependent existence</h3><p>The unresolved question whether a candidate hierarchy state actually exists for a specified physical interaction.</p><span class="source-anchor"><code>ExistenceScopeAssessment</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Shared semantic grounding</h3><p>Explicit theory/world interpretations for the gapped fluid and two charge models.</p><span class="source-anchor"><code>fractionalHallQuasiholeChargeModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, countermodels, and formal provenance</h2></div>
+        <p>The source map declares seven routes and twenty-nine claims. Coverage interprets every atom, supplies a semantic realization for every route with its transitive certificates, reconstructs all eight nonempty result rules through checked <code>ClaimsHold</code> maps, and proves the route coverage exhaustive.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependency</th><th>Declared output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Gapped fluid</td><td>—</td><td>Established incompressible low-loss parent fluid</td><td><span class="status expectation">gap assumption + interpretation principle</span></td></tr>
+          <tr><td>Spherical geometry</td><td>—</td><td>Homogeneous rotational state and planar limit</td><td><span class="status paper-derivation">spherical calculation</span></td></tr>
+          <tr><td>Parent state</td><td>Spherical geometry</td><td>Hard-core exactness and general variational status</td><td><span class="status imported">calculation + finite-overlap evidence</span></td></tr>
+          <tr><td>Excitations and charge</td><td>Parent state</td><td>Symmetric defects, fractional charge, shared hole assignment</td><td><span class="status paper-derivation">operator + counting calculation</span></td></tr>
+          <tr><td>Hierarchy construction</td><td>Gapped fluid; excitations and charge</td><td>Conditional child hierarchy</td><td><span class="status approximation">author setup + controlled approximation</span></td></tr>
+          <tr><td>Hierarchy observables</td><td>Hierarchy construction</td><td>Odd-denominator filling, charge, Hall relation, anomalies</td><td><span class="status imported">calculation + observational evidence</span></td></tr>
+          <tr><td>Existence scope</td><td>—</td><td>Open interaction-dependent existence problem</td><td><span class="status open">open obligation</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Gapped fluid · <code>gapped_fluid_route_is_semantically_realized</code></summary><div>Certifies the Hall-regime scope, parent-fluid premise, author-assumed gap, interpretation principle, and shared gapped-fluid result.</div></details>
+        <details><summary>Spherical geometry · <code>spherical_geometry_route_is_semantically_realized</code></summary><div>Independently certifies the monopole-sphere setup, kinematics, homogeneity, rotational invariance, and planar limit.</div></details>
+        <details><summary>Parent state · <code>parent_state_route_is_semantically_realized</code></summary><div>Reconstructs the spherical result and local parent inputs from checked premises, then preserves exact hard-core versus variational general status.</div></details>
+        <details><summary>Excitations and charge · <code>excitations_and_charge_route_is_semantically_realized</code></summary><div>Reconstructs the parent result and local excitation inputs, then separately reconstructs the excitation result and bundled fixed-field inputs before certifying the shared quasihole output.</div></details>
+        <details><summary>Hierarchy construction · <code>hierarchy_construction_route_is_semantically_realized</code></summary><div>Reconstructs both gapped-fluid and excitation results plus all local hierarchy contracts, preserving the weak-interaction approximation and conditional child clauses.</div></details>
+        <details><summary>Hierarchy observables · <code>hierarchy_observables_route_is_semantically_realized</code></summary><div>Reconstructs the hierarchy result, observable calculation, and anomaly evidence before certifying the observable conjunction.</div></details>
+        <details><summary>Existence scope · <code>existence_scope_route_is_semantically_realized</code></summary><div>Independently certifies the missing direct criterion, proposed finite-size program, and Wigner-lattice warning.</div></details>
+
+        <h3>Six formal non-implications</h3>
+        <p>The finite witnesses satisfy the spherical-monopole, parent-filling finite-family, and fixed-field formula domains before refuting their displayed source equations; they also retain the parent-fluid count, hierarchy filling residual, and child interaction gap; finite particle count, total angular momentum, and separate finite-size and thermodynamic gaps; and the fractional e/Q charge relation with an independent Hall-response deviation. Construction, homogeneity, and fractional charge therefore cannot acquire stronger meanings merely from their labels.</p>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>A setup is merely named spherical-monopole output</td><td>Haldane's radial-field, flux, and lowest-Landau formulas</td><td><code>named_spherical_monopole_outputs_do_not_supply_source_formulas</code></td></tr>
+          <tr><td>A setup is merely named parent-filling output</td><td>The finite 2S relation or thermodynamic ν → 1/m family</td><td><code>named_parent_filling_outputs_do_not_supply_source_formulas</code></td></tr>
+          <tr><td>A setup is merely named fixed-field charge output</td><td>Operator shifts, m-hole count, degeneracy, or fractional-charge equations</td><td><code>named_fixed_field_charge_outputs_do_not_supply_source_formulas</code></td></tr>
+          <tr><td>A hierarchy is constructible</td><td>The child fluid exists for the interaction</td><td><code>a_hierarchy_construction_does_not_establish_state_existence</code></td></tr>
+          <tr><td>A finite sphere has a homogeneous state</td><td>The thermodynamic fluid has a gap</td><td><code>finite_sphere_homogeneity_does_not_establish_a_thermodynamic_gap</code></td></tr>
+          <tr><td>An excitation has fractional charge</td><td>A Hall plateau is established</td><td><code>fractional_charge_alone_does_not_establish_a_hall_plateau</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify graph structure. <code>routes_have_exact_predecessor_graph</code> fixes the seven-route dependency graph, <code>downstream_setups_are_local_to_their_routes</code> keeps local setups from claiming upstream results, <code>source_contracts_are_independent_hypotheses</code> prevents implication-valued calculations from masquerading as consequences, and <code>early_result_steps_apply_selected_inputs_and_contracts</code> plus <code>late_result_steps_apply_selected_inputs_and_contracts</code> check where those contracts are applied. <code>dependent_routes_consume_certified_predecessor_outputs</code> checks the remaining inherited-output chain. Coverage now applies all eleven nonempty rules through checked <code>ClaimsHold</code> maps instead of extracting endpoints from route certificates. <code>every_source_claim_has_semantics</code> covers all thirty-two claims, and <code>route_semantic_realization_is_exhaustive</code> covers all seven routes. Dedicated status theorems preserve the parent-gap assumption, controlled weak-interaction approximation, and open existence problem.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>F. D. M. Haldane, <em>Fractional Quantization of the Hall Effect: A Hierarchy of Incompressible Quantum Fluid States</em>, Physical Review Letters 51 (1983), 605–608.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (81)</h3>
+            <p class="identifier-run"><code>original_six_flux_monopole_realizes_radial_field_and_seven_landau_states</code><span aria-hidden="true"> · </span><code>named_spherical_monopole_outputs_do_not_supply_source_formulas</code><span aria-hidden="true"> · </span><code>original_finite_sphere_filling_differs_from_its_one_third_limit</code><span aria-hidden="true"> · </span><code>named_parent_filling_outputs_do_not_supply_source_formulas</code><span aria-hidden="true"> · </span><code>original_fixed_field_electron_creates_three_fractionally_charged_holes</code><span aria-hidden="true"> · </span><code>named_fixed_field_charge_outputs_do_not_supply_source_formulas</code><span aria-hidden="true"> · </span><code>original_one_third_parent_has_distinct_two_sevenths_and_two_fifths_children</code><span aria-hidden="true"> · </span><code>hole_charge_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>a_gapped_quantum_fluid_is_incompressible_and_low_energy_lossless</code><span aria-hidden="true"> · </span><code>gapped_fluid_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>parent_fluid_data_realize_shared_gapped_fluid_setup</code><span aria-hidden="true"> · </span><code>parent_gap_assumption_realizes_shared_gap_establishment</code><span aria-hidden="true"> · </span><code>paper_gap_principle_realizes_shared_interpretation</code><span aria-hidden="true"> · </span><code>parent_fluid_inputs_make_shared_gapped_fluid_route_applicable</code><span aria-hidden="true"> · </span><code>parent_fluid_realizes_shared_gapped_incompressible_fluid</code><span aria-hidden="true"> · </span><code>parent_fluid_exhibits_nonvacuous_shared_gapped_incompressible_fluid</code><span aria-hidden="true"> · </span><code>parent_fluid_realizes_structural_gapped_fluid_explanation</code><span aria-hidden="true"> · </span><code>assumed_parent_gap_realizes_source_structural_gapped_fluid_explanation</code><span aria-hidden="true"> · </span><code>parent_fluid_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>parent_fluid_establishes_theory_model_grounded_shared_result</code><span aria-hidden="true"> · </span><code>grounded_parent_gapped_fluid_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>spherical_monopole_geometry_yields_homogeneous_finite_state_and_planar_limit</code><span aria-hidden="true"> · </span><code>spherical_kinematics_retains_monopole_and_lowest_landau_formula</code><span aria-hidden="true"> · </span><code>parent_state_setup_retains_flux_and_filling_formula</code><span aria-hidden="true"> · </span><code>spherical_jastrow_state_is_exact_for_hard_core_but_only_variational_generally</code><span aria-hidden="true"> · </span><code>excitation_operators_yield_bosonic_defects_and_fractional_charge</code><span aria-hidden="true"> · </span><code>fixed_field_charge_calculation_retains_source_formula</code><span aria-hidden="true"> · </span><code>excitation_charge_context_is_realized_by_charge_magnitude</code><span aria-hidden="true"> · </span><code>excitation_charge_context_is_functionally_realized</code><span aria-hidden="true"> · </span><code>admissible_hole_makes_shared_charge_route_applicable</code><span aria-hidden="true"> · </span><code>admissible_hole_establishes_shared_charge_assignment</code><span aria-hidden="true"> · </span><code>admissible_hole_exhibits_nonvacuous_shared_charge_assignment</code><span aria-hidden="true"> · </span><code>established_hole_charge_assignment_realizes_every_shared_claim</code><span aria-hidden="true"> · </span><code>hole_charge_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>admissible_hole_establishes_theory_model_grounded_charge_assignment</code><span aria-hidden="true"> · </span><code>grounded_hole_charge_assignment_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>admissible_hole_has_well_defined_shared_charge</code><span aria-hidden="true"> · </span><code>fractional_hall_quasihole_charge_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>selected_haldane_hole_realizes_shared_hall_quasihole_setup</code><span aria-hidden="true"> · </span><code>fixed_field_counting_inputs_make_shared_fractional_charge_route_applicable</code><span aria-hidden="true"> · </span><code>fixed_field_counting_realizes_shared_fractional_hall_quasihole_charge</code><span aria-hidden="true"> · </span><code>fixed_field_counting_exhibits_nonvacuous_shared_fractional_hall_quasihole_charge</code><span aria-hidden="true"> · </span><code>fixed_field_counting_realizes_structural_fractional_hall_charge_explanation</code><span aria-hidden="true"> · </span><code>fixed_field_counting_inputs_realize_source_structural_fractional_hall_charge_explanation</code><span aria-hidden="true"> · </span><code>haldane_inputs_realize_selected_fractional_hall_quasihole_setup</code><span aria-hidden="true"> · </span><code>haldane_fractional_charge_model_inputs_establish_grounding</code><span aria-hidden="true"> · </span><code>fixed_field_counting_establishes_grounded_shared_fractional_charge</code><span aria-hidden="true"> · </span><code>grounded_haldane_fractional_charge_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>gapped_parent_and_weak_excitation_interactions_open_the_hierarchy_route</code><span aria-hidden="true"> · </span><code>hierarchy_condition_yields_odd_denominator_filling_charge_and_hall_relation</code><span aria-hidden="true"> · </span><code>hierarchy_observable_route_retains_original_continued_fraction_branches</code><span aria-hidden="true"> · </span><code>hierarchy_construction_retains_the_open_interaction_dependent_existence_problem</code><span aria-hidden="true"> · </span><code>a_hierarchy_construction_does_not_establish_state_existence</code><span aria-hidden="true"> · </span><code>finite_sphere_homogeneity_does_not_establish_a_thermodynamic_gap</code><span aria-hidden="true"> · </span><code>fractional_charge_alone_does_not_establish_a_hall_plateau</code><span aria-hidden="true"> · </span><code>positive_sphere_radius_does_not_fix_the_radial_monopole_field</code><span aria-hidden="true"> · </span><code>the_radial_monopole_field_does_not_fix_the_dirac_total_flux</code><span aria-hidden="true"> · </span><code>dirac_flux_count_does_not_fix_the_lowest_landau_degeneracy</code><span aria-hidden="true"> · </span><code>lowest_landau_degeneracy_does_not_fix_the_magnetic_length</code><span aria-hidden="true"> · </span><code>lowest_landau_energy_does_not_fix_the_cyclotron_frequency</code><span aria-hidden="true"> · </span><code>an_odd_parent_exponent_does_not_fix_the_finite_sphere_flux</code><span aria-hidden="true"> · </span><code>finite_parent_flux_does_not_fix_the_finite_sphere_filling</code><span aria-hidden="true"> · </span><code>finite_parent_flux_does_not_fix_the_thermodynamic_parent_filling</code><span aria-hidden="true"> · </span><code>finite_sphere_filling_does_not_equal_the_thermodynamic_parent_limit</code><span aria-hidden="true"> · </span><code>the_hole_flux_shift_does_not_fix_the_opposite_particle_flux_shift</code><span aria-hidden="true"> · </span><code>excitation_flux_shifts_do_not_fix_opposite_angular_momentum_shifts</code><span aria-hidden="true"> · </span><code>fixed_field_hole_count_does_not_fix_the_one_hole_degeneracy</code><span aria-hidden="true"> · </span><code>fractional_hole_charge_does_not_fix_the_opposite_particle_charge</code><span aria-hidden="true"> · </span><code>an_odd_hierarchy_parent_does_not_force_an_even_bosonic_child</code><span aria-hidden="true"> · </span><code>an_even_bosonic_child_does_not_fix_the_positive_hierarchy_filling</code><span aria-hidden="true"> · </span><code>the_two_sevenths_branch_does_not_determine_the_two_fifths_branch</code><span aria-hidden="true"> · </span><code>positive_child_finite_filling_does_not_equal_two_sevenths</code><span aria-hidden="true"> · </span><code>negative_child_finite_filling_does_not_equal_two_fifths</code><span aria-hidden="true"> · </span><code>an_odd_hierarchy_denominator_does_not_fix_fractional_charge</code><span aria-hidden="true"> · </span><code>positive_hierarchy_charge_does_not_fix_its_hall_resistance</code><span aria-hidden="true"> · </span><code>positive_hierarchy_charge_does_not_fix_negative_branch_charge</code><span aria-hidden="true"> · </span><code>positive_hierarchy_flux_does_not_fix_negative_branch_flux</code><span aria-hidden="true"> · </span><code>positive_hall_resistance_does_not_fix_negative_branch_resistance</code><span aria-hidden="true"> · </span><code>a_positive_parent_gap_does_not_supply_a_positive_child_gap</code><span aria-hidden="true"> · </span><code>weak_excitation_interactions_do_not_supply_a_positive_child_gap</code><span aria-hidden="true"> · </span><code>complete_printed_hierarchy_data_do_not_supply_a_positive_child_gap</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (13)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>gapped_fluid_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>spherical_geometry_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>spherical_geometry_route_exposes_monopole_formula</code><span aria-hidden="true"> · </span><code>parent_state_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>parent_state_route_exposes_flux_and_filling_formula</code><span aria-hidden="true"> · </span><code>excitations_and_charge_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>excitations_route_exposes_fixed_field_charge_formula</code><span aria-hidden="true"> · </span><code>hierarchy_construction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>hierarchy_observables_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>existence_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (13)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>downstream_setups_are_local_to_their_routes</code><span aria-hidden="true"> · </span><code>source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>early_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>late_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>shared_charge_retains_explicit_counting_inputs</code><span aria-hidden="true"> · </span><code>parent_gap_retains_author_assumption_status</code><span aria-hidden="true"> · </span><code>weak_excitation_interaction_retains_controlled_approximation_status</code><span aria-hidden="true"> · </span><code>existence_question_retains_open_problem_status</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (32)</h3>
+            <p class="identifier-run"><code>openingScope</code><span aria-hidden="true"> · </span><code>parentFluidState</code><span aria-hidden="true"> · </span><code>parentExcitationGap</code><span aria-hidden="true"> · </span><code>gapInterpretationPrinciple</code><span aria-hidden="true"> · </span><code>establishedGappedFluid</code><span aria-hidden="true"> · </span><code>sphericalGeometrySetup</code><span aria-hidden="true"> · </span><code>sphericalKinematicsCalculation</code><span aria-hidden="true"> · </span><code>sphericalMonopoleFormula</code><span aria-hidden="true"> · </span><code>homogeneousRotationalStateAndPlanarLimit</code><span aria-hidden="true"> · </span><code>parentStateSetup</code><span aria-hidden="true"> · </span><code>parentFluxFillingFormula</code><span aria-hidden="true"> · </span><code>parentStateCalculation</code><span aria-hidden="true"> · </span><code>finiteOverlapEvidence</code><span aria-hidden="true"> · </span><code>hardCoreExactGeneralVariationalState</code><span aria-hidden="true"> · </span><code>excitationSetup</code><span aria-hidden="true"> · </span><code>excitationCalculation</code><span aria-hidden="true"> · </span><code>fractionalChargeCalculation</code><span aria-hidden="true"> · </span><code>fixedFieldChargeFormula</code><span aria-hidden="true"> · </span><code>bosonicDefectsAndFractionalCharge</code><span aria-hidden="true"> · </span><code>sharedFractionalHallChargeInputs</code><span aria-hidden="true"> · </span><code>sharedHoleChargeAssignment</code><span aria-hidden="true"> · </span><code>hierarchyParentSetup</code><span aria-hidden="true"> · </span><code>excitationManifoldCalculation</code><span aria-hidden="true"> · </span><code>weakExcitationInteraction</code><span aria-hidden="true"> · </span><code>evenHierarchyExponent</code><span aria-hidden="true"> · </span><code>hierarchyConstructionCalculation</code><span aria-hidden="true"> · </span><code>conditionalHierarchyConstruction</code><span aria-hidden="true"> · </span><code>hierarchyObservableCalculation</code><span aria-hidden="true"> · </span><code>observedAnomalies</code><span aria-hidden="true"> · </span><code>oddDenominatorChargeAndHallRelation</code><span aria-hidden="true"> · </span><code>existenceScopeAssessment</code><span aria-hidden="true"> · </span><code>openExistenceProblem</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (32)</h3>
+            <p class="identifier-run"><code>scope</code><span aria-hidden="true"> · </span><code>fluid</code><span aria-hidden="true"> · </span><code>gap</code><span aria-hidden="true"> · </span><code>gapPrinciple</code><span aria-hidden="true"> · </span><code>gappedFluid</code><span aria-hidden="true"> · </span><code>sphereSetup</code><span aria-hidden="true"> · </span><code>sphereCalculation</code><span aria-hidden="true"> · </span><code>sphereFormula</code><span aria-hidden="true"> · </span><code>sphereConclusion</code><span aria-hidden="true"> · </span><code>parentSetup</code><span aria-hidden="true"> · </span><code>parentFormula</code><span aria-hidden="true"> · </span><code>parentCalculation</code><span aria-hidden="true"> · </span><code>finiteEvidence</code><span aria-hidden="true"> · </span><code>parentConclusion</code><span aria-hidden="true"> · </span><code>excitationSetup</code><span aria-hidden="true"> · </span><code>excitationCalculation</code><span aria-hidden="true"> · </span><code>chargeCalculation</code><span aria-hidden="true"> · </span><code>chargeFormula</code><span aria-hidden="true"> · </span><code>excitationConclusion</code><span aria-hidden="true"> · </span><code>sharedChargeInputs</code><span aria-hidden="true"> · </span><code>sharedCharge</code><span aria-hidden="true"> · </span><code>hierarchyParent</code><span aria-hidden="true"> · </span><code>manifoldCalculation</code><span aria-hidden="true"> · </span><code>weakInteraction</code><span aria-hidden="true"> · </span><code>evenExponent</code><span aria-hidden="true"> · </span><code>hierarchyCalculation</code><span aria-hidden="true"> · </span><code>hierarchyConclusion</code><span aria-hidden="true"> · </span><code>observableCalculation</code><span aria-hidden="true"> · </span><code>anomalies</code><span aria-hidden="true"> · </span><code>observableConclusion</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>scopeConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (32)</h3>
+            <p class="identifier-run"><code>stateOpeningScope</code><span aria-hidden="true"> · </span><code>stateParentFluid</code><span aria-hidden="true"> · </span><code>assumeParentGap</code><span aria-hidden="true"> · </span><code>stateGapPrinciple</code><span aria-hidden="true"> · </span><code>deriveGappedFluid</code><span aria-hidden="true"> · </span><code>stateSphereSetup</code><span aria-hidden="true"> · </span><code>supplySphereCalculation</code><span aria-hidden="true"> · </span><code>retainSphereFormula</code><span aria-hidden="true"> · </span><code>deriveSphereConclusion</code><span aria-hidden="true"> · </span><code>stateParentSetup</code><span aria-hidden="true"> · </span><code>retainParentFormula</code><span aria-hidden="true"> · </span><code>supplyParentCalculation</code><span aria-hidden="true"> · </span><code>stateFiniteEvidence</code><span aria-hidden="true"> · </span><code>deriveParentConclusion</code><span aria-hidden="true"> · </span><code>stateExcitationSetup</code><span aria-hidden="true"> · </span><code>supplyExcitationCalculation</code><span aria-hidden="true"> · </span><code>supplyChargeCalculation</code><span aria-hidden="true"> · </span><code>retainChargeFormula</code><span aria-hidden="true"> · </span><code>deriveExcitationConclusion</code><span aria-hidden="true"> · </span><code>supplySharedChargeInputs</code><span aria-hidden="true"> · </span><code>establishSharedCharge</code><span aria-hidden="true"> · </span><code>stateHierarchyParent</code><span aria-hidden="true"> · </span><code>supplyManifoldCalculation</code><span aria-hidden="true"> · </span><code>assumeWeakExcitationInteraction</code><span aria-hidden="true"> · </span><code>supplyEvenExponentCalculation</code><span aria-hidden="true"> · </span><code>supplyHierarchyCalculation</code><span aria-hidden="true"> · </span><code>deriveHierarchyConclusion</code><span aria-hidden="true"> · </span><code>supplyObservableCalculation</code><span aria-hidden="true"> · </span><code>stateObservedAnomalies</code><span aria-hidden="true"> · </span><code>deriveObservableConclusion</code><span aria-hidden="true"> · </span><code>stateExistenceScope</code><span aria-hidden="true"> · </span><code>retainOpenExistenceProblem</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (7)</h3>
+            <p class="identifier-run"><code>gappedFluid</code><span aria-hidden="true"> · </span><code>sphericalGeometry</code><span aria-hidden="true"> · </span><code>parentState</code><span aria-hidden="true"> · </span><code>excitationsAndCharge</code><span aria-hidden="true"> · </span><code>hierarchyConstruction</code><span aria-hidden="true"> · </span><code>hierarchyObservables</code><span aria-hidden="true"> · </span><code>existenceScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (7)</h3>
+            <p class="identifier-run"><code>spectralDefinitionOfIncompressibleFluid</code><span aria-hidden="true"> · </span><code>sphericalLowestLandauConstruction</code><span aria-hidden="true"> · </span><code>pairAngularMomentumStateAssessment</code><span aria-hidden="true"> · </span><code>excitationOperatorAndCounting</code><span aria-hidden="true"> · </span><code>conditionalBosonicHierarchy</code><span aria-hidden="true"> · </span><code>continuedFractionChargeAndResistance</code><span aria-hidden="true"> · </span><code>unresolvedInteractionDependentExistence</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="gappedFluid">
+        <h3 data-route-field="identifier"><code>gappedFluid</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>spectralDefinitionOfIncompressibleFluid</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateOpeningScope</code>, <code>stateParentFluid</code>, <code>assumeParentGap</code>, <code>stateGapPrinciple</code>, <code>deriveGappedFluid</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>gappedFluid</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="sphericalGeometry">
+        <h3 data-route-field="identifier"><code>sphericalGeometry</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>sphericalLowestLandauConstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSphereSetup</code>, <code>supplySphereCalculation</code>, <code>retainSphereFormula</code>, <code>deriveSphereConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>sphereFormula</code>, <code>sphereConclusion</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="parentState">
+        <h3 data-route-field="identifier"><code>parentState</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>pairAngularMomentumStateAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>sphericalGeometry</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateParentSetup</code>, <code>retainParentFormula</code>, <code>supplyParentCalculation</code>, <code>stateFiniteEvidence</code>, <code>deriveParentConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>parentFormula</code>, <code>parentConclusion</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="excitationsAndCharge">
+        <h3 data-route-field="identifier"><code>excitationsAndCharge</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>excitationOperatorAndCounting</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>parentState</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateExcitationSetup</code>, <code>supplyExcitationCalculation</code>, <code>supplyChargeCalculation</code>, <code>retainChargeFormula</code>, <code>deriveExcitationConclusion</code>, <code>supplySharedChargeInputs</code>, <code>establishSharedCharge</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>chargeFormula</code>, <code>excitationConclusion</code>, <code>sharedCharge</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="hierarchyConstruction">
+        <h3 data-route-field="identifier"><code>hierarchyConstruction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conditionalBosonicHierarchy</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>gappedFluid</code>, <code>excitationsAndCharge</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateHierarchyParent</code>, <code>supplyManifoldCalculation</code>, <code>assumeWeakExcitationInteraction</code>, <code>supplyEvenExponentCalculation</code>, <code>supplyHierarchyCalculation</code>, <code>deriveHierarchyConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>hierarchyConclusion</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="hierarchyObservables">
+        <h3 data-route-field="identifier"><code>hierarchyObservables</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>continuedFractionChargeAndResistance</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>hierarchyConstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyObservableCalculation</code>, <code>stateObservedAnomalies</code>, <code>deriveObservableConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>observableConclusion</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="existenceScope">
+        <h3 data-route-field="identifier"><code>existenceScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>unresolvedInteractionDependentExistence</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateExistenceScope</code>, <code>retainOpenExistenceProblem</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopeConclusion</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving seven routes, thirty-two claims, the literal spherical-monopole, parent-filling, fixed-field charge, and two-branch hierarchy formulas, the exact/variational distinction, the assumed parent gap, the controlled weak-interaction approximation, all conditional child clauses, three shared semantic adapters, 32 physically inhabited boundaries, four route-composition guards, and the unresolved interaction-dependent existence problem.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Haldane1983.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Haldane1983/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Haldane1983/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-gap","label":"Fluid: spectral gap","terms":["gapped incompressible fluid","no gapless excitations","suppressed low-energy dissipation"]},
+      {"target":"concept-sphere","label":"Geometry: monopole sphere","terms":["spherical monopole geometry","radial monopole field","Dirac-quantized flux","lowest Landau level"]},
+      {"target":"concept-parent","label":"State: parent Jastrow fluid","terms":["parent Jastrow state","spherical Jastrow state","hard-core interaction","variational state","finite-system overlap"]},
+      {"target":"concept-excitations","label":"Defects: particle and hole","terms":["particle and hole defects","particle and hole operators","symmetric like excitations"]},
+      {"target":"concept-charge","label":"Charge: fractional hole","terms":["fractional hole charge","fixed-field counting","opposite fractional charges"]},
+      {"target":"concept-manifold","label":"Spectrum: pure manifold","terms":["pure excitation manifold","pure-particle or pure-hole manifold"]},
+      {"target":"concept-hierarchy","label":"Construction: hierarchy","terms":["conditional hierarchy","hierarchy route","child hierarchy condition","weak excitation interactions"]},
+      {"target":"concept-observables","label":"Result: hierarchy observables","terms":["hierarchy observables","continued-fraction filling","odd denominator","charge–Hall-resistance relation"]},
+      {"target":"concept-existence","label":"Open problem: existence","terms":["interaction-dependent existence","existence problem","direct criterion","finite-size gap scaling"]},
+      {"target":"concept-grounding","label":"Semantics: grounded models","terms":["shared semantic grounding","generic charge assignment","fractional-Hall-quasihole"]},
+      {"target":"eq-gap","label":"Equation 1: gapped-fluid interpretation","terms":["incompressible quantum fluid","spectral gap"]},
+      {"target":"eq-monopole","label":"Equation 2a: spherical monopole formulas","terms":["B = hbar S/(eR²)","Dirac-quantized flux","lowest Landau level","2S + 1 degeneracy"]},
+      {"target":"eq-sphere","label":"Equation 2: spherical construction","terms":["homogeneous rotational state","planar Euclidean symmetry"]},
+      {"target":"eq-parent","label":"Equation 3: parent-state status","terms":["2S = m(N − 1)","ν → 1/m","close to, but not equal to, unity"]},
+      {"target":"eq-fixed-field","label":"Equation 4a: fixed-field counting","terms":["operator shifts","m holes","N + 1 degeneracy"]},
+      {"target":"eq-charge","label":"Equation 4: fractional charge","terms":["m q","|q| = e/m"]},
+      {"target":"eq-hierarchy","label":"Equation 5: conditional recursion","terms":["child existence","sufficient child gap","even bosonic exponent"]},
+      {"target":"eq-observables","label":"Equation 6: observable relations","terms":["child hierarchy condition","child-regime hole charge"]},
+      {"target":"eq-scope","label":"Equation 7: existence boundary","terms":["hierarchy constructible","thermodynamic spectral gap"]},
+      {"target":"eq-shared","label":"Equation 8: grounded transfer","terms":["grounded shared result","transfers to theory and world"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

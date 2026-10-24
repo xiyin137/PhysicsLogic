@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of the Haxel-Jensen-Suess 1949 nuclear magic-number paper.">
+  <title>On the Magic Numbers in Nuclear Structure — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 080</span></div>
+      <p class="kicker">Formal reconstruction · Anharmonic levels, strong spin–orbit splitting, and nuclear shell closure</p>
+      <h1>On the “Magic Numbers” in Nuclear Structure</h1>
+      <p class="subtitle">From an independent-last-nucleon oscillator approximation through orbital and spin–orbit splitting to the displayed closures 14, 28, 50, 82, and 126, followed by qualified empirical comparison and deferred detail</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> O. Haxel, J. H. D. Jensen, and H. E. Suess</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.HaxelJensenSuess1949</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">Within a valid independent-last-nucleon description, an isotropic oscillator is used only as a first approximation. Table I fixes seven printed <i>r</i>-groups and the complete multiplicity/cumulative-total columns through <i>r</i> = 6. Anharmonicity splits oscillator groups by orbital angular momentum while retaining the paper's explicit modulo-two opposite-parity rule between orbital <i>l</i> and oscillator quantum number <i>r</i>; a Yukawa spin–orbit interaction then splits each orbital term into partners with total angular momentum <i>j</i> = <i>l</i> ± ½. The selected high-<i>j</i> levels <i>d</i><sub>5/2</sub>, <i>f</i><sub>7/2</sub>, <i>g</i><sub>9/2</sub>, <i>h</i><sub>11/2</sub>, and <i>i</i><sub>13/2</sub> have calculated multiplicities 6, 8, 10, 12, and 14. The completed-group totals and those intruding levels explicitly give 8 + 6 = 14, 20 + 8 = 28, 40 + 10 = 50, 70 + 12 = 82, and 112 + 14 = 126. Enhanced stability, odd-mass spins and magnetic moments, and agreement of the common higher pattern support a qualified claim that spin–orbit classification accounts for the observed magic numbers. The anharmonic oscillator is preferred to a potential well, and the detailed account is deferred. The formalization does not infer an exact many-body result from that success.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">3 routes · 9 semantic claims · controlled classification root · printed oscillator-table calculation · dependent high-j closure count · dependent empirical and model-scope assessment · 27 physical countermodel boundaries · 4 route-composition guards · 1 shared spin–orbit shell-closure model with explicit theory/world grounding</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formalization treats the oscillator picture as a controlled starting model rather than an exact nuclear theory. It first retains the paper's nonvacuous three-coordinate definition <i>r</i> = <i>r</i><sub>1</sub> + <i>r</i><sub>2</sub> + <i>r</i><sub>3</sub> for occurring oscillator states, then Table I's seven printed <i>r</i>-groups, six complete group multiplicities, and six cumulative totals. Anharmonicity resolves their orbital content while retaining the explicit relation <i>r</i> mod 2 ≠ <i>l</i> mod 2 for occurring terms, and a Yukawa spin–orbit interaction produces <i>j</i> = <i>l</i> ± ½ partners with calculated multiplicities.</p>
+        <p>The closure route marks the highest-<i>j</i> term of successive oscillator groups as strongly separated. Filling a completed lower group together with that intruding high-<i>j</i> term now carries all five printed arithmetic counts, from 8 + 6 = 14 through 112 + 14 = 126. An explicit assembly bridge turns those counts into the displayed five-number pattern; only then is the higher four-number subset projected into the comparison shared with Mayer.</p>
+        <p>The final route compares the calculated common higher pattern with enhanced shell stability and odd-mass spin and moment data. It retains the authors' explanatory claim and potential preference while explicitly denying that an exact many-body derivation has been supplied.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> This exposition follows <code>HaxelJensenSuess1949.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Partner energies now come from common effective central energies and interaction coefficients. The printed-table, spin-orbit applicability, marked-filling, and empirical-assessment contracts remain independent inputs. The fixed-orbital angular formula and constructed spectra are reconstructions, not microscopic Yukawa-force calculations performed in this letter.</p>
+      <p class="source-discipline"><strong>Finite witnesses.</strong> The original table supplies the r=4 to r=3 f7/2 regrouping and the 20+8=28 closure. Unit nuclear-range, radius, one-body energy, and residual-interaction values are logical countermodels, not original measurements or an exact many-body derivation.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#model">2 · First approximation</a><a href="#classification">3 · Level classification</a><a href="#closures">4 · Shell closures</a><a href="#assessment">5 · Evidence and scope</a><a href="#shared">6 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The paper is a three-stage chain: classify, count, assess</h2></div>
+        <p class="lead dropcap">The classification route begins with a controlled single-particle approximation and produces split <i>j</i>-levels with multiplicities. The closure route depends on that classification and adds marked high-<i>j</i> separation and filling counts. The assessment route depends on the closure result, compares it with observation, and assembles a qualified explanation with its model limitations intact.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy"><strong>Level classification</strong><span>independent last nucleon · isotropic oscillator · r = r1 + r2 + r3 · anharmonic orbital splitting · opposite r/l parity · Yukawa spin–orbit partners</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary"><strong>Magic closures</strong><span>marked high-j terms · multiplicities · completed-group filling · assembled displayed pattern · checked higher projection</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node warning"><strong>Qualified assessment</strong><span>enhanced stability · odd-mass spins and moments · observed agreement · preferred schematic potential · deferred exact account</span></div>
+          <figcaption id="route-caption">Figure 1. Every later route depends on the preceding result; empirical agreement is not used to manufacture the closure count.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>What Lean preserves</th></tr></thead><tbody>
+          <tr><td>Nucleus to independent-last-nucleon oscillator model</td><td><span class="status approximation">controlled approximation</span></td><td>The oscillator is explicitly a first approximation, not an exact many-body description.</td></tr>
+          <tr><td>Oscillator approximation to printed table</td><td><span class="status paper-derivation">table calculation</span></td><td>The nonvacuous <i>r</i> = <i>r</i><sub>1</sub> + <i>r</i><sub>2</sub> + <i>r</i><sub>3</sub> state rule, seven <i>r</i> labels, six complete group multiplicities, and six cumulative totals are retained separately.</td></tr>
+          <tr><td>Oscillator groups to split <i>j</i>-levels</td><td><span class="status paper-derivation">classification calculation</span></td><td>Anharmonic orbital splitting, opposite <i>r</i>/<i>l</i> parity, Yukawa spin–orbit coupling, partner formation, and five high-<i>j</i> multiplicities are separate outputs.</td></tr>
+          <tr><td>Split levels to closures</td><td><span class="status paper-derivation">filling calculation</span></td><td>Marked separation and all five cumulative-total-plus-high-<i>j</i> equalities are retained before the set-valued pattern.</td></tr>
+          <tr><td>Closure pattern to observed agreement</td><td><span class="status interpretation">empirical support</span></td><td>Enhanced stability and odd-mass spin and moment agreement are explicit evidence propositions.</td></tr>
+          <tr><td>Agreement to explanatory claim</td><td><span class="status interpretation">interpretive assessment</span></td><td>The classification is said to account for the pattern without becoming an exact derivation.</td></tr>
+          <tr><td>Choice of potential</td><td><span class="status open">preference + deferred detail</span></td><td>The anharmonic oscillator is preferred, the force-range consideration is recorded, and the detailed account remains deferred.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="model">
+        <div class="section-head"><span class="section-number">02</span><h2>The central-field picture is an explicitly limited first approximation</h2></div>
+        <p class="lead">The setup selects a nuclear-shell regime in which the shell description is valid and the last nucleon can be treated independently. The mean field of the existing nucleons is represented first by an isotropic oscillator scheme.</p>
+
+        <div class="equation" id="eq-model">
+          valid shell regime + independent last nucleon
+          + isotropic oscillator first approximation
+          → level-classification setup.
+          <span class="condition">controlled schematic model; no exact many-body premise</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The calculation then goes beyond the isotropic spectrum: each occurring oscillator state first has three orthogonal coordinate quantum numbers satisfying <i>r</i> = <i>r</i><sub>1</sub> + <i>r</i><sub>2</sub> + <i>r</i><sub>3</sub>, with an occurrence witness for every group. Table I then fixes printed groups <i>r</i> = 1 through 7 and complete oscillator totals through <i>r</i> = 6. Anharmonicity splits each oscillator group by orbital angular momentum, with orbital <i>l</i> parity opposite to the paper's oscillator quantum number <i>r</i>. Lean encodes that statement as a quantified modulo-two relation over terms occurring in groups, then applies it to the five marked orbital terms before a Yukawa spin–orbit interaction splits each orbital term into two total-angular-momentum partners.</p>
+      </section>
+
+      <section id="classification">
+        <div class="section-head"><span class="section-number">03</span><h2>Anharmonicity resolves orbital terms; spin–orbit coupling resolves their <i>j</i>-partners</h2></div>
+        <p class="lead">The classification follows a definite order. Oscillator groups are identified first by states whose three orthogonal coordinate quantum numbers sum to <i>r</i>. The isotropic scheme is deformed into an anharmonic orbital scheme, which separates terms by <i>l</i> and retains the paper's opposite-parity rule between <i>r</i> and <i>l</i> as <i>r</i> mod 2 ≠ <i>l</i> mod 2. The spin–orbit scheme then produces <i>j</i> = <i>l</i> + ½ and <i>j</i> = <i>l</i> − ½ partners.</p>
+
+        <div class="equation" id="eq-classification">
+          occurring oscillator state with <i>r</i> = <i>r</i><sub>1</sub> + <i>r</i><sub>2</sub> + <i>r</i><sub>3</sub>
+          → oscillator group
+          → orbital-<i>l</i> terms with <i>r</i> mod 2 ≠ <i>l</i> mod 2
+          → spin–orbit partners with <i>j</i> = <i>l</i> ± ½,
+          <br>
+          <i>d</i><sub>5/2</sub>: 6,&nbsp;&nbsp; <i>f</i><sub>7/2</sub>: 8,&nbsp;&nbsp; <i>g</i><sub>9/2</sub>: 10,&nbsp;&nbsp; <i>h</i><sub>11/2</sub>: 12,&nbsp;&nbsp; <i>i</i><sub>13/2</sub>: 14.
+          <span class="condition">the marked l = 2,…,6 and doubled 2j = 5,7,9,11,13 values are retained separately from the names</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Established level classification</span><span class="status paper-derivation">table + anharmonic + spin–orbit calculation</span></div><p>The theorem retains the controlled setup, nonvacuous three-coordinate oscillator rule, printed oscillator table, orbital splitting, explicit opposite <i>r</i>/<i>l</i> parity relation, five marked orbital occurrences, their concrete <i>l</i> values, their doubled-<i>j</i> values, Yukawa interaction, <i>j</i>-partner splitting, and all five high-<i>j</i> multiplicities. One checked theorem projects the <i>r</i> = <i>r</i><sub>1</sub> + <i>r</i><sub>2</sub> + <i>r</i><sub>3</sub> relation from the classification and another supplies an occurring state witness for every group. The checked spin–orbit theorem derives the five marked <i>j</i> = <i>l</i> + ½ instances instead of trusting names such as <i>d</i><sub>5/2</sub>.</p><span class="source-anchor"><code>oscillator_anharmonicity_and_spin_orbit_split_classify_levels</code> · <code>classified_levels_retain_the_printed_oscillator_table</code> · <code>classified_levels_retain_nonvacuous_three_coordinate_quantum_number_rule</code> · <code>coordinate_sum_characterization_supplies_a_state_witness_for_every_group</code> · <code>classified_levels_retain_the_opposite_r_l_parity_rule</code> · <code>marked_orbital_terms_realize_the_opposite_r_l_parity_rule</code> · <code>marked_high_j_quantum_numbers_realize_j_equals_l_plus_half</code> · journal page 1766, Table I</span></div>
+      </section>
+
+      <section id="closures">
+        <div class="section-head"><span class="section-number">04</span><h2>Marked high-<i>j</i> separation reorganizes shell filling</h2></div>
+        <p class="lead">The highest-<i>j</i> term of each next oscillator group is markedly separated in the spin–orbit scheme. It is then counted together with the completed preceding group. The formalization records all five individual closure equations printed by the table.</p>
+
+        <div class="equation" id="eq-hjs-effective-pair">
+          For l&gt;0: E_high=E0+c*l/2; E_low=E0-c*(l+1)/2.
+          <br>E_completed&lt;E_high&lt;E_residual&lt;=E_low implies c&lt;0.
+          <br>The completed edge bounds every physical branch in the completed prefix; the residual edge bounds every remaining parent-group branch, including other orbitals.
+          <span class="condition">Both partners use the same effective interaction. This is a fixed-orbital reconstruction, not a microscopic Yukawa-force calculation in the letter.</span>
+        </div>
+
+        <div class="equation" id="eq-hjs-actual-isolation">
+          Reversed d: E0=4,c=1 gives E_high=5,E_low=5/2; 0&lt;5&lt;6 does not make 6 a residual lower bound.
+          <br>An eight-state core with d(E0=2,c=-1) and s energy 4 fills 14 states at mu=2.
+          <br>With d(E0=2,c=-1/10) and s energy 3/2, the same high-j capacity six instead gives occupation 16.
+          <span class="condition">Negative coupling does not exclude a competing orbital. These finite spectra are logical controls, not empirical nuclear energies.</span>
+        </div>
+
+        <div class="equation" id="eq-closures">
+          completed second group 8 + <i>d</i><sub>5/2</sub> 6 = 14,
+          <br>
+          completed third group 20 + <i>f</i><sub>7/2</sub> 8 = 28,
+          <br>
+          completed fourth group 40 + <i>g</i><sub>9/2</sub> 10 = 50,
+          <br>
+          completed fifth group 70 + <i>h</i><sub>11/2</sub> 12 = 82,
+          <br>
+          completed sixth group 112 + <i>i</i><sub>13/2</sub> 14 = 126.
+          <span class="condition">each high-j term is also required to be markedly separated</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>The paper's displayed calculated set is {14, 28, 50, 82, 126}. The paper-local route retains all five arithmetic counts and an explicit bridge that assembles them into that set. The common higher pattern used by the empirical and shared-framework routes is then the checked erase-14 projection {28, 50, 82, 126}; it is not treated as a second calculation stated by the letter.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Established magic closures</span><span class="status paper-derivation">marked-level ordering + table arithmetic</span></div><p>The theorem returns the classification, five marked separations, five explicit cumulative-total-plus-high-<i>j</i> counts, the assembled full displayed set, and its checked common-higher projection. The shared adapter consumes that projection instead of accepting an independent Haxel-Jensen-Suess higher-pattern premise.</p><span class="source-anchor"><code>table_totals_and_high_j_multiplicities_fix_magic_closure_arithmetic</code> · <code>five_closed_shell_counts_assemble_displayed_magic_pattern</code> · <code>displayed_magic_pattern_projects_common_higher_closures</code> · <code>marked_high_j_splitting_and_filling_yield_magic_numbers</code> · journal page 1766</span></div>
+      </section>
+
+      <section id="assessment">
+        <div class="section-head"><span class="section-number">05</span><h2>Empirical agreement supports a qualified classification, not an exact nuclear derivation</h2></div>
+        <p class="lead">The assessment begins only after the closure result is established. It records enhanced stability at the common higher closures and agreement of odd-mass nuclear spins and magnetic moments with the spin–orbit classification. The calculated common higher set is matched to the observed common higher set.</p>
+
+        <div class="equation" id="eq-assessment">
+          calculated closures {28, 50, 82, 126}
+          + observed enhanced stability at {28, 50, 82, 126}
+          + odd-mass spin and moment agreement
+          <br>
+          → spin–orbit classification accounts for the observed magic-number pattern.
+          <span class="condition">empirical and interpretive support, not logical identity with exact dynamics</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>The scope assessment records that the nuclear-force range is not notably smaller than the nuclear radius, prefers the anharmonic oscillator to a potential well, and defers a more detailed account. The letter does not specifically promise an exact many-body derivation; the formal conclusion no longer adds that assertion.</p>
+
+        <div class="equation" id="eq-scope">
+          preferred anharmonic schematic potential
+          + empirical success
+          + detailed account deferred
+          → qualified shell-model explanation.
+          <span class="condition">Deferred detail does not assert or promise an exact many-body derivation.</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Complete scoped result</span><span class="status interpretation">closure calculation + evidence + qualified interpretation</span></div><p>The theorem conjoins the calculated closures and empirical statements with force range, potential preference, and deferred detail. The independent many-body countermodels test a stronger inference; they are not additional claims attributed to the authors.</p><span class="source-anchor"><code>magic_number_calculation_supports_a_qualified_shell_classification</code> · <code>qualified_assessment_accounts_for_observed_magic_numbers</code></span></div>
+
+        <h3>Six formal non-implications</h3>
+        <p>Printed <i>r</i> labels do not supply the three-coordinate quantum-number rule. A correct listed <i>j</i>-term multiplicity does not supply the <i>j</i> = <i>l</i> ± ½ rule. Closed-shell counts without the assembly bridge do not supply the displayed pattern. Oscillator multiplicities alone do not supply spin–orbit reordering. A closed-shell count alone does not supply empirical agreement. Preference for a schematic potential does not supply an exact many-body derivation. Each separation is witnessed by finite oscillator, multiplicity, closure, or evidence data rather than a truth-value label.</p>
+      </section>
+
+      <section id="shared">
+        <div class="section-head"><span class="section-number">06</span><h2>The shared shell-closure model keeps calculation, observation, and grounding separate</h2></div>
+        <p class="lead">The reusable model selects the nucleon species, anharmonic central scheme, spin–orbit scheme, common higher calculated pattern, identical observed pattern, and nuclear-shell regime. Its technical route requires the independent-particle setup, observed stability, spin–orbit partner splitting together with the checked marked j = l + ½ rule, reordering, multiplicities, filling, pattern identification, empirical matching, and the explanatory claim. The doubled-j partner arithmetic delegates to shared <code>SpinHalfOrbitalPartnerRule</code>; the HJS oscillator table and marked d-through-i values remain local.</p>
+
+        <div class="equation" id="eq-shared">
+          selected central and spin–orbit schemes
+          + high-j reordering + multiplicity and filling calculation
+          + observed stability and pattern match
+          → established shared spin–orbit shell closure,
+          <br>
+          explicit grounding premises
+          → every shared claim transfers to theory and observed odd-mass nuclei.
+          <span class="condition">grounding is an additional proposition, not a consequence of the shell count</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Shared closure and grounding</span><span class="status deduction">semantic realization + theory/world transfer</span></div><p><code>hjs_inputs_realize_selected_spin_orbit_shell_closure_setup</code> combines exact model retention with the valid independent-particle anharmonic central-field setup, and both route applicability and grounding consume that named pre-output boundary. The terminal shared result retains exact selected semantics and the twelve inhabited physical facts rather than storing the implication-valued calculation, comparison, and interpretation functions; the complete route is reconstructed from those outputs by a checked shared theorem. With explicit theory use, world representation, and claim-transfer premises, the same established claims are grounded in the shell-model theory and observed nuclear world.</p><span class="source-anchor"><code>hjs_inputs_realize_selected_spin_orbit_shell_closure_setup</code> · <code>established_magic_closures_establish_shared_spin_orbit_closure</code> · <code>established_magic_closures_establish_grounded_shared_closure</code> · <code>grounded_hjs_closure_transfers_every_shared_claim</code></span></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Ordinary and source-sensitive structural explanations</span><span class="status deduction">original calculation route required</span></div><p>The oscillator setup, printed table, anharmonic and spin–orbit classification, marked-high-j filling calculation, and empirical assessment execute the shared route as an ordinary structural explanation rather than projecting it from the terminal closure bundle. The stronger source-sensitive theorem additionally exposes and uses the typed Haxel-Jensen-Suess derivation. The distinct explained phenomenon contains the calculated pattern, observed stability, empirical match, and qualified spin–orbit account.</p><span class="source-anchor"><code>hjsSpinOrbitClosureDerivationObtains</code> · <code>hjs_source_inputs_realize_structural_spin_orbit_closure_explanation</code> · <code>hjs_source_inputs_realize_source_structural_spin_orbit_closure_explanation</code> · journal page 1766</span></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-independent" data-concept-definition><h3>Independent-last-nucleon approximation</h3><p>A controlled shell description in which the last nucleon moves in a selected central field.</p><span class="source-anchor"><code>LevelClassificationSetup</code></span></article>
+          <article class="concept-entry" id="concept-oscillator" data-concept-definition><h3>Isotropic oscillator baseline</h3><p>The first-approximation level scheme before orbital and spin–orbit splittings are applied.</p><span class="source-anchor"><code>isotropicOscillatorApproximationAt</code></span></article>
+          <article class="concept-entry" id="concept-table" data-concept-definition><h3>Printed oscillator table</h3><p>The nonvacuous state-level rule <i>r</i> = <i>r</i><sub>1</sub> + <i>r</i><sub>2</sub> + <i>r</i><sub>3</sub>, seven printed <i>r</i> labels, and six complete group multiplicities and cumulative totals through <i>r</i> = 6.</p><span class="source-anchor"><code>OscillatorQuantumNumberIsCoordinateSum</code> · <code>OscillatorLevelsCharacterizedByCoordinateSumAt</code> · <code>OscillatorTableCalculation</code> · <code>PrintedOscillatorGroupLabelsAt</code> · <code>PrintedOscillatorMultiplicitiesAt</code> · <code>PrintedCumulativeMultiplicitiesAt</code></span></article>
+          <article class="concept-entry" id="concept-anharmonic" data-concept-definition><h3>Anharmonic orbital splitting</h3><p>Resolution of an oscillator group into terms distinguished by orbital angular momentum.</p><span class="source-anchor"><code>isotropicAnharmonicitySplitsGroupByOrbitalMomentumAt</code></span></article>
+          <article class="concept-entry" id="concept-parity" data-concept-definition><h3>Opposite <i>r</i>/<i>l</i> parity</h3><p>The paper-local classification rule that every occurring orbital term satisfies <i>r</i> mod 2 ≠ <i>l</i> mod 2; the five marked terms provide concrete witnesses.</p><span class="source-anchor"><code>OppositeParity</code> · <code>orbitalAngularMomentumParityOpposesOscillatorQuantumNumberAt</code> · <code>MarkedOrbitalTermsOccurInGroupsAt</code></span></article>
+          <article class="concept-entry" id="concept-spin-orbit" data-concept-definition><h3>Spin–orbit partners</h3><p>The <i>j</i> = <i>l</i> ± ½ level pair produced from each orbital term by the selected Yukawa interaction; for the marked higher partners, doubled <i>j</i> makes the relation arithmetically checkable. The paper-local name delegates to the shared doubled-j rule extracted jointly with Mayer.</p><span class="source-anchor"><code>SpinHalfOrbitalPartnerRule</code> · <code>JEqualsLPlusOrMinusHalf</code> · <code>MarkedHigherJTermsSatisfySpinOrbitRuleAt</code> · <code>marked_high_j_quantum_numbers_realize_j_equals_l_plus_half</code></span></article>
+          <article class="concept-entry" id="concept-high-j" data-concept-definition><h3>Marked high-<i>j</i> reordering</h3><p>Strong separation of the next group's highest-<i>j</i> term into the preceding shell-filling sequence.</p><span class="source-anchor"><code>highestJTermMarkedlySeparatedAt</code></span></article>
+          <article class="concept-entry" id="concept-displayed" data-concept-definition><h3>Displayed magic closures</h3><p>The encoded set {14, 28, 50, 82, 126}.</p><span class="source-anchor"><code>hjsDisplayedMagicClosures</code></span></article>
+          <article class="concept-entry" id="concept-higher" data-concept-definition><h3>Common higher closures</h3><p>The checked erase-14 projection {28, 50, 82, 126} used for the empirical match and shared semantic model after the full five-count paper-local route is established.</p><span class="source-anchor"><code>commonHigherMagicClosures</code> · <code>ProjectedCommonHigherClosurePatternAt</code></span></article>
+          <article class="concept-entry" id="concept-evidence" data-concept-definition><h3>Empirical shell evidence</h3><p>Enhanced stability together with odd-mass spin and magnetic-moment agreement.</p><span class="source-anchor"><code>EmpiricalAndScopeAssessment</code></span></article>
+          <article class="concept-entry" id="concept-qualified" data-concept-definition><h3>Qualified shell explanation</h3><p>An empirically supported classification that retains model preference, deferred detail, and absence of an exact many-body derivation.</p><span class="source-anchor"><code>CompleteScopedResult</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory–world grounding</h3><p>Explicit premises connecting the exact selected independent-particle anharmonic setup to the shell theory and observed odd-mass nuclei, without using closure outputs.</p><span class="source-anchor"><code>hjs_inputs_realize_selected_spin_orbit_shell_closure_setup</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, formal separations, and provenance</h2></div>
+        <p>The source map declares three routes and eight claims. Coverage interprets every atom, certifies all three routes from five raw inputs, and reconstructs every nonempty-premise result from its checked premise map.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependency</th><th>Output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Level classification</td><td>—</td><td>Controlled setup, printed table, calculation, and split levels</td><td><span class="status approximation">approximation + calculation</span></td></tr>
+          <tr><td>Magic closures</td><td>Level classification</td><td>Closure calculation and displayed pattern</td><td><span class="status paper-derivation">marked high-j filling</span></td></tr>
+          <tr><td>Qualified assessment</td><td>Magic closures</td><td>Evidence and complete scoped result</td><td><span class="status open">open + interpretive</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Level classification · <code>level_classification_route_is_semantically_realized</code></summary><div>Certifies the controlled setup, printed oscillator-table calculation, full anharmonic and spin–orbit calculation, and classified-level result.</div></details>
+        <details><summary>Magic closures · <code>magic_closures_route_is_semantically_realized</code></summary><div>Consumes the classification certificate, independently certifies the marked-filling contract, then applies both to obtain five marked separations, five explicit arithmetic counts, the assembly bridge to the displayed pattern, and the checked common-higher projection.</div></details>
+        <details><summary>Qualified assessment · <code>qualified_assessment_route_is_semantically_realized</code></summary><div>Consumes the closure certificate, independently certifies the empirical-and-scope assessment contract, then applies both to obtain the fully qualified explanation.</div></details>
+
+        <h3>Six formal non-implications</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Printed <i>r</i> labels</td><td>The three-coordinate oscillator quantum-number rule</td><td><code>printed_r_labels_do_not_supply_three_coordinate_quantum_number_rule</code></td></tr>
+          <tr><td>Correct listed high-<i>j</i> multiplicity</td><td>The <i>j</i> = <i>l</i> ± ½ quantum-number rule</td><td><code>named_j_terms_do_not_supply_the_spin_orbit_quantum_number_rule</code></td></tr>
+          <tr><td>Closed-shell counts without assembly</td><td>The displayed set-valued pattern</td><td><code>closed_shell_counts_without_assembly_do_not_supply_displayed_pattern</code></td></tr>
+          <tr><td>Oscillator multiplicities</td><td>Spin–orbit reordering</td><td><code>oscillator_multiplicities_do_not_supply_spin_orbit_reordering</code></td></tr>
+          <tr><td>A closed-shell count</td><td>Empirical agreement</td><td><code>a_closed_shell_count_does_not_supply_empirical_agreement</code></td></tr>
+          <tr><td>A preferred schematic potential</td><td>An exact many-body derivation</td><td><code>a_preferred_schematic_potential_is_not_an_exact_many_body_derivation</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify graph structure. <code>routes_have_exact_predecessor_graph</code> fixes the three-route chain, <code>local_setup_step_does_not_claim_unearned_predecessors</code> keeps the classification setup local, <code>source_contracts_are_independent_hypotheses</code> prevents source inputs from masquerading as predecessor consequences, and <code>result_steps_apply_selected_inputs_and_contracts</code> together with <code>result_steps_apply_exact_semantic_inputs</code> checks where those inputs are actually used. Coverage reconstructs every nonempty-premise result from <code>ClaimsHold</code>, so route certificates establish availability but are not mined for semantic witnesses. <code>dependent_routes_consume_certified_predecessor_outputs</code> then checks that the two dependent results use their certified predecessors. <code>every_source_claim_has_semantics</code> covers all nine claims, and <code>route_semantic_realization_is_exhaustive</code> constructs all three routes from five raw inputs. <code>closure_result_retains_controlled_model_status</code> preserves the oscillator approximation transitively in the closure result, while <code>complete_result_retains_deferred_detail_scope</code> preserves the open obligation in the final explanation.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>O. Haxel, J. H. D. Jensen, and H. E. Suess, <em>On the Magic Numbers in Nuclear Structure</em>, Physical Review 75 (1949), 1766.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (95)</h3>
+            <p class="identifier-run"><code>physical_splitting_exhibits_nonvacuous_interaction_spectrum</code><span aria-hidden="true"> · </span><code>calibrated_high_j_term_has_the_computed_doublet_energy</code><span aria-hidden="true"> · </span><code>positive_oscillator_shell_label_recovers_zero_based_excitation</code><span aria-hidden="true"> · </span><code>oscillator_group_multiplicity_derives_spin_doubled_spatial_degeneracy</code><span aria-hidden="true"> · </span><code>oscillator_group_multiplicity_retains_zero_based_excitation_counting</code><span aria-hidden="true"> · </span><code>cumulative_occupancy_retains_closed_form_and_predecessor_addition</code><span aria-hidden="true"> · </span><code>cumulative_occupancy_retains_zero_based_excitation_counting</code><span aria-hidden="true"> · </span><code>spin_orbit_term_capacity_is_twice_j_plus_one</code><span aria-hidden="true"> · </span><code>source_coordinate_sum_is_one_above_physical_cartesian_occupations</code><span aria-hidden="true"> · </span><code>source_coordinate_triple_is_not_physical_cartesian_occupation_triple</code><span aria-hidden="true"> · </span><code>physical_spatial_degeneracy_counts_actual_cartesian_occupation_triples</code><span aria-hidden="true"> · </span><code>opposite_source_shell_parity_matches_zero_based_excitation_parity</code><span aria-hidden="true"> · </span><code>marked_term_is_below_every_other_parent_orbital</code><span aria-hidden="true"> · </span><code>completed_prefix_orbitals_are_below_the_marked_term</code><span aria-hidden="true"> · </span><code>regrouping_and_quantum_numbers_force_the_nuclear_coupling_sign</code><span aria-hidden="true"> · </span><code>oscillator_table_retains_spin_doubled_spatial_degeneracies</code><span aria-hidden="true"> · </span><code>oscillator_table_ground_state_has_zero_physical_cartesian_occupations</code><span aria-hidden="true"> · </span><code>oscillator_table_retains_zero_based_excitation_indices</code><span aria-hidden="true"> · </span><code>oscillator_table_retains_actual_group_occupancies</code><span aria-hidden="true"> · </span><code>oscillator_table_retains_actual_cumulative_occupancies</code><span aria-hidden="true"> · </span><code>cumulative_formula_realizes_predecessor_group_addition</code><span aria-hidden="true"> · </span><code>oscillator_table_retains_successive_cumulative_occupancy_addition</code><span aria-hidden="true"> · </span><code>oscillator_anharmonicity_and_spin_orbit_split_classify_levels</code><span aria-hidden="true"> · </span><code>classified_levels_retain_the_printed_oscillator_table</code><span aria-hidden="true"> · </span><code>classified_levels_retain_spin_doubled_oscillator_counting</code><span aria-hidden="true"> · </span><code>classified_levels_retain_marked_two_j_plus_one_capacities</code><span aria-hidden="true"> · </span><code>classified_levels_retain_nonvacuous_three_coordinate_quantum_number_rule</code><span aria-hidden="true"> · </span><code>classified_levels_retain_physical_cartesian_occupation_spectrum</code><span aria-hidden="true"> · </span><code>coordinate_sum_characterization_supplies_a_state_witness_for_every_group</code><span aria-hidden="true"> · </span><code>classified_levels_retain_the_opposite_r_l_parity_rule</code><span aria-hidden="true"> · </span><code>classified_levels_retain_zero_based_excitation_indices_and_orbital_parity</code><span aria-hidden="true"> · </span><code>classified_levels_retain_orbital_to_j_provenance</code><span aria-hidden="true"> · </span><code>marked_high_j_quantum_numbers_realize_j_equals_l_plus_half</code><span aria-hidden="true"> · </span><code>marked_orbital_terms_realize_the_opposite_r_l_parity_rule</code><span aria-hidden="true"> · </span><code>five_closed_shell_counts_assemble_displayed_magic_pattern</code><span aria-hidden="true"> · </span><code>marked_high_j_energy_inequalities_derive_successive_shell_regrouping</code><span aria-hidden="true"> · </span><code>established_shell_closure_exhibits_actual_spin_orbit_spectra</code><span aria-hidden="true"> · </span><code>established_shell_closure_requires_negative_spin_orbit_coefficients</code><span aria-hidden="true"> · </span><code>table_totals_and_high_j_multiplicities_fix_magic_closure_arithmetic</code><span aria-hidden="true"> · </span><code>marked_high_j_splitting_and_filling_yield_magic_numbers</code><span aria-hidden="true"> · </span><code>displayed_magic_pattern_projects_common_higher_closures</code><span aria-hidden="true"> · </span><code>established_magic_closures_retain_physical_successor_energy_placement</code><span aria-hidden="true"> · </span><code>established_magic_closures_retain_complete_oscillator_counting_physics</code><span aria-hidden="true"> · </span><code>established_magic_closures_retain_physical_cartesian_occupation_spectrum</code><span aria-hidden="true"> · </span><code>established_magic_closures_retain_zero_based_excitation_indexing</code><span aria-hidden="true"> · </span><code>magic_number_calculation_supports_a_qualified_shell_classification</code><span aria-hidden="true"> · </span><code>qualified_assessment_accounts_for_observed_magic_numbers</code><span aria-hidden="true"> · </span><code>established_level_classification_and_marked_high_j_filling_realize_structural_magic_number_explanation</code><span aria-hidden="true"> · </span><code>marked_high_j_filling_realizes_structural_magic_number_explanation</code><span aria-hidden="true"> · </span><code>structural_magic_number_explanation_entails_displayed_pattern</code><span aria-hidden="true"> · </span><code>structural_calculation_and_empirical_assessment_yield_qualified_shell_result</code><span aria-hidden="true"> · </span><code>spin_orbit_shell_closure_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>hjs_inputs_realize_selected_spin_orbit_shell_closure_setup</code><span aria-hidden="true"> · </span><code>established_magic_closures_make_shared_route_applicable</code><span aria-hidden="true"> · </span><code>hjs_source_inputs_realize_structural_spin_orbit_closure_explanation</code><span aria-hidden="true"> · </span><code>hjs_source_inputs_realize_source_structural_spin_orbit_closure_explanation</code><span aria-hidden="true"> · </span><code>established_magic_closures_establish_shared_spin_orbit_closure</code><span aria-hidden="true"> · </span><code>established_magic_closures_exhibit_nonvacuous_shared_spin_orbit_shell_closure</code><span aria-hidden="true"> · </span><code>hjs_magic_closures_realize_shared_mechanistic_explanation</code><span aria-hidden="true"> · </span><code>established_hjs_closure_realizes_every_shared_claim</code><span aria-hidden="true"> · </span><code>hjs_shell_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>established_magic_closures_establish_grounded_shared_closure</code><span aria-hidden="true"> · </span><code>grounded_hjs_closure_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>physical_ground_cartesian_occupation_set_is_complete</code><span aria-hidden="true"> · </span><code>physical_first_excited_cartesian_occupation_set_is_complete</code><span aria-hidden="true"> · </span><code>physical_third_excited_cartesian_occupation_set_is_complete</code><span aria-hidden="true"> · </span><code>source_ground_cartesian_conventions_are_nonvacuously_realized</code><span aria-hidden="true"> · </span><code>source_fourth_shell_has_ten_actual_cartesian_occupation_states</code><span aria-hidden="true"> · </span><code>printed_ground_coordinates_do_not_supply_physical_ground_occupations</code><span aria-hidden="true"> · </span><code>physical_ground_occupations_do_not_supply_printed_source_coordinates</code><span aria-hidden="true"> · </span><code>physical_cartesian_assignment_does_not_supply_complete_occupation_spectrum</code><span aria-hidden="true"> · </span><code>complete_cartesian_occupation_set_does_not_supply_false_spatial_count</code><span aria-hidden="true"> · </span><code>printed_one_based_ground_label_does_not_create_three_ground_states</code><span aria-hidden="true"> · </span><code>source_fourth_oscillator_and_marked_f_closure_are_nonvacuously_realized</code><span aria-hidden="true"> · </span><code>source_shell_label_is_not_zero_based_oscillator_excitation</code><span aria-hidden="true"> · </span><code>printed_oscillator_occupancy_does_not_supply_two_spin_states</code><span aria-hidden="true"> · </span><code>two_spin_states_do_not_supply_three_dimensional_spatial_degeneracy</code><span aria-hidden="true"> · </span><code>spin_doubled_group_occupancy_does_not_supply_cumulative_filling</code><span aria-hidden="true"> · </span><code>cumulative_arithmetic_does_not_supply_actual_predecessor_group</code><span aria-hidden="true"> · </span><code>marked_j_assignment_does_not_supply_two_j_plus_one_capacity</code><span aria-hidden="true"> · </span><code>marked_j_capacity_does_not_supply_completed_magic_shell</code><span aria-hidden="true"> · </span><code>successive_group_labels_do_not_supply_marked_high_j_energy_placement</code><span aria-hidden="true"> · </span><code>structural_explanation_does_not_supply_empirical_or_exact_many_body_establishment</code><span aria-hidden="true"> · </span><code>oscillator_multiplicities_do_not_supply_spin_orbit_reordering</code><span aria-hidden="true"> · </span><code>named_j_terms_do_not_supply_the_spin_orbit_quantum_number_rule</code><span aria-hidden="true"> · </span><code>printed_r_labels_do_not_supply_three_coordinate_quantum_number_rule</code><span aria-hidden="true"> · </span><code>closed_shell_counts_without_assembly_do_not_supply_displayed_pattern</code><span aria-hidden="true"> · </span><code>a_closed_shell_count_does_not_supply_empirical_agreement</code><span aria-hidden="true"> · </span><code>a_preferred_schematic_potential_is_not_an_exact_many_body_derivation</code><span aria-hidden="true"> · </span><code>reported_f_shell_reordering_and_force_range_are_realized</code><span aria-hidden="true"> · </span><code>an_actual_isolated_d_five_half_term_produces_the_fourteen_count</code><span aria-hidden="true"> · </span><code>independently_assigned_bounds_do_not_locate_the_actual_lower_partner</code><span aria-hidden="true"> · </span><code>negative_coupling_does_not_isolate_high_j_from_other_orbitals</code><span aria-hidden="true"> · </span><code>a_competing_s_level_changes_the_actual_occupation_to_sixteen</code><span aria-hidden="true"> · </span><code>a_fourteen_state_core_plus_high_j_capacity_does_not_supply_fourteen_filling</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (15)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>oscillator_table_atom_retains_spin_doubled_counting_and_filling</code><span aria-hidden="true"> · </span><code>oscillator_table_atom_retains_zero_based_excitation_indices</code><span aria-hidden="true"> · </span><code>oscillator_table_atom_retains_physical_cartesian_occupation_spectrum</code><span aria-hidden="true"> · </span><code>oscillator_table_atom_retains_unique_physical_ground_state</code><span aria-hidden="true"> · </span><code>classified_level_atom_retains_marked_two_j_plus_one_capacities</code><span aria-hidden="true"> · </span><code>classified_level_atom_retains_zero_based_excitation_indices_and_parity</code><span aria-hidden="true"> · </span><code>classified_level_atom_retains_physical_cartesian_occupation_spectrum</code><span aria-hidden="true"> · </span><code>magic_closure_atom_retains_complete_oscillator_counting_physics</code><span aria-hidden="true"> · </span><code>magic_closure_atom_retains_zero_based_excitation_indices_and_parity</code><span aria-hidden="true"> · </span><code>magic_closure_atom_retains_physical_cartesian_occupation_spectrum</code><span aria-hidden="true"> · </span><code>level_classification_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>magic_closures_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>qualified_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (12)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>routes_have_exact_dependency_closure</code><span aria-hidden="true"> · </span><code>local_setup_step_does_not_claim_unearned_predecessors</code><span aria-hidden="true"> · </span><code>source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>closure_result_retains_controlled_model_status</code><span aria-hidden="true"> · </span><code>complete_result_retains_deferred_detail_scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (9)</h3>
+            <p class="identifier-run"><code>levelClassificationSetup</code><span aria-hidden="true"> · </span><code>oscillatorTableCalculation</code><span aria-hidden="true"> · </span><code>oscillatorSpinOrbitCalculation</code><span aria-hidden="true"> · </span><code>classifiedSplitLevels</code><span aria-hidden="true"> · </span><code>magicClosureCalculation</code><span aria-hidden="true"> · </span><code>successiveGroupHighJEnergyPlacement</code><span aria-hidden="true"> · </span><code>displayedMagicClosures</code><span aria-hidden="true"> · </span><code>empiricalScopeAssessment</code><span aria-hidden="true"> · </span><code>qualifiedMagicNumberExplanation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (9)</h3>
+            <p class="identifier-run"><code>classificationSetup</code><span aria-hidden="true"> · </span><code>oscillatorTable</code><span aria-hidden="true"> · </span><code>classificationCalculation</code><span aria-hidden="true"> · </span><code>classificationResult</code><span aria-hidden="true"> · </span><code>closureCalculation</code><span aria-hidden="true"> · </span><code>highJEnergyPlacement</code><span aria-hidden="true"> · </span><code>closureResult</code><span aria-hidden="true"> · </span><code>assessment</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (9)</h3>
+            <p class="identifier-run"><code>stateClassificationSetup</code><span aria-hidden="true"> · </span><code>supplyOscillatorTableCalculation</code><span aria-hidden="true"> · </span><code>supplyClassificationCalculation</code><span aria-hidden="true"> · </span><code>deriveClassificationResult</code><span aria-hidden="true"> · </span><code>supplyClosureCalculation</code><span aria-hidden="true"> · </span><code>deriveHighJEnergyPlacement</code><span aria-hidden="true"> · </span><code>deriveClosureResult</code><span aria-hidden="true"> · </span><code>stateAssessment</code><span aria-hidden="true"> · </span><code>deriveCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (3)</h3>
+            <p class="identifier-run"><code>levelClassification</code><span aria-hidden="true"> · </span><code>magicClosures</code><span aria-hidden="true"> · </span><code>qualifiedAssessment</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (3)</h3>
+            <p class="identifier-run"><code>oscillatorAnharmonicSpinOrbitClassification</code><span aria-hidden="true"> · </span><code>markedHighestJClosureCounting</code><span aria-hidden="true"> · </span><code>empiricalAndModelScopeAssessment</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="levelClassification">
+        <h3 data-route-field="identifier"><code>levelClassification</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>oscillatorAnharmonicSpinOrbitClassification</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateClassificationSetup</code>, <code>supplyOscillatorTableCalculation</code>, <code>supplyClassificationCalculation</code>, <code>deriveClassificationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>classificationSetup</code>, <code>oscillatorTable</code>, <code>classificationCalculation</code>, <code>classificationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="magicClosures">
+        <h3 data-route-field="identifier"><code>magicClosures</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>markedHighestJClosureCounting</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>levelClassification</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyClosureCalculation</code>, <code>deriveHighJEnergyPlacement</code>, <code>deriveClosureResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>closureCalculation</code>, <code>highJEnergyPlacement</code>, <code>closureResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="qualifiedAssessment">
+        <h3 data-route-field="identifier"><code>qualifiedAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>empiricalAndModelScopeAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>magicClosures</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateAssessment</code>, <code>deriveCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>assessment</code>, <code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving three routes, nine claims, the controlled oscillator baseline, the nonvacuous three-coordinate r-sum rule, the seven-group printed table, explicit modulo-two opposite r/l parity with five marked-orbital witnesses, checked doubled-j spin–orbit values, anharmonic and spin–orbit classification, five arithmetic closure counts, explicit pattern assembly, checked higher-pattern projection, empirical support, deferred detail, 27 physical countermodel boundaries, four route-composition guards, and one grounded shared model.<div class="footer-files"><a href="../../PhysicsLogic/Papers/HaxelJensenSuess1949.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/HaxelJensenSuess1949/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/HaxelJensenSuess1949/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-independent","label":"Model: independent particle","terms":["independent-last-nucleon approximation","independent last nucleon","independent-particle setup"]},
+      {"target":"concept-oscillator","label":"Baseline: oscillator","terms":["isotropic oscillator baseline","isotropic oscillator","oscillator first approximation"]},
+      {"target":"concept-table","label":"Table: oscillator totals","terms":["printed oscillator table","r = r1 + r2 + r3","three-coordinate oscillator rule","seven r groups","cumulative multiplicities","8 + 6 = 14","112 + 14 = 126"]},
+      {"target":"concept-anharmonic","label":"Splitting: orbital","terms":["anharmonic orbital splitting","anharmonicity splits","orbital-l terms"]},
+      {"target":"concept-spin-orbit","label":"Splitting: spin–orbit","terms":["spin–orbit partners","Yukawa spin–orbit interaction","j-partners"]},
+      {"target":"concept-high-j","label":"Ordering: high-j levels","terms":["marked high-j reordering","marked high-j separation","highest-j term","markedly separated"]},
+      {"target":"concept-displayed","label":"Pattern: displayed closures","terms":["displayed magic closures","displayed calculated set","14, 28, 50, 82, 126"]},
+      {"target":"concept-higher","label":"Pattern: common higher","terms":["common higher closures","common higher pattern","28, 50, 82, 126"]},
+      {"target":"concept-evidence","label":"Evidence: shell observations","terms":["empirical shell evidence","enhanced stability","odd-mass spin and moment agreement"]},
+      {"target":"concept-qualified","label":"Scope: qualified explanation","terms":["qualified shell explanation","exact many-body derivation","detailed account is deferred"]},
+      {"target":"concept-grounding","label":"Semantics: grounding","terms":["theory–world grounding","shared closure model","observed odd-mass nuclei"]},
+      {"target":"eq-model","label":"Equation 1: first approximation","terms":["valid shell regime","controlled schematic model"]},
+      {"target":"eq-classification","label":"Equation 2: level splitting","terms":["calculated multiplicities","orbital angular momentum","d5/2"]},
+      {"target":"eq-closures","label":"Equation 3: closure count","terms":["completed second group","completed third group","completed fourth group","completed fifth group","completed sixth group"]},
+      {"target":"eq-assessment","label":"Equation 4: observation","terms":["calculated closures","observed magic-number pattern"]},
+      {"target":"eq-scope","label":"Equation 5: qualified scope","terms":["preferred anharmonic schematic potential","preference and explanation"]},
+      {"target":"eq-shared","label":"Equation 6: shared closure","terms":["established shared spin–orbit shell closure","grounding premises"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

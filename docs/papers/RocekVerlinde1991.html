@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Rocek and Verlinde's 1991 duality paper.">
+  <title>Duality, Quotients, and Currents — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 145</span></div>
+      <p class="kicker">Formal reconstruction · Abelian sigma-model duality, first-order parent actions, one-loop dilaton correction, compact holonomies, vector and axial quotients, current dictionaries, momentum–winding exchange, and N=2 Legendre duality</p>
+      <h1>Duality, Quotients, and Currents</h1>
+      <p class="subtitle">From two local reductions of one gauged action to globally completed quotient CFTs—without identifying one-loop control, correlation matching, explanatory transfer, and supersymmetric extension</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> M. Roček and E. Verlinde</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.RocekVerlinde1991</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">For an invariant abelian isometry of a bosonic sigma model, a gauged first-order parent action with a flatness multiplier has two reductions: eliminating the multiplier recovers the original action, while eliminating the gauge field produces the dual action with five displayed metric and torsion-potential component families. Gauge integration adds a Jacobian and the separate one-loop shift Φ<sub>dual</sub> = Φ<sub>original</sub> + ln g<sub>00</sub>, transferring conformal invariance only in a selected one-loop regime. For compact U(1), multiplier winding removes flat holonomies, quantizes integrated curvature, and closes parent/original path-integral equivalence. A self-dual chiral-current model then yields vector and axial quotients. Global completion plus an explicit sign-reversal bridge establishes their CFT duality; a left-charge dictionary plus sign-invariant correlation data establishes mapped correlation agreement. The common quotient mechanism—not agreement alone—transfers a selected explanation. A fixed isometry point maps to a dual singularity, momentum maps to winding with matching correlations, and an independent N=2 parent construction relates original and dual potentials by a Legendre transform.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">7 routes · 29 semantic claims · 29 sourced steps · 2 independent route roots · 12 independent source contracts · 1 local bosonic parent reduction · 2 sibling corrections/completions · 1 quotient route with both empirical and explanatory outputs · 1 interpretive mode route · 1 independent N=2 route · 1 complete synthesis · 1 grounded shared parent-action model · 7 formal countermodels · 5 premise/dependency audits · 2 inherited-status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The Lean formalization separates local dual reduction from every stronger use of the word duality. The bosonic route assumes a valid sigma-model description, an isometry preserving metric, torsion, and dilaton, a parent action gauging that isometry, a multiplier imposing gauge flatness, and admissible gauge fixing. A supplied calculation performs the two eliminations and retains equation (2.7) as five value-level component families for the dual metric and torsion potential. Lean checks their assembly into the common-parent result.</p>
+        <p>Two branches depend directly on that local result. The quantum branch calculates the gauge-integration Jacobian, retains equation (2.8) as Φ<sub>dual</sub> = Φ<sub>original</sub> + ln g<sub>00</sub>, and transfers conformal invariance only at one loop. The compact branch adds a periodic U(1) coordinate, noncontractible worldsheet cycles, and possible flat holonomies; summing multiplier windings removes the holonomies, quantizes integrated curvature, and restores global parent/original equivalence. This does not by itself establish global original/dual CFT equivalence.</p>
+        <p>The quotient route supplies the additional structure. Vector and axial gaugings of a common self-dual current model realize the two descriptions. An explicit bridge combines compact completion, left-coordinate sign reversal, and gauging interchange to yield CFT duality. A second bridge combines primary-field left-charge reversal with invariance of correlation data to yield mapped correlations. Total observable translation and preservation of predictions give mapped empirical agreement, while a separately constructed common-mechanism bridge transfers explanation. The mode route then interprets fixed points, dual singularities, and momentum–winding exchange. The independent N=2 route uses opposite eliminations and a Legendre relation. The final theorem conjoins all seven substantive outputs without erasing one-loop or interpretive qualifications.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every premise, schematic equation, dependency, and epistemic qualifier below comes only from <code>RocekVerlinde1991.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The files leave the sigma-model actions, gauge-field integration, holonomy sum, correlation functions, and superspace potentials abstract, but encode equation (2.7)'s five component families and equation (2.8)'s logarithmic dilaton shift as value equalities. This edition therefore displays only the eliminations and relations encoded there; it imports no historical formula absent from the Lean semantics.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#bosonic">2 · Parent action</a>
+      <a href="#one-loop">3 · One loop</a>
+      <a href="#global">4 · Compact completion</a>
+      <a href="#quotients">5 · Quotients and explanation</a>
+      <a href="#modes">6 · Modes and singularity</a>
+      <a href="#n2">7 · N=2 extension</a>
+      <a href="#synthesis">8 · Synthesis</a>
+      <a href="#shared-semantics">9 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Local reduction, quantum correction, global completion, and CFT equivalence are separate logical stages</h2></div>
+        <p class="lead dropcap">The bosonic parent action is one independent root. It feeds a one-loop branch and a compact-global branch. Only the compact branch feeds the quotient construction, which in turn feeds the mode-and-singularity interpretation. The N=2 construction begins independently. A final route assembles all six predecessor certificates, including both quotient realization and its explanatory-transfer output.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>Bosonic parent-action reduction</strong><span>invariant isometry · gauging · flatness multiplier · gauge fixing · original recovery · dual production</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ two dependent branches</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node warning"><strong>One-loop correction</strong><span>gauge Jacobian · dilaton shift · one-loop conformal transfer</span></div></div>
+            <div class="route-branch">
+              <div class="route-node entropy"><strong>Compact global completion</strong><span>periodicity · worldsheet cycles · winding sum · holonomy removal · parent/original equivalence</span></div>
+              <div class="route-arrow" aria-hidden="true">↓</div>
+              <div class="route-node mode"><strong>Vector/axial quotient duality</strong><span>common current model · two explicit bridges · dictionary · mapped predictions and correlations · explanation transfer</span></div>
+              <div class="route-arrow" aria-hidden="true">↓</div>
+              <div class="route-node extension"><strong>Modes and singularity</strong><span>fixed point · dual singularity · momentum–winding map · matching mode correlations</span></div>
+            </div>
+          </div>
+          <div class="route-independent"><div class="route-node mode"><strong>Independent N=2 parent action</strong><span>chiral and twisted-chiral fields · gauge multiplet · opposite eliminations · Legendre-related potentials</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ all substantive routes</div>
+          <div class="route-node conclusion"><strong>Complete paper result</strong><span>bosonic + one-loop + global + quotient + explanatory transfer + mode interpretation + N=2</span></div>
+          <figcaption id="route-caption">Figure 1. Seven source-mapped routes. The one-loop and compact branches are siblings; N=2 does not depend on the bosonic route.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Parent action to original and dual reductions</td><td><span class="status deferred">deferred sigma-model calculation</span></td><td>The eliminations remain imported; equation (2.7)'s five component outputs are value-level.</td></tr>
+          <tr><td>Gauge Jacobian to conformal transfer</td><td><span class="status approximation">controlled one-loop approximation</span></td><td>The logarithmic shift is explicit; no all-orders conformal result follows.</td></tr>
+          <tr><td>Local compact reduction to global parent/original equivalence</td><td><span class="status paper-derivation">holonomy and winding calculation</span></td><td>Global original/dual CFT equivalence still needs the quotient bridge.</td></tr>
+          <tr><td>Vector/axial mechanisms to CFT duality</td><td><span class="status paper-derivation">explicit conditional bridge</span></td><td>Sign reversal and gauging interchange alone are insufficient.</td></tr>
+          <tr><td>Charge dictionary to mapped correlations</td><td><span class="status paper-derivation">dictionary + invariance bridge</span></td><td>The dictionary alone is insufficient.</td></tr>
+          <tr><td>Mapped agreement to explanatory transfer</td><td><span class="status deduction">common-mechanism explanatory bridge</span></td><td>Agreement is retained but is not itself the explanation.</td></tr>
+          <tr><td>Fixed point and modes to physical reading</td><td><span class="status interpretation">interpretive inference</span></td><td>Dual singularity and winding meaning remain calculation-dependent.</td></tr>
+          <tr><td>N=2 parent to Legendre-related models</td><td><span class="status paper-derivation">independent superspace calculation</span></td><td>The N=2 route has its own setup and eliminations.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="bosonic">
+        <div class="section-head"><span class="section-number">02</span><h2>One gauged first-order action has two local reductions</h2></div>
+        <p class="lead">The selected system is described by a sigma-model action in a valid bosonic regime. Its isometry preserves the original metric, torsion, and dilaton. The parent action gauges that isometry; the selected multiplier constrains the gauge field to be flat; and gauge fixing is admissible.</p>
+
+        <div class="equation" id="eq-parent-setup">
+          invariant sigma-model background
+          + gauged isometry
+          + flatness multiplier
+          + admissible gauge fixing
+          → first-order parent-action setup.
+          <span class="condition"><code>BosonicDualReductionSetup</code>; v1 PDF pp. 2–3 and equation (2.5)</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The supplied reduction calculation then chooses which auxiliary variable to eliminate. Eliminating the multiplier recovers the original action. Eliminating the gauge field produces the dual action and calculates the original-to-dual background rules in the adapted coordinate system.</p>
+
+        <div class="equation conclusion" id="eq-bosonic">
+          S<sub>parent</sub>
+          ⟶<span class="condition">eliminate multiplier</span> S<sub>original</sub>,
+          <br>
+          S<sub>parent</sub>
+          ⟶<span class="condition">eliminate gauge field</span> S<sub>dual</sub>
+          + g̃<sub>00</sub> = 1/g<sub>00</sub>,
+          g̃<sub>0a</sub> = b<sub>0a</sub>/g<sub>00</sub>,
+          g̃<sub>ab</sub> = g<sub>ab</sub> − (g<sub>a0</sub>g<sub>0b</sub> + b<sub>a0</sub>b<sub>0b</sub>)/g<sub>00</sub>,
+          b̃<sub>0a</sub> = g<sub>0a</sub>/g<sub>00</sub>,
+          b̃<sub>ab</sub> = b<sub>ab</sub> + (g<sub>a0</sub>b<sub>0b</sub> + b<sub>a0</sub>g<sub>0b</sub>)/g<sub>00</sub>.
+          <span class="condition"><code>BosonicDualReductionCalculation</code>; v1 PDF pp. 3–4, equations (2.6)–(2.7)</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Common-parent bosonic reduction</span><span class="status deduction">calculations supplied, composition checked</span></div><p>The checked theorem retains the full invariant-isometry setup together with original recovery, dual production, and all five value-level background component rules.</p><span class="source-anchor"><code>first_order_parent_action_yields_original_and_dual_models</code> · <code>equation_dual_retains_all_five_background_component_rules</code> · <code>EstablishedBosonicDualReduction</code></span></div>
+
+        <p><code>an_isometry_does_not_supply_the_parent_action_construction</code> blocks the first shortcut: symmetry alone does not construct the gauged parent.</p>
+      </section>
+
+      <section id="one-loop">
+        <div class="section-head"><span class="section-number">03</span><h2>The quantum correction is controlled at one loop and no further</h2></div>
+        <p class="lead">The quantum branch assumes the established bosonic reduction and validity of the dual description in a selected one-loop regime. Its calculation evaluates the gauge-integration Jacobian, retains the paper's corresponding logarithmic shift between the original and dual dilatons, and transfers conformal invariance between the two actions at one loop.</p>
+
+        <div class="equation conclusion" id="eq-one-loop">
+          bosonic parent reduction
+          + gauge-integration Jacobian
+          + Φ<sub>dual</sub> = Φ<sub>original</sub> + ln g<sub>00</sub>
+          → original-to-dual conformal invariance transfer at one loop.
+          <span class="condition"><code>OneLoopCorrectionCalculation</code>; v1 PDF p. 4, equation (2.8)</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>One-loop correction</span><span class="status approximation">controlled approximation</span></div><p>The checked projection retains the logarithmic metric correction, and the source-map audit <code>one_loop_result_retains_controlled_approximation</code> ensures that the final result still depends on its selected approximation regime.</p><span class="source-anchor"><code>gauge_jacobian_requires_dilaton_shift_for_one_loop_conformality</code> · <code>equation_dilshift_retains_logarithmic_metric_correction</code> · <code>EstablishedOneLoopCorrection</code></span></div>
+
+        <p><code>classical_inverse_metric_rule_does_not_supply_one_loop_dilaton_shift</code> keeps the classical background rule separate from the quantum correction. <code>one_loop_conformal_transfer_does_not_establish_all_orders</code> supplies an explicit countermodel to any all-orders promotion.</p>
+      </section>
+
+      <section id="global">
+        <div class="section-head"><span class="section-number">04</span><h2>Multiplier winding closes the compact parent/original equivalence</h2></div>
+        <p class="lead">The compact branch also starts from the bosonic result, not from the one-loop branch. The isometry is now compact U(1), its coordinate is periodic, the worldsheet has noncontractible cycles, and a flat gauge field may carry holonomy.</p>
+
+        <p>The global calculation sums multiplier winding sectors. Its outputs say that winding eliminates the flat holonomy, the integrated gauge curvature is quantized, and the parent path integral is globally equivalent to the original compact model.</p>
+
+        <div class="equation conclusion" id="eq-global">
+          compact U(1) + periodic coordinate
+          + noncontractible worldsheet cycles
+          + possible flat holonomy
+          + multiplier winding sum
+          <br>
+          → holonomy removed
+          + integrated curvature quantized
+          + Z<sub>parent</sub> ≡ Z<sub>original</sub> globally.
+          <span class="condition"><code>CompactGlobalCalculation</code>; v1 PDF pp. 4–5, equations (2.9)–(2.10)</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Compact global completion</span><span class="status paper-derivation">physical setup + holonomy calculation</span></div><p>The theorem establishes global parent/original path-integral equivalence. It does not yet assert original/dual CFT equivalence.</p><span class="source-anchor"><code>compact_multiplier_periodicity_closes_holonomies_and_parent_equivalence</code> · <code>EstablishedCompactGlobalCompletion</code></span></div>
+
+        <p>The countermodel <code>local_dual_reduction_does_not_supply_global_cft_equivalence</code> makes that missing step explicit.</p>
+      </section>
+
+      <section id="quotients">
+        <div class="section-head"><span class="section-number">05</span><h2>Vector and axial quotients establish duality through two different bridges</h2></div>
+        <p class="lead">The quotient route depends on compact global completion. In the selected quotient regime, a self-dual parent carries left and right chiral currents. Vector gauging with the selected left current produces one quotient action; axial gauging with the selected right current produces the other. The quotient pair realizes the original and dual descriptions.</p>
+
+        <div class="equation" id="eq-quotients">
+          self-dual chiral-current parent
+          ⟶<span class="condition">vector gauging</span> S<sub>vector</sub> ↦ original description,
+          <br>
+          self-dual chiral-current parent
+          ⟶<span class="condition">axial gauging</span> S<sub>axial</sub> ↦ dual description.
+          <span class="condition"><code>QuotientConstructionCalculation</code>; v1 PDF pp. 7–9, equations (3.10)–(3.18)</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <h3>The CFT-duality bridge</h3>
+        <p>A left-coordinate sign reversal is a symmetry of the self-dual parent and interchanges the vector and axial gaugings. The encoded bridge requires all three ingredients—compact global completion, sign-reversal symmetry, and gauging interchange—to conclude that the original and dual descriptions are equivalent CFTs.</p>
+
+        <div class="equation conclusion" id="eq-cft-duality">
+          compact global completion
+          + left-coordinate sign-reversal symmetry
+          + vector/axial gauging interchange
+          + explicit duality bridge
+          → original and dual CFT descriptions are equivalent.
+          <span class="condition"><code>SignReversalQuotientDualityBridge</code></span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p><code>sign_reversal_and_gauging_interchange_do_not_by_themselves_establish_global_duality</code> prevents the visible local mechanism from being mistaken for the bridge itself.</p>
+
+        <h3>The correlation bridge</h3>
+        <p>Primary fields are mapped by reversal of their left charge. Correlation data are separately invariant under that reversal. A second explicit bridge combines those facts to yield agreement of mapped correlations. The established quotient construction also retains a primary-field dictionary, total translation on the selected observable sector, and preservation of predictions under that translation.</p>
+
+        <div class="equation conclusion" id="eq-correlations">
+          primary-field left-charge map
+          + correlation-data invariance under left-charge reversal
+          + correlation bridge
+          → mapped correlations agree;
+          <br>
+          exact CFT duality + total observable dictionary
+          + prediction preservation
+          → mapped empirical agreement.
+          <span class="condition"><code>LeftChargeReversalCorrelationBridge</code> · <code>quotient_duality_yields_mapped_prediction_agreement</code></span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p><code>a_left_charge_dictionary_without_sign_invariance_does_not_establish_correlation_agreement</code> blocks the dictionary-only shortcut.</p>
+
+        <h3>Why agreement is not yet explanation</h3>
+        <p>The paper-local explanation relation records that both quotient roles arise from the same compactly completed self-dual current mechanism. The vector role explains the selected observable; the axial role explains its translated observable. This common mechanism realizes an explicit explanatory bridge. Only then does duality transfer the selected explanation.</p>
+
+        <div class="equation conclusion" id="eq-explanation">
+          mapped empirical agreement + physical duality
+          + vector-side explanation by the common quotient mechanism
+          + explanatory bridge
+          → translated axial-side explanation.
+          <span class="condition"><code>SelectedQuotientExplanationTransfer</code>; correlation agreement alone is not used as the bridge</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Quotient duality and explanatory transfer</span><span class="status deduction">two supplied physical bridges + checked semantic transfer</span></div><p>The quotient theorem derives CFT equivalence and mapped correlations from their distinct bridges. A further checked theorem constructs mapped prediction agreement and transfers explanation through the shared quotient mechanism.</p><span class="source-anchor"><code>vector_and_axial_quotients_realize_dual_cft_descriptions</code> · <code>selected_quotient_construction_realizes_explanation_transfer</code></span></div>
+      </section>
+
+      <section id="modes">
+        <div class="section-head"><span class="section-number">06</span><h2>A fixed point becomes a dual singularity while momentum becomes winding</h2></div>
+        <p class="lead">The mode route depends on the established quotient construction. In the compact-global regime it selects a fixed point of the isometry, a momentum mode in the original description, and a winding mode in the dual description.</p>
+
+        <div class="equation conclusion" id="eq-modes">
+          fixed point of the compact isometry
+          + original momentum mode
+          + dual winding mode
+          + supplied mode calculation
+          <br>
+          → dual background singular at the fixed point
+          + momentum mapped to winding
+          + mapped mode correlations agree.
+          <span class="condition"><code>ModeAndSingularityCalculation</code>; v1 PDF pp. 10–11</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Mode and singularity interpretation</span><span class="status interpretation">calculation + interpretive inference</span></div><p>The theorem retains the quotient result, the fixed-point and mode setup, and all three calculated outputs. The source-map audit keeps its interpretive ancestry visible.</p><span class="source-anchor"><code>fixed_points_and_modes_receive_dual_singularity_and_winding_meaning</code> · <code>mode_result_retains_interpretive_status</code></span></div>
+      </section>
+
+      <section id="n2">
+        <div class="section-head"><span class="section-number">07</span><h2>The N=2 extension is an independent parent-action argument</h2></div>
+        <p class="lead">The supersymmetric route begins from its own valid regime. It selects an N=2 sigma-model action, a chiral superfield, a twisted-chiral superfield, and an ordinary gauge multiplet. The gauge multiplet gauges the chiral field in the N=2 parent action; the twisted-chiral field acts as a multiplier constraining that multiplet to be pure gauge.</p>
+
+        <div class="equation conclusion" id="eq-n2">
+          S<sub>parent</sub><sup>N=2</sup>
+          ⟶<span class="condition">eliminate twisted-chiral multiplier</span> S<sub>original</sub><sup>N=2</sup>,
+          <br>
+          S<sub>parent</sub><sup>N=2</sup>
+          ⟶<span class="condition">eliminate gauge multiplet</span> S<sub>dual</sub><sup>N=2</sup>,
+          <br>
+          original potential ↔ dual potential by Legendre transform.
+          <span class="condition"><code>N2DualityCalculation</code>; v1 PDF p. 15, equations (4.15)–(4.17)</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>N=2 Legendre duality</span><span class="status deduction">independent superspace calculation</span></div><p>Opposite eliminations recover the original and produce the dual N=2 actions, while the potential relation remains an explicit calculated output.</p><span class="source-anchor"><code>n2_multiplier_and_gauge_eliminations_give_legendre_dual_models</code> · <code>EstablishedN2Duality</code></span></div>
+      </section>
+
+      <section id="synthesis">
+        <div class="section-head"><span class="section-number">08</span><h2>The complete result is a conjunction, not a promotion of scope</h2></div>
+        <p class="lead">The final theorem assembles seven semantic results: the bosonic dual reduction, one-loop correction, compact global completion, quotient construction, selected quotient explanation transfer, mode-and-singularity interpretation, and N=2 duality. It adds no new physical implication between them.</p>
+
+        <div class="equation conclusion" id="eq-complete">
+          bosonic dual reduction
+          + controlled one-loop correction
+          + compact global completion
+          + quotient CFT construction
+          + explanatory transfer
+          + mode/singularity interpretation
+          + N=2 Legendre duality
+          → complete paper result.
+          <span class="condition"><code>paper_conclusions_from_distinct_routes</code> · <code>CompletePaperResult</code></span>
+          <span class="eqno">(11)</span>
+        </div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">09</span><h2>The bosonic core realizes a grounded shared parent-action reduction</h2></div>
+        <p class="lead">The shared adapter exports the original description and system, selected isometry, original/parent/dual actions, gauge and multiplier fields, bosonic regime, validity, symmetry action, gauging, flatness constraint, gauge fixing, and the two eliminations. The paper-local dual-background-rule calculation, one-loop, global, quotient, mode, and N=2 results are intentionally outside this shared core.</p>
+
+        <div class="equation conclusion" id="eq-shared">
+          established bosonic reduction
+          → applicable shared parent-action route
+          → established shared dual reduction
+          → direct nonvacuous shared reduction.
+          <span class="condition"><code>bosonic_inputs_make_shared_parent_action_route_applicable</code> · <code>bosonic_route_realizes_shared_parent_action_dual_reduction</code> · <code>bosonic_route_exhibits_nonvacuous_shared_parent_action_dual_reduction</code></span>
+          <span class="eqno">(12)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Source-sensitive local dual reductions</span><span class="status paper-derivation">first-order parent route</span></div><p>The bosonic invariant-isometry setup and first-order calculation directly realize two typed derivational reductions: multiplier elimination recovers the selected original action, while gauge-field elimination produces the selected dual action. The source theorem executes both branches without consuming the established shared endpoint. It asserts neither global path-integral nor CFT equivalence.</p><span class="source-anchor"><code>RocekVerlindeParentActionDerivationObtains</code> · <code>bosonic_source_inputs_make_shared_parent_action_route_applicable</code> · <code>bosonic_source_inputs_realize_both_parent_action_derivational_reductions</code> · author TeX lines 274-305</span></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Paired-output structural explanation</span><span class="status paper-derivation">abelian source retained</span></div><p>The raw bosonic setup and first-order calculation explain the paired local phenomenon of recovered original action and produced dual action without consuming an established endpoint or a derivational-reduction wrapper. The typed abelian parent-elimination relation first reconstructs the same shared route and then yields the stricter source-sensitive explanation. This keeps the paper's first-order provenance visible without asserting global path-integral or CFT equivalence.</p><span class="source-anchor"><code>bosonic_source_inputs_realize_structural_parent_action_dual_reduction_explanation</code> · <code>bosonic_source_derivation_makes_shared_parent_action_route_applicable</code> · <code>bosonic_source_inputs_realize_source_structural_parent_action_dual_reduction_explanation</code> · author TeX lines 274-305</span></div>
+
+        <p>The established shared proposition directly retains validity, system description, symmetry action, parent gauging, flatness, gauge fixing, original recovery, and dual production together at the selected model. It stores neither implication-valued elimination contract; checked projections reconstruct both contracts and the applicable route from the direct outputs. The interpretation names conformal sigma-model duality as the theory and the selected compact abelian sigma model as the represented world.</p>
+
+        <div class="equation conclusion" id="eq-grounding">
+          established shared parent-action reduction
+          + bosonic gauged-parent, flatness, and gauge-fixing setup
+          + exact theory use
+          + exact compact-model representation
+          → grounded result
+          → every shared claim transfers to theory and world.
+          <span class="condition"><code>bosonic_route_establishes_grounded_shared_parent_action_result</code> · <code>grounded_parent_action_result_transfers_every_shared_claim</code></span>
+          <span class="eqno">(13)</span>
+        </div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Terms linked throughout the article resolve to these paper-local meanings.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-bosonic-setup" data-concept-definition><h3>Bosonic invariant-isometry setup</h3><p>A valid sigma model whose selected isometry preserves metric, torsion, and dilaton, together with a gauged parent, flatness multiplier, and admissible gauge fixing.</p><span class="source-anchor"><code>BosonicDualReductionSetup</code></span></article>
+          <article class="concept-entry" id="concept-parent" data-concept-definition><h3>Common-parent dual reduction</h3><p>Original recovery by multiplier elimination and dual production by gauge-field elimination from the same first-order action, retaining equation (2.7)'s five metric and torsion-potential component families.</p><span class="source-anchor"><code>EstablishedBosonicDualReduction</code> · <code>equation_dual_retains_all_five_background_component_rules</code></span></article>
+          <article class="concept-entry" id="concept-one-loop" data-concept-definition><h3>One-loop dilaton correction</h3><p>The gauge Jacobian, the value equality Φ<sub>dual</sub> = Φ<sub>original</sub> + ln g<sub>00</sub>, and conformal-invariance transfer restricted to the selected one-loop regime.</p><span class="source-anchor"><code>EstablishedOneLoopCorrection</code> · <code>equation_dilshift_retains_logarithmic_metric_correction</code></span></article>
+          <article class="concept-entry" id="concept-global" data-concept-definition><h3>Compact global completion</h3><p>Multiplier winding removes flat holonomy, quantizes integrated curvature, and establishes parent/original path-integral equivalence.</p><span class="source-anchor"><code>EstablishedCompactGlobalCompletion</code></span></article>
+          <article class="concept-entry" id="concept-quotients" data-concept-definition><h3>Vector and axial quotients</h3><p>The two actions produced by gauging left and right chiral currents of one self-dual parent and realizing the original and dual descriptions.</p><span class="source-anchor"><code>EstablishedQuotientConstruction</code></span></article>
+          <article class="concept-entry" id="concept-duality-bridge" data-concept-definition><h3>Sign-reversal duality bridge</h3><p>The conditional bridge from compact completion, sign symmetry, and gauging interchange to global CFT equivalence.</p><span class="source-anchor"><code>SignReversalQuotientDualityBridge</code></span></article>
+          <article class="concept-entry" id="concept-correlation-bridge" data-concept-definition><h3>Left-charge correlation bridge</h3><p>The conditional bridge from primary-field left-charge mapping and sign-invariant correlation data to mapped correlation agreement.</p><span class="source-anchor"><code>LeftChargeReversalCorrelationBridge</code></span></article>
+          <article class="concept-entry" id="concept-explanation" data-concept-definition><h3>Quotient explanation transfer</h3><p>The transfer of a selected explanation through a common quotient mechanism, beyond mapped empirical agreement.</p><span class="source-anchor"><code>SelectedQuotientExplanationTransfer</code></span></article>
+          <article class="concept-entry" id="concept-modes" data-concept-definition><h3>Mode and singularity interpretation</h3><p>The dual singularity at an isometry fixed point, momentum-to-winding map, and matching mapped-mode correlations.</p><span class="source-anchor"><code>EstablishedModeAndSingularityInterpretation</code></span></article>
+          <article class="concept-entry" id="concept-n2" data-concept-definition><h3>N=2 Legendre duality</h3><p>The independent supersymmetric parent construction with opposite eliminations and Legendre-related potentials.</p><span class="source-anchor"><code>EstablishedN2Duality</code></span></article>
+          <article class="concept-entry" id="concept-complete" data-concept-definition><h3>Complete paper result</h3><p>The conjunction of all six substantive routes plus the quotient explanation-transfer output.</p><span class="source-anchor"><code>CompletePaperResult</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Grounded shared parent-action model</h3><p>The bosonic two-reduction core, including its direct nonvacuous reduction proposition, connected to conformal sigma-model duality and the selected compact abelian sigma model.</p><span class="source-anchor"><code>selectedParentActionDualReductionModel</code> · <code>bosonic_route_exhibits_nonvacuous_shared_parent_action_dual_reduction</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route, claim, step, and non-implication inventory</h2></div>
+        <p>The source map declares seven routes, twenty-nine claims, and twenty-nine sourced steps. Coverage gives every atom paper-local semantics, rebuilds every dependent step from its exact declared <code>ClaimsHold</code> map, certifies every route from exactly its declared predecessors, and proves exhaustive semantic realization.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependency</th><th>Declared output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Bosonic dual reduction</td><td>—</td><td>Common-parent original and dual reductions</td><td><span class="status deferred">definition + deferred calculations + paper derivation</span></td></tr>
+          <tr><td>One-loop correction</td><td>Bosonic</td><td>Jacobian, dilaton shift, one-loop conformal transfer</td><td><span class="status approximation">controlled approximation</span></td></tr>
+          <tr><td>Compact global equivalence</td><td>Bosonic</td><td>Global parent/original completion</td><td><span class="status paper-derivation">physical setup + winding calculation</span></td></tr>
+          <tr><td>Quotient construction</td><td>Global</td><td>Dual CFT quotient result and explanation transfer</td><td><span class="status paper-derivation">two bridges + semantic transfer</span></td></tr>
+          <tr><td>Mode and singularity</td><td>Quotient</td><td>Singularity and momentum–winding interpretation</td><td><span class="status interpretation">physical setup + calculation + interpretation</span></td></tr>
+          <tr><td>N=2 duality</td><td>—</td><td>Legendre-related original and dual models</td><td><span class="status paper-derivation">independent superspace calculation</span></td></tr>
+          <tr><td>Complete paper</td><td>All six routes</td><td>Seven-part conjunction</td><td><span class="status deduction">logical assembly</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Bosonic · <code>bosonic_dual_reduction_route_is_semantically_realized</code></summary><div><code>stateBosonicSetup</code>, <code>supplyBosonicCalculation</code>, <code>buildParentAction</code>, <code>recoverOriginal</code>, <code>produceDual</code>, and <code>deriveBosonicResult</code> certify the independent common-parent route.</div></details>
+        <details><summary>One loop · <code>one_loop_correction_route_is_semantically_realized</code></summary><div><code>stateOneLoopLocalSetup</code>, <code>deriveOneLoopSetup</code>, <code>calculateJacobian</code>, and <code>deriveOneLoopResult</code> combine the checked bosonic result with local one-loop data.</div></details>
+        <details><summary>Compact global · <code>compact_global_equivalence_route_is_semantically_realized</code></summary><div><code>stateGlobalLocalSetup</code>, <code>deriveGlobalSetup</code>, <code>calculateHolonomyRemoval</code>, <code>establishGlobalEquivalence</code>, and <code>deriveGlobalResult</code> combine the checked bosonic result with compact global data.</div></details>
+        <details><summary>Quotients · <code>quotient_construction_route_is_semantically_realized</code></summary><div><code>stateQuotientLocalSetup</code>, <code>deriveQuotientSetup</code>, <code>calculateQuotients</code>, <code>deriveQuotientResult</code>, <code>deriveQuotientExplanationMechanism</code>, and <code>deriveQuotientExplanationTransfer</code> combine the checked compact result with local current data.</div></details>
+        <details><summary>Modes · <code>mode_and_singularity_route_is_semantically_realized</code></summary><div><code>stateModeLocalSetup</code>, <code>deriveModeSetup</code>, <code>calculateModeMap</code>, and <code>deriveModeResult</code> combine the checked quotient result with local fixed-point and mode data.</div></details>
+        <details><summary>N=2 · <code>n2_duality_route_is_semantically_realized</code></summary><div><code>stateN2Setup</code>, <code>calculateN2Dual</code>, and <code>deriveN2Result</code> certify the second independent root.</div></details>
+        <details><summary>Complete paper · <code>complete_paper_route_is_semantically_realized</code></summary><div><code>assembleCompletePaper</code> reopens all seven predecessor claims through its declared premise map and certifies the final conjunction.</div></details>
+
+        <h3>All twenty-nine source-mapped claims</h3>
+        <table><thead><tr><th>Claim</th><th>Paper-local meaning</th><th>Role/status</th></tr></thead><tbody>
+          <tr><td><code>bosonicSetup</code></td><td>Invariant sigma-model and gauged-parent setup</td><td>Setup · definition</td></tr>
+          <tr><td><code>bosonicCalculation</code></td><td>Multiplier and gauge-field elimination contract with equation (2.7)'s five component families</td><td>Setup · deferred calculation</td></tr>
+          <tr><td><code>parentConstruction</code></td><td>First-order action gauges the isometry</td><td>Intermediate · deferred calculation</td></tr>
+          <tr><td><code>originalReduction</code></td><td>Multiplier elimination recovers original</td><td>Intermediate · deferred reduction</td></tr>
+          <tr><td><code>dualReduction</code></td><td>Gauge elimination produces dual and five value-level background rules</td><td>Intermediate · deferred reduction</td></tr>
+          <tr><td><code>bosonicResult</code></td><td>Established common-parent dual reduction</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>oneLoopLocalSetup</code></td><td>Selected one-loop quantum regime</td><td>Setup · controlled approximation</td></tr>
+          <tr><td><code>oneLoopSetup</code></td><td>Checked bosonic result plus one-loop regime</td><td>Intermediate · controlled approximation</td></tr>
+          <tr><td><code>jacobianCalculation</code></td><td>Gauge Jacobian and Φ<sub>dual</sub> = Φ<sub>original</sub> + ln g<sub>00</sub></td><td>Intermediate · deferred calculation</td></tr>
+          <tr><td><code>oneLoopResult</code></td><td>One-loop conformal transfer</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>globalLocalSetup</code></td><td>Compact periodic U(1), cycles, and holonomy data</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>globalSetup</code></td><td>Checked bosonic result plus compact global data</td><td>Intermediate · physical principle</td></tr>
+          <tr><td><code>holonomyCalculation</code></td><td>Winding removal and curvature quantization</td><td>Intermediate · deferred calculation</td></tr>
+          <tr><td><code>globalEquivalence</code></td><td>Parent path integral equivalent to original</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>globalResult</code></td><td>Established compact global completion</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>quotientLocalSetup</code></td><td>Self-dual parent with two chiral currents</td><td>Setup · definition</td></tr>
+          <tr><td><code>quotientSetup</code></td><td>Checked compact completion plus chiral-current data</td><td>Intermediate · definition</td></tr>
+          <tr><td><code>quotientCalculation</code></td><td>Vector/axial quotients, bridges, dictionary, and predictions</td><td>Intermediate · deferred calculation</td></tr>
+          <tr><td><code>quotientExplanationMechanism</code></td><td>Common sign-reversal and charge-map mechanism</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>quotientResult</code></td><td>Dual quotient CFTs with mapped fields and correlations</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>quotientExplanationTransfer</code></td><td>Selected explanation transferred through common mechanism</td><td>Main conclusion · reconstructed paper step</td></tr>
+          <tr><td><code>modeLocalSetup</code></td><td>Fixed point, original momentum, dual winding data</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>modeSetup</code></td><td>Checked quotient result plus fixed-point mode data</td><td>Intermediate · physical principle</td></tr>
+          <tr><td><code>modeCalculation</code></td><td>Dual singularity and momentum–winding map</td><td>Intermediate · deferred calculation</td></tr>
+          <tr><td><code>modeResult</code></td><td>Mapped mode correlations and physical reading</td><td>Main conclusion · interpretive inference</td></tr>
+          <tr><td><code>n2Setup</code></td><td>N=2 fields, gauge multiplet, and parent setup</td><td>Setup · definition</td></tr>
+          <tr><td><code>n2Calculation</code></td><td>Opposite eliminations and Legendre transform</td><td>Intermediate · deferred calculation</td></tr>
+          <tr><td><code>n2Result</code></td><td>Established N=2 duality</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>completePaperResult</code></td><td>Ordered seven-part paper result</td><td>Main conclusion · logical rule</td></tr>
+        </tbody></table>
+
+        <h3>Six formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>An isometry</td><td>Parent-action construction</td><td><code>an_isometry_does_not_supply_the_parent_action_construction</code></td></tr>
+          <tr><td>Classical inverse metric rule</td><td>One-loop logarithmic dilaton shift</td><td><code>classical_inverse_metric_rule_does_not_supply_one_loop_dilaton_shift</code></td></tr>
+          <tr><td>Local dual reduction</td><td>Global CFT equivalence</td><td><code>local_dual_reduction_does_not_supply_global_cft_equivalence</code></td></tr>
+          <tr><td>One-loop conformal transfer</td><td>All-orders conformality</td><td><code>one_loop_conformal_transfer_does_not_establish_all_orders</code></td></tr>
+          <tr><td>Sign-reversal symmetry and gauging interchange</td><td>Global duality without its bridge</td><td><code>sign_reversal_and_gauging_interchange_do_not_by_themselves_establish_global_duality</code></td></tr>
+          <tr><td>Left-charge dictionary</td><td>Charge-sign invariance or correlation agreement</td><td><code>a_left_charge_dictionary_without_sign_invariance_does_not_establish_correlation_agreement</code></td></tr>
+        </tbody></table>
+
+        <h3>Inherited-status audits</h3>
+        <p><code>one_loop_result_retains_controlled_approximation</code> preserves the one-loop restriction in the conformal result’s ancestry. <code>mode_result_retains_interpretive_status</code> preserves the interpretation label of the singularity and mode conclusion.</p>
+
+        <h3>Shared-framework and explanation audits</h3>
+        <p><code>shared_parent_action_model_retains_paper_semantics</code> identifies the exact bosonic shared model. Bosonic inputs make its route applicable and establish the direct eight-relation endpoint; checked framework projections recover the calculation view. <code>parent_action_model_inputs_establish_theory_model_grounding</code> separately consumes the bosonic setup, explicit theory use, and world representation, but neither elimination output, before the grounded result transfers every shared claim. Separately, <code>established_quotient_construction_supplies_shared_explanation_mechanism</code>, <code>common_quotient_mechanism_realizes_explanation_transfer_bridge</code>, and <code>quotient_role_duality_yields_mapped_prediction_agreement</code> preserve the difference between empirical matching and explanatory transfer.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source structure. Five additional source-map audits pin the exact route graph, independent source contracts, and early/late semantic-input lists. <code>every_source_claim_has_semantics</code> covers all twenty-nine claims, and <code>route_semantic_realization_is_exhaustive</code> covers all seven routes. Sigma-model eliminations, functional integration, beta-function transfer, holonomy sums, current algebra, correlation matching, and Legendre transforms remain explicit theorem inputs.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>M. Roček and E. Verlinde, <em>Duality, Quotients, and Currents</em>, hep-th/9110053v1 (1991).</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (40)</h3>
+            <p class="identifier-run"><code>first_order_parent_action_yields_original_and_dual_models</code><span aria-hidden="true"> · </span><code>equation_dual_retains_all_five_background_component_rules</code><span aria-hidden="true"> · </span><code>bosonic_setup_and_reductions_yield_established_dual_reduction</code><span aria-hidden="true"> · </span><code>bosonic_result_and_one_loop_local_setup_yield_one_loop_setup</code><span aria-hidden="true"> · </span><code>gauge_jacobian_requires_dilaton_shift_for_one_loop_conformality</code><span aria-hidden="true"> · </span><code>equation_dilshift_retains_logarithmic_metric_correction</code><span aria-hidden="true"> · </span><code>bosonic_result_and_compact_local_setup_yield_compact_setup</code><span aria-hidden="true"> · </span><code>compact_multiplier_periodicity_closes_holonomies_and_parent_equivalence</code><span aria-hidden="true"> · </span><code>compact_setup_calculation_and_equivalence_yield_completion</code><span aria-hidden="true"> · </span><code>global_result_and_quotient_local_setup_yield_quotient_setup</code><span aria-hidden="true"> · </span><code>vector_and_axial_quotients_realize_dual_cft_descriptions</code><span aria-hidden="true"> · </span><code>quotient_duality_yields_mapped_prediction_agreement</code><span aria-hidden="true"> · </span><code>established_quotient_construction_supplies_shared_explanation_mechanism</code><span aria-hidden="true"> · </span><code>common_quotient_mechanism_realizes_explanation_transfer_bridge</code><span aria-hidden="true"> · </span><code>quotient_role_duality_yields_mapped_prediction_agreement</code><span aria-hidden="true"> · </span><code>selected_quotient_construction_realizes_explanation_transfer</code><span aria-hidden="true"> · </span><code>quotient_result_and_mechanism_realize_explanation_transfer</code><span aria-hidden="true"> · </span><code>quotient_result_and_mode_local_setup_yield_mode_setup</code><span aria-hidden="true"> · </span><code>fixed_points_and_modes_receive_dual_singularity_and_winding_meaning</code><span aria-hidden="true"> · </span><code>n2_multiplier_and_gauge_eliminations_give_legendre_dual_models</code><span aria-hidden="true"> · </span><code>paper_conclusions_from_distinct_routes</code><span aria-hidden="true"> · </span><code>shared_parent_action_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>bosonic_source_inputs_make_shared_parent_action_route_applicable</code><span aria-hidden="true"> · </span><code>bosonic_source_inputs_realize_both_parent_action_derivational_reductions</code><span aria-hidden="true"> · </span><code>bosonic_source_inputs_realize_structural_parent_action_dual_reduction_explanation</code><span aria-hidden="true"> · </span><code>bosonic_source_derivation_makes_shared_parent_action_route_applicable</code><span aria-hidden="true"> · </span><code>bosonic_source_inputs_realize_source_structural_parent_action_dual_reduction_explanation</code><span aria-hidden="true"> · </span><code>bosonic_inputs_make_shared_parent_action_route_applicable</code><span aria-hidden="true"> · </span><code>bosonic_route_realizes_shared_parent_action_dual_reduction</code><span aria-hidden="true"> · </span><code>bosonic_parent_action_realizes_both_derivational_reductions</code><span aria-hidden="true"> · </span><code>bosonic_route_exhibits_nonvacuous_shared_parent_action_dual_reduction</code><span aria-hidden="true"> · </span><code>parent_action_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>bosonic_route_establishes_grounded_shared_parent_action_result</code><span aria-hidden="true"> · </span><code>grounded_parent_action_result_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>classical_inverse_metric_rule_does_not_supply_one_loop_dilaton_shift</code><span aria-hidden="true"> · </span><code>an_isometry_does_not_supply_the_parent_action_construction</code><span aria-hidden="true"> · </span><code>local_dual_reduction_does_not_supply_global_cft_equivalence</code><span aria-hidden="true"> · </span><code>one_loop_conformal_transfer_does_not_establish_all_orders</code><span aria-hidden="true"> · </span><code>sign_reversal_and_gauging_interchange_do_not_by_themselves_establish_global_duality</code><span aria-hidden="true"> · </span><code>a_left_charge_dictionary_without_sign_invariance_does_not_establish_correlation_agreement</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (9)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>bosonic_dual_reduction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>one_loop_correction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>compact_global_equivalence_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>quotient_construction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>mode_and_singularity_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>n2_duality_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_paper_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (10)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>root_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>downstream_local_setups_and_calculations_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>early_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>late_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>one_loop_result_retains_controlled_approximation</code><span aria-hidden="true"> · </span><code>mode_result_retains_interpretive_status</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (29)</h3>
+            <p class="identifier-run"><code>bosonicSetup</code><span aria-hidden="true"> · </span><code>bosonicCalculation</code><span aria-hidden="true"> · </span><code>parentConstruction</code><span aria-hidden="true"> · </span><code>originalReduction</code><span aria-hidden="true"> · </span><code>dualReduction</code><span aria-hidden="true"> · </span><code>bosonicResult</code><span aria-hidden="true"> · </span><code>oneLoopLocalSetup</code><span aria-hidden="true"> · </span><code>oneLoopSetup</code><span aria-hidden="true"> · </span><code>jacobianCalculation</code><span aria-hidden="true"> · </span><code>oneLoopResult</code><span aria-hidden="true"> · </span><code>globalLocalSetup</code><span aria-hidden="true"> · </span><code>globalSetup</code><span aria-hidden="true"> · </span><code>holonomyCalculation</code><span aria-hidden="true"> · </span><code>globalEquivalence</code><span aria-hidden="true"> · </span><code>globalResult</code><span aria-hidden="true"> · </span><code>quotientLocalSetup</code><span aria-hidden="true"> · </span><code>quotientSetup</code><span aria-hidden="true"> · </span><code>quotientCalculation</code><span aria-hidden="true"> · </span><code>quotientExplanationMechanism</code><span aria-hidden="true"> · </span><code>quotientResult</code><span aria-hidden="true"> · </span><code>quotientExplanationTransfer</code><span aria-hidden="true"> · </span><code>modeLocalSetup</code><span aria-hidden="true"> · </span><code>modeSetup</code><span aria-hidden="true"> · </span><code>modeCalculation</code><span aria-hidden="true"> · </span><code>modeResult</code><span aria-hidden="true"> · </span><code>n2Setup</code><span aria-hidden="true"> · </span><code>n2Calculation</code><span aria-hidden="true"> · </span><code>n2Result</code><span aria-hidden="true"> · </span><code>completePaperResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (29)</h3>
+            <p class="identifier-run"><code>bosonicSetup</code><span aria-hidden="true"> · </span><code>bosonicCalculation</code><span aria-hidden="true"> · </span><code>parentConstruction</code><span aria-hidden="true"> · </span><code>originalReduction</code><span aria-hidden="true"> · </span><code>dualReduction</code><span aria-hidden="true"> · </span><code>bosonicResult</code><span aria-hidden="true"> · </span><code>oneLoopLocalSetup</code><span aria-hidden="true"> · </span><code>oneLoopSetup</code><span aria-hidden="true"> · </span><code>jacobianCalculation</code><span aria-hidden="true"> · </span><code>oneLoopResult</code><span aria-hidden="true"> · </span><code>globalLocalSetup</code><span aria-hidden="true"> · </span><code>globalSetup</code><span aria-hidden="true"> · </span><code>holonomyCalculation</code><span aria-hidden="true"> · </span><code>globalEquivalence</code><span aria-hidden="true"> · </span><code>globalResult</code><span aria-hidden="true"> · </span><code>quotientLocalSetup</code><span aria-hidden="true"> · </span><code>quotientSetup</code><span aria-hidden="true"> · </span><code>quotientCalculation</code><span aria-hidden="true"> · </span><code>quotientExplanationMechanism</code><span aria-hidden="true"> · </span><code>quotientResult</code><span aria-hidden="true"> · </span><code>quotientExplanationTransfer</code><span aria-hidden="true"> · </span><code>modeLocalSetup</code><span aria-hidden="true"> · </span><code>modeSetup</code><span aria-hidden="true"> · </span><code>modeCalculation</code><span aria-hidden="true"> · </span><code>modeResult</code><span aria-hidden="true"> · </span><code>n2Setup</code><span aria-hidden="true"> · </span><code>n2Calculation</code><span aria-hidden="true"> · </span><code>n2Result</code><span aria-hidden="true"> · </span><code>completePaperResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (29)</h3>
+            <p class="identifier-run"><code>stateBosonicSetup</code><span aria-hidden="true"> · </span><code>supplyBosonicCalculation</code><span aria-hidden="true"> · </span><code>buildParentAction</code><span aria-hidden="true"> · </span><code>recoverOriginal</code><span aria-hidden="true"> · </span><code>produceDual</code><span aria-hidden="true"> · </span><code>deriveBosonicResult</code><span aria-hidden="true"> · </span><code>stateOneLoopLocalSetup</code><span aria-hidden="true"> · </span><code>deriveOneLoopSetup</code><span aria-hidden="true"> · </span><code>calculateJacobian</code><span aria-hidden="true"> · </span><code>deriveOneLoopResult</code><span aria-hidden="true"> · </span><code>stateGlobalLocalSetup</code><span aria-hidden="true"> · </span><code>deriveGlobalSetup</code><span aria-hidden="true"> · </span><code>calculateHolonomyRemoval</code><span aria-hidden="true"> · </span><code>establishGlobalEquivalence</code><span aria-hidden="true"> · </span><code>deriveGlobalResult</code><span aria-hidden="true"> · </span><code>stateQuotientLocalSetup</code><span aria-hidden="true"> · </span><code>deriveQuotientSetup</code><span aria-hidden="true"> · </span><code>calculateQuotients</code><span aria-hidden="true"> · </span><code>deriveQuotientExplanationMechanism</code><span aria-hidden="true"> · </span><code>deriveQuotientResult</code><span aria-hidden="true"> · </span><code>deriveQuotientExplanationTransfer</code><span aria-hidden="true"> · </span><code>stateModeLocalSetup</code><span aria-hidden="true"> · </span><code>deriveModeSetup</code><span aria-hidden="true"> · </span><code>calculateModeMap</code><span aria-hidden="true"> · </span><code>deriveModeResult</code><span aria-hidden="true"> · </span><code>stateN2Setup</code><span aria-hidden="true"> · </span><code>calculateN2Dual</code><span aria-hidden="true"> · </span><code>deriveN2Result</code><span aria-hidden="true"> · </span><code>assembleCompletePaper</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (7)</h3>
+            <p class="identifier-run"><code>bosonicDualReduction</code><span aria-hidden="true"> · </span><code>oneLoopCorrection</code><span aria-hidden="true"> · </span><code>compactGlobalEquivalence</code><span aria-hidden="true"> · </span><code>quotientConstruction</code><span aria-hidden="true"> · </span><code>modeAndSingularity</code><span aria-hidden="true"> · </span><code>n2Duality</code><span aria-hidden="true"> · </span><code>completePaper</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (7)</h3>
+            <p class="identifier-run"><code>firstOrderParentReduction</code><span aria-hidden="true"> · </span><code>oneLoopDilatonCorrection</code><span aria-hidden="true"> · </span><code>compactHolonomyCompletion</code><span aria-hidden="true"> · </span><code>chiralCurrentQuotients</code><span aria-hidden="true"> · </span><code>modeAndSingularityInterpretation</code><span aria-hidden="true"> · </span><code>supersymmetricLegendreDuality</code><span aria-hidden="true"> · </span><code>completeAssessment</code></p>
+          </div>
+        </div>
+      </details>
+          <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="bosonicDualReduction">
+        <h3 data-route-field="identifier"><code>bosonicDualReduction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>firstOrderParentReduction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateBosonicSetup</code>, <code>supplyBosonicCalculation</code>, <code>buildParentAction</code>, <code>recoverOriginal</code>, <code>produceDual</code>, <code>deriveBosonicResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>bosonicResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="oneLoopCorrection">
+        <h3 data-route-field="identifier"><code>oneLoopCorrection</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>oneLoopDilatonCorrection</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>bosonicDualReduction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateOneLoopLocalSetup</code>, <code>deriveOneLoopSetup</code>, <code>calculateJacobian</code>, <code>deriveOneLoopResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>oneLoopResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="compactGlobalEquivalence">
+        <h3 data-route-field="identifier"><code>compactGlobalEquivalence</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>compactHolonomyCompletion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>bosonicDualReduction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateGlobalLocalSetup</code>, <code>deriveGlobalSetup</code>, <code>calculateHolonomyRemoval</code>, <code>establishGlobalEquivalence</code>, <code>deriveGlobalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>globalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="quotientConstruction">
+        <h3 data-route-field="identifier"><code>quotientConstruction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>chiralCurrentQuotients</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>compactGlobalEquivalence</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateQuotientLocalSetup</code>, <code>deriveQuotientSetup</code>, <code>calculateQuotients</code>, <code>deriveQuotientResult</code>, <code>deriveQuotientExplanationMechanism</code>, <code>deriveQuotientExplanationTransfer</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>quotientResult</code>, <code>quotientExplanationTransfer</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="modeAndSingularity">
+        <h3 data-route-field="identifier"><code>modeAndSingularity</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>modeAndSingularityInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>quotientConstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateModeLocalSetup</code>, <code>deriveModeSetup</code>, <code>calculateModeMap</code>, <code>deriveModeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>modeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="n2Duality">
+        <h3 data-route-field="identifier"><code>n2Duality</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>supersymmetricLegendreDuality</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateN2Setup</code>, <code>calculateN2Dual</code>, <code>deriveN2Result</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>n2Result</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completePaper">
+        <h3 data-route-field="identifier"><code>completePaper</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completeAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>bosonicDualReduction</code>, <code>oneLoopCorrection</code>, <code>compactGlobalEquivalence</code>, <code>quotientConstruction</code>, <code>modeAndSingularity</code>, <code>n2Duality</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompletePaper</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completePaperResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving seven routes, twenty-nine claims and sourced steps, two independent route roots, twelve independent source contracts, local parent-action reduction, equation (2.7)'s five value-level component families, equation (2.8)'s logarithmic dilaton shift, its direct nonvacuous shared projection, one-loop control, compact holonomy completion, two quotient bridges, mapped empirical agreement, distinct explanatory transfer, interpretive momentum–winding and singularity meaning, N=2 Legendre duality, shared grounding, six countermodels, five premise/dependency audits, and two status audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/RocekVerlinde1991.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/RocekVerlinde1991/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/RocekVerlinde1991/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-bosonic-setup","label":"Setup: invariant sigma model","terms":["bosonic invariant-isometry setup","invariant sigma-model background","invariant abelian isometry","valid bosonic regime"]},
+      {"target":"concept-parent","label":"Construction: common parent","terms":["common-parent dual reduction","bosonic parent-action reduction","first-order parent action","parent-action reduction","bosonic reduction"]},
+      {"target":"concept-one-loop","label":"Approximation: one-loop correction","terms":["one-loop dilaton correction","one-loop correction","one-loop conformal transfer","gauge-integration Jacobian","dilaton shift"]},
+      {"target":"concept-global","label":"Global: compact completion","terms":["compact global completion","compact-global branch","global parent/original equivalence","multiplier winding","flat holonomy"]},
+      {"target":"concept-quotients","label":"Construction: vector/axial quotients","terms":["vector and axial quotients","vector/axial quotient duality","quotient construction","self-dual chiral-current parent","quotient pair"]},
+      {"target":"concept-duality-bridge","label":"Bridge: sign-reversal duality","terms":["sign-reversal duality bridge","CFT-duality bridge","left-coordinate sign reversal","gauging interchange","global CFT equivalence"]},
+      {"target":"concept-correlation-bridge","label":"Bridge: left-charge correlations","terms":["left-charge correlation bridge","correlation bridge","left-charge dictionary","mapped correlations","correlation-data invariance"]},
+      {"target":"concept-explanation","label":"Semantics: explanation transfer","terms":["quotient explanation transfer","explanatory transfer","explanatory bridge","common quotient mechanism","selected explanation"]},
+      {"target":"concept-modes","label":"Interpretation: modes and singularity","terms":["mode and singularity interpretation","mode-and-singularity interpretation","dual singularity","momentum–winding exchange","momentum-to-winding map"]},
+      {"target":"concept-n2","label":"Extension: N=2 duality","terms":["N=2 Legendre duality","N=2 parent action","N=2 construction","Legendre-related potentials"]},
+      {"target":"concept-complete","label":"Conclusion: complete paper","terms":["complete paper result","final theorem","seven semantic results"]},
+      {"target":"concept-shared","label":"Framework: grounded parent action","terms":["grounded shared parent-action model","shared parent-action reduction","selected compact abelian sigma model","conformal sigma-model duality"]},
+      {"target":"eq-parent-setup","label":"Equation 1: parent setup","terms":["flatness multiplier","admissible gauge fixing","metric, torsion, and dilaton"]},
+      {"target":"eq-bosonic","label":"Equation 2: two reductions","terms":["eliminating the multiplier","eliminating the gauge field","dual background rules"]},
+      {"target":"eq-one-loop","label":"Equation 3: one-loop transfer","terms":["selected one-loop regime","all-orders conformal result"]},
+      {"target":"eq-global","label":"Equation 4: holonomy completion","terms":["noncontractible worldsheet cycles","integrated curvature quantized","parent path integral"]},
+      {"target":"eq-quotients","label":"Equation 5: quotient pair","terms":["vector gauging","axial gauging","left and right chiral currents"]},
+      {"target":"eq-cft-duality","label":"Equation 6: CFT bridge","terms":["original and dual descriptions","equivalent CFTs"]},
+      {"target":"eq-correlations","label":"Equation 7: mapped agreement","terms":["primary-field left-charge map","total observable dictionary","prediction preservation","mapped empirical agreement"]},
+      {"target":"eq-explanation","label":"Equation 8: explanation bridge","terms":["agreement is not yet explanation","translated axial-side explanation"]},
+      {"target":"eq-modes","label":"Equation 9: modes and singularity","terms":["fixed point of the compact isometry","original momentum mode","dual winding mode"]},
+      {"target":"eq-n2","label":"Equation 10: N=2 reductions","terms":["twisted-chiral multiplier","ordinary gauge multiplet","Legendre transform"]},
+      {"target":"eq-complete","label":"Equation 11: synthesis","terms":["seven-part conjunction"]},
+      {"target":"eq-shared","label":"Equation 12: shared reduction","terms":["applicable shared parent-action route","direct nonvacuous shared reduction"]},
+      {"target":"eq-grounding","label":"Equation 13: grounded transfer","terms":["exact theory use","exact compact-model representation","every shared claim"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

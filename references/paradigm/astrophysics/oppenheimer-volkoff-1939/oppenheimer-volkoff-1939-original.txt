@@ -1,0 +1,621 @@
+FEBRUARY 15, 1939                              PH YS ICAL        REVIEW                                   VOLUM E 55
+
+                                        On Massive Neutron Cores
+                                      J. R, OPPENHEIMER AND G. M. VOLKOFF
+                         Department   of Physics, University of California, Berkeley, California
+                                               (Received January 3, 1939)
+
+               It has been suggested that, when the pressure within stellar matter becomes high enough,
+            a new phase consisting of neutrons will be formed. In this paper we study the gravitational
+            equilibrium of masses of neutrons, using the equation of state for a cold Fermi gas, and general
+            relativity. For masses under —,Q only one equilibrium solution exists, which is approximately
+            described by the nonrelativistic Fermi equation of state and Newtonian gravitational theory.
+            For masses —,'Q &m&-,'Q two solutions exist, one stable and quasi-Newtonian,           one more
+            condensed, and unstable. For masses greater than 4 Q there are no static equilibrium solutions.
+            These results are qualitatively confirmed by comparison with suitably chosen special cases
+            of the analytic solutions recently discovered by Tolman. A discussion of the probable eEect
+            of deviations from the Fermi equation of state suggests that actual stellar matter after the
+            exhaustion of thermonuclear sources of energy will, if massive enough, contract indefinitely,
+            although more and more slowly, never reaching true equilibrium.
+
+
+
+
+                  I. INTRoDUcTIQN                             investigation would afford some insight into the
+ ~ OR the application of the methods commonly                 more general situation where the generation of
+      used in attacking the problem of stellar                energy is taken into account. Although such a
+                                                              model gives a good description of a white dwarf
+structure' the distribution of energy sources and
+their dependence on the physical conditions
+                                                              star in which most of the material is supposed to
+within the star must be known. Since at the time
+                                                              be in a degenerate state with a zero point energy
+                                                              high compared to thermal energies of even 10'
+of Eddington's original studies not much was
+known about the physical processes responsible
+                                                              degrees, and such that the pressure is determined
+                                                              essentially by the density only and not by the
+for the generation of energy within a star,
+various mathematically convenient assumptions
+                                                              temperature, still it would fail completely to
+                                                              describe a normal main sequence star, in which
+were made in regard to the energy sources, and
+                                                              on the basis of the Eddington model the stellar
+these led to different star models (e.g. the
+                                                              material is nondegenerate, and the existence of
+Eddington model, the point source model, etc. ).
+It was found that with a given equation of state              energy sources and of the consequent temperature
+                                                              and pressure gradients plays an important part in
+for the stellar material many important properties
+                                                              determining     the equilibrium    conditions. The
+of the solutions (such as the mass-luminosity
+                                                              stability of a model in which the energy sources
+law) were quite insensitive to the choice of
+                                                              have to be taken into account is known to depend
+assumptions about the distribution of energy
+                                                              also on the temperature sensitivity of the energy
+sources, but were common to a wide range of
+                                                              sources and on the presence or absence of a
+models.
+                                                              time-lag in their response to temperature changes.
+   In 1932 Landau' proposed that instead of
+                                                              However, if the view which seems plausible at
+making arbitrary     assumptions  about energy
+sources chosen merely for mathematical      con-              present is adopted that the principal sources of
+venience, one should attack the problem by first              stellar energy, at least in main sequence stars, are
+investigating the physical nature of the equi-                thermonuclear reactions, then the limiting case
+librium of a given mass of material in which no               considered by Landau again becomes of interest
+energy is generated, and from which there is no               in the discussion of what will eventually happen
+radiation, presumably in the hope that such an                to a normal main sequence star after all the
+                                                              elements available for thermonuclear reactions
+   ~A. Eddington, The Internal Constitution of the Stars
+(Cambridge     University  Press, 1926); B. Stromgren,        are used up. Landau showed that for a model
+Ergebn. Exakt. Naturwiss. 10, 465 (1937); Short summary       consisting of a cold degenerate Fermi gas there
+in G. Gamow, Phys. Rev. 53, 595 (1938).
+   ' L. Landau, Physik. Zeits. Sowjetunion 1, 285 (1932).     exist no stable equilibrium configurations for
+                                                          3 74
+                                    MASSIVE NEUTRON                    CORES
+masses greater than a certain critical mass, all            investigation seeks to establish what differences
+larger masses tending to collapse. For a mixture            are introduced into the result if general relativistic
+of electrons and nuclei in which on the average             gravitational theory is used instead of Newtonian,
+there are two protonic masses per electron                  and if a more exact equation of state is used. A
+Landau found the critical mass to be roughly                discussion of the general relativistic treatment of
+1.5 Q, and in general the critical mass is inversely        the equilibrium of spherically symmetric distri-
+proportional     to the square of the mass per              butions of matter is first given, and then the
+particle obtained by spreading out the total mass           special ideal case of a cold neutron gas is treated.
+over only those particles which essentially de-             A discussion of the results, and comparison with
+termine the pressure of the Fermi gas.                      some results of Professor R. C. Tolman reported
+   The possibility has been suggested' that in              in an accompanying        paper are given in the
+sufficiently massive stars after all the thermo-            concluding sections.
+nuclear sources of energy, at least for the central
+material of the star, have been exhausted a                 II. RELATIVISTIC TREATMENT OF EQUILIBRIUM
+condensed neutron core would be formed. The
+minimum mass for which such a core would be                    It is known' that the most general static line
+stable has been estimated by Oppenheimer and                element exhibiting spherical symmetry may be
+Serber, ' who on taking into account some effects           expressed in the form
+of nuclear forces give approximately 0.1Q as a                   ds' =     e "dr'       'd8'
+                                                                                       r—             '      d@'+e"dt'
+                                                                                                     r—sin' g—
+reasonable minimum mass. The gradual growth                                                                                             (&)
+of such a core with the accompanying liberation                                                      X = X(r),            v   = r(r).
+of gravitational energy is suggested by Landau as
+                                                            If the matter supports no transverse stresses and
+a possible source of stellar energy.
+                                                            has no mass motion, then its energy momentum
+   In this connection it seems of interest to ask
+                                                            tensor is given by'
+whether this model of the final state of a star can
+be right for arbitrarily heavy stars, i.e. , to                          Tg' —Tg' —       T'= —p                    T44= p
+investigate whether there is an upper limit to the
+possible size of such a neutron core. Landau's              where p and p are respectively the pressure and
+original result for a cold relativistically degenerate      the macroscopic energy density measured in
+Fermi gas quoted above gives in the case of a               proper coordinates. With these expressions for
+neutron gas an upper limit of about 6Q beyond               the line element and for the energy momentum
+which the core would not be stable but would                tensor, and with the cosmological constant A
+tend to collapse. Two objections might be raised            taken equal to zero, Einstein's field equations
+against this result. One is that it was obtained on         reduce to:~
+the basis of Newtonian gravitational theory while
+                                                                                            (v   1$ —1
+                                                                                               —+—
+for such high masses and densities general                                  8 p=e "i                 —,
+relativistic effects must be considered. The other                                          E.   r     r')      )
+                                                                                                                     r'
+one is that the Fermi gas was assumed to be                                                 pX'             l
+                                                                                 p=e-"( ———)+—,         1            1
+relativistically degenerate throughout the whole                            8m                                                          (4)
+core, while it might be expected that on the one                                            E.   r      r'&
+hand, because of the large mass of the neutron,
+                                                                                dp        (p+ p),
+the nonrelativistically      degenerate equation of
+state might be more appropriate over the greater                                df               2
+part of the core, and on the other hand the
+                                                            where primes denote differentiation with respect
+gravitational effect of the kinetic energy of the
+neutrons could not be neglected. The present
+                                                            to r. These three equations together with the
+                                                            equation of state of the material p=p(p) de-
+  ' G. Gamow, Atomic Nuclei and Nuclear Transformations
+(Oxford, 1936), second edition, p, 234. L. Landau, Nature     ' R. C. Tolman,        Relativity,      Thermodynamics              and Cos-
+141, 333 (1938) and others.                                                 1934), pp. 239-241.
+                                                            molof, y (Oxford,
+  4
+    J. R. Oppenheimer and R. Serber, Phys. Rev. 54, 540       'R, C. Tolman, reference 5, p. 243.
+(&938).                                                       ' R. C. Tolman, reference 5, p. 244.
+376                                     J. R. OPPENHEIMER                              AND      G. M. VOLKOFF
+
+termine the mechanical equilibrium of the matter                                          Equations (9) and (10) form a system of two
+distribution as well as the dependence of the                                          first-order equations in        I
+                                                                                                                  and p. Starting with
+g»'s on r.                                                                             some initial values u=u&& p= p&& at r=0, the two
+   The boundary of the matter distribution is the                                      equations are integrated simultaneously to the
+value of r = rb for which P =0, and such that for                                      value r=rb where P=O, i.e. , until the boundary
+           )
+r (rb, p 0. For r (rb the solution depends on the
+equation of state of the material connecting p
+                                                                                       of the matter distribution is reached. The value
+                                                                                       of u=u~ at r =r~ determines the value of e"("b) at
+and p. For many equations of state a sharp                                             the boundary, and this is joined continuously
+boundary exists with a finite value of rb.                                             across the boundary to the exterior solution,
+   In empty space surrounding the spherically                                          making
+symmetric distribution of matter p = p = 0, and
+Schwarzschild's exterior solution is obtained:                                            Nb
+                                                                                               ——
+                                                                                                rb
+                                                                                                   L1 —
+                                                                                                                    ( 2m) =m.
+                                                                                                       e "&"'&7=—1 — 1 —
+                                                                                                                rb
+                                                                                                                           (             ~
+
+
+                                                                                                2                  2
+          e "&'& =1+A/r,                   e" &'& =B(1+A/r)                     (6)
+                                                                                       Thus the mass of this spherical distribution of
+ The constants A and 8 are fixed by the require-
+                                                                                       matter as measured by a distant observer is
+ ment that at great distances away from the
+.matter distribution the g„„'s must go over into                                                                       I
+                                                                                       given by the value I& of at r=rb.
+                                                                                          The following restrictions must be made on the
+ their weak-field form, i.e. , 8 = 1, A = —2m where
+                                                                                       choice of p&& and u&&, the initial values of p and u
+ m is the total Newtonian mass of the matter as
+                                                                                       at r=O:
+ calculated by a distant observer. '
+    Inside the boundary Eqs. (3), (4) and (5) may
+                                                                                          (a) In accordance with its physical meaning as
+                                                                                       pressure, P&&~0.
+ be rewritten as follows. Using the equation of
+ state p = p(p) Eq. (5) may be immediately                                                (b) From Eq. (8) it is seen that for all finite
+                                                                                       values of e ", up=0. Since g~~ ——      e" must never
+ integrated.
+                                         v&~&
+                                                                                       be positive, F0=0 for infinite values of e—~ at the
+                                                     2dp
+           v(r) = I (rb)—                                                              origin. However, it may be shown that of all the
+                                                p+ p(p)                                finite values of p&& at the origin p&& ——0 is the only
+                                                     v&~&
+                                                                                       one compatible with a negative value of No, and
+                                                                 2dp
+            v(r)          gv(rb)   eXp                                                 that for equations of state of the type occurring
+                                                 o          p+ p(p)                    in this problem even this possibility is excluded,
+                                                                                       so that No must vanish. '
+The constant e"'"b) is determined                                 by making e"            (c) A special investigation for any particular
+continuous across the boundary.                                                        equation of state must be made to see whether
+                                                                                       solutions exist in which O~u&I — and p —
+      e" &"& =
+                 ~
+                     1      —
+                          —2m' exp
+                             rb 4
+                                    ~
+
+
+                                                 ~&&
+                                                      &
+                                                          v&"&
+                                                                  2dp
+
+                                                                 P+P(P)
+                                                                                (7)    as r-+0.
+                                                                                                                               —   0&&    b ~
+
+
+
+
+Thus e" is known as a function of r if p is known                                            III. PARTIcULAR EQUATIoNs QF STATE
+as a function of r Further in. Eq. (4) introduce a                                        The above arguments show that Eqs. (9) and
+new variable
+         u(r) =-', r(1 —e ") or
+Then Eq. (4) becomes:
+                                                      e
+                                                          —"=1—
+                                                                       2N/r     (8).   (10) together with a given equation of state
+                                                                                       completely determine the distribution of matter.
+                                                                                         ' This can be seen from the following argument. Having
+                                                                                       chosen some particular value of p0 one may usually repre-
+                                         = 4sp(p) r'.                         . (9)    sent the equation of state in that pressure range by p =E'p'
+                              du/dr                                                    with some appropriate value of s. Using this equation of
+                                                                                       state and taking the approximate form of Eq. (10) near
+In Eq. (3) replace e " by its value from (8) and v'                                    the origin for the case 10&0, and finite p0, one obtains:
+by its value from (5). It becomes:                                                                       e e+.2rV) &+I:~
+                                                                                                         dr         2r
+                                   p+ p(p)
+                                            $4&rpr'+ u7                        (10).   Integration of this equation shows that for s &1 p0~0 can
+                     dr            r(r —2u)                                            not be satisfied, and for s~1 only the value p0=0 is
+                                                                                       possible. For the equations of state used in this problem
+  ' R. C. Tolman, reference 5, p. 203.                                                 always s&j. holds. It may also be noted that the above
+  ' R. C. Tolman, reference 5, pp. 203 and 207.                                        equation together with Eq. (7) show that e"(")~~ as r~0.
+                                         MASSI VE NEUTRON                   CORES
+
+The assumption p=const. , Up=0 makes it pos-                      These equations     are to be integrated from the
+sible to integrate Eqs. (9) and (10) explicitly                   values N=O, t=tp at r=O to r=r~ where tg=O
+and leads to Schwarzschild's interior solution.              "    (which makes p=0), and u=uq.
+Other matter distributions      corresponding     to                 A note must be made of the units employed
+other equations of state are given by Professor                   in these equations. Eqs. (3), (4) and (3) from
+Tolman in an accompanying paper.                                  which (16) and (17) are derived are stated in
+   If the matter is taken to consist of particles of                                      "
+                                                                  relativistic units, i.e. , such that c=1, G=1 (c is
+rest mass pp obeying Fermi statistics, and their                  the velocity of light, G is the gravitational
+thermal energy" and all forces between them are                   constant). This determines the unit of time and
+neglected, then it may be shown that a para-                      the unit of mass in terms of a still arbitrary unit
+metric form for the equation of state is:"                        of length. The unit of length is now fixed by the
+                            —t),                                  requirement that Z=1/4m. Eqs. (16) and (17)
+          p =Z(sinh t                                      (11)   now become:
+         p= '—                 +3t),
+             ,Z(sinh t 8sinh 2t—                           (12)
+where    Z = nu04c'/4It'                                   (13)
+                                                                  —= r'(sinh
+                                                                  dQ
+                                                                                 t      t),        —                            (18)
+                                                                  dr
+
+and        t=4log
+                          (p + 1+](p &' *&                 (14)                               sinh t —2 sinh 2t
+                      /
+
+                          Luoc          ( +pc J    )              dr      r(r     2u) cos—
+                                                                                         h t                  h -,'t+3
+                                                                                                          4cos—
+where   p is the maximum momentum in the                                    X Pr'(sinh t+8 sinh ', t+3t) +-u).                  (19)
+Fermi distribution and is related to the proper
+particle density N/V by                                           The unit of length has been fixed to be
+                                 8x                                                            1( hp&           c
+                           V     3h'                                                          s. E poc&       (uoG)&
+Substituting the above expressions                for p and p
+                                                                  while the unit of mass is
+into Eqs. (9) and (10) one gets:
+
+—=4sr'Z(sinh t t),
+dQ
+
+dr
+                                              —            (16)
+                                                                                              c'
+                                                                                              G
+                                                                                                   a=—
+                                                                                                     1t lt )&
+                                                                                                     vr   ( @pc) (uoG')
+                                                                                                                       c'
+                                                                                                                            &
+
+
+
+
+dt           4            sinh t —2 sinh -', t                   For a neutron gas a=1.36X10'cm, b=1.83)&10"
+                                                                    The general character of the solution is seen
+ dr       r(r 2u) cosh t —      4cosh -', t+3—                   g.
+                                                                 to be independent of the mass of the neutron
+   X [(4/3)sZr'(sinh t 8sinh t+3t)—     —',
+                                                 +u    j   (17). which determines only the scale of the result.
+   "R. C. Tolman, reference 5, pp. 246-247.                         No way was found to carry out the integration
+   '~The condition for thermal equilibrium in a static           analytically, so Eqs. (18) and (19) were inte-
+gravitational field is given by Tolman (reference 5, p. 318)
+as T0(g44)& = const. where T0 is the proper temperature. The     grated numerically for several finite values of $p.
+equilibrium state of a matter distribution which no longer       For all these cases up was taken to be equal to
+radiates appreciably corresponds to a low surface tempera-
+ture T0. If g« is everywhere finite, then T0 will be small       zero,  since the equation of state near the origin
+throughout the matter distribution. For those singular           for finite to behaves like p(p) =Zp*, s(1. The
+solutions in which g44 vanishes at the origin it is conceivable
+that the central temperature may be high. However, on first four entries in Table I were thus obtained.
+the one hand from Eq. (7) it is seen that the vanishing of g«       For to — + ~ Eqs. (18) and (19) may be replaced
+at the origin. corresponds to infinite central pressure, and in
+this limit   the  equation
+p=3P so that temperature
+                            of state  given  below   reduces
+                              introduces no radically new
+eEects, and on the other hand zero values of g44 indicate
+the slowing down of all physical processes near the origin
+and thus may correspond to nonstatic solutions describing
+                                                              to by  their  asymptotic
+                                                                                du/dr         'r'e'-
+                                                                                        expressions:
+                                                                                          =,
+                                                                                                               -r3
+                                                                                                                                (20)
+
+states which have not yet attained equilibrium, and which                                                       —e'+n .         (21)
+                                                                                                   r(r —2u) 6
+are not discussed in this paper.
+   i' Cf. S. Chandrasekhar, Monthly Notices of R.A. S. 95,                           dr
+222 (1935), but introduce energy density in place of his tnass
+density.                                                            '4 R. C. Tolman,      reference 5, pp. 201—202.
+                                    8. .    OPPEXHEr MFR. AND G. M. VOLKOFF
+An exact solutloQ              of these equations 18:                      FGI very SIQRll vRlues of t thc cquRtlon of
+                     e'=3/7r',             u =3r/14,          (22)
+                                                                        state (11), (12) reduces to p = Ep'@ and
+                                                                        Using this equation of state and Newtonian
+                                                                                                                      ~ f.          j
+which    corresponds to to= Oc, so=0. A cRlcful                         gravitational theory (which is expected to give a
+examination of Eqs. (20) and (21) shows that                            good result for small masses and densities), one
+there are no other solutions corresponding to                           finds that )~III&, or that m~t&. Fig. 1 gives a
+to   ~, 0=NO= —~. The exact solution (22) of                            schelTlatlc plot of thc dependence of 8$ on go foI"
+the RppfoxllllRte eqllR'tlolis (20) Rnd (21) was                        thc cRsc thRt the clcmental y pR1 tlcles Rre
+taken out to that value of r where k=6 (the                             neutrons. The mass m is plotted in units of
+approximation in the form of Eq. (20) and (21)                          sun's mass (2 && 10" g) against tan ' to. The curve
+                            —
+lt qUlte good for $ 6), and then the llltegl R'tloll                    ncal the orlgln 18 dotted since) Rs ha8 been
+of the exact equations (18) and (19) was carried                        already pointed out, a neutron core with a mass
+out numericRHy to r=rf, ~here /=0. This gave                            less than about 0 j. Q wiH disintegrate        into
+the last entry in Table I.                                              nuclei Rnd clcctrons.
+   It 18 of lntcIcst to Rsk Whether perhaps R                              The striking feature of the curve is that the
+6nlte gravItatlonal IDRss 1Tllght col respond to RQ                     IQass lncrcRscs %'Ith lncICRSlng Io until R maxi-
+infinite number of partlclcs, Rnd Rn infinite                           mum ls reached at about /0=3, after vrhich the
+gI'RvltRtlonal blndlng cncrgy. It ITlRy bc sceQ                         curve drops until a value roughly     Q is reached
+                                                                                                                     ~~
+
+
+that this is not the case by the following argu-                                  ~.
+                                                                        for fo — In other words no static solutions Rt
+ment. Although thc propel particle density                              Rll exist for m & Q, two solutions exist for all ns
+                                                                                              43
+
+becomes inhnite ~hen the central pressure be-                           ln -Q &m&-Q Rnd one solution exists for Rll
+comes in6nite, still it remains integrable, so that                     m,   &-'Q.
+the total number of particles ahvays remains                               Some insight into this situation may be gained
+6nite. The element of proper volume of a                                from the following considerations. IQ the non-
+spherical shell is 4m'~~'r'dr. As the solution of                       relativistic polytrope solutions of Emden« the
+thc RpproxllrlRtc cquRtlons shows 1Q the Qclgh-                         equation of state was assumed to be p=Zp'I
+borhood of the origin:                                                   =Xp'+'~". Solutions which at 6rst sight seem to
+                                                                        be qlll'te sRtlsfRC'tory (I.e. , glvlllg R fln1te 111Rss
+                                                                        within a 6nite radius) were found for values of
+                                                                        II   (5or'r 0 6/5. But Landau pointed oil't tilRt Ri-
+                                                                        though these solutions in every case give an equi-
+                                                                        llbllum con6guratlon, they do Qot ln cvcry cRSC
+                                                                        give $/Illume equlllbriunl. Tlllls, llllless 'r —
+                     "r2                                                                                                 4/3 the
+        X~            —
+                      dr ~rl near the origin.
+             ~
+                 0    rk                                                equilibrium con6guration is unstable. This may
+                                                                        be seen from the follovnng rough calculation.
+A forll'Orl', the number            of particles is finite for          The gravitational part of the free energy of the
+nonsingular solutions.                                                  SysteHl Is Ilegative Rnd pIopoltlonRl to p where
+
+   "This solution is a limiting form of the solutions V, VI               '6 Emden, Guskggele      (1907), or cf. Hondblck der Aslvo-
+given by Tolman in the accompanying paper.                              phys. Vol. 3, p. 186.
+
+                                   TAaI. E I. Mess, todils Ce8 eeltroe demsky for' eor~o@$ Mlles Of ~o.
+
+
+
+                     IN UNETS OF
+                 Eqs. {I8), {I9)
+                                           IN UNITS OF O
+                                            FOR NEUTRONS
+                                                              IN UNnS OF
+                                                             Kgs. (I8), (19)                                         Vg 1~0       I'
+                                                                                                                                NEUTRONS
+
+
+                       0,033                   0.30              1.55                  21.1                               0.062 X 10'9
+                       0.066                   0.60              0.98                  13.3                               0.56 X10»
+                       0.078                   0.71              0.70                  9.5                                2.2   g HP9
+                       0.070                   0.64              0.50                   6.8                               6.4 y, 10»
+                       0.037                   0.34              0.23                   3.1
+                                 MASSIVE NEUTRON                       CORES
+
+p is an appropriate average density (Newtonian
+gravitational theory is used). The part of the           -6
+free energy caused by compression is propor-
+tional to J'pdv, and hence to p& ' (yW1). Thus            .5
+                Ii = —o,p&+bp~   '.                      -.4
+Polytrope solutions exist for both y = 5/3() 4/3),
+i.e. , for n = 3/2 and for y = 5/4( (4/3, but
+)  6/5), i.e. , for n=4, but as may be seen from
+the schematic plot of the free energy curves in
+                                                                             r   ~0
+                                                                                                         l            2S4t.            m
+                                                               ~ ~I                                      l                             I
+Fig. 2, the former corresponds to stable equi-           0       )0     20            30        40               So     70   80        90
+                                                                                                FIG. I                       TAN ''t
+librium and the latter to unstable equilibrium.                                                              ~
+
+
+
+
+   In the present relativistic calculations the                 FIQ. 1. Dependence of m on to for neutrons.
+results for small masses and small central
+densities and pressures (small values of to), as             IV. DIscUssIQN                 —RELATIQN To                TQLMAN     s
+                                                                                            SQLUTIoNs
+was already mentioned above, may be expected
+to agree quite closely with nonrelativistic calcu-      Before we study the physical implications of
+lations with the equation of state p=Xp'". Since     these results, we may try to show how their
+p is a monotonic function of t, the curves of free   qualitative features may be obtained from the
+energy against t& for fixed total number of          analytic solutions recently discovered by Pro-
+particles, and thus for a fixed Mo (gravitational    fessor Tolman. '~ This will also help us to under-
+mass at zero density; the gravitational mass will    stand the probable effect of alterations in the
+vary somewhat along a curve of constant              equation of state of the neutron gas at high
+particle number, as the density increases), will     densities.
+for small masses have the same general character        On the one hand Tolman's solution IV, dis-
+as the curves of free energy against some average    cussed in f6 of his paper, enables us to under-
+                                                     stand the existence of a limiting mass for static
+density in the nonrelativistic case (cf. the curve
+                                                     solutions and to give an estimate of its magni-
+for y=5/3 in Fig. 2). Then as the number of
+                                                     tude; on the other hand Tolman's solution VI,
+particles is increased the character of the free
+                                                     discussed in )8 (and less directly solution V), has
+energy curves must change in order to admit
+                                                     for n =-'„very much the character of our singular
+the possibility of a second equilibrium position.
+Since the free energy must be a continuous
+                                                     solution for to — +                   ,
+                                                                             and, with appropriately
+                                                     chosen constants, gives a mass of the same
+function of to, and since we know from non-
+                                                     order of magnitude as we have found.
+relativistic calculations that for small masses         Tolman's solution IV is nonsingular,         and
+(and low densities) we have a position of stable     corresponds to the quadratic equation of state
+equilibrium    (a minimum in the free energy         (6.5) of his paper:
+curve) we can conclude that the second equi-
+librium position corresponds either to a maxi-                -
+                                                         (p. p)' — —
+mum or to an inHection point in the free energy
+                                                     8            5(p, p)+ p, —p= 0                                    (Tolman, 6.5),
+                                                          pc+ pc
+curve (and certainly not to a minimum). Fig. 3
+gives a schematic plot of free energy against to     where p, and p, are the central density and
+for different values of Mo which would explain       pressure. From Eqs. (6.4), (6.6) and (6.9) of
+the existence of one equilibrium position for        Tolman's paper the mass corresponding to this
+small masses, two for intermediate masses, and       solution is given in terms of p, and p, by
+none for large masses. The masses marked on
+the curves are the actual gravitational masses                        m = 4]
+                                                                                 (         p.                    —(p. —3p.) .      (23)
+                                                                                        + 3p.)
+                                                                                                     (
+
+corresponding to the equilibrium points of the
+                                                                                 E p.                            3
+                                                        1' We are very much indebted to Professor Tolman for
+critical free energy curves separating the solu-
+                                                     letting us see these results before publication, and for helpful
+tions into the three types mentioned above.          discussions of them.
+                            J. R. 0 P PENH E I M EP~ AND               G. M. VOLKOFF
+
+                                                               character  of the solutions corresponding      to
+                 UNSTABL                                       maximum     mass and to maximum       (infinite)
+                 EQUILIBR
+                                                               central density which we obtained above.
+
+                                                                 V. DISCUSSIDN     —  APPLICATION      TO STELLAR
+                                                                                       MATTER
+
+                                                            Ke have seen that for a cold neutron core
+                                                         there are no static solutions, and thus no equi-
+                                                         librium, for core masses greater than m 0.7Q.
+                STABLE                                   The corresponding maximum mass Mo before
+                EQ VII.IBRI                              collapse is some ten percent greater than this.
+                                                         Since neutron cores can hardly be stable (with
+   F&o. 2. Free energy as a function of average density. respect to formation of electrons and nuclei) for
+                                                         masses less than     0.1Q, and since, even after
+If p. and p, are now themselves connected by the thermonuclear sources of energy are exhausted,
+Fermi equation of state (11), {12),then P, ~ p, 'I' they will not tend to form by collapse of ordinary
+as pg~0, Rnd pc 3pg~0(pg ) Rs pg~ +&, Rnd II$1s matter for masses under 1.5$ (Landau's limit),
+seen to have a maximum value. For values of it seems unlikely that static neutron cores can
+p, corresponding to this maximum the equation            play any great part in stellar evolution 8 and
+of stRte (TollllRII 6.5) does llot differ quRlltR-       the question of what happens, after energy
+tively from the Fermi equation of state (11), sources are exhausted, to stars of mass greater
+(12), as may be seen by comparing for the two than j. .SQ still remains unanswered. It should
+solutions the values of d ln p/d In p, and the be observed that for the critical solution with
+maximum mass in fact turns out from (23) to m 0.7'Q the potentials g„, are nowhere singular,
+be 0.4Q, agreeing in order of magnitude with             and that in particular such a core does not tend
+our value of 0.7Q.                                       to "protect itself" from the addition of further
+   Tobnan's solution V, with n=-'„R~~, »d matter by the vanishing of g44 at the boundary.
+his solution VI, with n= ,', B/A -+0, are just our- THere would then seem to be only two answers
+solution {22) corresponding to the equation of possible to the question of the "6nal" behavior
+state p=-,'p, a unique unstable singular solution.       of very massive stars: either the equation of
+For solution V, with e=-,' and finite R, the
+  "'
+pressure d18ers from 3p by terms of the order of
+p      however, for VI with II = -', and finite B/A,
+for large p, p —     3p=const. p', which is just the
+behavior of a highly compressed Fermi gas.
+Using for the mass of this solution
+                                               (Tolman, 8.9)
+and adjusting the ratio B/A to make the equa-
+tion of state of VI, i.e. ,
+             1 —9(B/A)(3/56lr)&p           &
+
+
+         p                                     (Tolman, 8.5)
+             1 —(B/A) (3/56lr) p
+                                 —&   '*
+
+
+
+
+agree to terms of order p& with (11), (12), we get
+B/A = (7/3) &, and III (1/7) 8, to compare with
+                                                               FIG. 3. Schematic plot of free energy as a function of t0.
+the value of 3Q which the Fermi equation
+gives.                                                            ~8 The mass of the shell of ordinary (but dense) matter
+   These necessarily somewhat rough comparisons                surrounding the core must be small for cores much more
+                                                               massive than the lightest core stable with respect to dis-
+may thus serve to give an idea of the analytic                 integration into electrons and nuclei.
+                                      MASS I VE NEUTRON                   CORES                                        381
+
+state we have used so far fails to describe the                  effect of making p=-,'p. Then the mass of a
+behavior of highly condensed matter that the                     sphere for which this equation of state holds
+conclusions reached       above    are  qualitatively     mis-   down     to p = 10", and for which p falls rapidly as
+leading, or     the  star   will   continue     to   contract    p
+                                                                   —+0,  is  given by our solution (22), and is of the
+indefinitely,    never    reaching     equilibrium.       Both   order     of   Q. It seems likely that our limit of
+alternatives require serious consideration.                         0.7S is near the truth.
+    The central density in the "critical" core is                   This argument is based on the requirement
+even higher than nuclear density, so that our that even for arbitrarily high densities, p —                              3p
+extrapolation of the Fermi equation of state can shall not be negative; and this is in turn closely
+hardly rest on a very sure basis. Under these                    related to the positive definite character of the
+conditions the disintegration of neutrons, either                (proper) energy density of neutrons and of the
+into protons and electrons, or into mesotrons,                   6elds of force (apart from gravitation) associated
+will be energetically unfavorable and will not                   with them. It seems probable that if P could be
+occur. And the relatively weak attractive forces very much greater than -,'p, static solutions of
+which are known to act between neutrons will                     arbitrarily large mass could be found.       "
+ facilitate, and not prevent, the collapse of the                   From this discussion it appears probable that
+ core. If, however, under extreme compression,                   for an understanding of the long time behavior
+ phenomena occurred which have the eRect of of actual heavy stars a consideration of non-
+ repulsive forces, i.e. , of raising the pressure for a static solutions must be essential. Among all
+ given density above the value given by the                      (spherical) nonsta, tic solutions one would hope
+ Fermi equation of state, this               could    tend   to  to find some for which the rate of contraction,
+ prevent the collapse.                                           and in general the time variation, become slower
+    Such repulsive forces,        even   if they   exist,  will  and slower, so that these solutions might be
+ hardly    make    possible   static   solutions     for  arbi-  regarded, not as equilibrium solutions, but as
+ trarily large amounts of matter. For at low quasi-static. Some reason for this we may see
+ densities they cannot appreciably affect the in the following argument: for large enough mass
+ equation of state, so that the dimensions of the the core will collapse; near the center the density
+ core will necessarily be finite, and so will be the and pressure will grow, and g44=e" will be small
+ gravitational mass m of the core                                 (cf. Eq. (7)); and as e" grows smaller, all processes
+                                                                 will,   as seen by an outside observer, slow down
+                     m=-,'rq(1 —e "') (Tolman, 5.5).
+                                                                 in the central region. Formally one sees this, in
+  Nor can the mass 350 before collapse be infinite.               the occurrence, in Einstein's equations, of prod-
+  For   this to  be  true   we   should     have   to   have   a  ucts of the form
+ singular    solution.   But     the   effect   of
+  forces can for high density at most be to make 3P
+  even more nearly equal to p than for the Fermi
+                                                    repulsive
+                                                                            e',    d9,
+                                                                                            —, ——
+                                                                                         e" (dX& e"
+                                                                                             Edt)
+                                                                                                   '      dXdv
+                                                                                                          dt dt
+  equation of state; and for p=3P, as has been
+  remarked above, and as is also suggested by .
+                                                                  For high enough central densities it is no longer
+  Tolman's solutions V and VI, the only singular                  justified    to neglect even a very slow time varia-
+                                                                           and the singular solutions which pre-
+  static solution is (22), for which the total tion;
+                                                                  sumably represent very massive neutron cores
+  particle number is finite.
+                                                                  cannot be obtained unless this is taken into
+     We may obtain an extreme limit on the in-
+                                                                  account. These solutions are now being in-
+  crease in the limiting mass which strong repulsive
+                                                                  vestigated.
+  forces at high densities could give, by the
+  following simple argument. For p(10" g/cm'                        "Thus for p=const. there is a class of singular static
+                                                                              for which P~k/r~, and which would seem to lead,
+  these forces can hardly be important. Let us solutions,         for E~ ~, to infinite masses, and which one of us (G.M.V.)
+  assume that for p&~ j.0", they have the extreme                 hopes to discuss in detail elsewhere.
+

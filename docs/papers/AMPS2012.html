@@ -1,0 +1,1737 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A human-readable reconstruction of the logical structure encoded in the PhysicsLogic AMPS 2012 Lean formalization.">
+  <title>Complementarity or Firewalls? — The Logical Anatomy of AMPS 2012</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 001</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Black-hole information</p>
+      <h1>Complementarity or Firewalls?</h1>
+      <p class="subtitle">
+        The logical anatomy of the AMPS argument, reconstructed from its
+        proposition-valued Lean semantics
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> A. Almheiri, D. Marolf, J. Polchinski, J. Sully</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.AMPS2012</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Core result</span>
+          <span class="meta-value">P1, P2, and P4 cannot all hold after the Page time</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">7 routes · 2 independent contradictions · 2 extensions</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization separates two routes through the AMPS
+          argument. The first combines the Page-time entropy decrease, a pure
+          near-horizon pair, a factorization step, and strong subadditivity.
+          The second combines a state-dependent projection on the early
+          radiation with semiclassical backward evolution and a Bogoliubov
+          calculation. Its source-mapped conclusion first retains the
+          infaller's nonzero-mass backreaction, then scopes the result to a
+          Hawking packet already separated from the stretched horizon under
+          the paper's causal-horizon assumption, so a later observer merge
+          does not reopen the loophole. Each route conditionally excludes the simultaneous
+          truth of unitarity, semiclassical exterior physics, and no drama.
+          Postulate 3 belongs to the complementarity setup but is not used in
+          either core contradiction. Mining extends the mode route only under
+          additional physical and calculational premises; the pre-Page-time
+          scrambling extension is explicitly an author expectation. The
+          formal conclusion is a trilemma—not a unique derivation of a
+          firewall.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement, equation,
+        dependency, qualification, and bibliographic locator in this edition
+        is taken only from <code>AMPS2012.lean</code>,
+        <code>AMPS2012/SourceMap.lean</code>, and
+        <code>AMPS2012/Coverage.lean</code>. No prose has been imported from the
+        paper PDF or from secondary literature.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#setting">2 · Formal setting</a>
+      <a href="#postulates">3 · Postulates</a>
+      <a href="#entropy-route">4 · Entropy route</a>
+      <a href="#mode-route">5 · Mode route</a>
+      <a href="#extensions">6 · Extensions</a>
+      <a href="#resolutions">7 · Resolutions</a>
+      <a href="#scope">8 · Scope</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>The argument is a family of routes, not a single chain</h2>
+        </div>
+
+        <p class="lead dropcap">
+          The formalization begins with a shared complementarity setup and
+          then forks. One branch is an entropy obstruction; the other is a
+          mode-by-mode obstruction. Their conclusions agree, but their
+          additional premises do not. The remaining routes classify
+          resolutions, extend the mode argument, or delimit its horizon
+          scope.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary">
+            <strong>Shared complementarity setup</strong>
+            <span>P1–P4 · after-Page-time regime · low partial wave · accessible outgoing mode</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-columns">
+            <div class="route-branch">
+              <div class="route-node entropy">
+                <strong>Entropy contradiction</strong>
+                <span>Page decrease · pure BC · factorization · strong subadditivity</span>
+              </div>
+              <div class="route-arrow" aria-hidden="true">↓</div>
+              <div class="route-node extension">
+                <strong>Resolution classification</strong>
+                <span>information loss · novel exterior dynamics · firewall</span>
+              </div>
+            </div>
+            <div class="route-branch">
+              <div class="route-node mode">
+                <strong>Mode/Bogoliubov contradiction</strong>
+                <span>typicality · early projection · causal separated packet · number-state defect</span>
+              </div>
+              <div class="route-arrow" aria-hidden="true">↓</div>
+              <div class="route-node extension">
+                <strong>Conditional extensions</strong>
+                <span>mined high partial waves · post-scrambling, pre-Page regime</span>
+              </div>
+            </div>
+          </div>
+          <div class="route-independent">
+            <div class="route-node">
+              <strong>Independent horizon-scope route</strong>
+              <span>Rindler excluded · de Sitter left open</span>
+            </div>
+          </div>
+          <figcaption id="route-caption">
+            Figure 1. Dependency structure encoded in the Lean source map. The
+            entropy and mode routes share the setup but neither depends on the
+            other.
+          </figcaption>
+        </figure>
+
+        <div class="assumption-panel">
+          <h3>Physical setup used by both arguments</h3>
+          <ol class="assumption-list">
+            <li>The four complementarity postulates are introduced as independent physical assumptions.</li>
+            <li>The black hole is taken to be older than the Page time.</li>
+            <li>An ordinary low-angular-momentum Hawking mode is selected and assumed to be naturally radiated.</li>
+            <li>A controlled gray-body approximation makes that radiated low partial wave part of the accessible late radiation.</li>
+          </ol>
+          <p class="assumption-note">
+            In Lean, the last step is the named accessibility principle
+            <code>NaturalLowModeAccessibility</code>. It is an explicit input,
+            not a consequence of the mode labels alone.
+          </p>
+        </div>
+
+        <div class="legend" aria-label="Epistemic-status legend">
+          <span class="status deduction">checked deduction</span>
+          <span class="status principle">physical principle</span>
+          <span class="status approximation">controlled approximation</span>
+          <span class="status deferred">deferred calculation</span>
+          <span class="status expectation">author expectation</span>
+          <span class="status open">open obligation</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>How to read “proved” in this paper</h3>
+          <p>
+            Lean proves the implications among declared propositions. It does
+            not derive semiclassical gravity, Page typicality, strong
+            subadditivity, the projection construction, or the Bogoliubov
+            operator calculation from first principles. Those enter theorem
+            signatures as named premises. This edition keeps that boundary
+            visible throughout.
+          </p>
+        </div>
+      </section>
+
+      <section id="setting">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>Formal setting and notation</h2>
+        </div>
+
+        <p>
+          The formal vocabulary distinguishes three black-hole ages, two
+          angular-momentum sectors, and three horizon kinds. Physical objects
+          and numerical outputs are stored as data. Claims about those data
+          remain proposition-valued; the structures do not contain proofs of
+          the conclusions they are later used to establish.
+        </p>
+
+        <div class="two-column">
+          <div>
+            <h3>Age regimes</h3>
+            <table>
+              <thead>
+                <tr><th>Lean constructor</th><th>Physical regime</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>beforeScrambling</code></td><td>Before the scrambling time</td></tr>
+                <tr><td><code>afterScramblingBeforePage</code></td><td>After scrambling, before the Page time</td></tr>
+                <tr><td><code>afterPageTime</code></td><td>The Page-old regime used by both core routes</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <h3>Mode and horizon scope</h3>
+            <table>
+              <thead>
+                <tr><th>Type</th><th>Distinctions</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Partial wave</td><td>low · high</td></tr>
+                <tr><td>Horizon</td><td>evaporating black hole · Rindler · de Sitter</td></tr>
+                <tr><td>Scope status</td><td>applies · excluded · open</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>The entropy partition</h3>
+        <p>
+          The entropy route uses three subsystems: early radiation
+          <em>A</em>, a selected outgoing late mode <em>B</em>, and its interior
+          partner <em>C</em>. The Lean data record
+          <em>S</em><sub>A</sub>, <em>S</em><sub>B</sub>,
+          <em>S</em><sub>AB</sub>, <em>S</em><sub>BC</sub>, and
+          <em>S</em><sub>ABC</sub> as real numbers. Entropy relations are then
+          defined separately as propositions.
+        </p>
+
+        <h3>The mode data</h3>
+        <p>
+          For each selected mode, Lean records a transmission probability, a
+          late-number eigenstate defect, and two coefficient kernels in a
+          Bogoliubov expansion. The operator equality itself, the positivity
+          of the creation-kernel norm, and the vacuum-defect calculation are
+          not data fields; they are explicit propositions supplied to the
+          downstream theorems.
+        </p>
+
+        <aside class="notation-strip" aria-labelledby="notation-title">
+          <h3 id="notation-title">Notation at a glance</h3>
+          <dl>
+            <div><dt><em>A</em></dt><dd>early radiation</dd></div>
+            <div><dt><em>B</em></dt><dd>selected outgoing late mode</dd></div>
+            <div><dt><em>C</em></dt><dd>interior partner of <em>B</em></dd></div>
+            <div><dt>Δ<sub>b</sub></dt><dd>late-number eigenstate defect</dd></div>
+            <div><dt>|T|<sup>2</sup></dt><dd>mode transmission probability</dd></div>
+            <div><dt>C(ω)</dt><dd>creation kernel; distinct from subsystem <em>C</em></dd></div>
+          </dl>
+        </aside>
+      </section>
+
+      <section id="postulates">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>The four complementarity postulates</h2>
+        </div>
+
+        <p class="lead">
+          The shared setup introduces four postulates. The formalized core
+          obstruction uses P1, P2, and P4. P3 is retained as part of the
+          complementarity framework but is deliberately absent from both
+          contradiction theorems.
+        </p>
+
+        <div class="postulate-grid">
+          <article class="postulate" id="postulate-1" data-concept-definition>
+            <span class="pnum">P1</span>
+            <h3>Unitary formation and evaporation</h3>
+            <p>
+              Formation and evaporation obey standard quantum theory, with a
+              unitary S-matrix from infalling matter to outgoing Hawking-like
+              radiation.
+            </p>
+            <span class="source-anchor">§2 · direct statement · physical principle</span>
+          </article>
+
+          <article class="postulate" id="postulate-2" data-concept-definition>
+            <span class="pnum">P2</span>
+            <h3>Semiclassical exterior</h3>
+            <p>
+              The object is a massive black hole, and semiclassical field
+              equations approximate the physics outside its stretched
+              horizon.
+            </p>
+            <span class="source-anchor">§2 · direct statement · controlled approximation</span>
+          </article>
+
+          <article class="postulate" id="postulate-3" data-concept-definition>
+            <span class="pnum">P3</span>
+            <h3>Finite state count</h3>
+            <p>
+              The distant observer sees discrete energy levels, and the
+              state-space dimension at mass <em>M</em> equals
+              exp(<em>S</em>(<em>M</em>)).
+            </p>
+            <span class="source-anchor">§2 · direct statement · physical principle</span>
+          </article>
+
+          <article class="postulate" id="postulate-4" data-concept-definition>
+            <span class="pnum">P4</span>
+            <h3>No drama at the horizon</h3>
+            <p>
+              A freely falling observer crosses the horizon ordinarily. Above
+              the inverse-radius scale, the probability of encountering a
+              quantum is bounded by an adiabatic factor that decreases at
+              least exponentially.
+            </p>
+            <span class="source-anchor">§2 · direct statement · physical principle</span>
+          </article>
+        </div>
+
+        <div class="equation" id="eq-no-drama-bound" aria-label="Postulate four exponential bound">
+          0 ≤ P(E) ≤ f<sub>ad</sub>(E) ≤ exp[−γ(E − 1/r<sub>s</sub>)]
+          <span class="condition">for some γ &gt; 0 and every E &gt; 1/r<sub>s</sub></span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="logic-note warning">
+          <h3>P3 is context, not a hidden premise</h3>
+          <p>
+            Both core derivations conclude that P1, P2, and P4 cannot all be
+            maintained. Neither derivation uses P3. The finite-state-count
+            postulate is therefore part of the complementarity background,
+            not a step in either contradiction.
+          </p>
+        </div>
+      </section>
+
+      <section id="entropy-route">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>Route I: the entropy obstruction</h2>
+        </div>
+
+        <p class="lead">
+          After the Page time, the route places two demands on the same
+          outgoing mode. The first is obtained by applying an explicit
+          unitarity-to-entropy bridge to P1; the second by applying a separate
+          semiclassical/no-drama bridge to P2 and P4. These bridges are named
+          theorem hypotheses, not consequences that Lean extracts from the
+          postulates alone. Strong subadditivity prevents their outputs from
+          being satisfied at once.
+        </p>
+
+        <h3>The two entropy demands</h3>
+
+        <p>
+          The Page-time entropy bridge gives the strict decrease
+        </p>
+        <div class="equation" id="eq-page-decrease">
+          S<sub>AB</sub> &lt; S<sub>A</sub>.
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>
+          The near-horizon purity bridge gives a pure pair. The independent
+          factorization premise then removes correlations between that pair
+          and the early radiation:
+        </p>
+        <div class="equation" id="eq-pair-purity">
+          S<sub>BC</sub> = 0,
+          &nbsp;&nbsp;&nbsp;
+          S<sub>ABC</sub> = S<sub>A</sub>.
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p class="precision-note">
+          Purity and separation are different inputs: Lean does not infer
+          <em>S</em><sub>ABC</sub> = <em>S</em><sub>A</sub> from
+          <em>S</em><sub>BC</sub> = 0 without the explicit factorization bridge.
+        </p>
+
+        <p>
+          The semiclassical thermality input makes the outgoing mode thermal.
+          Strict thermality implies
+          <em>S</em><sub>B</sub> &gt; 0, although the Lean contradiction uses only
+          the weaker consequence <em>S</em><sub>B</sub> ≥ 0. Strong
+          subadditivity states
+        </p>
+        <div class="equation" id="eq-strong-subadditivity">
+          S<sub>B</sub> + S<sub>ABC</sub>
+          ≤ S<sub>AB</sub> + S<sub>BC</sub>.
+          <span class="eqno">(4)</span>
+        </div>
+
+        <h3>The checked contradiction</h3>
+        <p>
+          Substitution of the pure-pair relations into strong subadditivity
+          yields
+        </p>
+        <div class="equation" id="eq-entropy-conflict">
+          S<sub>B</sub> + S<sub>A</sub>
+          ≤ S<sub>AB</sub>
+          &lt; S<sub>A</sub>,
+          &nbsp;&nbsp; while &nbsp;&nbsp; S<sub>B</sub> ≥ 0.
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title">
+            <span>Entropy-route theorem</span>
+            <span class="status deduction">Lean checked</span>
+          </div>
+          <p>
+            Given an after-Page-time black hole, an accessible late mode, the
+            named entropy bridges, thermality, and strong subadditivity, Lean
+            proves that postulates P1, P2, and P4 cannot all hold.
+          </p>
+          <span class="source-anchor"><code>core_postulates_incompatible_via_entropy</code></span>
+        </div>
+
+        <details class="audit-disclosure">
+          <summary>
+            <span class="audit-kicker">Formal audit</span>
+            <strong>Five explicit inputs, the factorization countermodel, and premise ledger</strong>
+          </summary>
+          <div class="audit-content">
+            <h3>Complete input contract</h3>
+            <ol class="assumption-list">
+              <li><strong>Page-time entropy bridge.</strong> For an after-Page-time black hole, P1 and access to B imply S<sub>AB</sub> &lt; S<sub>A</sub>.</li>
+              <li><strong>Near-horizon purity bridge.</strong> P2 together with P4 implies S<sub>BC</sub> = 0.</li>
+              <li><strong>Pair factorization.</strong> Purity of BC supplies the separate relation S<sub>ABC</sub> = S<sub>A</sub>.</li>
+              <li><strong>Semiclassical thermality.</strong> P2 and accessibility make B thermal, hence S<sub>B</sub> ≥ 0.</li>
+              <li><strong>Strong subadditivity.</strong> A, B, and C obey equation (4).</li>
+            </ol>
+
+            <div class="audit-section">
+          <h3>Purity and separation are deliberately distinct</h3>
+          <p>
+            The Lean model does not silently infer
+            <em>S</em><sub>ABC</sub> = <em>S</em><sub>A</sub> merely from
+            <em>S</em><sub>BC</sub> = 0. It requires the factorization step as a
+            separate theorem parameter. A concrete countermodel sets
+            (S<sub>A</sub>, S<sub>B</sub>, S<sub>AB</sub>, S<sub>BC</sub>,
+            S<sub>ABC</sub>) = (2, 1, 1, 0, 0): entropy decreases, BC is pure,
+            S<sub>B</sub> is nonnegative, and strong subadditivity holds, but
+            S<sub>ABC</sub> ≠ S<sub>A</sub>. The separation bridge is therefore
+            logically indispensable at this level of abstraction.
+          </p>
+            </div>
+
+            <table>
+          <caption class="table-caption">Entropy-route premise ledger</caption>
+          <thead>
+            <tr><th>Transition</th><th>Lean status</th><th>Role in the route</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>P1 for an after-Page-time black hole with accessible B gives S<sub>AB</sub> &lt; S<sub>A</sub></td>
+              <td><span class="status paper-derivation">paper derivation</span></td>
+              <td>Page-time entropy demand</td>
+            </tr>
+            <tr>
+              <td>P2 and P4 give S<sub>BC</sub> = 0</td>
+              <td><span class="status principle">physical principle</span></td>
+              <td>Near-horizon purity demand</td>
+            </tr>
+            <tr>
+              <td>Purity of BC gives S<sub>ABC</sub> = S<sub>A</sub></td>
+              <td><span class="status principle">imported result</span></td>
+              <td>Factorization bridge kept explicit</td>
+            </tr>
+            <tr>
+              <td>P2 makes the accessible mode B thermal</td>
+              <td><span class="status approximation">controlled approximation</span></td>
+              <td>Supplies nonnegative S<sub>B</sub></td>
+            </tr>
+            <tr>
+              <td>Strong subadditivity</td>
+              <td><span class="status principle">imported result</span></td>
+              <td>Mathematical inequality</td>
+            </tr>
+            <tr>
+              <td>Equations (2)–(4) → contradiction</td>
+              <td><span class="status deduction">checked deduction</span></td>
+              <td>Linear arithmetic in Lean</td>
+            </tr>
+          </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <section id="finite-density-controls">
+        <div class="section-head"><span class="section-number">04a</span><h2>The entropy alternatives have actual density-matrix controls</h2></div>
+        <p>The finite realization evaluates all five entropies on partial traces of one positive unit-trace tripartite matrix. General strong subadditivity and pure-marginal entropy factorization remain explicit mathematical theorem inputs. The existing source contradiction is then applied to those actual matrix entropies.</p>
+        <table>
+          <caption class="table-caption">Inhabited qubit controls, with entropies in natural-log units</caption>
+          <thead><tr><th>Prepared pure state</th><th>(S<sub>A</sub>, S<sub>B</sub>, S<sub>AB</sub>, S<sub>BC</sub>, S<sub>ABC</sub>)</th><th>Retained distinction</th></tr></thead>
+          <tbody>
+            <tr><td>Bell pair on BC, independent pure A</td><td>(0, log 2, log 2, 0, 0)</td><td>Pure entangled BC and strong subadditivity, but no Page decrease</td></tr>
+            <tr><td>Bell pair on AB, independent pure C</td><td>(log 2, log 2, 0, log 2, 0)</td><td>Page decrease and strong subadditivity, but BC is separable and mixed</td></tr>
+          </tbody>
+        </table>
+        <p>These are finite controls of the logical inference, not complete black-hole models or a proof of a universal firewall. The independent fidelity certificate now has twelve physical boundaries.</p>
+        <span class="source-anchor"><code>actual_density_matrix_realizes_source_entropy_conflict</code> · <code>smoothPairState_entropy_values</code> · <code>pagePurifiedState_entropy_values</code> · <code>page_decrease_preserves_ssa_but_not_no_drama_pair_purity</code></span>
+      </section>
+
+      <section id="mode-route">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>Route II: projection, Bogoliubov mixing, and the infalling state</h2>
+        </div>
+
+        <p class="lead">
+          The second route does not invoke the entropy inequality. It fixes a
+          late occupation-number eigenspace by a represented projection on the
+          early radiation, evolves the outgoing mode backward using P2, and
+          uses a nonzero creation term to show that the fixed number state
+          cannot be the infalling vacuum required by P4. The checked source
+          route additionally keeps the observer's nonzero mass and resulting
+          black-hole mass/entropy increase, then keeps the packet already
+          separated from the stretched horizon and assumes causal horizon
+          dynamics before concluding that the observer's later merger cannot
+          affect it.
+        </p>
+
+        <p class="precision-note">
+          The represented projection—not the prediction it enables—fixes the
+          late-number eigenspace. The argument requires the possibility of
+          that projection, not an actually performed early-radiation
+          measurement. Its response to observer backreaction first records the
+          infaller's nonzero mass and resulting black-hole mass/entropy
+          increase, then uses two further premises: finite separation of the
+          selected packet and causal stretched-horizon dynamics.
+        </p>
+
+        <figure class="mode-obstruction" aria-labelledby="mode-obstruction-caption">
+          <div class="mode-track early-track">
+            <span class="track-label">Early-radiation description</span>
+            <strong>represented projection</strong>
+            <span class="track-arrow" aria-hidden="true">↓</span>
+            <strong>fixed b<sup>†</sup>b eigenspace</strong>
+            <span class="track-arrow" aria-hidden="true">↓</span>
+            <strong class="track-result">Δ<sub>b</sub> = 0</strong>
+          </div>
+          <div class="mode-conflict">cannot both describe one state</div>
+          <div class="mode-track horizon-track">
+            <span class="track-label">Near-horizon vacuum description</span>
+            <strong>backward evolution + transmission</strong>
+            <span class="track-arrow" aria-hidden="true">↓</span>
+            <strong>nonzero creation mixing</strong>
+            <span class="track-arrow" aria-hidden="true">↓</span>
+            <strong class="track-result">Δ<sub>b</sub> &gt; 0</strong>
+          </div>
+          <figcaption id="mode-obstruction-caption">
+            Figure 2. The mode obstruction. The first rail tests a fixed
+            occupation-number state; the second tests the same state under the
+            infalling-vacuum hypothesis.
+          </figcaption>
+        </figure>
+
+        <h3>Why the two descriptions conflict</h3>
+        <p>
+          Evolving the outgoing operator toward the horizon introduces the two
+          coefficient kernels in the expansion
+        </p>
+        <div class="equation" id="eq-bogoliubov">
+          b = ∫ dω [ B(ω) a<sub>ω</sub> + C(ω) a<sup>†</sup><sub>ω</sub> ].
+          <span class="eqno">(6)</span>
+        </div>
+        <p>
+          The equality is supplied as an explicit calculation. Nonzero support
+          of <em>C</em>(ω) and a second imported calculation give a positive
+          squared creation-kernel norm. The two descriptions then impose
+        </p>
+        <div class="equation" id="eq-number-defect">
+          Δ<sub>b</sub>(fixed b<sup>†</sup>b state) = 0,
+          &nbsp;&nbsp;&nbsp;
+          Δ<sub>b</sub>(infalling vacuum) &gt; 0
+          <span class="condition">when |T|<sup>2</sup> &gt; 0 and ‖C‖<sup>2</sup> &gt; 0</span>
+          <span class="eqno">(7)</span>
+        </div>
+        <p>
+          Since a real number cannot be both zero and strictly positive, the
+          fixed late-number state is not the infalling vacuum. A separate
+          physical principle maps this nonvacuum backward-blue-shifted mode to
+          a high-energy encounter for the infaller.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title">
+            <span>Mode-route theorem</span>
+            <span class="status deduction">Lean checked</span>
+          </div>
+          <p>
+            Under the named projection, semiclassical-evolution, transmission,
+            mixing, and defect premises, the fixed state cannot satisfy the
+            infalling-vacuum condition demanded by P4. Even with the
+            nonzero-mass observer's fall-in increasing black-hole mass and
+            entropy, a selected packet already separated from the stretched
+            horizon plus causal horizon dynamics makes the later observer
+            merge irrelevant to that mode; consequently P1, P2, and P4 cannot
+            all hold in this scoped setup.
+          </p>
+          <span class="source-anchor"><code>causally_separated_mode_excludes_core_postulates</code></span>
+        </div>
+
+        <details class="audit-disclosure">
+          <summary>
+            <span class="audit-kicker">Formal audit</span>
+            <strong>Complete input contract, logical distinctions, and premise ledger</strong>
+          </summary>
+          <div class="audit-content">
+            <h3>Complete input contract</h3>
+            <ol class="assumption-list">
+              <li><strong>Projection setup.</strong> P1, an after-Page-time typical Hawking state, observer knowledge, and access to B feed a deferred construction of an early-radiation operator representing a late-number projection.</li>
+              <li><strong>Projection outputs.</strong> The represented projection permits prediction; a separate principle fixes the corresponding number eigenspace.</li>
+              <li><strong>Semiclassical return.</strong> P2 and access evolve B backward outside the stretched horizon.</li>
+              <li><strong>Backreaction scope.</strong> The physical observer has nonzero mass, and fall-in increases black-hole mass and entropy. B is selected already a finite distance from the stretched horizon when encountered; causal stretched-horizon dynamics and P2 then make its later evolution independent of the observer's subsequent merger.</li>
+              <li><strong>Mode calculation.</strong> B has the represented Bogoliubov expansion, nonzero transmission, and nonzero creation mixing; an imported calculation makes the creation-kernel norm positive.</li>
+              <li><strong>Defect calculations.</strong> The fixed number state has zero defect, while an infalling vacuum under the mode inputs has positive defect.</li>
+              <li><strong>No-drama bridge.</strong> A separate physical principle maps P4 to the infalling-vacuum condition.</li>
+            </ol>
+
+            <div class="audit-section">
+          <h3>Prediction is not projection</h3>
+          <p>
+            This distinction is enforced twice. First, the state is fixed by
+            the represented early projection, not by the prediction it enables.
+            Second, a Lean countermodel defines a
+            merely predictive record that can predict the late number but does
+            not represent a late-number projection and does not fix a number
+            state. Knowledge is therefore epistemic output; projective action
+            is the premise that enters the contradiction.
+            The witness retains positive early/late Hilbert-space dimensions
+            with <code>L &lt; E</code>, the correct predicted occupation, and
+            prediction error bounded by <code>L/E</code>, while its
+            projection-action residual and late-number eigenstate defect are
+            nonzero. No constant proposition or enum truth table is used.
+          </p>
+            </div>
+
+            <div class="audit-section">
+          <h3>The early measurement need not be performed</h3>
+          <p>
+            Once the nonvacuum result is derived, Lean proves the explicit
+            counterfactual
+            “if the early-radiation measurement was not performed, the
+            infalling state is still not vacuum.” The route depends on the
+            represented possibility of projection, not on an actual recorded
+            measurement event.
+          </p>
+            </div>
+
+            <div class="audit-section">
+          <h3>Separation is not causality</h3>
+          <p>
+            The source route does not treat distance from the stretched
+            horizon as a magic word. It first records nonzero observer mass
+            and the resulting black-hole mass/entropy increase, then keeps
+            finite packet separation, causal stretched-horizon dynamics, and
+            independence from the later observer merge as different
+            propositions. A finite Lean
+            countermodel satisfies separation while falsifying both causality
+            and merge-independence, so the causal assumption cannot be
+            silently discarded.
+            It retains positive packet separation, available propagation
+            time, and signal speed; the signal cone reaches the packet and the
+            later-merge influence remains nonzero. No constant proposition or
+            enum truth table is used.
+          </p>
+            </div>
+
+            <div class="audit-section">
+          <h3>Core conclusion versus additional route outputs</h3>
+          <p>
+            Prediction and the high-energy encounter are certified outputs of
+            the named source-map route. The route also certifies packet
+            separation, causal horizon dynamics, and merge-independence before
+            forming its scoped incompatibility output. The unscoped theorem
+            <code>core_postulates_incompatible_via_mode</code> still closes as
+            soon as the fixed state is shown nonvacuum and the no-drama
+            principle maps P4 to the vacuum; the source-mapped theorem
+            <code>causally_separated_mode_excludes_core_postulates</code>
+            retains the paper's loophole closure around that result.
+          </p>
+            </div>
+
+            <table>
+          <caption class="table-caption">Mode-route premise ledger</caption>
+          <thead>
+            <tr><th>Input or transition</th><th>Lean status</th><th>Logical function</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>A typical after-Page-time Hawking state and observer knowledge</td>
+              <td><span class="status principle">physical principle</span></td>
+              <td>State-dependent projection setup</td>
+            </tr>
+            <tr>
+              <td>Early operator represents the late projection</td>
+              <td><span class="status deferred">deferred calculation</span></td>
+              <td>Fixes the number eigenspace</td>
+            </tr>
+            <tr>
+              <td>P2 backward evolution with low-wave transmission</td>
+              <td><span class="status approximation">controlled approximation</span></td>
+              <td>Connects the late mode to near-horizon operators</td>
+            </tr>
+            <tr>
+              <td>Nonzero observer mass increases black-hole mass and entropy after fall-in</td>
+              <td><span class="status principle">physical principle</span></td>
+              <td>States the candidate backreaction loophole</td>
+            </tr>
+            <tr>
+              <td>Finite packet separation and causal stretched-horizon dynamics</td>
+              <td><span class="status principle">physical principle</span></td>
+              <td>Closes the subsequent-observer-merge loophole</td>
+            </tr>
+            <tr>
+              <td>Bogoliubov expansion and nonzero creation kernel</td>
+              <td><span class="status deferred">deferred calculation</span></td>
+              <td>Supplies positive mixing strength</td>
+            </tr>
+            <tr>
+              <td>Vacuum implies positive Δ<sub>b</sub>; number state implies zero Δ<sub>b</sub></td>
+              <td><span class="status deduction">checked obstruction</span></td>
+              <td>Excludes the infalling vacuum</td>
+            </tr>
+            <tr>
+              <td>P4 implies local vacuum</td>
+              <td><span class="status principle">physical principle</span></td>
+              <td>Closes the contradiction</td>
+            </tr>
+          </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <section id="extensions">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>What extends—and under which qualifications</h2>
+        </div>
+
+        <p>
+          The formalization resists turning the core result into an unrestricted
+          slogan. Mining and post-scrambling black holes are represented as
+          separate routes with visibly different epistemic strength.
+        </p>
+
+        <div class="two-column">
+          <article class="argument-rail">
+            <h3>Mining extension</h3>
+            <div class="legend">
+              <span class="status deduction">conditional theorem</span>
+              <span class="status deferred">imported calculations</span>
+            </div>
+            <p>
+              A mined mode is selected in the high partial-wave sector, hence
+              is formally distinct from the ordinary low partial wave. If it
+              is extractable, its backreaction is controlled, and the mining
+              apparatus record counts as late radiation, then it becomes an
+              accessible late mode. With mode-specific transmission,
+              Bogoliubov, projection, defect, evolution, and no-drama-vacuum
+              premises, the earlier mode argument transfers to it.
+            </p>
+            <p>
+              <strong>Result.</strong> If P1 and P2 are retained together with
+              all of these inputs, P4 must fail for the mined-mode experiment.
+            </p>
+            <p>
+              Extractability and backreaction control remain deferred
+              calculations. The theorem does not claim that arbitrary high
+              partial waves are accessible without the mining setup.
+            </p>
+            <details class="route-details">
+              <summary>Complete premise set</summary>
+              <div>
+                The route assumes an after-Page-time black hole, typicality,
+                observer knowledge, high-partial-wave selection,
+                extractability, controlled backreaction, inclusion of the
+                mining record in late radiation, and the mining-accessibility
+                bridge. It also takes the mined mode’s Bogoliubov expansion,
+                nonzero transmission and creation mixing, projection and
+                number fixing, backward evolution, both defect calculations,
+                and the mode-specific no-drama vacuum principle.
+              </div>
+            </details>
+            <span class="source-anchor"><code>mined_access_excludes_no_drama</code> · <code>mining_extension_excludes_no_drama</code></span>
+          </article>
+
+          <article class="argument-rail">
+            <h3>After scrambling, before Page time</h3>
+            <div class="legend">
+              <span class="status expectation">author expectation</span>
+            </div>
+            <p>
+              The selected age is explicitly earlier than the after-Page-time
+              regime. The bridge is a scrambling-time typicality expectation:
+              after the scrambling time, the sampled subsystem is expected to
+              be intrinsically old. This intrinsic subsystem oldness is not the
+              same proposition as the age of a Page-old black hole.
+            </p>
+            <p>
+              <strong>Result.</strong> Under the route’s explicit premises,
+              either the semiclassical exterior postulate P2 fails or the
+              no-drama postulate P4 fails.
+            </p>
+            <p>
+              Lean checks the conditional disjunction, but does not derive
+              intrinsic subsystem oldness. The source map therefore labels the
+              entire route <em>author expected</em>, not a second core
+              derivation.
+            </p>
+            <details class="route-details">
+              <summary>Complete premise set</summary>
+              <div>
+                The conditional theorem retains P1, intrinsic subsystem
+                oldness, observer knowledge, mode access, the selected mode’s
+                expansion, transmission and mixing, the intrinsic-oldness
+                projection bridge, number-state fixing, backward evolution,
+                both defect calculations, and the no-drama vacuum principle.
+                The proof asks whether P2 holds; if it does, the mode
+                obstruction rules out P4.
+              </div>
+            </details>
+            <span class="source-anchor"><code>after_scrambling_extension</code></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="resolutions">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>The conclusion is a resolution trilemma</h2>
+        </div>
+
+        <p class="lead">
+          Since P1, P2, and P4 cannot all be true, at least one must be
+          abandoned. The proof does not single out which one. In particular, a
+          firewall is the branch that gives up no drama, not the uniquely
+          deduced physical mechanism.
+        </p>
+
+        <div class="trilemma">
+          <article class="resolution" id="resolution-information-loss">
+            <span class="branch">Branch A · reject P1</span>
+            <h3>Information loss</h3>
+            <p>
+              Abandon unitary formation and evaporation, including the unitary
+              S-matrix from infalling matter to Hawking radiation.
+            </p>
+          </article>
+          <article class="resolution" id="resolution-exterior-dynamics">
+            <span class="branch">Branch B · reject P2</span>
+            <h3>Novel exterior dynamics</h3>
+            <p>
+              Abandon the semiclassical exterior approximation at the scale
+              required by the argument.
+            </p>
+          </article>
+          <article class="resolution" id="resolution-firewall">
+            <span class="branch">Branch C · reject P4</span>
+            <h3>Firewall or drama</h3>
+            <p>
+              Abandon ordinary vacuum-like horizon crossing for the selected
+              infalling observer and mode.
+            </p>
+          </article>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title">
+            <span>Resolution theorem</span>
+            <span class="status deduction">logical classification</span>
+          </div>
+          <p>
+            Every contradiction route therefore opens the same three logical
+            possibilities: information loss, novel exterior dynamics, or a
+            failure of no drama. Lean proves only this classification; it does
+            not choose among the branches.
+          </p>
+          <span class="source-anchor"><code>resolution_trilemma</code></span>
+        </div>
+      </section>
+
+      <section id="scope">
+        <div class="section-head">
+          <span class="section-number">08</span>
+          <h2>Horizon scope and unresolved territory</h2>
+        </div>
+
+        <p>
+          Horizon scope is not inferred from the contradiction. It is encoded
+          as an independent route with its own propositions and status values.
+        </p>
+
+        <div class="scope-grid">
+          <article class="scope-box applies" id="scope-evaporating-black-hole">
+            <h3>Evaporating black hole · intended target</h3>
+            <p>
+              This is the paper-level physical target. The core routes select
+              the after-Page-time regime and an accessible outgoing mode, but
+              the formal theorem signatures do not separately identify the
+              selected horizon with the evaporating-black-hole constructor.
+            </p>
+          </article>
+          <article class="scope-box excluded" id="scope-rindler">
+            <h3>Rindler horizon</h3>
+            <p>
+              Formally outside the core evaporation argument: it is not of
+              finite entropy, does not evaporate, and carries status
+              <em>excluded</em>.
+            </p>
+          </article>
+          <article class="scope-box unresolved" id="scope-de-sitter">
+            <h3>de Sitter horizon</h3>
+            <p>
+              Encoded as having finite entropy and not evaporating. Its
+              application status is explicitly <em>open</em>.
+            </p>
+          </article>
+        </div>
+
+        <div class="logic-note warning">
+          <h3>Formal scope is narrower—and more explicit—than analogy</h3>
+          <p>
+            The source map classifies the de Sitter claim as an open
+            obligation, and Lean proves that this classification
+            is retained. No analogy with an evaporating black hole is promoted
+            to a theorem in the formalization. Likewise, the available Lean
+            theorems constrain the Rindler and de Sitter status values, but do
+            not prove that the evaporating-black-hole status is “applies.”
+          </p>
+        </div>
+      </section>
+
+      <div class="appendix-break" role="separator" aria-label="Appendices">
+        <span>Appendices</span>
+      </div>
+
+      <section id="concept-guide" class="appendix-section" data-concept-definition>
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Linked concepts and notation</h2>
+        </div>
+
+        <p class="concept-intro">
+          Linked terms elsewhere in the article lead here or to the postulate,
+          equation, resolution, or scope statement that defines them. These
+          are paper-local meanings extracted from the Lean vocabulary—not
+          general encyclopedia definitions. A “Return to reading” control
+          appears after following a concept link.
+        </p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-page-time">
+            <h3>Page time and an old black hole</h3>
+            <p>
+              Lean calls the black hole old exactly when its selected age is
+              <em>after Page time</em>. This regime is an explicit premise of
+              both core routes; the formalization does not derive the age.
+            </p>
+            <span class="source-anchor"><code>BlackHoleAge</code> · <code>afterPageTime</code> · <code>IsOldBlackHole</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-scrambling">
+            <h3>Scrambling-time extension</h3>
+            <p>
+              The pre-Page extension selects the distinct regime “after
+              scrambling but before Page time” and additionally assumes that
+              the sampled subsystem is intrinsically old. The bridge supplying
+              that oldness is classified as an author expectation.
+            </p>
+            <span class="source-anchor"><code>IsAfterScramblingBeforePage</code> · <code>SampledSubsystemIsIntrinsicallyOld</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-radiation-partition">
+            <h3>Early radiation A, late mode B, interior partner C</h3>
+            <p>
+              The entropy route stores five real values: the entropies of A,
+              B, AB, BC, and ABC. A is the early radiation, B the selected
+              outgoing late mode, and C its interior partner.
+            </p>
+            <span class="source-anchor"><code>EntropyData</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-mode-access">
+            <h3>Partial waves, accessibility, and gray-body transmission</h3>
+            <p>
+              Low and high are the two encoded angular-momentum scopes.
+              Accessibility means that a mode belongs to late radiation;
+              nonzero transmission means its stored probability |T|² is
+              positive. Natural low-mode access and mining access are separate
+              physical principles.
+            </p>
+            <span class="source-anchor"><code>PartialWaveScope</code> · <code>ModeIsAccessibleLateRadiation</code> · <code>ModeHasNonzeroTransmission</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-stretched-horizon">
+            <h3>Stretched horizon</h3>
+            <p>
+              In P2 this marks the boundary outside which semiclassical field
+              equations are assumed to approximate the physics. Backward
+              evolution is likewise represented only outside this boundary.
+            </p>
+            <span class="source-anchor"><code>SemiclassicalExterior</code> · <code>evolvesSemiclassicallyOutsideHorizon</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-observer-merge-scope">
+            <h3>Separated packet and observer-merge scope</h3>
+            <p>
+              The physical infaller has nonzero mass and its fall-in increases
+              black-hole mass and entropy. The selected Hawking packet is
+              nevertheless required to be already a finite distance from the
+              stretched horizon when encountered. P2 plus a separate
+              causal-horizon assumption then makes its further evolution
+              independent of the observer's later merger with the black hole.
+            </p>
+            <span class="source-anchor"><code>SelectedObserverHasNonzeroMass</code> · <code>SelectedObserverFallInIncreasesBlackHoleMassAndEntropy</code> · <code>SelectedModeSeparatedFromStretchedHorizonBeforeObserverMerge</code> · <code>SelectedModeHasCausalStretchedHorizonDynamics</code> · <code>SelectedModeUnaffectedByObserverMerge</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-thermality">
+            <h3>Thermality of the outgoing mode</h3>
+            <p>
+              In this abstraction, thermality is the strict entropy statement
+              S<sub>B</sub> &gt; 0. Lean proves that it supplies the weaker
+              nonnegativity S<sub>B</sub> ≥ 0 actually needed by the entropy
+              contradiction.
+            </p>
+            <span class="source-anchor"><code>LateModeIsThermal</code> · <code>thermal_late_mode_has_nonnegative_entropy</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-pair-factorization">
+            <h3>Pair purity and factorization</h3>
+            <p>
+              Purity of BC is S<sub>BC</sub> = 0. Separation from the early
+              radiation is the distinct equality S<sub>ABC</sub> =
+              S<sub>A</sub>. Lean requires an explicit bridge from the first
+              statement to the second and includes a countermodel showing why.
+            </p>
+            <span class="source-anchor"><code>InteriorPairIsPure</code> · <code>PurePairSeparatesFromEarly</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-projection">
+            <h3>Early projection, prediction, and state selection</h3>
+            <p>
+              A represented early-radiation operator may act as a projection
+              onto a late-number subspace. Its predictive output is distinct
+              from the separate principle that fixes the number eigenspace;
+              neither says that a measurement was actually performed.
+            </p>
+            <span class="source-anchor"><code>EarlyRadiationProjectionRepresentsMode</code> · <code>EarlyProjectionYieldsPrediction</code> · <code>ProjectionPossibilityFixesLateNumberState</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-typicality-knowledge">
+            <h3>Typicality and observer knowledge</h3>
+            <p>
+              Typicality means that the Hawking state is typical at the
+              selected age. Observer knowledge means that the selected
+              observer knows the initial state and S-matrix. Both are explicit
+              hypotheses of the projection construction, not derived facts.
+            </p>
+            <span class="source-anchor"><code>TypicalHawkingState</code> · <code>ObserverKnowledge</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-bogoliubov">
+            <h3>Bogoliubov expansion and creation mixing</h3>
+            <p>
+              The stored data are the coefficient kernels B(ω) and C(ω).
+              Holding of the operator expansion is a separate proposition;
+              creation mixing means that C is nonzero at some positive
+              frequency. Positivity of its squared norm is an imported
+              calculation.
+            </p>
+            <span class="source-anchor"><code>BogoliubovExpansionData</code> · <code>ModeHasBogoliubovMixing</code> · <code>CreationMixingNormCalculation</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-number-defect">
+            <h3>Occupation-number state and eigenstate defect</h3>
+            <p>
+              The defect is the stored squared-norm test for being a
+              b<sup>†</sup>b eigenstate. A fixed number state gives zero defect;
+              the represented infalling-vacuum calculation gives a positive
+              defect when transmission and creation mixing are positive.
+            </p>
+            <span class="source-anchor"><code>lateNumberEigenstateDefect</code> · <code>FixedLateNumberHasZeroEigenstateDefect</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-infalling-state">
+            <h3>Infalling vacuum and high-energy encounter</h3>
+            <p>
+              Vacuum is encoded by the relevant annihilation operators killing
+              the selected state. Failure of that condition is first proved
+              by the number-defect calculation; a separate physical principle
+              maps the nonvacuum mode to a high-energy encounter.
+            </p>
+            <span class="source-anchor"><code>InfallingObserverSeesVacuumFor</code> · <code>NonvacuumMeansHighEnergyEncounter</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-mining">
+            <h3>Mining</h3>
+            <p>
+              A high partial wave becomes accessible late radiation only when
+              it is extractable, its backreaction is controlled, and its
+              record is included in the late radiation. Once that routed
+              access claim is established, the mining route applies the
+              mode calculation with mode-specific premises without replaying
+              the access construction.
+            </p>
+            <span class="source-anchor"><code>MiningAccessibilityPrinciple</code> · <code>mined_access_excludes_no_drama</code> · <code>mining_extension_excludes_no_drama</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-tripartite">
+            <h3>Shared tripartite constraint</h3>
+            <p>
+              The reusable framework repackages the same AMPS entropy data:
+              strong subadditivity is the sharing bound, the entropy decrease
+              plus pair relations form the dominant demand, and positive
+              S<sub>B</sub> is the competing demand. It adds no new physical
+              premise.
+            </p>
+            <p>
+              The stronger source-sensitive theorem retains the old-hole
+              condition, postulates 1/2/4, selected mode accessibility, strong
+              subadditivity, unitary entropy principle, no-drama pair principle,
+              and pure-pair factorization. It constructs the shared route through
+              <code>old_hole_strong_subadditivity_makes_shared_route_applicable</code>
+              before
+              <code>original_postulates_realize_source_structural_tripartite_entropy_exclusion</code>
+              records the AMPS-specific provenance. Thermality remains the later
+              conflicting positive demand.
+            </p>
+            <span class="source-anchor"><code>toTripartiteSharingContext</code> · <code>entropy_inputs_establish_shared_tripartite_constraint</code> · <code>original_postulates_realize_source_structural_tripartite_entropy_exclusion</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-grounding">
+            <h3>Theory/world grounding</h3>
+            <p>
+              Grounding is the stronger result that transfers every shared
+              claim to selected theory and physical-world interpretations. In
+              the current Lean version it is constructed from the actual
+              old-hole tripartite setup and paper-local interpretation, without
+              assuming strong subadditivity or any entropy output; it adds no
+              premise beyond one already required by the core incompatibility theorem.
+            </p>
+            <span class="source-anchor"><code>entropy_tripartite_model_inputs_establish_theory_model_grounding</code> · <code>entropy_inputs_establish_grounded_shared_tripartite_constraint</code></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Argument map and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares seven routes. The coverage module supplies a
+          semantic certificate for every declared output under the relevant
+          proposition-valued assumptions. For dependent routes, those
+          certificates establish predecessor availability only; each selected
+          inference recovers its physical inputs from the checked
+          <code>ClaimsHold</code> map. In the mining lane, the no-drama step
+          consumes the routed mined-access output through
+          <code>mined_access_excludes_no_drama</code> rather than rebuilding
+          access from the raw mining setup.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead>
+            <tr><th>Route</th><th>Kind</th><th>Depends on</th><th>Declared output</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Complementarity setup</td>
+              <td>Shared physical setup</td>
+              <td>—</td>
+              <td>P1–P4, after-Page-time regime, low wave, access</td>
+            </tr>
+            <tr>
+              <td>Entropy contradiction</td>
+              <td>Core entropy derivation</td>
+              <td>Setup</td>
+              <td>P1, P2, and P4 cannot all hold</td>
+            </tr>
+            <tr>
+              <td>Mode contradiction</td>
+              <td>Typicality-dependent mode derivation</td>
+              <td>Setup</td>
+              <td>Typicality; observer knowledge; early projection and prediction; nonzero observer mass; black-hole mass/entropy increase; separated packet; causal horizon dynamics; observer-merge independence; transmission; Bogoliubov expansion and mixing; positive mixing norm; measurement independence; high-energy encounter; scoped incompatibility</td>
+            </tr>
+            <tr>
+              <td>Mining extension</td>
+              <td>Conditional mining extension</td>
+              <td>Mode contradiction</td>
+              <td>Failure of P4, derived through the mined mode</td>
+            </tr>
+            <tr>
+              <td>Scrambling extension</td>
+              <td>Author-expected extension</td>
+              <td>Mode contradiction</td>
+              <td>Either P2 fails or P4 fails</td>
+            </tr>
+            <tr>
+              <td>Resolutions</td>
+              <td>Logical classification</td>
+              <td>Entropy contradiction</td>
+              <td>Information loss, novel dynamics, or firewall</td>
+            </tr>
+            <tr>
+              <td>Horizon scope</td>
+              <td>Scope delimitation</td>
+              <td>—</td>
+              <td>Rindler excluded; de Sitter open</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>The shared tripartite constraint inside the entropy proof</h3>
+
+        <p>
+          The entropy proof is also realized through the reusable
+          <code>TripartiteSharingConstraint</code> framework. This is not an
+          additional physical assumption: it repackages the AMPS entropy
+          quantities into a generic sharing inequality while keeping their
+          paper-local interpretation explicit.
+        </p>
+
+        <table>
+          <caption class="table-caption">AMPS realization of the shared constraint</caption>
+          <thead>
+            <tr><th>Shared component</th><th>AMPS interpretation</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Description</td><td>The selected <code>EntropyData</code></td></tr>
+            <tr><td>System and regime</td><td>The selected horizon and black-hole age, with the setup requiring the after-Page-time regime</td></tr>
+            <tr><td>First demand</td><td>S<sub>ABC</sub></td></tr>
+            <tr><td>Second demand</td><td>S<sub>B</sub></td></tr>
+            <tr><td>Joint capacity</td><td>S<sub>AB</sub> + S<sub>BC</sub></td></tr>
+            <tr><td>Sharing bound</td><td>S<sub>ABC</sub> + S<sub>B</sub> ≤ S<sub>AB</sub> + S<sub>BC</sub>, exactly strong subadditivity</td></tr>
+            <tr><td>Dominant demand</td><td>S<sub>AB</sub> + S<sub>BC</sub> ≤ S<sub>ABC</sub>, obtained from entropy decrease, pair purity, and pair separation</td></tr>
+            <tr><td>Competing demand</td><td>0 &lt; S<sub>B</sub>, obtained from thermality</td></tr>
+          </tbody>
+        </table>
+
+        <p>
+          The established shared constraint says that once the first demand
+          consumes the joint capacity, a positive second demand is excluded.
+          <code>old_entropy_route_exhibits_nonvacuous_shared_tripartite_constraint</code>
+          records that this antecedent is actually realized before thermality
+          is added. The AMPS instantiation then supplies the forbidden positive
+          demand, giving the contradiction used by
+          <code>core_postulates_incompatible_via_entropy</code>.
+          <code>old_black_hole_setup_uses_distinct_entropy_subsystems</code>
+          separately checks that early radiation, the outgoing mode, and its
+          interior partner are not collapsed into one role.
+        </p>
+
+        <div class="logic-note">
+          <h3>Theory/world grounding is established separately</h3>
+          <p>
+            <code>entropy_tripartite_model_inputs_establish_theory_model_grounding</code>
+            derives the grounding contract from the old-hole condition, exact
+            entropy model, and paper-local interpretation. The old-hole input
+            realizes the valid, pairwise-distinct entropy-subsystem setup;
+            grounding assumes no strong-subadditivity bound, dominant demand,
+            positive competing demand, or exclusion. The theorem
+            <code>entropy_inputs_establish_grounded_shared_tripartite_constraint</code>
+            combines that result with the established technical constraint.
+            The core incompatibility theorem uses only the technical
+            constraint; the HTML therefore keeps technical establishment and
+            its stronger theory/world grounding distinct.
+          </p>
+        </div>
+
+        <h3>Formal cross-reference</h3>
+
+        <details>
+          <summary>Entropy route · <code>core_postulates_incompatible_via_entropy</code></summary>
+          <div>
+            Accepts the after-Page-time regime, late-mode accessibility, the unitarity
+            entropy principle, the semiclassical/no-drama pair principle, the
+            pure-pair factorization bridge, semiclassical thermality, and strong
+            subadditivity. Concludes that P1, P2, and P4 cannot all hold.
+          </div>
+        </details>
+
+        <details>
+          <summary>Mode route · <code>causally_separated_mode_excludes_core_postulates</code></summary>
+          <div>
+            Accepts the after-Page-time regime, typicality, observer knowledge, access, the
+            represented Bogoliubov expansion, transmission, creation mixing,
+            projection construction, number-state selection, backward
+            evolution, nonzero observer mass, black-hole mass/entropy increase
+            after fall-in, finite packet separation, causal stretched-horizon
+            dynamics, the observer-backreaction bridge, zero- and
+            positive-defect calculations, and the no-drama vacuum bridge.
+            Reaches the same incompatibility among P1, P2, and P4 while
+            retaining independence from the later observer merge.
+          </div>
+        </details>
+
+        <details>
+          <summary>Mining route · <code>mined_access_excludes_no_drama</code> · <code>mining_extension_excludes_no_drama</code></summary>
+          <div>
+            Accepts P1 and P2 plus the after-Page-time regime, typicality, observer knowledge,
+            high-wave mining access, and mode-specific projection and
+            Bogoliubov inputs. These are hypotheses for the mined high mode,
+            not a transfer of the selected low-mode calculation. Concludes
+            that P4 fails.
+          </div>
+        </details>
+
+        <details>
+          <summary>Scrambling route · <code>after_scrambling_extension</code></summary>
+          <div>
+            Accepts P1, intrinsic subsystem oldness, observer knowledge, access, the
+            projection and Bogoliubov inputs, and the P2/P4 bridges. Concludes
+            that either P2 or P4 fails. The separate bridge from
+            post-scrambling age to intrinsic subsystem oldness is classified as an author
+            expectation. The route explicitly reuses the section-2
+            low-mode expansion, transmission, and mixing outputs, but does
+            not take the already-derived low-mode contradiction as a premise.
+          </div>
+        </details>
+
+        <h3>Claims the formalization refuses to overstate</h3>
+        <ul>
+          <li>P3 is not needed to derive either core incompatibility.</li>
+          <li>Pair purity does not silently supply separation from early radiation.</li>
+          <li>A prediction of the late number does not itself supply a projective action or a fixed number state.</li>
+          <li>The early-radiation measurement need not actually be performed.</li>
+          <li>The observer's nonzero-mass backreaction is retained, and finite separation alone does not close that loophole; causal stretched-horizon dynamics remains explicit.</li>
+          <li>Mining requires its own extractability, backreaction, record, and mode-calculation premises.</li>
+          <li>The post-scrambling, pre-Page extension remains an expectation and reuses named mode-analysis outputs rather than inheriting the low-mode contradiction.</li>
+          <li>The incompatibility does not uniquely select a firewall.</li>
+          <li>The de Sitter application remains open.</li>
+        </ul>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>
+          A. Almheiri, D. Marolf, J. Polchinski, and J. Sully,
+          <em>Black Holes: Complementarity or Firewalls?</em>,
+          arXiv:1207.3123v1 (2012), submitted July 12, 2012. Section and
+          appendix locators quoted in this edition are the locators stored in
+          <code>SourceMap.lean</code>.
+        </p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (82)</h3>
+            <p class="identifier-run"><code>strong_subadditivity_conflict</code><span aria-hidden="true"> · </span><code>thermal_late_mode_has_nonnegative_entropy</code><span aria-hidden="true"> · </span><code>maximal_page_decrease_implies_decrease</code><span aria-hidden="true"> · </span><code>pair_purity_does_not_by_itself_separate_bc_from_early_radiation</code><span aria-hidden="true"> · </span><code>postulate1_supplies_unitary_black_hole_smatrix</code><span aria-hidden="true"> · </span><code>postulate2_supplies_semiclassical_exterior_equations</code><span aria-hidden="true"> · </span><code>postulate3_supplies_exponential_state_count</code><span aria-hidden="true"> · </span><code>postulate4_bounds_high_energy_encounters</code><span aria-hidden="true"> · </span><code>postulate4_gives_exponential_high_energy_bound</code><span aria-hidden="true"> · </span><code>massive_infalling_observer_realizes_nonvacuous_physical_observer_scope</code><span aria-hidden="true"> · </span><code>accessible_late_mode_realizes_system_scoped_operational_access</code><span aria-hidden="true"> · </span><code>accessible_late_mode_realizes_nonvacuous_available_sector</code><span aria-hidden="true"> · </span><code>operational_performance_is_exactly_the_paper_measurement_claim</code><span aria-hidden="true"> · </span><code>bipartite_entanglement_model_retains_amps_interior_pair_semantics</code><span aria-hidden="true"> · </span><code>old_black_hole_preparation_realizes_shared_interior_pair_setup</code><span aria-hidden="true"> · </span><code>thermal_outgoing_mode_realizes_shared_positive_entropy_witness</code><span aria-hidden="true"> · </span><code>no_drama_interior_pair_realizes_shared_pure_joint_state</code><span aria-hidden="true"> · </span><code>pure_interior_pair_entropy_bridge_realizes_shared_marginal_bridge</code><span aria-hidden="true"> · </span><code>pure_interior_pair_entropy_bridge_realizes_shared_witness_bound</code><span aria-hidden="true"> · </span><code>pure_thermal_interior_pair_establishes_shared_bipartite_entanglement</code><span aria-hidden="true"> · </span><code>thermal_no_drama_route_realizes_source_structural_bipartite_entanglement_explanation</code><span aria-hidden="true"> · </span><code>pure_thermal_interior_pair_exhibits_nonvacuous_bipartite_entanglement</code><span aria-hidden="true"> · </span><code>interior_pair_entanglement_realizes_paradigm_nonseparability</code><span aria-hidden="true"> · </span><code>thermal_pure_pair_realizes_paradigm_quantum_nonseparability</code><span aria-hidden="true"> · </span><code>interior_pair_model_inputs_establish_bipartite_theory_model_grounding</code><span aria-hidden="true"> · </span><code>pure_thermal_interior_pair_establishes_grounded_bipartite_entanglement</code><span aria-hidden="true"> · </span><code>grounded_amps_interior_pair_entanglement_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>tripartite_sharing_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>old_black_hole_realizes_shared_tripartite_setup</code><span aria-hidden="true"> · </span><code>old_black_hole_setup_uses_distinct_entropy_subsystems</code><span aria-hidden="true"> · </span><code>strong_subadditivity_realizes_shared_sharing_bound</code><span aria-hidden="true"> · </span><code>old_unitarity_and_pure_pair_realize_shared_dominant_demand</code><span aria-hidden="true"> · </span><code>thermal_mode_realizes_shared_positive_competing_demand</code><span aria-hidden="true"> · </span><code>old_hole_strong_subadditivity_makes_shared_route_applicable</code><span aria-hidden="true"> · </span><code>entropy_inputs_establish_shared_tripartite_constraint</code><span aria-hidden="true"> · </span><code>old_entropy_route_exhibits_nonvacuous_shared_tripartite_constraint</code><span aria-hidden="true"> · </span><code>old_hole_interior_pair_contradicts_composed_entanglement_sharing</code><span aria-hidden="true"> · </span><code>old_entropy_route_realizes_structural_tripartite_sharing_explanation</code><span aria-hidden="true"> · </span><code>original_postulates_realize_source_structural_tripartite_entropy_exclusion</code><span aria-hidden="true"> · </span><code>old_hole_interior_pair_realizes_source_sensitive_entanglement_sharing_handoff</code><span aria-hidden="true"> · </span><code>old_hole_source_sensitive_interior_pair_contradicts_entanglement_sharing</code><span aria-hidden="true"> · </span><code>entropy_tripartite_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>entropy_inputs_establish_grounded_shared_tripartite_constraint</code><span aria-hidden="true"> · </span><code>grounded_entropy_constraint_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>entropy_route_contradiction</code><span aria-hidden="true"> · </span><code>core_postulates_incompatible_via_entropy</code><span aria-hidden="true"> · </span><code>prediction_alone_does_not_supply_projection_or_fixed_number_state</code><span aria-hidden="true"> · </span><code>massive_observer_supplies_black_hole_backreaction</code><span aria-hidden="true"> · </span><code>separated_wavepacket_and_causality_close_observer_backreaction_loophole</code><span aria-hidden="true"> · </span><code>separation_alone_does_not_close_observer_backreaction_loophole</code><span aria-hidden="true"> · </span><code>nonzero_creation_kernel_has_positive_mixing_norm</code><span aria-hidden="true"> · </span><code>fixed_late_number_state_is_not_infalling_vacuum</code><span aria-hidden="true"> · </span><code>fixed_late_number_state_is_not_infalling_vacuum_for_mode</code><span aria-hidden="true"> · </span><code>nonvacuum_establishes_measurement_independence</code><span aria-hidden="true"> · </span><code>accessible_unperformed_mode_retains_nonvacuum_conclusion</code><span aria-hidden="true"> · </span><code>postulates_one_and_two_yield_prediction_and_infalling_excitation</code><span aria-hidden="true"> · </span><code>postulates_one_and_two_predict_infalling_excitation</code><span aria-hidden="true"> · </span><code>core_postulates_incompatible_via_mode</code><span aria-hidden="true"> · </span><code>causally_separated_mode_excludes_core_postulates</code><span aria-hidden="true"> · </span><code>natural_low_mode_supplies_access</code><span aria-hidden="true"> · </span><code>mining_supplies_high_partial_wave_access</code><span aria-hidden="true"> · </span><code>natural_and_mined_modes_are_distinct</code><span aria-hidden="true"> · </span><code>mined_access_excludes_no_drama</code><span aria-hidden="true"> · </span><code>mining_extension_excludes_no_drama</code><span aria-hidden="true"> · </span><code>after_scrambling_extension</code><span aria-hidden="true"> · </span><code>resolution_trilemma</code><span aria-hidden="true"> · </span><code>rindler_is_outside_evaporation_scope</code><span aria-hidden="true"> · </span><code>lateInterior_isDensity</code><span aria-hidden="true"> · </span><code>late_mode_entropy_is_nonnegative</code><span aria-hidden="true"> · </span><code>actual_density_matrix_realizes_source_entropy_conflict</code><span aria-hidden="true"> · </span><code>lateInterior_of_product</code><span aria-hidden="true"> · </span><code>earlyLate_of_rotated_product</code><span aria-hidden="true"> · </span><code>lateInterior_of_rotated_product</code><span aria-hidden="true"> · </span><code>smoothPairState_isPure</code><span aria-hidden="true"> · </span><code>pagePurifiedState_isPure</code><span aria-hidden="true"> · </span><code>smoothPairState_reductions</code><span aria-hidden="true"> · </span><code>pagePurifiedState_reductions</code><span aria-hidden="true"> · </span><code>smoothPairState_entropy_values</code><span aria-hidden="true"> · </span><code>pagePurifiedState_entropy_values</code><span aria-hidden="true"> · </span><code>smooth_pair_preserves_thermality_and_ssa_but_not_page_decrease</code><span aria-hidden="true"> · </span><code>page_decrease_preserves_ssa_but_not_no_drama_pair_purity</code><span aria-hidden="true"> · </span><code>smooth_pair_realizes_shared_matrix_entanglement</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (9)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>complementarity_setup_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>entropy_contradiction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>mode_contradiction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>mining_extension_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>scrambling_extension_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>resolutions_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>horizon_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (13)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>dependent_steps_name_inherited_outputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>late_extensions_do_not_consume_mode_contradiction_as_a_premise</code><span aria-hidden="true"> · </span><code>early_black_hole_extension_retains_author_expectation_status</code><span aria-hidden="true"> · </span><code>de_sitter_question_retains_open_obligation_status</code><span aria-hidden="true"> · </span><code>early_projection_retains_deferred_calculation_status</code><span aria-hidden="true"> · </span><code>late_number_state_is_fixed_from_projection_not_prediction</code><span aria-hidden="true"> · </span><code>mode_route_records_measurement_independence</code><span aria-hidden="true"> · </span><code>observer_backreaction_scope_retains_backreaction_separation_and_causality</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (47)</h3>
+            <p class="identifier-run"><code>postulate1UnitarySMatrix</code><span aria-hidden="true"> · </span><code>postulate2SemiclassicalExterior</code><span aria-hidden="true"> · </span><code>postulate3FiniteStateCount</code><span aria-hidden="true"> · </span><code>postulate4NoDrama</code><span aria-hidden="true"> · </span><code>blackHoleIsOlderThanPageTime</code><span aria-hidden="true"> · </span><code>selectedModeIsLowPartialWave</code><span aria-hidden="true"> · </span><code>lowModeIsAccessibleLateRadiation</code><span aria-hidden="true"> · </span><code>oldUnitaryRadiationHasDecreasingEntropy</code><span aria-hidden="true"> · </span><code>semiclassicalNoDramaMakesInteriorPairPure</code><span aria-hidden="true"> · </span><code>pureInteriorPairSeparatesFromEarlyRadiation</code><span aria-hidden="true"> · </span><code>outgoingModeIsThermal</code><span aria-hidden="true"> · </span><code>outgoingModeEntropyIsNonnegative</code><span aria-hidden="true"> · </span><code>strongSubadditivityHolds</code><span aria-hidden="true"> · </span><code>entropyRouteExcludesCorePostulates</code><span aria-hidden="true"> · </span><code>typicalHawkingStateAssumption</code><span aria-hidden="true"> · </span><code>observerKnowsInitialStateAndSMatrix</code><span aria-hidden="true"> · </span><code>earlyRadiationProjectionRepresentsLateNumber</code><span aria-hidden="true"> · </span><code>earlyRadiationPredictsLateNumber</code><span aria-hidden="true"> · </span><code>postulate2EvolvesModeBackward</code><span aria-hidden="true"> · </span><code>selectedObserverHasNonzeroMass</code><span aria-hidden="true"> · </span><code>observerFallInIncreasesBlackHoleMassAndEntropy</code><span aria-hidden="true"> · </span><code>selectedWavepacketSeparatedBeforeObserverMerge</code><span aria-hidden="true"> · </span><code>stretchedHorizonDynamicsIsCausal</code><span aria-hidden="true"> · </span><code>observerMergeDoesNotAffectSeparatedMode</code><span aria-hidden="true"> · </span><code>selectedModeHasNonzeroTransmission</code><span aria-hidden="true"> · </span><code>outgoingModeHasBogoliubovExpansion</code><span aria-hidden="true"> · </span><code>bogoliubovTransformationMixesCreationOperators</code><span aria-hidden="true"> · </span><code>creationMixingNormIsPositive</code><span aria-hidden="true"> · </span><code>lateNumberStateIsFixed</code><span aria-hidden="true"> · </span><code>fixedLateNumberStateHasZeroEigenstateDefect</code><span aria-hidden="true"> · </span><code>infallingVacuumBogoliubovDefectIsCalculated</code><span aria-hidden="true"> · </span><code>fixedLateNumberStateIsNotInfallingVacuum</code><span aria-hidden="true"> · </span><code>unperformedEarlyMeasurementStillExcludesInfallingVacuum</code><span aria-hidden="true"> · </span><code>infallingObserverEncountersHighEnergyQuantum</code><span aria-hidden="true"> · </span><code>modeRouteExcludesCorePostulates</code><span aria-hidden="true"> · </span><code>selectedModeIsHighPartialWave</code><span aria-hidden="true"> · </span><code>highModeIsExtractableByMining</code><span aria-hidden="true"> · </span><code>miningBackreactionIsControlled</code><span aria-hidden="true"> · </span><code>miningRecordJoinsLateRadiation</code><span aria-hidden="true"> · </span><code>miningMakesHighModeAccessible</code><span aria-hidden="true"> · </span><code>miningExtensionExcludesNoDrama</code><span aria-hidden="true"> · </span><code>blackHoleIsAfterScramblingBeforePageTime</code><span aria-hidden="true"> · </span><code>sampledSubsystemIsExpectedToBeIntrinsicallyOld</code><span aria-hidden="true"> · </span><code>earlyBlackHoleRequiresDramaOrNovelExteriorPhysics</code><span aria-hidden="true"> · </span><code>contradictionLeavesThreeResolutionBranches</code><span aria-hidden="true"> · </span><code>rindlerHorizonIsOutsideArgumentScope</code><span aria-hidden="true"> · </span><code>deSitterApplicationIsLeftOpen</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (47)</h3>
+            <p class="identifier-run"><code>postulate1</code><span aria-hidden="true"> · </span><code>postulate2</code><span aria-hidden="true"> · </span><code>postulate3</code><span aria-hidden="true"> · </span><code>postulate4</code><span aria-hidden="true"> · </span><code>oldBlackHole</code><span aria-hidden="true"> · </span><code>lowPartialWave</code><span aria-hidden="true"> · </span><code>naturalLowModeAccess</code><span aria-hidden="true"> · </span><code>entropyDecrease</code><span aria-hidden="true"> · </span><code>pureInteriorPair</code><span aria-hidden="true"> · </span><code>pairSeparation</code><span aria-hidden="true"> · </span><code>thermalLateMode</code><span aria-hidden="true"> · </span><code>nonnegativeLateModeEntropy</code><span aria-hidden="true"> · </span><code>strongSubadditivity</code><span aria-hidden="true"> · </span><code>entropyIncompatibility</code><span aria-hidden="true"> · </span><code>typicality</code><span aria-hidden="true"> · </span><code>observerKnowledge</code><span aria-hidden="true"> · </span><code>earlyProjection</code><span aria-hidden="true"> · </span><code>earlyPrediction</code><span aria-hidden="true"> · </span><code>backwardEvolution</code><span aria-hidden="true"> · </span><code>physicalObserverMass</code><span aria-hidden="true"> · </span><code>observerBackreaction</code><span aria-hidden="true"> · </span><code>separatedWavepacket</code><span aria-hidden="true"> · </span><code>causalStretchedHorizon</code><span aria-hidden="true"> · </span><code>observerBackreactionScope</code><span aria-hidden="true"> · </span><code>modeTransmission</code><span aria-hidden="true"> · </span><code>bogoliubovExpansion</code><span aria-hidden="true"> · </span><code>bogoliubovMixing</code><span aria-hidden="true"> · </span><code>positiveCreationMixingNorm</code><span aria-hidden="true"> · </span><code>fixedLateNumber</code><span aria-hidden="true"> · </span><code>zeroEigenstateDefect</code><span aria-hidden="true"> · </span><code>vacuumBogoliubovDefect</code><span aria-hidden="true"> · </span><code>nonvacuum</code><span aria-hidden="true"> · </span><code>measurementIndependence</code><span aria-hidden="true"> · </span><code>highEnergyEncounter</code><span aria-hidden="true"> · </span><code>modeIncompatibility</code><span aria-hidden="true"> · </span><code>highPartialWave</code><span aria-hidden="true"> · </span><code>miningExtractability</code><span aria-hidden="true"> · </span><code>miningBackreaction</code><span aria-hidden="true"> · </span><code>miningRecord</code><span aria-hidden="true"> · </span><code>miningAccess</code><span aria-hidden="true"> · </span><code>miningNoDramaFailure</code><span aria-hidden="true"> · </span><code>afterScrambling</code><span aria-hidden="true"> · </span><code>intrinsicOldnessExpectation</code><span aria-hidden="true"> · </span><code>earlyBlackHoleAlternative</code><span aria-hidden="true"> · </span><code>resolutionTrilemma</code><span aria-hidden="true"> · </span><code>rindlerExclusion</code><span aria-hidden="true"> · </span><code>deSitterOpenProblem</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (47)</h3>
+            <p class="identifier-run"><code>statePostulate1</code><span aria-hidden="true"> · </span><code>statePostulate2</code><span aria-hidden="true"> · </span><code>statePostulate3</code><span aria-hidden="true"> · </span><code>statePostulate4</code><span aria-hidden="true"> · </span><code>selectOldBlackHole</code><span aria-hidden="true"> · </span><code>selectLowPartialWave</code><span aria-hidden="true"> · </span><code>identifyNaturalLowMode</code><span aria-hidden="true"> · </span><code>inferEntropyDecrease</code><span aria-hidden="true"> · </span><code>inferPureInteriorPair</code><span aria-hidden="true"> · </span><code>separatePurePairFromEarlyRadiation</code><span aria-hidden="true"> · </span><code>establishThermalLateMode</code><span aria-hidden="true"> · </span><code>deriveLateModeEntropyNonnegative</code><span aria-hidden="true"> · </span><code>invokeStrongSubadditivity</code><span aria-hidden="true"> · </span><code>deriveEntropyIncompatibility</code><span aria-hidden="true"> · </span><code>stateTypicalityAssumption</code><span aria-hidden="true"> · </span><code>stateObserverKnowledge</code><span aria-hidden="true"> · </span><code>constructEarlyProjection</code><span aria-hidden="true"> · </span><code>predictLateNumberFromEarlyRadiation</code><span aria-hidden="true"> · </span><code>evolveModeBackward</code><span aria-hidden="true"> · </span><code>statePhysicalObserverMass</code><span aria-hidden="true"> · </span><code>inferObserverBackreaction</code><span aria-hidden="true"> · </span><code>selectSeparatedWavepacket</code><span aria-hidden="true"> · </span><code>assumeCausalStretchedHorizon</code><span aria-hidden="true"> · </span><code>closeObserverBackreactionLoophole</code><span aria-hidden="true"> · </span><code>establishModeTransmission</code><span aria-hidden="true"> · </span><code>stateBogoliubovExpansion</code><span aria-hidden="true"> · </span><code>invokeBogoliubovMixing</code><span aria-hidden="true"> · </span><code>calculateCreationMixingNorm</code><span aria-hidden="true"> · </span><code>fixLateNumberState</code><span aria-hidden="true"> · </span><code>identifyZeroEigenstateDefect</code><span aria-hidden="true"> · </span><code>calculateVacuumBogoliubovDefect</code><span aria-hidden="true"> · </span><code>excludeInfallingVacuum</code><span aria-hidden="true"> · </span><code>establishMeasurementIndependence</code><span aria-hidden="true"> · </span><code>inferHighEnergyEncounter</code><span aria-hidden="true"> · </span><code>deriveModeIncompatibility</code><span aria-hidden="true"> · </span><code>selectHighPartialWave</code><span aria-hidden="true"> · </span><code>establishMiningExtractability</code><span aria-hidden="true"> · </span><code>controlMiningBackreaction</code><span aria-hidden="true"> · </span><code>includeMiningRecord</code><span aria-hidden="true"> · </span><code>establishMiningAccess</code><span aria-hidden="true"> · </span><code>extendFailureOfNoDrama</code><span aria-hidden="true"> · </span><code>movePastScramblingTime</code><span aria-hidden="true"> · </span><code>expectIntrinsicOldness</code><span aria-hidden="true"> · </span><code>extendToEarlyBlackHole</code><span aria-hidden="true"> · </span><code>stateResolutionTrilemma</code><span aria-hidden="true"> · </span><code>delimitRindlerScope</code><span aria-hidden="true"> · </span><code>leaveDeSitterOpen</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (7)</h3>
+            <p class="identifier-run"><code>complementaritySetup</code><span aria-hidden="true"> · </span><code>entropyContradiction</code><span aria-hidden="true"> · </span><code>modeContradiction</code><span aria-hidden="true"> · </span><code>miningExtension</code><span aria-hidden="true"> · </span><code>scramblingExtension</code><span aria-hidden="true"> · </span><code>resolutions</code><span aria-hidden="true"> · </span><code>horizonScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (7)</h3>
+            <p class="identifier-run"><code>sharedPhysicalSetup</code><span aria-hidden="true"> · </span><code>coreEntropyDerivation</code><span aria-hidden="true"> · </span><code>typicalityDependentModeDerivation</code><span aria-hidden="true"> · </span><code>conditionalMiningExtension</code><span aria-hidden="true"> · </span><code>authorExpectedExtension</code><span aria-hidden="true"> · </span><code>logicalResolutionClassification</code><span aria-hidden="true"> · </span><code>scopeDelimitation</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="complementaritySetup">
+        <h3 data-route-field="identifier"><code>complementaritySetup</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>sharedPhysicalSetup</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePostulate1</code>, <code>statePostulate2</code>, <code>statePostulate3</code>, <code>statePostulate4</code>, <code>selectOldBlackHole</code>, <code>selectLowPartialWave</code>, <code>identifyNaturalLowMode</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>postulate1</code>, <code>postulate2</code>, <code>postulate3</code>, <code>postulate4</code>, <code>oldBlackHole</code>, <code>lowPartialWave</code>, <code>naturalLowModeAccess</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="entropyContradiction">
+        <h3 data-route-field="identifier"><code>entropyContradiction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>coreEntropyDerivation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>complementaritySetup</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>inferEntropyDecrease</code>, <code>inferPureInteriorPair</code>, <code>separatePurePairFromEarlyRadiation</code>, <code>establishThermalLateMode</code>, <code>deriveLateModeEntropyNonnegative</code>, <code>invokeStrongSubadditivity</code>, <code>deriveEntropyIncompatibility</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>entropyIncompatibility</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="modeContradiction">
+        <h3 data-route-field="identifier"><code>modeContradiction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>typicalityDependentModeDerivation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>complementaritySetup</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateTypicalityAssumption</code>, <code>stateObserverKnowledge</code>, <code>constructEarlyProjection</code>, <code>predictLateNumberFromEarlyRadiation</code>, <code>evolveModeBackward</code>, <code>statePhysicalObserverMass</code>, <code>inferObserverBackreaction</code>, <code>selectSeparatedWavepacket</code>, <code>assumeCausalStretchedHorizon</code>, <code>closeObserverBackreactionLoophole</code>, <code>establishModeTransmission</code>, <code>stateBogoliubovExpansion</code>, <code>invokeBogoliubovMixing</code>, <code>calculateCreationMixingNorm</code>, <code>fixLateNumberState</code>, <code>identifyZeroEigenstateDefect</code>, <code>calculateVacuumBogoliubovDefect</code>, <code>excludeInfallingVacuum</code>, <code>establishMeasurementIndependence</code>, <code>inferHighEnergyEncounter</code>, <code>deriveModeIncompatibility</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>typicality</code>, <code>observerKnowledge</code>, <code>earlyProjection</code>, <code>earlyPrediction</code>, <code>physicalObserverMass</code>, <code>observerBackreaction</code>, <code>separatedWavepacket</code>, <code>causalStretchedHorizon</code>, <code>observerBackreactionScope</code>, <code>modeTransmission</code>, <code>bogoliubovExpansion</code>, <code>bogoliubovMixing</code>, <code>positiveCreationMixingNorm</code>, <code>measurementIndependence</code>, <code>highEnergyEncounter</code>, <code>modeIncompatibility</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="miningExtension">
+        <h3 data-route-field="identifier"><code>miningExtension</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conditionalMiningExtension</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>modeContradiction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>selectHighPartialWave</code>, <code>establishMiningExtractability</code>, <code>controlMiningBackreaction</code>, <code>includeMiningRecord</code>, <code>establishMiningAccess</code>, <code>extendFailureOfNoDrama</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>miningNoDramaFailure</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scramblingExtension">
+        <h3 data-route-field="identifier"><code>scramblingExtension</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>authorExpectedExtension</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>modeContradiction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>movePastScramblingTime</code>, <code>expectIntrinsicOldness</code>, <code>extendToEarlyBlackHole</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>earlyBlackHoleAlternative</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="resolutions">
+        <h3 data-route-field="identifier"><code>resolutions</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>logicalResolutionClassification</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>entropyContradiction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateResolutionTrilemma</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>resolutionTrilemma</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="horizonScope">
+        <h3 data-route-field="identifier"><code>horizonScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>scopeDelimitation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>delimitRindlerScope</code>, <code>leaveDeSitterOpen</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>rindlerExclusion</code>, <code>deSitterOpenProblem</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong>
+      This edition translates proposition-valued Lean content into expository
+      prose while preserving route boundaries and epistemic qualifiers.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/AMPS2012.lean">AMPS2012.lean</a>
+        <a href="../../PhysicsLogic/Papers/AMPS2012/SourceMap.lean">SourceMap.lean</a>
+        <a href="../../PhysicsLogic/Papers/AMPS2012/Coverage.lean">Coverage.lean</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>
+    ← Return to reading
+  </button>
+
+  <script>
+    (() => {
+      const destinations = [
+        {
+          target: "postulate-1",
+          label: "Postulate 1: unitary formation and evaporation",
+          terms: ["unitary formation and evaporation", "unitary S-matrix", "postulate 1", "unitarity", "P1"]
+        },
+        {
+          target: "postulate-2",
+          label: "Postulate 2: semiclassical exterior",
+          terms: ["semiclassical field equations", "semiclassical exterior physics", "semiclassical exterior", "postulate 2", "P2"]
+        },
+        {
+          target: "postulate-3",
+          label: "Postulate 3: finite state count",
+          terms: ["finite-state-count postulate", "finite state count", "state-space dimension", "postulate 3", "P3"]
+        },
+        {
+          target: "postulate-4",
+          label: "Postulate 4: no drama at the horizon",
+          terms: ["no drama at the horizon", "postulate 4", "no-drama", "no drama", "P4"]
+        },
+        {
+          target: "eq-no-drama-bound",
+          label: "Equation 1: exponential no-drama bound",
+          terms: ["adiabatic suppression", "adiabatic factor", "inverse-radius scale"]
+        },
+        {
+          target: "concept-page-time",
+          label: "Concept: Page time and old black hole",
+          terms: ["black hole older than Page time", "after-Page-time regime", "Page-old black hole", "Page-old regime", "after Page time", "Page-time", "Page time", "old black hole"]
+        },
+        {
+          target: "concept-scrambling",
+          label: "Concept: scrambling-time extension",
+          terms: ["after scrambling but before Page time", "intrinsic subsystem oldness", "post-scrambling age", "post-scrambling", "scrambling-time", "scrambling time", "intrinsic oldness", "intrinsically old"]
+        },
+        {
+          target: "concept-radiation-partition",
+          label: "Concept: early radiation, late mode, and interior partner",
+          terms: ["early and late radiation", "accessible outgoing mode", "outgoing late mode", "early radiation", "early-radiation", "late radiation", "outgoing mode", "late mode", "interior partner"]
+        },
+        {
+          target: "concept-mode-access",
+          label: "Concept: partial waves, access, and transmission",
+          terms: ["gray-body transmission", "gray-body barrier", "high partial waves", "high partial wave", "low partial waves", "low partial wave", "nonzero transmission", "mode accessibility", "mode access", "transmission"]
+        },
+        {
+          target: "concept-stretched-horizon",
+          label: "Concept: stretched horizon and backward evolution",
+          terms: ["semiclassical backward evolution", "backward evolution", "stretched horizon"]
+        },
+        {
+          target: "concept-thermality",
+          label: "Concept: thermality of the outgoing mode",
+          terms: ["semiclassical thermality", "thermal outgoing mode", "thermal mode", "thermality", "thermal"]
+        },
+        {
+          target: "concept-pair-factorization",
+          label: "Concept: pair purity and factorization",
+          terms: ["near-horizon purity bridge", "pure-pair factorization", "pair factorization", "separation bridge", "pair purity", "pure pair", "pure-pair", "factorization"]
+        },
+        {
+          target: "eq-page-decrease",
+          label: "Equation 2: Page-time entropy decrease",
+          terms: ["Page-time entropy bridge", "Page-time entropy decrease", "entropy decrease", "decreasing entropy"]
+        },
+        {
+          target: "eq-strong-subadditivity",
+          label: "Equation 4: strong subadditivity",
+          terms: ["strong-subadditivity inequality", "strong subadditivity"]
+        },
+        {
+          target: "concept-projection",
+          label: "Concept: projection, prediction, and state selection",
+          terms: ["early-radiation projection", "early-radiation operator", "late-number projection", "represented projection", "projection construction", "state-fixing consequence", "measurement independence", "early projection", "prediction", "projection"]
+        },
+        {
+          target: "concept-typicality-knowledge",
+          label: "Concept: typicality and observer knowledge",
+          terms: ["typical Hawking state", "observer knowledge", "typicality"]
+        },
+        {
+          target: "concept-observer-merge-scope",
+          label: "Concept: separated packet and observer-merge scope",
+          terms: ["nonzero observer mass", "black-hole mass and entropy", "separated wavepacket", "separated packet", "observer merge", "observer backreaction", "causal stretched horizon", "causal horizon dynamics", "merge-independence"]
+        },
+        {
+          target: "concept-bogoliubov",
+          label: "Concept: Bogoliubov expansion and creation mixing",
+          terms: ["positive squared creation-kernel norm", "Bogoliubov calculation", "Bogoliubov expansion", "Bogoliubov mixing", "creation-kernel norm", "creation kernel", "creation-kernel", "creation mixing", "creation term", "mixing norm"]
+        },
+        {
+          target: "eq-bogoliubov",
+          label: "Equation 6: represented Bogoliubov expansion",
+          terms: ["operator expansion", "coefficient kernels"]
+        },
+        {
+          target: "concept-number-defect",
+          label: "Concept: occupation number and eigenstate defect",
+          terms: ["late occupation-number eigenspace", "occupation-number eigenspace", "occupation-number state", "late-number eigenspace", "late-number state", "number eigenspace", "number-state test", "number state", "number-state", "eigenstate defect", "number defect"]
+        },
+        {
+          target: "concept-infalling-state",
+          label: "Concept: infalling vacuum and high-energy encounter",
+          terms: ["no-drama vacuum", "infalling-vacuum calculation", "infalling vacuum", "infalling state", "high-energy encounter", "high-energy quantum", "nonvacuum", "infaller"]
+        },
+        {
+          target: "concept-mining",
+          label: "Concept: conditional mining extension",
+          terms: ["mining extension", "mining access", "mining record", "mined mode", "extractability", "backreaction", "mining"]
+        },
+        {
+          target: "resolution-information-loss",
+          label: "Resolution branch A: information loss",
+          terms: ["information loss"]
+        },
+        {
+          target: "resolution-exterior-dynamics",
+          label: "Resolution branch B: novel exterior dynamics",
+          terms: ["novel exterior dynamics", "novel dynamics"]
+        },
+        {
+          target: "resolution-firewall",
+          label: "Resolution branch C: firewall or drama",
+          terms: ["firewalls", "firewall"]
+        },
+        {
+          target: "resolutions",
+          label: "The resolution trilemma",
+          terms: ["resolution trilemma", "trilemma"]
+        },
+        {
+          target: "scope-evaporating-black-hole",
+          label: "Scope: evaporating black hole",
+          terms: ["evaporating-black-hole", "evaporating black hole"]
+        },
+        {
+          target: "scope-rindler",
+          label: "Scope: Rindler horizon",
+          terms: ["Rindler horizon", "Rindler"]
+        },
+        {
+          target: "scope-de-sitter",
+          label: "Scope: de Sitter horizon",
+          terms: ["de Sitter horizon", "de Sitter"]
+        },
+        {
+          target: "concept-tripartite",
+          label: "Concept: shared tripartite constraint",
+          terms: ["shared tripartite constraint", "tripartite sharing constraint", "tripartite sharing", "shared constraint"]
+        },
+        {
+          target: "concept-grounding",
+          label: "Concept: theory/world grounding",
+          terms: ["theory/world grounding", "theory and physical-world interpretations", "grounding proposition", "grounding"]
+        }
+      ];
+
+      const termMap = new Map();
+      for (const destination of destinations) {
+        if (!document.getElementById(destination.target)) continue;
+        for (const term of destination.terms) {
+          termMap.set(term.toLocaleLowerCase(), destination);
+        }
+      }
+
+      const terms = [...termMap.keys()].sort((a, b) => b.length - a.length);
+      const escaped = terms.map((term) => term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+      const pattern = new RegExp(escaped.join("|"), "gi");
+      const root = document.querySelector(".paper-shell");
+      const excluded = "a, code, pre, script, style, .source-anchor, .equation, .resolution, .scope-box, .audit-disclosure, .route-details, .appendix-section, [data-concept-definition], .paper-footer, .toc";
+      const linkedDestinationsByScope = new WeakMap();
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          if (!node.nodeValue.trim() || node.parentElement.closest(excluded)) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+
+      const textNodes = [];
+      while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+      for (const node of textNodes) {
+        const text = node.nodeValue;
+        const fragment = document.createDocumentFragment();
+        const scope = node.parentElement.closest("section, header") || root;
+        const linkedDestinations =
+          linkedDestinationsByScope.get(scope) || new Set();
+        linkedDestinationsByScope.set(scope, linkedDestinations);
+        let cursor = 0;
+        let changed = false;
+        pattern.lastIndex = 0;
+
+        for (const match of text.matchAll(pattern)) {
+          const start = match.index;
+          const end = start + match[0].length;
+          const before = start > 0 ? text[start - 1] : "";
+          const after = end < text.length ? text[end] : "";
+          if (/[A-Za-z0-9]/.test(before) || /[A-Za-z0-9]/.test(after)) continue;
+
+          const destination = termMap.get(match[0].toLocaleLowerCase());
+          if (linkedDestinations.has(destination.target)) continue;
+          fragment.append(document.createTextNode(text.slice(cursor, start)));
+          const link = document.createElement("a");
+          link.className = "concept-link";
+          link.href = `#${destination.target}`;
+          link.textContent = match[0];
+          link.title = destination.label;
+          fragment.append(link);
+          linkedDestinations.add(destination.target);
+          cursor = end;
+          changed = true;
+        }
+
+        if (changed) {
+          fragment.append(document.createTextNode(text.slice(cursor)));
+          node.replaceWith(fragment);
+        }
+      }
+
+      document.documentElement.dataset.conceptLinksReady =
+        String(document.querySelectorAll("a.concept-link").length);
+
+      const returnButton = document.querySelector(".return-to-reading");
+      let readingLink = null;
+      root.addEventListener("click", (event) => {
+        const link = event.target.closest("a.concept-link");
+        if (!link) return;
+        readingLink = link;
+        returnButton.hidden = false;
+      });
+
+      returnButton.addEventListener("click", () => {
+        if (!readingLink) return;
+        try {
+          history.replaceState(null, "", window.location.href.split("#")[0]);
+        } catch (_) {
+          /* Some file viewers do not permit history replacement. */
+        }
+        readingLink.focus({ preventScroll: true });
+        readingLink.scrollIntoView({ block: "center" });
+        returnButton.hidden = true;
+      });
+
+      const tocLinks = [...document.querySelectorAll('.toc a[href^="#"]')];
+      const tocTargets = tocLinks
+        .map((link) => ({ link, section: document.querySelector(link.hash) }))
+        .filter(({ section }) => section);
+
+      const markCurrentSection = (id) => {
+        for (const { link, section } of tocTargets) {
+          if (section.id === id) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        }
+      };
+
+      if ("IntersectionObserver" in window) {
+        const sectionObserver = new IntersectionObserver((entries) => {
+          const current = entries.find((entry) => entry.isIntersecting);
+          if (current) markCurrentSection(current.target.id);
+        }, { rootMargin: "-18% 0px -72%", threshold: 0 });
+        for (const { section } of tocTargets) sectionObserver.observe(section);
+      }
+    })();
+  </script>
+</body>
+</html>

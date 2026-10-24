@@ -1,0 +1,425 @@
+                                                                              377
+
+
+
+
+               Uber die K r i i m m u n g des Raumes.
+                        Von A. Friedman in Petersburg.
+            Mit einer Abbi]dung. (Eingegangen am 29. Juni 1922.)
+
+       w 1. 1. In ihren bekannten Arbeiten fiber allgemeine kosmo-
+logisehe Fragen kommen E i n s t e i n 1) und de S i t t e r s) zu zwei mSg-
+lichen Typen des Welta!ls; E i n s t e i n erh~lt die sogenannte Zylinder-
+welt, in der der Raum 3)konstante, yon der Zeit unabh~ngige Krfimmung
+besitzt, w o b e i der Kriimmungsradius verbunden ist mit der Gesamt-
+masse der im Raume vorhandenen 5/Iaterie; de S i t t e r erh~lt eine
+ Kugelwelt, in weleher nicht nur der Raum, sondern auch die Welt
+ in gewissem Sinne als Welt konstanter Krfimmung angesprochen
+ werden kann4). Dabei werden wie yon E i n s t e i n              so aueh yon
+ de S i t t e r gewisse Voraussetzungen fiber den Materietensor gemaeht,
+ die der Inkoh~irenz der Materie und ihrer relativen Ruhe entsprechen,
+ d. h. die Gesehwinds            der Materie wird als genfigend klein
+ vorausgesetzt im Vergleieh zu der Grundgeschwindigkeit B) --. der
+ Liehtgeschwindigkeit.
+      ]:)as Ziei dieser ~Notiz ist~ erstens die Ableitung der Zylinder-
+u n d Kugelwelt (als spezielle F~lle) aus einigen allgemeinen Annahmen,
+ und zweitens der Beweis der MSglichkeit einer W e l t , deren Raum-
+ krfimmung konstant ist in bezug auf drei Koordinaten~ die als
+ Raumkoordinaten gelten, und abh~ngig yon der Zeit, d.h. yon der
+vierten - - der Zeitkoordinate; dieser neue Typus ist, was seine
+ fibrigen Eigenschaften anbetrifft, ein Analogon der E i n s t e i n s c h e n
+ Zylinderwelt.
+       2. Die Annabmen, die wir unseren Betraehtungen zugrunde legen,
+ zerfallen in zwei Klassen. Zu der ersten Klasse gehSren Annahmen,
+ welehe mit den Annahmen E i n s t e i n s    und d e S i t t e r s zusammen-
+
+      1) Einstein, Kosmo]ogisehe Betrachtungen zur aligemeinen Relativit~ts-
+theorie, Sitzungsberlchte Berl. Akad. 1917.
+      2) de Sitter, On Einstein's theory of gravitation an~ its astronomical
+consequences. Monthly l~'otices of the R. Astronom. Soc. 1916--1917.
+      3) Unter ~Raum" verstehen wir hier einen Raum, tier durch eine Mannig-
+faltigkeit yon drel Dimensionen beschrleben wird; der ~Welt ~ entspricht eine
+Mannigfaltigkeit yon vier Dimensionen.
+      8) Klein, Uber die Integralform der Erhaltungss~tze und die Theorie der
+r~umlich-geschlossenen Welt. GStting. Nachr. 1918.
+      5) Siehe diesen Namen bei E d d i n g t o n in seinem Buche; Espace~ Temps et
+Gravitation, 2 Partle, S. 10. Paris 1921.
+378                                   A. Friedman,
+
+fallen; sie beziehen sieh auf die Gleiehuugen, denen die Gravi~tions-
+potentiale geniigen, und anf den Zustand und die Bewegnng der
+1Ylaterie. Zur zweiten Klasse geh6ren Annahmen fiber den allgemeinen,
+sozusagen geometrisehen Charakter der W e l t ; aus unserer Hypothese
+folgt als Spezialfall die Zylinderwelt E i n s t e i n s und aueh die Kugel-
+welt de S i t t e r s .
+     Die Annahmen der ersten Klasse sind die folgenden:
+      1. Die Gravitationspotentiale geniigen dem E i n s t e in sehen
+Gleiehungssystem mit dem kosmologisehen Gliede, das man aueh gleich
+Null setzen daft:
+            tr                                 --uT~   (i, k = 1, 2, 3, 4),            (A)
+hier sind gi~ die Gravitationspotentiale, Ti~ der Materietensor, u - eine
+Konstante, /~-----g;~/~,~; /~i~ ist bestimmt durch die Gleichuugen
+
+
+
+
+d a b e i s i n d die x, (i = l, 2 , 3 , 4 )    die Weltkoordinateu, und {i:} die
+C h r i s t o f f e l s e h e n Symbole zweiter Art 1).         *
+        2. Die Materie ist iukohiirent und in relativer Ruhe; oder, weniger
+streug ausgedriiekt, die relativen Gesehwindigkeiten der Materie sind
+versehwindend klein im Vergleieh zu der Liehtgeschwindigkeit. In-
+folge dieser Annahmen ist der )g[aterietensor dutch die Gleiehungen
+gegeben:
+                                Ti~ ----- 0 ffir i und k nieht = 4,
+                                T4~ = c~ 0 g - ,                        (C)
+hier ist O die Diehte der Materie u n d c die Grundgesehwindigkeit;
+auflerdem sind die Weltkoordinateu eingeteilt in drei Raumkoordinaten
+x~, x2, x s und die Zeitkoordinate x 4.
+     3. Die Annahmen der zweiten Klasse sind die folgenden:
+      ]. Nach Austeilung der drei Ranmkoordinaten Xl, x2, xs haben
+wit einen Raum konstanter Krfimmung, die abet abh~ugen darf
+you x~ - - der Zeitkoordinate. Das Intervall 9') ds, bestimmt durch
+ds ~ --~ gi~ dx~ dx~, kanu dutch Einfiihrung geeigneter Raumkoordinaten
+in folgende Form gebraeht werden:
+       d s2 = R ~ (dx~ -~- sinax 1 dx~ q- siu~x 1 sin~ x~ dx.:-')
+              2g~ dx~ dx~ -1- 2 ga~ dx~ dx~ -~ 2 g~a dxa dx, ~ g~ d x~.
+
+      1) Das Vorzeiehen von Ri/: und von _~ ist bei uns yon dem iiblic~hen ver-
+sehieden.
+      ~) Siehe z. B. E d d i n g t o n , Espace, Temps et Gravitation, 2 Partie. Paris 1921.
+                          ~ber die Kriimmung des Raumes.                        379
+
+     Hier ist/~ nut ahh~ngig yon x~;/~ ist proportional dem Kriimmungs-
+radius des Raumes, der also mit der Zeit ver~nderliah sein daft.
+     2. In dem Ausdrucke fiir ds 2 k6nnen dureh entspreehende Wahl
+der Zeitkoordinate g~4, g24, gs4 zum Versehwinden gebraeht werden
+oder, kurz gesproehen? die Zeit ist orthogonal zum Raum. Ftir diese
+zweite Annahme kSnnen~ wie mir saheint, keine physikalisahen oder
+philosophischen Grfinde angegeben warden; sie dient ausschliel~lich
+zur Vereinfachung dot Roahnungen. Man mul~ noah bemerken~ dal3
+die W e l t E i n s t e i n s und d e S i t t e r s in uuseren Annahmen als
+Spezialfall enthalten ist.
+     Zufol~e der Annahmen 1 und 2 kann ds ~ in die Form
+           dsa = R2 (d x~ -~ sin' x~ dx~~+ sin~ x~ sin: x~ dx~) + :M2 dx:       (D)
+
+gebraeht werden~ wobei R eine Funktion von x~ ist und M im all-
+gemeinen Falle yon allen vier Weltkoordinaten abhangt. Das E i n -
+                                                                      R~
+s t e i n s c h e Weitall wird erhalten~ wenn man in (D)iR a dureh --c--~
+ersetzt und au~erdem M gleich 1 setzt~ wobei/~ den konstanten (yon x~
+unabhangigen) Kriimmungsradius des Raumes bedeutet. Das Weltall
+de S i t t e r s wird erhalten~ wenn man in ( D ) / ~       (lurch - - ~ -   und 2J
+darah cos x~ ersetzt:
+
+dv 2 - -       ~t(dx~ + singxldx~ + sin2x~sin~x2dx~) + dx~,                    (D1)
+
+d v~              (dx~ 2r sin~ x~ dx~ ~ sin~ x~ sin~ x~ dx~) ~ cos x~ dx~~ ) . (D~)
+
+     4. l~un mfissen wir noah eine Verabredung treffen fiber die
+Grenzen~ in denen die Weltkoordinaten eingeschlossen sind~ d.h.
+dariiber, welehe Punkte der vierdimensionalen Mannigfaltigkeit wit als
+verschieden anspreahen werden; ohne uns in eine n~ihere Begriindung
+einzulassen, woUen wit voraussetzen, dab die Raumkoordinaten in den
+folgenden Intervallen eingesehlossen sind: x~ im Intervall (0, ~); x~ im
+Intervall (0, u) und x a i m Intervall (0~ 2 ~ ) ; in bezug auf die Zeit-
+koordinate machen wir vorl~iufig keine besahr~inkende Annahme, sondern
+wollen diese F r a g e welter unten betrachten.
+
+      ~) Das ds, yon dam vorausgesetzt wird~ dal~ es die Dimension der Zeit hat~
+                                                                         L~nge
+bezeiehnen wit durch dr; dann hat die Konstante u die Dimension Masse
+uncl ist in CGS-Einheiten gleieh 1,87.10--'~L Siehe Laue, Die Relativit~ts-
+%heorie, Bd. II, S. 185. Braunsehweig 1921.
+380                                             k. Fl~edman,
+
+     w 2. 1. Aus den Annahmen (C) und (D) folgt, wenn man in den
+Gleichungen (A) i : 1, 2, 3 und k : 4 setzt:
+
+                   ~'(x,) ~           •         , ,) ~        =            ~,~ ~       = 0;
+
+daraus ergeben sieh die zwei Fiille: (1.) / ~ ' ( x ~ ) = 0, /r ist unab-
+h~ingig yon x~, wir wollen diese Welt als s t a ~ i o n a r e W e l t be-
+zeiehnen; (2.) R' (x~) nicht : 0, 2]/ hiingt nut yon x~ ab; dies sell
+die n i c h t s t a t i o n ~ i r e W e l t heiflen.
+     Wit betraehten znorst die station~re Welt nnd sehreiben die
+Gleichungen (A) fiir i, k ~--- 1, 2, 3 und aui~erdem i nicht = k bin,
+dann erhalten wir folgendes Formelsystem:
+
+                                                     cotgxl W-L--~ 0,
+                                    ~ xl i}x~                     r ~ "2
+
+                                     ~2 M                    ~ 31
+                                                     eotg x1 U;V.$
+                                                             ~-2- -~ 0,
+                                    ~xl ~x3
+                                      ~2M                         ~M
+                                                     cotgx2 ~--~ ~--- 0.
+                                    ~x~0xs
+    Die Integration                  dieser        Gleichungen              liefert      folgenden           Aus-
+druek fiir M:
+          M = A (xs, x,) sin xl sin x~ + ~ (x2, x,) sin xl -t- C (xD x,),                                       (1)
+we A, B, C willkiirliche Funktionen ihrer Argumente sin& L6sen*
+wir die Gleiehungen (A) nach R~k auf nnd eliminieren aus den noeh
+nicht gebrauehten Gteiehungen die nnbekannte Diehte p 1), so erhalten
+wir, wenn wit fiir M den Ausdruek (1) einsetzen, naeh etwas langen,
+abor ganz elementaren Rechnungen folgende zwei Miigliehkeiten fiir M:
+                                     M =        M0 - - eonst,                                                    (2)
+                                          =     (a0 x, + B0) cos xl,                                            (3)
+we ~]/o, A0, B e Konstanten bedeuten.
+     Ist ~/ gleich einer Konstanten, so ist die station~ire Welt die
+Zylinderwelt. Hier ist es vorteilhaft, mit den Gravitationspotentialen
+der Formel (D1) zu operieren; bestimmen wit die Diehte and die
+Gr61]e 2, so wird das bekannte Resultat E i n s t e i n s erhalten:
+                                   c~                    2          ~ y = 4 ~ R,
+
+wobei ~[ die Gesamtmasse des Raumes bedeutet.
+
+      1) Die D i c h t e Q i s t bei u n s elne u n b e k a n n t e F u n k t i o n der W e l t k o o r d i n a t e n
+Xl~ X21 X3~ X d.
+                         Uber die Kriimmung des Raumes.                                381
+
+     In dem zweiten m(iglichen Fall, wenn 3/ dureh (3) gegeben ist,
+kommen wit mittels einer vemiinftigen Transformation yon x4 l) zu
+der Kugelwelt de S i t t e r s , in der ~ f = eosxl ist; mit Hilfe yon (D:)
+erhalten wit die Beziehungen de S i t t e r s :
+                                3c~
+                     )~-~- / ~ ,      Q =0,     3/=0.
+     W i r haben also folgendes Ergebnis: d i e s t a t i o n i i r e W e l t i s t
+entweder die EinsteinseheZylinderwelt          o d e r d i e de S i t t e r s c h e
+Kugelwelt.
+     2. Wir woUen nun die nichtstationiire Welt betraehten. M ist
+jetzt eine Funktion yon x4; durch entspreehende Wahl yon x4 kann
+man erreichen (ohne der Allgemeinheit der Betraehtung zu sehaden),
+dal~ 3 / = 1 wird; um an unsere gewShnliehen VorsteUungen anzu-
+kniipfen, geben wir ds ~ eine Form, die (D1) und (D~) analog ist:
+
+   d v~ ' - -   .R~e2(x4) (d x~ -4- sin 2 xi d x'~ -~ sin a xl sin~ x2 d x~) -]- d x~. (Ds)
+     Unsere Aufgabe ist nun die Bestimmung R und 0 aus den
+Gleichungen (A). Es ist klar, dal] die Gleichungen (A) mit ver-
+sehiedenen Indizes niehts liefern; die Gleiehungen (A) ftir i = k = 1, 2, 3
+geben eine Beziehung:
+                     /r     2 B R"      ca
+                          ~0'+        ~      4-~--Z=0,                                  (4)
+
+die Gleiehung (A) mit i = k - - - 4               liefert die Beziehung:
+                     3 R"-' 3 c~
+                              1~2 + - ~ - - Z =          ~ ca Q,                        (5)
+
+mit                               d/~                         d2 R
+                         R' --~             und      /~" ~--- - -
+                                  dx4                          d~'~
+    Da R' nieht ~--- 0 ist, so gibt die Integration der Gleiehung (4),
+wenn wir noch t fiir x 4 sehreiben, folgende Gle!chnng:
+
+                          1 {~R~
+                            \ c-~]      =
+                                            ~-~+3-~/~B                                  (6)
+we A eine willkiirliche Konstante ist. Aus dieser Gleichung erhalten
+w i r / ~ dureh Umkehrung eines elliptischen Integrals, d. h. dutch Auf-
+l(isung naeh R der Gleiehung
+                                  R
+
+
+                                  I 1/
+                       t. = -/,, [ a        -- x +-~c~ x~
+                                                                   +''                  (7)
+
+     1) Diese Transformation wird dutch die Formel d.~4 ~-VAox4-.[-Bodx4
+gegeben.
+ 382                           A. Friedman,
+
+in der B und a Konstanten sind, wobei noeh Riicksicht genommen
+worden mul~ auf die gew6hnli(~hen Bedingungen des Vorzeichen-
+weehsels dot Quadratwurzel. Aus der Gleichung (5) liiflt sich Q bo-
+stimmen zu                     3A
+                           0 = g~"~;                            (8)
+dureh die Gesamtmasse des Raumes ~ " driickt sich die Konstante A
+folgendermaBen aus :          u M"
+                         A = 6 ~"                              (9)
+     Ist M positiv, so wird A such positiv.
+     3. Der Betrachtung der nichtstationi~ren Welt miissen wir die
+Glelchungen (6) und (7) zugrunde legen; dabei ist die GrSi~e ~ nieht
+bestimmt; wir werden annehmen, dal~ sie beliebige Werte haben
+                                     kann. W i t bestimmen nun die-
+      Y                               jenigen Werte der Ver~tnder-
+
+       a,5                             wurzel der Formel (7) ihr
+                                        Vorzeiehen weehseln kann. Be-
+       o,u
+                                       schriinken wir unsere Betraeh-
+       a,~,a~- ,   \                   tung auf positive Kriimmungs-
+                                       radien, so geniigt es, fiir x das
+             "                         Intervall (0, c~) zu betraehten
+ "~r~a'/                               und in diesem Intervall die
+                                     x Werte yon x, die den Radikan-
+                                       den gleieh 0 oder ~ machen.
+                                       Ein W e f t yon x, ffir den die
+                                       Quadratwurzel in (7) gleieh
+                                       l~ull wird, isr x ~-- 0; die
+                                       fibrigen Werte von x~ bei denen
+                                       die Quadratwurzel in (7) ihr
+                                       Vorzeichen wechselt, sind dutch
+die positiven Wurzeln der Gleiehung A - - x q-        x a = 0 gegeben.
+Wir bezeiehnen ~       durch y und betraehten in der (x, y-)Ebene die
+Kurvensehar dritten Grades:
+                         yx~--xq-A = 0.                          (10)
+A ist bier der Parameter der Schar, der im Intervall (0~ :~) variiert.
+Die Kurven der Sehar (s. Fig.) schneiden die x-Aehse im Punkte
+a~'= A~ y - - 0 und haben ein Maximum im Punkte
+                           3A            4
+                      x=-~-,     Y-----27A 2"
+                        Ober die Kriimmung des Raumes.                                       383
+
+Aus der Figur ist ersichtlich, dab fiir negative it die Oleichung
+A - - x ~--~-~ x 3 ---- 0 eine positive Wurzel xo im Intervall (0, A) be-
+           3 c2
+sitzt. Betrachtet man Xo als Funktion von it und A:
+                                    Xo =     0 (~,, A),
+so finder man, daf 0 eine zunehmende Funktion yon it und eine zu-
+nehmende Funktion yon A ist.                Ist it im Intervall                0,   -~   gelegen,
+so hat     die Gleiehung zwei positive Wurzeln .co ~                                O(it, A) und
+X'o ~   ~" (it~ A)~ wobei Xo in das Intervall (A,- --3~)---und x~ in das Intervall
+                                                    \
+
+
+
+( ~ - ~ , ~ ) flillt; O (it, A ) i s t eine zunehmende Funktion wie yon it, S O
+auch yon A, &(~,A) eine abnehmende Funktion yon ~t und A.                                     Ist
+                           4   ca
+endlich it gr6fer a l s - ~ - 2 '        so hat die G|eiehung keine positiven
+Wurzeln.
+     Wir gehen nun zur Betrachmng der Formel (7) fiber und schieken
+der Betrachtung folgende Bemerkung voraus: es sei fiir t = t 0 der
+Kriimmungsradius gleieh /~o; das Vorzeichen der Quadratwurzel in (7)
+ist f i i r t ~---t 0 positiv oder negativ, je nachdem, ob ffir t ~ to der
+Kriimmungsradius wiiehst oder abnimmt; indem wir nStigenfalls t
+dureh - - t ersetzen, kSnnen wir die Quadratwurzel immer positiv
+maehen, d. h. durch Wahl der Zeit 1M~t sich immer erreichen, daf der
+Krfimmungsradius fiir t ~ t0 mit wachsender Zeit zunimmt.
+                                                    4 c2
+      4. W i t betrachten zuerst den Fall ~ > ~ ~-~, d.h. den Fall, dab
+
+die Gleichung A - - x + ~ x              s ---~ 0 keine positiven Wurzeln besitzt.
+Die Gleiehung (7) kann dann so geschrieben werden
+                                     R
+
+                     t - - to = c                                       d.c,                 (1 1)
+                                I IBV
+                                    o A        --   X   '~_ 3~..a X 3
+
+wobei zufolge unserer Bemerkung, die Quadratwurzel immer positiv
+ist. Daraus folgt, daft R e i n e z u n e h m e n d e F u n k t i o n y o n t i s t ;
+der positive Anfangswert Ro ist yon jeder Einschrankung frei.
+     Da der Kriimmungsradius nieht kleiner als Null sein daft, so
+muf er mit abnehmender Zeit t von R 0 an abnehmend im Augen-
+bliek t t den Wert Null erreiehen. Die Zeit des Anwaehsens yon R
+384                               A. :Friedman,
+
+yon 0 bis" Ro wollen wir die Z e i t s e i t d e r E r s e h a f f u n g    der
+W e l t nennenl); diese Zeit t' ist gegeben durch:
+
+
+
+                                 o
+
+
+      Die betrachtete Welt bezeichnen wir als m o n o t o n e   Welt
+erster Art.
+      Die Zeit seit der Ersohaf[ung der (monotonen) Welt (erster Art),
+betraehtet als Funktion yon Re, A, X, hat folgende Eigensehafton:
+1. sie w~iehst mit waehsendem /~o; 2. sie nimmt ab, wenn A zunimmt,
+d. h. die Masse im Raume vergrel~ert slob; 3. sie nimmt ab, wenn X zu-
+                   2
+nimmt. Ist A:>-~l:lo, so ist ffir ein beliebiges X die seit dor Er-
+                                                        2
+sehaffung der Welt verflossene Zeit endlich; ist A~-~-/~o, so kann
+                                                   4c~
+immer ein solcher W e f t yon 2 --- X1 ~          ~ - ~ gefunden werden, da~
+bei Ann~iherung yon Z an diesen W e f t die Zeit seit der Ersehaffung
+der Welt unbesehr~inkt zunimmt.
+      5. Jetzt sell Z im Intervall      0, 94 eA~S] liegen; dann kann der An-
+fangswert des Krfimmungsradius in den Intervallen: (0, x0), (xo, x~),
+(x~, co) liegen. F~llt Re in das Intervall (xo, x~), so ist die Quadrat-
+wurzel in Formel (7) imagin~ir; ein Raum mit dieser Anfang~kriimmung
+ist unmeglich.
+       Dem Falle, dab /~o im Intervalle (0, xo) liegt, widmea wit den
+n~ehsten Abschnitt; hier betraehten wir noch den dritten Fall:
+i~o > x~ oder Re > & (X, A). Durch Betraehtungen, die den vorher-
+gehenden analog sind, l~l~t sich zeigen, da~ R eine z u n e h m e n d e
+F u n k t i o n d e r Z e i t ist, wobei ~ mit dem Werte x~ - - & (X, A) be-
+ginnen kann. Die Zeit, die yon dem Augenblieke, wann R ~ x~ war,
+bis zum Augenblieke, dem R ~ / ~ 0 entsprieht~ verflossen ist, nennen
+wir wieder die Zeit seit der Erschaffung der Welt. Sie sei $,, dann ist
+
+
+
+
+      Diese Welt nennen wir m o n o t o n e W e l t z w e i t e r A r t .
+
+     1) Die Zeit seit der :Ersehaffung der Welt ist die Zeit, die verflossen ist
+won dem Augenblicke, als der Raum ein Ptmkt war (t~ ~ 0) bis zum gegen-
+w~rtlgen Zustande (~ ~--Re); diese Zelt dart auch unendlich sein.
+                               Uber die Krlimmung des Raumes.                                     385
+
+       6. W i r betrachten nun den Fall, r        )~ zwischen die Grenzen
+( - - ~ , 0) fiillt. Ist in diesem Falle /~0 ~ Xo ~ O (4, A), so wird die
+Quadratwurzel in (7) imaginiir, der R a u m mit diesem/~o ist unmSglich.
+Ist R0 < Xo, so ist der betraehtete Fall identisoh mit dem, den wir im
+vorigen Abschnitt beiseite gelassen haben. W i r setzen also voraus,
+
+dab it im Intervall            ~ c r 4c~
+                                       A2 ]~ liege und Re                30   sei.        Dureh    be-
+
+kannte Erwiigungen 1) kann man nun zeigen, dab R eine periodische
+Funktion yon t wird, mit der Periode t~, wir nennen sie die W e l t -
+p e r i o d e ; t~ ist dtlrch die F o r m e l g e g e b e n :
+                                        xo
+
+                                =                                                                 (14)
+
+
+     Der Kriimmungsradius variiert dabei zwisehen 0 und Xo. W i r
+wollen diese W e l t die p e r i o d i s e h e W e l t nennen. Die Periode der
+periodisehen W e l t nimmt zu, wenn wir it vergr6Bern~ und strebt
+                                                                4, c 2
+g e g e n Unendlieh, wenn it dem W e r t e i~ ~--- 9 A 2 zustrebt.
+
+      F a r kleine it wird die Periode dureh die Anniiherungsformel
+                                                          rlA
+                                             t~   -   -                                           (15)
+                                                           C
+
+dargestellt.
+     Beziiglieh der periodisehen W e l t sind zwei Gesiehtspunkte mSglieh:
+z~hlen wir zwei Ereignisse fiir zusammenfallend, wenn ihre R a u m -
+koordinaten zusammenfallen und die Differenz der Zeitkoordinaten ein
+ganzes Vielfaches der Periode ist, so w~iehst der Kriimmungsradius
+you 0 bis x0 and nimmt dann bis zum W e r t e 0 ab; die Zeit der
+V~reltexistenz ist endlieh; andererseits, wenn die Zeit zwischen - - c ~
+und ~ co variiert (d. h. wir betraehten zwei Ereignisse nur dann als
+zusammenfallend, wenn nieht nur ihre Raumkoordinaten~ sondern auch
+ihre Weltkoordinaten zusammenfallen), so kommen wir zu einer wirk-
+|ichen Periodizit~it der Ramnkriimmung.
+     7. Unsere Kenntnisse sind vollst~indig ungeniigend~ um Zahlen-
+vechnungen auszufiihren und zu entscheiden, welche W e l t unser Weltall
+
+      1) Siehe z. B. W e i e r s t r a s s , Uber eine Oattung reell periodischer Funktionen.
+Monatsber. d. KSnigl. Akad. d. Wissensch. 1866 und Horn, Zur Theorie der kleinen
+~ndlichen Schwingungen. ZS. f. Math. und Physik 47, 400, 1902. In unserem
+Falle miissen die Betrach~ungen dieser Autoren zweckentsprechend ver~indert
+werden; indessen wird die Periodizlt~t in unserem Falle durch elementare Be-
+trachtungen festges~ellt.
+    Zeitsehrift fiir Physik.   Bd, X.                                                2~
+386           A. Friedman, Uber die Kriimmung des Raumes.
+
+ist; es ist ~mSglich; dab das Kausalit~itsproblem and das Prdblem der
+Zentrifugalkraft diese Fragen beleuchten werden. Es ist noch z~
+bemerken, dab die ,kosmologisehe" Grille s in unseren Formeln un-
+bestimmt bleibt, da sie eine fiberz~hlige Konstante in der Aufgabe
+ist; m5glicberweiso k~nnen elektrodynamische Betraehtungen zu ihrer
+Auswertung ffihren. Setzen wir ~ ~---0 und M z 5.1021 Sonnen-
+massen, so wird die Weltperiode v~ der Ordnung 10 Milliarden Jahren.
+Diese Ziffern kSnnen aber gewil] nur als eine Illustration ffir unsere
+Rechnungen gelten.
+      Petrograd,   29. Mai 1922.
+

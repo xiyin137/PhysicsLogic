@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Maldacena's 1997 D3-brane argument.">
+  <title>The Large N Limit of Superconformal Field Theories and Supergravity — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 113</span></div>
+      <p class="kicker">Formal reconstruction · D3 charge and rank, α′ decoupling, independent conformal specialization, open- and closed-string decompositions, AdS₅ × S⁵ throat geometry, direct and S-dual curvature control, fixed near-extremal energy density, finite horizon and Hawking temperature, a large-N supergravity Hilbert sector, exact-duality conjecture, symmetry and coupling evidence, local proper-energy scope, conditional strong/weak calculations, and finite-rank interpretation</p>
+      <h1>The Large N Limit of Superconformal Field Theories and Supergravity</h1>
+      <p class="subtitle">The controlled D3-brane sector argument, the stronger AdS/CFT conjecture, and the logical boundary between them</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Juan Maldacena</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Maldacena1997</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">For N parallel D3 branes carrying N units of self-dual five-form flux, take α′ to zero while holding the bulk radial energy U, the Coulomb-branch Higgs scale, and stretched-string mass fixed; then independently specialize to the superconformal point where the branes coincide. The low-energy open-string description yields four-dimensional N = 4 U(N) super-Yang–Mills decoupled from asymptotic closed strings. The closed-string description yields a decoupled AdS₅ × S⁵ throat with radius R⁴/α′² = 4πgN. In the direct frame gN is large for g no greater than one; in the S-dual frame N/g is large for g greater than one. The near-extremal branch separately keeps positive worldvolume energy density μ fixed, retains U₀⁴ = (2⁷/3)π⁴g²μ and the paper's fixed-U₀ limit statement, derives a positive fixed horizon scale, and requires finite Hawking temperature before obtaining flux into AdS. With the explicit low-energy identification, reliability, unitarity, proper-energy, finite-temperature Hawking-radiation, and Hilbert-sector principles, the large-N SYM Hilbert space includes a supergravity sector. This controlled sector theorem does not establish the stronger claim. Exact type-IIB theory on AdS₅ × S⁵ with an admissible boundary condition is stated as a conjecture; the boundary condition itself is required but left unspecified. Symmetry and coupling matches are independent evidence. A local supergravity calculation is separately restricted to proper energy parametrically above the AdS curvature scale and below the Planck scale, and its declaration is independent of the unresolved boundary choice. Observable transfer, 1/N quantum-effect interpretation, and the proposed nonperturbative definition are all conditional on exact duality and their additional dictionaries.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">4 routes · 36 semantic claims · 36 sourced steps · 1 independent D3-decoupling root · 1 conjectural exact-duality extension · 1 conditional strong/weak calculation · 1 interpretive extension · 1 controlled supergravity-sector theorem independent of full duality · 2 grounded shared adapters · 2 paper-local prediction/approximation contexts · 6 formal countermodels · 14 route, status, and independence audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal reconstruction begins from a D3-brane stack whose brane number and five-form flux both equal N. It retains equation (2.2) as a positive-radial full D3 metric formula with a physical harmonic readout and separate worldvolume, radial, and sphere warp coefficients. Only after that formula is supplied does the decoupling limit at fixed U remove the constant term from the rescaled harmonic function. The open-string description becomes N = 4 U(N) super-Yang–Mills, while the closed-string description becomes the AdS₅ × S⁵ throat. Each is separated from the same asymptotic bulk spectator, and an explicit parallel-decomposition principle identifies the retained sectors as descriptions of the same low-energy quantum system.</p>
+        <p>Large radius controls supergravity in either a direct or S-dual frame. Proper-energy redshift preserves finite throat excitations. Independently, fixed positive near-extremal energy density, the displayed U₀ relation, and the paper's fixed-U₀ limit statement give a positive fixed horizon scale; finite Hawking temperature is then a separate physical input before the radiating channel is used. The unitary worldvolume host plus that channel yields inclusion of the reliable supergravity sector in the SYM Hilbert space. This is the checked controlled conclusion.</p>
+        <p>The exact equivalence of full type-IIB theory with boundary data and SYM is stronger and remains a conjecture. Matching superconformal symmetries and complex couplings supplies evidence without proving it. Strong-coupling observable transfer is additionally restricted to a local proper-energy window, while 1/N bulk quantum corrections and the nonperturbative-definition proposal become valid deductions only after the conjecture and their explicit dictionaries are assumed.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement and equation below comes only from <code>Maldacena1997.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>, which formalize sections 1–2 and the stated discussion proposal of arXiv v1. The full equation-(2.2) D3 metric, metric extraction, low-energy decomposition, curvature reliability, local-energy scope, redshift, Hawking, observable, and rank dictionaries remain explicit theorem inputs at the boundaries shown here. Dependent coverage steps reconstruct inherited D3 propositions from checked premise maps; they do not extract outputs from a completed route certificate and replay them.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#stack-limit">2 · Stack and limit</a><a href="#worldvolume">3 · Worldvolume</a><a href="#near-horizon">4 · Near horizon</a><a href="#sector">5 · Large-N sector</a><a href="#duality">6 · Conjecture and evidence</a><a href="#strong-weak">7 · Strong/weak use</a><a href="#interpretation">8 · Interpretation</a><a href="#shared-semantics">9 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>A controlled sector derivation supports—but does not become—the exact duality conjecture</h2></div>
+        <p class="lead dropcap">The source graph has one independent root. The D3-decoupling route derives two low-energy descriptions, their separation from asymptotic bulk modes, large-N curvature control, finite throat excitations, and inclusion of a supergravity sector in the SYM Hilbert space. A second route adds a boundary requirement, an unresolved boundary specification, the exact-duality conjecture, and two independent pieces of evidence. The remaining routes use that conjecture conditionally.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>Controlled D3 decoupling</strong><span>D3 charge N · α′ limit · N = 4 U(N) SYM · AdS₅ × S⁵ · decoupled sectors · large-N supergravity Hilbert sector</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ conjectural extension, not theorem strengthening</div>
+          <div class="route-node warning"><strong>Exact quantum duality</strong><span>admissible AdS boundary required · boundary left unspecified · full type-IIB/SYM equivalence conjectured · symmetry and coupling evidence</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ two conditional uses</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node extension"><strong>Strong/weak calculation</strong><span>gauge perturbation fails · supergravity reliable · local proper-energy window · explicit dictionary · bulk value transferred</span></div></div>
+            <div class="route-branch"><div class="route-node mode"><strong>Interpretation</strong><span>bulk quantum effects as 1/N corrections · SYM as proposed nonperturbative bulk definition</span></div></div>
+          </div>
+          <figcaption id="route-caption">Figure 1. Four routes. The declared main conclusion is the exact-duality conjecture; the controlled decoupling theorem is a distinct, weaker sector statement.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>α′ scaling limit</td><td><span class="status approximation">controlled limit</span></td><td>Fixed U and fixed Higgs/string scales are explicit; conformal specialization is independent.</td></tr>
+          <tr><td>D3 solution to AdS₅ × S⁵ metric and radius</td><td><span class="status deferred">deferred metric calculation</span></td><td>The full equation-(2.2) harmonic and warp coefficients are supplied first; the near-horizon coefficients remain supplied before Lean derives the radius relation.</td></tr>
+          <tr><td>Large radius to reliable supergravity</td><td><span class="status approximation">controlled approximation</span></td><td>Direct and S-dual frame conditions are different.</td></tr>
+          <tr><td>Parallel low-energy decompositions to same quantum system</td><td><span class="status principle">physical identification principle</span></td><td>The identification is explicit rather than inferred from matching words.</td></tr>
+          <tr><td>Finite throat excitations to Hilbert-sector inclusion</td><td><span class="status paper-derivation">paper derivation</span></td><td>Fixed μ, the U₀ relation, finite horizon scale, finite temperature, unitarity, Hawking flux, reliability, and a sector principle are all required.</td></tr>
+          <tr><td>Controlled sector to full exact equivalence</td><td><span class="status conjecture">conjecture</span></td><td>No checked implication upgrades the sector theorem to full duality.</td></tr>
+          <tr><td>Boundary requirement to selected boundary</td><td><span class="status open">open obligation</span></td><td>An admissible boundary must exist, but its specification is left open.</td></tr>
+          <tr><td>Symmetry and coupling match to exact duality</td><td><span class="status interpretation">evidence only</span></td><td>The evidence is formally independent of the conjecture step.</td></tr>
+          <tr><td>Local supergravity process to gauge observable</td><td><span class="status imported">conditional dictionary</span></td><td>Large-N reliability is not enough: the proper energy must lie above the AdS curvature scale and below Planck scale; exact duality, an observable map, calculation correctness, and an actual local calculation remain necessary.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="stack-limit">
+        <div class="section-head"><span class="section-number">02</span><h2>The D3 stack fixes charge and rank; the conformal point is a second choice</h2></div>
+        <p class="lead">The selected stack has three spatial worldvolume directions, positive rank N, N branes, and N units of self-dual five-form flux. The string coupling g is positive. This identifies the charge sector without assuming the later duality.</p>
+
+        <div class="equation" id="eq-d3-setup">
+          spatial worldvolume dimension = 3,
+          <br>
+          brane count = five-form flux units = rank = N &gt; 0,
+          &nbsp; g &gt; 0.
+          <span class="condition"><code>D3Setup</code>; section 2</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The decoupling profile approaches α′ = 0 through positive values. The bulk radial coordinate scales as r = α′U with fixed positive U. Independently, the interbrane separation scales as α′ times a fixed Higgs expectation value, and the stretched-string mass equals that Higgs scale.</p>
+
+        <div class="equation" id="eq-decoupling-limit">
+          α′ → 0,
+          &nbsp; r = α′U with U fixed and positive,
+          <br>
+          separation = α′ times fixed Higgs scale,
+          &nbsp; stretched-string mass = fixed Higgs scale.
+          <span class="condition"><code>D3DecouplingLimit</code>; Eq. (2.1)</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>Keeping the Higgs scale fixed permits a nonzero Coulomb-branch value. The paper then separately selects the superconformal point by setting both the Higgs and stretched-string scales to zero. Only the combination of scaling and this specialization makes every interbrane separation vanish.</p>
+
+        <div class="equation conclusion" id="eq-conformal-point">
+          fixed Higgs scale does not imply zero Higgs scale;
+          <br>
+          decoupling limit + independently selected conformal point
+          ⇒ coincident D3 branes.
+          <span class="condition"><code>superconformal_specialization_has_coincident_branes</code></span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>The countermodels <code>fixed_higgs_scale_does_not_select_superconformal_point</code> and <code>bulk_radial_coordinate_is_not_interbrane_separation</code> block two common conflations.</p>
+      </section>
+
+      <section id="worldvolume">
+        <div class="section-head"><span class="section-number">03</span><h2>The open-string low-energy description is four-dimensional N = 4 U(N) SYM</h2></div>
+        <p class="lead">At the conformal point, the worldvolume calculation identifies a surviving four-dimensional theory with N = 4 supersymmetry, unitary gauge group U(N), rank N, and six real adjoint scalar fields.</p>
+
+        <div class="equation conclusion" id="eq-worldvolume-content">
+          low-energy D3 worldvolume
+          = 4D N = 4 U(N) super-Yang–Mills,
+          <br>
+          with six real adjoint scalars at the superconformal point.
+          <span class="condition"><code>WorldvolumeLimitIsSYM</code>; section 2</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>The open-string description does more than name the field theory. It decomposes the low-energy type-IIB-with-D3-branes parent into the worldvolume sector and asymptotic closed strings, with mutual decoupling.</p>
+
+        <div class="equation" id="eq-open-decomposition">
+          low-energy type-IIB + D3 stack
+          → worldvolume SYM sector + asymptotic closed-string sector,
+          <br>
+          with each sector decoupled from the other.
+          <span class="condition"><code>WorldvolumeBulkLowEnergyDecomposition</code></span>
+          <span class="eqno">(5)</span>
+        </div>
+      </section>
+
+      <section id="near-horizon">
+        <div class="section-head"><span class="section-number">04</span><h2>The same limit removes the harmonic constant and isolates an AdS₅ × S⁵ throat</h2></div>
+        <p class="lead">The extremal D3 solution is first retained as an explicit positive-radial source formula. The physical harmonic value and all three metric warp coefficients must be supplied before the fixed-U limit is allowed to act on it.</p>
+
+        <div class="equation" id="eq-full-d3-metric">
+          H(r) = 1 + 4πgN α′²/r⁴,
+          <br>
+          ds² = H(r)<sup>−1/2</sup> dx<sub>parallel</sub>²
+          + H(r)<sup>1/2</sup> dr²
+          + H(r)<sup>1/2</sup> r² dΩ₅²,
+          &nbsp; r &gt; 0.
+          <span class="condition"><code>EquationTwoTwoFullD3MetricFormula</code>; Eq. (2.2)</span>
+          <span class="eqno">(5a)</span>
+        </div>
+
+        <p>The route then substitutes r = α′U and multiplies the physical harmonic readout by α′², separating a vanishing term from a finite charge term. A named D3-metric calculation is not enough: <code>named_d3_metric_calculation_does_not_supply_equation_two_two_formula</code> falsifies the displayed formula while keeping such a label true.</p>
+
+        <div class="equation" id="eq-harmonic-limit">
+          H(r) = 1 + 4πgN α′²/r⁴,
+          <br>
+          α′²H(α′U) = α′² + 4πgN/U⁴
+          → 4πgN/U⁴.
+          <span class="condition"><code>EquationTwoTwoFullD3MetricFormula</code> and <code>d3_harmonic_function_loses_constant_term</code>; Eq. (2.2)</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>The imported metric calculation identifies a five-dimensional anti-de Sitter factor and a five-sphere. After factoring out α′, the encoded coefficients have the standard radial form with a common dimensionless radius L.</p>
+
+        <div class="equation" id="eq-near-horizon-metric">
+          ds²/α′ = (U²/L²) dx<sub>parallel</sub>²
+          + (L²/U²) dU²
+          + L² dΩ₅²,
+          <br>
+          L² = √(4πgN),
+          &nbsp; R⁴/α′² = 4πgN.
+          <span class="condition"><code>NearHorizonGeometryIsAdS5xS5</code> and <code>D3RadiusRelation</code>; Eq. (2.3)</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>The closed-string description decomposes the same parent system into the redshifted near-horizon type-IIB sector and the same asymptotic closed-string spectator, again with mutual decoupling. The <code>ParallelLowEnergyDecompositionPrinciple</code> then identifies the two retained sectors—SYM and near-horizon type IIB—as descriptions of the same low-energy quantum system.</p>
+      </section>
+
+      <section id="sector">
+        <div class="section-head"><span class="section-number">05</span><h2>Large-N curvature control and finite throat excitations yield a supergravity sector</h2></div>
+        <p class="lead">Curvature control is frame sensitive. For g no greater than one, the direct-frame parameter gN must be large. For g greater than one, the paper's footnote replaces it with the S-dual parameter N/g.</p>
+
+        <div class="equation" id="eq-curvature-control">
+          direct frame: g ≤ 1 and gN large,
+          <br>
+          or S-dual frame: g &gt; 1 and N/g large
+          <br>
+          ⇒ reliable near-horizon supergravity.
+          <span class="condition"><code>LargeNCurvatureControlCondition</code>; Eq. (2.4) and footnote</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>The countermodel <code>large_gn_alone_does_not_establish_curvature_control</code> shows why the unconditional shortcut “gN is large” fails when the S-dual frame is required.</p>
+
+        <p>The proper-energy calculation supplies a redshift relation independent of the step approaching α′ = 0. A fixed finite gauge energy therefore retains finite proper wavelength in string units.</p>
+
+        <div class="equation" id="eq-proper-energy">
+          √α′ E<sub>proper</sub>
+          = ω (4πgN)<sup>1/4</sup>/U,
+          <br>
+          independent of the decoupling-limit step.
+          <span class="condition"><code>ProperEnergyRedshiftRelation</code>; after Eq. (2.5)</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>The near-extremal calculation does not hide its scale data inside the word “Hawking.” The fixed positive brane energy density μ and the metric relation select a nonnegative horizon coordinate; Lean checks that this coordinate is positive, while fixedness through the α′ sequence is explicit.</p>
+
+        <div class="equation" id="eq-near-extremal-scale">
+          μ &gt; 0 fixed,
+          <br>
+          U<sub>0</sub><sup>4</sup> = (2<sup>7</sup>/3)π<sup>4</sup>g<sup>2</sup>μ
+          <br>
+          and U<sub>0</sub> remains fixed as α′ → 0
+          <br>
+          ⇒ U<sub>0</sub> &gt; 0 and U<sub>0</sub> remains fixed as α′ → 0.
+          <span class="condition"><code>near_extremal_energy_density_and_relation_give_finite_horizon_scale</code>; Eq. (2.5)</span>
+          <span class="eqno">(9a)</span>
+        </div>
+
+        <p>With finite throat excitations, the finite horizon scale and surviving near-horizon geometry supply finite Hawking temperature. Only with that explicit temperature premise does the near-extremal D3 black hole radiate into the AdS region. The surviving worldvolume theory is used as a unitary host. The radiative-decoupling principle then places the reliable supergravity states inside the SYM Hilbert space.</p>
+
+        <div class="equation conclusion" id="eq-sector-theorem">
+          parallel decoupled descriptions
+          + unitary SYM host
+          + finite proper throat excitations
+          + finite near-extremal Hawking temperature
+          + Hawking flux into AdS
+          + reliable large-N supergravity
+          <br>
+          ⇒ the SYM Hilbert space includes the near-horizon supergravity sector.
+          <span class="condition"><code>large_n_supergravity_sector_from_hawking_argument</code>; controlled sector conclusion</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <div class="logic-note"><h3>This theorem does not assume full quantum duality</h3><p>The sector conclusion follows from the two low-energy decompositions and the displayed physical principles. It does not say that every type-IIB observable or quantum state is exactly equivalent to a gauge-theory observable or state.</p></div>
+      </section>
+
+      <section id="duality">
+        <div class="section-head"><span class="section-number">06</span><h2>Exact AdS/CFT is a conjecture with required but unspecified boundary data</h2></div>
+        <p class="lead">A surviving anti-de Sitter description requires an admissible boundary condition at infinity. The formalization records this requirement and, separately, the paper's statement that the boundary specification is left for future work.</p>
+
+        <div class="equation conclusion" id="eq-full-duality">
+          conjecture: there exists an admissible AdS boundary condition
+          such that full near-horizon type-IIB theory with that boundary
+          <br>
+          is exactly dual to four-dimensional N = 4 U(N) SYM.
+          <span class="condition"><code>FullQuantumDualityConjecture</code>; abstract and italicized section-2 statement; formal main conclusion</span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <p>The source graph marks this statement as a conjecture, not as the last step of the controlled sector derivation. Its evidence is also kept logically independent.</p>
+
+        <h3>Superconformal symmetry</h3>
+        <p>Both descriptions carry SO(2,4) conformal symmetry, SO(6) R-symmetry, N = 4 Poincaré supersymmetry, and a factor-of-two superconformal enhancement. Lean checks that the encoded symmetry data are equal.</p>
+
+        <h3>Complex coupling</h3>
+        <div class="equation" id="eq-coupling-dictionary">
+          1/g<sub>YM</sub>² + iθ/(8π²)
+          = (1/2π) [1/g + iχ/(2π)],
+          <br>
+          hence 1/g<sub>YM</sub>² = 1/(2πg) and θ = 2χ in the selected conventions.
+          <span class="condition"><code>CouplingDictionary</code></span>
+          <span class="eqno">(12)</span>
+        </div>
+
+        <p><code>core_evidence_decomposes_without_duality</code> retains these two matches without consuming them as a proof. Two source-map audits separately certify that symmetry evidence neither depends on the conjecture justification nor on the conjecture-formulation step.</p>
+      </section>
+
+      <section id="strong-weak">
+        <div class="section-head"><span class="section-number">07</span><h2>Strong-coupling gauge observables are obtained from supergravity only through a full conditional contract</h2></div>
+        <p class="lead">In the curvature-controlled regime, perturbative gauge theory is unreliable while supergravity is reliable. Reliability alone, however, does not authorize every bulk computation. Section 1 narrows local supergravity processes to proper energies parametrically above the AdS curvature scale and below the Planck scale. The local calculation declaration is independent of the unresolved boundary choice; comparison with the exact bulk value still needs admissible boundary data and an explicit correctness relation.</p>
+
+        <div class="equation" id="eq-controlled-supergravity">
+          admissible boundary
+          + reliable supergravity regime
+          + AdS curvature energy ≪ local proper energy &lt; Planck energy
+          + declared local bulk calculation
+          + calculation-correctness bridge
+          <br>
+          ⇒ controlled agreement with the exact bulk observable in the selected sector.
+          <span class="condition"><code>reliable_supergravity_realizes_controlled_approximation</code></span>
+          <span class="eqno">(13)</span>
+        </div>
+
+        <p><code>LocalSupergravityEnergyWindow</code> keeps the three energy scales and the parametric hierarchy explicit. <code>local_supergravity_energy_window_retains_scale_hierarchy</code> checks the ordering, while <code>reliability_boundary_and_calculation_do_not_supply_local_energy_window</code> blocks large-N reliability and boundary admissibility from silently manufacturing the missing scope. To instantiate the transfer, one must then add the exact-duality conjecture and an exact observable dictionary. The route certifies this as a conditional contract rather than asserting the conjecture.</p>
+
+        <div class="equation conclusion" id="eq-observable-transfer">
+          full duality
+          + exact observable dictionary
+          + strong/weak complementarity
+          + local proper-energy window
+          + controlled local bulk calculation
+          <br>
+          ⇒ gauge perturbation theory is unreliable,
+          while the field-theory observable equals the supergravity value.
+          <span class="condition"><code>strong_coupling_observable_from_supergravity</code></span>
+          <span class="eqno">(14)</span>
+        </div>
+
+        <p>When exact duality and its observable dictionary are supplied, the paper-local prediction context realizes empirical equivalence of the two descriptions for the represented observable sector. That equivalence is conditional, not evidence for the conjecture by itself.</p>
+      </section>
+
+      <section id="interpretation">
+        <div class="section-head"><span class="section-number">08</span><h2>Finite-rank quantum corrections and a nonperturbative bulk definition are conditional interpretations</h2></div>
+        <p class="lead">The interpretation route does not certify or consume exact duality. Instead it certifies explicit implications with full duality as their antecedent. With an additional rank dictionary, a selected bulk quantum effect is assigned one-over-N scaling if the conjecture is accepted. This is the formal version of reading bulk quantum effects as finite-rank corrections.</p>
+
+        <div class="equation" id="eq-one-over-n">
+          exact duality + rank dictionary
+          ⇒ bulk quantum effect has 1/N scaling.
+          <span class="condition"><code>bulk_quantum_effects_are_finite_rank_corrections</code></span>
+          <span class="eqno">(15)</span>
+        </div>
+
+        <p>Likewise, the proposal that SYM supplies a nonperturbative definition of the near-horizon bulk theory requires exact duality and a separate definition principle.</p>
+
+        <div class="equation" id="eq-nonperturbative-definition">
+          exact duality + nonperturbative-definition principle
+          <br>
+          ⇒ SYM provides a nonperturbative definition of the near-horizon bulk theory.
+          <span class="condition"><code>gauge_theory_provides_nonperturbative_bulk_definition</code>; section 6</span>
+          <span class="eqno">(16)</span>
+        </div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">09</span><h2>Charge assignment and brane-worldvolume decoupling are grounded in separate shared models</h2></div>
+        <h3>Five-form charge</h3>
+        <p>The charge adapter assigns each admissible three-dimensional positive D3 stack its integer five-form flux. The positive D3 setup is required for grounding. For the selected stack, the output-led assignment directly retains functional realization, occupancy, and uniqueness, is grounded in both the paper framework and represented brane stack, and places the stack in charge sector N.</p>
+        <p>The generic charge route now also realizes an ordinary structural explanation before the established assignment is consumed. The typed charged-D3-solution and quantized-five-form source relation realizes the stronger source-sensitive explanation; the common assignment does not reconstruct that calculation.</p>
+        <span class="source-anchor"><code>d3_stack_realizes_structural_functional_charge_assignment_explanation</code> · <code>maldacena_d3_rr_flux_source_makes_shared_charge_route_applicable</code> · <code>charged_d3_solution_and_quantized_five_form_flux_realize_source_structural_functional_charge_assignment_explanation</code></span>
+
+        <div class="equation" id="eq-shared-charge">
+          admissible D3 stack
+          ↦ integer five-form flux units,
+          <br>
+          selected stack: charge = brane count = rank N.
+          <span class="condition">shared <code>ChargeAssignmentContext</code></span>
+          <span class="eqno">(17)</span>
+        </div>
+
+        <p>The source-sensitive refinement does not infer flux quantization from the stored integer. It separately requires the charged D3 supergravity solution, nonzero self-dual five-form, flux through the linking five-sphere, and the paper's flux-quantization calculation. Only then does it identify the occupied sector with rank N. This route is shared structurally with Polchinski's brane charge argument while retaining a different source derivation.</p>
+
+        <div class="equation" id="eq-source-d3-flux">
+          charged D3 supergravity solution
+          + nonzero self-dual five-form + linking S<sup>5</sup> flux
+          + flux quantization
+          <br>
+          ⇒ occupied integer RR-flux sector N
+          ⇒ source-sensitive explanation and grounded theory/world transfer.
+          <span class="condition"><code>maldacena_inputs_realize_source_structural_quantized_d3_rr_flux_charge_explanation</code> and <code>grounded_maldacena_quantized_d3_rr_flux_charge_transfers_every_claim</code></span>
+          <span class="eqno">(17a)</span>
+        </div>
+
+        <h3>Worldvolume decoupling</h3>
+        <p>The second adapter selects the D3 stack, pairwise-distinct type-IIB parent, SYM worldvolume, and asymptotic-bulk descriptions, and the decoupling limit. D3 setup, scaling limit, and independent conformal specialization ground that selected setup in four-dimensional N = 4 Yang–Mills and the selected D3 low-energy world without assuming survival or decoupling. The separate open-string calculation establishes those outputs.</p>
+
+        <div class="equation" id="eq-shared-decoupling">
+          selected D3 limit setup
+          + worldvolume low-energy calculation
+          <br>
+          ⇒ surviving SYM sector and mutual decoupling from asymptotic bulk,
+          with every shared claim transferred to theory and represented world.
+          <span class="condition">shared <code>BraneWorldvolumeDecoupling</code> route</span>
+          <span class="eqno">(18)</span>
+        </div>
+
+        <p>The output-led established D3 result combines exact selected semantics with <code>NonvacuousBraneWorldvolumeDecouplingAt</code>, retaining the actual limit setup, surviving worldvolume sector, both sector assignments, and both decoupling directions at one model. It stores no implication-valued calculation; the calculation and complete route are reconstructed from these outputs.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Direct nonvacuous D3 decoupling theorem</span><span class="status deduction">completed open-string route</span></div><p>The source-local D3 setup, limit, conformal specialization, and worldvolume calculation derive the direct shared decoupling proposition without importing the later duality claim.</p><span class="source-anchor"><code>d3_open_string_limit_exhibits_nonvacuous_shared_worldvolume_decoupling</code></span></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Source-sensitive D3 derivational reduction</span><span class="status deduction">raw route + typed provenance</span></div><p>The raw D3 setup, fixed-U limit, superconformal specialization, and open-string calculation first establish the applicable shared route. That route directly realizes the ordinary parent-to-worldvolume derivational reduction. Together with the typed D3 source token, it realizes a source-sensitive reduction without identifying the route with Itzhaki et al.'s D2 scaling construction or with the later exact-duality conjecture.</p><span class="source-anchor"><code>d3_open_string_limit_realizes_derivational_reduction</code> · <code>d3_source_inputs_realize_source_brane_worldvolume_derivational_reduction</code> · original arXiv v1 section 2, equation (2.1)</span></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Source-sensitive D3 decoupling explanation</span><span class="status paper-derivation">fixed-U route provenance retained</span></div><p>The ordinary explanation executes the raw D3 setup, fixed-U limit, conformal specialization, and worldvolume calculation to explain the surviving mutually-decoupled worldvolume sector without accepting an established endpoint. The typed D3 source reconstructs that same route and realizes the stronger source-sensitive explanation; forgetting provenance returns the ordinary explanation, while the common output does not certify the D2 route or exact duality.</p><span class="source-anchor"><code>d3_inputs_realize_structural_brane_worldvolume_decoupling_explanation</code> · <code>d3_source_derivation_makes_shared_decoupling_route_applicable</code> · <code>d3_source_inputs_realize_source_structural_brane_worldvolume_decoupling_explanation</code> · original arXiv v1 section 2, equation (2.1)</span></div>
+
+        <p>Neither shared adapter asserts the full quantum duality conjecture. The exact-duality prediction context and supergravity approximation context are separate paper-local semantic tools whose applicability requires their own boundary, dictionary, reliability, and correctness premises.</p>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-charge" data-concept-definition><h3>D3 charge and rank</h3><p>The equality of brane number, five-form flux units, and gauge rank N for the selected stack.</p><span class="source-anchor"><code>D3Setup</code></span></article>
+          <article class="concept-entry" id="concept-limit" data-concept-definition><h3>D3 decoupling limit</h3><p>Positive α′ tending to zero with fixed radial energy U, fixed Higgs scale, and fixed stretched-string mass.</p><span class="source-anchor"><code>D3DecouplingLimit</code></span></article>
+          <article class="concept-entry" id="concept-conformal" data-concept-definition><h3>Independent superconformal specialization</h3><p>The separate zero-Higgs-scale choice that makes the D3 branes coincident.</p><span class="source-anchor"><code>AtSuperconformalPoint</code></span></article>
+          <article class="concept-entry" id="concept-worldvolume" data-concept-definition><h3>Worldvolume SYM</h3><p>The surviving 4D N = 4 U(N) theory with six real adjoint scalars.</p><span class="source-anchor"><code>WorldvolumeLimitIsSYM</code></span></article>
+          <article class="concept-entry" id="concept-throat" data-concept-definition><h3>Near-horizon AdS₅ × S⁵</h3><p>The redshifted throat obtained when the rescaled D3 harmonic function loses its constant term.</p><span class="source-anchor"><code>NearHorizonLimitIsAdS5xS5</code></span></article>
+          <article class="concept-entry" id="concept-decomposition" data-concept-definition><h3>Parallel low-energy decompositions</h3><p>Open- and closed-string decompositions that isolate different retained sectors from the same asymptotic spectator.</p><span class="source-anchor"><code>ParallelLowEnergyDecompositionPrinciple</code></span></article>
+          <article class="concept-entry" id="concept-curvature" data-concept-definition><h3>Frame-sensitive curvature control</h3><p>Large gN in the direct frame or large N/g in the S-dual frame, selected according to g.</p><span class="source-anchor"><code>LargeNCurvatureControlCondition</code></span></article>
+          <article class="concept-entry" id="concept-sector" data-concept-definition><h3>Large-N supergravity sector</h3><p>The reliable near-horizon supergravity states included in the SYM Hilbert space without assuming full duality.</p><span class="source-anchor"><code>large_n_supergravity_sector_from_hawking_argument</code></span></article>
+          <article class="concept-entry" id="concept-duality" data-concept-definition><h3>Full quantum duality conjecture</h3><p>Exact type-IIB/SYM duality for some admissible AdS boundary condition, explicitly classified as conjectural.</p><span class="source-anchor"><code>FullQuantumDualityConjecture</code></span></article>
+          <article class="concept-entry" id="concept-evidence" data-concept-definition><h3>Independent duality evidence</h3><p>Matching superconformal symmetry data and matching complex couplings, neither consumed as proof.</p><span class="source-anchor"><code>CoreDualityEvidence</code></span></article>
+          <article class="concept-entry" id="concept-strong-weak" data-concept-definition><h3>Conditional strong/weak transfer</h3><p>A gauge observable inferred from a local bulk calculation only when its proper energy lies between the AdS and Planck scales and exact duality plus an observable dictionary are supplied.</p><span class="source-anchor"><code>strong_coupling_observable_from_supergravity</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared D3 semantics</h3><p>The grounded five-form charge and brane-worldvolume decoupling models, neither of which asserts exact AdS/CFT.</p><span class="source-anchor"><code>selectedD3DecouplingModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, claim ledger, countermodels, and provenance</h2></div>
+        <p>The source map declares four routes, thirty-six claims, and thirty-six sourced steps. Coverage gives every atom proposition-valued semantics, certifies every route, and proves exhaustive realization from raw paper-local inputs rather than assumed route certificates. Exact full duality is the declared main conclusion and remains a conjecture.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared outputs</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>D3 decoupling</td><td>—</td><td>Twenty-two outputs from the full D3 metric and scaling through supergravity-sector inclusion</td><td><span class="status approximation">controlled sector derivation</span></td></tr>
+          <tr><td>Exact duality</td><td>D3 decoupling</td><td>Required admissible boundary; unresolved boundary specification; full duality conjecture; symmetry evidence; coupling evidence</td><td><span class="status conjecture">conjectural extension</span></td></tr>
+          <tr><td>Strong/weak calculation</td><td>D3 decoupling</td><td>D3-derived strong/weak regime facts; section-1 local energy window; conditional bulk-to-gauge observable transfer</td><td><span class="status imported">conditional calculation</span></td></tr>
+          <tr><td>Interpretation</td><td>—</td><td>1/N quantum effects; nonperturbative-definition proposal</td><td><span class="status interpretation">paradigm interpretation</span></td></tr>
+        </tbody></table>
+
+        <details><summary>D3 decoupling · <code>d3_decoupling_route_is_semantically_realized</code></summary><div>Certifies the stack, scaling, conformal specialization, harmonic limit, both decompositions, geometry, radius, frame-sensitive reliability, redshift, finite excitations, fixed near-extremal μ, the U₀ relation, finite horizon scale, finite Hawking temperature, Hawking channel, and supergravity-sector inclusion.</div></details>
+        <details><summary>Exact duality · <code>exact_duality_route_is_semantically_realized</code></summary><div>Consumes the controlled route, reconstructs each inherited D3 proposition from the corresponding checked premise map, first derives the required admissible boundary and then forms the unresolved-boundary claim from that requirement plus the explicitly open specification, certifies the conjecture as supplied, and derives symmetry and coupling evidence independently.</div></details>
+        <details><summary>Strong/weak calculation · <code>strong_weak_calculation_route_is_semantically_realized</code></summary><div>Consumes the D3 route's worldvolume, strong-coupling, and supergravity-validity outputs through checked premise-map reconstruction, publishes the resulting gauge-failure and reliable-bulk facts, separately retains the section-1 local proper-energy window, then certifies the conditional formula that keeps full duality, complementarity, reliability, the energy scope, and the dictionary in its antecedent.</div></details>
+        <details><summary>Interpretation · <code>interpretation_route_is_semantically_realized</code></summary><div>Certifies two independent explicit implications whose antecedent is full duality; it does not treat the conjecture as an established predecessor.</div></details>
+
+        <h3>All thirty-six source-mapped claims</h3>
+        <table><thead><tr><th>Claim group</th><th>Source anchor</th><th>Status</th></tr></thead><tbody>
+          <tr><td>D3 setup; decoupling limit; fixed Higgs/string scales; conformal point; coincident branes</td><td>section 2, Eq. (2.1)</td><td>Definition, controlled limit, paper derivation</td></tr>
+          <tr><td>Full D3 equation-(2.2) metric; harmonic limit; worldvolume description and decomposition; bulk decoupling</td><td>section 2, Eqs. (2.1)–(2.2)</td><td>Direct source formula, paper derivation, and physical decomposition</td></tr>
+          <tr><td>Near-horizon geometry and decomposition; radius scaling</td><td>section 2, Eqs. (2.2)–(2.3)</td><td>Deferred metric calculation and physical decomposition</td></tr>
+          <tr><td>Curvature regime; supergravity reliability</td><td>section 2, Eq. (2.4) and footnote</td><td>Controlled direct/S-dual approximation</td></tr>
+          <tr><td>Worldvolume unitarity; proper energy; finite excitations; fixed μ; U₀ relation; finite horizon and temperature; Hawking flux; supergravity sector</td><td>section 2, after Eq. (2.5)</td><td>Checked scale deduction, physical principles, and paper derivation</td></tr>
+          <tr><td>Boundary requirement; unspecified boundary; full duality</td><td>sections 1–2 and abstract</td><td>Physical requirement, open obligation, conjecture</td></tr>
+          <tr><td>Superconformal symmetry match; complex coupling match</td><td>section 2</td><td>Independent evidence</td></tr>
+          <tr><td>Gauge perturbation failure; bulk reliability; local proper-energy window; dictionary-conditioned transfer</td><td>sections 1–2</td><td>Controlled regime, local-process scope, conditional logical transfer</td></tr>
+          <tr><td>1/N quantum-effect interpretation; nonperturbative-definition proposal</td><td>section 2 and section 6</td><td>Conditional interpretation</td></tr>
+        </tbody></table>
+
+        <h3>Five formal countermodels</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Fixed nonzero Higgs and stretched-string scales</td><td>Selection of the superconformal point</td><td><code>fixed_higgs_scale_does_not_select_superconformal_point</code></td></tr>
+          <tr><td>Bulk radial coordinate</td><td>Identity with interbrane separation</td><td><code>bulk_radial_coordinate_is_not_interbrane_separation</code></td></tr>
+          <tr><td>Large bare gN alone</td><td>The complete direct-or-S-dual curvature condition</td><td><code>large_gn_alone_does_not_establish_curvature_control</code></td></tr>
+          <tr><td>Named D3-metric calculation label</td><td>The literal equation-(2.2) harmonic and warp coefficients</td><td><code>named_d3_metric_calculation_does_not_supply_equation_two_two_formula</code></td></tr>
+          <tr><td>Large-N reliability, admissible boundary data, and declared local calculation</td><td>The section-1 proper-energy window</td><td><code>reliability_boundary_and_calculation_do_not_supply_local_energy_window</code></td></tr>
+        </tbody></table>
+
+        <h3>Fourteen route, status, and independence audits</h3><p><code>routes_have_exact_predecessor_graph</code>, <code>dependent_steps_name_inherited_outputs</code>, <code>conditional_routes_do_not_claim_accepted_duality</code>, and <code>dependent_routes_consume_certified_predecessor_outputs</code> distinguish certified D3 inheritance from conditional duality antecedents. <code>harmonic_limit_consumes_full_d3_metric_formula</code> checks that the fixed-U harmonic limit and downstream near-horizon description depend on the explicit equation-(2.2) source formula. <code>full_duality_retains_conjecture_status</code> and <code>full_duality_records_exact_conjecture_origin</code> preserve the conjectural main conclusion and its precise source step. <code>symmetry_evidence_is_independent_of_duality_conjecture</code> and <code>symmetry_evidence_is_independent_of_duality_step</code> protect evidence from circularity. <code>boundary_problem_retains_open_obligation_status</code> preserves the unresolved boundary specification, while <code>boundary_open_problem_consumes_required_boundary_and_is_exported</code> checks that it follows the required-boundary step, is visible in the route output, and does not depend on the later conjecture. <code>local_energy_window_is_not_inferred_from_large_n_reliability</code> preserves the section-1 local-process scope as independent of curvature reliability. <code>superconformal_point_is_not_inferred_from_fixed_higgs_scale</code> and <code>worldvolume_description_uses_independent_conformal_specialization</code> preserve the separate conformal-point choice.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, and the route-composition guards certify the source graph and its conditional boundary. <code>every_source_claim_has_semantics</code> covers all thirty-six claims, and <code>route_semantic_realization_is_exhaustive</code> constructs all four routes from raw paper-local inputs. The dependent route proofs rebuild inherited D3 inputs from declared premise maps and contain no route-certificate output extraction. Separate theorems establish, ground, and transfer every shared charge and brane-decoupling claim.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>J. Maldacena, <em>The Large N Limit of Superconformal Field Theories and Supergravity</em>, arXiv:hep-th/9711200v1 (1997).</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (77)</h3>
+            <p class="identifier-run"><code>five_form_charge_context_is_functionally_realized</code><span aria-hidden="true"> · </span><code>five_form_charge_context_is_realized_by_flux_units</code><span aria-hidden="true"> · </span><code>five_form_charge_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>d3_stack_charge_and_rank_agree</code><span aria-hidden="true"> · </span><code>d3_stack_has_applicable_five_form_charge_assignment</code><span aria-hidden="true"> · </span><code>d3_stack_realizes_structural_functional_charge_assignment_explanation</code><span aria-hidden="true"> · </span><code>d3_stack_establishes_five_form_charge_assignment</code><span aria-hidden="true"> · </span><code>d3_stack_exhibits_nonvacuous_shared_charge_assignment</code><span aria-hidden="true"> · </span><code>established_d3_charge_assignment_realizes_every_shared_claim</code><span aria-hidden="true"> · </span><code>d3_charge_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>d3_stack_establishes_theory_model_grounded_five_form_charge_assignment</code><span aria-hidden="true"> · </span><code>grounded_d3_charge_assignment_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>d3_stack_has_well_defined_five_form_charge</code><span aria-hidden="true"> · </span><code>d3_stack_occupies_rank_five_form_charge_sector</code><span aria-hidden="true"> · </span><code>maldacena_d3_rr_flux_source_makes_shared_charge_route_applicable</code><span aria-hidden="true"> · </span><code>charged_d3_solution_and_quantized_five_form_flux_realize_source_structural_functional_charge_assignment_explanation</code><span aria-hidden="true"> · </span><code>quantized_d3_rr_flux_charge_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>maldacena_source_derivation_realizes_shared_quantized_d3_rr_flux_route</code><span aria-hidden="true"> · </span><code>maldacena_source_derivation_establishes_shared_quantized_d3_rr_flux_charge</code><span aria-hidden="true"> · </span><code>maldacena_source_derivation_exhibits_nonvacuous_quantized_d3_rr_flux_charge</code><span aria-hidden="true"> · </span><code>maldacena_inputs_realize_structural_quantized_d3_rr_flux_charge_explanation</code><span aria-hidden="true"> · </span><code>maldacena_inputs_realize_source_structural_quantized_d3_rr_flux_charge_explanation</code><span aria-hidden="true"> · </span><code>maldacena_quantized_d3_rr_flux_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>maldacena_source_derivation_establishes_grounded_quantized_d3_rr_flux_charge</code><span aria-hidden="true"> · </span><code>grounded_maldacena_quantized_d3_rr_flux_charge_transfers_every_claim</code><span aria-hidden="true"> · </span><code>equation_two_two_full_d3_metric_formula_retains_harmonic_function</code><span aria-hidden="true"> · </span><code>rescaled_d3_harmonic_function_after_fixed_u_substitution</code><span aria-hidden="true"> · </span><code>d3_harmonic_function_loses_constant_term</code><span aria-hidden="true"> · </span><code>near_horizon_metric_coefficients_imply_radius_relation</code><span aria-hidden="true"> · </span><code>near_extremal_energy_density_and_relation_give_finite_horizon_scale</code><span aria-hidden="true"> · </span><code>proper_energy_redshift_is_alpha_prime_independent</code><span aria-hidden="true"> · </span><code>worldvolume_limit_has_four_dimensional_n4_un_content</code><span aria-hidden="true"> · </span><code>direct_frame_large_radius_supplies_curvature_control</code><span aria-hidden="true"> · </span><code>s_dual_large_radius_supplies_curvature_control</code><span aria-hidden="true"> · </span><code>worldvolume_decomposition_implies_bulk_decoupling</code><span aria-hidden="true"> · </span><code>decoupling_limit_keeps_radial_energy_fixed</code><span aria-hidden="true"> · </span><code>decoupling_limit_keeps_higgs_and_stretched_string_scales_fixed</code><span aria-hidden="true"> · </span><code>superconformal_specialization_has_coincident_branes</code><span aria-hidden="true"> · </span><code>d3_decoupling_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>d3_inputs_realize_shared_brane_limit_setup</code><span aria-hidden="true"> · </span><code>d3_worldvolume_calculation_realizes_shared_decoupling_calculation</code><span aria-hidden="true"> · </span><code>d3_inputs_make_shared_decoupling_route_applicable</code><span aria-hidden="true"> · </span><code>d3_inputs_realize_structural_brane_worldvolume_decoupling_explanation</code><span aria-hidden="true"> · </span><code>d3_source_derivation_makes_shared_decoupling_route_applicable</code><span aria-hidden="true"> · </span><code>d3_source_inputs_realize_source_structural_brane_worldvolume_decoupling_explanation</code><span aria-hidden="true"> · </span><code>d3_open_string_limit_realizes_shared_worldvolume_decoupling</code><span aria-hidden="true"> · </span><code>d3_open_string_limit_exhibits_nonvacuous_shared_worldvolume_decoupling</code><span aria-hidden="true"> · </span><code>d3_open_string_limit_realizes_derivational_reduction</code><span aria-hidden="true"> · </span><code>d3_source_inputs_realize_source_brane_worldvolume_derivational_reduction</code><span aria-hidden="true"> · </span><code>d3_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>d3_open_string_limit_establishes_grounded_shared_decoupling</code><span aria-hidden="true"> · </span><code>grounded_d3_decoupling_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>near_horizon_radius_from_metric_calculation</code><span aria-hidden="true"> · </span><code>curvature_control_yields_supergravity_reliability</code><span aria-hidden="true"> · </span><code>finite_proper_excitations_from_redshift</code><span aria-hidden="true"> · </span><code>matched_descriptions_have_same_superconformal_symmetry_data</code><span aria-hidden="true"> · </span><code>coupling_dictionary_fixes_yang_mills_parameters</code><span aria-hidden="true"> · </span><code>local_supergravity_energy_window_retains_scale_hierarchy</code><span aria-hidden="true"> · </span><code>exact_duality_dictionary_realizes_empirical_equivalence</code><span aria-hidden="true"> · </span><code>local_supergravity_window_realizes_controlled_classical_bulk_recovery</code><span aria-hidden="true"> · </span><code>reliable_supergravity_realizes_controlled_approximation</code><span aria-hidden="true"> · </span><code>local_supergravity_prediction_match_realizes_classical_recovery</code><span aria-hidden="true"> · </span><code>worldvolume_and_near_horizon_describe_same_quantum_theory</code><span aria-hidden="true"> · </span><code>large_n_supergravity_sector_is_included</code><span aria-hidden="true"> · </span><code>large_n_supergravity_sector_from_hawking_argument</code><span aria-hidden="true"> · </span><code>full_duality_supplies_admissible_boundary_data</code><span aria-hidden="true"> · </span><code>strong_coupling_observable_from_supergravity</code><span aria-hidden="true"> · </span><code>bulk_quantum_effects_are_finite_rank_corrections</code><span aria-hidden="true"> · </span><code>gauge_theory_provides_nonperturbative_bulk_definition</code><span aria-hidden="true"> · </span><code>core_evidence_decomposes_without_duality</code><span aria-hidden="true"> · </span><code>fixed_higgs_scale_does_not_select_superconformal_point</code><span aria-hidden="true"> · </span><code>bulk_radial_coordinate_is_not_interbrane_separation</code><span aria-hidden="true"> · </span><code>large_gn_alone_does_not_establish_curvature_control</code><span aria-hidden="true"> · </span><code>named_d3_metric_calculation_does_not_supply_equation_two_two_formula</code><span aria-hidden="true"> · </span><code>reliability_boundary_and_calculation_do_not_supply_local_energy_window</code><span aria-hidden="true"> · </span><code>large_n_reliability_without_energy_window_does_not_establish_classical_recovery</code><span aria-hidden="true"> · </span><code>matched_symmetry_and_coupling_evidence_do_not_establish_duality</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (7)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>d3_decoupling_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>exact_duality_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>strong_weak_calculation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>interpretation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (17)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>dependent_steps_name_inherited_outputs</code><span aria-hidden="true"> · </span><code>conditional_routes_do_not_claim_accepted_duality</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>full_duality_retains_conjecture_status</code><span aria-hidden="true"> · </span><code>full_duality_records_exact_conjecture_origin</code><span aria-hidden="true"> · </span><code>symmetry_evidence_is_independent_of_duality_conjecture</code><span aria-hidden="true"> · </span><code>symmetry_evidence_is_independent_of_duality_step</code><span aria-hidden="true"> · </span><code>boundary_problem_retains_open_obligation_status</code><span aria-hidden="true"> · </span><code>boundary_open_problem_consumes_required_boundary_and_is_exported</code><span aria-hidden="true"> · </span><code>local_energy_window_is_not_inferred_from_large_n_reliability</code><span aria-hidden="true"> · </span><code>superconformal_point_is_not_inferred_from_fixed_higgs_scale</code><span aria-hidden="true"> · </span><code>worldvolume_description_uses_independent_conformal_specialization</code><span aria-hidden="true"> · </span><code>harmonic_limit_consumes_full_d3_metric_formula</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (37)</h3>
+            <p class="identifier-run"><code>typeIIBContainsNParallelD3Branes</code><span aria-hidden="true"> · </span><code>alphaPrimeTendsToZeroWithUFixed</code><span aria-hidden="true"> · </span><code>fixedStretchedStringMassAndHiggsScale</code><span aria-hidden="true"> · </span><code>superconformalHiggsScaleVanishes</code><span aria-hidden="true"> · </span><code>d3BranesCoincideAtSuperconformalPoint</code><span aria-hidden="true"> · </span><code>fullD3MetricEquationTwoTwo</code><span aria-hidden="true"> · </span><code>d3HarmonicFunctionLosesConstantTerm</code><span aria-hidden="true"> · </span><code>worldvolumeLimitIsN4UNSuperYangMills</code><span aria-hidden="true"> · </span><code>worldvolumeAndBulkFormLowEnergyDecomposition</code><span aria-hidden="true"> · </span><code>worldvolumeTheoryDecouplesFromAsymptoticBulk</code><span aria-hidden="true"> · </span><code>nearHorizonLimitIsAdS5TimesS5</code><span aria-hidden="true"> · </span><code>nearHorizonAndBulkFormLowEnergyDecomposition</code><span aria-hidden="true"> · </span><code>adsRadiusIsFixedByFourPiGN</code><span aria-hidden="true"> · </span><code>largeNCurvatureControlConditionHolds</code><span aria-hidden="true"> · </span><code>supergravityReliableInCurvatureControlledRegime</code><span aria-hidden="true"> · </span><code>worldvolumeTheoryIsUnitary</code><span aria-hidden="true"> · </span><code>properEnergyInStringUnitsIsAlphaPrimeIndependent</code><span aria-hidden="true"> · </span><code>finiteProperExcitationsRemainInLimit</code><span aria-hidden="true"> · </span><code>positiveNearExtremalEnergyDensityIsFixed</code><span aria-hidden="true"> · </span><code>nearExtremalHorizonScaleObeysMetricRelation</code><span aria-hidden="true"> · </span><code>nearExtremalHorizonScaleIsFixedInLimit</code><span aria-hidden="true"> · </span><code>nearExtremalHorizonScaleRemainsFinite</code><span aria-hidden="true"> · </span><code>nearExtremalHawkingTemperatureIsFinite</code><span aria-hidden="true"> · </span><code>hawkingFluxPropagatesIntoAdSRegion</code><span aria-hidden="true"> · </span><code>supergravitySectorIncludedInSYMHilbertSpace</code><span aria-hidden="true"> · </span><code>admissibleAdSBoundaryConditionIsRequired</code><span aria-hidden="true"> · </span><code>boundaryConditionIsLeftUnspecified</code><span aria-hidden="true"> · </span><code>fullTypeIIBWithBoundaryIsDualToSYM</code><span aria-hidden="true"> · </span><code>superconformalSymmetriesMatch</code><span aria-hidden="true"> · </span><code>complexCouplingsCorrespond</code><span aria-hidden="true"> · </span><code>gaugePerturbationTheoryIsUnreliableAtStrongCoupling</code><span aria-hidden="true"> · </span><code>supergravityCalculationsAreReliableAtStrongCoupling</code><span aria-hidden="true"> · </span><code>localProcessProperEnergyIsInSupergravityWindow</code><span aria-hidden="true"> · </span><code>exactObservableDictionaryIsSupplied</code><span aria-hidden="true"> · </span><code>bulkCalculationDeterminesGaugeObservable</code><span aria-hidden="true"> · </span><code>bulkQuantumEffectsAreOneOverNCorrections</code><span aria-hidden="true"> · </span><code>SYMProvidesNonperturbativeDefinitionOfBulkTheory</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (36)</h3>
+            <p class="identifier-run"><code>d3Setup</code><span aria-hidden="true"> · </span><code>decouplingLimit</code><span aria-hidden="true"> · </span><code>fixedHiggsScale</code><span aria-hidden="true"> · </span><code>superconformalPoint</code><span aria-hidden="true"> · </span><code>coincidentBranes</code><span aria-hidden="true"> · </span><code>fullD3Metric</code><span aria-hidden="true"> · </span><code>nearHorizonHarmonicLimit</code><span aria-hidden="true"> · </span><code>worldvolumeDescription</code><span aria-hidden="true"> · </span><code>worldvolumeBulkDecomposition</code><span aria-hidden="true"> · </span><code>worldvolumeDecoupling</code><span aria-hidden="true"> · </span><code>nearHorizonDescription</code><span aria-hidden="true"> · </span><code>nearHorizonBulkDecomposition</code><span aria-hidden="true"> · </span><code>radiusScaling</code><span aria-hidden="true"> · </span><code>strongCouplingRegime</code><span aria-hidden="true"> · </span><code>supergravityValidity</code><span aria-hidden="true"> · </span><code>worldvolumeUnitarity</code><span aria-hidden="true"> · </span><code>properEnergyScaling</code><span aria-hidden="true"> · </span><code>finiteExcitations</code><span aria-hidden="true"> · </span><code>nearExtremalEnergyDensity</code><span aria-hidden="true"> · </span><code>nearExtremalHorizonRelation</code><span aria-hidden="true"> · </span><code>fixedNearExtremalHorizon</code><span aria-hidden="true"> · </span><code>finiteNearExtremalHorizon</code><span aria-hidden="true"> · </span><code>finiteHawkingTemperature</code><span aria-hidden="true"> · </span><code>hawkingFlux</code><span aria-hidden="true"> · </span><code>supergravitySector</code><span aria-hidden="true"> · </span><code>boundaryRequirement</code><span aria-hidden="true"> · </span><code>boundaryOpenProblem</code><span aria-hidden="true"> · </span><code>fullDualityConjecture</code><span aria-hidden="true"> · </span><code>symmetryEvidence</code><span aria-hidden="true"> · </span><code>couplingEvidence</code><span aria-hidden="true"> · </span><code>gaugeStrongCouplingFailure</code><span aria-hidden="true"> · </span><code>bulkStrongCouplingValidity</code><span aria-hidden="true"> · </span><code>localSupergravityEnergyWindow</code><span aria-hidden="true"> · </span><code>conditionalObservableTransfer</code><span aria-hidden="true"> · </span><code>quantumEffectInterpretation</code><span aria-hidden="true"> · </span><code>nonperturbativeDefinitionProposal</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (36)</h3>
+            <p class="identifier-run"><code>specifyD3Setup</code><span aria-hidden="true"> · </span><code>takeDecouplingLimit</code><span aria-hidden="true"> · </span><code>interpretFixedUAsHiggsScale</code><span aria-hidden="true"> · </span><code>selectSuperconformalPoint</code><span aria-hidden="true"> · </span><code>deriveCoincidentBranes</code><span aria-hidden="true"> · </span><code>stateFullD3MetricEquation</code><span aria-hidden="true"> · </span><code>dropHarmonicConstantTerm</code><span aria-hidden="true"> · </span><code>identifyWorldvolumeTheory</code><span aria-hidden="true"> · </span><code>decomposeOpenStringLowEnergyTheory</code><span aria-hidden="true"> · </span><code>decoupleWorldvolumeFromBulk</code><span aria-hidden="true"> · </span><code>takeNearHorizonLimit</code><span aria-hidden="true"> · </span><code>decomposeClosedStringLowEnergyTheory</code><span aria-hidden="true"> · </span><code>deriveRadiusScaling</code><span aria-hidden="true"> · </span><code>enterStrongCouplingRegime</code><span aria-hidden="true"> · </span><code>establishSupergravityRegime</code><span aria-hidden="true"> · </span><code>useWorldvolumeUnitarity</code><span aria-hidden="true"> · </span><code>computeProperEnergyScaling</code><span aria-hidden="true"> · </span><code>retainFiniteProperExcitations</code><span aria-hidden="true"> · </span><code>fixNearExtremalEnergyDensity</code><span aria-hidden="true"> · </span><code>deriveNearExtremalHorizonRelation</code><span aria-hidden="true"> · </span><code>retainFixedNearExtremalHorizon</code><span aria-hidden="true"> · </span><code>retainFiniteNearExtremalHorizon</code><span aria-hidden="true"> · </span><code>inferFiniteHawkingTemperature</code><span aria-hidden="true"> · </span><code>inferHawkingFlux</code><span aria-hidden="true"> · </span><code>concludeSupergravitySector</code><span aria-hidden="true"> · </span><code>requireBoundaryCondition</code><span aria-hidden="true"> · </span><code>leaveBoundaryConditionOpen</code><span aria-hidden="true"> · </span><code>formulateFullDualityConjecture</code><span aria-hidden="true"> · </span><code>matchSuperconformalSymmetries</code><span aria-hidden="true"> · </span><code>matchComplexCouplings</code><span aria-hidden="true"> · </span><code>delimitGaugePerturbationTheory</code><span aria-hidden="true"> · </span><code>validateBulkCalculationRegime</code><span aria-hidden="true"> · </span><code>delimitLocalSupergravityProcess</code><span aria-hidden="true"> · </span><code>transferBulkCalculation</code><span aria-hidden="true"> · </span><code>interpretQuantumEffects</code><span aria-hidden="true"> · </span><code>proposeNonperturbativeDefinition</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (4)</h3>
+            <p class="identifier-run"><code>d3Decoupling</code><span aria-hidden="true"> · </span><code>exactDuality</code><span aria-hidden="true"> · </span><code>strongWeakCalculation</code><span aria-hidden="true"> · </span><code>interpretation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (4)</h3>
+            <p class="identifier-run"><code>controlledSectorDerivation</code><span aria-hidden="true"> · </span><code>conjecturalExtension</code><span aria-hidden="true"> · </span><code>conditionalCalculation</code><span aria-hidden="true"> · </span><code>paradigmInterpretation</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="d3Decoupling">
+        <h3 data-route-field="identifier"><code>d3Decoupling</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>controlledSectorDerivation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>specifyD3Setup</code>, <code>takeDecouplingLimit</code>, <code>interpretFixedUAsHiggsScale</code>, <code>selectSuperconformalPoint</code>, <code>deriveCoincidentBranes</code>, <code>stateFullD3MetricEquation</code>, <code>dropHarmonicConstantTerm</code>, <code>identifyWorldvolumeTheory</code>, <code>decomposeOpenStringLowEnergyTheory</code>, <code>decoupleWorldvolumeFromBulk</code>, <code>takeNearHorizonLimit</code>, <code>decomposeClosedStringLowEnergyTheory</code>, <code>deriveRadiusScaling</code>, <code>enterStrongCouplingRegime</code>, <code>establishSupergravityRegime</code>, <code>useWorldvolumeUnitarity</code>, <code>computeProperEnergyScaling</code>, <code>retainFiniteProperExcitations</code>, <code>fixNearExtremalEnergyDensity</code>, <code>deriveNearExtremalHorizonRelation</code>, <code>retainFixedNearExtremalHorizon</code>, <code>retainFiniteNearExtremalHorizon</code>, <code>inferFiniteHawkingTemperature</code>, <code>inferHawkingFlux</code>, <code>concludeSupergravitySector</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>decouplingLimit</code>, <code>fixedHiggsScale</code>, <code>superconformalPoint</code>, <code>coincidentBranes</code>, <code>fullD3Metric</code>, <code>nearHorizonHarmonicLimit</code>, <code>worldvolumeDescription</code>, <code>worldvolumeBulkDecomposition</code>, <code>worldvolumeDecoupling</code>, <code>nearHorizonDescription</code>, <code>nearHorizonBulkDecomposition</code>, <code>radiusScaling</code>, <code>strongCouplingRegime</code>, <code>supergravityValidity</code>, <code>properEnergyScaling</code>, <code>finiteExcitations</code>, <code>nearExtremalEnergyDensity</code>, <code>nearExtremalHorizonRelation</code>, <code>fixedNearExtremalHorizon</code>, <code>finiteNearExtremalHorizon</code>, <code>finiteHawkingTemperature</code>, <code>supergravitySector</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="exactDuality">
+        <h3 data-route-field="identifier"><code>exactDuality</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conjecturalExtension</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>d3Decoupling</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>requireBoundaryCondition</code>, <code>leaveBoundaryConditionOpen</code>, <code>formulateFullDualityConjecture</code>, <code>matchSuperconformalSymmetries</code>, <code>matchComplexCouplings</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>boundaryRequirement</code>, <code>boundaryOpenProblem</code>, <code>fullDualityConjecture</code>, <code>symmetryEvidence</code>, <code>couplingEvidence</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="strongWeakCalculation">
+        <h3 data-route-field="identifier"><code>strongWeakCalculation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conditionalCalculation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>d3Decoupling</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>delimitGaugePerturbationTheory</code>, <code>validateBulkCalculationRegime</code>, <code>delimitLocalSupergravityProcess</code>, <code>transferBulkCalculation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>gaugeStrongCouplingFailure</code>, <code>bulkStrongCouplingValidity</code>, <code>localSupergravityEnergyWindow</code>, <code>conditionalObservableTransfer</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="interpretation">
+        <h3 data-route-field="identifier"><code>interpretation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>paradigmInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>interpretQuantumEffects</code>, <code>proposeNonperturbativeDefinition</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>quantumEffectInterpretation</code>, <code>nonperturbativeDefinitionProposal</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving four routes, thirty-six claims, the explicit equation-(2.2) full D3 metric, one controlled D3 root, the independent conformal specialization, two parallel low-energy decompositions, direct/S-dual curvature control, the section-1 local proper-energy scope, the large-N sector theorem, exact-duality conjecture status, required-but-open boundary data, independent evidence, conditional observable and interpretive extensions, two grounded shared adapters, five countermodels, and fourteen route, status, and independence audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Maldacena1997.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Maldacena1997/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Maldacena1997/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-charge","label":"Setup: D3 charge and rank","terms":["D3 charge and rank","five-form flux","charge sector","N parallel D3 branes","brane count"]},
+      {"target":"concept-limit","label":"Limit: fixed-energy α′ scaling","terms":["D3 decoupling limit","decoupling profile","fixed U","α′ scaling limit","α′ → 0"]},
+      {"target":"concept-conformal","label":"Moduli: independent conformal point","terms":["independent superconformal specialization","superconformal point","zero Higgs scale","coincident D3 branes"]},
+      {"target":"concept-worldvolume","label":"Open strings: worldvolume SYM","terms":["worldvolume SYM","worldvolume theory","4D N = 4 U(N)","six real adjoint"]},
+      {"target":"concept-throat","label":"Closed strings: AdS₅ × S⁵ throat","terms":["near-horizon AdS₅ × S⁵","AdS₅ × S⁵ throat","near-horizon geometry","harmonic constant"]},
+      {"target":"concept-decomposition","label":"Identification: parallel decompositions","terms":["parallel low-energy decompositions","ParallelLowEnergyDecompositionPrinciple","same low-energy quantum system","asymptotic bulk spectator"]},
+      {"target":"concept-curvature","label":"Approximation: frame-sensitive curvature","terms":["frame-sensitive curvature control","curvature control","direct frame","S-dual frame","gN is large"]},
+      {"target":"concept-sector","label":"Controlled result: supergravity sector","terms":["large-N supergravity sector","supergravity Hilbert sector","controlled sector theorem","Hilbert space includes"]},
+      {"target":"concept-duality","label":"Conjecture: full quantum duality","terms":["full quantum duality conjecture","exact-duality conjecture","full duality","declared main conclusion"]},
+      {"target":"concept-evidence","label":"Evidence: symmetry and coupling","terms":["independent duality evidence","symmetry and coupling matches","superconformal symmetry","complex coupling"]},
+      {"target":"concept-strong-weak","label":"Calculation: conditional strong/weak transfer","terms":["conditional strong/weak transfer","strong/weak calculation","observable transfer","gauge perturbation theory","local proper-energy window","Planck energy"]},
+      {"target":"concept-shared","label":"Shared semantics: charge and decoupling","terms":["shared D3 semantics","shared adapters","charge adapter","worldvolume decoupling"]},
+      {"target":"eq-d3-setup","label":"Equation 1: D3 stack","terms":["brane count = five-form"]},
+      {"target":"eq-decoupling-limit","label":"Equation 2: decoupling limit","terms":["r = α′U","stretched-string mass"]},
+      {"target":"eq-conformal-point","label":"Equation 3: conformal specialization","terms":["fixed Higgs scale does not imply"]},
+      {"target":"eq-worldvolume-content","label":"Equation 4: worldvolume content","terms":["super-Yang–Mills"]},
+      {"target":"eq-open-decomposition","label":"Equation 5: open-string decomposition","terms":["worldvolume SYM sector + asymptotic"]},
+      {"target":"eq-harmonic-limit","label":"Equation 6: harmonic limit","terms":["H(r) = 1","α′²H"]},
+      {"target":"eq-near-horizon-metric","label":"Equation 7: throat metric","terms":["ds²/α′","R⁴/α′²"]},
+      {"target":"eq-curvature-control","label":"Equation 8: two-frame reliability","terms":["N/g large"]},
+      {"target":"eq-proper-energy","label":"Equation 9: redshifted energy","terms":["Eproper"]},
+      {"target":"eq-near-extremal-scale","label":"Equation 9a: near-extremal scale","terms":["U0 remains fixed"]},
+      {"target":"eq-sector-theorem","label":"Equation 10: controlled sector","terms":["finite proper throat excitations"]},
+      {"target":"eq-full-duality","label":"Equation 11: full conjecture","terms":["there exists an admissible AdS"]},
+      {"target":"eq-coupling-dictionary","label":"Equation 12: coupling map","terms":["gYM","θ = 2χ"]},
+      {"target":"eq-controlled-supergravity","label":"Equation 13: controlled approximation","terms":["calculation-correctness bridge","AdS curvature energy","local proper energy","Planck energy"]},
+      {"target":"eq-observable-transfer","label":"Equation 14: gauge observable","terms":["field-theory observable equals"]},
+      {"target":"eq-one-over-n","label":"Equation 15: finite-rank effects","terms":["rank dictionary"]},
+      {"target":"eq-nonperturbative-definition","label":"Equation 16: proposed definition","terms":["nonperturbative-definition principle"]},
+      {"target":"eq-shared-charge","label":"Equation 17: charge assignment","terms":["integer five-form flux units"]},
+      {"target":"eq-shared-decoupling","label":"Equation 18: shared decoupling","terms":["selected D3 limit setup"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

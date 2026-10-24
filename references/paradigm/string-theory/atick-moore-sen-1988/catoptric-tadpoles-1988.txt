@@ -1,0 +1,2897 @@
+                                                                    SLAC-PUB-4500
+                                                                    IASSNS-HEP-87/66
+                                                                    December, 1987
+                                                                    T
+
+
+
+
+                        CATOPTRIC            TADPOLES*
+
+
+                       Joseph J. Atick and Gregory Moore
+
+                          Institute    for Advanced Study
+                           Princeton,    N.J. 08540 USA
+
+                                          and
+
+                                      Ashoke Sen’
+
+                       Stanford Linear Accelerator       Center
+                 Stanford University,     Stanford CA. 94305 USA
+
+
+
+
+                         Submitted      to Nuclear Physics B
+
+
+
+
+* Work supported   by Department    of Energy contract  Nos. DE-AC02-76ER-02220       (IAS)
+  and DE-AC03-76SF00515     (SLAC).
+t Address after March 1, 1988: Theoretical   Physics Group, Tata Institute of Fundamental
+  Research, Homi Bhabha Road, Bombay 400005, India.
+                                         ABSTRACT
+
+    Fermionic     string perturbation         theory is known to suffer from an ambiguity
+in the form of a total derivative        in the moduli space. For a class of backgrounds
+(including    RlO, orbifolds     and theories with no U(1) factors in gauge group) we
+show that these ambiguities          for the partition    function   of heterotic    string theory
+at any genus are proportional         to massless physical tadpoles in the theory at lower
+genera and hence vanish in stable vacua. We also find that in R1’ the cosmological
+constant at a given genus is proportional            to the cosmological        constant at lower
+genera. This enables us to give an inductive              argument    for the vanishing of the
+cosmological constant in R lo to all orders in string perturbation                theory. We also
+address the ambiguity        and finiteness of n-point        functions.     Our results indicate
+that in R1’ the ambiguity          can be absorbed by a renormalization              of the string
+coupling     constant   and the string tension.          The expected sources of divergence
+in the n-point    function     in arbitrary    tachyon-free   backgrounds,      besides the usual
+infrared     divergences for d 5 4, .are shown to be proportional                   to tadpoles   of
+physical massless fields. For type II strings in arbitrary                 backgrounds,   we show
+by explicit calculation      that the ambiguity       vanishes at g = 2.
+1. Introduction
+
+
+     If two mirrors      are placed facing one another there is never one image, but an infinite
+
+set of receding images.          In this paper we show that this effect, sometimes known as the
+
+catoptric   effect, is an excellent metaphor            for the cosmological constant of heterotic            string
+
+theory.
+
+     In order to evaluate the cosmological constant or any string amplitude                         we must first
+
+make sure that it is well-defined.         Recent investigation          [1][2][3][4] has shown that fermionic
+
+string perturbation         theory suffers from a total derivative           ambiguity     in the moduli      space.
+
+More precisely, if we work with a choice of gauge slice for which the two dimensional metric
+
+is independent       of the odd coordinates        of the moduli         space, and choose a delta function
+
+support for the two dimensional           gravitinos,     then, under a change of location of the support
+
+of the gravitino     field, the measure changes by a total derivative in the moduli space[l].                  This
+
+ambiguity       was shown to have its origin in an intrinsic              ambiguity      in defining   integration
+
+over the elements of the grassmann-valued                  coordinates     of supermoduli       space [2][3] [4] [5],
+
+and has nothing       to do with any particular          way one is doing string perturbation            theory.
+
+     This is a somewhat           disturbing    state of affairs.       It implies among other things that
+
+physical conclusions (like the non-renormalization                   theorems)     are dependent    on the choice
+
+of basis for the world-sheet        gravitino    and hence are a priori           ambiguous.
+
+     Motivated       by the need to understand           how string.theory         copes with this problem, we
+
+examine in this paper the total derivative               ambiguity     in some detail. To start with we will
+
+represent moduli space as a fundamental                 domain of the mapping class group in teichmuller
+
+space, so we have to worry about contributions                 of the total derivative      at boundaries     of the
+
+fundamental       domain.      In ref. [4] it was shown that these unphysical boundaries yield mutu-
+
+ally cancelling contributions         if the gauge fixing slice satisfies so-called ‘modular            invariance
+
+constraints’.      Therefore    one criterion   we shall adopt for the ‘correct’ choice of basis for the
+
+gravitino   fields will be that it leads to a modular            invariant       slice in the sense of [4].
+
+                                                           3
+     The other boundaries one needs to worry about are the physical boundaries Ao, A; of
+
+moduli space. There we find, as we detail in this paper, that the total derivative ambiguity
+
+in the heterotic string in general background and at any genus g is proportional                 to physical
+
+massless tadpoles at lower genera. This implies that if the string quantum                     equations of
+
+motion are satisfied (i.e. all massless tadpoles vanish) order by order up to a given order
+
+g in perturbation     theory, then the partition        function    at g + 1 is independent     of choice of
+
+basis for the gravitino    and in fact is free from ambiguity.
+
+     Having shown that the partition           function       is unambiguous   we can calculate it.          For
+
+strings in RIO we give an inductive argument which shows the vanishing of the cosmological
+
+constant to all orders in perturbation        theory.
+
+     A similar analysis can be done to expose the ambiguity                 in n-point    scattering     ampli-
+
+tudes in heterotic string theory. In this case we find no reason why the expression for the
+
+ambiguity     should be vanishing.      Surprisingly        however, closer examination     of that expres-
+
+sion indicates that the ambiguity        in n-point functions for strings in R1’ can be reabsorbed
+
+into a finite renormalization       of the string tension and string coupling constantland                hence
+
+string amplitudes     can be made well defined. Another              issue we address that could render
+
+string amplitudes     ill-defined    is the question of finiteness.      In this case we show, by ghost
+
+charge and dimension counting,           that divergences in n-point        functions    at any genus g in
+
+general backgrounds       are related to tadpoles of massless physical states at lower genera.
+
+When the number of uncompactified              dimensions d is < 4 there are infrared            divergences
+
+familiar    from field theory.      Among other things this implies that n-point             amplitudes       for
+
+heterotic string theory in RIO are finite and well defined since the only possible tadpole in
+
+this theory is the dilaton tadpole which in turn may be related to the partition                       function,
+
+and hence vanishes.
+
+   1 In fact this is also true for O-point function, i.e. the cosmological constant. In that
+case however, the effect of the renormalization would not be seen since, as we will show,
+the cosmological constant is identically zero at all genera .
+
+                                                        4
+      For the type II string the analysis for the ambiguity                turns out to be technically       more
+
+involved.   We expect that the ambiguity            is still related to massless tadpoles.           We have not
+carried out a complete analysis. Instead we settle for an explicit analysis of the ambiguity
+
+at g = 2 only, and arrive at the same conclusion as that for the heterotic string.
+
+     To put the current paper in proper perspective it is perhaps worth commenting                           on its
+
+connection to previous work, specifically to ref.[2][4][6] w h ere various subtleties in string
+
+perturbation      theory were pointed out and discussed. In ref. [6] it was pointed out that
+
+with a standard choice of gauge fixing slice, string calculations                  in the type II string theory
+
+lead to physically nonsensible results. In particular              it was shown that the picture-changing
+formalism      leads to a cosmological constant at g = 2 which is ill-defined,                    and generically
+
+positive definite.     In [4] we proposed a resolution            of the problems in [6] by showing that
+
+there exist global obstructions         to the standard gauge slice that went into those calculations
+and that with a choice of slice free of these obstructions                     a physically    sensible answer is
+
+obtained    (vanishing cosmological constant).           The analysis in [4] did not shed light on the
+
+resolution of the integration          ambiguity   at arbitrary     genera. In ref. [2], where the origin of
+
+the integration      ambiguity was first pointed out, the criterion of BRST                   invariance was used
+
+to determine      a correct choice of basis for the world-sheet                gravitino.     A consistent choice
+was found, but it relies on special properties of genus two surfaces. In that prescription                     the
+
+support of the gravitino        field at the boundary       Ar of the moduli space ( where the genus
+
+two surface breaks up into two genus one surfaces Tr and T2) is taken at points zr and z2
+
+on Tr and T2. The limit za ---, pa is then taken at the end of the calculation,                     where p1 and
+
+pa denote the two nodes on 2’1 and T2. This prescription                       was used to calculate the two
+
+loop cosmological constant in the (compactified)                  heterotic,    as well as type II superstring
+
+theories, in refs.[7][4].     Wh a t our present analysis shows is that the final answer for the
+
+partition   function    at arbitrary     genus is independent of the location of the points za as long
+
+as they are chosen in a modular            invariant fashion and as long as the background satisfies
+
+the string quantum         equations order by order.          Hence the computation              in refs.[7][4] can
+
+                                                        5
+be carried out for arbitrary          choice of the points z a, yielding the same final answer.              We
+should mention,        however, that the node prescription            (i.e. the prescription    of taking the
+limit za --) p, ) remains a very convenient computational                 tool at g = 2.
+     We hasten to add that the history of this subject bids us be modest in our claims. We
+have not given completely          rigorous mathematical         proofs of finiteness and the vanishing of
+the cosmological constant.          We have carefully completed the outline of the proofs initiated
+in [8] [9] and further refined in [l] . G eneral reasoning should always be verified with explicit
+calculations,     and at genus two some of this has been done [lO][ll]               [12] [13] [4] . Among the
+most important        of our unproven assumptions is the factorization               hypothesis.    The issue
+of the relation      of the formula for the measure in the picture-changing                formalism     to the
+superMumford         form on supermoduli          space [14], and the related issue of contact terms in
+moduli space deserve further           study.
+     The organization         of this paper is as follows: In section 2 we address the question of the
+existence of a modular          invariant    slice, and prove that slices of the type we need do exist.
+In section 3 we give the details of the analysis necessary to see the connection                       between
+the heterotic string ambiguity          in arbitrary     backgrounds and physical massless tadpoles. In
+section 4 we give the argument for the vanishing of the cosmological constant in R”.                          In
+the case of arbitrary         backgrounds we identify possible operators whose vev at some genus
+would yield a nonvanishing            cosmological constant at higher genera: These include some
+candidate       F-terms.   We do not have at this stage any argument to prove that the vev of
+these operators is vanishing, although analysis in low energy effective field theory leads us
+to believe that this is so [15]. The ambiguity                in n-point functions   in flat space is studied
+in section 5. There we briefly indicate how it can be absorbed into a redefinition                     of string
+coupling     and tension.       In this section we also briefly         address the question of finiteness
+of n-point      amplitudes.      The ambiguity         for type II string theory is studied in section 6.          i
+There we restrict our attention             to g = 2 in arbitrary    backgrounds.     Section 7 contains our
+conclusions and some speculations.              Finally some technical details have been relegated to
+two appendices.
+
+                                                          6
+2.   Meromorphic           Slices
+
+
+      Global Obstructions
+
+     In this section we fill in some gaps which were left in [4]. These considerations                          are
+
+technical     and are only needed to assure that our starting               point, eq.(3.2),      is well-defined.
+The reader may therefore            wish to proceed to section three. 2
+
+     Moduli      space is complicated          and supermoduli       space is supercomplicated;          whenever
+there is a possible global obstruction            it most probably     will exist. In order to say anything
+
+definite    about the string vacuum amplitude                 we will need to address three kinds of ob-
+
+structions.    First, it is quite possible that supermoduli            space is not split, or even projected.
+Second, in order to enforce the LO - 10 projection                consistently we must consistently         choose
+a transverse coordinate           t to the compactification      divisor of M in fi where M is the moduli
+space of curves and J$ is its stable compactification.                 This is only possible if the normal
+
+bundle of R - M in fi is a trivial             line bundle 3. Third,     in the picture changing formalism
+we will need to choose points {za}.              There are global obstructions         to various requirements
+
+one might like to impose on such choices. These last obstructions                          are, of course, related
+to the first one, since a choice of the points {za}                  consistent     with    all the requirements
+will provide     a coordinatization          of the supermoduli     space in which the even and the odd
+
+coordinates      are explicitly     split.
+
+      Although      these obstructions         are very interesting,     we will argue now that,           at least
+for the heterotic      string, they are really irrelevant.          It is possible that they are important
+
+in the type II case. The first two obstructions                 can be measured by cohomology               groups
+of holomorphic       vector bundles.         This is obvious for the second obstruction             and it follows
+from [16]for the first. Since .&t is projective          [17] [ 181, by cutting     out an appropriate      divisor
+
+from fi we can make A an affine variety,                  and using the general result that for i > 0,
+
+   2 We are grateful to J.-B. Bost, P. Deligne, D. Kazhdan,                       C. McMullen      and E. Witten
+for helpful discussions on the material of this section.
+   3 It is not. We thank D. Kazhdan for pointing this out.
+
+                                                          7
+IP(X,E)       = 0 f or a holomorphic     vector bundle E over an affine variety X [19] we see that
+
+simply by removing a divisor we can eliminate the first two global obstructions.
+
+     Let us now consider the obstructions           to the choice of points {za}.     In [4] we used the
+fact that there is no holomorphic            section of the universal curve over teichmuller        space.
+
+Thus we are forced to use differentiable            sections (which certainly     exist) and we cannot
+
+take the locations of the picture changing operators to be constant if the transition                  func-
+
+tions are to be diffeomorphisms           and not supersymmetry        transformations.      However, the
+
+integration     ambiguity     puts further   constraints    on these sections.   A naive interpretation
+
+of these constraints        suggests that the location of the support of the gravitino          field must
+
+consist of continuous        sections of the universal curve over moduli space. In fact, there is
+
+no continuous      section for the universal curve over moduli space as we now explain 4. A
+
+section of the universal curve over moduli space lifts to a section of the universal curve over
+teichmuller     space. Consider a closed path in moduli space. The initial and final endpoints
+
+of a lift of this path will differ by a modular transformation.          Therefore the initial and final
+
+points of the corresponding        lift of the section of the universal curve must also differ by the
+
+action of this modular        transformation.     By considering closed paths shrinking        to orbifold
+points we see that the section of the universal curve over an orbifold point must be a fixed
+
+point of the corresponding         automorphism     of the riemann surface. In general, an orbifold
+point in moduli space corresponds to a riemann surface with a nontrivial                    automorphism
+
+group. By the above reasoning, the section of the universal curve over such points must be
+
+fixed by each element of the group. Since there are riemann surfaces with automorphism
+
+groups having no common fixed point, no section of the universal curve can exist.
+     It is worthwhile        giving a concrete example of this obstruction.           Consider a genus
+two surface with Z/22          x Z/22    symmetry     generated by 180 degree rotations         a,P which
+
+have no common fixed point.             This riemann surface ( with an appropriate          marking)    will
+
+be represented      by a point to in teichmuller           space which is fixed by the corresponding
+
+  4 We would like to thank C. McMullen              for explaining the obstruction        described below.
+
+                                                      8
+elements cr,p of the modular        group.     Consider a circle in moduli space which shrinks to
+
+the corresponding     orbifold   point.    This lifts to a set of arcs shrinking     to to.   (It might be
+helpful here to draw the picture at genus one, with semicircles shrinking                 to r = a.) The
+
+section of the universal curve over moduli space will lift to a section over teichmuller            space,
+
+and the value of the section at the initial         and final point of the arc must be related by
+the corresponding     modular transformation.        This means that the value of the section at to
+
+must be fixed by all elements of the modular                group fixing to.   In our example, no point
+
+on the surface is fixed simultaneously         by cx and /? so there is no consistent choice for the
+
+section over to.
+
+     One might suspect that since the source of the trouble is the orbifold locus in moduli
+
+space simply removing this locus (which is of codimension 2 g-2)                will remove the problem.
+This is not necessarily the case. Note that if we remove the orbifold                 point then (in the
+
+above example) one can choose a section in the neighborhood               of to. However, as we encircle
+
+the point to the section must travel through a path of finite distance (since the fixed points
+
+of cx and /3 are a finite distance apart) so that the derivatives of the section will become
+singular near to. Thus the string measure could have singular contributions                    from points
+
+like to, which would be difficult         to compute.       Hence, simply removing the orbifold      locus
+does not necessarily solve the problem.          Moreover, it is not clear that in more complicated
+
+examples (for example, with large and complicated               nonabelian automorphism        groups) the
+
+removal of the orbifold locus will allow the existence of any section at all. For these reasons
+
+we will not attempt     to choose a section, even over the moduli space with the orbifold locus
+
+removed.
+
+     Fortunately    we do not actually need a section of the universal curve to compute the
+
+vacuum amplitude,      even when using the picture changing formalism.              Although    we cannot
+
+choose a section of the universal curve we need only construct sets of 2g - 2 points which, in
+
+general, vary with the teichmuller         parameters, and get permuted among themselves under
+
+modular    transformation.       Such a choice of points is not ruled out by the considerations
+
+                                                        9
+discussed above. Even after such a set of points is chosen, one must ensure that the gauge
+
+slice obtained     this way is transverse to the gauge directions                everywhere   in the moduli
+
+space. Otherwise the string measure will suffer from divergences, either in the form of the
+
+arguments of two picture changing operators colliding, giving rise to a second order pole,
+
+or from spurious poles in the correlation          functions involving the superghost fields (see sec.3
+
+for more details).
+     While it is possible that such a set of points may be found, there is another approach
+
+for the heterotic string theory, which is in the same spirit as the resolution of the first two
+
+obstructions     proposed above. Instead of choosing za’s which are continuous                 in the teich-
+
+muller space T, we may try to choose them in a way that they are complex analytic in
+
+the teichmuller     space outside a modular         invariant     analytic subvariety   fi of complex codi-
+
+mension 2 1, and satisfy the usual requirement               that they get permuted      among themselves
+
+under modular       transformation.      The integration        over the moduli    is now restricted   to the
+
+region M - D E (7 - 5)/G,              where G is the modular           group.    As we shall show below,
+
+with such a choice of za’s the string integral               is well defined, even though the measure
+
+may have singularities      near D. Furthermore,            we need not satisfy the criteria of the slice
+being transverse to the gauge directions everywhere in the moduli space, since, as we shall
+show, the string integral is well defined even though the measure blows up at the points
+
+where the transversality      condition        breaks down. In other words, we may include in D the
+
+codimension       2 1 subspace of the moduli space where the {za} are well defined, but the
+
+transversality    condition breaks down. Finally, such a choice of slice also in principle allows
+
+us to construct      global sections by removing the orbifold            points from the moduli space in
+
+the manner discussed above, again including                 them in D. We shall call such gauge slices
+
+meromorphic       slices. They give a manifest splitting              of supermoduli    space over M - D.
+Since, as we have seen, the removal of appropriate                divisors from M makes the supermoduli
+
+space split, one would expect such meromorphic                  slices to exist in general, but we shall give
+
+a more concrete construction          later.
+
+                                                       10
+        Thus, from various considerations       we see that in order to define the integration                over
+moduli,     we need first to remove an appropriate            divisor D from fi to eliminate                global
+obstructions     and then to define the amplitude         as an integral on the complement                of D. In
+the remaining     sections we justify     this procedure for the compactification              divisor.   We now
+explain why it makes sense for other divisors.
+        The heterotic   string   measure can develop singularities             along subvarieties,        but the
+(unphysical)     singularities   along divisors other than the compactification                divisor can only
+arise from the superconformal         ghost system. Thus they will be purely meromorphic.                     5 We
+can define the integral of a measure with only meromorphic                singularities        along an analytic
+divisor D1 as follows. First, we need to choose a transverse coordinate                   tl     to DI, but this
+cannot be done globally along D1 if the normal bundle N is not trivial.                        By cutting out a
+divisor 02 c D1 of complex codimension one in D1 we can trivialize                     N + D - D1. Once
+we do that we can choose a coordinate t globally on D - D1 and use it to cut out a round
+hypertube      of radius ~1 around D - D1. By “round” we mean that the cross section of
+the tube, which defines a contour in the ti-plane,              is a circle.    Using a similar procedure
+we can cut out a hypertube         of radius ~2 around 02 - D3 in D1. We can continue in this
+way cutting      out hypertubes     of radius Q around divisors D; of complex codimension                      i in
+M where i = l,...       n. The measure is nonsingular         on the complement           of the hypertubes,
+by assumption,       and since the terms which become singular are purely meromorphic,                         the
+phase integral about the round boundary           gives zero. Thus we can unambiguously                   take the
+limit as the radius of the hypertube         shrinks to zero.
+        As an example, suppose m are the coordinates              for D and t is transverse, and near
+t=o
+
+                        P = $f0(m,fW,t)        + +(m,m,t,t)          + f2(m,fW,f)
+
+where the fi are real analytic and nonsingular            in t. Then
+
+
+
+
+      5 See sec.3 for more details.
+
+                                                     11
+is well-defined.     More generally we must specifiy the order of integration                      so that we first
+integrate    over the variable transverse to the hypertube                 of the largest codimension.          Thus
+
+we define:
+                          j.4 -     lim . . . lim         d2tl - - -                      d2tn P                (2.1)
+                      J            e1+o      ‘%-‘O / M-D1            / M-D1-,,.-D,
+Experience with one-loop amplitudes                  indicates that this is the correct procedure.             In the
+one-loop case one must define the integral around the point q = 0, e.g. for the 0( 16) x 0( 16)
+
+string. The correct procedure is first to integrate in the 71 direction and second to integrate
+
+in the 72 direction.         Of course, on compactification           divisors the singularities       need not be
+purely -meromorphic          and require much more analysis.
+     There is a possible difficulty            with (2.1) . Although       we can obtain in this way a finite
+
+well-defined     answer, it might not be the correct answer, since we might have missed 6-
+function    singularities         at the divisor D. 6We will argue in section three that this is not the
+
+case for the heterotic string measure.
+     Let us now introduce               another    important     concept, namely the topological             class of
+a. given gauge slice.             Two gauge slices will be called topologically              equivalent     if we can
+continuously       deform one slice to another maintaining             modular invariance.         To see how there
+can exist gauge slices which cannot be deformed to each other, let us consider two cases, one
+where a particular        point za travels around a non-contractible                 loop on the riemann surface
+
+as we travel along a closed loop in the space fi -D,                 the other where the point travels along
+a contractible      loop on the riemann surface as we travel along a closed loop in fi - D. It is
+then clear that we cannot deform one configuration                     to the other.       (The situation     is more
+
+complicated      since a particular         point need not always define a closed loop on the riemann
+surface as we travel along a closed loop in the moduli space, instead the set of points {zcr}
+defines a closed loop in the configuration                 space of the unordered          set of n-points    on the
+riemann surface. But the basic outcome is the same). In our analysis in sec.3 we study
+the change in the partition            function as well as the correlation           functions under infinitesimal
+
+   ’ This same point has been stressed, albeit differently,                   by D. Kazhdan and N. Seiberg.
+
+                                                            12
+changes in the locations of za and show that the resulting change either vanishes or may
+be absorbed in a redefinition           of the coupling constants.        This, however, still leaves open
+
+the possibility    that one may obtain a different result by going to a gauge slice that cannot
+be obtained from the ones we are working with through continuous deformations.
+
+       This remark makes it essential that we describe what characterizes the class of gauge
+
+slices that we are working with in this paper, and we shall state them now.
+
+       a)Consider a genus g surface with n punctures.             Thus there are altogether       2g - 2 + n
+supermoduli       on the surface [20][21].         Up on factorization        into a surface Si of genus gr
+
+with nr + 1 punctures,             and a surface of genus g2 with        n2   + 1 punctures   (g = gi + gs),
+
+(n = nl+ns)        2gl-1+     nl    of the points must lie on Si, and 282 - 1 + n2 of the points lie on
+S2. Furthermore,       the configuration        of the 2gi - 1 + ni points that lie on Si should be the
+
+same as the prescription           that would be taken for the distribution         of the points on a genus
+gi surface with ni + 1 punctures,               if we had started with such an amplitude         in the first
+
+place. Thus this rule relates the choice of gauge slice on a higher genus surface to those
+on lower genus surfaces. This prescription              also tells us that the location of the points on
+
+the surface Si is completely           independent     of the moduli of the punctured         surface Sz and
+vice   uersa   after degeneration.       (Note that the counting is slightly different if Sr(or ,572)is a
+sphere. In this case nl - 1 of the points lie on Sr, the rest lie on S2 upon degeneration).
+
+       b) The choice of gauge slice should be continuously                deformable to another slice sat-
+
+isfying the property        that at the boundary        discussed in (a), of the 2gi - ni + 1 points on
+
+Si, n; + 1 points coincide with the ni + 1 punctures, and the remaining                   2gi - 2 points are
+independent       of the location of the punctures and coincide with the choice of points on a
+
+genus gi surface without           punctures.    As we shall see later, this criteria is needed to recover
+the amplitude       with vertex operators          in the zero picture from that involving        the vertex
+
+operators in the -1 picture.
+
+
+
+
+                                                         13
+              Construction    of Meromorphic      Slices
+
+              Let us now indicate how we can construct             an appropriate         meromorphic       gauge slice,
+
+    at least for the case n = 0 ( for n > 0 we can take the extra points at the location of
+
+.   the punctures        ). Let E +      .6t be the vector bundle of abelian differentials              on the curve
+
+    corresponding        to a point in fi.     E is a holomorphic            vector bundle.      (More precisely, let
+
+    n- : c +       .6t be the universal curve.       If K is the relative cotangent             bundle then ?r,K is
+
+    a locally free sheaf of constant rank and is the sheaf of sections of a holomorphic                          vector
+
+    bundle E -+ a.           7, Consider now a meromorphic           section of E of the form,
+
+
+                                                    $2= C ?Ji(T)Wi                                                 (2.2)
+
+    where wi is a basis of abelian differentials           for the curve given by r E a. Thus the vi(r) in
+
+    (2.2) are meromorphic.
+              The existence of a meromorphic       section follows from the basic fact that we are working
+    with algebraically         defined objects:    A and c are projective           varieties and (therefore)        the
+
+    bundle E is algebraic, that is, its transition               functions     are rational    functions.     (Rational
+
+    functions      are ratios of polynomials       in some projective          space).     These facts are far from
+
+    trivial     and are the result of the work of P. Deligne, F. Knudsen, D. Mumford                        and others.
+
+    (See [ 181 and references therein.)        From the very definition of an algebraic vector bundle [22]
+
+    it is clear that there are many meromorphic              sections. (To avoid various complications              one
+
+    may wish to remove the orbifold locus, this is an algebraic operation so these considerations
+
+    apply to moduli space with the orbifold points deleted.)
+
+              A slightly more concrete variant of this argument can be given which uses teichmuller
+
+    theory and some elementary            theorems of algebraic geometry.                For convenience we restrict
+
+    ourselves here to a finite covering of M on which there are no orbifold singularities.                        Using
+
+        7 On the divisor Ao the abelian differentials will develop poles. This complication is
+    irrelevant to our computation since the boundary integrals on Ao can be shown to vanish
+    on general grounds. See below.
+
+                                                            14
+teichmuller   theory one can show that there is a positive line bundle L --) a [23]. A version
+
+of the Kodaira embedding theorem states that for n sufficiently                                    large E @ LB” will be the
+
+pullback of a universal bundle over a Grassmannian                           [24]and will hence have meromorphic
+
+sections. Thus E has meromorphic                  sections.
+
+     The divisor of the abelian differential                  s2 defines a set of 2g - 2 points on the corre-
+
+sponding curve. We may now choose our 2g - 2 points {za} to be the support of diva.                                                    *In
+
+order to do this we will cut out a divisor D c R defined by the zeroes and poles of h2 and
+
+by the curves for which two points in divfl coincide. As we have argued before ( see also
+
+sec. 3) there is no contribution            to the heterotic string measure from singularities                                  on D.
+
+     We may now study the behavior of divR on the compactification                                                divisor in fi - Ae.
+
+Using the standard     plumbing            parametrization          (ml,     m2,       pl , pp, t) of the boundary               we cut
+
+out discs Ur, U2 centered at pl ,pz from surfaces Si, S’s described by moduli                                             ml,   m2.   For
+
+generic sections Sz we know that
+
+                                  91
+                              -
+                  f-q.4 + z             uiwi + O(t)                2 E Sl    -       {al     1211 <       Itp2}
+                              i=l
+                                  81 +ga                                                                                              P-3)
+                  W)    --)         c
+                                           UiWi   +   O(t)          2 E s2       -    (z21    14      <    lt11’2}
+                              i=gl +i
+
+so as t + 0, 2gr - 2 points become the divisor of an abelian differential                                            on Sr and 292 - 2
+
+points become the divisor of an abelian differential                         on S2. The remaining                        two points of
+
+the divisor of R must approach the node.
+
+     We can now argue that we can choose our meromorphic                                     section fl so that the criterion
+
+(a) on the points {za} is satisfied. Once again, the key fact we use is that .6t is algebraic.
+
+The criterion    (a) may be stated in local coordinates                              (defined by (2.2) and (2.3)) as the
+
+   * Since divfl is insensitive to the overall multiplicative factor in R, we can also use a
+section of the direct product bundle of E and any other line bundle over the moduli space
+to construct a modular invariant set of points.
+
+                                                              15
+requirement      that at t = 0, vi, i = 1,. . . grarefunctionsonlyofmr,whilevi,i=gr+l,...g
+
+are functions     only of ma. Put differently,            if we have chosen
+
+
+
+
+(where the subscript indicates the genus) then identifying
+
+
+                                     q&o        = E,, 63 E,, --$ c,, x c,,
+
+
+we require R,It=o = n,, @ R,,.               We can construct such sections by induction.          Suppose Ri
+
+exists for i = 1 ,...g-1.       Thisd e t ermines n, on Ui>eAi,          and R, can be consistently defined
+
+on this set by the induction         hypothesis.          Recall that U i>eAi     is an algebraic subvariety of
+
+J$, and .6t is projective.      Recall also that a meromorphic            function on a projective variety is
+
+rational,   and hence extends to the whole projective space [25]. A simple extension of this
+
+fact shows that R can be expressed in terms of rational functions and hence extends to all
+
+of A. This concludes the inductive step.
+
+
+
+3.    The   ambiguity         in heterotic       string     theory
+
+      We start our discussion for the heterotic                  string theory.    Our analysis exposing the
+
+ambiguity     will be valid for a general background              ( not-necessarily supersymmetric)     as long
+
+as the resulting string theory on that background does not have any tachyonic states in its
+
+physical spectrum.          We shall show that the ambiguity             in a given genus is proportional    to
+
+tadpoles of physical massless fields at lower genera. Hence if all such tadpoles vanish order
+
+by order in string perturbation              theory, which is needed in order for the vacuum to be an
+
+extremum        (order by order) of the full quantum effective action, then the final answer for
+
+the partition     function    is free from any ambiguity.
+
+      Expression for the Ambiguity
+
+                                                            16
+     Let us choose a basis for the two dimensional gravitino                              field of the form,
+
+                                                        2g-2
+                                           &(z)     =   c       <“d2)(z        -   Za)                                     (3-l)
+                                                        a=1
+
+
+where c” (a=      1,...,2g-2)         are the odd supermoduli.                     In this case the partition          function
+becomes, after integration         over c”,
+
+                                                               2g-2                                6g-6
+
+                                          DIXBC]e-So            n     (Y(za)       + aif(za)Di)     n       (qj,b)         (3.2)
+                       i=l                                      a=1                                 j=l
+
+
+where -B stands for the fermionic                 ghosts b, 6 and the bosonic ghost ,f?, C stands for the
+
+fermionic ghosts c, E and the bosonic ghost 7, and X stands for the set of all matter fields.
+
+m; denote the moduli,           Se the action in a background                      where the gravitino        field has been
+set to zero, and q, .$ are the bosonized ghost fields defined through the relation,
+
+
+                                              /? = ate+,              7 = qe++                                             (3.3)
+
+ai denotes & , (so we have ait                      G ac(za)s),                Di denotes &               , tlkp, r~kz denote
+
+the beltrami   differentials,      and,
+
+
+                                     h,     b) = / d2z(qk;b,,              + qk;bi;z).                                      (34
+
+Finally,
+                               Y = : e+TF :E {QB, E}
+
+                                     = cat + e”T$              - i(LJqe’+b + t3(qe2’#‘b))                                   P-5)
+
+
+where QB is the BRST charge of the system. TF denotes the fermionic component of the
+
+total stress tensor, T$          denotes the fer mionic component                        of the stress tensor associated
+with the matter     field X. In this section we will work in the irreducible                               representation          of
+
+the superconformal           ghosts, i.e., we ignore the insertion                   of the factor of ((20) needed to
+
+absorb the t zero mode.            This is consistent as long as none of the operators                               involved in
+
+                                                               17
+    the manipulation          contains a t zero mode (i.e. E should always appear in the combination
+
+    at).
+           For convenience we shall choose complex coordinates in the moduli space denoted by
+
+    m,, mr, and choose the 7;s in such a way that qrPr = r]rz” = 0. Throwing                             away all terms
+*
+    which vanish by 6, E ghost charge conservation, we can restrict the sum on i in ail(za)Di
+
+    to a sum over holomorphic            indices to get
+
+                                                               2g-2                               39-3
+
+       W   -   J         3fj3(dm,dm~)     /    D [ XBC]e-So        n     (Y(za) + ate(Za           n     (vJ,b)(qJ,E)
+                   M-D   a=1                                       a=1                             3=1
+
+                                                                                                                     (3.6)
+
+    Note that we have taken the integration               region over mi to be M - D, keeping in mind
+
+    the possibility       of choosing the za’s in such a way that they are well-defined                        and vary
+
+-   holomorphically         with mi outside a complex analytic subvariety D of the moduli space M
+
+    with complex codimension             2 1. The meaning of the integration               over M - D was discussed
+
+    in the previous section.
+
+           The choice of slice which makes the za’s holomorphic                    function     of mi’s in M - D also
+
+    has an added advantage.             For certain. configuration         of the points {Za} the gravitino             slice
+
+    can fail to be transverse to the gauge directions.                    As a result, the measure will develop
+
+    singularities    near these points. This is manifested as either two of the 2,‘s approaching each
+
+    other, giving rise to a second order pole from the operator product of two picture changing
+
+    operators, or as a spurious pole coming from the superconformal                        ghost correlator    in (3.6) [l]
+
+    Q. However, since all the singularities          come from the superconformal               ghost system or from
+
+    the fermionic        component      of the stress tensor, they must be purely meromorphic                    in {Za}.
+
+    This, in turn, means that these singularities              are meromorphic         in m,,    and the subspace of
+
+    M containing         these singularities     is embedded complex analytically               in M. As before, we             =
+
+    define integration         over mi near these singular regions by removing a hypertube                       of small
+
+       Q These spurious poles occur at the zeroes of ns[6](Ca                      z’, - 2z), where 6 denotes the
+    spin structure.
+
+                                                              18
+transverse dimension around these regions, and take the radius of the tube to zero at the
+end of the calculation.          As we argued before, this gives a finite well-defined                         answer.
+
+     We shall now study the change in W under an infinitesimal                              shift in one of the points
+
+(say ~1) by Azr.            Recall that the resulting change in W is a total derivative.                          To see this
+
+one writes Y (zr + Azr) - Y (~1) = {Q, ((~1 + Az~) - ((21))                           and deforms away the BRST
+contour,     leaving behind a sum of residues at various poles. For example, the residues at
+(vk, b) are (qk, T) which are required to express the answer as a total derivative                                       in the
+moduli.      The net result is:
+                                                       39-3
+                                        AW-
+                                                  /n
+                                                               (dm,dmc)a3 N3                                              (3.7)
+                                                        I=1
+
+where,
+                                                       29-2                                 39-3
+   NJ =
+             J
+                 I   DIXBC]e-Sod~(zl)AzlD,              n
+                                                       a=2
+                                                              (Y(za)   + asC(za)Ds)          n
+                                                                                            a’=1
+                                                                                                    (qrt,b)(Vf,6)         (3.8)
+
+For g = 2 this simplifies to
+
+
+                     N3 =
+                            J  D[XBC]e-SoaE(zl)AzlY(z2)(-1)3+1
+                                                                                  S#f
+                                                                                  fi(q,,         b) fi(qr,b)
+                                                                                                    r=l
+                                                                                                                          (3.9)
+     We should make four remarks regarding                      (3.7)-(3.9).
+     l.)In       general, under a modular         transformation         the set of points {za} are permuted
+among themselves.             Hence if we shift only one of the points, the resulting                           set of points
+may not give a modular invariant slice,.which will be reflected in the fact that NJ’ defined
+in (3.8) will not be a globally           defined vector density in the moduli                        space. If {za} and
+{za + Aza}           denote two modular       invariant       sets of points, then AW may be expressed as
+(3.7) with Nj given by the sum of terms of the form (3.8). Following a procedure similar
+to that in ref.[4] one can show that Nj defined this way is a globally defined vector density
+in the moduli space, and hence AW receives contribution                          only from the boundary                  of the
+moduli space (and not from the boundary                       of the fundamenal            domain).        Each individual
+
+term in Nj may then be analyzed by the procedure given below.
+
+                                                              19
+     2.)One way to understand            the origin of (3.7)[2][4],         is to remember        that a change
+
+in the location         of the support    of the gravitino         from    x   =    x2-”      ~“6(~)(z - sa) to
+x’ = c”,“-”     @2)(z      - z;) can be compensated by a supersymmetry                     transformation     with
+
+an appropriate      parameter      e. However supersymmetry               also shifts the metric by an even
+
+nilpotent     amount.     ( Recall that under supersymmetry            6d = (xe)@. This in turn amounts
+
+to a shift in the moduli given by 6mi = (vi, xc), where vi are the beltrami                        differentials).
+
+However the string amplitude          A = s ni dmi Ha dgap, just like any integral over even and
+
+odd grassmann variables, is not invariant            under mi --) mi + 6mi with 6m’ even nilpotent,
+
+but in- fact changes by a total derivative          in moduli.       It is not difficult    to show [2]that the
+
+total derivative    computed this way exactly reproduces (3.7)with                   N3 as given in (3.9).
+
+     3.)In the above equations we have ignored terms which vanish by ghost charge conser-
+
+vation.     This removes all terms of the form aJNJ as well as terms involving &za from NJ.
+
+This is important        to our analysis since we have removed a divisor D from M ( see discus-
+
+sion in section 2), and must worry about boundary                    terms from D. (We are now defining
+
+D to include the regions where the gravitino                  slice fails to be transverse).       Although     the
+
+divisor, being of real codimension two, is of measure zero, the string measure can develop
+
+singularities    there. If t denotes the complex coordinate               transverse to D (i.e.      t = 0 at D)
+
+the relevant boundary terms will come from terms of the form 6N’.                          In order for it to give
+
+a non-vanishing     contribution     (e.g. one which does not vanish by integration               over the phase
+
+of t), an expansion in t, C of Nt near t = 0 must contain inverse powers of F. However, as
+
+we have remarked before, all singularities               of Nt near t = 0 are purely meromorphic               and
+
+hence we never get such singularities           in Nt.
+
+     4.) We can combine remarks (2) and (3) to argue that the definition                          (2.1) is a good     -i
+
+one, and we have not missed J-function               singularities     on D.       Let us change gauge slice,
+
+za + Za + AZ, so that p + A/.L = fi is smooth at D. The measure jZ will be singular at
+
+some other divisor D’.         Alternatively,    we could use F in a region Ur near D and p in a
+
+                                                         20
+    complementary      region U2, including       a boundary     correction   on the overlap.       loThe change
+
+    Ap is given by (3.7) and, by the above arguments, never develops b-function                      singularities
+
+    at D or D’. If the correct measure were p + 6 [D] and not ~1,then, since Ap cannot develop
+
+    a b-function    singularity    the string measure would be singular at D for every choice of
+*
+    gauge. This is not the case. Alternatively,           the boundary        corrections   on Ur n U2 vanish
+
+    because nothing     can contribute    to the phase integral.          From these remarks we conclude
+
+    that we have not overlooked b-function           singularities    in the interior   of moduli space. (The
+
+    reader is encouraged to investigate this point more thoroughly.)
+
+         Because of remarks (3) and (4) we will henceforth ignore the divisor D and concentrate
+
+    on the compactification       divisor of M.
+
+         The Ambiguity      and Physical Tadpoles
+
+         We now consider the boundary integral of (3.8) . First consider the surface term from
+    the boundary     where S degenerates into two surfaces of genus gr and g2 with punctures at
+
+    pl and pa respectively,       connected by a long cylinder C. Then the original 6g - 6 moduli
+
+    reduce to 6gr - 6 (6g2 - 6) moduli on Sr (So) (1e t us denote them by mi(&)),                    the location
+    of the punctures pl and ~2, and the plumbing fixture variables t, E. (In It 1-l is the length of
+
+    the cylinder C). We shall choose the points za according to the criteria of section two, i.e.
+
+    in such a way that near any boundary where the genus g surface breaks up into two surfaces
+
+    Sr and S2 of genus gr and g2 with punctures at p1 and pp respectively,                  (2gr-    1) points lie
+
+    on the surface Sr , and the other (2g2 - 1) p oints lie on Sp. This is a natural                 choice, since
+    2gi - 1 is the number of supermoduli          of a genus g; surface with one puncture.          If gr (92) = 1,
+
+    then due to the translational      invariance on the torus the location of the puncture pl(p2) is
+
+    not a modulus.     Instead the teichmuller       parameter       rr (72) of the torus serves as a complex
+
+      lo A good analogy to keep in mind is the magnetic monopole. One can define gauge
+    fields on the northern and southern hemisphere, which differ by a total derivative on the
+    overlap. This approach to handling the string measure has recently been advocated in [3]
+
+
+                                                          21
+modulus near the boundary. Let us, for definiteness, assume that 21,. . . , zzgl -r lie on Sr
+              . .
+in the t + 0 hmlt, and zqg,, . . . , zzg-2 lie on S2. Also, for convenience, denote the latter set
+
+by & ,... ,&2g2--1. The possible non-vanishing                                    contributions     at the boundary   come from
+
+Nt.       The boundary            integral will be infinite                   if, in an expansion in t, c as t + 0, Nt has a
+
+term of order t’-‘(tf)-P,                          p > 0. If Nt has such a term with p = 0 the boundary                 integral
+
+can be finite and nonzero.
+
+          Using the factorization                          hypothesis [26] we can analyze the behaviour of the correlator
+
+near the boundary t = 0 by inserting a complete set of states at the two ends of the cylinder
+
+C. Noting that (qt,6) - %
+                        t o where $0 is the $ zero mode on the cylinder C, we may write
+
+the contribution               in the t --) 0 limit as,
+
+                                                              291-l
+Nt    -
+           c  th”v-l(aC(~~)Az~                                  n     (Y(za) + as[(za)D,      + apl [(~a)Dp~)
+           @,W                                                 a=2
+                                  a1         -3
+
+           (11 ~1 ,b)(wl,~)            IIT         h,b)(~~,~)@(m)>s~
+                                       3=1
+                                                  202-l                                                                   (3.10)
+           (‘tI’~I’)~(Qt(P2)                         ]II     (Y(&a) + atE(g             + ap2 E(Sa)Dp2)
+                                                    a=1
+                                  392        -3
+
+           (7 ~2,%72,5)                n           (oj,b)(rl;,~))s,
+                                       j=l
+
+
+
+
+(h&e)            = (h&r)                   are the conformal               dimensions of @, \k. In the case of g = 2 this          -
+
+simplifies to
+
+
+                                                          (QtI~ol~)c(~+(p2)Y(~2)(r12,        b)(rlz, b))Tz                (3.11)
+
+
+
+where pl ,p2 are the nodes at which C attaches to the tori TI, T2.
+
+          In writing          (3.10) we have assumed that in the limit t --) 0 the points ~1,. . . , qgl -1
+
+that lie on the surface Sr depend only on the moduli associated with the surface Si, and
+
+                                                                             22
+the points &I, . . . , &zg2- 1 that lie on S2 depend only on the moduli of S2. This choice exists
+
+and is natural,   although it might not be necessary.‘l
+
+       We shall now show that the relevant amplitude               on S2 is proportional   to tadpoles of
+
+physical massless fields in the theory.          In order to do that we must first classify all the
+
+operators   @t that can appear in (3.10). This is easily done by introducing               the following
+
+currents:
+                                                 JC = : cb :
+
+                                                 J4 =&j
+
+                                                 J,,=:&                                            (3.12)
+
+                                                 JC = : 8 :
+
+
+
+
+Note that each term in Y is neutral under J: + J,” and carries one unit of Jf + J$ charge.
+
+(Here Jo is the charge associated with the current J.) On the other hand, in order to get
+
+a non-vanishing    contribution   to this correlation         function   on a genus g2 surface we must
+
+have (ignoring the [ zero mode)
+
+
+
+
+                                       J;@Ot)      = -      (zg2 - 3)
+
+                                       J”(tot)     =zg2     - 2                                    (3.13)
+                                         4
+                                       J!ttot)     =
+                                         C             - (3g2 - 3)
+
+
+
+
+  l1   For example, in the genus two case we have also carried out the analysis without              this
+assumption,   see for example the type II analysis in section 6.
+
+                                                       23
+    Combining    these results together, we see that we must have,
+
+                                                 J,“(Qf+) =m
+
+                                                 J$(KP+) = - m
+
+*                                                Jt(Q+)    =l - m                                      (3.14)
+
+                                                 JF”(%+) = + 1
+
+
+
+    for some integer m. From this we can derive the inequality               (noting that t can appear in
+    9t only through   derivatives of 0
+
+                               hw 1 im(m-2)                           for m 2 1
+
+                               hq, 2 $(m2 -4m+2)                     for m 5 -1
+                                                                                                       (3.15)
+                               hq 2 1                                for m = 0
+
+
+
+    In order to get a nonvanishing       contribution          from Nt we need (hw, &,)    5 (0,O).    Thus,
+    m = 1,2 are the only possibilities.     Since matter fields have positive conformal dimension,
+    we have the following possible operators
+
+                                            U] =Ec&x3~e-2~U
+
+                                            *f     =t%e-+V                                             (3.16)
+
+
+
+    where V is of dimension     (h, h + $), 0 5 h 5 i, and U is a dimension               (0,l) operator   in
+    the theory, constructed   out of the matter           fields.   For g = 2, only the operator      KP! can
+
+    contribute   since the conjugate    a2 of Xl?! cannot have a nonzero vev on Tl by &charge
+    conservation.   Notice that V ‘s with h < f lead to divergent boundary            integrals.   However,
+    as will be shown below, in order to have a non-vanishing            matrix element on S2 the operator
+    e-+V   (together with a factor of eik’X if h # i) must correspond to vertex operator of a
+
+    physical state in the -1 picture.     For h < i, this corresponds to a physical tachyon. Recall
+
+                                                          24
+that we are dealing with theories with no tachyons in their physical spectrum.                       Hence the
+
+only operators of the form Xl?! that exist in a tachyon-free                   theory are those with h = $.
+
+These lead to finite boundary       contributions.     From now on the operator               V will denote an
+
+operator of dimension (i, 1) from the matter sector.
+
+      We begin by examining the relevant matrix element involving the operator \Ei. Note
+
+that this is not associated with the vertex operator for a massless physical field. We will
+
+now argue that in a wide class of backgrounds this matrix                      element vanishes. By Lorentz
+
+invariance, the operator       U must be constructed       out of the internal fields associated with
+
+the compact dimensions.        A trivial but important      consequence of this is that no such term
+
+exists in RIO. Also by gauge invariance such a term cannot exist in any theory in arbitrary
+
+background        without a U(1) f ac t or in the gauge group. Furthermore,               even for an arbitrary
+
+four dimensional compactification        with a U(1) f ac t or, the relevant matrix element in an odd
+
+spin structure      u vanishes due to the free fermion zero modes, since the picture changing
+
+operators cannot be used to soak up the free fermion zero modes in a Lorentz invariant
+
+fashion[27].      Th us we are left with the even spin structure             sector. l2
+
+      Let us define (U(z)):       as the expectation      value of U(z) in the matter             sector for an
+
+even spin structure       Y. We will be able to show that (U(z)):                 vanishes for z # za on any
+
+riemann surface in a certain class of theories.           Since the point p2 is always a nonzero (at
+
+least 0 (t’/‘))     d’1st ante away from za, possible contact terms at z = za can be ignored.
+
+      Let hz and fi be the period matrices associated with two points t and t^ in the teich-
+
+muller space, related by a modular transformation.                   Then,
+
+
+                         A=(Ah2+8)(cn+~)-~                      zi           E Sp(2g, 2).                 (3.17)
+                                                            (           >
+
+  l2 Throughout this paper, spin structure refers to the boundary conditions on the free
+right moving fermions associated with the four flat dimensions, or equivalently, the bound-
+ary condition on the fermionic component of the super-stress tensor.
+
+                                                     25
+We restrict    ourselves to those modular                transformations                 which keep the spin structure          v
+fixed.   Choose a global diffeomorphism                   D on the riemann                     surface associated with this
+modular transformation,       and let 2 = Dz. Let us also define,
+
+                                                                          wx
+                                          wm,                   =           (1);                                          (3.18)
+
+where I is the identity      operator.     Since U(z) is a dimension                            (0,l)   conformal    operator   it
+will have no singularities     at any point on the riemann surface except for possible contact
+terms arising from contractions          with Y (sa). Thus, for z # sa we may expand ((U(z)))                                   v
+
+
+
+                                 ((U(z)))vdzlt = eai(t,i)wi(z,t)                                                          (3.19)
+                                                                 i=l
+
+where ai are some coefficients to be determined.                                  We also have,
+
+                                 ((U(i)))ydZlf             = 2               ai(i,Z)wi(i,fl                                (3.20)
+                                                                 i=l
+
+Now, modular      invariance gives,
+
+
+                                   (w4))vd~lt = (wwplf                                                                    (3.21)
+
+On the other hand we know that,
+
+                                   wi(&,f)         = wj(z, t)(Cfl                   + D)3;.’                              (3.22)
+
+Combining      (3.21) and (3.22) we see that,
+
+                                    Uj(t,f)         = .i(f,Z)(CO                   + D)i;’                                (3.23)
+
+Consider now a PT transformation                   on the world sheet.                        This reverses the sense of all
+homology      cycles, so (i g) = ( -o1-y).                ( The transformation                    can be understood       as the
+square of the transformation       which takes R -+ -l/n.)                              This transformation         leaves R and
+the spin structure    u fixed. From (3.23) we get,
+
+                                              Uj(t,iT)      =       -Olj(i?,t^,                                            (3.24)
+
+                                                                26
+If we now consider theories where aj(t, q depends on t f only through                               the period ma-
+
+trix, (for example as in the case of four dimensional string theories constructed                            from free
+
+fermions [28]) th en, since fi = 0, eq.(3.24) may be written                  as aj(R, di) = -aj(n,         fi). Hence
+aj(sZ,fi)   = 0 and SO ((U(Z)))~        must vanish. This, in turn, shows the vanishing of (U(z)):.
+
+      In fact, the above analysis is strong enough to show the vanishing of (U(z)):                           for g = 1
+and 2 without      any assumption on the dependence of the aj on the teichmuller                           parameters.
+
+For g = 1, the period matrix            itself is the teichmuller          parameter        7, hence ai can always
+
+be taken to be a function         of the period matrix.               On a genus two surface, the modular
+
+transformation        (c E) = (:I-;)        corresponds          to the hyperelliptic        involution,    which not
+only leaves the period matrix, but the whole teichmuller                    space fixed. In other words, t^ = t.
+
+Using (3.24) we immediately          conclude that aj (t, ?‘) = 0.
+
+      For orbifolds     and string models within             the fermionic        construction     the vanishing of
+
+wJ>u is easy to see explicitly         at arbitrary     genus. Consider for instance w           in orbifolds.
+                                                                                               Y
+Let us take U(S) = X’X’ where A’ denotes a particular                       left moving gauge fermion and X’
+its complex conjugate.       Then,
+
+
+                                   mJ- C,,pwi&ln8$1(O)&                                                          (3.25)
+                                   mJ       ca,pI,“,p
+where (cK,~) contains information           about the boundary             condition    on all the fields along all
+
+cycles except for the boundary conditions on the free right moving fermions associated with
+the flat directions     (this information      is -contained in the spin structure                v). This includes
+
+information      about the twist structure,           as well as the spin structure              on the left moving
+gauge fermions.       I,” ,p denotes the contribution            to the partition    function from a sector with
+boundary      conditions   given by u and (cy, ,B). Finally             (al, p)     denotes the boundary         condi-
+tions on the particular      left moving fermion A’ used in constructing                    the U(1) current U(Z).
+
+Modular       invariance under the transformation                 PT above requires IE,P = Ifl,,-p.               How-
+
+ever ai In 29[$1(O) is odd under (CY,/3) + (--cy, -p).                 Therefore the sum receives cancelling
+
+contributions     from pairs (a,@ and (-a,            -p)        and hence (U),      = 0.
+
+                                                            27
+     We will restrict ourselves to backgrounds for which Qi has zero vev henceforth.
+
+     We now consider Si.      The first observation to make is that e-4V              is the vertex opera-
+
+tor of a physical state of the theory in the -1 picture [8] .In order to prove this first note
+
+that V has dimension      (f, 1) and is made of matter fields. Since matter fields have h 2 0
+( actually h = 0 corresponds to a purely antiholomorphic               operator which commutes with
+
+all the L,‘s and Gn’s) any descendent e.g. [L-l,          P] would have conformal          dimension > 1.
+
+(A similar analysis may be done for the left-handed              conformal algebra).     Thus V must be
+
+a highest weight vector of the conformal algebra. Similarly, V cannot be a superconformal
+
+descendent, again since the only superconformal               descendent with holomorphic       dimension
+
+equal to l/2 is of the form [G-r/2,      F], but P has h = 0 and is therefore purely antiholo-
+
+morphic, commuting      with all the Ln’s and Gn’s, hence [G-r/z,           ?] = 0. Thus the only way
+
+V can avoid being a physical vertex operator             is if e-‘#‘V is odd under the 22 symmetry
+
+that is being used to to make the final GSO projection                (from now on we shall conform
+
+to the standard    terminology   of refering to this symmetry           as G-parity     [29]. However, all
+
+the other terms in the correlator       are even under this 22 symmetry,          hence if e-4V      is odd
+under this symmetry,     the corresponding       correlator     on S2 will vanish. This shows that in
+
+order to get a non-vanishing     contribution     to (3.10), e -4V     must be the vertex operator of
+a physical state in the -1 picture, and hence the relevant correlator                 on S2 is the tadpole
+
+of a physical massless field.    Thus the ambiguity           is proportional   to lower genus physical
+
+tadpoles.
+
+     Usually one uses vertex operators          in the zero picture to calculate tadpoles, so it is
+worthwhile   to see how we can relate the above physical tadpole in the (-1)                picture to that
+
+in the zero picture.    Some of the techniques we use will be needed in section four.                   We
+
+will show that the amplitudes       computed      in different     pictures are in fact not equal, and
+
+the difference is itself proportional    to lower genus tadpoles, of the type identified in (3.16).
+
+We shall do this in three steps. The points &a on S2 obtained after degeneration                     of the
+
+original surface might depend on the location of the puncture ~2. By the restriction                  b) on
+
+                                                    28
+the slice given in sec. 2, we know that this configuration                                       may be continuously            deformed to
+
+one where 292 - 2 of the points are independent of ~2, and coincide with the set of points
+
+describing the choice of gauge slice on an unpunctured                                           genus g2 surface, while the other
+
+can be taken to depend on ~2. The first step of our analysis is to show that the relevant
+
+matrix   element on S2 does not change under this continuous deformation.                                                    Thus we study
+
+the ambiguity          in the one-point function
+
+                                           292-l
+                              (‘bh)          n      (Y(sa) + atfL(ea)Dt + dp2 [(ia)Dp2)
+                                             a=1
+                                                                                                                                        (3.26)
+                                                                                        aa -3
+                                                         (t7p29bhg2,~)                   n       (sg,b)(q,@)s,
+
+                                                                                         j=l
+
+
+under a change 9, +                    f, + A&.        Since, being a physical vertex operator,                                XI!: is BRST
+
+invariant,   we may conclude in the usual way that the ambiguity                                                 is
+
+                                                                         292-l
+             (‘!(P~)(~(‘c)              - E(% + Ak))Dt                    n (Y(k)               + dtc(&)Dc            + dp, e(Za)Dp2)
+                                                                          a#c
+                                                         &la -3
+                                      (7 ~29bh23)          .n
+                                                           j=l
+                                                                     (vj,b)(v;,%,
+
+                                                                             292-l
+                                                                                                   1
+                        (‘t(p2)(~(~)               - E(‘c + A%))                 n      (Y(L)       + &((2,)D,           + aPa c(&a)Dp2)
+                                                                                 a#c
+
+
+
+
+                                                                                                                                        (3.27)
+
+The total derivative with respect to pp may be dropped since there is no way to generate
+
+a pole -     (p2   -   &y-l            in the correlator.13The                    first total derivative may itself be analyzed
+
+exactly as we analyzed the original                       ambiguity.                   Notice that if .ZCand p2 lie on different
+
+  l3 As explained below the factor of I        in Xl?; is removed after carrying out the z
+integral in (qp, ,6). Th e only dependence on 82 in \El is then through matter fields which
+do not develop any singularities in ~2 near TF(z,)-the     only other source of matter fields
+in (3.27).
+
+                                                                           29
+surfaces at the boundary where S2 degenerates into two surfaces, then, by criteria a) given
+
+in sec. 2, ZC at the boundary           is already independent of ~2, and hence A&, vanishes at the
+
+boundary.         On the other hand, if & and pp lie on the same surface when S2 degenerates
+
+we can study the correlator           on the surface not containing                    & and for this correlator     the
+
+previous considerations        apply.     Hence, when & changes the correlator                     (3.26) changes by
+
+terms proportional        to tadpoles of Qi and \Ei at genus g < g2. In particular                       we generate
+
+tadpoles of massless physical fields, again in the (-1)                         picture, but at lower genus. In the
+
+absence of such tadpoles, (3.26) is independent                       of the location of &.       Thus we may take
+
+2g2 - 2 of the points (say 22,. . . &zg2-2) to b e independent                          of ~2, and take the ii     --f p2
+
+limit, which we shall do shortly.
+
+     The second step is a rearrangement                  of the terms in (3.26) which facilitates taking the
+
+&r + p2 limit.       The ~3~~.&ae(&)&                   term in (3.26) removes the factor of (qp2, b) from
+
+the correlator.        On the other hand, the factor of (vp2, b) may be removed from the term
+
+involving    Y ($1) + &e(fl)D        c as follows. Let us note that qp2 may be expressed as -E+J~,
+
+where u2 is a vector field which is taken to be unity at pa and may be taken to vanish at
+
+all the points Za. Then s d2zqp2%bzz = - s d2z(iJzvz)bzz receives contribution                              only from
+
+the locations where b has poles, and vz is non-zero, i.e.                            ~2. The residue at this pole is
+
+-i?ee-4V(p2).        The factor of (qF2, i;) and I                   may similarly       be removed by carrying out
+
+the z integral in s d2zgp2~&.                 Thus the final expression for the correlator             on S2 may be
+
+written     as,
+
+({e-4cp2'V(~2)(Y(~1)          + &t(&l)Dt)          - c(p2)e-~(P2)V(p2)(dp2al)aE(;1)}
+                             292-l                                    q-72 -3
+
+                               n     (Y(za)      + at((za)Dt)           n       (r/j, b)(qy,6))                    (3.28)
+                              a=2                                      ;=1
+
+
+
+
+where we have dropped the terms proportional                         to d,,&, for a 2 2, since Za has been taken
+
+to be independent         of pp for a 2 2.
+
+                                                                30
+     The third step involves taking the $1 + p2 limit.                     In this limit a,& = 0. Using (3.5)
+
+we can then write the term in the curly bracket in (3.28) as,
+
+         lim [e-4(P2)V(~2)Y           (21) - c(p2)f~+(~~)V(p2)       (a,, &)t3~(il)]
+    91   +p2
+
+     =    {&he    -‘(P2)V(p2)t(P2))          - [QB,e-~(P2)V(P2)]E(P2)            - C(P2)e-~(P2)V(P2)a~(p2)
+
+     = {QB,e +(p’)V(~2)t(~2))                -   +&-“V)(P2)
+                                                                                                                (3.29)
+
+which is precisely the vertex operator                 in the zero picture[8].         Therefore,   by induction     the
+
+physical tadpole (KD!) in the (-1)               picture at genus g is a sum of tadpoles of physical fields
+
+in the-zero picture at genus gr 5 g. (Note that the zero picture is distinguished                          since it is
+
+in this picture that the dilaton tadpole 14.1s proportional                  to the cosmological constant[7] [4]
+
+in a given genus).
+     Finally     we briefly consider the contribution               from the boundary          Ao where the genus
+
+g surface degenerates into a genus g - 1 surface with a long handle of length of order
+
+In It]-’ attached to it. Here t is the complex coordinate transverse to the boundary                               (for a
+more complete description              of the coordinate system near A0 see, for example, ref.[4]). The
+
+relevant contribution        is the &N” term, and in order to give a non-vanishing                      contribution
+
+Nt must be at least as singular as i near the boundary.                          The part of Nt that involves
+the conformal      and the superconformal              ghosts may be analyzed explicitly            from the known
+
+behavior of the &functions               near the boundary[4].         Let -e2Aial       denote the periodicity        of
+
+the fermionic component of the stress tensor along the cycle that is being pinched, and let
+
+e2ribl denote the periodicity             associated with the corresponding               Br cycle, the cycle that
+
+intersects the pinched cycle once. (In our analysis it does not matter how we choose the
+
+Br cycle).       Then for al = 0 (Neveu-Schwarz                    sector) and al = 3 (Ramond             sector) the
+
+  l4 Throughout this paper we call the expectation value of the operator dXc”aX“ the
+dilaton tadpole at zero momentum. There are subtleties in relating this matrix element to
+the tadpole of a physical dilaton field at zero momentum (they are proportional to each
+other, the constant of proportionality  being dependent on the genus). We never need to
+know the precise relation between the two in our analysis.
+
+                                                              31
+leading behavior of the ghost correlator             can be seen to be t--3Em2 and t-iF2            respectively,
+following      the analysis of ref.[4].     (Th ese leading behaviors may be interpreted              due to the
+propagation                                     - -- z respectively, an extra factor of t’-l comes
+                  of the operators c,?e-‘# and ccc
+
+from qf). On the other hand, the behavior of the correlator                       that involves the matter fields
+may be analyzed using the factorization                   hypothesis, inserting      a complete set of states at
+
+the two ends of the long cylinder C. The net result may be expressed as,
+
+
+                                                                                                              (3.30)
+
+
+where-d is the dimension of the uncompactified                    space-time, and (h;, hi) may be interpreted
+as the conformal dimension of the operator inserted at the two ends of the cylinder C. The
+(In Itl-‘)-+     f ac t or comes from integration         over the d dimensional momenta.        In the Ramond
+sector the lowest lying state has h; = i due to the relation LO = Gi + i. Combining                             this
+with the ghost contribution,          and keeping only those terms that survive after integration
+over the phase of t, we see that the leading t behavior of Nt is                               ’ This is softer
+                                                                                      &T-
+than    +, and hence does not give any boundary                       contribution    at any genus. The total
+contribution      from the Neveu Schwarz sector, on the other hand, may be written                      as,
+
+
+                                     Nt -                          Aithi-ifLi-2                               (3.31)
+                                             (In It;-‘)    4 ci
+
+Thus we see that potentially           divergent boundary             contribution    may come from operators
+Vi of dimension       (h, h + $), for 0 5 h < 3. So far the spin structure                  br has never entered
+
+our calculation,      but now we shall sum over the spin structure                   br. The two contributions
+
+are equal in magnitude,         the relative phase between them is +(-)                 if the operator e-4’Vi is
+
+even (odd) under G-parity.            Thus only operators that are even under G-parity                  can lead
+to a divergent       contribution.     However, as has already been pointed out, such operators
+correspond       to the existence of a physical tachyon in the Neveu-Schwarz sector. Thus in
+physically sensible theories, which do not have a physical tachyon in the tree level spectrum,
+
+there is no boundary        contribution     from Ae.
+
+                                                            32
+      Finally we would like to add that using the same method, the leading contribution                             to
+the partition     function   near the boundary          Ao may be shown to be of the form
+
+                                                 dtdC                                                          (3.32)
+
+
+where the extra factor of       t-l  compared to Nt comes from qt. The integral over                     t   is finite
+showing that there is no divergent contribution               at Ao for d > 2.
+
+
+4.    The   cosmological        constant     at arbitrary       genus    in heterotic       string     theory       in
+
+R1°
+
+      In the previous        section it was shown that the ambiguities             of the heterotic            string
+vacuum amplitude         are proportional     to physical tadpoles on strictly           lower genus surfaces.
+In particular,     when these tadpoles vanish we can define an unambiguous                           amplitude      at
+genus g, and it makes sense to try to prove things about it. It was also shown that for
+heterotic   strings in R lo-the      case to which we restrict          ourselves in this section-only            one
+tadpole can arise; the dilaton tadpole in the zero picture.               As has been shown in refs.[7][4],
+this tadpole is itself proportional         to the cosmological constant.        This observation suggests
+the possibility    of proving that the cosmological constant vanishes in R” using an inductive
+argument.       The vacuum amplitude         is known to be zero at g = 1 by explicit computation.
+We assume that the amplitude               is zero order by order up to genus g - 1 and hence is
+well-defined      at genus g. In this section we provide the inductive                  step showing that the
+amplitude       at genus g is then indeed zero. Before we are able to complete this inductive
+programme        we also have to make sure that the expression for the cosmological constant is
+well defined, in the sense that it receives no divergent contributions.                   We shall check this
+as we carry out the argument for the vanishing of the cosmological constant.
+      By standard manipulation[l][7][4],          dropping terms which vanish by ghost charge con-
+servation, the partition       function    may be expressed as
+
+                                          W N /6h6dm’Ca,M’                                                       (4.1)
+                                                  i=l          i
+
+
+                                                         33
+where,
+
+                                                   M?=O,                                                           (4.2)
+and,
+
+
+
+
+                                          29-2                                     3g-3                            (4.3)
+                                     D,    n      (Y(za)        + arC(za>Dc>        n     (r~a,b)(~,E))
+                                          a=2                                       a=1
+
+
+where,
+
+                                                 Jo! = e-f S,
+
+
+are the space-time supersymmetry          currents in the -i              picture[8]      and,
+
+                                                                                 l*
+                     P(y)     = 8X~(r~)PP{e~dXV(r”)p7S7                        + ze 2 qbSp}                        P-5)
+
+
+is the dilatino vertex operator in the 3 picture.               zr , . . =z2g-z are the points where the picture
+
+changing operators were originally        introduced            in the partition     function.     161n writing   down
+
+eq.(4.3) we have used the reducible representation                      of the e, r] algebra, i.e.         all factors
+
+of E, including   those which soak up the e zero mode, are now displayed explicitly                               in the
+
+correlator.   In carrying out the integration         over y, we cut out small holes of radius E around
+
+the points za, restrict     the region of integration              over y to be outside the holes, and take                     .
+
+the E --$ 0 limit at the end of the calculation[4].                  21 is an arbitrary          point on the surface
+
+C - {za}, the expression for MJ may be shown to be independent                              of 21 point by point in
+
+  l5 Note that in writing down (4.3) we have isolated a point ~1 from the rest. Since
+in general a modular transformation permutes the points za, we loose manifest modular                                      -=
+invariance. As a result, MJ may not be a globally defined vector density in the moduli
+space, although d,MJ is still a globally defined scalar density. We may rectify this state
+of affairs by symmetrizing the right hand side of eq.(4.3) with respect to all the za’s. Our
+analysis below then may be applied to each term in MJ separately.
+
+                                                           34
+    the uncompactified       moduli space. Finally, rl = ri (y, {Za})      are the locations of the zeros in
+
+    x of the function,16
+
+
+
+
+    Here 6 runs over all the spin structures,        Z = J;,, 3, where Po is some arbitrary      base point,
+
+    wi are the holomorphic        abelian differentials,   and A is the vector of riemann constantsj301.
+
+    If we compute the correlator        (4.3), th en as a function of x it has two sets of spurious poles
+
+    {q}    and {rf},   besides the poles dictated by the operator product          expansion.   ri are given
+
+    by the zeros of (4.6) with zr replaced by 51. These two sets of poles may be interpreted               as
+
+    due to the e zero mode being absorbed by ((21) and ((~1) respectively.               Thus, for example,
+
+-   if we replace ((21) by at(Zr)        in (4.3), th e set of poles {q}   disappears from the correlator,
+
+    whereas replacing c(zr) by at(q)           removes the set of poles {rf}.
+
+           We will need to know how the rl behave at the boundary of moduli space. From (4.6)
+
+    one learns that on a genus g surface there are g22g-2 such poles[7]. From the same formula
+
+    one also learns that on a boundary           Agl, gr2 2gl-2 of them lie on the surface of genus gr,
+
+    each repeated 22g2 times for 22g2 different spin structures            on the surface of genus g2, and
+
+    vice   versa.
+
+           The total     derivative   terms might have nonzero integrals on the boundaries            of the
+
+    moduli space where the genus g surface breaks up into two lower genus surfaces (Ai) or a                        .
+    genus g - 1 surface with an infinitely         long handle attached to it (Ao).      Following analysis
+
+    similar to the one given at the end of sec. 3 (see also ref. [4]), it can be shown that there
+
+    is no contribution      from Ao. Thus we need only consider the boundary             Ai for i > 0.
+
+      l6 As we have pointed out before, in order for the gauge slice to be transverse, the                      =
+    expression & S[S](C, z’, - 2A) is never zero on M - D. This only guarantees that the
+    spurious poles q never coincide with y. However there is no way to avoid the existence of
+    those poles. The origin of the q’s can be understood as due to the occurence of accidental
+    zero modes in the (P,q) system [7].
+
+                                                           35
+         Introducing           the usual variables, the relevant term near the boundary                                             Agl is Mt, and
+
+    is given by,
+
+                                                                                                 %71-l
+      Mt --C/d’yjdx                                 th+-l           (((‘1)          n       0,    n   (Y(za)     •t aiC(za)Da    + dp, C(za)Dpl)
+                  1                                                                     P         a=2
+                                rt
+                                         Sill       -3
+
+                (rl PlJ9bd4                 J--J          (?b,w7~,6>~(P1)>s1
+                                            3=1
+                                                                              2ga--1
+
+                (‘+I’oI~),(~+(P~)E(~~)                         JJ     6qf       n           (Y(&a)       + atc(Za)Di     + dp2[(Za)Dp2)
+                                                                9’              a=1
+
+                                         %a          -3
+
+              - bP2 7 w7t52       9 6)          n         h,   w?p           qLs,
+                                            j=l
+
+
+
+                                                                                                                                                   (4.7)
+-
+    In writing        down (4.7) we have used the independence of the correlator                                                 of .Zr to choose 81
+
+    on a surface opposite to the one where ~1 lies. The set of operators { 0,8}                                                     contains J,(x)
+
+    and Va(y).         Th ere are thus four possibilities,
+
+         I)    &YE&;
+
+         11)x E s2,y E s,;
+
+         III) x E s1,y E s,;
+
+         IV) x,y E s2.
+         We will list the possible operators !I!+ that can appear in (4.7), remembering                                                     that we
+
+    need Mt - t’-l in order to get a non-vanishing                                               boundary contribution,         and hence \kt must
+
+    have dimension (0,O). Since we also would like to check finiteness we will also check if any
+    operator with dim < (0,O) could propagate.                                               This is an important         consistency check, since
+
+    such operators would lead to divergent boundary                                                  contributions.      The analysis proceeds as
+    in the previous section using the ghost charge conservation                                                    given in (3.14), which needs
+
+    to be modified            slightly              when x and y lie on different                            surfaces.    Another   difference from
+
+    the previous treatment                          is that since we are using the reducible representation                               of the 6,~
+
+    algebra, all factors of E, including the ones that absorb the E zero mode, must be present
+
+                                                                                            36
+    explicitly    in the correlator.         We will restrict the analysis to R1’ since, although we could
+    classify all possible operators            that could appear in arbitrary              backgrounds,     we have not
+    been able to evaluate all the relevant matrix elements on those backgrounds.
+
+          It will be convenient to recall that only those operators which carry even J$ + J$ charge
+.
+    can appear. (Here J$ is the charge associated with the world-sheet                            fermion $). This is a
+    conserved charge on the riemann surface modulo 2, and all the other operators e.g. the Y’s
+
+    carry even J$ + J$ charge. Thus, for example, only operators of the form e(2m-i)‘#‘Sp and
+    e(2m+3)dSfl will appear, operators of the form e(2m+*)4Sp and e(2m-3)4Sfl                              cannot appear
+    since they carry odd J$ + J$ charge (here m is an integer).                           Similarily   only operators of
+
+    the form e2m’#’and e(2m+1)+$ could appear but not those of the form e2m+$ or etsrn+l)4.
+    Finally,     since we have a manifestly             Lorentz as well as gauge invariant             formalism   we will
+
+-   often use Lorentz and gauge invariance to drop correlators.                         We now consider each of the
+
+    four configurations      in turn.
+          I) x,y E Sr: In this case the operator @(PI) must contain an explicit factor of t(pl),
+    since in the absence of such operators the 6 zero mode on Sr must be absorbed by the
+    factor of E(q),      and as a result, the correlator                will not have any pole at r-1. Thus \Et
+    cannot contain       any c zero mode.                Therefore     the analysis ‘of section three, which used
+    the irreducible     algebra may be applied, and the possible candidates for \Irt are precisely
+    those listed in (3.16).        The relevant correlators            on S2 may be shown to vanish using the
+    induction     hypothesis and the analysis used for the ambiguity.                     (Actually,    in this case there
+    is no Lorentz      invariant    U(1) current,           so the contribution         from the first term in (3.16)
+    vanishes by Lorentz invariance).             There is no operator that conserves all the ghost charges
+
+    and J$+ J$ with dim (h, h) < (0,O) and h ence there are no potential singular contributions
+
+    to this configuration.
+
+          II) y E Sr , x E S2: The possible operators are,
+
+                                        4      Q+(P,)      = Ece-3~Sp~XP(p2)
+                                                                                                                      (44
+                                        b,     Q+ (P2)     = iZc&e-~     4 ESPaxP(p2)
+
+                                                                37
+Before we analyse the resulting matrix             elements of the above operators,       let us emphasize
+
+that again no operators with potential            divergent contributions     exist for this configuration.
+
+First consider (a). This operator is allowed by Lorentz invariance, the matrix                  element on
+
+Sz being proportional          to (7p)a~.     In this case c(&)     is the only operator which can soak
+
+up the E zero mode, as a result the only set of unphysical poles as a function                  of x E S2 is
+
+{q}.   This follows since no other term in the correlator on S2 contains a factor of t without
+
+derivatives.     We may then deform the x contour away from the poles rl and try to shrink
+
+it to a point.     In this process we pick up residues at ~2, the residue being the operator:
+
+
+
+
+By Lorentz invariance the expectation value of ?%e-4$~~8Xj’ on S2 must be proportional                    to
+
+that of GpVccee-+@‘8Xf’. But this is nothing but the dilaton tadpole in the -1 picture on
+
+S’s, and hence vanishes. On the other hand, the relevant correlator                involving the operator
+
+b) on S2 vanishes by Lorentz invariance.
+
+       In passing we note that in a general compactified               theory, there will be an operator
+@lt(p2) = cc
+          - d ce -“42 ES PV, where Sfl is the four dimensional spin operator, and V is some
+dimension      (i, 1) operator.     The conjugate of this operator         Ece-i’#‘SpVt   is the vertex op-
+
+erator of a physical fermion in the (-i)              picture.   Taking this to be a gaugino vertex gives
+
+the non-vanishing       contribution        to the -cosmological constant at two-loop      order[7] due to
+
+Fayet-Iliopoulos      D-term      at one loop. This is the only contribution        to the partition   func-
+
+tion at two loops.       However, in general, taking this operator             to be the vertex operator
+
+associated with a fermion field belonging to a chiral scalar supermultiplet                  gives possible
+
+contribution     to the partition      function    from the F-terms.      We do not have any argument
+
+at this stage why the F-term           contribution      to the cosmological constant should vanish in
+
+general, although arguments based on low energy effective field theory indicates that this
+
+might be true [15].
+
+                                                         38
+     1II)y E S&X E s 1: In this case, again the operator @(PI) on Sr must contain a factor
+of E(pl), otherwise we would not have any poles at rl as a function                     of x.Thus \Irt is free
+from any E zero mode. The possible candidates for @t are,
+
+                                a)     Q+(P~)     = Ece-Z6SPaX~(p2)
+                                                                                                          (4.9)
+                                b)     \E+(p2) = iTc&e-~ 4Spi3(iJX~ (p2)
+
+These are the only operators that are allowed by all the relevant charges. Since they are
+dimension   (0,O) they lead to finite contributions.                Consider operator    (a). For this term
+
+we use the fact that the final answer is independent                of the choice of the points Za, 2,. As
+
+before we take them to satisfy the constraint             that at any boundary, all but one (say ir ) of
+the points &a on S2 are taken to be independent of pa (with a similar constraint                  on Sr). $1,
+on the other hand satisfies the requirement             that on any boundary of S2 it always lies on the
+same surface as ~2. Since \kt is BRST invariant we may use manipulations                       similar to the
+
+one before (3.28) first to remove the factors of (qp2, b) and (qp,, 6) from the correlator,                and
+
+then to take the limit fr -+ ~2. In this limit, ai2r = 0 for all the moduli of the surface. On
+the other hand, the d,, e(,%l)D,,          t erm can easily be seen to cancel the cae term in Y (21).
+
+Thus we are left with two terms in Y(.&) proportional                  to e+ and e2# respectively.    Each of
+these terms can be seen to give vanishing contribution                  near e-gCSPaXp(p2).        Hence the
+net contribution   from this term is zero. Contribution                from the operator     (b) vanishes by
+Lorentz invariance.
+
+     IV) x, y E SS: There are four possible operators.                They are,
+
+
+                           a)        Q+(P2)     = Ece-~$~llX~(p2)
+
+                           b)        9+ (P2)    = ifccdce-2~ @X~~XP(p2)
+                                                                                                         (4.10)
+                           c)        Q+(P2)    = Fcaca2ce-3~~aE~~ax~(p2)
+
+                           d)        \k+(p,) = Chze-2~~
+     Notice that operators a, b, c could lead to finite contributions,             while the operator in d
+if it has a nonvanishing   matrix element would lead to a divergent boundary                    contribution.
+
+                                                         39
+Let us analyse the matrix elements corresponding              to all these operators carefully.    Consider
+(a). Since [(El)    is the only factor of [ on 272, the only unphysical poles are at t-1. Thus we
+may deform the x contour away from q. The residue at p2 is the operator Zce-z+SflaXp
+
+which goes away after taking the fr --) p2 limit as in case III. (a) above. The other residue
+is at y, the effect of which is to convert the operator at y to the dilaton vertex operator
+
+axqY)axqY)          in the zero picture.
+     As we have already mentioned, the rule of integration              over y is to cut out small holes
+
+around the points za and do the integration              over the rest of the surface. In this case, the
+same prescription      must be adopted for the point ~2, since at any finite t, the surface S2
+is really a genus g2 surface with a small hole around p2 cut out.                  With this prescription
+one can show, using the manipulations             given in [4], that the the result of inserting    a   factor
+of J axqy)axqy)              in a correlator   is just an overall multiplicative    factor.   Thus we may
+
+remove this factor from the correlator.           The resulting expression is a dilaton tadpole on Sz
+
+in the -1 picture and hence vanishes.
+     Consider      now case (b).           In this   case, the relevant      operator     @(PI) on Sr is
+~cilX@Xp(p~).         Th’1s 1oo k s very much like the dilaton tadpole in the zero picture,                but
+one needs to be somewhat careful.              First of all, note that there is one Y (Y(,q))       missing
+from Sr.     If this is the one which could depend on pl, then we are done, since the rest
+
+of the za’s are independent           of pr and the result is precisely a dilaton        tadpole   17- and
+
+hence vanishes. If, on the other hand, some other za -(say 22) is the one which depends on
+pl, then we do not have a standard dilaton tadpole.                In this case we can interchange the
+points zr and 22 using the picture changing operation,              and get a standard dilaton tadpole.
+During this process we also generate terms which are total derivatives in the moduli space,
+but it has been shown in appendix A that all these extra total derivative terms have zero
+boundary     contribution.       Thus the contribution      from this term vanishes.
+
+  l7 In general, one can start from a zr which satisfies this property near a particular
+boundary, but it is not possible to choose a zr which satisfies this property near every
+boundary.
+
+                                                       40
+     Consider case (c). The conjugate of this operator,                                   i.e. @(PI),      does not have any factor
+
+of c. If we now express q,,:             as -dEvZ, where V” is a vector field which is unity at pl, and
+
+vanishes at all the points %a, we see that (qpl, b) = - s d2zdgvzbzz = 0 by integration                                                  by
+
+parts, since b,, is meromorphic,                and does not have a pole at ~1.
+
+     Finally consider case (d). In this case the matrix element of this operator can be shown
+
+to be proportional       to lower genus cosmological constants.                                   The proof follows exactly the
+
+same analysis as the one we used for case (b). (Everywhere in that argument replace aXaX
+
+by I). Hence if the lower genera cosmological constants vanish, no divergent contributions
+
+are encountered at higher genus.
+
+     This concludes our argument                     for the vanishing of the cosmological constant in the
+
+heterotic string theory in flat space-time to all orders in perturbation                                            theory.
+
+
+
+5. The     ambiguity       in n-point            functions
+
+
+      In this section we comment on the ambiguity                                   in n-point          functions         in the heterotic
+
+string.    Our results here are not complete, but we will isolate some of the relevant issues.
+
+This analysis will also indicate                 how the proof of the nonrenormalization                                        theorems for
+
+massless two- and three- point functions might proceed. We also briefly discuss the issue
+
+of finiteness of the n-point function.
+
+      We begin with the formula for the-n-point                              function
+
+                                                        2g-2+n
+/6ffdmi/          fi     d2x*(fi         czV-l(xk)           n         (Y(za)        +    aiE(za)Di         +    dzkt(Za)Dzk)
+    i=l           k=l              k=l                    a=1
+                                                                       69-6
+                                                                                                                                        (5.1)
+                                                                        n       (rlj9b)      fi(Vzksb)(ll%~a))
+                                                                       j=l                  k=l
+
+
+
+Here punctures         are regarded as moduli,                   with associated beltrami                        differentials     )I%~. We
+
+have also assumed that the beltrami                     differentials             for punctures             are independent           of the
+
+                                                                  41
+supermoduli      as is the case for ordinary beltrami    differentials.   V-l(Xk)       are the vertex oper-
+ators for the massless bosonic external states in the -1 picture.               (Many of our statements
+
+will generalize to other amplitudes,       but for simplicity     we restrict       attention    to this case.)
+A genus g surface with n punctures           has 2g - 2 + n supermoduli[20][21]                 , and we have
+
+chosen their basis to be 6t2)(z - za) (a = 1, . . -2g - 2 + n).              The locations of {za} are
+
+chosen in a way discussed in sec.2; if the genus g surface breaks up into a surface Sr
+of genus gr with nl + 1 punctures,          and a surface S2 of genus g2 with n2 + 1 punctures
+(g = gr + g2, n = nr + n2), then 2gi - 1 + ni of the za’s lie on Si (i = 1,2). The counting
+
+is slightly   different if gr (92) = 0, in this case nr - 1 of the sa’s lie on Sr(&),              the rest lie
+
+on &(Sr).        Note that we may recover the usual zero picture vertex operators by taking
+the limit Zk + Xk (k = 1,. . . n) and the rest of the sa’s to be independent                    of Xk, once we
+prove that the final answer is independent        of the locations of the za’s.
+
+      Contact terms
+
+      In the presence of supermoduli        the usual formulae for the vertex operators must be
+corrected.    These corrections cancel the effects of contact terms [31] from collisions of vertex
+and picture-changing      operators.    To see how this works let us consider the graviton vertex
+in the zero picture.     In a graviton background       the action is
+
+
+                          S=       G ,,(dX~8xY     + ty‘(D+,)" + x+~axy                                   (5.2)
+                               /
+so the graviton vertex operator is
+
+
+                     Vi = cpv [(aXp + iq!+k - $)(8X”       + J@,Y) + $P%,!J”] eik’X                       (5.3)
+
+Notice that we have not used the equations of motion and that the vertex is corrected by
+the gravitino.     Since the vertex is corrected the integral over the supermoduli                  contains a
+
+term where the picture-changing          operator is replaced by
+
+
+                                       epv(aX“ + i$‘k * $)tiv(za)                                         (5.4
+                                                   42
+However, from
+                                   (aX(z)~3X(w))       = :6(s - w) + non-singular
+                                                                                                                  (5.5)
+
+we learn that the contact terms in
+
+
+                                                       J
+                                                       V,jx=O        ' Y(Za)
+
+
+precisely cancel the effect of this correction.
+       One can also see this in the -1 picture.                      In the presence of the gravitino      field, every
+8X“         in a vertex operator          V is replaced by 8Xj‘ + ~xT+!+‘*.                If we use 8 in the vertex
+operator to integrate over the super modulus ca we get a factor of V(za) with 8Xp in V
+replaced by ’
+            &J p . On the other hand if we use the co integration                           to bring down a factor of
+-$Pf3X~((z,)            from eAs ( which is ultimately           included in Y) then the contraction           of 8Xp
+in V with axe                   gives a factor of -V(.za)        again with aXp(za)            in V replaced by i$+.
+Thus these two factors cancel each other.
+       Thus, we can forget about both the contact terms and the corrections to the vertex
+operator          if we restrict the Xk integration        in (5.1) to lie outside circles of radius E around
+za, and then take the E --+ 0 limit.
+
+       Ambiguity          in RIO
+
+       Let us now study the ambiguity                  in the scattering          amplitude.     If we move 21, then,
+since the vertex operators                CEV are BRST invariant               we see that the ambiguity     is a total   .
+derivative
+
+ar(~C~V-l(Xk)aE(Zl)AzlD~2g-~n(Y(Za~                              + aiC(za)Di        + azkE(Za)Dzk)
+      k=l                                        a#1
+              6g-6
+                                                                                                                  (5.6)
+              n      (qj,b)   fi(~zk,b)(q~r.Q)
+              j=l             k=l
+
+
+
+  l* With our normalization convention 8Xp+                           ix@’ and &j@ - ~xc~XF give covariantized
+forms of 8Xp, f3$+ respectively.
+
+                                                                43
+where the index I runs over Xk and s.
+
+        Since we have defined the Xk integration                        by cutting out small holes around the points
+
+of insertion       of the Y’s, we first need to worry about whether the total derivative                                   terms
+
+may receive any contribution              from these unphysical boundaries                          after integration   over the
+
+moduli.         In order to get a non-vanishing               contribution,           the integrand must diverge as (zk -
+
+~,)-l     near these points. However, by examining the relevant correlators one can verify that
+
+there are no such singularities             ( see comment in footnote                     14). Thus the only contribution
+
+comes from the physical boundaries                    of the moduli space of punctured                       riemann surfaces.
+
+Again; as before, one can show that there is no contribution                                        from Ao, hence the only
+
+contribution         comes from the region where the original punctured                                surface breaks up into
+
+two punctured          surfaces Sr and S2. Furthermore,                        if each of these surfaces carries more than
+
+one external vertex operator, then the corresponding                                 boundary      term as t --+ 0 has a factor
+of (t$)(CiESl        ki)2 and may be made to vanish by analytic continuation                               in momenta.     (Note
+
+that we might need to make different analytic continuation                                     at different boundaries).   Thus
+
+the only relevant contribution             comes from the configuration                         where either all n or n - 1 of
+
+the vertex operators are on one surface. Let us call this surface Sr.
+
+        Consider first the case with all n vertex operators on Sr. If ae(zr)                                  lands on Sr then
+the previous ambiguity           analysis applies, and only the one-point function \kt = cce-+$.BX
+
+on S2 contributes.            This is the dilaton tadpole at genus (5 g), and hence vanishes. The
+
+equality sign comes since Sr car 1 be a sphere, which corresponds to the boundary where all
+
+the Xk’S come together.           This is in fact a codimension one boundary                            if all the xl,s approach
+
+one another with a single scale. Next we suppose that at(zr)                                     lands on S2. The amplitude
+
+on S2 is, again by the analysis leading to (3.16),
+
+
+                   (cacEe-%     * aX(~                    n      (Y(&a)          + atE(za)Dt       + apa t(&a)Dp2)
+                                                          a=1
+                                                                  392     -3                                                (5-V
+                                         (rl~2d#rl~295)             r]:        hb)(q,%a
+
+
+
+                                                                  44
+Unfortunately   there seems to be no obvious reason why this is zero or even a total deriva-
+tive. We will now show that even if this correlator               does not integrate to zero, all need not
+be lost. The reason is that the correlator          on Sr is the n-point function      at genus gr with a
+zero-momentum         dilaton (in the -1 picture) inserted. From soft-“dilaton”           “theorems” “we
+expect that this will be related to the n point function               A$?‘) by
+
+                                           (2T-&    + 10X&lp                                          (5.8)
+where 2’ is the string tension and X is the string loop expansion parameter.                     We have
+sketched a proof of the theorem in appendix B. Thus if we denote by C(g2) the amplitude
+given in (5.7) we may express the ambiguity                as,
+
+                                   c     C[‘q2T&              + 1ox-$j@~                              w-4
+                                   81
+
+
+     In carrying out the analysis further,          we shall assume (as stated in criterion     (a) in sec.
+2), that the following criterion         is satisfied by the choice of points z, on the genus g surface
+(The same criterion       applies to the set of points sa + AZ, corresponding             to the different
+choice of slice): At the boundary           where the genus g surface with n punctures degenerates
+into a genus gr surface Sr with nl punctures and a genus g2 surface S2 with n2 punctures,
+the locations of za on Sr(S 2 ) coincide with the choice of the points sa on a genus gr(g2)
+surface we would make if we were trying              to compute an nl + l(n2 + 1) point amplitude
+on such a surface. Thus the locations of Za on Sr(S 2) is a universal function               of gr(g2) and
+
+the moduli of the surface Sr(S 2 ) and does not care about either the genus gz(gr) or the
+moduli of the other surface S2 (Sr). As a result, if we define An = C, A $1, we may write
+the double sum as a product             of two independent       sums as follows,
+
+      AAn= (r          C(“‘)(ZT&          + 10X&)    C        A pa) G (2C*&       + lOC~-.C)~,       (5.10)
+                 81                                   82
+
+  lQ What we are calling here soft-“dilaton” atheorem” is what we discuss in appendix B.
+Again this may be a misnomer but it is in accord with our terminology in this paper of
+calling aX8X the dilaton (see footnote 15). Soft-dilaton theorems in bosonic strings have
+been discussed in [32].
+
+                                                         45
+As a result, the ambiguity        may be absorbed into a redefinition    of the string tension T and
+
+the loop counting parameter          X of the form,
+
+                                              T + T(1+     2C)
+
+                                              x + X(1 + 1OC)                                      (5.11)
+
+
+
+
+     Let us now consider the case with              (n - 1) vertex operators   on Si.     We shall only
+
+consider the case when the isolated vertex operator is that of a massless particle.               20The
+
+vertex operators that can propagate must have the same Lorentz quantum numbers. The
+
+ghost charge analysis of section three still applies, so if, e.g. we have a graviton              vertex
+
+operator   aXp8X”           at p = 0, then the operator      that propagates    in the tube must be
+
+Ece-+$+8XV.         Thus there are two cases we must consider. If a[(~i)        lands on Si we obtain
+
+a two-point      function    of massless physical states on S2 with one of the vertex operators in
+
+the (-1)   picture.    This vanishes due to gauge invariance.211f a[(%~) lands on S2 we obtain
+
+the amplitude       A p, but with one of the vertex operators in the (-1)         picture.   Again, this
+
+should be a sum of terms A9,’ with gi < g. In this case the multiplicative               factor depends
+
+on which vertex operator is on S2, and the resulting contribution              may be absorbed into a
+
+multiplicative     renormalization     of the vertex operators.
+
+     From the above analysis it is also apparent how to give an inductive               argument for the
+
+vanishing of massless two and three point functions as in the previous section.
+
+     Remarks on Finiteness           in Arbitrary   Backgrounds22
+
+  2o For massive particles eik’X has negative conformal dimension, and hence may be
+combined with operators of high conformal dimension to give possible candidates for $Vt of
+conformal dimension (0,O). This causes additional complication, and we do not yet have a
+complete solution of this problem.
+  21 Similar contribution for massive particles will not vanish, but precisely cancel against
+the counterterms needed to make the vertex operators BRST invariant[33].
+  22 The question of multiloop finiteness in bosonic string theory in R” has been addressed
+in [34][35]
+
+                                                      46
+     Before we conclude this section, we should mention that starting from the expression
+
+(5.1) for the n-point        function     it is easy to see that the divergence in the amplitude       from
+
+the boundary         of the moduli space comes solely from the physical massless tadpoles in the
+
+theory     (and possibly from two point functions              if there is a mass renormalization    due to
+
+string loop effects). The analysis of divergence may again be done by using the factorization
+
+hypothesis.     The possible operators of conformal dimension (0,O) or less, which can give rise
+
+to singularities      of the form t-Pt’-P      (with a factor of t-‘t’-l   coming from (vt, b)(q,-, 6)) near
+
+a boundary          Ai (; 2 1) of the moduli space are again severely restricted            by ghost charge
+
+conservation.        Ghost charge conservation allows any operator of the form Ece-4V, where V
+
+is any operator of dimension (h, h+ 3). For 0 5 h 5 12 these can lead to divergent boundary
+integrals.    As before G-parity         conservation forces the operator e-4?         to be even under this
+
+symmetry       in order to have a non-vanishing           matrix element. However as mentioned earlier
+
+for h < f these operators               would correspond       to physical tachyonic   states which do not
+
+exist for the tachyon free backgrounds we are considering.                 So we only need to worry about
+
+operators with h = i. As we have argued, these correspond to massless physical states.
+
+      The operator         \El listed in (3.16) d oes not contribute,         since its conjugate   state on
+
+the cylinder        is c-110), which is annihilated        by (qt,b) = t-lbo,    bo being the b zero mode
+
+on the cylinder[4].         Th us if we now consider the boundary             where all the vertices are on
+
+one surface, the relevant matrix             element on the other surface is given by the tadpole of
+
+a physical massless field, and vanishes in the absence of such tadpoles.                   Note that in this
+
+formalism the divergence due to the unphysical tachyon exchange[36], which corresponds to
+
+the exchange of the operator ECin our language, never appears, since it has the wrong ghost
+
+charge. Contribution         from the boundaries where all but one of the vertex operators are on
+
+one surface may similarly            be related to two point functions, and vanish if there is no mass
+renormalization         in the theory. (In the presence of mass renormalization            these divergences
+
+indicate     that     the external      vertex operator    is not the right     one and must be modified
+
+[37][38][33] by changing its momenta so as to keep it on-shell.                   Also there may be extra
+
+                                                          47
+intermediate     operators contributing   for external states which are massive at the string tree
+
+level, hence we restrict     ourselves to massless external states.)         Possible divergences from
+
+boundaries where each surface contains more than one vertex operator                   are eliminated       by
+
+analytic continuation      in the external momenta.
+
+     Let us now consider the contribution          from Ao.       (The following     considerations     were
+
+motivated      by the recent work of V. Kaplunovsky            [39].) F irs t note that if all the vertex
+
+operators lie on the genus (g - 1) surface sufficiently           far away from the nodes pi and ~2,
+
+the analysis given at the end of sec.3 may be used to show that there is no divergence
+
+from this boundary.      On the other hand, the situation          is trickier when some of the vertex
+
+operators approach pl or ~2, or, equivalently,          when the vertex operators lie on the neck.
+
+We shall now show that such configurations            give rise to the familiar      infrared divergences
+
+for d 5 4. In order to carry out the analysis, it is most convenient                   to convert the -1
+
+picture vertex operators        to zero picture ones by taking the limit where the locations of
+
+some of the Y’s approach the locations of the vertex operators.                    Let us take m of the
+
+n vertices to lie on the neck.         The operator     analysis may be carried out in the same
+
+way, with the result that the leading contribution              comes from the insertion        of physical
+
+massless vertex operators        at the nodes pl and ~2. But the resulting            contribution    to the
+
+matrix   element from the neck now must include the effect of the insertion of the external
+
+legs.23 Let (51 ln(ltl-‘),&),       ((21 + z2) ln(ltlS1),&).       . . ((zl + x2 + . . .xm) ln(ltl-l),Bm)
+
+be the coordinates      of the external vertex operators in the cylindrical            coordinate     system
+
+with (0 5 xi 5 l), C zi 5 1, 0 5 8i 5 27~. Let ICI, . . . k,           be the momenta carried by the
+
+external vertices, and k be the momentum            carried by the operator        inserted on the genus
+
+(g - 1) surface at pi. Then the resulting matrix element on the cylinder may be obtained
+
+  23 For Ai such an insertion will only change the matrix element on the neck but still
+leads to a massless tadpole on one of the surfaces and hence would disappear if the tapole
+matrix element vanishes.
+
+                                                   48
+    by dividing         the whole cylinder into time segments of length xl, 52 . . . carrying states with
+    Lo = Lo eigenvalues ik”,              i(k + k1)2.. . . Thus the net contribution                is of order,
+
+    exp{ln ltl(k2x1 + (k + k1)2x2 + . . . + (k + . . . + km--l)2xm
+                                                                                                                         (5.12)
+                                                                  +(k+...     +km)2(1-x1-...-xm))}
+.
+    The integration           measure over the locations of the vertex operators is given by
+
+                                          (ln(ltl-‘))m JJ(dxidei)                             ,
+                                                        i
+    whereas the beltrami             differentials        give the usual factors of tslt=l.        Combining       everything,
+    the t integral may be written               as,
+
+             :F(ln(ltl-‘))”
+         J
+             exp{ln Itl(k2x1 + (k + k1)2x2 + . . . + (k + . . . + km--l)2xm                   + (k + . . . + km)2xm+l)}
+                                                      1
+             N
+                   (k2xl + (k + k1)2x2 + . . . + (k + . . . km)2xm+l)m+l
+
+                                                                                                                         (5.13)
+
+    where we have defined z,.,.,+l = 1 - C xi. Since the 0; integrals are trivial,                         the final answer
+    may be written            as,
+
+    ~ddk~dx~...~dx,,,+lc5(1-xl-...-x,,,+l)
+                                                                                                                         (5.14)
+                                                                               1
+                                           (k2x1 + (k + k1)2x2 + . . . + (k + . . . k,.#xm+l)m+l
+    which may be easily recognized as the Feynman integral representation                                of the product of
+    m + 1 massless propagators.                 As is well known, for d 5 4, integration                 over k in general
+    leads to infrared          and collinear divergences.             As we can see, string theory is not free from
+    such difficulties.
+
+
+
+    6.       The     ambiguity        in type    II strings
+
+             The ambiguity          in this case is technically           more complicated,       but the same techniques
+    should show whether the ambiguity                        is related to physical tadpoles or not.           We have not
+
+                                                                     49
+done that.      Here we shall only present the details of the calculation                                            which show in all
+
+backgrounds that the ambiguity                  at genus 2 vanishes.
+
+      For the superstring          the formula analogous to (3.2) for the partition                                   function    at g = 2
+
+is,
+
+                                             DIXBC]e-so          fi(P(&)                   + ait(&a)oi) fi (rlkyb)                   (6.1)
+                                                                a=1                                            k=l
+
+where za are the basis for the gravitino                fields defined as,
+
+
+                                                xi = 2 (‘bc2)(Z- Za)
+                                                       a=1
+                                                        4
+                                                                                                                                     (6.2)
+                                                x, = c (a6(2)(z
+                                                       a=3
+                                                           - Za)
+
+and Y(za)({(za))          stands for Y(Za)(c(Za))            for a = 1,2, and Y(Z(z)(t(Za))                          for a = 3,4. Using
+
+the same trick we may compute the change in W under a shift Azi in 21:
+
+
+                                            AW-JfJdmif:&lVj                                                                          (6.3)
+                                                        i=l               j=l
+
+
+where,
+
+
+              Nj =        DIXBC]e-SoaE(zl)AzlDj                      fI         (p(za)      + ait(za)oi)        fi     (r]k, b,      (6.4
+                     J                                           a=2                                            k=l
+
+
+Again Nj receives contribution                 from the boundary                    Ai.       We calculate the boundary               con-
+
+tribution     taking zi and 23 to lie on the torus 2’1 and z2 and z4 to lie on the torus 2’2 in
+
+this limit.    In order to get non-vanishing                boundary              contribution,            Nt must be of order t’-l
+
+and/or      NE must be of order t- ‘. Using various ghost charge conservation,                                           we may write,
+
+                     Nt     N(&$(zl)Ad+2){~(Z3)~(Z4)                               +      ~(Z3)@(24)&~4&
+
+
+                               +   ~(z4)~&3)&~33~}               n         (m,      b))                                              (6.5)
+                                                                 k#t
+
+
+
+
+                                                               50
+    and,
+
+                                                       --
+                                             + P(~4)dt(~3)&z33Ds}           j$l?k,     b))                              (6.6)
+                                                                            k#f
+
+.
+    where we have chosen complex coordinates                     m,, rnr in the moduli space, and have chosen
+    the beltrami     differentials     in such a way that ~,~z = qrzZ = 0.
+           We shall now analyze each term in Nt and N” using the factorization                           hypothesis.     Let
+
+    us start with Nt. The relevant terms are,
+
+                            N:‘=th’~~4(~~(~l)A~lP(z3)(~l,b)(~i,b)~(~1))~~
+
+                                     (~tl~)c(~t(p2)Y(Z2)~F(Z4)(r12,b)(rl~,b))T,dt~4                                     (6.7)
+
+
+    We need @ to have a dimension                  (-1,0) in order to get an order t-l               contribution.       But
+    conservation of ghost charge on 7’1 forces Q to contain holomorphic                           ghost fields cr], which
+
+    has ho = 0. Thus there is no net boundary                    contribution        from this term.
+
+                              N; ,th4-l-E,         3
+                                             t    ( ~(Zl)AzlP(Z3)(rll,b)(rli,b)~(pl))T,
+
+                                     (~tlboI~)c(~t(p2)Y(~z)~~(z4)(rlq,b))Ta~~2~4                                        (6.8)
+
+
+    We now need (h m, La) = (0,O).                     Ghost charge conservation             forces this operator      to be
+
+    \kt    = ci3~e-2+Efj.      The relevant holomorphic                ghost correlator       on the torus T2 for spin
+    structure    u is then,
+
+    (c(Pz)d~(p2)e-2~(P2)Y(Z2))y              cc ( (c(p2)ab(~2))(a~(p2)e-2~(P2)e2~(z2)~(~2))~
+
+                                                 + (c(P2)b(Z2))E(a~(p2)6-            2*(p.)e20(z:)9(z2))y)              (6.9)
+
+
+    where,
+                                                                  d
+                                                  B-      lim (-+2$)                                                   (6.10)
+                                                         z;+zz   az;            2
+
+                                                                 51
+    was introduced   in ref.[4]. The first term in (6.9) vanishes due to the absence of a b zero
+    mode on the torus. The second term is proportional           to,
+
+                                    w24      - 222) (&(z; - p2))4    o
+                                                                                                      (6.11)
+                                Bzpt(22;   - z2 - p2) (qz2 - p2))2 =
+.   This can be seen to vanish in an even spin structure               u by explicit   computation.    (The
+    contribution   from the odd spin structure       vanishes due to the free fermion zero modes).
+    Thus there is no net contribution      from this term. 24
+
+                      Ni =tk4-‘~~llo(aE(~1)Azl~(Z3)(rlir        b)@(pl))T 1
+
+                            (otlboI~)c(~t(pz)Y(Z2)~F(Z4)(rlz,b)(rlZ,b))T,a,,~4                        (6.12)
+
+
+
+    We need (hm, &,) = (0,O). Ghost charge conservation,               and the requirement     of absorbing
+    the b, c zero modes on the torus 7’1 constrains the holomorphic              part of @(pr) to contain
+    : bc : 97,which has hm = 2. Hence there is no contribution           from this term.
+
+
+
+                                                                                                      (6.13)
+
+
+
+    We need (ha,hG)     = (-l,O).    But ghost charge conservation           on 2’1 gives <p N: cq : which
+    has ha = 0. Thus this term cannot give rise to any boundary               contribution.
+
+                        Nz =th4-‘fK4(aC(zl)Azl~~(Z3)(~1,
+                                                     b)(qi,b)@(pl))T                    1
+
+
+
+                              (at Ibol%(Qt (m)Y(Z2)~(a)(rl~, b))z-2&y%                                (6.14)
+
+
+
+      24 Since the identity (6.11) plays a crucial role in our analysis, we shall give an intuitive
+    understanding of this identity. Note that caee- 2d(P2) is the BRST invariant inverse picture
+    changing operator [40]. The shift in (6.9) under a shift in the point ~2 may then be shown                 --=
+    to vanish by expressing Y as {QB, 0 and d ef orming the BRST contour. This shows that
+    (6.9) is independent of the location of zz. (6.9) may then be shown to vanish by taking
+    the 22 -+ p2 limit, and studying the operator product expansion. A generalization of this
+    argument might be useful in the study of the higher genus partition function.
+
+                                                      52
+    We need (ha,h*)        = (0,O). A p ossible operator is XI? = ea[e-2+&8fe-2*.                                          The relevant
+
+    correlator     on 2’2 in the holomorphic                       sector is (c(p2)13t(p2)e-z’#‘(P2)Y(z2)).           This is precisely
+
+    what appears in the left hand side of (6.9) and was shown to vanish.
+
+                         Nl =th4-‘P4                    (at(zr)Azr8t(zs)(qi,                    b)@(pl))T 1
+
+                                 (OtlboI\k)c(~t(p,)Y(Z2)P(Z4)(l72,b)(rlf,b))T,d7l~3                                               (6.15)
+
+
+
+    We need (h@, &,)        = (0,O).               But ghost charge conservation,                         and the requirement    of ab-
+
+    sorbing b, c zero modes on Tr forces Q to contain : bc : q, which has ha = 2. Hence the
+
+    contribution     vanishes.
+         Let us now turn to Nt. This contains the following terms,
+
+-                        Nf =th4E’4-1(a~(.zl)AzlP(z3)(ql,b)O(pl))T                                        1
+
+
+
+                                 (~tl~oI~)c(~t(pz)Y(zz)~~(~4)(rl2,b)(~~,b))Ta~r,~4
+                                                                                                                                  (6.16)
+
+
+
+
+    We need (hgg,,ha) = (0,O). C onservation of ghost charge on Tr gives Q = cv$<e-2+.                                              The
+
+    relevant antiholomorphic              ghost correlator                           on Tr vanishes by eqs.(6.9)-(6.11).
+
+                            Ni =th4~~4-1(~E(~1)AZ1P(~3)(~1,b)(~i,b)~(pl))~l
+
+                                      (~tI~ol~)c(~t(pz)Y(z2)~~(z4)(r12,b))Ta~,~4                                                  (6.17)
+
+
+
+    We need (h@, &,) = (0,O). C onservation of ghost charge, and the requirement                                           of absorbing
+
+    the 5, z zero modes on T2 forces XPt to contain : EC : q which has km = 2. Hence there is
+
+    no boundary       contribution           from this term.
+
+
+
+
+                                                                                      53
+    We now need (ha,&,)           =       (0,-l).                 Ghost charge conservation              on T2 forces the anti-
+
+    holomorphic     part of \Et to contain EV, which has &, = 0. Hence the contribution                                    from this
+
+    term vanishes.
+
+
+
+                                                                                                                              (6.19)
+
+
+
+    We need (hm, La) = (0,O). Ghost charge conservation                                      and the requirement      of absorbing
+    the 6, E zero modes on TI forces Q to contain : 6~ : 4 which has La = 2. Hence there is no
+
+    contribution.
+                         Ni =th4~~4-1(dE(~1)AZl~F(Z3)(~1,b)(~i,b)~(P1))~l
+
+                               (~t1601~>c(~t(p2)Y(~2)~(24)(~2,b))Tz~,z,
+                                                                                                                              (6.20)
+-
+
+
+    We need (h@, La) = (0,O). Ghost charge conservation on T2 gives \Et = c&e-2+d@e-2i8c.
+
+    The resulting    antiholomorphic             ghost correlator                    on T2 vanishes by eqs.(6.9)-(6.11).
+
+                          Ni =th4~~4(~E(zl)A~l~F(z3)(~l,b)(~i,b)~(pl))Tl
+
+                                (~tI~)c(~t(p2)Y(z2)~(Z4)(rl:!,b)(~~,b))~2~~~3                                                 (6.21)
+
+
+
+    We need (ha, &,) = (0, -1).             Ghost charge conservation on TI forces @ to contain Eq which
+
+    has &, = 0. Hence there is no contribution.
+
+                          Ni =th4fL4-’                 (a((Zl)AZlE(Z3)(ql                  , b)(qi, b)@(pl))T 1
+
+                                (otlgoI~)c(~t(p2)Y(z2)u(~4)(t12,b)(tlZ,b))Ta
+                                                                                                                              (6.22)
+
+
+
+          We need (ha,&,)      = (0,O). If we pick up the part of Y(z~) proportional                                  to E~C, ghost
+    charge conservation on Tl forces @ to contain 4, and hence EQ = 1. On the other hand, if
+
+    we pick up the part of E(Q)              proportional                      to e2J, then the part of Y(Q)      which contribute
+
+                                                                                54
+    --
+is &3(, and the same argument forces !l?t to contain 4, giving hm = &,+ = 1. Thus the
+only part of Y(zs)       and E‘(z4) which may contribute            is the e&7$ term.      Consequently     <p
+must have the form Ecqe-4-u, where u is a dimension (0,;)                   operator in the matter sector.
+     The relevant correlator        on Tl is now,
+
+                  (a~(zl)e~‘z”‘~~(Z3)(rll,b)(rli,        b)e-“‘P1)~(pl)a(pl)~(pl)u(pl))              (6.23)
+
+Let us concentrate       on an even spin structure          u, since the contribution     from an odd spin
+structure vanishes due to the free fermion zero modes. By studying the operator product of
+edT$ with e-q11 one can see that there is no singularity             at 2s = p. Thus the only singularity
+in (6.23) as a function of .Zs is at the zero of 29,(2s -PI)*,since (e4(zs)e-4(P1)) - -m.
+                                                                                       ” 3
+Furthermore,     e*F$ must be periodic in all spin structures. Since the only periodic function
+on the torus with a single pole is a constant, we conclude that (6.23) is independent of ~3.
+Hence we may take 23 -+ pi limit in (6.23) and get,
+
+                                                                                                     (6.24)
+
+where,
+
+                                  U(pi)   = lim e ~(z)iiFx(z)e-~(P1)u(pl)                            (6.25)
+                                              z+p1
+
+Eq.(6.24) now has exactly the same form as the heterotic string theory (see eq.(3.11)) and
+may be shown to vanish in the same way. 26This concludes our analysis for the type II
+string at genus two.
+         At higher genus there are many more terms in .the type II analysis.                 (Note that the      .
+similar ambiguity       analysis in the heterotic case at g = 2 would only involve three terms,
+compared to thirteen         in the type II case.) There will be analogs of the terms appearing
+in (6.8) which must be treated carefully.             We believe that again in this case an iterative
+scheme may be developed relating the ambiguity                 to lower genus tadpoles, but we have not
+done this.
+ 25 In this case, in computing (U(z)): we fix the spin structure on the fermionic com-
+ponent of the holomorphic stress tensor to be u, and sum over all spin structures for the
+antiholomorphic stress tensor.
+
+                                                       55
+        7. Conclusion
+
+                There are three results in this paper. First, we have shown that within a class of gauge
+
+        slices, the heterotic         string partition        function        in arbitrary      background        remains invariant
+i
+    .   under continuous           deformations         of the gauge slice, provided              the background          satisfies the
+
+        quantum        equations      of motion         order by order in string perturbation                   theory.    Second we
+
+        have shown, working                within    this special class of gauges, that the partition                     function    for
+
+        the heterotic      string in flat space-time vanishes to all orders in string perturbation                              theory.
+
+        Third,     for the n-point           function    we have seen that the ambiguity                     can be absorbed in a
+
+        redefinition     of the string coupling constant and string tension. The last result is somewhat
+
+        surprising     and a deeper understanding                of it and its implications               is clearly needed.
+
+                 We have seen in our analysis that there is a very intricate                               relation   between higher
+
+        genus amplitudes           and those at lower genera. Unless the equations of motion                              are satisfied
+
+        order by order in string perturbation                 theory we cannot even define vacuum amplitudes                         and
+
+        n-point      functions      unambiguously.           This is yet another             indication      of the difficulties     that
+
+        arise in attempts         to use the perturbative          formulation        of string theory to give a background
+
+        independent       formulation          of strings.     We expect, however, that this difficulty                    will be re-
+
+        solved by using a Fischler-Susskind                  mechanism          [41] ,i.e., if the string equations of motion
+
+        are not satisfied order by order in perturbation                        theory, but rather          as a result of cancella-
+
+        tion between different              orders, the corresponding            ambiguity       will (presumably)         also cancel
+
+        between different          orders.      This is quite plausible in view of the fact that the ambiguity
+
+        comes from an obstruction                   to deforming    the BRST            contour,     and the Fischler-Susskind
+
+        mechanism precisely implements                    cancellation        of BRST        anomaly between different orders
+
+        in perturbation          theory.     We leave the explicit demonstration                 of this phenomenon          to future
+                                                                                                                                            -i
+        work.
+
+                It is worth pointing          out that we have used an inductive                 argument       to relate the cosmo-
+
+        logical constant at higher loops to that at one loop. As is well-known,                                   all closed oriented
+
+                                                                         56
+    string theories, both bosonic and fermionic,                             have vanishing zero-loop cosmological con-
+    stant.     On the other hand, nonsupersymmetric                               strings almost always have nonvanishing
+    one-loop cosmological constant.                   Although          the proof relating the g-loop cosmological con-
+    stant to that at one-loop makes essential use of the spacetime supersymmetry                                       current, it
+.
+    is tempting      to speculate that there might be some kind of theorem with the flavor of the
+    Adler-Bardeen         theorem for anomalies: Under appropriate                              circumstances   the vanishing of
+    the cosmological constant would be guaranteed by the vanishing of the one-loop cosmolog-
+    ical constant.        Specifically, the catoptric               effect-that          the measure is a total derivative with
+    residues which are themselves total derivatives of the same kind-might                                      occur for certain
+    nonsupersymmetric           backgrounds.             The realization of such a possibility would be interesting
+    since there exists a mechanism for the vanishing of the one, two, and three-loop cosmologi-
+    cal constant of a nonsupersymmetric                       theory, but this mechanism seems to have no natural
+    extension beyond three loops [42]. A combination                                     of these ideas with the catoptric   phe-
+    nomenon might yield consistent nonsupersymmetric                                      strings to all orders of perturbation
+    theory.
+
+                                                         Acknowledgements
+
+             We would like to thank C. Bachas, J.-B. Bost, P. Deligne, D.Kazhdan,                                  C. McMullen,
+    M. Peskin, N. Seiberg and E. Witten                        for discussions.
+
+
+    Appendix         A.
+
+             In this appendix          we discuss the term that appeared in the analysis of case IV.(b)
+    (same analysis also applies to term in IV.(d))                           in the text in the calculation      of the heterotic
+    string partition        function,      and show how it vanishes. In this case, the relevant correlator
+    on Si is,
+                          ((,-cax~sx~)(P1)E(zl)(Y(Z2)                        + ad(             + ap1 E(Z2)DpJ
+                               291-l
+
+                                II       (y(za)+~~~(~a)~~)(~pl,b)(~gl,~)~(~,,b)(~i,~))                                       (A4
+                                a=3                                                               s
+
+
+
+
+                                                                          57
+  where, for definiteness, we have taken z2 to be the one which depends on pi, all the other
+  za’s are independent of pr. Using the standard trick of removing the factor of (qpl, b) from
+  the correlator,     this expression may be written                       as,
+
+
+. ({  - aX+3Xp(Pl)(Y(z2)
+                           2g1-1
+                                     + WznP*)               + c(Pl)aX~aXqp~)d,,                         ((z2)}E(z1)
+
+                                                                                                                                       (A-2)
+                            n      (Y(za)      +   azt(Za)os)             ~(~s,b)(Vi,~))
+                            a=3                                             a
+
+
+
+
+       We may now use the expression (3.5) for Y(z~), and deform the BRST contour away
+  from ,& around zi. In this process we pick up total derivative terms due to non-vanishing
+  commutator        of QB with (Q, b) etc. The final answer is,
+
+                                                                  291-l
+  -(aX~3X~(pl)E(zp)(Y(zl)                   + &t(z~)D,)             JJ          (Y(za) + ast(za)Da)            ~(Q~b)(~~~‘))
+                                                                   a=3                                          s
+                                                                  afit
+                                                                +dm*
+                       +&(((“ax’              + 7~“)ax~)(pl)~(zl)~(z2)
+                                                                                2g1--1
+                                                                                 n       (Y(Za)   +   a*t(Za)os)      n(%9b)(r)i3&))
+                                                                                 a=3                                   a
+
+
+
+
+  where,
+
+
+       I?’ N (ax~aX’(pl)E(z2)~(zl)D,                        I’I     (Y(za) + att(za                      ~(~*,b)(~li,~))               (A-4
+                                                           a=3                                             a
+
+       Consider first the total derivative with respect to pl. This term can receive a boundary
+  contribution      from regions where there are poles of the form (pi - pIo))-l.                                          However, no
+
+  such poles exist. There are no contact terms since the singular points have been removed.
+
+  The first term in (A.3) is the standard dilaton tadpole, and hence vanishes. The second
+  term might become singular on the boundary.                                   Let us consider the contribution                 from the
+
+  boundary       where S breaks up into two surfaces ii                                and & of genus ir and 52, with nodes
+
+                                                                    58
+    at p”i and i2 respectively.            Let us define Sr to be the surface containing              ~1, then by our
+    previous requirement          z2 must also belong to the same surface.                    If zi E 51, then there
+    are 2ij2 - 1 insertions        of Y on B 2, and the relevant operator                 at fiz after factorization     is
+    Ec[e-4$+8Xj‘.           This gives a dilaton        tadpole on 52, and hence vanishes.                On the other
+.
+    hand, if zi E 22, then there are 2c1 - 1 insertions of Y on 51, and the relevant operators
+    inserted on Si at fii are the ones given in eqs.(4.l0)(a-d).
+          Each of these terms may be handled in a way similar to case IV in the text.                                  For
+    example, for the operator              Qt(l?;r) = i%ce-~$+‘“BX~(fil),            the only zero mode of e on ,!$I
+    comes.from       I,       and hence there is no dependence of the correlator                 on z2 (and hence no
+    intrinsic    dependence on pl through ~2). This, in turn, means that the only dependence of
+    the correlator        on pl is through     dXp(pl)8Xp(pl).            Hence s d2pldXp(p1)i3Xp(p1)           may be
+    removed from the correlator              at the cost of an overall multiplicative           factor.   The resulting
+    correlator    on 8, is just the dilaton tadpole. The case where %Pt(fii) is given by (4.10)(b) (d)
+    may be shown to vanish by applying the result of the text and this appendix on 8,. Finally,
+    the case where @(pi)          is given by (4.10)(c), th ere is no c(fi2) insertion on 52, and the result
+
+    vanishes by the z integral in s qF2%bzzd2z.
+
+
+
+    Appendix         B. Soft     Dilaton      Theorem
+
+          In this appendix we sketch a proof of the soft dilaton theorem used in the text. Let
+
+    us normalize the fields Xj‘ such that
+
+
+                                       ~XP(YPXV(Z)         -     cyy;,2       as y+z                                  (B.1)
+    With this normalization,
+
+
+                                  ((~Xp(Y)~XV(Z)))        = xs’~wi(Y)(ImR)iilWj(Z)                                    (B.2)   -=
+
+
+    where in this section (( )) d enotes the correlator               normalized by the partition         function.     We
+
+    use the convention d2y E &dy A dg.
+
+                                                               59
+     The result of inserting         s d2y8Xp(y)aXj‘(y)            in a correlator          may be divided into two
+parts using Wick’s theorem-one               where 8Xp(y)          contracts        with     cYXj‘(y), and the other
+where both aXp(y)       and aXp(y)        contracts with the other fields in the correlator.                      The part
+involving the contraction        of 8X“(y)     with aXp(y)          may be written            as,
+
+                            rd        d2ytii(y) (Imfl);i’Uj(y)A$f)            = gdA$)                                     (B-3)
+                                 /
+where d is the dimension of space-time and g is the genus of the surface.
+    Let us now turn to the terms other than the one involving                                  the self contraction           of
+8Xp(y)   with aXp(y).     These terms may be written                  as, 26
+
+
+                                 / d2Y~y(Xp(Y)8Xp(y)
+                                            ni K(xi)
+                                                  ---)                                                                   (B.4
+where . . . denote the insertion of the picture changing operators and the beltrami                                   differen-
+tials. In order to get a non-vanishing          boundary contribution                from (B-4) we need a pole in
+Y of the form (a - Qo)-l.        This can happen near an operator aXu(y,)                             or cik.x(yo).     Now,
+
+             x”M~xp(Ymu(Yo)                   -XU(y)     (g -1go)2        - 3X”(y)         (B _‘~o)
+
+
+                                              -WYo)       (g -lgoJ2        + non - singular terms                         W)
+
+
+Thus there is no single pole near an operator aXV(yo)                      ( or any of its derivatives)          and hence
+(B.4) does not receive any boundary               contribution        from operators            of this form.          On the
+other hand, 27
+
+            Xp(y)8Xp(y)eik’x(Yo)             - TifiI))        eik’X(YO)     + non     _ singular        terms             (B-6)
+
+
+  26 Note that the rule of integration over y (which was originally the location of the
+puncture) is to cut out small holes around the locations of the vertex operators and the
+picture changing operators, and to restrict the region of integration to be outside these
+holes. This can be traced to the fact for any finite t none of the vertex operators or                                             -=
+the picture changing operators can actually coincide with the puncture, they are always
+a distance ItI 3 away from the puncture.    As a result we do not have to worry about
+delta-function contact terms.
+  27 The operator ik . X(yo)eik’X(yo) may be defined as kj‘&eik’X(Yo).
+
+                                                         60
+Thus (B.4) may be written     as,
+
+
+                         c f (-$)( y$’ rpj(Zj)...)
+                          i Iy--Zil=C   i
+                             =-     C(iki    ’X(Zi) n Vj(Zj) . . .)
+                                     i               j                                         P-7)
+                             =-c     i
+                                         k;$&)
+                                                 i
+
+
+    Let X be the string loop expansion parameter             and 2’ the string tension.   Then from
+
+dimensional   analysis we get, 28
+
+                                     j@) = T+Ag-lf(kJfi)                                       (B.8)
+
+
+where f is some function    of the momenta.          Then from (B.3) and (B.7) we see that,
+
+
+
+                /
+                    d2y(axqy)aXqy)          j--J v&i).    . .) = (dX-&   + w-&p                (B-9)
+                                              i
+
+This proves the soft dilaton theorem.
+
+
+
+
+ 28 Here we are using dimensionless vertex operators, thus A 2’ has the same dimension
+as the cosmological constant in d dimensions.
+
+                                                     61
+                                          References
+
+    PI E. Verlinde and H. Verlinde, Phys. Lett. 192B (1987) 95.
+    PI J. J. Atick, J. Rabin and A. Sen, preprint IASSNS-HEP-87/45       (SLAC-PUB-4420),
+         Nucl. Phys. B, in press.
+
+.   PI H. Verlinde, Utrecht preprint, THU-87/26.
+     [41 J. J. Atick, G. Moore and A. Sen, preprint IASSNS-HEP-87/61 (SLAC-PUB-4463).
+     PI D. Friedan, Private communication.
+     PI  G. Moore and A. Morozov, preprint IASSNS-HEP-87/47.
+     PI J. J. Atick and A. Sen, Nucl. Phys. B290 (1988) 157.
+     PI D. Friedan, E. Martinet and S. H. Shenker, Nucl. Phys. B271 (1986) 93.
+     PI E. Martinet, Phys. Lett. B171(1986)189
+    PO1  V. Knizhnik, Phys. Lett. B196(1987)473
+    PI A. Morozov and A. Perelomov, Phys. Lett. B199(1987)209
+    WI A. Morozov, preprint ITEP-87 no.143
+    PI   0. Lechtenfeld and A. Parkes, preprint CCNY-HEP-87/10
+    PI A.A. Voronov, “A formula for the Mumford measure in superstring theory,” preprint;
+         M. Baranov and A. Schwarz, “On the multiloop contribution    to the string theory,”
+         Int. J. Mod. Phys. A3(1987)28
+    1151 M. Dine and N. Seiberg, Phys. Rev. Lett. 57 (1986) 2625.
+    1161 M. Rothstein, Proc. Am. Math. Sot. 95(1985)255; M. Eastwood and C. LeBrun, Am.
+         J. Math. 108(1986)1177;    C. LeBrun and M. Rothstein, “Moduli of Super Riemann
+         Surfaces” IAS preprint
+    P71 P. Deligne and D. Mumford, Publ. I.H.E.S. 36(1969)75
+    PI D. Mumford, L’ens. Math., 23 (1977) 39.
+    PI See e.g. R. Hartshorne, Algebraic Geometry Springer GTM 52, p. 215
+    PO1E. Martinet, Nucl. Phys. B281 (1987) 157.
+    PI V. Knizhnik, Phys. Lett. 178B (1986) 21.
+    PI See ref. [ 191 above, expecially ch.2. sec.5
+    PI   S. Wolpert, Am. J. Math. 107(1985)1485
+    PI P. Griffiths and J. Harris, Principles of Algebraic Geometry, John Wiley and Sons,
+         New York (1978), p.207.
+    PI See e.g. the discussion in [24] , especially ch. 1, section 3.
+    P61  D. Friedan and S. H. Shenker, Nucl. Phys. B281 (1987) 509; Phys. Lett. 175B (1986)
+          287.
+    WI M. Namazie,K. S. Narain and M. H. Sarmadi, Phys. Lett. 177B (1986) 329
+    PI H. Kawai, D. C. Lewellen and S.-H. H. Tye, Nucl. Phys. B288 (1987) 1; I. Antoniadis,
+          C, Bachas and C. Kounnas, Nucl. Phys. B289 (1987) 87; W. Lerche, D. Lust and A.
+          N. Schellekens, Nucl. Phys. bffam B287 (1987) 477.
+
+                                               62
+    PI M. Green, J. H. Schwarz and E. Witten, Superstring theory ~01s. I, II (Cambridge
+       University Press, 1986).
+    PO1D. Mumford, Tutu Lectures on Theta, Birkhauser, Boston 1983.
+    WI M. Green and N. Seiberg, “Contact Interactions in Superstring Theory” preprint,
+       IASSNS-HEP-87/38
+.   PI M. Ademollo, A. D’Adda, R. D’Auria, F. Gliozzi, E. Napolitano, S. Sciuto and P. Di
+       Vecchia, Nucl. Phys. B94 (1975) 221.
+    PI A. Sen, preprint, SLAC-PUB-4383 (1987).
+    WI A. A. Belavin and V. G. Kniznik, Phys. Lett. 168B (1986) 201; Sov. Phys. JETP 64
+       (1986) 214 [ = ZhETF 91 3641.
+    PI E. Gava, R. Iengo, T. Jayaraman and R. Ramachandran, Phys. Lett. 168B (1986)
+       207.
+    WI R. Iengo, Phys. Lett. 186B (1987) 52.
+    WI S. Weinberg, Proceedings of the DPF meeting of APS held at Eugene, Oregon, 1985,
+       Ed. R. Hwa, (World Scientific, Singapore, 1986)
+    PI N. Seiberg, Phys. Lett. 187B (1987) 56.
+-   w V. Kaplunovsky, in preparation
+    PO1E. Witten, Nucl. Phys. B276 (1986) 291.
+    PI W. Fischler and L. Susskind, Phys. Lett. 171B (1986) 383; B173 (1986) 262.
+    PI G. Moore, Nucl. Phys. 293B (1987) 139; “Vanishing vacuum energies for nonsupersym-
+       metric strings,n IAS preprint IASSNS-HEP-87/59
+
+
+
+
+                                             63
+

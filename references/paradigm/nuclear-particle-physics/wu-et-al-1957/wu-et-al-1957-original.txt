@@ -1,0 +1,273 @@
+                                                LETTERS TO       TH E E D I TOR                                                   1413
+
+The branching ratio of the two modes of decay of Fm'",           come. The beta-particle counter should be placedi~side
+i.e., E.C./n, was found to be about 8.5 which gives —            the demagnetization    cryostat, and the radioactive
+   89.5% decay by electron capture and        10.5% by           nuclei must be located in a thin surface layer and
+alpha emission. It was not possible to measure the               polarized. The schematic diagram of the cryostat is
+cross section for the Cf'"(n, 3n)Fm'" reaction because           shown in Fig. 1.
+Fm'" could also be produced from other californium                   To detect beta particles, a thin anthracene              crystal
+isotopes in the target.                                          'in.
+                                                                 —
+                                                                 ,    in diameter)& '6 in. thick is located inside the
+                                                                                               —,
+
+   A previous publication4 on a possible identification          vacuum chamber about 2 cm above the Co~ source.
+of the Fm'" gave the values of 6.85&0.04 Mev for                 The scintillations are transmitted through a glass
+the alpha-particle energy, and a half-life &10 days.             window and a Lucite light pipe 4 feet long to a photo-
+   It is a pleasure to thank the crew of the 60-inch             multiplier (6292) which is located at the top of the
+cyclotron for their extremely careful and skillful oper-         cryostat. The Lucite head is machined to a logarithmic
+ation of the machine during the bombardment. We                  spiral shape for maximum light collection. Under this
+wish to thank Professor Glenn T. Seaborg for his                 condition, the Cs"' conversion line (624 kev) still
+continued interest.                                              retains a resolution of 17%. The stability of the beta
+  * On leave from the Israel Atomic Energy Commission, Weiz-     counter was carefully checked for any magnetic or
+mann Institute of Science, Rehovoth, Israel.                     temperature effects and none were found. To measure
+  'Thompson, Ghiorso, Harvey, and Choppin, Phys. Rev. 93,        the amount of polarization of Co", two additional NaI
+908 (1954).
+  ~
+    Harvey, Chetham-Strode, Ghiorso, Choppin, and Thompson,      gamma scintillation counters were installed, one in
+Phys. Rev. 104, 1315 (1956).                                     the equatorial      plane and one near the polar
+  'Thompson, Harvey, Choppin, and Seaborg, J. Am. Chem.          position. The observed gamma-ray anisotropy was
+Soc. 76, 6229 (1954); Choppin, Harvey, and Thompson, J.
+Inorg. and Nuclear Chem. 2, 66 (1956).                           used as a measure of polarization, and, effectively,
+  4
+    Friedman, Gindler, Barnes, Sjoblom, and Fields, Phys. Rev.   temperature. The bulk susceptibility was also mon-
+102, 585 (1956).                                                 itored but this is of secondary significance due
+                                                                 to surface heating effects, and the gamma-ray ani-
+                                                                 sotropy alone provides a reliable measure of nuclear
+ Experimental         Test of Parity Conservation                polarization. Specimens were made by taking good
+                     in Beta Decay*                              single crystals of cerium magnesium nitrate and growing
+                                                                 on the upper surface only an additional crystalline layer
+      C. S. WU, Cotumbia University,     1Vem   York, %em York   containing Co". One might point out here that since the
+                               AND                               allowed beta decay of Co~ involves a change of spin of
+E. AMBLER) R. W. HAYwARD) D. D. HQPPEs) AND R, P. HUDsoN)                                      ~Ocm
+        National, Bureau of Standards,   W'ashington,   D. C.                                         —LUCITE     ROD
+                  (Received January 15, 1957)
+                                                                                                      ~PUMPING     TUBE FOR
+                                                                                                                   SPACE
+' 'N a recent paper' on the question     of parity in weak
+                                                                              No                        VACUUM
+
+
+~ - interactions, Lee and Yang critically surveyed the
+experimental information concerning this question and
+reached the conclusion that there is no existing evidence
+either to support or to refute parity conservation in weak                             4I. 5
+interactions. They proposed a number of experiments on
+beta decays and hyperon and meson decays which would
+provide the necessary evidence for parity conservation
+                                                                                                      — RE-ENTRANT
+                                                                                                        VACUUM SPACE
+or nonconservation. In beta decay, one could measure
+the angular distribution of the electrons coming from
+beta decays of polarized nuclei. If an asymmetry in the
+distribution between 8 and 180' —    8 (where 8 is the angle
+between the orientation of the parent nuclei and the
+momentum of the electrons) is observed, it provides
+unequivocal proof that parity is not conserved in beta
+                                                                        MUTUAL
+                                                                        THERMOMETER
+                                                                                   INDUCTANCE
+                                                                                         COILS~
+                                                                                   SPECIMEN~
+                                                                                                      r   ANTHRACENE
+
+
+                                                                                                          46 cm
+                                                                                                                        CRYSTAL
+
+
+
+decay. This asymmetry effect has been observed in the                   HOUSING OF
+case of oriented Co~.                                                   Ce Mg NITRATE
+   It has been known for some time that Co" nuclei can                                                            Nal
+
+be polarized by the Rose-Gorter method in cerium
+magnesium (cobalt) nitrate, and the degree of polari-
+zation detected by measuring the anisotropy of the
+succeeding gamma rays. ' To apply this technique to the
+present problem, two major difhculties had to be over-               FrG. 1. Schematic drawing of the lower part of the cryostat.
+                                                                   LETTE RS TO THE ED I TOR
+one unit and no change of parity, it can be given only                                                     The sign of the asymmetry coeAicient, o., is negative,
+by the Gamow-Teller interaction. This is almost im-                                                     that is, the emission of beta particles is more favored in
+perative for this experiment. The thickness of the                                                      the direction opposit. e to that of the nuclear spin. This
+radioactive layer used was about 0.002 inch and con-                                                    naturally implies that the sign for Cr and Cr' (parity
+tained a few microcuries of activity. Upon demagnetiza-                                                 conserved and pa. rity not conserved) must be opposite.
+tion, the magnet is opened and a vertical solenoid is                                                   The exact evaluation of o. is difficult because of the
+raised around the lower part of the cryostat. The                                                       many eA'ects involved. The lower limit of n can be
+whole process takes about 20 sec. The beta and gamma                                                    estimated roughly, however, from the observed value
+counting is then started. The beta pulses are analyzed                                                  of asymmetry corrected for backscattering. AL velocity
+on a 10-channel pulse-height analyzer with a counting                                                   v(c=0.6, the value of n is about 0.4. The value of
+interval of 1 minute, and a recording interval of about                                                 (I,)/I can be calculated from the observed anisotropy
+40 seconds. The two gamma counters are biased to                                                        of the gamma radiation to be about 0.6. These two
+accept only the pulses from the photopeaks in order to                                                  quantities give the lower limit of the asymmetry
+discriminate against pulses from Compton scattering.                                                    parameter P(n P(=I, )/I) approximately equal to 0. 7.
+   A large beta asymmetry was observed. In Fig. 2 we                                                    In order to evaluate o, accurately, many supplementary
+have plotted the gamma anisotropy and beta asym-                                                        experiments must be carried out to determine the
+metry vs time for polarizing field pointing up and                                                      various correction factors. It is estimated here only to
+pointing down. The time for disappearance of the beta                                                   show the large asymmetry effect. According to I-ee and
+asymmetry coincides well with that of gamma ani-                                                        Yang' the present experiment indicates not only that
+sotropy. The warm-up time is generally about 6 minutes,                                                 conservation of parity is violated but also that invari-
+and the warm counting rates are independent of the                                                      ance under charge conjugation is violated. 4 Further-
+field direction. The observed beta asymmetry does not                                                   more, the invariance under time reversal can also be
+change sign with reversal of the direction of the de-                                                   decided from the momentum dependence of the asym-
+magnetization field, indicating that it is not caused by                                                metry parameter P. This effect will be studied later.
+remanent magnetization in the sample.                                                                      The double nitrate cooling salt has a highly aniso-
+                                                                                                        tropic g value. If the symmetry axis of a crysial is not
+           l.3
+                                                                                                        set parallel to the polarizing field, a small magnetic
+                              GAMMA-AN           I   SOTROPY                                            field vill be produced perpendicular to the latter. To
+                              0) EQUATORIAL                    COUNTER                                  check whether the beta asymmetry could be caused by
+                               b) POLAR COUNTER
+           I. I                                                                                         such a magnetic field distortion, we allowed a drop of
+   w A                                           x
+                                                                   g
+                                                                       ~                                CoC12 solution to dry on a thin plastic disk and cemented
+     ld
+            I.O                              x        ,X                    4   ' „                     the disk to the bottom of the same housing. In this way
+     K                                                         ~       x        x
+                                                                                                        the cobalt nuclei should not be cooled su%ciently to
+   +
+   Z Z
+           0'9
+                                                                                                        produce an appreciable nuclear polarization, whereas
+     I—
+   P Z                                                                                                  the housing will behave as before. The large beta asym-
+     o     O.8
+
+     V                                                                                                  mef. ry was not observed. Furthermore, to investigate
+           0.7—                                                                                         possible internal magnetic effects on the paths of the
+                                                           I           I
+                                             I             I           I                                electrons as they find their way to the surface of the
+                                                                                FROM (a) 8(b)
+           0.3
+                                        OPY          CALCULATED
+                                                                                                        crystal, we prepared another source by rubbing CoC1&
+                                       ~i~ ) —W(0)
+                                                                                                        solution on the surface of the cooling salt until a
+                                       W(~up)
+                                                                                                        reasonable amount of the crystal was dissolved. AVe then
+                                        0TH POLARIZING                              F I ELD
+                                            DOWN                                                        allowed the solution to dry. No beta asymmetry was
+           O. I
+                                                                                                        observed with this specimen.
+                                                                                                           3lore rigorous experimental checks are being initi-
+                                             I             I           I              I       I
+                                                                                                        ated, but in view of the important implications of these
+          I.20
+      X
+                                             METRY                     (AT PULSE
+                                                                            HEIGHT        IOV)
+                                                                                                        observations, we report them now in the hope that they
+                                                                                     EXCHANGE           Diay stimulate and encourage further experimental
+   u n,                                                                               GAS IN
+                                                                                                        investigations on the parity question in either beta or
+     cf
+          I.OO                                                                                          hyperon and meson decays.
+  Z Q
+                                                                                                           The inspiring discussions held with Professor T. D.
+  0&z O3O                                                                                               Lee and Professor C. N. Yang by one of us (C. S. Ku)
+  ~ oO                                                                                                  are gratefully acknowledged.
+          0.80
+                                                                                                           * YVork partially supported by the U. S. Atomic Energy
+                      I            I
+                  0   2
+                          I
+
+                          4        6        8
+                                             I             I           I              I       I
+                                                                                                        Commission.
+                              T ME
+                               I       IN
+                                                       IO
+                                             M I NU T ES
+                                                                       l2            I4       16   I8     ' T. D. Lee and C. N. Yang, Phys. Rev. 104, 254 (1956).
+                                                                                                          ~
+                                                                                                           Ambler, Grace, Halban, Kurti, Durand, and Johnson, Phil.
+           FIG. 2. Gamma anisotropy and beta asymmetry for                                              Mag. 44, 216 (1953).
+             polarizing field pointing up and pointing down.                                             ' Lee, Oehme, and Yang, Phys. Rev. (to be published' ).
+                                                       LETTERS TO THE              E D I TOR                                                  14i5
+   'Their arguments are as follows: From the He' recoil experi-               VI. The measured g value and the angular distribu-
+ment   and from Eq. (A-4) of reference 1 one concludes that
+(~ Cz~'+    Cz')')/(~ Cr~'+ Cr'~') & . Hence, by comparing Eq.             tion in (2) lead to the very strong probability that the
+                                                                           spin of the p+ is -', .'
+                                            —',
+               ~                  I
+
+(16) of reference 3 Lsee also Eq. (A-6) of reference 1j, one con-
+cludes that the present large asymmetry is possible only if both              VII. The energy dependence of the observed asym-
+conservation of parity and invariance under charge conjugation
+are violated.                                                              metry is not strong.
+                                                                              VIII. Negative muons stopped in carbon show an
+                                                                           asymmetry (also leaked backwards) of a —1/20, i.e. ,
+                                                                           about 15/o of that for tr+.
+Observations of the Failure of Conservation                                   IX. The magnetic moment of the p, , bound in
+  of Parity and Charge Conjugation in                                      carbon, is found to be negative and agrees within
+      Meson Decays: the Magnetic                                           limited accuracy with that of the p+. "
+        Moment of the Free Muon*                                              X. Large asymmetries are found for the e+ from
+                   RICHARD Lo GARAVINpf LEON M LEDERMAN)
+                                                   e
+                                                                           polarized p+ beams stopped in polyet. hylene and
+                            AND MARCEL WEINRICH                            calcium. Nuclear emulsion (as a, target in Fig. 1) yields
+              I'1fysics Depart~nent, Nevis cyclotron Laboratories,         an asymmetry of about half that observed in carbon.
+                   Columbia University, Irvzngton-on-Hudson,
+                              Nez Vork, Ne'er York
+                         (Received January 15, 1957)                                                      85 MEV
+                                                                                                       PION   BEAM
+
+            EE and Yang' ' have proposed that the long held                          CA
+~   -   &
+      space-time principles of invariance under charge
+conjugation, time reversal, and space reflection (parity)
+                                       "
+are violated by the "weak. interactions responsible for
+                                                                                                                        E- IN IT I AT I N G
+                                                                                                                        NTERS (4"X4")
+
+decay of nuclei, mesons, and strange particles. Their
+hypothesis, born out of the ~ —   0 puzzle, 4 was accom-
+panied by the suggestion that confirmation should be
+sought (among other places) in the study of the succes-
+sive reactions
+                                x+~p++ v,
+                                                                                                                         AG NET I Z IN G
+                                                                                                                          CURRENT
+                                p+ +6++ 2 v.                         (2)
+                                                                                                                        CARBON      TARGET
+They have pointed out that parity nonconservation                                                         L
+implies a polarization of the spin of the muon emitted                                    (q.   co&                  MAGNETIC     SHIELD
+from stopped pions in (1) along the direction of motion                                         )     s
+and that furthermore,        the angular distribution        of               FIG. 1. Experimental arrangement. The magnetizing coil was
+electrons in (2) should serve a, s an analyzer for the muon                close wound directly on the carbon to provide a uniform vertical
+                                                                           fIeld of 79 gauss per ampere.
+polarization. They also point out that the longitudinal
+polarization of the muons offers a natural way of
+                                                                              The experimental arrangement is shown in Fig. 1.
+determining the magnetic moment. ' Confirmation of
+                                                                           The meson beam is extracted from the Nevis cyclotron
+this proposal in the form of preliminary results on
+                                                                           in the conventional manner, undergoing about 120' of
+P decay of oriented nuclei by Wu et aL reached us
+                                                                           magnetic defiection in the cyclotron fringing field and
+before this experiment was begun. 6
+                                                                           about —    30 of deflection and mild focusing upon
+   By stopping, in carbon, the p+ beam formed by for-
+                                                                           emerging from the 8-ft shielding wall. The positive
+ward decay in Right of x+ mesons inside the cyclotron,
+                                                                           beam contains about 10'~ of muons which originate
+we have performed        the meson experiment',         which
+establishes the following facts:                                           principally in the vicinity of the cyclot. ron target by
+   I. A large asymmetry is found for the electrons in                      pion decay-in-Bight. Eight inches of carbon are used
+                                                                           in the entrance t.elescope to separate the muons, the
+(2), establishing that our tr+ beam is strongly polarized.                 mean range of the "85-"3Iev pions being          5 in. of
+   II. The angular distribution of the electrons is given                  carbon. This arrangement brings a maximum number
+by 1+a cose, where 0 is measured from the velocity
+vector of the incident p's. We find c= —      -'; with an esti-
+                                                                           of muons to rest in the carbon target. The stopping of
+mated error of 10'%%uq.                                                    a muon is signalled by a fast 1—2 coincidence count.
+   III. In reactions (1) and (2), parity is not conserved.                 The subsequent beta decay of the muon is detected by
+   IV. By a theorem of Lee, Oehne, and Yang, ' the                         the electron telescope 3—4 which normally requires a
+observed asymmetry        proves that invariance under                     particle of range )II g/cm'(      25-3&fev electrons) to
+charge conjugation is violated.                                            register. This arrangement has been used to measure
+   4'. The g value (ratio of magnet. ic moment to spin)                    the lifetimes of p+ and p, mesons in a vast number of
+for the (free) p+ particle is found to be +2.00&0.]0,                      elements. ' Counting rates are normally     20 electrons/
+

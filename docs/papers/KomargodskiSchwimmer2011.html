@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Komargodski and Schwimmer's 2011 four-dimensional a-theorem paper.">
+  <title>On Renormalization Group Flows in Four Dimensions — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 098</span></div>
+      <p class="kicker">Formal reconstruction · Dilaton effective action, anomaly matching, forward dispersion, strict positivity, a monotone spectral-tail function, a compensator extension to general flows, an explicit massive-scalar check, two grounded shared-semantic adapters, and four retained open questions</p>
+      <h1>On Renormalization Group Flows in Four Dimensions</h1>
+      <p class="subtitle">How the Euler-anomaly difference becomes a low-energy scattering coefficient and why unitarity makes it positive</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Z. Komargodski and A. Schwimmer</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.KomargodskiSchwimmer2011</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">For a four-dimensional flow equipped with the encoded dilaton construction, anomaly matching isolates the Euler-anomaly difference in the coefficient of the forward four-dilaton amplitude. Analyticity, crossing symmetry, the physical-sheet identification of its imaginary part, high-energy contour closure, convergence, the optical theorem, and a strictly positive nontrivial cross section turn that coefficient into a positive weighted spectral integral. With a positive decay constant, the checked deduction is <em>a</em><sub>IR</sub> &lt; <em>a</em><sub>UV</sub>. Separately supplied spectral-tail endpoint and nesting calculations yield a running function that takes the fixed-point anomaly values and does not increase toward the infrared. The moduli-space route imports the low-energy effective-action route; the general-flow route instead builds a compensated theory for relevant deformations, recovers the original matter dynamics in a weak-spectator limit, matches the total anomaly, and proves both strict endpoint ordering and monotone interpolation. An independent one-loop massive-scalar calculation reproduces twice the free-scalar anomaly difference and its pair-production threshold. Four broader questions remain explicitly open; the Cardy question retains the exact local-versus-global intermediate-scale comparison.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">5 routes · 66 semantic claims · 66 sourced steps · 4 independent roots · 1 dilaton effective-action route · 1 dependent moduli-space proof · 1 independent general compensator proof as the main route · 1 independent free-scalar calculation check · 1 independent open-obligations route · 2 grounded shared-framework adapters · 28 physically inhabited boundaries</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal argument begins with a spectator dilaton for spontaneously broken conformal symmetry. At four-derivative order, invariant terms are on-shell trivial, the flat-space Euler-anomaly action contributes the anomaly difference, the Weyl-anomaly term vanishes, and the removable contact term does not enter scattering. Once these four sources are combined with the normalization of the actual complex amplitude, the forward low-energy coefficient is fixed by <em>a</em><sub>UV</sub> − <em>a</em><sub>IR</sub>.</p>
+        <p>The next step is dispersive rather than algebraic. A named collection of analyticity, crossing, imaginary-part, contour, and convergence assumptions is combined with imported optical-theorem and integration statements. For a unitary, nontrivial flow, the total cross section is nonnegative and strictly positive on a nonempty energy interval. The anomaly difference is therefore a positive multiple of a weighted cross-section integral, giving the strict four-dimensional <em>a</em>-theorem. A separately defined tail integral supplies an interpolating function once its endpoint and nesting properties are provided.</p>
+        <p>The formalization keeps three extensions distinct. The moduli-space proof consumes the low-energy route as an explicit dependency. The general proof has no route dependency: it reconstructs the same low-energy data through a compensator construction and total anomaly matching before applying the dispersive engine. The free massive scalar is an independent one-loop consistency check, not the proof of the general theorem. Gradient flow, the relation between the local running <em>a</em>(&mu;) and Cardy's global sphere-trace quantity at an intermediate scale, a correlator-only proof, and a three-dimensional analogue remain open obligations.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every physical statement below comes only from <code>KomargodskiSchwimmer2011.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The edition does not silently prove the effective-action calculations, contour dispersion, optical conversion, cross-section integral positivity, spectral-tail endpoint or nesting calculations, or the Appendix B loop integral. Those remain named proposition-valued inputs. Route certificates establish predecessor availability only; every nonempty-premise step reopens its exact <code>ClaimsHold</code> map before applying a paper-local theorem. It also does not identify the moduli-space and relevant-deformation constructions, infer monotonic interpolation from endpoint positivity alone, identify the local running <em>a</em>(&mu;) with the global sphere quantity from endpoint agreement, or present any of the four open questions as resolved.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#effective-action">2 · Effective action</a><a href="#dispersion">3 · Dispersion and positivity</a><a href="#moduli-route">4 · Moduli-space route</a><a href="#general-route">5 · General flows</a><a href="#running-function">6 · Running function</a><a href="#free-scalar">7 · Scalar check</a><a href="#shared-semantics">8 · Shared semantics</a><a href="#open-questions">9 · Open questions</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>One dispersive mechanism appears in two logically different proofs</h2></div>
+        <p class="lead dropcap">The source map distinguishes five routes. The low-energy effective-action route feeds the moduli-space proof. The general-flow proof is a separate root because it constructs its own compensated setup and low-energy data. The scalar calculation and the open-question inventory are independent again. This route structure prevents a special moduli-space argument or an illustrative one-loop example from being mistaken for the general theorem.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-independent"><div class="route-node primary"><strong>Dilaton low-energy theorem</strong><span>four-derivative sources · anomaly matching · actual forward amplitude</span></div><div class="route-node entropy"><strong>General compensator proof</strong><span>relevant deformation · weak spectator · anomaly matching · dispersion</span></div><div class="route-node mode"><strong>Free massive scalar</strong><span>compensated coupling · one-loop coefficients · threshold</span></div><div class="route-node warning"><strong>Open questions</strong><span>gradient flow · Cardy relation · correlators · odd dimensions</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ the only declared route dependency</div>
+          <div class="route-node extension"><strong>Moduli-space proof</strong><span>imports the low-energy route, then adds unitarity, dispersion, positivity, and spectral tails</span></div>
+          <figcaption id="route-caption">Figure 1. Five named routes with four independent roots. The general route repeats the relevant low-energy and dispersive chain inside its own compensated semantics; it is not declared to depend on the moduli route.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status in the source map</th><th>What remains explicit</th></tr></thead><tbody>
+          <tr><td>Broken conformal symmetry to a massless spectator dilaton</td><td><span class="status interpretation">physical principle</span></td><td>The spontaneously broken setup is a premise, not derived from generic RG flow data.</td></tr>
+          <tr><td>Four-derivative action to invariant and Euler contributions</td><td><span class="status deferred">deferred calculations</span></td><td>On-shell triviality and the Euler coefficient are supplied calculation outputs.</td></tr>
+          <tr><td>Weyl and scheme terms to zero scattering contribution</td><td><span class="status deduction">paper derivations</span></td><td>Conformal flatness and the removable local counterterm are retained.</td></tr>
+          <tr><td>Amplitude data to the low-energy theorem</td><td><span class="status deduction">checked logical composition</span></td><td>The complex amplitude has an explicit order-four remainder predicate.</td></tr>
+          <tr><td>Unitarity and dispersion to the cross-section sum rule</td><td><span class="status deferred">imported results and calculations</span></td><td>Optical theorem, scattering, contour, conversion, and positivity principles remain parameters.</td></tr>
+          <tr><td>Positive sum rule to strict endpoint ordering</td><td><span class="status deduction">checked real inequality</span></td><td>Positive decay constant and strictly positive integral are required.</td></tr>
+          <tr><td>Spectral-tail formula to monotone interpolation</td><td><span class="status deferred">definition + deferred endpoint/nesting calculations</span></td><td>Strict endpoint ordering alone does not supply a running function.</td></tr>
+          <tr><td>Compensated theory to original matter flow</td><td><span class="status approximation">controlled weak-spectator approximation</span></td><td>Mass recovery at unit vacuum expectation value is exact; dynamical recovery is controlled.</td></tr>
+          <tr><td>Free scalar action to loop coefficients</td><td><span class="status deferred">deferred one-loop calculation</span></td><td>The displayed coefficients and branch threshold are exact outputs of the named input.</td></tr>
+          <tr><td>Four discussion questions</td><td><span class="status open">open obligations</span></td><td>No downstream theorem closes them.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="effective-action">
+        <div class="section-head"><span class="section-number">02</span><h2>The Euler anomaly is isolated in the forward four-dilaton coefficient</h2></div>
+        <p class="lead">For a selected RG flow, write the Euler-anomaly values at the two fixed points as <em>a</em><sub>UV</sub> and <em>a</em><sub>IR</sub>. Their difference is the quantity whose sign the paper will determine.</p>
+
+        <div class="equation" id="eq-anomaly-difference">
+          a<sub>UV</sub> = a(ultraviolet, Euler),
+          &nbsp; a<sub>IR</sub> = a(infrared, Euler),
+          &nbsp; &Delta;a = a<sub>UV</sub> − a<sub>IR</sub>.
+          <span class="condition">paper-local definitions <code>AUV</code>, <code>AIR</code>, and <code>AnomalyDifference</code></span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>In the spontaneously broken conformal setup, the normalized four-derivative coefficient is decomposed into every source represented by the Lean vocabulary. The invariant part is on-shell trivial. Total Euler-anomaly matching fixes the Euler part to &Delta;<em>a</em>. The Weyl-squared contribution vanishes in the conformally flat background, and the scheme-dependent contact term does not affect this scattering amplitude.</p>
+
+        <p>The inhabited Weyl witness has g=1, g'=4, tau=0, tau'=log(2), Omega=1, and Omega'=1/2, preserving ghat=Omega^2 g=1. Its (a_UV,a_IR)=(3,1) and (c_UV,c_IR)=(5,7): the changing Weyl anomaly still contributes zero to flat dilaton scattering. With f=2 and (s,t,u)=(1,0,-1), the full and forward amplitudes both equal 1/4.</p>
+
+        <div class="equation" id="eq-source-decomposition">
+          c<sub>norm</sub>
+          = c<sub>inv</sub> + c<sub>Euler</sub> + c<sub>Weyl</sub> + c<sub>contact</sub>,
+          <br>
+          c<sub>inv</sub> = 0,
+          &nbsp; c<sub>Euler</sub> = &Delta;a,
+          &nbsp; c<sub>Weyl</sub> = 0,
+          &nbsp; c<sub>contact</sub> = 0,
+          <br>
+          therefore &nbsp; c<sub>norm</sub> = &Delta;a.
+          <span class="condition">§2; invariant and Euler statements are deferred calculations, while the two eliminations are paper derivations</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>The formalization does not stop at an abstract coefficient. It records the actual complex forward amplitude, a remainder that is fourth order at the origin, and the normalization relating its quadratic coefficient to the effective action.</p>
+
+        <div class="equation" id="eq-low-energy-amplitude">
+          A(s) = c<sub>2</sub>s<sup>2</sup> + R(s),
+          &nbsp; R(s) = O(s<sup>4</sup>),
+          <br>
+          f<sup>4</sup>c<sub>2</sub> = 2c<sub>norm</sub> = 2&Delta;a.
+          <span class="condition">equation (3.4); the order-four property is an explicit predicate rather than an analytic proof</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Dilaton low-energy theorem</span><span class="status deduction">checked from six component claims</span></div><p>Given on-shell invariant triviality, the Euler contribution, absence of Weyl and scheme contributions, the complete coefficient decomposition, and the normalized amplitude data, Lean derives both <em>c</em><sub>norm</sub> = &Delta;<em>a</em> and <em>f</em><sup>4</sup><em>c</em><sub>2</sub> = 2&Delta;<em>a</em>, while retaining the actual amplitude expansion.</p><span class="source-anchor"><code>low_energy_theorem_from_components</code> · <code>low_energy_theorem_exposes_actual_forward_amplitude</code> · §§2–3</span></div>
+      </section>
+
+      <section id="dispersion">
+        <div class="section-head"><span class="section-number">03</span><h2>Analyticity turns the low-energy coefficient into a positive spectral integral</h2></div>
+        <p class="lead">The dispersive step has a deliberately visible hypothesis bundle. The forward amplitude is analytic on the physical sheet, is crossing symmetric, has the declared real-axis imaginary part, permits the high-energy contour to close, and has a convergent dispersion integral. None of these analytic facts is inferred merely from the effective action.</p>
+
+        <p>The positive optical witness has s=2, sigma(s)=1, Im A(s)=2, both weighted integrands=1/4, and weighted cross-section integral=pi/8. With f=2 the exact f^4/pi prefactor yields anomaly difference=2. Nonnegative zero scattering, crossing, analyticity, contour closure, convergence, and the integrated sum rule are separated by independent physical countermodels.</p>
+
+        <div class="equation" id="eq-dispersive-assumptions">
+          A(−s) = A(s),
+          &nbsp; Im A(s) = ImA<sub>declared</sub>(s),
+          <br>
+          A is analytic on the physical sheet,
+          the high-energy contour closes,
+          and the weighted imaginary-part integral converges.
+          <span class="condition">five analytic assumptions plus the inhabited source-valued optical/dispersion witness in <code>HasDispersiveAssumptions</code></span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>Unitarity is connected to scattering through two imported principles. The first supplies the optical theorem and pointwise nonnegativity of the total dilaton cross section. The second says that a unitary nontrivial flow has a nonzero scattering channel: there is a nonempty positive-energy interval on which the cross section is strictly positive.</p>
+
+        <div class="equation" id="eq-optical-theorem">
+          Im A(s) = s&nbsp;&sigma;(s) &nbsp; for s &gt; 0,
+          <br>
+          &sigma;(s) &ge; 0 &nbsp; for s &gt; 0,
+          and &nbsp; &sigma;(s) &gt; 0 &nbsp; throughout some interval (s<sub>−</sub>,s<sub>+</sub>).
+          <span class="condition">unitarity principle + nontrivial-scattering principle</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>The optical theorem identifies the two weighted integrands pointwise. A supplied contour calculation first writes the anomaly difference using the imaginary part; a supplied integral conversion replaces it with the cross section.</p>
+
+        <div class="equation" id="eq-dispersion-sum-rule">
+          &Delta;a
+          = <span class="fraction"><span>f<sup>4</sup></span><span>&pi;</span></span>
+            &int;<sub>s&gt;0</sub> <span class="fraction"><span>Im A(s)</span><span>s<sup>3</sup></span></span> ds
+          = <span class="fraction"><span>f<sup>4</sup></span><span>&pi;</span></span>
+            &int;<sub>s&gt;0</sub> <span class="fraction"><span>&sigma;(s)</span><span>s<sup>2</sup></span></span> ds.
+          <span class="condition">equations (3.6) and (4.8); contour and integral-conversion outputs are explicit inputs</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>Because <em>f</em> is positive, <em>f</em><sup>4</sup>/&pi; is positive. The nonnegative and nontrivial cross section feeds a separately supplied positive-integral calculation, so the right-hand side is strictly positive. The final inequality is then a checked real-arithmetic deduction.</p>
+
+        <div class="equation conclusion" id="eq-a-theorem">
+          &Delta;a &gt; 0
+          &nbsp; &Longleftrightarrow; &nbsp;
+          a<sub>IR</sub> &lt; a<sub>UV</sub>.
+          <span class="condition">positive decay constant + cross-section sum rule + strict integral positivity</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Strict four-dimensional endpoint theorem</span><span class="status deduction">checked after explicit physical and calculational inputs</span></div><p>The theorem <code>a_theorem_from_dilaton_dispersion</code> exposes the complete dependency chain: low-energy theorem, all five dispersive assumptions, positive decay constant, unitarity, nontriviality, two imported scattering principles, contour calculation, optical conversion, and positive cross-section integral calculation.</p><span class="source-anchor"><code>cross_section_data_from_unitarity_and_nontriviality</code> · <code>cross_section_sum_rule_from_contour_and_optical_theorem</code> · <code>a_theorem_from_positive_sum_rule</code></span></div>
+      </section>
+
+      <section id="moduli-route">
+        <div class="section-head"><span class="section-number">04</span><h2>The moduli-space proof is the special case that imports the low-energy route</h2></div>
+        <p class="lead">The section 3 setup selects a flow whose origin is a moduli-space vacuum. Conformal symmetry is spontaneously broken, the ultraviolet and infrared descriptions are their respective CFTs together with the dilaton, and the total Euler anomaly is matched. A named moduli-space anomaly-matching principle converts that setup into the full six-part low-energy data.</p>
+
+        <div class="equation" id="eq-moduli-setup">
+          origin = moduli space,
+          <br>
+          broken conformal symmetry + massless Nambu–Goldstone dilaton,
+          <br>
+          UV description = CFT<sub>UV</sub> + dilaton,
+          &nbsp; IR description = CFT<sub>IR</sub> + dilaton,
+          <br>
+          total Euler anomaly matched.
+          <span class="condition"><code>ModuliSpaceFlowSetup</code></span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>The source route has one direct dependency: the certified dilaton low-energy theorem. Its semantic certificate then requires the moduli setup, dispersive assumptions, positive <em>f</em>, unitarity and nontriviality, both scattering principles, the contour and conversion calculations, positive-integral calculation, the running-tail formula, and the two tail calculations. From these it certifies both the strict theorem and the monotone function.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Moduli-space route</span><span class="status deduction">dependent special-case proof</span></div><p>Anomaly matching supplies the low-energy data; the common dispersive engine supplies <em>a</em><sub>IR</sub> &lt; <em>a</em><sub>UV</sub>; and the independently provided tail properties supply monotone interpolation.</p><span class="source-anchor"><code>moduli_space_flow_obeys_a_theorem</code> · <code>moduli_space_route_is_semantically_realized</code> · §3</span></div>
+      </section>
+
+      <section id="general-route">
+        <div class="section-head"><span class="section-number">05</span><h2>A conformal compensator extends the argument to explicitly deformed flows</h2></div>
+        <p class="lead">The section 4 route begins from a relevant or marginally relevant deformation, not a moduli-space vacuum. Every relevant mass scale is promoted by a compensator. At unit compensator vacuum expectation value the original mass values are recovered exactly; in the weak-spectator regime the compensated theory recovers the original matter dynamics while coupling the dilaton arbitrarily weakly.</p>
+
+        <div class="equation" id="eq-compensator">
+          M<sub>i</sub> &longmapsto; M<sub>i</sub>&Omega;,
+          &nbsp; &lang;&Omega;&rang; = 1,
+          &nbsp; M<sub>i</sub>&Omega;|<sub>&Omega;=1</sub> = M<sub>i</sub>,
+          <br>
+          M<sub>i</sub> &ll; f
+          &nbsp; &Longrightarrow; &nbsp;
+          weak spectator dilaton and recovered matter dynamics.
+          <span class="condition">equations (4.3)–(4.4); the first recovery is checked algebra, the dynamical recovery is a controlled approximation</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>The compensated matter theory has no operatorial Weyl anomaly in the encoded description. Its endpoints are the ultraviolet and infrared CFTs plus a decoupled dilaton. A bare vacuum-energy term tunes the physical cosmological constant to zero. These conditions are part of the construction; total Euler-anomaly matching is a further premise. A named compensator anomaly-matching principle then supplies the same low-energy data used above.</p>
+
+        <p>The inhabited spectator hierarchy has M=1, f=100, p^2=100, Lambda_UV^2=10000, and Omega=1. Its bare vacuum energy=-3 and induced vacuum energy=3 cancel only through a separate tuning; a unit compensator VEV by itself does not imply weak coupling, an allowed momentum window, operatorial anomaly removal, or vanishing physical vacuum energy.</p>
+
+        <div class="equation" id="eq-general-construction">
+          T<sup>&mu;</sup><sub>&mu;</sub> = 0 &nbsp; in the compensated matter description,
+          <br>
+          physical cosmological constant = 0,
+          <br>
+          construction + total Euler-anomaly matching
+          &Longrightarrow; dilaton low-energy data.
+          <span class="condition"><code>GeneralCompensatorConstruction</code> + <code>CompensatorAnomalyMatchingPrinciple</code></span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <p>Once the common dispersive and running inputs are added, the main theorem returns a conjunction rather than a single inequality: strict endpoint ordering and a monotone interpolating function. Lean also proves that the moduli-space and general constructions have distinct origins, so their setup predicates cannot be casually interchanged.</p>
+
+        <div class="equation conclusion" id="eq-general-conclusion">
+          General flow conclusion
+          = (a<sub>IR</sub> &lt; a<sub>UV</sub>)
+          &nbsp; and &nbsp;
+          (a running function interpolates monotonically).
+          <span class="condition">equations (4.7)–(4.9); main source-map conclusion</span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>General unitary RG flow theorem</span><span class="status deduction">compensator construction + explicit dispersive inputs</span></div><p><code>general_unitary_rg_flow_obeys_a_theorem</code> reconstructs the low-energy theorem from compensated anomaly matching, derives the optical and positive cross-section data from unitary nontrivial flow principles, obtains the sum rule, and proves both components of the general conclusion.</p><span class="source-anchor"><code>general_compensator_construction_exposes_controlled_recovery</code> · <code>general_unitary_rg_flow_obeys_a_theorem</code> · §4</span></div>
+      </section>
+
+      <section id="running-function">
+        <div class="section-head"><span class="section-number">06</span><h2>Monotonic interpolation needs more than a positive endpoint difference</h2></div>
+        <p class="lead">The running quantity is defined by subtracting a positive-energy cross-section tail from the ultraviolet anomaly. At the ultraviolet endpoint the tail vanishes; at the infrared endpoint it equals the full weighted integral. When the RG scale is lowered, the tail can only grow.</p>
+
+        <div class="equation" id="eq-running-a">
+          a(&mu;) = a<sub>UV</sub>
+          − <span class="fraction"><span>f<sup>4</sup></span><span>&pi;</span></span>
+            &int;<sub>s&gt;&mu;</sub> <span class="fraction"><span>&sigma;(s)</span><span>s<sup>2</sup></span></span> ds,
+          <br>
+          tail(UV) = 0,
+          &nbsp; tail(IR) = full weighted integral,
+          <br>
+          &mu;<sub>high</sub> above &mu;<sub>low</sub>
+          &Longrightarrow; tail(&mu;<sub>high</sub>) &le; tail(&mu;<sub>low</sub>).
+          <span class="condition">equations (3.7) and (4.9); endpoint and nesting facts are named calculation inputs</span>
+          <span class="eqno">(12)</span>
+        </div>
+
+        <p>The checked arithmetic then identifies the endpoints and reverses the tail ordering after subtraction:</p>
+
+        <div class="equation" id="eq-running-monotonicity">
+          a(UV) = a<sub>UV</sub>,
+          &nbsp; a(IR) = a<sub>IR</sub>,
+          <br>
+          &mu;<sub>high</sub> above &mu;<sub>low</sub>
+          &Longrightarrow; a(&mu;<sub>low</sub>) &le; a(&mu;<sub>high</sub>).
+          <span class="condition"><code>MonotoneAFunction</code> = endpoint interpolation + nonincrease toward the infrared</span>
+          <span class="eqno">(13)</span>
+        </div>
+
+        <div class="logic-note"><h3>Logical separation</h3><p>The strict theorem uses the full positive integral. The monotone-function theorem additionally uses a running-tail definition, exact tail endpoints, and tail nesting. The source map classifies the endpoint and nesting steps as reconstructed deferred calculations. Thus the HTML does not infer equation (13) from equation (7) alone.</p></div>
+
+        <p>The inhabited running witness has spectral tails=0,pi/16,pi/8 and running anomaly values=3,2,1. Its intermediate Cardy sphere quantity=7, and its gradient-flow proof flag remains false: neither monotonicity nor endpoint agreement establishes either stronger claim.</p>
+      </section>
+
+      <section id="free-scalar">
+        <div class="section-head"><span class="section-number">07</span><h2>The free massive scalar is an independent numerical check</h2></div>
+        <p class="lead">Appendix B selects a positive scalar mass, the weak-spectator regime, the compensated coupling <em>M</em><sup>2</sup>&Omega;<sup>2</sup>, and the fluctuation parameterization &Omega; = 1 − &phi;. The induced source is represented explicitly.</p>
+
+        <div class="equation" id="eq-scalar-setup">
+          M &gt; 0,
+          &nbsp; M<sup>2</sup> &longmapsto; M<sup>2</sup>&Omega;<sup>2</sup>,
+          &nbsp; &Omega; = 1 − &phi;,
+          <br>
+          J(&phi;) = <span class="fraction"><span>1</span><span>2</span></span>&phi;<sup>2</sup> − &phi;.
+          <span class="condition">equations (B.1)–(B.5)</span>
+          <span class="eqno">(14)</span>
+        </div>
+
+        <p>The loop integration itself remains a deferred calculation, but its exact outputs are stored. They include the two-source momentum coefficient, the coefficient of <em>J</em>&Box;<sup>2</sup><em>J</em>, and the full four-derivative effective coefficient.</p>
+
+        <div class="equation" id="eq-scalar-loop">
+          c<sub>p⁴</sub> = <span class="fraction"><span>&pi;<sup>2</sup></span><span>60</span></span>,
+          &nbsp;
+          c<sub>J□²J</sub> = <span class="fraction"><span>&pi;<sup>2</sup></span><span>60(2&pi;)<sup>4</sup></span></span>,
+          <br>
+          c<sub>4&part;</sub> = <span class="fraction"><span>1</span><span>2880&pi;<sup>2</sup></span></span>.
+          <span class="condition">equations (B.6)–(B.8); imported one-loop output</span>
+          <span class="eqno">(15)</span>
+        </div>
+
+        <p>The ultraviolet endpoint is one free massless scalar and the infrared matter theory is empty. Consequently the ultraviolet Euler anomaly is positive and the infrared anomaly vanishes. The loop coefficient equals twice this anomaly difference, and the dispersion branch cut begins at scalar-pair threshold.</p>
+
+        <div class="equation" id="eq-scalar-check">
+          a<sub>UV</sub> = <span class="fraction"><span>1</span><span>5760&pi;<sup>2</sup></span></span>,
+          &nbsp; a<sub>IR</sub> = 0,
+          <br>
+          c<sub>4&part;</sub> = 2(a<sub>UV</sub> − a<sub>IR</sub>),
+          &nbsp; s<sub>threshold</sub> = 4M<sup>2</sup>,
+          <br>
+          therefore &nbsp; a<sub>IR</sub> &lt; a<sub>UV</sub>.
+          <span class="condition">equation (B.9) and pair-production threshold</span>
+          <span class="eqno">(16)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Massive-scalar consistency check</span><span class="status deferred">deferred loop calculation, checked read-off</span></div><p>Lean proves the numerical identity between the stored four-derivative coefficient and twice the endpoint anomaly difference, then uses positivity of the free-scalar anomaly to derive the strict endpoint ordering. The route is classified as evidence and has no dependency on either proof route.</p><span class="source-anchor"><code>free_scalar_loop_coefficient_matches_endpoint_anomaly_difference</code> · <code>free_massive_scalar_check_obeys_a_theorem</code> · Appendix B</span></div>
+
+        <p>The explicit Appendix B witness has M=1, J=phi^2/2-phi, p^4 coefficient=pi^2/60, J box^2 J coefficient=pi^2/[60(2 pi)^4], four-derivative coefficient=1/(2880 pi^2), pair threshold=4, and a_UV-a_IR=1/(5760 pi^2). The certified scalar conclusion retains the actual loop coefficients and anomaly read-off; together the paper has 28 physically inhabited boundaries.</p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">08</span><h2>Two adapters expose the reusable logical cores without replacing the paper-local proof</h2></div>
+        <p class="lead">The primary Lean file maps the argument into two shared frameworks. These are semantic adapters, not extra source-map routes. Each adapter fixes the physical objects represented by the generic model and proves that shared claims transfer to both a named theory and a named world.</p>
+
+        <h3>Forward-amplitude positivity</h3>
+        <p>The selected amplitude is the dilaton forward amplitude, the selected coefficient is &Delta;<em>a</em>, and the selected spectral data is the total dilaton cross section. The low-energy theorem supplies both the shared forward setup and the setup-bounded grounding certificate. The route-first adapter then computes the dispersion sum rule, optical and spectral facts, positive integral, and positive anomaly difference directly; the output-led result is downstream of that route.</p>
+
+        <div class="equation" id="eq-shared-positivity">
+          selected amplitude = A<sub>dilaton</sub>,
+          &nbsp; selected coefficient = &Delta;a,
+          &nbsp; selected spectral weight = &sigma;,
+          <br>
+          applicable dispersive route &Longrightarrow; &Delta;a &gt; 0,
+          <br>
+          construction + unitary nontrivial flow + low-energy theorem &Longrightarrow; setup-bounded theory/world grounding.
+          <span class="condition">shared <code>ForwardAmplitudePositivity</code> semantics</span>
+          <span class="eqno">(17)</span>
+        </div>
+
+        <p>The direct certificate <code>dilaton_dispersion_realizes_shared_nonvacuous_forward_amplitude_positivity</code> records that the selected forward setup, dispersive outputs, positive spectral integral, and positive anomaly difference hold together at one model. Independently, <code>dilaton_dispersion_realizes_shared_forward_positivity_route</code> constructs the implication-valued route from the raw inputs.</p>
+
+        <p>The stronger theorem <code>compensator_dilaton_inputs_realize_source_structural_forward_coefficient_positivity</code> starts from the general compensator construction and raw anomaly/effective-action data, derives the low-energy dilaton theorem, and then enters the common dispersive route. It therefore preserves the Komargodski-Schwimmer derivation rather than inferring it from &Delta;<em>a</em> &gt; 0.</p>
+
+        <h3>RG endpoint monotonicity</h3>
+        <p>The second adapter selects the original matter-flow description, the ultraviolet and infrared fixed points and scales, the Euler anomaly, and the running <em>a</em> value. The general compensator construction, unitarity, nontriviality, and explicit scale order establish applicability. The paper-local monotone function identifies the endpoints, while the general conclusion supplies running monotonicity and strict endpoint comparison. The model is grounded in the compensated unitary matter-flow theory and the selected nontrivial matter-flow world.</p>
+
+        <div class="equation" id="eq-shared-rg">
+          selected quantity = Euler a,
+          &nbsp; selected flow = original matter flow,
+          <br>
+          general setup + scale order + general conclusion
+          &Longrightarrow; grounded RG endpoint monotonicity.
+          <span class="condition">shared <code>RGEndpointMonotonicity</code> semantics</span>
+          <span class="eqno">(18)</span>
+        </div>
+
+        <p>The direct certificates <code>general_flow_conclusion_exhibits_nonvacuous_shared_rg_endpoint_monotonicity</code> and <code>general_unitary_rg_flow_exhibits_nonvacuous_shared_rg_endpoint_monotonicity</code> retain more than a conditional route: the compensated setup, endpoint bridge, running monotonicity, strict endpoint order, and literal ultraviolet and infrared running values coexist at the selected shared model.</p>
+
+        <p>The full four-dimensional source chain now also separates explanation from the endpoint output. <code>general_flow_conclusion_makes_shared_rg_endpoint_route_applicable</code> first converts the compensated setup and paper-local conclusion into the generic raw route; <code>general_unitary_rg_flow_makes_shared_rg_endpoint_route_applicable</code> derives that conclusion from compensator, anomaly-matching, dispersive, optical, positivity, running-tail, and scale-order inputs. <code>general_unitary_rg_flow_realizes_structural_rg_endpoint_monotonicity_explanation</code> uses that route to explain the scoped endpoint decrease without consuming the established endpoint. The typed relation <code>KomargodskiSchwimmerRGEndpointDerivationObtains</code> retains the distinct dilaton route, <code>komargodski_schwimmer_rg_source_derivation_makes_shared_route_applicable</code> reconstructs the raw route from it, and <code>general_unitary_rg_flow_source_inputs_realize_source_structural_rg_endpoint_monotonicity_explanation</code> preserves that provenance rather than assigning Zamolodchikov's stress-tensor derivation to the common inequality.</p>
+
+        <div class="logic-note"><h3>Scope of reuse</h3><p>The shared positivity adapter captures the spectral sign argument also needed by another paper; the RG adapter captures endpoint ordering and running monotonicity. The compensator construction, anomaly matching, scalar example, and open questions remain paper-local. Grounding proves that the generic claims describe the selected theory and physical world; it does not introduce an additional empirical assumption or stronger conclusion.</p></div>
+      </section>
+
+      <section id="open-questions">
+        <div class="section-head"><span class="section-number">09</span><h2>The discussion ends with four open obligations, not four corollaries</h2></div>
+        <p class="lead">The final source route contains four premise-free obstruction steps. Coverage can certify this route only when the four paper-local propositions asserting openness are supplied. Their semantic realization preserves the status “remains open”; it does not answer the questions. For Cardy's proposal, the proposition is indexed by the exact selected-scale equality rather than a bare label.</p>
+
+        <div class="concept-grid">
+          <article class="concept-entry"><h3>Gradient flow</h3><p>Whether the flow admits the proposed gradient-flow structure is not addressed by the encoded proof.</p><span class="status open">open obligation · §5 question 2</span></article>
+          <article class="concept-entry"><h3>Cardy's quantity</h3><p>The local effective-action running <em>a</em>(&mu;) and Cardy's global sphere-trace quantity agree at the fixed points, but their exact equality at the selected intermediate scale remains open. A finite countermodel blocks the inference from endpoint agreement alone.</p><span class="status open">open obligation · §5 question 3</span></article>
+          <article class="concept-entry"><h3>Correlator-only proof</h3><p>A reformulation using correlation functions alone is proposed for future work rather than derived.</p><span class="status open">open obligation · §5</span></article>
+          <article class="concept-entry"><h3>Odd dimensions</h3><p>The paper-local predicate records that an analogue in three dimensions remains open.</p><span class="status open">open obligation · §5 question 6</span></article>
+        </div>
+
+        <div class="equation" id="eq-open-questions">
+          gradient-flow question = open,
+          &nbsp; local <em>a</em>(&mu;) = global sphere trace at selected &mu; = open,
+          <br>
+          correlator-only proof = open,
+          &nbsp; three-dimensional analogue = open.
+          <span class="condition">all four are classified as <code>openObligation</code></span>
+          <span class="eqno">(19)</span>
+        </div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-anomaly-difference" data-concept-definition><h3>Euler-anomaly difference</h3><p>The ultraviolet Euler-anomaly coefficient minus its infrared value, &Delta;<em>a</em> = <em>a</em><sub>UV</sub> − <em>a</em><sub>IR</sub>.</p><span class="source-anchor"><code>AnomalyDifference</code></span></article>
+          <article class="concept-entry" id="concept-dilaton-setup" data-concept-definition><h3>Broken-conformal dilaton setup</h3><p>Spontaneously broken conformal symmetry together with its massless Nambu–Goldstone dilaton in the selected ultraviolet description.</p><span class="source-anchor"><code>BrokenConformalSymmetryDilatonSetup</code></span></article>
+          <article class="concept-entry" id="concept-four-sources" data-concept-definition><h3>Four-derivative sources</h3><p>Invariant, Euler-anomaly, Weyl-anomaly, and scheme-contact contributions whose sum is the normalized forward coefficient.</p><span class="source-anchor"><code>FourDerivativeSource</code></span></article>
+          <article class="concept-entry" id="concept-low-energy" data-concept-definition><h3>Dilaton low-energy theorem</h3><p>The amplitude expansion and coefficient identities tying the physical quadratic forward amplitude to the Euler-anomaly difference.</p><span class="source-anchor"><code>DilatonLowEnergyTheorem</code></span></article>
+          <article class="concept-entry" id="concept-dispersive" data-concept-definition><h3>Dispersive assumptions</h3><p>Physical-sheet analyticity, crossing, imaginary-part matching, high-energy contour closure, and integral convergence.</p><span class="source-anchor"><code>HasDispersiveAssumptions</code></span></article>
+          <article class="concept-entry" id="concept-optical" data-concept-definition><h3>Optical theorem</h3><p>The positive-energy relation Im <em>A</em>(<em>s</em>) = <em>s</em>&sigma;(<em>s</em>) connecting the amplitude discontinuity to the total cross section.</p><span class="source-anchor"><code>OpticalTheorem</code></span></article>
+          <article class="concept-entry" id="concept-cross-section" data-concept-definition><h3>Nontrivial positive cross section</h3><p>Pointwise nonnegativity for positive energy together with strict positivity throughout at least one nonempty interval.</p><span class="source-anchor"><code>NontrivialPositiveCrossSection</code></span></article>
+          <article class="concept-entry" id="concept-sum-rule" data-concept-definition><h3>Dispersion sum rule</h3><p>The identity expressing &Delta;<em>a</em> as <em>f</em><sup>4</sup>/&pi; times the positive-energy integral of &sigma;(<em>s</em>)/<em>s</em><sup>2</sup>.</p><span class="source-anchor"><code>DispersionSumRule</code></span></article>
+          <article class="concept-entry" id="concept-running" data-concept-definition><h3>Monotone running <em>a</em></h3><p>A spectral-tail function equal to the endpoint anomalies and nonincreasing as the scale is lowered.</p><span class="source-anchor"><code>MonotoneAFunction</code></span></article>
+          <article class="concept-entry" id="concept-moduli" data-concept-definition><h3>Moduli-space flow</h3><p>The special broken-conformal route with matched total Euler anomaly and CFT-plus-dilaton endpoint descriptions.</p><span class="source-anchor"><code>ModuliSpaceFlowSetup</code></span></article>
+          <article class="concept-entry" id="concept-compensator" data-concept-definition><h3>General compensator construction</h3><p>The relevant-deformation setup in which every mass is multiplied by a unit-VEV compensator and the physical vacuum energy is tuned away.</p><span class="source-anchor"><code>GeneralCompensatorConstruction</code></span></article>
+          <article class="concept-entry" id="concept-spectator" data-concept-definition><h3>Weak spectator limit</h3><p>The controlled regime in which the dilaton is weakly coupled and the original matter-flow dynamics is recovered.</p><span class="source-anchor"><code>IsWeakSpectatorLimit</code></span></article>
+          <article class="concept-entry" id="concept-scalar" data-concept-definition><h3>Free massive-scalar check</h3><p>The independent compensated one-loop calculation reproducing twice the free-scalar anomaly difference and the pair threshold.</p><span class="source-anchor"><code>FreeMassiveScalarCalculation</code></span></article>
+          <article class="concept-entry" id="concept-shared-positivity" data-concept-definition><h3>Shared forward positivity model</h3><p>The generic forward-amplitude semantics instantiated by the dilaton amplitude, anomaly difference, and total cross section.</p><span class="source-anchor"><code>toForwardAmplitudePositivityContext</code></span></article>
+          <article class="concept-entry" id="concept-shared-rg" data-concept-definition><h3>Shared RG endpoint model</h3><p>The generic monotonicity semantics instantiated by the original matter flow, its fixed points, scales, Euler anomalies, and running function.</p><span class="source-anchor"><code>toSharedContext</code></span></article>
+          <article class="concept-entry" id="concept-open" data-concept-definition><h3>Open obligations</h3><p>Proposition-valued records that the gradient, Cardy, correlator, and odd-dimensional questions remain unresolved. The Cardy record retains its selected intermediate scale, local/global construction tags, fixed-point agreement, and exact unresolved equality.</p><span class="source-anchor"><code>GradientFlowQuestionRemainsOpen</code> and companions</span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, theorem inputs, and provenance</h2></div>
+        <p>The source map declares five routes, sixty-six claims, and sixty-six sourced steps. Coverage interprets all sixty-six atoms in a semantic context containing the moduli flow, the general flow, the free-scalar flow, and its one-loop data. Unitarity, nontriviality, dispersive, optical-conversion, integral-positivity, and spectral-tail contracts are explicit source atoms rather than hidden theorem arguments. Each route has a checked realization theorem, and <code>all_routes_are_semantically_realizable</code> rebuilds the whole declared route list from raw inputs before the legacy exhaustive alias is exposed.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared outputs</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Dilaton low-energy theorem</td><td>—</td><td>Actual low-energy amplitude and both anomaly-coefficient identities</td><td><span class="status deferred">effective-action calculations + checked composition</span></td></tr>
+          <tr><td>Moduli-space proof</td><td>Dilaton low-energy theorem</td><td>Positive <em>f</em>, sum rule, positive integral, running-tail data, strict theorem, monotone function</td><td><span class="status deduction">dependent special-case proof</span></td></tr>
+          <tr><td>General-flow proof</td><td>—</td><td>Compensator construction and recovery, general low-energy theorem, full dispersive chain, strict theorem, monotone function, combined main conclusion</td><td><span class="status approximation">controlled construction + imported calculations + checked conclusion</span></td></tr>
+          <tr><td>Free-scalar check</td><td>—</td><td>Compensated setup, loop coefficients, endpoint anomalies, coefficient read-off, branch threshold, strict endpoint check</td><td><span class="status deferred">independent calculation evidence</span></td></tr>
+          <tr><td>Open questions</td><td>—</td><td>Gradient, Cardy, correlator-only, and odd-dimensional questions remain open</td><td><span class="status open">four open obligations</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Low-energy route · <code>dilaton_low_energy_route_is_semantically_realized</code></summary><div>Requires the broken-conformal setup and complete dilaton low-energy data. It certifies all eight route steps, including both deferred effective-action calculations and the checked final composition.</div></details>
+        <details><summary>Moduli route · <code>moduli_space_route_is_semantically_realized</code></summary><div>Consumes the certified low-energy route and requires the moduli setup, positive decay constant, unitary and nontrivial flow, separate analytic assumptions, unitarity/scattering principles, contour and optical-conversion inputs, positive-integral calculation, running formula, and tail endpoint/nesting calculations.</div></details>
+        <details><summary>General route · <code>general_flow_route_is_semantically_realized</code></summary><div>Requires the selected compensator components, total Euler-anomaly matching, compensator matching principle, the same dispersive and scattering inputs, and all three running-function inputs. It certifies thirty sourced steps and the combined main conclusion.</div></details>
+        <details><summary>Free-scalar route · <code>free_scalar_route_is_semantically_realized</code></summary><div>Requires a complete free massive-scalar calculation: setup, one-loop coefficients, branch threshold, and endpoint anomalies. The subsequent anomaly read-off and strict inequality are checked deductions.</div></details>
+        <details><summary>Open route · <code>open_questions_route_is_semantically_realized</code></summary><div>Requires the four propositions that the named questions remain open and certifies exactly those four outputs—nothing stronger.</div></details>
+
+        <h3>Two shared-framework realizations</h3>
+        <table><thead><tr><th>Adapter</th><th>Paper-local selection</th><th>Grounded transfer</th></tr></thead><tbody>
+          <tr><td>Forward-amplitude positivity</td><td>Dilaton amplitude, &Delta;<em>a</em>, total dilaton cross section</td><td>Compensated unitary RG-flow theory and selected dilaton-scattering world; every shared positivity claim transfers.</td></tr>
+          <tr><td>RG endpoint monotonicity</td><td>Original matter flow, UV/IR fixed points and scales, Euler anomaly, running <em>a</em></td><td>Compensated unitary matter-flow theory and selected nontrivial matter-flow world; every shared endpoint claim transfers.</td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, and <code>routes_have_exact_predecessor_graph</code> certify graph structure. Independent-source audits keep effective-action, moduli, general-flow, free-scalar, and open-scope contracts premise-free. Exact-input audits pin every dependent low-energy, dispersive, tail, endpoint, and scalar step to its declared semantic map. <code>every_source_claim_has_semantics</code> covers all sixty-six claims, and <code>all_routes_are_semantically_realizable</code> covers all five routes from raw inputs. <code>general_flow_low_energy_step_exposes_complete_compensator_basis</code> audits the ten-premise construction basis; <code>general_flow_final_conclusion_uses_dispersive_outputs</code> audits the two final outputs; and <code>open_questions_retain_open_obligation_status</code> preserves the status of all four unresolved questions. <code>cardy_intermediate_scale_question_retains_typed_comparison</code> keeps the Cardy obligation tied to its exact local/global equality, while <code>endpoint_agreement_does_not_supply_intermediate_cardy_identification</code> is the finite countermodel preventing endpoint agreement from collapsing that open question.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>Z. Komargodski and A. Schwimmer, <em>On Renormalization Group Flows in Four Dimensions</em>, arXiv:1107.3987v1 (2011), submitted July 20, 2011.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (99)</h3>
+            <p class="identifier-run"><code>free_scalar_euler_anomaly_positive</code><span aria-hidden="true"> · </span><code>free_scalar_four_derivative_coefficient_matches_anomaly</code><span aria-hidden="true"> · </span><code>original_weyl_compensation_selects_only_the_euler_anomaly</code><span aria-hidden="true"> · </span><code>original_compensator_has_independent_spectator_and_vacuum_hierarchies</code><span aria-hidden="true"> · </span><code>original_positive_dilaton_channel_realizes_optical_and_dispersion_equations</code><span aria-hidden="true"> · </span><code>original_nested_spectral_tails_give_a_strictly_decreasing_running_anomaly</code><span aria-hidden="true"> · </span><code>original_compensated_scalar_realizes_all_appendix_b_loop_equations</code><span aria-hidden="true"> · </span><code>broken_conformal_setup_exposes_physical_content</code><span aria-hidden="true"> · </span><code>dispersive_assumptions_expose_physical_inputs</code><span aria-hidden="true"> · </span><code>dispersive_route_retains_optical_channel_and_exact_sum_rule_prefactor</code><span aria-hidden="true"> · </span><code>compensated_mass_values_recover_original_at_unit_vev</code><span aria-hidden="true"> · </span><code>low_energy_theorem_from_anomaly_data</code><span aria-hidden="true"> · </span><code>low_energy_theorem_from_components</code><span aria-hidden="true"> · </span><code>broken_setup_and_components_yield_scoped_low_energy_theorem</code><span aria-hidden="true"> · </span><code>low_energy_theorem_exposes_actual_forward_amplitude</code><span aria-hidden="true"> · </span><code>low_energy_route_retains_weyl_compensation_and_euler_only_scattering</code><span aria-hidden="true"> · </span><code>optical_theorem_identifies_dispersion_integrands</code><span aria-hidden="true"> · </span><code>cross_section_data_from_unitarity_and_nontriviality</code><span aria-hidden="true"> · </span><code>cross_section_data_from_derivation_inputs</code><span aria-hidden="true"> · </span><code>cross_section_sum_rule_from_contour_and_optical_theorem</code><span aria-hidden="true"> · </span><code>positive_dispersive_integral_from_cross_section</code><span aria-hidden="true"> · </span><code>a_theorem_from_positive_sum_rule</code><span aria-hidden="true"> · </span><code>a_theorem_from_dilaton_dispersion</code><span aria-hidden="true"> · </span><code>monotone_interpolating_function_from_dispersion</code><span aria-hidden="true"> · </span><code>monotone_running_route_retains_source_spectral_tail_values</code><span aria-hidden="true"> · </span><code>moduli_setup_and_positive_sum_rule_yield_scoped_a_theorem</code><span aria-hidden="true"> · </span><code>moduli_setup_and_running_data_yield_scoped_monotone_function</code><span aria-hidden="true"> · </span><code>moduli_space_flow_obeys_a_theorem</code><span aria-hidden="true"> · </span><code>moduli_and_general_flow_setups_have_distinct_origins</code><span aria-hidden="true"> · </span><code>general_compensator_construction_exposes_controlled_recovery</code><span aria-hidden="true"> · </span><code>compensator_route_retains_spectator_hierarchy_and_vacuum_tuning</code><span aria-hidden="true"> · </span><code>general_unitary_rg_flow_obeys_a_theorem</code><span aria-hidden="true"> · </span><code>forward_amplitude_positivity_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>dilaton_positivity_establishes_theory_model_grounding</code><span aria-hidden="true"> · </span><code>dilaton_low_energy_theorem_realizes_shared_forward_setup</code><span aria-hidden="true"> · </span><code>shared_forward_setup_replays_dilaton_low_energy</code><span aria-hidden="true"> · </span><code>anomaly_difference_positive_from_sum_rule</code><span aria-hidden="true"> · </span><code>dilaton_dispersion_realizes_shared_nonvacuous_forward_amplitude_positivity</code><span aria-hidden="true"> · </span><code>dilaton_dispersion_realizes_shared_forward_positivity_route</code><span aria-hidden="true"> · </span><code>dilaton_dispersion_establishes_shared_forward_amplitude_positivity</code><span aria-hidden="true"> · </span><code>dilaton_dispersion_realizes_structural_forward_coefficient_positivity</code><span aria-hidden="true"> · </span><code>compensator_dilaton_inputs_realize_source_structural_forward_coefficient_positivity</code><span aria-hidden="true"> · </span><code>dilaton_dispersion_exhibits_nonvacuous_shared_forward_amplitude_positivity</code><span aria-hidden="true"> · </span><code>dilaton_dispersion_establishes_grounded_forward_amplitude_positivity</code><span aria-hidden="true"> · </span><code>grounded_dilaton_positivity_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>shared_rg_endpoint_model_retains_exact_paper_semantics</code><span aria-hidden="true"> · </span><code>general_flow_setup_realizes_shared_setup</code><span aria-hidden="true"> · </span><code>monotone_a_function_realizes_shared_endpoint_bridge</code><span aria-hidden="true"> · </span><code>general_flow_conclusion_realizes_shared_monotonicity_calculation</code><span aria-hidden="true"> · </span><code>general_flow_conclusion_makes_shared_rg_endpoint_route_applicable</code><span aria-hidden="true"> · </span><code>general_flow_conclusion_establishes_shared_rg_endpoint_monotonicity</code><span aria-hidden="true"> · </span><code>general_flow_conclusion_exhibits_nonvacuous_shared_rg_endpoint_monotonicity</code><span aria-hidden="true"> · </span><code>general_flow_setup_realizes_shared_selected_rg_endpoint_setup</code><span aria-hidden="true"> · </span><code>general_flow_setup_establishes_theory_model_grounding</code><span aria-hidden="true"> · </span><code>general_flow_conclusion_establishes_grounded_shared_rg_endpoint_monotonicity</code><span aria-hidden="true"> · </span><code>grounded_general_flow_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>general_unitary_rg_flow_makes_shared_rg_endpoint_route_applicable</code><span aria-hidden="true"> · </span><code>general_unitary_rg_flow_establishes_shared_rg_endpoint_monotonicity</code><span aria-hidden="true"> · </span><code>general_unitary_rg_flow_realizes_structural_rg_endpoint_monotonicity_explanation</code><span aria-hidden="true"> · </span><code>komargodski_schwimmer_rg_source_derivation_makes_shared_route_applicable</code><span aria-hidden="true"> · </span><code>general_unitary_rg_flow_source_inputs_realize_source_structural_rg_endpoint_monotonicity_explanation</code><span aria-hidden="true"> · </span><code>general_unitary_rg_flow_exhibits_nonvacuous_shared_rg_endpoint_monotonicity</code><span aria-hidden="true"> · </span><code>grounded_general_flow_transfers_shared_conclusion</code><span aria-hidden="true"> · </span><code>free_scalar_endpoint_difference_is_paper_value</code><span aria-hidden="true"> · </span><code>free_scalar_loop_coefficient_matches_endpoint_anomaly_difference</code><span aria-hidden="true"> · </span><code>free_scalar_anomaly_check_from_one_loop</code><span aria-hidden="true"> · </span><code>free_scalar_anomaly_check_obeys_a_theorem</code><span aria-hidden="true"> · </span><code>free_scalar_setup_and_anomaly_check_yield_scoped_a_theorem</code><span aria-hidden="true"> · </span><code>appendix_b_conclusion_retains_the_actual_one_loop_coefficients</code><span aria-hidden="true"> · </span><code>free_massive_scalar_check_obeys_a_theorem</code><span aria-hidden="true"> · </span><code>cardy_intermediate_scale_question_retains_typed_comparison</code><span aria-hidden="true"> · </span><code>endpoint_agreement_does_not_supply_intermediate_cardy_identification</code><span aria-hidden="true"> · </span><code>positive_cross_section_does_not_supply_the_anomaly_dispersion_sum_rule</code><span aria-hidden="true"> · </span><code>positive_cross_section_does_not_supply_the_optical_theorem_identity</code><span aria-hidden="true"> · </span><code>endpoint_anomaly_ordering_does_not_construct_a_monotone_running_function</code><span aria-hidden="true"> · </span><code>nontrivial_weyl_rescaling_does_not_supply_compensated_metric_invariance</code><span aria-hidden="true"> · </span><code>euler_anomaly_matching_does_not_eliminate_invariant_terms_on_shell</code><span aria-hidden="true"> · </span><code>a_changing_weyl_anomaly_does_not_contribute_to_flat_dilaton_scattering</code><span aria-hidden="true"> · </span><code>euler_anomaly_matching_does_not_remove_scheme_contact_terms</code><span aria-hidden="true"> · </span><code>euler_anomaly_matching_does_not_fix_forward_amplitude_normalization</code><span aria-hidden="true"> · </span><code>a_unit_compensator_vev_does_not_supply_a_weak_spectator_hierarchy</code><span aria-hidden="true"> · </span><code>a_weak_spectator_does_not_tune_the_physical_vacuum_energy</code><span aria-hidden="true"> · </span><code>a_unit_compensator_vev_does_not_remove_operatorial_weyl_anomalies</code><span aria-hidden="true"> · </span><code>a_weak_spectator_hierarchy_does_not_supply_the_momentum_window</code><span aria-hidden="true"> · </span><code>nonnegative_cross_section_does_not_supply_a_nontrivial_scattering_channel</code><span aria-hidden="true"> · </span><code>matching_weighted_integrands_do_not_supply_a_positive_channel</code><span aria-hidden="true"> · </span><code>crossing_symmetry_does_not_supply_physical_sheet_analyticity</code><span aria-hidden="true"> · </span><code>physical_sheet_analyticity_does_not_close_the_high_energy_contour</code><span aria-hidden="true"> · </span><code>contour_closure_does_not_supply_dispersion_integral_convergence</code><span aria-hidden="true"> · </span><code>a_pointwise_optical_identity_does_not_fix_the_integrated_anomaly_sum_rule</code><span aria-hidden="true"> · </span><code>correct_running_tail_endpoints_do_not_supply_spectral_nesting</code><span aria-hidden="true"> · </span><code>nested_spectral_tails_do_not_determine_an_unrelated_running_function</code><span aria-hidden="true"> · </span><code>a_monotone_running_anomaly_does_not_identify_cardys_intermediate_quantity</code><span aria-hidden="true"> · </span><code>a_monotone_running_anomaly_does_not_prove_gradient_flow</code><span aria-hidden="true"> · </span><code>unit_vacuum_mass_recovery_does_not_supply_the_full_compensator_coupling</code><span aria-hidden="true"> · </span><code>compensated_mass_coupling_does_not_supply_the_quadratic_fluctuation_source</code><span aria-hidden="true"> · </span><code>compensated_scalar_source_does_not_calculate_the_first_loop_integral</code><span aria-hidden="true"> · </span><code>the_first_loop_integral_does_not_fix_the_source_laplacian_normalization</code><span aria-hidden="true"> · </span><code>exact_appendix_b_loop_coefficients_do_not_supply_the_pair_threshold</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (7) + exhaustive alias</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>dilaton_low_energy_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>moduli_space_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>general_flow_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>free_scalar_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>open_questions_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (16)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>low_energy_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>moduli_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>early_general_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>late_general_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>free_and_open_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>low_energy_and_moduli_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>general_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>free_scalar_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>general_flow_low_energy_step_exposes_complete_compensator_basis</code><span aria-hidden="true"> · </span><code>general_flow_final_conclusion_uses_dispersive_outputs</code><span aria-hidden="true"> · </span><code>general_flow_route_contains_complete_dispersive_chain</code><span aria-hidden="true"> · </span><code>open_questions_retain_open_obligation_status</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (66)</h3>
+            <p class="identifier-run"><code>dilatonRepresentsBrokenConformalSymmetry</code><span aria-hidden="true"> · </span><code>invariantFourDerivativeTermsAreOnShellTrivial</code><span aria-hidden="true"> · </span><code>eulerAnomalyFixesFourDilatonCoefficient</code><span aria-hidden="true"> · </span><code>weylAnomalyDropsOutInFlatSpace</code><span aria-hidden="true"> · </span><code>schemeContactTermDropsOut</code><span aria-hidden="true"> · </span><code>forwardCoefficientDecomposes</code><span aria-hidden="true"> · </span><code>forwardAmplitudeNormalizationIsFixed</code><span aria-hidden="true"> · </span><code>lowEnergyCoefficientEqualsAnomalyDifference</code><span aria-hidden="true"> · </span><code>moduliSpaceFlowHasMatchedTotalAnomaly</code><span aria-hidden="true"> · </span><code>dilatonDecayConstantIsPositive</code><span aria-hidden="true"> · </span><code>moduliFlowIsUnitary</code><span aria-hidden="true"> · </span><code>moduliFlowIsNontrivial</code><span aria-hidden="true"> · </span><code>moduliFlowHasDispersiveAssumptions</code><span aria-hidden="true"> · </span><code>moduliCrossSectionDerivationInputs</code><span aria-hidden="true"> · </span><code>moduliDispersiveCalculationInputs</code><span aria-hidden="true"> · </span><code>moduliPositiveIntegralCalculation</code><span aria-hidden="true"> · </span><code>moduliRunningTailCalculationInputs</code><span aria-hidden="true"> · </span><code>opticalTheoremRelatesDiscontinuityToCrossSection</code><span aria-hidden="true"> · </span><code>crossSectionIsNonnegativeAndNontrivial</code><span aria-hidden="true"> · </span><code>forwardDispersionRelationGivesSumRule</code><span aria-hidden="true"> · </span><code>unitarityMakesDispersiveIntegralPositive</code><span aria-hidden="true"> · </span><code>runningFunctionUsesCrossSectionTail</code><span aria-hidden="true"> · </span><code>crossSectionTailHasFixedPointEndpoints</code><span aria-hidden="true"> · </span><code>crossSectionTailsAreNested</code><span aria-hidden="true"> · </span><code>moduliSpaceFlowObeysATheorem</code><span aria-hidden="true"> · </span><code>dispersiveFunctionInterpolatesMonotonically</code><span aria-hidden="true"> · </span><code>generalFlowStartsFromRelevantDeformation</code><span aria-hidden="true"> · </span><code>relevantMassesArePromotedByCompensator</code><span aria-hidden="true"> · </span><code>compensatorHasUnitVacuumExpectationValue</code><span aria-hidden="true"> · </span><code>compensatedMassesRecoverOriginalValues</code><span aria-hidden="true"> · </span><code>operatorialWeylAnomalyIsRemoved</code><span aria-hidden="true"> · </span><code>spectatorDilatonIsArbitrarilyWeaklyCoupled</code><span aria-hidden="true"> · </span><code>originalMatterFlowIsRecovered</code><span aria-hidden="true"> · </span><code>ultravioletAndInfraredEndpointsGainDecoupledDilaton</code><span aria-hidden="true"> · </span><code>generalPhysicalCosmologicalConstantIsTunedAway</code><span aria-hidden="true"> · </span><code>compensatedFlowMatchesTotalAnomaly</code><span aria-hidden="true"> · </span><code>generalCompensatorAnomalyMatchingPrinciple</code><span aria-hidden="true"> · </span><code>generalLowEnergyCoefficientEqualsAnomalyDifference</code><span aria-hidden="true"> · </span><code>generalFlowHasDispersiveAssumptions</code><span aria-hidden="true"> · </span><code>generalDilatonDecayConstantIsPositive</code><span aria-hidden="true"> · </span><code>generalFlowIsUnitary</code><span aria-hidden="true"> · </span><code>generalFlowIsNontrivial</code><span aria-hidden="true"> · </span><code>generalCrossSectionDerivationInputs</code><span aria-hidden="true"> · </span><code>generalDispersiveCalculationInputs</code><span aria-hidden="true"> · </span><code>generalPositiveIntegralCalculation</code><span aria-hidden="true"> · </span><code>generalRunningTailCalculationInputs</code><span aria-hidden="true"> · </span><code>generalOpticalTheoremRelatesDiscontinuityToCrossSection</code><span aria-hidden="true"> · </span><code>generalCrossSectionIsNonnegativeAndNontrivial</code><span aria-hidden="true"> · </span><code>generalForwardDispersionRelationGivesSumRule</code><span aria-hidden="true"> · </span><code>generalDispersiveIntegralIsPositive</code><span aria-hidden="true"> · </span><code>generalRunningFunctionUsesCrossSectionTail</code><span aria-hidden="true"> · </span><code>generalCrossSectionTailHasFixedPointEndpoints</code><span aria-hidden="true"> · </span><code>generalCrossSectionTailsAreNested</code><span aria-hidden="true"> · </span><code>generalFlowObeysStrictATheorem</code><span aria-hidden="true"> · </span><code>generalDispersiveFunctionInterpolatesMonotonically</code><span aria-hidden="true"> · </span><code>generalUnitaryFlowObeysATheorem</code><span aria-hidden="true"> · </span><code>freeScalarUsesCompensatedCoupling</code><span aria-hidden="true"> · </span><code>freeScalarOneLoopHasPaperCoefficients</code><span aria-hidden="true"> · </span><code>freeScalarHasPaperEndpointAnomalies</code><span aria-hidden="true"> · </span><code>freeMassiveScalarMatchesAnomalyDifference</code><span aria-hidden="true"> · </span><code>freeScalarDispersionStartsAtPairThreshold</code><span aria-hidden="true"> · </span><code>freeMassiveScalarObeysATheorem</code><span aria-hidden="true"> · </span><code>gradientFlowQuestionIsOpen</code><span aria-hidden="true"> · </span><code>cardyIntermediateScaleQuestionIsOpen</code><span aria-hidden="true"> · </span><code>correlatorOnlyProofIsOpen</code><span aria-hidden="true"> · </span><code>oddDimensionalAnalogueIsOpen</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (66)</h3>
+            <p class="identifier-run"><code>brokenConformalSetup</code><span aria-hidden="true"> · </span><code>invariantTermsTrivial</code><span aria-hidden="true"> · </span><code>eulerContribution</code><span aria-hidden="true"> · </span><code>weylContributionAbsent</code><span aria-hidden="true"> · </span><code>schemeTermAbsent</code><span aria-hidden="true"> · </span><code>coefficientDecomposition</code><span aria-hidden="true"> · </span><code>amplitudeNormalization</code><span aria-hidden="true"> · </span><code>lowEnergyTheorem</code><span aria-hidden="true"> · </span><code>moduliAnomalyMatching</code><span aria-hidden="true"> · </span><code>positiveDecayConstant</code><span aria-hidden="true"> · </span><code>moduliUnitarity</code><span aria-hidden="true"> · </span><code>moduliNontriviality</code><span aria-hidden="true"> · </span><code>moduliDispersiveAssumptions</code><span aria-hidden="true"> · </span><code>moduliCrossSectionInputs</code><span aria-hidden="true"> · </span><code>moduliDispersiveInputs</code><span aria-hidden="true"> · </span><code>moduliIntegralCalculation</code><span aria-hidden="true"> · </span><code>moduliTailCalculations</code><span aria-hidden="true"> · </span><code>opticalTheorem</code><span aria-hidden="true"> · </span><code>crossSectionPositivity</code><span aria-hidden="true"> · </span><code>moduliDispersionSumRule</code><span aria-hidden="true"> · </span><code>moduliPositivity</code><span aria-hidden="true"> · </span><code>runningTailFormula</code><span aria-hidden="true"> · </span><code>runningTailEndpoints</code><span aria-hidden="true"> · </span><code>runningTailNesting</code><span aria-hidden="true"> · </span><code>moduliATheorem</code><span aria-hidden="true"> · </span><code>moduliMonotoneFunction</code><span aria-hidden="true"> · </span><code>generalRelevantDeformation</code><span aria-hidden="true"> · </span><code>compensatorReplacement</code><span aria-hidden="true"> · </span><code>unitCompensatorVEV</code><span aria-hidden="true"> · </span><code>massValueRecovery</code><span aria-hidden="true"> · </span><code>operatorialAnomalyRemoval</code><span aria-hidden="true"> · </span><code>weakSpectatorLimit</code><span aria-hidden="true"> · </span><code>originalFlowRecovery</code><span aria-hidden="true"> · </span><code>endpointDescriptions</code><span aria-hidden="true"> · </span><code>generalVacuumEnergyTuning</code><span aria-hidden="true"> · </span><code>generalAnomalyMatching</code><span aria-hidden="true"> · </span><code>generalMatchingPrinciple</code><span aria-hidden="true"> · </span><code>generalLowEnergyTheorem</code><span aria-hidden="true"> · </span><code>generalDispersiveAssumptions</code><span aria-hidden="true"> · </span><code>generalPositiveDecayConstant</code><span aria-hidden="true"> · </span><code>generalUnitarity</code><span aria-hidden="true"> · </span><code>generalNontriviality</code><span aria-hidden="true"> · </span><code>generalCrossSectionInputs</code><span aria-hidden="true"> · </span><code>generalDispersiveInputs</code><span aria-hidden="true"> · </span><code>generalIntegralCalculation</code><span aria-hidden="true"> · </span><code>generalTailCalculations</code><span aria-hidden="true"> · </span><code>generalOpticalTheorem</code><span aria-hidden="true"> · </span><code>generalCrossSectionPositivity</code><span aria-hidden="true"> · </span><code>generalDispersionSumRule</code><span aria-hidden="true"> · </span><code>generalPositivity</code><span aria-hidden="true"> · </span><code>generalRunningTailFormula</code><span aria-hidden="true"> · </span><code>generalRunningTailEndpoints</code><span aria-hidden="true"> · </span><code>generalRunningTailNesting</code><span aria-hidden="true"> · </span><code>generalStrictATheorem</code><span aria-hidden="true"> · </span><code>generalMonotoneFunction</code><span aria-hidden="true"> · </span><code>generalATheorem</code><span aria-hidden="true"> · </span><code>freeScalarSetup</code><span aria-hidden="true"> · </span><code>freeScalarLoopCoefficients</code><span aria-hidden="true"> · </span><code>freeScalarEndpoints</code><span aria-hidden="true"> · </span><code>freeScalarCalculation</code><span aria-hidden="true"> · </span><code>freeScalarThreshold</code><span aria-hidden="true"> · </span><code>freeScalarATheorem</code><span aria-hidden="true"> · </span><code>gradientFlowOpen</code><span aria-hidden="true"> · </span><code>cardyRelationOpen</code><span aria-hidden="true"> · </span><code>correlatorProofOpen</code><span aria-hidden="true"> · </span><code>oddDimensionalOpen</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (66)</h3>
+            <p class="identifier-run"><code>introduceBrokenConformalSetup</code><span aria-hidden="true"> · </span><code>eliminateInvariantTerms</code><span aria-hidden="true"> · </span><code>identifyEulerContribution</code><span aria-hidden="true"> · </span><code>eliminateWeylContribution</code><span aria-hidden="true"> · </span><code>eliminateSchemeTerm</code><span aria-hidden="true"> · </span><code>decomposeForwardCoefficient</code><span aria-hidden="true"> · </span><code>normalizeForwardAmplitude</code><span aria-hidden="true"> · </span><code>deriveLowEnergyTheorem</code><span aria-hidden="true"> · </span><code>matchModuliAnomaly</code><span aria-hidden="true"> · </span><code>identifyPositiveDecayConstant</code><span aria-hidden="true"> · </span><code>stateModuliUnitarity</code><span aria-hidden="true"> · </span><code>stateModuliNontriviality</code><span aria-hidden="true"> · </span><code>stateModuliDispersiveAssumptions</code><span aria-hidden="true"> · </span><code>stateModuliCrossSectionInputs</code><span aria-hidden="true"> · </span><code>stateModuliDispersiveInputs</code><span aria-hidden="true"> · </span><code>stateModuliIntegralCalculation</code><span aria-hidden="true"> · </span><code>stateModuliTailCalculations</code><span aria-hidden="true"> · </span><code>applyOpticalTheorem</code><span aria-hidden="true"> · </span><code>establishNontrivialCrossSection</code><span aria-hidden="true"> · </span><code>deriveModuliSumRule</code><span aria-hidden="true"> · </span><code>applyModuliPositivity</code><span aria-hidden="true"> · </span><code>defineRunningFunctionByTailIntegral</code><span aria-hidden="true"> · </span><code>establishTailIntegralEndpoints</code><span aria-hidden="true"> · </span><code>establishTailIntegralNesting</code><span aria-hidden="true"> · </span><code>proveModuliATheorem</code><span aria-hidden="true"> · </span><code>constructModuliMonotoneFunction</code><span aria-hidden="true"> · </span><code>identifyGeneralRelevantDeformation</code><span aria-hidden="true"> · </span><code>promoteMasses</code><span aria-hidden="true"> · </span><code>fixUnitCompensatorVEV</code><span aria-hidden="true"> · </span><code>recoverOriginalMassValues</code><span aria-hidden="true"> · </span><code>removeOperatorialAnomaly</code><span aria-hidden="true"> · </span><code>takeWeakSpectatorLimit</code><span aria-hidden="true"> · </span><code>recoverOriginalFlow</code><span aria-hidden="true"> · </span><code>identifyEndpointDescriptions</code><span aria-hidden="true"> · </span><code>tuneGeneralVacuumEnergy</code><span aria-hidden="true"> · </span><code>matchGeneralFlowAnomaly</code><span aria-hidden="true"> · </span><code>stateGeneralMatchingPrinciple</code><span aria-hidden="true"> · </span><code>deriveGeneralLowEnergyTheorem</code><span aria-hidden="true"> · </span><code>stateGeneralDispersiveAssumptions</code><span aria-hidden="true"> · </span><code>identifyGeneralPositiveDecayConstant</code><span aria-hidden="true"> · </span><code>stateGeneralUnitarity</code><span aria-hidden="true"> · </span><code>stateGeneralNontriviality</code><span aria-hidden="true"> · </span><code>stateGeneralCrossSectionInputs</code><span aria-hidden="true"> · </span><code>stateGeneralDispersiveInputs</code><span aria-hidden="true"> · </span><code>stateGeneralIntegralCalculation</code><span aria-hidden="true"> · </span><code>stateGeneralTailCalculations</code><span aria-hidden="true"> · </span><code>deriveGeneralOpticalTheorem</code><span aria-hidden="true"> · </span><code>deriveGeneralCrossSectionPositivity</code><span aria-hidden="true"> · </span><code>deriveGeneralSumRule</code><span aria-hidden="true"> · </span><code>deriveGeneralPositiveIntegral</code><span aria-hidden="true"> · </span><code>defineGeneralRunningFunctionByTailIntegral</code><span aria-hidden="true"> · </span><code>establishGeneralTailIntegralEndpoints</code><span aria-hidden="true"> · </span><code>establishGeneralTailIntegralNesting</code><span aria-hidden="true"> · </span><code>proveGeneralStrictATheorem</code><span aria-hidden="true"> · </span><code>constructGeneralMonotoneFunction</code><span aria-hidden="true"> · </span><code>proveGeneralATheorem</code><span aria-hidden="true"> · </span><code>setUpFreeScalar</code><span aria-hidden="true"> · </span><code>calculateFreeScalar</code><span aria-hidden="true"> · </span><code>identifyFreeScalarEndpoints</code><span aria-hidden="true"> · </span><code>readOffFreeScalarAnomaly</code><span aria-hidden="true"> · </span><code>identifyFreeScalarThreshold</code><span aria-hidden="true"> · </span><code>checkFreeScalarATheorem</code><span aria-hidden="true"> · </span><code>leaveGradientFlowOpen</code><span aria-hidden="true"> · </span><code>leaveCardyRelationOpen</code><span aria-hidden="true"> · </span><code>leaveCorrelatorProofOpen</code><span aria-hidden="true"> · </span><code>leaveOddDimensionsOpen</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (5)</h3>
+            <p class="identifier-run"><code>dilatonLowEnergyTheorem</code><span aria-hidden="true"> · </span><code>moduliSpaceProof</code><span aria-hidden="true"> · </span><code>generalFlowProof</code><span aria-hidden="true"> · </span><code>freeScalarCheck</code><span aria-hidden="true"> · </span><code>openQuestions</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (5)</h3>
+            <p class="identifier-run"><code>effectiveActionDerivation</code><span aria-hidden="true"> · </span><code>specialCaseProof</code><span aria-hidden="true"> · </span><code>generalCompensatorProof</code><span aria-hidden="true"> · </span><code>explicitCalculationCheck</code><span aria-hidden="true"> · </span><code>openObligations</code></p>
+          </div>
+        </div>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (7)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>dilaton_low_energy_route_is_semantically_realized</code>, <code>moduli_space_route_is_semantically_realized</code>, <code>general_flow_route_is_semantically_realized</code>, <code>free_scalar_route_is_semantically_realized</code>, <code>open_questions_route_is_semantically_realized</code>, <code>all_routes_are_semantically_realizable</code></p></div>
+      </section>
+    </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="dilatonLowEnergyTheorem">
+        <h3 data-route-field="identifier"><code>dilatonLowEnergyTheorem</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>effectiveActionDerivation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>introduceBrokenConformalSetup</code>, <code>eliminateInvariantTerms</code>, <code>identifyEulerContribution</code>, <code>eliminateWeylContribution</code>, <code>eliminateSchemeTerm</code>, <code>decomposeForwardCoefficient</code>, <code>normalizeForwardAmplitude</code>, <code>deriveLowEnergyTheorem</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>lowEnergyTheorem</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="moduliSpaceProof">
+        <h3 data-route-field="identifier"><code>moduliSpaceProof</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>specialCaseProof</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>dilatonLowEnergyTheorem</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>matchModuliAnomaly</code>, <code>identifyPositiveDecayConstant</code>, <code>stateModuliUnitarity</code>, <code>stateModuliNontriviality</code>, <code>stateModuliDispersiveAssumptions</code>, <code>stateModuliCrossSectionInputs</code>, <code>stateModuliDispersiveInputs</code>, <code>stateModuliIntegralCalculation</code>, <code>stateModuliTailCalculations</code>, <code>applyOpticalTheorem</code>, <code>establishNontrivialCrossSection</code>, <code>deriveModuliSumRule</code>, <code>applyModuliPositivity</code>, <code>defineRunningFunctionByTailIntegral</code>, <code>establishTailIntegralEndpoints</code>, <code>establishTailIntegralNesting</code>, <code>proveModuliATheorem</code>, <code>constructModuliMonotoneFunction</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>moduliAnomalyMatching</code>, <code>positiveDecayConstant</code>, <code>moduliDispersionSumRule</code>, <code>moduliPositivity</code>, <code>runningTailFormula</code>, <code>runningTailEndpoints</code>, <code>runningTailNesting</code>, <code>moduliATheorem</code>, <code>moduliMonotoneFunction</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="generalFlowProof">
+        <h3 data-route-field="identifier"><code>generalFlowProof</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>generalCompensatorProof</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>identifyGeneralRelevantDeformation</code>, <code>promoteMasses</code>, <code>fixUnitCompensatorVEV</code>, <code>recoverOriginalMassValues</code>, <code>removeOperatorialAnomaly</code>, <code>takeWeakSpectatorLimit</code>, <code>recoverOriginalFlow</code>, <code>identifyEndpointDescriptions</code>, <code>tuneGeneralVacuumEnergy</code>, <code>matchGeneralFlowAnomaly</code>, <code>stateGeneralMatchingPrinciple</code>, <code>deriveGeneralLowEnergyTheorem</code>, <code>stateGeneralDispersiveAssumptions</code>, <code>identifyGeneralPositiveDecayConstant</code>, <code>stateGeneralUnitarity</code>, <code>stateGeneralNontriviality</code>, <code>stateGeneralCrossSectionInputs</code>, <code>stateGeneralDispersiveInputs</code>, <code>stateGeneralIntegralCalculation</code>, <code>stateGeneralTailCalculations</code>, <code>deriveGeneralOpticalTheorem</code>, <code>deriveGeneralCrossSectionPositivity</code>, <code>deriveGeneralSumRule</code>, <code>deriveGeneralPositiveIntegral</code>, <code>defineGeneralRunningFunctionByTailIntegral</code>, <code>establishGeneralTailIntegralEndpoints</code>, <code>establishGeneralTailIntegralNesting</code>, <code>proveGeneralStrictATheorem</code>, <code>constructGeneralMonotoneFunction</code>, <code>proveGeneralATheorem</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>generalRelevantDeformation</code>, <code>compensatorReplacement</code>, <code>unitCompensatorVEV</code>, <code>massValueRecovery</code>, <code>originalFlowRecovery</code>, <code>generalLowEnergyTheorem</code>, <code>generalDispersiveAssumptions</code>, <code>generalOpticalTheorem</code>, <code>generalCrossSectionPositivity</code>, <code>generalDispersionSumRule</code>, <code>generalPositivity</code>, <code>generalRunningTailFormula</code>, <code>generalRunningTailEndpoints</code>, <code>generalRunningTailNesting</code>, <code>generalStrictATheorem</code>, <code>generalMonotoneFunction</code>, <code>generalATheorem</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="freeScalarCheck">
+        <h3 data-route-field="identifier"><code>freeScalarCheck</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>explicitCalculationCheck</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>setUpFreeScalar</code>, <code>calculateFreeScalar</code>, <code>identifyFreeScalarEndpoints</code>, <code>readOffFreeScalarAnomaly</code>, <code>identifyFreeScalarThreshold</code>, <code>checkFreeScalarATheorem</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>freeScalarSetup</code>, <code>freeScalarLoopCoefficients</code>, <code>freeScalarEndpoints</code>, <code>freeScalarCalculation</code>, <code>freeScalarThreshold</code>, <code>freeScalarATheorem</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="openQuestions">
+        <h3 data-route-field="identifier"><code>openQuestions</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>openObligations</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>leaveGradientFlowOpen</code>, <code>leaveCardyRelationOpen</code>, <code>leaveCorrelatorProofOpen</code>, <code>leaveOddDimensionsOpen</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>gradientFlowOpen</code>, <code>cardyRelationOpen</code>, <code>correlatorProofOpen</code>, <code>oddDimensionalOpen</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving five routes, sixty-six claims, four independent roots, the low-energy anomaly theorem, every dispersive hypothesis, the strict <em>a</em>-theorem, the separately conditioned running function, the distinct moduli and compensator constructions, the deferred scalar loop check, two grounded shared-semantic adapters, four open obligations, and the finite countermodel separating endpoint agreement from Cardy's intermediate-scale identification.<div class="footer-files"><a href="../../PhysicsLogic/Papers/KomargodskiSchwimmer2011.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/KomargodskiSchwimmer2011/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/KomargodskiSchwimmer2011/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-anomaly-difference","label":"Quantity: Euler-anomaly difference","terms":["Euler-anomaly difference","anomaly difference","Δa","aUV − aIR"]},
+      {"target":"concept-dilaton-setup","label":"Setup: broken conformal symmetry","terms":["broken-conformal dilaton setup","spontaneously broken conformal symmetry","massless Nambu–Goldstone dilaton","broken conformal setup"]},
+      {"target":"concept-four-sources","label":"Effective action: four sources","terms":["four-derivative sources","invariant part","Euler-anomaly contribution","scheme-dependent contact term"]},
+      {"target":"concept-low-energy","label":"Theorem: low-energy amplitude","terms":["dilaton low-energy theorem","low-energy theorem","low-energy data","low-energy coefficient"]},
+      {"target":"concept-dispersive","label":"Inputs: dispersive assumptions","terms":["dispersive assumptions","physical-sheet analyticity","high-energy contour closure","crossing symmetric"]},
+      {"target":"concept-optical","label":"Scattering: optical theorem","terms":["optical theorem","imaginary part","amplitude discontinuity"]},
+      {"target":"concept-cross-section","label":"Scattering: positive cross section","terms":["nontrivial positive cross section","total dilaton cross section","nonzero scattering channel","cross-section data"]},
+      {"target":"concept-sum-rule","label":"Equation: dispersion sum rule","terms":["dispersion sum rule","cross-section sum rule","weighted cross-section integral","weighted spectral integral"]},
+      {"target":"concept-running","label":"Flow: monotone running a","terms":["monotone running a","monotone function","running function","spectral-tail function","running-tail"]},
+      {"target":"concept-moduli","label":"Route: moduli space","terms":["moduli-space flow","moduli-space proof","moduli setup","moduli route"]},
+      {"target":"concept-compensator","label":"Route: conformal compensator","terms":["general compensator construction","compensator construction","compensated theory","compensator proof"]},
+      {"target":"concept-spectator","label":"Regime: weak spectator","terms":["weak spectator limit","weak-spectator regime","weak spectator dilaton","weak-spectator approximation"]},
+      {"target":"concept-scalar","label":"Check: free massive scalar","terms":["free massive-scalar check","free massive scalar","massive-scalar consistency check","scalar calculation"]},
+      {"target":"concept-shared-positivity","label":"Shared semantics: forward positivity","terms":["shared forward positivity model","forward-amplitude positivity","shared positivity adapter","shared positivity route"]},
+      {"target":"concept-shared-rg","label":"Shared semantics: RG endpoints","terms":["shared RG endpoint model","RG endpoint monotonicity","RG adapter","shared endpoint claims"]},
+      {"target":"concept-open","label":"Status: open obligations","terms":["open obligations","open questions","gradient-flow question","correlator-only proof","three-dimensional analogue"]},
+      {"target":"eq-anomaly-difference","label":"Equation 1: anomaly difference","terms":["Euler-anomaly values","fixed-point anomaly values"]},
+      {"target":"eq-source-decomposition","label":"Equation 2: source decomposition","terms":["complete coefficient decomposition","normalized four-derivative coefficient"]},
+      {"target":"eq-low-energy-amplitude","label":"Equation 3: forward amplitude","terms":["actual complex forward amplitude","quadratic coefficient","order-four remainder"]},
+      {"target":"eq-dispersive-assumptions","label":"Equation 4: analytic inputs","terms":["five analytic assumptions","inhabited optical witness","integral convergence","contour closes"]},
+      {"target":"eq-optical-theorem","label":"Equation 5: optical relation","terms":["pointwise nonnegativity","positive-energy interval"]},
+      {"target":"eq-dispersion-sum-rule","label":"Equation 6: spectral identity","terms":["contour calculation","integral conversion"]},
+      {"target":"eq-a-theorem","label":"Equation 7: strict a-theorem","terms":["strict endpoint ordering","aIR < aUV","strict four-dimensional endpoint theorem"]},
+      {"target":"eq-moduli-setup","label":"Equation 8: moduli setup","terms":["CFT plus dilaton","total Euler anomaly matched"]},
+      {"target":"eq-compensator","label":"Equation 9: mass promotion","terms":["unit compensator vacuum expectation value","mass recovery","recovered matter dynamics"]},
+      {"target":"eq-general-construction","label":"Equation 10: compensated anomaly matching","terms":["operatorial Weyl anomaly","physical cosmological constant","total anomaly matching"]},
+      {"target":"eq-general-conclusion","label":"Equation 11: main conclusion","terms":["general flow conclusion","combined main conclusion"]},
+      {"target":"eq-running-a","label":"Equation 12: spectral tail","terms":["cross-section tail","tail endpoints","tail nesting"]},
+      {"target":"eq-running-monotonicity","label":"Equation 13: interpolation","terms":["endpoint interpolation","nonincrease toward the infrared"]},
+      {"target":"eq-scalar-setup","label":"Equation 14: scalar coupling","terms":["compensated coupling","fluctuation source"]},
+      {"target":"eq-scalar-loop","label":"Equation 15: loop coefficients","terms":["one-loop coefficients","four-derivative effective coefficient"]},
+      {"target":"eq-scalar-check","label":"Equation 16: scalar anomaly check","terms":["pair-production threshold","free-scalar anomaly"]},
+      {"target":"eq-shared-positivity","label":"Equation 17: shared positivity","terms":["selected dilaton-scattering sector","theory/world grounding"]},
+      {"target":"eq-shared-rg","label":"Equation 18: shared endpoints","terms":["selected nontrivial matter-flow world","selected original matter flow"]},
+      {"target":"eq-open-questions","label":"Equation 19: unresolved questions","terms":["Cardy relation","odd-dimensional analogue"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

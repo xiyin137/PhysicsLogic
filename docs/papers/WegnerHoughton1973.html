@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Wegner and Houghton's 1973 exact renormalization-group equation.">
+  <title>Renormalization Group Equation for Critical Phenomena — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 177</span></div>
+      <p class="kicker">Formal reconstruction · infinitesimal sharp-cutoff shell elimination, cumulant reduction, momentum–volume–field rescaling, exact flow generator, fixed-point scaling, exact n-vector projection, controlled epsilon expansion, independent large-n solution, spherical-model agreement, and the explicitly unperformed finite-step integration</p>
+      <h1>Renormalization Group Equation for Critical Phenomena</h1>
+      <p class="subtitle">How an infinitesimal momentum shell becomes an exact flow generator—and how its perturbative, large-component, and finite-step consequences retain different logical status</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> F. J. Wegner and A. Houghton</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.WegnerHoughton1973</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">At a selected sharp cutoff, an infinitesimal transformation eliminates a momentum shell and then renumbers momentum, restores volume, and rescales the field. A supplied shell calculation reduces infinitesimal cumulants to two derivative structures, computes the shell, momentum, volume, field, and trace contributions, preserves the partition function, and retains the literal five-term equation (2.20) for the exact cutoff-generated renormalization-group equation. Stationarity gives a nonlinear fixed-point equation, while magnetic-field scaling identifies the field-rescaling coefficient with the anomalous exponent. Restriction to the n-vector invariant sector gives an exact projected flow. A controlled expansion near four dimensions then yields Gaussian and interacting fixed points, the anomalous exponent through second order, the thermal exponent through first order, and agreement with Wilson–Fisher results. Independently, the large-n route suppresses the off-diagonal sector, closes and solves the diagonal equation, rejects non-single-valued cusps, qualifies exceptional even dimensions, and reproduces spherical-model exponents. Integration to a finite recursion is only expected and is explicitly not derived.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">7 routes · 21 semantic claims · 21 sourced steps · 52 primary theorems · 11 coverage theorems · 7 source-map audits · 16 paper-derivation steps · 2 controlled-approximation steps · 2 author-expectation steps · 1 open-obligation step · 2 shared exact-flow realizations · 1 direct shared endpoint · 1 independent theory–world grounding route · 6 countermodels</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal argument begins with a genuinely infinitesimal operation. Modes above the cutoff have already been removed; the next thin shell is integrated out, and momentum, volume, and field variables are rescaled. The supplied calculation says that only two cumulant derivative structures survive at infinitesimal shell thickness. Together the shell, momentum, volume, field, and trace terms preserve the partition function and define the exact generator of cutoff flow. Lean now retains equation (2.20) itself as a value-level relation, with explicit angular-integral, Fourier-sum, logarithm, quotient, derivative, and primed-momentum conventions.</p>
+        <p>Three deductions branch from that generator. The fixed-point route converts stationarity and magnetic scaling into a nonlinear fixed-point equation and the anomalous field dimension. The exact invariant projection closes the flow on the n-vector sector and supports a controlled epsilon expansion. A separate large-n route closes a diagonal equation and recovers the spherical model without being classified as the same controlled approximation.</p>
+        <p>The formal endpoint preserves an important limit: exactness of the infinitesimal generator is not a derivation of finite recursion relations. The paper expects finite-cutoff integration to recover them but does not perform it. Lean conjoins the exact generator, fixed-point interpretation, exact projection, epsilon result, large-n result, and this open finite-step scope without allowing any route to silently supply another.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every setup, calculation, result, dependency, and qualifier below comes only from <code>WegnerHoughton1973.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The printed equation (2.20) is retained as paper-local value-level semantics. The pp. 405–406 epsilon branch now also retains equations (3.20), (3.21), (3.30), and (3.32) as selected truncated real values tied to the invariant <i>n</i>-vector expansion, and a result-premised retention step exposes that coefficient package as its own route output; they are not exact finite-epsilon observables. Functional shell integration, nonlinear fixed-point analysis, perturbative vertex calculations, exponent extraction, and the large-n solution remain explicit paper-local hypotheses used by checked deductions; finite-step integration remains absent.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#exact-flow">2 · Exact generator</a>
+      <a href="#fixed-projection">3 · Fixed point and projection</a>
+      <a href="#epsilon">4 · Epsilon expansion</a>
+      <a href="#large-n">5 · Large n</a>
+      <a href="#finite-scope">6 · Finite-step scope</a>
+      <a href="#shared-model">7 · Shared model</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>One exact infinitesimal generator supports four branches, but does not collapse them into one proof</h2></div>
+        <p class="lead dropcap">The exact generator is the root route. Fixed-point scaling, exact n-vector projection, the large-n limit, and the finite-step qualification depend directly on it. The epsilon expansion depends on the exact n-vector projection. The final route collects all five downstream results together with the generator while preserving the independence of their calculations.</p>
+
+        <p><code>WegnerHoughtonTypes</code> leaves Hamiltonians, scales, regulators, flow equations, invariant sectors, projected equations, fixed points, exponents, expansions, dimensions, and regimes abstract. <code>Framework</code> selects the sharp-cutoff problem and provides proposition-valued predicates for each physical and mathematical operation. No structure field contains a proof of shell integration, a fixed point, an exponent, or finite recursion.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>1 · Exact infinitesimal generator</strong><span>shell elimination · cumulant reduction · momentum, volume, and field rescaling · partition-function invariance · exact cutoff flow</span></div>
+          <div class="route-arrow" aria-hidden="true">four direct branches ↓</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node mode"><strong>2 · Fixed-point interpretation</strong><span>stationarity · nonlinear equation · magnetic scaling · anomalous exponent</span></div></div>
+            <div class="route-branch"><div class="route-node entropy"><strong>3 · Exact n-vector projection</strong><span>invariant sector · closed projected functional flow</span></div><div class="route-arrow" aria-hidden="true">↓</div><div class="route-node entropy"><strong>4 · Controlled epsilon expansion</strong><span>vertex hierarchy · two fixed points · eta and thermal exponent · Wilson–Fisher agreement</span></div></div>
+            <div class="route-branch"><div class="route-node mode"><strong>5 · Independent large-n limit</strong><span>off-diagonal suppression · closed diagonal equation · smooth solutions · spherical-model agreement</span></div></div>
+            <div class="route-branch"><div class="route-node extension"><strong>6 · Finite-step scope</strong><span>finite recursion expected · integration not carried out</span></div></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">all downstream routes ↓</div>
+          <div class="route-node primary"><strong>7 · Complete scoped result</strong><span>exact generator + fixed point + exact projection + epsilon result + large-n result + finite-step limitation</span></div>
+          <figcaption id="route-caption">Figure 1. Seven source-mapped routes. The epsilon and large-n calculations are distinct checks of the exact flow, and exact infinitesimal evolution does not imply a finite recursion.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Ingredient</th><th>Status</th><th>Logical boundary retained by Lean</th></tr></thead><tbody>
+          <tr><td>Shell setup and calculation, exact generator, fixed point, exact projection, large-n calculation, synthesis</td><td><span class="status paper-derivation">paper derivation</span></td><td>Fourteen steps encode the paper’s stated or reconstructed calculations and their checked compositions.</td></tr>
+          <tr><td>Epsilon-regime setup and result</td><td><span class="status approximation">controlled approximation</span></td><td>The expansion near four dimensions is not promoted to an exact all-dimensional result.</td></tr>
+          <tr><td>Finite integration and scoped result</td><td><span class="status expectation">author expectation</span></td><td>The word “presumably” remains an expectation, not a theorem of finite evolution.</td></tr>
+          <tr><td>Finite recursion absent from the paper</td><td><span class="status open">open obligation</span></td><td>The exact generator supplies no completed finite-cutoff integration.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="exact-flow">
+        <div class="section-head"><span class="section-number">02</span><h2>Shell elimination plus rescaling defines an exact infinitesimal renormalization-group generator</h2></div>
+        <p class="lead"><code>InfinitesimalRenormalizationSetup</code> states seven prerequisites: modes above the cutoff are already eliminated, the partition function is defined, shell elimination is defined, momentum can be renumbered, space and fields can be rescaled, and the cutoff change is infinitesimal.</p>
+
+        <p><code>InfinitesimalShellCalculation</code> is an explicit conditional calculation. Given that setup, it supplies the shell expansion, the reduction of infinitesimal cumulants to two derivative terms, the shell contribution, the momentum-, volume-, and field-rescaling contributions, their combination into the selected generator, and the literal equation-(2.20) readout. It also supplies partition-function invariance, validity and exactness of the flow equation, generation by cutoff variation, and its interpretation as the renormalization-group generator.</p>
+
+        <div class="equation conclusion" id="eq-generator">
+          ∂<sub>l</sub>H =
+          (N d / 2Ω) ∫dΩ [log(P H<sub>e,-e</sub>)
+          − (P H<sub>e</sub>)(P H<sub>-e</sub>)
+          / (P H<sub>e,-e</sub>)]
+          <br>
+          − Σ<sub>k</sub>S<sub>k</sub>(k∂′<sub>k</sub>)H<sub>k</sub>
+          + dH
+          + ½(2 − η − d)Σ<sub>k</sub>S<sub>k</sub>H<sub>k</sub>
+          − ½(2 − η)N.
+          <span class="condition">Literal p. 403 equation (2.20), retained by <code>EquationTwentyFormulaAt</code>; the idempotent shell-erasing retained-configuration projection P, coefficient bridges, angular integration, Fourier summation, log/quotient domains, and the primed derivative convention are explicit obligations.</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The checked theorem <code>infinitesimal_shell_calculation_retains_equation_twenty_formula</code> projects the literal formula from the source calculation, <code>established_exact_generator_retains_equation_twenty_formula</code> recovers it from the established paper-local generator, and <code>shell_elimination_and_rescaling_establish_exact_rg_generator</code> extracts the generator consequences. “Exact” refers to the selected infinitesimal flow equation in the stated sharp-cutoff regime; it does not mean that the shell functional integration is proved internally by Lean.</p>
+      </section>
+
+      <section id="fixed-projection">
+        <div class="section-head"><span class="section-number">03</span><h2>Stationarity interprets the fixed point, while invariant restriction gives a separate exact projected flow</h2></div>
+        <div class="route-columns">
+          <article class="argument-rail">
+            <h3>Fixed-point scaling</h3>
+            <p><code>FixedPointRouteApplicable</code> starts from the established exact generator and assumes that the selected interacting fixed point is stationary. A supplied implication turns stationarity into the nonlinear fixed-point equation. A magnetic-field scaling calculation, through a second supplied implication, identifies the field-rescaling coefficient with the anomalous exponent.</p>
+          </article>
+          <article class="argument-rail">
+            <h3>Exact invariant projection</h3>
+            <p><code>NVectorProjectionSetup</code> selects the n-vector invariant sector. <code>NVectorProjectionCalculation</code> says that the established full flow and this setup yield the selected exact projected equation. The theorem then records the projection without invoking either the epsilon or large-n approximation.</p>
+          </article>
+        </div>
+
+        <div class="equation conclusion" id="eq-fixed">
+          flow stationarity at the interacting fixed point
+          ⇒ nonlinear fixed-point equation;
+          <br>
+          magnetic-field scaling
+          ⇒ field-rescaling coefficient identified with the anomalous exponent.
+          <span class="condition"><code>stationarity_and_magnetic_scaling_establish_fixed_point_interpretation</code></span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-projection">
+          exact full flow + n-vector invariant-sector setup + projected-flow calculation
+          <br>
+          ⇒ exact n-vector projected flow equation.
+          <span class="condition"><code>invariant_n_vector_reduction_establishes_exact_projected_flow</code></span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p><code>exact_flow_does_not_supply_fixed_point_or_exponents</code> exhibits the first non-implication with values: generator derivative and right-hand side agree, while the selected flow remains nonstationary and has no positive-epsilon expansion. The fixed-point and projection routes therefore remain explicit downstream arguments.</p>
+      </section>
+
+      <section id="epsilon">
+        <div class="section-head"><span class="section-number">04</span><h2>The expansion near four dimensions is controlled and depends on the exact n-vector projection</h2></div>
+        <p class="lead"><code>EpsilonExpansionSetup</code> consists of an n-vector generalization of the exact generator and a calculated vertex hierarchy in the epsilon regime. The source map specifies ε = 4 − <i>d</i> &gt; 0. Both the setup step and the resulting critical expansion are classified as controlled approximation.</p>
+
+        <p>Given the setup, <code>EpsilonExpansionCalculation</code> supplies six outputs: the Gaussian fixed point solves the flow; the interacting fixed point solves it; the anomalous exponent is calculated through second order; the thermal exponent is calculated through first order; the two perturbative exponents agree with the Wilson–Fisher results; and the selected printed coefficient package is retained.</p>
+
+        <div class="equation conclusion" id="eq-epsilon">
+          ε = 4 − d &gt; 0,
+          &nbsp; exact n-vector projected flow + calculated vertex hierarchy
+          <br>
+          v<sub>4</sub>|<sub>O(ε)</sub> = ε/[2(1 + 8/n)],
+          &nbsp; v<sub>2</sub>(k)|<sub>O(ε)</sub> =
+          k² − [(n + 2)/(2(n + 8))]ε,
+          <br>
+          η|<sub>O(ε²)</sub> = ½ε²(n + 2)/(n + 8)²,
+          &nbsp; y<sub>1s</sub>|<sub>O(ε)</sub> =
+          2 − [(n + 2)/(n + 8)]ε,
+          <br>
+          ⇒ Gaussian and interacting fixed points
+          + anomalous exponent through O(ε²)
+          + thermal exponent through O(ε)
+          + Wilson–Fisher agreement.
+          <span class="condition"><code>n_vector_vertex_calculation_establishes_epsilon_expansion_results</code> and <code>epsilon_expansion_calculation_retains_printed_coefficient_formulas</code>; equations (3.20), (3.21), (3.30), and (3.32) are truncated source values, not exact finite-ε equalities</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p><code>EpsilonExpansionFormulaReadout</code> ties the positive component count, <code>ε = 4 − d</code>, selected momentum square, truncated values, fixed points, exponents, dimension, and regime to this route. <code>zero_epsilon_reduces_truncated_values_to_gaussian_values</code> checks the printed truncations at ε = 0 without claiming finite-ε convergence. <code>named_epsilon_output_does_not_supply_printed_coefficient_formulas</code> retains the positive-epsilon domain, quadratic coefficient, anomalous exponent, and thermal eigenvalue while falsifying the independent quartic coefficient. <code>epsilon_result_retains_controlled_expansion_status</code> audits the approximation status.</p>
+      </section>
+
+      <section id="large-n">
+        <div class="section-head"><span class="section-number">05</span><h2>The large-n route closes independently and reproduces the spherical model</h2></div>
+        <p class="lead">The large-component route depends on the exact generator, not on the epsilon expansion. <code>LargeNSetup</code> selects the limit, suppresses the off-diagonal sector, closes the diagonal Hamiltonian equation, and reduces the fixed-point equation.</p>
+
+        <p><code>LargeNFixedPointCalculation</code> then rejects cusp solutions as non-single-valued, selects smooth physical solutions, calculates Gaussian and interacting solutions, retains qualifications at exceptional even dimensions, calculates the spherical-model exponents, and establishes agreement with that model.</p>
+
+        <div class="equation conclusion" id="eq-large-n">
+          n → ∞
+          ⇒ off-diagonal suppression
+          ⇒ closed diagonal fixed-point equation
+          <br>
+          ⇒ smooth Gaussian and interacting solutions
+          ⇒ spherical-model critical exponents,
+          with exceptional even dimensions qualified.
+          <span class="condition"><code>closed_large_n_equation_establishes_spherical_model_results</code></span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p><code>large_n_result_is_not_classified_as_controlled_approximation</code> is a deliberate source-map audit. The route is tagged as a paper derivation and an exact large-component limit, not as the controlled epsilon expansion. Correspondingly, <code>epsilon_expansion_does_not_supply_large_n_solution</code> retains all four printed <code>n = 1</code>, <code>ε = 1</code> coefficients while inverse-component and off-diagonal/large-n closure residuals stay nonzero.</p>
+      </section>
+
+      <section id="finite-scope">
+        <div class="section-head"><span class="section-number">06</span><h2>The exact infinitesimal generator leaves finite recursion as an expectation and an open calculation</h2></div>
+        <p class="lead"><code>FiniteStepScope</code> is the conjunction of two carefully separated statements: integrating the infinitesimal equation is expected to yield finite recursion relations, and those relations are not derived in the paper.</p>
+
+        <div class="equation conclusion" id="eq-finite">
+          exact infinitesimal generator
+          + expectation that finite-cutoff integration yields recursions
+          + no such integration in the paper
+          <br>
+          ⇒ a qualified finite-step scope, not an established finite recursion.
+          <span class="condition"><code>exact_generator_retains_finite_step_integration_as_expectation</code></span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p><code>finite_step_result_retains_expectation_and_open_scope</code> checks both epistemic dependencies. <code>infinitesimal_generator_does_not_supply_finite_recursion</code> keeps generator equality but fails the separate positive-step, nontrivial-scale-ratio, and recursion-residual requirements.</p>
+
+        <p><code>CompletePaperResult</code> conjoins the established exact generator, fixed-point and anomalous-exponent result, exact n-vector projection, controlled epsilon result, large-n result, and finite-step scope. <code>independent_routes_establish_complete_scoped_result</code> performs only that synthesis; it does not strengthen any component.</p>
+      </section>
+
+      <section id="shared-model">
+        <div class="section-head"><span class="section-number">07</span><h2>The reusable exact-flow model separates technical realization from theory–world grounding</h2></div>
+        <p class="lead"><code>toSharedExactFlowContext</code> maps the paper’s selected Hamiltonian family, sharp regulator, actual cutoff scale, exact generator, invariant sector, and projected equation into the shared <code>ExactRegulatedScaleFlowContext</code>. Every shared relation is evaluated at that same scale. The adapter preserves the paper-local semantics exactly and realizes both the full exact flow and invariant projection. The established results retain realized outputs rather than implication-valued calculation contracts; checked eliminators reconstruct the complete route. At the projection stage the adapter consumes the established shared full flow and shared invariant-sector setup, replaying only the paper-local partition-function and RG-generator facts omitted by the neutral shared result.</p>
+
+        <div class="equation conclusion" id="eq-shared">
+          paper-local shell route + exact invariant projection
+          ⇒ shared exact regulated flow and shared exact projected flow;
+          <br>
+          established shared projection
+          ⇒ direct nonvacuous full-flow-plus-projection endpoint;
+          <br>
+          selected infinitesimal shell setup + independent model use + physical representation + claim transfers
+          ⇒ grounded shared result.
+          <span class="condition">Grounding contains no exact generator or projection output.</span>
+          <span class="eqno">(7)</span>
+        </div>
+        <p><code>shell_setup_realizes_shared_selected_scale_setup</code> supplies the exact setup used by grounding. The paradigm-level distinction is witnessed by <code>exact_generator_realizes_shared_infinitesimal_scale_generator</code> and <code>finite_step_scope_realizes_generator_without_integrated_scale_flow</code>: the paper establishes the infinitesimal generator but not its finite integrated recursion.</p>
+
+        <p><code>wegner_houghton_projection_exhibits_nonvacuous_shared_exact_projected_scale_flow</code> projects the established shared result to a direct endpoint where shell setup, exact generator, invariant projection setup, and exact projected equation hold together. <code>wegner_houghton_model_inputs_establish_shared_grounding</code> uses only selection of the sharp-cutoff theory, representation of the critical n-vector world, and claim-by-claim theory and physical transfers. It does not assume the projected-flow route it will later ground. The established shared projection and this independent grounding yield a grounded flow, after which every shared claim transfers to both the theory and world interpretations.</p>
+
+        <p><code>technical_results_do_not_supply_physical_grounding</code> closes the remaining shortcut with an indexed representation relation: stationarity and the perturbative calculation can hold while the selected critical system is not represented in the selected regime.</p>
+      </section>
+
+      <section id="concept-guide">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p class="lead">Concept references throughout the article are active. Selecting one returns to its paper-local explanation here or to the equation where it is used.</p>
+        <div class="concept-grid">
+          <article class="concept-card" id="concept-sharp-shell"><h3>Sharp-cutoff shell</h3><p>An infinitesimal momentum layer removed from the already regulated effective Hamiltonian.</p></article>
+          <article class="concept-card" id="concept-cumulants"><h3>Cumulant reduction</h3><p>The supplied infinitesimal-shell calculation in which only two derivative structures survive.</p></article>
+          <article class="concept-card" id="concept-exact-generator"><h3>Exact generator</h3><p>The selected flow equation after shell, momentum, volume, field, and trace contributions are combined; equation (2.20) is retained as a separate value-level formula rather than only a named output.</p></article>
+          <article class="concept-card" id="concept-fixed-point"><h3>Fixed point</h3><p>A Hamiltonian stationary under the exact flow; a supplied implication turns stationarity into the nonlinear fixed-point equation.</p></article>
+          <article class="concept-card" id="concept-anomalous"><h3>Anomalous exponent</h3><p>The exponent identified with the field-rescaling coefficient through magnetic-field scaling.</p></article>
+          <article class="concept-card" id="concept-projection"><h3>Exact n-vector projection</h3><p>The exact flow restricted by a supplied calculation to the n-vector invariant sector.</p></article>
+          <article class="concept-card" id="concept-epsilon"><h3>Epsilon expansion</h3><p>The controlled perturbative route with positive epsilon equal to four minus the dimension.</p></article>
+          <article class="concept-card" id="concept-large-n"><h3>Large-n limit</h3><p>The independent large-component route that suppresses the off-diagonal sector and closes the diagonal equation.</p></article>
+          <article class="concept-card" id="concept-cusp"><h3>Cusp exclusion</h3><p>Rejection of candidate large-n solutions because they are non-single-valued, followed by selection of smooth physical solutions.</p></article>
+          <article class="concept-card" id="concept-spherical"><h3>Spherical-model agreement</h3><p>Agreement of the calculated large-n critical exponents with the spherical model, subject to the stated dimension qualifications.</p></article>
+          <article class="concept-card" id="concept-finite"><h3>Finite-step gap</h3><p>Finite recursion is expected from integration of the generator but is not derived in the encoded paper.</p></article>
+          <article class="concept-card" id="concept-grounding"><h3>Theory–world grounding</h3><p>The independent claim that the sharp-cutoff model is used by the theory and represents the critical n-vector system.</p></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger">
+        <div class="section-head"><span class="section-number">B</span><h2>Formal coverage ledger</h2></div>
+        <p class="lead">This appendix makes the prose auditable against every public source-map identifier and theorem. It is a ledger, not the main exposition.</p>
+
+        <h3>Seven routes and kinds</h3>
+        <table><thead><tr><th>Route</th><th>Kind</th><th>Direct dependency</th><th>Output claim</th></tr></thead><tbody>
+          <tr><td><code>exactGenerator</code></td><td><code>infinitesimalShellDerivation</code></td><td>none</td><td><code>exactFormula</code>, <code>exactGenerator</code></td></tr>
+          <tr><td><code>fixedPointInterpretation</code></td><td><code>fixedPointScalingInterpretation</code></td><td><code>exactGenerator</code></td><td><code>fixedResult</code></td></tr>
+          <tr><td><code>exactNVectorProjection</code></td><td><code>exactInvariantReduction</code></td><td><code>exactGenerator</code></td><td><code>projectionResult</code></td></tr>
+          <tr><td><code>epsilonExpansion</code></td><td><code>perturbativeCriticalExpansion</code></td><td><code>exactNVectorProjection</code></td><td><code>epsilonFormula</code>, <code>epsilonResult</code></td></tr>
+          <tr><td><code>largeNLimit</code></td><td><code>exactLargeComponentLimit</code></td><td><code>exactGenerator</code></td><td><code>largeNResult</code></td></tr>
+          <tr><td><code>finiteStepScope</code></td><td><code>qualifiedFiniteIntegration</code></td><td><code>exactGenerator</code></td><td><code>finiteResult</code></td></tr>
+          <tr><td><code>completeScopedResult</code></td><td><code>completePaperAssessment</code></td><td>five downstream routes</td><td><code>completeResult</code></td></tr>
+        </tbody></table>
+
+        <h3>Twenty-one claims, atoms, and sourced steps</h3>
+        <table><thead><tr><th>Claim identifier</th><th>Semantic atom</th><th>Step</th><th>Status</th></tr></thead><tbody>
+          <tr><td><code>exactSetup</code></td><td><code>infinitesimalRenormalizationSetup</code></td><td><code>stateExactSetup</code></td><td>paper derivation</td></tr>
+          <tr><td><code>exactCalculation</code></td><td><code>infinitesimalShellCalculation</code></td><td><code>supplyExactCalculation</code></td><td>paper derivation</td></tr>
+          <tr><td><code>exactFormula</code></td><td><code>exactGeneratorFormula</code></td><td><code>retainEquationTwentyFormula</code></td><td>paper derivation</td></tr>
+          <tr><td><code>exactGenerator</code></td><td><code>exactRenormalizationGenerator</code></td><td><code>deriveExactGenerator</code></td><td>paper derivation</td></tr>
+          <tr><td><code>fixedSetup</code></td><td><code>fixedPointSetup</code></td><td><code>stateFixedSetup</code></td><td>paper derivation</td></tr>
+          <tr><td><code>fixedCalculation</code></td><td><code>magneticScalingCalculation</code></td><td><code>supplyFixedCalculation</code></td><td>paper derivation</td></tr>
+          <tr><td><code>fixedResult</code></td><td><code>fixedPointAndAnomalousExponent</code></td><td><code>deriveFixedResult</code></td><td>paper derivation</td></tr>
+          <tr><td><code>projectionSetup</code></td><td><code>nVectorProjectionSetup</code></td><td><code>stateProjectionSetup</code></td><td>paper derivation</td></tr>
+          <tr><td><code>projectionCalculation</code></td><td><code>nVectorProjectionCalculation</code></td><td><code>supplyProjectionCalculation</code></td><td>paper derivation</td></tr>
+          <tr><td><code>projectionResult</code></td><td><code>exactNVectorProjection</code></td><td><code>deriveProjectionResult</code></td><td>paper derivation</td></tr>
+          <tr><td><code>epsilonSetup</code></td><td><code>epsilonExpansionSetup</code></td><td><code>stateEpsilonSetup</code></td><td>controlled approximation</td></tr>
+          <tr><td><code>epsilonCalculation</code></td><td><code>epsilonExpansionCalculation</code></td><td><code>supplyEpsilonCalculation</code></td><td>paper derivation</td></tr>
+          <tr><td><code>epsilonResult</code></td><td><code>epsilonExpansionResults</code></td><td><code>deriveEpsilonResult</code></td><td>controlled approximation</td></tr>
+          <tr><td><code>epsilonFormula</code></td><td><code>epsilonCoefficientFormulaPackage</code></td><td><code>retainEpsilonCoefficientFormulaPackage</code></td><td>paper derivation</td></tr>
+          <tr><td><code>largeNSetup</code></td><td><code>largeNSetup</code></td><td><code>stateLargeNSetup</code></td><td>paper derivation</td></tr>
+          <tr><td><code>largeNCalculation</code></td><td><code>largeNFixedPointCalculation</code></td><td><code>supplyLargeNCalculation</code></td><td>paper derivation</td></tr>
+          <tr><td><code>largeNResult</code></td><td><code>largeNResults</code></td><td><code>deriveLargeNResult</code></td><td>paper derivation</td></tr>
+          <tr><td><code>finiteExpectation</code></td><td><code>finiteIntegrationExpectation</code></td><td><code>retainFiniteExpectation</code></td><td>author expectation</td></tr>
+          <tr><td><code>finiteOpen</code></td><td><code>finiteRecursionNotDerived</code></td><td><code>retainFiniteOpenScope</code></td><td>open obligation</td></tr>
+          <tr><td><code>finiteResult</code></td><td><code>finiteStepScope</code></td><td><code>deriveFiniteScope</code></td><td>author expectation</td></tr>
+          <tr><td><code>completeResult</code></td><td><code>completeScopedResult</code></td><td><code>assembleCompleteResult</code></td><td>paper derivation</td></tr>
+        </tbody></table>
+
+        <h3>Primary semantic theorems</h3>
+        <p><strong>Paper routes.</strong> <code>shell_elimination_and_rescaling_establish_exact_rg_generator</code>, <code>infinitesimal_shell_calculation_retains_equation_twenty_formula</code>, <code>established_exact_generator_retains_equation_twenty_formula</code>, <code>stationarity_and_magnetic_scaling_establish_fixed_point_interpretation</code>, <code>invariant_n_vector_reduction_establishes_exact_projected_flow</code>, <code>n_vector_vertex_calculation_establishes_epsilon_expansion_results</code>, <code>positive_component_domain_keeps_denominators_nonzero</code>, <code>zero_epsilon_reduces_truncated_values_to_gaussian_values</code>, <code>epsilon_expansion_calculation_retains_printed_coefficient_formulas</code>, <code>closed_large_n_equation_establishes_spherical_model_results</code>, <code>exact_generator_retains_finite_step_integration_as_expectation</code>, and <code>independent_routes_establish_complete_scoped_result</code>.</p>
+
+        <p><strong>Shared exact-flow realization.</strong> <code>exact_regulated_scale_flow_model_retains_paper_semantics</code>, <code>shell_setup_realizes_shared_scale_setup</code>, <code>shell_calculation_realizes_shared_exact_flow_calculation</code>, <code>wegner_houghton_inputs_make_shared_exact_flow_route_applicable</code>, <code>wegner_houghton_exact_flow_source_derivation_makes_shared_route_applicable</code>, <code>wegner_houghton_inputs_realize_structural_exact_regulated_flow_explanation</code>, <code>wegner_houghton_source_inputs_realize_source_structural_exact_regulated_flow_explanation</code>, <code>wegner_houghton_equation_realizes_shared_exact_regulated_scale_flow</code>, <code>wegner_houghton_shared_exact_flow_realizes_exact_infinitesimal_generator</code>, <code>n_vector_setup_realizes_shared_projection_setup</code>, <code>n_vector_calculation_realizes_shared_exact_projection</code>, <code>wegner_houghton_inputs_make_shared_projection_route_applicable</code>, <code>wegner_houghton_projection_source_derivation_makes_shared_route_applicable</code>, <code>wegner_houghton_projection_inputs_realize_structural_exact_projected_scale_flow_explanation</code>, <code>wegner_houghton_projection_source_inputs_realize_source_structural_exact_projected_scale_flow_explanation</code>, <code>wegner_houghton_n_vector_equation_realizes_shared_exact_projected_flow</code>, and <code>wegner_houghton_projection_exhibits_nonvacuous_shared_exact_projected_scale_flow</code>.</p>
+
+        <p><strong>Grounding and transfer.</strong> <code>wegner_houghton_model_inputs_establish_shared_grounding</code>, <code>established_shared_projection_and_grounding_establish_grounded_flow</code>, <code>wegner_houghton_projection_establishes_grounded_shared_flow</code>, and <code>grounded_wegner_houghton_flow_transfers_every_shared_claim</code>.</p>
+
+        <p><strong>Six countermodels.</strong> <code>named_exact_generator_output_does_not_supply_equation_twenty</code>, <code>named_epsilon_output_does_not_supply_printed_coefficient_formulas</code>, <code>exact_flow_does_not_supply_fixed_point_or_exponents</code>, <code>epsilon_expansion_does_not_supply_large_n_solution</code>, <code>infinitesimal_generator_does_not_supply_finite_recursion</code>, and <code>technical_results_do_not_supply_physical_grounding</code>.</p>
+
+        <h3>Coverage and source-map audits</h3>
+        <p><code>every_source_claim_has_semantics</code> covers all twenty-one claims. The generator formula endpoint is separately exposed by <code>exact_generator_route_exposes_equation_twenty_formula</code>, while <code>epsilon_result_retains_printed_coefficient_formula_package</code> projects the perturbative coefficient package from the established epsilon result and <code>epsilon_route_exposes_printed_coefficient_formula_package</code> checks that it is an explicit route output. The seven route certificates are <code>exact_generator_route_is_semantically_realized</code>, <code>fixed_point_interpretation_route_is_semantically_realized</code>, <code>exact_n_vector_projection_route_is_semantically_realized</code>, <code>epsilon_expansion_route_is_semantically_realized</code>, <code>large_n_limit_route_is_semantically_realized</code>, <code>finite_step_scope_route_is_semantically_realized</code>, and <code>complete_scoped_result_route_is_semantically_realized</code>. <code>all_routes_are_semantically_realizable</code> and <code>route_semantic_realization_is_exhaustive</code> cover every route constructor.</p>
+
+        <p>The source-structure checks are <code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>epsilon_route_exposes_printed_coefficient_formula_package</code>, <code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, <code>routes_expose_only_terminal_outputs</code>, <code>early_source_contracts_are_independent_hypotheses</code>, <code>late_source_contracts_are_independent_hypotheses</code>, <code>result_steps_apply_exact_semantic_inputs</code>, and <code>dependent_routes_consume_certified_predecessor_outputs</code>. The status checks are <code>epsilon_result_retains_controlled_expansion_status</code>, <code>large_n_result_is_not_classified_as_controlled_approximation</code>, and <code>finite_step_result_retains_expectation_and_open_scope</code>.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p>Lean checks the deductions from the named route hypotheses, the exact mapping of all source claims to semantics, route dependency realization, epistemic-status retention, shared-framework adaptation, and the non-implications. It does not internally perform the shell integral, calculate the vertex coefficients, solve the nonlinear equations, or integrate the infinitesimal generator into a finite recursion.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>F. J. Wegner and A. Houghton, <em>Renormalization Group Equation for Critical Phenomena</em>, <em>Physical Review A</em> 8 (1973), 401–412.</p>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (52)</h3><p class="identifier-run"><code>named_exact_generator_output_does_not_supply_equation_twenty</code>, <code>positive_component_domain_keeps_denominators_nonzero</code>, <code>zero_epsilon_reduces_truncated_values_to_gaussian_values</code>, <code>named_epsilon_output_does_not_supply_printed_coefficient_formulas</code>, <code>infinite_component_thermal_eigenvalue_is_positive</code>, <code>dimension_three_recovers_spherical_model_critical_indices</code>, <code>named_spherical_model_agreement_does_not_supply_printed_susceptibility_exponent</code>, <code>shell_elimination_and_rescaling_establish_exact_rg_generator</code>, <code>infinitesimal_shell_calculation_retains_equation_twenty_formula</code>, <code>established_exact_generator_retains_equation_twenty_formula</code>, <code>stationarity_and_magnetic_scaling_establish_fixed_point_interpretation</code>, <code>invariant_n_vector_reduction_establishes_exact_projected_flow</code>, <code>n_vector_vertex_calculation_establishes_epsilon_expansion_results</code>, <code>epsilon_expansion_calculation_retains_printed_coefficient_formulas</code>, <code>closed_large_n_equation_establishes_spherical_model_results</code>, <code>large_n_fixed_point_calculation_retains_printed_spherical_exponents</code>, <code>established_large_n_result_retains_printed_spherical_exponents</code>, <code>established_three_dimensional_large_n_result_has_spherical_indices</code>, <code>exact_large_n_exponents_realize_nonvacuous_large_component_spherical_correspondence</code>, <code>exact_wegner_large_n_source_realizes_spherical_correspondence_explanation</code>, <code>shared_source_wegner_spherical_route_retains_exact_critical_exponents</code>, <code>exact_generator_retains_finite_step_integration_as_expectation</code>, <code>wegner_spherical_correspondence_preserves_exact_critical_and_open_finite_step_scope</code>, <code>exact_generator_realizes_shared_infinitesimal_scale_generator</code>, <code>finite_step_scope_realizes_generator_without_integrated_scale_flow</code>, <code>exact_regulated_scale_flow_model_retains_paper_semantics</code>, <code>shell_setup_realizes_shared_scale_setup</code>, <code>shell_setup_realizes_shared_selected_scale_setup</code>, <code>shell_calculation_realizes_shared_exact_flow_calculation</code>, <code>wegner_houghton_inputs_make_shared_exact_flow_route_applicable</code>, <code>wegner_houghton_exact_flow_source_derivation_makes_shared_route_applicable</code>, <code>wegner_houghton_inputs_realize_structural_exact_regulated_flow_explanation</code>, <code>wegner_houghton_source_inputs_realize_source_structural_exact_regulated_flow_explanation</code>, <code>wegner_houghton_equation_realizes_shared_exact_regulated_scale_flow</code>, <code>wegner_houghton_shared_exact_flow_realizes_exact_infinitesimal_generator</code>, <code>n_vector_setup_realizes_shared_projection_setup</code>, <code>n_vector_calculation_realizes_shared_exact_projection</code>, <code>wegner_houghton_inputs_make_shared_projection_route_applicable</code>, <code>wegner_houghton_projection_source_derivation_makes_shared_route_applicable</code>, <code>wegner_houghton_projection_inputs_realize_structural_exact_projected_scale_flow_explanation</code>, <code>wegner_houghton_projection_source_inputs_realize_source_structural_exact_projected_scale_flow_explanation</code>, <code>wegner_houghton_n_vector_equation_realizes_shared_exact_projected_flow</code>, <code>wegner_houghton_projection_exhibits_nonvacuous_shared_exact_projected_scale_flow</code>, <code>wegner_houghton_model_inputs_establish_shared_grounding</code>, <code>established_shared_projection_and_grounding_establish_grounded_flow</code>, <code>wegner_houghton_projection_establishes_grounded_shared_flow</code>, <code>grounded_wegner_houghton_flow_transfers_every_shared_claim</code>, <code>independent_routes_establish_complete_scoped_result</code>, <code>exact_flow_does_not_supply_fixed_point_or_exponents</code>, <code>epsilon_expansion_does_not_supply_large_n_solution</code>, <code>infinitesimal_generator_does_not_supply_finite_recursion</code>, <code>technical_results_do_not_supply_physical_grounding</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (11)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>exact_generator_route_is_semantically_realized</code>, <code>exact_generator_route_exposes_equation_twenty_formula</code>, <code>fixed_point_interpretation_route_is_semantically_realized</code>, <code>exact_n_vector_projection_route_is_semantically_realized</code>, <code>epsilon_result_retains_printed_coefficient_formula_package</code>, <code>epsilon_expansion_route_is_semantically_realized</code>, <code>large_n_limit_route_is_semantically_realized</code>, <code>finite_step_scope_route_is_semantically_realized</code>, <code>complete_scoped_result_route_is_semantically_realized</code>, <code>all_routes_are_semantically_realizable</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (14)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>epsilon_route_exposes_printed_coefficient_formula_package</code>, <code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, <code>routes_expose_only_terminal_outputs</code>, <code>early_source_contracts_are_independent_hypotheses</code>, <code>late_source_contracts_are_independent_hypotheses</code>, <code>result_steps_apply_exact_semantic_inputs</code>, <code>dependent_routes_consume_certified_predecessor_outputs</code>, <code>epsilon_result_retains_controlled_expansion_status</code>, <code>large_n_result_is_not_classified_as_controlled_approximation</code>, <code>finite_step_result_retains_expectation_and_open_scope</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (21)</h3><p class="identifier-run"><code>infinitesimalRenormalizationSetup</code>, <code>infinitesimalShellCalculation</code>, <code>exactGeneratorFormula</code>, <code>exactRenormalizationGenerator</code>, <code>fixedPointSetup</code>, <code>magneticScalingCalculation</code>, <code>fixedPointAndAnomalousExponent</code>, <code>nVectorProjectionSetup</code>, <code>nVectorProjectionCalculation</code>, <code>exactNVectorProjection</code>, <code>epsilonExpansionSetup</code>, <code>epsilonExpansionCalculation</code>, <code>epsilonExpansionResults</code>, <code>epsilonCoefficientFormulaPackage</code>, <code>largeNSetup</code>, <code>largeNFixedPointCalculation</code>, <code>largeNResults</code>, <code>finiteIntegrationExpectation</code>, <code>finiteRecursionNotDerived</code>, <code>finiteStepScope</code>, <code>completeScopedResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (21)</h3><p class="identifier-run"><code>exactSetup</code>, <code>exactCalculation</code>, <code>exactFormula</code>, <code>exactGenerator</code>, <code>fixedSetup</code>, <code>fixedCalculation</code>, <code>fixedResult</code>, <code>projectionSetup</code>, <code>projectionCalculation</code>, <code>projectionResult</code>, <code>epsilonSetup</code>, <code>epsilonCalculation</code>, <code>epsilonResult</code>, <code>epsilonFormula</code>, <code>largeNSetup</code>, <code>largeNCalculation</code>, <code>largeNResult</code>, <code>finiteExpectation</code>, <code>finiteOpen</code>, <code>finiteResult</code>, <code>completeResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (21)</h3><p class="identifier-run"><code>stateExactSetup</code>, <code>supplyExactCalculation</code>, <code>retainEquationTwentyFormula</code>, <code>deriveExactGenerator</code>, <code>stateFixedSetup</code>, <code>supplyFixedCalculation</code>, <code>deriveFixedResult</code>, <code>stateProjectionSetup</code>, <code>supplyProjectionCalculation</code>, <code>deriveProjectionResult</code>, <code>stateEpsilonSetup</code>, <code>supplyEpsilonCalculation</code>, <code>deriveEpsilonResult</code>, <code>retainEpsilonCoefficientFormulaPackage</code>, <code>stateLargeNSetup</code>, <code>supplyLargeNCalculation</code>, <code>deriveLargeNResult</code>, <code>retainFiniteExpectation</code>, <code>retainFiniteOpenScope</code>, <code>deriveFiniteScope</code>, <code>assembleCompleteResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (7)</h3><p class="identifier-run"><code>exactGenerator</code>, <code>fixedPointInterpretation</code>, <code>exactNVectorProjection</code>, <code>epsilonExpansion</code>, <code>largeNLimit</code>, <code>finiteStepScope</code>, <code>completeScopedResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (7)</h3><p class="identifier-run"><code>infinitesimalShellDerivation</code>, <code>fixedPointScalingInterpretation</code>, <code>exactInvariantReduction</code>, <code>perturbativeCriticalExpansion</code>, <code>exactLargeComponentLimit</code>, <code>qualifiedFiniteIntegration</code>, <code>completePaperAssessment</code></p></div>
+      </section>
+    </section>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="exactGenerator">
+        <h3 data-route-field="identifier"><code>exactGenerator</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>infinitesimalShellDerivation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateExactSetup</code>, <code>supplyExactCalculation</code>, <code>retainEquationTwentyFormula</code>, <code>deriveExactGenerator</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>exactFormula</code>, <code>exactGenerator</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="fixedPointInterpretation">
+        <h3 data-route-field="identifier"><code>fixedPointInterpretation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>fixedPointScalingInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>exactGenerator</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFixedSetup</code>, <code>supplyFixedCalculation</code>, <code>deriveFixedResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>fixedResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="exactNVectorProjection">
+        <h3 data-route-field="identifier"><code>exactNVectorProjection</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactInvariantReduction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>exactGenerator</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateProjectionSetup</code>, <code>supplyProjectionCalculation</code>, <code>deriveProjectionResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>projectionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="epsilonExpansion">
+        <h3 data-route-field="identifier"><code>epsilonExpansion</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>perturbativeCriticalExpansion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>exactNVectorProjection</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateEpsilonSetup</code>, <code>supplyEpsilonCalculation</code>, <code>deriveEpsilonResult</code>, <code>retainEpsilonCoefficientFormulaPackage</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>epsilonFormula</code>, <code>epsilonResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="largeNLimit">
+        <h3 data-route-field="identifier"><code>largeNLimit</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactLargeComponentLimit</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>exactGenerator</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateLargeNSetup</code>, <code>supplyLargeNCalculation</code>, <code>deriveLargeNResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>largeNResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="finiteStepScope">
+        <h3 data-route-field="identifier"><code>finiteStepScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedFiniteIntegration</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>exactGenerator</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>retainFiniteExpectation</code>, <code>retainFiniteOpenScope</code>, <code>deriveFiniteScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>finiteResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeScopedResult">
+        <h3 data-route-field="identifier"><code>completeScopedResult</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>fixedPointInterpretation</code>, <code>exactNVectorProjection</code>, <code>epsilonExpansion</code>, <code>largeNLimit</code>, <code>finiteStepScope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition preserves seven routes, twenty-one source-mapped claims and steps, the literal equation-(2.20) generator formula, the pp. 405–406 truncated epsilon coefficient package, fixed-point and projection branches, controlled epsilon expansion, independent large-n result, finite-step expectation and open obligation, shared exact-flow model with a direct nonvacuous endpoint, grounding, and all six countermodels.<div class="footer-files"><a href="../../PhysicsLogic/Papers/WegnerHoughton1973.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/WegnerHoughton1973/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/WegnerHoughton1973/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-sharp-shell","label":"Setup: sharp-cutoff shell","terms":["sharp-cutoff shell","momentum shell","thin shell","shell elimination"]},
+      {"target":"concept-cumulants","label":"Calculation: cumulant reduction","terms":["cumulant reduction","infinitesimal cumulants","two derivative structures"]},
+      {"target":"concept-exact-generator","label":"Result: exact generator","terms":["exact infinitesimal generator","exact generator","exact cutoff-generated flow","renormalization-group generator"]},
+      {"target":"concept-fixed-point","label":"Scaling: fixed point","terms":["fixed-point scaling","interacting fixed point","nonlinear fixed-point equation","flow stationarity"]},
+      {"target":"concept-anomalous","label":"Exponent: anomalous scaling","terms":["anomalous exponent","field-rescaling coefficient","magnetic-field scaling"]},
+      {"target":"concept-projection","label":"Reduction: n-vector projection","terms":["exact n-vector projection","n-vector invariant sector","exact projected flow","invariant projection"]},
+      {"target":"concept-epsilon","label":"Approximation: epsilon expansion","terms":["epsilon expansion","controlled epsilon expansion","expansion near four dimensions","epsilon regime"]},
+      {"target":"concept-large-n","label":"Limit: large n","terms":["large-n limit","large-n route","large-component route","large-n result"]},
+      {"target":"concept-cusp","label":"Selection: cusp exclusion","terms":["cusp solutions","non-single-valued cusps","smooth physical solutions"]},
+      {"target":"concept-spherical","label":"Check: spherical model","terms":["spherical-model agreement","spherical model","spherical-model exponents"]},
+      {"target":"concept-finite","label":"Scope: finite-step gap","terms":["finite-step scope","finite recursion","finite-cutoff integration","finite-step qualification"]},
+      {"target":"concept-grounding","label":"Meaning: theory–world grounding","terms":["theory–world grounding","physical grounding","model represents the physical system"]},
+      {"target":"eq-generator","label":"Equation 1: exact flow","terms":["momentum rescaling","volume rescaling","field rescaling","partition-function invariance"]},
+      {"target":"eq-fixed","label":"Equation 2: fixed-point scaling","terms":["stationarity","magnetic scaling"]},
+      {"target":"eq-projection","label":"Equation 3: invariant projection","terms":["projected-flow calculation"]},
+      {"target":"eq-epsilon","label":"Equation 4: epsilon results","terms":["thermal exponent","Wilson–Fisher agreement","quartic coupling","quadratic potential","anomalous exponent","epsilon coefficient"]},
+      {"target":"eq-large-n","label":"Equation 5: large-n closure","terms":["off-diagonal suppression","closed diagonal equation","exceptional even dimensions"]},
+      {"target":"eq-finite","label":"Equation 6: finite-step scope","terms":["author expectation","open calculation"]},
+      {"target":"eq-shared","label":"Equation 7: shared realization","terms":["shared exact regulated flow","grounded shared result"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

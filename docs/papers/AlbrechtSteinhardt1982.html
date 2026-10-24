@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Albrecht and Steinhardt's 1982 new-inflation paper.">
+  <title>Radiatively Induced New Inflation — The Logical Anatomy of Albrecht–Steinhardt 1982</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 007</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Early-universe phase dynamics</p>
+      <h1>Cosmology for Grand Unified Theories with Radiatively Induced Symmetry Breaking</h1>
+      <p class="subtitle">
+        The logical anatomy of first-order transition failure, thermal
+        fluctuation regions, prolonged expansion, and a scoped cosmological resolution
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> A. Albrecht and P. J. Steinhardt</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.AlbrechtSteinhardt1982</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">One slowly evolving fluctuation region can encompass the observed universe and yield the selected homogeneity, flatness, defect, and entropy consequences</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">7 routes · 28 semantic claims · 3 explicitly deferred physics questions</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization separates seven logical routes. Hot big-bang
+          cosmology first presents special-initial-condition problems for
+          homogeneity and flatness, together with excess grand-unified
+          monopole production. Independently, the printed one-loop
+          finite-temperature potential equation (1) for radiatively induced
+          symmetry breaking is retained as a value-level positive-temperature
+          family and supplied to a deferred phase calculation, which yields a
+          first-order transition:
+          the symmetric phase is stable above the critical temperature,
+          degenerate with the broken phase at it, and metastable below it
+          behind a potential barrier. A separate steepest-descent validity
+          premise and imported nucleation contract select the dominant bubble
+          path and its actual <em>T</em><sup>4</sup>exp(-<em>F</em>/<em>kT</em>)
+          rate. The old-inflation route then fails: expansion
+          sufficient for the cosmological puzzles outpaces bubble production
+          and growth, so bubbles do not coalesce, the observed universe would
+          have to occupy one rare bubble, and high-entropy production is not
+          understood. The
+          replacement route begins when steepest descent breaks down before
+          completion. Many thermal fluctuation paths become relevant and
+          create approximately constant-field regions whose field magnitude
+          is of order the breakdown temperature and whose initial size is of
+          order its inverse. On an extremely flat potential, a controlled
+          calculation retains the Hubble-drag equation, approximately constant
+          energy density, exponential expansion, and <em>N</em> = <em>H</em>&tau;
+          before appreciable field motion. A separate flat-space radius
+          calculation retains <em>R</em><sub>final</sub> =
+          <em>R</em><sub>initial</sub>exp(<em>N</em>), explicit source parameter
+          tuning, and a curvature-coupling bound before placing the observed
+          universe inside one such region. Paper-local
+          interpretation bridges then yield homogeneity and flatness, while a
+          consequence calculation excludes expected nonthermal monopoles while
+          expressly allowing thermally produced monopoles, retains possible
+          domain walls beyond observation, and expects conversion of scalar
+          potential energy to thermal energy with sizable entropy density.
+          These are scoped
+          conclusions: curvature effects, thermal-equilibrium evolution, and
+          baryon-asymmetry production remain explicitly unanalyzed and deferred.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement,
+        dependency, equation, epistemic qualifier, and source locator in this
+        edition is taken only from <code>AlbrechtSteinhardt1982.lean</code>,
+        <code>AlbrechtSteinhardt1982/SourceMap.lean</code>, and
+        <code>AlbrechtSteinhardt1982/Coverage.lean</code>. Implication-valued
+        calculations are source-supplied contracts; separate result steps
+        recover their named physical inputs and inherited results from checked
+        premise maps before applying them. One premise-aware step helper and
+        one dependency-aware route helper enforce that boundary uniformly. No
+        ignored-premise certificate or certificate-side route-output shortcut
+        supplies a conclusion.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#puzzles-phase">2 · Puzzles and phase structure</a>
+      <a href="#old-inflation">3 · Bubble failure</a>
+      <a href="#fluctuation-regime">4 · Fluctuation regime</a>
+      <a href="#slow-expansion">5 · Expansion and radius</a>
+      <a href="#cosmological-resolution">6 · Cosmological consequences</a>
+      <a href="#deferred-scope">7 · Deferred scope</a>
+      <a href="#boundaries">8 · Logical boundaries</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>The argument replaces a failed transition mechanism before drawing cosmological conclusions</h2>
+        </div>
+
+        <p class="lead dropcap">
+          The formalization does not infer successful inflation merely from a
+          first-order transition, nor does it infer a homogeneous observed
+          universe merely from exponential expansion. It first proves an
+          obstruction to the standard bubble route, constructs a different
+          fluctuation-region route, calculates the region’s growth under
+          controlled assumptions, and only then applies explicit
+          interpretation bridges to the selected cosmological targets.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-columns">
+            <div class="route-branch">
+              <div class="route-node entropy">
+                <strong>Initial-condition diagnosis</strong>
+                <span>homogeneity · flatness · excess monopoles</span>
+              </div>
+            </div>
+            <div class="route-branch">
+              <div class="route-node mode">
+                <strong>Thermal phase structure</strong>
+                <span>radiative model · first-order transition · metastable symmetric phase</span>
+              </div>
+              <div class="route-arrow" aria-hidden="true">↓</div>
+              <div class="route-node entropy">
+                <strong>Old-inflation obstruction</strong>
+                <span>expansion outpaces bubbles · no coalescence · entropy problem</span>
+              </div>
+              <div class="route-arrow" aria-hidden="true">↓</div>
+              <div class="route-node extension">
+                <strong>Fluctuation-region dynamics</strong>
+                <span>steepest-descent breakdown · flat potential · many e-foldings</span>
+              </div>
+              <div class="route-arrow" aria-hidden="true">↓</div>
+              <div class="route-node extension">
+                <strong>Approximate region growth</strong>
+                <span>flat-space radius · tuning · observed-region containment</span>
+              </div>
+            </div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary">
+            <strong>Scoped cosmological interpretation</strong>
+            <span>homogeneity and flatness · defect and entropy consequences</span>
+          </div>
+          <div class="route-node mode">
+            <strong>Independent deferred scope</strong>
+            <span>flat-space qualification · curvature · thermalization · baryogenesis</span>
+          </div>
+          <figcaption id="route-caption">
+            Figure 1. The seven source-mapped routes. The puzzle and thermal
+            analyses begin independently. The replacement dynamics depends on
+            both the phase structure and the failure of bubble completion; the
+            final interpretation also requires region containment. The
+            deferred-scope assessment is an independent source input, not a
+            consequence of the radius route.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger of the main transitions</caption>
+          <thead><tr><th>Transition</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Observed hot-big-bang facts and radiative model choice</td><td><span class="status principle">physical premises</span></td></tr>
+            <tr><td>Diagnosis of the three cosmological puzzles</td><td><span class="status paper-derivation">paper derivation</span></td></tr>
+            <tr><td>One-loop thermal phase and steepest-descent fluctuation calculations</td><td><span class="status deferred">deferred calculations</span></td></tr>
+            <tr><td>Bubble noncompletion assessment</td><td><span class="status paper-derivation">paper derivation</span></td></tr>
+            <tr><td>Slow evolution and final-radius calculations</td><td><span class="status approximation">controlled approximations</span></td></tr>
+            <tr><td>Homogeneity, flatness, defect, and entropy conclusions</td><td><span class="status interpretation">interpretive inferences</span></td></tr>
+            <tr><td>Curvature, thermal-equilibrium, and baryogenesis analysis</td><td><span class="status open">open obligations</span></td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note">
+          <h3>What Lean checks</h3>
+          <p>
+            Lean checks every implication and dependency between the named
+            propositions: seven routes terminate in substantive theorems, and
+            every source-map atom receives paper-local semantics. It does not
+            evaluate the one-loop potential, nucleation rate, classical-field
+            evolution, e-folding estimate, or Table I radius calculation.
+            Equation (1) itself is retained as a value-level family over
+            positive temperatures; the remaining exact logical outputs stay
+            explicit theorem hypotheses.
+          </p>
+        </div>
+      </section>
+
+      <section id="puzzles-phase">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>The paper begins with two independent inputs: cosmological puzzles and a thermal phase diagram</h2>
+        </div>
+
+        <p class="lead">
+          The first route diagnoses what needs explaining. A hot big-bang
+          model is confronted with the observed universe’s high homogeneity
+          and nearly critical mass density. The supplied paper calculation
+          turns those observations into requirements for specially chosen
+          initial homogeneity and flatness, and adds the excess monopoles
+          expected from a typical grand-unified transition.
+        </p>
+
+        <div class="equation" id="eq-puzzles">
+          hot big bang + observed homogeneity + nearly critical density
+          ⟹ special initial homogeneity + special initial flatness + excess GUT monopoles.
+          <span class="condition">the three outputs are a paper-level diagnosis, not dynamical consequences of inflation</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Three-puzzle diagnosis</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            Given the hot-big-bang setup and the named diagnostic calculation,
+            the special homogeneity condition, special flatness condition, and
+            excess-monopole result follow together.
+          </p>
+          <span class="source-anchor"><code>hot_big_bang_setup_exposes_three_cosmological_puzzles</code> · journal p. 1220</span>
+        </div>
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Naturalness-relative flatness fine tuning</span><span class="status interpretation">Lean checked through an explicit bridge</span></div>
+          <p>
+            The special-flatness diagnosis realizes the shared nonvacuous
+            fine-tuning proposition only after the paper-local bridge supplies
+            an admissible natural baseline and excludes the target throughout
+            that class. The word “special” is not definitionally fine tuning.
+          </p>
+          <span class="source-anchor"><code>hot_big_bang_flatness_diagnosis_realizes_shared_fine_tuning</code> · journal p. 1220</span>
+        </div>
+
+        <h3>A radiatively induced first-order transition</h3>
+        <p>
+          The second route begins independently. It selects a radiatively
+          induced, Coleman–Weinberg or near-Coleman–Weinberg model, together
+          with a finite-temperature effective potential whose one-loop form is
+          reliable above a stated strong-coupling temperature. Equation (1)
+          itself is retained with its polynomial/log terms and thermal
+          integral. The detailed phase analysis of that potential is retained
+          as a deferred calculation.
+          Its output is the phase structure, not a proof of transition
+          completion.
+        </p>
+
+        <div class="equation" id="eq-thermal-potential">
+          V<sub>T</sub>(&phi;) =
+          (2A - B)&sigma;<sup>2</sup>&phi;<sup>2</sup>
+          - A&phi;<sup>4</sup>
+          + B&phi;<sup>4</sup>log(&phi;<sup>2</sup>/&sigma;<sup>2</sup>)
+          + 18(T<sup>4</sup>/&pi;<sup>2</sup>)
+          &int;<sub>0</sub><sup>&infin;</sup>dx x<sup>2</sup>
+          log(1 - exp(-sqrt(x<sup>2</sup> +
+          25g<sup>2</sup>&phi;<sup>2</sup>/(8T<sup>2</sup>)))).
+          <span class="condition"><code>EquationOneFiniteTemperaturePotentialFormulaAt</code> · <code>EquationOneFiniteTemperaturePotentialFormulaOnPositiveTemperatures</code> · positive-temperature family, coupling, scale, and integrability retained</span>
+          <span class="eqno">(source 1)</span>
+        </div>
+
+        <table id="eq-phase-structure">
+          <caption class="table-caption">Thermal phase structure supplied by the potential calculation</caption>
+          <thead><tr><th>Temperature regime</th><th>Encoded conclusion</th></tr></thead>
+          <tbody>
+            <tr><td>T &gt; T<sub>c</sub></td><td>The symmetric phase is the global minimum</td></tr>
+            <tr><td>T = T<sub>c</sub></td><td>The symmetric and broken phases are degenerate, with a potential barrier between them</td></tr>
+            <tr><td>T &lt; T<sub>c</sub></td><td>The symmetric phase is metastable and the broken phase is stable</td></tr>
+          </tbody>
+        </table>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Finite-temperature phase theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The thermal setup and deferred phase calculation jointly establish
+            the first-order transition, the three temperature-regime
+            statements, and the separating barrier.
+          </p>
+          <span class="source-anchor"><code>thermal_potential_setup_retains_equation_one</code> · <code>radiative_model_calculation_establishes_first_order_phase_structure</code> · journal pp. 1220–1221, eq. (1) and Fig. 1</span>
+        </div>
+
+        <details class="audit-disclosure">
+          <summary><span class="audit-kicker">Formal audit</span><strong>Inputs retained at this stage</strong></summary>
+          <div class="audit-content">
+            <p>
+              <code>HotBigBangPuzzleSetup</code> and
+              <code>HotBigBangPuzzleCalculation</code> govern the diagnostic
+              route. <code>ThermalPotentialSetup</code> and
+              <code>ThermalPhaseStructureCalculation</code> govern the phase
+              route. The source map marks the latter calculation as deferred,
+              while its composition into the six-part phase result is checked.
+            </p>
+          </div>
+        </details>
+      </section>
+
+      <section id="old-inflation">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>Expansion sufficient to address the puzzles prevents the bubble transition from completing</h2>
+        </div>
+
+        <p class="lead">
+          The standard description assumes that one steepest-descent bubble
+          path dominates at the critical temperature and that its nucleation
+          rate can be computed. The source map separates the validity premise,
+          imported nucleation contract, and selected path-and-rate result;
+          none is manufactured from the phase-structure output. The
+          obstruction arises from the competition that follows: the amount of
+          expansion demanded by the cosmological puzzles dominates bubble
+          production and growth.
+        </p>
+
+        <p>
+          Before that competition is applied, the old-inflation setup retains
+          the source's vacuum-dominated Robertson-Walker expansion relation.
+          The false-vacuum density is approximately the fourth power of the
+          GUT temperature, the corresponding Hubble scale defines
+          <em>t</em><sub>exp</sub>, and the scale factor is approximately
+          exponential. Lean keeps both approximation signs as explicit
+          paper-local relations.
+        </p>
+
+        <div class="equation" id="eq-vacuum-expansion">
+          (&#x1E58;/R)<sup>2</sup> =
+          (8&pi;/(3M<sub>P</sub><sup>2</sup>))&rho;<sub>0</sub>
+          &asymp;
+          (8&pi;/(3M<sub>P</sub><sup>2</sup>))T<sub>GUT</sub><sup>4</sup>
+          &equiv; t<sub>exp</sub><sup>-2</sup>,
+          <br>
+          R(t) &sim; R<sub>0</sub> exp(t/t<sub>exp</sub>).
+          <span class="condition"><code>EquationTwoVacuumDominatedFriedmannFormulaAt</code> · <code>VacuumDominatedExponentialScaleFactorFormulaAt</code> · differentiability, positive scales, nonempty supercooling domain, and approximation relations retained</span>
+          <span class="eqno">(source 2)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Vacuum-dominated expansion formula</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The old-inflation expansion setup retains equation (2) and its
+            approximate exponential scale-factor consequence over represented
+            vacuum-dominated supercooling times.
+          </p>
+          <span class="source-anchor"><code>old_inflation_expansion_setup_retains_equation_two</code> · journal p. 1221, eq. (2)</span>
+        </div>
+
+        <div class="equation" id="eq-bubble-obstruction">
+          sufficient false-vacuum expansion ∧ expansion faster than bubble production and growth
+          <br>⟹ no bubble coalescence ∧ one rare-bubble universe ∧ unexplained high entropy ∧ incomplete-transition side effect.
+          <span class="condition">the transition’s first-order character alone does not imply either completion or failure</span>
+          <span class="eqno">(route)</span>
+        </div>
+
+        <div class="proof-chain" aria-label="Old-inflation failure route">
+          <div class="proof-step">
+            <span class="eyebrow">phase input</span>
+            <strong>First-order transition</strong>
+            <p>A metastable symmetric phase is separated from the broken phase.</p>
+          </div>
+          <div class="chain-arrow" aria-hidden="true">→</div>
+          <div class="proof-step">
+            <span class="eyebrow">competition</span>
+            <strong>Expansion outpaces bubbles</strong>
+            <p>The expansion needed for the puzzles dominates nucleation and growth.</p>
+          </div>
+          <div class="chain-arrow" aria-hidden="true">→</div>
+          <div class="proof-step">
+            <span class="eyebrow">obstruction</span>
+            <strong>The transition does not complete</strong>
+            <p>Bubbles fail to coalesce; rare-bubble and entropy problems remain.</p>
+          </div>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Old-inflation noncompletion theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            Given sufficient expansion, expansion dominance over bubble
+            production and growth, and the paper’s failure calculation, all
+            four obstruction outputs in equation (2) follow.
+          </p>
+          <span class="source-anchor"><code>sufficient_old_inflation_expansion_fails_to_complete_transition</code> · journal p. 1221</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>Why this is a separate route</h3>
+          <p>
+            The bubble obstruction is realized in the shared
+            <code>toBubbleTransitionCompletionContext</code> and is separately
+            grounded in the paper’s standard-bubble theory and selected
+            old-inflation cosmology. Its regime is the selected bubble-nucleation
+            rate, and expansion, competition, and completion are scoped to that
+            rate and the broken phase. The later fluctuation-region mechanism is
+            deliberately outside that context: it replaces the failed
+            dominant-bubble route rather than completing it by stipulation.
+            <code>old_inflation_exhibits_nonvacuous_shared_bubble_completion_obstruction</code>
+            records the actual standard-bubble setup, expansion dominance,
+            failed coalescence, and selected side effect on one model. The
+            calculation and interpretation contracts are reconstructed.
+          </p>
+        </div>
+      </section>
+
+      <section id="fluctuation-regime">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>When steepest descent fails, the relevant object becomes a fluctuation region rather than a dominant bubble</h2>
+        </div>
+
+        <p class="lead">
+          For Coleman–Weinberg and sufficiently nearby models, steepest descent
+          breaks down before the transition has completed. The paper’s
+          replacement calculation does not select a new dominant bubble.
+          Instead, many thermal fluctuation paths become relevant, the barrier
+          becomes negligible, and an unstable equilibrium lies near the
+          symmetric phase.
+        </p>
+
+        <div class="equation" id="eq-fluctuation-scale">
+          |φ<sub>region</sub>| ∼ T<sub>b</sub>,
+          &nbsp;&nbsp;&nbsp;
+          R<sub>initial</sub> ∼ T<sub>b</sub><sup>−1</sup>,
+          <span class="condition">order relations encoded at the steepest-descent breakdown temperature T<sub>b</sub></span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>
+          A thermal fluctuation therefore creates a region whose field is
+          approximately constant, with field magnitude of temperature order
+          and size of inverse-temperature order. These are exact outputs of
+          the named fluctuation-regime calculation as represented in Lean; the
+          calculation itself remains a deferred technical input.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Post-steepest-descent fluctuation theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            Thermal setup, pre-completion breakdown, and the fluctuation
+            calculation yields the original qualitative outputs and their
+            physical source formulas: many relevant paths, negligible
+            barrier, nearby unstable equilibrium, region creation,
+            approximately constant field, temperature-order field magnitude,
+            inverse-temperature-order region size, saddle breakdown above
+            strong coupling, and explicit positive order-one scaling
+            coefficients.
+          </p>
+          <span class="source-anchor"><code>steepest_descent_breakdown_opens_fluctuation_region_route</code> · journal p. 1222</span>
+        </div>
+
+        <div class="precision-note">
+          <strong>Logical caution.</strong> Breakdown of an approximation is
+          only the entry condition for this route. It does not by itself imply
+          slow field evolution or prolonged expansion; those require the flat
+          potential and a separate calculation.
+        </div>
+      </section>
+
+      <section id="slow-expansion">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>An extremely flat potential makes one fluctuation region expand for many e-foldings</h2>
+        </div>
+
+        <p class="lead">
+          The approximately constant field lies on the stable side and moves
+          toward the broken minimum along an extremely flat effective
+          potential. A controlled slow-field calculation then supplies slow
+          field evolution, approximately constant energy density, continuing
+          exponential expansion, and many e-foldings, while retaining the
+          independent relations &phi;&#776; + 3<em>H</em>&phi;&#775; +
+          <em>V</em>&prime; = 0 and <em>N</em> = <em>H</em>&tau;.
+        </p>
+
+        <div class="equation" id="eq-prolonged-expansion">
+          approximately constant field + motion toward broken minimum + extremely flat potential
+          <br>⟹ &phi;&#776; + 3H&phi;&#775; + V&prime; = 0, N = H&tau;, slow field, approximately constant energy density, and exponential expansion.
+          <span class="condition">the full Klein-Gordon drag equation retains acceleration; dropping it requires an additional explicit premise</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Prolonged fluctuation-region expansion theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The three physical conditions and the controlled calculation
+            imply all four dynamical outputs in equation (4).
+          </p>
+          <span class="source-anchor"><code>flat_potential_makes_fluctuation_region_expand_for_many_efoldings</code> · journal p. 1222</span>
+        </div>
+
+        <h3>From the initial thermal scale to the observed universe</h3>
+        <p>
+          Region growth is a separate approximate route. It combines the
+          inverse-temperature initial size, slow evolution, and many
+          e-foldings with a classical-field calculation that includes
+          scale-factor drag. The calculation is explicitly performed in a
+          flat-space approximation. Its output records a final radius,
+          parameter tuning for observed containment, a required bound on the
+          curvature coupling, and the conclusion that the selected region
+          contains the observed universe.
+        </p>
+
+        <div class="equation" id="eq-region-containment">
+          R<sub>initial</sub> ∼ T<sub>b</sub><sup>−1</sup>, N = H&tau;,
+          R<sub>final</sub> = R<sub>initial</sub>exp(N),
+          &delta;<sub>H</sub> &lt; 3.6 &times; 10<sup>-11</sup>
+          <br>⟹ R<sub>observed</sub> &le; R<sub>final</sub>.
+          <span class="condition">controlled flat-space radius calculation, explicit tuning, and curvature-coupling bound; journal pp. 1222–1223 and Table I</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Observed-region containment theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The thermal initial size, slow evolution, many e-foldings, and the
+            radius calculation establish the method, approximation, tuning,
+            curvature bound, final-radius result, and containment conclusion
+            together.
+          </p>
+          <span class="source-anchor"><code>approximate_radius_calculation_places_observed_universe_in_one_region</code></span>
+        </div>
+
+        <details class="audit-disclosure">
+          <summary><span class="audit-kicker">Formal audit</span><strong>What containment depends on</strong></summary>
+          <div class="audit-content">
+            <p>
+              <code>RegionSizeCalculation</code> is not inferred from many
+              e-foldings alone. It must be supplied as a theorem hypothesis,
+              and it retains <code>flatSpaceApproximation</code>, parameter
+              tuning, and the curvature-coupling bound in its output. The
+              source map classifies the calculation and retained qualification
+              as controlled approximations.
+            </p>
+          </div>
+        </details>
+      </section>
+
+      <section id="cosmological-resolution">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>The observed universe inherits selected properties only through explicit interpretation bridges</h2>
+        </div>
+
+        <p class="lead">
+          Region containment is necessary for the paper’s homogeneity reading,
+          but containment alone proves neither homogeneity nor flatness. The
+          final route also assumes an admissible initial condition, applicability
+          of the fluctuation-expansion mechanism, the region’s homogeneity,
+          and two paper-local bridges explaining how these dynamical facts
+          count as production of the cosmological targets.
+        </p>
+
+        <div class="proof-chain" aria-label="Scoped cosmological interpretation route">
+          <div class="proof-step">
+            <span class="eyebrow">homogeneity bridge</span>
+            <strong>One homogeneous region covers what we observe</strong>
+            <p>Admissibility, mechanism applicability, expansion, and containment are all retained.</p>
+          </div>
+          <div class="chain-arrow" aria-hidden="true">→</div>
+          <div class="proof-step">
+            <span class="eyebrow">flatness bridge</span>
+            <strong>Exponential expansion produces the flatness target</strong>
+            <p>The inference remains an explicit paper-local interpretation.</p>
+          </div>
+          <div class="chain-arrow" aria-hidden="true">→</div>
+          <div class="proof-step">
+            <span class="eyebrow">physical consequences</span>
+            <strong>Defects are displaced and scalar energy reheats</strong>
+            <p>The consequence calculation supplies four additional outputs.</p>
+          </div>
+        </div>
+
+        <div class="equation" id="eq-scoped-resolution">
+          expanded fluctuation region containing the observed universe
+          <br>⟹ homogeneity target ∧ flatness target ∧ no expected nonthermal monopoles
+          <br>∧ thermally produced monopoles allowed ∧ domain-wall separation beyond the observed region
+          <br>∧ scalar-to-thermal energy conversion ∧ sizable entropy density.
+          <span class="condition">conditional on admissibility, mechanism applicability, the consequence calculation, and both interpretation bridges</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box primary-theorem">
+          <div class="theorem-title"><span>Scoped cosmological conclusions</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The selected initial condition, fluctuation region, and field,
+            together with the listed hypotheses, establish exactly the seven
+            conclusions in equation (6). The source map designates the
+            homogeneity-and-flatness component as the paper’s main conclusion.
+          </p>
+          <span class="source-anchor"><code>expanded_fluctuation_region_yields_scoped_cosmological_conclusions</code> · journal p. 1223</span>
+        </div>
+
+        <h3>Two interpretations are doing different work</h3>
+        <p>
+          The <a href="#concept-homogeneity-bridge">homogeneity bridge</a>
+          requires a homogeneous fluctuation region, continuing expansion, and
+          coverage of the observed universe. The
+          <a href="#concept-flatness-bridge">flatness bridge</a> requires the
+          admissible initial condition, mechanism applicability, and
+          continuing exponential expansion. Neither bridge is hidden inside
+          the radius calculation.
+        </p>
+
+        <div class="logic-note">
+          <h3>Shared inflationary-patch grounding</h3>
+          <p>
+            <code>toInflationaryPatchContext</code> transfers the paper’s
+            selected model, initial condition, region, mechanism, homogeneity
+            target, flatness target, patch homogeneity, accelerated expansion,
+            and observed-region coverage into the shared technical framework.
+            Separate theorems ground that calculation in the paper’s
+            fluctuation-region inflation theory and selected expanded physical
+            region. The paper route also exposes the direct two-target
+            endpoint only after homogeneity and flatness are kept distinct.
+            This transfer does not absorb the deferred curvature,
+            thermalization, baryogenesis, or global-viability questions.
+          </p>
+          <span class="source-anchor"><code>paper_bridges_exhibit_nonvacuous_shared_inflationary_patch</code></span>
+        </div>
+
+        <div class="theorem-box primary-theorem">
+          <div class="theorem-title"><span>Fluctuation-region source explanation</span><span class="status paper-derivation">journal pp. 1221-1223 retained</span></div>
+          <p>The source-sensitive shared theorem retains the homogeneous fluctuation region, continued exponential expansion, calculated containment of the observed universe, separate homogeneity and flatness bridges, and distinct target roles. It reconstructs the raw patch route before recording the typed paper derivation and does not consume an established patch, standard-bubble obstruction, or deferred curvature and reheating calculation.</p>
+          <span class="source-anchor"><code>AlbrechtSteinhardtInflationaryPatchDerivation.homogeneousFluctuationRegionExpansionAndProblemTransfer</code> · <code>albrecht_steinhardt_inflationary_patch_source_derivation_makes_shared_route_applicable</code> · <code>homogeneous_fluctuation_region_source_inputs_realize_source_structural_inflationary_patch_explanation</code></span>
+        </div>
+      </section>
+
+      <section id="deferred-scope">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>The flat-space success statement preserves three future calculations</h2>
+        </div>
+
+        <p class="lead">
+          The formalization treats the paper’s limitations as positive content.
+          The successful region calculation is explicitly a flat-space result.
+          It does not include curvature effects, does not analyze the evolution
+          toward thermal equilibrium, and does not analyze production of the
+          baryon asymmetry. A fuller treatment is promised rather than silently
+          supplied.
+        </p>
+
+        <div class="equation" id="eq-deferred-scope">
+          flat-space region result
+          <br>∧ curvature effects not included
+          ∧ thermal-equilibrium evolution not analyzed
+          ∧ baryon-asymmetry production not analyzed
+          ∧ fuller analysis deferred.
+          <span class="condition">these negations delimit the established result; they are not claims that the missing physics fails</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Deferred-physics preservation theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The paper’s scope assessment reproduces all five components of
+            equation (7), so none of the three unperformed analyses can be
+            inferred from the cosmological target result.
+          </p>
+          <span class="source-anchor"><code>flat_space_result_preserves_deferred_curvature_and_reheating_obligations</code> · journal pp. 1222–1223</span>
+        </div>
+
+        <div class="precision-note">
+          <strong>Reading rule.</strong> “Sizable entropy density is produced”
+          is an output of the selected consequence calculation. It is not a
+          complete thermal-equilibrium history, and it does not establish
+          baryogenesis.
+        </div>
+      </section>
+
+      <section id="boundaries">
+        <div class="section-head">
+          <span class="section-number">08</span>
+          <h2>Thirty-three physical shortcuts are explicitly blocked</h2>
+        </div>
+
+        <p class="lead">
+          Thirty-three independently inhabited countermodels in the Lean file
+          demonstrate that physical inputs and intermediate facts do not
+          contain missing calculations or interpretation bridges for free.
+          Their witnesses preserve actual potentials, nucleation rates,
+          exponential radii, field dynamics, defect populations, and open
+          post-inflationary questions.
+        </p>
+
+        <table>
+          <caption class="table-caption">Available fact versus conclusion not licensed by that fact alone</caption>
+          <thead><tr><th>Available result</th><th>Not thereby established</th></tr></thead>
+          <tbody>
+            <tr><td>Exponential expansion</td><td>Completion of the first-order bubble transition</td></tr>
+            <tr><td>Breakdown of steepest descent</td><td>Slow field evolution</td></tr>
+            <tr><td>Positive finite-temperature potential data</td><td>The printed equation-(1) potential value</td></tr>
+            <tr><td>Radiative potential with its logarithm erased</td><td>The original equation-(1) potential</td></tr>
+            <tr><td>Radiative potential with its thermal integral erased</td><td>The original equation-(1) potential</td></tr>
+            <tr><td>Exact Coleman-Weinberg quadratic cancellation</td><td>A nearby nonzero tuning branch</td></tr>
+            <tr><td>Nearby nonzero quadratic tuning</td><td>Exact Coleman-Weinberg cancellation</td></tr>
+            <tr><td>Positive vacuum energy and an expanding scale factor</td><td>The printed equation-(2) Friedmann rate</td></tr>
+            <tr><td>Positive bubble nucleation</td><td>A connected percolating bubble network</td></tr>
+            <tr><td>Nine-tenths of the volume in the new phase</td><td>Connected bubble percolation</td></tr>
+            <tr><td>Exact exponential false-vacuum expansion</td><td>Connected bubble percolation</td></tr>
+            <tr><td>Rapid connected bubble percolation</td><td>Cosmologically sufficient inflation</td></tr>
+            <tr><td>A positive nucleation rate without an imported threshold</td><td>A source-independent numerical percolation criterion</td></tr>
+            <tr><td>Sufficient false-vacuum inflation</td><td>Homogeneous bubble-wall thermalization</td></tr>
+            <tr><td>An evaluable steepest-descent rate</td><td>A trustworthy dominant single-bubble saddle</td></tr>
+            <tr><td>Multiple thermal fluctuation paths</td><td>A trustworthy dominant single-bubble saddle</td></tr>
+            <tr><td>Actual saddle breakdown</td><td>The independent Hubble-drag slow-roll equation</td></tr>
+            <tr><td>A near-flat potential slope</td><td>The Hubble-drag field equation</td></tr>
+            <tr><td>The full Klein-Gordon equation with Hubble drag</td><td>The acceleration-free overdamped slow-roll approximation</td></tr>
+            <tr><td>Drag-controlled slow field motion</td><td>A sufficiently long inflationary duration</td></tr>
+            <tr><td>Many e-foldings</td><td>Containment of the observed universe</td></tr>
+            <tr><td>Exactly sixty e-foldings with the correct exponential radius law</td><td>Containment of an observed radius exp(61)</td></tr>
+            <tr><td>Observed-region containment</td><td>The paper's independent parameter-tuning bound</td></tr>
+            <tr><td>Observed-region containment</td><td>Production of the flatness target</td></tr>
+            <tr><td>No expected nonthermal monopoles</td><td>Absence of the explicitly allowed thermal monopoles</td></tr>
+            <tr><td>No domain walls in the observed region</td><td>Absence of domain walls from the total universe</td></tr>
+            <tr><td>Homogeneity and flatness targets solved</td><td>Completion of thermalization or baryogenesis calculations</td></tr>
+            <tr><td>All selected source targets solved</td><td>Completed thermalization, baryogenesis, curvature analysis, or a full perturbation spectrum</td></tr>
+          </tbody>
+        </table>
+
+        <p>
+          The witnesses retain the relevant quantities: achieved and required
+          radiative coefficients, logarithmic and thermal contributions,
+          imported percolation threshold, positive bubble rate, nine-tenths
+          converted fraction, trustworthy versus untrustworthy saddle
+          regime, multiple fluctuation paths, the Hubble-drag equation,
+          actual e-fold duration, exact exponential initial/final radius
+          relation, explicit tuning bound, thermal and nonthermal monopole
+          counts, observed versus global domain-wall counts, and independently
+          deferred thermalization, baryogenesis, curvature, and perturbation
+          calculations.
+          No <code>Unit</code> truth table replaces these distinctions.
+        </p>
+
+        <div class="logic-note">
+          <h3>The scope of “resolution”</h3>
+          <p>
+            The formal conclusion is intentionally narrower than “a complete
+            cosmology.” It establishes the selected homogeneity and flatness
+            targets plus five defect-and-entropy qualifications, under explicit
+            paper hypotheses. The deferred route remains live alongside that
+            conclusion.
+          </p>
+        </div>
+      </section>
+
+      <div class="appendix-break" role="separator" aria-label="Appendices">
+        <span>Appendices</span>
+      </div>
+
+      <section id="concept-guide" class="appendix-section" data-concept-definition>
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Linked concepts and notation</h2>
+        </div>
+
+        <p class="concept-intro">
+          Linked terms lead to their controlling paper-local definition,
+          theorem, or equation. Each entry preserves the formalization’s scope.
+        </p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-puzzles">
+            <h3>Three cosmological puzzles</h3>
+            <p>Special initial homogeneity, special initial flatness, and excess monopoles from a typical grand-unified transition.</p>
+            <span class="source-anchor"><code>HotBigBangPuzzleCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-thermal-potential">
+            <h3>Thermal effective potential</h3>
+            <p>The finite-temperature one-loop potential for the selected radiatively induced model, qualified by its reliability range.</p>
+            <span class="source-anchor"><code>ThermalPotentialSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-phase-structure">
+            <h3>First-order phase structure</h3>
+            <p>The stable, degenerate, and metastable temperature regimes together with the barrier between symmetric and broken phases.</p>
+            <span class="source-anchor"><code>ThermalPhaseStructureCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-steepest-descent">
+            <h3>Steepest-descent bubble description</h3>
+            <p>The approximation in which a dominant bubble path and its nucleation rate characterize the transition near the critical temperature.</p>
+            <span class="source-anchor"><code>StandardNucleationCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-bubble-obstruction">
+            <h3>Bubble-completion obstruction</h3>
+            <p>The conjunction of noncoalescence, a required rare-bubble universe, unexplained high entropy, and the incomplete-transition side effect.</p>
+            <span class="source-anchor"><code>OldInflationFailureCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-fluctuation-region">
+            <h3>General fluctuation region</h3>
+            <p>An approximately constant-field thermal region formed after steepest descent fails, with temperature-order field and inverse-temperature-order size.</p>
+            <span class="source-anchor"><code>FluctuationRegimeCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-slow-expansion">
+            <h3>Prolonged fluctuation expansion</h3>
+            <p>Slow field motion, approximately constant energy density, exponential expansion, and many e-foldings on an extremely flat potential.</p>
+            <span class="source-anchor"><code>SlowFieldExpansionCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-region-containment">
+            <h3>Observed-region containment</h3>
+            <p>The controlled flat-space conclusion that the calculated, tuned final fluctuation region contains the observed universe.</p>
+            <span class="source-anchor"><code>RegionSizeCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-homogeneity-bridge">
+            <h3>Homogeneity interpretation bridge</h3>
+            <p>The implication from an admissible applicable mechanism, homogeneous expanding region, and observed coverage to production of the homogeneity target.</p>
+            <span class="source-anchor"><code>HomogeneityInterpretationBridge</code></span>
+          </article>
+          <article class="concept-entry" id="concept-flatness-bridge">
+            <h3>Flatness interpretation bridge</h3>
+            <p>The implication from an admissible applicable mechanism and continuing exponential expansion to production of the flatness target.</p>
+            <span class="source-anchor"><code>FlatnessInterpretationBridge</code></span>
+          </article>
+          <article class="concept-entry" id="concept-defect-entropy">
+            <h3>Defect and entropy consequences</h3>
+            <p>No expected nonthermal monopoles, a thermally produced monopole population still allowed, possible domain walls beyond observation, scalar-to-thermal conversion, and sizable entropy density.</p>
+            <span class="source-anchor"><code>CosmologicalConsequencesCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-deferred-physics">
+            <h3>Deferred physics</h3>
+            <p>Curvature effects, thermal-equilibrium evolution, and baryon-asymmetry production remain outside the flat-space calculation.</p>
+            <span class="source-anchor"><code>DeferredPhysicsAssessment</code></span>
+          </article>
+          <article class="concept-entry" id="concept-grounding">
+            <h3>Theory/model/world grounding</h3>
+            <p>Separate interpretations connect the bubble and fluctuation calculations to their paper-local theories and represented physical worlds. Bubble grounding additionally requires the exact first-order sufficient-expansion setup, but no failure output.</p>
+            <span class="source-anchor"><code>toInflationaryPatchInterpretation</code> · <code>old_inflation_inputs_realize_shared_selected_bubble_setup</code></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares seven routes and twenty-eight semantic atoms.
+          Coverage interprets every atom through the paper-local framework and
+          supplies a checked realization for every route. Exact direct
+          dependencies, transitive closure, and deliberately exported selected
+          outputs are separately audited.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Dependencies</th><th>Principal output</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Cosmological puzzles</td><td>—</td><td>Homogeneity, flatness, and monopole puzzles</td><td><span class="status paper-derivation">diagnosis</span></td></tr>
+            <tr><td>Thermal phase structure</td><td>—</td><td>First-order finite-temperature phase diagram</td><td><span class="status deferred">deferred calculation</span></td></tr>
+            <tr><td>Old-inflation failure</td><td>Thermal phase</td><td>Bubble noncompletion and entropy obstruction</td><td><span class="status paper-derivation">obstruction</span></td></tr>
+            <tr><td>Fluctuation slow expansion</td><td>Thermal phase; old failure</td><td>General region and prolonged expansion</td><td><span class="status approximation">deferred and controlled calculations</span></td></tr>
+            <tr><td>Expanded region</td><td>Fluctuation expansion</td><td>Observed containment, tuning, and approximation</td><td><span class="status approximation">controlled approximation</span></td></tr>
+            <tr><td>Cosmological resolution</td><td>Puzzles; fluctuation expansion; expanded region</td><td>Homogeneity, flatness, defect, and entropy conclusions</td><td><span class="status interpretation">interpretation</span></td></tr>
+            <tr><td>Scope</td><td>—</td><td>Curvature, thermalization, and baryogenesis left open</td><td><span class="status open">open obligation</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Puzzle route · <code>cosmological_puzzles_route_is_semantically_realized</code></summary><div>Certifies the observational setup, diagnostic calculation, and three-puzzle output.</div></details>
+        <details><summary>Thermal route · <code>thermal_phase_structure_route_is_semantically_realized</code></summary><div>Certifies the selected radiative setup, deferred potential calculation, and complete phase structure.</div></details>
+        <details><summary>Old-inflation route · <code>old_inflation_failure_route_is_semantically_realized</code></summary><div>Uses the thermal dependency certificate, then reconstructs the phase structure, nucleation inputs, expansion competition, and failure contract from the checked premise maps of the steps that use them. The failure contract itself consumes first-order phase structure before sufficient expansion and bubble-growth dominance.</div></details>
+        <details><summary>Fluctuation route · <code>fluctuation_slow_expansion_route_is_semantically_realized</code></summary><div>Uses thermal and failure dependencies, then reconstructs the breakdown setup, fluctuation-region inputs, and slow-expansion inputs from checked premise maps.</div></details>
+        <details><summary>Region route · <code>expanded_region_route_is_semantically_realized</code></summary><div>Reconstructs the fluctuation-region output, prolonged expansion, and radius contract from each result step's checked premise map before certifying containment and the flat-space qualification.</div></details>
+        <details><summary>Resolution route · <code>cosmological_resolution_route_is_semantically_realized</code></summary><div>Reconstructs the diagnosed puzzles, fluctuation outputs, containment, interpretation contract, and distinct targets from checked premise maps before certifying both cosmological targets and the four defect-and-entropy consequences.</div></details>
+        <details><summary>Scope route · <code>scope_route_is_semantically_realized</code></summary><div>Starts from the full independent scope assessment and recovers it from the checked premise map before preserving every explicitly deferred calculation.</div></details>
+
+        <div class="logic-note">
+          <h3>Exhaustive semantic coverage</h3>
+          <p>
+            <code>route_semantic_realization_is_exhaustive</code> covers every
+            route identifier. It constructs the route family from raw
+            paper-local setups, calculation contracts, interpretation bridges,
+            and scope assessment rather than assuming route certificates.
+            Each selected result step recovers its inputs from a checked
+            premise map, so dependent routes preserve the source map’s actual
+            order without a certificate-side extraction shortcut.
+          </p>
+        </div>
+
+        <h3>Source-map audits</h3>
+        <p>
+          Eight checked graph-and-contract audits make the source order
+          queryable:
+          <code>routes_have_exact_predecessor_graph</code>,
+          <code>routes_have_exact_dependency_closure</code>,
+          <code>routes_expose_exact_selected_outputs</code>,
+          <code>root_and_local_inputs_are_independent_hypotheses</code>,
+          <code>calculation_contracts_are_independent_hypotheses</code>,
+          <code>early_result_steps_apply_selected_inputs_and_contracts</code>,
+          <code>late_result_steps_apply_selected_inputs_and_contracts</code>,
+          and
+          <code>dependent_routes_consume_certified_predecessor_outputs</code>.
+          Four further epistemic-status audits retain the paper's qualifiers:
+          <code>phase_structure_retains_deferred_effective_potential_calculation</code>,
+          <code>region_containment_retains_controlled_flat_space_approximation</code>,
+          <code>final_resolution_retains_interpretive_bridges</code>, and
+          <code>scope_retains_open_future_calculations</code>.
+        </p>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>
+          A. Albrecht and P. J. Steinhardt, <em>Cosmology for Grand Unified
+          Theories with Radiatively Induced Symmetry Breaking</em>, Physical
+          Review Letters 48 (1982), 1220–1223. All page locators above are
+          stored in <code>SourceMap.lean</code>.
+        </p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (91)</h3>
+            <p class="identifier-run"><code>radiative_source_model_retains_logarithm_and_thermal_integral</code><span aria-hidden="true"> · </span><code>erasing_radiative_logarithm_changes_source_potential</code><span aria-hidden="true"> · </span><code>erasing_thermal_integral_changes_source_potential</code><span aria-hidden="true"> · </span><code>exact_and_near_coleman_weinberg_models_retain_distinct_tuning</code><span aria-hidden="true"> · </span><code>exact_coleman_weinberg_cancellation_is_not_nonzero_nearby_tuning</code><span aria-hidden="true"> · </span><code>nearby_coleman_weinberg_tuning_does_not_cancel_quadratic_term</code><span aria-hidden="true"> · </span><code>positive_temperature_gives_positive_formal_nucleation_rate</code><span aria-hidden="true"> · </span><code>vanishing_barrier_gives_temperature_fourth_power</code><span aria-hidden="true"> · </span><code>larger_barrier_suppresses_formal_nucleation_rate</code><span aria-hidden="true"> · </span><code>source_old_inflation_retains_exponential_expansion_and_subcritical_rate</code><span aria-hidden="true"> · </span><code>positive_bubble_nucleation_does_not_imply_connected_percolation</code><span aria-hidden="true"> · </span><code>large_new_phase_fraction_does_not_imply_connected_bubbles</code><span aria-hidden="true"> · </span><code>exact_exponential_inflation_does_not_imply_connected_bubbles</code><span aria-hidden="true"> · </span><code>connected_rapid_percolation_can_sacrifice_sufficient_inflation</code><span aria-hidden="true"> · </span><code>percolation_failure_requires_an_independently_supplied_threshold</code><span aria-hidden="true"> · </span><code>positive_bubble_rate_does_not_supply_independent_percolation_threshold</code><span aria-hidden="true"> · </span><code>sufficient_false_vacuum_inflation_does_not_thermalize_bubble_walls</code><span aria-hidden="true"> · </span><code>source_fluctuation_patch_retains_temperature_scaling_and_many_paths</code><span aria-hidden="true"> · </span><code>source_fluctuation_patch_retains_hubble_drag_equation</code><span aria-hidden="true"> · </span><code>source_fluctuation_patch_retains_exact_efolding_radius_formula</code><span aria-hidden="true"> · </span><code>source_fluctuation_patch_retains_observed_containment_and_tuning</code><span aria-hidden="true"> · </span><code>steepest_descent_breakdown_does_not_imply_drag_controlled_slow_roll</code><span aria-hidden="true"> · </span><code>multiple_fluctuation_paths_exclude_a_trusted_single_bubble_saddle</code><span aria-hidden="true"> · </span><code>evaluable_formal_saddle_rate_does_not_make_the_saddle_trustworthy</code><span aria-hidden="true"> · </span><code>near_flat_potential_does_not_supply_the_hubble_drag_equation</code><span aria-hidden="true"> · </span><code>full_klein_gordon_drag_does_not_imply_acceleration_free_slow_roll</code><span aria-hidden="true"> · </span><code>slow_field_motion_does_not_imply_a_long_inflationary_duration</code><span aria-hidden="true"> · </span><code>sixty_actual_exponential_efoldings_need_not_contain_observed_region</code><span aria-hidden="true"> · </span><code>observed_region_containment_does_not_supply_model_parameter_tuning</code><span aria-hidden="true"> · </span><code>actual_observed_containment_does_not_imply_flatness</code><span aria-hidden="true"> · </span><code>eliminating_nonthermal_monopoles_allows_thermal_monopoles</code><span aria-hidden="true"> · </span><code>no_observed_domain_wall_does_not_mean_no_global_domain_walls</code><span aria-hidden="true"> · </span><code>successful_source_targets_leave_thermalization_and_baryogenesis_open</code><span aria-hidden="true"> · </span><code>successful_source_targets_leave_curvature_and_perturbations_open</code><span aria-hidden="true"> · </span><code>source_radiative_potential_agrees_with_shared_bubble_framework</code><span aria-hidden="true"> · </span><code>source_patch_dynamics_agree_with_shared_bubble_framework</code><span aria-hidden="true"> · </span><code>inflationary_patch_model_retains_paper_selected_data</code><span aria-hidden="true"> · </span><code>bubble_transition_model_retains_paper_selected_data</code><span aria-hidden="true"> · </span><code>old_inflation_inputs_realize_shared_selected_bubble_setup</code><span aria-hidden="true"> · </span><code>bubble_transition_model_retains_all_physical_indices</code><span aria-hidden="true"> · </span><code>thermal_potential_setup_retains_equation_one</code><span aria-hidden="true"> · </span><code>acceleration_free_hubble_drag_requires_an_additional_assumption</code><span aria-hidden="true"> · </span><code>old_inflation_expansion_setup_retains_equation_two</code><span aria-hidden="true"> · </span><code>hot_big_bang_setup_exposes_three_cosmological_puzzles</code><span aria-hidden="true"> · </span><code>hot_big_bang_flatness_diagnosis_realizes_shared_fine_tuning</code><span aria-hidden="true"> · </span><code>radiative_model_calculation_establishes_first_order_phase_structure</code><span aria-hidden="true"> · </span><code>standard_nucleation_calculation_establishes_selected_rate</code><span aria-hidden="true"> · </span><code>established_nucleation_retains_temperature_fourth_saddle_rate</code><span aria-hidden="true"> · </span><code>sufficient_old_inflation_expansion_fails_to_complete_transition</code><span aria-hidden="true"> · </span><code>old_inflation_realizes_shared_bubble_competition_calculation</code><span aria-hidden="true"> · </span><code>old_inflation_realizes_shared_incomplete_transition_bridge</code><span aria-hidden="true"> · </span><code>old_inflation_inputs_make_shared_bubble_route_applicable</code><span aria-hidden="true"> · </span><code>albrecht_steinhardt_bubble_source_derivation_makes_shared_route_applicable</code><span aria-hidden="true"> · </span><code>old_inflation_inputs_realize_structural_bubble_completion_obstruction_explanation</code><span aria-hidden="true"> · </span><code>old_inflation_source_inputs_realize_source_structural_bubble_completion_obstruction_explanation</code><span aria-hidden="true"> · </span><code>old_inflation_realizes_shared_bubble_completion_obstruction</code><span aria-hidden="true"> · </span><code>old_inflation_exhibits_nonvacuous_shared_bubble_completion_obstruction</code><span aria-hidden="true"> · </span><code>established_old_inflation_obstruction_realizes_every_shared_claim</code><span aria-hidden="true"> · </span><code>established_old_inflation_obstruction_and_unacceptability_realize_scoped_viability_failure</code><span aria-hidden="true"> · </span><code>bubble_transition_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>old_inflation_establishes_theory_model_grounded_bubble_obstruction</code><span aria-hidden="true"> · </span><code>grounded_old_inflation_obstruction_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>steepest_descent_breakdown_opens_fluctuation_region_route</code><span aria-hidden="true"> · </span><code>established_fluctuation_region_retains_breakdown_and_thermal_scaling</code><span aria-hidden="true"> · </span><code>flat_potential_makes_fluctuation_region_expand_for_many_efoldings</code><span aria-hidden="true"> · </span><code>established_slow_expansion_retains_hubble_drag_and_efolding_formulas</code><span aria-hidden="true"> · </span><code>approximate_radius_calculation_places_observed_universe_in_one_region</code><span aria-hidden="true"> · </span><code>established_observed_region_retains_exponential_radius_and_tuning</code><span aria-hidden="true"> · </span><code>paper_inputs_make_shared_inflationary_patch_route_applicable</code><span aria-hidden="true"> · </span><code>albrecht_steinhardt_inflationary_patch_source_derivation_makes_shared_route_applicable</code><span aria-hidden="true"> · </span><code>homogeneous_fluctuation_region_source_inputs_realize_source_structural_inflationary_patch_explanation</code><span aria-hidden="true"> · </span><code>paper_bridges_realize_shared_inflationary_patch</code><span aria-hidden="true"> · </span><code>paper_bridges_exhibit_nonvacuous_shared_inflationary_patch</code><span aria-hidden="true"> · </span><code>fluctuation_patch_and_old_bubbles_realize_composed_inflation_comparison</code><span aria-hidden="true"> · </span><code>fluctuation_patch_and_old_bubbles_realize_source_sensitive_composed_inflation_comparison</code><span aria-hidden="true"> · </span><code>established_fluctuation_patch_realizes_every_shared_claim</code><span aria-hidden="true"> · </span><code>established_fluctuation_patch_realizes_scoped_solution</code><span aria-hidden="true"> · </span><code>fluctuation_patch_solution_and_standard_bubble_failure_retain_selected_mechanisms</code><span aria-hidden="true"> · </span><code>fluctuation_inputs_realize_selected_inflationary_patch_setup</code><span aria-hidden="true"> · </span><code>inflationary_patch_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>paper_bridges_establish_theory_model_grounded_inflationary_patch</code><span aria-hidden="true"> · </span><code>grounded_fluctuation_patch_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>expanded_fluctuation_region_yields_scoped_cosmological_conclusions</code><span aria-hidden="true"> · </span><code>flat_space_result_preserves_deferred_curvature_and_reheating_obligations</code><span aria-hidden="true"> · </span><code>exponential_expansion_does_not_imply_transition_completion</code><span aria-hidden="true"> · </span><code>steepest_descent_breakdown_does_not_imply_slow_field_evolution</code><span aria-hidden="true"> · </span><code>named_finite_temperature_potential_does_not_supply_equation_one</code><span aria-hidden="true"> · </span><code>named_vacuum_expansion_does_not_supply_equation_two</code><span aria-hidden="true"> · </span><code>many_efoldings_do_not_imply_observed_region_containment</code><span aria-hidden="true"> · </span><code>observed_region_containment_does_not_by_itself_establish_flatness</code><span aria-hidden="true"> · </span><code>solving_selected_targets_does_not_complete_deferred_calculations</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (10)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>cosmological_puzzles_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>thermal_phase_structure_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>old_inflation_failure_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>fluctuation_slow_expansion_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>expanded_region_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>cosmological_resolution_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (15)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>routes_have_exact_dependency_closure</code><span aria-hidden="true"> · </span><code>routes_expose_exact_selected_outputs</code><span aria-hidden="true"> · </span><code>root_and_local_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>calculation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>early_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>late_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>phase_structure_retains_deferred_effective_potential_calculation</code><span aria-hidden="true"> · </span><code>region_containment_retains_controlled_flat_space_approximation</code><span aria-hidden="true"> · </span><code>final_resolution_retains_interpretive_bridges</code><span aria-hidden="true"> · </span><code>scope_retains_open_future_calculations</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (28)</h3>
+            <p class="identifier-run"><code>hotBigBangPuzzleSetup</code><span aria-hidden="true"> · </span><code>hotBigBangPuzzleCalculation</code><span aria-hidden="true"> · </span><code>threeCosmologicalPuzzles</code><span aria-hidden="true"> · </span><code>thermalPotentialSetup</code><span aria-hidden="true"> · </span><code>thermalPhaseCalculation</code><span aria-hidden="true"> · </span><code>firstOrderPhaseStructure</code><span aria-hidden="true"> · </span><code>standardNucleationSetup</code><span aria-hidden="true"> · </span><code>standardNucleationCalculation</code><span aria-hidden="true"> · </span><code>standardNucleationResult</code><span aria-hidden="true"> · </span><code>oldInflationExpansionSetup</code><span aria-hidden="true"> · </span><code>oldInflationFailureCalculation</code><span aria-hidden="true"> · </span><code>oldInflationFailure</code><span aria-hidden="true"> · </span><code>fluctuationBreakdownSetup</code><span aria-hidden="true"> · </span><code>fluctuationRegimeCalculation</code><span aria-hidden="true"> · </span><code>generalFluctuationRegion</code><span aria-hidden="true"> · </span><code>slowFieldSetup</code><span aria-hidden="true"> · </span><code>slowFieldExpansionCalculation</code><span aria-hidden="true"> · </span><code>prolongedFluctuationExpansion</code><span aria-hidden="true"> · </span><code>regionSizeCalculation</code><span aria-hidden="true"> · </span><code>observedRegionContainment</code><span aria-hidden="true"> · </span><code>tuningAndApproximation</code><span aria-hidden="true"> · </span><code>cosmologicalConsequenceSetup</code><span aria-hidden="true"> · </span><code>distinctCosmologicalTargets</code><span aria-hidden="true"> · </span><code>cosmologicalConsequenceCalculation</code><span aria-hidden="true"> · </span><code>homogeneityAndFlatnessResolution</code><span aria-hidden="true"> · </span><code>defectAndEntropyConsequences</code><span aria-hidden="true"> · </span><code>deferredPhysicsAssessment</code><span aria-hidden="true"> · </span><code>curvatureThermalizationBaryogenesisOpen</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (28)</h3>
+            <p class="identifier-run"><code>puzzleSetup</code><span aria-hidden="true"> · </span><code>puzzleCalculation</code><span aria-hidden="true"> · </span><code>puzzleResult</code><span aria-hidden="true"> · </span><code>potentialSetup</code><span aria-hidden="true"> · </span><code>phaseCalculation</code><span aria-hidden="true"> · </span><code>phaseStructure</code><span aria-hidden="true"> · </span><code>nucleationSetup</code><span aria-hidden="true"> · </span><code>nucleationCalculation</code><span aria-hidden="true"> · </span><code>nucleationResult</code><span aria-hidden="true"> · </span><code>oldExpansionSetup</code><span aria-hidden="true"> · </span><code>oldFailureCalculation</code><span aria-hidden="true"> · </span><code>oldFailure</code><span aria-hidden="true"> · </span><code>fluctuationSetup</code><span aria-hidden="true"> · </span><code>fluctuationCalculation</code><span aria-hidden="true"> · </span><code>fluctuationRegion</code><span aria-hidden="true"> · </span><code>slowSetup</code><span aria-hidden="true"> · </span><code>slowCalculation</code><span aria-hidden="true"> · </span><code>prolongedExpansion</code><span aria-hidden="true"> · </span><code>radiusCalculation</code><span aria-hidden="true"> · </span><code>regionContainment</code><span aria-hidden="true"> · </span><code>tuningApproximation</code><span aria-hidden="true"> · </span><code>consequenceSetup</code><span aria-hidden="true"> · </span><code>distinctTargets</code><span aria-hidden="true"> · </span><code>consequenceCalculation</code><span aria-hidden="true"> · </span><code>cosmologicalResolution</code><span aria-hidden="true"> · </span><code>defectEntropy</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>deferredPhysics</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (28)</h3>
+            <p class="identifier-run"><code>statePuzzleSetup</code><span aria-hidden="true"> · </span><code>supplyPuzzleCalculation</code><span aria-hidden="true"> · </span><code>derivePuzzleResult</code><span aria-hidden="true"> · </span><code>statePotentialSetup</code><span aria-hidden="true"> · </span><code>supplyPhaseCalculation</code><span aria-hidden="true"> · </span><code>derivePhaseStructure</code><span aria-hidden="true"> · </span><code>stateNucleationSetup</code><span aria-hidden="true"> · </span><code>supplyNucleationCalculation</code><span aria-hidden="true"> · </span><code>deriveNucleationResult</code><span aria-hidden="true"> · </span><code>stateOldExpansionSetup</code><span aria-hidden="true"> · </span><code>supplyOldFailureCalculation</code><span aria-hidden="true"> · </span><code>deriveOldFailure</code><span aria-hidden="true"> · </span><code>stateFluctuationSetup</code><span aria-hidden="true"> · </span><code>supplyFluctuationCalculation</code><span aria-hidden="true"> · </span><code>deriveFluctuationRegion</code><span aria-hidden="true"> · </span><code>stateSlowSetup</code><span aria-hidden="true"> · </span><code>supplySlowCalculation</code><span aria-hidden="true"> · </span><code>deriveProlongedExpansion</code><span aria-hidden="true"> · </span><code>supplyRadiusCalculation</code><span aria-hidden="true"> · </span><code>deriveRegionContainment</code><span aria-hidden="true"> · </span><code>retainTuningApproximation</code><span aria-hidden="true"> · </span><code>stateConsequenceSetup</code><span aria-hidden="true"> · </span><code>stateDistinctTargets</code><span aria-hidden="true"> · </span><code>supplyConsequenceCalculation</code><span aria-hidden="true"> · </span><code>deriveCosmologicalResolution</code><span aria-hidden="true"> · </span><code>deriveDefectEntropy</code><span aria-hidden="true"> · </span><code>stateScopeAssessment</code><span aria-hidden="true"> · </span><code>retainDeferredPhysics</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (7)</h3>
+            <p class="identifier-run"><code>cosmologicalPuzzles</code><span aria-hidden="true"> · </span><code>thermalPhaseStructure</code><span aria-hidden="true"> · </span><code>oldInflationFailure</code><span aria-hidden="true"> · </span><code>fluctuationSlowExpansion</code><span aria-hidden="true"> · </span><code>expandedRegion</code><span aria-hidden="true"> · </span><code>cosmologicalResolution</code><span aria-hidden="true"> · </span><code>scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (7)</h3>
+            <p class="identifier-run"><code>initialConditionDiagnosis</code><span aria-hidden="true"> · </span><code>finiteTemperaturePhaseAnalysis</code><span aria-hidden="true"> · </span><code>failedBubbleCompletion</code><span aria-hidden="true"> · </span><code>postSteepestDescentDynamics</code><span aria-hidden="true"> · </span><code>approximateRegionGrowth</code><span aria-hidden="true"> · </span><code>scopedCosmologicalInterpretation</code><span aria-hidden="true"> · </span><code>deferredCalculations</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="cosmologicalPuzzles">
+        <h3 data-route-field="identifier"><code>cosmologicalPuzzles</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>initialConditionDiagnosis</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePuzzleSetup</code>, <code>supplyPuzzleCalculation</code>, <code>derivePuzzleResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>puzzleResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="thermalPhaseStructure">
+        <h3 data-route-field="identifier"><code>thermalPhaseStructure</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>finiteTemperaturePhaseAnalysis</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePotentialSetup</code>, <code>supplyPhaseCalculation</code>, <code>derivePhaseStructure</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>potentialSetup</code>, <code>phaseStructure</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="oldInflationFailure">
+        <h3 data-route-field="identifier"><code>oldInflationFailure</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>failedBubbleCompletion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>thermalPhaseStructure</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateNucleationSetup</code>, <code>supplyNucleationCalculation</code>, <code>deriveNucleationResult</code>, <code>stateOldExpansionSetup</code>, <code>supplyOldFailureCalculation</code>, <code>deriveOldFailure</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>nucleationResult</code>, <code>oldFailure</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="fluctuationSlowExpansion">
+        <h3 data-route-field="identifier"><code>fluctuationSlowExpansion</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>postSteepestDescentDynamics</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>thermalPhaseStructure</code>, <code>oldInflationFailure</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFluctuationSetup</code>, <code>supplyFluctuationCalculation</code>, <code>deriveFluctuationRegion</code>, <code>stateSlowSetup</code>, <code>supplySlowCalculation</code>, <code>deriveProlongedExpansion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>fluctuationRegion</code>, <code>prolongedExpansion</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="expandedRegion">
+        <h3 data-route-field="identifier"><code>expandedRegion</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>approximateRegionGrowth</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>fluctuationSlowExpansion</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyRadiusCalculation</code>, <code>deriveRegionContainment</code>, <code>retainTuningApproximation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>regionContainment</code>, <code>tuningApproximation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="cosmologicalResolution">
+        <h3 data-route-field="identifier"><code>cosmologicalResolution</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>scopedCosmologicalInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>cosmologicalPuzzles</code>, <code>fluctuationSlowExpansion</code>, <code>expandedRegion</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateConsequenceSetup</code>, <code>stateDistinctTargets</code>, <code>supplyConsequenceCalculation</code>, <code>deriveCosmologicalResolution</code>, <code>deriveDefectEntropy</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>cosmologicalResolution</code>, <code>defectEntropy</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scope">
+        <h3 data-route-field="identifier"><code>scope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>deferredCalculations</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScopeAssessment</code>, <code>retainDeferredPhysics</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>deferredPhysics</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong>
+      This edition translates proposition-valued Lean content into expository
+      physics prose while preserving route boundaries and epistemic qualifiers.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/AlbrechtSteinhardt1982.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/AlbrechtSteinhardt1982/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/AlbrechtSteinhardt1982/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>
+    ← Return to reading
+  </button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-puzzles","label":"Concept: three cosmological puzzles","terms":["three cosmological puzzles","cosmological puzzles","special initial homogeneity","special initial flatness"]},
+      {"target":"concept-thermal-potential","label":"Concept: thermal effective potential","terms":["thermal effective potential","finite-temperature effective potential","one-loop finite-temperature potential"]},
+      {"target":"concept-phase-structure","label":"Concept: first-order phase structure","terms":["first-order phase structure","first-order transition","thermal phase structure"]},
+      {"target":"concept-steepest-descent","label":"Concept: steepest-descent description","terms":["steepest-descent bubble description","steepest descent","dominant bubble path"]},
+      {"target":"concept-bubble-obstruction","label":"Concept: bubble-completion obstruction","terms":["bubble-completion obstruction","old-inflation obstruction","bubble noncompletion"]},
+      {"target":"concept-fluctuation-region","label":"Concept: fluctuation region","terms":["general fluctuation region","fluctuation region","thermal fluctuation region"]},
+      {"target":"concept-slow-expansion","label":"Concept: prolonged fluctuation expansion","terms":["prolonged fluctuation expansion","many e-foldings","slow field evolution"]},
+      {"target":"concept-region-containment","label":"Concept: observed-region containment","terms":["observed-region containment","observed region containment","region contains the observed universe"]},
+      {"target":"concept-homogeneity-bridge","label":"Interpretation: homogeneity bridge","terms":["homogeneity interpretation bridge","homogeneity bridge"]},
+      {"target":"concept-flatness-bridge","label":"Interpretation: flatness bridge","terms":["flatness interpretation bridge","flatness bridge"]},
+      {"target":"concept-defect-entropy","label":"Concept: defect and entropy consequences","terms":["defect and entropy consequences","defect-and-entropy consequences","sizable entropy density"]},
+      {"target":"concept-deferred-physics","label":"Scope: deferred physics","terms":["deferred physics","thermal-equilibrium evolution","baryon-asymmetry production","curvature effects"]},
+      {"target":"concept-grounding","label":"Concept: theory/model/world grounding","terms":["theory/model/world grounding","shared inflationary-patch grounding","shared inflationary-patch framework"]},
+      {"target":"eq-puzzles","label":"Equation 1: puzzle diagnosis","terms":["three-puzzle diagnosis","initial-condition diagnosis"]},
+      {"target":"eq-thermal-potential","label":"Source equation 1: thermal potential","terms":["finite-temperature potential equation","Coleman-Weinberg thermal potential","thermal integral"]},
+      {"target":"eq-vacuum-expansion","label":"Source equation 2: vacuum expansion","terms":["vacuum-dominated Friedmann equation","false-vacuum expansion","exponential scale factor"]},
+      {"target":"eq-phase-structure","label":"Phase table: thermal regimes","terms":["temperature regimes","critical temperature"]},
+      {"target":"eq-bubble-obstruction","label":"Route implication: bubble obstruction","terms":["expansion faster than bubble production","bubbles fail to coalesce"]},
+      {"target":"eq-fluctuation-scale","label":"Equation 3: fluctuation scales","terms":["temperature-order field magnitude","inverse-temperature-order region size"]},
+      {"target":"eq-prolonged-expansion","label":"Equation 4: prolonged expansion","terms":["approximately constant energy density","exponential expansion"]},
+      {"target":"eq-region-containment","label":"Equation 5: region containment","terms":["final radius","flat-space radius calculation","curvature-coupling bound"]},
+      {"target":"eq-scoped-resolution","label":"Equation 6: scoped resolution","terms":["scoped cosmological conclusions","homogeneity and flatness"]},
+      {"target":"eq-deferred-scope","label":"Equation 7: deferred scope","terms":["fuller analysis deferred","flat-space result"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

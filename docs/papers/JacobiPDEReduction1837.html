@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Jacobi's 1837 reduction of first-order partial differential equations.">
+  <title>Reduction of First-Order Partial Differential Equations — Jacobi 1837 Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 087</span></div>
+      <p class="kicker">Formal reconstruction · Complete integrals, mechanical trajectories, characteristic systems, and the Pfaffian boundary</p>
+      <h1>Reduction of the Integration of First-Order Partial Differential Equations</h1>
+      <p class="subtitle">Jacobi’s route from endpoint variation to complete-integral dynamics, autonomous reduction, homogeneous and Kepler applications, one-system PDE characteristics, the converse construction, and the more demanding general Pfaff problem</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> C. G. J. Jacobi</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.JacobiPDEReduction1837</code></span></div>
+        <div><span class="meta-label">Physical and mathematical result</span><span class="meta-value">Endpoint variation of a mechanical principal action supplies a time-dependent first-order equation. Given a complete integral, configuration derivatives recover momentum, parameter derivatives select a motion, that motion solves the dynamics, and complete finite integrals are recovered. This reconstruction survives a selected constrained, explicitly time-dependent regime even when autonomous energy reduction is unavailable. In the autonomous regime, conserved energy yields a reduced characteristic whose energy derivative supplies time. Hamilton’s second endpoint equation is sufficient but not required, homogeneous-force calculations give only necessary stability tests, and an imported Lambert-time relation supports a verified Kepler example. For a general first-order PDE, one fully integrated characteristic ODE system and one quadrature yield a complete integral; conversely, a complete integral recovers complete characteristic integrals. The general Pfaff problem does not collapse to this one-system special case.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">11 routes · 38 semantic claims · 38 sourced steps · 3 independent roots · 10 substantive route outputs joined by 1 complete-paper route · 1 imported Lambert dependency · deferred differentiation, integration, elimination, quadrature, stability, and Kepler calculations · 9 formal countermodels · 1 shared complete-integral dynamics adapter</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The mechanical branch begins with a valid time-dependent description, an evolution between selected endpoint configurations, mechanical equations, and an endpoint-defined principal action integral. A supplied endpoint-variation calculation gives the first-order principal equation. A separately selected arbitrary complete integral with one parameter per independent variable then reconstructs momentum, selects the trajectory through parameter constants, verifies the dynamics, and supplies a complete family of finite integrals.</p>
+        <p>A dependent extension shows that this principal-function reconstruction survives selected constraints and explicit time dependence although the conserved-energy reduction is unavailable there. A separate autonomous root assumes a time-independent force and conserved energy. Its reduced characteristic recovers momentum, motion, elapsed time, and motion integrals. Three branches then assess Hamilton’s second endpoint equation, homogeneous-force consequences and stability, and a Kepler construction based on imported Lambert time.</p>
+        <p>The PDE branch begins independently. Once one characteristic ODE system is constructed and fully integrated, its invariants produce a complete integral and one quadrature recovers the scalar function; no additional characteristic systems are required for this first-order PDE result. The converse recovers characteristic integrals from a given complete integral. The final Pfaff branch retains a sequence of reduced systems for the broader one-form problem. A synthetic route conjoins all ten results without hiding their deferred calculations.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement, dependency, and status below comes only from <code>JacobiPDEReduction1837.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The p. 104 Hamilton-Jacobi equation and pp. 107–109 derivative-recovery equations are retained as value-level readouts at a selected configuration and time; their coordinate sum remains an explicit imported analytic operation. Other functions, characteristic systems, and integral families remain abstract proposition-valued inputs. Differentiation, integration, elimination, quadrature, stability, and Kepler calculations remain explicit hypotheses.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#principal">2 · Principal and complete integral</a><a href="#regimes">3 · Time-dependent and autonomous</a><a href="#applications">4 · Hamilton, homogeneity, Kepler</a><a href="#characteristics">5 · General PDE reduction</a><a href="#converse-pfaff">6 · Converse and Pfaff scope</a><a href="#shared">7 · Shared dynamics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Three independent roots support mechanics, autonomous applications, and the general PDE theorem</h2></div>
+        <p class="lead dropcap">The paper is not one linear derivation. The time-dependent principal route feeds complete-integral recovery and then the constraint/time-dependence extension. The independent autonomous route feeds Hamilton’s scope assessment, homogeneous stability tests, and the Kepler example. A third independent root supplies the general PDE reduction, from which both the converse and Pfaff comparison depend. Only the final route consumes all ten outputs.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-columns"><div class="route-node primary"><strong>Time-dependent principal mechanics</strong><span>endpoint variation → first-order equation → complete integral → momentum, trajectory, and finite integrals → constrained/time-dependent extension</span></div><div class="route-node entropy"><strong>Autonomous mechanics</strong><span>conserved energy → reduced characteristic → time recovery → Hamilton scope, homogeneous tests, and Kepler example</span></div></div>
+          <div class="route-independent"><div class="route-node mode"><strong>General first-order PDE</strong><span>one characteristic system + one quadrature → complete integral → converse characteristic recovery; separate Pfaff comparison</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ ten certified outputs</div>
+          <div class="route-node extension"><strong>Complete paper assessment</strong><span>scope-preserving conjunction of all branches</span></div>
+          <figcaption id="route-caption">Figure 1. Eleven routes. Dependency arrows are explicit; the synthetic conclusion adds no new differential or dynamical calculation.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Endpoint variation and complete-integral differentiation</td><td><span class="status deferred">deferred calculations</span></td><td>The exact proposition-valued outputs are consumed; Lean does not perform the calculus.</td></tr>
+          <tr><td>Constraint/time-dependence extension</td><td><span class="status paper-derivation">physical setup + transport</span></td><td>Reconstruction survives in the selected regime while autonomous reduction explicitly fails there.</td></tr>
+          <tr><td>Autonomous, homogeneous, and characteristic calculations</td><td><span class="status deferred">deferred reductions and integrations</span></td><td>Momentum, time, stability tests, invariants, and quadrature outputs remain calculation hypotheses.</td></tr>
+          <tr><td>Kepler branch</td><td><span class="status deferred">imported Lambert result + deferred calculation</span></td><td>The imported time relation remains visible in the final Kepler result.</td></tr>
+          <tr><td>Hamilton and Pfaff scope assessments</td><td><span class="status paper-derivation">methodological conclusions</span></td><td>Sufficiency is separated from necessity; the PDE special case is separated from the general Pfaff problem.</td></tr>
+          <tr><td>Complete paper result</td><td><span class="status deduction">logical conjunction</span></td><td>Deferred-calculation ancestry is retained.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="principal">
+        <div class="section-head"><span class="section-number">02</span><h2>Endpoint variation produces the principal equation; completeness turns a solution into dynamics</h2></div>
+        <p class="lead">The time-dependent setup selects a valid mechanical description, an evolution from an initial to a final configuration over an elapsed time, a characteristic form of the mechanical equations, and a principal function defined by the action along the selected motion. The supplied variation calculation relates endpoint changes to momentum, energy, and time and establishes the time-dependent first-order equation.</p>
+
+        <div class="equation" id="eq-principal">
+          U(q,t) = ∂<sub>t</sub>S(q,t)
+          + 1/2 Σ<sub>a</sub> [(∂<sub>a</sub>S(q,t))<sup>2</sup> / m<sub>a</sub>],
+          <br>
+          valid mechanical evolution + principal action integral
+          + endpoint-variation calculation
+          → endpoint variation data + the displayed equation.
+          <span class="condition">value-level printed p. 104 formula; the coordinate sum is an explicit imported analytic operation and every mass is positive</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Established principal equation</span><span class="status deferred">endpoint variation supplied</span></div><p>The checked theorem packages the mechanical setup with both outputs of the deferred variation calculation and the selected p. 104 formula package.</p><span class="source-anchor"><code>endpoint_variation_establishes_time_dependent_principal_equation</code> · <code>principal_variation_retains_printed_hamilton_jacobi_formula_package</code> · printed pp. 97–104</span></div>
+
+        <p>A solution of the PDE is not enough. The next setup selects an arbitrary complete integral separately from the endpoint-defined principal function and requires its complete parameter family, described in the source map as carrying one parameter per independent variable. The shared semantics call the conjunction a complete integral. Its supplied differentiation calculation has four distinct outputs.</p>
+
+        <div class="equation" id="eq-complete-integral">
+          first-order solution + complete parameter family
+          + parameter constants
+          <br>
+          ∂<sub>α</sub>S = β,
+          &nbsp;&nbsp;q̇ = (∂<sub>q</sub>S)/m,
+          &nbsp;&nbsp;p = ∂<sub>q</sub>S,
+          <br>
+          m q̈ = ∂<sub>q</sub>U,
+          <br>
+          → configuration derivative reads momentum,
+          <br>
+          → parameter derivatives select the motion,
+          <br>
+          → selected motion solves the dynamics,
+          <br>
+          → a complete family of finite mechanical integrals is recovered.
+          <span class="condition">value-level printed pp. 107–109 formulas; momentum readout and trajectory-family selection remain separate outputs</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Complete-integral recovery theorem</span><span class="status deferred">differentiation and comparison supplied</span></div><p>Any complete integral satisfying the route’s explicit setup yields all four recovery statements and retains the selected derivative formula package; none is inferred from a bare PDE solution. A separate checked projection retains both the endpoint-principal solution and arbitrary-complete-integral solution roles without identifying them.</p><span class="source-anchor"><code>any_complete_integral_recovers_momenta_and_complete_motion_integrals</code> · <code>complete_integral_recovery_retains_printed_derivative_formula_package</code> · <code>complete_recovery_retains_endpoint_and_arbitrary_solution_roles</code> · printed pp. 104–109</span></div>
+
+        <p><code>equation_exposes_potential_minus_time_derivative_as_kinetic_sum</code> and <code>zero_imported_kinetic_sum_reduces_equation_to_time_derivative</code> are checked consequences of the p. 104 readout. <code>velocity_and_momentum_recovery_give_momentum_equals_mass_times_velocity</code>, <code>zero_coordinate_derivative_gives_zero_recovered_velocity</code>, and <code>zero_acceleration_forces_zero_selected_potential_derivative</code> are checked consequences of the pp. 107–109 readout. The finite witnesses <code>named_principal_equation_does_not_supply_printed_hamilton_jacobi_formula</code> and <code>named_recovery_does_not_supply_printed_derivative_equations</code> retain the physical domains and isolate the missing principal and parameter-constant equations.</p>
+      </section>
+
+      <section id="regimes">
+        <div class="section-head"><span class="section-number">03</span><h2>Time-dependent reconstruction is broader than the conserved-energy reduction</h2></div>
+        <p class="lead">The dependent extension selects a constrained system and an explicitly time-dependent force. The supplied comparison says that principal reconstruction survives both the constraints and time dependence, while autonomous energy reduction is unavailable in that regime.</p>
+
+        <div class="equation" id="eq-extension">
+          established complete-integral reconstruction
+          + selected constraints + explicitly time-dependent force
+          <br>
+          → principal reconstruction survives,
+          while autonomous conserved-energy reduction is unavailable.
+          <span class="condition">broader scope does not assert an autonomous reduction where energy is not conserved</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Constraint and time-dependence extension</span><span class="status paper-derivation">scope-preserving transport</span></div><p>The theorem retains both positive survival claims and the explicit negation of autonomous energy reduction.</p><span class="source-anchor"><code>principal_reconstruction_extends_beyond_autonomous_free_systems</code> · printed pp. 101–103, 109–111</span></div>
+
+        <p>The autonomous branch starts independently with a time-independent force, conserved energy, a reduced characteristic related to the principal function, its autonomous equation, and a complete integral. Its calculation recovers momentum and motion as before, and adds time through differentiation with respect to the energy parameter.</p>
+
+        <div class="equation" id="eq-autonomous">
+          time-independent force + conserved energy
+          + complete reduced characteristic
+          <br>
+          → momentum from configuration differentiation,
+          → motion from parameter differentiation,
+          <br>
+          → elapsed time from energy differentiation,
+          → complete autonomous motion integrals.
+          <span class="condition">independent autonomous root</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Autonomous energy reduction</span><span class="status deferred">conserved-energy reduction supplied</span></div><p>Lean checks the four outputs once the autonomous setup and calculation proposition are given.</p><span class="source-anchor"><code>conserved_energy_reduces_the_principal_equation_and_recovers_time</code> · printed pp. 111–117</span></div>
+      </section>
+
+      <section id="applications">
+        <div class="section-head"><span class="section-number">04</span><h2>The autonomous result supports a methodological critique and two physical applications</h2></div>
+        <p class="lead">Hamilton’s endpoint function is assumed to satisfy a second endpoint equation. The comparison finds the pair of equations sufficient for recovery, yet denies that either the second equation or doubled endpoint variables are required.</p>
+
+        <div class="equation" id="eq-hamilton">
+          Hamilton endpoint function + first and second endpoint equations
+          → sufficient recovery,
+          <br>
+          but second endpoint equation not required
+          and doubled endpoint variables not required.
+          <span class="condition">sufficiency is not necessity</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Hamilton scope assessment</span><span class="status paper-derivation">methodological comparison</span></div><p>The checked conjunction preserves the sufficient pair and both nonrequirement claims.</p><span class="source-anchor"><code>hamilton_endpoint_pair_is_sufficient_but_not_required_for_recovery</code> · printed pp. 109–117</span></div>
+
+        <p>For a homogeneous potential, the supplied calculation returns a homogeneity identity, an action–time relation, and Newtonian stability conditions. The route explicitly states that these conditions are not sufficient to establish stability.</p>
+
+        <div class="equation" id="eq-homogeneous">
+          homogeneous force + autonomous reduction
+          → homogeneity identity + action–time relation
+          + necessary Newtonian stability tests,
+          <br>
+          with sufficiency denied.
+          <span class="condition">necessary tests do not establish stability</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>The Kepler route imports Lambert’s time relation for elliptic motion. A separate calculation then constructs the reduced characteristic, recovers endpoint velocities, verifies the autonomous characteristic equation, and recovers the stated limiting cases.</p>
+
+        <div class="equation" id="eq-kepler">
+          established autonomous reduction + imported Lambert time
+          + Kepler calculation
+          <br>
+          → characteristic function + endpoint velocities
+          + verified equation + parabolic and hyperbolic limits.
+          <span class="condition">the imported Lambert dependency remains visible</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Homogeneous and Kepler results</span><span class="status deferred">deferred calculations; imported Lambert input</span></div><p>Separate route theorems establish the scoped stability consequences and the verified Kepler characteristic.</p><span class="source-anchor"><code>homogeneity_yields_action_time_identity_and_necessary_stability_tests</code> · <code>lambert_time_yields_verified_kepler_characteristic_function</code> · <code>kepler_result_retains_imported_lambert_dependency</code> · printed pp. 117–128</span></div>
+      </section>
+
+      <section id="characteristics">
+        <div class="section-head"><span class="section-number">05</span><h2>One fully integrated characteristic system suffices for the general first-order PDE route</h2></div>
+        <p class="lead">The independent PDE setup selects a valid first-order PDE and constructs one characteristic ODE system for it. The supplied calculation fully integrates that system, uses its invariants to produce a complete integral, and recovers the scalar function by one quadrature. It also explicitly says that no additional characteristic systems are required.</p>
+
+        <div class="equation" id="eq-characteristic">
+          first-order PDE + one constructed characteristic ODE system
+          <br>
+          + full integration of that system
+          → characteristic invariants
+          → complete PDE integral,
+          <br>
+          one further quadrature → scalar function,
+          with no additional characteristic systems required.
+          <span class="condition">the central one-system reduction theorem</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>General characteristic reduction</span><span class="status deferred">characteristic integration + quadrature supplied</span></div><p>Lean packages the setup and exact calculation outputs into the established general first-order PDE reduction.</p><span class="source-anchor"><code>one_fully_integrated_characteristic_system_yields_complete_pde_integral</code> · printed pp. 128–146</span></div>
+      </section>
+
+      <section id="converse-pfaff">
+        <div class="section-head"><span class="section-number">06</span><h2>The complete integral recovers characteristics, but the general Pfaff problem retains a sequence</h2></div>
+        <p class="lead">The converse route begins with the established PDE reduction and a given complete integral. Its deferred elimination calculation recovers the characteristic system together with complete characteristic integrals.</p>
+
+        <div class="equation" id="eq-converse">
+          complete integral of the first-order PDE
+          + converse differentiation and parameter elimination
+          <br>
+          → recovery of the characteristic system and its complete integral family.
+          <span class="condition">converse to the characteristic-to-complete-integral construction</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>The Pfaff route instead adds a general one-form problem, its characteristic system, and complete Pfaff relations. Those relations recover characteristic integrals, but the calculation also says that a sequence of reductions remains required.</p>
+
+        <div class="equation" id="eq-pfaff">
+          general Pfaff form + Pfaff characteristic system
+          + complete Pfaff relations
+          <br>
+          → characteristic integrals,
+          but still → a required sequence of reductions.
+          <span class="condition">the one-system PDE result does not collapse the broader Pfaff problem</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Converse and Pfaff boundary</span><span class="status deferred">elimination and Pfaff reduction supplied</span></div><p>The two dependent routes certify the converse equivalence in the PDE setting and the retained multi-stage structure of the general Pfaff setting.</p><span class="source-anchor"><code>complete_pde_integral_recovers_complete_characteristic_integrals</code> · <code>general_pfaff_problem_retains_a_sequence_beyond_the_pde_special_case</code> · printed pp. 146–162</span></div>
+
+        <div class="equation" id="eq-complete-paper">
+          principal equation + complete-integral recovery + extension
+          + autonomous reduction + Hamilton scope
+          + homogeneous and Kepler applications
+          + PDE reduction + converse + Pfaff comparison
+          <br>
+          → complete ordered paper result.
+          <span class="condition">conjunction of ten established outputs; deferred calculations remain dependencies</span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Complete paper result</span><span class="status deduction">all routes assembled</span></div><p>The synthetic theorem introduces no new analytic content. Its source-map audit confirms that deferred calculations remain in its ancestry.</p><span class="source-anchor"><code>paper_conclusions_from_distinct_routes</code> · <code>complete_result_retains_deferred_calculations</code></span></div>
+      </section>
+
+      <section id="shared">
+        <div class="section-head"><span class="section-number">07</span><h2>The shared dynamics adapter captures the time-dependent complete-integral route, not every later application</h2></div>
+        <p class="lead">The paper-local adapter selects the mechanical description, system, endpoint configurations, motion, momentum, elapsed time, arbitrary complete integral, first-order equation, parameter family, constants, and time-dependent regime. The endpoint-defined principal function remains upstream paper-local data used to derive the equation; it is not silently reused as the shared characteristic. The shared complete-integral proposition explicitly conjoins the first-order equation with parameter-family completeness. Established recovery supplies the setup and four direct outputs; the terminal shared proposition retains those outputs, while checked projections reconstruct the implication-valued calculations.</p>
+
+        <div class="equation" id="eq-shared">
+          paper-local complete-integral recovery
+          → applicable shared dynamics route
+          → established momentum readout, parameter selection,
+          dynamics recovery, and completeness,
+          <br>
+          selected complete-integral theory and mechanical evolution
+          → model grounding,
+          <br>
+          established result + grounding
+          → every shared claim transferred to theory and represented world.
+          <span class="condition">the adapter does not absorb the autonomous, Kepler, general-PDE, or Pfaff branches</span>
+          <span class="eqno">(12)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Grounded complete-integral dynamics</span><span class="status deduction">paper-local adapter + explicit interpretation</span></div><p>The selected model retains the paper semantics by definition. Recovery realizes the direct shared result. Grounding separately requires the time-dependent mechanical setup, arbitrary first-order solution, and complete parameter family, but none of the momentum, trajectory-selection, dynamics, or finite-integral outputs.</p><span class="source-anchor"><code>shared_complete_integral_model_retains_paper_semantics</code> · <code>paper_route_realizes_shared_complete_integral_dynamics</code> · <code>complete_integral_model_inputs_establish_theory_model_grounding</code> · <code>paper_route_establishes_grounded_shared_complete_integral_dynamics</code> · <code>grounded_complete_integral_result_transfers_every_shared_claim</code></span></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Source-sensitive reconstruction</span><span class="status paper-derivation">Jacobi’s arbitrary-integral theorem</span></div><p>The source adapter derives the endpoint-defined principal equation, then keeps a separately selected arbitrary complete integral, its complete parameter family, and the reconstruction calculation. It enters the common route only after those raw stages, preserving Jacobi’s theorem rather than identifying it with Hamilton’s endpoint action.</p><span class="source-anchor"><code>jacobi_source_inputs_make_shared_complete_integral_route_applicable</code> · <code>jacobi_source_inputs_realize_source_structural_complete_integral_reconstruction</code></span></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-principal" data-concept-definition><h3>Principal function</h3><p>The endpoint-defined action function whose variation supplies momentum, energy/time data, and the time-dependent first-order equation.</p><span class="source-anchor"><code>principalActionIntegralAt</code></span></article>
+          <article class="concept-entry" id="concept-complete" data-concept-definition><h3>Complete integral</h3><p>A separately selected arbitrary parameterized PDE solution with sufficient parameter content to recover momenta, select trajectories, solve the dynamics, and produce complete finite integrals.</p><span class="source-anchor"><code>arbitraryCompleteIntegral</code> · <code>CompleteIntegralRecoverySetup</code></span></article>
+          <article class="concept-entry" id="concept-extension" data-concept-definition><h3>Constraint and time extension</h3><p>Survival of principal reconstruction for a selected constrained, explicitly time-dependent system where autonomous energy reduction is unavailable.</p><span class="source-anchor"><code>EstablishedConstraintAndTimeDependenceExtension</code></span></article>
+          <article class="concept-entry" id="concept-autonomous" data-concept-definition><h3>Autonomous reduction</h3><p>Reduction under a time-independent force and conserved energy, with elapsed time read from the energy derivative.</p><span class="source-anchor"><code>EstablishedAutonomousReduction</code></span></article>
+          <article class="concept-entry" id="concept-hamilton" data-concept-definition><h3>Hamilton scope assessment</h3><p>The distinction between a sufficient pair of endpoint equations and the nonnecessity of the second equation or doubled endpoints.</p><span class="source-anchor"><code>EstablishedHamiltonScopeAssessment</code></span></article>
+          <article class="concept-entry" id="concept-stability" data-concept-definition><h3>Homogeneous stability tests</h3><p>Homogeneity and action–time consequences yielding necessary, explicitly nonsufficient Newtonian stability conditions.</p><span class="source-anchor"><code>EstablishedHomogeneousStabilityResult</code></span></article>
+          <article class="concept-entry" id="concept-kepler" data-concept-definition><h3>Kepler example</h3><p>A Lambert-time-dependent calculation of the characteristic, endpoint velocities, equation check, and limiting cases.</p><span class="source-anchor"><code>EstablishedKeplerExample</code></span></article>
+          <article class="concept-entry" id="concept-characteristic" data-concept-definition><h3>Characteristic system</h3><p>The ODE system associated with the first-order PDE whose full integration yields invariant relations.</p><span class="source-anchor"><code>characteristicSystemConstructedForAt</code></span></article>
+          <article class="concept-entry" id="concept-pde" data-concept-definition><h3>One-system PDE reduction</h3><p>One fully integrated characteristic system plus one quadrature suffices for a complete first-order PDE integral and scalar function.</p><span class="source-anchor"><code>EstablishedGeneralCharacteristicReduction</code></span></article>
+          <article class="concept-entry" id="concept-converse" data-concept-definition><h3>Characteristic converse</h3><p>A complete PDE integral recovers the associated characteristic system and complete characteristic integrals.</p><span class="source-anchor"><code>EstablishedCharacteristicConverse</code></span></article>
+          <article class="concept-entry" id="concept-pfaff" data-concept-definition><h3>Pfaff comparison</h3><p>The broader one-form problem whose complete relations recover characteristic integrals while a reduction sequence remains required.</p><span class="source-anchor"><code>EstablishedPfaffComparison</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared complete-integral dynamics</h3><p>The selected time-dependent mechanical model with explicit momentum, parameter-selection, dynamics, completeness, and theory–world grounding semantics.</p><span class="source-anchor"><code>toSharedCompleteIntegralDynamicsContext</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, formal separations, and provenance</h2></div>
+        <p>The source map declares eleven routes, thirty-eight claims, and thirty-eight steps. Raw source data and implication-valued calculations are premise-free; every composed setup or result reconstructs its exact <code>ClaimsHold</code> premises before applying the paper-local theorem. Coverage interprets every atom in the paper-local dynamics/PDE vocabulary and proves realization exhaustive.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependency</th><th>Output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Principal equation</td><td>—</td><td>Time-dependent principal equation</td><td><span class="status deferred">endpoint variation</span></td></tr>
+          <tr><td>Complete-integral recovery</td><td>Principal equation</td><td>Momentum, motion, dynamics, finite integrals</td><td><span class="status deferred">complete-integral dynamics</span></td></tr>
+          <tr><td>Constraint/time extension</td><td>Complete-integral recovery</td><td>Broader principal reconstruction scope</td><td><span class="status paper-derivation">physical extension</span></td></tr>
+          <tr><td>Autonomous reduction</td><td>—</td><td>Reduced momentum, motion, time, integrals</td><td><span class="status deferred">energy reduction</span></td></tr>
+          <tr><td>Hamilton scope</td><td>Autonomous reduction</td><td>Sufficient but unnecessary second equation</td><td><span class="status paper-derivation">methodological assessment</span></td></tr>
+          <tr><td>Homogeneous stability</td><td>Autonomous reduction</td><td>Identities and necessary stability tests</td><td><span class="status deferred">homogeneous-force calculation</span></td></tr>
+          <tr><td>Kepler example</td><td>Autonomous reduction</td><td>Verified characteristic and limits</td><td><span class="status deferred">imported Lambert + calculation</span></td></tr>
+          <tr><td>General PDE reduction</td><td>—</td><td>One-system complete-integral construction</td><td><span class="status deferred">characteristic integration</span></td></tr>
+          <tr><td>Characteristic converse</td><td>General PDE reduction</td><td>Characteristic integrals from complete integral</td><td><span class="status deferred">differentiation and elimination</span></td></tr>
+          <tr><td>Pfaff comparison</td><td>General PDE reduction</td><td>Characteristic recovery plus reduction sequence</td><td><span class="status deferred">general Pfaff reduction</span></td></tr>
+          <tr><td>Complete paper</td><td>All ten routes</td><td>Complete ordered result</td><td><span class="status deduction">scope-preserving conjunction</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Principal equation · <code>principal_equation_route_is_semantically_realized</code></summary><div>Certifies the mechanical setup, variation calculation, and time-dependent principal result.</div></details>
+        <details><summary>Complete-integral recovery · <code>complete_integral_recovery_route_is_semantically_realized</code></summary><div>Combines the checked principal result with separately sourced arbitrary-complete-integral data, then certifies all four recovery outputs.</div></details>
+        <details><summary>Constraint/time extension · <code>constraint_and_time_extension_route_is_semantically_realized</code></summary><div>Combines checked complete-integral recovery with separately sourced constraint/time data and preserves the nonavailability of autonomous reduction.</div></details>
+        <details><summary>Autonomous reduction · <code>autonomous_reduction_route_is_semantically_realized</code></summary><div>Independently certifies conserved-energy reduction and time recovery.</div></details>
+        <details><summary>Hamilton scope · <code>hamilton_scope_assessment_route_is_semantically_realized</code></summary><div>Combines checked autonomous reduction with local Hamilton endpoint data and separates sufficiency from necessity.</div></details>
+        <details><summary>Homogeneous stability · <code>homogeneous_stability_route_is_semantically_realized</code></summary><div>Combines checked autonomous reduction with homogeneous-force data and preserves nonsufficiency of the stability tests.</div></details>
+        <details><summary>Kepler example · <code>kepler_example_route_is_semantically_realized</code></summary><div>Combines checked autonomous reduction with separately sourced Lambert data and the Kepler calculation.</div></details>
+        <details><summary>General PDE reduction · <code>general_pde_reduction_route_is_semantically_realized</code></summary><div>Independently certifies the one-system characteristic reduction.</div></details>
+        <details><summary>Characteristic converse · <code>characteristic_converse_route_is_semantically_realized</code></summary><div>Combines the checked PDE reduction with separately sourced complete-integral data and recovers characteristic integrals.</div></details>
+        <details><summary>Pfaff comparison · <code>pfaff_comparison_route_is_semantically_realized</code></summary><div>Combines the checked PDE reduction with broader Pfaff data while retaining a general reduction sequence.</div></details>
+        <details><summary>Complete paper · <code>complete_paper_route_is_semantically_realized</code></summary><div>Reconstructs all ten declared outputs from exact premises and certifies their conjunction.</div></details>
+
+        <h3>Nine formal countermodels</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Positive mass, zero coordinate derivatives, and zero kinetic sum</td><td>The printed p. 104 Hamilton-Jacobi balance</td><td><code>named_principal_equation_does_not_supply_printed_hamilton_jacobi_formula</code></td></tr>
+          <tr><td>Positive mass plus velocity, momentum, and Newton recovery</td><td>The independent parameter-constant equation</td><td><code>named_recovery_does_not_supply_printed_derivative_equations</code></td></tr>
+          <tr><td>A PDE solution</td><td>A complete integral</td><td><code>a_pde_solution_need_not_be_a_complete_integral</code></td></tr>
+          <tr><td>An endpoint-defined principal function</td><td>An arbitrary complete integral</td><td><code>endpoint_principal_function_does_not_supply_an_arbitrary_complete_integral</code></td></tr>
+          <tr><td>Momentum readout</td><td>Selection of a complete trajectory family</td><td><code>momentum_readout_does_not_select_a_complete_trajectory_family</code></td></tr>
+          <tr><td>Time-dependent principal reconstruction</td><td>Conserved energy</td><td><code>time_dependent_principal_reconstruction_does_not_require_conserved_energy</code></td></tr>
+          <tr><td>A sufficient second endpoint equation</td><td>Necessity of that equation</td><td><code>a_sufficient_second_endpoint_equation_need_not_be_required</code></td></tr>
+          <tr><td>One system for first-order PDEs</td><td>One system for the general Pfaff problem</td><td><code>one_system_for_first_order_pdes_does_not_collapse_general_pfaff_reduction</code></td></tr>
+          <tr><td>Necessary stability conditions</td><td>Established stability</td><td><code>necessary_stability_conditions_do_not_establish_stability</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Value-level countermodel boundary</h3><p>The principal-equation witness retains positive mass, zero coordinate derivatives, and a zero imported kinetic sum while its potential and time derivative violate the displayed balance. The recovery witness retains positive mass and the velocity, momentum, and Newton equations while its parameter derivative differs from the selected constant. These non-implications therefore do not rely on truth-value labels.</p></div>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>principal_and_recovery_routes_expose_printed_formula_packages</code>, and <code>routes_have_exact_predecessor_graph</code> certify graph structure and formula visibility. <code>mechanical_source_inputs_are_independent_hypotheses</code> and <code>pde_source_inputs_are_independent_hypotheses</code> require premise-free source contracts; <code>mechanical_result_steps_apply_exact_inputs</code> and <code>pde_and_complete_result_steps_apply_exact_inputs</code> fix every composed premise list. <code>every_source_claim_has_semantics</code> covers all thirty-eight claims, and <code>route_semantic_realization_is_exhaustive</code> covers all eleven routes. <code>kepler_result_retains_imported_lambert_dependency</code> and <code>complete_result_retains_deferred_calculations</code> prevent the narrative from presenting imported or deferred mathematics as internally proved.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>C. G. J. Jacobi, <em>Ueber die Reduction der Integration der partiellen Differentialgleichungen erster Ordnung</em>, Crelle Journal 17 (1837), 97–162.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (46)</h3>
+            <p class="identifier-run"><code>equation_exposes_potential_minus_time_derivative_as_kinetic_sum</code><span aria-hidden="true"> · </span><code>zero_imported_kinetic_sum_reduces_equation_to_time_derivative</code><span aria-hidden="true"> · </span><code>named_principal_equation_does_not_supply_printed_hamilton_jacobi_formula</code><span aria-hidden="true"> · </span><code>velocity_and_momentum_recovery_give_momentum_equals_mass_times_velocity</code><span aria-hidden="true"> · </span><code>zero_coordinate_derivative_gives_zero_recovered_velocity</code><span aria-hidden="true"> · </span><code>zero_acceleration_forces_zero_selected_potential_derivative</code><span aria-hidden="true"> · </span><code>named_recovery_does_not_supply_printed_derivative_equations</code><span aria-hidden="true"> · </span><code>endpoint_variation_establishes_time_dependent_principal_equation</code><span aria-hidden="true"> · </span><code>principal_variation_retains_printed_hamilton_jacobi_formula_package</code><span aria-hidden="true"> · </span><code>principal_equation_and_complete_integral_data_yield_recovery_setup</code><span aria-hidden="true"> · </span><code>any_complete_integral_recovers_momenta_and_complete_motion_integrals</code><span aria-hidden="true"> · </span><code>complete_integral_recovery_retains_printed_derivative_formula_package</code><span aria-hidden="true"> · </span><code>complete_recovery_retains_endpoint_and_arbitrary_solution_roles</code><span aria-hidden="true"> · </span><code>complete_recovery_and_extension_data_yield_extension_setup</code><span aria-hidden="true"> · </span><code>principal_reconstruction_extends_beyond_autonomous_free_systems</code><span aria-hidden="true"> · </span><code>conserved_energy_reduces_the_principal_equation_and_recovers_time</code><span aria-hidden="true"> · </span><code>autonomous_reduction_and_hamilton_data_yield_scope_setup</code><span aria-hidden="true"> · </span><code>hamilton_endpoint_pair_is_sufficient_but_not_required_for_recovery</code><span aria-hidden="true"> · </span><code>autonomous_reduction_and_homogeneous_data_yield_stability_setup</code><span aria-hidden="true"> · </span><code>homogeneity_yields_action_time_identity_and_necessary_stability_tests</code><span aria-hidden="true"> · </span><code>autonomous_reduction_and_kepler_data_yield_example_setup</code><span aria-hidden="true"> · </span><code>lambert_time_yields_verified_kepler_characteristic_function</code><span aria-hidden="true"> · </span><code>one_fully_integrated_characteristic_system_yields_complete_pde_integral</code><span aria-hidden="true"> · </span><code>general_reduction_and_converse_data_yield_converse_setup</code><span aria-hidden="true"> · </span><code>complete_pde_integral_recovers_complete_characteristic_integrals</code><span aria-hidden="true"> · </span><code>general_reduction_and_pfaff_data_yield_comparison_setup</code><span aria-hidden="true"> · </span><code>general_pfaff_problem_retains_a_sequence_beyond_the_pde_special_case</code><span aria-hidden="true"> · </span><code>paper_conclusions_from_distinct_routes</code><span aria-hidden="true"> · </span><code>shared_complete_integral_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>paper_inputs_make_shared_complete_integral_route_applicable</code><span aria-hidden="true"> · </span><code>jacobi_source_inputs_make_shared_complete_integral_route_applicable</code><span aria-hidden="true"> · </span><code>paper_calculations_realize_shared_structural_complete_integral_reconstruction</code><span aria-hidden="true"> · </span><code>jacobi_source_inputs_realize_source_structural_complete_integral_reconstruction</code><span aria-hidden="true"> · </span><code>paper_route_realizes_shared_complete_integral_dynamics</code><span aria-hidden="true"> · </span><code>paper_route_exhibits_nonvacuous_shared_complete_integral_dynamics</code><span aria-hidden="true"> · </span><code>paper_route_realizes_shared_forward_evolution_existence</code><span aria-hidden="true"> · </span><code>complete_integral_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>paper_route_establishes_grounded_shared_complete_integral_dynamics</code><span aria-hidden="true"> · </span><code>grounded_complete_integral_result_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>a_pde_solution_need_not_be_a_complete_integral</code><span aria-hidden="true"> · </span><code>endpoint_principal_function_does_not_supply_an_arbitrary_complete_integral</code><span aria-hidden="true"> · </span><code>momentum_readout_does_not_select_a_complete_trajectory_family</code><span aria-hidden="true"> · </span><code>time_dependent_principal_reconstruction_does_not_require_conserved_energy</code><span aria-hidden="true"> · </span><code>a_sufficient_second_endpoint_equation_need_not_be_required</code><span aria-hidden="true"> · </span><code>one_system_for_first_order_pdes_does_not_collapse_general_pfaff_reduction</code><span aria-hidden="true"> · </span><code>necessary_stability_conditions_do_not_establish_stability</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (15)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>principal_equation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>principal_result_retains_printed_hamilton_jacobi_formula_package</code><span aria-hidden="true"> · </span><code>complete_integral_recovery_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_integral_result_retains_printed_derivative_formula_package</code><span aria-hidden="true"> · </span><code>constraint_and_time_extension_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>autonomous_reduction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>hamilton_scope_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>homogeneous_stability_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>kepler_example_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>general_pde_reduction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>characteristic_converse_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>pfaff_comparison_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_paper_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (11)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>principal_and_recovery_routes_expose_printed_formula_packages</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>mechanical_source_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>pde_source_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>mechanical_result_steps_apply_exact_inputs</code><span aria-hidden="true"> · </span><code>pde_and_complete_result_steps_apply_exact_inputs</code><span aria-hidden="true"> · </span><code>kepler_result_retains_imported_lambert_dependency</code><span aria-hidden="true"> · </span><code>complete_result_retains_deferred_calculations</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (38)</h3>
+            <p class="identifier-run"><code>principalSetup</code><span aria-hidden="true"> · </span><code>principalCalculation</code><span aria-hidden="true"> · </span><code>principalResult</code><span aria-hidden="true"> · </span><code>completeIntegralLocalData</code><span aria-hidden="true"> · </span><code>completeIntegralSetup</code><span aria-hidden="true"> · </span><code>completeIntegralCalculation</code><span aria-hidden="true"> · </span><code>completeIntegralResult</code><span aria-hidden="true"> · </span><code>extensionLocalData</code><span aria-hidden="true"> · </span><code>extensionSetup</code><span aria-hidden="true"> · </span><code>extensionCalculation</code><span aria-hidden="true"> · </span><code>extensionResult</code><span aria-hidden="true"> · </span><code>autonomousSetup</code><span aria-hidden="true"> · </span><code>autonomousCalculation</code><span aria-hidden="true"> · </span><code>autonomousResult</code><span aria-hidden="true"> · </span><code>hamiltonScopeLocalData</code><span aria-hidden="true"> · </span><code>hamiltonScopeSetup</code><span aria-hidden="true"> · </span><code>hamiltonScopeCalculation</code><span aria-hidden="true"> · </span><code>hamiltonScopeResult</code><span aria-hidden="true"> · </span><code>homogeneousLocalData</code><span aria-hidden="true"> · </span><code>homogeneousSetup</code><span aria-hidden="true"> · </span><code>homogeneousCalculation</code><span aria-hidden="true"> · </span><code>homogeneousResult</code><span aria-hidden="true"> · </span><code>keplerLocalData</code><span aria-hidden="true"> · </span><code>keplerSetup</code><span aria-hidden="true"> · </span><code>keplerCalculation</code><span aria-hidden="true"> · </span><code>keplerResult</code><span aria-hidden="true"> · </span><code>generalPdeSetup</code><span aria-hidden="true"> · </span><code>generalPdeCalculation</code><span aria-hidden="true"> · </span><code>generalPdeResult</code><span aria-hidden="true"> · </span><code>converseLocalData</code><span aria-hidden="true"> · </span><code>converseSetup</code><span aria-hidden="true"> · </span><code>converseCalculation</code><span aria-hidden="true"> · </span><code>converseResult</code><span aria-hidden="true"> · </span><code>pfaffLocalData</code><span aria-hidden="true"> · </span><code>pfaffSetup</code><span aria-hidden="true"> · </span><code>pfaffCalculation</code><span aria-hidden="true"> · </span><code>pfaffResult</code><span aria-hidden="true"> · </span><code>completePaperResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (38)</h3>
+            <p class="identifier-run"><code>principalSetup</code><span aria-hidden="true"> · </span><code>principalCalculation</code><span aria-hidden="true"> · </span><code>principalResult</code><span aria-hidden="true"> · </span><code>completeIntegralLocalData</code><span aria-hidden="true"> · </span><code>completeIntegralSetup</code><span aria-hidden="true"> · </span><code>completeIntegralCalculation</code><span aria-hidden="true"> · </span><code>completeIntegralResult</code><span aria-hidden="true"> · </span><code>extensionLocalData</code><span aria-hidden="true"> · </span><code>extensionSetup</code><span aria-hidden="true"> · </span><code>extensionCalculation</code><span aria-hidden="true"> · </span><code>extensionResult</code><span aria-hidden="true"> · </span><code>autonomousSetup</code><span aria-hidden="true"> · </span><code>autonomousCalculation</code><span aria-hidden="true"> · </span><code>autonomousResult</code><span aria-hidden="true"> · </span><code>hamiltonScopeLocalData</code><span aria-hidden="true"> · </span><code>hamiltonScopeSetup</code><span aria-hidden="true"> · </span><code>hamiltonScopeCalculation</code><span aria-hidden="true"> · </span><code>hamiltonScopeResult</code><span aria-hidden="true"> · </span><code>homogeneousLocalData</code><span aria-hidden="true"> · </span><code>homogeneousSetup</code><span aria-hidden="true"> · </span><code>homogeneousCalculation</code><span aria-hidden="true"> · </span><code>homogeneousResult</code><span aria-hidden="true"> · </span><code>keplerLocalData</code><span aria-hidden="true"> · </span><code>keplerSetup</code><span aria-hidden="true"> · </span><code>keplerCalculation</code><span aria-hidden="true"> · </span><code>keplerResult</code><span aria-hidden="true"> · </span><code>generalPdeSetup</code><span aria-hidden="true"> · </span><code>generalPdeCalculation</code><span aria-hidden="true"> · </span><code>generalPdeResult</code><span aria-hidden="true"> · </span><code>converseLocalData</code><span aria-hidden="true"> · </span><code>converseSetup</code><span aria-hidden="true"> · </span><code>converseCalculation</code><span aria-hidden="true"> · </span><code>converseResult</code><span aria-hidden="true"> · </span><code>pfaffLocalData</code><span aria-hidden="true"> · </span><code>pfaffSetup</code><span aria-hidden="true"> · </span><code>pfaffCalculation</code><span aria-hidden="true"> · </span><code>pfaffResult</code><span aria-hidden="true"> · </span><code>completePaperResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (38)</h3>
+            <p class="identifier-run"><code>statePrincipalSetup</code><span aria-hidden="true"> · </span><code>calculatePrincipalVariation</code><span aria-hidden="true"> · </span><code>derivePrincipalResult</code><span aria-hidden="true"> · </span><code>stateCompleteIntegralLocalData</code><span aria-hidden="true"> · </span><code>deriveCompleteIntegralSetup</code><span aria-hidden="true"> · </span><code>calculateCompleteIntegralRecovery</code><span aria-hidden="true"> · </span><code>deriveCompleteIntegralResult</code><span aria-hidden="true"> · </span><code>stateExtensionLocalData</code><span aria-hidden="true"> · </span><code>deriveExtensionSetup</code><span aria-hidden="true"> · </span><code>calculateExtension</code><span aria-hidden="true"> · </span><code>deriveExtensionResult</code><span aria-hidden="true"> · </span><code>stateAutonomousSetup</code><span aria-hidden="true"> · </span><code>calculateAutonomousReduction</code><span aria-hidden="true"> · </span><code>deriveAutonomousResult</code><span aria-hidden="true"> · </span><code>stateHamiltonScopeLocalData</code><span aria-hidden="true"> · </span><code>deriveHamiltonScopeSetup</code><span aria-hidden="true"> · </span><code>calculateHamiltonScope</code><span aria-hidden="true"> · </span><code>deriveHamiltonScopeResult</code><span aria-hidden="true"> · </span><code>stateHomogeneousLocalData</code><span aria-hidden="true"> · </span><code>deriveHomogeneousSetup</code><span aria-hidden="true"> · </span><code>calculateHomogeneousConsequences</code><span aria-hidden="true"> · </span><code>deriveHomogeneousResult</code><span aria-hidden="true"> · </span><code>stateKeplerLocalData</code><span aria-hidden="true"> · </span><code>deriveKeplerSetup</code><span aria-hidden="true"> · </span><code>calculateKeplerFunction</code><span aria-hidden="true"> · </span><code>deriveKeplerResult</code><span aria-hidden="true"> · </span><code>stateGeneralPdeSetup</code><span aria-hidden="true"> · </span><code>calculateGeneralCharacteristics</code><span aria-hidden="true"> · </span><code>deriveGeneralPdeResult</code><span aria-hidden="true"> · </span><code>stateConverseLocalData</code><span aria-hidden="true"> · </span><code>deriveConverseSetup</code><span aria-hidden="true"> · </span><code>calculateConverse</code><span aria-hidden="true"> · </span><code>deriveConverseResult</code><span aria-hidden="true"> · </span><code>statePfaffLocalData</code><span aria-hidden="true"> · </span><code>derivePfaffSetup</code><span aria-hidden="true"> · </span><code>calculatePfaffComparison</code><span aria-hidden="true"> · </span><code>derivePfaffResult</code><span aria-hidden="true"> · </span><code>assembleCompletePaper</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (11)</h3>
+            <p class="identifier-run"><code>principalEquation</code><span aria-hidden="true"> · </span><code>completeIntegralRecovery</code><span aria-hidden="true"> · </span><code>constraintAndTimeExtension</code><span aria-hidden="true"> · </span><code>autonomousReduction</code><span aria-hidden="true"> · </span><code>hamiltonScopeAssessment</code><span aria-hidden="true"> · </span><code>homogeneousStability</code><span aria-hidden="true"> · </span><code>keplerExample</code><span aria-hidden="true"> · </span><code>generalPdeReduction</code><span aria-hidden="true"> · </span><code>characteristicConverse</code><span aria-hidden="true"> · </span><code>pfaffComparison</code><span aria-hidden="true"> · </span><code>completePaper</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (11)</h3>
+            <p class="identifier-run"><code>endpointPrincipalVariation</code><span aria-hidden="true"> · </span><code>completeIntegralDynamics</code><span aria-hidden="true"> · </span><code>constrainedTimeDependentExtension</code><span aria-hidden="true"> · </span><code>autonomousEnergyReduction</code><span aria-hidden="true"> · </span><code>methodologicalScopeAssessment</code><span aria-hidden="true"> · </span><code>homogeneousForceConsequences</code><span aria-hidden="true"> · </span><code>keplerLambertVerification</code><span aria-hidden="true"> · </span><code>oneCharacteristicSystemReduction</code><span aria-hidden="true"> · </span><code>completeIntegralConverse</code><span aria-hidden="true"> · </span><code>generalPfaffReduction</code><span aria-hidden="true"> · </span><code>completeAssessment</code></p>
+          </div>
+        </div>
+      </details>
+          <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="principalEquation">
+        <h3 data-route-field="identifier"><code>principalEquation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>endpointPrincipalVariation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePrincipalSetup</code>, <code>calculatePrincipalVariation</code>, <code>derivePrincipalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>principalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeIntegralRecovery">
+        <h3 data-route-field="identifier"><code>completeIntegralRecovery</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completeIntegralDynamics</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>principalEquation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCompleteIntegralLocalData</code>, <code>deriveCompleteIntegralSetup</code>, <code>calculateCompleteIntegralRecovery</code>, <code>deriveCompleteIntegralResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeIntegralResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="constraintAndTimeExtension">
+        <h3 data-route-field="identifier"><code>constraintAndTimeExtension</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>constrainedTimeDependentExtension</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>completeIntegralRecovery</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateExtensionLocalData</code>, <code>deriveExtensionSetup</code>, <code>calculateExtension</code>, <code>deriveExtensionResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>extensionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="autonomousReduction">
+        <h3 data-route-field="identifier"><code>autonomousReduction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>autonomousEnergyReduction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateAutonomousSetup</code>, <code>calculateAutonomousReduction</code>, <code>deriveAutonomousResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>autonomousResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="hamiltonScopeAssessment">
+        <h3 data-route-field="identifier"><code>hamiltonScopeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>methodologicalScopeAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>autonomousReduction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateHamiltonScopeLocalData</code>, <code>deriveHamiltonScopeSetup</code>, <code>calculateHamiltonScope</code>, <code>deriveHamiltonScopeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>hamiltonScopeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="homogeneousStability">
+        <h3 data-route-field="identifier"><code>homogeneousStability</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>homogeneousForceConsequences</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>autonomousReduction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateHomogeneousLocalData</code>, <code>deriveHomogeneousSetup</code>, <code>calculateHomogeneousConsequences</code>, <code>deriveHomogeneousResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>homogeneousResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="keplerExample">
+        <h3 data-route-field="identifier"><code>keplerExample</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>keplerLambertVerification</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>autonomousReduction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateKeplerLocalData</code>, <code>deriveKeplerSetup</code>, <code>calculateKeplerFunction</code>, <code>deriveKeplerResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>keplerResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="generalPdeReduction">
+        <h3 data-route-field="identifier"><code>generalPdeReduction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>oneCharacteristicSystemReduction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateGeneralPdeSetup</code>, <code>calculateGeneralCharacteristics</code>, <code>deriveGeneralPdeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>generalPdeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="characteristicConverse">
+        <h3 data-route-field="identifier"><code>characteristicConverse</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completeIntegralConverse</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>generalPdeReduction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateConverseLocalData</code>, <code>deriveConverseSetup</code>, <code>calculateConverse</code>, <code>deriveConverseResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>converseResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="pfaffComparison">
+        <h3 data-route-field="identifier"><code>pfaffComparison</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>generalPfaffReduction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>generalPdeReduction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePfaffLocalData</code>, <code>derivePfaffSetup</code>, <code>calculatePfaffComparison</code>, <code>derivePfaffResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>pfaffResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completePaper">
+        <h3 data-route-field="identifier"><code>completePaper</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completeAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>principalEquation</code>, <code>completeIntegralRecovery</code>, <code>constraintAndTimeExtension</code>, <code>autonomousReduction</code>, <code>hamiltonScopeAssessment</code>, <code>homogeneousStability</code>, <code>keplerExample</code>, <code>generalPdeReduction</code>, <code>characteristicConverse</code>, <code>pfaffComparison</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompletePaper</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completePaperResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into mathematical-physics prose while preserving eleven routes, thirty-eight claims, p. 104's Hamilton-Jacobi formula, pp. 107–109's derivative-recovery formulas, premise-free source contracts, exact premise reconstruction, three independent roots, every deferred calculation, the imported Lambert dependency, separate endpoint-principal and arbitrary-complete-integral roles, complete-integral mechanics, autonomous and application scope, the one-system PDE theorem and converse, the Pfaffian boundary, nine countermodels, and shared theory–world grounding.<div class="footer-files"><a href="../../PhysicsLogic/Papers/JacobiPDEReduction1837.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/JacobiPDEReduction1837/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/JacobiPDEReduction1837/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-principal","label":"Object: principal function","terms":["principal function","principal action","endpoint variation"]},
+      {"target":"concept-complete","label":"Object: complete integral","terms":["complete integral","complete-integral recovery","complete family of finite mechanical integrals"]},
+      {"target":"concept-extension","label":"Route: constrained time dependence","terms":["constraint and time-dependence extension","time-dependent reconstruction","explicitly time-dependent force"]},
+      {"target":"concept-autonomous","label":"Route: autonomous reduction","terms":["autonomous reduction","conserved-energy reduction","reduced characteristic"]},
+      {"target":"concept-hamilton","label":"Assessment: Hamilton scope","terms":["Hamilton scope assessment","second endpoint equation","doubled endpoint variables"]},
+      {"target":"concept-stability","label":"Result: stability tests","terms":["homogeneous stability tests","necessary stability conditions","Newtonian stability"]},
+      {"target":"concept-kepler","label":"Application: Kepler","terms":["Kepler example","Lambert time","Kepler characteristic"]},
+      {"target":"concept-characteristic","label":"Object: characteristic system","terms":["characteristic system","characteristic ODE system","characteristic invariants"]},
+      {"target":"concept-pde","label":"Theorem: one-system reduction","terms":["one-system PDE reduction","general characteristic reduction","one fully integrated characteristic system"]},
+      {"target":"concept-converse","label":"Theorem: converse","terms":["characteristic converse","complete characteristic integrals"]},
+      {"target":"concept-pfaff","label":"Boundary: Pfaff problem","terms":["Pfaff comparison","general Pfaff problem","reduction sequence"]},
+      {"target":"concept-shared","label":"Semantics: shared dynamics","terms":["shared complete-integral dynamics","shared dynamics adapter","theory–world grounding"]},
+      {"target":"eq-principal","label":"Equation 1: principal variation","terms":["time-dependent first-order principal equation","momentum/energy variation data"]},
+      {"target":"eq-complete-integral","label":"Equation 2: dynamics recovery","terms":["configuration derivative reads momentum","parameter derivatives select the motion"]},
+      {"target":"eq-extension","label":"Equation 3: broader scope","terms":["principal reconstruction survives","autonomous energy reduction is unavailable"]},
+      {"target":"eq-autonomous","label":"Equation 4: energy reduction","terms":["elapsed time from energy differentiation","autonomous motion integrals"]},
+      {"target":"eq-hamilton","label":"Equation 5: sufficiency boundary","terms":["sufficiency is not necessity","not required"]},
+      {"target":"eq-homogeneous","label":"Equation 6: stability boundary","terms":["action–time relation","sufficiency denied"]},
+      {"target":"eq-kepler","label":"Equation 7: Kepler outputs","terms":["parabolic and hyperbolic limits","endpoint velocities"]},
+      {"target":"eq-characteristic","label":"Equation 8: PDE reduction","terms":["one further quadrature","no additional characteristic systems"]},
+      {"target":"eq-converse","label":"Equation 9: converse recovery","terms":["parameter elimination","recovery of the characteristic system"]},
+      {"target":"eq-pfaff","label":"Equation 10: Pfaff sequence","terms":["complete Pfaff relations","required sequence of reductions"]},
+      {"target":"eq-complete-paper","label":"Equation 11: paper synthesis","terms":["complete ordered paper result","ten established outputs"]},
+      {"target":"eq-shared","label":"Equation 12: grounded dynamics","terms":["established momentum readout","every shared claim"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

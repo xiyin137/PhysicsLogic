@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Runge and Gross's 1984 time-dependent density-functional theory paper.">
+  <title>Density-Functional Theory for Time-Dependent Systems — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 148</span></div>
+      <p class="kicker">Formal reconstruction · Time-analytic potentials, time-only gauge freedom, Taylor-current separation, continuity, boundary reductio, density hydrodynamics, stationary action, exact effective orbitals, ground-state extension, and representability scope</p>
+      <h1>Density-Functional Theory for Time-Dependent Systems</h1>
+      <p class="subtitle">From gauge-qualified density–potential determination to three exact density-evolution schemes—while preserving fixed initial data, v-representability, stationarity without minimization, deferred stationary-limit analysis, and the open problem of practical functionals</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> E. Runge and E. K. U. Gross</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.RungeGross1984</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">For a fixed initial state, fixed interaction, initial time, and exact regime, admissible external potentials are time analytic, sufficiently spatially differentiable, and paired with a decaying initial density. Potentials differing only by a time-dependent scalar are gauge equivalent and give the same density. For any non-gauge-equivalent pair, a minimal Taylor-order calculation distinguishes current derivatives; continuity transfers the difference to density derivatives, and boundary falloff makes the density histories distinct. Hence the density history determines the potential only up to the time-only gauge. It also determines the wave function up to phase and makes phase-independent observable expectations density functionals. Three dependent exact schemes follow: a hydrodynamic initial-value problem, a stationary density action with no minimum principle, and an effective noninteracting orbital construction reproducing the exact density. A separate calculation declares the three schemes equivalent only at the exact level. An independent nondegenerate-ground-state extension recovers the stationary limit. All functionals remain restricted to v-representable densities for one fixed initial state and interaction; that domain is uncharacterized, and no practical approximation to the exact functionals is supplied.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">8 routes · 30 semantic claims · 30 sourced steps · 2 independent roots · theorem 1 with 6 explicit inputs and 1 retained equation-(6) formula · theorem 2 hydrodynamics · theorem 3 stationary action with explicit non-minimum · theorem 4 exact effective orbitals · 1 exact-scheme comparison · 1 deferred ground-state extension · 1 scope route with 2 open obligations · 1 complete synthesis · 21 formal countermodels · 5 dependency audits · 3 inherited-status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The first Runge–Gross theorem is encoded as a chain, not as a bare uniqueness assertion. The domain fixes the initial state and interaction and restricts potentials by time analyticity and spatial differentiability. A gauge calculation identifies time-only potential shifts with phase-related wave functions and equal densities. For a non-gauge-equivalent pair, the Taylor expansion supplies a minimal order at which current derivatives differ. The continuity equation transfers this to the printed equation (6): the <em>(k + 2)</em>nd density-difference derivative equals minus the divergence of the initial density times the gradient of the <em>k</em>th potential-difference jet. An integration-by-parts boundary reductio uses initial-density falloff to make that right-hand side nonzero somewhere and rule out identical densities. Contraposition yields determination of the potential up to the gauge. Combining determination with gauge soundness makes the density a complete invariant of the admissible potential class; a final supplied calculation yields wave-function determination up to phase and density-functional observables.</p>
+        <p>Theorems two through four are separate dependent routes. A selected v-representable density and current obey continuity, a density-functional current equation, fixed initial conditions, and a determining hydrodynamic initial-value problem. A gauge-fixed representative potential makes the action a density functional with universal and external pieces; the exact density is stationary, but no minimum principle is available. Adding a noninteracting reference action defines an exchange-correlation action and effective potential; exact orbitals solve the effective equation and reconstruct the density. A further calculation says that hydrodynamic, action, and orbital schemes are equivalent at the exact level.</p>
+        <p>The remaining routes preserve scope. An independent, explicitly deferred calculation extends initial states over nondegenerate ground states, retains the later three theorems, and recovers the stationary ground-state limit. The scope route says the exact functionals exist only on v-representable densities, whose time-dependent domain is not characterized; they share a fixed initial state and depend on the chosen interaction. Exact equivalence and a stationary limit coexist with the absence of practical approximations. The final theorem conjoins the four theorem results and this qualified scope without relaxing any restriction.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every premise, value-level formula, schematic equation, dependency, and qualifier below comes only from <code>RungeGross1984.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The printed equation-(6) density-separation formula is retained explicitly; its spatial gradient, divergence, scalar-vector multiplication, and time jets remain imported mathematical operations. Taylor, commutator, boundary, functional-variation, hydrodynamic, effective-orbital, comparison, and ground-state calculations remain named hypotheses. Route certificates establish predecessor availability only; every nontrivial result reopens its checked <code>ClaimsHold</code> map before applying the matching paper-local theorem. The files do not store analytic formulas for the unknown density functionals or effective potential, so this edition does not import them.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#theorem-one">2 · Density determines potential</a>
+      <a href="#hydrodynamics">3 · Hydrodynamics</a>
+      <a href="#action">4 · Stationary action</a>
+      <a href="#orbitals">5 · Effective orbitals</a>
+      <a href="#comparison">6 · Exact equivalence</a>
+      <a href="#extension">7 · Ground-state extension</a>
+      <a href="#scope">8 · Scope and synthesis</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Four exact theorems sit inside a larger eight-route argument</h2></div>
+        <p class="lead dropcap">The gauge-qualified determination route is the first independent root. Hydrodynamics and the density action depend on it; the effective-orbital route depends on the action. The exact-comparison route consumes all three schemes. The nondegenerate-ground-state extension is the second independent root. Scope combines exact comparison and ground-state extension with representability, initial-state, interaction, and practical limitations. The final route consumes all seven predecessors but outputs only the four theorem results together with qualified scope.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>Theorem 1 · Gauge-qualified density determination</strong><span>fixed initial problem · gauge soundness · Taylor current separation · continuity · boundary reductio · wave function and observable consequences</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ two exact formulations</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node entropy"><strong>Theorem 2 · Density hydrodynamics</strong><span>continuity · current derivative functional · initial data · determining initial-value problem</span></div></div>
+            <div class="route-branch"><div class="route-node mode"><strong>Theorem 3 · Stationary density action</strong><span>universal + external decomposition · exact stationary density · explicitly no minimum</span></div><div class="route-arrow" aria-hidden="true">↓</div><div class="route-node extension"><strong>Theorem 4 · Effective orbitals</strong><span>noninteracting reference · exchange-correlation action · effective potential · exact density reconstruction</span></div></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ all three schemes</div>
+          <div class="route-node conclusion"><strong>Exact-scheme equivalence</strong><span>hydrodynamic = action = orbital only at the exact level</span></div>
+          <div class="route-independent"><div class="route-node warning"><strong>Independent ground-state extension</strong><span>nondegenerate initial ground states · extended invertibility · theorems 2–4 retained · stationary limit · deferred calculation</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ scope and synthesis</div>
+          <div class="route-node warning"><strong>Qualified scope</strong><span>v-representable only · domain unknown · fixed initial state · interaction dependent · no practical approximation</span></div>
+          <figcaption id="route-caption">Figure 1. Eight source-mapped routes. Exact comparison and stationary-limit extension are inputs to scope, not extra components of the final five-part conjunction.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Potential pair to distinct density histories</td><td><span class="status paper-derivation">supplied Taylor, continuity, and boundary calculations</span></td><td>Only time-analytic admissible potentials at fixed initial state and interaction are covered.</td></tr>
+          <tr><td>Same density to same potential class</td><td><span class="status deduction">reductio + gauge qualification</span></td><td>Potentials are determined up to a time-only function, not identified literally.</td></tr>
+          <tr><td>Density to wave function and observables</td><td><span class="status paper-derivation">supplied consequence calculation</span></td><td>The wave function is fixed only up to phase.</td></tr>
+          <tr><td>Density to hydrodynamic, action, and orbital schemes</td><td><span class="status paper-derivation">three exact calculations</span></td><td>v-representability and fixed initial data remain explicit.</td></tr>
+          <tr><td>Density action to variational statement</td><td><span class="status open">stationary, not minimizing</span></td><td>No action minimum principle is available.</td></tr>
+          <tr><td>Three formulations to equivalence</td><td><span class="status paper-derivation">exact comparison calculation</span></td><td>Practical approximations are not thereby supplied.</td></tr>
+          <tr><td>Ground-state domain to stationary limit</td><td><span class="status deferred">deferred calculation</span></td><td>Initial states are restricted to nondegenerate ground states.</td></tr>
+          <tr><td>Formal exact functionals to applications</td><td><span class="status open">open domain and approximation obligations</span></td><td>The v-representable domain and usable approximations remain unresolved.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="theorem-one">
+        <div class="section-head"><span class="section-number">02</span><h2>The density history determines the potential only within a fixed analytic problem and only up to gauge</h2></div>
+        <p class="lead">The selected evolution condition fixes the initial state, particle interaction, initial time, and exact regime. An admissible potential is allowed only when it belongs to that initial-value problem, is time analytic at the initial time, and has the required spatial derivatives. The initial density generated by the selected potential must fall off at the boundary.</p>
+
+        <div class="equation" id="eq-domain">
+          fixed Ψ<sub>0</sub>, fixed interaction W, fixed t<sub>0</sub>
+          + time-analytic admissible v(r,t)
+          + required spatial derivatives
+          + boundary falloff of n(r,t<sub>0</sub>)
+          → theorem-1 domain.
+          <span class="condition"><code>PotentialDomainSetup</code>; journal p. 998</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <h3>Gauge soundness</h3>
+        <p>The gauge calculation supplies the equivalence laws and says that equivalent potentials have the same density reduction. The source map identifies the equivalence as addition of a purely time-dependent scalar, with phase-related wave functions.</p>
+
+        <div class="equation" id="eq-gauge">
+          v′(r,t) = v(r,t) + c(t)
+          → wave functions differ only by phase
+          → n[v′] = n[v].
+          <span class="condition">reader notation for <code>GaugeEquivalenceCalculation</code>; the function c(t) is the encoded time-only gauge</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <h3>Separation of non-equivalent potentials</h3>
+        <p>For any two admissible potentials outside one gauge class, the Taylor-current calculation supplies a minimal Taylor order at which their current derivatives differ. The continuity calculation says both density–current pairs obey continuity and transfers that current difference to a density-derivative difference. The boundary reductio then uses falloff and the minimal-order fact to validate the boundary argument and conclude that the two density histories differ.</p>
+
+        <div class="equation conclusion" id="eq-separation">
+          v ≁<sub>gauge</sub> v′
+          → minimal Taylor order with ∂<sub>t</sub><sup>k</sup>j[v] ≠ ∂<sub>t</sub><sup>k</sup>j[v′]
+          <br>
+          → continuity gives a distinguished density derivative
+          → boundary reductio
+          → n[v] ≠ n[v′].
+          <span class="condition"><code>non_gauge_equivalent_potentials_generate_distinct_densities</code>; the derivative order is kept abstract exactly as in Lean</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="equation" id="eq-printed-six">
+          ∂<sub>t</sub><sup>k+2</sup>[n(r,t) − n′(r,t)]|<sub>t=t<sub>0</sub></sub>
+          = −div { n(r,t<sub>0</sub>) · grad [∂<sub>t</sub><sup>k</sup>(v(r,t) − v′(r,t))|<sub>t=t<sub>0</sub></sub>] },
+          <br>
+          and the right-hand side is nonzero somewhere.
+          <span class="condition"><code>PrintedEquationSixDensitySeparationFormulaAt</code> · <code>taylor_continuity_boundary_route_retains_printed_equation_six</code>; journal pp. 998–999</span>
+          <span class="eqno">(3a)</span>
+        </div>
+
+        <div class="equation" id="eq-boundary-surface">
+          int(u div(n grad u)) = -int(n |grad u|<sup>2</sup>) + surface,
+          <br>
+          occupied n = 2, grad u = 3, bulk = 18, surface = 0, integral = -18.
+          <span class="condition"><code>BoundaryIntegrationReadout.RetainsPrintedBoundaryReductio</code> &middot; <code>taylor_continuity_boundary_route_retains_occupied_support_and_surface_flux</code></span>
+          <span class="eqno">(3b)</span>
+        </div>
+
+        <p>The current derivative has order <code>k+1</code>, while continuity gives the density derivative at <code>k+2</code>. A boundary flux of eighteen cancels the positive bulk; a nonconstant gradient on zero density support likewise gives no contradiction. A potential with all initial Taylor coefficients zero but later difference one is excluded only by the original analyticity hypothesis.</p>
+
+        <p>The spatial calculus is not smuggled in as prose. <code>equationSixRightHandSideValueAt</code> is built from the encoded initial density, the <em>k</em>th time derivative of the potential difference, spatial gradient, scalar-vector multiplication, and divergence. <code>BoundaryReductioCalculation</code> retains the value-level equality and nonvanishing witness, while <code>established_gauge_qualified_determination_retains_printed_equation_six</code> proves that theorem 1 keeps this intermediate formula rather than discarding it after obtaining the final classification.</p>
+
+        <p>Contraposition turns this separation statement into determination: if two admissible potentials generate the same density history, they are gauge equivalent.</p>
+
+        <div class="equation conclusion" id="eq-determination">
+          n[v] = n[v′] → v ∼<sub>gauge</sub> v′.
+          <span class="condition"><code>density_history_determines_potential_up_to_time_gauge</code></span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>Determination plus gauge soundness makes the density a complete invariant of admissible potential classes. A further supplied calculation then gives two consequences for the selected potential: its density determines its wave function up to phase, and the selected observable expectation is a density functional.</p>
+
+        <div class="equation conclusion" id="eq-theorem-one">
+          gauge-qualified density determination
+          → Ψ[v] determined by n[v] up to phase
+          + ⟨A⟩<sub>v</sub> represented as a functional of n[v].
+          <span class="condition"><code>theorem_one_establishes_gauge_qualified_density_determination</code> · <code>EstablishedGaugeQualifiedDensityDetermination</code></span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>The same six raw theorem-one inputs also realize a direct structural explanation, and the typed Taylor–current–continuity–boundary derivation realizes its source-sensitive refinement. The source-sensitive theorem exposes the derivation, forgets to the ordinary explanation, and entails the direct classification, wave-function, and observable outputs without treating an already established theorem-one endpoint as provenance.</p>
+
+        <p><code>gauge_qualified_uniqueness_does_not_identify_potentials</code> blocks the common overstatement: two distinct representatives may have the same density precisely because they are gauge equivalent. <code>completed_theorem_one_and_ordinary_explanation_without_source_derivation_have_no_source_explanation</code> separately blocks completed outputs plus an ordinary explanation from manufacturing paper-local derivational provenance.</p>
+      </section>
+
+      <section id="hydrodynamics">
+        <div class="section-head"><span class="section-number">03</span><h2>Theorem 2 closes an exact density–current initial-value problem</h2></div>
+        <p class="lead">The hydrodynamic route consumes theorem 1. It identifies the selected density and current with those generated by the selected potential and assumes that the density is v-representable for the fixed initial state and interaction.</p>
+
+        <p>The supplied calculation returns continuity, a current derivative given by a vector functional of the density, the density–current initial conditions, and determination by the resulting hydrodynamic initial-value problem.</p>
+
+        <div class="equation conclusion" id="eq-hydrodynamics">
+          theorem 1 + selected v-representable n and j
+          + continuity
+          + ∂<sub>t</sub>j represented by P[n]
+          + fixed initial data
+          → exact hydrodynamic initial-value problem determines n and j.
+          <span class="condition"><code>HydrodynamicCalculation</code> · <code>theorem_two_establishes_density_functional_hydrodynamics</code>; journal p. 999</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>The checked source-valued witness separately fixes initial density <code>n=2</code> and initial current <code>j=3</code>, with <code>dt n=-5</code>, <code>div j=5</code>, and <code>dt j=P[n]=7</code>. Fixing the initial density alone does not determine the initial current.</p>
+      </section>
+
+      <section id="action">
+        <div class="section-head"><span class="section-number">04</span><h2>Theorem 3 gives stationarity, not a minimum principle</h2></div>
+        <p class="lead">The action route also consumes theorem 1. It selects the generated v-representable density and chooses a representative potential with no removable time-only part. The calculation represents the action as a density functional, decomposes it into a universal interaction-dependent part and an external-potential part, and makes the exact density stationary.</p>
+
+        <div class="equation conclusion" id="eq-action">
+          A[n;v] = B[n;W] - int(nv),
+          <br>
+          δA at the exact density = 0,
+          &nbsp; but no minimum principle is available.
+          <span class="condition"><code>stationary_action_retains_printed_universal_minus_external_formula</code> and the explicit <code>noActionMinimum</code> premise</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>The physical witness has <code>A[n]=B[n]-int(nv)=10-6=4</code>, vanishing first variation, and second variation <code>-2</code>, so stationarity does not imply a minimum. Changing the selected particle interaction changes the universal action from <code>10</code> to <code>14</code>.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Stationary density action</span><span class="status paper-derivation">calculation + explicit non-minimum</span></div><p>The established result retains the setup, calculation, action representation, decomposition, universal part, stationarity, and negated minimum principle.</p><span class="source-anchor"><code>theorem_three_establishes_stationary_density_action</code> · <code>EstablishedStationaryDensityAction</code></span></div>
+
+        <p><code>stationary_action_does_not_supply_a_minimum_principle</code> makes the logical distinction model-theoretic rather than rhetorical.</p>
+      </section>
+
+      <section id="orbitals">
+        <div class="section-head"><span class="section-number">05</span><h2>Theorem 4 constructs exact effective orbitals from the stationary action</h2></div>
+        <p class="lead">The orbital route depends on theorem 3 and adds a noninteracting reference action for the selected density. Its supplied calculation defines the exchange-correlation action from the universal and noninteracting actions, constructs an effective potential with interacting and exchange-correlation parts, supplies orbitals solving the effective equation, and reconstructs the exact density from them.</p>
+
+        <div class="equation conclusion" id="eq-orbitals">
+          stationary interacting action + noninteracting reference
+          → exchange-correlation action
+          → effective potential
+          → effective orbitals
+          → exact density reconstructed from those orbitals.
+          <span class="condition"><code>EffectiveOrbitalCalculation</code> · <code>theorem_four_establishes_exact_effective_orbital_construction</code>; journal pp. 999–1000</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="equation" id="eq-original-kohn-sham-values">
+          n = sum_j |phi_j|<sup>2</sup> = 2,
+          <br>
+          i dt phi_j = (-laplacian/2 + v_eff) phi_j,
+          <br>
+          v_eff = v + int(nw) + delta A_xc/delta n = 1 + 2 + 3 = 6.
+          <span class="condition"><code>effective_orbitals_retain_printed_density_orbital_and_potential_equations</code></span>
+          <span class="eqno">(8a)</span>
+        </div>
+
+        <div class="logic-note"><h3>“Exact” is not “practical”</h3><p>The construction is exact at the proposition level. No usable approximation to the exchange-correlation or other exact functionals is supplied.</p></div>
+      </section>
+
+      <section id="comparison">
+        <div class="section-head"><span class="section-number">06</span><h2>Hydrodynamic, action, and orbital schemes are equivalent at the exact level</h2></div>
+        <p class="lead">The comparison route requires all three established schemes. A separate calculation—not their mere coexistence—states that the hydrodynamic functional, density action, and selected orbital family are equivalent in the exact regime.</p>
+
+        <div class="equation conclusion" id="eq-comparison">
+          exact hydrodynamics + exact stationary action + exact orbitals
+          + exact comparison calculation
+          → hydrodynamic ≡ action ≡ orbital schemes.
+          <span class="condition"><code>exact_routes_establish_equivalence_of_the_three_schemes</code> · <code>EstablishedExactSchemeEquivalence</code></span>
+          <span class="eqno">(9)</span>
+        </div>
+      </section>
+
+      <section id="extension">
+        <div class="section-head"><span class="section-number">07</span><h2>The stationary limit comes from an independent, deferred extension</h2></div>
+        <p class="lead">The extension route begins independently by allowing the initial state to range over nondegenerate ground states of the selected interaction. Its deferred calculation says that the extended initial-state/potential map is invertible up to gauge, that theorems two through four hold on the extended domain, and that the stationary ground-state limit is recovered.</p>
+
+        <div class="equation conclusion" id="eq-extension">
+          initial states range over nondegenerate ground states
+          + deferred extension calculation
+          <br>
+          → extended map invertible up to time gauge
+          + theorems 2–4 retained
+          + stationary ground-state limit recovered.
+          <span class="condition"><code>nondegenerate_ground_state_extension_establishes_stationary_limit</code> · <code>EstablishedGroundStateInitialExtension</code></span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <p><code>stationary_limit_retains_deferred_calculation_status</code> prevents the limit from being reported as a deduction from the fixed-initial-state theorem alone.</p>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">08</span><h2>Exact existence is fenced by representability, initial data, interaction, and practical construction</h2></div>
+        <p class="lead">The scope route combines exact-scheme equivalence and the ground-state extension with five explicit qualifications. The functionals are defined only for v-representable densities; the size of that domain is unknown; all functionals share one arbitrary but fixed initial state; they depend on the selected interaction; and no practical approximation to the exact functionals is provided.</p>
+
+        <div class="equation" id="eq-scope">
+          exact schemes and stationary limit,
+          subject to
+          <br>
+          n ∈ v-representable domain only;
+          domain size unknown;
+          fixed Ψ<sub>0</sub>;
+          fixed W;
+          no practical exact-functional approximation supplied.
+          <span class="condition"><code>scope_retains_representability_initial_state_and_practical_limits</code> · <code>QualifiedScope</code></span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <p><code>formal_exact_functionals_do_not_supply_practical_approximations</code> and <code>fixed_initial_state_determination_does_not_imply_global_initial_state_scope</code> enforce the last two boundaries. The source-map audit <code>scope_retains_open_domain_and_practical_obligations</code> carries both open obligations into the scope result.</p>
+
+        <p>The final theorem assembles theorem 1, theorem 2, theorem 3, theorem 4, and qualified scope. Because scope already contains exact-scheme equivalence and the ground-state extension, those results remain present without becoming separate conjuncts.</p>
+
+        <div class="equation conclusion" id="eq-complete">
+          gauge-qualified determination
+          + density hydrodynamics
+          + stationary density action
+          + exact effective orbitals
+          + qualified scope
+          → complete scoped Runge–Gross result.
+          <span class="condition"><code>all_four_theorems_and_scope_establish_complete_result</code> · <code>CompleteScopedResult</code></span>
+          <span class="eqno">(12)</span>
+        </div>
+
+        <p><code>complete_result_retains_physical_deferred_and_open_inputs</code> audits the persistence of physical principles, the deferred stationary-limit calculation, and open domain/practical obligations.</p>
+
+        <p>The independent certificate now contains <strong>21 physically inhabited boundaries</strong>, including analyticity, the two derivative orders, signed continuity, occupied support, vanishing surface flux, independent initial current, interaction-dependent action, both complex orbital equations, the Hartree interaction integral, the exchange-correlation derivative, and limited v-representability.</p>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Terms linked throughout the article resolve to these paper-local meanings.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-domain" data-concept-definition><h3>Fixed analytic potential domain</h3><p>The fixed initial state, interaction, time, and regime together with admissibility, time analyticity, spatial derivatives, and initial-density falloff.</p><span class="source-anchor"><code>PotentialDomainSetup</code></span></article>
+          <article class="concept-entry" id="concept-gauge" data-concept-definition><h3>Time-only gauge equivalence</h3><p>Equivalence of potentials differing by a time-dependent scalar, with phase-related wave functions and identical density histories.</p><span class="source-anchor"><code>GaugeEquivalenceCalculation</code></span></article>
+          <article class="concept-entry" id="concept-separation" data-concept-definition><h3>Taylor–continuity separation</h3><p>The chain from minimal Taylor-order current difference through continuity to density-derivative difference and boundary reductio.</p><span class="source-anchor"><code>TaylorCurrentSeparationCalculation</code> · <code>ContinuityDensitySeparationCalculation</code></span></article>
+          <article class="concept-entry" id="concept-determination" data-concept-definition><h3>Gauge-qualified density determination</h3><p>The classification of admissible potentials by density histories up to time-only gauge, with wave-function and observable consequences.</p><span class="source-anchor"><code>EstablishedGaugeQualifiedDensityDetermination</code></span></article>
+          <article class="concept-entry" id="concept-hydrodynamics" data-concept-definition><h3>Density-functional hydrodynamics</h3><p>The exact continuity and current-functional initial-value problem for a selected v-representable density and current.</p><span class="source-anchor"><code>EstablishedDensityHydrodynamics</code></span></article>
+          <article class="concept-entry" id="concept-action" data-concept-definition><h3>Stationary density action</h3><p>An exact density action with universal and external pieces whose exact density is stationary but not known to minimize it.</p><span class="source-anchor"><code>EstablishedStationaryDensityAction</code></span></article>
+          <article class="concept-entry" id="concept-orbitals" data-concept-definition><h3>Exact effective-orbital construction</h3><p>A noninteracting reference, exchange-correlation action, effective potential, and orbitals reproducing the exact density.</p><span class="source-anchor"><code>EstablishedTimeDependentKohnSham</code></span></article>
+          <article class="concept-entry" id="concept-equivalence" data-concept-definition><h3>Exact-scheme equivalence</h3><p>The calculated equivalence of hydrodynamic, action, and effective-orbital schemes in the exact regime.</p><span class="source-anchor"><code>EstablishedExactSchemeEquivalence</code></span></article>
+          <article class="concept-entry" id="concept-extension" data-concept-definition><h3>Ground-state initial extension</h3><p>The deferred extension over nondegenerate ground states, preserving the later theorems and recovering the stationary limit.</p><span class="source-anchor"><code>EstablishedGroundStateInitialExtension</code></span></article>
+          <article class="concept-entry" id="concept-representability" data-concept-definition><h3>v-representability scope</h3><p>The restriction of exact functionals to densities produced by admissible potentials for the fixed initial state and interaction.</p><span class="source-anchor"><code>functionalsDefinedOnlyForVRepresentableDensitiesAt</code></span></article>
+          <article class="concept-entry" id="concept-practical" data-concept-definition><h3>Practical-functional obligation</h3><p>The explicit absence of a usable approximation despite formal exact functionals and exact scheme equivalence.</p><span class="source-anchor"><code>practicalApproximationProvidedForExactFunctionalsAt</code></span></article>
+          <article class="concept-entry" id="concept-complete" data-concept-definition><h3>Complete scoped result</h3><p>The conjunction of the paper’s four theorem results with all representability, initial-state, interaction, stationary-limit, equivalence, and practical qualifications.</p><span class="source-anchor"><code>CompleteScopedResult</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route, claim, step, and non-implication inventory</h2></div>
+        <p>The source map declares eight routes, thirty claims, and thirty sourced steps. Coverage gives every atom paper-local semantics, certifies every route from exactly its declared predecessors, and proves exhaustive realization. Every implication-valued calculation contract enters independently; the printed equation-(6) step consumes exactly the domain, Taylor, continuity, and boundary claims, and only the theorem-result step applies the resulting retained formula to the selected setup and checked predecessor outputs. Certificates establish dependency availability, but are never mined for semantic witnesses.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Gauge-qualified determination<br><code>gaugeQualifiedDetermination</code></td><td>—</td><td>Equation (6), theorem 1, and density-functional consequences</td><td><span class="status paper-derivation">six raw inputs + retained printed formula</span></td></tr>
+          <tr><td>Density hydrodynamics<br><code>densityHydrodynamics</code></td><td>Determination</td><td>Theorem 2 exact initial-value scheme</td><td><span class="status paper-derivation">v-representable setup + calculation</span></td></tr>
+          <tr><td>Stationary density action<br><code>stationaryDensityAction</code></td><td>Determination</td><td>Theorem 3 stationarity without minimum</td><td><span class="status open">calculation + negative variational boundary</span></td></tr>
+          <tr><td>Effective orbital construction<br><code>effectiveOrbitalConstruction</code></td><td>Action</td><td>Theorem 4 exact density reconstruction</td><td><span class="status paper-derivation">noninteracting reference + calculation</span></td></tr>
+          <tr><td>Exact scheme comparison<br><code>exactSchemeComparison</code></td><td>Hydrodynamics; action; orbitals</td><td>Exact three-scheme equivalence</td><td><span class="status paper-derivation">comparison calculation</span></td></tr>
+          <tr><td>Ground-state extension<br><code>groundStateExtension</code></td><td>—</td><td>Extended map and stationary limit</td><td><span class="status deferred">deferred calculation</span></td></tr>
+          <tr><td>Scope assessment<br><code>scopeAssessment</code></td><td>Exact comparison; extension</td><td>Qualified scope</td><td><span class="status open">physical restrictions + open obligations</span></td></tr>
+          <tr><td>Complete assessment<br><code>completeAssessment</code></td><td>All seven routes</td><td>Four theorems plus qualified scope</td><td><span class="status deduction">scoped synthesis</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Determination · <code>gauge_qualified_determination_route_is_semantically_realized</code></summary><div><code>statePotentialDomain</code>, <code>supplyGaugeCalculation</code>, <code>supplyTaylorCurrentCalculation</code>, <code>supplyContinuityDensityCalculation</code>, <code>supplyBoundaryReductio</code>, <code>retainPrintedEquationSixFormula</code>, <code>supplyDensityFunctionalConsequences</code>, and <code>deriveGaugeDetermination</code> certify theorem 1.</div></details>
+        <details><summary>Hydrodynamics · <code>density_hydrodynamics_route_is_semantically_realized</code></summary><div><code>deriveHydrodynamics</code> recovers theorem 1, <code>stateHydrodynamicSetup</code>, and <code>supplyHydrodynamicCalculation</code> from checked premises before applying theorem 2.</div></details>
+        <details><summary>Action · <code>stationary_density_action_route_is_semantically_realized</code></summary><div><code>deriveStationaryAction</code> recovers theorem 1, <code>stateDensityActionSetup</code>, independent <code>supplyDensityActionCalculation</code>, and <code>stateNoMinimum</code> from checked premises before preserving stationarity and non-minimization.</div></details>
+        <details><summary>Orbitals · <code>effective_orbital_route_is_semantically_realized</code></summary><div><code>deriveEffectiveOrbitals</code> recovers the action result, <code>stateEffectiveOrbitalSetup</code>, and independent <code>supplyEffectiveOrbitalCalculation</code> from checked premises before applying theorem 4.</div></details>
+        <details><summary>Exact comparison · <code>exact_scheme_comparison_route_is_semantically_realized</code></summary><div><code>deriveExactSchemeEquivalence</code> recovers hydrodynamic, action, orbital, and independent comparison inputs from checked premises before applying the exact-level equivalence theorem.</div></details>
+        <details><summary>Ground-state extension · <code>ground_state_extension_route_is_semantically_realized</code></summary><div><code>stateGroundStateExtensionSetup</code>, <code>supplyGroundStateExtensionCalculation</code>, and <code>deriveGroundStateExtension</code> certify the independent deferred route.</div></details>
+        <details><summary>Scope · <code>scope_assessment_route_is_semantically_realized</code></summary><div><code>deriveQualifiedScope</code> recovers exact comparison, ground-state extension, <code>stateRepresentableDomain</code>, <code>stateOpenDomainSize</code>, <code>stateFixedInitialScope</code>, <code>stateInteractionDependence</code>, and <code>statePracticalOpenProblem</code> from checked premises before preserving every qualification.</div></details>
+        <details><summary>Complete · <code>complete_assessment_route_is_semantically_realized</code></summary><div><code>assembleCompleteResult</code> reconstructs theorem outputs and scope from its checked premise map; it does not extract them from predecessor certificates.</div></details>
+
+        <h3>All thirty source-mapped claims</h3>
+        <table><thead><tr><th>Claim</th><th>Paper-local meaning</th><th>Role/status</th></tr></thead><tbody>
+          <tr><td><code>potentialDomainSetup</code></td><td>Fixed analytic admissible potential problem</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>gaugeEquivalenceCalculation</code></td><td>Time-only gauge gives equal density</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>taylorCurrentCalculation</code></td><td>Minimal Taylor-order current separation</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>continuityDensityCalculation</code></td><td>Continuity transfers current to density separation</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>boundaryReductioCalculation</code></td><td>Falloff excludes equal density histories</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>equationSixDensitySeparationFormula</code></td><td>Printed equation (6) with nonzero divergence right-hand side</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>densityFunctionalConsequences</code></td><td>Wave function up to phase and observable functional</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>gaugeQualifiedDetermination</code></td><td>Potential classified by density up to gauge</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>hydrodynamicSetup</code></td><td>Selected v-representable density and current</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>hydrodynamicCalculation</code></td><td>Continuity and current-functional IVP calculation</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>densityHydrodynamics</code></td><td>Established exact hydrodynamic scheme</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>densityActionSetup</code></td><td>v-representable density and gauge-fixed potential</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>densityActionCalculation</code></td><td>Density action, decomposition, and stationarity</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>noActionMinimum</code></td><td>No minimum principle available</td><td>Setup · obstruction</td></tr>
+          <tr><td><code>stationaryDensityAction</code></td><td>Exact density is stationary, not minimizing</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>effectiveOrbitalSetup</code></td><td>Stationary action plus noninteracting reference</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>effectiveOrbitalCalculation</code></td><td>XC action, potential, orbitals, density</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>timeDependentKohnSham</code></td><td>Exact effective-orbital construction</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>exactSchemeComparisonCalculation</code></td><td>Exact-level equivalence calculation</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>exactSchemeEquivalence</code></td><td>Hydrodynamic, action, orbital equivalence</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>groundStateExtensionSetup</code></td><td>Nondegenerate ground-state initial domain</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>groundStateExtensionCalculation</code></td><td>Extended map and stationary-limit calculation</td><td>Intermediate · deferred calculation</td></tr>
+          <tr><td><code>groundStateExtension</code></td><td>Later theorems retained and stationary limit recovered</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>representableDomainOnly</code></td><td>Functionals restricted to v-representable densities</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>domainSizeOpen</code></td><td>v-representable domain uncharacterized</td><td>Main conclusion · open obligation</td></tr>
+          <tr><td><code>fixedInitialStateScope</code></td><td>All functionals share one fixed initial state</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>interactionDependence</code></td><td>Functionals depend on selected interaction</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>practicalFunctionalsOpen</code></td><td>No practical approximation supplied</td><td>Main conclusion · open obligation</td></tr>
+          <tr><td><code>qualifiedScope</code></td><td>Complete representability and practical scope</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>completeResult</code></td><td>Four theorem results with qualified scope</td><td>Main conclusion · paper derivation</td></tr>
+        </tbody></table>
+
+        <h3>Six formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Named density-derivative separation</td><td>Printed equation-(6) equality and nonvanishing value</td><td><code>named_density_separation_does_not_supply_printed_equation_six</code></td></tr>
+          <tr><td>Same density and gauge equivalence</td><td>Literal identity of potentials</td><td><code>gauge_qualified_uniqueness_does_not_identify_potentials</code></td></tr>
+          <tr><td>Stationary action</td><td>Minimum principle</td><td><code>stationary_action_does_not_supply_a_minimum_principle</code></td></tr>
+          <tr><td>Exact formal functional</td><td>Usable approximation</td><td><code>formal_exact_functionals_do_not_supply_practical_approximations</code></td></tr>
+          <tr><td>Determination at one fixed initial state</td><td>Determination for every initial state</td><td><code>fixed_initial_state_determination_does_not_imply_global_initial_state_scope</code></td></tr>
+          <tr><td>Completed theorem-one outputs and ordinary explanation</td><td>Source-sensitive derivational provenance</td><td><code>completed_theorem_one_and_ordinary_explanation_without_source_derivation_have_no_source_explanation</code></td></tr>
+        </tbody></table>
+
+        <h3>Inherited-status audits</h3>
+        <p><code>stationary_limit_retains_deferred_calculation_status</code> preserves the deferred extension calculation. <code>scope_retains_open_domain_and_practical_obligations</code> preserves both open problems. <code>complete_result_retains_physical_deferred_and_open_inputs</code> confirms that physical-domain premises, deferred calculation, and open obligations all reach the final result.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source structure. <code>routes_have_exact_predecessor_graph</code>, <code>dependent_setups_are_local_to_their_routes</code>, <code>calculation_contracts_are_independent_hypotheses</code>, <code>equation_six_formula_is_retained_from_exact_taylor_continuity_boundary_inputs</code>, <code>scope_inputs_are_independent_hypotheses</code>, <code>result_steps_apply_selected_inputs_and_contracts</code>, and <code>dependent_routes_consume_certified_predecessor_outputs</code> check the corrected dependency directions. Coverage uses <code>certifyPremiseAwareStep</code> and <code>atomOfPremise</code> for every nontrivial route result; policy rejects route-certificate extraction and ignored premise maps. <code>every_source_claim_has_semantics</code> covers all thirty claims, and <code>route_semantic_realization_is_exhaustive</code> covers all eight routes. Every Taylor, continuity, boundary, functional, hydrodynamic, variational, orbital, comparison, and extension calculation remains an explicit theorem parameter.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>E. Runge and E. K. U. Gross, <em>Density-Functional Theory for Time-Dependent Systems</em>, <em>Physical Review Letters</em> 52 (1984), 997–1000.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (57)</h3>
+            <p class="identifier-run"><code>current_and_density_derivative_orders_are_distinct</code><span aria-hidden="true"> · </span><code>occupied_gradient_and_zero_surface_force_nonzero_divergence</code><span aria-hidden="true"> · </span><code>non_gauge_equivalent_potentials_generate_distinct_densities</code><span aria-hidden="true"> · </span><code>taylor_continuity_boundary_route_retains_printed_equation_six</code><span aria-hidden="true"> · </span><code>taylor_continuity_boundary_route_retains_occupied_support_and_surface_flux</code><span aria-hidden="true"> · </span><code>density_history_determines_potential_up_to_time_gauge</code><span aria-hidden="true"> · </span><code>theorem_one_establishes_gauge_qualified_density_determination</code><span aria-hidden="true"> · </span><code>established_gauge_qualified_determination_exposes_classification</code><span aria-hidden="true"> · </span><code>established_gauge_qualified_determination_retains_printed_equation_six</code><span aria-hidden="true"> · </span><code>theorem_one_inputs_realize_structural_density_determination_explanation</code><span aria-hidden="true"> · </span><code>source_derivation_and_theorem_one_inputs_realize_source_structural_density_determination_explanation</code><span aria-hidden="true"> · </span><code>time_analytic_taylor_current_continuity_boundary_route_realizes_source_structural_density_determination_explanation</code><span aria-hidden="true"> · </span><code>source_structural_density_determination_explanation_exposes_derivation</code><span aria-hidden="true"> · </span><code>source_structural_density_determination_explanation_entails_ordinary_explanation</code><span aria-hidden="true"> · </span><code>source_structural_density_determination_explanation_entails_direct_outputs</code><span aria-hidden="true"> · </span><code>theorem_two_establishes_density_functional_hydrodynamics</code><span aria-hidden="true"> · </span><code>hydrodynamic_result_retains_continuity_force_and_both_initial_conditions</code><span aria-hidden="true"> · </span><code>theorem_three_establishes_stationary_density_action</code><span aria-hidden="true"> · </span><code>stationary_action_retains_printed_universal_minus_external_formula</code><span aria-hidden="true"> · </span><code>stationary_action_keeps_external_density_potential_coupling</code><span aria-hidden="true"> · </span><code>theorem_four_establishes_exact_effective_orbital_construction</code><span aria-hidden="true"> · </span><code>effective_orbitals_retain_printed_density_orbital_and_potential_equations</code><span aria-hidden="true"> · </span><code>effective_potential_retains_separate_external_hartree_and_xc_terms</code><span aria-hidden="true"> · </span><code>exact_routes_establish_equivalence_of_the_three_schemes</code><span aria-hidden="true"> · </span><code>nondegenerate_ground_state_extension_establishes_stationary_limit</code><span aria-hidden="true"> · </span><code>scope_retains_representability_initial_state_and_practical_limits</code><span aria-hidden="true"> · </span><code>all_four_theorems_and_scope_establish_complete_result</code><span aria-hidden="true"> · </span><code>theorem_one_realizes_nonvacuous_time_gauge_density_potential_determination</code><span aria-hidden="true"> · </span><code>runge_gross_source_derivation_realizes_shared_source_density_potential_explanation</code><span aria-hidden="true"> · </span><code>shared_source_runge_gross_density_route_retains_full_original_derivation</code><span aria-hidden="true"> · </span><code>shared_runge_gross_density_route_retains_equation_six_and_open_scope</code><span aria-hidden="true"> · </span><code>original_taylor_current_and_continuity_equations_have_distinct_derivative_orders</code><span aria-hidden="true"> · </span><code>nonzero_current_difference_does_not_supply_the_printed_taylor_derivative_order</code><span aria-hidden="true"> · </span><code>printed_current_derivative_does_not_supply_the_signed_continuity_equation</code><span aria-hidden="true"> · </span><code>occupied_support_and_zero_surface_realize_the_original_boundary_reductio</code><span aria-hidden="true"> · </span><code>occupied_nonconstant_gradient_does_not_force_nonzero_divergence_without_boundary_falloff</code><span aria-hidden="true"> · </span><code>vanishing_surface_and_nonconstant_potential_do_not_supply_occupied_density_support</code><span aria-hidden="true"> · </span><code>occupied_support_and_falloff_do_not_supply_integration_by_parts</code><span aria-hidden="true"> · </span><code>identical_taylor_jets_do_not_determine_nonanalytic_future_potentials</code><span aria-hidden="true"> · </span><code>time_only_gauge_equivalence_does_not_mean_a_time_independent_constant</code><span aria-hidden="true"> · </span><code>original_hydrodynamic_equations_retain_both_initial_conditions</code><span aria-hidden="true"> · </span><code>a_fixed_initial_density_does_not_fix_the_initial_current</code><span aria-hidden="true"> · </span><code>original_density_action_retains_external_coupling_and_interaction_dependence</code><span aria-hidden="true"> · </span><code>stationarity_does_not_supply_the_universal_minus_external_density_action</code><span aria-hidden="true"> · </span><code>universal_density_action_is_not_independent_of_the_particle_interaction</code><span aria-hidden="true"> · </span><code>the_printed_stationary_density_action_allows_negative_second_variation</code><span aria-hidden="true"> · </span><code>original_effective_orbitals_realize_density_hartree_xc_and_both_orbital_equations</code><span aria-hidden="true"> · </span><code>reconstructed_density_does_not_supply_the_single_particle_orbital_equations</code><span aria-hidden="true"> · </span><code>external_and_hartree_terms_do_not_supply_the_exchange_correlation_action_derivative</code><span aria-hidden="true"> · </span><code>a_named_hartree_contribution_does_not_supply_its_density_interaction_integral</code><span aria-hidden="true"> · </span><code>selected_density_representability_does_not_characterize_all_candidate_densities</code><span aria-hidden="true"> · </span><code>named_density_separation_does_not_supply_printed_equation_six</code><span aria-hidden="true"> · </span><code>gauge_qualified_uniqueness_does_not_identify_potentials</code><span aria-hidden="true"> · </span><code>stationary_action_does_not_supply_a_minimum_principle</code><span aria-hidden="true"> · </span><code>formal_exact_functionals_do_not_supply_practical_approximations</code><span aria-hidden="true"> · </span><code>fixed_initial_state_determination_does_not_imply_global_initial_state_scope</code><span aria-hidden="true"> · </span><code>completed_theorem_one_and_ordinary_explanation_without_source_derivation_have_no_source_explanation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (10)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>gauge_qualified_determination_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>density_hydrodynamics_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>stationary_density_action_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>effective_orbital_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>exact_scheme_comparison_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>ground_state_extension_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>scope_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (13)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>dependent_setups_are_local_to_their_routes</code><span aria-hidden="true"> · </span><code>calculation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>equation_six_formula_is_retained_from_exact_taylor_continuity_boundary_inputs</code><span aria-hidden="true"> · </span><code>scope_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>stationary_limit_retains_deferred_calculation_status</code><span aria-hidden="true"> · </span><code>scope_retains_open_domain_and_practical_obligations</code><span aria-hidden="true"> · </span><code>complete_result_retains_physical_deferred_and_open_inputs</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (30)</h3>
+            <p class="identifier-run"><code>potentialDomainSetup</code><span aria-hidden="true"> · </span><code>gaugeEquivalenceCalculation</code><span aria-hidden="true"> · </span><code>taylorCurrentCalculation</code><span aria-hidden="true"> · </span><code>continuityDensityCalculation</code><span aria-hidden="true"> · </span><code>boundaryReductioCalculation</code><span aria-hidden="true"> · </span><code>equationSixDensitySeparationFormula</code><span aria-hidden="true"> · </span><code>densityFunctionalConsequences</code><span aria-hidden="true"> · </span><code>gaugeQualifiedDetermination</code><span aria-hidden="true"> · </span><code>hydrodynamicSetup</code><span aria-hidden="true"> · </span><code>hydrodynamicCalculation</code><span aria-hidden="true"> · </span><code>densityHydrodynamics</code><span aria-hidden="true"> · </span><code>densityActionSetup</code><span aria-hidden="true"> · </span><code>densityActionCalculation</code><span aria-hidden="true"> · </span><code>noActionMinimum</code><span aria-hidden="true"> · </span><code>stationaryDensityAction</code><span aria-hidden="true"> · </span><code>effectiveOrbitalSetup</code><span aria-hidden="true"> · </span><code>effectiveOrbitalCalculation</code><span aria-hidden="true"> · </span><code>timeDependentKohnSham</code><span aria-hidden="true"> · </span><code>exactSchemeComparisonCalculation</code><span aria-hidden="true"> · </span><code>exactSchemeEquivalence</code><span aria-hidden="true"> · </span><code>groundStateExtensionSetup</code><span aria-hidden="true"> · </span><code>groundStateExtensionCalculation</code><span aria-hidden="true"> · </span><code>groundStateExtension</code><span aria-hidden="true"> · </span><code>representableDomainOnly</code><span aria-hidden="true"> · </span><code>domainSizeOpen</code><span aria-hidden="true"> · </span><code>fixedInitialStateScope</code><span aria-hidden="true"> · </span><code>interactionDependence</code><span aria-hidden="true"> · </span><code>practicalFunctionalsOpen</code><span aria-hidden="true"> · </span><code>qualifiedScope</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (30)</h3>
+            <p class="identifier-run"><code>potentialSetup</code><span aria-hidden="true"> · </span><code>gaugeCalculation</code><span aria-hidden="true"> · </span><code>taylorCalculation</code><span aria-hidden="true"> · </span><code>continuityCalculation</code><span aria-hidden="true"> · </span><code>boundaryCalculation</code><span aria-hidden="true"> · </span><code>equationSixFormula</code><span aria-hidden="true"> · </span><code>functionalConsequences</code><span aria-hidden="true"> · </span><code>determinationResult</code><span aria-hidden="true"> · </span><code>hydroSetup</code><span aria-hidden="true"> · </span><code>hydroCalculation</code><span aria-hidden="true"> · </span><code>hydroResult</code><span aria-hidden="true"> · </span><code>actionSetup</code><span aria-hidden="true"> · </span><code>actionCalculation</code><span aria-hidden="true"> · </span><code>noMinimum</code><span aria-hidden="true"> · </span><code>actionResult</code><span aria-hidden="true"> · </span><code>orbitalSetup</code><span aria-hidden="true"> · </span><code>orbitalCalculation</code><span aria-hidden="true"> · </span><code>orbitalResult</code><span aria-hidden="true"> · </span><code>schemeComparisonCalculation</code><span aria-hidden="true"> · </span><code>schemeEquivalence</code><span aria-hidden="true"> · </span><code>groundStateExtensionSetup</code><span aria-hidden="true"> · </span><code>groundStateExtensionCalculation</code><span aria-hidden="true"> · </span><code>stationaryLimit</code><span aria-hidden="true"> · </span><code>representableOnly</code><span aria-hidden="true"> · </span><code>openDomain</code><span aria-hidden="true"> · </span><code>fixedInitialScope</code><span aria-hidden="true"> · </span><code>interactionScope</code><span aria-hidden="true"> · </span><code>practicalOpen</code><span aria-hidden="true"> · </span><code>scopeResult</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (30)</h3>
+            <p class="identifier-run"><code>statePotentialDomain</code><span aria-hidden="true"> · </span><code>supplyGaugeCalculation</code><span aria-hidden="true"> · </span><code>supplyTaylorCurrentCalculation</code><span aria-hidden="true"> · </span><code>supplyContinuityDensityCalculation</code><span aria-hidden="true"> · </span><code>supplyBoundaryReductio</code><span aria-hidden="true"> · </span><code>retainPrintedEquationSixFormula</code><span aria-hidden="true"> · </span><code>supplyDensityFunctionalConsequences</code><span aria-hidden="true"> · </span><code>deriveGaugeDetermination</code><span aria-hidden="true"> · </span><code>stateHydrodynamicSetup</code><span aria-hidden="true"> · </span><code>supplyHydrodynamicCalculation</code><span aria-hidden="true"> · </span><code>deriveHydrodynamics</code><span aria-hidden="true"> · </span><code>stateDensityActionSetup</code><span aria-hidden="true"> · </span><code>supplyDensityActionCalculation</code><span aria-hidden="true"> · </span><code>stateNoMinimum</code><span aria-hidden="true"> · </span><code>deriveStationaryAction</code><span aria-hidden="true"> · </span><code>stateEffectiveOrbitalSetup</code><span aria-hidden="true"> · </span><code>supplyEffectiveOrbitalCalculation</code><span aria-hidden="true"> · </span><code>deriveEffectiveOrbitals</code><span aria-hidden="true"> · </span><code>supplyExactSchemeComparisonCalculation</code><span aria-hidden="true"> · </span><code>deriveExactSchemeEquivalence</code><span aria-hidden="true"> · </span><code>stateGroundStateExtensionSetup</code><span aria-hidden="true"> · </span><code>supplyGroundStateExtensionCalculation</code><span aria-hidden="true"> · </span><code>deriveGroundStateExtension</code><span aria-hidden="true"> · </span><code>stateRepresentableDomain</code><span aria-hidden="true"> · </span><code>stateOpenDomainSize</code><span aria-hidden="true"> · </span><code>stateFixedInitialScope</code><span aria-hidden="true"> · </span><code>stateInteractionDependence</code><span aria-hidden="true"> · </span><code>statePracticalOpenProblem</code><span aria-hidden="true"> · </span><code>deriveQualifiedScope</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (8)</h3>
+            <p class="identifier-run"><code>gaugeQualifiedDetermination</code><span aria-hidden="true"> · </span><code>densityHydrodynamics</code><span aria-hidden="true"> · </span><code>stationaryDensityAction</code><span aria-hidden="true"> · </span><code>effectiveOrbitalConstruction</code><span aria-hidden="true"> · </span><code>exactSchemeComparison</code><span aria-hidden="true"> · </span><code>groundStateExtension</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>completeAssessment</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (8)</h3>
+            <p class="identifier-run"><code>timeAnalyticDensityPotentialUniqueness</code><span aria-hidden="true"> · </span><code>densityFunctionalHydrodynamicEquations</code><span aria-hidden="true"> · </span><code>stationaryDensityActionPrinciple</code><span aria-hidden="true"> · </span><code>exactTimeDependentKohnShamConstruction</code><span aria-hidden="true"> · </span><code>exactSchemeEquivalenceAssessment</code><span aria-hidden="true"> · </span><code>nondegenerateGroundStateExtension</code><span aria-hidden="true"> · </span><code>representabilityAndPracticalScope</code><span aria-hidden="true"> · </span><code>scopedSynthesis</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="gaugeQualifiedDetermination">
+        <h3 data-route-field="identifier"><code>gaugeQualifiedDetermination</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>timeAnalyticDensityPotentialUniqueness</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePotentialDomain</code>, <code>supplyGaugeCalculation</code>, <code>supplyTaylorCurrentCalculation</code>, <code>supplyContinuityDensityCalculation</code>, <code>supplyBoundaryReductio</code>, <code>retainPrintedEquationSixFormula</code>, <code>supplyDensityFunctionalConsequences</code>, <code>deriveGaugeDetermination</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>equationSixFormula</code>, <code>determinationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="densityHydrodynamics">
+        <h3 data-route-field="identifier"><code>densityHydrodynamics</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>densityFunctionalHydrodynamicEquations</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>gaugeQualifiedDetermination</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateHydrodynamicSetup</code>, <code>supplyHydrodynamicCalculation</code>, <code>deriveHydrodynamics</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>hydroResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="stationaryDensityAction">
+        <h3 data-route-field="identifier"><code>stationaryDensityAction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>stationaryDensityActionPrinciple</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>gaugeQualifiedDetermination</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDensityActionSetup</code>, <code>supplyDensityActionCalculation</code>, <code>stateNoMinimum</code>, <code>deriveStationaryAction</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>actionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="effectiveOrbitalConstruction">
+        <h3 data-route-field="identifier"><code>effectiveOrbitalConstruction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactTimeDependentKohnShamConstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>stationaryDensityAction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateEffectiveOrbitalSetup</code>, <code>supplyEffectiveOrbitalCalculation</code>, <code>deriveEffectiveOrbitals</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>orbitalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="exactSchemeComparison">
+        <h3 data-route-field="identifier"><code>exactSchemeComparison</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactSchemeEquivalenceAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>densityHydrodynamics</code>, <code>stationaryDensityAction</code>, <code>effectiveOrbitalConstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyExactSchemeComparisonCalculation</code>, <code>deriveExactSchemeEquivalence</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>schemeEquivalence</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="groundStateExtension">
+        <h3 data-route-field="identifier"><code>groundStateExtension</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>nondegenerateGroundStateExtension</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateGroundStateExtensionSetup</code>, <code>supplyGroundStateExtensionCalculation</code>, <code>deriveGroundStateExtension</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>stationaryLimit</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scopeAssessment">
+        <h3 data-route-field="identifier"><code>scopeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>representabilityAndPracticalScope</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>exactSchemeComparison</code>, <code>groundStateExtension</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRepresentableDomain</code>, <code>stateOpenDomainSize</code>, <code>stateFixedInitialScope</code>, <code>stateInteractionDependence</code>, <code>statePracticalOpenProblem</code>, <code>deriveQualifiedScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeAssessment">
+        <h3 data-route-field="identifier"><code>completeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>scopedSynthesis</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>gaugeQualifiedDetermination</code>, <code>densityHydrodynamics</code>, <code>stationaryDensityAction</code>, <code>effectiveOrbitalConstruction</code>, <code>exactSchemeComparison</code>, <code>groundStateExtension</code>, <code>scopeAssessment</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving eight routes, thirty claims and sourced steps, the fixed analytic domain, time-only gauge, the value-level printed equation-(6) relation, complete Taylor–continuity–boundary reductio, wave-function and observable consequences, three exact schemes, stationarity without minimization, exact effective orbitals, exact-only scheme equivalence, deferred ground-state extension, v-representability and fixed-initial-state scope, interaction dependence, two open obligations, six countermodels, five dependency audits, and three status audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/RungeGross1984.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/RungeGross1984/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/RungeGross1984/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-domain","label":"Domain: fixed analytic problem","terms":["fixed analytic potential domain","fixed initial problem","theorem-1 domain","time-analytic admissible potentials","fixed initial state and interaction"]},
+      {"target":"concept-gauge","label":"Equivalence: time-only gauge","terms":["time-only gauge equivalence","time-only gauge","time-dependent scalar","gauge equivalent","gauge qualification"]},
+      {"target":"concept-separation","label":"Proof: Taylor and continuity","terms":["Taylor–continuity separation","Taylor-current calculation","minimal Taylor order","continuity calculation","boundary reductio"]},
+      {"target":"concept-determination","label":"Theorem 1: density determination","terms":["gauge-qualified density determination","density history determines the potential","density determination","potential classes"]},
+      {"target":"concept-hydrodynamics","label":"Theorem 2: hydrodynamics","terms":["density-functional hydrodynamics","hydrodynamic initial-value problem","hydrodynamic scheme","current derivative functional"]},
+      {"target":"concept-action","label":"Theorem 3: stationary action","terms":["stationary density action","density action","stationary, not minimizing","no minimum principle"]},
+      {"target":"concept-orbitals","label":"Theorem 4: effective orbitals","terms":["exact effective-orbital construction","effective orbitals","noninteracting reference","exchange-correlation action","effective potential"]},
+      {"target":"concept-equivalence","label":"Comparison: exact schemes","terms":["exact-scheme equivalence","exact scheme equivalence","three exact schemes","exact level"]},
+      {"target":"concept-extension","label":"Extension: ground-state initial data","terms":["ground-state initial extension","ground-state extension","nondegenerate ground states","stationary ground-state limit","stationary limit"]},
+      {"target":"concept-representability","label":"Scope: v-representability","terms":["v-representability scope","v-representable densities","v-representable domain","representability"]},
+      {"target":"concept-practical","label":"Open: practical functionals","terms":["practical-functional obligation","practical approximations","usable approximation","practical construction"]},
+      {"target":"concept-complete","label":"Conclusion: complete scoped result","terms":["complete scoped result","complete scoped Runge–Gross result","qualified scope"]},
+      {"target":"eq-domain","label":"Equation 1: theorem domain","terms":["fixed Ψ0","fixed interaction W","spatial derivatives","initial-density falloff"]},
+      {"target":"eq-gauge","label":"Equation 2: gauge soundness","terms":["phase-related wave functions","same density reduction"]},
+      {"target":"eq-separation","label":"Equation 3: density separation","terms":["non-gauge-equivalent pair","current derivatives differ","density histories differ"]},
+      {"target":"eq-determination","label":"Equation 4: determination","terms":["same density history"]},
+      {"target":"eq-theorem-one","label":"Equation 5: consequences","terms":["wave function up to phase","observable expectation","density functional"]},
+      {"target":"eq-hydrodynamics","label":"Equation 6: hydrodynamic IVP","terms":["selected density and current","fixed initial data"]},
+      {"target":"eq-action","label":"Equation 7: stationarity","terms":["universal interaction-dependent part","external-potential part","exact density is stationary"]},
+      {"target":"eq-orbitals","label":"Equation 8: effective orbitals","terms":["orbitals solve the effective equation","density reconstructed"]},
+      {"target":"eq-comparison","label":"Equation 9: exact equivalence","terms":["hydrodynamic = action = orbital"]},
+      {"target":"eq-extension","label":"Equation 10: stationary extension","terms":["extended map invertible","theorems 2–4 retained"]},
+      {"target":"eq-scope","label":"Equation 11: qualified scope","terms":["domain size unknown","fixed initial state","interaction dependent"]},
+      {"target":"eq-complete","label":"Equation 12: synthesis","terms":["four theorem results"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

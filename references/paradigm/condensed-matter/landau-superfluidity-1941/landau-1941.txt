@@ -1,0 +1,202 @@
+A UGUST           15, 1941                            PEI YSI CAL     REV I EW                           VOLU Ail E 60
+
+                                      Theory of the Suyerfluidity             of Helium    II
+                                                             L. LANDAU
+                              Instztute of Physical Problems, Academy of Sciences USSR, 3Eoscom, USSR
+                                                       (Received June 23, 1941)
+
+  'T is well known that liquid helium at tempera-                   (here i, k =x, y, s; (rot v);& —(Bv&/Bx~) —(Bv~/Bxi
+"
+- - tures below the ) -point possesses a number of
+                                                                                                                      )„.
+                                                                    and the indexes 1 and 2 refer to the points Rl
+peculiar properties, the most important of which                    and R2 in space). By applying the relations (2)
+is superfluidity  discovered by P. L. Kapitza.                      to the macroscopic motion of the liquid, we find,
+As to the theoretical interpretation       of these                 as it should be, the usual hydrodynamic equa-
+phenomena, Tisza's' well-known attempt to con-                      tions written in an operational form (in a macro-
+sider helium I I as a degenerate Bose gas cannot                    scopic consideration the internal energy of a
+be accepted as satisfactory             —
+                                even putting aside                  liquid is considered as a function of its density
+the fact that liquid helium is not an ideal gas,                    only).
+nothing could prevent the atoms in the normal                          From (2) it can be seen that rot v commutes
+state from colliding with the excited atoms; i.e. ,                 with p and v and, therefore, also with the Hamil-
+when moving through the liquid they would                           tonian in that case only when rot V=O over the
+experience friction and there would be no super-                    whole volume of the liquid. This means that
+fluidity at all.                                                    rot V=O is conserved, i.e. , a quantum liquid
+   Consider the quantization of an arbitrary sys-                   always possesses stationary        states in which
+tem of interacting particles (a liquid) from a                      rot v=O ("potential motion"). States in which
+general point of view. This can be done by means                    rot v/0, but is arbitrarily small over the whole
+of introducing operators of the density of the                      volume, do not exist. In other words, there is no
+mass p, the density of the flow of the mass                         continuous transition between the states of the
+(momentum density) j and the velocity v of the                      potential (rot v=O) and the vortex (rot vWO)
+liquid according to:                                                motions of a quantum liquid. Therefore, between
+                                                                    the lowest energy levels of vortex and potential
+              p= +222 b(r —R),                                      motion there must be a certain energy interval A.
+                                                                    (It must be emphasized that we do not here refer
+              j =-,'Q[p, h(r, —R)+ 6(r —R)p, ],                     to the levels for single helium atoms but to the
+                                                                    levels corresponding to the states of the whole
+                                                                    liquid. ) One may question which of these levels
+                                                                    lies lower: apparently both cases are logically
+                                                                    possible. The supposition that the normal level
+R being the radius vector of an arbitrary point,                    of potential motions lies lower than the beginning
+r the radius vector of the particle 222 . (It must                  of the spectrum of vortex motions leads to the
+be emphasized that such a description is based                      phenomenon     of superfluidity. Hence we must
+on a microscopical picture and does not involve                     suppose that this very case exists in liquid
+any statistical averaging. ) The calculation leads                  helium.
+to the following commutation rules:                                    Every weakly excited state must be considered
+                                                                    as a combination of simple "elementary excita-
+                                            k                             "
+                                                                    tions. In the case of potential internal motions,
+      pip2      p2ps=    Og   v&p2   p2vl       ~~(R1 R2)t          these excitations are quanta of longitudinal
+                                                              (2)   (sound) waves, i.e., phonons. The energy 2 of the
+                                                1
+             v2 v22   —v22v2; = —5(R2 —R2) —
+                                h
+                                            (rot v), 2
+                                                                    phonons, is, as is we11 known, a linear function of
+                                                                    their momentum: 2=cp (c being the velocity of
+                                                PI
+                                                                    sound). The "elementary excitations" of the
+    ' P. L. Kapitza, Nature 141, 74 I'1937); Comptes rendus                                                   "
+                                                                    vortex spectrum can be called "rotons. Their
+Acad. Sci. USSR 18, 28 (1938).
+  ' L. Tisza, Nature 141, 913 (1938).                               energy is a quadratic function of the momentum:
+                                                                356
+                                 SUE'EE'FLUE 1) I'I'Y        OV       :LIUM
+                                                                  E-iE.                                     357
+
+~=D+P'/2p (y being the "effective mass" of a               statistical distribution, at absolute zero, i.e. , in
+ roton and the energy is measured fro~a the nor-           the entire absence of rotons and phonons, we
+ mal state of the liquid). If the number of rotons         would get simply zero. At higher temperatures
+and phonons per unit volume is not too large               the angular momentum will be non-zero, but the
+ (sufficiently low temperatures)      their aggregate      moment of inertia will be, at sufficiently low
+can be considered as a mixture of two ideal gases.         temperatures, much lower than the usual one
+ I he phonon gas obeys Bose statistics. For the            (which corresponds to the usual rotation of the
+ rotons we can apply (for kT«h) the Boltzmann             whole liquid together with the vessel).
+distribution     independently    of their statistics         Thus, when the walls of the vessel are in mo-
+ (probably Bose) owing to the assumed large term           tion, only a part of the mass of liquid helium is
+5 (as compared with kl') in their energy.                 carried along by them, and the other part "re-
+    From these properties of the energy spectrum          mains stationary. " Therefore we might regard
+the heat capacity of helium II must consist of            liquid helium as if it consisted of a "mixture" of
+                                   "
+two parts: the "phonon part, i.e. , the normal            two liquids     —one is "superfluid" without vis-
+Debye heat capacity proportional to T', and the           cosity and not carried along by the walls of the
+               "
+"roton part, depending on the temperature ex-             vessel, and the other is "norma1. " When these
+ponentially     ( e ~'"'). A comparison       of the      two "liquids" move through each other there is
+calculated phonon heat capacity with that meas-            "no friction" between them, i.e. , there is no
+ured experimentally'      shows that right down to        transfer of momentum from one to the other. It
+the lowest temperatures ((1'K) the roton part             must be emphasized that when we talk about
+plays the dominant role in the heat capacity. If          helium as being a "mixture" of two liquids it is
+it is expressed through p and 6 and compared              no more than a means of expression convenient
+with the experimental values, we get 6/k =8—       9',    for describing the phenomena in helium I I.
+p = 7—  8 masses of a helium atom.                        Actually, it should be said that two motions can
+    At absolute zero, helium is in its normal un-         exist simultaneously in a quantum liquid, each
+excited state. I f such a liquid is considered when
+                                                          of which is connected with its own effective mass.
+flowing as a whole along a capillary, it ran be
+                                                          One of these motions is "normal" and the other
+                                                          is "superfluid. " It must be particularly stressed
+easily shown that the interaction between it and
+the walls of the capillary cannot lead (when the
+                                                          that we have here no real division of the particles
+velocity of the flow is not too great) to an excita-
+                                                          of the liquid into "superfluid" and "normal"
+tion of internal motion, i.e. , to an energy dissi-
+pation; in other words, the liquid will disclose no
+                                                              —
+                                                          ones in a definite sense one can speak only of
+                                                          the "superfluid" and "normal" parts of the mass
+viscosity. Owing to the presence of the energy
+                                                          of the liquid as of masses connected with two
+gap in the spectrum the rotons can be excited only
+                                                          simultaneously     possible motions, but this does
+at velocities V) (2h/p)'', and the phonons-
+                                                          not mean that the liquid can be really divided
+because of the linear dependence of their energy
+on the momentum     —   only at V)c.
+                                                          into two parts.
+                                                              At every temperature liquid helium is charac-
+   At temperatures higher than absolute zero
+                                                          terized by a definite value for the ratio of the
+there are a certain number of phonons and rotons
+                                                          densities p and p, of the "normal" and "super-
+in helium II. If we consider helium II in a rotat-
+                                                          fluid" liquids (p=p +p, is the true density of
+ing vessel, a statistical investigation leads to the
+                                                          helium). At T=O the ratio p„/p=0; if the tem-
+result that a statistical equilibrium        must be
+                                                          perature is raised it increases. The temperature
+established in the vessel which is distinguished
+                                                          at which p„/p becomes unity, i.e. , the "super-
+from the equilibrium in a vessel at rest in that
+                                                          fluid" part vanishes, is the X-point of helium.
+the gas of rotons and phonons rotates with the
+                                                          The ratio p /p can be measured experimentally
+vessel as if it were carried along by the walls. If
+                                                          in a direct way by measuring the moment of
+the angular momentum of the helium in the ro-
+                                                          inertia of the rotating vessel filled with helium II.
+tating vessel is calculated from the corresponding
+                                                              The ratio p„/p can be calculated for low tem-
+  ' W. H. Keesom and A. P. Keesom, Physica 2, 557 (1935). peratures when the aggregate of phonons and
+rotons can be regarded as an ideal gas; one gets:              to the cold end and the oppositely        directed
+                                                               current of, "superfluid" liquid; this mechanism
+                         4 P(ph)
+                                                               leads to a very large heat transfer.
+                                   + ~Pf   (FClfi)
+                                                         (3)
+                                                                  A complete system of hydrodynamic equations
+                    p    3   C-
+                                                               can be advanced describing the macroscopical
+(F&&I'") is the   energy of the phonon gas per 1 g of          motion of helium II. At every point the motion
+helium, N""' is the number of rotons in 1 g of
+        E(&") T', N("" e ~'" ) In view of a
+                                                               is described by two velocities     —
+                                                                                                 the "superfluid"
+helium;                                                        v. (for which rot v, =0) and the "normal" v„;
+very rapid exponential increase of N'"", this                  on a hard surface v, must fulfill the boundary
+formula can be approximately         applied to the            conditions of an ideal liquid and v that of a
+calculation of the temperature of the X-point;                 viscous one. If the values of v, and v„are not too
+with the values of p, and 6 given above we get                 large, the equations are found to be of the form:
+2.3'K for the X-point, which is in suAiciently good
+agreement with the known value 2.19'K.                                      p= p, +p„,    j= p, v, +p„v„,         (4)
+   It can be shown that the motion of the "super-                               (Bp/Bt)+div j =0,
+fluid" liquid is always "potential. Besides this,    "                                                            (~)
+the motion of the "superfluid" part of helium II
+does not carry heat. Therefore, a motion of
+helium II in which only the superfluid part takes
+part is thermodynamically         reversible. When                            p(), +p o (vl)o (n)+p o (e)p (e)
+helium II is flowing through a narrow slit it is
+                                                                            = —grad p+ —
+                                                                                           ~s 2
+just the superfluid part which flows through
+                                                                      Bv,
+                                                                                        ——
+                                                                                         pn
+                                                                                            (v„—v, )'
+without disclosing any friction. The outflowing                                             2     2p
+helium ought to be at a lower temperature than                                (()pS/Bt)+div(pSv ) =0
+the helium II in the initial vessel in the ideal     —                                                            (8)
+case at absolute zero.                                         (s and (p being the entropy and thermodynamic
+    For the heating of the liquid in the vessel when           potential per 1 g of helium, p the pressure); in
+ helium flows out through a narrow capillary, and              (6) and (8) the terms connected with the viscosity
+for the temperature gradient of the pressure                   of the normal liquid are left out.
+dp/dT, the formulae are obtained which were                       The application of these equations to the
+given by H. London4 starting from Tisza's ideas,               propagation of sound leads to the result that two
+ the verbal formulation of which coincides at this             velocities of sound must exist in helium I I which
+ point with the theory here advanced. These                    are approximately equal to
+ formulae are fully confirmed by P. L. Kapitza's
+                                                                      u) —(Bp/Bp) ',        u2 —(Ts'p, /Cp   )"   (9)
+ experiments. '
+    A temperature gradient along the capillary                 (C is the heat capacity). At the X-point u2 be-
+ gives rise to two currents          —
+                                 the current of the            comes zero. At T—   +0 these velocities tend to the
+ "normal" liquid which carries heat from the hot               limits u, =c, u~ —c/v3.
+                                                                  A detailed paper wi11 be published in one of
+  4
+      H. London, Proc.
+                     Roy.     Soc. A171, 484
+                                         (1939).
+  ' P. L. Kapitza, Phys. Rev. 00, 354 (1941) (this issue).     the issues of the Journal of Physics USSR.
+

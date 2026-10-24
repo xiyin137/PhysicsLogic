@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Epelbaum, Glöckle, and Meißner's 1998 chiral nuclear-force formalism.">
+  <title>Nuclear Forces from Chiral Lagrangians Using the Method of Unitary Transformation I — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 049</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Chiral effective nuclear interactions</p>
+      <h1>Nuclear Forces from Chiral Lagrangians Using the Method of Unitary Transformation I: Formalism</h1>
+      <p class="subtitle">
+        The logical anatomy of finite-order chiral counting, energy-dependent
+        projection, unitary decoupling, pion-sector recursion, two-nucleon
+        potentials, leading three-body cancellation, and an open program
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Evgeny Epelbaum, Walter Glöckle, and Ulf-G. Meißner</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.EpelbaumGloeckleMeissner1998</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">A low-energy chiral pion–nucleon Hamiltonian with heavy modes integrated out, derivative-coupled pions, and positive vertex dimensions admits finitely many potential contributions at every finite order and a sound, second-order-complete counting. The potential is perturbatively constructible, but bound-state and infrared-enhanced full few-nucleon dynamics is not; the potential must be iterated in a Lippmann–Schwinger equation. Bloch–Horowitz elimination gives an old-fashioned-equivalent reduced equation with an energy-dependent, generally non-Hermitian potential and nonorthonormal nucleonic wave functions. Okubo unitary decoupling instead gives a nucleon-only effective Hamiltonian that is unitary-derived, Hermitian, energy independent, and compatible with orthonormal wave functions. Pion-number decomposition makes the projected decoupling equations finite and recursively solvable order by order. Through the encoded second order, the two-nucleon potential contains the stated pion, contact, loop, recoil, and reorthonormalization structures; reducible terms cancel an unphysical irreducible cut and remaining loops renormalize data. At the calculated leading three-nucleon order, nonlinear, linear, and contact contributions cancel, but by mechanisms distinct from old-fashioned iteration. Consistent regularization, Delta inclusion, and numerical few-nucleon results remain open; the work is a first step and an exchange-current extension is only expected.</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">7 routes · 55 semantic claims · 22 independent fidelity boundaries · 1 grounded mixed interaction/dynamics model · typed Bloch–Horowitz, Okubo, chiral-index, spin/isospin two-nucleon, and three-nucleon denominator formulas · deferred operator and diagram calculations with explicit open-program boundaries</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization separates three independent foundations. First, a
+          low-energy chiral setup and supplied dimensional/topological counting
+          calculation establish finitely many contributions at each order, realize a
+          shared counting that is sound and complete through the selected second
+          order, and make the potential perturbatively calculable. Its actual
+          vertex and projected-operator indices retain
+          κᵢ = dᵢ + 3nᵢ/2 + pᵢ − 4 and
+          ν<sub>A</sub> = 3 − 3N − E<sub>π</sub> + ΣᵢVᵢκᵢ.
+          The same route
+          denies perturbative full few-nucleon dynamics, requires potential iteration,
+          and says that iteration generates the full dynamics. This is a mixed
+          organization: finite-order interaction construction and nonperturbative
+          dynamical completion coexist.
+        </p>
+        <p>
+          Second, complementary nucleon-only and pion-containing projectors support
+          two independent reductions. The Bloch–Horowitz calculation eliminates the
+          pion component and agrees, when expanded, with old-fashioned perturbation
+          theory. It yields a reduced nucleonic Schrödinger equation but retains
+          incoming-energy dependence, general non-Hermiticity, and nonorthonormal
+          wave functions. The Okubo calculation instead produces a unitary
+          transformation that decouples the subspaces and supplies an explicit
+          nucleon-space effective Hamiltonian. Its defining outputs are Hermiticity,
+          energy independence, and orthonormal effective-Hamiltonian wave functions.
+        </p>
+        <p>
+          The recursive route joins chiral counting and unitary decoupling. Decomposing
+          the pion-containing space into mutually orthogonal fixed-pion sectors and
+          supplying the nonlinear projected calculation yields finitely many operators
+          at each order, an order-by-order solution, dependence only on lower-pion or
+          lower-order data, and equal vertex/denominator structure. The two-nucleon
+          route additionally consults the Bloch–Horowitz comparison and supplies a
+          full diagram calculation. It fixes the leading spin/isospin-dependent
+          one-pion-exchange and independent scalar/tensor contacts, the next
+          nonvanishing formula, a parity-forbidden intermediate order,
+          leading agreement between formalisms, recoil differences, cancellation of
+          an unphysical single-pion cut, loop renormalization, and second-order
+          completeness.
+        </p>
+        <p>
+          A subsequent three-nucleon calculation cancels nonlinear time orderings,
+          linear irreducible/reducible pairs with explicitly opposite
+          (ω₁ + ω₂)/(ω₁²ω₂²) factors, and contact-mediated pairs. The leading
+          three-body potential is therefore zero at the calculated order. The
+          formalization preserves that the unitary cancellation occurs inside the
+          three-body potential, whereas the old-fashioned mechanism uses iteration of
+          an energy-dependent two-body potential. Finally, the authors’ own program
+          assessment denies completion of regularization, Delta-resonance inclusion,
+          and numerical results; calls the paper a first step; and records an
+          exchange-current extension as expectation rather than achievement.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement, dependency,
+        equation-level paraphrase, and epistemic qualifier in this edition is taken
+        only from <code>EpelbaumGloeckleMeissner1998.lean</code>,
+        <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Equation (2.5)
+        is retained as <code>PrintedBlochHorowitzPotentialEquationFive</code>;
+        equations (2.9a), (2.10), and (2.14) are retained as
+        <code>PrintedOkuboEquationsNineATenAndFourteen</code>, and equation
+        (4.61) is retained as
+        <code>PrintedLeadingTwoNucleonPotentialEquationFourSixtyOne</code>. Their projector
+        embedding, operator composition, sum, subtraction, commutator, dagger,
+        energy-shifted inverse, inverse square root, and operator-to-potential
+        conversion, together with indexed interaction Hamiltonians and a
+        pion-energy inverse, are imported readouts. Projection, decoupling, recursion,
+        diagram evaluation, loop integration, renormalization, and iteration remain
+        named proposition-valued calculation hypotheses. No fitted constant,
+        regulator result, Delta contribution, numerical observable, or 1999
+        companion-paper conclusion is imported.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#counting">2 · Counting and dynamics</a>
+      <a href="#projections">3 · Two projection routes</a>
+      <a href="#recursion">4 · Pion-sector recursion</a>
+      <a href="#two-nucleon">5 · Two-nucleon potential</a>
+      <a href="#three-nucleon">6 · Three-nucleon cancellation</a>
+      <a href="#program">7 · Open program</a>
+      <a href="#shared-semantics">8 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>Finite-order potential construction and nonperturbative dynamics are complementary layers</h2>
+        </div>
+
+        <p class="lead dropcap">
+          Power counting, Bloch–Horowitz reduction, and Okubo decoupling begin as
+          three independent routes. Counting and unitary decoupling meet in the
+          recursive pion-sector construction. All four foundations feed the detailed
+          two-nucleon potential. The leading three-nucleon result depends on that
+          potential and both projection perspectives, while the open-program route
+          depends only on counting and the two-nucleon calculation.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy"><strong>Low-energy chiral counting</strong><span>finite terms at finite order · perturbative potential · nonperturbative full dynamics · iteration required</span></div>
+          <div class="route-independent">
+            <div class="route-node mode"><strong>Two independent projection routes</strong><span>Bloch–Horowitz: energy dependent, generally non-Hermitian &nbsp;│&nbsp; Okubo: unitary, decoupled, Hermitian, energy independent</span></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ counting + Okubo + pion-number decomposition</div>
+          <div class="route-node extension"><strong>Recursive projected construction</strong><span>finite operators · order-by-order solution · earlier data · equal vertices and denominators</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ all formal foundations</div>
+          <div class="route-node primary"><strong>Two-nucleon potential through second order</strong><span>leading and correction formulas · term content · recoil distinction · cut cancellation · renormalized loops · completeness</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node mode"><strong>Leading three-nucleon cancellation</strong><span>nonlinear + linear + contact cancellations · zero leading 3N potential · mechanism distinction</span></div>
+          <div class="route-independent">
+            <div class="route-node primary"><strong>Explicitly open program</strong><span>regularization · Delta · numerics open · first step · exchange-current extension expected</span></div>
+          </div>
+          <figcaption id="route-caption">
+            Figure 1. The seven source-mapped routes. Bloch–Horowitz is used as a
+            comparison and dependency, while the energy-independent main conclusion
+            belongs specifically to the Okubo unitary route.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>Retained qualification</th></tr></thead>
+          <tbody>
+            <tr><td>Low-energy chiral setup to finite-order counting</td><td><span class="status deferred">deferred dimensional/topological calculation</span></td><td>Soundness and completeness are through the selected second order.</td></tr>
+            <tr><td>Perturbative potential to full dynamics</td><td><span class="status paper-derivation">obstruction + required iteration</span></td><td>The full bound-state dynamics is explicitly nonperturbative.</td></tr>
+            <tr><td>Projection data to Bloch–Horowitz potential</td><td><span class="status deferred">deferred elimination calculation</span></td><td>Energy dependence, non-Hermiticity, and nonorthonormality are retained.</td></tr>
+            <tr><td>Projection data to Okubo effective Hamiltonian</td><td><span class="status deferred">deferred unitary calculation</span></td><td>Energy independence is not a bare consequence of having projectors.</td></tr>
+            <tr><td>Pion-number decomposition to recursive construction</td><td><span class="status deferred">deferred nonlinear recursion</span></td><td>Each order uses only finite, earlier data with controlled structure.</td></tr>
+            <tr><td>Formal construction to two-nucleon potential</td><td><span class="status deferred">diagram and operator calculation</span></td><td>Cut cancellation requires reducible projection graphs.</td></tr>
+            <tr><td>Two-nucleon result to leading three-body zero</td><td><span class="status deferred">separate three-body diagram calculation</span></td><td>The result is order-specific and preserves distinct cancellation mechanisms.</td></tr>
+            <tr><td>Open program to exchange currents</td><td><span class="status expectation">author expectation</span></td><td>The extension is expected, not constructed.</td></tr>
+            <tr><td>Regularization, Delta, and numerics</td><td><span class="status open">open obligations</span></td><td>All three are explicitly denied as completed outputs.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="counting">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>Chiral counting makes the potential finite order by order, not the full dynamics perturbative</h2>
+        </div>
+
+        <p class="lead">
+          The setup uses the most general chiral pion–nucleon Hamiltonian at low
+          external momentum, with heavy degrees of freedom integrated out, pions as
+          derivative-coupled Goldstone modes, and positive chiral counting dimension
+          for the interaction vertices. The selected πNN vertex has
+          (d,n,p,κ) = (1,2,1,1). A supplied power-counting calculation then
+          gives finite contributions at every selected order and realizes counting
+          that is sound and complete through second order.
+        </p>
+
+        <div class="equation" id="eq-counting">
+          κᵢ = dᵢ + 3nᵢ/2 + pᵢ − 4,
+          <br>
+          ν<sub>A</sub> = 3 − 3N − E<sub>π</sub> + ΣᵢVᵢκᵢ,
+          &nbsp;(d,n,p,κ)<sub>πNN</sub> = (1,2,1,1),
+          <br>
+          ⇒ finitely many potential contributions at every finite order
+          ⇒ perturbative construction through the selected order.
+          <span class="condition">the typed Lean readout retains doubled indices, positivity, and equal vertex/energy-denominator counts</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>
+          Bound states and infrared enhancement block the corresponding inference for
+          full dynamics. The effective potential must instead be iterated, and the
+          supplied claim says that iteration of the second-order two-nucleon potential
+          generates the full low-energy few-nucleon dynamics.
+        </p>
+
+        <div class="equation" id="eq-iteration">
+          V constructed perturbatively
+          + full few-nucleon dynamics not perturbative
+          <br>
+          ⇒ iterate V in the Lippmann–Schwinger equation
+          ⇒ full dynamics generated by iteration.
+          <span class="condition">interaction construction and dynamical completion remain different claims</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Mixed counting/dynamics theorem</span><span class="status paper-derivation">Lean checked from supplied counting</span></div>
+          <p>The setup and calculation establish finite contributions, shared counting, perturbative potential construction, nonperturbative full dynamics, required iteration, and generation of that dynamics by iteration.</p>
+          <span class="source-anchor"><code>low_energy_counting_separates_perturbative_potential_from_full_dynamics</code> · <code>low_energy_setup_retains_printed_chiral_vertex_and_projection_indices</code> · arXiv v1 §§1 and 3</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>Potential is not dynamics</h3>
+          <p><code>perturbative_potential_does_not_imply_perturbative_full_dynamics</code> formalizes the central separation with a second-order potential and a reducible iteration parameter of order one. “Perturbative chiral potential” cannot be shortened to “perturbative few-body theory.”</p>
+        </div>
+      </section>
+
+      <section id="projections">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>The same complementary subspaces support two reductions with different mathematical properties</h2>
+        </div>
+
+        <p class="lead">
+          Both routes use an η projector onto the nucleon-only sector and a λ
+          projector onto states containing nucleons and at least one pion. The
+          projectors satisfy η² = η, λ² = λ, ηλ = 0, and η + λ = 1;
+          their actual actions on both selected sectors are retained. What follows depends on the
+          calculation applied to them.
+        </p>
+
+        <h3>Bloch–Horowitz elimination</h3>
+        <p>
+          The Bloch–Horowitz calculation eliminates the pion-containing component.
+          At every energy, its potential equals the old-fashioned perturbative
+          potential and obeys the reduced nucleonic Schrödinger equation. Across
+          energies the potential changes; at some energy it is non-Hermitian, and at
+          some energy its wave functions are not orthonormal.
+        </p>
+
+        <div class="equation" id="eq-bh">
+          η–λ projection + Bloch–Horowitz elimination
+          <br>
+          V<sub>BH</sub>(E)
+          = ηH<sub>I</sub>η
+          + ηH<sub>I</sub>λ(E − λHλ)<sup>−1</sup>λH<sub>I</sub>η,
+          <br>
+          ⇒ V<sub>BH</sub>(E) = V<sub>old-fashioned</sub>(E)
+          + reduced nucleonic equation,
+          <br>
+          with explicit energy dependence, general non-Hermiticity,
+          and nonorthonormal nucleonic wave functions.
+          <span class="condition"><code>PrintedBlochHorowitzPotentialEquationFive</code> · <code>bloch_horowitz_reduction_retains_printed_equation_five</code> · structural rendering of equations (2.3)–(2.6)</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>The displayed equation (2.5) is not inferred from the label “Bloch–Horowitz.” Lean retains its direct ηH<sub>I</sub>η term and its ηH<sub>I</sub>λ resolvent λH<sub>I</sub>η term through explicit operator-composition data. The finite converse witness keeps both terms nonzero while falsifying their reported sum. The inverse itself remains imported: the formalization does not claim to construct or analyze the resolvent.</p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Bloch–Horowitz theorem</span><span class="status deferred">projection calculation</span></div>
+          <p>The projection setup and supplied reduction establish old-fashioned equivalence, the reduced equation, energy dependence, a non-Hermitian instance, and a nonorthonormal instance.</p>
+          <span class="source-anchor"><code>bloch_horowitz_reduction_retains_energy_dependence</code> · arXiv v1 §2</span>
+        </div>
+
+        <h3>Okubo unitary decoupling</h3>
+        <p>
+          The Okubo route instead supplies a unitary transformation that decouples
+          the nucleon-only and pion-containing sectors. It identifies the effective
+          Hamiltonian with its encoded formula and establishes that this operator is
+          Hermitian, energy independent, and associated with orthonormal wave
+          functions.
+        </p>
+
+        <div class="equation" id="eq-okubo">
+          η–λ projection + unitary Okubo transformation
+          <br>
+          A = λAη,
+          &nbsp;&nbsp;
+          λ(H − [A,H] − AHA)η = 0,
+          <br>
+          H<sub>eff</sub>
+          = η(1 + A<sup>†</sup>A)<sup>−1/2</sup>
+          (H + A<sup>†</sup>H + HA + A<sup>†</sup>HA)
+          (1 + A<sup>†</sup>A)<sup>−1/2</sup>η,
+          <br>
+          ⇒ decoupled subspaces + nucleon-only H<sub>eff</sub>,
+          <br>
+          H<sub>eff</sub> Hermitian,
+          &nbsp;&nbsp;energy independent,
+          &nbsp;&nbsp;wave functions orthonormal.
+          <span class="condition"><code>PrintedOkuboEquationsNineATenAndFourteen</code> · <code>okubo_decoupling_retains_printed_equations_nine_a_ten_and_fourteen</code> · logical outputs of equations (2.7)–(2.14)</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>The printed Okubo formulas are retained as operator-composition propositions. Lean keeps the A-projection restriction, projected nonlinear residual, and both normalization factors visible; it does not claim to solve the nonlinear equation, prove unitarity from the displayed block ansatz, or expand the inverse square root.</p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Unitary-decoupling theorem</span><span class="status deferred">Okubo calculation</span></div>
+          <p>The same projection setup and the unitary calculation establish unitarity, decoupling, the effective-Hamiltonian expression, Hermiticity, energy independence, and orthonormality.</p>
+          <span class="source-anchor"><code>okubo_decoupling_yields_hermitian_energy_independent_hamiltonian</code> · arXiv v1 §2</span>
+        </div>
+
+        <p>
+          <code>energy_independent_effective_hamiltonian_is_not_just_projection_data</code>
+          blocks an important shortcut: complementary projectors alone do not provide
+          the unitary calculation or its energy-independent Hamiltonian.
+        </p>
+      </section>
+
+      <section id="recursion">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>Pion-number sectors turn nonlinear decoupling into a finite recursive construction</h2>
+        </div>
+
+        <p class="lead">
+          The λ space is decomposed into sectors containing exactly a fixed number of
+          pions. Each sector has its own projector, distinct pion-number projectors are
+          orthogonal, and the decomposition is complete. Joined with low-energy
+          counting and the Okubo result, a supplied ordered solution of the nonlinear
+          decoupling equations gives four structural properties.
+        </p>
+
+        <div class="equation" id="eq-recursion">
+          λ = sum of mutually orthogonal fixed-pion sectors
+          + finite-order counting + unitary decoupling
+          <br>
+          ⇒ finitely many projected operators at each order,
+          <br>
+          recursive solution using lower pion number at equal order
+          or lower orders,
+          <br>
+          with equal numbers of vertices and denominators.
+          <span class="condition">schematic order structure of equations (3.24)–(3.50) and appendices A–B</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Recursive-construction theorem</span><span class="status deferred">nonlinear projected calculation</span></div>
+          <p>The chiral setup, pion decomposition, unitary result, and supplied calculation establish the complete recursive construction at every order and pion number.</p>
+          <span class="source-anchor"><code>chiral_projection_equations_are_recursively_constructible</code> · arXiv v1 §3 and appendices A–B</span>
+        </div>
+      </section>
+
+      <section id="two-nucleon">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>The two-nucleon calculation fixes term content, formalism differences, and analytic cancellations</h2>
+        </div>
+
+        <p class="lead">
+          The detailed calculation uses shared counting, the unitary effective
+          Hamiltonian, the recursive construction, and the Bloch–Horowitz comparison.
+          It identifies both the leading two-nucleon formula and the first nonvanishing
+          correction. The intermediate chiral order is absent by parity.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete encoded two-nucleon output</caption>
+          <thead><tr><th>Layer</th><th>Content retained by Lean</th></tr></thead>
+          <tbody>
+            <tr><td>Leading order</td><td>Leading two-nucleon formula; spin/isospin-dependent one-pion exchange; independent scalar and spin-dependent four-nucleon contacts; agreement between projection and old-fashioned formalisms</td></tr>
+            <tr><td>Intermediate order</td><td>Contribution absent by parity</td></tr>
+            <tr><td>Second order</td><td>Second-order formula; derivative contacts; two-pion exchange; self-energy and vertex corrections; reducible reorthonormalization graphs with no nucleon-only propagation denominator</td></tr>
+            <tr><td>Recoil</td><td>Absent from the energy-independent projection potential; vanishes on shell in the comparison; reappears under iteration</td></tr>
+            <tr><td>Analytic structure</td><td>An irreducible one-pion loop has an unphysical single-pion cut; reducible projection graphs cancel it in the complete potential</td></tr>
+            <tr><td>Renormalization and closure</td><td>Remaining loop corrections are absorbable into couplings and wave functions; the listed result is complete through second order</td></tr>
+          </tbody>
+        </table>
+
+        <div class="equation" id="eq-two-nucleon">
+          V<sub>2N</sub><sup>leading</sup>
+          = η(H<sub>2</sub> − H<sub>1</sub>(λ<sup>1</sup>/ω)H<sub>1</sub>)η,
+          <br>
+          = −(2g<sub>A</sub>/F<sub>π</sub>)²(t₁·t₂)
+          (σ₁·q)(σ₂·q)/(q² + m<sub>π</sub>²)
+          + C<sub>S</sub> + C<sub>T</sub>(σ₁·σ₂),
+          <br>
+          V<sub>2N</sub><sup>second</sup>
+          = derivative contacts + two-pion exchange
+          + loop corrections + reorthonormalization terms,
+          <br>
+          irreducible unphysical cut + reducible projection terms
+          ⇒ no such cut in the complete potential.
+          <span class="condition"><code>PrintedLeadingTwoNucleonPotentialEquationFourSixtyOne</code> · <code>two_nucleon_result_retains_spin_isospin_exchange_and_independent_contacts</code> · second-order coefficients and diagram integrals remain in the supplied calculation</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>The leading line is the typed specialization of equation (4.61): indexed interaction Hamiltonians and the one-pion energy denominator are imported readouts, while the η-projected subtraction and operator order are explicit. The much longer second-order expression is still represented by its exact calculation contract rather than being silently compressed into this leading formula.</p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Two-nucleon potential theorem</span><span class="status deferred">operator and diagram calculation</span></div>
+          <p>Counting, unitary decoupling, recursion, and the supplied calculation establish all nineteen conjuncts of the encoded two-nucleon result, including the spin/isospin potential and physical graph classification.</p>
+          <span class="source-anchor"><code>unitary_projection_yields_two_nucleon_potential_through_second_order</code> · arXiv v1 §§4.1–4.2</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>On-shell disappearance is not iteration irrelevance</h3>
+          <p><code>on_shell_recoil_vanishing_does_not_imply_iteration_irrelevance</code> preserves the paper’s distinction: the recoil term can vanish on shell and still return when an energy-dependent potential is iterated.</p>
+        </div>
+      </section>
+
+      <section id="three-nucleon">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>Three classes of contributions cancel at the calculated leading three-nucleon order</h2>
+        </div>
+
+        <p class="lead">
+          The three-nucleon route supplies a separate diagram calculation after the
+          two-nucleon result. Nonlinear pion–nucleon terms cancel when all time
+          orderings are summed. Linear irreducible and reducible two-pion terms cancel
+          exactly, and the analogous contact-mediated pair also sums to zero.
+        </p>
+
+        <div class="equation" id="eq-three-nucleon">
+          nonlinear time-ordering sum = 0,
+          <br>
+          irreducible linear 3N = −(ω₁ + ω₂)M/(ω₁²ω₂²),
+          <br>
+          reducible linear 3N = +(ω₁ + ω₂)M/(ω₁²ω₂²),
+          <br>
+          irreducible linear 3N + reducible linear 3N = 0,
+          <br>
+          irreducible contact 3N + reducible contact 3N = 0
+          <br>
+          ⇒ V<sub>3N</sub><sup>calculated leading order</sup> = 0.
+          <span class="condition">order-specific cancellation; no claim about all higher orders</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Leading three-body cancellation theorem</span><span class="status deferred">three-body diagram calculation</span></div>
+          <p>The two-nucleon result and supplied calculation establish all three cancellations, both individually nonzero opposite pion-energy factors, the zero effective potential, and the leading three-body-vanishing predicate.</p>
+          <span class="source-anchor"><code>reducible_and_irreducible_terms_cancel_leading_three_nucleon_force</code> · <code>three_body_cancellation_retains_opposite_printed_pion_energy_factors</code> · arXiv v1 §4.3</span>
+        </div>
+
+        <p>
+          The formalism matters. In the unitary method, cancellation occurs within
+          the three-body potential itself. In the old-fashioned comparison, the
+          cancellation uses iteration of an energy-dependent two-body potential.
+          <code>leading_three_body_cancellation_preserves_distinct_formalism_mechanisms</code>
+          extracts this distinction directly from the result.
+        </p>
+
+        <p>
+          The countermodel
+          <code>leading_three_body_cancellation_does_not_remove_all_higher_orders</code>
+          keeps the calculated leading contribution at zero and a higher-order
+          contribution nonzero, preventing the leading cancellation from becoming
+          a claim that all three-nucleon forces vanish.
+        </p>
+      </section>
+
+      <section id="program">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>The paper closes as a first step, with three open tasks and one expectation</h2>
+        </div>
+
+        <p class="lead">
+          The authors’ program assessment is encoded negatively where appropriate.
+          The potential and Lippmann–Schwinger equation have not been consistently
+          regularized together; the Delta(1232) has not been included; and numerical
+          two- and three-nucleon results have not been obtained. The work is explicitly
+          classified as a first step.
+        </p>
+
+        <div class="equation" id="eq-program">
+          regularization incomplete
+          + Delta inclusion incomplete
+          + numerical results incomplete
+          <br>
+          + paper classified as first step,
+          <br>
+          while a consistent exchange-current extension is expected.
+          <span class="condition">open obligations and author expectation, not technical outputs</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Open-program theorem</span><span class="status open">three obligations + expectation</span></div>
+          <p>The assessment preserves every unfinished task, first-step classification, and expected exchange-current extension without upgrading any of them.</p>
+          <span class="source-anchor"><code>open_program_does_not_upgrade_future_work_to_completed_physics</code> · arXiv v1 §5</span>
+        </div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head">
+          <span class="section-number">08</span>
+          <h2>The shared model captures the mixed interaction/dynamics organization</h2>
+        </div>
+
+        <p class="lead">
+          The reusable effective-interaction model selects the low-energy regime, the
+          second order, the two-nucleon effective potential, and the typed full
+          low-energy few-nucleon dynamics. It combines the
+          paper’s sound and complete finite-order counting with perturbative
+          interaction construction, explicit nonperturbativity of full dynamics,
+          required iteration of that potential for those dynamics, and generation
+          of those same dynamics by that iteration.
+        </p>
+
+        <table>
+          <caption class="table-caption">Shared technical and grounding layers</caption>
+          <thead><tr><th>Layer</th><th>Content</th></tr></thead>
+          <tbody>
+            <tr><td>Finite-order interaction</td><td>Sound counting, completeness through second order, selected potential, perturbative construction</td></tr>
+            <tr><td>Dynamical completion</td><td>Full dynamics nonperturbative, iteration required, full dynamics generated by iteration</td></tr>
+            <tr><td>Theory–model grounding</td><td>The unitary projected theory uses, and the low-energy world is represented by, the exact finite-interaction setup; dynamical completion is not assumed</td></tr>
+          </tbody>
+        </table>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Shared mixed-dynamics theorem</span><span class="status deduction">semantic realization</span></div>
+          <p>The exact counting, construction, nonperturbativity, and iteration inputs directly establish the nonvacuous interaction/dynamics output. The route, mixed organization, and every shared technical claim are reconstructed from that output.</p>
+          <span class="source-anchor"><code>low_energy_chiral_potential_realizes_shared_mixed_dynamics</code> · <code>established_low_energy_chiral_potential_realizes_every_shared_technical_claim</code></span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Part-I source-sensitive reduction</span><span class="status deduction">derivational provenance</span></div>
+          <p><code>EGM1998EffectiveInteractionDerivationObtains</code> retains realized counting, Okubo unitary decoupling, pion-sector recursion, the two-nucleon potential result, and the formal Lippmann–Schwinger organization while excluding the paper’s explicitly open regulator and numerical program. The source-sensitive reduction executes the raw projection, recursion, and potential calculations; the ordinary reduction deliberately forgets that provenance. The same raw route separately realizes ordinary and source-sensitive structural explanations of the selected mixed organization without completing the open program.</p>
+          <span class="source-anchor"><code>low_energy_source_inputs_realize_effective_interaction_derivational_reduction</code> · <code>egm1998_source_inputs_realize_source_effective_interaction_derivational_reduction</code> · <code>low_energy_source_inputs_realize_structural_effective_interaction_dynamics_explanation</code> · <code>egm1998_source_inputs_realize_source_structural_effective_interaction_dynamics_explanation</code></span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Grounded dynamics theorem</span><span class="status deduction">theory/world transfer</span></div>
+          <p>The paper-local interpretation grounds the finite-interaction setup in the selected theory and world without assuming nonperturbativity or iteration; once combined with the direct result, every full-dynamics claim transfers to both at the selected dynamics/regime pair.</p>
+          <span class="source-anchor"><code>low_energy_chiral_potential_establishes_theory_model_grounded_dynamics</code> · <code>grounded_low_energy_chiral_potential_transfers_every_shared_dynamics_claim</code></span>
+        </div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Concept guide</h2>
+        </div>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-chiral" data-concept-definition><h3>Low-energy chiral setup</h3><p>The general pion–nucleon Hamiltonian at low momentum, with heavy modes removed, derivative Goldstone pions, and positive vertex counting dimensions.</p><span class="source-anchor"><code>LowEnergyChiralSetup</code></span></article>
+          <article class="concept-entry" id="concept-counting" data-concept-definition><h3>Finite-order power counting</h3><p>Sound counting complete through the selected second order, leaving finitely many contributions at every finite order.</p><span class="source-anchor"><code>SharedPowerCountingRealization</code></span></article>
+          <article class="concept-entry" id="concept-mixed" data-concept-definition><h3>Mixed interaction/dynamics</h3><p>A perturbatively constructed interaction combined with a typed selected few-nucleon dynamics object generated by iteration.</p><span class="source-anchor"><code>ChiralPowerCountingCalculation</code></span></article>
+          <article class="concept-entry" id="concept-projection" data-concept-definition><h3>Complementary projection</h3><p>Orthogonal η and λ projectors onto nucleon-only and pion-containing sectors.</p><span class="source-anchor"><code>ProjectionSetup</code></span></article>
+          <article class="concept-entry" id="concept-bh" data-concept-definition><h3>Bloch–Horowitz reduction</h3><p>Energy-dependent elimination yielding a reduced equation but generally non-Hermitian potential and nonorthonormal wave functions.</p><span class="source-anchor"><code>BlochHorowitzResult</code></span></article>
+          <article class="concept-entry" id="concept-okubo" data-concept-definition><h3>Okubo unitary decoupling</h3><p>A unitary sector decoupling yielding a Hermitian, energy-independent effective Hamiltonian and orthonormal wave functions.</p><span class="source-anchor"><code>UnitaryDecouplingResult</code></span></article>
+          <article class="concept-entry" id="concept-recursion" data-concept-definition><h3>Pion-sector recursion</h3><p>A finite order-by-order construction indexed by pion number and dependent only on earlier data.</p><span class="source-anchor"><code>RecursiveProjectedConstruction</code></span></article>
+          <article class="concept-entry" id="concept-two-n" data-concept-definition><h3>Two-nucleon potential</h3><p>The complete encoded leading and second-order potential with its term content, recoil treatment, analytic cancellation, and renormalization.</p><span class="source-anchor"><code>TwoNucleonPotentialResult</code></span></article>
+          <article class="concept-entry" id="concept-recoil" data-concept-definition><h3>Recoil distinction</h3><p>A recoil term absent from the unitary potential, vanishing on shell in the comparison, yet reappearing under iteration.</p><span class="source-anchor"><code>energyDependentRecoilReappearsUnderIterationFor</code></span></article>
+          <article class="concept-entry" id="concept-cut" data-concept-definition><h3>Unphysical-cut cancellation</h3><p>Removal of an irreducible single-pion cut by reducible reorthonormalization graphs in the complete potential.</p><span class="source-anchor"><code>unphysicalSinglePionCutAbsentFromCompletePotentialFor</code></span></article>
+          <article class="concept-entry" id="concept-three-n" data-concept-definition><h3>Leading three-body cancellation</h3><p>Order-specific cancellation of nonlinear, linear, and contact-mediated three-nucleon contributions.</p><span class="source-anchor"><code>ThreeNucleonCancellationResult</code></span></article>
+          <article class="concept-entry" id="concept-mechanism" data-concept-definition><h3>Cancellation-mechanism distinction</h3><p>Internal cancellation in the unitary three-body potential versus cancellation through iteration in the energy-dependent formalism.</p><span class="source-anchor"><code>leading_three_body_cancellation_preserves_distinct_formalism_mechanisms</code></span></article>
+          <article class="concept-entry" id="concept-open" data-concept-definition><h3>Open program</h3><p>Unfinished regularization, Delta inclusion, and numerics, paired with a first-step classification and expected current extension.</p><span class="source-anchor"><code>OpenProgramAssessment</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared effective-interaction model</h3><p>The reusable semantics joining finite-order potential construction to iterative nonperturbative dynamics.</p><span class="source-anchor"><code>sharedEffectiveInteractionModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory, non-implications, and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares seven routes and fifty-five semantic claims.
+          Coverage interprets every source atom and certifies every route under its
+          exact direct and inherited premises.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared outputs</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Finite-order chiral expansion</td><td>—</td><td>Setup, finite counting, shared counting, perturbative potential, nonperturbative dynamics, iteration</td><td><span class="status deferred">physical setup + calculation</span></td></tr>
+            <tr><td>Energy-dependent projection</td><td>—</td><td>Typed equation (2.5), old-fashioned equivalence, reduced equation, energy dependence, non-Hermiticity, nonorthonormality</td><td><span class="status deferred">definition + calculation</span></td></tr>
+            <tr><td>Hermitian unitary projection</td><td>—</td><td>Typed equations (2.9a), (2.10), and (2.14), unitary map, decoupling, effective formula, Hermiticity, energy independence, orthonormality</td><td><span class="status deferred">definition + calculation</span></td></tr>
+            <tr><td>Pion-sector recursion</td><td>Counting; unitary decoupling</td><td>Finite operators, recursive solution, earlier data, equal vertex/denominator structure</td><td><span class="status deferred">recursive calculation</span></td></tr>
+            <tr><td>Two-body potential</td><td>Counting; Bloch–Horowitz; unitary decoupling; recursion</td><td>Typed leading equation (4.61) plus eleven formula, content, recoil, cut, loop, and completeness outputs</td><td><span class="status deferred">operator/diagram calculation</span></td></tr>
+            <tr><td>Leading three-body cancellation</td><td>Bloch–Horowitz; unitary decoupling; two-nucleon potential</td><td>Three cancellations, zero leading force, mechanism distinction</td><td><span class="status deferred">diagram calculation</span></td></tr>
+            <tr><td>Explicit open program</td><td>Counting; two-nucleon potential</td><td>Three open obligations, first-step status, current-extension expectation</td><td><span class="status open">open obligations + expectation</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Power counting · <code>low_energy_power_counting_route_is_semantically_realized</code></summary><div>Certifies every finite-interaction and nonperturbative-dynamics output.</div></details>
+        <details><summary>Bloch–Horowitz · <code>bloch_horowitz_reduction_route_is_semantically_realized</code></summary><div>Certifies the typed equation-(2.5) formula and the complete energy-dependent projection result.</div></details>
+        <details><summary>Okubo decoupling · <code>unitary_decoupling_route_is_semantically_realized</code></summary><div>Certifies the typed Okubo equations and the complete unitary, Hermitian, energy-independent result.</div></details>
+        <details><summary>Recursive construction · <code>recursive_construction_route_is_semantically_realized</code></summary><div>Consumes counting and unitary certificates and certifies all recursive properties.</div></details>
+        <details><summary>Two-nucleon potential · <code>two_nucleon_potential_route_is_semantically_realized</code></summary><div>Consumes all four formal foundations, retains equation (4.61), and certifies every detailed two-body output.</div></details>
+        <details><summary>Three-nucleon cancellation · <code>three_nucleon_cancellation_route_is_semantically_realized</code></summary><div>Certifies all cancellation classes and the formalism distinction.</div></details>
+        <details><summary>Program scope · <code>program_scope_route_is_semantically_realized</code></summary><div>Certifies the three open obligations, first-step classification, and expectation.</div></details>
+
+        <h3>Selected formal non-implications</h3>
+        <p>The summary counts the independent Lean fidelity inventory. This table illustrates selected paper-local or shared-framework witnesses; it does not define that inventory.</p>
+        <table>
+          <thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead>
+          <tbody>
+            <tr><td>A reduction is named Bloch–Horowitz</td><td>The printed direct-plus-resolvent potential formula</td><td><code>named_bloch_horowitz_reduction_does_not_supply_printed_equation_five</code></td></tr>
+            <tr><td>A route is named Okubo decoupling</td><td>The printed A-restriction, decoupling equation, and effective-Hamiltonian formula</td><td><code>named_okubo_decoupling_does_not_supply_printed_equations_nine_a_ten_and_fourteen</code></td></tr>
+            <tr><td>A potential is named leading two-nucleon</td><td>The printed contact-minus-one-pion-exchange formula</td><td><code>named_leading_two_nucleon_potential_does_not_supply_equation_four_sixty_one</code></td></tr>
+            <tr><td>The potential is perturbatively constructed</td><td>The full dynamics is perturbative</td><td><code>perturbative_potential_does_not_imply_perturbative_full_dynamics</code></td></tr>
+            <tr><td>The recoil term vanishes on shell</td><td>Iteration makes recoil irrelevant</td><td><code>on_shell_recoil_vanishing_does_not_imply_iteration_irrelevance</code></td></tr>
+            <tr><td>The leading three-body contribution cancels</td><td>All higher-order three-body forces vanish</td><td><code>leading_three_body_cancellation_does_not_remove_all_higher_orders</code></td></tr>
+            <tr><td>Complementary projection data are given</td><td>An energy-independent effective Hamiltonian</td><td><code>energy_independent_effective_hamiltonian_is_not_just_projection_data</code></td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note">
+          <h3>Machine-checked audit boundary</h3>
+          <p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source-map structure. <code>route_semantic_realization_is_exhaustive</code> covers all seven routes. The status audits preserve the deferred unitary calculation, three explicit open obligations, and the author-expectation status of the current extension.</p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>E. Epelbaum, W. Glöckle, and U.-G. Meißner, <em>Nuclear forces from chiral Lagrangians using the method of unitary transformation I: Formalism</em> (1998), arXiv:nucl-th/9801064v1. All section, equation, figure, and appendix locators above are stored in <code>SourceMap.lean</code>.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (66)</h3>
+            <p class="identifier-run"><code>source_projectors_realize_idempotent_orthogonal_complementary_sectors</code><span aria-hidden="true"> · </span><code>two_named_sectors_do_not_supply_orthogonal_projectors</code><span aria-hidden="true"> · </span><code>source_leading_pion_nucleon_vertex_has_kappa_one</code><span aria-hidden="true"> · </span><code>lowest_pure_pion_vertex_has_kappa_two</code><span aria-hidden="true"> · </span><code>printed_vertex_dimension_does_not_supply_positive_chiral_counting</code><span aria-hidden="true"> · </span><code>positive_vertex_dimension_does_not_supply_projected_operator_index</code><span aria-hidden="true"> · </span><code>positive_vertex_dimension_does_not_supply_equal_energy_denominators</code><span aria-hidden="true"> · </span><code>source_leading_potential_retains_spin_isospin_pion_and_two_contacts</code><span aria-hidden="true"> · </span><code>named_exchange_and_contacts_do_not_fix_isospin_normalization</code><span aria-hidden="true"> · </span><code>scalar_contact_does_not_supply_independent_tensor_contact</code><span aria-hidden="true"> · </span><code>positive_pion_mass_does_not_supply_source_propagator</code><span aria-hidden="true"> · </span><code>nonzero_axial_coupling_does_not_supply_source_exchange_normalization</code><span aria-hidden="true"> · </span><code>source_projection_graphs_have_no_nucleon_only_iteration_denominator</code><span aria-hidden="true"> · </span><code>projection_reducible_label_does_not_mean_lippmann_schwinger_iteration</code><span aria-hidden="true"> · </span><code>projection_reorthonormalization_does_not_supply_full_dynamics_iteration</code><span aria-hidden="true"> · </span><code>source_three_body_terms_cancel_with_opposite_nonzero_denominators</code><span aria-hidden="true"> · </span><code>zero_leading_total_does_not_supply_nonzero_diagram_cancellation</code><span aria-hidden="true"> · </span><code>positive_pion_energies_do_not_supply_printed_three_body_denominators</code><span aria-hidden="true"> · </span><code>projection_cancellation_does_not_supply_old_fashioned_recoil_iteration</code><span aria-hidden="true"> · </span><code>old_fashioned_recoil_iteration_does_not_supply_internal_projection_cancellation</code><span aria-hidden="true"> · </span><code>leading_nu_one_cancellation_does_not_eliminate_higher_order_force</code><span aria-hidden="true"> · </span><code>projection_setup_retains_printed_orthogonal_complementary_projectors</code><span aria-hidden="true"> · </span><code>low_energy_setup_retains_printed_chiral_vertex_and_projection_indices</code><span aria-hidden="true"> · </span><code>effective_interaction_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>shared_power_counting_is_sound</code><span aria-hidden="true"> · </span><code>shared_power_counting_is_complete_through_second_order</code><span aria-hidden="true"> · </span><code>shared_power_counting_is_nonvacuously_sound</code><span aria-hidden="true"> · </span><code>selected_second_order_contacts_are_suppressed_relative_to_leading_exchange</code><span aria-hidden="true"> · </span><code>low_energy_scales_realize_scoped_chiral_dimensional_form</code><span aria-hidden="true"> · </span><code>leading_contact_realizes_open_chiral_dimensional_coefficient</code><span aria-hidden="true"> · </span><code>independently_determined_contact_establishes_normalized_chiral_form</code><span aria-hidden="true"> · </span><code>chiral_dimensional_counting_does_not_establish_normalized_potential</code><span aria-hidden="true"> · </span><code>low_energy_counting_separates_perturbative_potential_from_full_dynamics</code><span aria-hidden="true"> · </span><code>chiral_potential_realizes_shared_finite_order_interaction</code><span aria-hidden="true"> · </span><code>iteration_realizes_shared_full_dynamics_completion</code><span aria-hidden="true"> · </span><code>low_energy_inputs_make_shared_mixed_dynamics_route_applicable</code><span aria-hidden="true"> · </span><code>low_energy_source_inputs_realize_effective_interaction_derivational_reduction</code><span aria-hidden="true"> · </span><code>low_energy_source_inputs_realize_structural_effective_interaction_dynamics_explanation</code><span aria-hidden="true"> · </span><code>egm1998_source_inputs_realize_source_effective_interaction_derivational_reduction</code><span aria-hidden="true"> · </span><code>egm1998_source_inputs_realize_source_structural_effective_interaction_dynamics_explanation</code><span aria-hidden="true"> · </span><code>low_energy_chiral_potential_realizes_shared_mixed_dynamics</code><span aria-hidden="true"> · </span><code>low_energy_chiral_potential_exhibits_nonvacuous_shared_effective_interaction_route</code><span aria-hidden="true"> · </span><code>established_low_energy_chiral_potential_realizes_every_shared_technical_claim</code><span aria-hidden="true"> · </span><code>low_energy_chiral_potential_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>low_energy_chiral_potential_establishes_theory_model_grounded_dynamics</code><span aria-hidden="true"> · </span><code>grounded_low_energy_chiral_potential_transfers_every_shared_dynamics_claim</code><span aria-hidden="true"> · </span><code>bloch_horowitz_reduction_retains_energy_dependence</code><span aria-hidden="true"> · </span><code>bloch_horowitz_reduction_retains_printed_equation_five</code><span aria-hidden="true"> · </span><code>okubo_decoupling_yields_hermitian_energy_independent_hamiltonian</code><span aria-hidden="true"> · </span><code>okubo_decoupling_retains_printed_equations_nine_a_ten_and_fourteen</code><span aria-hidden="true"> · </span><code>chiral_projection_equations_are_recursively_constructible</code><span aria-hidden="true"> · </span><code>unitary_projection_yields_two_nucleon_potential_through_second_order</code><span aria-hidden="true"> · </span><code>two_nucleon_calculation_retains_printed_leading_equation_four_sixty_one</code><span aria-hidden="true"> · </span><code>two_nucleon_result_retains_spin_isospin_exchange_and_independent_contacts</code><span aria-hidden="true"> · </span><code>second_order_projection_graphs_exclude_nucleon_only_iteration_denominators</code><span aria-hidden="true"> · </span><code>reducible_and_irreducible_terms_cancel_leading_three_nucleon_force</code><span aria-hidden="true"> · </span><code>leading_three_body_cancellation_preserves_distinct_formalism_mechanisms</code><span aria-hidden="true"> · </span><code>three_body_cancellation_retains_opposite_printed_pion_energy_factors</code><span aria-hidden="true"> · </span><code>open_program_does_not_upgrade_future_work_to_completed_physics</code><span aria-hidden="true"> · </span><code>named_bloch_horowitz_reduction_does_not_supply_printed_equation_five</code><span aria-hidden="true"> · </span><code>named_okubo_decoupling_does_not_supply_printed_equations_nine_a_ten_and_fourteen</code><span aria-hidden="true"> · </span><code>named_leading_two_nucleon_potential_does_not_supply_equation_four_sixty_one</code><span aria-hidden="true"> · </span><code>perturbative_potential_does_not_imply_perturbative_full_dynamics</code><span aria-hidden="true"> · </span><code>on_shell_recoil_vanishing_does_not_imply_iteration_irrelevance</code><span aria-hidden="true"> · </span><code>leading_three_body_cancellation_does_not_remove_all_higher_orders</code><span aria-hidden="true"> · </span><code>energy_independent_effective_hamiltonian_is_not_just_projection_data</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems and alias (10)</h3>
+            <p class="identifier-run"><code>all_routes_are_semantically_realizable</code></p>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>low_energy_power_counting_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>bloch_horowitz_reduction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>unitary_decoupling_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>recursive_construction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>two_nucleon_potential_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>three_nucleon_cancellation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>program_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (16)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>routes_have_exact_dependency_closure</code><span aria-hidden="true"> · </span><code>source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>early_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>unitary_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>recursive_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>two_nucleon_formula_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>two_nucleon_comparison_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>two_nucleon_completion_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>late_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>energy_independent_potential_retains_unitary_calculation</code><span aria-hidden="true"> · </span><code>scope_outputs_retain_open_obligations</code><span aria-hidden="true"> · </span><code>current_extension_remains_an_author_expectation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (55)</h3>
+            <p class="identifier-run"><code>lowEnergyChiralSetup</code><span aria-hidden="true"> · </span><code>chiralPowerCountingCalculation</code><span aria-hidden="true"> · </span><code>finiteContributionsAtEveryOrder</code><span aria-hidden="true"> · </span><code>sharedPowerCountingRealization</code><span aria-hidden="true"> · </span><code>perturbativePotentialConstruction</code><span aria-hidden="true"> · </span><code>fullDynamicsNotPerturbative</code><span aria-hidden="true"> · </span><code>potentialIterationRequired</code><span aria-hidden="true"> · </span><code>blochHorowitzProjectionSetup</code><span aria-hidden="true"> · </span><code>blochHorowitzReductionCalculation</code><span aria-hidden="true"> · </span><code>printedBlochHorowitzPotentialEquationFive</code><span aria-hidden="true"> · </span><code>blochHorowitzEqualsOldFashioned</code><span aria-hidden="true"> · </span><code>reducedSchrodingerEquation</code><span aria-hidden="true"> · </span><code>blochHorowitzEnergyDependent</code><span aria-hidden="true"> · </span><code>blochHorowitzNonHermitian</code><span aria-hidden="true"> · </span><code>blochHorowitzWaveFunctionsNonorthonormal</code><span aria-hidden="true"> · </span><code>unitaryProjectionSetup</code><span aria-hidden="true"> · </span><code>okuboUnitaryCalculation</code><span aria-hidden="true"> · </span><code>printedOkuboEquationsNineATenAndFourteen</code><span aria-hidden="true"> · </span><code>okuboTransformationUnitary</code><span aria-hidden="true"> · </span><code>transformedSubspacesDecoupled</code><span aria-hidden="true"> · </span><code>effectiveHamiltonianFormula</code><span aria-hidden="true"> · </span><code>effectiveHamiltonianHermitian</code><span aria-hidden="true"> · </span><code>effectiveHamiltonianEnergyIndependent</code><span aria-hidden="true"> · </span><code>effectiveHamiltonianWaveFunctionsOrthonormal</code><span aria-hidden="true"> · </span><code>pionNumberDecomposition</code><span aria-hidden="true"> · </span><code>projectedRecursionCalculation</code><span aria-hidden="true"> · </span><code>finiteProjectedOperatorsAtEachOrder</code><span aria-hidden="true"> · </span><code>projectedEquationsSolvedRecursively</code><span aria-hidden="true"> · </span><code>projectedOperatorsUseEarlierData</code><span aria-hidden="true"> · </span><code>equalVertexDenominatorStructure</code><span aria-hidden="true"> · </span><code>twoNucleonCalculation</code><span aria-hidden="true"> · </span><code>printedLeadingTwoNucleonPotentialEquationFourSixtyOne</code><span aria-hidden="true"> · </span><code>leadingTwoNucleonFormula</code><span aria-hidden="true"> · </span><code>secondOrderTwoNucleonFormula</code><span aria-hidden="true"> · </span><code>leadingOnePionExchangeAndContact</code><span aria-hidden="true"> · </span><code>parityForbiddenIntermediateOrder</code><span aria-hidden="true"> · </span><code>leadingFormalismAgreement</code><span aria-hidden="true"> · </span><code>secondOrderTermContent</code><span aria-hidden="true"> · </span><code>recoilTreatmentDistinction</code><span aria-hidden="true"> · </span><code>irreducibleUnphysicalCut</code><span aria-hidden="true"> · </span><code>completePotentialCutCancellation</code><span aria-hidden="true"> · </span><code>loopRenormalization</code><span aria-hidden="true"> · </span><code>completeSecondOrderPotential</code><span aria-hidden="true"> · </span><code>threeNucleonCalculation</code><span aria-hidden="true"> · </span><code>nonlinearThreeBodyCancellation</code><span aria-hidden="true"> · </span><code>linearThreeBodyCancellation</code><span aria-hidden="true"> · </span><code>contactThreeBodyCancellation</code><span aria-hidden="true"> · </span><code>leadingThreeBodyPotentialZero</code><span aria-hidden="true"> · </span><code>distinctCancellationMechanisms</code><span aria-hidden="true"> · </span><code>openProgramAssessment</code><span aria-hidden="true"> · </span><code>regularizationProgramOpen</code><span aria-hidden="true"> · </span><code>deltaInclusionOpen</code><span aria-hidden="true"> · </span><code>numericalCalculationOpen</code><span aria-hidden="true"> · </span><code>firstStepOnly</code><span aria-hidden="true"> · </span><code>exchangeCurrentExtensionExpected</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (55)</h3>
+            <p class="identifier-run"><code>chiralSetup</code><span aria-hidden="true"> · </span><code>powerCountingCalculation</code><span aria-hidden="true"> · </span><code>finiteAtEveryOrder</code><span aria-hidden="true"> · </span><code>sharedCounting</code><span aria-hidden="true"> · </span><code>perturbativePotential</code><span aria-hidden="true"> · </span><code>nonperturbativeDynamics</code><span aria-hidden="true"> · </span><code>iterationRequired</code><span aria-hidden="true"> · </span><code>bhSetup</code><span aria-hidden="true"> · </span><code>bhCalculation</code><span aria-hidden="true"> · </span><code>bhPotentialFormula</code><span aria-hidden="true"> · </span><code>bhOldFashionedEquivalence</code><span aria-hidden="true"> · </span><code>bhReducedEquation</code><span aria-hidden="true"> · </span><code>bhEnergyDependence</code><span aria-hidden="true"> · </span><code>bhNonHermiticity</code><span aria-hidden="true"> · </span><code>bhNonorthonormality</code><span aria-hidden="true"> · </span><code>unitarySetup</code><span aria-hidden="true"> · </span><code>unitaryCalculation</code><span aria-hidden="true"> · </span><code>unitaryFormula</code><span aria-hidden="true"> · </span><code>unitaryTransformation</code><span aria-hidden="true"> · </span><code>decoupledSubspaces</code><span aria-hidden="true"> · </span><code>effectiveHamiltonianExpression</code><span aria-hidden="true"> · </span><code>hermitianHamiltonian</code><span aria-hidden="true"> · </span><code>energyIndependentHamiltonian</code><span aria-hidden="true"> · </span><code>orthonormalHamiltonianWaveFunctions</code><span aria-hidden="true"> · </span><code>pionDecomposition</code><span aria-hidden="true"> · </span><code>recursionCalculation</code><span aria-hidden="true"> · </span><code>finiteOperators</code><span aria-hidden="true"> · </span><code>recursiveSolution</code><span aria-hidden="true"> · </span><code>earlierData</code><span aria-hidden="true"> · </span><code>equalVerticesAndDenominators</code><span aria-hidden="true"> · </span><code>twoNCalculation</code><span aria-hidden="true"> · </span><code>leadingTwoNPrintedFormula</code><span aria-hidden="true"> · </span><code>leadingTwoNFormula</code><span aria-hidden="true"> · </span><code>secondTwoNFormula</code><span aria-hidden="true"> · </span><code>leadingTermContent</code><span aria-hidden="true"> · </span><code>parityGap</code><span aria-hidden="true"> · </span><code>leadingAgreement</code><span aria-hidden="true"> · </span><code>secondTermContent</code><span aria-hidden="true"> · </span><code>recoilDistinction</code><span aria-hidden="true"> · </span><code>irreducibleCut</code><span aria-hidden="true"> · </span><code>cutCancellation</code><span aria-hidden="true"> · </span><code>renormalizedLoops</code><span aria-hidden="true"> · </span><code>secondOrderComplete</code><span aria-hidden="true"> · </span><code>threeNCalculation</code><span aria-hidden="true"> · </span><code>nonlinearCancellation</code><span aria-hidden="true"> · </span><code>linearCancellation</code><span aria-hidden="true"> · </span><code>contactCancellation</code><span aria-hidden="true"> · </span><code>leadingThreeNZero</code><span aria-hidden="true"> · </span><code>mechanismDistinction</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>regularizationOpen</code><span aria-hidden="true"> · </span><code>deltaOpen</code><span aria-hidden="true"> · </span><code>numericsOpen</code><span aria-hidden="true"> · </span><code>firstStep</code><span aria-hidden="true"> · </span><code>currentExtensionExpectation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (55)</h3>
+            <p class="identifier-run"><code>stateChiralSetup</code><span aria-hidden="true"> · </span><code>statePowerCountingCalculation</code><span aria-hidden="true"> · </span><code>deriveFiniteAtEveryOrder</code><span aria-hidden="true"> · </span><code>realizeSharedCounting</code><span aria-hidden="true"> · </span><code>derivePerturbativePotential</code><span aria-hidden="true"> · </span><code>excludePerturbativeFullDynamics</code><span aria-hidden="true"> · </span><code>deriveIterationRequirement</code><span aria-hidden="true"> · </span><code>stateBhSetup</code><span aria-hidden="true"> · </span><code>stateBhCalculation</code><span aria-hidden="true"> · </span><code>retainPrintedBhPotentialFormula</code><span aria-hidden="true"> · </span><code>deriveBhOldFashionedEquivalence</code><span aria-hidden="true"> · </span><code>deriveBhReducedEquation</code><span aria-hidden="true"> · </span><code>deriveBhEnergyDependence</code><span aria-hidden="true"> · </span><code>deriveBhNonHermiticity</code><span aria-hidden="true"> · </span><code>deriveBhNonorthonormality</code><span aria-hidden="true"> · </span><code>stateUnitarySetup</code><span aria-hidden="true"> · </span><code>stateUnitaryCalculation</code><span aria-hidden="true"> · </span><code>retainPrintedUnitaryFormula</code><span aria-hidden="true"> · </span><code>deriveUnitaryTransformation</code><span aria-hidden="true"> · </span><code>deriveDecoupledSubspaces</code><span aria-hidden="true"> · </span><code>deriveEffectiveHamiltonianExpression</code><span aria-hidden="true"> · </span><code>deriveHermitianHamiltonian</code><span aria-hidden="true"> · </span><code>deriveEnergyIndependentHamiltonian</code><span aria-hidden="true"> · </span><code>deriveOrthonormalHamiltonianWaveFunctions</code><span aria-hidden="true"> · </span><code>statePionDecomposition</code><span aria-hidden="true"> · </span><code>stateRecursionCalculation</code><span aria-hidden="true"> · </span><code>deriveFiniteOperators</code><span aria-hidden="true"> · </span><code>deriveRecursiveSolution</code><span aria-hidden="true"> · </span><code>deriveEarlierDataDependence</code><span aria-hidden="true"> · </span><code>deriveEqualVertexDenominatorStructure</code><span aria-hidden="true"> · </span><code>stateTwoNCalculation</code><span aria-hidden="true"> · </span><code>retainPrintedLeadingTwoNFormula</code><span aria-hidden="true"> · </span><code>deriveLeadingTwoNFormula</code><span aria-hidden="true"> · </span><code>deriveSecondTwoNFormula</code><span aria-hidden="true"> · </span><code>deriveLeadingTermContent</code><span aria-hidden="true"> · </span><code>deriveParityGap</code><span aria-hidden="true"> · </span><code>deriveLeadingAgreement</code><span aria-hidden="true"> · </span><code>deriveSecondTermContent</code><span aria-hidden="true"> · </span><code>deriveRecoilDistinction</code><span aria-hidden="true"> · </span><code>exposeIrreducibleCut</code><span aria-hidden="true"> · </span><code>deriveCutCancellation</code><span aria-hidden="true"> · </span><code>deriveLoopRenormalization</code><span aria-hidden="true"> · </span><code>deriveSecondOrderCompleteness</code><span aria-hidden="true"> · </span><code>stateThreeNCalculation</code><span aria-hidden="true"> · </span><code>deriveNonlinearCancellation</code><span aria-hidden="true"> · </span><code>deriveLinearCancellation</code><span aria-hidden="true"> · </span><code>deriveContactCancellation</code><span aria-hidden="true"> · </span><code>deriveLeadingThreeNZero</code><span aria-hidden="true"> · </span><code>preserveMechanismDistinction</code><span aria-hidden="true"> · </span><code>stateScopeAssessment</code><span aria-hidden="true"> · </span><code>retainRegularizationObligation</code><span aria-hidden="true"> · </span><code>retainDeltaObligation</code><span aria-hidden="true"> · </span><code>retainNumericalObligation</code><span aria-hidden="true"> · </span><code>classifyAsFirstStep</code><span aria-hidden="true"> · </span><code>recordCurrentExtensionExpectation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (7)</h3>
+            <p class="identifier-run"><code>lowEnergyPowerCounting</code><span aria-hidden="true"> · </span><code>blochHorowitzReduction</code><span aria-hidden="true"> · </span><code>unitaryDecoupling</code><span aria-hidden="true"> · </span><code>recursiveConstruction</code><span aria-hidden="true"> · </span><code>twoNucleonPotential</code><span aria-hidden="true"> · </span><code>threeNucleonCancellation</code><span aria-hidden="true"> · </span><code>programScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (7)</h3>
+            <p class="identifier-run"><code>finiteOrderChiralExpansion</code><span aria-hidden="true"> · </span><code>energyDependentProjection</code><span aria-hidden="true"> · </span><code>hermitianUnitaryProjection</code><span aria-hidden="true"> · </span><code>pionSectorRecursion</code><span aria-hidden="true"> · </span><code>twoBodyPotentialCalculation</code><span aria-hidden="true"> · </span><code>leadingThreeBodyCancellation</code><span aria-hidden="true"> · </span><code>explicitOpenProgram</code></p>
+          </div>
+        </div>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (9)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>low_energy_power_counting_route_is_semantically_realized</code>, <code>bloch_horowitz_reduction_route_is_semantically_realized</code>, <code>unitary_decoupling_route_is_semantically_realized</code>, <code>recursive_construction_route_is_semantically_realized</code>, <code>two_nucleon_potential_route_is_semantically_realized</code>, <code>three_nucleon_cancellation_route_is_semantically_realized</code>, <code>program_scope_route_is_semantically_realized</code>, <code>all_routes_are_semantically_realizable</code></p></div>
+      </section>
+    </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="lowEnergyPowerCounting">
+        <h3 data-route-field="identifier"><code>lowEnergyPowerCounting</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>finiteOrderChiralExpansion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateChiralSetup</code>, <code>statePowerCountingCalculation</code>, <code>deriveFiniteAtEveryOrder</code>, <code>realizeSharedCounting</code>, <code>derivePerturbativePotential</code>, <code>excludePerturbativeFullDynamics</code>, <code>deriveIterationRequirement</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>chiralSetup</code>, <code>finiteAtEveryOrder</code>, <code>sharedCounting</code>, <code>perturbativePotential</code>, <code>nonperturbativeDynamics</code>, <code>iterationRequired</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="blochHorowitzReduction">
+        <h3 data-route-field="identifier"><code>blochHorowitzReduction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>energyDependentProjection</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateBhSetup</code>, <code>stateBhCalculation</code>, <code>retainPrintedBhPotentialFormula</code>, <code>deriveBhOldFashionedEquivalence</code>, <code>deriveBhReducedEquation</code>, <code>deriveBhEnergyDependence</code>, <code>deriveBhNonHermiticity</code>, <code>deriveBhNonorthonormality</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>bhOldFashionedEquivalence</code>, <code>bhReducedEquation</code>, <code>bhEnergyDependence</code>, <code>bhNonHermiticity</code>, <code>bhNonorthonormality</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="unitaryDecoupling">
+        <h3 data-route-field="identifier"><code>unitaryDecoupling</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>hermitianUnitaryProjection</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateUnitarySetup</code>, <code>stateUnitaryCalculation</code>, <code>retainPrintedUnitaryFormula</code>, <code>deriveUnitaryTransformation</code>, <code>deriveDecoupledSubspaces</code>, <code>deriveEffectiveHamiltonianExpression</code>, <code>deriveHermitianHamiltonian</code>, <code>deriveEnergyIndependentHamiltonian</code>, <code>deriveOrthonormalHamiltonianWaveFunctions</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>unitaryTransformation</code>, <code>decoupledSubspaces</code>, <code>effectiveHamiltonianExpression</code>, <code>hermitianHamiltonian</code>, <code>energyIndependentHamiltonian</code>, <code>orthonormalHamiltonianWaveFunctions</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="recursiveConstruction">
+        <h3 data-route-field="identifier"><code>recursiveConstruction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>pionSectorRecursion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>lowEnergyPowerCounting</code>, <code>unitaryDecoupling</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePionDecomposition</code>, <code>stateRecursionCalculation</code>, <code>deriveFiniteOperators</code>, <code>deriveRecursiveSolution</code>, <code>deriveEarlierDataDependence</code>, <code>deriveEqualVertexDenominatorStructure</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>finiteOperators</code>, <code>recursiveSolution</code>, <code>earlierData</code>, <code>equalVerticesAndDenominators</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="twoNucleonPotential">
+        <h3 data-route-field="identifier"><code>twoNucleonPotential</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>twoBodyPotentialCalculation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>lowEnergyPowerCounting</code>, <code>unitaryDecoupling</code>, <code>recursiveConstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateTwoNCalculation</code>, <code>retainPrintedLeadingTwoNFormula</code>, <code>deriveLeadingTwoNFormula</code>, <code>deriveSecondTwoNFormula</code>, <code>deriveLeadingTermContent</code>, <code>deriveParityGap</code>, <code>deriveLeadingAgreement</code>, <code>deriveSecondTermContent</code>, <code>deriveRecoilDistinction</code>, <code>exposeIrreducibleCut</code>, <code>deriveCutCancellation</code>, <code>deriveLoopRenormalization</code>, <code>deriveSecondOrderCompleteness</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>leadingTwoNFormula</code>, <code>secondTwoNFormula</code>, <code>leadingTermContent</code>, <code>parityGap</code>, <code>leadingAgreement</code>, <code>secondTermContent</code>, <code>recoilDistinction</code>, <code>irreducibleCut</code>, <code>cutCancellation</code>, <code>renormalizedLoops</code>, <code>secondOrderComplete</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="threeNucleonCancellation">
+        <h3 data-route-field="identifier"><code>threeNucleonCancellation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>leadingThreeBodyCancellation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>twoNucleonPotential</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateThreeNCalculation</code>, <code>deriveNonlinearCancellation</code>, <code>deriveLinearCancellation</code>, <code>deriveContactCancellation</code>, <code>deriveLeadingThreeNZero</code>, <code>preserveMechanismDistinction</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>nonlinearCancellation</code>, <code>linearCancellation</code>, <code>contactCancellation</code>, <code>leadingThreeNZero</code>, <code>mechanismDistinction</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="programScope">
+        <h3 data-route-field="identifier"><code>programScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>explicitOpenProgram</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScopeAssessment</code>, <code>retainRegularizationObligation</code>, <code>retainDeltaObligation</code>, <code>retainNumericalObligation</code>, <code>classifyAsFirstStep</code>, <code>recordCurrentExtensionExpectation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>regularizationOpen</code>, <code>deltaOpen</code>, <code>numericsOpen</code>, <code>firstStep</code>, <code>currentExtensionExpectation</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong> This edition translates
+      proposition-valued Lean content into expository physics prose while preserving
+      the typed Bloch–Horowitz direct-plus-resolvent formula, the typed Okubo
+      restriction/decoupling/effective-Hamiltonian formulas, the typed leading
+      two-nucleon contact-minus-one-pion-exchange formula, the
+      interaction/dynamics split, projection-route differences, finite-order scope,
+      cancellation mechanisms, and open-program status.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/EpelbaumGloeckleMeissner1998.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/EpelbaumGloeckleMeissner1998/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/EpelbaumGloeckleMeissner1998/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-chiral","label":"Setup: low-energy chiral","terms":["low-energy chiral setup","chiral pion–nucleon Hamiltonian","derivative-coupled pions"]},
+      {"target":"concept-counting","label":"Method: power counting","terms":["finite-order power counting","shared counting","finite contributions"]},
+      {"target":"concept-mixed","label":"Structure: mixed dynamics","terms":["mixed interaction/dynamics","nonperturbative full dynamics","perturbative potential"]},
+      {"target":"concept-projection","label":"Setup: projections","terms":["complementary projection","complementary subspaces","η projector"]},
+      {"target":"concept-bh","label":"Method: Bloch–Horowitz","terms":["Bloch–Horowitz reduction","Bloch–Horowitz elimination","energy-dependent projection"]},
+      {"target":"concept-okubo","label":"Method: Okubo decoupling","terms":["Okubo unitary decoupling","Okubo calculation","unitary effective Hamiltonian"]},
+      {"target":"concept-recursion","label":"Method: pion recursion","terms":["pion-sector recursion","recursive pion-sector construction","recursive construction"]},
+      {"target":"concept-two-n","label":"Result: two-nucleon potential","terms":["two-nucleon potential","two-body potential","two-nucleon result"]},
+      {"target":"concept-recoil","label":"Distinction: recoil","terms":["recoil distinction","recoil term","reappears under iteration"]},
+      {"target":"concept-cut","label":"Cancellation: unphysical cut","terms":["unphysical-cut cancellation","unphysical single-pion cut","cut cancellation"]},
+      {"target":"concept-three-n","label":"Result: three-body cancellation","terms":["leading three-body cancellation","three-nucleon cancellation","leading three-nucleon order"]},
+      {"target":"concept-mechanism","label":"Distinction: mechanisms","terms":["cancellation-mechanism distinction","distinct cancellation mechanisms","formalism distinction"]},
+      {"target":"concept-open","label":"Scope: open program","terms":["open program","first step","unfinished work"]},
+      {"target":"concept-shared","label":"Framework: effective interaction","terms":["shared effective-interaction model","shared model","reusable effective-interaction model"]},
+      {"target":"eq-counting","label":"Equation 1: finite counting","terms":["positive vertex dimension","finite-order interaction"]},
+      {"target":"eq-iteration","label":"Equation 2: iteration","terms":["Lippmann–Schwinger equation","generation by iteration"]},
+      {"target":"eq-bh","label":"Equation 3: Bloch–Horowitz","terms":["non-Hermiticity","nonorthonormal nucleonic wave functions"]},
+      {"target":"eq-okubo","label":"Equation 4: Okubo","terms":["energy independent","orthonormal effective-Hamiltonian wave functions"]},
+      {"target":"eq-recursion","label":"Equation 5: recursion","terms":["equal numbers of vertices and denominators","earlier data"]},
+      {"target":"eq-two-nucleon","label":"Equation 6: two-nucleon terms","terms":["one-pion exchange","reorthonormalization terms"]},
+      {"target":"eq-three-nucleon","label":"Equation 7: three-body zero","terms":["contact-mediated pair","nonlinear time-ordering"]},
+      {"target":"eq-program","label":"Equation 8: open program","terms":["Delta inclusion","exchange-current extension"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

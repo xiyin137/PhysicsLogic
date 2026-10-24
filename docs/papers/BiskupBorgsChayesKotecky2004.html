@@ -1,0 +1,1027 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Biskup, Borgs, Chayes, and Kotecky's 2004 Pirogov–Sinai analysis of partition-function zeros.">
+  <title>Partition Function Zeros at First-Order Phase Transitions — The Logical Anatomy of BBCK 2004</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 019</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Equilibrium statistical mechanics</p>
+      <h1>Partition Function Zeros at First-Order Phase Transitions</h1>
+      <p class="subtitle">
+        The logical anatomy of the Pirogov–Sinai route from low-temperature
+        contours to metastable phase sums, zero accumulation, and model-specific
+        zero loci
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Marek Biskup, Christian Borgs, Jennifer T. Chayes, and Roman Kotecký</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.BiskupBorgsChayesKotecky2004</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">Controlled low-temperature phase sums, together with an imported zero-location theorem, place periodic zeros near coexistence and relate their accumulation to first-order phase boundaries</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">8 routes · 28 semantic claims · 13 formal countermodels · 1 imported analytic theorem · 1 explicit physical bridge</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization begins with finite-state, finite-range,
+          translation-invariant lattice models in dimension at least two, placed
+          on periodic tori in a low-temperature complex control domain.
+          Assumption C adds finitely many ground-state orbits, holomorphic ground
+          and excitation weights, uniform logarithmic-derivative bounds, Peierls
+          suppression, pairwise nondegeneracy, and strict convexity near
+          multiple-phase points. A supplied contour calculation gives an exact
+          compatible-contour representation. Supplied cluster and metastable
+          calculations then yield a convergent truncated expansion, suppression
+          of large unstable contours, derivative control, and phase-indexed
+          metastable weights whose maximal magnitude characterizes stability.
+          At a selected physical control, two distinct stable and distinguishable
+          phases are interpreted as distinct infinite-volume Gibbs states in
+          physical coexistence on a phase boundary. Independently, the periodic
+          finite-volume partition function is represented by a metastable phase
+          sum only when its linear size exceeds the explicit threshold and its
+          complex control belongs to the selected almost-stable phase-subset
+          domain. The source keeps kappa equal to one quarter of the contour
+          suppression parameter, excludes closed half-width neighborhoods of
+          every competing phase, makes the finite partition analytic on the
+          larger epsilon-extended complex domain, constructs analytic nonzero
+          finite metastable weights, and retains their separate logarithmic,
+          derivative, and phase-overlap bounds. The resulting phase sum has
+          the full factorial-volume exponential bound for every remainder
+          derivative. Regular finite
+          partition data at physical controls instead come from the finite
+          lattice setup independently of that restricted complex theorem.
+          The decisive analytic zero-location step is not proved from that phase
+          sum in this Lean module: it is an explicit hypothesis imported from the
+          authors’ preceding paper. Applying it places periodic zeros near the
+          coexistence set, supplies inverse-volume spacing, a density, a
+          stable-phase multiplicity bound, boundary-to-zero accumulation, and
+          zero-accumulation-to-singularity. The imported hypothesis additionally
+          places actual zeros exponentially close to solutions of the two-phase
+          zero equations, although the named main result does not project that
+          clause. The standard Ising application needs plus–minus symmetry to
+          obtain exact unit-circle location together with spacing and density;
+          a perturbed Ising model retains near-coexistence localization but gets
+          the circle only conditionally on symmetry. At a Blume–Capel three-phase
+          point, zeros concentrate on two curves meeting at bifurcation points.
+          The scope route keeps the theorem low-temperature, denies all-temperature
+          Potts control, and does not claim exponential precision at multiple
+          points.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement,
+        dependency, equation-level paraphrase, epistemic qualifier, and source
+        locator in this edition is taken only from
+        <code>BiskupBorgsChayesKotecky2004.lean</code>,
+        <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Displayed
+        equations are physics-paper schematics for proposition-valued Lean
+        predicates; they do not add analytic formulas absent from those files.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#assumption-c">2 · Assumption C and contours</a>
+      <a href="#metastability">3 · Clusters and metastability</a>
+      <a href="#coexistence">4 · Physical coexistence</a>
+      <a href="#torus-sum">5 · Periodic phase sum</a>
+      <a href="#zero-location">6 · Zero location</a>
+      <a href="#applications">7 · Applications</a>
+      <a href="#scope-boundaries">8 · Scope and boundaries</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>The phase-sum construction and the zero theorem are separate logical engines</h2>
+        </div>
+
+        <p class="lead dropcap">
+          The paper’s internal low-temperature machinery constructs exact contours,
+          controlled clusters, metastable weights, physical coexistence, and a
+          periodic phase sum. The passage from that sum to the location and
+          multiplicity of complex zeros crosses a clearly marked provenance
+          boundary: it invokes the authors’ preceding general theorem. Three
+          applications then specialize the resulting zero control, while an
+          independent scope route records what has not been established.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy">
+            <strong>Low-temperature model and Assumption C</strong>
+            <span>finite-state lattice system · holomorphic weights · Peierls suppression · nondegeneracy · convexity</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary">
+            <strong>Exact contours → controlled clusters → metastable weights</strong>
+            <span>compatible contour sum · truncation · convergence · derivative bounds · stability criterion</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-columns">
+            <div class="route-node mode">
+              <strong>Physical coexistence branch</strong>
+              <span>two stable distinguishable phases → Gibbs states → phase boundary</span>
+            </div>
+            <div class="route-node extension">
+              <strong>Periodic-torus branch</strong>
+              <span>metastable phase sum + exponentially small remainder + derivative control</span>
+            </div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node entropy">
+            <strong>Imported preceding zero-location theorem</strong>
+            <span>destructive-interference equations · zero proximity · spacing · density · multiplicity</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary">
+            <strong>Partition-zero control and boundary correspondence</strong>
+            <span>near-coexistence zeros · accumulation · limiting singularity · Ising and Blume–Capel consequences</span>
+          </div>
+          <div class="route-independent">
+            <div class="route-node">
+              <strong>Independent limitations route</strong>
+              <span>low temperature only · symmetry needed for exact circle · no all-temperature Potts theorem · limited multiple-point precision</span>
+            </div>
+          </div>
+          <figcaption id="route-caption">
+            Figure 1. The eight source-mapped routes. The two middle branches are
+            both required by the zero-location application. Their conjunction
+            still does not prove the analytic zero theorem; that theorem is an
+            explicit imported premise.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>What the status prevents us from claiming</th></tr></thead>
+          <tbody>
+            <tr><td>Model class</td><td><span class="status principle">physical principle</span></td><td>The formalization selects the intended low-temperature lattice setting; it does not derive that setting.</td></tr>
+            <tr><td>Assumption C</td><td><span class="status approximation">controlled approximation</span></td><td>Its analytic and Peierls conditions remain explicit hypotheses.</td></tr>
+            <tr><td>Contours, clusters, and metastable weights</td><td><span class="status paper-derivation">paper calculations</span></td><td>The proposition-valued calculation objects are supplied as exact theorem parameters.</td></tr>
+            <tr><td>Stable labels to Gibbs coexistence</td><td><span class="status interpretation">interpretive inference</span></td><td>Physical coexistence is not obtained from maximal weights without the stated interpretation.</td></tr>
+            <tr><td>Periodic torus phase sum</td><td><span class="status paper-derivation">paper calculation</span></td><td>A controlled phase sum alone is not a zero-location proof.</td></tr>
+            <tr><td>Phase sum to complex zeros</td><td><span class="status principle">imported result</span></td><td>The analytic zero theorem is not silently attributed to Theorem B.</td></tr>
+            <tr><td>Ising and Blume–Capel outputs</td><td><span class="status paper-derivation">specialized calculations</span></td><td>Each conclusion keeps its model-specific Assumption C and symmetry or three-phase premise.</td></tr>
+            <tr><td>Temperature and precision limits</td><td><span class="status open">open obligation</span></td><td>No all-temperature or multiple-point exponential-precision upgrade is made.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="assumption-c">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>Assumption C packages the analytic and low-temperature control needed by the contour model</h2>
+        </div>
+
+        <p class="lead">
+          The base model is a finite-spin, finite-range, translation-invariant
+          lattice system in dimension at least two. It comes with a periodic-torus
+          family, a low-temperature regime in which the description is valid, and
+          a selected complex control region.
+        </p>
+
+        <div class="assumption-panel">
+          <h3>Complete Lean content of the selected lattice setup</h3>
+          <ul class="assumption-list">
+            <li><strong>Finite local data:</strong> the spin state space is finite.</li>
+            <li><strong>Geometry:</strong> the lattice dimension is at least two.</li>
+            <li><strong>Interaction:</strong> it is finite range and translation invariant.</li>
+            <li><strong>Finite volumes:</strong> the model admits a periodic-torus family.</li>
+            <li><strong>Regime:</strong> the model is valid in the selected low-temperature regime.</li>
+            <li><strong>Complex control:</strong> the selected region is a complex control domain for the model.</li>
+          </ul>
+          <span class="source-anchor"><code>FiniteRangeLatticeSetup</code> · Section 1.2, pp. 101–104</span>
+        </div>
+
+        <p>
+          Assumption C includes that entire setup and adds seven controls. In the
+          compact language of a physics paper, its logical conjunction is
+        </p>
+
+        <div class="equation" id="eq-assumption-c">
+          C = L<sub>finite range</sub>
+          + N<sub>ground-state orbits</sub>&lt;∞
+          + holomorphy<sub>ground, excitation</sub>
+          + uniform log-derivative control
+          + Peierls suppression
+          + pairwise nondegeneracy
+          + strict convexity<sub>multiple phase</sub>.
+          <span class="condition">a conjunction of hypotheses, not a numerical sum</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>
+          More explicitly, the ground-state orbits must be finite in number;
+          both ground-state and excitation weights must be holomorphic in the
+          selected region; their logarithmic derivatives must be uniformly
+          controlled; contours must be Peierls suppressed at low temperature;
+          competing phase weights must be pairwise nondegenerate; and their
+          geometry must be strictly convex at multiple-phase points.
+        </p>
+
+        <div class="logic-note warning">
+          <h3>What Assumption C does not contain</h3>
+          <p>
+            It does not itself contain an exact contour representation, a cluster
+            expansion, metastable analyticity, or any zero locations. Those are
+            distinct downstream calculation outputs. The countermodels at the end
+            of the Lean file enforce the first two separations explicitly.
+          </p>
+        </div>
+
+        <h3>Exact compatible-contour representation</h3>
+        <p>
+          A paper calculation is stated for every description satisfying
+          Assumption C. Its output is exactly twofold: compatibility of contours
+          is defined, and the contour representation is exact. The Lean theorem
+          performs only the logically transparent application of that supplied
+          calculation to the selected description.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Contour-representation theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>Assumption C plus the contour calculation yields a compatible and exact contour model.</p>
+          <span class="source-anchor"><code>assumption_c_and_contour_calculation_give_exact_contour_model</code> · Section 3.1 and Proposition 3.3, pp. 115–119</span>
+        </div>
+      </section>
+
+      <section id="metastability">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>Truncation and cluster expansion turn exact contours into controlled metastable weights</h2>
+        </div>
+
+        <p class="lead">
+          The second route consumes the exact contour representation. A supplied
+          cluster calculation returns four controls: convergence in the selected
+          low-temperature regime, defined truncated contour weights, suppression
+          of large unstable contours, and derivative bounds.
+        </p>
+
+        <div class="proof-chain">
+          <div class="proof-step">
+            <span class="eyebrow">Input</span>
+            <strong>Assumption C and exact contours</strong>
+            <p>Analytic weights, Peierls control, and a compatible contour sum.</p>
+          </div>
+          <div class="chain-arrow" aria-hidden="true">→</div>
+          <div class="proof-step">
+            <span class="eyebrow">Cluster calculation</span>
+            <strong>Truncate unstable contours and expand</strong>
+            <p>Convergence, suppression, and contour derivative control are supplied.</p>
+          </div>
+          <div class="chain-arrow" aria-hidden="true">→</div>
+          <div class="proof-step">
+            <span class="eyebrow">Theorem A route</span>
+            <strong>Construct phase-indexed metastable weights</strong>
+            <p>Holomorphy, ground-state proximity, derivative bounds, and stability identification.</p>
+          </div>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Controlled cluster expansion</span><span class="status deduction">Lean checked</span></div>
+          <p>The cluster calculation, applied to Assumption C and the contour result, gives all four cluster controls as a single conjunction.</p>
+          <span class="source-anchor"><code>contour_representation_and_cluster_expansion_control_all_contours</code> · Sections 3.3 and 4.1; Lemmas 3.8–3.10</span>
+        </div>
+
+        <p>
+          The metastable calculation is then universally quantified over phases.
+          For every phase label, it supplies a weight holomorphic near stability,
+          close to its ground-state weight, and differentiably controlled. At
+          every control value, the same result identifies thermodynamic stability
+          with maximal metastable magnitude:
+        </p>
+
+        <div class="equation" id="eq-stability">
+          phase m is stable at z
+          &nbsp;⇔&nbsp;
+          its metastable weight has maximal magnitude at z.
+          <span class="condition">for every phase m and every control z</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Controlled metastable-free-energy theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>Assumption C, controlled clusters, and the supplied metastable calculation establish all four phase-wise properties.</p>
+          <span class="source-anchor"><code>cluster_expansion_constructs_controlled_metastable_free_energies</code> · Section 4.2, pp. 130–136; Theorem A, pp. 107–109</span>
+        </div>
+
+        <p>
+          This is the analytic hinge of the paper’s internal construction. It
+          gives weights suitable for comparing phases and for forming a finite
+          torus phase sum. It still says nothing by itself about where cancellation
+          makes that sum vanish.
+        </p>
+      </section>
+
+      <section id="coexistence">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>Two maximal weights become physical coexistence only through a stated interpretation</h2>
+        </div>
+
+        <p class="lead">
+          The coexistence branch selects a control that is physical and lies in
+          the complex control region. At that point the first and second phases
+          are distinct, both stable, and physically distinguishable.
+        </p>
+
+        <div class="equation" id="eq-coexistence-setup">
+          z<sub>*</sub> physical and in-region,
+          &nbsp;m₁ ≠ m₂,
+          &nbsp;m₁ and m₂ stable,
+          &nbsp;m₁ distinguishable from m₂.
+          <span class="condition">the complete selected-coexistence setup</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>
+          A separate physical-phase interpretation consumes both the metastable
+          result and this setup. It supplies an infinite-volume Gibbs state for
+          each selected phase, declares physical coexistence at the control, and
+          declares the point to lie on a phase boundary. The Lean theorem checks
+          that this exact four-part output follows from the supplied interpretation.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Physical-coexistence theorem</span><span class="status interpretation">interpretive inference</span></div>
+          <p>Distinct, stable, distinguishable phases, together with the phase interpretation, yield two Gibbs states, physical coexistence, and a phase boundary.</p>
+          <span class="source-anchor"><code>distinguishable_stable_phases_realize_physical_coexistence</code> · discussion after Theorem A, pp. 109–110</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>Why the interpretation is explicit</h3>
+          <p>
+            The formalization refuses to identify a phase label, a maximal
+            analytic weight, and a physical Gibbs state by definition. Their
+            relation is represented by the named proposition
+            <code>PhysicalPhaseInterpretationCalculation</code>, so the physical
+            reading remains visible among the theorem parameters.
+          </p>
+        </div>
+      </section>
+
+      <section id="torus-sum">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>Theorem B controls the periodic partition function as a finite-volume phase sum</h2>
+        </div>
+
+        <p class="lead">
+          The periodic-torus branch applies only when the linear size satisfies
+          L &ge; L<sub>0</sub> and the selected complex control lies in
+          U<sub>&kappa;/L</sub>(Q), where &kappa; = &tau;/4. Every phase in Q
+          must be almost stable at width &kappa;/L, while every phase outside Q
+          must be absent even from the closed half-width stability region.
+          The finite partition function is analytic on the larger extended
+          complex domain. Its finite metastable weights are nonzero and
+          analytic, their logarithmic corrections obey the distinct
+          exp(-&tau;L/8) bound, normalized derivatives satisfy
+          (&ell;!)<sup>2</sup>M<sub>0</sub><sup>&ell;</sup>, and overlapping
+          phases preserve the &alpha; - 2exp(-&tau;/2) separation. The
+          Q-indexed phase sum then has its separate exp(-&tau;L/16)
+          remainder bound.
+        </p>
+
+        <p>
+          The source does not extend this approximation to smaller tori, to
+          arbitrary complex controls, or to thermodynamic regularity at a
+          complex zero. The Lean formalization retains the literal size,
+          domain, phase-subset, derivative-order, volume, and exponential
+          qualifications:
+        </p>
+
+        <div class="equation" id="eq-phase-sum">
+          L &ge; L<sub>0</sub>, &nbsp;
+          &kappa; = &tau;/4, &nbsp;
+          z &isin; U<sub>&kappa;/L</sub>(Q),
+          <br>
+          |log(&zeta;<sub>m</sub><sup>(L)</sup>/&zeta;<sub>m</sub>)|
+          &le; e<sup>-&tau;L/8</sup>, &nbsp;
+          |&part;<sub>z</sub><sup>&ell;</sup>&zeta;<sub>m</sub><sup>(L)</sup>/&zeta;<sub>m</sub><sup>(L)</sup>|
+          &le; (&ell;!)<sup>2</sup>M<sub>0</sub><sup>&ell;</sup>,
+          <br>
+          |&part;<sub>z</sub>log &zeta;<sub>m</sub><sup>(L)</sup>
+          - &part;<sub>z</sub>log &zeta;<sub>n</sub><sup>(L)</sup>|
+          &ge; &alpha; - 2e<sup>-&tau;/2</sup>,
+          <br>
+          Z<sub>L</sub><sup>per</sup>(z)
+          = &sum;<sub>m &isin; Q</sub>q<sub>m</sub>
+          [&zeta;<sub>m</sub><sup>(L)</sup>(z)]<sup>L<sup>d</sup></sup>
+          + &Xi;<sub>Q,L</sub>(z),
+          <br>
+          |&part;<sub>z</sub><sup>&ell;</sup>&Xi;<sub>Q,L</sub>(z)|
+          &le; &ell;!(C<sub>0</sub>L<sup>d</sup>)<sup>&ell;+1</sup>
+          &zeta;(z)<sup>L<sup>d</sup></sup>
+          (&sum;<sub>m</sub>q<sub>m</sub>)e<sup>-&tau;L/16</sup>.
+          <span class="condition">only above the selected threshold and inside the phase-subset-dependent almost-stable domain; no thermodynamic regularity is inferred at complex controls</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Controlled torus phase-sum theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>Assumption C on the epsilon-extended complex domain, controlled metastable weights, and the torus calculation establish all four numbered source conclusions: partition analyticity, analytic nonzero finite weights with their logarithmic and derivative bounds, phase-overlap nondegeneracy, and the domain-qualified phase sum with its exact remainder estimate. The unrestricted physical finite family is retained independently from the finite lattice setup.</p>
+          <span class="source-anchor"><code>metastable_weights_control_the_periodic_torus_partition_function</code> · Sections 4.4 and 5.3, pp. 141–151; Theorem B, pp. 110–112</span>
+        </div>
+
+        <div class="logic-note warning">
+          <h3>Theorem B is not yet a theorem about zero locations</h3>
+          <p>
+            The Lean countermodel <code>controlled_phase_sum_does_not_itself_locate_zeros</code>
+            encodes precisely this warning: knowing that phase weights and a
+            controlled sum exist does not supply the locations of its zeros.
+            Cancellation geometry requires a further analytic result.
+          </p>
+        </div>
+      </section>
+
+      <section id="zero-location">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>The main zero-control result is an application of an imported theorem, not a corollary of the phase sum alone</h2>
+        </div>
+
+        <p class="lead">
+          The imported proposition is an implication. Given the controlled torus
+          phase sum and the selected coexistence setup, it supplies seven outputs.
+          The first locates all periodic zeros near the coexistence set. The second
+          states that every solution of the encoded two-phase zero equations has
+          actual zeros exponentially close. The remaining five give spacing,
+          density, multiplicity, accumulation, and singularity control.
+        </p>
+
+        <div class="assumption-panel">
+          <h3>Exact output of the imported preceding theorem</h3>
+          <ul class="assumption-list">
+            <li>Every periodic zero of the selected model lies near its coexistence set.</li>
+            <li>For every encoded two-phase zero equation at the selected control, actual zeros are exponentially close to its solutions.</li>
+            <li>Along coexistence of the selected phases, zeros are spaced on the inverse-volume scale.</li>
+            <li>A zero density is defined along that coexistence locus.</li>
+            <li>Zero multiplicity is bounded by the number of stable phases.</li>
+            <li>A phase boundary at the selected control implies accumulation of finite-volume zeros there.</li>
+            <li>Such zero accumulation implies singularity of the limiting description.</li>
+          </ul>
+          <span class="source-anchor"><code>ImportedPreviousZeroLocationTheorem</code> · preceding paper’s main zero-location theorem; invoked in the 2004 paper’s Introduction and Section 2.3</span>
+        </div>
+
+        <p>
+          The source map describes the two-phase mechanism as equal-magnitude and
+          destructive-phase equations. The Lean semantics deliberately leaves the
+          equation type abstract. Thus the most specific equation justified here is
+        </p>
+
+        <div class="equation" id="eq-two-phase-zeros">
+          equal metastable magnitudes
+          &nbsp;+&nbsp;
+          destructive relative phase
+          &nbsp;⇒&nbsp;
+          nearby actual finite-volume zeros.
+          <span class="condition">schematic content of the encoded two-phase zero equations; analytic proximity is imported</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <h3>What the named main result retains</h3>
+        <p>
+          The theorem application projects six of the seven imported outputs into
+          <code>PartitionZeroControlResult</code>: near-coexistence localization,
+          inverse-volume spacing, defined density, the stable-phase multiplicity
+          bound, boundary-to-accumulation, and accumulation-to-singularity. It
+          does <em>not</em> project the equation-solution proximity clause. That
+          clause remains available in the imported hypothesis and in the route’s
+          provenance, but it is not a field of the named main result.
+        </p>
+
+        <div class="equation" id="eq-boundary-chain">
+          first-order phase boundary
+          &nbsp;⇒&nbsp;
+          finite-volume zeros accumulate
+          &nbsp;⇒&nbsp;
+          limiting description is singular.
+          <span class="condition">the one-way implication chain exported by the main zero-control result</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Partition-zero control theorem</span><span class="status deduction">Lean checked application</span></div>
+          <p>The controlled phase sum, selected coexistence setup, and imported zero theorem yield exactly the six retained outputs.</p>
+          <span class="source-anchor"><code>controlled_phase_sum_and_imported_zero_theorem_locate_zeros</code> · Section 2.3, pp. 112–115</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Ordinary and source-sensitive partition-zero explanations</span><span class="status deduction">one-way pre-endpoint explanation</span></div>
+          <p>The controlled torus phase sum, distinguishable-phase coexistence setup, physical coexistence boundary, and imported zero-location control first realize the ordinary one-way explanation. BBCKK's typed controlled-coexistence relation separately reconstructs that raw route and yields the stronger source-sensitive explanation, without using the converse singularity-to-boundary bridge, the full shared correspondence, or the ordinary explanation as source evidence.</p>
+          <span class="source-anchor"><code>bbckk_inputs_make_shared_partition_zero_accumulation_route_applicable</code> · <code>controlled_coexistence_source_inputs_realize_structural_partition_zero_accumulation_explanation</code> · <code>bbckk_partition_zero_source_derivation_makes_shared_accumulation_route_applicable</code> · <code>controlled_zeros_at_physical_coexistence_realize_source_structural_partition_zero_accumulation_explanation</code> · journal pp. 109–115</span>
+        </div>
+
+        <h3>The extra bridge needed for a full shared correspondence</h3>
+        <p>
+          The one-way chain above does not by itself make singularity equivalent
+          to a physical phase boundary. The shared-framework realization therefore
+          takes a separate physical bridge: at a physical control, a singular
+          limiting description implies a phase boundary. With that bridge, the
+          finite-family setup, physical coexistence result, and zero-control result
+          establish the output-led shared partition-zero/phase-boundary result.
+          That result retains the actual boundary, accumulation, and singularity;
+          its implication route and equivalence are reconstructed by theorem.
+        </p>
+
+        <p>
+          The source map records this bridge as its own premise-free source
+          contract. The final correspondence step reopens the checked torus
+          result, coexistence setup, physical-coexistence result, zero-control
+          result, and bridge before applying the paper-local correspondence
+          theorem; no semantic witness is extracted from a route certificate.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Shared correspondence theorem</span><span class="status interpretation">explicit bridge required</span></div>
+          <p>The shared route is established only after supplying the singularity-to-boundary bridge in addition to the paper’s phase-sum and zero-control inputs. The direct established result also consumes the separately proved physical-coexistence boundary; the zero route alone does not create it.</p>
+          <span class="source-anchor"><code>bbckk_route_realizes_shared_partition_zero_correspondence</code> · <code>physical_coexistence_and_zero_route_exhibit_nonvacuous_shared_partition_zero_phase_boundary</code></span>
+        </div>
+
+        <p>
+          A final grounding layer is also conditional. It starts from the
+          paper-local inhabited finite partition family, adapted by
+          <code>finite_partition_family_setup_realizes_shared_setup</code>, and
+          then requires theory use, world representation, and both transfer
+          principles. It does not require the phase sum, physical coexistence,
+          zero accumulation, or singularity. The resulting grounded theorem
+          transfers every output retained by the established result.
+        </p>
+
+        <span class="source-anchor"><code>bbckk_partition_model_inputs_establish_theory_model_grounding</code> · <code>grounded_bbckk_correspondence_transfers_every_shared_claim</code></span>
+      </section>
+
+      <section id="applications">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>Three applications separate general localization from symmetry- and multiple-phase-specific geometry</h2>
+        </div>
+
+        <h3>Standard ferromagnetic Ising model</h3>
+        <p>
+          The standard Ising calculation consumes the general zero-control result,
+          Assumption C for the standard Ising model, and plus–minus symmetry. Its
+          semantic output is exact unit-circle location for all periodic zeros,
+          inverse-volume spacing along the selected two-phase coexistence locus,
+          and a defined zero density there.
+        </p>
+
+        <div class="equation" id="eq-ising">
+          general zero control + Ising Assumption C + ± symmetry
+          &nbsp;⇒&nbsp;
+          all periodic zeros on the unit circle + spacing + density.
+          <span class="condition">the source map calls the density nonuniform; the proposition-valued output itself asserts that the density is defined</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Symmetric Ising application</span><span class="status deduction">Lean checked</span></div>
+          <p>The supplied Ising calculation maps the three explicit inputs to the three-part conclusion.</p>
+          <span class="source-anchor"><code>ising_symmetry_and_low_temperature_control_give_circle_and_density</code> · Section 2.4, pp. 115–117</span>
+        </div>
+
+        <h3>Finite-range perturbations of Ising</h3>
+        <p>
+          For the perturbed Ising model, Assumption C and the application
+          calculation retain the general near-coexistence localization of periodic
+          zeros. Exact unit-circle location is only conditional: it follows if the
+          perturbed model still has plus–minus symmetry. The theorem does not infer
+          that symmetry from smallness or finite range.
+        </p>
+
+        <div class="equation" id="eq-perturbed-ising">
+          perturbed Ising + Assumption C
+          &nbsp;⇒&nbsp;
+          zeros near coexistence,
+          &nbsp;&nbsp;[± symmetry ⇒ exact unit circle].
+          <span class="condition">localization is general within the encoded regime; circle geometry is symmetry-dependent</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Perturbed-Ising application</span><span class="status deduction">Lean checked</span></div>
+          <p>The conclusion keeps the circle claim under an implication rather than promoting it to an unconditional result.</p>
+          <span class="source-anchor"><code>perturbed_ising_keeps_localization_but_circle_needs_symmetry</code> · Section 2.4, pp. 117–118</span>
+        </div>
+
+        <h3>Blume–Capel near a three-phase point</h3>
+        <p>
+          The multiple-phase application takes the general zero control,
+          Assumption C for the Blume–Capel model, and the assertion that three
+          phases are stable at the selected multiple point. The specialized
+          calculation produces two zero curves, says that they meet at bifurcation
+          points, and retains the stable-phase-count bound on multiplicity.
+        </p>
+
+        <div class="equation" id="eq-blume-capel">
+          three stable phases at the selected point
+          &nbsp;⇒&nbsp;
+          two zero curves meeting at bifurcation points,
+          with multiplicity ≤ stable-phase count.
+          <span class="condition">under the general zero control, model-specific Assumption C, and the supplied Blume–Capel calculation</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Blume–Capel application</span><span class="status deduction">Lean checked</span></div>
+          <p>The three explicit premises yield the two-curve geometry and multiplicity control.</p>
+          <span class="source-anchor"><code>blume_capel_three_phase_point_produces_two_zero_curves</code> · Section 2.4, pp. 118–120</span>
+        </div>
+      </section>
+
+      <section id="scope-boundaries">
+        <div class="section-head">
+          <span class="section-number">08</span>
+          <h2>The formal scope is deliberately narrower than a universal Lee–Yang theory</h2>
+        </div>
+
+        <p class="lead">
+          The scope assessment is an independent route, not an afterthought
+          inferred from the successes above. It is supplied as an open-obligation
+          premise and projected unchanged into a four-part conclusion.
+        </p>
+
+        <div class="scope-box">
+          <h3>Four retained qualifications</h3>
+          <p>
+            The theorem applies only at low temperature. Exact circle location
+            for perturbed Ising requires symmetry. The formalization does not
+            prove all-temperature Potts zero control. It does not resolve
+            Blume–Capel multiple-point zeros to exponential precision.
+          </p>
+          <span class="source-anchor"><code>scope_preserves_low_temperature_and_multiple_point_qualifications</code> · Sections 2.2–2.4 and discussion after Theorem B</span>
+        </div>
+
+        <table>
+          <caption class="table-caption">Formal non-implications</caption>
+          <thead><tr><th>Available fact</th><th>Conclusion deliberately not supplied</th><th>Lean witness</th></tr></thead>
+          <tbody>
+            <tr><td>Two ground-state labels</td><td>Controlled contours</td><td><code>ground_state_labels_do_not_supply_contour_control</code></td></tr>
+            <tr><td>Peierls suppression</td><td>Metastable analyticity</td><td><code>peierls_suppression_does_not_supply_metastable_analyticity</code></td></tr>
+            <tr><td>A controlled phase sum</td><td>Zero locations</td><td><code>controlled_phase_sum_does_not_itself_locate_zeros</code></td></tr>
+            <tr><td>Complex zero localization</td><td>Every complex control is physical</td><td><code>complex_zero_localization_does_not_make_every_control_physical</code></td></tr>
+            <tr><td>Circle location</td><td>A zero density</td><td><code>circle_location_does_not_supply_zero_density</code></td></tr>
+            <tr><td>Low-temperature control</td><td>All-temperature control</td><td><code>low_temperature_control_does_not_imply_all_temperature_control</code></td></tr>
+            <tr><td>A regular physical finite partition below L<sub>0</sub></td><td>Theorem B's phase-sum approximation</td><td><code>finite_physical_partition_family_does_not_extend_theorem_b_below_threshold</code></td></tr>
+            <tr><td>Membership in the ambient complex domain</td><td>Exclusion of competing-phase closures in U<sub>&kappa;/L</sub>(Q)</td><td><code>ambient_complex_control_does_not_supply_almost_stable_subset_domain</code></td></tr>
+            <tr><td>A torus above the minimum size</td><td>The original &kappa;/L almost-stability width</td><td><code>valid_torus_size_does_not_fix_the_original_kappa_over_size_width</code></td></tr>
+            <tr><td>A valid complex phase sum</td><td>Thermodynamic free-energy regularity</td><td><code>scoped_complex_phase_sum_does_not_establish_thermodynamic_regularity</code></td></tr>
+            <tr><td>An analytic finite partition</td><td>Nonzero finite metastable phase weights</td><td><code>finite_partition_analyticity_does_not_supply_nonzero_metastable_weights</code></td></tr>
+            <tr><td>The exp(-&tau;L/16) phase-sum remainder bound</td><td>The separate exp(-&tau;L/8) finite-weight correction bound</td><td><code>phase_sum_remainder_bound_does_not_supply_finite_weight_correction</code></td></tr>
+            <tr><td>A bounded derivative for one finite phase</td><td>Logarithmic-derivative separation of overlapping phases</td><td><code>single_phase_derivative_bound_does_not_supply_overlap_nondegeneracy</code></td></tr>
+          </tbody>
+        </table>
+
+        <p>The reduced witnesses keep two distinguishable ground states with a contour weight above its Peierls bound, a suppressed contour with zero analyticity radius, two positive phase magnitudes and a small remainder with nonzero cancellation residual, a localized complex control with nonzero imaginary part, a finite unit-circle zero with zero limiting density, and a controlled low-temperature error with an uncontrolled higher-temperature error. Seven further numerical witnesses retain a regular physical torus below the source threshold, an ambient complex control intersecting an excluded phase closure, an admissible torus with the wrong almost-stability width, a scoped complex phase sum without thermodynamic regularity, an analytic partition with a vanishing finite phase weight, the correct remainder exponent with an incorrect finite-weight exponent, and a controlled individual phase derivative without overlap separation. Each countermodel has an explicit axiom check.</p>
+
+        <div class="logic-note">
+          <h3>Main logical lesson</h3>
+          <p>
+            The paper’s strength lies in a carefully controlled composition of
+            distinct ingredients. Analytic phase weights are not yet physical
+            phases; a finite-volume phase sum is not yet a zero theorem; circle
+            location is not yet density; and low-temperature control is not a
+            statement about every temperature. The Lean architecture makes each
+            of these seams inspectable.
+          </p>
+        </div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Concept guide</h2>
+        </div>
+
+        <p>
+          Terms linked throughout the article resolve to these paper-local
+          definitions. They are explanatory glosses of the Lean predicates, not
+          replacements for them.
+        </p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-assumption-c" data-concept-definition>
+            <h3>Assumption C</h3>
+            <p>The full lattice setup plus finite ground-state orbits, holomorphy, derivative control, Peierls suppression, nondegeneracy, and multiple-point convexity.</p>
+            <span class="source-anchor"><code>AssumptionCAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-contours" data-concept-definition>
+            <h3>Exact contour representation</h3>
+            <p>A compatible-contour description whose representation of the selected lattice model is exact.</p>
+            <span class="source-anchor"><code>ContourRepresentationResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-clusters" data-concept-definition>
+            <h3>Controlled cluster expansion</h3>
+            <p>A convergent low-temperature expansion with truncation, suppression of large unstable contours, and derivative bounds.</p>
+            <span class="source-anchor"><code>ClusterExpansionResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-metastable" data-concept-definition>
+            <h3>Metastable weights</h3>
+            <p>Phase-indexed weights that are holomorphic near stability, close to ground-state weights, differentiably controlled, and maximal exactly for stable phases.</p>
+            <span class="source-anchor"><code>MetastableFreeEnergyResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-coexistence" data-concept-definition>
+            <h3>Physical coexistence</h3>
+            <p>Two distinct stable and distinguishable phases represented by infinite-volume Gibbs states at a physical control on a phase boundary.</p>
+            <span class="source-anchor"><code>PhysicalCoexistenceResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-phase-sum" data-concept-definition>
+            <h3>Controlled torus phase sum</h3>
+            <p>A phase-subset-indexed periodic partition representation, available only above the minimum torus size and inside the selected almost-stable complex domain, with the original factorial-volume exponential remainder bound.</p>
+            <span class="source-anchor"><code>ControlledTorusPhaseSumResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-imported-zero" data-concept-definition>
+            <h3>Imported zero-location theorem</h3>
+            <p>The preceding paper’s analytic result connecting the controlled phase sum and coexistence setup to zero localization, spacing, density, multiplicity, accumulation, and singularity.</p>
+            <span class="source-anchor"><code>ImportedPreviousZeroLocationTheorem</code></span>
+          </article>
+          <article class="concept-entry" id="concept-zero-control" data-concept-definition>
+            <h3>Partition-zero control</h3>
+            <p>The six outputs retained by the named main result after applying the imported theorem.</p>
+            <span class="source-anchor"><code>PartitionZeroControlResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-zero-equations" data-concept-definition>
+            <h3>Two-phase zero equations</h3>
+            <p>An abstract equation type encoding equal-magnitude and destructive-phase cancellation between two competing metastable phases.</p>
+            <span class="source-anchor"><code>twoPhaseZeroEquationsAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-correspondence" data-concept-definition>
+            <h3>Boundary–zero correspondence</h3>
+            <p>The shared-framework result obtained from the paper’s one-way zero chain only after an explicit singularity-to-boundary bridge is supplied.</p>
+            <span class="source-anchor"><code>PhysicalSingularityBoundaryBridge</code></span>
+          </article>
+          <article class="concept-entry" id="concept-ising" data-concept-definition>
+            <h3>Symmetric Ising application</h3>
+            <p>Exact unit-circle location, inverse-volume spacing, and a defined zero density under Assumption C and plus–minus symmetry.</p>
+            <span class="source-anchor"><code>IsingApplicationCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-perturbed-ising" data-concept-definition>
+            <h3>Perturbed Ising application</h3>
+            <p>Near-coexistence localization generally, with exact circle location conditional on retained plus–minus symmetry.</p>
+            <span class="source-anchor"><code>PerturbedIsingApplicationCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-blume-capel" data-concept-definition>
+            <h3>Blume–Capel application</h3>
+            <p>Two zero curves meeting at bifurcation points near an encoded three-stable-phase multiple point.</p>
+            <span class="source-anchor"><code>BlumeCapelApplicationCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition>
+            <h3>Scope assessment</h3>
+            <p>The explicit low-temperature, symmetry, all-temperature, and multiple-point precision limits.</p>
+            <span class="source-anchor"><code>ScopeAssessment</code></span>
+          </article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition>
+            <h3>Theory/model/world grounding</h3>
+            <p>Transfer from the output-led established result to a selected theory and represented physical world, grounded in an inhabited defined regular finite partition family but no zero or phase-boundary result.</p>
+            <span class="source-anchor"><code>SharedTheoryModelGroundingAt</code></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares eight routes and twenty-eight semantic atoms.
+          Coverage interprets every atom and supplies a realization theorem for
+          every route. The zero route’s realization theorem explicitly receives
+          both the imported analytic theorem and the physical
+          singularity-to-boundary bridge. Paper-supplied calculations and
+          interpretation bridges are premise-free contracts; derived outputs
+          reconstruct their exact checked premises before applying the matching
+          paper-local theorem.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Declared dependencies</th><th>Principal output</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Assumptions and contours</td><td>—</td><td>Model setup, Assumption C, exact contours</td><td><span class="status approximation">physical setup + controlled assumptions + derivation</span></td></tr>
+            <tr><td>Cluster expansion and metastability</td><td>Assumptions and contours</td><td>Controlled clusters and metastable weights</td><td><span class="status paper-derivation">paper calculations</span></td></tr>
+            <tr><td>Physical coexistence</td><td>Cluster expansion and metastability</td><td>Selected setup and physical coexistence</td><td><span class="status interpretation">physical interpretation</span></td></tr>
+            <tr><td>Periodic torus phase sum</td><td>Cluster expansion and metastability</td><td>Controlled finite-volume phase sum</td><td><span class="status paper-derivation">paper calculation</span></td></tr>
+            <tr><td>Zero location and phase boundary</td><td>Physical coexistence; torus phase sum</td><td>Imported theorem, zero control, shared correspondence</td><td><span class="status principle">import + deduction + interpretive bridge</span></td></tr>
+            <tr><td>Standard Ising</td><td>Zero-location route</td><td>Circle, spacing, density</td><td><span class="status paper-derivation">symmetric specialization</span></td></tr>
+            <tr><td>Perturbed Ising and Blume–Capel</td><td>Zero-location route</td><td>Conditional circle and two-curve geometry</td><td><span class="status approximation">controlled specializations + calculations</span></td></tr>
+            <tr><td>Scope</td><td>—</td><td>Four limitations</td><td><span class="status open">open obligations</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Assumption/contour route · <code>assumptions_and_contours_route_is_semantically_realized</code></summary><div>Certifies the selected finite-range setup, Assumption C, and exact compatible-contour representation.</div></details>
+        <details><summary>Cluster/metastability route · <code>cluster_and_metastability_route_is_semantically_realized</code></summary><div>Uses the contour route for dependency availability, then reconstructs checked Assumption C, contour, cluster, and metastable inputs before certifying the two results.</div></details>
+        <details><summary>Coexistence route · <code>physical_coexistence_route_is_semantically_realized</code></summary><div>Uses the metastability route for dependency availability, then reconstructs the checked metastable result plus the local setup and interpretation before certifying physical coexistence.</div></details>
+        <details><summary>Torus route · <code>periodic_torus_phase_sum_route_is_semantically_realized</code></summary><div>Uses the metastability route for dependency availability, then reconstructs Assumption C, the metastable result, and Theorem B calculation before certifying the size-, phase-subset-, and complex-domain-qualified periodic phase sum and its exact remainder bound.</div></details>
+        <details><summary>Zero route · <code>zero_location_and_phase_boundary_route_is_semantically_realized</code></summary><div>Uses the coexistence and torus routes for dependency availability, introduces the imported theorem and physical bridge independently, and reconstructs every checked input for zero control and the shared correspondence.</div></details>
+        <details><summary>Standard-Ising route · <code>standard_ising_route_is_semantically_realized</code></summary><div>Consumes the zero route and explicit Ising assumptions/calculation; certifies exact circle location, spacing, and density.</div></details>
+        <details><summary>Perturbed/multiple-phase route · <code>perturbed_ising_and_blume_capel_route_is_semantically_realized</code></summary><div>Consumes the zero route and certifies both the perturbed-Ising conditional result and the Blume–Capel two-curve result.</div></details>
+        <details><summary>Scope route · <code>scope_route_is_semantically_realized</code></summary><div>Independently certifies all four low-temperature, symmetry, all-temperature, and multiple-point qualifications.</div></details>
+
+        <div class="logic-note">
+          <h3>Exhaustive coverage and inherited status</h3>
+          <p>
+            <code>route_semantic_realization_is_exhaustive</code> covers all eight
+            route identifiers. Source-map audits additionally enforce the exact
+            predecessor graph, premise-free source contracts, exact result-step
+            inputs, checked downstream consumption, and scope independence.
+            The inherited-status audits still record that the main zero result
+            retains imported-result ancestry, metastability retains controlled
+            low-temperature ancestry, physical coexistence retains interpretive
+            ancestry, and the scope conclusion retains open temperature and
+            precision obligations.
+          </p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>
+          M. Biskup, C. Borgs, J. T. Chayes, and R. Kotecký,
+          <em>Partition function zeros at first-order phase transitions:
+          Pirogov–Sinai theory</em>, Journal of Statistical Physics 116 (2004),
+          97–155, arXiv:math-ph/0312041v2. The imported theorem is attributed in
+          the Lean source map to the same authors’ preceding 2000 Physical Review
+          Letters paper. All locators and that provenance boundary are stored in
+          <code>SourceMap.lean</code>.
+        </p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (45)</h3>
+            <p class="identifier-run"><code>assumption_c_and_contour_calculation_give_exact_contour_model</code><span aria-hidden="true"> · </span><code>contour_representation_and_cluster_expansion_control_all_contours</code><span aria-hidden="true"> · </span><code>cluster_expansion_constructs_controlled_metastable_free_energies</code><span aria-hidden="true"> · </span><code>distinguishable_stable_phases_realize_physical_coexistence</code><span aria-hidden="true"> · </span><code>metastable_weights_control_the_periodic_torus_partition_function</code><span aria-hidden="true"> · </span><code>controlled_phase_sum_requires_original_theorem_b_scope</code><span aria-hidden="true"> · </span><code>controlled_phase_sum_retains_extended_domain_partition_analyticity</code><span aria-hidden="true"> · </span><code>controlled_phase_sum_retains_finite_metastable_weight_source_bounds</code><span aria-hidden="true"> · </span><code>controlled_phase_sum_retains_overlapping_phase_nondegeneracy</code><span aria-hidden="true"> · </span><code>partition_zero_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>selected_accumulation_exhibits_actual_finite_torus_partition_zero</code><span aria-hidden="true"> · </span><code>finite_partition_family_setup_realizes_shared_setup</code><span aria-hidden="true"> · </span><code>controlled_phase_sum_and_imported_zero_theorem_locate_zeros</code><span aria-hidden="true"> · </span><code>ising_symmetry_and_low_temperature_control_give_circle_and_density</code><span aria-hidden="true"> · </span><code>perturbed_ising_keeps_localization_but_circle_needs_symmetry</code><span aria-hidden="true"> · </span><code>blume_capel_three_phase_point_produces_two_zero_curves</code><span aria-hidden="true"> · </span><code>scope_preserves_low_temperature_and_multiple_point_qualifications</code><span aria-hidden="true"> · </span><code>torus_result_realizes_shared_finite_family_setup</code><span aria-hidden="true"> · </span><code>zero_control_realizes_shared_boundary_localization</code><span aria-hidden="true"> · </span><code>zero_control_realizes_shared_accumulation_singularity_calculation</code><span aria-hidden="true"> · </span><code>bbckk_inputs_make_shared_partition_zero_accumulation_route_applicable</code><span aria-hidden="true"> · </span><code>controlled_coexistence_source_inputs_realize_structural_partition_zero_accumulation_explanation</code><span aria-hidden="true"> · </span><code>bbckk_partition_zero_source_derivation_makes_shared_accumulation_route_applicable</code><span aria-hidden="true"> · </span><code>controlled_zeros_at_physical_coexistence_realize_source_structural_partition_zero_accumulation_explanation</code><span aria-hidden="true"> · </span><code>physical_interpretation_realizes_shared_singularity_boundary_bridge</code><span aria-hidden="true"> · </span><code>bbckk_inputs_make_shared_partition_zero_route_applicable</code><span aria-hidden="true"> · </span><code>bbckk_route_realizes_shared_partition_zero_correspondence</code><span aria-hidden="true"> · </span><code>physical_coexistence_and_zero_route_exhibit_nonvacuous_shared_partition_zero_phase_boundary</code><span aria-hidden="true"> · </span><code>bbckk_partition_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>bbckk_established_correspondence_and_grounding_give_grounded_result</code><span aria-hidden="true"> · </span><code>grounded_bbckk_correspondence_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>original_theorem_b_scope_has_a_genuine_phase_sum_witness</code><span aria-hidden="true"> · </span><code>finite_physical_partition_family_does_not_extend_theorem_b_below_threshold</code><span aria-hidden="true"> · </span><code>ambient_complex_control_does_not_supply_almost_stable_subset_domain</code><span aria-hidden="true"> · </span><code>valid_torus_size_does_not_fix_the_original_kappa_over_size_width</code><span aria-hidden="true"> · </span><code>scoped_complex_phase_sum_does_not_establish_thermodynamic_regularity</code><span aria-hidden="true"> · </span><code>finite_partition_analyticity_does_not_supply_nonzero_metastable_weights</code><span aria-hidden="true"> · </span><code>phase_sum_remainder_bound_does_not_supply_finite_weight_correction</code><span aria-hidden="true"> · </span><code>single_phase_derivative_bound_does_not_supply_overlap_nondegeneracy</code><span aria-hidden="true"> · </span><code>ground_state_labels_do_not_supply_contour_control</code><span aria-hidden="true"> · </span><code>peierls_suppression_does_not_supply_metastable_analyticity</code><span aria-hidden="true"> · </span><code>controlled_phase_sum_does_not_itself_locate_zeros</code><span aria-hidden="true"> · </span><code>complex_zero_localization_does_not_make_every_control_physical</code><span aria-hidden="true"> · </span><code>circle_location_does_not_supply_zero_density</code><span aria-hidden="true"> · </span><code>low_temperature_control_does_not_imply_all_temperature_control</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (10)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>assumptions_and_contours_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>cluster_and_metastability_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>physical_coexistence_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>periodic_torus_phase_sum_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>zero_location_and_phase_boundary_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>standard_ising_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>perturbed_ising_and_blume_capel_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (14)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>construction_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>application_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>core_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>zero_and_application_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_checked_outputs</code><span aria-hidden="true"> · </span><code>scope_route_is_independent_of_zero_control</code><span aria-hidden="true"> · </span><code>zero_control_retains_imported_previous_zero_theorem</code><span aria-hidden="true"> · </span><code>metastable_result_retains_low_temperature_control</code><span aria-hidden="true"> · </span><code>coexistence_result_retains_physical_interpretation</code><span aria-hidden="true"> · </span><code>scope_result_retains_open_precision_and_temperature_limits</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (28)</h3>
+            <p class="identifier-run"><code>finiteRangeLatticeSetup</code><span aria-hidden="true"> · </span><code>assumptionC</code><span aria-hidden="true"> · </span><code>contourRepresentationCalculation</code><span aria-hidden="true"> · </span><code>exactContourRepresentation</code><span aria-hidden="true"> · </span><code>clusterExpansionCalculation</code><span aria-hidden="true"> · </span><code>controlledClusterExpansion</code><span aria-hidden="true"> · </span><code>metastableFreeEnergyCalculation</code><span aria-hidden="true"> · </span><code>controlledMetastableFreeEnergies</code><span aria-hidden="true"> · </span><code>selectedCoexistenceSetup</code><span aria-hidden="true"> · </span><code>physicalPhaseInterpretationCalculation</code><span aria-hidden="true"> · </span><code>physicalCoexistence</code><span aria-hidden="true"> · </span><code>torusPhaseSumCalculation</code><span aria-hidden="true"> · </span><code>controlledTorusPhaseSum</code><span aria-hidden="true"> · </span><code>importedPreviousZeroTheorem</code><span aria-hidden="true"> · </span><code>partitionZeroControl</code><span aria-hidden="true"> · </span><code>physicalSingularityBoundaryBridge</code><span aria-hidden="true"> · </span><code>sharedBoundaryZeroCorrespondence</code><span aria-hidden="true"> · </span><code>standardIsingSetup</code><span aria-hidden="true"> · </span><code>standardIsingCalculation</code><span aria-hidden="true"> · </span><code>standardIsingCircleAndDensity</code><span aria-hidden="true"> · </span><code>perturbedIsingSetup</code><span aria-hidden="true"> · </span><code>perturbedIsingCalculation</code><span aria-hidden="true"> · </span><code>perturbedIsingLocalization</code><span aria-hidden="true"> · </span><code>blumeCapelSetup</code><span aria-hidden="true"> · </span><code>blumeCapelCalculation</code><span aria-hidden="true"> · </span><code>blumeCapelZeroCurves</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>scopeConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (28)</h3>
+            <p class="identifier-run"><code>modelSetup</code><span aria-hidden="true"> · </span><code>assumptionC</code><span aria-hidden="true"> · </span><code>contourCalculation</code><span aria-hidden="true"> · </span><code>contourResult</code><span aria-hidden="true"> · </span><code>clusterCalculation</code><span aria-hidden="true"> · </span><code>clusterResult</code><span aria-hidden="true"> · </span><code>metastableCalculation</code><span aria-hidden="true"> · </span><code>metastableResult</code><span aria-hidden="true"> · </span><code>coexistenceSetup</code><span aria-hidden="true"> · </span><code>phaseInterpretation</code><span aria-hidden="true"> · </span><code>coexistenceResult</code><span aria-hidden="true"> · </span><code>torusCalculation</code><span aria-hidden="true"> · </span><code>torusResult</code><span aria-hidden="true"> · </span><code>importedZeroTheorem</code><span aria-hidden="true"> · </span><code>zeroResult</code><span aria-hidden="true"> · </span><code>singularityBoundaryBridge</code><span aria-hidden="true"> · </span><code>sharedCorrespondence</code><span aria-hidden="true"> · </span><code>isingSetup</code><span aria-hidden="true"> · </span><code>isingCalculation</code><span aria-hidden="true"> · </span><code>isingResult</code><span aria-hidden="true"> · </span><code>perturbedSetup</code><span aria-hidden="true"> · </span><code>perturbedCalculation</code><span aria-hidden="true"> · </span><code>perturbedResult</code><span aria-hidden="true"> · </span><code>blumeSetup</code><span aria-hidden="true"> · </span><code>blumeCalculation</code><span aria-hidden="true"> · </span><code>blumeResult</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>scopeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (28)</h3>
+            <p class="identifier-run"><code>stateModelSetup</code><span aria-hidden="true"> · </span><code>stateAssumptionC</code><span aria-hidden="true"> · </span><code>supplyContourCalculation</code><span aria-hidden="true"> · </span><code>deriveContourResult</code><span aria-hidden="true"> · </span><code>supplyClusterCalculation</code><span aria-hidden="true"> · </span><code>deriveClusterResult</code><span aria-hidden="true"> · </span><code>supplyMetastableCalculation</code><span aria-hidden="true"> · </span><code>deriveMetastableResult</code><span aria-hidden="true"> · </span><code>stateCoexistenceSetup</code><span aria-hidden="true"> · </span><code>supplyPhaseInterpretation</code><span aria-hidden="true"> · </span><code>deriveCoexistenceResult</code><span aria-hidden="true"> · </span><code>supplyTorusCalculation</code><span aria-hidden="true"> · </span><code>deriveTorusResult</code><span aria-hidden="true"> · </span><code>importPreviousZeroTheorem</code><span aria-hidden="true"> · </span><code>deriveZeroResult</code><span aria-hidden="true"> · </span><code>supplySingularityBoundaryBridge</code><span aria-hidden="true"> · </span><code>deriveSharedCorrespondence</code><span aria-hidden="true"> · </span><code>stateIsingSetup</code><span aria-hidden="true"> · </span><code>supplyIsingCalculation</code><span aria-hidden="true"> · </span><code>deriveIsingResult</code><span aria-hidden="true"> · </span><code>statePerturbedSetup</code><span aria-hidden="true"> · </span><code>supplyPerturbedCalculation</code><span aria-hidden="true"> · </span><code>derivePerturbedResult</code><span aria-hidden="true"> · </span><code>stateBlumeSetup</code><span aria-hidden="true"> · </span><code>supplyBlumeCalculation</code><span aria-hidden="true"> · </span><code>deriveBlumeResult</code><span aria-hidden="true"> · </span><code>stateScopeAssessment</code><span aria-hidden="true"> · </span><code>deriveScopeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (8)</h3>
+            <p class="identifier-run"><code>assumptionsAndContours</code><span aria-hidden="true"> · </span><code>clusterExpansionAndMetastability</code><span aria-hidden="true"> · </span><code>physicalCoexistence</code><span aria-hidden="true"> · </span><code>periodicTorusPhaseSum</code><span aria-hidden="true"> · </span><code>zeroLocationAndPhaseBoundary</code><span aria-hidden="true"> · </span><code>standardIsing</code><span aria-hidden="true"> · </span><code>perturbedIsingAndBlumeCapel</code><span aria-hidden="true"> · </span><code>scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (8)</h3>
+            <p class="identifier-run"><code>lowTemperaturePirogovSinaiSetup</code><span aria-hidden="true"> · </span><code>clusterExpansionToMetastableWeights</code><span aria-hidden="true"> · </span><code>distinguishableGibbsPhases</code><span aria-hidden="true"> · </span><code>finiteVolumePhaseSum</code><span aria-hidden="true"> · </span><code>importedZeroLocationApplication</code><span aria-hidden="true"> · </span><code>symmetricIsingApplication</code><span aria-hidden="true"> · </span><code>perturbedAndMultiplePhaseApplications</code><span aria-hidden="true"> · </span><code>limitationsAndPrecision</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="assumptionsAndContours">
+        <h3 data-route-field="identifier"><code>assumptionsAndContours</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>lowTemperaturePirogovSinaiSetup</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateModelSetup</code>, <code>stateAssumptionC</code>, <code>supplyContourCalculation</code>, <code>deriveContourResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>modelSetup</code>, <code>assumptionC</code>, <code>contourResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="clusterExpansionAndMetastability">
+        <h3 data-route-field="identifier"><code>clusterExpansionAndMetastability</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>clusterExpansionToMetastableWeights</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>assumptionsAndContours</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyClusterCalculation</code>, <code>deriveClusterResult</code>, <code>supplyMetastableCalculation</code>, <code>deriveMetastableResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>clusterResult</code>, <code>metastableResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="physicalCoexistence">
+        <h3 data-route-field="identifier"><code>physicalCoexistence</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>distinguishableGibbsPhases</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>clusterExpansionAndMetastability</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCoexistenceSetup</code>, <code>supplyPhaseInterpretation</code>, <code>deriveCoexistenceResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>coexistenceSetup</code>, <code>coexistenceResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="periodicTorusPhaseSum">
+        <h3 data-route-field="identifier"><code>periodicTorusPhaseSum</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>finiteVolumePhaseSum</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>clusterExpansionAndMetastability</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyTorusCalculation</code>, <code>deriveTorusResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>torusResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="zeroLocationAndPhaseBoundary">
+        <h3 data-route-field="identifier"><code>zeroLocationAndPhaseBoundary</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>importedZeroLocationApplication</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>physicalCoexistence</code>, <code>periodicTorusPhaseSum</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>importPreviousZeroTheorem</code>, <code>deriveZeroResult</code>, <code>supplySingularityBoundaryBridge</code>, <code>deriveSharedCorrespondence</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>importedZeroTheorem</code>, <code>zeroResult</code>, <code>sharedCorrespondence</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="standardIsing">
+        <h3 data-route-field="identifier"><code>standardIsing</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>symmetricIsingApplication</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>zeroLocationAndPhaseBoundary</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateIsingSetup</code>, <code>supplyIsingCalculation</code>, <code>deriveIsingResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>isingResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="perturbedIsingAndBlumeCapel">
+        <h3 data-route-field="identifier"><code>perturbedIsingAndBlumeCapel</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>perturbedAndMultiplePhaseApplications</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>zeroLocationAndPhaseBoundary</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePerturbedSetup</code>, <code>supplyPerturbedCalculation</code>, <code>derivePerturbedResult</code>, <code>stateBlumeSetup</code>, <code>supplyBlumeCalculation</code>, <code>deriveBlumeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>perturbedResult</code>, <code>blumeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scope">
+        <h3 data-route-field="identifier"><code>scope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>limitationsAndPrecision</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScopeAssessment</code>, <code>deriveScopeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong>
+      This edition translates proposition-valued Lean content into expository
+      physics prose while preserving route boundaries, imported premises, and
+      epistemic qualifiers.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/BiskupBorgsChayesKotecky2004.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/BiskupBorgsChayesKotecky2004/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/BiskupBorgsChayesKotecky2004/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>
+    ← Return to reading
+  </button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-assumption-c","label":"Controlled hypotheses: Assumption C","terms":["Assumption C","analytic and low-temperature control"]},
+      {"target":"concept-contours","label":"Exact result: contour representation","terms":["exact contour representation","compatible-contour representation","exact contours"]},
+      {"target":"concept-clusters","label":"Calculation: controlled cluster expansion","terms":["controlled cluster expansion","controlled clusters","cluster expansion"]},
+      {"target":"concept-metastable","label":"Result: metastable weights","terms":["metastable weights","metastable free energies","metastable-weight theorem"]},
+      {"target":"concept-coexistence","label":"Interpretation: physical coexistence","terms":["physical coexistence","coexistence setup","infinite-volume Gibbs states"]},
+      {"target":"concept-phase-sum","label":"Result: periodic torus phase sum","terms":["controlled torus phase sum","periodic phase sum","finite-volume phase sum"]},
+      {"target":"concept-imported-zero","label":"Imported result: zero-location theorem","terms":["imported zero-location theorem","imported preceding theorem","preceding zero theorem"]},
+      {"target":"concept-zero-control","label":"Main conclusion: partition-zero control","terms":["partition-zero control","zero-control result","main zero-control result"]},
+      {"target":"concept-zero-equations","label":"Concept: two-phase zero equations","terms":["two-phase zero equations","destructive-phase equations","two-phase cancellation"]},
+      {"target":"concept-correspondence","label":"Interpretation: boundary–zero correspondence","terms":["boundary–zero correspondence","shared correspondence","singularity-to-boundary bridge"]},
+      {"target":"concept-ising","label":"Application: symmetric Ising","terms":["standard Ising application","symmetric Ising application","standard ferromagnetic Ising model"]},
+      {"target":"concept-perturbed-ising","label":"Application: perturbed Ising","terms":["perturbed Ising application","perturbed Ising model","finite-range perturbations of Ising"]},
+      {"target":"concept-blume-capel","label":"Application: Blume–Capel","terms":["Blume–Capel application","Blume–Capel three-phase point","Blume–Capel model"]},
+      {"target":"concept-scope","label":"Scope: retained limitations","terms":["scope assessment","scope route","retained qualifications"]},
+      {"target":"concept-grounding","label":"Concept: theory/model/world grounding","terms":["theory/model/world grounding","grounding layer","grounded theorem"]},
+      {"target":"eq-assumption-c","label":"Equation 1: Assumption C","terms":["Peierls suppression","pairwise nondegeneracy","strict convexity"]},
+      {"target":"eq-stability","label":"Equation 2: stability criterion","terms":["maximal metastable magnitude","stability criterion"]},
+      {"target":"eq-coexistence-setup","label":"Equation 3: coexistence setup","terms":["selected physical control","stable and distinguishable phases"]},
+      {"target":"eq-phase-sum","label":"Equation 4: periodic phase sum","terms":["exponentially small remainder","controlled derivatives"]},
+      {"target":"eq-two-phase-zeros","label":"Equation 5: two-phase zero mechanism","terms":["equal-magnitude and destructive-phase equations","destructive interference"]},
+      {"target":"eq-boundary-chain","label":"Equation 6: boundary-to-singularity chain","terms":["zero accumulation","limiting singularity"]},
+      {"target":"eq-ising","label":"Equation 7: Ising result","terms":["exact unit-circle location","plus–minus symmetry"]},
+      {"target":"eq-perturbed-ising","label":"Equation 8: perturbed Ising result","terms":["near-coexistence localization","circle geometry"]},
+      {"target":"eq-blume-capel","label":"Equation 9: Blume–Capel result","terms":["two zero curves","bifurcation points"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

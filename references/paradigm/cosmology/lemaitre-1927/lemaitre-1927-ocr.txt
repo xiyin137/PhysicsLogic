@@ -1,0 +1,812 @@
+re. ARE — 
+
+
+UN UNIVERS HOMOGÈNE DE MASSE CONSTANTE ET DE RAYON CROISSANT, 
+RENDANT COMPTE 
+DE LA VITESSE RADIALE DES NÉBULEUSES EXTRA-GALACTIQUES 
+
+
+Note de M, l’Abhé G. LEMAITRE 
+
+
+1. GÉNÉRALITÉS. 
+
+La théorie de la relativité fait prévoir l'existence d’un univers homogène 
+où non seulement la répartition de la matière est uniforme, mais où 
+toutes les positions de l’espace sont équivalentes, il n’y a pas de centre de 
+gravité. Le rayon R de l’espace est constant, l'espace est elliptique de 
+courbure positive uniforme 1/R°, les droites issues d’un même point 
+repassent à leur point de départ après un parcours égal à ah, le volume 
+total de l’espace est fini et égal à n°R°, les droites sont des lignes fermées 
+parcourant tout l’espace sans rencontrer de frontière C). 
+
+Deux solutions ont été proposées. Gelle de DE SITTER ignore la présence 
+de la matière el suppose sa densité nulle, Elle conduit à certaines 
+difficultés d'interprétation sur lesquelles nous aurons l’occasion de revenir, 
+mais son grand intérêt est d'expliquer le fait que les nébuleuses extra- 
+galactiques semblent nous fuir avec une énorme vitesse, comme une 
+simple conséquence des propriétés du champ de gravitation, sans supposer 
+que nous nous trouvons en un point de l’univers doué de propriétés 
+spéciales. | 
+
+L'autre solution est celle d'ÉinsrTeix. Elle tient compte du fait évident 
+que la densité de la matière n’est pas nulle et elle conduit à une relation 
+entre cette densité et le rayon de l’univers. Cette relation a fait prévoir 
+l'existence de masses énormément supérieures à tout ce qui était connu 
+lorsque la théorie a élé pour la première fois comparée avec les faits. Ces 
+masses ont été depuis découvertes lorsque les distances et les dimensions 
+des nébuleuses extra-galactiques ont pu être établies. Le rayon de univers 
+calculé par la formule d Einstein est d’après les données récentes quelques 
+
+
+er. Le Les L-i n huna 2 Er ES 
+
+
+
+
+
+observées toutes deux : Îl calcule les éléments de l’éciipse de lune {la date Phamenoth 9 
+donnée par léd. de Bâle est une dittographie de la dernière lettre du nom du mois. Tous 
+les mss sont Phamenoth 6, an 1112) puis conclut : .… dkohobBuwe Tois kar thv Thpnoiwv 
+
+
+pevevnuévoic Quiv TÜV TOLOÛUTWY Xpôviwv érihonouoîc. « conformément aux calculs des 
+
+
+» temps exécutés par nous d'après l'observation » éd. Bâle, p. 2960, tous les mss sont 
+d'accord]. I est assez naturel de supposer que l’observation en question a été faite sous 
+sa direction, surtout quand on rapproche le passage cité, de cet autre, relatif à l’éclipse 
+de soleil du 16 juin de la même année : Kai éri tóv uèv Tñc dpXfc Tic éunrboewuc 
+Xpôovov dapakéorTara érnphdauev, « nous avons observé avec grande précision l'heure 
+» du premier contact » léd. Bâle, p. 552]. Il est inutile d'observer que tout ce qui peut se 
+dire sur Théon, a fatalement un caractère provisoire, tant que le travail d'édition ne sera 
+pas terminé. Le texte de Pappus est établi; on peut donc aborder Îles questions qui s’y 
+rapportent avec quelque chance de les résoudre. 
+(:} Nous considérons l'espace simplement elliptique, c'est-à-dire sans antipodes. 
+
+
+XLVI, À | à 
+
+
+Provided by the NASA Astrophysics Data System 
+
+
+— $s — 
+
+
+centaines de fois plus grand que la distance des objets les plus éloignés 
+photographiés dans nos télescopes (°). 
+
+Les deux solutions ont donc leurs avantages. l’une s'accorde avec 
+l'observation des vitesses radiales des nébuleuses, Vautre tient compte de 
+la présence de la matière et donne une relation satisfaisante entre le rayon 
+de lunivers et la masse qu'il contient. Ii semble désirable d'obtenir une 
+solution intermédiaire qui pourrait combiner les avantages de chacune 
+d'elles. 
+
+A première vue, unq tel intermédiaire n'existe pas. Un champ de` 
+gravitation statique et de symétrie sphérique madmet que deux solutions, 
+celle d'Éinstein et celle de de Sitter, si la matière est uniformément 
+répartie et west soumise à aucune pression ou tension intérieure. 
+L'Univers de de Sitter est vide, celui d’Einstein a pu être décrit comme 
+contenant autant de matière qu'il en peut contenir; il est étonnant que la 
+théorie ne puisse fournir un juste milieu entre ces deux extrêmes, 
+
+Le paradoxe s’éclaircit lorsqu'on se rend compte que la solution de de 
+Sitter ne répond pas à toutes les nécessités du problème (?). L'espace y est 
+bien homogène, de courbure positive constante ; l’espace-temps aussi est 
+homogène, tous les points de lunivers sont parfaitement équivalents : 
+mais la division de l’espace-temps en espace et en temps ne respecte plus 
+l’homogénéité. Les coordonnées choisies introduisent un centre auquel 
+rien ne correspond dans la réalité; un point immobile au centre de 
+l’espace décrit une géodésique de l'univers, un point immobile autre part 
+
+
+(0 Gf. Habble E. Extragalactic nebulae, Ap. J., vol. 64, p. 891, 1926. Mt Wilson Conir. 
+No 324. 
+(7 CF K. Lanczos. — Bemerkung zur de Sitterschen Welt. Phys. Zeitschr., vol. 23, 
+p. 539, 1922, et H. WexL. Zur allgemeinen Relativitätstheorie. Hi, vol. 24, p. 200, 1925. 
+Nous suivons ici le point de vue de Lanezos. Les lignes d'univers des nébuleuses forment 
+une gerbe de centre idéal et d’'hyperplan axial réel: l'espace normal à ces lignes 
+d'univers est formé par les hypersphères équidistantes au plan axial. Cet espace est 
+elliptique, son rayon variable étant minimum à l'instant correspondant an plan axial. 
+Dans lhypothèse de Weyl, les lignes d’univers sont paralléles dans le passé ; les hyper- 
+surfaces normales représentant l’espace sont des horosphères, la géométrie de l’espace 
+est donc euclidienne, La distance spatiale entre les néhuleuses augmente au fur et à 
+mesure que Îles géodésiques parallèles qu'elles décrivent s'écartent l'une de l’autre, 
+proportionnellement à ef À, où { est le temps propre et R le rayon de l'univers. L'effet 
+Doppler est égal à r/R, où r est la distance de la source à l'instant de l'observation. 
+Cf. G. LEMAITRE. Note on de Sitter’s universe. Journat of mathematics and nhysics, 
+vol 4, n° 3, May 4925, ou Publications du Laboratoire d'Astronomie et de Géadésie de 
+l'Université de Louvain, vol. 2, p. 37, 1925. Pour la discussion de la partition de de 
+Sitter, voir P. DU VAL: Geometrical note on de Sitters world. Phil. Mag. (6), vol. 47, 
+p. 930, 1924. L'espace est formé d'hyperplans normaux à une droite temporelle décrite 
+par le centre introduit, les trajectoires des nébuleuses sont les trajectoires orthogonales 
+de ces plans, elles ne sont généralement plus des géodésiques et elles tendent à devenir 
+des hgnes de longueur aulle lorsqu'on s'approche de l'horizon du centre, c'est-à-dire de 
+‘hyperplan polaire de l'axe central par rapport à l'absolu. 
+
+
+Provided by the NASA Astrophysics Data System 
+
+
+— EE — 
+
+
+qu’au centre ne décrit pas une géodésique de Funivers. Le choix des 
+coordonnées rompt donc l’homogénéité qui existait dans les données du 
+problème, de là proviennent les résultats paradoxaux qui apparaissent 
+a l «horizon » du centre. Lorsqu'on introduit des coordonnées et une 
+division correspondante de l’espace et du temps respectant l’'homogénéité 
+de l'univers, on trouve que le champ n’est plus statique, on obtient un 
+univers de même forme que celui d'Einstein, mais où le rayon de l'espace 
+au Heu de demeurer invariable varie avec le temps suivant une loi 
+particulière Č). 
+
+Pour trouver une solution présentant simultanément les avantages de 
+celle d'Éinstein et de celle de de Sitter, nons sommes ainsi conduits 
+à étudier un univers q Einstein où le rayon de l’espace (ou de Punivers) 
+varie d’une façon quelconque. 
+
+
+2. UNIVERS D'ÉINSIEIN A RAYON VARIABLE. ÉQUATIONS DU CHAMP LE 
+GRAVITATION. CONSERVATION DE L'ÉNERGIE. 
+
+Tout comme pour la solution d’Einstein, nous assimilons Punivers à un 
+gaz très raréfié dont les nébuleuses extra-galactiques forment les molé- 
+cules ; nous les supposons assez nombreuses pour qu’un volume petit par 
+rapport à l'ensemble de Funivers contienne assez de nébuleuses pour que 
+nous puissions parler de la densité de la matière. Nous ignorons Fin- 
+uence possible de condensations locales. De plus, nous supposons que la 
+répartition des nébuleuses est uniforme et donc que la densité est indé- 
+pendante de la position. 
+
+Pour une variation arbitraire du ravon de l'univers la densité, uniforme 
+dans l’espace, varie avec le temps. De plus, la matière est, en général, 
+soumise à des tensions qui, à cause de l’homogénéité, se réduisent à une 
+simple pression uniforme dans l’espace et variable avec le temps. La 
+pression est égale aux deux tiers de l'énergie cinétique des molécules, elle 
+est négligeable vis-ä-vis de l'énergie condensée dans la matière, il en est 
+de même des pressions intérieures des nébuleuses ou des étoiles qu'elles 
+contiennent; nous sommes done conduits à poser p = Í). Peut-être 
+
+
+C) 51 on se borne à deux dimensions, une d'espace et une de temps, la division 
+d'espace et de temps utihsée par de Sitter peut être représentée sur une sphère : les 
+lignes d'espace sont fournies par un système de grands cercles se coupant sur un même 
+diamètre et les lignes temporelles sont les parallèles coupant normalement les Hgnes 
+spatiales. Un de ces parallèles est un grand cercle et donc une géodésique, il correspond 
+au centre de l'espace, le pôle de ce grand cercle est un point singulier correspondant à 
+l'horizon du centre. La représentation doit naturellement être étendue à quatre dimen- 
+sions et la coordonnée temporelle doit être supposée imaginaire, mais le défaut d'homo- 
+généité résultant du choix des coordonnées subsiste. Les coordonnées respectant 
+l'homogénéité reviennent à prendre pour lignes temporelles un système de méridiens et 
+
+
+pour lignes spatiales les parallèles correspondants, alors le rayon de l’espace varie avec 
+le temps. | 
+
+
+Provided by the NASA Astrophysics Data System 
+
+
+— He — 
+
+
+faudrait-il tenir compte de la pression de radiation de l'énergie rayonnante 
+circulant dans Pespace ; cette énergie est fort faible, mais elle est répartie 
+dans tout l’espace et fournit peut-être une contribution importante 
+à l'énergie moyenne. Nous garderons le terme p dans les équations 
+
+
+- générales en linterprétant comme la pression de radiation moyenne de la 
+
+
+lumière, mais nous poserons p == 0, lorsque nous en viendrons à l'appli- 
+cation aux phénomènes astronomiques. 
+
+Nous désignons par p la densité de l'énergie totale, la densité de 
+Vénergie rayonnante sera 3p et la densité de l’énergie concentrée dans la 
+matière est d —p — 6p. 
+
++ 2p aa l 2 ao 
+
+{} faut identifier p et — p avec les composantes r et T =T =T du 
+tenseur d'énergie matérielle et ò avec T, Calculons les composantes du ten- 
+seur de Riemann contracté pour un univers d'intervalle 
+
+
+de == — R? do? I dt (1) 
+
+
+do est l'élément de longueur d’un espace de rayon égal à un; le rayon R 
+de l’espace est une fonction du temps. Les équations du champ de 
+gravitation s'écrivent 
+
+
+aR, 9 
+
+
+SRE ~f- pe — À + Kp (2) 
+et 
+R” RB” 4 Bg 
+G) E. A à q 
+poupe te À TK (3) 
+
+
+Les accents désignent des dérivées par rapport à {; À est la constante 
+cosmologique dont la valeur est inconnue st k la constante q Einstein 
+égale à 1,87 x 40-7 en unités G. G. 5. r en unités naturelles), 
+
+Les quatre identités exprimant la conservation de la quantité de mouve- 
+ment et de l'énergie se réduisent ici à 
+
+
+lp 3R 
+rT erpi (4) 
+
+
+qui exprime la conservation de l'énergie. Cette équation peut donc rem- 
+placer (3). Elle est susceptible d’une interprétation intéressante. Introdui- 
+sant le volume de l’espace V = n° R, elle peut s’écrire 
+
+
+d(Vo) + p dv = 0 (3) 
+
+
+et elle exprime que la variation de l'énergie totale pius le travail effectué 
+par la pression de radiation est égale à zéro. 
+
+
+Provided by the NASA Astrophysics Data System 
+
+
+TS n 
+
+
+3. CAS OÙ LA MASSE TOTALE DE L'UNIVERS DEMEURE CONSTANTE. 
+
+
+Cherchons une solution pour laquelle la masse totale M — Vo demeure 
+constante. Nous pourrons alors poser 
+
+
+g 
+
+
+W EEE me 
+b= (5) 
+où à est une constante. Tenant compte de la relation 
+
+
+p = d + 3p 
+
+
+existant entre les diverses sortes d’énergie, le principe de conservation de 
+l'énergie devient | | 
++ 4UpR°) + 8p R°d4R = 0 (7) 
+
+
+dont l’intégration est immédiate ; B désignant une constante d'intégration, 
+nous avons 
+
+
+
+
+
+p= a (8) 
+et donc 
+Kp = ps +R T (9) 
+Substituant dans (2), nous avons à a 
+R” A 1 o à_ 4ga, B 
+TR TRT 8 TRE TR TR a 
+OU 
+(14) 
+(12) 
+
+
+
+
+
+La solution d'Einstein s'obtient en posant B = 0 et R constant. Posant 
+RK = R” = 0 dans (2) et (3), I vient 
+
+
+donc i | 
+R= D= pe (13) 
+et d'après (6) 
+u = Kò R° — 2 (14) 
+
+
+
+
+
+(1) Cf. Lanczos, L €. 
+
+
+Provided by the NASA Astrophysics Data System 
+
+
+— peA — 
+
+
+La solution d'Einstein ne résulte pas de la seule relation (44), 1l faut en 
+outre que la valeur initiale de R’ soit nulle. En effet, écrivant pour sim- 
+plifier les écritures 
+
+
+4 l 
+k 45 
+R? (45) 
+et posant dans (11) 8 — 0 et a — 2R,, il vient 
+yí R ,/ R j 
+=R V3 | pii Vie FOR, o) 
+
+
+Pour cette solution les deux équations (13) ne seront naturellement 
+plus vérifiées, Si nous écrivons 
+
+
+kô == 
+
+
+_ (17) 
+
+
+nous aurons d’après (44) et (15) 
+R= RÝ R, (18) 
+
+
+La valeur de Rz, rayon de l'umivers déduit de la densité moyenne par la 
+formule d'Einstein (47), a été estimée par Hubble à 
+
+
+Ru 6,90 X 108 cm. —9,7 x 40% parsecs (19) 
+
+
+Nous alons voir que la valeur de Ro peut se déduire de la vitesse radiale 
+des nébuleuses; R pourra alors être calculé par la formule (18). Nous 
+monirerons ensuite qu'une solution introduisant une relation sensible- 
+ment différente de (14) conduirait à des conséquences difficilement 
+admissibles. 
+
+
+4. EFFET DOPPLER DÛ A LA VARIATION DU RAYON DE L'UNIVERS, 
+D’après la forme (1) de lintervalle d'univers, l'équation d'un ravon 
+lumineux est 
+"t, di 
+0, — 0 == |? — (20) 
+A R 
+où G, el g, sont les valeurs d'une coordonnée caractérisant la position 
+dans l'espace. Nous pouvons parler du point G, où nous supposerons 
+localisé observateur et du point ©, où se trouve la source de lumière. 
+Un rayon émis un peu plus tard partira de ©, au temps £, + òt, et arri- 
+vera en G, au temps b -t òl, Nous aurons donc 
+
+
+| (24) 
+
+
+où R, et R, désignent respectivement les valeurs de R aux temps f, et £.. 
+t'est le temps propre ; si dé, est la période de la lumière émise, dé est la 
+
+
+Provided by the NASA Astrophysics Data System 
+
+
+ein men 
+
+
+période de la lumière reçue et òf, peut encore être considéré comme la 
+période d’une lumière émise dans les mêmes conditions dans le voisinage 
+de l'observateur. En effet, la période de la lumière émise dans des condi- 
+lions physiques semblables doit être partout la même lorsqu'elle est 
+exprimée en temps propre. 
+
+T e (22) 
+
+
+
+
+
+c òh O R, 
+mesure done l'effet Doppler apparent dû à la variation du rayon de luni- 
+vers. Îl est égal à l'excès sur Punité du rapport des rayons de l'univers à 
+l'instant où la lumière est recue et à l'instant où elle est émise. v est la 
+vitesse de l'observateur qui produirait le même effet. Lorsque la source est 
+suffisamment proche nous pouvons écrire approximativement 
+
+
+v h, — R, daR R R 
+
+
+= zom es dt rrie —— 
+€ Ri R Ro R 
+où r est la distance de la source. Nous avons donc 
+R 7' | 
+a a 23 
+R Er (29) 
+
+
+Les vitesses radiales de 48 nébuleuses extra-galactiques sont données 
+par Stromberg (). 
+
+La grandeur apparente m de ces nébuleuses se trouve dans le travail de 
+Hubble. Il est possible d'en déduire leur distance, car Hubble a montré 
+que les nébuleuses extra-galactiques sont de grandeurs absolues sensible- 
+ment égales (grandeur — 15,9 à 10 parsecs, les écarts individuels pouvant 
+atteindre deux grandeurs en plus ou en moins), la distance r exprimée 
+en parsecs est alors donnée par la formule log r = 0,2m -+ 4,04. 
+
+On trouve une distance de Pordre de 40° parsecs, variant de quelques 
+dixièmes à 5,5 millions de parsecs. L'erreur probable résultant de la 
+dispersion en grandeur absolue est d’ailleurs considérable. Pour une 
+différence de grandeur absolue de deux grandeurs en plus ou en moins, 
+la distance passe de 0,4 à 2,5 fois la distance calculée. De plus, erreur à 
+craindre est proportionnelle à la distance. On peut admetire que pour une 
+distance d'un million de parsecs, l'erreur résultant de la dispersion en 
+grandeur est du même ordre que celle résultant de la dispersion en 
+vitesse. En effet, une différence d'éclat d'une grandeur correspond à une 
+vitesse propre de 300 Km. égale à la vitesse propre du soleil par rapport 
+aux nébuleuses. On peut espérer éviter une erreur systématique en 
+
+1. où r est la 
+
+
+yV Jr 
+
+
+
+
+
+donnant aux observations un poids proportionnel à 
+
+
+
+
+
+distance en millions de parsecs. 
+
+
+
+
+
+| (1} Analysis of radial velocities of globular clusters and non galactic nebulae. Ap. J. 
+Vol. 61, p. 358, 1925. Mt Wilson Contr, Ne 292, 
+
+
+
+
+
+Provided by the NASA Astrophysics Data System 
+
+
+m- Eb EE 
+
+
+Utilisant les 42 nébuleuses figurant dans les listes de Hubble et de 
+Strömberg C), et tenant compte de la vitesse propre du soleil (300 Km. 
+dans la direction a = 315°, d = 6%), on trouve une distance moyenne de 
+0,95 millions de parsecs et une vitesse radiale de 600 Km./sec, soit 
+625 Km./sec à 10° parsecs (7). 
+
+Nous adopterons donc 
+
+
+FC Y 625 X 40° 
+
+
+Poe eaaa aaa VAA O — 12 am! 
+Re 08 x 8,08 x 407 x3 x0 68x0 Tem CD 
+
+
+
+
+
+Gette relation nous pomor d de calculer Ro. Nous avons en effet par (16) 
+
+
+p e a 
+n Ly! — 3y + 2y (25) 
+
+
+où nous avons posé 
+
+
+y= a (26) 
+D'autre part, d’après (48) et (26), 
+R° = R? y’ (27). 
+et donc | 
+INR n G 
+TOE 8) 
+| | y? 
+
+
+f 
+introduisant les valeurs numériques de i (24) et de Re (19), il vient : 
+
+
+y = 0,0465. 
+On a alors : 
+
+
+R = Re Vy = 0,5 Re = 14,83 x 10° cm.—6 x 10° parsecs 
+A 
+Ro= Ry = Re y = 8,5 x 410° cm. = 2,7 x 10° parsecs 
+
+
+=9 x 40° années de lumière. 
+
+
+
+
+
+
+
+
+à r Iaaaaaaaasossos CR 
+ee 
+
+
+(1) Li n’est pas tenu compte de N. G. C. 5194 qui est associé à N. &. C. 5195. L'introduc- 
+tion des nuées de Magellan serait sans influence sur Île résultat. | 
+
+(2) En ne donnant pas de poids aux observations, on trouverait 670 km./sec à 
+1,46 x 10° parsecs, 575 Km./sec à 106 parsecs. Certains auteurs ont cherché à mettre en 
+évidence la relation entre v et r et n’ont obienu qu’une très faible corrélation entre ces 
+deux grandeurs. L'erreur dans la détermination des distances individuelles est du même 
+ordre de grandeur que l'intervalle que couvrent les observations et la vitesse propre des 
+nébuleuses (en toute direction) est grande (300 Km./sec. d’après Strômherg), il semble 
+dune que ces résultats négatifs ne sont ni pour ai contre l'interprétation relativistique de 
+l'effet Doppler. Tout ce que l'imprécision des observations permet de faire est de supposer 
+© proportionnel à r et d'essayer d'éviter une erreur systématique dans la détermination 
+du rapport vjr. Of LUNDMARK. The determination of the curvature of space time in de 
+Sttter’s world M. N., vol. 84, p. 747, 1924, et STRÖMBERG, À. €. 
+
+
+Provided by the NASA Astrophysics Data System 
+
+
+— Dr — 
+
+
+l'intégrale (16) se calcule facilement. Posant 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+P (29) 
+= ReRe 
+5 elle s'écrit 
+eals AT dz À EL V 83 æ— | 
+¿=B wi , p I RE p} 
+o (d a a) Br 4) = Roy 3 logy ul ol 8 Bar < 
+Si nous désignons par g la fraction du rayon de lunivers parcourue par 
+la lumiėre au temps £, nous avons aussi par (20) : 
+dt ~ 2dx V3z— | | 
+6 — Fe “N |: M} mens, 34 
+t y 3x? — 1 F3 +d ai 
+R 
+Nous donnons ci-dessous une table de © et { en fonction de E 
+0 
+Rj a oO O a 
+Ro Ro RADIANS ;  DEGRÉS | £ 
+{ — © p — | — 7 19 
+2 -41 | — 0,889 — 5e 9 
+3 — 5,42 LS 0,521, — 3e | D; 
+4 | —2,86. — ce | 4 
+5 | — 2,45] — 0,286] —15 | 3 
+, (40 —14%89] — 0,087 — 5 |1 
+| 15—050; — 0,029, - 47 | : 
+(2 o | o ;: 09 
+| 29 | 0,30 | 0,047 | 1. 
+É œ æ i  0,087: 5e : 
+| es 2 SEA i elima a _ NAE E EEEE | ee ss | 
+Les constantes d'intégration sont choisies de telle sorte que o et ł 
+soient nuls pour LE = 90 au heu de 21,5. La dernière colonne donne 
+© 
+l'effet Doppler calculé par la formule (22). D'après la formule appro- 
+y chée (23) E serait proportionnel à r et donc à o. D'erreur commise en 
+
+
+adoptant cette équation n’est que de cinq millièmes pour — == 1. Elle 
+
+
+peut donc être employée tant que le spectre reste visible. 
+
+
+Provided by the NASA Astrophysics Data System 
+
+
+mu DS —— 
+
+
+5. SIGNIFICATION DE LA RELATION (44). 
+
+Nous avons introduit la relation (44) entre les constantes a et À d’après 
+la solution d'Einstein. Cette relation est la condition pour que l expression 
+sous le radical au dénominateur de Vintégrale (141) admette une racme 
+double Ro donnant par intégration un terme logarithmique. Pour des 
+racines simples, on obtiendrait par intégration une racine carrée et la 
+valeur de R correspondante serait un minimum comme dans la solution 
+(12) de de Sitter. Ce minimum se produirait généralement à une époque 
+de Pordre de Ro, soit 10’ années, c’est-à-dire à une époque récente à 
+l'échelle de l’évolution stellaire. 1 semble donc que la relation existant 
+entre les constantes a et À doit être voisine de (14) pour laquelle ce 
+minimum est rejeté à l'époque moins linfim (9. 
+
+
+6. CONCEUSICN. 
+
+Nous avons obtenu une solution qui vérifie les conditions snivantes : 
+
+4. La masse de l’univers est constante et est liée à la constante cosmo- 
+logique par la relation d'Emstein 
+
+
+= am 1 
+yA KM R 
+
+
+2. Le rayon de Punivers croit sans cesse depuis une valeur asympto- 
+tique Ro pour i = — œ, 
+
+3. L'éloignement des nébuleuses extra-galactiques est un effet cosmique 
+dû à l'expansion de l’espace et permettant de calculer le rayon RQ par les 
+z _ re 
+formules (24) et (25) ou approximativement par Ro =- VS 
+
+UA 
+
+4. Le ravon de l'univers est du même ordre de grandeur que le rayon 
+
+Re déduit de la densité par la formule d'Einstein. On a 
+R==hħ nA, 
+F Rx J 
+
+Cette solution concilie les avantages de celles de de Sitter et d'Einstein. 
+
+Remarquons que la plus grande partie de Punivers est à Jamais hors de 
+notre atteinte. La portée du grand télescope du Mont Wilson est estimée 
+
+
+par Hubble à 5 x 407 parsecs soit yB, l'effet Doppler correspondant est 
+déjà de 3000 Km/sec. Pour une distance de 0,087R, fl est égal à un, toute 
+la lumière visible est rejetée dans l'infra-rouge. H est impossible que se 
+
+
+{1} Si les racines positives devenaient imaginaires, le rayon varrerait à partir de zéro, 
+la variation étant ralentie au voisinage du module des racines imaginaires. Pour une 
+relation sensiblement différente de (14), ce ralentissement serait faible et la durée de 
+l’évolution à partir de R — 0 serait encore de l'ordre de Ro. 
+
+
+Provided by the NASA Astrophysics Data System 
+
+
+— 5 — 
+
+
+forment des images fantômes des néhuleuses où des soleils parce que, 
+si même aucune absorption ne se produisait, ces images seraient rejetées 
+de plusieurs actaves dans l'infra-rouge et ne pourraient être observées, 
+
+Il resterait å se rendre compte de la cause de l'expansion de lunivers, 
+Nous avons vn que la pression de radiation travaille lors de l'expansion, 
+Ceci semble suggérer que cette expansion a été produite par la radiation 
+elle-même. Dans un univers statique la lumière émise par la matière par- 
+court l’espace fermé, revient à son point de départ et Saccumule sans 
+cesse. I semble que là doit être cherchée l'origine de la vitesse d’expan- 
+sion R'/R qu'Einstein supposait nulle et qui dans notre interprétation est 
+observée comme vitesse radiale des nébulenses extragaiactiques. 
+
+
+SUR UNE EXPRESSION DE TT EN SÉRIE 
+Note de M. OcT. PELHEZ 
+Bien que l'on puisse obtenir à l'infini des valeurs en séries pour r, et 
+qu'il en existe de très recommandables, — telle celle de Lucas — nous 
+avons Cru devoir attirer l'attention sur la suivante, dont le premier terme 
+
+
+est précisément l’entier de cette transcendante classique. 
+Une simple intégration par parties donne 
+
+
+LLA -ade =e [1 0 + a) — 2] 4 2are tge C) (1) 
+
+
+
+
+
+Sans constante, parce que, pour — 41 < æ <1, le premier membre est 
+développable en 
+
+
+
+
+
+WT CIN 22 +5 
+mp TT +3” (2) 
+
+
+et que les deux membres s'annulent pour z =Q. 
+
+Egalons actuellement (4) et (2), multiplions les deux parties de cette 
+égalité par dx et intégrons entre 0 et £; NOUS avons ainsi 
+poA + 4 r? 
+
+
+E 
+
+
+E 
+
+
+a S ( — Do O at | 
+dm) Ge DR +3 DEL T 
+
+
+
+
+
+rererere ieem 
+
+
+
+
+
+(3) 
+
+
+1e 
+
+
+_ 5 £ +- 2e arc ig z. 
+
+
+Soit fait dès lors, dans (3), z= 4 : il vient 
+
+
+rl (— 1 jÀ 
+
+
+amh 0 AF OFORE A 
+
+
+=~ Ã—— m r [Llll aama = 
+
+
+
+
+
+C) La lettre l désigne un logarithme népérien, 
+
+
+Provided by the NASA Astrophysics Data System 
+
+

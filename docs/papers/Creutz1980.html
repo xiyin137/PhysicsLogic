@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Creutz's 1980 SU(2) lattice Monte Carlo study.">
+  <title>Monte Carlo Study of Quantized SU(2) Gauge Theory — The Logical Anatomy of Creutz 1980</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 035</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Lattice gauge theory</p>
+      <h1>Monte Carlo Study of Quantized SU(2) Gauge Theory</h1>
+      <p class="subtitle">
+        The logical anatomy of an exact finite-cutoff gauge construction,
+        equilibrium heat-bath sampling, Wilson-loop confinement, and qualified
+        coexistence with asymptotic freedom
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> M. Creutz</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.Creutz1980</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">A finite periodic four-dimensional SU(2) lattice preserves exact local gauge invariance; a full-support detailed-balance heat bath supplies equilibrium sampling; cross-checked Wilson-loop fits retain <code>ln W(C) = -K A(C) + O(P(C))</code>, its lattice-unit rewrite, <code>W(S) = exp[-(A + B S + C S^2)]</code>, and <code>C = a^2 K</code>, then yield a finite-cutoff positive string tension, a linear static potential, and confined static sources; comparison with perturbative cutoff scaling supports—but does not prove—coexistence of confinement and asymptotic freedom</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">7 routes · 23 semantic claims · 12 formal countermodels · 4 shared-framework realizations · 4 dependency audits · exact regulated symmetry but qualified continuum interpretation</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization separates seven routes in Creutz’s Monte Carlo
+          study of pure SU(2) gauge theory. The first constructs a finite-spacing
+          periodic hypercubic lattice with SU(2) link variables, inverse variables
+          on reversed links, Wilson plaquette action, closed-loop observables, and
+          compact invariant group integration. A supplied calculation establishes
+          exact invariance of the action and closed observables, exact local gauge
+          symmetry, a regulated path integral, and the absence of any need for
+          gauge fixing. The second route adds a full-support single-link heat-bath
+          update with local Boltzmann weight and detailed balance. Its imported
+          equilibration calculation yields convergence of repeated updates; a
+          separate interpretation bridge then uses that same heat-bath setup and
+          convergence to identify the limiting ensemble as the equilibrium
+          ensemble. It does not prove that any particular finite
+          run has converged. A separate perturbative route assumes the classical
+          Yang–Mills limit, a relation between bare coupling and lattice parameter,
+          a calculated beta function, and no nonzero fixed-point obstruction. Its
+          deferred integration predicts logarithmic decrease of the bare coupling
+          as the cutoff length shrinks. Numerical reliability is established by
+          agreement between ordered and random starts and stability across lattice
+          sizes. Given those cross-checks, a controlled Wilson-loop fit retains the
+          p. 2312 area-law equations, the p. 2313 square-loop fit, and the p. 2314
+          identification of its area coefficient with <code>a^2 K</code>, then
+          extracts a dimensionless positive string tension. Two explicit
+          interpretation bridges turn the area law into a linearly rising static
+          potential and then finite-cutoff confinement. Finally, fixing the
+          physical string tension while reducing the lattice spacing yields a
+          logarithmic coupling decrease at the perturbative rate and a crossover
+          from strong coupling. This supports coexistence of confinement and
+          asymptotic freedom. The scope route retains every limitation: at weak
+          coupling the area term becomes subdominant, accurate tension extraction
+          fails, no finite-coupling transition is observed but its absence is not
+          proved, continuum confinement is not established, and coexistence remains
+          evidence rather than proof.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement, dependency,
+        equation-level paraphrase, and epistemic qualifier in this edition is taken
+        only from <code>Creutz1980.lean</code>, <code>SourceMap.lean</code>, and
+        <code>Coverage.lean</code>. Group integrations, Monte Carlo estimates, and
+        perturbative renormalization are retained as independent
+        implication-valued hypotheses with their encoded outputs; equations
+        (3.20)–(3.21), (4.3), and (4.4) are explicit value-level propositions
+        retained inside the loop-fit result. Result steps apply them to selected
+        setups and certified predecessor outputs. No numerical calculation is
+        reproduced or enlarged.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#regulated-gauge">2 · Regulated gauge theory</a>
+      <a href="#sampling-reliability">3 · Sampling and reliability</a>
+      <a href="#perturbative-scaling">4 · Perturbative scaling</a>
+      <a href="#loop-confinement">5 · Loop-area confinement</a>
+      <a href="#coexistence-scope">6 · Coexistence and scope</a>
+      <a href="#shared-semantics">7 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>Exact regulated symmetry leads to a finite-cutoff numerical result, not automatically to a continuum theorem</h2>
+        </div>
+
+        <p class="lead dropcap">
+          Six stages form the numerical-confinement chain: regulated gauge
+          construction, heat-bath equilibrium, reliability checks, loop fit,
+          confinement interpretation, and a qualified coexistence comparison. The
+          perturbative scaling route is independent until it joins the confinement
+          route at the comparison stage. A final scope route records the remaining
+          open obligations rather than erasing them.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy"><strong>Exact regulated SU(2) construction</strong><span>finite lattice · invariant action and loops · exact local gauge symmetry · no gauge fixing</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node mode"><strong>Heat-bath equilibrium</strong><span>full group support · local Boltzmann weight · detailed balance · repeated-update equilibration</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node mode"><strong>Numerical reliability</strong><span>ordered/random starts · multiple lattice sizes · stabilized loop data</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary"><strong>Finite-cutoff loop-area confinement</strong><span>controlled fit · positive string tension · area law · linear potential · confined sources</span></div>
+          <div class="route-independent">
+            <div class="route-node extension"><strong>Independent perturbative scaling</strong><span>classical limit · beta-function integration · no fixed-point obstruction · logarithmic bare-coupling decrease</span></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node extension"><strong>Coexistence evidence</strong><span>fixed physical tension · reduced cutoff · perturbative rate match · strong-coupling crossover</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary"><strong>Qualified conclusion</strong><span>evidence, not proof · weak-coupling fit limit · no continuum-confinement theorem · no no-transition theorem</span></div>
+          <figcaption id="route-caption">
+            Figure 1. The seven source-mapped routes. The coexistence route consumes
+            both perturbative scaling and finite-cutoff confinement; the scope route
+            inherits every earlier dependency and adds explicit open obligations.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>Retained qualification</th></tr></thead>
+          <tbody>
+            <tr><td>Finite SU(2) lattice to exact regulated invariance</td><td><span class="status paper-derivation">exact regulated calculation</span></td><td>The claim concerns the finite regulator, not the continuum limit.</td></tr>
+            <tr><td>Heat-bath rule to equilibrium ensemble</td><td><span class="status deferred">imported equilibration result</span></td><td>Repeated-update convergence does not certify a selected finite run.</td></tr>
+            <tr><td>Beta function to cutoff scaling</td><td><span class="status deferred">deferred perturbative calculation</span></td><td>The result is conditional on the stated setup and no fixed-point obstruction.</td></tr>
+            <tr><td>Independent starts and size checks</td><td><span class="status approximation">controlled numerical cross-check</span></td><td>They support the selected loop data within the simulated regime.</td></tr>
+            <tr><td>Wilson-loop data to area law and tension</td><td><span class="status approximation">controlled numerical fit</span></td><td>Statistical uncertainty and weak-coupling loss of area sensitivity remain explicit.</td></tr>
+            <tr><td>Area law to confinement</td><td><span class="status interpretation">physical interpretation bridges</span></td><td>The conclusion is a finite-cutoff static-source result.</td></tr>
+            <tr><td>Scaling agreement to coexistence</td><td><span class="status interpretation">evidential inference</span></td><td>Agreement supports coexistence; it does not prove it.</td></tr>
+            <tr><td>Final scope</td><td><span class="status open">open obligations retained</span></td><td>No continuum-confinement proof and no proof that a finite-coupling transition is absent.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="regulated-gauge">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>The finite lattice preserves local gauge symmetry exactly</h2>
+        </div>
+
+        <p class="lead">
+          The regulated setup consists of pure SU(2) gauge fields on a periodic
+          four-dimensional hypercubic lattice at finite spacing. Each selected link
+          carries an SU(2) element and its reversed orientation carries the inverse.
+          The Wilson plaquette defines the action quantity, a closed Wilson loop
+          defines the observable, and the group integration uses a compact invariant
+          measure.
+        </p>
+
+        <div class="equation" id="eq-gauge-invariance">
+          U<sub>reversed link</sub> = U<sub>link</sub><sup>−1</sup>,
+          <br>
+          S[U<sup>g</sup>] = S[U],
+          &nbsp;&nbsp;
+          W<sub>C</sub>[U<sup>g</sup>] = W<sub>C</sub>[U].
+          <span class="condition">schematic rendering of the encoded inverse-link and invariant-quantity outputs</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>
+          The supplied calculation additionally establishes exact local gauge
+          symmetry and a regulated quantum path integral, while retaining an
+          invariant-group bridge from action and loop invariance to the facts
+          that gauge fixing is not used and gauge-invariant correlations are
+          unaffected by gauge fixing.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Regulated-gauge theorem</span><span class="status paper-derivation">exact at finite cutoff</span></div>
+          <p>The lattice setup and gauge calculation establish invariant action and loop quantities, exact local symmetry, and a regulated path integral; applying the retained invariant-group bridge to those invariance proofs establishes gauge-fixing independence.</p>
+          <span class="source-anchor"><code>regulated_su2_path_integral_retains_exact_local_gauge_symmetry</code> · Physical Review D p. 2309, equations (2.1)–(2.7)</span>
+        </div>
+
+        <p>
+          In shared semantics the adapter rebuilds Creutz's local SU(2) setup
+          from the shared finite-regulator setup before rerunning the calculation.
+          The output-led result stores that exact selected setup, both invariance
+          outputs, and no-gauge-fixing directly. Grounding consumes the setup but
+          no calculation output before the completed route transfers all ten
+          regulated claims to the SU(2) theory and selected construction.
+          A stronger conclusion about physical gauge values requires both an
+          explicit representation-existence premise and the additional
+          orbit-completeness premise
+          <code>RepresentativesShareRedundancyOrbit</code>; exact invariance alone
+          does not silently supply either one.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Source-sensitive regulated-gauge explanation</span><span class="status paper-derivation">Physical Review D pp. 2308-2310 retained</span></div>
+          <p>The raw regulated-SU(2) route first gives the ordinary structural explanation of the exact selected action-and-loop phenomenon through <code>regulated_su2_inputs_realize_structural_finite_regulator_gauge_invariance_explanation</code>. The typed Creutz source relation separately retains pure SU(2) links, the Wilson action, invariant group measure, exact local symmetry, the regulated path integral, and gauge-fixing-independent correlations. Its source theorem reconstructs raw shared applicability before producing the source-sensitive explanation; it consumes neither the established shared endpoint nor the ordinary explanation.</p>
+          <span class="source-anchor"><code>CreutzFiniteRegulatorGaugeDerivation.pureSU2WilsonActionInvariantMeasureAndGaugeFixingIndependence</code> · <code>creutzFiniteRegulatorGaugeDerivationObtains</code> · <code>creutz_finite_regulator_gauge_source_derivation_makes_shared_route_applicable</code> · <code>pure_su2_wilson_action_invariant_measure_and_gauge_fixing_independence_realize_source_structural_finite_regulator_gauge_invariance_explanation</code></span>
+        </div>
+      </section>
+
+      <section id="sampling-reliability">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>Equilibrium sampling and finite-run reliability are separate claims</h2>
+        </div>
+
+        <p class="lead">
+          The heat-bath route starts from the regulated gauge result. Every
+          link is replaced by an element drawn from the entire group with its local
+          Boltzmann weight. The equilibrium target, per-link detailed balance, and
+          accessibility of configuration space are local setup premises. The
+          imported heat-bath calculation explicitly consumes the certified
+          regulated-gauge output and supplies convergence of repeated updates.
+          A separate interpretation bridge consumes the same heat-bath setup and
+          that convergence before it states that the resulting ensemble simulates
+          equilibrium.
+        </p>
+
+        <div class="equation" id="eq-heat-bath">
+          full-support single-link Boltzmann update
+          + detailed balance for every local replacement
+          + accessible target space
+          <br>
+          ⇒ repeated updates converge to the target ensemble
+          ⇒ equilibrium sampling.
+          <span class="condition">imported convergence calculation + explicit interpretation bridge</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Heat-bath equilibrium theorem</span><span class="status deferred">Lean checked from imported result</span></div>
+          <p>The setup and calculation establish target, detailed balance, accessibility, repeated-update convergence, and equilibrium simulation. The checked role-retention theorem keeps convergence and its later interpretation separate.</p>
+          <span class="source-anchor"><code>heat_bath_update_supplies_equilibrium_ensemble</code> · <code>heat_bath_route_retains_convergence_and_interpretation_roles</code> · Physical Review D p. 2309</span>
+        </div>
+
+        <p><code>heat_bath_setup_retains_every_local_update</code> makes the source condition explicit for every link. A local balance condition is not automatically detailed balance for an ordered sweep. The common kernel API proves pi(i)(K1 K2)(i,j)=pi(j)(K2 K1)(j,i): reversal changes the update order. A common stationary law is preserved in either order.</p>
+        <p><code>FiniteConditionalRun</code> constructs a separate two-spin Gibbs example. Each aligned configuration has probability (1-epsilon)/2 and each opposed configuration epsilon/2. Both local kernels are the exact conditional distributions. Their first-then-second sweep preserves this target, while <code>detailed_balance_of_each_local_update_does_not_make_the_ordered_sweep_reversible</code> rejects same-order detailed balance at epsilon=1/4.</p>
+        <div class="equation">
+          lambda = (1-2 epsilon)<sup>2</sup>,
+          &nbsp; mean<sub>n</sub>(last spin) = lambda<sup>n</sup> sign(start).
+          <span class="condition">Actual ordered conditional updates; 0 &lt; epsilon &lt; 1/2.</span>
+        </div>
+        <p><code>the_actual_full_heat_bath_distribution_converges</code> proves the full probability-law limit. Yet <code>every_fixed_run_length_can_retain_an_actual_preparation_discrepancy</code> selects epsilon=1/[8(n+1)] and retains an opposite-preparation mean difference of at least one. The 30-sweep diagnostic fails tolerance 1/20 despite convergence. Its separate interpretation test compares two normalized laws. None of these finite diagnostics is an SU(2) simulation or a reproduction or refutation of Figure 1's observed convergence.</p>
+        <p>
+          Numerical reliability is a later route. It requires runs initialized from
+          both ordered and random configurations and simulations at multiple lattice
+          sizes. Its calculation explicitly consumes the certified equilibrium
+          output before the controlled comparison finds agreement of the independent
+          starts and finite-size stability of the selected loop; the source map
+          describes stabilized loops up to side five.
+        </p>
+
+        <div class="equation" id="eq-reliability">
+          ordered start ≈ random start
+          + stability across lattice sizes
+          <br>
+          ⇒ selected loop data accepted as reliable for fitting.
+          <span class="condition">controlled numerical cross-check, not a general convergence proof</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Numerical-reliability theorem</span><span class="status approximation">controlled cross-check</span></div>
+          <p>The equilibrium result, two starts, multiple sizes, and comparison calculation establish agreement and finite-size stability.</p>
+          <span class="source-anchor"><code>independent_starts_and_size_stability_support_selected_loop_data</code> · Physical Review D p. 2312, Figs. 1–3</span>
+        </div>
+
+        <p>
+          <code>equilibrium_update_rule_does_not_establish_finite_run_convergence</code>
+          blocks the tempting inference from a correct update rule to convergence of
+          the particular finite run. The separate
+          <code>heat_bath_setup_and_convergence_do_not_supply_equilibrium_interpretation</code>
+          witness blocks promotion of the heat-bath setup plus asymptotic
+          convergence into the physical equilibrium interpretation without the
+          explicit bridge.
+        </p>
+      </section>
+
+      <section id="perturbative-scaling">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>The perturbative beta function conditionally predicts logarithmic cutoff dependence</h2>
+        </div>
+
+        <p class="lead">
+          This route is independent of the Monte Carlo chain. Its setup relates the
+          lattice model to the classical Yang–Mills limit, relates the bare coupling
+          to the lattice parameter, supplies the perturbative beta function, and
+          excludes a nonzero fixed-point obstruction for the selected coupling.
+          Integration of the beta function remains a deferred calculation.
+        </p>
+
+        <div class="equation" id="eq-perturbative-scaling">
+          classical Yang–Mills limit
+          + perturbative β-function
+          + no nonzero fixed-point obstruction
+          <br>
+          ⇒ as lattice spacing a decreases,
+          the bare coupling decreases logarithmically.
+          <span class="condition">conditional asymptotic-freedom cutoff prediction</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Perturbative-scaling theorem</span><span class="status deferred">conditional deferred calculation</span></div>
+          <p>The scaling setup and supplied beta-function integration establish the selected cutoff dependence.</p>
+          <span class="source-anchor"><code>perturbative_rg_predicts_cutoff_dependence_conditionally</code> · Physical Review D p. 2311, equations (3.10)–(3.17)</span>
+        </div>
+      </section>
+
+      <section id="loop-confinement">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>A reliable Wilson-loop fit yields finite-cutoff string tension and confinement</h2>
+        </div>
+
+        <p class="lead">
+          The loop setup selects a valid finite-cutoff calculation, a large loop for
+          static sources, a spanning surface, positive string tension, and a measured
+          Wilson loop. Given independently certified reliable data, the controlled
+          fit is applied to the loop measurements, extracts a dimensionless string
+          tension, assesses statistical uncertainty, and supplies area-law behavior.
+        </p>
+
+        <div class="equation" id="eq-area-law">
+          ln W(C) = -K A(C) + O(P(C)).
+          <span class="condition">equation (3.20): the remainder is retained through an explicit order-of-perimeter hypothesis</span>
+          <span class="source-anchor"><code>EquationThreeTwentyAreaLawFormulaAt</code></span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="equation" id="eq-lattice-area-law">
+          A(C) = a<sup>2</sup>N<sub>0</sub>(C),
+          &nbsp; ln W(C) = -(a<sup>2</sup>K)N<sub>0</sub>(C) + O(P(C)).
+          <span class="condition">equation (3.21): lattice-unit rewrite using the minimum plaquette count</span>
+          <span class="source-anchor"><code>EquationThreeTwentyOneLatticeAreaFormulaAt</code></span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="equation" id="eq-square-loop-fit">
+          W(S) = exp[-(A + B S + C S<sup>2</sup>)].
+          <span class="condition">equation (4.3): selected square-loop fit with constant, perimeter, and area coefficients</span>
+          <span class="source-anchor"><code>EquationFourThreeSquareLoopFitFormulaAt</code></span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="equation" id="eq-area-coefficient">
+          C = a<sup>2</sup>K.
+          <span class="condition">equation (4.4): fitted area coefficient equals the dimensionless lattice string tension</span>
+          <span class="source-anchor"><code>EquationFourFourAreaCoefficientFormulaAt</code></span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>
+          Two bridges are required. The first interprets large-loop area decay as a
+          linearly rising static potential; the second identifies that potential
+          with confinement of the selected static sources.
+        </p>
+
+        <div class="equation" id="eq-confinement-chain">
+          area-law loop expectation
+          ⇒ linearly rising static potential
+          ⇒ confined static sources.
+          <span class="condition">two explicit physical interpretation bridges at finite cutoff</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Finite-cutoff confinement theorem</span><span class="status approximation">controlled fit + interpretation</span></div>
+          <p>The loop setup, reliable data, fit, linear-potential bridge, and confinement bridge establish extracted tension, the four displayed formulas, area law, linear potential, and confined sources.</p>
+          <span class="source-anchor"><code>fitted_loop_area_law_yields_confining_static_potential</code> · <code>regulated_confinement_result_retains_equation_three_twenty_area_law</code> · <code>regulated_confinement_result_retains_equation_three_twenty_one_lattice_area_law</code> · <code>regulated_confinement_result_retains_equation_four_three_square_loop_fit</code> · <code>regulated_confinement_result_retains_equation_four_four_area_coefficient</code> · Physical Review D pp. 2311–2314</span>
+        </div>
+
+        <p>
+          The shared loop-area theorem additionally checks compatibility with the
+          exact regulated gauge construction. Numerical validity remains an
+          independent premise; exact gauge invariance does not prove the fit. The
+          source-order endpoint
+          <code>monte_carlo_route_exhibits_nonvacuous_finite_gauge_supported_loop_area_confinement</code>
+          retains the direct regulated-gauge child, admissibility bridge, loop
+          setup, and finite-cutoff confinement result together. The
+          countermodels
+          <code>named_loop_area_law_does_not_supply_equations_three_twenty_and_three_twenty_one</code>
+          and
+          <code>named_loop_fit_does_not_supply_equations_four_three_and_four_four</code>
+          keep named predicates from standing in for the displayed equations. The
+          countermodel <code>loop_fit_does_not_by_itself_establish_asymptotic_area_law</code>
+          also prevents a finite fitted loop from being mistaken for an unrestricted
+          asymptotic law.
+        </p>
+      </section>
+
+      <section id="coexistence-scope">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>Confinement-based scale setting supports coexistence, while the continuum claim remains open</h2>
+        </div>
+
+        <p class="lead">
+          The comparison setup joins the two formerly independent chains. It holds
+          the selected physical string tension fixed while reducing the lattice
+          spacing. Finite-cutoff confinement and the perturbative cutoff prediction
+          are not restated inside that setup: the comparison calculation extracts
+          them from the certified confinement and scaling routes. It then supplies
+          logarithmic decrease of the bare coupling, agreement of its rate with
+          perturbation theory, and a crossover out of strong coupling.
+        </p>
+
+        <div class="equation" id="eq-coexistence-evidence">
+          σ<sub>physical</sub> fixed,
+          &nbsp; a ↓,
+          &nbsp; finite-cutoff confinement,
+          <br>
+          g<sub>0</sub> decreases logarithmically at the perturbative rate
+          + crossover from strong coupling
+          <br>
+          ⇒ evidence supports coexistence of confinement and asymptotic freedom.
+          <span class="condition">evidential bridge, not a proof of the continuum proposition</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Coexistence-evidence theorem</span><span class="status interpretation">controlled comparison + evidence bridge</span></div>
+          <p>The fixed-tension comparison and rate match retain finite-cutoff confinement and support the coexistence proposition.</p>
+          <span class="source-anchor"><code>confinement_based_scale_setting_supports_coexistence</code> · Physical Review D pp. 2312–2314, Fig. 6</span>
+        </div>
+
+        <h3>The final result is a list of qualifications, not a hidden upgrade</h3>
+        <p>
+          For β above 2.5, the fitted area term is too subdominant for accurate
+          tension determination. The code also
+          records that no finite-coupling phase transition was observed, while
+          denying that the paper establishes continuum confinement or proves
+          coexistence.
+        </p>
+
+        <div class="equation" id="eq-qualified-conclusion">
+          coexistence supported
+          + weak-coupling area term subdominant
+          + accurate weak-coupling tension unavailable
+          <br>
+          + no transition observed
+          + continuum confinement not established
+          + coexistence not proved.
+          <span class="condition">the complete qualified conclusion</span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Qualified-conclusion theorem</span><span class="status open">open obligations retained</span></div>
+          <p>Evidence for coexistence and the scope assessment jointly establish the paper’s final qualified result.</p>
+          <span class="source-anchor"><code>numerical_conclusion_retains_fit_and_continuum_qualifications</code> · Physical Review D p. 2314</span>
+        </div>
+
+        <p>
+          Three formal countermodels sharpen the boundary:
+          <code>perturbative_scaling_agreement_does_not_prove_continuum_confinement</code>,
+          <code>absence_of_observed_transition_does_not_prove_no_transition</code>,
+          and <code>evidence_for_coexistence_is_not_a_proof_of_coexistence</code>.
+        </p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>Four technical frameworks and one evidence contract preserve the result's scope</h2>
+        </div>
+
+        <p class="lead">
+          Creutz’s module realizes four reusable semantic components. They are not
+          merged because each requires different inputs and supports a different
+          kind of conclusion.
+        </p>
+
+        <table>
+          <caption class="table-caption">Shared-framework realizations</caption>
+          <thead><tr><th>Framework</th><th>Paper-local input</th><th>Established content</th></tr></thead>
+          <tbody>
+            <tr><td>Finite-regulator gauge invariance</td><td>Replayed shared lattice setup, invariant quantities, applied gauge-fixing bridge</td><td>Exact action/observable invariance and regulated theory grounding</td></tr>
+            <tr><td>Equilibrium sampling</td><td>Valid finite regime, detailed balance, accessibility, convergence calculation, interpretation bridge</td><td>Grounded equilibrium-sampling claims for the represented heat-bath process</td></tr>
+            <tr><td>Validated numerical prediction</td><td>Two starts, size checks, measured loop, fit and uncertainty assessment</td><td>Validated selected string-tension/area-law result at finite cutoff</td></tr>
+            <tr><td>Scoped computational evidence</td><td>The established selected fit and its validation suite</td><td>Model-scoped support at finite cutoff, without proof or continuum transfer</td></tr>
+            <tr><td>Loop-area confinement</td><td>Exact selected loop setup, compatible gauge construction, reliable fit, two interpretation bridges</td><td>Output-led grounded finite-regime area law, linear potential, and confinement</td></tr>
+          </tbody>
+        </table>
+
+        <p>
+          Each component has a selected model, explicit theory–model–world grounding,
+          and a theorem transferring its shared claims. The loop-area result remains
+          finite-cutoff even when grounded. The output-led validated numerical result
+          directly retains the protocol, reliability checks, fit, uncertainty
+          assessment, representation, and selected reported value; its complete route
+          is reconstructed rather than treating “simulation” as a generic proof step.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Source-sensitive loop-fit prediction explanation</span><span class="status deduction">equilibrium and finite-size provenance retained</span></div>
+          <p>The lower validated-prediction route is built directly from the equilibrium result, ordered/random-start and finite-size reliability checks, selected loop-tension setup, and Wilson-loop fit. A separate typed source relation records those inputs, and the source-sensitive explanation retains that provenance without consuming the established prediction, the ordinary explanation, or the higher loop-area-confinement endpoint.</p>
+          <span class="source-anchor"><code>CreutzValidatedNumericalPredictionDerivation.equilibriumCheckedFiniteSizeWilsonLoopFit</code> · <code>loop_fit_inputs_make_shared_validated_numerical_prediction_route_applicable</code> · <code>creutz_validated_numerical_prediction_source_derivation_makes_shared_route_applicable</code> · <code>loop_fit_source_inputs_realize_source_structural_validated_numerical_prediction_explanation</code> · Physical Review D pp. 2312–2314</span>
+        </div>
+
+        <p>
+          The equilibrium-sampling endpoint is output-led: exact heat-bath-model
+          selection is conjoined directly with validity, target, detailed balance,
+          accessibility, convergence, and equilibrium production. It stores no
+          calculation or route proof, although the heat-bath calculation contract,
+          interpretation bridge, and complete route can be reconstructed from those
+          inhabited relations. Its grounding stops before convergence: exact
+          selection plus the valid target, balance, and accessibility setup grounds
+          the represented heat-bath process without assuming either convergence or
+          equilibrium production.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Source-sensitive heat-bath explanation</span><span class="status deduction">p. 2309 derivation preserved</span></div>
+          <p>The stronger adapter retains the regulated SU(2) predecessor, successive replacement of each link by an entire-group draw from its conditional Boltzmann density, detailed balance and target-space accessibility, repeated-update equilibration, and the separate equilibrium interpretation. It begins before the shared endpoint, so agreement with Metropolis sampling outputs cannot turn this heat bath into an accept/reject chain.</p>
+          <span class="source-anchor"><code>creutzEquilibriumSamplingDerivationObtains</code> · <code>full_group_single_link_heat_bath_realizes_source_structural_equilibrium_sampling_explanation</code> · Physical Review D p. 2309, Eq. (2.6)</span>
+        </div>
+
+        <p>
+          The loop-area endpoint is likewise output-led: exact selected
+          loop/surface/source/tension setup is conjoined directly with the fitted
+          area law, linear potential, and qualified confinement. Its calculation
+          and interpretation bridges are reconstructed from those outputs.
+          <code>loop_tension_setup_realizes_shared_selected_loop_area_setup</code>
+          supplies grounding before reliability, fitting, or confinement output.
+          The proof-free relation
+          <code>CreutzLoopAreaConfinementDerivationObtains</code> separately records
+          the finite-cutoff equilibrium simulation, numerical-reliability checks,
+          loop fit, and static-potential interpretation on journal pp. 2312-2314.
+          <code>loop_fit_source_inputs_realize_source_structural_loop_area_confinement_explanation</code>
+          derives reliable loop data and combines that exact source relation with
+          the raw applicable route, rather than reusing an established confinement
+          endpoint.
+          <code>loop_fit_source_inputs_realize_source_gauge_and_loop_area_explanations</code>
+          retains that loop-fit explanation together with Creutz's pure-SU(2)
+          finite-regulator gauge explanation, without making gauge invariance
+          itself a confinement argument.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Grounded finite-cutoff confinement theorem</span><span class="status deduction">semantic transport</span></div>
+          <p>The selected finite-regime loop setup grounds the model without assuming the fit or confinement outputs. The regulated gauge construction, validated loop fit, and explicit interpretations then establish output-led loop-area confinement without promoting it to the continuum. The source-order composite endpoint separately keeps the regulated-gauge child as direct content.</p>
+          <span class="source-anchor"><code>loop_tension_setup_realizes_shared_selected_loop_area_setup</code> · <code>monte_carlo_route_realizes_structural_confinement_explanation</code> · <code>loop_fit_source_inputs_realize_source_structural_loop_area_confinement_explanation</code> · <code>loop_fit_source_inputs_realize_source_gauge_and_loop_area_explanations</code> · <code>monte_carlo_route_exhibits_nonvacuous_finite_gauge_supported_loop_area_confinement</code> · <code>monte_carlo_route_establishes_theory_model_grounded_confinement</code> · <code>monte_carlo_route_transfers_every_shared_loop_area_claim</code></span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Scoped computational-evidence theorem</span><span class="status approximation">finite checked support</span></div>
+          <p>The selected Wilson-loop fit, independent-start agreement, finite-size stability, and fitted tension realize scoped computational evidence in the finite-cutoff regime.</p>
+          <span class="source-anchor"><code>loop_fit_route_realizes_scoped_computational_evidence</code> · Physical Review D pp. 2312–2314</span>
+        </div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Concept guide</h2>
+        </div>
+
+        <p>
+          Terms linked throughout the article resolve to these paper-local
+          constructions, calculations, and qualified interpretations.
+        </p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-regulator" data-concept-definition>
+            <h3>Finite lattice regulator</h3>
+            <p>The periodic four-dimensional hypercubic SU(2) lattice at the selected nonzero spacing.</p>
+            <span class="source-anchor"><code>LatticeMonteCarloSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-gauge" data-concept-definition>
+            <h3>Exact regulated gauge invariance</h3>
+            <p>Invariance of the selected action and closed-loop quantity, exact local symmetry, and gauge-fixing independence at finite cutoff.</p>
+            <span class="source-anchor"><code>RegulatedGaugeResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-heat-bath" data-concept-definition>
+            <h3>Heat-bath update</h3>
+            <p>The full-group single-link replacement with local Boltzmann weight, detailed balance, and accessible target space.</p>
+            <span class="source-anchor"><code>HeatBathSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-equilibrium" data-concept-definition>
+            <h3>Equilibrium sampling</h3>
+            <p>The repeated-update convergence and ensemble interpretation supplied by the heat-bath calculation.</p>
+            <span class="source-anchor"><code>EquilibriumSamplingResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-reliability" data-concept-definition>
+            <h3>Reliable loop data</h3>
+            <p>Agreement of ordered and random starts together with finite-size stability of the selected loop.</p>
+            <span class="source-anchor"><code>ReliableLoopData</code></span>
+          </article>
+          <article class="concept-entry" id="concept-perturbative" data-concept-definition>
+            <h3>Perturbative cutoff scaling</h3>
+            <p>The conditional logarithmic bare-coupling prediction from the supplied beta-function integration.</p>
+            <span class="source-anchor"><code>PerturbativeScalingCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-area" data-concept-definition>
+            <h3>Wilson-loop area law</h3>
+            <p>The finite-cutoff relation <code>ln W(C) = -K A(C) + O(P(C))</code>, its lattice-unit rewrite, the square-loop fit, and <code>C = a^2 K</code>, kept separate from the later potential interpretation.</p>
+            <span class="source-anchor"><code>LoopFitCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-tension" data-concept-definition>
+            <h3>String tension</h3>
+            <p>The positive area coefficient extracted dimensionlessly by the selected loop fit.</p>
+            <span class="source-anchor"><code>selectedStringTension</code></span>
+          </article>
+          <article class="concept-entry" id="concept-linear" data-concept-definition>
+            <h3>Linear-potential bridge</h3>
+            <p>The interpretation taking finite-cutoff area-law behavior to a linearly rising static-source potential.</p>
+            <span class="source-anchor"><code>LinearPotentialInterpretation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-confinement" data-concept-definition>
+            <h3>Finite-cutoff confinement</h3>
+            <p>The static-source conclusion reached from the linear-potential bridge in the selected regulated regime.</p>
+            <span class="source-anchor"><code>RegulatedConfinementResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-coexistence" data-concept-definition>
+            <h3>Coexistence evidence</h3>
+            <p>The support for simultaneous confinement and asymptotic freedom obtained from confinement-based scale setting and perturbative rate agreement.</p>
+            <span class="source-anchor"><code>CoexistenceEvidenceResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition>
+            <h3>Scope assessment</h3>
+            <p>The weak-coupling fit limit and explicit denials of continuum proof, coexistence proof, and a no-transition theorem.</p>
+            <span class="source-anchor"><code>ScopeAssessment</code></span>
+          </article>
+          <article class="concept-entry" id="concept-qualified" data-concept-definition>
+            <h3>Qualified conclusion</h3>
+            <p>The conjunction of coexistence evidence with every retained numerical and continuum limitation.</p>
+            <span class="source-anchor"><code>QualifiedConclusion</code></span>
+          </article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition>
+            <h3>Shared semantic models</h3>
+            <p>The four reusable models separately representing finite gauge invariance, equilibrium sampling, validated numerics, and loop-area confinement.</p>
+            <span class="source-anchor"><code>toValidatedNumericalPredictionContext</code></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares seven routes and twenty-three semantic claims.
+          Coverage interprets every atom through the paper-local Monte Carlo gauge
+          framework and certifies every exact, numerical, interpretive, and scoped route.
+          Local setups remain independent physical contexts. Gauge, heat-bath,
+          scaling, reliability, loop-fit, interpretation, comparison, and evidence
+          contracts are independent proposition-valued inputs, then the result
+          steps apply them to the selected setups and certified predecessor outputs.
+          In particular, finite-cutoff confinement explicitly consumes the reliable
+          loop data extracted from the numerical-reliability route.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Direct dependencies</th><th>Output</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Regulated gauge construction</td><td>—</td><td>Exact finite-cutoff gauge result</td><td><span class="status paper-derivation">exact regulated construction</span></td></tr>
+            <tr><td>Heat-bath equilibrium</td><td>Gauge construction</td><td>Equilibrium sampling result</td><td><span class="status deferred">physical setup + imported equilibration</span></td></tr>
+            <tr><td>Perturbative scaling</td><td>—</td><td>Conditional asymptotic-freedom cutoff prediction</td><td><span class="status deferred">deferred calculation</span></td></tr>
+            <tr><td>Numerical reliability</td><td>Heat-bath equilibrium</td><td>Reliable selected loop data</td><td><span class="status approximation">controlled cross-check</span></td></tr>
+            <tr><td>Loop-area confinement</td><td>Numerical reliability</td><td>Finite-cutoff tension, area law, potential, confinement</td><td><span class="status approximation">fit + interpretation</span></td></tr>
+            <tr><td>Coexistence evidence</td><td>Perturbative scaling; confinement</td><td>Qualified support for coexistence</td><td><span class="status interpretation">controlled comparison + evidence bridge</span></td></tr>
+            <tr><td>Scope</td><td>Coexistence evidence</td><td>Complete qualified conclusion</td><td><span class="status open">continuum and fit limitations</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Gauge route · <code>regulated_gauge_construction_route_is_semantically_realized</code></summary><div>Independently certifies the finite lattice setup, invariant-quantity calculation, exact local symmetry, and regulated gauge result.</div></details>
+        <details><summary>Heat-bath route · <code>heat_bath_equilibrium_route_is_semantically_realized</code></summary><div>Reconstructs the regulated gauge output from the checked premise map, then certifies the local update setup, imported convergence calculation, explicit equilibrium interpretation bridge, and equilibrium result.</div></details>
+        <details><summary>Scaling route · <code>perturbative_scaling_route_is_semantically_realized</code></summary><div>Independently certifies the perturbative setup, deferred beta-function integration, and conditional cutoff prediction.</div></details>
+        <details><summary>Reliability route · <code>numerical_reliability_route_is_semantically_realized</code></summary><div>Reconstructs the equilibrium output from the checked premise map, then certifies the local two-start and finite-size cross-checks.</div></details>
+        <details><summary>Confinement route · <code>loop_area_confinement_route_is_semantically_realized</code></summary><div>Reconstructs reliable loop data from the checked premise map, then certifies the loop setup, controlled fit, two bridges, and finite-cutoff confinement result.</div></details>
+        <details><summary>Coexistence route · <code>coexistence_evidence_route_is_semantically_realized</code></summary><div>Reconstructs the scaling prediction and confinement result from checked premise maps, then certifies the local fixed-tension comparison, rate match, and evidence claim.</div></details>
+        <details><summary>Scope route · <code>scope_route_is_semantically_realized</code></summary><div>Reconstructs coexistence evidence from the checked premise map, then certifies the full limitation assessment and qualified conclusion.</div></details>
+
+        <h3>Three dynamical levels</h3>
+        <p><code>actual_heat_bath_update_separates_distribution_and_state_levels</code> connects the actual finite heat-bath kernel to the existing dynamics paradigm. Normalized probability laws evolve uniquely, while retained configurations have positive-probability alternatives. The selected initial configuration has positive Gibbs mass, so the distinction is not an empty or unpopulated-state test.</p>
+        <p>A constructed deterministic two-coordinate swap preserves the actual one-step joint statistics but not the two-step law. At epsilon=1/4, the Markov joint mass from (true,true) to (false,false) is 63/512; the two-swap realization assigns zero. <code>one_step_realization_does_not_supply_the_next_gibbs_joint_law</code> keeps the existing equilibrium and convergence guarantees. The construction is not an SU(2) microscopic theory, a physical clock, or a general obstruction to deterministic larger-state realizations.</p>
+        <h3>Configuration correlations and update-index correlations</h3>
+        <p>The finite conditional sweep and a separate full independent Gibbs draw preserve the same correlated two-spin target and both converge from the two tested polarized preparations. Their actual normalized consecutive-configuration laws have identical marginals. At epsilon=1/4, the spin product within one configuration has mean 1/2, but the last-spin product across one update has mean 1/4 for the sweep and 0 for the independent draw. <code>within_configuration_correlations_are_not_update_index_correlations</code> keeps these different queries explicit.</p>
+        <p>The independent draw is a comparison sampler, not Creutz's local-link algorithm or an SU(2) simulation. The iteration index is not identified with a Euclidean coordinate or Minkowski time. Positive branching also rules out a deterministic update map on the retained data alone; it does not rule out an enlarged hidden state or a physical stochastic open-system realization.</p>
+        <h3>Formal non-implications</h3>
+        <table>
+          <thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead>
+          <tbody>
+            <tr><td>Equilibrium update rule</td><td>Convergence of a selected finite run</td><td><code>equilibrium_update_rule_does_not_establish_finite_run_convergence</code></td></tr>
+            <tr><td>Same Gibbs marginals and convergent samplers</td><td>Unique update-index correlation</td><td><code>identical_gibbs_marginals_do_not_determine_update_index_correlations</code></td></tr>
+            <tr><td>Valid conditional sweep, unique law evolution, and a deterministic larger-state realization</td><td>Unique evolution on the retained states alone</td><td><code>heat_bath_branching_has_a_deterministic_larger_state_realization</code></td></tr>
+            <tr><td>Valid Gibbs sampler and matching deterministic one-step realization</td><td>The same two-step Markov joint law</td><td><code>one_step_realization_does_not_supply_the_next_gibbs_joint_law</code></td></tr>
+            <tr><td>Heat-bath setup plus repeated-update convergence</td><td>Physical equilibrium interpretation</td><td><code>heat_bath_setup_and_convergence_do_not_supply_equilibrium_interpretation</code></td></tr>
+            <tr><td>Named area-law predicate</td><td>Equations (3.20)-(3.21)</td><td><code>named_loop_area_law_does_not_supply_equations_three_twenty_and_three_twenty_one</code></td></tr>
+            <tr><td>Named loop-fit predicate</td><td>Equations (4.3)-(4.4)</td><td><code>named_loop_fit_does_not_supply_equations_four_three_and_four_four</code></td></tr>
+            <tr><td>Fit applied to selected loop data</td><td>Asymptotic area law</td><td><code>loop_fit_does_not_by_itself_establish_asymptotic_area_law</code></td></tr>
+            <tr><td>Agreement with perturbative scaling</td><td>Continuum confinement</td><td><code>perturbative_scaling_agreement_does_not_prove_continuum_confinement</code></td></tr>
+            <tr><td>No transition observed</td><td>No transition exists</td><td><code>absence_of_observed_transition_does_not_prove_no_transition</code></td></tr>
+            <tr><td>Evidence supports coexistence</td><td>Coexistence proposition proved</td><td><code>evidence_for_coexistence_is_not_a_proof_of_coexistence</code></td></tr>
+          </tbody>
+        </table>
+
+        <p>The sampling countermodels use actual finite conditional-Gibbs kernels with local detailed balance, a stationary ordered sweep, full distributional convergence, and a computed opposite-start discrepancy after thirty sweeps. They do not represent full SU(2) group support. The remaining value-level witnesses retain positive loop/tension/spacing domains, an exact selected finite-loop fit, finite-spacing scaling agreement, a bounded transition search with positive latent heat, and a scaling residual within uncertainty. The failed conclusions distinguish finite convergence, equilibrium interpretation, local balance from sweep reversibility, the printed area/fit equations, an asymptotic area law, continuum confinement, transition exclusion, and coexistence proof.</p>
+
+        <div class="logic-note">
+          <h3>Exhaustive coverage and inherited status</h3>
+          <p>
+            <code>route_semantic_realization_is_exhaustive</code> constructs all
+            seven route identifiers from sixteen raw paper-local inputs. The
+            dependency audits fix the exact predecessor graph, keep local setups
+            independent, keep calculation and bridge contracts independent, and
+            check every result-step application through
+            <code>result_steps_apply_exact_semantic_inputs</code>. Coverage
+            reconstructs every nonempty-premise result from
+            <code>ClaimsHold</code>, so route certificates establish transitive
+            availability but are not mined for semantic witnesses. The inherited-
+            status audits prove that confinement retains controlled-numerical
+            status, coexistence retains both controlled input and interpretive
+            status, dependent setups remain local to their routes, every
+            downstream result relies on the appropriate certified predecessor
+            step, and the qualified conclusion retains an open obligation.
+          </p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>
+          M. Creutz, <em>Monte Carlo Study of Quantized SU(2) Gauge Theory</em>,
+          Physical Review D 21 (1980), 2308–2315. All page locators above are
+          stored in <code>SourceMap.lean</code>.
+        </p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (122)</h3>
+            <p class="identifier-run"><code>conditional_weights_are_positive</code><span aria-hidden="true"> · </span><code>target_is_the_actual_gibbs_law</code><span aria-hidden="true"> · </span><code>target_is_normalized</code><span aria-hidden="true"> · </span><code>both_preparations_are_normalized</code><span aria-hidden="true"> · </span><code>each_replacement_is_the_actual_conditional_gibbs_law</code><span aria-hidden="true"> · </span><code>the_second_replacement_is_the_actual_conditional_gibbs_law</code><span aria-hidden="true"> · </span><code>each_local_kernel_is_stochastic</code><span aria-hidden="true"> · </span><code>each_local_kernel_obeys_detailed_balance</code><span aria-hidden="true"> · </span><code>the_sweep_has_the_actual_two_conditional_factors</code><span aria-hidden="true"> · </span><code>actual_conditional_sweep_has_positive_transition_probabilities</code><span aria-hidden="true"> · </span><code>actual_conditional_sweep_is_a_nonvacuous_stationary_update</code><span aria-hidden="true"> · </span><code>detailed_balance_of_each_local_update_does_not_make_the_ordered_sweep_reversible</code><span aria-hidden="true"> · </span><code>the_last_spin_is_an_actual_relaxation_mode</code><span aria-hidden="true"> · </span><code>the_prepared_last_spin_mean</code><span aria-hidden="true"> · </span><code>the_gibbs_last_spin_mean_is_zero</code><span aria-hidden="true"> · </span><code>the_actual_run_has_the_computed_last_spin_mean</code><span aria-hidden="true"> · </span><code>physical_conditional_weights_give_a_strictly_contracting_mode</code><span aria-hidden="true"> · </span><code>the_same_rows_determine_the_complete_distribution</code><span aria-hidden="true"> · </span><code>an_actual_step_uses_the_preceding_last_spin_mean</code><span aria-hidden="true"> · </span><code>the_full_run_distribution_has_its_computed_relaxation_factor</code><span aria-hidden="true"> · </span><code>the_actual_full_heat_bath_distribution_converges</code><span aria-hidden="true"> · </span><code>slow_conditional_weight_is_physical</code><span aria-hidden="true"> · </span><code>every_fixed_run_length_can_retain_an_actual_preparation_discrepancy</code><span aria-hidden="true"> · </span><code>the_independent_replacement_has_the_same_gibbs_target</code><span aria-hidden="true"> · </span><code>both_sampling_algorithms_have_the_same_actual_gibbs_marginals</code><span aria-hidden="true"> · </span><code>the_independent_replacement_actually_converges</code><span aria-hidden="true"> · </span><code>the_within_configuration_spin_correlation</code><span aria-hidden="true"> · </span><code>the_last_spin_has_unit_equilibrium_second_moment</code><span aria-hidden="true"> · </span><code>the_conditional_sweep_has_its_actual_adjacent_spin_correlation</code><span aria-hidden="true"> · </span><code>the_independent_draw_has_zero_conditional_last_spin_mean</code><span aria-hidden="true"> · </span><code>the_independent_draw_has_zero_adjacent_spin_correlation</code><span aria-hidden="true"> · </span><code>actual_local_and_independent_samplers_realize_the_gibbs_comparison</code><span aria-hidden="true"> · </span><code>identical_gibbs_marginals_do_not_determine_update_index_correlations</code><span aria-hidden="true"> · </span><code>within_configuration_correlations_are_not_update_index_correlations</code><span aria-hidden="true"> · </span><code>an_actual_heat_bath_sweep_is_not_deterministic_on_retained_link_states</code><span aria-hidden="true"> · </span><code>actual_heat_bath_update_separates_distribution_and_state_levels</code><span aria-hidden="true"> · </span><code>heat_bath_branching_has_a_deterministic_larger_state_realization</code><span aria-hidden="true"> · </span><code>the_actual_second_sweep_has_nonzero_gibbs_transition_mass</code><span aria-hidden="true"> · </span><code>one_step_realization_does_not_supply_the_next_gibbs_joint_law</code><span aria-hidden="true"> · </span><code>regulated_su2_gauge_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>regulated_su2_path_integral_retains_exact_local_gauge_symmetry</code><span aria-hidden="true"> · </span><code>lattice_setup_realizes_shared_finite_regulator_setup</code><span aria-hidden="true"> · </span><code>regulated_calculation_realizes_shared_quantity_invariance</code><span aria-hidden="true"> · </span><code>invariant_group_integration_realizes_shared_gauge_fixing_bridge</code><span aria-hidden="true"> · </span><code>regulated_su2_inputs_make_shared_gauge_invariance_route_applicable</code><span aria-hidden="true"> · </span><code>regulated_su2_construction_realizes_shared_gauge_invariance</code><span aria-hidden="true"> · </span><code>regulated_su2_construction_exhibits_nonvacuous_shared_gauge_invariance</code><span aria-hidden="true"> · </span><code>regulated_su2_inputs_realize_structural_finite_regulator_gauge_invariance_explanation</code><span aria-hidden="true"> · </span><code>creutz_finite_regulator_gauge_source_derivation_makes_shared_route_applicable</code><span aria-hidden="true"> · </span><code>pure_su2_wilson_action_invariant_measure_and_gauge_fixing_independence_realize_source_structural_finite_regulator_gauge_invariance_explanation</code><span aria-hidden="true"> · </span><code>regulated_su2_construction_realizes_every_regulated_gauge_claim</code><span aria-hidden="true"> · </span><code>regulated_su2_gauge_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>regulated_su2_construction_establishes_theory_model_grounded_gauge_invariance</code><span aria-hidden="true"> · </span><code>regulated_su2_construction_transfers_every_regulated_gauge_claim</code><span aria-hidden="true"> · </span><code>regulated_su2_construction_and_orbit_completeness_establish_physical_gauge_values</code><span aria-hidden="true"> · </span><code>regulated_su2_construction_and_orbit_completeness_realizes_every_shared_gauge_claim</code><span aria-hidden="true"> · </span><code>regulated_su2_construction_and_orbit_completeness_transfers_every_shared_gauge_claim</code><span aria-hidden="true"> · </span><code>heat_bath_setup_retains_every_local_update</code><span aria-hidden="true"> · </span><code>heat_bath_update_supplies_equilibrium_ensemble</code><span aria-hidden="true"> · </span><code>heat_bath_route_retains_convergence_and_interpretation_roles</code><span aria-hidden="true"> · </span><code>heat_bath_equilibrium_sampling_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>heat_bath_calculation_realizes_shared_equilibration</code><span aria-hidden="true"> · </span><code>heat_bath_interpretation_realizes_shared_equilibrium_bridge</code><span aria-hidden="true"> · </span><code>heat_bath_inputs_make_shared_equilibrium_sampling_route_applicable</code><span aria-hidden="true"> · </span><code>heat_bath_inputs_realize_structural_equilibrium_sampling_explanation</code><span aria-hidden="true"> · </span><code>heat_bath_components_realize_structural_equilibrium_sampling_explanation</code><span aria-hidden="true"> · </span><code>full_group_single_link_heat_bath_realizes_source_structural_equilibrium_sampling_explanation</code><span aria-hidden="true"> · </span><code>heat_bath_route_realizes_shared_equilibrium_sampling</code><span aria-hidden="true"> · </span><code>heat_bath_route_exhibits_nonvacuous_shared_equilibrium_sampling</code><span aria-hidden="true"> · </span><code>heat_bath_route_realizes_scoped_asymptotic_sampling_solution</code><span aria-hidden="true"> · </span><code>heat_bath_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>heat_bath_route_establishes_theory_model_grounded_equilibrium_sampling</code><span aria-hidden="true"> · </span><code>heat_bath_route_transfers_every_shared_equilibrium_sampling_claim</code><span aria-hidden="true"> · </span><code>perturbative_rg_predicts_cutoff_dependence_conditionally</code><span aria-hidden="true"> · </span><code>fitted_loop_area_law_yields_confining_static_potential</code><span aria-hidden="true"> · </span><code>regulated_confinement_result_retains_equation_three_twenty_area_law</code><span aria-hidden="true"> · </span><code>regulated_confinement_result_retains_equation_three_twenty_one_lattice_area_law</code><span aria-hidden="true"> · </span><code>regulated_confinement_result_retains_equation_four_three_square_loop_fit</code><span aria-hidden="true"> · </span><code>regulated_confinement_result_retains_equation_four_four_area_coefficient</code><span aria-hidden="true"> · </span><code>finite_cutoff_loop_area_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>loop_tension_setup_realizes_shared_loop_area_setup</code><span aria-hidden="true"> · </span><code>loop_tension_setup_realizes_shared_selected_loop_area_setup</code><span aria-hidden="true"> · </span><code>loop_fit_realizes_shared_area_law_calculation</code><span aria-hidden="true"> · </span><code>paper_interpretation_realizes_shared_linear_potential</code><span aria-hidden="true"> · </span><code>paper_interpretation_realizes_shared_confinement</code><span aria-hidden="true"> · </span><code>regulated_gauge_construction_is_admissible_for_finite_cutoff_loop_regime</code><span aria-hidden="true"> · </span><code>loop_fit_inputs_make_shared_loop_area_route_applicable</code><span aria-hidden="true"> · </span><code>monte_carlo_route_realizes_shared_loop_area_confinement</code><span aria-hidden="true"> · </span><code>monte_carlo_route_exhibits_nonvacuous_shared_loop_area_confinement</code><span aria-hidden="true"> · </span><code>monte_carlo_route_realizes_structural_confinement_explanation</code><span aria-hidden="true"> · </span><code>monte_carlo_route_exhibits_nonvacuous_finite_gauge_supported_loop_area_confinement</code><span aria-hidden="true"> · </span><code>monte_carlo_route_realizes_every_shared_loop_area_claim</code><span aria-hidden="true"> · </span><code>finite_cutoff_loop_area_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>monte_carlo_route_establishes_theory_model_grounded_confinement</code><span aria-hidden="true"> · </span><code>monte_carlo_route_transfers_every_shared_loop_area_claim</code><span aria-hidden="true"> · </span><code>validated_numerical_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>independent_starts_and_size_stability_support_selected_loop_data</code><span aria-hidden="true"> · </span><code>loop_fit_source_inputs_realize_source_structural_loop_area_confinement_explanation</code><span aria-hidden="true"> · </span><code>loop_fit_source_inputs_realize_source_gauge_and_loop_area_explanations</code><span aria-hidden="true"> · </span><code>pure_su2_equilibrium_and_finite_square_loop_fit_realize_source_sensitive_loop_confinement</code><span aria-hidden="true"> · </span><code>loop_fit_inputs_make_shared_validated_numerical_prediction_route_applicable</code><span aria-hidden="true"> · </span><code>loop_fit_route_realizes_validated_numerical_prediction</code><span aria-hidden="true"> · </span><code>creutz_validated_numerical_prediction_source_derivation_makes_shared_route_applicable</code><span aria-hidden="true"> · </span><code>loop_fit_source_inputs_realize_source_structural_validated_numerical_prediction_explanation</code><span aria-hidden="true"> · </span><code>loop_fit_realizes_selected_validated_numerical_result</code><span aria-hidden="true"> · </span><code>loop_fit_route_exhibits_nonvacuous_shared_validated_numerical_prediction</code><span aria-hidden="true"> · </span><code>loop_fit_route_realizes_scoped_computational_evidence</code><span aria-hidden="true"> · </span><code>loop_fit_route_realizes_every_shared_validated_numerical_claim</code><span aria-hidden="true"> · </span><code>creutz_numerical_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>loop_fit_route_establishes_theory_model_grounded_numerical_prediction</code><span aria-hidden="true"> · </span><code>grounded_loop_fit_route_transfers_every_shared_validated_numerical_claim</code><span aria-hidden="true"> · </span><code>confinement_based_scale_setting_supports_coexistence</code><span aria-hidden="true"> · </span><code>numerical_conclusion_retains_fit_and_continuum_qualifications</code><span aria-hidden="true"> · </span><code>named_loop_area_law_does_not_supply_equations_three_twenty_and_three_twenty_one</code><span aria-hidden="true"> · </span><code>named_loop_fit_does_not_supply_equations_four_three_and_four_four</code><span aria-hidden="true"> · </span><code>diagnostic_heat_bath_uses_actual_conditional_updates</code><span aria-hidden="true"> · </span><code>equilibrium_update_rule_does_not_establish_finite_run_convergence</code><span aria-hidden="true"> · </span><code>heat_bath_setup_and_convergence_do_not_supply_equilibrium_interpretation</code><span aria-hidden="true"> · </span><code>loop_fit_does_not_by_itself_establish_asymptotic_area_law</code><span aria-hidden="true"> · </span><code>perturbative_scaling_agreement_does_not_prove_continuum_confinement</code><span aria-hidden="true"> · </span><code>absence_of_observed_transition_does_not_prove_no_transition</code><span aria-hidden="true"> · </span><code>evidence_for_coexistence_is_not_a_proof_of_coexistence</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (9)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>regulated_gauge_construction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>heat_bath_equilibrium_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>perturbative_scaling_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>numerical_reliability_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>loop_area_confinement_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>coexistence_evidence_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (16)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>routes_have_exact_dependency_closure</code><span aria-hidden="true"> · </span><code>routes_expose_only_terminal_outputs</code><span aria-hidden="true"> · </span><code>local_setups_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>calculation_and_bridge_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>confinement_result_retains_controlled_numerical_status</code><span aria-hidden="true"> · </span><code>coexistence_result_retains_interpretive_status</code><span aria-hidden="true"> · </span><code>coexistence_result_retains_controlled_numerical_input</code><span aria-hidden="true"> · </span><code>dependent_setups_are_local_to_their_routes</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>qualified_conclusion_retains_open_obligation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (23)</h3>
+            <p class="identifier-run"><code>latticeMonteCarloSetup</code><span aria-hidden="true"> · </span><code>regulatedGaugeCalculation</code><span aria-hidden="true"> · </span><code>regulatedGaugeResult</code><span aria-hidden="true"> · </span><code>heatBathSetup</code><span aria-hidden="true"> · </span><code>heatBathCalculation</code><span aria-hidden="true"> · </span><code>equilibriumSamplingResult</code><span aria-hidden="true"> · </span><code>perturbativeScalingSetup</code><span aria-hidden="true"> · </span><code>perturbativeScalingCalculation</code><span aria-hidden="true"> · </span><code>asymptoticFreedomPrediction</code><span aria-hidden="true"> · </span><code>loopTensionSetup</code><span aria-hidden="true"> · </span><code>loopFitCalculation</code><span aria-hidden="true"> · </span><code>linearPotentialBridge</code><span aria-hidden="true"> · </span><code>confinementBridge</code><span aria-hidden="true"> · </span><code>regulatedConfinementResult</code><span aria-hidden="true"> · </span><code>numericalReliabilitySetup</code><span aria-hidden="true"> · </span><code>numericalReliabilityCalculation</code><span aria-hidden="true"> · </span><code>reliableLoopData</code><span aria-hidden="true"> · </span><code>scalingComparisonSetup</code><span aria-hidden="true"> · </span><code>scalingComparisonCalculation</code><span aria-hidden="true"> · </span><code>coexistenceEvidenceBridge</code><span aria-hidden="true"> · </span><code>coexistenceEvidence</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>qualifiedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (23)</h3>
+            <p class="identifier-run"><code>latticeSetup</code><span aria-hidden="true"> · </span><code>gaugeCalculation</code><span aria-hidden="true"> · </span><code>gaugeResult</code><span aria-hidden="true"> · </span><code>heatBathSetup</code><span aria-hidden="true"> · </span><code>heatBathCalculation</code><span aria-hidden="true"> · </span><code>equilibriumResult</code><span aria-hidden="true"> · </span><code>scalingSetup</code><span aria-hidden="true"> · </span><code>scalingCalculation</code><span aria-hidden="true"> · </span><code>scalingPrediction</code><span aria-hidden="true"> · </span><code>loopSetup</code><span aria-hidden="true"> · </span><code>loopCalculation</code><span aria-hidden="true"> · </span><code>potentialBridge</code><span aria-hidden="true"> · </span><code>confinementBridge</code><span aria-hidden="true"> · </span><code>confinementResult</code><span aria-hidden="true"> · </span><code>reliabilitySetup</code><span aria-hidden="true"> · </span><code>reliabilityCalculation</code><span aria-hidden="true"> · </span><code>reliabilityResult</code><span aria-hidden="true"> · </span><code>comparisonSetup</code><span aria-hidden="true"> · </span><code>comparisonCalculation</code><span aria-hidden="true"> · </span><code>evidenceBridge</code><span aria-hidden="true"> · </span><code>coexistenceResult</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>qualifiedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (23)</h3>
+            <p class="identifier-run"><code>stateLatticeSetup</code><span aria-hidden="true"> · </span><code>supplyGaugeCalculation</code><span aria-hidden="true"> · </span><code>deriveGaugeResult</code><span aria-hidden="true"> · </span><code>stateHeatBathSetup</code><span aria-hidden="true"> · </span><code>supplyHeatBathCalculation</code><span aria-hidden="true"> · </span><code>deriveEquilibriumResult</code><span aria-hidden="true"> · </span><code>stateScalingSetup</code><span aria-hidden="true"> · </span><code>supplyScalingCalculation</code><span aria-hidden="true"> · </span><code>deriveScalingPrediction</code><span aria-hidden="true"> · </span><code>stateLoopSetup</code><span aria-hidden="true"> · </span><code>supplyLoopCalculation</code><span aria-hidden="true"> · </span><code>supplyPotentialBridge</code><span aria-hidden="true"> · </span><code>supplyConfinementBridge</code><span aria-hidden="true"> · </span><code>deriveConfinementResult</code><span aria-hidden="true"> · </span><code>stateReliabilitySetup</code><span aria-hidden="true"> · </span><code>supplyReliabilityCalculation</code><span aria-hidden="true"> · </span><code>deriveReliabilityResult</code><span aria-hidden="true"> · </span><code>stateComparisonSetup</code><span aria-hidden="true"> · </span><code>supplyComparisonCalculation</code><span aria-hidden="true"> · </span><code>supplyEvidenceBridge</code><span aria-hidden="true"> · </span><code>deriveCoexistenceResult</code><span aria-hidden="true"> · </span><code>stateScopeAssessment</code><span aria-hidden="true"> · </span><code>retainQualifiedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (7)</h3>
+            <p class="identifier-run"><code>regulatedGaugeConstruction</code><span aria-hidden="true"> · </span><code>heatBathEquilibrium</code><span aria-hidden="true"> · </span><code>perturbativeScaling</code><span aria-hidden="true"> · </span><code>loopAreaConfinement</code><span aria-hidden="true"> · </span><code>numericalReliability</code><span aria-hidden="true"> · </span><code>coexistenceEvidence</code><span aria-hidden="true"> · </span><code>scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (7)</h3>
+            <p class="identifier-run"><code>exactRegulatedConstruction</code><span aria-hidden="true"> · </span><code>equilibriumSampling</code><span aria-hidden="true"> · </span><code>conditionalPerturbativePrediction</code><span aria-hidden="true"> · </span><code>fittedLoopConfinement</code><span aria-hidden="true"> · </span><code>numericalCrossCheck</code><span aria-hidden="true"> · </span><code>qualifiedPhysicalEvidence</code><span aria-hidden="true"> · </span><code>continuumAndFitLimitation</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="regulatedGaugeConstruction">
+        <h3 data-route-field="identifier"><code>regulatedGaugeConstruction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactRegulatedConstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateLatticeSetup</code>, <code>supplyGaugeCalculation</code>, <code>deriveGaugeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>gaugeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="heatBathEquilibrium">
+        <h3 data-route-field="identifier"><code>heatBathEquilibrium</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>equilibriumSampling</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>regulatedGaugeConstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateHeatBathSetup</code>, <code>supplyHeatBathCalculation</code>, <code>deriveEquilibriumResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>equilibriumResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="perturbativeScaling">
+        <h3 data-route-field="identifier"><code>perturbativeScaling</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conditionalPerturbativePrediction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScalingSetup</code>, <code>supplyScalingCalculation</code>, <code>deriveScalingPrediction</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scalingPrediction</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="numericalReliability">
+        <h3 data-route-field="identifier"><code>numericalReliability</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>numericalCrossCheck</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>heatBathEquilibrium</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateReliabilitySetup</code>, <code>supplyReliabilityCalculation</code>, <code>deriveReliabilityResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>reliabilityResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="loopAreaConfinement">
+        <h3 data-route-field="identifier"><code>loopAreaConfinement</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>fittedLoopConfinement</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>numericalReliability</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateLoopSetup</code>, <code>supplyLoopCalculation</code>, <code>supplyPotentialBridge</code>, <code>supplyConfinementBridge</code>, <code>deriveConfinementResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>confinementResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="coexistenceEvidence">
+        <h3 data-route-field="identifier"><code>coexistenceEvidence</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedPhysicalEvidence</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>perturbativeScaling</code>, <code>loopAreaConfinement</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateComparisonSetup</code>, <code>supplyComparisonCalculation</code>, <code>supplyEvidenceBridge</code>, <code>deriveCoexistenceResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>coexistenceResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scope">
+        <h3 data-route-field="identifier"><code>scope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>continuumAndFitLimitation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>coexistenceEvidence</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScopeAssessment</code>, <code>retainQualifiedConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>qualifiedConclusion</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong>
+      This edition translates proposition-valued Lean content into expository
+      physics prose while preserving route boundaries, the p. 2309
+      conditional single-link heat-bath provenance, the p. 2311-2314
+      loop-area and square-loop-fit formulas, and epistemic qualifiers.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/Creutz1980.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/Creutz1980/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/Creutz1980/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>
+    ← Return to reading
+  </button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-regulator","label":"Setup: finite lattice regulator","terms":["finite lattice regulator","finite-spacing periodic hypercubic lattice","periodic four-dimensional hypercubic lattice"]},
+      {"target":"concept-gauge","label":"Result: exact regulated gauge invariance","terms":["exact regulated gauge invariance","exact local gauge symmetry","regulated gauge result"]},
+      {"target":"concept-heat-bath","label":"Algorithm: heat-bath update","terms":["heat-bath update","heat-bath rule","full-support single-link"]},
+      {"target":"concept-equilibrium","label":"Result: equilibrium sampling","terms":["equilibrium sampling","equilibrium ensemble","repeated-update convergence"]},
+      {"target":"concept-reliability","label":"Evidence: reliable loop data","terms":["reliable loop data","numerical reliability","stabilized loop data"]},
+      {"target":"concept-perturbative","label":"Prediction: perturbative cutoff scaling","terms":["perturbative cutoff scaling","perturbative scaling","asymptotic-freedom cutoff prediction"]},
+      {"target":"concept-area","label":"Fit: Wilson-loop area law","terms":["Wilson-loop area law","area-law behavior","loop area law"]},
+      {"target":"concept-tension","label":"Quantity: string tension","terms":["string tension","dimensionless positive string tension","positive string tension"]},
+      {"target":"concept-linear","label":"Bridge: linear potential","terms":["linear-potential bridge","linearly rising static potential","linear static potential"]},
+      {"target":"concept-confinement","label":"Result: finite-cutoff confinement","terms":["finite-cutoff confinement","confined static sources","finite-cutoff static-source result"]},
+      {"target":"concept-coexistence","label":"Evidence: coexistence","terms":["coexistence evidence","coexistence of confinement and asymptotic freedom","supports coexistence"]},
+      {"target":"concept-scope","label":"Qualification: scope assessment","terms":["scope assessment","weak-coupling fit limit","continuum interpretation"]},
+      {"target":"concept-qualified","label":"Result: qualified conclusion","terms":["qualified conclusion","complete qualified conclusion","final qualified result"]},
+      {"target":"concept-shared","label":"Framework: shared semantic models","terms":["shared semantic models","four shared frameworks","shared-framework realizations"]},
+      {"target":"eq-gauge-invariance","label":"Equation 1: gauge invariance","terms":["inverse-link","invariant action and loop quantities"]},
+      {"target":"eq-heat-bath","label":"Equation 2: heat-bath equilibration","terms":["local Boltzmann weight","detailed balance"]},
+      {"target":"eq-reliability","label":"Equation 3: numerical cross-check","terms":["ordered and random starts","finite-size stability"]},
+      {"target":"eq-perturbative-scaling","label":"Equation 4: cutoff scaling","terms":["logarithmic decrease of the bare coupling","beta-function integration"]},
+      {"target":"eq-area-law","label":"Equation 5: area law","terms":["ln W(C) = -K A(C) + O(P(C))","minimum spanning area","area coefficient"]},
+      {"target":"eq-lattice-area-law","label":"Equation 6: lattice area law","terms":["A(C) = a^2 N_0(C)","lattice-unit rewrite","minimum plaquette count"]},
+      {"target":"eq-square-loop-fit","label":"Equation 7: square-loop fit","terms":["W(S) = exp[-(A + B S + C S^2)]","square-loop fit","area coefficient"]},
+      {"target":"eq-area-coefficient","label":"Equation 8: area coefficient","terms":["C = a^2 K","dimensionless lattice string tension"]},
+      {"target":"eq-confinement-chain","label":"Equation 9: confinement chain","terms":["area law into a linearly rising","two bridges"]},
+      {"target":"eq-coexistence-evidence","label":"Equation 10: coexistence evidence","terms":["fixed physical string tension","perturbative rate"]},
+      {"target":"eq-qualified-conclusion","label":"Equation 11: qualified conclusion","terms":["continuum confinement is not established","coexistence remains evidence rather than proof"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

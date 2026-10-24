@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Nachtergaele and Sims' 2006 Lieb-Robinson and clustering paper.">
+  <title>Lieb-Robinson Bounds and the Exponential Clustering Theorem — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 119</span></div>
+      <p class="kicker">Formal reconstruction · metric quantum lattices, imported infinite-volume dynamics, iterated commutator bounds, finite-velocity cones with exponential tails, spectral-gap filtering, ground-state clustering, thermodynamic limits, complex time, quasi-degenerate sectors, and fermionic parity</p>
+      <h1>Lieb-Robinson Bounds and the Exponential Clustering Theorem</h1>
+      <p class="subtitle">From local interactions to an approximate causal cone, and from that cone plus a spectral gap to exponential ground-state correlations</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Bruno Nachtergaele and Robert Sims</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.NachtergaeleSims2006</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">A finite-dimensional quantum system over a metric vertex set, with local self-adjoint interactions and a finite exponentially weighted interaction norm, admits the selected finite- and infinite-volume dynamics once a standard construction is supplied. For two metric-separated local observables, a commutator identity, matrix-unit reduction, integral inequality, positive iteration, and weighted-norm resummation yield state-independent general and strict-support Lieb–Robinson bounds with exponential suppression outside a finite-velocity cone. This suppression is not exact vanishing and does not address overlapping supports or long-time decay. In a nonnegative dynamical representation with a zero-energy ground vector, a nonzero spectral gap, and a vanishing target ground-sector component, analytic approximation, contour reduction, spectral filtering, Gaussian splitting, commutator control, and parameter optimization establish exponential ground-state clustering. Nondegeneracy converts this into connected equal-time clustering. Uniform finite-volume hypotheses transfer clustering to a thermodynamic-limit state, while a direct infinite-system gap supports a logically independent route. Complex-time, quasi-degenerate, and fermionic extensions retain their distinct open, conditional, and parity-qualified scopes.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">10 routes · 43 semantic claims · 43 sourced steps · 2 independent roots · 1 imported dynamics construction · 1 finite-velocity commutator cone · 1 unresolved complex-time branch · 1 spectral-gap clustering route · 2 clustering corollaries · 1 direct infinite-system route · 2 qualified extensions · 1 nine-part synthesis · 3 shared semantic adapters · 14 formal countermodels · 7 status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The operator norms and metric interaction strength are now computed quantities. Local matrix algebras, Hamiltonian sums, exponential conjugation, support cardinalities, and the extended weighted norm retain their mathematical meaning. A finite two-spin Ising model has weighted norm <code>32 exp(lambda)</code>, satisfies the printed separated-support bound, and nevertheless has a nonzero commutator at arbitrarily early positive times.</p>
+        <p>The formal reconstruction separates three layers. First, a standard infinite-volume construction is imported explicitly. Second, the paper's commutator iteration establishes a state-independent exponential cone and interprets it as finite information velocity. Third, a spectral gap and ground-sector projection condition convert that dynamical control into exponential correlation decay through analytic and contour estimates.</p>
+        <p>The cone is an approximate locality statement: outside it the commutator is exponentially small, not proved to vanish. The clustering theorem runs only from a gap and propagation control to decay; the reverse implication is blocked. In the nondegenerate case, the ground-sector correction becomes subtraction of one-point functions, yielding the familiar connected equal-time correlator.</p>
+        <p>Thermodynamic-limit transfer requires uniqueness, weak-star convergence, a uniform positive gap, uniform clustering estimates, and a selected limit relation. The complex-time branch retains a missing initial bound. The quasi-degenerate extension is only conditional on a hard-to-verify enlarged projection condition. The fermionic branch keeps the commutator for even observables and introduces an anticommutator only conditionally for an odd–odd pair.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement below comes only from <code>NachtergaeleSims2006.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The Lean file now retains the corrected-v3 strict-support and separated-support Lieb–Robinson inequalities, the velocity readout, the clustering prefactor, <code>μ = γλ/(4‖Φ‖<sub>λ</sub> + γ)</code>, the imaginary-time validity window, and the zero-time connected formula. The commutator iteration, contour estimates, Gaussian lemma, and optimization remain explicit imported calculation predicates rather than claimed mathematical proofs.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#dynamics">2 · Quantum dynamics</a><a href="#cone">3 · Finite-velocity cone</a><a href="#complex-time">4 · Complex time</a><a href="#clustering">5 · Spectral-gap clustering</a><a href="#connected">6 · Connected correlations</a><a href="#limits">7 · Infinite-system routes</a><a href="#extensions">8 · Qualified extensions</a><a href="#shared-semantics">9 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>A commutator cone drives the main tree, while direct infinite-volume clustering begins separately</h2></div>
+        <p class="lead dropcap">The source graph has two independent roots. The dynamics route imports a standard infinite-volume construction and feeds the finite-velocity cone. That cone supports complex-time assessment, spectral-gap clustering, quasi-degenerate ground sectors, and fermionic parity. Clustering in turn supports connected correlations and uniform finite-volume transfer. A direct infinite-system route begins independently from a metric-system setup and an already established infinite-system gap. The final route assembles all nine preceding outputs without erasing their different status.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-independent">
+            <div class="route-node primary"><strong>Quantum dynamics</strong><span>metric lattice · local algebra · decaying interaction · imported infinite-volume construction</span></div>
+            <div class="route-node mode"><strong>Direct infinite system</strong><span>metric setup · independently established gap · direct clustering calculation</span></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ dynamics feeds the commutator iteration</div>
+          <div class="route-node entropy"><strong>Finite-velocity commutator cone</strong><span>identity · matrix units · integral inequality · positive iteration · exponential exterior suppression</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ four branches</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node warning"><strong>Complex-time assessment</strong><span>analytic substitution · missing good initial bound</span></div></div>
+            <div class="route-branch"><div class="route-node primary"><strong>Spectral-gap clustering</strong><span>ground-sector condition · contour · Gaussian split · optimized decay</span></div><div class="route-arrow" aria-hidden="true">↓</div><div class="route-node extension"><strong>Connected correlation</strong><span>nondegenerate ground state</span></div><div class="route-node extension"><strong>Finite-volume transfer</strong><span>uniform gap and estimates · thermodynamic limit</span></div></div>
+            <div class="route-branch"><div class="route-node warning"><strong>Quasi-degenerate sector</strong><span>conditional extension · difficult projection condition</span></div></div>
+            <div class="route-branch"><div class="route-node mode"><strong>Fermionic parity</strong><span>even interaction · even commutator · odd–odd anticommutator</span></div></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ every branch plus both roots</div>
+          <div class="route-node primary"><strong>Complete scoped result</strong><span>nine established outputs assembled with imported, interpretive, approximate, and open status intact</span></div>
+          <figcaption id="route-caption">Figure 1. Ten routes. The direct infinite-system result is an independent route, not a consequence of the finite-volume transfer encoded here.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Local interaction setup to infinite-volume dynamics</td><td><span class="status imported">imported construction</span></td><td>Convergence and strong continuity are explicit supplied outputs.</td></tr>
+          <tr><td>Metric separation to finite-velocity cone</td><td><span class="status paper-derivation">paper calculation plus interpretation</span></td><td>Interaction-decay control and the full commutator iteration are required.</td></tr>
+          <tr><td>Exterior-cone suppression to locality</td><td><span class="status interpretation">physical interpretation</span></td><td>Suppression is exponentially small, not exact zero.</td></tr>
+          <tr><td>Real-time bound to complex time</td><td><span class="status open">open obligation</span></td><td>A good initial complex-time commutator bound is not established.</td></tr>
+          <tr><td>Gap and cone to clustering</td><td><span class="status imported">imported analytic input plus derivation</span></td><td>The target ground-sector projection condition is independent and necessary.</td></tr>
+          <tr><td>Finite-volume clustering to limit state</td><td><span class="status paper-derivation">uniform transfer</span></td><td>Gap positivity and estimates must be uniform in volume.</td></tr>
+          <tr><td>Quasi-degenerate gap to clustering</td><td><span class="status approximation">conditional extension</span></td><td>The enlarged projection condition remains hard to verify.</td></tr>
+          <tr><td>Bosonic-style cone to fermions</td><td><span class="status paper-derivation">parity-scoped extension</span></td><td>The odd–odd case needs an anticommutator rule, not the even commutator rule.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="dynamics">
+        <div class="section-head"><span class="section-number">02</span><h2>The dynamical stage begins with a discrete metric quantum system and an imported limit construction</h2></div>
+        <p class="lead">The system setup selects a valid description and regime, a metric vertex set, finite-dimensional on-site Hilbert spaces with a uniform dimension bound, tensor-product finite subsystems, local observable algebras, and their quasi-local norm completion.</p>
+
+        <p>The interaction must govern the selected system, have local self-adjoint terms, possess a finite exponentially weighted interaction norm, and define finite-volume Hamiltonians. The paper then invokes a standard construction rather than reproving it in this module.</p>
+
+        <div class="equation conclusion" id="eq-dynamics">
+          discrete metric system + local self-adjoint interaction
+          + finite exponentially weighted interaction norm
+          + standard infinite-volume construction
+          <br>
+          ⇒ finite-volume automorphisms, convergent finite-volume dynamics,
+          and strongly continuous infinite-volume dynamics.
+          <span class="condition"><code>EstablishedDynamics</code>; v3 PDF pp. 2–3</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The theorem <code>standard_infinite_volume_construction_establishes_dynamics</code> checks the composition, while the source-map audit retains the imported status of the construction.</p>
+      </section>
+
+      <section id="cone">
+        <div class="section-head"><span class="section-number">03</span><h2>Positive commutator iteration produces a state-independent exponential cone</h2></div>
+        <p class="lead">The commutator problem selects a one-site source observable and a target observable localized in a metric-separated finite region, and assumes that the separated observables commute at equal time. Starting from established dynamics, the encoded calculation proceeds in five stages.</p>
+
+        <ol>
+          <li>The fundamental theorem of calculus gives a commutator identity.</li>
+          <li>A matrix-unit expansion controls the local interaction commutator and its product structure.</li>
+          <li>The identity yields an integral inequality for the normalized commutator.</li>
+          <li>The nonnegative kernel is iterated and resummed; the weighted interaction norm controls the iterates.</li>
+          <li>The resummation yields both a general bound and a strictly local-support bound, independent of state and exponentially suppressed outside the selected cone.</li>
+        </ol>
+
+        <div class="equation conclusion" id="eq-cone">
+          ‖[τ<sub>t</sub>(A), B]‖ ≤
+          2|Y|‖A‖‖B‖ exp(2|t|‖Φ‖<sub>λ</sub> − λd(x,Y)),
+          <br>
+          and, for x ∉ Y,
+          ‖[τ<sub>t</sub>(A), B]‖ ≤
+          2|Y|‖A‖‖B‖(exp(2|t|‖Φ‖<sub>λ</sub>) − 1)
+          exp(−λd(x,Y)).
+          <span class="condition"><code>FiniteVelocityFormulaPackageAt</code>; A ∈ A<sub>x</sub>, λ &gt; 0, v = 2‖Φ‖<sub>λ</sub>/λ; corrected v3 PDF p. 4</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p><code>finite_velocity_cone_retains_printed_commutator_formulas</code> projects these two inequalities from the established cone. The physical interpretation is finite information-propagation velocity up to exponentially small corrections. Three negative scope statements belong to the same result: exact commutator vanishing outside the cone is not established, the overlapping-support estimate is not shown to improve the trivial bound, and long-time commutator decay is not addressed.</p>
+
+        <div class="equation" id="eq-cone-scope">
+          exponential exterior suppression ≠ exact causal zero,
+          <br>
+          finite-velocity control ≠ long-time decay theorem,
+          &nbsp; separated-support estimate ≠ improved overlap estimate.
+          <span class="condition"><code>ConeScopeAssessment</code>; v3 PDF p. 4</span>
+          <span class="eqno">(3)</span>
+        </div>
+      </section>
+
+      <section id="complex-time">
+        <div class="section-head"><span class="section-number">04</span><h2>Complex-time substitution is calculated, but its initial estimate remains open</h2></div>
+        <p class="lead">For a target observable analytic in a complex-time disk, the real-time theorem can be applied after an imaginary-time substitution. The substitution bound itself is an encoded paper calculation.</p>
+
+        <div class="equation conclusion" id="eq-complex-time">
+          finite-velocity cone + complex-time analytic target
+          + imaginary-time substitution
+          <br>
+          ⇒ a qualified complex-time bound,
+          while a good initial complex-time commutator estimate remains unproved.
+          <span class="condition"><code>EstablishedComplexTimeAssessment</code>; v3 PDF p. 4</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>This route is not a completed complex-time Lieb–Robinson theorem. <code>complex_time_substitution_retains_open_initial_bound</code> deliberately returns the substitution together with the missing initial estimate.</p>
+      </section>
+
+      <section id="clustering">
+        <div class="section-head"><span class="section-number">05</span><h2>A nonzero gap converts finite propagation into exponential ground-state clustering</h2></div>
+        <p class="lead">The clustering setup uses an actual Hilbert-space representation, a possibly unbounded nonnegative self-adjoint Hamiltonian, a normalized zero-energy vector, the orthogonal projection onto its kernel, and a spectral gap defined through the resolvent. Both P<sub>0</sub>B&Omega; = 0 and P<sub>0</sub>B*&Omega; = 0 are required. A three-level degenerate example shows that neither the first condition alone nor zero expectation is sufficient.</p>
+        <p>A one-site spin model with energies <code>0, 1</code> now satisfies the full ground-representation interface, including the generated unitary evolution and contractive heat semigroup. Its raising/lowering correlation is <code>exp(-b)</code>. Lean also checks that <code>1/2</code> is a gap lower bound but not the exact gap. This is an inhabited test of the representation assumptions, not a claim of spatial clustering for a one-site system. <span class="source-anchor"><code>actual_ground_representation_is_admissible</code> · <code>actual_source_imaginary_time_correlation</code> · v3 pp. 4–5</span></p>
+
+        <p>The proof route then imports convergent entire analytic approximants and performs the remaining paper calculations: a Cauchy-contour reduction to a real-time integral, a spectral-theorem estimate using the gap, a Gaussian split exposing the commutator term, application of the finite-velocity cone to the short-time commutator integral, and optimization of the Gaussian parameters and decay rate.</p>
+
+        <div class="equation conclusion" id="eq-clustering">
+          μ = γλ/(4‖Φ‖<sub>λ</sub> + γ),
+          &nbsp;c(A,B) = ‖A‖‖B‖(1 + 2|Y|/π + 1/√(πμd(x,Y))),
+          <br>
+          |⟨Ω, Aτ<sub>ib</sub>(B)Ω⟩| ≤
+          c(A,B) exp[−μd(x,Y)(1 + γ<sup>2</sup>b<sup>2</sup>/(4μ<sup>2</sup>d(x,Y)<sup>2</sup>))]
+          <br>
+          when 0 ≤ γb ≤ 2μd(x,Y).
+          <span class="condition"><code>ExponentialClusteringFormulaAt</code>; corrected v3 PDF pp. 4–5</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p><code>exponential_clustering_retains_printed_decay_formula</code> projects the coefficient, decay rate, window, and inequality from the established result. The implication is one-way: the countermodel <code>exponential_clustering_does_not_imply_spectral_gap</code> prevents correlation decay from being read backwards as a gap theorem.</p>
+      </section>
+
+      <section id="connected">
+        <div class="section-head"><span class="section-number">06</span><h2>Nondegeneracy turns the projection-corrected bound into the connected correlator</h2></div>
+        <p class="lead">Nondegeneracy is the actual equality of the ground projection with the rank-one projection onto the normalized ground vector. Lean proves that the target projection conditions are then equivalent to zero expectation, and that centering an observable supplies them. The zero-time clustering estimate consequently gives the connected equal-time bound.</p>
+
+        <div class="equation conclusion" id="eq-connected">
+          |⟨Ω,ABΩ⟩ − ⟨Ω,AΩ⟩⟨Ω,BΩ⟩|
+          ≤ c(A,B) exp(−μd(x,Y)).
+          <span class="condition"><code>ConnectedEqualTimeClusteringFormulaAt</code>; corrected v3 PDF p. 5</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p><code>nondegenerate_setup_derives_connected_equal_time_formula</code> derives the displayed inequality from the actual ground-state setup and zero-time estimate. The source map still records the physical interpretation separately from the analytic clustering calculation.</p>
+      </section>
+
+      <section id="limits">
+        <div class="section-head"><span class="section-number">07</span><h2>Finite-volume transfer and direct infinite-volume analysis are distinct routes</h2></div>
+        <p class="lead">The finite-volume route starts from established clustering and adds unique finite-volume ground states, weak-star convergence to the selected state, at least one admissible volume, clustering at every admissible volume, a uniformly positive finite-volume gap, a volume-uniform clustering estimate, and an explicit thermodynamic-limit relation.</p>
+
+        <div class="equation conclusion" id="eq-thermodynamic-limit">
+          clustering in every admissible finite volume
+          + unique weak-star-convergent ground states
+          + uniform positive gap + uniform clustering estimate
+          + selected thermodynamic-limit relation
+          <br>
+          ⇒ clustering transfers to the thermodynamic-limit ground state.
+          <span class="condition"><code>EstablishedFiniteVolumeThermodynamicClustering</code>; v3 PDF p. 11</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>A gap at each finite volume without uniformity is insufficient; the corresponding formal countermodel blocks that shortcut. The same setup and transfer also realize the repository's shared thermodynamic-limit property bridge.</p>
+
+        <p>The direct route does not consume the finite-volume route. It independently assumes the discrete metric-system setup and an already established spectral gap for the infinite system, then supplies a direct clustering calculation.</p>
+
+        <div class="equation" id="eq-direct-infinite">
+          metric infinite system + independently established infinite-system gap
+          + direct clustering calculation
+          <br>
+          ⇒ established direct infinite-system clustering.
+          <span class="condition"><code>EstablishedDirectInfiniteSystemClustering</code>; v3 PDF p. 11</span>
+          <span class="eqno">(8)</span>
+        </div>
+      </section>
+
+      <section id="extensions">
+        <div class="section-head"><span class="section-number">08</span><h2>Ground-sector degeneracy and fermionic parity require separate qualifications</h2></div>
+        <p class="lead">For a quasi-degenerate ground sector separated from excitations by a nonzero gap, the clustering calculation is stored as an implication: if the enlarged target-projection condition is verified, then the quasi-degenerate clustering extension follows. The established route retains this conditional calculation and also states that the projection condition is not generally easy to verify.</p>
+
+        <div class="equation conclusion" id="eq-quasi-degenerate">
+          quasi-degenerate ground sector + nonzero excitation gap
+          + verified enlarged target-projection condition
+          <br>
+          ⇒ clustering extension,
+          but verification of that projection condition remains an open practical obstruction.
+          <span class="condition"><code>EstablishedQuasiDegenerateAssessment</code>; v3 PDF p. 11</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>The result does not assert that the projection condition has been verified for the selected target. Its source-map ancestry retains both controlled-approximation and open-obligation status.</p>
+
+        <p>For a fermionic system with an even interaction, parity determines the bracket. The selected source and target are taken even to establish the same commutator bound; separately, if both are odd, the calculation supplies an anticommutator bound.</p>
+
+        <div class="equation conclusion" id="eq-fermions">
+          even observables ⇒ same commutator bound,
+          <br>
+          odd source and odd target ⇒ anticommutator bound,
+          &nbsp; provided the interaction has even fermion parity.
+          <span class="condition"><code>EstablishedFermionicParityExtension</code>; v3 PDF p. 11</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <p>A bosonic commutator bound alone does not supply the odd-fermion rule. The parity extension is its own sourced calculation.</p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">09</span><h2>Three adapters expose the reusable cone, clustering, and thermodynamic-limit patterns</h2></div>
+        <p class="lead">The finite-velocity adapter selects the description, system, interaction, observables, regions, bound, and regime. The paper's cone theorem realizes the reusable local-dynamics setup, cone calculation, and finite-velocity interpretation. The terminal shared result retains the inhabited setup and realized cone outputs rather than the implication-valued calculation and interpretation functions; those contracts are reconstructed when a route-valued claim asks for them.</p>
+
+        <p>The corrected-v3 cone route directly realizes <code>finite_velocity_cone_realizes_structural_information_propagation_explanation</code>. Its typed constraint retains the selected metric local system, interaction, observables, supports, bound, and regime; its distinct phenomenon retains only finite information propagation. This proof consumes the route itself rather than the terminal cone or clustering result.</p>
+
+        <p>The source-sensitive route uses <code>finite_velocity_source_inputs_make_shared_route_applicable</code> and proves <code>iterated_commutator_source_inputs_realize_source_structural_information_propagation_explanation</code> from the commutator identity, matrix-unit expansion, integral inequality, and positive iteration. Its explicit cone result contains the two bounds, state independence, and exterior suppression, while the physical velocity interpretation remains a separate premise.</p>
+
+        <p>The selected framework itself serves as theory and the selected system as represented world. Grounding directly requires the exact selected cone model and its local-dynamics setup, so no-setup grounding is impossible, but it does not require the integral iteration, calculated cone, or velocity conclusion. The established cone then yields a grounded shared result and transfers every shared commutator-cone claim.</p>
+
+        <div class="equation" id="eq-shared-cone">
+          paper-local finite-velocity cone
+          ⇒ grounded shared commutator-cone model
+          ⇒ every shared cone claim holds in theory and represented-world semantics.
+          <span class="condition"><code>finite_velocity_cone_establishes_grounded_shared_commutator_cone</code></span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <p>The spectral-gap adapter selects the representation, state, ground sector, projection, gap, propagation bound, and correlation bound. A checked bridge makes the established commutator cone admissible as the propagation input. The clustering theorem then realizes the gapped setup, finite propagation, frequency filtering, ground-sector correction, and corrected correlation decay, again with grounded theory/world transfer.</p>
+
+        <div class="equation" id="eq-shared-clustering">
+          grounded cone + gapped ground-sector setup
+          + frequency filtering + corrected-correlation calculation
+          <br>
+          ⇒ grounded shared spectral-gap clustering.
+          <span class="condition"><code>exponential_clustering_establishes_grounded_shared_clustering</code></span>
+          <span class="eqno">(12)</span>
+        </div>
+
+        <p>The completed paper route also exposes <code>exponential_clustering_exhibits_nonvacuous_shared_spectral_gap_clustering</code>. At one selected model, the gapped-local setup, finite propagation, filtering, ground-sector correction, corrected bound, and separation decay coexist instead of surviving only as vacuous implications. This terminal result stores those realized facts rather than the three implication-valued calculation functions; the shared framework reconstructs the calculation route from the outputs when needed.</p>
+
+        <p>The same completed clustering route realizes <code>exponential_clustering_realizes_structural_corrected_clustering_explanation</code>: the full gapped-local calculation is the typed constraint for the distinct corrected-correlation phenomenon. This structural projection does not turn finite propagation alone into clustering or remove the ground-sector correction.</p>
+
+        <p>The source-sensitive refinement retains the corrected-v3 proof route itself. <code>nachtergaeleSimsCorrectedClusteringDerivationObtains</code> realizes <code>analyticContourSpectralGaussianCommutatorOptimization</code> from the pp. 4–5 and 7–10 gapped representation, analytic approximation, Cauchy contour, spectral estimate, Gaussian split, commutator integral, and optimization contracts. <code>analytic_contour_inputs_realize_source_structural_corrected_clustering_explanation</code> constructs the common route from those premises without consuming the paper-local or shared clustering endpoint or the ordinary explanation.</p>
+
+        <p>Shared theory/model and model/world grounding directly require the exact selected clustering model and its gapped-local setup. They do not require propagation, filtering, or decay, so setup-level grounding remains logically earlier than the technical clustering route.</p>
+
+        <p>Because this route obtains finite propagation from the already established cone, <code>exponential_clustering_exhibits_nonvacuous_finite_velocity_supported_shared_spectral_gap_clustering</code> keeps the direct nonvacuous cone child, exact cone route, admissibility bridge, gapped setup, and completed clustering together. The cone is therefore not remembered only as a historical premise after its bound is consumed.</p>
+
+        <p>The third adapter maps the finite family, selected limit state, admissible volumes, uniform property, and transfer bridge into the shared thermodynamic-limit context. <code>uniform_finite_volume_route_realizes_shared_limit_property</code> establishes the selected clustering property at the limit. These adapters reuse the paper's proved routes; they do not strengthen the unresolved complex-time or quasi-degenerate branches.</p>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-metric-system" data-concept-definition><h3>Discrete metric quantum system</h3><p>Finite-dimensional local sites, tensor-product finite subsystems, local algebras, quasi-local completion, and a metric vertex set.</p><span class="source-anchor"><code>DiscreteMetricSystemSetup</code></span></article>
+          <article class="concept-entry" id="concept-dynamics" data-concept-definition><h3>Infinite-volume dynamics</h3><p>The imported convergence from finite-volume automorphisms to strongly continuous infinite-volume dynamics.</p><span class="source-anchor"><code>EstablishedDynamics</code></span></article>
+          <article class="concept-entry" id="concept-cone" data-concept-definition><h3>Finite-velocity commutator cone</h3><p>A state-independent exponential unequal-time commutator bound derived by positive iteration and weighted interaction control.</p><span class="source-anchor"><code>EstablishedFiniteVelocityCone</code></span></article>
+          <article class="concept-entry" id="concept-cone-scope" data-concept-definition><h3>Approximate locality</h3><p>Exponential exterior-cone suppression without exact vanishing, overlap improvement, or long-time decay.</p><span class="source-anchor"><code>ConeScopeAssessment</code></span></article>
+          <article class="concept-entry" id="concept-complex-time" data-concept-definition><h3>Complex-time assessment</h3><p>An analytic substitution bound accompanied by the open problem of a good initial complex-time commutator estimate.</p><span class="source-anchor"><code>EstablishedComplexTimeAssessment</code></span></article>
+          <article class="concept-entry" id="concept-gap-clustering" data-concept-definition><h3>Spectral-gap clustering</h3><p>Exponential ground-state correlation decay obtained from a gap, projection condition, propagation cone, filtering, and optimization.</p><span class="source-anchor"><code>EstablishedExponentialClustering</code></span></article>
+          <article class="concept-entry" id="concept-projection-condition" data-concept-definition><h3>Ground-sector projection condition</h3><p>The independent requirement that the target observable's relevant ground-sector components vanish.</p><span class="source-anchor"><code>targetGroundSectorComponentsVanish</code></span></article>
+          <article class="concept-entry" id="concept-connected" data-concept-definition><h3>Connected equal-time clustering</h3><p>The nondegenerate specialization in which the projection correction is subtraction of one-point functions.</p><span class="source-anchor"><code>EstablishedConnectedEqualTimeClustering</code></span></article>
+          <article class="concept-entry" id="concept-limit" data-concept-definition><h3>Uniform thermodynamic transfer</h3><p>Passage of clustering from finite-volume states to the selected weak-star limit under uniform gap and estimate hypotheses.</p><span class="source-anchor"><code>EstablishedFiniteVolumeThermodynamicClustering</code></span></article>
+          <article class="concept-entry" id="concept-direct" data-concept-definition><h3>Direct infinite-system route</h3><p>An independent gap-and-calculation route to clustering in the infinite representation.</p><span class="source-anchor"><code>EstablishedDirectInfiniteSystemClustering</code></span></article>
+          <article class="concept-entry" id="concept-quasi" data-concept-definition><h3>Quasi-degenerate extension</h3><p>A conditional clustering generalization whose enlarged projection condition is not generally easy to verify.</p><span class="source-anchor"><code>EstablishedQuasiDegenerateAssessment</code></span></article>
+          <article class="concept-entry" id="concept-fermion" data-concept-definition><h3>Fermionic parity extension</h3><p>The same commutator bound for even observables and a conditional anticommutator bound for an odd–odd pair.</p><span class="source-anchor"><code>EstablishedFermionicParityExtension</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared cone and clustering semantics</h3><p>Grounded reusable models for finite propagation, spectral-gap clustering, and uniform thermodynamic-limit transfer.</p><span class="source-anchor"><code>finiteVelocityCommutatorModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, blocked shortcuts, and provenance</h2></div>
+        <p>The source map declares ten routes, forty-three claims, and forty-three sourced steps. Coverage interprets every claim, treats raw paper contracts as premise-free source hypotheses, reconstructs exact named premises for every composed result, certifies every route, and proves exhaustive semantic realization. The declared main conclusion is the nine-part scoped conjunction.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Quantum dynamics</td><td>—</td><td>Finite- and infinite-volume dynamics</td><td><span class="status imported">independent imported root</span></td></tr>
+          <tr><td>Finite-velocity cone</td><td>Quantum dynamics</td><td>Cone and finite-velocity interpretation</td><td><span class="status interpretation">calculation plus interpretation</span></td></tr>
+          <tr><td>Complex-time assessment</td><td>Finite-velocity cone</td><td>Substitution plus open initial bound</td><td><span class="status open">unresolved extension</span></td></tr>
+          <tr><td>Exponential clustering</td><td>Finite-velocity cone</td><td>Gap-induced correlation decay</td><td><span class="status imported">analytic input plus derivation</span></td></tr>
+          <tr><td>Connected equal-time clustering</td><td>Exponential clustering</td><td>Connected correlator decay</td><td><span class="status interpretation">nondegenerate interpretation</span></td></tr>
+          <tr><td>Finite-volume thermodynamic limit</td><td>Exponential clustering</td><td>Limit-state clustering</td><td><span class="status paper-derivation">uniform transfer</span></td></tr>
+          <tr><td>Direct infinite system</td><td>—</td><td>Direct infinite-system clustering</td><td><span class="status paper-derivation">independent root</span></td></tr>
+          <tr><td>Quasi-degenerate extension</td><td>Finite-velocity cone</td><td>Conditional scoped assessment</td><td><span class="status approximation">controlled and open</span></td></tr>
+          <tr><td>Fermionic parity extension</td><td>Finite-velocity cone</td><td>Even/odd bracket rules</td><td><span class="status paper-derivation">parity generalization</span></td></tr>
+          <tr><td>Complete scoped result</td><td>All nine routes above</td><td>Nine-part paper result</td><td><span class="status deduction">logical synthesis</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Dynamics · <code>quantum_dynamics_route_is_semantically_realized</code></summary><div>Certifies the metric-system and interaction setup, imported construction, and established dynamics.</div></details>
+        <details><summary>Cone · <code>finite_velocity_commutator_cone_route_is_semantically_realized</code></summary><div>Certifies all nine commutator-route claims, including both explicit bounds, interpretation, and three negative scope statements.</div></details>
+        <details><summary>Complex time · <code>complex_time_assessment_route_is_semantically_realized</code></summary><div>Consumes the cone and certifies analytic setup, substitution, missing initial estimate, and qualified assessment.</div></details>
+        <details><summary>Clustering · <code>exponential_clustering_route_is_semantically_realized</code></summary><div>Consumes the cone and certifies the gapped setup, six analytic calculation stages, and exponential decay.</div></details>
+        <details><summary>Connected correlations · <code>connected_equal_time_clustering_route_is_semantically_realized</code></summary><div>Consumes clustering and certifies nondegeneracy, the connected-correlation interpretation, and decay.</div></details>
+        <details><summary>Finite-volume limit · <code>finite_volume_thermodynamic_limit_route_is_semantically_realized</code></summary><div>Consumes clustering and certifies every uniqueness, convergence, uniformity, and transfer condition.</div></details>
+        <details><summary>Direct infinite system · <code>direct_infinite_system_route_is_semantically_realized</code></summary><div>Independently certifies the metric setup, infinite-system gap, supplied calculation, and direct result.</div></details>
+        <details><summary>Quasi-degenerate sector · <code>quasi_degenerate_extension_route_is_semantically_realized</code></summary><div>Consumes the cone and certifies the conditional calculation together with the difficult projection condition.</div></details>
+        <details><summary>Fermionic parity · <code>fermionic_parity_extension_route_is_semantically_realized</code></summary><div>Consumes the cone certificate and certifies the even-interaction setup, separately source-mapped source and target even-parity hypotheses, and parity-selected bracket bounds.</div></details>
+        <details><summary>Complete paper · <code>complete_scoped_result_route_is_semantically_realized</code></summary><div>Consumes all nine route certificates and assembles the scoped paper result without changing any status.</div></details>
+
+        <h3>All forty-three source-mapped claims</h3>
+        <table><thead><tr><th>Claim group</th><th>Source anchor</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Dynamics setup, imported construction, and result</td><td>v3 PDF pp. 2–3; TeX 103–157</td><td>Definition, imported result, logical assembly</td></tr>
+          <tr><td>Local setup, identity, matrix units, integral inequality, positive iteration, explicit cone, interpretation, scope, and result</td><td>v3 PDF pp. 1–7; TeX 45–223, 316–438</td><td>Paper derivation and interpretive inference</td></tr>
+          <tr><td>Complex-time setup, substitution, open bound, and assessment</td><td>v3 PDF p. 4; TeX 225–235</td><td>Paper derivation plus open obligation</td></tr>
+          <tr><td>Gapped setup, analytic approximation, contour, spectral estimate, Gaussian split, commutator integral, optimization, and clustering</td><td>v3 PDF pp. 4–10; TeX 237–312, 440–647</td><td>Physical setup, imported analytic input, paper derivation</td></tr>
+          <tr><td>Nondegenerate setup, connected interpretation, and connected clustering</td><td>v3 PDF p. 5; TeX 294–302</td><td>Physical specialization and interpretation</td></tr>
+          <tr><td>Finite-volume setup, transfer, and limit result</td><td>v3 PDF p. 11; TeX 724–735</td><td>Uniform physical setup and paper transfer</td></tr>
+          <tr><td>Direct infinite setup, calculation, and result</td><td>v3 PDF p. 11; TeX 737–739</td><td>Independent physical setup and calculation</td></tr>
+          <tr><td>Quasi-degenerate setup, conditional calculation, scope, and assessment</td><td>v3 PDF p. 11; TeX 741–746</td><td>Controlled extension plus open obligation</td></tr>
+          <tr><td>Fermionic setup, source and target even parity, parity calculation, and extension</td><td>v3 PDF p. 11; TeX 748–752</td><td>Physical specialization and paper derivation</td></tr>
+          <tr><td>Complete scoped result</td><td>v3 PDF pp. 1–11; TeX 45–752</td><td>Logical assembly</td></tr>
+        </tbody></table>
+
+        <h3>Nine formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>General zero-time cone bound with a positive commutator</td><td>Stronger separated-support formula</td><td><code>general_cone_bound_does_not_supply_stronger_separated_support_formula</code></td></tr>
+          <tr><td>Positive gap/rate/distance domain, printed rate relation, and imaginary-time window</td><td>Printed decay inequality</td><td><code>clustering_domain_and_rate_do_not_supply_printed_decay_formula</code></td></tr>
+          <tr><td>Positive decay domain with the connected one-point subtraction</td><td>Printed zero-time connected bound</td><td><code>connected_domain_does_not_supply_printed_zero_time_formula</code></td></tr>
+          <tr><td>Exponentially clustered sequence with zero gap</td><td>Spectral gap</td><td><code>exponential_clustering_does_not_imply_spectral_gap</code></td></tr>
+          <tr><td>Metric separation with excessive weighted interaction norm</td><td>Interaction-decay control</td><td><code>metric_separation_does_not_supply_interaction_decay_control</code></td></tr>
+          <tr><td>Positive exponentially small commutator</td><td>Exact zero commutator</td><td><code>exponentially_small_commutator_is_not_exact_zero</code></td></tr>
+          <tr><td>Positive gap with nonzero target and adjoint projection residuals</td><td>Target ground-projection condition</td><td><code>spectral_gap_does_not_supply_ground_projection_condition</code></td></tr>
+          <tr><td>One gapped finite volume without a uniform lower bound</td><td>Thermodynamic-limit transfer</td><td><code>finite_volume_gap_without_uniformity_does_not_transfer</code></td></tr>
+          <tr><td>Bosonic commutator bound with nonzero anticommutator</td><td>Odd-fermion anticommutator rule</td><td><code>bosonic_commutator_bound_does_not_supply_odd_fermion_rule</code></td></tr>
+        </tbody></table>
+
+        <h3>Seven epistemic-status audits</h3>
+        <p><code>dynamics_result_retains_imported_status</code> preserves the imported dynamics construction. <code>finite_velocity_result_retains_interpretive_status</code> preserves the physical reading of the cone. <code>complex_time_result_retains_open_status</code> preserves the missing initial estimate. <code>clustering_result_retains_imported_analytic_input</code> preserves the analytic approximation input. <code>connected_result_retains_interpretive_status</code> preserves the connected-correlation rewrite. <code>quasi_degenerate_result_retains_approximate_and_open_status</code> preserves both conditional approximation and obstruction. Finally, <code>complete_result_retains_imported_interpretive_approximate_and_open_scope</code> proves that all four status classes survive in the main conclusion.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, and <code>routes_have_exact_predecessor_graph</code> certify the source graph. <code>every_source_claim_has_semantics</code> covers all forty-three claims, and <code>route_semantic_realization_is_exhaustive</code> covers all ten routes. The source-contract audits pin premise-free raw inputs, while the result-step audits pin the exact premise lists for every terminal route. The shared adapters additionally ground and transfer every finite-velocity and spectral-gap-clustering claim and certify the uniform thermodynamic-limit property.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>B. Nachtergaele and R. Sims, <em>Lieb-Robinson Bounds and the Exponential Clustering Theorem</em>, arXiv:math-ph/0506030v3; <em>Communications in Mathematical Physics</em> 265 (2006), 119–130. The source map identifies v3 as the corrected primary text, including the updated proof of Theorem 2.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (106)</h3>
+            <p class="identifier-run"><code>support_distance_nonnegative</code><span aria-hidden="true"> · </span><code>singleton_support_distance</code><span aria-hidden="true"> · </span><code>positive_support_distance_implies_disjoint</code><span aria-hidden="true"> · </span><code>finite_norm_value_represents_actual_weighted_sum</code><span aria-hidden="true"> · </span><code>actual_weighted_norm_value_nonnegative</code><span aria-hidden="true"> · </span><code>finite_sites_have_finite_weighted_norm</code><span aria-hidden="true"> · </span><code>onsite_dimension_bound</code><span aria-hidden="true"> · </span><code>onsite_matrix_algebras</code><span aria-hidden="true"> · </span><code>actual_site_distance</code><span aria-hidden="true"> · </span><code>actual_support_separation</code><span aria-hidden="true"> · </span><code>actual_interaction_diameter</code><span aria-hidden="true"> · </span><code>actual_interaction_weight</code><span aria-hidden="true"> · </span><code>actual_weighted_interaction_norm</code><span aria-hidden="true"> · </span><code>actual_weighted_interaction_norm_value</code><span aria-hidden="true"> · </span><code>actual_interaction_has_finite_weighted_norm</code><span aria-hidden="true"> · </span><code>actual_commutator_satisfies_source_separated_support_bound</code><span aria-hidden="true"> · </span><code>actual_source_separated_support_bound</code><span aria-hidden="true"> · </span><code>actual_source_bound_does_not_imply_exact_cone</code><span aria-hidden="true"> · </span><code>actual_local_interaction_rejects_zero_weighted_norm</code><span aria-hidden="true"> · </span><code>zero_time_correlation_is_operator_product</code><span aria-hidden="true"> · </span><code>nondegenerate_target_condition_iff_zero_expectation</code><span aria-hidden="true"> · </span><code>projected_target_identifies_connected_equal_time_correlation</code><span aria-hidden="true"> · </span><code>spectral_damping_bounds_actual_imaginary_time_correlation</code><span aria-hidden="true"> · </span><code>local_algebra_isotony</code><span aria-hidden="true"> · </span><code>disjoint_local_algebras_commute</code><span aria-hidden="true"> · </span><code>interaction_is_local_selfadjoint</code><span aria-hidden="true"> · </span><code>full_hamiltonian</code><span aria-hidden="true"> · </span><code>actual_strong_continuity</code><span aria-hidden="true"> · </span><code>actual_finite_volume_convergence</code><span aria-hidden="true"> · </span><code>actual_local_spin_dynamics</code><span aria-hidden="true"> · </span><code>actual_ground_representation_is_admissible</code><span aria-hidden="true"> · </span><code>actual_source_target_condition</code><span aria-hidden="true"> · </span><code>actual_source_nondegenerate_ground_state</code><span aria-hidden="true"> · </span><code>actual_source_imaginary_time_correlation</code><span aria-hidden="true"> · </span><code>source_gap_lower_bound_does_not_determine_exact_gap</code><span aria-hidden="true"> · </span><code>actual_commutator_obeys_source_time_reversal_identity</code><span aria-hidden="true"> · </span><code>actual_commutator_obeys_state_independent_trivial_bound</code><span aria-hidden="true"> · </span><code>actual_local_interaction_derives_finite_volume_automorphisms</code><span aria-hidden="true"> · </span><code>discrete_setup_retains_actual_operator_kinematics</code><span aria-hidden="true"> · </span><code>discrete_setup_retains_actual_tensor_generation</code><span aria-hidden="true"> · </span><code>actual_operator_limits_realize_dynamics_construction</code><span aria-hidden="true"> · </span><code>established_dynamics_retains_actual_operator_realization</code><span aria-hidden="true"> · </span><code>established_dynamics_retains_actual_metric_interaction_norm</code><span aria-hidden="true"> · </span><code>standard_infinite_volume_construction_establishes_dynamics</code><span aria-hidden="true"> · </span><code>disjoint_local_algebras_realize_source_commutator_setup</code><span aria-hidden="true"> · </span><code>actual_metric_separation_realizes_source_commutator_setup</code><span aria-hidden="true"> · </span><code>source_commutator_setup_has_actual_zero_initial_commutator</code><span aria-hidden="true"> · </span><code>iterated_commutator_estimate_establishes_finite_velocity_cone</code><span aria-hidden="true"> · </span><code>finite_velocity_cone_retains_printed_commutator_formulas</code><span aria-hidden="true"> · </span><code>finite_velocity_cone_retains_actual_operator_and_metric_semantics</code><span aria-hidden="true"> · </span><code>complex_time_substitution_retains_open_initial_bound</code><span aria-hidden="true"> · </span><code>actual_ground_representation_realizes_source_gapped_setup</code><span aria-hidden="true"> · </span><code>gapped_setup_retains_actual_ground_representation</code><span aria-hidden="true"> · </span><code>spectral_gap_and_commutator_cone_establish_exponential_clustering</code><span aria-hidden="true"> · </span><code>exponential_clustering_retains_printed_decay_formula</code><span aria-hidden="true"> · </span><code>nondegenerate_setup_derives_connected_equal_time_formula</code><span aria-hidden="true"> · </span><code>actual_ground_semantics_supply_connected_interpretation</code><span aria-hidden="true"> · </span><code>nondegenerate_ground_state_yields_connected_equal_time_clustering</code><span aria-hidden="true"> · </span><code>connected_clustering_retains_printed_zero_time_formula</code><span aria-hidden="true"> · </span><code>uniform_finite_volume_bounds_transfer_clustering_to_limit</code><span aria-hidden="true"> · </span><code>finite_volume_setup_realizes_shared_thermodynamic_transfer_setup</code><span aria-hidden="true"> · </span><code>finite_volume_transfer_realizes_shared_uniform_property_bridge</code><span aria-hidden="true"> · </span><code>uniform_finite_volume_route_realizes_shared_limit_property</code><span aria-hidden="true"> · </span><code>direct_infinite_system_gap_yields_clustering</code><span aria-hidden="true"> · </span><code>quasi_degenerate_extension_retains_projection_condition_scope</code><span aria-hidden="true"> · </span><code>fermionic_parity_selects_commutator_or_anticommutator_bound</code><span aria-hidden="true"> · </span><code>independent_routes_establish_complete_scoped_result</code><span aria-hidden="true"> · </span><code>finite_velocity_commutator_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>finite_velocity_source_inputs_make_shared_route_applicable</code><span aria-hidden="true"> · </span><code>finite_velocity_cone_realizes_shared_setup</code><span aria-hidden="true"> · </span><code>finite_velocity_cone_realizes_shared_calculation</code><span aria-hidden="true"> · </span><code>finite_velocity_cone_realizes_shared_interpretation</code><span aria-hidden="true"> · </span><code>finite_velocity_cone_makes_shared_route_applicable</code><span aria-hidden="true"> · </span><code>finite_velocity_cone_realizes_structural_information_propagation_explanation</code><span aria-hidden="true"> · </span><code>finite_velocity_cone_does_not_supply_exact_signal_exclusion_bridge</code><span aria-hidden="true"> · </span><code>iterated_commutator_source_inputs_realize_source_structural_information_propagation_explanation</code><span aria-hidden="true"> · </span><code>finite_velocity_cone_establishes_shared_commutator_cone</code><span aria-hidden="true"> · </span><code>finite_velocity_cone_exhibits_nonvacuous_shared_commutator_route</code><span aria-hidden="true"> · </span><code>local_dynamics_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>finite_velocity_cone_establishes_grounded_shared_commutator_cone</code><span aria-hidden="true"> · </span><code>grounded_finite_velocity_cone_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>spectral_gap_clustering_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>finite_velocity_cone_bound_is_admissible_for_shared_clustering</code><span aria-hidden="true"> · </span><code>exponential_clustering_realizes_shared_setup</code><span aria-hidden="true"> · </span><code>exponential_clustering_realizes_shared_propagation</code><span aria-hidden="true"> · </span><code>exponential_clustering_realizes_shared_filtering</code><span aria-hidden="true"> · </span><code>exponential_clustering_realizes_shared_correlation_calculation</code><span aria-hidden="true"> · </span><code>exponential_clustering_makes_shared_route_applicable</code><span aria-hidden="true"> · </span><code>exponential_clustering_establishes_shared_spectral_gap_clustering</code><span aria-hidden="true"> · </span><code>exponential_clustering_exhibits_nonvacuous_shared_spectral_gap_clustering</code><span aria-hidden="true"> · </span><code>exponential_clustering_realizes_structural_corrected_clustering_explanation</code><span aria-hidden="true"> · </span><code>analytic_contour_inputs_realize_source_structural_corrected_clustering_explanation</code><span aria-hidden="true"> · </span><code>exponential_clustering_exhibits_nonvacuous_finite_velocity_supported_shared_spectral_gap_clustering</code><span aria-hidden="true"> · </span><code>weighted_metric_cone_analytic_contour_and_imaginary_time_window_realize_source_sensitive_clustering</code><span aria-hidden="true"> · </span><code>gapped_local_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>exponential_clustering_establishes_grounded_shared_clustering</code><span aria-hidden="true"> · </span><code>grounded_exponential_clustering_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>general_cone_bound_does_not_supply_stronger_separated_support_formula</code><span aria-hidden="true"> · </span><code>clustering_domain_and_rate_do_not_supply_printed_decay_formula</code><span aria-hidden="true"> · </span><code>connected_domain_does_not_supply_printed_zero_time_formula</code><span aria-hidden="true"> · </span><code>exponential_clustering_does_not_imply_spectral_gap</code><span aria-hidden="true"> · </span><code>metric_separation_does_not_supply_interaction_decay_control</code><span aria-hidden="true"> · </span><code>exponentially_small_commutator_is_not_exact_zero</code><span aria-hidden="true"> · </span><code>spectral_gap_does_not_supply_ground_projection_condition</code><span aria-hidden="true"> · </span><code>finite_volume_gap_without_uniformity_does_not_transfer</code><span aria-hidden="true"> · </span><code>bosonic_commutator_bound_does_not_supply_odd_fermion_rule</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (16)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>quantum_dynamics_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>actual_operator_limits_realize_source_dynamics_route</code><span aria-hidden="true"> · </span><code>finite_velocity_commutator_cone_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complex_time_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>exponential_clustering_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>connected_equal_time_clustering_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>finite_volume_thermodynamic_limit_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>direct_infinite_system_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>quasi_degenerate_extension_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>fermionic_parity_extension_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_scoped_result_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code><span aria-hidden="true"> · </span><code>actual_ground_representation_inputs_realize_source_clustering_route</code><span aria-hidden="true"> · </span><code>exponential_clustering_atom_retains_actual_ground_representation</code><span aria-hidden="true"> · </span><code>actual_nondegenerate_semantics_realize_source_connected_route</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (19)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>dynamics_and_cone_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>complex_time_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>clustering_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>connected_limit_and_direct_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>qualified_and_fermionic_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>dynamics_cone_complex_and_clustering_results_apply_exact_inputs</code><span aria-hidden="true"> · </span><code>late_results_apply_exact_inputs</code><span aria-hidden="true"> · </span><code>complete_result_applies_every_scoped_branch</code><span aria-hidden="true"> · </span><code>dynamics_result_retains_imported_status</code><span aria-hidden="true"> · </span><code>finite_velocity_result_retains_interpretive_status</code><span aria-hidden="true"> · </span><code>complex_time_result_retains_open_status</code><span aria-hidden="true"> · </span><code>clustering_result_retains_imported_analytic_input</code><span aria-hidden="true"> · </span><code>connected_result_retains_interpretive_status</code><span aria-hidden="true"> · </span><code>quasi_degenerate_result_retains_approximate_and_open_status</code><span aria-hidden="true"> · </span><code>complete_result_retains_imported_interpretive_approximate_and_open_scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (43)</h3>
+            <p class="identifier-run"><code>dynamicsSetup</code><span aria-hidden="true"> · </span><code>dynamicsConstruction</code><span aria-hidden="true"> · </span><code>dynamicsResult</code><span aria-hidden="true"> · </span><code>localCommutatorSetup</code><span aria-hidden="true"> · </span><code>commutatorIdentity</code><span aria-hidden="true"> · </span><code>matrixUnitCalculation</code><span aria-hidden="true"> · </span><code>integralInequality</code><span aria-hidden="true"> · </span><code>positiveIteration</code><span aria-hidden="true"> · </span><code>explicitConeCalculation</code><span aria-hidden="true"> · </span><code>coneInterpretation</code><span aria-hidden="true"> · </span><code>coneScope</code><span aria-hidden="true"> · </span><code>finiteVelocityCone</code><span aria-hidden="true"> · </span><code>complexTimeSetup</code><span aria-hidden="true"> · </span><code>complexTimeSubstitution</code><span aria-hidden="true"> · </span><code>complexTimeOpenBound</code><span aria-hidden="true"> · </span><code>complexTimeAssessment</code><span aria-hidden="true"> · </span><code>gappedRepresentationSetup</code><span aria-hidden="true"> · </span><code>analyticApproximation</code><span aria-hidden="true"> · </span><code>cauchyContour</code><span aria-hidden="true"> · </span><code>spectralGapEstimate</code><span aria-hidden="true"> · </span><code>gaussianSplit</code><span aria-hidden="true"> · </span><code>commutatorIntegral</code><span aria-hidden="true"> · </span><code>correlationOptimization</code><span aria-hidden="true"> · </span><code>exponentialClustering</code><span aria-hidden="true"> · </span><code>nondegenerateSetup</code><span aria-hidden="true"> · </span><code>connectedCorrelationInterpretation</code><span aria-hidden="true"> · </span><code>connectedClustering</code><span aria-hidden="true"> · </span><code>finiteVolumeLimitSetup</code><span aria-hidden="true"> · </span><code>finiteVolumeTransfer</code><span aria-hidden="true"> · </span><code>finiteVolumeLimitResult</code><span aria-hidden="true"> · </span><code>directInfiniteSetup</code><span aria-hidden="true"> · </span><code>directInfiniteCalculation</code><span aria-hidden="true"> · </span><code>directInfiniteResult</code><span aria-hidden="true"> · </span><code>quasiDegenerateSetup</code><span aria-hidden="true"> · </span><code>quasiDegenerateCalculation</code><span aria-hidden="true"> · </span><code>quasiDegenerateScope</code><span aria-hidden="true"> · </span><code>quasiDegenerateAssessment</code><span aria-hidden="true"> · </span><code>fermionicSetup</code><span aria-hidden="true"> · </span><code>sourceEvenParity</code><span aria-hidden="true"> · </span><code>targetEvenParity</code><span aria-hidden="true"> · </span><code>fermionicParityCalculation</code><span aria-hidden="true"> · </span><code>fermionicExtension</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (43)</h3>
+            <p class="identifier-run"><code>dynamicsSetup</code><span aria-hidden="true"> · </span><code>dynamicsConstruction</code><span aria-hidden="true"> · </span><code>dynamicsResult</code><span aria-hidden="true"> · </span><code>localCommutatorSetup</code><span aria-hidden="true"> · </span><code>commutatorIdentity</code><span aria-hidden="true"> · </span><code>matrixUnitCalculation</code><span aria-hidden="true"> · </span><code>integralInequality</code><span aria-hidden="true"> · </span><code>positiveIteration</code><span aria-hidden="true"> · </span><code>explicitConeCalculation</code><span aria-hidden="true"> · </span><code>coneInterpretation</code><span aria-hidden="true"> · </span><code>coneScope</code><span aria-hidden="true"> · </span><code>finiteVelocityCone</code><span aria-hidden="true"> · </span><code>complexTimeSetup</code><span aria-hidden="true"> · </span><code>complexTimeSubstitution</code><span aria-hidden="true"> · </span><code>complexTimeOpenBound</code><span aria-hidden="true"> · </span><code>complexTimeAssessment</code><span aria-hidden="true"> · </span><code>gappedRepresentationSetup</code><span aria-hidden="true"> · </span><code>analyticApproximation</code><span aria-hidden="true"> · </span><code>cauchyContour</code><span aria-hidden="true"> · </span><code>spectralGapEstimate</code><span aria-hidden="true"> · </span><code>gaussianSplit</code><span aria-hidden="true"> · </span><code>commutatorIntegral</code><span aria-hidden="true"> · </span><code>correlationOptimization</code><span aria-hidden="true"> · </span><code>exponentialClustering</code><span aria-hidden="true"> · </span><code>nondegenerateSetup</code><span aria-hidden="true"> · </span><code>connectedCorrelationInterpretation</code><span aria-hidden="true"> · </span><code>connectedClustering</code><span aria-hidden="true"> · </span><code>finiteVolumeLimitSetup</code><span aria-hidden="true"> · </span><code>finiteVolumeTransfer</code><span aria-hidden="true"> · </span><code>finiteVolumeLimitResult</code><span aria-hidden="true"> · </span><code>directInfiniteSetup</code><span aria-hidden="true"> · </span><code>directInfiniteCalculation</code><span aria-hidden="true"> · </span><code>directInfiniteResult</code><span aria-hidden="true"> · </span><code>quasiDegenerateSetup</code><span aria-hidden="true"> · </span><code>quasiDegenerateCalculation</code><span aria-hidden="true"> · </span><code>quasiDegenerateScope</code><span aria-hidden="true"> · </span><code>quasiDegenerateAssessment</code><span aria-hidden="true"> · </span><code>fermionicSetup</code><span aria-hidden="true"> · </span><code>sourceEvenParity</code><span aria-hidden="true"> · </span><code>targetEvenParity</code><span aria-hidden="true"> · </span><code>fermionicParityCalculation</code><span aria-hidden="true"> · </span><code>fermionicExtension</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (43)</h3>
+            <p class="identifier-run"><code>stateDynamicsSetup</code><span aria-hidden="true"> · </span><code>supplyDynamicsConstruction</code><span aria-hidden="true"> · </span><code>deriveDynamicsResult</code><span aria-hidden="true"> · </span><code>stateLocalCommutatorSetup</code><span aria-hidden="true"> · </span><code>supplyCommutatorIdentity</code><span aria-hidden="true"> · </span><code>supplyMatrixUnitCalculation</code><span aria-hidden="true"> · </span><code>supplyIntegralInequality</code><span aria-hidden="true"> · </span><code>supplyPositiveIteration</code><span aria-hidden="true"> · </span><code>supplyExplicitConeCalculation</code><span aria-hidden="true"> · </span><code>supplyConeInterpretation</code><span aria-hidden="true"> · </span><code>supplyConeScope</code><span aria-hidden="true"> · </span><code>deriveFiniteVelocityCone</code><span aria-hidden="true"> · </span><code>stateComplexTimeSetup</code><span aria-hidden="true"> · </span><code>supplyComplexTimeSubstitution</code><span aria-hidden="true"> · </span><code>supplyComplexTimeOpenBound</code><span aria-hidden="true"> · </span><code>deriveComplexTimeAssessment</code><span aria-hidden="true"> · </span><code>stateGappedRepresentationSetup</code><span aria-hidden="true"> · </span><code>supplyAnalyticApproximation</code><span aria-hidden="true"> · </span><code>supplyCauchyContour</code><span aria-hidden="true"> · </span><code>supplySpectralGapEstimate</code><span aria-hidden="true"> · </span><code>supplyGaussianSplit</code><span aria-hidden="true"> · </span><code>supplyCommutatorIntegral</code><span aria-hidden="true"> · </span><code>supplyCorrelationOptimization</code><span aria-hidden="true"> · </span><code>deriveExponentialClustering</code><span aria-hidden="true"> · </span><code>stateNondegenerateSetup</code><span aria-hidden="true"> · </span><code>supplyConnectedCorrelationInterpretation</code><span aria-hidden="true"> · </span><code>deriveConnectedClustering</code><span aria-hidden="true"> · </span><code>stateFiniteVolumeLimitSetup</code><span aria-hidden="true"> · </span><code>supplyFiniteVolumeTransfer</code><span aria-hidden="true"> · </span><code>deriveFiniteVolumeLimitResult</code><span aria-hidden="true"> · </span><code>stateDirectInfiniteSetup</code><span aria-hidden="true"> · </span><code>supplyDirectInfiniteCalculation</code><span aria-hidden="true"> · </span><code>deriveDirectInfiniteResult</code><span aria-hidden="true"> · </span><code>stateQuasiDegenerateSetup</code><span aria-hidden="true"> · </span><code>supplyQuasiDegenerateCalculation</code><span aria-hidden="true"> · </span><code>supplyQuasiDegenerateScope</code><span aria-hidden="true"> · </span><code>deriveQuasiDegenerateAssessment</code><span aria-hidden="true"> · </span><code>stateFermionicSetup</code><span aria-hidden="true"> · </span><code>stateSourceEvenParity</code><span aria-hidden="true"> · </span><code>stateTargetEvenParity</code><span aria-hidden="true"> · </span><code>supplyFermionicParityCalculation</code><span aria-hidden="true"> · </span><code>deriveFermionicExtension</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (10)</h3>
+            <p class="identifier-run"><code>quantumDynamics</code><span aria-hidden="true"> · </span><code>finiteVelocityCommutatorCone</code><span aria-hidden="true"> · </span><code>complexTimeAssessment</code><span aria-hidden="true"> · </span><code>exponentialClustering</code><span aria-hidden="true"> · </span><code>connectedEqualTimeClustering</code><span aria-hidden="true"> · </span><code>finiteVolumeThermodynamicLimit</code><span aria-hidden="true"> · </span><code>directInfiniteSystem</code><span aria-hidden="true"> · </span><code>quasiDegenerateExtension</code><span aria-hidden="true"> · </span><code>fermionicParityExtension</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (10)</h3>
+            <p class="identifier-run"><code>importedDynamicsConstruction</code><span aria-hidden="true"> · </span><code>metricSpaceCommutatorIteration</code><span aria-hidden="true"> · </span><code>unresolvedComplexTimeExtension</code><span aria-hidden="true"> · </span><code>spectralGapContourClustering</code><span aria-hidden="true"> · </span><code>nondegenerateConnectedCorrelation</code><span aria-hidden="true"> · </span><code>uniformFiniteVolumeTransfer</code><span aria-hidden="true"> · </span><code>directInfiniteVolumeAnalysis</code><span aria-hidden="true"> · </span><code>qualifiedQuasiDegenerateExtension</code><span aria-hidden="true"> · </span><code>fermionicParityGeneralization</code><span aria-hidden="true"> · </span><code>completePaperAssessment</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="quantumDynamics">
+        <h3 data-route-field="identifier"><code>quantumDynamics</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>importedDynamicsConstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDynamicsSetup</code>, <code>supplyDynamicsConstruction</code>, <code>deriveDynamicsResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>dynamicsResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="finiteVelocityCommutatorCone">
+        <h3 data-route-field="identifier"><code>finiteVelocityCommutatorCone</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>metricSpaceCommutatorIteration</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>quantumDynamics</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateLocalCommutatorSetup</code>, <code>supplyCommutatorIdentity</code>, <code>supplyMatrixUnitCalculation</code>, <code>supplyIntegralInequality</code>, <code>supplyPositiveIteration</code>, <code>supplyExplicitConeCalculation</code>, <code>supplyConeInterpretation</code>, <code>supplyConeScope</code>, <code>deriveFiniteVelocityCone</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>finiteVelocityCone</code>, <code>coneInterpretation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="complexTimeAssessment">
+        <h3 data-route-field="identifier"><code>complexTimeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>unresolvedComplexTimeExtension</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>finiteVelocityCommutatorCone</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateComplexTimeSetup</code>, <code>supplyComplexTimeSubstitution</code>, <code>supplyComplexTimeOpenBound</code>, <code>deriveComplexTimeAssessment</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>complexTimeAssessment</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="exponentialClustering">
+        <h3 data-route-field="identifier"><code>exponentialClustering</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>spectralGapContourClustering</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>finiteVelocityCommutatorCone</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateGappedRepresentationSetup</code>, <code>supplyAnalyticApproximation</code>, <code>supplyCauchyContour</code>, <code>supplySpectralGapEstimate</code>, <code>supplyGaussianSplit</code>, <code>supplyCommutatorIntegral</code>, <code>supplyCorrelationOptimization</code>, <code>deriveExponentialClustering</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>exponentialClustering</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="connectedEqualTimeClustering">
+        <h3 data-route-field="identifier"><code>connectedEqualTimeClustering</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>nondegenerateConnectedCorrelation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>exponentialClustering</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateNondegenerateSetup</code>, <code>supplyConnectedCorrelationInterpretation</code>, <code>deriveConnectedClustering</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>connectedClustering</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="finiteVolumeThermodynamicLimit">
+        <h3 data-route-field="identifier"><code>finiteVolumeThermodynamicLimit</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>uniformFiniteVolumeTransfer</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>exponentialClustering</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFiniteVolumeLimitSetup</code>, <code>supplyFiniteVolumeTransfer</code>, <code>deriveFiniteVolumeLimitResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>finiteVolumeLimitResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="directInfiniteSystem">
+        <h3 data-route-field="identifier"><code>directInfiniteSystem</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>directInfiniteVolumeAnalysis</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDirectInfiniteSetup</code>, <code>supplyDirectInfiniteCalculation</code>, <code>deriveDirectInfiniteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>directInfiniteResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="quasiDegenerateExtension">
+        <h3 data-route-field="identifier"><code>quasiDegenerateExtension</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedQuasiDegenerateExtension</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>finiteVelocityCommutatorCone</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateQuasiDegenerateSetup</code>, <code>supplyQuasiDegenerateCalculation</code>, <code>supplyQuasiDegenerateScope</code>, <code>deriveQuasiDegenerateAssessment</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>quasiDegenerateAssessment</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="fermionicParityExtension">
+        <h3 data-route-field="identifier"><code>fermionicParityExtension</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>fermionicParityGeneralization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>finiteVelocityCommutatorCone</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFermionicSetup</code>, <code>stateSourceEvenParity</code>, <code>stateTargetEvenParity</code>, <code>supplyFermionicParityCalculation</code>, <code>deriveFermionicExtension</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>fermionicExtension</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeScopedResult">
+        <h3 data-route-field="identifier"><code>completeScopedResult</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>quantumDynamics</code>, <code>finiteVelocityCommutatorCone</code>, <code>complexTimeAssessment</code>, <code>exponentialClustering</code>, <code>connectedEqualTimeClustering</code>, <code>finiteVolumeThermodynamicLimit</code>, <code>directInfiniteSystem</code>, <code>quasiDegenerateExtension</code>, <code>fermionicParityExtension</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving ten routes, forty-three claims, premise-aware result composition, two roots, an imported dynamics construction, the full commutator iteration, approximate cone locality, the complex-time open bound, the spectral-gap and projection hypotheses, connected clustering, two infinite-system routes, qualified quasi-degenerate and fermionic extensions, three shared adapters, nine countermodels, and seven epistemic-status audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/NachtergaeleSims2006.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/NachtergaeleSims2006/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/NachtergaeleSims2006/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-metric-system","label":"Setup: discrete metric system","terms":["discrete metric quantum system","metric quantum lattice","metric vertex set","quasi-local norm completion"]},
+      {"target":"concept-dynamics","label":"Dynamics: infinite-volume construction","terms":["infinite-volume dynamics","strongly continuous infinite-volume dynamics","imported dynamics construction"]},
+      {"target":"concept-cone","label":"Propagation: finite-velocity cone","terms":["finite-velocity commutator cone","finite-velocity cone","Lieb–Robinson bounds","state-independent exponential cone","finite information-propagation velocity"]},
+      {"target":"concept-cone-scope","label":"Scope: approximate locality","terms":["approximate locality","exponentially small corrections","exponential exterior-cone suppression","exact commutator vanishing","long-time commutator decay","overlapping-support estimate"]},
+      {"target":"concept-complex-time","label":"Open branch: complex time","terms":["complex-time assessment","complex-time branch","complex-time commutator","imaginary-time substitution"]},
+      {"target":"concept-gap-clustering","label":"Result: spectral-gap clustering","terms":["spectral-gap clustering","exponential ground-state clustering","exponential clustering","ground-state correlations decay exponentially"]},
+      {"target":"concept-projection-condition","label":"Hypothesis: ground projection","terms":["ground-sector projection condition","target ground-sector projection condition","target ground-sector component","ground-projection condition"]},
+      {"target":"concept-connected","label":"Correlator: connected equal time","terms":["connected equal-time clustering","connected equal-time correlation","connected correlator"]},
+      {"target":"concept-limit","label":"Limit: uniform thermodynamic transfer","terms":["uniform thermodynamic transfer","thermodynamic-limit transfer","finite-volume route","uniform positive gap","uniform clustering estimate"]},
+      {"target":"concept-direct","label":"Alternative: direct infinite system","terms":["direct infinite-system route","direct infinite-system clustering","direct route"]},
+      {"target":"concept-quasi","label":"Extension: quasi-degenerate sector","terms":["quasi-degenerate extension","quasi-degenerate ground sector","quasi-degenerate sector","enlarged projection condition"]},
+      {"target":"concept-fermion","label":"Extension: fermionic parity","terms":["fermionic parity extension","fermionic parity","odd–odd pair","anticommutator bound","even observables"]},
+      {"target":"concept-shared","label":"Shared semantics: cone and clustering","terms":["shared cone and clustering semantics","shared commutator-cone model","shared spectral-gap clustering","shared thermodynamic-limit context","shared adapters"]},
+      {"target":"eq-dynamics","label":"Equation 1: established dynamics","terms":["finite-volume automorphisms"]},
+      {"target":"eq-cone","label":"Equation 2: commutator cone","terms":["unequal-time commutator"]},
+      {"target":"eq-cone-scope","label":"Equation 3: cone scope","terms":["exact causal zero"]},
+      {"target":"eq-complex-time","label":"Equation 4: complex-time assessment","terms":["qualified complex-time bound"]},
+      {"target":"eq-clustering","label":"Equation 5: clustering theorem","terms":["analytic, contour, Gaussian"]},
+      {"target":"eq-connected","label":"Equation 6: connected correlator","terms":["⟨A B⟩"]},
+      {"target":"eq-thermodynamic-limit","label":"Equation 7: thermodynamic transfer","terms":["clustering in every admissible finite volume"]},
+      {"target":"eq-direct-infinite","label":"Equation 8: direct infinite route","terms":["independently established infinite-system gap"]},
+      {"target":"eq-quasi-degenerate","label":"Equation 9: conditional extension","terms":["verification of that projection condition"]},
+      {"target":"eq-fermions","label":"Equation 10: parity brackets","terms":["odd source and odd target"]},
+      {"target":"eq-shared-cone","label":"Equation 11: shared cone","terms":["every shared cone claim"]},
+      {"target":"eq-shared-clustering","label":"Equation 12: shared clustering","terms":["frequency filtering + corrected"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

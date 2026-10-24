@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Lewkowycz and Maldacena's generalized gravitational entropy paper.">
+  <title>Generalized Gravitational Entropy — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 107</span></div>
+      <p class="kicker">Formal reconstruction · Euclidean density matrix, smooth integer replicas, analytic continuation near one, scalar perturbative check, replica-symmetric fixed surface, near-defect Einstein equations, minimal-surface condition, cone-localized area entropy, AdS/CFT subregion translation, reflection-symmetric entanglement interpretation, and explicit open extensions</p>
+      <h1>Generalized Gravitational Entropy</h1>
+      <p class="subtitle">How the replica construction conditionally selects a minimal bulk surface and converts its local cone term into boundary-region entropy</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Aitor Lewkowycz and Juan Maldacena</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.LewkowyczMaldacena2013</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">Euclidean evolution prepares an unnormalized density matrix and its normalization. Smooth bulk geometries with circle period multiplied by a positive integer compute the corresponding integer trace powers. A supplied continuation near replica number one and replica-entropy calculation identify the replica result with the von Neumann entropy of the normalized density matrix. A scalar perturbation of BTZ that breaks geometric U(1) symmetry gives a quadratic-order check: its replica-entropy change equals its area-entropy change, but this example is evidence rather than a premise of the general derivation. For the geometric route, replica symmetry and a codimension-two fixed surface where the circle contracts are explicit assumptions. A controlled noninteger continuation must exist near one, preserve the periodic modes, and have only mild controlled singularities. Given the near-defect Einstein equations, a named calculation forces the two extrinsic-curvature traces to vanish and hence selects a minimal surface; it does not force all traceless extrinsic-curvature components to vanish. A local cone calculation then localizes the action variation at that surface and yields generalized gravitational entropy from its area. Standard AdS/CFT translation of a boundary subregion and an explicit entropy-identification bridge turn this into a grounded shared statement that the anchored minimal codimension-two surface computes the selected region entropy. A separate time-reflection-symmetric route interprets generalized entropy as bipartite entanglement entropy. The declared final result is qualified: noninteger continuation is not asserted physically meaningful, its validity beyond the example is not established, no covariant time-dependent derivation is supplied, no higher-derivative surface rule is established, and the traceless extrinsic curvature need not vanish.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">9 routes · 26 semantic claims · 26 sourced steps · 2 independent roots · 1 Euclidean-preparation root · 1 replica trace/continuation route · 1 independent perturbative evidence branch downstream of replicas · 1 integer replica-geometry route · 1 conditional minimal-surface route · 1 cone-area route · 1 grounded AdS/CFT subregion route · 1 independent reflection interpretation · 1 qualified-scope main route · 1 grounded shared holographic-region entropy model · 3 epistemic-status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal reconstruction separates the replica identity, geometric assumptions, field-equation calculation, local cone calculation, and AdS/CFT interpretation. The minimal-surface conclusion is conditional on replica symmetry and a controlled noninteger continuation; neither assumption is hidden inside the result.</p>
+        <p>The near-defect equations eliminate two extrinsic-curvature traces. The cone variation then gives the area entropy, and the boundary/bulk translation identifies it with the selected subregion entropy. A scalar example checks the entropy–area change at quadratic order but does not establish the general continuation.</p>
+        <p>The final theorem deliberately includes its limitations. Time dependence, higher-derivative gravity, physical meaning of the continuation, justification beyond the example, and nontrace extrinsic-curvature vanishing remain unresolved.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement below comes only from <code>LewkowyczMaldacena2013.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>, which source the original arXiv v1 TeX. Replica continuation, scalar local data, scalar action and backreaction, fixed-surface local data, near-defect Einstein equations and analysis, cone variation, AdS/CFT identification and output data, and open extensions remain explicit proposition-valued inputs. Coverage uses predecessor certificates only for availability and reconstructs every dependent step from its exact declared premise map. Displayed equations render only relations represented by those inputs.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#density-replicas">2 · Density matrix</a><a href="#scalar-example">3 · Scalar check</a><a href="#replica-geometry">4 · Replica geometry</a><a href="#minimal-surface">5 · Minimal surface</a><a href="#cone-area">6 · Cone and area</a><a href="#ads-cft">7 · Subregion entropy</a><a href="#reflection">8 · Reflection route</a><a href="#scope">9 · Scope</a><a href="#shared-semantics">10 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The area law is a chain of conditional calculations, not one geometric slogan</h2></div>
+        <p class="lead dropcap">The main route begins with Euclidean density-matrix preparation and integer replicas, then branches. One side branch checks the entropy–area relation in an explicit scalar example. The geometric branch assumes replica symmetry, controls the continuation, derives minimality, computes the cone term, and translates the result to an AdS/CFT subregion. A separate reflection-symmetric root supplies an entanglement interpretation. The final scope route consumes the holographic result while preserving five unresolved statements.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-independent"><div class="route-node primary"><strong>Euclidean density matrix</strong><span>preparation · normalization · integer trace powers · replica entropy</span></div><div class="route-node mode"><strong>Reflection-symmetric root</strong><span>bipartite pure state · partial trace · entanglement interpretation</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ replica branch</div>
+          <div class="route-independent"><div class="route-node extension"><strong>Scalar example</strong><span>quadratic action and backreaction · evidence only</span></div><div class="route-node entropy"><strong>Replica geometry</strong><span>Z<sub>n</sub> symmetry · fixed surface · controlled continuation · Einstein equations</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ geometric branch</div>
+          <div class="route-node primary"><strong>Minimal surface → cone area → AdS/CFT entropy</strong><span>two traces vanish · local area term · anchored surface computes region entropy</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node warning"><strong>Qualified derivation scope</strong><span>established classical result + five explicit unresolved extensions</span></div>
+          <figcaption id="route-caption">Figure 1. Nine routes. The scalar and reflection routes do not supply premises to the main minimal-surface chain; the declared main conclusion is the qualified scope result.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Integer replicas to density-matrix entropy</td><td><span class="status deduction">replica calculation</span></td><td>Continuation near one is an explicit input.</td></tr>
+          <tr><td>Scalar perturbation to entropy–area agreement</td><td><span class="status deduction">perturbative evidence</span></td><td>The example checks the relation but does not justify continuation generally.</td></tr>
+          <tr><td>Integer replica geometry to a fixed surface</td><td><span class="status deduction">replica-symmetry premise</span></td><td>Bulk Z<sub>n</sub> symmetry is assumed.</td></tr>
+          <tr><td>Fixed surface to minimality</td><td><span class="status approximation">controlled continuation + Einstein calculation</span></td><td>Only the two traces vanish; traceless components may remain.</td></tr>
+          <tr><td>Minimal surface to gravitational area entropy</td><td><span class="status deduction">local cone calculation</span></td><td>The continuation assumptions remain in force.</td></tr>
+          <tr><td>Gravitational entropy to boundary-region entropy</td><td><span class="status interpretation">AdS/CFT bridge</span></td><td>Boundary/bulk validity, duality, anchoring, area value, and normalization remain explicit.</td></tr>
+          <tr><td>Classical derivation to broader settings</td><td><span class="status open">five open obligations</span></td><td>No automatic time-dependent or higher-derivative extension is claimed.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="density-replicas">
+        <div class="section-head"><span class="section-number">02</span><h2>Euclidean evolution prepares the density matrix; integer replicas compute its trace powers</h2></div>
+        <p class="lead">The first root identifies an unnormalized density matrix produced by Euclidean evolution and a corresponding normalized density matrix. For every positive integer replica number, periodic boundary data with multiplied circle period admit a smooth classical bulk geometry that computes both the replica action and the trace power.</p>
+
+        <div class="equation" id="eq-integer-replicas">
+          Z(n) = Tr ρ<sup>n</sup>,
+          &nbsp; n = 1, 2, 3, …,
+          <br>
+          represented by a smooth bulk geometry with replica circle period multiplied by n.
+          <span class="condition"><code>EuclideanDensityMatrixSetup</code> + <code>IntegerReplicaConstruction</code>; TeX lines 954–999</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>A supplied analytic continuation near one and replica derivative then compute the entropy of the normalized density matrix.</p>
+
+        <div class="equation conclusion" id="eq-replica-entropy">
+          replica derivative of continued Z(n) at n = 1
+          = S<sub>vN</sub>(ρ<sub>normalized</sub>).
+          <span class="condition"><code>ReplicaEntropyCalculation</code>; TeX lines 972–999</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Density-matrix entropy</span><span class="status deduction">setup + integer replicas + continuation + calculation</span></div><p>The checked theorem returns exactly the equality between replica entropy and normalized von Neumann entropy.</p><span class="source-anchor"><code>integer_replicas_and_continuation_compute_density_matrix_entropy</code> · <code>replica_construction_route_is_semantically_realized</code></span></div>
+      </section>
+
+      <section id="scalar-example">
+        <div class="section-head"><span class="section-number">03</span><h2>A scalar perturbation checks the entropy–area relation without supplying the general proof</h2></div>
+        <p class="lead">The example selects BTZ with a boundary scalar perturbation that breaks the geometric U(1) symmetry. At quadratic order, separate inputs calculate the replica action and the Einstein backreaction.</p>
+
+        <div class="equation" id="eq-scalar-check">
+          ΔS<sub>replica</sub> = ΔS<sub>area</sub>
+          <span class="condition"><code>ScalarExampleCalculation</code>; TeX lines 1052–1125 and appendices</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>This route is evidential support. It combines the checked replica entropy result with independently stated scalar-example local data before applying the scalar calculation. It is not a dependency of the fixed-surface, minimal-surface, cone, or AdS/CFT routes. The final scope statement explicitly says the analytic continuation has not been justified beyond this example.</p>
+      </section>
+
+      <section id="replica-geometry">
+        <div class="section-head"><span class="section-number">04</span><h2>Replica symmetry selects a codimension-two fixed locus where the circle contracts</h2></div>
+        <p class="lead">For integer n greater than one, independently stated local data assume that the bulk geometry possesses the replica symmetry and select its fixed surface. The checked integer-replica output and those local data are then combined into the fixed-surface setup; the replica circle contracts there. The later AdS/CFT setup additionally requires this surface to be codimension two and anchored on the boundary of the selected region.</p>
+
+        <div class="equation" id="eq-fixed-surface">
+          integer replica geometry + assumed Z<sub>n</sub> symmetry
+          <br>
+          &Longrightarrow; fixed surface Σ
+          where the replica circle contracts.
+          <span class="condition"><code>ReplicaSymmetricFixedSurfaceSetup</code>; TeX lines 1368–1401</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>The noninteger continuation used near n = 1 has three controlled assumptions: it exists near one, preserves the replica-periodic modes, and introduces only controlled mild singularities.</p>
+
+        <div class="equation" id="eq-continuation">
+          n → 1 continuation:
+          existence + preserved periodic modes + controlled mild singularities.
+          <span class="condition"><code>AnalyticContinuationAssumptions</code>; controlled approximation</span>
+          <span class="eqno">(5)</span>
+        </div>
+      </section>
+
+      <section id="minimal-surface">
+        <div class="section-head"><span class="section-number">05</span><h2>The singular Einstein equations eliminate two traces, not the entire extrinsic curvature</h2></div>
+        <p class="lead">Assume the near-defect Einstein equations hold on the selected surface. They are a source premise distinct from the named local calculation. With the replica-fixed-surface and continuation hypotheses, that calculation eliminates both extrinsic-curvature traces.</p>
+
+        <div class="equation conclusion" id="eq-minimality">
+          K<sub>1</sub> = 0,
+          &nbsp; K<sub>2</sub> = 0
+          &Longrightarrow; Σ is minimal (the shared vocabulary says minimal or extremal).
+          <span class="condition"><code>NearDefectEinsteinCalculation</code>; TeX lines 1453–1597</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>The conclusion is precisely the two vanishing traces plus the minimal/extremal predicate. It does not include vanishing of the nontrace extrinsic curvature; that stronger statement is explicitly negated in the scope assessment.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Conditional minimal surface</span><span class="status approximation">symmetry + continuation + Einstein equations</span></div><p>Minimality is checked only after all three hypothesis groups are supplied.</p><span class="source-anchor"><code>replica_periodicity_and_einstein_equations_select_minimal_surface</code> · <code>minimal_surface_condition_route_is_semantically_realized</code></span></div>
+      </section>
+
+      <section id="cone-area">
+        <div class="section-head"><span class="section-number">06</span><h2>The cone variation localizes at the surface and produces the area entropy</h2></div>
+        <p class="lead">Given the controlled continuation and minimality, the cone calculation localizes the action variation near the fixed surface. The surviving boundary term equals its area, producing generalized gravitational entropy.</p>
+
+        <div class="equation conclusion" id="eq-area-entropy">
+          S<sub>grav</sub> = Area(Σ) / (4G),
+          <br>
+          represented in Lean as
+          generalized entropy = entropy-from-area(surface area of Σ).
+          <span class="condition"><code>ConeAreaCalculation</code>; TeX lines 1605–1635</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>The theorem also retains the localization of the cone action and the equality of the cone boundary term with area as separate outputs.</p>
+      </section>
+
+      <section id="ads-cft">
+        <div class="section-head"><span class="section-number">07</span><h2>AdS/CFT turns generalized gravitational entropy into selected subregion entropy</h2></div>
+        <p class="lead">The boundary subregion setup requires valid boundary and bulk descriptions, physical duality, a selected region and boundary, an anchored codimension-two surface, the field-theory replica boundary construction, and its gravity translation. An explicit interpretation bridge identifies the boundary-region entropy with generalized gravitational entropy. Separate output data then select the concrete surface-area value and entropy normalization used by the final result.</p>
+
+        <div class="equation conclusion" id="eq-holographic-entropy">
+          S<sub>boundary region</sub>
+          = S<sub>grav</sub>
+          = entropy-from-area[Area(Σ<sub>anchored,min</sub>)].
+          <span class="condition"><code>AdSCFTSubregionSetup</code> + <code>AdSCFTEntropyInterpretationBridge</code></span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>Two final equalities select the concrete area value and normalize entropy-from-area to the selected entropy value. The route then establishes and grounds the full shared holographic-region entropy model, rather than appealing to a generic “holography” label.</p>
+      </section>
+
+      <section id="reflection">
+        <div class="section-head"><span class="section-number">08</span><h2>Reflection-symmetric preparation gives a separate entanglement interpretation</h2></div>
+        <p class="lead">This independent root assumes time-reflection symmetry of the Euclidean geometry, preparation of a bipartite pure state, and production of the normalized density matrix by a partial trace. A separate interpretive bridge then reads generalized gravitational entropy as entanglement entropy between the two factors.</p>
+
+        <div class="equation" id="eq-reflection">
+          reflection-symmetric Euclidean preparation
+          + bipartite pure state + partial trace
+          <br>
+          &Longrightarrow; S<sub>grav</sub> has a bipartite entanglement interpretation.
+          <span class="condition"><code>ReflectionEntanglementSetup</code> + <code>ReflectionEntanglementBridge</code></span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>The reflection route is not used to derive the minimal surface or the AdS/CFT area formula. Its conclusion is explicitly classified as an interpretation.</p>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">09</span><h2>The final theorem includes the classical result and five unresolved boundaries</h2></div>
+        <p class="lead">The source map chooses qualified derivation scope as its main conclusion. It retains the minimal-surface condition and established holographic-region entropy, then conjoins five negative scope statements.</p>
+
+        <div class="equation conclusion" id="eq-scope">
+          established: conditional minimal surface + subregion area entropy;
+          <br>
+          unresolved: physical meaning of noninteger continuation,
+          justification beyond the example,
+          <br>
+          covariant time dependence,
+          higher-derivative surface rule,
+          and vanishing traceless extrinsic curvature.
+          <span class="condition"><code>QualifiedDerivationScope</code>; TeX lines 1848–1893</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <p>This is not a disclaimer added by the HTML edition. Each unresolved item is a proposition inside <code>ScopeAssessment</code>, and the route’s conclusion explicitly retains all five.</p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">10</span><h2>The replica derivation realizes a grounded shared holographic-region entropy model</h2></div>
+        <p class="lead">The shared model selects the boundary quantum description, classical Euclidean bulk description, asymptotically AdS subregion regime, boundary region and its boundary, replica surface, area value, entropy value, translated observables, and boundary/bulk duality.</p>
+
+        <div class="equation" id="eq-shared-model">
+          selected holographic region setup
+          + surface-selection bridge
+          + area–entropy bridge
+          <br>
+          + selected area value + entropy normalization
+          &Longrightarrow; established region entropy.
+          <span class="condition">shared <code>HolographicRegionEntropy</code> route</span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <p>Replica periodicity and the Einstein calculation realize surface selection. The cone result and AdS/CFT bridge realize the area–entropy bridge. <code>subregion_inputs_realize_selected_holographic_region_setup</code> separately combines exact model retention with the translated AdS/CFT subregion setup. That setup-bound framework is the theory and the selected boundary region is the represented world; grounding assumes neither minimality nor the area result, and every shared claim then transfers to both.</p>
+        <p>The explanation-facing route begins before packaged minimality or generalized-gravity entropy. <code>replica_source_inputs_make_shared_holographic_entropy_calculation_applicable</code> constructs the raw shared calculation route from fixed-surface, continuation, near-defect Einstein, cone, AdS/CFT, area, and normalization inputs. <code>replica_calculations_realize_structural_holographic_entropy_explanation</code> explains the selected boundary/bulk agreement from that route. <code>LMHolographicEntropyDerivation.replicaFixedSurfaceEinsteinConeAndSubregionBridge</code> is checked by <code>lmHolographicEntropyDerivationObtains</code>; <code>lm_source_derivation_makes_shared_holographic_entropy_calculation_applicable</code> reconstructs the route from that provenance, and <code>replica_calculations_realize_source_structural_holographic_entropy_explanation</code> keeps it distinct from RT’s static proposal. The completed route separately yields one selected mapped value through <code>replica_route_realizes_selected_mapped_entropy_prediction_agreement</code>, not a global duality equivalence.</p>
+
+        <div class="logic-note"><h3>Reuse boundary</h3><p>The shared result exports region setup, anchored surface selection, area, and entropy. It does not export the integer-replica trace construction, scalar example, continuation caveats, reflection interpretation, or broader-extension obligations; those remain paper-local.</p></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-density" data-concept-definition><h3>Euclidean density matrix</h3><p>The unnormalized density matrix prepared by Euclidean evolution and its normalized counterpart.</p><span class="source-anchor"><code>EuclideanDensityMatrixSetup</code></span></article>
+          <article class="concept-entry" id="concept-replica" data-concept-definition><h3>Integer replica construction</h3><p>Smooth positive-integer bulk replicas with multiplied circle period computing action and trace powers.</p><span class="source-anchor"><code>IntegerReplicaConstruction</code></span></article>
+          <article class="concept-entry" id="concept-scalar" data-concept-definition><h3>Scalar perturbative check</h3><p>The non-U(1) BTZ scalar example whose quadratic replica-entropy change equals its area-entropy change.</p><span class="source-anchor"><code>ScalarEntropyAreaAgreement</code></span></article>
+          <article class="concept-entry" id="concept-fixed" data-concept-definition><h3>Replica fixed surface</h3><p>The assumed Z<sub>n</sub>-symmetric codimension-two locus at which the replica circle contracts.</p><span class="source-anchor"><code>ReplicaSymmetricFixedSurfaceSetup</code></span></article>
+          <article class="concept-entry" id="concept-continuation" data-concept-definition><h3>Controlled continuation</h3><p>Existence near one, preserved periodic modes, and controlled mild singularities, without a general physical-meaning claim.</p><span class="source-anchor"><code>AnalyticContinuationAssumptions</code></span></article>
+          <article class="concept-entry" id="concept-minimal" data-concept-definition><h3>Minimal-surface condition</h3><p>Vanishing of the two extrinsic-curvature traces and the paper’s minimality conclusion.</p><span class="source-anchor"><code>MinimalSurfaceCondition</code></span></article>
+          <article class="concept-entry" id="concept-cone" data-concept-definition><h3>Generalized area entropy</h3><p>Localization of the cone action, its area boundary term, and entropy from the surface area.</p><span class="source-anchor"><code>GeneralizedGravityAreaEntropy</code></span></article>
+          <article class="concept-entry" id="concept-ads" data-concept-definition><h3>AdS/CFT subregion bridge</h3><p>The boundary replica construction, gravity translation, and identification of region entropy with gravitational entropy.</p><span class="source-anchor"><code>AdSCFTEntropyInterpretationBridge</code></span></article>
+          <article class="concept-entry" id="concept-reflection" data-concept-definition><h3>Reflection entanglement</h3><p>The independent pure-state/partial-trace route to a bipartite entanglement interpretation.</p><span class="source-anchor"><code>ReflectionEntanglementSetup</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Qualified derivation scope</h3><p>The established classical result together with five explicit negative extension statements.</p><span class="source-anchor"><code>QualifiedDerivationScope</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared region-entropy model</h3><p>The reusable boundary/bulk setup, surface selection, area bridge, normalization, grounding, and claim transfer.</p><span class="source-anchor"><code>holographicEntropyModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, qualification audits, and provenance</h2></div>
+        <p>The source map declares nine routes, twenty-six claims, and twenty-six sourced steps. Coverage interprets every atom, certifies every route, and proves exhaustive realization. Its premise-aware boundary keeps continuation, scalar local data, fixed-surface local data, Einstein equations, and AdS/CFT output data independent until an exact declared step consumes them. Qualified derivation scope is the declared main conclusion.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared outputs</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Euclidean density matrix</td><td>—</td><td>Euclidean preparation and normalization</td><td><span class="status deduction">root route</span></td></tr>
+          <tr><td>Replica construction</td><td>Euclidean density matrix</td><td>Integer replicas and normalized entropy identity</td><td><span class="status approximation">replicas + continuation</span></td></tr>
+          <tr><td>Scalar example</td><td>Replica construction</td><td>Quadratic entropy–area change agreement</td><td><span class="status deduction">evidence branch</span></td></tr>
+          <tr><td>Integer replica geometry</td><td>Replica construction</td><td>Replica-symmetric fixed surface</td><td><span class="status deduction">symmetry premise</span></td></tr>
+          <tr><td>Minimal-surface condition</td><td>Integer replica geometry</td><td>Continuation assumptions and two-trace minimality</td><td><span class="status approximation">conditional derivation</span></td></tr>
+          <tr><td>Cone area entropy</td><td>Minimal-surface condition</td><td>Localized cone action and gravitational area entropy</td><td><span class="status deduction">local calculation</span></td></tr>
+          <tr><td>AdS/CFT entanglement</td><td>Cone area entropy</td><td>Grounded holographic-region entropy</td><td><span class="status interpretation">translation + bridge</span></td></tr>
+          <tr><td>Reflection interpretation</td><td>—</td><td>Bipartite entanglement interpretation</td><td><span class="status interpretation">independent root</span></td></tr>
+          <tr><td>Scope</td><td>AdS/CFT entanglement</td><td>Established result plus five unresolved boundaries</td><td><span class="status open">formal main route</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Euclidean preparation · <code>euclidean_density_matrix_route_is_semantically_realized</code></summary><div>Independently certifies production of the unnormalized density matrix and selection of its normalization.</div></details>
+        <details><summary>Replica construction · <code>replica_construction_route_is_semantically_realized</code></summary><div>Consumes the density setup and requires integer replicas, continuation near one, and the replica-entropy calculation.</div></details>
+        <details><summary>Scalar example · <code>scalar_example_route_is_semantically_realized</code></summary><div>Consumes the entropy identity, combines it with independent symmetry-breaking scalar local data, and then applies the action/backreaction calculation.</div></details>
+        <details><summary>Integer geometry · <code>integer_replica_geometry_route_is_semantically_realized</code></summary><div>Consumes integer replicas and combines them with independent replica-symmetric fixed-surface local data.</div></details>
+        <details><summary>Minimal surface · <code>minimal_surface_condition_route_is_semantically_realized</code></summary><div>Consumes the geometry certificate and separately requires continuation assumptions, near-defect Einstein equations, and their local calculation.</div></details>
+        <details><summary>Cone area · <code>cone_area_entropy_route_is_semantically_realized</code></summary><div>Consumes continuation and minimality, then supplies the cone-localization and area calculation.</div></details>
+        <details><summary>AdS/CFT entropy · <code>ads_cft_entanglement_route_is_semantically_realized</code></summary><div>Consumes minimality and gravitational area entropy; adds subregion translation, interpretive bridge, and independent selected-area/normalization output data.</div></details>
+        <details><summary>Reflection interpretation · <code>reflection_interpretation_route_is_semantically_realized</code></summary><div>Independently consumes reflection-symmetric preparation and an explicit entanglement bridge.</div></details>
+        <details><summary>Qualified scope · <code>scope_route_is_semantically_realized</code></summary><div>Consumes the full holographic chain and conjoins its result with all five open scope statements.</div></details>
+
+        <h3>Epistemic-status audits</h3>
+        <table><thead><tr><th>Claim</th><th>Status retained</th><th>Lean audit</th></tr></thead><tbody>
+          <tr><td>Noninteger continuation assumptions</td><td>Controlled approximation</td><td><code>continuation_retains_controlled_assumption_status</code></td></tr>
+          <tr><td>Boundary/gravity entropy identification</td><td>Interpretive inference</td><td><code>ads_cft_bridge_retains_interpretive_status</code></td></tr>
+          <tr><td>Final qualified derivation</td><td>Open-obligation dependence</td><td><code>scope_retains_open_obligation_status</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify graph structure. Exact-predecessor, independent-source, and exact-result-input audits pin down the premise-aware graph. <code>every_source_claim_has_semantics</code> covers all twenty-six claims, and <code>route_semantic_realization_is_exhaustive</code> covers all nine routes. The AdS/CFT route additionally establishes a theory-model-grounded shared result and transfers every shared claim.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>A. Lewkowycz and J. Maldacena, <em>Generalized Gravitational Entropy</em>, arXiv:1304.4926v1 (2013).</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (32)</h3>
+            <p class="identifier-run"><code>holographic_entropy_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>integer_replicas_and_continuation_compute_density_matrix_entropy</code><span aria-hidden="true"> · </span><code>density_entropy_and_scalar_local_setup_yield_scalar_example_setup</code><span aria-hidden="true"> · </span><code>scalar_example_matches_replica_entropy_change_to_area_change</code><span aria-hidden="true"> · </span><code>integer_replicas_and_fixed_surface_local_setup_yield_geometry_setup</code><span aria-hidden="true"> · </span><code>replica_periodicity_and_einstein_equations_select_minimal_surface</code><span aria-hidden="true"> · </span><code>integer_replica_geometry_continuation_einstein_and_calculation_select_minimal_surface</code><span aria-hidden="true"> · </span><code>cone_method_computes_generalized_gravitational_entropy</code><span aria-hidden="true"> · </span><code>subregion_inputs_realize_selected_holographic_region_setup</code><span aria-hidden="true"> · </span><code>replica_derivation_realizes_shared_surface_selection</code><span aria-hidden="true"> · </span><code>cone_and_ads_cft_realize_shared_area_entropy_bridge</code><span aria-hidden="true"> · </span><code>replica_outputs_make_shared_holographic_entropy_calculation_applicable</code><span aria-hidden="true"> · </span><code>replica_source_inputs_make_shared_holographic_entropy_calculation_applicable</code><span aria-hidden="true"> · </span><code>replica_calculations_realize_structural_holographic_entropy_explanation</code><span aria-hidden="true"> · </span><code>lm_source_derivation_makes_shared_holographic_entropy_calculation_applicable</code><span aria-hidden="true"> · </span><code>replica_calculations_realize_source_structural_holographic_entropy_explanation</code><span aria-hidden="true"> · </span><code>replica_route_realizes_shared_holographic_region_entropy</code><span aria-hidden="true"> · </span><code>replica_route_exhibits_nonvacuous_shared_holographic_region_entropy</code><span aria-hidden="true"> · </span><code>replica_route_realizes_selected_mapped_entropy_prediction_agreement</code><span aria-hidden="true"> · </span><code>replica_entropy_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>replica_route_establishes_theory_model_grounded_holographic_entropy</code><span aria-hidden="true"> · </span><code>grounded_replica_entropy_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>reflection_symmetric_euclidean_preparation_has_entanglement_interpretation</code><span aria-hidden="true"> · </span><code>paper_scope_retains_continuation_and_extension_obligations</code><span aria-hidden="true"> · </span><code>integer_replica_traces_do_not_supply_analytic_continuation</code><span aria-hidden="true"> · </span><code>replica_fixed_surface_does_not_supply_einstein_equations</code><span aria-hidden="true"> · </span><code>replica_fixed_surface_without_einstein_control_is_not_minimal</code><span aria-hidden="true"> · </span><code>vanishing_curvature_traces_do_not_make_the_surface_totally_geodesic</code><span aria-hidden="true"> · </span><code>scalar_example_agreement_does_not_justify_general_continuation</code><span aria-hidden="true"> · </span><code>classical_area_entropy_does_not_supply_boundary_entanglement_bridge</code><span aria-hidden="true"> · </span><code>classical_area_entropy_does_not_establish_higher_derivative_rule</code><span aria-hidden="true"> · </span><code>classical_area_entropy_does_not_establish_lorentzian_extension</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (11)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>euclidean_density_matrix_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>replica_construction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>scalar_example_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>integer_replica_geometry_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>minimal_surface_condition_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>cone_area_entropy_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>ads_cft_entanglement_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>reflection_interpretation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (11)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>early_source_contracts_and_local_data_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>late_source_contracts_and_local_data_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>early_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>late_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>continuation_retains_controlled_assumption_status</code><span aria-hidden="true"> · </span><code>ads_cft_bridge_retains_interpretive_status</code><span aria-hidden="true"> · </span><code>scope_retains_open_obligation_status</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (26)</h3>
+            <p class="identifier-run"><code>euclideanDensityMatrixSetup</code><span aria-hidden="true"> · </span><code>integerReplicaConstruction</code><span aria-hidden="true"> · </span><code>replicaEntropyContinuation</code><span aria-hidden="true"> · </span><code>replicaEntropyCalculation</code><span aria-hidden="true"> · </span><code>densityMatrixEntropyResult</code><span aria-hidden="true"> · </span><code>scalarExampleLocalSetup</code><span aria-hidden="true"> · </span><code>scalarExampleSetup</code><span aria-hidden="true"> · </span><code>scalarExampleCalculation</code><span aria-hidden="true"> · </span><code>scalarEntropyAreaAgreement</code><span aria-hidden="true"> · </span><code>replicaSymmetricFixedSurfaceLocalSetup</code><span aria-hidden="true"> · </span><code>replicaSymmetricFixedSurfaceSetup</code><span aria-hidden="true"> · </span><code>analyticContinuationAssumptions</code><span aria-hidden="true"> · </span><code>nearDefectEinsteinEquations</code><span aria-hidden="true"> · </span><code>nearDefectEinsteinCalculation</code><span aria-hidden="true"> · </span><code>minimalSurfaceCondition</code><span aria-hidden="true"> · </span><code>coneAreaCalculation</code><span aria-hidden="true"> · </span><code>generalizedGravityAreaEntropy</code><span aria-hidden="true"> · </span><code>adsCftSubregionSetup</code><span aria-hidden="true"> · </span><code>adsCftEntropyBridge</code><span aria-hidden="true"> · </span><code>adsCftOutputLocalData</code><span aria-hidden="true"> · </span><code>sharedHolographicRegionEntropy</code><span aria-hidden="true"> · </span><code>reflectionEntanglementSetup</code><span aria-hidden="true"> · </span><code>reflectionEntanglementBridge</code><span aria-hidden="true"> · </span><code>reflectionEntanglementInterpretation</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>qualifiedDerivationScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (26)</h3>
+            <p class="identifier-run"><code>densitySetup</code><span aria-hidden="true"> · </span><code>integerReplicas</code><span aria-hidden="true"> · </span><code>replicaContinuation</code><span aria-hidden="true"> · </span><code>replicaEntropyCalculation</code><span aria-hidden="true"> · </span><code>densityEntropy</code><span aria-hidden="true"> · </span><code>scalarLocalSetup</code><span aria-hidden="true"> · </span><code>scalarSetup</code><span aria-hidden="true"> · </span><code>scalarCalculation</code><span aria-hidden="true"> · </span><code>scalarAgreement</code><span aria-hidden="true"> · </span><code>fixedSurfaceLocalSetup</code><span aria-hidden="true"> · </span><code>fixedSurface</code><span aria-hidden="true"> · </span><code>continuationAssumptions</code><span aria-hidden="true"> · </span><code>einsteinEquations</code><span aria-hidden="true"> · </span><code>einsteinCalculation</code><span aria-hidden="true"> · </span><code>minimalSurface</code><span aria-hidden="true"> · </span><code>coneCalculation</code><span aria-hidden="true"> · </span><code>gravityAreaEntropy</code><span aria-hidden="true"> · </span><code>adsCftSetup</code><span aria-hidden="true"> · </span><code>adsCftBridge</code><span aria-hidden="true"> · </span><code>adsCftOutputLocalData</code><span aria-hidden="true"> · </span><code>holographicEntropy</code><span aria-hidden="true"> · </span><code>reflectionSetup</code><span aria-hidden="true"> · </span><code>reflectionBridge</code><span aria-hidden="true"> · </span><code>reflectionInterpretation</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>scopeConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (26)</h3>
+            <p class="identifier-run"><code>prepareEuclideanDensityMatrix</code><span aria-hidden="true"> · </span><code>constructIntegerReplicas</code><span aria-hidden="true"> · </span><code>stateReplicaEntropyContinuation</code><span aria-hidden="true"> · </span><code>supplyReplicaEntropyCalculation</code><span aria-hidden="true"> · </span><code>deriveDensityMatrixEntropy</code><span aria-hidden="true"> · </span><code>stateScalarLocalSetup</code><span aria-hidden="true"> · </span><code>deriveScalarSetup</code><span aria-hidden="true"> · </span><code>supplyScalarCalculation</code><span aria-hidden="true"> · </span><code>deriveScalarAgreement</code><span aria-hidden="true"> · </span><code>stateReplicaFixedSurfaceLocalSetup</code><span aria-hidden="true"> · </span><code>deriveReplicaFixedSurface</code><span aria-hidden="true"> · </span><code>stateContinuationAssumptions</code><span aria-hidden="true"> · </span><code>stateNearDefectEinsteinEquations</code><span aria-hidden="true"> · </span><code>supplyEinsteinCalculation</code><span aria-hidden="true"> · </span><code>deriveMinimalSurface</code><span aria-hidden="true"> · </span><code>supplyConeCalculation</code><span aria-hidden="true"> · </span><code>deriveGravityAreaEntropy</code><span aria-hidden="true"> · </span><code>translateBoundarySubregion</code><span aria-hidden="true"> · </span><code>stateAdsCftEntropyBridge</code><span aria-hidden="true"> · </span><code>stateAdsCftOutputLocalData</code><span aria-hidden="true"> · </span><code>deriveHolographicEntropy</code><span aria-hidden="true"> · </span><code>stateReflectionSetup</code><span aria-hidden="true"> · </span><code>stateReflectionBridge</code><span aria-hidden="true"> · </span><code>deriveReflectionInterpretation</code><span aria-hidden="true"> · </span><code>stateScopeAssessment</code><span aria-hidden="true"> · </span><code>retainQualifiedScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (9)</h3>
+            <p class="identifier-run"><code>euclideanDensityMatrix</code><span aria-hidden="true"> · </span><code>replicaConstruction</code><span aria-hidden="true"> · </span><code>scalarExample</code><span aria-hidden="true"> · </span><code>integerReplicaGeometry</code><span aria-hidden="true"> · </span><code>minimalSurfaceCondition</code><span aria-hidden="true"> · </span><code>coneAreaEntropy</code><span aria-hidden="true"> · </span><code>adsCftEntanglement</code><span aria-hidden="true"> · </span><code>reflectionInterpretation</code><span aria-hidden="true"> · </span><code>scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (9)</h3>
+            <p class="identifier-run"><code>euclideanPreparation</code><span aria-hidden="true"> · </span><code>replicaTraceAndContinuation</code><span aria-hidden="true"> · </span><code>explicitPerturbativeCheck</code><span aria-hidden="true"> · </span><code>replicaSymmetryGeometry</code><span aria-hidden="true"> · </span><code>conditionalEinsteinDerivation</code><span aria-hidden="true"> · </span><code>localConeCalculation</code><span aria-hidden="true"> · </span><code>holographicSubregionTranslation</code><span aria-hidden="true"> · </span><code>reflectionSymmetricInterpretation</code><span aria-hidden="true"> · </span><code>explicitOpenObligations</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="euclideanDensityMatrix">
+        <h3 data-route-field="identifier"><code>euclideanDensityMatrix</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>euclideanPreparation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>prepareEuclideanDensityMatrix</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>densitySetup</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="replicaConstruction">
+        <h3 data-route-field="identifier"><code>replicaConstruction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>replicaTraceAndContinuation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>euclideanDensityMatrix</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>constructIntegerReplicas</code>, <code>stateReplicaEntropyContinuation</code>, <code>supplyReplicaEntropyCalculation</code>, <code>deriveDensityMatrixEntropy</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>integerReplicas</code>, <code>replicaContinuation</code>, <code>densityEntropy</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scalarExample">
+        <h3 data-route-field="identifier"><code>scalarExample</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>explicitPerturbativeCheck</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>replicaConstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScalarLocalSetup</code>, <code>deriveScalarSetup</code>, <code>supplyScalarCalculation</code>, <code>deriveScalarAgreement</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scalarAgreement</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="integerReplicaGeometry">
+        <h3 data-route-field="identifier"><code>integerReplicaGeometry</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>replicaSymmetryGeometry</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>replicaConstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateReplicaFixedSurfaceLocalSetup</code>, <code>deriveReplicaFixedSurface</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>fixedSurface</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="minimalSurfaceCondition">
+        <h3 data-route-field="identifier"><code>minimalSurfaceCondition</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conditionalEinsteinDerivation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>integerReplicaGeometry</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateContinuationAssumptions</code>, <code>stateNearDefectEinsteinEquations</code>, <code>supplyEinsteinCalculation</code>, <code>deriveMinimalSurface</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>continuationAssumptions</code>, <code>minimalSurface</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="coneAreaEntropy">
+        <h3 data-route-field="identifier"><code>coneAreaEntropy</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>localConeCalculation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>minimalSurfaceCondition</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyConeCalculation</code>, <code>deriveGravityAreaEntropy</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>gravityAreaEntropy</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="adsCftEntanglement">
+        <h3 data-route-field="identifier"><code>adsCftEntanglement</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>holographicSubregionTranslation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>coneAreaEntropy</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>translateBoundarySubregion</code>, <code>stateAdsCftEntropyBridge</code>, <code>stateAdsCftOutputLocalData</code>, <code>deriveHolographicEntropy</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>holographicEntropy</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="reflectionInterpretation">
+        <h3 data-route-field="identifier"><code>reflectionInterpretation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>reflectionSymmetricInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateReflectionSetup</code>, <code>stateReflectionBridge</code>, <code>deriveReflectionInterpretation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>reflectionInterpretation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scope">
+        <h3 data-route-field="identifier"><code>scope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>explicitOpenObligations</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>adsCftEntanglement</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScopeAssessment</code>, <code>retainQualifiedScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopeConclusion</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving nine routes, twenty-six claims, two independent roots, the scalar evidence branch, replica-symmetry and continuation assumptions, two-trace minimality, the cone area calculation, the interpretive AdS/CFT bridge, independent reflection interpretation, one grounded shared model, and five explicit open boundaries.<div class="footer-files"><a href="../../PhysicsLogic/Papers/LewkowyczMaldacena2013.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/LewkowyczMaldacena2013/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/LewkowyczMaldacena2013/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-density","label":"Preparation: density matrix","terms":["Euclidean density matrix","Euclidean preparation","normalized density matrix","Euclidean evolution"]},
+      {"target":"concept-replica","label":"Replica: integer trace powers","terms":["integer replica construction","integer replicas","trace powers","replica construction","smooth bulk geometries"]},
+      {"target":"concept-scalar","label":"Evidence: scalar check","terms":["scalar perturbative check","scalar example","BTZ","entropy–area agreement","perturbative evidence"]},
+      {"target":"concept-fixed","label":"Geometry: fixed surface","terms":["replica fixed surface","fixed surface","replica symmetry","codimension-two fixed locus","circle contracts"]},
+      {"target":"concept-continuation","label":"Assumption: continuation","terms":["controlled continuation","analytic continuation","noninteger continuation","periodic modes","mild singularities"]},
+      {"target":"concept-minimal","label":"Dynamics: minimal surface","terms":["minimal-surface condition","minimal surface","extrinsic-curvature traces","two traces vanish","minimality"]},
+      {"target":"concept-cone","label":"Gravity: area entropy","terms":["generalized area entropy","gravitational area entropy","cone variation","cone calculation","area boundary term"]},
+      {"target":"concept-ads","label":"Translation: AdS/CFT","terms":["AdS/CFT subregion bridge","AdS/CFT bridge","boundary-region entropy","subregion entropy","gravity translation"]},
+      {"target":"concept-reflection","label":"Interpretation: entanglement","terms":["reflection entanglement","reflection-symmetric preparation","bipartite entanglement","partial trace"]},
+      {"target":"concept-scope","label":"Scope: open extensions","terms":["qualified derivation scope","five unresolved","time-dependent","higher-derivative","traceless extrinsic curvature"]},
+      {"target":"concept-shared","label":"Shared semantics: region entropy","terms":["shared region-entropy model","shared holographic-region entropy model","holographic-region entropy model","theory-model-grounded"]},
+      {"target":"eq-integer-replicas","label":"Equation 1: replica traces","terms":["Z(n) = Tr","circle period multiplied"]},
+      {"target":"eq-replica-entropy","label":"Equation 2: von Neumann entropy","terms":["replica derivative","SvN"]},
+      {"target":"eq-scalar-check","label":"Equation 3: perturbative agreement","terms":["ΔSreplica = ΔSarea","quadratic order"]},
+      {"target":"eq-fixed-surface","label":"Equation 4: symmetry locus","terms":["Zn symmetry","fixed codimension-two surface"]},
+      {"target":"eq-continuation","label":"Equation 5: continuation controls","terms":["n → 1","controlled mild singularities"]},
+      {"target":"eq-minimality","label":"Equation 6: vanishing traces","terms":["K1 = 0","K2 = 0"]},
+      {"target":"eq-area-entropy","label":"Equation 7: gravitational area","terms":["Area(Σ) / (4G)","entropy-from-area"]},
+      {"target":"eq-holographic-entropy","label":"Equation 8: region entropy","terms":["Sboundary region","anchored,min"]},
+      {"target":"eq-reflection","label":"Equation 9: entanglement reading","terms":["pure state + partial trace","entanglement interpretation"]},
+      {"target":"eq-scope","label":"Equation 10: qualified result","terms":["physical meaning","justification beyond the example","surface rule"]},
+      {"target":"eq-shared-model","label":"Equation 11: shared model","terms":["surface-selection bridge","area–entropy bridge","selected area value"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

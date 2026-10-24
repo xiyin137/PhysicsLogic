@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Dieks's 1982 analysis of EPR communication devices.">
+  <title>Communication by EPR Devices — The Logical Anatomy of Dieks 1982</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 038</span></div>
+      <p class="kicker">Formal reconstruction · Quantum foundations</p>
+      <h1>Communication by EPR Devices</h1>
+      <p class="subtitle">The logical anatomy of repeated-experiment no-signalling, Herbert’s conditional multiplier proposal, the linear replication obstruction, and the actual single-run statistics</p>
+      <div class="byline"><span><strong>Original work encoded in Lean:</strong> D. Dieks</span><span><strong>Edition:</strong> human-readable logical reconstruction</span></div>
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Dieks1982</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">Commuting spacelike observables block a repeated-experiment readout, while linear quantum evolution excludes Herbert’s proposed arbitrary spin-state multiplier: a z superposition evolves to two all-equal x branches rather than an all-z clone burst, giving zero probability for the naive half-split pattern and identical remote distributions for the x and z choices</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">6 routes · 30 semantic claims · 30 sourced steps · 19 independent source contracts · 9 premise-aware joins · 9 formal countermodels · 1 imported commutativity result · 1 shared linear-replication obstruction · 1 final causal interpretation</span></div>
+      </div>
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization separates six routes in Dieks’s analysis. The
+          standard repeated-experiment route begins with a spacelike-separated
+          spin-zero pair and distinct remote x and z measurement choices. An
+          imported commuting-operator calculation makes all remote expectation
+          values independent of the distant choice; explicit readout and signalling
+          bridges then rule out communication by repeated trials. A dependent route
+          reconstructs Herbert’s proposed single-run multiplier. If the device could
+          copy an arbitrary spin state, an x choice would produce an all-plus or
+          all-minus N-particle burst, whereas a z choice would supposedly produce a
+          half-split x pattern. Those distinguishable patterns would conditionally
+          restore superluminal signalling. The proposal is then tested rather than
+          assumed. A separate linearity route grants exact copying of the two x-basis
+          eigenstates. For a nontrivial z superposition, linear evolution uniquely
+          fixes a coherent two-branch burst. The arbitrary-replicator definition
+          instead demands an all-z-copy burst, and a supplied comparison says the two
+          outputs differ. Thus basis copying survives while arbitrary-state copying
+          is excluded. The actual-statistics route uses orthogonality to assign zero
+          probability to the half-split sector and probability one half to each
+          all-equal sector. The x-choice and z-choice distributions are therefore
+          identical, so no single-run remote readout or signal exists. The causal
+          interpretation combines the repeated and single-run routes: spacelike
+          commutativity is not by itself a complete causal account; linear quantum
+          evolution is essential to the protection against Herbert’s device.
+        </p>
+      </div>
+      <p class="source-discipline"><strong>Source discipline.</strong> Every physical statement, dependency, schematic state equation, and epistemic qualifier in this edition is taken only from <code>Dieks1982.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Spin algebra, EPR preparation, operator commutativity, linear evolution, occupation-sector orthogonality, and probability calculations remain explicit Lean hypotheses.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#repeated">2 · Repeated experiments</a><a href="#proposal">3 · Conditional proposal</a><a href="#linearity">4 · Linearity obstruction</a><a href="#statistics">5 · Actual statistics</a><a href="#causal">6 · Causal role</a><a href="#shared-semantics">7 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The proposed signal is conditional; the actual linear dynamics removes its distinguishing pattern</h2></div>
+        <p class="lead dropcap">Two no-signalling arguments coexist. The repeated-trial route uses spacelike commutativity and expectation-value independence. The single-run route first grants Herbert’s naive prediction conditionally, then tests the multiplier against linearity and replaces its half-split output with the actual branch statistics. The causal assessment needs both routes.</p>
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node mode"><strong>Repeated-experiment route</strong><span>EPR pair · spacelike choices · imported commutativity · expectation independence · no repeated readout</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node extension"><strong>Conditional Herbert proposal</strong><span>x choice all-equal · assumed arbitrary z copying half-split · distinguishable patterns · conditional signal</span></div>
+          <div class="route-independent"><div class="route-node primary"><strong>Independent linearity obstruction</strong><span>x-basis copying · z superposition · unique linear branch output · required clone mismatch · arbitrary multiplier excluded</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary"><strong>Actual multiplier statistics</strong><span>zero half-split probability · half probability for each all-equal branch · same distribution · no single-run signal</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node extension"><strong>Causal interpretation and complete result</strong><span>commutativity protects repeated trials · linearity protects the one-run device analysis</span></div>
+          <figcaption id="route-caption">Figure 1. The six routes. The linearity obstruction is independent; the actual-statistics route consumes both it and the conditional proposal.</figcaption>
+        </figure>
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Qualification</th></tr></thead><tbody>
+          <tr><td>Spacelike setup to expectation independence</td><td><span class="status deferred">imported commutativity result</span></td><td>The source audit retains this external input.</td></tr>
+          <tr><td>Naive multiplier to distinguishable patterns</td><td><span class="status paper-derivation">conditional prediction</span></td><td>It assumes arbitrary-state replication, later excluded.</td></tr>
+          <tr><td>x-basis copying to z output</td><td><span class="status paper-derivation">linear evolution calculation</span></td><td>Output uniqueness and a supplied mismatch are explicit.</td></tr>
+          <tr><td>Linear burst to observed pattern probabilities</td><td><span class="status paper-derivation">orthogonality calculation</span></td><td>The naive half-split sector has probability zero.</td></tr>
+          <tr><td>Two no-signal routes to causal role</td><td><span class="status interpretation">interpretive inference</span></td><td>Linearity is identified as essential beyond commutativity.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="repeated">
+        <div class="section-head"><span class="section-number">02</span><h2>Commuting spacelike observables block a repeated-experiment readout</h2></div>
+        <p class="lead">The setup selects a prepared total-spin-zero pair, its two spacelike-separated particles, and distinct x and z choices available to the first observer. The imported operator calculation says the spacelike measurement operators commute and that all expectation values observed at the second particle are independent of that choice.</p>
+        <div class="equation" id="eq-repeated">[M<sub>x</sub>, M<sub>z</sub>] = 0<br>⇒ ⟨O<sub>remote</sub>⟩<sub>x choice</sub> = ⟨O<sub>remote</sub>⟩<sub>z choice</sub><br>⇒ no repeated-trial choice readout ⇒ no signal.<span class="condition">imported commuting-observable calculation plus explicit readout bridges</span><span class="eqno">(1)</span></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Repeated-experiment no-signal theorem</span><span class="status deferred">imported commutativity retained</span></div><p>Commutativity and expectation independence exclude repeated readout; since signalling requires readout, repeated-experiment communication is excluded.</p><span class="source-anchor"><code>commuting_spacelike_observables_block_repeated_experiment_signal</code> · Physics Letters A p. 271</span></div>
+      </section>
+
+      <section id="proposal">
+        <div class="section-head"><span class="section-number">03</span><h2>Herbert’s device would signal only if it could copy an arbitrary input state</h2></div>
+        <p class="lead">The multiplier is placed after preparation of the spin-zero pair and before the remote Stern–Gerlach measurement. It is assumed to copy the two x eigenstates into N-particle bursts. For an x choice, the proposal predicts an all-plus or all-minus pattern. Its crucial additional assumption is arbitrary-state replication: an input z state would be copied N times and would naively produce an approximately half-split x pattern.</p>
+        <div class="equation" id="eq-conditional-proposal">x choice ⇒ all-plus or all-minus burst;<br>z choice + assumed arbitrary cloning ⇒ half-split x pattern;<br>operationally distinguishable patterns ⇒ remote-choice readout ⇒ superluminal signal.<span class="condition">a conditional prediction, not an established physical device</span><span class="eqno">(2)</span></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Conditional Herbert-prediction theorem</span><span class="status paper-derivation">assumption preserved</span></div><p>The multiplier setup and its naive x, z, distinguishability, and signalling calculations form the complete conditional proposal.</p><span class="source-anchor"><code>naive_multiplier_assumptions_retain_conditional_signalling_prediction</code> · Physics Letters A pp. 271–272</span></div>
+      </section>
+
+      <section id="linearity">
+        <div class="section-head"><span class="section-number">04</span><h2>Linearity preserves selected basis copying but forbids universal multiplication</h2></div>
+        <p class="lead">The independent route grants exact copying of |x+⟩ and |x−⟩ by a ready device. The selected z state is a nontrivial superposition of those distinct basis states. Linearity therefore fixes its output as a superposition of the two corresponding all-equal bursts.</p>
+        <div class="equation" id="eq-linearity">|z⟩ = a|x+⟩ + b|x−⟩, &nbsp; a,b nontrivial,<br>U(|z⟩|ready⟩) = a|N x+⟩ + b|N x−⟩ ≡ |φ⟩,<br>whereas arbitrary cloning requires |z⟩<sup>⊗N</sup>; &nbsp; |φ⟩ ≠ |z⟩<sup>⊗N</sup>.<span class="condition">schematic rendering of the encoded superposition, linear output, required clone, and mismatch</span><span class="eqno">(3)</span></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Linear replication-obstruction theorem</span><span class="status paper-derivation">Lean checked through shared semantics</span></div><p>Selected basis copying, unique unitary output, linear superposition evolution, required arbitrary clone output, and their mismatch exclude an arbitrary spin-state multiplier.</p><span class="source-anchor"><code>arbitrary_spin_state_multiplier_is_excluded</code> · Physics Letters A p. 272</span></div>
+        <p>The countermodel <code>x_basis_copying_is_retained_while_arbitrary_copying_is_excluded</code> makes the scope exact: failure of universal copying does not deny copying of the two selected basis states.</p>
+      </section>
+
+      <section id="statistics">
+        <div class="section-head"><span class="section-number">05</span><h2>The actual linear burst has no half-split sector and carries no remote-choice information</h2></div>
+        <p class="lead">Occupation-sector orthogonality determines the statistics of the branch-superposition burst. The half-split pattern has probability zero, while the all-plus and all-minus patterns each have probability one half.</p>
+        <div class="equation" id="eq-statistics">P(half split | linear z burst) = 0,<br>P(all plus | linear z burst) = P(all minus | linear z burst) = 1/2.<span class="condition">actual branch-occupation statistics</span><span class="eqno">(4)</span></div>
+        <p>The same all-equal distribution occurs for the x-choice case. Hence the remote statistics do not encode which measurement was chosen.</p>
+        <div class="equation" id="eq-no-signal">P<sub>remote</sub>(pattern | x choice) = P<sub>remote</sub>(pattern | z choice)<br>⇒ no single-run choice readout ⇒ no superluminal signal.<span class="condition">the naive half-split distinction disappears</span><span class="eqno">(5)</span></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Single-run no-signal theorem</span><span class="status paper-derivation">actual statistics</span></div><p>The linearity and occupation calculations establish the branch output, its three pattern probabilities, identical choice distributions, absence of readout, and absence of signalling.</p><span class="source-anchor"><code>linear_multiplier_statistics_block_single_run_signal</code> · Physics Letters A p. 272</span></div>
+        <p><code>naive_half_split_is_excluded_by_the_actual_linear_statistics</code> extracts the decisive zero-probability statement directly.</p>
+      </section>
+
+      <section id="causal">
+        <div class="section-head"><span class="section-number">06</span><h2>Commutativity and linearity protect different experimental routes</h2></div>
+        <p class="lead">The final assessment consumes both established no-signal results. The imported commutativity theorem explains why repeated remote expectation values do not change. It is not, by itself, a complete analysis of a proposed nonlinear one-run multiplier. Linear quantum evolution supplies the missing causal protection by making the proposal internally inconsistent and fixing its actual statistics.</p>
+        <div class="theorem-box"><div class="theorem-title"><span>Causal-role theorem</span><span class="status interpretation">paper interpretation</span></div><p>Repeated- and single-run no-signalling establish that commutativity alone is incomplete as a causal account and that linear evolution is essential. The two routes separately realize the same selected operational endpoint through <code>repeated_experiment_route_realizes_shared_signal_exclusion</code> and <code>single_run_linearity_route_realizes_shared_signal_exclusion</code>.</p><span class="source-anchor"><code>repeated_and_single_run_routes_establish_linearitys_causal_role</code> · Physics Letters A p. 272</span></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Complete-paper theorem</span><span class="status deduction">qualified synthesis</span></div><p>The repeated result, conditional proposal, shared replication obstruction, actual-statistics result, and causal interpretation form the complete scoped conclusion.</p><span class="source-anchor"><code>complete_logic_from_distinct_commutativity_linearity_and_statistics_routes</code></span></div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">07</span><h2>The multiplier calculation realizes a shared linear state-replication obstruction</h2></div>
+        <p class="lead">The shared model retains the selected description, second particle, two x-basis states, z superposition, multiplier, ready machine state, linear output, clone-output assignment, and regime. <code>x_basis_multiplier_setup_uses_pairwise_distinct_states</code> records three different selected state objects. Its output-led result retains selected-basis replication, output uniqueness, the actual linear burst, its mismatch with the demanded arbitrary clone, and the obstruction. <code>multiplier_argument_exhibits_nonvacuous_shared_replication_obstruction</code> exposes that direct endpoint, while the implication-valued route is reconstructed from those facts.</p>
+        <p><code>multiplier_source_inputs_realize_structural_replication_obstruction</code> instead starts from the five raw multiplier inputs on p. 272, records the typed source derivation, and invokes the substantive linear-output contradiction directly. <code>multiplier_argument_realizes_structural_replication_obstruction</code> remains the output-led compatibility path. Neither theorem promotes Dieks's EPR signalling interpretation into the shared replication phenomenon.</p>
+        <table><caption class="table-caption">Shared replication route</caption><thead><tr><th>Stage</th><th>Dieks realization</th></tr></thead><tbody>
+          <tr><td>Selected states</td><td>Distinct x+ and x− basis states and a nontrivial z superposition</td></tr>
+          <tr><td>Allowed replication</td><td>Exact copies of each selected x eigenstate</td></tr>
+          <tr><td>Linear output</td><td>The unique two-branch burst fixed by superposition</td></tr>
+          <tr><td>Mismatch</td><td>Linear burst differs from the required all-z clone burst</td></tr>
+          <tr><td>Obstruction</td><td>No arbitrary-state replicator at the selected model</td></tr>
+        </tbody></table>
+        <div class="theorem-box"><div class="theorem-title"><span>Grounded replication-obstruction theorem</span><span class="status deduction">semantic transport</span></div><p>The paper calculations directly establish the shared obstruction. Independently, the selected two-state multiplier setup and output uniqueness ground the model in linear quantum mechanics and the selected EPR experiment without assuming the calculated burst, mismatch, route, or obstruction; every shared claim then transfers.</p><span class="source-anchor"><code>replication_model_inputs_establish_theory_model_grounding</code> · <code>paper_calculations_establish_grounded_replication_obstruction</code> · <code>grounded_replication_obstruction_transfers_every_shared_claim</code></span></div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-repeated" data-concept-definition><h3>Repeated-experiment no-signal</h3><p>The commutativity-based exclusion of a remote choice readout across repeated trials.</p><span class="source-anchor"><code>EstablishedRepeatedExperimentNoSignal</code></span></article>
+          <article class="concept-entry" id="concept-herbert" data-concept-definition><h3>Herbert multiplier</h3><p>The proposed one-run device assumed to amplify a single spin state into an N-particle burst.</p><span class="source-anchor"><code>HerbertMultiplierSetup</code></span></article>
+          <article class="concept-entry" id="concept-conditional" data-concept-definition><h3>Conditional signalling prediction</h3><p>The signal that would follow if the multiplier were an arbitrary-state replicator.</p><span class="source-anchor"><code>EstablishedConditionalHerbertPrediction</code></span></article>
+          <article class="concept-entry" id="concept-basis" data-concept-definition><h3>Selected-basis copying</h3><p>Replication of the two x eigenstates, retained even though universal replication fails.</p><span class="source-anchor"><code>XBasisMultiplierSetup</code></span></article>
+          <article class="concept-entry" id="concept-linearity" data-concept-definition><h3>Linear branch output</h3><p>The coherent two-branch burst uniquely fixed for the z superposition.</p><span class="source-anchor"><code>ZStateLinearityCalculation</code></span></article>
+          <article class="concept-entry" id="concept-obstruction" data-concept-definition><h3>Arbitrary replication obstruction</h3><p>The mismatch between the linear output and required clone output that excludes universal multiplication.</p><span class="source-anchor"><code>arbitrary_spin_state_multiplier_is_excluded</code></span></article>
+          <article class="concept-entry" id="concept-statistics" data-concept-definition><h3>Actual branch statistics</h3><p>Zero half-split probability and equal half probabilities for the two all-equal patterns.</p><span class="source-anchor"><code>LinearBurstStatisticsCalculation</code></span></article>
+          <article class="concept-entry" id="concept-distribution" data-concept-definition><h3>Same remote distribution</h3><p>Equality of the remote pattern distribution for the two distant measurement choices.</p><span class="source-anchor"><code>LinearStatisticsGiveSameChoiceDistribution</code></span></article>
+          <article class="concept-entry" id="concept-causal" data-concept-definition><h3>Causal role of linearity</h3><p>The interpretation that linear evolution supplies protection not exhausted by the commutativity argument.</p><span class="source-anchor"><code>EstablishedCausalRoleAssessment</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared replication model</h3><p>The reusable selected-basis/superposition/output-mismatch framework instantiated by the multiplier.</p><span class="source-anchor"><code>toLinearStateReplicationContext</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Route inventory and formal provenance</h2></div>
+        <p>The source map declares six routes, twenty-eight semantic claims, and twenty-eight sourced steps. Coverage certifies every route through paper-local propositions and rebuilds each dependent conclusion from its exact declared <code>ClaimsHold</code> map.</p>
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Repeated commutativity</td><td>—</td><td>Repeated-experiment no-signal</td><td><span class="status deferred">imported result + obstruction</span></td></tr>
+          <tr><td>Conditional proposal</td><td>Repeated route</td><td>Naive distinguishability and conditional signal</td><td><span class="status paper-derivation">conditional calculation</span></td></tr>
+          <tr><td>Linearity obstruction</td><td>—</td><td>Arbitrary multiplier excluded; shared obstruction</td><td><span class="status paper-derivation">linear mismatch</span></td></tr>
+          <tr><td>Actual statistics</td><td>Proposal; linearity</td><td>Same distribution and single-run no-signal</td><td><span class="status paper-derivation">occupation statistics</span></td></tr>
+          <tr><td>Causal interpretation</td><td>Repeated; statistics</td><td>Linearity’s causal role</td><td><span class="status interpretation">interpretive inference</span></td></tr>
+          <tr><td>Complete paper</td><td>All five routes</td><td>Complete scoped result</td><td><span class="status interpretation">qualified synthesis</span></td></tr>
+        </tbody></table>
+        <details><summary>Repeated route · <code>repeated_experiment_route_is_semantically_realized</code></summary><div>Combines the EPR setup, imported commutativity calculation, independent readout obstruction, and signalling-to-readout bridge into the repeated no-signal result.</div></details>
+        <details><summary>Proposal route · <code>conditional_herbert_proposal_route_is_semantically_realized</code></summary><div>Rebuilds the multiplier setup from the checked repeated setup plus local multiplier data, then assembles the four independent conditional contracts.</div></details>
+        <details><summary>Linearity route · <code>linearity_replication_obstruction_route_is_semantically_realized</code></summary><div>Combines selected-basis copying, unitary uniqueness, linear output, required clone, and mismatch into both the exclusion and shared obstruction.</div></details>
+        <details><summary>Statistics route · <code>actual_multiplier_statistics_route_is_semantically_realized</code></summary><div>Applies the independent statistics and distribution rule to checked multiplier/linearity inputs, then uses explicit readout bridges for the single-run no-signal result.</div></details>
+        <details><summary>Causal route · <code>causal_interpretation_route_is_semantically_realized</code></summary><div>Applies an explicit causal-role assessment rule to the two checked no-signal conclusions.</div></details>
+        <details><summary>Complete route · <code>complete_paper_route_is_semantically_realized</code></summary><div>Reopens all five predecessor claims through the declared premise map and certifies the complete five-part conclusion.</div></details>
+        <h3>Formal countermodels and audits</h3>
+        <table><thead><tr><th>Retained fact</th><th>Excluded conclusion</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Actual linear statistics</td><td>Naive half-split outcome has nonzero probability</td><td><code>naive_half_split_is_excluded_by_the_actual_linear_statistics</code></td></tr>
+          <tr><td>x-basis copying</td><td>Arbitrary-state copying</td><td><code>x_basis_copying_is_retained_while_arbitrary_copying_is_excluded</code></td></tr>
+        </tbody></table>
+        <div class="logic-note"><h3>Inherited status</h3><p><code>route_semantic_realization_is_exhaustive</code> covers every route. Six source-map audits pin the exact route graph, independent source contracts, and early/late semantic-input lists. <code>repeated_result_retains_imported_commutativity_input</code> preserves the imported result, while <code>causal_assessment_retains_interpretive_status</code> prevents the final causal reading from being mistaken for another calculation.</p></div>
+        <h3>Lean-encoded bibliographic record</h3><p>D. Dieks, <em>Communication by EPR Devices</em>, Physics Letters A 92 (1982), 271–272. All locators above are stored in <code>SourceMap.lean</code>.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (38)</h3>
+            <p class="identifier-run"><code>linear_branches_orthogonality_and_born_rule_determine_outcomes</code><span aria-hidden="true"> · </span><code>coherent_orthogonal_branches_do_not_determine_probabilities_without_born_rule</code><span aria-hidden="true"> · </span><code>named_linear_burst_does_not_supply_printed_amplitudes</code><span aria-hidden="true"> · </span><code>outcome_probabilities_do_not_reconstruct_coherent_multiplier_branch</code><span aria-hidden="true"> · </span><code>physical_coherent_multiplier_has_nonzero_joint_branch_interference</code><span aria-hidden="true"> · </span><code>occupation_orthogonality_does_not_require_distinguishable_machine_records</code><span aria-hidden="true"> · </span><code>opposite_signed_bursts_share_probabilities_but_not_joint_phase</code><span aria-hidden="true"> · </span><code>normalized_statistics_do_not_supply_distinct_occupation_sectors</code><span aria-hidden="true"> · </span><code>identical_occupation_statistics_do_not_determine_joint_coherence</code><span aria-hidden="true"> · </span><code>linear_replication_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>x_basis_multiplier_setup_uses_pairwise_distinct_states</code><span aria-hidden="true"> · </span><code>paper_linear_output_realizes_shared_linearity_calculation</code><span aria-hidden="true"> · </span><code>paper_output_comparison_realizes_shared_mismatch_calculation</code><span aria-hidden="true"> · </span><code>paper_inputs_make_shared_replication_route_applicable</code><span aria-hidden="true"> · </span><code>multiplier_source_inputs_realize_structural_replication_obstruction</code><span aria-hidden="true"> · </span><code>arbitrary_spin_state_multiplier_is_excluded</code><span aria-hidden="true"> · </span><code>multiplier_inputs_exclude_arbitrary_state_replication</code><span aria-hidden="true"> · </span><code>multiplier_argument_exhibits_nonvacuous_shared_replication_obstruction</code><span aria-hidden="true"> · </span><code>multiplier_argument_realizes_structural_replication_obstruction</code><span aria-hidden="true"> · </span><code>established_multiplier_obstruction_realizes_every_shared_claim</code><span aria-hidden="true"> · </span><code>replication_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>paper_calculations_establish_grounded_replication_obstruction</code><span aria-hidden="true"> · </span><code>grounded_replication_obstruction_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>commuting_spacelike_observables_block_repeated_experiment_signal</code><span aria-hidden="true"> · </span><code>repeated_experiment_route_realizes_shared_signal_exclusion</code><span aria-hidden="true"> · </span><code>repeated_setup_and_multiplier_local_setup_yield_multiplier_setup</code><span aria-hidden="true"> · </span><code>naive_multiplier_assumptions_retain_conditional_signalling_prediction</code><span aria-hidden="true"> · </span><code>linear_statistics_derive_exact_born_outcome_probabilities</code><span aria-hidden="true"> · </span><code>linear_statistics_and_born_outcomes_retain_printed_multiplier_source_formula</code><span aria-hidden="true"> · </span><code>actual_linear_statistics_retain_printed_multiplier_source_formula</code><span aria-hidden="true"> · </span><code>statistics_and_distribution_rule_yield_same_distribution</code><span aria-hidden="true"> · </span><code>linear_statistics_and_same_distribution_yield_single_run_no_signal</code><span aria-hidden="true"> · </span><code>linear_multiplier_statistics_block_single_run_signal</code><span aria-hidden="true"> · </span><code>single_run_linearity_route_realizes_shared_signal_exclusion</code><span aria-hidden="true"> · </span><code>repeated_and_single_run_routes_establish_linearitys_causal_role</code><span aria-hidden="true"> · </span><code>complete_logic_from_distinct_commutativity_linearity_and_statistics_routes</code><span aria-hidden="true"> · </span><code>naive_half_split_is_excluded_by_the_actual_linear_statistics</code><span aria-hidden="true"> · </span><code>x_basis_copying_is_retained_while_arbitrary_copying_is_excluded</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (8)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>repeated_experiment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>conditional_herbert_proposal_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>linearity_replication_obstruction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>actual_multiplier_statistics_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>causal_interpretation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_paper_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (12)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>repeated_and_proposal_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>linearity_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>statistics_and_causal_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>early_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>late_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>actual_signal_exclusion_depends_on_printed_occupation_formula</code><span aria-hidden="true"> · </span><code>repeated_result_retains_imported_commutativity_input</code><span aria-hidden="true"> · </span><code>causal_assessment_retains_interpretive_status</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (30)</h3>
+            <p class="identifier-run"><code>repeatedExperimentSetup</code><span aria-hidden="true"> · </span><code>spacelikeCommutativityCalculation</code><span aria-hidden="true"> · </span><code>repeatedReadoutObstruction</code><span aria-hidden="true"> · </span><code>repeatedSignalReadoutBridge</code><span aria-hidden="true"> · </span><code>repeatedExperimentNoSignal</code><span aria-hidden="true"> · </span><code>herbertMultiplierLocalSetup</code><span aria-hidden="true"> · </span><code>herbertMultiplierSetup</code><span aria-hidden="true"> · </span><code>naiveXChoicePrediction</code><span aria-hidden="true"> · </span><code>naiveZChoicePrediction</code><span aria-hidden="true"> · </span><code>naivePatternDistinguishability</code><span aria-hidden="true"> · </span><code>conditionalHerbertSignalling</code><span aria-hidden="true"> · </span><code>conditionalHerbertPrediction</code><span aria-hidden="true"> · </span><code>xBasisMultiplierSetup</code><span aria-hidden="true"> · </span><code>unitaryOutputUniqueness</code><span aria-hidden="true"> · </span><code>zStateLinearityCalculation</code><span aria-hidden="true"> · </span><code>requiredZCloneCalculation</code><span aria-hidden="true"> · </span><code>burstMismatchCalculation</code><span aria-hidden="true"> · </span><code>arbitraryMultiplierExcluded</code><span aria-hidden="true"> · </span><code>sharedLinearReplicationObstruction</code><span aria-hidden="true"> · </span><code>linearBurstStatisticsCalculation</code><span aria-hidden="true"> · </span><code>bornMultiplierOutcomeProbabilities</code><span aria-hidden="true"> · </span><code>linearMultiplierOccupationSourceFormula</code><span aria-hidden="true"> · </span><code>sameDistributionCalculation</code><span aria-hidden="true"> · </span><code>sameChoiceDistribution</code><span aria-hidden="true"> · </span><code>singleRunReadoutObstruction</code><span aria-hidden="true"> · </span><code>singleRunSignalReadoutBridge</code><span aria-hidden="true"> · </span><code>linearMultiplierNoSignal</code><span aria-hidden="true"> · </span><code>causalAssessmentCalculation</code><span aria-hidden="true"> · </span><code>causalRoleAssessment</code><span aria-hidden="true"> · </span><code>completePaperResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (30)</h3>
+            <p class="identifier-run"><code>repeatedSetup</code><span aria-hidden="true"> · </span><code>commutativityCalculation</code><span aria-hidden="true"> · </span><code>repeatedNoReadoutBridge</code><span aria-hidden="true"> · </span><code>repeatedSignalReadoutBridge</code><span aria-hidden="true"> · </span><code>repeatedNoSignal</code><span aria-hidden="true"> · </span><code>multiplierLocalSetup</code><span aria-hidden="true"> · </span><code>multiplierSetup</code><span aria-hidden="true"> · </span><code>naiveXPrediction</code><span aria-hidden="true"> · </span><code>naiveZPrediction</code><span aria-hidden="true"> · </span><code>patternsDistinguishable</code><span aria-hidden="true"> · </span><code>conditionalSignal</code><span aria-hidden="true"> · </span><code>conditionalProposal</code><span aria-hidden="true"> · </span><code>xBasisSetup</code><span aria-hidden="true"> · </span><code>outputUniqueness</code><span aria-hidden="true"> · </span><code>zLinearityCalculation</code><span aria-hidden="true"> · </span><code>requiredZCalculation</code><span aria-hidden="true"> · </span><code>burstMismatch</code><span aria-hidden="true"> · </span><code>noArbitraryMultiplier</code><span aria-hidden="true"> · </span><code>sharedObstruction</code><span aria-hidden="true"> · </span><code>actualStatistics</code><span aria-hidden="true"> · </span><code>bornOutcomeProbabilities</code><span aria-hidden="true"> · </span><code>occupationSourceFormula</code><span aria-hidden="true"> · </span><code>sameDistributionCalculation</code><span aria-hidden="true"> · </span><code>sameDistribution</code><span aria-hidden="true"> · </span><code>singleRunNoReadoutBridge</code><span aria-hidden="true"> · </span><code>singleRunSignalReadoutBridge</code><span aria-hidden="true"> · </span><code>singleRunNoSignal</code><span aria-hidden="true"> · </span><code>causalAssessmentCalculation</code><span aria-hidden="true"> · </span><code>causalAssessment</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (30)</h3>
+            <p class="identifier-run"><code>stateRepeatedSetup</code><span aria-hidden="true"> · </span><code>supplyCommutativityCalculation</code><span aria-hidden="true"> · </span><code>supplyRepeatedNoReadoutBridge</code><span aria-hidden="true"> · </span><code>supplyRepeatedSignalReadoutBridge</code><span aria-hidden="true"> · </span><code>deriveRepeatedNoSignal</code><span aria-hidden="true"> · </span><code>stateMultiplierLocalSetup</code><span aria-hidden="true"> · </span><code>deriveMultiplierSetup</code><span aria-hidden="true"> · </span><code>supplyNaiveXPrediction</code><span aria-hidden="true"> · </span><code>supplyNaiveZPrediction</code><span aria-hidden="true"> · </span><code>supplyPatternDistinguishability</code><span aria-hidden="true"> · </span><code>supplyConditionalSignal</code><span aria-hidden="true"> · </span><code>assembleConditionalProposal</code><span aria-hidden="true"> · </span><code>stateXBasisSetup</code><span aria-hidden="true"> · </span><code>supplyOutputUniqueness</code><span aria-hidden="true"> · </span><code>supplyZLinearityCalculation</code><span aria-hidden="true"> · </span><code>supplyRequiredZCalculation</code><span aria-hidden="true"> · </span><code>supplyBurstMismatch</code><span aria-hidden="true"> · </span><code>deriveNoArbitraryMultiplier</code><span aria-hidden="true"> · </span><code>realizeSharedObstruction</code><span aria-hidden="true"> · </span><code>supplyActualStatistics</code><span aria-hidden="true"> · </span><code>deriveBornOutcomeProbabilities</code><span aria-hidden="true"> · </span><code>deriveOccupationSourceFormula</code><span aria-hidden="true"> · </span><code>supplySameDistributionCalculation</code><span aria-hidden="true"> · </span><code>deriveSameDistribution</code><span aria-hidden="true"> · </span><code>supplySingleRunNoReadoutBridge</code><span aria-hidden="true"> · </span><code>supplySingleRunSignalReadoutBridge</code><span aria-hidden="true"> · </span><code>deriveSingleRunNoSignal</code><span aria-hidden="true"> · </span><code>supplyCausalAssessmentCalculation</code><span aria-hidden="true"> · </span><code>interpretCausalRole</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (6)</h3>
+            <p class="identifier-run"><code>repeatedExperimentCommutativity</code><span aria-hidden="true"> · </span><code>conditionalHerbertProposal</code><span aria-hidden="true"> · </span><code>linearityReplicationObstruction</code><span aria-hidden="true"> · </span><code>actualMultiplierStatistics</code><span aria-hidden="true"> · </span><code>causalInterpretation</code><span aria-hidden="true"> · </span><code>completePaper</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (6)</h3>
+            <p class="identifier-run"><code>commutingSpacelikeMeasurements</code><span aria-hidden="true"> · </span><code>naiveSingleRunDistinguishability</code><span aria-hidden="true"> · </span><code>linearSuperpositionMismatch</code><span aria-hidden="true"> · </span><code>branchOccupationStatistics</code><span aria-hidden="true"> · </span><code>linearityAndCausality</code><span aria-hidden="true"> · </span><code>completeScopedArgument</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="repeatedExperimentCommutativity">
+        <h3 data-route-field="identifier"><code>repeatedExperimentCommutativity</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>commutingSpacelikeMeasurements</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRepeatedSetup</code>, <code>supplyCommutativityCalculation</code>, <code>supplyRepeatedNoReadoutBridge</code>, <code>supplyRepeatedSignalReadoutBridge</code>, <code>deriveRepeatedNoSignal</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>repeatedSetup</code>, <code>repeatedNoSignal</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="conditionalHerbertProposal">
+        <h3 data-route-field="identifier"><code>conditionalHerbertProposal</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>naiveSingleRunDistinguishability</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>repeatedExperimentCommutativity</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMultiplierLocalSetup</code>, <code>deriveMultiplierSetup</code>, <code>supplyNaiveXPrediction</code>, <code>supplyNaiveZPrediction</code>, <code>supplyPatternDistinguishability</code>, <code>supplyConditionalSignal</code>, <code>assembleConditionalProposal</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>multiplierSetup</code>, <code>naiveXPrediction</code>, <code>conditionalProposal</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="linearityReplicationObstruction">
+        <h3 data-route-field="identifier"><code>linearityReplicationObstruction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>linearSuperpositionMismatch</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateXBasisSetup</code>, <code>supplyOutputUniqueness</code>, <code>supplyZLinearityCalculation</code>, <code>supplyRequiredZCalculation</code>, <code>supplyBurstMismatch</code>, <code>deriveNoArbitraryMultiplier</code>, <code>realizeSharedObstruction</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>zLinearityCalculation</code>, <code>noArbitraryMultiplier</code>, <code>sharedObstruction</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="actualMultiplierStatistics">
+        <h3 data-route-field="identifier"><code>actualMultiplierStatistics</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>branchOccupationStatistics</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>conditionalHerbertProposal</code>, <code>linearityReplicationObstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyActualStatistics</code>, <code>deriveBornOutcomeProbabilities</code>, <code>deriveOccupationSourceFormula</code>, <code>supplySameDistributionCalculation</code>, <code>deriveSameDistribution</code>, <code>supplySingleRunNoReadoutBridge</code>, <code>supplySingleRunSignalReadoutBridge</code>, <code>deriveSingleRunNoSignal</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>actualStatistics</code>, <code>bornOutcomeProbabilities</code>, <code>occupationSourceFormula</code>, <code>sameDistribution</code>, <code>singleRunNoSignal</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="causalInterpretation">
+        <h3 data-route-field="identifier"><code>causalInterpretation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>linearityAndCausality</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>repeatedExperimentCommutativity</code>, <code>actualMultiplierStatistics</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyCausalAssessmentCalculation</code>, <code>interpretCausalRole</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>causalAssessment</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completePaper">
+        <h3 data-route-field="identifier"><code>completePaper</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completeScopedArgument</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>repeatedExperimentCommutativity</code>, <code>conditionalHerbertProposal</code>, <code>linearityReplicationObstruction</code>, <code>actualMultiplierStatistics</code>, <code>causalInterpretation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into expository physics prose while preserving six routes, twenty-eight claims and sourced steps, nineteen independent source contracts, nine premise-aware joins, two countermodels, and the imported-versus-interpretive status boundary.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Dieks1982.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Dieks1982/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Dieks1982/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-repeated","label":"Result: repeated no-signal","terms":["repeated-experiment no-signal","repeated-trial route","repeated no-signal"]},
+      {"target":"concept-herbert","label":"Proposal: Herbert multiplier","terms":["Herbert multiplier","Herbert’s proposed single-run multiplier","one-run multiplier"]},
+      {"target":"concept-conditional","label":"Status: conditional signal","terms":["conditional signalling prediction","conditional signal","conditional proposal"]},
+      {"target":"concept-basis","label":"Scope: basis copying","terms":["selected-basis copying","x-basis copying","copy the two x eigenstates"]},
+      {"target":"concept-linearity","label":"Calculation: linear output","terms":["linear branch output","two-branch burst","branch-superposition burst"]},
+      {"target":"concept-obstruction","label":"Result: replication obstruction","terms":["arbitrary replication obstruction","arbitrary-state copying is excluded","arbitrary spin-state multiplier"]},
+      {"target":"concept-statistics","label":"Calculation: actual statistics","terms":["actual branch statistics","actual-statistics route","occupation-sector orthogonality"]},
+      {"target":"concept-distribution","label":"Result: same distribution","terms":["same remote distribution","identical remote distributions","same all-equal distribution"]},
+      {"target":"concept-causal","label":"Interpretation: causal role","terms":["causal role of linearity","causal interpretation","linear evolution is essential"]},
+      {"target":"concept-shared","label":"Framework: replication model","terms":["shared replication model","shared linear-replication obstruction","shared obstruction"]},
+      {"target":"eq-repeated","label":"Equation 1: repeated route","terms":["expectation-value independence","commuting spacelike observables"]},
+      {"target":"eq-conditional-proposal","label":"Equation 2: conditional proposal","terms":["half-split x pattern","all-plus or all-minus pattern"]},
+      {"target":"eq-linearity","label":"Equation 3: linear mismatch","terms":["nontrivial z superposition","all-z-copy burst"]},
+      {"target":"eq-statistics","label":"Equation 4: branch probabilities","terms":["probability one half","zero probability"]},
+      {"target":"eq-no-signal","label":"Equation 5: no signal","terms":["do not encode which measurement","no single-run remote readout"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

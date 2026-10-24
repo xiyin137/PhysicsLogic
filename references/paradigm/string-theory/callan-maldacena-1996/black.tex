@@ -1,0 +1,1082 @@
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input harvmac.tex
+\input epsf.tex
+
+\noblackbox
+\def\sq2{\sqrt{2}}
+\def\ra{\rightarrow}
+\def\quart{{1\over4}}
+\def\p{\partial}
+\def\ket#1{|#1\rangle}
+\def\bra#1{\langle#1|}
+\def\grad{\vec \nabla}
+\def\bp{\bar \p}
+\def\RN{Reissner-Nordstr\"om }
+\def\apm{\alpha'}
+\def\at{{\tilde \alpha}}
+\def\s42{ 2^{-{1\over 4} } }
+\def\shalf{{\scriptscriptstyle{1\over2}}}
+\def\sign{{\rm sign}}
+\def\csc{closed string channel}
+\def\osc{open string channel}
+\def\cL{{\cal L}}
+\def\goto#1{\mathrel {\mathop {\longrightarrow} \limits_{#1}}}
+\def\lr{\goto{r\to\infty}}
+\def\exp{{\rm exp}}
+\def\lb{\left\langle}
+\def\rb{\right\rangle}
+\def\ie{i\epsilon}
+\def\ra{\rightarrow}
+\def\propaga#1{\left({\theta_1(#1) \over \theta_4(#1)} \right) }
+\def\propp{\left({\theta'_1(0) \over \theta_4(0)}\right) }
+\def\g{\gamma}
+\def\gb{\bar{\gamma}}
+\def\a{\alpha}
+\def\zb{{\bar z}}
+\def\cg{\cos (2\pi V)}
+\def\sg{\sin (2\pi V)}
+\def\cg2{\cos (\pi V)}
+\def\sg2{\sin (\pi V)}
+\def\cb2{\cos (\delta/2)}
+\def\sb2{\sin (\delta/2)}
+\def\ca{\cos \alpha}
+\def\sa{\sin \alpha}
+\def\betum{\delta}
+\font\cmss=cmss10 \font\cmsss=cmss10 at 7pt
+\def\IZ{\relax\ifmmode\mathchoice
+   {\hbox{\cmss Z\kern-.4em Z}}{\hbox{\cmss Z\kern-.4em Z}}
+   {\lower.9pt\hbox{\cmsss Z\kern-.4em Z}}
+   {\lower1.2pt\hbox{\cmsss Z\kern-.4em Z}}\else{\cmss Z\kern-.4emZ}\fi}
+%--------+---------+---------+---------+---------+---------+---------+
+%References here
+
+\lref\hs{G. Horowitz and A. Strominger, Black p-Brane paper.}
+
+\lref\sv{A. Strominger and C. Vafa, hep-th/9601029.}
+
+\lref\cmp{C.C. Callan, J.M. Maldacena and A.W. Peet, hep-th/9510134,
+to appear in Nucl. Phys. B.}
+
+\lref\tseytlin{ A.A. Tseytlin, hep-th/9601177; M. Cvetic and A.A. Tseytlin,
+hep-th/9512031. }
+
+\lref\tseylinother{ M. Cvetic and A. Tseytlin, hep-th/9510097; 
+G. Horowitz and A. Tseytlin, Phys.Rev.{\bf D51} (1995) 2896, hep-th/9409021.}
+
+\lref\ckmy{C.G. Callan, I.K. Klebanov, J.M. Maldacena and A. Yegulalp,
+Nucl.Phys.{\bf B443} 444-464,1995, hep-th/9503014.}
+
+\lref\sentduality{ A. Sen, hep-th/9512203.}
+
+\lref\dh{A. Dabholkar and J. Harvey, Phys. Rev. Lett. {\bf 63} (1989) 478;
+A. Dabholkar, G. Gibbons, J. Harvey and F. Ruiz-Ruiz, Nucl. Phys. {\bf B340}
+(1990) 33; A. Dabholkar, 
+J. Gauntlett, J. Harvey and D. Waldram, hep-th/9511053.}
+
+\lref\callanfive{ C. Callan, J. Harvey and A. Strominger, 
+Nucl. Phys. {\bf B359 }
+(1991) 611. }
+
+\lref\larsen{ F. Larsen and F. Wilczek, hep-th/9511064.}
+
+\lref\myresperry{ F. Tangherlini, Nuovo Cimento {\bf 77} (1963),636;
+R. Myers and M. Perry, Ann. Phys. {\bf 172} (1986) 304.}
+
+\lref\polchinski{ J. Dai, R. Leigh and A. Strominger, Mod. Phys. Lett.
+{\bf A 4} (1989) 2073; P. Horava, Phys. Lett. {\bf B231}
+(1989) 251; J. Polchinski, hep-th/9510017.}
+
+\lref\cghs{C. Callan, S. Giddings, J. Harvey and
+A. Strominger, Phys. Rev. {\bf D45} (1992) 403.}
+
+\lref\limitations{
+J. Preskill, P. Schwarz, A. Shapere, S. Trivedi and F. Wilczek,
+Mod. Phys. Lett.{\bf A 6} (1991) 2353; P. Kraus and F. Wilczek, 
+Nucl. Phys. {\bf B433} (1995) 403. }
+
+\lref\andyunitary{ A. Strominger, hep-th/9410187; J. Polchinski and
+A. Strominger, Phys.Rev. {\bf D50} (1994),7403,  hep-th/9407008 
+}
+
+\lref\schwartzmultstrings{
+C. Hull and P. Townsend, Nucl. Phys. {\bf B438} (1995)109;
+ J. Schwartz, Phys.Lett. {\bf B360},13 (1995), 
+ERRATUM-ibid.{\bf B364},252 (1995).}
+
+
+\lref\wittenbound{E. Witten, hep-th/9510135.}
+
+\lref\wittensmall{ E. Witten, hep-th/9511030.}
+
+\lref\complementarity{ G. 't Hooft, Nucl.Phys {\bf B 335},138 (1990);
+L. Susskind, L. Thorlacius and J. Uglum, {\bf D 48}(1993), 3743;
+Y. Kiem, H. Verlinde and E. Verlinde Phys.Rev.{\bf D52}, 
+7053 (1995) hep-th/9502074; D. Lowe, J. Polchinski, L. Suskind, 
+L. Thorlacius and J. Uglum, Phys.Rev. {\bf D52} (1995),6997,
+ hep-th/9506138 V.  Balasubramanian and H. Verlinde,
+hep-th/9512148. }
+
+\lref\hawkingt{ S.W. Hawking, Comm. Math. Phys. {\bf 43} (1975) 199.}
+
+\lref\membrane{ K. Thorne, R. Price and D. MacDonald,`` {\it
+Black Holes: The Membrane Paradigm }'', Yale University Press, 1986;
+L. Susskind, L. Thorlacius, J. Uglum 
+Phys. Rev. {\bf D48} (1993) 3743, hep-th/9306069 
+ }
+
+\lref\hawkingentropy{ J. Beckenstein, Phys. Rev. {\bf D7} (1973) 2333;
+Phys. Rev. {\bf D 9} (1974) 3292; S. W. Hawking, Phys. Rev. {\bf D13 }
+(1976) 191.}
+
+\lref\hawkinguni{ S. Hawking, Phys. Rev. {\bf D 14} (1976) 2460; 
+For a recent review see S. Giddings, hep-th/9508151 and references therein.}
+
+\lref\hologram{ L. Susskind, J. Math. Phys. {\bf 36 } (1995) 6377;
+L. Susskind, J. Math Phys. {\bf 36} (1995) 6377. }
+
+\lref\lenyspeculations{ L. Susskind, RU-93-44, hep-th/9309145.}
+
+\lref\scattering{ I. Klebanov and L. Thorlacius, hep-th/9510200, to appear
+in Nucl. Phys. B; S. Gubser, A. Hashimoto, I. Klebanov and J. Maldacena,
+ hep-th/9601057.}
+
+\lref\vafaintersecting{ M. Bershadsky, C. Vafa and V. Sadov, 
+hep-th/9510225; A. Sen, hep-th/9511026.}
+
+\lref\dasmathur{  S.R. Das and  S.D. Mathur, 
+hep-th/9601152.}
+
+\lref\wittenpol{ J. Polchinski and E. Witten, hep-th/9510169.}
+
+\lref\dimensionalreduction{
+J. Maharana and J. Schwartz, Nucl.Phys. {\bf B390} (1993)3; 
+A. Sen, Nucl. Phys. {\bf D404} (1993)109.}
+
+\lref\topological{ S. Ferrara, R. Kallosh and A. Strominger, Phys.
+Rev. {\bf D 52}, (1995), 5412, hep-th/9508072; M. Cvetic and D. Youm,
+hep-th/9507090; G. Gibbons and P. Townsend, Phys. Rev. Lett. {\bf 71}
+(1993) 3754.}
+
+
+%--------+---------+---------+---------+---------+---------+---------+
+\Title{\vbox{\baselineskip12pt
+\hbox{PUPT-1591}\hbox{hep-th/9602043}}}
+{\vbox{\centerline{\bf  D-Brane Approach to Black Hole Quantum Mechanics}}}
+\centerline{Curtis G. Callan, Jr. and  Juan M. Maldacena \footnote{$^\dagger$}
+{e-mail addresses: callan, malda@puhep1.princeton.edu }
+}
+\centerline{\it Department of Physics, Princeton University}
+\centerline{\it Princeton, NJ 08544, USA}
+\vskip.3in
+\centerline{\bf Abstract}
+
+D-brane technology has made it possible to identify and precisely count
+the degenerate quantum states responsible for the entropy of certain 
+extremal, BPS-saturated black holes. Here we give a Type-II  D-brane
+description of a class of extremal {\it and} non-extremal five-dimensional 
+Reissner-Nordstr\"om  solutions. We identify  degenerate D-brane 
+configurations that give rise to the Reissner-Nordstr\"om  solution
+and we use this information to do a string theory calculation of the 
+entropy, radiation rate and ``Hawking'' temperature. The results agree 
+perfectly with standard Hawking results for the corresponding 
+nearly extremal Reissner-Nordstr\"om black holes.  There is no
+evidence for ``information loss'' and  a framework for reliable
+calculations of the flow of quantum information between the black hole 
+and the outside world is established.
+
+\smallskip
+
+\Date{2/96}
+\eject
+%--------+---------+---------+---------+---------+---------+---------+
+\newsec{Introduction and Motivation}
+
+Black hole thermodynamics \refs{ \hawkingt,\hawkingentropy} 
+implies that black holes have an entropy 
+proportional to the area of the event horizon: $S = A /4 G_N$
+where $G_N$ is the Newton constant and $\hbar =1$. Associated with
+this entropy are apparent problems of unitarity and information
+ loss \hawkinguni  ~in the
+quantum dynamics of the black hole. It has long been felt that the
+resolution of the paradoxes must lie in a microscopic quantum description 
+of the states responsible for the entropy, and that string theory, 
+the only consistent quantum gravity, is the right framework in which to 
+look for such a description. 
+But, progress along this line was held up 
+for some time by the absence of sufficiently explicit string theory 
+descriptions of extended spacetime objects like macroscopic black holes.
+This obstacle has recently been lifted by the advent of D-branes 
+\polchinski , which 
+give a simple description of stringy solitons in terms of open strings
+with unusual boundary conditions. 
+
+Most D-branes are not black holes in any useful sense, but a few examples 
+which are 
+have now been found and the problem of counting states has begun to receive
+attention. In particular, Strominger and Vafa \sv\ have found a
+D-brane description of an extremal, BPS-saturated, \RN\  black hole in
+type-II string theory compactified to five dimensions on $S_1\times K3$.
+In
+this paper, we will take a similar approach to study  the
+physics of a class of
+nearly extremal five-dimensional \RN\  black holes. The extremal 
+case is very similar to that  studied in \sv\ , but the geometric picture
+seems to be clearer when one considers toroidal
+compactifications.
+
+We work in the type IIB string theory on $ M^5 \times T^5$ and we 
+construct a D-brane configuration, preserving 1/8 of
+the supersymmetries,  such that the corresponding supergravity
+solutions describe black holes with non zero horizon area in five 
+dimensions. 
+This configuration consists of a large number of 5D-branes wrapped
+on $T^5$, plus 1D-branes wrapped along one of the compact directions,
+plus an ensemble of open strings with one end attached to a
+ 1D-brane and the other to a 5D-brane. All the open strings move
+in the same direction so that the solution carries a large total 
+momentum in this internal dimension. 
+
+Counting states we derive the area law  for the 
+entropy  as in \sv . 
+The counting of
+degenerate states goes far beyond finding the soliton conformal field
+theory and is tantamount to quantizing the collective coordinates
+of the string soliton  and finding
+the spectrum of ``dyon excitations'', an intrinsically
+non-perturbative exercise. The D-brane approach \polchinski ~seems
+to give the
+answer to this quantization problem with almost no further effort.
+(The conformal field theory, however, seems to have
+the proper degrees of freedom to account for the entropy \tseytlin .)
+
+We also consider ``nearly'' extremal configurations, these deviations 
+from extremality are small in the macroscopic sense ( $\delta M /M \ll 1$)
+but large in the microscopic sense ( $\delta M \gg $ 
+masses of low energy
+excitations). 
+There are interesting subtleties in the
+state-counting that do not appear for the extremal case, but our recipe
+is well-motivated by T-duality considerations \sentduality . 
+The D-brane calculation of 
+entropy  gives exactly the same results as the canonical
+calculation based on the associated \RN\  metric \hawkingentropy ~
+(at least in the leading
+nearly extremal limit). Hawking radiation is seen as a simple decay
+process with a rate that can be calculated using simple perturbative
+string techniques. This rate has thermal properties with 
+exactly the Hawking temperature \hawkingt . The overall coefficient
+is proportional to the area with a 
+ dimensionless
+constant yet to be computed. 
+
+Quantum evolution of this D-brane system is 
+manifestly unitary and there is no black hole information loss,
+ at least for
+this class of black hole 
+(for other arguments in this direction see
+\refs{\cghs, \andyunitarity} ).
+ Exactly how the stringy evolution evades the
+familiar field theory puzzles has yet to be worked out. An essential
+issue is the manner in which the states responsible for the black hole
+entropy encode, as they must, the state of particles which have fallen
+through the macroscopic horizon.
+
+
+%--------+---------+---------+---------+---------+---------+---------+
+
+\newsec{Classical Black Hole Solutions in 5 Dimensions.}
+
+
+The five dimensional \RN\ black hole is a solution of
+the five dimensional Einstein plus Maxwell action. 
+The metric reads 
+\myresperry 
+\eqn\reno{
+ds^2 = - \lambda dt^2 + \lambda^{-1} dr^2 + r^2 d\Omega_3^2 }
+$$ \lambda = \left(  1-  {r_+^2 \over r^2}  \right) 
+\left(  1-  {r_-^2 \over r^2}  \right)
+$$
+There is a horizon at 
+ $ r = r_+ $ and it has the following
+mass and charge\footnote{$^\dagger$}{Here, and
+in the rest of the paper, $G_N$ denotes the five dimensional
+Newton constant.}
+\eqn\mass{
+ M = { 3 \pi \over 8 G_N } ( r_+^2 + r_-^2) ~~~~~~~~~~
+ Q = r_+ r_-
+}
+The entropy is proportional to the area of the
+horizon, $ S = {A /  4 G_N} =  \pi^2 r_+^3/ 2 G_N  $.
+The extremal solution is obtained by taking $r_+ = r_-\equiv r_e $ and has
+zero temperature but non-zero entropy. If we take a nearly 
+extremal solution ($ r_+ \sim r_- $), keeping the charge
+fixed, we find that the entropy behaves as 
+\eqn\entropy{ 
+{ \Delta S \over S_e } = { 3 \over \sqrt{2}} 
+\sqrt{ \Delta M \over M_e }
+}
+where $M_e$, $S_e$ are the extremal values of 
+the mass and entropy respectively. The Hawking temperature,
+in turn, is 
+\eqn\hawking{ 
+T_H =  { 2 \over \pi r_e }  \sqrt{ \Delta M \over 2 M_e } 
+} 
+
+% \subsec{Black Hole solutions in String Theory}
+
+
+Now let us show that there is a configuration of strings
+and solitons in the type IIB string theory on $M^5 \times T^5$
+such that the low energy supergravity solution reduces to
+this \RN ~black hole. 
+We denote the $M^5$ coordinates by $(t, x_1, x_2,x_3,x_4)$ and
+the torus coordinates by $(x_5,x_6,x_7,x_8,x_9)$.
+The way this configuration is constructed is the
+following: first wrap $Q_5$ 5D-branes on the torus, then 
+wrap $Q_1$ 1D-branes along one of the $S_1$s of the torus, 
+to be definite, let us say that it is the   direction $\hat 5$.
+This leaves $1/2 \times 1/2 = 1/4$ of the supersymmetries unbroken. 
+To see this, notice that 
+in  the ten dimensional type IIB theory the supersymmetries
+were generated by  two independent chiral spinors $\epsilon_R$ 
+and $\epsilon_L$ ( $\Gamma^{11} \epsilon_{R,L} =\epsilon_{R,L}$). 
+The presence
+of the strings and the fivebranes imposes the additional conditions
+\eqn\susyonefive{
+ \epsilon_{R} = \Gamma^0 \Gamma^5 \epsilon_L ~~~~~~~~~
+ \epsilon_{R} = \Gamma^0 \Gamma^5 \Gamma^6\Gamma^7\Gamma^8\Gamma^9 
+ \epsilon_L
+}
+If, in addition, we put some left-moving momentum along 
+the $\hat 5$  direction
+then we  further break the supersymmetry to $1/8$ of the original, 
+through  the extra condition
+\eqn\extra{ 
+\Gamma^0 \Gamma^5 \epsilon_R =  \epsilon_R.
+}
+This, combined with \susyonefive ~gives the following decomposition
+for the surviving  spinor
+\eqn\spinor{ 
+\epsilon_L = \epsilon_R= 
+\epsilon_{SO(1,1)}^+ \epsilon_{SO(4)}^+ \epsilon_{SO(4)}^+
+}
+The positive chirality $S0(4)$ spinor is pseudoreal and has two independent
+components so that 4 out of the original 32 supersymmetries are preserved
+by this configuration.
+Now we need to find  the classical solution associated to
+this 1-brane plus 5-brane plus momentum configuration. 
+Fortunately, Tseytlin \tseytlin\ has found a closely related
+classical solution in type II string theory on $M^5 \times T^5$. 
+His configuration consists of solitonic five branes and
+fundamental strings, and carries momentum along the direction $\hat 5$. 
+In order to find a D-brane description we use the 
+strong-weak coupling duality 
+of this theory \schwartzmultstrings .
+ Such a duality transformation turns fundamental strings 
+into 1D-branes and solitonic 5-branes into 5D-branes and turns Tseytlin's
+solution into just what we are looking for \schwartzmultstrings . 
+
+The field configuration emerging from this procedure is,
+in ten dimensional string metric,
+$$ e^{- 2 \phi_{10} } =  { f_5 \over f_1 } $$
+\eqn\metric{ \eqalign{ d s^2_{str} = &  f^{-{1\over 2}}_1 
+f^{-{1\over 2}}_5
+ \left( -dt^2 + dx_5^2 + 
+K (dt-dx_5)^2 \right) + \cr
+ &f^{{1\over 2}}_1 f^{{1\over 2}}_5 ( dx_1^2 +  \cdots + dx^2_4) +
+  f^{{1\over 2}}_1 f^{-{1\over 2}}_5 ( dx_6^2  + \cdots + dx^2_9 ).} ~ }
+Three harmonic functions
+of the transverse spatial coordinates ($x^2 = x_1^2 +  \cdots + x^2_4 $)
+associated with the three charges are needed to define the solution:
+\eqn\harmonic{ f_1 = 1 + { c_1 Q_1 \over x^2 }~~~~~~~~~~~
+f_5 = 1 + { c_5 Q_5 \over x^2 }
+~~~~~~~~~~~K =  { c_p N  \over x^2 }
+}
+There are also some components of the Ramond-Ramond antisymmetric
+tensor field, $B^{RR}_{\mu\nu}$,
+excited, which    behave as gauge fields when
+we dimensionally reduce to five dimensions.
+There are three independent charges in five dimensions, 
+$Q_1$ is a RR electric charge, coming from $B^{RR}_{05}$,
+ $Q_5$ is a magnetic charge for the
+three form field strength $H^{RR}_3 = d B^{RR}_2 $, which is
+dual in five dimensions to a gauge field, $ H^{RR}_3=* F_2 $,
+ so that $Q_5$ is an
+electric charge for the gauge field $F_2$.
+The third charge $N$ corresponds to 
+ the total momentum in the direction $\hat 5$, 
+and  it is associated
+to the five dimensional 
+Kaluza-Klein
+gauge field coming from the $G_{50}$ component
+of the metric. 
+The coefficients in \harmonic ,
+\eqn\coeff{
+c_1 = { 4  G_N R  \over g \pi \alpha'}~~~~~~~c_5 =  \alpha' g 
+~~~~~~c_p = {  4  G_N \over  \pi R},
+}
+are defined so that the charges $Q_1$, $Q_5$ and $N$ are naturally
+integer quantized. In these expressions, $g $ is the ten dimensional
+string coupling 
+constant, defined so that S-duality takes $ g\ra 1/g$ (note that 
+$G_N \sim g^2$\footnote{$^\dagger$}{The precise relation
+between g and $G_N$ will not be need in what follows.}).
+%depends on the normalization chosen for the
+%antisymmetric RR field and we don't need it for our purposes.}) 
+The precise value of these coefficients follows from matching
+of the fundamental string to the source \dh ~ and 
+from the solitonic fivebrane 
+Dirac quantization for the charge  \callanfive .
+Note that the total momentum in the direction $\hat 5$ is quantized as
+$N/R$, where $R$ is the radius of the circle.
+
+Now we dimensionally reduce \metric ~to five dimensions following
+the standard method \dimensionalreduction . This leads to 
+five dimensional 
+extremal, charged, supersymmetric 
+black hole solutions with nonzero area. Calculating the 
+area in the
+five dimensional Einstein metric,
+$ g^5_E = e^{ - 4 \phi_5/3 } G^5_{string} $, we get the entropy
+\eqn\entropyext{
+S_e = 2 \pi \sqrt{N Q_1 Q_5 }
+}
+In this form the entropy doesn't depend on any of the continuous
+parameters like the coupling constant or the sizes of the internal
+circles, etc. This ``topological'' character of
+the entropy was emphasized in  \refs{\topological, \larsen ,\tseytlin}.
+ It is also symmetric under interchange of
+$N, Q_1, Q_5$. In fact, there is a kind of  $T$ duality transformation
+\sentduality ~
+that interchanges any two
+of the three  charges. 
+ To show it in a more specific fashion, 
+ let us define T$_i$ to be the usual T-duality that inverts the
+ compactification radius in the direction $i$ 
+ and S the ten dimensional S duality of 
+ type IIB theory. Then a transformation that interchanges
+ $Q_1$ and N is T=T$_5$T$_7$ST$_7$T$_6$ST$_6$T$_5$, it leaves the
+ ten dimensional and the 5 dimensional coupling constants equal but
+ it modifies the radii of two of the compact dimensions. 
+This symmetry of the string theory will be crucially used below. 
+  
+The usual extremal \RN\ solution \reno ~is recovered when we choose charges 
+such that 
+\eqn\balance{
+c_p N = c_1 Q_1=c_5 Q_5 =r_e^2
+}
+and we do the coordinate transformation $ r^2 = x^2 + r_e^2 $.
+In this case the dilaton is a constant, and
+the  moduli are also constant, 
+
+so that the internal compactified dimensions have a constant volume.
+The \RN charge is a combination of the three charges.
+We can intuitively  understand what is happening here: a p-brane produces
+a dilaton field of the form $ e^{- 2 \phi_{10} } = f_p^{p-3 \over 2}$,
+ with $f_p$ a harmonic function \hs . If we have both 1-branes and 
+5-branes we can see that we can balance the dilaton. For any p-brane,
+the string metric is such that the volume parallel to the brane shrinks
+and the volume perpendicular to it expands as we get closer to
+the brane. Again with our configuration of branes, it is easy to
+see that the volume in the directions $ \hat 6, \hat 7, \hat 8, \hat 9$ 
+can be stabilized, since it is perpendicular to the 1-brane and 
+parallel to the 5-brane. However, the volume in the direction $\hat 5$ would
+seem to shrink, due to the tension of the branes. This is indeed why 
+ we put momentum, which balances the branes tension and
+produces a stable radius in the $\hat 5 $ direction. 
+If we balance the charges precisely (we can always 
+do this for large 
+charges) the scalar fields associated with these parameters 
+are not excited at all, which is what we need to get  the 
+\RN black hole.
+
+%--------+---------+---------+---------+---------+---------+---------+
+\newsec{D-Brane Description of Extremal Black Holes}
+
+Now we want to give a D-brane description of this black hole. We
+consider type IIB string theory compactified on $M^5\times T^5$. As
+we know, type IIB has $2p+1$-brane soliton solutions which have a D-brane
+description via open strings with Dirichlet boundary conditions.
+In particular, there are both 1-branes and 5-branes and we can use
+them to construct a multi-brane state in the same spirit as the
+construction of 5D \RN black holes in the previous section. To be
+precise, we superpose $Q_5$ 5D-branes wrapping around the $T^5$ and $Q_1$ 
+1D-branes wrapping around one of the compact directions (call it $\hat 5$).
+The supersymmetry analysis is the same as for the classical solution and the
+branes with no excitations break 1/4 of the supersymmetries. 
+These membranes can have excitations and  we will be interested in
+the excitations that  break just one   additional supersymmetry by
+imposing the extra condition \extra  . 
+This rules out the massive open strings attached to the D-branes, so
+we concentrate then only on the massless excitations of the 
+open strings that live on the D-brane. 
+Actually \extra  ~implies that the open strings 
+have to move in the direction $\hat 5$ and be left moving.
+
+Momentum along the direction  $\hat 5$ is quantized in 
+units of $1/R$. If we consider a state containing $n_i $ open
+strings
+with momentum $i$, the total momentum in the direction $\hat 5$ is
+$$ P = {1 \over R } \sum_i i n_i  = {N \over R } $$
+which has the structure of a string level number, this was
+exploited in a similar context 
+ by \dasmathur ~to count BPS states of oscillating
+D-strings.
+
+There are many types of open strings to consider: those that 
+go from one 1-brane to another 1-brane, which  we denote  as
+(1,1) strings, and also   (5,5), (1,1) and (5,1)
+ strings, (the last two are different because the strings
+are oriented).
+We want to construct the BPS states that have the
+highest degeneracy. That corresponds to 
+putting the strings all of (1,5) or (5,1) type. 
+In fact, it was shown in  \vafaintersecting ~that, 
+on the world volume low energy effective field theory describing
+the interactions of these open strings, 
+these states form charged matter fields on 
+the fundamental representation of U($Q_1$)$\times$U($Q_5$).
+These two factors are produced by (1,1) and (5,5) 
+strings respectively \wittenbound . 
+Since putting many  open strings corresponds just to 
+putting an expectation value for these fields, they
+will act as Higgs fields 
+and  completely break the 
+U($Q$) symmetries. In conclusion, if we put many (1,5) or (5,1)
+strings the (1,1) and (5,5) strings become massive.
+
+\vskip 1cm
+\vbox{
+{\centerline{\epsfxsize=2in \epsfbox{oneandfive.eps}}}
+{\centerline{\tenrm FIGURE 1: 
+Configuration of intersecting D-branes. We show  two of
+the internal
+}}
+{\centerline{ 
+dimensions and several types of open strings. The open 
+strings going between
+}}
+{\centerline{
+1 and 5 branes are the most relevant for the black holes
+that we analyze.
+}}
+}
+\vskip .5cm
+
+
+Let us consider then the (1,5) and (5,1) strings.
+We have 2 bosons with NN boundary conditions, 4 with ND and
+4 with DD. The vacuum energy of the bosons is then
+$ E = 4(-1/24 + 1/48)$. Now let us consider the
+fermions in the NS state, the  4 fermions that
+are in the ND directions will end up having R-type quantization
+conditions. The vacuum energy is $ E= 4( 1/24 -  1/48) $, cancelling
+exactly the bosonic one.  
+This vacuum is a spinor under SO(4) and is acted on by 
+$\Gamma^6,\Gamma^7,\Gamma^8,\Gamma^9
+$ and obeys the GSO chirality condition
+ $ \Gamma^6\Gamma^7\Gamma^8\Gamma^9 \chi =
+\chi $ that leaves a two dimensional representation. There are
+two possible orientations and they can be attached to 
+any of the different branes of each type. This gives a total
+of $ 4 Q_1 Q_5$ different possible states for the string. 
+Now consider the Ramond sector. The four internal fermions 
+transverse to the string will have NS type boundary conditions. So the
+vacuum has again zero  energy  and is an SO(1,5) spinor and 
+ thus a  fermion.
+Again the GSO condition implies that only the positive
+chirality representation of SO(1,5) survives.
+It also has to be left moving so that only the $ 2^+_+$ under
+S0(1,1)$\times$SO(4) survives. 
+This gives the same amount of states as for the bosons. 
+In summary, for
+ each momentum we could have $4Q_1Q_5$ bosons and  $4Q_1Q_5$ fermions.
+The counting of these states 
+is done using the partition function
+$$
+ \sum d(N) q^N = \left[ \prod_{n=1,\infty} { 1+ q^n \over 1-q^n }
+\right]^{4Q_1Q_5}
+$$
+which, using large $N$ asymptotics gives
+$d(N) \sim e^{ 2 \pi \sqrt{  Q_1 Q_5  N} }$ 
+producing an entropy
+\eqn\entropyd{ S_e = 2 \pi\sqrt{ Q_1Q_5 N} }
+which indeed agrees with \entropyext .
+
+It is interesting to note that we could have considered an
+analogous black hole in the heterotic string theory on 
+$M^5\times T^5 $consisting of fundamental strings and 
+solitonic 
+five-branes. These are the dyonic black holes considered by 
+various authors \refs{\larsen, \tseytlin,\tseylinother \cvyo}.
+In that case, the analogous D-brane description takes place
+in the type I theory, which indeed has 1D-branes and 
+5D-branes corresponding to the fundamental string and
+the solitonic fivebrane \wittenpol . 
+In that case one can also do the D-brane counting, and it
+is interesting to notice that in order to get the
+correct result one should include the 5D-brane SU(2) degrees
+of freedom found in \wittensmall . 
+
+
+% \subsec{Inside and beyond.}
+
+There is something remarkable that has happened here.
+We started with some configuration of D-branes sitting at $r=0$, 
+a point in 5-dimensional space. To start with, this is a
+``point with nothing inside it''. However, having put all these
+open strings
+on the branes   we find that the configuration 
+matches  a solution of  the classical low energy action 
+such that  $r=0$ is really  a 3-sphere with non-zero
+area! What happened? Well, the ten dimensional classical 
+solutions for D-branes show that as we get closer to the D-brane the
+transverse space expands and the longitudinal space shrinks. 
+This configuration has expanded the transverse space in such
+great way that what previously was a point is now a sphere. 
+The most exciting aspect   of this  is that the classical solution 
+continues beyond the horizon, into the black hole singularity, whereas
+according to the the D-brane picture space simply stops at $r=0$. 
+We argue that the space inside the horizon is described by the massless
+modes on the D-brane. The coordinates inside the horizon 
+then would correspond to giving  three integers : the momentum, 
+the index labeling  the one brane and the index  labeling the five-brane. 
+So when a string ``falls'' into the black hole  and crosses the
+horizon, it turns into a pair of  open strings traveling on the 
+D-branes (see figure 2). 
+An infalling geodesic is labeled by three angles on the 3-sphere
+and
+the open strings  are
+labeled by three integers ($i$,$j$,$n$), with 
+$ 1\le i \le Q_1$, $ 1\le j \le Q_5$ and $n$ being the 
+momentum of the open strings. 
+Of course, the transformation of ``physical'' space coordinates
+to the three integers could be complicated, something like 
+a Fourier transform, but probably  is more complicated.
+An observer that falls through the horizon is turned into
+open strings together with all his measuring appatus, so that
+he probably does not feel the difference. 
+This is reminiscent  of the ``holographic'' principle \hologram 
+, in that
+all dynamics occurring inside the black hole
+can be described as occurring on the horizon, see also the membrane
+paradigm \refs{
+\lenyspeculations ,\membrane } . 
+The existence of an upper bound on these integers, could be 
+related to the fact that there can be at most ``one bit per unit area''
+\hologram .
+
+\vskip 1cm
+\vbox{
+{\centerline{\epsfysize=2in \epsfbox{falling.eps}}}
+{\centerline{\tenrm 
+FIGURE 2: D-brane description of a  string before and after 
+falling  through the horizon.
+}}
+}
+\vskip .5cm
+
+
+%--------+---------+---------+---------+---------+---------+---------+
+\newsec{Non-Extremal Black D-Branes and Hawking Radiation.}
+
+From now on we find it 
+ convenient to impose the relation between the three 
+charges \balance 
+ that holds in the standard five-dimensional \RN\ black hole. 
+This solution has the important feature that the coupling constant 
+is uniform in space (and that the compactification geometry is likewise
+independent of position) so we can choose the coupling constant to be weak 
+{\it everywhere}. In these 
+circumstances, we are free to examine the non-BPS 
+states of the D-brane (they suffer quantum corrections, but they are
+controllable) and compare their physics to that of the non-extremal strict 
+\RN\ black hole. The ability to do this is an important virtue of the
+special setup we are considering.
+
+We perturb away from the BPS limit in a macroscopically small ($\delta M/
+M \ll 1$) but microscopically large ( $\delta M \gg $ mass of
+typical excitations) fashion.  
+There are many ways to do this 
+by adding stringy
+excitations to the basic D-brane configuration. We are interested in those
+excitations which 
+cause the entropy to increase most rapidly with added energy.
+One could 
+add fundamental string modes traveling on the torus, but they have 
+too small a central charge to be relevant. Massive open or closed string 
+excitations also give a subleading contribution since the entropy of a gas 
+of these excitations increases at most as $\delta M^{2/3}$, and we will
+find a leading  contribution going as $\delta M^{1/2}$.
+One could have five brane excitations in any direction, but
+that increases as $\delta M ^{p \over p+1 } $ for a membrane
+of $p$ dimensions. So  we conclude  that the most
+important will be the ones along the string.
+There are open string  modes of type (1,1) and (5,5) starting
+and ending on branes of the same type, but these modes are massive
+when there is a condensate of open strings of type (1,5).
+The only ones left are the modes of type (1,5) and (5,1).
+If we add $\delta N_R$ right moving oscillations we also have to
+add $\delta N_L=\delta N_R $ left moving 
+oscillations to keep the charge equal.
+These oscillations have 4 bosons and 4 fermions, so the central charge
+is the  same as it was before.
+Only the right movers will make a significant
+contribution to the entropy since $ \sqrt{ N + \delta N }\sim \sqrt N $ to
+order $\sqrt{\delta N}$.
+So we find
+$$
+\left. { \Delta S \over S_e}\right|_{oscill} 
+= \sqrt{ \delta N_R \over N}
+$$
+In fact, to really compare to the non-extremal \RN
+we have to keep the balance between charges
+ that ensured that the volume of
+the internal space was constant. We should therefore add some
+``anti'' 1-branes and some ``anti'' 5-branes. Here the word ``anti''
+means having the opposite RR charge and, therefore, the
+opposite orientation. These additional contributions should be balanced
+with an equal amount of 1-and-5D-branes to mantain the charges
+equal, and they have to be in the same proportion
+as the original charges \balance
+\eqn\equal{
+c_p \delta N = c_1 \delta Q_1 = c_5 \delta Q_5
+}
+While we need the three additions to compare with
+the non-extremal \RN solution, it is clear that
+we can perform the three additions independently.
+We think that the
+entropy increases of each one are unrelated and can be calculated
+independently. We have already calculated the increase due to
+ the oscillations. The increase due to the antibranes can
+be calculated in the same form using that there is a T-dual
+formulation \sentduality ~in which,
+for example, the anti-1-branes are momentum states and
+viceversa. This gives the entropy increase
+$$
+\left. { \Delta S \over S} \right|_{anti-1-branes} 
+=  \sqrt{ \delta Q_1 \over Q_1 }
+$$
+This entropy should appear in the direct picture as counting
+all the possible ways to distribute the $\delta Q_1 $ 1-branes into
+1-branes with different wrapping number and that are associated with
+any  5-brane and have any momentum imbalance. (This is a rough picture).
+This T-duality argument also ensures that other brane-antibrane excitations
+do not contribute to this order. 
+So the total entropy of the non-extremal solution is
+\eqn\entropynon{  \left. {\Delta S \over S}\right|_{total} 
+= \sqrt{ \delta N_R \over N} +
+\sqrt{ \delta Q_1 \over Q_1 } + \sqrt{ \delta Q_5 \over Q_5 }
+= 3 \sqrt{ \delta N_R \over N}
+}
+since all ratios are equal by \equal .
+The mass is
+$$ M = { 1\over R }  \left\{ {c_1 \over c_p} (  Q_1 + 2 \delta Q_1)
++{c_5\over c_p} ( Q_5 +  2 \delta Q_5 )
++( N + 2 \delta N_R)  \right\}
+ $$
+so
+$   { \delta N \over N} = {1 \over 2 } {\delta M \over M} $
+and
+$$ \left. { \delta S_e \over S}\right|_{string} 
+= { 3 \over \sqrt{ 2 } }
+\sqrt{\delta M \over M_e}
+$$
+We get the exact same result, with the correct coefficient, as
+well as the correct functional dependence on mass.
+
+
+% \subsec{Hawking Radiation.}
+
+These non-BPS states will decay. The simplest decay process is
+a collision of a right moving string excitation with a
+left moving one to give a closed string that leaves the
+brane. We will calculate the  emission rate for 
+ chargeless particles, so that the basic process is a 
+ right moving open string with momentum $p_5 = n/R$ colliding 
+with a left moving one of momentum $p_5 = - n/R$ to give a closed
+string of energy $k_0 = 2 n/R $.
+We will calculate the rate for this process according to
+the usual rules of relativistic quantum mechanics and show
+that the radiation has a thermal spectrum if we do not
+know the initial microscopic state of the black hole.
+
+The state of the black hole  is specified by giving the
+left and right moving occupation numbers of each of the
+$ 4 Q_1 Q_5$ bosonic and fermionic oscillators.
+In fact the nearly extremal black holes live in
+a subsector of the total Hilbert space that is
+isomorphic to  the Hilbert space of a one dimensional
+gas of massless particles of $ 4 Q_1 Q_5$ different types,
+either  bosons or  fermions.
+This state $|\Psi_i\rangle$ can then emit  a
+closed string and become $|\Psi_f\rangle$.
+The rate, averaged over initial states and summed over final states,
+as one would do for calculating the decay rate of an unpolarized
+atom, is
+$$
+d \Gamma \sim  { d^4  k \over k_0 } { 1 \over p_0^R p_0^L }
+\delta( k_0 -( p_0^R + p_0^L) ) \sum_{i,f}
+\left| \langle \Psi_f| H_{int} | \Psi_i \rangle  \right|^2
+$$
+
+The relevant string amplitude for this process is given
+by a correlation function on the disc with two insertions
+on the boundary, corresponding to the two open string
+states and an insertion in the interior, corresponding to
+the closed string state (in the spirit of \scattering ).
+ The boundary vertex operators
+change boundary conditions for four of the coordinates.
+We consider the case when the outgoing closed string is
+a spin zero  boson,
+so that it corresponds to the dilaton,  the
+internal metric,  internal $B_{\mu\nu}$ fields,
+or internal components of RR gauge fields.
+This  amplitude, call it  $\cal A $,  is proportional to the
+string coupling constant $g$ and to $k_0^2$. The reason for this
+last fact is that it has to vanish when we go to zero
+momentum, otherwise it would indicate that there is
+a mass term for the open strings (since one can vary the vacuum
+expectation value of the corresponding closed string fields
+continuosly). It cannot be linear either  since
+the
+amplitude is symmetric   under
+$ k_0 \ra -k_0$ and $X_0 \ra - X_0 $, at least  for these polarizations of
+the vertex operators.
+In conclusion, up to numerical factors,
+\eqn\stringamplitude{
+ { \cal A} \sim g k_0^2. 
+}
+
+Note that performing the sum over initial and final states
+will just produce a factor of the form
+\eqn\rhoright{
+  \rho_R (n) = {1 \over N_i} \sum_{i} \langle \Psi_i | a^{R \dagger}_n
+ a^R_n | \Psi_i
+\rangle
+}
+where $N_i$ is the total number of initial states and
+$a_n^R $ is the creation operator for one of the $ 4 Q_1 Q_4$ bosonic open
+string states.
+We are just
+averaging
+ over all possible initial states with given value of $\delta N_R$.
+This corresponds to taking the expectation value of $a^\dagger_n a_n$ in
+the microcanonical ensemble with total energy $\delta N_R$ of a one
+dimensional gas. Since $\delta N_R$ is large compared to one (but still
+much smaller than $N_L$), we can
+calculate \rhoright ~in the
+the canonical ensemble. Writing the partition
+function as
+$$ Z = \sum_N q^N d(N) = \sum_N  q^N e^{ 2 \pi \sqrt{ Q_1  Q_5 N} },
+ $$
+doing a saddle point evaluation and then determining $q$ from
+$$
+\delta N_R = q {\p \over \p q } \log Z,
+$$
+we find $ \log q = - \pi \sqrt{Q_1 Q_5 / \delta N_R}  $.
+Then we can calculate the occupation number of that level as
+$$ \rho_R(k_0) = { q^n \over 1-q^n } = { e^{- k_0 \over T } \over
+1 - e^{ - k_0 \over T } }
+$$
+We can read off the ``right moving'' temperature
+$$ T_R = {2 \over \pi}   {1 \over R }
+ \sqrt{ \delta N_R \over Q_1 Q_5 } =
+  {2 \over \pi \sqrt{ Q_1 Q_5 N} } { N \over R }
+\sqrt{ \delta N_R \over N}
+$$
+Now using \entropyd ,~  \coeff ~and \balance ~
+ we get 
+\eqn\hawkingstring{
+T_R = { 2 \over \pi r_e } \sqrt { \delta M \over 2 M }
+}
+There is a similar factor for the left movers $\rho_L$
+with a similar looking temperature
+$$ T_L = {2  \over \pi}   {1 \over R }
+ \sqrt{  N \over Q_1 Q_5 }
+$$
+Since  $T_R \ll T_L$ the typical energy of the
+outgoing string will be $k_0 \sim 1/T_R $ and
+$k_0 T_L \sim T_L/T_R \gg 1 $ so that
+we could approximate
+\eqn\rholeft{
+ \rho_L \sim { T_L \over k_0  }=
+{ 2  \over \pi k_0 R }
+\sqrt{ N \over Q_1 Q_5}
+}
+The expression for the rate then is, up to a numerical constant
+\eqn\ratenew{
+d\Gamma   \sim  { d^4 k \over k_0 } { 1 \over p_0^R p_0^L }
+|{ \cal A}|^2  Q_1 Q_5 \rho_R(k_0)  \rho_L(k_0)
+}
+where ${\cal A}$ is the disc diagram result \stringamplitude .
+ The factor
+ $Q_1 Q_5$ is due to the fact that we have this many distinct
+open string levels for each momentum $n$.
+The final expression for the rate is then, using \stringamplitude ,~
+\rholeft ~in \ratenew 
+\eqn\ratefinal{ d\Gamma   \sim
+({\rm Area} )  { e^{- k_0 \over T_R } \over
+1 - e^{ -k_0 \over T_R } } d^4 k
+}
+we conclude that the emission is thermal, with a physical 
+Hawking temperature
+\eqn\hawkingstring{
+ T_H = T_R =  { 2 \over \pi r_e } \sqrt { \delta M \over 2 M }
+}
+which exactly matches the classical result \hawking .
+It is an interesting  result that the area appeared correctly in
+\ratefinal . Actually,   the coupling constant coming from
+\stringamplitude ~ is hidden in the
+expression for the area. Of course, it will be very interesting
+to calculate the overall {\it numerical } coefficient in \ratefinal ~to
+see whether it exactly matches expectations. In fact the result should not
+depend on the internal polarizations of the outgoing particles.
+Note that using Sen's T-duality \sentduality ~we can argue that
+the  anti-brane excitations will also produce Hawking radiation
+with the same temperature \hawkingstring  .
+Getting the precise coefficient right will  require
+including the anti-1D-branes and anti-5D-branes.
+Notice that if we were emitting a spacetime fermion then
+the left moving string could be a boson and the right moving
+string a fermion, this produces the correct thermal factor
+for a spacetime fermion. The opposite possibility gives
+a much lower rate, since we don't have the enhancement
+due to the large $\rho_L$ \rholeft . Notice also that
+when separation from extremality is very small, then the number
+of right movers is small and the statistical arguments used
+to derive \ratefinal ~fail, these deviations  were  observed in 
+\limitations . 
+
+
+
+
+%--------+---------+---------+---------+---------+---------+---------+
+\newsec{Summary, Conclusions and Speculations.}
+
+Our goal was to find a black hole which could simultaneously be 
+described as a solution of low-energy effective field theory (so that
+the usual results of general relativity would be applicable) and as a
+weakly coupled D-brane soliton (so that 
+perturbative
+string theory
+could be used to count states and evaluate entropies). Such an
+object would make possible a serious confrontation between string theory
+and the paradoxes of black hole quantum mechanics. We found what we
+needed in certain solutions to ten-dimensional supergravity, compactified to 
+five dimensions by wrapping 
+5D-branes 
+$T^5$ and 1D-branes 
+winding in one of the $T^5$ directions and open strings carrying 
+momentum.
+This object has three charges:
+the charge of the 5D-branes, the charge of the 1D-brane and
+the longitudinal momentum along the direction of the 1D-brane.
+ When all three are excited,
+there is a horizon and nothing singular happens either to the dilaton
+or to the volume of the $T^5$ at the horizon: from the point of view
+of low-energy physics everywhere outside the horizon, this is
+a weakly-coupled five-dimensional \RN\  black hole. For
+appropriate choices of parameters, it can be made extremal and BPS-saturated
+(i.e. it preserves some supersymmetries). This solution has
+an event horizon with finite area, and therefore is expected to have an
+entropy, but it is hard to give a classical description of
+the states 
+responsible for the entropy. 
+
+In the D-brane picture the
+states 
+are
+easily denumerated and they lead to an entropy 
+which agrees perfectly with that calculated from the horizon area of the
+corresponding supergravity solution. It is easy to construct a non-BPS
+saturated state by mixing in some right-moving open strings with the
+left-movers: these states are also denumerable and the increase
+of the entropy as the mass is increased above the extremal value can
+be computed. There are other states, arising from mixing in one-branes
+and five-branes with opposite winding from the background branes, but the 
+ T-duality \sentduality ~ make it clear how to count these states (how 
+to do this state counting would be a total mystery without D-branes). The
+non-extremal entropy can be accounted for
+ and the decay rate shows a thermal distribution 
+with the ``Hawking'' temperature. 
+Again, there is perfect agreement with 
+Bekenstein-Hawking formulae \hawkingentropy ~ (in the near-extremal limit). 
+The precise mechanism by which non-extremal D-branes will decay is apparent: 
+two 
+open strings of opposite 
+longitudinal momentum annihilate to create a massless closed string
+state which escapes. The resulting radiation rate is 
+proportional to the horizon area, but it has yet to be demonstrated
+that the overall numerical coefficient is that of a black body
+for all
+channels. The calculation should be straightforward to do. An important
+point is that such calculations are reliable: the solution is such that
+the coupling constant can be kept small in all relevant parts of spacetime.
+
+What does all this mean? Barring surprises, it means that unitary evolution 
+of quantum states is {\it not} violated by this type of black hole. 
+Entropy is just the degeneracy of an identifiable set of states that
+live on the horizon. Thermal emission is due to the lack of
+knowledge of the initial state, just as in real-world thermodynamics.
+There is no information loss: quantum states falling into the black
+hole from the outside cause a unitary evolution in the Hilbert space
+ of horizon states that ``records'' the infalling quantum
+information. The remarkable novelty of the D-brane approach is that it 
+tells us exactly how to calculate amplitudes for transition between
+open-string horizon states as external closed string states are emitted,
+absorbed or scattered: they are the familiar disc amplitudes, responsible
+for coupling between open and closed strings, which were much studied
+in type-I string theory. This direct access to the dynamics
+of horizon states is what has been the missing ingredient in discussions
+of the black hole information loss problem. 
+
+In short, we have in our hands an extremely simple model black hole in
+which physically very nontrivial calculations of horizon quantum dynamics 
+reduce to easy perturbative string theory calculations. This should
+permit us to see how and whether the speculative mechanisms for resolving
+black hole paradoxes get realized. Three topics one might mention are
+the membrane  paradigm \membrane ,
+ complementarity \complementarity  ~and the holographic principle 
+\hologram .
+It is clear that the open strings provide a description of the state of a 
+membrane on the horizon. It is clear that, from the D-brane perspective,
+there is nothing for an infalling closed string to do, apart from
+reflecting back to the outside world, except become an open string on
+the horizon. These horizon {\it surface} degrees of freedom must encode the
+state of ordinary strings that, in the usual spacetime picture, have
+fallen into the world on the other side of the horizon. To implement
+complementarity, there must be some  non-local transformation 
+between the horizon open strings and effective closed strings describing
+the measurements accessible to an infalling observer who has fallen inside
+the horizon. To explore all this, and to better understand how string theory 
+resolves the black hole paradoxes, one  urgent task is to find the mapping 
+between the usual spacetime description of geodesics crossing the horizon
+and the three-plet of discrete numbers $(i,j,n)$ ($i,j$ label the
+particular branes) that is used
+to index the open string   D-brane states. 
+This   problem seems quite accessible. 
+It would be very nice to find such a simple,  and explicitly calculable,
+black hole system 
+in four dimensions, though we think that the essential
+qualitative features are already displayed  by the five dimensional
+solution.
+ The classical solutions and some entropy 
+arguments have already  been considered in \tseytlin \larsen . 
+
+
+%--------+---------+---------+---------+---------+---------+---------+
+\newsec{Acknowledgements}
+
+We thank specially I. Klebanov and F. Larsen for interesting 
+discussions and comments. 
+We also had discussions with 
+  A. Peet,  A. Hashimoto and C. Schmidhuber. 
+
+This work was supported in part by DOE grant DE-FG02-91ER40671.
+
+%--------+---------+---------+---------+---------+---------+---------+
+\listrefs
+\bye
+

@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Lean-derived reconstruction of Pound and Rebka's 1960 gravitational-redshift inference from counting records, Doppler calibration, thermal corrections, reversal controls, and sampling uncertainty.">
+  <title>Apparent Weight of Photons - Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 184</span></div>
+      <p class="kicker">Formal reconstruction · actual counts · Doppler calibration · thermal energy · reversal residuals · sampling moments · qualified model support</p>
+      <h1>Apparent Weight of Photons</h1>
+      <p class="subtitle">What calibrated reversal records establish, and what their uncertainty and offset controls leave open</p>
+      <div class="byline"><span><strong>Original work encoded in Lean:</strong> R. V. Pound and G. A. Rebka, Jr.</span><span><strong>Edition:</strong> human-readable logical reconstruction</span></div>
+      <div class="abstract"><h2>Abstract</h2><p>The formal argument now starts with integer counts and positive live exposures, an actual transmitted-line response, opposite quarter-cycle gates, measured calibration gain, and counting-weighted temperature histories. The corrected estimator is computed from these data. Reversal derives twice the gravitational shift plus intrinsic-offset drift and the full reconstruction residual; stability removes only the drift. The observed uncertainty is an actual sampling RMS, not a bound on every outcome. The reported numbers enter as empirical data, from which finite agreement is proved, rather than as an assumed agreement conclusion.</p></div>
+      <p class="source-discipline"><strong>Source discipline.</strong> Read the <a href="../../PhysicsLogic/Papers/PoundRebka1960.lean">Lean semantics</a>, <a href="../../PhysicsLogic/Papers/PoundRebka1960/SourceMap.lean">source map</a>, <a href="../../PhysicsLogic/Papers/PoundRebka1960/Coverage.lean">coverage proof</a>, and <a href="../../PhysicsLogic/Papers/PoundRebka1960/Fidelity.lean">independent fidelity ledger</a>. The archived <a href="https://doi.org/10.1103/PhysRevLett.4.337">original experiment</a> supplies the observations. Its cited <a href="https://doi.org/10.1103/PhysRevLett.4.274">Pound-Rebka temperature paper</a> supplies the thermal calibration argument; <a href="https://doi.org/10.1103/PhysRevLett.4.341">Josephson's separate paper</a> supplies the mass-change explanation and is not relabeled a reference of the main article. Response representation, analytic domains, local error controls, a sampling law and its match to reported uncertainty, imported gravity prediction, and interpretive bridges remain explicit inputs. Raw counts and unrounded reductions are not reconstructed from the printed summary.</p>
+    </header>
+    <nav class="toc" aria-label="Contents"><a href="#architecture">1 · Architecture</a><a href="#counts">2 · Counts and gain</a><a href="#thermal">3 · Thermal correction</a><a href="#controls">4 · Reversal and control</a><a href="#agreement">5 · Statistics and report</a><a href="#physical-controls">6 · Counterexamples</a><a href="#independent-consumer">7 · Independent reuse</a><a href="#scope">8 · Scope</a><a href="#formal-ledger">A · Audit</a></nav>
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Physical records precede inference and interpretation</h2></div>
+        <p>The reconstruction keeps the first four days' Table I distinct from the final ten-day report. It preserves the printed ratio without equating it to the exact quotient of the printed shifts. Thirty-three fidelity boundaries include fourteen new count, calibration, thermal, reversal, statistical, and numerical distinctions. An independent client uses the public measurement library to demonstrate when extra temperature records determine a gravity parameter and when identical counts do not. Neither that idealized decoder nor a constructed counterexample is attributed to the historical apparatus.</p>
+        <p class="lead">Apparatus, calibration, systematic controls, and reversal observations are independent roots. Their data feed offset diagnosis and calibrated extraction. A separate inversion-stability premise and an imported prediction enter the controlled-agreement route. Interpretation and model support follow only through explicit bridges. The eight-route dependency graph is unchanged; its calculation inputs have been deepened into physical records, domains, and observations.</p>
+        <p><code>OffsetDiagnosisCalculation</code> supplies reversal dynamics and sampled-area data, not the offset conclusion. <code>GravityIsolationCalculation</code> supplies physical detunings and the difference readout, not an assumed gravitational identification. <code>ObservedShiftCalculation</code> supplies record correspondence and sampling moments; calibration and controls still have to be supplied. <code>AgreementCalculation</code> supplies the reported numerical data, not the agreement inequality. Every substantive coverage step recovers its exact selected atoms from <code>ClaimsHold</code>; route certificates establish predecessor availability only.</p>
+      </section>
+      <section id="counts">
+        <div class="section-head"><span class="section-number">02</span><h2>Counts become a detuning estimate only through a response and calibration</h2></div>
+        <p>The source and absorber use the recoil-free Fe-57 gamma resonance. Distinct gates are centered on opposite maximum velocities of the sinusoidally moving source. Counts and live exposure belong to each gate separately. The source profile is normalized and the absorber transmission lies between zero and one; no universal Lorentzian shape is assumed.</p>
+        <div class="equation" id="eq-gated-counts">
+          N_+, N_- are natural-number counts; t_+&gt;0; t_-&gt;0.<br>
+          C = N_+/t_+ - N_-/t_-.<br>
+          Only equal exposures t_+=t_-=t give C=(N_+-N_-)/t.
+        </div>
+        <div class="equation" id="eq-resonant-response">
+          R(delta) = b + I * integral rho(nu)*A(nu+delta) dnu.<br>
+          I&gt;0; b&gt;=0; rho&gt;=0; integral rho dnu=1; 0&lt;=A&lt;=1.<br>
+          Source and response integrability are explicit physical-domain inputs.
+        </div>
+        <div class="equation" id="eq-quarter-cycle-gates">
+          G_+(delta) = (2/pi) * integral_[-pi/4,pi/4] R(delta+a*cos(phi)) dphi.<br>
+          G_-(delta) = (2/pi) * integral_[-pi/4,pi/4] R(delta-a*cos(phi)) dphi.<br>
+          F(delta)=G_+(delta)-G_-(delta); s=F'(0); L(delta)=F(delta)-F(0)-s*delta.<br>
+          a&gt;0, positive line width, gate integrability, and actual differentiability are required.
+        </div>
+        <p>Calibration uses known opposite first-order Doppler inputs. The observed positive and negative calibration contrasts are themselves computed from gated counts and exposures. Their difference determines a nonzero gain only when the measured contrast difference is nonzero. Their sum still contains the common zero offset.</p>
+        <div class="equation" id="eq-calibration">
+          q=v/c; 0&lt;v&lt;c; k_hat=(C_cal_plus-C_cal_minus)/(2*q); k_hat!=0.<br>
+          C_cal_plus=s*(d_0+q)+b_0+r_plus; C_cal_minus=s*(d_0-q)+b_0+r_minus.<br>
+          k_hat=s+(r_plus-r_minus)/(2*q).<br>
+          With both residuals zero, the center estimate is d_0+b_0/s, not necessarily d_0.<br>
+          Opposite q are a first-order Doppler convention, not an exact finite-velocity relativistic identity.
+        </div>
+        <div class="equation" id="eq-calibration-residual">
+          k_hat = s + [L(d_0+q)+eta_plus-L(d_0-q)-eta_minus]/(2*q).<br>
+          eta_plus and eta_minus are actual measured-minus-response calibration residuals.<br>
+          Local gain transfer and nonlinearity remain separate from the calibration arithmetic.
+        </div>
+        <p>The original experiment devoted substantial running time to calibration and used calibrations representative of operating periods. The formalization retains a period-specific measured gain and an explicit bound on its difference from the local response slope. Frequency of calibration alone does not prove that bound.</p>
+      </section>
+      <section id="thermal">
+        <div class="section-head"><span class="section-number">03</span><h2>Recoil-free emission is not temperature-independent emission</h2></div>
+        <p>Unchanged phonon occupation numbers do not imply unchanged lattice energy after the emitting nucleus loses mass. Josephson's explanation is represented as a first-order perturbative model. The independent Pound-Rebka temperature argument yields a negative heat-capacity coefficient under a separately stated harmonic energy-sharing relation. Kinetic and internal energies must use a consistent mass normalization.</p>
+        <div class="equation" id="eq-recoil-free-energy">
+          Delta m=-E_0/c^2; Delta E_lattice=-(Delta m/m)*K.<br>
+          E_emitted=E_0-Delta E_lattice; (E_emitted-E_0)/E_0=-K/(m*c^2).<br>
+          Phonon occupations can remain unchanged while K&gt;0 makes this shift nonzero.<br>
+          This is a first-order mass-change model, not an exact finite-mass identity.
+        </div>
+        <div class="equation" id="eq-temperature-coefficient">
+          f(T)=-K(T)/(m*c^2); harmonic sharing: K(T)=U(T)/2.<br>
+          U'(T)=C_L(T) implies f'(T)=-C_L(T)/(2*m*c^2).<br>
+          Positive mass, light speed, and lattice heat capacity make the coefficient negative.<br>
+          The sharing and derivative inputs are separate from recoil-free occupation conservation.
+        </div>
+        <p>The actual thermal correction averages shifts, not merely temperatures. Source and absorber may have different lattice laws; both are referenced to the same chosen temperature. Thermometer accuracy and approximation error remain distinct.</p>
+        <div class="equation" id="eq-thermal-correction">
+          w_j&gt;=0; sum_j w_j=1; T_sj,T_aj,T_ref&gt;0.<br>
+          theta_j=[f_s(T_sj)-f_s(T_ref)]-[f_a(T_aj)-f_a(T_ref)].<br>
+          theta=sum_j w_j*theta_j; theta_hat=alpha*measured_mean(T_s-T_a).<br>
+          |theta-theta_hat| &lt;= epsilon_linear + |alpha|*epsilon_thermometer.<br>
+          The bound requires pointwise linearization control and measured mean-temperature accuracy.<br>
+          The selected thermometer accuracy is at most 0.03 C; it is not a sampling RMS.
+        </div>
+        <p>For a nonlinear lattice law, equal mean temperatures need not cancel the weighted shift. The countermodel uses source temperatures 1 and 3, absorber temperatures 2 and 2, and K(T)=T^2. Both means are 2, yet the actual thermal shift is nonzero. This is a constructed inference diagnostic, not a model of the experimental iron.</p>
+      </section>
+      <section id="controls">
+        <div class="section-head"><span class="section-number">04</span><h2>Reversal removes a stable offset, not every reconstruction error</h2></div>
+        <p>Each counting period computes its corrected shift from the measured contrast, nonzero calibrated gain, and estimated thermal correction. Physical detuning separately contains intrinsic offset, signed one-way gravity, and actual thermal shift.</p>
+        <div class="equation" id="eq-count-estimator">
+          y=C/k_hat-theta_hat; delta=b_intrinsic+direction*g+theta.<br>
+          eta=C-F(delta); Delta k=s-k_hat.<br>
+          e=[F(0)+Delta k*delta+L(delta)+eta]/k_hat+(theta-theta_hat).<br>
+          Therefore y=direction*g+b_intrinsic+e.<br>
+          Zero contrast, gain transfer, line nonlinearity, count residual, and thermal residual are all retained.
+        </div>
+        <div class="equation" id="eq-weighted-reversal">
+          Each orientation has nonnegative period weights summing to one.<br>
+          Y_up=g+B_up+E_up; Y_down=-g+B_down+E_down.<br>
+          D=Y_up-Y_down=2*g+(B_up-B_down)+(E_up-E_down).<br>
+          A=(Y_up+Y_down)/2=(B_up+B_down)/2+(E_up+E_down)/2.<br>
+          Inversion stability B_up=B_down removes only the intrinsic-offset drift.
+        </div>
+        <div class="equation" id="eq-gravity-error">
+          Under physical reversal and inversion stability, D=2*g+E_up-E_down.<br>
+          An independent bound |E_up-E_down|&lt;=epsilon gives |D/2-g|&lt;=epsilon/2.<br>
+          A reported sampling RMS does not supply that deterministic residual bound.
+        </div>
+        <p>The close-baseline check is distinct from the tower and samples only part of the absorber area. Its agreement with the reversal average is a qualified diagnostic, not a derivation of inversion stability. The near-source monitor uses its own absorber and path; its stability does not automatically establish stability of the main source-absorber offset.</p>
+        <div class="equation" id="eq-partial-area">
+          Patch areas=(2,1,1); offsets=(0,-4,4); sampled area=2 of total 4.<br>
+          Close weights=(1,0,0); up weights=(1/2,3/8,1/8); down weights=(1/2,1/8,3/8).<br>
+          Close offset=0=(B_up+B_down)/2, but B_up=-1 and B_down=1.<br>
+          Exact half-area diagnostic agreement need not imply unchanged full weighted offset.
+        </div>
+        <p><code>OriginalReversalAverageFormulaAt</code> and <code>OriginalReversalDifferenceFormulaAt</code> are now evaluations of actual corrected records. <code>physical_reversal_and_partial_area_data_derive_the_offset_diagnosis</code> and <code>actual_reversal_dynamics_and_stability_isolate_gravity_with_residuals</code> derive their physical qualifications. The controlled result retains calibrated counts, actual sampling uncertainty, and the gravity reconstruction residual.</p>
+      </section>
+      <section id="agreement">
+        <div class="section-head"><span class="section-number">05</span><h2>Sampling uncertainty, printed observations, and gravity prediction remain distinct</h2></div>
+        <p>The independent Einstein-model prediction keeps the physical 74-foot tower, six-inch control, and reversal-effective 148-foot comparison distinct. The weak-field potential and frequency laws are imported from the separately archived Einstein 1911 paper, not presented as literal equations of the 1960 report.</p>
+        <div class="equation" id="eq-prediction">
+          h_two=2*h_one; h_one=74 feet; h_two=148 feet.<br>
+          DeltaPhi=g_local*h; predicted fractional shift=-DeltaPhi/c^2.<br>
+          Positive g_local, h, and c imply a negative sign; the reported two-way prediction is -4.92*10^-15.<br>
+          The geometry does not by itself supply the potential or frequency law.
+        </div>
+        <p>A supplied probability measure ranges over repeated count and calibration records. Its estimator is the same weighted reversal difference, not an independently assigned random number. Positive exposures, nonzero gain, normalization, and integrable first, second, and cross moments are required. Identifying its RMS with the reported uncertainty is an explicit statistical input; neither Poisson independence nor a confidence-coverage claim is silently assumed.</p>
+        <div class="equation" id="eq-sampling-rms">
+          D(omega)=Y_up(omega)-Y_down(omega); mu=integral D dP.<br>
+          sigma^2=integral (D-mu)^2 dP; sigma=sqrt(sigma^2).<br>
+          Var(D)=Var(Y_up)+Var(Y_down)-2*Cov(Y_up,Y_down).<br>
+          Only zero covariance permits addition of the two orientation variances.<br>
+          P is a probability measure; the actual count estimators have the required finite moments.
+        </div>
+        <div class="equation" id="eq-statistical-controls">
+          Constructed count outcomes D=(0,2,-2) have probabilities (3/4,1/8,1/8).<br>
+          Mean=0; variance=1; RMS=1; an observed D=2 has probability 1/8 and lies outside one RMS.<br>
+          Shared orientation noise can have both variances 1 and covariance 1, but reversal variance 0.<br>
+          Gains 3 and 5 with equal probability have mean 4, but mean(4/gain)=16/15, not 1.
+        </div>
+        <p>All fourteen rows of Table I are encoded as printed, with their direction, observed shift, quoted statistical error, thermal correction, corrected shift, and simultaneous-calibration marker. The table covers the first four days, whereas the final value uses about ten days. The formalization does not infer undocumented weights or covariance from the displayed errors.</p>
+        <div class="equation" id="eq-four-day-table">
+          First-four-day means, in 10^-15 units: up=-19.7 +/- 0.8; down=-15.5 +/- 0.8.<br>
+          Reported average=-17.6 +/- 0.6; reported difference=-4.2 +/- 1.1.<br>
+          These are not the final ten-day observations and uncertainties.
+        </div>
+        <div class="equation" id="eq-final-report">
+          Final two-way shift=-(5.13 +/- 0.51)*10^-15; prediction=-4.92*10^-15.<br>
+          |-5.13-(-4.92)|=0.21&lt;=0.51; measured and predicted values are not equal.<br>
+          Separately printed ratio=1.05 +/- 0.10; exact printed-shift quotient=513/492!=1.05.<br>
+          |1.05-513/492|&lt;=0.10 and |1.05-1|&lt;=0.10.<br>
+          Compatibility at the reported scale is not an exact quotient or a recovered rounding certificate.
+        </div>
+        <div class="equation" id="eq-printed-row-rounding">
+          Last upward row prints observed=-10.5, correction=-10.6, corrected=-21.0.<br>
+          The displayed addends sum to -21.1, not -21.0.<br>
+          Constructed unrounded values -10.46-10.56=-21.02 are each within 0.05 of the displayed entries.<br>
+          This proves possible rounding compatibility, not recovered raw data or an author-approved correction.
+        </div>
+        <p><code>numerical_report_comparison_establishes_finite_shift_and_ratio_agreement</code> proves the numerical comparisons from observed-value inputs. The source map marks those inputs as imported empirical evidence. The final result still requires an independent inversion-stability premise, calibrated response and temperature controls, physical reversal, imported prediction, and the qualified offset diagnosis.</p>
+      </section>
+      <section id="physical-controls">
+        <div class="section-head"><span class="section-number">06</span><h2>Fourteen additional boundaries are inhabited physical tests</h2></div>
+        <p>These extend the existing nineteen geometry, premise, prediction, and interpretation boundaries. Each new row is backed by a Lean witness or an exact numerical distinction. The constructions test logical sufficiency, not whether the historical authors made the rejected inference.</p>
+        <table id="counting-boundaries"><caption class="table-caption">New count-level fidelity boundaries</caption><thead><tr><th>Retained physical content</th><th>Stronger conclusion rejected</th></tr></thead><tbody>
+          <tr><td>100 counts in exposure 1; 200 in exposure 2</td><td>A raw count difference is the rate contrast.</td></tr>
+          <tr><td>Opposite calibrated contrasts and nonzero gain</td><td>The center is free of an unknown zero offset.</td></tr>
+          <tr><td>Opposite nonzero applied velocities</td><td>The measured sensitivity is nonzero.</td></tr>
+          <tr><td>Actual two-point calibration of a cubic response</td><td>The nonlinear remainder vanishes.</td></tr>
+          <tr><td>Unchanged phonon occupations with positive kinetic energy</td><td>Recoil-free emission has zero thermal shift.</td></tr>
+          <tr><td>Equal weighted mean temperatures with nonlinear energy</td><td>The weighted thermal correction is zero.</td></tr>
+          <tr><td>Exact agreement of a half-area check with the reversal average</td><td>The full weighted offset is stable.</td></tr>
+          <tr><td>Identical calibrated records in distinct physical detunings</td><td>The gravitational shift is uniquely determined without offset control.</td></tr>
+          <tr><td>A probability law with actual count estimator and RMS 1</td><td>Every observed deviation is at most 1.</td></tr>
+          <tr><td>Two orientation variances with nonzero covariance</td><td>The reversal variance is their sum.</td></tr>
+          <tr><td>An unbiased nonzero gain estimator</td><td>Its inverse-calibrated estimate is unbiased.</td></tr>
+          <tr><td>The literal first-four-day table</td><td>Its numbers are the final ten-day report.</td></tr>
+          <tr><td>The literal last-row displayed values</td><td>They satisfy exact displayed additive arithmetic.</td></tr>
+          <tr><td>The separately printed ratio and shifts</td><td>The ratio is their exact quotient.</td></tr>
+        </tbody></table>
+        <p>The stable-gravity and drifting-offset counting witnesses have nonzero gain and valid thermal data, but their transparent response is only a counting-law diagnostic. They are not claimed to satisfy a successful calibration of the full mean response. Likewise the finite noise law is a sampling counterexample, not an estimate of the experiment's actual noise distribution.</p>
+      </section>
+      <section id="independent-consumer">
+        <div class="section-head"><span class="section-number">07</span><h2>The public measurement API is useful outside this paper</h2></div>
+        <p><a href="../../tests/consumer/PhysicsLogicConsumer/MeasurementRecords.lean">The separate consumer</a> imports no paper module or production countermodel. It constructs its own affine mean-response experiment with a common positive gain and intrinsic offset, two opposite Doppler references, and independently recorded temperatures. Two audited public API uses establish determination with thermometry and reject determination without it.</p>
+        <div class="equation" id="eq-independent-gravity-decoder">
+          Detuning and gravity numbers use constructed 10^-15 units; T denotes an offset in kelvin.<br>
+          C_up=k*(b+g+alpha*T_up); C_down=k*(b-g+alpha*T_down).<br>
+          C_cal_plus=k*(d_0+q); C_cal_minus=k*(d_0-q); q=4; alpha=-2.<br>
+          k_hat=(C_cal_plus-C_cal_minus)/(2*q)=k.<br>
+          g_hat=[C_up/k_hat-alpha*T_up-(C_down/k_hat-alpha*T_down)]/2=g.<br>
+          The affine mean-response law, common gain, and stable intrinsic offset are explicit model restrictions.
+        </div>
+        <div class="equation" id="eq-independent-ambiguous-records">
+          Model A: g=-1, T_up=1/2, T_down=-1/2; model B: g=-2, T_up=T_down=0.<br>
+          Both have b=-6, k=5, d_0=-4 and identical count-contrast and calibration records.<br>
+          Absolute temperatures are 300+T and positive in both models.<br>
+          Thermometry distinguishes them; counts and calibration alone do not determine g.<br>
+          These are constructed mean-response models, not a noise-free reconstruction of the historical experiment.
+        </div>
+        <p>The <code>RecordAccessContext</code> theorem <code>calibrated_decoder_determines_record_value</code> checks the decoder on every admitted state. <code>ambiguous_record_does_not_determine_a_value</code> uses two admitted states with the same record and different gravity values. Thus the usefulness test concerns actual maps and their fibers, not whether a record is named a measurement. In the paper-local core an ideal additional residual-reference channel similarly determines gravity under inversion stability; that channel is explicitly not claimed to have existed in the 1960 experiment.</p>
+      </section>
+      <section id="scope">
+        <div class="section-head"><span class="section-number">08</span><h2>Finite agreement is not an exact law or a complete theory</h2></div>
+        <p><code>EstablishedControlledRedshiftAgreement</code> retains the original reversal arithmetic, calibrated observed shift, sampling RMS, qualified offset diagnosis, independent inversion stability, two-way prediction geometry, and reported values. <code>RedshiftInterpretationBridge</code> gives the detected gravitational-frequency interpretation only as an additional premise. <code>EstablishedQualifiedRedshiftResult</code> also retains the stated need for a different arrangement to gain substantially higher precision.</p>
+        <p><code>qualified_result_realizes_model_support_only_through_bridge</code> requires separately accessible and obtained evidence plus an explicit support bridge. <code>model_support_reaches_gravity_theory_only_with_explicit_transfer</code> requires another transfer to the containing theory. The shared <code>ControlledResonanceModelTest</code> is genuinely used, but it does not erase the distinct physical content of a gamma-redshift agreement and a nuclear-anisotropy null bound. Exact local position invariance and a complete equivalence principle are not conclusions.</p>
+        <p>The formalization captures conditional experimental logic. It does not prove a microscopic lattice or nuclear theory, reconstruct unpublished raw counts, establish a universal line shape, derive the actual sampling distribution, certify confidence coverage, or turn the reported RMS into a deterministic error budget.</p>
+      </section>
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Complete semantic ledger</h2></div>
+        <p>Coverage treats certificates as dependency-availability witnesses only. The four source roots are premise-free; offset diagnosis, observed shift, reported values, controlled agreement, qualified interpretation, and model support each reopen their exact <code>ClaimsHold</code> premise maps before applying a named paper-local theorem. The source map separately audits the graph, early and late independent inputs, exact result rules, and transitive predecessor use.</p>
+        <p><strong>Primary theorems:</strong> systematic_controls_require_distinct_baseline_control; reversal_observation_requires_distinct_geometry; reversal_average_and_close_baseline_calculation_establish_qualified_offset_diagnosis; offset_diagnosis_calculation_retains_original_reversal_average_formula; offset_diagnosis_calculation_establishes_diagnosis_and_average_formula; gravity_isolation_calculation_retains_original_reversal_difference_formula; calibration_controls_and_reversal_extract_observed_shift; agreement_calculation_retains_reported_two_way_shift_values; predicted_shift_calculation_retains_two_way_prediction_geometry; reversal_controls_and_calculations_establish_redshift_agreement; controlled_agreement_and_interpretation_establish_qualified_result; qualified_result_realizes_model_support_only_through_bridge; model_support_reaches_gravity_theory_only_with_explicit_transfer; controlled_result_retains_original_reversal_arithmetic; qualified_result_retains_original_reversal_arithmetic; qualified_result_retains_two_way_prediction_geometry; qualified_result_retains_inversion_stability_uncertainty_and_scope; qualified_result_retains_inexact_offset_diagnosis; qualified_result_retains_noncollapsed_reversal_and_baseline.</p>
+        <p><strong>Countermodel theorems:</strong> named_reversal_relations_do_not_supply_original_arithmetic_formulas; named_two_way_prediction_relation_does_not_supply_original_height_formula; named_reversal_relations_do_not_supply_distinct_directions; named_reversal_relations_do_not_supply_distinct_records; named_close_baseline_relation_does_not_supply_distinct_control; reversal_observation_does_not_supply_inversion_stability; reversal_records_without_calibration_and_controls_do_not_supply_observed_shift; close_baseline_offset_agreement_does_not_supply_inversion_stability; finite_uncertainty_agreement_does_not_supply_exact_shift_equality; named_agreement_does_not_supply_reported_ratio_value; redshift_model_support_does_not_supply_gravity_theory_support_without_transfer.</p>
+        <p><strong>Coverage theorems:</strong> every_source_claim_has_semantics; predicted_shift_atom_retains_two_way_prediction_geometry; apparatus_route_is_semantically_realized; calibration_route_is_semantically_realized; controls_route_is_semantically_realized; reversal_route_is_semantically_realized; offset_diagnosis_route_is_semantically_realized; controlled_agreement_route_is_semantically_realized; qualified_interpretation_route_is_semantically_realized; evidence_support_route_is_semantically_realized; route_semantic_realization_is_exhaustive.</p>
+        <p><strong>Source-map audits:</strong> argument_wellFormed; argument_auditable; routes_wellFormed; controlled_agreement_route_exposes_reversal_arithmetic_formula_package; routes_have_exact_predecessor_graph; early_source_inputs_and_contracts_are_independent_hypotheses; late_source_inputs_and_contracts_are_independent_hypotheses; result_steps_apply_selected_inputs_and_contracts; dependent_routes_consume_certified_predecessor_outputs; prediction_retains_imported_result_status; interpretation_retains_explicit_bridge_status; precision_scope_retains_author_expectation; controlled_result_depends_on_qualified_offset_diagnosis; observed_shift_consumes_calibration_controls_and_reversal; controlled_agreement_route_exposes_reported_two_way_shift_values.</p>
+        <p><strong>Atoms:</strong> apparatusSetup, sensitivityCalibration, systematicControlPackage, reversalObservation, offsetDiagnosisCalculation, qualifiedOffsetDiagnosis, stableInherentOffsetAssumption, gravityIsolationCalculation, observedShiftCalculation, calibratedObservedShift, predictedShiftCalculation, agreementCalculation, reportedTwoWayShiftValues, controlledRedshiftAgreement, reversalArithmeticFormulaPackage, redshiftInterpretationBridge, precisionScope, qualifiedRedshiftResult, evidenceAccessible, evidenceObtained, supportBridge, redshiftModelSupport.</p>
+        <p><strong>Claims:</strong> apparatus, calibration, controls, reversal, offsetDiagnosisCalculation, offsetDiagnosis, offsetAssumption, isolation, observedCalculation, observedShift, predictedShift, agreement, reportedValues, controlledResult, reversalArithmetic, interpretation, scope, qualifiedResult, accessibleEvidence, obtainedEvidence, supportBridge, modelSupport.</p>
+        <p><strong>Steps:</strong> stateApparatus, stateCalibration, stateControls, recordReversal, supplyOffsetDiagnosisCalculation, deriveOffsetDiagnosis, stateOffsetAssumption, supplyIsolationCalculation, supplyObservedCalculation, deriveObservedShift, supplyPrediction, supplyAgreementCalculation, deriveReportedValues, deriveControlledResult, retainReversalArithmeticFormulaPackage, stateInterpretation, retainPrecisionScope, deriveQualifiedResult, stateAccessibleEvidence, stateObtainedEvidence, stateSupportBridge, deriveModelSupport.</p>
+        <p><strong>Routes:</strong> apparatus, calibration, controls, reversal, offsetDiagnosis, controlledAgreement, qualifiedInterpretation, evidenceSupport. <strong>Kinds:</strong> apparatusConstruction, dopplerCalibration, systematicControl, invertedObservation, qualifiedOffsetControl, redshiftExtraction, qualifiedInterpretation, epistemicSupport.</p>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (106)</h3><p class="identifier-run"><code>equal_exposures_reduce_rate_contrast_to_count_difference</code>, <code>the_transmitted_rate_is_nonnegative</code>, <code>opposite_doppler_differences_compute_the_gain_and_its_residual</code>, <code>the_doppler_sum_retains_the_center_and_common_offset</code>, <code>exact_opposite_doppler_calibration_does_not_remove_an_unknown_zero_offset</code>, <code>the_mass_change_derives_the_negative_fractional_thermal_shift</code>, <code>harmonic_energy_sharing_and_heat_capacity_give_the_source_temperature_coefficient</code>, <code>positive_lattice_heat_capacity_makes_the_frequency_coefficient_negative</code>, <code>the_temperature_correction_retains_calculated_and_measured_errors</code>, <code>the_counting_estimator_retains_response_calibration_and_thermal_residuals</code>, <code>a_counting_period_separates_gravity_offset_and_reconstruction_error</code>, <code>the_observed_calibration_slope_retains_both_line_and_counting_errors</code>, <code>normalized_counting_weights_have_an_actual_positive_weight_period</code>, <code>normalized_period_weighting_preserves_the_gravity_coefficient</code>, <code>reversal_difference_retains_offset_drift_and_the_full_reconstruction_residual</code>, <code>inversion_stability_removes_only_the_intrinsic_offset_drift</code>, <code>reversal_averaging_cancels_gravity_but_retains_common_residuals</code>, <code>an_independent_residual_bound_gives_a_gravity_error_bound</code>, <code>indistinguishable_reversal_records_with_different_gravity_exclude_unique_determination</code>, <code>exact_residual_reference_and_inversion_stability_determine_the_gravity_parameter</code>, <code>the_actual_reversal_mean_is_the_difference_of_orientation_means</code>, <code>rms_squared_is_the_actual_nonnegative_variance</code>, <code>reversal_variance_retains_orientation_covariance</code>, <code>uncorrelated_orientation_estimates_add_variances</code>, <code>systematic_controls_require_distinct_baseline_control</code>, <code>reversal_observation_requires_distinct_geometry</code>, <code>calibration_and_temperature_controls_realize_actual_counting_records</code>, <code>corrected_record_labels_evaluate_the_actual_weighted_counting_estimates</code>, <code>physical_reversal_and_partial_area_data_derive_the_offset_diagnosis</code>, <code>reversal_average_and_close_baseline_calculation_establish_qualified_offset_diagnosis</code>, <code>offset_diagnosis_calculation_retains_original_reversal_average_formula</code>, <code>offset_diagnosis_calculation_establishes_diagnosis_and_average_formula</code>, <code>actual_reversal_dynamics_and_stability_isolate_gravity_with_residuals</code>, <code>gravity_isolation_calculation_retains_original_reversal_difference_formula</code>, <code>calibration_controls_and_reversal_extract_observed_shift</code>, <code>the_final_displayed_ratio_and_quotient_are_compatible_but_not_identical</code>, <code>the_four_day_table_and_final_ten_day_report_are_distinct_data</code>, <code>the_last_upward_row_does_not_have_exact_displayed_additive_arithmetic</code>, <code>the_nonexact_printed_row_is_compatible_with_an_exact_unrounded_sum</code>, <code>agreement_calculation_retains_reported_two_way_shift_values</code>, <code>numerical_report_comparison_establishes_finite_shift_and_ratio_agreement</code>, <code>the_printed_ratio_is_not_the_exact_quotient_of_the_printed_shifts</code>, <code>the_calibrated_report_retains_rms_as_a_sampling_moment</code>, <code>predicted_shift_calculation_retains_two_way_prediction_geometry</code>, <code>predicted_shift_calculation_retains_einstein_potential_formula</code>, <code>reversal_effective_baseline_doubles_gravitational_potential</code>, <code>positive_gravity_and_height_imply_negative_two_way_redshift</code>, <code>two_way_prediction_is_twice_one_way_potential_shift</code>, <code>reversal_controls_and_calculations_establish_redshift_agreement</code>, <code>controlled_agreement_and_interpretation_establish_qualified_result</code>, <code>qualified_result_realizes_model_support_only_through_bridge</code>, <code>model_support_reaches_gravity_theory_only_with_explicit_transfer</code>, <code>controlled_result_retains_original_reversal_arithmetic</code>, <code>qualified_result_retains_original_reversal_arithmetic</code>, <code>qualified_result_retains_two_way_prediction_geometry</code>, <code>qualified_result_retains_einstein_potential_prediction</code>, <code>qualified_result_retains_negative_two_way_redshift</code>, <code>qualified_result_retains_inversion_stability_uncertainty_and_scope</code>, <code>controlled_result_retains_calibrated_counts_sampling_rms_and_the_gravity_residual</code>, <code>the_calibrated_observation_contains_actual_nonzero_sensitivity_periods</code>, <code>qualified_result_retains_inexact_offset_diagnosis</code>, <code>qualified_result_retains_noncollapsed_reversal_and_baseline</code>, <code>pound_rebka_controlled_agreement_realizes_nonvacuous_resonance_test</code>, <code>pound_rebka_reversal_inputs_realize_source_structural_resonance_explanation</code>, <code>source_structural_pound_rebka_resonance_retains_original_formulas</code>, <code>pound_rebka_resonance_test_preserves_inversion_stability_and_finite_agreement</code>, <code>pound_rebka_resonance_and_explicit_bridge_establish_selected_model_support</code>, <code>weak_field_two_way_prediction_is_nonvacuously_realized</code>, <code>correct_two_way_geometry_does_not_supply_potential_height_law</code>, <code>potential_height_law_does_not_supply_einstein_frequency_prediction</code>, <code>one_way_height_does_not_supply_two_way_frequency_prediction</code>, <code>reported_prediction_mantissa_does_not_supply_einstein_formula</code>, <code>unsigned_potential_frequency_formula_does_not_fix_redshift_sign</code>, <code>named_agreement_does_not_supply_reported_ratio_value</code>, <code>named_reversal_relations_do_not_supply_original_arithmetic_formulas</code>, <code>named_two_way_prediction_relation_does_not_supply_original_height_formula</code>, <code>named_reversal_relations_do_not_supply_distinct_directions</code>, <code>named_reversal_relations_do_not_supply_distinct_records</code>, <code>named_close_baseline_relation_does_not_supply_distinct_control</code>, <code>reversal_observation_does_not_supply_inversion_stability</code>, <code>reversal_records_without_calibration_and_controls_do_not_supply_observed_shift</code>, <code>close_baseline_offset_agreement_does_not_supply_inversion_stability</code>, <code>finite_uncertainty_agreement_does_not_supply_exact_shift_equality</code>, <code>redshift_model_support_does_not_supply_gravity_theory_support_without_transfer</code>, <code>unequal_live_exposures_make_raw_count_differences_misleading</code>, <code>actual_opposite_counts_determine_sensitivity_but_not_an_unknown_zero_offset</code>, <code>opposite_applied_velocities_do_not_guarantee_nonzero_measured_sensitivity</code>, <code>two_point_calibration_does_not_eliminate_a_nonlinear_response_remainder</code>, <code>unchanged_phonon_occupations_do_not_remove_the_thermal_frequency_shift</code>, <code>the_quadratic_lattice_has_actual_harmonic_sharing_and_heat_capacity</code>, <code>equal_mean_temperatures_do_not_remove_a_nonlinear_thermal_shift</code>, <code>a_half_area_offset_check_can_agree_exactly_while_the_full_weighted_offset_changes</code>, <code>the_reference_temperature_history_is_controlled</code>, <code>the_counting_diagnostic_period_has_nonzero_gain_and_valid_temperatures</code>, <code>a_valid_single_period_has_a_normalized_series</code>, <code>the_stable_and_drifting_experiments_have_the_actual_reversal_detunings</code>, <code>the_same_calibrated_counting_records_do_not_determine_gravity_without_offset_control</code>, <code>the_counting_noise_law_is_a_probability_measure</code>, <code>every_real_count_statistic_is_integrable_for_the_finite_noise_law</code>, <code>the_counting_noise_expectation_is_the_actual_weighted_sum</code>, <code>the_noisy_raw_counts_have_a_valid_sampling_domain</code>, <code>the_repeated_count_estimates_are_unbiased_but_have_nonzero_variance</code>, <code>a_nonzero_probability_count_outcome_can_lie_outside_one_rms</code>, <code>shared_orientation_noise_has_nonzero_covariance_but_zero_reversal_variance</code>, <code>correlated_orientation_noise_does_not_allow_variances_to_be_added</code>, <code>unbiased_sensitivity_does_not_make_the_inverse_calibrated_estimator_unbiased</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (17)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>predicted_shift_atom_retains_two_way_prediction_geometry</code>, <code>predicted_shift_atom_retains_einstein_potential_formula</code>, <code>predicted_shift_atom_doubles_one_way_gravitational_potential</code>, <code>predicted_shift_atom_has_negative_redshift_sign</code>, <code>observed_shift_atom_has_actual_counting_records_and_a_sampling_rms</code>, <code>controlled_result_atom_retains_the_actual_gravity_reconstruction_residual</code>, <code>reported_values_atom_does_not_identify_the_displayed_ratio_with_the_exact_quotient</code>, <code>apparatus_route_is_semantically_realized</code>, <code>calibration_route_is_semantically_realized</code>, <code>controls_route_is_semantically_realized</code>, <code>reversal_route_is_semantically_realized</code>, <code>offset_diagnosis_route_is_semantically_realized</code>, <code>controlled_agreement_route_is_semantically_realized</code>, <code>qualified_interpretation_route_is_semantically_realized</code>, <code>evidence_support_route_is_semantically_realized</code>, <code>route_semantic_realization_is_exhaustive</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (15)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>controlled_agreement_route_exposes_reversal_arithmetic_formula_package</code>, <code>routes_have_exact_predecessor_graph</code>, <code>early_source_inputs_and_contracts_are_independent_hypotheses</code>, <code>late_source_inputs_and_contracts_are_independent_hypotheses</code>, <code>result_steps_apply_selected_inputs_and_contracts</code>, <code>dependent_routes_consume_certified_predecessor_outputs</code>, <code>prediction_retains_imported_result_status</code>, <code>interpretation_retains_explicit_bridge_status</code>, <code>precision_scope_retains_author_expectation</code>, <code>controlled_result_depends_on_qualified_offset_diagnosis</code>, <code>observed_shift_consumes_calibration_controls_and_reversal</code>, <code>controlled_agreement_route_exposes_reported_two_way_shift_values</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (22)</h3><p class="identifier-run"><code>apparatusSetup</code>, <code>sensitivityCalibration</code>, <code>systematicControlPackage</code>, <code>reversalObservation</code>, <code>offsetDiagnosisCalculation</code>, <code>qualifiedOffsetDiagnosis</code>, <code>stableInherentOffsetAssumption</code>, <code>gravityIsolationCalculation</code>, <code>observedShiftCalculation</code>, <code>calibratedObservedShift</code>, <code>predictedShiftCalculation</code>, <code>agreementCalculation</code>, <code>reportedTwoWayShiftValues</code>, <code>controlledRedshiftAgreement</code>, <code>reversalArithmeticFormulaPackage</code>, <code>redshiftInterpretationBridge</code>, <code>precisionScope</code>, <code>qualifiedRedshiftResult</code>, <code>evidenceAccessible</code>, <code>evidenceObtained</code>, <code>supportBridge</code>, <code>redshiftModelSupport</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (22)</h3><p class="identifier-run"><code>apparatus</code>, <code>calibration</code>, <code>controls</code>, <code>reversal</code>, <code>offsetDiagnosisCalculation</code>, <code>offsetDiagnosis</code>, <code>offsetAssumption</code>, <code>isolation</code>, <code>observedCalculation</code>, <code>observedShift</code>, <code>predictedShift</code>, <code>agreement</code>, <code>reportedValues</code>, <code>controlledResult</code>, <code>reversalArithmetic</code>, <code>interpretation</code>, <code>scope</code>, <code>qualifiedResult</code>, <code>accessibleEvidence</code>, <code>obtainedEvidence</code>, <code>supportBridge</code>, <code>modelSupport</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (22)</h3><p class="identifier-run"><code>stateApparatus</code>, <code>stateCalibration</code>, <code>stateControls</code>, <code>recordReversal</code>, <code>supplyOffsetDiagnosisCalculation</code>, <code>deriveOffsetDiagnosis</code>, <code>stateOffsetAssumption</code>, <code>supplyIsolationCalculation</code>, <code>supplyObservedCalculation</code>, <code>deriveObservedShift</code>, <code>supplyPrediction</code>, <code>supplyAgreementCalculation</code>, <code>deriveReportedValues</code>, <code>deriveControlledResult</code>, <code>retainReversalArithmeticFormulaPackage</code>, <code>stateInterpretation</code>, <code>retainPrecisionScope</code>, <code>deriveQualifiedResult</code>, <code>stateAccessibleEvidence</code>, <code>stateObtainedEvidence</code>, <code>stateSupportBridge</code>, <code>deriveModelSupport</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (8)</h3><p class="identifier-run"><code>apparatus</code>, <code>calibration</code>, <code>controls</code>, <code>reversal</code>, <code>offsetDiagnosis</code>, <code>controlledAgreement</code>, <code>qualifiedInterpretation</code>, <code>evidenceSupport</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (8)</h3><p class="identifier-run"><code>apparatusConstruction</code>, <code>dopplerCalibration</code>, <code>systematicControl</code>, <code>invertedObservation</code>, <code>qualifiedOffsetControl</code>, <code>redshiftExtraction</code>, <code>qualifiedInterpretation</code>, <code>epistemicSupport</code></p></div>
+      </section>
+    </section>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="apparatus">
+        <h3 data-route-field="identifier"><code>apparatus</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>apparatusConstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateApparatus</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>apparatus</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="calibration">
+        <h3 data-route-field="identifier"><code>calibration</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>dopplerCalibration</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCalibration</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>calibration</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="controls">
+        <h3 data-route-field="identifier"><code>controls</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>systematicControl</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateControls</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>controls</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="reversal">
+        <h3 data-route-field="identifier"><code>reversal</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>invertedObservation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>recordReversal</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>reversal</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="offsetDiagnosis">
+        <h3 data-route-field="identifier"><code>offsetDiagnosis</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedOffsetControl</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>controls</code>, <code>reversal</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyOffsetDiagnosisCalculation</code>, <code>deriveOffsetDiagnosis</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>offsetDiagnosis</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="controlledAgreement">
+        <h3 data-route-field="identifier"><code>controlledAgreement</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>redshiftExtraction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>apparatus</code>, <code>calibration</code>, <code>controls</code>, <code>reversal</code>, <code>offsetDiagnosis</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateOffsetAssumption</code>, <code>supplyIsolationCalculation</code>, <code>supplyObservedCalculation</code>, <code>deriveObservedShift</code>, <code>supplyPrediction</code>, <code>supplyAgreementCalculation</code>, <code>deriveReportedValues</code>, <code>deriveControlledResult</code>, <code>retainReversalArithmeticFormulaPackage</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>reversalArithmetic</code>, <code>controlledResult</code>, <code>reportedValues</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="qualifiedInterpretation">
+        <h3 data-route-field="identifier"><code>qualifiedInterpretation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>controlledAgreement</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateInterpretation</code>, <code>retainPrecisionScope</code>, <code>deriveQualifiedResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scope</code>, <code>qualifiedResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="evidenceSupport">
+        <h3 data-route-field="identifier"><code>evidenceSupport</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>epistemicSupport</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>qualifiedInterpretation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateAccessibleEvidence</code>, <code>stateObtainedEvidence</code>, <code>stateSupportBridge</code>, <code>deriveModelSupport</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>modelSupport</code></span>.</p>
+        </article>
+      </section>
+    </main>
+  </article>
+</body>
+</html>

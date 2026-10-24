@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Bogner, Furnstahl, and Perry's 2007 similarity-renormalization-group analysis of nucleon–nucleon interactions.">
+  <title>Similarity Renormalization Group for Nucleon–Nucleon Interactions — The Logical Anatomy of Bogner–Furnstahl–Perry 2007</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 021</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Nuclear many-body theory</p>
+      <h1>Similarity Renormalization Group for Nucleon–Nucleon Interactions</h1>
+      <p class="subtitle">
+        The logical anatomy of continuous unitary flow, momentum decoupling,
+        two-body invariance, numerical convergence evidence, and omitted
+        three-body evolution
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> S. K. Bogner, R. J. Furnstahl, and R. J. Perry</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.BognerFurnstahlPerry2007</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">A parameter-continuous anti-Hermitian similarity flow drives a phase-equivalent nucleon–nucleon Hamiltonian toward momentum-space band diagonality while preserving selected two-body content and improving numerical convergence</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">7 routes · 20 semantic claims · 5 physical regimes · actual Hamiltonian commutators + strict Weinberg/Born threshold · 19 physical countermodels · explicit open three-body scope</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization follows seven source-ordered routes without
+          treating source order as one logical dependency chain. It first
+          selects a phase-equivalent nucleon–nucleon interaction and diagnoses the
+          unevolved problem: strong short-range repulsion and tensor forces create
+          strongly correlated wavefunctions and a nonperturbative few- and
+          many-body problem. The similarity-renormalization-group route then
+          introduces a unitary transformation between the initial and evolved
+          Hamiltonians, separately retains its continuous dependence on the
+          selected flow parameter, defines an anti-Hermitian generator from the
+          flow, and supplies the double-commutator evolution equation. In a selected
+          partial-wave momentum sector, a separate calculation finds the
+          far-off-diagonal term dominant, derives exponential suppression of those
+          matrix elements, and establishes a band-diagonal evolved Hamiltonian.
+          The observable route is deliberately two-layered: unitary transport
+          preserves selected two-body observable content, while phase shifts and
+          deuteron data are confirmed invariant only numerically and with an
+          explicit numerical-error qualification. Weinberg-eigenvalue analysis and
+          a finite oscillator-basis test then provide numerical evidence that
+          repulsive eigenvalues and short-range correlations are reduced and that
+          fixed-basis convergence improves. The final scope route uses a two-body-
+          only triton calculation. Its flow-dependent energy is attributed to the
+          omitted evolving three-body interaction, not to a failure of the
+          two-body unitary construction. Consistent three-body evolution is stated
+          to be available in principle but was not performed, and evolution of
+          non-Hamiltonian operators remains open. A shared-framework adapter
+          extracts the unitary-similarity decoupling pattern and grounds it in a
+          selected chiral nuclear Hamiltonian theory and two-nucleon world only
+          under explicit theory-use and world-representation hypotheses.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement,
+        dependency, equation, and epistemic qualifier in this edition is taken
+        only from <code>BognerFurnstahlPerry2007.lean</code>,
+        <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The selected
+        partial-wave momentum equation reproduced below is encoded as a
+        value-level Lean proposition; the upstream unitary-flow equations
+        remain paper-local relation propositions. Radial integrability remains
+        supplied mathematics, while the restricted integration domain, source
+        kernel, and dominance-qualified exponential factor are explicit.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#nuclear-problem">2 · Hard interaction</a>
+      <a href="#unitary-flow">3 · Unitary flow</a>
+      <a href="#momentum-decoupling">4 · Momentum decoupling</a>
+      <a href="#observables">5 · Two-body observables</a>
+      <a href="#convergence">6 · Convergence evidence</a>
+      <a href="#three-body-scope">7 · Three-body scope</a>
+      <a href="#shared-grounding">8 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>The source order contains independent post-flow branches</h2>
+        </div>
+
+        <p class="lead dropcap">
+          The hard-interaction diagnosis feeds the continuous unitary flow.
+          After that point the logic forks. Momentum suppression, two-body
+          observable preservation, numerical convergence evidence, and the
+          two-body-only triton scope diagnosis each consume the established flow
+          without supplying one another. The final synthesis assembles all six
+          substantive results while retaining their different epistemic statuses.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy">
+            <strong>Hard-interaction diagnosis</strong>
+            <span>short-range repulsion + tensor force → strong correlations and nonperturbative nuclear problem</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary">
+            <strong>Continuous unitary SRG flow</strong>
+            <span>unitary transform · anti-Hermitian generator · double commutator · evolved potential</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ forks into four branches</div>
+          <div class="route-node mode">
+            <strong>Momentum suppression</strong>
+            <span>selected partial wave · far-off-diagonal dominance · exponential suppression · band diagonality</span>
+          </div>
+          <div class="route-node extension">
+            <strong>Two-body observable preservation</strong>
+            <span>unitary content preservation · numerical phase-shift and deuteron checks · error qualification</span>
+          </div>
+          <div class="route-node entropy">
+            <strong>Numerical convergence evidence</strong>
+            <span>reduced repulsive eigenvalues · reduced correlations · improved fixed-basis convergence</span>
+          </div>
+          <div class="route-node primary">
+            <strong>Three-body scope</strong>
+            <span>two-body-only triton running · omitted induced three-body operator · future consistent evolution</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ all feed synthesis</div>
+          <div class="route-node entropy">
+            <strong>Complete qualified assessment</strong>
+            <span>hard problem · flow · suppression · observables · convergence · three-body scope</span>
+          </div>
+          <figcaption id="route-caption">
+            Figure 1. Six substantive routes feed the seventh, complete synthesis.
+            The flow forks: suppression, observable preservation, convergence
+            evidence, and three-body scope do not inherit one another merely
+            because their sections appear in that order in the paper.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>Retained qualification</th></tr></thead>
+          <tbody>
+            <tr><td>Hard nuclear interaction diagnosis</td><td><span class="status paper-derivation">paper assessment</span></td><td>The selected phase-equivalent interaction and nuclear regime are explicit premises.</td></tr>
+            <tr><td>Continuous unitary flow</td><td><span class="status paper-derivation">paper derivation</span></td><td>Actual finite Hamiltonian matrices, two-sided unitarity, the kinetic generator, both commutators, and the fourth-root resolution are retained.</td></tr>
+            <tr><td>Momentum suppression</td><td><span class="status paper-derivation">paper derivation</span></td><td>Suppression is established in the selected far-off-diagonal sector and partial wave.</td></tr>
+            <tr><td>Observable preservation</td><td><span class="status approximation">exact structure + numerical check</span></td><td>Displayed invariance retains numerical-error and two-body-scope qualifications.</td></tr>
+            <tr><td>Improved convergence</td><td><span class="status interpretation">numerical evidence</span></td><td>The result supports rather than universally proves perturbative convergence.</td></tr>
+            <tr><td>Three-body assessment</td><td><span class="status open">open obligation</span></td><td>Consistent three-body and non-Hamiltonian operator evolution are not completed.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="nuclear-problem">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>Short-range repulsion and tensor forces diagnose why the unevolved problem is hard</h2>
+        </div>
+
+        <p class="lead">
+          The initial setup selects a system in the nuclear-problem validity
+          regime, an initial Hamiltonian representing it, a potential belonging to
+          that Hamiltonian, and a phase-equivalent nucleon–nucleon interaction.
+          Nothing about nonperturbative behavior is stored in the setup itself.
+        </p>
+
+        <p>
+          A separate assessment maps that setup to four physical claims: the
+          potential has strong short-range repulsion and a strong tensor force;
+          the resulting wavefunctions are strongly correlated; and the few- and
+          many-body problem is nonperturbative.
+        </p>
+
+        <div class="equation" id="eq-hard-problem">
+          strong short-range repulsion
+          + strong tensor force
+          &nbsp;⇒&nbsp;
+          strongly correlated wavefunctions
+          &nbsp;⇒&nbsp;
+          nonperturbative few- and many-body problem.
+          <span class="condition">the causal assessment encoded for the selected unevolved interaction</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Unevolved nuclear-problem theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The setup and assessment establish the full six-part nuclear-problem result and motivate high/low momentum decoupling.</p>
+          <span class="source-anchor"><code>short_range_and_tensor_forces_make_the_unevolved_problem_nonperturbative</code> · author TeX lines 105–151; PDF p. 1</span>
+        </div>
+      </section>
+
+      <section id="unitary-flow">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>An anti-Hermitian generator turns similarity transformation into continuous Hamiltonian evolution</h2>
+        </div>
+
+        <p class="lead">
+          The flow setup retains the hard-problem result and moves to the SRG
+          validity regime. Both initial and evolved Hamiltonians represent the
+          same system, the evolved potential belongs to the evolved Hamiltonian,
+          the selected continuous unitary construction applies, the selected
+          transformation depends continuously on the selected flow parameter,
+          and that transformation maps the initial Hamiltonian to the evolved one.
+          Its selected finite operator model checks both unitary identities and
+          the actual matrix products, rather than accepting a named similarity
+          relation as a substitute for the source equation.
+        </p>
+
+        <div class="equation" id="eq-unitary-transform">
+          H<sub>s</sub> = U(s) H U†(s) ≡ T<sub>rel</sub> + V<sub>s</sub>.
+          <span class="condition">original equation (1); parameter-continuous similarity transformation recorded in the source map</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>
+          The supplied flow calculation retains the differential evolution,
+          defines the generator from the unitary flow, and states that it is
+          anti-Hermitian. For the selected choice it records the
+          relative-kinetic-energy commutator and the resulting
+          double-commutator equation:
+        </p>
+
+        <div class="equation" id="eq-flow-equation">
+          dH<sub>s</sub>/ds = [η<sub>s</sub>, H<sub>s</sub>],<br>
+          η<sub>s</sub> = (dU(s)/ds)U†(s) = −η†<sub>s</sub>,<br>
+          η<sub>s</sub> = [T<sub>rel</sub>, H<sub>s</sub>],<br>
+          dH<sub>s</sub>/ds = [[T<sub>rel</sub>, H<sub>s</sub>], H<sub>s</sub>],<br>
+          λ<sup>4</sup>s = 1; diagonal bandwidth = λ<sup>2</sup>.
+          <span class="condition">original equations (2)–(5) and source resolution λ = s<sup>−1/4</sup>; all selected matrix products are evaluated</span>
+          <span class="eqno">(2)–(5)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Continuous unitary-flow theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The unitary setup and flow calculation retain parameter continuity, actual Hamiltonian similarity, anti-Hermitian kinetic commutators, both Hamiltonian derivatives, the fourth-root resolution, and potential evolution. A nonunitary congruence changes the Hamiltonian determinant, while an arbitrary anti-Hermitian generator does not supply the source kinetic commutator.</p>
+          <span class="source-anchor"><code>antihermitian_generator_establishes_continuous_unitary_flow</code> · <code>established_unitary_flow_retains_source_operator_equations</code> · <code>established_unitary_flow_retains_fourth_root_resolution_scale</code> · author TeX lines 158–199 and 253–258; PDF pp. 1–2</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>A named parameter is not continuity</h3>
+          <p><code>unitary_flow_with_selected_parameter_does_not_supply_parameter_continuity</code> blocks the shortcut from a unitary transformation carrying a selected parameter to continuous dependence on that parameter.</p>
+        </div>
+      </section>
+
+      <section id="momentum-decoupling">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>Far-off-diagonal dominance drives the evolved interaction toward a momentum band</h2>
+        </div>
+
+        <p class="lead">
+          The momentum route adds one item to the established unitary flow: a
+          selected far-off-diagonal momentum sector of the initial Hamiltonian.
+          The calculation is performed in a selected partial-wave channel.
+        </p>
+
+        <p>
+          Its retained outputs are deliberately separated. It keeps the
+          selected scalar form of equation (6), separately records the named
+          momentum-space calculation, identifies the far-off-diagonal term as
+          dominant, keeps the resulting leading-term exponential formula,
+          records the named suppression calculation, states that the
+          corresponding evolved matrix elements are suppressed, and concludes
+          that the evolved Hamiltonian is band diagonal in the selected sector.
+          After that checked result, the source map exposes the conjunction of
+          the printed equation and qualified exponential as a separate formula
+          package.
+        </p>
+
+        <div class="equation" id="eq-suppression">
+          dV<sub>s</sub>(k,k')/ds =
+          −(k<sup>2</sup>−k'<sup>2</sup>)<sup>2</sup>V<sub>s</sub>(k,k')
+          + (2/π) I<sub>s</sub>(k,k'),<br>
+          I<sub>s</sub>(k,k') =
+          ∫<sub>0</sub><sup>∞</sup> q<sup>2</sup>dq
+          (k<sup>2</sup>+k'<sup>2</sup>−2q<sup>2</sup>)
+          V<sub>s</sub>(k,q)V<sub>s</sub>(q,k'),<br>
+          dominant first term ⇒
+          V<sub>s</sub>(k,k') =
+          V<sub>0</sub>(k,k') exp[−s(k<sup>2</sup>−k'<sup>2</sup>)<sup>2</sup>].
+          <span class="condition">selected partial wave; ℏ<sup>2</sup>/M = 1; the final equality is retained only with far-off-diagonal dominance, not as an exact solution of the full nonlinear equation</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Momentum-suppression theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The established flow, selected sector, and supplied momentum calculation yield the source equation, qualified exponential formula, and decoupling outputs.</p>
+          <span class="source-anchor"><code>momentum_flow_suppresses_far_off_diagonal_matrix_elements</code> · <code>established_momentum_suppression_retains_equation_six_formula</code> · <code>established_momentum_suppression_retains_equation_six_formula_package</code> · <code>established_momentum_suppression_retains_far_off_diagonal_exponential_formula</code> · author TeX lines 229–285; PDF p. 2</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>A suppression label is not equation (6)</h3>
+          <p><code>named_momentum_suppression_does_not_supply_equation_six_formulas</code> blocks the shortcut from a named momentum-space calculation and named exponential suppression to the retained derivative, integral kernel, and leading-term exponential value formulas.</p>
+        </div>
+      </section>
+
+      <section id="observables">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>Unitary two-body content is preserved exactly; displayed observables are confirmed numerically</h2>
+        </div>
+
+        <p class="lead">
+          The observable setup retains the established unitary flow, enters the
+          observable-preservation validity regime, selects two-body observable
+          content in the initial Hamiltonian, and explicitly qualifies the
+          analysis as two-body in scope. It does not assume momentum
+          suppression.
+        </p>
+
+        <p>
+          The calculation then contains two logically different forms of
+          preservation. First, it calculates and asserts preservation of the
+          selected content under the unitary map. Second, it reports numerical
+          invariance of phase shifts and deuteron data across flow parameters and
+          includes a numerical-error qualification.
+        </p>
+
+        <div class="equation" id="eq-observables">
+          selected two-body content(H<sub>0</sub>)
+          = selected two-body content(H<sub>s</sub>),
+          <br>
+          phase shifts and deuteron data: invariant within qualified numerical error.
+          <span class="condition">structural unitary preservation and numerical confirmation are distinct conjuncts</span>
+          <span class="eqno">numerical check</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Two-body observable-preservation theorem</span><span class="status approximation">unitary result + numerical check</span></div>
+          <p>The observable setup and calculation establish exact content preservation together with numerically qualified phase-shift and deuteron invariance.</p>
+          <span class="source-anchor"><code>unitarity_preserves_two_body_observables_with_numerical_confirmation</code> · author TeX lines 287–295; PDF p. 2</span>
+        </div>
+      </section>
+
+      <section id="convergence">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>Weinberg eigenvalues and a fixed oscillator basis provide numerical convergence evidence</h2>
+        </div>
+
+        <p class="lead">
+          The convergence route adds validity in its own regime to the
+          established unitary flow, not to either momentum suppression or the
+          observable-preservation check. Its calculation performs a Weinberg-
+          eigenvalue analysis of the evolved potential in the selected channel
+          and tests a deuteron observable in a fixed finite oscillator basis.
+          The eigenvalue diagnostic keeps the actual nonpositive-energy free
+          resolvent, ordered potential kernel, nonzero eigenvector, and infinite
+          geometric Born series as separate mathematical objects.
+        </p>
+
+        <div class="equation" id="eq-convergence">
+          (E − T<sub>rel</sub>)<sup>−1</sup>V<sub>s</sub>Γ = ηΓ, with E ≤ 0 and Γ ≠ 0,<br>
+          1 + η + η<sup>2</sup> + ··· converges exactly when |η| &lt; 1,<br>
+          reduced repulsive eigenvalues
+          + reduced short-range correlations
+          + improved fixed-basis deuteron convergence
+          &nbsp;=&nbsp;
+          numerical evidence for a softer, more tractable interaction.
+          <span class="condition">the selected geometric-series criterion is proved; extension to all nuclear interactions or oscillator bases remains interpretive numerical evidence</span>
+          <span class="eqno">evidence</span>
+        </div>
+
+        <p>
+          The established result keeps all five numerical outputs and the exact
+          source eigenproblem: the analysis was
+          performed, repulsive eigenvalues are reduced, short-range correlations
+          are reduced, convergence in the chosen basis improves, and the evidence
+          is numerical. The source map interprets these results as support for
+          greater perturbativeness and improved convergence; the primary theorem
+          does not replace that support with an unconditional theorem about every
+          basis or every observable. Its initial repulsive eigenvalue −2 has
+          finite third-order partial sum −5 but a divergent infinite series;
+          the evolved eigenvalue −1/2 has partial sum 5/8 and a convergent
+          series. A reduced −3/2 eigenvalue remains nonperturbative, the
+          boundary −1 still diverges, positive energies violate the stated
+          source domain, and a zero vector cannot serve as an eigenstate.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Convergence-evidence theorem</span><span class="status interpretation">numerical and interpretive</span></div>
+          <p>The supplied numerical calculation yields the actual free-resolvent eigenproblem, the strict infinite Born-series threshold, the correlation and fixed-basis tests, and the qualified evidence status.</p>
+          <span class="source-anchor"><code>eigenvalue_and_finite_basis_tests_support_improved_convergence</code> · <code>established_convergence_retains_actual_weinberg_born_diagnostic</code> · <code>born_series_converges_exactly_below_source_eigenvalue_threshold</code> · author TeX lines 321–408 and 449–454; PDF pp. 2–4</span>
+        </div>
+      </section>
+
+      <section id="three-body-scope">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>Triton running identifies the contribution omitted by a two-body-only evolution</h2>
+        </div>
+
+        <p class="lead">
+          The three-body route retains the established unitary flow and enters
+          the three-body-scope regime. Its assessment looks specifically at a
+          triton calculation made with only the evolved two-body interaction; it
+          does not require the selected fixed-basis convergence evidence.
+        </p>
+
+        <div class="equation" id="eq-three-body">
+          evolved two-body interaction only
+          &nbsp;⇒&nbsp;
+          triton energy runs with flow parameter;
+          <br>
+          omitted evolving three-body contribution explains the running.
+          <span class="condition">a truncation diagnosis, not a denial of two-body unitarity</span>
+          <span class="eqno">scope</span>
+        </div>
+
+        <p>
+          Three additional scope statements complete the result. A consistent
+          evolution of the induced three-body operator with the flow equation is
+          available in principle; it was not performed in this paper; and the
+          evolution of non-Hamiltonian operators remains open.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Three-body scope theorem</span><span class="status open">open evolution retained</span></div>
+          <p>The scope setup and assessment establish the observed running, its omitted-three-body explanation, in-principle availability, non-performance, and the open operator problem.</p>
+          <span class="source-anchor"><code>triton_running_exposes_the_omitted_three_body_contribution</code> · author TeX lines 411–465; PDF pp. 3–4</span>
+        </div>
+
+        <div class="logic-note warning">
+          <h3>The key scope distinction</h3>
+          <p>
+            Two-body observables are protected within the explicitly qualified
+            two-body unitary route. A three-body calculation that discards the
+            induced three-body operator is a different calculation. Its flow
+            dependence exposes the truncation; it does not retroactively make the
+            selected two-body transformation nonunitary.
+          </p>
+        </div>
+
+        <div class="logic-note">
+          <h3>Nineteen independently realized physical-fidelity boundaries</h3>
+          <p>
+            The separate certificate supplies an inhabited counterexample for
+            every distinction below. These are failures of explicit matrix,
+            eigenvector, infinite-series, and selected-scope conditions rather
+            than renamed claims about the desired result.
+          </p>
+          <table>
+            <caption class="table-caption">Complete physical countermodel inventory</caption>
+            <thead><tr><th>Available premise</th><th>Unsupported conclusion</th></tr></thead>
+            <tbody>
+              <tr><td>Named momentum suppression</td><td>The actual equation-(6) derivative, kernel, and exponential formulas</td></tr>
+              <tr><td>A selected unitary flow parameter</td><td>Continuous dependence on that parameter</td></tr>
+              <tr><td>An anti-Hermitian generator</td><td>The selected kinetic-energy commutator</td></tr>
+              <tr><td>The selected kinetic-energy commutator</td><td>The actual double-commutator Hamiltonian derivative</td></tr>
+              <tr><td>An inverse-square-root scale</td><td>The source's inverse-fourth-root resolution scale</td></tr>
+              <tr><td>A nonunitary Hamiltonian congruence</td><td>Preservation of the Hamiltonian determinant or spectrum</td></tr>
+              <tr><td>A negative repulsive eigenvalue of -2</td><td>Convergence of its infinite Born series</td></tr>
+              <tr><td>Reduction from eigenvalue -2 to -3/2</td><td>Crossing the strict perturbative threshold</td></tr>
+              <tr><td>An eigenvalue of magnitude exactly one</td><td>Convergence at the excluded threshold</td></tr>
+              <tr><td>A well-defined finite Born partial sum</td><td>Convergence of the infinite Born series</td></tr>
+              <tr><td>A convergent positive-energy eigenvalue</td><td>The source-restricted nonpositive-energy eigenproblem</td></tr>
+              <tr><td>The ordered free-resolvent/potential kernel</td><td>The generally different reversed operator product</td></tr>
+              <tr><td>A zero vector solving the homogeneous equation</td><td>A genuine nonzero Weinberg eigenmode</td></tr>
+              <tr><td>Selected two-body observable preservation</td><td>Momentum-space suppression</td></tr>
+              <tr><td>Selected fixed-basis convergence evidence</td><td>Momentum-space suppression</td></tr>
+              <tr><td>Flow-dependent two-body-only triton energy</td><td>Established fixed-basis convergence</td></tr>
+              <tr><td>Unitary preservation of selected two-body content</td><td>Control of omitted induced three-body operators</td></tr>
+              <tr><td>Suppressed off-diagonal matrix elements</td><td>Exact diagonalization</td></tr>
+              <tr><td>Convergence in a tested finite basis</td><td>Complete many-body convergence</td></tr>
+            </tbody>
+          </table>
+          <span class="source-anchor"><code>antihermitian_generator_does_not_supply_selected_kinetic_commutator</code> · <code>kinetic_generator_does_not_supply_double_commutator_evolution</code> · <code>source_resolution_uses_inverse_fourth_not_inverse_square_root</code> · <code>nonunitary_hamiltonian_congruence_does_not_preserve_spectrum</code> · <code>negative_repulsive_eigenvalue_alone_does_not_imply_perturbativeness</code> · <code>reduced_repulsive_eigenvalue_need_not_cross_perturbative_threshold</code> · <code>source_weinberg_threshold_is_strict_at_unit_magnitude</code> · <code>finite_born_partial_sum_does_not_establish_infinite_convergence</code> · <code>convergent_eigenvalue_does_not_supply_nonpositive_source_energy</code> · <code>free_resolvent_and_nuclear_potential_do_not_commute</code> · <code>zero_eigenvector_satisfies_equation_without_defining_eigenmode</code> · <code>named_momentum_suppression_does_not_supply_equation_six_formulas</code> · <code>unitary_flow_with_selected_parameter_does_not_supply_parameter_continuity</code> · <code>unitary_two_body_preservation_does_not_require_momentum_suppression</code> · <code>convergence_evidence_does_not_require_momentum_suppression</code> · <code>omitted_three_body_scope_does_not_require_convergence_evidence</code></span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Complete qualified SRG assessment</span><span class="status deduction">Lean checked assembly</span></div>
+          <p>The hard-problem, unitary-flow, suppression, observable, convergence, and three-body results assemble into one six-part conclusion.</p>
+          <span class="source-anchor"><code>complete_bogner_furnstahl_perry_2007_logic</code> · complete author TeX lines 105–465</span>
+        </div>
+      </section>
+
+      <section id="shared-grounding">
+        <div class="section-head">
+          <span class="section-number">08</span>
+          <h2>The paper realizes a reusable unitary-similarity decoupling pattern</h2>
+        </div>
+
+        <p class="lead">
+          The shared adapter selects the system, initial and transformed
+          Hamiltonians, unitary flow, off-diagonal sector, invariant two-body
+          content, and SRG regime. Construction applicability and two-body scope
+          are indexed by the actual selected unitary flow rather than by a
+          duplicate route tag. For this paper, construction applicability also
+          retains its parameter-continuity premise; the generic shared framework
+          does not impose that premise on finite similarity transformations.
+          The shared adapter consumes the established
+          suppression route and the established observable-preservation route
+          separately; neither branch reconstructs the other.
+        </p>
+
+        <div class="assumption-panel">
+          <h3>Shared decoupling content</h3>
+          <ul class="assumption-list">
+            <li>The selected route and regime apply to the represented system.</li>
+            <li>A unitary transformation relates initial and evolved Hamiltonians.</li>
+            <li>A selected off-diagonal sector is exponentially suppressed.</li>
+            <li>The evolved Hamiltonian is band diagonal there.</li>
+            <li>Selected invariant two-body content is preserved.</li>
+            <li>The result remains explicitly qualified to the continuous-flow two-body scope.</li>
+          </ul>
+        </div>
+
+        <p>The source-sensitive adapter starts from the paper's raw nuclear-problem, continuous-flow, momentum-suppression, and observable-preservation inputs. It constructs the shared route and records the typed continuous-SRG derivation without assuming completed momentum-suppression or observable-preservation bundles. The resulting explanation is selected to the two-body content actually checked in the paper; it does not absorb omitted induced many-body operators.</p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Source-sensitive structural explanation</span><span class="status paper-derivation">raw paper route + checked explanation</span></div>
+          <p>The raw author-TeX route satisfies the source constraint and necessitates selected momentum-band decoupling plus qualified two-body preservation without consuming a terminal shared result.</p>
+          <span class="source-anchor"><code>bogner_furnstahl_perry_source_inputs_make_shared_unitary_similarity_route_applicable</code> · <code>bogner_furnstahl_perry_source_inputs_realize_structural_unitary_band_decoupling_explanation</code></span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Shared unitary-decoupling theorem</span><span class="status deduction">Lean checked transport</span></div>
+          <p>The established suppression and observable results together produce the output-led shared result: exact selection plus the realized transformation, suppression, band, preservation, and scope facts. Calculation contracts and the route are reconstructed from those outputs.</p>
+          <span class="source-anchor"><code>bogner_furnstahl_perry_routes_establish_shared_unitary_decoupling</code></span>
+        </div>
+
+        <p>
+          Grounding is conditional rather than automatic. The code requires the
+          continuous unitary-flow setup, selected momentum sector, and selected
+          observable/two-body scope through
+          <code>paper_setups_realize_shared_qualified_transformation_setup</code>,
+          plus explicit hypotheses that the chiral nuclear Hamiltonian theory
+          uses the selected system and that the system represents the two-nucleon
+          world. It assumes no suppression, band, or preservation output.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Theory/model/world transfer</span><span class="status interpretation">explicit grounding required</span></div>
+          <p>Established decoupling plus theory use and world representation yields a grounded result and transfers all shared claims.</p>
+          <span class="source-anchor"><code>grounded_bogner_furnstahl_perry_decoupling_transfers_every_shared_claim</code></span>
+        </div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Concept guide</h2>
+        </div>
+
+        <p>
+          Terms linked throughout the article resolve to these paper-local
+          definitions and results.
+        </p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-hard-problem" data-concept-definition>
+            <h3>Hard nuclear problem</h3>
+            <p>The selected phase-equivalent interaction with strong repulsion and tensor force, yielding correlations and nonperturbative few- and many-body behavior.</p>
+            <span class="source-anchor"><code>EstablishedNuclearProblem</code></span>
+          </article>
+          <article class="concept-entry" id="concept-unitary-flow" data-concept-definition>
+            <h3>Continuous unitary flow</h3>
+            <p>A unitary similarity transformation with explicit continuous dependence on the selected flow parameter, governed by an anti-Hermitian generator and a double-commutator Hamiltonian equation.</p>
+            <span class="source-anchor"><code>EstablishedUnitaryFlow</code></span>
+          </article>
+          <article class="concept-entry" id="concept-generator" data-concept-definition>
+            <h3>Anti-Hermitian generator</h3>
+            <p>The flow generator defined from the unitary transformation and selected as the commutator of relative kinetic energy with the evolved Hamiltonian.</p>
+            <span class="source-anchor"><code>UnitaryFlowCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-decoupling" data-concept-definition>
+            <h3>Momentum-space decoupling</h3>
+            <p>Exponential suppression of selected far-off-diagonal matrix elements and the resulting band-diagonal evolved Hamiltonian.</p>
+            <span class="source-anchor"><code>EstablishedMomentumSuppression</code></span>
+          </article>
+          <article class="concept-entry" id="concept-observables" data-concept-definition>
+            <h3>Two-body observable preservation</h3>
+            <p>Unitary preservation of selected content, accompanied by numerically qualified phase-shift and deuteron checks.</p>
+            <span class="source-anchor"><code>EstablishedObservablePreservation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-weinberg" data-concept-definition>
+            <h3>Weinberg-eigenvalue evidence</h3>
+            <p>A numerical analysis in which repulsive eigenvalues decrease under the evolved potential.</p>
+            <span class="source-anchor"><code>ConvergenceEvidenceCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-convergence" data-concept-definition>
+            <h3>Improved convergence evidence</h3>
+            <p>Reduced eigenvalues and correlations plus improved deuteron convergence in one fixed finite oscillator basis, explicitly classified as numerical.</p>
+            <span class="source-anchor"><code>EstablishedConvergenceEvidence</code></span>
+          </article>
+          <article class="concept-entry" id="concept-three-body" data-concept-definition>
+            <h3>Omitted three-body contribution</h3>
+            <p>The induced evolving three-body operator omitted from a two-body-only triton calculation and used to explain flow-dependent triton energy.</p>
+            <span class="source-anchor"><code>EstablishedThreeBodyScope</code></span>
+          </article>
+          <article class="concept-entry" id="concept-open-operators" data-concept-definition>
+            <h3>Open operator evolution</h3>
+            <p>Consistent three-body evolution is available in principle but not performed; non-Hamiltonian operator evolution remains open.</p>
+            <span class="source-anchor"><code>ThreeBodyScopeAssessment</code></span>
+          </article>
+          <article class="concept-entry" id="concept-complete" data-concept-definition>
+            <h3>Complete SRG assessment</h3>
+            <p>The conjunction of all six substantive results, including numerical and open-scope qualifications.</p>
+            <span class="source-anchor"><code>CompleteResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition>
+            <h3>Shared unitary decoupling</h3>
+            <p>The reusable setup–suppression–band-diagonalization–invariance pattern extracted from the paper-local routes.</p>
+            <span class="source-anchor"><code>selectedUnitarySimilarityModel</code></span>
+          </article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition>
+            <h3>Theory/model/world grounding</h3>
+            <p>Conditional transfer from the selected SRG model to the chiral nuclear theory and represented two-nucleon world.</p>
+            <span class="source-anchor"><code>unitary_similarity_model_inputs_establish_theory_model_grounding</code></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares seven routes and twenty semantic atoms.
+          Coverage interprets every atom and certifies each route through its
+          substantive theorem. The graph is exhaustive and contains no reductio
+          step.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Declared dependency</th><th>Principal output</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Nuclear problem</td><td>—</td><td>Hard-interaction diagnosis</td><td><span class="status paper-derivation">physical setup + assessment</span></td></tr>
+            <tr><td>Continuous unitary flow</td><td>Nuclear problem</td><td>Anti-Hermitian double-commutator evolution</td><td><span class="status paper-derivation">physical setup + derivation</span></td></tr>
+            <tr><td>Momentum suppression</td><td>Unitary flow</td><td>Equation-(6) formula package, exponential suppression, and band diagonality</td><td><span class="status paper-derivation">paper calculation</span></td></tr>
+            <tr><td>Observable preservation</td><td>Unitary flow</td><td>Preserved two-body content and numerical invariants</td><td><span class="status approximation">controlled numerical confirmation</span></td></tr>
+            <tr><td>Convergence evidence</td><td>Unitary flow</td><td>Reduced correlations and improved fixed-basis convergence</td><td><span class="status interpretation">numerical + interpretive evidence</span></td></tr>
+            <tr><td>Three-body scope</td><td>Unitary flow</td><td>Omitted-contribution diagnosis and open evolution</td><td><span class="status open">paper obstruction + open obligation</span></td></tr>
+            <tr><td>Complete assessment</td><td>All six routes</td><td>Complete qualified conjunction</td><td><span class="status deduction">logical synthesis</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Nuclear-problem route · <code>nuclear_problem_route_is_semantically_realized</code></summary><div>Certifies the selected system and interaction, hard-interaction assessment, and full nonperturbative-problem result.</div></details>
+        <details><summary>Unitary-flow route · <code>continuous_unitary_flow_route_is_semantically_realized</code></summary><div>Consumes the problem certificate and certifies setup, generator calculation, and continuous unitary evolution.</div></details>
+        <details><summary>Suppression route · <code>momentum_suppression_route_is_semantically_realized</code></summary><div>Consumes the flow chain and certifies the selected sector, momentum calculation, suppression, band diagonality, and the post-result equation-(6) formula-package output.</div></details>
+        <details><summary>Observable route · <code>observable_preservation_route_is_semantically_realized</code></summary><div>Consumes the unitary-flow chain, not suppression, and certifies two-body content preservation plus numerically qualified observables.</div></details>
+        <details><summary>Convergence route · <code>convergence_evidence_route_is_semantically_realized</code></summary><div>Consumes the unitary-flow chain, not suppression or observable preservation, and certifies all numerical eigenvalue, correlation, and basis-convergence evidence.</div></details>
+        <details><summary>Three-body route · <code>three_body_scope_route_is_semantically_realized</code></summary><div>Consumes the unitary-flow chain, not convergence evidence, and certifies triton running, its omitted-three-body explanation, and open operator scope.</div></details>
+        <details><summary>Complete route · <code>complete_assessment_route_is_semantically_realized</code></summary><div>Consumes all six route certificates and their semantic results and certifies the complete conjunction.</div></details>
+
+        <div class="logic-note">
+          <h3>Exhaustive coverage and inherited status</h3>
+          <p>
+            <code>route_semantic_realization_is_exhaustive</code> covers all seven
+            route identifiers. Dedicated source-map audits retain the numerical
+            qualification in observable preservation, both controlled-approximate
+            and interpretive ancestry in convergence evidence, and open three-body
+            scope in the complete result. Five additional audits retain local
+            downstream setups, inherited predecessor outputs, and the flow-only
+            observable, convergence, and three-body dependencies.
+          </p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>
+          S. K. Bogner, R. J. Furnstahl, and R. J. Perry,
+          <em>Similarity Renormalization Group for Nucleon–Nucleon
+          Interactions</em>, arXiv:nucl-th/0611045v1 (2006), published in Physical
+          Review C 75, 061001 (2007). The source map records both author-TeX line
+          ranges and stable PDF pages.
+        </p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (53)</h3>
+            <p class="identifier-run"><code>physical_source_operator_realizes_exact_double_commutator_flow</code><span aria-hidden="true"> · </span><code>antihermitian_generator_does_not_supply_selected_kinetic_commutator</code><span aria-hidden="true"> · </span><code>kinetic_generator_does_not_supply_double_commutator_evolution</code><span aria-hidden="true"> · </span><code>source_resolution_uses_inverse_fourth_not_inverse_square_root</code><span aria-hidden="true"> · </span><code>nonunitary_hamiltonian_congruence_does_not_preserve_spectrum</code><span aria-hidden="true"> · </span><code>born_series_converges_exactly_below_source_eigenvalue_threshold</code><span aria-hidden="true"> · </span><code>diagonal_source_resolvent_realizes_actual_weinberg_eigenmode</code><span aria-hidden="true"> · </span><code>initial_repulsive_source_eigenmode_is_nonperturbative</code><span aria-hidden="true"> · </span><code>evolved_repulsive_source_eigenmode_has_convergent_born_series</code><span aria-hidden="true"> · </span><code>negative_repulsive_eigenvalue_alone_does_not_imply_perturbativeness</code><span aria-hidden="true"> · </span><code>reduced_repulsive_eigenvalue_need_not_cross_perturbative_threshold</code><span aria-hidden="true"> · </span><code>source_weinberg_threshold_is_strict_at_unit_magnitude</code><span aria-hidden="true"> · </span><code>finite_born_partial_sum_does_not_establish_infinite_convergence</code><span aria-hidden="true"> · </span><code>convergent_eigenvalue_does_not_supply_nonpositive_source_energy</code><span aria-hidden="true"> · </span><code>free_resolvent_and_nuclear_potential_do_not_commute</code><span aria-hidden="true"> · </span><code>zero_eigenvector_satisfies_equation_without_defining_eigenmode</code><span aria-hidden="true"> · </span><code>short_range_and_tensor_forces_make_the_unevolved_problem_nonperturbative</code><span aria-hidden="true"> · </span><code>antihermitian_generator_establishes_continuous_unitary_flow</code><span aria-hidden="true"> · </span><code>established_unitary_flow_retains_source_operator_equations</code><span aria-hidden="true"> · </span><code>established_unitary_flow_retains_fourth_root_resolution_scale</code><span aria-hidden="true"> · </span><code>actual_operator_flow_matches_shared_nuclear_srg_readout</code><span aria-hidden="true"> · </span><code>established_unitary_flow_retains_parameter_continuity</code><span aria-hidden="true"> · </span><code>momentum_flow_suppresses_far_off_diagonal_matrix_elements</code><span aria-hidden="true"> · </span><code>established_momentum_suppression_retains_equation_six_formula</code><span aria-hidden="true"> · </span><code>established_momentum_suppression_retains_far_off_diagonal_exponential_formula</code><span aria-hidden="true"> · </span><code>established_momentum_suppression_retains_equation_six_formula_package</code><span aria-hidden="true"> · </span><code>unitarity_preserves_two_body_observables_with_numerical_confirmation</code><span aria-hidden="true"> · </span><code>eigenvalue_and_finite_basis_tests_support_improved_convergence</code><span aria-hidden="true"> · </span><code>established_convergence_retains_actual_weinberg_born_diagnostic</code><span aria-hidden="true"> · </span><code>established_convergence_distinguishes_divergent_and_convergent_born_series</code><span aria-hidden="true"> · </span><code>actual_born_eigenmodes_match_shared_repulsive_weinberg_evidence</code><span aria-hidden="true"> · </span><code>triton_running_exposes_the_omitted_three_body_contribution</code><span aria-hidden="true"> · </span><code>complete_bogner_furnstahl_perry_2007_logic</code><span aria-hidden="true"> · </span><code>named_momentum_suppression_does_not_supply_equation_six_formulas</code><span aria-hidden="true"> · </span><code>unitary_flow_with_selected_parameter_does_not_supply_parameter_continuity</code><span aria-hidden="true"> · </span><code>unitary_two_body_preservation_does_not_require_momentum_suppression</code><span aria-hidden="true"> · </span><code>convergence_evidence_does_not_require_momentum_suppression</code><span aria-hidden="true"> · </span><code>omitted_three_body_scope_does_not_require_convergence_evidence</code><span aria-hidden="true"> · </span><code>unitary_similarity_model_retains_bogner_furnstahl_perry_semantics</code><span aria-hidden="true"> · </span><code>paper_setups_realize_shared_qualified_transformation_setup</code><span aria-hidden="true"> · </span><code>bogner_furnstahl_perry_source_inputs_make_shared_unitary_similarity_route_applicable</code><span aria-hidden="true"> · </span><code>bogner_furnstahl_perry_source_inputs_realize_structural_unitary_band_decoupling_explanation</code><span aria-hidden="true"> · </span><code>bogner_furnstahl_perry_routes_make_shared_unitary_similarity_route_applicable</code><span aria-hidden="true"> · </span><code>bogner_furnstahl_perry_routes_realize_structural_unitary_band_decoupling_explanation</code><span aria-hidden="true"> · </span><code>bogner_furnstahl_perry_routes_establish_shared_unitary_decoupling</code><span aria-hidden="true"> · </span><code>bogner_furnstahl_perry_unitary_decoupling_realizes_selected_content_equivalence</code><span aria-hidden="true"> · </span><code>bogner_furnstahl_perry_routes_exhibit_nonvacuous_shared_unitary_similarity_decoupling</code><span aria-hidden="true"> · </span><code>unitary_similarity_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>bogner_furnstahl_perry_routes_establish_grounded_shared_decoupling</code><span aria-hidden="true"> · </span><code>grounded_bogner_furnstahl_perry_decoupling_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>two_body_unitarity_does_not_control_omitted_induced_three_body_content</code><span aria-hidden="true"> · </span><code>off_diagonal_suppression_does_not_imply_exact_band_diagonalization</code><span aria-hidden="true"> · </span><code>tested_basis_convergence_does_not_control_the_full_many_body_space</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (11)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>suppression_result_atom_retains_equation_six_formula_package</code><span aria-hidden="true"> · </span><code>nuclear_problem_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>continuous_unitary_flow_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>momentum_suppression_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>observable_preservation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>convergence_evidence_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>three_body_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (15)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>dependent_setups_are_local_to_their_routes</code><span aria-hidden="true"> · </span><code>calculation_and_assessment_contracts_are_premise_free</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>momentum_suppression_route_exposes_equation_six_formula_package</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>observable_result_retains_numerical_qualification</code><span aria-hidden="true"> · </span><code>convergence_result_retains_approximate_and_interpretive_status</code><span aria-hidden="true"> · </span><code>complete_result_retains_open_three_body_scope</code><span aria-hidden="true"> · </span><code>observable_preservation_retains_unitary_not_suppression_dependency</code><span aria-hidden="true"> · </span><code>convergence_evidence_retains_flow_not_suppression_dependency</code><span aria-hidden="true"> · </span><code>three_body_scope_retains_flow_not_convergence_dependency</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (20)</h3>
+            <p class="identifier-run"><code>problemSetup</code><span aria-hidden="true"> · </span><code>problemAssessment</code><span aria-hidden="true"> · </span><code>problemResult</code><span aria-hidden="true"> · </span><code>flowSetup</code><span aria-hidden="true"> · </span><code>flowCalculation</code><span aria-hidden="true"> · </span><code>flowResult</code><span aria-hidden="true"> · </span><code>suppressionSetup</code><span aria-hidden="true"> · </span><code>suppressionCalculation</code><span aria-hidden="true"> · </span><code>suppressionResult</code><span aria-hidden="true"> · </span><code>momentumSuppressionFormulaPackage</code><span aria-hidden="true"> · </span><code>observableSetup</code><span aria-hidden="true"> · </span><code>observableCalculation</code><span aria-hidden="true"> · </span><code>observableResult</code><span aria-hidden="true"> · </span><code>convergenceSetup</code><span aria-hidden="true"> · </span><code>convergenceCalculation</code><span aria-hidden="true"> · </span><code>convergenceResult</code><span aria-hidden="true"> · </span><code>scopeSetup</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>scopeResult</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (20)</h3>
+            <p class="identifier-run"><code>problemSetup</code><span aria-hidden="true"> · </span><code>problemAssessment</code><span aria-hidden="true"> · </span><code>problemResult</code><span aria-hidden="true"> · </span><code>flowSetup</code><span aria-hidden="true"> · </span><code>flowCalculation</code><span aria-hidden="true"> · </span><code>flowResult</code><span aria-hidden="true"> · </span><code>suppressionSetup</code><span aria-hidden="true"> · </span><code>suppressionCalculation</code><span aria-hidden="true"> · </span><code>suppressionResult</code><span aria-hidden="true"> · </span><code>suppressionFormula</code><span aria-hidden="true"> · </span><code>observableSetup</code><span aria-hidden="true"> · </span><code>observableCalculation</code><span aria-hidden="true"> · </span><code>observableResult</code><span aria-hidden="true"> · </span><code>convergenceSetup</code><span aria-hidden="true"> · </span><code>convergenceCalculation</code><span aria-hidden="true"> · </span><code>convergenceResult</code><span aria-hidden="true"> · </span><code>scopeSetup</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>scopeResult</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (20)</h3>
+            <p class="identifier-run"><code>stateProblemSetup</code><span aria-hidden="true"> · </span><code>assessNuclearProblem</code><span aria-hidden="true"> · </span><code>deriveProblemResult</code><span aria-hidden="true"> · </span><code>stateFlowSetup</code><span aria-hidden="true"> · </span><code>calculateUnitaryFlow</code><span aria-hidden="true"> · </span><code>deriveFlowResult</code><span aria-hidden="true"> · </span><code>stateSuppressionSetup</code><span aria-hidden="true"> · </span><code>calculateMomentumSuppression</code><span aria-hidden="true"> · </span><code>deriveSuppressionResult</code><span aria-hidden="true"> · </span><code>retainMomentumSuppressionFormula</code><span aria-hidden="true"> · </span><code>stateObservableSetup</code><span aria-hidden="true"> · </span><code>calculateObservablePreservation</code><span aria-hidden="true"> · </span><code>deriveObservableResult</code><span aria-hidden="true"> · </span><code>stateConvergenceSetup</code><span aria-hidden="true"> · </span><code>calculateConvergenceEvidence</code><span aria-hidden="true"> · </span><code>deriveConvergenceResult</code><span aria-hidden="true"> · </span><code>stateScopeSetup</code><span aria-hidden="true"> · </span><code>assessThreeBodyScope</code><span aria-hidden="true"> · </span><code>deriveScopeResult</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (7)</h3>
+            <p class="identifier-run"><code>nuclearProblem</code><span aria-hidden="true"> · </span><code>continuousUnitaryFlow</code><span aria-hidden="true"> · </span><code>momentumSuppression</code><span aria-hidden="true"> · </span><code>observablePreservation</code><span aria-hidden="true"> · </span><code>convergenceEvidence</code><span aria-hidden="true"> · </span><code>threeBodyScope</code><span aria-hidden="true"> · </span><code>completeAssessment</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (7)</h3>
+            <p class="identifier-run"><code>hardInteractionDiagnosis</code><span aria-hidden="true"> · </span><code>antiHermitianFlowConstruction</code><span aria-hidden="true"> · </span><code>momentumSpaceDecoupling</code><span aria-hidden="true"> · </span><code>unitaryObservableInvariance</code><span aria-hidden="true"> · </span><code>numericalConvergenceEvidence</code><span aria-hidden="true"> · </span><code>omittedThreeBodyAssessment</code><span aria-hidden="true"> · </span><code>completePaperSynthesis</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="nuclearProblem">
+        <h3 data-route-field="identifier"><code>nuclearProblem</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>hardInteractionDiagnosis</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateProblemSetup</code>, <code>assessNuclearProblem</code>, <code>deriveProblemResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>problemResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="continuousUnitaryFlow">
+        <h3 data-route-field="identifier"><code>continuousUnitaryFlow</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>antiHermitianFlowConstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>nuclearProblem</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFlowSetup</code>, <code>calculateUnitaryFlow</code>, <code>deriveFlowResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>flowResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="momentumSuppression">
+        <h3 data-route-field="identifier"><code>momentumSuppression</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>momentumSpaceDecoupling</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>continuousUnitaryFlow</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSuppressionSetup</code>, <code>calculateMomentumSuppression</code>, <code>deriveSuppressionResult</code>, <code>retainMomentumSuppressionFormula</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>suppressionFormula</code>, <code>suppressionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="observablePreservation">
+        <h3 data-route-field="identifier"><code>observablePreservation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>unitaryObservableInvariance</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>continuousUnitaryFlow</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateObservableSetup</code>, <code>calculateObservablePreservation</code>, <code>deriveObservableResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>observableResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="convergenceEvidence">
+        <h3 data-route-field="identifier"><code>convergenceEvidence</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>numericalConvergenceEvidence</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>continuousUnitaryFlow</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateConvergenceSetup</code>, <code>calculateConvergenceEvidence</code>, <code>deriveConvergenceResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>convergenceResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="threeBodyScope">
+        <h3 data-route-field="identifier"><code>threeBodyScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>omittedThreeBodyAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>continuousUnitaryFlow</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScopeSetup</code>, <code>assessThreeBodyScope</code>, <code>deriveScopeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopeAssessment</code>, <code>scopeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeAssessment">
+        <h3 data-route-field="identifier"><code>completeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperSynthesis</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>nuclearProblem</code>, <code>continuousUnitaryFlow</code>, <code>momentumSuppression</code>, <code>observablePreservation</code>, <code>convergenceEvidence</code>, <code>threeBodyScope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong>
+      This edition translates proposition-valued Lean content into expository
+      physics prose while preserving route boundaries and epistemic qualifiers.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/BognerFurnstahlPerry2007.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/BognerFurnstahlPerry2007/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/BognerFurnstahlPerry2007/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>
+    ← Return to reading
+  </button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-hard-problem","label":"Diagnosis: hard nuclear problem","terms":["hard nuclear problem","hard-interaction diagnosis","unevolved problem"]},
+      {"target":"concept-unitary-flow","label":"Method: continuous unitary flow","terms":["continuous unitary flow","unitary SRG flow","unitary transformation"]},
+      {"target":"concept-generator","label":"Concept: anti-Hermitian generator","terms":["anti-Hermitian generator","flow generator","double-commutator equation"]},
+      {"target":"concept-decoupling","label":"Result: momentum-space decoupling","terms":["momentum-space decoupling","momentum suppression","band diagonality"]},
+      {"target":"concept-observables","label":"Result: two-body observable preservation","terms":["two-body observable preservation","selected two-body content","observable-preservation result"]},
+      {"target":"concept-weinberg","label":"Evidence: Weinberg eigenvalues","terms":["Weinberg-eigenvalue analysis","repulsive eigenvalues","Weinberg eigenvalues"]},
+      {"target":"concept-convergence","label":"Evidence: improved convergence","terms":["improved convergence evidence","numerical convergence evidence","fixed-basis convergence"]},
+      {"target":"concept-three-body","label":"Scope: omitted three-body contribution","terms":["omitted three-body contribution","induced three-body operator","two-body-only triton calculation"]},
+      {"target":"concept-open-operators","label":"Open: operator evolution","terms":["open operator evolution","non-Hamiltonian operators","consistent three-body evolution"]},
+      {"target":"concept-complete","label":"Conclusion: complete SRG assessment","terms":["complete SRG assessment","complete qualified SRG assessment","complete assessment"]},
+      {"target":"concept-shared","label":"Shared semantics: unitary decoupling","terms":["shared unitary decoupling","shared decoupling theorem","unitary-similarity decoupling"]},
+      {"target":"concept-grounding","label":"Concept: theory/model/world grounding","terms":["theory/model/world grounding","chiral nuclear Hamiltonian theory","two-nucleon world"]},
+      {"target":"eq-hard-problem","label":"Formal diagnosis: hard interaction chain","terms":["strong short-range repulsion","strong tensor force","strongly correlated wavefunctions"]},
+      {"target":"eq-unitary-transform","label":"Source equation 1: unitary transform","terms":["initial Hamiltonian","evolved Hamiltonian"]},
+      {"target":"eq-flow-equation","label":"Source equations 2–5: flow chain","terms":["relative kinetic energy","Hamiltonian evolution"]},
+      {"target":"eq-suppression","label":"Source equation 6: momentum suppression","terms":["far-off-diagonal sector","exponential suppression"]},
+      {"target":"eq-observables","label":"Numerical check: preserved observables","terms":["phase shifts","deuteron data","numerical error"]},
+      {"target":"eq-convergence","label":"Evidence: convergence","terms":["reduced short-range correlations","more tractable interaction"]},
+      {"target":"eq-three-body","label":"Scope: three-body omission","terms":["triton energy runs","flow-dependent triton energy"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Oreg, Refael, and von Oppen's 2010 helical-wire and Majorana paper.">
+  <title>Helical Liquids and Majorana Bound States in Quantum Wires — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 129</span></div>
+      <p class="kicker">Formal reconstruction · spin–orbit quantum wire, perpendicular Zeeman gap, proximity pairing, Bogoliubov–de Gennes spectrum, two gapped bulk phases, effective helical transport, Zeeman and pairing interfaces, chemical-potential matching, self-conjugate zero modes, pairing-sign doublet, fractional Josephson response, vortex expectation, and open experimental scope</p>
+      <h1>Helical Liquids and Majorana Bound States in Quantum Wires</h1>
+      <p class="subtitle">From a homogeneous phase criterion to exact interface modes—and from those calculations to proposals that remain deliberately qualified</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Yuval Oreg, Gil Refael, and Felix von Oppen</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.OregRefaelVonOppen2010</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">A spatially uniform, single-channel spin–orbit quantum wire with perpendicular Zeeman splitting and proximity-induced conventional s-wave pairing has a calculated Bogoliubov–de Gennes spectrum. The central gap closes at B² = Δ² + μ² while the finite-momentum gap remains open, distinguishing two gapped phases selected by the spin gap and superconducting gap. Placing the chemical potential inside the Zeeman gap gives a controlled effective helical liquid: opposite velocities have opposite spin precession and smooth backscattering is suppressed, but local backscattering is not strictly forbidden. Spatial profiles of the Zeeman field or pairing gap that cross the bulk phase boundary admit exact linearized interface calculations producing localized, zero-energy, self-conjugate modes separated from excitations by a gap. A chemical-potential step joining the two phases yields the same Majorana properties through matching of decaying boundary solutions. A sign change of the pairing field supports two zero-energy self-conjugate modes whose degeneracy is split by weak coupling. Experimental proposals select strong-spin–orbit candidate wires, gate control, and local tunneling; a supplied response calculation gives an h/e junction period, a low-frequency shot-noise signature, and separate phase manipulation. A crossing vortex is only expected to act nontrivially, while detailed braiding, material realization, and fault-tolerant processing remain unestablished. The complete result is the conjunction of the bulk, helical, four boundary, and qualified experimental branches.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">8 routes · 30 semantic claims · 30 sourced steps · 1 independent homogeneous-spectrum root · 1 qualified helical-liquid route · 3 single Majorana-interface routes controlled by Zeeman field, pairing gap, or chemical potential · 1 pairing-sign doublet route · 1 qualified experimental route · 1 seven-part complete synthesis declared as the main conclusion · 1 grounded shared boundary-Majorana adapter built from the chemical interface · 17 formal countermodels · 3 epistemic-status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal reconstruction starts with the bulk spectrum, not with an assumed boundary mode. It calculates the central and finite-momentum gaps and identifies two gapped phases. Each boundary route then requires a spatial profile crossing that phase boundary and its own interface calculation.</p>
+        <p>A Majorana conclusion contains more than zero energy: the mode solves the boundary equation, is localized, self-conjugate, and gapped from excitations. The chemical-potential route obtains these properties by matching decaying solutions; the Zeeman and pairing routes obtain exact wavefunctions through linearized squared Hamiltonians.</p>
+        <p>The experimental discussion has mixed status. Periodicity, shot noise, and phase manipulation are calculation outputs. Vortex action is an expectation. Braiding analysis, material realization, and fault tolerance remain open.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> The scoped source claims are retained from <code>OregRefaelVonOppen2010.lean</code>, its source map and coverage, with the explicitly imported shared fermionic operator algebra and a separately identified independent consumer. Sixteen source contracts are premise-free; fourteen dependent setup, result, and synthesis steps reopen exact premise maps. The uniform spectrum retains <em>Eigen</em> and <var>E0</var>, including the numerical meaning of p = 0. The new coefficient realization derives the positive-slope operator adjoint and records the literal second-crossing phase in v1. Interface dynamics, matching, continuum normalization, pairing-sign, and response calculations keep their independent hypotheses. No later experiment or topological-computing result is imported.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#bulk">2 · Homogeneous bulk</a><a href="#helical">3 · Helical liquid</a><a href="#interfaces">4 · Three phase interfaces</a><a href="#pairing-sign">5 · Pairing-sign modes</a><a href="#experiment">6 · Experimental scope</a><a href="#shared-semantics">7 · Shared semantics</a><a href="#actual-operators">08 - Actual operators</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>One bulk-spectrum calculation supports five distinct low-energy descendants</h2></div>
+        <p class="lead dropcap">The uniform phase route is the only independent root. It feeds the helical-liquid assessment, exact Zeeman and pairing interfaces, a matched chemical-potential interface, and a pairing-sign doublet. The experimental proposal depends specifically on the chemical interface and pairing-sign route. A final synthesis consumes all seven substantive outputs.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>Homogeneous wire spectrum</strong><span>central transition criterion · finite-momentum gap open · two gapped phases</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ five descendants</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node entropy"><strong>Qualified helical liquid</strong><span>spin–momentum structure · smooth suppression · no strict local prohibition</span></div></div>
+            <div class="route-branch"><div class="route-node extension"><strong>Three single interfaces</strong><span>Zeeman profile · pairing profile · chemical-potential step</span></div></div>
+            <div class="route-branch"><div class="route-node warning"><strong>Pairing-sign interface</strong><span>two self-conjugate zero modes · weak-coupling splitting</span></div></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ chemical interface plus pairing-sign route</div>
+          <div class="route-node warning"><strong>Qualified experimental proposal</strong><span>calculated responses · vortex expectation · braiding, materials, and fault tolerance open</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ all seven outputs</div>
+          <div class="route-node primary"><strong>Complete scoped result</strong><span>bulk, transport, four boundary constructions, and experimental qualifications</span></div>
+          <figcaption id="route-caption">Figure 1. Eight routes. A gapped bulk classification is a prerequisite for the interfaces, not a substitute for solving their boundary equations.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Wire Hamiltonian to two bulk phases</td><td><span class="status paper-derivation">spectrum calculation</span></td><td>Central and finite-momentum gaps are tracked separately.</td></tr>
+          <tr><td>Zeeman-gap tuning to helical behavior</td><td><span class="status approximation">controlled approximation</span></td><td>Smooth backscattering is suppressed; local backscattering is not strictly forbidden.</td></tr>
+          <tr><td>Bulk phase boundary to Zeeman/pairing modes</td><td><span class="status paper-derivation">exact interface calculation</span></td><td>The Hamiltonian is linearized and the boundary equation solved explicitly.</td></tr>
+          <tr><td>Chemical-potential step to Majorana mode</td><td><span class="status paper-derivation">matched decaying solutions</span></td><td>Zero energy and self-conjugacy are separate outputs.</td></tr>
+          <tr><td>Pairing-sign change to two modes</td><td><span class="status approximation">controlled linearized sectors</span></td><td>Weak coupling splits the degeneracy.</td></tr>
+          <tr><td>Modes to response proposals</td><td><span class="status approximation">controlled response calculation</span></td><td>Period, shot noise, and phase manipulation are calculated.</td></tr>
+          <tr><td>Vortex crossing to nontrivial action</td><td><span class="status expectation">author expectation</span></td><td>No detailed braiding protocol is completed.</td></tr>
+          <tr><td>Proposed platform to realization</td><td><span class="status open">open scope</span></td><td>Material realization and fault tolerance are not established.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="bulk">
+        <div class="section-head"><span class="section-number">02</span><h2>The homogeneous Bogoliubov–de Gennes spectrum separates two gapped phases at a central-gap closing</h2></div>
+        <p class="lead">The setup selects a single-channel quantum wire with strong spin–orbit coupling, proximity to a conventional s-wave superconductor, a perpendicular Zeeman gap, a spatially uniform particle–hole-symmetric Bogoliubov–de Gennes Hamiltonian, and validity in the chosen regime.</p>
+
+        <p>The supplied spectrum calculation retains the paper's printed spectrum rather than only a label saying that it was calculated. With <code>ξ_p = p²/(2m) - μ</code>, it records both squared BdG branches, the nonnegative square-root radicand, and <code>E₀ = E(p = 0)</code>; the distinguished zero-momentum token is explicitly required to evaluate to zero. The finite-momentum openness remains a separate source predicate. At the transition, the central gap closes while that finite-momentum gap remains open. Away from the transition, the strict inequalities select a spin-gap phase and a superconducting-gap phase, both with gapped bulk spectra.</p>
+
+        <div class="equation conclusion" id="eq-bulk">
+          ξ<sub>p</sub> = p²/(2m) − μ,<br>
+          E<sub>±</sub>² = B² + Δ² + ξ<sub>p</sub>² + (up)²
+          ± 2√(B²Δ² + B²ξ<sub>p</sub>² + (up)²ξ<sub>p</sub>²),<br>
+          E<sub>0</sub> = E(p = 0) = |B − √(Δ² + μ²)|;
+          <br>
+          B² &gt; Δ² + μ² gives the spin-gap phase,
+          B² &lt; Δ² + μ² gives the superconducting-gap phase,
+          and B² = Δ² + μ² closes E<sub>0</sub> while the finite-momentum gap stays open.
+          <span class="condition"><code>uniform_spectrum_calculation_establishes_result_and_retains_original_formula_package</code>; author TeX lines 56–87 and equations Eigen, E0</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The phase result does not itself solve any interface equation. That missing implication has an explicit formal countermodel.</p>
+      </section>
+
+      <section id="helical">
+        <div class="section-head"><span class="section-number">03</span><h2>Chemical-potential tuning inside the Zeeman gap yields a qualified helical liquid</h2></div>
+        <p class="lead">The helical route adds one controlled condition to the uniform result: the chemical potential lies inside the Zeeman gap. The supplied transport calculation then identifies opposite velocities with opposite spin precession.</p>
+
+        <div class="equation conclusion" id="eq-helical">
+          uniform phase result + chemical potential inside the Zeeman gap
+          + supplied transport assessment
+          <br>
+          ⇒ effective helical liquid,
+          smooth backscattering suppressed,
+          local backscattering not strictly forbidden,
+          and clean two-terminal conductance calculated.
+          <span class="condition"><code>zeeman_gap_with_selected_chemical_potential_yields_effective_helical_liquid</code>; author TeX lines 79–80</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>The source-map audit preserves controlled-approximation status in this result. The formalization does not replace “suppressed” with “forbidden.”</p>
+      </section>
+
+      <section id="interfaces">
+        <div class="section-head"><span class="section-number">04</span><h2>Three spatial controls produce single localized Majorana modes by two different calculations</h2></div>
+        <p class="lead">Every interface setup starts from the uniform phase result. A selected parameter profile varies in space, crosses the bulk phase boundary, and separates the spin-gap and superconducting-gap regions.</p>
+
+        <h3>Zeeman-field and pairing-gap profiles</h3>
+        <p>For either a Zeeman-field crossing or a pairing-gap crossing, the interface Hamiltonian is linearized and its square reduced. The supplied exact calculation constructs a boundary wavefunction and checks every defining property of the mode.</p>
+
+        <div class="equation conclusion" id="eq-exact-interface">
+          spatial Zeeman-field or pairing-gap profile crossing the phase boundary
+          + linearized and squared interface-Hamiltonian calculation
+          <br>
+          ⇒ exact boundary wavefunction that solves the interface equation,
+          is localized, has zero energy, is self-conjugate,
+          and is separated from excitations by a gap.
+          <span class="condition"><code>spatially_varying_zeeman_field_yields_exact_majorana_mode</code> and <code>spatially_varying_pairing_gap_yields_exact_majorana_mode</code>; author TeX lines 92–128</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <h3>Chemical-potential step</h3>
+        <p>The chemical interface joins spin-gap and superconducting-gap regions across a step. Instead of importing the exact-profile result, its calculation solves decaying modes on both sides and matches their wavefunctions.</p>
+
+        <div class="equation conclusion" id="eq-chemical-interface">
+          chemical-potential profile crossing the bulk phase boundary
+          + decaying solutions on both sides + wavefunction matching
+          <br>
+          ⇒ localized boundary-equation solution at zero energy,
+          self-conjugate and separated from excitations by a gap.
+          <span class="condition"><code>chemical_potential_interface_matching_yields_majorana_bound_state</code>; author TeX equation mu and lines 137–148</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>A zero-energy bound state is not automatically a Majorana mode. The Lean countermodel separates zero energy from self-conjugacy; the route proves both, along with localization and the boundary equation.</p>
+      </section>
+
+      <section id="pairing-sign">
+        <div class="section-head"><span class="section-number">05</span><h2>A pairing-sign zero carries a pair of self-conjugate modes rather than the single-interface result</h2></div>
+        <p class="lead">The pairing-sign setup keeps the relevant central sector gapped while the pairing profile changes sign and crosses the selected phase boundary. The calculation linearizes the two finite-momentum sectors separately.</p>
+
+        <div class="equation conclusion" id="eq-pairing-sign">
+          pairing-sign profile with the central sector gapped
+          + supplied two-sector zero-mode calculation
+          <br>
+          ⇒ exactly two zero-energy self-conjugate modes at the interface,
+          with weak coupling splitting their degeneracy.
+          <span class="condition"><code>pairing_sign_change_yields_two_split_majorana_modes</code>; author TeX lines 150–169</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>This route is not interchangeable with the three single-interface routes. Its declared output is a two-mode doublet with an explicit splitting statement.</p>
+      </section>
+
+      <section id="experiment">
+        <div class="section-head"><span class="section-number">06</span><h2>Calculated response proposals coexist with expected vortex action and three open implementation questions</h2></div>
+        <p class="lead">The experimental setup consumes the chemical-interface result, selects a strong-spin–orbit InAs candidate, assumes gate tuning of the chemical-potential profile, and targets a local zero-bias signal with a tunneling probe. The route also depends on the pairing-sign doublet.</p>
+
+        <div class="equation conclusion" id="eq-response">
+          chemical-interface mode + pairing-sign junction
+          + candidate material, gate, and tunneling setup
+          + supplied response calculation
+          <br>
+          ⇒ h/e flux period,
+          low-frequency shot-noise signature of that period,
+          and separate phase manipulation in a wire network.
+          <span class="condition"><code>ExperimentalResponseCalculation</code>; author TeX lines 166–173</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>The final experimental result then adds an author expectation that a crossing vortex acts nontrivially on the Majorana wavefunctions. It simultaneously records three negative facts: detailed braiding analysis is not completed, material realization is not established, and fault-tolerant quantum processing is not established.</p>
+
+        <div class="equation" id="eq-experimental-scope">
+          calculated response proposals + vortex expectation
+          + deferred braiding + open material and fault-tolerance status
+          <br>
+          ⇒ qualified experimental assessment preserving all four statuses.
+          <span class="condition"><code>calculated_modes_support_only_qualified_experimental_proposals</code>; author TeX lines 166–176, 188–190</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>A calculated Majorana mode does not complete a braiding protocol, and a proposed signature does not establish a material realization. Both non-implications are formal witnesses, not merely editorial cautions.</p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">07</span><h2>The chemical interface realizes the reusable boundary-Majorana model through explicit Hamiltonian bridges</h2></div>
+        <p class="lead">The shared adapter labels the spin-gap Hamiltonian and phase as the selected Majorana side and the superconducting-gap Hamiltonian and phase as the selected trivial side. It chooses the chemical interface and its matched mode.</p>
+
+        <p>The chemical-interface result supplies distinct phases, the separating interface, the bulk phase calculations, and the localized zero-energy self-conjugate boundary solution. Four additional bridges state that the interface description is valid and governs the wire and that both bulk Hamiltonians govern the same system.</p>
+
+        <div class="equation conclusion" id="eq-shared-majorana">
+          chemical-interface result + uniform bulk result
+          + interface-description validity and governance
+          + governance by both bulk Hamiltonians
+          <br>
+          ⇒ established shared boundary Majorana mode.
+          <span class="condition"><code>chemical_interface_establishes_shared_boundary_majorana</code></span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>The paper-local interpretation identifies the selected theory with the framework itself and the represented world with its quantum wire. Those exact identities ground the model without importing an experimental realization.</p>
+
+        <div class="equation" id="eq-grounded-majorana">
+          established shared boundary mode + paper-local theory/world grounding
+          <br>
+          ⇒ grounded boundary Majorana result,
+          with every shared claim transferred to theory entailment
+          and truth in the selected wire world.
+          <span class="condition"><code>chemical_interface_establishes_grounded_shared_boundary_majorana</code> and <code>grounded_chemical_interface_transfers_every_shared_majorana_claim</code></span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>The overall <code>CompleteScopedResult</code> separately conjoins the uniform, helical, Zeeman, pairing, chemical, pairing-sign, and experimental results. The shared adapter exports only the chemical-interface boundary logic.</p>
+      </section>
+
+      <section id="actual-operators">
+        <div class="section-head"><span class="section-number">08</span><h2>Printed coefficients determine adjoints, but phase conventions must remain explicit</h2></div>
+        <p>The positive-slope operator in equation (6) is now a computed linear combination of actual electron operators and their adjoints. The eight real coefficient readouts determine its complex coefficients. Their conjugation relation proves self-conjugacy independently of the interface dynamics.</p>
+        <div class="equation" id="eq-actual-spin-majorana-operator">
+          Gamma = (a_up - i a_down + i a_down_dag + a_up_dag)/2.<br>
+          Gamma_dag = Gamma follows from the actual conjugate coefficients.<br>
+          For canonically normalized wavepacket orbitals: Gamma^2 = 1/2.<br>
+          <span class="condition">Finite CAR does not replace a point-field delta function or prove spatial normalization.</span>
+        </div>
+        <p>The new dynamics input retains linearization, the squared Hamiltonian, wavefunction, boundary equation, localization, zero energy, excitation gap, and source formulas, but no longer needs to supply self-conjugacy as an extra output. The actual coefficient theorem supplies that step through an explicit representation of the same selected mode. A finite canonical wavepacket representation also gives the displayed square; it is not a normalization proof for an unsmeared continuum field.</p>
+        <div class="equation" id="eq-printed-second-crossing-phase">
+          Q_plus = (a_up + i a_down - i a_down_dag + a_up_dag)/2.<br>
+          Literal v1 second crossing: L = -i Q_plus.<br>
+          L_dag = -L; L_dag != L for nonzero Q_plus.<br>
+          i L = Q_plus; Q_plus_dag = Q_plus.<br>
+          The phase choice is explicit; the archived original expression is unchanged.<br>
+          <span class="condition">This algebra does not rederive the interface wavefunction or its localization.</span>
+        </div>
+        <p>The original v1 author TeX and rendered page 3 both print -i (eta1 + eta2)/sqrt(2) for the second crossing after equation (6). With the same eta definitions, literal substitution gives L above. Its adjoint is -L, not L, on a nonzero canonical realization. Multiplication by i produces an explicitly self-conjugate representative. The formalization records this phase-convention discrepancy instead of silently changing the archived formula or concluding that the physical zero-mode sector is absent.</p>
+        <p>The independent consumer uses different spin weights, 3/5 and 4i/5. Their conjugate completion gives a unit-square Majorana operator. Keeping the same unit coefficient weight but failing to conjugate the creation coefficient produces a nonzero operator that is not self-conjugate. This tests the actual adjoint relation, not a naming convention.</p>
+        <span class="source-anchor"><code>equation_six_fixes_actual_conjugate_operator_coefficients</code> ; <code>interface_dynamics_and_actual_operator_derive_the_source_calculation</code> ; <code>printed_second_crossing_needs_an_explicit_self_conjugate_phase</code></span>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-bulk" data-concept-definition><h3>Two gapped bulk phases</h3><p>The spin-gap and superconducting-gap phases separated by a central-gap closing while finite-momentum gaps remain open.</p><span class="source-anchor"><code>UniformPhaseResult</code></span></article>
+          <article class="concept-entry" id="concept-helical" data-concept-definition><h3>Qualified helical liquid</h3><p>Opposite velocity/spin precession and suppressed smooth backscattering without strict local-backscattering prohibition.</p><span class="source-anchor"><code>HelicalLiquidResult</code></span></article>
+          <article class="concept-entry" id="concept-interface" data-concept-definition><h3>Phase-crossing interface</h3><p>A spatial parameter profile that crosses the bulk criterion and separates the two selected phases.</p><span class="source-anchor"><code>InterfaceSetup</code></span></article>
+          <article class="concept-entry" id="concept-exact-mode" data-concept-definition><h3>Exact interface Majorana</h3><p>A solved, localized, zero-energy, self-conjugate boundary mode isolated from excitations by a gap.</p><span class="source-anchor"><code>ExactInterfaceResult</code></span></article>
+          <article class="concept-entry" id="concept-chemical" data-concept-definition><h3>Chemical-potential matching</h3><p>The single boundary Majorana obtained by matching decaying solutions across a chemical-potential step.</p><span class="source-anchor"><code>ChemicalPotentialInterfaceResult</code></span></article>
+          <article class="concept-entry" id="concept-doublet" data-concept-definition><h3>Pairing-sign doublet</h3><p>Two self-conjugate zero modes from the finite-momentum sectors with weak-coupling splitting.</p><span class="source-anchor"><code>PairingSignResult</code></span></article>
+          <article class="concept-entry" id="concept-response" data-concept-definition><h3>Calculated response proposals</h3><p>The h/e period, low-frequency shot-noise signature, and independent phase manipulation.</p><span class="source-anchor"><code>ExperimentalResponseCalculation</code></span></article>
+          <article class="concept-entry" id="concept-vortex" data-concept-definition><h3>Vortex expectation</h3><p>The expected nontrivial action of a crossing vortex, without a completed detailed braiding analysis.</p><span class="source-anchor"><code>QualifiedExperimentalResult</code></span></article>
+          <article class="concept-entry" id="concept-open" data-concept-definition><h3>Open experimental scope</h3><p>Material realization, detailed braiding, and fault-tolerant processing are explicitly unestablished.</p><span class="source-anchor"><code>QualifiedExperimentalResult</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared boundary Majorana</h3><p>The reusable bulk/interface/boundary-mode semantics realized by the chemical-potential construction.</p><span class="source-anchor"><code>boundaryMajoranaModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, blocked shortcuts, and provenance</h2></div>
+        <p>The source map declares eight routes, thirty claims, and thirty sourced steps. Coverage interprets every atom, keeps sixteen source contracts premise-free, reconstructs fourteen dependent steps from exact premise maps, and proves exhaustive realization. The seven-part complete scoped result is the declared main conclusion.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Uniform phase</td><td>—</td><td>Two gapped bulk phases and transition</td><td><span class="status paper-derivation">independent spectrum root</span></td></tr>
+          <tr><td>Helical liquid</td><td>Uniform phase</td><td>Qualified helical transport</td><td><span class="status approximation">controlled approximation</span></td></tr>
+          <tr><td>Zeeman interface</td><td>Uniform phase</td><td>Exact single Majorana mode</td><td><span class="status paper-derivation">linearized exact interface</span></td></tr>
+          <tr><td>Pairing interface</td><td>Uniform phase</td><td>Exact single Majorana mode</td><td><span class="status paper-derivation">symmetry-related exact interface</span></td></tr>
+          <tr><td>Chemical interface</td><td>Uniform phase</td><td>Matched single Majorana bound state</td><td><span class="status paper-derivation">decaying-mode matching</span></td></tr>
+          <tr><td>Pairing sign</td><td>Uniform phase</td><td>Two split Majorana modes</td><td><span class="status approximation">controlled two-sector result</span></td></tr>
+          <tr><td>Experimental assessment</td><td>Chemical interface; pairing sign</td><td>Qualified response proposal</td><td><span class="status open">calculation, expectation, and open scope</span></td></tr>
+          <tr><td>Complete scoped result</td><td>All seven prior routes</td><td>Seven-part paper conjunction</td><td><span class="status deduction">logical synthesis</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Uniform phase · <code>uniform_phase_route_is_semantically_realized</code></summary><div>Certifies the homogeneous wire setup, full spectrum calculation, distinct gap behavior, criterion, and two gapped phases.</div></details>
+        <details><summary>Helical liquid · <code>helical_liquid_route_is_semantically_realized</code></summary><div>Consumes the bulk route and certifies chemical-potential placement, spin–momentum structure, backscattering qualifications, and conductance calculation.</div></details>
+        <details><summary>Zeeman interface · <code>zeeman_interface_route_is_semantically_realized</code></summary><div>Consumes the bulk route and certifies the phase-crossing setup, exact wavefunction calculation, localization, zero energy, self-conjugacy, and gap.</div></details>
+        <details><summary>Pairing interface · <code>pairing_interface_route_is_semantically_realized</code></summary><div>Certifies the analogous exact boundary result for a spatially varying pairing gap.</div></details>
+        <details><summary>Chemical interface · <code>chemical_interface_route_is_semantically_realized</code></summary><div>Certifies the chemical-potential phase boundary, matched wavefunctions, and all single-mode Majorana properties.</div></details>
+        <details><summary>Pairing sign · <code>pairing_sign_route_is_semantically_realized</code></summary><div>Certifies the two finite-momentum modes, self-conjugacy, and weak-coupling splitting.</div></details>
+        <details><summary>Experimental assessment · <code>experimental_assessment_route_is_semantically_realized</code></summary><div>Consumes the chemical and doublet routes and certifies candidate/probe setup, calculated responses, vortex expectation, and three open outcomes.</div></details>
+        <details><summary>Complete paper · <code>complete_scoped_result_route_is_semantically_realized</code></summary><div>Uses the seven declared route dependencies for availability, then reopens all seven checked outputs from the exact premise map and assembles the complete scoped conjunction.</div></details>
+
+        <h3>All thirty source-mapped claims</h3>
+        <table><thead><tr><th>Claim group</th><th>Source anchor</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Uniform setup, spectrum calculation, and two-phase result</td><td>author TeX lines 46–87; equations H0, Eigen, E0</td><td>Physical setup and paper derivation</td></tr>
+          <tr><td>Helical setup, transport calculation, and qualified result</td><td>lines 79–80</td><td>Controlled approximation and paper calculation</td></tr>
+          <tr><td>Zeeman interface setup, calculation, and mode</td><td>lines 92, 101–121; equations B, H2B, sol</td><td>Controlled setup and exact paper derivation</td></tr>
+          <tr><td>Pairing interface setup, calculation, and mode</td><td>lines 92, 123–128; equation H2D</td><td>Controlled setup and exact paper derivation</td></tr>
+          <tr><td>Chemical interface setup, matching calculation, and mode</td><td>lines 137–148; equation mu</td><td>Controlled setup and paper derivation</td></tr>
+          <tr><td>Pairing-sign setup, calculation, and two-mode result</td><td>lines 150–169</td><td>Controlled approximation and paper derivation</td></tr>
+          <tr><td>Experimental setup, response calculation, vortex expectation, open scope, and assessment</td><td>lines 166–176, 188–190</td><td>Expectation, calculation, and open obligation</td></tr>
+          <tr><td>Complete scoped result</td><td>complete author manuscript</td><td>Checked conjunction</td></tr>
+        </tbody></table>
+
+        <h3>Four formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Gapped bulk phase</td><td>Solved interface equation</td><td><code>a_gapped_bulk_phase_does_not_solve_the_interface_equation</code></td></tr>
+          <tr><td>Zero-energy bound state</td><td>Self-conjugate Majorana mode</td><td><code>a_zero_energy_bound_state_is_not_automatically_majorana</code></td></tr>
+          <tr><td>Calculated Majorana mode</td><td>Completed braiding protocol</td><td><code>a_calculated_majorana_mode_does_not_complete_a_braiding_protocol</code></td></tr>
+          <tr><td>Proposed experimental signature</td><td>Material realization</td><td><code>a_proposed_signature_does_not_establish_material_realization</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Value-level countermodel boundary</h3><p>The witnesses retain the printed central gap and a positive finite-momentum gap, an explicit interface-equation residual, localization, zero energy, and an independent self-conjugacy mismatch. A completed Majorana calculation can still have no braiding calculation, and a positive proposed signature can still have no validated material. These non-implications therefore do not rely on truth-value labels.</p></div>
+
+        <h3>Three epistemic-status audits</h3>
+        <p><code>helical_result_retains_controlled_approximation_status</code> preserves the helical-liquid qualification. <code>experimental_result_retains_author_expectation_status</code> retains the vortex proposal as expectation. <code>experimental_result_retains_open_scope</code> propagates the deferred and unestablished experimental claims into the qualified result.</p>
+
+        <h3>Shared-framework audit</h3>
+        <p><code>boundary_majorana_model_retains_paper_semantics</code> verifies the exact chemical-interface model. Separate theorems realize the shared setup, bulk calculation, and boundary calculation. Applicability additionally requires description validity and three Hamiltonian-governance bridges; grounding then identifies the framework theory and quantum-wire world without asserting material realization.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source structure. Exact-predecessor, independent-source, and exact-result-input audits pin down the premise-aware graph. <code>every_source_claim_has_semantics</code> covers all thirty claims, and <code>route_semantic_realization_is_exhaustive</code> covers all eight routes. The uniform-spectrum theorem input carries the value-level <em>Eigen</em>/<var>E0</var> package; every interface and response calculation remains an explicit theorem input.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>Y. Oreg, G. Refael, and F. von Oppen, <em>Helical Liquids and Majorana Bound States in Quantum Wires</em>, arXiv:1003.1145v1 (5 March 2010).</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (67)</h3>
+            <p class="identifier-run"><code>original_bdg_hamiltonian_coefficients_are_nonvacuously_realized</code><span aria-hidden="true"> · </span><code>oscillator_has_one_zero_branch_and_one_gapped_branch</code><span aria-hidden="true"> · </span><code>original_zeeman_interface_oscillator_is_nonvacuously_realized</code><span aria-hidden="true"> · </span><code>equation_six_fixes_actual_conjugate_operator_coefficients</code><span aria-hidden="true"> · </span><code>printed_spin_coefficients_derive_actual_self_conjugacy</code><span aria-hidden="true"> · </span><code>printed_spin_coefficients_realize_a_nonvacuous_majorana</code><span aria-hidden="true"> · </span><code>equation_six_retains_its_wavepacket_normalization</code><span aria-hidden="true"> · </span><code>printed_second_crossing_needs_an_explicit_self_conjugate_phase</code><span aria-hidden="true"> · </span><code>original_chemical_matching_formula_is_nonvacuously_realized</code><span aria-hidden="true"> · </span><code>source_fractional_flux_period_is_twice_conventional_period</code><span aria-hidden="true"> · </span><code>helical_conductance_is_half_the_outside_gap_conductance</code><span aria-hidden="true"> · </span><code>original_transport_and_pairing_signatures_are_nonvacuously_realized</code><span aria-hidden="true"> · </span><code>uniform_spectrum_calculation_distinguishes_the_two_gapped_phases</code><span aria-hidden="true"> · </span><code>uniform_spectrum_calculation_retains_original_formula_package</code><span aria-hidden="true"> · </span><code>uniform_phase_result_retains_original_formula_package</code><span aria-hidden="true"> · </span><code>uniform_phase_result_retains_four_term_bdg_hamiltonian</code><span aria-hidden="true"> · </span><code>uniform_spectrum_calculation_establishes_result_and_retains_original_formula_package</code><span aria-hidden="true"> · </span><code>uniform_result_and_helical_local_setup_yield_helical_setup</code><span aria-hidden="true"> · </span><code>zeeman_gap_with_selected_chemical_potential_yields_effective_helical_liquid</code><span aria-hidden="true"> · </span><code>helical_liquid_result_retains_printed_conductance_plateaus</code><span aria-hidden="true"> · </span><code>uniform_result_and_interface_local_setup_yield_interface_setup</code><span aria-hidden="true"> · </span><code>interface_dynamics_and_actual_operator_derive_the_source_calculation</code><span aria-hidden="true"> · </span><code>spatially_varying_zeeman_field_yields_exact_majorana_mode</code><span aria-hidden="true"> · </span><code>spatially_varying_pairing_gap_yields_exact_majorana_mode</code><span aria-hidden="true"> · </span><code>exact_interface_result_retains_original_oscillator_and_operator</code><span aria-hidden="true"> · </span><code>chemical_potential_interface_matching_yields_majorana_bound_state</code><span aria-hidden="true"> · </span><code>chemical_interface_result_retains_printed_decay_and_matching_formulas</code><span aria-hidden="true"> · </span><code>uniform_result_and_pairing_sign_local_setup_yield_pairing_sign_setup</code><span aria-hidden="true"> · </span><code>pairing_sign_change_yields_two_split_majorana_modes</code><span aria-hidden="true"> · </span><code>pairing_sign_result_retains_two_modes_and_their_weak_splitting</code><span aria-hidden="true"> · </span><code>chemical_sign_results_and_experimental_local_setup_yield_experimental_setup</code><span aria-hidden="true"> · </span><code>calculated_modes_support_only_qualified_experimental_proposals</code><span aria-hidden="true"> · </span><code>experimental_inputs_yield_qualified_assessment</code><span aria-hidden="true"> · </span><code>experimental_result_retains_doubled_josephson_flux_period</code><span aria-hidden="true"> · </span><code>boundary_majorana_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>chemical_interface_result_realizes_grounding_setup</code><span aria-hidden="true"> · </span><code>chemical_interface_result_realizes_shared_setup</code><span aria-hidden="true"> · </span><code>chemical_interface_grounding_setup_realizes_shared_selected_setup</code><span aria-hidden="true"> · </span><code>chemical_interface_result_realizes_shared_selected_setup</code><span aria-hidden="true"> · </span><code>uniform_result_realizes_shared_bulk_calculation</code><span aria-hidden="true"> · </span><code>chemical_interface_result_realizes_shared_boundary_calculation</code><span aria-hidden="true"> · </span><code>chemical_interface_inputs_make_shared_route_applicable</code><span aria-hidden="true"> · </span><code>chemical_interface_establishes_shared_boundary_majorana</code><span aria-hidden="true"> · </span><code>chemical_interface_exhibits_nonvacuous_shared_boundary_majorana</code><span aria-hidden="true"> · </span><code>chemical_interface_realizes_structural_boundary_majorana_explanation</code><span aria-hidden="true"> · </span><code>chemical_potential_matching_inputs_realize_source_structural_boundary_majorana_explanation</code><span aria-hidden="true"> · </span><code>boundary_majorana_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>chemical_interface_establishes_grounded_shared_boundary_majorana</code><span aria-hidden="true"> · </span><code>grounded_chemical_interface_transfers_every_shared_majorana_claim</code><span aria-hidden="true"> · </span><code>checked_route_outputs_establish_complete_scoped_result</code><span aria-hidden="true"> · </span><code>complete_scoped_result_retains_all_original_source_formula_families</code><span aria-hidden="true"> · </span><code>independent_routes_establish_complete_scoped_result</code><span aria-hidden="true"> · </span><code>a_gapped_bulk_phase_does_not_solve_the_interface_equation</code><span aria-hidden="true"> · </span><code>a_zero_energy_bound_state_is_not_automatically_majorana</code><span aria-hidden="true"> · </span><code>a_calculated_majorana_mode_does_not_complete_a_braiding_protocol</code><span aria-hidden="true"> · </span><code>a_proposed_signature_does_not_establish_material_realization</code><span aria-hidden="true"> · </span><code>selected_wire_axes_do_not_supply_printed_bdg_hamiltonian</code><span aria-hidden="true"> · </span><code>positive_mass_does_not_make_zeeman_field_perpendicular</code><span aria-hidden="true"> · </span><code>linear_gap_crossing_does_not_supply_gradient_commutator</code><span aria-hidden="true"> · </span><code>oscillator_zero_mode_does_not_imply_gapped_other_branch</code><span aria-hidden="true"> · </span><code>opposite_bulk_phases_do_not_supply_interface_decay_rates</code><span aria-hidden="true"> · </span><code>printed_decay_rates_do_not_supply_piecewise_matching_coefficients</code><span aria-hidden="true"> · </span><code>weak_smooth_backscattering_does_not_forbid_local_backscattering</code><span aria-hidden="true"> · </span><code>persistent_central_gap_does_not_imply_pairing_sign_doublet</code><span aria-hidden="true"> · </span><code>weak_coupling_splits_the_two_pairing_sign_majorana_modes</code><span aria-hidden="true"> · </span><code>fractional_josephson_period_is_not_conventional_period</code><span aria-hidden="true"> · </span><code>helical_and_ordinary_conductance_plateaus_are_distinct</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-sensitive derivation vocabulary (2)</h3>
+            <p class="identifier-run"><code>bdgPhaseBoundaryChemicalProfileAndMatchedDecayingZeroMode</code><span aria-hidden="true"> · </span><code>oregBoundaryMajoranaDerivationObtains</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (18)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>uniform_phase_atom_retains_four_term_bdg_hamiltonian</code><span aria-hidden="true"> · </span><code>helical_atom_retains_original_conductance_plateaus</code><span aria-hidden="true"> · </span><code>zeeman_atom_retains_original_oscillator_and_operator</code><span aria-hidden="true"> · </span><code>pairing_atom_retains_original_oscillator_and_operator</code><span aria-hidden="true"> · </span><code>chemical_atom_retains_printed_matching_formula</code><span aria-hidden="true"> · </span><code>pairing_sign_atom_retains_doublet_and_weak_splitting</code><span aria-hidden="true"> · </span><code>experimental_atom_retains_fractional_josephson_formula</code><span aria-hidden="true"> · </span><code>complete_atom_retains_all_original_source_formula_families</code><span aria-hidden="true"> · </span><code>uniform_phase_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>helical_liquid_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>zeeman_interface_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>pairing_interface_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>chemical_interface_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>pairing_sign_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>experimental_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_scoped_result_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (11)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>early_source_contracts_and_local_data_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>late_source_contracts_and_local_data_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>early_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>late_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>helical_result_retains_controlled_approximation_status</code><span aria-hidden="true"> · </span><code>experimental_result_retains_author_expectation_status</code><span aria-hidden="true"> · </span><code>experimental_result_retains_open_scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (30)</h3>
+            <p class="identifier-run"><code>uniformWireSetup</code><span aria-hidden="true"> · </span><code>uniformSpectrumCalculation</code><span aria-hidden="true"> · </span><code>twoGappedPhases</code><span aria-hidden="true"> · </span><code>helicalLiquidLocalSetup</code><span aria-hidden="true"> · </span><code>helicalLiquidSetup</code><span aria-hidden="true"> · </span><code>helicalTransportCalculation</code><span aria-hidden="true"> · </span><code>qualifiedHelicalLiquid</code><span aria-hidden="true"> · </span><code>zeemanInterfaceLocalSetup</code><span aria-hidden="true"> · </span><code>zeemanInterfaceSetup</code><span aria-hidden="true"> · </span><code>zeemanInterfaceCalculation</code><span aria-hidden="true"> · </span><code>zeemanMajoranaMode</code><span aria-hidden="true"> · </span><code>pairingInterfaceLocalSetup</code><span aria-hidden="true"> · </span><code>pairingInterfaceSetup</code><span aria-hidden="true"> · </span><code>pairingInterfaceCalculation</code><span aria-hidden="true"> · </span><code>pairingMajoranaMode</code><span aria-hidden="true"> · </span><code>chemicalInterfaceLocalSetup</code><span aria-hidden="true"> · </span><code>chemicalInterfaceSetup</code><span aria-hidden="true"> · </span><code>chemicalInterfaceCalculation</code><span aria-hidden="true"> · </span><code>chemicalMajoranaMode</code><span aria-hidden="true"> · </span><code>pairingSignLocalSetup</code><span aria-hidden="true"> · </span><code>pairingSignSetup</code><span aria-hidden="true"> · </span><code>pairingSignCalculation</code><span aria-hidden="true"> · </span><code>twoPairingSignModes</code><span aria-hidden="true"> · </span><code>experimentalLocalSetup</code><span aria-hidden="true"> · </span><code>experimentalSetup</code><span aria-hidden="true"> · </span><code>experimentalResponseCalculation</code><span aria-hidden="true"> · </span><code>vortexExpectation</code><span aria-hidden="true"> · </span><code>deferredExperimentalScope</code><span aria-hidden="true"> · </span><code>qualifiedExperimentalAssessment</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (30)</h3>
+            <p class="identifier-run"><code>uniformSetup</code><span aria-hidden="true"> · </span><code>uniformCalculation</code><span aria-hidden="true"> · </span><code>uniformResult</code><span aria-hidden="true"> · </span><code>helicalLocalSetup</code><span aria-hidden="true"> · </span><code>helicalSetup</code><span aria-hidden="true"> · </span><code>helicalCalculation</code><span aria-hidden="true"> · </span><code>helicalResult</code><span aria-hidden="true"> · </span><code>zeemanLocalSetup</code><span aria-hidden="true"> · </span><code>zeemanSetup</code><span aria-hidden="true"> · </span><code>zeemanCalculation</code><span aria-hidden="true"> · </span><code>zeemanResult</code><span aria-hidden="true"> · </span><code>pairingLocalSetup</code><span aria-hidden="true"> · </span><code>pairingSetup</code><span aria-hidden="true"> · </span><code>pairingCalculation</code><span aria-hidden="true"> · </span><code>pairingResult</code><span aria-hidden="true"> · </span><code>chemicalLocalSetup</code><span aria-hidden="true"> · </span><code>chemicalSetup</code><span aria-hidden="true"> · </span><code>chemicalCalculation</code><span aria-hidden="true"> · </span><code>chemicalResult</code><span aria-hidden="true"> · </span><code>signLocalSetup</code><span aria-hidden="true"> · </span><code>signSetup</code><span aria-hidden="true"> · </span><code>signCalculation</code><span aria-hidden="true"> · </span><code>signResult</code><span aria-hidden="true"> · </span><code>experimentalLocalSetup</code><span aria-hidden="true"> · </span><code>experimentalSetup</code><span aria-hidden="true"> · </span><code>experimentalCalculation</code><span aria-hidden="true"> · </span><code>vortexExpectation</code><span aria-hidden="true"> · </span><code>experimentalOpenScope</code><span aria-hidden="true"> · </span><code>experimentalResult</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (30)</h3>
+            <p class="identifier-run"><code>stateUniformSetup</code><span aria-hidden="true"> · </span><code>supplyUniformCalculation</code><span aria-hidden="true"> · </span><code>deriveUniformResult</code><span aria-hidden="true"> · </span><code>stateHelicalLocalSetup</code><span aria-hidden="true"> · </span><code>deriveHelicalSetup</code><span aria-hidden="true"> · </span><code>supplyHelicalCalculation</code><span aria-hidden="true"> · </span><code>deriveHelicalResult</code><span aria-hidden="true"> · </span><code>stateZeemanLocalSetup</code><span aria-hidden="true"> · </span><code>deriveZeemanSetup</code><span aria-hidden="true"> · </span><code>supplyZeemanCalculation</code><span aria-hidden="true"> · </span><code>deriveZeemanResult</code><span aria-hidden="true"> · </span><code>statePairingLocalSetup</code><span aria-hidden="true"> · </span><code>derivePairingSetup</code><span aria-hidden="true"> · </span><code>supplyPairingCalculation</code><span aria-hidden="true"> · </span><code>derivePairingResult</code><span aria-hidden="true"> · </span><code>stateChemicalLocalSetup</code><span aria-hidden="true"> · </span><code>deriveChemicalSetup</code><span aria-hidden="true"> · </span><code>supplyChemicalCalculation</code><span aria-hidden="true"> · </span><code>deriveChemicalResult</code><span aria-hidden="true"> · </span><code>stateSignLocalSetup</code><span aria-hidden="true"> · </span><code>deriveSignSetup</code><span aria-hidden="true"> · </span><code>supplySignCalculation</code><span aria-hidden="true"> · </span><code>deriveSignResult</code><span aria-hidden="true"> · </span><code>stateExperimentalLocalSetup</code><span aria-hidden="true"> · </span><code>deriveExperimentalSetup</code><span aria-hidden="true"> · </span><code>supplyExperimentalCalculation</code><span aria-hidden="true"> · </span><code>stateVortexExpectation</code><span aria-hidden="true"> · </span><code>retainExperimentalOpenScope</code><span aria-hidden="true"> · </span><code>deriveExperimentalResult</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (8)</h3>
+            <p class="identifier-run"><code>uniformPhase</code><span aria-hidden="true"> · </span><code>helicalLiquid</code><span aria-hidden="true"> · </span><code>zeemanInterface</code><span aria-hidden="true"> · </span><code>pairingInterface</code><span aria-hidden="true"> · </span><code>chemicalInterface</code><span aria-hidden="true"> · </span><code>pairingSign</code><span aria-hidden="true"> · </span><code>experimentalAssessment</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (8)</h3>
+            <p class="identifier-run"><code>homogeneousBulkSpectrum</code><span aria-hidden="true"> · </span><code>qualifiedHelicalTransport</code><span aria-hidden="true"> · </span><code>exactZeemanBoundaryMode</code><span aria-hidden="true"> · </span><code>exactPairingBoundaryMode</code><span aria-hidden="true"> · </span><code>matchedChemicalBoundaryMode</code><span aria-hidden="true"> · </span><code>pairingSignBoundaryDoublet</code><span aria-hidden="true"> · </span><code>qualifiedExperimentalProposal</code><span aria-hidden="true"> · </span><code>completePaperAssessment</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="uniformPhase">
+        <h3 data-route-field="identifier"><code>uniformPhase</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>homogeneousBulkSpectrum</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateUniformSetup</code>, <code>supplyUniformCalculation</code>, <code>deriveUniformResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>uniformResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="helicalLiquid">
+        <h3 data-route-field="identifier"><code>helicalLiquid</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedHelicalTransport</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>uniformPhase</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateHelicalLocalSetup</code>, <code>deriveHelicalSetup</code>, <code>supplyHelicalCalculation</code>, <code>deriveHelicalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>helicalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="zeemanInterface">
+        <h3 data-route-field="identifier"><code>zeemanInterface</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactZeemanBoundaryMode</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>uniformPhase</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateZeemanLocalSetup</code>, <code>deriveZeemanSetup</code>, <code>supplyZeemanCalculation</code>, <code>deriveZeemanResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>zeemanResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="pairingInterface">
+        <h3 data-route-field="identifier"><code>pairingInterface</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactPairingBoundaryMode</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>uniformPhase</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePairingLocalSetup</code>, <code>derivePairingSetup</code>, <code>supplyPairingCalculation</code>, <code>derivePairingResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>pairingResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="chemicalInterface">
+        <h3 data-route-field="identifier"><code>chemicalInterface</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>matchedChemicalBoundaryMode</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>uniformPhase</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateChemicalLocalSetup</code>, <code>deriveChemicalSetup</code>, <code>supplyChemicalCalculation</code>, <code>deriveChemicalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>chemicalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="pairingSign">
+        <h3 data-route-field="identifier"><code>pairingSign</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>pairingSignBoundaryDoublet</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>uniformPhase</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSignLocalSetup</code>, <code>deriveSignSetup</code>, <code>supplySignCalculation</code>, <code>deriveSignResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>signResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="experimentalAssessment">
+        <h3 data-route-field="identifier"><code>experimentalAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedExperimentalProposal</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>chemicalInterface</code>, <code>pairingSign</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateExperimentalLocalSetup</code>, <code>deriveExperimentalSetup</code>, <code>supplyExperimentalCalculation</code>, <code>stateVortexExpectation</code>, <code>retainExperimentalOpenScope</code>, <code>deriveExperimentalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>experimentalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeScopedResult">
+        <h3 data-route-field="identifier"><code>completeScopedResult</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>uniformPhase</code>, <code>helicalLiquid</code>, <code>zeemanInterface</code>, <code>pairingInterface</code>, <code>chemicalInterface</code>, <code>pairingSign</code>, <code>experimentalAssessment</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving eight routes, thirty claims, the two-gap bulk criterion, qualified helical transport, three single-interface Majoranas, a two-mode pairing-sign result, mixed-status experimental proposals, a seven-part synthesis, grounded shared boundary semantics, four countermodels, and three audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/OregRefaelVonOppen2010.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/OregRefaelVonOppen2010/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/OregRefaelVonOppen2010/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-bulk","label":"Bulk: two gapped phases","terms":["two gapped bulk phases","two gapped phases","spin-gap phase","superconducting-gap phase","central-gap closing"]},
+      {"target":"concept-helical","label":"Transport: qualified helical liquid","terms":["qualified helical liquid","effective helical liquid","smooth backscattering","local backscattering"]},
+      {"target":"concept-interface","label":"Boundary: phase-crossing interface","terms":["phase-crossing interface","phase boundary","spatial parameter profile","interface setup"]},
+      {"target":"concept-exact-mode","label":"Mode: exact interface Majorana","terms":["exact interface Majorana","exact boundary wavefunction","self-conjugate boundary mode","single Majorana mode"]},
+      {"target":"concept-chemical","label":"Interface: chemical matching","terms":["chemical-potential matching","chemical interface","chemical-potential step","matched decaying solutions"]},
+      {"target":"concept-doublet","label":"Interface: pairing-sign doublet","terms":["pairing-sign doublet","pairing-sign interface","two self-conjugate zero modes","two-mode doublet"]},
+      {"target":"concept-response","label":"Experiment: calculated responses","terms":["calculated response proposals","h/e flux period","shot-noise signature","phase manipulation"]},
+      {"target":"concept-vortex","label":"Expectation: vortex action","terms":["vortex expectation","crossing vortex","expected vortex action"]},
+      {"target":"concept-open","label":"Open: experimental scope","terms":["open experimental scope","detailed braiding","material realization","fault-tolerant"]},
+      {"target":"concept-shared","label":"Shared semantics: boundary Majorana","terms":["shared boundary Majorana","shared boundary-Majorana framework","reusable boundary-Majorana model"]},
+      {"target":"eq-bulk","label":"Equation 1: bulk criterion","terms":["B² = Δ² + μ²"]},
+      {"target":"eq-helical","label":"Equation 2: helical result","terms":["opposite spin precession"]},
+      {"target":"eq-exact-interface","label":"Equation 3: exact profile modes","terms":["spatial Zeeman-field or pairing-gap"]},
+      {"target":"eq-chemical-interface","label":"Equation 4: matched mode","terms":["wavefunction matching"]},
+      {"target":"eq-pairing-sign","label":"Equation 5: mode doublet","terms":["weak coupling splitting"]},
+      {"target":"eq-response","label":"Equation 6: response proposals","terms":["low-frequency shot-noise"]},
+      {"target":"eq-experimental-scope","label":"Equation 7: qualified proposal","terms":["preserving all four statuses"]},
+      {"target":"eq-shared-majorana","label":"Equation 8: shared boundary mode","terms":["governance by both bulk Hamiltonians"]},
+      {"target":"eq-grounded-majorana","label":"Equation 9: grounding and transfer","terms":["selected wire world"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

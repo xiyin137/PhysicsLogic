@@ -1,0 +1,509 @@
+F EBRUARY        1, 1941                        PH YSI CAL       REVI EW                                                  VOLUME   59
+
+
+                           Notes on Intensities of Radiofrequency                       Spectra
+                                                      H. C. TORREY
+                   Department   of Physics, The Pennsylvania State College, State College, Pennsylvania
+                                               (Received October 21, 1940)
+
+                In order to compare theoretical and observed line shapes of radiofrequency spectra, one
+             must take account of the inhomogeneity in velocity of the beam molecules. The theoretical
+             expression for line shape is integrated over the velocity distribution in the beam and the result
+             is expressed in terms of integrals studied by Zahn and Laporte. The important parameters in
+             the theory of line shapes are the matrix elements of the interaction with the radiation field.
+             These are evaluated in the case of atoms with electronic angular momentum J=-,'A and arbi-
+             trary nuclear spin.
+
+
+
+                     INTRoDUcTIQN                              respect to the field. In all important work so far
+                                                               this is brought about by passing the beam
+     ECENT studies' ' of radiofrequency spectra                through a region in which there is a magnetic
+       at the hands of Rabi and others have given              field consisting of two components, one steady:
+valuable information of nuclear magnetic dipole
+                                                               Hp, and one oscillatory: H& We shall confine   ~
+
+and electric quadripole moments as well as of
+                                                               our attention to this case. Although the two
+certain dynamical properties of molecules. Such
+                                                               components in practice are usually perpendicular
+information has so far been obtained chieHy from
+                                                               or nearly so, we shall not need to make this
+measurements      of the positions of resonance
+                                                               assumption.
+minima.     In certain instances additional or
+                                                                  Consider the general case of an atom or
+corroboratory     information  may be obtained
+                                                               molecule in such a field. The significant part of
+through study of the shapes of the spectral lines,
+                                                               the Hamiltonian may be written:
+since intensities and half-widths of these lines
+depend on the off-diagonal matrix elements of                                         3'. = X'+X"            + U.
+the interaction with the radiation field. In order
+                                                               BC' contains all internal interaction dependent on
+to compare observed and theoretical line shapes
+                                                               orientation, K" is the interaction with Hp and
+it is necessary to take account of the velocity
+distribution in the beam. This effect is studied               V the interaction with H~. 3'. and V are pre-      "
+here in Part I. In Part II the interaction matrix                                        I
+                                                                                                 1.  0
+                                                                                                     /
+elements are found for all magnetic fields in the                                                /
+                                                                                                 0.9
+case of atoms with electronic angular momentum                                               l
+
+
+J=-,'k and arbitrary nuclear spin I. The very                                                ( 0.8
+
+simple results found should be of some value in
+orienting experimental work.
+   As is well known, radiofrequency spectra are
+studied through the effects of absorption and
+stimulated emission of magnetic dipole radiation
+on atoms or molecules (or on neutrons, as in the
+experiments of Alvarez and Bloch)' in a beam.
+The general effect is to change orientation with
+   ' I. I. Rabi, S. Millman, P. Kusch and J. R. Zacharias,
+                                                                       -4   -3   -2     -I               0                3   4
+Phys. Rev. 55, 526 (1939).                                                                                            2
+   ' J. M. B. Kellogg, I. I. Rabi, N. F. Ramsey, Jr. and
+J. 'R. Zacharias, Phys. Rev. 56, 728 (1939).                      FIG. 1. Theoretical line shapes. Intensity (I) plotted
+     I . W. Alvarez and F. Bloch, Phys. Rev. 57, 111 (1940)
+   4
+     J. M. B. Kellogg, I. I. Rabi, N. F. Ramsey, Jr. an d           ----
+                                                               against frequency (x) measured from resonance in units of
+                                                               b~, .         uniform velocity and optimum H~(pp=m).
+J. 'R. Zacharias, Phys. Rev. 57, 677 (1940).                                     ——
+                                                                        average over velocity distribution with optimum
+                                                                                    — —average over velocity distribu-
+     P. Kusch, S. Millman and I. I. Rabi, Phys. Rev. 57        Hg(pp=1. 200m. ).
+765 (1940).                                                    tion with large Hq(ppppm).        I=
+                                                                                              ~s(1+x') '.
+                                                           293
+294                                                  H. C. TORREY
+
+sumed to be linear in the field components,                        The probability, P„„ for the transition p~+ —   g is
+diamagnetic effects being neglected. Since U is                    given by C, ~' where C, is found by solving (2)
+                                                                                 ~
+
+
+
+
+proportional to the oscillatory component of the                   under the initial conditions:      C„~ = I, C =0
+                                                                                                        ~
+
+
+
+
+field it will be a function of the time of the form:               (viAp). Pvp    will be  appreciable only in the
+V= Up cos (cot+8) where pp is the angular fre-                     neighborhood    of resonance, i.e. , when co co„q
+quency of H~. The probability amplitudes C„                        =— W„—        /h (W„and W, are the energies of
+                                                                      ~      Wp
+for the eigenstates of the static part of the                      the states p and q). If then no other state is in
+Hamiltonian satisfy the Schrodinger equations:                     near resonance with either p or g at the same
+                                                                   frequency only C„and C, will be very different
+               ikdC /dt=g(e~ae~           v)iC   .          (2)
+                                                                   from zero and (2) reduces to the pair of equations:
+
+                     i7tdC„/dt= [W„+(p~ Vp~ p) cos (&et+5)]Cv+(p~ Vp~q) cos (Mt+8)Cp,
+                                                                                                                      (3)
+                     iMCp/dt=[W, +(q~ Vp(q) cos (cot+8)]Cp+(q~ Vp( p) cos (~t+B)Cv
+
+   Apart from the diagonal elements of Uo, these                   where      b„,= ((P Vp q) )/It and cyclic frequencies
+                                                                                         (   ~
+
+
+
+
+equations have the same form as for a simple                       v=pp/2pr  and vvp=&av, /2s have been introduced.
+         'h interacting with an external field, for
+spin of —,                                                            The conditions under which Eqs. (2) reduce
+which case transition probabilities have been                      to (3) occur frequently. If these conditions are
+found by Rabi' ' and Bloch and Siegert. ' It is                    not met, special methods must be used which
+shown in Appendix         I that these diagonal                    are beyond the scope of this paper. However,
+elements do not appear in the approximate                          in the important case in which the energy levels
+solution of (3) valid near resonance and provided                                    "
+                                                                   of 3C'+X, are equally spaced, the transition
+ Vo«ko)yq We have then for Py q the familiar                       probability may be expanded in powers of an
+result:                                                            expression similar in form to the right side of
+                                                                   (4) through a general theorem' due to Majorana.
+                                     + (v —v„,) ']'*
+                                 2
+                   bv, sin' irt [b„,                               The resulting polynomial may be averaged over
+                            2
+                          b„,+(v v„,      )'—               (4)    the velocity distribution by an obvious extension
+                                                                   of the methods of Part I below.
+
+                                       I. EFFECT OF VELOCITY DISTRIBUTION
+   When transitions take place they are usually manifested by reductions in intensity of the beam,
+because the part of the beam that has made transitions no longer follows the same subsequent path
+and misses the detector. Hence if all particles spend the same time in the oscillatory field, formula
+(4) when properly weighted gives the shape of the spectral line p~+ —q. p This however will be true only
+if the beam is homogeneous in velocity. Since the beam is usually produced by thermal effusion it
+may be assumed to have a velocity distribution given by:
+
+                                                     fdv = 2e v Ia v Pdv/n4
+
+where fdv is the fraction of particles passing any point in given time that have velocities v in the
+range dv and n= (2kT/vi)i; T is the absolute temperature of the source, vi is the mass of a particle
+and k is Boltzmann's constant. To find a usable expression for the line shape one must integrate
+(4) over the velocity distribution (5). Introducing the abbreviations:
+                                             y= /, vn             x= (v    v„)/bv„—                                   (6)
+                                            P, =2 tb„,/,          P=P, (I+xP):,
+  6   I. I.
+         Rabi, Phys. Rev. 51, 625 (1937).
+  ' F. Bloch and A. Siegert, Phys. Rev. 57, 522 (1940).
+      Certain apparatus effects may contribute to line width. It is assumed here that these are not important.
+                      I NTENSIT IES                OF RAD I OF REQUENC Y SPECTRA                                                        295
+
+                                                TABLE I. P(p0„,x) cs a flnction of x.
+
+
+                          P(Pom, x)                                              P(Porn, &)                                 P(Pow, x)
+
+        0.0               0.7658                     1.4                         0.1828                       2.8           0.05093
+        0.2               0.7360                     1.6                         0.1373                   3.0               0.04708
+        0.4               0.6559                     1.8                         0.10601                  3.5               0.03819
+        0.6               0.5473                     2.0                         0.08520                  4.0               0.03064
+        0.8               0,4334                     2, 2                        0.07146                      4.5           0.02435
+        1.0               0.3304                     2.4                         0.06227                      5.0           0.01952
+        1.2               0.2464                     2.6                         0.05583
+
+
+where    /   is the length of path in the oscillatory field, we have;.
+
+
+
+
+where
+                                     .
+                         P.,(P. ) = (Po/P)'~"
+                                                      0
+                                                                -"'~""(P/ y)&~=(p./P)'(-',                          (P))—
+                                                                                                                        ,
+
+
+
+
+                                                  1(p) =                s-"X' cos (p/y)a',
+                                                                0
+
+                                                          = R.P. J3(ip)
+and
+
+                                                    J„(s)=Jt e "' *' u"dm.
+                                                                        0
+
+
+   The integrals     J
+                     (s) have been studied by Zahns and Laporte, '0 who have found convergent and
+asymptotic expansions for them.
+   In order to determine the line shape from (7) one needs to know Po. Here we may distinguish
+three cases.
+   (a) The oscillatory field, Hi, has been so adjusted that the peak intensity, P„,(p0, 0) = ~ —I(po),
+is a maximum. It is clear from expression (4) that, for a single velocity n, this will be true for po
+ =ns (n=1, 2 ) and that for n=1 we shall have the best resolution. We should accordingly think
+that the optimum value of po for (7) would be about ~. It is shown in Appendix II that it is in fact
+given   by:
+                                                                    1.200m.
+                                                                Pp„——
+
+From (6) p~po, hence we should expect that for po=po an asymptotic series for I(p) would be
+useful. This is readily found from Laporte's result" and is (see Appendix II):
+
+
+                         I(p)    /
+                                     (~l *P
+                                           /
+                                              3
+                                      — —exp ——(Pl
+                                      3) 2
+                                                    '   (2l
+                                                 — p„E„/ — sin
+                                              2 (2l
+                                                            /       /                  /
+                                                                                           &
+                                                                                               3v3 (P't l
+                                                                                                2
+                                                                                                    /
+                                                                                                         — +
+                                                                                                          )
+                                                                                                        E2)  3
+                                                                                                               .    —
+                                                                                                                    p&
+                                     I
+                                                        EP
+
+The values of the first few coeScients of E„are:
+                                         Ep —1,                                   X3 = —0.017879,
+                                         Eg = 0.97222,                            X4 = 0.004594,
+                                         X2 = 0. 14853,                           &5 = —0.000762.
+Further coefficients may be found with a recursion formula given in Appendix II, but it is seldom
+necessary to go beyond X&. Equation (10) has been checked by numerical integration for P= 1.2s..
+It is evident that even for values of P as low as 2 this series will give accurate results. By using (10)
+and setting po ——po, P~~ has been tabulated as a function of x in Table I and the resulting curve is
+ ' C. T. Zahn, Phys. Rev. 52, 67 {1937).
+ "O. Laporte, Phys. Rev. 52, 72 {1937).
+296                                            H. C, TORREY
+
+                                        TABLE II. P(p0, 0) as a function of p0.
+
+
+                          P(Po, O)                                  P(Po, O)                       P(Po, O)
+
+       0               0                      0.4                  0.03771            0.8          0.1341
+       0.1             0.00248                0.5                  0.05747            0.9          0.1647
+       0.2             0.00985                0.6                  0.08051            1.0          0.1966
+       0.3             0.02167                0.7                  0.1064             1.2+         0.7658 (max. )
+
+
+shown in Fig. 1, where it is compared with the unaveraged distribution (4). Whereas the right side
+of (4) has a marked oscillatory character, this is mostly washed out by the velocity distribution.
+The peak intensity is 0.766. The curve descends on either side and oscillates with small and de-
+creasing amplitude about the curve —,'(1+x') '. These oscillations are for the most part too small to
+be seen in the figure. The width at half-maximum of P(x) is 1.787. In terms of frequency this is
+                                                    6v = 1.787bpq.
+The matrix elements b„, may thus be determined from the half-widths                    or conversely. They may
+also be found from (9). Combining (9) with (11) we have:
+
+                                                     vb, v   = 1.072,                                         (12)
+where r =l/n and is the time spent in the oscillatory field by a molecule with velocity &x. This is a
+more accurate statement of the familiar result, 7hv 1, often used in estimating half-widths. Equation
+(12) holds of course only for the optimum field H~, which may be accurately determined before-
+hand through use of (9) if enough details of the interactions are known to enable calculation of b„p
+   (b) The elements b„p are proportional to II~. If the proportionality factor happens to be so small
+that it is not feasible to use a large enough value of Hz to satisfy (9), the line will appear, if at all,
+as weak in intensity. The asymptotic series (10) may not now be used. Instead one may use a con-
+vergent series for I(P) which is obtained from Zahn's development' of Jp(s) about the origin. The
+result is:
+
+Pv p(P p, x) =-'Pp'[1 —0.2028P' —0.01156P' —0.000128P'
+                                                      +P' log J3'(0.0833+0.00278/'+0 000025P4          ) ]. (13)
+                                                                                            &1.
+In Table II the peak intensity, P(Pp, 0), is given as a function of Pp in the range 0 && Pp &
+   (c) If the oscillatory field is large compared to the optimum, i.e. , if Pp»s. , then I(P)-0 and
+                                             P„(Pp,x)          1/2(1+x').                                     (14)
+This curve is shown also in Fig. 1. Its half-width is hv =2b„„which is not very different from (11).
+Hence for oscillatory fields above the optimum, the width is roughly proportional to II&.
+
+                                     I I. ATOMS WITH         J= g, I ARBITRARY
+  The radiofrequency  spectra of atoms with electronic angular momentum J=-', coupled with
+nuclear spin have been extensively studied'           "
+                                            and further work is in progress. We assume for the
+Hamiltonian (1):
+                  K'=(DW/I+ , )I J; K"=pp(g;I+-g;J) Hp,                        U=pp(g;I+g;J) Hg.              (15)
+Here AW' is the separation of the h. f.s. components in the absence of field, I is the nuclear spin
+assumed arbitrary,   the electronic angular momentum (J=-', ), pp the Bohr magneton and g; and
+                      J
+  "Angular momentum hereinafter is expressed in units of A=A/2'.
+   S, Millman and P. Kusch, Phys. Rev. 58, 438 (1940).
+  1~
+                 INTENSITIES                 OF RADIOFREQUENCY                                    SPECTRA              297
+
+g; the Lande g factors for the nucleus and electronic configuration, respectively (g;, g; have the
+opposite signs of their respective moments). We may assume without loss of generality that Hp =Hpk,
+and H~=(H~, i+H~Jt) cos (ppt+5) where i and k are unit vectors parallel to the x and s axes.
+   We start with a representation 2 in which F'(F = I+ J) and F, =m are diagonal. This is not the
+desired representation B since X" is not diagonal in it. However, K" is diagonal in m and its only
+olf diagonal elements are of the form (F!K"!F+1). Thus the secular determinant factors into
+quadratics which are solved to give the energies lV& . For the sake of brevity these are not quoted
+here but may be found in reference 5. We now use these energies to find the expansion of eigenstates
+p in representation  8   in terms of the eigenstates P of representatien A. We shall label each pp in
+terms of the P from which it is derived adiabatically as the field increases from 0. The general ex-
+pansions of this form are:
+                                      pr&k, ta      + r&LmgryLm++                Ark, mg   r km                       (16)
+We find for the coefficients after normalization:
+
+                                              A r+& ~=
+                                                                1
+
+                                                               sr&
+                                                                    I—
+                                                                    )      1+2mx/(2I+1) q l
+
+for                      m W+ (I+-', )&
+                                                                    1 t'        1+2mx/(2I+1) ) &-
+                                                 + 1+'. m
+                                                      ,
+                                                                    &2'
+for                      m=+(I+-', )               A g+)+( g+$) —1         p
+                                                                                8 g+$, +( g+$) —  Op
+
+
+where
+                                              4mx
+                              R„=! 1+
+                                             2I+1
+                                                       +x'!,
+                                                         )
+                                                             x—
+                                                              = (g; g;)ppHp/A—W.
+
+   The allowed transitions    p~~g a, re those for which                   (p! Vp! g) does not vanish. The selection rules
+are the same as when Ho        0, i.e. ,
+
+                               (a)     !   4F! = 1,0 6m= +1                     (vr components),
+
+                              (b)      l»1=1                                    (o components).
+Calculation of the matrix elements in representation 8, (F,m! Vp! F', m') = q p *Vpppp, completes
+the solution of the problem. These are r'eadily found from (15), (16), (17) and the familiar matrices
+of angular momentum. They are as follows:
+   (a) pr components. The exact expressions are lengthy and for the sake of brevity are omitted.
+If, however, it is legitimate to neglect g; in comparison with g;, as is almost always the case, these
+expressions assume a very simple form:
+
+                         (F m! Vp! F', m+1) = '—
+                                               ,Hq, [(p +yp, )(p WpF',                             +&)   j,
+where pp,   are the magnetic moments of the states Ji, m:
+                                                                               x+ 2m/(2I+1)
+                              m/&I+-, ',                    P I+$, Ns
+
+                                                    P r+L ~( r+~) = ~@~
+
+and p„=g;pp/2 is the limiting value of ! pp                 ! as the    field becomes large.
+  (b) p components.
+                                                                                   t'   2m   q' H&.
+                             (F,m! Vol F', m) = —t p(g —g') 1 —!
+                                                                                   ( 2I+1)! 2R„
+298                                                         H. C. TORR E Y
+
+If g; is neglected        in comparison      with g; this may be put into a form similar to (18) as follows:
+
+                                             (F,ml Vs~F', m)=                      (fr ' —
+                                                                                 H„—      pp                 ')*.                                 (20)
+   Since the magnetic moments have been extensively tabulated these results should be easy to use.
+   If one takes the limit as IIs —+0 of (18) and (20), one finds the selection rules for the complete
+Paschen-Back eA'ect as: AmJ = &1, Ami —0. The reason the lines Aml= &1, AmJ =0 appear to
+be excluded is the neglect of g; in (18). This is not important, however, at fields available in the
+laboratory.
+   The author is indebted to Professor I. I. Rabi for stimulating discussions.
+
+                                                                    APPENDIX
+   I. If the variables are separated in Eqs. (3) of the text, it is clear that we shall have two linear homogeneous equations
+of the second order with coefficients periodic in t with period 2~/co. Floquet s theorem" therefore applies, according to
+which particular solutions exist of the form
+                                                                      +oo
+                                                                                 ~t', (A   —no)) t
+                                                                                                                                                   (21)
+                                                                      +m
+                                                                C      g J3      84(&—nial) t
+
+
+
+
+where   ) is a constant to be found by substituting in (3) and eliminating the coefficients A„, 3 . As a result of this sub-
+stitution one obtains an infinite set of linear homogeneous equations in A and B~. We are interested, however, only in
+the approximation that neglects high frequency terms in the Heisenberg representatives e' &«&Cp and e'~q't&cq. We
+may distinguish particular solutions by their behavior as V0~0. We have the possibilities
+                                                                C„-Z0.-'~~«~                    C,'-O
+and
+                                                      (b)    c„" o c,"
+The corresponding        approximate    solutions found by substituting                    (21) in (3) and neglecting high frequency terms are:"
+                                                (a)     C„' = A oe'~
+                                                                                            -"
+                                                                   —aP, „—) ~ „„„„„
+                                                                 (~tv. l~)
+                                                        c, =--;'W,                                                                                 (22)
+and
+                                                                        ' (fW-~)
+                                                                                 1
+                                                                               Q)s
+                                                  (b)       C                I         I
+                                                                                                                                                   (23)
+                                                                             p    q
+
+
+
+where       ) ~ and Xq are the roots of the quadratic
+                                               (W„+a~)(W, -ha(l — )) =-;1(f 1', la) I',              I
+
+
+
+)I p being the root that approaches —W~/5 as V0 tends to zero. Combining                                     (22) and (23) and assuming that initially
+~   C„~ = 1, Cr = 0 we have for our required solution
+                                                           v )&)'           '"'") '~ —.
+                                                  c, = (&~ 2A(X„— ) q)
+                                                                                      '~   (.            )                                         (24)
+
+whence we get Eq. (4) of the text. If a higher approximation is desired it is easily obtained by using further terms of
+(21), as these series converge rapidly when V0 is small.
+                                                             J
+  II. Laporte gives the asymptotic expansion of (z) (see (8) above) as:
+                                       J (z) (~/3)& (z/2) I'-exp [—3(z/2)&]. p=0Z E„(m)(2/z)» .                                                    (»)
+The summation is to be taken only so far as the terms decrease. An examination of Laporte's work shows that this formula
+is valid for -3~/4&arg z&3ql-/4. Thus it may be used for z=pe' I' (p real). The first two coefficients are given by Laporte
+as'
+                                                      E'.0 = 1 )     Ki = (m2+ gyes —3) /12.
+       'SE. T. Whittaker and G. N. Watson, Modern A. nalysis, fourth edition (Cambridge University Press), p. 412.
+       '4It is assumed without loss of generality that Wq& W„.
+       ~ Laporte also gives Eq but his expression for it is in error. The coeKcient of n(n = ~~(m-1)) should be —2 instead of -4.
+                                          SELF —CONSISTENT                            F IELD                                                        299
+
+Although    further terms may be obtained following his method, they are much more easily found by use of the recursion
+formula:
+36pZ, (m)
+        = p(2m+2p —1) (2m —2p+3) —(m —2p —1) (m —2p —2) jE'p i(m)                       g(2m+2p             1) (m      2p+1) (m 2p+4)Xp p(m),
+which follows from (25) in conjunction      with the formulas'    '8
+
+                               d J~(z)/dz = —J~n —i(z)    2efg~(z)
+                                                           y        (m 1)Jm —2(z)+z Jm-3(z)
+In order to find the value of pp that makes the peak intensity, -', —   I(pp), a maximum, we have d(& —I(Pp))/dPp=0 or,
+since d J3(z)/dz = —J2(z),
+                                                       I.P. Jg(iPp) =0.
+Using Laporte's expansion we find Pp =1.200m.
+  '6 Differentiation   of the above asymptotic expansion may be shown to be valid.
+
+
+
+FEBRUARY 1, 1941                                      PH YSI CAL        REVIEW                                                            VOLUMF.        59
+
+Self-Consistent Field Calculations for Zn, Ga, Ga+, Ga+++, As, As+, As++, As+++ *
+                                              W. HARTREE AND D. R. HARTREE
+                                         University   of 3IIanchester, 2lfanchester, England
+                                                                 AND
+
+                                                       MILLARD    F. MANNING
+                           Department   of Physics, University of Pittsburgh, Pittsburgh, Pennsylvania
+                                                   (Received October 21, 1940)
+
+                 Results of self-consistent field calculations without exchange for Zn, Ga, Ga+, Ga+++, As,
+              As+, As++, As+++ are reported. Tables of the wave functions and effective nuclear charges are
+              given. The wave functions for electrons inside of the 3d have been assumed the same for differ-
+              ent stages of ionization. The calculations have been carried to an estimated consistency of 0.02
+              in the Z's. A few remarks on the relation to the structure of solids are included.
+
+
+                        INTRODUCTION                                   expressed in the same units, 1 is the azimuthal
+' 'F the wave function for a many-electron atom                        quantum number, and r is the radius expressed in
+                                                                       Bohr units. The square of the radial function P
+    is expressed as a product of one-electron wave
+                                                                       is a measure of the charge enclosed between a
+functions, each of these functions has the form
+                                                                       sphere of radius r and one of radius r+dr.
+4'(g)0(8)P(r)/r. The solutions for C and 0 are                            In carrying out a self-consistent field calcula-
+well known. The differential equation which P
+                                                                       tion one first assumes a charge distribution, from
+satisfies is
+                                                                       this computes the potential energy of an electron
+              O'P               l(l+1)                                 as a function of r, and then uses these values of
+                    + 2v —e-              P=O,                         the potential energy and the appropriate value of
+              df
+                                                                          TABLE I. Values of P/r'+' near origin for neutral Zn.
+where 2v is the potential energy of an electron at
+                                                                                        is          2s           2p          3s      3p      3d     4s
+r in Rydberg units, ~ is the negative of the energy
+                                                                       0.000          100.0     100.0        1000 100.0             1000 1000      100.0
+   * Prepared for publication by Millard F. Manning, Uni-              0.005          861           858       928  858               928  951       858
+versity of Pittsburgh, Pittsburgh, Pennsylvania. Shortly               0.010           74. 1        73.3      861  73.2              861 906        73.2
+after the outbreak of the war in Europe, Mr. W. Hartree                0.015          63.8          62.2      801  62.0              799 863        62.0
+sent to this country a set of the results of his recent un-            0.020          55 0          52 4         745     52 1        742  823       52 0
+published self-consistent field calculations with the request
+that they be made available to interested physicists in this
+country. Only the wave functions and not the effective                         TABLE II. Values of & and                 I = Jp"P'dr for Zn.
+nuclear charges were received. The undersigned has calcu-
+lated these and supplied the textual material. Professor                         1s            2s           2p          3s         3p       3d      4s
+Hartree has commented on the manuscript but has not
+seen the proof. Correspondence         about this paper and                       706         84.5          75.7       9.32        6.25    0.991 0.539
+requests for reprints should be addressed to the under-                I       0.0955        1.033         1.707       7.02       12.23    13.81   178.9
+signed. M. F. M.
+

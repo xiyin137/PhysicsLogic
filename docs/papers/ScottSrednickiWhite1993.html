@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Scott, Srednicki, and White's 1993 CMB sample-variance paper.">
+  <title>Sample Variance in Small-Scale CMB Anisotropy Experiments — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 153</span></div>
+      <p class="kicker">Formal reconstruction · one realized sky, ensemble distributions, Gaussian estimator moments, positive sample variance, finite-area enhancement, idealized patch counting, linear scans, experiment uncertainties, and qualified phenomenology</p>
+      <h1>“Sample Variance” in Small-Scale CMB Anisotropy Experiments</h1>
+      <p class="subtitle">Why a precise instrument still observes only one sky—and how survey geometry converts realization variability into experiment-level uncertainty</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> D. Scott, M. Srednicki, and M. White</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.ScottSrednickiWhite1993</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">A cosmological model predicts an ensemble distribution for a finite-patch zero-lag CMB estimator, not the value realized on our one observed sky. Under a Gaussian primordial-fluctuation assumption, a supplied moment calculation now retains equations (3)–(6): ⟨Δ<sub>A</sub>⟩ = C<sub>0</sub>, the raw and Wick-reduced fourth moment, the two-point-expectation identity, the 2/A<sup>2</sup> squared-correlation variance integral, the 1/(4π) multipole/window series from ℓ = 2, and the 8/A<sup>3</sup> cyclic third moment. The route makes the estimator unbiased, gives positive sample variance, establishes positive skewness, and exhibits possible skies with different estimates. Sample variance is kept distinct from instrumental precision. For a circular region, Gaussian autocorrelation, small correlation angle, and coverage spanning several correlation lengths, a controlled calculation yields inverse-area variance scaling, approximately 4π divided by surveyed area, so more sky reduces sampling variance. An idealized single-multipole, Harrison–Zeldovich, independent-patch calculation gives a rough coverage requirement of at least about ℓ patches. Simplified linear-scan models for MAX and SP91 yield roughly 50% and 60% relative uncertainty in squared temperature and 25–30% uncertainty in predicted temperature amplitude, with cosmological-model dependence retained. The concluding claims—that finite coverage is serious, existing Bayesian and Monte Carlo analyses account for the effect, and the method may reconcile reports, clarify comparisons, and aid design—remain qualified author expectations.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">6 routes · 20 semantic claims · 20 sourced steps · 1 deferred Gaussian-moment calculation · 7 controlled-approximation steps · 1 interpretive assessment · 1 author-expectation conclusion · 1 shared sampling-variance adapter · 14 formal countermodels · 3 inherited-status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The first logical distinction is between an ensemble and its single observed realization. The setup selects one sky, one accessible finite patch, a zero-lag estimator including beam and chopping effects, an ensemble prediction, and a theory that predicts the estimator’s distribution but not the realized value. Instrumental noise is excluded at the selected sky and patch; a separate premise later distinguishes sampling variance from measurement precision.</p>
+        <p>A Gaussian assumption and supplied moment calculation retain the author-TeX equations (3)–(6) with a nonempty direction domain, positive patch area, explicit correlation integrands, multipole/window series, and central-moment coefficients. They yield an unbiased estimator, calculated fourth and third moments, a positive variance integral, positive skewness, and two possible skies with different patch estimates. A separate premise asserts independence from measurement precision. This result is then realized in a shared sampling-variance framework, where positive realization variability excludes recovery of the same ensemble target from every sky.</p>
+        <p>Survey conclusions require additional models. A circular Gaussian-autocorrelation calculation gives inverse-area enhancement only for a patch spanning several correlation lengths. Independent-patch counting is a separate idealization. MAX and SP91 uncertainties come from simplified linear scans and remain model dependent. The final phenomenological outlook consumes the experiment estimates but keeps reconciliation, transparency, and design claims at the level of an interpretive assessment and author expectation.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every premise, number, route, and qualifier below comes only from <code>ScottSrednickiWhite1993.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Equations (3)–(6) are displayed because Lean retains their positive-area domain, raw four-point and two-point expectation identities, Wick-reduced integrands, 2/A<sup>2</sup> variance coefficient, 1/(4π) multipole/window sum, and 8/A<sup>3</sup> third-moment coefficient. Evaluating the angular integrals, infinite sum, survey approximations, patch-count estimates, and experiment calculations remains imported mathematics.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#one-sky">2 · One sky and moments</a>
+      <a href="#shared">3 · Shared variance</a>
+      <a href="#area">4 · Finite area</a>
+      <a href="#patches">5 · Patch counting</a>
+      <a href="#scans">6 · Linear scans</a>
+      <a href="#interpretation">7 · Qualified outlook</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>One statistical core supports three survey models and a qualified outlook</h2></div>
+        <p class="lead dropcap">The independent first route states the ensemble/realization problem. Gaussian moments then establish sample variance and a shared no-exact-recovery result. From that core branch a finite-area calculation and an independent-patch idealization. Linear scans depend on finite-area scaling, and the final interpretive route depends on the scan uncertainties. The patch-count result is useful but is not a premise of the final conclusion.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>1 · Ensemble and realization</strong><span>one observed sky · finite patch · zero-lag estimator · ensemble distribution, not realized value</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node conclusion"><strong>2 · Gaussian moments</strong><span>unbiased estimator · positive variance · positive skew · distinct possible-sky estimates · no exact ensemble recovery</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ two survey branches</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node entropy"><strong>3 · Finite-area scaling</strong><span>circular geometry · Gaussian autocorrelation · 4π/A enhancement · more sky lowers variance</span></div><div class="route-arrow" aria-hidden="true">↓</div><div class="route-node mode"><strong>5 · Linear scans</strong><span>MAX and SP91 · effective areas · squared and amplitude uncertainties · model dependence</span></div><div class="route-arrow" aria-hidden="true">↓</div><div class="route-node warning"><strong>6 · Interpretation and scope</strong><span>serious incomplete coverage · established analysis methods · possible reconciliation, transparency, and design value</span></div></div>
+            <div class="route-branch"><div class="route-node extension"><strong>4 · Independent patches</strong><span>single multipole · Harrison–Zeldovich · independent patches · N ≳ ℓ</span></div></div>
+          </div>
+          <figcaption id="route-caption">Figure 1. Six source-mapped routes. The circular-area, independent-patch, and linear-scan models are not interchangeable; each carries its own controlled approximation.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>One sky to ensemble distinction</td><td><span class="status paper-derivation">physical setup + deduction</span></td><td>Theory predicts a distribution, not this sky’s estimator value.</td></tr>
+          <tr><td>Gaussian field to estimator moments</td><td><span class="status approximation">controlled Gaussian assumption</span> <span class="status deferred">+ deferred calculation</span></td><td>Precision independence remains a separate premise.</td></tr>
+          <tr><td>Positive variance to inverse-area law</td><td><span class="status approximation">controlled geometry/correlation calculation</span></td><td>Requires circular coverage, small correlation angle, and many correlation lengths.</td></tr>
+          <tr><td>Sample variance to patch requirement</td><td><span class="status approximation">idealized controlled calculation</span></td><td>Single multipole, Harrison–Zeldovich spectrum, independent patches.</td></tr>
+          <tr><td>Area law to experiment errors</td><td><span class="status approximation">experiment-specific controlled calculation</span></td><td>Linear scans and cosmological-model dependence remain explicit.</td></tr>
+          <tr><td>Experiment errors to phenomenology</td><td><span class="status interpretation">interpretive assessment</span> <span class="status expectation">+ author expectation</span></td><td>Reconciliation and design benefits are possibilities, not calculated necessities.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="one-sky">
+        <div class="section-head"><span class="section-number">02</span><h2>Theory predicts an ensemble distribution; the experiment sees one realized sky</h2></div>
+        <p class="lead">The selected sky is a possible realization of the model and contains the accessible finite patch. The estimator is a zero-lag correlation measurement with beam and chopping effects included. Theory predicts a distribution associated with its ensemble target but explicitly does not predict the realized estimator value. Instrumental noise is excluded at this stage.</p>
+
+        <div class="equation" id="eq-ensemble">
+          cosmological model → distribution of finite-patch estimator Ĉ<sub>A</sub>,
+          <br>
+          not a prediction of Ĉ<sub>A</sub>(our observed sky).
+          <span class="condition"><code>SingleRealizationSetup</code> · <code>ensembleRealizationDistinction</code></span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The main calculation now supplies an actual measured temperature field, an angular observation measure, convergence, and Wick fourth moments. Its first and second estimator moments, two-point correlations, and four-point correlations all come from the same ensemble. Lean derives unbiasedness, equations (3)-(4), positive sampling variance, and two possible accessible skies with different estimates. The multipole/window expansion and the sixth-moment/skewness calculation remain separate inputs.</p>
+
+        <div class="equation" id="eq-actual-field-estimator">
+          A = ∫<sub>patch</sub> dΩ &gt; 0,
+          &nbsp; Δ<sub>A</sub>(s) = A<sup>−1</sup> ∫<sub>patch</sub> T̃(n,s)<sup>2</sup> dΩ;
+          <br>
+          C<sub>ij</sub> = ∫ T̃(n<sub>i</sub>,s) T̃(n<sub>j</sub>,s) dμ(s).
+          <span class="condition"><code>MeasuredPatchObservationAt</code> · <code>MeasuredPatchMomentReadoutAt</code></span>
+        </div>
+
+        <div class="equation" id="eq-fourth-moment-defect">
+          D<sub>ij</sub> = E[T̃<sub>i</sub><sup>2</sup>T̃<sub>j</sub><sup>2</sup>]
+          − C<sub>ii</sub>C<sub>jj</sub> − 2C<sub>ij</sub><sup>2</sup>;
+          <br>
+          Var(Δ<sub>A</sub>) = A<sup>−2</sup> ∫∫<sub>patch</sub>
+          (2C<sub>ij</sub><sup>2</sup> + D<sub>ij</sub>) dΩ<sub>i</sub>dΩ<sub>j</sub>.
+          <br>
+          Separate Wick input: D<sub>ij</sub> = 0 almost everywhere.
+          <span class="condition">Actual field integrals and explicit convergence; the general variance retains the raw fourth-moment defect.</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-gaussian">
+          ⟨Δ<sub>A</sub>⟩ = C<sub>0</sub>,
+          <br>
+          ⟨Δ<sub>A</sub><sup>2</sup>⟩ = A<sup>−2</sup> ∫<sub>A</sub>
+          ⟨T<sub>1</sub>T<sub>1</sub>T<sub>2</sub>T<sub>2</sub>⟩
+          = A<sup>−2</sup> ∫<sub>A</sub>
+          [C<sub>11</sub>C<sub>22</sub> + 2C<sub>12</sub><sup>2</sup>],
+          <br>
+          Δ<sub>A</sub><sup>(2)</sup>
+          = ⟨Δ<sub>A</sub><sup>2</sup>⟩ − ⟨Δ<sub>A</sub>⟩<sup>2</sup>
+          = (2/A<sup>2</sup>) ∫<sub>A</sub>C<sub>12</sub><sup>2</sup>,
+          <br>
+          C<sub>12</sub> ≡ ⟨T<sub>1</sub>T<sub>2</sub>⟩
+          = (1/4π) Σ<sub>ℓ≥2</sub>
+          ⟨a<sub>ℓ</sub><sup>2</sup>⟩W<sub>ℓ</sub>(n<sub>1</sub>·n<sub>2</sub>),
+          <br>
+          Δ<sub>A</sub><sup>(3)</sup> = (8/A<sup>3</sup>) ∫<sub>A</sub>
+          C<sub>12</sub>C<sub>23</sub>C<sub>31</sub>,
+          <br>
+          one-realization setup + Gaussian input + moment calculation
+          <br>
+          → E[Ĉ<sub>A</sub>] = ensemble target,
+          &nbsp; Var(Ĉ<sub>A</sub>) &gt; 0,
+          &nbsp; estimator distribution positively skewed,
+          <br>
+          and ∃ two possible skies with different Ĉ<sub>A</sub> values.
+          <span class="condition"><code>GaussianMomentFormulaReadout</code> · <code>EquationsThreeThroughSixGaussianMomentFormulaAt</code> · author TeX equations (3)–(6)</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>The established <code>SampleVarianceConclusion</code> retains the formula package beside the actual estimator outputs and additionally includes the explicit premise that sample variance is independent of measurement precision. This is not derived from Gaussianity. The checked derivation now begins with field data rather than an assumed estimator variance.</p>
+        <span class="source-anchor"><code>gaussian_field_calculation_derives_moment_outputs</code> · author TeX lines 160-221</span>
+
+        <div class="equation" id="eq-finite-sign-field-control">
+          T̃ = −1 or +1 with equal probabilities:
+          E[T̃] = 0, E[T̃<sup>2</sup>] = 1, E[T̃<sup>4</sup>] = 1;
+          <br>
+          Δ = 1 on both realizations, so Var(Δ) = 0, not 2.
+          <span class="condition">An actual non-Gaussian control: nonzero noise-free power does not supply Wick moments.</span>
+        </div>
+        <span class="source-anchor"><code>centered_nonzero_noise_free_field_does_not_have_gaussian_variance</code></span>
+      </section>
+
+      <section id="shared">
+        <div class="section-head"><span class="section-number">03</span><h2>The statistical core realizes a reusable sampling-variance result</h2></div>
+        <p class="lead">The paper-local model is mapped to a shared framework containing the ensemble model, observed realization, patch observable, estimator, ensemble target, excluded instrumental noise, unbiasedness, calculated estimator law, calculated variance, and positive sampling variance.</p>
+
+        <div class="equation conclusion" id="eq-shared">
+          one-realization setup + Gaussian moment calculation
+          → shared sampling-variance route applicable
+          → established realization sampling variance
+          → no recovery of the same ensemble target from every realization.
+          <span class="condition"><code>gaussian_moment_route_makes_shared_sampling_variance_applicable</code> · <code>gaussian_moment_route_realizes_shared_sampling_variance</code></span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p><code>sampling_variance_model_retains_exact_paper_semantics</code> checks the adapter. <code>single_realization_setup_realizes_shared_sampling_variance_setup</code> grounds only the observed finite-patch setup, before Gaussian moments or variance outputs. <code>gaussian_moment_route_exhibits_nonvacuous_shared_sampling_variance</code> records the direct output-led result, and <code>gaussian_moment_route_realizes_every_shared_sampling_variance_claim</code> realizes every shared claim. The explicit model/world interpretation is grounded by <code>gaussian_sampling_variance_model_establishes_theory_model_grounding</code>; <code>gaussian_moment_route_establishes_theory_model_grounded_sampling_variance</code> combines grounding with the variance result; and <code>gaussian_moment_route_transfers_every_shared_sampling_variance_claim</code> transfers each claim to both theory and the represented observed sky.</p>
+
+        <p>The typed source route <code>gaussianFourthMomentFinitePatchVariance</code> retains the one-patch setup, Gaussian premise, and <code>GaussianMomentCalculation</code>. <code>scott_srednicki_white_source_inputs_make_shared_route_applicable</code> constructs the common route; <code>scott_srednicki_white_source_inputs_realize_structural_sampling_variance_explanation</code> proves the ordinary explanation; and <code>scott_srednicki_white_source_inputs_realize_source_structural_sampling_variance_explanation</code> proves <code>DirectSourceStructuralPowerSpectrumSamplingVarianceExplanationAt</code>. The source-sensitive result cannot be obtained merely from the completed sampling-variance endpoint.</p>
+      </section>
+
+      <section id="area">
+        <div class="section-head"><span class="section-number">04</span><h2>Inverse-area enhancement requires a controlled survey-geometry model</h2></div>
+        <p class="lead">The setup adds a circular observed region, a Gaussian autocorrelation model used by the experiment, a small correlation angle, and a patch spanning several correlation lengths. The controlled calculation evaluates the exact circular-region variance integral, recovers the one-measurement limit, and then extracts the large-area scaling.</p>
+
+        <div class="equation conclusion" id="eq-area">
+          circular Gaussian-correlated patch spanning several correlation lengths
+          <br>
+          → Var<sub>A</sub> ∝ 1/A,
+          &nbsp; sample variance enhanced approximately by 4π/A,
+          &nbsp; more sky reduces sampling variance.
+          <span class="condition"><code>finite_area_calculation_establishes_inverse_area_enhancement</code> · controlled approximation</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p><code>inverse_area_scaling_does_not_follow_from_positive_variance_alone</code> makes the extra geometric calculation logically indispensable. <code>area_scaling_retains_controlled_approximation_status</code> carries that status into the scaling conclusion.</p>
+      </section>
+
+      <section id="patches">
+        <div class="section-head"><span class="section-number">05</span><h2>Independent-patch counting is a separate idealization</h2></div>
+        <p class="lead">This branch assumes an idealized experiment sensitive to one multipole, a Harrison–Zeldovich spectrum, and independent patches. A controlled rough calculation supplies the multipole/patch-count scaling and the corresponding coverage requirement.</p>
+
+        <div class="equation conclusion" id="eq-patches">
+          single multipole ℓ + Harrison–Zeldovich spectrum + independent patches
+          + patch-count calculation
+          → required coverage N ≳ ℓ patches.
+          <span class="condition"><code>independent_patch_calculation_yields_coverage_requirement</code>; source-mapped as a rough scaling argument</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>This result does not feed the linear-scan or final-interpretation route. It is an independent consequence of the Gaussian sample-variance core.</p>
+      </section>
+
+      <section id="scans">
+        <div class="section-head"><span class="section-number">06</span><h2>Simplified linear scans convert area scaling into MAX and SP91 uncertainty estimates</h2></div>
+        <p class="lead">The experiment route models MAX and SP91/ACME with the same selected linear-scan geometry and Gaussian correlation model. Its controlled calculation supplies effective solid angles, squared-temperature uncertainties, cosmological-model dependence, and the conversion to temperature-amplitude uncertainty.</p>
+
+        <div class="equation conclusion" id="eq-scans">
+          MAX: Δ(T²)/T² ≈ 1/2,
+          &nbsp;&nbsp; SP91: Δ(T²)/T² ≈ 3/5,
+          <br>
+          both imply 1/4 ≤ ΔT/T ≤ 3/10,
+          with uncertainty dependent on the cosmological model.
+          <span class="condition"><code>linear_scan_calculation_yields_experiment_uncertainties</code> · controlled scan approximation</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>The theorem’s <code>ExperimentUncertaintyConclusion</code> retains the four numerical bounds; the calculation also explicitly states model dependence. <code>a_linear_scan_model_does_not_make_its_uncertainty_model_independent</code> blocks the opposite inference. <code>scan_uncertainties_retain_calculation_and_approximation_status</code> preserves both controlled inputs and the checked composition.</p>
+      </section>
+
+      <section id="interpretation">
+        <div class="section-head"><span class="section-number">07</span><h2>The final claims are a qualified phenomenological outlook</h2></div>
+        <p class="lead">Given the experiment uncertainty conclusion, the assessment states that incomplete coverage is serious for then-current experiments and that Bayesian and Monte Carlo analyses account for sample variance. It then advances three qualified possibilities: sample variance may help reconcile reported results, the approach makes theory–experiment comparison more transparent, and it may aid future experimental design.</p>
+
+        <div class="equation conclusion" id="eq-conclusion">
+          experiment uncertainty estimates + interpretive assessment
+          <br>
+          → finite coverage serious
+          + Bayesian/Monte Carlo treatments account for sample variance
+          + possible reconciliation
+          + more transparent comparison
+          + possible design benefit.
+          <span class="condition"><code>paper_scope_retains_precision_independence_and_qualified_implications</code> · <code>QualifiedPaperConclusion</code></span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p><code>reconciliation_and_design_claims_retain_author_expectation_status</code> proves that the final conclusion still depends on both interpretive inference and author expectation. It is not a calculated guarantee that disparate observations will reconcile or that a particular design will improve.</p>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Terms linked throughout the article resolve to these paper-local meanings.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-realization" data-concept-definition><h3>Single realization</h3><p>Our observed sky as one possible draw from the selected cosmological model, with one accessible finite patch.</p><span class="source-anchor"><code>SingleRealizationSetup</code></span></article>
+          <article class="concept-entry" id="concept-ensemble" data-concept-definition><h3>Ensemble/realization distinction</h3><p>Theory predicts an estimator distribution and ensemble target, not the estimator value realized on the observed sky.</p><span class="source-anchor"><code>ensembleRealizationDistinction</code></span></article>
+          <article class="concept-entry" id="concept-sample" data-concept-definition><h3>Sample variance</h3><p>Positive variability of a finite-patch estimator across possible skies after instrumental noise is excluded, retaining the paper-local equations-(3)–(6) moment package.</p><span class="source-anchor"><code>SampleVarianceConclusion</code> · <code>EquationsThreeThroughSixGaussianMomentFormulaAt</code></span></article>
+          <article class="concept-entry" id="concept-gaussian" data-concept-definition><h3>Gaussian moment calculation</h3><p>The controlled Gaussian assumption plus the Wick-reduced fourth moment, 2/A<sup>2</sup> variance integral, 1/(4π) multipole/window series, and 8/A<sup>3</sup> cyclic third moment yielding unbiasedness, variance, and skewness.</p><span class="source-anchor"><code>GaussianMomentFormulaReadout</code> · <code>GaussianMomentCalculation</code></span></article>
+          <article class="concept-entry" id="concept-precision" data-concept-definition><h3>Precision independence</h3><p>The explicit premise that realization sampling variance remains conceptually independent of instrumental measurement precision.</p><span class="source-anchor"><code>sampleVarianceIndependentOfMeasurementPrecisionIn</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared sampling variance</h3><p>The reusable framework result establishing estimator variability and excluding exact ensemble recovery from every realization.</p><span class="source-anchor"><code>gaussian_moment_route_realizes_shared_sampling_variance</code></span></article>
+          <article class="concept-entry" id="concept-area" data-concept-definition><h3>Finite-area scaling</h3><p>The controlled circular Gaussian-correlation calculation yielding inverse-area enhancement after several correlation lengths.</p><span class="source-anchor"><code>FiniteAreaScalingConclusion</code></span></article>
+          <article class="concept-entry" id="concept-patches" data-concept-definition><h3>Independent-patch model</h3><p>An idealized single-multipole, Harrison–Zeldovich calculation in which separate patches supply a rough N ≳ ℓ rule.</p><span class="source-anchor"><code>IndependentPatchSetup</code></span></article>
+          <article class="concept-entry" id="concept-scans" data-concept-definition><h3>Linear-scan uncertainties</h3><p>MAX and SP91 estimates derived from simplified linear geometry, effective areas, and a Gaussian correlation model.</p><span class="source-anchor"><code>ExperimentUncertaintyConclusion</code></span></article>
+          <article class="concept-entry" id="concept-model" data-concept-definition><h3>Model-dependent uncertainty</h3><p>The calculation’s explicit statement that experiment uncertainty depends on the selected cosmological model.</p><span class="source-anchor"><code>uncertaintyDependsOnCosmologicalModel</code></span></article>
+          <article class="concept-entry" id="concept-outlook" data-concept-definition><h3>Qualified phenomenological outlook</h3><p>The interpretive and expectation-level claims about serious coverage, reconciliation, transparency, and future design.</p><span class="source-anchor"><code>QualifiedPaperConclusion</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route, claim, step, theorem, and non-implication inventory</h2></div>
+        <p>The source map declares six routes, twenty claims, and twenty sourced steps. Raw source assumptions and calculation contracts are premise-free; every composed result step reconstructs its exact <code>ClaimsHold</code> premises before applying the paper-local theorem. Coverage assigns every atom paper-local CMB semantics and certifies all declared dependencies.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route and kind</th><th>Direct dependency</th><th>Outputs</th><th>Profile</th></tr></thead><tbody>
+          <tr><td><code>ensembleAndRealization</code><br><code>singleRealizationInference</code></td><td>—</td><td>Setup and ensemble distinction</td><td><span class="status principle">physical setup + derivation</span></td></tr>
+          <tr><td><code>gaussianMoments</code><br><code>gaussianEstimatorVariance</code></td><td>Ensemble route</td><td>Sample variance, shared result, no exact recovery</td><td><span class="status approximation">Gaussian assumption + deferred moments</span></td></tr>
+          <tr><td><code>finiteAreaScaling</code><br><code>controlledSurveyAreaApproximation</code></td><td>Gaussian moments</td><td>Area setup and scaling</td><td><span class="status approximation">controlled approximation</span></td></tr>
+          <tr><td><code>independentPatches</code><br><code>idealizedPatchCounting</code></td><td>Gaussian moments</td><td>Patch setup and requirement</td><td><span class="status approximation">controlled idealization</span></td></tr>
+          <tr><td><code>linearScans</code><br><code>experimentSpecificScanApproximation</code></td><td>Finite-area scaling</td><td>Scan setup and experiment errors</td><td><span class="status approximation">controlled experiment model</span></td></tr>
+          <tr><td><code>interpretationAndScope</code><br><code>qualifiedPhenomenologicalAssessment</code></td><td>Linear scans</td><td>Assessment and final conclusion</td><td><span class="status expectation">interpretation + author expectation</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Ensemble · <code>ensemble_and_realization_route_is_semantically_realized</code></summary><div><code>stateRealizationSetup</code> and <code>deriveEnsembleDistinction</code> certify the independent route.</div></details>
+        <details><summary>Gaussian moments · <code>gaussian_moments_route_is_semantically_realized</code></summary><div><code>stateGaussianAssumption</code>, <code>supplyGaussianMomentCalculation</code>, <code>statePrecisionIndependence</code>, <code>deriveSampleVariance</code>, <code>realizeSharedSamplingVariance</code>, and <code>excludeExactRecovery</code> consume the realization setup only where declared.</div></details>
+        <details><summary>Finite area · <code>finite_area_scaling_route_is_semantically_realized</code></summary><div><code>stateFiniteAreaConditions</code>, <code>deriveFiniteAreaSetup</code>, <code>supplyFiniteAreaCalculation</code>, and <code>deriveInverseAreaEnhancement</code> preserve the controlled model and checked sample-variance inheritance.</div></details>
+        <details><summary>Independent patches · <code>independent_patches_route_is_semantically_realized</code></summary><div><code>stateIndependentPatchSetup</code>, <code>supplyIndependentPatchCalculation</code>, and <code>derivePatchCoverageRequirement</code> realize the idealized branch.</div></details>
+        <details><summary>Linear scans · <code>linear_scans_route_is_semantically_realized</code></summary><div><code>stateLinearScanSetup</code>, <code>supplyLinearScanCalculation</code>, and <code>deriveExperimentUncertainty</code> produce the experiment estimates.</div></details>
+        <details><summary>Interpretation · <code>interpretation_and_scope_route_is_semantically_realized</code></summary><div><code>stateInterpretationAssessment</code> and <code>deriveQualifiedConclusion</code> preserve interpretation and expectation status.</div></details>
+
+        <h3>All twenty source-mapped claims</h3>
+        <table><thead><tr><th>Atom</th><th>Paper-local meaning</th><th>Role/status</th></tr></thead><tbody>
+          <tr><td><code>singleRealizationSetup</code></td><td>One observed sky, finite patch, estimator, excluded noise</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>ensembleRealizationDistinction</code></td><td>Distribution predicted, realized value not predicted</td><td>Main conclusion · derivation</td></tr>
+          <tr><td><code>gaussianAssumption</code></td><td>Gaussian primordial fluctuations</td><td>Setup · controlled approximation</td></tr>
+          <tr><td><code>gaussianMomentCalculation</code></td><td>Equations (3)–(6), variance integral, skewness, distinct skies</td><td>Intermediate · deferred calculation</td></tr>
+          <tr><td><code>measurementPrecisionIndependence</code></td><td>Sampling variance remains after instrumental precision is excluded</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>sampleVarianceConclusion</code></td><td>Unbiased positive skewed sampling variance retaining equations (3)–(6)</td><td>Main conclusion · derivation</td></tr>
+          <tr><td><code>sharedSamplingVariance</code></td><td>Reusable realization-variance result</td><td>Main conclusion · derivation</td></tr>
+          <tr><td><code>noExactEnsembleRecovery</code></td><td>Not every sky recovers the same target</td><td>Main conclusion · derivation</td></tr>
+          <tr><td><code>finiteAreaModelConditions</code></td><td>Circular Gaussian-correlated survey model and several-correlation-length regime</td><td>Setup · controlled approximation</td></tr>
+          <tr><td><code>finiteAreaSetup</code></td><td>Checked sample variance combined with the local finite-area model</td><td>Intermediate · derivation</td></tr>
+          <tr><td><code>finiteAreaCalculation</code></td><td>Circular integral and limiting calculation</td><td>Intermediate · controlled approximation</td></tr>
+          <tr><td><code>inverseAreaEnhancement</code></td><td>4π/A enhancement and improvement with more sky</td><td>Main conclusion · derivation</td></tr>
+          <tr><td><code>independentPatchSetup</code></td><td>Ideal multipole/Harrison–Zeldovich/patch model</td><td>Setup · controlled approximation</td></tr>
+          <tr><td><code>independentPatchCalculation</code></td><td>Rough multipole/patch scaling</td><td>Intermediate · controlled approximation</td></tr>
+          <tr><td><code>patchCoverageRequirement</code></td><td>N ≳ ℓ coverage requirement</td><td>Main conclusion · derivation</td></tr>
+          <tr><td><code>linearScanSetup</code></td><td>Simplified MAX and SP91 scan model</td><td>Setup · controlled approximation</td></tr>
+          <tr><td><code>linearScanCalculation</code></td><td>Effective areas and model-dependent uncertainties</td><td>Intermediate · controlled approximation</td></tr>
+          <tr><td><code>experimentUncertainty</code></td><td>Squared-temperature and amplitude ranges</td><td>Main conclusion · derivation</td></tr>
+          <tr><td><code>interpretationAssessment</code></td><td>Coverage and possible phenomenological uses</td><td>Intermediate · interpretation</td></tr>
+          <tr><td><code>qualifiedPaperConclusion</code></td><td>Serious coverage and qualified outlook</td><td>Main conclusion · author expectation</td></tr>
+        </tbody></table>
+
+        <p>The corresponding <code>ClaimId</code> values, in the same order, are <code>realizationSetup</code>, <code>ensembleDistinction</code>, <code>gaussianInput</code>, <code>momentCalculation</code>, <code>precisionIndependence</code>, <code>sampleVariance</code>, <code>sharedVariance</code>, <code>noExactRecovery</code>, <code>areaConditions</code>, <code>areaSetup</code>, <code>areaCalculation</code>, <code>areaScaling</code>, <code>patchSetup</code>, <code>patchCalculation</code>, <code>patchRequirement</code>, <code>scanSetup</code>, <code>scanCalculation</code>, <code>experimentErrors</code>, <code>assessment</code>, and <code>finalConclusion</code>.</p>
+
+        <h3>Four formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Ensemble target</td><td>Same estimate on every possible sky</td><td><code>ensemble_target_does_not_identify_each_possible_sky_estimate</code></td></tr>
+          <tr><td>Named Gaussian moment calculation</td><td>Author-TeX equations (3)–(6)</td><td><code>named_gaussian_moment_calculation_does_not_supply_equations_three_through_six</code></td></tr>
+          <tr><td>Positive sampling variance</td><td>Inverse-area scaling</td><td><code>inverse_area_scaling_does_not_follow_from_positive_variance_alone</code></td></tr>
+          <tr><td>Linear scan geometry</td><td>Model-independent uncertainty</td><td><code>a_linear_scan_model_does_not_make_its_uncertainty_model_independent</code></td></tr>
+        </tbody></table>
+
+        <p>All four witnesses retain source-shaped numerical distinctions. Two positive normalized sky weights give distinct detector-noise-free patch estimates and their unbiased ensemble target. The positive-area Gaussian readout keeps its mean, correlation-series, and third-moment relations while the equation-(4) central moment fails. A several-correlation-length finite-area readout has positive variance but the wrong equation-(9) coefficient, while two valid large scans retain equation-(10)'s leading variance and effective-area dependence on different correlation angles and therefore have different uncertainties. No constant proposition, truth table, or altered framework field is used.</p>
+
+        <h3>Primary theorem inventory</h3>
+        <p>The statistical and shared-framework theorems are <code>equations_three_through_six_retain_variance_and_skewness</code>, <code>single_realization_setup_distinguishes_ensemble_from_realized_value</code>, <code>gaussian_moment_calculation_establishes_sample_variance</code>, <code>sample_variance_conclusion_retains_equations_three_through_six</code>, <code>sampling_variance_model_retains_exact_paper_semantics</code>, <code>single_realization_setup_realizes_shared_sampling_variance_setup</code>, <code>gaussian_moment_route_makes_shared_sampling_variance_applicable</code>, <code>scott_srednicki_white_source_inputs_make_shared_route_applicable</code>, <code>scott_srednicki_white_source_inputs_realize_structural_sampling_variance_explanation</code>, <code>scott_srednicki_white_source_inputs_realize_source_structural_sampling_variance_explanation</code>, <code>gaussian_moment_route_realizes_shared_sampling_variance</code>, <code>gaussian_moment_route_exhibits_nonvacuous_shared_sampling_variance</code>, <code>gaussian_moment_route_realizes_every_shared_sampling_variance_claim</code>, <code>gaussian_sampling_variance_model_establishes_theory_model_grounding</code>, <code>gaussian_moment_route_establishes_theory_model_grounded_sampling_variance</code>, and <code>gaussian_moment_route_transfers_every_shared_sampling_variance_claim</code>. The survey and scope theorems are <code>sample_variance_and_area_conditions_yield_finite_area_setup</code>, <code>finite_area_calculation_establishes_inverse_area_enhancement</code>, <code>independent_patch_calculation_yields_coverage_requirement</code>, <code>linear_scan_calculation_yields_experiment_uncertainties</code>, and <code>paper_scope_retains_precision_independence_and_qualified_implications</code>, followed by the four countermodels listed above. Coverage also checks <code>sample_variance_atom_retains_equations_three_through_six</code>.</p>
+
+        <h3>Inherited-status audits</h3>
+        <p><code>area_scaling_retains_controlled_approximation_status</code> preserves controlled status in the inverse-area result. <code>scan_uncertainties_retain_calculation_and_approximation_status</code> preserves controlled calculations and paper derivation in the experiment estimates. <code>reconciliation_and_design_claims_retain_author_expectation_status</code> preserves interpretation and author expectation in the final conclusion.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, and <code>routes_have_exact_predecessor_graph</code> certify source structure. <code>source_inputs_are_independent_hypotheses</code> requires premise-free raw inputs, while <code>result_steps_apply_exact_inputs</code> fixes every composed premise list. <code>every_source_claim_has_semantics</code> covers all twenty claims. <code>sample_variance_atom_retains_equations_three_through_six</code> keeps the formula package attached to the source result, and <code>route_semantic_realization_is_exhaustive</code> covers all six routes. Gaussian, area, patch, scan, and experiment calculations remain theorem parameters.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>D. Scott, M. Srednicki, and M. White, <em>“Sample Variance” in Small-Scale CMB Anisotropy Experiments</em>, original <code>astro-ph/9305030v2</code> (1993).</p>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (57)</h3><p class="identifier-run"><code>equations_three_through_six_retain_variance_and_skewness</code>, <code>large_area_limit_is_four_pi_over_area_times_cosmic_variance</code>, <code>circular_equations_seven_through_nine_are_nonvacuously_realized</code>, <code>source_scan_formula_retains_exact_and_approximate_equation_ten</code>, <code>max_and_sp91_amplitude_errors_are_one_quarter_and_three_tenths</code>, <code>sp91_combines_nine_strips_into_eighteen_point_nine_degrees</code>, <code>original_experimental_scan_values_are_nonvacuously_realized</code>, <code>single_realization_setup_distinguishes_ensemble_from_realized_value</code>, <code>measured_patch_estimator_is_normalized_field_power</code>, <code>measured_patch_field_derives_mean_zero_lag</code>, <code>measured_patch_wick_reduction_derives_equations_three_and_four</code>, <code>gaussian_field_calculation_derives_moment_outputs</code>, <code>gaussian_moment_calculation_establishes_sample_variance</code>, <code>sample_variance_conclusion_retains_equations_three_through_six</code>, <code>sampling_variance_model_retains_exact_paper_semantics</code>, <code>actual_gaussian_moments_realize_equation_four_variance</code>, <code>actual_gaussian_moments_realize_unbiased_ensemble_target</code>, <code>positive_squared_correlation_integral_gives_positive_sample_variance</code>, <code>actual_gaussian_moments_give_distinct_possible_sky_estimates</code>, <code>single_realization_setup_realizes_shared_sampling_variance_setup</code>, <code>gaussian_moment_outputs_make_shared_sampling_variance_applicable</code>, <code>gaussian_moment_route_makes_shared_sampling_variance_applicable</code>, <code>scott_srednicki_white_source_inputs_make_shared_route_applicable</code>, <code>scott_srednicki_white_source_inputs_realize_structural_sampling_variance_explanation</code>, <code>scott_srednicki_white_source_inputs_realize_source_structural_sampling_variance_explanation</code>, <code>gaussian_moment_route_realizes_shared_sampling_variance</code>, <code>gaussian_moment_route_exhibits_nonvacuous_shared_sampling_variance</code>, <code>measure_grounded_gaussian_moments_reconstruct_moment_outputs</code>, <code>measure_grounded_gaussian_moment_route_exhibits_nonvacuous_sampling_variance</code>, <code>gaussian_moment_route_realizes_every_shared_sampling_variance_claim</code>, <code>gaussian_sampling_variance_model_establishes_theory_model_grounding</code>, <code>gaussian_moment_route_establishes_theory_model_grounded_sampling_variance</code>, <code>gaussian_moment_route_transfers_every_shared_sampling_variance_claim</code>, <code>sample_variance_and_area_conditions_yield_finite_area_setup</code>, <code>finite_area_calculation_establishes_inverse_area_enhancement</code>, <code>finite_area_result_retains_printed_equations_seven_through_nine</code>, <code>independent_patch_calculation_yields_coverage_requirement</code>, <code>linear_scan_calculation_yields_experiment_uncertainties</code>, <code>experiment_uncertainty_retains_equation_ten_and_historical_inputs</code>, <code>paper_scope_retains_precision_independence_and_qualified_implications</code>, <code>sign_field_is_regular_and_centered</code>, <code>sign_field_has_nonzero_correlation_and_constant_quadratic_estimator</code>, <code>centered_nonzero_noise_free_field_does_not_have_gaussian_variance</code>, <code>centered_sign_field_does_not_satisfy_wick_fourth_moments</code>, <code>ensemble_target_does_not_identify_each_possible_sky_estimate</code>, <code>named_gaussian_moment_calculation_does_not_supply_equations_three_through_six</code>, <code>inverse_area_scaling_does_not_follow_from_positive_variance_alone</code>, <code>a_linear_scan_model_does_not_make_its_uncertainty_model_independent</code>, <code>convolved_gaussian_formula_does_not_establish_beam_distinction</code>, <code>exact_circular_integral_is_not_identical_to_large_area_approximation</code>, <code>one_measurement_limit_is_not_large_area_limit</code>, <code>finite_patch_enhancement_does_not_equal_full_sky_cosmic_variance</code>, <code>squared_temperature_error_is_not_temperature_amplitude_error</code>, <code>linearized_amplitude_conversion_is_not_exact_finite_square_root</code>, <code>nine_sp91_strips_are_not_one_scan_strip</code>, <code>selected_experiments_do_not_share_one_correlation_angle</code>, <code>cobe_galactic_cut_does_not_preserve_full_sky_error</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (11)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>sample_variance_atom_retains_equations_three_through_six</code>, <code>finite_area_atom_retains_equations_seven_through_nine</code>, <code>experiment_uncertainty_atom_retains_equation_ten_and_inputs</code>, <code>ensemble_and_realization_route_is_semantically_realized</code>, <code>gaussian_moments_route_is_semantically_realized</code>, <code>finite_area_scaling_route_is_semantically_realized</code>, <code>independent_patches_route_is_semantically_realized</code>, <code>linear_scans_route_is_semantically_realized</code>, <code>interpretation_and_scope_route_is_semantically_realized</code>, <code>route_semantic_realization_is_exhaustive</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (9)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>source_inputs_are_independent_hypotheses</code>, <code>result_steps_apply_exact_inputs</code>, <code>area_scaling_retains_controlled_approximation_status</code>, <code>scan_uncertainties_retain_calculation_and_approximation_status</code>, <code>reconciliation_and_design_claims_retain_author_expectation_status</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (20)</h3><p class="identifier-run"><code>singleRealizationSetup</code>, <code>ensembleRealizationDistinction</code>, <code>gaussianAssumption</code>, <code>gaussianMomentCalculation</code>, <code>measurementPrecisionIndependence</code>, <code>sampleVarianceConclusion</code>, <code>sharedSamplingVariance</code>, <code>noExactEnsembleRecovery</code>, <code>finiteAreaModelConditions</code>, <code>finiteAreaSetup</code>, <code>finiteAreaCalculation</code>, <code>inverseAreaEnhancement</code>, <code>independentPatchSetup</code>, <code>independentPatchCalculation</code>, <code>patchCoverageRequirement</code>, <code>linearScanSetup</code>, <code>linearScanCalculation</code>, <code>experimentUncertainty</code>, <code>interpretationAssessment</code>, <code>qualifiedPaperConclusion</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (20)</h3><p class="identifier-run"><code>realizationSetup</code>, <code>ensembleDistinction</code>, <code>gaussianInput</code>, <code>momentCalculation</code>, <code>precisionIndependence</code>, <code>sampleVariance</code>, <code>sharedVariance</code>, <code>noExactRecovery</code>, <code>areaConditions</code>, <code>areaSetup</code>, <code>areaCalculation</code>, <code>areaScaling</code>, <code>patchSetup</code>, <code>patchCalculation</code>, <code>patchRequirement</code>, <code>scanSetup</code>, <code>scanCalculation</code>, <code>experimentErrors</code>, <code>assessment</code>, <code>finalConclusion</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (20)</h3><p class="identifier-run"><code>stateRealizationSetup</code>, <code>deriveEnsembleDistinction</code>, <code>stateGaussianAssumption</code>, <code>supplyGaussianMomentCalculation</code>, <code>statePrecisionIndependence</code>, <code>deriveSampleVariance</code>, <code>realizeSharedSamplingVariance</code>, <code>excludeExactRecovery</code>, <code>stateFiniteAreaConditions</code>, <code>deriveFiniteAreaSetup</code>, <code>supplyFiniteAreaCalculation</code>, <code>deriveInverseAreaEnhancement</code>, <code>stateIndependentPatchSetup</code>, <code>supplyIndependentPatchCalculation</code>, <code>derivePatchCoverageRequirement</code>, <code>stateLinearScanSetup</code>, <code>supplyLinearScanCalculation</code>, <code>deriveExperimentUncertainty</code>, <code>stateInterpretationAssessment</code>, <code>deriveQualifiedConclusion</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (6)</h3><p class="identifier-run"><code>ensembleAndRealization</code>, <code>gaussianMoments</code>, <code>finiteAreaScaling</code>, <code>independentPatches</code>, <code>linearScans</code>, <code>interpretationAndScope</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (6)</h3><p class="identifier-run"><code>singleRealizationInference</code>, <code>gaussianEstimatorVariance</code>, <code>controlledSurveyAreaApproximation</code>, <code>idealizedPatchCounting</code>, <code>experimentSpecificScanApproximation</code>, <code>qualifiedPhenomenologicalAssessment</code></p></div>
+      </section>
+    </section>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="ensembleAndRealization">
+        <h3 data-route-field="identifier"><code>ensembleAndRealization</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>singleRealizationInference</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRealizationSetup</code>, <code>deriveEnsembleDistinction</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>realizationSetup</code>, <code>ensembleDistinction</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="gaussianMoments">
+        <h3 data-route-field="identifier"><code>gaussianMoments</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>gaussianEstimatorVariance</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>ensembleAndRealization</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateGaussianAssumption</code>, <code>supplyGaussianMomentCalculation</code>, <code>statePrecisionIndependence</code>, <code>deriveSampleVariance</code>, <code>realizeSharedSamplingVariance</code>, <code>excludeExactRecovery</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>sampleVariance</code>, <code>sharedVariance</code>, <code>noExactRecovery</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="finiteAreaScaling">
+        <h3 data-route-field="identifier"><code>finiteAreaScaling</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>controlledSurveyAreaApproximation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>gaussianMoments</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFiniteAreaConditions</code>, <code>deriveFiniteAreaSetup</code>, <code>supplyFiniteAreaCalculation</code>, <code>deriveInverseAreaEnhancement</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>areaSetup</code>, <code>areaScaling</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="independentPatches">
+        <h3 data-route-field="identifier"><code>independentPatches</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>idealizedPatchCounting</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>gaussianMoments</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateIndependentPatchSetup</code>, <code>supplyIndependentPatchCalculation</code>, <code>derivePatchCoverageRequirement</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>patchSetup</code>, <code>patchRequirement</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="linearScans">
+        <h3 data-route-field="identifier"><code>linearScans</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>experimentSpecificScanApproximation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>finiteAreaScaling</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateLinearScanSetup</code>, <code>supplyLinearScanCalculation</code>, <code>deriveExperimentUncertainty</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scanSetup</code>, <code>experimentErrors</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="interpretationAndScope">
+        <h3 data-route-field="identifier"><code>interpretationAndScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedPhenomenologicalAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>linearScans</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateInterpretationAssessment</code>, <code>deriveQualifiedConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>assessment</code>, <code>finalConclusion</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving six routes, twenty claims and sourced steps, premise-free raw contracts, exact premise reconstruction, the ensemble/realization distinction, equations (3)–(6)'s Gaussian moment formulas, Gaussian sampling variance and skewness, precision independence, shared no-exact-recovery result, controlled area and patch models, MAX and SP91 uncertainties, model dependence, qualified phenomenology, four countermodels, and three inherited-status audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/ScottSrednickiWhite1993.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/ScottSrednickiWhite1993/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/ScottSrednickiWhite1993/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-realization","label":"Data: our one sky","terms":["single realization","one observed sky","our observed sky","possible sky","one sky"]},
+      {"target":"concept-ensemble","label":"Logic: ensemble versus realization","terms":["ensemble/realization distinction","ensemble distinction","ensemble distribution","ensemble target","realized value"]},
+      {"target":"concept-sample","label":"Result: sample variance","terms":["sample variance","positive sampling variance","realization sampling variance","sampling uncertainty","equations (3)-(6)"]},
+      {"target":"concept-gaussian","label":"Calculation: Gaussian moments","terms":["Gaussian moment calculation","Gaussian assumption","Gaussian primordial-fluctuation assumption","fourth moment","positive skewness","2/A^2 variance","1/(4 pi) multipole series","8/A^3 third moment"]},
+      {"target":"concept-precision","label":"Scope: precision independence","terms":["precision independence","independent of measurement precision","instrumental precision","instrumental noise"]},
+      {"target":"concept-shared","label":"Adapter: shared sampling variance","terms":["shared sampling variance","shared sampling-variance framework","no exact ensemble recovery","reusable sampling-variance result"]},
+      {"target":"concept-area","label":"Approximation: finite area","terms":["finite-area scaling","inverse-area enhancement","4π/A enhancement","circular observed region","more sky reduces"]},
+      {"target":"concept-patches","label":"Idealization: patch counting","terms":["independent-patch model","independent patches","patch counting","coverage requirement","N ≳ ℓ"]},
+      {"target":"concept-scans","label":"Experiments: linear scans","terms":["linear-scan uncertainties","linear scans","MAX and SP91","effective solid angles","experiment uncertainty"]},
+      {"target":"concept-model","label":"Scope: model dependence","terms":["model-dependent uncertainty","cosmological-model dependence","model dependence","model-independent"]},
+      {"target":"concept-outlook","label":"Interpretation: qualified outlook","terms":["qualified phenomenological outlook","possible reconciliation","more transparent","future experimental design","author expectations"]},
+      {"target":"eq-ensemble","label":"Equation 1: ensemble prediction","terms":["finite-patch estimator"]},
+      {"target":"eq-gaussian","label":"Equation 2: Gaussian variance","terms":["unbiased estimator","different ĈA values","Delta_A","C_0","2/A^2","1/(4 pi)","8/A^3"]},
+      {"target":"eq-shared","label":"Equation 3: shared result","terms":["same ensemble target from every realization"]},
+      {"target":"eq-area","label":"Equation 4: inverse area","terms":["several correlation lengths"]},
+      {"target":"eq-patches","label":"Equation 5: patch requirement","terms":["single multipole","Harrison–Zeldovich spectrum"]},
+      {"target":"eq-scans","label":"Equation 6: experiment uncertainties","terms":["50%","60%","25–30%","squared temperature"]},
+      {"target":"eq-conclusion","label":"Equation 7: qualified conclusion","terms":["incomplete coverage serious","Bayesian and Monte Carlo"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

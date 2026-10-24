@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Lean-derived reconstruction of the complete logical structure formalized from Heisenberg's 1927 quantum-kinematics paper.">
+  <title>Heisenberg 1927: Quantum Kinematics, Measurement, and Scope</title>
+  <link rel="stylesheet" href="paper.css?v=20260625h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 081</span></div>
+      <p class="kicker">Formal reconstruction · Complete original article, journal pp. 172-198</p>
+      <h1>On the Perceptual Content of Quantum-Theoretical Kinematics and Mechanics</h1>
+      <p class="subtitle">Operational definitions, uncertainty relations, transition experiments, classical-limit obstructions, thought experiments, causal interpretation, and proof-stage corrections</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> W. Heisenberg</span>
+        <span><strong>Edition:</strong> proposition-valued logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Heisenberg1927</code></span></div>
+        <div><span class="meta-label">Formal extent</span><span class="meta-value">54 source claims · 54 argument steps · 18 routes · 6 independent roots · 17 substantive outputs assembled by one complete-paper route</span></div>
+        <div><span class="meta-label">Logical boundary</span><span class="meta-value">The Lean layer formalizes the paper's physical premises, calculations as named obligations, dependencies, conclusions, qualifications, and non-implications. Equations (3)-(6) retain literal Gaussian, Jordan-integral, kernel, density, and selected-product formulas, while their analytic integral evaluation remains imported mathematics. It does not claim mathematical proofs of the deferred diffraction, recoil, packet, spectrum, or coupled-system calculations.</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formalization reconstructs the complete article as a routed argument rather than reducing it to the gamma-ray microscope. Independent roots establish the corrected operational microscope result, operational stationary-state kinematics, the energy-time measurement relation, a selected Gaussian transformation retaining equations (3)-(6) as literal propositions, the experiment-relative assignment of exact and statistical values, and the high-excitation obstruction to a direct classical limit.</p>
+        <p>Dependent routes distinguish coherent transition sequences from sequences interrupted by measurement, separate operational error and disturbance from prepared-packet dispersion, obstruct a direct high-excitation classical limit, and then formalize repeated observations, free-packet spreading, grating localization, and transition-time resolution. Later routes retain Heisenberg's causal assessment, scope restrictions, qualified resonance-fluorescence calculation, weak quantization, and coupled rotor-rack energy distinction.</p>
+        <p>The final route consumes all seventeen substantive outputs. Route certificates establish predecessor availability only; every physical predecessor is recovered from the checked <code>ClaimsHold</code> map at its selected result step. Every source atom has paper-local proposition-valued semantics, and the p. 198 corrections to both the microscope mechanism and resonance discussion remain logical dependencies.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> The original 1927 journal article is authoritative. Every physical statement and page anchor in this edition is represented in <code>Heisenberg1927.lean</code>, <code>SourceMap.lean</code>, or <code>Coverage.lean</code>. The p. 180 Gaussian route keeps equation (3)'s position Gaussian and density, equation (4)'s transform integral, equation (5)'s exponential kernel, and equation (6)'s momentum Gaussian and exact selected product as value-level propositions; it does not turn them into a universal dispersion theorem. Deferred calculations and interpretive assessments enter as independent proposition-valued contracts; result steps recover their exact local setups and predecessor outputs from checked <code>ClaimsHold</code> maps before applying those contracts. The supplementary translation is not treated as an independent source.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#operational">2 · Operational quantities</a>
+      <a href="#transitions">3 · Values and transitions</a>
+      <a href="#classicality">4 · Classicality</a>
+      <a href="#time-energy">5 · Time, energy, and coupling</a>
+      <a href="#causality">6 · Causality and scope</a>
+      <a href="#shared">7 · Shared boundary</a>
+      <a href="#formal-ledger">A · Formal ledger</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The article is a dependency graph, not one uncertainty formula</h2></div>
+        <p class="lead dropcap">Six routes begin independently. Twelve further routes consume only declared predecessor outputs. Local setups remain local, source contracts remain independent, and inherited physics enters the relevant result step. The complete route is therefore a checked conjunction of distinct arguments rather than a stronger claim smuggled into an early premise.</p>
+
+        <table>
+          <caption class="table-caption">The eighteen certified routes</caption>
+          <thead><tr><th>Route</th><th>Direct predecessors</th><th>Certified output</th></tr></thead>
+          <tbody>
+            <tr><td>Operational microscope</td><td>None</td><td><code>operational_microscope_route_is_semantically_realized</code></td></tr>
+            <tr><td>Operational kinematics</td><td>None</td><td><code>operational_kinematics_route_is_semantically_realized</code></td></tr>
+            <tr><td>Energy-time measurement</td><td>None</td><td><code>energy_time_measurement_route_is_semantically_realized</code></td></tr>
+            <tr><td>Selected Gaussian</td><td>None</td><td><code>selected_gaussian_route_is_semantically_realized</code></td></tr>
+            <tr><td>Experimental value context</td><td>None</td><td><code>experimental_value_context_route_is_semantically_realized</code></td></tr>
+            <tr><td>Sequential transition</td><td>Experimental value context</td><td><code>sequential_transition_route_is_semantically_realized</code></td></tr>
+            <tr><td>Operational/Gaussian distinction</td><td>Microscope, Gaussian</td><td><code>operational_gaussian_distinction_route_is_semantically_realized</code></td></tr>
+            <tr><td>High-excitation limit</td><td>None</td><td><code>high_excitation_classical_limit_route_is_semantically_realized</code></td></tr>
+            <tr><td>Repeated-observation trajectory</td><td>Microscope, high excitation</td><td><code>repeated_observation_trajectory_route_is_semantically_realized</code></td></tr>
+            <tr><td>Free-packet spreading</td><td>Gaussian, repeated observation</td><td><code>free_packet_spreading_route_is_semantically_realized</code></td></tr>
+            <tr><td>Grating classicality</td><td>Microscope, repeated observation</td><td><code>grating_classicality_route_is_semantically_realized</code></td></tr>
+            <tr><td>Jump-time resolution</td><td>Energy-time measurement</td><td><code>jump_time_resolution_route_is_semantically_realized</code></td></tr>
+            <tr><td>Causality and description</td><td>Microscope, sequential transition, repeated observation</td><td><code>causality_and_description_route_is_semantically_realized</code></td></tr>
+            <tr><td>Addendum and scope</td><td>Microscope</td><td><code>addendum_and_scope_route_is_semantically_realized</code></td></tr>
+            <tr><td>Qualified resonance fluorescence</td><td>Addendum and scope</td><td><code>qualified_resonance_fluorescence_route_is_semantically_realized</code></td></tr>
+            <tr><td>Weak quantization</td><td>Energy-time measurement</td><td><code>weak_quantization_route_is_semantically_realized</code></td></tr>
+            <tr><td>Coupled rotor distinction</td><td>Weak quantization</td><td><code>coupled_rotor_distinction_route_is_semantically_realized</code></td></tr>
+            <tr><td>Complete paper</td><td>All seventeen substantive routes</td><td><code>complete_paper_route_is_semantically_realized</code></td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note"><h3>Structural audit</h3><p><code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, and <code>routes_expose_declared_dependency_outputs</code> check the declared graph and its exported interfaces; <code>downstream_setups_are_local_to_their_routes</code> prevents predecessor conclusions from being hidden in setup steps. <code>early_source_contracts_are_independent_hypotheses</code>, <code>middle_source_contracts_are_independent_hypotheses</code>, and <code>late_source_contracts_are_independent_hypotheses</code> prevent deferred calculations and interpretations from masquerading as consequences. <code>early_result_steps_apply_selected_inputs_and_contracts</code>, <code>middle_result_steps_apply_selected_inputs_and_contracts</code>, and <code>late_result_steps_apply_selected_inputs_and_contracts</code> check where those contracts are actually used. Coverage additionally recovers each selected input from the rule's checked <code>ClaimsHold</code> map; route certificates serve only dependency availability. <code>dependent_routes_consume_certified_predecessor_outputs</code> checks use of inherited results; <code>new_calculation_routes_retain_deferred_status</code> preserves unproved calculations; <code>operational_uncertainty_drives_trajectory_while_gaussian_reenters_free_packet</code> protects the operational/Gaussian dependency split; and <code>complete_result_consumes_every_substantive_route</code> checks the final assembly.</p></div>
+      </section>
+
+      <section id="operational">
+        <div class="section-head"><span class="section-number">02</span><h2>Operational meaning, kinematics, and uncertainty remain distinct</h2></div>
+        <h3>The corrected microscope route</h3>
+        <p>A specified gamma-microscope procedure grounds physical meaning for electron position and changes the postmeasurement state. Wavelength controls localization, while scattering leaves the recoil direction uncertain. Equation (1) is now an explicit proposition about positive real magnitudes: the position-resolution error q1 times the uncontrolled-recoil accuracy p1 is compared through the paper-local qualitative same-order relation to a scale explicitly identified as Planck's constant. The final order-Planck relation consumes the p. 198 correction: discontinuous recoil alone is insufficient without the combined wave and corpuscular requirements, beam divergence, and limited recoil direction.</p>
+        <p>The state-change bridge is proved by <code>gamma_microscope_realizes_measurement_disturbance</code>. The two directions of operational meaning are retained separately by <code>gamma_microscope_setup_realizes_position_meaning_necessity</code> and <code>gamma_microscope_setup_realizes_procedure_grounded_position_meaning</code>. <code>operational_accuracy_product_retains_explicit_p1_q1_of_order_h</code> exposes the source's product and Planck-scale role, while <code>operational_accuracy_product_retains_positive_p1_q1_and_h</code> uses the qualitative relation's positivity law without inventing numerical constants for it. The route-level composition <code>microscope_inputs_and_disturbance_establish_operational_uncertainty</code> consumes that checked disturbance together with setup, correction, and calculation; <code>microscope_accuracy_and_recoil_establish_operational_uncertainty</code> remains the direct paper-local inference. <code>operational_uncertainty_retains_corrected_microscope_mechanism</code> prevents the later correction from becoming dispensable commentary.</p>
+
+        <h3>Stationary states and operational kinematics</h3>
+        <p>Collision localization and Doppler velocity procedures define the selected kinematic claims. For a stationary atomic state, the formalization retains measurable ensemble position and momentum distributions while denying an undisturbed orbit and an instantaneous momentum function. This qualified result is established by <code>specified_position_and_velocity_procedures_establish_qualified_kinematics</code> and projected by <code>stationary_state_kinematics_retains_ensemble_without_undisturbed_orbit</code>.</p>
+
+        <h3>Energy-time resolution</h3>
+        <p>Franck-Hertz and Stern-Gerlach procedures reduce energy determination to selected operational relations. Field deflection and aperture diffraction provide the calculation contract, while precise energy determination leaves phase undetermined and requires finite duration. The result is <code>energy_procedures_and_diffraction_establish_energy_time_resolution</code>, with its retained phase-loss and duration content checked by <code>energy_time_result_retains_phase_loss_and_measurement_duration</code>.</p>
+
+        <h3>A separate selected Gaussian calculation</h3>
+        <p>The Gaussian route begins from a localized normalized amplitude representing a selected position determination. It now retains the literal p. 180 spine: equation (3)'s complex position Gaussian and squared-modulus density, equation (4)'s Jordan transform integral, equation (5)'s exponential q-p kernel, and equation (6)'s transformed momentum Gaussian and exact selected product. The integral evaluation remains an explicit imported calculation; the formulas themselves are not hidden behind the word “transform.”</p>
+
+        <div class="equation">
+          <i>S</i>(η,<i>q</i>) ∝ exp[−(<i>q</i>−<i>q</i>′)²/(2<i>q</i><sub>1</sub>²)
+          + 2π<i>i p</i>′(<i>q</i>−<i>q</i>′)/<i>h</i>],
+          <br>
+          <i>S</i>(η,<i>p</i>) = ∫ <i>S</i>(η,<i>q</i>) <i>S</i>(<i>q</i>,<i>p</i>) d<i>q</i>,
+          &nbsp;&nbsp;<i>S</i>(<i>q</i>,<i>p</i>) = exp(2π<i>ipq</i>/<i>h</i>),
+          <br>
+          <i>S</i>(η,<i>p</i>) ∝ exp[−(<i>p</i>−<i>p</i>′)²/(2<i>p</i><sub>1</sub>²)
+          + 2π<i>i q</i>′(<i>p</i>−<i>p</i>′)/<i>h</i>],
+          &nbsp;&nbsp;<i>p</i><sub>1</sub><i>q</i><sub>1</sub> = <i>h</i>/(2π).
+          <span class="condition">journal p. 180, equations (3)-(6); selected Gaussian convention only</span>
+        </div>
+
+        <p><code>selected_gaussian_relation_retains_equations_three_through_six</code> projects the literal source bundle from the established result, and <code>selected_gaussian_route_exposes_equations_three_through_six_formula</code> checks that the source route exports that bundle through a separate claim derived from <code>gaussianResult</code>. <code>equations_three_through_six_retain_exact_accuracy_product</code> exposes the selected <i>p</i><sub>1</sub><i>q</i><sub>1</sub> equality independently of the older named product predicate, while <code>named_selected_gaussian_relation_does_not_supply_equation_six_accuracy_product</code> prevents a relation label from standing in for the printed equality. The theorem <code>jordan_transform_establishes_selected_gaussian_relation</code> does not consume the microscope result. Only <code>operational_and_gaussian_routes_establish_role_distinction</code> compares the two outputs and explicitly refuses to identify apparatus accuracy with prepared-state dispersion.</p>
+      </section>
+
+      <section id="transitions">
+        <div class="section-head"><span class="section-number">03</span><h2>Experimental context controls exactness and transition composition</h2></div>
+        <p class="lead">An experiment selects a representation and partitions quantities into known and unknown sectors. The same partition permits exact interderivation, while a changed partition retains only a statistical relation. This is formalized by <code>selected_experimental_partition_controls_exact_or_statistical_relation</code> and <code>changed_known_unknown_partition_retains_only_statistical_relation</code>.</p>
+        <p>Two transition-inducing fields then support two physically distinct experimental sequences. Without an intermediate state determination, amplitudes compose coherently. With an intermediate determination, one state is selected, phase relations are destroyed, and the later probability is an incoherent sum. The route consumes the certified value-context result before applying <code>coherent_and_intermediately_measured_transition_sequences_remain_distinct</code>. The retained phase-loss and probability distinction is exposed by <code>intermediate_state_determination_retains_phase_loss_and_incoherent_sum</code>.</p>
+      </section>
+
+      <section id="classicality">
+        <div class="section-head"><span class="section-number">04</span><h2>Classical appearance is conditional on spectrum, spreading, and observation</h2></div>
+        <h3>High excitation is not enough</h3>
+        <p>A permanent periodic packet would require a harmonic spectrum. Generic quantum spectra do not meet that condition, and the packet eventually spreads. The harmonic oscillator remains an explicit exception, while observation remains necessary for the paper's trajectory construction. These conclusions are carried by <code>nonharmonic_spectrum_and_packet_spreading_block_direct_classical_limit</code>, <code>high_excitation_result_retains_harmonic_exception_and_observation_need</code>, and <code>high_excitation_result_rejects_permanent_periodic_packet</code>.</p>
+
+        <h3>Repeated observations</h3>
+        <p>The repeated-observation route consumes both the selected Gaussian and high-excitation results. A packet evolves statistically, a later record selects an outcome and relocalizes it, and an observed path passes through recorded positions. Between observations there is no empirically defined trajectory. Position and momentum may follow classical Hamilton equations within finite accuracy without making quantum and classical statistical laws identical. The assembly theorem is <code>repeated_observation_establishes_trajectory_limit</code>.</p>
+
+        <h3>Free packets and gratings</h3>
+        <p>The free-particle calculation separates exact-position initial data from a finite packet. The finite packet has a classically moving center and a width that grows with time, mass, and initial width. The result and its key projection are <code>finite_free_packet_retains_classical_centre_and_quantum_broadening</code> and <code>exact_position_and_finite_packet_cases_remain_distinct</code>.</p>
+        <p>For the grating, quantum and classical ensemble predictions may differ macroscopically. Localizing one impact increases momentum uncertainty, shortens the effective wavelength, and changes the comparison regime before one can infer a single classical-path contradiction. The formal route is <code>grating_localization_changes_the_regime_before_classical_comparison</code>, and the non-refutation boundary is <code>macroscopic_grating_difference_does_not_supply_single_path_refutation</code>.</p>
+      </section>
+
+      <section id="time-energy">
+        <div class="section-head"><span class="section-number">05</span><h2>Finite time controls jumps, resonance, quantization, and subsystem energy</h2></div>
+        <h3>Transition timing</h3>
+        <p>Repeated energy determinations divide a radiative transition into finite bins. Each determination resets the selected stationary-state assignment for subsequent calculation. The transition is localized only within the bin, and making the bin smaller eventually prevents the two energies from being distinguished. The route is <code>repeated_energy_determinations_localize_jump_only_within_resolution</code>, with its limiting content retained by <code>transition_time_window_retains_state_selection_and_resolution_limit</code>.</p>
+
+        <h3>Qualified resonance fluorescence</h3>
+        <p>Incoming radiation fixes phase in a coherent superposition whose energy is not definite. A separating magnetic field determines energy, destroys the phase relation, removes the periodic interference term, and leaves incoherent upper-state radiation while measured energy conservation is retained. The theorem <code>magnetic_energy_determination_removes_phase_coherence_with_qualification</code> also consumes the p. 198 statement that the discussion is not fully correct. This double retention is checked by <code>resonance_result_retains_calculation_and_proof_stage_correction</code>.</p>
+
+        <h3>Weak quantization and the rotor-rack compound</h3>
+        <p>When disturbances restrict energy determination to less than a system period, discrete stationary energy loses operational meaning. The paper also rejects a further distinction between intrinsic off-level energy and measurement inaccuracy. The formal statements are <code>finite_measurement_interval_establishes_weak_quantization_scope</code> and <code>subperiod_energy_measurement_retains_loss_of_discrete_energy_meaning</code>.</p>
+        <p>The coupled rotor and rack have a compound Hamiltonian, period, and spectrum distinct from those of the decoupled rotor. A light rack does not erase interaction energy. Measuring rotor energy requires decoupling, which can change that energy before the rotor's own quantized values apply. The result is <code>coupled_system_and_decoupled_rotor_retain_distinct_energy_problems</code>, with the coupling boundary exposed by <code>vanishing_rack_mass_does_not_erase_coupling_or_identify_energies</code>.</p>
+      </section>
+
+      <section id="causality">
+        <div class="section-head"><span class="section-number">06</span><h2>Causal interpretation is downstream of the physical routes</h2></div>
+        <p class="lead">Exact conservation relations remain available when their terms are precisely measurable, but the selected quantum description does not provide complete present knowledge. The classical causal premise is therefore inapplicable in the stated context. Observation selects and restricts possibilities, hidden causal-world speculation is judged physically unproductive, and physics is said to describe formal relations among observations.</p>
+        <p>This route consumes certified operational uncertainty, sequential-transition, and repeated-observation outputs before applying <code>incomplete_present_knowledge_blocks_classical_causal_premise</code>. It does not derive indeterminism from conservation alone.</p>
+
+        <h3>Proof-stage scope</h3>
+        <p><code>addendum_corrects_mechanism_and_limits_scope</code> retains that equation (1) is qualitative, mathematical simplicity is not literal ontology, the simple Compton route is scoped to a free electron, bound electrons require care, and microscopic reasoning does not automatically transfer to macroscopic systems. The final paper conjunction <code>paper_conclusions_from_distinct_routes</code> assembles all seventeen results without erasing these qualifications.</p>
+      </section>
+
+      <section id="shared">
+        <div class="section-head"><span class="section-number">07</span><h2>The shared library boundary remains narrow</h2></div>
+        <p>The microscope directly realizes performed state change and procedure-grounded meaning. With Ozawa 2003 it also realizes the shared operational error-disturbance model. The paper adapter retains exact selected-run semantics through <code>operational_error_disturbance_model_retains_paper_semantics</code>, preparation input through <code>gamma_preparation_supplies_microscope_input</code>, applicability through <code>microscope_and_scope_make_shared_operational_route_applicable</code>, completion through <code>microscope_realizes_shared_operational_error_disturbance</code>, and a direct nonvacuous result through <code>microscope_realizes_nonvacuous_shared_operational_route</code>.</p>
+        <p>The same source-native route directly realizes <code>microscope_route_realizes_structural_operational_tradeoff_explanation</code>. Its typed constraint retains the complete selected microscope instance, while the distinct phenomenon retains only the position/momentum- and apparatus-indexed accuracy/recoil tradeoff. Satisfaction still requires the p. 198 mechanism correction, qualified scope, and explicit separation from the p. 180 Gaussian prepared-state role; the proof does not pass through the established shared result.</p>
+        <p>The stronger source-sensitive route begins from the eight raw paper premises rather than the packaged operational, Gaussian-role, or scope results. <code>microscope_source_inputs_make_shared_operational_route_applicable</code> reconstructs those intermediate results, and <code>microscope_source_inputs_realize_source_structural_operational_tradeoff_explanation</code> supplies the typed <code>gammaMicroscopeCorrectedRecoilSelectedGaussianRoleAndQualifiedScope</code> token. The shared apparatus phenomenon is retained without identifying this derivation with Ozawa's system-probe argument.</p>
+        <p>The theory/model/world bridge remains separate. <code>operational_model_inputs_establish_theory_model_grounding</code> consumes the selected <code>GammaMicroscopeSetup</code> and its preparation-to-input bridge, but not the corrected microscope calculation, error or disturbance representations, tradeoff, scope, or established result. It is combined with the direct technical result only by <code>paper_routes_establish_grounded_operational_error_disturbance</code>, and transferred claim by claim through <code>grounded_operational_route_transfers_every_shared_claim</code>. The other article routes remain paper-local until independent comparisons justify narrower reusable abstractions.</p>
+
+        <h3>Twenty checked non-implications</h3>
+        <table>
+          <thead><tr><th>Insufficient premise</th><th>Lean countermodel theorem</th></tr></thead>
+          <tbody>
+            <tr><td>Discontinuous recoil alone</td><td><code>discontinuous_recoil_alone_does_not_supply_corrected_microscope_mechanism</code></td></tr>
+            <tr><td>Disturbance alone</td><td><code>disturbance_alone_does_not_imply_accuracy_product</code></td></tr>
+            <tr><td>Positive q1, p1, and h magnitudes alone</td><td><code>positive_magnitudes_do_not_supply_selected_order_relation</code></td></tr>
+            <tr><td>Either microscope or Gaussian result alone</td><td><code>microscope_and_selected_gaussian_results_are_logically_independent</code></td></tr>
+            <tr><td>Positive selected-Gaussian accuracy and Planck-scale values</td><td><code>named_selected_gaussian_relation_does_not_supply_equation_six_accuracy_product</code></td></tr>
+            <tr><td>One Gaussian equality</td><td><code>selected_gaussian_equality_does_not_imply_universal_state_theorem</code></td></tr>
+            <tr><td>Exact conservation</td><td><code>exact_conservation_does_not_supply_complete_present_knowledge</code></td></tr>
+            <tr><td>Statistical prediction</td><td><code>statistical_prediction_does_not_establish_objective_chance</code></td></tr>
+            <tr><td>A microscopic argument</td><td><code>microscopic_argument_does_not_automatically_transfer_to_macroscopic</code></td></tr>
+            <tr><td>An ensemble distribution</td><td><code>ensemble_distribution_does_not_supply_undisturbed_stationary_orbit</code></td></tr>
+            <tr><td>Exactness of one quantity</td><td><code>one_exact_quantity_does_not_make_every_quantity_exact</code></td></tr>
+            <tr><td>Coherent composition</td><td><code>coherent_composition_does_not_supply_intermediate_measurement_phase_loss</code></td></tr>
+            <tr><td>High excitation</td><td><code>high_excitation_does_not_supply_direct_classical_orbit</code></td></tr>
+            <tr><td>A classical packet center</td><td><code>classical_packet_centre_does_not_eliminate_packet_spreading</code></td></tr>
+            <tr><td>A macroscopic distribution difference</td><td><code>macroscopic_distribution_difference_does_not_refute_one_classical_path</code></td></tr>
+            <tr><td>Energy-time resolution</td><td><code>energy_time_resolution_does_not_supply_an_observed_transition_time</code></td></tr>
+            <tr><td>A fixed phase</td><td><code>fixed_phase_does_not_supply_definite_energy</code></td></tr>
+            <tr><td>A finite subperiod measurement</td><td><code>finite_measurement_interval_does_not_supply_discrete_energy_meaning</code></td></tr>
+            <tr><td>A light rack</td><td><code>light_rack_does_not_erase_rotor_rack_interaction_energy</code></td></tr>
+            <tr><td>The resonance calculation by itself</td><td><code>resonance_calculation_does_not_override_proof_stage_correction</code></td></tr>
+          </tbody>
+        </table>
+        <p>The witnesses retain the source's physical distinctions. Positive wavelength and recoil do not supply beam divergence; a disturbance need not meet the factor-two accuracy bound; independent microscope and packet values and a two-state packet family block conflation with equation (6). Later witnesses use normalized ensembles, conserved energy and momentum with position spread, coherent and incoherent path probabilities, anharmonic spreading, grating reflection probabilities versus an individual path, a finite energy-time window without a recorded transition, phase and energy spreads, a subperiod measurement, a light-but-coupled rack, and a nonzero proof-stage resonance correction. None is an enum-to-truth table or an assumed conclusion.</p>
+      </section>
+
+      <details id="formal-ledger" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Audit</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> This ledger contains every public theorem in the primary, source-map, and coverage modules and every constructor of the five source-map vocabularies. It is intentionally exhaustive so the HTML audit detects any formal content omitted from the edition.</p>
+
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (72)</h3>
+            <p class="identifier-run"><code>gamma_microscope_realizes_measurement_disturbance</code><span aria-hidden="true"> · </span><code>gamma_microscope_setup_realizes_procedure_grounded_position_meaning</code><span aria-hidden="true"> · </span><code>gamma_microscope_setup_realizes_position_meaning_necessity</code><span aria-hidden="true"> · </span><code>gamma_microscope_establishes_postmeasurement_operational_position</code><span aria-hidden="true"> · </span><code>operational_accuracy_product_retains_explicit_p1_q1_of_order_h</code><span aria-hidden="true"> · </span><code>operational_accuracy_product_retains_positive_p1_q1_and_h</code><span aria-hidden="true"> · </span><code>microscope_accuracy_and_recoil_establish_operational_uncertainty</code><span aria-hidden="true"> · </span><code>microscope_inputs_and_disturbance_establish_operational_uncertainty</code><span aria-hidden="true"> · </span><code>operational_uncertainty_retains_corrected_microscope_mechanism</code><span aria-hidden="true"> · </span><code>specified_position_and_velocity_procedures_establish_qualified_kinematics</code><span aria-hidden="true"> · </span><code>stationary_state_kinematics_retains_ensemble_without_undisturbed_orbit</code><span aria-hidden="true"> · </span><code>energy_procedures_and_diffraction_establish_energy_time_resolution</code><span aria-hidden="true"> · </span><code>energy_time_result_retains_phase_loss_and_measurement_duration</code><span aria-hidden="true"> · </span><code>jordan_transform_establishes_selected_gaussian_relation</code><span aria-hidden="true"> · </span><code>selected_gaussian_relation_retains_equations_three_through_six</code><span aria-hidden="true"> · </span><code>equations_three_through_six_retain_exact_accuracy_product</code><span aria-hidden="true"> · </span><code>selected_experimental_partition_controls_exact_or_statistical_relation</code><span aria-hidden="true"> · </span><code>changed_known_unknown_partition_retains_only_statistical_relation</code><span aria-hidden="true"> · </span><code>coherent_and_intermediately_measured_transition_sequences_remain_distinct</code><span aria-hidden="true"> · </span><code>intermediate_state_determination_retains_phase_loss_and_incoherent_sum</code><span aria-hidden="true"> · </span><code>operational_and_gaussian_routes_establish_role_distinction</code><span aria-hidden="true"> · </span><code>nonharmonic_spectrum_and_packet_spreading_block_direct_classical_limit</code><span aria-hidden="true"> · </span><code>high_excitation_result_retains_harmonic_exception_and_observation_need</code><span aria-hidden="true"> · </span><code>high_excitation_result_rejects_permanent_periodic_packet</code><span aria-hidden="true"> · </span><code>repeated_observation_establishes_trajectory_limit</code><span aria-hidden="true"> · </span><code>finite_free_packet_retains_classical_centre_and_quantum_broadening</code><span aria-hidden="true"> · </span><code>exact_position_and_finite_packet_cases_remain_distinct</code><span aria-hidden="true"> · </span><code>grating_localization_changes_the_regime_before_classical_comparison</code><span aria-hidden="true"> · </span><code>macroscopic_grating_difference_does_not_supply_single_path_refutation</code><span aria-hidden="true"> · </span><code>repeated_energy_determinations_localize_jump_only_within_resolution</code><span aria-hidden="true"> · </span><code>transition_time_window_retains_state_selection_and_resolution_limit</code><span aria-hidden="true"> · </span><code>incomplete_present_knowledge_blocks_classical_causal_premise</code><span aria-hidden="true"> · </span><code>addendum_corrects_mechanism_and_limits_scope</code><span aria-hidden="true"> · </span><code>magnetic_energy_determination_removes_phase_coherence_with_qualification</code><span aria-hidden="true"> · </span><code>resonance_result_retains_calculation_and_proof_stage_correction</code><span aria-hidden="true"> · </span><code>finite_measurement_interval_establishes_weak_quantization_scope</code><span aria-hidden="true"> · </span><code>subperiod_energy_measurement_retains_loss_of_discrete_energy_meaning</code><span aria-hidden="true"> · </span><code>coupled_system_and_decoupled_rotor_retain_distinct_energy_problems</code><span aria-hidden="true"> · </span><code>vanishing_rack_mass_does_not_erase_coupling_or_identify_energies</code><span aria-hidden="true"> · </span><code>paper_conclusions_from_distinct_routes</code><span aria-hidden="true"> · </span><code>operational_error_disturbance_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>gamma_preparation_supplies_microscope_input</code><span aria-hidden="true"> · </span><code>microscope_and_scope_make_shared_operational_route_applicable</code><span aria-hidden="true"> · </span><code>microscope_source_inputs_make_shared_operational_route_applicable</code><span aria-hidden="true"> · </span><code>microscope_route_realizes_structural_operational_tradeoff_explanation</code><span aria-hidden="true"> · </span><code>microscope_source_inputs_realize_structural_operational_tradeoff_explanation</code><span aria-hidden="true"> · </span><code>microscope_source_inputs_realize_source_structural_operational_tradeoff_explanation</code><span aria-hidden="true"> · </span><code>microscope_realizes_shared_operational_error_disturbance</code><span aria-hidden="true"> · </span><code>microscope_realizes_nonvacuous_shared_operational_route</code><span aria-hidden="true"> · </span><code>operational_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>paper_routes_establish_grounded_operational_error_disturbance</code><span aria-hidden="true"> · </span><code>grounded_operational_route_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>discontinuous_recoil_alone_does_not_supply_corrected_microscope_mechanism</code><span aria-hidden="true"> · </span><code>disturbance_alone_does_not_imply_accuracy_product</code><span aria-hidden="true"> · </span><code>positive_magnitudes_do_not_supply_selected_order_relation</code><span aria-hidden="true"> · </span><code>microscope_and_selected_gaussian_results_are_logically_independent</code><span aria-hidden="true"> · </span><code>named_selected_gaussian_relation_does_not_supply_equation_six_accuracy_product</code><span aria-hidden="true"> · </span><code>selected_gaussian_equality_does_not_imply_universal_state_theorem</code><span aria-hidden="true"> · </span><code>exact_conservation_does_not_supply_complete_present_knowledge</code><span aria-hidden="true"> · </span><code>statistical_prediction_does_not_establish_objective_chance</code><span aria-hidden="true"> · </span><code>microscopic_argument_does_not_automatically_transfer_to_macroscopic</code><span aria-hidden="true"> · </span><code>ensemble_distribution_does_not_supply_undisturbed_stationary_orbit</code><span aria-hidden="true"> · </span><code>one_exact_quantity_does_not_make_every_quantity_exact</code><span aria-hidden="true"> · </span><code>coherent_composition_does_not_supply_intermediate_measurement_phase_loss</code><span aria-hidden="true"> · </span><code>high_excitation_does_not_supply_direct_classical_orbit</code><span aria-hidden="true"> · </span><code>classical_packet_centre_does_not_eliminate_packet_spreading</code><span aria-hidden="true"> · </span><code>macroscopic_distribution_difference_does_not_refute_one_classical_path</code><span aria-hidden="true"> · </span><code>energy_time_resolution_does_not_supply_an_observed_transition_time</code><span aria-hidden="true"> · </span><code>fixed_phase_does_not_supply_definite_energy</code><span aria-hidden="true"> · </span><code>finite_measurement_interval_does_not_supply_discrete_energy_meaning</code><span aria-hidden="true"> · </span><code>light_rack_does_not_erase_rotor_rack_interaction_energy</code><span aria-hidden="true"> · </span><code>resonance_calculation_does_not_override_proof_stage_correction</code></p>
+          </div>
+
+          <div class="identifier-group">
+            <h3>Coverage theorems (21)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>operational_microscope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>operational_kinematics_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>energy_time_measurement_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>selected_gaussian_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>experimental_value_context_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>sequential_transition_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>operational_gaussian_distinction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>high_excitation_classical_limit_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>repeated_observation_trajectory_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>free_packet_spreading_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>grating_classicality_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>jump_time_resolution_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>causality_and_description_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>addendum_and_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>qualified_resonance_fluorescence_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>weak_quantization_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>coupled_rotor_distinction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_paper_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (22)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>selected_gaussian_route_exposes_equations_three_through_six_formula</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>routes_have_exact_dependency_closure</code><span aria-hidden="true"> · </span><code>routes_expose_declared_dependency_outputs</code><span aria-hidden="true"> · </span><code>downstream_setups_are_local_to_their_routes</code><span aria-hidden="true"> · </span><code>early_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>middle_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>late_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>early_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>middle_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>late_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>new_calculation_routes_retain_deferred_status</code><span aria-hidden="true"> · </span><code>complete_result_consumes_every_substantive_route</code><span aria-hidden="true"> · </span><code>operational_uncertainty_drives_trajectory_while_gaussian_reenters_free_packet</code><span aria-hidden="true"> · </span><code>corrected_microscope_result_retains_addendum_mechanism</code><span aria-hidden="true"> · </span><code>trajectory_limit_retains_interpretive_status</code><span aria-hidden="true"> · </span><code>causal_conclusion_retains_interpretive_status</code><span aria-hidden="true"> · </span><code>qualified_scope_retains_physical_and_interpretive_status</code></p>
+          </div>
+
+          <div class="identifier-group">
+            <h3>Semantic atoms (54)</h3>
+            <p class="identifier-run"><code>gammaMicroscopeSetup</code><span aria-hidden="true"> · </span><code>correctedGammaMicroscopeMechanism</code><span aria-hidden="true"> · </span><code>gammaMicroscopeCalculation</code><span aria-hidden="true"> · </span><code>measurementDisturbance</code><span aria-hidden="true"> · </span><code>operationalUncertainty</code><span aria-hidden="true"> · </span><code>operationalKinematicsSetup</code><span aria-hidden="true"> · </span><code>operationalKinematicsCalculation</code><span aria-hidden="true"> · </span><code>operationalKinematicsResult</code><span aria-hidden="true"> · </span><code>energyTimeSetup</code><span aria-hidden="true"> · </span><code>energyTimeCalculation</code><span aria-hidden="true"> · </span><code>energyTimeResult</code><span aria-hidden="true"> · </span><code>selectedGaussianSetup</code><span aria-hidden="true"> · </span><code>selectedGaussianCalculation</code><span aria-hidden="true"> · </span><code>selectedGaussianRelation</code><span aria-hidden="true"> · </span><code>equationsThreeThroughSixGaussianFormula</code><span aria-hidden="true"> · </span><code>experimentalValueContextSetup</code><span aria-hidden="true"> · </span><code>experimentalValueContextCalculation</code><span aria-hidden="true"> · </span><code>experimentalValueContextResult</code><span aria-hidden="true"> · </span><code>sequentialTransitionSetup</code><span aria-hidden="true"> · </span><code>sequentialTransitionCalculation</code><span aria-hidden="true"> · </span><code>sequentialTransitionResult</code><span aria-hidden="true"> · </span><code>operationalGaussianRoleAssessment</code><span aria-hidden="true"> · </span><code>operationalGaussianRoleDistinction</code><span aria-hidden="true"> · </span><code>highExcitationSetup</code><span aria-hidden="true"> · </span><code>highExcitationAssessment</code><span aria-hidden="true"> · </span><code>highExcitationResult</code><span aria-hidden="true"> · </span><code>repeatedObservationSetup</code><span aria-hidden="true"> · </span><code>repeatedObservationCalculation</code><span aria-hidden="true"> · </span><code>trajectoryLimit</code><span aria-hidden="true"> · </span><code>freePacketSetup</code><span aria-hidden="true"> · </span><code>freePacketCalculation</code><span aria-hidden="true"> · </span><code>freePacketResult</code><span aria-hidden="true"> · </span><code>gratingSetup</code><span aria-hidden="true"> · </span><code>gratingCalculation</code><span aria-hidden="true"> · </span><code>gratingResult</code><span aria-hidden="true"> · </span><code>jumpTimeSetup</code><span aria-hidden="true"> · </span><code>jumpTimeCalculation</code><span aria-hidden="true"> · </span><code>jumpTimeResult</code><span aria-hidden="true"> · </span><code>causalInterpretationSetup</code><span aria-hidden="true"> · </span><code>causalInterpretationAssessment</code><span aria-hidden="true"> · </span><code>causalObservationInterpretation</code><span aria-hidden="true"> · </span><code>scopeAndAddendumSetup</code><span aria-hidden="true"> · </span><code>scopeAndAddendumAssessment</code><span aria-hidden="true"> · </span><code>qualifiedScopeAndAddendum</code><span aria-hidden="true"> · </span><code>resonanceSetup</code><span aria-hidden="true"> · </span><code>resonanceCalculation</code><span aria-hidden="true"> · </span><code>qualifiedResonanceResult</code><span aria-hidden="true"> · </span><code>weakQuantizationSetup</code><span aria-hidden="true"> · </span><code>weakQuantizationCalculation</code><span aria-hidden="true"> · </span><code>weakQuantizationResult</code><span aria-hidden="true"> · </span><code>coupledRotorSetup</code><span aria-hidden="true"> · </span><code>coupledRotorCalculation</code><span aria-hidden="true"> · </span><code>coupledRotorResult</code><span aria-hidden="true"> · </span><code>completePaperResult</code></p>
+          </div>
+
+          <div class="identifier-group">
+            <h3>Claim identifiers (54)</h3>
+            <p class="identifier-run"><code>microscopeSetup</code><span aria-hidden="true"> · </span><code>microscopeCorrection</code><span aria-hidden="true"> · </span><code>microscopeCalculation</code><span aria-hidden="true"> · </span><code>disturbance</code><span aria-hidden="true"> · </span><code>operationalResult</code><span aria-hidden="true"> · </span><code>operationalKinematicsSetup</code><span aria-hidden="true"> · </span><code>operationalKinematicsCalculation</code><span aria-hidden="true"> · </span><code>operationalKinematicsResult</code><span aria-hidden="true"> · </span><code>energyTimeSetup</code><span aria-hidden="true"> · </span><code>energyTimeCalculation</code><span aria-hidden="true"> · </span><code>energyTimeResult</code><span aria-hidden="true"> · </span><code>gaussianSetup</code><span aria-hidden="true"> · </span><code>gaussianCalculation</code><span aria-hidden="true"> · </span><code>gaussianResult</code><span aria-hidden="true"> · </span><code>gaussianFormula</code><span aria-hidden="true"> · </span><code>experimentalValueContextSetup</code><span aria-hidden="true"> · </span><code>experimentalValueContextCalculation</code><span aria-hidden="true"> · </span><code>experimentalValueContextResult</code><span aria-hidden="true"> · </span><code>sequentialTransitionSetup</code><span aria-hidden="true"> · </span><code>sequentialTransitionCalculation</code><span aria-hidden="true"> · </span><code>sequentialTransitionResult</code><span aria-hidden="true"> · </span><code>roleAssessment</code><span aria-hidden="true"> · </span><code>roleDistinction</code><span aria-hidden="true"> · </span><code>highExcitationSetup</code><span aria-hidden="true"> · </span><code>highExcitationAssessment</code><span aria-hidden="true"> · </span><code>highExcitationResult</code><span aria-hidden="true"> · </span><code>observationSetup</code><span aria-hidden="true"> · </span><code>observationCalculation</code><span aria-hidden="true"> · </span><code>trajectoryResult</code><span aria-hidden="true"> · </span><code>freePacketSetup</code><span aria-hidden="true"> · </span><code>freePacketCalculation</code><span aria-hidden="true"> · </span><code>freePacketResult</code><span aria-hidden="true"> · </span><code>gratingSetup</code><span aria-hidden="true"> · </span><code>gratingCalculation</code><span aria-hidden="true"> · </span><code>gratingResult</code><span aria-hidden="true"> · </span><code>jumpTimeSetup</code><span aria-hidden="true"> · </span><code>jumpTimeCalculation</code><span aria-hidden="true"> · </span><code>jumpTimeResult</code><span aria-hidden="true"> · </span><code>causalSetup</code><span aria-hidden="true"> · </span><code>causalAssessment</code><span aria-hidden="true"> · </span><code>causalResult</code><span aria-hidden="true"> · </span><code>scopeSetup</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>scopeResult</code><span aria-hidden="true"> · </span><code>resonanceSetup</code><span aria-hidden="true"> · </span><code>resonanceCalculation</code><span aria-hidden="true"> · </span><code>qualifiedResonanceResult</code><span aria-hidden="true"> · </span><code>weakQuantizationSetup</code><span aria-hidden="true"> · </span><code>weakQuantizationCalculation</code><span aria-hidden="true"> · </span><code>weakQuantizationResult</code><span aria-hidden="true"> · </span><code>coupledRotorSetup</code><span aria-hidden="true"> · </span><code>coupledRotorCalculation</code><span aria-hidden="true"> · </span><code>coupledRotorResult</code><span aria-hidden="true"> · </span><code>completePaperResult</code></p>
+          </div>
+
+          <div class="identifier-group">
+            <h3>Step identifiers (54)</h3>
+            <p class="identifier-run"><code>stateMicroscopeSetup</code><span aria-hidden="true"> · </span><code>stateMicroscopeCorrection</code><span aria-hidden="true"> · </span><code>supplyMicroscopeCalculation</code><span aria-hidden="true"> · </span><code>realizeMeasurementDisturbance</code><span aria-hidden="true"> · </span><code>deriveOperationalUncertainty</code><span aria-hidden="true"> · </span><code>stateOperationalKinematicsSetup</code><span aria-hidden="true"> · </span><code>calculateOperationalKinematics</code><span aria-hidden="true"> · </span><code>deriveOperationalKinematics</code><span aria-hidden="true"> · </span><code>stateEnergyTimeSetup</code><span aria-hidden="true"> · </span><code>calculateEnergyTime</code><span aria-hidden="true"> · </span><code>deriveEnergyTime</code><span aria-hidden="true"> · </span><code>stateGaussianSetup</code><span aria-hidden="true"> · </span><code>supplyGaussianCalculation</code><span aria-hidden="true"> · </span><code>deriveGaussianRelation</code><span aria-hidden="true"> · </span><code>retainGaussianFormula</code><span aria-hidden="true"> · </span><code>stateExperimentalValueContextSetup</code><span aria-hidden="true"> · </span><code>calculateExperimentalValueContext</code><span aria-hidden="true"> · </span><code>deriveExperimentalValueContext</code><span aria-hidden="true"> · </span><code>stateSequentialTransitionSetup</code><span aria-hidden="true"> · </span><code>calculateSequentialTransition</code><span aria-hidden="true"> · </span><code>deriveSequentialTransition</code><span aria-hidden="true"> · </span><code>supplyRoleAssessment</code><span aria-hidden="true"> · </span><code>deriveRoleDistinction</code><span aria-hidden="true"> · </span><code>stateHighExcitationSetup</code><span aria-hidden="true"> · </span><code>assessHighExcitation</code><span aria-hidden="true"> · </span><code>deriveHighExcitationResult</code><span aria-hidden="true"> · </span><code>stateRepeatedObservationSetup</code><span aria-hidden="true"> · </span><code>supplyRepeatedObservationCalculation</code><span aria-hidden="true"> · </span><code>deriveTrajectoryLimit</code><span aria-hidden="true"> · </span><code>stateFreePacketSetup</code><span aria-hidden="true"> · </span><code>calculateFreePacket</code><span aria-hidden="true"> · </span><code>deriveFreePacketResult</code><span aria-hidden="true"> · </span><code>stateGratingSetup</code><span aria-hidden="true"> · </span><code>calculateGratingClassicality</code><span aria-hidden="true"> · </span><code>deriveGratingResult</code><span aria-hidden="true"> · </span><code>stateJumpTimeSetup</code><span aria-hidden="true"> · </span><code>calculateJumpTimeResolution</code><span aria-hidden="true"> · </span><code>deriveJumpTimeResult</code><span aria-hidden="true"> · </span><code>stateCausalSetup</code><span aria-hidden="true"> · </span><code>supplyCausalAssessment</code><span aria-hidden="true"> · </span><code>deriveCausalInterpretation</code><span aria-hidden="true"> · </span><code>stateScopeSetup</code><span aria-hidden="true"> · </span><code>supplyScopeAssessment</code><span aria-hidden="true"> · </span><code>deriveQualifiedScope</code><span aria-hidden="true"> · </span><code>stateResonanceSetup</code><span aria-hidden="true"> · </span><code>calculateResonanceFluorescence</code><span aria-hidden="true"> · </span><code>deriveQualifiedResonance</code><span aria-hidden="true"> · </span><code>stateWeakQuantizationSetup</code><span aria-hidden="true"> · </span><code>calculateWeakQuantization</code><span aria-hidden="true"> · </span><code>deriveWeakQuantizationResult</code><span aria-hidden="true"> · </span><code>stateCoupledRotorSetup</code><span aria-hidden="true"> · </span><code>calculateCoupledRotor</code><span aria-hidden="true"> · </span><code>deriveCoupledRotorResult</code><span aria-hidden="true"> · </span><code>assembleCompletePaper</code></p>
+          </div>
+
+          <div class="identifier-group">
+            <h3>Route identifiers (18)</h3>
+            <p class="identifier-run"><code>operationalMicroscope</code><span aria-hidden="true"> · </span><code>operationalKinematics</code><span aria-hidden="true"> · </span><code>energyTimeMeasurement</code><span aria-hidden="true"> · </span><code>selectedGaussian</code><span aria-hidden="true"> · </span><code>experimentalValueContext</code><span aria-hidden="true"> · </span><code>sequentialTransition</code><span aria-hidden="true"> · </span><code>operationalGaussianDistinction</code><span aria-hidden="true"> · </span><code>highExcitationClassicalLimit</code><span aria-hidden="true"> · </span><code>repeatedObservationTrajectory</code><span aria-hidden="true"> · </span><code>freePacketSpreading</code><span aria-hidden="true"> · </span><code>gratingClassicality</code><span aria-hidden="true"> · </span><code>jumpTimeResolution</code><span aria-hidden="true"> · </span><code>causalityAndDescription</code><span aria-hidden="true"> · </span><code>addendumAndScope</code><span aria-hidden="true"> · </span><code>qualifiedResonanceFluorescence</code><span aria-hidden="true"> · </span><code>weakQuantization</code><span aria-hidden="true"> · </span><code>coupledRotorDistinction</code><span aria-hidden="true"> · </span><code>completePaper</code></p>
+          </div>
+
+          <div class="identifier-group">
+            <h3>Route kinds (18)</h3>
+            <p class="identifier-run"><code>operationalAccuracyAndDisturbance</code><span aria-hidden="true"> · </span><code>operationalKinematicDefinition</code><span aria-hidden="true"> · </span><code>energyTimeAccuracy</code><span aria-hidden="true"> · </span><code>selectedPacketTransformation</code><span aria-hidden="true"> · </span><code>experimentRelativeValueAssignment</code><span aria-hidden="true"> · </span><code>coherentVersusMeasuredTransition</code><span aria-hidden="true"> · </span><code>operationalVersusPreparedStateInterpretation</code><span aria-hidden="true"> · </span><code>highExcitationClassicalLimitObstruction</code><span aria-hidden="true"> · </span><code>observationDefinedTrajectory</code><span aria-hidden="true"> · </span><code>freePacketEvolution</code><span aria-hidden="true"> · </span><code>gratingLocalizationClassicality</code><span aria-hidden="true"> · </span><code>transitionTimeDetermination</code><span aria-hidden="true"> · </span><code>causalAndObservationalInterpretation</code><span aria-hidden="true"> · </span><code>proofStageCorrectionAndScope</code><span aria-hidden="true"> · </span><code>qualifiedResonancePhaseEnergy</code><span aria-hidden="true"> · </span><code>finiteIntervalWeakQuantization</code><span aria-hidden="true"> · </span><code>coupledSubsystemEnergyDistinction</code><span aria-hidden="true"> · </span><code>completeAssessment</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="operationalMicroscope">
+        <h3 data-route-field="identifier"><code>operationalMicroscope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>operationalAccuracyAndDisturbance</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMicroscopeSetup</code>, <code>stateMicroscopeCorrection</code>, <code>supplyMicroscopeCalculation</code>, <code>realizeMeasurementDisturbance</code>, <code>deriveOperationalUncertainty</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>disturbance</code>, <code>operationalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="operationalKinematics">
+        <h3 data-route-field="identifier"><code>operationalKinematics</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>operationalKinematicDefinition</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateOperationalKinematicsSetup</code>, <code>calculateOperationalKinematics</code>, <code>deriveOperationalKinematics</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>operationalKinematicsResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="energyTimeMeasurement">
+        <h3 data-route-field="identifier"><code>energyTimeMeasurement</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>energyTimeAccuracy</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateEnergyTimeSetup</code>, <code>calculateEnergyTime</code>, <code>deriveEnergyTime</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>energyTimeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="selectedGaussian">
+        <h3 data-route-field="identifier"><code>selectedGaussian</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>selectedPacketTransformation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateGaussianSetup</code>, <code>supplyGaussianCalculation</code>, <code>deriveGaussianRelation</code>, <code>retainGaussianFormula</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>gaussianFormula</code>, <code>gaussianResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="experimentalValueContext">
+        <h3 data-route-field="identifier"><code>experimentalValueContext</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>experimentRelativeValueAssignment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateExperimentalValueContextSetup</code>, <code>calculateExperimentalValueContext</code>, <code>deriveExperimentalValueContext</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>experimentalValueContextResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="sequentialTransition">
+        <h3 data-route-field="identifier"><code>sequentialTransition</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>coherentVersusMeasuredTransition</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>experimentalValueContext</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSequentialTransitionSetup</code>, <code>calculateSequentialTransition</code>, <code>deriveSequentialTransition</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>sequentialTransitionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="operationalGaussianDistinction">
+        <h3 data-route-field="identifier"><code>operationalGaussianDistinction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>operationalVersusPreparedStateInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>operationalMicroscope</code>, <code>selectedGaussian</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyRoleAssessment</code>, <code>deriveRoleDistinction</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>roleDistinction</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="highExcitationClassicalLimit">
+        <h3 data-route-field="identifier"><code>highExcitationClassicalLimit</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>highExcitationClassicalLimitObstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateHighExcitationSetup</code>, <code>assessHighExcitation</code>, <code>deriveHighExcitationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>highExcitationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="repeatedObservationTrajectory">
+        <h3 data-route-field="identifier"><code>repeatedObservationTrajectory</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>observationDefinedTrajectory</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>operationalMicroscope</code>, <code>highExcitationClassicalLimit</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRepeatedObservationSetup</code>, <code>supplyRepeatedObservationCalculation</code>, <code>deriveTrajectoryLimit</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>trajectoryResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="freePacketSpreading">
+        <h3 data-route-field="identifier"><code>freePacketSpreading</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>freePacketEvolution</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>selectedGaussian</code>, <code>repeatedObservationTrajectory</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFreePacketSetup</code>, <code>calculateFreePacket</code>, <code>deriveFreePacketResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>freePacketResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="gratingClassicality">
+        <h3 data-route-field="identifier"><code>gratingClassicality</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>gratingLocalizationClassicality</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>operationalMicroscope</code>, <code>repeatedObservationTrajectory</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateGratingSetup</code>, <code>calculateGratingClassicality</code>, <code>deriveGratingResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>gratingResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="jumpTimeResolution">
+        <h3 data-route-field="identifier"><code>jumpTimeResolution</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>transitionTimeDetermination</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>energyTimeMeasurement</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateJumpTimeSetup</code>, <code>calculateJumpTimeResolution</code>, <code>deriveJumpTimeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>jumpTimeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="causalityAndDescription">
+        <h3 data-route-field="identifier"><code>causalityAndDescription</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>causalAndObservationalInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>operationalMicroscope</code>, <code>sequentialTransition</code>, <code>repeatedObservationTrajectory</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCausalSetup</code>, <code>supplyCausalAssessment</code>, <code>deriveCausalInterpretation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>causalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="addendumAndScope">
+        <h3 data-route-field="identifier"><code>addendumAndScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>proofStageCorrectionAndScope</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>operationalMicroscope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScopeSetup</code>, <code>supplyScopeAssessment</code>, <code>deriveQualifiedScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="qualifiedResonanceFluorescence">
+        <h3 data-route-field="identifier"><code>qualifiedResonanceFluorescence</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedResonancePhaseEnergy</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>addendumAndScope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateResonanceSetup</code>, <code>calculateResonanceFluorescence</code>, <code>deriveQualifiedResonance</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>qualifiedResonanceResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="weakQuantization">
+        <h3 data-route-field="identifier"><code>weakQuantization</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>finiteIntervalWeakQuantization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>energyTimeMeasurement</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateWeakQuantizationSetup</code>, <code>calculateWeakQuantization</code>, <code>deriveWeakQuantizationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>weakQuantizationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="coupledRotorDistinction">
+        <h3 data-route-field="identifier"><code>coupledRotorDistinction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>coupledSubsystemEnergyDistinction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>weakQuantization</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCoupledRotorSetup</code>, <code>calculateCoupledRotor</code>, <code>deriveCoupledRotorResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>coupledRotorResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completePaper">
+        <h3 data-route-field="identifier"><code>completePaper</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completeAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>operationalMicroscope</code>, <code>operationalKinematics</code>, <code>energyTimeMeasurement</code>, <code>selectedGaussian</code>, <code>experimentalValueContext</code>, <code>sequentialTransition</code>, <code>operationalGaussianDistinction</code>, <code>highExcitationClassicalLimit</code>, <code>repeatedObservationTrajectory</code>, <code>freePacketSpreading</code>, <code>gratingClassicality</code>, <code>jumpTimeResolution</code>, <code>causalityAndDescription</code>, <code>addendumAndScope</code>, <code>qualifiedResonanceFluorescence</code>, <code>weakQuantization</code>, <code>coupledRotorDistinction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompletePaper</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completePaperResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong> This edition is generated conceptually from the proposition-valued Lean formalization and preserves 54 claims, 54 steps, 18 routes, all source qualifications, and 20 formal non-implications.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/Heisenberg1927.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/Heisenberg1927/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/Heisenberg1927/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+</body>
+</html>

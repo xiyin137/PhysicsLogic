@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Choptuik's 1993 numerical study of critical scalar collapse.">
+  <title>Universality and Scaling in Gravitational Collapse — The Logical Anatomy of Choptuik 1993</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 033</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Numerical relativity</p>
+      <h1>Universality and Scaling in Gravitational Collapse of a Massless Scalar Field</h1>
+      <p class="subtitle">
+        The logical anatomy of the collapse threshold, fitted black-hole mass
+        scaling, discrete-echo evidence, cross-family agreement, and infinitesimal onset
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> M. W. Choptuik</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.Choptuik1993</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">Adaptive numerical evolution locates a threshold between dispersal and black-hole formation. The selected readout retains the physical horizon mass, the classified printed discrepancy, the tolerance-bounded equation-(12) fit, and the Table II exponent interval. A positive numerical exponent and separate common continuum error control derive the actual mass limit; physical-family continuation then gives arbitrarily small positive black holes in that selected family. Finite fits alone do not certify these inputs. Echoing and universality remain separately supported conjectures, and the onset interpretation requires both mass scaling and echoing without proving genericity or a naked singularity.</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">5 routes · 17 semantic claims · 3 independent numerical-evidence routes · 13 formal countermodels · 1 shared critical-collapse realization</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization separates five routes in Choptuik’s analysis of
+          spherical gravitational collapse of a massless scalar field. The first
+          route selects a valid scale-free Einstein–scalar model, adaptive mesh
+          refinement, numerical evidence against an artifact, and a validated
+          one-parameter threshold search. A supplied numerical calculation gives
+          dispersal below the threshold and black-hole formation above it. A
+          second supplied calculation fits the supercritical black-hole mass to a
+          positive power law with exponent near 0.37 while explicitly denying that
+          an exact exponent value has been established. Its typed scalar readout
+          also retains the physical apparent-horizon relation
+          M<sub>BH</sub> = r<sub>BH</sub>/2, records the incompatible printed
+          value 2r<sub>BH</sub> as a separate source discrepancy, represents
+          equation (12) as a nonnegative-tolerance residual around
+          c<sub>f</sub>|p − p<sub>*</sub>|<sup>γ</sup>, and the Table II fitted
+          interval 0.366 ≤ γ ≤ 0.380. A separate assessment
+          converts that fit into the paper's proposition that mass scaling is
+          conjecturally supported but not mathematically established. A positive
+          exponent and separately assumed common relative-error control derive
+          the actual threshold limit. Physical-family continuation then supplies
+          arbitrarily small positive black holes in the selected family. The source
+          map makes the qualified critical-scaling result consume both the
+          controlled numerical fit and that explicit conjectural-status result.
+          Two independent routes compare near-critical profiles.
+          Rescaled profiles at separated scales agree, supporting discrete echoing
+          without proving it; profiles and fitted exponents also agree across two
+          distinct initial-data families, supporting universality without proving
+          a universal law. The code further shows that this cross-family agreement
+          gives multiple realization but not autonomous emergence, because the
+          macro-level universality claim is not mathematically established. A
+          dependent interpretation route combines the mass result with separately
+          supported echoing to suggest infinitesimal black-hole onset. A countermodel blocks any
+          inference from that limit to a naked singularity. The final theorem
+          assembles all four substantive routes while preserving the negative
+          claims: exact exponent not established, mass scaling supported but not
+          proved, echoing not proved, and universality not proved.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement, dependency,
+        equation-level paraphrase, and epistemic qualifier in this edition is taken
+        only from <code>Choptuik1993.lean</code>, <code>SourceMap.lean</code>, and
+        <code>Coverage.lean</code>. The mass formula below renders the
+        physically normalized horizon mass, the separately classified printed
+        discrepancy, equation-(12) residual tolerance, Table II interval, and
+        supported-but-not-proved status. A result-premised
+        retention step exposes the selected formula package as its own route
+        output; no exact exponent
+        or echoing period absent from the Lean files is supplied.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#threshold">2 · Threshold and scaling</a>
+      <a href="#echoing">3 · Echoing evidence</a>
+      <a href="#universality">4 · Universality evidence</a>
+      <a href="#onset">5 · Infinitesimal onset</a>
+      <a href="#complete-result">6 · Complete result</a>
+      <a href="#shared-semantics">7 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>Numerical support, conjecture, and interpretation remain three different things</h2>
+        </div>
+
+        <p class="lead dropcap">
+          The central threshold route is conditional on a scale-free physical
+          setup, numerical reliability scope, threshold search, outcome evolution,
+          mass fit, common continuum error control, and physical-family realization. Echoing and universality are separate
+          evidential routes, not consequences of the power law. The onset route
+          consumes both the threshold and echoing results and adds an interpretive bridge of its own.
+          Lean checks the dependencies; it does not turn the numerical premises
+          into an analytic proof.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary">
+            <strong>Threshold and mass-scaling route</strong>
+            <span>scale-free Einstein–scalar model · adaptive mesh · sub/supercritical outcomes · horizon mass + tolerance-bounded equation-(12) fit · supported conjecture · vanishing mass</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node extension">
+            <strong>Infinitesimal-onset interpretation</strong>
+            <span>derived threshold limit · separately supported echoing · interpretation bridge · no genericity or naked-singularity proof</span>
+          </div>
+          <div class="route-independent">
+            <div class="route-columns">
+              <div class="route-node mode"><strong>Independent echoing route</strong><span>profiles at separated scales · rescaled agreement · conjectural discrete self-similarity</span></div>
+              <div class="route-node mode"><strong>Independent universality route</strong><span>distinct data families · profile agreement · exponent agreement · conjectural universality</span></div>
+            </div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary">
+            <strong>Complete qualified assessment</strong>
+            <span>shared scaling + mass law supported but unproved + exact exponent unestablished + echoing unproved + universality unproved + onset interpretation</span>
+          </div>
+          <figcaption id="route-caption">
+            Figure 1. The five source-mapped routes. Threshold scaling, echoing,
+            and universality are independent. Infinitesimal onset depends on
+            threshold scaling and echoing; the complete route consumes all four results.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>Retained qualification</th></tr></thead>
+          <tbody>
+            <tr><td>Scale-free scalar-collapse and threshold setup</td><td><span class="status principle">physical principle</span></td><td>Spherical symmetry, validity, adaptive mesh, and numerical reliability remain explicit.</td></tr>
+            <tr><td>Dispersal and black-hole outcomes</td><td><span class="status approximation">controlled numerical calculation</span></td><td>The result is conditional on the validated threshold setup.</td></tr>
+            <tr><td>Black-hole mass power-law fit</td><td><span class="status approximation">controlled numerical fit</span></td><td>M<sub>BH</sub> = r<sub>BH</sub>/2, the incompatible separately recorded printed value 2r<sub>BH</sub>, the equation-(12) residual tolerance, and 0.366 ≤ γ ≤ 0.380 are retained; an exact exponent is not established.</td></tr>
+            <tr><td>Mass-scaling law status</td><td><span class="status conjecture">numerically supported conjecture</span></td><td>The fit supports the law; mathematical establishment remains explicitly false.</td></tr>
+            <tr><td>Continuum extrapolation</td><td><span class="status conjecture">explicit conjectural input</span></td><td>A common relative-error bound and physical-family continuation are not certified by finite numerical fits.</td></tr>
+            <tr><td>Qualified critical scaling</td><td><span class="status conjecture">conditional deduction</span></td><td>The actual limit and arbitrarily small positive masses follow from explicit continuum inputs; the physics premises remain unproved.</td></tr>
+            <tr><td>Discrete echoing</td><td><span class="status conjecture">profile evidence + conjecture</span></td><td>Rescaled profiles agree; discrete echoing is supported and explicitly unproved.</td></tr>
+            <tr><td>Cross-family universality</td><td><span class="status conjecture">comparison evidence + conjecture</span></td><td>Two families agree on profiles and exponent; universality remains unproved.</td></tr>
+            <tr><td>Infinitesimal onset</td><td><span class="status interpretation">interpretive inference</span></td><td>Mass scaling and separately supported echoing jointly support the author's interpretation, not a genericity or naked-singularity theorem.</td></tr>
+            <tr><td>Complete paper result</td><td><span class="status deduction">checked synthesis</span></td><td>All positive evidence and all negative proof-status claims remain present.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="threshold">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>Adaptive evolution finds a threshold between dispersal and black-hole formation</h2>
+        </div>
+
+        <p class="lead">
+          The field-equation setup selects a spherically symmetric massless
+          scalar–Einstein system, asserts that it is a valid model in the
+          near-critical regime, and records scale invariance. Numerical reliability
+          is separate: an adaptive-mesh run is selected and evidence excludes a
+          numerical artifact. The threshold setup then supplies subcritical and
+          supercritical members of one initial-data family and validates the
+          critical parameter found by the search.
+        </p>
+
+        <div class="equation" id="eq-threshold-outcomes">
+          p<sub>−</sub> &lt; p<sub>*</sub> &lt; p<sub>+</sub>,
+          <br>
+          evolution at p<sub>−</sub> → dispersal,
+          &nbsp;&nbsp; evolution at p<sub>+</sub> → black hole.
+          <span class="condition">controlled numerical outcome calculation on opposite sides of the threshold</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>
+          The mass calculation assigns a black-hole mass to the supercritical
+          evolution, derives its physical normalization from the apparent-horizon
+          threshold, separately retains the incompatible printed expression, and
+          represents the source's approximate equality by an explicit residual
+          tolerance:
+        </p>
+
+        <div class="equation" id="eq-mass-scaling">
+          2M<sub>BH</sub>/r<sub>BH</sub> = 1,
+          &nbsp; M<sub>BH</sub> = r<sub>BH</sub>/2,
+          &nbsp; M<sub>printed</sub> = 2r<sub>BH</sub> ≠ M<sub>BH</sub>,
+          <br>
+          |M<sub>BH</sub> − c<sub>f</sub>|p − p<sub>*</sub>|<sup>γ</sup>| ≤ ε<sub>fit</sub>,
+          <br>
+          p &gt; p<sub>*</sub>, &nbsp; c<sub>f</sub> &gt; 0, &nbsp; γ &gt; 0,
+          &nbsp; ε<sub>fit</sub> ≥ 0,
+          <br>
+          0.366 ≤ γ ≤ 0.380, &nbsp; exact γ not established.
+          <span class="condition">p. 10 apparent-horizon condition with separately classified printed mass discrepancy; p. 11 equation (12) and Table II; a separate assessment retains supported-but-not-proved status</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>
+          The numerical exponent is positive. A separate common continuum error
+          bound, not the finite fit alone, permits the threshold-limit deduction:
+        </p>
+
+        <div class="equation" id="eq-vanishing-mass">
+          For g=p-p*&gt;0, m(g) is the mass readout of the selected family.<br>
+          gamma&gt;0; choose r&gt;0 and K&gt;=0 before varying 0&lt;g&lt;r.<br>
+          |m(g)-C |g|^gamma| &lt;= K |C |g|^gamma|.<br>
+          Then m(g)-&gt;0 as g-&gt;0+ and no positive eventual mass floor exists.
+          <span class="condition">This sufficient continuum-control premise is not certified by the finite numerical fit.</span>
+        </div>
+
+        <div class="equation" id="eq-choptuik-physical-family">
+          For every sufficiently small g&gt;0, there are p,e,M with p=p*+g.<br>
+          evolution(f,p)=e; e forms a black hole; M=m(g)&gt;0; r_H(e)=2M.<br>
+          With the derived limit, every epsilon&gt;0 admits such an evolution with 0&lt;M&lt;epsilon.
+          <span class="condition">Curve calibration and physical-family continuation are explicit hypotheses, not consequences of an interpolation.</span>
+        </div>
+
+        <div class="equation" id="eq-choptuik-finite-fit">
+          For a finite set S of positive gaps, m_S(g)=|g|^(37/100)+product_{s in S}((g-s)/s)^2.<br>
+          At every sampled s, m_S(s)=s^(37/100), with zero residual.<br>
+          The curve is continuous and positive for g&gt;0, but m_S(g)-&gt;1 as g-&gt;0+.<br>
+          S={1/100,1/50} supplies an inhabited two-point witness.
+          <span class="condition">This is a mass-readout diagnostic, not an Einstein-scalar solution.</span>
+        </div>
+
+        <div class="equation" id="eq-choptuik-boundary-controls">
+          m(g)=|g|^(37/100)+epsilon fits every positive gap with fixed absolute error epsilon&gt;0, yet has a positive mass floor.<br>
+          A gap-dependent C(g)=1/|g|^(37/100) fits m=1 without a common relative bound.<br>
+          At gamma=0, an exact m=1 fit does not vanish; a zero curve vanishes without positive-mass objects.<br>
+          For the same curve M(p)=|p|^(37/100), shifting the threshold by any fixed d&gt;0 gives limit d^(37/100), even when d is arbitrarily small.
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Qualified critical-scaling theorem</span><span class="status conjecture">conditional on numerical inputs</span></div>
+          <p>The threshold setup, outcome calculation, mass fit, explicit conjectural-status assessment, common continuum control, and physical-family realization establish the qualified result. It retains the actual derived mass limit, arbitrarily small positive black holes in the selected family, and the finite horizon/equation-(12)/Table-II formula package.</p>
+          <span class="source-anchor"><code>threshold_fit_and_status_establish_qualified_critical_scaling</code> · Physical Review Letters pp. 9–11, Table II and Fig. 4</span>
+        </div>
+
+        <p>
+          <code>mass_scaling_calculation_retains_equation_twelve_formula_package</code>
+          and <code>qualified_scaling_retains_equation_twelve_formula_package</code>
+          make that retention explicit. The finite witness
+          <code>named_power_law_fit_does_not_supply_equation_twelve_formula</code>
+          blocks a name-only fit predicate from standing in for the actual
+          scalar relations. The theorem
+          <code>positive_radius_horizon_threshold_excludes_printed_mass_formula</code>
+          independently rules out identifying the positive-radius physical mass
+          with the incompatible printed value.
+        </p>
+
+        <p>The finite formula package is derived directly from the threshold setup and numerical mass calculation. It does not require the continuum extrapolation, echoing, or the onset interpretation. The six limit controls are included in the thirteen-boundary fidelity matrix. Choptuik and Evans-Coleman now both derive and consume the shared nonvacuous mass-family result. Choptuik's adapter is <code>scalar_source_inputs_exhibit_nonvacuous_threshold_mass_scaling</code>; the two papers' self-similarity arguments remain distinct.</p>
+
+        <div class="equation" id="eq-choptuik-independent-client">
+          Own-data client: m(g)=3 |g|^(2/5) (1+g/(2+|g|)), C=3, gamma=2/5.<br>
+          One common relative factor K=1 and radius r=2 suffice; m(g)&gt;0 for g&gt;0.<br>
+          Four public-API calls derive the zero limit, exclude a positive mass floor, produce small positive masses, and normalize the horizon.<br>
+          At p*=7 and p=8, M=4, r_H=8, fitted mass=3 and residual=1.
+          <span class="condition">This is independent paper-local API reuse, not a new collapse simulation or a validation of Choptuik's fitted exponent.</span>
+        </div>
+
+        <div class="equation" id="eq-collapse-framework-client">
+          Framework-only consumer: m(g)=2 |g|^(1/2) (1+g/(1+|g|)), C=2, beta=1/2, threshold=5.<br>
+          Its relative factor B=1 and radius r=2 suffice without exact power-law equality.<br>
+          Independent exterior readouts satisfy r_H=2M and 1-2M/r_H=0.<br>
+          Five audited public API uses test actual limits, positive masses, and a fixed-tolerance counterexample.
+          <span class="condition">No paper modules or production diagnostics are imported; these are algebraic exterior data, not Einstein-matter Cauchy evolutions or held-out-paper validation.</span>
+        </div>
+
+        <p>
+          The name “established” in the shared proposition means that Lean has
+          checked the implication from the named selected-fit premises.
+          <code>mass_scaling_fit_retains_conjectural_status</code> separately
+          derives support and non-establishment from the explicit
+          <code>MassScalingConjectureAssessment</code>. The source audit
+          <code>scaling_result_retains_numerical_and_conjectural_status</code>
+          ensures that the paper-level result still depends on controlled numerical
+          approximation and conjectural evidential support.
+        </p>
+      </section>
+
+      <section id="echoing">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>Rescaled profile agreement supports discrete echoing but does not prove it</h2>
+        </div>
+
+        <p class="lead">
+          The echoing route selects two profiles of the subcritical evolution at
+          two separated near-critical scales. Its controlled numerical comparison
+          says that the profiles agree after rescaling and uses that agreement to
+          support discrete echoing. The same calculation explicitly negates
+          mathematical establishment of the echoing claim.
+        </p>
+
+        <div class="equation" id="eq-echoing">
+          profile 1 at scale s<sub>1</sub>
+          ≈ rescaled profile 2 at scale s<sub>2</sub>
+          <br>
+          ⇒ numerical support for discrete echoing,
+          &nbsp; not a mathematical proof.
+          <span class="condition">the logarithmic echo period is estimated, not encoded as an exact value</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Qualified echoing-evidence theorem</span><span class="status conjecture">supported, not proved</span></div>
+          <p>The selected profiles and numerical comparison establish rescaled agreement, support for discrete echoing, and non-establishment as a mathematical result.</p>
+          <span class="source-anchor"><code>echoing_evidence_retains_conjectural_status</code> · Physical Review Letters pp. 10–11, Figs. 1 and 3</span>
+        </div>
+
+        <p>
+          <code>numerical_echoing_evidence_does_not_become_mathematical_proof</code>
+          supplies a direct formal countermodel to the forbidden upgrade from
+          evidence to proof.
+        </p>
+      </section>
+
+      <section id="universality">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>Agreement across distinct initial-data families supports universality without establishing a universal law</h2>
+        </div>
+
+        <p class="lead">
+          The universality setup requires that the selected and comparison families
+          are distinct. It supplies cross-family critical-profile agreement and
+          agreement of the fitted scaling exponent. The numerical comparison then
+          supports the universality conjecture and, in the same result, denies that
+          universality has been mathematically established.
+        </p>
+
+        <div class="equation" id="eq-universality">
+          family A ≠ family B
+          + critical-profile agreement
+          + fitted-exponent agreement
+          <br>
+          ⇒ universality supported,
+          &nbsp; universality not mathematically established.
+          <span class="condition">cross-family numerical evidence</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Qualified universality-evidence theorem</span><span class="status conjecture">supported, not proved</span></div>
+          <p>The distinct-family setup and comparison establish conjectural support together with the explicit failure of mathematical establishment.</p>
+          <span class="source-anchor"><code>selected_cross_family_agreement_retains_conjectural_status</code> · Physical Review Letters pp. 11–12</span>
+        </div>
+
+        <h3>Multiple realization is present; autonomous emergence is not established</h3>
+        <p>
+          The paper-local reduction-and-emergence mapping treats the fitted exponent
+          as realized by the selected family through its power-law fit and by the
+          comparison family through cross-family exponent agreement. This proves a
+          selected case of multiple realization. But the macro-level universality
+          predicate is exactly the mathematically established claim that the
+          evidence route denies. Consequently the stronger autonomous-emergence
+          conjunction does not follow.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Emergence-status theorem</span><span class="status interpretation">non-implication</span></div>
+          <p>Cross-family evidence establishes multiple realization and conjectural support, but not autonomous emergence.</p>
+          <span class="source-anchor"><code>cross_family_evidence_does_not_establish_autonomous_emergence</code></span>
+        </div>
+
+        <p>
+          The weaker countermodel
+          <code>one_family_power_law_does_not_establish_universality</code>
+          also records that one family’s scaling law supplies neither cross-family
+          agreement nor a universal law.
+        </p>
+      </section>
+
+      <section id="onset">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>Vanishing threshold mass supports an interpretation of infinitesimal onset</h2>
+        </div>
+
+        <p class="lead">
+          The onset route depends on both the threshold-scaling and echoing
+          certificates. Its interpretation bridge combines the derived conditional
+          mass limit with separately supported echoing, preserving the author's
+          qualified suggestion of generic infinitesimal onset.
+        </p>
+
+        <div class="equation" id="eq-onset">
+          Derived conditional mass limit + separately supported echoing + interpretation bridge<br>
+          =&gt; the author's qualified infinitesimal-onset interpretation.<br>
+          Both equation (12) and equation (11) are predecessors.
+          <span class="condition">The selected-family deduction is not a proof of genericity or naked-singularity visibility.</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Infinitesimal-onset theorem</span><span class="status interpretation">interpretive bridge</span></div>
+          <p>The shared vanishing-mass prediction, separately supported echoing, and the explicit interpretation bridge establish the qualified onset reading. This restores the original p. 11 joint use of equations (12) and (11).</p>
+          <span class="source-anchor"><code>shared_vanishing_mass_supports_infinitesimal_onset_interpretation</code> · Physical Review Letters pp. 11–12</span>
+        </div>
+
+        <p>
+          This conclusion is deliberately narrow.
+          <code>vanishing_black_hole_mass_does_not_prove_a_naked_singularity</code>
+          constructs a case with the vanishing-mass prediction but without the
+          naked-singularity conclusion.
+        </p>
+      </section>
+
+      <section id="complete-result">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>The complete result carries its negative claims alongside the positive evidence</h2>
+        </div>
+
+        <p class="lead">
+          The final structure does not summarize the article with a single bare
+          claim. It records fourteen conclusions, including the statements that several
+          stronger results have not been established.
+        </p>
+
+        <table>
+          <caption class="table-caption">Contents of <code>PaperConclusions</code></caption>
+          <thead><tr><th>Route</th><th>Positive content</th><th>Retained limit</th></tr></thead>
+          <tbody>
+            <tr><td>Threshold scaling</td><td>Shared scaling package, finite formula readout, supported mass-scaling conjecture, derived limit, and arbitrarily small positive black holes in the selected family</td><td>Continuum control and physical realization are inputs; mass law and exact exponent value are not established from the field equations</td></tr>
+            <tr><td>Echoing</td><td>Rescaled profiles agree; discrete echoing supported</td><td>Discrete echoing not mathematically proved</td></tr>
+            <tr><td>Universality</td><td>Cross-family profiles and exponents agree; universality supported</td><td>Universality not mathematically proved</td></tr>
+            <tr><td>Onset</td><td>Infinitesimal-mass onset interpretation</td><td>No stronger singularity conclusion included</td></tr>
+          </tbody>
+        </table>
+
+        <div class="equation" id="eq-complete">
+          qualified scaling
+          + qualified echoing evidence
+          + qualified universality evidence
+          + onset interpretation
+          <br>
+          ⇒ complete paper conclusions with all proof-status limits retained.
+          <span class="condition">logical assembly, not an epistemic upgrade</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Complete-paper theorem</span><span class="status deduction">Lean checked assembly</span></div>
+          <p>The threshold, continuum, physical-realization, mass-status, echoing, universality, and onset inputs establish all fourteen fields of the qualified paper conclusion.</p>
+          <span class="source-anchor"><code>paper_conclusions_from_independent_routes</code></span>
+        </div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>The threshold route realizes a shared critical-collapse scaling framework</h2>
+        </div>
+
+        <p class="lead">
+          Only the repeated threshold/outcome/mass-scaling inference is transported
+          into shared infrastructure. The paper-local family, parameter, two
+          evolutions, black-hole mass, fitted exponent, and near-critical regime
+          form the selected shared model.
+        </p>
+
+        <table>
+          <caption class="table-caption">Paper-local realization of the shared route</caption>
+          <thead><tr><th>Shared component</th><th>Choptuik realization</th></tr></thead>
+          <tbody>
+            <tr><td>Threshold setup</td><td>Valid scale-free family, subcritical and supercritical members, validated threshold search</td></tr>
+            <tr><td>Outcome calculation</td><td>Dispersal below and black-hole formation above threshold</td></tr>
+            <tr><td>Mass-scaling calculation</td><td>Supercritical black-hole mass, power-law fit, positive exponent</td></tr>
+            <tr><td>Limit bridge</td><td>The actual positive exponent and common relative-error control derive the mass limit; physical-family realization separately supplies positive black-hole objects</td></tr>
+          </tbody>
+        </table>
+
+        <p>
+          The module proves that these inputs make the shared route applicable,
+          establish its scaling result, realize every shared claim, and project to
+          the direct <code>NonvacuousCriticalCollapseScalingAt</code> proposition.
+          The direct proposition retains the actual threshold setup and all
+          completed outcomes at one selected model without storing the
+          implication-valued calculations or limit bridge. Those contracts are
+          reconstructed only for route-valued claims. A separate grounding
+          theorem requires the paper's threshold setup and that the selected theory uses the model,
+          the model represents the selected world, and every shared claim transfers
+          to both theory and world; it assumes no outcome calculation, mass fit,
+          limit bridge, route, or established result. Once those premises are given, the grounded
+          route transfers all claims to theory entailment and world truth.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Direct nonvacuous shared-scaling theorem</span><span class="status deduction">completed physical route</span></div>
+          <p>The paper-local threshold inputs derive the output-led shared proposition with exact selected semantics, the inhabited setup, and all completed scaling outputs retained together.</p>
+          <span class="source-anchor"><code>scalar_threshold_and_mass_fit_exhibit_nonvacuous_shared_critical_collapse_scaling</code></span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Source-sensitive structural explanation</span><span class="status deduction">typed numerical provenance</span></div>
+          <p>The raw adaptive Einstein-scalar threshold search, outcome calculation, mass fit, and limit bridge realize the distinct <code>adaptiveScalarThresholdSearchAndMassFit</code> token and the shared scaling phenomenon without consuming a terminal result. Completed outputs alone cannot reconstruct this source token.</p>
+          <span class="source-anchor"><code>choptuik_source_inputs_realize_structural_critical_collapse_scaling_explanation</code> · <code>choptuik_source_inputs_realize_source_structural_critical_collapse_scaling_explanation</code></span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Grounded shared-scaling theorem</span><span class="status deduction">semantic transport</span></div>
+          <p>The threshold setup and explicit theory–model inputs ground the selected model independently of the scaling calculations; combining that grounding with the completed paper route transfers every shared claim.</p>
+          <span class="source-anchor"><code>scalar_threshold_and_mass_fit_establish_grounded_shared_scaling</code> · <code>grounded_scalar_scaling_transfers_every_shared_claim</code></span>
+        </div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Concept guide</h2>
+        </div>
+
+        <p>
+          Terms linked throughout the article resolve to these paper-local
+          definitions, evidential claims, and interpretations.
+        </p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-field-setup" data-concept-definition>
+            <h3>Scale-free Einstein–scalar setup</h3>
+            <p>The spherically symmetric massless-scalar system asserted valid and scale invariant in the near-critical regime.</p>
+            <span class="source-anchor"><code>FieldEquationSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-numerical" data-concept-definition>
+            <h3>Numerical reliability scope</h3>
+            <p>The adaptive-mesh run together with evidence excluding a numerical artifact.</p>
+            <span class="source-anchor"><code>NumericalReliabilityScope</code></span>
+          </article>
+          <article class="concept-entry" id="concept-threshold" data-concept-definition>
+            <h3>Critical threshold</h3>
+            <p>The validated parameter separating subcritical dispersal from supercritical black-hole formation.</p>
+            <span class="source-anchor"><code>ThresholdSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-scaling" data-concept-definition>
+            <h3>Black-hole mass scaling</h3>
+            <p>The fitted positive-power dependence of supercritical black-hole mass on distance from threshold, with the broader law retained as supported conjecture rather than proof.</p>
+            <span class="source-anchor"><code>MassScalingCalculation</code> · <code>MassScalingConjectureAssessment</code></span>
+          </article>
+          <article class="concept-entry" id="concept-exponent" data-concept-definition>
+            <h3>Scaling exponent</h3>
+            <p>The positive fitted exponent near 0.37 whose exact value the formal result explicitly leaves unestablished.</p>
+            <span class="source-anchor"><code>scalingExponent</code></span>
+          </article>
+          <article class="concept-entry" id="concept-vanishing" data-concept-definition>
+            <h3>Vanishing threshold mass</h3>
+            <p>The actual one-sided limit of the selected mass curve, derived from a positive numerical exponent and one common near-threshold relative-error bound. Finite fits alone do not establish that bound.</p>
+            <span class="source-anchor"><code>VanishingMassBridge</code></span>
+          </article>
+          <article class="concept-entry" id="concept-echoing" data-concept-definition>
+            <h3>Discrete echoing</h3>
+            <p>The conjectural discrete self-similarity supported by agreement of profiles after rescaling.</p>
+            <span class="source-anchor"><code>EchoingEvidenceCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-universality" data-concept-definition>
+            <h3>Universality conjecture</h3>
+            <p>The unproved claim supported by profile and exponent agreement across distinct initial-data families.</p>
+            <span class="source-anchor"><code>UniversalityEvidenceCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-cross-family" data-concept-definition>
+            <h3>Cross-family agreement</h3>
+            <p>The selected comparison of critical profiles and fitted exponents for two distinct one-parameter families.</p>
+            <span class="source-anchor"><code>UniversalityEvidenceSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-multiple" data-concept-definition>
+            <h3>Multiple realization</h3>
+            <p>The realization of the selected fitted exponent by two distinct initial-data families.</p>
+            <span class="source-anchor"><code>cross_family_evidence_does_not_establish_autonomous_emergence</code></span>
+          </article>
+          <article class="concept-entry" id="concept-emergence" data-concept-definition>
+            <h3>Autonomous emergence</h3>
+            <p>A stronger macro-level status not established because mathematical universality is absent.</p>
+            <span class="source-anchor"><code>AutonomousEmergenceAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-onset" data-concept-definition>
+            <h3>Infinitesimal onset</h3>
+            <p>The qualified interpretation supported jointly by mass scaling and echoing, distinct from the conditional selected-family deduction of arbitrarily small positive masses.</p>
+            <span class="source-anchor"><code>InfinitesimalOnsetInterpretationBridge</code></span>
+          </article>
+          <article class="concept-entry" id="concept-complete" data-concept-definition>
+            <h3>Complete qualified assessment</h3>
+            <p>The fourteen-field conclusion retaining the finite formula package, derived mass limit, arbitrarily small positive black holes, mass-law status, profile evidence, interpretations, and unproved-status statements.</p>
+            <span class="source-anchor"><code>PaperConclusions</code></span>
+          </article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition>
+            <h3>Shared critical-collapse route</h3>
+            <p>The reusable threshold/outcome/mass-fit/vanishing-limit inference, with Choptuik's adaptive scalar-field derivation retained by a distinct typed token.</p>
+            <span class="source-anchor"><code>toSharedCriticalCollapseContext</code></span>
+          </article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition>
+            <h3>Theory–model grounding</h3>
+            <p>The threshold setup plus use, representation, and claim-transfer premises connecting the selected model to theory and world, independently of scaling outputs.</p>
+            <span class="source-anchor"><code>choptuik_model_inputs_establish_theory_model_grounding</code></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares five routes and fifteen semantic claims.
+          Coverage interprets every atom through the paper-local scalar-collapse
+          semantics and certifies every numerical, conjectural, and interpretive route.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Direct dependencies</th><th>Output</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Threshold scaling</td><td>—</td><td>Outcomes, horizon/equation-(12)/Table-II formula package, fitted mass law, supported-but-unproved status, vanishing threshold mass, shared scaling</td><td><span class="status conjecture">controlled numerics + conjecture</span></td></tr>
+            <tr><td>Echoing evidence</td><td>—</td><td>Rescaled agreement and qualified echoing support</td><td><span class="status conjecture">controlled comparison + conjecture</span></td></tr>
+            <tr><td>Universality evidence</td><td>—</td><td>Cross-family agreement and qualified universality support</td><td><span class="status conjecture">controlled comparison + conjecture</span></td></tr>
+            <tr><td>Infinitesimal onset</td><td>Threshold scaling and echoing</td><td>Qualified infinitesimal-mass onset interpretation</td><td><span class="status interpretation">interpretive inference</span></td></tr>
+            <tr><td>Complete assessment</td><td>All four routes</td><td>Fourteen-field qualified paper conclusion</td><td><span class="status deduction">logical composition</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Threshold route · <code>threshold_scaling_route_is_semantically_realized</code></summary><div>Independently certifies the physical and numerical setup, outcome calculation, retained horizon/equation-(12)/Table-II package, mass fit, supported-but-unproved mass-law status, vanishing-mass bridge, and qualified shared scaling result.</div></details>
+        <details><summary>Echoing route · <code>echoing_evidence_route_is_semantically_realized</code></summary><div>Independently certifies profile selection, rescaled comparison, numerical support, and non-proof status.</div></details>
+        <details><summary>Universality route · <code>universality_evidence_route_is_semantically_realized</code></summary><div>Independently certifies distinct-family comparison, conjectural support, and non-proof status.</div></details>
+        <details><summary>Onset route · <code>infinitesimal_onset_route_is_semantically_realized</code></summary><div>Consumes both the threshold and echoing certificates and certifies the interpretation bridge and qualified infinitesimal-onset result.</div></details>
+        <details><summary>Complete route · <code>complete_assessment_route_is_semantically_realized</code></summary><div>Consumes all four route certificates and certifies the complete qualified conclusion.</div></details>
+
+        <h3>Formal non-implications</h3>
+        <table>
+          <thead><tr><th>Available evidence</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead>
+          <tbody>
+            <tr><td>Supercritical domain, physical apparent-horizon mass, classified printed discrepancy, and Table II exponent interval</td><td>The equation-(12) mass-fit relation</td><td><code>named_power_law_fit_does_not_supply_equation_twelve_formula</code></td></tr>
+            <tr><td>Numerical mass-scaling fit</td><td>Mathematical proof of the mass law</td><td><code>numerical_mass_scaling_evidence_does_not_become_mathematical_proof</code></td></tr>
+            <tr><td>Numerical rescaled-profile agreement</td><td>Mathematical proof of discrete echoing</td><td><code>numerical_echoing_evidence_does_not_become_mathematical_proof</code></td></tr>
+            <tr><td>One family’s power-law fit</td><td>Cross-family agreement or universal law</td><td><code>one_family_power_law_does_not_establish_universality</code></td></tr>
+            <tr><td>Cross-family agreement and conjectural support</td><td>Autonomous emergence</td><td><code>cross_family_evidence_does_not_establish_autonomous_emergence</code></td></tr>
+            <tr><td>Vanishing black-hole mass at threshold</td><td>Naked-singularity conclusion</td><td><code>vanishing_black_hole_mass_does_not_prove_a_naked_singularity</code></td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note"><h3>Value-level countermodel boundary</h3><p>The power-law witness retains a positive supercritical gap, horizon radius and family coefficient, zero residual tolerance, the physically normalized horizon mass, an independently recorded incompatible printed value, and an exponent within the reported Table II interval while the selected mass falsifies equation (12). The non-implication therefore does not rely on a truth-value label or mistake a source discrepancy for a physical result.</p></div>
+
+        <div class="logic-note">
+          <h3>Exhaustive coverage and inherited status</h3>
+          <p>
+            <code>route_semantic_realization_is_exhaustive</code> covers every
+            route identifier. Source-map audits prove that the scaling route
+            exposes the equation-(12) formula-bearing mass calculation, depends on
+            the explicit mass-law status step, and that scaling, echoing,
+            and universality retain both numerical-approximation and conjectural
+            status, while the onset result retains its interpretive status.
+          </p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>
+          M. W. Choptuik, <em>Universality and Scaling in Gravitational Collapse
+          of a Massless Scalar Field</em>, Physical Review Letters 70 (1993),
+          9–12. All page and figure locators above are stored in
+          <code>SourceMap.lean</code>.
+        </p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (64)</h3>
+            <p class="identifier-run"><code>apparent_horizon_threshold_gives_half_radius</code><span aria-hidden="true"> · </span><code>positive_radius_horizon_threshold_excludes_printed_mass_formula</code><span aria-hidden="true"> · </span><code>apparent_horizon_threshold_gives_positive_mass</code><span aria-hidden="true"> · </span><code>source_formula_retains_physical_mass_and_classified_print_discrepancy</code><span aria-hidden="true"> · </span><code>exact_equation_twelve_fit_gives_positive_mass</code><span aria-hidden="true"> · </span><code>table_two_range_keeps_positive_fitted_exponent</code><span aria-hidden="true"> · </span><code>physically_normalized_horizon_retains_scaling_but_refutes_printed_mass</code><span aria-hidden="true"> · </span><code>physically_normalized_horizon_realizes_source_formula_and_print_discrepancy</code><span aria-hidden="true"> · </span><code>named_power_law_fit_does_not_supply_equation_twelve_formula</code><span aria-hidden="true"> · </span><code>positive_gaps_eventually_lie_below_radius</code><span aria-hidden="true"> · </span><code>positive_power_profile_tends_to_zero</code><span aria-hidden="true"> · </span><code>controlled_relative_fit_forces_zero_threshold_mass</code><span aria-hidden="true"> · </span><code>vanishing_mass_excludes_a_positive_mass_floor</code><span aria-hidden="true"> · </span><code>vanishing_mass_supplies_small_positive_gaps</code><span aria-hidden="true"> · </span><code>finite_sample_curve_fits_every_selected_mass</code><span aria-hidden="true"> · </span><code>finite_sample_curve_has_positive_supercritical_mass</code><span aria-hidden="true"> · </span><code>finite_sample_curve_is_continuous</code><span aria-hidden="true"> · </span><code>finite_sample_curve_has_nonzero_threshold_value</code><span aria-hidden="true"> · </span><code>continuous_finite_sample_fit_does_not_force_zero_threshold_mass</code><span aria-hidden="true"> · </span><code>fixed_absolute_tolerance_fit_holds_on_the_entire_positive_domain</code><span aria-hidden="true"> · </span><code>fixed_absolute_tolerance_does_not_force_zero_threshold_mass</code><span aria-hidden="true"> · </span><code>zero_exponent_exact_fit_does_not_force_zero_threshold_mass</code><span aria-hidden="true"> · </span><code>gap_dependent_coefficient_does_not_supply_a_family_constant_fit</code><span aria-hidden="true"> · </span><code>an_exact_power_law_vanishes_at_its_own_threshold</code><span aria-hidden="true"> · </span><code>changing_the_threshold_changes_the_argument_of_the_same_mass_curve</code><span aria-hidden="true"> · </span><code>a_positive_threshold_offset_gives_a_positive_mass_limit</code><span aria-hidden="true"> · </span><code>arbitrarily_small_fixed_threshold_error_does_not_identify_the_zero_limit</code><span aria-hidden="true"> · </span><code>a_zero_mass_limit_does_not_supply_positive_mass_objects</code><span aria-hidden="true"> · </span><code>two_positive_sample_gaps_are_inhabited_and_distinct</code><span aria-hidden="true"> · </span><code>a_nonempty_exact_continuous_mass_fit_does_not_control_the_threshold</code><span aria-hidden="true"> · </span><code>a_controlled_threshold_offset_changes_the_limit_of_the_same_mass_curve</code><span aria-hidden="true"> · </span><code>mass_scaling_calculation_retains_equation_twelve_formula_package</code><span aria-hidden="true"> · </span><code>mass_scaling_calculation_retains_physical_horizon_mass_and_print_discrepancy</code><span aria-hidden="true"> · </span><code>mass_scaling_fit_retains_conjectural_status</code><span aria-hidden="true"> · </span><code>relative_extrapolation_derives_the_actual_threshold_mass_limit</code><span aria-hidden="true"> · </span><code>physical_family_and_mass_limit_give_arbitrarily_small_black_holes</code><span aria-hidden="true"> · </span><code>continuum_extrapolation_and_realization_exclude_a_positive_mass_gap</code><span aria-hidden="true"> · </span><code>scalar_source_inputs_exhibit_nonvacuous_threshold_mass_scaling</code><span aria-hidden="true"> · </span><code>cross_family_evidence_does_not_establish_autonomous_emergence</code><span aria-hidden="true"> · </span><code>universality_route_realizes_selected_cross_family_agreement</code><span aria-hidden="true"> · </span><code>critical_collapse_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>paper_inputs_make_shared_threshold_setup</code><span aria-hidden="true"> · </span><code>paper_outcome_calculation_realizes_shared_calculation</code><span aria-hidden="true"> · </span><code>paper_mass_fit_realizes_shared_calculation</code><span aria-hidden="true"> · </span><code>paper_limit_bridge_realizes_shared_bridge</code><span aria-hidden="true"> · </span><code>scalar_threshold_and_mass_fit_make_shared_route_applicable</code><span aria-hidden="true"> · </span><code>choptuik_source_inputs_realize_structural_critical_collapse_scaling_explanation</code><span aria-hidden="true"> · </span><code>choptuik_source_inputs_realize_source_structural_critical_collapse_scaling_explanation</code><span aria-hidden="true"> · </span><code>scalar_threshold_and_mass_fit_establish_shared_scaling</code><span aria-hidden="true"> · </span><code>threshold_fit_and_status_establish_qualified_critical_scaling</code><span aria-hidden="true"> · </span><code>scalar_threshold_and_mass_fit_exhibit_nonvacuous_shared_critical_collapse_scaling</code><span aria-hidden="true"> · </span><code>established_scalar_scaling_realizes_every_shared_claim</code><span aria-hidden="true"> · </span><code>choptuik_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>scalar_threshold_and_mass_fit_establish_grounded_shared_scaling</code><span aria-hidden="true"> · </span><code>grounded_scalar_scaling_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>echoing_evidence_retains_conjectural_status</code><span aria-hidden="true"> · </span><code>universality_evidence_retains_conjectural_status</code><span aria-hidden="true"> · </span><code>selected_cross_family_agreement_retains_conjectural_status</code><span aria-hidden="true"> · </span><code>shared_vanishing_mass_supports_infinitesimal_onset_interpretation</code><span aria-hidden="true"> · </span><code>paper_conclusions_from_independent_routes</code><span aria-hidden="true"> · </span><code>numerical_echoing_evidence_does_not_become_mathematical_proof</code><span aria-hidden="true"> · </span><code>numerical_mass_scaling_evidence_does_not_become_mathematical_proof</code><span aria-hidden="true"> · </span><code>one_family_power_law_does_not_establish_universality</code><span aria-hidden="true"> · </span><code>vanishing_black_hole_mass_does_not_prove_a_naked_singularity</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (9)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>qualified_scaling_retains_equation_twelve_formula_package</code><span aria-hidden="true"> · </span><code>threshold_scaling_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>echoing_evidence_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>universality_evidence_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>infinitesimal_onset_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (11)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>mass_scaling_route_exposes_equation_twelve_formula_package</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>calculation_assessment_and_bridge_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_numerical_and_interpretive_inputs</code><span aria-hidden="true"> · </span><code>scaling_result_retains_numerical_and_conjectural_status</code><span aria-hidden="true"> · </span><code>echo_result_retains_numerical_and_conjectural_status</code><span aria-hidden="true"> · </span><code>universality_result_retains_numerical_and_conjectural_status</code><span aria-hidden="true"> · </span><code>onset_result_retains_interpretive_status</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (17)</h3>
+            <p class="identifier-run"><code>thresholdSetup</code><span aria-hidden="true"> · </span><code>thresholdOutcomeCalculation</code><span aria-hidden="true"> · </span><code>massScalingCalculation</code><span aria-hidden="true"> · </span><code>massScalingConjectureAssessment</code><span aria-hidden="true"> · </span><code>massScalingConjectureStatus</code><span aria-hidden="true"> · </span><code>vanishingMassBridge</code><span aria-hidden="true"> · </span><code>qualifiedCriticalScaling</code><span aria-hidden="true"> · </span><code>massScalingFormulaPackage</code><span aria-hidden="true"> · </span><code>echoingEvidenceSetup</code><span aria-hidden="true"> · </span><code>echoingEvidenceCalculation</code><span aria-hidden="true"> · </span><code>qualifiedEchoingEvidence</code><span aria-hidden="true"> · </span><code>universalityEvidenceSetup</code><span aria-hidden="true"> · </span><code>universalityEvidenceCalculation</code><span aria-hidden="true"> · </span><code>qualifiedUniversalityEvidence</code><span aria-hidden="true"> · </span><code>infinitesimalOnsetBridge</code><span aria-hidden="true"> · </span><code>infinitesimalOnsetInterpretation</code><span aria-hidden="true"> · </span><code>completePaperConclusions</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (17)</h3>
+            <p class="identifier-run"><code>thresholdSetup</code><span aria-hidden="true"> · </span><code>outcomeCalculation</code><span aria-hidden="true"> · </span><code>massCalculation</code><span aria-hidden="true"> · </span><code>massAssessment</code><span aria-hidden="true"> · </span><code>massConjectureStatus</code><span aria-hidden="true"> · </span><code>limitBridge</code><span aria-hidden="true"> · </span><code>criticalScaling</code><span aria-hidden="true"> · </span><code>massFormula</code><span aria-hidden="true"> · </span><code>echoSetup</code><span aria-hidden="true"> · </span><code>echoCalculation</code><span aria-hidden="true"> · </span><code>echoEvidence</code><span aria-hidden="true"> · </span><code>universalitySetup</code><span aria-hidden="true"> · </span><code>universalityCalculation</code><span aria-hidden="true"> · </span><code>universalityEvidence</code><span aria-hidden="true"> · </span><code>onsetBridge</code><span aria-hidden="true"> · </span><code>onsetInterpretation</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (17)</h3>
+            <p class="identifier-run"><code>stateThresholdSetup</code><span aria-hidden="true"> · </span><code>calculateThresholdOutcomes</code><span aria-hidden="true"> · </span><code>fitBlackHoleMassScaling</code><span aria-hidden="true"> · </span><code>stateMassScalingConjectureAssessment</code><span aria-hidden="true"> · </span><code>retainMassScalingConjectureStatus</code><span aria-hidden="true"> · </span><code>stateVanishingMassBridge</code><span aria-hidden="true"> · </span><code>inferCriticalScaling</code><span aria-hidden="true"> · </span><code>retainMassScalingFormulaPackage</code><span aria-hidden="true"> · </span><code>stateEchoingSetup</code><span aria-hidden="true"> · </span><code>compareRescaledProfiles</code><span aria-hidden="true"> · </span><code>inferQualifiedEchoingEvidence</code><span aria-hidden="true"> · </span><code>stateUniversalitySetup</code><span aria-hidden="true"> · </span><code>compareFamilies</code><span aria-hidden="true"> · </span><code>inferQualifiedUniversalityEvidence</code><span aria-hidden="true"> · </span><code>stateOnsetBridge</code><span aria-hidden="true"> · </span><code>interpretInfinitesimalOnset</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (5)</h3>
+            <p class="identifier-run"><code>thresholdScaling</code><span aria-hidden="true"> · </span><code>echoingEvidence</code><span aria-hidden="true"> · </span><code>universalityEvidence</code><span aria-hidden="true"> · </span><code>infinitesimalOnset</code><span aria-hidden="true"> · </span><code>completeAssessment</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (5)</h3>
+            <p class="identifier-run"><code>numericalThresholdAndMassFit</code><span aria-hidden="true"> · </span><code>discreteEchoProfileComparison</code><span aria-hidden="true"> · </span><code>crossFamilyComparison</code><span aria-hidden="true"> · </span><code>thresholdLimitInterpretation</code><span aria-hidden="true"> · </span><code>completePaperAssessment</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="thresholdScaling">
+        <h3 data-route-field="identifier"><code>thresholdScaling</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>numericalThresholdAndMassFit</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateThresholdSetup</code>, <code>calculateThresholdOutcomes</code>, <code>fitBlackHoleMassScaling</code>, <code>stateMassScalingConjectureAssessment</code>, <code>retainMassScalingConjectureStatus</code>, <code>stateVanishingMassBridge</code>, <code>inferCriticalScaling</code>, <code>retainMassScalingFormulaPackage</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>thresholdSetup</code>, <code>outcomeCalculation</code>, <code>massCalculation</code>, <code>massConjectureStatus</code>, <code>limitBridge</code>, <code>massFormula</code>, <code>criticalScaling</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="echoingEvidence">
+        <h3 data-route-field="identifier"><code>echoingEvidence</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>discreteEchoProfileComparison</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateEchoingSetup</code>, <code>compareRescaledProfiles</code>, <code>inferQualifiedEchoingEvidence</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>echoSetup</code>, <code>echoCalculation</code>, <code>echoEvidence</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="universalityEvidence">
+        <h3 data-route-field="identifier"><code>universalityEvidence</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>crossFamilyComparison</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateUniversalitySetup</code>, <code>compareFamilies</code>, <code>inferQualifiedUniversalityEvidence</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>universalitySetup</code>, <code>universalityCalculation</code>, <code>universalityEvidence</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="infinitesimalOnset">
+        <h3 data-route-field="identifier"><code>infinitesimalOnset</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>thresholdLimitInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>thresholdScaling</code>, <code>echoingEvidence</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateOnsetBridge</code>, <code>interpretInfinitesimalOnset</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>onsetBridge</code>, <code>onsetInterpretation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeAssessment">
+        <h3 data-route-field="identifier"><code>completeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>thresholdScaling</code>, <code>echoingEvidence</code>, <code>universalityEvidence</code>, <code>infinitesimalOnset</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong>
+      This edition translates proposition-valued Lean content into expository
+      physics prose while preserving route boundaries and epistemic qualifiers.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/Choptuik1993.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/Choptuik1993/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/Choptuik1993/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>
+    ← Return to reading
+  </button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-field-setup","label":"Setup: scale-free Einstein–scalar system","terms":["scale-free Einstein–scalar model","scale-free Einstein–scalar setup","massless scalar–Einstein system"]},
+      {"target":"concept-numerical","label":"Scope: numerical reliability","terms":["numerical reliability scope","adaptive-mesh run","adaptive mesh refinement","numerical artifact"]},
+      {"target":"concept-threshold","label":"Concept: critical threshold","terms":["critical threshold","threshold search","critical parameter"]},
+      {"target":"concept-scaling","label":"Evidence: black-hole mass scaling","terms":["black-hole mass scaling","mass power-law fit","positive-power mass law","power-law fit"]},
+      {"target":"concept-exponent","label":"Quantity: scaling exponent","terms":["scaling exponent","fitted exponent","exact exponent"]},
+      {"target":"concept-vanishing","label":"Limit: vanishing threshold mass","terms":["vanishing threshold mass","vanishing black-hole mass","vanishing mass at threshold"]},
+      {"target":"concept-echoing","label":"Evidence: discrete echoing","terms":["discrete echoing","echoing evidence","discrete self-similarity"]},
+      {"target":"concept-universality","label":"Evidence: universality conjecture","terms":["universality conjecture","universality evidence","conjectural universality"]},
+      {"target":"concept-cross-family","label":"Evidence: cross-family agreement","terms":["cross-family agreement","cross-family universality","cross-family numerical evidence"]},
+      {"target":"concept-multiple","label":"Paradigm: multiple realization","terms":["multiple realization","realized by the selected family"]},
+      {"target":"concept-emergence","label":"Paradigm: autonomous emergence","terms":["autonomous emergence","autonomous-emergence conjunction"]},
+      {"target":"concept-onset","label":"Interpretation: infinitesimal onset","terms":["infinitesimal onset","infinitesimal-mass onset","finite-mass onset"]},
+      {"target":"concept-complete","label":"Synthesis: complete qualified assessment","terms":["complete qualified assessment","complete paper conclusions","complete result"]},
+      {"target":"concept-shared","label":"Framework: shared critical-collapse route","terms":["shared critical-collapse route","shared scaling package","shared critical-collapse scaling framework"]},
+      {"target":"concept-grounding","label":"Framework: theory–model grounding","terms":["theory–model grounding","grounding theorem","grounded route"]},
+      {"target":"eq-threshold-outcomes","label":"Equation 1: threshold outcomes","terms":["dispersal below the threshold","black-hole formation above"]},
+      {"target":"eq-mass-scaling","label":"Equation 2: mass scaling","terms":["exponent near 0.37","positive power law"]},
+      {"target":"eq-vanishing-mass","label":"Equation 3: vanishing mass","terms":["threshold limit","zero-mass threshold limit"]},
+      {"target":"eq-echoing","label":"Equation 4: rescaled profiles","terms":["rescaled profiles","profiles agree after rescaling"]},
+      {"target":"eq-universality","label":"Equation 5: universality evidence","terms":["profile and exponent agreement","distinct initial-data families"]},
+      {"target":"eq-onset","label":"Equation 6: onset interpretation","terms":["infinitesimal black-hole onset","interpretation bridge"]},
+      {"target":"eq-complete","label":"Equation 7: qualified synthesis","terms":["all proof-status limits retained","logical assembly"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

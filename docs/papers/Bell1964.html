@@ -1,0 +1,1129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Bell's original 1964 local hidden-variable no-go argument.">
+  <title>On the Einstein Podolsky Rosen Paradox — The Logical Anatomy of Bell 1964</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 015</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Local hidden variables and singlet correlations</p>
+      <h1>On the Einstein Podolsky Rosen Paradox</h1>
+      <p class="subtitle">
+        The logical anatomy of EPR predetermination, Bell's original
+        three-setting inequality, its quantum violation, and the conditional
+        physical conclusion
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> John S. Bell</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.Bell1964</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Main result</span>
+          <span class="meta-value">No exact local hidden-variable representation reproduces the full quantum singlet correlation</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">8 routes · 52 semantic claims · 1 route-local reductio with selected window, epsilon, and witness bridge · 3 delimiting models · original product-mixture comparison</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization separates eight routes. A separated pair of
+          spin-one-half particles is prepared in the singlet state. Equal-setting
+          outcomes are perfectly anticorrelated, and a matching spin component
+          can be measured on the opposite particle for every chosen direction.
+          Perfect anticorrelation plus availability of that operation yields
+          advance prediction of the remote result; an operational locality
+          premise supplies non-disturbance. Bell's EPR principle then infers
+          predetermined results for all chosen components. Because the
+          wavefunction does not determine individual results, a more complete
+          state specification is introduced, with arbitrary hidden data λ and
+          dichotomic response functions. An explicit realization bridge—not
+          predetermination alone—identifies those functions with the candidate
+          completion. Locality restricts each response to its local setting and
+          λ, a normalized hidden-state distribution defines the correlation, and
+          exact statistical agreement requires it to reproduce the quantum
+          singlet law. Equal-setting agreement forces opposite local responses
+          almost everywhere and rewrites the correlation with one response
+          function. Dichotomic algebra, subtraction linearity, normalization on
+          constants, and the absolute-value bound for a positive average then
+          prove Bell's original three-setting inequality. The Lean file checks a
+          concrete violation by the singlet correlation, so exact local
+          representation is impossible. A separate reductio retains one
+          finite angular window, one positive epsilon, both averaged
+          correlations, the equations-(18)-(21) estimate chain, and Bell's
+          chosen-direction equation-(22) gap; it therefore rules out
+          arbitrarily accurate local approximation. Three model
+          illustrations delimit the theorem: hidden variables work for a single
+          particle, for selected bipartite correlations, and for the full singlet
+          correlation when distant-setting dependence is allowed. Thus hidden
+          variables as such are not excluded; locality is the obstruction. Under
+          an explicit observability assumption, the no-go transports to a state
+          in a higher-dimensional system. Finally, a deterministic supplement
+          reproducing quantum statistics must contain distant-setting influence;
+          for spacelike-separated measurements an additional bridge makes that
+          influence instantaneous, and a causal-direction premise then yields a
+          conditional failure of Lorentz invariance. Bell's limited-validity
+          caveat is a separate tentative alternative, and the proposed
+          fast-setting experiment is its test; neither is a consequence of
+          Lorentz failure or an empirical result supplied by the 1964
+          formalization.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement,
+        dependency, equation, epistemic qualifier, and source locator in this
+        edition is taken only from <code>Bell1964.lean</code>,
+        <code>Bell1964/SourceMap.lean</code>, and
+        <code>Bell1964/Coverage.lean</code>. This is Bell's original 1964
+        three-setting argument; it is not silently replaced by CHSH.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#epr-route">2 · EPR route</a>
+      <a href="#local-quantum-models">3 · Local and quantum correlations</a>
+      <a href="#exact-no-go">4 · Exact no-go</a>
+      <a href="#robust-extension">5 · Robust and higher-dimensional results</a>
+      <a href="#scope-illustrations">6 · Scope illustrations</a>
+      <a href="#physical-conclusion">7 · Conditional physical conclusion</a>
+      <a href="#boundaries">8 · Logical boundaries</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>The formal argument has one foundation, two no-go branches, three qualified consequences, and one independent alternative</h2>
+        </div>
+
+        <p class="lead dropcap">
+          The EPR route describes a hypothetical local completion and its
+          quantum target under the locality hypothesis. One branch refutes exact
+          local representation and a second excludes arbitrarily accurate local
+          approximation. Neither consumes an actual reproducing local candidate
+          after that hypothesis has been discharged. The exact no-go then supports
+          three further routes: examples delimiting what the theorem does not
+          exclude, a higher-dimensional transport under an observability
+          assumption, and a conditional account of remote influence, Lorentz
+          incompatibility. Bell's final limited-validity paragraph is a separate
+          tentative experimental alternative rather than a descendant of that
+          Lorentz conclusion.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy">
+            <strong>EPR formulation and local response model</strong>
+            <span>matching measurement · perfect prediction · predetermination · λ · local response functions</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-columns">
+            <div class="route-branch">
+              <div class="route-node primary">
+                <strong>Exact Bell contradiction</strong>
+                <span>equal-setting opposition · equation (15) · concrete singlet violation</span>
+              </div>
+            </div>
+            <div class="route-branch">
+              <div class="route-node extension">
+                <strong>Robust nonapproximability</strong>
+                <span>averaged settings · local reductio · positive uniform error gap</span>
+              </div>
+            </div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-columns">
+            <div class="route-branch">
+              <div class="route-node">
+                <strong>Scope illustrations</strong>
+                <span>hidden variables possible · full singlet requires nonlocal dependence</span>
+              </div>
+            </div>
+            <div class="route-branch">
+              <div class="route-node">
+                <strong>Higher-dimensional extension</strong>
+                <span>observable Hermitian operators · Bell subscenario · incompatible state</span>
+              </div>
+            </div>
+            <div class="route-branch">
+              <div class="route-node mode">
+                <strong>Physical conclusion</strong>
+                <span>remote influence · spacelike bridge · Lorentz criterion</span>
+              </div>
+            </div>
+            <div class="route-branch">
+              <div class="route-node">
+                <strong>Limited-validity alternative</strong>
+                <span>tentative possibility · in-flight setting-change test</span>
+              </div>
+            </div>
+          </div>
+          <figcaption id="route-caption">
+            Figure 1. The main dependency flow among eight source-mapped
+            routes. The independent single-particle construction feeds the
+            scope illustrations. Robust nonapproximability
+            follows the EPR vocabulary, not the exact contradiction. These arrows
+            record source-route predecessors, not simultaneous truth of all their
+            outputs. The hypothetical local candidate is discharged; the three
+            lower consequence routes use the exact no-go, while the
+            limited-validity alternative does not.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger of the main transitions</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>Retained qualification</th></tr></thead>
+          <tbody>
+            <tr><td>Perfect singlet anticorrelation</td><td><span class="status principle">imported quantum result</span></td><td>Operational predictability also requires an available matching measurement.</td></tr>
+            <tr><td>Remote-orientation independence</td><td><span class="status principle">physical locality principle</span></td><td>It is a premise, not a consequence of anticorrelation.</td></tr>
+            <tr><td>EPR predetermination and model realization</td><td><span class="status paper-derivation">paper derivation plus explicit bridge</span></td><td>Abstract predetermined values must be tied to the candidate model's responses.</td></tr>
+            <tr><td>Bell inequality</td><td><span class="status deduction">checked algebra</span></td><td>Uses a normalized positive average, not normalization and linearity alone.</td></tr>
+            <tr><td>Quantum violation</td><td><span class="status deferred">deferred comparison with imported singlet law</span></td><td>A concrete direction triple is also proved in Lean.</td></tr>
+            <tr><td>Robust gap</td><td><span class="status deferred">route-local reductio and deferred estimates</span></td><td>The temporary approximation hypothesis is discharged.</td></tr>
+            <tr><td>Physical consequence</td><td><span class="status interpretation">conditional derivation</span></td><td>Instantaneity and Lorentz failure require separate spacelike and causal premises.</td></tr>
+            <tr><td>Limited-validity alternative</td><td><span class="status interpretation">tentative interpretation</span></td><td>Considered possible but not established; independent of Lorentz failure.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="epr-route">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>Perfect anticorrelation becomes predetermination only through an operational route</h2>
+        </div>
+
+        <p class="lead">
+          The experiment contains two separated spin-one-half particles in a
+          singlet state. For every chosen spin direction on the remote particle,
+          the same component can be measured on the opposite particle. Equal
+          settings give opposite outcomes. The matching operation and perfect
+          anticorrelation together make the remote result predictable in
+          advance; operational locality says that carrying out the first
+          measurement does not disturb the remote result.
+        </p>
+
+        <div class="equation" id="eq-epr-chain">
+          matching measurement available
+          + perfect equal-setting anticorrelation
+          &nbsp;⟹&nbsp; certain remote prediction;
+          <br>certain prediction + remote non-disturbance
+          &nbsp;⟹&nbsp; predetermined result for every chosen component.
+          <span class="condition">Bell's EPR inference; prediction and non-disturbance are separate operational bridges</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>
+          The wavefunction does not determine an individual result. Combining
+          that limitation with predetermined responses licenses the possibility
+          of a more complete state description. Its hidden parameter λ may be a
+          single variable, a collection, or even a collection of functions. The
+          response values are dichotomic.
+        </p>
+
+        <div class="equation" id="eq-responses">
+          A(a, λ), B(b, λ) ∈ {−1, +1}.
+          <span class="condition">Bell equation (1); a and b are local analyzer settings</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>
+          An explicit realization premise identifies these response functions
+          with the outcomes inferred to be predetermined. The locality premise
+          then restricts the left response to (a,λ) and the right response to
+          (b,λ); neither may depend on the distant setting. This realization
+          step is logically independent of merely asserting that some
+          predetermined values exist.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>EPR predetermination and locality</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The formal theorems separately derive availability of matching
+            measurements, remote predictability, remote non-disturbance,
+            EPR-predetermined responses, the need for a more complete state, and
+            local dependence of a candidate model realizing those responses.
+          </p>
+          <span class="source-anchor"><code>matching_measurement_and_anticorrelation_give_predictability</code>, <code>epr_requires_more_complete_state_specification</code>, and <code>epr_predetermination_realized_by_candidate_model_is_local</code> · §II, pp. 195–196</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>Shared remote-correlation grounding</h3>
+          <p>
+            <code>toRemoteCorrelationPredictionContext</code> keeps the separated
+            experiment, matching procedure, perfect correlation, certain readout,
+            and non-disturbance bridges distinct. Its selected experiment records
+            two spin-one-half particles with total spin zero, and its stage type
+            distinguishes common preparation from separated measurement; every
+            route relation is scoped to those exact indices.
+            <code>bell_inputs_realize_selected_remote_correlation_setup</code>
+            additionally takes an explicit spin component, establishing the exact
+            inhabited setup before perfect anticorrelation or either bridge is used.
+            Grounding consumes that setup, not the correlation output, and connects
+            the model to the singlet description and separated-pair world before
+            <code>grounded_bell_remote_prediction_transfers_every_shared_claim</code>
+            transfers its claims.
+          </p>
+        </div>
+      </section>
+
+      <section id="local-quantum-models">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>The candidate completion is required to reproduce a specific quantum correlation</h2>
+        </div>
+
+        <p class="lead">
+          A normalized distribution over λ defines the local hidden-variable
+          correlation. Normalization is its own premise; it is not inferred from
+          the generality of λ. The model must reproduce every correlation of the
+          quantum singlet target exactly.
+        </p>
+
+        <div class="equation" id="eq-local-correlation">
+          P<sub>L</sub>(a,b)
+          = ⟨A(a,λ) B(b,λ)⟩<sub>ρ</sub>,
+          &nbsp;&nbsp; ρ normalized and positive.
+          <span class="condition">Bell equation (2); local setting dependence is already encoded in A and B</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="equation" id="eq-singlet">
+          P<sub>Q</sub>(a,b) = −a·b,
+          &nbsp;&nbsp; P<sub>Q</sub>(a,a) = −1.
+          <span class="condition">Bell equation (3); imported singlet prediction and its equal-setting specialization</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>
+          The EPR formulation route packages the separated experiment, matching
+          measurement, locality premise, arbitrary λ, binary responses,
+          normalized distribution, predetermined outcomes, response-realization
+          bridge, local dependence, local correlation form, singlet law, and
+          exact statistical-agreement requirement. None of those ingredients is
+          supplied retrospectively by the inequality. Its certificate is explicitly
+          conditional on locality. Later no-go and physical routes do not take that
+          actual local-candidate certificate as a premise.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Local-response semantic grounding</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The formalization also realizes the local responses in a shared
+            deterministic-response framework. The established result records
+            a nonempty hidden-state domain, distinct settings, factorization,
+            total support, and no-signalling, while a theorem reconstructs the
+            route;
+            an explicitly supplied λ, setting pair, and distinct alternative
+            setting yield a nonvacuous fixed-state exercise with witnessed
+            common-cause support screening, without asserting probabilistic
+            conditional independence. The raw factorization route and
+            nontrivial domain also realize an ordinary structural explanation.
+            A source-sensitive refinement retains Bell's complete-state,
+            dichotomic, normalized hidden-variable premise rather than
+            reconstructing it from the completed response result. A named
+            selected-setup theorem requires
+            that nontrivial domain before separate theory/model/world grounding
+            transfers every shared claim.
+          </p>
+          <span class="source-anchor"><code>bell_local_responses_realize_structural_deterministic_local_response_explanation</code> · <code>bell_deterministic_local_response_source_derivation_makes_shared_route_applicable</code> · <code>bell_source_inputs_realize_source_structural_deterministic_local_response_explanation</code> · <code>bell_hidden_state_realizes_common_cause_support_screening</code> · <code>bell_local_responses_exhibit_nonvacuous_shared_factorization</code> · <code>bell_inputs_realize_selected_deterministic_response_setup</code> · <code>bell_local_response_route_establishes_theory_model_grounded_response</code> · <code>grounded_bell_local_response_transfers_every_shared_claim</code></span>
+        </div>
+      </section>
+
+      <section id="exact-no-go">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>Perfect anticorrelation reduces the local model to one response function and forces Bell's inequality</h2>
+        </div>
+
+        <p class="lead">
+          Exact agreement at equal settings transfers the quantum value −1 to
+          the local model. With dichotomic responses and a normalized positive
+          distribution, that minimum correlation forces the two local responses
+          to be opposite almost everywhere. Substitution eliminates one response
+          function.
+        </p>
+
+        <div class="equation" id="eq-opposition-rewrite">
+          B(a,λ) = −A(a,λ) &nbsp; almost everywhere,
+          <br>P<sub>L</sub>(a,b) = −⟨A(a,λ)A(b,λ)⟩<sub>ρ</sub>.
+          <span class="condition">Bell equations (13) and (14), obtained from exact equal-setting anticorrelation</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>
+          For values ±1, the pointwise product difference equals the
+          nonnegative expression (1-A(b,λ)A(c,λ)). Passing through the hidden
+          average requires subtraction linearity, preservation of constants,
+          and the standard absolute-value bound associated with positivity. Lean
+          checks the algebra rather than taking the inequality as an axiom.
+        </p>
+
+        <div class="equation" id="eq-bell-inequality">
+          |P(a,b) − P(a,c)| ≤ 1 + P(b,c).
+          <span class="condition">Bell's original equation (15), not the four-setting CHSH inequality</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Checked Bell-inequality algebra</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            Dichotomic pointwise algebra, the single-response representation,
+            subtraction linearity on the response products, normalization of
+            the constant one, and the absolute-average bound on their
+            differences prove equation (6) for every triple of settings.
+            No law on all hidden-state functions is required. The actual
+            probability integral supplies these laws for bounded measurable
+            spin readouts.
+          </p>
+          <span class="source-anchor"><code>dichotomic_response_product_difference</code> and <code>single_response_average_satisfies_bell_inequality</code> · §IV, equations (12)–(15)</span>
+        </div>
+
+        <p>
+          The complete exact no-go statement is now exposed by
+          <code>no_normalized_local_binary_spin_integral_model</code> using
+          standard mathematical objects alone: a hidden-state measure, unit
+          three-vectors, and two measurable real readout functions with values
+          +1 or -1. One measure is used for every pair of settings; each readout
+          depends only on its own magnet direction and the shared hidden state.
+          These conditions cannot reproduce the negative-dot-product singlet
+          correlation for all unit directions. The statement concerns
+          correlations, not the full joint distribution, signalling, or frames.
+        </p>
+        <div class="equation">
+          &mu;(&Omega;) = 1; &nbsp; A(a,&lambda;), B(b,&lambda;) &isin; {+1,-1};<br>
+          impossible: &forall; a,b &isin; S&sup2;,
+          &int; A(a,&lambda;) B(b,&lambda;) d&mu;(&lambda;) = -a&middot;b.
+        </div>
+        <p>
+          <code>common_law_exists_iff_explicit_local_spin_readouts</code>
+          constructs the representation correspondence in both directions;
+          it does not identify two model classes merely by proving them empty.
+          In the abstract exact source route, equality-transfer and standard
+          order consistency are derived, reducing the supplied premise list
+          from nine to seven. This is a concrete removal of redundant inputs,
+          not a count of independent physical choices or a human approval.
+          The wider source interpretation and auxiliary models remain unreviewed.
+        </p>
+        <p>
+          <code>withCommonProbabilityLaw</code> connects the original abstract
+          correlation predicates to explicit integrals, real spin values and
+          unit directions. The concrete exact source-route certificate derives
+          opposition, the single-response rewrite, the averaging laws and the
+          quantum violation from the measure's normalization, rather than
+          accepting those intermediate principles as inputs. Measurability is
+          explicit in the represented averages' domains. Other experiment,
+          approximation and spacetime fields remain inherited and unreviewed;
+          the stronger instantaneous/Lorentz interpretation still needs its
+          separate physical bridges. This is not a semantic approval of the
+          adapter or the whole paper.
+        </p>
+
+        <h3>What the correlation does not specify</h3>
+        <p>
+          For two binary readouts, the joint probabilities depend on both
+          single-wing means as well as the correlation. The kernel-checked
+          characterization uses the actual measure of each joint event:
+        </p>
+        <div class="equation">
+          P(A=r,B=s) = [1 + r E(A) + s E(B) + rs E(AB)]/4,<br>
+          r,s &isin; {+1,-1}.<br>
+          Singlet: E(A)=E(B)=0, E(AB)=-a&middot;b;<br>
+          hence P(A=r,B=s) = [1-rs a&middot;b]/4.
+        </div>
+        <p>
+          <code>actual_singlet_single_spin_means_are_zero</code> and
+          <code>actual_singlet_binary_spin_probabilities</code> compute these
+          quantities from the existing singlet density matrix and the explicit
+          operators (I+r&sigma;&middot;a)/2 for unit directions.
+          <code>no_normalized_local_binary_spin_joint_model</code> then excludes
+          the full binary singlet joint law under the same local common-law
+          assumptions. Correlation agreement alone does not supply the two
+          marginal conditions.
+        </p>
+        <p>
+          A diagnostic makes the converse failure concrete: take one uniform
+          hidden variable &lambda; on [0,1], let A always equal +1, and let B
+          equal +1 when &lambda;&le;(1-a&middot;b)/2 and -1 otherwise.
+          Its actual integrals reproduce every unit-direction singlet
+          correlation, yet E(A)=1 and the singlet joint law fails. Changing
+          a distant setting changes B throughout the open interval; this is
+          not a local counterexample to Bell's theorem, a full quantum
+          completion, or a nonsignalling claim. The diagnostic and the joint-law
+          calculations clarify the formalization's scope; they are not models
+          or additional calculations attributed to Bell's paper.
+        </p>
+
+        <h3>A concrete singlet violation</h3>
+        <p>
+          The Lean file defines three unit directions with
+          (a·c=0) and (a·b=b·c=1/√2). For the singlet correlation,
+          equation (6) would demand (1/√2≤1-1/√2), which is false.
+        </p>
+
+        <div class="equation" id="eq-concrete-violation">
+          a·c = 0,
+          &nbsp; a·b = b·c = 1/√2;
+          <br>|P<sub>Q</sub>(a,b) − P<sub>Q</sub>(a,c)| = 1/√2
+          &gt; 1 − 1/√2 = 1 + P<sub>Q</sub>(b,c).
+          <span class="condition">explicit unit vectors and real-number inequality proved in Lean</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box primary-theorem">
+          <div class="theorem-title"><span>Exact local hidden-variable no-go</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            Every exact local representation would satisfy Bell's inequality;
+            exact statistical agreement would transfer that inequality to the
+            quantum correlation; the concrete quantum violation excludes it.
+            Therefore no model is simultaneously Bell-local and exactly
+            reproducing the full singlet correlation. This is the source map's
+            main conclusion.
+          </p>
+          <span class="source-anchor"><code>no_exact_local_representation_from_original_derivation</code> · §IV, pp. 197–199</span>
+        </div>
+
+        <div class="precision-note">
+          <strong>Why positivity matters.</strong> The formal signed-weight
+          example uses weights (2) and (−1). Its average preserves constants
+          and subtraction but fails the absolute-average bound and violates
+          Bell's inequality. Thus probability positivity is a real premise, not
+          decorative notation.
+        </div>
+      </section>
+
+      <section id="robust-extension">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>The argument also excludes arbitrary uniform approximation and transports to a higher-dimensional state</h2>
+        </div>
+
+        <h3>Positive approximation gap</h3>
+        <p class="lead">
+          To avoid relying on isolated settings, Bell introduces independently
+          averaged local and quantum correlations over one selected finite
+          angular window. The robust route temporarily supposes arbitrary
+          uniform local accuracy, then uses an explicit selector to obtain the
+          concrete local model and positive ε used by the deferred calculation.
+          Equations (18)–(21) retain the transferred averaged error, bounded
+          averaged responses, equal-setting estimate, and three-setting
+          estimate. Bell's directions in equation (22) then produce a fixed
+          positive error scale at which no local model approximates the
+          singlet correlation.
+        </p>
+
+        <div class="equation" id="eq-approximation-gap">
+          ∃ ε<sub>*</sub> &gt; 0 such that every local model L satisfies
+          <br>¬ uniformly-approximates(P<sub>L</sub>, P<sub>Q</sub>, ε<sub>*</sub>),
+          &nbsp; hence no arbitrary local accuracy.
+          <span class="condition">selected angular window + selected ε + averaged-estimate chain + Bell-direction lower bound; the Lean encoding does not assign a numerical value to ε<sub>*</sub></span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Robust nonapproximability theorem</span><span class="status deduction">Lean checked reductio</span></div>
+          <p>
+            The selected equation-(22) gap becomes the existential positive
+            approximation gap and contradicts the route-local arbitrary-
+            accuracy hypothesis. The witness-selection bridge is explicit,
+            the hypothesis is discharged, and the output is independent of
+            the reductio assumption.
+          </p>
+          <span class="source-anchor"><code>no_arbitrarily_accurate_local_approximation</code> · §IV, equations (16)–(22)</span>
+        </div>
+
+        <h3>Higher-dimensional extension</h3>
+        <p>
+          Section V adds an explicit physical assumption: complete Hermitian
+          operators are observable. If a higher-dimensional scenario contains a
+          two-dimensional Bell subscenario, the four-dimensional no-go transports
+          through it. The conclusion is existential: at least one state is
+          incompatible with separable predetermination, not that every state is.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Higher-dimensional transport theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The observability assumption, Bell subscenario, and transport bridge yield a state for which separable predetermination fails.</p>
+          <span class="source-anchor"><code>higher_dimensional_separable_predetermination_fails</code> · §V, p. 199</span>
+        </div>
+      </section>
+
+      <section id="scope-illustrations">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>Three constructions show that locality—not hidden variables alone—is excluded</h2>
+        </div>
+
+        <p class="lead">
+          Bell's section III examples delimit the exact theorem instead of
+          serving as counterexamples to it. The first construction is now
+          represented at its source-level resolution; the restricted
+          bipartite and nonlocal examples remain separate deferred calculations.
+        </p>
+
+        <div class="equation" id="eq-single-spin-construction">
+          lambda uniform on {lambda dot p &gt; 0},
+          &nbsp; result(a,lambda) = sign(lambda dot a-prime),
+          <br>&lt;result&gt; = 1 - 2 theta-prime/pi,
+          &nbsp; 1 - 2 theta-prime/pi = cos theta
+          &nbsp; implies &nbsp; &lt;result&gt; = cos theta.
+          <span class="condition">Bell equations (4)-(7); the spherical average is retained as an explicit imported calculation</span>
+          <span class="eqno">(8a)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Single-spin construction</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The formal route keeps the pure-state polarization, uniform
+            hemisphere law, rotated sign response, zero-probability boundary,
+            hemisphere average, and rotation calibration distinct. Equations
+            (5) and (6) then give equation (7), and only the complete chain
+            exposes the single-spin hidden-variable account.
+          </p>
+          <span class="source-anchor"><code>single_spin_average_and_rotation_calibration_reproduce_quantum_expectation</code> · <code>single_spin_construction_exhibits_hidden_variable_account</code> · §III, pp. 196-197</span>
+        </div>
+
+        <table>
+          <caption class="table-caption">The three hidden-variable illustrations</caption>
+          <thead><tr><th>Scenario</th><th>What exists</th><th>What it shows</th></tr></thead>
+          <tbody>
+            <tr><td>Single-particle spin measurements</td><td>Pure polarization, uniform hemisphere, sign response, and calibrated expectation</td><td>Hidden variables are not intrinsically impossible.</td></tr>
+            <tr><td>Selected bipartite correlations</td><td>A local hidden-variable account</td><td>Local models can reproduce restricted correlation sectors.</td></tr>
+            <tr><td>Full singlet correlation</td><td>A deterministic account with distant-setting dependence</td><td>The full target can be recovered once Bell locality is abandoned.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>The original isotropic product-mixture comparison</span><span class="status deduction">Lean checked</span></div>
+          <p>Equation (11) is now computed from six equally weighted opposite-spin product density matrices. Their separable mixture gives P(a,b) = -a dot b/3, while the actual singlet projector gives P(a,b) = -a dot b. The one-particle density matrices are identical, but equal z settings give -1/3 and -1. The matrix-derived singlet correlation feeds the existing proof of the original three-setting Bell inequality violation.</p>
+          <span class="source-anchor"><code>actual_isotropic_product_mixture_is_equation_eleven</code> · <code>equal_local_states_do_not_fix_singlet_correlations</code> · <code>actual_density_matrix_violates_the_original_bell_inequality</code> · <code>certified_scope_comparison_retains_original_equation_eleven</code> · original journal p. 197</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Scope-delimitation theorems</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The examples establish that some hidden-variable model exists, while
+            the full singlet illustration plus the exact no-go exhibits a model
+            that reproduces quantum correlations but is not local.
+          </p>
+          <span class="source-anchor"><code>scope_illustrations_preserve_hidden_variable_possibility</code> and <code>nonlocal_singlet_illustration_identifies_locality_as_obstruction</code> · §III, pp. 196–197</span>
+        </div>
+      </section>
+
+      <section id="physical-conclusion">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>A reproducing deterministic supplement requires distant influence; the stronger spacetime conclusions are conditional</h2>
+        </div>
+
+        <p class="lead">
+          A deterministic correlation supplement has a normalized hidden
+          distribution, a bipartite hidden-state average, and exact agreement
+          with the quantum correlation. Dichotomic outcomes are already
+          enforced by the binary response codomain. The duplicated range
+          conjunct has been removed with a checked equivalence preserving the
+          former four source conditions; the physical restriction remains.
+          This necessary correlation component is not identified with the
+          source's broader demand for all quantum statistics. Absence of distant-setting
+          dependence is now proved equivalent to local response factorization;
+          it is not a separately supplied physical principle. The abstract
+          framework still needs its averaging-interpretation bridge to convert
+          that factorization into Bell's local correlation form. The concrete
+          probability theorem instead exposes the binary responses, common
+          normalized measure and five singlet correlations directly, and derives
+          distant-setting dependence from the scalar no-go argument.
+        </p>
+
+        <div class="equation" id="eq-remote-influence">
+          deterministic supplement + exact quantum agreement
+          + no exact local representation
+          <br>⟹ at least one response depends on the distant analyzer setting.
+          <span class="condition">factorization derived; the abstract averaging interpretation remains an explicit input</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>
+          Distant influence alone is not yet instantaneous. The next step also
+          assumes spacelike-separated measurements and a bridge from such a
+          required influence to zero temporal separation with nonzero spatial
+          separation. For an instantaneous directed influence, the boosted time
+          difference has the sign-sensitive form below; an admissible boost
+          reverses its temporal order. A further Lorentz criterion requires a
+          Lorentz-invariant causal mechanism to preserve that direction in every
+          inertial frame.
+        </p>
+
+        <div class="equation" id="eq-lorentz">
+          Δt = 0,
+          &nbsp; Δx ≠ 0,
+          &nbsp; Δt<sub>boost</sub> = Δt − vΔx;
+          <br>some |v| &lt; 1 reverses the directed order
+          + Lorentz causal-direction criterion
+          &nbsp;⟹&nbsp; supplement not Lorentz invariant.
+          <span class="condition">positive Lorentz factor omitted because it does not change temporal order</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Conditional influence and Lorentz theorems</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The formal chain derives distant influence, then instantaneous
+            influence under the spacelike bridge, then temporal-order reversal,
+            and finally Lorentz incompatibility under the causal-direction
+            criterion. Each dependency remains visible.
+          </p>
+          <span class="source-anchor"><code>reproducing_completion_requires_distant_influence</code>, <code>reproducing_completion_requires_instantaneous_influence</code>, and <code>reproducing_completion_is_not_lorentz_invariant</code> · §VI, p. 199</span>
+        </div>
+
+        <h3>The limited-validity caveat</h3>
+        <p>
+          Bell retains an escape: conceivably the quantum predictions have
+          limited validity when settings change during particle flight. The
+          Lean claim is therefore a tentative epistemic status of that escape,
+          not the assertion that the predictions actually fail. It belongs to
+          an independent route rather than following from Lorentz failure.
+          That tentative alternative motivates a fast-setting experiment. The
+          formal test theorem says that if such an experiment supports the
+          quantum predictions, the limited-validity escape is excluded for that
+          experimental regime. The 1964 route proposes the test; it does not
+          supply its later outcome.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Fast-setting test theorem</span><span class="status deduction">Lean checked conditional</span></div>
+          <p>Experimental support plus the stated test principle contradicts the claim that quantum predictions fail during flight.</p>
+          <span class="source-anchor"><code>fast_setting_experiment_excludes_limited_validity_escape</code> · §VI, p. 199</span>
+        </div>
+      </section>
+
+      <section id="boundaries">
+        <div class="section-head">
+          <span class="section-number">08</span>
+          <h2>The Lean development exposes four bridges that cannot be compressed into slogans</h2>
+        </div>
+
+        <table>
+          <caption class="table-caption">Tempting shortcut versus explicit formal obstruction</caption>
+          <thead><tr><th>Shortcut</th><th>Why it fails</th><th>Formal witness</th></tr></thead>
+          <tbody>
+            <tr><td>Equation (6) alone gives the single-spin quantum expectation.</td><td>The rotation calibration does not determine the hidden-direction average; equation (5) remains independent.</td><td><code>rotation_calibration_without_hemisphere_average_does_not_supply_expectation</code></td></tr>
+            <tr><td>Perfect anticorrelation alone gives operational predictability.</td><td>An available matching procedure and a certainty bridge are separately required.</td><td><code>perfect_anticorrelation_alone_does_not_supply_operational_predictability</code></td></tr>
+            <tr><td>Abstract predetermined responses are automatically the candidate model's responses.</td><td>A remote-setting-dependent candidate need not factor through arbitrary local functions.</td><td><code>predetermined_responses_do_not_realize_an_arbitrary_candidate_model</code></td></tr>
+            <tr><td>Normalized linear averaging is enough for Bell's inequality.</td><td>A signed average can preserve constants and subtraction while violating the absolute-value bound and the inequality.</td><td><code>signed_counterexample_violates_bell_inequality</code></td></tr>
+            <tr><td>Any distant influence is instantaneous.</td><td>A finite-speed signal can reach a remote location after positive time but not at emission.</td><td><code>distant_influence_does_not_by_itself_imply_instantaneous_propagation</code></td></tr>
+            <tr><td>Lorentz failure proves limited validity of quantum predictions.</td><td>Bell presents limited validity as a conceivable alternative, not as a consequence of the preceding conditional conclusion.</td><td><code>tentative_limited_validity_does_not_assert_actual_failure</code></td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note"><h3>Value-level countermodel boundary</h3><p>The perfect-anticorrelation witness retains an equal-setting reference correlation of minus one while one of two matching components and its certainty prediction remain unavailable. The non-implication therefore distinguishes a singlet-style correlation statement from the operational measurement and prediction bridge rather than relying on a truth-value label.</p></div>
+
+        <div class="scope-grid">
+          <div class="scope-box applies">
+            <h3>Excluded</h3>
+            <p>Exact Bell-local reproduction of the full singlet correlation, arbitrary uniform local approximation, and universal separable predetermination in the stated higher-dimensional scenario.</p>
+          </div>
+          <div class="scope-box excluded">
+            <h3>Not excluded</h3>
+            <p>Hidden variables in general, local accounts of restricted sectors, or nonlocal deterministic accounts of the full singlet correlation.</p>
+          </div>
+          <div class="scope-box unresolved">
+            <h3>Conditional physical scope</h3>
+            <p>Instantaneity requires the separated-measurement bridge; Lorentz failure requires the causal-direction criterion; the fast-setting proposal requires experimental support to close the limited-validity escape.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="appendix-break" role="separator" aria-label="Appendices">
+        <span>Appendices</span>
+      </div>
+
+      <section id="concept-guide" class="appendix-section" data-concept-definition>
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Linked concepts and notation</h2>
+        </div>
+
+        <p class="concept-intro">
+          Linked terms lead to their controlling paper-local definition,
+          theorem, or equation. Operational, probabilistic, and spacetime
+          qualifications are retained.
+        </p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-matching-measurement">
+            <h3>Matching spin measurement</h3>
+            <p>The operational procedure of measuring the same spin component on the opposite singlet particle for any chosen direction.</p>
+            <span class="source-anchor"><code>MatchingSpinMeasurement</code></span>
+          </article>
+          <article class="concept-entry" id="concept-perfect-anticorrelation">
+            <h3>Perfect anticorrelation</h3>
+            <p>The imported equal-setting singlet prediction that opposite particles yield opposite dichotomic outcomes.</p>
+            <span class="source-anchor"><code>QuantumPerfectAnticorrelation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-epr-predetermination">
+            <h3>EPR predetermination</h3>
+            <p>The inference from certain remote predictability and operational non-disturbance to predetermined local response values.</p>
+            <span class="source-anchor"><code>EPRPredeterminationPrinciple</code></span>
+          </article>
+          <article class="concept-entry" id="concept-operational-locality">
+            <h3>Operational locality</h3>
+            <p>The premise that the distant magnet orientation does not affect the local result and supplies remote non-disturbance.</p>
+            <span class="source-anchor"><code>OperationalLocalityGivesRemoteNonDisturbance</code></span>
+          </article>
+          <article class="concept-entry" id="concept-hidden-parameter">
+            <h3>Hidden parameter λ</h3>
+            <p>Arbitrary additional state data—one variable, a set, or a set of functions—used by the candidate completion.</p>
+            <span class="source-anchor"><code>PredeterminationRequiresMoreCompleteState</code></span>
+          </article>
+          <article class="concept-entry" id="concept-local-responses">
+            <h3>Local dichotomic responses</h3>
+            <p>Outcome functions taking ±1 and depending only on the corresponding local setting and shared hidden state.</p>
+            <span class="source-anchor"><code>ResponsesUseOnlyLocalSettingAndHiddenState</code></span>
+          </article>
+          <article class="concept-entry" id="concept-local-correlation">
+            <h3>Bell-local correlation</h3>
+            <p>The normalized positive hidden-state average of the product of two local response functions.</p>
+            <span class="source-anchor"><code>HasLocalCorrelationForm</code></span>
+          </article>
+          <article class="concept-entry" id="concept-singlet-correlation">
+            <h3>Quantum singlet correlation</h3>
+            <p>The target law (P_Q(a,b)=-a·b), with perfect anticorrelation at equal settings.</p>
+            <span class="source-anchor"><code>singletCorrelation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-positive-average">
+            <h3>Normalized positive average</h3>
+            <p>A hidden-state average normalized on the constant one, preserving the selected response-product subtractions, and satisfying their absolute-value bound. These are derived for measurable spin readouts under one probability measure, not required on all hidden-state functions.</p>
+            <span class="source-anchor"><code>SingleResponseFormHasAverageRepresentation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-bell-inequality">
+            <h3>Bell's original inequality</h3>
+            <p>The three-setting bound |P(a,b)−P(a,c)|≤1+P(b,c), derived from the one-response form.</p>
+            <span class="source-anchor"><code>SatisfiesBell1964Inequality</code></span>
+          </article>
+          <article class="concept-entry" id="concept-exact-no-go">
+            <h3>Exact local no-go</h3>
+            <p>The negation of an exact model that is both Bell-local and reproduces every quantum singlet correlation.</p>
+            <span class="source-anchor"><code>HasExactLocalRepresentation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-robust-gap">
+            <h3>Positive approximation gap</h3>
+            <p>A selected positive ε forced by Bell's three directions after one finite-window averaging chain, then promoted to an error scale at which no local model approximates the quantum correlation.</p>
+            <span class="source-anchor"><code>SelectedApproximationGapAt</code> and <code>HasBellApproximationGap</code></span>
+          </article>
+          <article class="concept-entry" id="concept-scope-illustrations">
+            <h3>Delimiting hidden-variable models</h3>
+            <p>The single-particle, restricted local bipartite, and full nonlocal singlet constructions.</p>
+            <span class="source-anchor"><code>ScopeIllustrations</code></span>
+          </article>
+          <article class="concept-entry" id="concept-distant-influence">
+            <h3>Distant-setting influence</h3>
+            <p>Dependence of at least one response on the other apparatus's setting for some hidden state.</p>
+            <span class="source-anchor"><code>DistantSettingInfluencesRemoteOutcome</code></span>
+          </article>
+          <article class="concept-entry" id="concept-instantaneous-influence">
+            <h3>Instantaneous influence</h3>
+            <p>A directed influence with zero temporal and nonzero spatial separation, obtained only through the spacelike-separation bridge.</p>
+            <span class="source-anchor"><code>InfluenceIsInstantaneous</code></span>
+          </article>
+          <article class="concept-entry" id="concept-lorentz-criterion">
+            <h3>Lorentz causal-direction criterion</h3>
+            <p>The premise that a Lorentz-invariant directed mechanism preserves the influence's causal direction in every inertial frame.</p>
+            <span class="source-anchor"><code>LorentzInvariantInfluencePreservesCausalDirection</code></span>
+          </article>
+          <article class="concept-entry" id="concept-limited-validity">
+            <h3>Limited-validity escape</h3>
+            <p>A tentatively considered, unestablished possibility that quantum predictions fail when analyzer settings change while particles are in flight.</p>
+            <span class="source-anchor"><code>LimitedValidityAlternativeIsTentative</code></span>
+          </article>
+          <article class="concept-entry" id="concept-fast-setting">
+            <h3>Fast-setting experiment</h3>
+            <p>The proposed in-flight setting-change test that can exclude the limited-validity escape in the tested regime.</p>
+            <span class="source-anchor"><code>FastSettingExperimentTestsLimitedValidity</code></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares eight routes and fifty-one semantic claims.
+          Coverage interprets every claim in the paper-local Bell framework and
+          checks each route in its appropriate hypothesis scope. Nonempty result
+          steps use checked <code>ClaimsHold</code> premise maps; later routes may
+          recover actual exact-exclusion or single-particle outputs from their
+          certificates, but never require a discharged EPR candidate. The combined
+          fidelity theorem preserves this distinction rather than asserting that
+          all route outputs are simultaneously true.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Source-route predecessors</th><th>Declared outputs</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>EPR formulation</td><td>—</td><td>Experiment, local responses, correlation form, singlet target, agreement requirement</td><td><span class="status principle">definitions, quantum inputs, locality, derivations</span></td></tr>
+            <tr><td>Single-particle construction</td><td>—</td><td>Pure-spin geometry, hemisphere law, sign rule, equations (5)-(7), concrete account</td><td><span class="status paper-derivation">source construction with explicit imported average</span></td></tr>
+            <tr><td>Exact contradiction</td><td>EPR formulation</td><td>Conditional candidate inequality, actual quantum violation, exact incompatibility</td><td><span class="status paper-derivation">checked algebra, explicit comparison, discharged local candidate</span></td></tr>
+            <tr><td>Scope illustrations</td><td>Exact contradiction, single-particle construction</td><td>Restricted and nonlocal models, hidden-variable possibility, locality as obstruction</td><td><span class="status interpretation">dependent constructions and interpretation</span></td></tr>
+            <tr><td>Robust nonapproximability</td><td>EPR formulation</td><td>No arbitrarily accurate local approximation</td><td><span class="status deferred">selected window/ε, explicit witness bridge, deferred estimates</span></td></tr>
+            <tr><td>Higher-dimensional generalization</td><td>Exact contradiction</td><td>Failure of universal separable predetermination</td><td><span class="status principle">observability assumption and formal transport</span></td></tr>
+            <tr><td>Physical conclusion</td><td>Exact contradiction</td><td>Reproducing supplement implies distant dependence; additional spacetime bridges imply Lorentz incompatibility</td><td><span class="status interpretation">conditional derivation</span></td></tr>
+            <tr><td>Limited-validity alternative</td><td>—</td><td>Tentative limited-validity caveat, fast-setting proposal</td><td><span class="status interpretation">independent experimental alternative</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>EPR route · <code>epr_formulation_route_is_semantically_realized</code></summary><div>Under the locality hypothesis, certifies all seventeen setup and construction steps, including the operational prediction bridge, response realization, local dependence, normalized distribution, quantum law, and agreement requirement. It is not an actual predecessor certificate after the local completion is refuted.</div></details>
+        <details><summary>Single-particle route · <code>single_particle_construction_route_is_semantically_realized</code></summary><div>Certifies the pure-spin geometry, hemisphere distribution, sign rule, zero-probability boundary, equation-(5) average, equation-(6) calibration, equation-(7) expectation, and complete account.</div></details>
+        <details><summary>Exact route · <code>exact_contradiction_route_is_semantically_realized</code></summary><div>Uses the explicit singlet formula and original equation-(13)-(15) derivation inputs to check the candidate inequality as an implication, the actual quantum violation, and the global no-go. No actual reproducing local candidate or EPR certificate is assumed.</div></details>
+        <details><summary>Scope route · <code>scope_illustrations_route_is_semantically_realized</code></summary><div>Recovers the actual exact-exclusion and single-particle outputs. Explicit local-form and singlet-formula inputs support the restricted and nonlocal constructions. The locality-obstruction output contrasts a nonlocal reproducing account with absence of any exact local account; it does not assert operational locality is true.</div></details>
+        <details><summary>Robust route · <code>robust_nonapproximability_route_is_semantically_realized</code></summary><div>Uses an explicitly normalized local correlation candidate and singlet target, without assuming exact agreement, to certify the common finite angular window, averaged correlations, selected ε witness, transferred error, bounded responses, Bell-direction gap, discharged reductio, and nonapproximability. It does not consume an actual EPR certificate.</div></details>
+        <details><summary>Higher-dimensional route · <code>higher_dimensional_route_is_semantically_realized</code></summary><div>Recovers the exact no-go from checked premises and certifies the observability premise, two-dimensional reduction, and incompatible higher-dimensional state.</div></details>
+        <details><summary>Physical route · <code>physical_conclusion_route_is_semantically_realized</code></summary><div>Recovers only actual exact exclusion. Its outputs are implications about a proposed deterministic reproducing supplement. A separated experiment and explicit averaging, instantaneity, and causal-direction bridges remain separate inputs; no actual EPR candidate, signalling speed, or unconditional Lorentz failure is supplied by the no-go certificate.</div></details>
+        <details><summary>Limited-validity route · <code>limited_validity_alternative_route_is_semantically_realized</code></summary><div>Uses the shared epistemic-status vocabulary to certify Bell's tentative alternative and the proposed fast-setting test without consuming the Lorentz certificate.</div></details>
+
+        <div class="logic-note">
+          <h3>Dependency audits</h3>
+          <p>
+            <code>route_semantic_realization_is_exhaustive</code> covers all eight
+            routes. <code>robust_reductio_is_route_local</code> and
+            <code>robust_reductio_is_discharged_from_route_output</code> prevent
+            the temporary approximation supposition from leaking into the
+            conclusion. The paper-local semantics also require an explicit
+            selector from arbitrary accuracy to the concrete local model and
+            ε used by equations (18)–(21).
+            <code>exact_bell_inequality_is_independent_of_deferred_calculation</code>
+            records that equation (15) is checked algebra. Further audits retain
+            matching-measurement availability, model realization, independent
+            probability normalization, the section-III average/calibration
+            chain, the separated experiment, and the causal direction criterion
+            as genuine dependencies. <code>routes_have_exact_predecessor_graph</code>,
+            <code>source_contracts_are_independent_hypotheses</code>,
+            <code>result_steps_apply_exact_semantic_inputs</code>,
+            <code>dependent_steps_name_inherited_outputs</code>, and
+            <code>dependent_routes_consume_certified_predecessor_outputs</code>
+            harden route composition and forbid direct certificate-to-atom
+            extraction; <code>limited_validity_alternative_is_not_a_lorentz_consequence</code>
+            keeps Bell's final alternative independent.
+          </p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>
+          J. S. Bell, <em>On the Einstein Podolsky Rosen Paradox</em> (1964),
+          §§I–VI, pp. 195–200. All section, page, equation, and provenance
+          locators above are stored in <code>SourceMap.lean</code>.
+        </p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems before section-III refinement (59)</h3>
+            <p class="identifier-run"><code>bell_epr_route_realizes_structural_correlation_explanation</code><span aria-hidden="true"> · </span><code>bellRemoteCorrelationDerivationObtains</code><span aria-hidden="true"> · </span><code>singlet_inputs_realize_source_structural_remote_correlation_explanation</code></p>
+            <p class="identifier-run"><code>bell_directions_are_unit</code><span aria-hidden="true"> · </span><code>bell_directions_have_paper_dot_products</code><span aria-hidden="true"> · </span><code>concrete_singlet_correlation_violates_bell_1964</code><span aria-hidden="true"> · </span><code>bell_local_responses_make_factorization_route_applicable</code><span aria-hidden="true"> · </span><code>bell_local_responses_establish_deterministic_local_response</code><span aria-hidden="true"> · </span><code>bell_local_responses_realize_every_shared_claim</code><span aria-hidden="true"> · </span><code>local_responses_realize_generic_factorization</code><span aria-hidden="true"> · </span><code>bell_local_responses_have_rectangular_joint_support</code><span aria-hidden="true"> · </span><code>bell_local_responses_realize_total_no_signalling_support</code><span aria-hidden="true"> · </span><code>deterministic_local_response_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>bell_local_response_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>bell_local_response_route_establishes_theory_model_grounded_response</code><span aria-hidden="true"> · </span><code>grounded_bell_local_response_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>remote_correlation_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>bell_inputs_realize_selected_remote_correlation_setup</code><span aria-hidden="true"> · </span><code>remote_correlation_model_retains_singlet_experiment_and_stage_data</code><span aria-hidden="true"> · </span><code>model_responses_are_dichotomic</code><span aria-hidden="true"> · </span><code>local_factorization_excludes_distant_setting_influence</code><span aria-hidden="true"> · </span><code>epr_predetermination</code><span aria-hidden="true"> · </span><code>matching_measurements_available_in_experiment</code><span aria-hidden="true"> · </span><code>matching_measurement_and_anticorrelation_give_predictability</code><span aria-hidden="true"> · </span><code>operational_locality_gives_remote_non_disturbance</code><span aria-hidden="true"> · </span><code>bell_epr_inputs_make_shared_remote_correlation_route_applicable</code><span aria-hidden="true"> · </span><code>bell_epr_route_realizes_shared_remote_correlation_prediction</code><span aria-hidden="true"> · </span><code>bell_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>bell_epr_route_establishes_theory_model_grounded_remote_prediction</code><span aria-hidden="true"> · </span><code>grounded_bell_remote_prediction_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>epr_requires_more_complete_state_specification</code><span aria-hidden="true"> · </span><code>epr_predetermination_realized_by_candidate_model_is_local</code><span aria-hidden="true"> · </span><code>dichotomic_response_product_difference</code><span aria-hidden="true"> · </span><code>single_response_average_satisfies_bell_inequality</code><span aria-hidden="true"> · </span><code>represented_single_response_form_satisfies_bell_inequality</code><span aria-hidden="true"> · </span><code>signed_counterexample_average_preserves_subtraction</code><span aria-hidden="true"> · </span><code>signed_counterexample_average_preserves_constants</code><span aria-hidden="true"> · </span><code>signed_counterexample_has_single_response_form</code><span aria-hidden="true"> · </span><code>signed_counterexample_violates_bell_inequality</code><span aria-hidden="true"> · </span><code>signed_counterexample_fails_absolute_average_bound</code><span aria-hidden="true"> · </span><code>exact_agreement_transfers_bell_inequality</code><span aria-hidden="true"> · </span><code>violation_excludes_bell_inequality</code><span aria-hidden="true"> · </span><code>reproducing_local_model_satisfies_bell_inequality</code><span aria-hidden="true"> · </span><code>no_exact_local_representation</code><span aria-hidden="true"> · </span><code>no_exact_local_representation_from_original_derivation</code><span aria-hidden="true"> · </span><code>no_arbitrarily_accurate_local_approximation</code><span aria-hidden="true"> · </span><code>scope_illustrations_preserve_hidden_variable_possibility</code><span aria-hidden="true"> · </span><code>nonlocal_singlet_illustration_identifies_locality_as_obstruction</code><span aria-hidden="true"> · </span><code>higher_dimensional_separable_predetermination_fails</code><span aria-hidden="true"> · </span><code>every_reproducing_completion_is_nonlocal</code><span aria-hidden="true"> · </span><code>deterministic_supplement_without_distant_influence_is_local</code><span aria-hidden="true"> · </span><code>reproducing_completion_requires_distant_influence</code><span aria-hidden="true"> · </span><code>reproducing_completion_requires_instantaneous_influence</code><span aria-hidden="true"> · </span><code>instantaneous_influence_reverses_causal_order_in_some_inertial_frame</code><span aria-hidden="true"> · </span><code>reproducing_completion_is_not_lorentz_invariant</code><span aria-hidden="true"> · </span><code>fast_setting_experiment_excludes_limited_validity_escape</code><span aria-hidden="true"> · </span><code>perfect_anticorrelation_alone_does_not_supply_operational_predictability</code><span aria-hidden="true"> · </span><code>predetermined_responses_do_not_realize_an_arbitrary_candidate_model</code><span aria-hidden="true"> · </span><code>distant_influence_does_not_by_itself_imply_instantaneous_propagation</code></p>
+            <p class="identifier-run"><strong>Selected response setup:</strong> <code>bell_inputs_realize_selected_deterministic_response_setup</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Averaged-setting refinement (1)</h3>
+            <p class="identifier-run"><code>selected_approximation_gap_supplies_bell_gap</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems before section-III refinement (8)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>epr_formulation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>scope_illustrations_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>exact_contradiction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>robust_nonapproximability_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>higher_dimensional_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>physical_conclusion_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems before section-III refinement (12)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>robust_reductio_is_route_local</code><span aria-hidden="true"> · </span><code>robust_reductio_is_discharged_from_route_output</code><span aria-hidden="true"> · </span><code>exact_bell_inequality_is_independent_of_deferred_calculation</code><span aria-hidden="true"> · </span><code>local_response_dependence_uses_epr_predetermination_and_model_realization</code><span aria-hidden="true"> · </span><code>perfect_predictability_depends_on_matching_measurement_availability</code><span aria-hidden="true"> · </span><code>probability_normalization_is_not_inferred_from_hidden_parameter_generality</code><span aria-hidden="true"> · </span><code>instantaneous_conclusion_depends_on_experiment_setup</code><span aria-hidden="true"> · </span><code>lorentz_conclusion_depends_on_experiment_setup</code><span aria-hidden="true"> · </span><code>lorentz_conclusion_depends_on_causal_direction_criterion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms before section-III refinement (41)</h3>
+            <p class="identifier-run"><code>separatedSpinSingletExperiment</code><span aria-hidden="true"> · </span><code>equalSettingOutcomesPerfectlyAnticorrelated</code><span aria-hidden="true"> · </span><code>sameComponentMeasurementAvailableForEveryChosenDirection</code><span aria-hidden="true"> · </span><code>distantMagnetOrientationDoesNotAffectLocalResult</code><span aria-hidden="true"> · </span><code>anyChosenRemoteSpinResultPredictableInAdvance</code><span aria-hidden="true"> · </span><code>allPossibleSpinComponentResultsPredetermined</code><span aria-hidden="true"> · </span><code>wavefunctionDoesNotDetermineIndividualResult</code><span aria-hidden="true"> · </span><code>moreCompleteStateSpecificationPossible</code><span aria-hidden="true"> · </span><code>hiddenParameterMayBeArbitraryCollection</code><span aria-hidden="true"> · </span><code>outcomeFunctionsTakeValuesPlusOrMinusOne</code><span aria-hidden="true"> · </span><code>candidateModelRealizesEPRPredeterminedResponses</code><span aria-hidden="true"> · </span><code>eachOutcomeDependsOnlyOnLocalSettingAndHiddenState</code><span aria-hidden="true"> · </span><code>hiddenStateDistributionNormalized</code><span aria-hidden="true"> · </span><code>correlationHasLocalHiddenVariableFormEq2</code><span aria-hidden="true"> · </span><code>singletCorrelationEqualsNegativeDotProductEq3</code><span aria-hidden="true"> · </span><code>completionRetainsQuantumCorrelationPrediction</code><span aria-hidden="true"> · </span><code>hiddenVariableAccountExists</code><span aria-hidden="true"> · </span><code>hiddenVariablesAloneAreNotExcluded</code><span aria-hidden="true"> · </span><code>localityIsEssentialDifficulty</code><span aria-hidden="true"> · </span><code>sameSettingSingletCorrelationEqualsMinusOne</code><span aria-hidden="true"> · </span><code>oppositeOutcomesAlmostEverywhereEq13</code><span aria-hidden="true"> · </span><code>correlationRewrittenUsingOneOutcomeFunctionEq14</code><span aria-hidden="true"> · </span><code>singleResponseAverageObeysNormalizedPositiveLinearity</code><span aria-hidden="true"> · </span><code>bellInequalityEq15</code><span aria-hidden="true"> · </span><code>singletCorrelationViolatesBellInequality</code><span aria-hidden="true"> · </span><code>exactLocalHiddenVariableRepresentationExists</code><span aria-hidden="true"> · </span><code>averagedSettingCorrelationsIntroduced</code><span aria-hidden="true"> · </span><code>uniformlyAccurateLocalApproximationExists</code><span aria-hidden="true"> · </span><code>averagedApproximationEstimateEqs18To21</code><span aria-hidden="true"> · </span><code>approximationErrorLowerBoundEq22</code><span aria-hidden="true"> · </span><code>arbitrarilyCloseLocalApproximationExists</code><span aria-hidden="true"> · </span><code>everyCompleteHermitianOperatorIsObservable</code><span aria-hidden="true"> · </span><code>higherDimensionalSystemsContainAnalogousTwoDimensionalSubspaces</code><span aria-hidden="true"> · </span><code>separablePredeterminationCompatibleWithAllQuantumStates</code><span aria-hidden="true"> · </span><code>deterministicSupplementReproducesQuantumCorrelations</code><span aria-hidden="true"> · </span><code>distantSettingCanInfluenceRemoteReading</code><span aria-hidden="true"> · </span><code>influenceMustPropagateInstantaneously</code><span aria-hidden="true"> · </span><code>lorentzInvariantInfluencePreservesCausalDirection</code><span aria-hidden="true"> · </span><code>supplementedTheoryIsLorentzInvariant</code><span aria-hidden="true"> · </span><code>quantumPredictionsMayHaveLimitedValidity</code><span aria-hidden="true"> · </span><code>fastSettingChangeExperimentIsCrucial</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers before section-III refinement (44)</h3>
+            <p class="identifier-run"><code>experimentSetup</code><span aria-hidden="true"> · </span><code>perfectAnticorrelation</code><span aria-hidden="true"> · </span><code>matchingMeasurementAvailability</code><span aria-hidden="true"> · </span><code>localityHypothesis</code><span aria-hidden="true"> · </span><code>perfectPredictability</code><span aria-hidden="true"> · </span><code>predeterminationInference</code><span aria-hidden="true"> · </span><code>predeterminedOutcomes</code><span aria-hidden="true"> · </span><code>wavefunctionIndividualLimitation</code><span aria-hidden="true"> · </span><code>moreCompleteSpecification</code><span aria-hidden="true"> · </span><code>hiddenParameterGenerality</code><span aria-hidden="true"> · </span><code>binaryOutcomeFunctions</code><span aria-hidden="true"> · </span><code>predeterminedResponseRealization</code><span aria-hidden="true"> · </span><code>localOutcomeDependence</code><span aria-hidden="true"> · </span><code>normalizedDistribution</code><span aria-hidden="true"> · </span><code>localCorrelationForm</code><span aria-hidden="true"> · </span><code>singletQuantumCorrelation</code><span aria-hidden="true"> · </span><code>statisticalAgreementRequirement</code><span aria-hidden="true"> · </span><code>singleParticleIllustration</code><span aria-hidden="true"> · </span><code>restrictedCorrelationIllustration</code><span aria-hidden="true"> · </span><code>nonlocalCorrelationIllustration</code><span aria-hidden="true"> · </span><code>hiddenVariablesNotExcluded</code><span aria-hidden="true"> · </span><code>localityEssential</code><span aria-hidden="true"> · </span><code>sameSettingQuantumMinimum</code><span aria-hidden="true"> · </span><code>outcomeOpposition</code><span aria-hidden="true"> · </span><code>correlationRewrite</code><span aria-hidden="true"> · </span><code>hiddenAverageLaws</code><span aria-hidden="true"> · </span><code>bellInequality</code><span aria-hidden="true"> · </span><code>quantumViolation</code><span aria-hidden="true"> · </span><code>exactIncompatibility</code><span aria-hidden="true"> · </span><code>averagedCorrelationSetup</code><span aria-hidden="true"> · </span><code>uniformApproximationHypothesis</code><span aria-hidden="true"> · </span><code>averagedApproximationEstimate</code><span aria-hidden="true"> · </span><code>approximationLowerBound</code><span aria-hidden="true"> · </span><code>arbitraryCloseApproximationImpossible</code><span aria-hidden="true"> · </span><code>observabilityAssumption</code><span aria-hidden="true"> · </span><code>twoDimensionalSubspaceReduction</code><span aria-hidden="true"> · </span><code>higherDimensionalIncompatibility</code><span aria-hidden="true"> · </span><code>deterministicSupplementCondition</code><span aria-hidden="true"> · </span><code>remoteInfluenceRequired</code><span aria-hidden="true"> · </span><code>instantaneousInfluence</code><span aria-hidden="true"> · </span><code>lorentzCausalDirectionCriterion</code><span aria-hidden="true"> · </span><code>lorentzIncompatibility</code><span aria-hidden="true"> · </span><code>limitedValidityCaveat</code><span aria-hidden="true"> · </span><code>fastSettingExperiment</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers before section-III refinement (44)</h3>
+            <p class="identifier-run"><code>specifyExperiment</code><span aria-hidden="true"> · </span><code>statePerfectAnticorrelation</code><span aria-hidden="true"> · </span><code>stateMatchingMeasurementAvailability</code><span aria-hidden="true"> · </span><code>stateLocalityHypothesis</code><span aria-hidden="true"> · </span><code>inferPerfectPredictability</code><span aria-hidden="true"> · </span><code>formulatePredeterminationInference</code><span aria-hidden="true"> · </span><code>inferPredeterminedOutcomes</code><span aria-hidden="true"> · </span><code>stateWavefunctionLimitation</code><span aria-hidden="true"> · </span><code>inferMoreCompleteSpecification</code><span aria-hidden="true"> · </span><code>generalizeHiddenParameter</code><span aria-hidden="true"> · </span><code>defineBinaryOutcomeFunctions</code><span aria-hidden="true"> · </span><code>statePredeterminedResponseRealization</code><span aria-hidden="true"> · </span><code>encodeLocalOutcomeDependence</code><span aria-hidden="true"> · </span><code>normalizeHiddenDistribution</code><span aria-hidden="true"> · </span><code>defineLocalCorrelation</code><span aria-hidden="true"> · </span><code>stateSingletQuantumCorrelation</code><span aria-hidden="true"> · </span><code>requireStatisticalAgreement</code><span aria-hidden="true"> · </span><code>constructSingleParticleModel</code><span aria-hidden="true"> · </span><code>constructRestrictedCorrelationModel</code><span aria-hidden="true"> · </span><code>constructNonlocalCorrelationModel</code><span aria-hidden="true"> · </span><code>delimitHiddenVariableNoGo</code><span aria-hidden="true"> · </span><code>identifyLocalityAsEssential</code><span aria-hidden="true"> · </span><code>specializeSameSettingCorrelation</code><span aria-hidden="true"> · </span><code>inferOutcomeOpposition</code><span aria-hidden="true"> · </span><code>rewriteCorrelation</code><span aria-hidden="true"> · </span><code>stateHiddenAverageLaws</code><span aria-hidden="true"> · </span><code>deriveBellInequality</code><span aria-hidden="true"> · </span><code>evaluateQuantumViolation</code><span aria-hidden="true"> · </span><code>concludeExactIncompatibility</code><span aria-hidden="true"> · </span><code>introduceAveragedCorrelations</code><span aria-hidden="true"> · </span><code>supposeUniformApproximation</code><span aria-hidden="true"> · </span><code>deriveAveragedEstimate</code><span aria-hidden="true"> · </span><code>deriveApproximationLowerBound</code><span aria-hidden="true"> · </span><code>concludeNonapproximability</code><span aria-hidden="true"> · </span><code>stateObservabilityAssumption</code><span aria-hidden="true"> · </span><code>reduceToTwoDimensionalSubspaces</code><span aria-hidden="true"> · </span><code>generalizeIncompatibility</code><span aria-hidden="true"> · </span><code>stateDeterministicSupplementCondition</code><span aria-hidden="true"> · </span><code>inferRemoteInfluence</code><span aria-hidden="true"> · </span><code>inferInstantaneousInfluence</code><span aria-hidden="true"> · </span><code>stateLorentzCausalDirectionCriterion</code><span aria-hidden="true"> · </span><code>inferLorentzIncompatibility</code><span aria-hidden="true"> · </span><code>recordLimitedValidityCaveat</code><span aria-hidden="true"> · </span><code>identifyFastSettingExperiment</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers before section-III refinement (6)</h3>
+            <p class="identifier-run"><code>eprFormulation</code><span aria-hidden="true"> · </span><code>scopeIllustrations</code><span aria-hidden="true"> · </span><code>exactContradiction</code><span aria-hidden="true"> · </span><code>robustNonapproximability</code><span aria-hidden="true"> · </span><code>higherDimensionalGeneralization</code><span aria-hidden="true"> · </span><code>physicalConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds before section-III refinement (6)</h3>
+            <p class="identifier-run"><code>conceptualDerivation</code><span aria-hidden="true"> · </span><code>delimitingExamples</code><span aria-hidden="true"> · </span><code>exactNoGo</code><span aria-hidden="true"> · </span><code>robustNoGo</code><span aria-hidden="true"> · </span><code>formalExtension</code><span aria-hidden="true"> · </span><code>conditionalPhysicalConsequence</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Section-III refinement and traceability additions</h3>
+            <p><strong>Totals after refinement.</strong> 66 primary semantic theorems, 10 coverage theorems, 20 source-map audit theorems, 48 atoms, 51 claims, 51 steps, 8 routes, and 8 route kinds.</p>
+            <p class="identifier-run"><strong>Primary theorems:</strong> <code>single_spin_average_and_rotation_calibration_reproduce_quantum_expectation</code><span aria-hidden="true"> · </span><code>single_spin_hemisphere_rotation_reproduces_quantum_expectation</code><span aria-hidden="true"> · </span><code>single_spin_construction_exhibits_hidden_variable_account</code><span aria-hidden="true"> · </span><code>rotation_calibration_without_hemisphere_average_does_not_supply_expectation</code><span aria-hidden="true"> · </span><code>bell_local_responses_exhibit_nonvacuous_shared_factorization</code><span aria-hidden="true"> · </span><code>bell_epr_route_exhibits_nonvacuous_shared_remote_correlation</code></p>
+            <p class="identifier-run"><strong>Coverage:</strong> <code>single_particle_construction_route_is_semantically_realized</code></p>
+            <p class="identifier-run"><strong>Source-map audits:</strong> <code>single_particle_expectation_uses_average_and_rotation_calibration</code><span aria-hidden="true"> · </span><code>single_particle_account_retains_source_construction</code></p>
+            <p class="identifier-run"><strong>Atoms:</strong> <code>singleParticlePureSpinGeometry</code><span aria-hidden="true"> · </span><code>singleParticleUniformHemisphereLaw</code><span aria-hidden="true"> · </span><code>singleParticleRotatedSignResponseEq4</code><span aria-hidden="true"> · </span><code>singleParticleBoundaryHasZeroWeight</code><span aria-hidden="true"> · </span><code>singleParticleHemisphereAverageEq5</code><span aria-hidden="true"> · </span><code>singleParticleRotationCalibrationEq6</code><span aria-hidden="true"> · </span><code>singleParticleQuantumExpectationEq7</code></p>
+            <p class="identifier-run"><strong>Claims:</strong> <code>singleParticlePureStateGeometry</code><span aria-hidden="true"> · </span><code>singleParticleHemisphereLaw</code><span aria-hidden="true"> · </span><code>singleParticleSignResponse</code><span aria-hidden="true"> · </span><code>singleParticleZeroBoundary</code><span aria-hidden="true"> · </span><code>singleParticleAverage</code><span aria-hidden="true"> · </span><code>singleParticleRotationCalibration</code><span aria-hidden="true"> · </span><code>singleParticleExpectation</code></p>
+            <p class="identifier-run"><strong>Steps:</strong> <code>stateSingleParticlePureStateGeometry</code><span aria-hidden="true"> · </span><code>stateSingleParticleHemisphereLaw</code><span aria-hidden="true"> · </span><code>defineSingleParticleSignResponse</code><span aria-hidden="true"> · </span><code>recordSingleParticleZeroBoundary</code><span aria-hidden="true"> · </span><code>calculateSingleParticleAverage</code><span aria-hidden="true"> · </span><code>calibrateSingleParticleRotation</code><span aria-hidden="true"> · </span><code>deriveSingleParticleExpectation</code></p>
+            <p class="identifier-run"><strong>Route:</strong> <code>singleParticleConstruction</code><span aria-hidden="true"> · </span><strong>Kind:</strong> <code>constructiveExample</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Final-paragraph epistemic and route-composition refinement</h3>
+            <p class="identifier-run"><strong>Primary theorems:</strong> <code>tentative_limited_validity_retains_possibility_and_nonestablishment</code><span aria-hidden="true"> · </span><code>tentative_limited_validity_does_not_assert_actual_failure</code></p>
+            <p class="identifier-run"><strong>Coverage:</strong> <code>limited_validity_alternative_route_is_semantically_realized</code></p>
+            <p class="identifier-run"><strong>Source-map audits:</strong> <code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>dependent_steps_name_inherited_outputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>limited_validity_alternative_is_not_a_lorentz_consequence</code></p>
+            <p class="identifier-run"><strong>Route:</strong> <code>limitedValidityAlternative</code><span aria-hidden="true"> · </span><strong>Kind:</strong> <code>experimentalAlternative</code></p>
+          </div>
+        </div>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (100)</h3><p class="identifier-run"><code>bell_directions_are_unit</code>, <code>bell_directions_have_paper_dot_products</code>, <code>singleSpinOutcomeValue_preserves_generic_encoding</code>, <code>single_spin_average_and_rotation_calibration_reproduce_quantum_expectation</code>, <code>single_spin_hemisphere_rotation_reproduces_quantum_expectation</code>, <code>singlet_correlation_violates_at_bell_directions</code>, <code>concrete_singlet_correlation_violates_bell_1964</code>, <code>bell_local_responses_make_factorization_route_applicable</code>, <code>bell_local_responses_establish_deterministic_local_response</code>, <code>bell_local_responses_realize_structural_deterministic_local_response_explanation</code>, <code>bell_local_responses_realize_every_shared_claim</code>, <code>local_responses_realize_generic_factorization</code>, <code>bell_hidden_state_realizes_common_cause_support_screening</code>, <code>bell_local_responses_have_rectangular_joint_support</code>, <code>bell_local_responses_realize_total_no_signalling_support</code>, <code>bell_local_responses_exhibit_nonvacuous_shared_factorization</code>, <code>bell_deterministic_local_response_source_derivation_makes_shared_route_applicable</code>, <code>bell_source_inputs_realize_source_structural_deterministic_local_response_explanation</code>, <code>deterministic_local_response_model_retains_paper_semantics</code>, <code>bell_inputs_realize_selected_deterministic_response_setup</code>, <code>bell_local_response_model_inputs_establish_theory_model_grounding</code>, <code>bell_local_response_route_establishes_theory_model_grounded_response</code>, <code>grounded_bell_local_response_transfers_every_shared_claim</code>, <code>agreement_transfers_perfect_anticorrelation</code>, <code>selected_approximation_gap_exposes_printed_threshold</code>, <code>selected_approximation_gap_supplies_bell_gap</code>, <code>remote_correlation_model_retains_paper_semantics</code>, <code>bell_remote_correlation_model_ignores_physical_admissibility</code>, <code>bell_inputs_realize_selected_remote_correlation_setup</code>, <code>remote_correlation_model_retains_singlet_experiment_and_stage_data</code>, <code>single_spin_construction_exhibits_hidden_variable_account</code>, <code>no_distant_setting_influence_iff_local_response_dependence</code>, <code>tentative_limited_validity_retains_possibility_and_nonestablishment</code>, <code>model_responses_are_dichotomic</code>, <code>deterministic_correlation_supplement_iff_source_conditions</code>, <code>local_factorization_excludes_distant_setting_influence</code>, <code>epr_predetermination</code>, <code>epr_predetermination_exposes_inhabited_state_and_distinct_settings</code>, <code>matching_measurements_available_in_experiment</code>, <code>matching_measurement_and_anticorrelation_give_predictability</code>, <code>operational_locality_gives_remote_non_disturbance</code>, <code>bell_epr_inputs_make_shared_remote_correlation_route_applicable</code>, <code>bell_epr_route_realizes_structural_correlation_explanation</code>, <code>singlet_inputs_realize_source_structural_remote_correlation_explanation</code>, <code>bell_epr_route_realizes_shared_remote_correlation_prediction</code>, <code>bell_epr_route_exhibits_nonvacuous_shared_remote_correlation</code>, <code>bell_model_inputs_establish_theory_model_grounding</code>, <code>bell_epr_route_establishes_theory_model_grounded_remote_prediction</code>, <code>grounded_bell_remote_prediction_transfers_every_shared_claim</code>, <code>epr_requires_more_complete_state_specification</code>, <code>epr_predetermination_realized_by_candidate_model_is_local</code>, <code>epr_predetermination_establishes_nonvacuous_candidate_local_response</code>, <code>epr_predetermination_exhibits_nonvacuous_candidate_local_response</code>, <code>bell_remote_prediction_and_predetermination_realize_nonvacuous_local_response</code>, <code>dichotomic_response_product_difference</code>, <code>bell_response_average_laws_of_all_function_laws</code>, <code>single_response_average_satisfies_bell_inequality</code>, <code>represented_single_response_form_satisfies_bell_inequality</code>, <code>signed_counterexample_average_preserves_subtraction</code>, <code>signed_counterexample_average_preserves_constants</code>, <code>signed_counterexample_has_single_response_form</code>, <code>signed_counterexample_violates_bell_inequality</code>, <code>signed_counterexample_fails_absolute_average_bound</code>, <code>exact_agreement_transfers_bell_inequality</code>, <code>violation_excludes_bell_inequality</code>, <code>reproducing_local_model_satisfies_bell_inequality</code>, <code>no_exact_local_representation</code>, <code>no_exact_local_representation_from_original_derivation</code>, <code>no_arbitrarily_accurate_local_approximation</code>, <code>scope_illustrations_preserve_hidden_variable_possibility</code>, <code>nonlocal_singlet_illustration_identifies_locality_as_obstruction</code>, <code>higher_dimensional_separable_predetermination_fails</code>, <code>every_reproducing_completion_is_nonlocal</code>, <code>deterministic_supplement_without_distant_influence_is_local</code>, <code>reproducing_completion_requires_distant_influence</code>, <code>reproducing_completion_requires_instantaneous_influence</code>, <code>instantaneous_influence_reverses_causal_order_in_some_inertial_frame</code>, <code>reproducing_completion_is_not_lorentz_invariant</code>, <code>fast_setting_experiment_excludes_limited_validity_escape</code>, <code>positive_scales_do_not_establish_equation_twenty_two_lower_bound</code>, <code>tentative_limited_validity_does_not_assert_actual_failure</code>, <code>rotation_calibration_without_hemisphere_average_does_not_supply_expectation</code>, <code>perfect_anticorrelation_alone_does_not_supply_operational_predictability</code>, <code>predetermined_responses_do_not_realize_an_arbitrary_candidate_model</code>, <code>empty_hidden_state_response_functions_do_not_establish_predetermination</code>, <code>empty_setting_response_functions_do_not_establish_predetermination</code>, <code>singleton_setting_response_functions_do_not_establish_predetermination</code>, <code>distant_influence_does_not_by_itself_imply_instantaneous_propagation</code>, <code>axisState_isDensity</code>, <code>isotropicMixture_admissible</code>, <code>isotropicState_separable</code>, <code>isotropicState_matrix</code>, <code>actual_singlet_correlation_is_equation_three</code>, <code>observable_traceless</code>, <code>identity_has_zero_spin_correlation</code>, <code>actual_isotropic_product_mixture_is_equation_eleven</code>, <code>source_equation_eleven_is_realized</code>, <code>isotropicState_marginals</code>, <code>equal_local_states_do_not_fix_singlet_correlations</code>, <code>actual_density_matrix_violates_the_original_bell_inequality</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (12)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>epr_formulation_route_is_semantically_realized</code>, <code>single_particle_construction_route_is_semantically_realized</code>, <code>scope_illustrations_route_is_semantically_realized</code>, <code>exact_contradiction_route_is_semantically_realized</code>, <code>robust_nonapproximability_route_is_semantically_realized</code>, <code>higher_dimensional_route_is_semantically_realized</code>, <code>physical_conclusion_route_is_semantically_realized</code>, <code>limited_validity_alternative_route_is_semantically_realized</code>, <code>route_semantic_realization_is_exhaustive</code>, <code>common_probability_law_certifies_exact_source_route</code>, <code>common_probability_law_certifies_physical_source_route</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (20)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>source_contracts_are_independent_hypotheses</code>, <code>result_steps_apply_exact_semantic_inputs</code>, <code>dependent_steps_name_inherited_outputs</code>, <code>dependent_routes_consume_certified_predecessor_outputs</code>, <code>limited_validity_alternative_is_not_a_lorentz_consequence</code>, <code>robust_reductio_is_route_local</code>, <code>robust_reductio_is_discharged_from_route_output</code>, <code>exact_bell_inequality_is_independent_of_deferred_calculation</code>, <code>local_response_dependence_uses_epr_predetermination_and_model_realization</code>, <code>perfect_predictability_depends_on_matching_measurement_availability</code>, <code>probability_normalization_is_not_inferred_from_hidden_parameter_generality</code>, <code>single_particle_expectation_uses_average_and_rotation_calibration</code>, <code>single_particle_account_retains_source_construction</code>, <code>instantaneous_conclusion_depends_on_experiment_setup</code>, <code>lorentz_conclusion_depends_on_experiment_setup</code>, <code>lorentz_conclusion_depends_on_causal_direction_criterion</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (49)</h3><p class="identifier-run"><code>separatedSpinSingletExperiment</code>, <code>equalSettingOutcomesPerfectlyAnticorrelated</code>, <code>sameComponentMeasurementAvailableForEveryChosenDirection</code>, <code>distantMagnetOrientationDoesNotAffectLocalResult</code>, <code>anyChosenRemoteSpinResultPredictableInAdvance</code>, <code>allPossibleSpinComponentResultsPredetermined</code>, <code>wavefunctionDoesNotDetermineIndividualResult</code>, <code>moreCompleteStateSpecificationPossible</code>, <code>hiddenParameterMayBeArbitraryCollection</code>, <code>outcomeFunctionsTakeValuesPlusOrMinusOne</code>, <code>candidateModelRealizesEPRPredeterminedResponses</code>, <code>eachOutcomeDependsOnlyOnLocalSettingAndHiddenState</code>, <code>hiddenStateDistributionNormalized</code>, <code>correlationHasLocalHiddenVariableFormEq2</code>, <code>singletCorrelationEqualsNegativeDotProductEq3</code>, <code>completionRetainsQuantumCorrelationPrediction</code>, <code>singleParticlePureSpinGeometry</code>, <code>singleParticleUniformHemisphereLaw</code>, <code>singleParticleRotatedSignResponseEq4</code>, <code>singleParticleBoundaryHasZeroWeight</code>, <code>singleParticleHemisphereAverageEq5</code>, <code>singleParticleRotationCalibrationEq6</code>, <code>singleParticleQuantumExpectationEq7</code>, <code>isotropicProductMixtureCorrelationEq11</code>, <code>hiddenVariableAccountExists</code>, <code>hiddenVariablesAloneAreNotExcluded</code>, <code>localityIsEssentialDifficulty</code>, <code>sameSettingSingletCorrelationEqualsMinusOne</code>, <code>oppositeOutcomesAlmostEverywhereEq13</code>, <code>correlationRewrittenUsingOneOutcomeFunctionEq14</code>, <code>singleResponseAverageObeysNormalizedPositiveLinearity</code>, <code>bellInequalityEq15</code>, <code>singletCorrelationViolatesBellInequality</code>, <code>exactLocalHiddenVariableRepresentationExists</code>, <code>averagedSettingCorrelationsIntroduced</code>, <code>uniformlyAccurateLocalApproximationExists</code>, <code>averagedApproximationEstimateEqs18To21</code>, <code>approximationErrorLowerBoundEq22</code>, <code>arbitrarilyCloseLocalApproximationExists</code>, <code>everyCompleteHermitianOperatorIsObservable</code>, <code>higherDimensionalSystemsContainAnalogousTwoDimensionalSubspaces</code>, <code>separablePredeterminationCompatibleWithAllQuantumStates</code>, <code>deterministicSupplementReproducesQuantumCorrelations</code>, <code>distantSettingCanInfluenceRemoteReading</code>, <code>influenceMustPropagateInstantaneously</code>, <code>lorentzInvariantInfluencePreservesCausalDirection</code>, <code>supplementedTheoryIsLorentzInvariant</code>, <code>quantumPredictionsMayHaveLimitedValidity</code>, <code>fastSettingChangeExperimentIsCrucial</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (52)</h3><p class="identifier-run"><code>experimentSetup</code>, <code>perfectAnticorrelation</code>, <code>matchingMeasurementAvailability</code>, <code>localityHypothesis</code>, <code>perfectPredictability</code>, <code>predeterminationInference</code>, <code>predeterminedOutcomes</code>, <code>wavefunctionIndividualLimitation</code>, <code>moreCompleteSpecification</code>, <code>hiddenParameterGenerality</code>, <code>binaryOutcomeFunctions</code>, <code>predeterminedResponseRealization</code>, <code>localOutcomeDependence</code>, <code>normalizedDistribution</code>, <code>localCorrelationForm</code>, <code>singletQuantumCorrelation</code>, <code>statisticalAgreementRequirement</code>, <code>singleParticlePureStateGeometry</code>, <code>singleParticleHemisphereLaw</code>, <code>singleParticleSignResponse</code>, <code>singleParticleZeroBoundary</code>, <code>singleParticleAverage</code>, <code>singleParticleRotationCalibration</code>, <code>singleParticleExpectation</code>, <code>singleParticleIllustration</code>, <code>restrictedCorrelationIllustration</code>, <code>isotropicProductMixtureComparison</code>, <code>nonlocalCorrelationIllustration</code>, <code>hiddenVariablesNotExcluded</code>, <code>localityEssential</code>, <code>sameSettingQuantumMinimum</code>, <code>outcomeOpposition</code>, <code>correlationRewrite</code>, <code>hiddenAverageLaws</code>, <code>bellInequality</code>, <code>quantumViolation</code>, <code>exactIncompatibility</code>, <code>averagedCorrelationSetup</code>, <code>uniformApproximationHypothesis</code>, <code>averagedApproximationEstimate</code>, <code>approximationLowerBound</code>, <code>arbitraryCloseApproximationImpossible</code>, <code>observabilityAssumption</code>, <code>twoDimensionalSubspaceReduction</code>, <code>higherDimensionalIncompatibility</code>, <code>deterministicSupplementCondition</code>, <code>remoteInfluenceRequired</code>, <code>instantaneousInfluence</code>, <code>lorentzCausalDirectionCriterion</code>, <code>lorentzIncompatibility</code>, <code>limitedValidityCaveat</code>, <code>fastSettingExperiment</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (52)</h3><p class="identifier-run"><code>specifyExperiment</code>, <code>statePerfectAnticorrelation</code>, <code>stateMatchingMeasurementAvailability</code>, <code>stateLocalityHypothesis</code>, <code>inferPerfectPredictability</code>, <code>formulatePredeterminationInference</code>, <code>inferPredeterminedOutcomes</code>, <code>stateWavefunctionLimitation</code>, <code>inferMoreCompleteSpecification</code>, <code>generalizeHiddenParameter</code>, <code>defineBinaryOutcomeFunctions</code>, <code>statePredeterminedResponseRealization</code>, <code>encodeLocalOutcomeDependence</code>, <code>normalizeHiddenDistribution</code>, <code>defineLocalCorrelation</code>, <code>stateSingletQuantumCorrelation</code>, <code>requireStatisticalAgreement</code>, <code>stateSingleParticlePureStateGeometry</code>, <code>stateSingleParticleHemisphereLaw</code>, <code>defineSingleParticleSignResponse</code>, <code>recordSingleParticleZeroBoundary</code>, <code>calculateSingleParticleAverage</code>, <code>calibrateSingleParticleRotation</code>, <code>deriveSingleParticleExpectation</code>, <code>constructSingleParticleModel</code>, <code>constructRestrictedCorrelationModel</code>, <code>calculateIsotropicProductMixture</code>, <code>constructNonlocalCorrelationModel</code>, <code>delimitHiddenVariableNoGo</code>, <code>identifyLocalityAsEssential</code>, <code>specializeSameSettingCorrelation</code>, <code>inferOutcomeOpposition</code>, <code>rewriteCorrelation</code>, <code>stateHiddenAverageLaws</code>, <code>deriveBellInequality</code>, <code>evaluateQuantumViolation</code>, <code>concludeExactIncompatibility</code>, <code>introduceAveragedCorrelations</code>, <code>supposeUniformApproximation</code>, <code>deriveAveragedEstimate</code>, <code>deriveApproximationLowerBound</code>, <code>concludeNonapproximability</code>, <code>stateObservabilityAssumption</code>, <code>reduceToTwoDimensionalSubspaces</code>, <code>generalizeIncompatibility</code>, <code>stateDeterministicSupplementCondition</code>, <code>inferRemoteInfluence</code>, <code>inferInstantaneousInfluence</code>, <code>stateLorentzCausalDirectionCriterion</code>, <code>inferLorentzIncompatibility</code>, <code>recordLimitedValidityCaveat</code>, <code>identifyFastSettingExperiment</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (8)</h3><p class="identifier-run"><code>eprFormulation</code>, <code>singleParticleConstruction</code>, <code>scopeIllustrations</code>, <code>exactContradiction</code>, <code>robustNonapproximability</code>, <code>higherDimensionalGeneralization</code>, <code>physicalConclusion</code>, <code>limitedValidityAlternative</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (8)</h3><p class="identifier-run"><code>conceptualDerivation</code>, <code>constructiveExample</code>, <code>delimitingExamples</code>, <code>exactNoGo</code>, <code>robustNoGo</code>, <code>formalExtension</code>, <code>conditionalPhysicalConsequence</code>, <code>experimentalAlternative</code></p></div>
+      </section>
+    </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="eprFormulation">
+        <h3 data-route-field="identifier"><code>eprFormulation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conceptualDerivation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>specifyExperiment</code>, <code>statePerfectAnticorrelation</code>, <code>stateMatchingMeasurementAvailability</code>, <code>stateLocalityHypothesis</code>, <code>inferPerfectPredictability</code>, <code>formulatePredeterminationInference</code>, <code>inferPredeterminedOutcomes</code>, <code>stateWavefunctionLimitation</code>, <code>inferMoreCompleteSpecification</code>, <code>generalizeHiddenParameter</code>, <code>defineBinaryOutcomeFunctions</code>, <code>statePredeterminedResponseRealization</code>, <code>encodeLocalOutcomeDependence</code>, <code>normalizeHiddenDistribution</code>, <code>defineLocalCorrelation</code>, <code>stateSingletQuantumCorrelation</code>, <code>requireStatisticalAgreement</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>experimentSetup</code>, <code>matchingMeasurementAvailability</code>, <code>localityHypothesis</code>, <code>hiddenParameterGenerality</code>, <code>binaryOutcomeFunctions</code>, <code>normalizedDistribution</code>, <code>predeterminedOutcomes</code>, <code>predeterminedResponseRealization</code>, <code>localOutcomeDependence</code>, <code>localCorrelationForm</code>, <code>singletQuantumCorrelation</code>, <code>statisticalAgreementRequirement</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="singleParticleConstruction">
+        <h3 data-route-field="identifier"><code>singleParticleConstruction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>constructiveExample</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSingleParticlePureStateGeometry</code>, <code>stateSingleParticleHemisphereLaw</code>, <code>defineSingleParticleSignResponse</code>, <code>recordSingleParticleZeroBoundary</code>, <code>calculateSingleParticleAverage</code>, <code>calibrateSingleParticleRotation</code>, <code>deriveSingleParticleExpectation</code>, <code>constructSingleParticleModel</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>singleParticlePureStateGeometry</code>, <code>singleParticleHemisphereLaw</code>, <code>singleParticleSignResponse</code>, <code>singleParticleZeroBoundary</code>, <code>singleParticleAverage</code>, <code>singleParticleRotationCalibration</code>, <code>singleParticleExpectation</code>, <code>singleParticleIllustration</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="exactContradiction">
+        <h3 data-route-field="identifier"><code>exactContradiction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactNoGo</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>eprFormulation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>specializeSameSettingCorrelation</code>, <code>inferOutcomeOpposition</code>, <code>rewriteCorrelation</code>, <code>stateHiddenAverageLaws</code>, <code>deriveBellInequality</code>, <code>evaluateQuantumViolation</code>, <code>concludeExactIncompatibility</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>bellInequality</code>, <code>quantumViolation</code>, <code>exactIncompatibility</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scopeIllustrations">
+        <h3 data-route-field="identifier"><code>scopeIllustrations</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>delimitingExamples</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>exactContradiction</code>, <code>singleParticleConstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>constructRestrictedCorrelationModel</code>, <code>calculateIsotropicProductMixture</code>, <code>constructNonlocalCorrelationModel</code>, <code>delimitHiddenVariableNoGo</code>, <code>identifyLocalityAsEssential</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>restrictedCorrelationIllustration</code>, <code>isotropicProductMixtureComparison</code>, <code>nonlocalCorrelationIllustration</code>, <code>hiddenVariablesNotExcluded</code>, <code>localityEssential</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="robustNonapproximability">
+        <h3 data-route-field="identifier"><code>robustNonapproximability</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>robustNoGo</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>eprFormulation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>introduceAveragedCorrelations</code>, <code>supposeUniformApproximation</code>, <code>deriveAveragedEstimate</code>, <code>deriveApproximationLowerBound</code>, <code>concludeNonapproximability</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>arbitraryCloseApproximationImpossible</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="higherDimensionalGeneralization">
+        <h3 data-route-field="identifier"><code>higherDimensionalGeneralization</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>formalExtension</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>exactContradiction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateObservabilityAssumption</code>, <code>reduceToTwoDimensionalSubspaces</code>, <code>generalizeIncompatibility</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>higherDimensionalIncompatibility</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="physicalConclusion">
+        <h3 data-route-field="identifier"><code>physicalConclusion</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conditionalPhysicalConsequence</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>exactContradiction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDeterministicSupplementCondition</code>, <code>inferRemoteInfluence</code>, <code>inferInstantaneousInfluence</code>, <code>stateLorentzCausalDirectionCriterion</code>, <code>inferLorentzIncompatibility</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>remoteInfluenceRequired</code>, <code>lorentzIncompatibility</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="limitedValidityAlternative">
+        <h3 data-route-field="identifier"><code>limitedValidityAlternative</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>experimentalAlternative</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>recordLimitedValidityCaveat</code>, <code>identifyFastSettingExperiment</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>limitedValidityCaveat</code>, <code>fastSettingExperiment</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong>
+      This edition translates proposition-valued Lean content into expository
+      physics prose while preserving route boundaries and epistemic qualifiers.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/Bell1964.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/Bell1964/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/Bell1964/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>
+    ← Return to reading
+  </button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-matching-measurement","label":"Operation: matching spin measurement","terms":["matching spin measurement","matching measurement","matching procedure"]},
+      {"target":"concept-perfect-anticorrelation","label":"Quantum input: perfect anticorrelation","terms":["perfect anticorrelation","perfect equal-setting anticorrelation","equal-setting anticorrelation"]},
+      {"target":"concept-epr-predetermination","label":"Inference: EPR predetermination","terms":["EPR predetermination","predetermined responses","predetermined outcomes"]},
+      {"target":"concept-operational-locality","label":"Principle: operational locality","terms":["operational locality","remote non-disturbance","remote-orientation independence"]},
+      {"target":"concept-hidden-parameter","label":"Concept: hidden parameter lambda","terms":["hidden parameter λ","hidden data λ","more complete state"]},
+      {"target":"concept-local-responses","label":"Concept: local dichotomic responses","terms":["local dichotomic responses","local response functions","local responses"]},
+      {"target":"concept-local-correlation","label":"Concept: Bell-local correlation","terms":["Bell-local correlation","local hidden-variable correlation","local correlation form"]},
+      {"target":"concept-singlet-correlation","label":"Quantum target: singlet correlation","terms":["quantum singlet correlation","singlet correlation","quantum singlet law"]},
+      {"target":"concept-positive-average","label":"Probability: positive average","terms":["normalized positive average","positive hidden-state average","absolute-average bound"]},
+      {"target":"concept-bell-inequality","label":"Result: Bell's original inequality","terms":["Bell's original inequality","Bell inequality","three-setting inequality"]},
+      {"target":"concept-exact-no-go","label":"Result: exact local no-go","terms":["exact local no-go","exact incompatibility","exact local hidden-variable no-go"]},
+      {"target":"concept-robust-gap","label":"Result: approximation gap","terms":["positive approximation gap","uniform approximation gap","robust nonapproximability","selected angular window","selected epsilon","averaged correlations","equation (22)"]},
+      {"target":"concept-scope-illustrations","label":"Scope: hidden-variable models","terms":["delimiting hidden-variable models","scope illustrations","three model illustrations"]},
+      {"target":"concept-distant-influence","label":"Consequence: distant influence","terms":["distant-setting influence","distant influence","remote influence"]},
+      {"target":"concept-instantaneous-influence","label":"Consequence: instantaneous influence","terms":["instantaneous influence","instantaneous propagation"]},
+      {"target":"concept-lorentz-criterion","label":"Principle: Lorentz causal direction","terms":["Lorentz causal-direction criterion","causal-direction criterion","Lorentz criterion"]},
+      {"target":"concept-limited-validity","label":"Caveat: limited validity","terms":["limited-validity escape","limited-validity caveat","limited validity"]},
+      {"target":"concept-fast-setting","label":"Proposal: fast-setting experiment","terms":["fast-setting experiment","fast-setting proposal","in-flight setting-change test"]},
+      {"target":"eq-epr-chain","label":"Equation 1: EPR chain","terms":["certain remote prediction","certain prediction"]},
+      {"target":"eq-responses","label":"Equation 2: binary responses","terms":["dichotomic response functions","binary responses"]},
+      {"target":"eq-local-correlation","label":"Equation 3: local correlation","terms":["normalized distribution over λ","hidden-state distribution"]},
+      {"target":"eq-singlet","label":"Equation 4: singlet law","terms":["exact statistical agreement","equal-setting specialization"]},
+      {"target":"eq-opposition-rewrite","label":"Equation 5: opposition and rewrite","terms":["opposite local responses","one response function","single-response representation"]},
+      {"target":"eq-bell-inequality","label":"Equation 6: Bell bound","terms":["equation (15)","checked Bell-inequality algebra"]},
+      {"target":"eq-concrete-violation","label":"Equation 7: concrete violation","terms":["concrete singlet violation","three unit directions"]},
+      {"target":"eq-approximation-gap","label":"Equation 8: robust gap","terms":["arbitrary uniform approximation","averaged settings","selected epsilon","Bell-direction lower bound"]},
+      {"target":"eq-remote-influence","label":"Equation 9: remote dependence","terms":["deterministic supplement","factorized bipartite average"]},
+      {"target":"eq-lorentz","label":"Equation 10: Lorentz order","terms":["boosted time difference","temporal-order reversal","spacelike-separated measurements"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

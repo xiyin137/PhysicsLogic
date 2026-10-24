@@ -1,0 +1,422 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 2.8 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \sortlist[entry]{none/global/}
+    \entry{wetterich1991average}{article}{}
+      \name{author}{1}{}{%
+        {{hash=2af3bd4d233047be079ff739ecd35faf}{%
+           family={Wetterich},
+           familyi={W\bibinitperiod},
+           given={Christof},
+           giveni={C\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{2af3bd4d233047be079ff739ecd35faf}
+      \strng{fullhash}{2af3bd4d233047be079ff739ecd35faf}
+      \strng{authornamehash}{2af3bd4d233047be079ff739ecd35faf}
+      \strng{authorfullhash}{2af3bd4d233047be079ff739ecd35faf}
+      \field{sortinit}{1}
+      \field{sortinithash}{27a2bc5dfb9ed0a0422134d636544b5d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Nuclear Physics B}
+      \field{number}{3}
+      \field{title}{Average action and the renormalization group equations}
+      \field{volume}{352}
+      \field{year}{1991}
+      \field{pages}{529\bibrangedash 584}
+      \range{pages}{56}
+    \endentry
+    \entry{wilson1971renormalization}{article}{}
+      \name{author}{1}{}{%
+        {{hash=96151a079599629d8b921f6ab7518a2a}{%
+           family={Wilson},
+           familyi={W\bibinitperiod},
+           given={Kenneth\bibnamedelima G},
+           giveni={K\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {APS}%
+      }
+      \strng{namehash}{96151a079599629d8b921f6ab7518a2a}
+      \strng{fullhash}{96151a079599629d8b921f6ab7518a2a}
+      \strng{authornamehash}{96151a079599629d8b921f6ab7518a2a}
+      \strng{authorfullhash}{96151a079599629d8b921f6ab7518a2a}
+      \field{sortinit}{2}
+      \field{sortinithash}{0aa614ace9f3a40ef5a67e7f7a184048}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Physical review B}
+      \field{number}{9}
+      \field{title}{Renormalization group and critical phenomena. I. Renormalization group and the Kadanoff scaling picture}
+      \field{volume}{4}
+      \field{year}{1971}
+      \field{pages}{3174}
+      \range{pages}{1}
+    \endentry
+    \entry{wilson1974renormalization}{article}{}
+      \name{author}{2}{}{%
+        {{hash=96151a079599629d8b921f6ab7518a2a}{%
+           family={Wilson},
+           familyi={W\bibinitperiod},
+           given={Kenneth\bibnamedelima G},
+           giveni={K\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
+        {{hash=025ddb97e7ca8278fcf625e747d5e662}{%
+           family={Kogut},
+           familyi={K\bibinitperiod},
+           given={John},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{cb4ce2751664a1d623a9ae1b59ef84a2}
+      \strng{fullhash}{cb4ce2751664a1d623a9ae1b59ef84a2}
+      \strng{authornamehash}{cb4ce2751664a1d623a9ae1b59ef84a2}
+      \strng{authorfullhash}{cb4ce2751664a1d623a9ae1b59ef84a2}
+      \field{sortinit}{2}
+      \field{sortinithash}{0aa614ace9f3a40ef5a67e7f7a184048}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Physics Reports}
+      \field{number}{2}
+      \field{title}{The renormalization group and the $\epsilon$-expansion}
+      \field{volume}{12}
+      \field{year}{1974}
+      \field{pages}{75\bibrangedash 199}
+      \range{pages}{125}
+    \endentry
+    \entry{kadanoff1966scaling}{article}{}
+      \name{author}{1}{}{%
+        {{hash=74a16d497456cffde291554aae76c555}{%
+           family={Kadanoff},
+           familyi={K\bibinitperiod},
+           given={LP},
+           giveni={L\bibinitperiod}}}%
+      }
+      \strng{namehash}{74a16d497456cffde291554aae76c555}
+      \strng{fullhash}{74a16d497456cffde291554aae76c555}
+      \strng{authornamehash}{74a16d497456cffde291554aae76c555}
+      \strng{authorfullhash}{74a16d497456cffde291554aae76c555}
+      \field{sortinit}{2}
+      \field{sortinithash}{0aa614ace9f3a40ef5a67e7f7a184048}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Physics}
+      \field{title}{Scaling laws for Ising models near $T(c)$}
+      \field{volume}{2}
+      \field{year}{1966}
+      \field{pages}{263\bibrangedash 272}
+      \range{pages}{10}
+    \endentry
+    \entry{wetterich1993average}{article}{}
+      \name{author}{1}{}{%
+        {{hash=2af3bd4d233047be079ff739ecd35faf}{%
+           family={Wetterich},
+           familyi={W\bibinitperiod},
+           given={Christof},
+           giveni={C\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{2af3bd4d233047be079ff739ecd35faf}
+      \strng{fullhash}{2af3bd4d233047be079ff739ecd35faf}
+      \strng{authornamehash}{2af3bd4d233047be079ff739ecd35faf}
+      \strng{authorfullhash}{2af3bd4d233047be079ff739ecd35faf}
+      \field{sortinit}{3}
+      \field{sortinithash}{197da6d6c34c6b20ce45c4d4baace5a4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Zeitschrift für Physik C Particles and Fields}
+      \field{number}{3}
+      \field{title}{The average action for scalar fields near phase transitions}
+      \field{volume}{57}
+      \field{year}{1993}
+      \field{pages}{451\bibrangedash 469}
+      \range{pages}{19}
+    \endentry
+    \entry{kosterlitz1973ordering}{article}{}
+      \name{author}{2}{}{%
+        {{hash=706902b7fd5f9ff8200bcc22e64c70c8}{%
+           family={Kosterlitz},
+           familyi={K\bibinitperiod},
+           given={John\bibnamedelima Michael},
+           giveni={J\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=fbe623b6a0762f9c69237b5702edfc20}{%
+           family={Thouless},
+           familyi={T\bibinitperiod},
+           given={David\bibnamedelima James},
+           giveni={D\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IOP Publishing}%
+      }
+      \strng{namehash}{90dc4323d3aeb438d38012203a4880bb}
+      \strng{fullhash}{90dc4323d3aeb438d38012203a4880bb}
+      \strng{authornamehash}{90dc4323d3aeb438d38012203a4880bb}
+      \strng{authorfullhash}{90dc4323d3aeb438d38012203a4880bb}
+      \field{sortinit}{6}
+      \field{sortinithash}{02bbed3ed82f61ae046619460488516d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Physics C: Solid State Physics}
+      \field{number}{7}
+      \field{title}{Ordering, metastability and phase transitions in two-dimensional systems}
+      \field{volume}{6}
+      \field{year}{1973}
+      \field{pages}{1181}
+      \range{pages}{1}
+    \endentry
+    \entry{kosterlitz1974critical}{article}{}
+      \name{author}{1}{}{%
+        {{hash=cb323700a4f0fc5bd6963c90949e4494}{%
+           family={Kosterlitz},
+           familyi={K\bibinitperiod},
+           given={JM},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IOP Publishing}%
+      }
+      \strng{namehash}{cb323700a4f0fc5bd6963c90949e4494}
+      \strng{fullhash}{cb323700a4f0fc5bd6963c90949e4494}
+      \strng{authornamehash}{cb323700a4f0fc5bd6963c90949e4494}
+      \strng{authorfullhash}{cb323700a4f0fc5bd6963c90949e4494}
+      \field{sortinit}{6}
+      \field{sortinithash}{02bbed3ed82f61ae046619460488516d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Physics C: Solid State Physics}
+      \field{number}{6}
+      \field{title}{The critical properties of the two-dimensional xy model}
+      \field{volume}{7}
+      \field{year}{1974}
+      \field{pages}{1046}
+      \range{pages}{1}
+    \endentry
+    \entry{tetradis1993high}{article}{}
+      \name{author}{2}{}{%
+        {{hash=715ee65e380991c007e4eb5b20bdf0ef}{%
+           family={Tetradis},
+           familyi={T\bibinitperiod},
+           given={Nikolaos},
+           giveni={N\bibinitperiod}}}%
+        {{hash=2af3bd4d233047be079ff739ecd35faf}{%
+           family={Wetterich},
+           familyi={W\bibinitperiod},
+           given={Christof},
+           giveni={C\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{538d38f194aca8393b729c731bef977b}
+      \strng{fullhash}{538d38f194aca8393b729c731bef977b}
+      \strng{authornamehash}{538d38f194aca8393b729c731bef977b}
+      \strng{authorfullhash}{538d38f194aca8393b729c731bef977b}
+      \field{sortinit}{7}
+      \field{sortinithash}{6ac7fe70cdec8cba8f65694411ce2532}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Nuclear Physics B}
+      \field{number}{3}
+      \field{title}{The high temperature phase transition for $\varphi^4$-theories}
+      \field{volume}{398}
+      \field{year}{1993}
+      \field{pages}{659\bibrangedash 696}
+      \range{pages}{38}
+    \endentry
+    \entry{tetradis1994critical}{article}{}
+      \name{author}{2}{}{%
+        {{hash=715ee65e380991c007e4eb5b20bdf0ef}{%
+           family={Tetradis},
+           familyi={T\bibinitperiod},
+           given={Nikolaos},
+           giveni={N\bibinitperiod}}}%
+        {{hash=2af3bd4d233047be079ff739ecd35faf}{%
+           family={Wetterich},
+           familyi={W\bibinitperiod},
+           given={Christof},
+           giveni={C\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{538d38f194aca8393b729c731bef977b}
+      \strng{fullhash}{538d38f194aca8393b729c731bef977b}
+      \strng{authornamehash}{538d38f194aca8393b729c731bef977b}
+      \strng{authorfullhash}{538d38f194aca8393b729c731bef977b}
+      \field{sortinit}{8}
+      \field{sortinithash}{2f1b0e69e7617f99664f1cd00bb9603c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Nuclear Physics B}
+      \field{number}{3}
+      \field{title}{Critical exponents from the effective average action}
+      \field{volume}{422}
+      \field{year}{1994}
+      \field{pages}{541\bibrangedash 592}
+      \range{pages}{52}
+    \endentry
+    \entry{ringwald1990average}{article}{}
+      \name{author}{2}{}{%
+        {{hash=e4f81f1f16bf2ad7597a4db8674f8a58}{%
+           family={Ringwald},
+           familyi={R\bibinitperiod},
+           given={Andreas},
+           giveni={A\bibinitperiod}}}%
+        {{hash=2af3bd4d233047be079ff739ecd35faf}{%
+           family={Wetterich},
+           familyi={W\bibinitperiod},
+           given={Christof},
+           giveni={C\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{61ff2157eff3b8ba22209f7fe91bef00}
+      \strng{fullhash}{61ff2157eff3b8ba22209f7fe91bef00}
+      \strng{authornamehash}{61ff2157eff3b8ba22209f7fe91bef00}
+      \strng{authorfullhash}{61ff2157eff3b8ba22209f7fe91bef00}
+      \field{sortinit}{9}
+      \field{sortinithash}{2999ebab86052e6d71b434385f8b4ed2}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Nuclear Physics B}
+      \field{number}{2}
+      \field{title}{Average action for the $N$-component $\phi^4$-theory}
+      \field{volume}{334}
+      \field{year}{1990}
+      \field{pages}{506\bibrangedash 526}
+      \range{pages}{21}
+    \endentry
+    \entry{tetradis1992scale}{article}{}
+      \name{author}{2}{}{%
+        {{hash=715ee65e380991c007e4eb5b20bdf0ef}{%
+           family={Tetradis},
+           familyi={T\bibinitperiod},
+           given={Nikolaos},
+           giveni={N\bibinitperiod}}}%
+        {{hash=2af3bd4d233047be079ff739ecd35faf}{%
+           family={Wetterich},
+           familyi={W\bibinitperiod},
+           given={Christof},
+           giveni={C\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{538d38f194aca8393b729c731bef977b}
+      \strng{fullhash}{538d38f194aca8393b729c731bef977b}
+      \strng{authornamehash}{538d38f194aca8393b729c731bef977b}
+      \strng{authorfullhash}{538d38f194aca8393b729c731bef977b}
+      \field{sortinit}{9}
+      \field{sortinithash}{2999ebab86052e6d71b434385f8b4ed2}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Nuclear Physics B}
+      \field{number}{1-2}
+      \field{title}{Scale dependence of the average potential around the maximum in $\varphi^4$-theories}
+      \field{volume}{383}
+      \field{year}{1992}
+      \field{pages}{197\bibrangedash 217}
+      \range{pages}{21}
+    \endentry
+    \entry{wegner1976phase}{article}{}
+      \name{author}{1}{}{%
+        {{hash=a67b3049efaaea29bcd495221e96f80c}{%
+           family={Wegner},
+           familyi={W\bibinitperiod},
+           given={FJ},
+           giveni={F\bibinitperiod}}}%
+      }
+      \strng{namehash}{a67b3049efaaea29bcd495221e96f80c}
+      \strng{fullhash}{a67b3049efaaea29bcd495221e96f80c}
+      \strng{authornamehash}{a67b3049efaaea29bcd495221e96f80c}
+      \strng{authorfullhash}{a67b3049efaaea29bcd495221e96f80c}
+      \field{sortinit}{1}
+      \field{sortinithash}{27a2bc5dfb9ed0a0422134d636544b5d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{by Domb C. and Green MS Academic Press, New York}
+      \field{title}{Phase transitions and critical phenomena}
+      \field{year}{1976}
+    \endentry
+    \entry{polchinski1984renormalization}{article}{}
+      \name{author}{1}{}{%
+        {{hash=aede54e67e8b497c7bac1a17908bef51}{%
+           family={Polchinski},
+           familyi={P\bibinitperiod},
+           given={Joseph},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{aede54e67e8b497c7bac1a17908bef51}
+      \strng{fullhash}{aede54e67e8b497c7bac1a17908bef51}
+      \strng{authornamehash}{aede54e67e8b497c7bac1a17908bef51}
+      \strng{authorfullhash}{aede54e67e8b497c7bac1a17908bef51}
+      \field{sortinit}{1}
+      \field{sortinithash}{27a2bc5dfb9ed0a0422134d636544b5d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Nuclear Physics B}
+      \field{number}{2}
+      \field{title}{Renormalization and effective Lagrangians}
+      \field{volume}{231}
+      \field{year}{1984}
+      \field{pages}{269\bibrangedash 295}
+      \range{pages}{27}
+    \endentry
+    \entry{ellwanger1994flow}{article}{}
+      \name{author}{1}{}{%
+        {{hash=a655486e7f1e4e2ae7c2ffefe23cc92c}{%
+           family={Ellwanger},
+           familyi={E\bibinitperiod},
+           given={Ulrich},
+           giveni={U\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{a655486e7f1e4e2ae7c2ffefe23cc92c}
+      \strng{fullhash}{a655486e7f1e4e2ae7c2ffefe23cc92c}
+      \strng{authornamehash}{a655486e7f1e4e2ae7c2ffefe23cc92c}
+      \strng{authorfullhash}{a655486e7f1e4e2ae7c2ffefe23cc92c}
+      \field{sortinit}{1}
+      \field{sortinithash}{27a2bc5dfb9ed0a0422134d636544b5d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Physics Letters B}
+      \field{number}{3-4}
+      \field{title}{Flow equations and BRS invariance for Yang-Mills theories}
+      \field{volume}{335}
+      \field{year}{1994}
+      \field{pages}{364\bibrangedash 370}
+      \range{pages}{7}
+    \endentry
+  \endsortlist
+\endrefsection
+\endinput
+

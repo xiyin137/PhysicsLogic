@@ -1,0 +1,2597 @@
+Reprinted from Tur Puysicat Review, Vol. 108, No. 2, 171-190, October 15, 1957
+Printed in U. S. A.
+
+Information Theory and Statistical Mechanics. IT
+
+E, T. JAYNES
+Department of Physics, Stanford University, California
+
+(Received March 15, 1957)
+
+Treatment of the predictive aspect of statistical mechanics as
+a form of statistical inference is extended to the density-matrix
+formalism and applied to a discussion of the relation between
+irreversibility and information loss. A principle of “statistical
+complementarity” is pointed out, according to which the empiri-
+cally verifiable probabilities of statistical mechanics necessarily
+correspond to incomplete predictions. A preliminary discussion is
+given of the second law of thermodynamics and of a certain class
+of irreversible processes, in an approximation equivalent to that
+of the semiclassical theory of radiation.
+
+It is shown that a density matrix does not in general contain
+
+all the information about a system that is relevant for predicting
+its behavior. In the case of a system perturbed by random fluctu-
+ating fields, the density matrix cannot satisfy any differential
+equation because p(é) does not depend only on p(é), but also on
+past conditions The rigorous theory involves stochastic equations
+in the type p(t) =G(,0)o(0), where the operator G is a functional
+of conditions during the entire interval (O-f). Therefore a general
+theory of irreversible processes cannot be based on differential
+rate equations corresponding to time-proportional transition
+probabilities. However, such equations often represent useful
+approximations.
+
+INTRODUCTION
+
+N a previous paper! the prediction of equilibrium
+thermodynamic properties was developed as a form
+of statistical inference, based on the Shannon? concept
+of entropy as an information measure, and the sub-
+jective interpretation of probabilities. The guiding prin-
+ciple is that the probability distribution over microscopic
+states which has maximum entropy subject to whatever
+is known, provides the most unbiased representation of
+our knowledge of the state of the system. The maxi-
+mum-entropy distribution is the broadest one com-
+patible with the given information; it assigns positive
+weight to every possibility that is not ruled out by
+the initial data.
+
+This method of inference is extended in the following
+sections (numbered consecutively from those of I), to
+the density-matrix formalism, which makes possible the
+treatment of time-dependent phenomena. It is then
+applied to a discussion of the relation of information
+loss and irreversibility, and to a treatment of relaxation
+processes in an approximation equivalent to that of
+the semiclassical theory of radiation. The more rigorous
+treatment, corresponding to quantum electrodynamics,
+will be taken up in a later paper.
+
+Our picture of a prediction process is as follows. At
+the initial time 1=0 certain measurements are made.
+In practice, these will always represent far less than
+the maximum observation which would enable us to
+determine a definite pure state. Therefore, we must
+have recourse to maximum-entropy inference in order
+to represent our degree of knowledge about the system
+in a way free of arbitrary assumptions with regard to
+missing information. As time goes on, each state of
+
+1E. T. Jaynes, Phys. Rev. 106, 620 (1957). Hereinafter referred
+toas I.
+
+2C. E. Shannon, Bell System Tech. J. 27, 379, 623 (1948).
+These papers are reprinted in C. E. Shannon and W. Weaver,
+The Mathematical Theory of Communication (University of Iinois
+Press, Urbana, 1949).
+
+3A very interesting quotation from J. W. Gibbs [Collected
+Works (Longmans, Green and Company, New York, 1928), Vol.
+Il, p. 180] suggests the same basic idea. In discussing the inter-
+
+the maximum-e.tropy distribution changes due to
+perturbations that are in general unknown; thus it
+“spreads out” into several possibilities, and our initial
+knowledge as to the state of the system is gradually
+lost. In the “semiclassical” approximation considered
+here, the final state of affairs is usually one in which the
+initial information is completely lost, the density matrix
+relaxing into a multiple of the unit matrix. The pre-
+diction of thermal equilibrium, m which the limiting
+form of the density matrix is that of the Boltzmann
+distribution with finite temperature, is found only by
+using a better approximation which takes into account
+the quantum nature of the surroundings.
+
+It is of the greatest importance to recognize that in
+all of this semiclassical theory it is possible to maintain
+the view that the system is at all times in some definite
+but unknown pure state, which changes because of
+definite but unknown external forces; the probabilities
+represent only our ignorance as to the true state. With
+such an interpretation the expression “‘irreversible
+process” represents a semantic confusion; it is not the
+physical process that is irreversible, but rather our
+ability to follow it. The second law of thermodynamics
+then becomes merely the statement that although our
+information as to the state of a system may be lost in a
+variety of ways, the only way in which it can be gained
+is by carrying out further measurements. Essential for
+this is the fact, analogous to Liouville’s theorem, that
+in semiclassical approximation the laws of physics do
+not provide any tendency for systems initially in
+different states to “accumulate” in certain final states
+in preference to others; i.e., the time-development
+matrix is unitary.
+
+In opposition to the foregoing views, one may assert
+
+action of a body and a heat-bath, he says ‘‘The series of phases
+through which the whole system runs in the course of time may
+not be entirely determined by the energy, but may depend on
+the initial phase in other respects. In such cases the ensemble
+obtained by the microcanonical distribution of the whole system,
+which includes all possible time-ensembles combined in the
+proportion which seems least arbitrary, will better represent
+than any one time-ensemble the effect of the bath.”
+
+171
+172 E. T.
+that irreversibility is not merely a loss of human
+information; it is an experimental fact, well recognized
+long before the development of statistical mechanics.
+Furthermore, the relaxation times calculated below are
+not merely measures of the rate at which we lose
+information; they are experimentally measurable quan-
+tities expressing the rate at which physical systems
+approach equilibrium. Therefore, the probabilities in-
+volved in our calculations must be ascribed some
+objective meaning independent of human knowledge.
+
+Objections of this type have already been answered
+in large part in I, particularly Sec. 4. However, we wish
+to indicate briefly how those arguments apply to the
+case of time-dependent phenomena. The essential fact
+is again the ‘‘principle of macroscopic uniformity.” In
+the first place, it has been shown that the only quantities
+for which maximum-entropy inference makes definite
+predictions are those for which we obtain sharp proba-
+bility distributions. Since maximum-entropy inference
+uses the broadest distribution compatible with the
+initial data, the predictable properties must be char-
+acteristic of the great majority of those states to which
+appreciable weight is assigned. Maximum-entropy in-
+ference can never lead us astray, for any quantity
+which it is incapable of predicting will betray that fact
+by yielding a broad probability distribution.
+
+We can, however, say much more than this. We take
+it as self-evident that the features of irreversible
+processes which are experimentally reproducible are
+precisely those characteristic of most of the states
+compatible with the conditions of the experiment.
+Suppose that maximum-entropy inference based on
+knowledge of the experimentally imposed conditions
+makes a definite prediction of some phenomenon, and
+it is found experimentally that no such phenomenon
+exists. ‘Then the predicted property is characteristic of
+most of the states appearing in the subjective maximum-
+entropy distribution, but it is not characteristic of most
+of the states physically allowed by the experimental
+conditions. Consider, on the other hand, the possibility
+that a phenomenon might be found which is experi-
+mentally reproducible but ot predictable by maximum-
+entropy inference. This phenomenon must be character-
+istic of most of the states allowed by the experimental
+conditions, but it is not characteristic of most of the
+states in the maximum-entropy distribution. In either
+case, there must exist new physical states, or new con-
+straints on the physically accessible states, not con-
+tamed in the presently known laws of physics.
+
+In summary, we assert that if 2 can be shown that the
+class of phenomena predictable by maximum-entropy in-
+ference differs in any way from the class of experimentally
+reproducible phenomena, that fact would demonstrate the
+existence of new laws of physics, nol presently known.
+Assuming that this occurs, and the new laws of physics
+are eventually worked out, then maximum-entropy in-
+ference based on the new laws will again have this
+
+property.
+
+JAYNES
+
+From this we see that adoption of subjective proba-
+bilities in no way weakens the theory in its ability to
+give reliable and useful results. On the contrary, the
+full power of statistical mechanics cannot be seen
+until one makes this distinction between its subjective
+and objective aspects. Once this is done, its mathe-
+matical rules become a methodology for a very general
+type of scientific reasoning.
+
+7. REPRESENTATION OF A QUANTUM-
+MECHANICAL SYSTEM
+
+We now develop a method of representing any state
+of knowledge of a quantum-mechanical system, leaving
+aside for the moment any consideration of how this
+knowledge might have been obtained. Suppose that on
+the basis of the information available we conclude that
+the system may be in the “pure state” ¥ with proba-
+bility w:, or it may be in the state wy. with probability
+Ws, etc. The various alternative possibilities y; are not
+necessarily mutually orthogonal, but each may be
+expanded in terms of a complete orthonormal set of
+functions u,:
+
+i= Die Unter. (7.1)
+
+This state of knowledge may be visualized in a geo-
+metrical fashion by considering a complex function
+space, whose dimensionality may be finite or infinite,
+in which the state y; is represented by a point P; with
+coordinates ai, R= 1, 2, +--+. At Pi, place a weight w,;
+thus the state of knowledge is described by a set (which
+may be discrete or continuous) of weighted points;
+such a set will be called an array. Since each of the
+possible wave functions is normalized to unity,
+
+(viwd = f \¥:[*dr=1,
+
+we have
+Del tee|2P=1, (7.2)
+
+and all points P; are at unit “distance” from the origin,
+on the surface of the unit hypersphere.
+
+If each of the possible states y; satisfies the same
+Schrédinger equation,
+
+then as time goes on the function space as a whole is
+subjected to a unitary transformation, so that all
+“distances” and scalar products
+
+Wid | verVate
+
+remain invariant, and the entire motion of the array
+may be visualized as a “rigid rotation” of the hyper-
+sphere. An array with this behavior will be called
+simple. A simple array is conceptually somewhat like a
+microcanonical ensemble; it consists of points lying on
+a closed surface which are subjected, in consequence of
+INFORMATION THEORY AND STATISTICAL MECHANICS
+
+the equations of motion, to a measure-preserving
+transformation which continually unfolds as ¢ increases.
+
+The transformation with time may be of a different
+type; much more interesting is the case where the
+initial information is of the form: “The system may be
+in state y; with probability w., and in this case the
+Hamiltonian will be H;.’’ Then different parts of the
+array are subjected to different rotations, and separa-
+tions or interpenetrations occur. Such an array will be
+called compound. It arises, for example, when we have
+a system consisting of two coupled spins in a strong
+magnetic field, and we wish to describe our knowledge
+of the state of one of them.
+
+Consider a measurable quantity represented by a
+Hermitian operator F; in state y; its expectation value is
+
+(P= Wolh) = Lan Gnidia Par, (7.3)
+
+where F,,= (tn,/a,) are the matrix elements of F in
+the uw, representation. The average of (7.3) over the
+array is
+
+(F)= Li wiF)= Tr(pF), (7.4)
+(7.5)
+is the density matrix. The probability p(f) that a
+measurement of F will yield the particular eigenvalue /,
+is also expressible as an expectation value; define the
+projection operator O by O~= (¢,~)y, where ¢ is the
+
+corresponding normalized eigenfunction of F: Fe= fe.
+Then
+
+where
+Pkn= Di Wid eidns® = (dp0n*)
+
+b(f)=(O)= Tr(e0). (7.6)
+
+From (7.5) it is seen that in general an infinite
+number of different arrays, representing different mix-
+tures of pure states, all lead to the same density matrix.
+The most general discrete array which leads to a given
+density matrix p corresponds to the most general
+matrix A (not necessarily square) for which
+
+p=AAt, (7.7)
+
+the dagger denoting the Hermitian conjugate. An array
+is uniquely determined by A, for from (7.2) and (7.5)
+we have
+
+A= anwe, YelAcP=we
+
+To find another array with the same density matrix,
+insert a matrix U:
+
+p= (AU)(UA4).
+
+This has the form BBt with B=AU if and only if U
+is unitary; thus the group of transformations from one
+array of » states to another of # states is isomorphic
+with the group of unitary transformations in n dimen-
+sions. These are not, however, transformations of the
+wave functions ¥, but of the probabiltiy-normalized
+wave functions
+
+Y= pw. (7.8)
+
+173
+
+If we carry out the unitary transformation
+
+O;= Di VU sj, (7.9)
+
+and write
+b= o;p7,
+
+where y; is normalized to unity, then the array in
+which state y; has probability p; leads to the same
+density matrix as the original array {y;,w,}. Evidently
+an array is determined uniquely by specifying a set
+{V,} of probability-normalized states.
+
+From an array {¥,} of 2 states we can construct new
+arrays of (w-+1) states. Define ¥..1=0; then new
+transformations of the form (7.9) are possible, in which
+U is a unitary matrix of dimensionality (+1). These
+generate an infinite number of new arrays for which,
+in general, all (#+1) states @; are different from each
+other and from zero. The inverse process of comiracting
+an array to one cf fewer states is possible if any lmear
+combination of the y; vanishes.
+
+An array of states will be called minimal with
+respect to its density matrix p if no array exists which
+leads to p with fewer than # states. The states of an
+array are linearly independent if and only if the array
+is minimal.
+
+In general, a given density matrix can be represented
+in only one way as a mixture of orthogonal states.
+Since p is Hermitian, there always exists a unitary
+matrix U which diagonalizes it;
+
+d=UpU4,
+
+with dnn=dmdmn. If the eigenvalues d,, of p are non-
+degenerate, only one such matrix U exists. The basis
+functions of the new representation in which p is
+diagonal,
+
+(7.10)
+
+(7.11)
+
+Um = » UU ea,
+
+are the orthogonal states which, when mixed with
+probabilities dn, lead to the given density matrix.
+
+Suppose we have a density matrix p and a state ¢
+which is considered a “candidate” for inclusion in a
+minimal array which will lead to p. What is the proba-
+bility pa(¢) which should be assigned to g in such an
+array? To answer this, we first construct the orthogonal
+array {0m,@m}, and expand
+
+C= dom mC m:
+
+If this is to be equivalent to one of the columns of
+(7.9), it is necessary that
+1 ICn|?
+
+> ; (7.12)
+Am Orn
+
+This is uniquely determined by the density matrix and
+the state y, regardless of which other states ¢; might
+also appear in the array. The array probability pa is
+in general different from the measurement probability
+(7.6), which is equal to
+
+bu(¢)= Lim dm|Cm|*. (7.13)
+174 E. T.
+It is readily shown that pa2 pa, with equality if and
+only if ¢ is an eigenstate of p.
+
+The representation in terms of orthogonal states is
+important in connection with the entropy which meas-
+ures our knowledge of the system. It might be thought
+that for an array {y,,2;} we could define an entropy by
+
+Sa=— dw; Ine. (7.14)
+
+‘This, however, would not be satisfactory because the
+w; are not in general the probabilities of mutually
+exclusive events. According to quantum mechanics, if
+the state is known to be yi, then the probability of
+finding it upon measurement to be Wy, is | (Wawa) |?
+Thus, the probabilities w, refer to independent, mutu-
+ally exclusive events only when the states ¥; of the
+array are orthogonal to each other, and only in this
+case is the expression (7.14) for entropy satisfactory.
+This array of orthogonal states has another important
+property; consider the totality of all possible arrays
+which lead to a given density matrix, and the corre-
+sponding expressions (7.14). The array for which (7.14)
+attains its minimum value is the orthogonal one, which
+therefore provides, in the sense of information content,
+the most economical description of the freedom of
+choice implied by a density matrix (Appendix A).
+
+For the orthogonal array, the w; in (7.14) are
+identical with the eigenvalues d; of the density matrix,
+so for numerical calculation of entropy given p, one
+would find the eigenvalues and use the formula
+
+In general discussions it is convenient to express this
+S=—Tr(p Inp). (7.16)
+
+Since this could also be written as S=—(Inp), it is
+the natural extension to quantum mechanics of the
+Gibbs definition of entropy.
+
+Equation (7.16) assigns zero entropy to any pure
+state, whether stationary or not. It has been criticized
+on the grounds that according to the Schrodinger
+equation of motion it would be constant in time, and
+thus one could not account for the second law of
+thermodynamics; this has led some authors‘ to propose
+instead the expression
+
+(7.17)
+
+which involves only diagonal elements of p in the
+energy representation, for which a “quantum-mechan-
+ical spreading” phenomenon can be demonstrated. It
+will be shown in detail below how the objections to
+(7.16) may be answered. With regard to (7.17), we
+note that it does not assign the same entropy to all
+pure states; but von Neumann® has shown that any
+
+S=-—- Die pee Mpee,
+
+#R.C. Tolman, The Principles of Statistical Mechanics (Claren-
+don Press, Oxforcl, 1938).
+
+57). ter Haar, Elements of Statistical Mechanics (Rinehart and
+Company, Inc., New York, 1954).
+
+§J. von Neumann, Jfathematische Grundlagen der Quanten-
+mechanik (Dover Publications, New York, 1943), Chap. V.
+
+JAYNES
+
+pure state may be converted reversibly and adiabati-
+cally into any other pure state.
+
+Since, according to (7.4), knowledge of p enables one
+to calculate the expectation value of any Hermitian
+operator, it is tempting to conclude that the density
+matrix contains all of our information as to the objective
+state of the system. Thus, although many different
+arrays would all lead to the same density matrix, the
+differences between them would be considered physi-
+cally meaningless, only their second moments (7.5)
+corresponding to any physical predictions. The concept
+of any array as something separate and distinct from a
+density matrix might then appear superfluous. That
+this is not the case, however, will be seen in Sec. 13
+below, where it is shown that the resolution of a
+compound array into independent simple arrays may
+represent useful information which cannot be expressed
+in terms of the resultant density matrix.
+
+8. SUFFICIENCY AND COMPLETENESS OF
+THE DENSITY MATRIX
+
+Tf a density matrix provides a definite probability
+assignment for each possible outcome of a certain
+experiment, in a way that makes full use of all of the
+available relevant information, we shall say that p is
+sufficient for that experiment. A density matrix that is
+sufficient for all conceivable experiments on a system
+will be called complete for that system. Strictly speaking,
+we should always describe a density matrix as sufficient
+or complete relative to certain initial information.
+
+The assertion that complete density matrices exist
+involves several assumptions, in particular that all
+measurable quantities may be represented by Hermitian
+operators, and that all experimental measurements may
+be expressed in terms of expectation values. We do not
+wish to go into these questions, but only to note the
+following. Even if it be granted that it is always possible
+in principle to operate with a complete density matrix,
+it would often be extremely awkward and inconvenient
+to do so in practice, because it would require us to
+consider the density matrix and dynamical quantities
+as operators in a much larger function space than we
+wish to use.
+
+To see this by a simple example, consider a ‘molecular
+beam” experiment in which particles of spin 3 are
+prepared by apparatus A, then sent into a detection
+system B which determines whether the spin is up or
+down with respect to some chosen z axis. Assume, for
+simplicity, that only one particle at a time is processed
+in this way. A particle thus has, for our purposes, two
+possible states #; and u_; our knowledge of the nature
+of the apparatus A could be incorporated into an array
+and its corresponding (2X2) density matrix, from
+which we can calculate the probability of finding the
+spin aligned in any particular direction. Thus, the
+(2X2) density matrix adequately represents our state
+of knowledge as to the outcome of any spin measure-
+ment made on a single particle; i.e., it is a sufficient
+INFORMATION THEORY AND STATISTICAL
+
+statistic for any such measurement. The question is,
+does it also adequately represent our knowledge of the
+ensemble of particles (assuming that the apparatus 4 is
+“stationary,” so that each particle, considered by itself,
+would be represented by the same density matrix).
+More specifically, is it possible for apparatus A to
+produce a physical situation which can be measured in
+our detection apparatus, but for which the (2X2)
+density matrix gives no probability assignment? One
+such property is easily found; the detecting apparatus
+tells us not only the fraction of spins aligned along the
++z axis, but also the order in which spin up and spin
+down occurred, so that correlations between spin states
+of successive particles can be observed. Now all possible
+such correlations can be described only by considering
+the entire ensemble of V particles as a single quantum-
+mechanical system with 2” possible states, and therefore
+a density matrix which is a sufficient statistic for all
+conceivable measurements on the spin system must
+have 2% rows and columns.’ This, however, would
+completely destroy the simplicity of the theory, and
+in practice we would probably prefer to retain the
+original (2X 2) density matrix for predicting the results
+of measurements on single particles, while recognizing
+its insufficiency for other measurements which the same
+apparatus could perform.
+
+9. SUBJECTIVE AND OBJECTIVE
+INTERPRETATIONS
+
+The topic of Sec. 8 is closely related to some of the
+most fundamental questions in physics. According to
+quantum mechanics, if a system is known to be in state
+y,, then the probability that measurement of the
+quantity F will result in the particular eigenvalue f, is
+{O);, where O is the projection operator of Eq. (7.6).
+Are we to interpret this probability in the objective or
+subjective sense; i.e., are the probability statements of
+quantum mechanics expressions of empirically verifiable
+laws of physics or merely expressions of our incomplete
+ability to predict, whether due to a defect in the theory
+or to incomplete initial information? The current
+interpretation of quantum mechanics favors the first
+view, but it is important to note that the whole content
+of the theory depends critically on just what we mean
+by “probability.” In calling a probability objective,
+we do not mean that it is necessarily “correct,” but
+only that a conceivable experiment exists by which its
+correctness or incorrectness could be empirically deter-
+mined. Jn calling a probability assignment subjective,
+we mean that it is not a physical property of any
+system, but only a means of describing our information
+about the system; therefore it is meaningless to speak
+of verifying it empirically.
+
+Is there any operational meaning to the statement
+
+7 This is a very conservative statement. It would be more
+realistic to assume that all the coordinates of apparatus A must
+also be included in the space upon which this complete density
+matrix operates.
+
+MECHANICS 175
+that the probabilities of quantum mechanics are objec-
+tive? If so, we should be able to devise an experiment
+which will measure these probabilities, for example the
+probability that a measurement of the quantity F will
+give the result f. In order to do this, we will need to
+repeat a measurement of F an indefinitely large number
+N of times, with systems that have all been prepared
+in exactly the same way, and record the fraction of
+cases in which the particular result f was obtained.
+Which density matrix should we use to predict the result
+of this experiment? In principle, we should always use
+the one which contains the greatest amount of infor-
+mation about the ensemble of V systems; i.e., which is
+complete. The apparatus which prepares them may be
+producing correlations; thus the ensemble of N systems
+should be considered as a single large quantum-
+mechanical system. The probability statements which
+come from the theory are then of the form, ‘the
+probability that system 1 will yield the result fi, and
+system 2 will yield the value fo, ---, is P(fi---fw).”
+But then measurement of # in each of the NV small
+systems is not NV repetitions of an experiment; it is
+only a single experiment from the standpoint of the
+total system. Clearly, no probability assignment can
+be verified by a single measurement. Note that the
+question whether correlations were in fact present
+between different systems is irrelevant to the question
+of principle involved; even if the distribution factors
+
+PCA fr) = pil fa) pa fa) «> bw CF) (9.1)
+
+it remains a joint distribution, not one for a single
+system. We can, of course, always obtain the single-
+system probabilities by summation:
+
+f2
+
+(9,2)
+
+but pi(/i) now refers specifically to system 1, and the
+results of measurements on the other systems are
+irrelevant to the question whether :(/1) was verified.
+We cannot avoid the difficulty by repeating all this M
+times, because for that experiment the complete density
+matrix would refer to all VM systems, and we would be
+in exactly the same situation. Thus, the probability
+statements obtained from a complete density matrix
+cannot be verified.
+
+In practice, of course, one will never bother with
+such considerations, but will find a density matrix
+which operates only on the space of a single system and
+incorporates as much information as possible subject
+to that limitation. The probability p(f) computed from
+this density matrix is presumably equal to pi(f) in
+(9.2). If the result f is obtained approximately Np(f)
+times, one says that the predictions have been verified,
+and p(/f) is correct in an objective sense. This result is
+obtained, however, only by renouncing the possibility
+of predicting any mutual properties of different systems,
+and the record of the experiment contains some infor-
+mation about those mutual properties.
+176 E. T.
+
+Thus, we enunciate as a general principle: Empirical
+verifiabilily of a probability assignment, and com pleleness
+of the density matrix from which the probabilities were
+obtained, are incompatible condilions. Whenever we use
+a density matrix whose probabilities are verifiable by
+certain measurements, we necessarily renounce the
+possibility of predicting the results of other measure-
+ments which can be made on the same apparatus.
+
+This principle of ‘statistical complementarity” is not
+restricted to quantum mechanics, but holds in any
+application of probability theory; in a very funda-
+mental sense no experiment can ever be repeated, and
+the most comprehensive probability assignments are
+necessarily incapable of verification.
+
+If an operational viewpoint® is to be upheld con-
+sistently, it appears that the probabilities computed
+from a complete density matrix must be interpreted in
+the subjective sense. Since this complete density matrix
+might be a projection operator corresponding to a pure
+state, one is led very close to the views of Einstein
+and Bohm® as to the interpretation of quantum
+mechanics.
+
+Entirely different considerations suggest the same
+conclusion. A density matrix represents a fusion of two
+different statistical aspects; those mherent in a pure
+state and those representing our uncertainty as to
+which pure state is present. If the former probabilities
+are interpreted in the objective sense, while the latter
+are clearly subjective, we have a very puzzling situation.
+Many different arrays, representing different combi-
+nations of subjective and objective aspects, all lead to
+the same density matrix, and thus to the same predic-
+tions. However, if the statement, “‘only certain specific
+aspects of the probabilities are objective,” is to have
+any operational meaning, we must demand that some
+experiment be produced which will distinguish between
+these arrays.
+
+10. MAXIMUM-ENTROPY INFERENCE
+
+The methods of maximum-entropy inference de-
+scribed in I may be generalized immediately to the
+density-matrix formalism. Suppose we are given the
+expectation values of the operators /;---#m; then the
+density matrix which represents the most unbiased
+picture of the state of the system on the basis of this
+much information is the one which maximizes the
+entropy subject to these constraints. As before, this is
+accomplished by finding the density matrix which
+
+8P. W. Bridgman, The Logic of Modern Plysics (The Mac-
+Millan Company, New Vork, 1927).
+
+9P. A.M. Dirac, The Principles of Quantum ALechanics (Claren-
+don Press, Oxford, 1935), second edition, Chap. I
+
+WHans Reichenbach, Piilosephic Foundations of Quantum
+ATechanics (University of California Press, Berkeley, 1946).
+
+U Albert Hinstein Piriloso pher-Scientist, edited by P. A. Schilpp
+(Library of Living Philosophers, Inc., Evanston, 1949), pp.
+605-684.
+
+2), Bohm, Phys. Rev. 85, 166, 180 (1952); 89, 458 (1953).
+
+JAYNES
+
+unconditionally maximizes
+SAF i)— ++ nk Fn), (10.1)
+
+in which the A; are Lagrangian multipliers. The result
+may be described in terms of the partition function
+
+Z{A1- + Am) = Trlexp(—Awhi— +--+ ~AmP mn) |, (10.2)
+with the \, determined by
+is
+(Fyy=—-— Ind. (10.3)
+OXx
+The maximum-entropy density matrix is then
+p=expf—Aol—MFi— ss — An m] (10.4)
+which is correctly normalized (Trp=1) by setting
+ho=InZ, (10.5)
+and the corresponding entropy becomes
+Sot hi(P D+ tXn(E rn) (10.6)
+
+Use of (10.5) and (10.6) enables us to solve (10.3) for
+the Net
+
+A= dS/O(F,). (10.7)
+
+If the operator /,; contains parameters a;, we find as
+before that the maximum-entropy estimates of the
+derivatives are given by
+
+\
+Ca;
+For an infinitesimal change in the problem, A, is the
+
+integrating factor for the £th analog of mfinitesimal
+heat;
+
+—~—-——InZ,
+Ap Ooty
+
+(10.8)
+
+bS= do A6Qe, (10.9)
+with
+
+50, = 6(F ,)— (OF). (10.10)
+
+All of these relations except (10.2) and (10.4) are
+formally identical with those found in I, the F, now
+being interpreted as matrices instead of functions of a
+discrete variable x.
+
+The definitions of heat bath and thermometer given
+in I remain applicable, and the discussion of experi-
+mental measurement of temperature proceeds as before
+with the difference that maximization of entropy of the
+combined system now automatically takes care of the
+question of phase relations. We have two systems o1
+and o2, with complete orthonormal basis functions
+un(1), (2), respectively. A state y, of the combined
+system o=o1X o> is then some linear combination
+
+Wi1,2)=S un (Den(Danzi
+
+rs
+
+If ¥; occurs with probability w,, the density matrix is
+
+(nk | pl wR) = doi Uridaridwn il = (dardn'k*).
+INFORMATION THEORY AND STATISTICAL MECHANICS
+
+An operator G(1,2) has matrix elements
+(nk| nb!) = { f wun (Log (2) G12) ta (Dte(2dradra
+
+and its expectation value is
+
+(G)=TrG)= Le (nk
+
+anikk?
+
+p\w'k’) (wh | G| nk).
+
+An operator F; which operates only on the coordinates
+of system 1 is represented in the space of the combined
+system by a direct product matrix,* $:=1X1, with
+matrix elements
+
+(nk | oy | nk!) = (n| Py, | W')dxK.
+
+Similarly, for an operator Ff, of system 2, we obtain
+pe= 1x Po, and
+
+Consider, as before, the system of interest o1, and a
+thermometer o2. Let their Hamiltonians be Hi, Ho,
+respectively. In the function space of the combined
+system o, these Hamiltonians are represented by
+
+The available information now consists of a given
+(measured) value of (#2), and the knowledge that
+energy may be transferred between oj and o2 in such a
+way that the total amount is conserved. In practice
+we never have detailed knowledge of the weak-inter-
+action Hamiltonian 51. of a type that would tell us
+which transitions may in fact take place and which
+will not. ‘Therefore we have no rational basis for
+excluding the possibility of any transition between
+states of ¢ with a given total energy, and the most
+unbiased representation of our state of knowledge must
+treat all such states as equivalent, in their dependence
+on energy. Any other procedure would amount to
+arbitrarily favoring some states at the expense of others,
+in a way not warranted by any of the available infor-
+mation. Therefore only the total energy may appear in
+our density matrix, and we have to find that matrix
+which maximizes
+
+S—MOr+ D2),
+subject to the observed value of (H2). The matrix
+
+involved in (10.2) and (10.4) now factors into a direct
+product:
+
+(10.12)
+
+expl~A(O1+ De) J= (OM) XK (e#F2), (10.13)
+so that the partition function reduces to
+ZIN=Zi(A)Z0(A), (10.14)
+with
+Z,(\)= Tr exp(—dA)), (10.15)
+
+University Press, Princeton, 1948), Appendix H.
+
+177
+
+Similarly, the density matrix (10.4) is the direct product
+
+exp(—AA1) exp(—AHZ2)
+Pra Pl
+
+Z4(0) Zid) [rove 1010)
+
+Because of the absence of correlations between the two
+systems, it is true once again that the function of the
+thermometer is merely to tell us the value of the
+parameter A in pi, and the propertics of the thermometer
+need not be considered in detail when incorporating
+temperature measurements into our theory.
+
+An important feature of this theory is that measure-
+ment of averages of several noncommuting quantities
+may be treated simultaneously without interference.
+Consider, for example, three interacting systems o=o
+XoXo3, where oy is the system of interest, and o2 is a
+thermometer. Some physical quantity /, represented
+in the space of o1 by the operator #1, and in o3 by Fs,
+can be transferred between oi and «3 in such a way that
+the total amount is conserved. Ff, could stand for
+angular momentum, volume, etc., and need not com-
+mute with H;. In addition suppose that a quantity
+(Gy) is measured directly in oi, where Gi does not
+necessarily commute with either H; or f1. Now the
+available information consists of the measured values
+of (G1), (He), and (Fs), plus the conservation laws of F
+and H. The various operators are now represented in
+the space o by direct product matrices as follows:
+
+S=AiX1X1, i=" XK1X1,
+Do= 1X He X1, Ss 1X1Xhs,
+O.=G,xX1X1,
+
+and the density matrix that provides the most unbiased
+
+picture of the state of the total system is the one that
+maximizes
+
+S—=MOF D2) — whit dis) (Gy. (10.17)
+We now find the factorization property
+expl—AWDr+ Yo) — ul bat &a) WS, |]
+= [ememerGt] x Lee] xfe*rs}, (10.18)
+
+so that once again the partition function and density
+matrix factor into independent parts for the three
+systems:
+
+and the pieces of information obtained from os, og are
+transferred into p; without interference.
+
+p= pirxXprX Ppa
+
+11. INFORMATION LOSS AND IRREVERSIBILITY
+
+In classical statistical mechanics the appearance of
+irreversibility can always be traced either to the
+replacement of a fine-grained probability distribution
+by a coarse-grained one, or to a projection of a joint
+probability distribution of two systems onto the sub-
+space of one of them. Both processes amount to a loss,
+178 E. T.
+
+whether voluntary or not, of some of the information
+which is in principle available. The former is often
+justifed by the very persuasive argument that the
+mathematics would otherwise be too complicated. But
+mathematical difficulties, however great, have no
+bearing on matters of principle, and this way of looking
+at it causes one to lose sight of a much more important
+positive reason for discarding information. After suffi-
+cient “stirring” has occurred, two different fine-grained
+distributions will lead to predictions that are macro-
+scopically the same, differing only in microscopic
+details. Thus, even if we were good enough mathema-
+ticlans to deal with a fine-grained distribution, its
+replacement by a coarse-grained one would still be the
+elegant method of treating the prediction of macro-
+scopic properties, because in this way one eliminates
+irrelevant details al an early stage of the calculation.
+
+In quantum mechanics, as in classical theory, the
+increase in entropy characteristic of irreversibility
+always signifies, and is identical with, a loss of infor-
+mation. It is important to realize that the tendency of
+entropy to increase 1s not a consequence of the laws of
+physics as such, for the motion of points of an array is
+a unitary transformation prescribed by the Schrédinger
+equation in a manner just as ‘deterministic’ as is the
+motion of phase points in classical theory. An entropy
+increase may occur unavoidably, due to our incomplete
+knowledge of the forces acting on a system, or it may
+be an entirely voluntary act on our part. In the latter
+case, an entropy increase is the means by which we
+simplify a prediction problem by discarding parts of
+the available information which are irrelevant, or nearly
+so, for the particular predictions desired. It is very
+similar to the statistician’s practice of “finding a suff-
+cient statistic.” The price we must pay for this simplifi-
+cation is that the possibility of predicting other proper-
+ties with the resulting equations is thereby lost.
+
+‘The natural way of classifying theories of irreversible
+processes is according to the mechanism by which
+information is lost or discarded. In most of the existing
+theories we find that this consists of the repetition, at
+regular intervals, of one of the following procedures.
+Suppose we wish to find the expectation value of the
+quantity F; in the representation in which F is diagonal
+it reduces to
+
+(F)= Tr (pF) = Lon Paul nn (11.1)
+
+Since only the diagonal elements of p contribute, (F)
+can be calculated as well by using the density matrix
+p’, where
+
+(11.2)
+
+Dat! =Pnnbnk
+
+The process of replacing p by p’ will be called removing
+coherences, and is clearly permissible whenever all the
+quantities which we wish to calculate are diagonal
+simultaneously. Jt is readily verified that removal of
+coherences represents loss of information: S(p’)>S(p),
+with equality if and only if p=9’.
+
+JAYNES
+
+The second procedure by which information may be
+discarded is an invariant operation, exactly analogous
+to its classical counterpart. Consider two interacting
+systems o, and op. As already noted, an operator Fy
+which operates only on the variables of o; is represented
+in the space of the combined system o=01Xo- by the
+direct product matrix ®1=Fix1. The expectation
+value of any such operator reduces to a trace involving
+only the space of o1:
+
+(Fy=Tr(o F1)=Tr(eiFd, (11.3)
+
+where p: is the “projection” of the complete density
+matrix p onto the subspace o, with matrix elements
+
+(| pia’) = in(nk|p|n’k). (11.4)
+Similarly, we can project p onto oz, with the result
+(Rl p2| R= dn (nk| ol nk’)
+
+and for any operator fF, of system 2 we can define
+ve= 1X F2, whereupon (F2)= Tr(p%e)= Trlpos).
+
+In the projection onto o1, the parts of p that are
+summed out contain information about the state of
+system oz and about correlations between possible
+states of o, and o, both of which are irrelevant for
+predicting the average of PF).
+
+The operation of removing correlations consists of
+replacing p by the direct product piXpe2, with matrix
+elements
+
+(nk|piXpein’h’) = (m| piln’)(R| o/h’), (11.5)
+
+and the expectation value of any operator composed
+additively of terms which operate on o; alone or on og
+alone, is found as well from (pyXpe) as from p. The
+removal of correlations also involves a loss of informa~-
+tion; the entropy after removal of correlations is addi-
+tive and never less than the original entropy:
+
+S(p1Xp2) = S (py +S (p2) > S(p),
+
+with equality if and only if p=piXpo.
+
+These remarks generalize in an obvious way to the
+case of any number of subsystems; to remove correla-
+tions from a density matrix p operating on the space of
+three systems o=o)Xo9Xos, project it onto each of the
+oi, and replace p by the direct product of the projections:
+
+(11.6)
+
+p—p.XpeXps
+
+Ii an operator F's operates only on the space of os, its
+matrix representation in the « space and expectation
+value are given by
+
+B=1XFX1, (Fe) =Tr(o%)=Tr(poFs).
+
+Most treatments of irreversible processes in the past
+have been based on the removal of coherences in the
+energy representation, and the resulting concept of
+“occupation numbers” V;, proportional to the diagonal
+elements px; in this representation. One then introduces
+a transition probability per unit time Axn, which usually,
+INFORMATION
+
+but not always,"® conforms to the assumption of
+“microscopic reversibility” Aen=Ans, and equations of
+the form
+
+are the starting pomt of the theory. The existence of
+time-proportional transition probabilities is not, how-
+ever, a general consequence of quantum mechanics, but
+involves assumptions about the type of perturbing
+forces responsible for the transitions, and mathematical
+approximations which represent a loss of information.
+That information is lost somewhere is seen from the fact
+the entropy, as calculated from (11.7), is in general an
+increasing function of the time, while that obtained from
+rigorous Integration of a Schrédinger equation is neces-
+sarily constant. The nature of the information-discard-
+ing process in (11.7), as well as a clear statement of the
+type of physical problems to which equations of this
+form are applicable, can be appreciated only by starting
+from a more fundamental viewpoint.
+
+12, SUBJECTIVE H THEOREM
+
+In the remainder of this paper, we consider a certain
+approximation, which might be called the “semi-
+classical theory of irreversible processes,” since it is
+related to a complete theory in the same way that the
+semiclassical theory of radiation’ is related to quantum
+electrodynamics. The system of interest ¢ is treated as
+a quantum-mechanical system, but outside influences
+are treated classically, their effect on ¢ being represented
+by perturbing terms in the Hamiltonian which are
+considered definite if unknown functions of the time.
+It is of interest to see which aspects of irreversible
+processes are found in this approximation, and which
+ones depend essentially on the quantum nature of the
+surroundings.
+
+Let the Hamiltonian of the system be
+
+H=Ho+V (i), (12.1)
+
+where Hp is stationary and defines the ‘energy levels”
+of the system, and V(t) represents the perturbing effect
+of the environment. Suppose that at time f’ we are
+given information which leads (by maximum-entropy
+inference, if needed) to the density matrix p(#’). At
+other times, the effect of the Hamiltonian (12.1) is to
+carry out a unitary transformation
+
+eH=UUNMeE)UELY4
+=U HOUU SY), (12.2)
+
+where the time-development matrix U(t,t’) is deter-
+mined from the Schrédinger equation (with #= 1)
+
+UU) sHOU(tL), (12.3)
+
+4 J.S. Thomsen, Phys. Rev. 91, 1263 (1953).
+
+BR. T. Cox, Statistical Mechanics of Irreversible Change (Johns
+Hopkins Press, Baltimore, 1955).
+
+WL, I. Schiff, Quantum Mechanics (McGraw-Hill Book Com-
+pany, Inc., New York, 1949).
+
+THEORY AND STATISTICAL MECHANICS
+
+179
+
+with Ui) =1. The entropy
+S@==TrLp() Inp()]
+
+is unchanged by a unitary transformation, and therefore
+remains constant regardless of the magnitude or time
+variations of V(¢). Consider, however, the circumstance
+that V(f) may not be known with certainty; during
+the time interval (//—>f) it may have been the operator
+V“ (2) with probability Pi, or it may have been V@ (2)
+with probability P., ---, etc. Then our state of know]-
+edge of the system must be represented by a compound
+array, which is a fusion of several simple arrays corre-
+sponding to the different V‘~) (¢), and which are subject
+to different rotations. At time ¢, the density matrix
+will be the average of the matrices that would result
+from each of the possible interactions:
+
+P= Dia PU OL EUW D,
+
+and the transformation p(é’)—(f) is no longer unitary.
+We might also have a continuous distribution of
+unknown interactions, and therefore an integration
+over a, or more generally there might be several
+parameters (a1-+-e,) in V(4), with probability distri-
+bution P(a1---a,)day:--da,. We will understand the
+notation in (12.5) to include such possibilities. Our
+uncertainty as to V(é) will be reflected in increased
+uncertainty, as measured by the entropy, in our
+knowledge of the state of system o. It is shown in
+Appendix A that, in case a is discrete, there is an upper
+limit to this increase, given by the following inequality:
+
+SWSSOSSU)+S (Pad, (12.6)
+
+(12.4)
+
+(12.5)
+
+where
+S(P)=— doa PalnPa. (12.7)
+
+Equation (12.6) has an evident intuitive content;
+the entropy of a system 1s a measure of our uncertainty
+as to its true state, and by applying an unknown signal
+to it, this uncertainty will increase, but not by more
+than our uncertaimty as to the signal. The maximum
+increase in entropy can occur only in the following
+rather exceptional circumstances. The totality of all
+possible states of the system forms a function space 8.
+Suppose that our initial state of knowledge is that the
+system is in a certain subspace 8» of 8. If the pertur-
+bation V‘e)(¢) is applied, this is transformed into some
+other subspace
+
+Sa= Ue So,
+
+and the maximum increase of entropy can occur
+only if the different subspaces 8, are disjoint; i.e.
+every state in 3, must be orthogonal to every state
+in Ss if a~8. From this we see two reasons why the
+increase is usually less than the maximum possible
+amount; (a) it may be that even though V‘“(¢) and
+V®(¢) are different functions, they nevertheless produce
+the same, or nearly the same, net transformation U in
+time ({—~#'), so that our knowledge of the final state
+does not suffer from the uncertainty in the perturbation,
+180
+
+ta
+
+Fic. 1. [llustration of the subjective Z theorem.
+(a) The array. (b) The resulting entropy curve.
+
+and (b) our initial uncertainty may be so great that no
+such disjoint subspaces exist regardless of the nature
+of the V(t). The extreme case is that of complete
+initial ignorance; p(l’) is a multiple of the unit matrix.
+Then, no matter what is done to the system we cannot
+acquire any additional uncertainty, and the entropy
+does not change at all.
+
+Equation (12.6) corresponds closely to relations that
+have been used to demonsirate the second law of
+thermodynamics in the past, and it will be called the
+“subjective H theorem.” The inequalities hold for all
+times, positive or negative; given the density matrix at
+time /’=0, our uncertainty as to the perturbing signal
+V(i) affects our knowledge of the past state of the
+system just as much as it does the future state. We
+cannot conclude from (12.6) that “entropy always
+increases.” It may fluctuate up and down in any way
+as long as it remains within the prescribed bounds. On
+the other hand, it is true without exception that the
+entropy can at no time be less than its value at the
+instant ?’ for which the density matrix was given.
+
+Tigure 1 represents an attempt to illustrate several
+of the foregoing remarks by picturing the array. The
+diagram represents a portion of the surface of the unit
+hypersphere upon which all points of the array lie.”
+‘The interior of a circle represents a certain subspace
+$,(f) which moves in accordance with the Schrédinger
+equation. Separated circles represent disjoint subspaces,
+while if two circles overlap, the subspaces have a
+certain linear manifold of states in common. The infor-
+mation given to us at time /’=0 locates the system
+somewhere in the subspace So. The two possible inter-
+actions V(2), V© (2) would induce rigid rotations of
+the hypersphere which would carry $o along two differ-
+ent trajectories as shown. The lower part of the diagram
+represents the resulting entropy curve S(/). If the
+subspaces Si, S: coincide at some time #, then S(¢)
+
+17 The representation is necessarily very crude, since a con-
+tinuous 1:1 mapping of a region of high dimensionality onto a
+region of lower dimensionality is topologically impossible. Never-
+theless such diagrams represent enough of the truth to be very
+helpful, and there seems to be little danger of drawing funda-
+mentally incorrect conclusions from them.
+
+E. T. JAYNES
+
+=,9(0). At times when they are completely separated,
+we have S(f)=S(0)+5S(P.), and in case of partial
+overlapping the entropy assumes intermediate values.
+
+13. INFORMATION GAME
+
+A typical process by which the subjective H theorem
+can lead to a continual increase of entropy, and which
+illustrates the essential nature of irreversibility, may
+be described in terms of a game. We have a sequence of
+observers 01, O2, 03, °++, who play as follows. At the
+beginning of the game they are given the possible
+Hamiltonians Ha=Ao+V(2) and the corresponding
+probabilities P,. At time 4, observer ©; is given a
+density matrix pi(i). He computes from (12.5) the
+density matrix p;(¢) which represents his state of
+knowledge at all other times on this basis, and the
+corresponding entropy curve 5;(). He then tells ob-
+server ©, the value which the density matrix pi(te)
+assumes at time /;, and gives no other information.
+
+©. now computes a density matrix pe(t) which
+represents Ais state of knowledge at all times, on the
+basis of the information given him, and a corresponding
+entropy curve S2(¢). He will, of course, have pe(t2)
+=pr(ts), but in general there will be no other time at
+which these density matrices are equal. The reason for
+this is seen in Fig. 2, in which we assume that there are
+only two possible perturbations V, V@. The infor-
+mation given to ©, locates the system somewhere in
+the subspace So at time h. At a different time fz, this
+will be separated into two subspaces $i(/2) and S2({/2),
+corresponding to the two possible perturbations. For
+simplicity of the diagram, we assume that they are
+disjoint. At any other time és, the array of O1 is still
+represented by two possible subspaces §:1(¢3), Se(¢s).
+Observer O2, however, is not in as advantageous a
+position as ©;; although he is given the same density
+matrix at time da, and therefore can locate the subspaces
+S1(fx) and Sof{te), he does mot know that $1(t2) is associ-
+ated only with the perturbation V™, Se(¢2) only with
+V®, Therefore, he can only assume that either pertur-
+bation may be associated with either subspace, and the
+array representing the state of knowledge of O» for
+general times consists of four subspaces.
+
+Fic. 2. The informa-
+tion game. The array
+of observer 1 at times
+ty, to, ts is represented by
+solid circles. The array
+of observer 2 includes
+also the portion in
+dashed lines.
+
+INFORMATION THEORY AND STATISTICAL MECHANICS
+
+The game continues; ©, tells 0; what the density
+matrix pe(ts) is, and ©; calculates Ais density matrix
+p3(t) (which, at general times other than é;, must be
+represented by eight possible subspaces), and the
+entropy curve S3(f), ---, and so on.
+
+The subjective H theorem applied to the wth observer
+gives
+
+Sulfa) S Sn) SSn(ts)+S (Pa); (13.1)
+while from the rules of the game,
+Sri (tn) = Sn (tn). (13.2)
+Therefore, we have
+Si(ét) SS2(d2) SS3 (ds) So (13.3)
+Note that no such inequality as 4<f<és<--- need
+
+be assumed, since the subjective H theorem works as
+well backwards as forwards; the order of increasing
+entropy is the order in which information was transferred,
+and has nothing to do with any temporal order.
+
+An important conclusion from this game is that a
+density matrix does not in general contain all of the
+information about a system which is relevant for pre-
+dicting its behavior; even though ©; and ©; had the
+same knowledge about possible perturbations, and
+represented the system by the same density matrix at
+time /2, they were nevertheless in very different positions
+as regards the ability to predict its behavior at other
+times. The information which was lost when 0, com-
+municated with ©2 consisted of correlations between
+possible perturbing forces and the different simple
+arrays which are contained in the total compound
+array. The effect of this information loss on an ob-
+server’s knowledge of the system was not immediate,
+but required time to “develop.” Thus, it is not only
+the entire density matrix, but also the particular
+resolution (12.5) into parts arising from different simple
+arrays, that is relevant for the prediction problem.
+
+For these and other reasons, an array must be
+considered as a more fundamental and meaningful
+concept than the density matrix; even though many
+different arrays lead to the same density matrix, they
+are not equivalent in all respects. In problems where
+the entropy varies with time, the array which at each
+instant represents the density matrix as a mixture of
+orthogonal states is difficult to obtain, and without
+any particular significance. The one which is resolved
+into simple arrays, each representing the unfolding of
+a possible unitary transformation, provides a clearer
+picture of what is happening, and may contain more
+information relevant to predictions.
+
+‘The density matrices p,(/) determined by the succes-
+sive observers in the information game may be repre-
+sented in a compact way as follows. Consider first the
+case where there is only a single possible perturbation,
+and therefore p undergoes a unitary transformation
+
+e)=UGL)eC)U4G,L). (13.4)
+
+181
+
+This could also be written in another kind of matrix
+notation as
+
+Pan’ (= Lin (GOL) RR) pre ’), (13.5)
+kk’
+or,
+e=GAL) 00), (13.6)
+where
+Can’ |GGLE)| RR) =U (tO ne GE) (13.7)
+is the direct product matrix
+G=UXU*. (13.8)
+
+In (13.4) p is considered as an (VX NV) matrix, while in
+(13.6) it is a vector with N? components, and G is an
+(V?X N*) matrix. It is readily verified that G has the
+
+group property
+
+CEMGE UD =GLt’) (13.9)
+
+in consequence of the same property possessed by U.
+
+The advantage of writing the transformation law in
+the form (13.6) is that, in the case where there are
+several possible perturbations V‘@(/), the transforma-
+tion with time (12.5) cannot be written as a similarity
+transformation with any “averaged L/ matrix,” but it
+is expressible by a G matrix averaged over the distri-
+bution P,:
+
+0D=SUL eC), (13.10)
+where
+
+GULL = a Pa (i1'). (13.11)
+
+The essential feature of the irreversibility found in the
+information game is that G(éJ') does wo! possess the
+group property (13.9):
+
+GOOG UEDA GLE),
+
+for on one side we have ihe product of two averages,
+on the other the average of a product. If (13.12) were
+an equality valid for all times, it would imply that ¢
+has an inverse GU(t1)=G(O, whereupon (13.10)
+could be solved for p(/’),
+
+et) = GU Dp).
+
+But then, the subjective H theorem would give
+
+(13.12)
+
+(13.13)
+
+S@> S(t), from (13.10) ;
+S@)>S(), from (13.13).
+In the general case G(i,/') may be singular.
+The density matrices of the successive observers are
+now given by
+pi(Z) = G (ttre),
+p2(t) = G(t,l2) G(ta,ta)or(hh),
+o3() = GL ls) GUs,t2) G Cast) 9 (ha),
+
+in which the information game is exhibited asa Markov
+
+(13.14)
+182
+
+chain,° the ordering index giving the sequence of
+information transfer rather than a time sequence.
+
+14. STEP-RELAXATION PROCESS
+
+In the preceding section, the information game was
+interpreted in the “passive” sense; ie., we assumed
+that a certain one of the perturbations V‘@) (2) was the
+one in fact present, and this same one persisted for all
+time. The different observers then represent different
+ways of looking at what is in reality only one physical
+situation, their increasing uncertainty as to the true
+state being due only to the incomplete transmission of
+information from one observer to the next.
+
+The game may equally well be interpreted in the
+“active” sense, in which there is only one observer,
+but at each of the times h, fa, é3, ---, the perturbation
+is interrupted and a new choice of one of the V‘(#)
+made in accordance with the probability distribution
+P.. Although it is not required by the equations, it is
+perhaps best at this point, merely to avoid certain
+teleological distractions, to assume that
+
+hib<b<s--:. (14.1)
+
+At each of these times the observer loses exactly the
+same information that was lost in the communication
+process of the passive interpretation, and his knowledge
+of the state of the system progressively deteriorates
+according to the same Faqs. (13.14) as before. The
+density matrix which represents the best physical
+predictions he is able to make is then
+
+pf), Asi<k
+pig = rs
+
+be StSls
+This is a continuous function of time, since
+
+Pn(tn) = Pn-i(ln)-
+
+In the following we consider only the case where p
+operates on a function space a of finite dimensionality
+N. The maximum possible entropy of such a system is
+
+Smax= InN, (14.3)
+
+(14.2)
+
+which is attained if and only if p is a multiple of the
+unit matrix: ©
+
+pnk= Nyx. (14.4)
+
+From this fact and (13.3), it follows that the sequence
+of values S(¢,) must converge to some definite final
+
+entropy:
+lim Sn) =S0<Smax-
+
+nF
+
+(14.5)
+
+To investigate the limiting form of the density matrix
+as >, some spectral properties of the transformation
+matrices are needed. Let G stand for any one of the
+
+18 JL, Doob, Ann. Math. 43, 351 (1942).
+WW. Feller, 42 Iniroduction to Probability Theory and its
+Applications (John Wiley and Sons, Inc., New York, 1950).
+
+E. T. JAYNES
+
+(N?X N?) step transformations G(é,,/,-1) operating in
+the direct product space oXo=o", and «, y be any
+vectors of N® components upon which G can operate.
+Instead of denoting the components of x, y by a single
+index running from 1 to N*, we use two indices each
+running from 1 to WV, so that x, y may also be interpreted
+as (VXN) matrices operating in the space o. We
+define inner products in the usual way by
+
+N
+
+n, kes]
+
+Since S is not a normal matrix (i.e., it does not com-
+mute with its Hermitian conjugate), we may not assume
+the orthogonality, or even the existence of a complete
+set, of its eigenvectors. However, every square matrix
+has at least one eigenvector belonging to each eigen-
+value, so that as x varies over all possible directions,
+the set of numbers
+
+g(x) = (a, Gx)/ (x2)
+includes all the eigenvalues of SG. Writing
+ty= Og @A
+
+it is readily shown that (%o,%a)= (a,x). From (12.5)
+we have
+
+Ge= De Pokey
+
+and therefore
+
+| (x, Gx) | = D> Palsyta)| <> P,| (2,26) |
+SD Pal (4,4) Hata) }= (wx),
+
+where the Schwarz inequality has been used. We
+conclude that for all x,
+
+|g(a)|S1, (14.7)
+
+with equality if and only if 2.—« for all a. This is
+evidently the case if x is a multiple of the unit matrix;
+thus (14.4) is always an eigenvector of G with the
+eigenvalue unity. Only in exceptional circumstances
+could G have any other eigenvalue of magnitude unity;
+this would require that some x other than (14.4) must
+exist which is invariant under al! the unitary transfor-
+mations U@,
+
+By a similar argument, one can derive a slightly
+weaker inequality than (14.7):
+
+(Gx,Gx) < (a,x), (14.8)
+
+which shows that Tr[»?(z,,) ]is a non-increasing function
+of a, which must converge to some definite final value.
+
+From these relations several features of the long-time
+behavior may be inferred. First consider G to be
+brought, by similarity transformations, to the canonical
+form
+
+Ay
+Ag
+
+TGTO= 7 , (14.9)
+INFORMATION THEORY AND STATISTICAL
+
+where each A; contains all those, and only those, terms
+which arise from the eigenvalue ),. If \; is nondegener-
+ate, A; is simply the number \;. If \,; is an m-fold
+multiple root of |G—1|=0, then 4; may be the
+(mXm) diagonal matrix 4,1, or it may have one or
+more “superdiagonal” terms?¢
+
+ji 1 0 0 i
+10 Ac 1 0]. .
+AG= 0 0 rv 0 | (14.10)
+
+The simplest type of step-relaxation process to describe
+is the one in which all of the matrices Gtnjtn—1) are
+equal; ie., ¢,=#7, and each of the possible pertur-
+bations V‘@ (1) is periodic with period 7. The general
+conclusions will be the same regardless of whether this
+is the case. We now have
+
+plin) = Sp (0), (14.11)
+
+and those parts of the canonical form TS*7T— arising
+from the eigenvalue \=0 are annihilated in a finite
+number of steps, while the sections A;” for which
+O0<j\i| <1 are exponentially attenuated. Thus, the
+situation as 7% depends only on those 4,” for which
+[A;] =1. There are two possibilities:
+
+(a) The ergodic case. If G has only one eigenvalue
+with |A;|=1 [which must therefore correspond to the
+eigenvector (14.4) ], the sequence {$”} converges to the
+projection onto (14.4); Le.,
+
+lim p(tn) =, (14.12)
+nec
+
+independently of p(0). The information contained in
+the initial distribution becomes completely lost, and
+the limiting entropy is the maximum possible value
+(14.3). In practice, this would be the usual situation.
+
+(b) If G has more than one eigenvalue with |\,]=1,
+the density matrix does not necessarily approach any
+fixed limit. Nevertheless, the entropy S(¢,) must do so.
+Therefore, by an argument like that of Appendix A,
+the ultimate behavior must be one in which a certain
+similarity transformation is repeated indefinitely. For
+example, this ultimate transformation could consist of
+a permutation of the rows and columns of p. In this
+case, traces of the initial information are never lost,
+and the limiting entropy is less than In/V.
+
+These results correspond closely to those of the theory
+of long-range order in crystals,” in which one intro-
+duces a stochastic matrix which relates the probability
+distribution of one crystal layer to that of an adjacent
+onc. The existence or nonexistence of probability
+influences over arbitrarily long distances depends on
+the degeneracy (in magnitude) of the greatest eigen-
+value of this matrix,
+
+»S, Lefschetz, Lectures on Differential Equations (Princeton
+University Press, Princeton, 1946), Chap. I.
+
+tJ. Ashkin and W. E. Lamb, Jr., Phys. Rev. 64, 159 (1943).
+
+= G. F. Newell and E, W. Montroll, Revs. Modern Phys. 25,
+353 (1953).
+
+MECHANICS 183
+
+15. PERTURBATION BY A STATIONARY
+STOCHASTIC PROCESS
+
+We now investigate the change in our knowledge of
+the state of a system for which the periurbing Hamil-
+tonian V(¢) is a stationary random function of time.
+Certain aspects of irreversible processes may be de-
+scribed in terms of such a model, although we will find
+that other essential features, such as the mechanism by
+which thermal equilibrium is established, require better
+approximations in which the quanium nature of the
+perturbing forces is taken into account.
+
+In classical statistical mechanics an ergodic hypoth-
+esis facilitated the mathematics by allowing one to
+replace time averages by ensemble avernges. We now
+find the reverse situation; that calculation of G(40') is
+facilitated by an ergodic principle that enables us to
+replace the “ensemble average’ (13.11) by a time
+average, and then to make use of correlation func-
+tions and the Wicner-Khintchine theorem. In Eq.
+(13.10), GO (48) may be regarded as a certain func-
+tional FIV@()] of F@(), which depends on the
+values assumed by this operator in the time interval
+(#1), The statement that V(¢) is a stationary sto-
+chastic process implies that the average of this func-
+tional
+
+Po Sia PAV MO]
+is not affected by which particular sample of the
+function V“ (4) is involved in (15.1); i.e., if we were to
+insert instead the values assumed by ’“(£) in some
+other equal time interval (//+7->+-7), the average
+
+B=, PP VO +7) |
+
+would be independent of 7. Conversely, if
+
+Pax Pye
+
+(15.1)
+
+(15.2)
+
+for all functionals and all values of 7, this implies that
+V@) has exactly the same statistical properties after
+any time translation, so that V(¢) must be a stationary
+stochastic process. Under these conditions the expres-
+sion (15.1) will not be affected by averaging it over all
+time translations;
+
+| T
+Frau Porm lim — DS PAFLV (br) dr, (15.3)
+Ton oT. _- A i
+
+Our ergodic assumption is that in ihis formula the
+averaging over 2, is redundant; i.e.,
+
+- «= 1 ¢?
+Pe=Fr= lim — f FEV (ter), (15.4)
+T2 27)»
+
+in which the parameter @ may be dropped.
+
+The preceding paragraph was written in a conven-
+Uonal kind of language which made it appear that a
+substantial assumption has been introduced; one whose
+correctness should be demonstrated if the resulting
+184
+
+theory is to be valid. Such conventional modes of
+expression, however, do not do full justice to the
+situation as it is presented to us in practice. To see this,
+we need only ask, ‘““What do we really mean by the
+functions V‘@(#) and the probabilities P,?” In most
+cases there is only one function V (#). Knowledge of the
+statistical properties of V cannot then be obtained by
+observing the frequency with which the particular
+function V@(#) appears in an ensemble of similar
+situations, because no such ensemble exists. By the
+probability P. we could mean only the average fre-
+quency, over long periods of time, with which a con-
+figuration locally tike V“ occurs in the single function
+V(t). The means by which the probabilities P. are defined
+already involve a time-averaging procedure. Therefore
+(15.4) is not an assumption at all; it is merely the
+natural way of stating a fact which is expressed only
+awkwardly by (15.1). Equation (15.4) carries out in a
+single step both the averaging procedure in (15.1) and
+the process by which the V and P. are determined,
+
+The problem is thus reduced toa calculation of
+Gut) = 9-1), where
+
+if Tv
+6!) = fim — f CU(ebr, )XU* ET, 2) Jar. (15.5)
+—T
+
+The exact evaluation of G(é}) would require a rigorous
+solution. of the Schrodinger equation (12.3) for arbitrary
+VQ). Tn practice one must resort to approximate solu-
+tions at this point, and it is fortunate that in many
+practical situations §(f) is determined to a good
+approximation by the use of second-order perturbation
+theory. The characteristic feature of such problems is
+found by noting that although G(,é) does not in
+general possess the group property (13.12), an equality
+of this form may be approximately correct for certain
+choices of times, provided the perturbation is weak
+and has a short correlation time. Thus, suppose that
+i’ <l <t, and we try to represent G(i,0) by a product
+
+SUE GLMO GUL). (15.6)
+
+The approximation involved in (15.6) consists of the
+discarding, at time #’, of mutual correlations which
+were built up in the time interval (#”—¢') between
+possible functions V(é) and the corresponding simple
+arrays. Tf V(2) is a weak perturbation, it can change
+the state of the system only slowly, and a long time is
+required for any strong correlations to develop. How-
+ever, lf the time 7. over which appreciable autocorre-
+lations persist in V' (4) is very short compared to (¢’~2"),
+the mutual correlations discarded were actually accumu-
+lated only during an interval +, just prior to /’, and will
+be relatively unimportant; thus (15.6) may be a very
+good approximation. On the other hand, it will never
+be an exact equality, because the values of V(£) just
+prior to ¢’ will necessarily have some influence on its
+bebavior just after /’, whose effect is lost in the approxi-
+mation.
+
+E. T. JAYNES
+
+These considerations lead to a means for approximate
+calculation of G(/—/’). Divide the time interval (/’—+)
+into 2 equal intervals: (t—?’)=ar, and set
+
+gt—-)~[ G(r) 1”. (15.7)
+
+If r>>r-, this is a good approximation, and if in addition
+it is possible to choose r short enough so that the change
+of state during time 7 is given adequately by second-
+order perturbation theory, this leads to a feasible
+method of calculation. With this approximation, the
+theory is reduced in its essentials to that of the step-
+relaxation process of the preceding section.
+
+The most important feature of the final solution can
+be seen directly from (15.7). The change of state with
+time has a simple “stroboscopic” property: if we
+observe the density matrix only at the instants ¢,= m7,
+we see the approach to equilibrium take place in a
+stepwise exponential fashion, describable by relaxation
+times. This result is already guaranteed by the nature
+of the approximation in (15.7) quite independently of
+any further details, and in particular independently of
+any assumptions concerning the level spacings of the
+system. However, the level spacings are important in
+determining the appropriate form of the solution. For
+example, if the correlation time 7, is extremely short
+compared to all characteristic times of the system, we
+may, while satisfying the condition r>>r,, still have
+leur] 7<K1 for all transitions frequencies w,:. In this
+case, the change in p during time 7 is very small, and
+(15.7) may be replaced by a linear differential equation
+with constant coefficients. Thus, defining Ay by
+
+Ki=[SGi)—-1]/7, (15.8)
+
+we have approximately
+
+dp/diK ip. (15.9)
+
+Ky, has N? eigenvalues A;, one of which must be zero
+since A, annihilates (14.4). By an argument hike that
+leading to (14.7) one shows that Re(A;) <0. ‘Thus each
+element of p will relax to a final state according to a
+superposition of exponentials exp(\#), with several
+different relaxation times in general.
+
+The right-hand side of (15.9) is generally a poor
+approximation to the instantaneous time derivative of
+p, but gives only the average rate of change over the
+period r. Similarly, the matrix A, resembles a time
+derivative of G; in the following section we present
+reasons for expecting that a slightly different definition
+of K, will render (15.9) more accurate as far as giving
+the long-term drift is concerned.
+
+16. EXACTLY SOLUBLE CASE
+
+In the case where the perturbation TV’ (4) commutes
+with Ho, it is possible to evaluate (15.5) exacily without
+use of perturbation theory. This case is a very special
+one, since the perturbation causes no transitions but
+only a loss of coherences; nevertheless it has found some
+INFORMATION THEORY AND STATISTICAL MECHANICS
+
+applications in the theory of pressure-broadening of
+spectral lines**?4 and exchange narrowing” in para-
+magnetic resonance.
+
+The perturbing forces represented by V (4) often
+arise as a superposition of many small independent
+effects, and in this case the central limit theorem of
+probability theory shows that the distribution of V (A)
+will be Gaussian. Furthermore, in most applications
+one will not have enough information about V(/) to
+determine any unique objective probability distribu-
+tion; we may know, for example, only the average
+energy density, therefore the mean-square value, of the
+perturbing fields, plus a few features of their spectral
+density. Maximum-entropy inference would then be
+needed in order to represent our knowledge of V(s) in
+a way free of arbitrary assumptions. Since a Gaussian
+distribution has maximum entropy for a given variance,
+one should always use a Gaussian distribution if the
+available information consists only of the first and
+second moments. In the following we consider only the
+Gaussian case,
+
+The Hamiltonian has matrix elements
+
+Ail = Fog V; (t) er.
+
+The solution of (12.3) for the time-development matrix
+is substituted into (15.4) to give
+
+(16.1)
+
+(hk GAL) WY
+
+é
+~badvveinntee Celi f fist"), (16.2)
+“
+
+where wp wp wy, and
+fecO=VeO-Vi)
+
+is a real Gaussian random function with mean value
+zero (by definition, since any constant part of V may
+be cluded in Hq). So also, therefore, is the function
+
+(16.3)
+
+c= f sear, (16.4)
+
+where we have dropped the subscripts for brevity.
+The probability distribution of g(t) is determined by
+its second moment
+
+rid=(@d)= fa f aennsery
+
+t t
+= if a f dt” ot’— 0"), (16.5)
+where , ,
+1 T
+e(7) = li —f i+ dl 16.6
+e(r)= jim fF MOA (16.6)
+
+=P, W. Anderson, Phys. Rev. 76, 647 (1949). Earlier references
+are given in this paper.
+
+4S, Bloom and H. Margenau, Phys. Rev. 90, 791 (1953).
+
+*» P. W. Anderson and P. R. Weiss, Revs. Modern Phys. 25,
+269 (1953).
+
+t
+
+Fic. 3. Region of inte-
+gration in Eq. (16.5).
+Appreciable — contribu-
+tions to the integral
+come only from shaded
+part.
+
+is the autocorrelation function of {(4. A short calcu-
+lation shows that for a Gaussian function with variance
+a(t), the average required in (16.2) is
+
+(eit) == et, (16.7)
+
+and thus the exact solution (13.10) of the relaxation
+problem is
+
+pune (4) = ehh RE ee (Qhem hte RO, (16.8)
+
+Since ox,=0, the diagonal elements of p are unchanged,
+but the off-diagonal elements relax to zero in a manner
+described by (16.5).26
+
+We assume that there exists a correlation time 7,
+such that the correlation function (16.6) is essentially
+zero whenever [rj>>7.. The region of integration in
+(16.5) may be represented by a square as in Fig. 3,
+and it is seen that although o(#) necessarily slaris out
+proportional to ? for small ¢, it approximates a linear
+function of time when />7,. The function o(f) therefore
+has the form of Fig. 4, and for />7, it reduces to
+
+a (I}e2arI(O)ft— 711 |. (16.9)
+The quantity
+1 aL
+Ha)=—f elie Ted! (16.10)
+27 0
+Fe fi
+
+off}
+Fic. 4. The function
+
+oft).
+
+*6 In some cases it may be possible to evaluate (16.7) directly
+even though (g?) does not exist. Por example, we may have
+J()=constant, with probability distribution p( df. Then (16.7)
+is a Fourier transiorm, and with Lorentzian p(f) we obtain a
+decay law exactly exponential for all times.
+
+186
+
+/ Fic. 5. Slip effect
+/ caused by discarding
+ott! y correlations. The ap-
+
+/ proximate solution is
+/ represented by the
+s solid line, while the
+1 dashed line is the
+/ exact solution.
+
+is the spectral density of f(¢) for frequency «, and 7; is
+a short time somewhat less than r,, indicated on Fig. 4.
+Thus when ¢>r,, the relaxation process goes into an
+exponential damping, the element pz, having a relax-
+ation time 7y,.-, where
+
+1/T w= Ty (0). (16.11)
+
+Note that although the final formulas involve only the
+spectral density at zero frequency, the condition that
+y(é) should be very small for |¢|>7, implies certain
+conditions on /(a) at other frequencies. It is required
+not only that £(w) be large over a band width ~7,7
+of frequencies, but also that it be a sufficiently smooth
+function of frequency. Discontinuities in I(w) produce
+oscillations in y(t) and «(t) which may persist for long
+periods, rendering (16.9) inaccurate.
+
+Tt is of interest to compare the exact solution (16.8)
+with the one which would be obtained using the
+approximation of (15.7). Here we stop the integration
+process of (16.5) after each interval 7, throw away
+mutual correlations between p and V(é), and use the
+density matrix thus obtained as the initial condition
+for the next period. The resulting « (2) is i!lustrated in
+Tig. 3. It is seen that the approximation “slips behind”
+the exact solution by a time delay 7; each time the
+mutual correlations are discarded.
+
+‘There is an apparent paradox in this result. It seems
+natural to suppose that any mathematical approxima-
+tion must “lose information,’ and therefore increase
+the entropy. However, we find the relaxation process
+taking place more rapidly in the exact treatment than
+in the approximate one: Soxact(f)-=> Sapprox (1). Thus, the
+approximation has not “ost information,” but has
+“injected false information.” The reason for this can be
+visualized as follows. Suppose that at time f=0 the
+array consisted of a single point, i1.e., a pure state. At
+later Uimes it will consist of a continuous distribution of
+poinis filling a certain volume, which continyally
+expands as / increases. It is very much like an expanding
+sphere of gas, where strong correlations will develop
+between position and velocity; a molecule near the
+edge of the sphere is very likely to be moving away
+from the center. This corresponds roughly to the
+correlations between different states of the array and
+
+E. T. JAYNES
+
+different possible perturbing signals V (4). Now suppose
+that in an expanding gas sphere these correlations are
+suddenly lost; the set of velocities existing at time 7 is
+suddenly redistributed among the molecules at random.
+Then a molecule near the edge is equally likely to be
+moving toward or away from the center. The general
+expansion is momentarily interrupted, but soon resumes
+its former rate.
+
+This paradox shows that “information” is an unfortu-
+nate choice of word to describe entropy expressions.
+Furthermore, one can easily invent situations where
+acquisition of a new piece of information (that an
+event previously considered improbable had in fact
+occurred) can cause an increase in the entropy. The
+terms “uncertainty” or “apparent uncertainty” come
+closer to carrying the right connotations.
+
+Note that, if we were to use the slope of the approxi-
+mate curve in Fig. 5 just before time 1, instead of the
+average drift over period 7, to calculate the relaxation
+time, we would obtain a more accurate value whenever
+T> Te.
+
+17, PERTURBATION THEORY APPROXIMATION
+
+Returning to the general case, we conjecture that a
+similar situation to that just found will occur: i.e., that
+the differential equation
+
+dp/di= Kop,
+
+dg
+(2).
+dt Fits
+
+will give a slightly more accurate long-term solution
+than will (15.9). The evaluation of G(r) using pertur-
+bation theory is in essence identical with the treatments
+of nuclear spin relaxation given by Wangsness and
+Bloch,” Fano,*, Ayant,® and Bloch.*°-#! Only a brief
+sketch of the calculations is given here, although we
+wish to point out certain limitations on the applica-
+bility of previous treatments.
+
+One solves the equation of motion (12.3) by use of
+time-dependent perturbation theory, retaining terms
+through the second order. The result of substituting
+this solution into (15.5) is expressed compactly as
+follows. Define a matrix ¢(#) whose elements consist of
+all correlation functions of Vir, View:
+
+(RR o(t—-0) W)=Vilt)Vev*@)), (17.3)
+
+in which the average is taken over all time translations.
+o(é) has the symmetry properties
+
+(RAT (0) [UY = (| (RR = UL o(—2) | RR). (17.4)
+
+We assume again that there exists a correlation time
+
+(17.1)
+where
+
+(17.2)
+
+27R. K. Wangsness and F. Bloch, Phys. Rev. 89, 728 (1953).
+28U. Fano, Phys. Rev. 96, 869 (1954).
+
+2 Y. Ayant, J. phys. radium 16, 411 (1955).
+
+* F, Bloch, Phys. Rev. 102, 104 (1956).
+
+31 F, Bloch, Phys. Rev. 105, 1206 (1957).
+INFORMATION THEORY AND STATISTICAL MECHANICS
+
+7, such that all components of y(é) are essentially zero
+whenever {>7,. In this case the “partial Fourier
+transforms” of ¢, defined by
+
+v= f ete (tdi (17.5)
+
+are independent of 7. Finally, we imtroduce the symbols
+
+(RR! | a0!) = (RR | Bonne) | ae = (nn |RRY*. (17.6)
+In terms of these quantities, we obtain
+(RR’ | G(r) | nn')= EERE TES Okey
+
+~~ Sang Onn) so PP | Rn) — be wy (Win) dw (Rt Pp)
+
++9 (win— warn }L(BR’ | st’) -+ (n'a | RR), (17.7)
+where
+gw) = (e771) /iw.
+
+In the case of extremely short correlation time, so that
+lWenT|<K1, as assumed in (15.9) and (17.1), ¢lwan)=7
+
+for all transition frequencies w;,,, and (17.7) leads to
+the differential equation
+
+Baw btowepem = 2 (LCR me) (0'n| BR) Jonas
+
+— (nl R'nonw — kn] 22 pne}. (17.8)
+
+This case of perturbation by extremely wide-band
+“white noise” applies to many cases of nuclear spin
+relaxation in liquids,” its condition of validity being
+that the correlation time (roughly, period of molecular
+rotation) is short compared to the Larmor precession
+periods.
+
+In the approximation of (17.8) the quantities
+(kk' | wn’) are real if ¢(#) is real, as will usually be the
+case:
+
+Glan fo COs (Warn) (RR'| pi) | mn’)di. (17.9)
+
+The neglected term is small, since by hypothesis ¢(f)
+is very small before sin(w»',4) attains an appreciable
+magnitude. Equation (17.9) is a times the “mixed
+spectral density,” at frequency way, of Vie(t) and
+Vien (é). To interpret (17.8) we transfer all terms
+containing pz, to the left-hand side
+
+1
+Breet (tee )oxe="driving forces.” (17.10)
+kk!
+
+The relaxation times T,, are given by
+
+U/Tiwe =vetyve— Ver, (47.11)
+
+vane (RR | RR'Y+ (AR BR),
+
+If the correlation time r, is not short compared to
+the periods (wn) 4, then the time of integration + must
+# Bloembergen, Purcell, and Pound, Phys. Rev. 73, 679 (1948).
+
+where
+
+(17.12)
+
+187
+
+be chosen so long that the formulation (17.8) in terms
+of a differential equation breaks down. In this case a
+different approach, used by Wangsness and Bloch,’
+may be attempted. Here one removes the rapid time
+variations of p due to Ho by transforming to the inter-
+action representation, in which the density matrix is
+
+Alb) =e'ip(ieno’, (17.13)
+
+and attempts to describe the relaxation process by a
+linear differential equation with constant coefficients,
+satisfied by the slowly varying j(f). This is not always
+possible, however, for Eqs. (15.5) and (15.7) hold only
+in the original Schrédinger representation. IH Hy is
+diagonal, the matrix G; which gives the change of state
+in the interaction representation,
+
+BO= Grito), (17.14)
+is related to the previous G by
+(RR'| Gi (t-+7, t)|\ an")
+= eekn—ekn tian’ T(bR'| G(r) | un’), (17.15)
+
+so that although G is a function only of (/—-2), this is
+not in general true of Gr. Consequently an approxi-
+mation of the form (15.7) camot be valid in general
+for Gr. However, it is seen that those elements of Gr
+for which
+
+(17.16)
+
+Winer Gk a?
+
+depend only on (/-¢'). Therefore, if by any means
+one can Justify discarding elements of Gy not satisfying
+(17.16), this method will work. Referring to (17.7), it
+is seen that the elements which satisfy (17.16) are just
+the “secular terms” which increase proportional to 7,
+while the unwanted terms are the oscillating ones.
+Therefore if the time 7 is sufficiently long, and the
+level spacings are such, that the quantities
+
+t t
+{Okun Wk nt tT
+
+are elther large compared to unity, or zero, for all
+combinations of levels, the secular terms will be much
+larger than the oscillating ones and we obtain the
+approximate differential equation
+
+OP en
+
+= DF (8(wan— warn) | (RE | an’)
+él ny nl
+
++ (1'10| BR) Jinn —8 (cox nr) (nat | R10") Bane
+—S (wan) (ka| wn’) paw}. (717)
+
+If there is no degeneracy and the density matrix is
+initially diagonal, (17.17) reduces to
+
+Open /O= Wb xe Pon Len(Wne) (Pnn— bea), (47.18)
+where
+1 ial
+Tino) -—f e@(RR| e(t)|wa)di — (17.19)
+QTY ng
+188
+
+is the spectral density, at frequency w, of Vun(é).
+Equation (17.18) is to be compared to (11.7); we have
+a time-proportional transition probability satisfying the
+condition of microscopic reversibility. Note, however,
+that this result depends entirely on the assumptions as
+to spectral properties of V (¢) and the various approxi-
+mations made, which ensured that off-diagonal elements
+of p would not appear. From the definition (15.5) of G
+it follows that, in the case that p(0) is diagonal, the
+rigorous expression for diagonal elements at time / is
+
+par) = Don! Uen(E,0) [enn (0)
+=SinAgn(@pnn(O), (17.20)
+
+so that in general the transition probabilities Aza (f) are
+neither time proportional nor symmetric. On the
+otber hand, the so-called \-hypothesis," if stated im the
+form
+
+Doe Ann(t)= Din dAan(=1,
+
+is always satished in this semiclassical theory, in
+consequence of the unitary character of U7."
+
+In (17.17) we may again transfer all terms containing
+Pix 10 the left-hand side*:
+
+Open 1 .
+———4-| $i (60, day) [paw
+Ot Pex
+
+= “driving forces,” (17.21)
+
+where (17.11) holds, but in place of (17.12) we now have
+
+vet bon= 20» (RR| pp). (17.22)
+
+The quantities y, and éw,; are defined to be real. We
+interpret these relations as follows. In consequence of
+the random perturbations, the energy of state & is
+uncertain by an amount 7, Cin frequency units), and
+in addition iis average position is shifted by an amount
+bw,;. Because of this uncertainty in energy, different
+possible states of the array drift out of phase with each
+other, and the off-diagonal element fz, tends to relax
+to zero with a relaxation iime Ti... The term
+
+yuu == (BR'| RR’) + (RR BYR)
+= f “Vaal Vw (0) dd (17.23)
+
+corrects for the fact that there may be correlations
+between the “instantaneous level shifts” Vix(t), Vere (8)
+
+8 A trivial exception occurs if the system has only two linearly
+independent states, for a (2X2) unitary matrix necessarily
+satisfies | Uj2|?=|U|%. This is not true in any higher dimension-
+ality.
+
+4 The possibility that Asn is not proportional to ¢ may lead in
+some cases to a differential equation for p with time-dependent
+coeflicients, analogous to Eq. (2.24) of reference 31.
+
+35 1f there is no degeneracy and the level spacing is the most
+general type for which there is no relation of the form wy, =p a!
+for kh’, the right-hand side of (17.21) is zero for all off-diagonal
+elements pix.
+
+E. T. JAYNES
+
+so that the contributions of the level widths y:, yx, to
+the rate of relaxation are not independent. Due to the
+terms yay the uncertainty in energy y: 1s different from
+the reciprocal of the mean lifetime of state k against
+transitions. The predicted line widths are, of course,
+the reciprocals of the relaxation times Tx.
+
+The symbols (2k| pp) may be expressed in terms of
+the spectral density of V;,(é). Inverting the Fourier
+transform (17.19) and substituting the result into
+(17.5), (17.6), we obtain
+
+° Liplo)dus
+(kk| pp) =I xp (px) +iP | ———,
+
+0 W— Wyk
+
+(17.24)
+
+where P stands for the Cauchy principal value. Thus
+the level widths depend on the spectral density at the
+transition frequencies, while the level shifts depend
+mainly on the manner in which the spectral density
+varies near the transition frequencies. This can be
+stated in simpler form in the usual case where Vzp(é)
+=(1z,/(), where Q,, is constant, and f(#) is a real
+random function. Let ¢(¢) be the autocorrelation func-
+tion of /(é); then the level widths and level shifts are
+proportional to the cosine and sine transforms of ¢{#):
+
+V¥e=2|Orn|? f COS (wxpl) e(/)dl,
+° (17.25)
+
+box = 1 Ore | f sin (wrept) e(d)dt.
+n 0
+
+From this we see that the level shifts will be small
+compared to the level widths if ¢() becomes vanish-
+ingly small before sin(w; pf) reaches its first maximum.
+This, however, is just the condition for validity of
+(17.8). Thus, whenever the correlation time r, is so
+long that (17.17) is required instead of (17.8) one may
+expect appreciable level shifts.
+
+If the quantities w,,7 are of order unity, neither of
+the differential Eqs. (17.17), (17.8) is applicable. In
+fact, it is clear already from the rigorous expression
+p(=GGi p(t’) that in general a relaxation process
+cannot be described by any differential equation, for
+the rate of change of p does not depend only on its
+momentary value, but is a functional of past conditions
+during the entire interval (t’/—/). Thus, the formulation
+in terms of differential equations is fundamentally
+inappropriate. It is convenient in those special cases
+where it can be justified, because of the easy interpre-
+tation in terms of relaxation times and level shifts.
+However, the quantities necessary for comparison with
+experiment can always be inferred directly from (17.7),
+the validity of which does not depend on the magni-
+tudes of the quantities win7.™4
+
+The symmetry of the transition probabilities given
+by (17.18) arises only because the Vza(t) are here
+considered numbers. If in better approximation one
+INFORMATION THEORY AND STATISTICAL MECHANICS
+
+takes into account the quantum nature of the sur-
+roundings, they must be considered as operators which
+operate on the state vector of the perturbing system oz
+(the “heat bath’), Then, as shown by Ayant,2® the
+definition of correlation functions (17.5) remains valid,
+provided the brackets are now interpreted as standing
+for the expectation value taken over the system o,
+and the differential Eq. (17.8) or (17.17) then repre-
+sents an approximation in which mutual correlations
+between the two systems are discarded at intervals 7,
+in the manner of (11.5). One now finds that the proba-
+bilities of upward and downward transitions are no
+longer equal. In the treatment of Ayant, the question
+of equality of these transition probabilities is reduced
+to the question whether the spectral density of the
+perturbing forces is the same at frequencies (-+w) and
+(~—w). This is correct provided one always defines the
+perturbing terms to be real, as in (17.25); note, how-
+ever, that the symmetry of transition probabilities in
+(17.18) does not require that the spectral density of
+V;.(#) be an even function of frequency. It is sufficient
+if the spectral density of Vin at frequency (+a) is
+equal to that of V., at (—w), and this is always the
+case if V is Hermitian.
+
+If one assumes a Boltzmann distribution for the heat
+bath and neglects the effect of the system of interest 1
+in modifying this distribution, the solution of (17.17)
+tends to another Boltzmann distribution corresponding
+to the same temperature.?’*° Treatment of this case
+and that of “secular equilibrium” from the subjective
+point of view will be considered in a later paper.
+
+18. CONCLUSION
+
+The foregoing represents the first stage of an attempt
+to provide a new foundation for the predictive aspect
+of statistical mechanics, in which a single basic principle
+and method applies to all cases, equilibrium or otherwise.
+
+The phenomenon of nuclear spin relaxation is a
+particularly good one to serve as a guide to a general
+theory of irreversible processes. It is complicated enough
+to require most of the techniques of a general theory,
+but at the same time it is simple enough so that in
+many cases the calculations can be carried out explicitly.
+Nuclear induction experiments, in which the predictions
+of the Bloch-Wangsness theory?” *°! are verified down
+to fine details,** provide a good illustration of many of
+the above remarks. Here the experiments are performed
+on samples containing of the order of 10?° nuclei, and
+one measures the time dependence of their total mag-
+netic moment when subject to various applied fields.
+In the theory, however, one usually calculates a density
+matrix p.(é) which operates only in the function space
+of a single spin, or of some small aggregate of spins such
+as those attached to a single molecule. The possibility
+of predicting mutual properties of different spin units
+is therefore lost.
+
+35 J. T. Armold, Phys. Rev. 102, 136 (1956); W. A. Anderson,
+Phys. Rev. 102, 151 (1956).
+
+189
+
+It would, however, always be better in principle to
+adopt the “global” view in which the entire assemblage
+of spins in the sample is the system treated. To the
+extent that different molecular units behave independ-
+ently, the complete density matrix p thus obtained
+would be a direct product of a very large number of
+matrices. However, this would hardly ever be true
+because some correlations between different spin units
+would be expected. Thus, the question is raised whether,
+and to what extent, predictions made only from p,
+can be trusted. At first glance it seems that they could
+not be, for in most cases the density matrix pi(f) differs
+only very slightly from a multiple of the unit matrix,
+and thus represents a very “broad” probability distri-
+bution. According to the discussions of maximum-
+entropy inference in I and the introduction to the
+present paper, it would appear that this is a case where
+the theory fails o make any definite predictions, so
+that unless the probabilities in »; could be established
+in the objective sense, the calculations of Sec. 17 would
+be devoid of physical content.
+
+The thing which rescues us from this situation Is, of
+course, the fact that the experiments refer not to a single
+spin unit, but to a very large number of them. We must
+not, however, jump to the obvious conclusion that the
+“law of large numbers,” or the central limit theorem,’
+automatically restores reliability to our predictions.
+To do so would be to make the logical error of the
+experimenter who thought that he could add three
+significant figures to his measurements merely by
+repeating them a million times. The correciness of the
+usual calculations can be demonstrated without explicit
+reference to the laws of large numbers, by application
+of the principles of Sec. 11. This is, in fact, the example
+par exceilence of how much a prediction problem can be
+simplified by discarding irrelevant information.
+
+Suppose that we had solved the problem from the
+global viewpoint, obtained the complete density matrix
+p(t), and demonstrated that it gave a sharp distribution,
+and therefore reliable predictions, for the total magnetic
+moment M=M,+M,+---+My. Then the only thing
+of further interest would be the value of (M). According
+to Sec. 11, this can be calculated as well from the direct
+product matrix
+
+pixpeX---Xpn,
+
+where p; is the projection of p onto the space of the &th
+system. If the small systems are equivalent, the (M,)
+are all equal, and thus we obtain
+
+(M)=Tr(oM) =" Tr(p:M)).
+
+This equation is exact regardless of whether correlations
+exist. Thus, tf p: embodies all of the available information
+about a single spin system, the predictions of total moment
+of N systems obtained from it are just as reliable as are
+those obtained from the global density mairix p. We cannot
+estimate this reliability from p; alone; loss of that
+information is part of the price we had to pay for
+190 E. T.
+simplification of the problem. If correlations between
+different spin units are strong, it will of course be very
+difficult to obtain p; without first solving a larger
+problem. Thus, in practice one will obtain only an
+approximate value of p1; however, a one percent error
+in the calculated value of (My) leads only to a one
+percent error in (M).
+
+APPENDIX A. SUBJECTIVE H THEOREM
+
+Consider the density matrix (12.5) with #=0; at
+any particular time there exists a unitary matrix V (é)
+which diagonalizes p(t), so that (12.5) may be written
+in terms of the diagonal matrices,
+
+d(t)=Yia PaW d(O)Wa’, (A.1)
+
+where
+
+W.=V(HU™ 0,0) V-(0) (A.2)
+
+is a unitary matrix. The eigenvalues d,,(4) of p(é) are
+thus related to the eigenvalues of p(0) by
+
+where the quantities B,,. form a doubly stochastic
+matrix:
+
+(A.3)
+
+The first of the inequalities (12.6) is then proved as
+follows:
+
+S(Q-S(O) =n da(O) Indn(0)— Soin Em) Ind n (A)
+= Zinn Brndn (0) Infd,.(0)/da(d) ]
+Here use has been made of the fact that In«> (1-7),
+
+with equality if and only if x=1. Thus, the equality
+sign in (A.5) holds if and only if B,..=0 for each
+
+JAYNES
+
+combination of m, » for which ¢d,(0)d,,(#). Tf p(0) is
+nondegenerate, this means that the eigenvalues d,,(é)
+must be a permutation of the d, (0).
+
+The second of the inequalities (12.6) follows from
+the fact that for any given density matrix p, the “array
+entropy” Sa of Eq. (7.14) attains its minimum value,
+equal to S=—Tr(pInp) for the orthogonal array. To
+prove this, let the orthogonal array be the one with V
+states, where the state v, has probability d,, and let
+{Wns@m} be any other array with M states, where
+M>N, which leads to the same density matrix. The
+two arrays are related by a transformation of the form
+(7.9)
+
+VnWmi= 2 n UnbniU mmy
+
+where Unm isan (MXM) unitary matrix, and we define
+d,=0, N<n<M. From this and the orthogonality of
+the v, it follows that
+
+where Cma=|Umn{? is a doubly stochastic matrix, and
+thus by the previous argument (A.5),
+
+SiS a.
+
+(A.6)
+
+(A.7)
+
+Now in the case considered here, let (0) be represented
+by its orthogonal array {v,(0),d,(0)}. At time ¢, the
+density matrix (12.5) is represented by the array in
+which the state
+
+Van (t) =U (4,0)0n(0)
+has probability wen=Pad,(0). The array entropy is thus
+Sa) = — DY an Wan INwan=S(O)+S(P.)=const, (A.8)
+which, together with (A.7), proves the theorem.

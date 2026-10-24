@@ -1,0 +1,1129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of the 1957 Bardeen-Cooper-Schrieffer theory of superconductivity.">
+  <title>Theory of Superconductivity — The Logical Anatomy of Bardeen–Cooper–Schrieffer 1957</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 012</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Microscopic superconductivity</p>
+      <h1>Theory of Superconductivity</h1>
+      <p class="subtitle">
+        The logical anatomy of attractive pairing, the coherent variational state,
+        persistent-current metastability, the quasiparticle gap, thermodynamics,
+        coherence factors, and Meissner screening
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> J. Bardeen, L. N. Cooper, and J. R. Schrieffer</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.BardeenCooperSchrieffer1957</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">Weak-coupling coherent pairing yields a gapped spectrum whose calculated transverse response retains the section-V paramagnetic, diamagnetic, and total-current formulas before producing Meissner expulsion and a Pippard-form nonlocal kernel</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">9 routes · 48 semantic claims · 48 sourced steps · 1 retained long-wavelength current formula package · 6 interpretation/evidence contracts · 9 unresolved extensions</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization separates nine routes. Virtual phonon
+          exchange supplies attraction while screened Coulomb repulsion is
+          retained; a paper calculation selects a net attractive channel for
+          opposite-momentum, opposite-spin, zero-total-momentum pairs and a
+          reduced Hamiltonian preserving those pair transitions. A controlled
+          variational setup inherits that complete selected channel and
+          constructs a fixed-particle-number, spin-singlet coherent
+          superposition of its pair occupations. Energy minimization makes
+          it lower than the normal Fermi sea, gives a condensation energy, and
+          shows that the state is not generated at finite perturbative order.
+          A distinct qualitative route treats a current-carrying paired state
+          with one common nonzero pair momentum. The calculation supplies a
+          fixed-current free-energy minimum, invariance of that momentum under
+          ordinary one-electron scattering, and the need for a macroscopic
+          rearrangement to change it. Persistent current follows only after the
+          authors' explicit presumption that such rearrangements are extremely
+          rare, so the formal conclusion remains an expectation rather than a
+          completed transport calculation.
+          A zero-temperature weak-coupling gap calculation then supplies a
+          nontrivial self-consistent solution with equation (2.40)'s selected
+          gap value, equation (2.50)'s square-root quasiparticle dispersion,
+          and the equation-(2.49) pair-breaking threshold value twice the gap.
+          An explicit interpretation
+          bridge—not the variational energy inequality alone—turns the solution
+          into a finite positive gap of the superconducting spectrum. At finite
+          temperature, a separate calculation gives a positive free-energy-
+          minimizing subcritical gap, no positive solution at or above the
+          critical temperature, continuous gap closure, recovery of the normal
+          state, and a second-order transition. Thermodynamic calculations yield
+          the weak-coupling gap ratio 3.50, conditional isotope scaling, the critical-field
+          free-energy relation, the printed specific-heat jump estimate 1.52, and activated
+          low-temperature electronic specific heat; an evidential bridge records
+          qualified quantitative agreement. Coherence-factor calculations
+          distinguish case I from case II: ultrasonic absorption is case I,
+          while nuclear-spin relaxation, electromagnetic absorption, and the
+          transverse-current matrix element are case II. Zero-temperature
+          electromagnetic absorption retains the pair-breaking threshold,
+          again followed by an explicit evidence bridge. Finally, a genuinely
+          static, transverse, controlled linear-response
+          calculation decomposes the current, derives its nonlocal Pippard-form
+          kernel and penetration depth, and retains equations (5.22),
+          (5.25)–(5.29): the paramagnetic coefficient, temperature-dependent
+          London constant, diamagnetic term, total opposing current, endpoint
+          London ratios, and gapless cancellation. A physical bridge is required to infer
+          bulk field expulsion. The resulting Meissner and nonlocal response is
+          the source map’s main conclusion. The fixed interaction shell,
+          repulsion outside it, diagonal self-energy shifts, anisotropy, higher
+          phonon orders, transport, impurity coherence corrections, paramagnetic
+          susceptibility, strong-coupling exactness, and exactness of the
+          variational state remain qualified or outside the completed model.
+          The function-shaped calculation contracts and implication-shaped
+          interpretation or evidence bridges are independent hypotheses; each
+          physical output is obtained only when the selected setup and checked
+          predecessor claims are supplied at the application point. Six
+          downstream setup families expose fresh local inputs before they are
+          assembled with inherited results.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement,
+        dependency, equation, epistemic qualifier, and source locator in this
+        edition is taken only from <code>BardeenCooperSchrieffer1957.lean</code>,
+        <code>BardeenCooperSchrieffer1957/SourceMap.lean</code>, and
+        <code>BardeenCooperSchrieffer1957/Coverage.lean</code>. Paired-state,
+        persistent-current, gap, thermal, coherence, and response setups keep
+        their fresh local hypotheses as separate source claims. Coverage
+        recovers every nontrivial step input from a checked
+        <code>ClaimsHold</code> map; route certificates establish availability
+        but do not supply semantic conclusions. The section-V scalar readout
+        retains equations (5.22), (5.25)–(5.29), and a result-premised
+        retention step exposes that package as an explicit route output;
+        momentum integrals, angular
+        integration, Pippard-kernel reconstruction, and penetration numerics
+        remain explicit imported calculations.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#pairing-ground-state">2 · Pairing, ground state, and current</a>
+      <a href="#zero-temperature-gap">3 · Zero-temperature gap</a>
+      <a href="#temperature-thermodynamics">4 · Temperature and thermodynamics</a>
+      <a href="#coherence-factors">5 · Coherence factors</a>
+      <a href="#electromagnetic-response">6 · Meissner response</a>
+      <a href="#approximation-scope">7 · Approximation scope</a>
+      <a href="#boundaries">8 · Logical boundaries</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>The paper builds a chain from interaction to state, spectrum, observables, and response</h2>
+        </div>
+
+        <p class="lead dropcap">
+          The formalization does not treat “attraction,” “pairing,” “gap,” and
+          “superconductivity” as synonyms. Each occupies a different route.
+          Attraction selects a pair channel; that complete channel is retained
+          by the variational setup before a calculation selects a lower-energy
+          coherent state. That certificate also supports a qualified
+          fixed-pair-momentum persistent-current side route. A separate
+          self-consistency calculation and
+          physical bridge establish a spectral gap; that gap supports thermal,
+          coherence, and response calculations; and the Meissner conclusion
+          requires its own current-to-field-expulsion bridge.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy">
+            <strong>Net attractive pair channel</strong>
+            <span>virtual phonons · screened repulsion · opposite momenta and spins · zero total momentum</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node mode">
+            <strong>Coherent variational paired state</strong>
+            <span>selected pair channel retained · fixed particle number · spin zero · lower energy · nonperturbative condensation energy</span>
+          </div>
+          <div class="route-independent">
+            <div class="route-node extension">
+              <strong>Qualified persistent-current side route</strong>
+              <span>common nonzero pair momentum · fixed-current minimum · collective-change barrier · explicit rarity presumption</span>
+            </div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary">
+            <strong>Self-consistent zero-temperature spectral gap</strong>
+            <span>nontrivial solution · finite positive gap · quasiparticle dispersion · pair-breaking threshold 2Δ₀</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-columns">
+            <div class="route-branch">
+              <div class="route-node extension">
+                <strong>Finite-temperature transition</strong>
+                <span>positive subcritical gap · free-energy minimum · continuous closure at T<sub>c</sub></span>
+              </div>
+              <div class="route-arrow" aria-hidden="true">↓</div>
+              <div class="route-node">
+                <strong>Equilibrium thermodynamics</strong>
+                <span>gap ratio · conditional isotope scaling · critical field · heat capacity · evidence</span>
+              </div>
+            </div>
+            <div class="route-branch">
+              <div class="route-node extension">
+                <strong>Coherence factors</strong>
+                <span>case I versus case II · electromagnetic current uses case II · absorption threshold · evidence</span>
+              </div>
+              <div class="route-arrow" aria-hidden="true">↓</div>
+              <div class="route-node primary">
+                <strong>Electromagnetic response</strong>
+                <span>induced current · Meissner expulsion · Pippard kernel · penetration depth</span>
+              </div>
+            </div>
+          </div>
+          <div class="route-independent">
+            <div class="route-node">
+              <strong>Independent approximation boundary</strong>
+              <span>weak coupling · isotropy and constant matrix element · omitted extensions and unproved exactness</span>
+            </div>
+          </div>
+          <figcaption id="route-caption">
+            Figure 1. The nine source-mapped routes. The persistent-current
+            argument is a qualified side route from the attractive-pairing result;
+            it does not consume the lower-energy ground-state result.
+            It is not a premise of the gap. Thermodynamics and coherence factors
+            branch from the established gap. Electromagnetic response depends on
+            coherence results, while the approximation route remains independent
+            and limits the interpretation of every branch.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger of the main transitions</caption>
+          <thead><tr><th>Transition</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Phonon attraction versus screened Coulomb repulsion</td><td><span class="status paper-derivation">paper calculation</span></td></tr>
+            <tr><td>Coherent paired-state and zero-temperature gap setups</td><td><span class="status approximation">controlled approximations</span></td></tr>
+            <tr><td>Variational minimization and gap calculations</td><td><span class="status paper-derivation">paper calculations</span></td></tr>
+            <tr><td>Macroscopic rearrangement is presumed rare, hence current persistence</td><td><span class="status interpretation">author expectation plus interpretation bridge</span></td></tr>
+            <tr><td>Nontrivial gap solution to spectral gap</td><td><span class="status principle">physical interpretation bridge</span></td></tr>
+            <tr><td>Finite-temperature and linear-response setups</td><td><span class="status approximation">controlled approximations</span></td></tr>
+            <tr><td>Equilibrium, coherence, and penetration comparisons</td><td><span class="status interpretation">evidential bridges</span></td></tr>
+            <tr><td>Opposing current to bulk field expulsion</td><td><span class="status principle">physical interpretation bridge</span></td></tr>
+            <tr><td>Transport, shell corrections, self-energy, higher orders, impurities, susceptibility, exactness</td><td><span class="status open">open obligations</span></td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note">
+          <h3>What Lean checks</h3>
+          <p>
+            Lean checks that each explicit setup, calculation, physical bridge,
+            evidence bridge, and scope assessment yields exactly the declared
+            result. The thermal branch minima, critical-limit implications, and
+            quantitative cutoff-tail bound are derived. Gap-integral calculus,
+            reduction of all admitted variational states to the trial family,
+            response kernels, and numerical estimates remain explicit inputs.
+          </p>
+        </div>
+
+      </section>
+
+      <section id="pairing-ground-state">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>Phonon exchange selects an attractive zero-momentum pair channel</h2>
+        </div>
+
+        <p class="lead">
+          Virtual phonon exchange is attractive, but screened Coulomb repulsion
+          is not discarded. The interaction calculation requires attraction to
+          dominate within the phonon shell. The reduced Hamiltonian then retains
+          transitions among pairs with opposite momenta, opposite spins, and
+          zero total momentum.
+        </p>
+
+        <div class="equation" id="eq-pair-channel">
+          virtual-phonon attraction &gt; screened Coulomb repulsion in the phonon shell
+          <br>⟹ net attractive interaction in the (k↑, −k↓) zero-momentum pair channel.
+          <span class="condition">schematic statement of the encoded interaction comparison and reduced-Hamiltonian selection</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Attractive pair-channel theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The physical setup and interaction calculation establish dominance, net attraction, retained pair transitions, and all three pair quantum-number properties.</p>
+          <span class="source-anchor"><code>phonon_exchange_and_screening_select_net_attractive_pair_channel</code> · Physical Review pp. 1176–1180, equations (2.4)–(2.14)</span>
+        </div>
+
+        <h3>A coherent variational state, not a single occupied pair</h3>
+        <p>
+          The superconducting metal is described by a coherent linear
+          combination of pair configurations. The state has fixed particle
+          number and total spin zero and is supplied as a variational candidate
+          for the reduced Hamiltonian. The complete preceding channel result
+          is carried into this setup: net attraction, retained pair
+          transitions, opposite momentum, opposite spin, and zero total
+          momentum. Lower energy is still a separate calculation.
+        </p>
+
+        <div class="equation" id="eq-variational-state">
+          |Ψ<sub>pair</sub>⟩ = coherent superposition of empty and occupied pair configurations,
+          <br>E(Ψ<sub>pair</sub>) &lt; E(Fermi sea),
+          &nbsp; condensation energy calculated,
+          &nbsp; state not generated at finite perturbative order.
+          <span class="condition"><code>coherent_paired_state_retains_selected_pair_channel</code>; physics prose for the exact variational outputs; no unencoded wavefunction coefficients are introduced</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Coherent paired-state energy theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The controlled ansatz and minimization retain the complete selected
+            channel and establish coherent structure, particle number, spin,
+            lower energy, condensation energy, and the non-finite-order result.
+            Exact eigenstate status is not an output.
+          </p>
+          <span class="source-anchor"><code>coherent_variational_pairing_lowers_ground_state_energy</code> · Physical Review pp. 1180–1182, equations (2.16)–(2.46)</span>
+        </div>
+
+        <h3>Persistent current is a qualified side argument</h3>
+        <p>
+          BCS also considers a current-carrying coherent state whose virtual
+          pairs share one nonzero total momentum <em>q</em>. At fixed
+          <em>q</em>, the state has a local free-energy minimum and a unique
+          current. Ordinary one-electron scattering leaves the common
+          <em>q</em> unchanged; changing it requires a macroscopic electron
+          rearrangement. The last step is not a calculation: the authors
+          presume such rearrangements to be extremely rare.
+        </p>
+
+        <div class="equation" id="eq-persistent-current">
+          common nonzero pair momentum q + fixed-q calculation
+          <br>⟹ local free-energy minimum + fixed current + collective change barrier;
+          <br>collective barrier + rarity presumption + interpretation bridge
+          ⟹ metastable state and expected persistent current.
+          <span class="condition">qualitative author expectation; no completed transport equation is claimed</span>
+          <span class="eqno">(2a)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Qualified persistent-current theorem</span><span class="status interpretation">Lean checked, expectation retained</span></div>
+          <p>
+            The theorem consumes the attractive-pairing result, the fixed-momentum
+            calculation, the rarity assumption, and the interpretation bridge.
+            The countermodel shows that a local minimum and a
+            single-scattering barrier alone do not establish persistence.
+          </p>
+          <span class="source-anchor"><code>common_pair_momentum_yields_qualified_persistent_current</code> · <code>fixed_pair_momentum_barrier_does_not_by_itself_establish_persistence</code> · Physical Review pp. 1177–1178</span>
+        </div>
+      </section>
+
+      <section id="zero-temperature-gap">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>The spectral gap requires both a self-consistent solution and an interpretation bridge</h2>
+        </div>
+
+        <p class="lead">
+          The zero-temperature setup states that the paired description is
+          valid in weak coupling, identifies zero temperature, supplies the gap
+          problem, places the selected quasiparticle in the superconducting
+          spectrum, and carries forward the lower-energy variational result.
+          The calculation retains the displayed gap value on p. 1182, the
+          square-root quasiparticle energy on p. 1183, and the selected
+          pair-breaking threshold value.
+        </p>
+
+        <div class="equation" id="eq-zero-gap">
+          &epsilon;<sub>0</sub> = &hbar;&omega; /
+          sinh(1/(N(0)V))
+          <br>E<sub>k</sub> =
+          sqrt(&epsilon;<sub>k</sub><sup>2</sup> +
+          &epsilon;<sub>0</sub><sup>2</sup>)
+          <br>E<sub>break,min</sub> = 2&epsilon;<sub>0</sub>
+          <br>self-consistent nontrivial &Delta;<sub>0</sub> solution
+          + gap-to-spectrum interpretation bridge
+          <br>&#10233; &Delta;<sub>0</sub> &gt; 0 and superconducting spectrum
+          gapped by &Delta;<sub>0</sub>.
+          <span class="condition">weak-coupling zero-temperature regime; finite spectral status is not inferred from lower energy alone</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box primary-theorem">
+          <div class="theorem-title"><span>Finite quasiparticle-gap theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The setup, gap calculation, and physical bridge establish the nontrivial solution, retain all three displayed value formulas, and derive the selected finite spectral gap.</p>
+          <span class="source-anchor"><code>variational_state_has_finite_quasiparticle_gap</code> · Physical Review pp. 1182–1183, equations (2.40), (2.47)–(2.55)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Displayed-value retention</span><span class="status deduction">Lean checked</span></div>
+          <p>The calculation separately projects the equation-(2.40) gap value, equation-(2.50) dispersion, and equation-(2.49) threshold value; it also relates N(0), V, the cutoff, and the energy maps to the selected physical objects rather than hiding them behind field names or older named predicates.</p>
+          <span class="source-anchor"><code>zero_temperature_calculation_retains_equation_two_forty_formula</code> · <code>zero_temperature_calculation_retains_equation_two_fifty_formula</code> · <code>zero_temperature_calculation_retains_equation_two_forty_nine_threshold</code></span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Source-sensitive gap explanation</span><span class="status deduction">typed variational provenance</span></div>
+          <p>The raw paired-state setup, nonzero variational solution, and pair-breaking-spectrum bridge realize the distinct <code>coherentVariationalPairingGapAndPairBreakingSpectrum</code> token. The common gap output does not identify this route with Nambu's anomalous-self-energy calculation.</p>
+          <span class="source-anchor"><code>zero_temperature_gap_route_realizes_source_structural_self_consistent_spectral_gap_explanation</code></span>
+        </div>
+
+        <div class="logic-note">
+          <h3>Mechanism and shared gap grounding</h3>
+          <p>
+            <code>toPairingMechanismExplanationContext</code> requires the pair
+            component, attractive activity, organized coherent state, nontrivial
+            gap solution, and spectral interpretation. Separately,
+            <code>toSelfConsistentSpectralGapContext</code> grounds the selected
+            weak-coupling model in the superconducting metal without using the
+            unresolved calculation as a model-selection premise. The final
+            shared theorem establishes the selected setup and quasiparticle-gap
+            outputs directly; the implication-shaped route is reconstructed
+            afterward. The source-sensitive route separately retains the BCS
+            variational derivation token. This is a selected quasiparticle-sector gap, not a claim
+            about every possible spin excitation.
+            The local countermodels
+            <code>named_nontrivial_gap_does_not_supply_equation_two_forty_formula</code>,
+            <code>named_dispersion_does_not_supply_equation_two_fifty_formula</code>,
+            and
+            <code>named_pair_breaking_does_not_supply_equation_two_forty_nine_threshold</code>
+            block name-level outputs from manufacturing the displayed values.
+            Their readouts retain positive N(0), V, phonon cutoff and gap,
+            positive quasiparticle energy, or positive pair-breaking threshold
+            before falsifying the corresponding equation.
+          </p>
+        </div>
+      </section>
+
+      <section id="temperature-thermodynamics">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>The positive gap persists below the critical temperature and vanishes continuously at the transition</h2>
+        </div>
+
+        <p class="lead">
+          A selected temperature below the critical point is mapped to a
+          finite-temperature paired state and gap. The setup retains validity of
+          the finite-temperature description and the already established
+          positive zero-temperature gap. The zero-temperature member of the
+          temperature-dependent family is supplied as its own calculation
+          result. The thermal calculation now supplies lower-level integral,
+          derivative, and approximation inputs; Lean derives branch selection
+          and the transition from them. All statements use a finite positive
+          temperature window and zero magnetic field.
+        </p>
+
+        <div class="equation" id="eq-thermal-gap">
+          0 &lt; T &lt; T<sub>c</sub>: Δ(T) &gt; 0 and the paired state minimizes free energy;
+          <br>T → T<sub>c</sub><sup>−</sup>: Δ(T)/[k<sub>B</sub>T<sub>c</sub>√(1 − T/T<sub>c</sub>)] → A &gt; 0;
+          <br>T<sub>c</sub> ≤ T &lt; T<sub>max</sub>: no positive solution of the divided gap equation;
+          &nbsp; Δ(T<sub>c</sub>) = 0;
+          &nbsp; normal state recovered;
+          <span class="condition">The printed A ≈ 3.2 has a separate error budget. The heat jump needs its own thermodynamic calculation; gap closure alone is insufficient.</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="equation" id="eq-thermal-source-functional">
+          beta=1/(k_B*T), E=sqrt(epsilon^2+Delta^2), f=1/(exp(beta*E)+1).<br>
+          h=(1-epsilon/E)/2; n=h+(1-2*h)*f.<br>
+          I(T,Delta)=integral_0^Omega tanh(beta*E/2)/E d epsilon; P=N*Delta*I.<br>
+          F(T,Delta)=F_out(T)+4*N*integral_0^Omega epsilon*n d epsilon - V*P^2<br>
+          &nbsp;&nbsp;+4*N*k_B*T*integral_0^Omega [f*log(f)+(1-f)*log(1-f)] d epsilon.<br>
+          dF/dDelta=2*N*V*Delta*P'*(1/(N*V)-I), with P'=dP/dDelta&gt;0.<br>
+          This is the source variational family, not an auxiliary off-shell gap potential.<br>
+          A lower-bound reduction to this family is required for every admitted competing state.
+          <span class="condition">Equations (3.16)-(3.27), pp. 1185-1186. Integrability, the gradient calculation, and variational reduction remain explicit inputs.</span>
+          <span class="eqno">(4a)</span>
+        </div>
+
+        <div class="equation" id="eq-thermal-branch-selection">
+          Delta*(1/(N*V)-I(T,Delta))=0 retains the normal stationary branch Delta=0.<br>
+          Delta&gt;0 permits division; strict decrease of I with Delta selects the lower free-energy paired minimum.<br>
+          I(T,0)&lt;=1/(N*V) excludes every positive root and selects the normal minimum.<br>
+          I(Tc,0)=1/(N*V) is a limit of positive-gap solutions, not division by the zero gap.<br>
+          At Delta=0 the actual electron occupation is the normal Fermi distribution.<br>
+          Scope: k_B,N,V,Omega,Tc&gt;0; H=0; 0&lt;T&lt;Tmax; Tc&lt;Tmax.
+          <span class="condition">Kernel order and derivatives are calculation inputs; the minimum and phase conclusions are checked deductions.</span>
+          <span class="eqno">(4b)</span>
+        </div>
+
+        <div class="equation" id="eq-critical-thermal-limits">
+          s(T)=k_B*Tc*sqrt(1-T/Tc); Delta(T)/s(T)-&gt;A&gt;0 as T-&gt;Tc-.<br>
+          |A-3.2|&lt;=eta; for every rho&gt;0, eventually |Delta(T)-3.2*s(T)|&lt;=(eta+rho)*s(T).<br>
+          S=-dF/dT and C=T*dS/dT use the same actual free-energy family.<br>
+          Gap closure plus envelope regularity gives F_s-F_n-&gt;0 and S_s-S_n-&gt;0.<br>
+          A positive finite heat jump requires the separate squared-gap derivative and heat calculation.<br>
+          Neither endpoint zero nor a leading profile asserts exact equality at a selected finite temperature.
+          <span class="condition">Equation (3.31) is asymptotic. The critical approach is a nontrivial left-sided neighborhood, not an isolated endpoint.</span>
+          <span class="eqno">(4c)</span>
+        </div>
+
+        <div class="equation" id="eq-thermal-cutoff-jump">
+          beta_c=1/(k_B*Tc); D_beta=d[Delta(1/(k_B*beta))^2]/d beta at beta_c from above.<br>
+          J_infinity=k_B*N*beta_c^2*D_beta; J=J_infinity*tanh(beta_c*Omega/2).<br>
+          0&lt;J&lt;J_infinity and |J-J_infinity|&lt;=2*J_infinity*exp(-beta_c*Omega).<br>
+          The finite phonon shell is retained; integration to infinity is an approximation.<br>
+          Printed references 3.2, 10.2, and 1.52 have separate error budgets, not jointly exact assignments.<br>
+          The reported 1.52 is compared with the actual one-sided relative heat jump.
+          <span class="condition">The thermal extension near (3.35) and heat calculation (3.45)-(3.50) motivate this finite-shell reconstruction; it is not a new formula quoted verbatim from the paper.</span>
+          <span class="eqno">(4d)</span>
+        </div>
+
+        <div class="equation" id="eq-actual-thermal-controls">
+          Delta=3.2*sqrt(1-T)*(1+sqrt(1-T)) has the printed leading coefficient, but remainder 4/5 at T=3/4.<br>
+          F=-T^2+w*[Delta^4-2*(1-T)*Delta^2] selects Delta=sqrt(1-T) below Tc=1 and has heat jump 2*w.<br>
+          F=-T^2+Delta^4-2*(1-T)^3*Delta^2 selects Delta=sqrt((1-T)^3), with continuous F and S but zero heat jump.<br>
+          An exactly literal 3.2 square-root curve has squared-gap slope 10.24, not 10.2.<br>
+          These are actual near-critical diagnostic functions, not microscopic BCS solutions or an author-approved erratum.<br>
+          The independent client uses its own gap and free energy; it does not import production control witnesses.
+          <span class="condition">Stationary-but-unstable and incompletely represented variational-state controls separately test the two minimization obligations.</span>
+          <span class="eqno">(4e)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Finite-temperature transition theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The source-functional and calculus inputs establish the positive subcritical solution, minimum over the gap family, near-critical leading profile, continuous gap, free-energy and entropy matching, normal occupations, and finite positive heat jump. The separate variational reduction transfers the branch minima to all admitted states. No transition-order field supplies the conclusion.</p>
+          <span class="source-anchor"><code>free_energy_minimization_yields_second_order_transition</code> · <code>the_thermal_calculation_minimizes_admissible_states_in_both_phases</code> · Physical Review pp. 1184-1188, equations (3.1)-(3.50)</span>
+        </div>
+
+        <h3>Five equilibrium relations, one conditional</h3>
+        <p>
+          With the nontrivial zero-temperature solution and second-order
+          transition in hand, the thermodynamic route calculates five relations.
+          The heat-jump number is a printed estimate with an explicit error budget.
+          The other displayed selected formulas retain their separate source inputs. The isotope
+          relation is retained only under inverse-square-root phonon-mass
+          scaling and a fixed electronic pairing factor.
+        </p>
+
+        <div class="equation" id="eq-thermodynamics">
+          2Δ₀ = 3.50 kT<sub>c</sub>,
+          &nbsp;&nbsp; M<sub>1</sub>T<sub>c,1</sub><sup>2</sup> = M<sub>2</sub>T<sub>c,2</sub><sup>2</sup>,
+          <br>H<sub>c</sub>(0)<sup>2</sup> = 8π[F<sub>n</sub>(0) − F<sub>s</sub>(0)],
+          &nbsp;&nbsp; |ΔC(T<sub>c</sub>)/C<sub>n</sub>(T<sub>c</sub>) - 1.52| ≤ η<sub>C</sub>,
+          <br>C<sub>s</sub>(T<sub>low</sub>) = A exp[−Δ₀/(kT<sub>low</sub>)].
+          <span class="condition">weak-coupling idealized-model relations; the isotope equality is conditional on the selected phonon and electronic-factor premises</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Thermodynamic-prediction theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The calculation supplies four direct relations and a conditional
+            isotope-scaling relation. An explicit evidence
+            bridge, using the gap ratio and heat-capacity predictions, then
+            records qualified agreement with the selected equilibrium dataset.
+          </p>
+          <span class="source-anchor"><code>gap_and_free_energy_calculations_yield_thermodynamic_predictions</code> · Physical Review pp. 1186–1188, 1198</span>
+        </div>
+
+        <div class="logic-note"><h3>The isotope effect is not a free-standing exact law</h3><p><code>ConditionalTransitionTemperatureHasIsotopeScaling</code> requires both the phonon mass scaling and an unchanged electronic pairing factor before the selected equality follows. The quantitative countermodel retains inverse-square-root phonon mass scaling and both equation-(3.29) transition values while changing the electronic factors, so the isotope-temperature equality fails. <code>phonon_mass_scaling_without_fixed_electronic_factor_does_not_supply_isotope_scaling</code> blocks the old unconditional reading.</p></div>
+      </section>
+
+      <section id="coherence-factors">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>Coherence factors make transition probabilities process-dependent</h2>
+        </div>
+
+        <p class="lead">
+          Excited superconducting states are related to normal Bloch
+          excitations, the selected quasiparticle lies in the gapped spectrum,
+          and the route calculates the two signs called case I and case II in
+          equations (4.17)-(4.22). Ultrasonic absorption is case I;
+          nuclear-spin relaxation and electromagnetic absorption are case II.
+          Section V's transverse-current matrix element also explicitly uses
+          case II.
+        </p>
+
+        <div class="equation" id="eq-coherence">
+          case-I and case-II coherence factors derived;
+          <br>ultrasound ∈ case I; nuclear relaxation, electromagnetic absorption,
+          and transverse current ∈ case II;
+          <br>zero-temperature electromagnetic absorption requires the pair-breaking threshold.
+          <span class="condition">process-specific matrix-element calculation, followed by a separate evidence bridge</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Coherence-sensitive matrix-element theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The setup, calculation, and evidential bridge establish both
+            coherence cases, all four process classifications, their distinct
+            transition-probability effects, the electromagnetic absorption
+            threshold, and reported empirical support.
+          </p>
+          <span class="source-anchor"><code>matrix_elements_distinguish_coherence_sensitive_processes</code> · Physical Review pp. 1188–1192, equations (4.5)–(4.28)</span>
+        </div>
+      </section>
+
+      <section id="electromagnetic-response">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>The main conclusion combines calculated current response with a physical field-expulsion bridge</h2>
+        </div>
+
+        <p class="lead">
+          The paired description is placed in the linear-response regime, and
+          the selected field is separately required to be static and transverse.
+          The electromagnetic response is calculated there, and the induced current
+          is decomposed into paramagnetic and diamagnetic parts. A derived
+          current functional depends on the transverse vector potential through
+          a nonlocal kernel.
+        </p>
+
+        <div class="equation" id="eq-response">
+          j<sub>para</sub> = (ne²/mc)(1 − Λ/Λ<sub>T</sub>) A<sub>⊥</sub>,
+          &nbsp;&nbsp; j<sub>dia</sub> = −(ne²/mc) A<sub>⊥</sub>,
+          <br>j<sub>ind</sub> = j<sub>para</sub> + j<sub>dia</sub>
+          = −(1/Λ<sub>T</sub>c) A<sub>⊥</sub>,
+          <br>Λ/Λ<sub>T</sub> → 1 at T → 0,
+          &nbsp;&nbsp; Λ/Λ<sub>T</sub> → 0 at T → T<sub>c</sub>,
+          <br>ε<sub>0</sub> = 0 → j<sub>ind</sub> = 0,
+          <br>long-wavelength j<sub>ind</sub> opposes A<sub>⊥</sub>
+          + field-expulsion bridge
+          ⟹ bulk field expelled.
+          <span class="condition">controlled static transverse linear response with the case-II current factor; opposing current alone is not identified with expulsion</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>
+          The response calculation also establishes Pippard form of the nonlocal
+          kernel and calculates the penetration depth. A separate evidence
+          bridge compares that depth with the selected measurements.
+        </p>
+
+        <div class="theorem-box primary-theorem">
+          <div class="theorem-title"><span>Meissner and nonlocal-response theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            Setup, response calculation, field-expulsion bridge, and penetration
+            evidence jointly establish the induced-current functional, opposing
+            current, Meissner expulsion, Pippard kernel, calculated penetration
+            depth, retained section-V scalar formula package, and quantitative
+            penetration-depth agreement. The checked readout theorem also shows
+            that a nonzero probe component has strictly negative current–field
+            product, while the gapless endpoint cancels the total current. The
+            readout binds those scalars to the selected response, currents,
+            field, metal, and typed selected, zero, and critical temperatures.
+            The source map designates the response result as its main conclusion.
+          </p>
+          <span class="source-anchor"><code>electromagnetic_response_calculation_retains_printed_long_wavelength_formula_package</code> · <code>equation_five_twenty_six_opposes_nonzero_probe</code> · <code>equations_five_twenty_seven_keep_endpoint_ratios</code> · <code>equations_five_twenty_eight_and_twenty_nine_cancel_gapless_current</code> · <code>linear_response_establishes_meissner_effect_and_nonlocal_kernel</code> · Physical Review pp. 1194–1197, equations (5.22), (5.25)–(5.45)</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>A response name is not the section-V current calculation</h3>
+          <p>A finite countermodel keeps the positive section-V domain, nonzero probe, endpoint London ratios, and gapless current cancellation while falsifying the printed paramagnetic formula. The response route therefore cannot replace the equation-(5.22)–(5.29) package by a label.</p>
+          <span class="source-anchor"><code>named_long_wavelength_response_does_not_supply_printed_formulas</code></span>
+        </div>
+
+        <h3>Actual spatial amplitudes and a genuine London limit</h3>
+        <p>The shared response component uses complex three-component Fourier amplitudes and a complex response matrix. The total current is computed from the paramagnetic kernel and the diamagnetic term, rather than stored as an independent value. The selected radial parameter scales a fixed nonzero direction; that direction need not have unit norm.</p>
+        <div class="equation" id="eq-spatial-london-limit">
+          q=r*d, r&gt;0, d!=0; A in C^3, A!=0, d.A=0.
+          <br>
+          J(r)=[K_para(r)-d_D*I3] A, with d_D=n*e^2/(m*c).
+          <br>
+          K_para(r) A -&gt; d_D*(1-Lambda/Lambda_T)*A as r-&gt;0+.
+          <br>
+          Thus J(r)-&gt;-kappa_T*A, kappa_T=d_D*Lambda/Lambda_T=1/(Lambda_T*c)&gt;0.
+          <span class="condition">Equations (5.14), (5.22), and (5.26), pp. 1193-1194. The paramagnetic limit remains a calculation input; the total limit is derived. A finite-q opposing current alone is insufficient.</span>
+          <span class="eqno">(7a)</span>
+        </div>
+        <span class="source-anchor"><code>paramagnetic_limit_derives_actual_total_london_limit</code> · <code>meissner_result_exhibits_actual_transverse_london_limit</code></span>
+
+        <div class="equation" id="eq-temperature-gap-derivative">
+          beta=1/(k_B*T), T&gt;0; g(beta)=epsilon_0(T)&gt;0.
+          <br>
+          g is differentiable at the selected beta; g'=deriv(g).
+          <br>
+          Lambda_T=Lambda*[1+beta/g(beta)*g'(beta)], Lambda=m/(n*e^2).
+          <span class="condition">Equation (5.25), p. 1194. The same gap curve is calibrated at every represented positive temperature. epsilon_0(T) is not the zero-temperature gap.</span>
+          <span class="eqno">(7b)</span>
+        </div>
+
+        <div class="equation" id="eq-actual-response-controls">
+          g(beta)=1-1/beta: at beta=2, g=1/2 and g'=1/4; Lambda=1 gives Lambda_T=2.
+          <br>
+          A constant g=1/2 matches the gap value but gives g'=0, contradicting Lambda_T=2.
+          <br>
+          K_normal(r)=diag(-r^2,-r^2,0) is gauge invariant along q=(0,0,r): finite-r transverse opposition, but J(r)-&gt;0.
+          <br>
+          K=-(1/2)*I3 has a nonzero transverse London limit but fails K*q=0 for nonzero q.
+          <span class="condition">Constructed response and gap controls, not a solution of the microscopic BCS gap equation. London response does not by itself establish longitudinal gauge restoration or bulk field expulsion.</span>
+          <span class="eqno">(7c)</span>
+        </div>
+        <span class="source-anchor"><code>matching_gap_value_does_not_supply_the_london_derivative_formula</code> · <code>finite_wavevector_opposition_does_not_supply_a_london_limit</code> · <code>london_limit_does_not_establish_longitudinal_gauge_restoration</code></span>
+        <p>BCS fixes the transverse gauge in this calculation. Footnote 36a on p. 1193 requires collective excitations for a general gauge and assumes their transverse contribution is negligible. The formalization therefore does not promote this transverse calculation to Nambu's later gauge-restoration argument.</p>
+
+        <div class="logic-note">
+          <h3>Shared screening grounding</h3>
+          <p>
+            <code>toTransverseMeissnerScreeningContext</code> preserves the
+            paired description, superconducting metal, response, current,
+            transverse field, and linear-response regime. Grounding requires
+            the selected <code>MeissnerSetup</code> but no electromagnetic
+            calculation, field-expulsion bridge, or screening result. The grounded route
+            separately connects the calculated screening model to weak-coupling
+            electrodynamics and the superconducting metal; the Pippard kernel
+            and penetration comparison remain paper-local outputs. The
+            induced-current adapter rebuilds the local response antecedent
+            from shared validity, static-field, transverse-field,
+            linear-response, and current-decomposition facts plus the
+            paper-local case-II classification and factor before rerunning the
+            BCS calculation. The direct adapter certifies the gap-agnostic
+            nonvacuous screening endpoint. Its source-order gap-supported
+            theorem instead certifies a composite endpoint retaining the
+            direct self-consistent-gap child, established gap route,
+            BCS-specific admissibility bridge, response setup, and screening
+            result together. A separate source-valued framework audit checks
+            the section-V paramagnetic, diamagnetic, total-current, London
+            endpoint, and gapless-cancellation formulas without making them
+            part of the generic screening contract. Its gapless normal-metal
+            control has zero total current and no Meissner screening. The
+            original BCS argument does not establish longitudinal gauge
+            restoration, complete transport, or strong-coupling exactness.
+          </p>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Source-derived screening mechanism</span><span class="status deduction">Lean checked</span></div>
+          <p>The zero-temperature gap and case-II coherence calculation prepare the response but do not themselves constitute screening. The full source route then calculates the paramagnetic-plus-diamagnetic induced current, proves its long-wavelength opposition to the transverse field, and applies the separate field-expulsion bridge. This directly realizes the typed current-response mechanism before an established shared endpoint is packaged.</p>
+          <span class="source-anchor"><code>bcs_source_inputs_realize_mechanistic_transverse_meissner_screening_explanation</code> · Physical Review pp. 1183, 1190–1197</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>BCS-specific screening provenance</span><span class="status deduction">source-sensitive Lean theorem</span></div>
+          <p>The raw relation names the coherent variational gap, case-II coherence factor, paramagnetic and diamagnetic current calculation, and field-expulsion bridge as one BCS derivation. It reconstructs the common screening route and realizes a source-sensitive explanation that still exposes that derivation. <code>bcs_source_derivation_realizes_source_gap_and_screening_explanations</code> retains this explanation together with the source-sensitive variational-gap explanation, so the screening stage does not erase its upstream pairing provenance. Ordinary field exclusion cannot recover this provenance.</p>
+          <span class="source-anchor"><code>bcsTransverseMeissnerScreeningDerivationObtains</code> · <code>bcs_source_derivation_makes_shared_screening_route_applicable</code> · <code>bcs_source_derivation_realizes_source_mechanistic_transverse_meissner_screening_explanation</code> · <code>bcs_source_derivation_realizes_source_gap_and_screening_explanations</code> · Physical Review p. 1194, equations (5.18)–(5.29)</span>
+        </div>
+      </section>
+
+      <section id="approximation-scope">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>The successful weak-coupling account preserves its unresolved extensions</h2>
+        </div>
+
+        <p class="lead">
+          The independent scope route states that the model is idealized in weak
+          coupling, neglects anisotropy, uses a constant matrix element, and
+          treats omitted nonzero-pair-momentum terms as perturbative. Its final
+          output also records nine calculations or proofs not completed.
+        </p>
+
+        <table>
+          <caption class="table-caption">Approximation and open-extension ledger</caption>
+          <thead><tr><th>Retained model choice</th><th>Not completed</th></tr></thead>
+          <tbody>
+            <tr><td>Weak-coupling idealized model</td><td>State-dependent interaction region and repulsion outside the selected phonon shell</td></tr>
+            <tr><td>Anisotropy neglected</td><td>Diagonal self-energy shift and higher-order phonon interactions</td></tr>
+            <tr><td>Constant matrix-element approximation</td><td>Transport properties and impurity coherence correction</td></tr>
+            <tr><td>Zero-momentum pair transitions retained; omitted nonzero-momentum terms perturbative</td><td>Paramagnetic susceptibility</td></tr>
+            <tr><td>Static transverse linear-response electromagnetic calculation</td><td>Strong-coupling and variational-ground-state exactness proofs</td></tr>
+          </tbody>
+        </table>
+
+        <p>The thermal countermodels now use actual gap functions, free energies, entropy derivatives, and one-sided heat limits. They distinguish endpoint closure, a leading law, a minimum, and a finite heat jump. The older assigned transition-order and continuity-residual readouts are deprecated. Separate controls retain the zero-temperature formulas, pair-channel, spatial-response, persistence, empirical-scope, and isotope distinctions.</p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Approximation-boundary theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The scope assessment preserves the idealizations and every negative completion statement rather than treating empirical agreement as a general completion proof.</p>
+          <span class="source-anchor"><code>approximation_scope_preserves_unresolved_extensions</code> · Physical Review pp. 1178, 1198</span>
+        </div>
+      </section>
+
+      <section id="boundaries">
+        <div class="section-head">
+          <span class="section-number">08</span>
+          <h2>Formal counterexamples expose the bridges that cannot be skipped</h2>
+        </div>
+
+        <table>
+          <caption class="table-caption">Available result versus conclusion not licensed by that result alone</caption>
+          <thead><tr><th>Available result</th><th>Not thereby established</th></tr></thead>
+          <tbody>
+            <tr><td>Net attractive interaction</td><td>Retained pair transitions and opposite-momentum, opposite-spin, zero-total-momentum channel structure</td></tr>
+            <tr><td>Paired variational energy below the normal-state energy</td><td>A positive spectral gap</td></tr>
+            <tr><td>Positive gap at one subcritical temperature</td><td>Gap closure at the critical temperature</td></tr>
+            <tr><td>Actual endpoint gap zero</td><td>A square-root leading profile or continuous approach</td></tr>
+            <tr><td>Actual square-root leading profile</td><td>An exact selected finite-temperature formula</td></tr>
+            <tr><td>Positive stationary point of the actual free energy</td><td>A free-energy minimum</td></tr>
+            <tr><td>Minimum within the gap family</td><td>A minimum over unrepresented competing states</td></tr>
+            <tr><td>Equilibrium gap closure with matching free energy and entropy</td><td>A positive finite heat jump</td></tr>
+            <tr><td>Finite interaction shell</td><td>Exact equality to the infinite-integral heat jump</td></tr>
+            <tr><td>An exactly literal printed square-root curve</td><td>The other printed number as its exact squared-gap slope</td></tr>
+            <tr><td>A named long-wavelength Meissner response</td><td>The printed equations (5.22), (5.25)–(5.29)</td></tr>
+            <tr><td>Long-wavelength current opposing the field</td><td>Bulk field expulsion without the Meissner bridge</td></tr>
+            <tr><td>Fixed-q free-energy minimum and one-electron-scattering barrier</td><td>Persistent current without the rarity premise and interpretation bridge</td></tr>
+            <tr><td>Agreement of equilibrium predictions with data</td><td>A completed transport theory</td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note">
+          <h3>Exact scope of the explanation</h3>
+          <p>
+            The formal paper gives a mechanistic weak-coupling explanation of
+            the gap and a grounded linear-response account of Meissner screening.
+            Its shared screening adapter also certifies the direct nonvacuous
+            endpoint, where the setup, calculated current, screening sign, and
+            bulk exclusion hold together on the selected response model. The
+            implication-valued calculation and bridge are reconstructed rather
+            than stored. Its gap-supported source-order endpoint additionally keeps
+            the nonvacuous established spectral-gap route and BCS
+            admissibility bridge as direct logical content.
+            It does not turn the variational ansatz into an exact strong-coupling
+            solution, nor use agreement with selected equilibrium data to fill
+            in the transport and impurity calculations left open.
+          </p>
+        </div>
+      </section>
+
+      <div class="appendix-break" role="separator" aria-label="Appendices">
+        <span>Appendices</span>
+      </div>
+
+      <section id="concept-guide" class="appendix-section" data-concept-definition>
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Linked concepts and notation</h2>
+        </div>
+
+        <p class="concept-intro">
+          Linked terms lead to their controlling paper-local definition,
+          theorem, or equation. Regime and evidence qualifications are retained.
+        </p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-attractive-channel">
+            <h3>Net attractive pair channel</h3>
+            <p>The phonon-mediated attraction after screened repulsion is included, restricted to opposite-momentum, opposite-spin, zero-total-momentum pairs.</p>
+            <span class="source-anchor"><code>EffectiveAttractionCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-paired-state">
+            <h3>Coherent paired state</h3>
+            <p>The fixed-number spin-singlet variational superposition of the selected opposite-momentum, opposite-spin, zero-total-momentum pair configurations, retaining the reduced pair-transition Hamiltonian and lowering the normal Fermi-sea energy.</p>
+            <span class="source-anchor"><code>PairedGroundStateSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-condensation-energy">
+            <h3>Nonperturbative condensation energy</h3>
+            <p>The calculated energy lowering of the coherent paired state, not generated at any finite perturbative order.</p>
+            <span class="source-anchor"><code>VariationalGroundStateCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-persistent-current">
+            <h3>Qualified persistent current</h3>
+            <p>A common nonzero pair momentum gives a fixed-current metastability barrier; persistence additionally requires the authors' rarity presumption and a separate interpretation bridge.</p>
+            <span class="source-anchor"><code>QualifiedPersistentCurrentResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-gap-solution">
+            <h3>Self-consistent gap solution</h3>
+            <p>The nontrivial weak-coupling zero-temperature solution supplied by the gap calculation.</p>
+            <span class="source-anchor"><code>ZeroTemperatureGapCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-spectral-gap">
+            <h3>Finite quasiparticle gap</h3>
+            <p>The positive solution interpreted as a gap of the superconducting spectrum, with pair breaking at twice the gap.</p>
+            <span class="source-anchor"><code>GapInterpretationBridge</code></span>
+          </article>
+          <article class="concept-entry" id="concept-thermal-transition">
+            <h3>Thermal gap closure</h3>
+            <p>The positive free-energy-minimizing subcritical gap, its near-critical square-root asymptotic, and its continuous disappearance at the second-order transition.</p>
+            <span class="source-anchor"><code>CriticalGapSquareRootAsymptotic</code> · <code>FiniteTemperatureCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-thermodynamics">
+            <h3>Weak-coupling thermodynamic relations</h3>
+            <p>The gap ratio, conditional isotope scaling, critical-field relation, heat-capacity jump, and activated low-temperature behavior.</p>
+            <span class="source-anchor"><code>ThermodynamicCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-coherence">
+            <h3>Coherence factors</h3>
+            <p>The distinct case-I and case-II matrix-element signs, with the transverse electromagnetic current explicitly classified as case II.</p>
+            <span class="source-anchor"><code>CoherenceFactorCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-meissner-bridge">
+            <h3>Meissner interpretation bridge</h3>
+            <p>The physical implication from a long-wavelength current opposing the transverse field to expulsion of that field from the bulk.</p>
+            <span class="source-anchor"><code>MeissnerInterpretationBridge</code></span>
+          </article>
+          <article class="concept-entry" id="concept-pippard-kernel">
+            <h3>Pippard nonlocal kernel</h3>
+            <p>The paper-local nonlocal kernel relating induced current to the transverse vector potential in a pure metal.</p>
+            <span class="source-anchor"><code>ElectromagneticResponseCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-evidence">
+            <h3>Evidence bridge</h3>
+            <p>An explicit proposition connecting selected calculated predictions to the chosen equilibrium, coherence, or penetration dataset.</p>
+            <span class="source-anchor"><code>EquilibriumEvidenceBridge</code></span>
+          </article>
+          <article class="concept-entry" id="concept-scope">
+            <h3>Weak-coupling approximation boundary</h3>
+            <p>The interaction-shell idealizations and unresolved self-energy, transport, impurity, susceptibility, higher-phonon, strong-coupling, and variational-exactness extensions.</p>
+            <span class="source-anchor"><code>ApproximationScope</code></span>
+          </article>
+          <article class="concept-entry" id="concept-grounding">
+            <h3>Theory/model/world grounding</h3>
+            <p>Separate interpretations connect the gap and screening calculations to weak-coupling theory and the superconducting metal.</p>
+            <span class="source-anchor"><code>toSelfConsistentSpectralGapInterpretation</code></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory and formal provenance</h2>
+        </div>
+
+        <p>
+          The current source-map, theorem, and fidelity inventories are
+          synchronized with Lean below. Coverage interprets every atom with
+          paper-local superconductivity semantics and certifies each route
+          from its declared dependencies. Six dependent setup families now
+          have explicit local-input claims and checked assembly steps.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Dependencies</th><th>Principal output</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Attractive pairing</td><td>—</td><td>Net attractive zero-momentum pair channel</td><td><span class="status paper-derivation">paper calculation</span></td></tr>
+            <tr><td>Paired ground state</td><td>Attraction</td><td>Selected-channel lower-energy coherent singlet state</td><td><span class="status approximation">controlled ansatz and calculation</span></td></tr>
+            <tr><td>Persistent current</td><td>Attractive pairing</td><td>Qualified fixed-pair-momentum metastability and persistence expectation</td><td><span class="status interpretation">calculation, author expectation, and interpretation</span></td></tr>
+            <tr><td>Zero-temperature gap</td><td>Paired state</td><td>Nontrivial solution and finite spectral gap</td><td><span class="status principle">calculation plus physical bridge</span></td></tr>
+            <tr><td>Finite-temperature transition</td><td>Zero-temperature gap</td><td>Subcritical gap and second-order closure</td><td><span class="status approximation">controlled finite-temperature calculation</span></td></tr>
+            <tr><td>Thermodynamics</td><td>Finite-temperature transition</td><td>Five relations and equilibrium agreement</td><td><span class="status interpretation">calculation plus evidence</span></td></tr>
+            <tr><td>Coherence factors</td><td>Zero-temperature gap</td><td>Process-dependent probabilities and support</td><td><span class="status interpretation">calculation plus evidence</span></td></tr>
+            <tr><td>Electromagnetic response</td><td>Coherence factors</td><td>Meissner and Pippard response</td><td><span class="status principle">response calculation plus physical bridge</span></td></tr>
+            <tr><td>Approximation boundary</td><td>—</td><td>Idealizations and unresolved extensions</td><td><span class="status open">open obligation</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Attraction route · <code>attractive_pairing_route_is_semantically_realized</code></summary><div>Certifies net attraction, reduced pair transitions, and all pair-channel properties.</div></details>
+        <details><summary>Ground-state route · <code>paired_ground_state_route_is_semantically_realized</code></summary><div>Recovers the complete pair-channel claim and local variational ansatz from checked premises, assembles the setup, and certifies the coherent lower-energy nonperturbative state.</div></details>
+        <details><summary>Persistent-current route · <code>persistent_current_route_is_semantically_realized</code></summary><div>Recovers the paired-state claim and local fixed-momentum input, then separately applies the calculation, rarity presumption, and interpretation bridge.</div></details>
+        <details><summary>Gap route · <code>zero_temperature_gap_route_is_semantically_realized</code></summary><div>Recovers the lower paired state and local gap input, then certifies the solution, bridge, and full finite-gap output from exact selected premises.</div></details>
+        <details><summary>Thermal route · <code>finite_temperature_transition_route_is_semantically_realized</code></summary><div>Recovers the finite gap and local thermal input, then certifies the limiting family, subcritical gap, and transition.</div></details>
+        <details><summary>Thermodynamics route · <code>thermodynamics_route_is_semantically_realized</code></summary><div>Consumes the thermal certificate and certifies four direct relations, one conditional isotope relation, and evidence-qualified agreement.</div></details>
+        <details><summary>Coherence route · <code>coherence_factors_route_is_semantically_realized</code></summary><div>Recovers the finite gap and local matrix-element input, then certifies process-dependent coherence results and evidential support.</div></details>
+        <details><summary>Response route · <code>electromagnetic_response_route_is_semantically_realized</code></summary><div>Recovers coherence results and local response input, derives the Meissner/nonlocal response, projects the section-V current formula package as its own checked output, then certifies field expulsion, Pippard form, and penetration evidence.</div></details>
+        <details><summary>Scope route · <code>approximation_boundary_route_is_semantically_realized</code></summary><div>Independently certifies every idealization and unresolved extension.</div></details>
+
+        <div class="logic-note">
+          <h3>Exhaustive semantic coverage</h3>
+          <p>
+            <code>route_semantic_realization_is_exhaustive</code> covers every
+            route identifier. <code>calculation_contracts_are_independent_hypotheses</code>
+            keeps the nine calculation contracts independent, while
+            <code>interpretation_and_evidence_bridges_are_independent_hypotheses</code>
+            does the same for the six implication-shaped bridges.
+            <code>finite_gap_and_evidence_outputs_consume_required_predecessors</code>
+            checks the downstream application points.
+            <code>routes_have_exact_predecessor_graph</code>,
+            <code>routes_have_exact_dependency_closure</code>,
+            <code>routes_expose_declared_dependency_outputs</code>,
+            <code>root_local_and_expectation_inputs_are_independent_hypotheses</code>,
+            <code>dependent_setup_assembly_steps_name_all_selected_inputs</code>, and
+            <code>dependent_routes_consume_certified_predecessor_outputs</code>
+            audit the route graph itself. Coverage reconstructs each
+            nontrivial conclusion from checked premise maps rather than
+            extracting it from route certificates. The source map also audits
+            that the finite gap retains controlled-approximation ancestry, the
+            Meissner result retains its physical bridge, and unresolved extensions
+            retain open status.
+          </p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>
+          J. Bardeen, L. N. Cooper, and J. R. Schrieffer, <em>Theory of
+          Superconductivity</em>, Physical Review 108 (1957), 1175–1204. All
+          page and equation locators above are stored in <code>SourceMap.lean</code>.
+        </p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic identifiers (82)</h3>
+            <p class="identifier-run"><code>equation_five_twenty_six_opposes_nonzero_probe</code><span aria-hidden="true"> · </span><code>equations_five_twenty_seven_keep_endpoint_ratios</code><span aria-hidden="true"> · </span><code>equations_five_twenty_eight_and_twenty_nine_cancel_gapless_current</code><span aria-hidden="true"> · </span><code>named_long_wavelength_response_does_not_supply_printed_formulas</code><span aria-hidden="true"> · </span><code>electromagnetic_response_calculation_retains_printed_long_wavelength_formula_package</code></p>
+            <p class="identifier-run"><code>zero_temperature_calculation_retains_equation_two_forty_formula</code><span aria-hidden="true"> · </span><code>zero_temperature_calculation_retains_equation_two_fifty_formula</code><span aria-hidden="true"> · </span><code>zero_temperature_calculation_retains_equation_two_forty_nine_threshold</code></p>
+            <p class="identifier-run"><code>named_nontrivial_gap_does_not_supply_equation_two_forty_formula</code><span aria-hidden="true"> · </span><code>named_dispersion_does_not_supply_equation_two_fifty_formula</code><span aria-hidden="true"> · </span><code>named_pair_breaking_does_not_supply_equation_two_forty_nine_threshold</code></p>
+            <p class="identifier-run"><code>persistent_current_calculation_establishes_barrier</code><span aria-hidden="true"> · </span><code>barrier_rarity_and_bridge_establish_qualified_persistent_current</code><span aria-hidden="true"> · </span><code>zero_temperature_calculation_establishes_gap_solution</code><span aria-hidden="true"> · </span><code>finite_temperature_calculation_establishes_subcritical_gap</code><span aria-hidden="true"> · </span><code>finite_temperature_calculation_establishes_transition</code><span aria-hidden="true"> · </span><code>thermodynamic_calculation_establishes_relations</code><span aria-hidden="true"> · </span><code>thermodynamic_relations_and_evidence_establish_agreement</code><span aria-hidden="true"> · </span><code>coherence_calculation_establishes_results</code><span aria-hidden="true"> · </span><code>coherence_results_and_evidence_establish_agreement</code><span aria-hidden="true"> · </span><code>response_calculation_and_bridge_establish_meissner_and_nonlocal_response</code><span aria-hidden="true"> · </span><code>response_results_and_penetration_evidence_establish_agreement</code></p>
+            <p class="identifier-run"><code>bcs_source_inputs_realize_mechanistic_transverse_meissner_screening_explanation</code></p>
+            <p class="identifier-run"><code>bcsTransverseMeissnerScreeningDerivationObtains</code><span aria-hidden="true"> · </span><code>bcs_source_derivation_makes_shared_screening_route_applicable</code><span aria-hidden="true"> · </span><code>bcs_source_derivation_realizes_source_mechanistic_transverse_meissner_screening_explanation</code><span aria-hidden="true"> · </span><code>bcs_source_derivation_realizes_source_gap_and_screening_explanations</code></p>
+            <p class="identifier-run"><code>zero_temperature_gap_route_realizes_structural_self_consistent_spectral_gap_explanation</code></p>
+            <p class="identifier-run"><code>coherent_paired_state_retains_selected_pair_channel</code><span aria-hidden="true"> · </span><code>net_attraction_alone_does_not_supply_selected_pair_channel</code><span aria-hidden="true"> · </span><code>common_pair_momentum_yields_qualified_persistent_current</code><span aria-hidden="true"> · </span><code>coherence_result_retains_transverse_case_II</code><span aria-hidden="true"> · </span><code>coherence_result_supplies_case_II_factor</code><span aria-hidden="true"> · </span><code>fixed_pair_momentum_barrier_does_not_by_itself_establish_persistence</code></p>
+            <p class="identifier-run"><code>self_consistent_spectral_gap_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>meissner_screening_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>phonon_exchange_and_screening_select_net_attractive_pair_channel</code><span aria-hidden="true"> · </span><code>coherent_variational_pairing_lowers_ground_state_energy</code><span aria-hidden="true"> · </span><code>zero_temperature_gap_setup_realizes_shared_setup</code><span aria-hidden="true"> · </span><code>zero_temperature_inputs_select_shared_spectral_gap_setup</code><span aria-hidden="true"> · </span><code>variational_gap_calculation_realizes_shared_solution</code><span aria-hidden="true"> · </span><code>gap_interpretation_realizes_shared_spectral_bridge</code><span aria-hidden="true"> · </span><code>zero_temperature_inputs_make_shared_gap_route_applicable</code><span aria-hidden="true"> · </span><code>zero_temperature_solution_realizes_shared_spectral_gap</code><span aria-hidden="true"> · </span><code>zero_temperature_solution_exhibits_nonvacuous_shared_spectral_gap</code><span aria-hidden="true"> · </span><code>established_zero_temperature_gap_realizes_every_selected_shared_claim</code><span aria-hidden="true"> · </span><code>zero_temperature_gap_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>zero_temperature_solution_establishes_theory_model_grounded_gap</code><span aria-hidden="true"> · </span><code>grounded_zero_temperature_gap_transfers_every_selected_shared_claim</code><span aria-hidden="true"> · </span><code>variational_state_has_finite_quasiparticle_gap</code><span aria-hidden="true"> · </span><code>gap_solution_setup_calculation_and_bridge_establish_finite_quasiparticle_gap</code><span aria-hidden="true"> · </span><code>complete_pairing_route_realizes_mechanistic_gap_explanation</code><span aria-hidden="true"> · </span><code>free_energy_minimization_yields_second_order_transition</code><span aria-hidden="true"> · </span><code>finite_temperature_transition_retains_critical_gap_closure</code><span aria-hidden="true"> · </span><code>zero_temperature_limit_and_subcritical_calculation_realize_limiting_gap_explanation</code><span aria-hidden="true"> · </span><code>limiting_gap_explanation_realizes_translated_property_robustness</code><span aria-hidden="true"> · </span><code>limiting_gap_explanation_reaches_selected_subcritical_state</code><span aria-hidden="true"> · </span><code>gap_and_free_energy_calculations_yield_thermodynamic_predictions</code><span aria-hidden="true"> · </span><code>matrix_elements_distinguish_coherence_sensitive_processes</code><span aria-hidden="true"> · </span><code>linear_response_establishes_meissner_effect_and_nonlocal_kernel</code><span aria-hidden="true"> · </span><code>bcs_meissner_setup_realizes_shared_transverse_response_setup</code><span aria-hidden="true"> · </span><code>bcs_response_calculation_realizes_shared_induced_current</code><span aria-hidden="true"> · </span><code>bcs_field_expulsion_realizes_shared_interpretation_bridge</code><span aria-hidden="true"> · </span><code>established_gap_and_coherence_inputs_make_meissner_setup</code><span aria-hidden="true"> · </span><code>established_gap_is_admissible_for_bcs_transverse_response_setup</code><span aria-hidden="true"> · </span><code>bcs_inputs_make_shared_meissner_screening_route_applicable</code><span aria-hidden="true"> · </span><code>gap_supported_bcs_inputs_make_shared_meissner_screening_route_applicable</code><span aria-hidden="true"> · </span><code>bcs_response_realizes_shared_transverse_meissner_screening</code><span aria-hidden="true"> · </span><code>bcs_response_exhibits_nonvacuous_shared_transverse_meissner_screening</code><span aria-hidden="true"> · </span><code>gap_supported_bcs_response_realizes_shared_transverse_meissner_screening</code><span aria-hidden="true"> · </span><code>gap_supported_bcs_response_exhibits_nonvacuous_shared_transverse_meissner_screening</code><span aria-hidden="true"> · </span><code>bcs_screening_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>bcs_response_establishes_grounded_shared_meissner_screening</code><span aria-hidden="true"> · </span><code>grounded_bcs_screening_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>approximation_scope_preserves_unresolved_extensions</code><span aria-hidden="true"> · </span><code>lower_variational_energy_does_not_by_itself_establish_a_gap</code><span aria-hidden="true"> · </span><code>a_positive_subcritical_gap_does_not_force_a_zero_critical_endpoint</code><span aria-hidden="true"> · </span><code>a_zero_endpoint_does_not_force_the_actual_gap_to_close_continuously</code><span aria-hidden="true"> · </span><code>opposing_current_relation_requires_field_expulsion_bridge</code><span aria-hidden="true"> · </span><code>empirical_agreement_does_not_complete_transport_theory</code><span aria-hidden="true"> · </span><code>phonon_mass_scaling_without_fixed_electronic_factor_does_not_supply_isotope_scaling</code><span aria-hidden="true"> · </span><code>unresolved_transport_and_strong_coupling_claims_remain_open</code><span aria-hidden="true"> · </span><code>the_source_calculations_derive_both_equilibrium_phases_and_the_transition</code><span aria-hidden="true"> · </span><code>the_thermal_calculation_minimizes_admissible_states_in_both_phases</code><span aria-hidden="true"> · </span><code>the_printed_leading_law_has_an_explicit_eventual_error_budget</code><span aria-hidden="true"> · </span><code>equilibrium_gap_closure_and_entropy_matching_do_not_force_a_positive_heat_jump</code><span aria-hidden="true"> · </span><code>retaining_a_finite_shell_does_not_give_the_exact_infinite_limit_heat_jump</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (12)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>attractive_pairing_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>paired_ground_state_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>persistent_current_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>zero_temperature_gap_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>finite_temperature_transition_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>thermodynamics_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>coherence_factors_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>response_result_retains_printed_long_wavelength_formula_package</code><span aria-hidden="true"> · </span><code>electromagnetic_response_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>approximation_boundary_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (23)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>routes_have_exact_dependency_closure</code><span aria-hidden="true"> · </span><code>routes_expose_declared_dependency_outputs</code><span aria-hidden="true"> · </span><code>electromagnetic_response_route_exposes_section_five_formula_package</code><span aria-hidden="true"> · </span><code>every_claim_has_primary_source</code><span aria-hidden="true"> · </span><code>every_step_has_primary_source</code><span aria-hidden="true"> · </span><code>calculation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>interpretation_and_evidence_bridges_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>root_local_and_expectation_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>dependent_setup_assembly_steps_name_all_selected_inputs</code><span aria-hidden="true"> · </span><code>persistent_current_setup_consumes_pair_channel_not_ground_state</code><span aria-hidden="true"> · </span><code>result_steps_apply_selected_setups_and_contracts</code><span aria-hidden="true"> · </span><code>finite_gap_and_evidence_outputs_consume_required_predecessors</code><span aria-hidden="true"> · </span><code>limiting_explanation_consumes_family_limit_and_selected_routes</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>qualified_persistent_current_retains_author_expectation</code><span aria-hidden="true"> · </span><code>qualified_persistent_current_retains_interpretive_bridge</code><span aria-hidden="true"> · </span><code>finite_gap_retains_controlled_approximation</code><span aria-hidden="true"> · </span><code>meissner_response_retains_physical_bridge</code><span aria-hidden="true"> · </span><code>unresolved_extensions_retain_open_obligation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (48)</h3>
+            <p class="identifier-run"><code>attractivePairingSetup</code><span aria-hidden="true"> · </span><code>effectiveAttractionCalculation</code><span aria-hidden="true"> · </span><code>netAttractivePairChannel</code><span aria-hidden="true"> · </span><code>pairedGroundStateLocalSetup</code><span aria-hidden="true"> · </span><code>pairedGroundStateSetup</code><span aria-hidden="true"> · </span><code>variationalGroundStateCalculation</code><span aria-hidden="true"> · </span><code>coherentLowerEnergyPairedState</code><span aria-hidden="true"> · </span><code>persistentCurrentLocalSetup</code><span aria-hidden="true"> · </span><code>persistentCurrentSetup</code><span aria-hidden="true"> · </span><code>persistentCurrentCalculation</code><span aria-hidden="true"> · </span><code>collectiveCurrentBarrier</code><span aria-hidden="true"> · </span><code>macroscopicRearrangementRarity</code><span aria-hidden="true"> · </span><code>persistentCurrentInterpretationBridge</code><span aria-hidden="true"> · </span><code>qualifiedPersistentCurrent</code><span aria-hidden="true"> · </span><code>zeroTemperatureGapLocalSetup</code><span aria-hidden="true"> · </span><code>zeroTemperatureGapSetup</code><span aria-hidden="true"> · </span><code>zeroTemperatureGapCalculation</code><span aria-hidden="true"> · </span><code>gapInterpretationBridge</code><span aria-hidden="true"> · </span><code>nontrivialZeroTemperatureGap</code><span aria-hidden="true"> · </span><code>finiteQuasiparticleGap</code><span aria-hidden="true"> · </span><code>finiteTemperatureLocalSetup</code><span aria-hidden="true"> · </span><code>finiteTemperatureSetup</code><span aria-hidden="true"> · </span><code>finiteTemperatureCalculation</code><span aria-hidden="true"> · </span><code>zeroTemperatureGapFamilyLimit</code><span aria-hidden="true"> · </span><code>gapLimitingExplanation</code><span aria-hidden="true"> · </span><code>positiveSubcriticalGap</code><span aria-hidden="true"> · </span><code>secondOrderTransition</code><span aria-hidden="true"> · </span><code>thermodynamicSetup</code><span aria-hidden="true"> · </span><code>thermodynamicCalculation</code><span aria-hidden="true"> · </span><code>thermodynamicRelations</code><span aria-hidden="true"> · </span><code>equilibriumEvidenceBridge</code><span aria-hidden="true"> · </span><code>equilibriumAgreement</code><span aria-hidden="true"> · </span><code>coherenceFactorLocalSetup</code><span aria-hidden="true"> · </span><code>coherenceFactorSetup</code><span aria-hidden="true"> · </span><code>coherenceFactorCalculation</code><span aria-hidden="true"> · </span><code>coherenceFactorResults</code><span aria-hidden="true"> · </span><code>coherenceEvidenceBridge</code><span aria-hidden="true"> · </span><code>coherenceEvidenceAgreement</code><span aria-hidden="true"> · </span><code>meissnerLocalSetup</code><span aria-hidden="true"> · </span><code>meissnerSetup</code><span aria-hidden="true"> · </span><code>electromagneticResponseCalculation</code><span aria-hidden="true"> · </span><code>meissnerInterpretationBridge</code><span aria-hidden="true"> · </span><code>meissnerAndNonlocalResponse</code><span aria-hidden="true"> · </span><code>longWavelengthMeissnerFormulaPackage</code><span aria-hidden="true"> · </span><code>penetrationEvidenceBridge</code><span aria-hidden="true"> · </span><code>penetrationDepthAgreement</code><span aria-hidden="true"> · </span><code>approximationScope</code><span aria-hidden="true"> · </span><code>unresolvedExtensions</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (48)</h3>
+            <p class="identifier-run"><code>attractionSetup</code><span aria-hidden="true"> · </span><code>attractionCalculation</code><span aria-hidden="true"> · </span><code>pairChannel</code><span aria-hidden="true"> · </span><code>groundLocalSetup</code><span aria-hidden="true"> · </span><code>groundSetup</code><span aria-hidden="true"> · </span><code>groundCalculation</code><span aria-hidden="true"> · </span><code>lowerPairedState</code><span aria-hidden="true"> · </span><code>persistentLocalSetup</code><span aria-hidden="true"> · </span><code>persistentSetup</code><span aria-hidden="true"> · </span><code>persistentCalculation</code><span aria-hidden="true"> · </span><code>currentBarrier</code><span aria-hidden="true"> · </span><code>rearrangementRarity</code><span aria-hidden="true"> · </span><code>persistentBridge</code><span aria-hidden="true"> · </span><code>persistentConclusion</code><span aria-hidden="true"> · </span><code>gapLocalSetup</code><span aria-hidden="true"> · </span><code>gapSetup</code><span aria-hidden="true"> · </span><code>gapCalculation</code><span aria-hidden="true"> · </span><code>gapBridge</code><span aria-hidden="true"> · </span><code>gapSolution</code><span aria-hidden="true"> · </span><code>finiteGap</code><span aria-hidden="true"> · </span><code>temperatureLocalSetup</code><span aria-hidden="true"> · </span><code>temperatureSetup</code><span aria-hidden="true"> · </span><code>temperatureCalculation</code><span aria-hidden="true"> · </span><code>temperatureLimit</code><span aria-hidden="true"> · </span><code>limitingExplanation</code><span aria-hidden="true"> · </span><code>subcriticalGap</code><span aria-hidden="true"> · </span><code>transition</code><span aria-hidden="true"> · </span><code>thermoSetup</code><span aria-hidden="true"> · </span><code>thermoCalculation</code><span aria-hidden="true"> · </span><code>thermoRelations</code><span aria-hidden="true"> · </span><code>equilibriumBridge</code><span aria-hidden="true"> · </span><code>equilibriumAgreement</code><span aria-hidden="true"> · </span><code>coherenceLocalSetup</code><span aria-hidden="true"> · </span><code>coherenceSetup</code><span aria-hidden="true"> · </span><code>coherenceCalculation</code><span aria-hidden="true"> · </span><code>coherenceResults</code><span aria-hidden="true"> · </span><code>coherenceBridge</code><span aria-hidden="true"> · </span><code>coherenceAgreement</code><span aria-hidden="true"> · </span><code>responseLocalSetup</code><span aria-hidden="true"> · </span><code>responseSetup</code><span aria-hidden="true"> · </span><code>responseCalculation</code><span aria-hidden="true"> · </span><code>meissnerBridge</code><span aria-hidden="true"> · </span><code>responseResults</code><span aria-hidden="true"> · </span><code>responseFormula</code><span aria-hidden="true"> · </span><code>penetrationBridge</code><span aria-hidden="true"> · </span><code>penetrationAgreement</code><span aria-hidden="true"> · </span><code>scope</code><span aria-hidden="true"> · </span><code>openExtensions</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (48)</h3>
+            <p class="identifier-run"><code>stateAttractionSetup</code><span aria-hidden="true"> · </span><code>supplyAttractionCalculation</code><span aria-hidden="true"> · </span><code>derivePairChannel</code><span aria-hidden="true"> · </span><code>stateGroundLocalSetup</code><span aria-hidden="true"> · </span><code>assembleGroundSetup</code><span aria-hidden="true"> · </span><code>supplyGroundCalculation</code><span aria-hidden="true"> · </span><code>deriveLowerPairedState</code><span aria-hidden="true"> · </span><code>statePersistentCurrentLocalSetup</code><span aria-hidden="true"> · </span><code>assemblePersistentCurrentSetup</code><span aria-hidden="true"> · </span><code>supplyPersistentCurrentCalculation</code><span aria-hidden="true"> · </span><code>deriveCollectiveCurrentBarrier</code><span aria-hidden="true"> · </span><code>stateMacroscopicRearrangementRarity</code><span aria-hidden="true"> · </span><code>statePersistentCurrentBridge</code><span aria-hidden="true"> · </span><code>deriveQualifiedPersistentCurrent</code><span aria-hidden="true"> · </span><code>stateGapLocalSetup</code><span aria-hidden="true"> · </span><code>assembleGapSetup</code><span aria-hidden="true"> · </span><code>supplyGapCalculation</code><span aria-hidden="true"> · </span><code>stateGapBridge</code><span aria-hidden="true"> · </span><code>deriveGapSolution</code><span aria-hidden="true"> · </span><code>deriveFiniteGap</code><span aria-hidden="true"> · </span><code>stateTemperatureLocalSetup</code><span aria-hidden="true"> · </span><code>assembleTemperatureSetup</code><span aria-hidden="true"> · </span><code>supplyTemperatureCalculation</code><span aria-hidden="true"> · </span><code>supplyTemperatureFamilyLimit</code><span aria-hidden="true"> · </span><code>deriveSubcriticalGap</code><span aria-hidden="true"> · </span><code>deriveTransition</code><span aria-hidden="true"> · </span><code>deriveGapLimitingExplanation</code><span aria-hidden="true"> · </span><code>assembleThermoSetup</code><span aria-hidden="true"> · </span><code>supplyThermoCalculation</code><span aria-hidden="true"> · </span><code>deriveThermoRelations</code><span aria-hidden="true"> · </span><code>stateEquilibriumBridge</code><span aria-hidden="true"> · </span><code>deriveEquilibriumAgreement</code><span aria-hidden="true"> · </span><code>stateCoherenceLocalSetup</code><span aria-hidden="true"> · </span><code>assembleCoherenceSetup</code><span aria-hidden="true"> · </span><code>supplyCoherenceCalculation</code><span aria-hidden="true"> · </span><code>deriveCoherenceResults</code><span aria-hidden="true"> · </span><code>stateCoherenceBridge</code><span aria-hidden="true"> · </span><code>deriveCoherenceAgreement</code><span aria-hidden="true"> · </span><code>stateResponseLocalSetup</code><span aria-hidden="true"> · </span><code>assembleResponseSetup</code><span aria-hidden="true"> · </span><code>supplyResponseCalculation</code><span aria-hidden="true"> · </span><code>stateMeissnerBridge</code><span aria-hidden="true"> · </span><code>deriveResponseResults</code><span aria-hidden="true"> · </span><code>retainResponseFormulaPackage</code><span aria-hidden="true"> · </span><code>statePenetrationBridge</code><span aria-hidden="true"> · </span><code>derivePenetrationAgreement</code><span aria-hidden="true"> · </span><code>stateApproximationScope</code><span aria-hidden="true"> · </span><code>retainOpenExtensions</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (9)</h3>
+            <p class="identifier-run"><code>attractivePairing</code><span aria-hidden="true"> · </span><code>pairedGroundState</code><span aria-hidden="true"> · </span><code>persistentCurrent</code><span aria-hidden="true"> · </span><code>zeroTemperatureGap</code><span aria-hidden="true"> · </span><code>finiteTemperatureTransition</code><span aria-hidden="true"> · </span><code>thermodynamics</code><span aria-hidden="true"> · </span><code>coherenceFactors</code><span aria-hidden="true"> · </span><code>electromagneticResponse</code><span aria-hidden="true"> · </span><code>approximationBoundary</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (9)</h3>
+            <p class="identifier-run"><code>phononScreenedCoulombCompetition</code><span aria-hidden="true"> · </span><code>coherentVariationalPairing</code><span aria-hidden="true"> · </span><code>metastablePersistentCurrent</code><span aria-hidden="true"> · </span><code>selfConsistentSpectralGap</code><span aria-hidden="true"> · </span><code>thermalGapClosure</code><span aria-hidden="true"> · </span><code>equilibriumThermodynamics</code><span aria-hidden="true"> · </span><code>transitionMatrixCoherence</code><span aria-hidden="true"> · </span><code>meissnerAndPippardResponse</code><span aria-hidden="true"> · </span><code>unresolvedModelScope</code></p>
+          </div>
+        </div>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (167)</h3><p class="identifier-run"><code>paramagnetic_limit_derives_actual_total_london_limit</code>, <code>formula_domain_has_positive_london_stiffness</code>, <code>spatial_calibration_retains_the_printed_london_coefficient</code>, <code>source_formula_exhibits_actual_transverse_london_limit</code>, <code>equation_five_twenty_six_opposes_nonzero_probe</code>, <code>equations_five_twenty_seven_keep_endpoint_ratios</code>, <code>equations_five_twenty_eight_and_twenty_nine_cancel_gapless_current</code>, <code>named_long_wavelength_response_does_not_supply_printed_formulas</code>, <code>the_fermi_occupations_of_opposite_energies_are_complementary</code>, <code>a_zero_gap_recovers_the_actual_normal_fermi_occupation</code>, <code>a_nonzero_gap_allows_division_of_the_actual_gap_equation</code>, <code>the_normal_branch_solves_the_undivided_equation</code>, <code>the_normal_branch_is_stationary_for_the_actual_free_energy</code>, <code>a_positive_solution_and_the_kernel_order_select_the_equilibrium_minimum</code>, <code>a_subcritical_normal_stationary_point_is_not_the_equilibrium_state</code>, <code>the_critical_kernel_bound_excludes_every_positive_gap</code>, <code>no_positive_solution_forces_a_nonnegative_selected_solution_to_zero</code>, <code>the_critical_kernel_bound_selects_the_normal_free_energy_minimum</code>, <code>a_gap_family_minimum_bounds_every_admissible_variational_state</code>, <code>the_critical_approach_is_nontrivial</code>, <code>the_critical_scale_actually_tends_to_zero</code>, <code>a_square_root_leading_profile_derives_actual_gap_closure</code>, <code>the_printed_leading_law_has_an_explicit_eventual_error_budget</code>, <code>the_finite_thermal_shell_factor_is_positive_and_strictly_below_one</code>, <code>the_thermal_shell_tail_has_an_actual_exponential_bound</code>, <code>gap_closure_and_the_envelope_calculation_give_free_energy_and_entropy_matching</code>, <code>the_actual_squared_gap_slope_gives_a_positive_heat_jump</code>, <code>retaining_a_finite_shell_does_not_give_the_exact_infinite_limit_heat_jump</code>, <code>actual_gap_and_thermal_calculations_establish_the_finite_jump_transition</code>, <code>the_critical_equation_is_a_limit_not_division_by_the_zero_gap</code>, <code>the_source_calculations_derive_both_equilibrium_phases_and_the_transition</code>, <code>a_positive_subcritical_gap_does_not_force_a_zero_critical_endpoint</code>, <code>a_zero_endpoint_does_not_force_the_actual_gap_to_close_continuously</code>, <code>a_zero_endpoint_does_not_supply_a_square_root_leading_profile</code>, <code>the_corrected_curve_has_the_printed_leading_coefficient</code>, <code>a_genuine_leading_profile_does_not_make_the_selected_finite_temperature_formula_exact</code>, <code>the_trial_data_have_a_physical_thermal_domain</code>, <code>the_trial_fixed_gap_free_energy_has_its_actual_temperature_derivative</code>, <code>the_trial_partial_entropy_is_computed</code>, <code>the_trial_normal_entropy_is_computed</code>, <code>the_trial_normal_heat_is_computed</code>, <code>the_trial_paired_energy_is_computed_below_critical</code>, <code>the_trial_paired_energy_derivative_is_computed_below_critical</code>, <code>the_trial_paired_entropy_is_computed_below_critical</code>, <code>the_trial_paired_entropy_derivative_is_computed_below_critical</code>, <code>the_trial_paired_heat_is_computed_below_critical</code>, <code>the_trial_gap_has_an_actual_square_root_profile</code>, <code>the_trial_squared_gap_derivative_is_computed</code>, <code>the_trial_thermodynamic_regularity_is_realized</code>, <code>the_trial_heat_calculation_is_realized</code>, <code>actual_trial_thermodynamics_realizes_a_finite_heat_jump_transition</code>, <code>the_trial_gap_minimizes_actual_free_energy_below_critical</code>, <code>the_trial_normal_state_minimizes_actual_free_energy_above_critical</code>, <code>the_exact_printed_curve_has_its_actual_squared_gap_derivative</code>, <code>the_printed_coefficients_are_not_jointly_exact_for_the_printed_curve</code>, <code>a_positive_stationary_point_need_not_minimize_the_actual_free_energy</code>, <code>a_gap_family_minimum_does_not_cover_an_unrepresented_lower_energy_state</code>, <code>the_higher_order_trial_paired_energy_is_computed</code>, <code>the_higher_order_trial_normal_free_energy_is_the_same_normal_branch</code>, <code>the_higher_order_trial_normal_entropy_and_heat_are_computed</code>, <code>the_higher_order_trial_paired_entropy_is_computed</code>, <code>the_higher_order_trial_heat_difference_is_computed</code>, <code>the_higher_order_trial_closes_its_gap_and_matches_free_energy_and_entropy</code>, <code>the_higher_order_trial_selects_both_equilibrium_branches</code>, <code>equilibrium_gap_closure_and_entropy_matching_do_not_force_a_positive_heat_jump</code>, <code>self_consistent_spectral_gap_model_retains_paper_semantics</code>, <code>meissner_screening_model_retains_paper_semantics</code>, <code>phonon_exchange_and_screening_select_net_attractive_pair_channel</code>, <code>coherent_variational_pairing_lowers_ground_state_energy</code>, <code>coherent_paired_state_retains_selected_pair_channel</code>, <code>common_pair_momentum_yields_qualified_persistent_current</code>, <code>persistent_current_calculation_establishes_barrier</code>, <code>barrier_rarity_and_bridge_establish_qualified_persistent_current</code>, <code>zero_temperature_calculation_establishes_gap_solution</code>, <code>zero_temperature_calculation_retains_equation_two_forty_formula</code>, <code>zero_temperature_calculation_retains_equation_two_fifty_formula</code>, <code>zero_temperature_calculation_retains_equation_two_forty_nine_threshold</code>, <code>equation_two_forty_implies_strictly_positive_gap</code>, <code>equation_two_fifty_bounds_selected_quasiparticle_energy_by_gap</code>, <code>zero_temperature_formulas_establish_attained_pair_breaking_minimum</code>, <code>zero_temperature_calculation_derives_attained_pair_breaking_minimum</code>, <code>zero_temperature_gap_setup_realizes_shared_setup</code>, <code>zero_temperature_inputs_select_shared_spectral_gap_setup</code>, <code>variational_gap_calculation_realizes_shared_solution</code>, <code>gap_interpretation_realizes_shared_spectral_bridge</code>, <code>zero_temperature_inputs_make_shared_gap_route_applicable</code>, <code>zero_temperature_gap_route_realizes_structural_self_consistent_spectral_gap_explanation</code>, <code>zero_temperature_gap_route_realizes_source_structural_self_consistent_spectral_gap_explanation</code>, <code>zero_temperature_solution_realizes_shared_spectral_gap</code>, <code>zero_temperature_solution_exhibits_nonvacuous_shared_spectral_gap</code>, <code>established_zero_temperature_gap_realizes_every_selected_shared_claim</code>, <code>zero_temperature_gap_model_inputs_establish_theory_model_grounding</code>, <code>zero_temperature_solution_establishes_theory_model_grounded_gap</code>, <code>grounded_zero_temperature_gap_transfers_every_selected_shared_claim</code>, <code>variational_state_has_finite_quasiparticle_gap</code>, <code>gap_solution_setup_calculation_and_bridge_establish_finite_quasiparticle_gap</code>, <code>complete_pairing_route_realizes_mechanistic_gap_explanation</code>, <code>free_energy_minimization_yields_second_order_transition</code>, <code>finite_temperature_calculation_establishes_subcritical_gap</code>, <code>finite_temperature_calculation_establishes_transition</code>, <code>finite_temperature_transition_retains_critical_gap_closure</code>, <code>the_thermal_calculation_minimizes_admissible_states_in_both_phases</code>, <code>the_reported_heat_jump_controls_the_actual_one_sided_thermodynamic_jump</code>, <code>zero_temperature_limit_and_subcritical_calculation_realize_limiting_gap_explanation</code>, <code>limiting_gap_explanation_realizes_translated_property_robustness</code>, <code>limiting_gap_explanation_reaches_selected_subcritical_state</code>, <code>gap_and_free_energy_calculations_yield_thermodynamic_predictions</code>, <code>thermodynamic_calculation_establishes_relations</code>, <code>thermodynamic_relations_and_evidence_establish_agreement</code>, <code>matrix_elements_distinguish_coherence_sensitive_processes</code>, <code>coherence_calculation_establishes_results</code>, <code>coherence_results_and_evidence_establish_agreement</code>, <code>coherence_result_retains_transverse_case_II</code>, <code>coherence_result_supplies_case_II_factor</code>, <code>electromagnetic_response_calculation_retains_printed_long_wavelength_formula_package</code>, <code>meissner_result_exhibits_actual_transverse_london_limit</code>, <code>linear_response_establishes_meissner_effect_and_nonlocal_kernel</code>, <code>response_calculation_and_bridge_establish_meissner_and_nonlocal_response</code>, <code>response_results_and_penetration_evidence_establish_agreement</code>, <code>bcs_meissner_setup_realizes_shared_transverse_response_setup</code>, <code>bcs_response_calculation_realizes_shared_induced_current</code>, <code>bcs_field_expulsion_realizes_shared_interpretation_bridge</code>, <code>established_gap_and_coherence_inputs_make_meissner_setup</code>, <code>established_gap_is_admissible_for_bcs_transverse_response_setup</code>, <code>bcs_inputs_make_shared_meissner_screening_route_applicable</code>, <code>gap_supported_bcs_inputs_make_shared_meissner_screening_route_applicable</code>, <code>bcs_source_derivation_makes_shared_screening_route_applicable</code>, <code>bcs_source_inputs_realize_mechanistic_transverse_meissner_screening_explanation</code>, <code>bcs_source_derivation_realizes_source_mechanistic_transverse_meissner_screening_explanation</code>, <code>bcs_source_derivation_realizes_source_gap_and_screening_explanations</code>, <code>bcs_response_realizes_shared_transverse_meissner_screening</code>, <code>bcs_response_exhibits_nonvacuous_shared_transverse_meissner_screening</code>, <code>gap_supported_bcs_response_realizes_shared_transverse_meissner_screening</code>, <code>gap_supported_bcs_response_exhibits_nonvacuous_shared_transverse_meissner_screening</code>, <code>variational_gap_and_coherence_london_response_realize_source_sensitive_meissner_screening</code>, <code>bcs_screening_model_inputs_establish_theory_model_grounding</code>, <code>bcs_response_establishes_grounded_shared_meissner_screening</code>, <code>grounded_bcs_screening_transfers_every_shared_claim</code>, <code>approximation_scope_preserves_unresolved_extensions</code>, <code>named_nontrivial_gap_does_not_supply_equation_two_forty_formula</code>, <code>named_dispersion_does_not_supply_equation_two_fifty_formula</code>, <code>named_threshold_does_not_exclude_subgap_pair_excitations</code>, <code>named_pair_breaking_does_not_supply_equation_two_forty_nine_threshold</code>, <code>lower_variational_energy_does_not_by_itself_establish_a_gap</code>, <code>net_attraction_alone_does_not_supply_selected_pair_channel</code>, <code>opposing_current_relation_requires_field_expulsion_bridge</code>, <code>fixed_pair_momentum_barrier_does_not_by_itself_establish_persistence</code>, <code>empirical_agreement_does_not_complete_transport_theory</code>, <code>phonon_mass_scaling_without_fixed_electronic_factor_does_not_supply_isotope_scaling</code>, <code>unresolved_transport_and_strong_coupling_claims_remain_open</code>, <code>gap_curve_has_actual_derivative_at_two</code>, <code>gap_curve_has_distinct_zero_temperature_limit</code>, <code>direction_is_nonzero</code>, <code>probe_is_nonzero</code>, <code>probe_is_transverse</code>, <code>actual_response_has_the_transverse_paramagnetic_limit</code>, <code>actual_response_obeys_the_temperature_derivative_formula</code>, <code>actual_response_retains_the_full_formula_package</code>, <code>actual_response_has_a_nonzero_london_limit</code>, <code>finite_temperature_gap_is_not_the_zero_temperature_gap</code>, <code>matching_gap_value_does_not_supply_the_london_derivative_formula</code>, <code>london_limit_does_not_establish_longitudinal_gauge_restoration</code>, <code>normal_response_current_is_computed</code>, <code>normal_response_is_gauge_invariant_at_finite_wavevector</code>, <code>normal_finite_wavevector_current_opposes_the_probe</code>, <code>normal_response_has_vanishing_current_limit</code>, <code>finite_wavevector_opposition_does_not_supply_a_london_limit</code></p></div>
+      </section>
+    </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="attractivePairing">
+        <h3 data-route-field="identifier"><code>attractivePairing</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>phononScreenedCoulombCompetition</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateAttractionSetup</code>, <code>supplyAttractionCalculation</code>, <code>derivePairChannel</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>pairChannel</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="pairedGroundState">
+        <h3 data-route-field="identifier"><code>pairedGroundState</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>coherentVariationalPairing</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>attractivePairing</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateGroundLocalSetup</code>, <code>assembleGroundSetup</code>, <code>supplyGroundCalculation</code>, <code>deriveLowerPairedState</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>lowerPairedState</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="persistentCurrent">
+        <h3 data-route-field="identifier"><code>persistentCurrent</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>metastablePersistentCurrent</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>attractivePairing</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePersistentCurrentLocalSetup</code>, <code>assemblePersistentCurrentSetup</code>, <code>supplyPersistentCurrentCalculation</code>, <code>deriveCollectiveCurrentBarrier</code>, <code>stateMacroscopicRearrangementRarity</code>, <code>statePersistentCurrentBridge</code>, <code>deriveQualifiedPersistentCurrent</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>currentBarrier</code>, <code>persistentConclusion</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="zeroTemperatureGap">
+        <h3 data-route-field="identifier"><code>zeroTemperatureGap</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>selfConsistentSpectralGap</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>pairedGroundState</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateGapLocalSetup</code>, <code>assembleGapSetup</code>, <code>supplyGapCalculation</code>, <code>deriveGapSolution</code>, <code>stateGapBridge</code>, <code>deriveFiniteGap</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>gapSetup</code>, <code>gapCalculation</code>, <code>gapBridge</code>, <code>gapSolution</code>, <code>finiteGap</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="finiteTemperatureTransition">
+        <h3 data-route-field="identifier"><code>finiteTemperatureTransition</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>thermalGapClosure</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>zeroTemperatureGap</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateTemperatureLocalSetup</code>, <code>assembleTemperatureSetup</code>, <code>supplyTemperatureCalculation</code>, <code>supplyTemperatureFamilyLimit</code>, <code>deriveSubcriticalGap</code>, <code>deriveTransition</code>, <code>deriveGapLimitingExplanation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>temperatureLimit</code>, <code>subcriticalGap</code>, <code>transition</code>, <code>limitingExplanation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="thermodynamics">
+        <h3 data-route-field="identifier"><code>thermodynamics</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>equilibriumThermodynamics</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>finiteTemperatureTransition</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleThermoSetup</code>, <code>supplyThermoCalculation</code>, <code>deriveThermoRelations</code>, <code>stateEquilibriumBridge</code>, <code>deriveEquilibriumAgreement</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>thermoRelations</code>, <code>equilibriumAgreement</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="coherenceFactors">
+        <h3 data-route-field="identifier"><code>coherenceFactors</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>transitionMatrixCoherence</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>zeroTemperatureGap</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCoherenceLocalSetup</code>, <code>assembleCoherenceSetup</code>, <code>supplyCoherenceCalculation</code>, <code>deriveCoherenceResults</code>, <code>stateCoherenceBridge</code>, <code>deriveCoherenceAgreement</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>coherenceResults</code>, <code>coherenceAgreement</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="electromagneticResponse">
+        <h3 data-route-field="identifier"><code>electromagneticResponse</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>meissnerAndPippardResponse</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>coherenceFactors</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateResponseLocalSetup</code>, <code>assembleResponseSetup</code>, <code>supplyResponseCalculation</code>, <code>stateMeissnerBridge</code>, <code>deriveResponseResults</code>, <code>retainResponseFormulaPackage</code>, <code>statePenetrationBridge</code>, <code>derivePenetrationAgreement</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>responseFormula</code>, <code>responseResults</code>, <code>penetrationAgreement</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="approximationBoundary">
+        <h3 data-route-field="identifier"><code>approximationBoundary</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>unresolvedModelScope</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateApproximationScope</code>, <code>retainOpenExtensions</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>openExtensions</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong>
+      This edition translates proposition-valued Lean content into expository
+      physics prose while preserving route boundaries and epistemic qualifiers.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/BardeenCooperSchrieffer1957.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/BardeenCooperSchrieffer1957/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/BardeenCooperSchrieffer1957/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>
+    ← Return to reading
+  </button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-attractive-channel","label":"Concept: net attractive pair channel","terms":["net attractive pair channel","attractive zero-momentum pair channel","phonon-mediated attraction"]},
+      {"target":"concept-paired-state","label":"Concept: coherent paired state","terms":["coherent paired state","coherent variational paired state","paired variational state"]},
+      {"target":"concept-condensation-energy","label":"Concept: condensation energy","terms":["nonperturbative condensation energy","condensation energy","non-finite-order result"]},
+      {"target":"concept-persistent-current","label":"Concept: qualified persistent current","terms":["qualified persistent current","persistent-current side route","macroscopic rearrangement"]},
+      {"target":"concept-gap-solution","label":"Calculation: self-consistent gap","terms":["self-consistent gap solution","nontrivial solution","gap calculation"]},
+      {"target":"concept-spectral-gap","label":"Concept: finite spectral gap","terms":["finite quasiparticle gap","finite spectral gap","pair-breaking threshold"]},
+      {"target":"concept-thermal-transition","label":"Concept: thermal gap closure","terms":["thermal gap closure","finite-temperature transition","second-order transition"]},
+      {"target":"concept-thermodynamics","label":"Concept: thermodynamic relations","terms":["weak-coupling thermodynamic relations","thermodynamic predictions","gap ratio","conditional isotope scaling"]},
+      {"target":"concept-coherence","label":"Concept: coherence factors","terms":["coherence factors","coherence-sensitive matrix elements","process-dependent matrix elements"]},
+      {"target":"concept-meissner-bridge","label":"Bridge: Meissner interpretation","terms":["Meissner interpretation bridge","field-expulsion bridge","bulk field expulsion"]},
+      {"target":"concept-pippard-kernel","label":"Concept: Pippard kernel","terms":["Pippard nonlocal kernel","Pippard kernel","nonlocal kernel"]},
+      {"target":"concept-evidence","label":"Concept: evidence bridge","terms":["evidence bridge","evidential bridge","equilibrium dataset"]},
+      {"target":"concept-scope","label":"Scope: weak-coupling boundary","terms":["weak-coupling approximation boundary","approximation boundary","unresolved extensions"]},
+      {"target":"concept-grounding","label":"Concept: theory/model/world grounding","terms":["theory/model/world grounding","shared gap grounding","shared screening grounding"]},
+      {"target":"eq-pair-channel","label":"Equation 1: pair channel","terms":["screened Coulomb repulsion","phonon shell"]},
+      {"target":"eq-variational-state","label":"Equation 2: variational state","terms":["paired-state energy","Fermi sea"]},
+      {"target":"eq-persistent-current","label":"Equation 2a: persistent current","terms":["common nonzero pair momentum","fixed-current free-energy minimum","rarity presumption"]},
+      {"target":"eq-zero-gap","label":"Equation 3: zero-temperature gap","terms":["gap-to-spectrum interpretation","zero-temperature spectral gap"]},
+      {"target":"eq-thermal-gap","label":"Equation 4: thermal gap","terms":["positive subcritical gap","critical closure"]},
+      {"target":"eq-thermodynamics","label":"Equation 5: thermodynamics","terms":["critical-field relation","specific-heat jump","activated low-temperature"]},
+      {"target":"eq-coherence","label":"Equation 6: coherence","terms":["case-I coherence","case-II coherence","electromagnetic absorption threshold"]},
+      {"target":"eq-response","label":"Equation 7: electromagnetic response","terms":["induced current","paramagnetic and diamagnetic","transverse linear response"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

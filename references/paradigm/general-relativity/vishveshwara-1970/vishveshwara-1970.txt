@@ -1,0 +1,738 @@
+ PHYSICAL RE VIEW                   D                                 VOLUME 1, NUMBER 10                                         j. s   MAY &970
+
+                                                 Stability of the Schwarzschild                    Metric
+                                                                  C. V. VISHVKSHWARA
+                     DePartraerlt       of Pkysecs arrd Astromoray,   Urr& ers@y of Marylarrd,   College Park, 3farylarsd Z074Z
+                                                                               and
+                       Institute for Space Studies, Goddard Space I light Center, LHASA, Eem Fork, Eem Fork 100Z5
+                                                                (Received 11 August 1969)
+
+                  The stability of the Schwarzschild exterior metric against small perturbations is investigated. The
+               perturbations superposed on the Schwarzschild background metric are the same as those given by Regge
+               and Wheeler, consisting of odd- and even-parity classes, and with the time dependence exp( —      ekt), where
+               k is the frequency. An analysis of the Einstein field equations computed to first order in the perturbations
+               away from the Schwarzschild background metric shows that when the frequency is made purely imaginary,
+               the solutions that vanish at large values of r, conforming to the requirement of asymptotic flatness, will
+               diverge near the Schwarzschild surface in the Kruskal coordinates. Since the background metric itself
+               is Rnite at this surface, the above behavior of the perturbation clearly contradicts the basic assumption
+               that the perturbations are small compared to the background metric. Thus perturbations with imaginary
+               frequencies that grow exponentially with time are physically unacceptable, and hence the metric is stable.
+               Perturbations with real values of k representing gravitational waves are also examined. It is shown that
+               the only nontrivial stationary perturbation that can exist is one that is due to the rotation of the source,
+               which is given by the odd perturbation with the angular momentum l=1. The significance of solutions
+               with complex frequencies is pointed out, as is the lack of a theorem (completeness of the eigenfunction)
+               for the even-parity case to parallel the Sturm-Liouville theory, which is applicable to the odd-parity case.
+               Such a theorem would be required to convert the computations indicating stability as given here into a
+               fully rigorous stability theorem.
+
+
+                      I. INTRODUCTION                                             inally studied by Regge and Wheeler' in 1957, but the
+                                                                                  problem remained far from solved at that time. Their
+   N recent years the phenomenon                   of gravitational     col-
+. . lapse as described within the framework of classical'                         work presented the standard method of decomposing
+                                                                                  any given perturbation     on a spherically symmetric
+general relativity has been a topic of great interest.
+                                                                                  background metric into its normal modes using tensor
+The geometry surrounding a collapsing, nonradiating,
+                                                                                  spherical harmonics. On the other hand, the main factor
+spherical object is given by the Schwarzschild exterior
+                                                                                  that prevented the problem from being solved was the
+metric. ' To an external observer, a spherical mass con-
+                                                                                  lack of a suitable way to formulate and apply the
+figuration that has collapsed into the Schwarzschild
+                                                                                  boundary condition at the Schwarzschild surface r =2m.
+horizon in the remote past is represented by the
+                                                                                  More specifically, since the background metric ex-
+Schwarzschild exterior geometry extending from r = 2m
+                                                                                  pressed in the usual Schwarzschild coordinates exhibits
+to spatial infinity. Granted that physical phenomena
+                                                                                  an apparent singularity at r = 2m, it was impossible to
+do exist that ensure the possible formation of such a
+                                                                                 judge whether any divergence shown by the perturba-
+collapsed spherical mass and the consequent production
+                                                                                  tion at this surface was real or only a spurious effect
+of the Schwarzschild exterior space-time down to r = 2m,
+                                                                                 caused by improper choice of coordinates. The dis-
+the question naturally arises whether such an object
+                                                                                 covery of the Kruskal coordinates' has since then
+can continue to exist. Unless the collapsed spherical
+                                                                                 remedied the situation. In these coordinates the back-
+configuration, or, equivalently, the Schwarzschild empty-
+                                                                                 ground metric is singularity free down to the point
+space metric, is proved to be stable against small per-
+                                                                                 r =0 and the surface r =2m no longer displays the ap-
+turbations, one cannot continue to treat them as entities
+                                                                                 parent pathologies that were originally present. The
+that nature can allow to exist. A priori there is no
+                                                                                 correct way to solve the problem is to carry out the
+definite reason to believe that the Schwarzschild space-
+                                                                                 perturbation analysis entirely in the Kruskal reference
+time does represent a stable configuration, and in the
+                                                                                 frame, which, however, would be a difficult task, since
+present work we prove formally that it is in fact stable
+                                                                                 in the Kruskal coordinates the metric does not display
+against small perturbations.
+                                                                                 its time independence in a simple way. Equivalently,
+   The stability of the Schwarzschild metric was orig-
+                                                                                 we solve for the perturbations employing the Schwarz-
+   * Present address: Department of Physics, New York Univer-                    schild coordinates, transform the solutions thus found
+sity, New York, N. Y. 10012.                                                     to the Kruskal coordinates, and study their behavior,
+   ' For some recent discussions of gravitational collapse- see C. W.            which would now be free from effects due to improper
+Misner in Astrophysics and General Relativity, edited by M.
+Chretien, S. Deser, and J. Goldstein (Gordon and Breach, New York,
+                                                                                 choice of coordinates. Secondly, the differential equa-
+1969), Vol. 1, p. 113; K. S. Thorne, in High-energy Astrophysics,                tions for the radial factors of the perturbations con-
+edited by C. DeWitt, E. Schatzman, and P. Veron (Gordon and                      tained errors as they appeared in the literature. The
+Breach, London, 1967), Vol. III, Chap. 8.
+     G. D. Birkhoff, Relativity and 3IIodern Physics (Harvard U. P. ,                'T. Regge and J. A. Wheeler, Phys. Rev. 108, 1903 (1957).
+Cambridge, Mass. , 1923) .                                                           ' M. D. Kruskal, Phys. Rev. 119, 1743 (1960).
+                                                                                870
+                               STABILITY OF SCHWARZSCHILD                            METRIC
+correct set of these differential equations has been de-          (stability) or will grow exponentially with time (in-
+rived by Edelstein and the present author. ' Kith the             stability). The analysis of the problem proceeds in the
+help of these corrected equations, and by employing               following steps.
+the Kruskal coordinates to examine the behavior of                  I.  I'ertlrbatiorIs. Regge and Wheeler have given the
+the perturbations near the Schwarzschild surface, it              normal modes into which any arbitrary perturbation
+has been possible to establish the stability of the               on a spherically symmetric background can be decom-
+Schwarzschild metric.                                             posed. The explicit forms of these modes will be given
+   In Sec. II we outline the approach to the problem              in Sec. IV. Here we note a few properties of these
+of stability taken by Regge and Wheeler and indicate              normal modes. These can be expressed in the form of
+the modifications necessary in applying the boundary              products of four factors, each of which is a function
+conditions. In Sec. III the Kruskal coordinates are               of one of the coordinates t, r, 0, and P; this separation
+introduced and their role in the analysis of the pertur-          is achieved by the use of generalized tensor spherical
+bations is described. In Sec. IV we take up the problem           harmonics. Associated with any of these modes, we
+of stability as originally formulated by Regge and                have the angular momentum / and its projection on
+Wheeler. The question raised here is the same as that             the s axis M. For simplicity one can choose M=O,
+raised by those authors: Kith the time dependence of              since the particular value of M chosen does not alter
+the perturbations as exp( —      iB), where h is the fre-         the final results. For any given value of / there are two
+quency, are purely imaginary frequencies that make                independent classes of perturbation characterized by
+the perturbations grow exponentially with time ad-                their parities ( —    1)' and ( —1)'+' which are designated
+missible' By analyzing the linearized Einstein field              as the  even-   and odd-parity perturbations, respectively.
+equations for the perturbations,      and examining the           Furthermore, a great degree of simplification in the
+asymptotic behavior of their solutions in Kruskal co-             form of the perturbation matrix can be achieved by
+ordinates, we prove that such perturbations are phys-             making suitable gauge transformations         which will re-
+ically unacceptable and hence that the Schwarzschild              duce the general perturbation to the Regge-Wheeler
+metric is stable. In the course of our discussion of              canonical form which will have fewer matrix elements
+stability we also study perturbations with real frequen-          than the former. All calculations will be carried out
+cies corresponding to gravitational waves. Section V is           in the canonical gauge. Finally, as has been mentioned
+devoted to stationary perturbations with 0=0. It will             before, the time dependence of the perturbations is
+be shown that the only nontrivial stationary perturba-            given by exp( —     ih/), since the background is independ-
+tion is due to the rotation of the source. In Sec. VI we          ent of time.
+touch upon the perturbations with complex frequencies                Z. Field equations. The next step in the analysis of
+and, finally, indicate the work that is yet to be done            the stability problem is to obtain the equations govern-
+concerning the problem of stability. Throughout this              ing the above perturbations. Let us denote the Schwarz-
+paper only the immediately relevant field equations for           schild background metric by g„„and the superimposed
+perturbations   are cited. The details regarding these            perturbation by h„„. The Einstein field equations for
+field equations can be found in Ref. 5.                           the Schwarzschild exterior metric are given by
+II. REGGE-WHEELER APPROACH TO STABILITY
+          OF SCHWARZSCHILD                 METRIC
+                                                                  Here the Ricci tensor E„, has been computed from the
+  The Schwarzschild     metric is written         in its usual    Schwarzschild background metric g„, and this is indi-
+form as                                                           cated by the g in parentheses. For the perturbed space-
+ds'= —(1 —2m/r) dt'+ (1 —2m/r)-'dr'                               time, the field equations would read
+
+                  +r'(d8'+sin'8dy')        = gpydx"dx",   (2.1)                         R„,(g+h) =0,
+with                                                              where the computations are carried out using the total
+          x'=t      x'=r   7
+                                 x' =0 )                          metric g„„+h„„.Here we have made the assumption
+                                                                  that the perturbed space-time is still empty. Since the
+                        c=6=1.                                    perturbations   are assumed to be small so that the
+This corresponds to the initial time-independent equi-            second- and higher-order terms in h„„can be neglected,
+librium configuration. The problem is, then, if this              the above equations can be expanded as
+metric is perturbed, whether the perturbations will
+                                                                                    R„„(g)+SR„„(h)=0,
+execute undamped oscillations about the equilibrium
+state represented by the Schwarzschild background                 where 5R„„(h) contain only the first-order terms in h„„.
+                                                                  Since R„,(g) =0, the differential equations governing
+ 'L. A. Edelstein and C. V. Vishveshwara,      Phys. Rev. D 1,    the perturbations  are obtained from the equations
+3514 (1970).                                                      8R„,(h) =0. In order to compute 5R„„, the formulas
+                                                 C. V. VISHVESHWARA
+                                                                       space was visualized as "inwardly unbounded" and
+                                                                       considered as "one mouth of a wormhole, the other
+                                                                       mouth of which emerged elsewhere.    "  With this repre-
+                                                                       sentation of the Schwarzschild space, it was demanded
+                                                                       that one should be able to join the solution for r& 2m
+                                                                       smoothly onto a solution in the other half of the tunnel.
+                                                                       The authors claimed that the solution that vanished
+                                                                       for large r also went to zero at the Schwarzschild
+                                                                       radius, so that the above requirement could not be
+                                                                       satisfied. However, as we shall see later, the solutions
+                                                                       that go to zero at spatial infinity do not fall off at
+                                                                       r =2m, but, on the contrary, diverge as expressed in
+                                                                       the Schwarzschild coordinates. Moreover, as pointed
+                                                                       out in the Sec. I, since the background metric itself
+                                                                       contains an apparent singularity at r = 2m, the behavior
+                                                                       of a perturbation—  divergent or otherwis"   as expressed
+                                                                       in the Schwarzschild coordinates is liable to be spurious
+                                                                       and unphysical. We must therefore formulate and apply
+                                                                       the boundary condition at r =2m within the framework
+                                                                       of a coordinate system which is singularity free at that
+   FIG. j.. Kruskal diagram for a spherical mass distribution that
+                                                                       point. We shall do this employing the Kruskal co-
+is assumed to have collapsed into the Schwarzschild horizon in         ordinates.
+the infinitely remote past. The world line of the collapsing surface
+                             I
+has coalesced with the line = —     v. The hatched region ps+v&0               III. PERTURBATIONANALYSIS IN
+should be replaced by an appropriate space-time geometry for
+the interior of this mass distribution. The unhatched region in                     KRUSKAL COORDINATES
+the half-plane u+v&0 up to the hyperbola corresponding to
+the physical singularity r = 0 represents       the Schwarzschild         In the Kruskal coordinates,   the Schwarzschild    line
+empty space. The metric is not defined in the cross-hatched            element can be written as
+region.
+                                                                                 ds'=f (du' —de')+r'(de'+sin'Odg')          (3.1)
+given by Eisenhart'      are employed:                                 with
+                                                                                     f2= (32''jr) exp( —
+                   rz„„=—gr„s, ,+ sr„st, „.                   (2.2)                                     r/2m).
+
+Here the semicolons denote covariant differentiation,                  The relations between    (r, t) and (u, v) are summa, —
+and the variation in the Christoffel symbol bI'„„t' stands             rized by
+for the expression                                                                  (r/2m          r/2m) =u' —
+                                                                                            1) exp(—          a'            (3.2)
+                                                (2 3)                 t/4m = arctanh(v/u).
+            &rpv =kg (&pa;v+hva;p   hpv;a)
+The differential equations thus obtained will contain The coordinate singularity at r = 2m is completely                     re-
+the frequency k as a constant parameter. As shown in                   moved and the metric remains finite down to the phys-
+Ref. 5, starting from these equations, which are cou-                  ical singularity r=o. The gravitational collapse of a
+                                                                       spherical mass distribution as depicted on the Kruskal
+pled in the radial factors of the perturbations, a single
+second-order linear differential equation containing only              diagram has been described in detail by different au-
+one radial factor can be derived both in the odd- and                  thors. ' Figure 1 here represents such a diagram for a
+the even-parity cases. The final task will then be to                  spherical mass that is assumed to have collapsed in the
+analyze this differential equation and see whether the                 infinitely remote past. The world line of the surface
+                                                                       of the collapsing mass has coalesced with the line
+frequency k can be purely imaginary or not. Before
+this can be done, we must formulate the proper bound-
+                                                                       u= —v and the empty-space geometry produced by
+                                                                       the mass occupies the region u+v) 0 up to the phys-
+ary conditions for the perturbations.
+   3. BonrIdary coeditiorIs. The boundary conditions                   ical singularity r =0, beyond which, of course, the met-
+originally formulated by Regge and Wheeler are as
+                                                                       ric is not defined. The Schwarzschild exterior beyond
+follows: The two boundaries chosen are the spatial
+                                                                       r=2m forms part of this region, i.e., the quadrant
+                                                                       between the lines n=~v. %'e can now employ this
+inanity and the Schwarzschild surface r =2m. A phys-
+ically acceptable perturbation should be well behaved                  picture in analyzing the perturbations on the Schwarz-
+at both these points at the starting instant. In the                   schild background.
+first place, the perturbations were required not to di-                   Since the metric is regular everywhere in the Krushal
+verge for large values of r. Secondly, in order to impose
+                                                                       coordinates, the correct way to analyze the perturba-
+the boundary condition at r=2m, the Schwarzschild                      tions is to study them in these coordinates. But the
+                                                              U. P.,
+                                                                       easiest way to obtain the perturbations that we want
+    L. P. Eisenhart, Riemannian       Geometry   (Princeton
+Princeton, N. J., 1962), Chap. VI.                                     to study is to follow Regge and %heeler in solving the
+                                  STABILITY OF SCHWARZSCHILD                                     METRIC                                  2873
+
+equations bR„„=O in the Schwarzschild coordinates                         grow progressively in time, showing that the metric is
+for r beyond 2m. After the solutions are in hand, we                      inherently unstable. On the other hand, if it is found
+then transform to the Kruskal coordinates for a critical                  that the perturbation that is regular in all space at the
+study of them. These Kruskal transforms should be                         initial instant must necessarily have real frequency,
+regular over the entire region that represents the empty                  then the metric is stable. We shall show that this is
+space beyond r =2' on the Kruskal diagram, i.e. , the                     precisely the situation. We emphasize the fact already
+quadrant between the lines u = ~e. However, at spatial                    mentioned in Sec. III: The regularity of the initial
+infinity the    Iand v coordinates are not suitable for                   perturbation should be checked in the Kruskal coordi-
+our purpose since they do not form a Lorentz frame,                       nates in which the background metric itself is free of
+whereas we require the space to be asymptotically Rat                     singularity. A study of the field equations and the
+in this region. Therefore, we first select the solutions                  asymptotic behavior of their solutions will show that
+that fall off to zero for large values of r in the Schwarz-               this condition is not satisfied by perturbations with
+schild coordinates, find their asymptotic forms near                      imaginary frequencies.
+r =2m, and transform them to the Kruskal coordinates.                        We shall first write down the most general represen-
+We shall then study whether these transforms diverge                      tation of the perturbations as well as their canonical
+or are well behaved. A perturbation          giving rise to               form. Next the Kruskal transforms corresponding to
+such a divergence         —
+                        a divergence which can not be                     the canonical perturbations are given in order to ex-
+removed  —  is forbidden; if not, it is a perfectly valid                 amine later their asymptotic behavior near the Schwarz-
+perturbation that can have physical existence. We shall                   schild surface. The rest of the section will be devoted
+see that perturbations with purely imaginary frequen-                     to the analysis of the erst-order field equations for the
+cies do produce divergent Kruskal transforms. Hence                       perturbations corresponding to purely real and imag-
+such unstable perturbations        do not exist and the                   inary frequencies.
+Schwarzschild geometry is inherently stable against
+small perturbations.                                                          A. Perturbations       in Schwarzschild          Coordinates
+                                                                             The total perturbed metric may be written as
+IV. STABILITY OF SCHWARZSCHILD                               METRIC                                         = gvv+hvv)
+                                                                                                     g vv
+   In this section we shall solve the problem originally                  where g„, is the Schwarzschild background metric and
+posed by Regge and Wheeler. The perturbations on                          h„„ is the small perturbation. We use the same pertur-
+the Schwarzschild metric can be represented by nor-                       bations h„„as originally given by Regge and Wheeler,
+mal modes with time dependence exp( —       iht). Suppose                 retaining their notation. These fall into two distinct
+one of these modes is superimposed upon the back-                                 —                         —
+                                                                          classes odd and even with parities ( —1)'+' and
+ground metric at the initial moment t=0 and that it                       ( —1)', respectively, where t is the angular momentum
+is regular everywhere in space. Can the frequency of                      of the particular mode. The most general form of the
+this perturbation be purely imaginary) If so it will                      perturbations can be written as follows:
+
+  odd parity:
+         0          0                       —ho(t, r) (8/sin08$) YP                                  ho(t, r) (sin08/80) YP
+
+         0          0                       —hg(t, r) (8/sinN@) YP                                   hg(t, r) (sin08/80) YP
+
+       sym      sym              hm(t,   r) (8'/sinH08$            irP08$) Y P
+                                                             cosH/s—
+
+       sym      sym       —',
+                              h2(t, r) (8'/sin08$8$+cosH/80                888) YP
+                                                                    sinN'/8—            —h&(t, r) (sinH'/BNQ —cosH/8$) YP
+                                                                                                                                         (4.1)
+   ever parity:
+       (1 —2m/r)IIO(t, r) YP                     IIg(t, r) YP                ho(t, r) (8/80) Y   p             ho(t, r) (8/8&) Yp
+
+             IIg(t, r) Y(M                 (1 —2m/r)      ~II2(t, r) YP      hg(t, r) (8/80) YgM               hg(t, r) (8/By) YP
+
+                        sym                            sym                r/IC(t, r)                                     sym
+                                                                            +G(t, r) (8'/80'))YP
+                        sym                            sym                r'G(t, r) (8'/BHQ                 r'$E(t, r) sin'0
+                                                                               cosH/sinNQ—) YP                +G(t, r) (8&/Bym
+                                                                                                              +sin0 cosH/88) GYP
+                                                                                                                                             (4.2)
+                                                     C. V. VISHVESHWARA
+Here I"~~ are spherical harmonics with angular momentum / and s component M, and ' sym" indicates that
+h„„=h„„.As has been mentioned earlier, one can specialize to the case with M =0 without altering the physics of
+the situation. The time dependence of the perturbations is given by exp( —   ik/), the constant k being the fre-
+quency. Further, by suitable gauge transformations the number of elements in the perturbation matrix can be
+reduced, thereby obtaining the canonical form for the perturbations given as follows:
+   odd purify:
+                                           0     0     0 hp(r)
+
+                                           0     0     0 h(r)
+                                                                  exp ( —ikt) )sin9(8/80)        jpi (cos8);                      (4 3)
+                                           0     0     0      0
+
+                                          sym   sym    0      0
+   eve22   parity:
+                               Hp(1 —2m/r)
+
+                                                  H2 (1   —2m/r )—'    0
+                                                                                            exp ( —ikt) Pi (cosg).                (4.4)
+                                                                      r2E
+
+                                                                       0      r'E sin'0
+
+
+Here P1(cos8) is the Legendre polynomial with angular                 ence we give the following relations:
+momentum /.
+                                                                                             exp(r*/2m) = (u' —v')
+         B. Transformations      to Kruskal Coordinates               where r* is defined by
+
+                                                                                                                (r/2m —1 )
+  The relations between the Schwarzschild and the                                         r*/2m = r/2m+in                        (4.6a)
+Kruskal coordinates have been summarized in Sec. III.
+Using the tensor transformation     law, the canonical
+perturbations in the Schwarzschild coordinates can be                                     exp(t/2m)    = (u+v)/(u —v),           (4.6b)
+transformed to obtain the corresponding perturbations                 since t is given by
+in the Kruskal coordinates. Since the angular coordi-
+nates are common to both of the above frames, the                              t/2m=2 tanh '(v/u) =1nL(u+v)/(u —v)g.
+transforms represent the canonical perturbations in the
+Kruskal coordinates with the Schwarzschild time and                                       C. Odd-Parity Perturbations
+radial coordinates mixed through           I
+                                    and v. The Kruskal
+                                                                         Ke now examine the stability of the Schwarzschild
+transforms can be obtained by a straightforward com-
+putation, and the transforms involving r and t are                    metric against the odd perturbations. The two cases,
+given below. Components like h22, etc. , that involve                 I)   1 and 1=1, will have to be studied separately since
+only angular coordinates are the same in both systems.                the 6eld equations are not the same in these two cases.
+                                                                          Case 1: /&1. For the angular momentum l&1, the
+h"pp —— f'(r) (u' —v')-'Pu2 (1 —2m/r) —'h'pp                          field equations lead to the "wave equation" )the time
+                         +vph'» (1 —2m/r ) —2uvh'pij,                 dependence of the perturbations is exp( —  ikt)$
+h"11   =f'(r ) (u' —v')-'fv2(1 —2m/r) —'h'pp                                               d'Q/dr*'+ (k'       V, 22) Q =0,   — (4.7a)
+                                                                      where
+                         +u'h'„(1     2m/r)     —
+                                                2u h' ,
+                                                      v]—pi                                           —2m/r),
+                                                                                    Q = (hi/r) (1
+                        —
+        f2(r) (u2
+                                                                                  V, 21 —(1 —2m/r) D(3+1)/r2 —
+hapl                 v2) 1I (u2+v2)hapl
+                                                                                                              6m/r'j,            (4.7b)
+        —uvL(1 —2m/r) 'h'pp+ (1 —2m/r)h'11/I,
+                                                                      and r* is as defined in (4.6a). The radial function            hp
+      4m (u' —
+h"pp ——       v') —'Luh'pp —v(1 —2m/r) h'12$                          can be found from the equation
+h"12 —
+     —  4m(u2 —  v') '(vh'pp u(1 —
+                            —      2m/r)h'12j,                                              hp
+                                                                                                 —(i/k) (d/dr') (rQ )            (4.7c)
+where the superscripts s and k refer to the Schwarzschild             The coordinate r* ranges from —pp to +pp, corre-
+and Kruskal coordinates, respectively. For future refer-              sponding to the range of r from 2m to +pp. The
+                                 STABILITY OF SCHWARZSCHILD                                     METRIC                                         2875
+
+effective potential V, ~~ is real and positive everywhere                    OI6-
+and vanishes at r*=~00, i.e. , at the boundaries.                          O. I4
+   First consider the solutions with purely imaginary k,
+which will give rise to unstable perturbations, i.e. , per-                O.I2
+turbations that grow exponentially with time. Set k = in,
+                                                                           O. IO
+where o. is real and positive, so that the time depend-                rn2 q~f
+ence of the perturbations becomes exp(nt). Then Eqs.                      0.08
+(4.7a) and (4.7c) read
+                                                                         . 0.06
+                  d'Q/dr*'= (n'+ V 44)Q                     (4 8a)
+                                                                          0.04
+                 hp ——    (1/n) (d/dr") (rQ).               (4.8b)        0.02
+The asymptotic solutions of (4.8) for Q as r approaches
+infinity and 2m are given by                                                  -5.0    -4.0 -3.0: -2.0 -I.O   0     I.O   +20    3,0   q, 0   5.0
+
+          Q„exp(+nr),               Qs   ~exp(anr*).                                                         2m
+
+
+Since we require that the perturbation           fall off to zero       Fro. 2. Effective potential V,44= (1 —24N/r) pl(t+1)/rs —6444/r'g
+                                                                     for the odd perturbation of angular momentum l=2 is plotted
+for large values of r, we choose                                     against r*/2444=r/24)4+tn(r/24m —  1). The peak oi the potential
+                                                                     is at r~3.3m.
+                      Q„exp( —nr).
+But, if Q is taken to be positive, Eq. (4.8a) shows that             a perturbation is unacceptable and hence can not exist.
+d'Q/dr*s never becomes negative within the range of
+                                                                     Thus perturbations with imaginary k that grow expo-
+r from 2m to    ~,  and hence the solution that goes to              nentially with time are ruled out.
+zero at spatial infinity cannot be matched to the one                   Next let us consider the solutions corresponding to
+that goes to zero at r =2m, so that asymptotic solution              real frequencies. From Eq. (4.7a) and the plot of V, «
+near r = 2m has to be                                                shown in Fig. 2, we see that the asymptotic solutions
+                     Qs    —A exp( —nr"),                            near r=2m are
+
+where A is a constant. Using this solution, the radial                               Qs      =A exp(+ikr*),
+function A'p in the neighborhood of r=2m is readily                  where A is a constant. The two solutions correspond
+obtained as                                                          to the outgoing and incoming waves. Consider the in-
+                          hs
+                               ——2mAQs~.
+                               =                                     going solution Q2 ——A exp( —ikr*). Then we have
+Substituting the above solutions for hp and h~, we fir'd                              h1   = 2mA (1 —2m/r) —' exp ( ikr*)—
+that the perturbations in the Kruskal coordinate:s near
+the surface u=v would. be (angular depencience has
+been suppressed)
+                                                                                                  -2mA
+                                                                                               hp-—      exp( —ikr*),
+                                                                     so that
+        h'ss=8msA (u' —v') '('u+v) exp(              nr*) e~4—
+                                                                                    h"ss   —8m'A. (u+v) ' expL —ik(r*+t) j
+            =8 'A( —) ""'*+"I:(u+v)/( —v)7-
+                                                                                           —8m2A (u+v) —1(u+v) —         44&m
+                                                                                                                                               (4.9)
+            —8m2A (u+v)2ma(u v) (4ma+1)—
+                                                                     Since we Anally take the real part of the perturbation,
+In deciding whether the Schwarzschild metric is stable,              the function (u+v) 4'" contributes only a rapidly os-
+we start with a perturbation which is regular every-                 cillating function near u= —  u. Nevertheless, the singu-
+where in space at t =0 and see whether such a perturba-              larity due to (u+v) ' appears to be serious. This can
+tion will grow with time. The above perturbation was                 easily be remedied by building wave packets out of
+chosen to be regular at spatial infinity. However, at                the monochromatic waves. For instance, let us choose
+t =0 near the Schwarzschild surface, it would have the               purely ingoing waves at          r"~
+                                                                                                      4o, as in Eq. (4.9—
+                                                                                                                        ) above,
+Kruskal transform (set v =0)                                         but form them into a packet by using for A =A(k)
+                h'ss(t=0) =8m'Au          &'" +').                   the Fourier transform of a function f($) = fA(k)&(
+                                                                     exp( ik$)dk which —    vanishes for                 ((0.
+                                                                                                                   Then, when
+By choosing u small (u —   4) this perturbation can be               integrated over k, Eq. (4.9) reads
+made as large as we wish, i.e. , the perturbation diverges                                   —8m'(u+v)
+as   I—+0, whereas the background metric remains finite.                              h"ss                   'f(4m ln(u+v)$.                 (4. 10)
+This clearly contradicts the assumption that the per-                There is then no singularity                from the       (u+v) ' factor,
+turbation is small compared to the background. Such                  since   f is nonzero only when u+v& 1. Equation (4.10)
+                                                    C. V. VISHVESHWARA
+gives the asymptotic form for r*—  +— ao of this perturba-               hp3 and h» by a gauge transformation that leaves the
+tion; for r*—  ++ ~ it can be examined in the Schwarz-                   other components of the perturbation unchanged.
+schild coordinates and will typically contain both out-                     Consider the infinitesimal coordinate transformation
+going and ingoing parts, but is evidently regular. Thus,                                 x' =x +@,
+perturbations containing purely ingoing waves for r
+                                                                                                             P((x'
+near    2' give wave packets which are regular every-                    Then k„„changes to k'„„=h„„6IE„—   „, where 8h„, =$„,,   +
+where in the Kruskal geometry. These are stable per-                       „.
+                                                                         („,  Choose $„= (0, 0, 0, $3) with
+turbations and are physically acceptable.
+   For real frequencies k, we found that the regularity                         b= (i/k)ko exp( —ikt) sino(B/89)Pq(coso).
+conditions at r =2m could be satis6ed by packets of                      Then one can readily show that 8hp3 —hps, so that
+waves which were purely ingoing at r*—    +—  ~, provided                h ps = 0. Similarly, bh» ——h». The other perturbation
+that these packets were bounded away from the line                       components are unaltered. For instance, bh23 —0, as a
+I=   —s. They could, of course, also (time reversal) be                  result of the angular factor being identically zero.
+satisfied by packets which were purely outgoing at                       Therefore, the perturbations with /=1 can be trans-
+r*— + — provided that these packets were bounded
+           ~,                                                            formed away irrespective of the nature or value as-
+away from the line n=v. Superpositions of these two                      signed to the frequency k (except k=0, which we will
+regular types of packets would also be regular. The                      deal with later), a particular case being that with
+physics of the situation makes the first type a natural                  purely imaginary k. This completes the proof of sta-
+form to consider. Matzner, ~ in considering the scatter-                 bility for the odd perturbations.
+ing of scalar waves from the Schwarzschild "singu-
+         "
+larity, imposes the boundary condition of only ingoing                                D. Even-Parity Pexturbations
+waves at the Schwarzschild surface. This is possible                        In Sec. IV A we wrote down the most general form
+because the effective potential in that problem has                      of the perturbation matrix. For /&1 there are seven
+a peak at r=~4(2') and vanishes exponentially as                         independent radial functions, which, in the canonical
+r*—+ —~, so that there is no backscatter for even small
+                                                                         gauge, reduce to only four, namely, Hp, H&, H&, and E.
+negative values of r*. The situation is exactly the same                 The field equations yield the relation Hp —H2 —H. This
+in case of the gravitational waves. Our V, g~ has a peak                 is no longer true for /=1. Nevertheless, as can be seen
+at. about r=3m and goes to zero like exp(r"/2m) as                       readily from the perturbation matrix, there are only
+r~~    —~.  Hence the same boundary condition as in                      six independent radial functions in the general form
+the case of Matzner's calculations could be imposed                      when /= 1. This affords an additional degree of freedom
+here too. This boundary condition is assumed by                          while making the gauge transformation which can be
+Kdelstein' in calculating the gravitational radiation                    utilized to inzpose the condition IIO IIg=II. The—    rest
+due to a point mass revolving around a larger spherical                  of the computations to obtain the radial equations fol-
+mass which produces the Schwarzschild background                         low as in the case /& 1, and all the equations appearing
+metric. One wishes to impose this boundary condition                     in Ref. 5 hold for both /=1 and /&1. In what follows
+to de6ne a problem in which all the radiation is being                   we prove stability for only /& 1. The same method can
+generated by sources outside r =2m, and none is due                      also be adopted for /=1.
+to the matter which collapsed a long time in the past                       For the sake of simplicity, we remove the factor 2m
+to produce the Schwarzschild background field.                           from the equations, which are rather complicated, by
+   Case Z: /=1. The case for /=1 is completely different                 de6ning
+from that for /& 1. The perturbation in the Ricci tensor
+                                                                           x=r/2m,       x* = r*/2m = x+ln(x —1),       k = 2mk.
+bE» reduces identically to zero, since the angular factor
+multiplying the radial equation in 8E» is given by                       Also, let
+                             —sino (d'/d8') $I'~ (cos8),                                         S =II'/r.
+                fcoso (d/do)
+                                                                         The second-order differential equation for 5 is given
+which vanishes for /=1. The equation                 6R»=0 yields
+                                                                         in Ref. 5. Dropping the bar on k Ltime dependence of
+the relation between hp and h~
+                                                                         the perturbations is exp( — ikt) j, the asymptotic forms
+                      kg   —(i/k)r'(d/dr)(ko/r'),              (4. 11)   of this equation, and the corresponding solutions, are
+                                                                         found to be
+where the time dependence of the perturbations is re-
+tained as exp( —  ikt). When the above relation is substi-               d'S„/dx2+k'S   =0, S„exp(&ikx)           for x—+~,
+tuted into bRp3, it reduces again to zero, giving no new
+                                                                         d'Sg/dx*'+2(de/dx")+ (k'+1) Sg =0              (4.12)
+information. Thus the set of 6eld equations gives rise
+to a single relation between hp and h~. Ke now show                      Sg exp/( —  1aik)x*j       for x~1.
+that this relation enables us to transform away both                     As in the odd case, set k =in&0. Then the asymptotic
+  7   R. A. Matzner, J. Math. Phys. 9, 163 (1968).                       solutions will be
+  'L. A. Edelstein, Ph. D. thesis, University       of Maryland,   De-
+partment     of Physics and Astronomy,     1970 (unpublished).                  S„exp(wax),          Sg   expL( —1an)x*j.
+                                      STABILITY OF SCHWARZS CHILD METRIC
+To ensure asymptotic fatness at spatial in6nity, we                         so that H= —    Hq near x=1. Then the perturbation    in
+choose S„exp( —  nx). In the case of S~ the solution                        the Kruskal coordinates is given, for instance (angular
+exp[(n —1)x*] goes to zero as x*~—~ for n)1 (the                            dependence suppressed), by
+case n = 1 will be discussed separately). We investigate
+whether the two asymptotic solutions                —nx)
+                                                      S„exp(                     h'pp —f'(r) (u' —n') '[(u'+n')H —2uvHg]e '
+and Sq exp[(n —       1)x*] can be joined to each other.                                  f&(r) (u&   p&)
+                                                                                                            —&(u+~)&Hga&
+If this is possible, the function S should have a station-
+ary point between @=1 and x= ~, i.e., at some point
+                                                                                        =Bf'(r) (u —v) —'& +'&.                        (4.15)
+in this range dS/dx*=O and d'S/dx*P&0, assuming S                           At t =0 (@=0), the Kruskal transform will be
+to be positive in this neighborhood. We shall now show
+that such a point does not exist. Setting dS/dx*=0, the                                                     +f2(r)u —
+                                                                                                                    2(a+1)
+
+differential equation can be expressed as                                   which is divergent   as —       I
+                                                                                                      +0. Hence the perturbation is
+                           d'S/dx" = [E(x)/D(x)]S,                          unacceptable.
+where                                                                          Case n=1. In this case the asymptotic forms of the
+                                                                            differential equation for S and the corresponding solu-
+D(x) = (1-1/x) '[(4/x)(1-1/x)                                               tions are
+            +2 (1—1) (/+2) (1 —1/x)+2n'x' —1/2x ]) d'S /dx*' —S„=O,                                          S„e+'         for @~00,
+which is readily seen to be positive for all values of x
+from 1 to      ,
+               and
+                                                                                                      d'S~/dx*'+2(dS~/dx*)      =0, (4.1&)
+                                                                            a. e.,
+E(x) =n'D(x)                                                                                 dS~/dx*+2S~ —C            for x-+1,
+                               1
+                               —+4 (/             1     12 ( —3)
+                                                       —1         — where C is a constant. Hence the asymptotic solutions
+    Sn'+21 (1+1)
+                               x'              2) —
+                                         1) (l+—  x' + x'               i
+
+                                                            k     2x/       are
+                                                                                              Sq~exp( —2x~),           Sy~gC.
+    2 (  3i
+         —         l(l-+1)                        1)
+  + —I1-x' &ID(.)+                                xi                        If  S„e       can be matched to S~ const, there should
+                   2x&
+
+It can be shown that 1V(x))0 throughout          the range
+                                                                            be a region where dS/dx*&0, d'S/dx*'&0 for            0,    S)
+                                                                            which can be shown to be impossible, as in the case
+x&1, although this is not obvious from the expression                       n)1. Again, the alternative solution S~ exp( —2x*)
+for 1V(x). Our proof of this fact' is rather cumbersome,                    can be shown to produce divergent Kruskal transforms
+requiring separate considera, tion of the regions 1&@&2                     at the initial instant.
+and x&2, and a careful grouping of terms. Since both                           Thus we have shown that perturbations with /&1
+D(x) and 1V(x) are positive functions, the second de-                       and purely imaginary frequencies are physically un-
+rivative of S, d'S/dx*', has the same sign as S for all x,                  acceptable since they are divergent even at the initial
+and therefore S has no stationary point. We conclude                        moment. This can be shown to be true for perturba-
+that the solution going to zero for large values of x has                   tions with /=1 by the same method as above. More-
+the asymptotic behavior Sz exp[ —(n+1) x*] near the                         over, Campolattaro and Thorne" have shown that the
+Schwarzschild surface. Next, in order to show that this                     perturbations corresponding to 1=1 can be altogether
+solution gives rise to divergent perturbations in the                       removed by suitable gauge transformations      for both
+Kruskal coordinates, we compute the asymptotic solu-                        real and imaginary values of k. So this perturbation is
+tion of the radial function EI near r =2m.                                  only a coordinate effect and has no physical existence.
+   The two radial function. H~ and H are related to                         W'e conclude then that the Schwarzschild metric is
+each other by the equation                                                  stable against even perturbations, as it was against
+ d'Hg       d —                dH     1                                     the odd ones. This completes the proof of stability
+         + dx* &x'Hg +n'Hg —2n     +     H = 0.                             against small oscillations.
+ dx*'                  ~
+
+                               de*   2@2
+
+                                                                (4.14)               E. Even Perturbations      with Real Frequencies
+Since
+                                     exp[ —(n+1)x']
+                                                                               We have already given the asymptotic solutions near
+                           S =H~/r                                          the Schwarzschild surface for real frequencies. The out-
+near @=1,we assume the asymptotic forms                                     going and incoming waves correspond to solutions of
+ Hq=A exp[ —(n+1)x*]                      H=8 exp[ —(n+1)x*],               the form exp[(ik —1)x*] and exp[ —(ik+1)x*], re-
+                                                                            spectively. Also, when we evaluate the asymptotic forms
+where A and                 8 are constants. Substituting   these in        of the radial function H in these two cases, we And
+Eq. (4.14), we 6nd                                                          H= —H~ for the outgoing waves, and H=H~ for the
+                                   8= —A                                    incoming waves. From this information we readily ob-
+   For details, see C. V. Vishveshwara, Ph. D. thesis, University
+of Maryland, Department       of Physics and Astronomy,      1968              I A. Campolattaro and K. S. Thorne, Astrophys. J. 159, 847
+(unpublished)      .                                                        (1970) .
+                                                C. V. VISHVESHWARA
+tain the Kruskal transform                                                          "
+                                                                      and Cohen. The above gauge transformation does not
+                      —P(u                                            affect the other components of the perturbation. We
+          gfP(r)(u   v)          v)4m'7c       (outgoing),
+                                                                      observe that h» or h& was not determined by the held
+   Qkpp   gf2(r) (u+v) —P(u+v) —4m'            (incoming).            equations. Once again, whatever value we assign to h&,
+The singular behavior of these at N=v or            —v is
+                                                      I=              it can be transformed away by choosing the appropri-
+exactly similar )but of one higher order since we have                ate gauge that does not change the other elements of
+the term (u~v) ' here( to that for odd-parity pertur-                 the perturbation matrix.
+bations. Once again, as in the odd case, wave packets                    Case (ii):      t)
+                                                                                       1. The field equations for 4=0 and                              t)1
+can be built by superposition of solutions with the whole             reduce to
+                                                                                                                 hg
+                                                                                                                      —0
+range of real frequencies and the divergence removed.
+                                                                      and
+          V. STATIONARY PERTURBATIONS                                 d'ho   2~ dho              t(t+1)                4m        t'     2m'
+   In deriving the held equations, the time dependence
+was assumed to be exp( —
+                                                                      dr*2       r' dr*                                                     ri    p
+
+
+                             ikt), so that, as they appear
+in Ref. 5, the time derivatives are replaced by a multi-                                                                                              (5.6)
+                                                                      For large values of r this equation reads
+plying factor ( — ik). If the perturbations are independ-
+ent of time, the corresponding field equations are                                        d'"p/dr' —Lt(t+1)/r'jh                        —0,
+                                                                                                                                        p             (5 7)
+obtained by setting k=0. In what follows we shall
+work with these equations and study their solutions.                  which has the solutions
+
+                                                                                                 hp        r '        and        r'+'
+                  A. Odd Perturbations
+   Case (i): 1= 1 (rotatioeat Perturbatioe) For /=. 1 and             We choose hoer ', which vanishes for large values of r.
+0=0, the perturbations      of the Ricci tensor 8823 and              Near r =2m (r*~ ~) —    the asymptotic form of Eq.
+6R» both reduce identically to zero; in the first instance,           (5.6) is
+it is the consequence of the vanishing of the angular                                d'hp/dr*'             (1/2m—) (dh /dpr')               =0,       (5.9)
+factor and, in the second, it is because of the condition
+& =0. The equation bRp&
+                          —0 yields the differential equa-            which has the solutions
+tions                                                                               hp        exp(r*/2m)                    hp        const=c.
+                    d'hp/dr'= (2/r)hp.                 (5.1)          We cannot match the solution exp(r*/2m), which van-
+The solution that falls off to zero for large values of r             ishes at r =2m, to the solution r ', which vanishes for
+is given by                                                           large r. If we could, there should be a point between
+                        hp=c/r,                     (5.2)             r=2m and r=~ where dhp/dr*=0 and d'hp/dr"&0,
+                                                                      assuming hp) 0. From Eq. (5.6) it is evident that this
+where c is a constant. Then
+                                                                      is impossible for /)            j.
+                                                                                             Hence, at r =       we are left with
+                                                                                                                 .                    2'
+                     hpp   —(c/r) sin'0,                      (5.3)   the solution hp = const = t. . The corresponding Kruskal
+                                                                      transform will be
+which can be clearly identihed with the rotational per-
+turbation by comparing it with the weak-held approxi-                                          h'pp   —4m(u' —v') 'uhp
+mation.   "Moreover, the solution is acceptable down                                                  =4mcu(u'               v')-', —                 (5.10)
+to the Schwarzschild surface r = 2ns, since a gauge
+transformation  performed on the angular coordinate                   which diverges both at N=v and at          v. It can be           I= —
+P makes the corresponding Kruskal perturbation regu-                  shown that if we try to remedy this by gauge trans-
+lar at n=v, and leaves the other components of the                    formation the divergence will show up in h» and, more-
+perturbation unchanged. Make the gauge transforma-                    over, the perturbations produced by the gauge trans-
+tion                                                                  formation will necessarily be functions of either t or @
+                     y'=y+c(2m) 't.                       —           or both. Hence stationary odd perturbations with       1                          l)
+                                                                      do not exist.
+In the new coordinates the perturbation          is given by
+   hpp
+       —(c sin'0/Sm') (1 —2m/r) (rP+2mr+4m')                  (5.4)                            B. Even Perturbations
+                                                                         Regge and Wheeler have shown that stationary per-
+with the corresponding      perturbed      Kruskal line element
+                                                                      turbations of even parity with /=0 and 1= 1 represent,
+dS'= f'(r) (du'   dv')+r'(dg'+sin'e—dg')                              respectively, an infinitesimal addition to the Schwarz-
+              +c exp( r/2m) (r'+2mr+4—m')
+                           Xsin'0 dP(udv       vdu)/mr,
+which is identical with the expression derived by Brill
+                                                                5)—
+                                                              (5.
+                                                                      schild mass and a small displacement of the center of
+                                                                      attraction.
+                                                                         For l& 1 the held equations reduce to
+                                                                                               IIp —II2 ——II,                    Hg= 0)               (5.11)
+  "L. D. Landau and E. M. Lifshitz, The Classical Theory of
+Fields (Addison-Wesley, Reading, Mass. , 1962), Sec. 103.               "D. R. Brill and J. M. Cohen, Phys. Rev. 143, 1011 (1966).
+                             STABILITY OF SCHWARZ S CHILD METRIC
+ and                                                                 radiation damping will make the frequency complex
+                                                                     with its negative imaginary part reAecting the decay
+ dsH
+   dr*'
+       +-1—
+         2
+             r
+                 2m) dH
+                  r j dr*
+                                                                     of the source. On the other hand, if the relevant phe-
+                                                                     nomenon is the scattering of gravitational waves, the
+                                4m'     l(l+1) (                     complex eigenvalues of the frequency imply poles in
+                                                                     the scattering matrix and the consequent occurrence
+                                 r4        r'          r
+                                                 &
+                                                                     of resonances in the scattering cross section. If one
+  The asymptotic solutions are                                       considers the scattering of a wave packet, the ana-
+                H~r ' and r'+'                                      lyticity of the scattering matrix in the upper half-plane
+                                                                    of complex k (since Imk(0, the poles lie only in the
+                  ~exp(&r*/2m)             for r~2m.       (5.12) lower half-plane) ensures the causal propagation of the
+  As in the odd case, the two solutions going to zero at            scattered wave packet after the incoming wave packet
+  the two boundaries cannot be matched. If we choose                has   reached the scattering center. This again is an
+  II~r ' at spatial infinity, we will be lef t with indirect confirmation of the stability of the background
+  H~exp( —       r*/2m) near r =2m, and the corresponding           metric. For, were the background not stable, it could
+  Kruskal transform will be                                         generate a disturbance independent of the incoming
+                                                                    wave packet, and this would be observed at a given
+                   h"ss —f'(r) (u' —v')-'(u'+ts)H                   point before the scattered wave packet had time to
+                                                                    reach it.
+                         f2(r) (us—+ps) (us ~s) 2          (5 13)
+                                                                        We finally come to a crucial point regarding the proof
+  This divergence cannot be overcome by a gauge trans-              of stability. Let us emphasize explicitly what we proved:
+  formation and hence stationary perturbations of even             Any single mode corresponding to a particular imagi-
+  parity with /& 1 do not exist.                                   nary value of frequency k could not have existed at
+                                              "
+      We may note that Doroshkevich et al. studied the              the initial instant. But, the metric is inherently stable
+  stationary perturbations on the Schwarzschild metric.            only if it is stable against any arbitrary perturbation
+  They found that the even perturbations diverge near              which is well behaved at 1=0. A completely rigorous
+  the Schwarzschild surface; however, they do not seem             proof of stability then requires that any arbitrary well-
+  to have analyzed those perturbations in the Kruskal              behaved initial perturbation       be a superposition    of
+  coordinates. Assuming the angular dependence to be modes corresponding to real frequencies only, or, in
+ specifically sin'0, they have derived the rotational per-         other words, that the radial functions associated with
+ turbation (again not analyzed in the Kruskai coordi-              real values of k form a complete set. The last require-
+ nates); higher values of l were not considered.                   ment can in fact be proved in the case of the odd
+                                                                   perturbations, ' since the differential equation is in the
+                         VI. CONCLUSION                            well-known Sturm-Liouville self-adjoint form and since
+     In the foregoing we have answered all the questions           the effective potential is positive between r =2m and
+ raised originally by Regge and Wheeler. This involved              ,
+                                                                   r= and vanishes on the boundary. Unfortunately,
+ essentially a detailed analysis of perturbations on the           this has not been possible in the case of the even per-
+ Schwarzschild exterior with the frequency assuming                turbations, because the frequency (or k') does not
+ values that are real, imaginary, and finally zero. A few          appear linearly in the differential equation. Neverthe-
+ words about one other possibility, namely, the fre-              less, the close similarity in the asymptotic forms of
+                                         '
+ quency being complex, are in order. This aspect can              the odd and even perturbations, combined with the
+ easily be studied in the case of the odd perturbations           lack of logical reasons for fundamentally different phys-
+ as they involve a simple differential equation. The ical behavior of the two classes of perturbations, points
+imposition of the boundary conditions that the gravi-             to the possible existence of a rigorous proof of stability
+ tational waves be entirely outgoing at r = ~ and purely          in the latter case as well. This can come forth only as
+incoming at r =2m leads at once to the requirement of a result of further work based perhaps on a different
+complex frequencies with negative imaginary parts.                formalism.
+This result is related to the phenomena of radiation                                ACKNOWLEDGMENTS
+damping and resonance scattering, and leads to a state-
+ment of causality. We can conceive of an initial curva-                I am grateful to Professor C. W. Misner for suggest-
+ture or a "wiggle" superimposed on the Schwarzschild              ing the problem and for his advice and encouragement
+empty space-time somewhere outside r =2m, which can during the course of this work. This research was per-
+act as a source of gravitational radiation. As the wiggle formed at the University of Maryland with support
+is smoothed out and the energy associated with it is from NASA through Grant No. NSG-436. The manu-
+carried away in the form of gravitational radiation, the          script was prepared for publication while I held a
+                                                                  NAS-NRC Research Associateship at the Institute for
+    13 A. G.
+              Doroshkevich, Ya. B. Zel'dovich, and I. D. Novikov,
+Zh. Eksperim. i Teor. Fiz. 49, 734 (1965) t Soviet Phys. JETP     Space Studies, Goddard Space Flight Center, NASA,
+22, 122 (1966) g.                                                 New York, N. Y.
+

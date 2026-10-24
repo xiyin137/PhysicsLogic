@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Zamolodchikov's 1986 c-theorem paper.">
+  <title>Irreversibility of the Flux of the Renormalization Group in a 2D Field Theory — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 157</span></div>
+      <p class="kicker">Formal reconstruction · positive local two-dimensional field theory, stress-tensor identities, positive coupling-space metric, positive running c-function, pointwise decrease, explicit RG integration, stationary conformal fixed points, and strict endpoint ordering</p>
+      <h1>“Irreversibility” of the Flux of the Renormalization Group in a 2D Field Theory</h1>
+      <p class="subtitle">How an exact stress-tensor gradient identity and positivity become a monotone running quantity—and only after explicit integration and fixed-point identification become the strict central-charge order (c_{mathrm{IR}} &lt; c_{mathrm{UV}})</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> A. B. Zamolodchikov</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Zamolodchikov1986</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">Select a nontrivial renormalization-group trajectory in a positive, local, renormalizable two-dimensional Euclidean theory with translation and rotation invariance, a local symmetric conserved stress tensor, and a trace expanded in beta-function operators. The stress-tensor correlation and Callan–Symanzik calculation gives the exact directional identity β<sup>i</sup>∂<sub>i</sub>c = −12 β<sup>i</sup>β<sup>j</sup>G<sub>ij</sub>. Positivity of the coupling-space metric and positivity of c(g) itself are separate claims. The metric makes c pointwise nonincreasing and strictly decreasing away from β = 0, while a separate source contract establishes c(g) &gt; 0. Explicit RG integration yields monotonic running and strict endpoint order. At a critical fixed point, equations (11)–(12) give normal coordinates and a c expansion with no linear term, proving every ∂<sub>i</sub>c(g*) = 0; vanishing beta alone would not establish this. A separate fixed-point calculation identifies endpoint values with their Virasoro central charges. Therefore c<sub>IR</sub> &lt; c<sub>UV</sub>.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">4 routes · 20 semantic claims · 20 sourced steps · 10 source contracts · 10 exact joins · 1 typed equations-(6a)–(6c) correlator readout · 1 equations-(11)–(12) stationary-fixed-point readout · independent metric and c-function positivity · 1 explicit integration calculation · 1 conformal endpoint calculation · 1 shared RG endpoint-monotonicity realization and grounding · 8 inhabited physical countermodels</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The proof is factored into four routes. The differential route fixes a nontrivial ultraviolet-to-infrared flow in a positive local two-dimensional field theory, retains the normalized TT, TΦ<sub>i</sub>, and Φ<sub>i</sub>Φ<sub>j</sub> correlator values with the printed 2z<sup>4</sup>, z<sup>2</sup>x<sup>2</sup>, and x<sup>4</sup> factors of equations (6a)–(6c), and constructs c(g) by equation (9). Stress-tensor conservation, the trace expansion, and Callan–Symanzik relations supply the exact derivative formula. Positive coupling-space metric gives nonpositive derivative, while a separately supplied c-function positivity calculation proves c(g) &gt; 0.</p>
+        <p>The integrated route is deliberately separate. The scale-indexed running c is explicitly tied to the correlator-built state function before an analytic hypothesis turns the local differential inequalities into a quantity that never increases toward the infrared and decreases strictly between the selected endpoints. The endpoint route separately retains equation (11)'s normal coordinates and equation (12)'s zero linear c coefficient, proving full fixed-point stationarity ∂<sub>i</sub>c(g*) = 0. Vanishing beta contractions and the fixed-point stress-tensor coefficient independently identify the running value with the Virasoro central charge.</p>
+        <p>The complete route combines strict running decrease with endpoint identification. It yields a strict ultraviolet-to-infrared central-charge order and realizes a reusable RG endpoint-monotonicity theorem. When that shared route asks for endpoint identification or running monotonicity, the adapter first rebuilds the paper-local selected-flow setup from the supplied shared field-theory, fixed-point, flow, nontriviality, and scale facts; only the on-flow states, beta-zero endpoint facts, and critical-CFT facts remain locally supplied. The shared model is then grounded in positive local two-dimensional quantum field theory and the selected nontrivial RG flow, allowing every shared claim to transfer to both theory and represented flow.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every premise, equation, dependency, and qualifier below comes only from <code>Zamolodchikov1986.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. <code>CorrelatorFormulaReadout</code> retains the normalized point x<sub>0</sub><sup>2</sup> = 1, x<sup>2</sup> = z z̄, the exact coordinate powers in equations (6a)–(6c), and the equation (9) combination. <code>FixedPointPerturbativeFormulaReadout</code> separately retains normal coordinates, scaling dimensions, the missing linear term, and the printed quadratic coefficient in equations (11)–(12). Correlator evaluation, Callan–Symanzik algebra, metric positivity, c positivity, beta-contraction vanishing, fixed-point expansion, stress-tensor normalization, and RG integration remain explicit proposition-valued inputs.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#setup">2 · Field-theory flow</a>
+      <a href="#differential">3 · Pointwise decrease</a>
+      <a href="#integrated">4 · Integrated flow</a>
+      <a href="#endpoints">5 · Fixed points</a>
+      <a href="#complete">6 · Complete theorem</a>
+      <a href="#shared-semantics">7 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The c-theorem is a differential route followed by two distinct bridges</h2></div>
+        <p class="lead dropcap">The independent route establishes pointwise decrease. From it, one branch integrates the derivative along the flow and another identifies c at conformal fixed points. The complete route needs both branches: strict running decrease supplies the order, while fixed-point identification tells us that the ordered numbers are the endpoint central charges.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>1 · Differential decrease</strong><span>2D field theory + correlator-built positive c(g) + stress-tensor identity + positive coupling metric → c &gt; 0 and dc/dRG ≤ 0, strict away from fixed points</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ two dependent bridges</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node entropy"><strong>2 · Integrated flow</strong><span>explicit integration → running c nonincreasing and c(IR) &lt; c(UV)</span></div></div>
+            <div class="route-branch"><div class="route-node mode"><strong>3 · Endpoint identification</strong><span>equations (11)–(12) → every ∂<sub>i</sub>c(g*) = 0; critical fixed-point calculation → running c = Virasoro central charge</span></div></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">both branches ↓</div>
+          <div class="route-node conclusion"><strong>4 · Complete c-theorem</strong><span>strict endpoint central-charge order + shared RG irreversibility result</span></div>
+          <figcaption id="route-caption">Figure 1. Four source-mapped routes. The analytic integration and conformal endpoint calculation are independent inputs downstream of the pointwise sign formula.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Correlator coefficients to c(g)</td><td><span class="status paper-derivation">equations (6) and (9)</span></td><td>The running quantity is tied to this constructed state function.</td></tr>
+          <tr><td>Field-theory setup and constructed c(g) to gradient identity</td><td><span class="status paper-derivation">stress-tensor calculation</span></td><td>The structural assumptions or the c-function formula alone do not imply the identity.</td></tr>
+          <tr><td>Quadratic beta form to positive sign</td><td><span class="status deferred">imported positivity result</span></td><td>Positive definiteness is explicit and inherited by the pointwise result.</td></tr>
+          <tr><td>Positive constructed c(g)</td><td><span class="status paper-derivation">independent source assertion</span></td><td>Positive coupling-space metric does not imply c(g) &gt; 0.</td></tr>
+          <tr><td>Identity and positivity to local decrease</td><td><span class="status deduction">checked arithmetic deduction</span></td><td>Strictness requires nonvanishing beta.</td></tr>
+          <tr><td>Pointwise decrease to running monotonicity</td><td><span class="status paper-derivation">explicit integration calculation</span></td><td>Local sign information is not treated as self-integrating.</td></tr>
+          <tr><td>Running endpoint values to central charges</td><td><span class="status deduction">checked fixed-point composition</span></td><td>Equation (9), beta-contraction vanishing, and the fixed-point TT coefficient are all required.</td></tr>
+          <tr><td>Equation (12) to fixed-point stationarity</td><td><span class="status deduction">checked expansion coefficient</span></td><td>Vanishing beta or a vanishing directional derivative does not imply every ∂<sub>i</sub>c(g*) = 0.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="setup">
+        <div class="section-head"><span class="section-number">02</span><h2>The selected trajectory lies in a positive local two-dimensional theory</h2></div>
+        <p class="lead">The field theory is Euclidean and two dimensional. Its action is a local integral, the description is renormalizable and positive, and it is translation and rotation invariant. A local symmetric stress tensor exists, is conserved, and its trace expands in operators weighted by beta functions.</p>
+
+        <p>The selected flow runs from an ultraviolet critical conformal fixed point at a higher scale to an infrared critical conformal fixed point at a lower scale. The flow is nontrivial, both endpoint coupling states lie on it, and beta vanishes at both endpoints.</p>
+
+        <div class="equation" id="eq-setup">
+          positive local renormalizable 2D Euclidean theory
+          + conserved symmetric stress tensor
+          + trace expansion in beta operators
+          + nontrivial UV → IR trajectory with β = 0 at both endpoints
+          → selected c-theorem flow setup.
+          <span class="condition"><code>FieldTheorySetup</code> · <code>SelectedFlowSetup</code>; JETP Letters p. 730</span>
+          <span class="eqno">(1)</span>
+        </div>
+      </section>
+
+      <section id="differential">
+        <div class="section-head"><span class="section-number">03</span><h2>The correlator-built c-function acquires a signed RG derivative</h2></div>
+        <p class="lead">For every coupling state, the typed readout first retains the normalized TT, TΦ<sub>i</sub>, and Φ<sub>i</sub>Φ<sub>j</sub> correlators at x<sup>2</sup> = x<sub>0</sub><sup>2</sup>, with x<sub>0</sub> set to one and x<sup>2</sup> represented by z z̄. It binds the resulting C(g), H<sub>i</sub>(g), and G<sub>ij</sub>(g) families to the exact coefficient families used by the selected framework before their beta contractions are combined into c(g). The scale-indexed running c is then required to evaluate this same state function along the trajectory.</p>
+
+        <div class="equation" id="eq-construction">
+          C(g) = 2 z<sup>4</sup> ⟨T(x)T(0)⟩,
+          <br>
+          H<sub>i</sub>(g) = z<sup>2</sup>x<sup>2</sup> ⟨T(x)Φ<sub>i</sub>(0)⟩,
+          <br>
+          G<sub>ij</sub>(g) = x<sup>4</sup> ⟨Φ<sub>i</sub>(x)Φ<sub>j</sub>(0)⟩,
+          <br>
+          c(g) = C(g) + 4 β<sup>i</sup>H<sub>i</sub>(g)
+          − 6 β<sup>i</sup>β<sup>j</sup>G<sub>ij</sub>(g).
+          <span class="condition"><code>CorrelatorFormulaReadout</code> · <code>SelectedCorrelatorFormulaAt</code> · <code>CorrelatorCFunctionConstruction</code> · <code>RunningCTracksCorrelatorCFunction</code>; pp. 731–732, equations (6a)–(6c), (9)</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p><code>correlator_c_function_construction_retains_source_formulas</code> exposes the full readout, and <code>correlator_c_function_construction_gives_equation_nine</code> recovers the exact c(g) equality from it. Once that construction is present, the stress-tensor and Callan–Symanzik calculation gives the exact directional derivative. The paper’s numerical coefficient and sign are retained directly in Lean.</p>
+
+        <div class="equation" id="eq-gradient">
+          β<sup>i</sup> ∂<sub>i</sub>c
+          = −12 β<sup>i</sup>β<sup>j</sup>G<sub>ij</sub>.
+          <span class="condition"><code>StressTensorCorrelationCalculation</code>; pp. 731–732, equations (5)–(10)</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>Positivity makes the contracted metric quadratic form nonnegative and strictly positive when beta does not vanish.</p>
+
+        <div class="equation" id="eq-positivity">
+          β<sup>i</sup>β<sup>j</sup>G<sub>ij</sub> ≥ 0,
+          &nbsp; and if β ≠ 0 then
+          β<sup>i</sup>β<sup>j</sup>G<sub>ij</sub> &gt; 0.
+          <span class="condition"><code>CouplingMetricPositivityCalculation</code>; imported result, p. 731</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-c-function-positivity">
+          G<sub>ij</sub> positive does not imply c(g) &gt; 0;
+          <br>
+          independent c-function positivity + running/state-function identification
+          &nbsp;&Longrightarrow;&nbsp; c(μ) &gt; 0.
+          <span class="condition"><code>CFunctionPositivityCalculation</code> · <code>PositiveRunningC</code> · <code>c_function_positivity_and_running_identification_give_positive_running_c</code>; original assertion 1, p. 730</span>
+          <span class="eqno">(4a)</span>
+        </div>
+
+        <p>Lean’s arithmetic step combines (3) and (4). The c derivative is nonpositive everywhere on the selected flow and strictly negative away from fixed points.</p>
+
+        <div class="equation conclusion" id="eq-pointwise">
+          β<sup>i</sup> ∂<sub>i</sub>c ≤ 0,
+          <br>
+          β ≠ 0 → β<sup>i</sup> ∂<sub>i</sub>c &lt; 0.
+          <span class="condition"><code>stress_tensor_identity_and_positivity_give_pointwise_decrease</code> · <code>PointwiseCStrictlyDecreasingAwayFromFixedPoints</code></span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p><code>named_correlator_coefficients_do_not_supply_equations_six_and_nine</code> first blocks the shortcut from named C, H, and G families to the printed correlator formulas. The countermodels <code>field_theory_assumptions_do_not_supply_gradient_identity</code> and <code>correlator_c_function_construction_does_not_supply_gradient_identity</code> then block shortcuts from locality, positivity, symmetry, or the genuine equations-(6) and (9) construction alone to equation (3). The stress-tensor calculation remains indispensable.</p>
+      </section>
+
+      <section id="integrated">
+        <div class="section-head"><span class="section-number">04</span><h2>An explicit integration step turns local decrease into RG monotonicity</h2></div>
+        <p class="lead">The differential inequalities are statements at coupling states. The integrated-flow route first retains that the running c is the correlator-built state function evaluated along the selected trajectory, then adds a separate analytic calculation that reads those inequalities along that trajectory.</p>
+
+        <div class="equation conclusion" id="eq-running">
+          for any higher scale μ<sub>h</sub> above lower scale μ<sub>l</sub>,
+          <br>
+          c(μ<sub>l</sub>) ≤ c(μ<sub>h</sub>),
+          <br>
+          and for the selected nontrivial flow,
+          c(μ<sub>IR</sub>) &lt; c(μ<sub>UV</sub>).
+          <span class="condition"><code>RGIntegrationCalculation</code> · <code>RunningCNonincreasing</code>; p. 730</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p><code>integration_step_remains_explicit</code> audits the source graph itself: the integrated route literally contains the supplied integration step.</p>
+      </section>
+
+      <section id="endpoints">
+        <div class="section-head"><span class="section-number">05</span><h2>At conformal fixed points, the running quantity becomes the Virasoro central charge</h2></div>
+        <p class="lead">The endpoint route establishes two logically independent original assertions. Equations (11)–(12) give normal coordinates and a c-function expansion with no linear term, so every coupling derivative vanishes at both fixed points. Separately, equation (9), vanishing βH and ββG contractions, and the fixed-point TT coefficient identify endpoint c values with the Virasoro central charges.</p>
+
+        <div class="equation conclusion" id="eq-fixed-point-stationarity">
+          g<sup>i</sup><sub>*</sub> = 0,
+          G<sub>ij</sub>(g*) = δ<sub>ij</sub>,
+          2ε<sub>i</sub> = 2 − d<sub>i</sub>,
+          <br>
+          c(g) = c(g*) − 6ε<sub>i</sub>(g<sup>i</sup>)² + higher orders,
+          <br>
+          absent linear term &nbsp;&Longrightarrow;&nbsp;
+          ∂<sub>i</sub>c(g*) = 0 for every i.
+          <span class="condition"><code>FixedPointPerturbativeFormulaReadout</code> · <code>EquationTwelveExpansionAt</code> · <code>fixed_point_perturbative_expansion_proves_c_stationarity</code>; original assertion 2 and equations (11)–(12)</span>
+          <span class="eqno">(7a)</span>
+        </div>
+
+        <p class="precision-note">At β = 0 the directional equation β<sup>i</sup>∂<sub>i</sub>c = 0 becomes 0 = 0. It says nothing about an individual ∂<sub>i</sub>c. The no-linear-term expansion and its explicit connection to the actual c-gradient are essential independent premises.</p>
+
+        <div class="equation conclusion" id="eq-endpoints">
+          c(μ<sub>UV</sub>) = c<sub>Virasoro</sub>(UV),
+          <br>
+          c(μ<sub>IR</sub>) = c<sub>Virasoro</sub>(IR).
+          <span class="condition"><code>correlator_c_function_and_fixed_point_data_supply_fixed_point_calculation</code> · <code>fixed_point_calculation_realizes_shared_endpoint_bridge</code>; pp. 731–732</span>
+          <span class="eqno">(7)</span>
+        </div>
+      </section>
+
+      <section id="complete">
+        <div class="section-head"><span class="section-number">06</span><h2>The endpoint central charges inherit the strict running order</h2></div>
+        <p class="lead">The strengthened complete theorem consumes the selected flow, correlator c-function construction, running/state-function link, stress-tensor calculation, independently supplied metric and c-function positivity, RG integration, vanishing beta contractions, fixed-point expansion, and fixed-point TT coefficient. It retains positive running c, full fixed-point stationarity, running monotonicity, strict running decrease, and strict central-charge order.</p>
+
+        <div class="equation conclusion" id="eq-ctheorem">
+          c(μ<sub>IR</sub>) &lt; c(μ<sub>UV</sub>)
+          + endpoint identification
+          <br>
+          → c<sub>IR</sub> &lt; c<sub>UV</sub>.
+          <span class="condition"><code>selected_nontrivial_flow_obeys_positive_stationary_c_theorem</code> · <code>PositiveStationaryCTheoremConclusion</code></span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Positive, stationary, scoped c-theorem</span><span class="status deduction">checked composition</span></div><p>Along the selected nontrivial flow, running c is positive and nonincreasing, every coupling derivative vanishes at both critical fixed points, c decreases strictly from ultraviolet to infrared, and the infrared Virasoro central charge is strictly smaller than the ultraviolet one.</p><span class="source-anchor"><code>selected_nontrivial_flow_obeys_positive_stationary_c_theorem</code></span></div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">07</span><h2>The paper realizes a grounded shared theorem about RG endpoint monotonicity</h2></div>
+        <p class="lead">The primary Lean file maps the selected description, flow, endpoints, scales, quantity, running values, and central charges into a reusable RG endpoint-monotonicity model. The paper setup realizes the shared flow setup; the checked correlator-plus-fixed-point composition realizes the endpoint bridge; and the complete c-theorem realizes the running monotonicity calculation.</p>
+
+        <div class="equation" id="eq-shared">
+          selected flow setup + endpoint identification
+          + running monotonicity and strict endpoint order
+          → established shared RG endpoint monotonicity.
+          <span class="condition"><code>c_theorem_inputs_establish_shared_rg_endpoint_monotonicity</code></span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>The paper route also gives the stronger direct certificate <code>c_theorem_inputs_exhibit_nonvacuous_shared_rg_endpoint_monotonicity</code>: at one selected model, the flow setup, endpoint identification, running monotonicity, strict endpoint order, and literal ultraviolet and infrared running values all hold together. This is not merely an implication whose antecedent could be false.</p>
+
+        <p>The source-ordered route also distinguishes explanation from endpoint occurrence. <code>c_theorem_inputs_make_shared_rg_endpoint_route_applicable</code> constructs the raw selected setup, endpoint bridge, and monotonicity calculation before a shared endpoint is packaged. <code>c_theorem_inputs_realize_structural_rg_endpoint_monotonicity_explanation</code> uses that route to explain the scoped strict endpoint decrease. The typed relation <code>ZamolodchikovRGEndpointDerivationObtains</code> retains the correlator, stress-tensor, positivity, integration, beta-vanishing, and fixed-point inputs; <code>zamolodchikov_source_derivation_makes_shared_rg_endpoint_route_applicable</code> reconstructs the raw route from that relation, and <code>zamolodchikov_source_inputs_realize_source_structural_rg_endpoint_monotonicity_explanation</code> preserves the two-dimensional provenance rather than inferring it from the common endpoint inequality.</p>
+
+        <p>The shared model is grounded in positive local two-dimensional quantum field theory and the selected nontrivial RG flow. With this explicit interpretation, every shared claim transfers to both the theory and represented flow. A generic theorem also shows that the shared conclusion can be paired with any supplied theory–world grounding of the same model.</p>
+
+        <div class="equation conclusion" id="eq-grounding">
+          established endpoint monotonicity + theory–flow grounding
+          → grounded c-theorem
+          → every shared claim transfers to theory and represented flow.
+          <span class="condition"><code>c_theorem_inputs_establish_grounded_shared_rg_endpoint_monotonicity</code> · <code>grounded_c_theorem_transfers_every_shared_claim</code></span>
+          <span class="eqno">(10)</span>
+        </div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Terms linked throughout the article resolve to these paper-local meanings.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-setup" data-concept-definition><h3>Selected two-dimensional RG flow</h3><p>A nontrivial UV-to-IR trajectory between critical conformal fixed points in a positive local renormalizable two-dimensional Euclidean theory.</p><span class="source-anchor"><code>SelectedFlowSetup</code></span></article>
+          <article class="concept-entry" id="concept-construction" data-concept-definition><h3>Correlator c-function construction</h3><p>The selected equations-(6a)–(6c) readout retains the normalized correlators with their printed coordinate powers; equation (9) then combines its C(g), beta-contracted H<sub>i</sub>(g), and beta-quadratic G<sub>ij</sub>(g) data.</p><span class="source-anchor"><code>CorrelatorFormulaReadout</code> · <code>CorrelatorCFunctionConstruction</code></span></article>
+          <article class="concept-entry" id="concept-tracking" data-concept-definition><h3>Running c tracks c(g)</h3><p>The scale-indexed running quantity is the correlator-built state function evaluated at the coupling state selected by that scale.</p><span class="source-anchor"><code>RunningCTracksCorrelatorCFunction</code></span></article>
+          <article class="concept-entry" id="concept-gradient" data-concept-definition><h3>Stress-tensor gradient identity</h3><p>The exact relation between the beta-direction derivative of c and minus twelve times the beta-metric quadratic form.</p><span class="source-anchor"><code>StressTensorCorrelationCalculation</code></span></article>
+          <article class="concept-entry" id="concept-metric" data-concept-definition><h3>Positive coupling-space metric</h3><p>The imported nonnegative quadratic form in beta, strictly positive away from beta equal to zero.</p><span class="source-anchor"><code>CouplingMetricPositivityCalculation</code></span></article>
+          <article class="concept-entry" id="concept-positive-c" data-concept-definition><h3>Positive running c-function</h3><p>The independent original assertion c(g) &gt; 0; positive coupling-space metric alone does not establish it.</p><span class="source-anchor"><code>CFunctionPositivityCalculation</code> · <code>PositiveRunningC</code></span></article>
+          <article class="concept-entry" id="concept-pointwise" data-concept-definition><h3>Pointwise c decrease</h3><p>Nonpositive beta-direction derivative everywhere on the flow and strict negativity away from fixed points.</p><span class="source-anchor"><code>PointwiseCNonincreasing</code></span></article>
+          <article class="concept-entry" id="concept-integration" data-concept-definition><h3>RG integration calculation</h3><p>The explicit analytic bridge from pointwise differential inequalities to monotonic running c and strict endpoint order.</p><span class="source-anchor"><code>RGIntegrationCalculation</code></span></article>
+          <article class="concept-entry" id="concept-running" data-concept-definition><h3>Running c monotonicity</h3><p>At any lower scale on the selected ordering, c is no greater than at a higher scale; the selected nontrivial endpoints are strictly ordered.</p><span class="source-anchor"><code>RunningCNonincreasing</code></span></article>
+          <article class="concept-entry" id="concept-endpoints" data-concept-definition><h3>Conformal endpoint identification</h3><p>The checked result of equation (9), vanishing beta contractions, and the fixed-point TT coefficient: running c equals the Virasoro central charge.</p><span class="source-anchor"><code>correlator_c_function_and_fixed_point_data_supply_fixed_point_calculation</code></span></article>
+          <article class="concept-entry" id="concept-stationarity" data-concept-definition><h3>Full fixed-point c stationarity</h3><p>Every coupling-space c derivative vanishes because equation (12) has no linear term; β = 0 and zero directional derivative do not suffice.</p><span class="source-anchor"><code>FixedPointPerturbativeFormulaReadout</code> · <code>FixedPointCStationarity</code></span></article>
+          <article class="concept-entry" id="concept-ctheorem" data-concept-definition><h3>c-theorem conclusion</h3><p>Running monotonicity, strict IR-to-UV running order, and strict IR-to-UV central-charge order for the selected flow.</p><span class="source-anchor"><code>CTheoremConclusion</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared RG endpoint monotonicity</h3><p>The reusable setup, endpoint bridge, running monotonicity, and strict endpoint-order result instantiated by the paper.</p><span class="source-anchor"><code>sharedModel</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory–flow grounding</h3><p>The explicit interpretation of the shared model in positive local two-dimensional QFT and the selected nontrivial RG trajectory.</p><span class="source-anchor"><code>toRGEndpointMonotonicityInterpretation</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route, claim, step, theorem, and non-implication inventory</h2></div>
+        <p>The source map declares four routes, twenty claims, and twenty sourced steps. Ten source-contract steps are premise-free; ten deductions reopen exact premise maps. Coverage assigns every atom paper-local semantics, certifies each route from its declared predecessor outputs and explicit hypotheses, and proves exhaustive realization without extracting semantic outputs from route certificates.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependency</th><th>Declared outputs</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Differential decrease<br><code>differentialDecrease</code></td><td>—</td><td>Setup; correlator c construction; running c tracking; positive running c; pointwise nonincrease; strict decrease away from fixed points</td><td><code>stressTensorGradientFormula</code> · construction + independent c positivity + calculation + imported metric positivity</td></tr>
+          <tr><td>Integrated flow<br><code>integratedFlow</code></td><td>Differential route</td><td>Running monotonicity; strict running endpoint order</td><td><code>integratedMonotoneFlow</code> · explicit integration</td></tr>
+          <tr><td>Endpoint identification<br><code>endpointIdentification</code></td><td>Differential route</td><td>Full fixed-point c stationarity; endpoint running values equal central charges</td><td><code>conformalFixedPointIdentification</code> · independent equations-(11)-(12) expansion and central-charge calculation</td></tr>
+          <tr><td>Complete c-theorem<br><code>completeCTheorem</code></td><td>Integrated; endpoint</td><td>Strict central-charge order; shared monotonicity</td><td><code>sharedRGIrreversibility</code> · checked synthesis</td></tr>
+        </tbody></table>
+
+        <details><summary>Differential · <code>differential_decrease_route_is_semantically_realized</code></summary><div><code>stateFlowSetup</code>, <code>constructCorrelatorCFunction</code>, <code>linkRunningCToCorrelatorCFunction</code>, <code>supplyStressTensorCalculation</code>, <code>supplyMetricPositivity</code>, and <code>supplyCFunctionPositivity</code> are independent contracts; <code>derivePositiveRunningC</code> uses its separate c-positivity input, while <code>derivePointwiseNonincrease</code> and <code>deriveStrictDecreaseAwayFromFixedPoints</code> reopen setup, correlator construction, stress-tensor calculation, and metric positivity.</div></details>
+        <details><summary>Integrated · <code>integrated_flow_route_is_semantically_realized</code></summary><div><code>supplyIntegrationCalculation</code>, <code>deriveRunningNonincrease</code>, and <code>deriveStrictRunningOrder</code> consume the running-c link and pointwise outputs.</div></details>
+        <details><summary>Endpoints · <code>endpoint_identification_route_is_semantically_realized</code></summary><div><code>supplyFixedPointPerturbativeExpansion</code> and <code>deriveFixedPointStationarity</code> retain equations (11)-(12) independently of beta contraction. <code>supplyVanishingBetaContractionCalculation</code>, <code>supplyFixedPointStressTensorCoefficientCalculation</code>, <code>deriveFixedPointCentralChargeCalculation</code>, and <code>identifyEndpointCentralCharges</code> separately establish central-charge identification.</div></details>
+        <details><summary>Complete · <code>complete_c_theorem_route_is_semantically_realized</code></summary><div><code>deriveStrictCentralChargeOrder</code> combines strict running order with endpoint identification; <code>realizeSharedEndpointMonotonicity</code> then consumes selected setup, checked running monotonicity, checked endpoint identification, and checked central-charge order.</div></details>
+
+        <h3>All twenty source-mapped claims</h3>
+        <table><thead><tr><th>Claim id</th><th>Semantic atom</th><th>Paper-local meaning and status</th></tr></thead><tbody>
+          <tr><td><code>setup</code></td><td><code>selectedFlowSetup</code></td><td>Positive local 2D nontrivial UV-to-IR flow · setup</td></tr>
+          <tr><td><code>correlatorCFunction</code></td><td><code>correlatorCFunctionConstruction</code></td><td>Printed equations (6a)-(6c) and equation (9) c(g) construction · paper derivation</td></tr>
+          <tr><td><code>runningCTracks</code></td><td><code>runningCTracksCorrelatorCFunction</code></td><td>Running c evaluates the constructed state function · paper-local link</td></tr>
+          <tr><td><code>stressTensorCalculation</code></td><td><code>stressTensorCorrelationCalculation</code></td><td>Exact beta-direction gradient identity · paper derivation</td></tr>
+          <tr><td><code>metricPositivity</code></td><td><code>couplingMetricPositivityCalculation</code></td><td>Positive-definite coupling metric · imported result</td></tr>
+          <tr><td><code>cFunctionPositivity</code></td><td><code>cFunctionPositivityCalculation</code></td><td>Independently retained positivity of the constructed c-function · paper derivation</td></tr>
+          <tr><td><code>positiveRunningC</code></td><td><code>positiveRunningC</code></td><td>Strictly positive running c on the selected trajectory · main conclusion</td></tr>
+          <tr><td><code>pointwiseNonincrease</code></td><td><code>pointwiseCNonincreasing</code></td><td>Nonpositive c derivative · checked deduction</td></tr>
+          <tr><td><code>strictAway</code></td><td><code>pointwiseCStrictAwayFromFixedPoints</code></td><td>Strict derivative away from beta zero · checked deduction</td></tr>
+          <tr><td><code>integrationCalculation</code></td><td><code>rgIntegrationCalculation</code></td><td>Integration along the RG trajectory · explicit paper calculation</td></tr>
+          <tr><td><code>runningNonincrease</code></td><td><code>runningCNonincreasing</code></td><td>Monotone running quantity · main conclusion</td></tr>
+          <tr><td><code>strictRunningOrder</code></td><td><code>strictRunningEndpointOrder</code></td><td>Strict nontrivial-flow endpoint order · main conclusion</td></tr>
+          <tr><td><code>vanishingBetaContractions</code></td><td><code>vanishingBetaContractionCalculation</code></td><td>Beta-zero specialization of the equation (9) contractions · explicit calculation</td></tr>
+          <tr><td><code>fixedPointExpansion</code></td><td><code>fixedPointPerturbativeExpansionCalculation</code></td><td>Equations (11)-(12), normal coordinates, and zero linear c coefficient · paper derivation</td></tr>
+          <tr><td><code>fixedPointStationarity</code></td><td><code>fixedPointCStationarity</code></td><td>Every coupling derivative of c vanishes at both critical fixed points · main conclusion</td></tr>
+          <tr><td><code>fixedPointCoefficient</code></td><td><code>fixedPointStressTensorCoefficientCalculation</code></td><td>Fixed-point TT coefficient equals Virasoro central charge · explicit calculation</td></tr>
+          <tr><td><code>fixedPointCalculation</code></td><td><code>fixedPointCentralChargeCalculation</code></td><td>Checked endpoint equality from construction and fixed-point data · paper derivation</td></tr>
+          <tr><td><code>endpointIdentification</code></td><td><code>endpointCentralChargeIdentification</code></td><td>Running c equals Virasoro central charge · main conclusion</td></tr>
+          <tr><td><code>centralChargeOrder</code></td><td><code>strictCentralChargeOrder</code></td><td>c(IR) &lt; c(UV) for endpoint central charges · main conclusion</td></tr>
+          <tr><td><code>sharedMonotonicity</code></td><td><code>establishedSharedRGEndpointMonotonicity</code></td><td>Complete reusable endpoint-monotonicity result · main conclusion</td></tr>
+        </tbody></table>
+
+        <h3>Primary theorem inventory</h3>
+        <p>The formula-level deductions are <code>equation_nine_recovers_c_coefficient_when_beta_contractions_vanish</code>, <code>correlator_c_function_construction_retains_source_formulas</code>, <code>correlator_c_function_construction_gives_equation_nine</code>, and <code>equation_twelve_makes_every_c_gradient_component_stationary</code>. The downstream paper-local deductions include <code>c_function_positivity_and_running_identification_give_positive_running_c</code>, <code>fixed_point_perturbative_expansion_proves_c_stationarity</code>, <code>stress_tensor_identity_and_positivity_give_pointwise_decrease</code>, <code>correlator_c_function_and_fixed_point_data_supply_fixed_point_calculation</code>, <code>strict_running_order_and_endpoint_identification_establish_central_charge_order</code>, and <code>selected_nontrivial_flow_obeys_positive_stationary_c_theorem</code>. The shared model is audited by <code>shared_rg_endpoint_model_retains_exact_paper_semantics</code>. Its setup projection is <code>selected_flow_setup_realizes_shared_setup</code>, while <code>selected_flow_setup_realizes_shared_selected_rg_endpoint_setup</code> combines that inhabited flow with exact model selection for grounding. The theorem <code>shared_setup_replays_selected_flow_setup</code> reconstructs the stronger paper-local setup from the supplied shared facts before <code>fixed_point_calculation_realizes_shared_endpoint_bridge</code> or <code>c_theorem_realizes_shared_monotonicity_calculation</code> can use their calculations. The established shared result is <code>c_theorem_inputs_establish_shared_rg_endpoint_monotonicity</code>; <code>selected_flow_and_checked_outputs_establish_shared_rg_endpoint_monotonicity</code> packages the same endpoint from checked paper outputs, and its direct inhabited form is <code>c_theorem_inputs_exhibit_nonvacuous_shared_rg_endpoint_monotonicity</code>.</p>
+
+        <p>Grounding is supplied by <code>selected_flow_setup_establishes_theory_model_grounding</code>. The grounded paper result and all-claim transfer are <code>c_theorem_inputs_establish_grounded_shared_rg_endpoint_monotonicity</code> and <code>grounded_c_theorem_transfers_every_shared_claim</code>. The generic pairing of a shared result with an external grounding is <code>grounded_c_theorem_transfers_shared_conclusion</code>.</p>
+
+        <h3>Non-implication and inherited-status audits</h3>
+        <p><code>named_correlator_coefficients_do_not_supply_equations_six_and_nine</code> gives a finite readout whose coefficient names are present while equation (6a) is false. <code>field_theory_assumptions_do_not_supply_gradient_identity</code> and <code>correlator_c_function_construction_does_not_supply_gradient_identity</code> reject deriving the gradient formula from setup or the genuine correlator construction. <code>positive_metric_and_gradient_formula_do_not_imply_positive_c</code> retains G = 1 and the exact directional formula while c = −1. <code>vanishing_beta_and_directional_derivative_do_not_imply_stationarity</code> retains β = 0 and directional derivative 0 while one c-gradient component equals 1. Further inhabited witnesses separate central-charge matching from stationarity, normal coordinates from the zero linear term, and an unconnected zero linear coefficient from the actual gradient. <code>fixed_point_stationarity_is_independent_of_beta_contraction</code> and <code>positive_running_c_is_independent_of_coupling_metric_positivity</code> audit the exact source dependencies.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source structure. <code>routes_have_exact_predecessor_graph</code>, <code>source_contracts_are_independent_hypotheses</code>, <code>differential_and_integrated_results_apply_exact_semantic_inputs</code>, and <code>endpoint_and_complete_results_apply_exact_semantic_inputs</code> pin the premise graph. <code>every_source_claim_has_semantics</code> covers all twenty claims, and <code>route_semantic_realization_is_exhaustive</code> constructs all four routes from ten source contracts. Correlator construction, correlation identities, beta-contraction vanishing, metric positivity, c positivity, fixed-point expansion, integration, normalization, and grounding all remain explicit theorem parameters. Eight inhabited fidelity boundaries reject the corresponding physically inequivalent shortcuts.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>A. B. Zamolodchikov, <em>“Irreversibility” of the Flux of the Renormalization Group in a 2D Field Theory</em>, <em>JETP Letters</em> 43 (1986), 730–732.</p>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (39)</h3><p class="identifier-run"><code>equation_nine_recovers_c_coefficient_when_beta_contractions_vanish</code>, <code>equation_twelve_makes_every_c_gradient_component_stationary</code>, <code>correlator_c_function_construction_retains_source_formulas</code>, <code>correlator_c_function_construction_gives_equation_nine</code>, <code>c_function_positivity_and_running_identification_give_positive_running_c</code>, <code>stress_tensor_identity_and_positivity_give_pointwise_decrease</code>, <code>fixed_point_perturbative_expansion_proves_c_stationarity</code>, <code>correlator_c_function_and_fixed_point_data_supply_fixed_point_calculation</code>, <code>strict_running_order_and_endpoint_identification_establish_central_charge_order</code>, <code>selected_nontrivial_flow_obeys_c_theorem</code>, <code>selected_nontrivial_flow_obeys_positive_stationary_c_theorem</code>, <code>shared_rg_endpoint_model_retains_exact_paper_semantics</code>, <code>selected_flow_setup_realizes_shared_setup</code>, <code>shared_setup_replays_selected_flow_setup</code>, <code>fixed_point_calculation_realizes_shared_endpoint_bridge</code>, <code>c_theorem_realizes_shared_monotonicity_calculation</code>, <code>c_theorem_inputs_make_shared_rg_endpoint_route_applicable</code>, <code>c_theorem_inputs_establish_shared_rg_endpoint_monotonicity</code>, <code>selected_flow_and_checked_outputs_establish_shared_rg_endpoint_monotonicity</code>, <code>c_theorem_inputs_realize_structural_rg_endpoint_monotonicity_explanation</code>, <code>zamolodchikov_source_derivation_makes_shared_rg_endpoint_route_applicable</code>, <code>zamolodchikov_source_inputs_realize_source_structural_rg_endpoint_monotonicity_explanation</code>, <code>c_theorem_inputs_exhibit_nonvacuous_shared_rg_endpoint_monotonicity</code>, <code>selected_flow_setup_realizes_shared_selected_rg_endpoint_setup</code>, <code>selected_flow_setup_establishes_theory_model_grounding</code>, <code>c_theorem_inputs_establish_grounded_shared_rg_endpoint_monotonicity</code>, <code>grounded_c_theorem_transfers_every_shared_claim</code>, <code>grounded_c_theorem_transfers_shared_conclusion</code>, <code>equations_eleven_and_twelve_stationary_fixed_point_are_inhabited</code>, <code>positive_stationary_c_fixed_point_formula_is_inhabited</code>, <code>positive_metric_and_gradient_formula_do_not_imply_positive_c</code>, <code>vanishing_beta_and_directional_derivative_do_not_imply_stationarity</code>, <code>fixed_point_central_charge_identification_does_not_imply_stationarity</code>, <code>zero_linear_expansion_without_gradient_identification_does_not_imply_stationarity</code>, <code>normal_coordinates_and_metric_do_not_imply_zero_linear_c_term</code>, <code>named_correlator_coefficients_do_not_supply_equations_six_and_nine</code>, <code>assumptions_without_gradient_identity_retain_correlator_formula</code>, <code>field_theory_assumptions_do_not_supply_gradient_identity</code>, <code>correlator_c_function_construction_does_not_supply_gradient_identity</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (6)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>differential_decrease_route_is_semantically_realized</code>, <code>integrated_flow_route_is_semantically_realized</code>, <code>endpoint_identification_route_is_semantically_realized</code>, <code>complete_c_theorem_route_is_semantically_realized</code>, <code>route_semantic_realization_is_exhaustive</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (11)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>source_contracts_are_independent_hypotheses</code>, <code>differential_and_integrated_results_apply_exact_semantic_inputs</code>, <code>endpoint_and_complete_results_apply_exact_semantic_inputs</code>, <code>metric_positivity_retains_imported_result_status</code>, <code>integration_step_remains_explicit</code>, <code>fixed_point_stationarity_is_independent_of_beta_contraction</code>, <code>positive_running_c_is_independent_of_coupling_metric_positivity</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (20)</h3><p class="identifier-run"><code>selectedFlowSetup</code>, <code>correlatorCFunctionConstruction</code>, <code>runningCTracksCorrelatorCFunction</code>, <code>stressTensorCorrelationCalculation</code>, <code>couplingMetricPositivityCalculation</code>, <code>cFunctionPositivityCalculation</code>, <code>positiveRunningC</code>, <code>pointwiseCNonincreasing</code>, <code>pointwiseCStrictAwayFromFixedPoints</code>, <code>rgIntegrationCalculation</code>, <code>runningCNonincreasing</code>, <code>strictRunningEndpointOrder</code>, <code>vanishingBetaContractionCalculation</code>, <code>fixedPointPerturbativeExpansionCalculation</code>, <code>fixedPointCStationarity</code>, <code>fixedPointStressTensorCoefficientCalculation</code>, <code>fixedPointCentralChargeCalculation</code>, <code>endpointCentralChargeIdentification</code>, <code>strictCentralChargeOrder</code>, <code>establishedSharedRGEndpointMonotonicity</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (20)</h3><p class="identifier-run"><code>setup</code>, <code>correlatorCFunction</code>, <code>runningCTracks</code>, <code>stressTensorCalculation</code>, <code>metricPositivity</code>, <code>cFunctionPositivity</code>, <code>positiveRunningC</code>, <code>pointwiseNonincrease</code>, <code>strictAway</code>, <code>integrationCalculation</code>, <code>runningNonincrease</code>, <code>strictRunningOrder</code>, <code>vanishingBetaContractions</code>, <code>fixedPointExpansion</code>, <code>fixedPointStationarity</code>, <code>fixedPointCoefficient</code>, <code>fixedPointCalculation</code>, <code>endpointIdentification</code>, <code>centralChargeOrder</code>, <code>sharedMonotonicity</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (20)</h3><p class="identifier-run"><code>stateFlowSetup</code>, <code>constructCorrelatorCFunction</code>, <code>linkRunningCToCorrelatorCFunction</code>, <code>supplyStressTensorCalculation</code>, <code>supplyMetricPositivity</code>, <code>supplyCFunctionPositivity</code>, <code>derivePositiveRunningC</code>, <code>derivePointwiseNonincrease</code>, <code>deriveStrictDecreaseAwayFromFixedPoints</code>, <code>supplyIntegrationCalculation</code>, <code>deriveRunningNonincrease</code>, <code>deriveStrictRunningOrder</code>, <code>supplyVanishingBetaContractionCalculation</code>, <code>supplyFixedPointPerturbativeExpansion</code>, <code>deriveFixedPointStationarity</code>, <code>supplyFixedPointStressTensorCoefficientCalculation</code>, <code>deriveFixedPointCentralChargeCalculation</code>, <code>identifyEndpointCentralCharges</code>, <code>deriveStrictCentralChargeOrder</code>, <code>realizeSharedEndpointMonotonicity</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (4)</h3><p class="identifier-run"><code>differentialDecrease</code>, <code>integratedFlow</code>, <code>endpointIdentification</code>, <code>completeCTheorem</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (4)</h3><p class="identifier-run"><code>stressTensorGradientFormula</code>, <code>integratedMonotoneFlow</code>, <code>conformalFixedPointIdentification</code>, <code>sharedRGIrreversibility</code></p></div>
+      </section>
+    </section>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="differentialDecrease">
+        <h3 data-route-field="identifier"><code>differentialDecrease</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>stressTensorGradientFormula</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFlowSetup</code>, <code>constructCorrelatorCFunction</code>, <code>linkRunningCToCorrelatorCFunction</code>, <code>supplyStressTensorCalculation</code>, <code>supplyMetricPositivity</code>, <code>supplyCFunctionPositivity</code>, <code>derivePositiveRunningC</code>, <code>derivePointwiseNonincrease</code>, <code>deriveStrictDecreaseAwayFromFixedPoints</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>setup</code>, <code>correlatorCFunction</code>, <code>runningCTracks</code>, <code>positiveRunningC</code>, <code>pointwiseNonincrease</code>, <code>strictAway</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="integratedFlow">
+        <h3 data-route-field="identifier"><code>integratedFlow</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>integratedMonotoneFlow</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>differentialDecrease</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyIntegrationCalculation</code>, <code>deriveRunningNonincrease</code>, <code>deriveStrictRunningOrder</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>runningNonincrease</code>, <code>strictRunningOrder</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="endpointIdentification">
+        <h3 data-route-field="identifier"><code>endpointIdentification</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conformalFixedPointIdentification</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>differentialDecrease</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyVanishingBetaContractionCalculation</code>, <code>supplyFixedPointPerturbativeExpansion</code>, <code>deriveFixedPointStationarity</code>, <code>supplyFixedPointStressTensorCoefficientCalculation</code>, <code>deriveFixedPointCentralChargeCalculation</code>, <code>identifyEndpointCentralCharges</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>fixedPointStationarity</code>, <code>endpointIdentification</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeCTheorem">
+        <h3 data-route-field="identifier"><code>completeCTheorem</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>sharedRGIrreversibility</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>integratedFlow</code>, <code>endpointIdentification</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>deriveStrictCentralChargeOrder</code>, <code>realizeSharedEndpointMonotonicity</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>centralChargeOrder</code>, <code>sharedMonotonicity</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving four routes, twenty claims and sourced steps, ten premise-free contracts, ten exact joins, the positive local 2D setup, typed equations-(6a)–(6c) and (11)–(12) readouts, independent metric and c-function positivity, full fixed-point stationarity, exact directional gradient identity, explicit RG integration, checked conformal endpoint identification, strict central-charge order, shared endpoint monotonicity, theory–flow grounding, and eight inhabited fidelity boundaries.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Zamolodchikov1986.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Zamolodchikov1986/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Zamolodchikov1986/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-setup","label":"Setup: selected 2D flow","terms":["selected two-dimensional RG flow","selected flow","positive local two-dimensional theory","nontrivial ultraviolet-to-infrared flow"]},
+      {"target":"concept-construction","label":"Construction: correlator c-function","terms":["correlator c-function construction","equation (9)","C(g)","H_i(g)","G_ij(g)"]},
+      {"target":"concept-tracking","label":"Link: running c tracks c(g)","terms":["running c tracks c(g)","running/state-function link","scale-indexed running c"]},
+      {"target":"concept-gradient","label":"Calculation: stress-tensor identity","terms":["stress-tensor gradient identity","gradient identity","stress-tensor identity","exact directional derivative","beta-direction gradient identity"]},
+      {"target":"concept-metric","label":"Input: positive metric","terms":["positive coupling-space metric","coupling-metric positivity","positive-definite metric","quadratic beta form"]},
+      {"target":"concept-pointwise","label":"Result: local sign","terms":["pointwise c decrease","pointwise decrease","strictly negative away from fixed points","pointwise nonincreasing"]},
+      {"target":"concept-integration","label":"Bridge: integrate the flow","terms":["RG integration calculation","explicit integration","integration calculation","analytic integration"]},
+      {"target":"concept-running","label":"Result: running monotonicity","terms":["running c monotonicity","running monotonicity","strict running decrease","strict running endpoint order"]},
+      {"target":"concept-endpoints","label":"Bridge: fixed-point values","terms":["conformal endpoint identification","fixed-point identification","Virasoro central charge","endpoint identification"]},
+      {"target":"concept-ctheorem","label":"Conclusion: c theorem","terms":["c-theorem conclusion","complete c-theorem","strict central-charge order","c_IR < c_UV"]},
+      {"target":"concept-shared","label":"Framework: endpoint monotonicity","terms":["shared RG endpoint monotonicity","shared endpoint-monotonicity theorem","shared model"]},
+      {"target":"concept-grounding","label":"Framework: theory and flow","terms":["theory–flow grounding","positive local two-dimensional quantum field theory","represented flow"]},
+      {"target":"eq-setup","label":"Equation 1: theorem domain","terms":["beta vanishes at both endpoints","critical conformal fixed point"]},
+      {"target":"eq-construction","label":"Equation 2: correlator c-function","terms":["beta H","beta beta G"]},
+      {"target":"eq-gradient","label":"Equation 3: gradient formula","terms":["−12","Gij"]},
+      {"target":"eq-positivity","label":"Equation 4: metric positivity","terms":["β ≠ 0"]},
+      {"target":"eq-pointwise","label":"Equation 5: derivative sign","terms":["beta-direction derivative"]},
+      {"target":"eq-running","label":"Equation 6: integrated monotonicity","terms":["higher scale","lower scale","c(μIR)"]},
+      {"target":"eq-endpoints","label":"Equation 7: endpoint values","terms":["c(μUV)","cVirasoro"]},
+      {"target":"eq-ctheorem","label":"Equation 8: central-charge order","terms":["endpoint central charges"]},
+      {"target":"eq-shared","label":"Equation 9: shared realization","terms":["established shared RG endpoint monotonicity"]},
+      {"target":"eq-grounding","label":"Equation 10: grounded transfer","terms":["every shared claim"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

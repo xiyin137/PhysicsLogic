@@ -1,0 +1,521 @@
+import PhysicsLogic.Logic.Route
+
+/-!
+# Scott-Srednicki-White 1993 Source Map
+
+This auxiliary module records primary-source provenance, paper order, and
+epistemic status for the original arXiv submission. Physical semantics and
+checked deductions remain in
+`PhysicsLogic.Papers.ScottSrednickiWhite1993`.
+-/
+
+set_option autoImplicit false
+
+namespace PhysicsLogic.Papers.ScottSrednickiWhite1993
+
+open PhysicsLogic.Logic
+
+inductive Atom where
+  | singleRealizationSetup
+  | ensembleRealizationDistinction
+  | gaussianAssumption
+  | gaussianMomentCalculation
+  | measurementPrecisionIndependence
+  | sampleVarianceConclusion
+  | sharedSamplingVariance
+  | noExactEnsembleRecovery
+  | finiteAreaModelConditions
+  | finiteAreaSetup
+  | finiteAreaCalculation
+  | inverseAreaEnhancement
+  | independentPatchSetup
+  | independentPatchCalculation
+  | patchCoverageRequirement
+  | linearScanSetup
+  | linearScanCalculation
+  | experimentUncertainty
+  | interpretationAssessment
+  | qualifiedPaperConclusion
+deriving DecidableEq, Repr
+
+inductive ClaimId where
+  | realizationSetup
+  | ensembleDistinction
+  | gaussianInput
+  | momentCalculation
+  | precisionIndependence
+  | sampleVariance
+  | sharedVariance
+  | noExactRecovery
+  | areaConditions
+  | areaSetup
+  | areaCalculation
+  | areaScaling
+  | patchSetup
+  | patchCalculation
+  | patchRequirement
+  | scanSetup
+  | scanCalculation
+  | experimentErrors
+  | assessment
+  | finalConclusion
+deriving DecidableEq, Repr
+
+inductive StepId where
+  | stateRealizationSetup
+  | deriveEnsembleDistinction
+  | stateGaussianAssumption
+  | supplyGaussianMomentCalculation
+  | statePrecisionIndependence
+  | deriveSampleVariance
+  | realizeSharedSamplingVariance
+  | excludeExactRecovery
+  | stateFiniteAreaConditions
+  | deriveFiniteAreaSetup
+  | supplyFiniteAreaCalculation
+  | deriveInverseAreaEnhancement
+  | stateIndependentPatchSetup
+  | supplyIndependentPatchCalculation
+  | derivePatchCoverageRequirement
+  | stateLinearScanSetup
+  | supplyLinearScanCalculation
+  | deriveExperimentUncertainty
+  | stateInterpretationAssessment
+  | deriveQualifiedConclusion
+deriving DecidableEq, Repr
+
+inductive RouteId where
+  | ensembleAndRealization
+  | gaussianMoments
+  | finiteAreaScaling
+  | independentPatches
+  | linearScans
+  | interpretationAndScope
+deriving DecidableEq, Repr
+
+inductive RouteKind where
+  | singleRealizationInference
+  | gaussianEstimatorVariance
+  | controlledSurveyAreaApproximation
+  | idealizedPatchCounting
+  | experimentSpecificScanApproximation
+  | qualifiedPhenomenologicalAssessment
+deriving DecidableEq, Repr
+
+def originalPaper
+    (locator description : String)
+    (relation : SourceRelation := .directStatement) : SourceRef :=
+  { work :=
+      "D. Scott, M. Srednicki, and M. White, \"Sample Variance\" in Small-Scale CMB Anisotropy Experiments, original astro-ph/9305030v2 (1993)"
+    locator := "author TeX " ++ locator ++ ": " ++ description
+    relation := relation }
+
+def paperClaim
+    (id : ClaimId) (atom : Atom) (role : ClaimRole)
+    (sources : List SourceRef) : Claim ClaimId Atom :=
+  { id := id, formula := .atom atom, role := role, sources := sources }
+
+def claims : List (Claim ClaimId Atom) :=
+  [
+    paperClaim .realizationSetup .singleRealizationSetup .setupPremise
+      [originalPaper "lines 92-101, 149-173"
+        "one observed realization, a finite sky patch, a zero-lag estimator, and an ensemble prediction rather than a predicted realized value"],
+    paperClaim .ensembleDistinction .ensembleRealizationDistinction
+      .mainConclusion
+      [originalPaper "lines 93-101, 167-173"
+        "theory predicts ensemble properties and a distribution for the patch estimator, not its value in our universe"],
+
+    paperClaim .gaussianInput .gaussianAssumption .setupPremise
+      [originalPaper "lines 175-176"
+        "the primordial fluctuations are assumed Gaussian"],
+    paperClaim .momentCalculation .gaussianMomentCalculation .intermediate
+      [originalPaper "lines 175-221"
+        "equations (3)-(6) retain the Gaussian fourth-moment reduction, 2/A^2 sample-variance integral, 1/(4 pi) multipole series, and 8/A^3 third moment"
+        .reconstructedStep],
+    paperClaim .precisionIndependence
+      .measurementPrecisionIndependence .setupPremise
+      [originalPaper "lines 149-173"
+        "sample variance remains after instrumental measurement precision is excluded"],
+    paperClaim .sampleVariance .sampleVarianceConclusion .mainConclusion
+      [originalPaper "lines 191-221"
+        "the patch estimator is centered on C_0, has nonzero sample variance, retains equations (3)-(6), and has a positively skewed distribution"],
+    paperClaim .sharedVariance .sharedSamplingVariance .mainConclusion
+      [originalPaper "lines 149-173, 175-221"
+        "sampling uncertainty remains after experimental precision is excluded and is generated by realization variability"
+        .reconstructedStep],
+    paperClaim .noExactRecovery .noExactEnsembleRecovery .mainConclusion
+      [originalPaper "lines 93-101, 167-173"
+        "a theory predicting an ensemble distribution does not recover the same ensemble value from every possible sky realization"
+        .reconstructedStep],
+
+    paperClaim .areaConditions .finiteAreaModelConditions .setupPremise
+      [originalPaper "lines 227-247"
+        "beam-convolved rather than unconvolved Gaussian autocorrelation, small correlation angle, and circular observed region with A = 2 pi (1 - cos theta_0)"],
+    paperClaim .areaSetup .finiteAreaSetup .intermediate
+      [originalPaper "lines 227-247"
+        "combine the checked sample-variance result with the circular Gaussian-autocorrelation regime"
+        .reconstructedStep],
+    paperClaim .areaCalculation .finiteAreaCalculation .intermediate
+      [originalPaper "lines 244-274"
+        "equations (7)-(9): beam-convolved Gaussian correlation, exact circular double integral with modified Bessel I_0, one-measurement 2 C_0^2 limit, and (1/2)(4 pi/A) C_0^2 theta_c^2 large-area limit"
+        .reconstructedStep],
+    paperClaim .areaScaling .inverseAreaEnhancement .mainConclusion
+      [originalPaper "lines 244-274, 356-363"
+        "retain equations (7)-(9), including distinct one-measurement and large-area limits; above several correlation lengths the variance is approximately (4 pi/A) times full-sky cosmic variance"],
+
+    paperClaim .patchSetup .independentPatchSetup .setupPremise
+      [originalPaper "lines 119-125"
+        "idealized single-multipole experiment, Harrison-Zeldovich spectrum, and independent patches"],
+    paperClaim .patchCalculation .independentPatchCalculation .intermediate
+      [originalPaper "lines 119-127"
+        "rough scaling of relative sample uncertainty with multipole and patch count"
+        .reconstructedStep],
+    paperClaim .patchRequirement .patchCoverageRequirement .mainConclusion
+      [originalPaper "lines 128-131"
+        "beating full-sky quadrupole sample variance requires roughly at least ell independent patches"],
+
+    paperClaim .scanSetup .linearScanSetup .setupPremise
+      [originalPaper "lines 276-307"
+        "MAX and SP91/ACME are approximated by linear scans with a Gaussian autocorrelation function"],
+    paperClaim .scanCalculation .linearScanCalculation .intermediate
+      [originalPaper "lines 281-311"
+        "equation (10): exact linear double integral, erf/exponential Gaussian approximation, sqrt(pi) theta_c alpha effective area, MAX 0.5/6 degree inputs, and SP91 2/(9 times 2.1) degree inputs"
+        .reconstructedStep],
+    paperClaim .experimentErrors .experimentUncertainty .mainConclusion
+      [originalPaper "lines 297-320"
+        "MAX/SP91 50/60 percent squared-temperature uncertainty gives linearized 25/30 percent amplitude uncertainty; their correlation angles differ, and the COBE 20-degree galactic cut increases amplitude error by 23 percent"],
+
+    paperClaim .assessment .interpretationAssessment .intermediate
+      [originalPaper "lines 309-342"
+        "assess incomplete coverage, relation to Bayesian and Monte Carlo analyses, and possible phenomenological uses"
+        .reconstructedStep],
+    paperClaim .finalConclusion .qualifiedPaperConclusion .mainConclusion
+      [originalPaper "lines 326-342"
+        "finite coverage is serious for then-current experiments; the method may clarify comparisons, help reconcile reports, and aid design"
+        .reconstructedStep]
+  ]
+
+def rawSteps : List (ArgumentStep StepId ClaimId) :=
+  [
+    { id := .stateRealizationSetup, premises := [],
+      conclusion := .realizationSetup, inference := .introduce,
+      justification := .physicalPrinciple },
+    { id := .deriveEnsembleDistinction, premises := [.realizationSetup],
+      conclusion := .ensembleDistinction,
+      inference := .logicalComposition,
+      justification := .paperDerivation },
+
+    { id := .stateGaussianAssumption, premises := [],
+      conclusion := .gaussianInput, inference := .introduce,
+      justification := .controlledApproximation },
+    { id := .supplyGaussianMomentCalculation, premises := [],
+      conclusion := .momentCalculation, inference := .computation,
+      justification := .deferredCalculation },
+    { id := .statePrecisionIndependence, premises := [],
+      conclusion := .precisionIndependence, inference := .introduce,
+      justification := .physicalPrinciple },
+    { id := .deriveSampleVariance,
+      premises := [.realizationSetup, .gaussianInput, .momentCalculation,
+        .precisionIndependence],
+      conclusion := .sampleVariance, inference := .logicalComposition,
+      justification := .paperDerivation },
+    { id := .realizeSharedSamplingVariance,
+      premises := [.realizationSetup, .gaussianInput, .momentCalculation],
+      conclusion := .sharedVariance, inference := .logicalComposition,
+      justification := .paperDerivation },
+    { id := .excludeExactRecovery, premises := [.sharedVariance],
+      conclusion := .noExactRecovery, inference := .logicalComposition,
+      justification := .paperDerivation },
+
+    { id := .stateFiniteAreaConditions, premises := [],
+      conclusion := .areaConditions, inference := .introduce,
+      justification := .controlledApproximation },
+    { id := .deriveFiniteAreaSetup,
+      premises := [.sampleVariance, .areaConditions],
+      conclusion := .areaSetup, inference := .introduce,
+      justification := .paperDerivation },
+    { id := .supplyFiniteAreaCalculation, premises := [],
+      conclusion := .areaCalculation, inference := .computation,
+      justification := .controlledApproximation },
+    { id := .deriveInverseAreaEnhancement,
+      premises := [.areaSetup, .areaCalculation],
+      conclusion := .areaScaling, inference := .logicalComposition,
+      justification := .paperDerivation },
+
+    { id := .stateIndependentPatchSetup, premises := [],
+      conclusion := .patchSetup, inference := .introduce,
+      justification := .controlledApproximation },
+    { id := .supplyIndependentPatchCalculation, premises := [],
+      conclusion := .patchCalculation, inference := .computation,
+      justification := .controlledApproximation },
+    { id := .derivePatchCoverageRequirement,
+      premises := [.sampleVariance, .patchSetup, .patchCalculation],
+      conclusion := .patchRequirement, inference := .logicalComposition,
+      justification := .paperDerivation },
+
+    { id := .stateLinearScanSetup, premises := [],
+      conclusion := .scanSetup, inference := .introduce,
+      justification := .controlledApproximation },
+    { id := .supplyLinearScanCalculation, premises := [],
+      conclusion := .scanCalculation, inference := .computation,
+      justification := .controlledApproximation },
+    { id := .deriveExperimentUncertainty,
+      premises := [.areaScaling, .scanSetup, .scanCalculation],
+      conclusion := .experimentErrors, inference := .logicalComposition,
+      justification := .paperDerivation },
+
+    { id := .stateInterpretationAssessment, premises := [],
+      conclusion := .assessment, inference := .introduce,
+      justification := .interpretiveInference },
+    { id := .deriveQualifiedConclusion,
+      premises := [.experimentErrors, .assessment],
+      conclusion := .finalConclusion, inference := .logicalComposition,
+      justification := .authorExpectation }
+  ]
+
+def stepSources : StepId → List SourceRef
+  | .stateRealizationSetup =>
+      [originalPaper "lines 92-101, 149-173"
+        "state the one-realization finite-patch inference problem"]
+  | .deriveEnsembleDistinction =>
+      [originalPaper "lines 95-101, 167-173"
+        "distinguish ensemble prediction from realized value"
+        .reconstructedStep]
+  | .stateGaussianAssumption =>
+      [originalPaper "lines 175-176" "state the Gaussian assumption"]
+  | .supplyGaussianMomentCalculation =>
+      [originalPaper "lines 175-221"
+        "supply the value-level equations (3)-(6) formula chain and the skewness conclusion"
+        .reconstructedStep]
+  | .statePrecisionIndependence =>
+      [originalPaper "lines 149-173"
+        "retain sampling variance after instrumental precision is excluded"]
+  | .deriveSampleVariance =>
+      [originalPaper "lines 191-221"
+        "derive the estimator variance, retain equations (3)-(6), and keep the distribution properties"
+        .reconstructedStep]
+  | .realizeSharedSamplingVariance =>
+      [originalPaper "lines 149-173, 175-221"
+        "identify positive uncertainty as realization sampling rather than instrumental precision"
+        .reconstructedStep]
+  | .excludeExactRecovery =>
+      [originalPaper "lines 95-101, 167-173"
+        "exclude exact ensemble recovery from every realization"
+        .reconstructedStep]
+  | .stateFiniteAreaConditions =>
+      [originalPaper "lines 227-247"
+        "select the circular Gaussian-autocorrelation model"]
+  | .deriveFiniteAreaSetup =>
+      [originalPaper "lines 227-247"
+        "combine sample variance with the selected finite-area model"
+        .reconstructedStep]
+  | .supplyFiniteAreaCalculation =>
+      [originalPaper "lines 244-274"
+        "supply equations (8)-(9) and their limiting approximation"
+        .reconstructedStep]
+  | .deriveInverseAreaEnhancement =>
+      [originalPaper "lines 270-274, 356-363"
+        "derive inverse-area enhancement beyond several correlation lengths"
+        .reconstructedStep]
+  | .stateIndependentPatchSetup =>
+      [originalPaper "lines 119-125"
+        "select the idealized multipole and independent-patch model"]
+  | .supplyIndependentPatchCalculation =>
+      [originalPaper "lines 119-127"
+        "supply equations (1)-(2) as a rough scaling argument"
+        .reconstructedStep]
+  | .derivePatchCoverageRequirement =>
+      [originalPaper "lines 128-131"
+        "derive the N greater than or approximately ell rule"
+        .reconstructedStep]
+  | .stateLinearScanSetup =>
+      [originalPaper "lines 276-307"
+        "replace circular coverage by simplified linear scan strategies"]
+  | .supplyLinearScanCalculation =>
+      [originalPaper "lines 281-315"
+        "supply equation (10), effective areas, and representative uncertainties"
+        .reconstructedStep]
+  | .deriveExperimentUncertainty =>
+      [originalPaper "lines 297-315"
+        "derive experiment-level squared and unsquared temperature uncertainties"
+        .reconstructedStep]
+  | .stateInterpretationAssessment =>
+      [originalPaper "lines 309-342"
+        "state the authors' phenomenological and methodological assessment"]
+  | .deriveQualifiedConclusion =>
+      [originalPaper "lines 326-342"
+        "retain possible reconciliation, transparency, and design uses as qualified conclusions"
+        .reconstructedStep]
+
+def steps : List (ArgumentStep StepId ClaimId) :=
+  rawSteps.map fun step => { step with sources := stepSources step.id }
+
+def ensembleAndRealizationRoute :
+    ArgumentRoute RouteId RouteKind StepId ClaimId :=
+  { id := .ensembleAndRealization
+    kind := .singleRealizationInference
+    dependsOn := []
+    steps := [.stateRealizationSetup, .deriveEnsembleDistinction]
+    outputs := [.realizationSetup, .ensembleDistinction] }
+
+def gaussianMomentsRoute :
+    ArgumentRoute RouteId RouteKind StepId ClaimId :=
+  { id := .gaussianMoments
+    kind := .gaussianEstimatorVariance
+    dependsOn := [.ensembleAndRealization]
+    steps :=
+      [.stateGaussianAssumption, .supplyGaussianMomentCalculation,
+        .statePrecisionIndependence, .deriveSampleVariance,
+        .realizeSharedSamplingVariance,
+        .excludeExactRecovery]
+    outputs :=
+      [.sampleVariance, .sharedVariance, .noExactRecovery] }
+
+def finiteAreaScalingRoute :
+    ArgumentRoute RouteId RouteKind StepId ClaimId :=
+  { id := .finiteAreaScaling
+    kind := .controlledSurveyAreaApproximation
+    dependsOn := [.gaussianMoments]
+    steps :=
+      [.stateFiniteAreaConditions, .deriveFiniteAreaSetup,
+        .supplyFiniteAreaCalculation,
+        .deriveInverseAreaEnhancement]
+    outputs := [.areaSetup, .areaScaling] }
+
+def independentPatchesRoute :
+    ArgumentRoute RouteId RouteKind StepId ClaimId :=
+  { id := .independentPatches
+    kind := .idealizedPatchCounting
+    dependsOn := [.gaussianMoments]
+    steps :=
+      [.stateIndependentPatchSetup, .supplyIndependentPatchCalculation,
+        .derivePatchCoverageRequirement]
+    outputs := [.patchSetup, .patchRequirement] }
+
+def linearScansRoute :
+    ArgumentRoute RouteId RouteKind StepId ClaimId :=
+  { id := .linearScans
+    kind := .experimentSpecificScanApproximation
+    dependsOn := [.finiteAreaScaling]
+    steps :=
+      [.stateLinearScanSetup, .supplyLinearScanCalculation,
+        .deriveExperimentUncertainty]
+    outputs := [.scanSetup, .experimentErrors] }
+
+def interpretationAndScopeRoute :
+    ArgumentRoute RouteId RouteKind StepId ClaimId :=
+  { id := .interpretationAndScope
+    kind := .qualifiedPhenomenologicalAssessment
+    dependsOn := [.linearScans]
+    steps :=
+      [.stateInterpretationAssessment, .deriveQualifiedConclusion]
+    outputs := [.assessment, .finalConclusion] }
+
+def routes : List (ArgumentRoute RouteId RouteKind StepId ClaimId) :=
+  [ensembleAndRealizationRoute, gaussianMomentsRoute,
+    finiteAreaScalingRoute, independentPatchesRoute,
+    linearScansRoute, interpretationAndScopeRoute]
+
+def argument : PaperArgument ClaimId StepId Atom :=
+  { title :=
+      "Scott-Srednicki-White 1993 sample variance in small-scale CMB experiments"
+    sources :=
+      [originalPaper "complete original v2 submission, lines 1-403"
+        "six-page Plain TeX paper and appended figure"]
+    claims := claims
+    steps := steps
+    mainConclusion := .finalConclusion }
+
+def routedArgument :
+    RoutedArgument ClaimId StepId Atom RouteId RouteKind :=
+  { argument := argument
+    routes := routes }
+
+theorem argument_wellFormed : argument.wellFormed = true := by
+  rfl
+
+theorem argument_auditable : argument.auditable = true := by
+  rfl
+
+theorem routes_wellFormed : routedArgument.wellFormed = true := by
+  rfl
+
+theorem routes_have_exact_predecessor_graph :
+    ensembleAndRealizationRoute.dependsOn = [] ∧
+      gaussianMomentsRoute.dependsOn = [.ensembleAndRealization] ∧
+      finiteAreaScalingRoute.dependsOn = [.gaussianMoments] ∧
+      independentPatchesRoute.dependsOn = [.gaussianMoments] ∧
+      linearScansRoute.dependsOn = [.finiteAreaScaling] ∧
+      interpretationAndScopeRoute.dependsOn = [.linearScans] := by
+  native_decide
+
+theorem source_inputs_are_independent_hypotheses :
+    argument.stepRule? .stateRealizationSetup =
+        some ([], .realizationSetup) ∧
+      argument.stepRule? .stateGaussianAssumption =
+        some ([], .gaussianInput) ∧
+      argument.stepRule? .supplyGaussianMomentCalculation =
+        some ([], .momentCalculation) ∧
+      argument.stepRule? .statePrecisionIndependence =
+        some ([], .precisionIndependence) ∧
+      argument.stepRule? .stateFiniteAreaConditions =
+        some ([], .areaConditions) ∧
+      argument.stepRule? .supplyFiniteAreaCalculation =
+        some ([], .areaCalculation) ∧
+      argument.stepRule? .stateIndependentPatchSetup =
+        some ([], .patchSetup) ∧
+      argument.stepRule? .supplyIndependentPatchCalculation =
+        some ([], .patchCalculation) ∧
+      argument.stepRule? .stateLinearScanSetup =
+        some ([], .scanSetup) ∧
+      argument.stepRule? .supplyLinearScanCalculation =
+        some ([], .scanCalculation) ∧
+      argument.stepRule? .stateInterpretationAssessment =
+        some ([], .assessment) := by
+  native_decide
+
+theorem result_steps_apply_exact_inputs :
+    argument.stepRule? .deriveEnsembleDistinction =
+        some ([.realizationSetup], .ensembleDistinction) ∧
+      argument.stepRule? .deriveSampleVariance =
+        some ([.realizationSetup, .gaussianInput, .momentCalculation,
+          .precisionIndependence], .sampleVariance) ∧
+      argument.stepRule? .realizeSharedSamplingVariance =
+        some ([.realizationSetup, .gaussianInput, .momentCalculation],
+          .sharedVariance) ∧
+      argument.stepRule? .excludeExactRecovery =
+        some ([.sharedVariance], .noExactRecovery) ∧
+      argument.stepRule? .deriveFiniteAreaSetup =
+        some ([.sampleVariance, .areaConditions], .areaSetup) ∧
+      argument.stepRule? .deriveInverseAreaEnhancement =
+        some ([.areaSetup, .areaCalculation], .areaScaling) ∧
+      argument.stepRule? .derivePatchCoverageRequirement =
+        some ([.sampleVariance, .patchSetup, .patchCalculation],
+          .patchRequirement) ∧
+      argument.stepRule? .deriveExperimentUncertainty =
+        some ([.areaScaling, .scanSetup, .scanCalculation],
+          .experimentErrors) ∧
+      argument.stepRule? .deriveQualifiedConclusion =
+        some ([.experimentErrors, .assessment], .finalConclusion) := by
+  native_decide
+
+theorem area_scaling_retains_controlled_approximation_status :
+    argument.ClaimReliesOnJustification
+        .areaScaling .controlledApproximation := by
+  decide
+
+theorem scan_uncertainties_retain_calculation_and_approximation_status :
+    argument.ClaimReliesOnJustification
+        .experimentErrors .controlledApproximation ∧
+      argument.ClaimReliesOnJustification
+        .experimentErrors .paperDerivation := by
+  decide
+
+theorem reconciliation_and_design_claims_retain_author_expectation_status :
+    argument.ClaimReliesOnJustification
+        .finalConclusion .authorExpectation ∧
+      argument.ClaimReliesOnJustification
+        .finalConclusion .interpretiveInference := by
+  decide
+
+end PhysicsLogic.Papers.ScottSrednickiWhite1993

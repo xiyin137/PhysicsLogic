@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Raychaudhuri's 1955 relativistic-cosmology paper.">
+  <title>Relativistic Cosmology I — The Logical Anatomy of Raychaudhuri 1955</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 141</span></div>
+      <p class="kicker">Formal reconstruction · dust congruence, local volume evolution, anisotropy and spin, nonspinning time scales, observational Λ freedom, finite-past focusing, static balance, and local spatial isotropy</p>
+      <h1>Relativistic Cosmology. I</h1>
+      <p class="subtitle">How local matter-congruence dynamics constrain anisotropic cosmology without assuming homogeneity or spatial symmetry</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Amal Kumar Raychaudhuri</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Raychaudhuri1955</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">For a timelike geodesic dust congruence governed only by Einstein gravity, the formalization retains equation (11) as the explicit normalized-G equality (1/G)(d²G/dt²) = (Λ - 4πρ - φ² + 2ω²)/3, with G<sup>6</sup> = −g and G<sup>3</sup> the local volume factor, together with density conservation, nonnegative anisotropy, zero-anisotropy/isotropic-expansion equivalence, zero-rotation/normal-congruence equivalence, and identification of rotation with spin. Anisotropy is interpreted attractively and spin repulsively. At fixed nonspinning comparison data, anisotropy cannot lengthen the interval; equality forces isotropic expansion. A separate observational branch says anisotropic models loosen the bound on Λ, so a longer age can arise from Λ freedom rather than anisotropy. Zero Λ plus explicit past contraction yields finite-past volume focusing. Static balance, the qualified Einstein-static classification, and local spatial isotropy remain separate results. Volume collapse is not promoted to curvature divergence.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">8 routes · 31 semantic claims · 31 sourced steps · 2 independent roots · 4 branches from general expansion · 1 observational-Λ child of the time comparison · 1 complete assembly · 1 grounded shared focusing adapter · 10 formal countermodels · 14 substantive source-graph and status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formalization begins from a local timelike geodesic dust congruence parametrized by comoving proper time. No homogeneity or spatial symmetry is postulated. A supplied coordinate and field-equation calculation gives the explicit equation-(11) sign structure, density conservation, the nonnegative anisotropy measure and its isotropic equality case, and the normal-congruence criterion for zero rotation. An interpretation identifies the rotation tensor with spin and distinguishes attractive anisotropy from repulsive spin. The general equation is explicitly not assumed integrable without further hypotheses.</p>
+        <p>Four branches follow the expansion result. The nonspinning comparison now retains equations (13)–(16) as a paper-local real-valued readout: the source variable G with G<sup>6</sup> = −g, the conservation law ρG<sup>3</sup> = C, the zero-spin evolution equation, its first integral, the ratio <code>Q = G/G_A</code>, the anisotropy accumulation <var>Theta</var>, and the elapsed-time square-root integral. The interval inequality and its equality case remain a separate supplied calculation; an observational child route then distinguishes additional Λ freedom from anisotropy itself. At zero Λ, nonnegative sources plus explicit initial contraction lead by supplied integrations to a finite-past zero, separately interpreted as focusing and as the paper’s initial singularity. The static and local-spatial-isotropy branches retain their own calculations and interpretations.</p>
+        <p>The scope is deliberately local and historical. Finite volume collapse is not promoted to a curvature-divergence theorem, the rotating case is not solved, and anisotropy without rotation is not claimed to cure the cosmological problems under discussion.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement below comes only from <code>Raychaudhuri1955.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Equation (11) is a value-level normalized-G equality. Equations (13)–(16) are a separate value-level readout with represented G, its derivatives, density, anisotropy-by-G, cosmological constant, assigned/comparison states, interval integral, and elapsed-time data. The conservation and differential equations apply on the regular G &gt; 0 region, not at the zero-volume boundary. An actual past-directed G-profile and explicit continuation now give a checked finite-zero calculation. The interval comparison, geometric interpretations, observational assessments, and curvature identities remain separate contracts. The formalization does not insert a modern tensor formula absent from its Lean definitions.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#expansion">2 · Local expansion</a>
+      <a href="#comparison">3 · Time-scale comparison</a>
+      <a href="#focusing">4 · Finite-past focusing</a>
+      <a href="#static-isotropy">5 · Static and isotropic branches</a>
+      <a href="#scope">6 · Scope and synthesis</a>
+      <a href="#shared-focusing">7 · Shared focusing semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>One local evolution result supports four specializations and a qualified observational assessment</h2></div>
+        <p class="lead dropcap">The general expansion route is the physical root. Once its local volume equation, conservation law, kinematical equivalences, source roles, and nonintegrability scope are established, the paper branches into a nonspinning time comparison, zero-Λ finite-past focusing, static classification, and local spatial isotropy. The observational-Λ route consumes the time-comparison result instead of competing with it. A second independent root states the paper’s negative scope.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>General local congruence dynamics</strong><span>dust · Einstein gravity · timelike geodesics · proper time · no homogeneity · volume equation and conservation</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ four specializations</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node entropy"><strong>Nonspinning time comparison</strong><span>same density/expansion/volume ratio · anisotropic interval ≤ isotropic interval · equality requires isotropy</span></div><div class="route-node extension"><strong>Observational Λ assessment</strong><span>additional anisotropic parameters loosen the Λ bound · longer age attributed to Λ freedom</span></div></div>
+            <div class="route-branch"><div class="route-node mode"><strong>Zero-Λ finite-past focusing</strong><span>positive volume · explicit past contraction · nonpositive second variation · finite-parameter zero</span></div></div>
+            <div class="route-branch"><div class="route-node extension"><strong>Static assessment</strong><span>density–Λ balance · Einstein-static classification · de Sitter outside geodesic matter setup</span></div></div>
+            <div class="route-branch"><div class="route-node extension"><strong>Local spatial isotropy</strong><span>zero rotation · isotropic expansion · spatial curvature criterion</span></div></div>
+          </div>
+          <div class="route-independent"><div class="route-node"><strong>Independent scope</strong><span>no anisotropy-only cure · no supplied nonsingular rotating model · no curvature-divergence result</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ assembly</div>
+          <div class="route-node conclusion"><strong>Complete paper result</strong><span>all six physical outputs plus exact negative scope</span></div>
+          <figcaption id="route-caption">Figure 1. Eight routes. The Λ assessment depends on the certified time comparison; the scope route remains independent; the complete route uses all seven prior certificates.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Congruence setup to local volume equation</td><td><span class="status paper-derivation">coordinate/field-equation calculation</span></td><td>The general physical setup alone does not supply the equation.</td></tr>
+          <tr><td>Equation terms to attractive/repulsive roles</td><td><span class="status interpretation">source-term interpretation</span></td><td>Rotation’s role is conditional on rotation being present.</td></tr>
+          <tr><td>General equation to solvable evolution</td><td><span class="status open">explicit open boundary</span></td><td>Arbitrary density, anisotropy, and rotation dependence requires further assumptions.</td></tr>
+          <tr><td>Interval inequality to isotropic maximality</td><td><span class="status interpretation">maximal-time interpretation</span></td><td>Fixed comparison data and no intermediate zero are required.</td></tr>
+          <tr><td>Longer anisotropic-family age to its cause</td><td><span class="status interpretation">observational interpretation</span></td><td>The gain comes from a less constrained Λ, not anisotropy at fixed Λ.</td></tr>
+          <tr><td>Nonpositive evolution to finite-past zero</td><td><span class="status paper-derivation">separate integration</span></td><td>Zero Λ and nonnegative sources do not themselves provide initial contraction.</td></tr>
+          <tr><td>Zero volume to focusing and singularity</td><td><span class="status interpretation">two explicit interpretations</span></td><td>Curvature divergence is not established.</td></tr>
+          <tr><td>Isotropic spatial Ricci to isotropic geometry</td><td><span class="status imported">imported 3D criterion</span></td><td>The local spatial result retains this external mathematical input.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="expansion">
+        <div class="section-head"><span class="section-number">02</span><h2>The volume evolution is local and does not assume a homogeneous universe</h2></div>
+        <p class="lead">The selected description is valid in its regime. Matter interacts only gravitationally and is governed by the selected Einstein equations. Its stress tensor has only the comoving density component, and its worldlines form a timelike geodesic congruence with no chaotic motion. The parameter is comoving proper time. Neither homogeneity nor spatial symmetry is assumed.</p>
+
+        <p>A supplied calculation derives equation (11) as an explicit real-valued equality: the normalized second derivative of the local volume is <code>(Lambda - 4 * pi * rho - phi^2 + 2 * omega^2) / 3</code>. <code>general_expansion_equation_retains_equation_11</code> exposes that equality without claiming a Lean reconstruction of the coordinate derivation. The zero-Lambda, zero-rotation, nonnegative-density, and nonnegative-anisotropy predicates now read those same values directly; <code>zero_lambda_nonspinning_nonnegative_sources_make_equation_11_rhs_nonpositive</code> checks the resulting sign consequence before the remaining past-direction evolution calculation is imported. The route also retains density conservation, vanishing anisotropy exactly when expansion is locally isotropic, and vanishing rotation exactly when the congruence is normal. A separate interpretation identifies the rotation tensor with spin, reads anisotropy as attractive, and reads spin as repulsive when present. The retained <code>GeneralEvolutionScope</code> says the unrestricted equation is not integrable without further assumptions.</p>
+
+        <div class="equation conclusion" id="eq-expansion">
+          local timelike geodesic matter congruence
+          + Einstein field equations
+          + comoving proper time
+          + no homogeneity or spatial-symmetry postulate
+          <br>
+          + calculated (1/G)(d²G/dt²) = (Λ - 4πρ - φ² + 2ω²)/3
+          and density conservation
+          ⇒ zero anisotropy ↔ isotropic expansion;
+          zero rotation ↔ normal congruence;
+          anisotropy is attractive and spin is repulsive.
+          <span class="condition"><code>field_equations_yield_general_local_expansion_dynamics</code>; equations (5)–(11), journal p. 1124</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>General expansion-dynamics theorem</span><span class="status paper-derivation">calculation + interpretation + scope</span></div><p>The result retains dust matter, the equation and conservation law, both kinematical equivalences, spin identification and source roles, and the explicit need for further assumptions before integration.</p><span class="source-anchor"><code>EstablishedExpansionDynamics</code></span></div>
+
+        <p><code>general_setup_does_not_supply_the_expansion_equation</code> gives a complete model of the physical setup in which the equation-calculation predicate is false. This guards the formal boundary between assumptions and coordinate calculation.</p>
+      </section>
+
+      <section id="comparison">
+        <div class="section-head"><span class="section-number">03</span><h2>Without rotation, anisotropy cannot lengthen the matched evolution interval</h2></div>
+        <p class="lead">The comparison route sets rotation to zero and selects an anisotropic profile together with a locally isotropic comparison profile. The two assigned states share density and expansion, have a fixed volume ratio, and contain no intermediate zero of the volume profile.</p>
+
+        <p>The selected readout first retains the paper's definition G<sup>6</sup> = −g and equation (13), ρG<sup>3</sup> = C, so G<sup>3</sup> is the local volume factor. Equation (14) is the zero-spin specialization of the normalized-G equation. Equation (15) retains the first integral relative to assigned state A, including the cosmological-constant term, conserved-density term, and the integral of φ²G dG. Equation (16) introduces Q = G/G<sub>A</sub>, retains Θ = (2/3)∫<sub>Q</sub><sup>1</sup>φ²Q dQ, and keeps the elapsed proper time as the integral of the inverse square root of the displayed bracket. Its domain keeps 0 &lt; Q<sub>B</sub> ≤ 1, nonnegative anisotropy, nonnegative Θ, and a positive radicand on the selected interval.</p>
+
+        <p>A supplied comparison then calculates both time intervals and gives the inequality: the anisotropic interval is no greater than the isotropic one. Equality forces the anisotropy measure to vanish and, through the established kinematical equivalence, forces locally isotropic expansion. A distinct interpretation reads the inequality as maximality of the isotropic time scale.</p>
+
+        <div class="equation conclusion" id="eq-time-comparison">
+          G<sup>6</sup> = −g, &nbsp; ρG<sup>3</sup> = C,
+          <br>
+          (1/G)d²G/dt² = (Λ − 4πρ − φ²)/3,
+          <br>
+          Ġ² − Ġ<sub>A</sub>² =
+          (Λ/3)(G² − G<sub>A</sub>²)
+          + (8πC/3)(1/G − 1/G<sub>A</sub>)
+          + (2/3)∫<sub>G</sub><sup>G<sub>A</sub></sup>φ²G dG,
+          <br>
+          Q = G/G<sub>A</sub>,
+          &nbsp; Θ(Q) = (2/3)∫<sub>Q</sub><sup>1</sup>φ²Q dQ,
+          <br>
+          τ<sub>AB</sub> = ∫<sub>Q<sub>B</sub></sub><sup>1</sup>
+          dQ / √[(Λ/3)(Q²−1) + (8πρ<sub>A</sub>/3Q)(1−Q)
+          + (Ġ/G)<sub>A</sub>² + Θ(Q)],
+          <br>
+          zero rotation + matched density, expansion, and assigned volume ratio
+          + no intermediate volume zero + isotropic comparison profile
+          <br>
+          ⇒ Δτ<sub>anisotropic</sub> ≤ Δτ<sub>isotropic</sub>
+          ⇒ the isotropic time scale is maximal;
+          equality ⇒ locally isotropic expansion.
+          <span class="condition"><code>nonspinning_time_scale_calculation_retains_equations_thirteen_through_sixteen</code> · <code>nonspinning_anisotropy_cannot_lengthen_the_time_scale</code>; equations (13)–(16), journal pp. 1124–1125</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Nonspinning time-scale theorem</span><span class="status interpretation">calculated inequality + equality case + maximality</span></div><p>The result retains the represented equations (13)–(16), matching setup, both interval formulas, the inequality, both equality implications, and maximality. The source-formula output is reconstructed from the checked expansion, comparison-setup, and time-scale-calculation premises rather than inferred from a named comparison result.</p><span class="source-anchor"><code>EstablishedNonspinningTimeScaleComparison</code> · <code>NonspinningTimeScaleSourceFormulaAt</code></span></div>
+
+        <p>The audit <code>comparison_retains_calculational_and_interpretive_inputs</code> confirms that both kinds of input remain visible in the output’s ancestry. <code>named_time_scale_comparison_does_not_supply_equations_thirteen_through_sixteen</code> blocks replacing the displayed formula chain with a bare named interval-comparison output.</p>
+
+        <h3>Why anisotropic models could nevertheless admit a longer age</h3>
+        <p>The paper then changes the comparison question. Isotropic second-order observations bound Λ, whereas anisotropic descriptions introduce extra parameters and do not leave the same precise bound. A larger allowed Λ can lengthen the time scale. The formal interpretation records that this gain is due to Λ freedom, not anisotropy itself; the additional arbitrary parameter reduces the model’s appeal; and at Λ = 0 anisotropy only decreases the time scale.</p>
+
+        <div class="equation conclusion" id="eq-lambda">
+          certified fixed-Λ time comparison
+          + isotropic observational bound on Λ
+          + additional anisotropic parameters
+          <br>
+          ⇒ less precise anisotropic bound on Λ
+          ⇒ larger Λ may lengthen the age
+          ⇒ gain attributed to Λ freedom, not anisotropy.
+          <span class="condition"><code>anisotropic_longer_time_scales_come_from_lambda_freedom</code>; following equation (16), journal p. 1125</span>
+          <span class="eqno">(2a)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Observational Λ-freedom assessment</span><span class="status interpretation">observational premise + calculation + interpretation</span></div><p>This route consumes the certified time comparison and preserves the distinction between changing anisotropy at fixed Λ and enlarging the allowed Λ range.</p><span class="source-anchor"><code>EstablishedLambdaFreedomAssessment</code></span></div>
+      </section>
+
+      <section id="focusing">
+        <div class="section-head"><span class="section-number">04</span><h2>Finite-past collapse requires initial contraction of G in addition to zero Λ and nonnegative sources</h2></div>
+        <p class="lead">The actual-profile calculation uses the positive scale G, whose cube G³ is the local spatial volume. With proper-time distance s increasing toward the past, <code>pastDirectedG</code> is G(t<sub>A</sub> − s). Positive present expansion gives a negative initial derivative of this past-directed profile. The zero-rotation equation, vanishing cosmological constant, and nonnegative density and anisotropy then make its second derivative nonpositive wherever G remains positive.</p>
+
+        <p><code>ActualPastGContinuationAt</code> explicitly supplies continuity up to the contraction bound, actual differentiability on the positive region, and agreement of the second derivative with the equation-(14) readout. The common focusing calculus then finds a finite zero of G and hence of G³. It does not apply a concavity statement about G directly to the volume G³, and it does not assume the differential equation remains regular at collapse.</p>
+
+        <div class="equation conclusion" id="eq-focusing">
+          G(t<sub>A</sub>) &gt; 0, Ġ(t<sub>A</sub>) &gt; 0
+          + zero-rotation equation (14) and Λ = 0
+          + nonnegative density and anisotropy on G &gt; 0
+          + actual continuous extension to G(t<sub>A</sub>)/Ġ(t<sub>A</sub>)
+          <br>
+          ⇒ the past-directed G has nonpositive second derivative while positive
+          ⇒ for some 0 &lt; s ≤ G(t<sub>A</sub>)/Ġ(t<sub>A</sub>),
+          G(t<sub>A</sub> − s) = 0 and G(t<sub>A</sub> − s)³ = 0.
+          <span class="condition"><code>actual_initial_expansion_becomes_past_contraction</code> · <code>actual_nonspinning_evolution_has_finite_past_volume_zero</code>; equations (11), (14), and after (16), journal pp. 1124–1125</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p><code>zero_lambda_and_nonnegative_sources_do_not_supply_contraction</code> demonstrates why the initial sign is indispensable: zero Λ, nonnegative density, and nonnegative anisotropy can all hold while the complete focusing setup fails.</p>
+
+        <p>The separate conservation control <code>regular_density_conservation_does_not_extend_to_zero_volume</code> retains positive conserved mass and ρG³ = C wherever G &gt; 0, while rejecting an extension of that equation to G = 0 with an ordinary finite real density. This is a domain test, not a claim that the control solves the full expansion equation.</p>
+
+        <h3>Two interpretations of the zero</h3>
+        <p>The actual scalar calculation yields finite separation and vanishing local volume. The paper's broader typed source route retains its explicit finite-collapse calculation. One bridge interprets the vanishing profile as focusing of the matter congruence; a second interprets it as the paper's initial singularity. Neither interpretation, nor curvature divergence, follows merely from the scalar zero.</p>
+
+        <div class="equation conclusion" id="eq-singularity">
+          finite-past local-volume zero
+          + volume-collapse/focusing interpretation
+          + initial-singularity interpretation
+          <br>
+          ⇒ established finite-past volume focusing
+          and the paper’s initial-singularity conclusion.
+          <span class="condition"><code>EstablishedFinitePastVolumeSingularity</code></span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Finite-past volume-singularity theorem</span><span class="status interpretation">integration + two interpretations</span></div><p>The result retains the full setup, equation, sign, finite separation, vanishing profile, congruence focusing, and initial-singularity identification.</p><span class="source-anchor"><code>zero_lambda_nonspinning_expansion_reaches_finite_past_zero</code></span></div>
+
+        <p>The audit <code>focusing_retains_calculation_and_singularity_interpretation</code> preserves both paper derivation and interpretation. More strongly, <code>finite_volume_collapse_does_not_establish_curvature_divergence</code> constructs the entire volume-singularity result while curvature divergence remains false.</p>
+      </section>
+
+      <section id="static-isotropy">
+        <div class="section-head"><span class="section-number">05</span><h2>Static balance and spatial isotropy are separate consequences of the general equation</h2></div>
+
+        <h3>Nonspinning static behavior</h3>
+        <p class="lead">For a locally static, nonrotating congruence, the calculated expansion equation is supplied to a balance calculation. It yields the necessary local density–cosmological-constant balance. A separate classification says that a globally static matter universe is Einstein static. The empty de Sitter qualification is retained separately: its static-coordinate time lines are outside the selected geodesic matter-congruence setup.</p>
+
+        <div class="equation conclusion" id="eq-static">
+          general expansion dynamics + zero rotation + local staticity
+          ⇒ local density–Λ balance;
+          <br>
+          global staticity
+          ⇒ Einstein-static classification;
+          empty de Sitter exception ⇒ outside geodesic matter setup.
+          <span class="condition"><code>nonspinning_static_behavior_requires_density_lambda_balance</code>; after equation (14), journal p. 1124</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Static-assessment theorem</span><span class="status interpretation">balance calculation + qualified classification</span></div><p>The result does not assert global staticity and does not treat empty de Sitter as a counterexample inside the matter assumptions.</p><span class="source-anchor"><code>EstablishedStaticAssessment</code></span></div>
+
+        <h3>Locally isotropic expansion</h3>
+        <p>In another branch, rotation vanishes and the expansion is locally isotropic. A supplied calculation derives a contracted spatial-curvature relation and isotropic local spatial Ricci curvature. An imported three-dimensional curvature criterion then yields isotropy of the local spatial geometry.</p>
+
+        <div class="equation conclusion" id="eq-isotropy">
+          zero rotation + locally isotropic expansion
+          + contracted spatial-curvature calculation
+          ⇒ isotropic local spatial Ricci tensor
+          <br>
+          + imported three-dimensional criterion
+          ⇒ locally isotropic spatial geometry.
+          <span class="condition"><code>isotropic_expansion_without_rotation_yields_local_spatial_isotropy</code>; equations (17)–(20), journal p. 1126</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Local spatial-isotropy theorem</span><span class="status imported">curvature calculation + imported criterion</span></div><p>The audit <code>local_isotropy_retains_imported_spatial_criterion</code> prevents the mathematical criterion from disappearing into the final statement.</p><span class="source-anchor"><code>EstablishedLocalSpatialIsotropy</code></span></div>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">06</span><h2>The paper’s negative scope is an independent route, not an afterthought</h2></div>
+        <p class="lead">The scope proposition contains three explicit non-results. Anisotropy alone does not resolve the cited cosmological difficulties; no rotating model supplying a nonsingular cosmology is established; and curvature divergence is not established in the selected spacetime.</p>
+
+        <div class="equation conclusion" id="eq-scope">
+          ¬ anisotropy-alone resolution
+          ∧ ¬ established nonsingular rotating cosmology
+          ∧ ¬ established curvature divergence
+          ⇒ exact paper scope.
+          <span class="condition"><code>ScopedCosmologicalAssessment</code>; Abstract and after equation (16)</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>The complete theorem takes expansion dynamics, time comparison, Λ-freedom assessment, finite-past volume singularity, static assessment, local spatial isotropy, and scope as seven explicit parameters and constructs their conjunction.</p>
+
+        <div class="equation conclusion" id="eq-complete">
+          local expansion dynamics
+          + nonspinning time comparison
+          + observational Λ-freedom assessment
+          + finite-past volume singularity
+          + static assessment
+          + local spatial isotropy
+          + negative scope
+          ⇒ complete Raychaudhuri paper result.
+          <span class="condition"><code>complete_raychaudhuri_logic_from_independent_routes</code></span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p><code>complete_result_has_no_reductio_dependency</code> verifies that the final result does not rely on a reductio hypothesis.</p>
+      </section>
+
+      <section id="shared-focusing">
+        <div class="section-head"><span class="section-number">07</span><h2>The zero-Λ branch realizes a grounded finite-parameter focusing theorem</h2></div>
+        <p class="lead">The shared focusing model selects the description, matter congruence, local section, local volume profile, past direction, present and collapse parameters, and regime. The paper’s setup realizes profile positivity and initial contraction; its evolution realizes nonpositive second variation; its integration realizes finite-parameter collapse; and the volume-collapse bridge realizes focusing. The output-led established theorem records that these facts hold together at the selected model rather than merely behind implication-valued calculations, and reconstructs the complete route afterward.</p>
+
+        <div class="equation conclusion" id="eq-shared">
+          exact selected congruence/profile data
+          + positive initially contracting profile
+          + nonpositive second variation
+          + finite-parameter vanishing
+          + collapse interpretation
+          ⇒ output-led established shared congruence focusing,
+          direct nonvacuous focusing,
+          and every shared focusing claim.
+          <span class="condition"><code>raychaudhuri_route_realizes_shared_congruence_focusing</code>, <code>raychaudhuri_route_exhibits_nonvacuous_shared_congruence_focusing</code>, and <code>established_raychaudhuri_focusing_realizes_every_shared_claim</code></span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Ordinary and source-sensitive finite-past focusing explanations</span><span class="status paper-derivation">zero-Λ nonspinning volume route</span></div><p>Established local expansion dynamics, the zero-cosmological-constant nonspinning setup, the volume-evolution and finite-past collapse calculations, and the volume-to-focusing interpretation realize a typed Raychaudhuri derivation. The ordinary structural theorem executes the shared route directly; the stronger source-sensitive theorem additionally exposes and uses that paper-specific derivation. Neither consumes the established focusing or finite-past-singularity endpoint.</p><span class="source-anchor"><code>RaychaudhuriCongruenceFocusingDerivationObtains</code> · <code>zero_lambda_source_inputs_realize_structural_congruence_focusing</code> · <code>zero_lambda_source_inputs_realize_source_structural_congruence_focusing</code> · Physical Review pp. 1124-1125</span></div>
+
+        <p>The interpretation places the model in local relativistic cosmology and the selected expanding matter cloud. Einstein-equation governance and timelike geodesic worldlines ground the theory side; the congruence and local-volume representation ground the world side. The grounded result transfers every shared claim to both.</p>
+
+        <div class="equation conclusion" id="eq-grounded">
+          established focusing
+          + local-relativistic-cosmology grounding
+          + selected-matter-cloud representation
+          ⇒ theory–model grounded focusing
+          ⇒ every shared claim transfers to theory and world.
+          <span class="condition"><code>raychaudhuri_route_establishes_grounded_shared_focusing</code> and <code>grounded_raychaudhuri_focusing_transfers_every_shared_claim</code></span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <p>This adapter concerns finite-parameter focusing of the timelike matter-volume profile. The primary module explicitly warns against identifying it with a null-area caustic calculation from another paper.</p>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Terms linked throughout the article resolve to these paper-local definitions and results.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-congruence" data-concept-definition><h3>Matter congruence</h3><p>The selected timelike geodesic dust worldlines governed by Einstein gravity and parametrized by comoving proper time.</p><span class="source-anchor"><code>GeneralCongruenceSetup</code></span></article>
+          <article class="concept-entry" id="concept-expansion" data-concept-definition><h3>Local expansion dynamics</h3><p>The calculated local-volume evolution and density conservation, kinematical equivalences, source interpretations, and nonintegrability scope.</p><span class="source-anchor"><code>EstablishedExpansionDynamics</code></span></article>
+          <article class="concept-entry" id="concept-anisotropy" data-concept-definition><h3>Anisotropy and spin</h3><p>Nonnegative anisotropy vanishes exactly for isotropic expansion; rotation vanishes exactly for a normal congruence and is identified with spin.</p><span class="source-anchor"><code>SourceTermInterpretation</code></span></article>
+          <article class="concept-entry" id="concept-time" data-concept-definition><h3>Nonspinning time comparison</h3><p>The matched-data result that the anisotropic interval does not exceed the isotropic interval.</p><span class="source-anchor"><code>EstablishedNonspinningTimeScaleComparison</code></span></article>
+          <article class="concept-entry" id="concept-lambda" data-concept-definition><h3>Observational Λ freedom</h3><p>The distinction between anisotropy at fixed Λ and a longer age obtained by loosening the observational bound on Λ.</p><span class="source-anchor"><code>EstablishedLambdaFreedomAssessment</code></span></article>
+          <article class="concept-entry" id="concept-focusing-setup" data-concept-definition><h3>Zero-Λ focusing setup</h3><p>A positive local volume with zero rotation and cosmological constant, nonnegative density and anisotropy, and explicit initial contraction toward the past.</p><span class="source-anchor"><code>ZeroLambdaNonspinningFocusingSetup</code></span></article>
+          <article class="concept-entry" id="concept-volume-zero" data-concept-definition><h3>Finite-past volume zero</h3><p>The supplied integration result that the local profile vanishes after finite parameter separation toward the past.</p><span class="source-anchor"><code>FinitePastVolumeCollapseCalculation</code></span></article>
+          <article class="concept-entry" id="concept-singularity" data-concept-definition><h3>Paper’s initial singularity</h3><p>The finite-past volume zero together with explicit congruence-focusing and initial-singularity interpretations.</p><span class="source-anchor"><code>EstablishedFinitePastVolumeSingularity</code></span></article>
+          <article class="concept-entry" id="concept-static" data-concept-definition><h3>Static assessment</h3><p>The local density–Λ balance, conditional Einstein-static classification, and explicit placement of empty de Sitter outside the geodesic matter setup.</p><span class="source-anchor"><code>EstablishedStaticAssessment</code></span></article>
+          <article class="concept-entry" id="concept-isotropy" data-concept-definition><h3>Local spatial isotropy</h3><p>The spatial-geometry result derived from zero rotation, isotropic expansion, calculated spatial Ricci isotropy, and an imported 3D criterion.</p><span class="source-anchor"><code>EstablishedLocalSpatialIsotropy</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Cosmological scope</h3><p>The three explicit non-results concerning anisotropy, rotating nonsingular models, and curvature divergence.</p><span class="source-anchor"><code>ScopedCosmologicalAssessment</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared congruence focusing</h3><p>The reusable finite-parameter focusing pattern realized and grounded by the zero-Λ branch.</p><span class="source-anchor"><code>sharedFocusingModel</code></span></article>
+          <article class="concept-entry" id="concept-complete" data-concept-definition><h3>Complete paper result</h3><p>The conjunction of six physical assessments and the exact negative scope.</p><span class="source-anchor"><code>CompletePaperResult</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, blocked shortcuts, and provenance</h2></div>
+        <p>The source map declares eight routes, thirty-one claims, and thirty-one sourced steps. Coverage interprets every atom, recovers each selected atom from the exact <code>ClaimsHold</code> premise map of its step, certifies each route from declared dependencies, and proves exhaustive realization. Route certificates witness dependency availability only.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Principal output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Expansion dynamics</td><td>—</td><td>General local volume evolution and source roles</td><td><span class="status interpretation">paper calculation + interpretation</span></td></tr>
+          <tr><td>Nonspinning time scale</td><td>Expansion</td><td>Anisotropic interval no greater; isotropic maximal</td><td><span class="status interpretation">integration + interpretation</span></td></tr>
+          <tr><td>Observational Λ freedom</td><td>Time scale</td><td>Longer age attributed to enlarged Λ freedom, not anisotropy</td><td><span class="status interpretation">observation + calculation + interpretation</span></td></tr>
+          <tr><td>Zero-Λ focusing</td><td>Expansion</td><td>Finite-past volume singularity; shared focusing</td><td><span class="status interpretation">evolution + integration + interpretations</span></td></tr>
+          <tr><td>Static assessment</td><td>Expansion</td><td>Density–Λ balance and qualified classification</td><td><span class="status paper-derivation">balance + interpretation</span></td></tr>
+          <tr><td>Local spatial isotropy</td><td>Expansion</td><td>Locally isotropic spatial geometry</td><td><span class="status imported">curvature calculation + imported criterion</span></td></tr>
+          <tr><td>Scope</td><td>—</td><td>Three negative scope claims</td><td><span class="status open">independent open boundary</span></td></tr>
+          <tr><td>Complete result</td><td>All seven prior routes</td><td>Seven-part conjunction</td><td><span class="status deduction">non-reductive assembly</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Expansion · <code>expansion_dynamics_route_is_semantically_realized</code></summary><div>Replays the general setup, expansion calculation, source interpretation, and nonintegrability scope from four declared premises.</div></details>
+        <details><summary>Time scale · <code>nonspinning_time_scale_route_is_semantically_realized</code></summary><div>Uses the expansion certificate only for availability, then recovers expansion, matched comparison setup, interval calculation, retained equations (13)–(16), and maximality interpretation from the checked step premises.</div></details>
+        <details><summary>Λ freedom · <code>lambda_freedom_route_is_semantically_realized</code></summary><div>Uses predecessor certificates only for availability, then recovers the time comparison, observational setup, enlarged-Λ calculation, and attribution interpretation from the declared premises.</div></details>
+        <details><summary>Focusing · <code>zero_lambda_focusing_route_is_semantically_realized</code></summary><div>Recovers expansion, zero-Λ setup, evolution, collapse, and both interpretations before deriving the finite-past result; a second premise-aware step projects that result to shared focusing.</div></details>
+        <details><summary>Static · <code>static_assessment_route_is_semantically_realized</code></summary><div>Recovers expansion, local static setup, balance calculation, and qualified global classification from the declared premises.</div></details>
+        <details><summary>Spatial isotropy · <code>local_spatial_isotropy_route_is_semantically_realized</code></summary><div>Recovers expansion, isotropic-expansion setup, curvature calculation, and imported criterion from the declared premises.</div></details>
+        <details><summary>Scope · <code>scope_route_is_semantically_realized</code></summary><div>Independently certifies the premise-free three-part negative scope.</div></details>
+        <details><summary>Complete result · <code>complete_result_route_is_semantically_realized</code></summary><div>Recovers all seven selected route outputs from the assembly step premise map before forming the exact conjunction.</div></details>
+
+        <h3>All thirty-one source-mapped claims</h3>
+        <table><thead><tr><th>Claim group</th><th>Primary anchor</th><th>Status</th></tr></thead><tbody>
+          <tr><td>General setup, equation and conservation, source roles, integration scope, expansion result</td><td>Journal pp. 1123–1124, equations (5)–(13)</td><td>Physical setup + calculation + interpretation + open scope</td></tr>
+          <tr><td>Comparison setup, equations (13)–(16), interval calculation, maximality, result</td><td>Journal pp. 1124–1125, equations (13)–(16)</td><td>Value-level formulas + calculation + interpretive inference</td></tr>
+          <tr><td>Λ setup, range calculation, interpretation, result</td><td>Journal p. 1125, following equation (16)</td><td>Observational premise + calculation + interpretation</td></tr>
+          <tr><td>Focusing setup, sign, collapse, two interpretations, result, shared focusing</td><td>Journal pp. 1124–1125, equations (11), (14), after (16)</td><td>Paper derivation + interpretations</td></tr>
+          <tr><td>Static setup, balance, classification, result</td><td>Journal p. 1124, after equation (14)</td><td>Calculation + qualified interpretation</td></tr>
+          <tr><td>Isotropy setup, curvature, criterion, result</td><td>Journal p. 1126, equations (17)–(20)</td><td>Calculation + imported result</td></tr>
+          <tr><td>Scope and complete result</td><td>Journal pp. 1123–1126</td><td>Open boundary + logical assembly</td></tr>
+        </tbody></table>
+
+        <h3>Ten formally blocked shortcuts and consistency witnesses</h3>
+        <table><thead><tr><th>Available facts</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Full general physical setup</td><td>Calculated expansion equation</td><td><code>general_setup_does_not_supply_the_expansion_equation</code></td></tr>
+          <tr><td>A named nonspinning time-scale comparison</td><td>Equations (13)–(16)</td><td><code>named_time_scale_comparison_does_not_supply_equations_thirteen_through_sixteen</code></td></tr>
+          <tr><td>Positive conserved mass and density conservation on G &gt; 0</td><td>The same finite-density equation at G = 0</td><td><code>regular_density_conservation_does_not_extend_to_zero_volume</code></td></tr>
+          <tr><td>Nonnegative density and anisotropy with positive rotation</td><td>Nonpositive equation-(11) evolution</td><td><code>nonnegative_density_and_anisotropy_do_not_force_nonpositive_equation_11_with_rotation</code></td></tr>
+          <tr><td>Zero Λ, nonnegative density and anisotropy</td><td>Initial contraction or complete focusing setup</td><td><code>zero_lambda_and_nonnegative_sources_do_not_supply_contraction</code></td></tr>
+          <tr><td>Finite-past volume singularity</td><td>Curvature divergence</td><td><code>finite_volume_collapse_does_not_establish_curvature_divergence</code></td></tr>
+          <tr><td>Fixed density, expansion, ratio, and isotropic comparison</td><td>Time comparison without the no-zero condition</td><td><code>fixed_comparison_data_do_not_replace_the_no_zero_condition</code></td></tr>
+          <tr><td>A larger Λ can lengthen the time scale</td><td>Anisotropy is the cause</td><td><code>a_larger_lambda_can_lengthen_time_without_anisotropy_being_the_cause</code></td></tr>
+          <tr><td>Local staticity and density–Λ balance</td><td>Global staticity</td><td><code>local_static_balance_does_not_establish_global_staticity</code></td></tr>
+          <tr><td>Zero rotation and locally isotropic expansion</td><td>Spatial curvature bridge</td><td><code>isotropic_expansion_setup_does_not_supply_the_curvature_bridge</code></td></tr>
+        </tbody></table>
+        <p>The ten witnesses retain the source's value-level distinctions. The named comparison selects two distinct times with positive <code>G_A = G_B = 1</code> and a nonnegative interval but has <code>rho G^3 = 1 != C = 0</code>. A separate positive-mass conservation profile obeys the law on <code>G &gt; 0</code> without extending it to zero volume. One timelike geodesic congruence has positive local volume and normalized acceleration one while the equation-(11) right-hand side is zero; its zero-Lambda, zero-spin, nonnegative-source specialization still has no past contraction. A finite positive interval takes volume from one to zero with no curvature-divergence witness, while fixed comparison density, expansion, and <code>G_A = 2</code>, <code>G_B = 1</code> leave the minimum intermediate volume zero. The larger-Lambda witness lengthens time from one to two while fixed-Lambda anisotropic and isotropic intervals remain equal. One local static region satisfies <code>Lambda = 4 pi rho</code> without global staticity, and one isotropically expanding region has no contracted-curvature or spatial-geometry calculation. No proposition pair or Unit-carrier truth table replaces these distinctions.</p>
+
+        <h3>Source-status audits</h3>
+        <p><code>routes_have_exact_predecessor_graph</code>, <code>calculation_and_interpretation_contracts_are_independent_hypotheses</code>, and <code>result_steps_apply_selected_setups_and_contracts</code> audit the graph itself. <code>comparison_route_exposes_time_scale_source_formula</code> checks the equation-(13)–(16) output, while <code>nonspinning_time_scale_route_exposes_source_formula</code> reconstructs it from the exact premise map. <code>comparison_and_focusing_are_siblings_before_lambda_assessment</code> prevents the Λ discussion from contaminating the zero-Λ focusing route. <code>dependent_routes_consume_certified_predecessor_outputs</code> and <code>complete_result_relies_on_every_substantive_route</code> audit inherited evidence. Status audits retain the comparison, Λ interpretation, nonintegrability scope, focusing interpretations, and imported spatial criterion. Policy rejects certificate-output extraction and checks that every nontrivial route recovers its exact selected claims before applying the named paper bridge.</p>
+
+        <h3>Shared-framework audit</h3>
+        <p><code>focusing_model_retains_paper_semantics</code> identifies the exact selected model. Paper-local setup and evolution realize the generic inputs; the finite-collapse calculation and focusing interpretation complete the route. <code>finite_past_singularity_realizes_shared_congruence_focusing</code> projects the already-established finite-past result into the shared endpoint for the source-map normalization step, while <code>raychaudhuri_route_exhibits_nonvacuous_shared_congruence_focusing</code> exposes setup, evolution, finite separation, vanishing, and focusing as one direct proposition. Grounding places it in local relativistic cosmology and the selected matter cloud, then transfers every shared claim.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source structure. <code>every_source_claim_has_semantics</code> covers all thirty-one claims, <code>all_routes_are_semantically_realizable</code> constructs the source-ordered route list from raw inputs, and <code>route_semantic_realization_is_exhaustive</code> covers all eight routes. Equation (11) and equations (13)–(16) are value-level propositions; later integrations, observational assessments, and curvature identities remain explicit theorem parameters.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>A. K. Raychaudhuri, <em>Relativistic Cosmology. I</em>, <em>Physical Review</em> 98 (1955), 1123–1126.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (35)</h3>
+            <p class="identifier-run"><code>actual_initial_expansion_becomes_past_contraction</code><span aria-hidden="true"> · </span><code>actual_nonspinning_evolution_has_finite_past_volume_zero</code><span aria-hidden="true"> · </span><code>named_time_scale_comparison_does_not_supply_equations_thirteen_through_sixteen</code><span aria-hidden="true"> · </span><code>regular_density_conservation_does_not_extend_to_zero_volume</code><span aria-hidden="true"> · </span><code>general_expansion_equation_retains_equation_11</code><span aria-hidden="true"> · </span><code>zero_lambda_nonspinning_nonnegative_sources_make_equation_11_rhs_nonpositive</code><span aria-hidden="true"> · </span><code>focusing_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>field_equations_yield_general_local_expansion_dynamics</code><span aria-hidden="true"> · </span><code>nonspinning_anisotropy_cannot_lengthen_the_time_scale</code><span aria-hidden="true"> · </span><code>nonspinning_time_scale_calculation_retains_equations_thirteen_through_sixteen</code><span aria-hidden="true"> · </span><code>anisotropic_longer_time_scales_come_from_lambda_freedom</code><span aria-hidden="true"> · </span><code>zero_lambda_nonspinning_expansion_reaches_finite_past_zero</code><span aria-hidden="true"> · </span><code>zero_lambda_setup_realizes_shared_congruence_setup</code><span aria-hidden="true"> · </span><code>zero_lambda_evolution_realizes_shared_focusing_evolution</code><span aria-hidden="true"> · </span><code>raychaudhuri_inputs_make_shared_focusing_route_applicable</code><span aria-hidden="true"> · </span><code>zero_lambda_source_inputs_realize_structural_congruence_focusing</code><span aria-hidden="true"> · </span><code>zero_lambda_source_inputs_realize_source_structural_congruence_focusing</code><span aria-hidden="true"> · </span><code>raychaudhuri_route_realizes_shared_congruence_focusing</code><span aria-hidden="true"> · </span><code>finite_past_singularity_realizes_shared_congruence_focusing</code><span aria-hidden="true"> · </span><code>raychaudhuri_route_exhibits_nonvacuous_shared_congruence_focusing</code><span aria-hidden="true"> · </span><code>established_raychaudhuri_focusing_realizes_every_shared_claim</code><span aria-hidden="true"> · </span><code>raychaudhuri_focusing_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>raychaudhuri_route_establishes_grounded_shared_focusing</code><span aria-hidden="true"> · </span><code>grounded_raychaudhuri_focusing_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>nonspinning_static_behavior_requires_density_lambda_balance</code><span aria-hidden="true"> · </span><code>isotropic_expansion_without_rotation_yields_local_spatial_isotropy</code><span aria-hidden="true"> · </span><code>complete_raychaudhuri_logic_from_independent_routes</code><span aria-hidden="true"> · </span><code>general_setup_does_not_supply_the_expansion_equation</code><span aria-hidden="true"> · </span><code>zero_lambda_and_nonnegative_sources_do_not_supply_contraction</code><span aria-hidden="true"> · </span><code>finite_volume_collapse_does_not_establish_curvature_divergence</code><span aria-hidden="true"> · </span><code>nonnegative_density_and_anisotropy_do_not_force_nonpositive_equation_11_with_rotation</code><span aria-hidden="true"> · </span><code>fixed_comparison_data_do_not_replace_the_no_zero_condition</code><span aria-hidden="true"> · </span><code>a_larger_lambda_can_lengthen_time_without_anisotropy_being_the_cause</code><span aria-hidden="true"> · </span><code>local_static_balance_does_not_establish_global_staticity</code><span aria-hidden="true"> · </span><code>isotropic_expansion_setup_does_not_supply_the_curvature_bridge</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (12)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>expansion_dynamics_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>nonspinning_time_scale_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>nonspinning_time_scale_route_exposes_source_formula</code><span aria-hidden="true"> · </span><code>lambda_freedom_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>zero_lambda_focusing_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>static_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>local_spatial_isotropy_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_result_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (17)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>dependent_setups_are_local_to_their_routes</code><span aria-hidden="true"> · </span><code>calculation_and_interpretation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>result_steps_apply_selected_setups_and_contracts</code><span aria-hidden="true"> · </span><code>comparison_and_focusing_are_siblings_before_lambda_assessment</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>comparison_retains_calculational_and_interpretive_inputs</code><span aria-hidden="true"> · </span><code>comparison_route_exposes_time_scale_source_formula</code><span aria-hidden="true"> · </span><code>lambda_assessment_retains_observational_and_interpretive_status</code><span aria-hidden="true"> · </span><code>expansion_result_retains_nonintegrability_scope</code><span aria-hidden="true"> · </span><code>focusing_retains_calculation_and_singularity_interpretation</code><span aria-hidden="true"> · </span><code>local_isotropy_retains_imported_spatial_criterion</code><span aria-hidden="true"> · </span><code>complete_result_has_no_reductio_dependency</code><span aria-hidden="true"> · </span><code>complete_result_relies_on_every_substantive_route</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (31)</h3>
+            <p class="identifier-run"><code>generalCongruenceSetup</code><span aria-hidden="true"> · </span><code>generalExpansionEquationCalculation</code><span aria-hidden="true"> · </span><code>sourceTermInterpretation</code><span aria-hidden="true"> · </span><code>generalEvolutionScope</code><span aria-hidden="true"> · </span><code>establishedExpansionDynamics</code><span aria-hidden="true"> · </span><code>nonspinningComparisonSetup</code><span aria-hidden="true"> · </span><code>timeScaleComparisonCalculation</code><span aria-hidden="true"> · </span><code>nonspinningTimeScaleSourceFormula</code><span aria-hidden="true"> · </span><code>maximalTimeScaleInterpretation</code><span aria-hidden="true"> · </span><code>nonspinningTimeScaleResult</code><span aria-hidden="true"> · </span><code>lambdaFreedomSetup</code><span aria-hidden="true"> · </span><code>lambdaFreedomCalculation</code><span aria-hidden="true"> · </span><code>lambdaFreedomInterpretation</code><span aria-hidden="true"> · </span><code>lambdaFreedomAssessment</code><span aria-hidden="true"> · </span><code>zeroLambdaNonspinningSetup</code><span aria-hidden="true"> · </span><code>nonpositiveEvolutionCalculation</code><span aria-hidden="true"> · </span><code>finitePastVolumeCollapseCalculation</code><span aria-hidden="true"> · </span><code>volumeCollapseFocusingInterpretation</code><span aria-hidden="true"> · </span><code>initialSingularityInterpretation</code><span aria-hidden="true"> · </span><code>finitePastVolumeSingularity</code><span aria-hidden="true"> · </span><code>sharedCongruenceFocusing</code><span aria-hidden="true"> · </span><code>staticNonspinningSetup</code><span aria-hidden="true"> · </span><code>staticBalanceCalculation</code><span aria-hidden="true"> · </span><code>globalStaticClassification</code><span aria-hidden="true"> · </span><code>staticAssessment</code><span aria-hidden="true"> · </span><code>isotropicExpansionSetup</code><span aria-hidden="true"> · </span><code>spatialCurvatureCalculation</code><span aria-hidden="true"> · </span><code>spatialIsotropyInterpretation</code><span aria-hidden="true"> · </span><code>localSpatialIsotropy</code><span aria-hidden="true"> · </span><code>paperScope</code><span aria-hidden="true"> · </span><code>completePaperResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (31)</h3>
+            <p class="identifier-run"><code>generalSetup</code><span aria-hidden="true"> · </span><code>expansionEquation</code><span aria-hidden="true"> · </span><code>sourceTerms</code><span aria-hidden="true"> · </span><code>evolutionScope</code><span aria-hidden="true"> · </span><code>expansionResult</code><span aria-hidden="true"> · </span><code>comparisonSetup</code><span aria-hidden="true"> · </span><code>timeScaleCalculation</code><span aria-hidden="true"> · </span><code>timeScaleSourceFormula</code><span aria-hidden="true"> · </span><code>maximalInterpretation</code><span aria-hidden="true"> · </span><code>comparisonResult</code><span aria-hidden="true"> · </span><code>lambdaSetup</code><span aria-hidden="true"> · </span><code>lambdaCalculation</code><span aria-hidden="true"> · </span><code>lambdaInterpretation</code><span aria-hidden="true"> · </span><code>lambdaResult</code><span aria-hidden="true"> · </span><code>focusingSetup</code><span aria-hidden="true"> · </span><code>nonpositiveEvolution</code><span aria-hidden="true"> · </span><code>finitePastCollapse</code><span aria-hidden="true"> · </span><code>focusingInterpretation</code><span aria-hidden="true"> · </span><code>singularityInterpretation</code><span aria-hidden="true"> · </span><code>focusingResult</code><span aria-hidden="true"> · </span><code>sharedFocusingResult</code><span aria-hidden="true"> · </span><code>staticSetup</code><span aria-hidden="true"> · </span><code>staticBalance</code><span aria-hidden="true"> · </span><code>staticClassification</code><span aria-hidden="true"> · </span><code>staticResult</code><span aria-hidden="true"> · </span><code>isotropySetup</code><span aria-hidden="true"> · </span><code>spatialCurvature</code><span aria-hidden="true"> · </span><code>spatialInterpretation</code><span aria-hidden="true"> · </span><code>isotropyResult</code><span aria-hidden="true"> · </span><code>scope</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (31)</h3>
+            <p class="identifier-run"><code>stateGeneralSetup</code><span aria-hidden="true"> · </span><code>supplyExpansionEquation</code><span aria-hidden="true"> · </span><code>interpretSourceTerms</code><span aria-hidden="true"> · </span><code>stateGeneralEvolutionScope</code><span aria-hidden="true"> · </span><code>deriveExpansionDynamics</code><span aria-hidden="true"> · </span><code>stateComparisonSetup</code><span aria-hidden="true"> · </span><code>supplyTimeScaleCalculation</code><span aria-hidden="true"> · </span><code>retainTimeScaleSourceFormula</code><span aria-hidden="true"> · </span><code>interpretMaximalTimeScale</code><span aria-hidden="true"> · </span><code>deriveComparisonResult</code><span aria-hidden="true"> · </span><code>stateLambdaFreedomSetup</code><span aria-hidden="true"> · </span><code>supplyLambdaFreedomCalculation</code><span aria-hidden="true"> · </span><code>supplyLambdaFreedomInterpretation</code><span aria-hidden="true"> · </span><code>deriveLambdaFreedomAssessment</code><span aria-hidden="true"> · </span><code>stateFocusingSetup</code><span aria-hidden="true"> · </span><code>supplyNonpositiveEvolution</code><span aria-hidden="true"> · </span><code>supplyFinitePastCollapse</code><span aria-hidden="true"> · </span><code>interpretVolumeCollapse</code><span aria-hidden="true"> · </span><code>interpretInitialSingularity</code><span aria-hidden="true"> · </span><code>deriveFinitePastSingularity</code><span aria-hidden="true"> · </span><code>realizeSharedFocusing</code><span aria-hidden="true"> · </span><code>stateStaticSetup</code><span aria-hidden="true"> · </span><code>supplyStaticBalance</code><span aria-hidden="true"> · </span><code>supplyGlobalClassification</code><span aria-hidden="true"> · </span><code>deriveStaticAssessment</code><span aria-hidden="true"> · </span><code>stateIsotropicExpansion</code><span aria-hidden="true"> · </span><code>supplySpatialCurvature</code><span aria-hidden="true"> · </span><code>interpretSpatialIsotropy</code><span aria-hidden="true"> · </span><code>deriveLocalSpatialIsotropy</code><span aria-hidden="true"> · </span><code>statePaperScope</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (8)</h3>
+            <p class="identifier-run"><code>expansionDynamics</code><span aria-hidden="true"> · </span><code>nonspinningTimeScale</code><span aria-hidden="true"> · </span><code>lambdaFreedomAssessment</code><span aria-hidden="true"> · </span><code>zeroLambdaFocusing</code><span aria-hidden="true"> · </span><code>staticAssessment</code><span aria-hidden="true"> · </span><code>localSpatialIsotropy</code><span aria-hidden="true"> · </span><code>scope</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (8)</h3>
+            <p class="identifier-run"><code>localCongruenceEvolution</code><span aria-hidden="true"> · </span><code>anisotropicIsotropicTimeComparison</code><span aria-hidden="true"> · </span><code>observationalLambdaFreedom</code><span aria-hidden="true"> · </span><code>finitePastVolumeCollapse</code><span aria-hidden="true"> · </span><code>nonspinningStaticClassification</code><span aria-hidden="true"> · </span><code>localSpatialGeometry</code><span aria-hidden="true"> · </span><code>qualifiedCosmologicalAssessment</code><span aria-hidden="true"> · </span><code>independentRouteComposition</code></p>
+          </div>
+        </div>
+      </details>
+          <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="expansionDynamics">
+        <h3 data-route-field="identifier"><code>expansionDynamics</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>localCongruenceEvolution</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateGeneralSetup</code>, <code>supplyExpansionEquation</code>, <code>interpretSourceTerms</code>, <code>stateGeneralEvolutionScope</code>, <code>deriveExpansionDynamics</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>expansionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="nonspinningTimeScale">
+        <h3 data-route-field="identifier"><code>nonspinningTimeScale</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>anisotropicIsotropicTimeComparison</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>expansionDynamics</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateComparisonSetup</code>, <code>supplyTimeScaleCalculation</code>, <code>retainTimeScaleSourceFormula</code>, <code>interpretMaximalTimeScale</code>, <code>deriveComparisonResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>timeScaleSourceFormula</code>, <code>comparisonResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="lambdaFreedomAssessment">
+        <h3 data-route-field="identifier"><code>lambdaFreedomAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>observationalLambdaFreedom</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>nonspinningTimeScale</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateLambdaFreedomSetup</code>, <code>supplyLambdaFreedomCalculation</code>, <code>supplyLambdaFreedomInterpretation</code>, <code>deriveLambdaFreedomAssessment</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>lambdaResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="zeroLambdaFocusing">
+        <h3 data-route-field="identifier"><code>zeroLambdaFocusing</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>finitePastVolumeCollapse</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>expansionDynamics</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFocusingSetup</code>, <code>supplyNonpositiveEvolution</code>, <code>supplyFinitePastCollapse</code>, <code>interpretVolumeCollapse</code>, <code>interpretInitialSingularity</code>, <code>deriveFinitePastSingularity</code>, <code>realizeSharedFocusing</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>focusingResult</code>, <code>sharedFocusingResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="staticAssessment">
+        <h3 data-route-field="identifier"><code>staticAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>nonspinningStaticClassification</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>expansionDynamics</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateStaticSetup</code>, <code>supplyStaticBalance</code>, <code>supplyGlobalClassification</code>, <code>deriveStaticAssessment</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>staticResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="localSpatialIsotropy">
+        <h3 data-route-field="identifier"><code>localSpatialIsotropy</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>localSpatialGeometry</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>expansionDynamics</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateIsotropicExpansion</code>, <code>supplySpatialCurvature</code>, <code>interpretSpatialIsotropy</code>, <code>deriveLocalSpatialIsotropy</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>isotropyResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scope">
+        <h3 data-route-field="identifier"><code>scope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedCosmologicalAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePaperScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scope</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeResult">
+        <h3 data-route-field="identifier"><code>completeResult</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>independentRouteComposition</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>expansionDynamics</code>, <code>nonspinningTimeScale</code>, <code>lambdaFreedomAssessment</code>, <code>zeroLambdaFocusing</code>, <code>staticAssessment</code>, <code>localSpatialIsotropy</code>, <code>scope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving eight routes, thirty-one claims, dust and regular-domain conservation semantics, explicit equation-(11) sign structure, value-level equations (13)–(16), anisotropy and rotation equivalences, nonspinning time-scale maximality and equality, observational Λ freedom, actual finite-past G and volume collapse, static and spatial-isotropy boundaries, exact negative scope, grounded shared focusing, independent countermodels, and explicit source-graph audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Raychaudhuri1955.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Raychaudhuri1955/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Raychaudhuri1955/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-congruence","label":"Object: matter congruence","terms":["Matter congruence","timelike geodesic matter worldlines","local timelike geodesic matter congruence","comoving proper time"]},
+      {"target":"concept-expansion","label":"Result: local expansion","terms":["Local expansion dynamics","general expansion dynamics","local volume evolution","general local expansion equation"]},
+      {"target":"concept-anisotropy","label":"Sources: anisotropy and rotation","terms":["Anisotropy and rotation","anisotropy acts attractively","rotation enters repulsively","source roles"]},
+      {"target":"concept-time","label":"Result: time comparison","terms":["Nonspinning time comparison","nonspinning time-scale theorem","isotropic time scale","anisotropic interval"]},
+      {"target":"concept-lambda","label":"Assessment: Lambda freedom","terms":["Observational Λ freedom","Λ-freedom assessment","cosmological-constant freedom","larger Λ"]},
+      {"target":"concept-focusing-setup","label":"Setup: zero-Lambda focusing","terms":["Zero-Λ focusing setup","focusing route","initial contraction","nonnegative density and anisotropy"]},
+      {"target":"concept-volume-zero","label":"Calculation: finite-past zero","terms":["Finite-past volume zero","finite-past zero","finite parameter separation","local volume vanishes"]},
+      {"target":"concept-singularity","label":"Interpretation: initial singularity","terms":["Paper’s initial singularity","finite-past volume singularity","initial-singularity conclusion","congruence focusing"]},
+      {"target":"concept-static","label":"Result: static assessment","terms":["Static assessment","density–cosmological-constant balance","Einstein static","empty de Sitter"]},
+      {"target":"concept-isotropy","label":"Result: spatial isotropy","terms":["Local spatial isotropy","locally isotropic spatial geometry","spatial Ricci","three-dimensional curvature criterion"]},
+      {"target":"concept-scope","label":"Scope: cosmological limits","terms":["Cosmological scope","negative scope","nonsingular rotating model","curvature divergence"]},
+      {"target":"concept-shared","label":"Framework: shared focusing","terms":["Shared congruence focusing","grounded shared focusing","shared focusing model","finite-parameter focusing"]},
+      {"target":"concept-complete","label":"Conclusion: complete result","terms":["Complete paper result","complete Raychaudhuri paper result","complete conjunction"]},
+      {"target":"eq-expansion","label":"Equation 1: local dynamics","terms":["no homogeneity","no spatial symmetry","Einstein field equations"]},
+      {"target":"eq-time-comparison","label":"Equation 2: time inequality","terms":["matched density","assigned volume ratio","no intermediate volume zero"]},
+      {"target":"eq-lambda","label":"Equation 2a: Lambda freedom","terms":["isotropic observational bound","additional anisotropic parameters","gain attributed to Λ freedom"]},
+      {"target":"eq-focusing","label":"Equation 3: finite-past zero","terms":["nonpositive second variation","V″","past-directed contraction"]},
+      {"target":"eq-singularity","label":"Equation 4: interpretations","terms":["volume-collapse/focusing interpretation","initial-singularity interpretation"]},
+      {"target":"eq-static","label":"Equation 5: static balance","terms":["local staticity","global staticity"]},
+      {"target":"eq-isotropy","label":"Equation 6: spatial geometry","terms":["locally isotropic expansion","contracted spatial-curvature calculation"]},
+      {"target":"eq-scope","label":"Equation 7: scope","terms":["anisotropy-alone resolution"]},
+      {"target":"eq-complete","label":"Equation 8: synthesis","terms":["six physical outputs"]},
+      {"target":"eq-shared","label":"Equation 9: shared focusing","terms":["positive initially contracting profile","collapse interpretation"]},
+      {"target":"eq-grounded","label":"Equation 10: grounded transfer","terms":["local-relativistic-cosmology grounding","selected-matter-cloud representation","theory and world"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

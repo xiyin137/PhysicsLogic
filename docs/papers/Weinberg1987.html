@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Weinberg's 1987 anthropic bound on positive vacuum energy.">
+  <title>Anthropic Bound on the Cosmological Constant — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 178</span></div>
+      <p class="kicker">Formal reconstruction · observer-conditioned selection, bound-system formation, nonlinear spherical collapse, rejection of a linear threshold, maximum perturbation strength, high-redshift quasar calibration, distinct cap-indexed intrinsic-vacuum distribution, missing-mass and age assessments, conditional explanatory failure, and deferred negative-vacuum and recollapsing cases</p>
+      <h1>Anthropic Bound on the Cosmological Constant</h1>
+      <p class="subtitle">How gravitational condensation bounds positive vacuum energy—and why a bound, a probability expectation, and an explanation are three different claims</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Steven Weinberg</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Weinberg1987</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">Within a continually expanding, spatially flat, matter-dominated big-bang model with initially small perturbations and positive vacuum energy in the collapse calculation, observer compatibility is tied to prior formation of a sufficiently large bound system. A nonlinear spherical-overdensity calculation makes condensation equivalent to vacuum density lying below 500/729 times the perturbation strength. A linear estimate instead gives the coefficient 2.97; Lean proves that the two thresholds differ for positive perturbation strength. Maximizing over the actual perturbation-strength distribution defines an anthropic cap. A sufficiently large condensation observed at redshift 4.5, together with the supplied redshift and numerical calculations, implies that this cap exceeds 550 times the present matter density. Only after introducing a distinct intrinsic vacuum-energy distribution and assuming it smooth and featureless below that same computed cap, with a natural Planck scale, does the paper expect the selected value to lie within one or two orders of the cap; possible missing-mass and cosmic-age benefits are a further assessment. If galaxy counts or higher-redshift condensations put the observed value at least three orders below the cap, the same expectation conditionally defeats the selection explanation for that intrinsic distribution. Negative vacuum energy, recollapsing cosmologies, the perturbation distribution, and the observational interpretation remain unresolved.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">7 routes · 26 semantic claims · 26 sourced steps · 41 primary theorems · 9 coverage theorems · 18 source-map audits · 5 physical-principle steps · 4 interpretive-inference steps · 7 paper-derivation steps · 3 imported-result steps · 2 controlled-approximation steps · 2 author-expectation steps · 2 open-obligation steps · 1 terminal-only shared nonlinear-collapse realization · 8 countermodels</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The argument starts with selection, not probability. Correct conditioning says that the selected world remains prior-admissible and observer-compatible and that its vacuum energy satisfies a selection bound. A separate physical bridge identifies observer compatibility with formation of a sufficiently large gravitationally bound system whose later evolution is insensitive to positive vacuum energy.</p>
+        <p>The quantitative core is nonlinear collapse. For a uniform spherical overdensity with a positively curved interior, the formalization retains Weinberg's printed equations (1)–(7): the perturbed Friedmann equation, vacuum-density conversion, mass conservation, early-time definition of the perturbation strength, curvature relation, minimum-expansion condition, and final 500/729 bound. The physical reduction connecting those formulas remains an imported calculation. A linearized estimate gives 2.97 and is formally shown not to reproduce the nonlinear threshold. A separate maximum-strength route consumes that nonlinear threshold before producing the anthropic cap; only then does the downstream high-redshift route turn a quasar at redshift 4.5 into the conclusion that the cap exceeds 550 times the present matter density.</p>
+        <p>No unique prediction follows from the cap alone. A near-cap expectation requires a distinct intrinsic vacuum-energy distribution, explicitly indexed by the cap produced from perturbation statistics, and retains the status of author expectation. The resulting missing-mass and cosmic-age benefits remain controlled assessments in the complete conclusion. Its explanatory verdict is conditional: evidence placing the value three orders or more below the cap would undermine the selection explanation for that intrinsic distribution. The final result carries both assessments and that conditional verdict together with explicit sign, recollapse, distributional, and observational limitations.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every cosmological premise, coefficient, inequality, bridge, observational statement, and qualifier below comes only from <code>Weinberg1987.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The nonlinear route retains equations (1)–(7) as value-level propositions tied to the selected world and perturbation; the physical Friedmann-to-collapse reduction, linear analysis, redshift conversion, and numerical evaluation remain named calculation hypotheses introduced independently in the source graph. Established propositions retain their applied physical outputs and printed formula package, not the implication-valued contracts. The perturbation distribution and intrinsic vacuum-energy distribution are separate typed objects; the intrinsic distribution and explanatory bridges are not hidden as mathematical consequences of the upper bound.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#selection">2 · Observer selection</a>
+      <a href="#collapse">3 · Collapse threshold</a>
+      <a href="#quasar">4 · Empirical cap</a>
+      <a href="#distribution">5 · Distribution and expectation</a>
+      <a href="#assessment">6 · Explanatory scope</a>
+      <a href="#shared-model">7 · Shared model</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Seven routes separate selection, collapse, cap conversion, observation, distribution, and explanation</h2></div>
+        <p class="lead dropcap">Observer selection and nonlinear collapse are independent roots. The linear comparison depends on the nonlinear route because it compares two thresholds. A separate maximum-strength route also depends on that nonlinear threshold before producing the anthropic cap; both the quasar route and the intrinsic-vacuum-distribution route depend on that cap. The explanatory assessment depends on all six earlier routes and assembles the qualified paper conclusion.</p>
+
+        <p><code>CosmologicalConstantTypes</code> leaves the model, world, perturbation, bound system, observation, perturbation-strength distribution, intrinsic vacuum-energy distribution, and selection condition abstract. <code>AnthropicBoundFramework</code> supplies numerical observables and proposition-valued physical relations. It stores no proof that a world is selected, a perturbation collapses, or an observed value is explained.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node mode"><strong>1 · Observer selection</strong><span>cosmological scope · correct conditioning · sound bound · bound-system criterion</span></div></div>
+            <div class="route-branch"><div class="route-node primary"><strong>2 · Nonlinear spherical collapse</strong><span>uniform overdensity · curved interior · Friedmann calculation · coefficient 500/729</span></div><div class="route-arrow" aria-hidden="true">↓ two descendants</div><div class="route-node extension"><strong>3 · Maximum-strength cap</strong><span>actual perturbation distribution · nonlinear threshold · anthropic cap</span></div><div class="route-arrow" aria-hidden="true">↓</div><div class="route-node entropy"><strong>4 · Quasar empirical bound</strong><span>collapse time · redshift 4.5 · factor 550</span></div><div class="route-node warning"><strong>5 · Rejected linear threshold</strong><span>coefficient 2.97 differs for every positive perturbation strength</span></div></div>
+            <div class="route-branch"><div class="route-node mode"><strong>6 · Intrinsic distribution</strong><span>distinct vacuum distribution · computed-cap dependency · smoothness and Planck scale · near-cap expectation</span></div></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">all six routes ↓</div>
+          <div class="route-node primary"><strong>7 · Explanatory assessment</strong><span>galaxy-count and higher-redshift challenges · conditional failure · negative-vacuum, recollapse, distributional, and observational scope</span></div>
+          <figcaption id="route-caption">Figure 1. Seven source-mapped routes. The anthropic cap is produced only after the nonlinear collapse threshold is combined with a maximum perturbation strength; the near-cap expectation adds a distribution; explanatory success adds still another interpretive criterion.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Ingredient</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Cosmological and bound-system premises, perturbation distribution, high-redshift observation, intrinsic-distribution premise</td><td><span class="status principle">physical principles</span></td><td>Five physical choices establish what is being conditioned, maximized, and observed.</td></tr>
+          <tr><td>Observer conditioning, near-cap bridge, and explanatory-failure bridge</td><td><span class="status interpretation">interpretive inference</span></td><td>Compatibility, likelihood, and explanation are not reduced to the collapse inequality.</td></tr>
+          <tr><td>Nonlinear collapse, linear analysis, redshift-time conversion</td><td><span class="status deferred">imported results</span></td><td>Their exact logical outputs are explicit hypotheses used downstream.</td></tr>
+          <tr><td>Spherical-overdensity setup and phenomenological benefit assessment</td><td><span class="status approximation">controlled approximations</span></td><td>Idealized collapse and possible phenomenological benefits retain their limited regimes.</td></tr>
+          <tr><td>Near-cap value and possible mass/age benefit</td><td><span class="status expectation">author expectations</span></td><td>No unique or high-probability value is derived from the upper bound alone.</td></tr>
+          <tr><td>Deferred cases and final qualified synthesis</td><td><span class="status open">open obligations</span></td><td>Negative vacuum energy, recollapse, distribution, and observational interpretation remain unsettled.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="selection">
+        <div class="section-head"><span class="section-number">02</span><h2>Correct conditioning and bound-system formation establish selection compatibility—not a unique vacuum value</h2></div>
+        <p class="lead"><code>ModelScope</code> selects a conventional, continually expanding, spatially flat big-bang model, matter dominated since recombination, with initially small perturbations and a stated model–world relation. <code>SelectedWorldConditioned</code>, <code>CorrectConditioning</code>, and <code>SelectionBoundSound</code> express the conditioning premises.</p>
+
+        <p><code>BoundSystemSelectionCriterion</code> is the physical bridge. Within the model scope, observer compatibility is equivalent to existence of a system that forms in the world, is sufficiently large for life, and is thereafter insensitive to the vacuum energy.</p>
+
+        <div class="equation conclusion" id="eq-selection">
+          correct observer conditioning + sound selection bound
+          + prior formation of a sufficiently large bound system
+          <br>
+          ⇒ prior admissibility + observer compatibility + allowed vacuum value
+          + existence of that bound system.
+          <span class="condition"><code>correct_conditioning_and_bound_system_criterion_establish_selection</code></span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>This is <code>SelectionConclusion</code>. The theorem <code>selected_world_makes_conditioning_nonvacuous</code> separately witnesses an actual conditioned world. The selected value is allowed by the condition, but the paper does not identify one value across every compatible world. The sound-bound countermodel retains two distinct positive vacuum energies, 100 and 200, both below the nonlinear cap 500 generated by perturbation strength 729; the empty countermodel has zero maximum perturbation strength and hence no compatible world. Together with <code>satisfying_a_permissive_bound_does_not_explain_the_selected_value</code>, these witnesses make the boundaries explicit.</p>
+      </section>
+
+      <section id="collapse">
+        <div class="section-head"><span class="section-number">03</span><h2>Nonlinear spherical collapse produces the bound; the linear coefficient is explicitly rejected</h2></div>
+        <p class="lead"><code>SphericalCollapseSetup</code> assumes the model scope, a uniform spherical overdensity, a positive-curvature interior, a smooth early-time branch, application of the Friedmann equation and mass conservation, positive perturbation strength, and positive vacuum energy.</p>
+
+        <p>The imported <code>NonlinearCollapseCalculation</code> makes gravitational condensation equivalent to <code>NonlinearCondensationBound</code>, but it now also carries a proof-free value readout for the printed calculation. The readout keeps a time-dependent scale factor, density, and overdensity; a one-sided early-time limit defines the perturbation strength; and explicit identifications tie its ρ<sub>V</sub> and ρ̃ back to the selected world and perturbation. The imported physics is the reduction between the displayed stages, not the equations themselves.</p>
+
+        <div class="equation conclusion" id="eq-nonlinear">
+          (da/dt)² + Δk = (8πG/3)a²(ρ + Δρ + ρ<sub>V</sub>),<br>
+          ρ<sub>V</sub> = Λ/(8πG), &nbsp; a³(ρ + Δρ) = const.,<br>
+          ρ̃ = lim<sub>t→0⁺</sub>(Δρ(t))³/ρ(t)²,<br>
+          Δk = lim<sub>t→0⁺</sub>[(40πG/9)a²(ρ + Δρ)<sup>2/3</sup>ρ̃<sup>1/3</sup>],<br>
+          ρ + Δρ = 2ρ<sub>V</sub> and
+          8πGρ<sub>V</sub><sup>1/3</sup>[(ρ + Δρ)/2]<sup>2/3</sup>a² &lt; Δk,<br>
+          therefore gravitational condensation
+          &nbsp;⇔&nbsp;
+          ρ<sub>V</sub> &lt; (500/729)ρ̃.
+          <span class="condition"><code>nonlinear_collapse_calculation_retains_original_equations_one_through_seven</code> · <code>selected_formula_package_retains_nonlinear_condensation_bound</code>; journal p. 2608 equations (1)–(7)</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p><code>nonlinear_spherical_collapse_yields_anthropic_condensation_bound</code> performs the checked application and returns <code>EstablishedNonlinearSphericalCollapse</code>: the setup, direct equivalence, and linked equations-(1)–(7) package, but not the calculation contract. <code>established_nonlinear_collapse_retains_original_equations_one_through_seven</code> exposes that package. <code>collapse_bound_retains_imported_calculation</code> audits that the source-mapped conclusion still relies on the imported computation, while <code>vacuous_nonlinear_calculation_does_not_establish_spherical_collapse</code> shows why the implication alone is insufficient.</p>
+
+        <p>The linear route supplies a different conditional estimate, with coefficient 297/100 = 2.97. For positive Δ, equality of the two thresholds would require 2.97 = 500/729, which arithmetic rules out.</p>
+
+        <div class="equation conclusion" id="eq-linear">
+          2.97 Δ ≠ (500/729) Δ
+          &nbsp;for Δ &gt; 0;
+          <br>
+          therefore the linear analysis does not recover the nonlinear collapse threshold.
+          <span class="condition"><code>positive_perturbation_separates_linear_and_nonlinear_thresholds</code></span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p><code>linear_analysis_bound_does_not_recover_nonlinear_collapse_threshold</code> consumes the established nonlinear result, applies the linear calculation, and retains both the direct linear estimate and coefficient mismatch in <code>LinearComparisonConclusion</code>. Neither calculation contract is stored in that terminal result, and no linear approximation is substituted for nonlinear condensation.</p>
+      </section>
+
+      <section id="quasar">
+        <div class="section-head"><span class="section-number">04</span><h2>The nonlinear threshold first becomes a cap; a high-redshift condensation then bounds that cap</h2></div>
+        <p class="lead"><code>PerturbationDistributionSetup</code> says that the selected distribution describes the actual perturbations, bounds the selected perturbation by a positive maximum strength, and has such a maximum. <code>MaximumStrengthAnthropicBoundCalculation</code> is not allowed to use that distribution alone: it also consumes <code>EstablishedNonlinearSphericalCollapse</code> before producing <code>MaximumStrengthAnthropicCapConclusion</code>.</p>
+
+        <div class="equation" id="eq-cap">
+          nonlinear collapse threshold + actual maximum perturbation strength
+          <br>
+          ⇒
+          ρ<sub>Λ,cap</sub> = (500/729) Δ<sub>max</sub>.
+          <span class="condition"><code>nonlinear_threshold_and_maximum_strength_establish_anthropic_cap</code></span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p><code>maximum_perturbation_distribution_does_not_supply_anthropic_cap_without_nonlinear_threshold</code> blocks the shortcut from a maximum alone to a cap. <code>HighRedshiftObservationSetup</code> then adds an observed sufficiently large condensation, its redshift, and positive present matter density. The imported collapse-time/redshift calculation consumes that observation together with the already selected perturbation distribution and gives</p>
+
+        <div class="equation" id="eq-redshift">
+          (500/729) Δ<sub>max</sub>
+          &gt; (π²/3) ρ<sub>m,0</sub>(1 + z)<sup>3</sup>.
+          <span class="condition"><code>CollapseTimeRedshiftCalculation</code></span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>For the encoded quasar redshift <code>quasarRedshift</code> = 9/2 = 4.5, the supplied numerical evaluation puts the right-hand side above <code>quasarLowerBoundFactor</code> = 550 times the present matter density. Transitivity with equation (4) yields</p>
+
+        <div class="equation conclusion" id="eq-quasar">
+          ρ<sub>Λ,cap</sub> &gt; 550 ρ<sub>m,0</sub>.
+          <span class="condition"><code>high_redshift_quasar_establishes_empirical_lower_bound_on_anthropic_cap</code></span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>The conclusion is a lower bound on how permissive the anthropic cap must be; it is not a lower bound on the observed vacuum energy.</p>
+      </section>
+
+      <section id="distribution">
+        <div class="section-head"><span class="section-number">05</span><h2>A near-cap expectation enters only after an intrinsic distribution is assumed</h2></div>
+        <p class="lead"><code>PerturbationDistributionSetup</code> and <code>IntrinsicVacuumDistributionAssumption</code> are deliberately different objects. The first supplies the maximum used to calculate the cap. The second says that a separate intrinsic vacuum-energy distribution is smooth and featureless below that computed cap and has a natural scale set by Planck physics. <code>computed_cap_and_intrinsic_distribution_establish_smooth_distribution_setup</code> combines the cap route with that additional premise; <code>NearBoundExpectationBridge</code> then interprets the setup as making a selected value within one or two orders of the same cap likely.</p>
+
+        <div class="equation conclusion" id="eq-expectation">
+          cap calculated from the actual perturbation distribution
+          + distinct smooth, featureless intrinsic vacuum distribution below that cap
+          + natural Planck scale
+          <br>
+          ⇒ expectation that the selected positive vacuum density lies within one or two orders of the cap.
+          <span class="condition"><code>smooth_intrinsic_distribution_supports_near_bound_expectation</code>; author expectation, not a distribution derived from the cap.</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p><code>smooth_distribution_setup_retains_cap_indexed_intrinsic_distribution</code> projects the exact cap-indexed premise, and <code>near_bound_expectation_retains_author_qualification</code> checks its epistemic status. <code>a_positive_upper_bound_does_not_fix_an_intrinsic_distribution</code> shows that the same positive bound admits distinct distributions. <code>an_anthropic_cap_and_planck_scale_do_not_supply_featureless_intrinsic_distribution</code> further shows that a calculated positive cap and Planck-scale premise still do not supply featurelessness.</p>
+
+        <p>A further controlled <code>PhenomenologicalBenefitCalculation</code> says that a near-cap value helps both missing-mass accounting and cosmic-age accounting. <code>near_bound_value_can_address_missing_mass_and_age_assessments</code> conjoins the expectation with those two possible benefits; it does not turn them into independent evidence for the distribution.</p>
+      </section>
+
+      <section id="assessment">
+        <div class="section-head"><span class="section-number">06</span><h2>Values far below the cap would conditionally defeat the selection explanation</h2></div>
+        <p class="lead"><code>ExplanatoryFailureBridge</code> says that, given the near-cap expectation, an observed value at least three orders below the bound is not explained by selection. The module defines <code>threeOrdersFactor</code> = 1000, while the “three orders below” relation itself remains a paper-local proposition.</p>
+
+        <p><code>GalaxyCountChallenge</code> and <code>HigherRedshiftChallenge</code> are two separate ways to establish that far-below-bound premise. The first uses galaxy counts; the second uses future higher-redshift condensations that would raise the cap.</p>
+
+        <div class="equation conclusion" id="eq-failure">
+          near-cap expectation
+          + evidence that the observed value is at least 10³ below the cap
+          <br>
+          ⇒ the selection mechanism does not explain the observed smallness.
+          <span class="condition">Conditional on either the galaxy-count or higher-redshift challenge; <code>observations_far_below_the_bound_conditionally_defeat_selection_explanation</code>.</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p><code>QualifiedScope</code> retains four unresolved items: negative vacuum energy is deferred, recollapsing cosmologies are deferred, the perturbation distribution is undetermined, and interpretation of the observations is unsettled. <code>complete_qualified_anthropic_bound_argument</code> combines selection, established nonlinear collapse, the applied linear comparison, the quasar cap, <code>DistributionAndBenefitConclusion</code> with both mass and age assessments, conditional explanatory failure, and this scope—nothing stronger. <code>final_conclusion_consumes_distribution_and_benefit_result</code> checks that the favorable assessment cannot disappear from the synthesis.</p>
+      </section>
+
+      <section id="shared-model">
+        <div class="section-head"><span class="section-number">07</span><h2>Raw and terminal nonlinear-collapse routes realize distinct shared roles</h2></div>
+        <p class="lead"><code>toSharedCollapseContext</code> maps the selected world, perturbation, and model into the shared cosmological-perturbation-collapse framework. The model scope supplies the background; the uniform spherical overdensity supplies perturbation representation; curved interior, smooth branch, Friedmann equation, mass conservation, and positivity supply applicability; Eq. (7) supplies the collapse criterion. The compatibility lane receives the established paper result. The source-sensitive lane instead reconstructs the paper-local spherical setup from the shared setup and applies the raw nonlinear calculation.</p>
+
+        <div class="equation conclusion" id="eq-shared">
+          established paper-local spherical collapse result
+          ⇒ established shared collapse criterion;
+          <br>
+          raw spherical setup + nonlinear calculation + separately satisfied Eq. (7)
+          ⇒ source-sensitive structural collapse explanation;
+          <br>
+          established criterion
+          ⇒ direct nonvacuous setup-and-equivalence proposition;
+          <br>
+          selected physical setup and representation + established criterion
+          ⇒ grounded criterion with every shared claim transferred to theory and world.
+          <span class="condition">The direct proposition retains setup and exact equivalence; it does not assert collapse, a perturbation distribution, observer selection, or the anthropic bound.</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p><code>collapse_model_retains_paper_semantics</code> is definitional, and <code>weinberg_inputs_realize_selected_collapse_setup</code> combines it with the paper's spherical setup before either applicability or grounding. <code>established_nonlinear_collapse_realizes_shared_collapse_calculation</code> projects the direct equivalence from <code>EstablishedNonlinearSphericalCollapse</code>. The established shared result stores the selected setup and equivalence; its implication-valued calculation and route are reconstructed. The ordinary route-first explanation is <code>weinberg_satisfied_bound_realizes_structural_collapse_explanation</code>.</p>
+        <p>For provenance, <code>WeinbergCollapseDerivationObtains</code> records only the p. 2608 spherical setup and nonlinear calculation. <code>shared_collapse_setup_recovers_spherical_setup</code>, <code>nonlinear_collapse_calculation_realizes_shared_collapse_calculation</code>, and <code>weinberg_source_inputs_make_shared_collapse_route_applicable</code> execute that raw route. <code>weinberg_source_inputs_realize_source_structural_collapse_explanation</code> then adds the separately satisfied bound without importing the anthropic cap, observer conditioning, redshift evidence, or vacuum prior. The independently constructed grounding consumes only the selected setup and representation. The final transfer covers all ten shared claims.</p>
+      </section>
+
+      <section id="concept-guide">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p class="lead">Concept references throughout the article are active. Selecting one returns to its paper-local explanation here or to the equation where it enters.</p>
+        <div class="concept-grid">
+          <article class="concept-card" id="concept-conditioning"><h3>Observer conditioning</h3><p>Restriction to worlds compatible with the selected condition while retaining prior admissibility and a sound parameter bound.</p></article>
+          <article class="concept-card" id="concept-bound-system"><h3>Bound-system criterion</h3><p>The physical identification of observer compatibility with prior formation of a sufficiently large gravitationally bound system.</p></article>
+          <article class="concept-card" id="concept-spherical"><h3>Spherical-overdensity model</h3><p>The controlled uniform-overdensity idealization with a positively curved interior and smooth early-time branch.</p></article>
+          <article class="concept-card" id="concept-nonlinear"><h3>Nonlinear condensation bound</h3><p>The imported collapse equivalence with coefficient 500/729.</p></article>
+          <article class="concept-card" id="concept-linear"><h3>Rejected linear threshold</h3><p>The coefficient 2.97 estimate that provably differs from the nonlinear threshold for positive perturbations.</p></article>
+          <article class="concept-card" id="concept-cap"><h3>Anthropic cap</h3><p>The upper bound formed by applying the nonlinear coefficient to the maximum perturbation strength.</p></article>
+          <article class="concept-card" id="concept-quasar"><h3>Quasar calibration</h3><p>The high-redshift route yielding a cap greater than 550 times present matter density.</p></article>
+          <article class="concept-card" id="concept-distribution"><h3>Intrinsic distribution</h3><p>A vacuum-energy distribution typed separately from the perturbation distribution and assumed smooth and featureless below the computed anthropic cap.</p></article>
+          <article class="concept-card" id="concept-near-cap"><h3>Near-cap expectation</h3><p>The author-qualified expectation of a selected value within one or two orders of the cap.</p></article>
+          <article class="concept-card" id="concept-benefits"><h3>Mass and age assessments</h3><p>The controlled claim that a near-cap value could help missing-mass and cosmic-age accounting.</p></article>
+          <article class="concept-card" id="concept-failure"><h3>Conditional explanatory failure</h3><p>The interpretive conclusion triggered if observations place the value at least three orders below the cap.</p></article>
+          <article class="concept-card" id="concept-scope"><h3>Deferred scope</h3><p>Negative vacuum energy, recollapsing universes, the perturbation distribution, and observational interpretation are left unresolved.</p></article>
+          <article class="concept-card" id="concept-grounding"><h3>Grounded collapse model</h3><p>The direct nonvacuous setup-and-equivalence criterion together with its explicit theory and world representation.</p></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger">
+        <div class="section-head"><span class="section-number">B</span><h2>Formal coverage ledger</h2></div>
+        <p class="lead">This appendix makes the prose auditable against every public source-map identifier and theorem. It is deliberately separate from the physics narrative.</p>
+
+        <h3>Seven routes and kinds</h3>
+        <table><thead><tr><th>Route</th><th>Kind</th><th>Dependencies</th><th>Outputs</th></tr></thead><tbody>
+          <tr><td><code>observerSelection</code></td><td><code>observerConditionedBound</code></td><td>none</td><td><code>selectedBound</code></td></tr>
+          <tr><td><code>nonlinearSphericalCollapse</code></td><td><code>nonlinearOverdensityCollapse</code></td><td>none</td><td><code>collapseSetup</code>, <code>nonlinearCalculation</code>, <code>nonlinearBound</code></td></tr>
+          <tr><td><code>maximumStrengthAnthropicCap</code></td><td><code>maximumPerturbationCapConversion</code></td><td><code>nonlinearSphericalCollapse</code></td><td><code>perturbationDistribution</code>, <code>anthropicCap</code></td></tr>
+          <tr><td><code>linearComparison</code></td><td><code>rejectedLinearThreshold</code></td><td><code>nonlinearSphericalCollapse</code></td><td><code>linearMismatch</code></td></tr>
+          <tr><td><code>quasarEmpiricalBound</code></td><td><code>redshiftCalibratedEmpiricalBound</code></td><td><code>maximumStrengthAnthropicCap</code></td><td><code>empiricalBound</code></td></tr>
+          <tr><td><code>intrinsicDistribution</code></td><td><code>distributionDependentExpectation</code></td><td><code>maximumStrengthAnthropicCap</code></td><td><code>expectation</code>, <code>distributionConclusion</code></td></tr>
+          <tr><td><code>explanatoryAssessment</code></td><td><code>conditionalExplanatoryFailure</code></td><td>all six earlier routes</td><td><code>explanatoryFailure</code>, <code>scope</code>, <code>finalConclusion</code></td></tr>
+        </tbody></table>
+
+        <h3>Twenty-five claims, atoms, and sourced steps</h3>
+        <table><thead><tr><th>Claim identifier</th><th>Semantic atom</th><th>Step</th><th>Status</th></tr></thead><tbody>
+          <tr><td><code>selectionSetup</code></td><td><code>modelAndSelectionSetup</code></td><td><code>stateSelectionSetup</code></td><td>physical principle</td></tr>
+          <tr><td><code>conditioning</code></td><td><code>conditioningInputs</code></td><td><code>stateConditioning</code></td><td>interpretive inference</td></tr>
+          <tr><td><code>systemCriterion</code></td><td><code>boundSystemCriterion</code></td><td><code>stateSystemCriterion</code></td><td>physical principle</td></tr>
+          <tr><td><code>selectedBound</code></td><td><code>selectionConclusion</code></td><td><code>deriveSelectedBound</code></td><td>paper derivation</td></tr>
+          <tr><td><code>collapseSetup</code></td><td><code>sphericalCollapseSetup</code></td><td><code>stateCollapseSetup</code></td><td>controlled approximation</td></tr>
+          <tr><td><code>nonlinearCalculation</code></td><td><code>nonlinearCollapseCalculation</code></td><td><code>supplyNonlinearCalculation</code></td><td>imported result</td></tr>
+          <tr><td><code>nonlinearBound</code></td><td><code>nonlinearCollapseBound</code></td><td><code>deriveNonlinearBound</code></td><td>paper derivation</td></tr>
+          <tr><td><code>perturbationDistribution</code></td><td><code>perturbationDistributionSetup</code></td><td><code>statePerturbationDistribution</code></td><td>physical principle</td></tr>
+          <tr><td><code>maximumCalculation</code></td><td><code>maximumStrengthBoundCalculation</code></td><td><code>supplyMaximumCalculation</code></td><td>paper derivation</td></tr>
+          <tr><td><code>anthropicCap</code></td><td><code>maximumStrengthAnthropicCap</code></td><td><code>deriveAnthropicCap</code></td><td>paper derivation</td></tr>
+          <tr><td><code>linearCalculation</code></td><td><code>linearAnalysisCalculation</code></td><td><code>supplyLinearCalculation</code></td><td>imported result</td></tr>
+          <tr><td><code>linearMismatch</code></td><td><code>linearThresholdMismatch</code></td><td><code>deriveLinearMismatch</code></td><td>paper derivation</td></tr>
+          <tr><td><code>redshiftSetup</code></td><td><code>highRedshiftSetup</code></td><td><code>stateRedshiftSetup</code></td><td>physical principle</td></tr>
+          <tr><td><code>redshiftCalculation</code></td><td><code>collapseTimeRedshiftCalculation</code></td><td><code>supplyRedshiftCalculation</code></td><td>imported result</td></tr>
+          <tr><td><code>numericalEvaluation</code></td><td><code>quasarNumericalEvaluation</code></td><td><code>supplyNumericalEvaluation</code></td><td>paper derivation</td></tr>
+          <tr><td><code>empiricalBound</code></td><td><code>quasarEmpiricalBound</code></td><td><code>deriveEmpiricalBound</code></td><td>paper derivation</td></tr>
+          <tr><td><code>intrinsicAssumption</code></td><td><code>intrinsicVacuumDistributionAssumption</code></td><td><code>stateIntrinsicAssumption</code></td><td>physical principle</td></tr>
+          <tr><td><code>distributionSetup</code></td><td><code>smoothDistributionSetup</code></td><td><code>deriveDistributionSetup</code></td><td>logical rule</td></tr>
+          <tr><td><code>expectationBridge</code></td><td><code>nearBoundExpectationBridge</code></td><td><code>stateExpectationBridge</code></td><td>interpretive inference</td></tr>
+          <tr><td><code>expectation</code></td><td><code>nearBoundExpectation</code></td><td><code>deriveExpectation</code></td><td>author expectation</td></tr>
+          <tr><td><code>benefitCalculation</code></td><td><code>phenomenologicalBenefitCalculation</code></td><td><code>supplyBenefitCalculation</code></td><td>controlled approximation</td></tr>
+          <tr><td><code>distributionConclusion</code></td><td><code>distributionAndBenefitConclusion</code></td><td><code>deriveDistributionConclusion</code></td><td>author expectation</td></tr>
+          <tr><td><code>failureInputs</code></td><td><code>explanatoryFailureInputs</code></td><td><code>stateFailureInputs</code></td><td>interpretive inference</td></tr>
+          <tr><td><code>explanatoryFailure</code></td><td><code>conditionalExplanatoryFailure</code></td><td><code>deriveExplanatoryFailure</code></td><td>interpretive inference</td></tr>
+          <tr><td><code>scope</code></td><td><code>qualifiedScope</code></td><td><code>stateScope</code></td><td>open obligation</td></tr>
+          <tr><td><code>finalConclusion</code></td><td><code>qualifiedPaperConclusion</code></td><td><code>assembleQualifiedConclusion</code></td><td>open obligation</td></tr>
+        </tbody></table>
+
+        <h3>Primary semantic theorems</h3>
+        <p><strong>Selection, collapse, observation, and assessment.</strong> <code>correct_conditioning_and_bound_system_criterion_establish_selection</code>, <code>original_formula_package_retains_equation_seven</code>, <code>selected_formula_package_retains_nonlinear_condensation_bound</code>, <code>nonlinear_collapse_calculation_retains_original_equations_one_through_seven</code>, <code>established_nonlinear_collapse_retains_original_equations_one_through_seven</code>, <code>nonlinear_spherical_collapse_yields_anthropic_condensation_bound</code>, <code>nonlinear_threshold_and_maximum_strength_establish_anthropic_cap</code>, <code>computed_cap_and_intrinsic_distribution_establish_smooth_distribution_setup</code>, <code>smooth_distribution_setup_retains_cap_indexed_intrinsic_distribution</code>, <code>positive_perturbation_separates_linear_and_nonlinear_thresholds</code>, <code>linear_analysis_bound_does_not_recover_nonlinear_collapse_threshold</code>, <code>high_redshift_quasar_establishes_empirical_lower_bound_on_anthropic_cap</code>, <code>smooth_intrinsic_distribution_supports_near_bound_expectation</code>, <code>near_bound_value_can_address_missing_mass_and_age_assessments</code>, <code>observations_far_below_the_bound_conditionally_defeat_selection_explanation</code>, and <code>complete_qualified_anthropic_bound_argument</code>.</p>
+
+        <p><strong>Shared collapse realization and grounding.</strong> <code>collapse_model_retains_paper_semantics</code>, <code>spherical_setup_realizes_shared_collapse_setup</code>, <code>weinberg_inputs_realize_selected_collapse_setup</code>, <code>shared_collapse_setup_recovers_spherical_setup</code>, <code>nonlinear_collapse_calculation_realizes_shared_collapse_calculation</code>, <code>weinberg_source_inputs_make_shared_collapse_route_applicable</code>, <code>established_nonlinear_collapse_realizes_shared_collapse_calculation</code>, <code>weinberg_inputs_make_shared_collapse_route_applicable</code>, <code>weinberg_route_realizes_shared_collapse_criterion</code>, <code>weinberg_route_exhibits_nonvacuous_shared_collapse_criterion</code>, <code>weinberg_satisfied_bound_realizes_structural_collapse_explanation</code>, <code>weinberg_source_inputs_realize_source_structural_collapse_explanation</code>, <code>weinberg_collapse_model_inputs_establish_theory_model_grounding</code>, <code>weinberg_route_establishes_grounded_collapse_criterion</code>, and <code>grounded_weinberg_collapse_criterion_transfers_every_shared_claim</code>.</p>
+
+        <p><strong>Eight paper-local countermodels.</strong> <code>empty_conditioning_agreement_does_not_identify_parameter</code>, <code>a_sound_selection_bound_need_not_identify_one_parameter</code>, <code>satisfying_a_permissive_bound_does_not_explain_the_selected_value</code>, <code>a_positive_upper_bound_does_not_fix_an_intrinsic_distribution</code>, <code>an_anthropic_cap_and_planck_scale_do_not_supply_featureless_intrinsic_distribution</code>, <code>maximum_perturbation_distribution_does_not_supply_anthropic_cap_without_nonlinear_threshold</code>, <code>named_nonlinear_collapse_output_does_not_supply_equations_one_through_seven</code>, and <code>vacuous_nonlinear_calculation_does_not_establish_spherical_collapse</code>.</p>
+        <p>The finite witnesses retain two distinct compatible vacuum-energy values and their nonlinear cap, the zero-perturbation empty case, the selected vacuum-energy value, anthropic cap, two-order near-bound factor, calculated cap and Planck vacuum scale, intrinsic-density values at zero and at the cap with allowed variation, a positive nonlinear spherical domain whose equation-(7) bound fails, and a separate zero-domain vacuity witness. An allowed value, featureless distribution, and established collapse route remain separate claims.</p>
+
+        <h3>Coverage and source-map audits</h3>
+        <p><code>every_source_claim_has_semantics</code> covers all twenty-five claims. The seven route certificates are <code>observer_selection_route_is_semantically_realized</code>, <code>nonlinear_spherical_collapse_route_is_semantically_realized</code>, <code>maximum_strength_anthropic_cap_route_is_semantically_realized</code>, <code>linear_comparison_route_is_semantically_realized</code>, <code>quasar_empirical_bound_route_is_semantically_realized</code>, <code>intrinsic_distribution_route_is_semantically_realized</code>, and <code>explanatory_assessment_route_is_semantically_realized</code>. <code>all_routes_are_semantically_realizable</code> reconstructs them from raw inputs, and <code>route_semantic_realization_is_exhaustive</code> covers every route constructor.</p>
+
+        <p>The source-structure checks are <code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, <code>routes_expose_exact_interfaces</code>, <code>early_source_contracts_are_independent_hypotheses</code>, <code>late_source_contracts_are_independent_hypotheses</code>, <code>result_steps_apply_exact_semantic_inputs</code>, <code>dependent_routes_consume_certified_predecessor_outputs</code>, <code>quasar_bound_route_requires_nonlinear_cap_conversion</code>, <code>intrinsic_distribution_route_requires_anthropic_cap_conversion</code>, <code>calculation_contracts_are_introduced_without_claimed_results</code>, and <code>final_conclusion_consumes_distribution_and_benefit_result</code>. The status checks are <code>collapse_bound_retains_imported_calculation</code>, <code>near_bound_expectation_retains_author_qualification</code>, <code>explanatory_failure_retains_interpretive_bridge</code>, and <code>final_conclusion_retains_open_scope</code>.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p>Lean checks retention of the value-level equations-(1)–(7) package and its rewrite to the selected nonlinear bound, the arithmetic separation of the linear and nonlinear coefficients, the nonlinear-threshold-to-cap dependency, the cap-to-intrinsic-distribution dependency, the typed distinction between perturbation and intrinsic vacuum distributions, independent contract/result discipline, retention of the mass-and-age result by the final conclusion, the compositions from every explicit hypothesis to each route output, the seven semantic route certificates, the terminal-only shared-collapse adapter, and the eight non-implications. It does not derive the Friedmann reduction, redshift, numerical, distributional, or explanatory premises internally.</p></div>
+
+        <h3>Lean-encoded numerical record</h3>
+        <p><code>nonlinearCollapseCoefficient</code> = 500/729; <code>linearCollapseCoefficient</code> = 297/100; <code>redshiftBoundCoefficient</code> = 1/3; <code>quasarRedshift</code> = 9/2; <code>quasarLowerBoundFactor</code> = 550; and <code>threeOrdersFactor</code> = 1000.</p>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>Steven Weinberg, <em>Anthropic Bound on the Cosmological Constant</em>, <em>Physical Review Letters</em> 59 (1987), 2607–2610.</p>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (41)</h3><p class="identifier-run"><code>original_formula_package_retains_equation_seven</code>, <code>selected_world_makes_conditioning_nonvacuous</code>, <code>correct_conditioning_and_bound_system_criterion_establish_selection</code>, <code>selected_formula_package_retains_nonlinear_condensation_bound</code>, <code>nonlinear_spherical_collapse_yields_anthropic_condensation_bound</code>, <code>nonlinear_collapse_calculation_retains_original_equations_one_through_seven</code>, <code>established_nonlinear_collapse_retains_original_equations_one_through_seven</code>, <code>collapse_model_retains_paper_semantics</code>, <code>spherical_setup_realizes_shared_collapse_setup</code>, <code>weinberg_inputs_realize_selected_collapse_setup</code>, <code>shared_collapse_setup_recovers_spherical_setup</code>, <code>nonlinear_collapse_calculation_realizes_shared_collapse_calculation</code>, <code>weinberg_source_inputs_make_shared_collapse_route_applicable</code>, <code>established_nonlinear_collapse_realizes_shared_collapse_calculation</code>, <code>weinberg_inputs_make_shared_collapse_route_applicable</code>, <code>weinberg_route_realizes_shared_collapse_criterion</code>, <code>weinberg_route_exhibits_nonvacuous_shared_collapse_criterion</code>, <code>weinberg_satisfied_bound_realizes_structural_collapse_explanation</code>, <code>weinberg_source_inputs_realize_source_structural_collapse_explanation</code>, <code>weinberg_collapse_model_inputs_establish_theory_model_grounding</code>, <code>weinberg_route_establishes_grounded_collapse_criterion</code>, <code>grounded_weinberg_collapse_criterion_transfers_every_shared_claim</code>, <code>positive_perturbation_separates_linear_and_nonlinear_thresholds</code>, <code>linear_analysis_bound_does_not_recover_nonlinear_collapse_threshold</code>, <code>nonlinear_threshold_and_maximum_strength_establish_anthropic_cap</code>, <code>high_redshift_quasar_establishes_empirical_lower_bound_on_anthropic_cap</code>, <code>computed_cap_and_intrinsic_distribution_establish_smooth_distribution_setup</code>, <code>smooth_distribution_setup_retains_cap_indexed_intrinsic_distribution</code>, <code>smooth_intrinsic_distribution_supports_near_bound_expectation</code>, <code>near_bound_value_can_address_missing_mass_and_age_assessments</code>, <code>observations_far_below_the_bound_conditionally_defeat_selection_explanation</code>, <code>complete_qualified_anthropic_bound_argument</code>, <code>a_sound_selection_bound_need_not_identify_one_parameter</code>, <code>empty_conditioning_agreement_does_not_identify_parameter</code>, <code>satisfying_a_permissive_bound_does_not_explain_the_selected_value</code>, <code>a_positive_upper_bound_does_not_fix_an_intrinsic_distribution</code>, <code>an_anthropic_cap_and_planck_scale_do_not_supply_featureless_intrinsic_distribution</code>, <code>maximum_perturbation_distribution_does_not_supply_anthropic_cap_without_nonlinear_threshold</code>, <code>weinberg_realizes_shared_collapse_distribution_boundary</code>, <code>named_nonlinear_collapse_output_does_not_supply_equations_one_through_seven</code>, <code>vacuous_nonlinear_calculation_does_not_establish_spherical_collapse</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (9)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>observer_selection_route_is_semantically_realized</code>, <code>nonlinear_spherical_collapse_route_is_semantically_realized</code>, <code>maximum_strength_anthropic_cap_route_is_semantically_realized</code>, <code>linear_comparison_route_is_semantically_realized</code>, <code>quasar_empirical_bound_route_is_semantically_realized</code>, <code>intrinsic_distribution_route_is_semantically_realized</code>, <code>explanatory_assessment_route_is_semantically_realized</code>, <code>all_routes_are_semantically_realizable</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (18)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, <code>routes_expose_exact_interfaces</code>, <code>early_source_contracts_are_independent_hypotheses</code>, <code>late_source_contracts_are_independent_hypotheses</code>, <code>result_steps_apply_exact_semantic_inputs</code>, <code>dependent_routes_consume_certified_predecessor_outputs</code>, <code>quasar_bound_route_requires_nonlinear_cap_conversion</code>, <code>intrinsic_distribution_route_requires_anthropic_cap_conversion</code>, <code>collapse_bound_retains_imported_calculation</code>, <code>calculation_contracts_are_introduced_without_claimed_results</code>, <code>final_conclusion_consumes_distribution_and_benefit_result</code>, <code>near_bound_expectation_retains_author_qualification</code>, <code>explanatory_failure_retains_interpretive_bridge</code>, <code>final_conclusion_retains_open_scope</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (26)</h3><p class="identifier-run"><code>modelAndSelectionSetup</code>, <code>conditioningInputs</code>, <code>boundSystemCriterion</code>, <code>selectionConclusion</code>, <code>sphericalCollapseSetup</code>, <code>nonlinearCollapseCalculation</code>, <code>nonlinearCollapseBound</code>, <code>perturbationDistributionSetup</code>, <code>maximumStrengthBoundCalculation</code>, <code>maximumStrengthAnthropicCap</code>, <code>linearAnalysisCalculation</code>, <code>linearThresholdMismatch</code>, <code>highRedshiftSetup</code>, <code>collapseTimeRedshiftCalculation</code>, <code>quasarNumericalEvaluation</code>, <code>quasarEmpiricalBound</code>, <code>intrinsicVacuumDistributionAssumption</code>, <code>smoothDistributionSetup</code>, <code>nearBoundExpectationBridge</code>, <code>nearBoundExpectation</code>, <code>phenomenologicalBenefitCalculation</code>, <code>distributionAndBenefitConclusion</code>, <code>explanatoryFailureInputs</code>, <code>conditionalExplanatoryFailure</code>, <code>qualifiedScope</code>, <code>qualifiedPaperConclusion</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (26)</h3><p class="identifier-run"><code>selectionSetup</code>, <code>conditioning</code>, <code>systemCriterion</code>, <code>selectedBound</code>, <code>collapseSetup</code>, <code>nonlinearCalculation</code>, <code>nonlinearBound</code>, <code>perturbationDistribution</code>, <code>maximumCalculation</code>, <code>anthropicCap</code>, <code>linearCalculation</code>, <code>linearMismatch</code>, <code>redshiftSetup</code>, <code>redshiftCalculation</code>, <code>numericalEvaluation</code>, <code>empiricalBound</code>, <code>intrinsicAssumption</code>, <code>distributionSetup</code>, <code>expectationBridge</code>, <code>expectation</code>, <code>benefitCalculation</code>, <code>distributionConclusion</code>, <code>failureInputs</code>, <code>explanatoryFailure</code>, <code>scope</code>, <code>finalConclusion</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (26)</h3><p class="identifier-run"><code>stateSelectionSetup</code>, <code>stateConditioning</code>, <code>stateSystemCriterion</code>, <code>deriveSelectedBound</code>, <code>stateCollapseSetup</code>, <code>supplyNonlinearCalculation</code>, <code>deriveNonlinearBound</code>, <code>statePerturbationDistribution</code>, <code>supplyMaximumCalculation</code>, <code>deriveAnthropicCap</code>, <code>supplyLinearCalculation</code>, <code>deriveLinearMismatch</code>, <code>stateRedshiftSetup</code>, <code>supplyRedshiftCalculation</code>, <code>supplyNumericalEvaluation</code>, <code>deriveEmpiricalBound</code>, <code>stateIntrinsicAssumption</code>, <code>deriveDistributionSetup</code>, <code>stateExpectationBridge</code>, <code>deriveExpectation</code>, <code>supplyBenefitCalculation</code>, <code>deriveDistributionConclusion</code>, <code>stateFailureInputs</code>, <code>deriveExplanatoryFailure</code>, <code>stateScope</code>, <code>assembleQualifiedConclusion</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (7)</h3><p class="identifier-run"><code>observerSelection</code>, <code>nonlinearSphericalCollapse</code>, <code>maximumStrengthAnthropicCap</code>, <code>linearComparison</code>, <code>quasarEmpiricalBound</code>, <code>intrinsicDistribution</code>, <code>explanatoryAssessment</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (7)</h3><p class="identifier-run"><code>observerConditionedBound</code>, <code>nonlinearOverdensityCollapse</code>, <code>maximumPerturbationCapConversion</code>, <code>rejectedLinearThreshold</code>, <code>redshiftCalibratedEmpiricalBound</code>, <code>distributionDependentExpectation</code>, <code>conditionalExplanatoryFailure</code></p></div>
+      </section>
+    </section>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="observerSelection">
+        <h3 data-route-field="identifier"><code>observerSelection</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>observerConditionedBound</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSelectionSetup</code>, <code>stateConditioning</code>, <code>stateSystemCriterion</code>, <code>deriveSelectedBound</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>selectedBound</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="nonlinearSphericalCollapse">
+        <h3 data-route-field="identifier"><code>nonlinearSphericalCollapse</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>nonlinearOverdensityCollapse</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCollapseSetup</code>, <code>supplyNonlinearCalculation</code>, <code>deriveNonlinearBound</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>nonlinearBound</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="maximumStrengthAnthropicCap">
+        <h3 data-route-field="identifier"><code>maximumStrengthAnthropicCap</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>maximumPerturbationCapConversion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>nonlinearSphericalCollapse</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePerturbationDistribution</code>, <code>supplyMaximumCalculation</code>, <code>deriveAnthropicCap</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>perturbationDistribution</code>, <code>anthropicCap</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="linearComparison">
+        <h3 data-route-field="identifier"><code>linearComparison</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>rejectedLinearThreshold</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>nonlinearSphericalCollapse</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyLinearCalculation</code>, <code>deriveLinearMismatch</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>linearMismatch</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="quasarEmpiricalBound">
+        <h3 data-route-field="identifier"><code>quasarEmpiricalBound</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>redshiftCalibratedEmpiricalBound</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>maximumStrengthAnthropicCap</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRedshiftSetup</code>, <code>supplyRedshiftCalculation</code>, <code>supplyNumericalEvaluation</code>, <code>deriveEmpiricalBound</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>empiricalBound</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="intrinsicDistribution">
+        <h3 data-route-field="identifier"><code>intrinsicDistribution</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>distributionDependentExpectation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>maximumStrengthAnthropicCap</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateIntrinsicAssumption</code>, <code>deriveDistributionSetup</code>, <code>stateExpectationBridge</code>, <code>deriveExpectation</code>, <code>supplyBenefitCalculation</code>, <code>deriveDistributionConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>distributionConclusion</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="explanatoryAssessment">
+        <h3 data-route-field="identifier"><code>explanatoryAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conditionalExplanatoryFailure</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>observerSelection</code>, <code>nonlinearSphericalCollapse</code>, <code>linearComparison</code>, <code>quasarEmpiricalBound</code>, <code>intrinsicDistribution</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFailureInputs</code>, <code>deriveExplanatoryFailure</code>, <code>stateScope</code>, <code>assembleQualifiedConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>finalConclusion</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition preserves seven routes, twenty-five claims and sourced steps, the observer-selection bridge, terminal nonlinear collapse result, maximum-strength cap conversion, applied and rejected linear estimate, quasar calibration, distinct cap-indexed intrinsic-vacuum distribution, retained missing-mass and age assessments, conditional explanatory verdict, terminal-only shared collapse model, all deferred scope, and all eight countermodels.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Weinberg1987.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Weinberg1987/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Weinberg1987/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-conditioning","label":"Selection: observer conditioning","terms":["observer conditioning","correct conditioning","observer compatibility","conditioned world"]},
+      {"target":"concept-bound-system","label":"Bridge: bound-system formation","terms":["bound-system criterion","bound system","sufficiently large bound system","bound-system formation"]},
+      {"target":"concept-spherical","label":"Model: spherical overdensity","terms":["spherical-overdensity model","spherical overdensity","uniform spherical overdensity","positive-curvature interior"]},
+      {"target":"concept-nonlinear","label":"Result: nonlinear collapse","terms":["nonlinear condensation bound","nonlinear collapse threshold","nonlinear spherical collapse","coefficient 500/729"]},
+      {"target":"concept-linear","label":"Comparison: linear threshold","terms":["rejected linear threshold","linear estimate","linear threshold","coefficient 2.97"]},
+      {"target":"concept-cap","label":"Bound: anthropic cap","terms":["anthropic cap","anthropic upper bound","maximum perturbation strength","cap"]},
+      {"target":"concept-quasar","label":"Observation: quasar calibration","terms":["quasar calibration","high-redshift quasar","redshift 4.5","factor 550"]},
+      {"target":"concept-distribution","label":"Assumption: intrinsic distribution","terms":["intrinsic distribution","smooth intrinsic distribution","smooth, featureless intrinsic vacuum distribution","natural Planck scale"]},
+      {"target":"concept-near-cap","label":"Expectation: near the cap","terms":["near-cap expectation","one or two orders of the cap","near-cap value"]},
+      {"target":"concept-benefits","label":"Assessment: mass and age","terms":["mass and age assessments","missing-mass accounting","cosmic-age accounting","phenomenological benefits"]},
+      {"target":"concept-failure","label":"Interpretation: conditional failure","terms":["conditional explanatory failure","selection explanation","three orders below the cap","observed smallness"]},
+      {"target":"concept-scope","label":"Scope: deferred cases","terms":["deferred scope","negative vacuum energy","recollapsing cosmologies","observational interpretation"]},
+      {"target":"concept-grounding","label":"Reuse: grounded collapse","terms":["grounded collapse model","shared collapse criterion","theory–model grounding"]},
+      {"target":"eq-selection","label":"Equation 1: selection conclusion","terms":["prior admissibility","allowed vacuum value"]},
+      {"target":"eq-nonlinear","label":"Equation 2: nonlinear threshold","terms":["gravitational condensation","perturbation strength"]},
+      {"target":"eq-linear","label":"Equation 3: threshold mismatch","terms":["linear analysis does not recover"]},
+      {"target":"eq-cap","label":"Equation 4: maximum-strength cap","terms":["maximum-strength bound"]},
+      {"target":"eq-redshift","label":"Equation 5: redshift inequality","terms":["collapse-time/redshift calculation"]},
+      {"target":"eq-quasar","label":"Equation 6: empirical bound","terms":["present matter density","empirical lower bound"]},
+      {"target":"eq-expectation","label":"Equation 7: distribution bridge","terms":["Planck physics","author expectation"]},
+      {"target":"eq-failure","label":"Equation 8: explanatory test","terms":["galaxy-count challenge","higher-redshift challenge"]},
+      {"target":"eq-shared","label":"Equation 9: shared collapse model","terms":["shared cosmological-collapse criterion","grounded criterion"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

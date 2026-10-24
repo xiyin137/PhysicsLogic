@@ -1,0 +1,1125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Bedaque, Hammer, and van Kolck's 1998 three-body renormalization paper.">
+  <title>Renormalization of the Three-Body System — The Logical Anatomy of Bedaque–Hammer–van Kolck 1998</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 013</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Short-range three-body effective field theory</p>
+      <h1>Renormalization of the Three-Body System with Short-Range Interactions</h1>
+      <p class="subtitle">
+        The logical anatomy of nonperturbative two-body resummation, the
+        three-body cutoff obstruction, a running leading counterterm, and the
+        predictive content left after one datum
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> P. F. Bedaque, H.-W. Hammer, and U. van Kolck</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.BedaqueHammerVanKolck1998</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Main physical result</span>
+          <span class="meta-value">A one-parameter leading three-body force obeys the explicit equation-(12) limit-cycle sine ratio, runs with the cutoff, and restores selected low-energy predictions up to suppressed cutoff corrections</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">5 routes · 23 semantic claims · 22 inhabited fidelity countermodels · 1 controlled cutoff-cancellation step · 1 imported helium input · qualified fermionic extension</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization separates five routes. In a short-range
+          three-body system, momentum lies below the inverse interaction range,
+          the two-body scattering length is anomalously large, and the selected
+          momentum is of inverse-scattering-length order. A finite graph
+          expansion is then inadequate: the leading two-body insertions must be
+          resummed to all orders, producing a dressed two-body propagator and
+          recovering the leading effective-range amplitude. Summing the leading
+          three-body diagrams gives a pairwise-only integral equation. Although
+          each constituent diagram is ultraviolet finite, the calculated
+          bosonic channel has weight λ = 1 above the exact threshold
+          λ<sub>c</sub> = 3√3/(4π), reported approximately as 0.4135.
+          The protected spin-3/2 nucleon quartet instead has λ = −1/2,
+          while the spin-1/2 doublet requires two coupled fermionic equations.
+          The intermediate asymptotic-momentum solution has an imaginary
+          scaling-root pair and an undetermined phase; its exact root
+          calculation is distinct from the reported s<sub>0</sub> ≈ 1.0064.
+          The on-shell bosonic amplitude consequently has no unique
+          infinite-cutoff limit and remains cutoff sensitive;
+          finite-loop truncation does not detect the obstruction. The two-body
+          input is therefore insufficient for a stable three-body prediction.
+          A paper calculation promotes one three-body force to leading order.
+          It is a one-parameter counterterm, changes the intermediate
+          asymptotic phase, locks that phase to one selected Lambda-star scale
+          at every cutoff, makes the low-momentum solutions from two cutoff
+          equations agree, follows the explicit equation-(12) sine-ratio
+          running law in terms of s<sub>0</sub> and Lambda-star away from its
+          limit-cycle poles, and runs nontrivially while repeating under
+          Λ ↦ Λ exp(π/s<sub>0</sub>). A
+          controlled cancellation calculation then makes every selected
+          low-energy prediction match one cutoff-independent target value,
+          while a separate predicate preserves the physical qualification that
+          those predictions represent amplitudes only up to suppressed cutoff
+          corrections. One fitted atom–dimer datum,
+          a<sub>3</sub> = 1.56a<sub>2</sub>, fixes the running parameter;
+          the distinct energy dependence
+          remains outside that calibration, requires no second three-body
+          datum, and is predicted together with cutoff-insensitive phase shifts
+          and the effective range r<sub>3</sub> = 0.57a<sub>2</sub>.
+          A numerical check supports the running
+          argument. The same running interaction also enters the homogeneous
+          bound-state equation and predicts
+          B<sub>3</sub> = 1.5/(Ma<sub>2</sub><sup>2</sup>), but only the
+          shallow state is asserted to lie unequivocally within the effective
+          theory. Independently rounded helium input retains
+          a<sub>2</sub> = 124.7 Å, a<sub>3</sub> = 195 Å,
+          r<sub>3</sub> = 71 Å, the 1.2 mK trimer excitation, and nonzero
+          0.468 Å and 0.079 Å residuals. The triton estimate instead requires
+          the separate two-equation fermionic analogy and
+          remains explicitly interpretive rather than an established prediction.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement,
+        dependency, equation, epistemic qualifier, and source locator in this
+        edition is taken only from <code>BedaqueHammerVanKolck1998.lean</code>,
+        <code>BedaqueHammerVanKolck1998/SourceMap.lean</code>, and
+        <code>BedaqueHammerVanKolck1998/Coverage.lean</code>. In particular,
+        the equation-(12) running function is retained as a paper-local
+        real-valued sine ratio with an explicit pole condition. Exact channel
+        formulas and reported decimal approximations are distinct, as are the
+        fitted datum, predicted effective range, controlled shallow binding,
+        independently rounded helium input, and conditional nuclear analogy.
+        Implication-shaped calculation and interpretation atoms
+        remain independently supplied contracts; declaring one is not treated
+        as a consequence of its own antecedent. Route certificates witness
+        predecessor availability only; each substantive result recovers its
+        selected atoms from <code>ClaimsHold</code> before applying its
+        paper-local theorem.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#two-body-resummation">2 · Two-body resummation</a>
+      <a href="#cutoff-obstruction">3 · Cutoff obstruction</a>
+      <a href="#running-renormalization">4 · Running renormalization</a>
+      <a href="#one-datum-prediction">5 · One-datum prediction</a>
+      <a href="#bound-state-scope">6 · Bound-state scope</a>
+      <a href="#boundaries">7 · Logical boundaries</a>
+      <a href="#controlled-comparison">8 · Accuracy</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article" style="overflow-wrap:anywhere">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>The logical spine runs from a large length scale to a calibrated three-body theory</h2>
+        </div>
+
+        <p class="lead dropcap">
+          The formalization keeps three questions distinct. First, why must the
+          two-body sector be treated nonperturbatively? Second, why does that
+          resummed pairwise input still fail to determine the three-body
+          amplitude? Third, what predictive content remains after the required
+          three-body counterterm is calibrated? The bound-state application is
+          a separate branch, so its stronger scope qualifications do not weaken
+          the scattering result or silently inherit its full status.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy">
+            <strong>Large-length two-body regime</strong>
+            <span>short range · low momentum · anomalously large scattering length</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node mode">
+            <strong>All-order two-body resummation</strong>
+            <span>finite graphs inadequate · dressed propagator · leading effective-range amplitude</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node extension">
+            <strong>Three-body cutoff obstruction</strong>
+            <span>pairwise-only integral equation · undetermined phase · nonunique cutoff limit</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary">
+            <strong>Running leading three-body counterterm</strong>
+            <span>one parameter · equation-(12) sine ratio · asymptotic-phase control · selected low-energy cutoff cancellation</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-columns">
+            <div class="route-branch">
+              <div class="route-node primary">
+                <strong>One-datum prediction</strong>
+                <span>a₃ = 1.56a₂ fitted · r₃ = 0.57a₂ predicted · numerical check</span>
+              </div>
+            </div>
+            <div class="route-branch">
+              <div class="route-node">
+                <strong>Qualified bound-state extension</strong>
+                <span>B₃ = 1.5/(Ma₂²) · rounded helium input · interpretive triton estimate</span>
+              </div>
+            </div>
+          </div>
+          <figcaption id="route-caption">
+            Figure 1. The five source-mapped routes. The prediction and
+            bound-state routes both consume the running-renormalization result;
+            neither depends on the other. The triton statement sits only on the
+            qualified bound-state branch.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger of the argument</caption>
+          <thead><tr><th>Logical transition</th><th>Encoded status</th><th>What Lean checks</th></tr></thead>
+          <tbody>
+            <tr><td>Short-range, low-momentum, large-length setup</td><td><span class="status principle">physical principle</span></td><td>The setup is an explicit premise, not a derived numerical fact.</td></tr>
+            <tr><td>Two-body resummation and three-body asymptotics</td><td><span class="status paper-derivation">paper derivation</span></td><td>Named calculation hypotheses supply their exact logical outputs.</td></tr>
+            <tr><td>Running counterterm</td><td><span class="status paper-derivation">paper derivation</span></td><td>The obstruction plus the running calculation yields the explicit sine-ratio law and every counterterm property.</td></tr>
+            <tr><td>Cutoff cancellation</td><td><span class="status approximation">controlled approximation</span></td><td>The cutoff-independent conclusion retains low-momentum and suppressed-correction scope.</td></tr>
+            <tr><td>One-datum prediction</td><td><span class="status paper-derivation">calculation and numerical evidence</span></td><td>Calibration, prediction, and numerical-check outputs remain separately visible.</td></tr>
+            <tr><td>Helium-to-triton extension</td><td><span class="status interpretation">imported input and interpretation</span></td><td>The conditional inference is checked without upgrading the estimate's status.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note">
+          <h3>What “checked” means here</h3>
+          <p>
+            Lean checks the composition of the argument. Integral equations,
+            asymptotic analyses, numerical phase shifts, and phenomenological
+            inputs appear as named proposition-valued premises. The formal
+            theorem cannot use an output unless the corresponding premise is
+            supplied, and the source map records whether that premise is a
+            derivation, controlled approximation, imported result, or
+            interpretation.
+          </p>
+        </div>
+      </section>
+
+      <section id="two-body-resummation">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>The anomalously large scattering length makes finite-order two-body expansion inadequate</h2>
+        </div>
+
+        <p class="lead">
+          The opening route selects a short-range three-body system in a
+          low-energy regime. The on-shell momentum is below the inverse range,
+          the two-body scattering length is anomalously large, and the momentum
+          is of inverse-scattering-length order.
+        </p>
+
+        <div class="equation" id="eq-scale-hierarchy">
+          short-range system,
+          &nbsp; p below the inverse range,
+          &nbsp; |a| anomalously large,
+          &nbsp; p ∼ |a|<sup>−1</sup>.
+          <span class="condition">the four conjuncts of the paper-local large-length setup</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>
+          In this regime, the resummation requirement calculation gives two
+          linked statements: a finite graph expansion is not adequate, and an
+          infinite two-body resummation is required. The next calculation uses
+          that requirement to obtain the dressed dibaryon description. Attaching
+          external lines then recovers the scattering-length term of the leading
+          effective-range amplitude.
+        </p>
+
+        <div class="equation" id="eq-resummation">
+          finite graph expansion inadequate
+          &nbsp;⟹&nbsp; all-order two-body resummation
+          &nbsp;⟹&nbsp; dressed propagator
+          &nbsp;⟹&nbsp; leading effective-range amplitude.
+          <span class="condition">ordered calculations; each arrow is an explicit implication</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>The dressed object now contains the literal complex denominator -Δ + (Mg²/4π)√(-ME + P²/4 - iε) + iε and an actual limit as ε approaches zero from above. <code>retarded_square_root_boundary</code> proves that the on-shell root approaches -ik for k &gt; 0. The source calibration g²/Δ = 4πa₂/M and the separately supplied external-line normalization then give f = 1/(-1/a₂ - ik), with unit norm of S = 1 + 2ikf. <code>external_lines_recover_unitary_scattering_length_amplitude</code> performs that deduction. Two auxiliary-field normalizations give different propagators but the same physical amplitude; evaluating the principal root directly on the cut or using the propagator without its external-line factor fails the corresponding physical control.</p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Large-length resummation theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            Given the four-part setup and the three ordered calculations, the
+            theorem establishes the setup, failure of finite graphs, necessity
+            of infinite resummation, the dressed propagator, and recovery of the
+            leading effective-range amplitude as one conjunction.
+          </p>
+          <span class="source-anchor"><code>large_scattering_length_forces_nonperturbative_resummation</code> · arXiv v2 pp. 1–2, equations (1)–(3)</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>Shared resummation semantics</h3>
+          <p>The selected reduction contract delegates to the same five physical conditions as the shared nonvacuous result; its source-sensitive version additionally requires this paper's named derivation. The <a href="../../PhysicsLogic/Framework/LargeScatteringLengthResummation.lean">shared framework's ordinary and source-sensitive equivalence theorems</a> recover all former realization and universal-bridge conditions. This removes duplicate specification bodies without identifying the dressed dibaryon with KSW's PDS construction. The source calculations, interpretation, and human review obligations remain separate.</p>
+          <p>
+            The paper-local route is also realized in
+            <code>toLargeScatteringLengthResummationContext</code>. That shared
+            view retains the all-orders requirement, dressed description, and
+            low-energy amplitude recovery as direct outputs together with exact
+            selected semantics; its implication-valued route is reconstructed.
+            The ordinary reduction theorem preserves the shared physical route,
+            while
+            <code>dressed_dibaryon_source_inputs_realize_source_large_length_resummation_derivational_reduction</code>
+            additionally retains the exact model and the typed self-energy,
+            dressed-dibaryon, and effective-range-recovery derivation. The later
+            three-body cutoff obstruction is not an input to that token.
+            The stronger statement that finite graphs are inadequate remains
+            explicitly paper-local. Separate theory/model/world grounding
+            requires the actual short-range large-length setup but no
+            resummation output, and is completed before
+            <code>grounded_large_length_two_body_resummation_transfers_every_shared_claim</code>
+            transfers the shared claims.
+          </p>
+        </div>
+        <div class="theorem-box"><div class="theorem-title"><span>Source-sensitive dressed-dibaryon explanation</span><span class="status paper-derivation">self-energy + dressed propagator + effective range</span></div><p><code>dressed_dibaryon_inputs_realize_structural_large_length_resummation_explanation</code> executes the exact model-native short-range setup, all-orders requirement, dressed-propagator calculation, and effective-range recovery as an ordinary structural explanation of the recovered resummed behavior. <code>dressed_dibaryon_source_derivation_makes_shared_large_length_route_applicable</code> separately reconstructs that route from BHvK's typed derivation, and <code>dressed_dibaryon_source_inputs_realize_source_structural_large_length_resummation_explanation</code> adds provenance without consuming the established endpoint or either derivational-reduction result. Forgetting provenance leaves the ordinary explanation; the common recovered target does not turn this into KSW's PDS bubble chain or the later three-body cutoff argument.</p><span class="source-anchor"><code>BHvKLargeLengthResummationDerivationObtains</code> · <code>dressed_dibaryon_inputs_realize_structural_large_length_resummation_explanation</code> · <code>dressed_dibaryon_source_derivation_makes_shared_large_length_route_applicable</code> · <code>dressed_dibaryon_source_inputs_realize_source_structural_large_length_resummation_explanation</code> · arXiv v2 pp. 1-2</span></div>
+      </section>
+
+      <section id="cutoff-obstruction">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>Ultraviolet-finite diagrams can sum to a cutoff-sensitive three-body solution</h2>
+        </div>
+
+        <p class="lead">
+          The established two-body resummation feeds a three-body integral
+          equation that sums all leading particle–bound-state diagrams. The
+          equation uses only the calibrated pairwise input, and every resummed
+          constituent diagram is ultraviolet finite. The formalization does not
+          infer stability from those diagram-by-diagram facts.
+        </p>
+
+        <div class="equation" id="eq-three-body-equation">
+          established two-body resummation
+          &nbsp;⟹&nbsp;
+          { three-body integral equation,
+          pairwise-only construction,
+          each diagram UV finite }.
+          <span class="condition">the all-diagram sum is represented by the integral equation</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>
+          The asymptotic calculation first selects an intermediate momentum
+          window distinct from the inverse-scattering-length-order on-shell
+          momentum. At that intermediate momentum it supplies an imaginary
+          scaling-root pair and leaves the asymptotic phase undetermined.
+          Consequently, the on-shell infinite-cutoff solution is not unique
+          and the amplitude remains cutoff sensitive in the absence of a
+          three-body force. A finite-loop truncation fails to detect this
+          dependence.
+        </p>
+
+        <div class="equation" id="eq-channel-threshold">
+          1 − (8λ/√3) sin(πs/6)/(s cos(πs/2)) = 0,
+          <br>λ<sub>c</sub> = 3√3/(4π) ≈ 0.4135,
+          &nbsp; λ<sub>boson</sub> = 1 &gt; λ<sub>c</sub>,
+          &nbsp; λ<sub>quartet</sub> = −1/2 &lt; λ<sub>c</sub>,
+          <br>s = ±is<sub>0</sub>,
+          &nbsp; s<sub>0</sub> ≈ 1.0064.
+          <span class="condition">the exact positive characteristic root is an explicit calculation premise; its reported decimal is not asserted to solve the transcendental equation exactly</span>
+          <span class="eqno">(4a)</span>
+        </div>
+
+        <p>
+          The paper actually calculates the single bosonic integral equation.
+          Its analogous nuclear spin-1/2 problem instead has two coupled
+          fermionic equations, while the spin-3/2 quartet lies below the
+          channel threshold and does not require the bosonic leading
+          three-body force. The theorem
+          <code>cutoff_obstruction_retains_original_channel_and_exact_imaginary_root</code>
+          keeps these channel distinctions and the separate exact positive-root
+          calculation inside the actual cutoff-obstruction result.
+        </p>
+
+        <div class="equation" id="eq-obstruction">
+          intermediate asymptotic momentum window
+          &nbsp; + &nbsp; asymptotic equation valid there
+          &nbsp;⟹&nbsp;
+          imaginary scaling pair
+          + undetermined phase
+          &nbsp;⟹&nbsp;
+          <span style="white-space: nowrap">¬ unique Λ → ∞ solution</span>
+          + cutoff-sensitive amplitude,
+          <br>while finite-loop truncation does not detect that sensitivity.
+          <span class="condition">nonperturbative cutoff obstruction; not a divergence of each individual graph</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Three-body cutoff-obstruction theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            Resummation, the integral-equation calculation, and the asymptotic
+            calculation jointly establish every displayed property: pairwise
+            construction, ultraviolet finiteness of each diagram, the imaginary
+            roots and undetermined phase at the intermediate momentum,
+            nonuniqueness and cutoff sensitivity at the on-shell momentum, and
+            the failure of finite-loop detection. The retention theorem
+            <code>cutoff_obstruction_retains_distinct_momentum_roles</code>
+            keeps those two momentum roles visible after packaging.
+          </p>
+          <span class="source-anchor"><code>resummed_three_body_equation_exposes_cutoff_obstruction</code> · arXiv v2 pp. 2–3, equations (4)–(8) and Figure 2</span>
+        </div>
+
+        <h3>Why the pairwise input is logically insufficient</h3>
+        <p>
+          The formalization defines sufficiency for a stable three-body
+          amplitude as the conjunction of a unique infinite-cutoff solution and
+          absence of cutoff sensitivity without a three-body force. The
+          obstruction supplies exactly the opposite physical pair: nonuniqueness
+          and sensitivity. Through an explicit exclusion bridge, that instability
+          rules out stable prediction from the pairwise input alone.
+        </p>
+
+        <div class="equation" id="eq-pairwise-insufficiency">
+          pairwise sufficiency
+          ≡ { unique infinite-cutoff solution and no cutoff sensitivity };
+          <br>observed instability
+          ≡ { nonunique solution and cutoff sensitivity }
+          &nbsp;⟹&nbsp; pairwise input insufficient.
+          <span class="condition">shared three-body pairwise-input semantics</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>
+          The source-native pre-instability boundary is
+          <code>SelectedPairwiseInputSetup</code>: established all-order
+          two-body resummation, the selected three-body integral equation, and
+          its pairwise-only construction. It contains neither nonuniqueness nor
+          cutoff sensitivity. The theorems
+          <code>cutoff_obstruction_exposes_selected_pairwise_input_setup</code>,
+          <code>selected_pairwise_input_setup_realizes_shared_pairwise_setup</code>,
+          <code>selected_pairwise_input_setup_realizes_shared_selected_setup</code>,
+          and
+          <code>shared_pairwise_setup_replays_selected_pairwise_input_setup</code>
+          make that boundary explicit in both directions. Grounding uses this
+          setup without assuming the later instability or insufficiency
+          outputs. Conversely,
+          <code>established_shared_insufficiency_exposes_selected_source_setup</code>
+          recovers it from the output-led shared endpoint.
+        </p>
+
+        <div class="logic-note">
+          <h3>Source-sensitive insufficiency explanation</h3>
+          <p>
+            <code>source_inputs_make_shared_pairwise_input_route_applicable</code>
+            starts from the all-order two-body resummation, pairwise-only
+            three-body equation, and asymptotic cutoff calculation.
+            <code>pairwise_resummed_source_inputs_realize_structural_pairwise_input_insufficiency</code>
+            executes the ordinary shared reductio without making provenance
+            part of the physical constraint.
+            <code>pairwise_resummed_source_inputs_realize_source_structural_pairwise_input_insufficiency</code>
+            separately retains the distinct BHvK derivation while explaining
+            nonuniqueness, cutoff sensitivity, and failure of stable pairwise
+            sufficiency. Neither consumes the established shared endpoint or
+            the later running three-body force.
+          </p>
+        </div>
+
+        <div class="logic-note">
+          <h3>No ultraviolet-finiteness shortcut</h3>
+          <p>
+            The proposition <code>PairwiseInputSufficientForStableThreeBodyAmplitude</code>
+            is not obtained from diagram-by-diagram ultraviolet finiteness. The
+            checked shared result
+            <code>cutoff_obstruction_realizes_shared_pairwise_input_insufficiency</code>
+            instead uses the nonunique resummed solution and its cutoff
+            sensitivity. This is the paper's central logical reversal.
+          </p>
+        </div>
+      </section>
+
+      <section id="running-renormalization">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>A one-parameter leading force controls the asymptotic phase and cancels the cutoff dependence</h2>
+        </div>
+
+        <p class="lead">
+          The obstruction activates the running-counterterm calculation. The
+          selected three-body force is leading order, contains one parameter,
+          changes the intermediate asymptotic phase, locks it to one selected
+          Lambda-star scale at every cutoff, and makes the low-momentum
+          solutions from any two cutoff equations agree. It also agrees with
+          the paper's running formula at every cutoff and takes different
+          values at at least two cutoffs.
+        </p>
+
+        <div class="equation" id="eq-running">
+          phase<sub>Λ</sub>(H(Λ)) locked to Λ<sub>*</sub> for every Λ,
+          <br>
+          a<sub>Λ₁</sub>(k) = a<sub>Λ₂</sub>(k) up to O(p/Λ) in the low-momentum regime,
+          <br>
+          H(Λ) =
+          − sin[s<sub>0</sub> log(Λ/Λ<sub>*</sub>) − arctan(1/s<sub>0</sub>)]
+          / sin[s<sub>0</sub> log(Λ/Λ<sub>*</sub>) + arctan(1/s<sub>0</sub>)],
+          <br>
+          for positive Λ and Λ<sub>*</sub> away from denominator zeros,
+          <br>H(Λ exp(π/s<sub>0</sub>)) = H(Λ),
+          &nbsp;&nbsp; while &nbsp;&nbsp;
+          ∃ Λ<sub>1</sub>, Λ<sub>2</sub> : H(Λ<sub>1</sub>) ≠ H(Λ<sub>2</sub>).
+          <span class="condition">the discrete repetition is a checked consequence of equation (12), not an additional displayed equation in the original source; poles are excluded and finite-cutoff physical agreement retains its O(p/Λ) qualification</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="precision-note">
+          <strong>Precision boundary.</strong> Lean now gives
+          <code>runningFormulaValueAt</code> a real-valued interpretation
+          through <code>EquationHRunningFormulaAt</code>, with positive
+          cutoffs and nonzero sine denominator stated explicitly; its
+          s<sub>0</sub> is tied to the selected imaginary scaling-root pair.
+          The theorem
+          <code>established_counterterm_has_equation_h_value</code> transports
+          that checked formula to the selected three-body force after
+          <code>CouplingMatchesRunningFormulaAt</code>.
+          <code>established_counterterm_returns_after_one_discrete_cutoff_cycle</code>
+          proves the physical coupling returns at the next admissible cycle,
+          while
+          <code>positive_exponent_limit_cycle_returns_without_becoming_constant</code>
+          gives different intermediate-phase values. A separate inhabited
+          countermodel rejects the apparent pole value introduced by Lean's
+          totalized division. Bulk integral-equation
+          and asymptotic derivations remain supplied physics rather than being
+          manufactured from the trigonometric syntax.
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Running-counterterm theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The cutoff obstruction and running calculation yield a leading,
+            one-parameter, phase-changing, Lambda-star-phase-locked,
+            two-cutoff-agreeing, equation-(12)-matching, nontrivially running
+            three-body force. Separate theorems project the literal sine-ratio
+            formula, transport it to the selected force, and retain the
+            phase-lock/two-cutoff bundle.
+          </p>
+          <span class="source-anchor"><code>running_counterterm_calculation_retains_equation_h_formula</code>, <code>cutoff_obstruction_requires_running_leading_three_body_force</code>, <code>established_counterterm_has_equation_h_value</code>, and <code>established_counterterm_retains_phase_lock_and_two_cutoff_agreement</code> · arXiv v2 pp. 3–4, equations (9)–(12)</span>
+        </div>
+
+        <p>
+          After that phase-locked two-cutoff agreement, the cancellation
+          calculation selects a low-energy observable sector. For every cutoff
+          and every observable in that sector, its predicted value equals one
+          target value. The on-shell amplitude is explicitly included. A
+          separate representation statement says that each cutoff-indexed
+          prediction represents the physical amplitude only up to cutoff
+          corrections in the low-energy regime.
+        </p>
+
+        <div class="equation" id="eq-cutoff-independence">
+          O ∈ selected low-energy sector
+          &nbsp;⟹&nbsp;
+          P<sub>Λ</sub>(O) = P<sub>target</sub>(O)
+          &nbsp; for every Λ,
+          <br>P<sub>Λ</sub>(O) represents the amplitude up to suppressed cutoff corrections.
+          <span class="condition">controlled for momenta well below the cutoff; exact target matching and physical representation are kept distinct</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box primary-theorem">
+          <div class="theorem-title"><span>Low-energy cutoff-independence theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            Given the established running force and the controlled cancellation
+            calculation, the selected on-shell amplitude and every selected
+            low-energy prediction match their target at every cutoff, with the
+            separate amplitude-representation qualification retained. The
+            source map designates this cutoff-independent result as its main
+            conclusion.
+          </p>
+          <span class="source-anchor"><code>running_force_restores_low_energy_cutoff_independence</code> and <code>on_shell_amplitude_matches_target_at_every_cutoff</code> · arXiv v2 p. 4</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>Shared renormalization semantics</h3>
+          <p>
+            <code>toRenormalizedPredictionContext</code> separates the flowing
+            short-distance parameter from invariant selected predictions. The
+            nontrivial parameter flow, explicitly selected on-shell amplitude,
+            and all-scale target matching realize a direct nonvacuous shared
+            renormalized-prediction route. The target witness is retained by
+            <code>selected_on_shell_amplitude_makes_target_prediction_active</code>
+            and exposed by
+            <code>running_counterterm_exhibits_nonvacuous_shared_renormalized_prediction</code>.
+            An empirical interpretation
+            admits a cutoff-indexed calculation as a description of the
+            physical amplitude only when the explicit cutoff-correction predicate
+            holds throughout the selected sector. This grounding culminates in
+            <code>running_counterterm_establishes_theory_model_grounded_prediction</code>.
+          </p>
+          <p>
+            <code>running_counterterm_inputs_realize_structural_renormalized_prediction_explanation</code>
+            executes the raw running-counterterm route as an ordinary
+            structural explanation. The typed
+            <code>BHvKRenormalizedPredictionDerivation.runningCountertermOnShellSelectionAndAllScaleMatching</code>
+            relation, checked by
+            <code>bhvkRenormalizedPredictionDerivationObtains</code>, retains
+            the running counterterm, selected on-shell target, and all-cutoff
+            matching. <code>running_counterterm_source_derivation_makes_shared_renormalization_route_applicable</code>
+            reconstructs raw applicability before
+            <code>running_counterterm_on_shell_selection_and_all_scale_matching_realize_source_structural_renormalized_prediction_explanation</code>
+            adds BHvK provenance without consuming the established shared
+            prediction or ordinary explanation.
+          </p>
+        </div>
+      </section>
+
+      <section id="one-datum-prediction">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>One three-body datum calibrates Lambda-star and the running parameter, but not the energy dependence</h2>
+        </div>
+
+        <p class="lead">
+          Once the low-energy amplitude has been renormalized, one experimental
+          atom–dimer datum fixes both the selected Lambda-star scale and the
+          running parameter. The displayed source calibration is
+          a<sub>3</sub> = 1.56a<sub>2</sub>. The later calculation keeps the
+          energy dependence and effective range outside that calibration and
+          predicts r<sub>3</sub> = 0.57a<sub>2</sub> without a second
+          three-body datum.
+        </p>
+
+        <div class="equation" id="eq-one-datum">
+          fitted a<sub>3</sub> = 1.56a<sub>2</sub>
+          fixes Λ<sub>*</sub> and the running parameter;
+          <br>energy dependence ∉ calibration
+          &nbsp; and &nbsp; no second datum required
+          &nbsp;⟹&nbsp; energy dependence predicted,
+          &nbsp; r<sub>3</sub> = 0.57a<sub>2</sub>.
+          <span class="condition">the fitted atom–dimer scattering length and predicted effective range are distinct physical observables</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>
+          The paper-local calculation carries two further outputs: the phase-shift
+          prediction is cutoff insensitive and an effective-range prediction is
+          obtained. A separate numerical-running check states that the computed
+          running agrees with the formula. The final theorem requires both the
+          analytic route and that numerical check.
+        </p>
+
+        <div class="theorem-box primary-theorem">
+          <div class="theorem-title"><span>Post-calibration prediction theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            Renormalization, the fitted datum, the one-datum calculation, and
+            the numerical check jointly retain the selected Lambda-star scale
+            and yield six outputs: the energy dependence is outside calibration,
+            needs no additional datum, is predicted from the fitted datum, has
+            cutoff-insensitive phase shifts, comes with an effective-range
+            prediction retaining its exact 0.57 coefficient, and is accompanied
+            by numerical agreement with the running formula. The separate
+            projection theorem explicitly returns both the fitted 1.56
+            coefficient and predicted 0.57 coefficient.
+          </p>
+          <span class="source-anchor"><code>fitted_datum_retains_selected_limit_cycle_scale</code>, <code>one_three_body_datum_leaves_energy_dependence_predictive</code>, and <code>one_datum_prediction_retains_distinct_source_calibration_and_range</code> · arXiv v2 pp. 4–5 and Figure 4</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>Prediction after calibration</h3>
+          <p>
+            The shared <code>toPostCalibrationPredictionContext</code> requires
+            the description to be a valid leading one-parameter counterterm,
+            the datum to fix the selected input, the target to lie outside the
+            calibration, and no further calibration to be required. The
+            paper-local premise is stronger: it also fixes the selected
+            Lambda-star scale, and only its coupling-calibration projection is
+            passed into the narrower shared context. The paper's calculation
+            realizes this pattern. The shared established result stores these
+            setup facts and the predicted energy dependence directly, then
+            reconstructs its implication-valued calculation and route.
+            Separate grounding fixes only the exact selected, valid
+            leading-order short-range description before connecting it to the
+            three-body theory and selected low-energy system.
+          </p>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Source-sensitive one-datum prediction</span><span class="status paper-derivation">arXiv v2 pp. 3-4 retained</span></div>
+          <p>The raw one-datum route first gives the ordinary structural explanation through <code>one_datum_inputs_realize_structural_post_calibration_prediction_explanation</code>. The typed BHvK source relation separately retains cutoff-independent running-counterterm predictions, the datum fixing the running parameter and limit-cycle scale, and the later cutoff-insensitive energy-dependence calculation. Its source theorem reconstructs raw applicability before producing the source-sensitive explanation, without consuming the established shared endpoint or ordinary explanation.</p>
+          <span class="source-anchor"><code>BHvKPostCalibrationPredictionDerivation.oneDatumLimitCycleScaleAndCutoffInsensitiveEnergyDependence</code> · <code>bhvkPostCalibrationPredictionDerivationObtains</code> · <code>bhvk_post_calibration_source_derivation_makes_shared_route_applicable</code> · <code>one_datum_limit_cycle_scale_and_cutoff_insensitive_energy_dependence_realize_source_structural_post_calibration_prediction_explanation</code></span>
+        </div>
+      </section>
+
+      <section id="bound-state-scope">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>The same running interaction controls a shallow bound state, not an unrestricted tower</h2>
+        </div>
+
+        <p class="lead">
+          The bound-state route branches directly from the cutoff-independent
+          scattering result. Its calculation inserts the same running force into
+          the homogeneous bound-state equation and isolates the shallow state as
+          the one unequivocally within effective-field-theory scope.
+        </p>
+
+        <div class="equation" id="eq-bound-state">
+          renormalized low-energy prediction
+          &nbsp;⟹&nbsp;
+          { same H(Λ) in homogeneous equation,
+          shallow state within EFT,
+          B<sub>3</sub> = 1.5/(Ma<sub>2</sub><sup>2</sup>) cutoff independent,
+          <br>deeper states not unequivocally within EFT }.
+          <span class="condition">qualified bound-state calculation; no universal claim for deeper states</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Qualified shallow-bound-state theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The theorem preserves the actual positive
+            B<sub>3</sub> = 1.5/(Ma<sub>2</sub><sup>2</sup>) observable,
+            the single controlled shallow state, and the negative scope
+            statement about deeper candidate states. It therefore cannot be
+            read as a proof that every state generated by the equation lies
+            within the controlled effective theory.
+          </p>
+          <span class="source-anchor"><code>shallow_bound_state_retains_qualified_eft_scope</code> and <code>shallow_bound_state_retains_original_binding_formula_and_scope</code> · arXiv v2 p. 5</span>
+        </div>
+
+        <h3>From helium input to a triton estimate</h3>
+        <p>
+          The independent helium application reports
+          a<sub>2</sub> = 124.7 Å, a<sub>3</sub> = 195 Å,
+          r<sub>3</sub> = 71 Å, and a shallow trimer excitation of 1.2 mK.
+          These printed values are independently rounded:
+          195 − 1.56 × 124.7 = 0.468 Å and
+          0.57 × 124.7 − 71 = 0.079 Å. Lean retains both positive residuals
+          rather than asserting false exact numerical identities. The
+          distinct triton extension consumes the qualified shallow-state
+          result together with the two coupled spin-1/2 fermionic equations,
+          <code>FermionicEquationSimilarity</code>, and a separate
+          interpretation premise; helium evidence and the single bosonic
+          equation cannot substitute for a direct nuclear calculation.
+        </p>
+
+        <table>
+          <caption class="table-caption">Status of the extension beyond the shallow-state calculation</caption>
+          <thead><tr><th>Element</th><th>Status</th><th>Licensed conclusion</th></tr></thead>
+          <tbody>
+            <tr><td>Helium a₂ = 124.7 Å, a₃ = 195 Å, r₃ = 71 Å, and B₃ = 1.2 mK</td><td><span class="status interpretation">imported result</span></td><td>The selected atom–dimer application retains 0.468 Å and 0.079 Å rounding residuals.</td></tr>
+            <tr><td>Two coupled spin-1/2 fermionic equations</td><td><span class="status interpretation">interpretive inference</span></td><td>A distinct nuclear analogy may be considered; it is not the single calculated bosonic equation.</td></tr>
+            <tr><td>Triton binding-energy application</td><td><span class="status interpretation">qualified estimate</span></td><td>The estimate is reasonable, not established as a controlled prediction.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Qualified triton-extension theorem</span><span class="status deduction">Lean checked implication</span></div>
+          <p>
+            Given the qualified shallow-state result, analogous fermionic
+            equation premise, and explicit scope interpretation, the theorem
+            derives the proposition that the triton estimate is reasonable.
+            Lean checks the conditional inference; it does not replace the
+            interpretive premise with a first-principles nuclear calculation.
+          </p>
+          <span class="source-anchor"><code>shallow_bound_state_supports_only_qualified_triton_extension</code> · arXiv v2 p. 5</span>
+        </div>
+      </section>
+
+      <section id="boundaries">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>Twenty inhabited countermodels reject stronger false physics claims</h2>
+        </div>
+
+        <table>
+          <caption class="table-caption">Encoded result versus stronger claim not licensed by the Lean content</caption>
+          <thead><tr><th>Encoded result</th><th>Not thereby established</th></tr></thead>
+          <tbody>
+            <tr><td>An on-shell momentum is of inverse-scattering-length order.</td><td>It is the intermediate asymptotic momentum window.</td></tr>
+            <tr><td>The counterterm matches a supplied running value at every cutoff.</td><td>Lambda-star phase locking or two-cutoff low-momentum agreement.</td></tr>
+            <tr><td>A unique calibrated remedy and matched running formula are selected.</td><td>The actual running counterterm controls the low-momentum amplitude.</td></tr>
+            <tr><td>A running formula is named at admissible positive scales.</td><td>Its value is the printed equation-(12) sine ratio.</td></tr>
+            <tr><td>A post-calibration prediction is physically selected.</td><td>Its predicted value agrees with empirical evidence.</td></tr>
+            <tr><td>The empirical readout disagrees with that prediction.</td><td>The same readout is in empirical agreement.</td></tr>
+            <tr><td>The approximate channel threshold 0.4135 is retained.</td><td>The exact threshold is 3√3/(4π).</td></tr>
+            <tr><td>The reported exponent s<sub>0</sub> ≈ 1.0064 is retained.</td><td>The calculation used the original bosonic channel.</td></tr>
+            <tr><td>The bosonic and quartet statistics weights are retained.</td><td>The protected spin-3/2 quartet requires the bosonic leading three-body force.</td></tr>
+            <tr><td>The original single bosonic equation is retained.</td><td>The nuclear spin-1/2 doublet also has only one equation.</td></tr>
+            <tr><td>The two-body scattering length is positive.</td><td>An independent three-body datum has been fitted.</td></tr>
+            <tr><td>One atom–dimer datum is fitted.</td><td>The predicted effective range equals the fitted datum.</td></tr>
+            <tr><td>The two-body scattering length is positive.</td><td>The shallow-state binding energy may have the wrong negative sign.</td></tr>
+            <tr><td>Exactly one three-body datum is fitted.</td><td>Every candidate bound state lies within controlled EFT scope.</td></tr>
+            <tr><td>Helium a₂ = 124.7 Å and a₃ = 195 Å are retained.</td><td>Those rounded values satisfy a₃ = 1.56a₂ exactly.</td></tr>
+            <tr><td>Helium r₃ = 71 Å is retained.</td><td>That rounded value equals 0.57 × 124.7 Å exactly.</td></tr>
+            <tr><td>The helium application retains its physical input.</td><td>The single bosonic equation directly derives a triton binding energy.</td></tr>
+            <tr><td>A positive-exponent force repeats after π in logarithmic phase.</td><td>The force changes between repetitions.</td></tr>
+            <tr><td>Lean assigns a totalized value to the sine ratio at a pole.</td><td>The pole is physically admissible.</td></tr>
+            <tr><td>The reported positive and negative imaginary exponents are retained.</td><td>A chosen candidate exponent exactly solves the characteristic equation.</td></tr>
+          </tbody>
+        </table>
+
+        <p>
+          All twenty rows are realized by independently inhabited physical
+          countermodels. The first two separations are checked by
+          <code>inverse_scattering_length_momentum_does_not_supply_asymptotic_window</code>
+          and
+          <code>running_formula_matching_does_not_supply_phase_locked_two_cutoff_agreement</code>.
+          They prevent the on-shell momentum role or formula equality from
+          silently replacing the source's intermediate-momentum and
+          two-cutoff reasoning.
+          <code>named_running_formula_does_not_supply_equation_h_sine_ratio</code>
+          separately retains positive scales, the logarithmic phase,
+          arctangent shift, and nonzero sine denominator while falsifying the
+          literal equation-(12) value. The first witness has
+          <em>k</em> = 1/<em>a</em><sub>2</sub> &lt; Λ and so genuinely fails
+          the strict intermediate-window inequality; the two-cutoff witness
+          has positive low momentum below two ordered cutoffs, matches both
+          supplied running values, and still has unequal low-momentum
+          amplitudes. The additional source readouts independently mutate
+          channel weights, exact roots, fitted data, predicted observables,
+          bound-state scope, actual helium residuals, nonconstant force
+          values, and pole admissibility. No momentum-role or running-label
+          truth table is used.
+        </p>
+
+        <div class="scope-grid">
+          <div class="scope-box applies">
+            <h3>Established within scope</h3>
+            <p>Nonperturbative two-body resummation, pairwise-input insufficiency, a running leading three-body counterterm, selected low-energy target matching, one-datum energy-dependence prediction, and the qualified shallow-state result.</p>
+          </div>
+          <div class="scope-box excluded">
+            <h3>Explicitly excluded</h3>
+            <p>A unique infinite-cutoff solution without the three-body force, detection of the obstruction at finite loop order, and unequivocal EFT control of deeper bound states.</p>
+          </div>
+          <div class="scope-box unresolved">
+            <h3>Retained qualification</h3>
+            <p>Amplitude representation is only up to cutoff corrections in the selected low-energy regime; the helium input is imported and the triton application is interpretive.</p>
+          </div>
+        </div>
+
+        <div class="logic-note warning">
+          <h3>The formal main conclusion is narrower—and stronger—than a slogan</h3>
+          <p>
+            “Renormalized” means that a nontrivially running short-distance
+            parameter coexists with invariant selected low-energy predictions.
+            It does not mean the parameter stops running, that the regulator
+            disappears from intermediate descriptions, or that all physical
+            quantities become exact at every scale.
+          </p>
+        </div>
+      </section>
+
+      <section id="controlled-comparison">
+        <div class="section-head"><span class="section-number">08</span><h2>Leading recovery and quantitative accuracy are separate claims</h2></div>
+        <p>The original two-body argument recovers the scattering-length term after the external lines are attached. Further effective-range and cutoff corrections are separate. The shared readout estimate gives a conditional consequence of an explicitly supplied phase-function remainder; it is not a new claim that the original leading-order calculation establishes such a bound.</p>
+        <div class="equation" id="eq-leading-amplitude-error">f0(k) = 1/(-1/a2 - i k).<br> k &gt;= k_min &gt; 0 and |-1/a2 - K_target| &lt;= e<br> imply |f0(k) - 1/(K_target - i k)| &lt;= e/k_min^2. <span class="condition">External-line attachment and leading recovery are required; neither a dressed propagator nor leading-order power counting supplies the quantitative remainder bound.</span></div>
+        <p><code>recovered_leading_amplitude_with_phase_control_bounds_the_target_error</code> consumes the source's actual normalized leading amplitude and retains an inhabited elastic target amplitude. Its denominator scale belongs to the selected momentum band. This two-body error estimate neither controls the three-body integral equation nor removes the independent cutoff and three-body-force obligations.</p>
+      </section>
+      <div class="appendix-break" role="separator" aria-label="Appendices">
+        <span>Appendices</span>
+      </div>
+
+      <section id="concept-guide" class="appendix-section" data-concept-definition>
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Linked concepts and notation</h2>
+        </div>
+
+        <p class="concept-intro">
+          Linked terms lead to their controlling paper-local definition,
+          theorem, or equation. Low-energy, cutoff, evidential, and interpretive
+          qualifications are retained.
+        </p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-large-length-regime">
+            <h3>Large-length regime</h3>
+            <p>A short-range system with momentum below the inverse range, anomalously large two-body scattering length, and momentum of inverse-scattering-length order.</p>
+            <span class="source-anchor"><code>LargeLengthSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-all-order-resummation">
+            <h3>All-order two-body resummation</h3>
+            <p>The infinite resummation required because the finite graph expansion is inadequate in the selected large-length regime.</p>
+            <span class="source-anchor"><code>ResummationRequirementCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-dressed-propagator">
+            <h3>Dressed dibaryon description</h3>
+            <p>The resummed two-body propagator whose external-line amplitude recovers the leading effective-range term.</p>
+            <span class="source-anchor"><code>DressedPropagatorCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-pairwise-equation">
+            <h3>Pairwise-only three-body equation</h3>
+            <p>The integral equation summing the leading particle–bound-state diagrams using only the resummed two-body input.</p>
+            <span class="source-anchor"><code>ThreeBodyEquationCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-cutoff-obstruction">
+            <h3>Three-body cutoff obstruction</h3>
+            <p>The λ = 1 bosonic channel lies above λ<sub>c</sub> = 3√3/(4π), develops the exact positive imaginary root reported approximately as s<sub>0</sub> ≈ 1.0064, and has an undetermined intermediate-momentum phase, nonunique cutoff limit, and cutoff-sensitive on-shell amplitude. The λ = −1/2 quartet remains protected.</p>
+            <span class="source-anchor"><code>AsymptoticCutoffCalculation</code> · <code>SelectedOriginalAsymptoticChannelFormulaAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-pairwise-insufficiency">
+            <h3>Pairwise-input insufficiency</h3>
+            <p>The failure of calibrated two-body input alone to provide both a unique infinite-cutoff solution and a cutoff-stable three-body amplitude.</p>
+            <span class="source-anchor"><code>PairwiseInputSufficientForStableThreeBodyAmplitude</code></span>
+          </article>
+          <article class="concept-entry" id="concept-running-counterterm">
+            <h3>Running three-body counterterm</h3>
+            <p>The leading one-parameter three-body force that changes the intermediate asymptotic phase, locks it to Lambda-star, makes two-cutoff low-momentum solutions agree, matches the running value at every cutoff, and is nonconstant in the cutoff.</p>
+            <span class="source-anchor"><code>EstablishedRunningCounterterm</code></span>
+          </article>
+          <article class="concept-entry" id="concept-running-formula">
+            <h3>Cutoff-indexed running formula</h3>
+            <p>The explicit equation-(12) sine ratio in s<sub>0</sub> log(Λ/Λ<sub>*</sub>) repeats under Λ ↦ Λ exp(π/s<sub>0</sub>), varies between repetitions, excludes its poles, and is matched to the selected physical counterterm.</p>
+            <span class="source-anchor"><code>EquationHRunningFormulaAt</code> · <code>established_counterterm_returns_after_one_discrete_cutoff_cycle</code></span>
+          </article>
+          <article class="concept-entry" id="concept-cutoff-independent-prediction">
+            <h3>Selected cutoff-independent prediction</h3>
+            <p>Equality of a selected low-energy prediction to one target at every cutoff, with physical amplitude representation retained only up to cutoff corrections.</p>
+            <span class="source-anchor"><code>EstablishedCutoffIndependentPredictions</code></span>
+          </article>
+          <article class="concept-entry" id="concept-one-datum-prediction">
+            <h3>One-datum prediction</h3>
+            <p>The fitted atom–dimer datum a<sub>3</sub> = 1.56a<sub>2</sub> fixes the running parameter while the distinct effective range r<sub>3</sub> = 0.57a<sub>2</sub> and energy dependence are predicted without another datum.</p>
+            <span class="source-anchor"><code>OneDatumPredictionCalculation</code> · <code>one_datum_prediction_retains_distinct_source_calibration_and_range</code></span>
+          </article>
+          <article class="concept-entry" id="concept-numerical-check">
+            <h3>Numerical running check</h3>
+            <p>The separate proposition that numerical running agrees with the paper's running formula in the selected regime.</p>
+            <span class="source-anchor"><code>NumericalRunningCheck</code></span>
+          </article>
+          <article class="concept-entry" id="concept-shallow-state">
+            <h3>Qualified shallow bound state</h3>
+            <p>The unique controlled shallow state has B<sub>3</sub> = 1.5/(Ma<sub>2</sub><sup>2</sup>); deeper candidate states are not promoted into EFT scope.</p>
+            <span class="source-anchor"><code>BoundStateCalculation</code> · <code>shallow_bound_state_retains_original_binding_formula_and_scope</code></span>
+          </article>
+          <article class="concept-entry" id="concept-triton-extension">
+            <h3>Helium-to-triton extension</h3>
+            <p>Independently rounded helium data retain 0.468 Å and 0.079 Å residuals. The separate triton estimate requires two analogous fermionic equations and remains interpretive rather than directly derived from the bosonic calculation.</p>
+            <span class="source-anchor"><code>HeliumApplicationInput</code> · <code>SelectedOriginalTritonQualificationAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-grounding">
+            <h3>Theory/model/world grounding</h3>
+            <p>Explicit interpretations connecting the shared resummation, renormalization, and post-calibration models to their selected low-energy theories and physical systems.</p>
+            <span class="source-anchor"><code>toPostCalibrationPredictionInterpretation</code></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares five routes and twenty-three semantic atoms;
+          its independent fidelity certificate realizes twenty inhabited
+          physical countermodel boundaries.
+          Coverage interprets every atom with paper-local three-body semantics
+          and certifies each route from its declared dependencies. Certificates
+          establish predecessor availability only; every nontrivial result
+          step recovers its exact selected atoms from <code>ClaimsHold</code>.
+          The
+          prediction and bound-state routes are parallel dependents of the
+          running-renormalization route. Calculation and interpretation
+          contracts remain independent source inputs, as do the fitted datum
+          and helium evidence; only result steps consume selected inherited
+          outputs together with those contracts. The shared-renormalization
+          step consumes the complete cutoff-independent result directly
+          instead of redundantly naming its already-contained running
+          counterterm.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Dependencies</th><th>Declared outputs</th><th>Epistemic profile</th></tr></thead>
+          <tbody>
+            <tr><td>Large-length resummation</td><td>—</td><td>Established nonperturbative two-body resummation</td><td><span class="status paper-derivation">physical setup and paper derivation</span></td></tr>
+            <tr><td>Cutoff obstruction</td><td>Large-length resummation</td><td>Three-body obstruction; shared pairwise-input insufficiency</td><td><span class="status paper-derivation">integral-equation and asymptotic derivation</span></td></tr>
+            <tr><td>Running renormalization</td><td>Cutoff obstruction</td><td>Equation-(12) running formula; running counterterm; cutoff-independent result; shared renormalized prediction</td><td><span class="status approximation">paper derivation plus controlled cancellation</span></td></tr>
+            <tr><td>One-datum prediction</td><td>Running renormalization</td><td>Predictive energy-dependence result</td><td><span class="status paper-derivation">calibration, calculation, and numerical evidence</span></td></tr>
+            <tr><td>Bound-state scope</td><td>Running renormalization</td><td>Qualified shallow-state result; triton estimate</td><td><span class="status interpretation">calculation, imported input, and interpretation</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Resummation route · <code>large_length_resummation_route_is_semantically_realized</code></summary><div>Recovers the large-length setup and resummation calculation from <code>ClaimsHold</code> before certifying the established two-body result.</div></details>
+        <details><summary>Obstruction route · <code>cutoff_obstruction_route_is_semantically_realized</code></summary><div>Uses the resummation certificate only for availability, then recovers the resummation result, equation, asymptotic calculation, and obstruction from <code>ClaimsHold</code> before certifying both outputs.</div></details>
+        <details><summary>Renormalization route · <code>running_renormalization_route_is_semantically_realized</code></summary><div>Uses the obstruction certificate only for availability, projects <code>deriveEquationHRunningFormula</code> from the checked obstruction and running calculation, then recovers the literal formula, running, cancellation, and cutoff-independent premises from <code>ClaimsHold</code> before applying the paper-local bridges.</div></details>
+        <details><summary>Prediction route · <code>one_datum_prediction_route_is_semantically_realized</code></summary><div>Uses the renormalization certificate only for availability, then recovers cutoff independence, calibration, calculation, and numerical evidence from <code>ClaimsHold</code>.</div></details>
+        <details><summary>Bound-state route · <code>bound_state_scope_route_is_semantically_realized</code></summary><div>Uses the renormalization certificate only for availability, then separately recovers the shallow-state and qualified-triton premises from <code>ClaimsHold</code>.</div></details>
+
+        <div class="logic-note">
+          <h3>Exhaustive semantic coverage</h3>
+          <p>
+            <code>route_semantic_realization_is_exhaustive</code> covers every
+            route identifier. The source map also audits the exact predecessor
+            graph, independent calculation and interpretation contracts,
+            independent local evidence, exact result-step inputs, and certified
+            predecessor consumption. Coverage policy rejects certificate
+            extraction and ignored premise maps, and checks each route's
+            selected <code>ClaimsHold</code> atoms and paper-local bridges. In
+            particular,
+            <code>triton_extension_consumes_qualified_bound_state_output</code>
+            requires the qualified triton extension to consume the
+            shallow-state result. The cutoff-independent result retains
+            controlled-approximation ancestry through
+            <code>cancellation_retains_controlled_approximation</code>, and the
+            triton estimate retains interpretive ancestry through
+            <code>triton_extension_retains_interpretive_status</code>. Thus
+            route certification does not erase epistemic status. The
+            multi-equation calculation nodes are marked as reconstructed source
+            steps, while the paper's stated result nodes retain direct-statement
+            provenance; this provenance relation is separate from each step's
+            epistemic justification.
+          </p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>
+          P. F. Bedaque, H.-W. Hammer, and U. van Kolck,
+          <em>Renormalization of the Three-Body System with Short-Range
+          Interactions</em>, arXiv:nucl-th/9809025v2 (1998), pp. 1–5. All page,
+          equation, and figure locators above are stored in
+          <code>SourceMap.lean</code>.
+        </p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (145)</h3>
+            <p class="identifier-run"><code>total_momentum_squared_nonnegative</code><span aria-hidden="true"> · </span><code>total_momentum_squared_zero</code><span aria-hidden="true"> · </span><code>recovered_leading_amplitude_with_phase_control_bounds_the_target_error</code><span aria-hidden="true"> · </span><code>physical_parameters_fix_auxiliary_scale</code><span aria-hidden="true"> · </span><code>physical_loop_coefficient_positive</code><span aria-hidden="true"> · </span><code>on_shell_denominator_retains_scattering_length</code><span aria-hidden="true"> · </span><code>on_shell_denominator_ne_zero</code><span aria-hidden="true"> · </span><code>retarded_square_root_boundary</code><span aria-hidden="true"> · </span><code>regulated_on_shell_denominator_tends_to_physical_branch</code><span aria-hidden="true"> · </span><code>regulated_dressed_propagator_has_unique_on_shell_value</code><span aria-hidden="true"> · </span><code>external_lines_recover_unitary_scattering_length_amplitude</code><span aria-hidden="true"> · </span><code>dressed_control_physical_parameters</code><span aria-hidden="true"> · </span><code>dressed_control_has_actual_regulated_limit</code><span aria-hidden="true"> · </span><code>dressed_control_realizes_leading_elastic_scattering</code><span aria-hidden="true"> · </span><code>auxiliary_field_rescaling_preserves_the_physical_amplitude</code><span aria-hidden="true"> · </span><code>auxiliary_propagator_alone_is_not_the_physical_amplitude</code><span aria-hidden="true"> · </span><code>principal_square_root_on_the_cut_is_not_the_retarded_boundary</code><span aria-hidden="true"> · </span><code>source_boson_and_fermion_channels_lie_on_opposite_sides_of_threshold</code><span aria-hidden="true"> · </span><code>source_nuclear_doublet_is_not_the_single_bosonic_equation</code><span aria-hidden="true"> · </span><code>source_one_datum_does_not_identify_calibration_with_predicted_range</code><span aria-hidden="true"> · </span><code>source_only_shallow_bound_state_has_controlled_eft_scope</code><span aria-hidden="true"> · </span><code>source_helium_scattering_lengths_do_not_exactly_realize_fitted_ratio</code><span aria-hidden="true"> · </span><code>source_helium_effective_range_is_independently_rounded</code><span aria-hidden="true"> · </span><code>running_force_is_pi_periodic_in_logarithmic_phase</code><span aria-hidden="true"> · </span><code>positive_exponent_gives_nontrivial_discrete_cutoff_multiplier</code><span aria-hidden="true"> · </span><code>discrete_cutoff_rescaling_advances_running_phase_by_pi</code><span aria-hidden="true"> · </span><code>running_force_is_invariant_under_one_discrete_cutoff_cycle</code><span aria-hidden="true"> · </span><code>positive_exponent_limit_cycle_returns_without_becoming_constant</code><span aria-hidden="true"> · </span><code>original_critical_threshold_agrees_with_reported_approximation</code><span aria-hidden="true"> · </span><code>original_bosonic_helium_source_is_nonvacuously_realized</code><span aria-hidden="true"> · </span><code>reported_threshold_does_not_supply_exact_critical_statistics_formula</code><span aria-hidden="true"> · </span><code>reported_imaginary_exponent_does_not_identify_bosonic_calculation</code><span aria-hidden="true"> · </span><code>bosonic_statistics_do_not_require_leading_force_in_protected_quartet</code><span aria-hidden="true"> · </span><code>bosonic_equation_does_not_equal_coupled_nuclear_doublet_equations</code><span aria-hidden="true"> · </span><code>large_two_body_scattering_length_does_not_fix_three_body_datum</code><span aria-hidden="true"> · </span><code>fitted_three_body_datum_does_not_equal_predicted_effective_range</code><span aria-hidden="true"> · </span><code>positive_scattering_length_does_not_allow_negative_shallow_binding</code><span aria-hidden="true"> · </span><code>one_fitted_datum_does_not_control_every_candidate_bound_state</code><span aria-hidden="true"> · </span><code>printed_helium_scattering_lengths_require_nonzero_rounding_residual</code><span aria-hidden="true"> · </span><code>printed_helium_effective_range_requires_nonzero_rounding_residual</code><span aria-hidden="true"> · </span><code>helium_application_does_not_directly_derive_triton_binding</code><span aria-hidden="true"> · </span><code>discrete_periodicity_alone_does_not_supply_nonconstant_running</code><span aria-hidden="true"> · </span><code>totalized_running_force_at_pole_is_not_physically_admissible</code><span aria-hidden="true"> · </span><code>reported_imaginary_pair_does_not_supply_exact_characteristic_root</code><span aria-hidden="true"> · </span><code>dressed_propagator_and_external_lines_recover_actual_effective_range_amplitude</code><span aria-hidden="true"> · </span><code>large_scattering_length_forces_nonperturbative_resummation</code><span aria-hidden="true"> · </span><code>established_resummation_retains_actual_elastic_two_body_amplitude</code><span aria-hidden="true"> · </span><code>large_length_setup_realizes_shared_resummation_setup</code><span aria-hidden="true"> · </span><code>large_length_calculation_realizes_shared_resummation_requirement</code><span aria-hidden="true"> · </span><code>dressed_propagator_realizes_shared_all_order_resummation</code><span aria-hidden="true"> · </span><code>effective_range_result_realizes_shared_low_energy_recovery</code><span aria-hidden="true"> · </span><code>large_length_inputs_make_shared_resummation_route_applicable</code><span aria-hidden="true"> · </span><code>dressed_dibaryon_route_realizes_large_length_resummation_derivational_reduction</code><span aria-hidden="true"> · </span><code>dressed_dibaryon_inputs_realize_structural_large_length_resummation_explanation</code><span aria-hidden="true"> · </span><code>large_length_two_body_sector_realizes_shared_resummation</code><span aria-hidden="true"> · </span><code>large_length_resummation_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>dressed_dibaryon_source_derivation_makes_shared_large_length_route_applicable</code><span aria-hidden="true"> · </span><code>dressed_dibaryon_source_inputs_realize_source_structural_large_length_resummation_explanation</code><span aria-hidden="true"> · </span><code>dressed_dibaryon_source_inputs_realize_source_large_length_resummation_derivational_reduction</code><span aria-hidden="true"> · </span><code>large_length_two_body_sector_exhibits_nonvacuous_shared_resummation</code><span aria-hidden="true"> · </span><code>large_length_resummation_model_retains_two_boson_system</code><span aria-hidden="true"> · </span><code>large_length_resummation_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>large_length_two_body_sector_establishes_grounded_resummation</code><span aria-hidden="true"> · </span><code>grounded_large_length_two_body_resummation_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>resummed_three_body_equation_exposes_cutoff_obstruction</code><span aria-hidden="true"> · </span><code>cutoff_obstruction_retains_distinct_momentum_roles</code><span aria-hidden="true"> · </span><code>cutoff_obstruction_retains_original_channel_and_exact_imaginary_root</code><span aria-hidden="true"> · </span><code>pairwise_input_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>pairwise_input_model_retains_three_body_system_data</code><span aria-hidden="true"> · </span><code>cutoff_obstruction_exposes_selected_pairwise_input_setup</code><span aria-hidden="true"> · </span><code>selected_pairwise_input_setup_realizes_shared_pairwise_setup</code><span aria-hidden="true"> · </span><code>selected_pairwise_input_setup_realizes_shared_selected_setup</code><span aria-hidden="true"> · </span><code>cutoff_obstruction_realizes_shared_pairwise_setup</code><span aria-hidden="true"> · </span><code>shared_pairwise_setup_replays_selected_pairwise_input_setup</code><span aria-hidden="true"> · </span><code>cutoff_obstruction_realizes_shared_instability_calculation</code><span aria-hidden="true"> · </span><code>pairwise_sufficiency_realizes_shared_stability_bridge</code><span aria-hidden="true"> · </span><code>cutoff_instability_realizes_shared_exclusion_bridge</code><span aria-hidden="true"> · </span><code>cutoff_obstruction_makes_shared_pairwise_route_applicable</code><span aria-hidden="true"> · </span><code>source_inputs_make_shared_pairwise_input_route_applicable</code><span aria-hidden="true"> · </span><code>pairwise_resummed_source_inputs_realize_structural_pairwise_input_insufficiency</code><span aria-hidden="true"> · </span><code>pairwise_resummed_source_inputs_realize_source_structural_pairwise_input_insufficiency</code><span aria-hidden="true"> · </span><code>cutoff_obstruction_realizes_shared_pairwise_input_insufficiency</code><span aria-hidden="true"> · </span><code>established_shared_insufficiency_exposes_selected_source_setup</code><span aria-hidden="true"> · </span><code>cutoff_obstruction_exhibits_nonvacuous_shared_pairwise_input_insufficiency</code><span aria-hidden="true"> · </span><code>cutoff_obstruction_refutes_stable_prediction_determination</code><span aria-hidden="true"> · </span><code>pairwise_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>cutoff_obstruction_establishes_grounded_pairwise_input_insufficiency</code><span aria-hidden="true"> · </span><code>grounded_cutoff_insufficiency_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>running_counterterm_calculation_retains_equation_h_formula</code><span aria-hidden="true"> · </span><code>cutoff_obstruction_requires_running_leading_three_body_force</code><span aria-hidden="true"> · </span><code>established_counterterm_matches_running_formula</code><span aria-hidden="true"> · </span><code>established_counterterm_retains_phase_lock_and_two_cutoff_agreement</code><span aria-hidden="true"> · </span><code>established_counterterm_retains_equation_h_formula</code><span aria-hidden="true"> · </span><code>established_counterterm_has_equation_h_value</code><span aria-hidden="true"> · </span><code>equation_h_running_force_is_invariant_under_discrete_cutoff_rescaling</code><span aria-hidden="true"> · </span><code>established_counterterm_returns_after_one_discrete_cutoff_cycle</code><span aria-hidden="true"> · </span><code>cutoff_independent_predictions_realize_scoped_descriptive_completeness</code><span aria-hidden="true"> · </span><code>cutoff_independent_predictions_realize_scoped_explanatory_success</code><span aria-hidden="true"> · </span><code>running_force_restores_low_energy_cutoff_independence</code><span aria-hidden="true"> · </span><code>on_shell_amplitude_matches_target_at_every_cutoff</code><span aria-hidden="true"> · </span><code>selected_on_shell_amplitude_makes_target_prediction_active</code><span aria-hidden="true"> · </span><code>running_counterterm_renormalization_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>running_counterterm_inputs_select_shared_renormalized_prediction_setup</code><span aria-hidden="true"> · </span><code>selected_three_body_prediction_system_retains_physical_data_and_regime</code><span aria-hidden="true"> · </span><code>established_running_counterterm_realizes_shared_parameter_flow</code><span aria-hidden="true"> · </span><code>all_selected_predictions_realize_shared_matching_at_every_scale</code><span aria-hidden="true"> · </span><code>running_counterterm_inputs_make_shared_renormalization_route_applicable</code><span aria-hidden="true"> · </span><code>running_counterterm_inputs_realize_structural_renormalized_prediction_explanation</code><span aria-hidden="true"> · </span><code>running_counterterm_source_derivation_makes_shared_renormalization_route_applicable</code><span aria-hidden="true"> · </span><code>running_counterterm_on_shell_selection_and_all_scale_matching_realize_source_structural_renormalized_prediction_explanation</code><span aria-hidden="true"> · </span><code>running_counterterm_realizes_shared_renormalized_prediction</code><span aria-hidden="true"> · </span><code>running_counterterm_exhibits_nonvacuous_shared_renormalized_prediction</code><span aria-hidden="true"> · </span><code>dressed_two_body_cutoff_obstruction_realizes_composed_renormalized_prediction</code><span aria-hidden="true"> · </span><code>dressed_two_body_cutoff_obstruction_realizes_source_sensitive_renormalized_prediction</code><span aria-hidden="true"> · </span><code>cutoff_independent_predictions_make_shared_empirical_grounding_route_applicable</code><span aria-hidden="true"> · </span><code>running_counterterm_establishes_empirically_grounded_renormalized_prediction</code><span aria-hidden="true"> · </span><code>running_counterterm_realizes_every_shared_renormalized_prediction_claim</code><span aria-hidden="true"> · </span><code>three_body_prediction_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>running_counterterm_establishes_theory_model_grounded_prediction</code><span aria-hidden="true"> · </span><code>grounded_running_counterterm_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>fitted_datum_retains_selected_limit_cycle_scale</code><span aria-hidden="true"> · </span><code>one_three_body_datum_leaves_energy_dependence_predictive</code><span aria-hidden="true"> · </span><code>one_datum_prediction_retains_distinct_source_calibration_and_range</code><span aria-hidden="true"> · </span><code>post_calibration_prediction_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>one_datum_inputs_realize_shared_post_calibration_setup</code><span aria-hidden="true"> · </span><code>one_datum_calculation_realizes_shared_target_prediction</code><span aria-hidden="true"> · </span><code>one_datum_inputs_make_shared_post_calibration_route_applicable</code><span aria-hidden="true"> · </span><code>one_datum_prediction_realizes_shared_post_calibration_prediction</code><span aria-hidden="true"> · </span><code>one_datum_prediction_exhibits_nonvacuous_shared_post_calibration_prediction</code><span aria-hidden="true"> · </span><code>one_datum_inputs_realize_structural_post_calibration_prediction_explanation</code><span aria-hidden="true"> · </span><code>bhvk_post_calibration_source_derivation_makes_shared_route_applicable</code><span aria-hidden="true"> · </span><code>one_datum_limit_cycle_scale_and_cutoff_insensitive_energy_dependence_realize_source_structural_post_calibration_prediction_explanation</code><span aria-hidden="true"> · </span><code>one_datum_prediction_realizes_active_prediction_sector</code><span aria-hidden="true"> · </span><code>three_body_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>one_datum_prediction_establishes_grounded_shared_prediction</code><span aria-hidden="true"> · </span><code>grounded_one_datum_prediction_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>shallow_bound_state_retains_qualified_eft_scope</code><span aria-hidden="true"> · </span><code>shallow_bound_state_retains_original_binding_formula_and_scope</code><span aria-hidden="true"> · </span><code>independent_nuclear_routes_reconstruct_complete_original_source_formula</code><span aria-hidden="true"> · </span><code>shallow_bound_state_supports_only_qualified_triton_extension</code><span aria-hidden="true"> · </span><code>inverse_scattering_length_momentum_does_not_supply_asymptotic_window</code><span aria-hidden="true"> · </span><code>running_formula_matching_does_not_supply_phase_locked_two_cutoff_agreement</code><span aria-hidden="true"> · </span><code>bedaque_realizes_shared_three_body_remedy_boundary</code><span aria-hidden="true"> · </span><code>named_running_formula_does_not_supply_equation_h_sine_ratio</code><span aria-hidden="true"> · </span><code>bedaque_realizes_shared_post_calibration_empirical_boundary</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (13)</h3>
+            <p class="identifier-run"><code>resummation_atom_retains_actual_elastic_two_body_amplitude</code><span aria-hidden="true"> · </span><code>cutoff_obstruction_atom_retains_original_channel_and_root</code><span aria-hidden="true"> · </span><code>predictive_atom_retains_original_effective_range</code><span aria-hidden="true"> · </span><code>bound_state_atom_retains_original_binding_and_scope</code><span aria-hidden="true"> · </span><code>helium_atom_retains_original_rounding_residuals</code><span aria-hidden="true"> · </span><code>triton_atom_excludes_direct_bosonic_derivation</code><span aria-hidden="true"> · </span><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>large_length_resummation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>cutoff_obstruction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>running_renormalization_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>one_datum_prediction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>bound_state_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (14)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>routes_have_exact_dependency_closure</code><span aria-hidden="true"> · </span><code>routes_expose_only_terminal_outputs</code><span aria-hidden="true"> · </span><code>calculation_and_interpretation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>local_inputs_and_evidence_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>resummation_obstruction_and_renormalization_results_apply_selected_inputs</code><span aria-hidden="true"> · </span><code>prediction_and_bound_scope_results_apply_selected_inputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>triton_extension_consumes_qualified_bound_state_output</code><span aria-hidden="true"> · </span><code>cancellation_retains_controlled_approximation</code><span aria-hidden="true"> · </span><code>triton_extension_retains_interpretive_status</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (23)</h3>
+            <p class="identifier-run"><code>largeLengthSetup</code><span aria-hidden="true"> · </span><code>resummationCalculation</code><span aria-hidden="true"> · </span><code>establishedResummation</code><span aria-hidden="true"> · </span><code>threeBodyEquationCalculation</code><span aria-hidden="true"> · </span><code>asymptoticCutoffCalculation</code><span aria-hidden="true"> · </span><code>cutoffObstruction</code><span aria-hidden="true"> · </span><code>sharedPairwiseInputInsufficiency</code><span aria-hidden="true"> · </span><code>runningCountertermCalculation</code><span aria-hidden="true"> · </span><code>equationHRunningFormula</code><span aria-hidden="true"> · </span><code>establishedRunningCounterterm</code><span aria-hidden="true"> · </span><code>cutoffCancellationCalculation</code><span aria-hidden="true"> · </span><code>cutoffIndependentPredictions</code><span aria-hidden="true"> · </span><code>sharedRenormalizedPrediction</code><span aria-hidden="true"> · </span><code>datumFixesRunningParameterAndScale</code><span aria-hidden="true"> · </span><code>oneDatumPredictionCalculation</code><span aria-hidden="true"> · </span><code>numericalRunningCheck</code><span aria-hidden="true"> · </span><code>predictiveResult</code><span aria-hidden="true"> · </span><code>boundStateCalculation</code><span aria-hidden="true"> · </span><code>boundStateResult</code><span aria-hidden="true"> · </span><code>heliumInput</code><span aria-hidden="true"> · </span><code>fermionicEquationSimilarity</code><span aria-hidden="true"> · </span><code>scopeInterpretation</code><span aria-hidden="true"> · </span><code>tritonEstimate</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (23)</h3>
+            <p class="identifier-run"><code>largeLengthSetup</code><span aria-hidden="true"> · </span><code>resummationCalculation</code><span aria-hidden="true"> · </span><code>resummationResult</code><span aria-hidden="true"> · </span><code>threeBodyEquation</code><span aria-hidden="true"> · </span><code>asymptoticCalculation</code><span aria-hidden="true"> · </span><code>cutoffObstruction</code><span aria-hidden="true"> · </span><code>sharedPairwiseInsufficiency</code><span aria-hidden="true"> · </span><code>runningCalculation</code><span aria-hidden="true"> · </span><code>runningFormula</code><span aria-hidden="true"> · </span><code>runningCounterterm</code><span aria-hidden="true"> · </span><code>cancellationCalculation</code><span aria-hidden="true"> · </span><code>cutoffIndependentResult</code><span aria-hidden="true"> · </span><code>sharedRenormalization</code><span aria-hidden="true"> · </span><code>fittedDatum</code><span aria-hidden="true"> · </span><code>predictionCalculation</code><span aria-hidden="true"> · </span><code>numericalCheck</code><span aria-hidden="true"> · </span><code>predictiveResult</code><span aria-hidden="true"> · </span><code>boundCalculation</code><span aria-hidden="true"> · </span><code>boundResult</code><span aria-hidden="true"> · </span><code>heliumInput</code><span aria-hidden="true"> · </span><code>fermionicSimilarity</code><span aria-hidden="true"> · </span><code>scopeInterpretation</code><span aria-hidden="true"> · </span><code>tritonEstimate</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (23)</h3>
+            <p class="identifier-run"><code>stateLargeLengthSetup</code><span aria-hidden="true"> · </span><code>supplyResummationCalculation</code><span aria-hidden="true"> · </span><code>deriveResummation</code><span aria-hidden="true"> · </span><code>supplyThreeBodyEquation</code><span aria-hidden="true"> · </span><code>supplyAsymptoticCalculation</code><span aria-hidden="true"> · </span><code>deriveCutoffObstruction</code><span aria-hidden="true"> · </span><code>realizeSharedPairwiseInsufficiency</code><span aria-hidden="true"> · </span><code>supplyRunningCalculation</code><span aria-hidden="true"> · </span><code>deriveEquationHRunningFormula</code><span aria-hidden="true"> · </span><code>deriveRunningCounterterm</code><span aria-hidden="true"> · </span><code>supplyCancellationCalculation</code><span aria-hidden="true"> · </span><code>deriveCutoffIndependentPredictions</code><span aria-hidden="true"> · </span><code>realizeSharedRenormalization</code><span aria-hidden="true"> · </span><code>fitThreeBodyDatum</code><span aria-hidden="true"> · </span><code>supplyPredictionCalculation</code><span aria-hidden="true"> · </span><code>supplyNumericalCheck</code><span aria-hidden="true"> · </span><code>derivePredictiveResult</code><span aria-hidden="true"> · </span><code>supplyBoundCalculation</code><span aria-hidden="true"> · </span><code>deriveBoundResult</code><span aria-hidden="true"> · </span><code>stateHeliumInput</code><span aria-hidden="true"> · </span><code>stateFermionicSimilarity</code><span aria-hidden="true"> · </span><code>stateScopeInterpretation</code><span aria-hidden="true"> · </span><code>inferTritonEstimate</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (5)</h3>
+            <p class="identifier-run"><code>largeLengthResummation</code><span aria-hidden="true"> · </span><code>cutoffObstruction</code><span aria-hidden="true"> · </span><code>runningRenormalization</code><span aria-hidden="true"> · </span><code>oneDatumPrediction</code><span aria-hidden="true"> · </span><code>boundStateScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (5)</h3>
+            <p class="identifier-run"><code>nonperturbativeTwoBodyResummation</code><span aria-hidden="true"> · </span><code>resummedThreeBodyCutoffObstruction</code><span aria-hidden="true"> · </span><code>runningCountertermCancellation</code><span aria-hidden="true"> · </span><code>oneInputPredictiveConsequence</code><span aria-hidden="true"> · </span><code>qualifiedBoundStateExtension</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="largeLengthResummation">
+        <h3 data-route-field="identifier"><code>largeLengthResummation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>nonperturbativeTwoBodyResummation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateLargeLengthSetup</code>, <code>supplyResummationCalculation</code>, <code>deriveResummation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>resummationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="cutoffObstruction">
+        <h3 data-route-field="identifier"><code>cutoffObstruction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>resummedThreeBodyCutoffObstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>largeLengthResummation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyThreeBodyEquation</code>, <code>supplyAsymptoticCalculation</code>, <code>deriveCutoffObstruction</code>, <code>realizeSharedPairwiseInsufficiency</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>cutoffObstruction</code>, <code>sharedPairwiseInsufficiency</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="runningRenormalization">
+        <h3 data-route-field="identifier"><code>runningRenormalization</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>runningCountertermCancellation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>cutoffObstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyRunningCalculation</code>, <code>deriveEquationHRunningFormula</code>, <code>deriveRunningCounterterm</code>, <code>supplyCancellationCalculation</code>, <code>deriveCutoffIndependentPredictions</code>, <code>realizeSharedRenormalization</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>runningFormula</code>, <code>runningCounterterm</code>, <code>cutoffIndependentResult</code>, <code>sharedRenormalization</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="oneDatumPrediction">
+        <h3 data-route-field="identifier"><code>oneDatumPrediction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>oneInputPredictiveConsequence</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>runningRenormalization</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>fitThreeBodyDatum</code>, <code>supplyPredictionCalculation</code>, <code>supplyNumericalCheck</code>, <code>derivePredictiveResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>predictiveResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="boundStateScope">
+        <h3 data-route-field="identifier"><code>boundStateScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedBoundStateExtension</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>runningRenormalization</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyBoundCalculation</code>, <code>deriveBoundResult</code>, <code>stateHeliumInput</code>, <code>stateFermionicSimilarity</code>, <code>stateScopeInterpretation</code>, <code>inferTritonEstimate</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>boundResult</code>, <code>tritonEstimate</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong>
+      This edition translates proposition-valued Lean content into expository
+      physics prose while preserving route boundaries and epistemic qualifiers.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/BedaqueHammerVanKolck1998.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/BedaqueHammerVanKolck1998/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/BedaqueHammerVanKolck1998/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>
+    ← Return to reading
+  </button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-large-length-regime","label":"Regime: large scattering length","terms":["large-length regime","large-length setup","anomalously large scattering length"]},
+      {"target":"concept-all-order-resummation","label":"Calculation: all-order resummation","terms":["all-order two-body resummation","infinite two-body resummation","nonperturbative two-body resummation"]},
+      {"target":"concept-dressed-propagator","label":"Concept: dressed dibaryon","terms":["dressed dibaryon description","dressed propagator","dressed two-body propagator"]},
+      {"target":"concept-pairwise-equation","label":"Concept: pairwise-only equation","terms":["pairwise-only three-body equation","pairwise-only integral equation","three-body integral equation"]},
+      {"target":"concept-cutoff-obstruction","label":"Result: cutoff obstruction","terms":["three-body cutoff obstruction","cutoff obstruction","nonperturbative cutoff obstruction"]},
+      {"target":"concept-pairwise-insufficiency","label":"Result: pairwise input insufficient","terms":["pairwise-input insufficiency","pairwise input insufficient","pairwise-input-insufficiency"]},
+      {"target":"concept-running-counterterm","label":"Concept: running three-body force","terms":["running three-body counterterm","running leading three-body counterterm","running counterterm","running three-body force"]},
+      {"target":"concept-running-formula","label":"Concept: running formula","terms":["cutoff-indexed running formula","running formula","running value"]},
+      {"target":"concept-cutoff-independent-prediction","label":"Result: selected cutoff independence","terms":["selected cutoff-independent prediction","cutoff-independent predictions","cutoff-independent result","low-energy cutoff independence"]},
+      {"target":"concept-one-datum-prediction","label":"Result: one-datum prediction","terms":["one-datum prediction","one three-body datum","post-calibration prediction"]},
+      {"target":"concept-numerical-check","label":"Evidence: numerical running check","terms":["numerical running check","numerical check","numerical-running check"]},
+      {"target":"concept-shallow-state","label":"Scope: shallow bound state","terms":["qualified shallow bound state","shallow bound state","shallow state"]},
+      {"target":"concept-triton-extension","label":"Interpretation: helium to triton","terms":["helium-to-triton extension","triton estimate","helium input"]},
+      {"target":"concept-grounding","label":"Concept: theory/model/world grounding","terms":["theory/model/world grounding","shared renormalization semantics","shared resummation semantics"]},
+      {"target":"eq-scale-hierarchy","label":"Equation 1: scale hierarchy","terms":["inverse interaction range","inverse-scattering-length order"]},
+      {"target":"eq-resummation","label":"Equation 2: resummation chain","terms":["finite graph expansion","leading effective-range amplitude"]},
+      {"target":"eq-three-body-equation","label":"Equation 3: three-body equation","terms":["each constituent diagram","ultraviolet finite"]},
+      {"target":"eq-obstruction","label":"Equation 4: asymptotic obstruction","terms":["imaginary scaling-root pair","undetermined asymptotic phase","nonunique infinite-cutoff solution"]},
+      {"target":"eq-pairwise-insufficiency","label":"Equation 5: insufficiency","terms":["stable three-body amplitude","unique infinite-cutoff solution"]},
+      {"target":"eq-running","label":"Equation 6: counterterm running","terms":["nontrivially running","nonconstant flow"]},
+      {"target":"eq-cutoff-independence","label":"Equation 7: target matching","terms":["suppressed cutoff corrections","selected low-energy observable sector"]},
+      {"target":"eq-one-datum","label":"Equation 8: calibration and prediction","terms":["energy dependence outside calibration","no second three-body datum"]},
+      {"target":"eq-bound-state","label":"Equation 9: bound-state scope","terms":["homogeneous bound-state equation","deeper bound states"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

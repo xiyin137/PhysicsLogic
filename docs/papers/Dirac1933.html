@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Dirac's 1933 Lagrangian paper.">
+  <title>The Lagrangian in Quantum Mechanics — The Logical Anatomy of Dirac 1933</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 039</span></div>
+      <p class="kicker">Formal reconstruction · Quantum dynamics</p>
+      <h1>The Lagrangian in Quantum Mechanics</h1>
+      <p class="subtitle">The logical anatomy of transformation-function phases, intermediate-configuration composition, finite-small-h stationary selection, the h-to-zero action principle, field-boundary composition, and probability interpretation</p>
+      <div class="byline"><span><strong>Original work encoded in Lean:</strong> P. A. M. Dirac</span><span><strong>Edition:</strong> human-readable logical reconstruction</span></div>
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Dirac1933</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">An ordered transformation function has a phase generator analogous to a classical contact function; for endpoint dynamics that generator corresponds to the Lagrangian action, and finite-time amplitudes compose through an intermediate-coordinate integral. For finite extremely small Planck constant, rapidly varying phases nearly cancel and stationary neighborhoods approximately dominate. Separately, when Planck's constant tends to zero, nonstationary configurations have zero importance and the classical action principle is recovered. The field analogue is expected but is not generally an ordinary transformation function. Its conditional boundary-probability reading requires separated spacelike surfaces, while the relative-a-priori boundary reading is general.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">8 routes · 26 semantic claims · independent implication contracts · explicit p. 67 contact-analogy bridge · 9 independent fidelity boundaries · 6 physical regimes · 1 shared action-phase composition realization</span></div>
+      </div>
+      <div class="abstract"><h2>Abstract</h2><p>
+        The Lean formalization separates eight routes. The main particle-mechanics
+        chain begins with two configuration-diagonal representations connected by
+        a transformation function. A supplied ordered mixed-representation
+        calculation gives that function the literal equation-(7) exponential
+        phase of a generator and identifies generator
+        derivatives with endpoint momenta; an interpretive bridge calls the
+        generator the quantum analogue of a classical contact function. Specializing
+        to endpoint dynamics and an action defined as the time integral of the
+        Lagrangian yields the value-level finite-interval equation-(8) phase and
+        its infinitesimal equation-(9) Lagrangian form. Subdivision of the
+        interval then introduces intermediate configurations; the Lean formula
+        records the selected binary integral instance of equation (11), while
+        the route predicate retains the paper's finite-partition composition
+        reading. For finite extremely small Planck
+        constant, stationary-phase reasoning makes nonstationary contributions
+        practically negligible and approximately selects stationary configurations.
+        A distinct h-to-zero route then identifies the limiting stationary
+        configurations with stationary classical action and retains a literal
+        derivative-zero condition for the selected composed action. Two independent routes
+        extend and interpret the result.
+        The field route replaces particle coordinates by boundary field data and
+        composes adjacent spacetime regions by integration over their common
+        boundary; the source map classifies this extension as an author expectation,
+        and the established result retains that it is not generally an ordinary
+        transformation function. The probability route takes squared moduli of the
+        ordinary and generalized transformation functions. It retains ordinary
+        conditional and relative-a-priori readings, guards the generalized
+        conditional reading by separated spacelike boundary surfaces, and leaves
+        the generalized relative-a-priori reading general.
+        The complete theorem conjoins all seven substantive results without erasing
+        the controlled, expected, or interpretive status inherited from them.
+      </p></div>
+      <p class="source-discipline"><strong>Source discipline.</strong> Every physical statement, equation-level rendering, dependency, and epistemic qualifier in this edition is taken only from <code>Dirac1933.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Calculation, bridge, and expectation propositions remain independent implication-valued contracts until their result steps apply them to the selected setup and certified predecessor outputs. Coverage reconstructs each nonempty result from its checked <code>ClaimsHold</code> premise map; route certificates establish availability only. The p. 67 contact-analogy bridge is source-mapped separately from the ordered mixed-representation calculation. Equations (7)-(9), the selected binary instance of equation (11), and the stationary derivative are rendered from value-level Lean propositions using <code>Complex.exp</code>, <code>intervalIntegral</code>, <code>MeasureTheory.integral</code>, and <code>deriv</code>; the field-boundary display remains a schematic translation of its paper-local predicate.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents"><a href="#architecture">1 · Architecture</a><a href="#contact">2 · Contact analogy</a><a href="#action-composition">3 · Action and composition</a><a href="#classical-limit">4 · Classical limit</a><a href="#field-extension">5 · Field extension</a><a href="#probability">6 · Probability</a><a href="#shared-semantics">7 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a></nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Action phase, composition, finite-small dominance, and zero-limit action are consecutive steps</h2></div>
+        <p class="lead dropcap">The contact analogy feeds the action-phase correspondence, which feeds intermediate-configuration composition. From that composition, finite-small-h stationary dominance and the h-to-zero action-principle limit branch independently. The field and probability routes are independent. The complete result joins these branches only at the end.</p>
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy"><strong>Ordered contact analogy</strong><span>two representations · well ordering · phase generator · momentum derivatives · classical contact analogue</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div><div class="route-node mode"><strong>Finite and infinitesimal action phase</strong><span>endpoint contact transformation · Lagrangian integral · finite action phase · short-time Lagrangian phase</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div><div class="route-node primary"><strong>Intermediate-configuration composition</strong><span>time partition · additive action · integration over intermediate values · endpoint kernel</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div><div class="route-node extension"><strong>Two classical descendants</strong><span>finite small h · near-cancellation · approximate stationary selection &nbsp;│&nbsp; h → 0 · zero importance away from stationarity · action principle</span></div>
+          <div class="route-independent"><div class="route-columns"><div class="route-node mode"><strong>Independent field extension</strong><span>boundary functional · spacetime regions · common-boundary integration · expected, not generally a transformation</span></div><div class="route-node mode"><strong>Boundary probability route</strong><span>ordinary and generalized modulus squares · spacelike-guarded conditional reading · general relative-a-priori reading</span></div></div></div>
+          <figcaption id="route-caption">Figure 1. The eight source-mapped routes. The final synthesis depends on all seven substantive branches.</figcaption>
+        </figure>
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained qualification</th></tr></thead><tbody>
+          <tr><td>Ordered phase generator to contact function</td><td><span class="status interpretation">interpretive analogy</span></td><td>Phase alone does not supply the ordered momentum-derivative calculation.</td></tr>
+          <tr><td>Endpoint dynamics to action phase</td><td><span class="status interpretation">calculation + interpretation</span></td><td>Finite and infinitesimal regimes are separately retained.</td></tr>
+          <tr><td>Action phase to finite-time composition</td><td><span class="status paper-derivation">paper calculation</span></td><td>Integration over all intermediate configurations is a distinct input.</td></tr>
+          <tr><td>Quantum composition to finite-small selection</td><td><span class="status approximation">controlled stationary phase</span></td><td>Near-cancellation gives approximate stationary dominance, not the action principle.</td></tr>
+          <tr><td>Quantum composition to classical action</td><td><span class="status approximation">h-to-zero stationary phase</span></td><td>The zero-limit premise and stationary-action bridge are explicit.</td></tr>
+          <tr><td>Particle route to field regions</td><td><span class="status expectation">author expectation</span></td><td>Boundary-functional composition is not promoted to a proved derivation.</td></tr>
+          <tr><td>Modulus square to probability</td><td><span class="status interpretation">interpretive bridge</span></td><td>The generalized conditional reading requires separated spacelike surfaces; the relative reading does not.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="contact">
+        <div class="section-head"><span class="section-number">02</span><h2>An ordered transformation function carries the quantum analogue of a contact generator</h2></div>
+        <p class="lead">Two representations diagonalize the initial and final configurations and are connected by a transformation function. The supplied calculation puts its mixed representative in a specified order, supplies a generator phase, and identifies derivatives of the generator with initial and final momenta.</p>
+        <div class="equation" id="eq-contact">(q′|Q′) = exp[iU(q′,Q′)/ℏ],<br>ordered derivatives of U ↔ endpoint momenta.<span class="condition">equation (7) is literal in Lean; the ordered relations of equations (2)–(6) remain separate source predicates</span><span class="eqno">(1)</span></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Contact-transformation analogy theorem</span><span class="status interpretation">calculation + bridge</span></div><p>The established result applies the separately source-mapped calculation and analogy bridge, retaining the well-ordered mixed representative, literal equation-(7) exponential, momentum derivatives, and only then the classical-contact analogue.</p><span class="source-anchor"><code>ordered_mixed_representation_establishes_contact_analogy</code> · <code>contact_analogy_retains_ordered_phase_and_momentum_route</code> · journal pp. 65–67</span></div>
+        <p><code>phase_form_alone_does_not_supply_contact_transformation_calculation</code> records that possessing a phase is weaker than possessing the ordered momentum relations.</p>
+      </section>
+
+      <section id="action-composition">
+        <div class="section-head"><span class="section-number">03</span><h2>Endpoint dynamics turns the generator into action phase; finite propagation still requires composition</h2></div>
+        <p class="lead">The action setup selects endpoint dynamics as a contact transformation and defines the action as the Lagrangian integral over the finite interval. Its calculation gives both the finite correspondence and the short-time Lagrangian form.</p>
+        <div class="equation" id="eq-action-phase">K(q<sub>f</sub>,t<sub>f</sub>;q<sub>i</sub>,t<sub>i</sub>) ∝ exp(iS/ℏ), &nbsp; S = ∫<sub>t<sub>i</sub></sub><sup>t<sub>f</sub></sup>L dt,<br>for an infinitesimal interval: K<sub>δt</sub> ∝ exp(iLδt/ℏ).<span class="condition">value-level equations (8)–(9): positive ℏ, interval integrability, action equality, nonzero proportionality</span><span class="eqno">(2)</span></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Action-phase theorem</span><span class="status interpretation">Lean checked from supplied correspondence</span></div><p>The endpoint setup and finite/short-time calculation retain endpoint contact dynamics, the action integral, the finite correspondence, and the separately scoped infinitesimal endpoint-Lagrangian form.</p><span class="source-anchor"><code>endpoint_contact_transformation_establishes_action_phase</code> · <code>action_phase_result_retains_finite_and_infinitesimal_scopes</code> · journal p. 68</span></div>
+        <p><code>finite_action_phase_does_not_supply_infinitesimal_endpoint_form</code> blocks collapsing equation (9) into the finite correspondence of equation (8).</p>
+        <p>To reach a finite interval, the route partitions time and makes the action additive. The value-level formula records the selected one-intermediate composition instance; the route-level source contract retains the finite-partition reading:</p>
+        <div class="equation" id="eq-composition">K(q<sub>f</sub>,t<sub>f</sub>;q<sub>i</sub>,t<sub>i</sub>)<br>= ∫dq<sub>m</sub> K(q<sub>f</sub>,t<sub>f</sub>;q<sub>m</sub>,t<sub>m</sub>)K(q<sub>m</sub>,t<sub>m</sub>;q<sub>i</sub>,t<sub>i</sub>).<span class="condition">selected binary instance of equation (11), encoded with an actual intermediate-coordinate integral; no arbitrary-path measure is attributed to Dirac</span><span class="eqno">(3)</span></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Transformation-composition theorem</span><span class="status paper-derivation">Lean checked from composition calculation</span></div><p>The established result retains the interval partition and intermediate integration beside action additivity, kernel composition, equality with the endpoint transformation, and the selected equation-(11) integral formula.</p><span class="source-anchor"><code>intermediate_configuration_integration_establishes_composition</code> · <code>composition_result_retains_partition_and_intermediate_integration</code> · journal pp. 68–70</span></div>
+        <p><code>action_phase_does_not_by_itself_supply_composition_integral</code> preserves the gap between a local phase rule and the finite-time integration law.</p>
+      </section>
+
+      <section id="classical-limit">
+        <div class="section-head"><span class="section-number">04</span><h2>Finite-small stationary dominance is not the h-to-zero action principle</h2></div>
+        <h3>Finite extremely small Planck constant</h3>
+        <p class="lead">The finite-small route requires the established composition law and an extremely small Planck constant. Rapidly varying nonstationary phases are practically negligible, so stationary neighborhoods approximately dominate the integral.</p>
+        <div class="equation" id="eq-stationary-phase">ℏ finite and extremely small: nonstationary phases nearly cancel;<br>stationary neighborhoods approximately dominate.<span class="condition">finite-small stationary-phase approximation of journal p. 69</span><span class="eqno">(4)</span></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Finite-small-h theorem</span><span class="status approximation">controlled + interpretive</span></div><p>The established result retains finite-small setup, near-cancellation, stationary configurations, and approximate stationary selection without claiming the zero-limit action principle.</p><span class="source-anchor"><code>finite_small_planck_stationary_phase_selects_approximate_stationary_configurations</code> · journal p. 69</span></div>
+
+        <h3>Planck constant tending to zero</h3>
+        <p>The second route uses the explicit h-to-zero premise. In that limit nonstationary configurations have zero importance, the stationary configurations are identified with stationary classical action, and the classical action principle follows.</p>
+        <div class="equation">ℏ → 0: nonstationary configurations have zero importance;<br>d/dq<sub>m</sub>[S(q<sub>f</sub>,q<sub>m</sub>)+S(q<sub>m</sub>,q<sub>i</sub>)] = 0 ⇒ classical action principle recovered.<span class="condition">zero-limit stationary-action argument of journal pp. 69–70; the selected derivative is literal in Lean</span><span class="eqno">(4a)</span></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Classical-limit theorem</span><span class="status approximation">zero limit + interpretation</span></div><p>The established result retains the zero-limit premise, limiting cancellation, stationary configurations, stationary-action identification, classical action principle, and the derivative-zero formula in source order.</p><span class="source-anchor"><code>stationary_phase_recovers_classical_action_principle</code> · <code>classical_limit_retains_zero_limit_cancellation_and_stationary_action</code> · <code>classical_limit_retains_equations_seven_through_eleven_and_stationary_action</code> · journal pp. 69–70</span></div>
+        <p><code>finite_small_planck_approximation_does_not_supply_zero_limit_action_principle</code> blocks the finite-small-to-zero-limit shortcut. <code>stationary_action_does_not_reconstruct_quantum_phase_cancellation</code> shows that the classical variational principle cannot be used backward to recover the quantum interference calculation.</p>
+      </section>
+
+      <section id="field-extension">
+        <div class="section-head"><span class="section-number">05</span><h2>The field extension replaces intermediate coordinates by common-boundary data</h2></div>
+        <p class="lead">The independent field route integrates a Lagrangian density over a four-dimensional region, assigns a generalized transformation function to boundary data, and splits the region into two subregions sharing a boundary. Its expected calculation gives the field-action phase and composes the two regions by integration over common-boundary field data, while retaining Dirac's warning that this boundary functional is not generally an ordinary transformation function.</p>
+        <div class="equation" id="eq-field-composition">Ψ[∂R] ∝ exp(iS[R]/ℏ),<br>Ψ[R<sub>1</sub>∪R<sub>2</sub>] = ∫Dφ<sub>common boundary</sub> Ψ[R<sub>2</sub>]Ψ[R<sub>1</sub>].<span class="condition">schematic boundary-functional extension; classified as author expectation</span><span class="eqno">(5)</span></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Field-composition theorem</span><span class="status expectation">author expectation retained</span></div><p>The field-region setup and expected composition calculation retain boundary dependence, region splitting, expected analogue status, non-transformation scope, generalized phase, and common-boundary composition.</p><span class="source-anchor"><code>boundary_data_and_region_split_establish_field_composition</code> · <code>field_generalization_retains_expected_nontransformation_scope</code> · journal pp. 70–72</span></div>
+        <p><code>field_action_phase_does_not_supply_expected_nontransformation_scope</code> prevents a named field phase from silently becoming a fully established ordinary transformation law.</p>
+      </section>
+
+      <section id="probability">
+        <div class="section-head"><span class="section-number">06</span><h2>The squared modulus supports two probability readings with different scope</h2></div>
+        <p class="lead">The probability route follows the field result, selects initial and later coordinate observations, and calculates squared moduli for both the ordinary transformation function and the generalized boundary functional. Its bridge gives the ordinary transformation function both readings while retaining that the earlier observation affects the later one, gives the generalized functional a conditional time-ordered reading only under separated spacelike boundary surfaces, and keeps the generalized relative-a-priori reading available for arbitrary regions.</p>
+        <div class="equation" id="eq-probability">ordinary weight = |K(q<sub>f</sub>,q<sub>i</sub>)|²,<br>boundary weight = |Ψ[∂R]|².<span class="condition">generalized conditional reading only under separated spacelike surfaces; generalized relative-a-priori reading remains general</span><span class="eqno">(6)</span></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Probability-interpretation theorem</span><span class="status interpretation">modulus calculation + bridge</span></div><p>The established result retains both modulus-square calculations, ordinary readings with earlier-observation disturbance, the guarded generalized conditional reading, and the general generalized relative-a-priori reading.</p><span class="source-anchor"><code>modulus_square_supports_both_probability_readings</code> · <code>probability_result_retains_spacelike_guard_and_general_relative_reading</code> · journal p. 72</span></div>
+        <p><code>generalized_boundary_function_does_not_always_have_conditional_reading</code> prevents an arbitrary boundary functional from receiving the narrower time-ordered conditional interpretation.</p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">07</span><h2>The particle chain realizes a shared action-phase composition model</h2></div>
+        <p class="lead">The shared model retains the system, initial/intermediate/final configurations, partitioned history, action, local and composed amplitudes, classical-limit regime, and all relation families used by the route. The established endpoint is output-led: exact selected semantics is conjoined with the inhabited setup, phase, composition, zero-limit, cancellation, and stationary-action outputs; no implication-valued calculation or route proof is stored.</p>
+        <table><caption class="table-caption">Shared action-phase route</caption><thead><tr><th>Stage</th><th>Dirac realization</th></tr></thead><tbody>
+          <tr><td>Setup</td><td>Selected endpoints, partition, intermediate configuration, connected history</td></tr>
+          <tr><td>Action phase</td><td>Lagrangian action assigned to the history; local amplitude carries its phase</td></tr>
+          <tr><td>Composition</td><td>Additive action and integration over intermediate configurations reproduce the endpoint amplitude</td></tr>
+          <tr><td>Classical limit</td><td>Small parameter, nonstationary cancellation, stationary contribution, stationary action</td></tr>
+        </tbody></table>
+        <p>The raw adapter begins before the packaged contact, action-phase, composition, and classical-limit results. <code>dirac_source_inputs_make_shared_action_phase_route_applicable</code> executes the ten-premise journal pp. 65-70 chain, and <code>dirac_source_inputs_realize_structural_stationary_action_recovery</code> gives the ordinary endpoint-transition and stationary-action explanation without requiring provenance or accepting a terminal result. <code>diracActionPhaseDerivationObtains</code> retains the typed Dirac derivation, and <code>dirac_source_inputs_realize_source_structural_stationary_action_recovery</code> gives the stronger source-sensitive explanation; it exposes that token and entails the ordinary explanation when provenance is forgotten. The compatibility projection <code>dirac_zero_parameter_limit_realizes_controlled_classical_recovery</code> separately exposes the mature controlled-recovery proposition.</p>
+        <p>Theory–model grounding remains independent and setup-bounded. Dirac's finite-interval action setup, intermediate-partition setup, and separate h-to-zero setup establish exact selection plus the valid endpoint/history/partition and zero-limit premises. Grounding assumes no action phase, composition, cancellation, or stationary-action conclusion; the complete route is reconstructed only from the independently established direct output.</p>
+        <div class="theorem-box"><div class="theorem-title"><span>Grounded shared action-phase theorem</span><span class="status deduction">semantic transport</span></div><p>The three particle routes establish the shared composition; explicit grounding then transfers every shared claim to theory and world.</p><span class="source-anchor"><code>dirac_routes_establish_grounded_shared_action_phase_composition</code> · <code>grounded_dirac_action_phase_transfers_every_shared_claim</code></span></div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-contact" data-concept-definition><h3>Contact analogy</h3><p>The well-ordered mixed representative, generator phase, and momentum derivatives whose interpretation makes the generator analogous to a classical contact function.</p><span class="source-anchor"><code>EstablishedContactTransformationAnalogy</code></span></article>
+          <article class="concept-entry" id="concept-action" data-concept-definition><h3>Action-phase correspondence</h3><p>The endpoint-action finite correspondence with its interval integral and separately scoped infinitesimal endpoint-Lagrangian exponential.</p><span class="source-anchor"><code>EstablishedActionPhaseCorrespondence</code></span></article>
+          <article class="concept-entry" id="concept-composition" data-concept-definition><h3>Intermediate composition</h3><p>The retained interval partition and selected binary intermediate-coordinate integral that construct the finite endpoint transformation.</p><span class="source-anchor"><code>EstablishedTransformationComposition</code></span></article>
+          <article class="concept-entry" id="concept-stationary" data-concept-definition><h3>Stationary-phase stages</h3><p>Finite-small-h near-cancellation approximately selects stationary configurations; the distinct h-to-zero route identifies stationary action and retains a selected derivative-zero formula.</p><span class="source-anchor"><code>EstablishedFiniteSmallPlanckApproximation</code> · <code>EstablishedClassicalActionLimit</code></span></article>
+          <article class="concept-entry" id="concept-field" data-concept-definition><h3>Field boundary functional</h3><p>The expected, not-generally-transformational field-theory analogue whose arguments are boundary data of a spacetime region.</p><span class="source-anchor"><code>EstablishedFieldGeneralization</code></span></article>
+          <article class="concept-entry" id="concept-probability" data-concept-definition><h3>Probability readings</h3><p>Ordinary and generalized modulus-square readings, with earlier-observation disturbance retained, the generalized conditional reading guarded by separated spacelike boundaries, and the generalized relative reading left general.</p><span class="source-anchor"><code>EstablishedProbabilityInterpretations</code></span></article>
+          <article class="concept-entry" id="concept-complete" data-concept-definition><h3>Complete scoped result</h3><p>The conjunction of contact, action, composition, finite-small approximation, zero-limit classical, field, and probability routes.</p><span class="source-anchor"><code>CompleteResult</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory–model grounding</h3><p>The narrow endpoint/history/partition and h-to-zero setup together with independent theory-use and world-representation premises.</p><span class="source-anchor"><code>SharedActionPhaseGroundingSetup</code> · <code>TheoryModelGrounding</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared action-phase model</h3><p>The reusable action, composition, explicit zero-parameter limit, stationary-phase, and grounding framework instantiated by the particle chain.</p><span class="source-anchor"><code>selectedActionPhaseCompositionContext</code> · <code>zeroParameterLimitAt</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Route inventory and formal provenance</h2></div>
+        <p>The source map declares eight routes and twenty-six semantic claims. Coverage interprets every atom and certifies every route. Implication-valued calculations and bridges remain independent source contracts until the exact result step applies them.</p>
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Contact transformation</td><td>—</td><td>Ordered contact-function analogy</td><td><span class="status interpretation">calculation + interpretation</span></td></tr>
+          <tr><td>Action phase</td><td>Contact</td><td>Finite and short-time phase correspondences</td><td><span class="status interpretation">physical transport + interpretation</span></td></tr>
+          <tr><td>Transformation composition</td><td>Action phase</td><td>Intermediate integral equals endpoint function</td><td><span class="status paper-derivation">composition calculation</span></td></tr>
+          <tr><td>Finite-small stationary approximation</td><td>Composition</td><td>Approximate stationary-configuration selection</td><td><span class="status approximation">controlled + interpretive</span></td></tr>
+          <tr><td>Classical limit</td><td>Composition</td><td>Classical stationary-action principle</td><td><span class="status approximation">h-to-zero + interpretive</span></td></tr>
+          <tr><td>Field generalization</td><td>—</td><td>Field action phase and boundary composition</td><td><span class="status expectation">author expectation</span></td></tr>
+          <tr><td>Probability interpretation</td><td>Field generalization</td><td>Guarded conditional and general relative-a-priori readings</td><td><span class="status interpretation">calculation + bridge</span></td></tr>
+          <tr><td>Complete assessment</td><td>All seven routes</td><td>Complete result</td><td><span class="status deduction">scoped synthesis</span></td></tr>
+        </tbody></table>
+        <details><summary>Contact route · <code>contact_transformation_route_is_semantically_realized</code></summary><div>Certifies setup, well ordering, generator phase, momentum derivatives, analogy bridge, and contact result.</div></details>
+        <details><summary>Action route · <code>action_phase_route_is_semantically_realized</code></summary><div>Consumes contact and certifies endpoint dynamics plus separately scoped finite and infinitesimal action phase.</div></details>
+        <details><summary>Composition route · <code>transformation_composition_route_is_semantically_realized</code></summary><div>Consumes action phase and certifies partition, intermediate integration, additivity, and endpoint composition.</div></details>
+        <details><summary>Finite-small route · <code>finite_small_classical_route_is_semantically_realized</code></summary><div>Consumes composition and certifies finite-small near-cancellation, stationary configurations, and approximate selection.</div></details>
+        <details><summary>Classical route · <code>classical_limit_route_is_semantically_realized</code></summary><div>Consumes composition and certifies the h-to-zero premise, limiting cancellation, stationary configurations, and stationary action.</div></details>
+        <details><summary>Field route · <code>field_generalization_route_is_semantically_realized</code></summary><div>Independently certifies the expected, not-generally-transformational boundary-functional extension.</div></details>
+        <details><summary>Probability route · <code>probability_interpretation_route_is_semantically_realized</code></summary><div>Consumes the field result and certifies ordinary and generalized modulus calculations, guarded conditional reading, and general relative reading.</div></details>
+        <details><summary>Complete route · <code>complete_assessment_route_is_semantically_realized</code></summary><div>Certifies all seven results as one scoped conjunction.</div></details>
+        <h3>Selected formal non-implications</h3>
+        <p>The summary counts the independent Lean fidelity inventory. This table illustrates selected paper-local or shared-framework witnesses; it does not define that inventory.</p>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Generator phase</td><td>Ordered momentum-derivative calculation</td><td><code>phase_form_alone_does_not_supply_contact_transformation_calculation</code></td></tr>
+          <tr><td>Action phase</td><td>Intermediate-configuration integral</td><td><code>action_phase_does_not_by_itself_supply_composition_integral</code></td></tr>
+          <tr><td>Finite action-phase correspondence</td><td>Infinitesimal endpoint-Lagrangian form</td><td><code>finite_action_phase_does_not_supply_infinitesimal_endpoint_form</code></td></tr>
+          <tr><td>Finite-small-h stationary selection</td><td>Zero-limit action principle</td><td><code>finite_small_planck_approximation_does_not_supply_zero_limit_action_principle</code></td></tr>
+          <tr><td>Stationary classical action</td><td>Quantum phase cancellation</td><td><code>stationary_action_does_not_reconstruct_quantum_phase_cancellation</code></td></tr>
+          <tr><td>Named field action phase</td><td>Expected, non-transformation scope</td><td><code>field_action_phase_does_not_supply_expected_nontransformation_scope</code></td></tr>
+          <tr><td>General boundary functional</td><td>Conditional time-ordered reading</td><td><code>generalized_boundary_function_does_not_always_have_conditional_reading</code></td></tr>
+          <tr><td>Technical routes complete</td><td>Theory–world grounding</td><td><code>technical_completion_does_not_supply_theory_world_grounding</code></td></tr>
+          <tr><td>Theory–world grounding</td><td>Technical routes complete</td><td><code>theory_world_grounding_does_not_reconstruct_technical_route</code></td></tr>
+        </tbody></table>
+        <div class="logic-note"><h3>Inherited status</h3><p><code>routes_have_exact_predecessor_graph</code>, <code>contact_action_composition_and_finite_small_contracts_are_independent_hypotheses</code>, <code>classical_field_and_probability_contracts_are_independent_hypotheses</code>, <code>early_result_steps_apply_selected_inputs_and_contracts</code>, and <code>late_result_steps_apply_selected_inputs_and_contracts</code> preserve the source-contract/result boundary. <code>finite_small_approximation_and_zero_limit_remain_distinct</code> preserves the two classical branches. <code>route_semantic_realization_is_exhaustive</code> covers every route. Each nonempty coverage rule now rebuilds exactly these declared inputs through <code>ClaimsHold</code>, rather than extracting a precomputed endpoint from a route certificate. Source-map audits prove that the complete result retains controlled-approximation, author-expectation, and interpretive status.</p></div>
+        <h3>Lean-encoded bibliographic record</h3><p>P. A. M. Dirac, <em>The Lagrangian in Quantum Mechanics</em>, Physikalische Zeitschrift der Sowjetunion 3 (1933), 64–72. All page locators above are stored in <code>SourceMap.lean</code>.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (38)</h3>
+            <p class="identifier-run"><code>ordered_mixed_representation_establishes_contact_analogy</code><span aria-hidden="true"> · </span><code>contact_analogy_retains_ordered_phase_and_momentum_route</code><span aria-hidden="true"> · </span><code>endpoint_contact_transformation_establishes_action_phase</code><span aria-hidden="true"> · </span><code>action_phase_result_retains_finite_and_infinitesimal_scopes</code><span aria-hidden="true"> · </span><code>intermediate_configuration_integration_establishes_composition</code><span aria-hidden="true"> · </span><code>composition_result_retains_partition_and_intermediate_integration</code><span aria-hidden="true"> · </span><code>finite_small_planck_stationary_phase_selects_approximate_stationary_configurations</code><span aria-hidden="true"> · </span><code>stationary_phase_recovers_classical_action_principle</code><span aria-hidden="true"> · </span><code>classical_limit_retains_zero_limit_cancellation_and_stationary_action</code><span aria-hidden="true"> · </span><code>classical_limit_retains_equations_seven_through_eleven_and_stationary_action</code><span aria-hidden="true"> · </span><code>boundary_data_and_region_split_establish_field_composition</code><span aria-hidden="true"> · </span><code>field_generalization_retains_expected_nontransformation_scope</code><span aria-hidden="true"> · </span><code>modulus_square_supports_both_probability_readings</code><span aria-hidden="true"> · </span><code>probability_result_retains_spacelike_guard_and_general_relative_reading</code><span aria-hidden="true"> · </span><code>complete_dirac_1933_logic</code><span aria-hidden="true"> · </span><code>complete_logic_and_grounding_establish_grounded_result</code><span aria-hidden="true"> · </span><code>action_phase_composition_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>paper_setups_supply_shared_action_phase_grounding_setup</code><span aria-hidden="true"> · </span><code>paper_setups_realize_shared_selected_action_phase_setup</code><span aria-hidden="true"> · </span><code>dirac_routes_make_shared_action_phase_route_applicable</code><span aria-hidden="true"> · </span><code>dirac_source_inputs_make_shared_action_phase_route_applicable</code><span aria-hidden="true"> · </span><code>dirac_source_inputs_realize_structural_stationary_action_recovery</code><span aria-hidden="true"> · </span><code>dirac_source_inputs_realize_source_structural_stationary_action_recovery</code><span aria-hidden="true"> · </span><code>dirac_routes_establish_shared_action_phase_composition</code><span aria-hidden="true"> · </span><code>dirac_routes_exhibit_nonvacuous_shared_action_phase_composition</code><span aria-hidden="true"> · </span><code>dirac_zero_parameter_limit_realizes_controlled_classical_recovery</code><span aria-hidden="true"> · </span><code>action_phase_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>dirac_routes_establish_grounded_shared_action_phase_composition</code><span aria-hidden="true"> · </span><code>grounded_dirac_action_phase_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>phase_form_alone_does_not_supply_contact_transformation_calculation</code><span aria-hidden="true"> · </span><code>action_phase_does_not_by_itself_supply_composition_integral</code><span aria-hidden="true"> · </span><code>finite_action_phase_does_not_supply_infinitesimal_endpoint_form</code><span aria-hidden="true"> · </span><code>stationary_action_does_not_reconstruct_quantum_phase_cancellation</code><span aria-hidden="true"> · </span><code>finite_small_planck_approximation_does_not_supply_zero_limit_action_principle</code><span aria-hidden="true"> · </span><code>field_action_phase_does_not_supply_expected_nontransformation_scope</code><span aria-hidden="true"> · </span><code>generalized_boundary_function_does_not_always_have_conditional_reading</code><span aria-hidden="true"> · </span><code>technical_completion_does_not_supply_theory_world_grounding</code><span aria-hidden="true"> · </span><code>theory_world_grounding_does_not_reconstruct_technical_route</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (11)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>contact_transformation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>action_phase_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>transformation_composition_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>finite_small_classical_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>classical_limit_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>field_generalization_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>probability_interpretation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (16)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>downstream_setups_are_local_to_their_routes</code><span aria-hidden="true"> · </span><code>contact_action_composition_and_finite_small_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>classical_field_and_probability_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>early_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>late_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>finite_small_approximation_and_zero_limit_remain_distinct</code><span aria-hidden="true"> · </span><code>finite_small_result_retains_controlled_and_interpretive_inputs</code><span aria-hidden="true"> · </span><code>classical_limit_retains_controlled_and_interpretive_inputs</code><span aria-hidden="true"> · </span><code>field_generalization_retains_author_expectation</code><span aria-hidden="true"> · </span><code>probability_result_retains_interpretive_bridge</code><span aria-hidden="true"> · </span><code>complete_result_retains_approximate_expected_and_interpretive_status</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (26)</h3>
+            <p class="identifier-run"><code>contactSetup</code><span aria-hidden="true"> · </span><code>contactCalculation</code><span aria-hidden="true"> · </span><code>contactAnalogyBridge</code><span aria-hidden="true"> · </span><code>contactAnalogy</code><span aria-hidden="true"> · </span><code>actionPhaseSetup</code><span aria-hidden="true"> · </span><code>actionPhaseCalculation</code><span aria-hidden="true"> · </span><code>actionPhaseCorrespondence</code><span aria-hidden="true"> · </span><code>compositionSetup</code><span aria-hidden="true"> · </span><code>compositionCalculation</code><span aria-hidden="true"> · </span><code>transformationComposition</code><span aria-hidden="true"> · </span><code>finiteSmallClassicalSetup</code><span aria-hidden="true"> · </span><code>finiteSmallStationaryCalculation</code><span aria-hidden="true"> · </span><code>finiteSmallApproximationBridge</code><span aria-hidden="true"> · </span><code>finiteSmallClassicalApproximation</code><span aria-hidden="true"> · </span><code>classicalLimitSetup</code><span aria-hidden="true"> · </span><code>stationaryPhaseCalculation</code><span aria-hidden="true"> · </span><code>stationaryActionBridge</code><span aria-hidden="true"> · </span><code>classicalActionLimit</code><span aria-hidden="true"> · </span><code>fieldSetup</code><span aria-hidden="true"> · </span><code>fieldCalculation</code><span aria-hidden="true"> · </span><code>fieldGeneralization</code><span aria-hidden="true"> · </span><code>probabilitySetup</code><span aria-hidden="true"> · </span><code>probabilityCalculation</code><span aria-hidden="true"> · </span><code>probabilityBridge</code><span aria-hidden="true"> · </span><code>probabilityInterpretations</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (26)</h3>
+            <p class="identifier-run"><code>contactSetup</code><span aria-hidden="true"> · </span><code>contactCalculation</code><span aria-hidden="true"> · </span><code>contactBridge</code><span aria-hidden="true"> · </span><code>contactResult</code><span aria-hidden="true"> · </span><code>actionSetup</code><span aria-hidden="true"> · </span><code>actionCalculation</code><span aria-hidden="true"> · </span><code>actionResult</code><span aria-hidden="true"> · </span><code>compositionSetup</code><span aria-hidden="true"> · </span><code>compositionCalculation</code><span aria-hidden="true"> · </span><code>compositionResult</code><span aria-hidden="true"> · </span><code>finiteSmallClassicalSetup</code><span aria-hidden="true"> · </span><code>finiteSmallClassicalCalculation</code><span aria-hidden="true"> · </span><code>finiteSmallClassicalBridge</code><span aria-hidden="true"> · </span><code>finiteSmallClassicalResult</code><span aria-hidden="true"> · </span><code>classicalSetup</code><span aria-hidden="true"> · </span><code>stationaryCalculation</code><span aria-hidden="true"> · </span><code>stationaryBridge</code><span aria-hidden="true"> · </span><code>classicalResult</code><span aria-hidden="true"> · </span><code>fieldSetup</code><span aria-hidden="true"> · </span><code>fieldCalculation</code><span aria-hidden="true"> · </span><code>fieldResult</code><span aria-hidden="true"> · </span><code>probabilitySetup</code><span aria-hidden="true"> · </span><code>probabilityCalculation</code><span aria-hidden="true"> · </span><code>probabilityBridge</code><span aria-hidden="true"> · </span><code>probabilityResult</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (26)</h3>
+            <p class="identifier-run"><code>stateContactSetup</code><span aria-hidden="true"> · </span><code>supplyContactCalculation</code><span aria-hidden="true"> · </span><code>supplyContactBridge</code><span aria-hidden="true"> · </span><code>deriveContactAnalogy</code><span aria-hidden="true"> · </span><code>stateActionSetup</code><span aria-hidden="true"> · </span><code>supplyActionCalculation</code><span aria-hidden="true"> · </span><code>deriveActionPhase</code><span aria-hidden="true"> · </span><code>stateCompositionSetup</code><span aria-hidden="true"> · </span><code>supplyCompositionCalculation</code><span aria-hidden="true"> · </span><code>deriveComposition</code><span aria-hidden="true"> · </span><code>stateFiniteSmallClassicalSetup</code><span aria-hidden="true"> · </span><code>supplyFiniteSmallClassicalCalculation</code><span aria-hidden="true"> · </span><code>supplyFiniteSmallClassicalBridge</code><span aria-hidden="true"> · </span><code>deriveFiniteSmallClassicalResult</code><span aria-hidden="true"> · </span><code>stateClassicalSetup</code><span aria-hidden="true"> · </span><code>supplyStationaryCalculation</code><span aria-hidden="true"> · </span><code>supplyStationaryBridge</code><span aria-hidden="true"> · </span><code>deriveClassicalLimit</code><span aria-hidden="true"> · </span><code>stateFieldSetup</code><span aria-hidden="true"> · </span><code>supplyFieldCalculation</code><span aria-hidden="true"> · </span><code>deriveFieldGeneralization</code><span aria-hidden="true"> · </span><code>stateProbabilitySetup</code><span aria-hidden="true"> · </span><code>supplyProbabilityCalculation</code><span aria-hidden="true"> · </span><code>supplyProbabilityBridge</code><span aria-hidden="true"> · </span><code>deriveProbabilityInterpretations</code><span aria-hidden="true"> · </span><code>combineCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (8)</h3>
+            <p class="identifier-run"><code>contactTransformation</code><span aria-hidden="true"> · </span><code>actionPhase</code><span aria-hidden="true"> · </span><code>transformationComposition</code><span aria-hidden="true"> · </span><code>finiteSmallClassicalApproximation</code><span aria-hidden="true"> · </span><code>classicalLimit</code><span aria-hidden="true"> · </span><code>fieldGeneralization</code><span aria-hidden="true"> · </span><code>probabilityInterpretation</code><span aria-hidden="true"> · </span><code>completeAssessment</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (8)</h3>
+            <p class="identifier-run"><code>orderedTransformationFunctionAnalogy</code><span aria-hidden="true"> · </span><code>finiteAndInfinitesimalActionPhase</code><span aria-hidden="true"> · </span><code>intermediateConfigurationComposition</code><span aria-hidden="true"> · </span><code>finiteSmallStationaryPhaseApproximation</code><span aria-hidden="true"> · </span><code>stationaryPhaseClassicalLimit</code><span aria-hidden="true"> · </span><code>boundaryFunctionalFieldExtension</code><span aria-hidden="true"> · </span><code>conditionalAndRelativeProbabilityReading</code><span aria-hidden="true"> · </span><code>scopedSynthesis</code></p>
+          </div>
+        </div>
+      </details>
+          <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="contactTransformation">
+        <h3 data-route-field="identifier"><code>contactTransformation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>orderedTransformationFunctionAnalogy</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateContactSetup</code>, <code>supplyContactCalculation</code>, <code>supplyContactBridge</code>, <code>deriveContactAnalogy</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>contactResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="actionPhase">
+        <h3 data-route-field="identifier"><code>actionPhase</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>finiteAndInfinitesimalActionPhase</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>contactTransformation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateActionSetup</code>, <code>supplyActionCalculation</code>, <code>deriveActionPhase</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>actionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="transformationComposition">
+        <h3 data-route-field="identifier"><code>transformationComposition</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>intermediateConfigurationComposition</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>actionPhase</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCompositionSetup</code>, <code>supplyCompositionCalculation</code>, <code>deriveComposition</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>compositionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="finiteSmallClassicalApproximation">
+        <h3 data-route-field="identifier"><code>finiteSmallClassicalApproximation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>finiteSmallStationaryPhaseApproximation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>transformationComposition</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFiniteSmallClassicalSetup</code>, <code>supplyFiniteSmallClassicalCalculation</code>, <code>supplyFiniteSmallClassicalBridge</code>, <code>deriveFiniteSmallClassicalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>finiteSmallClassicalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="classicalLimit">
+        <h3 data-route-field="identifier"><code>classicalLimit</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>stationaryPhaseClassicalLimit</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>transformationComposition</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateClassicalSetup</code>, <code>supplyStationaryCalculation</code>, <code>supplyStationaryBridge</code>, <code>deriveClassicalLimit</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>classicalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="fieldGeneralization">
+        <h3 data-route-field="identifier"><code>fieldGeneralization</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>boundaryFunctionalFieldExtension</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFieldSetup</code>, <code>supplyFieldCalculation</code>, <code>deriveFieldGeneralization</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>fieldResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="probabilityInterpretation">
+        <h3 data-route-field="identifier"><code>probabilityInterpretation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conditionalAndRelativeProbabilityReading</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>contactTransformation</code>, <code>fieldGeneralization</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateProbabilitySetup</code>, <code>supplyProbabilityCalculation</code>, <code>supplyProbabilityBridge</code>, <code>deriveProbabilityInterpretations</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>probabilityResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeAssessment">
+        <h3 data-route-field="identifier"><code>completeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>scopedSynthesis</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>contactTransformation</code>, <code>actionPhase</code>, <code>transformationComposition</code>, <code>finiteSmallClassicalApproximation</code>, <code>classicalLimit</code>, <code>fieldGeneralization</code>, <code>probabilityInterpretation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>combineCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into expository physics prose while preserving route boundaries and epistemic qualifiers.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Dirac1933.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Dirac1933/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Dirac1933/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-contact","label":"Analogy: contact generator","terms":["contact analogy","classical contact function","contact generator"]},
+      {"target":"concept-action","label":"Result: action phase","terms":["action-phase correspondence","action phase","short-time Lagrangian form"]},
+      {"target":"concept-composition","label":"Calculation: intermediate composition","terms":["intermediate-configuration composition","intermediate composition","integration over every intermediate configuration"]},
+      {"target":"concept-stationary","label":"Approximation: stationary phase","terms":["stationary-phase limit","stationary-phase reasoning","classical action principle"]},
+      {"target":"concept-field","label":"Expectation: field extension","terms":["field-boundary generalization","field boundary functional","field extension"]},
+      {"target":"concept-probability","label":"Interpretation: probability readings","terms":["probability readings","probability route","relative-a-priori reading"]},
+      {"target":"concept-complete","label":"Synthesis: complete result","terms":["complete scoped result","complete theorem","complete result"]},
+      {"target":"concept-grounding","label":"Framework: grounding","terms":["theory–model grounding","theory–world grounding"]},
+      {"target":"concept-shared","label":"Framework: shared action phase","terms":["shared action-phase model","shared action-phase composition model","shared composition"]},
+      {"target":"eq-contact","label":"Equation 1: generator phase","terms":["ordered transformation function","generator derivatives"]},
+      {"target":"eq-action-phase","label":"Equation 2: action phase","terms":["finite correspondence","infinitesimal Lagrangian"]},
+      {"target":"eq-composition","label":"Equation 3: composition","terms":["finite propagation","endpoint transformation function"]},
+      {"target":"eq-stationary-phase","label":"Equation 4: stationary-phase stages","terms":["finite-small near-cancellation","h-to-zero action principle"]},
+      {"target":"eq-field-composition","label":"Equation 5: field composition","terms":["common-boundary field data","adjacent spacetime regions"]},
+      {"target":"eq-probability","label":"Equation 6: probability weight","terms":["squared modulus","modulus square"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A source-faithful logical reconstruction of Zwanzig's 1973 nonlinear generalized Langevin equation paper from its Lean formalization.">
+  <title>Nonlinear Generalized Langevin Equations - Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic - Paper-first edition</span><span>Lean-extracted article 152</span></div>
+      <p class="kicker">Formal reconstruction - generalized dynamics, conserved total energy, shifted quadratic bath, exact bath elimination, canonical noise, an exact particle example, Debye continuum, and a qualified Markov limit</p>
+      <h1>Nonlinear Generalized Langevin Equations</h1>
+      <p class="subtitle">Why arbitrary system nonlinearity is compatible with exact memory dynamics only for a specially solvable bath, and why continuum replacement still does not make the equation Markovian without slow system motion</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> R. Zwanzig</span>
+        <span><strong>Edition:</strong> source-faithful logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Zwanzig1973</code></span></div>
+        <div><span class="meta-label">Architecture</span><span class="meta-value">7 routes - 36 source claims - 36 sourced steps - 1 independent physical root - 13 independent calculation or interpretation contracts - 19 inhabited fidelity boundaries</span></div>
+        <div><span class="meta-label">Shared boundary</span><span class="meta-value">The exact reduction, force-memory relation, and separately qualified localization instantiate <code>MemoryKernelReduction</code>. Generalized structure matrices, the shifted quadratic bath, solved trajectory, canonical preparation, Debye spectrum, sinc kernel, recurrence statement, and comparison with Mori remain paper-local.</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The paper first selects a generalized dynamics for system variables <em>X</em> and bath variables <em>Y</em>. The total energy separates into system and bath parts, while antisymmetric system and bath structure matrices make that energy conserved. Ordinary Hamiltonian dynamics is an embedded special case, but the notation does not require an explicit coordinate-momentum split.</p>
+        <p>Exact elimination does not follow from arbitrary system nonlinearity. It follows from a second, special construction: an arbitrary system energy coupled to a harmonic bath through a shifted quadratic form with symmetric nonsingular matrix and arbitrary shift function. Once the system history is treated as given, the bath equation is linear. Solving it, integrating by parts, and substituting it into the system equation produces exact history-dependent dynamics and a force determined by the initial bath data. Equation (19) is retained componentwise with the derivative, causal A-W-L-W-transpose history integral, and A-W-F noise action visible.</p>
+        <p>A conditional canonical law is then imposed on those initial bath data while the initial system state is fixed. Separate bath-moment and noise calculations establish Gaussian zero-mean force and covariance equal to temperature times the friction kernel. Equation (17) is retained as the selected conditional-canonical zero-mean and kT-times-kernel covariance formula. A particle-plus-oscillator specialization retains an exact non-Markovian equation with arbitrary nonlinear conservative force.</p>
+        <p>The last calculation has two approximation stages. A many-oscillator bath is replaced by a continuous Debye spectrum with equal scaled couplings, producing a sinc kernel and removing very-long-time recurrences. Only after assuming slow system momentum may that kernel be replaced by a delta kernel. The resulting equation remains nonlinear but is only approximately Markovian.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> This edition is generated from the proposition-valued content of <code>Zwanzig1973.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The exact boundary retains the propagator, shifted force, inverse-matrix bath covariance, memory kernel, and equations (17)-(19). The particle, continuum, and local routes retain literal equations (22)-(30). The finite matrix covariance calculation and continuum integral are checked, while the general canonical Gaussian integration and approximation licenses remain explicit inputs. Established stages retain physical outputs, never implication-valued contracts as proof payload.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 - Architecture</a>
+      <a href="#generalized">2 - Generalized dynamics</a>
+      <a href="#elimination">3 - Exact elimination</a>
+      <a href="#noise">4 - Canonical noise</a>
+      <a href="#conditional-ensemble">4a - Initial ensemble</a>
+      <a href="#state-sufficiency">4b - Prediction</a>
+      <a href="#particle">5 - Particle example</a>
+      <a href="#limits">6 - Continuum and Markov limits</a>
+      <a href="#memory-control">6a - Memory control</a>
+      <a href="#scope">7 - Scope</a>
+      <a href="#shared">8 - Shared semantics</a>
+      <a href="#concept-guide">A - Concepts</a>
+      <a href="#formal-ledger">B - Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The argument has seven routes and two different approximation thresholds</h2></div>
+        <p class="lead dropcap">The first route contains the complete exact construction: generalized conservative dynamics, a shifted quadratic bath, the solved bath trajectory, and substitution into the system equation. Canonical statistics and the particle example are later dependent routes. The continuum bath and the slow-system Markov limit are separate again: a sinc kernel is not yet a delta kernel.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>1 - Harmonic-bath elimination</strong><span>generalized dynamics - energy conservation - shifted quadratic bath - solved trajectory - exact memory equation</span></div>
+          <div class="route-arrow" aria-hidden="true">down: add conditional canonical initial data</div>
+          <div class="route-node entropy"><strong>2 - Canonical noise relation</strong><span>bath moments - Gaussian zero mean - covariance equals temperature times kernel</span></div>
+          <div class="route-arrow" aria-hidden="true">down: specialize the Hamiltonian</div>
+          <div class="route-node mode"><strong>3 - Particle Hamiltonian example</strong><span>Q/P particle - unit-mass oscillators - exact non-Markovian equation - discrete kernel</span></div>
+          <div class="route-arrow" aria-hidden="true">down: replace the finite spectrum</div>
+          <div class="route-node warning"><strong>4 - Continuum-bath approximation</strong><span>Debye spectrum - scaled couplings - sum to integral - sinc kernel - recurrence qualification</span></div>
+          <div class="route-arrow" aria-hidden="true">down: add slow system momentum</div>
+          <div class="route-node warning"><strong>5 - Markov approximation</strong><span>sinc to delta kernel - local nonlinear equation - explicitly approximate</span></div>
+          <div class="route-arrow" aria-hidden="true">down: retain every boundary</div>
+          <div class="route-node mode"><strong>6 - Scope qualification</strong><span>exact versus approximate - special bath - Mori comparison - deferred quartic case</span></div>
+          <div class="route-arrow" aria-hidden="true">down: assemble all outputs</div>
+          <div class="route-node conclusion"><strong>7 - Complete assessment</strong><span>complete qualified nonlinear generalized-Langevin argument</span></div>
+          <figcaption id="route-caption">Figure 1. The continuum route and the Markov route are distinct. The exact finite-bath equation remains non-Markovian.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Boundary retained</th></tr></thead><tbody>
+          <tr><td>Antisymmetric generalized equations to conserved total energy</td><td><span class="status paper-derivation">exact calculation</span></td><td>Conservation does not select a statistical ensemble.</td></tr>
+          <tr><td>Shifted quadratic bath to linear driven bath equation</td><td><span class="status paper-derivation">exact calculation</span></td><td>Arbitrary system dynamics does not make an arbitrary bath solvable.</td></tr>
+          <tr><td>Solved bath trajectory to exact history equation</td><td><span class="status paper-derivation">exact calculation</span></td><td>The residual force still depends on initial bath data.</td></tr>
+          <tr><td>Conditional canonical bath to thermal noise</td><td><span class="status paper-derivation">statistical calculation</span></td><td>The preparation is independent of exact elimination.</td></tr>
+          <tr><td>Finite oscillator bath to Debye continuum</td><td><span class="status approximation">controlled approximation</span></td><td>Very-long-time recurrences are removed.</td></tr>
+          <tr><td>Sinc kernel to local equation</td><td><span class="status approximation">controlled approximation</span></td><td>Slow momentum is an additional premise.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="generalized">
+        <div class="section-head"><span class="section-number">02</span><h2>Generalized dynamics separates kinematics, conservation, and Hamiltonian embedding</h2></div>
+        <p class="lead">The setup names separate system and bath variables, decomposes the total energy, and selects antisymmetric structure matrices. The system matrix may depend on the system state; the bath matrix is constant.</p>
+        <div class="equation conclusion">
+          generalized setup + antisymmetry calculation + embedding assessment
+          <br>
+          implies conserved total energy and a dynamics containing canonical Hamiltonian motion as a special case.
+          <span class="condition"><code>GeneralizedDynamicsSetup</code> - <code>ConservationCalculation</code> - <code>HamiltonianEmbeddingAssessment</code> - <code>antisymmetric_generalized_dynamics_conserves_total_hamiltonian</code></span>
+          <span class="eqno">(1)</span>
+        </div>
+        <p>The embedding assessment is not derived by naming the equations. It is one of the paper's explicit interpretation contracts and is supplied independently in the route graph.</p>
+      </section>
+
+      <section id="elimination">
+        <div class="section-head"><span class="section-number">03</span><h2>The special bath, not weak system nonlinearity, makes exact elimination possible</h2></div>
+        <p class="lead">The bath energy is a shifted quadratic form with symmetric nonsingular matrix and arbitrary shift function. This makes the bath equation linear after the system history is treated as given.</p>
+        <div class="equation">
+          shifted quadratic bath + supplied linearity calculation
+          implies a linear driven bath equation.
+          <span class="condition"><code>QuadraticBathSetup</code> - <code>BathLinearityCalculation</code> - <code>shifted_quadratic_bath_makes_bath_dynamics_linear</code></span>
+          <span class="eqno">(2)</span>
+        </div>
+        <p>The bath trajectory is solved and then integrated by parts. That result separates its initial-data term from its dependence on the prior system history.</p>
+        <div class="equation">
+          known system history + linear bath equation
+          implies solved trajectory and integration-by-parts trajectory.
+          <span class="condition"><code>BathTrajectoryCalculation</code> - <code>solving_and_integrating_the_linear_bath_yields_history_trajectory</code></span>
+          <span class="eqno">(3)</span>
+        </div>
+        <p>Only then is the bath trajectory substituted into the rewritten system equation. The resulting exact equation contains a memory kernel and an initial-data force.</p>
+        <div class="equation conclusion">
+          dX<sub>i</sub>/dt = V<sub>i</sub>(X<sub>t</sub>) + integral<sub>0</sub><sup>t</sup> [A(X<sub>t</sub>) W(X<sub>t</sub>) L(t') W(X<sub>t-t'</sub>)<sup>T</sup> dX<sub>t-t'</sub>/dt]<sub>i</sub> dt' + [A(X<sub>t</sub>) W(X<sub>t</sub>) F(t)]<sub>i</sub>.
+          <span class="condition"><code>EquationNineteenExactGeneralizedLangevinFormulaAt</code> - <code>established_exact_elimination_retains_equation_nineteen</code> - <code>solving_and_substituting_the_harmonic_bath_yields_exact_memory_dynamics</code></span>
+          <span class="eqno">(4)</span>
+        </div>
+      </section>
+
+      <section id="noise">
+        <div class="section-head"><span class="section-number">04</span><h2>Noise statistics require a new conditional canonical premise</h2></div>
+        <p class="lead">The initial system state is fixed while initial bath variables are sampled from a canonical law built from the bath energy at the selected temperature. One calculation establishes the bath mean and covariance. A second uses those moments, Gaussian linearity, and the matrix identity to calculate force statistics.</p>
+        <div class="equation conclusion">
+          mean F<sub>a</sub>(t) = 0, and covariance(F<sub>a</sub>(t), F<sub>b</sub>(t')) = k T L<sub>ab</sub>(t-t').
+          <span class="condition"><code>EquationSeventeenConditionalNoiseFormulaAt</code> - <code>established_canonical_noise_retains_equations_seventeen_and_nineteen</code> - <code>conditional_canonical_bath_yields_noise_memory_relation</code></span>
+          <span class="eqno">(5)</span>
+        </div>
+        <div class="logic-note"><h3>Two distributions, two roles</h3><p>The conditional canonical law governs initial bath coordinates. The later Debye law governs oscillator frequencies. The Lean countermodel blocks their identification.</p></div>
+        <p><code>EquationFourteenInitialBathForceFormulaAt</code>, <code>EquationSixteenConditionalBathFormulaAt</code>, <code>EquationSeventeenMemoryKernelDefinitionAt</code>, and <code>EquationEighteenBathCovarianceIdentityAt</code> tie the force and kernel to the same quadratic matrix and propagator. <code>canonical_initial_covariance_and_equation_eighteen_give_noise_memory_relation</code> checks the finite matrix inference through the shared residual-covariance operation.</p>
+        <div class="logic-note"><h3>Algebraic solvability is not canonical normalizability</h3><p><code>PositiveCanonicalBathQuadraticFormAt</code> is required with the canonical law, not with the earlier algebraic elimination. An invertible negative-energy oscillator still solves its linear dynamics, but <code>nonsingular_quadratic_bath_does_not_supply_physical_canonical_covariance</code> rejects its negative thermal variance.</p></div>
+      </section>
+
+      <section id="conditional-ensemble">
+        <div class="section-head"><span class="section-number">04a</span><h2>Conditional preparation is an actual probability law</h2></div>
+        <p>Original p. 218, equations (14)-(18), fixes the system state before averaging the bath. <code>the_preparation_really_fixes_the_initial_system_state</code> proves that the prepared joint law has a Dirac system marginal. It is not an arbitrary prior conditioned on a potentially null event. The quadratic energy and normalized density are defined explicitly:</p>
+        <div class="equation" id="eq-conditional-bath-law">
+          theta=kT &gt; 0; K is positive definite; X0 is fixed.<br>
+          d=Y0-a(X0); H_b(Y0)=d^T K d/2.<br>
+          rho_X0(Y0)=Z_X0^(-1) exp[-H_b(Y0)/theta]; 0 &lt; Z_X0 &lt; infinity.<br>
+          E[d]=0; Cov(d)=theta K^(-1).<br>
+          Gaussian integration and these moments are explicit mathematical inputs.
+        </div>
+        <p><code>a_finite_positive_partition_normalizes_the_actual_canonical_density</code> checks normalization. The general multidimensional integration is deliberately retained as <code>CanonicalGaussianIntegralCalculation</code>, not manufactured from nonsingularity. <code>the_conditioned_initial_displacement_has_the_specified_law</code> recovers the centered law from the actual joint preparation.</p>
+        <div class="equation" id="eq-common-initial-bath-noise">
+          F(t,Y0)=-K U(t)[Y0-a(X0)].<br>
+          Law(F(t_1),...,F(t_n)) is one joint pushforward, not a product of fresh draws.<br>
+          With the canonical Gaussian input and the source propagation identities:<br>
+          E[F(t)]=0; E[F(t)F(s)^T]=theta L(t-s).<br>
+          All finite joint laws are Gaussian and stationary; at least one force variance is positive.
+        </div>
+        <p><code>all_conditioned_force_times_share_the_same_initial_displacement</code> preserves the common initial sample. <code>the_canonical_gaussian_calculation_gives_the_source_noise_law</code> derives the process properties from the explicit Gaussian calculation, physical domain, and propagation inputs. Separate unit-oscillator fixtures have their normalized Gaussian law and moments proved directly.</p>
+        <div class="equation" id="eq-bath-law-counterexamples">
+          Unit Gaussian oscillator: Cov(F_1(t),F_1(s))=cos(t-s).<br>
+          Times 0 and pi/2 are independent; times 0 and pi are not.<br>
+          Center (2,0): correctly centered force mean 0; unshifted force mean -2.<br>
+          Noncanonical four-phase law: same stationary covariance, but P(F_1(0)=0)=1/2 and P(F_1(pi/4)=0)=0.<br>
+          Stationary two-point data alone do not give stationary joint laws.<br>
+          These are finite-dimensional laws, not a Markov or white-noise-limit theorem.
+        </div>
+        <p><code>quarter_period_force_samples_are_independent_but_half_period_samples_are_not</code> distinguishes Gaussianity from independent time samples. <code>the_fixed_preparation_center_cannot_be_erased_from_the_noise</code> checks the physical centering. The four-phase law is not canonical: <code>the_two_point_relation_alone_does_not_make_the_noise_law_stationary</code> tests the insufficiency of two-point data, not a failure of the canonical Gaussian theorem.</p>
+      </section>
+
+      <section id="state-sufficiency">
+        <div class="section-head"><span class="section-number">04b</span><h2>Full force and scalar readout have different predictive content</h2></div>
+        <p>The statistical Markov test uses the entire observed past and all integrable measurable queries under the actual probability law. Original pp. 219-220 add continuum and slow-system assumptions before localizing the particle equation; the tests here concern the finite force observations from equations (14)-(18), not that approximation.</p>
+        <div class="equation" id="eq-bath-force-state-sufficiency">
+          d has the unit independent Gaussian law; D=[0,infinity).<br>
+          U(t)=[[cos(t),sin(t)],[-sin(t),cos(t)]]; F(t)=-U(t)d.<br>
+          d=-U(-t)F(t): the full force has closed, nonvacuous Markov predictions.<br>
+          f(t)=F_1(t); f(0)=-d0; f(pi/2)=-d1; f(pi)=d0.<br>
+          E[f(pi)|H_(pi/2)]=d0; E[f(pi)|f(pi/2)]=0 almost surely.<br>
+          Var(d0)=1: the scalar force is not Markov.
+        </div>
+        <p><code>the_complete_bath_force_has_nonvacuous_markov_predictions</code> returns the positive shared component result. <code>projecting_an_actual_markov_bath_force_can_destroy_markov_prediction</code> proves failure after scalar projection using past information, independence from the present, and actual nonzero variance.</p>
+        <div class="equation" id="eq-markov-force-not-independent">
+          The full force is Markov with stationary Gaussian finite-dimensional laws.<br>
+          F_1(2 pi)=F_1(0); Cov(F_1(0),F_1(2 pi))=1.<br>
+          These recurrent samples are not independent, despite full-force Markov prediction.<br>
+          No universal reduced-particle Markov classification or white-noise limit is inferred.
+        </div>
+        <p><code>an_actual_markov_gaussian_force_need_not_have_independent_time_samples</code> prevents identifying Markov evolution with independent resampling. The full-force versus scalar-force distinction does not establish a universal theorem about the reduced particle state (Q,P).</p>
+      </section>
+
+      <section id="particle">
+        <div class="section-head"><span class="section-number">05</span><h2>The concrete particle equation is exact and non-Markovian</h2></div>
+        <p class="lead">The specialization selects coordinate-momentum variables, kinetic-plus-potential energy, unit-mass oscillators with frequencies, and coupling linear in the particle coordinate. Zwanzig notes that the model may be translated into the generalized notation or derived directly in Hamiltonian form.</p>
+        <div class="equation conclusion">
+          particle model + equation calculation + noise calculation
+          <br>
+          implies exact nonlinear particle equation + discrete friction kernel + thermal noise-memory relation.
+          <span class="condition"><code>ParticleEquationCalculation</code> - <code>ParticleNoiseCalculation</code> - <code>particle_hamiltonian_example_retains_exact_nonlinear_langevin_data</code></span>
+          <span class="eqno">(6)</span>
+        </div>
+        <p>The friction is linear in momentum, but the conservative force may be arbitrarily nonlinear. The equation is exact for the selected model and explicitly non-Markovian.</p>
+        <div class="equation">zeta(t) = sum<sub>j</sub> (gamma<sub>j</sub>/omega<sub>j</sub>)<sup>2</sup> cos(omega<sub>j</sub> t).<span class="condition"><code>EquationTwentyTwoParticleDynamicsFormulaAt</code> - <code>EquationTwentyThreeDiscreteFrictionFormulaAt</code> - <code>EquationTwentyFourParticleNoiseFormulaAt</code></span></div>
+        <p><code>particle_cosine_kernel_agrees_with_actual_bath_covariance</code> ties a one-oscillator spectrum to its calculated bath covariance. <code>finite_oscillator_bath_is_not_white_noise</code> retains a nonzero correlation at a nonzero recurrence time.</p>
+      </section>
+
+      <section id="limits">
+        <div class="section-head"><span class="section-number">06</span><h2>Continuum replacement and Markov localization are not one step</h2></div>
+        <p class="lead">The continuum route assumes many oscillators, replaces the finite frequency set by a continuous Debye law with cutoff, and chooses equal couplings scaled as the inverse square root of oscillator number. The sum-to-integral calculation produces the sinc kernel.</p>
+        <div class="equation">
+          Debye continuum + scaled couplings + sum-to-integral calculation
+          implies sinc friction kernel and removal of very-long-time recurrences.
+          <span class="condition"><code>ContinuumKernelCalculation</code> - <code>ContinuumRecurrenceAssessment</code> - <code>debye_continuum_and_scaled_couplings_yield_sinc_memory_kernel</code></span>
+          <span class="eqno">(7)</span>
+        </div>
+        <p>The recurrence statement is retained with approximation status. It is not an exact property of the finite oscillator system.</p>
+        <div class="logic-note"><h3>The printed Debye convention</h3><p>The original page 220 uses a cutoff-squared denominator in its density, sinc kernel, and friction coefficient. <code>printed_density_band_weight</code> proves that this density integrates to the cutoff, not automatically to one. <code>normalized_density_band_weight</code> separately checks the cutoff-cubed convention. <code>continuum_integral_gives_the_printed_kernel</code> derives the source's sinc formula without silently normalizing its density.</p></div>
+        <p>The Markov route begins only after the continuum result and adds slow momentum on the inverse-cutoff time scale. That time-scale separation licenses the delta-kernel approximation and local equation.</p>
+        <div class="equation conclusion">
+          sinc kernel + slow system motion + localization calculation
+          <br>
+          implies approximately Markovian but nonlinear local Langevin equation.
+          <span class="condition"><code>MarkovApproximationCalculation</code> - <code>continuum_bath_and_slow_system_yield_qualified_markov_approximation</code></span>
+          <span class="eqno">(8)</span>
+        </div>
+        <p><code>EquationsTwentyNineAndThirtyFormulaAt</code> represents the two-sided delta kernel by its action on test functions and gives the local equation its own trajectory. <code>symmetric_endpoint_prescription_recovers_the_local_friction</code> records the half-weight convention at the causal endpoint, not a universal rule for every boundary delta. <code>certified_markov_route_retains_the_particle_and_spectral_formulas</code> recovers the finite, continuum, and local formulas from the checked route without identifying them.</p>
+      </section>
+
+      <section id="memory-control">
+        <div class="section-head"><span class="section-number">06a</span><h2>Actual nonlinear history and two explicit approximation errors</h2></div>
+        <p>Equation (19), pp. 217-218, uses the derivative of the actual coupling along the past trajectory. <code>NonlinearMemory.coupledDrive</code> applies the Frechet derivative to the actual velocity. A constant velocity alone does not freeze a nonlinear coupling gradient.</p>
+        <div class="equation" id="eq-nonlinear-coupling-history">
+          d(t)=Da(X(t)) X'(t)=d[a(X(t))]/dt, with differentiability assumed.<br>
+          Both the history and coupling are differentiable along [0,t]; the actual force-memory integral is integrable.<br>
+          M_X(t)=integral_0^t A(X(t)) W(X(t)) L(s) W(X(t-s))^T X'(t-s) ds.<br>
+          W=Da^T; the final gradient is evaluated at the past state.<br>
+          X'=V + A W F + M_X.<br>
+          Unit-kernel control, q=t and a(q)=q^2: velocity=1, bath memory at t=1 is 1, frozen-current-gradient memory is 2.<br>
+          For q=1-t at t=1: bath memory=-1, current coupling gradient=0, actual momentum force=0.
+        </div>
+        <p><code>equation_nineteen_keeps_both_coupling_gradients_and_the_matrix_order</code> checks the vector integrand. The scalar controls use the actual squared coupling and canonical momentum-force sign; they do not replace the conditional canonical bath construction.</p>
+        <div class="equation" id="eq-debye-primitive-memory">
+          zeta(t)=(3 gamma^2/OmegaD) sinc(OmegaD t).<br>
+          P(t)=(3 gamma^2/OmegaD^2) Si(OmegaD t); Si(R)=integral_0^R sinc(u) du.<br>
+          Supplied Dirichlet limit: Si(R) -&gt; pi/2 as R -&gt; infinity.<br>
+          Therefore Gamma=3 pi gamma^2/(2 OmegaD^2), for OmegaD &gt; 0.<br>
+          The original printed normalization is retained; no half-line absolute-integrability premise is used.
+        </div>
+        <p>The finite primitive in <code>DebyeMemory</code> retains equations (26)-(30), pp. 219-220. <code>DirichletSineIntegralLimit</code> is an explicit mathematical input, not a custom axiom or an absolute integral of the oscillatory half-line kernel. A rate of convergence and a slow-history estimate must still be supplied.</p>
+        <div class="equation" id="eq-particle-two-error-budgets">
+          v(t)=p(t)/m; q'=v; m &gt; 0.<br>
+          The particle derivatives and the finite-memory integral have explicit existence conditions.<br>
+          p'=-U'(q)-M_discrete+eta; delta_bath=M_Debye-M_discrete.<br>
+          r_local=p'-(-U'(q)-Gamma v+eta)=delta_bath-(M_Debye-Gamma v).<br>
+          |r_local| &lt;= bathError + endpointError |v(0)| + rate integratedError.<br>
+          The derivative-rate, primitive, and continuum-replacement budgets are explicit inputs.<br>
+          This is an equation residual along a supplied history, not global trajectory closeness or a white-noise law.<br>
+          Initial-time control: OmegaD=2, gamma=1, constant v=3; M(0)=0 but Gamma v=9 pi/8.
+        </div>
+        <p><code>the_finite_bath_to_local_particle_route_retains_both_error_budgets</code> returns the printed coefficient limit, exact coordinate kinematics, and the local momentum residual. For positive time and total error below the local signal, it also proves that the original discrete-bath memory and the local readout are nonzero. Continuum replacement, memory localization, and canonical noise statistics remain distinct.</p>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">07</span><h2>The conclusion retains exactness, model restriction, comparison, and deferral</h2></div>
+        <p class="lead">The scope result says that the exact equation is not restricted to small departures from equilibrium, but it still requires the special bath and coupling. The exact particle equation remains non-Markovian. The continuum and local Markov statements remain approximations, while the local equation retains nonlinear force.</p>
+        <p>The same result records Zwanzig's characterization of Mori's route as linearized and near equilibrium. It does not identify the two derivations. The further quartic-potential case is recorded as deferred to earlier work rather than imported as a result of this paper.</p>
+        <div class="equation conclusion">
+          all five substantive routes + independent scope assessment
+          implies complete exact/approximate/comparative/deferred scope.
+          <span class="condition"><code>ScopeAssessment</code> - <code>scope_separates_exact_nonlinear_identity_from_bath_and_markov_limits</code> - <code>complete_zwanzig_1973_logic</code></span>
+          <span class="eqno">(9)</span>
+        </div>
+      </section>
+
+      <section id="shared">
+        <div class="section-head"><span class="section-number">08</span><h2>The cross-paper abstraction remains deliberately narrow</h2></div>
+        <p class="lead">Zwanzig and Mori independently realize an exact memory-kernel equation, a force-memory correlation, and a separately qualified local-memory approximation. That repeated inference earns <code>selectedMemoryKernelContext</code> and <code>selectedMemoryKernelModel</code>.</p>
+        <p>Each of Zwanzig's nine established stages stores its setup and direct physical outputs only. <code>established_exact_elimination_retains_equation_nineteen</code> exposes the literal exact history equation before conditional noise is added, and <code>established_canonical_noise_retains_equations_seventeen_and_nineteen</code> keeps both source formulas at the completed exact-memory boundary. <code>zwanzig_elimination_setup_realizes_shared_selected_exact_memory_setup</code> projects the exact source setup before a canonical-noise result exists. <code>zwanzig_source_inputs_make_shared_exact_memory_route_applicable</code> applies exact elimination, conditional-canonical bath moments, and noise statistics in source order. <code>zwanzig_source_inputs_realize_exact_memory_derivational_reduction</code> realizes the ordinary derivational reduction, while <code>zwanzig_source_inputs_realize_source_exact_memory_derivational_reduction</code> retains Zwanzig's typed shifted-quadratic-bath provenance; both precede any completed canonical-noise or shared endpoint. <code>zwanzig_source_inputs_realize_structural_exact_memory_kernel_explanation</code> independently necessitates only the exact selected phenomenon; the later Debye continuum and Markov approximation remain outside it. <code>vacuous_harmonic_bath_calculations_do_not_establish_exact_elimination</code> still checks the full false-setup chain.</p>
+        <p><code>zwanzig_noise_relation_realizes_shared_nonvacuous_exact_reduction</code>, <code>zwanzig_exact_reduction_realizes_derivational_reduction</code>, and <code>zwanzig_markov_result_realizes_shared_nonvacuous_reduction</code> retain the direct-output path. <code>zwanzig_routes_make_shared_exact_route_applicable</code>, <code>zwanzig_routes_establish_shared_exact_memory_kernel_reduction</code>, <code>zwanzig_routes_make_shared_local_route_applicable</code>, and <code>zwanzig_routes_establish_shared_memory_kernel_reduction</code> preserve the corresponding audit routes.</p>
+        <p>The nineteen inhabited fidelity boundaries retain the special bath, distribution roles, continuum/Markov distinction, and false-setup controls. They now also test actual finite-oscillator recurrence, an invertible bath with impossible canonical variance, and the printed density's normalization mismatch. <code>finite_bath_realizes_shared_residual_covariance</code> supplies an independent positive-matrix client of the shared operation; it does not prove a Gaussian measure or a Markov approximation.</p>
+        <p>The separate interpretation <code>selectedMemoryKernelInterpretation</code> supports setup-bounded grounding through <code>zwanzig_setups_realize_shared_selected_memory_kernel_setup</code>, <code>memory_kernel_model_inputs_establish_theory_model_grounding</code>, <code>zwanzig_routes_establish_grounded_shared_reduction</code>, and <code>grounded_zwanzig_reduction_transfers_every_shared_claim</code>. Grounding contains no exact-elimination, canonical-noise, localization, or local-equation output. The shared framework does not absorb the generalized matrices, oscillator Hamiltonian, Debye spectrum, or paper comparison.</p>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-generalized" data-concept-definition><h3>Generalized dynamics</h3><p>Separate system and bath variables evolved by antisymmetric structure matrices under a decomposed total energy.</p><span class="source-anchor"><code>EstablishedGeneralizedDynamics</code></span></article>
+          <article class="concept-entry" id="concept-bath" data-concept-definition><h3>Shifted quadratic bath</h3><p>A harmonic bath with symmetric nonsingular quadratic form centered on an arbitrary function of the system state.</p><span class="source-anchor"><code>EstablishedQuadraticBath</code></span></article>
+          <article class="concept-entry" id="concept-trajectory" data-concept-definition><h3>Solved bath trajectory</h3><p>The linear bath solution and its integration-by-parts form, separating initial bath data from system history.</p><span class="source-anchor"><code>EstablishedBathTrajectory</code></span></article>
+          <article class="concept-entry" id="concept-exact" data-concept-definition><h3>Exact elimination</h3><p>Substitution of the solved bath into the system equation, producing memory and an initial-data force.</p><span class="source-anchor"><code>EstablishedExactElimination</code></span></article>
+          <article class="concept-entry" id="concept-noise" data-concept-definition><h3>Conditional canonical noise</h3><p>Gaussian zero-mean force obtained only after fixing the initial system state and canonically sampling the bath.</p><span class="source-anchor"><code>EstablishedCanonicalNoiseRelation</code></span></article>
+          <article class="concept-entry" id="concept-particle" data-concept-definition><h3>Particle specialization</h3><p>The exact Q/P particle and oscillator-bath realization with nonlinear force and non-Markovian friction.</p><span class="source-anchor"><code>EstablishedParticleHamiltonianExample</code></span></article>
+          <article class="concept-entry" id="concept-continuum" data-concept-definition><h3>Continuum bath</h3><p>The Debye spectrum, scaled couplings, sum-to-integral operation, sinc kernel, and recurrence qualification.</p><span class="source-anchor"><code>EstablishedContinuumBath</code></span></article>
+          <article class="concept-entry" id="concept-markov" data-concept-definition><h3>Markov approximation</h3><p>Delta localization and a local equation after adding slow system motion to the continuum result.</p><span class="source-anchor"><code>EstablishedMarkovApproximation</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Scope result</h3><p>The retained exact, approximate, comparative, and deferred status of the paper's claims.</p><span class="source-anchor"><code>EstablishedScope</code></span></article>
+          <article class="concept-entry" id="concept-complete" data-concept-definition><h3>Complete result</h3><p>The conjunction of every established stage without erasing approximation status.</p><span class="source-anchor"><code>CompleteResult</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route, claim, step, theorem, and countermodel inventory</h2></div>
+        <p>The source map declares seven routes, 36 atoms, 36 claim identifiers, and 36 sourced steps. Coverage certifies every route from its declared predecessor certificates and independently supplied contracts.</p>
+
+        <h3>Routes and kinds</h3>
+        <p class="identifier-run"><code>harmonicBathElimination</code> <code>canonicalNoiseRelation</code> <code>particleHamiltonianExample</code> <code>continuumBathApproximation</code> <code>markovApproximation</code> <code>scopeQualification</code> <code>completeAssessment</code> <code>exactGeneralizedBathElimination</code> <code>canonicalFluctuationDissipation</code> <code>exactParticleHamiltonianSpecialization</code> <code>debyeContinuumKernel</code> <code>slowSystemMarkovApproximation</code> <code>exactAndApproximateScope</code> <code>completePaperSynthesis</code></p>
+
+        <details class="audit-disclosure"><summary>Atoms and claim identifiers (36 each)</summary><div class="audit-content"><p class="identifier-run"><code>generalizedDynamicsSetup</code> <code>conservationCalculation</code> <code>conservationResult</code> <code>hamiltonianEmbeddingAssessment</code> <code>generalizedDynamicsResult</code> <code>quadraticBathSetup</code> <code>bathLinearityCalculation</code> <code>quadraticBathResult</code> <code>bathTrajectorySetup</code> <code>bathTrajectoryCalculation</code> <code>bathTrajectoryResult</code> <code>eliminationSetup</code> <code>eliminationCalculation</code> <code>eliminationResult</code> <code>noiseSetup</code> <code>canonicalBathCalculation</code> <code>canonicalBathResult</code> <code>noiseCalculation</code> <code>noiseResult</code> <code>particleExampleSetup</code> <code>particleEquationCalculation</code> <code>particleEquationResult</code> <code>particleNoiseCalculation</code> <code>particleExampleResult</code> <code>continuumSetup</code> <code>continuumKernelCalculation</code> <code>continuumKernelResult</code> <code>recurrenceAssessment</code> <code>continuumResult</code> <code>markovSetup</code> <code>markovCalculation</code> <code>markovResult</code> <code>scopeSetup</code> <code>scopeAssessment</code> <code>scopeResult</code> <code>completeResult</code></p></div></details>
+
+        <details class="audit-disclosure"><summary>Step identifiers (36)</summary><div class="audit-content"><p class="identifier-run"><code>stateGeneralizedDynamicsSetup</code> <code>supplyConservationCalculation</code> <code>deriveConservationResult</code> <code>supplyHamiltonianEmbeddingAssessment</code> <code>deriveGeneralizedDynamicsResult</code> <code>stateQuadraticBathSetup</code> <code>supplyBathLinearityCalculation</code> <code>deriveQuadraticBathResult</code> <code>stateBathTrajectorySetup</code> <code>supplyBathTrajectoryCalculation</code> <code>deriveBathTrajectoryResult</code> <code>stateEliminationSetup</code> <code>supplyEliminationCalculation</code> <code>deriveEliminationResult</code> <code>stateNoiseSetup</code> <code>supplyCanonicalBathCalculation</code> <code>deriveCanonicalBathResult</code> <code>supplyNoiseCalculation</code> <code>deriveNoiseResult</code> <code>stateParticleExampleSetup</code> <code>supplyParticleEquationCalculation</code> <code>deriveParticleEquationResult</code> <code>supplyParticleNoiseCalculation</code> <code>deriveParticleExampleResult</code> <code>stateContinuumSetup</code> <code>supplyContinuumKernelCalculation</code> <code>deriveContinuumKernelResult</code> <code>supplyRecurrenceAssessment</code> <code>deriveContinuumResult</code> <code>stateMarkovSetup</code> <code>supplyMarkovCalculation</code> <code>deriveMarkovResult</code> <code>stateScopeSetup</code> <code>supplyScopeAssessment</code> <code>deriveScopeResult</code> <code>assembleCompleteResult</code></p></div></details>
+
+        <h3>Primary theorems and countermodels</h3>
+        <p class="identifier-run"><code>antisymmetric_generalized_dynamics_conserves_total_hamiltonian</code> <code>shifted_quadratic_bath_makes_bath_dynamics_linear</code> <code>solving_and_integrating_the_linear_bath_yields_history_trajectory</code> <code>solving_and_substituting_the_harmonic_bath_yields_exact_memory_dynamics</code> <code>established_exact_elimination_retains_equation_nineteen</code> <code>conditional_canonical_bath_yields_noise_memory_relation</code> <code>established_canonical_noise_retains_equations_seventeen_and_nineteen</code> <code>particle_hamiltonian_example_retains_exact_nonlinear_langevin_data</code> <code>debye_continuum_and_scaled_couplings_yield_sinc_memory_kernel</code> <code>continuum_bath_and_slow_system_yield_qualified_markov_approximation</code> <code>scope_separates_exact_nonlinear_identity_from_bath_and_markov_limits</code> <code>complete_zwanzig_1973_logic</code></p>
+        <p class="identifier-run"><code>arbitrary_system_nonlinearity_does_not_remove_special_bath_requirement</code> <code>canonical_initial_data_and_debye_frequency_laws_are_not_identical</code> <code>continuum_bath_does_not_supply_markov_localization_without_slow_motion</code> <code>exact_nonmarkovian_and_local_markov_equations_remain_distinct</code> <code>vacuous_harmonic_bath_calculations_do_not_establish_exact_elimination</code> <code>implication_valued_calculation_without_setup_is_not_a_direct_result</code> <code>conserved_generalized_dynamics_does_not_supply_canonical_noise</code></p>
+
+        <h3>Shared memory-kernel adapter</h3>
+        <p class="identifier-run"><code>memory_kernel_model_retains_zwanzig_semantics</code> <code>zwanzig_setups_realize_shared_selected_memory_kernel_setup</code> <code>zwanzig_elimination_setup_realizes_shared_selected_exact_memory_setup</code> <code>zwanzig_source_inputs_make_shared_exact_memory_route_applicable</code> <code>zwanzig_source_inputs_realize_exact_memory_derivational_reduction</code> <code>zwanzig_source_inputs_realize_source_exact_memory_derivational_reduction</code> <code>zwanzig_source_inputs_realize_structural_exact_memory_kernel_explanation</code> <code>zwanzig_noise_relation_realizes_shared_nonvacuous_exact_reduction</code> <code>zwanzig_routes_make_shared_exact_route_applicable</code> <code>zwanzig_routes_establish_shared_exact_memory_kernel_reduction</code> <code>zwanzig_exact_reduction_realizes_derivational_reduction</code> <code>zwanzig_routes_make_shared_local_route_applicable</code> <code>zwanzig_markov_result_realizes_shared_nonvacuous_reduction</code> <code>zwanzig_routes_establish_shared_memory_kernel_reduction</code> <code>zwanzig_routes_exhibit_nonvacuous_shared_memory_kernel_reduction</code> <code>memory_kernel_model_inputs_establish_theory_model_grounding</code> <code>zwanzig_routes_establish_grounded_shared_reduction</code> <code>grounded_zwanzig_reduction_transfers_every_shared_claim</code></p>
+
+        <h3>Source-map audits</h3>
+        <p class="identifier-run"><code>argument_wellFormed</code> <code>argument_auditable</code> <code>routes_wellFormed</code> <code>routes_have_exact_predecessor_graph</code> <code>routes_have_exact_dependency_closure</code> <code>routes_expose_only_terminal_outputs</code> <code>calculation_contracts_are_independent_hypotheses</code> <code>exact_elimination_stages_consume_prior_calculated_outputs</code> <code>dependent_routes_consume_certified_predecessor_outputs</code> <code>dependent_setup_steps_use_only_selected_predecessor_outputs</code> <code>result_steps_apply_selected_inputs_and_contracts</code> <code>canonical_and_debye_distributions_have_separate_source_steps</code> <code>continuum_and_markov_are_separate_stages</code> <code>continuum_result_retains_controlled_approximation</code> <code>markov_result_retains_controlled_approximation</code> <code>scope_result_retains_interpretive_and_approximate_inputs</code> <code>complete_result_retains_controlled_approximation</code> <code>complete_result_relies_on_every_substantive_route</code></p>
+
+        <h3>Coverage theorems</h3>
+        <p class="identifier-run"><code>every_source_claim_has_semantics</code> <code>harmonic_bath_elimination_route_is_semantically_realized</code> <code>canonical_noise_relation_route_is_semantically_realized</code> <code>particle_hamiltonian_example_route_is_semantically_realized</code> <code>continuum_bath_approximation_route_is_semantically_realized</code> <code>markov_approximation_route_is_semantically_realized</code> <code>scope_qualification_route_is_semantically_realized</code> <code>complete_assessment_route_is_semantically_realized</code> <code>all_routes_are_semantically_realizable</code> <code>route_semantic_realization_is_exhaustive</code></p>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (130)</h3><p class="identifier-run"><code>unit_oscillator_kernel</code>, <code>two_sided_delta_action_is_twice_the_symmetric_causal_action</code>, <code>printed_density_band_weight</code>, <code>normalized_density_band_weight</code>, <code>printed_density_supplies_the_continuum_integrand</code>, <code>continuum_integral_gives_the_printed_kernel</code>, <code>printed_density_is_not_automatically_normalized</code>, <code>antisymmetric_generalized_dynamics_conserves_total_hamiltonian</code>, <code>shifted_quadratic_bath_makes_bath_dynamics_linear</code>, <code>solving_and_integrating_the_linear_bath_yields_history_trajectory</code>, <code>solving_and_substituting_the_harmonic_bath_yields_exact_memory_dynamics</code>, <code>established_exact_elimination_retains_equation_nineteen</code>, <code>conditional_canonical_bath_yields_noise_memory_relation</code>, <code>established_canonical_noise_retains_equations_seventeen_and_nineteen</code>, <code>established_canonical_noise_retains_the_matrix_covariance_derivation</code>, <code>particle_hamiltonian_example_retains_exact_nonlinear_langevin_data</code>, <code>continuum_replacement_supplies_the_printed_sinc_formula</code>, <code>symmetric_endpoint_prescription_recovers_the_local_friction</code>, <code>debye_continuum_and_scaled_couplings_yield_sinc_memory_kernel</code>, <code>continuum_bath_and_slow_system_yield_qualified_markov_approximation</code>, <code>established_markov_approximation_retains_the_particle_and_spectral_formulas</code>, <code>scope_separates_exact_nonlinear_identity_from_bath_and_markov_limits</code>, <code>complete_zwanzig_1973_logic</code>, <code>memory_kernel_model_retains_zwanzig_semantics</code>, <code>zwanzig_setups_realize_shared_selected_memory_kernel_setup</code>, <code>zwanzig_elimination_setup_realizes_shared_selected_exact_memory_setup</code>, <code>zwanzig_source_inputs_make_shared_exact_memory_route_applicable</code>, <code>zwanzig_source_inputs_realize_exact_memory_derivational_reduction</code>, <code>zwanzig_source_inputs_realize_source_exact_memory_derivational_reduction</code>, <code>zwanzig_source_inputs_realize_structural_exact_memory_kernel_explanation</code>, <code>zwanzig_noise_relation_realizes_shared_nonvacuous_exact_reduction</code>, <code>zwanzig_routes_make_shared_exact_route_applicable</code>, <code>zwanzig_routes_establish_shared_exact_memory_kernel_reduction</code>, <code>zwanzig_exact_reduction_realizes_derivational_reduction</code>, <code>zwanzig_routes_make_shared_local_route_applicable</code>, <code>zwanzig_markov_result_realizes_shared_nonvacuous_reduction</code>, <code>zwanzig_routes_establish_shared_memory_kernel_reduction</code>, <code>zwanzig_routes_exhibit_nonvacuous_shared_memory_kernel_reduction</code>, <code>memory_kernel_model_inputs_establish_theory_model_grounding</code>, <code>zwanzig_routes_establish_grounded_shared_reduction</code>, <code>grounded_zwanzig_reduction_transfers_every_shared_claim</code>, <code>arbitrary_system_nonlinearity_does_not_remove_special_bath_requirement</code>, <code>canonical_initial_data_and_debye_frequency_laws_are_not_identical</code>, <code>continuum_bath_does_not_supply_markov_localization_without_slow_motion</code>, <code>exact_nonmarkovian_and_local_markov_equations_remain_distinct</code>, <code>vacuous_harmonic_bath_calculations_do_not_establish_exact_elimination</code>, <code>implication_valued_calculation_without_setup_is_not_a_direct_result</code>, <code>conserved_generalized_dynamics_does_not_supply_canonical_noise</code>, <code>equation_fourteen_fixes_force_from_initial_displacement</code>, <code>positive_canonical_bath_has_physical_initial_covariance</code>, <code>equation_eighteen_makes_initial_covariance_stationary</code>, <code>canonical_initial_covariance_and_equation_eighteen_give_noise_memory_relation</code>, <code>unit_oscillator_algebraic_domain</code>, <code>unit_oscillator_canonical_domain</code>, <code>unit_oscillator_propagator_solves_bath_dynamics</code>, <code>unit_oscillator_propagator_group</code>, <code>unit_oscillator_equation_eighteen</code>, <code>unit_oscillator_noise_covariance</code>, <code>particle_cosine_kernel_agrees_with_actual_bath_covariance</code>, <code>finite_bath_realizes_shared_residual_covariance</code>, <code>finite_oscillator_bath_is_not_white_noise</code>, <code>negative_bath_algebraic_domain</code>, <code>negative_bath_propagator_solves_bath_dynamics</code>, <code>nonsingular_quadratic_bath_does_not_supply_physical_canonical_covariance</code>, <code>the_past_history_factor_is_the_derivative_of_the_actual_coupling</code>, <code>regular_coupled_history_realizes_the_actual_coupling_derivative</code>, <code>the_transposed_gradient_is_the_actual_directional_coupling_derivative</code>, <code>equation_nineteen_keeps_both_coupling_gradients_and_the_matrix_order</code>, <code>slow_coupled_history_and_coefficient_control_resolve_an_actual_system_force</code>, <code>the_exact_vector_equation_yields_a_qualified_local_equation_residual</code>, <code>a_primitive_bound_retains_cancellation_in_the_nonlinear_memory</code>, <code>the_printed_kernel_is_a_continuous_sinc_profile</code>, <code>the_debye_memory_is_continuous_at_the_initial_endpoint</code>, <code>the_finite_coefficient_keeps_the_printed_cutoff_normalization</code>, <code>the_particle_coefficient_is_the_shared_finite_operator</code>, <code>the_debye_primitive_is_tied_to_the_actual_memory_kernel</code>, <code>the_sine_integral_limit_gives_the_printed_friction_coefficient</code>, <code>a_finite_sine_integral_error_controls_the_actual_friction_error</code>, <code>frozen_velocity_and_nonzero_friction_do_not_remove_the_initial_residual</code>, <code>replacing_the_finite_bath_retains_its_actual_memory_residual</code>, <code>the_local_residual_keeps_continuum_replacement_and_memory_localization_separate</code>, <code>the_two_approximation_errors_bound_the_actual_particle_equation_residual</code>, <code>the_lag_derivative_uses_the_actual_momentum_derivative</code>, <code>the_actual_debye_primitive_controls_the_continuum_memory_error</code>, <code>the_finite_bath_to_local_particle_route_retains_both_error_budgets</code>, <code>the_affine_coordinate_has_its_actual_constant_velocity</code>, <code>squared_affine_coupling_has_a_regular_entire_selected_history</code>, <code>the_scalar_coupled_drive_uses_the_actual_coupling_derivative</code>, <code>square_coupling_has_a_position_dependent_gradient</code>, <code>a_constant_velocity_can_have_a_nonconstant_coupled_drive</code>, <code>the_constant_kernel_integrates_the_actual_nonlinear_coupled_history</code>, <code>the_canonical_structure_maps_a_coupling_gradient_to_momentum_force</code>, <code>frozen_velocity_does_not_freeze_the_nonlinear_memory</code>, <code>a_nonzero_bath_memory_can_have_zero_actual_system_force</code>, <code>a_finite_positive_partition_normalizes_the_actual_canonical_density</code>, <code>recentering_the_prepared_bath_recovers_the_same_initial_law</code>, <code>equation_fourteen_uses_the_actual_shifted_initial_bath</code>, <code>the_joint_force_law_uses_one_common_initial_bath</code>, <code>matching_conditional_recentering_preserves_every_joint_force_law</code>, <code>the_preparation_really_fixes_the_initial_system_state</code>, <code>the_conditioned_initial_displacement_has_the_specified_law</code>, <code>all_conditioned_force_times_share_the_same_initial_displacement</code>, <code>a_centered_preparation_has_the_source_bath_mean</code>, <code>gaussian_preparation_makes_all_force_times_jointly_gaussian</code>, <code>the_canonical_force_mean_is_an_actual_initial_ensemble_integral</code>, <code>equation_seventeen_is_the_actual_two_time_force_moment</code>, <code>physical_canonical_moments_realize_nonvacuous_residual_noise</code>, <code>the_canonical_gaussian_calculation_gives_the_source_noise_law</code>, <code>the_unit_oscillator_has_actual_gaussian_initial_moments</code>, <code>the_unit_gaussian_bath_realizes_an_actual_residual_process</code>, <code>the_unit_bath_force_has_stationary_gaussian_joint_laws</code>, <code>the_actual_unit_bath_force_retains_its_cosine_covariance</code>, <code>the_recurrent_gaussian_bath_is_not_independently_resampled</code>, <code>quarter_period_force_samples_are_independent_but_half_period_samples_are_not</code>, <code>the_unit_bath_force_is_the_rotated_initial_displacement</code>, <code>the_fixed_preparation_center_cannot_be_erased_from_the_noise</code>, <code>the_four_phase_bath_still_has_the_canonical_two_point_relation</code>, <code>the_four_phase_force_has_a_zero_atom_at_the_initial_time</code>, <code>the_same_four_phase_force_has_no_zero_atom_after_an_eighth_period</code>, <code>the_two_point_relation_alone_does_not_make_the_noise_law_stationary</code>, <code>the_full_force_is_the_negative_rotated_bath_displacement</code>, <code>every_full_force_observation_is_measurable</code>, <code>the_full_force_recovers_the_same_initial_bath_displacement</code>, <code>the_complete_bath_force_has_exact_measurable_state_closure</code>, <code>the_complete_gaussian_bath_force_has_the_actual_markov_property</code>, <code>the_scalar_force_observations_retain_the_actual_rotating_coordinates</code>, <code>the_complete_bath_force_has_nonvacuous_markov_predictions</code>, <code>the_observed_scalar_force_is_not_markov_under_actual_gaussian_sampling</code>, <code>projecting_an_actual_markov_bath_force_can_destroy_markov_prediction</code>, <code>an_actual_markov_gaussian_force_need_not_have_independent_time_samples</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (9)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>harmonic_bath_elimination_route_is_semantically_realized</code>, <code>canonical_noise_relation_route_is_semantically_realized</code>, <code>particle_hamiltonian_example_route_is_semantically_realized</code>, <code>continuum_bath_approximation_route_is_semantically_realized</code>, <code>markov_approximation_route_is_semantically_realized</code>, <code>scope_qualification_route_is_semantically_realized</code>, <code>complete_assessment_route_is_semantically_realized</code>, <code>all_routes_are_semantically_realizable</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (18)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, <code>routes_expose_only_terminal_outputs</code>, <code>calculation_contracts_are_independent_hypotheses</code>, <code>dependent_setup_steps_use_only_selected_predecessor_outputs</code>, <code>result_steps_apply_selected_inputs_and_contracts</code>, <code>exact_elimination_stages_consume_prior_calculated_outputs</code>, <code>dependent_routes_consume_certified_predecessor_outputs</code>, <code>canonical_and_debye_distributions_have_separate_source_steps</code>, <code>continuum_and_markov_are_separate_stages</code>, <code>continuum_result_retains_controlled_approximation</code>, <code>markov_result_retains_controlled_approximation</code>, <code>scope_result_retains_interpretive_and_approximate_inputs</code>, <code>complete_result_retains_controlled_approximation</code>, <code>complete_result_relies_on_every_substantive_route</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (36)</h3><p class="identifier-run"><code>generalizedDynamicsSetup</code>, <code>conservationCalculation</code>, <code>conservationResult</code>, <code>hamiltonianEmbeddingAssessment</code>, <code>generalizedDynamicsResult</code>, <code>quadraticBathSetup</code>, <code>bathLinearityCalculation</code>, <code>quadraticBathResult</code>, <code>bathTrajectorySetup</code>, <code>bathTrajectoryCalculation</code>, <code>bathTrajectoryResult</code>, <code>eliminationSetup</code>, <code>eliminationCalculation</code>, <code>eliminationResult</code>, <code>noiseSetup</code>, <code>canonicalBathCalculation</code>, <code>canonicalBathResult</code>, <code>noiseCalculation</code>, <code>noiseResult</code>, <code>particleExampleSetup</code>, <code>particleEquationCalculation</code>, <code>particleEquationResult</code>, <code>particleNoiseCalculation</code>, <code>particleExampleResult</code>, <code>continuumSetup</code>, <code>continuumKernelCalculation</code>, <code>continuumKernelResult</code>, <code>recurrenceAssessment</code>, <code>continuumResult</code>, <code>markovSetup</code>, <code>markovCalculation</code>, <code>markovResult</code>, <code>scopeSetup</code>, <code>scopeAssessment</code>, <code>scopeResult</code>, <code>completeResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (36)</h3><p class="identifier-run"><code>generalizedDynamicsSetup</code>, <code>conservationCalculation</code>, <code>conservationResult</code>, <code>hamiltonianEmbeddingAssessment</code>, <code>generalizedDynamicsResult</code>, <code>quadraticBathSetup</code>, <code>bathLinearityCalculation</code>, <code>quadraticBathResult</code>, <code>bathTrajectorySetup</code>, <code>bathTrajectoryCalculation</code>, <code>bathTrajectoryResult</code>, <code>eliminationSetup</code>, <code>eliminationCalculation</code>, <code>eliminationResult</code>, <code>noiseSetup</code>, <code>canonicalBathCalculation</code>, <code>canonicalBathResult</code>, <code>noiseCalculation</code>, <code>noiseResult</code>, <code>particleExampleSetup</code>, <code>particleEquationCalculation</code>, <code>particleEquationResult</code>, <code>particleNoiseCalculation</code>, <code>particleExampleResult</code>, <code>continuumSetup</code>, <code>continuumKernelCalculation</code>, <code>continuumKernelResult</code>, <code>recurrenceAssessment</code>, <code>continuumResult</code>, <code>markovSetup</code>, <code>markovCalculation</code>, <code>markovResult</code>, <code>scopeSetup</code>, <code>scopeAssessment</code>, <code>scopeResult</code>, <code>completeResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (36)</h3><p class="identifier-run"><code>stateGeneralizedDynamicsSetup</code>, <code>supplyConservationCalculation</code>, <code>deriveConservationResult</code>, <code>supplyHamiltonianEmbeddingAssessment</code>, <code>deriveGeneralizedDynamicsResult</code>, <code>stateQuadraticBathSetup</code>, <code>supplyBathLinearityCalculation</code>, <code>deriveQuadraticBathResult</code>, <code>stateBathTrajectorySetup</code>, <code>supplyBathTrajectoryCalculation</code>, <code>deriveBathTrajectoryResult</code>, <code>stateEliminationSetup</code>, <code>supplyEliminationCalculation</code>, <code>deriveEliminationResult</code>, <code>stateNoiseSetup</code>, <code>supplyCanonicalBathCalculation</code>, <code>deriveCanonicalBathResult</code>, <code>supplyNoiseCalculation</code>, <code>deriveNoiseResult</code>, <code>stateParticleExampleSetup</code>, <code>supplyParticleEquationCalculation</code>, <code>deriveParticleEquationResult</code>, <code>supplyParticleNoiseCalculation</code>, <code>deriveParticleExampleResult</code>, <code>stateContinuumSetup</code>, <code>supplyContinuumKernelCalculation</code>, <code>deriveContinuumKernelResult</code>, <code>supplyRecurrenceAssessment</code>, <code>deriveContinuumResult</code>, <code>stateMarkovSetup</code>, <code>supplyMarkovCalculation</code>, <code>deriveMarkovResult</code>, <code>stateScopeSetup</code>, <code>supplyScopeAssessment</code>, <code>deriveScopeResult</code>, <code>assembleCompleteResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (7)</h3><p class="identifier-run"><code>harmonicBathElimination</code>, <code>canonicalNoiseRelation</code>, <code>particleHamiltonianExample</code>, <code>continuumBathApproximation</code>, <code>markovApproximation</code>, <code>scopeQualification</code>, <code>completeAssessment</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (7)</h3><p class="identifier-run"><code>exactGeneralizedBathElimination</code>, <code>canonicalFluctuationDissipation</code>, <code>exactParticleHamiltonianSpecialization</code>, <code>debyeContinuumKernel</code>, <code>slowSystemMarkovApproximation</code>, <code>exactAndApproximateScope</code>, <code>completePaperSynthesis</code></p></div>
+      </section>
+    </section>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="harmonicBathElimination">
+        <h3 data-route-field="identifier"><code>harmonicBathElimination</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactGeneralizedBathElimination</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateGeneralizedDynamicsSetup</code>, <code>supplyConservationCalculation</code>, <code>deriveConservationResult</code>, <code>supplyHamiltonianEmbeddingAssessment</code>, <code>deriveGeneralizedDynamicsResult</code>, <code>stateQuadraticBathSetup</code>, <code>supplyBathLinearityCalculation</code>, <code>deriveQuadraticBathResult</code>, <code>stateBathTrajectorySetup</code>, <code>supplyBathTrajectoryCalculation</code>, <code>deriveBathTrajectoryResult</code>, <code>stateEliminationSetup</code>, <code>supplyEliminationCalculation</code>, <code>deriveEliminationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>eliminationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="canonicalNoiseRelation">
+        <h3 data-route-field="identifier"><code>canonicalNoiseRelation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>canonicalFluctuationDissipation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>harmonicBathElimination</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateNoiseSetup</code>, <code>supplyCanonicalBathCalculation</code>, <code>deriveCanonicalBathResult</code>, <code>supplyNoiseCalculation</code>, <code>deriveNoiseResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>noiseResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="particleHamiltonianExample">
+        <h3 data-route-field="identifier"><code>particleHamiltonianExample</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactParticleHamiltonianSpecialization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>canonicalNoiseRelation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateParticleExampleSetup</code>, <code>supplyParticleEquationCalculation</code>, <code>deriveParticleEquationResult</code>, <code>supplyParticleNoiseCalculation</code>, <code>deriveParticleExampleResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>particleExampleResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="continuumBathApproximation">
+        <h3 data-route-field="identifier"><code>continuumBathApproximation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>debyeContinuumKernel</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>particleHamiltonianExample</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateContinuumSetup</code>, <code>supplyContinuumKernelCalculation</code>, <code>deriveContinuumKernelResult</code>, <code>supplyRecurrenceAssessment</code>, <code>deriveContinuumResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>continuumResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="markovApproximation">
+        <h3 data-route-field="identifier"><code>markovApproximation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>slowSystemMarkovApproximation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>continuumBathApproximation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMarkovSetup</code>, <code>supplyMarkovCalculation</code>, <code>deriveMarkovResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>markovResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scopeQualification">
+        <h3 data-route-field="identifier"><code>scopeQualification</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactAndApproximateScope</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>harmonicBathElimination</code>, <code>canonicalNoiseRelation</code>, <code>particleHamiltonianExample</code>, <code>continuumBathApproximation</code>, <code>markovApproximation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScopeSetup</code>, <code>supplyScopeAssessment</code>, <code>deriveScopeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeAssessment">
+        <h3 data-route-field="identifier"><code>completeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperSynthesis</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>harmonicBathElimination</code>, <code>canonicalNoiseRelation</code>, <code>particleHamiltonianExample</code>, <code>continuumBathApproximation</code>, <code>markovApproximation</code>, <code>scopeQualification</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition preserves seven routes, 36 claims, the matrix covariance construction, literal particle and spectral formulas, 13 independent contracts, generalized conservative dynamics, the exact shifted-bath construction, separate canonical and Debye distributions, distinct continuum and Markov approximations, shared memory and finite-covariance operations, and nineteen inhabited fidelity boundaries.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Zwanzig1973.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Zwanzig1973/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Zwanzig1973/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>Return to reading</button>
+  <script id="concept-map" type="application/json">[
+    {"target":"concept-generalized","label":"Generalized dynamics","terms":["generalized dynamics","conserved total energy"]},
+    {"target":"concept-bath","label":"Shifted quadratic bath","terms":["shifted quadratic bath","special bath"]},
+    {"target":"concept-trajectory","label":"Bath trajectory","terms":["solved bath trajectory","integration by parts"]},
+    {"target":"concept-exact","label":"Exact elimination","terms":["exact elimination","exact memory dynamics"]},
+    {"target":"concept-noise","label":"Canonical noise","terms":["conditional canonical noise","Gaussian zero-mean force"]},
+    {"target":"concept-particle","label":"Particle specialization","terms":["particle specialization","particle equation"]},
+    {"target":"concept-continuum","label":"Continuum bath","terms":["continuum bath","Debye spectrum","sinc kernel"]},
+    {"target":"concept-markov","label":"Markov approximation","terms":["Markov approximation","delta kernel"]},
+    {"target":"concept-scope","label":"Scope","terms":["scope result","exact and approximate"]},
+    {"target":"concept-complete","label":"Complete result","terms":["complete result","complete assessment"]}
+  ]</script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

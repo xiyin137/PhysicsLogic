@@ -1,0 +1,1005 @@
+429              Drs. Korteweg and de Vries on the -
+at the constant pressuresof 100, 102, and 104 volts respec-
+tively consisted of specially good specimens.
+   In applying the rule that the economical potential differ-
+ence is about the one which causes the lamp to produce 0°25
+candle per watt, it is important, however, to examine 8-candle
+100-volt Edison-Swan lamps when bought to see whether
+they are really marked “100 E.F. 8.”               For while the result
+of various purchases of 8-candle 100-volt Edison-Swan lamps
+during the past three years has always resulted in lamps
+marked    100 E.F. 8” being sent us, although the marking
+on the lamps was never specified by us, a recent batch of
+lamps that we have received contained among them certain
+lamps marked “100 B. 8,” which net only differed in the
+marking but also in the filament being of a simple horse-shoe
+shape, and not with a loop at the top as in the case of the
+other lamps. And, on testing these Edison-Swan B lamps,
+we were surprised to find that with no one of them, when run
+at 100 volts, did the watts per candle exceed 3°9, and in some
+cases the watts per candle were as low as 3°01. We have
+not, however, had these B lamps for a sufficiently long time
+in Our possession to be able to express any opinion about their
+life-history.
+
+
+XLI. On the Change of Form of Long Waves advancing in a
+  Rectangular Canal, and on a New Type of Long Stationary
+   Waves.   By Dr. D. J. KortEwee, Professor of Mathematies
+  in the University of Amsterdam, and Dr. G. DE Vrizs*.
+                             INTRODUCTION.
+   N such excellent treatises on hydrodynamics as those of
+l     Lamb and Basset, we find that even when friction is
+neglected long waves in a rectangular canal must necessarily
+change their form as they advance, becoming steeper in front
+and less steep behindt.      Yet since the investigations of
+de Boussinesq ¢{, Lord Rayleigh§, and St. Venant || on the
+solitary wave, there has been some cause to doubt the truth
+of this assertion.     Indeed, if the reasons adduced were really
+decisive, it is difficult to see why the solitary wave should
+  * Communicated by the Authors.
+  + It seems that this opinion was expressed for the first time by Airy,
+“Tides and Waves,” Encyc. Metrop. 1845,
+  t Comptes Rendus, 1871, vol. 1xii.
+  § Phil. Mag. 1876, 5th series, vol. i. p. 257.
+  || Comptes Rendus, 1885, vol. ci.
+——
+               Change of Form of Long Waves.            423
+ make an exception*; but even Lord Rayleigh and McCowan f,
+ who have successfully and thoroughly treated the theory of
+ this wave, do not directly contradict the statement in question.
+ They are, as it seems to us, inclined to the opinion that the
+ solitary wave is only stationary to a certain approximation.
+     It is the desire to settle this question definitively which has
+ led us into the somewhat tedious calculations which are to be
+ found at the end of our paper. We believe, indeed, that from
+ them the conclusion may be drawn, that in a frictionless liquid
+ there may exist absolutely stationary waves and that the form
+ of their surface and the motion of the liquid below it may be
+ expressed by means of rapidly convergent series. But, in
+ order that these lengthy calculations might not obscure other
+ results, which were obtained in a less elaborate way, we have
+ postponed them to the last part of our- paper.
+     First, then, we investigate the deformation of a system
+ of waves of arbitrary shape but moving in one direction only,
+ i. €. we consider one of the two systems of waves, starting in
+ opposite directions in consequence of any disturbance, after
+ their complete separation from each other. By adding to the
+ motion of the fluid a uniform motion with velocity equal
+ and opposite to the velocity of propagation of the waves, we
+ may reduce the surface of such a system to approximate, but
+ not perfect, rest.            |
+     If, then, /+7 (» being a small quantity) represent the
+ elevation of the surface above the bottom at a horizontal dis-
+ tance w from the origin of coordinates, we have succeeded in
+ deducing the equation
+                                                           Q
+
+                 Bn  8 fg, O(hF+3e+4057)
+                 oe. aa|         a
+
+ where @ is a small but arbitrary constant, which is in close
+ connexion with the exact velocity of the uniform motion given
+ to the liquid, and where a                  depends upon the depth
+ t of the liquid, upon the capillary tension T at its surface, and
+ upon its density p.
+    On assuming on=(          we   of course obtain the differential
+
+   * Though the theory of the solitary wave is duly discussed in the
+ treatise of Basset, the inconsistency of his result with the doctrine of
+ the necessary change of form of long waves seems not to have sufficiently
+ attracted the attention of the author.
+    + Phil. Mag. 1891, Sth series, vol. xxxii.
+                                   22
+424          Drs. Korteweg and de Vries onthe
+equation for stationary waves, and it is easily shown that the
+well-known equation                                                            |
+                         n=h sech?an /us
+                                              Ao
+of the solitary wave is included as a particular case in the
+general solution of this equation. But, in referring to this
+kind of wave, we have to notice the result that, taking
+capillarity into account, a negative wave will become the sta~
+tionary one, when the depth of the liquid is small enough.
+   On proceeding then to the general solution, a new type of
+long stationary wave is detected, the shape of the surface
+being determined by the equation
+            n=h ontey /AHE mod, M=./-*,)
+                                                       oo) i
+   We propose to attach to this type of wave the name of
+cnoidal waves (in analogy with sinusoidal waves). For k=0
+they become identical with the solitary wave.         For large
+values of & they bear more and more resemblance to sinusoidal
+waves, though their general aspect differs in this respect, that
+their elevations are narrower           than their hollows ; at least
+when the liquid is not too shallow, in which latter case this
+peculiar feature is reversed by the influence of capillarity.
+   For very large values of & these cnoidal waves coincide
+with the train of ney, waves of unchanging shape dis-
+covered by Stokes*, which therefore zn the theory of long
+waves t constitutes a particular case of the cnoidal form.
+Indeed the equation{ obtained by Stokes, when written in
+
+                  =hone
+                     28—BHM A
+our notation, becomes
+
+                ‘gis        r          aT     ge as
+but, as Sir G. Stokes remarks, in order that the method of
+        ee                         :                  ae         r?
+approximation adopted by him may be legitimate, dis must
+be a small fraction. Now, when capillarity is neglected, the
+wave-length » of our cnoidal waves is equal to
+                          4K /B
+                                V3(h + ky)’
+   * Transactions of the Cambridge Phil. Soe. vol. viii. (1847), reprinted
+in Stokes, Math. and Phys. Papers, vol. i. p. 197.
+   ik Stokes’ solution is more general in so far as it applies also to those
+cases wherein the depth of the liquid is moderate or large in respect
+to the wave-length.
+   { Stokes, Math. and Phys. Papers, vol. i. p. 210.
+eo
+                      Change of Form of Long Waves.                     425
+     and therefore               :
+                        ee   PLO   PBS  ng
+                        ce. Bk+k)- 3 ea
+     This is a small fraction only when M, the modulus, is small,
+     but the cnoidal waves then resemble sinusoidal waves ; and it
+     is obvious that in this case the equation of their surface may
+     be developed in a rapidly convergent Fourier-series, of which
+     Sir G. Stokes has given the first two terms.
+        After some more discussion about these cnoidal waves, con-
+     cerning their velocity of propagation and the motion of the
+     particles of fluid below their surface, we proceed to a closer
+     examination of the deformation of long waves. To this effect
+     we apply the equation for 7 to various types of non-stationary
+     waves; and it will appear that, though sinusoidal waves be-
+     come steeper in front when advancing, other types of waves
+     may behave otherwise.
+
+
+                            I. The Formula for =
+
+       In our investigations (in accordance with the method used
+ by Lord Rayleigh, Phil. Mag. 1876, vol. i. p. 257, whose
+ paper has been of great influence on our researches), we start
+     from the supposition that the horizontal and vertical u and v
+     of the fluid may be expressed by rapidly convergent series of
+     the form
+                             Uu=f[tyfi
+                                   ty fot «+
+                             v=y    +y*ho+    Slate
+
+
+     where y represents the height of a particle above the bottom
+     of the canal, and where /,/1,...1, $2,...are functions of «
+     and ¢t.    Of course    the validity   of this assumption   must    be
+     proved later on by the fact that series of this description can
+     be found satisfying all the conditions of the problem.
+       From one of these conditions, viz., the incompressibility of
+     the liquid, which is expressed          by ¥ ~ ee=0, we may
+     deduce
+                                   — — 10f/r-1
+                                Pn=     n ou”
+
+     and ftom another, viz., the absence of rotation in the fluid,
+426        -      Drs. Korteweg and de Vries on the
+                  Oe     pe.            ey
+expressed      by 3y _   Oa ——
+
+
+               9.17)             eee                  1:   OS
+        Ai=03      Jn    n        Ox         n(n—1)          da?
+  In this manner we obtain the following set of equations :—
+                             1     0?        age                 7
+                  u=f—5y°Sh             +    54 4    ot...           >    "Sasa         (oO
+
+
+                   PE
+                  Cae            PA a
+                             ane 6Y                 RRR 120” 523 +...              .    (2)
+
+and, moreover, if ¢ be the velocity potential and yf the stream-
+function :—
+                         a           1     ‘
+                 b=| jor prs wal Sam                                      =:   net      ee
+
+                             lies             Lica
+                 vail            Zr Sh + mi            sar..             Ma            . (4)
+
+which set of equations satisfies for the interiorof the fluid all
+the conditions of the problem, whilst at the same time it is
+easy to see that for long waves               these series are rapidly con-
+vergent.        Indeed, for such waves the state of motion changes
+slowly with «, and therefore the successive differential-
+quotients with respect to this variable of all functions re-
+ferring, as f does, to the state of motion, must rapidly
+decrease.
+      Passing now to the conditions at the boundary,
+                                                   let p, (a
+constant) be the atmospheric pressure, p,’ the pressure at a
+point below the surface where the capillary forces cease to act,
+and T the surface-tension. We then have, distinguishing here
+and elsewhere by the suffix (;) those quantities which                                 refer
+to the surface,
+                                              0”
+                             al=n—-T Ss
+
+but, according to a well-known equation of hydrodynamics,
+
+                                 Mae a eM)                  Oy
+therefore                                            re
+          d
+PY = y(t) a aC? +e?) gy + s5at = L—gy+ My,?
+                                                              TO?
+                                  +Ny*i+Pyb+...              ea?               «        (9)
+                    Change of Form of Long Waves.                          427
+where
+
+L=x()—| Lae
+   1,07 , lof_                     lof)
+M= 91 9a? + 23008                 3(52)
+        Sooo.             (Os), 1 of ov             1 oF
+          24" oz"    =s-8 \.02”      6 Ov oz®       24 92° Or
+
+EE                                          Ey        1 of Of 3) Dae
+   ~ 7207 2° ° 48022" O2°                72 \0x      12092 02° ° 720 da ot
+   By differentiation with respect to x equation (5) may be
+written
+
+2”+yed +0                   +0           See —9    24+2My, S41
+
+            +4Ny 2 +6P yi Stseee                  +5 ohe ES           ac    (6)
+
+  _ Moreover, a second equation must hold good at the surface,
+Vi1Z.                                .
+
+                        =u, 944+uy— Qiae             Pas   Vik   ds        AE)
+
+   In order to satisfy equations (6) and (7) by the method of
+successive approximations, we put y;=l+7, f=q+8, where
+1 and gy are supposed to be constants, and 7 and 8 small
+functions depending upon w and ¢t. Dealing, then, with the
+fact that for long waves, whose wave-length is great in com-
+parison with the depth of. the canal, every new differentiation
+with respect to x gives rise to continually smaller quantities,
+these equations become as a jirst approximation  :—
+                         Ge
+                         oF. ouOP
+                               Se ck, OCF 2.
+                        32 - ot +9 a7
+                           07 , 07 , 7,08
+                        HSat 3 t' 30 =0,
+and are satisfied by taking
+                    dy_
+                    aoe
+                        48 _9. 3. B=gp-_%/ (n+),
+and                       iB            hop. se ose jo   eh)
+where « is an arbitrary constant which we will suppose to be
+small,
+428                 Drs. Korteweg and de Vries on the
+   It is obvious that this solution coincides with the one usually
+given for the case of long waves of arbitrary shape made
+stationary by attributing to the fluid a velocity equal and
+opposite to that of the waves, on the assumption that the
+velocity in a vertical direction may be neglected and that
+the horizontal velocity may be considered uniform across each
+section of the canal.
+   But, if we wish to proceed to ‘a second approximation, we
+have to put
+                         f=n-@ataty)            -..         +.        @
+where y is small compared with 7 and a On substituting
+this in (6) and (7) and on writing out the result, rejecting
+all terms* which are small compared with any one of the
+remaining terms, we find respectively :—               |
+ oO”           (ey ee)          On    ( 2      I Ome
+and                                                 |
+        G00
+        Parr _ae
+               OY _gpate)07 4bop27 07ee
+                                      _                     Se
+
+    In eliminating 07from these equations, we have at last
+                                           2
+                      dn _ 34, a(9" +30 +305
+                      Te QC Te eee eT                   a         312
+where                                                            Me
+                                  ye
+                              o=if—
+                                       i
+                                       —   .                 .    (18)13
+
+   This very important equation, to which we shall have fre-
+quently to revert in the course of this paper, indicates the
+deformation of a system of waves. of arbitrary shape, but
+moving in one direction only. Before applying it, we may
+point out the close connexion between the constant a, which
+may still be chosen arbitrarily, and the uniform velocit
+given to the fluid. Indeed it is easy to see from (1) and (9)
+how a variation d« of the constant « corresponds to a change
+
+  * The terms for instance with o1.94 and (22) are rejected in com-
+
+parison with nS, which is retained in the equations, those with = and
+
+a
+ 0°”   PIE
+           :   dn
+O2z’0t °       dt *
+               Change of Form of Long Waves.                                 429
+
+ég=— 197 § in this velocity, but, on taking the variation of
+(12) the respect to 2, we obtain
+                   ef    2. hx ie             on
+
+which equation may be ee verified geometrically.
+
+                     II. Stationary Waves.
+
+  For stationary waves cpmust be zero.        Therefore we have
+from (12)
+                O(n +3en+4 oo) =air
+  This gives by integration
+                ey +47? +24gon    joo Seay      arth!        iets,        a(S)
+
+and by multiplication with 6 dy and further integration,
+            Ree Bn +14 2ar-+0(S2 eee
+   If now the fluid be undisturbed at infinity, and if / be taken
+equal to the depth which it has there, then equations (14)
+and (15). must be satisfied by n=O, oa=0, and o =(),
+Therefore, in thzs case c, and ¢, are equal to zero, and equa-
+tion (15) leads to
+                  on
+                  Sey_           — n?(9
+                                      + 22)
+                                   Titts)        VR             er   eg     as)
+
+Here, before we can proceed, we have to discriminate between
+o positive and o negative. In the jirst case 2a is necessarily
+negative because on must be real for small values of yn.                      If,
+                   Ox
+then, we put it equal to —h, we have
+
+                   dy 4, /21.          A~h—n:
+
+from which, supposing z to be zero for 7=A, we easily obtain
+the Walbieman equation of the positive solitary wave, V1z. :—
+
+                     nahseoh?. ag/h. 5.                 oe                e DORE!
+430            Drs. Korteweg and de Vries on the
+   In the second case 2a must be positive. In putting it equal
+to 4, and in substituting —y! for », we have from (16)
+                   On _              a             eae
+                   yes               Set      Vh—n!,
+or, by integration,
+                 n=—n        =—hsech? x            meas
+                                                   —4o
+   This is the equation of a negative solitary wave, and we are
+able now to draw the conclusion that whenever ¢ is negative;
+that is whenever the depth of the liquid is less than te!=
+                                                                        7
+the stationary wave is a negative one. For water at 20°C.
+this limiting depth is equal to 0°47 cm. (T=72, g=981,
+p=0°998 B.A.U.).
+   Now, for a further discussion of equation (15), we drop the
+assumption that the fluid is undisturbed at infinity. If then
+! be taken equal to the smallest depth of the liquid, we must
+have O07 =0( for »=0, and therefore in virtue of (15) c.=0.
+       OL
+On supposing then @ positive*, c; must be negative in order
+that 2”
+      may be real for small positive values of 7, but then the
+equation
+                       n+ 2ay+6¢;=0            .     .    .   a)
+has a positive root A and a negative —k, and we may get
+from (15)                  ae wi) ol eae
+                $7=k q/Eoin) (+9), >"               a
+   By substitution in this equation (19) of »=h cos? y and by
+integration, we find
+                n=hen payee              (M          ii)           Be
+
+  * When o negative, let then / be equal to the greatest depth,         On
+substituting c= —o', n= —7’ we have again ¢, negative,
+                       ayy? =71'h-n')
+                      (Z)                ;
+                              1 Beak, 47),
+and, finally,
+                       =—7   , =—hen’?x  polith+k
+                      09           cn nVA  aaTin
+where / ind —& are'the roots of 7’°—2an+6c,=0,
+               Change of Form of Long Waves.              431
+which is the equation of a train of periodic waves whose
+wave-length increases when k decreases.
+  For k=0 this length becomes infinite, and the equation may
+be shown to coincide with (17).
+   The following figure (fig. 1) represents such a train of
+stationary waves for the case in which k= s/h, M=0°8.
+                                 Fig. 1.
+
+
+
+
+        III. Stationary Pertodic Waves (Cnoidal Waves).
+   Proceeding now to a further investigation of the waves
+determined by equation (20), we calculate from (10) and (11)
+the value of y. From these equations we get
+                dy ___1         on”      (Ge-5-)o"
+                de         a1" dx          3            29p) 0a?’
+or by integration,
+                    md      >       Ey         at       \O7
+                {=        41” + (5!        ae                 :
+
+ where the constant of integration is rejected because its
+ retention would only have had the effect of augmenting in
+ equation  (9) the value of the arbitrary constant a.
+    On substituting, then, f from (9) in (1) and (2), observing
+ that in virtue of (14)
+    on
+    a
+                1
+               8 (3?
+                   + 4an + 6¢,) = — 75 (87 —2(h—k)n—hh),
+                                                        1
+
+ these equations are replaced by
+
+  v==V9l—a/1
+      Vg—a/ J {n+
+              {4 40 40-2) —%1 ++ (P+ gn \0—W
+                                 ($+ 522)
+
+    + Jkh— 317] \= 2/4 (b—byn Sey) ae Wale CT
+   v=         /PME) y, . |                                  eer       Pree,
+          ,          lo                             |             :      4
+432              Drs. Korteweg and de Vries on the
+  When £=0 they determine the motion of the fluid for a
+solitary wave.                                                           |
+
+   In the first place we now will endeavour to calculate the
+velocity of propagation. For the solitary wave this is simple
+enough. If we consider that the liquid at infinity is brought ©
+to rest when a uniform motion with a horizontal velocity
+
+                      -g=—Vgl(14 31) —
+is added to the motion expressed by (21) and (22), it is clear
+that this velocity, with reversed sign, must be taken for the
+velocity of propagation of the solitary wave.
+   But for a train of oscillatory waves Sir G. Stokes has
+shown* that various definitions of this velocity may be given,
+leading at the higher order of approximation to different
+values. It seemed to us most rational to define it as the
+velocity of propagation of the wave-form when the horizontal
+momentum of the liquid has been reduced to zero by the
+addition of a uniform motion. This definition corresponds
+to the second one of Sir G. Stokes. According to it, we have
+to solve the equation
+                           mr        l+y
+
+                        Kal                (u—q)dy=0,       .    .   «ogee
+                           0     0                                                         y
+
+
+
+where g denotes the velocity of propagation, and where
+                                2K Va
+                       x                                e   e    e   °           .   25
+
+                                Vh+k                                                 (y)
+
+is equal to the wave-length.
+  If, then,
+
+v= |"dn=dy [2 {(h+k)E(K)—kK                                 l
+      aa   0 ’          h + k                               5)               ;
+
+
+
+                        a farn® a oo. @9
+denote the volume of a single wave reckoned from above its
+lowest point, we get from (24), retaining only such terms as
+are of the first order compared with 9, h, and k:—
+                 * Math. and Phys. Papers, vol. i. p. 202.
+                      Change of Form of wai Waves.                   433
+
+ tesa ieAvg                                    Ly—¥k—1/4                  -
+                                                                    f+ n)ae
+          A ay eT      ee
+ a            ae | dy                              {cna
+          0      0                                 0
+                 =          k—h
+
+                       X+V             Wes             2    In
+
+        =vgi(1+ een St)                                          . (27)
+   On subtracting this velocity from that expressed by equa-
+tion (21), we obtain
+
+                   =D) = -/4(n- 47) (28)
+d=u-q=—4/4( SMECELR =
+and it is obvious at once that in this manner we have annulled
+the velocity of the particles for which
+                                     aaa
+                                  ae fe
+
+  This last equation has a simple geometrical meaning. It
+designates those particles H (fig. 1) whose height above the
+bottom of the channel is equal to the height where the surface
+of the liquid would stand when the waves were flattened.
+Therefore for a first approximation we may say that the
+yarious particles of the fluid change the direction of their
+horizontal motion at the very moment when one of these
+points E is passing over them.
+
+
+  We now proceed to the calculation of the path of a single
+particle of fluid. Let 2, y) denote the coordinates of such a
+particle at the origin of time, and d=at+&', Y=yt+C its
+coordinates at the time t, u! and v! its Ra          and vertical
+velocity at that time, / +7 its elevation above the bottom, then
+we have
+                          t        — Prt           V
+                     ga= | ie      g
+                            var=a/4)’    (n        ae
+                                                   x) a ,
+
+
+                      Zz.   :   we     g7    07!
+                                               n
+                     g=|va=a/2{’yaoe
+   Here 7! is equal to the value of y for c=a'+gt;
+                                                 qY and there-
+434              Drs. Korteweg and de Vries on the
+fore we have de= (uw!—9q)dt, or to a first approximation
+       1
+dt = — -dz=—          Eh             but then
+       g              V gl
+                   Zot Vgl.t                                      It Vgl.t
+             1                  V           VE   7 ae        oe        2Ke
+      EPe
+             |€         —_—_—
+                                de
+                                —     ———
+                                            A) 2: :cn’
+                                                   g    —    —
+                                                                         \— de.
+                                                                     5Maas 7=            ?
+
+
+
+
+Or, according to a well-known formula*
+   j= = EEN (Ae Vl. =) 2(2)]
+  a=         5K]         Z          ee)                     —Z                   =           ae
+
+  At the same time we have
+                      tyt+vqgl. t
+
+  i  i;    Pe)                          h   oe       eee    h+k
+ v=—7- ys \Sn =                         TY: |en?(vo + vql.a/ Io
+
+                                    _ cn? Xv fyAS *|oa                                       (30)
+                                                        oO
+
+   Of course, as all fluid particles with the same y describe
+congruent paths, these formule may be simplified by sup-
+posing a=0.
+
+            IV. Deformation of Non-Stationary Waves.
+  In order to study the deformation of non-stationary waves,
+we will now apply our formula (12) to various types of waves.
+  Solitary Waves.—As a first example we choose a sae?
+wave whose surface is given by
+                       n=hsech* pr. ; . . se
+  According to (12), the deformation of this wave is expressed
+by
+          2 =— Sanh (Acp?—h) |—sech? px
+
+                      2 (a+ 2op*)
+                    fe3(dop?—A)             sech? 2 pz .tanhpe..             .       .       (82)
+
+But before we are able to draw any conclusion from this
+expression, it is necessary to separate the two parts of = of
+
+  * Z(u)=u (1- |                = valsn? a .du.     Compare, for instance, Cayley,
+‘An Elementary Treatise on Elliptic Functions,’ 1876, ch. vi. § 187.
+|                      Change of Form of Long Waves.         435
+    which the first is due to a true change of form of the wave-
+    surface,    whilst the second          may      be attributed   to a small
+    advancing motion of the wave, which is leftafter the addition
+    of the uniform motion with velocity g=»/gl. To this effect
+    we have still at our disposal the quantity 2, whose close con-
+    nexion with the uniform motion, which we have added in
+    order to make the wave nearly stationary, has been indicated
+    above.
+       One of the best ways to obtain the desired separation is
+    certainly to make stationary the highest point of the wave,
+    and this is effected by fulfilling the condition
+                            2(a+2op) =3(4op?—h),
+    or
+                            a=4op?—3h ;
+    for in that case equation (32) is simplified to
+                  dy
+                  = _ ate (4op*—h) sech? px. tanh’ pa;                   . (33)
+
+    and then, for e=0, |
+                  On               07
+                   e :ee _[ae
+                           938 is zero ro toge          ae
+                                          together with 7
+
+         In discussing this equation (33), we see at once that a
+    solitary wave (31) is stationary when h==4cp’; and this is in
+    accordance with the equation (17) of the stationary solitary
+    wave which we have obtained above. When h>4cp?, the
+    change of form of the wave, calculated from (33), is shown
+    by the dotted line in fig. 2.
+                                          Fig. 2.
+
+
+
+
+        Here the wave becomes steeper in front*, whilst for
+     h<Acp’ the figure would show the opposite change of form,
+     when, contrary to the opinion expressed by Airy and others,
+     the wave becomes less steep in front and steeper behind.
+         * The left side of the figure is the front side of the wave, because the
+     wave has been made stationary by the application of a positive velocity
+     (z. e. from left to right) to the fluid.
+ 436           Drs. Korteweg and de Vries on the
+  If, now, we take account of the fact that, as may easily
+be inferred from (31), the wave-surface becomes steeper in
+proportion as p is increased, we are then justified in saying
+that a solitary wave which is steeper than the stationary one,
+corresponding to the same height, becomes less steep in front
+and steeper behind, but that its behaviour is exactly opposite
+when it is less steep than the stationary one.                 |
+   Cnoidal Waves.—Applying formula (12) to the enoidal
+ wave,
+                          n=hen’
+                               pz, .                                    (34)
+ we get
+dn        3qph §2[a—ap®(2—4M2)
+1                Seti ope} et
+                  —h)sn         pz .cnpa.dnps.              .   .   1   (eel
+     Supposing then                   |                                  :
+          2|a—op?(2—4M?)      ]=3(40M2p2—A) j
+we have                                      |
+          x =— 2400 (4oM2p2—1) sn’ px.cnpa.dnpx.                        (36)
+   Here fig. 3 shows the change of form calculated                  for the
+case h —4a0M2p?>0.
+                             Big. 3.0,
+
+
+
+
+                                                           Se
+                                    ~ eS         ——-- —-
+
+
+
+
+    When h—4oM?p?=0, the waves are stationary in accord-
+ ance with (20), whilst for h—4eM*p? <0 they become steeper
+behind; and this last result, since p is inversely proportional
+to the wave-length, may be stated by saying that cnoidal
+ waves become less steep in front and steeper behind when,
+ for a given modulus and a given height, their length is smaller
+than the one required for the stationary wave of this modulus
+and height.                                          meme
+    In proportion as M is taken smaller the cnoidal waves
+more and more resemble sinusoidal waves. They would take
+the sinusoidal form for M =0, but then an infinitely small wave-
+length would be required for the stationary case. For this
+reason sinusoidal waves may always be considered as cnoidal
+waves whose length is too large to be stationary, that is, they
+are always becoming steeper in front.
+                   Change of Form of Lony Waves.                                           437
+   Sinusoidal Waves.—This last result is easily verified by
+direct application of (12) to the equation of a train of sinu-
+soidal waves:
+                                   .       2x
+                           n= A sin oi 3
+
+
+for, supposing
+
+
+we obtain
+                           dn 3qgwA®                 . Are.
+                           een         S21 PS                    et
+and from this the change of form indicated in fig. 4 is easily
+calculated.
+
+
+
+
+        eeee                           a       ee
+                    S
+                                                                ~~ ~
+                                                                       a
+                                                                           ~
+                                                                                 ——
+
+
+
+
+   More complicated Cases.—For the sake of curiosity, we
+represent by means of the following figures the change of form
+for some more complicated cases.
+                                           Fig, 5.
+              F
+
+
+
+                                                                 =~ =i
+                                                                           —
+
+
+
+
+                    enn,
+
+
+
+                                 ~ -~.
+                                         -——
+                                                    ==
+                                                         ~ ~~
+              aS
+
+
+
+
+                                                                           ao"
+                                                                  a
+
+
+  Phil. Mag. 8. 5. Vol. 39. No. 240. May 1895.                                        2G
+438              Drs. Korteweg and de Vries on the
+      Figs. 5 and 6 refer to the equation
+                                 . 27x            _ dmx
+                  | n= A, sin        — + 4A, sin ye
+
+      In fig. 5 = is supposed to be small compared with (<.),as
+is the case with waves of extremely small height.                      In fig. 6
+we suppose (5) to be small in regard to =                      Generally for
+more complicated forms of wave these two cases have to be
+discriminated.     When there is a moderate proportionality
+between the two fractions the result is still more complicated.
+   Finally, fig. 7 refers to the equation
+                             -     Qre        .    Arex
+                  n=Aj, sin coe 2A, sin ~~ 2
+                    2
+
+in case that (<) is the smaller fraction.
+
+   It is worthy of remark           that all these waves        grow steeper
+in front.
+
+  V. Calculation of the Fluid Motion for Stationary Waves to
+             the Higher Order of Approximation.
+   In order to remove every doubt as to the existence of
+absolutely stationary waves, we will show how by develop-
+ment in rapidly convergent series the state of motion of the
+fluid belonging to such a wave-motion may be calculated.
+   Expressing again the horizontal and vertical velocity of a
+particle by means of the series (1) and (2) which fulfil all
+the conditions for the interior of the fluid, we have only,
+neglecting capillarity, to satisfy the surface-conditions,
+                                 nau 24, ...
+and                 uy +v+29n= constant.                  . .     .    .    (88)
+  For the case of cnoidal waves, which is the general one,
+we have found as a first approximation,
+                        On   ea 3        }
+                        rs       Ase Bil i—n)(k+%).
+
+But now, to obtain higher approximations, we assume, indi-
+cating by accents differentiation with respect to a,
+             n?=anh—n(k+n\(1l+tbnten?+...),                       .    .    (89)
+and
+              S=atrn
+                 +s + tn +unt                      +... 2...      4.   +.   (40)
+                 Wy
+—
+
+
+                      Change of Form of Long Waves.                   439
+       On writing out (39), neglecting such terms as are of a
+    higher order than the fourth compared with 7, h, and 4,
+    which latter quantities are of the same order, we obtain
+    !? = ahkn+ {a(h—k) +abhk}n? + {—atab(h—k)}y>—aby';                      . (41)
+    and by differentiation,
+    n!' =hahk+ {a(h—k) + abhk}n+ { —3a+ 3ab(h—k)}n?—2aln*.                    (42)
+      From (40), by successive differentiations and substitutions,
+    retaining all terms up to the third and the 3} order, we
+    deduce :—
+     J'=(1 + 28n + 3ty?)7);
+    J" =Sarhk + {ar(h—k) + abrhk + 3ashk}y
+        + {—3ar + 3abr(h—k) + 4as(h—k)}9?+ (—2abr—5as)n’;
+fl" =[ar(h—h) +abrhk+3ashk
+        +4 —dar + 3abr(h—k) + 8as(h—k)}n + (—6abr—15as)
+                                                     4?]n/;
+F*=herhk(h—k) + {a?r(h—k)? —3a?rhk}n
+                                       — BaPr(h—k) a? + a?rn’;
+    f° =|a’r(h—k)?—$a?rhk—1da?r(h—k)n + Barn?|y 5
+ where 7 is a quantity of the order 3.
+   Substituting these values in equation (1), where y=/+,
+ we have, retaining terms of the third order :—
+ uy =f—4P f"—Inf" + lf? =q—larPhk + Aarl*hh(h—k)
+        +ir— Larl?(h —k) —habrPhk—ZasPhk—Sarlhk
+            + s@7rl'(h—k)? —,07rl*hk} y
+        + {s+ alr — abr? (h—k) —2asP?(h—k)
+            —arl(h—k) —p,a7rl*(h — kh)$1?
+        + {t+ abril? + 3asl? + Barl+ Pearrlt}y®.   .   .   «   .     (48)
+   We find in the same way, including terms of the 33
+order :—
+ v= —If' —nf' + 4b f" + 42Pnf— holt
+     =7'[ —rl + harl?(h—k) + habrPhk + ZasPhk— phar? (h—k)?
+       + ga*rPhk + { —2sl—r—farl’ + fabri? (h—F)
+       + 4asl>(h—k) + 4arl? (h—k) +ha?rl? (h—k) }n
+     + {—3tl—2s —abrl?—4asl? —Rarl? —j,07rl?$n].                   . (44)
+                                2G 2
+440           Drs. Korteweg and de Vries on the
+  If now we write, in accordance with (37),
+
+              = o = A+ By+Cy?+Dy?-+..., .                                         ee
+we have from (43) and (44) :—                                                        |
+A=q—tarl*hk + pga*rlthk(h—k) = —rl + parlP’(h— k)
+    + labrPhk + tasPhk— 450°? (h—k)? + Fa*rPhk. . (46)
+B=r—farl?(h—k) —fabri?hk—Zasl*hk—tarlhk
+    + s,a7rl4 (h—k)? — 8,0? rl*hk= —2sl—r— garl?                                                    |
+       + tabrl?(h—k) +4asl?(h—k)+oe —k)+ a'r? (h—k).                                         (47)
+C=s+ 3al2r—Zabri2(h—k)      —2asl? (h—k)    —arl(h—k) —p;02rl4 (h—k)
+                     = —3tl— 2s—abrl? Bis.
+                                         —iarl?—-f,a*rl’. . (48)
+D=t+     abril? + 3asl?+Zarl+ Rar.         2.    ww               s                 aD
+   Moreover, since (38) may be written in the form                                       |
+uy2(1 + 7?) + 2gn = (A+ By + Cn? + Dn’)?(1 + ahkn
+      + a(h—k)n?—an*)+2gn=constant,        . . . .                                . (50)
+we readily obtain
+                       2AB+ahkA?+2g=0,           .       .            .       .     (51)
+                    2AC+B*+a(h—hA2=0.                . . ,                          es
+                       2AD+2BC—aA*—0.                .       .”           .         ee
+  From the equations (46), (47), (48), (51),(52), (53), the
+six quantities g, 7, s, t, a, and b may be calculated, and if we
+had retained every where terms of one higher order, we might
+have got eight equations with eight unknown quantities, &e.
+   By a first approximation we readily obtain from (46) Gere—~
+
+pe q s= £4 4a9); t=—                Jag         byl=fa2gh?;
+
+       A=q;    B=—#;       C= % —hadql ;
+       D=— 7 +3aq—3 -abgl
+                      + hagl ;
+
+and then from (51)-(53),
+                    =a;     tee      bs                  Se
+                    :   5   a,   _           -   -
+
+
+ae       >?     4                    ‘
+rf   =
+
+
+
+
+                                                     Change of Form of Long Waves.                                    441
+               Proceeding to the second approximation, we find
+                                                     h—k                                   h—k
+         ra—P (14 Gp) = fttalti pps Asa
+                            oes
+                        -            0) a                   a         ee                   re a
+         and then again from (51) and (52),
+                                                h—k                            15 h—-
+                                         gag(1+—7");                      a=5- 7.                   ci        tah,    GRO
+                                                                                      eS      aks
+               Finally, a third approximation leads to :—
+                                                     h—-k        9 (h—k)?       93k                                  hk
+                            ie                              -7504- 30 3 Regt 49 ie
+                                                       q        h—-k - 21g (h—k)?             129    hk
+                                                       eter         2d)         oR         aE?
+                            a                          h—-k         I1(h—k)           d3dhk
+                                                                                     upeas
+                        gagi(l+                             TF" —         ye — 3 =)                                   (56)
+             By means of these results we may now readily obtain from
+          (1) and (2) expressions for wu and v including respectively
+          the terms of the 2™4 and 23 order...
+             They are :—
+               mei,                                    hk           8 (ht)? Hie)                         h—k\n
+          w= Vai (14 a                                              ap               OF +(14->)?
+                                 Ta?                  (3 hk, Bh—ky _ “)                                   |
+                                 £2                   Ae       oe    ip)yt-                                               (57)
+               Une                       a                   h—k      7     ,               h—-k    3%                           :
+          v=n'a/2 4(14+--G-7 y+(- 2] +57 )a* bs68)
+
+                                         B= 5(1-3 *)h—my(h+m(14 9.7), . (59)
+
+                      VI. Calculation of the Equation of the Surface.
+                 We will now show how for the equation of the surface of a
+              stationary train of waves a more correct expression than (20)
+              can be deduced.        For this purpose we have to integrate
+              the differential equation (39), or rather we have to prove that
+              3 series can be given which solves this equation to any desired
+442            Drs. Korteweg and de Vries on the
+degree of accuracy. Now such a series may be obtained in
+the following manner. Let                          ,
+                                         Ree     |
+          = hy cn? 32 /a(h, +k) (aa             /_ee                   « ~ {60}
+
+represent the solution of an equation            2                             |
+                      m?=an(hi—m) (ki +m),            -    »       +       «       (61)
+where h, and k, have values which are slightly different from
+those of 4 and k& in (39); then these values and the coefficients
+a, B, &e., of a series                            |
+                     n=any+
+                       Bn? +ynrt+ontt...                       « . (62)                              :
+may be determined in such a way* that this series (62)
+satisfies the equation (39).
+   Indeed, substituting (62) in (39) and taking into account
+(61), equation (39) reduces to                               7
+(4+ 28m, + 3ym)?+ ...)?(a—0,)(i
+                             +m)
+   =(4+By +n? + ...)(h—an,—Bn2—ynt ...) (kam                                                         r
+     +By?+ynPt ...)(1+ban,+ (0B +ea)n?+ ...),
+and it is only necessary to equalize the coefficients of the
+corresponding terms of both members of this equation.
+   If we retain all terms to the fourth order, we find in this
+way, after some reductions :—
+        ahyky—hk=Ou.        ee           eels                                      (63)
+  (hy —ky)— a? (h—k) — (ba? —3B)hk=0..               ...       .       «           (64)
+   —a? + at— (bat —2a?B)(h—k) — (ca —2ba? B+ 88?—day)hk=0                                     (65,
+   —4aB + 3a?B + bat— (ca? + 3ba2B—3B?—Aay)(h—k)=0                                    .   .   (66
+   — 4B? — Gay + ca’ + 4baFB + 38a82+380%y=0.:.                2...                   .       (67
+   To a first approximation these equations are satisfied by
+taking
+           h=h; =k; a=1; B=); y=l?+he                              . . (68)
+   If then we substitute in (63), (64), (65), and (66)
+           h=hte,       h=k+e,       a=1+a,, B=b+h;
+where «; and ; are quantities of the first, e and @ of the
+second order, we find from these equations by second approxi-
+mation :—
+   * The coefficient a in (61) might also have been chosen slightly
+different in value from a in (39), but this would only have introduced
+an unnecessary indeterminateness in the solution,
+                   Change of Form of Long Waves.                          443
+e=—bhk; e=bhk; a,=—b(h—k) 3 By=(—2l?+4c)(hA—k). . (69)
+  Substituting as a third approximation :—
+   h=h—bhk+e,;          k=k+bhk+a,,          a= 1=U(k—h) +a
+we obtain finally,
+e;=4chk(—h+2k); e=hchk(2h—k) 5ap=(b2—2c)(h?—hk
+                                            + k2).(70)
+   Hence the equation of the surface of the waves is, including
+all terms of the third order :—
+n=[1—b(h—k) + (82?—3c) (A? —hk + 2), + [6 + (—202
+                +4o)      BaP + (h   }o)\mi+. «
+                                  (2+ —                                   (71)
+where
+          mah,      en? 4
+                        at /aar E(t =/               i
+                                                     hy         eats      (60)
+
+
+hy=h—bhk+kchk(—h+ 2k); k= k+bhk+ i) ~k). (72)
+   Here, ae; to (59),
+             =% (1-3ae +...); Bee                        pe             ae
+whereas the value of c and more correct expressions for a and
+6 could only have been obtained by means of still more tedious
+calculations, which we have not executed.
+   If we confine ourselves to that degree of approximation for
+which all the calculations have been effected, we may write
+for the equation of the wave-surface :—
+                   n= [1-7
+                         ceaIn, BE                     Mabel) 0, bi MAD)
+            m=hen® (1 4),pe                                             haters
+                       M=(1— a A/ io: by Set)                  te BTS)
+   For the solitary wave, when k=0, we have *
+                         fet al     3
+                        n= 1-77 m+ qm                 Pons         S.     ae
+
+                               bi )en/ ee.
+                   mahseck? (1-57      i                      2.          (78)
+   January 1895.
+
+    * Another close approximation of the surface-equation of this wave has
+ been: deduced by McCowan, Phil. Mag. [5] vol, xxxii. (1891), p. 48,
+

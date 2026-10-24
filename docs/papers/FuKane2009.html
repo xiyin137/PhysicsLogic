@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Fu and Kane's 2009 fractional Josephson effect in a quantum spin Hall junction.">
+  <title>Josephson Current and Noise at a Superconductor–Quantum Spin Hall Insulator–Superconductor Junction — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 061</span></div>
+      <p class="kicker">Formal reconstruction · Topological superconducting junction</p>
+      <h1>Josephson Current and Noise at a Superconductor–Quantum Spin Hall Insulator–Superconductor Junction</h1>
+      <p class="subtitle">The logical anatomy of a superconducting–magnetic boundary Majorana mode, the parity-resolved Andreev spectrum, local and bulk parity accounting, a four-pi fixed-parity current, finite-temperature switching, and telegraph noise</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Liang Fu and C. L. Kane</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.FuKane2009</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">On a helical quantum-spin-Hall edge, superconducting pairing and a magnetic Zeeman mass define two gapped phases. Near their interface the low-energy problem reduces to a sign-changing SSH mass. An explicitly imported SSH theorem supplies a localized zero-energy mode; the Bogoliubov-de Gennes particle-hole relation permits a self-conjugate representative of that zero sector, whose selected-operator identification is an explicit bridge. Independently, a short superconducting QSHI junction has one particle–hole-related Andreev pair, opposite-parity empty and occupied sectors, and a zero-energy crossing. If local fermion parity is conserved, the sectors cannot mix and the crossing is protected. A two-pi phase advance returns the local Hamiltonian but crosses once and exchanges parity sectors; four pi returns each sector. Bulk parity transfer preserves total parity and gives the local parity-anomaly interpretation. In a near-degenerate, low-temperature, single-level regime with no parity-changing transitions, opposite current branches are exchanged by two pi, so a fixed-parity current is four-pi rather than two-pi periodic: the fractional Josephson response. At finite temperature, inelastic parity switching requires an available fermion, is exponentially suppressed at low temperature, thermalizes the long-time current, and produces short-time telegraph noise with enhanced low-frequency power. HgCdTe is proposed as a candidate; observation remains open.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">6 routes · 20 semantic claims · 20 checked steps · 91 source theorems · 21 inhabited fidelity boundaries · 2 shared semantic models · imported SSH result, exact source equations, controlled response regime, interpretive parity anomaly, and open experimental status retained</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The Lean formalization has two independent starting routes. The boundary route selects a bulk-insulating QSHI with one helical edge pair, proximity pairing, a Bogoliubov–de Gennes Hamiltonian, and an interface between superconducting-dominated and magnetic-dominated gaps. Its bulk calculation retains a selected scalar readout of the magnetic-gap inequality and the printed combined-gap minimum, checks the zero-gap equality consequence, and separately supplies the single-band interpretation, two gapped phases, near-critical SSH reduction, and sign-changing mass. The known SSH zero-mode result is imported explicitly. Its localized zero-energy bound state becomes a Majorana mode only after a separate paper-local use of BdG particle–hole self-conjugacy at zero energy.</p>
+        <p>The junction route independently selects an S–QSHI–S edge junction and retains the original magnetic transmission, half-phase Andreev level, particle–hole partner, shifted empty and occupied energies, and exact zero-energy crossing. The transparent limit is separate from the nonzero magnetic-barrier branch. Local parity conservation forbids mixing opposite-parity states and protects the crossing. A two-pi phase advance exchanges sectors, four pi returns each sector, and QSHI bulk transfer preserves global fermion parity.</p>
+        <p>The fractional-response route retains the exact one-half normalization of the original Josephson current. In the near-degenerate, low-temperature, single-level regime without parity-changing transitions, the selected current changes sign after two pi and returns after four pi. By contrast, the finite-temperature equilibrium current is two-pi periodic and vanishes at the protected crossing where the fixed-parity branch remains nonzero.</p>
+        <p>The switching route retains the separate upward and downward rates, detailed balance, the conditional symmetric-bath assumption, distinct quasiparticle and two-dimensional hopping activation, the full Lorentzian telegraph-noise spectrum, and a zero-frequency limit derived from the kinetic relaxation identity. Concrete physical models show that halving the bath switching weight doubles the low-frequency noise. HgCdTe remains a proposal rather than an observation. BdG diagonalization, imported SSH zero modes, parity-transfer interpretation, and microscopic bath calculations retain their explicit epistemic status.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> The physical claims and qualifiers are retained from <code>FuKane2009.lean</code>, its source map and coverage, together with the explicitly imported shared operator and parity frameworks and a separately identified independent consumer. Selected readouts retain the printed combined gap, transparency, Andreev level, occupation Hamiltonian, current, bath rates, equilibrium, and noise formulas. Finite operator algebra derives the source normalization and parity selection at one effective mode. The SSH zero-mode theorem, BdG diagonalization, effective-sector validity, bulk parity transfer, microscopic bath input, and unobserved experimental status retain their separate source scope.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#majorana">2 · Boundary Majorana</a><a href="#junction">3 · Junction spectrum</a><a href="#parity">4 · Parity anomaly</a><a href="#response">5 · Fractional response</a><a href="#noise-shared">6 · Noise and shared semantics</a><a href="#actual-operators">07 - Actual operators</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The interface Majorana and junction spectrum are independent formal routes</h2></div>
+        <p class="lead dropcap">The source map does not use the boundary-Majorana theorem as a premise of the junction spectrum. Instead, two independent calculations are joined only in the complete result. The parity anomaly depends on the junction spectrum, the fractional response depends on the parity anomaly, and finite-temperature switching noise depends on the fractional response.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-independent"><div class="route-node entropy"><strong>Boundary-Majorana route</strong><span>printed gap minimum · superconducting/magnetic phases · SSH reduction · imported zero mode · BdG self-conjugacy</span></div><div class="route-node extension"><strong>Independent junction route</strong><span>helical edge · proximity junction · Andreev pair · opposite parity sectors · zero crossing</span></div></div>
+          <div class="route-arrow" aria-hidden="true">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ↓ local and bulk parity accounting</div>
+          <div class="route-node mode"><strong>Parity anomaly</strong><span>protected crossing · 2π sector exchange · 4π return · bulk transfer · total parity conservation</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ retain one parity branch in the short, cold, single-level regime</div>
+          <div class="route-node primary"><strong>Fractional Josephson response</strong><span>opposite currents · 2π branch exchange · fixed-parity 4π periodicity</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ allow finite-temperature parity violation</div>
+          <div class="route-node entropy"><strong>Switching and telegraph noise</strong><span>suppressed rate · long-time equilibration · short-time switching · proposed HgCdTe probe</span></div>
+          <figcaption id="route-caption">Figure 1. The complete route conjoins the five substantive routes. Formal dependency arrows begin at the junction spectrum, not at the independent boundary-Majorana result.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Qualification</th></tr></thead><tbody>
+          <tr><td>Bulk phases to sign-changing interface mass</td><td><span class="status paper-derivation">typed formula + supplied reduction</span></td><td>The minimum gap and equality consequence are checked; the band interpretation and SSH reduction remain calculation inputs.</td></tr>
+          <tr><td>Sign-changing mass to zero mode</td><td><span class="status deferred">imported SSH result</span></td><td>The bound-state existence theorem is imported explicitly.</td></tr>
+          <tr><td>Zero-energy mode to Majorana operator</td><td><span class="status paper-derivation">BdG identification</span></td><td>Self-conjugacy is a separate paper-local deduction.</td></tr>
+          <tr><td>Andreev spectrum to protected crossing</td><td><span class="status interpretation">parity calculation</span></td><td>Two parity states alone do not protect the crossing; conservation is required.</td></tr>
+          <tr><td>Protected crossing to fractional current</td><td><span class="status approximation">controlled response regime</span></td><td>Near degeneracy, low temperature, one level, and absent parity violation are retained.</td></tr>
+          <tr><td>Finite temperature to noise</td><td><span class="status paper-derivation">rate and noise calculations</span></td><td>An external fermion is required for switching.</td></tr>
+          <tr><td>Noise prediction to experiment</td><td><span class="status open">proposed observation</span></td><td>HgCdTe is a candidate; observation is explicitly not established.</td></tr>
+          <tr><td>Shared response to physical junction</td><td><span class="status open">separate grounding inputs</span></td><td>Theory use, world representation, and claim-transfer bridges remain premises.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="majorana">
+        <div class="section-head"><span class="section-number">02</span><h2>A sign-changing superconducting–magnetic mass binds a zero mode</h2></div>
+        <p class="lead">The interface setup contains a bulk-insulating QSHI with one helical edge pair, induced superconductivity, a BdG particle–hole relation, a specified chemical potential, pairing gap, and magnetic mass, and an interface between superconducting-dominated and magnetic-dominated phases.</p>
+
+        <div class="equation" id="eq-gap">
+          magnetic gap criterion: M &gt; μ,
+          <br>
+          combined bulk gap = min(|Δ<sub>0</sub> + M|, |Δ<sub>0</sub> − M|),
+          <br>
+          Δ<sub>0</sub> = |M| → combined bulk gap = 0,
+          <br>
+          near the single-band closing: pairing mass − magnetic mass changes sign across the interface.
+          <span class="condition">the inequality, minimum, and zero-gap consequence are value-level Lean propositions from author TeX lines 126–135; the band interpretation and SSH reduction remain explicit inputs</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The scalar readout binds μ, Δ<sub>0</sub>, M, and the combined gap to the framework's selected energy scales. Lean checks that the printed minimum formula forces zero gap on Δ<sub>0</sub> = |M|, and a finite countermodel shows that a named “combined gap calculated” label does not supply that formula. Both sides are still asserted gapped and selected by bulk gap dominance. Near equal mass scales, the low-energy interface Hamiltonian reduces to a sign-changing SSH mass. The known SSH theorem is then imported to supply a localized state at zero energy.</p>
+
+        <div class="equation" id="eq-majorana">
+          sign-changing SSH mass + imported SSH zero-mode result
+          → localized interface solution at E = 0,
+          <br>
+          BdG particle-hole relation at E = 0 + explicit self-conjugate representative
+          implies the selected zero-mode operator equals its conjugate.
+          <span class="condition">existence is imported; self-conjugacy is derived separately in the paper-local bridge</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Boundary-Majorana theorem</span><span class="status deferred">typed gap formula + paper reduction + imported zero mode + BdG deduction</span></div><p>The setup, bulk calculation, retained scalar gap formula, imported SSH result, and self-conjugacy identification establish the localized zero-energy Majorana interface mode.</p><span class="source-anchor"><code>superconducting_magnetic_interface_has_majorana_zero_mode</code> · page 2, discussion around eq. (3)</span></div>
+      </section>
+
+      <section id="junction">
+        <div class="section-head"><span class="section-number">03</span><h2>The short junction has one parity-resolved Andreev pair and a zero-energy crossing</h2></div>
+        <p class="lead">The independent junction setup selects a QSHI bulk insulator with one helical edge pair, time-reversal suppression of elastic backscattering, induced pairing, and an S–QSHI–S junction governed by the BdG Hamiltonian. A separate short-junction calculation supplies the spectrum.</p>
+
+        <div class="equation" id="eq-andreev">
+          κ<sup>2</sup> = M<sub>0</sub><sup>2</sup> − μ<sup>2</sup>,
+          &nbsp;&nbsp;D = 1 / [1 + (M<sub>0</sub>sinh(κL)/κ)<sup>2</sup>],
+          <br>
+          ε<sub>0</sub>(φ) = √D Δ<sub>0</sub> cos(φ/2),
+          &nbsp;&nbsp;E<sub>±</sub>(φ) = ±ε<sub>0</sub>(φ),
+          <br>
+          H(φ) = ε<sub>0</sub>(φ)(N<sub>0</sub> − 1/2),
+          &nbsp;&nbsp;N<sub>0</sub> = 0, 1,
+          &nbsp;&nbsp;ε<sub>0</sub>(π) = 0.
+          <span class="condition">original eqs. (4)–(5); the transparent M₀ = 0, D = 1 limit is independent of division by κ</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Junction-spectrum theorem</span><span class="status paper-derivation">controlled junction setup + exact source equations</span></div><p>The QSHI junction calculation retains the magnetic transmission, half-phase Andreev level, shifted occupation Hamiltonian, and exact crossing. A concrete magnetic barrier independently proves strict transmission between zero and one.</p><span class="source-anchor"><code>established_junction_spectrum_retains_printed_andreev_formulas</code> · <code>established_junction_spectrum_derives_actual_zero_energy_crossing</code> · <code>magnetic_barrier_realizes_original_subunit_transmission_and_crossing</code> · page 2, eqs. (4)–(5)</span></div>
+      </section>
+
+      <section id="parity">
+        <div class="section-head"><span class="section-number">04</span><h2>Local parity protects the crossing while bulk transfer preserves total parity</h2></div>
+        <p class="lead">Mixing the empty and occupied Andreev states changes fermion parity. If local parity is conserved, the mixing is forbidden and the zero-energy crossing is protected. The protection premise is essential: the mere existence of two parity states is not enough.</p>
+
+        <div class="equation" id="eq-protection">
+          even and odd states + local fermion-parity conservation
+          <br>
+          → mixing forbidden → zero-energy crossing protected.
+          <span class="condition">parity conservation is an explicit premise in the short, low-temperature regime</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>A two-pi phase advance returns the local BdG Hamiltonian, but traverses one crossing and exchanges the even and odd sectors. A four-pi advance returns each sector. The accompanying Majorana sign transformation and QSHI flux insertion transfer parity through the bulk; total fermion parity is conserved, while global Hamiltonians after flux insertion are physically distinct. This is the encoded local parity-anomaly interpretation.</p>
+
+        <div class="equation" id="eq-parity-cycle">
+          local Hamiltonian(φ + 2π) = local Hamiltonian(φ),
+          <br>
+          but 2π: even ↔ odd,
+          &nbsp;&nbsp;4π: even → even and odd → odd,
+          <br>
+          bulk parity transfer + total parity conservation resolve the local change.
+          <span class="condition">local return and global flux-sector distinction are both retained</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Parity-anomaly theorem</span><span class="status interpretation">local protection + bulk accounting</span></div><p>The junction spectrum and parity calculation establish the protected crossing, sector exchange and return, bulk transfer, global distinction, and anomaly interpretation.</p><span class="source-anchor"><code>local_parity_and_bulk_transfer_establish_the_parity_anomaly</code> · pages 2–3</span></div>
+
+        <div class="logic-note"><h3>Protection needs conservation</h3><p><code>two_parity_states_without_conservation_do_not_protect_the_crossing</code> records the missing implication explicitly.</p></div>
+      </section>
+
+      <section id="response">
+        <div class="section-head"><span class="section-number">05</span><h2>Following one retained parity branch doubles the current period</h2></div>
+        <p class="lead">The response route narrows the regime: the junction is near degeneracy, the temperature lies below the induced gap, and the short junction has one relevant level. The current calculation supplies opposite branch currents and assumes that parity-violating transitions are absent.</p>
+
+        <div class="equation" id="eq-fractional">
+          I<sub>0</sub>(φ) = ½√D eΔ<sub>0</sub> sin(φ/2),
+          &nbsp;&nbsp;I<sub>+</sub>(φ) = I<sub>0</sub>(φ),
+          &nbsp;&nbsp;I<sub>−</sub>(φ) = −I<sub>0</sub>(φ),
+          <br>
+          I<sub>+</sub>(φ + 2π) = −I<sub>+</sub>(φ),
+          &nbsp;&nbsp;I<sub>+</sub>(φ + 4π) = I<sub>+</sub>(φ),
+          <br>
+          ⟨I(φ)⟩<sub>thermal</sub> = I<sub>0</sub>(φ)tanh[ε<sub>0</sub>(φ)/(2T)]
+          &nbsp;&nbsp;is 2π periodic.
+          <span class="condition">original eqs. (6)–(7): protected fixed parity versus finite-temperature equilibrium</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Fractional-Josephson theorem</span><span class="status approximation">controlled regime + exact current normalization</span></div><p>The parity anomaly, regime selection, and printed current formula prove that the fixed-parity branch has period four pi. Its thermal equilibrium counterpart has period two pi and vanishes at the protected crossing.</p><span class="source-anchor"><code>established_fractional_response_retains_printed_josephson_current</code> · <code>established_fractional_response_derives_actual_four_pi_current</code> · <code>thermal_equilibrium_has_two_pi_period_while_fixed_parity_has_four_pi</code> · page 3, eqs. (6)–(7)</span></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Fu-Kane-specific response provenance</span><span class="status deduction">source-sensitive Lean theorem</span></div><p>The raw relation calculates the Andreev spectrum, derives the protected parity anomaly, selects the short low-temperature single-level regime, and executes the fixed-parity current calculation while retaining open experimental status. A checked intermediate exposes crossing protection, bulk parity transfer, total parity conservation, the physically distinct global flux-inserted Hamiltonian, and opposite branch currents. The common four-pi response does not identify this route with Kitaev's finite-wire parity cycle.</p><span class="source-anchor"><code>fu_kane_source_derivation_establishes_parity_anomaly</code> · <code>fu_kane_source_derivation_exposes_crossing_transfer_and_branch_currents</code> · <code>fu_kane_source_derivation_makes_shared_fractional_josephson_route_applicable</code> · <code>fu_kane_source_derivation_realizes_source_structural_fractional_josephson_explanation</code> · author TeX lines 196–335 and 441–461, manuscript pp. 2–4</span></div>
+
+        <div class="logic-note"><h3>Local Hamiltonian period versus branch-current period</h3><p><code>a_two_pi_periodic_local_hamiltonian_does_not_make_the_branch_current_two_pi_periodic</code> blocks the tempting inference from local Hamiltonian periodicity to a fixed-parity current.</p></div>
+      </section>
+
+      <section id="noise-shared">
+        <div class="section-head"><span class="section-number">06</span><h2>Finite-temperature parity switching converts the branch structure into telegraph noise</h2></div>
+        <p class="lead">At positive temperature, available fermions allow parity-changing transitions. The source keeps their upward and downward rates separate, assumes equal bath weights only on its symmetric branch, and distinguishes thermally excited quasiparticles from two-dimensional variable-range hopping.</p>
+
+        <div class="equation" id="eq-noise">
+          w<sub>qp</sub>(T) ∝ exp(−Δ<sub>0</sub>/T),
+          &nbsp;&nbsp;w<sub>hop</sub>(T) ∝ exp[−(T<sub>0</sub>/T)<sup>1/3</sup>],
+          <br>
+          τ<sup>−1</sup> = 4w cosh<sup>2</sup>[ε<sub>0</sub>/(2T)],
+          <br>
+          S(ω) = 4I<sub>0</sub><sup>2</sup>τ /
+          {cosh<sup>2</sup>[ε<sub>0</sub>/(2T)](1 + ω<sup>2</sup>τ<sup>2</sup>)},
+          <br>
+          S(0) = I<sub>0</sub><sup>2</sup> /
+          {w cosh<sup>4</sup>[ε<sub>0</sub>/(2T)]}.
+          <span class="condition">original eqs. (9)–(13); the final zero-frequency identity is derived, not assumed</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Parity-switching noise theorem</span><span class="status open">exact switching/noise equations + proposed probe</span></div><p>The established prediction retains both activation mechanisms, detailed-balanced rates, the full Lorentzian, and its derived zero-frequency limit. Explicit models realize bath weights one and one-half, with corresponding zero-frequency noise one and two.</p><span class="source-anchor"><code>established_switching_noise_retains_printed_rate_and_noise_formulas</code> · <code>established_switching_noise_derives_original_zero_frequency_limit</code> · <code>slower_hopping_switching_doubles_zero_frequency_noise</code> · pages 3–4</span></div>
+
+        <div class="logic-note"><h3>Prediction is not observation</h3><p><code>a_noise_prediction_does_not_establish_experimental_observation</code> preserves the gap between a calculated probe and an observed HgCdTe junction signal.</p></div>
+
+        <h3>Two shared semantic models</h3>
+        <p>The interface result instantiates a shared boundary-Majorana model containing physically distinct gapped phases, their interface, and a localized zero-energy self-conjugate boundary solution. Its paper-local theory/world interpretation is definitional, so the corresponding grounding theorem requires no additional experimental bridge.</p>
+
+        <p>The fractional response separately instantiates a parity-resolved Josephson model containing two opposite sectors, two-pi exchange, four-pi return, branch retention, and current periodicity. Grounding this second model in the selected QSHI theory and junction world requires explicit theory use, world representation, and claim-transfer premises.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Shared boundary-Majorana theorem</span><span class="status deduction">paper result transferred</span></div><p>The complete interface result establishes the direct inhabited boundary-mode endpoint, then definitionally grounds every shared boundary-Majorana claim.</p><span class="source-anchor"><code>fu_kane_interface_exhibits_nonvacuous_shared_boundary_majorana</code> · <code>fu_kane_interface_establishes_grounded_shared_boundary_majorana</code> · <code>grounded_fu_kane_interface_transfers_every_shared_majorana_claim</code></span></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Grounded shared-response theorem</span><span class="status open">local result + explicit grounding</span></div><p>The local fractional result establishes the shared response; with four grounding bridges, every shared parity-resolved claim transfers to theory and world.</p><span class="source-anchor"><code>local_fractional_result_establishes_grounded_shared_response</code> · <code>grounded_fu_kane_response_transfers_every_shared_claim</code></span></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Direct shared fractional-response theorem</span><span class="status deduction">paper result consumed</span></div><p>The local fractional result also establishes the inhabited shared endpoint: the selected superconducting junction, opposite-parity sectors, local parity retention, two-pi return and exchange, both four-pi returns, non-two-pi and four-pi fixed-parity current facts, and fractional-response interpretation hold together after the route contracts are consumed.</p><span class="source-anchor"><code>local_fractional_result_exhibits_nonvacuous_shared_fractional_josephson_response</code></span></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Complete-paper theorem</span><span class="status deduction">five substantive results + all original formula packages</span></div><p>The complete result conjoins boundary Majorana, junction spectrum, parity anomaly, fractional response, and switching-noise result while retaining the exact spectrum, current, switching-rate, and noise equations.</p><span class="source-anchor"><code>independent_routes_establish_complete_scoped_result</code> · <code>complete_result_retains_original_spectrum_current_and_noise_formulas</code></span></div>
+      </section>
+
+      <section id="actual-operators">
+        <div class="section-head"><span class="section-number">07</span><h2>The source normalization and parity selection are actual operator statements</h2></div>
+        <p>The shared finite algebra distinguishes a canonical complex fermion from the two real components used in this paper. Fu and Kane define each component with a factor 1/2. Their squared operators therefore differ from Kitaev's convention, while the factor 2 in the source Hamiltonian compensates exactly.</p>
+        <div class="equation" id="eq-actual-half-majorana-normalization">
+          gamma1 = (a + a_dag)/2; gamma2 = -i (a - a_dag)/2.<br>
+          gamma1^2 = gamma2^2 = 1/4.<br>
+          H = 2 i epsilon gamma1 gamma2 = epsilon (a_dag a - 1/2).<br>
+          Pi_plus and Pi_minus carry the actual empty and occupied branch energies.<br>
+          <span class="condition">the source's half-sized operators are not silently given Kitaev's unit-square normalization</span>
+        </div>
+        <p>The Andreev energy readout determines the same effective Hamiltonian whose nonzero parity projectors have the source's empty and occupied energies. The sign of the energy can change through the crossing; no ordering of the two parity labels is imposed.</p>
+        <div class="equation" id="eq-actual-parity-selection">
+          [V,P] = 0 implies Pi_plus V Pi_minus = Pi_minus V Pi_plus = 0.<br>
+          For H_dag = H, real E, and Q != 0: [H,Q] = E Q implies [H,Q_dag] = -E Q_dag.<br>
+          A nonzero self-conjugate eigenoperator has E = 0; E = 0 alone does not fix a selected operator's adjoint.<br>
+          For H_dag = H and Q != 0 with [H,Q] = 0: a nonzero self-conjugate zero component is selected from Q + Q_dag and -i (Q - Q_dag).<br>
+          <span class="condition">Local pair parity is not inferred from total parity conservation.</span>
+        </div>
+        <p>The source's selected self-conjugate zero-mode identification is now constructible from an actual nonzero linear fermionic operator with conjugate creation and annihilation coefficients. A zero eigenvalue alone does not determine the adjoint of an arbitrarily selected operator in the zero sector. The known SSH bound state, effective-sector validity, localization, and phase-dependent spectrum remain separate inputs.</p>
+        <p>The independent wire consumer also constructs electron hopping between two orbitals. It preserves total fermion parity but has a nonzero matrix element between states of opposite first-orbital parity. Superconducting pairing, separately, preserves total parity without conserving electron number. These finite checks do not prove the bulk parity anomaly, an isolated-junction lifetime, or the fractional current-period law.</p>
+        <span class="source-anchor"><code>source_equation_five_follows_from_the_actual_fermion_algebra</code> ; <code>source_occupation_energies_are_actual_parity_blocks</code> ; <code>actual_selected_operator_supplies_the_bdg_self_conjugacy_identification</code></span>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-interface" data-concept-definition><h3>Superconducting–magnetic interface</h3><p>A boundary between two distinct gapped edge phases selected by pairing and magnetic mass dominance.</p><span class="source-anchor"><code>MajoranaInterfaceSetup</code></span></article>
+          <article class="concept-entry" id="concept-majorana" data-concept-definition><h3>Boundary Majorana mode</h3><p>A localized zero-energy SSH interface state whose BdG operator is separately identified as self-conjugate.</p><span class="source-anchor"><code>EstablishedMajoranaInterface</code></span></article>
+          <article class="concept-entry" id="concept-andreev" data-concept-definition><h3>Parity-resolved Andreev spectrum</h3><p>One particle–hole-related bound-state pair with empty even and occupied odd sectors and a zero crossing.</p><span class="source-anchor"><code>EstablishedJunctionSpectrum</code></span></article>
+          <article class="concept-entry" id="concept-protection" data-concept-definition><h3>Parity-protected crossing</h3><p>A zero-energy crossing protected because local parity conservation forbids mixing opposite-parity states.</p><span class="source-anchor"><code>zeroEnergyCrossingProtectedAt</code></span></article>
+          <article class="concept-entry" id="concept-anomaly" data-concept-definition><h3>Local parity anomaly</h3><p>Two-pi local sector exchange reconciled with total-parity conservation through bulk parity transfer and distinct flux sectors.</p><span class="source-anchor"><code>EstablishedParityAnomaly</code></span></article>
+          <article class="concept-entry" id="concept-fractional" data-concept-definition><h3>Fractional Josephson response</h3><p>A fixed-parity branch current with four-pi rather than two-pi periodicity in the controlled regime.</p><span class="source-anchor"><code>EstablishedFractionalJosephsonResponse</code></span></article>
+          <article class="concept-entry" id="concept-switching" data-concept-definition><h3>Parity switching</h3><p>Finite-temperature inelastic transitions between branches, requiring an available external fermion.</p><span class="source-anchor"><code>SwitchingNoiseSetup</code></span></article>
+          <article class="concept-entry" id="concept-noise" data-concept-definition><h3>Telegraph noise</h3><p>Short-time current switching with a calculated spectrum and enhanced low-frequency power at lower temperature.</p><span class="source-anchor"><code>EstablishedParitySwitchingNoise</code></span></article>
+          <article class="concept-entry" id="concept-experiment" data-concept-definition><h3>Open experimental scope</h3><p>HgCdTe and the noise probe are proposed; experimental observation is explicitly not established.</p><span class="source-anchor"><code>ExperimentalScope</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared semantic models</h3><p>Reusable boundary-Majorana and parity-resolved Josephson structures extracted without merging their paper-local routes.</p><span class="source-anchor"><code>boundaryMajoranaModel</code> · <code>parityResolvedJosephsonModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Route inventory, countermodels, and formal provenance</h2></div>
+        <p>The source map declares six routes, twenty semantic claims, and twenty checked steps. Coverage interprets every atom, keeps the eight implication-valued calculation contracts premise-free, and reconstructs every nonempty result step from its exact <code>ClaimsHold</code> premises. Route certificates establish dependency availability only; they are not used to extract semantic conclusions.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Superconducting–magnetic interface Majorana</td><td>—</td><td>Localized zero-energy self-conjugate mode</td><td><span class="status deferred">derivation + imported SSH result</span></td></tr>
+          <tr><td>QSHI junction spectrum</td><td>—</td><td>Parity-resolved Andreev spectrum</td><td><span class="status approximation">controlled setup + derivation</span></td></tr>
+          <tr><td>Local/bulk parity accounting</td><td>Junction spectrum</td><td>Parity anomaly</td><td><span class="status interpretation">interpretive inference</span></td></tr>
+          <tr><td>Parity-resolved Josephson response</td><td>Parity anomaly</td><td>Four-pi fixed-parity current</td><td><span class="status approximation">controlled regime + derivation</span></td></tr>
+          <tr><td>Finite-temperature switching noise</td><td>Fractional response</td><td>Suppressed switching and proposed telegraph-noise probe</td><td><span class="status open">calculation + experimental scope</span></td></tr>
+          <tr><td>Complete paper assessment</td><td>All five prior routes</td><td>Complete scoped result</td><td><span class="status deduction">logical assembly</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Boundary Majorana · <code>boundary_majorana_route_is_semantically_realized</code></summary><div>Reconstructs interface setup, bulk-phase contract, imported SSH contract, and BdG self-conjugacy contract before establishing the localized Majorana mode.</div></details>
+        <details><summary>Junction spectrum · <code>junction_spectrum_route_is_semantically_realized</code></summary><div>Reconstructs the junction setup and Andreev-spectrum contract before establishing the parity-resolved spectrum.</div></details>
+        <details><summary>Parity anomaly · <code>parity_anomaly_route_is_semantically_realized</code></summary><div>Reconstructs the inherited spectrum output and parity-anomaly contract before establishing protection, sector evolution, bulk transfer, and interpretation.</div></details>
+        <details><summary>Fractional response · <code>fractional_josephson_response_route_is_semantically_realized</code></summary><div>Reconstructs the inherited parity result into the controlled regime, then applies the current contract to establish the four-pi response.</div></details>
+        <details><summary>Switching noise · <code>parity_switching_noise_route_is_semantically_realized</code></summary><div>Reconstructs the inherited fractional result, independent rate and noise contracts, candidate, and open observation before establishing the switching-noise result.</div></details>
+        <details><summary>Complete result · <code>complete_scoped_result_route_is_semantically_realized</code></summary><div>Reconstructs all five substantive outputs through checked premises before assembling their conjunction.</div></details>
+
+        <h3>Twenty-one independently inhabited fidelity boundaries</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Named combined-gap calculation</td><td>The printed minimum formula and its equality closing</td><td><code>named_combined_gap_calculation_does_not_supply_source_formula</code></td></tr>
+          <tr><td>Correct zero-phase Andreev energy</td><td>The exact half-phase spectrum</td><td><code>full_phase_spectrum_matches_zero_phase_but_not_original_equation_four</code></td></tr>
+          <tr><td>Correct particle-hole spectrum</td><td>The printed one-half Josephson current factor</td><td><code>correct_spectrum_does_not_allow_missing_half_josephson_current_factor</code></td></tr>
+          <tr><td>Correct Andreev level</td><td>The shifted occupation Hamiltonian</td><td><code>correct_andreev_energy_does_not_allow_unshifted_occupation_hamiltonian</code></td></tr>
+          <tr><td>Half-phase-shaped avoided crossing</td><td>The exact protected zero-energy spectrum</td><td><code>avoided_crossing_is_not_the_protected_original_andreev_spectrum</code></td></tr>
+          <tr><td>Nonzero magnetic barrier</td><td>Perfect transmission</td><td><code>nonzero_magnetic_barrier_does_not_admit_perfect_transmission</code></td></tr>
+          <tr><td>Positive bath weight</td><td>A positive-temperature switching regime</td><td><code>positive_bath_weight_does_not_make_zero_temperature_switching_valid</code></td></tr>
+          <tr><td>Unequal bath weights</td><td>The symmetric switching formula</td><td><code>unequal_bath_weights_do_not_supply_the_symmetric_source_formula</code></td></tr>
+          <tr><td>Nonzero protected branch current</td><td>The thermal equilibrium current</td><td><code>protected_branch_current_is_not_the_thermal_equilibrium_current</code></td></tr>
+          <tr><td>Correct zero-frequency noise</td><td>The full Lorentzian spectrum</td><td><code>correct_zero_frequency_readout_does_not_allow_flat_noise_spectrum</code></td></tr>
+          <tr><td>Correct Lorentzian spectrum</td><td>An unrelated zero-frequency readout</td><td><code>lorentzian_spectrum_does_not_allow_wrong_zero_frequency_readout</code></td></tr>
+          <tr><td>Positive bath and prefactor</td><td>Actual thermal activation</td><td><code>unsuppressed_bath_does_not_satisfy_quasiparticle_activation</code></td></tr>
+          <tr><td>Two opposite-parity states</td><td>Local parity conservation</td><td><code>two_parity_states_without_conservation_do_not_protect_the_crossing</code></td></tr>
+          <tr><td>Two opposite-parity states</td><td>Protection of their zero-energy crossing without conservation</td><td><code>two_parity_states_without_conservation_do_not_protect_the_crossing</code></td></tr>
+          <tr><td>Local Hamiltonian returns after two pi</td><td>Two-pi periodicity of one retained branch current</td><td><code>a_two_pi_periodic_local_hamiltonian_does_not_make_the_branch_current_two_pi_periodic</code></td></tr>
+          <tr><td>Telegraph-noise prediction</td><td>Established experimental observation</td><td><code>a_noise_prediction_does_not_establish_experimental_observation</code></td></tr>
+          <tr><td>Localized zero-energy state</td><td>Self-conjugate Majorana identification</td><td>Shared boundary-Majorana countermodel</td></tr>
+          <tr><td>Two retained parity sectors</td><td>Actual phase-advance branch evolution</td><td>Shared parity-sector evolution countermodel</td></tr>
+          <tr><td>Calculated branch exchange</td><td>The independent four-pi current response</td><td>Shared fractional-response countermodel</td></tr>
+          <tr><td>Actual nonzero canonical fermion at zero energy</td><td>Literal self-conjugacy of that selected operator</td><td>Shared finite-CAR zero-energy countermodel</td></tr>
+          <tr><td>Actual source half-sized Majoranas</td><td>Kitaev's unit-square normalization</td><td><code>source_half_majorana_normalization_is_not_kitaev_unit_normalization</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Value-level countermodel boundary</h3><p>The witnesses include transparent and magnetic junctions, exact occupation energies, incorrectly normalized currents, avoided crossings, positive and zero temperatures, symmetric and asymmetric bath weights, protected and thermal currents, true Lorentzians and flat spectra, incorrect zero-frequency readouts, and distinct quasiparticle and hopping activation. They also retain explicit parity-changing transitions, shared-framework boundary cases, and zero completed observations. None of these non-implications relies on an arbitrary truth-value label.</p></div>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify structure. <code>routes_have_exact_predecessor_graph</code>, <code>calculation_contracts_are_independent_hypotheses</code>, <code>dependent_setups_apply_inherited_results</code>, <code>majorana_formula_step_applies_exact_checked_inputs</code>, <code>result_steps_apply_exact_semantic_inputs</code>, and <code>dependent_routes_consume_checked_outputs</code> pin the premise-aware boundary. <code>route_semantic_realization_is_exhaustive</code> covers all six routes, while status audits preserve the imported SSH result, paper-derived self-conjugacy, controlled fractional-response regime, interpretive parity anomaly, and open experiment.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>Liang Fu and C. L. Kane, <em>Josephson Current and Noise at a Superconductor–Quantum Spin Hall Insulator–Superconductor Junction</em>, arXiv:0804.4469v1; Physical Review B 79, 161408(R) (2009). All page, figure, and equation locators above are recorded in <code>SourceMap.lean</code>.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (97)</h3>
+            <p class="identifier-run"><code>combined_gap_formula_forces_single_band_closing</code><span aria-hidden="true"> · </span><code>source_formula_retains_magnetic_criterion_gap_and_closing</code><span aria-hidden="true"> · </span><code>named_combined_gap_calculation_does_not_supply_source_formula</code><span aria-hidden="true"> · </span><code>magnetic_barrier_transmission_is_positive_and_at_most_one</code><span aria-hidden="true"> · </span><code>half_phase_andreev_level_changes_sign_after_two_pi</code><span aria-hidden="true"> · </span><code>half_phase_andreev_level_returns_after_four_pi</code><span aria-hidden="true"> · </span><code>original_andreev_level_crosses_zero_at_pi</code><span aria-hidden="true"> · </span><code>occupied_and_empty_energy_branches_exchange_after_two_pi</code><span aria-hidden="true"> · </span><code>fixed_parity_current_changes_sign_after_two_pi</code><span aria-hidden="true"> · </span><code>fixed_parity_current_returns_after_four_pi</code><span aria-hidden="true"> · </span><code>protected_zero_energy_crossing_retains_nonzero_branch_current</code><span aria-hidden="true"> · </span><code>fixed_parity_current_is_not_two_pi_periodic</code><span aria-hidden="true"> · </span><code>symmetric_switching_rates_give_printed_cosh_relaxation_rate</code><span aria-hidden="true"> · </span><code>symmetric_positive_bath_has_positive_switching_rates</code><span aria-hidden="true"> · </span><code>switching_rates_satisfy_printed_detailed_balance</code><span aria-hidden="true"> · </span><code>thermal_quasiparticle_activation_is_strictly_suppressed</code><span aria-hidden="true"> · </span><code>two_dimensional_hopping_activation_is_strictly_suppressed</code><span aria-hidden="true"> · </span><code>positive_temperature_equilibrium_occupation_is_between_zero_and_one</code><span aria-hidden="true"> · </span><code>equation_twelve_and_kinetic_relaxation_give_equation_thirteen</code><span aria-hidden="true"> · </span><code>nonzero_branch_current_gives_strictly_positive_zero_frequency_noise</code><span aria-hidden="true"> · </span><code>zero_energy_crossing_simplifies_zero_frequency_noise</code><span aria-hidden="true"> · </span><code>thermal_equilibrium_current_is_two_pi_periodic</code><span aria-hidden="true"> · </span><code>thermal_equilibrium_current_vanishes_at_protected_crossing</code><span aria-hidden="true"> · </span><code>transparent_short_junction_realizes_original_equations_four_to_six</code><span aria-hidden="true"> · </span><code>transparent_junction_has_protected_crossing_and_four_pi_branch</code><span aria-hidden="true"> · </span><code>magnetic_barrier_realizes_original_subunit_transmission_and_crossing</code><span aria-hidden="true"> · </span><code>thermal_quasiparticle_source_realizes_original_rates_and_noise</code><span aria-hidden="true"> · </span><code>variable_range_hopping_source_realizes_distinct_activation_and_noise</code><span aria-hidden="true"> · </span><code>slower_hopping_switching_doubles_zero_frequency_noise</code><span aria-hidden="true"> · </span><code>thermal_equilibrium_has_two_pi_period_while_fixed_parity_has_four_pi</code><span aria-hidden="true"> · </span><code>thermal_noise_is_lorentz_suppressed_at_finite_frequency</code><span aria-hidden="true"> · </span><code>full_phase_spectrum_matches_zero_phase_but_not_original_equation_four</code><span aria-hidden="true"> · </span><code>correct_spectrum_does_not_allow_missing_half_josephson_current_factor</code><span aria-hidden="true"> · </span><code>correct_andreev_energy_does_not_allow_unshifted_occupation_hamiltonian</code><span aria-hidden="true"> · </span><code>avoided_crossing_is_not_the_protected_original_andreev_spectrum</code><span aria-hidden="true"> · </span><code>nonzero_magnetic_barrier_does_not_admit_perfect_transmission</code><span aria-hidden="true"> · </span><code>positive_bath_weight_does_not_make_zero_temperature_switching_valid</code><span aria-hidden="true"> · </span><code>unequal_bath_weights_do_not_supply_the_symmetric_source_formula</code><span aria-hidden="true"> · </span><code>protected_branch_current_is_not_the_thermal_equilibrium_current</code><span aria-hidden="true"> · </span><code>correct_zero_frequency_readout_does_not_allow_flat_noise_spectrum</code><span aria-hidden="true"> · </span><code>lorentzian_spectrum_does_not_allow_wrong_zero_frequency_readout</code><span aria-hidden="true"> · </span><code>unsuppressed_bath_does_not_satisfy_quasiparticle_activation</code><span aria-hidden="true"> · </span><code>selected_gap_source_formula_recovers_printed_gap_and_closing</code><span aria-hidden="true"> · </span><code>majorana_bulk_phase_calculation_retains_source_formula</code><span aria-hidden="true"> · </span><code>superconducting_magnetic_interface_has_majorana_zero_mode</code><span aria-hidden="true"> · </span><code>established_majorana_interface_retains_source_formula</code><span aria-hidden="true"> · </span><code>qshi_edge_and_proximity_define_the_parity_resolved_junction_spectrum</code><span aria-hidden="true"> · </span><code>established_junction_spectrum_retains_printed_andreev_formulas</code><span aria-hidden="true"> · </span><code>established_junction_spectrum_derives_actual_zero_energy_crossing</code><span aria-hidden="true"> · </span><code>local_parity_and_bulk_transfer_establish_the_parity_anomaly</code><span aria-hidden="true"> · </span><code>retained_parity_branch_gives_fractional_josephson_response</code><span aria-hidden="true"> · </span><code>established_fractional_response_retains_printed_josephson_current</code><span aria-hidden="true"> · </span><code>established_fractional_response_derives_actual_four_pi_current</code><span aria-hidden="true"> · </span><code>proposed_material_and_probe_retain_open_experimental_status</code><span aria-hidden="true"> · </span><code>parity_violating_processes_give_suppressed_switching_and_telegraph_noise</code><span aria-hidden="true"> · </span><code>established_switching_noise_retains_printed_rate_and_noise_formulas</code><span aria-hidden="true"> · </span><code>established_switching_noise_derives_original_zero_frequency_limit</code><span aria-hidden="true"> · </span><code>established_switching_noise_distinguishes_thermal_and_parity_periods</code><span aria-hidden="true"> · </span><code>complete_result_retains_original_spectrum_current_and_noise_formulas</code><span aria-hidden="true"> · </span><code>independent_routes_establish_complete_scoped_result</code><span aria-hidden="true"> · </span><code>boundary_majorana_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>fu_kane_interface_setup_realizes_shared_majorana_setup</code><span aria-hidden="true"> · </span><code>fu_kane_interface_result_realizes_shared_majorana_setup</code><span aria-hidden="true"> · </span><code>fu_kane_interface_setup_realizes_shared_selected_majorana_setup</code><span aria-hidden="true"> · </span><code>fu_kane_interface_result_realizes_shared_selected_majorana_setup</code><span aria-hidden="true"> · </span><code>fu_kane_interface_result_realizes_shared_bulk_calculation</code><span aria-hidden="true"> · </span><code>fu_kane_interface_result_realizes_shared_boundary_calculation</code><span aria-hidden="true"> · </span><code>fu_kane_interface_inputs_make_shared_majorana_route_applicable</code><span aria-hidden="true"> · </span><code>fu_kane_interface_establishes_shared_boundary_majorana</code><span aria-hidden="true"> · </span><code>fu_kane_interface_exhibits_nonvacuous_shared_boundary_majorana</code><span aria-hidden="true"> · </span><code>fu_kane_interface_realizes_structural_boundary_majorana_explanation</code><span aria-hidden="true"> · </span><code>mass_interface_inputs_realize_source_structural_boundary_majorana_explanation</code><span aria-hidden="true"> · </span><code>fu_kane_boundary_majorana_model_inputs_establish_grounding</code><span aria-hidden="true"> · </span><code>fu_kane_interface_establishes_grounded_shared_boundary_majorana</code><span aria-hidden="true"> · </span><code>grounded_fu_kane_interface_transfers_every_shared_majorana_claim</code><span aria-hidden="true"> · </span><code>parity_resolved_josephson_model_retains_exact_paper_semantics</code><span aria-hidden="true"> · </span><code>fu_kane_inputs_realize_selected_fractional_josephson_setup</code><span aria-hidden="true"> · </span><code>fu_kane_source_derivation_establishes_parity_anomaly</code><span aria-hidden="true"> · </span><code>fu_kane_source_derivation_derives_actual_crossing_and_four_pi_current</code><span aria-hidden="true"> · </span><code>fu_kane_source_derivation_exposes_crossing_transfer_and_branch_currents</code><span aria-hidden="true"> · </span><code>fu_kane_source_derivation_makes_shared_fractional_josephson_route_applicable</code><span aria-hidden="true"> · </span><code>fu_kane_source_derivation_realizes_source_structural_fractional_josephson_explanation</code><span aria-hidden="true"> · </span><code>local_fractional_result_establishes_shared_fractional_josephson_response</code><span aria-hidden="true"> · </span><code>local_fractional_result_exhibits_nonvacuous_shared_fractional_josephson_response</code><span aria-hidden="true"> · </span><code>local_fractional_result_realizes_structural_fractional_josephson_explanation</code><span aria-hidden="true"> · </span><code>fu_kane_fractional_josephson_model_inputs_establish_grounding</code><span aria-hidden="true"> · </span><code>local_fractional_result_establishes_grounded_shared_response</code><span aria-hidden="true"> · </span><code>grounded_fu_kane_response_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>two_parity_states_without_conservation_do_not_protect_the_crossing</code><span aria-hidden="true"> · </span><code>a_two_pi_periodic_local_hamiltonian_does_not_make_the_branch_current_two_pi_periodic</code><span aria-hidden="true"> · </span><code>a_noise_prediction_does_not_establish_experimental_observation</code><span aria-hidden="true"> · </span><code>source_majorana_halves_have_quarter_identity_squares</code><span aria-hidden="true"> · </span><code>source_equation_five_follows_from_the_actual_fermion_algebra</code><span aria-hidden="true"> · </span><code>actual_andreev_fermion_realizes_nonvacuous_parity_sectors</code><span aria-hidden="true"> · </span><code>source_occupation_energies_are_actual_parity_blocks</code><span aria-hidden="true"> · </span><code>actual_selected_operator_supplies_the_bdg_self_conjugacy_identification</code><span aria-hidden="true"> · </span><code>source_half_majorana_normalization_is_not_kitaev_unit_normalization</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-sensitive derivation vocabulary (4)</h3>
+            <p class="identifier-run"><code>superconductingMagneticMassInterfaceSSHZeroModeAndBdGSelfConjugacy</code><span aria-hidden="true"> · </span><code>fuKaneBoundaryMajoranaDerivationObtains</code><span aria-hidden="true"> · </span><code>andreevCrossingParityAnomalyAndFixedParityCurrent</code><span aria-hidden="true"> · </span><code>fuKaneFractionalJosephsonDerivationObtains</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (12)</h3>
+            <p class="identifier-run"><code>junction_spectrum_atom_retains_original_andreev_equations</code><span aria-hidden="true"> · </span><code>fractional_response_atom_retains_original_current_and_period</code><span aria-hidden="true"> · </span><code>switching_noise_atom_retains_original_rate_and_noise_equations</code><span aria-hidden="true"> · </span><code>complete_result_atom_retains_original_spectrum_current_and_noise</code><span aria-hidden="true"> · </span><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>boundary_majorana_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>junction_spectrum_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>parity_anomaly_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>fractional_josephson_response_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>parity_switching_noise_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_scoped_result_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (14)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>calculation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>dependent_setups_apply_inherited_results</code><span aria-hidden="true"> · </span><code>majorana_formula_step_applies_exact_checked_inputs</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_checked_outputs</code><span aria-hidden="true"> · </span><code>majorana_result_retains_imported_ssh_zero_mode_status</code><span aria-hidden="true"> · </span><code>majorana_self_conjugacy_retains_paper_derivation_status</code><span aria-hidden="true"> · </span><code>fractional_result_retains_controlled_regime_status</code><span aria-hidden="true"> · </span><code>parity_result_retains_interpretive_status</code><span aria-hidden="true"> · </span><code>switching_result_retains_open_experimental_scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (20)</h3>
+            <p class="identifier-run"><code>majoranaInterfaceSetup</code><span aria-hidden="true"> · </span><code>majoranaBulkPhaseCalculation</code><span aria-hidden="true"> · </span><code>majoranaBulkGapSourceFormula</code><span aria-hidden="true"> · </span><code>importedSSHZeroModeCalculation</code><span aria-hidden="true"> · </span><code>bdgZeroModeSelfConjugacyIdentification</code><span aria-hidden="true"> · </span><code>establishedMajoranaInterface</code><span aria-hidden="true"> · </span><code>junctionSetup</code><span aria-hidden="true"> · </span><code>andreevSpectrumCalculation</code><span aria-hidden="true"> · </span><code>establishedJunctionSpectrum</code><span aria-hidden="true"> · </span><code>parityAnomalyCalculation</code><span aria-hidden="true"> · </span><code>establishedParityAnomaly</code><span aria-hidden="true"> · </span><code>fractionalResponseSetup</code><span aria-hidden="true"> · </span><code>josephsonCurrentCalculation</code><span aria-hidden="true"> · </span><code>establishedFractionalResponse</code><span aria-hidden="true"> · </span><code>switchingNoiseSetup</code><span aria-hidden="true"> · </span><code>switchingRateCalculation</code><span aria-hidden="true"> · </span><code>telegraphNoiseCalculation</code><span aria-hidden="true"> · </span><code>experimentalScope</code><span aria-hidden="true"> · </span><code>establishedSwitchingNoise</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (20)</h3>
+            <p class="identifier-run"><code>majoranaSetup</code><span aria-hidden="true"> · </span><code>majoranaBulkCalculation</code><span aria-hidden="true"> · </span><code>majoranaBulkFormula</code><span aria-hidden="true"> · </span><code>majoranaZeroModeCalculation</code><span aria-hidden="true"> · </span><code>majoranaSelfConjugacyIdentification</code><span aria-hidden="true"> · </span><code>majoranaResult</code><span aria-hidden="true"> · </span><code>junctionSetup</code><span aria-hidden="true"> · </span><code>spectrumCalculation</code><span aria-hidden="true"> · </span><code>spectrumResult</code><span aria-hidden="true"> · </span><code>parityCalculation</code><span aria-hidden="true"> · </span><code>parityResult</code><span aria-hidden="true"> · </span><code>fractionalSetup</code><span aria-hidden="true"> · </span><code>currentCalculation</code><span aria-hidden="true"> · </span><code>fractionalResult</code><span aria-hidden="true"> · </span><code>switchingSetup</code><span aria-hidden="true"> · </span><code>rateCalculation</code><span aria-hidden="true"> · </span><code>noiseCalculation</code><span aria-hidden="true"> · </span><code>experimentalScope</code><span aria-hidden="true"> · </span><code>switchingResult</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (20)</h3>
+            <p class="identifier-run"><code>stateMajoranaInterfaceSetup</code><span aria-hidden="true"> · </span><code>calculateMajoranaBulkPhases</code><span aria-hidden="true"> · </span><code>retainMajoranaBulkSourceFormula</code><span aria-hidden="true"> · </span><code>importSSHZeroMode</code><span aria-hidden="true"> · </span><code>identifyMajoranaSelfConjugacy</code><span aria-hidden="true"> · </span><code>deriveMajoranaInterface</code><span aria-hidden="true"> · </span><code>stateJunctionSetup</code><span aria-hidden="true"> · </span><code>calculateAndreevSpectrum</code><span aria-hidden="true"> · </span><code>deriveJunctionSpectrum</code><span aria-hidden="true"> · </span><code>calculateParityAnomaly</code><span aria-hidden="true"> · </span><code>deriveParityAnomaly</code><span aria-hidden="true"> · </span><code>selectFractionalResponseRegime</code><span aria-hidden="true"> · </span><code>calculateJosephsonCurrent</code><span aria-hidden="true"> · </span><code>deriveFractionalResponse</code><span aria-hidden="true"> · </span><code>stateSwitchingNoiseSetup</code><span aria-hidden="true"> · </span><code>calculateSwitchingRate</code><span aria-hidden="true"> · </span><code>calculateTelegraphNoise</code><span aria-hidden="true"> · </span><code>retainExperimentalScope</code><span aria-hidden="true"> · </span><code>deriveSwitchingNoise</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (6)</h3>
+            <p class="identifier-run"><code>boundaryMajorana</code><span aria-hidden="true"> · </span><code>junctionSpectrum</code><span aria-hidden="true"> · </span><code>parityAnomaly</code><span aria-hidden="true"> · </span><code>fractionalJosephsonResponse</code><span aria-hidden="true"> · </span><code>paritySwitchingNoise</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (6)</h3>
+            <p class="identifier-run"><code>superconductingMagneticInterfaceMajorana</code><span aria-hidden="true"> · </span><code>qshiJunctionSpectrum</code><span aria-hidden="true"> · </span><code>localBulkParityAccounting</code><span aria-hidden="true"> · </span><code>parityResolvedJosephsonResponse</code><span aria-hidden="true"> · </span><code>finiteTemperatureSwitchingNoise</code><span aria-hidden="true"> · </span><code>completePaperAssessment</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="boundaryMajorana">
+        <h3 data-route-field="identifier"><code>boundaryMajorana</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>superconductingMagneticInterfaceMajorana</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMajoranaInterfaceSetup</code>, <code>calculateMajoranaBulkPhases</code>, <code>retainMajoranaBulkSourceFormula</code>, <code>importSSHZeroMode</code>, <code>identifyMajoranaSelfConjugacy</code>, <code>deriveMajoranaInterface</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>majoranaSetup</code>, <code>majoranaBulkCalculation</code>, <code>majoranaBulkFormula</code>, <code>majoranaZeroModeCalculation</code>, <code>majoranaSelfConjugacyIdentification</code>, <code>majoranaResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="junctionSpectrum">
+        <h3 data-route-field="identifier"><code>junctionSpectrum</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qshiJunctionSpectrum</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateJunctionSetup</code>, <code>calculateAndreevSpectrum</code>, <code>deriveJunctionSpectrum</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>junctionSetup</code>, <code>spectrumCalculation</code>, <code>spectrumResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="parityAnomaly">
+        <h3 data-route-field="identifier"><code>parityAnomaly</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>localBulkParityAccounting</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>junctionSpectrum</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateParityAnomaly</code>, <code>deriveParityAnomaly</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>parityCalculation</code>, <code>parityResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="fractionalJosephsonResponse">
+        <h3 data-route-field="identifier"><code>fractionalJosephsonResponse</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>parityResolvedJosephsonResponse</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>parityAnomaly</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>selectFractionalResponseRegime</code>, <code>calculateJosephsonCurrent</code>, <code>deriveFractionalResponse</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>fractionalSetup</code>, <code>currentCalculation</code>, <code>fractionalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="paritySwitchingNoise">
+        <h3 data-route-field="identifier"><code>paritySwitchingNoise</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>finiteTemperatureSwitchingNoise</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>fractionalJosephsonResponse</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSwitchingNoiseSetup</code>, <code>calculateSwitchingRate</code>, <code>calculateTelegraphNoise</code>, <code>retainExperimentalScope</code>, <code>deriveSwitchingNoise</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>switchingSetup</code>, <code>rateCalculation</code>, <code>noiseCalculation</code>, <code>experimentalScope</code>, <code>switchingResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeScopedResult">
+        <h3 data-route-field="identifier"><code>completeScopedResult</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>boundaryMajorana</code>, <code>junctionSpectrum</code>, <code>parityAnomaly</code>, <code>fractionalJosephsonResponse</code>, <code>paritySwitchingNoise</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition reconstructs the exact Lean-encoded spectrum, occupation Hamiltonian, current, thermal activation, switching, and noise equations while preserving the independent starting routes, imported zero-mode input, parity conditions, controlled fractional regime, and open experimental status.<div class="footer-files"><a href="../../PhysicsLogic/Papers/FuKane2009.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/FuKane2009/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/FuKane2009/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-interface","label":"Setup: phase interface","terms":["superconducting–magnetic interface","superconducting-magnetic interface","gap-dominated phases"]},
+      {"target":"concept-majorana","label":"Result: Majorana mode","terms":["boundary Majorana mode","Majorana interface mode","self-conjugate mode"]},
+      {"target":"concept-andreev","label":"Spectrum: Andreev pair","terms":["parity-resolved Andreev spectrum","Andreev pair","junction spectrum"]},
+      {"target":"concept-protection","label":"Protection: local parity","terms":["parity-protected crossing","protected crossing","local parity conservation"]},
+      {"target":"concept-anomaly","label":"Interpretation: parity anomaly","terms":["local parity anomaly","parity anomaly","bulk parity transfer"]},
+      {"target":"concept-fractional","label":"Response: fractional Josephson","terms":["fractional Josephson response","fractional Josephson effect","four-pi fixed-parity current"]},
+      {"target":"concept-switching","label":"Dynamics: parity switching","terms":["parity switching","switching rate","inelastic parity violation"]},
+      {"target":"concept-noise","label":"Prediction: telegraph noise","terms":["telegraph noise","noise spectrum","low-frequency noise"]},
+      {"target":"concept-experiment","label":"Scope: experiment","terms":["open experimental scope","HgCdTe","proposed noise probe"]},
+      {"target":"concept-shared","label":"Framework: shared models","terms":["shared semantic models","boundary-Majorana model","parity-resolved Josephson model"]},
+      {"target":"eq-gap","label":"Equation 1: bulk gaps","terms":["magnetic gap criterion","combined bulk gap","single-band closing"]},
+      {"target":"eq-majorana","label":"Equation 2: zero mode","terms":["SSH zero-mode result","BdG particle–hole relation"]},
+      {"target":"eq-andreev","label":"Equation 3: Andreev spectrum","terms":["half-phase energy","zero-energy crossing"]},
+      {"target":"eq-protection","label":"Equation 4: crossing protection","terms":["mixing forbidden","opposite-parity states"]},
+      {"target":"eq-parity-cycle","label":"Equation 5: parity cycle","terms":["two-pi phase advance","four-pi return"]},
+      {"target":"eq-fractional","label":"Equation 6: branch current","terms":["opposite branch currents","fixed parity"]},
+      {"target":"eq-noise","label":"Equation 7: switching noise","terms":["exponential suppression","long-time thermalization"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

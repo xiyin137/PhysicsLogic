@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Zerilli's 1970 even-parity Schwarzschild master-equation paper.">
+  <title>Effective Potential for Even-Parity Regge-Wheeler Gravitational Perturbation Equations — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 154</span></div>
+      <p class="kicker">Formal reconstruction · imported parity decomposition, corrected even equations, coupled first-order system, algebraic consistency, printed transformation coefficients, tortoise coordinate, explicit even effective potential, homogeneous Schrödinger form, expected radiation use, and explicit non-results</p>
+      <h1>Effective Potential for Even-Parity Regge-Wheeler Gravitational Perturbation Equations</h1>
+      <p class="subtitle">From corrected coupled Schwarzschild perturbation equations to one even-parity master equation—while preserving imported structure, transformation freedom, homogeneous linear scope, and the absence of a stability theorem</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> F. J. Zerilli</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Zerilli1970</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">The argument imports the Regge–Wheeler tensor-harmonic decomposition, selects a Schwarzschild background, an angular mode, the even-parity sector, a canonical gauge, and the linear vacuum perturbation equations. After identifying errors in previously printed even equations, a supplied calculation produces corrected equations, a coupled first-order system, an algebraic identity, and a separate consistency check. A general linear master-variable transformation is then introduced; one transformation function may be chosen arbitrarily, a tortoise-coordinate factor is selected, the remaining coefficient functions are solved, and a transformed first-order pair is obtained. Combining that pair yields a calculated even-parity effective potential and a single homogeneous Schrödinger-type master equation depending on the tortoise coordinate and frequency. Multiple valid transformations remain. The paper expects this form to simplify radiation calculations, but it derives neither a stability conclusion nor nonlinear perturbation scope, and a homogeneous equation does not itself solve a sourced radiation problem.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">6 routes · 17 semantic claims · 17 sourced steps · 1 imported parity root · 1 corrected coupled-system calculation · 1 solved but nonunique transformation · 1 retained p. 738 formula bundle · 1 homogeneous even master reduction · 1 author expectation · 1 open scope limitation · 1 five-part complete result · 1 separate theory–world grounding · 1 shared Schwarzschild master-equation realization · 8 formal countermodels · 3 inherited-status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The two-page argument is a reduction pipeline rather than a bare potential formula. Its starting point is imported: the Regge–Wheeler tensor-harmonic parity decomposition and canonical even variables on a Schwarzschild vacuum background. The formalization keeps this imported status visible. Zerilli’s first paper-local calculation begins after errors in earlier printed even equations are identified. It supplies corrected equations, derives two coupled first-order equations and an algebraic identity, and verifies their mutual consistency.</p>
+        <p>A second calculation constructs the master variables. It defines a general linear transformation, records that one transformation function can be chosen freely, selects the tortoise coordinate, solves the remaining coefficient functions, and derives a transformed first-order pair. The formalization retains the printed p. 738 equalities for the four coefficient functions, <i>dr</i>/<i>dr</i><sub>*</sub>, and <i>r</i><sub>*</sub>. A third calculation combines that pair, evaluates Zerilli’s rational even effective potential, and derives the displayed homogeneous second-order Schrödinger-type equation for the even-parity perturbation.</p>
+        <p>The logical endpoint is carefully bounded. Multiple transformations remain valid. Simplification of radiation calculations is an author expectation, not a demonstrated sourced solution. The paper stops at a homogeneous linear equation, claims no nonlinear perturbation result, and does not derive stability from the existence of the effective potential. Technical completion is also separated from theory–world grounding: the complete reduction and an explicit interpretation together produce a grounded result, but neither supplies the other.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every premise, equation, dependency, and qualifier below comes only from <code>Zerilli1970.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The Lean file now retains the literal p. 738 transformation, tortoise-coordinate, first-order, potential, and second-order equalities as imported paper-local readouts. It does not claim that Lean differentiates or solves the radial system.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#inherited">2 · Inherited setup</a>
+      <a href="#corrected">3 · Corrected system</a>
+      <a href="#transformation">4 · Transformation</a>
+      <a href="#master">5 · Master equation</a>
+      <a href="#scope">6 · Application scope</a>
+      <a href="#grounding">7 · Synthesis and grounding</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Six routes separate inherited structure, corrected equations, transformation, reduction, and scope</h2></div>
+        <p class="lead dropcap">The source map is strictly serial until the final synthesis. The inherited parity route supplies the selected even system. The corrected-equation route consumes it; the transformation route consumes the corrected system; the master route consumes the transformation; and the application route consumes the master equation. The final route requires all five outputs so that imported, derived, expected, and open components remain visible together.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>1 · Inherited parity setup</strong><span>Schwarzschild vacuum · tensor harmonics · even sector · angular mode · canonical gauge · imported result</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ identify prior errors</div>
+          <div class="route-node entropy"><strong>2 · Corrected even system</strong><span>corrected equations · coupled first-order pair · algebraic identity · consistency check</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ solve a master transformation</div>
+          <div class="route-node mode"><strong>3 · Transformation construction</strong><span>linear ansatz · one free function · tortoise coordinate · solved coefficients · transformed pair</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ combine the transformed equations</div>
+          <div class="route-node conclusion"><strong>4 · Even master reduction</strong><span>effective potential · frequency · one homogeneous Schrödinger-type equation</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ retain intended use and limits</div>
+          <div class="route-node warning"><strong>5 · Application scope</strong><span>multiple transformations · expected radiation simplification · no stability result · no nonlinear scope</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ all five outputs</div>
+          <div class="route-node extension"><strong>6 · Complete assessment</strong><span>scoped synthesis of imported setup, three calculations, and application qualifications</span></div>
+          <figcaption id="route-caption">Figure 1. Six source-mapped routes. The effective potential is a derived component of a homogeneous linear reduction, not a stand-alone stability proof.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Parity decomposition to selected even system</td><td><span class="status deferred">imported result</span></td><td>The Regge–Wheeler decomposition is adopted, not rederived in this paper.</td></tr>
+          <tr><td>Corrected equations to consistent coupled system</td><td><span class="status paper-derivation">paper calculation</span></td><td>Availability of corrected equations alone does not supply the consistency verification.</td></tr>
+          <tr><td>Coupled system to master variables</td><td><span class="status paper-derivation">solved transformation</span></td><td>A coupled system alone does not determine or solve the transformation.</td></tr>
+          <tr><td>Transformed pair to effective-potential equation</td><td><span class="status paper-derivation">paper calculation</span></td><td>The result is homogeneous, linear, and even-parity.</td></tr>
+          <tr><td>Master form to radiation use</td><td><span class="status interpretation">author expectation</span></td><td>Expected simplification is not a solved sourced-radiation problem.</td></tr>
+          <tr><td>Effective potential to stability</td><td><span class="status open">conclusion not derived</span></td><td>No stability theorem and no nonlinear perturbation claim are supplied.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="inherited">
+        <div class="section-head"><span class="section-number">02</span><h2>The even-parity Schwarzschild system is inherited rather than reconstructed</h2></div>
+        <p class="lead">The starting regime selects a Schwarzschild metric and linear vacuum perturbation equations. It adopts the prior tensor-harmonic decomposition for a selected angular mode, chooses the even-parity sector, and fixes the canonical gauge.</p>
+
+        <div class="equation conclusion" id="eq-inherited">
+          Schwarzschild vacuum background
+          + imported tensor-harmonic odd/even decomposition
+          + selected angular mode, even parity, and canonical gauge
+          <br>
+          → selected linear even-parity perturbation system.
+          <span class="condition"><code>inherited_decomposition_selects_the_even_canonical_system</code> · <code>EstablishedInheritedParitySetup</code>; journal p. 737</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The source-map audit carries the imported status into both the inherited result and the complete paper result. The later calculations build on this foundation; they do not convert it into a paper-local derivation.</p>
+      </section>
+
+      <section id="corrected">
+        <div class="section-head"><span class="section-number">03</span><h2>Correcting the prior equations is only the start of the consistency argument</h2></div>
+        <p class="lead">The corrected-system setup consumes the inherited even sector, enters its own valid regime, and identifies minor errors in previously printed even equations.</p>
+
+        <p>The supplied calculation then performs four separate tasks. It makes the corrected equations available, derives the coupled first-order system, derives an algebraic identity, and verifies consistency between that coupled system and identity.</p>
+
+        <div class="equation conclusion" id="eq-corrected">
+          inherited even system + identified prior errors
+          + corrected equations
+          <br>
+          → coupled first-order equations + algebraic identity
+          + verified mutual consistency.
+          <span class="condition"><code>corrected_equations_yield_a_consistent_coupled_even_system</code> · <code>EstablishedCorrectedEvenSystem</code>; p. 737</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="logic-note"><h3>Correction is not verification</h3><p>The formal countermodel <code>corrected_equations_do_not_supply_their_consistency_check</code> prevents the availability of corrected equations from being reported as if consistency followed automatically.</p></div>
+      </section>
+
+      <section id="transformation">
+        <div class="section-head"><span class="section-number">04</span><h2>A solved but nonunique transformation produces the master-variable pair</h2></div>
+        <p class="lead">The transformation route begins only after the corrected coupled system is established. It defines a general linear transformation ansatz for that system. One transformation function may be selected arbitrarily, so the construction is not unique.</p>
+
+        <p>The calculation chooses the tortoise coordinate associated with the Schwarzschild metric, solves the selected coefficient functions, and derives the transformed first-order pair.</p>
+
+        <div class="equation" id="eq-transformation-values">
+          &lambda; = (L &minus; 1)(L + 2)/2,
+          f(r) = [&lambda;(&lambda; + 1)r<sup>2</sup> + 3&lambda;mr + 6m<sup>2</sup>] /
+          [r<sup>2</sup>(&lambda;r + 3m)], g(r) = 1,
+          <br>
+          h(r) = i[&minus;&lambda;r<sup>2</sup> + 3&lambda;mr + 3m<sup>2</sup>] /
+          [(r &minus; 2m)(&lambda;r + 3m)],
+          k(r) = &minus;ir<sup>2</sup>/(r &minus; 2m),
+          <br>
+          dr/dr<sub>*</sub> = 1 &minus; 2m/r,
+          r<sub>*</sub> = r + 2m log(r/2m &minus; 1).
+          <span class="condition"><code>PrintedEvenMasterEquationsTwoThroughFive</code>; p. 738, equations (2)–(3)</span>
+          <span class="eqno">(3a)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-transformation">
+          corrected coupled system
+          + general linear transformation ansatz
+          + one freely chosen transformation function
+          + tortoise-coordinate choice
+          <br>
+          → solved remaining coefficients
+          → transformed first-order master-variable pair.
+          <span class="condition"><code>solved_transformation_converts_the_coupled_system_to_master_variables</code> · <code>EstablishedTransformation</code>; pp. 737–738, equations (2)–(3)</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>The application-scope route later confirms that multiple valid transformations remain. Nonuniqueness is therefore part of the final result, not an omitted technicality.</p>
+      </section>
+
+      <section id="master">
+        <div class="section-head"><span class="section-number">05</span><h2>The transformed pair collapses to one homogeneous Schrödinger-type equation</h2></div>
+        <p class="lead">The master route takes the established transformed first-order system in the even-master regime. Its calculation evaluates the even effective potential from the Schwarzschild metric and angular mode, derives the master equation using the transformed variable, tortoise coordinate, frequency, and potential, and certifies the homogeneous Schrödinger form.</p>
+
+        <div class="equation conclusion" id="eq-master">
+          dK&#770;<sub>LM</sub>/dr<sub>*</sub> = R&#770;<sub>LM</sub>,
+          dR&#770;<sub>LM</sub>/dr<sub>*</sub> =
+          [V<sub>L</sub>(r<sub>*</sub>) &minus; &omega;<sup>2</sup>]K&#770;<sub>LM</sub>,
+          <br>
+          V<sub>L</sub>(r) = (1 &minus; 2m/r)
+          [2&lambda;<sup>2</sup>(&lambda; + 1)r<sup>3</sup>
+          + 6&lambda;<sup>2</sup>mr<sup>2</sup>
+          + 18&lambda;m<sup>2</sup>r + 18m<sup>3</sup>] /
+          [r<sup>3</sup>(&lambda;r + 3m)<sup>2</sup>],
+          <br>
+          d<sup>2</sup>K&#770;<sub>LM</sub>/dr<sub>*</sub><sup>2</sup>
+          + [&omega;<sup>2</sup> &minus; V<sub>L</sub>(r)]K&#770;<sub>LM</sub> = 0.
+          <span class="condition"><code>PrintedEvenMasterEquationsTwoThroughFive</code> · <code>even_master_calculation_retains_printed_equations_two_through_five</code>; p. 738, equations (4)–(5) and displayed Schrödinger form</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>The equalities are retained as imported values for the selected transformation, coordinate, angular mode, mass, frequency, and potential. What Lean checks is both their preservation and their dependency: the formula bundle is extracted from the master calculation and must be supplied before the established even reduction is constructed.</p>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">06</span><h2>The paper expects easier radiation calculations but does not supply stability or nonlinear dynamics</h2></div>
+        <p class="lead">The application route begins from the established master reduction and the paper’s radiation motivation. Its assessment keeps four statements together.</p>
+
+        <table><caption class="table-caption">Application and limitation ledger</caption><thead><tr><th>Statement</th><th>Epistemic status</th></tr></thead><tbody>
+          <tr><td>Multiple valid transformations remain.</td><td>Transformation scope</td></tr>
+          <tr><td>The effective-potential form is expected to simplify radiation calculations.</td><td><span class="status interpretation">author expectation</span></td></tr>
+          <tr><td>No stability conclusion is derived.</td><td><span class="status open">retained limitation</span></td></tr>
+          <tr><td>No nonlinear perturbation scope is claimed.</td><td><span class="status open">retained limitation</span></td></tr>
+        </tbody></table>
+
+        <div class="equation conclusion" id="eq-scope">
+          homogeneous linear even master equation
+          + nonunique transformation family
+          + expected radiation simplification,
+          <br>
+          with no stability theorem and no nonlinear claim
+          → established application scope.
+          <span class="condition"><code>master_equation_retains_transformational_and_application_scope</code> · <code>EstablishedApplicationScope</code></span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>Two countermodels sharpen the reading. An effective potential does not by itself prove stability, and a homogeneous master equation does not solve a sourced radiation problem. The word “expected” is doing real epistemic work.</p>
+      </section>
+
+      <section id="grounding">
+        <div class="section-head"><span class="section-number">07</span><h2>Technical completion and physical grounding are combined only after each is supplied</h2></div>
+        <p class="lead">The complete paper-local result conjoins the inherited setup, corrected system, solved transformation, master reduction, and application scope. Because the last component contains both the expectation and the limitations, they propagate into the complete result.</p>
+
+        <div class="equation conclusion" id="eq-complete">
+          inherited even setup + corrected coupled system
+          + solved transformation + even master reduction
+          + qualified application scope
+          → complete Zerilli 1970 logic.
+          <span class="condition"><code>complete_zerilli_1970_logic</code> · <code>CompleteResult</code></span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>A separate grounding proposition says that linearized vacuum general relativity uses the selected system and that this system represents an even-parity Schwarzschild perturbation. Only the conjunction of complete logic and this grounding gives the grounded complete result.</p>
+
+        <div class="equation" id="eq-paper-grounding">
+          complete technical reduction + explicit theory–world grounding
+          → grounded complete result.
+          <span class="condition"><code>complete_logic_and_grounding_establish_grounded_result</code> · <code>GroundedCompleteResult</code></span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <h3>Shared Schwarzschild master-equation semantics</h3>
+        <p>The primary Lean file also maps the background, perturbation, parity, angular mode, gauge, coupled equations, transformed master variable, tortoise coordinate, potential, equation, frequency, and scope into a reusable Schwarzschild master-equation model. The five paper-local outputs make its route applicable and establish the shared reduction.</p>
+
+        <div class="equation" id="eq-shared">
+          inherited setup + corrected equations + transformation
+          + potential/master calculation + homogeneous/stability scope
+          <br>
+          → established shared Schwarzschild master-equation reduction.
+          <span class="condition"><code>zerilli_routes_make_shared_master_equation_route_applicable</code> · <code>zerilli_routes_establish_shared_schwarzschild_master_equation</code></span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p><code>zerilli_source_inputs_make_shared_master_equation_route_applicable</code> executes the corrected-system, transformation, even-master, and application-scope calculations in source order. It projects only the coupled system, transformed variable, tortoise coordinate, potential, homogeneous equation, and no-stability result; equation corrections, transformation freedom, radiation expectation, and nonlinear scope remain local. <code>zerilli_source_inputs_realize_master_derivational_reduction</code> therefore realizes the typed reduction before a completed shared endpoint is assumed. <code>zerilli_source_inputs_realize_source_master_derivational_reduction</code> additionally discharges <code>ZerilliEvenMasterDerivationObtains</code>, retaining the corrected coupled system, nonunique transformation, tortoise coordinate, potential, and even master-equation provenance rather than assigning Regge–Wheeler's odd route to the common endpoint. The same raw chain earns <code>zerilli_source_inputs_realize_structural_master_equation_explanation</code>: the corrected system, transformation, potential calculation, and homogeneous/no-stability scope necessitate the selected scoped master-equation phenomenon. <code>zerilli_source_derivation_makes_shared_master_equation_route_applicable</code> rebuilds that route from the typed corrected-even source, and <code>zerilli_source_inputs_realize_source_structural_master_equation_explanation</code> preserves the Letter's provenance without adding radiation or stability.</p>
+
+        <p>With the explicit theory–world grounding, the shared result becomes grounded and every shared claim transfers to what linearized vacuum general relativity entails and what is true in the represented even-parity perturbation world. Technical completion cannot create this grounding, and grounding cannot reconstruct the technical route; both non-implications are formalized.</p>
+
+        <div class="equation conclusion" id="eq-shared-grounding">
+          established shared reduction + theory–world grounding
+          → grounded shared master equation
+          → every shared claim transfers to theory and represented world.
+          <span class="condition"><code>zerilli_routes_establish_grounded_shared_master_equation</code> · <code>grounded_zerilli_master_equation_transfers_every_shared_claim</code></span>
+          <span class="eqno">(9)</span>
+        </div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Terms linked throughout the article resolve to these paper-local meanings.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-inherited" data-concept-definition><h3>Inherited even-parity setup</h3><p>The imported Regge–Wheeler tensor-harmonic decomposition, selected Schwarzschild vacuum, angular mode, even sector, canonical gauge, and linear equations.</p><span class="source-anchor"><code>EstablishedInheritedParitySetup</code></span></article>
+          <article class="concept-entry" id="concept-corrected" data-concept-definition><h3>Corrected coupled system</h3><p>Corrected prior equations together with a derived coupled first-order system, algebraic identity, and explicit consistency verification.</p><span class="source-anchor"><code>EstablishedCorrectedEvenSystem</code></span></article>
+          <article class="concept-entry" id="concept-transformation" data-concept-definition><h3>Master transformation</h3><p>A general linear ansatz with one freely selectable function, a tortoise-coordinate choice, solved coefficients, and a transformed first-order pair.</p><span class="source-anchor"><code>EstablishedTransformation</code></span></article>
+          <article class="concept-entry" id="concept-tortoise" data-concept-definition><h3>Tortoise coordinate</h3><p>The Schwarzschild-adapted radial coordinate selected as part of the transformation and used in the master equation.</p><span class="source-anchor"><code>tortoiseCoordinateChoiceMadeAt</code></span></article>
+          <article class="concept-entry" id="concept-potential" data-concept-definition><h3>Even effective potential</h3><p>The potential calculated from the Schwarzschild metric and angular mode for the transformed even master variable.</p><span class="source-anchor"><code>evenEffectivePotentialCalculatedAt</code></span></article>
+          <article class="concept-entry" id="concept-master" data-concept-definition><h3>Even master reduction</h3><p>The single homogeneous Schrödinger-type equation derived from the transformed first-order pair, coordinate, frequency, and effective potential.</p><span class="source-anchor"><code>EstablishedEvenMasterReduction</code></span></article>
+          <article class="concept-entry" id="concept-nonunique" data-concept-definition><h3>Transformation nonuniqueness</h3><p>The retained freedom to choose one transformation function and the persistence of multiple valid transformations.</p><span class="source-anchor"><code>multipleValidTransformationsRemainAt</code></span></article>
+          <article class="concept-entry" id="concept-application" data-concept-definition><h3>Radiation application expectation</h3><p>The author’s expectation that the effective-potential form will simplify radiation calculations, without a supplied sourced solution.</p><span class="source-anchor"><code>radiationCalculationsExpectedToSimplifyAt</code></span></article>
+          <article class="concept-entry" id="concept-limits" data-concept-definition><h3>Homogeneous linear scope</h3><p>The explicit absence of a stability conclusion and nonlinear perturbation claim from the derived homogeneous equation.</p><span class="source-anchor"><code>EstablishedApplicationScope</code></span></article>
+          <article class="concept-entry" id="concept-complete" data-concept-definition><h3>Complete Zerilli result</h3><p>The five-part conjunction of inherited setup, corrected system, transformation, master reduction, and application scope.</p><span class="source-anchor"><code>CompleteResult</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory–world grounding</h3><p>The relation of the selected system to linearized vacuum general relativity and the even-parity Schwarzschild perturbation world.</p><span class="source-anchor"><code>TheoryModelGrounding</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared master-equation realization</h3><p>The reusable Schwarzschild reduction instantiated by the full paper-local chain from mode setup through scope.</p><span class="source-anchor"><code>selectedSchwarzschildMasterEquationModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route, claim, step, theorem, and non-implication inventory</h2></div>
+        <p>The source map declares six routes, seventeen claims, and seventeen sourced steps. Coverage gives every atom paper-local semantics, certifies every route from exactly its declared predecessor outputs and explicit hypotheses, and proves exhaustive realization.</p>
+        <p>The setup joiners <code>corrected_even_system_setup_of_inherited_and_local</code>, <code>transformation_setup_of_corrected_system_and_local</code>, <code>even_master_setup_of_transformation_and_local</code>, and <code>application_scope_setup_of_master_and_local</code> rebuild each downstream setup from its checked predecessor output plus a local premise. <code>application_scope_assessment_of_expectation_and_limitation</code> keeps expectation and limitation separate. On the source-map side, <code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, <code>local_inputs_and_contracts_are_independent_hypotheses</code>, <code>result_steps_apply_selected_inputs_and_contracts</code>, and <code>printed_even_master_equations_are_retained_from_exact_calculation_inputs</code> audit that dependency structure. The step <code>retainPrintedEvenMasterEquations</code> is therefore a checked source-map transition, and <code>all_routes_are_semantically_realizable</code> constructs the six certified routes from raw source-facing inputs.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependency</th><th>Declared output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Inherited parity setup<br><code>inheritedParitySetup</code></td><td>—</td><td>Selected even system</td><td><code>importedParitySetup</code> · imported result</td></tr>
+          <tr><td>Corrected even system<br><code>correctedEvenSystem</code></td><td>Inherited setup</td><td>Consistent coupled system</td><td><code>correctedEquationSystem</code> · paper calculation</td></tr>
+          <tr><td>Transformation construction<br><code>transformationConstruction</code></td><td>Corrected system</td><td>Transformed first-order pair</td><td><code>solvedMasterTransformation</code> · paper calculation</td></tr>
+          <tr><td>Even master reduction<br><code>evenMasterReduction</code></td><td>Transformation</td><td>Homogeneous master equation</td><td><code>evenEffectivePotentialReduction</code> · paper calculation</td></tr>
+          <tr><td>Application scope<br><code>applicationScope</code></td><td>Master reduction</td><td>Expected use and limitations</td><td><code>expectedComputationalUse</code> · expectation + open obligation</td></tr>
+          <tr><td>Complete assessment<br><code>completeAssessment</code></td><td>All five prior routes</td><td>Complete result</td><td><code>scopedSynthesis</code> · logical composition</td></tr>
+        </tbody></table>
+
+        <details><summary>Inherited setup · <code>inherited_parity_setup_route_is_semantically_realized</code></summary><div><code>stateInheritedSetup</code> and <code>establishInheritedSetup</code> preserve the imported root.</div></details>
+        <details><summary>Corrected system · <code>corrected_even_system_route_is_semantically_realized</code></summary><div><code>stateCorrectedSetup</code>, <code>calculateCorrectedSystem</code>, and <code>establishCorrectedSystem</code> consume the inherited output.</div></details>
+        <details><summary>Transformation · <code>transformation_construction_route_is_semantically_realized</code></summary><div><code>stateTransformationSetup</code>, <code>solveTransformation</code>, and <code>establishTransformation</code> consume the corrected output.</div></details>
+        <details><summary>Master reduction · <code>even_master_reduction_route_is_semantically_realized</code></summary><div><code>stateMasterSetup</code>, <code>calculateEvenMasterEquation</code>, and <code>establishMasterReduction</code> consume the transformation output.</div></details>
+        <details><summary>Application scope · <code>application_scope_route_is_semantically_realized</code></summary><div><code>stateApplicationSetup</code>, <code>stateApplicationExpectation</code>, <code>retainScopeLimitation</code>, and <code>establishApplicationScope</code> preserve expectation and open scope.</div></details>
+        <details><summary>Complete · <code>complete_assessment_route_is_semantically_realized</code></summary><div><code>combineCompleteResult</code> conjoins all five predecessor outputs.</div></details>
+
+        <h3>All seventeen source-mapped claims</h3>
+        <table><thead><tr><th>Claim id</th><th>Semantic atom</th><th>Paper-local meaning and status</th></tr></thead><tbody>
+          <tr><td><code>inheritedSetup</code></td><td><code>inheritedSetup</code></td><td>Regge–Wheeler even-sector setup · imported result</td></tr>
+          <tr><td><code>inheritedResult</code></td><td><code>establishedInheritedSetup</code></td><td>Selected even canonical system · main conclusion</td></tr>
+          <tr><td><code>correctedSetup</code></td><td><code>correctedSetup</code></td><td>Errors in prior equations identified · physical premise</td></tr>
+          <tr><td><code>correctedCalculation</code></td><td><code>correctedCalculation</code></td><td>Corrected equations, coupled system, identity, consistency · paper derivation</td></tr>
+          <tr><td><code>correctedResult</code></td><td><code>establishedCorrectedSystem</code></td><td>Established consistent coupled system · main conclusion</td></tr>
+          <tr><td><code>transformationSetup</code></td><td><code>transformationSetup</code></td><td>General transformation introduced · logical setup</td></tr>
+          <tr><td><code>transformationCalculation</code></td><td><code>transformationCalculation</code></td><td>Free function, coordinate, coefficients, transformed pair · paper derivation</td></tr>
+          <tr><td><code>transformationResult</code></td><td><code>establishedTransformation</code></td><td>Established master-variable transformation · main conclusion</td></tr>
+          <tr><td><code>masterSetup</code></td><td><code>masterSetup</code></td><td>Transformed pair selected for combination · logical setup</td></tr>
+          <tr><td><code>masterCalculation</code></td><td><code>masterCalculation</code></td><td>Potential and homogeneous equation calculated · paper derivation</td></tr>
+          <tr><td><code>masterFormula</code></td><td><code>printedEvenMasterEquationsTwoThroughFive</code></td><td>Printed transformation, tortoise, potential, and master-equation equalities · paper derivation</td></tr>
+          <tr><td><code>masterResult</code></td><td><code>establishedMasterReduction</code></td><td>Single Schrödinger-type equation · main conclusion</td></tr>
+          <tr><td><code>applicationSetup</code></td><td><code>applicationSetup</code></td><td>Radiation-calculation motivation · logical setup</td></tr>
+          <tr><td><code>applicationExpectation</code></td><td><code>applicationExpectation</code></td><td>Expected computational simplification · author expectation</td></tr>
+          <tr><td><code>scopeLimitation</code></td><td><code>scopeLimitation</code></td><td>Transformation nonuniqueness and homogeneous linear stopping point · open obligation</td></tr>
+          <tr><td><code>applicationResult</code></td><td><code>establishedApplicationScope</code></td><td>Qualified application result · main conclusion</td></tr>
+          <tr><td><code>completeResult</code></td><td><code>completeResult</code></td><td>Corrected system, master equation, and retained scope · main conclusion</td></tr>
+        </tbody></table>
+
+        <h3>Seven formally blocked shortcuts</h3>
+        <p>The finite witnesses retain two corrected radial residuals separately from the algebraic-identity residual, two coupled-system residuals separately from transformation determinant and master residual, a positive exterior and angular domain with a nonzero homogeneous even master mode but incorrect potential, the printed even potential with unresolved boundary behavior, and a vanishing homogeneous residual separately from a selected nonzero radiation source. The two grounding witnesses reuse the shared master-equation countermodels.</p>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Corrected even equations</td><td>Their consistency verification</td><td><code>corrected_equations_do_not_supply_their_consistency_check</code></td></tr>
+          <tr><td>Coupled first-order system</td><td>A solved master transformation</td><td><code>a_coupled_system_does_not_supply_a_master_transformation</code></td></tr>
+          <tr><td>Nonzero homogeneous even master mode in the exterior</td><td>The printed p. 738 effective potential</td><td><code>named_even_master_equation_does_not_supply_printed_equations_two_through_five</code></td></tr>
+          <tr><td>Even effective potential</td><td>Stability</td><td><code>an_effective_potential_does_not_by_itself_prove_stability</code></td></tr>
+          <tr><td>Homogeneous master equation</td><td>A sourced radiation solution</td><td><code>a_homogeneous_master_equation_does_not_solve_a_sourced_problem</code></td></tr>
+          <tr><td>Completed technical routes</td><td>Theory–world grounding</td><td><code>technical_completion_does_not_supply_theory_world_grounding</code></td></tr>
+          <tr><td>Grounded model</td><td>Reconstruction of the technical route</td><td><code>theory_world_grounding_does_not_reconstruct_the_reduction_route</code></td></tr>
+        </tbody></table>
+
+        <h3>Primary theorem inventory</h3>
+        <p>The paper-local routes are checked by <code>inherited_decomposition_selects_the_even_canonical_system</code>, <code>corrected_equations_yield_a_consistent_coupled_even_system</code>, <code>solved_transformation_converts_the_coupled_system_to_master_variables</code>, <code>transformed_even_equations_have_a_single_effective_potential_form</code>, <code>master_equation_retains_transformational_and_application_scope</code>, and <code>complete_zerilli_1970_logic</code>. Paper-level grounding is <code>complete_logic_and_grounding_establish_grounded_result</code>.</p>
+
+        <p>The shared model is audited by <code>schwarzschild_master_equation_model_retains_paper_semantics</code>. <code>zerilli_setup_realizes_shared_selected_linear_mode_setup</code> isolates the inherited parity setup admitted by grounding. The source-input pair executes the paper calculations and realizes direct derivational reduction without a shared endpoint; <code>zerilli_results_realize_shared_nonvacuous_master_equation_reduction</code> retains the completed-result compatibility path. Applicability and realization are also exposed by <code>zerilli_routes_make_shared_master_equation_route_applicable</code>, <code>zerilli_routes_establish_shared_schwarzschild_master_equation</code>, <code>zerilli_master_reduction_realizes_derivational_reduction</code>, and <code>zerilli_routes_exhibit_nonvacuous_shared_master_equation_reduction</code>. Grounding and transfer are <code>master_equation_model_inputs_establish_theory_model_grounding</code>, <code>zerilli_routes_establish_grounded_shared_master_equation</code>, and <code>grounded_zerilli_master_equation_transfers_every_shared_claim</code>.</p>
+
+        <h3>Inherited-status audits</h3>
+        <p><code>inherited_result_retains_imported_status</code> preserves the imported parity root. <code>application_result_retains_expected_and_open_status</code> preserves both the author expectation and open scope limitation in the application result. <code>complete_result_retains_imported_expected_and_open_inputs</code> proves that all three statuses reach the complete conclusion.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source structure. <code>every_source_claim_has_semantics</code> covers all seventeen claims, and <code>route_semantic_realization_is_exhaustive</code> covers all six routes. Corrected equations, consistency, printed transformation and master formulas, expectation, limitations, and grounding all remain explicit inputs at their proper stages.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>F. J. Zerilli, <em>Effective Potential for Even-Parity Regge-Wheeler Gravitational Perturbation Equations</em>, <em>Physical Review Letters</em> 24 (1970), 737–738.</p>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (37)</h3><p class="identifier-run"><code>inherited_decomposition_selects_the_even_canonical_system</code>, <code>corrected_even_system_setup_of_inherited_and_local</code>, <code>corrected_equations_yield_a_consistent_coupled_even_system</code>, <code>transformation_setup_of_corrected_system_and_local</code>, <code>solved_transformation_converts_the_coupled_system_to_master_variables</code>, <code>even_master_setup_of_transformation_and_local</code>, <code>even_master_calculation_retains_printed_equations_two_through_five</code>, <code>transformed_even_equations_have_a_single_effective_potential_form</code>, <code>application_scope_setup_of_master_and_local</code>, <code>application_scope_assessment_of_expectation_and_limitation</code>, <code>master_equation_retains_transformational_and_application_scope</code>, <code>complete_zerilli_1970_logic</code>, <code>complete_logic_and_grounding_establish_grounded_result</code>, <code>schwarzschild_master_equation_model_retains_paper_semantics</code>, <code>zerilli_setup_realizes_shared_selected_linear_mode_setup</code>, <code>zerilli_source_inputs_make_shared_master_equation_route_applicable</code>, <code>zerilli_source_inputs_realize_structural_master_equation_explanation</code>, <code>zerilli_source_derivation_makes_shared_master_equation_route_applicable</code>, <code>zerilli_source_inputs_realize_source_structural_master_equation_explanation</code>, <code>zerilli_source_inputs_realize_master_derivational_reduction</code>, <code>zerilli_source_inputs_realize_source_master_derivational_reduction</code>, <code>zerilli_results_realize_shared_nonvacuous_master_equation_reduction</code>, <code>zerilli_routes_make_shared_master_equation_route_applicable</code>, <code>zerilli_routes_establish_shared_schwarzschild_master_equation</code>, <code>zerilli_master_reduction_realizes_derivational_reduction</code>, <code>zerilli_routes_exhibit_nonvacuous_shared_master_equation_reduction</code>, <code>master_equation_model_inputs_establish_theory_model_grounding</code>, <code>zerilli_routes_establish_grounded_shared_master_equation</code>, <code>grounded_zerilli_master_equation_transfers_every_shared_claim</code>, <code>corrected_equations_do_not_supply_their_consistency_check</code>, <code>a_coupled_system_does_not_supply_a_master_transformation</code>, <code>named_even_master_equation_does_not_supply_printed_equations_two_through_five</code>, <code>an_effective_potential_does_not_by_itself_prove_stability</code>, <code>zerilli_realizes_shared_master_stability_boundary</code>, <code>a_homogeneous_master_equation_does_not_solve_a_sourced_problem</code>, <code>technical_completion_does_not_supply_theory_world_grounding</code>, <code>theory_world_grounding_does_not_reconstruct_the_reduction_route</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (8)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>inherited_parity_setup_route_is_semantically_realized</code>, <code>corrected_even_system_route_is_semantically_realized</code>, <code>transformation_construction_route_is_semantically_realized</code>, <code>even_master_reduction_route_is_semantically_realized</code>, <code>application_scope_route_is_semantically_realized</code>, <code>complete_assessment_route_is_semantically_realized</code>, <code>all_routes_are_semantically_realizable</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (11)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, <code>local_inputs_and_contracts_are_independent_hypotheses</code>, <code>result_steps_apply_selected_inputs_and_contracts</code>, <code>printed_even_master_equations_are_retained_from_exact_calculation_inputs</code>, <code>inherited_result_retains_imported_status</code>, <code>application_result_retains_expected_and_open_status</code>, <code>complete_result_retains_imported_expected_and_open_inputs</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (17)</h3><p class="identifier-run"><code>inheritedSetup</code>, <code>establishedInheritedSetup</code>, <code>correctedSetup</code>, <code>correctedCalculation</code>, <code>establishedCorrectedSystem</code>, <code>transformationSetup</code>, <code>transformationCalculation</code>, <code>establishedTransformation</code>, <code>masterSetup</code>, <code>masterCalculation</code>, <code>printedEvenMasterEquationsTwoThroughFive</code>, <code>establishedMasterReduction</code>, <code>applicationSetup</code>, <code>applicationExpectation</code>, <code>scopeLimitation</code>, <code>establishedApplicationScope</code>, <code>completeResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (17)</h3><p class="identifier-run"><code>inheritedSetup</code>, <code>inheritedResult</code>, <code>correctedSetup</code>, <code>correctedCalculation</code>, <code>correctedResult</code>, <code>transformationSetup</code>, <code>transformationCalculation</code>, <code>transformationResult</code>, <code>masterSetup</code>, <code>masterCalculation</code>, <code>masterFormula</code>, <code>masterResult</code>, <code>applicationSetup</code>, <code>applicationExpectation</code>, <code>scopeLimitation</code>, <code>applicationResult</code>, <code>completeResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (17)</h3><p class="identifier-run"><code>stateInheritedSetup</code>, <code>establishInheritedSetup</code>, <code>stateCorrectedSetup</code>, <code>calculateCorrectedSystem</code>, <code>establishCorrectedSystem</code>, <code>stateTransformationSetup</code>, <code>solveTransformation</code>, <code>establishTransformation</code>, <code>stateMasterSetup</code>, <code>calculateEvenMasterEquation</code>, <code>retainPrintedEvenMasterEquations</code>, <code>establishMasterReduction</code>, <code>stateApplicationSetup</code>, <code>stateApplicationExpectation</code>, <code>retainScopeLimitation</code>, <code>establishApplicationScope</code>, <code>combineCompleteResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (6)</h3><p class="identifier-run"><code>inheritedParitySetup</code>, <code>correctedEvenSystem</code>, <code>transformationConstruction</code>, <code>evenMasterReduction</code>, <code>applicationScope</code>, <code>completeAssessment</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (6)</h3><p class="identifier-run"><code>importedParitySetup</code>, <code>correctedEquationSystem</code>, <code>solvedMasterTransformation</code>, <code>evenEffectivePotentialReduction</code>, <code>expectedComputationalUse</code>, <code>scopedSynthesis</code></p></div>
+      </section>
+    </section>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="inheritedParitySetup">
+        <h3 data-route-field="identifier"><code>inheritedParitySetup</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>importedParitySetup</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateInheritedSetup</code>, <code>establishInheritedSetup</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>inheritedResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="correctedEvenSystem">
+        <h3 data-route-field="identifier"><code>correctedEvenSystem</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>correctedEquationSystem</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>inheritedParitySetup</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCorrectedSetup</code>, <code>calculateCorrectedSystem</code>, <code>establishCorrectedSystem</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>correctedResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="transformationConstruction">
+        <h3 data-route-field="identifier"><code>transformationConstruction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>solvedMasterTransformation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>correctedEvenSystem</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateTransformationSetup</code>, <code>solveTransformation</code>, <code>establishTransformation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>transformationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="evenMasterReduction">
+        <h3 data-route-field="identifier"><code>evenMasterReduction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>evenEffectivePotentialReduction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>transformationConstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMasterSetup</code>, <code>calculateEvenMasterEquation</code>, <code>retainPrintedEvenMasterEquations</code>, <code>establishMasterReduction</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>masterResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="applicationScope">
+        <h3 data-route-field="identifier"><code>applicationScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>expectedComputationalUse</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>evenMasterReduction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateApplicationSetup</code>, <code>stateApplicationExpectation</code>, <code>retainScopeLimitation</code>, <code>establishApplicationScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>applicationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeAssessment">
+        <h3 data-route-field="identifier"><code>completeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>scopedSynthesis</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>inheritedParitySetup</code>, <code>correctedEvenSystem</code>, <code>transformationConstruction</code>, <code>evenMasterReduction</code>, <code>applicationScope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>combineCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving six routes, seventeen claims and sourced steps, the imported parity setup, corrected equations and consistency, printed transformation coefficients, tortoise coordinate, explicit effective potential, homogeneous master equation, expected radiation use, absent stability and nonlinear conclusions, five-part synthesis, separate grounding, shared master-equation realization, seven countermodels, and three status audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Zerilli1970.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Zerilli1970/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Zerilli1970/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-inherited","label":"Route 1: inherited even sector","terms":["inherited even-parity setup","inherited parity setup","Regge–Wheeler tensor-harmonic decomposition","selected even system","imported parity root"]},
+      {"target":"concept-corrected","label":"Route 2: corrected equations","terms":["corrected coupled system","corrected even system","corrected equations","algebraic identity","consistency verification"]},
+      {"target":"concept-transformation","label":"Route 3: master transformation","terms":["master transformation","general linear transformation","transformed first-order pair","master-variable transformation","solved transformation"]},
+      {"target":"concept-tortoise","label":"Coordinate: tortoise radius","terms":["tortoise coordinate","tortoise-coordinate choice","radial coordinate"]},
+      {"target":"concept-potential","label":"Route 4: even potential","terms":["even effective potential","effective potential","calculated potential"]},
+      {"target":"concept-master","label":"Result: even master equation","terms":["even master reduction","homogeneous Schrödinger-type equation","master equation","homogeneous equation"]},
+      {"target":"concept-nonunique","label":"Scope: transformation freedom","terms":["transformation nonuniqueness","multiple valid transformations","one transformation function","freely chosen transformation function"]},
+      {"target":"concept-application","label":"Expectation: radiation use","terms":["radiation application expectation","radiation calculations","expected simplification","author expectation"]},
+      {"target":"concept-limits","label":"Scope: linear and homogeneous","terms":["homogeneous linear scope","no stability conclusion","stability theorem","nonlinear perturbation","sourced radiation problem"]},
+      {"target":"concept-complete","label":"Conclusion: complete paper result","terms":["complete Zerilli result","complete paper-local result","complete Zerilli 1970 logic"]},
+      {"target":"concept-grounding","label":"Meaning: theory and world","terms":["theory–world grounding","linearized vacuum general relativity","even-parity Schwarzschild perturbation","grounded complete result"]},
+      {"target":"concept-shared","label":"Framework: shared master reduction","terms":["shared master-equation realization","shared Schwarzschild master-equation reduction","shared reduction"]},
+      {"target":"eq-inherited","label":"Equation 1: selected even system","terms":["Schwarzschild vacuum background","selected angular mode"]},
+      {"target":"eq-corrected","label":"Equation 2: corrected system","terms":["identified prior errors","verified mutual consistency"]},
+      {"target":"eq-transformation","label":"Equation 3: transformed pair","terms":["solved remaining coefficients"]},
+      {"target":"eq-master","label":"Equation 4: even master form","terms":["Eeven","frequency ω","V_even"]},
+      {"target":"eq-scope","label":"Equation 5: application scope","terms":["expected radiation simplification","no nonlinear claim"]},
+      {"target":"eq-complete","label":"Equation 6: complete synthesis","terms":["qualified application scope"]},
+      {"target":"eq-paper-grounding","label":"Equation 7: grounded result","terms":["complete technical reduction","explicit theory–world grounding"]},
+      {"target":"eq-shared","label":"Equation 8: shared realization","terms":["potential/master calculation","homogeneous/stability scope"]},
+      {"target":"eq-shared-grounding","label":"Equation 9: shared transfer","terms":["every shared claim","represented world"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Polchinski's 1995 D-brane charge paper.">
+  <title>Dirichlet-Branes and Ramond-Ramond Charges — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 137</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · mixed boundary conditions, BPS dynamics, Ramond–Ramond sources, cylinder factorization, Dirac quantization, source completeness, orientifold cancellation, and a nondynamical top form</p>
+      <h1>Dirichlet-Branes and Ramond-Ramond Charges</h1>
+      <p class="subtitle">How a Dirichlet hyperplane becomes a charged BPS object—and exactly where the formal argument remains interpretive or unresolved</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Joseph Polchinski</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Polchinski1995</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">Mixed Neumann–Dirichlet boundary conditions first establish an admissible D-brane construction. A supplied open-string spectrum calculation separately establishes its half-BPS dynamical behavior, while a direct Ramond boundary-state calculation independently makes the same construction a source for the rank-(p+1) RR potential. Open/closed cylinder factorization fixes the square of its source strength relative to the kinetic normalization, and pairing it with a (6−p)-brane saturates one generalized Dirac unit. These results give strong evidence for the intrinsic nonperturbative RR-source interpretation, but the individual normalization conflict remains unreconciled and intrinsic identity remains a conjecture. Independent routes establish the displayed IIA/IIB RR-source spectrum, compact orientifold and D9 charge-cancellation requirements, and a constant positive but unquantized and undetermined IIA top-form contribution.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">10 routes · 41 semantic claims · 41 sourced steps · 4 independent roots · 10 substantive result outputs · 3 checked formula outputs · 1 grounded shared charge-assignment adapter · 12 formal countermodels · 18 source-map audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal argument begins with a parity-allowed mixed-boundary-condition construction. Imported world-sheet and boundary-state calculations then establish, in two logically independent branches, a dynamical half-BPS D-brane and its coupling to a Ramond–Ramond potential whose rank is one greater than the brane’s spatial dimension.</p>
+        <p>A parallel-brane annulus calculation separates the NSNS and RR exchanges. Their sum gives zero force, while the nonzero RR part fixes a charge-squared normalization. For an electric brane and its Hodge-dual magnetic partner, the generalized Dirac condition fixes the charge product to one minimal unit. This product statement does not determine either individual charge. Accordingly, an unresolved normalization comparison and an author expectation are retained separately from the checked deductions; the intrinsic-source and alternate-black-brane claims remain conjectural.</p>
+        <p>Three further branches organize the full RR source spectrum, compact orientifold/D9 charge cancellation, and the IIA top-form observation. The final Lean theorem simply assembles all eight established outputs and therefore inherits both the intrinsic-source conjecture and the open top-form questions.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement below comes only from <code>Polchinski1995.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. World-sheet spectra, boundary states, annulus factorization, exchange normalizations, duality comparisons, and the compact orientifold calculation remain named proposition-valued inputs. The flux/Dirac-string, D9/crosscap, and IIA top-form equations below are retained as typed source formulas; the two late routes project their formula packages only from checked result premises. The displayed equations restate only formulas explicitly encoded in Lean.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#construction">2 · Dynamical brane</a>
+      <a href="#rr-source">3 · RR source</a>
+      <a href="#annulus-dirac">4 · Annulus and Dirac unit</a>
+      <a href="#intrinsic">5 · Intrinsic-source claim</a>
+      <a href="#spectrum-orientifold">6 · Spectrum and orientifold</a>
+      <a href="#top-form">7 · Top form and synthesis</a>
+      <a href="#shared-charge">8 · Shared charge semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>One admissible construction feeds two independent early arguments</h2></div>
+        <p class="lead dropcap">The route graph first establishes an admissible mixed-boundary D-brane construction. From that common result, the spectrum and reflected-supercharge calculation yields dynamical BPS behavior, while the Ramond boundary-state calculation directly yields RR source coupling without inheriting the BPS conclusion. The annulus and Dirac branches descend from the source result; only the later intrinsic-source interpretation recombines BPS evidence, direct source coupling, and minimum pairing. The spectrum, orientifold, and top-form routes remain independent roots. Final assembly conjoins the outputs without erasing their different epistemic statuses.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>Admissible D-brane construction</strong><span>mixed boundary conditions · endpoint confinement · parity · T-dual consistency</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ two independent calculations</div>
+          <div class="route-columns">
+            <div class="route-branch">
+              <div class="route-node primary"><strong>Dynamical BPS branch</strong><span>transverse collective modes · inverse-coupling tension · reflected supercharge</span></div>
+            </div>
+            <div class="route-branch">
+              <div class="route-node entropy"><strong>Direct Ramond boundary-state source</strong><span>mixed fermion gluing · rank-(p+1) potential · RR charge assignment</span></div>
+              <div class="route-arrow" aria-hidden="true">↓</div>
+              <div class="route-node mode"><strong>Annulus normalization</strong><span>open spectrum · closed factorization · NSNS/RR separation</span></div>
+              <div class="route-arrow" aria-hidden="true">↓</div>
+              <div class="route-node mode"><strong>Minimal Dirac pairing</strong><span>p + p′ = 6 · Hodge duality · one charge quantum</span></div>
+            </div>
+            <div class="route-branch">
+              <div class="route-node entropy"><strong>Independent late roots</strong><span>RR spectrum · orientifold consistency · IIA top form</span></div>
+            </div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ qualified recombination, then assembly</div>
+          <div class="route-node extension"><strong>Qualified intrinsic interpretation</strong><span>BPS evidence + direct source + one Dirac unit · unresolved normalization · conjecture</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node conclusion"><strong>Complete scoped result</strong><span>all eight physical outputs, with conjectural and unresolved ancestry intact</span></div>
+          <figcaption id="route-caption">Figure 1. The ten source-mapped routes and their direct dependency structure. The shared functional charge model is a semantic adapter attached to the boundary-source result, not an eleventh source-map route.</figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>What Lean retains</th></tr></thead>
+          <tbody>
+            <tr><td>Mixed boundary conditions to a dynamical BPS brane</td><td><span class="status imported">supplied spectrum calculation</span></td><td>The setup and exact calculated outputs are explicit theorem parameters.</td></tr>
+            <tr><td>Ramond boundary state to RR coupling</td><td><span class="status imported">imported boundary-state calculation</span></td><td>The source-map audit preserves this imported-result ancestry.</td></tr>
+            <tr><td>Open annulus to closed RR exchange</td><td><span class="status paper-derivation">factorization and calculation</span></td><td>Zero net force coexists with nonzero canceling exchanges.</td></tr>
+            <tr><td>Charge normalizations to one Dirac unit</td><td><span class="status paper-derivation">electric–magnetic calculation</span></td><td>Only the product of the two source strengths is fixed.</td></tr>
+            <tr><td>Minimal pairing to intrinsic source identity</td><td><span class="status conjecture">evidence + expectation + interpretation</span></td><td>An unreconciled individual normalization conflict and non-establishment are retained.</td></tr>
+            <tr><td>Dimension–form matching to source completeness</td><td><span class="status interpretation">interpretive inference</span></td><td>A separate completeness interpretation turns the matched list into a complete set.</td></tr>
+            <tr><td>Compact and D9 charge cancellation</td><td><span class="status paper-derivation">paper calculations</span></td><td>The sixteen-brane screening statement and 32-D9 tadpole equation are separate outputs.</td></tr>
+            <tr><td>Constant top form to cosmological conclusion</td><td><span class="status open">derivation + open scope</span></td><td>The magnitude, quantization, and four-dimensional implications remain unresolved.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note">
+          <h3>How to read “established”</h3>
+          <p>Lean checks that each conclusion follows from the named setup, calculation, physical-principle, interpretation, or scope propositions supplied to its theorem. It does not locally derive the world-sheet, boundary-state, annulus, duality, or orientifold physics. Those inputs remain visible rather than being hidden in axioms or bundled proof fields.</p>
+        </div>
+      </section>
+
+      <section id="construction">
+        <div class="section-head"><span class="section-number">02</span><h2>Mixed boundary conditions first define a consistent hyperplane and then make it dynamical</h2></div>
+        <p class="lead">Let the selected carrier have Type-II theory label and spatial dimension <em>p</em>. The construction setup selects that Type-II background, imposes mixed Neumann–Dirichlet boundary conditions, confines open-string endpoints to the worldvolume, and leaves only closed strings able to propagate in the bulk. Open/closed projection consistency, a T-dual origin, and the paper’s allowed parity condition complete the kinematic setup.</p>
+
+        <div class="assumption-panel">
+          <h3>Construction contract</h3>
+          <ol class="assumption-list">
+            <li>A selected Type-II background and a carrier of spatial dimension <em>p</em>.</li>
+            <li>Mixed boundary conditions with endpoints confined to the carrier worldvolume.</li>
+            <li>Only closed strings propagate away from that worldvolume.</li>
+            <li>Open/closed projection consistency, T-dual support, and allowed parity.</li>
+          </ol>
+        </div>
+
+        <p>The first checked composition turns that setup into an admissible D-brane construction. The supplied dynamical calculation then consumes that construction, identifies the massless open modes as transverse collective coordinates, and gives disk tension proportional to the inverse string coupling. It also says that the boundary reflects the right supercharge into the left one, preserves half the bulk supersymmetry, and produces a BPS state.</p>
+
+        <div class="equation conclusion" id="eq-bps">
+          mixed N/D construction
+          <br>
+          ⇒ admissible D<em>p</em>-brane construction,
+          <span class="condition"><code>mixed_boundary_conditions_establish_admissible_dbrane</code>; equation (4), author TeX lines 119–133</span>
+          <br>
+          admissible D<em>p</em>-brane construction
+          + transverse massless open modes
+          + T<sub>disk</sub> scaling as g<sub>s</sub><sup>−1</sup>
+          + reflected supercharge and half supersymmetry
+          <br>
+          ⇒ a dynamical BPS D<em>p</em>-brane.
+          <span class="condition"><code>mixed_boundary_conditions_and_spectrum_establish_dynamical_bps_brane</code>; equation (4), author TeX lines 119–152</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Dynamical-brane theorem</span><span class="status deduction">Lean-checked composition</span></div>
+          <p><code>EstablishedDbraneConstruction</code> retains admissibility before the dynamical calculation starts. The supplied BPS calculation then adds transverse collective coordinates, inverse-coupling tension scaling, the reflected-supercharge route, half supersymmetry, and BPS status. The public theorem <code>dynamical_bps_brane_retains_reflected_supercharge_route</code> confirms that the reflected-supercharge mechanism survives in the established result rather than disappearing behind the BPS label.</p>
+          <span class="source-anchor"><code>EstablishedDynamicalBPSBrane</code></span>
+        </div>
+
+        <p>This stage does not yet give an RR source. The formal countermodel <code>bps_scaling_evidence_does_not_by_itself_establish_rr_source</code> permits BPS behavior and inverse-coupling tension while RR charge is false.</p>
+      </section>
+
+      <section id="rr-source">
+        <div class="section-head"><span class="section-number">03</span><h2>The Ramond ground-state component supplies the logically separate RR source statement</h2></div>
+        <p class="lead">The boundary-state route starts from the admissible mixed-boundary construction, not from the completed BPS result. It adds mixed fermion gluing for the boundary state. A supplied Ramond-sector calculation evaluates the ground component and identifies which potential couples to the brane.</p>
+
+        <p>For a carrier of spatial dimension <em>p</em>, the calculated source data have potential rank <em>p</em>+1. The carrier couples to that rank-(<em>p</em>+1) RR potential and carries the selected RR charge data. The paper-local parity condition remains part of the preceding construction; the Lean file does not replace it with an unsourced general parity table.</p>
+
+        <div class="equation conclusion" id="eq-boundary-source">
+          admissible mixed-boundary D<em>p</em>-brane construction
+          + mixed Ramond fermion gluing
+          + calculated boundary-state ground component
+          <br>
+          ⇒ coupling to C<sub>p+1</sub>,
+          &nbsp;rank(charge potential) = p + 1,
+          &nbsp;and a carried RR charge.
+          <span class="condition"><code>mixed_boundary_state_establishes_rr_source_coupling</code>; equations (5)–(7), author TeX lines 154–191</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Boundary-state source theorem</span><span class="status imported">imported calculation, checked consequence</span></div>
+          <p>The result retains the admissible construction, boundary setup, calculated ground component, rank-(p+1) coupling, rank equality in the selected charge record, and the carried-charge predicate.</p>
+          <span class="source-anchor"><code>EstablishedBoundaryStateRRSource</code></span>
+        </div>
+
+        <div class="logic-note warning">
+          <h3>Why this is a separate route</h3>
+          <p>The dynamical evidence explains why the hyperplane behaves as a BPS object; the boundary-state calculation explains why it sources an RR field. The second claim is not projected from the first. <code>direct_boundary_source_depends_on_construction_not_bps</code> checks both the retained construction dependency and the absence of BPS inheritance, while <code>boundary_result_retains_imported_boundary_state_status</code> makes the imported boundary-state calculation auditable. The countermodel <code>direct_boundary_source_does_not_require_bps_evidence</code> blocks the reverse shortcut at the proposition level.</p>
+        </div>
+      </section>
+
+      <section id="annulus-dirac">
+        <div class="section-head"><span class="section-number">04</span><h2>Cylinder factorization fixes a charge square; the magnetic partner turns it into one Dirac unit</h2></div>
+        <p class="lead">Choose two parallel separated copies of the selected brane and assume α′ &gt; 0. The open-channel calculation supplies the stretched-string mass shift, evaluates the oscillator sum, and makes the supersymmetric sector sum vanish. Open/closed cylinder factorization is then supplied as its own premise. The closed-channel calculation separates NSNS and RR exchange, gives zero net force, and fixes the RR exchange normalization.</p>
+
+        <p>Write μ<sub>p</sub> for the selected charge’s <em>source strength</em> and K<sub>p</sub> for its <em>kinetic normalization</em>. The exact Lean equation is</p>
+
+        <div class="equation conclusion" id="eq-annulus">
+          μ<sub>p</sub><sup>2</sup> / K<sub>p</sub>
+          = 2π [4π<sup>2</sup> α′]<sup>3−p</sup>.
+          <span class="condition">together with separated NSNS/RR exchange and zero total force; <code>annulus_factorization_establishes_rr_exchange_normalization</code>, equations (8)–(13), lines 193–272</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>The no-force statement is a cancellation statement, not the vanishing of each channel. The formal witness <code>vanishing_net_force_does_not_make_each_exchange_zero</code> takes the two exchanges to be +1 and −1: their sum vanishes although neither term does. A second witness, <code>open_channel_vanishing_does_not_supply_closed_channel_factorization</code>, keeps the open-channel oscillator cancellation distinct from the closed-channel factorization and RR normalization steps.</p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Annulus-normalization theorem</span><span class="status paper-derivation">open/closed calculation</span></div>
+          <p>The route records the stretched-string calculation, oscillator sum, vanishing supersymmetric sum, explicit cylinder factorization, separated exchanges, no-force result, RR normalization calculation, and equation (3). The public theorem <code>annulus_normalization_retains_open_and_closed_channel_calculations</code> exposes those open- and closed-channel links from the established normalization result.</p>
+          <span class="source-anchor"><code>EstablishedAnnulusRRNormalization</code></span>
+        </div>
+
+        <h3>Electric–magnetic pairing</h3>
+        <p>Now select an admissible magnetic-dual brane of dimension <em>p′</em>, require <em>p</em> + <em>p′</em> = 6, relate the two field strengths by Hodge duality, and equate their kinetic normalizations. The typed source readout first retains Polchinski's linking-sphere flux chain:</p>
+
+        <div class="equation" id="eq-dirac-flux">
+          Φ = μ<sub>p</sub> / K<sub>p</sub>
+          = ∫<sub>S<sup>8−p</sup></sub> *F<sub>p+2</sub>
+          = ∫<sub>S<sup>7−p</sup></sub> A<sub>7−p</sub>.
+          <span class="condition"><code>EquationFourteenFluxAt</code>; equation (14), author TeX lines 279–288</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>Dirac-string invisibility is then a separate equation, μ<sub>6−p</sub>Φ = 2πn. Lean eliminates Φ using equation (4), rather than accepting the final product as an opaque pairing output:</p>
+
+        <div class="equation" id="eq-dirac-general">
+          μ<sub>p</sub> μ<sub>p′</sub> / K<sub>p</sub> = 2π n,
+          &nbsp;&nbsp;p + p′ = 6,
+          <span class="condition"><code>DiracStringInvisibilityRelationAt</code> and <code>equation_fourteen_and_invisibility_imply_equation_fifteen</code>; equation (15), author TeX lines 289–295</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>The minimal-quantum calculation then supplies <em>n</em> = 1 and certifies that the minimum Dirac quantum has been reached. Lean rewrites (5) with that value and checks the arithmetic.</p>
+
+        <div class="equation conclusion" id="eq-dirac-minimal">
+          μ<sub>p</sub> μ<sub>6−p</sub> / K<sub>p</sub> = 2π
+          <br>
+          ⇒ the electric and magnetic D-brane charges saturate one Dirac unit.
+          <span class="condition"><code>annulus_charges_saturate_one_dirac_unit</code>; equations (14)–(15), author TeX lines 274–306</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Minimal-pairing theorem</span><span class="status paper-derivation">Dirac calculation, Lean-checked reduction</span></div>
+          <p>The annulus result, dual-pair setup, typed flux source formula, generalized pairing calculation, and minimality calculation establish quantization, the 2π product, and minimum-quantum status. <code>dirac_pairing_calculation_retains_flux_source_formula</code> exposes the source formula before the minimum-quantum step; <code>named_dirac_pairing_calculation_does_not_supply_flux_source_formula</code> blocks a bare calculation label from manufacturing it.</p>
+          <span class="source-anchor"><code>EstablishedMinimalDiracPairing</code></span>
+        </div>
+
+        <p>Equation (6) fixes a product, not two factors. The witness <code>fixed_charge_product_does_not_determine_individual_charges</code> exhibits 1 × 1 = 2 × 1/2 with unequal left factors. This elementary obstruction is the logical hinge of the next section.</p>
+      </section>
+
+      <section id="intrinsic">
+        <div class="section-head"><span class="section-number">05</span><h2>The intrinsic RR-source conclusion is intentionally a qualified conjecture</h2></div>
+        <p class="lead">The formalization does not promote the minimal product formula into an exact individual normalization. Instead, it records the paper’s comparison evidence at its stated strength: duality predicts an individual charge, one comparison agrees, another disagrees, and the discrepancy has not been reconciled. Alongside that conflict, the author strongly expects the duality-required value.</p>
+
+        <table>
+          <caption class="table-caption">Individual-normalization assessment</caption>
+          <thead><tr><th>Component</th><th>Formal status</th><th>Content</th></tr></thead>
+          <tbody>
+            <tr><td>Duality prediction</td><td><span class="status paper-derivation">input</span></td><td>An individual charge value is predicted.</td></tr>
+            <tr><td>First comparison</td><td><span class="status paper-derivation">agreement</span></td><td>One normalization convention agrees with that prediction.</td></tr>
+            <tr><td>Second comparison</td><td><span class="status open">conflict</span></td><td>Another comparison disagrees.</td></tr>
+            <tr><td>Reconciliation</td><td><span class="status open">not established</span></td><td>The discrepancy remains unreconciled.</td></tr>
+            <tr><td>Expected value</td><td><span class="status expectation">author expectation</span></td><td>The individual charge is nevertheless expected to match duality.</td></tr>
+          </tbody>
+        </table>
+
+        <p>The interpretation route takes four established or assessed ingredients: dynamical BPS behavior, boundary-state RR coupling, minimal Dirac pairing, and the full normalization assessment. Its supplied interpretive inference returns strong evidence for an intrinsic RR source together with a conjecture: the D-brane is an intrinsic source, and an alternate black-brane representation is conjectured, while intrinsic source identity is explicitly not established.</p>
+
+        <div class="equation conclusion" id="eq-intrinsic">
+          BPS dynamics + RR boundary coupling + one Dirac unit
+          + unreconciled normalization conflict + expected duality value
+          <br>
+          ⇒ strong intrinsic-source evidence
+          + intrinsic-source conjecture
+          + alternate black-brane representation conjecture
+          + no established intrinsic identity.
+          <span class="condition"><code>combined_evidence_supports_qualified_intrinsic_source_conjecture</code>; author TeX lines 301–342</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Qualified intrinsic-source theorem</span><span class="status conjecture">interpretation and conjecture retained</span></div>
+          <p>Lean establishes the conjunction of the normalization assessment, strong evidence, and the explicitly non-established conjectural interpretation. It does not prove intrinsic identity.</p>
+          <span class="source-anchor"><code>EstablishedQualifiedIntrinsicSourceConclusion</code></span>
+        </div>
+
+        <p>Two further witnesses guard the boundary. <code>functional_charge_assignment_does_not_establish_intrinsic_identity</code> separates having an assigned charge from being intrinsically identical to its source. <code>expected_individual_normalization_is_not_established_normalization</code> separates expectation from establishment. The source-map audit <code>intrinsic_result_retains_open_expectational_interpretive_and_conjectural_status</code> confirms that all four kinds of ancestry reach the route output.</p>
+      </section>
+
+      <section id="spectrum-orientifold">
+        <div class="section-head"><span class="section-number">06</span><h2>The dimension–form dictionary and compact charge cancellation produce two independent consequences</h2></div>
+
+        <h3>Complete displayed RR source spectrum</h3>
+        <p class="lead">The spectrum route selects both IIA and IIB backgrounds. For every spatial dimension <em>p</em> at which the corresponding theory requires an RR source, a supplied calculation makes a D-brane of that dimension available and exhibits a carrier in the correct theory that is an electric or magnetic RR source. A separate interpretation promotes the two universal matching statements into completeness of the displayed electric/magnetic source sets.</p>
+
+        <div class="equation conclusion" id="eq-spectrum">
+          for each theory T ∈ {IIA, IIB} and required dimension p,
+          <br>
+          required RR source at (T,p)
+          ⇒ an available D<em>p</em>-carrier in T with electric or magnetic RR-source status
+          <br>
+          + completeness interpretation
+          ⇒ complete displayed RR source sets for IIA and IIB.
+          <span class="condition"><code>dimension_form_dictionary_establishes_complete_rr_source_spectrum</code>; author TeX lines 375–390</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>RR-spectrum theorem</span><span class="status interpretation">calculation + completeness interpretation</span></div>
+          <p>The two theory-indexed dimension–source matches and the interpretive premise establish both complete-set predicates.</p>
+          <span class="source-anchor"><code>EstablishedCompleteRRSpectrum</code></span>
+        </div>
+
+        <h3>Compact orientifold and D9 cancellation</h3>
+        <p>The orientifold branch instead starts from a compact orientifold in the selected brane theory. Fixed points carry RR source, and uncanceled compact RR source is inconsistent. One calculation says that sixteen D-branes screen the orientifold charge and that the small-radius limit is Type I.</p>
+
+        <p>The D9 subcalculation has three separate premises: the selected number of D9-branes couples to the ten-form, the orientifold crosscap carries −32 units, and the ten-form equation requires zero net source. It binds those premises to a selected value readout of equations (19)–(20), rather than treating “tadpole calculation” as a sufficient label. Its checked formula is</p>
+
+        <div class="equation conclusion" id="eq-d9">
+          C<sub>D9</sub> = n &mu;<sub>9</sub>,
+          &nbsp;&nbsp; C<sub>total</sub> = (n − 32) &mu;<sub>9</sub>,
+          <br>
+          C<sub>total</sub> = 0 and &mu;<sub>9</sub> &ne; 0
+          &nbsp;⇒&nbsp; n = 32,
+          <br>
+          with D9 Chan–Paton gauge group SO(32).
+          <span class="condition"><code>zero_orientifolded_source_forces_thirty_two_d9_branes</code> and <code>rr_charge_cancellation_yields_type_i_and_so32_requirements</code>; equations (17)–(20), author TeX lines 344–414</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Orientifold-consistency theorem</span><span class="status paper-derivation">two charge-cancellation calculations</span></div>
+          <p>The result retains the compact setup, sixteen-brane screening, Type-I small-radius limit, the selected equations-(19)–(20) source readout, the exact count of 32 D9-branes, and SO(32). Lean derives the count from the typed crosscap-shifted coefficient and zero-source equation.</p>
+          <span class="source-anchor"><code>EstablishedOrientifoldAndD9Consistency</code></span>
+        </div>
+
+        <p><code>orientifold_result_retains_selected_d9_tadpole_formula</code> and its coverage projection keep the selected readout in the endpoint. <code>orientifold_route_exposes_selected_d9_tadpole_formula</code> checks that the source route then exports <code>d9TadpoleSourceFormula</code> through the separate <code>d9TadpoleFormula</code> claim and <code>retainD9TadpoleSourceFormula</code> step, only from that checked endpoint. <code>named_d9_tadpole_calculation_does_not_supply_equations_nineteen_and_twenty</code> exhibits a named calculation with a nonzero source unit but the wrong net source, blocking a name-only replacement.</p>
+
+        <div class="logic-note">
+          <h3>Two numbers, two encoded statements</h3>
+          <p>The formalization records “sixteen D-branes screen the compact orientifold charge” and “the D9 tadpole equation requires 32 D9-branes” as separate calculational outputs. This edition does not add an explanation relating their conventions because no such relation is encoded in the three Lean files.</p>
+        </div>
+      </section>
+
+      <section id="top-form">
+        <div class="section-head"><span class="section-number">07</span><h2>The IIA top form contributes positively but leaves its magnitude and lower-dimensional meaning open</h2></div>
+        <p class="lead">The final physical branch selects the IIA nine-form potential and its ten-form field equation. A supplied calculation says that the dual ten-form field is constant in spacetime and has no nonzero-momentum modes; a selected value readout separately retains the kinetic action, field equation, and squared-field cosmological contribution that make the positivity statement meaningful.</p>
+
+        <div class="equation conclusion" id="eq-top-form">
+          S<sub>10</sub> = &int; F<sub>10</sub> *F<sub>10</sub>,
+          &nbsp;&nbsp; d *F<sub>10</sub> = 0,
+          <br>
+          &Lambda; = c (*F<sub>10</sub>)<sup>2</sup>,
+          &nbsp;&nbsp; c &gt; 0, &nbsp; *F<sub>10</sub> &ne; 0
+          <br>
+          ⇒ constant dual ten-form field
+          + no nonzero-momentum modes
+          + &Lambda; &gt; 0.
+          <span class="condition"><code>source_formula_gives_positive_cosmological_contribution</code> and <code>iia_top_form_yields_constant_positive_but_unfixed_contribution</code>; author TeX lines 387–456</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>The conclusion is inseparable from its scope assessment: the magnitude is undetermined, quantization in string units is not established, and the four-dimensional physics of the RR background is unresolved. The positivity proof explicitly assumes the selected dual field is nonzero; it does not fix its magnitude. Constant field strength alone cannot supply quantization; <code>constant_top_form_does_not_establish_flux_quantization</code> gives a formal witness, while <code>named_iia_top_form_calculation_does_not_supply_squared_field_formula</code> blocks replacing the displayed formula by a name.</p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Scoped top-form theorem</span><span class="status open">positive result with open obligations</span></div>
+          <p>The result contains the setup, all three calculated outputs, the selected kinetic/field-equation/squared-field readout, and all three limitations as one proposition. <code>top_form_result_retains_selected_iia_formula</code> keeps the formula package, while <code>top_form_route_exposes_selected_iia_top_form_formula</code> checks that <code>retainIIATopFormSourceFormula</code> exports <code>iiaTopFormSourceFormula</code> through <code>iiaTopFormFormula</code> only from the checked result. <code>top_form_result_retains_open_status</code> verifies the inherited open status.</p>
+          <span class="source-anchor"><code>EstablishedTopFormCosmologicalResult</code></span>
+        </div>
+
+        <h3>Final assembly</h3>
+        <p>The complete theorem performs no additional physical inference. It takes the eight route results as theorem parameters and constructs their conjunction.</p>
+
+        <div class="equation conclusion" id="eq-complete">
+          dynamical BPS brane + RR boundary source + annulus normalization
+          + minimal Dirac pairing + qualified intrinsic conclusion
+          <br>
+          + complete RR spectrum + orientifold/D9 consistency
+          + scoped top-form result
+          ⇒ complete scoped result.
+          <span class="condition"><code>independent_routes_establish_complete_scoped_result</code>; reconstructed assembly of author TeX lines 119–456</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <p>Because one conjunct is conjectural and another contains open obligations, the whole conjunction retains both. This is checked by <code>complete_result_retains_conjectural_and_unresolved_scope</code>.</p>
+      </section>
+
+      <section id="shared-charge">
+        <div class="section-head"><span class="section-number">08</span><h2>The boundary-source result also realizes a grounded functional charge assignment</h2></div>
+        <p class="lead">The primary Lean file connects its paper-local RR data to the shared charge framework without importing extra physical conclusions. The selected model assigns every carrier the charge returned by the paper’s own charge map, and uses paper-local D-brane admissibility as its carrier condition.</p>
+
+        <div class="equation conclusion" id="eq-shared-assignment">
+          exact functional map: carrier ↦ paper-selected RR charge
+          + admissibility of the established boundary-state source
+          <br>
+          ⇒ direct functional realization + occupancy + uniqueness
+          ⇒ output-led established functional charge assignment
+          ⇒ applicable shared charge route is recoverable
+          ⇒ every shared charge-assignment claim holds for the selected model.
+          <span class="condition"><code>selected_rr_source_establishes_shared_charge_assignment</code> and <code>established_rr_charge_assignment_realizes_every_shared_claim</code></span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <p>The raw selected-source route separately realizes the ordinary structural explanation of this functional assignment. The typed boundary-state, annulus, and minimal-Dirac-pairing source relation realizes the stronger source-sensitive explanation without importing the intrinsic-source conjecture or consuming the established endpoint.</p>
+        <span class="source-anchor"><code>selected_rr_source_realizes_structural_functional_charge_assignment_explanation</code> · <code>polchinski_source_derivation_makes_shared_charge_route_applicable</code> · <code>boundary_state_annulus_dirac_pairing_realizes_source_structural_functional_charge_assignment_explanation</code></span>
+
+        <p>The interpretation names the theory as nonperturbative Type II and the physical world as the selected D-brane system. Grounding explicitly consumes selected-brane admissibility and the carried-charge statement, but no functional realization or established result. Combining that grounding with the output-led assignment transfers every shared claim to theory entailment and truth in the selected world.</p>
+
+        <div class="equation conclusion" id="eq-grounded-charge">
+          established boundary-state source
+          + nonperturbative-Type-II model grounding
+          + selected-D-brane-world grounding
+          <br>
+          ⇒ theory–model grounded functional charge assignment
+          ⇒ every shared claim transfers to theory and world.
+          <span class="condition"><code>selected_rr_source_establishes_grounded_shared_charge_assignment</code> and <code>grounded_rr_charge_assignment_transfers_every_shared_claim</code></span>
+          <span class="eqno">(12)</span>
+        </div>
+
+        <div class="logic-note warning">
+          <h3>Grounding is not intrinsic identity</h3>
+          <p>The shared adapter says that this exact paper-selected model assigns and physically represents the RR charge. It does not discharge the intrinsic-source conjecture. That non-implication is independently witnessed by <code>functional_charge_assignment_does_not_establish_intrinsic_identity</code>.</p>
+        </div>
+
+        <h3>Source-sensitive quantized RR flux</h3>
+        <p>The later adapter uses the electric–magnetic brane pair as its shared carrier. Starting from the raw mixed-boundary, Ramond boundary-state, open/closed annulus, Hodge-duality, Dirac-string, and minimal-quantum inputs, it reconstructs the complete paper route and retains the proved equation <em>n</em> = 1. The resulting quantized-flux sector is shared with Maldacena's D3 argument, but the two source derivations remain different typed relations.</p>
+
+        <div class="equation conclusion" id="eq-source-quantized-flux">
+          boundary-state RR coupling + annulus normalization
+          + Hodge-dual brane pair + Dirac quantization + n = 1
+          <br>
+          ⇒ occupied one-unit RR Dirac-flux sector
+          ⇒ source-sensitive structural explanation and grounded transfer.
+          <span class="condition"><code>polchinski_inputs_realize_source_structural_quantized_rr_flux_charge_explanation</code> and <code>grounded_polchinski_quantized_rr_flux_charge_transfers_every_claim</code></span>
+          <span class="eqno">(13)</span>
+        </div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Terms linked throughout the article resolve to these paper-local definitions and results.</p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-carrier" data-concept-definition><h3>D-brane carrier</h3><p>A paper-local object carrying a Type-II theory label and an integer spatial dimension.</p><span class="source-anchor"><code>DBraneCarrier</code></span></article>
+          <article class="concept-entry" id="concept-charge-data" data-concept-definition><h3>RR charge data</h3><p>The potential rank, source strength, and kinetic normalization selected for a carrier.</p><span class="source-anchor"><code>RRChargeData</code></span></article>
+          <article class="concept-entry" id="concept-construction" data-concept-definition><h3>Admissible mixed-boundary construction</h3><p>The Type-II background, endpoint confinement, bulk propagation, projection, T-dual, and parity premises together with the checked admissible D-brane conclusion they establish.</p><span class="source-anchor"><code>EstablishedDbraneConstruction</code></span></article>
+          <article class="concept-entry" id="concept-bps" data-concept-definition><h3>Dynamical BPS brane</h3><p>The admissible construction with transverse collective modes, inverse-coupling disk tension, reflected-supercharge route, half supersymmetry, and BPS status.</p><span class="source-anchor"><code>EstablishedDynamicalBPSBrane</code></span></article>
+          <article class="concept-entry" id="concept-boundary" data-concept-definition><h3>Boundary-state RR source</h3><p>The admissible construction with calculated Ramond ground component, rank-(p+1) coupling, and carried RR charge, independent of the BPS branch.</p><span class="source-anchor"><code>EstablishedBoundaryStateRRSource</code></span></article>
+          <article class="concept-entry" id="concept-annulus" data-concept-definition><h3>Annulus RR normalization</h3><p>The retained open-channel oscillator sum, explicit open/closed factorization, separated closed-channel exchange, no-force cancellation, and charge-square normalization extracted from the parallel-brane cylinder.</p><span class="source-anchor"><code>EstablishedAnnulusRRNormalization</code></span></article>
+          <article class="concept-entry" id="concept-dirac" data-concept-definition><h3>Minimal Dirac pairing</h3><p>The electric–magnetic p and 6−p charge product equal to 2π in the selected kinetic normalization.</p><span class="source-anchor"><code>EstablishedMinimalDiracPairing</code></span></article>
+          <article class="concept-entry" id="concept-normalization" data-concept-definition><h3>Individual-normalization assessment</h3><p>The conjunction of an unreconciled comparison conflict and the expected duality value.</p><span class="source-anchor"><code>IndividualNormalizationAssessment</code></span></article>
+          <article class="concept-entry" id="concept-intrinsic" data-concept-definition><h3>Qualified intrinsic-source conclusion</h3><p>Strong evidence plus intrinsic-source and alternate-black-brane conjectures, with intrinsic identity explicitly unestablished.</p><span class="source-anchor"><code>EstablishedQualifiedIntrinsicSourceConclusion</code></span></article>
+          <article class="concept-entry" id="concept-spectrum" data-concept-definition><h3>Complete RR source spectrum</h3><p>The interpreted dimension–form matching that supplies complete displayed electric and magnetic source sets in IIA and IIB.</p><span class="source-anchor"><code>EstablishedCompleteRRSpectrum</code></span></article>
+          <article class="concept-entry" id="concept-orientifold" data-concept-definition><h3>Orientifold and D9 consistency</h3><p>Compact charge screening, the Type-I small-radius limit, 32 D9-branes, and SO(32).</p><span class="source-anchor"><code>EstablishedOrientifoldAndD9Consistency</code></span></article>
+          <article class="concept-entry" id="concept-top-form" data-concept-definition><h3>Scoped IIA top-form result</h3><p>A constant nondynamical ten-form field with positive contribution and unresolved magnitude, quantization, and four-dimensional interpretation.</p><span class="source-anchor"><code>EstablishedTopFormCosmologicalResult</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared functional charge assignment</h3><p>The exact paper-selected carrier-to-charge function realized in the reusable charge framework.</p><span class="source-anchor"><code>rrChargeContext</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Grounded charge semantics</h3><p>The nonperturbative-Type-II theory and selected-D-brane-world interpretation of the established shared assignment.</p><span class="source-anchor"><code>rrChargeInterpretation</code></span></article>
+          <article class="concept-entry" id="concept-complete" data-concept-definition><h3>Complete scoped result</h3><p>The conjunction of all eight physical outputs, retaining conjectural and unresolved components.</p><span class="source-anchor"><code>CompleteScopedResult</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, blocked shortcuts, and provenance</h2></div>
+        <p>The source map declares ten routes, forty-one claims, and forty-one sourced steps. Coverage interprets every atom through the paper-local framework, semantically certifies every route from its exact inputs, and proves that the listed certificates exhaust the route inventory.</p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Direct dependencies</th><th>Principal output</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Admissible D-brane construction</td><td>—</td><td>Admissible mixed-boundary D-brane</td><td><span class="status deduction">checked composition</span></td></tr>
+            <tr><td>Dynamical BPS construction</td><td>D-brane construction</td><td>Dynamical half-BPS D-brane</td><td><span class="status imported">supplied spectrum calculation</span></td></tr>
+            <tr><td>Boundary RR source</td><td>D-brane construction</td><td>Rank-(p+1) coupling and carried RR charge</td><td><span class="status imported">boundary-state calculation</span></td></tr>
+            <tr><td>Annulus normalization</td><td>Boundary source</td><td>No-force cancellation and charge-square normalization</td><td><span class="status paper-derivation">open/closed factorization</span></td></tr>
+            <tr><td>Minimal Dirac pairing</td><td>Annulus</td><td>One electric–magnetic Dirac unit</td><td><span class="status paper-derivation">pairing calculation</span></td></tr>
+            <tr><td>Qualified intrinsic identification</td><td>Dynamical BPS; boundary; Dirac</td><td>Evidence and explicitly unestablished conjecture</td><td><span class="status conjecture">open + expected + interpretive</span></td></tr>
+            <tr><td>Complete RR spectrum</td><td>—</td><td>Complete IIA/IIB electric and magnetic source sets</td><td><span class="status interpretation">dimension–form interpretation</span></td></tr>
+            <tr><td>Orientifold consistency</td><td>—</td><td>Type-I limit, 32 D9-branes, and SO(32)</td><td><span class="status paper-derivation">charge cancellation</span></td></tr>
+            <tr><td>Top-form cosmology</td><td>—</td><td>Positive constant but unfixed contribution</td><td><span class="status open">nondynamical top-form assessment</span></td></tr>
+            <tr><td>Complete scoped result</td><td>Eight predecessor routes</td><td>Eight-part conjunction</td><td><span class="status deduction">logical assembly</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>D-brane construction · <code>dbrane_construction_route_is_semantically_realized</code></summary><div>Certifies the mixed-boundary setup, construction calculation, and admissible D-brane output.</div></details>
+        <details><summary>Dynamical BPS branch · <code>dynamical_bps_construction_route_is_semantically_realized</code></summary><div>Consumes the admissible construction and certifies the supplied dynamical calculation and established BPS brane.</div></details>
+        <details><summary>Boundary source · <code>boundary_rr_source_route_is_semantically_realized</code></summary><div>Consumes the admissible construction, not the BPS branch, and certifies the boundary setup, imported calculation, and RR source output.</div></details>
+        <details><summary>Annulus normalization · <code>annulus_normalization_route_is_semantically_realized</code></summary><div>Consumes boundary-source ancestry and certifies the open calculation, explicit factorization input, closed calculation, and RR normalization.</div></details>
+        <details><summary>Minimal pairing · <code>minimal_dirac_pairing_route_is_semantically_realized</code></summary><div>Consumes the annulus ancestry and certifies the dual-pair setup, typed flux source formula, generalized pairing, minimal quantum, and one-unit result. <code>dirac_route_exposes_flux_source_formula</code> separately exposes equations (14)–(15) from the checked pairing premise.</div></details>
+        <details><summary>Intrinsic interpretation · <code>qualified_intrinsic_identification_route_is_semantically_realized</code></summary><div>Certifies the conflict, expectation, assessment, interpretive input, and qualified conjectural result.</div></details>
+        <details><summary>RR spectrum · <code>complete_rr_spectrum_route_is_semantically_realized</code></summary><div>Independently certifies both dimension matches, the completeness interpretation, and both complete-set outputs.</div></details>
+        <details><summary>Orientifold consistency · <code>orientifold_consistency_route_is_semantically_realized</code></summary><div>Independently certifies compact screening, Type-I limit, D9 coupling, crosscap source, zero-source ten-form equation, D9 tadpole calculation, count, gauge group, and the formula projection from the checked result.</div></details>
+        <details><summary>Top-form cosmology · <code>top_form_cosmology_route_is_semantically_realized</code></summary><div>Independently certifies the top-form setup, calculation, scope, qualified result, and the formula projection from that checked result.</div></details>
+        <details><summary>Complete assembly · <code>complete_scoped_result_route_is_semantically_realized</code></summary><div>Consumes all eight direct predecessor route certificates and certifies the complete conjunction.</div></details>
+
+        <h3>All forty-one source-mapped claims</h3>
+        <table>
+          <thead><tr><th>Claim group</th><th>Primary anchor</th><th>Epistemic profile</th></tr></thead>
+          <tbody>
+            <tr><td>Construction setup, admissibility calculation, construction result, dynamical calculation, BPS result</td><td>Equation (4), lines 119–152</td><td>Physical setup + checked construction + supplied BPS calculation</td></tr>
+            <tr><td>Boundary setup, calculation, RR-source result</td><td>Equations (5)–(7), lines 154–191</td><td>Imported boundary-state formalism + checked composition</td></tr>
+            <tr><td>Annulus setup, two channel calculations, explicit factorization, normalization result</td><td>Equations (8)–(13), lines 193–272</td><td>Paper calculations and factorization</td></tr>
+            <tr><td>Dirac setup, pairing, minimality, result</td><td>Equations (14)–(15), lines 274–306</td><td>Paper derivation</td></tr>
+            <tr><td>Normalization conflict, expectation, assessment, interpretation, intrinsic result</td><td>Lines 301–342</td><td>Open obligation + expectation + interpretation + conjecture</td></tr>
+            <tr><td>Spectrum setup, calculation, interpretation, result</td><td>Lines 375–390</td><td>Paper calculation + interpretive completeness step</td></tr>
+            <tr><td>Orientifold setup, compact calculation, D9 coupling, crosscap source, ten-form equation, D9 calculation, result, formula output</td><td>Equations (17)–(20), lines 344–414</td><td>Paper derivations with explicit source premises and a retained equations-(19)–(20) value readout</td></tr>
+            <tr><td>Top-form setup, calculation, scope, result, formula output</td><td>Lines 387–456</td><td>Paper derivation with retained kinetic/field-equation/squared-field formulas + open obligation</td></tr>
+            <tr><td>Complete result</td><td>Lines 119–456</td><td>Reconstructed logical assembly</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Ten formally blocked shortcuts</h3>
+        <table>
+          <thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead>
+          <tbody>
+            <tr><td>BPS status and inverse-coupling tension</td><td>RR-source coupling</td><td><code>bps_scaling_evidence_does_not_by_itself_establish_rr_source</code></td></tr>
+            <tr><td>Direct boundary-state source calculation</td><td>Completed BPS evidence as a required premise</td><td><code>direct_boundary_source_does_not_require_bps_evidence</code></td></tr>
+            <tr><td>Zero total force</td><td>Each exchange channel vanishes</td><td><code>vanishing_net_force_does_not_make_each_exchange_zero</code></td></tr>
+            <tr><td>Open-channel oscillator cancellation</td><td>Closed-channel factorization and RR normalization</td><td><code>open_channel_vanishing_does_not_supply_closed_channel_factorization</code></td></tr>
+            <tr><td>Fixed electric–magnetic charge product</td><td>Either individual charge</td><td><code>fixed_charge_product_does_not_determine_individual_charges</code></td></tr>
+            <tr><td>Functional charge assignment</td><td>Intrinsic source identity</td><td><code>functional_charge_assignment_does_not_establish_intrinsic_identity</code></td></tr>
+            <tr><td>Expected individual normalization</td><td>Established individual normalization</td><td><code>expected_individual_normalization_is_not_established_normalization</code></td></tr>
+            <tr><td>A named D9 tadpole calculation</td><td>Equations (19)–(20) and zero net source</td><td><code>named_d9_tadpole_calculation_does_not_supply_equations_nineteen_and_twenty</code></td></tr>
+            <tr><td>A named IIA top-form calculation</td><td>The squared-field cosmological formula</td><td><code>named_iia_top_form_calculation_does_not_supply_squared_field_formula</code></td></tr>
+            <tr><td>Constant top form</td><td>Flux quantization</td><td><code>constant_top_form_does_not_establish_flux_quantization</code></td></tr>
+          </tbody>
+        </table>
+
+        <h3>Boundary and inherited-status audits</h3>
+        <p><code>direct_boundary_source_depends_on_construction_not_bps</code> preserves the common construction input while excluding BPS inheritance from the direct source route. <code>boundary_result_retains_imported_boundary_state_status</code> preserves the imported boundary-state calculation. <code>intrinsic_result_retains_open_expectational_interpretive_and_conjectural_status</code> preserves all four qualifications of the intrinsic conclusion. <code>top_form_result_retains_open_status</code> preserves the unresolved top-form questions. <code>complete_result_retains_conjectural_and_unresolved_scope</code> shows that final assembly inherits both conjecture and open obligation.</p>
+
+        <h3>Shared-framework audit</h3>
+        <p><code>rr_charge_model_retains_paper_semantics</code> identifies the exact selected model. The functional paper charge map is realized independently; the established boundary source makes the generic charge route applicable. The paper then establishes the assignment, grounds it in nonperturbative Type II and the selected D-brane world, and transfers every shared claim. The narrower quantized-flux adapter separately reconstructs the boundary-state/annulus/Dirac route, retains the electric–magnetic pair and exact unit <em>n</em> = 1, and transfers all claims through <code>grounded_polchinski_quantized_rr_flux_charge_transfers_every_claim</code>. Neither adapter strengthens the intrinsic-source conclusion.</p>
+
+        <div class="logic-note">
+          <h3>Machine-checked audit boundary</h3>
+          <p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify the source structure. <code>routes_have_exact_predecessor_graph</code>, <code>local_setups_and_raw_inputs_are_independent_hypotheses</code>, <code>calculation_and_interpretation_contracts_are_independent_hypotheses</code>, and <code>result_steps_apply_selected_inputs_and_contracts</code> prevent hidden source premises and false dependency edges. <code>orientifold_route_exposes_selected_d9_tadpole_formula</code> and <code>top_form_route_exposes_selected_iia_top_form_formula</code> pin the two late formula outputs to checked result premises. <code>direct_boundary_source_depends_on_construction_not_bps</code> checks the decisive early-branch boundary. <code>every_source_claim_has_semantics</code> covers all forty-one claims, and <code>route_semantic_realization_is_exhaustive</code> covers all ten routes. Physical and mathematical calculations remain explicit theorem parameters.</p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>J. Polchinski, <em>Dirichlet-Branes and Ramond-Ramond Charges</em>, arXiv:hep-th/9510017v3 and <em>Physical Review Letters</em> 75 (1995), 4724–4727. The source map anchors claims to the author TeX and equations (4)–(20).</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (58)</h3>
+            <p class="identifier-run"><code>equation_fourteen_and_invisibility_imply_equation_fifteen</code><span aria-hidden="true"> · </span><code>equation_fifteen_with_minimal_quantum_has_one_dirac_unit</code><span aria-hidden="true"> · </span><code>named_dirac_pairing_calculation_does_not_supply_flux_source_formula</code><span aria-hidden="true"> · </span><code>zero_orientifolded_source_forces_thirty_two_d9_branes</code><span aria-hidden="true"> · </span><code>named_d9_tadpole_calculation_does_not_supply_equations_nineteen_and_twenty</code><span aria-hidden="true"> · </span><code>source_formula_gives_positive_cosmological_contribution</code><span aria-hidden="true"> · </span><code>named_iia_top_form_calculation_does_not_supply_squared_field_formula</code><span aria-hidden="true"> · </span><code>mixed_boundary_conditions_establish_admissible_dbrane</code><span aria-hidden="true"> · </span><code>mixed_boundary_conditions_and_spectrum_establish_dynamical_bps_brane</code><span aria-hidden="true"> · </span><code>dynamical_bps_brane_retains_reflected_supercharge_route</code><span aria-hidden="true"> · </span><code>mixed_boundary_state_establishes_rr_source_coupling</code><span aria-hidden="true"> · </span><code>rr_charge_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>rr_charge_context_is_functionally_realized</code><span aria-hidden="true"> · </span><code>rr_charge_context_is_realized_by_paper_charge_map</code><span aria-hidden="true"> · </span><code>selected_rr_source_makes_shared_charge_route_applicable</code><span aria-hidden="true"> · </span><code>selected_rr_source_realizes_structural_functional_charge_assignment_explanation</code><span aria-hidden="true"> · </span><code>selected_rr_source_establishes_shared_charge_assignment</code><span aria-hidden="true"> · </span><code>selected_rr_source_exhibits_nonvacuous_shared_charge_assignment</code><span aria-hidden="true"> · </span><code>established_rr_charge_assignment_realizes_every_shared_claim</code><span aria-hidden="true"> · </span><code>rr_charge_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>selected_rr_source_establishes_grounded_shared_charge_assignment</code><span aria-hidden="true"> · </span><code>selected_rr_source_realizes_faithful_physical_charge_representation</code><span aria-hidden="true"> · </span><code>grounded_rr_charge_assignment_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>annulus_factorization_establishes_rr_exchange_normalization</code><span aria-hidden="true"> · </span><code>annulus_normalization_retains_open_and_closed_channel_calculations</code><span aria-hidden="true"> · </span><code>annulus_normalization_retains_rr_charge_value</code><span aria-hidden="true"> · </span><code>dirac_flux_source_formula_retains_pairing_value</code><span aria-hidden="true"> · </span><code>annulus_charges_saturate_one_dirac_unit</code><span aria-hidden="true"> · </span><code>dirac_pairing_calculation_retains_flux_source_formula</code><span aria-hidden="true"> · </span><code>minimal_dirac_pairing_retains_flux_source_formula</code><span aria-hidden="true"> · </span><code>quantized_rr_flux_charge_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>polchinski_source_derivation_makes_shared_charge_route_applicable</code><span aria-hidden="true"> · </span><code>boundary_state_annulus_dirac_pairing_realizes_source_structural_functional_charge_assignment_explanation</code><span aria-hidden="true"> · </span><code>polchinski_source_derivation_builds_minimal_dirac_pairing</code><span aria-hidden="true"> · </span><code>polchinski_source_derivation_realizes_shared_quantized_rr_flux_route</code><span aria-hidden="true"> · </span><code>polchinski_source_derivation_establishes_shared_quantized_rr_flux_charge</code><span aria-hidden="true"> · </span><code>polchinski_source_derivation_exhibits_nonvacuous_quantized_rr_flux_charge</code><span aria-hidden="true"> · </span><code>polchinski_inputs_realize_structural_quantized_rr_flux_charge_explanation</code><span aria-hidden="true"> · </span><code>polchinski_inputs_realize_source_structural_quantized_rr_flux_charge_explanation</code><span aria-hidden="true"> · </span><code>polchinski_quantized_rr_flux_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>polchinski_source_derivation_establishes_grounded_quantized_rr_flux_charge</code><span aria-hidden="true"> · </span><code>grounded_polchinski_quantized_rr_flux_charge_transfers_every_claim</code><span aria-hidden="true"> · </span><code>combined_evidence_supports_qualified_intrinsic_source_conjecture</code><span aria-hidden="true"> · </span><code>dimension_form_dictionary_establishes_complete_rr_source_spectrum</code><span aria-hidden="true"> · </span><code>rr_charge_cancellation_yields_type_i_and_so32_requirements</code><span aria-hidden="true"> · </span><code>orientifold_result_retains_selected_d9_tadpole_formula</code><span aria-hidden="true"> · </span><code>iia_top_form_yields_constant_positive_but_unfixed_contribution</code><span aria-hidden="true"> · </span><code>top_form_result_retains_selected_iia_formula</code><span aria-hidden="true"> · </span><code>independent_routes_establish_complete_scoped_result</code><span aria-hidden="true"> · </span><code>complete_reduced_dbrane_charge_readout_realizes_source_boundaries</code><span aria-hidden="true"> · </span><code>bps_scaling_evidence_does_not_by_itself_establish_rr_source</code><span aria-hidden="true"> · </span><code>direct_boundary_source_does_not_require_bps_evidence</code><span aria-hidden="true"> · </span><code>vanishing_net_force_does_not_make_each_exchange_zero</code><span aria-hidden="true"> · </span><code>open_channel_vanishing_does_not_supply_closed_channel_factorization</code><span aria-hidden="true"> · </span><code>fixed_charge_product_does_not_determine_individual_charges</code><span aria-hidden="true"> · </span><code>functional_charge_assignment_does_not_establish_intrinsic_identity</code><span aria-hidden="true"> · </span><code>expected_individual_normalization_is_not_established_normalization</code><span aria-hidden="true"> · </span><code>constant_top_form_does_not_establish_flux_quantization</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (16)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>orientifold_result_atom_retains_selected_d9_tadpole_formula</code><span aria-hidden="true"> · </span><code>top_form_result_atom_retains_selected_iia_formula</code><span aria-hidden="true"> · </span><code>dbrane_construction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>dynamical_bps_construction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>boundary_rr_source_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>annulus_normalization_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>minimal_dirac_pairing_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>dirac_route_exposes_flux_source_formula</code><span aria-hidden="true"> · </span><code>qualified_intrinsic_identification_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_rr_spectrum_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>orientifold_consistency_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>top_form_cosmology_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_scoped_result_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (18)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>local_setups_and_raw_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>calculation_and_interpretation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>dirac_formula_step_applies_pairing_calculation</code><span aria-hidden="true"> · </span><code>orientifold_route_exposes_selected_d9_tadpole_formula</code><span aria-hidden="true"> · </span><code>top_form_route_exposes_selected_iia_top_form_formula</code><span aria-hidden="true"> · </span><code>downstream_setups_are_local_to_their_routes</code><span aria-hidden="true"> · </span><code>independent_late_routes_have_no_spurious_dependencies</code><span aria-hidden="true"> · </span><code>direct_boundary_source_depends_on_construction_not_bps</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>boundary_result_retains_imported_boundary_state_status</code><span aria-hidden="true"> · </span><code>intrinsic_result_retains_open_expectational_interpretive_and_conjectural_status</code><span aria-hidden="true"> · </span><code>top_form_result_retains_open_status</code><span aria-hidden="true"> · </span><code>complete_result_retains_conjectural_and_unresolved_scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (41)</h3>
+            <p class="identifier-run"><code>constructionSetup</code><span aria-hidden="true"> · </span><code>dbraneConstructionCalculation</code><span aria-hidden="true"> · </span><code>admissibleDbraneConstruction</code><span aria-hidden="true"> · </span><code>dynamicalBPSCalculation</code><span aria-hidden="true"> · </span><code>dynamicalBPSBrane</code><span aria-hidden="true"> · </span><code>boundaryStateSetup</code><span aria-hidden="true"> · </span><code>boundaryStateCalculation</code><span aria-hidden="true"> · </span><code>boundaryRRSource</code><span aria-hidden="true"> · </span><code>annulusSetup</code><span aria-hidden="true"> · </span><code>openAnnulusCalculation</code><span aria-hidden="true"> · </span><code>closedAnnulusCalculation</code><span aria-hidden="true"> · </span><code>openClosedCylinderFactorization</code><span aria-hidden="true"> · </span><code>annulusRRNormalization</code><span aria-hidden="true"> · </span><code>diracPairSetup</code><span aria-hidden="true"> · </span><code>diracPairingCalculation</code><span aria-hidden="true"> · </span><code>diracFluxSourceFormula</code><span aria-hidden="true"> · </span><code>minimalQuantumCalculation</code><span aria-hidden="true"> · </span><code>minimalDiracPairing</code><span aria-hidden="true"> · </span><code>normalizationConflict</code><span aria-hidden="true"> · </span><code>normalizationExpectation</code><span aria-hidden="true"> · </span><code>normalizationAssessment</code><span aria-hidden="true"> · </span><code>intrinsicInterpretation</code><span aria-hidden="true"> · </span><code>qualifiedIntrinsicConclusion</code><span aria-hidden="true"> · </span><code>rrSpectrumSetup</code><span aria-hidden="true"> · </span><code>rrSpectrumCalculation</code><span aria-hidden="true"> · </span><code>completenessInterpretation</code><span aria-hidden="true"> · </span><code>completeRRSpectrum</code><span aria-hidden="true"> · </span><code>orientifoldSetup</code><span aria-hidden="true"> · </span><code>compactCancellationCalculation</code><span aria-hidden="true"> · </span><code>d9TenFormCoupling</code><span aria-hidden="true"> · </span><code>crosscapTenFormSource</code><span aria-hidden="true"> · </span><code>tenFormZeroSourceEquation</code><span aria-hidden="true"> · </span><code>d9TadpoleCalculation</code><span aria-hidden="true"> · </span><code>orientifoldResult</code><span aria-hidden="true"> · </span><code>d9TadpoleSourceFormula</code><span aria-hidden="true"> · </span><code>topFormSetup</code><span aria-hidden="true"> · </span><code>topFormCalculation</code><span aria-hidden="true"> · </span><code>topFormScope</code><span aria-hidden="true"> · </span><code>topFormResult</code><span aria-hidden="true"> · </span><code>iiaTopFormSourceFormula</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (41)</h3>
+            <p class="identifier-run"><code>constructionSetup</code><span aria-hidden="true"> · </span><code>constructionCalculation</code><span aria-hidden="true"> · </span><code>constructionResult</code><span aria-hidden="true"> · </span><code>dynamicalCalculation</code><span aria-hidden="true"> · </span><code>dynamicalResult</code><span aria-hidden="true"> · </span><code>boundarySetup</code><span aria-hidden="true"> · </span><code>boundaryCalculation</code><span aria-hidden="true"> · </span><code>boundaryResult</code><span aria-hidden="true"> · </span><code>annulusSetup</code><span aria-hidden="true"> · </span><code>openAnnulusCalculation</code><span aria-hidden="true"> · </span><code>closedAnnulusCalculation</code><span aria-hidden="true"> · </span><code>annulusFactorization</code><span aria-hidden="true"> · </span><code>annulusResult</code><span aria-hidden="true"> · </span><code>diracSetup</code><span aria-hidden="true"> · </span><code>pairingCalculation</code><span aria-hidden="true"> · </span><code>diracFluxSourceFormula</code><span aria-hidden="true"> · </span><code>minimalCalculation</code><span aria-hidden="true"> · </span><code>diracResult</code><span aria-hidden="true"> · </span><code>normalizationConflict</code><span aria-hidden="true"> · </span><code>normalizationExpectation</code><span aria-hidden="true"> · </span><code>normalizationAssessment</code><span aria-hidden="true"> · </span><code>intrinsicInterpretation</code><span aria-hidden="true"> · </span><code>intrinsicResult</code><span aria-hidden="true"> · </span><code>spectrumSetup</code><span aria-hidden="true"> · </span><code>spectrumCalculation</code><span aria-hidden="true"> · </span><code>completenessInterpretation</code><span aria-hidden="true"> · </span><code>spectrumResult</code><span aria-hidden="true"> · </span><code>orientifoldSetup</code><span aria-hidden="true"> · </span><code>compactCancellation</code><span aria-hidden="true"> · </span><code>d9Coupling</code><span aria-hidden="true"> · </span><code>crosscapSource</code><span aria-hidden="true"> · </span><code>tenFormEquation</code><span aria-hidden="true"> · </span><code>d9Calculation</code><span aria-hidden="true"> · </span><code>orientifoldResult</code><span aria-hidden="true"> · </span><code>d9TadpoleFormula</code><span aria-hidden="true"> · </span><code>topFormSetup</code><span aria-hidden="true"> · </span><code>topFormCalculation</code><span aria-hidden="true"> · </span><code>topFormScope</code><span aria-hidden="true"> · </span><code>topFormResult</code><span aria-hidden="true"> · </span><code>iiaTopFormFormula</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (41)</h3>
+            <p class="identifier-run"><code>stateConstructionSetup</code><span aria-hidden="true"> · </span><code>supplyConstructionCalculation</code><span aria-hidden="true"> · </span><code>deriveConstructionResult</code><span aria-hidden="true"> · </span><code>supplyDynamicalCalculation</code><span aria-hidden="true"> · </span><code>deriveDynamicalResult</code><span aria-hidden="true"> · </span><code>stateBoundarySetup</code><span aria-hidden="true"> · </span><code>supplyBoundaryCalculation</code><span aria-hidden="true"> · </span><code>deriveBoundaryResult</code><span aria-hidden="true"> · </span><code>stateAnnulusSetup</code><span aria-hidden="true"> · </span><code>supplyOpenAnnulusCalculation</code><span aria-hidden="true"> · </span><code>supplyClosedAnnulusCalculation</code><span aria-hidden="true"> · </span><code>stateAnnulusFactorization</code><span aria-hidden="true"> · </span><code>deriveAnnulusResult</code><span aria-hidden="true"> · </span><code>stateDiracSetup</code><span aria-hidden="true"> · </span><code>supplyPairingCalculation</code><span aria-hidden="true"> · </span><code>retainDiracFluxSourceFormula</code><span aria-hidden="true"> · </span><code>supplyMinimalCalculation</code><span aria-hidden="true"> · </span><code>deriveDiracResult</code><span aria-hidden="true"> · </span><code>recordNormalizationConflict</code><span aria-hidden="true"> · </span><code>recordNormalizationExpectation</code><span aria-hidden="true"> · </span><code>assembleNormalizationAssessment</code><span aria-hidden="true"> · </span><code>interpretIntrinsicSource</code><span aria-hidden="true"> · </span><code>stateQualifiedIntrinsicResult</code><span aria-hidden="true"> · </span><code>stateSpectrumSetup</code><span aria-hidden="true"> · </span><code>supplySpectrumCalculation</code><span aria-hidden="true"> · </span><code>interpretCompleteness</code><span aria-hidden="true"> · </span><code>deriveSpectrumResult</code><span aria-hidden="true"> · </span><code>stateOrientifoldSetup</code><span aria-hidden="true"> · </span><code>supplyCompactCancellation</code><span aria-hidden="true"> · </span><code>stateD9Coupling</code><span aria-hidden="true"> · </span><code>stateCrosscapSource</code><span aria-hidden="true"> · </span><code>stateTenFormEquation</code><span aria-hidden="true"> · </span><code>supplyD9Calculation</code><span aria-hidden="true"> · </span><code>deriveOrientifoldResult</code><span aria-hidden="true"> · </span><code>retainD9TadpoleSourceFormula</code><span aria-hidden="true"> · </span><code>stateTopFormSetup</code><span aria-hidden="true"> · </span><code>supplyTopFormCalculation</code><span aria-hidden="true"> · </span><code>recordTopFormScope</code><span aria-hidden="true"> · </span><code>deriveTopFormResult</code><span aria-hidden="true"> · </span><code>retainIIATopFormSourceFormula</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (10)</h3>
+            <p class="identifier-run"><code>dbraneConstruction</code><span aria-hidden="true"> · </span><code>dynamicalBPSConstruction</code><span aria-hidden="true"> · </span><code>boundaryRRSource</code><span aria-hidden="true"> · </span><code>annulusNormalization</code><span aria-hidden="true"> · </span><code>minimalDiracPairing</code><span aria-hidden="true"> · </span><code>qualifiedIntrinsicIdentification</code><span aria-hidden="true"> · </span><code>completeRRSpectrum</code><span aria-hidden="true"> · </span><code>orientifoldConsistency</code><span aria-hidden="true"> · </span><code>topFormCosmology</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (10)</h3>
+            <p class="identifier-run"><code>mixedBoundaryConditionConstruction</code><span aria-hidden="true"> · </span><code>dynamicalBPSIdentification</code><span aria-hidden="true"> · </span><code>boundaryStateSourceIdentification</code><span aria-hidden="true"> · </span><code>openClosedAnnulusFactorization</code><span aria-hidden="true"> · </span><code>electricMagneticDiracPairing</code><span aria-hidden="true"> · </span><code>qualifiedNonperturbativeInterpretation</code><span aria-hidden="true"> · </span><code>rrFormSourceCompleteness</code><span aria-hidden="true"> · </span><code>compactChargeCancellation</code><span aria-hidden="true"> · </span><code>nondynamicalTopFormAssessment</code><span aria-hidden="true"> · </span><code>completePaperAssessment</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="dbraneConstruction">
+        <h3 data-route-field="identifier"><code>dbraneConstruction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>mixedBoundaryConditionConstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateConstructionSetup</code>, <code>supplyConstructionCalculation</code>, <code>deriveConstructionResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>constructionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="dynamicalBPSConstruction">
+        <h3 data-route-field="identifier"><code>dynamicalBPSConstruction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>dynamicalBPSIdentification</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>dbraneConstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyDynamicalCalculation</code>, <code>deriveDynamicalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>dynamicalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="boundaryRRSource">
+        <h3 data-route-field="identifier"><code>boundaryRRSource</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>boundaryStateSourceIdentification</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>dbraneConstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateBoundarySetup</code>, <code>supplyBoundaryCalculation</code>, <code>deriveBoundaryResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>boundaryResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="annulusNormalization">
+        <h3 data-route-field="identifier"><code>annulusNormalization</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>openClosedAnnulusFactorization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>boundaryRRSource</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateAnnulusSetup</code>, <code>supplyOpenAnnulusCalculation</code>, <code>supplyClosedAnnulusCalculation</code>, <code>stateAnnulusFactorization</code>, <code>deriveAnnulusResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>annulusResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="minimalDiracPairing">
+        <h3 data-route-field="identifier"><code>minimalDiracPairing</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>electricMagneticDiracPairing</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>annulusNormalization</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDiracSetup</code>, <code>supplyPairingCalculation</code>, <code>retainDiracFluxSourceFormula</code>, <code>supplyMinimalCalculation</code>, <code>deriveDiracResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>diracFluxSourceFormula</code>, <code>diracResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="qualifiedIntrinsicIdentification">
+        <h3 data-route-field="identifier"><code>qualifiedIntrinsicIdentification</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedNonperturbativeInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>dynamicalBPSConstruction</code>, <code>boundaryRRSource</code>, <code>minimalDiracPairing</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>recordNormalizationConflict</code>, <code>recordNormalizationExpectation</code>, <code>assembleNormalizationAssessment</code>, <code>interpretIntrinsicSource</code>, <code>stateQualifiedIntrinsicResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>intrinsicResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeRRSpectrum">
+        <h3 data-route-field="identifier"><code>completeRRSpectrum</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>rrFormSourceCompleteness</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSpectrumSetup</code>, <code>supplySpectrumCalculation</code>, <code>interpretCompleteness</code>, <code>deriveSpectrumResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>spectrumResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="orientifoldConsistency">
+        <h3 data-route-field="identifier"><code>orientifoldConsistency</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>compactChargeCancellation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateOrientifoldSetup</code>, <code>supplyCompactCancellation</code>, <code>stateD9Coupling</code>, <code>stateCrosscapSource</code>, <code>stateTenFormEquation</code>, <code>supplyD9Calculation</code>, <code>deriveOrientifoldResult</code>, <code>retainD9TadpoleSourceFormula</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>d9TadpoleFormula</code>, <code>orientifoldResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="topFormCosmology">
+        <h3 data-route-field="identifier"><code>topFormCosmology</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>nondynamicalTopFormAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateTopFormSetup</code>, <code>supplyTopFormCalculation</code>, <code>recordTopFormScope</code>, <code>deriveTopFormResult</code>, <code>retainIIATopFormSourceFormula</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>iiaTopFormFormula</code>, <code>topFormResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeScopedResult">
+        <h3 data-route-field="identifier"><code>completeScopedResult</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>dynamicalBPSConstruction</code>, <code>boundaryRRSource</code>, <code>annulusNormalization</code>, <code>minimalDiracPairing</code>, <code>qualifiedIntrinsicIdentification</code>, <code>completeRRSpectrum</code>, <code>orientifoldConsistency</code>, <code>topFormCosmology</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving ten routes, forty-one claims, the construction/BPS/direct-source split, imported calculations, exact charge equations, the unresolved individual normalization, conjectural intrinsic-source interpretation, spectrum and orientifold branches, open top-form scope, shared grounded charge semantics, and eleven formal countermodels.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/Polchinski1995.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/Polchinski1995/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/Polchinski1995/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-carrier","label":"Object: D-brane carrier","terms":["D-brane carrier","selected carrier","magnetic-dual brane","carrier of spatial dimension"]},
+      {"target":"concept-charge-data","label":"Data: RR charge","terms":["RR charge data","source strength","kinetic normalization","potential rank"]},
+      {"target":"concept-construction","label":"Setup: mixed boundaries","terms":["Mixed-boundary construction","mixed-boundary-condition construction","mixed Neumann–Dirichlet boundary conditions","construction setup"]},
+      {"target":"concept-bps","label":"Result: dynamical BPS brane","terms":["Dynamical BPS brane","dynamical BPS brane","BPS dynamics","half-BPS D-brane"]},
+      {"target":"concept-boundary","label":"Result: boundary RR source","terms":["Boundary-state RR source","boundary-state source","RR boundary source","boundary-state RR coupling"]},
+      {"target":"concept-annulus","label":"Result: annulus normalization","terms":["Annulus RR normalization","annulus normalization","charge-square normalization","RR exchange normalization"]},
+      {"target":"concept-dirac","label":"Result: minimal Dirac pairing","terms":["Minimal Dirac pairing","minimal Dirac pairing","one Dirac unit","minimum Dirac quantum"]},
+      {"target":"concept-normalization","label":"Assessment: individual charge","terms":["Individual-normalization assessment","individual normalization","normalization assessment","normalization conflict"]},
+      {"target":"concept-intrinsic","label":"Conjecture: intrinsic source","terms":["Qualified intrinsic-source conclusion","intrinsic-source interpretation","intrinsic source identity","intrinsic-source conjecture","alternate black-brane representation"]},
+      {"target":"concept-spectrum","label":"Result: complete RR spectrum","terms":["Complete RR source spectrum","complete RR source spectrum","complete displayed RR source sets","dimension–form dictionary"]},
+      {"target":"concept-orientifold","label":"Result: orientifold consistency","terms":["Orientifold and D9 consistency","orientifold consistency","compact orientifold","D9 tadpole equation"]},
+      {"target":"concept-top-form","label":"Result: scoped top form","terms":["Scoped IIA top-form result","top-form cosmology","top-form contribution","dual ten-form field"]},
+      {"target":"concept-shared","label":"Framework: functional charge","terms":["Shared functional charge assignment","functional charge assignment","shared charge framework","shared charge-assignment claim"]},
+      {"target":"concept-grounding","label":"Framework: grounded charge","terms":["Grounded charge semantics","theory–model grounded functional charge assignment","nonperturbative Type II","selected D-brane world"]},
+      {"target":"concept-complete","label":"Conclusion: complete scoped result","terms":["Complete scoped result","complete scoped result","complete conjunction","final assembly"]},
+      {"target":"eq-bps","label":"Equation 1: BPS construction","terms":["inverse string coupling","transverse collective coordinates","reflected supercharge"]},
+      {"target":"eq-boundary-source","label":"Equation 2: RR source","terms":["rank-(p+1) RR potential","Ramond ground-state component","mixed fermion gluing"]},
+      {"target":"eq-annulus","label":"Equation 3: annulus normalization","terms":["open/closed cylinder factorization","zero net force","NSNS and RR exchange"]},
+      {"target":"eq-dirac-general","label":"Equation 4: generalized Dirac relation","terms":["generalized Dirac relation","Hodge duality","Dirac string"]},
+      {"target":"eq-dirac-minimal","label":"Equation 5: minimal charge product","terms":["electric–magnetic charge product","minimal-quantum calculation"]},
+      {"target":"eq-intrinsic","label":"Equation 6: qualified interpretation","terms":["strong intrinsic-source evidence","unreconciled normalization conflict"]},
+      {"target":"eq-spectrum","label":"Equation 7: source completeness","terms":["electric or magnetic RR source","completeness interpretation"]},
+      {"target":"eq-d9","label":"Equation 8: D9 cancellation","terms":["32 D9-branes","SO(32)","−32 units"]},
+      {"target":"eq-top-form","label":"Equation 9: top form","terms":["positive cosmological contribution","no nonzero-momentum modes"]},
+      {"target":"eq-complete","label":"Equation 10: complete result","terms":["eight route results"]},
+      {"target":"eq-shared-assignment","label":"Equation 11: shared assignment","terms":["paper-selected RR charge","carrier-to-charge function"]},
+      {"target":"eq-grounded-charge","label":"Equation 12: grounded transfer","terms":["theory entailment","truth in the selected world"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

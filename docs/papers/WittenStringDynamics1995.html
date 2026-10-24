@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the formal logic encoded in PhysicsLogic for Witten's 1995 string-dynamics paper.">
+  <title>String Theory Dynamics in Various Dimensions - Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 166</span></div>
+      <p class="kicker">Formal reconstruction · duality conjectures, RR charge provenance, protected spectra, Kaluza-Klein identification, moduli boundaries, heterotic limits, and unresolved dynamics</p>
+      <h1>String Theory Dynamics in Various Dimensions</h1>
+      <p class="subtitle">The logical anatomy of Witten's strong-coupling arguments, with calculations, expectations, interpretations, and open mechanisms kept distinct</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> E. Witten</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.WittenStringDynamics1995</code></span></div>
+        <div><span class="meta-label">Source</span><span class="meta-value">Complete 56-page PDF for arXiv:hep-th/9503124v2, SHA256 9c974e46fae88192cb500efa86e5e808099981a1cd348443714dde8231f666ca, plus author TeX with line-level source anchors in every formal claim.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">23 routes · 75 semantic claims · 75 sourced steps · 25 premise-free calculation/interpretation contracts · 27 premise-free setup, conjecture, expectation, open-obligation, and scope atoms · 22 exact-input result steps · 22 component outputs · 1 checked RR/BPS formula projection output · 1 complete synthesis · 17 finite countermodels · output-led shared origin evidence plus ordinary and source-sensitive raw-input Kaluza-Klein reductions and origin explanations · exhaustive premise-aware transitive route certification</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formalization does not treat “Type IIA becomes eleven-dimensional” as one premise. It first separates Ramond-Ramond charge conservation and the expected all-charge spectrum from BPS mass protection. The tower route now retains the displayed real-valued RR spine: NS-NS terms carry <code>e^(-2 phi)</code> while RR terms carry no dilaton prefactor, <code>W = n q</code>, <code>M &gt;= (c_1/lambda)|W|</code>, the saturated <code>M = c|n|/lambda</code> tower, and the distinct <code>e^(-1/lambda)</code> and <code>e^(-1/lambda^2)</code> correction scales. It then diagnoses the resulting sparse spin-two tower, matches it to circle Kaluza-Klein modes, identifies the states through an explicit bridge, and only afterward performs the independent Weyl-rescaling and coupling-radius calculation needed for decompactification. That calculation separately retains <code>e^(-2 phi) = e^(-3 gamma)</code>, <code>r(lambda) = e^(2 phi / 3) = lambda^(2/3)</code>, and the asymptotic Kaluza-Klein mass scale.</p>
+        <p>The same discipline governs the rest of the paper. Lower-dimensional Type II limits pass through U-duality, maximally split boundary reduction, an explicit seven-dimensional classification, and a partially saturated-state test. The heterotic analysis separates an unresolved instanton puzzle, conjectural six-dimensional string-string duality, five-dimensional scaling, three charge-sector matching, four-dimensional S-duality, ADE enhancement, a seven-dimensional K3 proposal and its ordered limit, and the qualified heterotic/Type I proposal.</p>
+        <p>Lean proves the conditional compositions and the preservation of every epistemic qualifier. It does not prove the imported group theory, BPS calculations, reductions, or physical conjectures.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> The exposition below is generated from the proposition-valued semantics in the primary module, the source graph, and its coverage proofs. The selected RR tower carries a paper-local real-valued package for dilaton prefactors, charge quantization, the <em>guho</em> bound, the <code>momss</code> saturated tower, correction scales, and weak/strong limits; these equations remain explicit physical inputs and do not manufacture the BPS states. The Kaluza-Klein matching and interpretation contracts are consumed by the paper-local constructor; the terminal origin result retains the direct mode, charge, mass, matching, state-identity, and origin outputs used by the output-led shared adapter. Separate raw-input reductions execute RR provenance, tower, spectrum, matching, and state-identification stages while excluding the stronger origin bridge. The source-sensitive reduction retains the typed RR-BPS/sparse-spectrum/KK derivation and excludes the later radius calculation. The paper-local radius route separately retains selected coupling, dilaton, circle-exponent, radius, and mass-scale values; its final inverse-coupling mass statement remains an imported asymptotic relation rather than a false exact equality. Separate origin explanations execute the full raw route; their source-sensitive token adds the eleven-dimensional origin bridge while still excluding radius/decompactification. No conclusion is upgraded beyond the formal status recorded there.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#type-ii">2 · Type II chain</a>
+      <a href="#lower-dimensions">3 · Lower dimensions</a>
+      <a href="#heterotic">4 · Heterotic network</a>
+      <a href="#scope">5 · Scope and reuse</a>
+      <a href="#formal-ledger">A · Formal ledger</a>
+      <a href="#theorem-ledger">B · Theorem ledger</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Twenty-three routes preserve the paper's actual dependency structure</h2></div>
+        <p class="lead dropcap">The graph has seven independent roots: Type IIB duality, RR charge provenance, the heterotic five-dimensional puzzle, six-dimensional string-string duality, the seven-dimensional K3 proposal, the heterotic/Type I proposal, and unresolved scope. Every other route consumes certified predecessor outputs. The complete result consumes all twenty-two component outputs.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node primary"><strong>Type IIA strong-coupling chain</strong><span>RR provenance → protected tower → sparse spectrum → KK identity → radius and decompactification</span></div></div>
+            <div class="route-branch"><div class="route-node mode"><strong>Lower-dimensional Type II chain</strong><span>U-duality → moduli-infinity reduction → seven-dimensional classification → partially saturated states → general classification</span></div></div>
+          </div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node entropy"><strong>Heterotic network</strong><span>5D puzzle + 6D conjecture → scaling → state match → resolution; 4D S-duality and ADE enhancement</span></div></div>
+            <div class="route-branch"><div class="route-node primary"><strong>Further proposals</strong><span>independent 7D K3 proposal → ordered limit; independent qualified heterotic/Type I proposal</span></div></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">all qualified outputs ↓</div>
+          <div class="route-node conclusion"><strong>Complete synthesis</strong><span>every result, expectation, conjecture, imported calculation, open mechanism, and scope limitation retained</span></div>
+          <figcaption id="route-caption">Figure 1. The complete theorem is a faithful conjunction of qualified routes, not a proof of a fundamental nonperturbative theory.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Ingredient</th><th>Status</th><th>Formal boundary</th></tr></thead><tbody>
+          <tr><td>Exact discrete dualities</td><td><span class="status conjecture">conjecture</span></td><td>Continuous supergravity symmetry is not promoted to an exact string symmetry.</td></tr>
+          <tr><td>Nonzero and all-charge RR states</td><td><span class="status expectation">assumption and expectation</span></td><td>A central-charge bound and charge conservation do not create states.</td></tr>
+          <tr><td>BPS masses, group classifications, reductions</td><td><span class="status imported">explicit contracts</span></td><td>Lean composes their consequences without pretending to derive the calculations.</td></tr>
+          <tr><td>State identity and higher-dimensional origin</td><td><span class="status interpretive">interpretive bridges</span></td><td>Equal charge and mass data alone do not identify physical states.</td></tr>
+          <tr><td>Heterotic instantons, ADE charged states, Type I spinors</td><td><span class="status open">open mechanisms</span></td><td>The missing microscopic sectors remain absent from the conclusion.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="type-ii">
+        <div class="section-head"><span class="section-number">02</span><h2>The Type IIA argument has five logically distinct stages</h2></div>
+        <p class="lead">First, the RR one-form, BPS bound, dilaton-independent kinetic term, absence of elementary RR charge, a nonzero seed state, charge conservation, and extreme-black-hole quantization support charge provenance. The formal result retains both the seed assumption and the expectation of one multiplet for every allowed charge.</p>
+
+        <div class="equation conclusion">
+          seed BPS state + dilaton-independent charge quantum + all-charge expectation
+          <br>→ established RR charge provenance.
+          <span class="condition"><code>dilaton_independence_and_black_hole_expectation_establish_rr_charge_provenance</code></span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>Second, the selected RR formula package records <code>lambda = exp(phi)</code>, the NS-NS prefactor <code>e^(-2 phi)</code>, the RR prefactor <code>1</code>, <code>W = n q</code>, <code>M &gt;= (c_1/lambda)|W|</code>, and after quantization plus saturation, <code>M = c|n|/lambda</code>. The same package keeps <code>e^(-1/lambda)</code> effects distinct from conventional <code>e^(-1/lambda^2)</code> soliton effects and states the nonzero-charge weak/strong mass limits. The RR-tower route projects that package as a distinct checked output only after the established tower has been constructed. Third, weak-coupling decoupling, expected nonperturbative corrections, spin-two multiplets, and one minimal multiplet per charge produce a sparse spectrum that has a Kaluza-Klein pattern but neither stringlike exponential proliferation nor a known ten-dimensional field or string description.</p>
+
+        <div class="equation">
+          established charge provenance + protected BPS masses
+          → RR tower
+          → sparse spin-two strong-coupling spectrum.
+          <span class="condition"><code>assumed_rr_bps_states_and_protected_mass_formula_supply_the_tower</code> · <code>rr_tower_retains_bps_mass_source_formula</code> · <code>protected_tower_yields_sparse_spin_two_strong_coupling_spectrum</code></span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>Fourth, one circle mode per integer is matched to the RR tower. A state-identification bridge and a distinct origin-interpretation bridge are required before the tower supports an eleven-dimensional compactified origin. Fifth, circle reduction and Weyl rescaling calculate <code>lambda = exp(phi)</code>, <code>e^(-2 phi) = e^(-3 gamma)</code>, <code>r(lambda) = exp(gamma) = exp(2 phi / 3) = lambda^(2/3)</code>, and the Kaluza-Klein mass scale <code>exp(-gamma / 2) / r(lambda) ~ lambda^(-1)</code>, before radius growth, compactification-scale weak coupling, and restored eleven-dimensional Lorentz invariance are interpreted.</p>
+
+        <div class="equation conclusion">
+          sparse RR tower + charge/mass match + state identity + origin interpretation
+          → compactified eleven-dimensional origin evidence;
+          <br>e<sup>-2φ</sup> = e<sup>-3γ</sup>, r(λ) = e<sup>γ</sup> = e<sup>2φ/3</sup> = λ<sup>2/3</sup>,
+          m<sub>KK</sub> ~ e<sup>-γ/2</sup>/r(λ) ~ λ<sup>-1</sup>;
+          <br>independent reduction + radius/mass calculation + limit interpretation
+          → conditional decompactification.
+          <span class="condition"><code>sparse_rr_tower_supports_eleven_dimensional_origin_only_through_identification</code> · <code>weyl_reduction_and_radius_scaling_conditionally_establish_decompactification</code> · <code>type_iia_limit_retains_radius_and_mass_formulae</code></span>
+          <span class="eqno">(3)</span>
+        </div>
+      </section>
+
+      <section id="lower-dimensions">
+        <div class="section-head"><span class="section-number">03</span><h2>Lower-dimensional classification is staged rather than inferred wholesale</h2></div>
+        <p class="lead">The Type IIB conjecture and Type IIA radius route feed an explicit lower-dimensional U-duality framework. It retains charge-lattice breaking of continuous symmetry, conjectural integral U-duality, exact BPS masses, a moduli-dependent central-charge map, and the dynamical assumption that the smallest BPS scale controls the relevant physics.</p>
+        <p>A maximally split reduction then argues that moduli-space infinity is exhausted by NS-NS coupling and radius directions. The seven-dimensional SL(5) analysis distinguishes two maximal and two partial limits. A separate route tests half-BPS string states: they remain stringy at finite coupling but decouple in the eleven-dimensional limit. Only then does the general Dynkin analysis classify lower-dimensional degenerations.</p>
+
+        <div class="equation conclusion">
+          U-duality and BPS framework
+          → NS-NS boundary reduction
+          → explicit 7D limits + partially saturated-state test
+          → qualified general Type II classification.
+          <span class="condition"><code>u_duality_and_bps_mass_formula_establish_lower_dimensional_framework</code> · <code>maximally_split_reduction_makes_ns_ns_boundaries_exhaustive</code> · <code>sl5_weight_analysis_yields_two_maximal_and_two_partial_limits</code> · <code>half_bps_states_remain_stringy_but_decouple_in_the_eleven_dimensional_limit</code></span>
+          <span class="eqno">(4)</span>
+        </div>
+      </section>
+
+      <section id="heterotic">
+        <div class="section-head"><span class="section-number">04</span><h2>The heterotic arguments preserve their conjectural openings and missing dynamics</h2></div>
+        <p class="lead">The five-dimensional instanton route records a central-charge calculation, the expected BPS quantization, the missing required multiplet, and the lack of a known strong-coupling description. The six-dimensional route separately assumes heterotic/Type IIA-on-K3 duality and supports it with matching massless and supersymmetry content, matching moduli spaces, tensor dualization, a low-energy Weyl map, opposite dilatons, and weak/strong exchange. Exact quantum equivalence remains an obligation.</p>
+        <p>The five-dimensional consequence is split three ways. Circle compactification and T-duality first yield a large Type IIB circle with coupling controlled at the compactification scale. A second route matches the three gauge fields and exchanges heterotic instanton and winding sectors with Type II winding and soliton sectors while preserving momentum. A third route interprets the combined data as a dual strong-coupling description; it does not claim weak coupling at every scale.</p>
+        <p>In four dimensions the direct Type II limit remains strong. Preservation of complex structure, exchange of coupling and Kahler moduli, and known torus T-duality conditionally transfer to S-duality and its orbifold extension. At ADE loci, root lattices match collapsed negative-two K3 cycles, but the weak-coupling and orbifold limits do not commute and the microscopic massless charged-state mechanism remains open.</p>
+        <p>The seven-dimensional proposal from moduli and action scaling is independent. Its later ordered derivation first decompactifies the heterotic circle, applies six-dimensional duality, then takes the Type IIA strong-coupling limit on a scaled K3 under an explicit applicability assumption. The Type I route separately distinguishes nine, eight, and lower dimensions and preserves both missing spinor states and the absent ten-dimensional E8 x E8 dual.</p>
+
+        <div class="equation conclusion">
+          conjectural 6D duality + local calculations
+          → qualified 5D, 4D, ADE, and ordered 7D consequences;
+          <br>independent SO(32) proposal
+          → dimension-sensitive, incomplete Type I picture.
+          <span class="condition"><code>six_dimensional_duality_and_t_duality_resolve_the_five_dimensional_limit</code> · <code>exchanged_s_and_t_moduli_transfer_known_t_duality_to_conditional_s_duality</code> · <code>lattice_and_k3_singularity_match_retains_the_missing_state_mechanism</code> · <code>action_reduction_and_duality_limit_support_eleven_dimensions_on_k3</code> · <code>action_scaling_supports_only_the_qualified_heterotic_type_i_proposal</code></span>
+          <span class="eqno">(5)</span>
+        </div>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">05</span><h2>The synthesis retains unresolved foundations, quantum equivalence, and non-BPS dynamics</h2></div>
+        <p class="lead">The scope route leaves open a fundamental eleven-dimensional formulation, a complete account of heterotic strong-coupling limits, exact quantum equivalence beyond low-energy tests, and the non-BPS spectrum. The complete theorem consumes every component output and this independent scope assessment.</p>
+        <p>The reusable framework is narrower than the paper. The shared Kaluza-Klein tower component contains the protected lower-dimensional tower, circle tower, charge-and-mass match, state identity, and origin interpretation. Its output-led consumers accept only <code>SupportedElevenDimensionalTowerOrigin</code> and recursively recover those direct outputs; they do not replay <code>KaluzaKleinTowerMatchingCalculation</code> or <code>KaluzaKleinOriginInterpretation</code>. Independently, <code>witten_source_inputs_realize_compactification_derivational_reduction</code> applies RR charge provenance, all-charge tower, sparse-spectrum, KK matching, and state-identification stages before any terminal origin result exists. <code>witten_source_inputs_realize_source_compactification_derivational_reduction</code> additionally retains that exact route under a typed derivation token, distinguishing it from Townsend's black-hole/KK argument. It consumes neither shared endpoint nor <code>ElevenDimensionalOriginInterpretationBridge</code>. The full raw origin route is separately rebuilt by <code>witten_source_inputs_make_shared_kaluza_klein_tower_route_applicable</code>; <code>witten_source_inputs_realize_structural_kaluza_klein_tower_origin_explanation</code> explains supported origin, and <code>witten_source_inputs_realize_source_structural_kaluza_klein_tower_origin_explanation</code> retains the distinct <code>rrBpsSparseSpectrumKaluzaKleinIdentificationAndOriginInterpretation</code> token including the origin bridge. The component excludes radius scaling, decompactification, and all heterotic consequences.</p>
+
+        <div class="equation conclusion">
+          twenty-two qualified component outputs + unresolved scope
+          → complete Witten 1995 logical result.
+          <span class="condition"><code>complete_witten_1995_logic</code></span>
+          <span class="eqno">(6)</span>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Route, claim, and step ledger</h2></div>
+        <p>The source map declares the following <code>RouteId</code> and <code>RouteKind</code> pairs. Direct dependencies shown here are distinct from the full transitive dependency certificates; each nonempty coverage step still reconstructs its conclusion from the exact declared premise map.</p>
+
+        <table><caption class="table-caption">All twenty-three routes</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Profile</th></tr></thead><tbody>
+          <tr><td><code>typeIIBDuality</code></td><td>independent</td><td><code>conjecturalTypeIIBDuality</code></td></tr>
+          <tr><td><code>ramondRamondChargeProvenance</code></td><td>independent</td><td><code>ramondRamondChargeQuantization</code></td></tr>
+          <tr><td><code>ramondRamondTower</code></td><td>RR provenance</td><td><code>protectedRamondRamondTower</code></td></tr>
+          <tr><td><code>strongCouplingSpectrum</code></td><td>RR tower</td><td><code>sparseStrongCouplingSpectrum</code></td></tr>
+          <tr><td><code>kaluzaKleinIdentification</code></td><td>RR tower; spectrum</td><td><code>nonperturbativeKaluzaKleinIdentification</code></td></tr>
+          <tr><td><code>strongCouplingRadius</code></td><td>KK identification</td><td><code>paperLocalDecompactificationCalculation</code></td></tr>
+          <tr><td><code>lowerDimensionalUDuality</code></td><td>Type IIB; radius</td><td><code>lowerDimensionalUDualityMassFramework</code></td></tr>
+          <tr><td><code>moduliInfinityReduction</code></td><td>lower U-duality</td><td><code>maximallySplitBoundaryReduction</code></td></tr>
+          <tr><td><code>sevenDimensionalTypeII</code></td><td>boundary reduction</td><td><code>explicitSevenDimensionalClassification</code></td></tr>
+          <tr><td><code>partiallySaturatedStates</code></td><td>7D classification</td><td><code>partiallySaturatedStateTest</code></td></tr>
+          <tr><td><code>lowerDimensionalTypeII</code></td><td>reduction; 7D; partial states</td><td><code>generalDynkinDegenerationClassification</code></td></tr>
+          <tr><td><code>heteroticFivePuzzle</code></td><td>independent</td><td><code>unresolvedHeteroticInstantonSector</code></td></tr>
+          <tr><td><code>sixDimensionalStringDuality</code></td><td>independent</td><td><code>conjecturalStringStringDuality</code></td></tr>
+          <tr><td><code>heteroticFiveScaling</code></td><td>puzzle; 6D duality</td><td><code>fiveDimensionalScalingLimit</code></td></tr>
+          <tr><td><code>heteroticFiveStateMatching</code></td><td>5D scaling</td><td><code>fiveDimensionalChargeSectorMatch</code></td></tr>
+          <tr><td><code>heteroticFiveResolution</code></td><td>scaling; state match</td><td><code>fiveDimensionalDualDescription</code></td></tr>
+          <tr><td><code>fourDimensionalSDuality</code></td><td>6D duality</td><td><code>conditionalFourDimensionalSDuality</code></td></tr>
+          <tr><td><code>enhancedGaugeSymmetry</code></td><td>6D duality</td><td><code>qualifiedEnhancedGaugeMatch</code></td></tr>
+          <tr><td><code>heteroticSevenProposal</code></td><td>independent</td><td><code>sevenDimensionalK3Proposal</code></td></tr>
+          <tr><td><code>heteroticSevenLimit</code></td><td>6D duality; radius; proposal</td><td><code>orderedSevenDimensionalK3Limit</code></td></tr>
+          <tr><td><code>heteroticTypeIProposal</code></td><td>independent</td><td><code>qualifiedHeteroticTypeIDuality</code></td></tr>
+          <tr><td><code>scope</code></td><td>independent</td><td><code>unresolvedScope</code></td></tr>
+          <tr><td><code>completeAssessment</code></td><td>all twenty-two components</td><td><code>completePaperSynthesis</code></td></tr>
+        </tbody></table>
+
+        <p>The <code>Atom</code> and <code>ClaimId</code> ledgers share the following seventy-five names; the corresponding <code>StepId</code> sequence is shown beside them.</p>
+        <table><caption class="table-caption">All semantic claims and sourced steps</caption><thead><tr><th>Route</th><th>Claim sequence</th><th>Step sequence</th></tr></thead><tbody>
+          <tr><td>IIB</td><td><code>iibSetup</code>, <code>iibConjecture</code>, <code>iibCalculation</code>, <code>iibResult</code></td><td><code>stateIIBSetup</code>, <code>assumeIIBConjecture</code>, <code>supplyIIBCalculation</code>, <code>deriveIIBResult</code></td></tr>
+          <tr><td>RR provenance</td><td><code>rrChargeSetup</code>, <code>rrSeedAssumption</code>, <code>rrChargeCalculation</code>, <code>rrCompletionExpectation</code>, <code>rrChargeResult</code></td><td><code>stateRRChargeSetup</code>, <code>assumeRRSeed</code>, <code>supplyRRChargeCalculation</code>, <code>retainRRCompletionExpectation</code>, <code>deriveRRChargeResult</code></td></tr>
+          <tr><td>RR tower</td><td><code>rrTowerCalculation</code>, <code>rrTowerResult</code>, <code>rrTowerFormulaPackage</code></td><td><code>supplyRRTowerCalculation</code>, <code>deriveRRTowerResult</code>, <code>retainRRTowerFormulaPackage</code></td></tr>
+          <tr><td>Spectrum</td><td><code>spectrumCalculation</code>, <code>spectrumInterpretation</code>, <code>spectrumResult</code></td><td><code>supplySpectrumCalculation</code>, <code>supplySpectrumInterpretation</code>, <code>deriveSpectrumResult</code></td></tr>
+          <tr><td>KK identity</td><td><code>kaluzaKleinLocalSetup</code>, <code>kaluzaKleinCalculation</code>, <code>kaluzaKleinInterpretation</code>, <code>kaluzaKleinResult</code></td><td><code>stateKaluzaKleinLocalSetup</code>, <code>supplyKaluzaKleinCalculation</code>, <code>supplyKaluzaKleinInterpretation</code>, <code>deriveKaluzaKleinResult</code></td></tr>
+          <tr><td>Radius</td><td><code>radiusLocalSetup</code>, <code>radiusCalculation</code>, <code>radiusInterpretation</code>, <code>radiusResult</code></td><td><code>stateRadiusLocalSetup</code>, <code>supplyRadiusCalculation</code>, <code>supplyRadiusInterpretation</code>, <code>deriveRadiusResult</code></td></tr>
+          <tr><td>Lower U-duality</td><td><code>lowerUDualityLocalSetup</code>, <code>lowerDynamicsAssumption</code>, <code>lowerUDualityCalculation</code>, <code>lowerUDualityResult</code></td><td><code>stateLowerUDualityLocalSetup</code>, <code>assumeLowerDynamics</code>, <code>supplyLowerUDualityCalculation</code>, <code>deriveLowerUDualityResult</code></td></tr>
+          <tr><td>Infinity reduction</td><td><code>infinityCalculation</code>, <code>infinityResult</code></td><td><code>supplyInfinityCalculation</code>, <code>deriveInfinityResult</code></td></tr>
+          <tr><td>Seven-dimensional Type II</td><td><code>sevenTypeIICalculation</code>, <code>sevenTypeIIResult</code></td><td><code>supplySevenTypeIICalculation</code>, <code>deriveSevenTypeIIResult</code></td></tr>
+          <tr><td>Partially saturated states</td><td><code>partiallySaturatedLocalSetup</code>, <code>partiallySaturatedCalculation</code>, <code>partiallySaturatedResult</code></td><td><code>statePartiallySaturatedLocalSetup</code>, <code>supplyPartiallySaturatedCalculation</code>, <code>derivePartiallySaturatedResult</code></td></tr>
+          <tr><td>General Type II</td><td><code>generalTypeIICalculation</code>, <code>generalTypeIIResult</code></td><td><code>supplyGeneralTypeIICalculation</code>, <code>deriveGeneralTypeIIResult</code></td></tr>
+          <tr><td>Heterotic puzzle</td><td><code>heteroticPuzzleSetup</code>, <code>heteroticPuzzleCalculation</code>, <code>heteroticPuzzleAssessment</code>, <code>heteroticPuzzleResult</code></td><td><code>stateHeteroticPuzzleSetup</code>, <code>supplyHeteroticPuzzleCalculation</code>, <code>assessHeteroticPuzzle</code>, <code>deriveHeteroticPuzzleResult</code></td></tr>
+          <tr><td>Six-dimensional duality</td><td><code>sixDualitySetup</code>, <code>sixDualityConjecture</code>, <code>sixDualityCalculation</code>, <code>sixDualityResult</code></td><td><code>stateSixDualitySetup</code>, <code>assumeSixDualityConjecture</code>, <code>supplySixDualityCalculation</code>, <code>deriveSixDualityResult</code></td></tr>
+          <tr><td>Five-dimensional scaling</td><td><code>fiveScalingLocalSetup</code>, <code>fiveScalingCalculation</code>, <code>fiveScalingResult</code></td><td><code>stateFiveScalingLocalSetup</code>, <code>supplyFiveScalingCalculation</code>, <code>deriveFiveScalingResult</code></td></tr>
+          <tr><td>Five-dimensional states</td><td><code>fiveStateLocalSetup</code>, <code>fiveStateCalculation</code>, <code>fiveStateResult</code></td><td><code>stateFiveStateLocalSetup</code>, <code>supplyFiveStateCalculation</code>, <code>deriveFiveStateResult</code></td></tr>
+          <tr><td>Five-dimensional resolution</td><td><code>fiveResolutionInterpretation</code>, <code>fiveResolutionResult</code></td><td><code>supplyFiveResolutionInterpretation</code>, <code>deriveFiveResolutionResult</code></td></tr>
+          <tr><td>Four-dimensional S-duality</td><td><code>fourSDualityLocalSetup</code>, <code>fourSDualityCalculation</code>, <code>fourSDualityResult</code></td><td><code>stateFourSDualityLocalSetup</code>, <code>supplyFourSDualityCalculation</code>, <code>deriveFourSDualityResult</code></td></tr>
+          <tr><td>Gauge enhancement</td><td><code>gaugeLocalSetup</code>, <code>gaugeCalculation</code>, <code>gaugeLimitOrder</code>, <code>gaugeMechanismOpen</code>, <code>gaugeResult</code></td><td><code>stateGaugeLocalSetup</code>, <code>supplyGaugeCalculation</code>, <code>retainGaugeLimitOrder</code>, <code>retainGaugeMechanismOpen</code>, <code>deriveGaugeResult</code></td></tr>
+          <tr><td>Seven-dimensional proposal</td><td><code>sevenProposalSetup</code>, <code>sevenActionCalculation</code>, <code>sevenProposalResult</code></td><td><code>stateSevenProposalSetup</code>, <code>supplySevenActionCalculation</code>, <code>deriveSevenProposalResult</code></td></tr>
+          <tr><td>Seven-dimensional limit</td><td><code>sevenLimitLocalSetup</code>, <code>scaledK3Assumption</code>, <code>sevenLimitCalculation</code>, <code>sevenLimitResult</code></td><td><code>stateSevenLimitLocalSetup</code>, <code>assumeScaledK3Applicability</code>, <code>supplySevenLimitCalculation</code>, <code>deriveSevenLimitResult</code></td></tr>
+          <tr><td>Type I</td><td><code>typeISetup</code>, <code>typeIConjecture</code>, <code>typeICalculation</code>, <code>typeISpinorOpen</code>, <code>typeIE8Open</code>, <code>typeIResult</code></td><td><code>stateTypeISetup</code>, <code>assumeTypeIConjecture</code>, <code>supplyTypeICalculation</code>, <code>retainTypeISpinorOpen</code>, <code>retainTypeIE8Open</code>, <code>deriveTypeIResult</code></td></tr>
+          <tr><td>Scope</td><td><code>scopeAssessment</code></td><td><code>recordScopeAssessment</code></td></tr>
+          <tr><td>Complete synthesis</td><td><code>completeResult</code></td><td><code>assembleCompleteResult</code></td></tr>
+        </tbody></table>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (72)</h3><p class="identifier-run"><code>source_formula_retains_equation_momss</code>, <code>charge_quantization_and_saturation_rewrite_guho_as_momss</code>, <code>named_protected_rr_tower_output_does_not_supply_bps_mass_formulae</code>, <code>conjectured_type_iib_sl2z_and_t_duality_generate_conditional_u_duality</code>, <code>dilaton_independence_and_black_hole_expectation_establish_rr_charge_provenance</code>, <code>assumed_rr_bps_states_and_protected_mass_formula_supply_the_tower</code>, <code>rr_tower_retains_charge_conservation_and_all_charge_expectation</code>, <code>rr_tower_retains_selected_bps_mass_formulae</code>, <code>rr_tower_retains_bps_mass_source_formula</code>, <code>protected_tower_yields_sparse_spin_two_strong_coupling_spectrum</code>, <code>sparse_rr_tower_supports_eleven_dimensional_origin_only_through_identification</code>, <code>kaluza_klein_identification_retains_sparse_spectrum_obstruction</code>, <code>weyl_reduction_and_radius_scaling_conditionally_establish_decompactification</code>, <code>type_iia_limit_retains_radius_and_mass_formulae</code>, <code>u_duality_and_bps_mass_formula_establish_lower_dimensional_framework</code>, <code>maximally_split_reduction_makes_ns_ns_boundaries_exhaustive</code>, <code>sl5_weight_analysis_yields_two_maximal_and_two_partial_limits</code>, <code>half_bps_states_remain_stringy_but_decouple_in_the_eleven_dimensional_limit</code>, <code>u_duality_and_bps_masses_classify_maximal_type_ii_degenerations</code>, <code>complete_type_ii_classification_retains_dynamical_assumption_and_half_bps_test</code>, <code>central_charge_formula_exposes_but_does_not_solve_the_heterotic_puzzle</code>, <code>low_energy_map_supports_but_does_not_prove_string_string_duality</code>, <code>six_dimensional_duality_retains_exact_equivalence_obligation</code>, <code>six_dimensional_duality_and_t_duality_yield_large_type_iib_circle</code>, <code>three_charge_sectors_match_with_instanton_and_winding_exchanged</code>, <code>six_dimensional_duality_and_t_duality_resolve_the_five_dimensional_limit</code>, <code>five_dimensional_resolution_retains_compactification_scale_not_all_scale_control</code>, <code>exchanged_s_and_t_moduli_transfer_known_t_duality_to_conditional_s_duality</code>, <code>four_dimensional_route_retains_failed_direct_limit_and_orbifold_extension</code>, <code>lattice_and_k3_singularity_match_retains_the_missing_state_mechanism</code>, <code>enhanced_gauge_match_retains_collapsed_cycle_logic_and_limit_order</code>, <code>moduli_and_action_scaling_support_heterotic_seven_k3_proposal</code>, <code>action_reduction_and_duality_limit_support_eleven_dimensions_on_k3</code>, <code>heterotic_seven_limit_realizes_selected_order</code>, <code>source_certified_heterotic_order_does_not_supply_reversed_order</code>, <code>action_reduction_and_duality_limit_establish_ordered_k3_result</code>, <code>action_reduction_and_ordered_duality_limit_support_eleven_dimensions_on_k3</code>, <code>seven_dimensional_limit_retains_order_and_scaled_k3_assumption</code>, <code>action_scaling_supports_only_the_qualified_heterotic_type_i_proposal</code>, <code>type_i_proposal_retains_nine_eight_and_below_eight_distinctions</code>, <code>paper_scope_retains_unresolved_foundations_and_dynamics</code>, <code>complete_witten_1995_logic</code>, <code>protected_mass_tower_does_not_identify_kaluza_klein_states</code>, <code>vacuous_witten_tower_contracts_do_not_establish_origin</code>, <code>tower_identity_does_not_supply_the_coupling_radius_limit</code>, <code>radius_power_law_does_not_supply_weyl_and_mass_formula_chain</code>, <code>low_energy_action_matching_does_not_prove_quantum_duality</code>, <code>matched_enhancement_locus_does_not_supply_the_massless_state_mechanism</code>, <code>bps_degenerations_do_not_determine_the_complete_non_bps_theory</code>, <code>the_so32_type_i_proposal_does_not_supply_an_e8xE8_dual</code>, <code>continuous_supergravity_symmetry_does_not_supply_exact_string_duality</code>, <code>a_central_charge_bound_does_not_supply_a_charged_bps_state</code>, <code>protected_bps_masses_do_not_supply_the_dynamical_scale_assumption</code>, <code>fully_bps_degenerations_do_not_determine_partially_saturated_states</code>, <code>a_large_dual_circle_does_not_imply_weak_coupling_at_all_scales</code>, <code>matching_moduli_spaces_do_not_map_the_three_charge_sectors</code>, <code>action_scaling_does_not_supply_the_ordered_seven_dimensional_limit</code>, <code>heterotic_type_i_action_matching_does_not_supply_missing_spinor_states</code>, <code>kaluza_klein_tower_model_retains_witten_semantics</code>, <code>witten_local_data_realize_selected_compactification_setup</code>, <code>witten_source_inputs_realize_compactification_derivational_reduction</code>, <code>witten_source_inputs_realize_source_compactification_derivational_reduction</code>, <code>witten_source_inputs_make_shared_kaluza_klein_tower_route_applicable</code>, <code>witten_source_inputs_realize_structural_kaluza_klein_tower_origin_explanation</code>, <code>witten_source_inputs_realize_source_structural_kaluza_klein_tower_origin_explanation</code>, <code>witten_routes_make_shared_kaluza_klein_tower_route_applicable</code>, <code>witten_routes_establish_shared_kaluza_klein_tower_origin_evidence</code>, <code>witten_tower_origin_realizes_compactification_derivational_reduction</code>, <code>witten_routes_exhibit_nonvacuous_shared_kaluza_klein_tower_origin</code>, <code>kaluza_klein_tower_model_inputs_establish_theory_model_grounding</code>, <code>witten_routes_establish_grounded_shared_kaluza_klein_tower_evidence</code>, <code>grounded_witten_tower_evidence_transfers_every_shared_claim</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (26)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>rr_tower_result_atom_retains_selected_bps_mass_formula_package</code>, <code>type_iib_duality_route_is_semantically_realized</code>, <code>ramond_ramond_charge_provenance_route_is_semantically_realized</code>, <code>ramond_ramond_tower_route_is_semantically_realized</code>, <code>strong_coupling_spectrum_route_is_semantically_realized</code>, <code>kaluza_klein_identification_route_is_semantically_realized</code>, <code>strong_coupling_radius_route_is_semantically_realized</code>, <code>lower_dimensional_u_duality_route_is_semantically_realized</code>, <code>moduli_infinity_reduction_route_is_semantically_realized</code>, <code>seven_dimensional_type_ii_route_is_semantically_realized</code>, <code>partially_saturated_states_route_is_semantically_realized</code>, <code>lower_dimensional_type_ii_route_is_semantically_realized</code>, <code>heterotic_five_puzzle_route_is_semantically_realized</code>, <code>six_dimensional_string_duality_route_is_semantically_realized</code>, <code>heterotic_five_scaling_route_is_semantically_realized</code>, <code>heterotic_five_state_matching_route_is_semantically_realized</code>, <code>heterotic_five_resolution_route_is_semantically_realized</code>, <code>four_dimensional_s_duality_route_is_semantically_realized</code>, <code>enhanced_gauge_symmetry_route_is_semantically_realized</code>, <code>heterotic_seven_proposal_route_is_semantically_realized</code>, <code>heterotic_seven_limit_route_is_semantically_realized</code>, <code>heterotic_type_i_route_is_semantically_realized</code>, <code>scope_route_is_semantically_realized</code>, <code>complete_assessment_route_is_semantically_realized</code>, <code>route_semantic_realization_is_exhaustive</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (21)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>calculation_and_interpretation_contracts_are_independent_hypotheses</code>, <code>setups_assumptions_open_obligations_and_scope_are_independent_hypotheses</code>, <code>local_setups_and_scope_do_not_claim_unearned_predecessors</code>, <code>result_steps_apply_certified_outputs_and_independent_contracts</code>, <code>rr_tower_route_exposes_selected_bps_mass_formula_package</code>, <code>middle_result_steps_apply_certified_outputs_and_independent_contracts</code>, <code>late_result_steps_apply_certified_outputs_and_independent_contracts</code>, <code>lower_dimensional_analysis_retains_all_four_stages</code>, <code>five_dimensional_scaling_state_match_and_resolution_are_distinct</code>, <code>seven_dimensional_proposal_is_independent_before_ordered_derivation</code>, <code>dependent_routes_consume_certified_predecessor_outputs</code>, <code>complete_result_relies_on_every_substantive_route</code>, <code>duality_results_retain_conjectural_status</code>, <code>rr_results_retain_seed_and_completion_expectations</code>, <code>lower_type_ii_result_retains_dynamical_assumption</code>, <code>seven_dimensional_limit_retains_scaled_k3_assumption</code>, <code>complete_result_retains_open_mechanisms_and_scope</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (75)</h3><p class="identifier-run"><code>iibSetup</code>, <code>iibConjecture</code>, <code>iibCalculation</code>, <code>iibResult</code>, <code>rrChargeSetup</code>, <code>rrSeedAssumption</code>, <code>rrChargeCalculation</code>, <code>rrCompletionExpectation</code>, <code>rrChargeResult</code>, <code>rrTowerCalculation</code>, <code>rrTowerResult</code>, <code>rrTowerFormulaPackage</code>, <code>spectrumCalculation</code>, <code>spectrumInterpretation</code>, <code>spectrumResult</code>, <code>kaluzaKleinLocalSetup</code>, <code>kaluzaKleinCalculation</code>, <code>kaluzaKleinInterpretation</code>, <code>kaluzaKleinResult</code>, <code>radiusLocalSetup</code>, <code>radiusCalculation</code>, <code>radiusInterpretation</code>, <code>radiusResult</code>, <code>lowerUDualityLocalSetup</code>, <code>lowerDynamicsAssumption</code>, <code>lowerUDualityCalculation</code>, <code>lowerUDualityResult</code>, <code>infinityCalculation</code>, <code>infinityResult</code>, <code>sevenTypeIICalculation</code>, <code>sevenTypeIIResult</code>, <code>partiallySaturatedLocalSetup</code>, <code>partiallySaturatedCalculation</code>, <code>partiallySaturatedResult</code>, <code>generalTypeIICalculation</code>, <code>generalTypeIIResult</code>, <code>heteroticPuzzleSetup</code>, <code>heteroticPuzzleCalculation</code>, <code>heteroticPuzzleAssessment</code>, <code>heteroticPuzzleResult</code>, <code>sixDualitySetup</code>, <code>sixDualityConjecture</code>, <code>sixDualityCalculation</code>, <code>sixDualityResult</code>, <code>fiveScalingLocalSetup</code>, <code>fiveScalingCalculation</code>, <code>fiveScalingResult</code>, <code>fiveStateLocalSetup</code>, <code>fiveStateCalculation</code>, <code>fiveStateResult</code>, <code>fiveResolutionInterpretation</code>, <code>fiveResolutionResult</code>, <code>fourSDualityLocalSetup</code>, <code>fourSDualityCalculation</code>, <code>fourSDualityResult</code>, <code>gaugeLocalSetup</code>, <code>gaugeCalculation</code>, <code>gaugeLimitOrder</code>, <code>gaugeMechanismOpen</code>, <code>gaugeResult</code>, <code>sevenProposalSetup</code>, <code>sevenActionCalculation</code>, <code>sevenProposalResult</code>, <code>sevenLimitLocalSetup</code>, <code>scaledK3Assumption</code>, <code>sevenLimitCalculation</code>, <code>sevenLimitResult</code>, <code>typeISetup</code>, <code>typeIConjecture</code>, <code>typeICalculation</code>, <code>typeISpinorOpen</code>, <code>typeIE8Open</code>, <code>typeIResult</code>, <code>scopeAssessment</code>, <code>completeResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (75)</h3><p class="identifier-run"><code>iibSetup</code>, <code>iibConjecture</code>, <code>iibCalculation</code>, <code>iibResult</code>, <code>rrChargeSetup</code>, <code>rrSeedAssumption</code>, <code>rrChargeCalculation</code>, <code>rrCompletionExpectation</code>, <code>rrChargeResult</code>, <code>rrTowerCalculation</code>, <code>rrTowerResult</code>, <code>rrTowerFormulaPackage</code>, <code>spectrumCalculation</code>, <code>spectrumInterpretation</code>, <code>spectrumResult</code>, <code>kaluzaKleinLocalSetup</code>, <code>kaluzaKleinCalculation</code>, <code>kaluzaKleinInterpretation</code>, <code>kaluzaKleinResult</code>, <code>radiusLocalSetup</code>, <code>radiusCalculation</code>, <code>radiusInterpretation</code>, <code>radiusResult</code>, <code>lowerUDualityLocalSetup</code>, <code>lowerDynamicsAssumption</code>, <code>lowerUDualityCalculation</code>, <code>lowerUDualityResult</code>, <code>infinityCalculation</code>, <code>infinityResult</code>, <code>sevenTypeIICalculation</code>, <code>sevenTypeIIResult</code>, <code>partiallySaturatedLocalSetup</code>, <code>partiallySaturatedCalculation</code>, <code>partiallySaturatedResult</code>, <code>generalTypeIICalculation</code>, <code>generalTypeIIResult</code>, <code>heteroticPuzzleSetup</code>, <code>heteroticPuzzleCalculation</code>, <code>heteroticPuzzleAssessment</code>, <code>heteroticPuzzleResult</code>, <code>sixDualitySetup</code>, <code>sixDualityConjecture</code>, <code>sixDualityCalculation</code>, <code>sixDualityResult</code>, <code>fiveScalingLocalSetup</code>, <code>fiveScalingCalculation</code>, <code>fiveScalingResult</code>, <code>fiveStateLocalSetup</code>, <code>fiveStateCalculation</code>, <code>fiveStateResult</code>, <code>fiveResolutionInterpretation</code>, <code>fiveResolutionResult</code>, <code>fourSDualityLocalSetup</code>, <code>fourSDualityCalculation</code>, <code>fourSDualityResult</code>, <code>gaugeLocalSetup</code>, <code>gaugeCalculation</code>, <code>gaugeLimitOrder</code>, <code>gaugeMechanismOpen</code>, <code>gaugeResult</code>, <code>sevenProposalSetup</code>, <code>sevenActionCalculation</code>, <code>sevenProposalResult</code>, <code>sevenLimitLocalSetup</code>, <code>scaledK3Assumption</code>, <code>sevenLimitCalculation</code>, <code>sevenLimitResult</code>, <code>typeISetup</code>, <code>typeIConjecture</code>, <code>typeICalculation</code>, <code>typeISpinorOpen</code>, <code>typeIE8Open</code>, <code>typeIResult</code>, <code>scopeAssessment</code>, <code>completeResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (75)</h3><p class="identifier-run"><code>stateIIBSetup</code>, <code>assumeIIBConjecture</code>, <code>supplyIIBCalculation</code>, <code>deriveIIBResult</code>, <code>stateRRChargeSetup</code>, <code>assumeRRSeed</code>, <code>supplyRRChargeCalculation</code>, <code>retainRRCompletionExpectation</code>, <code>deriveRRChargeResult</code>, <code>supplyRRTowerCalculation</code>, <code>deriveRRTowerResult</code>, <code>retainRRTowerFormulaPackage</code>, <code>supplySpectrumCalculation</code>, <code>supplySpectrumInterpretation</code>, <code>deriveSpectrumResult</code>, <code>stateKaluzaKleinLocalSetup</code>, <code>supplyKaluzaKleinCalculation</code>, <code>supplyKaluzaKleinInterpretation</code>, <code>deriveKaluzaKleinResult</code>, <code>stateRadiusLocalSetup</code>, <code>supplyRadiusCalculation</code>, <code>supplyRadiusInterpretation</code>, <code>deriveRadiusResult</code>, <code>stateLowerUDualityLocalSetup</code>, <code>assumeLowerDynamics</code>, <code>supplyLowerUDualityCalculation</code>, <code>deriveLowerUDualityResult</code>, <code>supplyInfinityCalculation</code>, <code>deriveInfinityResult</code>, <code>supplySevenTypeIICalculation</code>, <code>deriveSevenTypeIIResult</code>, <code>statePartiallySaturatedLocalSetup</code>, <code>supplyPartiallySaturatedCalculation</code>, <code>derivePartiallySaturatedResult</code>, <code>supplyGeneralTypeIICalculation</code>, <code>deriveGeneralTypeIIResult</code>, <code>stateHeteroticPuzzleSetup</code>, <code>supplyHeteroticPuzzleCalculation</code>, <code>assessHeteroticPuzzle</code>, <code>deriveHeteroticPuzzleResult</code>, <code>stateSixDualitySetup</code>, <code>assumeSixDualityConjecture</code>, <code>supplySixDualityCalculation</code>, <code>deriveSixDualityResult</code>, <code>stateFiveScalingLocalSetup</code>, <code>supplyFiveScalingCalculation</code>, <code>deriveFiveScalingResult</code>, <code>stateFiveStateLocalSetup</code>, <code>supplyFiveStateCalculation</code>, <code>deriveFiveStateResult</code>, <code>supplyFiveResolutionInterpretation</code>, <code>deriveFiveResolutionResult</code>, <code>stateFourSDualityLocalSetup</code>, <code>supplyFourSDualityCalculation</code>, <code>deriveFourSDualityResult</code>, <code>stateGaugeLocalSetup</code>, <code>supplyGaugeCalculation</code>, <code>retainGaugeLimitOrder</code>, <code>retainGaugeMechanismOpen</code>, <code>deriveGaugeResult</code>, <code>stateSevenProposalSetup</code>, <code>supplySevenActionCalculation</code>, <code>deriveSevenProposalResult</code>, <code>stateSevenLimitLocalSetup</code>, <code>assumeScaledK3Applicability</code>, <code>supplySevenLimitCalculation</code>, <code>deriveSevenLimitResult</code>, <code>stateTypeISetup</code>, <code>assumeTypeIConjecture</code>, <code>supplyTypeICalculation</code>, <code>retainTypeISpinorOpen</code>, <code>retainTypeIE8Open</code>, <code>deriveTypeIResult</code>, <code>recordScopeAssessment</code>, <code>assembleCompleteResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (23)</h3><p class="identifier-run"><code>typeIIBDuality</code>, <code>ramondRamondChargeProvenance</code>, <code>ramondRamondTower</code>, <code>strongCouplingSpectrum</code>, <code>kaluzaKleinIdentification</code>, <code>strongCouplingRadius</code>, <code>lowerDimensionalUDuality</code>, <code>moduliInfinityReduction</code>, <code>sevenDimensionalTypeII</code>, <code>partiallySaturatedStates</code>, <code>lowerDimensionalTypeII</code>, <code>heteroticFivePuzzle</code>, <code>sixDimensionalStringDuality</code>, <code>heteroticFiveScaling</code>, <code>heteroticFiveStateMatching</code>, <code>heteroticFiveResolution</code>, <code>fourDimensionalSDuality</code>, <code>enhancedGaugeSymmetry</code>, <code>heteroticSevenProposal</code>, <code>heteroticSevenLimit</code>, <code>heteroticTypeIProposal</code>, <code>scope</code>, <code>completeAssessment</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (23)</h3><p class="identifier-run"><code>conjecturalTypeIIBDuality</code>, <code>ramondRamondChargeQuantization</code>, <code>protectedRamondRamondTower</code>, <code>sparseStrongCouplingSpectrum</code>, <code>nonperturbativeKaluzaKleinIdentification</code>, <code>paperLocalDecompactificationCalculation</code>, <code>lowerDimensionalUDualityMassFramework</code>, <code>maximallySplitBoundaryReduction</code>, <code>explicitSevenDimensionalClassification</code>, <code>partiallySaturatedStateTest</code>, <code>generalDynkinDegenerationClassification</code>, <code>unresolvedHeteroticInstantonSector</code>, <code>conjecturalStringStringDuality</code>, <code>fiveDimensionalScalingLimit</code>, <code>fiveDimensionalChargeSectorMatch</code>, <code>fiveDimensionalDualDescription</code>, <code>conditionalFourDimensionalSDuality</code>, <code>qualifiedEnhancedGaugeMatch</code>, <code>sevenDimensionalK3Proposal</code>, <code>orderedSevenDimensionalK3Limit</code>, <code>qualifiedHeteroticTypeIDuality</code>, <code>unresolvedScope</code>, <code>completePaperSynthesis</code></p></div>
+      </section>
+    </section>
+
+      <section id="theorem-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Checked theorem and non-implication inventory</h2></div>
+
+        <h3>Primary semantic theorems</h3>
+        <p><code>conjectured_type_iib_sl2z_and_t_duality_generate_conditional_u_duality</code>; <code>dilaton_independence_and_black_hole_expectation_establish_rr_charge_provenance</code>; <code>assumed_rr_bps_states_and_protected_mass_formula_supply_the_tower</code>; <code>rr_tower_retains_charge_conservation_and_all_charge_expectation</code>; <code>rr_tower_retains_selected_bps_mass_formulae</code>; <code>rr_tower_retains_bps_mass_source_formula</code>; <code>protected_tower_yields_sparse_spin_two_strong_coupling_spectrum</code>; <code>sparse_rr_tower_supports_eleven_dimensional_origin_only_through_identification</code>; <code>kaluza_klein_identification_retains_sparse_spectrum_obstruction</code>; <code>weyl_reduction_and_radius_scaling_conditionally_establish_decompactification</code>; <code>type_iia_limit_retains_radius_and_mass_formulae</code>.</p>
+        <p><code>source_formula_retains_equation_momss</code>; <code>charge_quantization_and_saturation_rewrite_guho_as_momss</code>.</p>
+        <p><code>u_duality_and_bps_mass_formula_establish_lower_dimensional_framework</code>; <code>maximally_split_reduction_makes_ns_ns_boundaries_exhaustive</code>; <code>sl5_weight_analysis_yields_two_maximal_and_two_partial_limits</code>; <code>half_bps_states_remain_stringy_but_decouple_in_the_eleven_dimensional_limit</code>; <code>u_duality_and_bps_masses_classify_maximal_type_ii_degenerations</code>; <code>complete_type_ii_classification_retains_dynamical_assumption_and_half_bps_test</code>.</p>
+        <p><code>central_charge_formula_exposes_but_does_not_solve_the_heterotic_puzzle</code>; <code>low_energy_map_supports_but_does_not_prove_string_string_duality</code>; <code>six_dimensional_duality_retains_exact_equivalence_obligation</code>; <code>six_dimensional_duality_and_t_duality_yield_large_type_iib_circle</code>; <code>three_charge_sectors_match_with_instanton_and_winding_exchanged</code>; <code>six_dimensional_duality_and_t_duality_resolve_the_five_dimensional_limit</code>; <code>five_dimensional_resolution_retains_compactification_scale_not_all_scale_control</code>.</p>
+        <p><code>exchanged_s_and_t_moduli_transfer_known_t_duality_to_conditional_s_duality</code>; <code>four_dimensional_route_retains_failed_direct_limit_and_orbifold_extension</code>; <code>lattice_and_k3_singularity_match_retains_the_missing_state_mechanism</code>; <code>enhanced_gauge_match_retains_collapsed_cycle_logic_and_limit_order</code>; <code>moduli_and_action_scaling_support_heterotic_seven_k3_proposal</code>; <code>action_reduction_and_duality_limit_support_eleven_dimensions_on_k3</code>; <code>seven_dimensional_limit_retains_order_and_scaled_k3_assumption</code>; <code>action_scaling_supports_only_the_qualified_heterotic_type_i_proposal</code>; <code>type_i_proposal_retains_nine_eight_and_below_eight_distinctions</code>; <code>paper_scope_retains_unresolved_foundations_and_dynamics</code>; <code>complete_witten_1995_logic</code>.</p>
+
+        <h3>Seventeen finite countermodels</h3>
+        <p><code>named_protected_rr_tower_output_does_not_supply_bps_mass_formulae</code>; <code>protected_mass_tower_does_not_identify_kaluza_klein_states</code>; <code>vacuous_witten_tower_contracts_do_not_establish_origin</code>; <code>tower_identity_does_not_supply_the_coupling_radius_limit</code>; <code>radius_power_law_does_not_supply_weyl_and_mass_formula_chain</code>; <code>low_energy_action_matching_does_not_prove_quantum_duality</code>; <code>matched_enhancement_locus_does_not_supply_the_massless_state_mechanism</code>; <code>bps_degenerations_do_not_determine_the_complete_non_bps_theory</code>; <code>the_so32_type_i_proposal_does_not_supply_an_e8xE8_dual</code>; <code>continuous_supergravity_symmetry_does_not_supply_exact_string_duality</code>; <code>a_central_charge_bound_does_not_supply_a_charged_bps_state</code>; <code>protected_bps_masses_do_not_supply_the_dynamical_scale_assumption</code>; <code>fully_bps_degenerations_do_not_determine_partially_saturated_states</code>; <code>a_large_dual_circle_does_not_imply_weak_coupling_at_all_scales</code>; <code>matching_moduli_spaces_do_not_map_the_three_charge_sectors</code>; <code>action_scaling_does_not_supply_the_ordered_seven_dimensional_limit</code>; <code>heterotic_type_i_action_matching_does_not_supply_missing_spinor_states</code>.</p>
+        <p>These are value-level witnesses, not truth tables. They retain positive coupling and coefficient, nonzero integer RR charge and <code>M = c |n| / lambda</code>, finite-radius KK mass matching, inverse-coupling action matches, enhancement/moduli loci, BPS and probe-scale data, the three charge sectors, gauge ranks, and heterotic/type-I multiplicities. The failed conclusions are precisely the missing state identity, unbounded-radius limit, exact duality, microscopic massless mechanism, non-BPS or all-scale control, ordered limit, or spinor-spectrum input.</p>
+
+        <h3>Shared Kaluza-Klein adapter</h3>
+        <p>The route/result compatibility adapter is terminal-only: <code>KaluzaKleinOriginResult</code> is retained by <code>SupportedElevenDimensionalTowerOrigin</code>, and those consumers recover direct tower and origin evidence from it. Grounding separately requires the selected setup derived from local reduction data and consumes no tower output. The ordinary source-input reduction applies the RR and KK calculations before state identification and stops before origin interpretation. <code>witten_source_inputs_realize_source_compactification_derivational_reduction</code> repeats that raw derivation while retaining the distinct token <code>rrBpsSparseSpectrumAndKaluzaKleinIdentification</code>; neither reduction uses the later radius/decompactification route. The origin explanation instead uses <code>witten_source_inputs_make_shared_kaluza_klein_tower_route_applicable</code>, <code>witten_source_inputs_realize_structural_kaluza_klein_tower_origin_explanation</code>, and <code>witten_source_inputs_realize_source_structural_kaluza_klein_tower_origin_explanation</code>; its distinct source token includes origin interpretation but still excludes radius scaling. The checked theorems are <code>kaluza_klein_tower_model_retains_witten_semantics</code>; <code>witten_local_data_realize_selected_compactification_setup</code>; <code>witten_source_inputs_realize_compactification_derivational_reduction</code>; <code>witten_source_inputs_realize_source_compactification_derivational_reduction</code>; <code>witten_source_inputs_make_shared_kaluza_klein_tower_route_applicable</code>; <code>witten_source_inputs_realize_structural_kaluza_klein_tower_origin_explanation</code>; <code>witten_source_inputs_realize_source_structural_kaluza_klein_tower_origin_explanation</code>; <code>witten_routes_make_shared_kaluza_klein_tower_route_applicable</code>; <code>witten_routes_establish_shared_kaluza_klein_tower_origin_evidence</code>; <code>witten_tower_origin_realizes_compactification_derivational_reduction</code>; <code>witten_routes_exhibit_nonvacuous_shared_kaluza_klein_tower_origin</code>; <code>kaluza_klein_tower_model_inputs_establish_theory_model_grounding</code>; <code>witten_routes_establish_grounded_shared_kaluza_klein_tower_evidence</code>; <code>grounded_witten_tower_evidence_transfers_every_shared_claim</code>.</p>
+
+        <h3>Source-map audits</h3>
+        <p><code>argument_wellFormed</code>; <code>argument_auditable</code>; <code>routes_wellFormed</code>; <code>routes_have_exact_predecessor_graph</code>; <code>calculation_and_interpretation_contracts_are_independent_hypotheses</code>; <code>setups_assumptions_open_obligations_and_scope_are_independent_hypotheses</code>; <code>local_setups_and_scope_do_not_claim_unearned_predecessors</code>; <code>result_steps_apply_certified_outputs_and_independent_contracts</code>; <code>rr_tower_route_exposes_selected_bps_mass_formula_package</code>; <code>middle_result_steps_apply_certified_outputs_and_independent_contracts</code>; <code>late_result_steps_apply_certified_outputs_and_independent_contracts</code>; <code>lower_dimensional_analysis_retains_all_four_stages</code>; <code>five_dimensional_scaling_state_match_and_resolution_are_distinct</code>; <code>seven_dimensional_proposal_is_independent_before_ordered_derivation</code>; <code>dependent_routes_consume_certified_predecessor_outputs</code>; <code>complete_result_relies_on_every_substantive_route</code>; <code>duality_results_retain_conjectural_status</code>; <code>rr_results_retain_seed_and_completion_expectations</code>; <code>lower_type_ii_result_retains_dynamical_assumption</code>; <code>seven_dimensional_limit_retains_scaled_k3_assumption</code>; <code>complete_result_retains_open_mechanisms_and_scope</code>.</p>
+
+        <h3>Semantic coverage</h3>
+        <p><code>every_source_claim_has_semantics</code>; <code>rr_tower_result_atom_retains_selected_bps_mass_formula_package</code>; <code>type_iib_duality_route_is_semantically_realized</code>; <code>ramond_ramond_charge_provenance_route_is_semantically_realized</code>; <code>ramond_ramond_tower_route_is_semantically_realized</code>; <code>strong_coupling_spectrum_route_is_semantically_realized</code>; <code>kaluza_klein_identification_route_is_semantically_realized</code>; <code>strong_coupling_radius_route_is_semantically_realized</code>; <code>lower_dimensional_u_duality_route_is_semantically_realized</code>; <code>moduli_infinity_reduction_route_is_semantically_realized</code>; <code>seven_dimensional_type_ii_route_is_semantically_realized</code>; <code>partially_saturated_states_route_is_semantically_realized</code>; <code>lower_dimensional_type_ii_route_is_semantically_realized</code>.</p>
+        <p><code>heterotic_five_puzzle_route_is_semantically_realized</code>; <code>six_dimensional_string_duality_route_is_semantically_realized</code>; <code>heterotic_five_scaling_route_is_semantically_realized</code>; <code>heterotic_five_state_matching_route_is_semantically_realized</code>; <code>heterotic_five_resolution_route_is_semantically_realized</code>; <code>four_dimensional_s_duality_route_is_semantically_realized</code>; <code>enhanced_gauge_symmetry_route_is_semantically_realized</code>; <code>heterotic_seven_proposal_route_is_semantically_realized</code>; <code>heterotic_seven_limit_route_is_semantically_realized</code>; <code>heterotic_type_i_route_is_semantically_realized</code>; <code>scope_route_is_semantically_realized</code>; <code>complete_assessment_route_is_semantically_realized</code>; <code>route_semantic_realization_is_exhaustive</code>.</p>
+
+        <div class="logic-note"><h3>Machine-checked boundary</h3><p>Every source claim has proposition-valued semantics. Independent routes derive outputs from ordered sound steps. Dependent routes certify their full transitive dependency graph, while every nonempty step reopens its declared <code>ClaimsHold</code> map and applies the matching paper-local theorem. The complete route reconstructs its synthesis from all twenty-two substantive predecessor claims rather than replaying route-certificate outputs. All theorem axiom audits are registered in the repository formal-logic check.</p></div>
+        <h3>Bibliographic record</h3><p>E. Witten, <em>String Theory Dynamics in Various Dimensions</em>, arXiv:hep-th/9503124v2 (1995).</p>
+      </section>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="typeIIBDuality">
+        <h3 data-route-field="identifier"><code>typeIIBDuality</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conjecturalTypeIIBDuality</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateIIBSetup</code>, <code>assumeIIBConjecture</code>, <code>supplyIIBCalculation</code>, <code>deriveIIBResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>iibResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="ramondRamondChargeProvenance">
+        <h3 data-route-field="identifier"><code>ramondRamondChargeProvenance</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>ramondRamondChargeQuantization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRRChargeSetup</code>, <code>assumeRRSeed</code>, <code>supplyRRChargeCalculation</code>, <code>retainRRCompletionExpectation</code>, <code>deriveRRChargeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>rrChargeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="ramondRamondTower">
+        <h3 data-route-field="identifier"><code>ramondRamondTower</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>protectedRamondRamondTower</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>ramondRamondChargeProvenance</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyRRTowerCalculation</code>, <code>deriveRRTowerResult</code>, <code>retainRRTowerFormulaPackage</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>rrTowerFormulaPackage</code>, <code>rrTowerResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="strongCouplingSpectrum">
+        <h3 data-route-field="identifier"><code>strongCouplingSpectrum</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>sparseStrongCouplingSpectrum</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>ramondRamondTower</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplySpectrumCalculation</code>, <code>supplySpectrumInterpretation</code>, <code>deriveSpectrumResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>spectrumResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="kaluzaKleinIdentification">
+        <h3 data-route-field="identifier"><code>kaluzaKleinIdentification</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>nonperturbativeKaluzaKleinIdentification</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>ramondRamondTower</code>, <code>strongCouplingSpectrum</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateKaluzaKleinLocalSetup</code>, <code>supplyKaluzaKleinCalculation</code>, <code>supplyKaluzaKleinInterpretation</code>, <code>deriveKaluzaKleinResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>kaluzaKleinResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="strongCouplingRadius">
+        <h3 data-route-field="identifier"><code>strongCouplingRadius</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>paperLocalDecompactificationCalculation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>kaluzaKleinIdentification</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRadiusLocalSetup</code>, <code>supplyRadiusCalculation</code>, <code>supplyRadiusInterpretation</code>, <code>deriveRadiusResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>radiusResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="lowerDimensionalUDuality">
+        <h3 data-route-field="identifier"><code>lowerDimensionalUDuality</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>lowerDimensionalUDualityMassFramework</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>typeIIBDuality</code>, <code>strongCouplingRadius</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateLowerUDualityLocalSetup</code>, <code>assumeLowerDynamics</code>, <code>supplyLowerUDualityCalculation</code>, <code>deriveLowerUDualityResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>lowerUDualityResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="moduliInfinityReduction">
+        <h3 data-route-field="identifier"><code>moduliInfinityReduction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>maximallySplitBoundaryReduction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>lowerDimensionalUDuality</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyInfinityCalculation</code>, <code>deriveInfinityResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>infinityResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="sevenDimensionalTypeII">
+        <h3 data-route-field="identifier"><code>sevenDimensionalTypeII</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>explicitSevenDimensionalClassification</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>moduliInfinityReduction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplySevenTypeIICalculation</code>, <code>deriveSevenTypeIIResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>sevenTypeIIResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="partiallySaturatedStates">
+        <h3 data-route-field="identifier"><code>partiallySaturatedStates</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>partiallySaturatedStateTest</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>sevenDimensionalTypeII</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePartiallySaturatedLocalSetup</code>, <code>supplyPartiallySaturatedCalculation</code>, <code>derivePartiallySaturatedResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>partiallySaturatedResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="lowerDimensionalTypeII">
+        <h3 data-route-field="identifier"><code>lowerDimensionalTypeII</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>generalDynkinDegenerationClassification</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>moduliInfinityReduction</code>, <code>sevenDimensionalTypeII</code>, <code>partiallySaturatedStates</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyGeneralTypeIICalculation</code>, <code>deriveGeneralTypeIIResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>generalTypeIIResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="heteroticFivePuzzle">
+        <h3 data-route-field="identifier"><code>heteroticFivePuzzle</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>unresolvedHeteroticInstantonSector</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateHeteroticPuzzleSetup</code>, <code>supplyHeteroticPuzzleCalculation</code>, <code>assessHeteroticPuzzle</code>, <code>deriveHeteroticPuzzleResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>heteroticPuzzleResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="sixDimensionalStringDuality">
+        <h3 data-route-field="identifier"><code>sixDimensionalStringDuality</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conjecturalStringStringDuality</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSixDualitySetup</code>, <code>assumeSixDualityConjecture</code>, <code>supplySixDualityCalculation</code>, <code>deriveSixDualityResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>sixDualityResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="heteroticFiveScaling">
+        <h3 data-route-field="identifier"><code>heteroticFiveScaling</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>fiveDimensionalScalingLimit</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>heteroticFivePuzzle</code>, <code>sixDimensionalStringDuality</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFiveScalingLocalSetup</code>, <code>supplyFiveScalingCalculation</code>, <code>deriveFiveScalingResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>fiveScalingResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="heteroticFiveStateMatching">
+        <h3 data-route-field="identifier"><code>heteroticFiveStateMatching</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>fiveDimensionalChargeSectorMatch</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>heteroticFiveScaling</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFiveStateLocalSetup</code>, <code>supplyFiveStateCalculation</code>, <code>deriveFiveStateResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>fiveStateResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="heteroticFiveResolution">
+        <h3 data-route-field="identifier"><code>heteroticFiveResolution</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>fiveDimensionalDualDescription</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>heteroticFiveScaling</code>, <code>heteroticFiveStateMatching</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyFiveResolutionInterpretation</code>, <code>deriveFiveResolutionResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>fiveResolutionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="fourDimensionalSDuality">
+        <h3 data-route-field="identifier"><code>fourDimensionalSDuality</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conditionalFourDimensionalSDuality</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>sixDimensionalStringDuality</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFourSDualityLocalSetup</code>, <code>supplyFourSDualityCalculation</code>, <code>deriveFourSDualityResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>fourSDualityResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="enhancedGaugeSymmetry">
+        <h3 data-route-field="identifier"><code>enhancedGaugeSymmetry</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedEnhancedGaugeMatch</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>sixDimensionalStringDuality</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateGaugeLocalSetup</code>, <code>supplyGaugeCalculation</code>, <code>retainGaugeLimitOrder</code>, <code>retainGaugeMechanismOpen</code>, <code>deriveGaugeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>gaugeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="heteroticSevenProposal">
+        <h3 data-route-field="identifier"><code>heteroticSevenProposal</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>sevenDimensionalK3Proposal</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSevenProposalSetup</code>, <code>supplySevenActionCalculation</code>, <code>deriveSevenProposalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>sevenProposalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="heteroticSevenLimit">
+        <h3 data-route-field="identifier"><code>heteroticSevenLimit</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>orderedSevenDimensionalK3Limit</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>sixDimensionalStringDuality</code>, <code>strongCouplingRadius</code>, <code>heteroticSevenProposal</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSevenLimitLocalSetup</code>, <code>assumeScaledK3Applicability</code>, <code>supplySevenLimitCalculation</code>, <code>deriveSevenLimitResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>sevenLimitResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="heteroticTypeIProposal">
+        <h3 data-route-field="identifier"><code>heteroticTypeIProposal</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedHeteroticTypeIDuality</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateTypeISetup</code>, <code>assumeTypeIConjecture</code>, <code>supplyTypeICalculation</code>, <code>retainTypeISpinorOpen</code>, <code>retainTypeIE8Open</code>, <code>deriveTypeIResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>typeIResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scope">
+        <h3 data-route-field="identifier"><code>scope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>unresolvedScope</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>recordScopeAssessment</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopeAssessment</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeAssessment">
+        <h3 data-route-field="identifier"><code>completeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperSynthesis</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>typeIIBDuality</code>, <code>ramondRamondChargeProvenance</code>, <code>ramondRamondTower</code>, <code>strongCouplingSpectrum</code>, <code>kaluzaKleinIdentification</code>, <code>strongCouplingRadius</code>, <code>lowerDimensionalUDuality</code>, <code>moduliInfinityReduction</code>, <code>sevenDimensionalTypeII</code>, <code>partiallySaturatedStates</code>, <code>lowerDimensionalTypeII</code>, <code>heteroticFivePuzzle</code>, <code>sixDimensionalStringDuality</code>, <code>heteroticFiveScaling</code>, <code>heteroticFiveStateMatching</code>, <code>heteroticFiveResolution</code>, <code>fourDimensionalSDuality</code>, <code>enhancedGaugeSymmetry</code>, <code>heteroticSevenProposal</code>, <code>heteroticSevenLimit</code>, <code>heteroticTypeIProposal</code>, <code>scope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition preserves twenty-three routes, seventy-five claims and sourced steps, separate RR provenance/tower/spectrum/KK/radius stages, the value-level RR/BPS mass spine as a distinct checked route output, the value-level Weyl/radius/KK-mass chain, a direct source-input compactification reduction, four lower-dimensional Type II stages, the three-stage five-dimensional heterotic argument, independent seven-dimensional proposal and ordered limit, seventeen countermodels, premise-aware transitive semantic coverage, and the output-led shared origin adapter.<div class="footer-files"><a href="../../PhysicsLogic/Papers/WittenStringDynamics1995.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/WittenStringDynamics1995/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/WittenStringDynamics1995/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>Return to reading</button>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

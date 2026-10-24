@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Seiberg's 1994 electric-magnetic duality paper.">
+  <title>Electric-Magnetic Duality in Supersymmetric Non-Abelian Gauge Theories — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 155</span></div>
+      <p class="kicker">Formal reconstruction · magnetic rank, operator dictionary, superpotential, six anomaly matches, conditional conformal window, dual of the dual, one-flavor mass flow, exceptional boundary, and grounded conjectural assessment</p>
+      <h1>Electric-Magnetic Duality in Supersymmetric Non-Abelian Gauge Theories</h1>
+      <p class="subtitle">Five distinct consistency routes support one infrared duality conjecture—without turning anomaly matching, involution, deformation flow, or unitarity compatibility into a proof</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> N. Seiberg</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.SeibergDuality1994</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">Electric SU(N<sub>c</sub>) SQCD with N<sub>f</sub> flavors is paired conjecturally with a magnetic SU(N<sub>f</sub>−N<sub>c</sub>) description containing magnetic quarks, elementary mesons, and a cubic meson–quark superpotential. The proposed operator dictionary matches meson and baryon Abelian charges and non-Abelian representations; the superpotential contracts to a singlet, has zero baryon number, and R charge two. Six displayed continuous anomalies agree. Assuming an interacting fixed point, the superconformal meson dimension and imported scalar unitarity bound give 3N<sub>c</sub> ≤ 2N<sub>f</sub>. Dualizing a second time returns rank N<sub>c</sub> and integrates the extra mesons back to the electric composite. Turning on one flavor mass forces a magnetic condensate; imported one-color Higgsing and calculated heavy-field reduction produce the expected N<sub>f</sub>−1 theory and magnetic rank lowered by one. The N<sub>f</sub>=N<sub>c</sub>+2 boundary still requires an instanton calculation. The final grounded assessment conjoins these checks with the duality proposal while retaining that fixed-point existence and exact duality are not proved.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">6 routes · 38 semantic claims · 38 sourced steps · 26 premise-free source contracts · 12 exact semantic joins · 5 consistency routes · 5 directly conjecture-tagged steps · 3 imported-result steps · 1 deformation argument · 3 open-obligation steps · 1 shared mass-deformation adapter · 7 formal countermodels · 7 premise/dependency audits · 5 inherited-status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The magnetic description is not introduced as a derived theorem. It is a proposed infrared representation with gauge rank N<sub>f</sub>−N<sub>c</sub>, magnetic quarks, elementary mesons, a baryon map, and superpotential W=Mq q̃. Lean calculates the Abelian charges, representation contractions, and superpotential quantum numbers and assembles the dictionary. The source map preserves the conjectural field identification on which this calculation rests.</p>
+        <p>Four further tests remain logically separate. Electric and magnetic matter reproduce the same six continuous anomaly coefficients. A fixed-point expectation, imported superconformal dimension relation, and imported scalar unitarity bound imply only the lower conformal-window constraint. A second dual rank map and meson F terms recover the electric field content. A one-flavor mass deformation gives a nonzero magnetic condensate, imported Higgsing by one color, N<sub>f</sub>−1 light flavors, and the reduced cubic superpotential. None of these results alone proves duality.</p>
+        <p>The final route adds the electric–magnetic equivalence proposal, two explicit open-scope statements, and a separate theory/model/world grounding. Its conclusion contains the dictionary, anomaly match, conditional window, dual-of-dual test, mass-flow test, exceptional instanton obligation, unproved fixed-point claim, and unproved duality conjecture. The result is therefore a grounded qualified assessment, not a theorem of exact infrared equivalence from first principles.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every field assignment, equation, dependency, and qualifier below comes only from <code>SeibergDuality1994.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Fixed-point existence, scalar unitarity, one-color Higgsing, low-energy reduction, instanton physics, and physical grounding remain explicit inputs where Lean leaves them open or imported.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#dictionary">2 · Dual dictionary</a>
+      <a href="#anomalies">3 · Anomalies</a>
+      <a href="#window">4 · Conformal window</a>
+      <a href="#dual-dual">5 · Dual of dual</a>
+      <a href="#mass-flow">6 · Mass flow</a>
+      <a href="#assessment">7 · Qualified assessment</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>A conjectural dictionary supports four tests; the final route preserves every qualification</h2></div>
+        <p class="lead dropcap">The dictionary route is an independent root. Anomaly matching, dualizing twice, and mass deformation depend on it. The conformal-window route is independent because it uses a fixed-point expectation and imported bounds rather than the dictionary. The final route consumes all five checks, states the duality conjecture itself, retains two open obligations, and adds physical grounding.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node warning"><strong>1 · Proposed dual dictionary</strong><span>electric SU(Nc) · magnetic SU(Nf−Nc) · meson/baryon map · W=Mq q̃ · charges and representations</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ three dependent checks</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node entropy"><strong>2 · Anomaly matching</strong><span>electric and magnetic calculations · six continuous coefficients agree</span></div></div>
+            <div class="route-branch"><div class="route-node mode"><strong>4 · Dual of the dual</strong><span>rank involution · second superpotential · F terms · extra mesons integrated out</span></div></div>
+            <div class="route-branch"><div class="route-node extension"><strong>5 · One-flavor mass deformation</strong><span>condensate · one-color Higgsing · heavy mesons removed · reduced low-energy pair · exceptional case open</span></div></div>
+          </div>
+          <div class="route-independent"><div class="route-node primary"><strong>3 · Conditional conformal-window bound</strong><span>fixed-point expectation · meson dimension · imported unitarity · lower bound only</span></div></div>
+          <div class="route-arrow" aria-hidden="true">all five checks + proposal + open scope + grounding ↓</div>
+          <div class="route-node warning"><strong>6 · Grounded qualified assessment</strong><span>independent evidence retained · fixed point unproved · duality unproved · instanton boundary unresolved</span></div>
+          <figcaption id="route-caption">Figure 1. Six source-mapped routes. The checks support the conjecture but never discharge the propositions saying that fixed-point existence and duality remain unproved.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Statement</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Magnetic fields, operator map, and superpotential</td><td><span class="status conjecture">conjectural identification</span></td><td>Quantum-number calculations test the proposal; they do not generate it.</td></tr>
+          <tr><td>Six continuous anomaly matches</td><td><span class="status paper-derivation">exact algebraic calculation</span></td><td>Depends on the conjectural dictionary.</td></tr>
+          <tr><td>Lower conformal-window bound</td><td><span class="status expectation">fixed-point expectation</span> <span class="status paper-derivation">+ imported results</span></td><td>Conditional compatibility, not fixed-point existence.</td></tr>
+          <tr><td>Dual of dual</td><td><span class="status paper-derivation">consistency calculation</span></td><td>Rank involution alone does not supply the dictionary.</td></tr>
+          <tr><td>One-flavor mass flow</td><td><span class="status paper-derivation">deformation argument</span> <span class="status paper-derivation">+ imported Higgsing</span></td><td>Supports but explicitly does not prove duality.</td></tr>
+          <tr><td>Nf=Nc+2 endpoint</td><td><span class="status open">open instanton obligation</span></td><td>The generic mass-flow test does not cover it.</td></tr>
+          <tr><td>Final equivalence</td><td><span class="status conjecture">conjecture with open scope</span></td><td>Theory/model grounding is separate and explicit.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="dictionary">
+        <div class="section-head"><span class="section-number">02</span><h2>The magnetic description is fixed by rank, operators, representations, and a cubic superpotential</h2></div>
+        <p class="lead">Electric SQCD has gauge group SU(N<sub>c</sub>) with N<sub>f</sub> quark flavors. The proposed magnetic description exists in the declared range N<sub>f</sub>≥N<sub>c</sub>+2 and has gauge rank N<sub>f</sub>−N<sub>c</sub>. Both descriptions must be valid in the selected infrared regime.</p>
+
+        <div class="equation" id="eq-rank">
+          Ñ<sub>c</sub> = N<sub>f</sub> − N<sub>c</sub>,
+          &nbsp;&nbsp; N<sub>f</sub> ≥ N<sub>c</sub> + 2.
+          <span class="condition"><code>magneticColors</code> · <code>HasMagneticDescription</code></span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The operator map identifies the electric composite meson with an elementary magnetic meson, and electric baryons with magnetic baryons made from N<sub>f</sub>−N<sub>c</sub> magnetic quarks. The checked Abelian assignments are:</p>
+
+        <table><caption class="table-caption">Selected baryon and R charges</caption><thead><tr><th>Field/operator</th><th>B</th><th>R</th></tr></thead><tbody>
+          <tr><td>electric q</td><td>1</td><td>(N<sub>f</sub>−N<sub>c</sub>)/N<sub>f</sub></td></tr>
+          <tr><td>electric q̃</td><td>−1</td><td>(N<sub>f</sub>−N<sub>c</sub>)/N<sub>f</sub></td></tr>
+          <tr><td>magnetic q</td><td>N<sub>c</sub>/(N<sub>f</sub>−N<sub>c</sub>)</td><td>N<sub>c</sub>/N<sub>f</sub></td></tr>
+          <tr><td>magnetic q̃</td><td>−N<sub>c</sub>/(N<sub>f</sub>−N<sub>c</sub>)</td><td>N<sub>c</sub>/N<sub>f</sub></td></tr>
+          <tr><td>meson M</td><td>0</td><td>2(N<sub>f</sub>−N<sub>c</sub>)/N<sub>f</sub></td></tr>
+        </tbody></table>
+
+        <p>Lean proves meson and baryon charge equality across descriptions. It also checks the non-Abelian representations and all index contractions in the proposed magnetic superpotential.</p>
+
+        <div class="equation conclusion" id="eq-superpotential">
+          W<sub>mag</sub> = M q q̃,
+          &nbsp;&nbsp; B(W<sub>mag</sub>) = 0,
+          &nbsp;&nbsp; R(W<sub>mag</sub>) = 2,
+          <br>
+          with gauge and both flavor indices contracted to singlets.
+          <span class="condition"><code>magnetic_superpotential_has_baryon_zero_and_r_charge_two</code> · <code>magnetic_superpotential_contracts_all_nonabelian_indices</code></span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p><code>meson_operator_charges_match</code> and <code>baryon_operator_charges_match</code> supply the charge calculations. <code>paper_quantum_numbers_make_dual_dictionary_route_applicable</code> assembles the setup and calculations; <code>applicable_dictionary_route_establishes_dual_dictionary</code> records the complete proposed map. <code>dictionary_retains_conjectural_field_identification</code> prevents these checks from erasing its conjectural origin.</p>
+      </section>
+
+      <section id="anomalies">
+        <div class="section-head"><span class="section-number">03</span><h2>Electric and magnetic matter reproduce the same six anomaly coefficients</h2></div>
+        <p class="lead">The electric and magnetic calculations are each reduced to the same paper-value record. In the Lean ordering—flavor cubed, flavor squared–R, flavor squared–baryon, linear R, cubic R, and baryon squared–R—the common values are:</p>
+
+        <div class="equation conclusion" id="eq-anomalies">
+          (N<sub>c</sub>,
+          −N<sub>c</sub><sup>2</sup>/N<sub>f</sub>,
+          N<sub>c</sub>,
+          −N<sub>c</sub><sup>2</sup>−1,
+          N<sub>c</sub><sup>2</sup>−1−2N<sub>c</sub><sup>4</sup>/N<sub>f</sub><sup>2</sup>,
+          −2N<sub>c</sub><sup>2</sup>)<sub>electric</sub>
+          <br>
+          = (same six coefficients)<sub>magnetic</sub>.
+          <span class="condition"><code>all_six_continuous_anomalies_match</code></span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p><code>electric_anomalies_have_paper_values</code> and <code>magnetic_anomalies_have_paper_values</code> establish the two tables; <code>anomaly_calculations_make_matching_route_applicable</code> and <code>anomaly_route_establishes_all_six_matches</code> compose the route. The audit <code>anomaly_matching_retains_dictionary_conjecture_and_calculation</code> and countermodel <code>anomaly_matching_does_not_prove_duality</code> keep anomaly agreement evidential rather than conclusive.</p>
+      </section>
+
+      <section id="window">
+        <div class="section-head"><span class="section-number">04</span><h2>The lower conformal-window bound is conditional on a fixed point and imported CFT input</h2></div>
+        <p class="lead">The parameter vocabulary defines the proposed interacting window by 3N<sub>c</sub>&lt;2N<sub>f</sub> and N<sub>f</sub>&lt;3N<sub>c</sub>. The checked route assumes positive N<sub>f</sub> and the existence of an interacting fixed point. At that point, an imported superconformal relation assigns the meson scaling dimension. A second imported input is the scalar unitarity bound.</p>
+
+        <div class="equation conclusion" id="eq-window">
+          D(M) = 3(N<sub>f</sub>−N<sub>c</sub>)/N<sub>f</sub>,
+          &nbsp;&nbsp; D(M) ≥ 1
+          <br>
+          → 3N<sub>c</sub> ≤ 2N<sub>f</sub>.
+          <span class="condition"><code>meson_unitarity_bound_implies_lower_conformal_window</code> · <code>conformal_inputs_establish_lower_window_constraint</code></span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>This establishes a lower compatibility bound, not the existence of the fixed point and not the full strict window. <code>conformal_window_retains_author_expectation_and_imported_bound</code> preserves both dependencies; <code>unitarity_compatibility_does_not_establish_fixed_point</code> blocks the overstatement.</p>
+      </section>
+
+      <section id="dual-dual">
+        <div class="section-head"><span class="section-number">05</span><h2>Dualizing the magnetic theory again recovers the electric rank and meson content</h2></div>
+        <p class="lead">The second dual begins from the established dictionary and matching parameters. Its gauge-rank map is involutive when N<sub>c</sub>≤N<sub>f</sub>. The paper superpotential couples the first magnetic meson, the electric composite, and a second meson.</p>
+
+        <div class="equation conclusion" id="eq-dual-dual">
+          N<sub>f</sub> − (N<sub>f</sub>−N<sub>c</sub>) = N<sub>c</sub>,
+          <br>
+          W<sub>2</sub> = (M − Q Q̃)N,
+          &nbsp;&nbsp; F terms → M = Q Q̃,
+          &nbsp; N = 0.
+          <span class="condition"><code>dual_of_dual_recovers_electric_rank</code> · <code>dual_of_dual_route_recovers_electric_description</code></span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>The rank and meson reduction establish <code>EstablishedDualOfDualConsistency</code>. This is an involutivity check, not a construction of the initial operator map: <code>dual_rank_involution_does_not_supply_operator_dictionary</code>.</p>
+      </section>
+
+      <section id="mass-flow">
+        <div class="section-head"><span class="section-number">06</span><h2>A one-flavor electric mass produces the expected magnetic rank flow</h2></div>
+        <p class="lead">The deformation route assumes at least N<sub>c</sub>+1 flavors, a nonzero mass for the last electric flavor, the corresponding magnetic linear meson deformation, and its F-term equations. The last-flavor product equals minus the mass, so neither magnetic quark factor can vanish.</p>
+
+        <div class="equation" id="eq-condensate">
+          q<sub>last</sub> q̃<sub>last</sub> = −m,
+          &nbsp;&nbsp; m ≠ 0
+          → q<sub>last</sub> ≠ 0 and q̃<sub>last</sub> ≠ 0.
+          <span class="condition"><code>nonzero_mass_fterm_forces_last_flavor_condensate</code></span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>An imported Higgsing calculation states that this fundamental condensate lowers the magnetic rank by one. Heavy-meson F terms remove the last row and column, and the low-energy field calculation leaves N<sub>f</sub>−1 light flavors with the restricted cubic superpotential.</p>
+
+        <div class="equation conclusion" id="eq-mass-flow">
+          SU(N<sub>f</sub>−N<sub>c</sub>)
+          → SU(N<sub>f</sub>−N<sub>c</sub>−1),
+          <br>
+          N<sub>f</sub> → N<sub>f</sub>−1,
+          &nbsp;&nbsp; Ñ<sub>c</sub>−1 = magneticColors(N<sub>f</sub>−1),
+          <br>
+          with heavy mesons removed and the light cubic superpotential retained.
+          <span class="condition"><code>one_flavor_mass_reduces_magnetic_rank_by_one</code> · <code>one_flavor_mass_route_matches_dual_rank_rule</code></span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>The generic calculation leaves the N<sub>f</sub>=N<sub>c</sub>+2 boundary to an additional instanton calculation. <code>mass_flow_retains_deformation_and_imported_higgsing</code> preserves the deformation and imported-result statuses; <code>one_flavor_mass_test_does_not_cover_exceptional_boundary_case</code> preserves the endpoint gap.</p>
+
+        <h3>Shared mass-deformation semantics</h3>
+        <p>The paper-local flow is mapped to a shared magnetic mass-deformation model. Applicability requires the duality proposal, established dictionary, calculated flow, an explicit claim that the flow supports the proposal, and the explicit negation that it proves duality. The output-led established shared result is exact context selection plus the direct nonvacuous endpoint in which the selected setup, five calculations, five outputs, evidence, and nonproof boundary hold together; the complete route is reconstructed from those facts.</p>
+
+        <div class="equation" id="eq-shared-flow">
+          proposal + dictionary + one-flavor flow
+          + “supports proposal” + “does not prove duality”
+          → established shared mass-deformation consistency.
+          <span class="condition"><code>one_flavor_mass_source_inputs_make_shared_route_applicable</code> · <code>one_flavor_mass_flow_realizes_shared_consistency</code> · <code>one_flavor_mass_flow_exhibits_nonvacuous_shared_consistency</code></span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>The raw paper route also realizes ordinary and source-sensitive structural explanations without first consuming the packaged consistency endpoint. <code>one_flavor_mass_source_inputs_realize_structural_shared_consistency_explanation</code> executes the shared route, while <code>one_flavor_mass_source_inputs_realize_source_structural_shared_consistency_explanation</code> retains the typed meson-F-term and fundamental one-color Higgsing derivation through <code>seibergMagneticMassDeformationDerivationObtains</code>.</p>
+
+        <p><code>magnetic_mass_deformation_model_retains_paper_semantics</code> checks the adapter. <code>magnetic_mass_deformation_model_inputs_establish_grounding</code>, <code>mass_flow_establishes_grounded_shared_consistency</code>, and <code>grounded_mass_flow_transfers_every_shared_claim</code> require explicit theory/world transfer functions; the flow itself does not create that grounding.</p>
+      </section>
+
+      <section id="assessment">
+        <div class="section-head"><span class="section-number">07</span><h2>The conclusion is a grounded, qualified assessment of a still-open conjecture</h2></div>
+        <p class="lead">The final assessment combines the electric–magnetic equivalence proposal, established dictionary, six anomaly matches, conditional lower-window constraint, dual-of-dual consistency, one-flavor mass consistency, and the exceptional instanton obligation. It also includes the propositions that the general fixed-point claim and duality proposal remain unproved.</p>
+
+        <div class="equation conclusion" id="eq-assessment">
+          duality proposal
+          + dictionary + anomaly matching + conditional window
+          + dual-of-dual + mass-flow consistency
+          + exceptional instanton case open
+          + fixed-point claim unproved
+          + duality conjecture unproved
+          + independent theory/model grounding
+          <br>
+          → grounded qualified duality assessment.
+          <span class="condition"><code>independent_checks_support_qualified_duality_assessment</code> · <code>qualified_assessment_and_grounding_establish_grounded_assessment</code></span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p><code>representation_equivalence_realizes_seiberg_duality_proposal</code> merely packages the supplied physical equivalence as the proposal. <code>qualified_assessment_retains_conjecture_and_open_scope</code> proves that conjecture and open obligations reach the final result. The remaining countermodels state that mass-flow consistency does not prove exact duality, the proposal does not perform its own consistency calculations, and a completed qualified assessment does not supply theory/model grounding.</p>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Terms linked throughout the article resolve to these paper-local meanings.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-electric" data-concept-definition><h3>Electric SQCD</h3><p>SU(Nc) N=1 supersymmetric QCD with Nf quark flavors and its gauge-invariant meson and baryon operators.</p><span class="source-anchor"><code>electricSetup</code></span></article>
+          <article class="concept-entry" id="concept-magnetic" data-concept-definition><h3>Magnetic description</h3><p>The proposed SU(Nf−Nc) variables, magnetic quarks, elementary mesons, and cubic superpotential in the declared flavor range.</p><span class="source-anchor"><code>DualDescriptionSetup</code></span></article>
+          <article class="concept-entry" id="concept-dictionary" data-concept-definition><h3>Dual operator dictionary</h3><p>The proposed meson, baryon, antibaryon, representation, charge, and superpotential correspondence.</p><span class="source-anchor"><code>EstablishedDualDictionary</code></span></article>
+          <article class="concept-entry" id="concept-proposal" data-concept-definition><h3>Seiberg duality proposal</h3><p>The supplied physical equivalence of electric and magnetic descriptions of the selected infrared physics.</p><span class="source-anchor"><code>SeibergDualityProposal</code></span></article>
+          <article class="concept-entry" id="concept-anomalies" data-concept-definition><h3>Anomaly matching</h3><p>Equality of the six encoded continuous anomaly coefficients after independent electric and magnetic calculations.</p><span class="source-anchor"><code>EstablishedAnomalyMatching</code></span></article>
+          <article class="concept-entry" id="concept-window" data-concept-definition><h3>Conditional conformal-window bound</h3><p>The lower bound 3Nc≤2Nf obtained only under fixed-point existence, meson dimension, and scalar unitarity inputs.</p><span class="source-anchor"><code>EstablishedConformalWindowConstraint</code></span></article>
+          <article class="concept-entry" id="concept-involution" data-concept-definition><h3>Dual-of-dual consistency</h3><p>Recovery of electric rank and composite meson content after applying the proposed rank map and second-dual F terms.</p><span class="source-anchor"><code>EstablishedDualOfDualConsistency</code></span></article>
+          <article class="concept-entry" id="concept-mass" data-concept-definition><h3>One-flavor mass consistency</h3><p>Condensation, one-color Higgsing, heavy-field removal, and the Nf−1 low-energy magnetic dictionary.</p><span class="source-anchor"><code>EstablishedMassDeformationConsistency</code></span></article>
+          <article class="concept-entry" id="concept-exceptional" data-concept-definition><h3>Exceptional instanton boundary</h3><p>The Nf=Nc+2 mass-flow endpoint requiring an additional instanton calculation in the completely broken group.</p><span class="source-anchor"><code>exceptionalBoundaryCaseRequiresInstanton</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory/model grounding</h3><p>Explicit premises that both descriptions are used by N=1 SQCD and represent the same selected infrared sector.</p><span class="source-anchor"><code>TheoryModelGrounding</code></span></article>
+          <article class="concept-entry" id="concept-assessment" data-concept-definition><h3>Qualified duality assessment</h3><p>The conjecture, five consistency routes, exceptional case, unproved statuses, and grounding kept in one conclusion.</p><span class="source-anchor"><code>TheoryModelGroundedQualifiedDualityAssessment</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route, claim, step, theorem, and non-implication inventory</h2></div>
+        <p>The source map declares six routes, thirty-eight claims, and thirty-eight sourced steps: twenty-six premise-free source contracts and twelve exact semantic joins. Coverage interprets every atom in paper-local SQCD semantics, certifies the exact dependency closure of each route, and never extracts a physics conclusion from a route certificate.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route and kind</th><th>Direct dependencies</th><th>Output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td><code>dualDictionary</code><br><code>proposedDescriptionDictionary</code></td><td>—</td><td>Established proposed dictionary</td><td><span class="status conjecture">conjectural map + exact calculations</span></td></tr>
+          <tr><td><code>anomalyMatching</code><br><code>anomalyConsistencyCheck</code></td><td>Dictionary</td><td>Six anomaly matches</td><td><span class="status paper-derivation">algebraic evidence</span></td></tr>
+          <tr><td><code>conformalWindow</code><br><code>conditionalUnitarityConstraint</code></td><td>—</td><td>Lower-window constraint</td><td><span class="status expectation">expectation + imported results</span></td></tr>
+          <tr><td><code>dualOfDual</code><br><code>involutivityConsistencyCheck</code></td><td>Dictionary</td><td>Dual-of-dual consistency</td><td><span class="status conjecture">conjectural setup + calculation</span></td></tr>
+          <tr><td><code>massDeformation</code><br><code>deformationConsistencyCheck</code></td><td>Dictionary</td><td>Mass-flow consistency; exceptional case</td><td><span class="status paper-derivation">deformation + imported Higgsing + open endpoint</span></td></tr>
+          <tr><td><code>qualifiedAssessment</code><br><code>qualifiedConjecturalConclusion</code></td><td>All five routes</td><td>Grounded qualified assessment</td><td><span class="status open">conjecture + checks + open scope + grounding</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Dictionary · <code>dual_dictionary_route_is_semantically_realized</code></summary><div><code>stateElectricTheory</code>, <code>stateMagneticRange</code>, <code>stateDescriptionValidity</code>, <code>stateDictionaryProposal</code>, <code>stateSuperpotential</code>, <code>calculateOperatorCharges</code>, <code>calculateRepresentations</code>, <code>calculateSuperpotentialCharges</code>, and <code>establishDictionary</code>.</div></details>
+        <details><summary>Anomalies · <code>anomaly_matching_route_is_semantically_realized</code></summary><div><code>calculateElectricAnomalies</code>, <code>calculateMagneticAnomalies</code>, and <code>establishAnomalyMatching</code>.</div></details>
+        <details><summary>Conformal window · <code>conformal_window_route_is_semantically_realized</code></summary><div><code>stateFixedPointExpectation</code>, <code>statePositiveFlavors</code>, <code>calculateMesonDimension</code>, <code>importScalarUnitarity</code>, and <code>deriveLowerWindow</code>.</div></details>
+        <details><summary>Dual of dual · <code>dual_of_dual_route_is_semantically_realized</code></summary><div><code>stateSecondDualLocalSetup</code>, <code>stateSecondDualSetup</code>, <code>stateSecondDualSuperpotential</code>, <code>calculateSecondDualFTerms</code>, <code>recoverElectricRank</code>, <code>reduceSecondDualMesons</code>, and <code>establishInvolution</code>.</div></details>
+        <details><summary>Mass deformation · <code>mass_deformation_route_is_semantically_realized</code></summary><div><code>stateMassLocalSetup</code>, <code>stateMassSetup</code>, <code>calculateMassFTerms</code>, <code>deriveCondensate</code>, <code>supplyHiggsingCalculation</code>, <code>calculateHeavyMesonFTerms</code>, <code>calculateLowEnergyFields</code>, <code>establishMassFlow</code>, and <code>retainExceptionalMassCase</code>.</div></details>
+        <details><summary>Assessment · <code>qualified_assessment_route_is_semantically_realized</code></summary><div><code>stateDualityProposal</code>, <code>retainFixedPointScope</code>, <code>retainDualityScope</code>, <code>stateGrounding</code>, and <code>deriveQualifiedAssessment</code>.</div></details>
+
+        <h3>All thirty-eight source-mapped claims</h3>
+        <table><thead><tr><th>Atom</th><th>Paper-local meaning</th><th>Role/status</th></tr></thead><tbody>
+          <tr><td><code>electricSetup</code></td><td>Electric SU(Nc) SQCD and operators</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>magneticDescriptionRange</code></td><td>Magnetic rank and flavor range</td><td>Setup · paper derivation</td></tr>
+          <tr><td><code>dualDescriptionsValid</code></td><td>Both descriptions valid in declared regime</td><td>Setup · derivation</td></tr>
+          <tr><td><code>dualityProposal</code></td><td>Same infrared physics</td><td>Main conclusion · conjecture</td></tr>
+          <tr><td><code>operatorDictionaryProposal</code></td><td>Meson, baryon, antibaryon map</td><td>Setup · conjecture</td></tr>
+          <tr><td><code>magneticSuperpotential</code></td><td>Proposed cubic W=Mq q̃</td><td>Setup · conjecture</td></tr>
+          <tr><td><code>operatorChargeCalculation</code></td><td>Meson and baryon Abelian charges</td><td>Intermediate · derivation</td></tr>
+          <tr><td><code>representationCalculation</code></td><td>Non-Abelian representations and contractions</td><td>Intermediate · derivation</td></tr>
+          <tr><td><code>superpotentialCalculation</code></td><td>B=0, R=2, singlet contractions</td><td>Intermediate · derivation</td></tr>
+          <tr><td><code>establishedDictionary</code></td><td>Complete proposed magnetic dictionary</td><td>Main conclusion · derivation</td></tr>
+          <tr><td><code>electricAnomalyCalculation</code></td><td>Electric anomaly table</td><td>Intermediate · derivation</td></tr>
+          <tr><td><code>magneticAnomalyCalculation</code></td><td>Magnetic anomaly table</td><td>Intermediate · derivation</td></tr>
+          <tr><td><code>anomalyMatching</code></td><td>All six coefficients equal</td><td>Evidence · derivation</td></tr>
+          <tr><td><code>fixedPointExpectation</code></td><td>Interacting fixed point assumed</td><td>Setup · author expectation</td></tr>
+          <tr><td><code>positiveFlavorCount</code></td><td>Positive flavor count for the window inequality</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>mesonDimensionCalculation</code></td><td>Superconformal dimension relation</td><td>Intermediate · imported result</td></tr>
+          <tr><td><code>scalarUnitarityBound</code></td><td>D(M)≥1</td><td>Setup · imported result</td></tr>
+          <tr><td><code>lowerWindowConstraint</code></td><td>3Nc≤2Nf</td><td>Main conclusion · derivation</td></tr>
+          <tr><td><code>secondDualSetup</code></td><td>Dualize magnetic description again</td><td>Setup · conjecture</td></tr>
+          <tr><td><code>secondDualLocalSetup</code></td><td>Second-dual parameter match and rank range</td><td>Setup · conjecture</td></tr>
+          <tr><td><code>secondDualSuperpotential</code></td><td>(M−QQ̃)N</td><td>Setup · conjecture</td></tr>
+          <tr><td><code>secondDualFTerms</code></td><td>Meson equations of motion</td><td>Intermediate · derivation</td></tr>
+          <tr><td><code>dualRankRecovery</code></td><td>Second rank equals Nc</td><td>Intermediate · derivation</td></tr>
+          <tr><td><code>secondDualMesonReduction</code></td><td>Extra mesons integrate out</td><td>Intermediate · derivation</td></tr>
+          <tr><td><code>dualOfDualConsistency</code></td><td>Original electric description recovered</td><td>Evidence · derivation</td></tr>
+          <tr><td><code>oneFlavorMassSetup</code></td><td>One nonzero mass and magnetic deformation</td><td>Setup · deformation argument</td></tr>
+          <tr><td><code>oneFlavorMassLocalSetup</code></td><td>Mass parameter match, range, nonzero mass, and selected deformation</td><td>Setup · deformation argument</td></tr>
+          <tr><td><code>magneticMassFTerms</code></td><td>Magnetic mass equations</td><td>Intermediate · derivation</td></tr>
+          <tr><td><code>magneticCondensate</code></td><td>Last magnetic pair nonzero</td><td>Intermediate · derivation</td></tr>
+          <tr><td><code>oneColorHiggsing</code></td><td>Magnetic rank lowered by one</td><td>Intermediate · imported result</td></tr>
+          <tr><td><code>heavyMesonFTerms</code></td><td>Heavy row and column removed</td><td>Intermediate · derivation</td></tr>
+          <tr><td><code>lowEnergyFieldCalculation</code></td><td>Nf−1 fields and restricted W</td><td>Intermediate · derivation</td></tr>
+          <tr><td><code>massDeformationConsistency</code></td><td>Reduced electric/magnetic pair matches</td><td>Evidence · derivation</td></tr>
+          <tr><td><code>exceptionalBoundaryOpen</code></td><td>Instanton endpoint unresolved</td><td>Intermediate · open obligation</td></tr>
+          <tr><td><code>fixedPointClaimOpen</code></td><td>General fixed point not proved</td><td>Setup · open obligation</td></tr>
+          <tr><td><code>dualityConjectureOpen</code></td><td>Duality not proved</td><td>Setup · open obligation</td></tr>
+          <tr><td><code>theoryModelGrounding</code></td><td>Both descriptions represent one infrared sector</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>qualifiedDualityAssessment</code></td><td>Grounded checks with conjecture and open scope</td><td>Main conclusion · derivation</td></tr>
+        </tbody></table>
+
+        <p>The corresponding <code>ClaimId</code> values, in the same order, are <code>electricTheory</code>, <code>magneticRange</code>, <code>descriptionValidity</code>, <code>proposal</code>, <code>dictionaryProposal</code>, <code>superpotential</code>, <code>operatorCharges</code>, <code>representations</code>, <code>superpotentialCharges</code>, <code>dictionary</code>, <code>electricAnomalies</code>, <code>magneticAnomalies</code>, <code>anomalyMatch</code>, <code>fixedPoint</code>, <code>positiveFlavors</code>, <code>mesonDimension</code>, <code>scalarUnitarity</code>, <code>lowerWindow</code>, <code>secondDual</code>, <code>secondDualLocal</code>, <code>secondSuperpotential</code>, <code>secondFTerms</code>, <code>recoveredRank</code>, <code>reducedMesons</code>, <code>involution</code>, <code>massSetup</code>, <code>massLocal</code>, <code>massFTerms</code>, <code>condensate</code>, <code>higgsing</code>, <code>heavyMesons</code>, <code>lowEnergyFields</code>, <code>massFlow</code>, <code>exceptionalMassCase</code>, <code>fixedPointScope</code>, <code>dualityScope</code>, <code>grounding</code>, and <code>qualifiedAssessment</code>.</p>
+
+        <h3>Seven formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Anomaly matching</td><td>Duality proof</td><td><code>anomaly_matching_does_not_prove_duality</code></td></tr>
+          <tr><td>Rank involution</td><td>Operator dictionary</td><td><code>dual_rank_involution_does_not_supply_operator_dictionary</code></td></tr>
+          <tr><td>Mass-flow consistency</td><td>Exact duality</td><td><code>mass_deformation_consistency_does_not_prove_exact_duality</code></td></tr>
+          <tr><td>Unitarity compatibility</td><td>Fixed-point existence</td><td><code>unitarity_compatibility_does_not_establish_fixed_point</code></td></tr>
+          <tr><td>Duality proposal</td><td>Consistency calculations</td><td><code>duality_proposal_does_not_perform_consistency_calculations</code></td></tr>
+          <tr><td>Qualified assessment</td><td>Theory/model grounding</td><td><code>completed_assessment_does_not_supply_theory_model_grounding</code></td></tr>
+          <tr><td>Generic one-flavor test</td><td>Exceptional endpoint resolution</td><td><code>one_flavor_mass_test_does_not_cover_exceptional_boundary_case</code></td></tr>
+        </tbody></table>
+
+        <h3>Primary theorem inventory</h3>
+        <p>The rank and exact algebra theorems are <code>dual_of_dual_recovers_electric_rank</code>, <code>one_flavor_mass_reduces_magnetic_rank_by_one</code>, <code>meson_operator_charges_match</code>, <code>baryon_operator_charges_match</code>, <code>magnetic_superpotential_has_baryon_zero_and_r_charge_two</code>, <code>magnetic_superpotential_contracts_all_nonabelian_indices</code>, <code>electric_anomalies_have_paper_values</code>, <code>magnetic_anomalies_have_paper_values</code>, <code>all_six_continuous_anomalies_match</code>, and <code>meson_unitarity_bound_implies_lower_conformal_window</code>.</p>
+
+        <p>The paper-route theorems are <code>representation_equivalence_realizes_seiberg_duality_proposal</code>, <code>electric_and_magnetic_inputs_establish_dual_description_setup</code>, <code>paper_quantum_numbers_make_dual_dictionary_route_applicable</code>, <code>selected_dictionary_inputs_make_route_applicable</code>, <code>applicable_dictionary_route_establishes_dual_dictionary</code>, <code>anomaly_calculations_make_matching_route_applicable</code>, <code>anomaly_route_establishes_all_six_matches</code>, <code>dictionary_and_anomaly_calculations_establish_matching</code>, <code>conformal_inputs_establish_lower_window_constraint</code>, <code>fixed_point_dimension_and_unitarity_establish_lower_window</code>, <code>dual_of_dual_route_recovers_electric_description</code>, <code>dictionary_and_second_dual_local_setup_establish_second_dual_setup</code>, <code>second_dual_setup_recovers_rank</code>, <code>second_dual_fterms_reduce_mesons</code>, <code>second_dual_inputs_and_calculations_establish_involution</code>, <code>nonzero_mass_fterm_forces_last_flavor_condensate</code>, <code>one_flavor_mass_route_matches_dual_rank_rule</code>, <code>dictionary_and_mass_local_setup_establish_mass_setup</code>, <code>mass_setup_and_fterms_force_condensate</code>, <code>mass_inputs_and_calculations_establish_mass_flow</code>, <code>independent_checks_support_qualified_duality_assessment</code>, and <code>qualified_assessment_and_grounding_establish_grounded_assessment</code>.</p>
+
+        <p>The shared mass-flow theorems are <code>magnetic_mass_deformation_model_retains_paper_semantics</code>, <code>one_flavor_mass_flow_makes_shared_route_applicable</code>, <code>one_flavor_mass_source_inputs_make_shared_route_applicable</code>, <code>one_flavor_mass_source_inputs_realize_structural_shared_consistency_explanation</code>, <code>one_flavor_mass_source_inputs_realize_source_structural_shared_consistency_explanation</code>, <code>one_flavor_mass_flow_realizes_shared_consistency</code>, <code>one_flavor_mass_flow_exhibits_nonvacuous_shared_consistency</code>, <code>magnetic_mass_deformation_model_inputs_establish_grounding</code>, <code>mass_flow_establishes_grounded_shared_consistency</code>, and <code>grounded_mass_flow_transfers_every_shared_claim</code>, followed by the seven countermodels above.</p>
+
+        <h3>Dependency and inherited-status audits</h3>
+        <p><code>routes_have_exact_predecessor_graph</code> fixes the six-route graph. Four source-contract audits prove that the twenty-six setup, calculation, imported, deformation, and scope inputs are premise-free; <code>early_result_steps_apply_exact_semantic_inputs</code> and <code>late_result_steps_apply_exact_semantic_inputs</code> fix all twelve joins. <code>dictionary_retains_conjectural_field_identification</code> preserves the proposed map. <code>anomaly_matching_retains_dictionary_conjecture_and_calculation</code> preserves conjecture and calculation in anomaly evidence. <code>conformal_window_retains_author_expectation_and_imported_bound</code> preserves fixed-point expectation and imported input. <code>mass_flow_retains_deformation_and_imported_higgsing</code> preserves deformation and Higgsing status. <code>qualified_assessment_retains_conjecture_and_open_scope</code> carries conjecture and open obligations into the final result.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source structure. <code>every_source_claim_has_semantics</code> covers all thirty-eight claims. <code>route_semantic_realization_is_exhaustive</code> covers all six routes from raw source inputs. The proposal, fixed point, positive-flavor condition, unitarity input, local second-dual and mass setups, Higgsing, exceptional instanton case, low-energy field reduction, and grounding remain visible inputs.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>N. Seiberg, <em>Electric-Magnetic Duality in Supersymmetric Non-Abelian Gauge Theories</em>, original arXiv v1 <code>hep-th/9411149</code> (1994).</p>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (51)</h3><p class="identifier-run"><code>dual_of_dual_recovers_electric_rank</code>, <code>one_flavor_mass_reduces_magnetic_rank_by_one</code>, <code>scale_matching_identifies_instanton_and_confining_coefficients</code>, <code>meson_operator_charges_match</code>, <code>baryon_operator_charges_match</code>, <code>magnetic_superpotential_has_baryon_zero_and_r_charge_two</code>, <code>magnetic_superpotential_contracts_all_nonabelian_indices</code>, <code>electric_anomalies_have_paper_values</code>, <code>magnetic_anomalies_have_paper_values</code>, <code>all_six_continuous_anomalies_match</code>, <code>meson_unitarity_bound_implies_lower_conformal_window</code>, <code>representation_equivalence_realizes_seiberg_duality_proposal</code>, <code>electric_and_magnetic_inputs_establish_dual_description_setup</code>, <code>selected_dictionary_inputs_make_route_applicable</code>, <code>paper_quantum_numbers_make_dual_dictionary_route_applicable</code>, <code>applicable_dictionary_route_establishes_dual_dictionary</code>, <code>anomaly_calculations_make_matching_route_applicable</code>, <code>anomaly_route_establishes_all_six_matches</code>, <code>dictionary_and_anomaly_calculations_establish_matching</code>, <code>conformal_inputs_establish_lower_window_constraint</code>, <code>fixed_point_dimension_and_unitarity_establish_lower_window</code>, <code>dual_of_dual_route_recovers_electric_description</code>, <code>dictionary_and_second_dual_local_setup_establish_second_dual_setup</code>, <code>second_dual_setup_recovers_rank</code>, <code>second_dual_fterms_reduce_mesons</code>, <code>second_dual_inputs_and_calculations_establish_involution</code>, <code>nonzero_mass_fterm_forces_last_flavor_condensate</code>, <code>one_flavor_mass_route_matches_dual_rank_rule</code>, <code>dictionary_and_mass_local_setup_establish_mass_setup</code>, <code>mass_setup_and_fterms_force_condensate</code>, <code>mass_inputs_and_calculations_establish_mass_flow</code>, <code>magnetic_mass_deformation_model_retains_paper_semantics</code>, <code>one_flavor_mass_flow_makes_shared_route_applicable</code>, <code>one_flavor_mass_source_inputs_make_shared_route_applicable</code>, <code>one_flavor_mass_source_inputs_realize_structural_shared_consistency_explanation</code>, <code>one_flavor_mass_source_inputs_realize_source_structural_shared_consistency_explanation</code>, <code>one_flavor_mass_flow_realizes_shared_consistency</code>, <code>one_flavor_mass_flow_exhibits_nonvacuous_shared_consistency</code>, <code>magnetic_mass_deformation_model_inputs_establish_grounding</code>, <code>mass_flow_establishes_grounded_shared_consistency</code>, <code>grounded_mass_flow_transfers_every_shared_claim</code>, <code>independent_checks_support_qualified_duality_assessment</code>, <code>qualified_assessment_and_grounding_establish_grounded_assessment</code>, <code>complete_reduced_seiberg_duality_readout_realizes_source_boundaries</code>, <code>anomaly_matching_does_not_prove_duality</code>, <code>dual_rank_involution_does_not_supply_operator_dictionary</code>, <code>mass_deformation_consistency_does_not_prove_exact_duality</code>, <code>unitarity_compatibility_does_not_establish_fixed_point</code>, <code>duality_proposal_does_not_perform_consistency_calculations</code>, <code>completed_assessment_does_not_supply_theory_model_grounding</code>, <code>one_flavor_mass_test_does_not_cover_exceptional_boundary_case</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (8)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>dual_dictionary_route_is_semantically_realized</code>, <code>anomaly_matching_route_is_semantically_realized</code>, <code>conformal_window_route_is_semantically_realized</code>, <code>dual_of_dual_route_is_semantically_realized</code>, <code>mass_deformation_route_is_semantically_realized</code>, <code>qualified_assessment_route_is_semantically_realized</code>, <code>route_semantic_realization_is_exhaustive</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (15)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>dictionary_source_contracts_are_independent_hypotheses</code>, <code>anomaly_and_conformal_source_contracts_are_independent_hypotheses</code>, <code>dual_and_mass_source_contracts_are_independent_hypotheses</code>, <code>assessment_source_contracts_are_independent_hypotheses</code>, <code>early_result_steps_apply_exact_semantic_inputs</code>, <code>late_result_steps_apply_exact_semantic_inputs</code>, <code>dictionary_retains_conjectural_field_identification</code>, <code>anomaly_matching_retains_dictionary_conjecture_and_calculation</code>, <code>conformal_window_retains_author_expectation_and_imported_bound</code>, <code>mass_flow_retains_deformation_and_imported_higgsing</code>, <code>qualified_assessment_retains_conjecture_and_open_scope</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (38)</h3><p class="identifier-run"><code>electricSetup</code>, <code>magneticDescriptionRange</code>, <code>dualDescriptionsValid</code>, <code>dualityProposal</code>, <code>operatorDictionaryProposal</code>, <code>magneticSuperpotential</code>, <code>operatorChargeCalculation</code>, <code>representationCalculation</code>, <code>superpotentialCalculation</code>, <code>establishedDictionary</code>, <code>electricAnomalyCalculation</code>, <code>magneticAnomalyCalculation</code>, <code>anomalyMatching</code>, <code>fixedPointExpectation</code>, <code>positiveFlavorCount</code>, <code>mesonDimensionCalculation</code>, <code>scalarUnitarityBound</code>, <code>lowerWindowConstraint</code>, <code>secondDualSetup</code>, <code>secondDualLocalSetup</code>, <code>secondDualSuperpotential</code>, <code>secondDualFTerms</code>, <code>dualRankRecovery</code>, <code>secondDualMesonReduction</code>, <code>dualOfDualConsistency</code>, <code>oneFlavorMassSetup</code>, <code>oneFlavorMassLocalSetup</code>, <code>magneticMassFTerms</code>, <code>magneticCondensate</code>, <code>oneColorHiggsing</code>, <code>heavyMesonFTerms</code>, <code>lowEnergyFieldCalculation</code>, <code>massDeformationConsistency</code>, <code>exceptionalBoundaryOpen</code>, <code>fixedPointClaimOpen</code>, <code>dualityConjectureOpen</code>, <code>theoryModelGrounding</code>, <code>qualifiedDualityAssessment</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (38)</h3><p class="identifier-run"><code>electricTheory</code>, <code>magneticRange</code>, <code>descriptionValidity</code>, <code>proposal</code>, <code>dictionaryProposal</code>, <code>superpotential</code>, <code>operatorCharges</code>, <code>representations</code>, <code>superpotentialCharges</code>, <code>dictionary</code>, <code>electricAnomalies</code>, <code>magneticAnomalies</code>, <code>anomalyMatch</code>, <code>fixedPoint</code>, <code>positiveFlavors</code>, <code>mesonDimension</code>, <code>scalarUnitarity</code>, <code>lowerWindow</code>, <code>secondDual</code>, <code>secondDualLocal</code>, <code>secondSuperpotential</code>, <code>secondFTerms</code>, <code>recoveredRank</code>, <code>reducedMesons</code>, <code>involution</code>, <code>massSetup</code>, <code>massLocal</code>, <code>massFTerms</code>, <code>condensate</code>, <code>higgsing</code>, <code>heavyMesons</code>, <code>lowEnergyFields</code>, <code>massFlow</code>, <code>exceptionalMassCase</code>, <code>fixedPointScope</code>, <code>dualityScope</code>, <code>grounding</code>, <code>qualifiedAssessment</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (38)</h3><p class="identifier-run"><code>stateElectricTheory</code>, <code>stateMagneticRange</code>, <code>stateDescriptionValidity</code>, <code>stateDictionaryProposal</code>, <code>stateSuperpotential</code>, <code>calculateOperatorCharges</code>, <code>calculateRepresentations</code>, <code>calculateSuperpotentialCharges</code>, <code>establishDictionary</code>, <code>calculateElectricAnomalies</code>, <code>calculateMagneticAnomalies</code>, <code>establishAnomalyMatching</code>, <code>stateFixedPointExpectation</code>, <code>statePositiveFlavors</code>, <code>calculateMesonDimension</code>, <code>importScalarUnitarity</code>, <code>deriveLowerWindow</code>, <code>stateSecondDualLocalSetup</code>, <code>stateSecondDualSetup</code>, <code>stateSecondDualSuperpotential</code>, <code>calculateSecondDualFTerms</code>, <code>recoverElectricRank</code>, <code>reduceSecondDualMesons</code>, <code>establishInvolution</code>, <code>stateMassLocalSetup</code>, <code>stateMassSetup</code>, <code>calculateMassFTerms</code>, <code>deriveCondensate</code>, <code>supplyHiggsingCalculation</code>, <code>calculateHeavyMesonFTerms</code>, <code>calculateLowEnergyFields</code>, <code>establishMassFlow</code>, <code>retainExceptionalMassCase</code>, <code>stateDualityProposal</code>, <code>retainFixedPointScope</code>, <code>retainDualityScope</code>, <code>stateGrounding</code>, <code>deriveQualifiedAssessment</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (6)</h3><p class="identifier-run"><code>dualDictionary</code>, <code>anomalyMatching</code>, <code>conformalWindow</code>, <code>dualOfDual</code>, <code>massDeformation</code>, <code>qualifiedAssessment</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (6)</h3><p class="identifier-run"><code>proposedDescriptionDictionary</code>, <code>anomalyConsistencyCheck</code>, <code>conditionalUnitarityConstraint</code>, <code>involutivityConsistencyCheck</code>, <code>deformationConsistencyCheck</code>, <code>qualifiedConjecturalConclusion</code></p></div>
+      </section>
+    </section>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="dualDictionary">
+        <h3 data-route-field="identifier"><code>dualDictionary</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>proposedDescriptionDictionary</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateElectricTheory</code>, <code>stateMagneticRange</code>, <code>stateDescriptionValidity</code>, <code>stateDictionaryProposal</code>, <code>stateSuperpotential</code>, <code>calculateOperatorCharges</code>, <code>calculateRepresentations</code>, <code>calculateSuperpotentialCharges</code>, <code>establishDictionary</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>dictionary</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="anomalyMatching">
+        <h3 data-route-field="identifier"><code>anomalyMatching</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>anomalyConsistencyCheck</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>dualDictionary</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateElectricAnomalies</code>, <code>calculateMagneticAnomalies</code>, <code>establishAnomalyMatching</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>anomalyMatch</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="conformalWindow">
+        <h3 data-route-field="identifier"><code>conformalWindow</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conditionalUnitarityConstraint</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFixedPointExpectation</code>, <code>statePositiveFlavors</code>, <code>calculateMesonDimension</code>, <code>importScalarUnitarity</code>, <code>deriveLowerWindow</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>lowerWindow</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="dualOfDual">
+        <h3 data-route-field="identifier"><code>dualOfDual</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>involutivityConsistencyCheck</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>dualDictionary</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSecondDualLocalSetup</code>, <code>stateSecondDualSetup</code>, <code>stateSecondDualSuperpotential</code>, <code>calculateSecondDualFTerms</code>, <code>recoverElectricRank</code>, <code>reduceSecondDualMesons</code>, <code>establishInvolution</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>involution</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="massDeformation">
+        <h3 data-route-field="identifier"><code>massDeformation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>deformationConsistencyCheck</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>dualDictionary</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMassLocalSetup</code>, <code>stateMassSetup</code>, <code>calculateMassFTerms</code>, <code>deriveCondensate</code>, <code>supplyHiggsingCalculation</code>, <code>calculateHeavyMesonFTerms</code>, <code>calculateLowEnergyFields</code>, <code>establishMassFlow</code>, <code>retainExceptionalMassCase</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>massFlow</code>, <code>exceptionalMassCase</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="qualifiedAssessment">
+        <h3 data-route-field="identifier"><code>qualifiedAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedConjecturalConclusion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>dualDictionary</code>, <code>anomalyMatching</code>, <code>conformalWindow</code>, <code>dualOfDual</code>, <code>massDeformation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDualityProposal</code>, <code>retainFixedPointScope</code>, <code>retainDualityScope</code>, <code>stateGrounding</code>, <code>deriveQualifiedAssessment</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>qualifiedAssessment</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving six routes, thirty-eight claims and sourced steps, twenty-six premise-free source contracts, twelve exact semantic joins, the conjectural magnetic dictionary, exact charge and anomaly algebra, conditional unitarity bound, dual-of-dual check, one-flavor deformation and imported Higgsing, exceptional instanton obligation, shared mass-flow semantics, explicit grounding, unproved fixed point and duality, seven countermodels, seven premise/dependency audits, and five status audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/SeibergDuality1994.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/SeibergDuality1994/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/SeibergDuality1994/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-electric","label":"Theory: electric SQCD","terms":["electric SQCD","electric SU(Nc)","electric description","electric theory"]},
+      {"target":"concept-magnetic","label":"Proposal: magnetic description","terms":["magnetic description","magnetic SU(Nf−Nc)","magnetic gauge rank","magnetic quarks"]},
+      {"target":"concept-dictionary","label":"Map: operator dictionary","terms":["dual operator dictionary","operator dictionary","magnetic dictionary","operator map","proposed map"]},
+      {"target":"concept-proposal","label":"Conjecture: infrared duality","terms":["Seiberg duality proposal","duality proposal","infrared equivalence proposal","same infrared physics","duality conjecture"]},
+      {"target":"concept-anomalies","label":"Evidence: six anomalies","terms":["anomaly matching","six anomaly matches","six continuous anomaly","anomaly coefficients"]},
+      {"target":"concept-window","label":"Constraint: lower window","terms":["conditional conformal-window bound","lower conformal-window constraint","lower-window constraint","scalar unitarity bound"]},
+      {"target":"concept-involution","label":"Check: dual of dual","terms":["dual-of-dual consistency","dualizing twice","dual of the dual","rank involution","involutivity check"]},
+      {"target":"concept-mass","label":"Check: one-flavor flow","terms":["one-flavor mass consistency","one-flavor mass deformation","mass-flow consistency","one-color Higgsing","magnetic condensate"]},
+      {"target":"concept-exceptional","label":"Open: instanton endpoint","terms":["exceptional instanton boundary","exceptional boundary","instanton obligation","Nf=Nc+2 boundary"]},
+      {"target":"concept-grounding","label":"Meaning: theory/model grounding","terms":["theory/model grounding","theory-model grounding","physical grounding","selected infrared sector"]},
+      {"target":"concept-assessment","label":"Conclusion: qualified duality","terms":["qualified duality assessment","grounded qualified assessment","final assessment","grounded assessment"]},
+      {"target":"eq-rank","label":"Equation 1: magnetic rank","terms":["magneticColors","declared range"]},
+      {"target":"eq-superpotential","label":"Equation 2: superpotential","terms":["cubic meson–quark superpotential","W=Mq","R charge two","zero baryon number"]},
+      {"target":"eq-anomalies","label":"Equation 3: anomaly vector","terms":["paper-value record","common values"]},
+      {"target":"eq-window","label":"Equation 4: unitarity bound","terms":["meson scaling dimension","3Nc≤2Nf"]},
+      {"target":"eq-dual-dual","label":"Equation 5: involution","terms":["second-dual superpotential","extra mesons"]},
+      {"target":"eq-condensate","label":"Equation 6: condensate","terms":["last-flavor product","nonzero mass"]},
+      {"target":"eq-mass-flow","label":"Equation 7: rank flow","terms":["rank lowered by one","Nf−1 light flavors"]},
+      {"target":"eq-shared-flow","label":"Equation 8: shared flow","terms":["supports proposal","does not prove duality"]},
+      {"target":"eq-assessment","label":"Equation 9: scoped conclusion","terms":["fixed-point claim unproved","duality conjecture unproved"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

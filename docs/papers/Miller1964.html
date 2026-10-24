@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Miller's 1964 stellar-dynamics paper.">
+  <title>Irreversibility in Small Stellar Dynamical Systems — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 116</span></div>
+      <p class="kicker">Formal reconstruction · paired reversible N-body integrations, controlled perturbation, conserved-integral and time-step checks, exponential phase-space separation, close-encounter amplification, collective inverse-square scaling, short-range comparison, macroscopic irreversibility interpretation, individual prediction limits, and unresolved ensemble averages</p>
+      <h1>Irreversibility in Small Stellar Dynamical Systems</h1>
+      <p class="subtitle">How reversible Newtonian trajectories diverge in a controlled parallel experiment—and what that does and does not imply for prediction and ensembles</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> R. H. Miller</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Miller1964</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">Two admissible, finite-resolution-compatible initial states of an equal-mass Newtonian N-body system are evolved with the same time step under a controlled perturbation larger than roundoff. Conserved first integrals and a reduced-step reproduction check are retained. The calculated phase-space distance nevertheless grows exponentially, with reported separation factors of 10⁸–10⁹ and a measured rate. Close encounters amplify errors, but the particle-number dependence is stronger than a binary-collision estimate: the inverse-square system exhibits cooperative collective scaling, whereas a repulsive inverse-sixth-power comparison does not. This divergence is interpreted as macroscopic irreversibility while microscopic equations remain time reversible. With an explicit reliability bridge, the selected individual point prediction fails; this is the formal main conclusion. Whether the resulting quasi-random numerical sequence yields valid constrained-phase-space ensemble averages remains unresolved.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">4 routes · 18 semantic claims · 18 sourced steps · 1 parallel-experiment root · 1 encounter and force-law mechanism route · 1 qualified irreversibility interpretation · 1 prediction/ensemble-scope route · grounded and source-sensitive shared finite-precision trajectory semantics · 11 formal countermodels · 1 open-status audit</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal reconstruction separates the reversible equations from the finite numerical experiment. A common protocol evolves nearby states while controlling roundoff, first integrals, and time-step dependence. Their later exponential separation is therefore retained alongside, not instead of, those checks.</p>
+        <p>Close encounters produce amplification spikes, yet a binary-collision picture does not reproduce the measured particle-number scaling. The inverse-square system behaves collectively; a short-range inverse-sixth-power comparison lacks the same collective scaling. This force-law comparison supports the paper's cooperative-mechanism claim.</p>
+        <p>Macroscopic irreversibility is an interpretation of divergence, not a denial of microscopic time reversal. Individual point calculations lose reliability after amplification, but the validity of ensemble averages is explicitly left open. The Lean formalization refuses to infer ensemble failure from pointwise failure.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement below comes only from <code>Miller1964.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Equation (2)'s logged phase-space distance and equation (1)'s encounter amplification/e-folding relation are typed value-level source formulas. Binary estimates, particle-number scaling, force-law comparison, irreversibility, and prediction reliability remain proposition-valued inputs. Lean checks their exact dependencies and negative scope.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#parallel-experiment">2 · Parallel experiment</a><a href="#collective-mechanism">3 · Collective mechanism</a><a href="#irreversibility">4 · Irreversibility</a><a href="#prediction-scope">5 · Prediction and ensembles</a><a href="#shared-semantics">6 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>One paired numerical root supports a mechanism, an interpretation, and a prediction-scope result</h2></div>
+        <p class="lead dropcap">The parallel experiment first establishes exponential trajectory divergence. The encounter and force-law route uses that result to distinguish collective inverse-square behavior from binary and short-range alternatives. The irreversibility route interprets the collective result while preserving microscopic reversibility. A separate scope route uses only the divergence and a reliability bridge to limit individual prediction, then leaves ensemble validity open.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>Parallel trajectory divergence</strong><span>nearby initial states · same step · perturbation above roundoff · conserved integrals · reduced-step check · exponential separation</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ two dependent routes</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node entropy"><strong>Collective force-law mechanism</strong><span>close encounters · binary estimate insufficient · inverse-square collective scaling · no inverse-sixth analogue</span></div><div class="route-arrow" aria-hidden="true">↓</div><div class="route-node mode"><strong>Qualified irreversibility</strong><span>microscopically reversible · macroscopically irreversible interpretation</span></div></div>
+            <div class="route-branch"><div class="route-node warning"><strong>Prediction and ensemble scope</strong><span>individual point prediction limited · shared finite-precision result · ensemble validity unresolved</span></div></div>
+          </div>
+          <figcaption id="route-caption">Figure 1. Four routes. The formal main conclusion is the individual prediction limitation, not the stronger irreversibility interpretation or any claim about ensemble failure.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Paired numerical tracks to exponential separation</td><td><span class="status paper-derivation">controlled numerical calculation</span></td><td>First integrals and reduced-step reproduction remain explicit checks.</td></tr>
+          <tr><td>Separation spikes to close-encounter amplification</td><td><span class="status paper-derivation">encounter calculation</span></td><td>A binary estimate is recorded but does not explain the full scaling.</td></tr>
+          <tr><td>Particle-number dependence to collective behavior</td><td><span class="status paper-derivation">force-law comparison</span></td><td>The inverse-sixth-power control lacks the collective effect.</td></tr>
+          <tr><td>Trajectory divergence to irreversibility</td><td><span class="status interpretation">macroscopic interpretation</span></td><td>Microscopic time reversibility remains true.</td></tr>
+          <tr><td>Finite perturbation to failed point prediction</td><td><span class="status interpretation">reliability bridge</span></td><td>The bridge defines the selected notion of calculational reliability.</td></tr>
+          <tr><td>Pointwise failure to ensemble failure</td><td><span class="status open">unresolved</span></td><td>Validity of constrained-phase-space ensemble averages is left open.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="parallel-experiment">
+        <div class="section-head"><span class="section-number">02</span><h2>The paired experiment controls numerical artifacts before reading the separation</h2></div>
+        <p class="lead">The selected system is a valid equal-mass Newtonian N-body model with an inverse-square force. Its dynamics is deterministic and microscopically time reversible. Two admissible initial states agree at the input resolution. A common numerical protocol and common time step are used, and the deliberately introduced perturbation dominates roundoff.</p>
+
+        <div class="equation" id="eq-parallel-setup">
+          deterministic, reversible equal-mass inverse-square system
+          + input-compatible initial states
+          <br>
+          + paired protocol with the same time step
+          + perturbation larger than roundoff.
+          <span class="condition"><code>ParallelExperimentSetup</code>; ApJ pp. 250, 252–253</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The separation calculation controls the first integrals and verifies that reducing the time step reproduces the track. It then evaluates Miller's literal logged phase-space distance of the corresponding particles:</p>
+
+        <div class="equation conclusion" id="eq-exponential-separation">
+          ln Δ = 1/2 ln Σ<sub>i</sub>[(x<sub>2,i</sub>−x<sub>1,i</sub>)<sup>2</sup> + (v<sub>2,i</sub>−v<sub>1,i</sub>)<sup>2</sup>],
+          <br>
+          controlled first integrals
+          + reproduced track at smaller time step,
+          <br>
+          yet phase-space separation grows exponentially
+          and exceeds the selected prediction resolution,
+          with reported factors of 10⁸–10⁹.
+          <span class="condition"><code>EquationTwoLogSeparationAt</code>, <code>parallel_separation_calculation_retains_equation_two_source_formula</code>, and <code>EstablishedParallelTrajectoryDivergence</code>; Eq. (2), Figs. 2–3</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p><code>equation_two_with_unit_squared_distance_has_zero_log_separation</code> checks the unit-distance normalization. The countermodels <code>named_parallel_separation_calculation_does_not_supply_equation_two</code> and <code>conserved_first_integrals_do_not_prevent_trajectory_divergence</code> make two boundaries explicit: a named calculation does not manufacture the formula, and conservation checks do not prevent instability.</p>
+      </section>
+
+      <section id="collective-mechanism">
+        <div class="section-head"><span class="section-number">03</span><h2>Close encounters amplify errors, but the measured scaling is collective rather than binary</h2></div>
+        <p class="lead">Equation (1) of the paper supplies an encounter amplification and a binary estimate. Spikes in trajectory separation are associated with close encounters. The subsequent particle-number calculation finds a dependence stronger than the binary-collision scaling.</p>
+
+        <div class="equation" id="eq-encounter-amplification">
+          ⟨δθ<sub>2</sub><sup>2</sup>⟩ = f ⟨δθ<sub>1</sub><sup>2</sup>⟩,
+          <br>
+          t<sub>e-fold</sub> = τ / ln f,
+          with f &gt; 1 and τ &gt; 0.
+          <span class="condition"><code>EquationOneAngularErrorAmplificationAt</code>, <code>EFoldingTimeRelationAt</code>, and <code>EncounterAmplificationCalculation</code>; ApJ p. 251, Eq. (1)</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p><code>equation_one_makes_second_mean_square_error_larger</code> and <code>e_folding_time_is_positive</code> check the immediate consequences of the displayed assumptions. <code>named_encounter_amplification_calculation_does_not_supply_equation_one</code> keeps the literal formula distinct from the calculation label. The inverse-square system instead shows cooperative dependence on particle number. A separate calculation repeats the comparison for a repulsive inverse-sixth-power force and does not find the same collective scaling.</p>
+
+        <div class="equation conclusion" id="eq-collective-effect">
+          inverse-square stellar system:
+          collective N-dependent divergence, not binary-collision scaling;
+          <br>
+          short-range inverse-sixth system:
+          no corresponding collective scaling.
+          <span class="condition"><code>EstablishedCollectiveInverseSquareDivergence</code>; ApJ p. 255</span>
+          <span class="eqno">(4)</span>
+        </div>
+      </section>
+
+      <section id="irreversibility">
+        <div class="section-head"><span class="section-number">04</span><h2>Macroscopic irreversibility is an interpretation compatible with reversible equations</h2></div>
+        <p class="lead">The irreversibility bridge takes the established collective divergence as input and assigns it a macroscopic irreversibility interpretation. The final proposition keeps microscopic time reversibility alongside that interpretation.</p>
+
+        <div class="equation conclusion" id="eq-qualified-irreversibility">
+          deterministic inverse-square trajectories diverge collectively,
+          <br>
+          microscopic Newtonian evolution remains time reversible,
+          <br>
+          while the system is interpreted as macroscopically irreversible.
+          <span class="condition"><code>EstablishedQualifiedIrreversibility</code>; ApJ pp. 250, 255</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>Thus the Lean argument does not derive an arrow of time by changing the microscopic equations. It records the paper's interpretive move from unstable reversible trajectories to macroscopic behavior.</p>
+      </section>
+
+      <section id="prediction-scope">
+        <div class="section-head"><span class="section-number">05</span><h2>Individual point prediction fails under the stated reliability criterion; ensemble averages remain open</h2></div>
+        <p class="lead">The reliability bridge says that a reliable prediction from the finite input specification would exclude two compatible initial states from reaching states separated beyond the target resolution. The parallel calculation supplies exactly such states.</p>
+
+        <div class="equation conclusion" id="eq-individual-limit">
+          input-compatible stellar states
+          + calculated separated futures
+          + point-prediction reliability criterion
+          <br>
+          ⇒ the selected individual N-body point prediction is not reliable.
+          <span class="condition"><code>IndividualPredictionLimitation</code>; formal main conclusion</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>Miller then raises, rather than answers, the ensemble question: it is not established that the quasi-random numerical sequence populates the physically constrained phase space in the right way for valid averages.</p>
+
+        <div class="equation" id="eq-ensemble-open">
+          individual point prediction limitation,
+          <br>
+          but ensemble-average validity for the constrained phase space remains unresolved.
+          <span class="condition"><code>EstablishedCalculationScope</code>; ApJ p. 256</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>The countermodel <code>individual_prediction_failure_does_not_entail_ensemble_failure</code> prevents the open question from being silently converted into a negative theorem.</p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">06</span><h2>The parallel experiment realizes a grounded shared finite-precision trajectory limit</h2></div>
+        <p class="lead">The reusable adapter selects the stellar system, two initial states, selected time, input and prediction resolutions, and stellar regime. It preserves model validity, deterministic classification, admissibility, finite-resolution compatibility, the two trajectories, later separation, and the reliability predicate. <code>parallel_setup_and_determinism_realize_shared_selected_setup</code> combines Miller's controlled parallel experiment with the explicit noncrossing-to-uniqueness bridge before any divergence output is used. The paper then constructs the output-led shared endpoint directly from the actual separated trajectory pair, nonvacuously unique reference evolution, and point-prediction failure. The implication-valued calculation and reliability contracts remain reconstructible but are not establishment evidence.</p>
+
+        <div class="equation" id="eq-shared-limit">
+          valid deterministic trajectory setup
+          + noncrossing trajectories realized as forward uniqueness
+          + nearby finite-resolution initial states
+          + calculated later separation
+          + reliability-exclusion bridge
+          <br>
+          ⇒ established shared finite-precision predictability limit.
+          <span class="condition">shared <code>FinitePrecisionTrajectoryPredictability</code> route</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>The selected model is grounded in a finite deterministic stellar-trajectory theory and the paired numerical-experiment world only after the complete parallel setup and forward-uniqueness realization are supplied. Grounding consumes no calculated separation or prediction-failure output. The calculated reference trajectory later yields nonvacuous unique evolution at the selected state and time. The source-sensitive theorem retains <code>controlledParallelNBodyPerturbationAndPhaseSpaceSeparation</code> together with the same-step protocol, perturbation above roundoff, numerical checks, measured separation, and prediction bridge. Every shared claim transfers to theory and world, while encounter mechanisms, macroscopic irreversibility, and ensemble validity remain paper-local.</p>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-parallel" data-concept-definition><h3>Parallel numerical experiment</h3><p>Two nearby stellar initial states evolved with the same protocol and a perturbation deliberately larger than roundoff.</p><span class="source-anchor"><code>ParallelExperimentSetup</code></span></article>
+          <article class="concept-entry" id="concept-divergence" data-concept-definition><h3>Controlled trajectory divergence</h3><p>Exponential separation retained together with first-integral and reduced-time-step checks.</p><span class="source-anchor"><code>EstablishedParallelTrajectoryDivergence</code></span></article>
+          <article class="concept-entry" id="concept-encounter" data-concept-definition><h3>Close-encounter amplification</h3><p>Error amplification associated with stellar encounters and compared with a binary estimate.</p><span class="source-anchor"><code>EncounterAmplificationCalculation</code></span></article>
+          <article class="concept-entry" id="concept-collective" data-concept-definition><h3>Collective inverse-square scaling</h3><p>Particle-number dependence stronger than binary scaling and absent in the short-range comparison.</p><span class="source-anchor"><code>EstablishedCollectiveInverseSquareDivergence</code></span></article>
+          <article class="concept-entry" id="concept-irreversibility" data-concept-definition><h3>Qualified macroscopic irreversibility</h3><p>A macroscopic interpretation of collective divergence that preserves microscopic time reversibility.</p><span class="source-anchor"><code>EstablishedQualifiedIrreversibility</code></span></article>
+          <article class="concept-entry" id="concept-prediction" data-concept-definition><h3>Individual prediction limitation</h3><p>Failure of one finite-resolution point forecast after compatible initial states separate beyond the target resolution.</p><span class="source-anchor"><code>IndividualPredictionLimitation</code></span></article>
+          <article class="concept-entry" id="concept-ensemble" data-concept-definition><h3>Unresolved ensemble validity</h3><p>The open question whether the numerical sequence samples constrained phase space correctly for averages.</p><span class="source-anchor"><code>EnsembleAverageValidityUnresolved</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared finite-precision trajectory model</h3><p>The reusable setup, divergence, reliability, grounding, and theory/world transfer semantics.</p><span class="source-anchor"><code>selectedFinitePrecisionTrajectoryModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, blocked shortcuts, and provenance</h2></div>
+        <p>The source map declares four routes, sixteen claims, and sixteen sourced steps. Coverage assigns every claim proposition-valued semantics, certifies every route, and proves exhaustive realization. Individual point-prediction limitation is the declared main conclusion.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared outputs</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Parallel trajectory divergence</td><td>—</td><td>Setup, separation calculation, exponential divergence</td><td><span class="status paper-derivation">independent paired-run root</span></td></tr>
+          <tr><td>Collective force-law mechanism</td><td>Parallel divergence</td><td>Encounter amplification, collective inverse-square scaling, short-range contrast</td><td><span class="status paper-derivation">mechanism comparison</span></td></tr>
+          <tr><td>Irreversibility interpretation</td><td>Collective mechanism</td><td>Qualified macroscopic irreversibility</td><td><span class="status interpretation">reversible-to-macroscopic interpretation</span></td></tr>
+          <tr><td>Prediction and ensemble scope</td><td>Parallel divergence</td><td>Individual limitation, open ensemble question, shared limit</td><td><span class="status open">pointwise scope route</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Parallel divergence · <code>parallel_trajectory_divergence_route_is_semantically_realized</code></summary><div>Certifies all physical and numerical controls, both trajectories, later separation, exponential growth, and measured rate.</div></details>
+        <details><summary>Collective mechanism · <code>collective_force_law_mechanism_route_is_semantically_realized</code></summary><div>Consumes the divergence and certifies encounter amplification, the binary estimate, collective inverse-square scaling, failure of binary scaling, and the short-range contrast.</div></details>
+        <details><summary>Irreversibility · <code>irreversibility_interpretation_route_is_semantically_realized</code></summary><div>Consumes the collective result and certifies the macroscopic interpretation together with microscopic reversibility.</div></details>
+        <details><summary>Prediction scope · <code>prediction_and_ensemble_scope_route_is_semantically_realized</code></summary><div>Consumes only the parallel divergence and certifies the reliability bridge, pointwise limitation, unresolved ensemble validity, and shared predictability limit.</div></details>
+
+        <h3>All fifteen source-mapped claims</h3>
+        <table><thead><tr><th>Claim group</th><th>Source anchor</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Parallel setup, separation calculation, trajectory divergence</td><td>pp. 250, 252–254; Eq. (2), Figs. 2–3</td><td>Physical setup and paper calculation</td></tr>
+          <tr><td>Encounter calculation and amplification</td><td>pp. 250–251, 254–255; Eq. (1)</td><td>Paper calculation</td></tr>
+          <tr><td>Collective calculation/scaling and short-range calculation/comparison</td><td>p. 255</td><td>Paper force-law comparison</td></tr>
+          <tr><td>Irreversibility bridge and qualified interpretation</td><td>pp. 250, 255</td><td>Interpretive inference</td></tr>
+          <tr><td>Prediction bridge, individual limitation, ensemble question, shared limit</td><td>pp. 253–256</td><td>Interpretive bridge, formal result, open obligation</td></tr>
+        </tbody></table>
+
+        <h3>Two formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Controlled conserved first integrals</td><td>Absence of trajectory divergence</td><td><code>conserved_first_integrals_do_not_prevent_trajectory_divergence</code></td></tr>
+          <tr><td>Individual point-prediction failure</td><td>Failure of ensemble averages</td><td><code>individual_prediction_failure_does_not_entail_ensemble_failure</code></td></tr>
+        </tbody></table>
+
+        <h3>Open-status audit</h3><p><code>ensemble_question_retains_unresolved_status</code> verifies that the ensemble-validity claim still depends on an open obligation rather than a negative theorem.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source structure. <code>every_source_claim_has_semantics</code> covers all eighteen claims, and <code>route_semantic_realization_is_exhaustive</code> covers all four routes. The parallel route separately establishes, grounds, and transfers every claim of the shared finite-precision trajectory model.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>R. H. Miller, <em>Irreversibility in Small Stellar Dynamical Systems</em>, <em>Astrophysical Journal</em> 140 (1964) 250–256.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (41)</h3>
+            <p class="identifier-run"><code>equation_two_with_unit_squared_distance_has_zero_log_separation</code><span aria-hidden="true"> · </span><code>named_parallel_separation_calculation_does_not_supply_equation_two</code><span aria-hidden="true"> · </span><code>equation_one_makes_second_mean_square_error_larger</code><span aria-hidden="true"> · </span><code>e_folding_time_is_positive</code><span aria-hidden="true"> · </span><code>named_encounter_amplification_calculation_does_not_supply_equation_one</code><span aria-hidden="true"> · </span><code>collective_rate_sample_has_source_relaxation_bounds</code><span aria-hidden="true"> · </span><code>parallel_calculation_establishes_trajectory_divergence</code><span aria-hidden="true"> · </span><code>parallel_separation_calculation_retains_equation_two_source_formula</code><span aria-hidden="true"> · </span><code>parallel_divergence_retains_equation_two_source_formula</code><span aria-hidden="true"> · </span><code>encounter_and_force_law_calculations_establish_collective_effect</code><span aria-hidden="true"> · </span><code>collective_divergence_retains_all_reported_particle_counts</code><span aria-hidden="true"> · </span><code>collective_divergence_retains_reported_dimensionless_rate_band</code><span aria-hidden="true"> · </span><code>collective_divergence_retains_bounded_relaxation_time</code><span aria-hidden="true"> · </span><code>encounter_calculation_retains_equation_one_source_formula</code><span aria-hidden="true"> · </span><code>collective_divergence_retains_equation_one_source_formula</code><span aria-hidden="true"> · </span><code>collective_divergence_supports_qualified_irreversibility</code><span aria-hidden="true"> · </span><code>divergence_and_reliability_bridge_limit_individual_prediction</code><span aria-hidden="true"> · </span><code>pointwise_limitation_leaves_ensemble_validity_open</code><span aria-hidden="true"> · </span><code>selected_finite_precision_trajectory_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>stellar_determinism_realizes_shared_trajectory_determinism</code><span aria-hidden="true"> · </span><code>parallel_setup_realizes_shared_nearby_initial_setup</code><span aria-hidden="true"> · </span><code>parallel_setup_and_determinism_realize_shared_selected_setup</code><span aria-hidden="true"> · </span><code>shared_nearby_setup_replays_parallel_experiment_setup</code><span aria-hidden="true"> · </span><code>parallel_calculation_realizes_shared_divergence_calculation</code><span aria-hidden="true"> · </span><code>point_prediction_bridge_realizes_shared_reliability_exclusion</code><span aria-hidden="true"> · </span><code>paper_inputs_make_shared_predictability_route_applicable</code><span aria-hidden="true"> · </span><code>miller_parallel_experiment_realizes_structural_prediction_failure_explanation</code><span aria-hidden="true"> · </span><code>miller_parallel_experiment_realizes_source_structural_prediction_failure</code><span aria-hidden="true"> · </span><code>miller_parallel_experiment_realizes_shared_predictability_limit</code><span aria-hidden="true"> · </span><code>miller_parallel_experiment_exhibits_nonvacuous_shared_predictability_limit</code><span aria-hidden="true"> · </span><code>trajectory_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>miller_parallel_experiment_establishes_grounded_predictability_limit</code><span aria-hidden="true"> · </span><code>grounded_miller_predictability_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>positive_exponential_growth_does_not_supply_collective_rate_band</code><span aria-hidden="true"> · </span><code>reported_rate_band_does_not_imply_exact_four_tau_over_n</code><span aria-hidden="true"> · </span><code>one_correct_particle_count_does_not_supply_the_six_count_survey</code><span aria-hidden="true"> · </span><code>all_six_count_labels_do_not_supply_the_reported_rate_band</code><span aria-hidden="true"> · </span><code>reported_six_count_band_does_not_extrapolate_to_arbitrary_counts</code><span aria-hidden="true"> · </span><code>conserved_first_integrals_do_not_prevent_trajectory_divergence</code><span aria-hidden="true"> · </span><code>individual_prediction_failure_does_not_entail_ensemble_failure</code><span aria-hidden="true"> · </span><code>miller_realizes_shared_deterministic_point_and_open_ensemble_boundary</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (8) plus exhaustive alias</h3>
+            <p class="identifier-run"><code>parallel_route_exposes_equation_two_source_formula</code><span aria-hidden="true"> · </span><code>collective_route_exposes_equation_one_source_formula</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code></p>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>parallel_trajectory_divergence_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>collective_force_law_mechanism_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>irreversibility_interpretation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>prediction_and_ensemble_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (11)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>routes_have_exact_dependency_closure</code><span aria-hidden="true"> · </span><code>routes_expose_only_terminal_outputs</code><span aria-hidden="true"> · </span><code>source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>source_formula_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>ensemble_question_retains_unresolved_status</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (18)</h3>
+            <p class="identifier-run"><code>parallelExperimentSetup</code><span aria-hidden="true"> · </span><code>trajectoryDeterminismRealization</code><span aria-hidden="true"> · </span><code>parallelSeparationCalculation</code><span aria-hidden="true"> · </span><code>parallelSeparationSourceFormula</code><span aria-hidden="true"> · </span><code>trajectoryDivergence</code><span aria-hidden="true"> · </span><code>encounterAmplificationCalculation</code><span aria-hidden="true"> · </span><code>encounterAmplificationSourceFormula</code><span aria-hidden="true"> · </span><code>closeEncounterAmplification</code><span aria-hidden="true"> · </span><code>collectiveScalingCalculation</code><span aria-hidden="true"> · </span><code>collectiveInverseSquareScaling</code><span aria-hidden="true"> · </span><code>shortRangeComparisonCalculation</code><span aria-hidden="true"> · </span><code>noShortRangeCollectiveScaling</code><span aria-hidden="true"> · </span><code>irreversibilityInterpretationBridge</code><span aria-hidden="true"> · </span><code>qualifiedMacroscopicIrreversibility</code><span aria-hidden="true"> · </span><code>pointPredictionReliabilityBridge</code><span aria-hidden="true"> · </span><code>individualPredictionLimitation</code><span aria-hidden="true"> · </span><code>ensembleValidityUnresolved</code><span aria-hidden="true"> · </span><code>sharedFinitePrecisionPredictabilityLimit</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (18)</h3>
+            <p class="identifier-run"><code>parallelSetup</code><span aria-hidden="true"> · </span><code>trajectoryDeterminism</code><span aria-hidden="true"> · </span><code>separationCalculation</code><span aria-hidden="true"> · </span><code>separationSourceFormula</code><span aria-hidden="true"> · </span><code>divergence</code><span aria-hidden="true"> · </span><code>encounterCalculation</code><span aria-hidden="true"> · </span><code>encounterSourceFormula</code><span aria-hidden="true"> · </span><code>encounterAmplification</code><span aria-hidden="true"> · </span><code>collectiveCalculation</code><span aria-hidden="true"> · </span><code>collectiveScaling</code><span aria-hidden="true"> · </span><code>shortRangeCalculation</code><span aria-hidden="true"> · </span><code>shortRangeComparison</code><span aria-hidden="true"> · </span><code>irreversibilityBridge</code><span aria-hidden="true"> · </span><code>irreversibility</code><span aria-hidden="true"> · </span><code>predictionBridge</code><span aria-hidden="true"> · </span><code>individualLimitation</code><span aria-hidden="true"> · </span><code>ensembleOpen</code><span aria-hidden="true"> · </span><code>sharedLimit</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (18)</h3>
+            <p class="identifier-run"><code>stateParallelSetup</code><span aria-hidden="true"> · </span><code>supplyTrajectoryDeterminism</code><span aria-hidden="true"> · </span><code>supplySeparationCalculation</code><span aria-hidden="true"> · </span><code>retainParallelSeparationSourceFormula</code><span aria-hidden="true"> · </span><code>deriveTrajectoryDivergence</code><span aria-hidden="true"> · </span><code>supplyEncounterCalculation</code><span aria-hidden="true"> · </span><code>retainEncounterAmplificationSourceFormula</code><span aria-hidden="true"> · </span><code>deriveEncounterAmplification</code><span aria-hidden="true"> · </span><code>supplyCollectiveCalculation</code><span aria-hidden="true"> · </span><code>deriveCollectiveScaling</code><span aria-hidden="true"> · </span><code>supplyShortRangeCalculation</code><span aria-hidden="true"> · </span><code>deriveShortRangeComparison</code><span aria-hidden="true"> · </span><code>supplyIrreversibilityBridge</code><span aria-hidden="true"> · </span><code>deriveQualifiedIrreversibility</code><span aria-hidden="true"> · </span><code>supplyPredictionBridge</code><span aria-hidden="true"> · </span><code>deriveIndividualLimitation</code><span aria-hidden="true"> · </span><code>stateEnsembleQuestionOpen</code><span aria-hidden="true"> · </span><code>realizeSharedPredictabilityLimit</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (4)</h3>
+            <p class="identifier-run"><code>parallelTrajectoryDivergence</code><span aria-hidden="true"> · </span><code>collectiveForceLawMechanism</code><span aria-hidden="true"> · </span><code>irreversibilityInterpretation</code><span aria-hidden="true"> · </span><code>predictionAndEnsembleScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (4)</h3>
+            <p class="identifier-run"><code>pairedNumericalEvolution</code><span aria-hidden="true"> · </span><code>encounterAndForceLawComparison</code><span aria-hidden="true"> · </span><code>reversibleToMacroscopicInterpretation</code><span aria-hidden="true"> · </span><code>pointwisePredictionScope</code></p>
+          </div>
+        </div>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (11)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>collective_atom_retains_all_six_reported_particle_counts</code>, <code>collective_atom_retains_measured_dimensionless_growth_band</code>, <code>collective_atom_retains_bounded_positive_relaxation_time</code>, <code>parallel_trajectory_divergence_route_is_semantically_realized</code>, <code>parallel_route_exposes_equation_two_source_formula</code>, <code>collective_force_law_mechanism_route_is_semantically_realized</code>, <code>collective_route_exposes_equation_one_source_formula</code>, <code>irreversibility_interpretation_route_is_semantically_realized</code>, <code>prediction_and_ensemble_scope_route_is_semantically_realized</code>, <code>all_routes_are_semantically_realizable</code></p></div>
+      </section>
+    </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="parallelTrajectoryDivergence">
+        <h3 data-route-field="identifier"><code>parallelTrajectoryDivergence</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>pairedNumericalEvolution</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateParallelSetup</code>, <code>supplySeparationCalculation</code>, <code>retainParallelSeparationSourceFormula</code>, <code>deriveTrajectoryDivergence</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>parallelSetup</code>, <code>separationCalculation</code>, <code>separationSourceFormula</code>, <code>divergence</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="collectiveForceLawMechanism">
+        <h3 data-route-field="identifier"><code>collectiveForceLawMechanism</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>encounterAndForceLawComparison</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>parallelTrajectoryDivergence</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyEncounterCalculation</code>, <code>retainEncounterAmplificationSourceFormula</code>, <code>deriveEncounterAmplification</code>, <code>supplyCollectiveCalculation</code>, <code>supplyShortRangeCalculation</code>, <code>deriveShortRangeComparison</code>, <code>deriveCollectiveScaling</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>encounterSourceFormula</code>, <code>collectiveScaling</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="irreversibilityInterpretation">
+        <h3 data-route-field="identifier"><code>irreversibilityInterpretation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>reversibleToMacroscopicInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>collectiveForceLawMechanism</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyIrreversibilityBridge</code>, <code>deriveQualifiedIrreversibility</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>irreversibility</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="predictionAndEnsembleScope">
+        <h3 data-route-field="identifier"><code>predictionAndEnsembleScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>pointwisePredictionScope</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>parallelTrajectoryDivergence</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyTrajectoryDeterminism</code>, <code>supplyPredictionBridge</code>, <code>deriveIndividualLimitation</code>, <code>stateEnsembleQuestionOpen</code>, <code>realizeSharedPredictabilityLimit</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>individualLimitation</code>, <code>ensembleOpen</code>, <code>sharedLimit</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving four routes, eighteen claims, one root, the equation-(2) logged separation formula, the equation-(1) encounter/e-folding formulas, numerical controls, 10⁸–10⁹ separation, encounter and force-law mechanisms, microscopic reversibility, macroscopic interpretation, individual prediction limit, unresolved ensemble validity, one grounded shared trajectory model, four countermodels, and one status audit.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Miller1964.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Miller1964/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Miller1964/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-parallel","label":"Experiment: parallel trajectories","terms":["parallel numerical experiment","parallel experiment","paired numerical","same time step","perturbation larger than roundoff"]},
+      {"target":"concept-divergence","label":"Result: controlled divergence","terms":["controlled trajectory divergence","parallel trajectory divergence","exponential trajectory separation","first integrals","reduced-time-step"]},
+      {"target":"concept-encounter","label":"Mechanism: close encounters","terms":["close-encounter amplification","close encounters","binary estimate","separation spikes"]},
+      {"target":"concept-collective","label":"Mechanism: collective inverse-square flow","terms":["collective inverse-square scaling","collective behavior","binary-collision scaling","inverse-sixth"]},
+      {"target":"concept-irreversibility","label":"Interpretation: qualified irreversibility","terms":["qualified macroscopic irreversibility","macroscopic irreversibility","microscopic time reversibility"]},
+      {"target":"concept-prediction","label":"Scope: individual prediction","terms":["individual prediction limitation","point prediction","individual point prediction","calculational reliability"]},
+      {"target":"concept-ensemble","label":"Open question: ensemble validity","terms":["unresolved ensemble validity","ensemble validity","ensemble averages","constrained phase space"]},
+      {"target":"concept-shared","label":"Shared semantics: finite precision","terms":["shared finite-precision trajectory model","shared finite-precision predictability limit","reusable adapter"]},
+      {"target":"eq-parallel-setup","label":"Equation 1: paired setup","terms":["input-compatible initial states"]},
+      {"target":"eq-exponential-separation","label":"Equation 2: exponential divergence","terms":["factors of 10⁸–10⁹"]},
+      {"target":"eq-encounter-amplification","label":"Equation 3: encounter growth","terms":["amplified angular and phase-space"]},
+      {"target":"eq-collective-effect","label":"Equation 4: force-law contrast","terms":["short-range inverse-sixth system"]},
+      {"target":"eq-qualified-irreversibility","label":"Equation 5: two levels of reversibility","terms":["interpreted as macroscopically"]},
+      {"target":"eq-individual-limit","label":"Equation 6: point-prediction limit","terms":["selected individual N-body"]},
+      {"target":"eq-ensemble-open","label":"Equation 7: unresolved averages","terms":["ensemble-average validity"]},
+      {"target":"eq-shared-limit","label":"Equation 8: shared predictability","terms":["valid deterministic trajectory setup"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

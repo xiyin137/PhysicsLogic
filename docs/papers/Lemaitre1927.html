@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Lemaître's 1927 expanding-universe paper.">
+  <title>A Homogeneous Universe of Constant Mass and Increasing Radius — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 106</span></div>
+      <p class="kicker">Formal reconstruction · homogeneous positive-curvature geometry, center-free slicing, variable cosmic radius, relativistic field equations, astronomical pressure approximation, constant-mass expanding branch, exact radius-ratio redshift, local velocity–distance approximation, qualified 42-nebula calibration, and unresolved expansion cause</p>
+      <h1>A Homogeneous Universe of Constant Mass and Increasing Radius</h1>
+      <p class="subtitle">How geometry, field equations, an expanding solution, light propagation, and a cautiously qualified nebular fit compose in Lemaître’s 1927 argument</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Georges Lemaître</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Lemaitre1927</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">The paper begins with a homogeneous, positively curved universe in which every spatial position is equivalent, no physical center is distinguished, nebular matter is treated as uniform, and local condensations are neglected. A coordinate argument diagnoses the apparent center in a static de Sitter slicing as spurious and selects a homogeneity-preserving slicing with a time-dependent spatial radius. A named calculation then supplies the variable-radius line element, reduced relativistic field equations, and energy conservation; radiation pressure remains in the general equations, while material pressure is neglected only for the astronomical application as a controlled approximation. A second calculation imposes constant total mass, obtains the density scaling and radius-evolution integral, and selects a nonstationary branch that approaches an initial radius at past infinity, increases through the selected radius–time points, and grows without limit. Downstream light propagation gives an exact observed-to-emitted period ratio equal to the later-to-earlier cosmic-radius ratio. Only after that exact result does a separate nearby-source approximation yield a velocity proportional to distance and support the interpretation of nebular recession as cosmic expansion. A 42-nebula sample with assigned distance and radial-velocity data calibrates an expansion-rate parameter and a cosmic-radius estimate, but the Lean result preserves considerable errors, restriction to that sample, assumed proportionality, rough linearity, and the explicit denial that an exact universal law was empirically established. Radiation pressure is calculated to do work during expansion; its role as the origin of expansion is merely suggested, while the actual cause remains open and the proposed mechanism is not derived.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">7 routes · 21 semantic claims · 21 sourced steps · 2 independent roots · 1 homogeneity/variable-radius route · 1 field-equation and conservation route · 1 constant-mass expansion route · 1 exact-redshift plus local-approximation route · 1 qualified observational calibration · 1 independent causal-scope route · 1 complete six-result synthesis · 2 grounded shared models · 1 explicit observational non-overreach theorem</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal reconstruction follows two independent branches. The main branch moves from homogeneous geometry to a variable cosmic radius, field equations and conservation, a constant-mass expanding solution, exact cosmological redshift, a local velocity–distance approximation, and a sample-limited observational calibration. The second branch assesses the cause of expansion.</p>
+        <p>Three distinctions govern the reading. General radiation pressure and the astronomical neglect of material pressure are not the same claim. Exact radius-ratio redshift and the near-source velocity–distance law are not the same calculation. A calibrated roughly linear relation for 42 nebulae is not an exact universal empirical law.</p>
+        <p>The complete result joins the established expansion chain to a causal assessment that remains deliberately incomplete: radiation pressure does work, but its proposed role in initiating expansion is an author suggestion, not a derived cause.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> This edition follows the Lean definitions, deductions, source routes, and fidelity controls. Metric reduction, integration, the selected asymptotic solution, light propagation, the nearby-source approximation, and observational calibration remain explicit inputs. The field equations use actual derivatives of one history; conservation, density/expansion identities, matter-mass constancy, and selected radius growth are checked consequences. Numerical historical readouts remain distinct from constructed logical controls.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#geometry">2 · Geometry</a><a href="#field-equations">3 · Field equations</a><a href="#expansion">4 · Expanding branch</a><a href="#redshift">5 · Redshift</a><a href="#calibration">6 · Calibration</a><a href="#actual-mean-calibration">6a · Actual means</a><a href="#calibration-scale-sensitivity">6b · Calibration scale</a><a href="#causal-scope">7 · Causal scope</a><a href="#shared-semantics">8 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The expanding solution and its proposed cause are logically separate</h2></div>
+        <p class="lead dropcap">The main chain is sequential: geometry determines the variable-radius setup; the setup supports field equations; the equations support a constant-mass expanding branch; expansion supports redshift; redshift supports observational calibration. The causal assessment is an independent root. It joins the chain only in the final scoped synthesis.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>Homogeneous variable-radius setup</strong><span>equivalent positions · no center · positive curvature · uniform matter · time-dependent scale</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-independent"><div class="route-node mode"><strong>Field equations and conservation</strong><span>general radiation pressure · controlled astronomical material-pressure approximation</span></div><div class="route-node warning"><strong>Independent causal scope</strong><span>radiation work · cause open · origin suggested but not derived</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ main chain</div>
+          <div class="route-node entropy"><strong>Constant-mass expansion → redshift → calibration</strong><span>unbounded branch · exact radius ratio · local velocity–distance approximation · qualified 42-nebula fit</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ both branches</div>
+          <div class="route-node extension"><strong>Complete scoped result</strong><span>six established or explicitly qualified components</span></div>
+          <figcaption id="route-caption">Figure 1. Seven routes with two independent roots. The declared main conclusion is the complete scoped conjunction, not the radiation-origin suggestion by itself.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Homogeneity to a variable-radius slicing</td><td><span class="status deduction">coordinate argument</span></td><td>The center introduced by the rejected slicing is spurious, not physical.</td></tr>
+          <tr><td>Variable-radius setup to field equations</td><td><span class="status deduction">named paper calculation</span></td><td>Material pressure is neglected only in the astronomical regime.</td></tr>
+          <tr><td>Field equations to constant-mass expansion</td><td><span class="status deduction">named integration</span></td><td>The theorem selects one nonstationary increasing branch through specified points.</td></tr>
+          <tr><td>Expansion to period-ratio redshift</td><td><span class="status deduction">exact paper calculation</span></td><td>The radius-ratio relation is distinct from the local velocity–distance law.</td></tr>
+          <tr><td>Redshift to velocity proportional to distance</td><td><span class="status approximation">near-source approximation</span></td><td>Its scope is local/astronomical, not an exact universal empirical law.</td></tr>
+          <tr><td>42-nebula data to fitted expansion rate</td><td><span class="status approximation">controlled calibration + interpretation</span></td><td>Large errors, assumed proportionality, and selected-sample restriction remain in the result.</td></tr>
+          <tr><td>Radiation work to origin of expansion</td><td><span class="status expectation">author suggestion</span></td><td>The cause remains open and the suggested mechanism remains underived.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="geometry">
+        <div class="section-head"><span class="section-number">02</span><h2>Homogeneity removes a physical center and makes the spatial radius dynamical</h2></div>
+        <p class="lead">The selected description is valid in the expansion regime. Space has homogeneous positive curvature, all positions are equivalent, and no distinguished center is physical. Nebular matter is uniform; local condensations are neglected; density and pressure are spatially uniform; relativistic field equations apply. Earlier and later radii represent the spatial scale at ordered times.</p>
+
+        <div class="equation" id="eq-geometry">
+          homogeneous positive-curvature cosmos
+          + equivalent spatial positions
+          + no distinguished center
+          <br>
+          + uniform coarse-grained nebular matter
+          + R(t<sub>earlier</sub>), R(t<sub>later</sub>) as spatial scales.
+          <span class="condition"><code>HomogeneityPreservingVariableRadiusSetup</code>; journal pp. 49–51</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The static de Sitter coordinates used in the paper’s comparison introduce an apparent center. Requiring a slicing that preserves homogeneity removes that artifact and makes the radius time dependent.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Center-free variable-radius setup</span><span class="status deduction">premises + coordinate reduction</span></div><p>The theorem assembles the physical homogeneity assumptions, the diagnosis of a spurious coordinate center, the variable-radius slicing, and the two ordered scale observations.</p><span class="source-anchor"><code>homogeneity_preserving_coordinates_motivate_variable_radius</code> · <code>variable_radius_setup_route_is_semantically_realized</code></span></div>
+      </section>
+
+      <section id="field-equations">
+        <div class="section-head"><span class="section-number">03</span><h2>The general equations retain radiation pressure; the astronomical application drops material pressure</h2></div>
+        <p class="lead">An explicit metric-reduction input supplies the field equations for one radius and density history on a regular open time domain. Lean derives the energy-conservation equation from their differential compatibility. Radiation pressure remains present in these general equations.</p>
+
+        <div class="equation" id="eq-field-system">
+          3*R'^2/R^2+3/R^2=Lambda+kappa*rho.<br>
+          2*R''/R+R'^2/R^2+1/R^2=Lambda-kappa*p.
+          <span class="condition">Equations (2)-(3), p. 52. Length-valued proper time has c=1 here; the velocity conversion retains c explicitly.</span>
+          <span class="eqno">(2)</span>
+        </div>
+        <div class="equation" id="eq-lemaitre-conservation">
+          rho'+3*R'/R*(rho+p)=0.<br>
+          R'=deriv(R), R''=deriv(deriv(R)); density and pressure belong to that history.<br>
+          Constraint, conservation, and R'!=0 imply the pressure equation.
+          <span class="condition">Equation (4) follows from the field equations on a regular open positive-radius domain. A pointwise constraint alone cannot be differentiated as an identity.</span>
+          <span class="eqno">(2a)</span>
+        </div>
+        <p><code>general_field_equations_imply_equation_four</code> proves the forward conservation implication even at a turning point. The main field result consumes the shared actual-history component through <code>field_result_exhibits_actual_fluid_evolution</code>.</p>
+
+        <p>For the astronomical use of those equations, material pressure is neglected. The source map classifies this step as a controlled approximation, and a dedicated audit proves that the final field-equation result still depends on that status.</p>
+
+        <div class="equation" id="eq-pressure-approximation">
+          general equations: radiation pressure retained,
+          <br>
+          astronomical regime: material pressure neglected.
+          <span class="condition"><code>FieldEquationAndConservationCalculation</code>; controlled approximation</span>
+          <span class="eqno">(3)</span>
+        </div>
+      </section>
+
+      <section id="expansion">
+        <div class="section-head"><span class="section-number">04</span><h2>Constant matter mass and a separate branch choice yield expansion</h2></div>
+        <p class="lead">Downstream of the established field equations, the paper imposes constant total mass. A supplied integration obtains the corresponding density scaling and the radius-evolution integral, identifies an asymptotic initial radius at past infinity, and selects a nonstationary solution passing through the two chosen radius–time points.</p>
+
+        <div class="equation conclusion" id="eq-expansion">
+          beta=0; alpha=2*R0; Lambda=1/R0^2; R0&gt;0.<br>
+          R(t)&gt;R0 and R'(t)&gt;0 for every finite t.<br>
+          R(t)-&gt;R0 as t-&gt;-infinity; R(t)-&gt;infinity as t-&gt;infinity.<br>
+          R0&lt;R_emission&lt;R_observation at ordered finite times.
+          <span class="condition">Selected-branch integration remains an input; constant mass alone does not select this solution. Equations (14)-(16), pp. 53-54; integral and limits, pp. 57-58.</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="equation" id="eq-matter-radiation-scaling">
+          kappa*(rho-3*p)=alpha/R^3; kappa*p=beta/R^4.<br>
+          kappa*rho=alpha/R^3+3*beta/R^4.<br>
+          R'^2/R^2=Lambda/3-1/R^2+alpha/(3*R^3)+beta/R^4.<br>
+          M=pi^2*R^3*(rho-3*p)=pi^2*alpha/kappa.<br>
+          E_rad=3*pi^2*beta/(kappa*R).
+          <span class="condition">Equations (6), (8)-(10), p. 53. The simply elliptic volume is pi^2*R^3; for beta&gt;0, radius growth decreases radiation energy while matter mass stays constant.</span>
+          <span class="eqno">(4a)</span>
+        </div>
+        <p>The formalization derives the density and expansion identities from the separate matter/radiation scaling and the field constraint. It computes matter mass from the same history. Positive radius derivative and ordered physical times derive the finite-time radius increase. The asymptotic past radius is a distinct datum, strictly below the finite-time emission radius.</p>
+
+        <div class="equation" id="eq-actual-cosmic-controls">
+          Vacuum R=cosh(t), rho=p=0, Lambda=3: R'(0)=0 but R''(0)=1.<br>
+          R_plus=cosh(t+1), R_minus=cosh(t-1): same R(0), opposite R'(0), different R(1).<br>
+          Kinematic R_a=1+t and R_b=1+t+t^2 share R'(0)/R(0)=1 but differ later.
+          <span class="condition">The vacuum examples realize equation (12), not the selected positive-mass branch. The kinematic pair is not claimed to solve the field equations. Radius-only ambiguity is not failure of determinism with complete initial data.</span>
+          <span class="eqno">(4b)</span>
+        </div>
+
+        <p>The conclusion is a homogeneous cosmic expansion for the selected branch. Lean does not infer every conceivable solution of the field equations to expand; the constant-mass result retains a separate interpretation bridge, and that bridge must receive the selected history and its increase.</p>
+      </section>
+
+      <section id="redshift">
+        <div class="section-head"><span class="section-number">05</span><h2>Exact radius-ratio redshift precedes the local velocity–distance approximation</h2></div>
+        <p class="lead">From the expanding solution, the light-ray calculation gives the exact relation between emitted and observed periods. The observed-to-emitted period ratio equals the ratio of the later cosmic radius to the earlier cosmic radius, and the apparent redshift is attributed to expansion.</p>
+
+        <div class="equation conclusion" id="eq-exact-redshift">
+          v/c = period<sub>observed</sub> / period<sub>emitted</sub> - 1
+          = R<sub>later</sub> / R<sub>earlier</sub> - 1.
+          <span class="condition"><code>EquationTwentyTwoRedshiftFormulaAt</code>; <code>established_redshift_retains_equation_twenty_two_formula</code>; equations (20)–(22), pp. 54–55</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>A different calculation takes the nearby-source limit and obtains a velocity–distance proportionality. This is a controlled approximation, not a restatement of the exact period ratio. Interpreting the resulting nebular recession as a cosmical effect of expansion is the final inferential step.</p>
+
+        <div class="equation" id="eq-local-law">
+          nearby sources: R'/R = v/(c r),
+          <br>
+          interpreted as nebular recession caused by universal expansion.
+          <span class="condition"><code>EquationTwentyThreeNearbySourceFormulaAt</code>; <code>established_redshift_retains_equation_twenty_three_formula</code>; equation (23), p. 55</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="logic-note"><h3>Exact versus approximate</h3><p>The radius-ratio theorem and the local velocity–distance relation are separate source-map claims and separate inputs to the redshift route. The exact formula retains typed periods, radii, and equivalent Doppler velocity; the nearby formula separately requires a differentiable radius history and positive source distance. <code>named_period_ratio_does_not_supply_equation_twenty_two_formula</code> and <code>exact_equation_twenty_two_does_not_supply_nearby_equation_twenty_three</code> block both shortcuts.</p></div>
+      </section>
+
+      <section id="calibration">
+        <div class="section-head"><span class="section-number">06</span><h2>The 42-nebula calibration is numerical evidence with its limitations attached</h2></div>
+        <p class="lead">The selected sample contains 42 nebulae common to the Hubble and Strömberg data. Assigned weighted-distance and radial-velocity data are used with an assumed proportional relation to calibrate the expansion-rate parameter and estimate the cosmic-radius parameter.</p>
+
+        <div class="equation" id="eq-calibration">
+          selected 42-nebula data + assumed v ∝ d
+          &Longrightarrow; fitted expansion-rate parameter
+          + cosmic-radius estimate.
+          <span class="condition"><code>ObservationalCalibrationCalculation</code>; journal pp. 54–57</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>The result carries four qualifications: distance and velocity errors are considerable; proportionality is assumed; the calibration is restricted to the selected sample; and the relation is only roughly linear. The exact velocity–distance law is explicitly not empirically established.</p>
+
+        <div class="equation conclusion" id="eq-qualified-fit">
+          calibrated and roughly linear on the selected sample,
+          <br>
+          but large errors + restricted range
+          + no exact universal empirical law.
+          <span class="condition"><code>EstablishedQualifiedObservationalCalibration</code></span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Observational non-overreach</span><span class="status approximation">explicit qualification theorem</span></div><p>The formal projection returns, together, considerable errors, assumed proportionality, and the negation of exact empirical establishment.</p><span class="source-anchor"><code>observational_proportionality_is_assumed_under_large_errors</code></span></div>
+      </section>
+
+      <section id="actual-mean-calibration">
+        <div class="section-head"><span class="section-number">06a</span><h2>How the assigned data determine the means</h2></div>
+        <p class="lead">The calibration now uses finite sets of nebula identifiers and whole functions for apparent magnitude, observed radial velocity, and sky direction. Removing NGC 5194 from the 43-object catalog derives the 42-object sample. The common absolute magnitude is a distance-model assumption, not an independent luminosity measurement for every nebula.</p>
+        <p>The solar correction is the selected first-order radial observer model. Its projection uses the reported solar speed and apex with angles converted to radians. The assigned distances and corrected velocities are computed from these same data, not supplied as unrelated summaries.</p>
+        <div class="equation" id="eq-mean-photometry">
+          #C=43; 5194 in C; S=C\{5194}; 5195 in S; hence #S=42.<br>
+          d_i(pc)=10^(1+(m_i-M)/5); r_i(Mpc)=d_i/10^6&gt;0.<br>
+          M=-15.2 gives log_10 d_i=0.2*m_i+4.04.<br>
+          P_i=V*[cos(delta_s)*cos(delta_i)*cos(alpha_i-alpha_s)+sin(delta_s)*sin(delta_i)].<br>
+          u_i=v_obs,i+P_i; solar_reflex_i=-P_i.<br>
+          V=300 km/s; alpha_s=315 degrees; delta_s=62 degrees.
+          <span class="condition">Angles are converted from degrees to radians before the solar-apex projection.</span>
+        </div>
+        <span class="source-anchor"><code>the_catalog_exclusion_derives_the_actual_forty_two_object_sample</code> · <code>the_selected_photometric_data_use_the_source_magnitude_scale</code> · <code>the_selected_radial_data_use_the_source_solar_correction</code> · original French pp. 55-56</span>
+
+        <h3>The actual mean estimator</h3>
+        <p>The weighted and unweighted means use the same selected objects and corrected velocity data. Their comparison is not independent validation. A positive common normalization of the source weights cancels from the means. These controls do not certify that the proposed weighting removes systematic error.</p>
+        <div class="equation" id="eq-mean-estimators">
+          w_i=1/sqrt(1+r_i^2); W=sum_S w_i&gt;0.<br>
+          r_w=sum_S w_i*r_i/W; u_w=sum_S w_i*u_i/W.<br>
+          K_w=u_w/r_w=sum_S w_i*u_i/sum_S w_i*r_i.<br>
+          sum_S w_i*(u_i-K_w*r_i)=0.<br>
+          r_u=sum_S r_i/#S; u_u=sum_S u_i/#S; K_u=u_u/r_u.<br>
+          Replacing w_i by c*w_i, c&gt;0, leaves both weighted means unchanged.
+          <span class="condition">Positive selected distances make the weighted and unweighted mean distances positive.</span>
+        </div>
+        <span class="source-anchor"><code>the_ratio_of_actual_weighted_means_is_the_coefficient</code> · <code>the_mean_coefficient_has_zero_weighted_mean_residual</code> · <code>the_unweighted_mean_ratio_uses_the_same_corrected_velocity_data</code> · <code>a_positive_common_weight_normalization_preserves_the_actual_mean</code></span>
+
+        <h3>Connecting computed means to rounded reports</h3>
+        <p>Data-to-report bounds are explicit inputs, not newly certified statistical errors. The separately rounded coefficient is not replaced by the exact ratio of the printed means. The coefficient bounds concern the computed model-data estimators, not an independently proved true cosmic expansion rate.</p>
+        <div class="equation" id="eq-mean-report-control">
+          |r-r_report|&lt;=e_r; |u-u_report|&lt;=e_u; 0&lt;ell&lt;=r.<br>
+          |u/r-K_report|&lt;=[e_u+|K_report|*e_r+|u_report-K_report*r_report|]/ell.<br>
+          Weighted reports: (r_report,u_report,K_report)=(0.95,600,625); rounding term=6.25.<br>
+          Unweighted reports: (r_report,u_report,K_report)=(1.16,670,575); rounding term=3.
+          <span class="condition">The source adapter uses each actual positive mean distance for ell, retaining separate weighted and unweighted controls.</span>
+        </div>
+        <span class="source-anchor"><code>actual_mean_errors_and_positive_distance_control_the_ratio</code> · <code>original_weighted_reports_retain_the_nonzero_rounding_term</code> · <code>original_unweighted_reports_retain_the_nonzero_rounding_term</code> · <code>actual_selected_data_and_original_reports_derive_mean_calibration</code> · <code>the_established_calibration_retains_actual_mean_inference</code></span>
+
+        <h3>A mean fit need not minimize squared residuals</h3>
+        <p>Lemaitre's weighted-mean inference is not silently replaced by a least-squares fit. The two-object example is a diagnostic, not a reconstruction of the forty-two historical observations. Its two positive coefficients give different values of the actual quadratic residual functional.</p>
+        <div class="equation" id="eq-mean-loss-diagnostic">
+          r=(3/4,4/3), v_obs=(600,1100), solar_reflex=(100,100).<br>
+          u=(500,1000), w=(4/5,3/5).<br>
+          K_LS=sum_i w_i*r_i*u_i/sum_i w_i*r_i^2.<br>
+          K_w=5000/7; K_LS=66000/91.<br>
+          L(K)=sum_i w_i*(u_i-K*r_i)^2.<br>
+          L(K_w)=50000/21; L(K_LS)=200000/91&lt;L(K_w).
+          <span class="condition">The same two positive-distance observations have zero weighted mean residual at K_w.</span>
+        </div>
+        <span class="source-anchor"><code>the_control_has_actual_positive_distances_and_source_weights</code> · <code>the_actual_mean_coefficient_is_not_the_least_squares_coefficient</code> · <code>the_mean_ratio_can_have_larger_actual_squared_residual_loss</code> · <code>weightedMeanFitNotSquaredResidualMinimum</code></span>
+      </section>
+
+      <section id="calibration-scale-sensitivity">
+        <div class="section-head"><span class="section-number">06b</span><h2>Changing the calibration also changes the weights</h2></div>
+        <p class="lead">A shift of the one assumed common absolute magnitude induces a positive scale change in every assigned distance. The actual selected identifiers, apparent magnitudes, velocities, and observer correction are unchanged. This is a common calibration sensitivity, not a change of distance units or the source's separate individual-luminosity scatter.</p>
+        <div class="equation" id="eq-calibration-magnitude-shift">
+          M'=M+DeltaM; lambda=10^(-DeltaM/5)&gt;0.<br>
+          S'=S; r'_i=lambda*r_i; u'_i=u_i.<br>
+          K'_u=K_u/lambda.<br>
+          For lambda&gt;0, DeltaM=-5*log_10(lambda) realizes this scale.
+          <span class="condition">The actual finite selection remains 42 objects with positive assigned distances.</span>
+        </div>
+        <span class="source-anchor"><code>shifting_the_assumed_magnitude_rescales_every_assigned_distance</code> · <code>the_whole_photometric_data_change_only_by_distance_rescaling</code> · <code>every_positive_distance_scale_has_a_standard_magnitude_shift</code> · <code>the_established_calibration_exposes_actual_photometric_scale_dependence</code> · conditional reconstruction from original p. 55</span>
+
+        <h3>Fixed-weight invariance is a different statement</h3>
+        <p>Reciprocal coefficient scaling preserves every radial residual and any residual sum using the old weights. Recomputing the source weights from the changed distances can change the mean estimator. A common positive transport factor for all selected weights is sufficient, not necessary, for weighted inverse scaling.</p>
+        <div class="equation" id="eq-calibration-weight-transport">
+          e_i(K)=u_i-K*r_i; e'_i(K/lambda)=e_i(K).<br>
+          sum_S w_i*e'_i(K/lambda)^2=sum_S w_i*e_i(K)^2.<br>
+          w_i=1/sqrt(1+r_i^2); w'_i=1/sqrt(1+(lambda*r_i)^2).<br>
+          If w'_i=g*w_i for all i in S and g&gt;0, then K'_w=K_w/lambda.
+          <span class="condition">The loss identity retains the old weights; the weighted-mean conclusion uses recomputed source weights and the stated common-factor hypothesis.</span>
+        </div>
+        <span class="source-anchor"><code>inverse_coefficient_scaling_preserves_each_radial_residual</code> · <code>inverse_coefficient_scaling_preserves_the_fixed_weight_residual_loss</code> · <code>common_weight_transport_suffices_for_the_selected_weighted_calibration</code></span>
+
+        <h3>Two controls distinguish sufficiency from necessity</h3>
+        <p>The first finite control keeps all radial residuals and the fixed-weight loss while its recomputed weighted mean does not scale inversely. Its reciprocal old coefficient fails the new zero-mean-residual equation. A second, exactly proportional control with the same distances preserves inverse scaling despite the same nonuniform weight change. These are logical controls, not the historical catalog.</p>
+        <div class="equation" id="eq-calibration-scale-control">
+          lambda=5/9; r=(3/4,12/5); r'=(5/12,4/3); u=(500,1000).<br>
+          w=(4/5,5/13); w'=(12/13,3/5); no common factor g exists.<br>
+          K_w=17000/33; K'_w=69000/77; K_w/lambda=10200/11.<br>
+          K'_w!=K_w/lambda.<br>
+          sum_S w'_i*e'_i(K_w/lambda)=-480/13; sum_S w'_i*e'_i(K'_w)=0.<br>
+          For the separate exact data u_i=500*r_i: K_w=500 and K'_w=900=K_w/lambda.
+          <span class="condition">Both controls retain positive distances and the same first-order solar reflex of 100 km/s.</span>
+        </div>
+        <span class="source-anchor"><code>same_radial_residuals_do_not_fix_the_reweighted_mean_coefficient</code> · <code>reciprocal_scaling_fails_the_reweighted_zero_mean_residual_equation</code> · <code>inverse_calibration_can_hold_without_common_weight_transport</code> · <code>distanceScaleIdentityNotReweightedMeanIdentity</code></span>
+        <p>The historical M=-15.2, coefficient reports 625 and 575, and report-error inputs are not changed. These identities do not certify new mean-to-report bounds, continued validity of the full astronomical regime, or a new physical expansion-rate measurement.</p>
+      </section>
+
+      <section id="causal-scope">
+        <div class="section-head"><span class="section-number">07</span><h2>Radiation pressure does work, but the origin of expansion remains open</h2></div>
+        <p class="lead">This route is independent of the geometry-to-calibration chain. The paper calculates that radiation pressure performs work during expansion. It also states that the cause of expansion has not been established.</p>
+
+        <div class="equation" id="eq-causal-scope">
+          radiation pressure does work during expansion;
+          <br>
+          cause of expansion = open;
+          <br>
+          radiation origin = suggested, not derived.
+          <span class="condition"><code>CausalScope</code>; journal p. 59</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>The radiation-origin claim is therefore an author expectation, and the missing causal derivation is an open obligation. The source-map audit preserves both statuses.</p>
+
+        <div class="equation conclusion" id="eq-complete">
+          complete scoped result
+          = variable-radius setup + field equations and conservation
+          + constant-mass expansion
+          <br>
+          + redshift/local law + qualified calibration + causal scope.
+          <span class="condition"><code>CompleteScopedResult</code>; six-result conjunction</span>
+          <span class="eqno">(10)</span>
+        </div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">08</span><h2>Two different shared models are established and grounded</h2></div>
+        <div class="theorem-box" id="shared-radial-data">
+          <div class="theorem-title"><span>Shared actual radial data</span><span class="status deduction">kinematics only</span></div>
+          <p><code>NebularRadialData</code> now supplies the common residual and finite weighted-loss identities. The adapter retains the selected first-order correction; magnitude assignment, source weights, and mean inference remain paper-local.</p>
+          <p>The shared coefficient is prescribed, not a recomputed estimator. The loss identity uses the same fixed weights on both sides. Nonvacuity means a nonempty finite sample with positive old and new distances.</p>
+          <p>The shared comparison does not establish a fit, a new uncertainty bound, or a cosmological interpretation. Paired numerical offsets alone do not establish a physical observer transformation.</p>
+          <p>The finite reweighting control also rejects identifying the adapter at the recomputed weighted mean with the reciprocally transported old coefficient. The established photometric data supply the positive-distance comparison without a new astronomical fit.</p>
+          <span class="source-anchor"><code>the_selected_photometric_data_realize_shared_radial_scale_comparison</code> · <code>recomputing_the_mean_is_not_the_prescribed_shared_coefficient_transport</code> · original pp. 55-56</span>
+        </div>
+        <p class="lead">The first adapter extracts the reusable homogeneous-expansion structure from the constant-mass result: homogeneous geometry, uniform matter, applicability of the relativistic equations, radii as spatial scales at ordered times, a radius-evolution relation, a selected increasing branch, and its interpretation as cosmic expansion. The interpretation is a callable bridge from that history and increase, distinct from the later nebular-recession claim. The direct shared proposition keeps all of those realized facts together at one model rather than relying on implication-valued calculation contracts.</p>
+
+        <div class="equation" id="eq-shared-expansion">
+          selected semantics + homogeneous setup + obtained radius evolution
+          + selected increasing history + expansion interpretation
+          <br>
+          &Longrightarrow; output-led established homogeneous cosmic expansion
+          &Longrightarrow; recoverable complete route.
+          <span class="condition">shared <code>HomogeneousCosmicExpansion</code> model; <code>lemaitre_constant_mass_solution_exhibits_nonvacuous_shared_homogeneous_expansion</code></span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Source-sensitive structural explanation</span><span class="status deduction">Lean checked before terminal results</span></div><p>The raw-route theorem executes the homogeneity-preserving variable-radius setup, field and conservation equations, and constant-mass increasing-solution calculation before applying Lemaître's history-indexed expansion interpretation. The source-sensitive theorem additionally requires the distinct typed Lemaître token whose realization includes that explicit bridge. It consumes neither the terminal constant-mass result nor a shared expansion endpoint.</p><span class="source-anchor"><code>lemaitre_source_inputs_make_shared_homogeneous_expansion_route_applicable</code> · <code>LemaitreHomogeneousExpansionDerivationObtains</code> · <code>lemaitre_source_inputs_realize_source_structural_homogeneous_expansion_explanation</code> · journal pp. 49-59</span></div>
+        <p><code>lemaitre_constant_mass_solution_makes_shared_homogeneous_expansion_route_applicable</code> and <code>lemaitre_constant_mass_solution_realizes_structural_homogeneous_expansion_explanation</code> remain compatibility paths. The neutral dynamics projection is <code>lemaitre_constant_mass_solution_exhibits_selected_forward_radius_evolution</code>.</p>
+
+        <p>The second adapter captures the qualified calibration: valid description, selected sample, assigned distance and velocity data, selected proportional model, calibrated coefficient, uncertainty assessment, sample restriction, failure of exact universality, and roughly linear interpretation. The established shared result is output-led: exact selected semantics and those realized facts hold together at one model, while the implication-valued fit, scope, and interpretation route is reconstructed afterward.</p>
+
+        <div class="equation" id="eq-shared-calibration">
+          selected data + proportional calibration
+          + uncertainty and scope assessment
+          + qualified linear interpretation
+          <br>
+          &Longrightarrow; established qualified distance–velocity calibration
+          = exact selected semantics + direct nonvacuous calibration.
+          <span class="condition">shared <code>NebularDistanceVelocityCalibration</code> model; <code>qualified_observational_calibration_exhibits_nonvacuous_shared_calibration</code></span>
+          <span class="eqno">(12)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Direct qualified calibration</span><span class="status approximation">nonvacuous shared result</span></div><p>The selected 42-nebula calibration simultaneously retains assigned data, proportional selection, calibrated coefficient, considerable errors, restricted sample, denial of exact universality, and rough linearity at one model.</p><span class="source-anchor"><code>qualified_observational_calibration_exhibits_nonvacuous_shared_calibration</code></span></div>
+
+        <p>The source-facing calibration adapter begins with the paper-local redshift relation and observational calibration calculation rather than a completed shared endpoint. <code>lemaitre_source_inputs_make_shared_calibration_route_applicable</code> constructs the raw shared route, and <code>lemaitre_source_inputs_realize_structural_qualified_calibration_explanation</code> explains only the qualified rough relation. <code>LemaitreQualifiedCalibrationDerivationObtains</code> retains the redshift-calibration provenance; <code>lemaitre_calibration_source_derivation_makes_shared_route_applicable</code> reconstructs the route from it, and <code>lemaitre_source_inputs_realize_source_structural_qualified_calibration_explanation</code> keeps it distinct from Hubble's sample-fit-validation route.</p>
+
+        <p>Each local result is grounded separately in the theory of homogeneous constant-mass expansion and the world of the extragalactic nebular universe. Theory use, world representation, and transfer of every shared claim are explicit inputs. Expansion grounding requires the exact selected homogeneous setup but not radius evolution or the established expansion result. For the calibration model, <code>lemaitre_calibration_setup_realizes_shared_selected_setup</code> combines exact model selection with the 42-nebula sample and assigned data before fitting, scope assessment, or interpretation.</p>
+
+        <div class="logic-note"><h3>Reuse boundaries</h3><p>The shared expansion result does not export constant mass, density scaling, the asymptotic past radius, or unbounded growth. The shared calibration result does not export the exact redshift derivation or the cosmic-radius estimate. Those stronger statements remain paper-local.</p></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-homogeneity" data-concept-definition><h3>Homogeneous center-free cosmos</h3><p>Equivalent positions, no distinguished center, positive curvature, uniform coarse-grained matter, and radii representing spatial scale.</p><span class="source-anchor"><code>HomogeneityPreservingVariableRadiusSetup</code></span></article>
+          <article class="concept-entry" id="concept-slicing" data-concept-definition><h3>Variable-radius slicing</h3><p>The coordinate argument replacing a spurious-center slicing by one that preserves homogeneity and makes the radius time dependent.</p><span class="source-anchor"><code>homogeneity_preserving_coordinates_motivate_variable_radius</code></span></article>
+          <article class="concept-entry" id="concept-field" data-concept-definition><h3>Field equations and conservation</h3><p>The line element, reduced equations, conservation law, general radiation pressure, and astronomical material-pressure approximation.</p><span class="source-anchor"><code>EstablishedFieldEquationsAndConservation</code></span></article>
+          <article class="concept-entry" id="concept-expansion" data-concept-definition><h3>Constant-mass expanding branch</h3><p>The density scaling, evolution integral, asymptotic past radius, selected nonstationary history, unbounded increase, and a separate bridge from that history and increase to homogeneous expansion.</p><span class="source-anchor"><code>EstablishedConstantMassExpansion</code> · <code>RadiusIncreaseExpansionInterpretationCalculation</code></span></article>
+          <article class="concept-entry" id="concept-redshift" data-concept-definition><h3>Exact radius-ratio redshift</h3><p>The light-ray result equating the observed/emitted period ratio to the later/earlier cosmic-radius ratio.</p><span class="source-anchor"><code>RedshiftAndVelocityDistanceCalculation</code></span></article>
+          <article class="concept-entry" id="concept-local" data-concept-definition><h3>Near-source velocity–distance law</h3><p>The controlled local approximation from expansion to velocity proportional to distance.</p><span class="source-anchor"><code>nearSourceVelocityDistanceApproximation</code></span></article>
+          <article class="concept-entry" id="concept-calibration" data-concept-definition><h3>Qualified nebular calibration</h3><p>The 42-object fitted relation with its data assignments, calibrated parameters, errors, sample restriction, and denial of exact universality.</p><span class="source-anchor"><code>EstablishedQualifiedObservationalCalibration</code></span></article>
+          <article class="concept-entry" id="concept-cause" data-concept-definition><h3>Qualified causal scope</h3><p>Radiation-pressure work, open cause, suggested radiation origin, and absent derivation.</p><span class="source-anchor"><code>CausalScope</code></span></article>
+          <article class="concept-entry" id="concept-shared-expansion" data-concept-definition><h3>Shared expansion model</h3><p>The output-led reusable result combines selected semantics, homogeneous setup, radius evolution, increasing branch, and cosmic interpretation; theory/world grounding stops at the selected setup.</p><span class="source-anchor"><code>variable_radius_setup_realizes_selected_shared_setup</code> · <code>sharedExpansionModel</code></span></article>
+          <article class="concept-entry" id="concept-shared-calibration" data-concept-definition><h3>Shared calibration model</h3><p>The reusable selected-data, proportional-fit, uncertainty, scope, interpretation, and grounding semantics, including a direct proposition that all qualified route ingredients hold at one model.</p><span class="source-anchor"><code>sharedCalibrationModel</code> · <code>qualified_observational_calibration_exhibits_nonvacuous_shared_calibration</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, qualifications, and provenance</h2></div>
+        <p>The source map declares seven routes, twenty-one claims, and twenty-one sourced steps. Coverage interprets every atom, certifies every route, and proves exhaustive realization. The complete scoped result is the declared main conclusion.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared outputs</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Variable-radius setup</td><td>—</td><td>Homogeneous premises, coordinate argument, variable radius</td><td><span class="status deduction">root route</span></td></tr>
+          <tr><td>Field equations and conservation</td><td>Variable-radius setup</td><td>General equations, controlled pressure approximation, established field result</td><td><span class="status approximation">calculation + approximation</span></td></tr>
+          <tr><td>Constant-mass expansion</td><td>Field equations and conservation</td><td>Constant-mass integration and unbounded expanding branch</td><td><span class="status deduction">paper calculation</span></td></tr>
+          <tr><td>Redshift and velocity–distance</td><td>Constant-mass expansion</td><td>Exact radius ratio, local approximation, cosmic interpretation</td><td><span class="status approximation">exact + controlled local step</span></td></tr>
+          <tr><td>Observational calibration</td><td>Redshift and velocity–distance</td><td>Sample calibration and qualified evidence result</td><td><span class="status approximation">controlled evidence</span></td></tr>
+          <tr><td>Causal scope</td><td>—</td><td>Radiation work, open cause, suggestion, absent derivation</td><td><span class="status expectation">root route; expected + open</span></td></tr>
+          <tr><td>Complete scoped result</td><td>All six routes</td><td>Six-result complete conjunction</td><td><span class="status open">formal main route</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Variable radius · <code>variable_radius_setup_route_is_semantically_realized</code></summary><div>Certifies the full homogeneous matter/geometry premises, the spurious-center diagnosis, and the homogeneity-preserving variable-radius setup.</div></details>
+        <details><summary>Field equations · <code>field_equations_and_conservation_route_is_semantically_realized</code></summary><div>Consumes the setup and combines the general field-equation calculation with the astronomical material-pressure approximation.</div></details>
+        <details><summary>Constant-mass expansion · <code>constant_mass_expansion_route_is_semantically_realized</code></summary><div>Consumes the field certificate and supplies the constant-mass density, evolution, asymptotic-radius, selected-branch, and unbounded-expansion calculation.</div></details>
+        <details><summary>Redshift · <code>redshift_and_velocity_distance_route_is_semantically_realized</code></summary><div>Consumes expansion and separately requires the exact period/radius calculation and the controlled nearby-source approximation.</div></details>
+        <details><summary>Calibration · <code>observational_calibration_route_is_semantically_realized</code></summary><div>Consumes the redshift certificate and supplies the complete qualified 42-nebula observational calculation.</div></details>
+        <details><summary>Causal scope · <code>causal_scope_route_is_semantically_realized</code></summary><div>Independently certifies radiation work, the open cause, the radiation-origin suggestion, and the absence of a derivation.</div></details>
+        <details><summary>Complete result · <code>complete_scoped_result_route_is_semantically_realized</code></summary><div>Consumes all six certificates and checks the complete conjunction without upgrading any approximation or suggestion.</div></details>
+
+        <h3>Qualification audits</h3>
+        <table><thead><tr><th>Result</th><th>Status that remains attached</th><th>Lean audit</th></tr></thead><tbody>
+          <tr><td>Field equations and conservation</td><td>Astronomical neglect of material pressure is a controlled approximation</td><td><code>field_result_retains_astronomy_approximation_status</code></td></tr>
+          <tr><td>Redshift and velocity–distance</td><td>The nearby-source law is a controlled approximation</td><td><code>redshift_result_retains_near_source_approximation_status</code></td></tr>
+          <tr><td>Causal assessment</td><td>Radiation origin remains an expectation and the cause/derivation remain open</td><td><code>causal_scope_retains_expectation_and_open_obligation</code></td></tr>
+          <tr><td>Observational calibration</td><td>Large errors + assumed proportionality + no exact empirical law</td><td><code>observational_proportionality_is_assumed_under_large_errors</code></td></tr>
+          <tr><td>Zero weighted mean residual on actual finite data</td><td>Does not imply a minimum of the actual squared-residual functional</td><td><code>the_mean_ratio_can_have_larger_actual_squared_residual_loss</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify graph structure. <code>every_source_claim_has_semantics</code> covers all twenty-one claims, and <code>route_semantic_realization_is_exhaustive</code> covers all seven routes. The two shared adapters independently preserve exact paper-local selections, establish their reusable results, ground them in theory and world, and transfer every shared claim.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>G. Lemaître, <em>Un Univers homogène de masse constante et de rayon croissant</em>, Annales de la Société Scientifique de Bruxelles A47 (1927), 49–59.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Checked paper-local theorems:</strong> <code>the_shared_radial_adapter_retains_the_actual_corrected_data</code>, <code>the_shared_radial_loss_retains_the_selected_source_weights</code>, <code>the_source_distance_weight_is_strictly_positive</code>, <code>actual_positive_distances_give_nonzero_weight_and_distance_sums</code>, <code>the_ratio_of_actual_weighted_means_is_the_coefficient</code>, <code>the_actual_weighted_residual_is_the_difference_of_sums</code>, <code>the_mean_coefficient_has_zero_weighted_mean_residual</code>, <code>the_actual_weighted_and_unweighted_mean_distances_are_positive</code>, <code>the_unweighted_mean_ratio_uses_the_same_corrected_velocity_data</code>, <code>a_positive_common_weight_normalization_preserves_the_actual_mean</code>, <code>the_shared_radial_adapter_commutes_with_prescribed_coefficient_calibration</code>, <code>the_actual_finite_sample_realizes_shared_radial_scale_comparison</code>, <code>a_positive_scale_preserves_the_actual_finite_sample</code>, <code>the_unweighted_coefficient_has_inverse_calibration_dependence</code>, <code>common_weight_transport_suffices_for_inverse_weighted_calibration</code>, <code>inverse_coefficient_scaling_preserves_each_radial_residual</code>, <code>inverse_coefficient_scaling_preserves_the_fixed_weight_residual_loss</code>, <code>both_selected_data_are_physical</code>, <code>the_actual_distance_weights_change_nonuniformly</code>, <code>the_actual_mean_coefficients_are_distinct_from_inverse_rescaling</code>, <code>recomputing_the_mean_is_not_the_prescribed_shared_coefficient_transport</code>, <code>the_recomputed_weights_are_not_a_common_normalization</code>, <code>reciprocal_scaling_fails_the_reweighted_zero_mean_residual_equation</code>, <code>recomputing_the_source_weights_changes_the_actual_residual_loss</code>, <code>same_radial_residuals_do_not_fix_the_reweighted_mean_coefficient</code>, <code>inverse_calibration_can_hold_without_common_weight_transport</code>, <code>the_control_has_actual_positive_distances_and_source_weights</code>, <code>the_actual_mean_coefficient_is_not_the_least_squares_coefficient</code>, <code>zero_weighted_mean_residual_does_not_give_the_least_squares_normal_equation</code>, <code>the_mean_ratio_can_have_larger_actual_squared_residual_loss</code>, <code>source_catalog_retains_forty_three_objects_and_associated_exclusion</code>, <code>source_distance_uncertainty_straddles_nominal_distance</code>, <code>source_distance_weight_is_positive_and_at_most_one</code>, <code>source_distance_weight_strictly_decreases_with_distance</code>, <code>source_weighted_and_unweighted_expansion_estimates_are_distinct</code>, <code>source_weighted_rounded_means_do_not_exactly_realize_reported_fit</code>, <code>source_unweighted_rounded_means_do_not_exactly_realize_reported_fit</code>, <code>source_radius_estimates_distinguish_initial_current_and_static_scales</code>, <code>source_reported_radius_ratio_differs_from_ratio_of_rounded_radii</code>, <code>original_source_calibration_is_nonvacuously_realized</code>, <code>forty_two_selected_nebulae_do_not_identify_original_catalog_count</code>, <code>catalog_and_sample_counts_do_not_identify_associated_exclusion</code>, <code>recorded_magnitude_and_distance_do_not_identify_absolute_magnitude</code>, <code>unit_weight_at_zero_does_not_supply_original_distance_weighting</code>, <code>solar_motion_speed_does_not_identify_original_direction</code>, <code>weighted_estimate_does_not_supply_unweighted_footnote_estimate</code>, <code>weighted_estimate_does_not_erase_rounded_mean_residual</code>, <code>published_weighted_means_do_not_determine_published_fit_by_division</code>, <code>magnitude_scatter_does_not_supply_asymmetric_distance_uncertainty</code>, <code>positive_radius_estimates_do_not_identify_initial_with_current_radius</code>, <code>positive_radius_estimates_do_not_identify_current_with_static_radius</code>, <code>printed_radius_estimates_do_not_exactly_realize_printed_radius_ratio</code>, <code>actual_mean_errors_and_positive_distance_control_the_ratio</code>, <code>original_weighted_reports_retain_the_nonzero_rounding_term</code>, <code>original_unweighted_reports_retain_the_nonzero_rounding_term</code>, <code>the_actual_distance_is_positive</code>, <code>the_actual_distance_obeys_the_magnitude_formula</code>, <code>the_original_standard_magnitude_gives_the_printed_distance_formula</code>, <code>the_corrected_velocity_adds_the_selected_solar_motion_projection</code>, <code>the_catalog_exclusion_derives_the_actual_forty_two_object_sample</code>, <code>the_source_selected_photometric_data_are_a_physical_finite_sample</code>, <code>the_photometric_calibration_factor_is_positive</code>, <code>every_positive_distance_scale_has_a_standard_magnitude_shift</code>, <code>shifting_the_assumed_magnitude_rescales_every_assigned_distance</code>, <code>the_whole_photometric_data_change_only_by_distance_rescaling</code>, <code>the_catalog_selection_is_unchanged_by_magnitude_calibration</code>, <code>the_source_selected_unweighted_estimator_tracks_the_assumed_magnitude</code>, <code>actual_photometric_data_and_report_controls_derive_the_rounded_calibration</code>, <code>actual_selected_data_and_original_reports_derive_mean_calibration</code>, <code>equation_two_realizes_actual_shared_constraint</code>, <code>equation_three_realizes_actual_shared_pressure_equation</code>, <code>general_field_equations_exhibit_actual_fluid_evolution</code>, <code>general_field_equations_imply_equation_four</code>, <code>selected_asymptotic_branch_separates_finite_and_past_radii</code>, <code>selected_asymptotic_branch_has_increasing_finite_radius_values</code>, <code>matter_and_radiation_scaling_give_equation_nine</code>, <code>matter_scaling_and_constraint_give_equation_ten</code>, <code>matter_scaling_fixes_actual_total_mass</code>, <code>constant_matter_scaling_conserves_mass_between_times</code>, <code>radiation_scaling_fixes_inverse_radius_total_energy</code>, <code>positive_radiation_energy_decreases_when_the_radius_grows</code>, <code>homogeneity_preserving_coordinates_motivate_variable_radius</code>, <code>field_equations_and_conservation_govern_variable_radius</code>, <code>field_result_exhibits_actual_fluid_evolution</code>, <code>constant_mass_solution_establishes_unbounded_expanding_branch</code>, <code>constant_mass_expansion_retains_actual_density_and_expansion_equations</code>, <code>constant_mass_expansion_distinguishes_asymptotic_and_emission_radii</code>, <code>constant_mass_expansion_retains_strictly_increasing_radius_values</code>, <code>constant_mass_radius_history_is_interpreted_as_expansion</code>, <code>radius_change_yields_redshift_and_local_velocity_distance_relation</code>, <code>established_redshift_retains_equation_twenty_two_formula</code>, <code>equation_twenty_two_and_increasing_radius_imply_positive_redshift</code>, <code>established_redshift_has_positive_period_shift_and_recession_velocity</code>, <code>established_redshift_retains_equation_twenty_three_formula</code>, <code>qualified_nebular_sample_calibrates_expansion_rate</code>, <code>the_established_calibration_retains_actual_mean_inference</code>, <code>established_calibration_retains_original_source_formula</code>, <code>established_calibration_retains_original_catalog_and_selected_sample</code>, <code>established_calibration_retains_distinct_original_expansion_estimates</code>, <code>established_calibration_retains_nonzero_original_rounding_residuals</code>, <code>established_calibration_retains_original_magnitude_and_distance_weight</code>, <code>established_calibration_retains_original_solar_motion_and_uncertainty</code>, <code>the_selected_photometric_data_use_the_source_magnitude_scale</code>, <code>the_selected_calibration_uses_the_original_weight_function</code>, <code>the_selected_radial_data_use_the_source_solar_correction</code>, <code>the_established_calibration_exposes_actual_photometric_scale_dependence</code>, <code>the_selected_photometric_data_realize_shared_radial_scale_comparison</code>, <code>common_weight_transport_suffices_for_the_selected_weighted_calibration</code>, <code>established_calibration_distinguishes_initial_current_and_static_radii</code>, <code>radiation_pressure_is_a_suggested_not_established_cause</code>, <code>independent_routes_establish_complete_lemaitre_result</code>, <code>homogeneous_expansion_model_retains_paper_semantics</code>, <code>variable_radius_setup_realizes_selected_shared_setup</code>, <code>lemaitre_source_inputs_make_shared_homogeneous_expansion_route_applicable</code>, <code>lemaitre_source_inputs_realize_structural_homogeneous_expansion_explanation</code>, <code>lemaitre_source_inputs_realize_source_structural_homogeneous_expansion_explanation</code>, <code>lemaitre_constant_mass_solution_makes_shared_homogeneous_expansion_route_applicable</code>, <code>lemaitre_constant_mass_solution_realizes_structural_homogeneous_expansion_explanation</code>, <code>lemaitre_constant_mass_solution_realizes_shared_homogeneous_expansion</code>, <code>lemaitre_constant_mass_solution_exhibits_nonvacuous_shared_homogeneous_expansion</code>, <code>lemaitre_constant_mass_solution_exhibits_selected_forward_radius_evolution</code>, <code>shared_expansion_establishes_theory_model_grounding</code>, <code>local_result_establishes_grounded_shared_expansion</code>, <code>grounded_lemaitre_expansion_transfers_every_shared_claim</code>, <code>calibration_model_retains_paper_semantics</code>, <code>lemaitre_calibration_setup_realizes_shared_selected_setup</code>, <code>qualified_observational_calibration_makes_shared_route_applicable</code>, <code>lemaitre_source_inputs_make_shared_calibration_route_applicable</code>, <code>lemaitre_source_inputs_realize_structural_qualified_calibration_explanation</code>, <code>lemaitre_calibration_source_derivation_makes_shared_route_applicable</code>, <code>lemaitre_source_inputs_realize_source_structural_qualified_calibration_explanation</code>, <code>qualified_observational_calibration_realizes_shared_calibration</code>, <code>qualified_observational_calibration_exhibits_nonvacuous_shared_calibration</code>, <code>qualified_observational_calibration_supports_shared_relation_model</code>, <code>qualified_observational_calibration_realizes_every_shared_claim</code>, <code>lemaitre_calibration_model_inputs_establish_theory_model_grounding</code>, <code>qualified_observational_calibration_establishes_grounded_shared_result</code>, <code>grounded_lemaitre_calibration_transfers_every_shared_claim</code>, <code>observational_proportionality_is_assumed_under_large_errors</code>, <code>exact_radius_ratio_without_growth_does_not_imply_positive_redshift</code>, <code>named_period_ratio_does_not_supply_equation_twenty_two_formula</code>, <code>exact_equation_twenty_two_does_not_supply_nearby_equation_twenty_three</code>, <code>exact_redshift_formula_does_not_establish_exact_universal_recession_law</code>, <code>noisy_finite_nebula_sample_does_not_establish_universal_recession_law</code>, <code>local_velocity_distance_law_does_not_determine_full_radius_history</code>, <code>astronomical_pressure_approximation_does_not_impose_global_zero_pressure</code>, <code>radiation_pressure_work_does_not_identify_expansion_cause</code>, <code>vacuum_bounce_rate_is_actual_derivative</code>, <code>vacuum_bounce_acceleration_is_actual_second_derivative</code>, <code>vacuum_bounce_is_regular</code>, <code>vacuum_bounce_solves_constraint_and_pressure</code>, <code>vacuum_bounce_is_actual_fluid_evolution</code>, <code>a_zero_instantaneous_radius_rate_does_not_make_the_solution_static</code>, <code>radius_alone_does_not_determine_the_future_of_actual_solutions</code>, <code>opposite_velocity_branches_explain_the_radius_only_ambiguity</code>, <code>kinematic_histories_have_the_same_actual_local_hubble_rate</code>.</p>
+          <p><strong>Checked route-realization theorems:</strong> <code>established_calibration_atom_retains_original_source_formula</code>, <code>complete_result_atom_retains_original_catalog_rates_and_initial_radius</code>, <code>every_source_claim_has_semantics</code>, <code>variable_radius_setup_route_is_semantically_realized</code>, <code>field_equations_and_conservation_route_is_semantically_realized</code>, <code>constant_mass_expansion_route_is_semantically_realized</code>, <code>redshift_and_velocity_distance_route_is_semantically_realized</code>, <code>observational_calibration_route_is_semantically_realized</code>, <code>causal_scope_route_is_semantically_realized</code>, <code>complete_scoped_result_route_is_semantically_realized</code>, <code>all_routes_are_semantically_realizable</code>, <code>route_semantic_realization_is_exhaustive</code>.</p>
+          <p><strong>Checked source-map theorems:</strong> <code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>local_premises_are_premise_free</code>, <code>source_contracts_are_independent_hypotheses</code>, <code>result_steps_apply_exact_semantic_inputs</code>, <code>dependent_routes_consume_certified_predecessor_outputs</code>, <code>field_result_retains_astronomy_approximation_status</code>, <code>redshift_result_retains_near_source_approximation_status</code>, <code>causal_scope_retains_expectation_and_open_obligation</code>.</p>
+          <p><strong>Semantic atoms:</strong> <code>homogeneousMatterGeometryPremises</code>, <code>homogeneityPreservingCoordinateArgument</code>, <code>variableRadiusSetup</code>, <code>generalFieldEquationCalculation</code>, <code>astronomyPressureApproximation</code>, <code>fieldEquationAndConservationCalculation</code>, <code>establishedFieldEquationsAndConservation</code>, <code>constantMassExpansionCalculation</code>, <code>establishedConstantMassExpansion</code>, <code>exactRadiusRatioRedshiftCalculation</code>, <code>nearSourceVelocityDistanceApproximation</code>, <code>redshiftAndVelocityDistanceCalculation</code>, <code>establishedRedshiftAndVelocityDistance</code>, <code>observationalCalibrationCalculation</code>, <code>establishedQualifiedCalibration</code>, <code>radiationPressureWork</code>, <code>expansionCauseOpen</code>, <code>radiationOriginSuggestion</code>, <code>radiationOriginNotDerived</code>, <code>causalScope</code>, <code>completeScopedResult</code>.</p>
+          <p><strong>Source claims:</strong> <code>homogeneousPremises</code>, <code>coordinateArgument</code>, <code>variableRadiusSetup</code>, <code>generalFieldCalculation</code>, <code>pressureApproximation</code>, <code>fieldCalculation</code>, <code>fieldResult</code>, <code>constantMassCalculation</code>, <code>expansionResult</code>, <code>exactRedshiftCalculation</code>, <code>velocityDistanceApproximation</code>, <code>redshiftCalculation</code>, <code>redshiftResult</code>, <code>calibrationCalculation</code>, <code>calibrationResult</code>, <code>radiationWork</code>, <code>causeOpen</code>, <code>radiationSuggestion</code>, <code>radiationNotDerived</code>, <code>qualifiedCausalScope</code>, <code>completeResult</code>.</p>
+          <p><strong>Source-ordered inference steps:</strong> <code>stateHomogeneousPremises</code>, <code>deriveCoordinateArgument</code>, <code>assembleVariableRadiusSetup</code>, <code>calculateGeneralFieldEquations</code>, <code>adoptAstronomyPressureApproximation</code>, <code>assembleFieldCalculation</code>, <code>deriveFieldResult</code>, <code>calculateConstantMassExpansion</code>, <code>deriveExpansionResult</code>, <code>calculateExactRedshift</code>, <code>approximateNearSourceVelocityDistance</code>, <code>assembleRedshiftCalculation</code>, <code>deriveRedshiftResult</code>, <code>calculateObservationalCalibration</code>, <code>deriveQualifiedCalibration</code>, <code>calculateRadiationPressureWork</code>, <code>retainOpenExpansionCause</code>, <code>suggestRadiationOrigin</code>, <code>retainRadiationOriginNotDerived</code>, <code>assembleCausalScope</code>, <code>assembleCompleteResult</code>.</p>
+          <p><strong>Independent argument routes:</strong> <code>variableRadiusSetup</code>, <code>fieldEquationsAndConservation</code>, <code>constantMassExpansion</code>, <code>redshiftAndVelocityDistance</code>, <code>observationalCalibration</code>, <code>causalScope</code>, <code>completeScopedResult</code>.</p>
+          <p><strong>Argument-route classifications:</strong> <code>homogeneityPreservingVariableRadius</code>, <code>relativisticFieldEquationsAndEnergyConservation</code>, <code>constantMassExpandingSolution</code>, <code>radiusRatioRedshiftAndLocalApproximation</code>, <code>qualifiedNebularCalibration</code>, <code>suggestedExpansionCause</code>, <code>completePaperAssessment</code>.</p>
+        </div>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (156)</h3><p class="identifier-run"><code>the_shared_radial_adapter_retains_the_actual_corrected_data</code>, <code>the_shared_radial_loss_retains_the_selected_source_weights</code>, <code>the_source_distance_weight_is_strictly_positive</code>, <code>actual_positive_distances_give_nonzero_weight_and_distance_sums</code>, <code>the_ratio_of_actual_weighted_means_is_the_coefficient</code>, <code>the_actual_weighted_residual_is_the_difference_of_sums</code>, <code>the_mean_coefficient_has_zero_weighted_mean_residual</code>, <code>the_actual_weighted_and_unweighted_mean_distances_are_positive</code>, <code>the_unweighted_mean_ratio_uses_the_same_corrected_velocity_data</code>, <code>a_positive_common_weight_normalization_preserves_the_actual_mean</code>, <code>the_shared_radial_adapter_commutes_with_prescribed_coefficient_calibration</code>, <code>the_actual_finite_sample_realizes_shared_radial_scale_comparison</code>, <code>a_positive_scale_preserves_the_actual_finite_sample</code>, <code>the_unweighted_coefficient_has_inverse_calibration_dependence</code>, <code>common_weight_transport_suffices_for_inverse_weighted_calibration</code>, <code>inverse_coefficient_scaling_preserves_each_radial_residual</code>, <code>inverse_coefficient_scaling_preserves_the_fixed_weight_residual_loss</code>, <code>both_selected_data_are_physical</code>, <code>the_actual_distance_weights_change_nonuniformly</code>, <code>the_actual_mean_coefficients_are_distinct_from_inverse_rescaling</code>, <code>recomputing_the_mean_is_not_the_prescribed_shared_coefficient_transport</code>, <code>the_recomputed_weights_are_not_a_common_normalization</code>, <code>reciprocal_scaling_fails_the_reweighted_zero_mean_residual_equation</code>, <code>recomputing_the_source_weights_changes_the_actual_residual_loss</code>, <code>same_radial_residuals_do_not_fix_the_reweighted_mean_coefficient</code>, <code>inverse_calibration_can_hold_without_common_weight_transport</code>, <code>the_control_has_actual_positive_distances_and_source_weights</code>, <code>the_actual_mean_coefficient_is_not_the_least_squares_coefficient</code>, <code>zero_weighted_mean_residual_does_not_give_the_least_squares_normal_equation</code>, <code>the_mean_ratio_can_have_larger_actual_squared_residual_loss</code>, <code>source_catalog_retains_forty_three_objects_and_associated_exclusion</code>, <code>source_distance_uncertainty_straddles_nominal_distance</code>, <code>source_distance_weight_is_positive_and_at_most_one</code>, <code>source_distance_weight_strictly_decreases_with_distance</code>, <code>source_weighted_and_unweighted_expansion_estimates_are_distinct</code>, <code>source_weighted_rounded_means_do_not_exactly_realize_reported_fit</code>, <code>source_unweighted_rounded_means_do_not_exactly_realize_reported_fit</code>, <code>source_radius_estimates_distinguish_initial_current_and_static_scales</code>, <code>source_reported_radius_ratio_differs_from_ratio_of_rounded_radii</code>, <code>original_source_calibration_is_nonvacuously_realized</code>, <code>forty_two_selected_nebulae_do_not_identify_original_catalog_count</code>, <code>catalog_and_sample_counts_do_not_identify_associated_exclusion</code>, <code>recorded_magnitude_and_distance_do_not_identify_absolute_magnitude</code>, <code>unit_weight_at_zero_does_not_supply_original_distance_weighting</code>, <code>solar_motion_speed_does_not_identify_original_direction</code>, <code>weighted_estimate_does_not_supply_unweighted_footnote_estimate</code>, <code>weighted_estimate_does_not_erase_rounded_mean_residual</code>, <code>published_weighted_means_do_not_determine_published_fit_by_division</code>, <code>magnitude_scatter_does_not_supply_asymmetric_distance_uncertainty</code>, <code>positive_radius_estimates_do_not_identify_initial_with_current_radius</code>, <code>positive_radius_estimates_do_not_identify_current_with_static_radius</code>, <code>printed_radius_estimates_do_not_exactly_realize_printed_radius_ratio</code>, <code>actual_mean_errors_and_positive_distance_control_the_ratio</code>, <code>original_weighted_reports_retain_the_nonzero_rounding_term</code>, <code>original_unweighted_reports_retain_the_nonzero_rounding_term</code>, <code>the_actual_distance_is_positive</code>, <code>the_actual_distance_obeys_the_magnitude_formula</code>, <code>the_original_standard_magnitude_gives_the_printed_distance_formula</code>, <code>the_corrected_velocity_adds_the_selected_solar_motion_projection</code>, <code>the_catalog_exclusion_derives_the_actual_forty_two_object_sample</code>, <code>the_source_selected_photometric_data_are_a_physical_finite_sample</code>, <code>the_photometric_calibration_factor_is_positive</code>, <code>every_positive_distance_scale_has_a_standard_magnitude_shift</code>, <code>shifting_the_assumed_magnitude_rescales_every_assigned_distance</code>, <code>the_whole_photometric_data_change_only_by_distance_rescaling</code>, <code>the_catalog_selection_is_unchanged_by_magnitude_calibration</code>, <code>the_source_selected_unweighted_estimator_tracks_the_assumed_magnitude</code>, <code>actual_photometric_data_and_report_controls_derive_the_rounded_calibration</code>, <code>actual_selected_data_and_original_reports_derive_mean_calibration</code>, <code>equation_two_realizes_actual_shared_constraint</code>, <code>equation_three_realizes_actual_shared_pressure_equation</code>, <code>general_field_equations_exhibit_actual_fluid_evolution</code>, <code>general_field_equations_imply_equation_four</code>, <code>selected_asymptotic_branch_separates_finite_and_past_radii</code>, <code>selected_asymptotic_branch_has_increasing_finite_radius_values</code>, <code>matter_and_radiation_scaling_give_equation_nine</code>, <code>matter_scaling_and_constraint_give_equation_ten</code>, <code>matter_scaling_fixes_actual_total_mass</code>, <code>constant_matter_scaling_conserves_mass_between_times</code>, <code>radiation_scaling_fixes_inverse_radius_total_energy</code>, <code>positive_radiation_energy_decreases_when_the_radius_grows</code>, <code>homogeneity_preserving_coordinates_motivate_variable_radius</code>, <code>field_equations_and_conservation_govern_variable_radius</code>, <code>field_result_exhibits_actual_fluid_evolution</code>, <code>constant_mass_solution_establishes_unbounded_expanding_branch</code>, <code>constant_mass_expansion_retains_actual_density_and_expansion_equations</code>, <code>constant_mass_expansion_distinguishes_asymptotic_and_emission_radii</code>, <code>constant_mass_expansion_retains_strictly_increasing_radius_values</code>, <code>constant_mass_radius_history_is_interpreted_as_expansion</code>, <code>radius_change_yields_redshift_and_local_velocity_distance_relation</code>, <code>established_redshift_retains_equation_twenty_two_formula</code>, <code>equation_twenty_two_and_increasing_radius_imply_positive_redshift</code>, <code>established_redshift_has_positive_period_shift_and_recession_velocity</code>, <code>established_redshift_retains_equation_twenty_three_formula</code>, <code>qualified_nebular_sample_calibrates_expansion_rate</code>, <code>the_established_calibration_retains_actual_mean_inference</code>, <code>established_calibration_retains_original_source_formula</code>, <code>established_calibration_retains_original_catalog_and_selected_sample</code>, <code>established_calibration_retains_distinct_original_expansion_estimates</code>, <code>established_calibration_retains_nonzero_original_rounding_residuals</code>, <code>established_calibration_retains_original_magnitude_and_distance_weight</code>, <code>established_calibration_retains_original_solar_motion_and_uncertainty</code>, <code>the_selected_photometric_data_use_the_source_magnitude_scale</code>, <code>the_selected_calibration_uses_the_original_weight_function</code>, <code>the_selected_radial_data_use_the_source_solar_correction</code>, <code>the_established_calibration_exposes_actual_photometric_scale_dependence</code>, <code>the_selected_photometric_data_realize_shared_radial_scale_comparison</code>, <code>common_weight_transport_suffices_for_the_selected_weighted_calibration</code>, <code>established_calibration_distinguishes_initial_current_and_static_radii</code>, <code>radiation_pressure_is_a_suggested_not_established_cause</code>, <code>independent_routes_establish_complete_lemaitre_result</code>, <code>homogeneous_expansion_model_retains_paper_semantics</code>, <code>variable_radius_setup_realizes_selected_shared_setup</code>, <code>lemaitre_source_inputs_make_shared_homogeneous_expansion_route_applicable</code>, <code>lemaitre_source_inputs_realize_structural_homogeneous_expansion_explanation</code>, <code>lemaitre_source_inputs_realize_source_structural_homogeneous_expansion_explanation</code>, <code>lemaitre_constant_mass_solution_makes_shared_homogeneous_expansion_route_applicable</code>, <code>lemaitre_constant_mass_solution_realizes_structural_homogeneous_expansion_explanation</code>, <code>lemaitre_constant_mass_solution_realizes_shared_homogeneous_expansion</code>, <code>lemaitre_constant_mass_solution_exhibits_nonvacuous_shared_homogeneous_expansion</code>, <code>lemaitre_constant_mass_solution_exhibits_selected_forward_radius_evolution</code>, <code>shared_expansion_establishes_theory_model_grounding</code>, <code>local_result_establishes_grounded_shared_expansion</code>, <code>grounded_lemaitre_expansion_transfers_every_shared_claim</code>, <code>calibration_model_retains_paper_semantics</code>, <code>lemaitre_calibration_setup_realizes_shared_selected_setup</code>, <code>qualified_observational_calibration_makes_shared_route_applicable</code>, <code>lemaitre_source_inputs_make_shared_calibration_route_applicable</code>, <code>lemaitre_source_inputs_realize_structural_qualified_calibration_explanation</code>, <code>lemaitre_calibration_source_derivation_makes_shared_route_applicable</code>, <code>lemaitre_source_inputs_realize_source_structural_qualified_calibration_explanation</code>, <code>qualified_observational_calibration_realizes_shared_calibration</code>, <code>qualified_observational_calibration_exhibits_nonvacuous_shared_calibration</code>, <code>qualified_observational_calibration_supports_shared_relation_model</code>, <code>qualified_observational_calibration_realizes_every_shared_claim</code>, <code>lemaitre_calibration_model_inputs_establish_theory_model_grounding</code>, <code>qualified_observational_calibration_establishes_grounded_shared_result</code>, <code>grounded_lemaitre_calibration_transfers_every_shared_claim</code>, <code>observational_proportionality_is_assumed_under_large_errors</code>, <code>exact_radius_ratio_without_growth_does_not_imply_positive_redshift</code>, <code>named_period_ratio_does_not_supply_equation_twenty_two_formula</code>, <code>exact_equation_twenty_two_does_not_supply_nearby_equation_twenty_three</code>, <code>exact_redshift_formula_does_not_establish_exact_universal_recession_law</code>, <code>noisy_finite_nebula_sample_does_not_establish_universal_recession_law</code>, <code>local_velocity_distance_law_does_not_determine_full_radius_history</code>, <code>astronomical_pressure_approximation_does_not_impose_global_zero_pressure</code>, <code>radiation_pressure_work_does_not_identify_expansion_cause</code>, <code>vacuum_bounce_rate_is_actual_derivative</code>, <code>vacuum_bounce_acceleration_is_actual_second_derivative</code>, <code>vacuum_bounce_is_regular</code>, <code>vacuum_bounce_solves_constraint_and_pressure</code>, <code>vacuum_bounce_is_actual_fluid_evolution</code>, <code>a_zero_instantaneous_radius_rate_does_not_make_the_solution_static</code>, <code>radius_alone_does_not_determine_the_future_of_actual_solutions</code>, <code>opposite_velocity_branches_explain_the_radius_only_ambiguity</code>, <code>kinematic_histories_have_the_same_actual_local_hubble_rate</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (12)</h3><p class="identifier-run"><code>established_calibration_atom_retains_original_source_formula</code>, <code>complete_result_atom_retains_original_catalog_rates_and_initial_radius</code>, <code>every_source_claim_has_semantics</code>, <code>variable_radius_setup_route_is_semantically_realized</code>, <code>field_equations_and_conservation_route_is_semantically_realized</code>, <code>constant_mass_expansion_route_is_semantically_realized</code>, <code>redshift_and_velocity_distance_route_is_semantically_realized</code>, <code>observational_calibration_route_is_semantically_realized</code>, <code>causal_scope_route_is_semantically_realized</code>, <code>complete_scoped_result_route_is_semantically_realized</code>, <code>all_routes_are_semantically_realizable</code>, <code>route_semantic_realization_is_exhaustive</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (11)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>local_premises_are_premise_free</code>, <code>source_contracts_are_independent_hypotheses</code>, <code>result_steps_apply_exact_semantic_inputs</code>, <code>dependent_routes_consume_certified_predecessor_outputs</code>, <code>field_result_retains_astronomy_approximation_status</code>, <code>redshift_result_retains_near_source_approximation_status</code>, <code>causal_scope_retains_expectation_and_open_obligation</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (21)</h3><p class="identifier-run"><code>homogeneousMatterGeometryPremises</code>, <code>homogeneityPreservingCoordinateArgument</code>, <code>variableRadiusSetup</code>, <code>generalFieldEquationCalculation</code>, <code>astronomyPressureApproximation</code>, <code>fieldEquationAndConservationCalculation</code>, <code>establishedFieldEquationsAndConservation</code>, <code>constantMassExpansionCalculation</code>, <code>establishedConstantMassExpansion</code>, <code>exactRadiusRatioRedshiftCalculation</code>, <code>nearSourceVelocityDistanceApproximation</code>, <code>redshiftAndVelocityDistanceCalculation</code>, <code>establishedRedshiftAndVelocityDistance</code>, <code>observationalCalibrationCalculation</code>, <code>establishedQualifiedCalibration</code>, <code>radiationPressureWork</code>, <code>expansionCauseOpen</code>, <code>radiationOriginSuggestion</code>, <code>radiationOriginNotDerived</code>, <code>causalScope</code>, <code>completeScopedResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (21)</h3><p class="identifier-run"><code>homogeneousPremises</code>, <code>coordinateArgument</code>, <code>variableRadiusSetup</code>, <code>generalFieldCalculation</code>, <code>pressureApproximation</code>, <code>fieldCalculation</code>, <code>fieldResult</code>, <code>constantMassCalculation</code>, <code>expansionResult</code>, <code>exactRedshiftCalculation</code>, <code>velocityDistanceApproximation</code>, <code>redshiftCalculation</code>, <code>redshiftResult</code>, <code>calibrationCalculation</code>, <code>calibrationResult</code>, <code>radiationWork</code>, <code>causeOpen</code>, <code>radiationSuggestion</code>, <code>radiationNotDerived</code>, <code>qualifiedCausalScope</code>, <code>completeResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (21)</h3><p class="identifier-run"><code>stateHomogeneousPremises</code>, <code>deriveCoordinateArgument</code>, <code>assembleVariableRadiusSetup</code>, <code>calculateGeneralFieldEquations</code>, <code>adoptAstronomyPressureApproximation</code>, <code>assembleFieldCalculation</code>, <code>deriveFieldResult</code>, <code>calculateConstantMassExpansion</code>, <code>deriveExpansionResult</code>, <code>calculateExactRedshift</code>, <code>approximateNearSourceVelocityDistance</code>, <code>assembleRedshiftCalculation</code>, <code>deriveRedshiftResult</code>, <code>calculateObservationalCalibration</code>, <code>deriveQualifiedCalibration</code>, <code>calculateRadiationPressureWork</code>, <code>retainOpenExpansionCause</code>, <code>suggestRadiationOrigin</code>, <code>retainRadiationOriginNotDerived</code>, <code>assembleCausalScope</code>, <code>assembleCompleteResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (7)</h3><p class="identifier-run"><code>variableRadiusSetup</code>, <code>fieldEquationsAndConservation</code>, <code>constantMassExpansion</code>, <code>redshiftAndVelocityDistance</code>, <code>observationalCalibration</code>, <code>causalScope</code>, <code>completeScopedResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (7)</h3><p class="identifier-run"><code>homogeneityPreservingVariableRadius</code>, <code>relativisticFieldEquationsAndEnergyConservation</code>, <code>constantMassExpandingSolution</code>, <code>radiusRatioRedshiftAndLocalApproximation</code>, <code>qualifiedNebularCalibration</code>, <code>suggestedExpansionCause</code>, <code>completePaperAssessment</code></p></div>
+      </section>
+    </details>
+          <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="variableRadiusSetup">
+        <h3 data-route-field="identifier"><code>variableRadiusSetup</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>homogeneityPreservingVariableRadius</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateHomogeneousPremises</code>, <code>deriveCoordinateArgument</code>, <code>assembleVariableRadiusSetup</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>homogeneousPremises</code>, <code>coordinateArgument</code>, <code>variableRadiusSetup</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="fieldEquationsAndConservation">
+        <h3 data-route-field="identifier"><code>fieldEquationsAndConservation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>relativisticFieldEquationsAndEnergyConservation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>variableRadiusSetup</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateGeneralFieldEquations</code>, <code>adoptAstronomyPressureApproximation</code>, <code>assembleFieldCalculation</code>, <code>deriveFieldResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>generalFieldCalculation</code>, <code>pressureApproximation</code>, <code>fieldCalculation</code>, <code>fieldResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="constantMassExpansion">
+        <h3 data-route-field="identifier"><code>constantMassExpansion</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>constantMassExpandingSolution</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>fieldEquationsAndConservation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateConstantMassExpansion</code>, <code>deriveExpansionResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>constantMassCalculation</code>, <code>expansionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="redshiftAndVelocityDistance">
+        <h3 data-route-field="identifier"><code>redshiftAndVelocityDistance</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>radiusRatioRedshiftAndLocalApproximation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>constantMassExpansion</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateExactRedshift</code>, <code>approximateNearSourceVelocityDistance</code>, <code>assembleRedshiftCalculation</code>, <code>deriveRedshiftResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>exactRedshiftCalculation</code>, <code>velocityDistanceApproximation</code>, <code>redshiftCalculation</code>, <code>redshiftResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="observationalCalibration">
+        <h3 data-route-field="identifier"><code>observationalCalibration</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedNebularCalibration</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>redshiftAndVelocityDistance</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateObservationalCalibration</code>, <code>deriveQualifiedCalibration</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>calibrationCalculation</code>, <code>calibrationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="causalScope">
+        <h3 data-route-field="identifier"><code>causalScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>suggestedExpansionCause</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateRadiationPressureWork</code>, <code>retainOpenExpansionCause</code>, <code>suggestRadiationOrigin</code>, <code>retainRadiationOriginNotDerived</code>, <code>assembleCausalScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>radiationWork</code>, <code>causeOpen</code>, <code>radiationSuggestion</code>, <code>radiationNotDerived</code>, <code>qualifiedCausalScope</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeScopedResult">
+        <h3 data-route-field="identifier"><code>completeScopedResult</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>variableRadiusSetup</code>, <code>fieldEquationsAndConservation</code>, <code>constantMassExpansion</code>, <code>redshiftAndVelocityDistance</code>, <code>observationalCalibration</code>, <code>causalScope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving seven routes, twenty-one claims, two independent roots, the pressure and near-source approximations, the exact/approximate redshift distinction, all observational limitations, the suggested-but-underived radiation origin, two grounded shared models, and the complete scoped conclusion.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Lemaitre1927.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Lemaitre1927/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Lemaitre1927/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-homogeneity","label":"Geometry: homogeneous cosmos","terms":["homogeneous center-free cosmos","homogeneous geometry","equivalent positions","no distinguished center","positive curvature","uniform matter"]},
+      {"target":"concept-slicing","label":"Coordinates: variable radius","terms":["variable-radius slicing","spurious center","homogeneity-preserving slicing","variable cosmic radius"]},
+      {"target":"concept-field","label":"Dynamics: field equations","terms":["field equations and conservation","field equations","energy conservation","radiation pressure","material pressure"]},
+      {"target":"concept-expansion","label":"Solution: constant mass","terms":["constant-mass expanding branch","constant-mass expansion","unbounded expanding branch","asymptotic initial radius","density scaling"]},
+      {"target":"concept-redshift","label":"Light: exact redshift","terms":["exact radius-ratio redshift","radius-ratio redshift","period ratio","light-ray calculation"]},
+      {"target":"concept-local","label":"Approximation: local law","terms":["near-source velocity–distance law","nearby-source approximation","local velocity–distance approximation","velocity proportional to distance"]},
+      {"target":"concept-calibration","label":"Evidence: 42 nebulae","terms":["qualified nebular calibration","42-nebula calibration","observational calibration","roughly linear","selected sample"]},
+      {"target":"concept-cause","label":"Scope: expansion cause","terms":["qualified causal scope","causal scope","cause of expansion","radiation origin","not derived"]},
+      {"target":"concept-shared-expansion","label":"Shared semantics: expansion","terms":["shared expansion model","homogeneous-expansion structure","shared homogeneous cosmic expansion"]},
+      {"target":"concept-shared-calibration","label":"Shared semantics: calibration","terms":["shared calibration model","qualified calibration","shared distance–velocity calibration"]},
+      {"target":"eq-geometry","label":"Equation 1: homogeneous setup","terms":["coarse-grained nebular matter","spatial scales"]},
+      {"target":"eq-field-system","label":"Equation 2: general dynamics","terms":["variable-radius line element","reduced relativistic field equations"]},
+      {"target":"eq-pressure-approximation","label":"Equation 3: pressure regimes","terms":["astronomical regime","controlled approximation"]},
+      {"target":"eq-expansion","label":"Equation 4: increasing branch","terms":["increases without limit","radius-evolution integral"]},
+      {"target":"eq-exact-redshift","label":"Equation 5: period/radius ratio","terms":["periodobserved / periodemitted","Rlater / Rearlier"]},
+      {"target":"eq-local-law","label":"Equation 6: local proportionality","terms":["v ≈ H d","cosmical effect"]},
+      {"target":"eq-calibration","label":"Equation 7: fitted parameters","terms":["fitted expansion-rate parameter","cosmic-radius estimate"]},
+      {"target":"eq-qualified-fit","label":"Equation 8: fit limitations","terms":["large errors","no exact universal empirical law","assumed proportionality"]},
+      {"target":"eq-causal-scope","label":"Equation 9: open cause","terms":["suggested, not derived","radiation pressure does work"]},
+      {"target":"eq-complete","label":"Equation 10: complete result","terms":["complete scoped result","six-result conjunction"]},
+      {"target":"eq-shared-expansion","label":"Equation 11: shared expansion","terms":["increasing-branch calculation","expansion interpretation"]},
+      {"target":"eq-shared-calibration","label":"Equation 12: shared calibration","terms":["uncertainty and scope assessment","qualified linear interpretation"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

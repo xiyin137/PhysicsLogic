@@ -1,0 +1,54 @@
+E, MAJORANA - ATOMI IN CAMPO MAGXETICO 45
+ad atomi orientati con momento ga, 1" una direzione arbitraria.
+
+La probabiliti d'accordo fra due stati vappresentati dai punti P e P’
+é data da
+
+We, P= eos? 5 a
+
+ge a l'angolo POP’; essa si aunuila, cio’ i due stati sono ortogonali,
+quando P e P” sono diametralmente opposti. Per j > 2/, non esiste
+in generale una direzione secondo cui l’atomo & orientato, ha cioé
+un valore determinato dal momento angolare, ma una rappresenta-
+zione geometrica intrinseca, simile alla precedente, & ancora ‘possi-
+bile. Solo ogni stato saré yappresentato da 27 punti sulla sfera uni-
+taria, anzi che da uno solo. Consideriamo infatti uno stato generico:
+b= Chi Gaba k ee C_sb-s
+
+e siano Sis Geser Say le radici dell’ equazione :
+
+() ag? + OCIA} A a Oy = 0
+essendo
+
+2 wa(-ly SS.
+& a= Taj nie!
+
+Lo stato } pud allora essere rappresentato dai punti P,, Paves P,, sulla
+sfera unitaria, le coordinate sferiche $,, ? di P, essendo date da
+
+(3) tang Ps eat.
+
+Si verifica senza difficolt’ che questa rappresentazione geometrica
+non dipende dal sistema di evordinate. La disposizione dei punti rap-
+presentativi 8 a priori arbitraria. ma diviene particolarmente sem-
+pliee se si considerano atomi orientati. A uno stato orientato con com-
+ponente del momento angolare m nella direzione OP corrispondone
+infatti j -- m punti eoineidenti in P e j—m nel punto diametral-
+mente opposto a P, come se ognuno det puntt rappresentativi indi-
+
+gasee la direzione di un piccolo giroscopio con momento angolare
+5 On La probabilita di aceordo fra due stati orientati, l'uno con
+
+momento m nella direzione OP, Valtro con momento m’ nella dire-
+zione OP’ formante con la prima l'angolo 2, & data da
+
+(4) WEP, P’; m, mn) = (cos) Gm! G-m)! (jam)! G—m)y!
+
+{— 1)" | tang “em ™ |
+ly ( “ m’—r)!
+
+ar! G—om+m)!G+rm—r)! Ge
+
+2
+
+ed @ naturalmente simmetrica in m e m,

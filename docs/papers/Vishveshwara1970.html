@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Vishveshwara's 1970 Schwarzschild stability analysis.">
+  <title>Stability of the Schwarzschild Metric — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 176</span></div>
+      <p class="kicker">Formal reconstruction · corrected Schwarzschild perturbation equations, Kruskal horizon regularity, asymptotic flatness, odd imaginary-frequency exclusion, odd dipole gauge removal, even branch positivity and mismatch, real-frequency wave packets, rotational stationary mode, damped complex resonances, odd Sturm–Liouville completeness, missing even completeness, formal linear stability, and nonlinear scope</p>
+      <h1>Stability of the Schwarzschild Metric</h1>
+      <p class="subtitle">How boundary regularity excludes growing modes parity by parity—and why mode exclusion is not yet a fully rigorous theorem for arbitrary perturbations</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> C. V. Vishveshwara</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Vishveshwara1970</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">The selected first-order Schwarzschild perturbation problem uses corrected Regge–Wheeler parity equations, asymptotic flatness at infinity, and smallness of the transformed perturbation in regular Kruskal coordinates at the horizon. For odd higher angular modes, a decaying outer branch forces a horizon branch that diverges in Kruskal coordinates, excluding an admissible positive-imaginary-frequency growing mode. The nonstationary odd dipole is removed by an imported gauge analysis. For even modes, a deferred calculation combines the radial equation, asymptotic branches, coefficient positivity, incompatible decay, Kruskal divergence, and dipole gauge removal to exclude growing modes. Real-frequency monochromatic coordinate singularities disappear after incoming and outgoing wave-packet superposition. At zero frequency, the only nontrivial stationary mode is the rotational odd dipole. Lower-half-plane complex frequencies are interpreted as damping and scattering resonances with causal propagation. Odd real-frequency completeness is imported, but no parallel even completeness theorem is available; the conclusion is therefore formal linear mode stability, not a fully rigorous arbitrary-perturbation theorem and not nonlinear stability.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">9 routes · 26 semantic claims · 26 sourced steps · 70 primary theorems · 12 coverage theorems · 14 source-map audits · 1 physical-principle step · 10 paper-derivation steps · 3 imported-result steps · 1 deferred-calculation step · 2 interpretive-inference steps · 8 logical-rule steps · 1 open-obligation step · 1 grounded shared stability model · 25 physically inhabited boundaries</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal analysis begins by correcting the radial problem and replacing a coordinate-singular Schwarzschild-surface condition with a Kruskal-regular smallness criterion. Three branches then treat imaginary-frequency perturbations separately. Odd higher modes are excluded because the solution that decays at infinity is forced onto a Kruskal-divergent horizon branch. The odd dipole is classified as gauge at nonzero frequency. Even modes require their own radial and positivity calculation and cannot borrow stability from the odd potential.</p>
+        <p>Real-frequency modes are retained as gravitational radiation. Individual monochromatic expressions can look singular in Kruskal coordinates, but full-frequency superposition gives regular incoming and outgoing packets. At zero frequency the rotational odd dipole survives and higher stationary modes are excluded. With outgoing radiation at infinity and ingoing radiation at the horizon, complex frequencies in the lower half-plane are interpreted as damping, resonances, and causal scattering behavior.</p>
+        <p>The final route is deliberately qualified. Odd real-frequency modes have an imported Sturm–Liouville completeness result; the even-parity analogue is absent. Lean therefore records exclusion of every analyzed growing mode and a formal linear stability conclusion while retaining the lack of a rigorous arbitrary-perturbation proof and the explicit refusal to claim nonlinear stability.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every boundary condition, mode calculation, gauge reduction, wave-packet statement, spectral interpretation, completeness premise, and qualifier below comes only from <code>Vishveshwara1970.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Regge–Wheeler setup, dipole gauge analysis, even-mode positivity, and odd completeness retain their imported or deferred status.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#kruskal">2 · Boundary problem</a>
+      <a href="#growing-modes">3 · Growing modes</a>
+      <a href="#real-packets">4 · Real frequencies</a>
+      <a href="#stationary-complex">5 · Stationary and complex</a>
+      <a href="#completeness">6 · Completeness scope</a>
+      <a href="#shared-model">7 · Shared model</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>One Kruskal boundary problem feeds parity, radiation, stationary, resonance, and completeness routes</h2></div>
+        <p class="lead dropcap">The Kruskal route is the common root. Odd higher modes, the odd dipole, even modes, and the stationary sector depend directly on it. Real wave packets depend on both odd- and even-mode exclusion; complex-frequency interpretation depends on those packets. The completeness route then depends on every technical sector and supplies the paper’s qualified stability conclusion. The complete route conjoins all eight component outputs.</p>
+
+        <p><code>VishveshwaraTypes</code> leaves the metric, perturbations, parities, angular modes, gauges, equations, coordinates, potentials, frequencies, boundary data, wave packets, stationary modes, interpretations, and approximation abstract. <code>Framework</code> selects the Schwarzschild exterior problem and supplies paper-local predicates in eight distinct regimes.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>1 · Kruskal-regular boundary problem</strong><span>first-order Schwarzschild perturbations · corrected radial equations · outer flatness · horizon smallness in regular coordinates</span></div>
+          <div class="route-arrow" aria-hidden="true">four direct branches ↓</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node warning"><strong>2 · Odd higher modes</strong><span>outer decay · forced horizon branch · Kruskal divergence · no admissible growth</span></div></div>
+            <div class="route-branch"><div class="route-node mode"><strong>3 · Odd dipole</strong><span>field equations reduce to gauge relation · nonstationary mode removed</span></div></div>
+            <div class="route-branch"><div class="route-node warning"><strong>4 · Even modes</strong><span>radial equation · positive coefficients · branch mismatch · Kruskal divergence · gauge dipole</span></div></div>
+            <div class="route-branch"><div class="route-node mode"><strong>6 · Stationary sector</strong><span>ω=0 · rotational odd dipole · higher modes excluded</span></div></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">odd + even exclusions ↓</div>
+          <div class="route-node entropy"><strong>5 · Real-frequency packets</strong><span>monochromatic coordinate singularity · full-frequency superposition · regular incoming/outgoing waves</span></div>
+          <div class="route-arrow" aria-hidden="true">regular packets + radiative boundary conditions ↓</div>
+          <div class="route-node entropy"><strong>7 · Complex frequencies</strong><span>negative imaginary part · damping · resonances · scattering causality</span></div>
+          <div class="route-arrow" aria-hidden="true">all technical sectors ↓</div>
+          <div class="route-node warning"><strong>8 · Completeness scope</strong><span>odd completeness imported · even completeness absent · formal linear stability only · nonlinear stability not claimed</span></div>
+          <div class="route-node primary"><strong>9 · Complete assessment</strong><span>all eight results with every qualifier retained</span></div>
+          <figcaption id="route-caption">Figure 1. Nine source-mapped routes. The missing even-mode completeness theorem is part of the conclusion, not an omitted technicality.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Ingredient</th><th>Status</th><th>Retained logical boundary</th></tr></thead><tbody>
+          <tr><td>Regge–Wheeler setup, odd-dipole gauge analysis, odd completeness</td><td><span class="status deferred">imported results</span></td><td>Each is an explicit input, not reconstructed locally.</td></tr>
+          <tr><td>Odd exclusion, wave packets, and most radial/boundary compositions</td><td><span class="status paper-derivation">paper derivations</span></td><td>Each parity and frequency sector keeps its own calculation.</td></tr>
+          <tr><td>Even positivity and branch exclusion</td><td><span class="status deferred">deferred calculation</span></td><td>Odd-potential positivity does not establish even stability.</td></tr>
+          <tr><td>Stationary rotation and complex-frequency significance</td><td><span class="status interpretation">interpretive inferences</span></td><td>Mode calculation and physical interpretation remain separate predicates.</td></tr>
+          <tr><td>Even completeness</td><td><span class="status open">open obligation</span></td><td>Mode-by-mode exclusion does not supply a complete arbitrary-perturbation expansion.</td></tr>
+          <tr><td>Scattering boundary condition</td><td><span class="status principle">physical principle</span></td><td>Outgoing infinity and ingoing horizon conditions select the complex-frequency interpretation.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="kruskal">
+        <div class="section-head"><span class="section-number">02</span><h2>The stability test uses asymptotic flatness and smallness of the perturbation in regular Kruskal coordinates</h2></div>
+        <p class="lead"><code>KruskalProblemSetup</code> selects a valid collapsed Schwarzschild exterior, a small first-order vacuum perturbation family, odd and even tensor-harmonic modes, and a canonical gauge. The imported setup retains the Regge–Wheeler decomposition.</p>
+
+        <p><code>KruskalBoundaryCalculation</code> supplies the corrected radial equations, regularity of the background Kruskal coordinate at the horizon, outer asymptotic flatness, and the physical requirement that the transformed perturbation remain small at the horizon.</p>
+
+        <div class="equation conclusion" id="eq-kruskal">
+          corrected linearized radial problem
+          + asymptotic flatness at infinity
+          + perturbation smallness in regular Kruskal coordinates at the horizon
+          <br>
+          ⇒ the selected Schwarzschild linear stability boundary problem.
+          <span class="condition"><code>corrected_equations_and_kruskal_regularity_define_the_stability_test</code></span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>A regular background coordinate system does not automatically regularize a perturbation. <code>a_regular_background_does_not_make_the_perturbation_regular</code> blocks that inference and explains why transformed-perturbation smallness is a separate premise.</p>
+      </section>
+
+      <section id="growing-modes">
+        <div class="section-head"><span class="section-number">03</span><h2>Odd higher modes, the odd dipole, and even modes exclude growth by different mechanisms</h2></div>
+        <p class="lead">A positive imaginary frequency is the paper-local marker of exponential growth. The three parity/angular sectors do not share one proof.</p>
+
+        <div class="route-columns">
+          <article class="argument-rail"><h3>Odd higher modes</h3><p>The setup retains equations (4.6a), (4.7a-c), and (4.8a-b): the tortoise logarithm, the definitions of <var>Q</var> and <var>V</var><sub>eff</sub>, the second-order odd wave equation, the <var>h</var><sub>0</sub> reconstruction, and the positive-imaginary-frequency specialization. The solution selected to decay at infinity then forces a particular horizon branch; transformed to Kruskal coordinates, that branch diverges. The supplied calculation concludes that no such growing mode is physically admissible.</p><p class="source-anchor"><code>odd_higher_setup_retains_printed_master_equations</code> · <code>kruskal_divergence_excludes_imaginary_frequency_odd_higher_modes</code></p></article>
+          <article class="argument-rail"><h3>Odd dipole</h3><p>For angular momentum one, an imported field-equation and gauge analysis reduces the nonzero-frequency perturbation to a gauge relation and removes it. The result is not a growing physical mode.</p><p class="source-anchor"><code>nonstationary_odd_dipole_is_gauge_not_a_growing_physical_mode</code></p></article>
+        </div>
+
+        <div class="equation conclusion" id="eq-odd">
+          outer-decaying odd higher solution
+          ⇒ forced horizon branch
+          ⇒ Kruskal divergence
+          ⇒ no admissible growing odd higher mode;
+          <br>
+          nonstationary odd dipole ⇒ removable gauge mode.
+          <span class="condition"><code>EstablishedOddHigherModeStability</code> · <code>EstablishedOddDipoleGaugeRemoval</code></span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="equation" id="eq-odd-master">
+          r* = r + 2m log(r/(2m) - 1);
+          Q = (h<sub>1</sub>/r)(1 - 2m/r);
+          V<sub>eff</sub> = (1 - 2m/r)[l(l + 1)/r<sup>2</sup> - 6m/r<sup>3</sup>];
+          <br>
+          d<sup>2</sup>Q/dr*<sup>2</sup> + (k<sup>2</sup> - V<sub>eff</sub>)Q = 0;
+          h<sub>0</sub> = (i/k)d(rQ)/dr*;
+          <br>
+          k = i alpha, alpha &gt; 0
+          implies d<sup>2</sup>Q/dr*<sup>2</sup> = (alpha<sup>2</sup> + V<sub>eff</sub>)Q
+          and h<sub>0</sub> = (1/alpha)d(rQ)/dr*.
+          <span class="condition"><code>PrintedOddMasterEquationsFourSixAThroughFourEightBAt</code></span>
+          <span class="eqno">(2a)</span>
+        </div>
+
+        <p>The inhabited nonzero source model satisfies every displayed equation simultaneously: m=1, r=3, l=2, alpha=1, k=i, Q=1, h_1=9, h_0=1, V_eff=4/27, and Q''=31/27. Its tortoise value is 3+2 log(1/2). The infinity-decaying branch has Q_outer=exp(-2), while the forced opposite-horizon branch has Q_horizon=exp(2) and exceeds its unit transformed-perturbation bound even though the background stays bounded. <code>odd_higher_stability_retains_complete_selected_printed_master_equations</code> extracts the entire equation package from the actual certified odd route.</p>
+
+        <p>The even route instead uses a deferred calculation. It derives the even radial equation and asymptotic branches, establishes coefficient positivity, shows that outer decay cannot match horizon decay, identifies the alternative branch as Kruskal divergent, removes the even dipole by gauge, and excludes an admissible growing even mode.</p>
+
+        <div class="equation conclusion" id="eq-even">
+          even radial equation + positive coefficients
+          + incompatible decaying branches
+          + Kruskal-divergent alternative
+          + dipole gauge removal
+          <br>
+          ⇒ no admissible growing even mode.
+          <span class="condition"><code>positivity_and_kruskal_regularity_exclude_growing_even_modes</code></span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p><code>even_result_retains_deferred_positivity_calculation</code> audits the deferred dependency. <code>odd_potential_positivity_does_not_supply_even_mode_stability</code> prevents the odd proof from being reused as if parity did not matter.</p>
+      </section>
+
+      <section id="real-packets">
+        <div class="section-head"><span class="section-number">04</span><h2>Full real-frequency wave packets remove the coordinate singularity of individual monochromatic waves</h2></div>
+        <p class="lead">After odd and even growing-mode exclusion, the real-frequency setup treats the remaining perturbations as gravitational waves. The calculation first records the boundary waves and the apparent Kruskal singularity of a monochromatic mode. It then superposes the full frequency range.</p>
+
+        <div class="equation conclusion" id="eq-packets">
+          monochromatic real-frequency modes may be coordinate singular,
+          <br>
+          but full-frequency superposition
+          ⇒ regular admissible incoming and outgoing wave packets.
+          <span class="condition"><code>real_frequency_superposition_removes_monochromatic_coordinate_singularities</code></span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>The result is linear and radiative. <code>regular_linear_wave_packets_do_not_prove_nonlinear_stability</code> keeps it from being promoted to a nonlinear theorem.</p>
+      </section>
+
+      <section id="stationary-complex">
+        <div class="section-head"><span class="section-number">05</span><h2>Zero frequency gives rotation, while lower-half-plane complex frequencies describe damping and resonances</h2></div>
+        <p class="lead">The stationary route returns to the Kruskal problem and sets the frequency to zero. Its interpretive calculation identifies the odd dipole with source rotation and excludes higher odd and even stationary perturbations.</p>
+
+        <div class="equation" id="eq-stationary">
+          ω = 0:
+          &nbsp; the only nontrivial stationary perturbation is the rotational odd dipole;
+          higher stationary odd and even modes are excluded.
+          <span class="condition"><code>the_only_nontrivial_stationary_mode_is_the_rotational_odd_dipole</code></span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>The complex-frequency route begins from the established real wave packets and imposes outgoing radiation at infinity and ingoing radiation at the horizon. The supplied interpretation places the selected frequency in the lower half-plane, reads it as radiation damping and a scattering resonance, and records causal packet propagation. An inhabited source model has k=2-i, initial amplitude=1, later amplitude=exp(-1), separately positive outgoing and ingoing amplitudes, one lower-half-plane pole, and no upper-half-plane pole. The nonstationary l=1 dipole is pure gauge, while the distinct stationary rotational dipole retains physical amplitude=1.</p>
+
+        <div class="equation conclusion" id="eq-complex">
+          outgoing at infinity + ingoing at the horizon
+          + Im(ω) &lt; 0
+          <br>
+          ⇒ damped radiation + scattering resonance + causal propagation.
+          <span class="condition"><code>complex_frequencies_encode_damping_resonance_and_scattering_causality</code></span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p><code>stationary_and_complex_results_retain_interpretive_status</code> verifies that neither physical reading is hidden as a purely formal consequence.</p>
+      </section>
+
+      <section id="completeness">
+        <div class="section-head"><span class="section-number">06</span><h2>Excluding every analyzed growing mode gives formal linear stability, not a complete arbitrary-data theorem</h2></div>
+        <p class="lead"><code>CompletenessScopeSetup</code> gathers odd higher-mode exclusion, odd dipole gauge removal, even-mode exclusion, real packets, the stationary sector, and complex-frequency interpretation. <code>CompletenessScopeAssessment</code> then records six separate statements.</p>
+
+        <table><caption class="table-caption">What the final stability assessment says</caption><thead><tr><th>Statement</th><th>Status and consequence</th></tr></thead><tbody>
+          <tr><td>Odd real-frequency modes are complete by Sturm–Liouville theory.</td><td>Imported result.</td></tr>
+          <tr><td>No parallel even real-frequency completeness theorem is available.</td><td>Open obligation.</td></tr>
+          <tr><td>Growing solutions are excluded mode by mode.</td><td>Established within the analyzed sectors.</td></tr>
+          <tr><td>A rigorous arbitrary-perturbation stability proof is absent.</td><td>Explicit qualification.</td></tr>
+          <tr><td>A formal linear stability conclusion is retained.</td><td>Scoped conclusion.</td></tr>
+          <tr><td>Nonlinear stability is not claimed.</td><td>Explicit outer boundary.</td></tr>
+        </tbody></table>
+
+        <p>The physical completeness witness has analyzed odd modes=1, total odd modes=1, analyzed even modes=1, and total even modes=2. Its nonlinear deviation=2 exceeds allowed bound=1. The independent certificate realizes 25 physically inhabited boundaries, separating individual master equations, the two horizon branches, dipole gauge from stationary rotation, both radiation conditions, upper-half-plane pole freedom, even completeness, and nonlinear stability.</p>
+
+        <div class="equation conclusion" id="eq-scope">
+          mode-by-mode exclusion + odd completeness
+          + explicit absence of even completeness
+          <br>
+          ⇒ formal linear mode stability,
+          but not a fully rigorous arbitrary-perturbation proof
+          and not nonlinear stability.
+          <span class="condition"><code>mode_exclusion_yields_a_formal_but_not_fully_rigorous_stability_conclusion</code></span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p><code>mode_by_mode_exclusion_does_not_supply_even_completeness</code> formalizes the central missing implication. The final source-map audit confirms that imported, deferred, interpretive, and open dependencies all reach <code>CompleteResult</code>.</p>
+      </section>
+
+      <section id="shared-model">
+        <div class="section-head"><span class="section-number">07</span><h2>The shared Schwarzschild model extracts the scoped mode-stability route and grounds it independently</h2></div>
+        <p class="lead"><code>selectedSchwarzschildLinearModeStabilityContext</code> maps the selected background, perturbation family, parities, growing and real frequencies, inner and outer boundaries, analyzed angular family, Kruskal route mode, boundary calculations, odd/even exclusions, real modes, completeness scope, formal conclusion, and nonlinear disclaimer into the reusable framework.</p>
+
+        <p><code>schwarzschild_linear_mode_stability_model_retains_paper_semantics</code> proves exact retention. <code>vishveshwara_inputs_realize_selected_linear_mode_stability_setup</code> separately derives the exact pre-output setup from the Kruskal problem, odd/even growth setups, and local completeness scope. The route-applicability theorem unpacks the later odd, dipole, even, real-packet, and completeness results into boundary, exclusion, and scope calculations. <code>vishveshwara_routes_establish_shared_linear_mode_stability</code> stores exact semantics plus the direct scoped result and reconstructs the complete route afterward.</p>
+
+        <div class="logic-note"><h3>The imaginary-frequency route explains only mode exclusion</h3><p><code>vishveshwara_mode_exclusion_inputs_make_shared_route_applicable</code> combines the Kruskal setup, odd higher-mode exclusion, odd dipole gauge removal, and even-mode exclusion before real-frequency packets or completeness are used. <code>vishveshwara_boundary_route_realizes_structural_growing_mode_exclusion</code> turns the pp. 2874–2878 Kruskal/asymptotic mismatch into a typed structural explanation of the selected odd/even growing-mode exclusions.</p><p>The source-sensitive refinement keeps Vishveshwara's distinct derivation. <code>vishveshwaraGrowingModeExclusionDerivationObtains</code> realizes <code>kruskalRegularityOddDipoleGaugeAndEvenBoundaryDivergence</code> from the odd-higher calculation, separate odd-dipole gauge removal, even calculation, and local scope setup. <code>kruskal_boundary_inputs_realize_source_structural_growing_mode_exclusion</code> constructs the narrow route without real-frequency packets, the p. 2879 completeness assessment, the shared stability endpoint, or the ordinary explanation. Arbitrary-data stability, decay, and nonlinear stability remain outside this result.</p></div>
+
+        <p>Theory/model grounding remains independent. <code>TheoryModelGrounding</code> says the Schwarzschild exterior perturbation theory uses the selected setup and that the system represents the collapsed spherical exterior. <code>linear_mode_stability_model_inputs_establish_theory_model_grounding</code> consumes the named pre-output setup but no mode exclusion, packet result, completeness assessment, or stability conclusion; the grounded transfer theorem then carries every <code>SchwarzschildLinearModeStabilityClaim</code> to both theory and world.</p>
+
+        <div class="logic-note warning"><h3>Technical proof and physical grounding do not replace one another</h3><p><code>technical_completion_does_not_supply_theory_world_grounding</code> and <code>theory_world_grounding_does_not_reconstruct_the_stability_route</code> block both directions. The complete technical result and its grounding are joined only by <code>complete_logic_and_grounding_establish_grounded_result</code>.</p></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Highlighted terms throughout the article lead to these paper-local meanings.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-kruskal" data-concept-definition><h3>Kruskal-regular boundary problem</h3><p>The corrected first-order Schwarzschild perturbation problem with asymptotic flatness and horizon smallness imposed on the transformed perturbation in regular coordinates.</p><span class="source-anchor"><code>EstablishedKruskalProblem</code></span></article>
+          <article class="concept-entry" id="concept-growing" data-concept-definition><h3>Growing imaginary-frequency mode</h3><p>The selected positive-imaginary-frequency perturbation interpreted as exponential growth and tested against both physical boundaries.</p><span class="source-anchor"><code>imaginaryFrequencyRepresentsExponentialGrowthAt</code></span></article>
+          <article class="concept-entry" id="concept-odd-higher" data-concept-definition><h3>Odd higher-mode exclusion</h3><p>The outer-decay calculation whose forced horizon branch diverges in Kruskal coordinates, making the growing mode inadmissible.</p><span class="source-anchor"><code>EstablishedOddHigherModeStability</code></span></article>
+          <article class="concept-entry" id="concept-odd-dipole" data-concept-definition><h3>Odd dipole gauge mode</h3><p>The nonzero-frequency angular-momentum-one odd perturbation removed by an imported gauge relation rather than counted as physical growth.</p><span class="source-anchor"><code>EstablishedOddDipoleGaugeRemoval</code></span></article>
+          <article class="concept-entry" id="concept-even" data-concept-definition><h3>Even-mode exclusion</h3><p>The deferred radial, positivity, branch-mismatch, Kruskal-divergence, and dipole-gauge calculation excluding growing even modes.</p><span class="source-anchor"><code>EstablishedEvenModeStability</code></span></article>
+          <article class="concept-entry" id="concept-packets" data-concept-definition><h3>Regular real-frequency packets</h3><p>Incoming and outgoing superpositions that remove the coordinate singularity of individual monochromatic real-frequency expressions.</p><span class="source-anchor"><code>EstablishedRealFrequencyWavePackets</code></span></article>
+          <article class="concept-entry" id="concept-stationary" data-concept-definition><h3>Rotational stationary mode</h3><p>The zero-frequency odd dipole interpreted as source rotation, with higher stationary odd and even perturbations excluded.</p><span class="source-anchor"><code>EstablishedStationarySector</code></span></article>
+          <article class="concept-entry" id="concept-complex" data-concept-definition><h3>Complex-frequency interpretation</h3><p>The lower-half-plane outgoing/ingoing solution read as damping, a scattering resonance, and support for causal propagation.</p><span class="source-anchor"><code>EstablishedComplexFrequencyInterpretation</code></span></article>
+          <article class="concept-entry" id="concept-odd-complete" data-concept-definition><h3>Odd Sturm–Liouville completeness</h3><p>The imported completeness input for real-frequency odd modes in the final stability assessment.</p><span class="source-anchor"><code>oddRealFrequencyModesCompleteBySturmLiouvilleAt</code></span></article>
+          <article class="concept-entry" id="concept-even-gap" data-concept-definition><h3>Even completeness gap</h3><p>The explicit absence of a corresponding even-parity completeness theorem, preventing a fully rigorous arbitrary-perturbation result.</p><span class="source-anchor"><code>evenRealFrequencyCompletenessTheoremAbsentAt</code></span></article>
+          <article class="concept-entry" id="concept-formal" data-concept-definition><h3>Formal linear mode stability</h3><p>The scoped conclusion obtained from all analyzed routes while retaining the completeness gap and nonlinear disclaimer.</p><span class="source-anchor"><code>EstablishedCompletenessScope</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared Schwarzschild stability model</h3><p>The reusable model retaining the selected boundary problem, parity exclusions, real modes, completeness scope, and formal conclusion.</p><span class="source-anchor"><code>selectedSchwarzschildLinearModeStabilityModel</code></span></article>
+          <article class="concept-entry" id="concept-structural-growing-mode" data-concept-definition><h3>Structural growing-mode exclusion</h3><p>The exact Kruskal and asymptotic boundary calculation necessitating the selected odd/even growing-mode absence, independently of the missing completeness step.</p><span class="source-anchor"><code>vishveshwara_boundary_route_realizes_structural_growing_mode_exclusion</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory/model grounding</h3><p>The separate bridge from the exact Kruskal-selected perturbation and boundary setup to Schwarzschild exterior perturbation theory and the collapsed spherical exterior world.</p><span class="source-anchor"><code>vishveshwara_inputs_realize_selected_linear_mode_stability_setup</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Formal correspondence and completeness audit</h2></div>
+        <p class="lead">Every source-mapped route, claim, step, and theorem appears below.</p>
+
+        <h3>All nine source routes</h3>
+        <table><thead><tr><th>Route / kind</th><th>Declared dependency</th><th>Output</th><th>Epistemic profile</th></tr></thead><tbody>
+          <tr><td><code>kruskalProblem</code><br><code>kruskalRegularBoundaryProblem</code></td><td>None</td><td><code>kruskalResult</code></td><td>Imported setup + paper calculation</td></tr>
+          <tr><td><code>oddHigherModeStability</code><br><code>oddImaginaryFrequencyExclusion</code></td><td><code>kruskalProblem</code></td><td><code>oddHigherResult</code></td><td>Logical setup + paper calculation</td></tr>
+          <tr><td><code>oddDipoleGaugeRemoval</code><br><code>dipoleGaugeRemoval</code></td><td><code>kruskalProblem</code></td><td><code>oddDipoleResult</code></td><td>Logical setup + imported gauge analysis</td></tr>
+          <tr><td><code>evenModeStability</code><br><code>evenImaginaryFrequencyExclusion</code></td><td><code>kruskalProblem</code></td><td><code>evenResult</code></td><td>Logical setup + deferred calculation</td></tr>
+          <tr><td><code>realFrequencyWavePackets</code><br><code>realFrequencyPacketRegularization</code></td><td><code>oddHigherModeStability</code>, <code>evenModeStability</code></td><td><code>realPacketResult</code></td><td>Paper calculation</td></tr>
+          <tr><td><code>stationarySector</code><br><code>stationaryModeClassification</code></td><td><code>kruskalProblem</code></td><td><code>stationaryResult</code></td><td>Interpretive calculation + paper composition</td></tr>
+          <tr><td><code>complexFrequencyInterpretation</code><br><code>dampingResonanceInterpretation</code></td><td><code>realFrequencyWavePackets</code></td><td><code>complexResult</code></td><td>Physical boundary setup + interpretation</td></tr>
+          <tr><td><code>completenessScope</code><br><code>qualifiedModeStability</code></td><td>All six technical result routes</td><td><code>completenessResult</code></td><td>Imported odd completeness + open even gap + logical conclusion</td></tr>
+          <tr><td><code>completeAssessment</code><br><code>scopedSynthesis</code></td><td>All eight component routes</td><td><code>completeResult</code></td><td>Checked composition</td></tr>
+        </tbody></table>
+
+        <details><summary>Kruskal problem · <code>kruskal_problem_route_is_semantically_realized</code></summary><div><code>stateKruskalSetup</code>, <code>calculateKruskalBoundaryProblem</code>, and <code>establishKruskalProblem</code>.</div></details>
+        <details><summary>Odd higher modes · <code>odd_higher_mode_stability_route_is_semantically_realized</code></summary><div><code>stateOddHigherSetup</code>, <code>calculateOddHigherExclusion</code>, and <code>establishOddHigherStability</code>.</div></details>
+        <details><summary>Odd dipole · <code>odd_dipole_gauge_removal_route_is_semantically_realized</code></summary><div><code>stateOddDipoleSetup</code>, <code>calculateOddDipoleGaugeRemoval</code>, and <code>establishOddDipoleRemoval</code>.</div></details>
+        <details><summary>Even modes · <code>even_mode_stability_route_is_semantically_realized</code></summary><div><code>stateEvenSetup</code>, <code>calculateEvenExclusion</code>, and <code>establishEvenStability</code>.</div></details>
+        <details><summary>Real packets · <code>real_frequency_wave_packets_route_is_semantically_realized</code></summary><div><code>stateRealPacketSetup</code>, <code>calculateRealWavePackets</code>, and <code>establishRealPackets</code>.</div></details>
+        <details><summary>Stationary sector · <code>stationary_sector_route_is_semantically_realized</code></summary><div><code>stateStationarySetup</code>, <code>calculateStationarySector</code>, and <code>establishStationarySector</code>.</div></details>
+        <details><summary>Complex frequencies · <code>complex_frequency_interpretation_route_is_semantically_realized</code></summary><div><code>stateComplexSetup</code>, <code>interpretComplexFrequencies</code>, and <code>establishComplexInterpretation</code>.</div></details>
+        <details><summary>Completeness scope · <code>completeness_scope_route_is_semantically_realized</code></summary><div><code>stateCompletenessSetup</code>, <code>importOddCompleteness</code>, <code>retainEvenCompletenessGap</code>, and <code>establishCompletenessScope</code>.</div></details>
+        <details><summary>Complete assessment · <code>complete_assessment_route_is_semantically_realized</code></summary><div><code>combineCompleteResult</code>.</div></details>
+
+        <h3>All twenty-six source-mapped claims and steps</h3>
+        <table><thead><tr><th>Claim / atom</th><th>Source step</th><th>Meaning</th><th>Role · justification</th></tr></thead><tbody>
+          <tr><td><code>kruskalSetup</code></td><td><code>stateKruskalSetup</code></td><td>Regge–Wheeler first-order parity-mode setup</td><td>Setup · imported result</td></tr>
+          <tr><td><code>kruskalCalculation</code></td><td><code>calculateKruskalBoundaryProblem</code></td><td>Corrected equations and Kruskal boundary criterion</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>kruskalResult</code> / <code>establishedKruskalProblem</code></td><td><code>establishKruskalProblem</code></td><td>Established regular-horizon stability problem</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>oddHigherSetup</code></td><td><code>stateOddHigherSetup</code></td><td>Equations (4.6a), (4.7a-c), (4.8a-b), odd master equation, and growth criterion</td><td>Setup · logical rule</td></tr>
+          <tr><td><code>oddHigherCalculation</code></td><td><code>calculateOddHigherExclusion</code></td><td>Outer decay, forced branch, and Kruskal divergence</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>oddHigherResult</code> / <code>establishedOddHigherStability</code></td><td><code>establishOddHigherStability</code></td><td>No admissible growing odd higher mode</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>oddDipoleSetup</code></td><td><code>stateOddDipoleSetup</code></td><td>Separate odd angular-momentum-one sector</td><td>Setup · logical rule</td></tr>
+          <tr><td><code>oddDipoleCalculation</code></td><td><code>calculateOddDipoleGaugeRemoval</code></td><td>Imported field-equation and gauge reduction</td><td>Intermediate · imported result</td></tr>
+          <tr><td><code>oddDipoleResult</code> / <code>establishedOddDipoleRemoval</code></td><td><code>establishOddDipoleRemoval</code></td><td>Nonstationary dipole is gauge, not growth</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>evenSetup</code></td><td><code>stateEvenSetup</code></td><td>Even imaginary-frequency sector</td><td>Setup · logical rule</td></tr>
+          <tr><td><code>evenCalculation</code></td><td><code>calculateEvenExclusion</code></td><td>Radial, positivity, branch, Kruskal, and dipole analysis</td><td>Intermediate · deferred calculation</td></tr>
+          <tr><td><code>evenResult</code> / <code>establishedEvenStability</code></td><td><code>establishEvenStability</code></td><td>No admissible growing even mode</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>realPacketSetup</code></td><td><code>stateRealPacketSetup</code></td><td>Odd/even real-frequency gravitational-wave sector</td><td>Setup · logical rule</td></tr>
+          <tr><td><code>realPacketCalculation</code></td><td><code>calculateRealWavePackets</code></td><td>Full-frequency superposition and regularity</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>realPacketResult</code> / <code>establishedRealPackets</code></td><td><code>establishRealPackets</code></td><td>Regular incoming and outgoing packets</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>stationarySetup</code></td><td><code>stateStationarySetup</code></td><td>Zero-frequency classification setup</td><td>Setup · logical rule</td></tr>
+          <tr><td><code>stationaryCalculation</code></td><td><code>calculateStationarySector</code></td><td>Rotational dipole and higher-mode exclusion</td><td>Intermediate · interpretive inference</td></tr>
+          <tr><td><code>stationaryResult</code> / <code>establishedStationarySector</code></td><td><code>establishStationarySector</code></td><td>Rotation is the only nontrivial stationary mode</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>complexSetup</code></td><td><code>stateComplexSetup</code></td><td>Outgoing-infinity and ingoing-horizon conditions</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>complexCalculation</code></td><td><code>interpretComplexFrequencies</code></td><td>Damping, resonance, and causality interpretation</td><td>Intermediate · interpretive inference</td></tr>
+          <tr><td><code>complexResult</code> / <code>establishedComplexInterpretation</code></td><td><code>establishComplexInterpretation</code></td><td>Established complex-frequency reading</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>completenessSetup</code></td><td><code>stateCompletenessSetup</code></td><td>Join all analyzed mode sectors</td><td>Setup · logical rule</td></tr>
+          <tr><td><code>oddCompletenessInput</code></td><td><code>importOddCompleteness</code></td><td>Odd Sturm–Liouville completeness</td><td>Intermediate · imported result</td></tr>
+          <tr><td><code>evenCompletenessGap</code></td><td><code>retainEvenCompletenessGap</code></td><td>Even completeness theorem absent</td><td>Intermediate · open obligation</td></tr>
+          <tr><td><code>completenessResult</code> / <code>establishedCompletenessScope</code></td><td><code>establishCompletenessScope</code></td><td>Formal but not fully rigorous stability scope</td><td>Main · logical rule</td></tr>
+          <tr><td><code>completeResult</code></td><td><code>combineCompleteResult</code></td><td>All routes and qualifications conjoined</td><td>Main · logical rule</td></tr>
+        </tbody></table>
+
+        <h3>All thirty-five primary theorems</h3>
+        <p><strong>Paper-local routes and basic grounding.</strong> <code>corrected_equations_and_kruskal_regularity_define_the_stability_test</code>, <code>odd_higher_setup_retains_printed_master_equations</code>, <code>kruskal_divergence_excludes_imaginary_frequency_odd_higher_modes</code>, <code>odd_higher_result_retains_printed_master_equations</code>, <code>nonstationary_odd_dipole_is_gauge_not_a_growing_physical_mode</code>, <code>positivity_and_kruskal_regularity_exclude_growing_even_modes</code>, <code>real_frequency_superposition_removes_monochromatic_coordinate_singularities</code>, <code>the_only_nontrivial_stationary_mode_is_the_rotational_odd_dipole</code>, <code>complex_frequencies_encode_damping_resonance_and_scattering_causality</code>, <code>mode_exclusion_yields_a_formal_but_not_fully_rigorous_stability_conclusion</code>, <code>complete_vishveshwara_1970_logic</code>, and <code>complete_logic_and_grounding_establish_grounded_result</code>.</p>
+
+        <p><strong>Shared master-equation realization and grounding.</strong> <code>schwarzschild_master_equation_model_retains_paper_semantics</code>, <code>vishveshwara_setup_realizes_shared_selected_linear_mode_setup</code>, <code>vishveshwara_odd_result_realizes_shared_nonvacuous_master_equation_reduction</code>, <code>vishveshwara_odd_setup_makes_shared_master_equation_route_applicable</code>, <code>vishveshwara_odd_setup_establishes_shared_master_equation</code>, <code>vishveshwara_odd_setup_exhibits_nonvacuous_shared_master_equation_reduction</code>, <code>master_equation_model_inputs_establish_theory_model_grounding</code>, <code>vishveshwara_odd_setup_establishes_grounded_shared_master_equation</code>, and <code>grounded_vishveshwara_master_equation_transfers_every_shared_claim</code>. The first theorem limits grounding to Kruskal linear setup and odd-regime validity; the second carries the imported odd radial machinery into the technical output. This bridge is deliberately output-led, so it is not promoted to the raw-route structural explanation earned by the Regge–Wheeler and Zerilli source chains.</p>
+
+        <p><strong>Shared stability realization and grounding.</strong> <code>schwarzschild_linear_mode_stability_model_retains_paper_semantics</code>, <code>vishveshwara_inputs_realize_selected_linear_mode_stability_setup</code>, <code>vishveshwaraGrowingModeExclusionDerivationObtains</code>, <code>kruskal_boundary_inputs_realize_source_structural_growing_mode_exclusion</code>, <code>vishveshwara_routes_make_shared_linear_mode_stability_route_applicable</code>, <code>vishveshwara_routes_establish_shared_linear_mode_stability</code>, <code>vishveshwara_routes_exhibit_nonvacuous_shared_linear_mode_stability</code>, <code>linear_mode_stability_model_inputs_establish_theory_model_grounding</code>, <code>vishveshwara_routes_establish_grounded_shared_linear_mode_stability</code>, and <code>grounded_vishveshwara_linear_mode_stability_transfers_every_shared_claim</code>.</p>
+
+        <p><strong>Seven countermodels.</strong> <code>a_regular_background_does_not_make_the_perturbation_regular</code>, <code>odd_potential_positivity_does_not_supply_even_mode_stability</code>, <code>named_odd_master_equation_does_not_supply_printed_formulas</code>, <code>mode_by_mode_exclusion_does_not_supply_even_completeness</code>, <code>regular_linear_wave_packets_do_not_prove_nonlinear_stability</code>, <code>technical_completion_does_not_supply_theory_world_grounding</code>, and <code>theory_world_grounding_does_not_reconstruct_the_stability_route</code>.</p>
+        <p>These finite witnesses retain a bounded Kruskal background with an unbounded transformed perturbation, a positive odd potential with an even growing mode, and an odd higher-mode exterior with positive growth, imaginary frequency, tortoise coordinate, Regge-Wheeler potential, and metric-amplitude reconstruction but a failed growing-mode radial equation. They also retain non-growing analyzed modes with an incomplete even expansion and regular linear packets with a nonlinear deviation beyond its bound. The two grounding witnesses reuse the shared linear-mode-stability countermodels.</p>
+
+        <h3>Coverage and source-map audits</h3>
+        <p><code>every_source_claim_has_semantics</code> covers all twenty-six claims. The nine route certificates are <code>kruskal_problem_route_is_semantically_realized</code>, <code>odd_higher_mode_stability_route_is_semantically_realized</code>, <code>odd_dipole_gauge_removal_route_is_semantically_realized</code>, <code>even_mode_stability_route_is_semantically_realized</code>, <code>real_frequency_wave_packets_route_is_semantically_realized</code>, <code>stationary_sector_route_is_semantically_realized</code>, <code>complex_frequency_interpretation_route_is_semantically_realized</code>, <code>completeness_scope_route_is_semantically_realized</code>, and <code>complete_assessment_route_is_semantically_realized</code>. <code>all_routes_are_semantically_realizable</code> constructs the route family, and <code>route_semantic_realization_is_exhaustive</code> covers all route constructors.</p>
+
+        <p>The source-structure checks are <code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>source_contracts_are_independent_hypotheses</code>, <code>dependent_setups_apply_exact_predecessors</code>, and <code>result_steps_apply_exact_semantic_inputs</code>. <code>dependent_routes_consume_certified_predecessor_outputs</code> checks that each branch uses established predecessor results instead of replayed assumptions. The status audits are <code>kruskal_result_retains_imported_setup</code>, <code>odd_dipole_result_retains_imported_gauge_analysis</code>, <code>even_result_retains_deferred_positivity_calculation</code>, <code>stationary_and_complex_results_retain_interpretive_status</code>, <code>completeness_result_retains_imported_and_open_status</code>, and <code>complete_result_retains_all_epistemic_qualifiers</code>.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p>The final result is a scoped linear mode-stability assessment. It retains imported setup and gauge analysis, a deferred even-mode calculation, interpretive stationary and complex-frequency readings, the open even-completeness problem, and the nonlinear disclaimer. It neither promotes mode exclusion to full completeness nor substitutes grounding for the technical routes.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>C. V. Vishveshwara, <em>Stability of the Schwarzschild Metric</em>, <em>Physical Review D</em> 1 (1970), 2870–2879.</p>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (70)</h3><p class="identifier-run"><code>corrected_equations_and_kruskal_regularity_define_the_stability_test</code>, <code>odd_higher_setup_retains_printed_master_equations</code>, <code>kruskal_divergence_excludes_imaginary_frequency_odd_higher_modes</code>, <code>odd_higher_result_retains_printed_master_equations</code>, <code>nonstationary_odd_dipole_is_gauge_not_a_growing_physical_mode</code>, <code>positivity_and_kruskal_regularity_exclude_growing_even_modes</code>, <code>real_frequency_superposition_removes_monochromatic_coordinate_singularities</code>, <code>the_only_nontrivial_stationary_mode_is_the_rotational_odd_dipole</code>, <code>complex_frequencies_encode_damping_resonance_and_scattering_causality</code>, <code>mode_exclusion_yields_a_formal_but_not_fully_rigorous_stability_conclusion</code>, <code>complete_vishveshwara_1970_logic</code>, <code>complete_logic_and_grounding_establish_grounded_result</code>, <code>schwarzschild_master_equation_model_retains_paper_semantics</code>, <code>corrected_kruskal_odd_setup_realizes_adopted_master_source</code>, <code>vishveshwara_setup_realizes_shared_selected_linear_mode_setup</code>, <code>vishveshwara_odd_result_realizes_shared_nonvacuous_master_equation_reduction</code>, <code>vishveshwara_odd_setup_makes_shared_master_equation_route_applicable</code>, <code>vishveshwara_odd_setup_establishes_shared_master_equation</code>, <code>vishveshwara_odd_setup_exhibits_nonvacuous_shared_master_equation_reduction</code>, <code>master_equation_model_inputs_establish_theory_model_grounding</code>, <code>vishveshwara_odd_setup_establishes_grounded_shared_master_equation</code>, <code>grounded_vishveshwara_master_equation_transfers_every_shared_claim</code>, <code>schwarzschild_linear_mode_stability_model_retains_paper_semantics</code>, <code>vishveshwara_inputs_realize_selected_linear_mode_stability_setup</code>, <code>vishveshwara_mode_exclusion_inputs_make_shared_route_applicable</code>, <code>vishveshwara_boundary_route_realizes_structural_growing_mode_exclusion</code>, <code>kruskal_boundary_inputs_realize_source_structural_growing_mode_exclusion</code>, <code>vishveshwara_routes_make_shared_linear_mode_stability_route_applicable</code>, <code>vishveshwara_routes_establish_shared_linear_mode_stability</code>, <code>vishveshwara_routes_exhibit_nonvacuous_shared_linear_mode_stability</code>, <code>vishveshwara_master_boundary_route_realizes_composed_scoped_stability</code>, <code>adopted_master_and_kruskal_boundary_realize_source_sensitive_scoped_stability</code>, <code>linear_mode_stability_model_inputs_establish_theory_model_grounding</code>, <code>vishveshwara_routes_establish_grounded_shared_linear_mode_stability</code>, <code>grounded_vishveshwara_linear_mode_stability_transfers_every_shared_claim</code>, <code>a_regular_background_does_not_make_the_perturbation_regular</code>, <code>odd_potential_positivity_does_not_supply_even_mode_stability</code>, <code>vishveshwara_realizes_shared_master_stability_boundary</code>, <code>original_nonzero_odd_master_mode_realizes_all_printed_source_equations</code>, <code>odd_higher_route_realizes_all_selected_printed_master_equations</code>, <code>named_odd_master_equation_does_not_supply_printed_formulas</code>, <code>original_outer_decaying_odd_mode_grows_beyond_the_kruskal_bound</code>, <code>original_nonstationary_dipole_is_gauge_but_stationary_rotation_remains</code>, <code>original_damped_resonance_retains_the_missing_even_completeness_theorem</code>, <code>positive_mass_does_not_select_an_exterior_schwarzschild_radius</code>, <code>an_exterior_radius_does_not_select_a_higher_odd_angular_mode</code>, <code>a_higher_odd_mode_does_not_supply_positive_imaginary_growth</code>, <code>imaginary_growth_does_not_fix_the_printed_tortoise_coordinate</code>, <code>the_tortoise_formula_does_not_normalize_the_odd_master_variable</code>, <code>master_normalization_does_not_calculate_the_effective_potential</code>, <code>the_printed_effective_potential_does_not_supply_the_odd_wave_equation</code>, <code>the_odd_wave_equation_does_not_reconstruct_the_temporal_metric_mode</code>, <code>the_growing_radial_equation_does_not_reconstruct_the_temporal_mode</code>, <code>the_outer_decaying_odd_branch_does_not_remain_kruskal_regular</code>, <code>outer_decay_does_not_alone_force_the_growing_horizon_branch</code>, <code>a_bounded_kruskal_background_does_not_regularize_the_forced_branch</code>, <code>angular_momentum_one_does_not_remove_the_nonstationary_dipole</code>, <code>nonstationary_gauge_removal_does_not_erase_stationary_source_rotation</code>, <code>stationary_dipole_rotation_does_not_supply_a_higher_stationary_mode</code>, <code>negative_frequency_imaginary_part_does_not_impose_outgoing_radiation</code>, <code>outgoing_infinity_radiation_does_not_impose_the_ingoing_horizon_branch</code>, <code>a_lower_half_plane_resonance_does_not_exclude_upper_half_plane_poles</code>, <code>odd_sturm_liouville_completeness_does_not_supply_even_completeness</code>, <code>a_damped_lower_half_plane_resonance_does_not_prove_nonlinear_stability</code>, <code>mode_by_mode_exclusion_does_not_supply_even_completeness</code>, <code>regular_linear_wave_packets_do_not_prove_nonlinear_stability</code>, <code>vishveshwara_realizes_shared_linear_stability_scope_boundary</code>, <code>technical_completion_does_not_supply_theory_world_grounding</code>, <code>theory_world_grounding_does_not_reconstruct_the_stability_route</code>, <code>odd_higher_stability_retains_complete_selected_printed_master_equations</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (12)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>kruskal_problem_route_is_semantically_realized</code>, <code>odd_higher_mode_stability_route_is_semantically_realized</code>, <code>odd_dipole_gauge_removal_route_is_semantically_realized</code>, <code>even_mode_stability_route_is_semantically_realized</code>, <code>real_frequency_wave_packets_route_is_semantically_realized</code>, <code>stationary_sector_route_is_semantically_realized</code>, <code>complex_frequency_interpretation_route_is_semantically_realized</code>, <code>completeness_scope_route_is_semantically_realized</code>, <code>complete_assessment_route_is_semantically_realized</code>, <code>all_routes_are_semantically_realizable</code>, <code>route_semantic_realization_is_exhaustive</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (14)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>source_contracts_are_independent_hypotheses</code>, <code>dependent_setups_apply_exact_predecessors</code>, <code>result_steps_apply_exact_semantic_inputs</code>, <code>dependent_routes_consume_certified_predecessor_outputs</code>, <code>kruskal_result_retains_imported_setup</code>, <code>odd_dipole_result_retains_imported_gauge_analysis</code>, <code>even_result_retains_deferred_positivity_calculation</code>, <code>stationary_and_complex_results_retain_interpretive_status</code>, <code>completeness_result_retains_imported_and_open_status</code>, <code>complete_result_retains_all_epistemic_qualifiers</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (26)</h3><p class="identifier-run"><code>kruskalSetup</code>, <code>kruskalCalculation</code>, <code>establishedKruskalProblem</code>, <code>oddHigherSetup</code>, <code>oddHigherCalculation</code>, <code>establishedOddHigherStability</code>, <code>oddDipoleSetup</code>, <code>oddDipoleCalculation</code>, <code>establishedOddDipoleRemoval</code>, <code>evenSetup</code>, <code>evenCalculation</code>, <code>establishedEvenStability</code>, <code>realPacketSetup</code>, <code>realPacketCalculation</code>, <code>establishedRealPackets</code>, <code>stationarySetup</code>, <code>stationaryCalculation</code>, <code>establishedStationarySector</code>, <code>complexSetup</code>, <code>complexCalculation</code>, <code>establishedComplexInterpretation</code>, <code>completenessSetup</code>, <code>oddCompletenessInput</code>, <code>evenCompletenessGap</code>, <code>establishedCompletenessScope</code>, <code>completeResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (26)</h3><p class="identifier-run"><code>kruskalSetup</code>, <code>kruskalCalculation</code>, <code>kruskalResult</code>, <code>oddHigherSetup</code>, <code>oddHigherCalculation</code>, <code>oddHigherResult</code>, <code>oddDipoleSetup</code>, <code>oddDipoleCalculation</code>, <code>oddDipoleResult</code>, <code>evenSetup</code>, <code>evenCalculation</code>, <code>evenResult</code>, <code>realPacketSetup</code>, <code>realPacketCalculation</code>, <code>realPacketResult</code>, <code>stationarySetup</code>, <code>stationaryCalculation</code>, <code>stationaryResult</code>, <code>complexSetup</code>, <code>complexCalculation</code>, <code>complexResult</code>, <code>completenessSetup</code>, <code>oddCompletenessInput</code>, <code>evenCompletenessGap</code>, <code>completenessResult</code>, <code>completeResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (26)</h3><p class="identifier-run"><code>stateKruskalSetup</code>, <code>calculateKruskalBoundaryProblem</code>, <code>establishKruskalProblem</code>, <code>stateOddHigherSetup</code>, <code>calculateOddHigherExclusion</code>, <code>establishOddHigherStability</code>, <code>stateOddDipoleSetup</code>, <code>calculateOddDipoleGaugeRemoval</code>, <code>establishOddDipoleRemoval</code>, <code>stateEvenSetup</code>, <code>calculateEvenExclusion</code>, <code>establishEvenStability</code>, <code>stateRealPacketSetup</code>, <code>calculateRealWavePackets</code>, <code>establishRealPackets</code>, <code>stateStationarySetup</code>, <code>calculateStationarySector</code>, <code>establishStationarySector</code>, <code>stateComplexSetup</code>, <code>interpretComplexFrequencies</code>, <code>establishComplexInterpretation</code>, <code>stateCompletenessSetup</code>, <code>importOddCompleteness</code>, <code>retainEvenCompletenessGap</code>, <code>establishCompletenessScope</code>, <code>combineCompleteResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (9)</h3><p class="identifier-run"><code>kruskalProblem</code>, <code>oddHigherModeStability</code>, <code>oddDipoleGaugeRemoval</code>, <code>evenModeStability</code>, <code>realFrequencyWavePackets</code>, <code>stationarySector</code>, <code>complexFrequencyInterpretation</code>, <code>completenessScope</code>, <code>completeAssessment</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (9)</h3><p class="identifier-run"><code>kruskalRegularBoundaryProblem</code>, <code>oddImaginaryFrequencyExclusion</code>, <code>dipoleGaugeRemoval</code>, <code>evenImaginaryFrequencyExclusion</code>, <code>realFrequencyPacketRegularization</code>, <code>stationaryModeClassification</code>, <code>dampingResonanceInterpretation</code>, <code>qualifiedModeStability</code>, <code>scopedSynthesis</code></p></div>
+      </section>
+    </section>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="kruskalProblem">
+        <h3 data-route-field="identifier"><code>kruskalProblem</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>kruskalRegularBoundaryProblem</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateKruskalSetup</code>, <code>calculateKruskalBoundaryProblem</code>, <code>establishKruskalProblem</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>kruskalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="oddHigherModeStability">
+        <h3 data-route-field="identifier"><code>oddHigherModeStability</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>oddImaginaryFrequencyExclusion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>kruskalProblem</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateOddHigherSetup</code>, <code>calculateOddHigherExclusion</code>, <code>establishOddHigherStability</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>oddHigherResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="oddDipoleGaugeRemoval">
+        <h3 data-route-field="identifier"><code>oddDipoleGaugeRemoval</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>dipoleGaugeRemoval</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>kruskalProblem</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateOddDipoleSetup</code>, <code>calculateOddDipoleGaugeRemoval</code>, <code>establishOddDipoleRemoval</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>oddDipoleResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="evenModeStability">
+        <h3 data-route-field="identifier"><code>evenModeStability</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>evenImaginaryFrequencyExclusion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>kruskalProblem</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateEvenSetup</code>, <code>calculateEvenExclusion</code>, <code>establishEvenStability</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>evenResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="realFrequencyWavePackets">
+        <h3 data-route-field="identifier"><code>realFrequencyWavePackets</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>realFrequencyPacketRegularization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>oddHigherModeStability</code>, <code>evenModeStability</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRealPacketSetup</code>, <code>calculateRealWavePackets</code>, <code>establishRealPackets</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>realPacketResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="stationarySector">
+        <h3 data-route-field="identifier"><code>stationarySector</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>stationaryModeClassification</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>kruskalProblem</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateStationarySetup</code>, <code>calculateStationarySector</code>, <code>establishStationarySector</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>stationaryResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="complexFrequencyInterpretation">
+        <h3 data-route-field="identifier"><code>complexFrequencyInterpretation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>dampingResonanceInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>realFrequencyWavePackets</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateComplexSetup</code>, <code>interpretComplexFrequencies</code>, <code>establishComplexInterpretation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>complexResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completenessScope">
+        <h3 data-route-field="identifier"><code>completenessScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedModeStability</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>oddHigherModeStability</code>, <code>oddDipoleGaugeRemoval</code>, <code>evenModeStability</code>, <code>realFrequencyWavePackets</code>, <code>stationarySector</code>, <code>complexFrequencyInterpretation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCompletenessSetup</code>, <code>importOddCompleteness</code>, <code>retainEvenCompletenessGap</code>, <code>establishCompletenessScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completenessResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeAssessment">
+        <h3 data-route-field="identifier"><code>completeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>scopedSynthesis</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>kruskalProblem</code>, <code>oddHigherModeStability</code>, <code>oddDipoleGaugeRemoval</code>, <code>evenModeStability</code>, <code>realFrequencyWavePackets</code>, <code>stationarySector</code>, <code>complexFrequencyInterpretation</code>, <code>completenessScope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>combineCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition preserves nine routes, twenty-six claims and sourced steps, the value-level odd equations (4.6a), (4.7a-c), and (4.8a-b), the Kruskal boundary problem, distinct odd/dipole/even exclusions, real packets, stationary and complex readings, the explicit completeness gap, formal linear scope, grounded shared model, and all seven countermodels.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Vishveshwara1970.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Vishveshwara1970/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Vishveshwara1970/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-kruskal","label":"Setup: Kruskal boundary problem","terms":["Kruskal-regular boundary problem","Kruskal boundary problem","regular-horizon stability problem","horizon smallness"]},
+      {"target":"concept-growing","label":"Criterion: imaginary-frequency growth","terms":["growing imaginary-frequency mode","positive imaginary frequency","exponential growth","growing mode"]},
+      {"target":"concept-odd-higher","label":"Result: odd higher modes","terms":["odd higher-mode exclusion","odd higher modes","growing odd higher mode","odd higher-mode stability"]},
+      {"target":"concept-odd-dipole","label":"Gauge: odd dipole","terms":["odd dipole gauge mode","odd dipole","nonstationary odd dipole","dipole gauge removal"]},
+      {"target":"concept-even","label":"Result: even modes","terms":["even-mode exclusion","growing even modes","even stability","even-mode calculation"]},
+      {"target":"concept-packets","label":"Radiation: real wave packets","terms":["regular real-frequency packets","real-frequency wave packets","incoming and outgoing wave packets","full-frequency superposition"]},
+      {"target":"concept-stationary","label":"Stationary: rotational dipole","terms":["rotational stationary mode","rotational odd dipole","stationary sector","zero-frequency odd dipole"]},
+      {"target":"concept-complex","label":"Interpretation: complex frequency","terms":["complex-frequency interpretation","complex frequencies","lower half-plane","damping and scattering resonances"]},
+      {"target":"concept-odd-complete","label":"Input: odd completeness","terms":["odd Sturm–Liouville completeness","odd real-frequency completeness","odd completeness"]},
+      {"target":"concept-even-gap","label":"Open issue: even completeness","terms":["even completeness gap","even-parity completeness theorem","even completeness","missing even-mode completeness theorem"]},
+      {"target":"concept-formal","label":"Conclusion: formal linear stability","terms":["formal linear mode stability","formal linear stability conclusion","scoped linear mode-stability assessment"]},
+      {"target":"concept-shared","label":"Reuse: Schwarzschild model","terms":["shared Schwarzschild stability model","shared stability model","reusable framework"]},
+      {"target":"concept-grounding","label":"Meaning: theory/model grounding","terms":["theory/model grounding","theory-world grounding","physical grounding"]},
+      {"target":"eq-kruskal","label":"Equation 1: boundary problem","terms":["asymptotic flatness at infinity","regular Kruskal coordinates"]},
+      {"target":"eq-odd","label":"Equation 2: odd exclusions","terms":["forced horizon branch","removable gauge mode"]},
+      {"target":"eq-odd-master","label":"Equation 2a: odd master formulas","terms":["tortoise logarithm","odd master equation","effective potential","imaginary-frequency specialization"]},
+      {"target":"eq-even","label":"Equation 3: even exclusion","terms":["incompatible decaying branches","Kruskal-divergent alternative"]},
+      {"target":"eq-packets","label":"Equation 4: packet regularity","terms":["monochromatic real-frequency modes","coordinate singular"]},
+      {"target":"eq-stationary","label":"Equation 5: stationary sector","terms":["only nontrivial stationary perturbation"]},
+      {"target":"eq-complex","label":"Equation 6: damping modes","terms":["outgoing at infinity","ingoing at the horizon","causal propagation"]},
+      {"target":"eq-scope","label":"Equation 7: scoped stability","terms":["fully rigorous arbitrary-perturbation proof","nonlinear stability"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

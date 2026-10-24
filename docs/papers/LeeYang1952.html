@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of the paired Lee-Yang 1952 papers.">
+  <title>Partition-Function Zeros and Phase Transitions — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 105</span></div>
+      <p class="kicker">Formal reconstruction · finite grand-partition polynomials, thermodynamic limit, zero-free analyticity, condensation points, Ising–lattice-gas dictionary, ferromagnetic circle theorem, one-dimensional root gap, two-dimensional exact input, and unresolved finite-field root distribution</p>
+      <h1>Partition-Function Zeros and Phase Transitions</h1>
+      <p class="subtitle">The logical anatomy of the paired Lee–Yang papers on condensation, lattice gases, Ising models, and the unit circle</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> C. N. Yang and T. D. Lee; T. D. Lee and C. N. Yang</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.LeeYang1952</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">Positive finite-volume polynomial coefficients exclude positive-real roots. Thermodynamic-limit existence, zero-free analyticity and the physical interpretation of singularities remain separate inputs. The Ising/lattice-gas dictionary transports predictions and transitions without creating a transition. Actual ferromagnetic couplings supply the circle-theorem domain, and its finite roots localize any possible physical transition at unit normalized activity. An imported one-dimensional root formula gives a derived fixed-temperature gap and excludes a transition. In two dimensions, the exact spontaneous amplitude, angular-integral boundary calculation and microscopic dictionary instead yield distinct positive phase densities, finite specific-volume limits and the density jump 2&pi;g(0). A separate physical interpretation establishes a transition and hence zero accumulation. The continuum-gas limit remains an author assessment; the finite-field two-dimensional solution and full root distribution remain open.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">9 routes · 42 semantic claims · 42 sourced steps · 6 independent root routes · 1 finite-to-infinite thermodynamic route · 1 zero-free analyticity route · 1 transition/zero-accumulation route · 1 independent Ising–lattice-gas dictionary · 1 independent circle-theorem calculation · 1 main circle-localization route · 1 one-dimensional obstruction · 1 two-dimensional exact application · 1 independent scope route · 1 grounded shared partition-zero adapter · 37 formal countermodels</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal reconstruction separates four statements that are often compressed into the slogan “partition-function zeros describe phase transitions.” Finite zeros are absent from the physical positive axis. A zero-free complex neighborhood gives analytic limiting thermodynamics. An actual phase transition forces zeros to accumulate. Conversely, accumulation becomes a physical transition only after explicit singularity and phase-boundary bridges are supplied.</p>
+        <p>The ferromagnetic circle theorem adds geometry: every finite zero lies on the unit circle. Combined with transition-to-accumulation and the circle’s unique positive-real intersection, it localizes any possible transition at unit activity. It does not prove existence. The two-dimensional application derives a thermodynamic discontinuity and invokes its separate physical interpretation; the one-dimensional root gap proves absence.</p>
+        <p>The model dictionary, dimensional applications, scope assessment, and shared theory/world grounding remain distinct routes. Imported exact results, interpretive bridges, author expectations, and open problems retain their own epistemic status throughout.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> This edition renders <code>LeeYang1952.lean</code>, its semantic helper modules, source map, coverage and fidelity proofs. The finite dictionary and physical application of the circle theorem are derived locally; existence of thermodynamic limits, zero-free analyticity, Appendix II's general many-site polynomial theorem, and exact one- and two-dimensional calculation inputs remain explicit hypotheses. No later Lee–Yang solution is imported.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#finite-limit">2 · Finite to infinite</a><a href="#zero-free">3 · Zero-free phase</a><a href="#transition-zeros">4 · Transition and zeros</a><a href="#dictionary">5 · Model dictionary</a><a href="#circle-theorem">6 · Circle theorem</a><a href="#one-dimensional">7 · One dimension</a><a href="#two-dimensional">8 · Two dimensions</a><a href="#scope">9 · Scope</a><a href="#shared-semantics">10 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The circle theorem localizes a transition; it does not manufacture one</h2></div>
+        <p class="lead dropcap">Six formal routes have no predecessors: finite thermodynamics, zero-free analyticity, transition zeros, the model dictionary, the circle theorem, and scope assessment. The first three form one scientific group in the diagram, but their calculation and interpretation inputs remain independent. Three application routes combine these results. Their dependencies matter as much as their conclusions.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-independent"><div class="route-node primary"><strong>Finite thermodynamics</strong><span>polynomial · pressure limit · zero-free analyticity · transition accumulation</span></div><div class="route-node mode"><strong>Model dictionary</strong><span>Ising ↔ lattice gas · predictions · transitions</span></div><div class="route-node entropy"><strong>Circle theorem</strong><span>ferromagnetic interaction · every finite zero on unit circle</span></div><div class="route-node warning"><strong>Scope assessment</strong><span>continuum limit · unsolved finite field · incomplete root distribution</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ dependent applications</div>
+          <div class="route-independent"><div class="route-node extension"><strong>Main localization</strong><span>transition accumulation + circle geometry ⇒ only unit activity is possible</span></div><div class="route-node extension"><strong>One dimension</strong><span>circle theorem + exact root gap ⇒ no transition</span></div><div class="route-node extension"><strong>Two dimensions</strong><span>dictionary + exact low-temperature result ⇒ transition and root closure</span></div></div>
+          <figcaption id="route-caption">Figure 1. Four scientific groups containing six independent root routes, followed by three dependent application routes. The formal main conclusion is localization of every possible ferromagnetic transition at unit activity.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Finite hard-core gas to limiting pressure properties</td><td><span class="status deduction">named limit calculation</span></td><td>The infinite-volume theorem is an explicit input, not derived from polynomial positivity alone.</td></tr>
+          <tr><td>Zero-free complex region to analytic thermodynamics</td><td><span class="status deduction">named analyticity calculation</span></td><td>Calling the analytic segment a single phase needs a separate interpretive bridge.</td></tr>
+          <tr><td>Physical transition to zero accumulation</td><td><span class="status deduction">obstruction / contrapositive</span></td><td>The direction is transition ⇒ accumulation.</td></tr>
+          <tr><td>Zero accumulation to physical phase boundary</td><td><span class="status interpretation">two explicit bridges</span></td><td>Accumulation must first yield a limiting singularity, then the singularity must be interpreted as a boundary.</td></tr>
+          <tr><td>Ferromagnetic circle theorem to unit activity</td><td><span class="status deduction">localization theorem</span></td><td>“At most one possible location” does not assert existence.</td></tr>
+          <tr><td>One- and two-dimensional conclusions</td><td><span class="status deduction">explicit mathematical inputs</span></td><td>The root formula and exact spontaneous amplitude remain inputs. The gap, phase densities and density-jump normalization are derived; physical transition interpretation is separate.</td></tr>
+          <tr><td>Continuum and unresolved finite-field claims</td><td><span class="status expectation">author assessment + open obligation</span></td><td>The controlled-limit claim is kept apart from two unsolved reconstruction problems.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="finite-limit">
+        <div class="section-head"><span class="section-number">02</span><h2>Finite hard-core systems are polynomial; the pressure limit is a separate calculation</h2></div>
+        <p class="lead">For each finite size, the grand partition function is a finite polynomial in activity. Its coefficients are positive, the hard core makes its degree finite, and finite pressure and density are defined. Positivity immediately excludes zeros at positive real activity.</p>
+
+        <div class="equation" id="eq-finite-polynomial">
+          Ξ<sub>V</sub>(y) = finite polynomial with positive coefficients,
+          <br>
+          y &gt; 0 &Longrightarrow; Ξ<sub>V</sub>(y) &ne; 0.
+          <span class="condition">schematic rendering of <code>FiniteVolumeSetup</code>; Part I, p. 405</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>Here y is raw gas fugacity. The normalized field activity used below, denoted s in this edition and z in the original Part II, satisfies y = &sigma;s, with &sigma; = exp(-q&epsilon;/(kT)). The polynomial evaluates y; positivity of y follows from positive s and the positive scale. The simple cubic example has q=6, while the periodic chain has q=2.</p>
+        <p>The infinite-volume result does not follow in Lean merely by inspecting the finite polynomial. A named calculation is supplied. Under the finite setup, it gives existence and shape independence of the limiting pressure together with continuity and monotonicity on the positive axis.</p>
+
+        <div class="equation" id="eq-pressure-limit">
+          p(s) = lim<sub>V→∞</sub> p<sub>V</sub>(s)
+          exists and is shape independent,
+          <br>
+          p(s) is continuous and monotone for s &gt; 0.
+          <span class="condition"><code>InfiniteVolumePressureCalculation</code>; Theorem 1 and Appendix I</span>
+          <span class="eqno">(2)</span>
+        </div>
+      </section>
+
+      <section id="zero-free">
+        <div class="section-head"><span class="section-number">03</span><h2>A common zero-free region gives analytic thermodynamics and, through interpretation, one phase</h2></div>
+        <p class="lead">Choose a complex region containing the selected positive-real segment and containing no finite-volume zero at any size. The zero-free analyticity calculation makes both limiting pressure and limiting density analytic throughout the region and permits thermodynamic derivatives to commute with the infinite-volume limit.</p>
+
+        <div class="equation" id="eq-zero-free">
+          R contains a positive-real segment,
+          &nbsp; zeros(Ξ<sub>V</sub>) ∩ R = ∅ for every V,
+          <br>
+          &Longrightarrow; p and ρ analytic in R,
+          &nbsp; thermodynamic derivatives commute with V→∞.
+          <span class="condition"><code>ZeroFreeAnalyticityCalculation</code>; Theorem 2 and Appendix II</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>An explicit bridge then interprets analytic pressure and density on the physical segment as a single phase. The Lean theorem keeps the calculation and interpretation separate.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Zero-free analytic single phase</span><span class="status interpretation">calculation + bridge</span></div><p>Zero-free finite partition functions supply analytic limiting thermodynamics; <code>AnalyticSinglePhaseBridge</code> supplies the physical single-phase reading.</p><span class="source-anchor"><code>zero_free_region_gives_analytic_single_phase</code> · <code>zero_free_analyticity_route_is_semantically_realized</code></span></div>
+      </section>
+
+      <section id="transition-zeros">
+        <div class="section-head"><span class="section-number">04</span><h2>A transition forces zero accumulation; the converse needs physical bridges</h2></div>
+        <p class="lead">Take a selected positive-real activity at which a phase transition occurs. The contrapositive of zero-free analyticity says that finite-volume zeros must close in on that activity in the thermodynamic limit.</p>
+
+        <div class="equation conclusion" id="eq-transition-accumulation">
+          phase transition at s<sub>*</sub>
+          &Longrightarrow; finite-volume partition zeros accumulate at s<sub>*</sub>.
+          <span class="condition"><code>TransitionRequiresZeroAccumulation</code>; Part I, p. 406</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>The reverse physical reading is deliberately not automatic. A supplied calculation converts zero accumulation into a singular limiting description; a second bridge identifies that singularity as a phase boundary.</p>
+
+        <div class="equation" id="eq-physical-bridges">
+          zero accumulation at s<sub>*</sub>
+          &Longrightarrow; limiting thermodynamic singularity at s<sub>*</sub>
+          <br>
+          &Longrightarrow; physical phase boundary at s<sub>*</sub>.
+          <span class="condition"><code>ZeroAccumulationSingularityBridgeOnPositiveAxis</code> + <code>SingularityPhaseBoundaryBridge</code></span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>At the selected condensation point a further calculation preserves the different behavior of the two observables: limiting pressure remains continuous while limiting density is discontinuous.</p>
+
+        <div class="equation" id="eq-transition-discontinuity">
+          p(s) continuous at s<sub>*</sub>,
+          &nbsp; ρ(s) discontinuous at s<sub>*</sub>.
+          <span class="condition"><code>TransitionDiscontinuityCalculation</code></span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>Two formal countermodels guard this section: finite regularity does not exclude a limiting singularity, and accumulation without the physical bridges is not yet a transition.</p>
+      </section>
+
+      <section id="dictionary">
+        <div class="section-head"><span class="section-number">05</span><h2>The Ising/lattice-gas dictionary transports predictions and transitions</h2></div>
+        <p class="lead">The dictionary is now derived from actual spin configurations and bond energies. A downward spin is occupied and an upward spin empty. Complementing every spin bijectively reindexes the finite ensemble. The Lean route retains the energy shift, partition normalization, pressure and density identities, and expectation transport for every real-valued configuration observable.</p>
+
+        <div class="equation" id="eq-dictionary">
+          U<sub>grand</sub> = U<sub>Ising</sub> + NH,
+          &nbsp; G = exp(&minus;NH/kT) Z,
+          &nbsp; p = &minus;F &minus; H,
+          &nbsp; &rho; = (1 &minus; I)/2.
+          <br>
+          Matched observable limits &rArr; Ising thermodynamic predictions ↔ lattice-gas predictions,
+          <br>
+          transition<sub>Ising</sub>(s) ↔ transition<sub>gas</sub>(s).
+          <span class="condition"><code>SpinGasDictionary</code>; explicit limit and phase interpretations in <code>IsingLatticeGasEquivalenceCalculation</code>; Part II, p. 411, equations (1)&ndash;(12)</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>On an arbitrary weighted lattice, the chemical energy at a site is &minus;2H minus its incident bond-energy sum. A uniform fugacity requires that sum to be constant. The regular-lattice specialization recovers the previously checked normalized activity and raw fugacity coordinates. The dictionary does not require ferromagnetic couplings.</p>
+        <p>The thermodynamic family has fixed interactions and positive temperature, a nontrivial size filter, and volume tending to infinity. Existence of the free-energy limit and at least one observable limit remains an explicit input. Finite expectation equality transports those limits; the existing representation layer then establishes nonvacuous empirical equivalence. The certified prediction claim also retains all finite dictionaries and the derived pressure limit.</p>
+        <p>Phase correspondence uses the fact that the analytic field offset preserves analytic points. Interpreting both descriptions in the common field chart and identifying nonanalyticity with a physical phase transition remain explicit obligations. Equivalence transports an existing transition claim; it cannot create one. New countermodels reject equal partition sums without their normalization factor, the wrong occupancy convention, and uniform fugacity on an irregular open chain. An independent four-site ring checks energies, weights and two-point observables.</p>
+        <h3>The microscopic polynomial reaches the zero interface</h3>
+        <p><code>SpinGasPartition</code> constructs the normalized complex polynomial from zero-field configurations. Its exponent is the actual particle count. The complex readout used by the zero arguments is explicitly calibrated to this polynomial; on the physical axis, Lean derives that it equals the same gas ensemble used by the finite dictionary, with the same spin-partition normalization.</p>
+        <div class="equation" id="eq-microscopic-polynomial">
+          P(z) = &sum;<sub>configurations</sub> w<sub>H=0</sub> z<sup>n</sup>,
+          &nbsp; P(exp(&minus;2H/kT)) = exp(&minus;NH/kT) Z(H).
+          <br>
+          Constant incident energy c &rArr; P(z) = G(&sigma;z),
+          &nbsp; &sigma; = exp(&minus;c/kT),
+          &nbsp; G(y) = &sum;<sub>n=0</sub><sup>N</sup> (Q<sub>n</sub>/n!) y<sup>n</sup>.
+          <span class="condition">Part I, p. 405, equation (4); Part II, p. 414, equations (23)&ndash;(26)</span>
+        </div>
+        <p>Each allowed particle sector is inhabited. Grouping its positive Boltzmann weights derives the coefficient Q<sub>n</sub>/n!, including the factorial that distinguishes labelled particle integrals from unlabelled occupation configurations. With homogeneous fugacity calibration, the certified dictionary route supplies the existing Part I polynomial and positive-coefficient interfaces. The normalized construction remains valid on irregular lattices; a single raw fugacity for a pure pair-energy gas is a separate specialization.</p>
+        <p>An independent repulsive-gas example derives P(z)=1+4z+z<sup>2</sup> and G(y)=1+2y+y<sup>2</sup>/4 directly from two-site configurations. It checks y=2z and the actual root z=&minus;2+&radic;3, whose modulus is less than one. Coefficient positivity alone therefore does not imply the ferromagnetic circle theorem.</p>
+      </section>
+
+      <section id="circle-theorem">
+        <div class="section-head"><span class="section-number">06</span><h2>The circle theorem turns zero accumulation into a unique possible physical location</h2></div>
+        <p class="lead">The ferromagnetic condition now reads the actual bond energies of the same microscopic family used by the partition readout. Nonnegative unlike-spin cost at positive temperature first gives the admissible bond weights. The Appendix II mathematical theorem is then applied to the resulting polynomial, and its complex roots are identified with represented finite partition zeros.</p>
+
+        <div class="equation" id="eq-circle">
+          Every bond has &epsilon;<sub>ij</sub> &ge; 0, &nbsp; kT &gt; 0
+          &Longrightarrow; 0 &lt; x<sub>ij</sub> = exp(&minus;&epsilon;<sub>ij</sub>/kT) &le; 1
+          <br>
+          Appendix II applied to the actual crossing-bond polynomial
+          &Longrightarrow; |s<sub>j,V</sub>| = 1
+          for every finite-volume zero.
+          <span class="condition"><code>FerromagneticCircle</code>; <code>CircleTheoremForPaperModels</code>; Theorem 3 and Appendix II, pp. 417&ndash;419</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>The gas pair energy is &minus;2&epsilon;<sub>ij</sub>, so this is exactly the nonpositive-pair-energy condition. Lean proves that each zero-field configuration weight is the product of x<sub>ij</sub> over bonds joining unlike spins. That identifies the microscopic polynomial with the cut polynomial in the imported theorem. The theorem's general real factors may lie in [&minus;1,1]; physical Boltzmann factors are strictly positive.</p>
+        <p>The reconstruction requires nonempty finite models, calibrated readouts and representation of actual complex roots. It does not require a thermodynamic limit or a regular lattice. Zero coupling is allowed and gives x=1, so strict contraction is not assumed. Other countermodels show why positive coupling alone is insufficient without the positive-temperature domain, and why net attraction cannot replace the sign condition on every bond.</p>
+        <p>An independent interacting two-site model has x=1/3. Its client proves the two-spin Appendix II calculation for every real factor in [&minus;1,1], then uses the library to obtain actual microscopic roots on the circle. The general many-site mathematical theorem remains an explicit input.</p>
+
+        <p>A separate limiting calculation keeps every accumulation point on the circle. The physical positive axis meets that circle only at the selected unit activity, the zero-field point. Combining these facts with transition-to-accumulation yields the formal main conclusion.</p>
+
+        <div class="equation conclusion" id="eq-main-localization">
+          s &gt; 0 and a ferromagnetic phase transition occurs at s
+          <br>
+          &Longrightarrow; zeros accumulate at s
+          &Longrightarrow; |s| = 1
+          &Longrightarrow; s = 1 and raw gas fugacity y = &sigma;.
+          <span class="condition"><code>circle_theorem_localizes_the_actual_gas_fugacity</code>; Part II, p. 414</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="logic-note"><h3>Localization is not existence</h3><p>The theorem says that every possible positive-axis transition is at unit normalized activity. Its raw gas fugacity is &sigma;, not generally one, and the raw zero circle has squared radius &sigma;<sup>2</sup>. This remains a localization statement when there is no transition at all. Likewise, finite zeros lying on the circle does not imply that they accumulate at the physical point.</p></div>
+      </section>
+
+      <section id="one-dimensional">
+        <div class="section-head"><span class="section-number">07</span><h2>In one dimension, the exact root arc misses the physical point</h2></div>
+        <p class="lead">The circle theorem specializes to the one-dimensional ferromagnetic Ising description. At fixed positive temperature, the imported closed-chain formula is Re(z) = -x<sup>2</sup> + (1-x<sup>2</sup>) cos(&pi;(2j-1)/N), with x = exp(-&epsilon;/(kT)), 0 &lt; x &lt; 1, and the printed finite index range. Lean derives the root gap; the calculation no longer supplies absence of accumulation.</p>
+
+        <div class="equation conclusion" id="eq-one-dimensional">
+          finite root formula + unit circle + fixed 0 &lt; x &lt; 1
+          <br>
+          &Longrightarrow; |z-y|<sup>2</sup> &ge; 4yx<sup>2</sup> for real y &gt; 0
+          <br>
+          &Longrightarrow; no positive-axis zero accumulation
+          &Longrightarrow; no one-dimensional phase transition.
+          <span class="condition"><code>OneDimensionalFiniteRootData</code> imports equation (43); the metric gap and obstruction are derived. Part II, p. 416.</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <p>The no-accumulation deduction uses actual complex neighborhoods and the finite-zero witness in the thermodynamic-limit paradigm. The last implication uses the independently specialized transition-to-accumulation criterion. Circle location alone would not suffice.</p>
+        <p>The conjugate arc endpoints are 1-2x<sup>2</sup> &plusmn; 2ix&radic;(1-x<sup>2</sup>); each has squared distance 4x<sup>2</sup> from one. This gap is uniform in chain length, not over positive temperatures, even with fixed interaction energy. Four inhabited controls preserve this distinction and the circle and ferromagnetic-domain requirements. An independently computed three-spin polynomial root at x=1/3 has squared distance 4/3, while its limiting arc endpoint has 4/9.</p>
+      </section>
+
+      <section id="two-dimensional">
+        <div class="section-head"><span class="section-number">08</span><h2>Exact magnetization and ordered limits determine coexistence</h2></div>
+        <p class="lead">The exact calculation applies to a matched square-lattice thermodynamic family in the subcritical regime. It supplies the nonnegative amplitude m through equation (47), represented as m<sup>8</sup>(1-x<sup>2</sup>)<sup>4</sup> = (1+x<sup>2</sup>)<sup>2</sup>(1-6x<sup>2</sup>+x<sup>4</sup>). For 0&lt;x&lt;&radic;2-1, with x=exp(-&epsilon;/kT) and positive temperature, Lean derives 0&lt;m&lt;1. Microscopic spin reversal supplies the opposite one-sided zero-field limit. The volume limit is taken first.</p>
+
+        <div class="equation" id="eq-square-lattice-domain">
+          Coordinates biject the sites with {0,...,R_N-1} x {0,...,C_N-1}.
+          <br>
+          Actual bonds are exactly horizontal or vertical nearest-neighbor pairs, with the selected boundary identifications.
+          <br>
+          R_N tends to infinity AND C_N tends to infinity; siteCount_N=R_N*C_N.
+          <span class="condition"><code>TwoDimensionalSquareLatticeDomain</code>; uniform interaction and common positive temperature in the selected subcritical regime. Part II, p. 412, section III and footnote 4.</span>
+        </div>
+        <div class="equation" id="eq-square-lattice-input">
+          Imported conditional input: square-lattice domain + matched nonzero-field magnetization convergence + subcritical regime
+          <br>
+          imply equation (47) and the positive-field spontaneous limit.
+          <span class="condition"><code>TwoDimensionalMagnetizationConvergence</code> is a separate premise; Part II, p. 414, footnote 10, and p. 417, equation (47).</span>
+        </div>
+        <p id="square-lattice-scope">Coordinates and bond incidence, not a lattice label or coordination number, select the model. Either axis may have free or periodic boundaries; periodic axes have at least three sites. These finite representatives encode the domain of the imported calculation, not an assertion that the authors selected a particular finite boundary convention. Both side lengths must diverge; unbounded area alone is insufficient. Geometry alone proves neither thermodynamic convergence nor the exact solution or boundary independence.</p>
+        <p>Three synthetic countermodels distinguish positive uniform couplings from square adjacency by adding a diagonal, growing volume from a two-dimensional limit by keeping a strip three sites wide, and a genuine growing square lattice from an arbitrarily assigned magnetization limit. The last readout violates the oddness forced by the same finite ensemble. An independent client builds a 4-by-5 cylinder with open row ends and periodic columns, checks a wrap bond and the absence of a diagonal, relabels its sites, and constructs growing cylinders. It derives unbounded volume and rejects a constant one-half limiting magnetization; it does not establish convergence of the physical family or compute its spontaneous amplitude.</p>
+
+        <div class="equation" id="eq-finite-spin-reversal">
+          Z_N(-H)=Z_N(H), F_N(-H)=F_N(H), I_N(-H)=-I_N(H), I_N(0)=0.
+          <br>
+          rho_N(-H)+rho_N(H)=1, p_N(-H)=p_N(H)+2H, y(H)y(-H)=sigma^2.
+          <span class="condition">Full finite ensemble with fixed interactions and temperature; a common fugacity scale for the last identity. Part II, p. 413, equation (21) and footnote 8.</span>
+        </div>
+        <p>The configuration permutation complements every spin. Unlike-bond energies are unchanged; reversing H restores the magnetic energy. Reindexing the actual Boltzmann sums proves even partition function and free energy, odd magnetization, and complementary gas densities. These finite identities do not require ferromagnetic interactions. The pressure is not even: its spin-gas offset changes by 2H. The raw fugacities are reciprocal only after normalization by the common scale.</p>
+        <div class="equation" id="eq-spin-reversal-limits">
+          Taking the volume limit at each nonzero field gives I_infinity(-H)=-I_infinity(H).
+          <br>
+          The positive-field limit m therefore determines the negative-field limit -m.
+          <br>
+          lim_N I_N(0)=0; a positive spontaneous amplitude cannot be this zero-field-first limit.
+        </div>
+        <p id="spin-reversal-scope">The exact square-lattice input now supplies only the positive-field limit. The volume filter is nontrivial, and the microscopic family and limiting magnetization are matched before uniqueness of limits is used. No value assigned to the limiting curve at H=0 is needed. The finite proof sums the full configuration ensemble; it does not say that every individual spin configuration is invariant. Symmetry alone does not establish a positive spontaneous amplitude.</p>
+        <p>Three additional countermodels retain a bounded positive-field limit without its opposite partner, a nonzero bounded odd response without spontaneous magnetization, and an interacting finite ensemble with zero mean magnetization but non-invariant aligned configurations. The first two curves are logical diagnostics, not claimed exact Ising solutions. The independent client also uses a three-site model with both attractive and repulsive bonds to test energy, partition, magnetization, density and pressure transport.</p>
+
+        <div class="equation" id="eq-two-dimensional">
+          H &rarr; 0<sup>+</sup>: &rho;<sub>g</sub> = (1-m)/2,
+          &nbsp; H &rarr; 0<sup>-</sup>: &rho;<sub>l</sub> = (1+m)/2,
+          <br>
+          &rho;<sub>g</sub> + &rho;<sub>l</sub> = 1,
+          &nbsp; &rho;<sub>l</sub> - &rho;<sub>g</sub> = m = 2&pi;g(0).
+          <span class="condition"><code>TwoDimensionalSquareLatticeCalculation</code>, <code>TwoDimensionalAngularCalculation</code>, and the microscopic dictionary; Part II, pp. 415 and 417</span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <p>The root-density input is a nonnegative angular function with half-circle integral 1/2. Equation (31) retains its actual integral kernel (z-cos&theta;)/(z<sup>2</sup>-2z cos&theta;+1). The singular-integral calculation supplies boundary values 1/4 &plusmn; &pi;g(0)/2. Positive field approaches unit activity from inside, negative field from outside; composition and uniqueness of limits derive m=2&pi;g(0). The density jump itself is not assumed.</p>
+        <p>The finite spin-gas identity transports the thermodynamic density limit. Positive, distinct phase densities then give finite one-sided specific volumes. The physical reading of discontinuous magnetization as a transition has its own source premise, <code>SpontaneousDiscontinuityPhaseBridge</code>. With unit activity positive, transition localization subsequently forces zero accumulation.</p>
+        <p>The designated unit point must have actual complex value one and the calibrated Boltzmann readout. At positive temperature Lean then derives zero field; the point's name and positivity alone would not suffice. Five countermodels test this boundary, the zero-field value versus its one-sided limits, the density jump versus twice the spontaneous amplitude, the critical endpoint versus strict coexistence, and the correct root-density normalization versus its reciprocal. An independent client constructs m<sup>8</sup>=175/256 at x=1/3 and exercises these limit, density and calibration APIs; it does not reconstruct the infinite square-lattice ensemble or prove the singular-integral calculation.</p>
+        <div class="logic-note"><h3>A source normalization discrepancy</h3><p>The prose following equation (49) on p. 417 calls the quoted magnetizations g(&theta;)/(2&pi;). This conflicts with p. 415 equations (29), (37) and (38). The formalization follows the numbered equations, including m=2&pi;g(0), and records the discrepancy explicitly.</p></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Two-dimensional root closure</span><span class="status deduction">exact transition + localization</span></div><p>The exact low-temperature transition, transported through the Ising/lattice-gas dictionary, establishes zero accumulation at unit activity.</p><span class="source-anchor"><code>two_dimensional_transition_forces_zero_accumulation_at_unit_activity</code> · <code>two_dimensional_route_is_semantically_realized</code></span></div>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">09</span><h2>The scope route separates a continuum-limit assessment from two unsolved calculations</h2></div>
+        <p class="lead">The lattice gas is assessed as having a controlled continuum-gas limit as the lattice spacing shrinks. This author-level assessment is recorded alongside, but not confused with, two negative facts: the finite-field two-dimensional solution is not known and the full root distribution has not been reconstructed.</p>
+
+        <div class="equation" id="eq-scope">
+          controlled continuum limit: retained author assessment,
+          <br>
+          finite-field two-dimensional solution: open,
+          &nbsp; full root distribution: open.
+          <span class="condition"><code>ScopeAssessment</code>; Part II, pp. 412 and 417</span>
+          <span class="eqno">(12)</span>
+        </div>
+
+        <p>The source-map audit proves that the scope conclusion still depends on both an author expectation and an open obligation.</p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">10</span><h2>The paper realizes a grounded shared partition-zero correspondence</h2></div>
+        <p class="lead">Two lightweight adapters organize earlier deductions. <code>toPhaseLimitContext</code> identifies exceptional finite-size points with partition zeros and supplies the meanings of finite description, limiting description, regularity, singularity, region membership, and eventual size. <code>toPredictionContext</code> supplies the observable-and-prediction semantics used by the Ising/lattice-gas equivalence.</p>
+
+        <p>The shared adapter selects a finite description family, limiting description, complex control region, physical activity, partition-zero predicate, regularity predicate, singularity predicate, and phase-boundary predicate. Its established result is output-led: it retains the inhabited finite-family setup and the actual boundary, zero accumulation, and limiting singularity. The implication route and equivalence are reconstructed by theorem rather than stored in that result.</p>
+
+        <div class="equation" id="eq-shared-correspondence">
+          selected physical control lies in the region;
+          finite partition family is defined and regular there
+          <br>
+          + boundary ⇒ zero accumulation
+          + accumulation ⇒ limiting singularity
+          + singularity ⇒ boundary
+          <br>
+          &Longrightarrow; phase boundary ↔ zero accumulation,
+          &nbsp; and accumulation ⇒ singularity.
+          <span class="condition">shared <code>PartitionZeroPhaseBoundary</code> route</span>
+          <span class="eqno">(13)</span>
+        </div>
+
+        <p>The local Lee–Yang inputs realize all four shared ingredients. The direct result additionally requires the actual selected transition from Part I, p. 406; <code>transition_route_exhibits_nonvacuous_shared_partition_zero_phase_boundary</code> therefore does not infer existence from localization alone. Grounding is separate: it requires the inhabited selected finite-volume family, physical activity and containment, finite definition and regularity, theory use, world representation, and both transfer principles. It assumes no transition, zero accumulation, or singularity.</p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Ordinary and source-sensitive partition-zero explanations</span><span class="status deduction">one-way pre-endpoint explanation</span></div>
+          <p>The actual positive-axis transition, inhabited regular finite family, transition-localization calculation, and accumulation-to-singularity bridge first realize the ordinary one-way explanation. Lee and Yang's typed positive-activity localization relation separately reconstructs that raw route and yields the stronger source-sensitive explanation, without using the converse singularity-to-transition bridge, the established correspondence, or the ordinary explanation as source evidence.</p>
+          <span class="source-anchor"><code>lee_yang_inputs_make_shared_partition_zero_accumulation_route_applicable</code> · <code>transition_source_inputs_realize_structural_partition_zero_accumulation_explanation</code> · <code>lee_yang_partition_zero_source_derivation_makes_shared_accumulation_route_applicable</code> · <code>transition_localization_at_positive_activity_realizes_source_structural_partition_zero_accumulation_explanation</code> · Part I, p. 406</span>
+        </div>
+
+        <div class="logic-note"><h3>Why the bridges remain visible</h3><p>The shared equivalence is established only because both physical directions have been supplied. The adapter therefore preserves rather than erases the formal countermodel in which zeros accumulate but no singularity or phase-boundary bridge is available.</p></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-finite" data-concept-definition><h3>Finite-volume polynomial</h3><p>The hard-core grand partition polynomial with positive coefficients, finite degree, and no positive-real zero.</p><span class="source-anchor"><code>FiniteVolumeSetup</code></span></article>
+          <article class="concept-entry" id="concept-limit" data-concept-definition><h3>Thermodynamic pressure limit</h3><p>The supplied existence, shape-independence, continuity, and monotonicity result.</p><span class="source-anchor"><code>InfiniteVolumePressureCalculation</code></span></article>
+          <article class="concept-entry" id="concept-zero-free" data-concept-definition><h3>Zero-free analytic phase</h3><p>A common root-free complex region giving analytic pressure and density, derivative interchange, and—through interpretation—a single phase.</p><span class="source-anchor"><code>ZeroFreePositiveAxisRegion</code></span></article>
+          <article class="concept-entry" id="concept-accumulation" data-concept-definition><h3>Transition-to-zero localization</h3><p>The obstruction stating that any positive-axis phase transition forces finite-volume zeros to accumulate there.</p><span class="source-anchor"><code>TransitionRequiresZeroAccumulation</code></span></article>
+          <article class="concept-entry" id="concept-bridges" data-concept-definition><h3>Physical phase-boundary bridges</h3><p>The separate steps from root accumulation to limiting singularity and from singularity to phase boundary.</p><span class="source-anchor"><code>ZeroAccumulationSingularityBridgeOnPositiveAxis</code></span></article>
+          <article class="concept-entry" id="concept-dictionary" data-concept-definition><h3>Ising/lattice-gas dictionary</h3><p>Spin complementation and the bond-energy correspondence derive normalized ensemble and observable identities. Matched limits establish prediction equivalence; explicit nonanalyticity interpretations transport phase labels.</p><span class="source-anchor"><code>SpinGasDictionary</code>; <code>IsingLatticeGasEquivalenceCalculation</code></span></article>
+          <article class="concept-entry" id="concept-circle" data-concept-definition><h3>Ferromagnetic circle theorem</h3><p>The result placing every finite zero of the paper’s ferromagnetic models on the activity unit circle.</p><span class="source-anchor"><code>CircleTheoremForPaperModels</code></span></article>
+          <article class="concept-entry" id="concept-main" data-concept-definition><h3>Unit-activity localization</h3><p>The main result: any positive-axis ferromagnetic transition can occur only at unit activity.</p><span class="source-anchor"><code>circle_theorem_localizes_every_possible_transition</code></span></article>
+          <article class="concept-entry" id="concept-one-d" data-concept-definition><h3>One-dimensional root gap</h3><p>The imported exact arc calculation excluding root closure and hence a phase transition.</p><span class="source-anchor"><code>OneDimensionalRootGapCalculation</code></span></article>
+          <article class="concept-entry" id="concept-two-d" data-concept-definition><h3>Two-dimensional exact input</h3><p>Actual square geometry with two growing directions, matched microscopic convergence, a conditional exact amplitude, angular-integral data and physical interpretation are separate inputs. Density coexistence, normalization and specific-volume limits are derived.</p><span class="source-anchor"><code>TwoDimensionalExactCalculation</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Scope assessment</h3><p>The controlled-continuum-limit assessment together with the unsolved finite-field model and unreconstructed full root distribution.</p><span class="source-anchor"><code>ScopeAssessment</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared partition-zero model</h3><p>The reusable finite-family, accumulation, singularity, phase-boundary, and theory/world grounding semantics.</p><span class="source-anchor"><code>partitionZeroPhaseBoundaryModelAt</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, non-implications, and provenance</h2></div>
+        <p>The source map declares nine routes, thirty-eight claims, and thirty-eight sourced steps. Coverage interprets every atom, certifies every route, and proves exhaustive route realization. The circle-localization claim is the declared main conclusion.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared outputs</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Thermodynamic limit</td><td>—</td><td>Finite setup and pressure-limit properties</td><td><span class="status deduction">root route</span></td></tr>
+          <tr><td>Zero-free analyticity</td><td>None</td><td>Analytic pressure/density, derivative interchange, single phase</td><td><span class="status interpretation">independent calculation + bridge</span></td></tr>
+          <tr><td>Transition zeros</td><td>None</td><td>Transition localization, zero accumulation, singular boundary, pressure/density behavior</td><td><span class="status interpretation">independent obstruction + bridges</span></td></tr>
+          <tr><td>Model dictionary</td><td>None</td><td>Finite dictionary, pressure limit, prediction equivalence, transition correspondence</td><td><span class="status interpretation">derived identities + explicit interpretations</span></td></tr>
+          <tr><td>Circle theorem</td><td>—</td><td>Circle-theorem calculation for the paper models</td><td><span class="status deduction">root route</span></td></tr>
+          <tr><td>Circle localization</td><td>Transition zeros; circle theorem</td><td>Finite circle zeros and unit-activity localization</td><td><span class="status deduction">formal main route</span></td></tr>
+          <tr><td>One-dimensional model</td><td>Circle theorem</td><td>Root arc avoids physical point; no transition</td><td><span class="status deduction">imported exact input</span></td></tr>
+          <tr><td>Two-dimensional model</td><td>Model dictionary; transition zeros</td><td>Low-temperature transition, density jump, root accumulation</td><td><span class="status deduction">imported exact input</span></td></tr>
+          <tr><td>Scope</td><td>—</td><td>Continuum assessment and two unresolved calculations</td><td><span class="status expectation">root route; open scope</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Thermodynamic limit · <code>thermodynamic_limit_route_is_semantically_realized</code></summary><div>Requires the full finite-volume setup and the supplied infinite-volume pressure calculation.</div></details>
+        <details><summary>Zero-free analyticity · <code>zero_free_analyticity_route_is_semantically_realized</code></summary><div>Uses a selected zero-free region, an independent analyticity calculation, and a single-phase bridge. It has no predecessor route.</div></details>
+        <details><summary>Transition zeros · <code>transition_zeros_route_is_semantically_realized</code></summary><div>Uses a selected transition, an independent transition-to-accumulation calculation, two physical bridges, and the pressure/density discontinuity calculation. It has no predecessor route.</div></details>
+        <details><summary>Model dictionary · <code>model_dictionary_route_is_semantically_realized</code></summary><div>Derives the microscopic identities and pressure limit from finite model data and a free-energy limit, then transports interpreted predictions and phase labels.</div></details>
+        <details><summary>Circle theorem · <code>circle_theorem_route_is_semantically_realized</code></summary><div>Independently supplies the theorem calculation for the lattice gas and one-dimensional Ising model.</div></details>
+        <details><summary>Circle localization · <code>circle_localization_route_is_semantically_realized</code></summary><div>Combines transition localization, the circle certificate, ferromagnetic input, accumulation-on-circle, and positive-axis intersection.</div></details>
+        <details><summary>One dimension · <code>one_dimensional_route_is_semantically_realized</code></summary><div>Combines the circle theorem with one-dimensional ferromagnetism, specialized transition localization, and the imported finite-root formula, from which the fixed-temperature gap is derived.</div></details>
+        <details><summary>Two dimensions · <code>two_dimensional_route_is_semantically_realized</code></summary><div>Combines the dictionary and transition routes with below-critical temperature, the imported exact calculation, and positivity of unit activity.</div></details>
+        <details><summary>Scope · <code>scope_route_is_semantically_realized</code></summary><div>Certifies the author-level continuum assessment while retaining both open reconstruction problems.</div></details>
+
+        <h3>Six formally blocked shortcuts</h3>
+        <p>These selected boundaries retain positive polynomial coefficients and root evaluation, explicit unit-circle coordinates separated from the positive axis, density jumps and limiting singularities. The full boundary inventory also tests microscopic normalization, spin occupancy, fugacity coordinates and fixed-temperature root gaps.</p>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Positive finite-polynomial coefficients</td><td>The printed grand-partition and root equations</td><td><code>named_finite_partition_predicates_do_not_supply_equations_four_and_eight</code></td></tr>
+          <tr><td>Every finite zero lies on the unit circle</td><td>Accumulation or a phase transition at the physical point</td><td><code>circle_location_does_not_imply_accumulation_or_transition</code></td></tr>
+          <tr><td>Every possible transition is localized at unit activity</td><td>Existence of any transition</td><td><code>localization_of_possible_transitions_does_not_prove_existence</code></td></tr>
+          <tr><td>Two descriptions make identical predictions</td><td>Existence of a transition in either description</td><td><code>mathematical_equivalence_does_not_create_a_phase_transition</code></td></tr>
+          <tr><td>Every finite description is regular</td><td>Regularity of the limiting description</td><td><code>finite_regularity_does_not_exclude_a_limiting_singularity</code></td></tr>
+          <tr><td>Exceptional points accumulate</td><td>A physical transition without singularity and boundary bridges</td><td><code>accumulation_without_physical_bridge_is_not_yet_a_transition</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify graph structure. <code>finite_formula_data_retains_equations_four_and_eight</code> exposes the finite polynomial/root package, represented by <code>finiteGrandPartitionFormula</code>, <code>finiteFormula</code>, and <code>stateFiniteFormula</code>. <code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, <code>early_source_contracts_are_independent_hypotheses</code>, <code>transition_source_contracts_are_independent_hypotheses</code>, <code>circle_source_contracts_are_independent_hypotheses</code>, <code>application_source_contracts_are_independent_hypotheses</code>, <code>early_result_steps_apply_exact_semantic_inputs</code>, <code>thermodynamic_limit_route_exposes_equations_four_and_eight</code>, <code>model_result_steps_apply_exact_semantic_inputs</code>, and <code>application_result_steps_apply_exact_semantic_inputs</code> audit the premise graph. <code>every_source_claim_has_semantics</code> covers every declared claim, while <code>all_routes_are_semantically_realizable</code> and <code>route_semantic_realization_is_exhaustive</code> cover every declared route. The countermodels distinguish actual polynomial coefficients and roots, normalized activity and raw fugacity, microscopic dictionary and partition equality, fixed-temperature gaps and temperature-uniform control, and accumulation from a physical transition. The independent epistemic ledger retains the phase-dictionary interpretation, imported dimensional calculations, author expectations and open obligations. The shared adapter separately establishes and grounds the partition-zero/phase-boundary correspondence.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>C. N. Yang and T. D. Lee, <em>Statistical Theory of Equations of State and Phase Transitions. I. Theory of Condensation</em>, Physical Review 87 (1952), 404–409; T. D. Lee and C. N. Yang, <em>Statistical Theory of Equations of State and Phase Transitions. II. Lattice Gas and Ising Model</em>, Physical Review 87 (1952), 410–419.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (50)</h3>
+            <p class="identifier-run"><code>unit_circle_activity_has_nonzero_complex_value</code><span aria-hidden="true"> · </span><code>finite_formula_data_retains_equations_four_and_eight</code><span aria-hidden="true"> · </span><code>positive_activity_makes_equation_four_polynomial_strictly_positive</code><span aria-hidden="true"> · </span><code>equation_four_at_real_activity_equals_real_polynomial</code><span aria-hidden="true"> · </span><code>finite_partition_polynomial_excludes_positive_real_zeros</code><span aria-hidden="true"> · </span><code>finite_setup_and_limit_calculation_establish_pressure_limit</code><span aria-hidden="true"> · </span><code>zero_free_region_gives_analytic_single_phase</code><span aria-hidden="true"> · </span><code>transition_can_occur_only_where_zeros_accumulate</code><span aria-hidden="true"> · </span><code>accumulated_zeros_yield_a_phase_boundary_through_explicit_bridges</code><span aria-hidden="true"> · </span><code>ising_lattice_gas_dictionary_realizes_prediction_equivalence</code><span aria-hidden="true"> · </span><code>ising_lattice_gas_dictionary_transfers_phase_transitions</code><span aria-hidden="true"> · </span><code>dictionary_partition_readout_is_the_actual_finite_ensemble</code><span aria-hidden="true"> · </span><code>homogeneous_microscopic_dictionary_derives_equation_four</code><span aria-hidden="true"> · </span><code>circle_theorem_retains_inhabited_unit_modulus_partition_roots</code><span aria-hidden="true"> · </span><code>circle_theorem_exhibits_represented_finite_partition_root</code><span aria-hidden="true"> · </span><code>circle_theorem_localizes_every_possible_transition</code><span aria-hidden="true"> · </span><code>unit_activity_has_the_model_dependent_gas_fugacity</code><span aria-hidden="true"> · </span><code>circle_theorem_localizes_the_actual_gas_fugacity</code><span aria-hidden="true"> · </span><code>circle_theorem_places_raw_fugacity_roots_on_the_scaled_circle</code><span aria-hidden="true"> · </span><code>one_dimensional_gas_fugacity_scale_is_the_thermal_factor_squared</code><span aria-hidden="true"> · </span><code>one_dimensional_exact_roots_give_gap_and_no_accumulation</code><span aria-hidden="true"> · </span><code>one_dimensional_root_gap_excludes_a_phase_transition</code><span aria-hidden="true"> · </span><code>two_dimensional_exact_results_establish_transition_and_density_jump</code><span aria-hidden="true"> · </span><code>two_dimensional_transition_forces_zero_accumulation_at_unit_activity</code><span aria-hidden="true"> · </span><code>scope_keeps_continuum_limit_and_unsolved_distribution_distinct</code><span aria-hidden="true"> · </span><code>partition_zero_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>selected_accumulation_exhibits_actual_finite_volume_partition_zero</code><span aria-hidden="true"> · </span><code>lee_yang_inputs_realize_shared_finite_partition_family</code><span aria-hidden="true"> · </span><code>transition_localization_realizes_shared_boundary_to_accumulation</code><span aria-hidden="true"> · </span><code>zero_accumulation_bridge_realizes_shared_singularity_calculation</code><span aria-hidden="true"> · </span><code>lee_yang_inputs_make_shared_partition_zero_accumulation_route_applicable</code><span aria-hidden="true"> · </span><code>transition_source_inputs_realize_structural_partition_zero_accumulation_explanation</code><span aria-hidden="true"> · </span><code>lee_yang_partition_zero_source_derivation_makes_shared_accumulation_route_applicable</code><span aria-hidden="true"> · </span><code>transition_localization_at_positive_activity_realizes_source_structural_partition_zero_accumulation_explanation</code><span aria-hidden="true"> · </span><code>singularity_bridge_realizes_shared_phase_boundary_interpretation</code><span aria-hidden="true"> · </span><code>lee_yang_inputs_make_shared_partition_zero_route_applicable</code><span aria-hidden="true"> · </span><code>lee_yang_route_realizes_shared_partition_zero_correspondence</code><span aria-hidden="true"> · </span><code>transition_route_exhibits_nonvacuous_shared_partition_zero_phase_boundary</code><span aria-hidden="true"> · </span><code>lee_yang_partition_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>lee_yang_correspondence_and_grounding_give_grounded_shared_result</code><span aria-hidden="true"> · </span><code>grounded_lee_yang_correspondence_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>named_finite_partition_predicates_do_not_supply_equations_four_and_eight</code><span aria-hidden="true"> · </span><code>positive_activity_label_without_positive_value_allows_a_partition_zero</code><span aria-hidden="true"> · </span><code>circle_location_does_not_imply_accumulation_or_transition</code><span aria-hidden="true"> · </span><code>positive_coefficients_and_one_circle_root_do_not_put_all_roots_on_circle</code><span aria-hidden="true"> · </span><code>universal_circle_statement_without_finite_root_is_vacuous</code><span aria-hidden="true"> · </span><code>localization_of_possible_transitions_does_not_prove_existence</code><span aria-hidden="true"> · </span><code>mathematical_equivalence_does_not_create_a_phase_transition</code><span aria-hidden="true"> · </span><code>finite_regularity_does_not_exclude_a_limiting_singularity</code><span aria-hidden="true"> · </span><code>accumulation_without_physical_bridge_is_not_yet_a_transition</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (14)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>circle_zero_atom_retains_inhabited_complex_unit_partition_roots</code><span aria-hidden="true"> · </span><code>one_dimensional_circle_atom_retains_inhabited_complex_unit_roots</code><span aria-hidden="true"> · </span><code>circle_zero_atom_exhibits_represented_finite_partition_root</code><span aria-hidden="true"> · </span><code>thermodynamic_limit_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>zero_free_analyticity_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>transition_zeros_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>model_dictionary_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>circle_theorem_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>circle_localization_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>one_dimensional_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>two_dimensional_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (16)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>routes_have_exact_dependency_closure</code><span aria-hidden="true"> · </span><code>early_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>transition_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>circle_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>application_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>early_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>thermodynamic_limit_route_exposes_equations_four_and_eight</code><span aria-hidden="true"> · </span><code>model_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>application_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>one_dimensional_result_retains_imported_exact_calculation</code><span aria-hidden="true"> · </span><code>two_dimensional_result_retains_imported_exact_calculation</code><span aria-hidden="true"> · </span><code>scope_retains_expectation_and_open_obligation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (42)</h3>
+            <p class="identifier-run"><code>finiteVolumeSetup</code><span aria-hidden="true"> · </span><code>finiteGrandPartitionFormula</code><span aria-hidden="true"> · </span><code>finitePositiveActivityZeroExclusion</code><span aria-hidden="true"> · </span><code>infiniteVolumePressureCalculation</code><span aria-hidden="true"> · </span><code>pressureLimitProperties</code><span aria-hidden="true"> · </span><code>zeroFreePositiveAxisRegion</code><span aria-hidden="true"> · </span><code>zeroFreeAnalyticityCalculation</code><span aria-hidden="true"> · </span><code>analyticSinglePhaseBridge</code><span aria-hidden="true"> · </span><code>analyticSinglePhase</code><span aria-hidden="true"> · </span><code>selectedPhaseTransition</code><span aria-hidden="true"> · </span><code>transitionLocalizationCalculation</code><span aria-hidden="true"> · </span><code>selectedZeroAccumulation</code><span aria-hidden="true"> · </span><code>accumulationSingularityBridge</code><span aria-hidden="true"> · </span><code>singularityPhaseBridge</code><span aria-hidden="true"> · </span><code>selectedSingularityAndPhaseBoundary</code><span aria-hidden="true"> · </span><code>transitionDiscontinuityCalculation</code><span aria-hidden="true"> · </span><code>pressureContinuousDensityDiscontinuous</code><span aria-hidden="true"> · </span><code>isingLatticeGasDictionaryCalculation</code><span aria-hidden="true"> · </span><code>predictionEquivalence</code><span aria-hidden="true"> · </span><code>transitionCorrespondence</code><span aria-hidden="true"> · </span><code>ferromagneticInteraction</code><span aria-hidden="true"> · </span><code>circleTheoremCalculation</code><span aria-hidden="true"> · </span><code>allFiniteZerosOnCircle</code><span aria-hidden="true"> · </span><code>circleAccumulationCalculation</code><span aria-hidden="true"> · </span><code>positiveAxisCircleIntersection</code><span aria-hidden="true"> · </span><code>possibleTransitionLocalizedAtUnit</code><span aria-hidden="true"> · </span><code>oneDimensionalFerromagneticInteraction</code><span aria-hidden="true"> · </span><code>oneDimensionalCircleZeros</code><span aria-hidden="true"> · </span><code>oneDimensionalTransitionLocalizationCalculation</code><span aria-hidden="true"> · </span><code>oneDimensionalRootGapCalculation</code><span aria-hidden="true"> · </span><code>oneDimensionalNoTransition</code><span aria-hidden="true"> · </span><code>belowCriticalTemperature</code><span aria-hidden="true"> · </span><code>twoDimensionalExactCalculation</code><span aria-hidden="true"> · </span><code>twoDimensionalMicroscopicSetup</code><span aria-hidden="true"> · </span><code>twoDimensionalMagnetizationConvergence</code><span aria-hidden="true"> · </span><code>twoDimensionalAngularCalculation</code><span aria-hidden="true"> · </span><code>spontaneousDiscontinuityPhaseBridge</code><span aria-hidden="true"> · </span><code>twoDimensionalTransitionAndDensityJump</code><span aria-hidden="true"> · </span><code>unitActivityPositive</code><span aria-hidden="true"> · </span><code>twoDimensionalZeroAccumulation</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>scopeConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (42)</h3>
+            <p class="identifier-run"><code>finiteSetup</code><span aria-hidden="true"> · </span><code>finiteFormula</code><span aria-hidden="true"> · </span><code>finiteNoPositiveZero</code><span aria-hidden="true"> · </span><code>limitCalculation</code><span aria-hidden="true"> · </span><code>limitResult</code><span aria-hidden="true"> · </span><code>zeroFreeRegion</code><span aria-hidden="true"> · </span><code>analyticityCalculation</code><span aria-hidden="true"> · </span><code>singlePhaseBridge</code><span aria-hidden="true"> · </span><code>analyticPhase</code><span aria-hidden="true"> · </span><code>selectedTransition</code><span aria-hidden="true"> · </span><code>transitionLocalization</code><span aria-hidden="true"> · </span><code>zeroAccumulation</code><span aria-hidden="true"> · </span><code>accumulationBridge</code><span aria-hidden="true"> · </span><code>phaseBridge</code><span aria-hidden="true"> · </span><code>singularPhaseBoundary</code><span aria-hidden="true"> · </span><code>discontinuityCalculation</code><span aria-hidden="true"> · </span><code>transitionDiscontinuity</code><span aria-hidden="true"> · </span><code>dictionaryCalculation</code><span aria-hidden="true"> · </span><code>predictionDictionary</code><span aria-hidden="true"> · </span><code>transitionDictionary</code><span aria-hidden="true"> · </span><code>ferromagneticSetup</code><span aria-hidden="true"> · </span><code>circleCalculation</code><span aria-hidden="true"> · </span><code>circleZeros</code><span aria-hidden="true"> · </span><code>circleAccumulation</code><span aria-hidden="true"> · </span><code>circleIntersection</code><span aria-hidden="true"> · </span><code>circleLocalization</code><span aria-hidden="true"> · </span><code>oneDimensionalFerromagneticSetup</code><span aria-hidden="true"> · </span><code>oneDimensionalCircleZeros</code><span aria-hidden="true"> · </span><code>oneDimensionalTransitionLocalization</code><span aria-hidden="true"> · </span><code>oneDimensionalCalculation</code><span aria-hidden="true"> · </span><code>oneDimensionalConclusion</code><span aria-hidden="true"> · </span><code>lowTemperatureSetup</code><span aria-hidden="true"> · </span><code>twoDimensionalCalculation</code><span aria-hidden="true"> · </span><code>twoDimensionalMicroscopicSetup</code><span aria-hidden="true"> · </span><code>twoDimensionalMagnetizationLimit</code><span aria-hidden="true"> · </span><code>twoDimensionalAngularCalculation</code><span aria-hidden="true"> · </span><code>spontaneousDiscontinuityPhaseBridge</code><span aria-hidden="true"> · </span><code>twoDimensionalResult</code><span aria-hidden="true"> · </span><code>unitPositive</code><span aria-hidden="true"> · </span><code>twoDimensionalAccumulation</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>scopeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (42)</h3>
+            <p class="identifier-run"><code>stateFiniteSetup</code><span aria-hidden="true"> · </span><code>stateFiniteFormula</code><span aria-hidden="true"> · </span><code>deriveFiniteNoPositiveZero</code><span aria-hidden="true"> · </span><code>supplyLimitCalculation</code><span aria-hidden="true"> · </span><code>deriveLimitResult</code><span aria-hidden="true"> · </span><code>stateZeroFreeRegion</code><span aria-hidden="true"> · </span><code>supplyAnalyticityCalculation</code><span aria-hidden="true"> · </span><code>stateSinglePhaseBridge</code><span aria-hidden="true"> · </span><code>deriveAnalyticPhase</code><span aria-hidden="true"> · </span><code>stateSelectedTransition</code><span aria-hidden="true"> · </span><code>supplyTransitionLocalization</code><span aria-hidden="true"> · </span><code>deriveZeroAccumulation</code><span aria-hidden="true"> · </span><code>stateAccumulationBridge</code><span aria-hidden="true"> · </span><code>statePhaseBridge</code><span aria-hidden="true"> · </span><code>deriveSingularPhaseBoundary</code><span aria-hidden="true"> · </span><code>supplyDiscontinuityCalculation</code><span aria-hidden="true"> · </span><code>deriveTransitionDiscontinuity</code><span aria-hidden="true"> · </span><code>supplyDictionaryCalculation</code><span aria-hidden="true"> · </span><code>derivePredictionDictionary</code><span aria-hidden="true"> · </span><code>deriveTransitionDictionary</code><span aria-hidden="true"> · </span><code>stateFerromagneticSetup</code><span aria-hidden="true"> · </span><code>supplyCircleCalculation</code><span aria-hidden="true"> · </span><code>deriveCircleZeros</code><span aria-hidden="true"> · </span><code>supplyCircleAccumulation</code><span aria-hidden="true"> · </span><code>supplyCircleIntersection</code><span aria-hidden="true"> · </span><code>deriveCircleLocalization</code><span aria-hidden="true"> · </span><code>stateOneDimensionalFerromagneticSetup</code><span aria-hidden="true"> · </span><code>deriveOneDimensionalCircleZeros</code><span aria-hidden="true"> · </span><code>supplyOneDimensionalTransitionLocalization</code><span aria-hidden="true"> · </span><code>supplyOneDimensionalCalculation</code><span aria-hidden="true"> · </span><code>deriveOneDimensionalConclusion</code><span aria-hidden="true"> · </span><code>stateLowTemperatureSetup</code><span aria-hidden="true"> · </span><code>supplyTwoDimensionalCalculation</code><span aria-hidden="true"> · </span><code>stateTwoDimensionalMicroscopicSetup</code><span aria-hidden="true"> · </span><code>supplyTwoDimensionalMagnetizationLimit</code><span aria-hidden="true"> · </span><code>supplyTwoDimensionalAngularCalculation</code><span aria-hidden="true"> · </span><code>stateSpontaneousDiscontinuityPhaseBridge</code><span aria-hidden="true"> · </span><code>deriveTwoDimensionalResult</code><span aria-hidden="true"> · </span><code>stateUnitPositive</code><span aria-hidden="true"> · </span><code>deriveTwoDimensionalAccumulation</code><span aria-hidden="true"> · </span><code>stateScopeAssessment</code><span aria-hidden="true"> · </span><code>deriveScopeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (9)</h3>
+            <p class="identifier-run"><code>thermodynamicLimit</code><span aria-hidden="true"> · </span><code>zeroFreeAnalyticity</code><span aria-hidden="true"> · </span><code>transitionZeros</code><span aria-hidden="true"> · </span><code>modelDictionary</code><span aria-hidden="true"> · </span><code>circleTheorem</code><span aria-hidden="true"> · </span><code>circleLocalization</code><span aria-hidden="true"> · </span><code>oneDimensionalModel</code><span aria-hidden="true"> · </span><code>twoDimensionalModel</code><span aria-hidden="true"> · </span><code>scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (9)</h3>
+            <p class="identifier-run"><code>finiteToInfiniteThermodynamics</code><span aria-hidden="true"> · </span><code>zeroFreeComplexAnalyticity</code><span aria-hidden="true"> · </span><code>accumulationAndPhaseBoundary</code><span aria-hidden="true"> · </span><code>isingLatticeGasEquivalence</code><span aria-hidden="true"> · </span><code>ferromagneticCircleTheorem</code><span aria-hidden="true"> · </span><code>ferromagneticTransitionLocalization</code><span aria-hidden="true"> · </span><code>oneDimensionalRootGap</code><span aria-hidden="true"> · </span><code>exactTwoDimensionalApplication</code><span aria-hidden="true"> · </span><code>limitationsAndOpenCalculations</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="thermodynamicLimit">
+        <h3 data-route-field="identifier"><code>thermodynamicLimit</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>finiteToInfiniteThermodynamics</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFiniteSetup</code>, <code>stateFiniteFormula</code>, <code>deriveFiniteNoPositiveZero</code>, <code>supplyLimitCalculation</code>, <code>deriveLimitResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>finiteSetup</code>, <code>finiteFormula</code>, <code>finiteNoPositiveZero</code>, <code>limitResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="zeroFreeAnalyticity">
+        <h3 data-route-field="identifier"><code>zeroFreeAnalyticity</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>zeroFreeComplexAnalyticity</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateZeroFreeRegion</code>, <code>supplyAnalyticityCalculation</code>, <code>stateSinglePhaseBridge</code>, <code>deriveAnalyticPhase</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>analyticPhase</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="transitionZeros">
+        <h3 data-route-field="identifier"><code>transitionZeros</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>accumulationAndPhaseBoundary</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSelectedTransition</code>, <code>supplyTransitionLocalization</code>, <code>deriveZeroAccumulation</code>, <code>stateAccumulationBridge</code>, <code>statePhaseBridge</code>, <code>deriveSingularPhaseBoundary</code>, <code>supplyDiscontinuityCalculation</code>, <code>deriveTransitionDiscontinuity</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>transitionLocalization</code>, <code>zeroAccumulation</code>, <code>singularPhaseBoundary</code>, <code>transitionDiscontinuity</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="modelDictionary">
+        <h3 data-route-field="identifier"><code>modelDictionary</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>isingLatticeGasEquivalence</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyDictionaryCalculation</code>, <code>derivePredictionDictionary</code>, <code>deriveTransitionDictionary</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>predictionDictionary</code>, <code>transitionDictionary</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="circleTheorem">
+        <h3 data-route-field="identifier"><code>circleTheorem</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>ferromagneticCircleTheorem</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyCircleCalculation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>circleCalculation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="circleLocalization">
+        <h3 data-route-field="identifier"><code>circleLocalization</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>ferromagneticTransitionLocalization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>transitionZeros</code>, <code>circleTheorem</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFerromagneticSetup</code>, <code>deriveCircleZeros</code>, <code>supplyCircleAccumulation</code>, <code>supplyCircleIntersection</code>, <code>deriveCircleLocalization</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>circleZeros</code>, <code>circleLocalization</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="oneDimensionalModel">
+        <h3 data-route-field="identifier"><code>oneDimensionalModel</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>oneDimensionalRootGap</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>circleTheorem</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateOneDimensionalFerromagneticSetup</code>, <code>deriveOneDimensionalCircleZeros</code>, <code>supplyOneDimensionalTransitionLocalization</code>, <code>supplyOneDimensionalCalculation</code>, <code>deriveOneDimensionalConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>oneDimensionalConclusion</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="twoDimensionalModel">
+        <h3 data-route-field="identifier"><code>twoDimensionalModel</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactTwoDimensionalApplication</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>modelDictionary</code>, <code>transitionZeros</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateLowTemperatureSetup</code>, <code>supplyTwoDimensionalCalculation</code>, <code>stateTwoDimensionalMicroscopicSetup</code>, <code>supplyTwoDimensionalMagnetizationLimit</code>, <code>supplyTwoDimensionalAngularCalculation</code>, <code>stateSpontaneousDiscontinuityPhaseBridge</code>, <code>deriveTwoDimensionalResult</code>, <code>stateUnitPositive</code>, <code>deriveTwoDimensionalAccumulation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>twoDimensionalResult</code>, <code>twoDimensionalAccumulation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scope">
+        <h3 data-route-field="identifier"><code>scope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>limitationsAndOpenCalculations</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScopeAssessment</code>, <code>deriveScopeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition preserves the checked routes and physical qualifications: finite versus limiting thermodynamics, derived microscopic dictionary, explicit observable and phase interpretations, one-way transition-to-accumulation obstruction, localization without existence, independent dimensional inputs, and inhabited countermodels. The generated ledger above supplies current route and boundary inventories.<div class="footer-files"><a href="../../PhysicsLogic/Papers/LeeYang1952.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/LeeYang1952/SpinGasDictionary.lean">Microscopic dictionary</a><a href="../../PhysicsLogic/Papers/LeeYang1952/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/LeeYang1952/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-finite","label":"Finite system: partition polynomial","terms":["finite-volume polynomial","finite grand-partition polynomials","finite partition polynomial","hard-core occupancy","positive coefficients"]},
+      {"target":"concept-limit","label":"Limit: thermodynamic pressure","terms":["thermodynamic pressure limit","pressure limit","shape independence","infinite-volume result"]},
+      {"target":"concept-zero-free","label":"Analyticity: zero-free phase","terms":["zero-free analytic phase","zero-free complex region","zero-free analyticity","analytic thermodynamics","single phase"]},
+      {"target":"concept-accumulation","label":"Obstruction: transition to zeros","terms":["transition-to-zero localization","transition-to-accumulation","zero accumulation","zeros accumulate","root closure"]},
+      {"target":"concept-bridges","label":"Interpretation: physical boundary","terms":["physical phase-boundary bridges","accumulation-to-singularity","singularity-to-phase-boundary","physical bridges","limiting singularity"]},
+      {"target":"concept-dictionary","label":"Dictionary: Ising and lattice gas","terms":["Ising/lattice-gas dictionary","model dictionary","Ising–lattice-gas dictionary","prediction equivalence","transition correspondence"]},
+      {"target":"concept-circle","label":"Geometry: circle theorem","terms":["ferromagnetic circle theorem","circle theorem","finite zeros on unit circle","unit circle"]},
+      {"target":"concept-main","label":"Main result: unit activity","terms":["unit-activity localization","main localization","possible transition","unit activity","zero-field point"]},
+      {"target":"concept-one-d","label":"Application: one dimension","terms":["one-dimensional root gap","one-dimensional model","exact root gap","root arc"]},
+      {"target":"concept-two-d","label":"Application: two dimensions","terms":["two-dimensional exact input","two-dimensional model","low-temperature result","root density"]},
+      {"target":"concept-scope","label":"Scope: open calculations","terms":["scope assessment","continuum limit","finite-field two-dimensional solution","full root distribution"]},
+      {"target":"concept-shared","label":"Shared semantics: partition zeros","terms":["shared partition-zero model","shared partition-zero adapter","partition-zero correspondence","theory/world grounding"]},
+      {"target":"eq-finite-polynomial","label":"Equation 1: finite polynomial","terms":["ΞV","no positive-real zero"]},
+      {"target":"eq-pressure-limit","label":"Equation 2: pressure limit","terms":["p(s)","continuous and monotone"]},
+      {"target":"eq-zero-free","label":"Equation 3: analytic region","terms":["derivatives commute","analytic pressure and density"]},
+      {"target":"eq-transition-accumulation","label":"Equation 4: necessary accumulation","terms":["transition forces zeros","selected transition activity"]},
+      {"target":"eq-physical-bridges","label":"Equation 5: boundary bridges","terms":["accumulation becomes a physical transition","physical phase boundary"]},
+      {"target":"eq-transition-discontinuity","label":"Equation 6: pressure and density","terms":["pressure remains continuous","density is discontinuous"]},
+      {"target":"eq-dictionary","label":"Equation 7: description equivalence","terms":["thermodynamic predictions","transitionIsing"]},
+      {"target":"eq-circle","label":"Equation 8: circle zeros","terms":["|sj,V| = 1","every finite zero"]},
+      {"target":"eq-main-localization","label":"Equation 9: only s = 1","terms":["s = 1","unique possible physical location"]},
+      {"target":"eq-one-dimensional","label":"Equation 10: no 1D transition","terms":["no one-dimensional phase transition","no positive-axis zero accumulation"]},
+      {"target":"eq-two-dimensional","label":"Equation 11: 2D transition","terms":["discontinuous zero-field magnetization","liquid–gas density jump"]},
+      {"target":"eq-scope","label":"Equation 12: qualified scope","terms":["unsolved finite field","unreconstructed"]},
+      {"target":"eq-shared-correspondence","label":"Equation 13: shared correspondence","terms":["phase boundary ↔ zero accumulation","finite partition family"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

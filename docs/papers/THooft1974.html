@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of 't Hooft's 1974 planar-diagram argument.">
+  <title>A Planar Diagram Theory for Strong Interactions — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 167</span></div>
+      <p class="kicker">Formal reconstruction · gauge-invariant color counting, index surfaces, Euler topology, the fixed-rescaled-coupling limit, planar one-boundary dominance, conditional dual-string comparison, light-cone Gaussian blocks, planar Hamiltonian reconstruction, and a conditional confinement criterion</p>
+      <h1>A Planar Diagram Theory for Strong Interactions</h1>
+      <p class="subtitle">How powers of the color rank organize diagrams by topology, and why neither a worldsheet analogy nor a planar Hamiltonian alone completes the strong-interaction program</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> G. ’t Hooft</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.THooft1974</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">For connected diagrams attached to gauge-invariant, color-blind sources, supplied double-line and Euler calculations retain the literal weight chain r=g<sup>V<sub>3</sub>+2V<sub>4</sub></sup>N<sup>I</sup>, 2P=3V<sub>3</sub>+4V<sub>4</sub>, F=L+I, F−P+V=2−2H, and r=(g²N)<sup>V<sub>3</sub>/2+V<sub>4</sub></sup>N<sup>2−2H−L</sup>. The projected color-rank exponent is therefore 2−2h−b, where h is the handle number and b the number of quark loops. Along the separate large-rank trajectory N→∞ and g→0 with g²N fixed, an explicit dominance calculation selects the planar, one-quark-boundary hadronic sector, suppressing nonplanar diagrams by two rank powers and each additional quark boundary by one. A separate comparison identifies 1/N as a dual coupling but makes a continuum string approximation conditional on a mesh-to-continuum bridge. In an adjacent-positive-momentum light-cone setup, another supplied calculation represents planar diagrams as Gaussian block surfaces. Free and interaction Hamiltonian calculations then reproduce the planar propagators, vertices, and evolution. Quark binding follows only if that planar Hamiltonian has a discrete spectrum; the finite-rank bound-quark theory, baryon expansion, and decisive spectral input remain unresolved.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">7 routes · 28 semantic claims · 28 sourced steps · 45 primary theorems · 11 coverage theorems · 7 physical-principle steps · 14 paper-derivation steps · 4 interpretive-inference steps · 1 controlled-approximation step · 1 open-obligation step · 6 countermodels · 2 inherited-status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal argument begins with color-index bookkeeping. Gauge-invariant sources let index lines pass through the source, and every closed index loop contributes one power of the rank. The Lean readout now keeps the paper's full p. 465 algebra before projecting the exponent: the raw g/N weight, the endpoint-dot count, the face decomposition, the Euler relation, the rewritten topological weight, and the pointwise g²N combination. A universal surface construction and formula calculation then encode every connected source diagram by an exponent 2−2h−b. This topological classification is an explicit calculation input; Lean checks how it is used rather than replacing the diagram evaluation.</p>
+        <p>The large-rank route adds the ’t Hooft trajectory and a dominance calculation. In the selected hadronic sector, maximal rank power means zero handles and one quark boundary, so planar edge diagrams lead. Two further routes reorganize that planar sector: one compares the 1/N expansion with a dual-model genus expansion but keeps the continuum limit conditional; the other uses a controlled light-cone setup to turn planar diagrams into a sum over Gaussian block surfaces and then reconstructs a Hamiltonian whose evolution reproduces the planar Feynman rules.</p>
+        <p>The final confinement statement is deliberately an implication. If the reconstructed Hamiltonian has a discrete spectrum in the quark–antiquark sector, an explicit interpretation bridge yields inseparable quarks and string condensation. No theorem derives spectral discreteness from planarity. The complete result therefore retains the failed bare-coupling spectrum expansion, the possibility that 1/N organizes finite-rank physics, the uncontrolled baryon expansion, and the absence of a satisfactory finite-rank bound-quark theory.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every premise, formula, route dependency, and qualifier below comes only from <code>THooft1974.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Diagram evaluation, Euler counting, dominance, light-cone manipulation, Hamiltonian reconstruction, and the binding interpretation remain proposition-valued inputs with the exact epistemic status assigned in those files.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#counting">2 · Index topology</a>
+      <a href="#planar">3 · Planar limit</a>
+      <a href="#dual">4 · String comparison</a>
+      <a href="#light-cone">5 · Light-cone surface</a>
+      <a href="#hamiltonian">6 · Hamiltonian</a>
+      <a href="#binding">7 · Binding and scope</a>
+      <a href="#shared-model">8 · Shared model</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The argument has two independent counting roots and a conditional chain from topology to binding</h2></div>
+        <p class="lead dropcap">The source map does not make the introductory index-counting route a hidden prerequisite of every later claim. The universal topology route independently assumes its own all-diagram surface and weight calculations. From that root, one branch gives the conditional string comparison; the other selects planar diagrams and continues through light-cone representation, Hamiltonian reconstruction, and the conditional binding criterion.</p>
+
+        <p>The paper-local carrier <code>THooftTypes</code> leaves gauge theories, sources, diagrams, regimes, observables, values, couplings, Hamiltonians, spectra, and string descriptions abstract. <code>PlanarGaugeFramework</code> supplies the selected objects and all physical predicates. It can record a U(N) theory and local color gauge symmetry, but those two ambient fields are not silently used as proofs: every checked route proceeds through the named source, diagram, calculation, and bridge propositions displayed below.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node primary"><strong>1 · Gauge-invariant index counting</strong><span>color-blind source · continued index lines · one factor N per closed loop</span></div></div>
+            <div class="route-branch"><div class="route-node primary"><strong>2 · Universal topological counting</strong><span>raw g/N weight · dot count · Euler relation · exponent 2−2h−b</span></div></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">topological classification branches ↓</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node warning"><strong>3 · Planar large-rank dominance</strong><span>fixed g²N · N→∞ · h=0 · b=1 · quarks on the boundary</span></div></div>
+            <div class="route-branch"><div class="route-node mode"><strong>4 · Dual-string comparison</strong><span>1/N as dual coupling · continuum approximation only if the missing bridge holds</span></div></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">the planar branch continues ↓</div>
+          <div class="route-node entropy"><strong>5 · Light-cone block surface</strong><span>adjacent positive momenta · propagator blocks · orthogonal loop/vertex lines · Gaussian transverse integrals</span></div>
+          <div class="route-arrow" aria-hidden="true">block representation + Hamiltonian calculation ↓</div>
+          <div class="route-node entropy"><strong>6 · Planar Hamiltonian</strong><span>free part reproduces propagators · interaction creates and annihilates loops and reproduces vertices · evolution reproduces all planar diagrams</span></div>
+          <div class="route-arrow" aria-hidden="true">quark sector + interpretation bridge + unresolved spectrum ↓</div>
+          <div class="route-node warning"><strong>7 · Conditional binding and scope</strong><span>discrete spectrum ⇒ inseparable quarks and string condensation · finite-rank program still open</span></div>
+          <figcaption id="route-caption">Figure 1. The seven source-mapped routes. Only declared route dependencies are drawn; transitive dependencies are supplied by the coverage certificates.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Ingredient</th><th>Status</th><th>What Lean does—and does not—establish</th></tr></thead><tbody>
+          <tr><td>Gauge-invariant source and large-rank trajectory</td><td><span class="status principle">physical principles</span></td><td>They define the counting setup and limiting path; fixed rescaled coupling alone does not imply dominance.</td></tr>
+          <tr><td>Index surface, equations (3.2)-(3.7), and planar dominance</td><td><span class="status paper-derivation">paper derivations</span></td><td>The raw weight identities, combinatorial dot count, Euler rewrite, and exact outputs are used to derive topological ordering and planar leading order; convergence of the 1/N series is not claimed.</td></tr>
+          <tr><td>Dual-model comparison</td><td><span class="status interpretation">interpretive inference</span></td><td>1/N has the required topology, but a continuum string still needs a separate mesh-to-continuum bridge.</td></tr>
+          <tr><td>Light-cone local setup</td><td><span class="status approximation">controlled approximation</span></td><td>The block representation is restricted to the declared planar, adjacent-positive-momentum light-cone setup.</td></tr>
+          <tr><td>Light-cone and Hamiltonian calculations</td><td><span class="status paper-derivation">paper derivations</span></td><td>They reproduce the planar diagram sum and Feynman rules under explicit hypotheses; they do not supply a discrete spectrum.</td></tr>
+          <tr><td>Binding bridge</td><td><span class="status interpretation">interpretive inference</span></td><td>It interprets spectral discreteness as quark binding and string condensation; its antecedent remains an input.</td></tr>
+          <tr><td>Finite-rank spectrum and baryons</td><td><span class="status open">open obligation</span></td><td>The bound-quark theory is not established and the baryon expansion is not controlled.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="counting">
+        <div class="section-head"><span class="section-number">02</span><h2>Gauge-invariant double lines turn color counting into a surface-topology exponent</h2></div>
+        <p class="lead">A source suitable for counting is color blind and gauge invariant; its connected diagram contains that source. The supplied index-line calculation says that color lines continue through it and that every closed index loop contributes one power of N. This is the local bookkeeping result of <code>gauge_invariant_sources_make_index_counting_available</code>.</p>
+
+        <p>For a diagram D, let F count faces, P internal propagators, V vertices, V<sub>3</sub> cubic vertices, V<sub>4</sub> quartic vertices, I closed index loops, L quark loops, and H handles. <code>TopologicalWeightFormulaReadout</code> gives these counts and the real-valued g, N, rescaled-coupling, and diagram-weight readouts. Its proposition-valued clauses <code>FaceLoopRelationAt</code>, <code>EquationThreeThreeAt</code>, <code>EquationThreeTwoAt</code>, <code>EquationThreeFourAt</code>, <code>EquationThreeFiveAt</code>, <code>EquationThreeSixAt</code>, and <code>EquationThreeSevenAt</code> retain the source chain instead of replacing it with the final rank exponent:</p>
+
+        <div class="equation" id="eq-topology">
+          r = g<sup>V<sub>3</sub>+2V<sub>4</sub></sup>N<sup>I</sup>,
+          &nbsp;&nbsp; F = L + I,
+          &nbsp;&nbsp; 2P = 3V<sub>3</sub> + 4V<sub>4</sub>,
+          &nbsp;&nbsp; V = V<sub>3</sub> + V<sub>4</sub>,
+          <br>
+          r = g<sup>2P−2V</sup>N<sup>F−L</sup>,
+          &nbsp;&nbsp; F − P + V = 2 − 2H,
+          <br>
+          r = (g²N)<sup>V<sub>3</sub>/2+V<sub>4</sub></sup>N<sup>2−2H−L</sup>,
+          &nbsp;&nbsp; e<sub>N</sub>(D) = 2 − 2h(D) − b(D).
+          <span class="condition"><code>SourceFormulaAt</code> · <code>EulerSurfaceRelation</code> · <code>TopologicalRankFormula</code></span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p><code>FormulaDomainAt</code> makes the positivity and natural-exponent side conditions explicit. The theorem <code>equations_three_six_and_three_seven_rewrite_fixed_rescaled_weight</code> rewrites the equation-(3.6) factor through the pointwise rescaled coupling. The theorem <code>equation_three_six_specializes_to_planar_one_boundary_weight</code> checks that H=0 and L=1 leave one positive rank power. The countermodel <code>equations_three_two_four_five_and_seven_do_not_supply_three_six_without_vertex_dot_count</code> satisfies the other displayed ingredients while falsifying the dot-count relation and equation (3.6), so the combinatorial equation (3.3) is a real premise.</p>
+
+        <p><code>UniversalIndexSurfaceCalculation</code> supplies, for every gauge-invariant source diagram, the continued index lines, closed-loop rank factor, index surface, and Euler relation. <code>UniversalTopologicalWeightCalculation</code> supplies <code>SourceFormulaAt</code> for every rank once that setup holds. <code>universal_topological_weight_calculation_retains_equations_three_two_through_three_seven</code> exposes that literal formula as <code>UniversalTopologicalWeightSourceFormulaAt</code>; <code>topological_weight_formula_retains_rank_exponent</code> then projects only the exponent needed by <code>index_surface_and_euler_counting_classify_all_source_diagrams</code> to obtain <code>TopologicalClassification</code>.</p>
+
+        <div class="logic-note"><h3>What “universal” means here</h3><p>It means universally quantified over the paper-local sources, diagrams, and ranks, not proved from a lower-level graph evaluator inside Lean. The two universal calculations are theorem parameters. The independent index-counting route records the source-level mechanism, while the topological route carries its own universal formula input and exposes <code>topologicalWeightSourceFormula</code> through <code>retainTopologicalWeightSourceFormula</code> before projecting the rank exponent.</p></div>
+      </section>
+
+      <section id="planar">
+        <div class="section-head"><span class="section-number">03</span><h2>Holding g²N fixed selects planar diagrams with one quark boundary at leading order</h2></div>
+        <p class="lead">The selected path through theory space is the ’t Hooft large-rank trajectory. <code>EquationThreeSevenAt</code> is only the pointwise algebraic clause λ<sub>N</sub>=g²N in the formula readout; <code>THooftLargeRankTrajectory</code> separately keeps the actual limit clauses. At every rank the rescaled coupling has the same value, while the chosen regime sends the rank to infinity and the bare coupling to zero. The checked theorem <code>topological_weight_formula_and_trajectory_retain_fixed_rescaled_weight</code> reconnects the two clauses only when both the source formula and the trajectory are supplied.</p>
+
+        <div class="equation" id="eq-trajectory">
+          λ<sub>N</sub> = g²N = λ<sub>fixed</sub>,
+          &nbsp;&nbsp; N → ∞,
+          &nbsp;&nbsp; g → 0.
+          <span class="condition"><code>THooftLargeRankTrajectory</code></span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>The separate <code>PlanarDominanceCalculation</code> combines that trajectory with the topological classification. In the selected hadronic source sector, a leading contributing diagram has h=0 and b=1, is planar, and places its quarks on the boundary. Conversely, a contributing planar one-boundary diagram with boundary quarks is leading. Nonplanar diagrams carry the supplied two-rank-power suppression, while every additional quark boundary carries a one-rank-power suppression.</p>
+
+        <div class="equation conclusion" id="eq-planar">
+          e<sub>N</sub> = 2 − 2h − b
+          &nbsp;&nbsp;⇒&nbsp;&nbsp;
+          (h,b) = (0,1),
+          &nbsp;&nbsp; e<sub>N</sub> = 1,
+          <br>
+          selected leading hadronic diagram = planar one-boundary diagram.
+          <span class="condition"><code>selected_hadronic_diagram_is_planar_at_leading_order</code></span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>The checked result <code>SelectedPlanarLeadingResult</code> retains both the held coupling and sector-wide topological dominance as well as the selected diagram’s topology. It is not an exact finite-N identity and it is not a convergence theorem.</p>
+
+        <p>The source-mapped intermediate result now has the stronger type <code>FixedCouplingAsymptoticallyOrganizedAt</code>. It retains the fixed λ trajectory together with the neutral nonempty correction-and-suppression result. Generic asymptotic organization alone is insufficient: the foundation includes a varying, suppressed, nonleading family whose rescaled coupling changes with rank.</p>
+
+        <div class="logic-note"><h3>Classification, not an existence proof</h3><p><code>SelectedLeadingDiagramSetup</code> assumes that the selected diagram contributes, carries the selected quark source, and is leading. The checked theorem classifies that already-selected leading diagram as planar with one boundary. The supplied dominance calculation also contains the converse direction, but no theorem manufactures the existence of a leading diagram from the coupling trajectory alone.</p></div>
+
+        <div class="logic-note warning"><h3>Three blocked shortcuts</h3><p><code>fixed_rescaled_coupling_does_not_supply_topological_dominance</code> separates the limiting path from the dynamics. <code>planar_diagram_label_does_not_establish_leading_order</code> separates topology from selection. <code>large_rank_leading_order_need_not_be_exact_at_finite_rank</code> separates asymptotic dominance from finite-rank equality.</p></div>
+      </section>
+
+      <section id="dual">
+        <div class="section-head"><span class="section-number">04</span><h2>The genus expansion has dual-model topology, but a continuum string remains conditional</h2></div>
+        <p class="lead">A planar diagram can be retained as a mesh-partitioned surface. Together with the topological classification, the dual-comparison calculation identifies 1/N as a dual coupling. The same calculation does not erase the mesh: it gives a continuum string approximation only under an additional bridge from the selected diagram to the selected string description.</p>
+
+        <div class="equation conclusion" id="eq-dual">
+          topological classification + mesh-partitioned surface
+          <br>
+          ⇒ 1/N acts as the dual coupling,
+          <br>
+          mesh-to-continuum bridge ⇒ dual-string approximation.
+          <span class="condition"><code>rank_expansion_has_dual_topology_but_string_limit_is_conditional</code></span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>The final implication is the exact logical shape of the route. <code>string_approximation_retains_interpretive_bridge</code> verifies that the conclusion inherits an interpretive-inference dependency. The countermodel <code>topological_string_analogy_does_not_supply_continuum_bridge</code> rules out the tempting step from matching genus powers directly to a continuum worldsheet.</p>
+      </section>
+
+      <section id="light-cone">
+        <div class="section-head"><span class="section-number">05</span><h2>In the declared light-cone setup, the planar sum becomes a Gaussian block-surface sum</h2></div>
+        <p class="lead">The local setup requires adjacent external lines with positive momentum and a chosen light-cone coordinate system. Coverage supplies planarity from the preceding leading-order route. The source map classifies this setup as a controlled approximation and the subsequent block calculation as a paper derivation.</p>
+
+        <div class="equation" id="eq-blocks">
+          planar diagram + adjacent positive external momenta + light-cone coordinates
+          <br>
+          ⇒ propagators become surface blocks,
+          loops become vertical lines,
+          vertices become horizontal lines,
+          <br>
+          transverse integrals become Gaussian,
+          and the block-surface sum equals the planar-diagram sum.
+          <span class="condition"><code>PlanarBlockSurfaceRepresentation</code></span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p><code>light_cone_coordinates_turn_planar_diagrams_into_gaussian_block_surfaces</code> packages all five consequences after applying <code>LightConeBlockCalculation</code> to <code>LightConeLocalSetup</code>. The equality is with the planar diagram sum. It does not, by itself, establish the continuum string bridge from the previous section.</p>
+      </section>
+
+      <section id="hamiltonian">
+        <div class="section-head"><span class="section-number">06</span><h2>Free propagation and loop-changing interactions reconstruct planar evolution</h2></div>
+        <p class="lead">The Hamiltonian route begins only after the block-surface representation is certified. Its local setup places a free Hamiltonian and an interaction Hamiltonian inside the selected planar Hamiltonian—the source map’s paper notation is H=H<sub>0</sub>+H<sub>1</sub>.</p>
+
+        <div class="equation conclusion" id="eq-hamiltonian">
+          H = H<sub>0</sub> + H<sub>1</sub>,
+          <br>
+          H<sub>0</sub> reproduces propagators,
+          &nbsp;&nbsp; H<sub>1</sub> creates and annihilates loops and reproduces vertices,
+          <br>
+          ⇒ evolution by H reproduces all planar diagrams.
+          <span class="condition"><code>free_and_interaction_hamiltonians_reproduce_planar_diagram_evolution</code></span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p><code>HamiltonianReconstructionCalculation</code> is the explicit calculation hypothesis. The theorem checks that, together with <code>PlanarHamiltonianLocalSetup</code>, it establishes <code>PlanarHamiltonianEstablished</code>. Reproducing planar Feynman rules is the conclusion; spectral discreteness is not among its fields.</p>
+      </section>
+
+      <section id="binding">
+        <div class="section-head"><span class="section-number">07</span><h2>Quarks bind only under a discrete-spectrum antecedent that the planar construction does not supply</h2></div>
+        <p class="lead">After selecting the quark–antiquark sector, <code>BindingInterpretationBridge</code> says that complete planar evolution and a discrete spectrum together imply inseparable quarks and condensation of the particles into a string. The established Hamiltonian supplies the planar-evolution premise. It does not supply the spectral premise.</p>
+
+        <div class="equation conclusion" id="eq-binding">
+          quark–antiquark sector + planar Hamiltonian evolution
+          + discrete spectrum of H
+          <br>
+          ⇒ quarks are inseparable ∧ particles condense into a string.
+          <span class="condition"><code>discrete_planar_hamiltonian_spectrum_would_bind_quarks_but_remains_open</code></span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>The same theorem conjoins this implication with <code>ProgramScopeAssessment</code>: no satisfactory bound-quark theory is established at the selected finite rank; the baryon expansion is not controlled; simple bare-coupling perturbation fails for the spectrum; and 1/N may nevertheless organize finite-rank physics. The source-map audit <code>unresolved_bound_state_spectrum_retains_open_obligation</code> confirms that the designated conclusion inherits the open-obligation step.</p>
+
+        <div class="logic-note warning"><h3>Conditional is not negative</h3><p>The formalization does not prove that the spectrum is non-discrete. It proves only what follows if discreteness is supplied and preserves the paper’s unresolved scope. <code>planar_hamiltonian_does_not_supply_discrete_spectrum</code> is a logical countermodel to the missing implication.</p></div>
+      </section>
+
+      <section id="shared-model">
+        <div class="section-head"><span class="section-number">08</span><h2>The reusable planar framework extracts only the repeated double-line selection route</h2></div>
+        <p class="lead"><code>toPlanarDiagramExpansionContext</code> maps the paper-local gauge framework into the shared planar-diagram model. <code>thooft_planar_diagram_model_retains_exact_paper_semantics</code> proves by definitional equality that the selected shared model still denotes the same rank-indexed theories, coupling path, observable, selected leading diagram, and route-used suppression relations. The handle count, quark-loop count, and rank exponent remain in the paper-local topology route rather than becoming unused shared fields.</p>
+
+        <p>The shared realization is deliberately demanding. It needs the gauge-invariant counting and index calculation, an index surface, normalized vertices, the observable’s regime, contribution at every rank, the large-rank trajectory, topological classification, dominance calculation, and the selected diagram’s planar one-boundary data. Under those premises, <code>thooft_planar_route_realizes_shared_planar_selection</code> establishes the reusable large-rank selection.</p>
+        <p>The source-facing adapter begins before that output-led selection. <code>thooft_source_inputs_make_shared_planar_route_applicable</code> constructs the raw shared route from the index-surface counting inputs and both Fig. 4 correction witnesses, while <code>thooft_source_inputs_realize_structural_planar_selection_explanation</code> explains only the scoped suppression-and-leading phenomenon. <code>THooftPlanarSelectionDerivation.indexSurfaceCountingAndPlanarDominance</code> is checked by <code>thooftPlanarSelectionDerivationObtains</code>; <code>thooft_planar_source_derivation_makes_shared_route_applicable</code> reconstructs the route from that typed provenance, and <code>thooft_source_inputs_realize_source_structural_planar_selection_explanation</code> preserves it without identifying it with Witten’s reviewed route. The separate <code>thooft_planar_route_realizes_shared_large_rank_organization</code> projection still requires a varying rank family and explicit planarity classification.</p>
+
+        <p>A paper-local interpretation then grounds the model in <code>THooftPlanarTheory</code> and <code>THooftPlanarWorld</code>. <code>established_thooft_selection_is_theory_model_grounded</code> joins route establishment to that grounding, and <code>grounded_thooft_selection_transfers_every_shared_claim</code> transfers every <code>PlanarDiagramClaim</code> both as a theory consequence and as true in the selected represented world.</p>
+
+        <div class="logic-note"><h3>What is not generalized</h3><p>The Lean comment is explicit: the shared component keeps the repeated double-line selection route only. The Euler formula, light-cone construction, planar Hamiltonian, and binding discussion remain paper local.</p></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Highlighted concepts throughout the article lead to these paper-local meanings.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-counting" data-concept-definition><h3>Gauge-invariant index counting</h3><p>A color-blind gauge-invariant source attached to a connected diagram, plus the calculation that continues index lines through the source and assigns one factor N to every closed index loop.</p><span class="source-anchor"><code>GaugeInvariantCountingSetup</code> · <code>IndexLineCalculation</code></span></article>
+          <article class="concept-entry" id="concept-surface" data-concept-definition><h3>Index surface</h3><p>The two-dimensional surface attached to the double-line diagram, with faces, propagators, vertices, handles, and quark-loop boundaries entering the Euler count.</p><span class="source-anchor"><code>TopologicalCountingSetup</code></span></article>
+          <article class="concept-entry" id="concept-topology" data-concept-definition><h3>Topological rank classification</h3><p>The universally quantified result that a qualifying source diagram’s color-rank exponent is 2−2h−b.</p><span class="source-anchor"><code>TopologicalClassification</code></span></article>
+          <article class="concept-entry" id="concept-trajectory" data-concept-definition><h3>’t Hooft trajectory</h3><p>The selected regime in which the rescaled coupling is fixed at every rank, the rank tends to infinity, and the bare coupling tends to zero.</p><span class="source-anchor"><code>THooftLargeRankTrajectory</code></span></article>
+          <article class="concept-entry" id="concept-dominance" data-concept-definition><h3>Planar hadronic dominance</h3><p>The supplied calculation selecting h=0, b=1 diagrams with boundary quarks, together with the stated nonplanar and extra-boundary suppressions.</p><span class="source-anchor"><code>PlanarDominanceCalculation</code> · <code>SelectedPlanarLeadingResult</code></span></article>
+          <article class="concept-entry" id="concept-dual" data-concept-definition><h3>Dual-topology comparison</h3><p>The interpretive identification of 1/N with a dual coupling, paired with a conditional—not automatic—continuum-string approximation.</p><span class="source-anchor"><code>DualComparisonCalculation</code></span></article>
+          <article class="concept-entry" id="concept-bridge" data-concept-definition><h3>Mesh-to-continuum bridge</h3><p>The additional relation required to pass from a mesh-partitioned planar diagram to the selected continuum string description.</p><span class="source-anchor"><code>meshToContinuumBridge</code></span></article>
+          <article class="concept-entry" id="concept-light-cone" data-concept-definition><h3>Light-cone block surface</h3><p>A controlled planar setup in which propagators are surface blocks, loops and vertices are orthogonal line families, transverse integrals are Gaussian, and the block sum equals the planar sum.</p><span class="source-anchor"><code>PlanarBlockSurfaceRepresentation</code></span></article>
+          <article class="concept-entry" id="concept-hamiltonian" data-concept-definition><h3>Planar Hamiltonian</h3><p>The free-plus-interaction construction whose supplied calculation reproduces propagators, loop-changing vertices, and all planar-diagram evolution.</p><span class="source-anchor"><code>PlanarHamiltonianEstablished</code></span></article>
+          <article class="concept-entry" id="concept-spectrum" data-concept-definition><h3>Discrete-spectrum binding criterion</h3><p>The interpretive bridge from spectral discreteness in the quark–antiquark planar Hamiltonian to inseparable quarks and string condensation.</p><span class="source-anchor"><code>BindingInterpretationBridge</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Program scope</h3><p>The conjunction recording the missing satisfactory finite-rank bound-quark theory, uncontrolled baryon expansion, failure of simple bare-coupling spectral perturbation, and possible usefulness of 1/N.</p><span class="source-anchor"><code>ProgramScopeAssessment</code></span></article>
+          <article class="concept-entry" id="concept-adapter" data-concept-definition><h3>Shared planar adapter</h3><p>The mapping that extracts the repeated double-line large-rank selection pattern while leaving the Euler, light-cone, Hamiltonian, and binding constructions paper local.</p><span class="source-anchor"><code>toPlanarDiagramExpansionContext</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory/model grounding</h3><p>The checked connection between the shared selected model, the paper’s planar gauge-expansion theory, and the represented selected hadronic world.</p><span class="source-anchor"><code>toPlanarDiagramInterpretation</code> · <code>established_thooft_selection_is_theory_model_grounded</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Formal correspondence and completeness audit</h2></div>
+        <p class="lead">This ledger names every source-mapped route, claim, and step and inventories every theorem in the three Lean files. The prose sections above are a reading order; this appendix is the losslessness check.</p>
+
+        <h3>All seven source routes</h3>
+        <table><thead><tr><th>Route / kind</th><th>Declared dependency</th><th>Declared output</th><th>Epistemic profile</th></tr></thead><tbody>
+          <tr><td><code>indexCounting</code><br><code>gaugeInvariantColorCounting</code></td><td>None</td><td><code>countingSetup</code>, <code>indexResult</code></td><td>Physical setup + paper calculation</td></tr>
+          <tr><td><code>topologicalRankCounting</code><br><code>eulerCharacteristicExpansion</code></td><td>None</td><td><code>topologyClassification</code></td><td>Paper calculations</td></tr>
+          <tr><td><code>planarLargeRankDominance</code><br><code>planarLeadingOrder</code></td><td><code>topologicalRankCounting</code></td><td><code>planarLeadingResult</code></td><td>Physical trajectory/setup + paper calculation</td></tr>
+          <tr><td><code>dualStringComparison</code><br><code>conditionalWorldsheetAnalogy</code></td><td><code>topologicalRankCounting</code></td><td><code>dualComparison</code></td><td>Paper setup + interpretive inference</td></tr>
+          <tr><td><code>lightConeSurfaceRepresentation</code><br><code>lightConeGaussianization</code></td><td><code>planarLargeRankDominance</code></td><td><code>blockRepresentation</code></td><td>Controlled setup + paper calculation</td></tr>
+          <tr><td><code>planarHamiltonian</code><br><code>hamiltonianReconstruction</code></td><td><code>lightConeSurfaceRepresentation</code></td><td><code>hamiltonianEstablished</code></td><td>Physical setup + paper calculation</td></tr>
+          <tr><td><code>bindingAndScope</code><br><code>conditionalConfinementCriterion</code></td><td><code>planarHamiltonian</code></td><td><code>bindingConclusion</code></td><td>Physical sector + interpretation + open obligation</td></tr>
+        </tbody></table>
+
+        <details><summary>Index counting · <code>index_counting_route_is_semantically_realized</code></summary><div><code>stateCountingSetup</code>, <code>supplyIndexCalculation</code>, and <code>deriveIndexResult</code>.</div></details>
+        <details><summary>Topological rank counting · <code>topological_rank_counting_route_is_semantically_realized</code></summary><div><code>supplySurfaceCalculation</code>, <code>supplyWeightCalculation</code>, <code>retainTopologicalWeightSourceFormula</code>, and <code>deriveTopologyClassification</code>.</div></details>
+        <details><summary>Planar large-rank dominance · <code>planar_large_rank_dominance_route_is_semantically_realized</code></summary><div><code>stateRankTrajectory</code>, <code>stateRankFamilyVariation</code>, <code>stateHadronicObservable</code>, <code>stateNonleadingContribution</code>, <code>stateLeadingSetup</code>, <code>supplyDominanceCalculation</code>, <code>deriveAsymptoticOrganization</code>, and <code>derivePlanarLeadingResult</code>.</div></details>
+        <details><summary>Dual-string comparison · <code>dual_string_comparison_route_is_semantically_realized</code></summary><div><code>stateMeshSurface</code>, <code>supplyDualCalculation</code>, and <code>deriveDualComparison</code>.</div></details>
+        <details><summary>Light-cone surface representation · <code>light_cone_surface_representation_route_is_semantically_realized</code></summary><div><code>stateLightConeSetup</code>, <code>supplyLightConeCalculation</code>, and <code>deriveBlockRepresentation</code>.</div></details>
+        <details><summary>Planar Hamiltonian · <code>planar_hamiltonian_route_is_semantically_realized</code></summary><div><code>stateHamiltonianSetup</code>, <code>supplyHamiltonianCalculation</code>, and <code>establishPlanarHamiltonian</code>.</div></details>
+        <details><summary>Binding and scope · <code>binding_and_scope_route_is_semantically_realized</code></summary><div><code>stateQuarkSector</code>, <code>stateBindingBridge</code>, <code>stateScopeAssessment</code>, and <code>deriveConditionalBinding</code>.</div></details>
+
+        <h3>All twenty-eight source-mapped claims and steps</h3>
+        <table><thead><tr><th>Claim / atom</th><th>Source step</th><th>Meaning</th><th>Role · justification</th></tr></thead><tbody>
+          <tr><td><code>countingSetup</code> / <code>gaugeInvariantCountingSetup</code></td><td><code>stateCountingSetup</code></td><td>Color-blind gauge-invariant source attached to a connected diagram</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>indexCalculation</code> / <code>indexLineCalculation</code></td><td><code>supplyIndexCalculation</code></td><td>Index lines continue and closed loops contribute N</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>indexResult</code> / <code>indexCountingResult</code></td><td><code>deriveIndexResult</code></td><td>Source-level color-index counting is available</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>surfaceCalculation</code> / <code>universalIndexSurfaceCalculation</code></td><td><code>supplySurfaceCalculation</code></td><td>Universal index-surface and Euler calculation</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>weightCalculation</code> / <code>universalTopologicalWeightCalculation</code></td><td><code>supplyWeightCalculation</code></td><td>Universal equations-(3.2)-(3.7) formula calculation</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>topologicalWeightSourceFormula</code> / <code>topologicalWeightSourceFormula</code></td><td><code>retainTopologicalWeightSourceFormula</code></td><td>Raw g/N weight, dot count, Euler rewrite, topological weight, and pointwise fixed g²N combination retained before exponent projection</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>topologyClassification</code> / <code>topologicalClassification</code></td><td><code>deriveTopologyClassification</code></td><td>Every qualifying source diagram has exponent 2−2h−b</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>rankTrajectory</code> / <code>largeRankTrajectory</code></td><td><code>stateRankTrajectory</code></td><td>N→∞ and g→0 with g²N fixed</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>familyVariation</code> / <code>rankIndexedFamilyVaries</code></td><td><code>stateRankFamilyVariation</code></td><td>The selected rank-indexed theory family genuinely varies</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>observableAvailable</code> / <code>hadronicObservableAvailable</code></td><td><code>stateHadronicObservable</code></td><td>The selected hadronic observable is available along the trajectory</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>nonleadingWitness</code> / <code>nonleadingHadronicContributionWitness</code></td><td><code>stateNonleadingContribution</code></td><td>An actual nonleading hadronic contribution exists</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>asymptoticOrganization</code> / <code>sharedAsymptoticOrganization</code></td><td><code>deriveAsymptoticOrganization</code></td><td>Fixed-coupling large-rank suppression organizes a nonempty correction sector</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>leadingSetup</code> / <code>selectedLeadingDiagramSetup</code></td><td><code>stateLeadingSetup</code></td><td>Selected contributing leading diagram attached to the quark source</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>dominanceCalculation</code> / <code>planarDominanceCalculation</code></td><td><code>supplyDominanceCalculation</code></td><td>Topology-dependent leading and suppression calculation</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>planarLeadingResult</code> / <code>selectedPlanarLeadingResult</code></td><td><code>derivePlanarLeadingResult</code></td><td>Fixed-coupling planar one-boundary hadronic dominance</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>meshSurface</code> / <code>meshPartitionedSurface</code></td><td><code>stateMeshSurface</code></td><td>Planar diagram retained as a partitioned surface</td><td>Setup · paper derivation</td></tr>
+          <tr><td><code>dualCalculation</code> / <code>dualComparisonCalculation</code></td><td><code>supplyDualCalculation</code></td><td>1/N comparison and conditional continuum bridge</td><td>Intermediate · interpretive inference</td></tr>
+          <tr><td><code>dualComparison</code> / <code>conditionalDualComparison</code></td><td><code>deriveDualComparison</code></td><td>Dual coupling plus conditional string approximation</td><td>Main · interpretive inference</td></tr>
+          <tr><td><code>lightConeSetup</code> / <code>lightConeLocalSetup</code></td><td><code>stateLightConeSetup</code></td><td>Adjacent positive momenta and chosen light-cone coordinates</td><td>Setup · controlled approximation</td></tr>
+          <tr><td><code>lightConeCalculation</code> / <code>lightConeBlockCalculation</code></td><td><code>supplyLightConeCalculation</code></td><td>Mixed-representation propagator and Gaussian block calculation</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>blockRepresentation</code> / <code>planarBlockSurfaceRepresentation</code></td><td><code>deriveBlockRepresentation</code></td><td>Block-surface sum equals the planar-diagram sum</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>hamiltonianSetup</code> / <code>hamiltonianPartsSetup</code></td><td><code>stateHamiltonianSetup</code></td><td>Free and interaction parts of the planar Hamiltonian</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>hamiltonianCalculation</code> / <code>hamiltonianReconstructionCalculation</code></td><td><code>supplyHamiltonianCalculation</code></td><td>Propagator and creation–annihilation vertex reconstruction</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>hamiltonianEstablished</code> / <code>planarHamiltonianEstablished</code></td><td><code>establishPlanarHamiltonian</code></td><td>Hamiltonian evolution reproduces all planar diagrams</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>quarkSector</code> / <code>quarkAntiquarkSector</code></td><td><code>stateQuarkSector</code></td><td>Selected quark–antiquark Hamiltonian sector</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>bindingBridge</code> / <code>bindingInterpretationBridge</code></td><td><code>stateBindingBridge</code></td><td>Discrete spectrum interpreted as binding and string condensation</td><td>Intermediate · interpretive inference</td></tr>
+          <tr><td><code>scopeAssessment</code> / <code>programScopeAssessment</code></td><td><code>stateScopeAssessment</code></td><td>Unresolved finite-rank spectrum and baryon program</td><td>Setup · open obligation</td></tr>
+          <tr><td><code>bindingConclusion</code> / <code>conditionalBindingConclusion</code></td><td><code>deriveConditionalBinding</code></td><td>Conditional binding together with all four scope statements</td><td>Main · interpretive inference</td></tr>
+        </tbody></table>
+
+        <h3>Primary theorem inventory</h3>
+        <p><strong>Paper-local formulas, counting, selection, surface, Hamiltonian, and binding.</strong> <code>equation_three_six_specializes_to_planar_one_boundary_weight</code>, <code>equations_three_six_and_three_seven_rewrite_fixed_rescaled_weight</code>, <code>topological_weight_formula_retains_rank_exponent</code>, <code>universal_topological_weight_calculation_retains_equations_three_two_through_three_seven</code>, <code>topological_weight_formula_and_trajectory_retain_fixed_rescaled_weight</code>, <code>gauge_invariant_sources_make_index_counting_available</code>, <code>euler_counting_orders_diagrams_by_surface_topology</code>, <code>index_surface_and_euler_counting_classify_all_source_diagrams</code>, <code>fixed_rescaled_coupling_realizes_shared_large_rank_trajectory</code>, <code>topological_suppression_realizes_shared_large_rank_dominance</code>, <code>fixed_rescaled_coupling_selects_planar_hadronic_leading_order</code>, <code>selected_hadronic_diagram_is_planar_at_leading_order</code>, <code>rank_expansion_has_dual_topology_but_string_limit_is_conditional</code>, <code>light_cone_coordinates_turn_planar_diagrams_into_gaussian_block_surfaces</code>, <code>free_and_interaction_hamiltonians_reproduce_planar_diagram_evolution</code>, and <code>discrete_planar_hamiltonian_spectrum_would_bind_quarks_but_remains_open</code>.</p>
+
+        <p><strong>Fixed-coupling organization.</strong> <code>rank_family_and_hadronic_observable_realize_shared_setup</code>, <code>nonleading_diagram_realizes_shared_contribution_witness</code>, and <code>topological_suppression_realizes_shared_asymptotic_organization</code>.</p>
+
+        <p><strong>Shared planar selection and grounding.</strong> <code>thooft_planar_diagram_model_retains_exact_paper_semantics</code>, <code>thooft_inputs_realize_shared_double_line_setup</code>, <code>thooft_inputs_realize_selected_planar_diagram_setup</code>, <code>thooft_topological_counting_realizes_shared_selection_calculation</code>, <code>thooft_trajectory_and_selected_diagram_realize_shared_planar_setup</code>, <code>thooft_nonplanar_witness_realizes_shared_contribution</code>, <code>thooft_additional_boundary_witness_realizes_shared_contribution</code>, <code>thooft_planar_dominance_realizes_shared_leading_calculation</code>, <code>thooft_planar_route_realizes_shared_planar_selection</code>, <code>thooft_planar_route_exhibits_nonvacuous_shared_selection</code>, <code>thooft_planar_setup_establishes_theory_model_grounding</code>, <code>established_thooft_selection_establishes_theory_model_grounding</code>, <code>established_thooft_selection_is_theory_model_grounded</code>, and <code>grounded_thooft_selection_transfers_every_shared_claim</code>.</p>
+
+        <p><strong>Six countermodels.</strong> <code>equations_three_two_four_five_and_seven_do_not_supply_three_six_without_vertex_dot_count</code>, <code>fixed_rescaled_coupling_does_not_supply_topological_dominance</code>, <code>planar_diagram_label_does_not_establish_leading_order</code>, <code>topological_string_analogy_does_not_supply_continuum_bridge</code>, <code>planar_hamiltonian_does_not_supply_discrete_spectrum</code>, and <code>large_rank_leading_order_need_not_be_exact_at_finite_rank</code>.</p>
+
+        <h3>Coverage and inherited-status audits</h3>
+        <p><code>every_source_claim_has_semantics</code> covers all twenty-eight claims. The seven route certificates are <code>index_counting_route_is_semantically_realized</code>, <code>topological_rank_counting_route_is_semantically_realized</code>, <code>planar_large_rank_dominance_route_is_semantically_realized</code>, <code>dual_string_comparison_route_is_semantically_realized</code>, <code>light_cone_surface_representation_route_is_semantically_realized</code>, <code>planar_hamiltonian_route_is_semantically_realized</code>, and <code>binding_and_scope_route_is_semantically_realized</code>. <code>topology_route_exposes_topological_weight_source_formula</code> separately checks that the formula atom is retained before classification. <code>all_routes_are_semantically_realizable</code> constructs every route from the complete paper input set, while <code>route_semantic_realization_is_exhaustive</code> proves that the seven named certificates cover the route census.</p>
+
+        <p>The source-structure checks are <code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>local_source_contracts_are_independent_hypotheses</code>, <code>result_steps_apply_selected_inputs_and_contracts</code>, <code>dependent_setups_are_local_to_their_routes</code>, <code>dependent_routes_consume_certified_predecessor_outputs</code>, and the source-map theorem <code>topology_route_exposes_topological_weight_source_formula</code>. The inherited-status audits are <code>string_approximation_retains_interpretive_bridge</code> and <code>unresolved_bound_state_spectrum_retains_open_obligation</code>.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p>The designated main conclusion is <code>bindingConclusion</code>. Its route depends on the established planar Hamiltonian, selected quark sector, interpretation bridge, and scope assessment. The coverage proof certifies that dependency chain without manufacturing the discrete spectrum. The separate dual route likewise certifies only a conditional continuum-string approximation.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>G. ’t Hooft, <em>A Planar Diagram Theory for Strong Interactions</em>, <em>Nuclear Physics B</em> 72 (1974), 461–473.</p>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (45)</h3><p class="identifier-run"><code>equation_three_six_specializes_to_planar_one_boundary_weight</code>, <code>equations_three_six_and_three_seven_rewrite_fixed_rescaled_weight</code>, <code>equations_three_two_four_five_and_seven_do_not_supply_three_six_without_vertex_dot_count</code>, <code>rank_family_and_hadronic_observable_realize_shared_setup</code>, <code>nonleading_diagram_realizes_shared_contribution_witness</code>, <code>gauge_invariant_sources_make_index_counting_available</code>, <code>topological_weight_formula_retains_rank_exponent</code>, <code>euler_counting_orders_diagrams_by_surface_topology</code>, <code>universal_topological_weight_calculation_retains_equations_three_two_through_three_seven</code>, <code>index_surface_and_euler_counting_classify_all_source_diagrams</code>, <code>fixed_rescaled_coupling_realizes_shared_large_rank_trajectory</code>, <code>topological_weight_formula_and_trajectory_retain_fixed_rescaled_weight</code>, <code>topological_suppression_realizes_shared_large_rank_dominance</code>, <code>topological_suppression_realizes_shared_asymptotic_organization</code>, <code>fixed_rescaled_coupling_selects_planar_hadronic_leading_order</code>, <code>selected_hadronic_diagram_is_planar_at_leading_order</code>, <code>rank_expansion_has_dual_topology_but_string_limit_is_conditional</code>, <code>light_cone_coordinates_turn_planar_diagrams_into_gaussian_block_surfaces</code>, <code>free_and_interaction_hamiltonians_reproduce_planar_diagram_evolution</code>, <code>discrete_planar_hamiltonian_spectrum_would_bind_quarks_but_remains_open</code>, <code>thooft_planar_diagram_model_retains_exact_paper_semantics</code>, <code>thooft_inputs_realize_shared_double_line_setup</code>, <code>thooft_topological_counting_realizes_shared_selection_calculation</code>, <code>thooft_nonplanar_witness_realizes_shared_contribution</code>, <code>thooft_additional_boundary_witness_realizes_shared_contribution</code>, <code>thooft_trajectory_and_selected_diagram_realize_shared_planar_setup</code>, <code>thooft_planar_dominance_realizes_shared_leading_calculation</code>, <code>thooft_source_inputs_make_shared_planar_route_applicable</code>, <code>thooft_planar_route_realizes_shared_planar_selection</code>, <code>thooft_source_inputs_realize_structural_planar_selection_explanation</code>, <code>thooft_planar_source_derivation_makes_shared_route_applicable</code>, <code>thooft_source_inputs_realize_source_structural_planar_selection_explanation</code>, <code>thooft_planar_route_exhibits_nonvacuous_shared_selection</code>, <code>thooft_planar_route_realizes_shared_large_rank_organization</code>, <code>thooft_inputs_realize_selected_planar_diagram_setup</code>, <code>thooft_planar_setup_establishes_theory_model_grounding</code>, <code>established_thooft_selection_establishes_theory_model_grounding</code>, <code>established_thooft_selection_is_theory_model_grounded</code>, <code>grounded_thooft_selection_transfers_every_shared_claim</code>, <code>complete_reduced_planar_gauge_readout_realizes_source_boundaries</code>, <code>fixed_rescaled_coupling_does_not_supply_topological_dominance</code>, <code>planar_diagram_label_does_not_establish_leading_order</code>, <code>topological_string_analogy_does_not_supply_continuum_bridge</code>, <code>planar_hamiltonian_does_not_supply_discrete_spectrum</code>, <code>large_rank_leading_order_need_not_be_exact_at_finite_rank</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (11)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>index_counting_route_is_semantically_realized</code>, <code>topological_rank_counting_route_is_semantically_realized</code>, <code>topology_route_exposes_topological_weight_source_formula</code>, <code>planar_large_rank_dominance_route_is_semantically_realized</code>, <code>dual_string_comparison_route_is_semantically_realized</code>, <code>light_cone_surface_representation_route_is_semantically_realized</code>, <code>planar_hamiltonian_route_is_semantically_realized</code>, <code>binding_and_scope_route_is_semantically_realized</code>, <code>all_routes_are_semantically_realizable</code>, <code>route_semantic_realization_is_exhaustive</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (11)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>local_source_contracts_are_independent_hypotheses</code>, <code>result_steps_apply_selected_inputs_and_contracts</code>, <code>dependent_setups_are_local_to_their_routes</code>, <code>dependent_routes_consume_certified_predecessor_outputs</code>, <code>topology_route_exposes_topological_weight_source_formula</code>, <code>string_approximation_retains_interpretive_bridge</code>, <code>unresolved_bound_state_spectrum_retains_open_obligation</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (28)</h3><p class="identifier-run"><code>gaugeInvariantCountingSetup</code>, <code>indexLineCalculation</code>, <code>indexCountingResult</code>, <code>universalIndexSurfaceCalculation</code>, <code>universalTopologicalWeightCalculation</code>, <code>topologicalWeightSourceFormula</code>, <code>topologicalClassification</code>, <code>largeRankTrajectory</code>, <code>rankIndexedFamilyVaries</code>, <code>hadronicObservableAvailable</code>, <code>nonleadingHadronicContributionWitness</code>, <code>selectedLeadingDiagramSetup</code>, <code>planarDominanceCalculation</code>, <code>sharedAsymptoticOrganization</code>, <code>selectedPlanarLeadingResult</code>, <code>meshPartitionedSurface</code>, <code>dualComparisonCalculation</code>, <code>conditionalDualComparison</code>, <code>lightConeLocalSetup</code>, <code>lightConeBlockCalculation</code>, <code>planarBlockSurfaceRepresentation</code>, <code>hamiltonianPartsSetup</code>, <code>hamiltonianReconstructionCalculation</code>, <code>planarHamiltonianEstablished</code>, <code>quarkAntiquarkSector</code>, <code>bindingInterpretationBridge</code>, <code>programScopeAssessment</code>, <code>conditionalBindingConclusion</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (28)</h3><p class="identifier-run"><code>countingSetup</code>, <code>indexCalculation</code>, <code>indexResult</code>, <code>surfaceCalculation</code>, <code>weightCalculation</code>, <code>topologicalWeightSourceFormula</code>, <code>topologyClassification</code>, <code>rankTrajectory</code>, <code>familyVariation</code>, <code>observableAvailable</code>, <code>nonleadingWitness</code>, <code>leadingSetup</code>, <code>dominanceCalculation</code>, <code>asymptoticOrganization</code>, <code>planarLeadingResult</code>, <code>meshSurface</code>, <code>dualCalculation</code>, <code>dualComparison</code>, <code>lightConeSetup</code>, <code>lightConeCalculation</code>, <code>blockRepresentation</code>, <code>hamiltonianSetup</code>, <code>hamiltonianCalculation</code>, <code>hamiltonianEstablished</code>, <code>quarkSector</code>, <code>bindingBridge</code>, <code>scopeAssessment</code>, <code>bindingConclusion</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (28)</h3><p class="identifier-run"><code>stateCountingSetup</code>, <code>supplyIndexCalculation</code>, <code>deriveIndexResult</code>, <code>supplySurfaceCalculation</code>, <code>supplyWeightCalculation</code>, <code>retainTopologicalWeightSourceFormula</code>, <code>deriveTopologyClassification</code>, <code>stateRankTrajectory</code>, <code>stateRankFamilyVariation</code>, <code>stateHadronicObservable</code>, <code>stateNonleadingContribution</code>, <code>stateLeadingSetup</code>, <code>supplyDominanceCalculation</code>, <code>deriveAsymptoticOrganization</code>, <code>derivePlanarLeadingResult</code>, <code>stateMeshSurface</code>, <code>supplyDualCalculation</code>, <code>deriveDualComparison</code>, <code>stateLightConeSetup</code>, <code>supplyLightConeCalculation</code>, <code>deriveBlockRepresentation</code>, <code>stateHamiltonianSetup</code>, <code>supplyHamiltonianCalculation</code>, <code>establishPlanarHamiltonian</code>, <code>stateQuarkSector</code>, <code>stateBindingBridge</code>, <code>stateScopeAssessment</code>, <code>deriveConditionalBinding</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (7)</h3><p class="identifier-run"><code>indexCounting</code>, <code>topologicalRankCounting</code>, <code>planarLargeRankDominance</code>, <code>dualStringComparison</code>, <code>lightConeSurfaceRepresentation</code>, <code>planarHamiltonian</code>, <code>bindingAndScope</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (7)</h3><p class="identifier-run"><code>gaugeInvariantColorCounting</code>, <code>eulerCharacteristicExpansion</code>, <code>planarLeadingOrder</code>, <code>conditionalWorldsheetAnalogy</code>, <code>lightConeGaussianization</code>, <code>hamiltonianReconstruction</code>, <code>conditionalConfinementCriterion</code></p></div>
+      </section>
+    </section>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="indexCounting">
+        <h3 data-route-field="identifier"><code>indexCounting</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>gaugeInvariantColorCounting</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCountingSetup</code>, <code>supplyIndexCalculation</code>, <code>deriveIndexResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>countingSetup</code>, <code>indexResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="topologicalRankCounting">
+        <h3 data-route-field="identifier"><code>topologicalRankCounting</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>eulerCharacteristicExpansion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplySurfaceCalculation</code>, <code>supplyWeightCalculation</code>, <code>retainTopologicalWeightSourceFormula</code>, <code>deriveTopologyClassification</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>topologicalWeightSourceFormula</code>, <code>topologyClassification</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="planarLargeRankDominance">
+        <h3 data-route-field="identifier"><code>planarLargeRankDominance</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>planarLeadingOrder</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>topologicalRankCounting</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRankTrajectory</code>, <code>stateRankFamilyVariation</code>, <code>stateHadronicObservable</code>, <code>stateNonleadingContribution</code>, <code>stateLeadingSetup</code>, <code>supplyDominanceCalculation</code>, <code>deriveAsymptoticOrganization</code>, <code>derivePlanarLeadingResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>asymptoticOrganization</code>, <code>planarLeadingResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="dualStringComparison">
+        <h3 data-route-field="identifier"><code>dualStringComparison</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conditionalWorldsheetAnalogy</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>topologicalRankCounting</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMeshSurface</code>, <code>supplyDualCalculation</code>, <code>deriveDualComparison</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>dualComparison</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="lightConeSurfaceRepresentation">
+        <h3 data-route-field="identifier"><code>lightConeSurfaceRepresentation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>lightConeGaussianization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>planarLargeRankDominance</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateLightConeSetup</code>, <code>supplyLightConeCalculation</code>, <code>deriveBlockRepresentation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>blockRepresentation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="planarHamiltonian">
+        <h3 data-route-field="identifier"><code>planarHamiltonian</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>hamiltonianReconstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>lightConeSurfaceRepresentation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateHamiltonianSetup</code>, <code>supplyHamiltonianCalculation</code>, <code>establishPlanarHamiltonian</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>hamiltonianEstablished</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="bindingAndScope">
+        <h3 data-route-field="identifier"><code>bindingAndScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conditionalConfinementCriterion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>planarHamiltonian</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateQuarkSector</code>, <code>stateBindingBridge</code>, <code>stateScopeAssessment</code>, <code>deriveConditionalBinding</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>bindingConclusion</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition preserves seven routes, twenty-eight claims and sourced steps, the literal equations (3.2)-(3.7), the exact Euler and rank-exponent formulas, the fixed-rescaled-coupling trajectory, planar suppression rules, the conditional string bridge, controlled light-cone block construction, planar Hamiltonian reconstruction, conditional binding criterion, finite-rank scope, shared-model grounding, and all six countermodels.<div class="footer-files"><a href="../../PhysicsLogic/Papers/THooft1974.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/THooft1974/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/THooft1974/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-counting","label":"Setup: gauge-invariant counting","terms":["gauge-invariant index counting","color-index bookkeeping","color-blind gauge-invariant source","index-line calculation"]},
+      {"target":"concept-surface","label":"Geometry: index surface","terms":["index surface","double-line diagram","surface construction"]},
+      {"target":"concept-topology","label":"Result: topological rank exponent","terms":["topological classification","topological rank classification","rank exponent","Euler count"]},
+      {"target":"concept-trajectory","label":"Limit: ’t Hooft trajectory","terms":["’t Hooft large-rank trajectory","’t Hooft trajectory","large-rank trajectory","fixed rescaled coupling"]},
+      {"target":"concept-dominance","label":"Result: planar dominance","terms":["planar hadronic dominance","planar large-rank dominance","planar leading order","one-quark-boundary hadronic sector"]},
+      {"target":"concept-dual","label":"Interpretation: dual topology","terms":["dual-model comparison","dual-string comparison","dual-topology comparison","dual coupling"]},
+      {"target":"concept-bridge","label":"Missing bridge: continuum limit","terms":["mesh-to-continuum bridge","continuum string bridge","continuum-string approximation","continuum worldsheet"]},
+      {"target":"concept-light-cone","label":"Representation: Gaussian blocks","terms":["light-cone block surface","Gaussian block surfaces","block-surface representation","light-cone representation"]},
+      {"target":"concept-hamiltonian","label":"Construction: planar Hamiltonian","terms":["planar Hamiltonian","Hamiltonian reconstruction","free Hamiltonian","interaction Hamiltonian"]},
+      {"target":"concept-spectrum","label":"Criterion: discrete spectrum","terms":["discrete-spectrum binding criterion","discrete spectrum","quark binding","string condensation"]},
+      {"target":"concept-scope","label":"Scope: unresolved program","terms":["program scope","finite-rank program","baryon expansion","bound-quark theory"]},
+      {"target":"concept-adapter","label":"Reuse: shared planar adapter","terms":["shared planar framework","shared planar adapter","shared planar-diagram model","reusable planar framework"]},
+      {"target":"concept-grounding","label":"Meaning: theory/model grounding","terms":["theory/model grounding","theory-model grounding","selected represented world"]},
+      {"target":"eq-topology","label":"Equation 1: topology and rank","terms":["Euler relation","2−2h−b","one power of N"]},
+      {"target":"eq-trajectory","label":"Equation 2: large-rank path","terms":["g²N fixed","rank tends to infinity","bare coupling tends to zero"]},
+      {"target":"eq-planar","label":"Equation 3: leading topology","terms":["zero handles and one quark boundary","h=0 and b=1","boundary quarks"]},
+      {"target":"eq-dual","label":"Equation 4: conditional string limit","terms":["1/N as a dual coupling","string approximation conditional"]},
+      {"target":"eq-blocks","label":"Equation 5: block surface","terms":["propagators become surface blocks","transverse integrals become Gaussian","block-surface sum"]},
+      {"target":"eq-hamiltonian","label":"Equation 6: planar evolution","terms":["reproduces all planar diagrams","reproduces planar Feynman rules"]},
+      {"target":"eq-binding","label":"Equation 7: conditional binding","terms":["quarks are inseparable","particles condense into a string","conditional binding conclusion"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

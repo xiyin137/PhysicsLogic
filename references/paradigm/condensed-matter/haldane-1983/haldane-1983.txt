@@ -1,0 +1,318 @@
+VOI. UME 51, NUMI3ER 7               PHYSICAL           REVIEW LETTERS                                        15 AvcvsT 19S&
+
+
+
+                          Fractional Quantization of the Hall Effect: A Hierarchy
+                                   of Incompressible Quantum Fluid States
+                                                   F. D. iM. Haldane
+             DePartment    of Physics, University of Southern California, Los Angeles, California        90089
+                                                (Received 28 June 1983)
+                ~ith use of spherical geometry, a translationally invariant version of Laughlin's pro-
+              posed "incompressible quantum fluid" state of the two-dimensional electron gas is for-
+              mulated, and extended to a hierarchy of continued-fraction Landau-level filling factors
+              v. Observed anomalies at v=-, 7 are explained by fluids deriving fro m a v= 3 parent.
+                PACS numbers:    71.45.Nt, 72.20.Nt, 73.40. Lq
+  The quantum Hall effect (quantization of the Hall              tion factors given by the continued fractions
+resistance p„, = h/ve' at simple rational values of
+v at low temperatures,    together with a dramatic
+fall in the sheet resistance p, „) observed in GaAs-                  PB   +
+                                                                                         Qn
+Ga„Al, „As heterostructures" may be explained                                      pa+
+(naively) if the ground state of the two-dimension-
+al (2D) electron gas in high perpendicular mag-
+netic fields has no gaP/ess excitations (and hence
+no dissipation  at low temperatures) when the
+Landau-level occupation factor takes one of the                                               .
+                                                                 where m =1, 3, 5, . . , u; = + 1, and p; = 2, 4, 6. .. ;
+quantized values v. This is trivially the case for               this number will be denoted by [m, n, p„o.', p„
+free electrons when v is integer, as seen in the                  .
+                                                                  . . , n„p„], and is a rational with an odd denomi
+earlier experiments, ' but the effect (or its pre-                nator. The fluid state at v = [m,      p„.
+                                                                                                          . . , p„] cannot.
+cursor anomalies) has recently been observed'                    occur unless its "parent" state at v = [m, p„
+with fractional quantization, to date at v = , z, —',            ... , p„,] also occurs; whether or not a given
+»   ~, T,   »  ~, and ~, all with odd denominators               fluid state occurs will depend on the details of the
+ (when v&1, the electrons are not fully spin-po-                 interactions. The experimentally observed
+ larized; v= 3 3 values may be understood as the                 anomalies with v&1 correspond to [3, 2], [3],
+ v =1 effect for majority spins, plus the v=+ +                  [3, -2], [1,2, -2], [1,2], and [1,4]; they all derive
+ effects for minority spins). A "Wigner solid"                   from the m =1 and m =3 hierarchies.
+ charge-density-wave     ground state is expected'                  The technical innovation that I make is to place
+ at low occupations, but such a state has a gap-                 a 2D electron gas of N particles on a spherical
+ less Goldstone mode because translational and                   surface of radius R, in a radial (monopole) mag-
+ rotational symmetry (described by the Euclidean                 netic field B =@S/eR' (& 0) where 2S, the total
+
+                                           '
+ group) is broken. A state without gapless excita-
+ tions may instead be characterized       as an "in-
+ compressible quantum fluid, " and variational
+                                                                 magnetic flux through the surface in units of the
+                                                                 flux quantum 40 = h/e, is integral as required by
+                                                                 Dirac's monopole quantization condition. This
+ wave functions of Jastrow form that describe                    device allows the construction of homogeneous
+ such states have recently been proposed by                      states with finite N; in the limit R, N, and S-~,
+ Laughlin at occupations v = 1/m, m an odd inte-                 the Euclidean group of the plane is recovered
+ ger.                                                            from the rotation group 0'(3) of the sphere.
+   The Laughlin wave functions are not translation-                 Single-particle states                       —
+                                                                                               The single-p. article
+ally invariant, but describe a circular droplet of               Hamiltonian is
+fluid, which must be confined in an external po-
+tential. Laughlin circumvented this problem by
+formally relating the properties of the fluid to                 where M is the effective mass, and ~, = eB/M is
+those of the classical 2D one-component plasma,                  the cyclotron frequency. A = r          [-
+                                                                                                     i R V + eA(r )]
+                                                                                                    &&
+
+
+
+which has a thermodynamic limit, and calculating                 is the dynamical angular momentum; V A =BO,      &&
+
+
+
+plasma properties. In this Letter, I describe a                  0 = r/R. A has no component normal to the sur-
+variant of Laughlin's scheme with fully transla-                 face: A 5 = 0 X =0; its commutation relations
+                                                                               ~          ~
+
+
+
+tionally invariant wave functions, and extend it to              are [A", A ] = ihe «(A~ -hSQ~). The generator
+describe a hierarchy of fluid states with occupa-                of rotations is instead given by L =A+ @SO:
+
+
+                                            1983 The American Physical Society                                           605
+ VOI. UME 51, NUMBER 7                                          PHYSICAL                  REVIEW LETTERS                                        15 AvcvsT 198$
+
+
+Il. ",X ]=i&e     &X~, X =L, Q, or &; this ~s a                                              I discuss the N-particle wave function,
+normal component* L. 0 = 0 L =@S. This alge-           ~
+
+
+bra implies the spectrum L ' = O'I (I +1), I =SI       I
+                                                                                                              =   II (M ) u, —M, u ) ), S = pm {iV —1) .
+                               ..
++ n, n =0, 1, 2, . , and that 2S is integral (the                                                                 i&j
+Dirac condition'); I A ' = I L ' —5 'S ' = @ ' ln (n +1)
+                                     I
+
+
++ (2n+ l)S). Q can be specified by spinor coordi-
+                                                   I                                          The case        I
+                                                                                                            =1 can be alternatively expressed as
+                                                                                             the antisymmetric Slater determinant describing
+nates u =cos(~8) exp(~i p), v =sin(~8) exp( —pip):                                            complete filling of the lowest Landau level, with
+Q(u, v) =(sin8 cosp, sin8 sing, cos8). To describe                                           1V=2S+1. Because                  L„,
+                                                                                                                            =Q; L; commutes with
+                                                                                                                  ' is explicitly translationally
+the wave functions, I choose the gauge A =(&S/eR)                                            u&v, -u, v;, +~~
+                                                                                                    -                                              and
+  P cot8; the singularities at the two poles (each                                            rotationally invariant on the surface of the sphere:
+                                                                                                        +„™
+&&
+
+
+admitting flux Sc',} have no physical consequence.                                            L«,         =0. It is totally antisymmetric (Fermi
+The Hilbert space of the lowest Landau level                                                  statistics) for odd m, and symmetric (Bose sta-
+(I =S, with energy ~I~, ) is spanned by the co-                                              tistics) for even m. The Laughlin droplet wave
+herent states $~„8& ' defined by (Q(o.', P} ~ Ljg~„s& '                                      functions, centered at Q(n, P), can be recovered
+=@Sf& a~~s&, these are polynomials in u and u of                                             by multiplying +„' by a factor g;(o. "u; + P*v;)",
+total degree 2$:                                                                              and taking the limit n             -~,
+                                                                                                                              R —~, R'/2n = a, ',
+                                                                                             where a, = (&/eB) is the Larmor radius of the
+                          (a, v) =(&* M+ P* u),                       &       +I PI           lowest Landau level.
+                                                                                                                             '—
+                                                                  I       I
+
+
+
+
+Within this subspace, the electron may be repre-                                                Remarks       (1) 4.          „,
+                                                                                                                          ' is an exact
+                                                                                                                                 ~
+                                                                                                                                         eigenstate of
+sented as a spin S, the orientation of which indi-                                            any pair interaction Q«, (iisV(Q& Q, ) lisj, be-
+                                                                                                                                            ~
+
+
+cates the point on the sphere about which the state                                           cause J» = J23= J» = 8=m; in the planar geome-
+is localized. ' The operator L can be written as                                             try, Laughlin's N =3 droplet states are reported-
+     '                                             '
+I. = hu 8/sv, I. = hv 8/Su, I. = ~h (u 8/su —u 8/su),                                        ly not exact: Overlaps with numerically calcu-
+and S = ~(u 8/Su + v 8/Sv}; u and v may also be                                              lated exact eigenstates' (e.g. , 0.994 68 for the
+represented as independent boson creation opera-                                              Coulomb interaction, m =5) are close to, but not
+tors, and 8/8u and s/su as their conjugate de-                                                exactly, unity. (2) for N ~ 4, m & 1, 4's~ is not        &
+
+
+
+
+struction operator s.                                                                        an exact eigenstate of a general interaction poten-
+     Two         particle states-.                    tor ( L, +L2I '
+                                             The opera—                                      tial: This would require that it is an exact eigen-
+has eigenvalues O'J»(J»+ 1), J» = 0, 1, . . , 2S;                               .             state with J&,. —          J
+                                                                                                              — of the angular momentum of any
+the coherent states with J» = J, (Q(&, P) (L~                                                pair of particles. The spectrum of values of 4;,
+                               I
+~ L, )) g&„s&~s ~& — Jg&„»&&s ~&, have wave functions                                        contained in +~         is easily determined by writing
+                                                                                             it as the product of three factors (i) involving co-
+                            —(a~v                              II (u*ag + P* g)u
+                                                                                                                  j
+                                                                                             ordinates i, only, (ii) involving coordinates k
+         p(~ s&
+                      '     —        @22     u~)
+                                                               = l&2                            j
+                                                                                             &i, only, and (iii) the cross term II, (u, u;
+                                                           &
+
+                                                                                             -u, v, )"(u, u, -u, v,. ) which determines J&; '.
+Fermi statistics requires that 2$ —4» be odd, and                                            J;,. -m(N —2) =2S-m. The special character of
+                                                                                             the states +„ is thus that they have no compo-
+Bose statistics, that it be even. Note that the
+factor u, u2 —M, u, commutes with L, + L, . If II~ is
+                                                                                             nents with           J,
+                                                                                                             , = 2S —m+ 2, 2S —m+ 4, . . «28 that  .
+                                                                                             would be present in a more general wave function
+the projection operator on states of the lowest
+                                                                                             of the appropriate symmetry: The states of
+Landau level, the projection on rotationally in-
+                                                                                             closest approach of the pair of particles are sup-
+variant operators V(Q, Q, ) (such as the inter-
+                                         ~
+
+                                                                                             pressed. In particular, when S = S(N; m)
+particle interaction) can be expanded as                                                     =
+                                                                                             — m (& —1),
+                                                                                                ~                     @„'
+                                                                                                                      may be characterized as the
+                                     28                                                      exact nondegenexate ground state of the projec-
+         IisV(Q, Q, )IIs = Q V~~ &P~(I, + L, ),                                              tion-operator interaction potential
+                                                                                                        &s,           sils   =+ ~ + P~(4+ L, )).
+where P~(L) is the projection operator on states                                                                                 J &2m-m
+with L ' = 'J( J+ 1). In particular, IIs(Q, Q, }ll,
+             I    I       I                                                           ~
+                                                                                             This is essentially a kind of hard-core interac-
+=L, L,/fS (S+1)j'; the smaller the value of 2S
+         ~
+                                                                                             tion;      +„will thus be a particularly good varia-
+       the smaller the mean separation between                                               tional approximation for the ground state of sys-
+the particles, which are precessing about their                                              tems with strong repulsion at close separations.
+common center of mass at Q(o'. , P)                                                                                          —
+                                                                                                Excited states. In this geometry, the natural
+                                    —
+  X-Particle states. In the spirit of Laughlin, '                                            excitation operators, analogous to those suggested
+VOI. UME 51, NUMBEK 7              PHYSICAL         REVIEW LETTERS                                               15 AUcvsT 198$
+
+
+by Laughlin,
+               4
+                   are                                    but with S replaced by 2 N, N replaced by iN" I,
+                                                          and Fermi statistics replaced by Bose statistics.
+   A.   „(a,P) = g (Pu; —av;) ("holes" ),                 A Laughlin fluid state of the excitations' can be
+                                                          constructed if
+   A„(a,p) = g p* 9@i —a* Bg;           ("particles" ),       2N = S(IN'"I; p),
+                                                          where p is now even (Bose statistics): p =2, 4,
+which, respectively, increase or decrease the
+flux quantum number S by ~, and decrease or in-
+                                                          6, . . . . This leads to IN'" = (N/P) +1; this second
+                                                                                                   I
+
+
+
+
+crease Q(a, P) L    ~
+                         „,
+                      by ~N@. The single-excita-
+tion states A„(a tP)+~ ' and A„(a, P)+~~"' have
+                                                          family of fluid states thus can occur at field
+                                                                                                      '
+                                                          strengths S = S(N;m, + p) =--,' m(N —1)+ —, [(N/p) +1],
+     = 2 N and describe def ects in the f t.uid local-    and requires that N be divisible by p. Ef this fluid
+&z E
+                                                          state exists, with a sufficiently strong gap, the
+ized around' Q(a, P). Since
+                                                          argument can be iterated by constructing a type-
+       [A„(atP),A~ (a', P')]                              [Ip, l, p, ] fluid state of the excitations of the pri-
+                                                          mary type-[m] electron fluid, and so on; the hi-
+                 =[A~(a, P),A„(a', P')] =0,               erarchical set of equations is
+the two-hole and two-particle states are symme-
+                                                              S(N; m, p„. . . , p„)
+tric in the excitation coordinates, and the excita-
+tions thus obey Bose statistics (note, however,                       = S(N;m) +2 IN'"I sgn(p, );
+that [A„(a, P), Att (a', P')]~0j. A state with                ', N = S(I N -'" I; p, I, p„.. ., p„).
+                                                                                      I
+
+N~" particle and N~" hole excitations has S
+=S(N;m)+ —,'(N„" —N~'"); on the other hand, if            The filling factor v is given by N/2S in the ther-
+the system is excited by addition or removal of           modynamic limit; the hierarchical equations be-
+an electron at fixed magnetic field, the final state      come
+has S = S(N+ 1;m)+ —,'m. The comparison indi-
+cates that the hole excitations carry a fractional
+charge e" =+ e/m, and the particles a fractional                              = m+sgn(p, ) v(l p, I,            p„.. .p„),
+charge -e*, as proposed by Laughlin. ' The de-
+generacy N+ 1 of the single-excitation states             with the solution
+supports the same conclusion: In the thermody-
+                                                              v(mt pl t ' ' 't pn )       [mt pl. t ' 't pn ]
+namic limit there is one state for each unit @
+—m@, = h/e * of magnetic flux through the surface.
+=                                                         The charge of the excitations is easily found by
+   Hierarchy of fluid states.    Ewill assum— e, fol-     determining how many are produced by adding an
+lowing Laughlin, 4 that for some m, the ground            electron at fixed magnetic field: The result is
+state of the 2D electron gas with S = S(N; m) is          that if v is expressed as the rational P/Q, Q is
+well represented by the approximate wave func-            odd, e*= e/Q, and the Hall resistance can be
+tion   +„™, and that there is a gap in the excita-        written p„, =4'„/Pe *, consistent with Laughlin's
+tion spectrum, the lowest-energy excitations be-          "gauge invariance" argument. '
+ing (bound) particle-hole pairs. Consider now a              The above analysis indicates how incompres-
+slightly different field strength so that S = S(N;m)      sible fluid" states may derive from parent in-
++ —, N; the low-energy states at this field strength      compressible fluid" states at simpler rational
+can. be considered as deriving from the fluid state       filling factors v; the most stable fluid states will
+       with an imbalance of particle and hole ex-         correspond to the simplest rationals with small
+citations, N'" = N„" —N~'". Since there is, by as-        values of m and p&, where the fluid densities are
+sumption, a gap for making particle-plus-hole             highest, and hence short-range repulsion effects
+excitations, the lowest-energy states will be-            strongest. What is so far missing is a calcula-
+long to a manifold of purely hole states (N") 0)          tional scheme f or the dir ect determination of
+or purely particle states (N'"&0), separated by           zvhet&e& a given fluid state exists for a given in-
+a gap from higher-energy states. If the interac-          teraction potential, e.g. , the Coulomb interaction.
+tion energy of the excitations is small compared          The new formalism based on a spherical geome-
+to this energy gap, the problem of constructing           try may simplify this task. From a variational
+the collective ground state of the excitation fluid                    '
+                                                          viewpoint, the correlation energy of +„~ ' and its
+is precisely analogous to the original problem of         excitations      A„(a,p) tE'~' ' must be determined;
+constructing the ground state of the electron fluid,      this reduces to (i) the determination of the ex-
+                                                                                                                             607
+VOLUME   51, NUMBER 7              PHYSICAL          REVIEW LETTERS                               15 AUcUsT 1983
+
+
+pansion coefficients    VJ   of the interaction poten-   invaluable   in the development    of the above ideas.
+tial, and (ii) analysis of the wave functions to de-
+termine the relative weights of the components              K. v. Klitzing, G. Dorda, and M. Pepper, Phys. Hev.
+with a given pair angular momentum 4;, Pro-              Lett. 45, 494 (1980); D. C. Tsui and A. C. Gossard,
+gress may be possible in this formalism. Beyond          Appl. Phys, Lett. 37, 550 (1981).
+                                                           ~D. C. Tsui, H. L. Stormer, and A. C. Gossard, Phys,
+the variational approach, the problem has been
+reduced to a generalized version of an infinite-         Rev. I ett. 48, 1559 (1982); H. L. Stormer et al. , Phys.
+                                                         Hev. Lett. 50, 1953 (1983).
+coordination Heisenberg problem involving N                3I . Bonsall and A. A. Maradudin, Phys. Rev. B 15,
+spin-S objects, and direct numerical calculation         1959 (1977); D. Yoshioka and H. Fukuyama, J. Phys.
+of the low-lying energy levels at an increasing          Soc. Jpn. 47, 394 (1979); D. Yoshioka and P. A. Lee,
+sequence of values of N with S = S(N;m,      p„..  .,    Phys. Rev. B 27, 4986 (1983); K. Maki and X. Zotos,
+p„),  coupled  with a finite-size scaling analysis       to be published.
+of how the gap behaves as N- ~, may prove pos-             4R. B. Laughlin, Phys. Hev. Lett. 50, 1395 {1983).
+                                                           5D. Yoshioka, B. I. Halperin, and P. A. Lee, Phys.
+sible at simple rationals. It may be remarked
+                                                         Rev. Lett. 50, 1219 (1983).
+that, in this geometry, the gapless Wigner lattice        6P. A. M. Dirac, Proc. Roy. Soc. London, Ser. A
+would also derive from an isotropic state I     „, =0    133, 60 {1931).
+as lV- ~: The sphere cannot be tiled with a tri-            7The convention used here is that negative-charge
+angular lattice without introducing disclination         coherent single-particle states (electrons, "particles" )
+defects; these will be mobile, and will restore          transform contraf, rediently under rotations, while
+translational and rotational invariance.                 positive-charge states {"holes" ) transform cog~edient-
+   This work was brought to conclusion during a          ly (L points &may from their position).
+                                                             The possibility of a hole fluid is raised, along with
+stay at the I aboratoire de Physique des Solides,        other suggestions such as a fluid of electron pairs, in
+Universite Paris-Sud, Orsay, and the hospitality         a discussion of how Laughlin's wave functions might
+and support of R. Jullien and Professor J. Friedel       be generalized to other rational values of p by B. I.
+is gratefully acknowledged. The assistance of            Halperin, to be published.
+M. Kolb in numerical study of the case N =4 was             ~R. B. Laughlin, Phys. Hev. B 23, 5632 (1981).
+
+
+
+
+608
+

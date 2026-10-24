@@ -1,0 +1,1102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Einstein's 1916 foundation of general relativity.">
+  <title>The Foundation of the General Theory of Relativity — The Logical Anatomy of Einstein 1916</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 045</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · General relativity</p>
+      <h1>The Foundation of the General Theory of Relativity</h1>
+      <p class="subtitle">
+        The logical anatomy of extended relativity, coincidence covariance,
+        metric geometry, geodesic motion, vacuum curvature, sourced field
+        equations, conservation, material equations, the Newtonian limit,
+        and static predictions
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Albert Einstein</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.Einstein1916</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">Observable-cause and accelerated-frame arguments motivate extended relativity and a theory of gravitation. Rotating rods and clocks motivate coordinate labels rather than direct global measurements; preservation of coincidences under admissible one-to-one, continuous reexpressions supports generally covariant law form; local special relativity identifies the metric with line element, rod-and-clock geometry, and gravitation. Local straight motion yields the metric geodesic equation, whose general validity is an author-qualified extension. Separate curvature and contraction calculations support a nonflat vacuum equation. Matter energy, mass–energy identity, universal gravitation of energy, a unimodular coordinate condition, and a source calculation yield the trace-adjusted sourced equation; relativity alone does not select this insertion, and conservation validates it only afterward. Frictionless-fluid data plus the inherited covariant matter balance specialize equation (57a) to relativistic Euler motion; electromagnetic potential, field, metric raising, and current produce generalized Maxwell systems, a field-current force density, and electromagnetic energy balance, while a separate free-charge condition recovers the matter balance and matter ontology remains open. A controlled weak, slow, quasi-static limit recovers Newtonian motion and Poisson gravity. A first-order point-mass calculation gives rod and clock effects, stellar redshift with an unresolved test, 1.7-arcsecond solar deflection, and 43 arcseconds per century of Mercury perihelion advance.</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">10 routes · 71 semantic claims · 21 formal countermodels · multiple shared semantic bridges · explicit author assumption, coordinate scope, approximation layers, imported result, and open evidence</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization separates ten routes. The physical-motivation
+          route combines two arguments. A rotating-body assessment requires an
+          observable cause, rejects observable absolute Galilean space, and allows
+          distant matter to supply the cause; it concludes that no reference system
+          is preferred a priori. An accelerated-frame assessment combines inertial
+          coordinates, relative acceleration, and composition-independent free fall
+          to give equal physical standing to accelerated and gravitational
+          descriptions. A paper-local extension calculation turns these outputs into
+          the extended relativity postulate and the need for a gravity theory.
+        </p>
+        <p>
+          The independent covariance-and-metric route begins with rotating rods and
+          clocks. A controlled rotating setup and imported Lorentz calculation deny
+          direct global coordinate meaning to rods and identical clocks. Coordinates
+          are instead event labels, and experience is reduced to coincidences. An
+          interpretive covariance calculation says admissible one-to-one,
+          continuous reexpressions preserve those coincidences and therefore supports
+          generally covariant law form. The source leaves further admissibility
+          restrictions undiscussed, so those two conditions are retained as scope
+          rather than made into an exhaustive definition. Local special relativity
+          and an invariant line element,
+          together with a deferred metric calculation, make one metric represent the
+          line element, determine rod and clock measurements, describe the
+          gravitational field, and determine spacetime geometry.
+        </p>
+        <p>
+          Two routes descend from this metric meaning. Local straight free motion is
+          transformed into a metric geodesic, the explicit metric geodesic equation,
+          gravitational connection, and composition-independent motion. Extension to
+          general gravitational fields is retained as the author’s “very natural”
+          assumption, not as an output of the local calculation. Independently, a
+          physical metric, curvature construction, and contraction calculation
+          produce curvature and contracted curvature while retaining the displayed
+          equation-(44) component decomposition. Matter absence, a second-order
+          highest-derivative criterion, minimum arbitrariness, and a deferred
+          selection calculation then yield a vacuum equation that still permits
+          nonflat fields.
+        </p>
+        <p>
+          The sourced route adds a matter energy tensor, mass–energy identity, and
+          the physical premise that all energy gravitates. In coordinates satisfying
+          the encoded condition √(−g)=1, a deferred calculation selects the
+          trace-adjusted matter source and the sourced equation. The statement that
+          relativity alone does not justify source insertion is an independent
+          interpretive conclusion; it is not manufactured by the calculation.
+          Conservation is a later route, not a premise smuggled into field-equation
+          selection. Its separate divergence calculation constructs a coordinate-
+          dependent matter-plus-gravity energy complex, makes its ordinary divergence
+          vanish in the selected coordinates, gives covariant matter divergence,
+          gravitational energy–momentum exchange, and matter-process constraints,
+          and thereby validates the selected equation.
+        </p>
+        <p>
+          Two paper-local material routes retain the original §§19–20 examples.
+          A frictionless adiabatic-fluid setup keeps pressure, density, equation
+          of state, normalized four-velocity, the displayed energy-tensor form,
+          and the coordinate condition explicit. Its calculation separately
+          consumes the covariant matter balance certified by the preceding
+          conservation route and specializes equation (57a) to relativistic
+          Euler motion.
+          Separately, an electromagnetic potential defines a field strength, the
+          metric raises its indices, and a current enters the generalized Maxwell
+          systems. The covariant formula bundle retains equations (59), (60), (62),
+          (63), (65), (66), and (66a), while a second bundle retains the
+          three-dimensional dictionary (61), (60b), (64), (63a), and (65a)
+          before the supplied calculation identifies their named Maxwell,
+          force-balance, and Maxwell-Poynting outputs. A separate free-charge premise
+          makes the force density vanish and only then recovers the matter balance.
+          Einstein's statement that relativity does not settle the narrow nature of
+          matter remains an open-scope conclusion.
+        </p>
+        <p>
+          The Newtonian route joins general geodesic motion and the sourced equation.
+          Weak metric deviation, an isolated finite source, slow test motion,
+          quasi-static matter, density dominance, and first-order truncation feed a
+          deferred calculation that recovers Newtonian motion, the Poisson equation,
+          the Newton coupling, and Newtonian gravity. The final point-mass route adds
+          another controlled first-order solution and a supplied calculation. It
+          predicts radial rod contraction, unchanged tangential rod length, slower
+          clocks near the source, stellar redshift with an inconclusive empirical
+          status, 1.7 arcseconds of solar-limb deflection, and the imported 43-
+          arcsecond-per-century Mercury perihelion result with matching residual.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement, dependency,
+        equation-level paraphrase, and epistemic qualifier in this edition is taken
+        only from <code>Einstein1916.lean</code>, <code>SourceMap.lean</code>, and
+        <code>Coverage.lean</code>. Equations (44)-(47), (52)-(53), and the
+        covariant electromagnetic equations (59), (60), (62), (63), (65), (66),
+        and (66a), and their separate three-dimensional dictionary (61), (60b),
+        (64), (63a), and (65a) are value-level formula propositions with
+        coordinate-point dependence, Einstein's sign convention, and imported
+        coordinate derivatives and sums; tensor construction, equation selection,
+        divergence, limiting, and observable calculations remain named hypotheses
+        with their exact outputs.
+        Those implication-valued source
+        contracts enter independently; result steps are where they are applied to
+        local setups and certified predecessor outputs. No claim, formula, or later
+        refinement beyond these Lean files is introduced.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#motivation">2 · Relativity motivation</a>
+      <a href="#covariance-metric">3 · Covariance and metric</a>
+      <a href="#motion-vacuum">4 · Motion and vacuum</a>
+      <a href="#sourced-equation">5 · Sourced equation</a>
+      <a href="#conservation">6 · Conservation and matter</a>
+      <a href="#material-phenomena">7 · Material phenomena</a>
+      <a href="#limits-predictions">8 · Limits and predictions</a>
+      <a href="#shared-semantics">9 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>Covariance, dynamics, source selection, and observation are separate inferential layers</h2>
+        </div>
+
+        <p class="lead dropcap">
+          Physical motivation and covariance/metric meaning are independent routes.
+          Geodesic motion and vacuum curvature branch from the metric route. The
+          sourced equation grows from vacuum selection but requires additional
+          physical and coordinate inputs. Conservation validates the equation only
+          downstream. Fluid and electromagnetic material laws are separate
+          specializations, not consequences of covariance by name. Newtonian
+          recovery joins the geodesic and sourced branches;
+          static predictions are last and retain their own approximation and evidence
+          statuses.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy"><strong>Physical motivation</strong><span>no a priori preferred frames · accelerated/gravitational description equivalence · extended relativity · gravity theory required</span></div>
+          <div class="route-independent">
+            <div class="route-node mode"><strong>Operational covariance and metric</strong><span>rotating rods/clocks · coincidence argument · generally covariant law · metric unifies gravity and geometry</span></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ two metric branches</div>
+          <div class="route-node extension"><strong>Motion and vacuum geometry</strong><span>local geodesic calculation + author extension &nbsp;│&nbsp; curvature + contraction + vacuum selection</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary"><strong>Sourced equation and later conservation</strong><span>matter energy · all energy gravitates · √(−g)=1 · trace adjustment · coordinate-scoped total complex · exchange and matter constraints</span></div>
+          <div class="route-independent">
+            <div class="route-node extension"><strong>Material phenomena</strong><span>fluid tensor → relativistic Euler motion &nbsp;│&nbsp; potential + metric + current → Maxwell systems, force balance, free-charge reduction</span></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ join with general motion</div>
+          <div class="route-node mode"><strong>Controlled Newtonian limit</strong><span>weak · isolated · slow · quasi-static · density-dominated · first-order truncation</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary"><strong>Static first-order predictions</strong><span>rods and clocks · redshift with open test · 1.7″ deflection · 43″/century perihelion advance</span></div>
+          <figcaption id="route-caption">
+            Figure 1. The ten source-mapped routes. In particular, covariance does
+            not select the sourced equation, and the sourced equation does not use
+            its later conservation validation as a premise.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>Retained qualification</th></tr></thead>
+          <tbody>
+            <tr><td>Observable causes and accelerated frames to extended relativity</td><td><span class="status interpretation">physical and interpretive motivation</span></td><td>The route motivates a postulate and the need for gravity theory.</td></tr>
+            <tr><td>Rotating measurements to loss of direct global coordinates</td><td><span class="status approximation">controlled setup + imported Lorentz calculation</span></td><td>The conclusion concerns global rod/clock coordinate meaning.</td></tr>
+            <tr><td>Coincidences to general covariance</td><td><span class="status interpretation">interpretive covariance calculation</span></td><td>Covariant law form does not uniquely select dynamics.</td></tr>
+            <tr><td>Local straight motion to local geodesic equation</td><td><span class="status deferred">deferred coordinate calculation</span></td><td>The explicit metric equation is an output separate from the geodesic label.</td></tr>
+            <tr><td>Local result to general geodesic motion</td><td><span class="status expectation">author-qualified natural extension</span></td><td>General validity is assumed, not derived from the local chart.</td></tr>
+            <tr><td>Metric connection to curvature and contraction</td><td><span class="status deferred">two separate calculations</span></td><td>A physical metric performs neither calculation by itself.</td></tr>
+            <tr><td>Vacuum criteria to vacuum equation</td><td><span class="status deferred">equation-selection calculation</span></td><td>Nonflat vacuum fields remain allowed.</td></tr>
+            <tr><td>Energy gravitation to sourced equation</td><td><span class="status paper-derivation">physical input + coordinate definition + deferred calculation</span></td><td>Trace adjustment and coordinate scope remain explicit; relativity alone is insufficient.</td></tr>
+            <tr><td>Sourced equation to conservation and exchange</td><td><span class="status deferred">later divergence calculation</span></td><td>Total ordinary divergence is coordinate-scoped and combines matter with gravity.</td></tr>
+            <tr><td>Fluid tensor and balance to Euler motion</td><td><span class="status deferred">paper-local specialization</span></td><td>Pressure, density, equation of state, velocity normalization, and tensor form remain explicit.</td></tr>
+            <tr><td>Potential and metric to Maxwell systems, force balance, and free-charge reduction</td><td><span class="status deferred">paper-local construction</span></td><td>The matter-basis question remains open rather than becoming a unification theorem.</td></tr>
+            <tr><td>Relativistic equations to Newtonian gravity</td><td><span class="status approximation">controlled approximation + deferred calculation</span></td><td>All six limiting premises are required.</td></tr>
+            <tr><td>Static solution to observables</td><td><span class="status approximation">first-order calculation</span></td><td>Redshift evidence remains open; perihelion is imported; deflection is controlled.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="motivation">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>Two physical arguments motivate extended relativity and a theory of gravitation</h2>
+        </div>
+
+        <p class="lead">
+          The reference-system argument starts from differently shaped rotating
+          bodies, a demand for an observable cause, the nonobservability of absolute
+          Galilean space, and the possibility that distant matter supplies the cause.
+          Its assessment concludes that no arbitrarily moving reference system may
+          be preferred a priori.
+        </p>
+
+        <p>
+          The accelerated-frame argument starts from inertial coordinates, a frame
+          accelerated relative to them, and universal free fall in a selected trial
+          and region. A physical assessment interprets the accelerated description as
+          gravity and grants equal physical standing to the inertial/accelerated and
+          gravitational descriptions.
+        </p>
+
+        <div class="equation" id="eq-motivation">
+          observable-cause assessment
+          ⇒ no a priori preferred reference systems,
+          <br>
+          universal free fall + accelerated-frame assessment
+          ⇒ accelerated/gravitational description equivalence,
+          <br>
+          both outputs + extension calculation
+          ⇒ extended relativity postulate and gravity theory required.
+          <span class="condition">paper-local motivational composition, not a tensor-field calculation</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Extended-relativity motivation theorem</span><span class="status interpretation">physical motivations composed</span></div>
+          <p>The rotating-reference and accelerated-frame inputs jointly establish the extended postulate and necessity of a gravity theory.</p>
+          <span class="source-anchor"><code>observable_causes_and_accelerated_frames_motivate_extended_relativity</code> · Annalen der Physik pp. 771–773</span>
+        </div>
+
+        <p>
+          Composition-independent free fall separately realizes the paper’s
+          nonvacuous weak-equivalence semantics. The universal law remains
+          available through <code>composition_independent_free_fall_realizes_weak_equivalence</code>;
+          an explicit pair of distinct test bodies in one trial and region lets
+          <code>composition_independent_free_fall_realizes_nonvacuous_weak_equivalence</code>
+          exhibit an actual equal-fall comparison. This does not, by itself,
+          establish full Einstein equivalence or select the later field equation.
+        </p>
+      </section>
+
+      <section id="covariance-metric">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>Coincidences support covariance, while local measurement gives the metric physical meaning</h2>
+        </div>
+
+        <p class="lead">
+          A rotating-disk setup and imported contraction/clock-rate calculation deny
+          Euclidean rod geometry, a global time from identical clocks, and direct
+          rod-and-clock meaning for the rotating coordinates. Coordinates therefore
+          function as event labels. If experience is reduced to coincidences and
+          admissible coordinate substitutions preserve them, and every admitted
+          substitution retains one-to-one correspondence and continuity, the
+          supplied covariance calculation makes the selected law covariant. The
+          paper leaves any further admissibility restrictions undiscussed.
+        </p>
+
+        <div class="equation" id="eq-covariance">
+          coordinates as labels + experience as coincidences
+          <br>
+          + preservation under every admissible one-to-one, continuous reexpression
+          <br>
+          ⇒ the selected law is generally covariant,
+          <br>
+          and law satisfaction transfers between admissible reexpressions.
+          <span class="condition">coincidence argument; covariance is distinct from physical-equation selection</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Coincidence-covariance theorem</span><span class="status interpretation">Lean checked from covariance calculation</span></div>
+          <p>Labels, coincidence reduction, explicit one-to-one-and-continuity scope, and coincidence preservation establish law covariance; an admissible reexpression then preserves satisfaction.</p>
+          <span class="source-anchor"><code>admissible_coordinate_reexpression_retains_one_to_one_and_continuity</code> · <code>coincidence_argument_yields_general_covariance</code> · <code>coincidence_covariance_transfers_law_satisfaction</code> · p. 776 footnote 1 and pp. 776–777</span>
+        </div>
+
+        <p>
+          The metric meaning is a separate local calculation. Local special
+          relativity and an invariant line element are transformed into general
+          coordinates. The output gives one metric four roles.
+        </p>
+
+        <div class="equation" id="eq-metric-meaning">
+          local special relativity + invariant line element + metric calculation
+          <br>
+          ⇒ metric represents the line element,
+          determines rod/clock measurements,
+          describes gravity,
+          and determines spacetime geometry.
+          <span class="condition">equations (1)–(3), with all four outputs explicit</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Metric-identification theorem</span><span class="status paper-derivation">local setup + deferred calculation</span></div>
+          <p>The local inputs and metric calculation establish the joint gravitational, geometrical, and measurement meaning.</p>
+          <span class="source-anchor"><code>local_special_relativity_identifies_metric_as_gravity_and_geometry</code> · journal pp. 777–779</span>
+        </div>
+
+        <p>
+          Detected curvature excludes global flatness by
+          <code>detected_curvature_excludes_global_flatness</code>. Conversely, local
+          inertial behavior does not imply global flatness; Appendix B records the
+          formal counterexample.
+        </p>
+      </section>
+
+      <section id="motion-vacuum">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>The metric governs both free motion and vacuum curvature through separate calculations</h2>
+        </div>
+
+        <p class="lead">
+          In a local inertial region, a free body moves straight and uniformly. The
+          coordinate-conversion calculation turns this into a geodesic relative to
+          the selected metric, proves satisfaction of the explicit metric geodesic
+          equation, identifies the metric connection with the gravitational field,
+          and makes the motion independent of body composition. The same local
+          calculation now also retains Einstein's equation-(45) minus-sign
+          convention for Gamma and the equation-(46) component acceleration sum,
+          evaluated at the worldline's coordinate point.
+        </p>
+
+        <div class="equation" id="eq-geodesic">
+          local inertial straight motion
+          + local geodesic calculation
+          <br>
+          ⇒ metric geodesic + explicit metric motion equation
+          + gravitational connection + composition independence,
+          <br>
+          Γ<sup>τ</sup><sub>μν</sub> = -{μν \ τ},
+          &nbsp; d<sup>2</sup>x<sup>τ</sup>/ds<sup>2</sup>
+          = Σ<sub>μ,ν</sub> Γ<sup>τ</sup><sub>μν</sub>
+          (dx<sup>μ</sup>/ds)(dx<sup>ν</sup>/ds),
+          <br>
+          general free-body geodesic motion follows only through the separate extension.
+          <span class="condition">local equations (45)-(46) plus an author-qualified generalization</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Local and general motion theorems</span><span class="status expectation">calculation followed by author extension</span></div>
+          <p>The local theorem supplies four qualitative outputs and separately projects the value-level equations (45)-(46); the general theorem consumes a separately named extension premise.</p>
+          <span class="source-anchor"><code>local_straight_motion_yields_metric_geodesic_equation</code> · <code>local_straight_motion_retains_equations_forty_five_through_forty_six</code> · <code>natural_geodesic_extension_yields_general_free_motion</code> · journal pp. 801–802</span>
+        </div>
+
+        <p>
+          Vacuum dynamics begins with a physical metric but still needs two
+          mathematical calculations: construction of curvature from the metric
+          connection and contraction of that already constructed curvature. Only
+          after both does vacuum selection apply.
+        </p>
+
+        <div class="equation" id="eq-vacuum">
+          physical metric → metric connection
+          <br>
+          + curvature construction → curvature tensor
+          <br>
+          + contraction calculation → contracted curvature,
+          <br>
+          B<sub>μν</sub> = Σ<sub>ρ</sub>B<sup>ρ</sup><sub>μνρ</sub>
+          = R<sub>μν</sub> + S<sub>μν</sub>,
+          &nbsp; R<sub>μν</sub> = -Σ<sub>α</sub>∂<sub>α</sub>{μν &#92; α}
+          + Σ<sub>α,β</sub>{μα &#92; β}{νβ &#92; α},
+          <br>
+          S<sub>μν</sub> = ∂<sub>μ</sub>∂<sub>ν</sub>log√(-g)
+          - Σ<sub>α</sub>{μν &#92; α}∂<sub>α</sub>log√(-g),
+          <br>
+          matter absent + coordinate choice √(-g)=1
+          + second-order criterion + minimum arbitrariness
+          + vacuum selection
+          <br>
+          ⇒ Σ<sub>α</sub>∂<sub>α</sub>Γ<sup>α</sup><sub>μν</sub>
+          + Σ<sub>α,β</sub>Γ<sup>α</sup><sub>μβ</sub>Γ<sup>β</sup><sub>να</sub> = 0,
+          B<sub>μν</sub> = 0, selected vacuum equation, and nonflat vacuum fields allowed.
+          <span class="condition">equations (42)–(44), equation (47), and the section-14 selection route</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Vacuum-equation theorem</span><span class="status deferred">construction, contraction, and selection calculations</span></div>
+          <p>The contraction theorem retains the upper-to-last-lower index trace and its equation-(44) evaluation. The vacuum selection consumes that formula. The certified route exports both contracted-curvature zero and equation (47), with its unimodular coordinate scope, without requiring the full Riemann tensor to vanish.</p>
+          <span class="source-anchor"><code>constructed_curvature_retains_equation_forty_four</code> · <code>vacuum_selection_retains_equation_forty_seven</code> · <code>physical_metric_yields_connection_curvature_chain</code> · <code>vacuum_equation_allows_nonflat_gravitational_fields</code> · journal pp. 799–804</span>
+        </div>
+        <p>The shared exact metric-jet implementation makes these distinctions computational. A Lorentzian normal-coordinate witness has zero connection at the selected point and zero contracted curvature, but tidal components <code>(-2,1,1)</code>. A flat spherical-coordinate witness has a nonzero Christoffel coefficient and cancelling R<sub>00</sub>=2, S<sub>00</sub>=-2. Its determinant equals <code>-1</code> at the point, but its radial log-volume derivative is <code>2</code>, so the chart-wide unimodular reduction does not follow. A coherent flat Euclidean metric separately fails the genuine Lorentzian-signature condition. These are pointwise geometry controls, not global spacetime-existence theorems.</p>
+        <span class="source-anchor"><code>certified_vacuum_route_retains_original_curvature_formulas</code> · <code>pointwise_vacuum_realizes_original_shared_geometry</code> · <code>unit_determinant_at_a_point_does_not_remove_S_term</code></span>
+      </section>
+
+      <section id="sourced-equation">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>The matter source requires physical input, coordinate scope, trace adjustment, and a selected calculation</h2>
+        </div>
+
+        <p class="lead">
+          The source setup supplies a matter energy tensor, identifies inertial mass
+          with energy, and asserts that all energy gravitates. The displayed
+          calculation reuses the coordinate condition √(−g)=1 already selected
+          in the vacuum route. Its
+          outputs are the trace-adjusted source, the mixed and covariant
+          component formulas of equations (52)–(53), and satisfaction of the
+          selected sourced field equation.
+        </p>
+
+        <div class="equation" id="eq-sourced">
+          ∂<sub>α</sub>(g<sup>σβ</sup>Γ<sup>α</sup><sub>μβ</sub>)
+          = −κ[(t<sub>μ</sub><sup>σ</sup> + T<sub>μ</sub><sup>σ</sup>)
+          − ½δ<sub>μ</sub><sup>σ</sup>(t + T)],
+          <br>
+          √(−g)=1,
+          <br>
+          ∂<sub>α</sub>Γ<sup>α</sup><sub>μν</sub>
+          + Γ<sup>α</sup><sub>μβ</sub>Γ<sup>β</sup><sub>να</sub>
+          = −κ(T<sub>μν</sub> − ½g<sub>μν</sub>T).
+          <span class="condition">direct rendering of <code>EquationFiftyTwoMixedSourcedComponentFormulaAt</code> and <code>EquationFiftyThreeCovariantSourcedComponentFormulaAt</code>; coordinate derivatives, sums, and tensor construction remain imported</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Sourced-equation theorem</span><span class="status paper-derivation">non-relativity physics + definition + deferred calculation</span></div>
+          <p>The physical source premises, inherited coordinate condition, and calculation establish trace adjustment, the explicit equation-(52)/(53) bundle, and the selected equation, while retaining that source insertion does not follow from relativity alone. <code>sourced_equation_calculation_retains_equations_fifty_two_through_fifty_three</code> projects the displayed formulas without proving the imported tensor calculus.</p>
+          <span class="source-anchor"><code>energy_gravitation_proposes_sourced_equation</code> · journal pp. 807–808</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>Four separations enforced by Lean</h3>
+          <p><code>relativity_insufficiency_is_not_an_output_of_the_sourced_calculation</code> keeps the “relativity alone is insufficient” claim independent of the calculation. <code>sourced_equation_retains_coordinate_scope_and_trace_adjustment</code> preserves both √(−g)=1 scope and the trace term. <code>named_sourced_equation_does_not_supply_equations_fifty_two_through_fifty_three</code> blocks a field-equation label from manufacturing the displayed values. The older countermodels still show that universal energy coupling does not uniquely choose an equation and does not supply trace adjustment.</p>
+        </div>
+      </section>
+
+      <section id="conservation">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>Conservation validates the selected equation downstream and remains coordinate-aware</h2>
+        </div>
+
+        <p class="lead">
+          The conservation calculation assumes the selected sourced equation and the
+          same unimodular coordinate condition. It constructs a total complex from
+          matter energy and gravitational energy, then derives both its coordinate-
+          scoped ordinary divergence law and covariant matter-energy divergence
+          as separate outputs.
+        </p>
+
+        <div class="equation" id="eq-conservation">
+          sourced equation + √(−g)=1 + divergence calculation
+          <br>
+          ⇒ total complex = matter + gravitational contribution,
+          <br>
+          ordinary divergence of total complex vanishes in selected coordinates,
+          <br>
+          matter energy–momentum is covariantly divergence-free,
+          gravitational field exchanges energy–momentum with matter,
+          and field equations constrain matter dynamics.
+          <span class="condition">equations (52)–(57a); ordinary total conservation is not coordinate-free</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Conservation-and-exchange theorem</span><span class="status deferred">later divergence calculation</span></div>
+          <p>The selected equation, coordinate condition, and conservation calculation establish all five outputs.</p>
+          <span class="source-anchor"><code>sourced_field_equation_yields_conservation_and_matter_exchange</code> · journal pp. 808–810</span>
+        </div>
+
+        <div class="equation" id="eq-coordinate-volume-balance">
+          J<sup>σ</sup><sub>μ</sub>(x) = t<sup>σ</sup><sub>μ</sub>(x) + T<sup>σ</sup><sub>μ</sub>(x),
+          Σ<sub>σ</sub>∂<sub>σ</sub>J<sup>σ</sup><sub>μ</sub> = 0,
+          <br>
+          Q<sub>μ</sub>(t) = ∫<sub>V</sub>J<sup>4</sup><sub>μ</sub>(x,t) dV,
+          dQ<sub>μ</sub>/dt = ∫<sub>∂V</sub>Σ<sub>i=1..3</sub>J<sup>i</sup><sub>μ</sub> n<sup>in</sup><sub>i</sub> dS.
+          <span class="condition">Equation (49a), reused after (56): fixed volume, actual current components, inward normals, and explicit analytic inputs.</span>
+        </div>
+        <p>The conservation proof now differentiates actual coordinate functions. The potential in (52a) is constructed from the same metric and connection components; its double-divergence identity (55) remains a separate mathematical input. With nonzero κ and regular current on a nonempty coordinate domain, the differentiated sourced equation gives the local divergence law. No abstract divergence-free flag supplies the conclusion.</p>
+        <p>The coordinate derivative, divergence, and regularity operations now come from the same shared conservation API used by Noether's finite currents. <code>metric_identity_realizes_nonvacuous_coordinate_balance</code> derives its shared result from Einstein's own metric identity and differentiated field equation. This extraction identifies neither their physical current constructions nor their transformation properties; the volume and boundary argument below remains separate.</p>
+        <p>The certified <code>totalConservation</code> claim also retains the conditional volume-boundary balance above. Its Lean charge and flux are integrals of the same current; integrability, differentiation under the integral, and the selected Gauss calculation are explicit premises. Reversing the normals reverses the sign. Zero boundary flux throughout an interval makes the enclosed charge constant; local balance alone does not.</p>
+        <p>Four typed counterexamples distinguish these steps: zero coupling does not constrain a growing current; a differentiated equation with an arbitrary potential does not supply identity (55); a divergence-free affine current can increase the unit-volume charge; assigning zero surface data does not establish the required Gauss calculation. The last two are current-level controls, not claimed solutions of Einstein's metric equations. A separate client realizes nonzero stationary volume charge and uses the public balance and interval-conservation theorems without importing those counterexamples.</p>
+        <span class="source-anchor"><code>certified_total_conservation_retains_volume_balance</code> · <code>local_balance_and_integral_inputs_give_equation_49a</code> · <code>zero_flux_throughout_interval_makes_charge_constant</code> · journal pp. 806, 808–809</span>
+
+        <p>
+          Conservation is a reason for validating the selection, not an input to its
+          original derivation. This is formalized by
+          <code>sourced_equation_does_not_preempt_conservation_calculation</code> and
+          <code>sourced_equation_and_conservation_validate_selection</code>. Ordinary
+          matter-energy conservation requires an absent gravitational field and a
+          separate reduction bridge, as stated by
+          <code>ordinary_matter_conservation_requires_absent_gravitational_exchange</code>.
+        </p>
+      </section>
+
+      <section id="material-phenomena">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>Fluid dynamics and electromagnetism are explicit material specializations, not a solved matter ontology</h2>
+        </div>
+
+        <p class="lead">
+          Einstein does not jump directly from the matter-balance equation to the
+          Newtonian limit. Section 19 inserts the frictionless adiabatic-fluid
+          tensor into equation (57a). The setup keeps pressure, density, their
+          equation of state, a normalized four-velocity, the metric, the selected
+          coordinate condition, and the displayed tensor separate. The
+          hydrodynamic calculation then consumes the covariant matter balance
+          certified by the earlier conservation route before it can produce Euler
+          motion.
+        </p>
+
+        <div class="equation" id="eq-fluid-material">
+          frictionless adiabatic fluid + pressure/density relation
+          + normalized four-velocity + displayed fluid tensor
+          + √(−g)=1 + inherited covariant matter balance
+          <br>
+          ⇒ equation (57a) specializes to relativistic Euler motion
+          determined with the equation of state.
+          <span class="condition">the fluid model is not inferred from generic conservation alone</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Relativistic Euler specialization theorem</span><span class="status deferred">paper-local calculation</span></div>
+          <p>The fluid setup, inherited covariant balance, and supplied hydrodynamic calculation retain both the balance-to-Euler specialization and the determined fluid motion.</p>
+          <span class="source-anchor"><code>fluid_tensor_and_covariant_balance_yield_general_relativistic_euler_motion</code> · journal pp. 811–812</span>
+        </div>
+
+        <p>
+          Section 20 is a different specialization. A potential defines the field
+          strength; the metric raises field indices; and a current remains explicit.
+          The Lean route first retains the covariant displayed formulas, including
+          the imported derivative laws needed for Einstein's stated passage from
+          (59) to (60), then retains the separate h/e component dictionary and
+          three-dimensional vector rewritings, and only then applies the calculation
+          to the named Maxwell, force-balance, and Poynting outputs. Einstein then
+          adds a separate free-charge condition: only after the force density
+          vanishes does equation (66) become equivalent to the matter-balance
+          equations (57) and (57a).
+        </p>
+
+        <div class="equation" id="eq-electromagnetic-material">
+          F<sub>ρσ</sub> =
+          ∂<sub>σ</sub>φ<sub>ρ</sub> − ∂<sub>ρ</sub>φ<sub>σ</sub>,
+          <br>
+          ∂<sub>τ</sub>F<sub>ρσ</sub>
+          + ∂<sub>ρ</sub>F<sub>στ</sub>
+          + ∂<sub>σ</sub>F<sub>τρ</sub> = 0,
+          <br>
+          F<sup>μν</sup> =
+          g<sup>μα</sup>g<sup>νβ</sup>F<sub>αβ</sub>,
+          &nbsp; ∂<sub>ν</sub>F<sup>μν</sup> = J<sup>μ</sup>,
+          <br>
+          x<sub>σ</sub> = F<sub>σμ</sub>J<sup>μ</sup>,
+          <br>
+          T<sub>σ</sub><sup>ν</sup> =
+          −F<sub>σα</sub>F<sup>να</sup>
+          + ¼δ<sub>σ</sub><sup>ν</sup>F<sub>αβ</sub>F<sup>αβ</sup>,
+          <br>
+          x<sub>σ</sub> =
+          ∂<sub>ν</sub>T<sub>σ</sub><sup>ν</sup>
+          − ½g<sup>τμ</sup>(∂<sub>σ</sub>g<sub>μν</sub>)
+          T<sub>τ</sub><sup>ν</sup>,
+          &nbsp; √(−g)=1.
+          <span class="condition">direct rendering of <code>CovariantElectromagneticFormulaBundleAt</code>; coordinate derivatives, component sums, and the tensor-algebra step behind (66) remain imported</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="equation" id="eq-electromagnetic-dictionary">
+          F<sub>23</sub>=h<sub>x</sub>,
+          F<sub>31</sub>=h<sub>y</sub>,
+          F<sub>12</sub>=h<sub>z</sub>,
+          &nbsp;
+          F<sub>14</sub>=e<sub>x</sub>,
+          F<sub>24</sub>=e<sub>y</sub>,
+          F<sub>34</sub>=e<sub>z</sub>,
+          <br>
+          ∂<sub>t</sub>h + rot e = 0,
+          &nbsp; div h = 0,
+          <br>
+          F<sup>23</sup>=h′<sub>x</sub>,
+          F<sup>31</sup>=h′<sub>y</sub>,
+          F<sup>12</sup>=h′<sub>z</sub>,
+          &nbsp;
+          F<sup>14</sup>=−e′<sub>x</sub>,
+          F<sup>24</sup>=−e′<sub>y</sub>,
+          F<sup>34</sup>=−e′<sub>z</sub>,
+          <br>
+          special-relativistic metric ⇒ h′=h and e′=e,
+          <br>
+          J<sup>1</sup>=i<sub>x</sub>,
+          J<sup>2</sup>=i<sub>y</sub>,
+          J<sup>3</sup>=i<sub>z</sub>,
+          J<sup>4</sup>=ρ,
+          <br>
+          rot h′ − ∂<sub>t</sub>e′ = i,
+          &nbsp; div e′ = ρ,
+          <br>
+          x<sub>spatial</sub> = ρe + [i,h],
+          &nbsp; x<sub>4</sub> = −(i,e).
+          <span class="condition">direct rendering of <code>ThreeDimensionalElectromagneticDictionaryBundleAt</code>, including <code>EquationSixtyFourSpecialRelativisticAgreementAt</code>; curl, divergence, cross product, and dot product remain imported paper-local operations</span>
+          <span class="eqno">(9a)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Covariant Maxwell and force-balance theorem</span><span class="status deferred">paper-local calculation</span></div>
+          <p><code>electromagnetic_calculation_retains_covariant_formula_bundle</code> projects the covariant formulas and <code>electromagnetic_calculation_retains_three_dimensional_dictionary</code> projects the distinct vector dictionary before the general electromagnetic setup and calculation yield both Maxwell systems, the field-current force density, the electromagnetic energy tensor, its force-density balance, and the Maxwell-Poynting limit. <code>equation_fifty_nine_yields_antisymmetric_field</code> checks field antisymmetry from the printed curl, and <code>equation_fifty_nine_and_commuting_partials_yield_equation_sixty</code> checks Einstein's (59)-to-(60) step from explicit derivative laws.</p>
+          <span class="source-anchor"><code>electromagnetic_calculation_retains_covariant_formula_bundle</code> · <code>electromagnetic_calculation_retains_three_dimensional_dictionary</code> · <code>electromagnetic_potential_and_metric_yield_covariant_maxwell_and_force_balance</code> · journal pp. 812–816</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>Formula boundary</h3>
+          <p><code>named_electromagnetic_calculation_does_not_supply_covariant_formula_bundle</code> blocks a calculation label from manufacturing the printed covariant equalities. <code>covariant_electromagnetic_formula_does_not_supply_three_dimensional_dictionary</code> separately blocks the covariant formulas from manufacturing the h/e dictionary; <code>ThreeDimensionalElectromagneticDictionaryBundleAt</code> retains that dictionary explicitly.</p>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Free-charge reduction theorem</span><span class="status interpretation">explicit paper condition</span></div>
+          <p>The separately stated free-charge condition and supplied reduction calculation yield vanishing force density and only then recover the covariant matter balance for the electromagnetic energy tensor.</p>
+          <span class="source-anchor"><code>free_charge_condition_recovers_matter_balance_from_electromagnetic_force_balance</code> · journal pp. 815–816</span>
+        </div>
+
+        <div class="precision-note">
+          <strong>Open matter scope.</strong> The formalization also preserves
+          <code>material_generalization_leaves_matter_nature_and_unification_open</code>:
+          general relativity does not fix the narrow nature of matter, and the
+          electromagnetic-plus-gravitational basis is not established by these
+          examples.
+        </div>
+      </section>
+
+      <section id="limits-predictions">
+        <div class="section-head">
+          <span class="section-number">08</span>
+          <h2>Newtonian recovery and relativistic predictions use different approximation routes</h2>
+        </div>
+
+        <p class="lead">
+          The Newtonian route needs both general geodesic motion and the sourced
+          equation. Its setup contains six independent conditions: weak metric
+          deviation, isolated finite source, slow test-body motion, quasi-static
+          source, matter-density dominance in the energy tensor, and neglect of
+          second and higher orders.
+        </p>
+
+        <div class="equation" id="eq-newtonian">
+          weak + isolated + slow + quasi-static + density-dominated
+          + first-order truncation
+          <br>
+          + Newtonian-limit calculation
+          <br>
+          ⇒ Newtonian motion equation + Poisson equation
+          + coupling matched to Newton’s constant + Newtonian gravity recovered.
+          <span class="condition">controlled approximation and deferred calculation are both retained</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Newtonian-limit theorem</span><span class="status approximation">six-premise controlled reduction</span></div>
+          <p>The complete limiting setup and supplied calculation establish all four classical outputs.</p>
+          <span class="source-anchor"><code>weak_quasistatic_slow_motion_limit_recovers_newtonian_gravity</code> · journal pp. 816–818</span>
+        </div>
+
+        <p>
+          Relativistic observables do not follow from Newtonian agreement. The static
+          route adds a point-mass source, a selected light ray that passes it, a
+          static first-order metric solution, and another calculation.
+        </p>
+
+        <table>
+          <caption class="table-caption">Outputs of the static point-mass calculation</caption>
+          <thead><tr><th>Observable sector</th><th>Encoded output</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Rods</td><td>Radial coordinate contraction; tangential coordinate length unchanged</td><td>First-order paper calculation</td></tr>
+            <tr><td>Clocks</td><td>Clock runs slower near the source</td><td>First-order paper calculation</td></tr>
+            <tr><td>Stellar spectra</td><td>Redshift predicted</td><td>Empirical conclusiveness remains open</td></tr>
+            <tr><td>Solar light ray</td><td>Deflection of 17 tenths = 1.7 arcseconds</td><td>Controlled approximation</td></tr>
+            <tr><td>Mercury orbit</td><td>43 arcseconds per century and matching observed residual</td><td>Imported result</td></tr>
+          </tbody>
+        </table>
+
+        <div class="equation" id="eq-static-predictions">
+          static first-order point-mass solution
+          <br>
+          ⇒ radial rod contraction, unchanged tangential length, slower near-source clock,
+          <br>
+          stellar redshift (test inconclusive),
+          solar deflection = 1.7″,
+          Mercury advance = 43″ per century with matching residual.
+          <span class="condition">the light ray passing the source is an explicit setup premise</span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Static-field prediction theorem</span><span class="status open">approximation + imported orbit result + open redshift evidence</span></div>
+          <p>The point-mass, ray-passage, and metric-solution inputs together with the supplied calculation establish every listed output.</p>
+          <span class="source-anchor"><code>static_point_mass_solution_yields_scoped_observable_predictions</code> · journal pp. 819–822</span>
+        </div>
+
+        <p>
+          The values are data, not inferred from their labels:
+          <code>solarLimbDeflectionPaperValue_is_nonzero</code> proves the encoded
+          deflection is nonzero, while the physical prediction still comes from the
+          static calculation. The countermodel
+          <code>newtonian_limit_agreement_does_not_supply_relativistic_predictions</code>
+          blocks the shortcut from Newtonian recovery to light bending or perihelion
+          advance.
+        </p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head">
+          <span class="section-number">09</span>
+          <h2>Shared semantics expose exactly which parts generalize beyond this paper</h2>
+        </div>
+
+        <p class="lead">
+          The primary Lean file provides several adapters to reusable frameworks. The
+          adapters preserve paper-local objects and do not replace the ten source-
+          mapped routes.
+        </p>
+
+        <table>
+          <caption class="table-caption">Major shared realizations and auxiliary adapters</caption>
+          <thead><tr><th>Shared view</th><th>Paper-local content</th><th>Boundary</th></tr></thead>
+          <tbody>
+            <tr><td>Accelerated-frame gravity</td><td>Inertial/accelerated frames, selected trial and region, universal free fall, motion and description equivalence</td><td>Motivational comparison only</td></tr>
+            <tr><td>Metric unification</td><td>One metric derives rod/clock geometry and local free-motion results in two domains</td><td>General geodesic extension remains separate</td></tr>
+            <tr><td>Vacuum metric dynamics</td><td>Selected metric, vacuum equation, free worldline, and general geodesic bridge</td><td>Matter source is not part of the vacuum model</td></tr>
+            <tr><td>Matter conservation</td><td>Covariant matter balance and reduction to ordinary conservation when gravitational exchange is absent</td><td>Ordinary conservation needs the absence bridge</td></tr>
+            <tr><td>Gravitational frequency shift</td><td>Static point-mass clocks, signal transfer, shift, clock-rate difference, stellar spectrum</td><td>Redshift inconclusiveness remains paper-local evidence</td></tr>
+            <tr><td>Gravitational ray deflection</td><td>Static point-mass ray, metric solution, 1.7-arcsecond nonzero prediction</td><td>Other static observables are not part of this model</td></tr>
+            <tr><td>Covariance, local geometry, and dynamical background adapters</td><td>Law reexpression, local curvature, and a metric governed by and responsive to sources</td><td>Each needs its own explicit bridge premises</td></tr>
+          </tbody>
+        </table>
+
+        <p>The shared source readouts independently retain the equation-(70) temporal metric, equation-(72) clock normalization, and the still-inconclusive redshift test. For the light ray they retain the spatial as well as temporal metric components, equation-(73) null propagation, the Huygens principle explicitly invoked on journal p. 821, and equation-(74)'s full bending. The unrounded prediction is twice the earlier 1911 prediction because the two metric contributions are equal; the separately rounded reports 1.7 and 0.83 arcseconds are not exactly two-to-one. The readout also keeps the plus-sign coordinate-speed expansion printed on p. 822 distinct from the opposite-sign first-order expansion implied by the displayed metric and null condition. The original Jupiter prediction is 0.02 arcseconds, and neither source is credited with a completed eclipse observation.</p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Grounded accelerated-frame theorem</span><span class="status deduction">setup-bounded semantic transfer</span></div>
+          <p>The selected inertial/accelerated comparison and composition-independent free fall ground the represented setup without assuming the assessment outputs. The paper-local assessment separately supplies reproduced gravitational motion and scoped equivalence.</p>
+          <span class="source-anchor"><code>einstein_1916_model_inputs_establish_theory_model_grounding</code> · <code>einstein_1916_route_establishes_theory_model_grounded_accelerated_frame_gravity</code></span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Grounded vacuum metric-dynamics theorem</span><span class="status deduction">vacuum and motion bridges</span></div>
+          <p>A named source-local selected setup grounds the exact physical dynamical metric, vacuum situation, and free worldline without consuming either calculation. Vacuum selection and the author-qualified geodesic extension then establish the output-led result; its direct equations reconstruct both bridges and the complete route.</p>
+          <span class="source-anchor"><code>metric_inputs_realize_shared_selected_vacuum_metric_setup</code> · <code>vacuum_and_geodesic_routes_establish_theory_model_grounded_metric_dynamics</code> · <code>grounded_metric_dynamics_transfers_every_shared_claim</code></span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Source-sensitive vacuum metric-dynamics theorem</span><span class="status paper-derivation">journal pp. 778-779 and 802-804 retained</span></div>
+          <p>The typed 1916 source relation retains metric-as-gravitational-field and spacetime-geometry meaning, covariance, curvature and contraction inputs, matter-free equation selection, and the qualified general geodesic extension. The theorem reconstructs the raw shared route before realizing the source-sensitive structural explanation; it consumes no established shared endpoint or ordinary explanation.</p>
+          <span class="source-anchor"><code>Einstein1916VacuumMetricDynamicsDerivation.metricGravitationalFieldVacuumSelectionAndGeneralGeodesicExtension</code> · <code>einstein1916VacuumMetricDynamicsDerivationObtains</code> · <code>einstein1916_vacuum_metric_source_derivation_makes_shared_route_applicable</code> · <code>metric_field_vacuum_selection_and_general_geodesic_extension_realize_source_structural_vacuum_metric_dynamics_explanation</code></span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Ordinary and source-sensitive matter-conservation explanations</span><span class="status deduction">pre-endpoint structural route</span></div>
+          <p>Covariant matter balance, absence of gravitational exchange, and the explicit reduction to ordinary matter conservation directly realize the ordinary shared structural explanation. The stronger theorem proves the proposition-valued source relation for the typed absent-gravitational-exchange derivation and retains that derivation in the explanation. It consumes no established or nonvacuous endpoint or ordinary explanation and attributes no variational-symmetry origin to Einstein's route.</p>
+          <span class="source-anchor"><code>einstein_source_inputs_realize_structural_balance_conservation_explanation</code> · <code>absent_gravitational_exchange_realizes_source_structural_balance_conservation_explanation</code> · journal pp. 809–810, equations (57)–(57a)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Grounded matter-conservation theorem</span><span class="status deduction">absence-of-exchange reduction</span></div>
+          <p>Covariant balance plus absent gravitational exchange and an explicit reduction bridge establish ordinary matter conservation and transfer the shared claims.</p>
+          <span class="source-anchor"><code>absent_exchange_balance_realizes_theory_model_grounded_conservation</code> · <code>absent_exchange_balance_transfers_every_shared_conservation_claim</code></span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Grounded static-observable bridges</span><span class="status deduction">frequency and ray models</span></div>
+          <p>Separate shared models ground the clock/spectrum and ray-deflection setups in their respective first-order worlds. Frequency grounding uses the point-mass solution, distinct locations, stationary comparison, same-kind clocks, and signal transfer, but no frequency or redshift output. Ray grounding likewise excludes the deflection calculation and nonzero output.</p>
+          <span class="source-anchor"><code>static_point_mass_inputs_realize_shared_selected_frequency_setup</code> · <code>static_metric_route_establishes_theory_model_grounded_frequency_shift</code> · <code>static_metric_route_establishes_theory_model_grounded_ray_deflection</code></span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Ordinary and source-sensitive frequency explanations</span><span class="status deduction">pre-endpoint structural explanation</span></div>
+          <p>The exact static comparison and complete shared route first realize the ordinary explanation without retaining paper provenance. The static point-mass comparison and metric-to-local-clock calculation then realize the separate 1916 derivation token and yield the stronger source-sensitive explanation, without replaying the 1911 Doppler argument or assuming the completed shared result.</p>
+          <span class="source-anchor"><code>static_metric_source_inputs_realize_structural_gravitational_frequency_shift</code> · <code>static_metric_source_inputs_realize_source_structural_gravitational_frequency_shift</code> · journal pp. 819–820</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Ordinary and source-sensitive ray-deflection explanations</span><span class="status deduction">pre-endpoint structural explanation</span></div>
+          <p>The point-mass source, selected ray passage, static first-order metric solution, and null-ray calculation first realize the ordinary shared explanation. The typed 1916 static-metric/null-ray derivation then reconstructs that route and yields the stronger source-sensitive explanation without replaying Einstein's 1911 coordinate-speed argument, assuming the established endpoint, or treating ordinary explanation as provenance.</p>
+          <span class="source-anchor"><code>static_metric_ray_source_inputs_realize_structural_gravitational_ray_deflection</code> · <code>einstein_1916_ray_deflection_source_derivation_makes_shared_route_applicable</code> · <code>static_metric_null_ray_solar_deflection_realizes_source_structural_gravitational_ray_deflection_explanation</code> · journal pp. 819–822</span>
+        </div>
+
+        <p>
+          The background adapter additionally proves that a physical, dynamically
+          relevant metric governed by a field equation and not fixed independently of
+          sources is a dynamical structure; a source-response conclusion still needs
+          an explicit bridge. These are the roles of
+          <code>selected_metric_realizes_dynamical_background_semantics</code> and
+          <code>sourced_metric_responds_through_background_bridge</code>.
+        </p>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Concept guide</h2>
+        </div>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-extended" data-concept-definition><h3>Extended relativity</h3><p>The postulate motivated by nonpreferred reference systems and accelerated/gravitational description equivalence.</p><span class="source-anchor"><code>RelativityExtensionCalculation</code></span></article>
+          <article class="concept-entry" id="concept-coincidence" data-concept-definition><h3>Coincidence covariance</h3><p>The argument from coordinate labels, one-to-one-and-continuity scope, and preserved observable coincidences to covariant law form.</p><span class="source-anchor"><code>GeneralCovarianceCalculation</code></span></article>
+          <article class="concept-entry" id="concept-metric" data-concept-definition><h3>Metric gravity–geometry meaning</h3><p>The fourfold role of the metric in line element, measurement, gravitational field, and spacetime geometry.</p><span class="source-anchor"><code>MetricIdentificationCalculation</code></span></article>
+          <article class="concept-entry" id="concept-geodesic" data-concept-definition><h3>Metric geodesic motion</h3><p>The local coordinate transformation retains equations (45)-(46), including Gamma's sign convention, plus a separately assumed extension to general free motion.</p><span class="source-anchor"><code>EquationFortyFiveThroughFortySixGeodesicFormulaBundleAt</code> · <code>GeneralGeodesicExtension</code></span></article>
+          <article class="concept-entry" id="concept-curvature" data-concept-definition><h3>Curvature construction chain</h3><p>Construction of curvature from the metric connection followed by the original upper-to-last-lower contraction and the separate equation-(44) identity B = R + S. This contraction has the opposite sign to the usual modern Ricci convention.</p><span class="source-anchor"><code>EquationFortyFourIndexContractionAt</code> · <code>EquationFortyFourContractedCurvatureFormulaAt</code> · <code>CurvatureContractionCalculation</code></span></article>
+          <article class="concept-entry" id="concept-vacuum" data-concept-definition><h3>Vacuum equation selection</h3><p>The coordinate-scoped equation chosen from matter absence, contracted curvature, √(−g)=1, second-order highest derivatives, and minimum arbitrariness, while retaining equation (47) and allowing nonflat vacuum fields.</p><span class="source-anchor"><code>VacuumEquationSelection</code> · <code>EquationFortySevenVacuumFormulaBundleAt</code></span></article>
+          <article class="concept-entry" id="concept-source" data-concept-definition><h3>Trace-adjusted matter source</h3><p>The selected source combination involving the matter tensor, its trace, and the metric under the stated coordinate condition.</p><span class="source-anchor"><code>selectedEquationUsesTraceAdjustedMatterSource</code></span></article>
+          <article class="concept-entry" id="concept-energy-complex" data-concept-definition><h3>Total energy complex</h3><p>The coordinate-dependent matter-plus-gravity quantity whose ordinary divergence vanishes in the selected coordinates.</p><span class="source-anchor"><code>selectedTotalEnergyComplex</code></span></article>
+          <article class="concept-entry" id="concept-exchange" data-concept-definition><h3>Gravitational exchange</h3><p>The result that the gravitational field transfers energy and momentum to matter, preventing unconditional ordinary matter conservation.</p><span class="source-anchor"><code>gravitationalFieldTransfersEnergyMomentum</code></span></article>
+          <article class="concept-entry" id="concept-fluid-material" data-concept-definition><h3>Relativistic Euler specialization</h3><p>The pressure-density-velocity fluid tensor together with the inherited covariant matter balance specializes to Einstein's relativistic Euler motion.</p><span class="source-anchor"><code>HydrodynamicMaterialCalculation</code></span></article>
+          <article class="concept-entry" id="concept-electromagnetic-material" data-concept-definition><h3>Covariant Maxwell material route</h3><p>The potential, field strength, metric raising, current, Maxwell systems, force-density balance, separate Maxwell-Poynting comparison, and free-charge reduction retained in the selected coordinates.</p><span class="source-anchor"><code>ElectromagneticMaterialCalculation</code></span></article>
+          <article class="concept-entry" id="concept-newtonian" data-concept-definition><h3>Controlled Newtonian limit</h3><p>The six-premise first-order reduction recovering motion, Poisson gravity, coupling, and the Newtonian law.</p><span class="source-anchor"><code>NewtonianLimitCalculation</code></span></article>
+          <article class="concept-entry" id="concept-static" data-concept-definition><h3>Static point-mass predictions</h3><p>The first-order rod, clock, redshift, ray, and perihelion outputs of the selected static solution.</p><span class="source-anchor"><code>StaticFieldPredictionCalculation</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory–model grounding</h3><p>The explicit theory-use and world-representation bridges for shared accelerated-frame, metric, conservation, frequency, and deflection models; vacuum-metric grounding additionally requires the exact selected physical setup.</p><span class="source-anchor"><code>selectedVacuumMetricDynamicsInterpretation</code> · <code>metric_inputs_realize_shared_selected_vacuum_metric_setup</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory, countermodels, and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares ten routes and sixty-nine semantic claims.
+          Coverage interprets every atom and certifies every route under its exact
+          inherited outputs and explicit premises.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared outputs</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Relativity motivation</td><td>—</td><td>No preferred systems; accelerated/gravity equivalence; extended relativity</td><td><span class="status interpretation">physical and interpretive motivation</span></td></tr>
+            <tr><td>Covariance and metric</td><td>—</td><td>Coordinate limitation; general covariance; metric gravity–geometry meaning</td><td><span class="status deferred">controlled, imported, interpretive, and deferred inputs</span></td></tr>
+            <tr><td>Geodesic motion</td><td>Covariance and metric</td><td>Local metric motion; general geodesic motion</td><td><span class="status expectation">local calculation + author extension</span></td></tr>
+            <tr><td>Vacuum field equation</td><td>Covariance and metric</td><td>Curvature outputs; nonflat-compatible vacuum equation</td><td><span class="status deferred">construction, contraction, selection</span></td></tr>
+            <tr><td>Sourced field equation</td><td>Vacuum field equation</td><td>Coordinate scope; trace adjustment; equations (52)–(53); selected equation; relativity insufficiency</td><td><span class="status interpretation">physical input + calculation + independent interpretation</span></td></tr>
+            <tr><td>Conservation and matter</td><td>Sourced field equation</td><td>Total complex; coordinate-scoped total conservation; covariant matter balance; validation; exchange; matter constraints</td><td><span class="status deferred">downstream divergence calculation</span></td></tr>
+            <tr><td>Hydrodynamic material</td><td>Conservation and matter</td><td>Equation-(57a) fluid specialization and determined relativistic Euler motion</td><td><span class="status deferred">paper-local material calculation</span></td></tr>
+            <tr><td>Electromagnetic material</td><td>—</td><td>Maxwell systems; force-density balance; Maxwell-Poynting comparison; free-charge reduction; open matter scope</td><td><span class="status deferred">paper-local material calculation</span></td></tr>
+            <tr><td>Newtonian limit</td><td>Geodesic motion; sourced field equation</td><td>Newtonian motion/Poisson equations; coupling and gravity limit</td><td><span class="status approximation">controlled approximation + deferred calculation</span></td></tr>
+            <tr><td>Static-field predictions</td><td>Newtonian limit</td><td>Rod/clock effects; redshift/status; light deflection; perihelion</td><td><span class="status open">approximation + open test + imported orbit result</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Relativity motivation · <code>relativity_motivation_route_is_semantically_realized</code></summary><div>Certifies both physical motivations and their extended-relativity synthesis.</div></details>
+        <details><summary>Covariance and metric · <code>covariance_and_metric_route_is_semantically_realized</code></summary><div>Certifies rotating-coordinate limits, the admissible one-to-one-and-continuity scope, coincidence covariance, and all four metric meanings.</div></details>
+        <details><summary>Geodesic motion · <code>geodesic_motion_route_is_semantically_realized</code></summary><div>Consumes metric meaning and certifies local calculation plus author-qualified general motion.</div></details>
+        <details><summary>Vacuum equation · <code>vacuum_field_equation_route_is_semantically_realized</code></summary><div>Consumes metric meaning and covariance, then certifies curvature, contraction, selection, and nonflat vacuum allowance.</div></details>
+        <details><summary>Sourced equation · <code>sourced_field_equation_route_is_semantically_realized</code></summary><div>Consumes certified vacuum selection and covariance, then certifies coordinate scope, trace adjustment, value-level equations (52)–(53), equation satisfaction, and independent relativity insufficiency.</div></details>
+        <details><summary>Conservation and matter · <code>conservation_and_matter_route_is_semantically_realized</code></summary><div>Consumes the certified sourced equation and coordinate condition, then certifies total energy, divergence, validation, exchange, and matter constraints.</div></details>
+        <details><summary>Hydrodynamic material · <code>hydrodynamic_material_route_is_semantically_realized</code></summary><div>Consumes the conservation route's covariant matter balance for the same energy tensor, then certifies the fluid setup, supplied equation-(57a) specialization, and determined relativistic Euler motion.</div></details>
+        <details><summary>Electromagnetic material · <code>electromagnetic_material_route_is_semantically_realized</code></summary><div>Certifies potential-to-field setup, the covariant value-level equations (59), (60), (62), (63), (65), (66), and (66a), the separate three-dimensional dictionary (61), (60b), (64), (63a), and (65a), both Maxwell systems, the force-density energy balance, the separate Maxwell-Poynting comparison, the free-charge reduction to matter balance, and open matter scope.</div></details>
+        <details><summary>Newtonian limit · <code>newtonian_limit_route_is_semantically_realized</code></summary><div>Consumes certified general motion and sourced equation under the six controlled limiting premises.</div></details>
+        <details><summary>Static predictions · <code>static_field_predictions_route_is_semantically_realized</code></summary><div>Consumes the certified Newtonian limit and certifies every rod, clock, redshift, ray, and perihelion output.</div></details>
+
+        <h3>Nineteen formal non-implications</h3>
+        <table>
+          <thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead>
+          <tbody>
+            <tr><td>All energy couples gravitationally</td><td>A unique sourced field equation is selected</td><td><code>universal_energy_coupling_does_not_uniquely_select_sourced_equation</code></td></tr>
+            <tr><td>A field equation couples to the selected energy tensor</td><td>The required trace adjustment is present</td><td><code>energy_coupling_does_not_supply_trace_adjustment</code></td></tr>
+            <tr><td>A sourced field equation is merely named</td><td>Einstein's equations (52)–(53) component formulas follow</td><td><code>named_sourced_equation_does_not_supply_equations_fifty_two_through_fifty_three</code></td></tr>
+            <tr><td>An electromagnetic calculation is merely named</td><td>Einstein's covariant equations (59), (60), (62), (63), (65), (66), and (66a) follow</td><td><code>named_electromagnetic_calculation_does_not_supply_covariant_formula_bundle</code></td></tr>
+            <tr><td>The covariant electromagnetic formulas are available</td><td>Einstein's three-dimensional h/e dictionary follows</td><td><code>covariant_electromagnetic_formula_does_not_supply_three_dimensional_dictionary</code></td></tr>
+            <tr><td>A total energy complex has zero ordinary divergence in one coordinate system</td><td>The same statement is coordinate-free</td><td><code>coordinate_scoped_total_conservation_is_not_coordinate_free</code></td></tr>
+            <tr><td>A worldline is labeled geodesic relative to a metric</td><td>It satisfies the selected metric motion equation</td><td><code>geodesic_label_does_not_supply_metric_equation</code></td></tr>
+            <tr><td>A geodesic relation is merely named</td><td>Einstein's equation-(45) sign and equation-(46) component acceleration formulas follow</td><td><code>geodesic_label_does_not_supply_equations_forty_five_and_forty_six</code></td></tr>
+            <tr><td>A metric is physical</td><td>The metric-to-curvature calculation has been performed</td><td><code>physical_metric_does_not_perform_curvature_calculation</code></td></tr>
+            <tr><td>Metric curvature is available</td><td>Its contraction has been calculated</td><td><code>constructed_curvature_does_not_perform_contraction</code></td></tr>
+            <tr><td>A contracted-curvature relation is merely named</td><td>Einstein's equation-(44) B = R + S component identity follows</td><td><code>contraction_label_does_not_supply_equation_forty_four</code></td></tr>
+            <tr><td>A vacuum equation is merely named</td><td>Einstein's equation-(47) Gamma formula and √(−g)=1 coordinate condition follow</td><td><code>vacuum_label_does_not_supply_equation_forty_seven</code></td></tr>
+            <tr><td>A law form is generally covariant</td><td>A dynamical sourced field equation is selected</td><td><code>general_covariance_does_not_select_the_sourced_field_equation</code></td></tr>
+            <tr><td>Candidate coordinate substitutions preserve coincidences</td><td>They satisfy Einstein's one-to-one and continuity scope</td><td><code>coincidence_preservation_does_not_supply_one_to_one_continuous_scope</code></td></tr>
+            <tr><td>Local inertial structure exists everywhere</td><td>Spacetime is globally flat</td><td><code>local_inertial_structure_does_not_imply_global_flatness</code></td></tr>
+            <tr><td>A pressure-density-velocity fluid tensor is specified</td><td>Covariant matter balance follows</td><td><code>fluid_tensor_setup_does_not_supply_covariant_matter_balance</code></td></tr>
+            <tr><td>Matter equations impose constraints</td><td>Complete material determination follows</td><td><code>matter_constraints_do_not_supply_complete_material_determination</code></td></tr>
+            <tr><td>An electromagnetic force-density balance is available</td><td>The free-charge reduction to matter balance follows</td><td><code>electromagnetic_force_balance_does_not_supply_free_charge_reduction</code></td></tr>
+            <tr><td>The Newtonian slow-motion prediction is recovered</td><td>Light deflection or perihelion advance follows</td><td><code>newtonian_limit_agreement_does_not_supply_relativistic_predictions</code></td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note">
+          <h3>Value-level converse witnesses</h3>
+          <p>The nineteen non-implications now use finite physical data rather than truth-value labels. Two source-coupled candidates differ in trace coefficient; nonzero source, curl, and covariant-field values fail to supply the reported component identities; two nonsingular charts have different total-divergence residuals; and metric, tangent, connection, curvature, and contraction values remain separately testable. The coincidence-preserving map has equal point/image counts and no collision but a continuity defect. Positive-density normalized fluid data, a three-equation constrained material process, nonzero charge density, and a zero Newtonian residual respectively coexist with nonzero matter-divergence, undetermined-mode, free-charge, and relativistic-prediction residuals.</p>
+        </div>
+
+        <div class="logic-note">
+          <h3>Machine-checked audit boundary</h3>
+          <p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source-map structure. <code>routes_have_exact_predecessor_graph</code>, <code>early_source_contracts_are_independent_hypotheses</code>, <code>middle_source_contracts_are_independent_hypotheses</code>, <code>late_source_contracts_are_independent_hypotheses</code>, <code>geometric_and_matter_steps_name_inherited_outputs</code>, <code>limit_and_prediction_steps_name_inherited_outputs</code>, and <code>local_setup_steps_do_not_claim_unearned_predecessors</code> keep implication-valued source contracts and local setup distinct from certified inheritance. In particular, the qualified general-geodesic bridge enters independently and <code>deriveGeneralMotion</code> applies it to the local result. <code>route_semantic_realization_is_exhaustive</code> covers every route. The frequency adapter exposes six selected physical indices; the ray adapter exposes four, and its calculation rejects a description different from the selected approximation. The remaining source-map audits retain the author assumption, non-relativity source input, coordinate condition, trace adjustment, downstream conservation, coordinate-dependent energy complex, the hydrodynamic route's inherited matter balance, the covariant electromagnetic formula step through <code>electromagnetic_outputs_retain_covariant_formula_bundle</code> and <code>electromagnetic_steps_apply_covariant_formula_bundle</code>, the three-dimensional dictionary step through <code>electromagnetic_outputs_retain_three_dimensional_dictionary</code> and <code>electromagnetic_steps_apply_three_dimensional_dictionary</code>, the force-balance-before-free-charge order, controlled limit, imported perihelion result, and open redshift evidence.</p>
+          <p>The accelerated-frame adapter now also reaches <code>einstein_1916_route_exhibits_nonvacuous_shared_accelerated_frame_gravity</code>, which directly retains the selected comparison, free-fall trial, reproduced motion, and scoped equivalence at one model.</p>
+          <p><code>einstein1916AcceleratedFrameDerivationObtains</code> additionally retains an inhabited distinct-body comparison and composition-independent acceleration together with the accelerated-coordinate assessment. <code>einstein_1916_source_inputs_realize_source_structural_accelerated_frame_gravity_explanation</code> therefore cannot be reconstructed from the output-led shared result.</p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>A. Einstein, <em>Die Grundlage der allgemeinen Relativitätstheorie</em>, Annalen der Physik 49 (1916), 769–822. All page and equation locators above are stored in <code>SourceMap.lean</code>.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (147)</h3>
+            <p class="identifier-run"><code>solarLimbDeflectionPaperValue_is_nonzero</code><span aria-hidden="true"> · </span><code>differentiated_field_equation_and_metric_identity_establish_total_balance</code><span aria-hidden="true"> · </span><code>metric_identity_realizes_nonvacuous_coordinate_balance</code><span aria-hidden="true"> · </span><code>coordinate_total_balance_has_the_source_integral_consequence</code><span aria-hidden="true"> · </span><code>matter_conservation_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>selected_matter_conservation_model_retains_energy_and_situation</code><span aria-hidden="true"> · </span><code>absent_exchange_balance_realizes_shared_selected_conservation_setup</code><span aria-hidden="true"> · </span><code>vacuum_metric_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>absent_exchange_reduction_realizes_conservation_bridge</code><span aria-hidden="true"> · </span><code>absent_exchange_balance_and_reduction_make_conservation_route_applicable</code><span aria-hidden="true"> · </span><code>einstein_source_inputs_realize_structural_balance_conservation_explanation</code><span aria-hidden="true"> · </span><code>absent_gravitational_exchange_realizes_source_structural_balance_conservation_explanation</code><span aria-hidden="true"> · </span><code>absent_exchange_balance_realizes_shared_conservation</code><span aria-hidden="true"> · </span><code>absent_exchange_balance_exhibits_nonvacuous_matter_conservation</code><span aria-hidden="true"> · </span><code>absent_exchange_balance_realizes_structural_conservation_explanation</code><span aria-hidden="true"> · </span><code>einstein_matter_balance_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>absent_exchange_balance_realizes_theory_model_grounded_conservation</code><span aria-hidden="true"> · </span><code>absent_exchange_balance_transfers_every_shared_conservation_claim</code><span aria-hidden="true"> · </span><code>admissible_coordinate_reexpression_retains_one_to_one_and_continuity</code><span aria-hidden="true"> · </span><code>universal_free_fall_body_content_realizes_nonvacuous_weak_equivalence</code><span aria-hidden="true"> · </span><code>fluid_tensor_and_covariant_balance_yield_general_relativistic_euler_motion</code><span aria-hidden="true"> · </span><code>equation_fifty_nine_yields_antisymmetric_field</code><span aria-hidden="true"> · </span><code>equation_fifty_nine_and_commuting_partials_yield_equation_sixty</code><span aria-hidden="true"> · </span><code>electromagnetic_potential_and_metric_yield_covariant_maxwell_and_force_balance</code><span aria-hidden="true"> · </span><code>electromagnetic_calculation_retains_covariant_formula_bundle</code><span aria-hidden="true"> · </span><code>electromagnetic_calculation_retains_three_dimensional_dictionary</code><span aria-hidden="true"> · </span><code>free_charge_condition_recovers_matter_balance_from_electromagnetic_force_balance</code><span aria-hidden="true"> · </span><code>material_generalization_leaves_matter_nature_and_unification_open</code><span aria-hidden="true"> · </span><code>static_point_mass_comparison_uses_distinct_locations</code><span aria-hidden="true"> · </span><code>static_field_prediction_supplies_light_deflection_calculation</code><span aria-hidden="true"> · </span><code>static_metric_frequency_shift_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>static_point_mass_inputs_realize_shared_selected_frequency_setup</code><span aria-hidden="true"> · </span><code>static_metric_frequency_shift_model_retains_all_physical_indices</code><span aria-hidden="true"> · </span><code>static_metric_calculation_realizes_shared_frequency_bridge</code><span aria-hidden="true"> · </span><code>static_metric_calculation_realizes_shared_clock_bridge</code><span aria-hidden="true"> · </span><code>static_metric_calculation_realizes_shared_spectral_bridge</code><span aria-hidden="true"> · </span><code>static_metric_inputs_make_shared_frequency_route_applicable</code><span aria-hidden="true"> · </span><code>static_metric_source_inputs_realize_structural_gravitational_frequency_shift</code><span aria-hidden="true"> · </span><code>static_metric_source_inputs_realize_source_structural_gravitational_frequency_shift</code><span aria-hidden="true"> · </span><code>static_metric_route_realizes_shared_gravitational_frequency_shift</code><span aria-hidden="true"> · </span><code>static_metric_route_exhibits_nonvacuous_shared_gravitational_frequency_shift</code><span aria-hidden="true"> · </span><code>static_metric_frequency_shift_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>static_metric_route_establishes_theory_model_grounded_frequency_shift</code><span aria-hidden="true"> · </span><code>grounded_static_metric_frequency_shift_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>gravitational_ray_deflection_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>gravitational_ray_deflection_model_retains_all_physical_indices</code><span aria-hidden="true"> · </span><code>static_metric_calculation_realizes_shared_deflection_bridge</code><span aria-hidden="true"> · </span><code>paper_value_realizes_shared_nonzero_ray_deflection_assessment</code><span aria-hidden="true"> · </span><code>static_metric_inputs_make_shared_ray_deflection_route_applicable</code><span aria-hidden="true"> · </span><code>static_metric_ray_source_inputs_realize_structural_gravitational_ray_deflection</code><span aria-hidden="true"> · </span><code>einstein_1916_ray_deflection_source_derivation_makes_shared_route_applicable</code><span aria-hidden="true"> · </span><code>static_metric_null_ray_solar_deflection_realizes_source_structural_gravitational_ray_deflection_explanation</code><span aria-hidden="true"> · </span><code>static_metric_route_realizes_shared_gravitational_ray_deflection</code><span aria-hidden="true"> · </span><code>static_metric_route_exhibits_nonvacuous_shared_gravitational_ray_deflection</code><span aria-hidden="true"> · </span><code>static_metric_clock_and_null_ray_realize_composed_solar_optics</code><span aria-hidden="true"> · </span><code>static_metric_clock_and_null_ray_realize_source_sensitive_composed_solar_optics</code><span aria-hidden="true"> · </span><code>gravitational_ray_deflection_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>static_metric_route_establishes_theory_model_grounded_ray_deflection</code><span aria-hidden="true"> · </span><code>grounded_static_metric_ray_deflection_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>observable_causes_and_accelerated_frames_motivate_extended_relativity</code><span aria-hidden="true"> · </span><code>accelerated_frame_universal_free_fall_realizes_weak_equivalence</code><span aria-hidden="true"> · </span><code>accelerated_frame_gravity_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>accelerated_frame_inputs_realize_shared_comparison_setup</code><span aria-hidden="true"> · </span><code>accelerated_frame_assessment_realizes_shared_motion_bridge</code><span aria-hidden="true"> · </span><code>accelerated_frame_assessment_realizes_shared_equivalence_bridge</code><span aria-hidden="true"> · </span><code>einstein_1916_inputs_make_shared_accelerated_frame_gravity_route_applicable</code><span aria-hidden="true"> · </span><code>einstein_1916_source_inputs_make_shared_accelerated_frame_gravity_route_applicable</code><span aria-hidden="true"> · </span><code>einstein_1916_source_inputs_realize_structural_accelerated_frame_gravity_explanation</code><span aria-hidden="true"> · </span><code>einstein_1916_source_inputs_realize_source_structural_accelerated_frame_gravity_explanation</code><span aria-hidden="true"> · </span><code>einstein_1916_route_realizes_shared_accelerated_frame_gravity</code><span aria-hidden="true"> · </span><code>einstein_1916_route_exhibits_nonvacuous_shared_accelerated_frame_gravity</code><span aria-hidden="true"> · </span><code>einstein_1916_accelerated_frame_route_exports_nonvacuous_weak_equivalence</code><span aria-hidden="true"> · </span><code>einstein_1916_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>einstein_1916_route_establishes_theory_model_grounded_accelerated_frame_gravity</code><span aria-hidden="true"> · </span><code>grounded_einstein_1916_accelerated_frame_gravity_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>composition_independent_free_fall_realizes_weak_equivalence</code><span aria-hidden="true"> · </span><code>composition_independent_free_fall_realizes_nonvacuous_weak_equivalence</code><span aria-hidden="true"> · </span><code>coincidence_argument_yields_general_covariance</code><span aria-hidden="true"> · </span><code>coincidence_covariance_transfers_law_satisfaction</code><span aria-hidden="true"> · </span><code>detected_curvature_excludes_global_flatness</code><span aria-hidden="true"> · </span><code>local_special_relativity_identifies_metric_as_gravity_and_geometry</code><span aria-hidden="true"> · </span><code>local_straight_motion_yields_metric_geodesic_equation</code><span aria-hidden="true"> · </span><code>local_straight_motion_retains_equations_forty_five_through_forty_six</code><span aria-hidden="true"> · </span><code>metric_measurement_and_local_free_motion_realize_unification</code><span aria-hidden="true"> · </span><code>natural_geodesic_extension_yields_general_free_motion</code><span aria-hidden="true"> · </span><code>vacuum_selection_realizes_shared_vacuum_equation_bridge</code><span aria-hidden="true"> · </span><code>general_geodesic_extension_realizes_shared_motion_bridge</code><span aria-hidden="true"> · </span><code>vacuum_and_geodesic_bridges_make_shared_metric_route_applicable</code><span aria-hidden="true"> · </span><code>einstein1916_vacuum_metric_source_derivation_makes_shared_route_applicable</code><span aria-hidden="true"> · </span><code>metric_field_vacuum_selection_and_general_geodesic_extension_realize_source_structural_vacuum_metric_dynamics_explanation</code><span aria-hidden="true"> · </span><code>vacuum_and_geodesic_routes_realize_shared_metric_dynamics</code><span aria-hidden="true"> · </span><code>vacuum_and_geodesic_routes_exhibit_nonvacuous_shared_metric_dynamics</code><span aria-hidden="true"> · </span><code>metric_inputs_realize_shared_selected_vacuum_metric_setup</code><span aria-hidden="true"> · </span><code>metric_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>vacuum_and_geodesic_routes_establish_theory_model_grounded_metric_dynamics</code><span aria-hidden="true"> · </span><code>grounded_metric_dynamics_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>physical_metric_yields_curvature_tensor</code><span aria-hidden="true"> · </span><code>constructed_curvature_retains_equation_forty_three</code><span aria-hidden="true"> · </span><code>constructed_curvature_yields_contracted_curvature</code><span aria-hidden="true"> · </span><code>constructed_curvature_retains_equation_forty_four</code><span aria-hidden="true"> · </span><code>constructed_curvature_retains_original_index_contraction</code><span aria-hidden="true"> · </span><code>direct_metric_calculations_realize_nonvacuous_metric_connection_curvature</code><span aria-hidden="true"> · </span><code>direct_metric_source_realizes_source_curvature_explanation</code><span aria-hidden="true"> · </span><code>shared_einstein_metric_curvature_retains_original_equations_and_contraction</code><span aria-hidden="true"> · </span><code>physical_metric_yields_connection_curvature_chain</code><span aria-hidden="true"> · </span><code>vacuum_equation_allows_nonflat_gravitational_fields</code><span aria-hidden="true"> · </span><code>vacuum_selection_retains_equation_forty_seven</code><span aria-hidden="true"> · </span><code>energy_gravitation_proposes_sourced_equation</code><span aria-hidden="true"> · </span><code>sourced_equation_calculation_retains_equations_fifty_two_through_fifty_three</code><span aria-hidden="true"> · </span><code>sourced_field_equation_yields_conservation_and_matter_exchange</code><span aria-hidden="true"> · </span><code>four_equation_material_process_is_conditionally_determined_by_field_equations</code><span aria-hidden="true"> · </span><code>sourced_equation_and_conservation_validate_selection</code><span aria-hidden="true"> · </span><code>ordinary_matter_conservation_requires_absent_gravitational_exchange</code><span aria-hidden="true"> · </span><code>weak_quasistatic_slow_motion_limit_recovers_newtonian_gravity</code><span aria-hidden="true"> · </span><code>static_point_mass_solution_yields_scoped_observable_predictions</code><span aria-hidden="true"> · </span><code>selected_metric_realizes_dynamical_background_semantics</code><span aria-hidden="true"> · </span><code>sourced_metric_responds_through_background_bridge</code><span aria-hidden="true"> · </span><code>universal_energy_coupling_does_not_uniquely_select_sourced_equation</code><span aria-hidden="true"> · </span><code>energy_coupling_does_not_supply_trace_adjustment</code><span aria-hidden="true"> · </span><code>named_sourced_equation_does_not_supply_equations_fifty_two_through_fifty_three</code><span aria-hidden="true"> · </span><code>named_electromagnetic_calculation_does_not_supply_covariant_formula_bundle</code><span aria-hidden="true"> · </span><code>covariant_electromagnetic_formula_does_not_supply_three_dimensional_dictionary</code><span aria-hidden="true"> · </span><code>coordinate_scoped_total_conservation_is_not_coordinate_free</code><span aria-hidden="true"> · </span><code>geodesic_label_does_not_supply_metric_equation</code><span aria-hidden="true"> · </span><code>geodesic_label_does_not_supply_equations_forty_five_and_forty_six</code><span aria-hidden="true"> · </span><code>symmetric_christoffel_bracket_rejects_equation_forty_five_index_permutation</code><span aria-hidden="true"> · </span><code>curvature_label_does_not_supply_equation_forty_three</code><span aria-hidden="true"> · </span><code>physical_metric_does_not_perform_curvature_calculation</code><span aria-hidden="true"> · </span><code>constructed_curvature_does_not_perform_contraction</code><span aria-hidden="true"> · </span><code>contraction_label_does_not_supply_equation_forty_four</code><span aria-hidden="true"> · </span><code>vacuum_label_does_not_supply_equation_forty_seven</code><span aria-hidden="true"> · </span><code>general_covariance_does_not_select_the_sourced_field_equation</code><span aria-hidden="true"> · </span><code>coincidence_preservation_does_not_supply_one_to_one_continuous_scope</code><span aria-hidden="true"> · </span><code>local_inertial_structure_does_not_imply_global_flatness</code><span aria-hidden="true"> · </span><code>fluid_tensor_setup_does_not_supply_covariant_matter_balance</code><span aria-hidden="true"> · </span><code>matter_constraints_do_not_supply_complete_material_determination</code><span aria-hidden="true"> · </span><code>electromagnetic_force_balance_does_not_supply_free_charge_reduction</code><span aria-hidden="true"> · </span><code>newtonian_limit_agreement_does_not_supply_relativistic_predictions</code><span aria-hidden="true"> · </span><code>invertible_euclidean_metric_is_not_a_lorentzian_spacetime</code><span aria-hidden="true"> · </span><code>original_signed_gamma_gives_equation_forty_seven_R_part</code><span aria-hidden="true"> · </span><code>pointwise_vacuum_realizes_original_shared_geometry</code><span aria-hidden="true"> · </span><code>normal_coordinates_do_not_erase_tidal_curvature</code><span aria-hidden="true"> · </span><code>flat_curvilinear_metric_need_not_have_zero_gamma</code><span aria-hidden="true"> · </span><code>unit_determinant_at_a_point_does_not_remove_S_term</code><span aria-hidden="true"> · </span><code>computed_original_contraction_is_not_the_modern_sign</code><span aria-hidden="true"> · </span><code>computed_geometry_does_not_select_the_vacuum_equation</code><span aria-hidden="true"> · </span><code>computed_christoffel_upper_index_cannot_be_permuted</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (13)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>relativity_motivation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>covariance_and_metric_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>geodesic_motion_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>vacuum_field_equation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>sourced_field_equation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>conservation_and_matter_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>hydrodynamic_material_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>electromagnetic_material_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>newtonian_limit_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>static_field_predictions_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (27)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>general_geodesic_motion_retains_author_assumption_status</code><span aria-hidden="true"> · </span><code>general_covariance_retains_one_to_one_and_continuity_scope</code><span aria-hidden="true"> · </span><code>sourced_equation_retains_nonrelativity_physical_input</code><span aria-hidden="true"> · </span><code>relativity_insufficiency_is_not_an_output_of_the_sourced_calculation</code><span aria-hidden="true"> · </span><code>sourced_equation_does_not_preempt_conservation_calculation</code><span aria-hidden="true"> · </span><code>sourced_equation_retains_coordinate_scope_and_trace_adjustment</code><span aria-hidden="true"> · </span><code>total_conservation_retains_coordinate_dependent_energy_complex</code><span aria-hidden="true"> · </span><code>hydrodynamic_motion_consumes_covariant_matter_balance</code><span aria-hidden="true"> · </span><code>electromagnetic_force_balance_precedes_free_charge_reduction</code><span aria-hidden="true"> · </span><code>electromagnetic_outputs_retain_covariant_formula_bundle</code><span aria-hidden="true"> · </span><code>electromagnetic_outputs_retain_three_dimensional_dictionary</code><span aria-hidden="true"> · </span><code>electromagnetic_steps_apply_covariant_formula_bundle</code><span aria-hidden="true"> · </span><code>electromagnetic_steps_apply_three_dimensional_dictionary</code><span aria-hidden="true"> · </span><code>newtonian_limit_retains_both_approximation_and_calculation</code><span aria-hidden="true"> · </span><code>static_predictions_retain_approximation_and_test_qualification</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>early_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>middle_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>late_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>geometric_and_matter_steps_name_inherited_outputs</code><span aria-hidden="true"> · </span><code>source_and_conservation_steps_apply_selected_outputs</code><span aria-hidden="true"> · </span><code>four_equation_material_determination_remains_a_separate_conditional_output</code><span aria-hidden="true"> · </span><code>limit_and_prediction_steps_name_inherited_outputs</code><span aria-hidden="true"> · </span><code>local_setup_steps_do_not_claim_unearned_predecessors</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (71)</h3>
+            <p class="identifier-run"><code>referenceMotivationSetup</code><span aria-hidden="true"> · </span><code>machianReferenceAssessment</code><span aria-hidden="true"> · </span><code>noPreferredReferenceSystems</code><span aria-hidden="true"> · </span><code>acceleratedFrameSetup</code><span aria-hidden="true"> · </span><code>acceleratedFrameGravityAssessment</code><span aria-hidden="true"> · </span><code>acceleratedGravityEquivalence</code><span aria-hidden="true"> · </span><code>relativityExtensionCalculation</code><span aria-hidden="true"> · </span><code>extendedRelativityAndGravity</code><span aria-hidden="true"> · </span><code>rotatingMeasurementSetup</code><span aria-hidden="true"> · </span><code>rotatingMeasurementCalculation</code><span aria-hidden="true"> · </span><code>noDirectGlobalRodClockCoordinates</code><span aria-hidden="true"> · </span><code>coincidenceCovarianceSetup</code><span aria-hidden="true"> · </span><code>admissibleCoordinateReexpressionScope</code><span aria-hidden="true"> · </span><code>generalCovarianceCalculation</code><span aria-hidden="true"> · </span><code>generallyCovariantLaw</code><span aria-hidden="true"> · </span><code>localMetricSetup</code><span aria-hidden="true"> · </span><code>metricIdentificationCalculation</code><span aria-hidden="true"> · </span><code>metricGravityGeometryMeaning</code><span aria-hidden="true"> · </span><code>localMotionSetup</code><span aria-hidden="true"> · </span><code>localGeodesicCalculation</code><span aria-hidden="true"> · </span><code>localGeodesicResult</code><span aria-hidden="true"> · </span><code>generalGeodesicExtension</code><span aria-hidden="true"> · </span><code>generalGeodesicMotion</code><span aria-hidden="true"> · </span><code>curvatureSetup</code><span aria-hidden="true"> · </span><code>curvatureTensorCalculation</code><span aria-hidden="true"> · </span><code>curvatureContractionCalculation</code><span aria-hidden="true"> · </span><code>curvatureTensorOutputs</code><span aria-hidden="true"> · </span><code>vacuumSelectionSetup</code><span aria-hidden="true"> · </span><code>vacuumEquationCoordinateCondition</code><span aria-hidden="true"> · </span><code>vacuumEquationSelection</code><span aria-hidden="true"> · </span><code>vacuumEquationWithNonflatFields</code><span aria-hidden="true"> · </span><code>sourcedEquationSetup</code><span aria-hidden="true"> · </span><code>sourcedEquationCoordinateCondition</code><span aria-hidden="true"> · </span><code>sourcedFieldEquationCalculation</code><span aria-hidden="true"> · </span><code>traceAdjustedMatterSource</code><span aria-hidden="true"> · </span><code>sourcedEquationFormula</code><span aria-hidden="true"> · </span><code>sourcedFieldEquationSatisfied</code><span aria-hidden="true"> · </span><code>sourceNotFixedByRelativityAlone</code><span aria-hidden="true"> · </span><code>conservationCalculation</code><span aria-hidden="true"> · </span><code>coordinateScopedTotalEnergyComplex</code><span aria-hidden="true"> · </span><code>coordinateScopedTotalConservation</code><span aria-hidden="true"> · </span><code>covariantMatterBalance</code><span aria-hidden="true"> · </span><code>sourcedEquationValidatedByConservation</code><span aria-hidden="true"> · </span><code>gravitationalEnergyExchange</code><span aria-hidden="true"> · </span><code>matterDynamicsConstrained</code><span aria-hidden="true"> · </span><code>conditionalFourEquationMaterialDetermination</code><span aria-hidden="true"> · </span><code>fluidMaterialSetup</code><span aria-hidden="true"> · </span><code>hydrodynamicMaterialCalculation</code><span aria-hidden="true"> · </span><code>generalRelativisticEulerMotion</code><span aria-hidden="true"> · </span><code>electromagneticMaterialSetup</code><span aria-hidden="true"> · </span><code>electromagneticMaterialCalculation</code><span aria-hidden="true"> · </span><code>covariantElectromagneticFormula</code><span aria-hidden="true"> · </span><code>threeDimensionalElectromagneticDictionary</code><span aria-hidden="true"> · </span><code>covariantMaxwellEquations</code><span aria-hidden="true"> · </span><code>electromagneticForceBalance</code><span aria-hidden="true"> · </span><code>maxwellPoyntingLimit</code><span aria-hidden="true"> · </span><code>freeChargeElectromagneticSetup</code><span aria-hidden="true"> · </span><code>freeChargeElectromagneticCalculation</code><span aria-hidden="true"> · </span><code>freeChargeMatterBalance</code><span aria-hidden="true"> · </span><code>materialTheoryScope</code><span aria-hidden="true"> · </span><code>newtonianApproximationSetup</code><span aria-hidden="true"> · </span><code>newtonianLimitCalculation</code><span aria-hidden="true"> · </span><code>newtonianMotionAndPoisson</code><span aria-hidden="true"> · </span><code>newtonianCouplingAndLimit</code><span aria-hidden="true"> · </span><code>staticPointMassSetup</code><span aria-hidden="true"> · </span><code>staticFieldPredictionCalculation</code><span aria-hidden="true"> · </span><code>rodAndClockEffects</code><span aria-hidden="true"> · </span><code>stellarRedshiftPrediction</code><span aria-hidden="true"> · </span><code>redshiftTestInconclusive</code><span aria-hidden="true"> · </span><code>lightDeflectionPrediction</code><span aria-hidden="true"> · </span><code>perihelionPrediction</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (71)</h3>
+            <p class="identifier-run"><code>referenceSetup</code><span aria-hidden="true"> · </span><code>machianAssessment</code><span aria-hidden="true"> · </span><code>noPreferred</code><span aria-hidden="true"> · </span><code>acceleratedSetup</code><span aria-hidden="true"> · </span><code>acceleratedAssessment</code><span aria-hidden="true"> · </span><code>gravityEquivalence</code><span aria-hidden="true"> · </span><code>extensionCalculation</code><span aria-hidden="true"> · </span><code>extendedRelativity</code><span aria-hidden="true"> · </span><code>rotatingSetup</code><span aria-hidden="true"> · </span><code>rotatingCalculation</code><span aria-hidden="true"> · </span><code>coordinateLimitation</code><span aria-hidden="true"> · </span><code>coincidenceSetup</code><span aria-hidden="true"> · </span><code>coordinateReexpressionScope</code><span aria-hidden="true"> · </span><code>covarianceCalculation</code><span aria-hidden="true"> · </span><code>covariance</code><span aria-hidden="true"> · </span><code>metricSetup</code><span aria-hidden="true"> · </span><code>metricCalculation</code><span aria-hidden="true"> · </span><code>metricMeaning</code><span aria-hidden="true"> · </span><code>motionSetup</code><span aria-hidden="true"> · </span><code>localMotionCalculation</code><span aria-hidden="true"> · </span><code>localMotion</code><span aria-hidden="true"> · </span><code>generalMotionExtension</code><span aria-hidden="true"> · </span><code>generalMotion</code><span aria-hidden="true"> · </span><code>curvatureInput</code><span aria-hidden="true"> · </span><code>curvatureCalculation</code><span aria-hidden="true"> · </span><code>curvatureContraction</code><span aria-hidden="true"> · </span><code>curvatureOutputs</code><span aria-hidden="true"> · </span><code>vacuumSetup</code><span aria-hidden="true"> · </span><code>vacuumCoordinates</code><span aria-hidden="true"> · </span><code>vacuumSelection</code><span aria-hidden="true"> · </span><code>vacuumEquation</code><span aria-hidden="true"> · </span><code>sourceSetup</code><span aria-hidden="true"> · </span><code>sourceCoordinates</code><span aria-hidden="true"> · </span><code>sourceCalculation</code><span aria-hidden="true"> · </span><code>traceAdjustedSource</code><span aria-hidden="true"> · </span><code>sourcedEquationFormula</code><span aria-hidden="true"> · </span><code>sourcedEquation</code><span aria-hidden="true"> · </span><code>relativityAloneInsufficient</code><span aria-hidden="true"> · </span><code>conservationInput</code><span aria-hidden="true"> · </span><code>totalEnergyComplex</code><span aria-hidden="true"> · </span><code>totalConservation</code><span aria-hidden="true"> · </span><code>matterBalance</code><span aria-hidden="true"> · </span><code>sourcedEquationValidation</code><span aria-hidden="true"> · </span><code>energyExchange</code><span aria-hidden="true"> · </span><code>matterConstraint</code><span aria-hidden="true"> · </span><code>conditionalMatterDetermination</code><span aria-hidden="true"> · </span><code>fluidSetup</code><span aria-hidden="true"> · </span><code>hydrodynamicCalculation</code><span aria-hidden="true"> · </span><code>eulerMotion</code><span aria-hidden="true"> · </span><code>electromagneticSetup</code><span aria-hidden="true"> · </span><code>electromagneticCalculation</code><span aria-hidden="true"> · </span><code>electromagneticFormula</code><span aria-hidden="true"> · </span><code>electromagneticDictionary</code><span aria-hidden="true"> · </span><code>maxwellEquations</code><span aria-hidden="true"> · </span><code>electromagneticForceBalance</code><span aria-hidden="true"> · </span><code>maxwellPoynting</code><span aria-hidden="true"> · </span><code>freeChargeSetup</code><span aria-hidden="true"> · </span><code>freeChargeCalculation</code><span aria-hidden="true"> · </span><code>freeChargeBalance</code><span aria-hidden="true"> · </span><code>matterScope</code><span aria-hidden="true"> · </span><code>newtonSetup</code><span aria-hidden="true"> · </span><code>newtonCalculation</code><span aria-hidden="true"> · </span><code>newtonEquations</code><span aria-hidden="true"> · </span><code>newtonLimit</code><span aria-hidden="true"> · </span><code>staticSetup</code><span aria-hidden="true"> · </span><code>staticCalculation</code><span aria-hidden="true"> · </span><code>rodClockPredictions</code><span aria-hidden="true"> · </span><code>redshift</code><span aria-hidden="true"> · </span><code>redshiftStatus</code><span aria-hidden="true"> · </span><code>lightDeflection</code><span aria-hidden="true"> · </span><code>perihelion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (71)</h3>
+            <p class="identifier-run"><code>stateReferenceSetup</code><span aria-hidden="true"> · </span><code>stateMachianAssessment</code><span aria-hidden="true"> · </span><code>deriveNoPreferredSystems</code><span aria-hidden="true"> · </span><code>stateAcceleratedSetup</code><span aria-hidden="true"> · </span><code>stateAcceleratedAssessment</code><span aria-hidden="true"> · </span><code>deriveAcceleratedGravityEquivalence</code><span aria-hidden="true"> · </span><code>stateExtensionCalculation</code><span aria-hidden="true"> · </span><code>deriveExtendedRelativity</code><span aria-hidden="true"> · </span><code>stateRotatingSetup</code><span aria-hidden="true"> · </span><code>stateRotatingCalculation</code><span aria-hidden="true"> · </span><code>deriveCoordinateLimitation</code><span aria-hidden="true"> · </span><code>stateCoincidenceSetup</code><span aria-hidden="true"> · </span><code>stateCoordinateReexpressionScope</code><span aria-hidden="true"> · </span><code>stateCovarianceCalculation</code><span aria-hidden="true"> · </span><code>deriveGeneralCovariance</code><span aria-hidden="true"> · </span><code>stateMetricSetup</code><span aria-hidden="true"> · </span><code>stateMetricCalculation</code><span aria-hidden="true"> · </span><code>deriveMetricMeaning</code><span aria-hidden="true"> · </span><code>stateMotionSetup</code><span aria-hidden="true"> · </span><code>stateLocalMotionCalculation</code><span aria-hidden="true"> · </span><code>deriveLocalMotion</code><span aria-hidden="true"> · </span><code>supplyGeneralGeodesicExtension</code><span aria-hidden="true"> · </span><code>deriveGeneralMotion</code><span aria-hidden="true"> · </span><code>stateCurvatureInput</code><span aria-hidden="true"> · </span><code>stateCurvatureCalculation</code><span aria-hidden="true"> · </span><code>stateCurvatureContraction</code><span aria-hidden="true"> · </span><code>deriveCurvatureOutputs</code><span aria-hidden="true"> · </span><code>stateVacuumSetup</code><span aria-hidden="true"> · </span><code>stateVacuumCoordinates</code><span aria-hidden="true"> · </span><code>stateVacuumSelection</code><span aria-hidden="true"> · </span><code>deriveVacuumEquation</code><span aria-hidden="true"> · </span><code>stateSourceSetup</code><span aria-hidden="true"> · </span><code>reuseVacuumCoordinates</code><span aria-hidden="true"> · </span><code>stateSourceCalculation</code><span aria-hidden="true"> · </span><code>deriveTraceAdjustedSource</code><span aria-hidden="true"> · </span><code>deriveSourcedEquationFormula</code><span aria-hidden="true"> · </span><code>deriveSourcedEquation</code><span aria-hidden="true"> · </span><code>retainRelativityInsufficiency</code><span aria-hidden="true"> · </span><code>stateConservationCalculation</code><span aria-hidden="true"> · </span><code>deriveTotalEnergyComplex</code><span aria-hidden="true"> · </span><code>deriveTotalConservation</code><span aria-hidden="true"> · </span><code>deriveCovariantMatterBalance</code><span aria-hidden="true"> · </span><code>validateSourcedEquationByConservation</code><span aria-hidden="true"> · </span><code>deriveEnergyExchange</code><span aria-hidden="true"> · </span><code>deriveMatterConstraint</code><span aria-hidden="true"> · </span><code>deriveConditionalMatterDetermination</code><span aria-hidden="true"> · </span><code>stateFluidSetup</code><span aria-hidden="true"> · </span><code>supplyHydrodynamicCalculation</code><span aria-hidden="true"> · </span><code>deriveEulerMotion</code><span aria-hidden="true"> · </span><code>stateElectromagneticSetup</code><span aria-hidden="true"> · </span><code>supplyElectromagneticCalculation</code><span aria-hidden="true"> · </span><code>deriveElectromagneticFormula</code><span aria-hidden="true"> · </span><code>deriveElectromagneticDictionary</code><span aria-hidden="true"> · </span><code>deriveMaxwellEquations</code><span aria-hidden="true"> · </span><code>deriveElectromagneticForceBalance</code><span aria-hidden="true"> · </span><code>deriveMaxwellPoynting</code><span aria-hidden="true"> · </span><code>stateFreeChargeSetup</code><span aria-hidden="true"> · </span><code>supplyFreeChargeCalculation</code><span aria-hidden="true"> · </span><code>deriveFreeChargeBalance</code><span aria-hidden="true"> · </span><code>retainMatterScope</code><span aria-hidden="true"> · </span><code>stateNewtonSetup</code><span aria-hidden="true"> · </span><code>stateNewtonCalculation</code><span aria-hidden="true"> · </span><code>deriveNewtonEquations</code><span aria-hidden="true"> · </span><code>deriveNewtonLimit</code><span aria-hidden="true"> · </span><code>stateStaticSetup</code><span aria-hidden="true"> · </span><code>stateStaticCalculation</code><span aria-hidden="true"> · </span><code>deriveRodClockPredictions</code><span aria-hidden="true"> · </span><code>deriveRedshift</code><span aria-hidden="true"> · </span><code>retainRedshiftStatus</code><span aria-hidden="true"> · </span><code>deriveLightDeflection</code><span aria-hidden="true"> · </span><code>derivePerihelion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (10)</h3>
+            <p class="identifier-run"><code>relativityMotivation</code><span aria-hidden="true"> · </span><code>covarianceAndMetric</code><span aria-hidden="true"> · </span><code>geodesicMotion</code><span aria-hidden="true"> · </span><code>vacuumFieldEquation</code><span aria-hidden="true"> · </span><code>sourcedFieldEquation</code><span aria-hidden="true"> · </span><code>conservationAndMatter</code><span aria-hidden="true"> · </span><code>hydrodynamicMaterial</code><span aria-hidden="true"> · </span><code>electromagneticMaterial</code><span aria-hidden="true"> · </span><code>newtonianLimit</code><span aria-hidden="true"> · </span><code>staticFieldPredictions</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (10)</h3>
+            <p class="identifier-run"><code>interpretivePhysicalMotivation</code><span aria-hidden="true"> · </span><code>operationalCovarianceAndGeometry</code><span aria-hidden="true"> · </span><code>localCalculationWithGeneralExtension</code><span aria-hidden="true"> · </span><code>vacuumEquationSelection</code><span aria-hidden="true"> · </span><code>sourcedEquationSelection</code><span aria-hidden="true"> · </span><code>conservationAndExchange</code><span aria-hidden="true"> · </span><code>covariantHydrodynamicSpecialization</code><span aria-hidden="true"> · </span><code>covariantElectromagneticSpecialization</code><span aria-hidden="true"> · </span><code>controlledClassicalLimit</code><span aria-hidden="true"> · </span><code>approximateObservablePredictions</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="relativityMotivation">
+        <h3 data-route-field="identifier"><code>relativityMotivation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>interpretivePhysicalMotivation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateReferenceSetup</code>, <code>stateMachianAssessment</code>, <code>deriveNoPreferredSystems</code>, <code>stateAcceleratedSetup</code>, <code>stateAcceleratedAssessment</code>, <code>deriveAcceleratedGravityEquivalence</code>, <code>stateExtensionCalculation</code>, <code>deriveExtendedRelativity</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>noPreferred</code>, <code>gravityEquivalence</code>, <code>extendedRelativity</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="covarianceAndMetric">
+        <h3 data-route-field="identifier"><code>covarianceAndMetric</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>operationalCovarianceAndGeometry</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRotatingSetup</code>, <code>stateRotatingCalculation</code>, <code>deriveCoordinateLimitation</code>, <code>stateCoincidenceSetup</code>, <code>stateCoordinateReexpressionScope</code>, <code>stateCovarianceCalculation</code>, <code>deriveGeneralCovariance</code>, <code>stateMetricSetup</code>, <code>stateMetricCalculation</code>, <code>deriveMetricMeaning</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>coordinateLimitation</code>, <code>covariance</code>, <code>metricMeaning</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="geodesicMotion">
+        <h3 data-route-field="identifier"><code>geodesicMotion</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>localCalculationWithGeneralExtension</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>covarianceAndMetric</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMotionSetup</code>, <code>stateLocalMotionCalculation</code>, <code>deriveLocalMotion</code>, <code>supplyGeneralGeodesicExtension</code>, <code>deriveGeneralMotion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>localMotion</code>, <code>generalMotion</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="vacuumFieldEquation">
+        <h3 data-route-field="identifier"><code>vacuumFieldEquation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>vacuumEquationSelection</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>covarianceAndMetric</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCurvatureInput</code>, <code>stateCurvatureCalculation</code>, <code>stateCurvatureContraction</code>, <code>deriveCurvatureOutputs</code>, <code>stateVacuumSetup</code>, <code>stateVacuumCoordinates</code>, <code>stateVacuumSelection</code>, <code>deriveVacuumEquation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>curvatureOutputs</code>, <code>vacuumCoordinates</code>, <code>vacuumEquation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="sourcedFieldEquation">
+        <h3 data-route-field="identifier"><code>sourcedFieldEquation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>sourcedEquationSelection</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>vacuumFieldEquation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSourceSetup</code>, <code>reuseVacuumCoordinates</code>, <code>stateSourceCalculation</code>, <code>deriveTraceAdjustedSource</code>, <code>deriveSourcedEquationFormula</code>, <code>deriveSourcedEquation</code>, <code>retainRelativityInsufficiency</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>sourceCoordinates</code>, <code>traceAdjustedSource</code>, <code>sourcedEquationFormula</code>, <code>sourcedEquation</code>, <code>relativityAloneInsufficient</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="conservationAndMatter">
+        <h3 data-route-field="identifier"><code>conservationAndMatter</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conservationAndExchange</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>sourcedFieldEquation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateConservationCalculation</code>, <code>deriveTotalEnergyComplex</code>, <code>deriveTotalConservation</code>, <code>deriveCovariantMatterBalance</code>, <code>validateSourcedEquationByConservation</code>, <code>deriveEnergyExchange</code>, <code>deriveMatterConstraint</code>, <code>deriveConditionalMatterDetermination</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>totalEnergyComplex</code>, <code>totalConservation</code>, <code>matterBalance</code>, <code>sourcedEquationValidation</code>, <code>energyExchange</code>, <code>matterConstraint</code>, <code>conditionalMatterDetermination</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="hydrodynamicMaterial">
+        <h3 data-route-field="identifier"><code>hydrodynamicMaterial</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>covariantHydrodynamicSpecialization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>conservationAndMatter</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFluidSetup</code>, <code>supplyHydrodynamicCalculation</code>, <code>deriveEulerMotion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>eulerMotion</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="electromagneticMaterial">
+        <h3 data-route-field="identifier"><code>electromagneticMaterial</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>covariantElectromagneticSpecialization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateElectromagneticSetup</code>, <code>supplyElectromagneticCalculation</code>, <code>deriveElectromagneticFormula</code>, <code>deriveElectromagneticDictionary</code>, <code>deriveMaxwellEquations</code>, <code>deriveElectromagneticForceBalance</code>, <code>deriveMaxwellPoynting</code>, <code>stateFreeChargeSetup</code>, <code>supplyFreeChargeCalculation</code>, <code>deriveFreeChargeBalance</code>, <code>retainMatterScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>electromagneticFormula</code>, <code>electromagneticDictionary</code>, <code>maxwellEquations</code>, <code>electromagneticForceBalance</code>, <code>maxwellPoynting</code>, <code>freeChargeBalance</code>, <code>matterScope</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="newtonianLimit">
+        <h3 data-route-field="identifier"><code>newtonianLimit</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>controlledClassicalLimit</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>geodesicMotion</code>, <code>sourcedFieldEquation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateNewtonSetup</code>, <code>stateNewtonCalculation</code>, <code>deriveNewtonEquations</code>, <code>deriveNewtonLimit</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>newtonEquations</code>, <code>newtonLimit</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="staticFieldPredictions">
+        <h3 data-route-field="identifier"><code>staticFieldPredictions</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>approximateObservablePredictions</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>newtonianLimit</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateStaticSetup</code>, <code>stateStaticCalculation</code>, <code>deriveRodClockPredictions</code>, <code>deriveRedshift</code>, <code>retainRedshiftStatus</code>, <code>deriveLightDeflection</code>, <code>derivePerihelion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>rodClockPredictions</code>, <code>redshift</code>, <code>redshiftStatus</code>, <code>lightDeflection</code>, <code>perihelion</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong> This edition translates
+      proposition-valued Lean content into expository physics prose while preserving
+      route boundaries, calculation hypotheses, coordinate scope, approximations,
+      and evidential qualifications.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/Einstein1916.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/Einstein1916/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/Einstein1916/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-extended","label":"Motivation: extended relativity","terms":["extended relativity","extended relativity postulate","no a priori preferred reference systems"]},
+      {"target":"concept-coincidence","label":"Principle: coincidence covariance","terms":["coincidence covariance","coincidence argument","generally covariant law form"]},
+      {"target":"concept-metric","label":"Unification: metric meaning","terms":["metric gravity–geometry meaning","metric meaning","metric represents the line element"]},
+      {"target":"concept-geodesic","label":"Motion: metric geodesic","terms":["metric geodesic motion","general geodesic motion","geodesic equation"]},
+      {"target":"concept-curvature","label":"Calculation: curvature chain","terms":["curvature construction chain","curvature construction","contracted curvature"]},
+      {"target":"concept-vacuum","label":"Dynamics: vacuum equation","terms":["vacuum equation selection","vacuum equation","nonflat vacuum fields"]},
+      {"target":"concept-source","label":"Source: trace adjustment","terms":["trace-adjusted matter source","trace adjustment","sourced equation"]},
+      {"target":"concept-energy-complex","label":"Conservation: total complex","terms":["total energy complex","matter-plus-gravity energy complex","coordinate-dependent total energy complex"]},
+      {"target":"concept-exchange","label":"Dynamics: gravitational exchange","terms":["gravitational exchange","gravitational energy–momentum exchange","gravitational field exchanges"]},
+      {"target":"concept-fluid-material","label":"Matter: relativistic Euler route","terms":["relativistic Euler motion","frictionless adiabatic fluid","fluid energy tensor"]},
+      {"target":"concept-electromagnetic-material","label":"Matter: covariant Maxwell route","terms":["covariant Maxwell equations","electromagnetic force balance","free-charge matter balance","Maxwell-Poynting limit"]},
+      {"target":"concept-newtonian","label":"Limit: Newtonian recovery","terms":["controlled Newtonian limit","Newtonian recovery","Newtonian limit"]},
+      {"target":"concept-static","label":"Predictions: static field","terms":["static point-mass predictions","static-field predictions","static point-mass calculation"]},
+      {"target":"concept-grounding","label":"Framework: grounding","terms":["theory–model grounding","shared semantic bridges","shared realizations"]},
+      {"target":"eq-motivation","label":"Equation 1: motivation","terms":["accelerated/gravitational description equivalence","gravity theory required"]},
+      {"target":"eq-covariance","label":"Equation 2: covariance","terms":["experience as coincidences","admissible reexpression"]},
+      {"target":"eq-metric-meaning","label":"Equation 3: metric roles","terms":["rod/clock measurements","spacetime geometry"]},
+      {"target":"eq-geodesic","label":"Equation 4: free motion","terms":["local inertial straight motion","composition independence"]},
+      {"target":"eq-vacuum","label":"Equation 5: vacuum chain","terms":["metric connection","minimum arbitrariness"]},
+      {"target":"eq-sourced","label":"Equation 6: matter source","terms":["all energy gravitates","unimodular coordinate condition"]},
+      {"target":"eq-conservation","label":"Equation 7: conservation","terms":["ordinary divergence","matter dynamics"]},
+      {"target":"eq-fluid-material","label":"Equation 8: fluid specialization","terms":["equation of state","relativistic Euler motion"]},
+      {"target":"eq-electromagnetic-material","label":"Equation 9: electromagnetic specialization","terms":["generalized Maxwell systems","electromagnetic force density","free-charge reduction","electromagnetic energy tensor"]},
+      {"target":"eq-newtonian","label":"Equation 10: Newtonian limit","terms":["Poisson equation","coupling matched to Newton’s constant"]},
+      {"target":"eq-static-predictions","label":"Equation 11: observables","terms":["1.7 arcseconds","43 arcseconds per century"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

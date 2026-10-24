@@ -1,0 +1,1534 @@
+\pdfoutput=1
+\documentclass[letterpaper,11pt]{amsart}
+
+%\usepackage[tracking]{microtype}
+%\usepackage[ttscale=0.81]{libertine}
+\usepackage{times}
+\usepackage[T1]{fontenc}
+
+
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+%
+\usepackage[top=1.0in, bottom=1.0in,left=1.0in, right=1.0in,marginparwidth=0.8in,marginparsep=3mm]{geometry}
+%
+\usepackage{fullpage}
+\usepackage{graphicx,color}
+\usepackage[dvipsnames]{xcolor}
+%
+\usepackage{cite}
+\usepackage[utf8]{inputenc}
+\usepackage{bm}
+\renewcommand{\mathbf}[1]{\bm{#1}}
+
+%
+
+%
+
+\usepackage{enumerate}
+%
+
+%
+\newcommand{\D}[2]{\ensuremath{\frac{\mathrm{d}#1}{\mathrm{d} #2}}}
+\newcommand{\inbr}[1]{\ensuremath{\left\{#1\right\}}}
+\newcommand{\inb}[1]{\ensuremath{\left[#1\right]}}
+\newcommand{\inp}[1]{\ensuremath{\left(#1\right)}}
+
+
+%
+\newcommand{\knuth}[1]{\ensuremath{\inb{#1}}}
+%
+
+%
+\usepackage{hyperref}
+%
+\hypersetup{
+  colorlinks=true,
+  linkcolor=green!30!black,
+  linktoc=all,
+  citecolor=blue,
+  bookmarksnumbered=true
+}
+
+
+
+% THEOREMS -------------------------------------------------------
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{remark}{Remark}
+\newtheorem*{remarks}{Remarks}
+\newtheorem{property}[theorem]{Property}
+
+% MATH -----------------------------------------------------------
+%
+\newcommand{\norm}[2]{\ensuremath{\Vert #1 \Vert_{#2}}}
+%
+\newcommand{\abs}[1]{\left\vert#1\right\vert}
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\To}{\longrightarrow}
+%
+\newcommand{\defeq}{:=}
+\newcommand{\BX}{\mathbf{B}(X)}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\EX}{\mathbb{E}}
+\newcommand{\poly}[1]{\ensuremath{\mathop{\mathrm{poly}}\inp{#1}}}
+\newcommand{\polylog}[1]{\ensuremath{\mathop{\mathrm{polylog}}\inp{#1}}}
+\newcommand{\var}[1]{\ensuremath{\mathop{\mathrm{Var}}\inb{#1}}}
+\newcommand{\CommentS}[1]{}
+\newcommand{\CSP}{\#{\rm CSP}}
+\newcommand{\sharpP}{\#\mathbf{P}}
+\newcommand{\pr}[1]{\mathbb{P}\inp{#1}}
+\newcommand{\odd}[1]{{\rm odd}\inp{#1}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Ot}{\widetilde{O}}
+\newcommand{\Image}{\mathrm{Image}}
+\newcommand{\dis}{\mathrm{dis}}
+\newcommand{\Tabs}{T}
+\newcommand{\Tabsinv}{T^{\dagger}}
+\newcommand{\T}{T_\eps}
+\newcommand{\Tinv}{T_\eps^{\dagger}}
+\renewcommand{\S}{S_\eps}
+\newcommand{\Sinv}{S_\eps^{\dagger}}
+\newcommand{\Ctilde}{\widetilde{C}}
+\newcommand{\Ctiltil}{C'}
+\newcommand{\gbt}{g_{\beta'}^{T^{\dagger}}}
+\newcommand{\gb}{g_{\beta'}}
+%
+\newcommand{\fpk}{f_{\beta,k}^{\varphi}}
+\newcommand{\fpsk}{f_{\beta,k,s}^{\varphi}}
+\newcommand{\fpb}{f_{\beta',k}^{\varphi}}
+\newcommand{\interior}[1]{\ensuremath{\mathrm{int}\inp{#1}}}
+
+\renewcommand{\epsilon}{\varepsilon}
+
+%logic
+\newcommand{\st}[1][]{\ensuremath{\;{#1:}\;}}
+
+%Bibliography
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+%
+
+% Vectors
+\renewcommand{\vec}[1]{\ensuremath{\mathbf{#1}}}
+
+
+%Referencing
+%
+
+
+%
+
+
+% Todo notes
+%
+\newcommand{\piyush}[1]{\marginpar{\tiny {\bf PS:} #1}}
+\newcommand{\liuexp}[1]{\marginpar{\color{orange}\tiny {\bf JL:} #1}}
+\newcommand{\qu}[2][]{\marginnote{\color{blue!30!black}\tiny\textbf{Question:}
+    #2 \emph{(#1)}}}
+
+
+%
+
+
+%
+\newcommand{\psc}[1]{{\color{brown!80!black} #1}}
+
+\begin{document}
+\title{Fisher zeros and correlation decay in the Ising model}
+\author{Jingcheng Liu \and
+  Alistair Sinclair \and Piyush Srivastava}
+\let\bakthefootnote\thefootnote
+\let\thefootnote\relax
+\footnotetext{Jingcheng Liu, Computer Science Division, UC Berkeley. Email: \texttt{liuexp@berkeley.edu}.}
+\footnotetext{Alistair Sinclair, Computer Science Division, UC Berkeley. Email: \texttt{sinclair@cs.berkeley.edu}.}
+\footnotetext{Piyush Srivastava, Tata Institute of Fundamental Research, Mumbai. Email:
+  \texttt{piyush.srivastava@tifr.res.in}.}
+\let\thefootnote\bakthefootnote
+
+\date{}
+\maketitle
+
+\begin{abstract}
+  In this note, we show that the zero field Ising partition function has no
+  complex zeros in the interaction parameter (known as Fisher zeros) in
+  a complex neighborhood of the correlation decay regime.
+\end{abstract}
+
+\section{Introduction}
+In this note, we consider the zeros of the Ising partition function
+(at zero field) when it is seen as a polynomial in the
+interaction parameter.  While the study of zeros in terms of the
+fugacity (or field) parameter was famously pioneered by Lee and
+Yang~\cite{lee_statistical_1952}, and has given rise to a well developed
+theory, very little is known about the zeros in terms of the interaction parameter,
+which were first studied in the classical paper of
+Fisher~\cite{fisher65}.
+
+Given a graph $G = (V, E)$, we write the partition function of the
+Ising model with zero field in terms of the interaction parameter
+$\beta$ in the following form:
+\begin{equation}
+  \label{eq:1}
+  Z_G(\beta) \defeq \sum_{\sigma : V \rightarrow \inbr{+, -}}
+  \beta^{\abs{\inbr{e =(u, v) \in E \st \sigma(u) \neq \sigma(v)}}}.
+\end{equation}
+Here the assignments $\sigma$ of `$+$' or `$-$' \emph{spins} to the
+vertices of $G$ are called \emph{configurations}, and the
+partition function is a sum over all such configurations.  We also
+sometimes consider graphs in which certain vertices are \emph{pinned}
+to `$+$` or `$-$` spins.  For such a graph, we restrict the sum in the
+definition of $Z_G$ to those configurations $\sigma$ in which these
+vertices have the same spin as their pinning.
+
+In the parameterization above, $\beta > 1$ corresponds to
+anti-ferromagnetic interactions, $\beta < 1$ to ferromagnetic
+interactions, and $\beta = 1$ to infinite temperature.  We will
+restrict our attention to graphs of fixed maximum degree $\Delta$.
+The Ising model has been exhaustively studied on the infinite
+$\Delta$-regular tree, where in particular the following result is well
+%
+known: %
+\newcommand{\betainv}{\ensuremath{(\frac{\Delta - 2}{\Delta}, 1) \cup
+    (1, \frac{\Delta }{\Delta - 2})}}
+\newcommand{\betarange}{\ensuremath{(\frac{\Delta - 2}{\Delta},
+    \frac{\Delta }{\Delta - 2})}}
+\begin{theorem}[\!\!\textbf{\cite{georgii88:_gibbs_measur_phase_trans}}]
+The Ising model on the infinite $\Delta$-regular tree has a unique
+infinite volume Gibbs measure when $\beta \in B \defeq \betarange$.
+\end{theorem}
+We will refer to the set $B$ as the \emph{uniqueness interval}.  Our
+main theorem is then the following:
+
+\begin{theorem}
+  Fix any $\Delta > 0$. For any real
+  $\beta \in B:=\inp{\frac{\Delta - 2}{\Delta}, \frac{\Delta}{\Delta -
+      2}}$, there exists a $\delta>0$ such that for all $\beta'\in \C$
+  with $\abs{\beta' - \beta} < \delta$, the Ising partition
+  function $Z_{G}(\beta') \neq 0$ for all graphs $G$ of maximum degree
+  $\Delta$.  Moreover the same holds even if $G$ contains an arbitrary
+  number of vertices pinned to $+$ or $-$ spins.
+	\label{thm:main-fisher}
+\end{theorem}
+
+\subsection{Discussion}
+\label{sec:discussion}
+
+Historically, there have been two distinct (though closely related) mechanisms
+%
+for defining and understanding phase transitions in statisical mechanics:
+decay of long-range correlations in the Gibbs measure, and analyticity of
+the ``free energy'' $\log Z$ (where $Z$ is the partition function).  The latter connects
+naturally to stability theory of polynomials, and in particular to the
+study of the location of \emph{complex} roots of the partition
+function $Z$, even when only real values of the parameters make
+physical sense in the model.  The work of Lee and
+Yang~\cite{lee_statistical_1952, leeyan52} was one of the first, and
+best known, to use this formalism.
+
+While the algorithmic consequences of phases transitions in terms of decay of
+correlations have been well studied, first in the context of Markov
+Chain Monte Carlo algorithms (Glauber dynamics) and more recently in
+determinstic algorithms that directly exploit correlation decay, 
+algorithmic use of the information on complex roots
+of the partition function originated only recently in the work of
+Barvinok (see \cite{barvinok2017combinatorics} for a survey).  This
+has led to interest in understanding the relationship between the
+above two notions of phase transitions in the algorithmic setting.
+Such connections have been the focus of some recent algorithmic
+work~\cite{harvey2016computing,peters17:_sokal} and are also
+implicit in the work of Shearer~\cite{Shearer}, as elucidated by Scott
+and Sokal~\cite{ScottSokal}.
+
+The motivation for our work here is to take a step towards
+%
+achieving a fuller understanding of these connections.  Specifically,
+we show that, in a complex region of $\beta$ containing the uniqueness
+interval~$B$ (i.e., the real interval where correlation decay holds), the Ising
+model has no Fisher zeros.  Indded, our analysis crucially exploits the correlation
+decay peoperty (see, in particular,
+\MakeUppercase Proposition\nobreakspace \ref{lem:correlation-decay}
+and\nobreakspace Lemma\nobreakspace \ref{lem:strict-contraction}) to
+understand the Fisher zeros.  Implicit in our
+proofs is an analysis of Weitz's algorithm for the Ising model
+(analyzed by Zhang, Liang and Bai~\cite{zhaliabai09} for the case of
+real positive $\beta\in B$) for complex~$\beta'$ close to $\beta\in B$.
+Thus, our work is close in spirit to the recent work of Peters and
+Regts~\cite{peters17:_sokal}, who also employ correlation decay in
+the hard core model to prove stability results for the hard core
+partition function.
+
+Our main theorem on Fisher zeros can also be combined with the
+techniques of Barvinok~\cite{barvinok2017combinatorics} and Patel and
+Regts~\cite{patel_deterministic_2016} to give a new deterministic
+polynomial time algorithm for the approximation of the ferromagnetic
+Ising model with zero field on graphs of 
+degree at most $\Delta$ when $\beta \in \betarange$.  However, as noted
+above, in some sense this algorithm can also be seen as a byproduct of
+the analysis of Weitz's algorithm implicit in the argument.  Note
+that this is in contrast to several other applications of
+Barvinok's method
+(e.g. \cite{patel_deterministic_2016,BarvinokSoberon16b,BarvinokSoberon16a,barvinok_computing_2015,liu2017ising-full}),
+where the required results on the location of the roots of the
+associated partition function are derived without reference to
+correlation decay.
+
+
+\section{Outline of proof}
+We fix $\Delta$ to be the maximum degree throughout, and let
+$d = \Delta-1$.  Given a graph $G$, fix any non-isolated unpinned
+vertex $v$, and let $Z_{G}^+(\beta)$ (respectively, $Z_{G}^-(\beta)$)
+be the contribution to $Z_{G}(\beta)$ from configurations with
+$\sigma_v=+$ (respectively, with $\sigma_v=-$), and define
+$R_{G,v}(\beta) = \frac{Z_{G}^+(\beta)}{Z_{G}^-(\beta)}$ If
+$Z_{G}^+(\beta) \neq 0, Z^-(\beta) \neq 0$ and
+%
+$R_{G, v}(\beta) \neq -1$, then we have
+$Z_{G}(\beta) = Z_{G}^+(\beta) + Z_{G}^-(\beta) \neq 0 $.  Note that
+$Z_{G}^+(\beta)$ and $Z_{G}^-(\beta)$ can be seen as Ising partition
+functions defined on the same graph $G$ with the vertex $v$
+\emph{pinned} to the appropriate spin.  In other words, they are
+defined on a graph with one less unpinned vertex, which suggests that
+we can use induction on the number of unpinned vertices. To complete
+the induction, we will need the following two technical results.  The
+first of these is a special case of a result of Weitz~\cite{Weitz}
+that gives a formal recurrence, based on an appropriately constructed
+tree of self-avoiding walks (or ``SAW tree") in a graph $G$, for the
+computation of ratios such as $R_{G, v}(\beta)$
+in two state spin systems.  Weitz's recurrence has been used in the
+development of several approximate counting algorithms based on decay
+of correlations (see, e.g., ~\cite{Weitz, zhaliabai09,
+  li_correlation_2011, sinclair_approximation_2012}).
+\begin{lemma}
+  Let $G$ be a graph of maximum degree $\Delta = d + 1$, with some
+  vertices possibly pinned to spins `$+$' or `$-$'.  Given
+  $\beta \in \C$, define
+  $h_\beta(x) \defeq \frac{\beta + x}{\beta x + 1}$.  For integers
+  $k \geq 0$ and $s$ define the maps
+  \begin{displaymath}
+    F_{\beta, k, s}(\bm x)  \defeq \beta^s \prod_{i=1}^k h_\beta(x_i).
+  \end{displaymath}
+  Then, the ratio $R_{G, v}(\beta)$ can be obtained by iteratively
+  applying a sequence of multivariate maps of the form
+  $F_{\beta, k, s}(\bm x)$ such that in all but the final application,
+  one has $1 \leq k + \abs{s} \leq d$, while for the final application
+  one has $1 \leq k + \abs{s} \leq \Delta$, in such a way that any
+  %
+  initial input to these maps is $x_i=1$.
+  \label{lem:weitz}
+\end{lemma}
+\begin{proof}[Proof (Sketch)]
+  This description is exactly the same as the version of Weitz's
+  result used for the Ising model in, e.g.,
+  \cite{sinclair_approximation_2012} and \cite{zhaliabai09}, except
+  that there, only the maps $F_{\beta, k, 0}$ for $1 \leq k \leq d$
+  (with at most one final application with $k = \Delta$) are used, and
+  the initial values come from the set $\set{0, \infty}$; these initial
+  %
+  values are the values of the ratio for single leaf vertices in the
+  SAW tree pinned to~$-$  and $+$ respectively, and the maps
+  $F_{\beta, k, 0}$ describe how to combine the ratios from $k$ subtrees.
+  The version in the lemma follows by noticing that
+  $h_\beta(1) = 1, h_\beta(0) = \beta$ and
+  $h_\beta(\infty) = 1/\beta$, so that $F_{\beta, k, 0}$ applied to a
+  vector $\vec{x}$ with $k$ co-ordinates, $s_1$ of which are set to $0$
+  and $s_2$ to $\infty$, produces the same output as
+  $F_{\beta, k - \abs{s_1 - s_2}, s_1 - s_2}$ applied to the vector
+  $\vec{x'}$ of $k - \abs{s_1 - s_2}$ co-ordinates obtained from
+  $\vec{x}$ by removing the $0$ and $\infty$ entries, and then
+  appending $s_1 + s_2 - \abs{s_1 - s_2}$ entries which are $1$.
+\end{proof}
+
+
+The second result is the main technical content of this note.  We
+first set up some notation.  Given a function $f$ defined on a set
+$A$, we write $f(A) \defeq \set{f(x):x \in A}$.  Similarly for a
+$k$-variate function $F$ defined on $D^k$ we write
+$F(D^k) \defeq \set{F(\bm x) : \bm x \in D^k}$.  Our main technical
+result then is the following:
+%
+\begin{theorem}
+  Fix a degree $\Delta = d + 1$. For any
+  $\beta \in \inp{\frac{\Delta - 2}{\Delta}, \frac{\Delta}{\Delta -
+      2}}$, there exists $\delta_\beta > 0$ such that, for any
+  $\beta' \in \C$ with $\abs{\beta' - \beta}\leq\delta_\beta$, there
+  exists a set $D \subseteq \C$ with $1 \in D$ and $-1 \not\in D$ such
+  that
+  \begin{enumerate}[(a)]
+  \item $F_{\beta',k, s}(D^k) \subseteq D$ for integers $k \geq 0$ and
+    $s$ such that $1 \leq k + \abs{s} \leq d$;
+  \item $-1 \notin F_{\beta', k, s}(D^k)$ for integers $k \geq 0$ and
+    $s$ such that $1 \leq k + \abs{s} \leq \Delta$.
+  \end{enumerate}
+  \label{lem:existence-of-D}
+\end{theorem}
+
+Given the above two results, we now show how to complete the
+inductive proof of Theorem~\ref{thm:main-fisher}.  
+The rest of the note will then be devoted to proving
+Theorem\nobreakspace \ref {lem:existence-of-D}.  We will focus mainly
+on the case $\beta \in \betainv$; the case $\beta = 1$ is easier to handle
+and will be dealt with separately (see the end of section~\ref{sec:finalproof}).
+
+As indicated above, the induction is on the number of unpinned
+vertices. Let $n$ denote the number of unpinned vertices of $G$.  For
+the base case $n=0$, $Z(\beta) = \beta^k$, where $k$ is the number of
+pairs of adjacent vertices in $G$ that are pinned to the same spin.
+Therefore $Z(\beta) \neq 0$ unless $\beta=0$.  Next suppose that for
+some positive integer $t$, it holds that for every $\beta \in B$,
+there exists a $\delta>0$, such that for all $\beta' \in \C$ with
+$\abs{\beta' - \beta} < \delta$, $Z_G(\beta') \neq 0$ for all graphs
+$G$ of maximum degree $\Delta$ with at most $t$ unpinned vertices.
+Now, let $G'$ be any graph of the same maximum degree with $t+1$
+unpinned vertices.  Fix any non-isolated vertex $v$ in $G'$, and let
+$Z_{G'}^+(\beta'), Z_{G'}^-(\beta')$ be the contributions to the
+partition function from configurations with $\sigma_v=+,\sigma_v=-$,
+respectively.  By the induction hypothesis, we know that
+$Z_{G'}^+(\beta') \neq 0, Z_{G'}^-(\beta') \neq 0$ as they are exactly
+the Ising partition function defined on the same graph $G'$ with the
+vertex $v$ pinned (thus reducing the number of unpinned vertices to
+$t$).  Further, Theorem\nobreakspace \ref {lem:weitz} implies that
+$R_{G', v}(\beta') = \frac{Z_{G'}^+(\beta')}{Z_{G'}^-(\beta')}$ can be
+computed by iteratively applying a sequence of maps of the form
+$F_{\beta', k, s}$ for $1 \leq k + \abs{s} \leq d$, followed by at
+most one application where $k + \abs{s} = \Delta$, starting with
+initial values of $1$.  Part~(a) of Theorem\nobreakspace \ref
+{lem:existence-of-D} then implies that the outputs of all except
+possibly the final application remain in the set $D$ defined in that
+theorem, and part (b) of the theorem implies that the final output,
+which is equal to $R_{G', v}(\beta)$ by Lemma~\ref{lem:weitz}, is
+not~$-1$.  Since $Z_{G'}^+(\beta')$ and $Z_{G'}^-(\beta')$ are
+non-zero, this implies that $Z_{G'}(\beta') \neq 0$, completing the
+induction.\hfill$\square$
+\par\medskip
+
+The rest of the note focuses on proving \MakeUppercase
+Theorem\nobreakspace \ref {lem:existence-of-D}.  The most involved
+%
+part of the proof is to ensure that the closure condition in part~(a) of the theorem is
+satisfied, for a suitably defined set~$D$.  We begin in the next section with some
+preliminary notions aimed at identifying an appropriate set~$D$.
+
+
+\section{Preliminaries}
+\subsection{Tree recurrence and correlation decay}
+We consider first the following univariate version of the recurrence
+$F_{\beta, k, s}$ defined above:
+\begin{equation}
+  \label{eq:13}
+  f_{\beta, k, s}(x) \defeq \beta^sh_\beta(x)^k,
+\end{equation}
+where as before $h_\beta(x) \defeq \frac{\beta +x}{\beta x + 1}$.
+Both the multivariate and univariate recurrences have been
+studied extensively in the literature on the Ising model on trees.  It has
+also been found useful to re-parameterize the recurrence in terms of
+logarithms of likelihood ratios as follows (see, e.g.,
+\cite{lyons_ising_1989}).  Let $\varphi(x) \defeq \log x$ and define
+\begin{equation}
+  \label{eq:2}
+  \fpsk \defeq \phi \circ f_{\beta,k, s} \circ
+  \varphi^{-1} = s \log \beta + k \log h_\beta(e^x).
+\end{equation}
+One then has the following ``correlation decay''
+result~\cite{lyons_ising_1989,zhaliabai09}.
+
+\begin{proposition} 
+  %
+  Fix a degree $\Delta = d + 1$ and integers $k \geq 0$ and $s$. If
+  %
+  $\frac{\Delta - 2}{\Delta} < \beta <\frac{\Delta }{\Delta - 2}$ then
+  there exists an $\epsilon > 0$ (depending upon $\beta$ and $d$) such
+  that $|{\fpsk}'(x)| < \frac{k}{d}(1 - \epsilon)$ for every $x \in \R$.
+  %
+  \label{lem:correlation-decay}
+\end{proposition}
+\begin{proof}
+  By direct calculation, one has
+  %
+  \begin{displaymath}
+    \bigl|{\fpsk}'(x)\bigr| = \frac{k \abs{1-\beta^2}}{\beta^2 +
+      1 + \beta(e^x + e^{-x})}.
+  \end{displaymath}
+  By the AM-GM inequality, $e^x + e^{-x} \ge 2$ for every real $x$,
+  and the left hand side is therefore at most
+  $\frac{k}{d} \cdot d \cdot \frac{\abs{1-\beta}}{1+\beta}$ which is
+  strictly smaller than $\frac{k}{d}$ under the condition on $\beta$.
+%
+\end{proof}
+
+For any integers $k \geq 0$ and $s$ %
+and a positive real $\beta$, we have
+$\beta^{k + \abs{s}} \le f_{\beta,k,s}(x) \le \frac{1}{\beta^{k +
+    \abs{s}}}$ when $\beta \leq 1$, and
+    $ \frac{1}{\beta^{k + \abs{s}}}\le f_{\beta,k,s}(x) \le \beta^{k + \abs{s}}$ for $\beta\ge 1$.
+Taking the logarithm of these bounds motivates the definition of the
+%
+intervals $I_0(\beta,k)$ as follows:
+\begin{equation}
+  I_0 = I_0(\beta, k) \defeq \inb{-2k\abs{\log\beta}, 2k\abs{\log\beta}}.
+\label{eq:3}
+\end{equation}
+
+We now note some consequences of the contraction shown in
+\MakeUppercase Proposition\nobreakspace \ref {lem:correlation-decay}
+for the behaviour of the recurrence on the complex plane.  We write
+$f^\phi_{\beta, k}$ in place of $f^{\phi}_{\beta, k, 0}$ to simplify
+notation.
+%
+\begin{lemma}
+  \label{lem:strict-contraction}
+  Fix a degree $\Delta = d + 1$, and let $\beta \in B = \betainv$.
+  Then there exists positive real constants
+  $\delta_\beta, \epsilon, \eta$ and $M$ such that the following is
+  true.  Let $C_0 = C_0(\beta, d)$ be the set consisting of all points
+  within distance $\epsilon$ of $I_0(\beta, d)$ in $\C$, and let $B_0$
+  be the set of all $\beta' \in \C$ such that
+  $\abs{\beta' - \beta} < \delta_\beta$.  Then, for every $x \in C_0$,
+  $\beta' \in B_0$ and a positive integer $k \leq d$, the function
+  $\fpk$ and its derivative ${\fpk}' = \D{\fpk}{x}$ are both
+  $M$-Lipschitz as functions of $\beta$ in an open neighborhood of
+  $\beta$, and ${\fpk}'$ further satisfies
+%
+  \begin{equation}
+    \sup_{x_0 \in C_0, \beta' \in B_0}
+    \bigl|{\fpk}'(x_0)\bigr| < \frac{k}{d}(1- \eta).
+    \label{eq:4}
+  \end{equation}
+  Moreover,
+  \begin{enumerate}[(a)]
+  \item $\fpk(x)$ preserves the real axis: for any
+    $x\in\R,\beta\in\R$, we have $\fpk(x)\in \R$;\label{item:1}
+  \item $\fpk(x)$ preserves the imaginary axis: for any purely
+    imaginary number $x$ and $\beta\in \R$, $\fpk(x)$ is also purely
+    imaginary;\label{item:2}
+  \item for any $x'\in C_0$ and $\beta' \in B_0$,
+    $\bigl|\Im\bigl( f_{\beta',k}^\phi(x') \bigr)\bigr| \le
+    \frac{k}{d}(1-\eta) \abs{\Im(x')} + M \abs{\beta' -
+      \beta}$;\label{item:3}
+  \item for any $x'\in C_0$ and $\beta' \in B_0$,
+    $\bigl|\Re\bigl( f_{\beta',k}^\phi(x') \bigr)\bigr| \le
+    \frac{k}{d}(1-\eta) \abs{\Re(x')} + M \abs{\beta' -
+      \beta}$.\label{item:4}
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  We know from Proposition\nobreakspace \ref {lem:correlation-decay}
+  that there exists $\eta > 0$ (depending only upon $\beta$ and $d$)
+  such that for every $x \in I_0(\beta, d)$,
+  $\bigl|{\fpk}'(x)\bigr| \leq \frac{k}{d}(1 - 2\eta)$.  Note also that
+  $\fpk$ is analytic in both $\beta$ and $x$ when $\beta$ and $x$ lie
+  in suitably small open neighborhoods (in $\C$) of $\beta$ and $I_0$
+  respectively.  The existence of suitable constants
+  $\delta_\beta, \epsilon$ and $M$, and eq.\nobreakspace \textup
+  {(\ref {eq:4})} then follows from the compactness of the interval
+  $I_0$. 
+  %
+
+  %
+
+  Now for part~(\ref{item:1}), when both $x\in\R,\beta\in\R$, it follows
+  from the definition of $\fpk = \log \circ f_{\beta,k} \circ \exp$ that
+  $\fpk(x) \in \R$.  For part~(\ref{item:2}), we consider a purely imaginary
+  number $y\iota$ and $\beta \in \R$ and use again the preceding
+  definition of $\fpk$.  %
+  Note first that $\exp(yi)$ lies on the unit circle, and hence is
+  mapped again to the unit circle by the M\"obius transform
+  $\frac{\beta+x}{\beta x+1}$ when $\beta \in
+  \R$. $f_{\beta,k}(\exp(y\iota))$ also therefore lies on the unit circle,
+  and its logarithm is therefore a purely imaginary number as required.
+  %
+
+  %
+
+  For part~(\ref{item:3}), consider the real number $x=\Re(x')$, and note
+  that $\fpk(x)$ is also a real number. Then,
+  \begin{align*}
+    \bigl|\Im\bigl(f_{\beta',k}^\phi(x') \bigr)\bigr|
+    \le &\bigl| f_{\beta',k}^\phi (x') - f_{\beta,k}^\phi (x) \bigr| %
+          \le \bigl|f_{\beta',k}^\phi(x') - f_{\beta',k}^\phi(x)\bigr|  +  \bigl| f_{\beta',k}^\phi(x) - f_{\beta,k}^\phi(x)\bigr| \\
+    \le & \abs{\int_\gamma {f_{\beta',k}^\phi}' (z) dz } + M\abs{  \beta' - \beta},  \hbox{where $\gamma$ is the line segment $l(x, x')$}\\
+    \le &\abs{\int_\gamma \abs{{f_{\beta',k}^\phi}' (z)} dz } + M \abs{  \beta' - \beta}\\
+    \le &\sup_{z \in C_0}\bigl|{f_{\beta',k}^\phi}' (z)\bigr|\cdot \abs{  x'
+          - x} + M\abs{  \beta' - \beta} \\
+          \le &\frac{k}{d}(1-\eta) \abs{\Im(x')} + M\abs{  \beta' - \beta}.
+  \end{align*}
+
+  For part~(\ref{item:4}), consider the purely imaginary number
+  $x = \Im(x') \iota$, so that thus $\fpk(x)$ is also a purely
+  imaginary number. Then, as in the case of part~(\ref{item:3}),
+  \begin{align*}
+    \bigl|\Re\bigl( f_{\beta',k}^\phi(x') \bigr)\bigr|
+    \le & \bigl| f_{\beta',k}^\phi (x') - \fpk (x)\bigr| %
+          \le \bigl| f_{\beta',k}^\phi(x') - f_{\beta',k}^\phi(x) \bigr|  +  \bigl| f_{\beta',k}^\phi(x) - \fpk(x)\bigr| \\
+    \le &\sup_{z \in C_0}\bigl|{f_{\beta',k}^\phi}'(z)\bigr| \cdot \abs{x' - x} + M\abs{  \beta' - \beta}\\
+    \le & \frac{k}{d}(1-\eta) \abs{\Re(x')} + M\abs{  \beta' - \beta}.\qedhere
+  \end{align*}
+\end{proof}
+
+%
+\subsection{Reduction to the univariate case} We now show that, 
+as in the analysis of several correlation decay algorithms (see,
+e.g. \cite{sinclair_approximation_2012,li_correlation_2011} and more recently~\cite{peters17:_sokal}), 
+%
+we can restrict our attention to the
+univariate version of the recurrence by exploiting a suitable notion of convexity.
+Recall that
+\begin{equation}
+  \label{eq:5}
+  h_\beta(x) \defeq  \frac{\beta+ x }{\beta x + 1},
+\end{equation}
+so that the univariate recurrence
+$f_{\beta, k, s}(x) = \beta^s h_\beta(x)^k = \beta^sf_{\beta, k}(x)$.
+
+%
+
+%
+\begin{lemma}
+  Fix an arbitrary complex $\beta$.  For any set $D$ such that
+  $\log\left( h_\beta(D) \right)$ is convex in the complex plane, we
+  have $F_{\beta,k, s}(D^k) = f_{\beta, k, s}(D)$ for all integers
+  $k \geq 0$ and $s$.
+  \label{lem:convexity-reduction}
+\end{lemma}
+\begin{proof}
+  The inclusion $f_{\beta, k, s}(D) \subseteq F_{\beta, k, s}(D^k)$ is
+  trivial.  For the converse, consider $\bm x \in D^k$.  We then have
+  \begin{align*}
+    \log F_{\beta,k, s}(\bm x) = s\log \beta + \sum_{i=1}^k \log h_\beta(x_i).
+  \end{align*}
+  Now, by the convexity of $\log \left( h_\beta(D) \right)$, there
+  exists $\tilde{x} \in D$ such that
+  $s\log\beta + \sum_{i=1}^k \log h_\beta(x_i) = s \log \beta + k \log
+  h_\beta(\tilde{x})$, which in turn equals
+  $ \log f_{\beta, k, s}(\tilde{x})$.  It follows that
+  $F_{\beta, k, s}(D^k) \subseteq f_{\beta, k, s}(D)$.
+\end{proof}
+
+Our strategy now will be to start with an appropriate convex set $C_2$
+in the complex plane, and for a real $\beta \in B$ and a complex
+$\beta'$ close to $\beta$, {\it define\/} $D$ as the region
+$h_{\beta'}^{-1}(\exp(C_2))$.  Here $C_2$ will have to be so chosen
+that its preimage~$D$ is closed under application of the univariate
+recurrence (i.e., $f_{\beta', k, s}(D) \subseteq D$
+%
+for all integers $k \geq 0$ and $s$ such that
+$1 \leq k + \abs{s} \leq \Delta - 1$).
+
+To establish this latter claim, we will consider instead the action of
+the maps $f_{\beta',k, s}^\phi$ on the set
+$C_1 \defeq \log (D) = (\log {\circ} h_{\beta'}^{-1} {\circ}
+\exp)(C_2)$, and show that $f_{\beta', k, s}^\phi(C_1) \subseteq C_1$
+(which is equivalent to $f_{\beta', k, s}(D) \subseteq D$).  We know
+from \MakeUppercase Lemma\nobreakspace \ref {lem:strict-contraction}
+that $f_{\beta', k, 0}^\phi$ is a contraction in an appropriate
+domain.  Note that, on sets $S$ that are convex and symmetric around
+the origin (which we call ``nice''), this contraction property implies
+that $f_{\beta', k, 0}^\phi$ maps $S$ into itself.  Extending this to
+$f_{\beta', k, s}$ with non-zero $s$ requires a careful argument,
+which we defer to the full proof in Section~\ref{sec:finalproof}.
+
+Unfortunately, we are unable to prove directly that $C_1$ is ``nice''
+due to the complexity of the map
+$p_{\beta'} \defeq \log \circ h_{\beta'}^{-1} \circ \exp$ taking $C_2$
+to $C_1$.  Instead we will work with a (non-analytic) approximation
+$q$ of $p_\beta$, and further use the fact that $p_\beta$ is an
+approximation of $p_{\beta'}$.  We will show that $q(C_2)$
+ is a ``nice'' (in fact, rectangular) region, and then show in the following
+section how such approximations can be ``chained'' to establish that
+$C_1$ is indeed mapped into itself by $f_{\beta',k, s}^\phi$.
+
+
+
+%
+
+
+%
+
+%
+
+%
+
+\subsection{Rectangular sets and contraction}
+Given non-negative reals $a$ and $b$, we define
+\[
+  R(a,b)\defeq \set{x+y \iota : \abs{x} \le a \text{ and } \abs{y} \le
+    b}.
+\]
+%
+
+We will need to consider maps which contract all but very small
+rectangles in a given set.  For later use, we define this notion not
+just for functions $\C \rightarrow \C$ but also for maps
+$2^{\C} \rightarrow 2^{\C}$ which map subsets of complex numbers to
+subsets.
+\begin{definition}[\textbf{$(\chi, \tau, \xi)$-contraction of
+    rectangles}] A map $g: 2^{\C} \rightarrow 2^{\C}$ is said to
+  \emph{$(\chi, \tau, \xi)$-contract rectangles} in a given subset $C$
+  of the complex plane if for every rectangle $R({a}, {b})$ contained
+  in $C$ and $z \in g(R({a}, {b}))$, we have
+  \begin{align*}
+    \abs{\Re (z)} &\le \chi \max\set{a, \tau}; \\
+    \abs{\Im (z)} &\le \chi \max\set{b, \xi}.
+  \end{align*}
+\end{definition}
+
+We will now establish two facts which underlie the use of
+rectangular sets for our purposes.  The first of these is the simple
+observation that maps which contract rectangles either map the set
+into itself or contract it . (Again for later use, we prove this for the
+more general case of maps from $2^{\C}$ to $2^{\C}$.)  The second is
+the fact that the maps $f_{\beta, k}^\phi$ we considered above do
+contract rectangles.
+
+
+\begin{lemma}
+  Let $C = R(\alpha_1, \alpha_2)$ be a rectangular set.  Let
+  $\chi <1, \tau \leq \alpha_1$ and $\xi \leq \alpha_2$ be positive
+  constants.  Let $g: 2^{\C} \rightarrow 2^{\C}$ be a map which
+ %
+  $(\chi, \tau, \xi)$-contracts rectangles in $C$. Then
+  $g\left(C\right) \subseteq \chi C$.
+  \label{lem:closed-ideal} 
+\end{lemma}
+\begin{proof}
+	Since $g$ is a map that  $(\chi, \tau, \xi)$-contracts rectangles
+    in $C$, and $C$ itself is a rectangular set, we have, for any $z
+    \in g(C)$,
+	\begin{align*}
+		\abs{\Re(z)} \le \chi \max\set{\alpha_1,\tau} \le \chi \alpha_1; \\
+		\abs{\Im(z)} \le \chi \max\set{\alpha_2,\xi} \le \chi \alpha_2.
+	\end{align*}
+	Thus $g(C) \subseteq \chi C$.
+\end{proof}
+%
+
+
+We now show that the $2^{\C} \rightarrow 2^{\C}$ map naturally induced
+by $\fpk = f^\phi_{\beta, k, 0}$ satisfies the hypothesis of the above lemma for rectangular
+sets contained in $C_0$.
+
+\begin{lemma}
+  \label{lem:rect-contraction}
+  Fix a degree $\Delta = d + 1$, $\beta \in \betainv$, and let
+  %
+  $\eta, M$, $B_0 = B_0(\beta,d)$ and $C_0 = C_0(\beta,d)$ be as defined
+  in \MakeUppercase Lemma\nobreakspace \ref{lem:strict-contraction}.
+  Then for any positive constants $\tau$ and $\xi$, positive integer
+  $k$ such that $1 \leq k \leq d$, and any $\beta' \in B_0$ such that
+  $\abs{\beta' -\beta} \leq \eta\min\set{\xi,\tau}/(2Md)$, we have that
+  $f_{\beta', k}^\phi$ is a map that
+  $(\frac{k}{d}(1 - \frac{\eta}{2}), \tau, \xi)$-contracts rectangles
+  in $C_0$.
+%
+\end{lemma}
+\begin{proof}
+  It suffices to show that, for any
+  $z \in C_0$, we have
+  \begin{align*}
+    \bigl| \Re\bigl(\fpb(z)\bigr)\bigr| \le {\textstyle\frac{k}{d}}(1-\eta/2)\max\set{\abs{\Re\left( z \right)}, \tau};\\
+    \bigl| \Im\bigl(\fpb(z)\bigr)\bigr| \le {\textstyle\frac{k}{d}}(1-\eta/2)\max\set{\abs{\Im\left( z \right)}, \xi}.
+  \end{align*}
+  Now, since $\beta' \in B_0$, we have from part~(\ref {item:3}) of
+  Lemma\nobreakspace \ref {lem:strict-contraction} that
+  \begin{align*}
+    \bigl|\Im\bigl( \fpb(z) \bigr)\bigr|
+    \le {\textstyle\frac{k}{d}}(1-\eta) \abs{\Im(z)} + M\abs{\beta' - \beta}
+    \le {\textstyle\frac{k}{d}}(1-\eta) \abs{\Im(z)} + \eta \xi/(2d) .
+  \end{align*}
+  If $\abs{\Im(z)} \geq \xi$, then
+  %
+  $\frac{k}{d}(1-\eta) \abs{\Im(z)} + \eta \xi/(2d) \le \frac{k}{d}(1-\eta) \abs{\Im(z)} +
+  \eta/(2d) \abs{\Im(z)} \leq \frac{k}{d}(1-\eta/2) \abs{\Im(z)}$.  Otherwise if
+  $\abs{\Im(z)} < \xi$, then
+  $\frac{k}{d}(1-\eta) \abs{\Im(z)} + \eta \xi/(2d) \le \frac{k}{d}(1-\eta) \xi + \eta \xi/(2d) \leq
+  \frac{k}{d}(1-\eta/2) \xi$.  Therefore we have
+  \[
+    \bigl|\Im\bigl(\fpb(z)\bigr)\bigr| \le
+    {\textstyle\frac{k}{d}}(1-\eta/2)\max\set{\abs{\Im\left( z \right)}, \xi}.
+  \]
+  A symmetrical argument using part~(\ref{item:4}) of Lemma\nobreakspace \ref {lem:strict-contraction}
+  %
+  gives the desired upper bound on $\bigl|\Re\bigl( \fpb(z) \bigr)\bigr|$.
+  %
+\end{proof}
+
+
+We can now describe the convex set $C_2$.  Given a degree
+$\Delta = d +1$, $\beta > 0$, and $\delta > 0$, we define for
+$0 \leq k \leq d$
+\begin{equation}
+  \begin{aligned}
+    C_2(\beta,\delta,k) &\defeq \set{x: \abs{\Re(x)} \le \bigl|\log
+        h_\beta(\beta^{2k})\bigr|, \abs{\Im(x)} \le i_{k, \delta}(x)},
+    \text{ where }\\
+    i_{k, \delta}(x) &\defeq k\delta( \cosh (\log \beta) - \cosh
+    (x))\cdot \frac{2\beta}{\abs{1-\beta^2}}.
+  \end{aligned}
+  \label{eq:7}
+\end{equation}
+Note that when $k \geq 1$, $i_{k, \delta}$ is continuous, even,
+decreasing and concave for positive $x$.  Further, when $k \geq 1$, we
+also have
+%
+$i_{k, \delta}\inp{\abs{\log h_\beta(\beta^{2k})}} > 0$ for all
+positive $\beta \neq 1$ (as can be verified by checking that
+$\abs{\log h_\beta(\beta^{2k})} = \log (\beta^{2k + 1} + 1) - \log (\beta +
+\beta^{2k})$, and that this in turn is always smaller than $\abs{\log \beta}$
+when $\beta \neq 1$).
+In particular, these facts imply that $C_2$ is convex.
+\begin{observation}
+  For $\beta, \delta > 0$, $\beta \neq 1$ and $k_1 \geq k_2 \geq 0$,
+  %
+  $C_2(\beta, \delta, k_1) \supseteq C_2(\beta, \delta, k_2)$.\label{obv:ascend}
+\end{observation}
+\begin{proof}
+  This follows from the monotonicity of $h_\beta$ on the positive real
+  line (it is monotone increasing when $\beta < 1$ and monotone
+  decreasing when $\beta > 1$), and the fact that $h_\beta(1/x) = 1/h_\beta(x)$.
+\end{proof}
+
+\section{Approximations for functions and sets}
+As hinted in the discussion in the previous section, in order to apply
+Lemmas\nobreakspace \ref {lem:closed-ideal} and\nobreakspace \ref
+{lem:rect-contraction} directly we would need
+$C_1 \defeq p_{\beta'}(C_2)$ to be a rectangular set, where for a
+complex $\beta'$ close to $\beta$,
+\begin{equation}
+  \label{eq:6}
+  p_{\beta'} \defeq \log \circ h_{\beta'}^{-1} \circ \exp.
+\end{equation}
+Unfortunately, we are not able to work directly with the somewhat
+complicated map $p_{\beta'}$ in order to prove that $C_1$ is rectangular.
+
+Instead we take the different approach of ``approximating'' $C_1$ by a
+region we can directly prove to be rectangular.  We will do this
+approximation in two steps.  We first consider
+$\tilde{C} = p_\beta(C_2)$ as an approximation of $C_1$ and then
+$q_\beta(C_2)$, where $q_\beta$ is a function approximating $p_\beta$,
+as an approximation to $\tilde{C}$.  We then show that $q_\beta(C_2)$ is
+indeed a rectangular set, and further, that the two approximations
+above are good enough to allow one to show that $C_1$ itself is
+mapped into itself by $f_{\beta'}^\phi$.  The machinery for justifying
+the approximations will be developed later in this section; first, we
+describe $q_\beta$ and show that $q_\beta(C_2)$ is indeed rectangular.
+
+Unlike $p_\beta$, which is analytic in a suitable neighborhood close
+to the positive real line, $q_\beta$ will not be an analytic function.
+Given $a + b\iota$ with $a, b \in \R$, we define
+\begin{equation}
+  q_\beta(a+b\iota) \defeq p_\beta(a) + p_\beta'(a)b\iota
+  = \log \circ (h_\beta^{-1}) \circ \exp(a) +
+  \frac{(1-\beta^2)}{2\beta(\cosh (\log \beta )- \cosh a)}b\iota.\label{eq:9}
+\end{equation}
+We will show that $q_\beta(C_2(\beta, \delta, k))$ is in fact a
+rectangular region.  In preparation for this, we need the following facts:
+
+\begin{observation}
+The maps $p_\beta$ and $q_\beta$ have the following properties:
+%
+  \begin{enumerate}[(a)]
+  \item $p_\beta'(a) = p_\beta'(-a)$.  Further, for $\beta > 0$ and $a$
+    such that $\abs{a} < \abs{\log \beta}$, $p_\beta'(a)$ has the same
+    sign as $1 - \beta^2$.\label{item:5}
+
+  \item For $\beta > 0$, $\beta \neq 1$, and any positive integer $k$,
+    $p_\beta$ maps the interval
+    $[-|\log h_\beta\inp{\beta^{2k}}|, |\log
+      h_\beta\inp{\beta^{2k}}|\,]$ bijectively to the interval
+    $[-2k\abs{\log \beta}, 2k\abs{\log \beta}\,]$.\label{item:6}
+
+  \item For $\beta \neq 1$ and $\delta > 0$, $q_\beta$ bijectively
+    maps the interior of $C_2(\beta, \delta, k)$ into the interior
+    of $q_\beta(C_2(\beta, \delta, k))$, and the boundary
+    $\partial C_2(\beta, \delta, k)$ to the boundary of
+    $q_\beta(C_2(\beta, \delta, k))$. In particular,
+    $\partial q_\beta(C_2(\beta, \delta, k)) = q_\beta(\partial
+    C_2(\beta, \delta, k))$. \label{item:7}
+  \end{enumerate}\label{obv:prop-q}
+\end{observation}
+
+\begin{proof}
+\begin{enumerate}[(a)]
+\item We have
+      $p_\beta'(a) = \frac{(1-\beta^2)}{2\beta(\cosh (\log \beta )-
+        \cosh a)}$, so that $p_\beta'(a) = p_\beta'(-a)$. Note that
+      the denominator is always positive for $a$ such that
+      $\abs{a} \leq \abs{\log \beta}$, since $\cosh x > \cosh y$
+      whenever $\abs{x} > \abs{y}$.
+
+\item The previous part implies that $p_\beta$ is either monotonically
+      strictly increasing (when $\beta < 1$) or monotonically strictly
+      decreasing (when $\beta > 1$).  Thus, the fact that the map is
+      bijective follows.  The values at the endpoints follow by 
+      direct evaluation of $p_\beta$.
+
+ \item This follows from the above two parts and the form of
+      $q_\beta$, since the boundary of $C_2$ is given by the two
+      vertical line segments
+      $\bigl\{\pm |\log h_\beta(\beta^{2d})| + y\iota \st \abs{y}
+        \leq i_{k, \delta}(|\log h_\beta(\beta^{2k})|)\bigr\}$ along with the
+      curves
+      $\bigl\{x \pm i_{k, \delta}(x)\iota \st \abs{x} \leq |\log
+          h_\beta(\beta^{2k})|\bigr\}$. 
+    \end{enumerate}
+  \end{proof}
+The property in part~(\ref{item:7}) of Observation\nobreakspace \ref {obv:prop-q} in fact holds also
+for $p_\beta$ and $p_{\beta'}$ for $\beta'$ close to $\beta$, so we
+make a note of this for future use.
+\begin{observation}
+  Let $\Delta, d$ and $\beta > 0, \beta \neq 1$ be as in the
+  discussion above.  There exists a $\delta' >0$ such that, for any
+  $\beta'$ with $\abs{\beta' - \beta} \leq \delta'$ and
+  $0 < \delta \leq \delta'$, $p_{\beta'}$ is analytic on
+  $C_2(\beta, \delta, d)$ and also has an analytic inverse.  Further,
+  $\partial p_{\beta'}(C_2(\beta, \delta, k)) = p_{\beta'}(\partial
+  C_2(\beta, \delta, k))$ for any non-negative integer $k \leq
+  d$. \label{obv:analytic-p}
+\end{observation}
+
+\begin{proof}
+  Recall that
+  $p_{\beta'} \defeq \log \circ h_{\beta'}^{-1} \circ \exp$. Note that
+  for $\delta' > 0$ small enough and any $\beta'$ within distance
+  $\delta'$ of $\beta$, the real part of any $z$ in
+  $(h_{\beta'}^{-1} \circ \exp)(C_2(\beta, \delta', d))$ (where
+  $0 < \delta \leq \delta'$) is strictly positive. Thus, the standard
+  branch of the $\log$ function is analytic with an analytic inverse
+  on the sets $(h_{\beta'}^{-1} \circ \exp)(C_2(\beta, \delta, d)))$.
+  The analyticity of $p_{\beta'} $ and the existence of the analytic
+  inverse $p_{\beta'}^{-1} = \log \circ h_{\beta'}^{-1} \circ \exp$
+  thus follows for such $\beta'$ and $\delta$.
+
+  The final claim is trivially true when $k = 0$ since in this case
+  $C_2(\beta, \delta, k) = \inbr{0}$. We therefore assume $k \geq
+  1$. Let $C' \defeq p_{\beta'}(C_2(\beta, \delta, k)$.  By the
+  compactness and connectedness of $C_2(\beta, \delta, k)$ and the
+  continuity of $p_{\beta'}$, $C'$ is also compact and connected. By
+  the open mapping theorem applied to $p_{\beta'}$ and
+  $\interior{C_2(\beta, \delta, k)}$, we see that
+  $p_{\beta'}(\interior{C_2(\beta, \delta, k)}) \subseteq
+  \interior{C'}$.  This implies that
+  $\partial C' \subseteq p_{\beta'}(\partial C_2(\beta, \delta, k))$.
+  On the other hand, an application of the open mapping theorem to
+  $p_{\beta'}^{-1}$ and $\interior{C'}$ shows that
+  $p_{\beta'}^{-1}(\interior{C'}) \subseteq \interior{C_2(\beta,
+    \delta, k)}$, which implies that
+  $p_{\beta'}(\partial C_2(\beta, \delta, k)) \cap \interior{C'} =
+  \emptyset$.  It therefore follows that $\partial C'$ is in fact
+  equal to $p_{\beta'}(\partial C_2(\beta, \delta, k))$.
+\end{proof}
+
+We can now show that $q_\beta(C_2(\beta, \delta, k))$ is indeed a
+rectangular region.
+\begin{lemma}
+  \label{lem:image-q}  Let $k$ be any non-negative integer and $\delta$ and $\beta$ be positive
+  reals such that $\beta \neq 1$.  Define $C_2(\beta, \delta, k)$ and
+  $i_{k, \delta}(x)$ as in
+  eq.\nobreakspace \textup {(\ref {eq:7})}.
+  Then,
+  \begin{equation*}
+    q_\beta\left( C_2(\beta,\delta, k) \right) = \set{x: \abs{\Re(x)} \le
+      2k\abs{\log \beta}, \abs{\Im(x)} \le k\delta} = k
+    R(2\abs{\log \beta}, \delta).
+    \label{eq:8}
+  \end{equation*}
+  Further, there exists a positive $\delta_1$ such that for all
+  $\delta \leq \delta_1$, $q_\beta(C_2(\beta, \delta, k))$ is
+  contained in the interior of the set $C_0(\beta, d)$ defined in
+  \MakeUppercase Lemma\nobreakspace \ref {lem:strict-contraction}.
+\end{lemma}
+
+\begin{proof}
+  The range of $\Re(x)$ follows from part~(\ref {item:6}) of
+  Observation\nobreakspace \ref {obv:prop-q}.  To derive the range of
+  $\Im(x)$, we first note that the maximum and minimum possible
+  values of $b$ in eq.\nobreakspace \textup {(\ref {eq:9})} for a
+  given value of $a > 0$ are given by $\pm i_{k, \delta}(a)$.  From part~(\ref {item:5})
+  of Observation\nobreakspace \ref {obv:prop-q}, we then
+  have that the set of all possible $\Im(q_\beta(a + \iota b))$ for all
+  such $a$ and $b$ is precisely the interval
+  $[-|{p_\beta'\inp{\abs{a}}}| \cdot i_{k, \delta}\inp{\abs{a}},
+  |{p_\beta'\inp{\abs{a}}}| \cdot i_{k, \delta}\inp{\abs{a}}]$, which equals
+  $[-k\delta, k\delta]$ using the form of $p_\beta'$ and
+  $i_{k, \delta}$.
+
+  The fact that $q_\beta(C_2(\beta, \delta,k))$ is contained in the
+  interior of $C_0 = C_0(\beta, d)$ for small enough $\delta$
+  follows from the facts that $i_{k, \delta}$ is proportional to
+  $\delta$, that the real part of every point $z$ in
+  $q_\beta(C_2(\beta, \delta,k))$ lies in the interval
+  $I_0 = I_0(\beta, d)$ as defined in Lemma\nobreakspace \ref
+  {lem:strict-contraction}, and that $C_0$ is an open neighborhood of
+  $I_0$ in the complex plane. \qedhere
+  %
+
+  %
+
+  %
+
+  %
+\end{proof}
+
+%
+
+
+
+We now show that $q_\beta$ is a meaningful approximation to $p_\beta$.
+We begin with a simple observation.
+
+\begin{lemma}
+  \label{lem:image-p} Fix a positive $\beta \neq 1$ and a positive
+  integer $d$, and let $C_2(\beta, \delta, k)$ be as defined in
+  eq.\nobreakspace \textup {(\ref {eq:7})}.  There exist positive
+  constants $M_1$ and $\delta_1$ such that for all
+  $\delta \leq \delta_1$ and $0 \leq k \leq d$,
+  \[  \forall z \in C_2(\beta,\delta, k),\quad
+  \abs{p_\beta(z)-q_\beta(z)} < M_1\delta^2/2. \]
+\end{lemma}
+
+\begin{proof}
+  We have already argued in Observation\nobreakspace \ref
+  {obv:analytic-p} that there exists $\delta' > 0$ (depending upon
+  $\beta$ and $d$) such that $p_\beta$ is analytic in
+  $C_2(\beta, \delta, d)$ for $\delta \leq \delta'$.  We therefore
+  have a finite maximum, say $M_0$, for $|{p_\beta''(x)}|$ when $x$
+  ranges over all $C_2(\beta, \delta, d)$ with $\delta \leq \delta'$.
+  From a mean value argument applied to $p_\beta$, we then have, for
+  any
+  $a + b\iota \in C_2(\beta, \delta,k) \subseteq C_2(\beta, \delta,
+  d)$,
+  \[
+    \abs{p_\beta(a+b \iota) - q_\beta(a+b \iota)} = \abs{p_\beta(a+b\iota) -
+      p_\beta(a) - p_\beta'(a)b\iota} \le M_0b^2/2.
+  \]
+  Note that $\abs{b} \leq i_{k, \delta}(0) = \delta k \frac{\abs{\beta-1}}{\beta+1} \le \delta$ for
+  $a + b \iota  \in C_2(\beta, \delta,k)$, so that we can choose
+  %
+  $M_1 > M_0 $ to get the claim.
+\end{proof}
+
+In a similar fashion, we can show that $p_{\beta}$ approximates $p_{\beta'}$ for
+complex $\beta'$ close to $\beta$:
+\begin{lemma}
+  \label{lem:image-p2} Fix a positive $\beta \neq 1$ and a positive
+  integer $d$, and let $C_2(\beta, \delta, k)$ be as defined in
+  eq.\nobreakspace \textup {(\ref {eq:7})}.  There exist positive
+  constants $\delta_1$ and $M_1$ such that for all positive
+  $\delta \leq \delta_1$, there exists a positive $\delta_2 > 0$ such
+  that for all $\beta'$ with $\abs{\beta'-\beta} \leq \delta_2$ and
+  $0 \leq k \leq d$, we have
+  %
+  \[
+    \forall z \in C_2(\beta,\delta, k), \quad |{p_\beta(z) -
+      p_{\beta'}(z)}| < M_1\delta^2/2.
+  \]
+\end{lemma}
+%
+
+\begin{proof}
+  Arguments similar to those used in
+  Observation\nobreakspace \ref {obv:analytic-p} show that for small
+  enough positive $\delta'$ and~$\delta_1$, $p_{\beta'}(x)$ is analytic in
+  both $\beta'$ and $z$ when $\abs{\beta' - \beta} \leq \delta'$ and
+  $x \in C_2(\beta, \delta, d)$ for some $\delta \leq \delta_1$.  Hence we
+  have a finite upper bound $M_0$ on
+  $\frac{\partial}{\partial \beta'} p_{\beta'}(z)$ for such $\beta'$
+  and $z$.  By a mean value argument, we then have for any such
+  $\beta'$ and any $z \in C_2(\beta, \delta,k) \subseteq C_2(\beta,
+  \delta, k)$,
+  \[
+    \abs{p_{\beta'}(z) - p_\beta(z)} \le M_0 \abs{\beta' - \beta}.
+  \]
+  We can then choose $M_1 > M_0$ and
+  %
+  $\delta_2 \leq \min\inp{\delta', \delta^2/2}$ to get the
+  claim.
+\end{proof}
+
+In order to study how these approximations act on subsets of the
+%
+complex plane, we use the
+following notion of set approximation.
+
+\begin{definition}[\textbf{Set approximation}]
+  \label{def:set-approx} Let $\epsilon > 0$.
+  Given a set $A$, we define
+  \[
+    \S(A) \defeq \bigcap_{\zeta\in\C: \abs{\zeta}\le \eps} \set{z +
+      \zeta : z \in A},
+  \]
+  and
+  \[
+    \Sinv(A) = \bigcup_{\zeta\in\C: \abs{\zeta}\le \eps} \set{z + \zeta : z \in A}.
+  \]
+\end{definition}
+Note that for any $\epsilon \geq 0$,
+$\S(A) \subseteq A \subseteq \Sinv(A)$.  It is also easy to see that
+for any collection $\mathcal{S}$ of sets,
+$\S\inp{\bigcap_{A \in \mathcal{S}} A} = \bigcap_{A \in \mathcal{S}}
+\S(A)$, and
+$\Sinv\inp{\bigcup_{A \in \mathcal{S}} A} = \bigcup_{A \in
+  \mathcal{S}} \Sinv(A)$. Further, $\Sinv$ is a ``pointwise
+pseudoinverse'' of $\S$ in the sense that
+$z \in \S(A) \iff \Sinv(\set{z}) \subseteq A$.  To see this, observe
+that $z \in \S(A)$ iff  for all $\zeta$ such that
+$\abs{\zeta}\le \eps$, $z - \zeta \in A$.  The latter is true iff
+$\Sinv(\set{z}) \subseteq A$.  The latter fact implies that
+the statements $\Sinv(A) \subseteq B$ and $A \subseteq \S(B)$ are
+equivalent.  (Note, however, that the statements $A \subseteq \Sinv(B)$
+and $\S(A) \subseteq B$ are \emph{not} in general equivalent.)  For
+non-negative $\epsilon$ and $\delta$, we also have
+\begin{align*}
+  (S_\epsilon \circ S_\delta)(A) = S_{\epsilon + \delta}(A)\text{,
+  and }
+  (S_\epsilon^\dagger \circ S_\delta^\dagger)(A) = S_{\epsilon + \delta}^\dagger(A).
+\end{align*}
+
+This notion of set approximation can be related to 
+function approximation via the following lemma.
+
+\begin{lemma}
+  Let $f$, $g$ be continuous maps on a compact subset $C$ of the
+  complex plane such that
+  $f(\partial C) = \partial f(C), g(\partial C) = \partial g(C)$.  If
+  $g$ and $f$ are close in the sense that
+  \[
+    \forall z \in C, \abs{f(z) - g(z)} < \eps/2,
+  \]
+  then $\S(f(C)) \subseteq g(C) \subseteq \Sinv(f(C))$.
+\label{lem:approx-image2}
+\end{lemma}
+\begin{proof}
+  %
+
+
+
+  We first show that $g(C) \subseteq \Sinv(f(C))$.  Consider a point
+  $g(z)$ for some $z \in C$, so $g(z) \in g(C)$.  Since $f$ and $g$
+  are close, we see that $\zeta \defeq {f(z) - g(z)}$ has length less
+  than $\eps/2$.  Therefore
+  $g(z) \in \Sinv(\set{f(z)}) \subseteq \Sinv(f(C))$.
+
+  Next, we show that $\S(f(C)) \subseteq g(C)$.  Note first that
+  $\S(f(C)) \subseteq f(C)$, so that every point in the former is of
+  the form $f(z)$ for some $z \in C$.  Now suppose, for the sake of contradiction,
+  that for some $z \in C$ we have $f(z) \in \S(f(C))$ but
+  $f(z) \not\in g(C)$.  Since $f$ and $g$ are close, we have
+  $\abs{f(z) - g(z)} < \eps/2$.  Thus, if $f(z)$ is not in $g(C)$,
+  there exists $y' \in \partial g(C)$ such that
+  $\abs{f(z) - y'} < \eps/2$.  On the other hand, $f(z) \in \S(f(C))$
+  means that $\Sinv(\set{f(z)}) \subseteq f(C)$, so that for all
+  $y'' \in \partial f(C)$, $\abs{y'' - f(z)} \geq \eps$. We then have,
+  for every $y'' \in \partial f(C)$,
+  \begin{equation}
+    \label{eq:10}
+	\abs{y'' -y'}
+	= \abs{y'' - f(z) + f(z) - y'}
+	\ge \abs{ \abs{y'' - f(z)} - \abs{f(z) - y'} }
+	> \eps/2.
+  \end{equation}
+We have thus shown that there exists $y' \in \partial g(C)$ such that
+for all $y'' \in \partial f(C)$, $\abs{y'' - y'} > \eps/2$.  However,
+since $y' \in \partial g(C)$ and $\partial g(C)$ is assumed to be
+$g(\partial C)$, there must exist $z' \in \partial C$ such that
+$g(z') = y'$.  Since $f$ and $g$ are close, we then have that
+$\abs{f(z') - y'} < \epsilon/2$.  However, since we assumed that
+$f(\partial C) = \partial f(C)$, we must also have
+$f(z') \in \partial f(C)$ (since $z' \in \partial C)$.  But this is a
+contradiction to eq.\nobreakspace \textup {(\ref {eq:10})}.
+\end{proof}
+
+The above lemma, along with our previous observations about the
+properties of the maps $q_\beta$, $p_{\beta'}$ and $p_\beta$ now
+allows us to lift our function approximations from 
+Lemmas\nobreakspace \ref{lem:image-p} and\nobreakspace \ref {lem:image-p2}
+to set approximations.
+
+
+\newcommand{\St}{\ensuremath{S_{2\epsilon}}}
+\newcommand{\Stinv}{\ensuremath{S_{2\epsilon}^\dagger}}
+\begin{corollary}
+  \label{cor:set-contract}
+  Fix a positive $\beta \neq 1$ and a positive integer $d$, and let
+  $C_2(\beta, \delta, k)$ for an integer $k$ such that
+  $0 \leq k \leq d$ be as defined in eq.\nobreakspace \textup {(\ref
+    {eq:7})}.  There exist positive constants $\delta_1$ and $M_1$
+  (depending only upon $\beta$ and $d$) such that for every
+  $\delta \leq \delta_1$, there exists a positive $\delta_2$ such that
+  for all $\beta'$ with $\abs{\beta'-\beta}<\delta_2$, and all integers $k$
+  with $0 \leq k \leq d$, we have
+  \begin{enumerate}[(a)]
+  \item \label{item:8} $\S(C(k)) \subseteq \tilde{C}(k) \subseteq \Sinv(C(k))$;
+
+  \item \label{item:9}
+    $\S(\tilde{C}(k)) \subseteq C_1(k) \subseteq \Sinv(\tilde{C}(k))$,
+  \end{enumerate}
+  where $\epsilon \defeq M_1\delta^2$,
+  $C(k) \defeq q_\beta(C_2(\beta, \delta, k))$,
+  $\tilde{C}(k) \defeq p_\beta(C_2(\beta, \delta, k))$ and
+  $C_1(k) \defeq p_{\beta'}(C_2(\beta, \delta, k))$.  In particular,
+  \begin{displaymath}
+    \St(C(k)) \subseteq C_1(k) \subseteq \Stinv(C(k)).
+  \end{displaymath}
+\end{corollary}
+
+\begin{proof}
+  We choose $\delta_1$ to be the smaller and $M_1$ to be the larger of
+  the corresponding quantities guaranteed by Lemmas\nobreakspace \ref
+  {lem:image-p} and\nobreakspace \ref {lem:image-p2}.  Given this
+  choice of $\delta_1$ and any $\delta \leq \delta_1$, we then choose
+  $\delta_2$ to be the corresponding quantity guaranteed by
+  Lemma~\ref{lem:image-p2}.
+
+  Now, for part~(\ref{item:8}), we apply Lemma\nobreakspace \ref
+  {lem:approx-image2} to the set $C_2(\beta, \delta, k)$ with
+  $f = q_\beta$, $g = p_\beta$ and $\epsilon = M_1\delta^2$, and note
+  that the topological conditions required on $f$ and $g$ are
+  satisfied due to part~(\ref {item:7}) of
+  Observations\nobreakspace \ref {obv:prop-q} and
+  \nobreakspace \ref {obv:analytic-p} respectively, while
+  the required closeness of $f$ and $g$ is guaranteed by
+  Lemma\nobreakspace \ref {lem:image-p}.
+
+  Similarly, for part~(\ref{item:9}), we apply Lemma\nobreakspace \ref
+  {lem:approx-image2} again to the set $C_2(\beta, \delta, k)$ with
+  $f = p_\beta$, $g = p_{\beta'}$ and $\epsilon = M_1\delta^2$.  In
+  this case the topological conditions required on $f$ and $g$ are
+  satisfied due to Observation\nobreakspace \ref {obv:analytic-p},
+  while the closeness of $f$ and $g$ is guaranteed by
+  Lemma\nobreakspace \ref {lem:image-p2}.
+
+  The final claim follows from combining parts~(\ref{item:8}) and~(\ref{item:9})
+  and using the properties of the maps $\S$ and $\Sinv$ described in the paragraph
+  following Definition\nobreakspace \ref {def:set-approx}.  In particular, we have
+  $C_1(k) \subseteq \Sinv(\tilde{C}(k)) \subseteq (\Sinv \circ
+  \Sinv)(C(k)) = \Stinv(C(k))$ and similarly,
+  $C_1(k) \supseteq \S(\tilde{C}(k)) \supseteq (\S \circ \S)(C(k)) =
+  \St(C(k))$.
+\end{proof}
+
+Finally, the following lemma shows that the notion of contraction of
+rectangles is robust with respect to these set approximations.
+\begin{lemma}
+  \label{lem:chain-contraction}
+  Let $C$ be a subset of the complex plane. Let the positive constants
+  $\chi, \eta \in (0, 1)$, $\epsilon_0, \tau$ and $\xi$ and the map
+  $g: 2^\C \rightarrow 2^\C$ be such that it
+  $(\chi(1-\eta), \tau, \xi)$-contracts rectangles in
+  $S^\dagger_{\epsilon_0}(C)$.  Then for all
+  %
+  $\epsilon \leq \min(\epsilon_0, \chi\eta\tau/4, \chi\eta\xi/4)$, the
+  $2^\C \rightarrow 2^\C$ map
+  $g^{\Sinv} \defeq \Sinv \circ g \circ \Sinv$ is a map that
+  $(\chi (1 - \eta/2), \tau, \xi)$-contracts rectangles in $C$.
+  Further, if $g\inp{\bigcup_{A \in \mathcal{S}} A} = \bigcup_{A \in
+  \mathcal{S}} g(A)$, then $g^{\Sinv}$ also satisfies
+  \begin{equation}
+    g^{\Sinv} \inp{\bigcup_{A \in \mathcal{S}} A} = \bigcup_{A \in
+      \mathcal{S}} g^{\Sinv}(A)\label{eq:11}
+  \end{equation}
+  for all collections $\mathcal{S}$ of subsets of $C$.
+\end{lemma}
+\begin{proof}
+  Consider a rectangle $R = R(a, b) \subseteq C$. We have
+  %
+  $\Sinv(R) \subseteq R(a + \epsilon, b + \epsilon)$. Note that for
+  $\epsilon \leq \epsilon_0$,
+  $S_{\epsilon_0}^{\dagger}(C) \supseteq \Sinv(C)$.  Thus, since $g$ is a map that
+  $(\chi(1-\eta), \tau, \xi)$-contracts rectangles in
+  $S_{\epsilon_0}^{\dagger}(C)$ (and hence also in $\Sinv(C)$), we
+  have for any $z \in (\Sinv \circ g \circ \Sinv)(R)$,
+  \begin{align*}
+    \abs{\Re(z)} &\leq \epsilon + \chi(1-\eta)\max(a + \epsilon, \tau)\text{,
+                   and}\\
+    \abs{\Im(z)} &\leq \epsilon + \chi(1-\eta)\max(b + \epsilon, \xi).
+  \end{align*}
+  These conditions imply
+  \begin{align*}
+    \abs{\Re(z)} &\leq \chi(1-\eta/2)\max(a, \tau)\text{,
+                   and}\\
+    \abs{\Im(z)} &\leq \chi(1-\eta/2)\max(b, \xi).
+  \end{align*}
+  provided $\epsilon \leq \chi\eta\cdot\min(\tau, \xi)/4$, as claimed.  Thus under
+  %
+  this further condition on $\epsilon \leq \epsilon_0$, $g^{\Sinv}$ is a map that
+  $(\chi(1-\eta/2), \tau, \xi)$-contracts rectangles in $C$.
+
+  For the final claim we have, for any collection $\mathcal{S}$ of
+  subsets of $C$,
+  \begin{align*}
+    (\Sinv \circ g \circ \Sinv)\inp{\bigcup_{A \in \mathcal{S}} A}
+    &= (\Sinv \circ g)\inp{\bigcup_{A \in \mathcal{S}} \Sinv(A)}\\
+    &= \Sinv \inp{\bigcup_{A \in \mathcal{S}} (g \circ \Sinv (A))}\\
+    &= \bigcup_{A \in \mathcal{S}} \inp{\Sinv \circ g \circ
+      \Sinv}(A). \qedhere
+  \end{align*}
+\end{proof}
+
+We now have all the machinery in place to prove our main technical
+result, Theorem\nobreakspace \ref {lem:existence-of-D}.
+
+\section{Proof of Theorem\nobreakspace \ref {lem:existence-of-D}}\label{sec:finalproof}
+We first concentrate on the case $\beta \neq 1$; the special case
+$\beta=1$ is simpler and will be dealt with at the end of the proof.
+Given $\beta \in \betainv$, we show that if we choose $\delta_\beta$
+and $\delta$ small enough, then for all $\beta'$ such that
+$\abs{\beta-\beta'} \leq \delta_\beta$,
+$D = (h_{\beta'}^{-1} \circ \exp)(C_2(\beta, \delta, d))$ satisfies
+all the desired properties (note that the condition $1 \in D$ is
+satisfied by design, since $0 \in C_2(\beta, \delta, d)$).  Let the sets
+$I_0 = I_0(\beta, d)$, $C_0 = C_0(\beta, d)$ and the neighborhood
+$B_0$ of $\beta$, all depending on $d$ and $\beta$, be as in
+\MakeUppercase Lemma\nobreakspace \ref {lem:strict-contraction}.
+
+We deal first with part~(b) of the theorem, which can be handled via
+simple continuity arguments.  By Lemma\nobreakspace \ref
+{lem:convexity-reduction}, we have
+$F_{\beta', k, s}(D^{d+1}) = f_{\beta',k, s}(D)$, so it suffices to
+show that $-1 \not\in f_{\beta',k, s}(D)$.  Note that there exists a
+fixed positive constant $M$ (which can be taken to be
+$e^{4d\abs{\log\beta}}$) such that, given any $\varepsilon > 0$, we
+can choose $\delta$ and $\delta_\beta$ to be sufficiently small so
+that for any $\beta'$ such that
+$\abs{\beta - \beta'} \leq \delta_\beta$ and for any $z$ in the
+corresponding $D$, $\abs{\Im(z)} \leq \epsilon$ and
+$\frac{1}{M} \leq \Re(z) \leq M$ (note that this already establishes
+that $-1 \not\in D$ when $\delta$ and $\delta_\beta$ are small
+enough).  Due to its continuity near the positive real line,
+$f_{\beta',k, s}(D)$ will map any such $z$ to a number with positive
+real part provided $\epsilon$, and then $\delta$ and $\delta_\beta$,
+are chosen to be small enough.  This proves part (b).
+
+We now proceed to prove part~(a). The set
+$C_2(\beta, \delta, d)$ is convex by design (for every $\delta > 0$),
+so that by Lemma\nobreakspace \ref {lem:convexity-reduction}, we have
+$F_{\beta',k,s}(D^k) = f_{\beta',k,s}(D)$ for all integers $k \geq 0$
+and $s$ such that $k + \abs{s} \leq d$.  Thus it suffices to
+show that $f_{\beta',k, s}(D) \subseteq D$ for $\delta$ and
+$\delta_\beta$ small enough.  As in \MakeUppercase
+Corollary\nobreakspace \ref{cor:set-contract}, we use the notation
+$C(k) = q_\beta(C_2(\beta, \delta, k))$,
+$C_1(k) = p_{\beta'}(C_2(\beta, \delta, k))$ (so that
+$C_1(d) = \log(D)$) and
+$\tilde{C}(k) = p_\beta(C_2(\beta, \delta, k))$, suppressing the
+dependence of these sets on $\delta, \beta$ and $\beta'$ for
+ simplicity of notation.
+%
+
+Recall from \protect \MakeUppercase {O}bservation\nobreakspace \ref {obv:ascend} that for every $\delta > 0$, we have the
+following ascending chain of subsets:
+\[\set{0} = C_2(\beta, \delta, 0) \subseteq C_2(\beta, \delta, 1)
+  \subseteq \dots \subseteq C_2(\beta, \delta, k) \subseteq \dots
+  \subseteq C_2(\beta, \delta, d).\] Since the $C(k)$, $C_1(k)$ and
+$\tilde{C}(k)$ are obtained by applying the same maps (i.e., the maps
+do not depend upon $k$) to these subsets, we therefore have similar
+chains for these subsets as well:
+%
+\begin{gather*}
+  \label{eq:16}
+  \set{0} = C(0) \subseteq C(1) \subseteq \dots C(k) \subseteq \dots
+  \subseteq C(d);\\
+  \set{0} = C_1(0) \subseteq C_1(1) \subseteq \dots C_1(k) \subseteq
+  \dots
+  \subseteq C_1(d);\\
+  \set{0} = \tilde{C}(0) \subseteq \tilde{C}(1) \subseteq \dots
+  \tilde{C}(k) \subseteq \dots \subseteq \tilde{C}(d).
+\end{gather*}
+As observed earlier, $f_{\beta',k,s}(D) \subseteq D$ will follow if we
+can show that $f^{\varphi}_{\beta',k,s}(C_1(d)) \subseteq C_1(d)$.  We
+now prove this latter fact when $\delta$ and $\delta_\beta$ are small
+enough positive constants.
+
+We will do this by showing that, for small enough $\delta$ and
+$\delta_\beta$, the following two facts hold for all $\beta'$ such
+that $\abs{\beta' - \beta} \leq \delta_\beta$ and all integers
+$k \geq 0$ and $s$ such that $k + \abs{s} \leq d$:
+\begin{enumerate}
+\item\label{item:10} $f_{\beta', k}^\phi(C_1(d)) \subseteq C_1(k)$;
+  and
+\item\label{item:11} For any $z \in C_1(k)$, $z + s \log\beta'$ lies
+  in $C_1(d)$.
+\end{enumerate}
+Together, these facts imply that
+$f_{\beta', k, s}^\phi(C_1(d)) = s\log\beta' + f_{\beta',
+  k}^\phi(C_1(d)) \subseteq C_1(d)$, which, as pointed out above,
+establishes part~(a) of the theorem.  It therefore remains to prove
+the two facts above for small enough $\delta,\delta_\beta$; we start
+now with the proof of fact \eqref{item:10}.
+
+Note first that fact \eqref{item:10} is trivially true when $k = 0$,
+since in that case $f_{\beta', k}^\phi$ is the constant map
+$f_{\beta', k}^\phi \equiv 1$.  We therefore assume in the proof of
+fact \eqref{item:10} that $k \geq 1$.  Let $\delta_1$ be the smaller of the
+corresponding quantities promised by Lemma\nobreakspace \ref
+{lem:image-q} and Corollary\nobreakspace \ref {cor:set-contract}, and
+let $\delta_2$ and $M$ be as given by Corollary\nobreakspace \ref
+{cor:set-contract}.  Since
+$q_\beta(C_2(\beta, \delta', d)) \subseteq q_\beta(C_2(\beta, \delta,
+d))$ for $\delta' \leq \delta$, it follows from the last statement in
+\protect \MakeUppercase {L}emma\nobreakspace \ref {lem:image-q}
+that there exists an $\epsilon_0 > 0$ such that for all
+%
+$\delta \leq \delta_1$, $S_{\epsilon_0}^\dagger(C(d))$ is contained in
+the interior of $C_0$.
+
+Let $\tau$ and $\xi$ be positive constants satisfying
+$\tau \leq \abs{\log{\beta}}$ and $\xi \leq 1/2$. Then, from
+\MakeUppercase Lemma\nobreakspace \ref {lem:rect-contraction}, we know
+that there exists positive constants $\eta < 1$ and $\nu$ such that for
+any $\delta_\beta \leq \nu\min\inbr{\tau, \delta\xi}$ and any
+$\beta' \in B_0$ such that $\abs{\beta - \beta'} \leq \delta_\beta$,
+$f_{\beta', k}^\phi$ is a map that
+$(\frac{k}{d}(1 - \eta), \tau, \delta\xi)$-contracts rectangles in
+$S_{\epsilon_0}^\dagger(C(d))$. Also, recall from \MakeUppercase
+Lemma\nobreakspace \ref {lem:image-q} that
+$C(k) = q_\beta\left( C_2(\beta,\delta, k) \right)$ is a rectangular
+set for all $\delta > 0$ and positive integers $k$, and is given by
+$C(k) = R(2k\abs{\log \beta}, k\delta)$.
+
+Note now that for the rectangular set
+$C(k) = R(2k\abs{\log \beta}, k\delta)$, $\tau < 2k\abs{\log \beta}$
+and $\delta \xi < k \delta$.  Then, provided $\delta \leq \delta_1$
+is chosen small enough such that $\epsilon \defeq M\delta^2$ satisfies
+\begin{equation}
+  \epsilon = M\delta^2 \leq \min\inp{\epsilon_0, \tau\eta/(4d), \xi\delta\eta/(4d)}/2,\label{eq:15}
+\end{equation} we see from
+\MakeUppercase Lemma\nobreakspace \ref {lem:chain-contraction} that
+for every $\beta' \in B_0$ with $\abs{\beta' - \beta} \leq
+\delta_\beta$ (with $\delta_\beta$ chosen as above depending upon the choice of  $\delta$), the $2^\C \rightarrow 2^\C$ map
+$(\Stinv \circ {f_{\beta', k}^{\phi}}\circ {\Stinv})$ is a map that 
+$(\frac{k}{d}(1-\eta/2), \tau, \delta\xi)$-contracts rectangles in
+$C(d)$. %
+By our choice of $\tau$ and $\xi$, \MakeUppercase
+Lemma\nobreakspace \ref {lem:closed-ideal} then applies to the
+rectangular set $C(d)$ and the map
+%
+$g^{\Stinv} = \Stinv \circ f_{\beta', k}^\phi
+\circ \Stinv$, (with the quantity $\chi$ in the lemma
+set to $\frac{k}{d}(1-\eta/2)$)  and implies that
+\begin{equation}
+(\Stinv \circ f_{\beta', k}^\phi \circ \Stinv)(C(d)) \subseteq
+  \frac{k}{d}C(d) = C(k).\label{eq:19}
+\end{equation}
+The latter in turn is equivalent to the statement that
+ \begin{equation}
+   f_{\beta', k}^\phi(\Stinv(C(d))) \subseteq \St(C(k)).\label{eq:12}
+ \end{equation}
+ Now, from \MakeUppercase Corollary\nobreakspace \ref
+ {cor:set-contract}, we know that if
+ $\delta_\beta$ is chosen to be at most $\delta_2$, then for $\epsilon
+ = M\delta^2$ as above, we have, for all non-negative integers $j \leq
+ d$,
+ \begin{equation}
+   \St(C(j)) \subseteq C_1(j) \text{ and } C_1(j) \subseteq \Stinv(C(j)).\label{eq:17}
+\end{equation}
+Thus, if
+$\delta$ is chosen small enough that eq.\nobreakspace \textup {(\ref
+  {eq:15})} is satisfed and
+$\delta_\beta$ is chosen to be at most $\min\inbr{\delta_2, \nu\tau,
+  \nu\delta\xi}$ and also small enough that the
+$\delta_\beta$ ball around $\beta$ is contained in
+$B_0$, then for every $\beta'$ such that $|\beta' - \beta| \leq
+\delta_\beta$, eqs.\nobreakspace \textup {(\ref {eq:12})}
+and\nobreakspace \textup {(\ref {eq:17})} imply
+\begin{displaymath}
+  f_{\beta', k}^\phi(C_1(d)) \subseteq f_{\beta', k}^\phi(\Stinv(C(d)))
+  \subseteq \St(C(k)) \subseteq C_1(k),
+\end{displaymath}
+which proves fact~(\ref {item:10}) above.
+
+To prove fact~(\ref {item:11}), we note first that the claim is
+trivially true when $k = d$ or $s = 0$.  When
+$\abs{s}$ is positive and $k < d$, we begin by noting that since $k + \abs{s} \leq
+d$, any such translate $s\log \beta + C(k)$ of the set $C(k) =
+R(2k\abs{\log\beta}, k\delta)$ is contained in $R\inp{(d + k)\log
+  \beta,
+  k\delta}$, which in turn is contained in $S_{5\epsilon}(R(2d\log
+\beta, d \delta))$ if $\delta$ is chosen small enough that $10\epsilon
+= 10M\delta^2 \leq \min\set{\delta,
+  \abs{\log\beta}}$.  We then have $s\log \beta + C(k) \subseteq
+S_{5\epsilon}(C(d)) =
+S_{3\epsilon}(S_{2\epsilon}(C(d)))$.  From eq.\nobreakspace \textup
+{(\ref {eq:17})}, we then see that for $\delta_\beta$ and
+$\delta$ small enough and $\epsilon = M\delta^2$,
+\begin{displaymath}
+  S_{3\epsilon}^{\dagger}(s\log \beta + C(k)) \subseteq
+  S_{2\epsilon}(C(d)) \subseteq C_1(d)
+\end{displaymath}
+and that
+\begin{displaymath}
+  s\log \beta + C_1(k) \subseteq S_{2\epsilon}^\dagger(s\log \beta + C(k)).
+\end{displaymath}
+Together, these imply that
+$S_{\epsilon}^{\dagger}(s\log \beta + C_1(k)) \subseteq C_1(d)$.  Now,
+if $\delta_\beta$ is chosen small enough, then, by the analyticity of
+$\log$ in the closed $\delta_\beta$-ball around $\beta$,
+we have that $\abs{\log \beta - \log{\beta'}} \leq \epsilon/d$ for any
+$\beta'$ such that $\abs{\beta - \beta'} \leq \delta_\beta$. We then
+have
+$s\log \beta' + C_1(k) \subseteq S_{\epsilon}^{\dagger}(s\log \beta +
+C_1(k))$.  We already showed that the latter is contained in $C_1(d)$.
+This completes the proof of fact~(\ref {item:11}), and
+hence of the theorem, when $\beta \neq 1$.
+
+Finally, to handle the case $\beta = 1$, we proceed to define the sets
+$C_1 = C_1(d)$ and $D = \exp(C_1)$ directly.  Consider the function
+$h_\beta^\phi(x) = \log\frac{\beta +e^x}{\beta e^x + 1}$.  By a direct
+calculation, we have ${h_1^\phi}(x) = 0$ for all $x$.  By the
+continuity of ${h_\beta^\phi}(x)$ in $\beta$ for all $x$ in a small
+neighborhood of $0$, and the compactness of $R(\epsilon, \epsilon)$
+for any $\epsilon > 0$, there then exists for any small enough such
+$\epsilon$, a positive $\delta_\beta$ such that for all $\beta'$ with
+$\abs{\beta' - 1} \leq \delta_\beta$ and any $x$ in
+$R(\epsilon, \epsilon)$, we have
+\begin{displaymath}
+  \abs{\log \beta'} \leq M\epsilon^2 \text{ and }  |{{h_{\beta'}^\phi}(x)}| \leq M\epsilon^2.
+\end{displaymath}
+
+Let $C_1 \defeq R(\epsilon, \epsilon)$ for such a small enough
+$\epsilon < 1$ to be specified later, and let $\delta_\beta$ be chosen
+as above given $\epsilon$ . Then, for \emph{any} integers $k$ and $s$
+and any $\vec{x} \in C_1^{k}$, we have that
+\begin{displaymath}
+  \bigl|{F_{\beta', k, s}^\phi(\vec{x})}\bigr| = \Bigl|{s\log \beta' + \sum_{i =
+      1}^kh_{\beta'}^\phi(x_i)}\Bigr| \leq \abs{s} M\epsilon^2 + kM\epsilon^2.
+\end{displaymath}
+The latter is less than $\epsilon$ when $k > 0$ and $s$ are such that
+$k + \abs{s} \leq \Delta$, and provided $\epsilon$ is chosen small
+enough that $\epsilon\Delta M$ is less than $1$.  We
+then have $F_{\beta', k, s}^\phi(C_1^k) \subseteq C_1$ for all
+%
+integers $k > 0$ and $s$ such that $k + \abs{s} \leq \Delta$, and this
+proves both parts of the theorem with $D = \exp(C_1)$.
+
+\section*{Acknowledgments}
+JL and AS are supported in part by US NSF grant CCF-1815328.  PS is
+supported by a Ramanujan Fellowship of the Indian Department of
+Science and Technology.
+
+
+
+
+
+%
+
+%
+
+%
+
+%
+\bibliography{fisher}
+\bibliographystyle{acm}
+\end{document}

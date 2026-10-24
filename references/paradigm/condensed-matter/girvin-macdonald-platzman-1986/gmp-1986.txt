@@ -1,0 +1,1213 @@
+PHYSICAL REVIE% 8                                   VOLUME 33, NUMBER 4                                        15 FEBRUARY 1986
+
+
+         Magneto-roton          theory of collective excitations in the fractional quantiitri                Hall effect
+
+                                                           S. M. Girvin
+                     Surface Science Division, National Bureau of Standards, Gaithersburg,   Maryland 20899
+
+                                                        A. H. MacDonald
+                                   National Research Council of Canada, Ottawa, Canada, ElA OR6
+
+                                                          P. M. Platzman
+                                       ATck T Sell La&oratories, Murray Hill, Rem Jersey 07974
+                                                    (Received 16 September 1985)
+                  We present a theory of the collective excitation spectrum in the fractional quantum Hall effect
+               which is closely analogous to Feynman's theory of superfluid helium. The predicted spectrum has a
+               large gap at k=O and a deep magneto-roton minimum at finite wave vector, in excellent quantita-
+               tive agreement with recent numerical calculations.        We demonstrate that the magneto-roton
+               minimum is a precursor to the gap collapse associated with the Wigner crystal instability occurring
+               near v= 7. In addition to providing a simple physical picture of the collective excitation modes,
+               this theory allows one to compute rather easily and accurately experimentally     relevant quantities
+               such as the susceptibihty and the ac conductivity.
+
+
+
+
+                   I. INTRODUCTION                                  is found to be relatively large at zero wave vector but at
+                                                                    finite wave vector exhibits a deep "magneto-roton
+   The quantum Hall effect' ~ is a remarkable macro-                minimum" quite analogous to the roton minimum in heli-
+scopic qmmtum      phenomenon      occuring in the two-             um. The purpose of the present paper is to present a
+dimensional electron gas (inversion layer) at high magnet-          more complete description and derivation of this theory
+ic fields and low temperatures. The Hall resistivity is             and to use it to make specific experimental predictions.
+found to be qu mtized with extreme accuracy in the form                The outline of the paper is as follows. Section II con-
+                                                                    tains a review of Feynman's arguments for superfluid
+       =h je~i .                                                     He. In Sec. III we discuss the application of these ideas
+In the integral Hall effect the quantum number l take on            to fermion systems in a magnetic field and in Sec. IV we
+integral values. In the fractional quantum Hall effect              speciahze to the case of the lowest Landau level. In Secs.
+(FICHE) the values of i are rational fractions with odd             V—   VII we discuss evaluation of the static structure fac-
+denominators.                                                       tor, the collective mode dispersion, and the role of back-
+   Associated with and of central importance to this                flow corrections. In Sec. VIII we consider the large-
+quantization of p~ is the appearance of exponentially               wave-vector limit. In Secs. IX—       XI we discuss finite-
+small dissipation,                                                  thickness effects, disorder, and linear response, and in Sec.
+                                                                    XII we present a summary of our conclusions.
+                                                                           II. REVIEW OF FEYNMAN'S THEORY OF He
+  The activation energy   l)   = 100 K for the integral case is
+associated with disorder and the mobility gap between                   In a beautiful series of paperss Feynman has laid out an
+Landau levels and is thus primarily a single-particle ef-           elegantly simple theory of the collective excitation spec-
+fect. The fractional case occurs in low-disorder, high-             trum in superfluid He. Even though the underlying ideas
+mobility samples with partially filled Landau levels for            were developed for a neutral Bose system in three dimen-
+which there is no single-particle gap. In this case the ex-         sions, they are sufficiently general that they can be ap-
+citation gap is a collective effect arising from many-body          plied mutatis mutandis to a charged Fermi system in two
+correlations due to the Coulomb interaction and is there-           dimensions in a high magnetic field. Let us therefore now
+fore smaller in magnitude (b, i/3 6 K). Considerable pro-           review Feynman's arguments.
+gress has recently been made toward understanding        the           Because He is a Bose system, the ground-state wave
+nature of the many-body ground state, which at least for            function is symIDetric under particle exchange and has no
+Landau-level —  filling factors of the form v= 1/m, where           nodes. Using these facts Feynman argues that there can
+m is an odd integer, appears to be well described by                be no low-lying single-particle excitations, so that the only
+Laughlin's variational wave function.       We have recently        low-energy excitations are long-wavelength     density oscil-
+reported a theory of the collective excitation spectrum             lations (phonons). Now suppose that somehow one knew
+which is closely analogous to Feynman's theory of super-            the exact ground-state wave function, P. Then one could
+fluid hehum.     The spectrum has an excitation gap which           write the following variational wave function to describe a
+
+                                                              33    2481                     Q~1986 The American Physical Society
+24S2                                   S. M. GIRVIN, A. H. MacDONALD, AND P. M. PLATZMAN                                                           33
+
+
+density-wave-excited state which still contains most of the                  for the ground    state, a quantity which can be directly
+favorable correlations occurring in the ground state:                        measured using neutron scattering. For later purposes it
+                                                                             will be convenient to note that s (k) is also related to the
+                  r. )=& '"p~P«i                                    (2. 1)   Fourier transform of the radial distribution function for
+where pj, is the Fourier transform of the density                            the ground state, g (r):
+
+    p~
+          — d Rexp —ik R p R                                        (2.2}        s(k}=1+p            f d Rexp( —ik. R)[g(R) —1]
+                                                                                            +p(2n) 5 (k),                                        (2.8)
+                                                                    (2.3)
+                                                                             where p is the average density.
+                                                                               The variational estimate for the excitation energy is the
+so that
+                                                                             usual expression
+
+    pq
+          —g exp(             — ..
+                          i k r/)                                   (2.4)                   f
+                                                                                 h(k) = (k)/s (k),                                               (2.9)
+
+Note that since the ansatz wave function contains the
+ground-state wave function as a factor, favorable correla-                       f(k)=(yg~H              Eo ~y—
+                                                                                                              g)                                (2. 10)
+tions are automatically built in. Nevertheless, the excited
+state is orthogonal to the ground state as required. This                    and H is the Hamiltonian and Eo is the ground-state                  en-
+may be seen by writing                                                       ergy. Using Eq. (2. 1) we may rewrite Eq. (2.10} as
+                                                                                 f(k)=X '(q ip-j', [H,p„] q),
+       (it Pz) =N 'r
+          ~
+                               f d Rexp( —ik R)(f p(R) f) .
+                                                      ~        ~
+                                                                                                                        i
+
+
+
+
+                                                                             which will be recognized as the oscillator strength.   Be-
+                                                                                                                                                (2. 11)
+
+                                                                    (2.5)
+                                                                             cause the potential energy and the density are both simply
+                                                                             functions of position, they commute with each other. The
+By hypothesis    is the ground state             f)
+                                          is a liquid with a
+                                             ~
+
+
+                                                                             kinetic energy, on the other hand, contains derivatives
+homogeneous density. Hence (for k&0) the overlap in-
+tegral in Eq. (2.5) vanishes.                                                which do not commute with the density. This yields the
+   To see that Pq represents a density wave, consider the                    universal result
+following. Pq is a function of the particle positions. For
+configurations in which the particles are more or less uni-                      f(k)= 2@i                                                      (2. 12)
+formly distributed, pq, and therefore Pz, will be close to
+zero. Hence such configurations will have a low probabil-                    making the oscillator-strength sum independent of the in-
+ity of occurrence in the excited state. On the other hand,                   teraction potential. We emphasize this point because a
+configurations with some degree of density modulation at                     rather different result will be obtained for the case of the
+wave vector k will have a finite value of p~, and Pi„will                    FICHE.
+be proportionately large, making the probability of such                       Combinin~ Eqs. (2. 12) and (2.9) yields the Feynman-
+configurations greater. Hence this represents a density                      Bijl formula ' for the excitation energy,
+wave. Note, however, that the phase of p~, and thus PI„                                         Ak2
+will match the phase of the density wave. All phases are                         h(k)=                                                          (2. 13)
+                                                                                            2ms k
+equally likely if     fcorresponds to a liquid. Hence the
+average density is still uniform in the excited state. A                     %e can interpret this as saying that the collective-mode
+simple way of interpreting all of this is to view pq as one                  energy is just the single-particle energy A~/2m renor-
+of a set of collective coordinates describing the particle                   malized by the factor 1/s(k) which represents the effect
+configuration.    We can then make an analogy with the                       of correlated motion of the particles. We emphasize that
+simple harmonic oscillator in which the exact excited-                       since we have invoked the variational principle, b, (k) is a
+state wave function P& is obtained from the ground state                     rigorous upper bound to the lowest excitation energy at
+fo by multiplication by the coordinate                                       wave vector k.
+                                                                                In order to gain a better understanding of the meaning
+       P&(& }=& 1i'o(&)   ~                                         (2.6)    of h(k) and the underlying assumptions that have been
+                                                                             used, let us rederive Eq. (2.9} by a different method. Con-
+g, is orthogonal to go, and g, vanishes for the configura-                   sider the dynamic structure factor defined by (i' = 1
+tion (x =0) at which go is peaked ("uniform density"). gi
+is nonzero when the coordinate is displaced ("density                        throughout)
+wave"), but has a phase that varies with displacement so                     S (k, oi) =N       '
+                                                                                                    g (0 pg
+                                                                                                         [    [ ri   &&(oi   —E„+Eo)(ii pa o &,
+that the average value of the coordinate is zero ("uniform
+                                                                                                                                        I   I
+
+
+
+
+average density") even in the excited state.
+   Having established an ansatz variational wave function,                                                                                      (2. 14)
+we need to evaluate the energy. This requires a knowledge                    where the sum is over the complete set of exact eigen-
+of the norm of the wave function                                             states. Using Eq. (2.7) the static structure factor is related
+                                                                             to S(k, co) by
+                                                                    (2.7)
+but this is nothing           more than the static structure       factor
+                                                                                 s(k)=      f druS(k, co),                                      (2. 15)
+33                         MAGNETO-ROTON         THEORY OF COLLECTIVE EXCITATIONS. . .
+
+and using Eq. (2. 11}we see that the oscillator strength is      single-mode approximation (SMA). It is straightforward
+related to S(k, r0) by                                           to prove from the compressibility sum rule9 that the
+                                                                 plasmon mode saturates the oscillator-strength       sum rule
+     f(k)=   f dcocoS{k, . co)                         (2. 16)   in the limit k~0. Hence the SMA gives the exact plas-
+                                                                 ma frequency b, (0}=Acus. For finite k the SMA breaks
+Substitution of these results into Eq. (2.9) shows that the
+Feynman-Bijl expression for 6(k) is actually the exact           down, but as noted above h(k) is the exact first moment
+first moment of the dynamic structure factor. That is,           of the excitation spectrum. Thus for large k, h(k) lies at
+h(k} represents the average energy of the excitations            the centroid of the continuum. Hence the SMA is exact
+which couple to the ground state through the density.            at long .wavelengths and gives a reasonable fit to the
+This is consistent with the idea that h, (k) is a variational    single-particle continuum even at short wavelengths. The
+bound on the collective-mode energy, since the average en-       sa~e statement is true for the two-dimensional case,
+ergy necessarily exceeds the minimum excitation energy.          where the plasmon dispersion is co~ -k'~z at long wave-
+Note that if the oscillator-strength sum is saturated by a       lengths.
+single mode, then the mean excitation energy and the                 We are now in a position to ask what the effect of a
+minimum will be the same and the Feynman-Bijl expres-            large magnetic field is on the Fermi system. It is impor-
+sion will be exact. This idea is consistent with Feynman's       tant to note that the neutral excitations are still character-
+argument that there are no low-lying single-particle exci-       ized' by a conserved wave vector k, but that in two di-
+tations. The assumption that Pi, in Eq. (2. 1) is a good         mensions the magnetic field quenches the single-particle
+variational wave function is equivalent to assuming that         continuum of kinetic energy, leaving a series of discrete,
+the density-wave       saturates the oscillator-strength  sum     highly degenerate Landau levels evenly spaced in energy
+rule.                                                             at intervals of Are„where ei, is the classical cyclotron fre-
+    How well does the Feynman-Bijl             formula work&     quency. Consider first the case of the filled Landau level
+Evaluating s (k) in Eq. (2. 13) from the experimental             (v=1). Because of Pauli exclusion the lowest excitation is
+neutron-scattering     cross section and speed-of-sound data      necessarily the cyclotron mode in which particles are ex-
+yields s'9 a collective-mode       frixluency which vanishes      cited into the next Landau level. Furthermore, from
+linearly at small k (with a slope corresponding exactly to        Kohn's theorem' we know that in the limit of zero wave
+the speed of sound) and exhibits the famous "roton                vector, the cyclotron mode occurs at precisely fico, and
+minimum" near k=2 A . The roton minimum is due to                 saturates the oscillation-strength  sum rule. Hence, once
+a peak in s (k) associated with the short-range order in the      again the SMA is exact at long wavelengths and yields
+liquid. The predicted dispersion curve is in good qualita-
+tive agreement with experiment, but the predicted fre-
+                                                                                                                            '
+                                                                  5(0)=%co,. To see explicitly that this is so, note that for
+                                                                  v= 1 the radial distribution function is known exactly
+quency at the roton minimum is about a factor of 2 too            (neglecting mixing of Landau levels in the ground state},
+high. s Feynman and Cohen~ have shown that this prob-
+lem can be remedied by including back-fiow corrections
+                                                                     g(r)=l —exp( r /2l ), —                              (3.1}
+which gimrantee that the continuity equation 5 ( J) =0 is        where l =(e8 j% ) '~ is the magnetic length.      Using (2.8)
+satisfied by the variational wave function. These correc-        and p=v j(2nl ), we have, for k&0,
+tions bring the predicted mode energy into excellent quan-
+ titative agreunent with experiment.                                  s (k) =1 —exp( —k l /2) .                           (3.2)
+     These considerations of Feynman's arguments lead us         Using (2.9) the predicted mode energy is
+ to the following conclusions. One expects on quite gen-
+eral grounds that (at least for long wavelengths) the low-                     =              Ak
+                                                                      b, (k)                                              (3.3)
+lying excited states of any system will include density                            2m [1   —exp( —kzli/2)]
+ waves. If because of special circumstances (such as those
+occurring in superfluid         He) there are no low-lying
+                                                                 but A /ml         =Rro„sothat we finally obtain
+single-particle states, then the Feynman-Bijl expression
+ for the collective-mode energy will be valid. The expres-            b, (k)       a„,—exp((kl)—/2k l /2)
+                                                                                       1
+                                                                                                                           (3.4}
+ sion is also qualitatively correct even at short wavelengths
+ and yields quantitative agreement with experiment if ex-        which has the correct limit 5(0)=fico, . We emphasize
+ plicit back-flow corrections are included.                      that this was derived with a ground-state structure factor
+                                                                 calculated by neglecting Landau-level mixing, but that
+             III. APPLICATION TO FERMIONS                        Kohn's theorem'     requires that the same result be ob-
+                                                                 tained (for k ~0) for the exact ground state.
+   The single-mode approximation seems less likely to               For the FQHE we are interested not in the case v= 1,
+succeed for Fermi systems. For instance, examination of          but rather we need to consider the fractionally filled Lan-
+S(k, co) for the three-dimensional electron gas (jellium)        day level. The Pauli principle now no longer excludes
+shows the existence of not only a collective mode (the           low-energy intra-Landau-level     excitations.  It is these
+plasmon) but also a large continuum of single-particle ex-       low-lying excitations rather than the high-energy inter-
+citations. The 1ow-lying continuum is due to the small           Landau-level cyclotron modes which are of primary im-
+kinetic energy of excitations across the Fermi surface.          portance to the FQHE. Let us therefore consider what
+Despite this problem Lundqvist'    and Overhauser" have          the SMA yields for the case v~1 by recalling the argu-
+shown that very useful results can be obtained from the          ment leading to Kohn's theorem. ' At asymptotica11y
+                                S. M. GIRVIN, A. H. MacDONALD, AND P. M. PLATZMAN
+
+long wavelengths an external perturbation couples only to             0=2 d                                                              (4.4b)
+the center-of-mass (c.m. ) motion. The c.m. degree of                           dz
+freedom has the excitation spectrum of a free particle in         These are mutually adjoint with respect to the measure
+the inagnetic field and is unaffected by the correlations         defined in (4.3} and represent ladder operators for the an-
+and interactions among the individual particles. Hence                               '
+                                                                  gu1ar momentum.
+once again the cyclotron mode saturates the oscillator-              At this point it is useful to note that the adjoint of z is
+strength sum rule and the SMA yields 6(0)=%co, in-                not the same as the Hermitian conjugate of z, which is z~.
+dependent of the filling factor and the interaction poten-        z~ is not analytic in z and hence takes functions out of the
+tial. The SMA thus tells us nothing about the low-energy          Hilbert space (it mixes Landau levels). However, for any
+modes of interest.
+   The root of this difficulty can be traced back to Eq.
+                                                                                f
+                                                                  two states and g in the Hilbert space,
+                                                                                                                        r
+
+
+(2. 1). For small k the variational excited state has most
+of its weight in the next-higher Landau level. We can                 (fz'g)=(zf g}=(fz'g)= f 2                                            (4.&)
+greatly improve the variational bound on the excitation
+energy by insisting that the excited state lie entirely within    Thus the projection of z~ onto the lowest Landau level is
+the lowest Landau level. This can be enforced by replac-
+                                                                                                                                           (4.6)
+ing Eq. (2. 1) by
+                                                         (3.&)    Since z' and z do not commute, one has to normal order
+where pq is the projection of the density operator onto the       the derivatives to the left. '5 These results are trivially ex-
+subspace of the lowest Landau level. Providing that this          tended to the many-particle case and the projection of the
+projection can be explicitly carried out, we may derive a         density operator is mopily accomplished as follows. Writ-
+new approximation (the projected SMA) for the low-lying           ing the dot product in complex notation, the density
+collective-mode frequency,                                        operator from Eq. (2.4} becomes
+
+                                                                            = g exp ——
+                                                                                     ik,zj'- ik' z
+                                                                                           P
+
+
+
+
+     h(k) =f(k)/s(k},
+                                                                                N
+                                                         (3.6)                                                                             (4.7)
+                                                                      pi,
+                                                                                                       2           2
+where  f   and s are, respectively, the projected analogs of
+the oscillator strength and the static structure factor.
+                                                                                J ]
+                                                                  The projected version is simply (note the normal ordering)
+Formulation of the projection scheme and the derivation
+of (3.6) are carried out in the next section.
+                                                                      pk
+                                                                            —g exp —ik a                          exp       —ik' zj        (4.8)
+                                                                                                           Bzj
+
+           IV. PROJECTION ONTO THE LOWEST                           We are now in a position to project the Hainiltonian.
+                    LANDAU LEVEL                                  The kinetic energy can be ignored since it is an irrelevant
+                                                                  constant NAco, i2 in the lowest Landau level. The poten-
+   The formal development of quantum mechanics within             tial energy is
+the subspace of the lowest Landau level has been present-
+ed elsewhere. '~ We briefly review here the pertinent re-                             d q
+                                                                       V= —,                       U   q          expiq r —rj              (4.9)
+sults. Taking the magnetic length to be unity (1=1) and                               (2m )                 ~ei
+adopting the symmetric gauge (with B = —          26}, the
+                                                                  where   u (q) is the Fourier transform of the interaction po-
+single-particle eigenfunctions of kinetic energy and angu-
+lar momentum in the lowest Landau level are6'
+                                                                  tential. The projection of Vis
+
+        (z)=,        1
+               (2m 2~m! )'~
+                              z exp( —/z     /
+                                                 4),     (4. 1)
+                                                                                      d2
+                                                                                                                                          (4. 10)
+
+where m is a non-negative integer and z=x+iy is the               Note that, just as in the usual case, pq —p
+complex representation of the particle position. We wish             In analogy with Eq. (2. 11), the projected                       oscillator
+to focus on the analytic part of the wave function and ig-        strength is
+
+                                                 '
+nore as much as possible the ubiquitous Gaussian factor.
+Hence we define, following Bargmann, '      a Hilbert space
+                                                                      f(k)=N '{0ipi,[HA] i0},                        (4. 11)
+
+of analytic functions with an inner product                       where 0} is the ground state (represented as a member of
+                                                                            ~
+
+
+
+                                                                  the Hilbert space of analytic functions). Note that previ-
+     (f,g)=   I dp(z)f '(z)g(z),                         (4.2)    ously it was the kinetic energy which contained deriva-
+                                                                  tives and hence failed to commute with the density. Now
+where the Gaussian factors from (4.1} have been absorbed
+into the measure:                                                 the kinetic energy is an irrelevant constant, but both the
+                                                                  potential-energy and density operators contain derivatives.
+     d p(z) = (2m ) 'dx dy exp( — z~   ~
+                                           /2) .         (4.3)    Thus Eq. (4. 11) becomes
+Operators on this space must take analytic functions into              f(k)=N '{0 p&[Vpi, ] 0& .
+                                                                                               ~                   ~
+                                                                                                                                          (4. 12)
+analytic functions. Hence a natural pair to consider is
+                                                                  The meaning of this is that since the kinetic energy has
+     a~=z,                                              (4.4a)    been quenched by the magnetic field, the scale of the
+33                               MAGNETO-ROTON                   THEORY OF COLLECTIVE EXCITATIONS. . .                                                         248S
+
+
+collective-mode energy is set solely by the scale of the in-                            f(k)- ik          i
+                                                                                                                                                              (4.20)
+teraction potential, which is, of course, as it should be.
+   In order to evaluate (4. 12) it is convenient to note that                       it follows from (4. 19) that a necessary (but not sufficient)
+the projected density aperators obey a closed Lie algebra                           condition for the existence of a finite direct {k=0)gap is
+defined by                                                                              s(k)- k                                                               (4.21)
+                                                                                                  i   i
+
+
+
+     [~ p ]     (ek e/2       eke~/2)~                                    (4. 13)   Equation {4.21) is a sufficient condition only within the
+It is convenient to use parity symmetry in k to rewrite Eq.                         SMA, but as the following argument shows, Eq. (4.21) is
+(4. 12) as a double commutator,                                                     always a necessary condition for a gap. Equation (4. 19)
+                                                                                    gives the exact first moment of the (intra-Landau-level}
+     f«)=           &o I   [P' ll'A]] IO)                                 (4. 14)   excitation spectrum. If s(k) vanishes slower than     k ~,            ~
+
+
+
+                                                                                    then the mean excitation energy vanishes as k approaches
+Using Eq. {4.10}, Eq. (4. 14) is readily evaluated                     with the     zero and there can be no gap. If s(k)- k ~, then the        ~
+
+
+
+
+commutation relation given in {4.13),                                               mean excitation energy is finite for small k. This does
+                                                                                    not prove that there is a gap; however, it seems plausible
+                                                                                    that in this system (unlike ordinary jellium) there can be
+     f(k)= —,' g u(q)(ee +           ee—/2)                                         no low-lying single-particle excitations ta invalidate the
+                                                                                    SMA and defeat the gap since the kinetic energy neces-
+                                 k2/2(— —                  —kq
+                     )([s(q)e         e k q/2          e         /2)                sary to produce such a continuum has been quenched by
+                                                                                    the magnetic field.
+                                         q 2   —ee 2)],                                Having established the importance of the condition
+                           +s(k+q)(e                                     (4. 15)
+                                                                                    s(k)- k ~, let us investigate whether ar not this condi-
+                                                                                             ~
+
+
+
+                                                                                    tion obtains. Using Eq. (4. 18) and expanding Eq. (2.8) for
+where s(q} is the projected static structure factor,                                small    k shows that s(k)- k             if and only if
+                                                                                    Mp —   Mi ——1, where
+                                                                                                                                    ~    ~
+
+
+
+
+     s(q)   Ã '(O~Pqpq ~0) .                                              (4. 16)
+                                                                                           —p
+                                                                                        M, =                  rr2 2 "g r —1                                   (4.22)
+Using
+
+                                — I'~2                                              In general, for a liquid graund state one can express the
+     PqPq=PqPq+{1                I
+                                                                          (4. 17)   two-point correlation function in terms of the occupation
+one obtains the relation                                                            of the single-particle angular-momentum     eigenstates of
+                     —jq) /2                                                        Eq. (4. 1},
+     s(q)=s(q) —(1 —e e      ),                                           (4. 18)                     ' g P (0)gp(r)P„'{r)Ps{0)(c~pc„cs),
+                                                                                        g(r)=p
+where s (q) is the ordinary static structure factor given in                                              a, P, y, 5
+Eqs. (2.7) and (2.8). From Eq. (3.2) we see that s(q) van-                                                                                                    (4.23)
+ishes identically for the filled Landau level. This is sim-
+ply a reflection of the fact that it is not passible to create                      where c is the creation operator for state a. Using Eq.
+                                                                                    (4. 1}and conservation of angular momentum, we have
+
+                                                                                                                       g,
+any excitations within the lowest Landau level when it is
+completely filled.
+   Clearly, Eq. (4. 15) is more complicated than its analog,
+(2. 12). Nevertheless, it is still true that knowledge of the
+                                                                                    p[g(r) —1]=(2mv) '
+                                                                                                                       00
+                                                                                                                            (r2 /2)tll
+                                                                                                                               m!
+                                                                                                                                         exp(   r   l2)—
+static structure factor is all that is required to evaluate
+(4. 15) and (4. 16) and hence obtain the projected SMA                                                                      X((n tip) —(n )(rip)
+mode energy:
+
+     h(k)=f(k)/s(k) .                                                     (4. 19)                                              —v5 p),                        (4.24)
+The essence of the Feynxnan-Bijl result {2.13) is still
+maintained      —
+                naniely that one can express a dynainical                           where n~ =c c~ is the occupation number                         far state m.
+quantity, the collective-mode energy, solely in terms of                            Inserting Eq. (4.24) into Eq. {4.22) yields
+static properties of the ground state.                                                     —v ((Nnp) —(X)(np)) —1,
+   Let us begin our evaluation of (4. 19}by consideration of                            Mp                                  (4.25)
+the small-k limit. We assume throughout that the ground                                 Mi —v '[((2+N}np) —(I. +X)(np)] —1, (4.26)
+state is an isotropie and homogeneous liquid. Direct ex-
+pansion of Eq. (4. 15) shows that, for small k, f(k) van-                           where
+ishes like k . Indeed, one can show that this is true, in
+            ~   ~
+
+
+
+general, because Kohn's theorem tells us that the total                                                                                                       (4.27)
+oscillator-strength    sum f(k)=iri k /2m is saturated by
+the cyclotron mode (to leading order in k ( 2). Hence the                           is the total particle number and
+intra-Landau-level      contribution [which is
+quite generally vanish faster than ( k
+                                                   ~
+
+
+
+
+                                                   (k)] must
+                                           for both solid and
+                                                                 f
+                                               ~                                                                                                              (4.28)
+liquid ground states. Given that
+                                      S. M. GIRVIN, A. H. MacDONALD, AND P. M. PLATZMAN                                           33
+
+
+is the total angular momentum.      Since     I.
+                                             and E are con-                 0. 25
+stants of the motion, their fluctuations vanish, leaving
+MP —   M1 ——1.                                                              0. 00
+    This general result implies that, for any liquid ground
+state in the lowest Landau level, s(k)- k . Hence any
+                                              ~       ~
+
+
+
+
+liquid state automatically satisfies the SMA gap condition              -0. 25
+b, (0) &0 discussed above. Interpreting s(k) as the mean-           C
+                                                                                                                       v=1/3
+square density fluctuation at wave vector k, the condition
+s(k)- k is a statement of the lack of density fluctua-
+       ~   ~
+
+
+
+
+tions or the incompressibility of the quantum system at
+long wavelengths. This is the source of the finite gap.
+    Within the SMA the existence of a gap for hquid
+ground states appears to be the rule rather than the excep-
+tion. The interesting question of whether or not liquid                 -1.00
+ground states must have a rational filling factor is an en-
+tirely separate issue, about which nothing has been proved
+by these arguments.
+    Within the SMA, gapless excitations can occur only as                        0. 5
+Goldstone modes in systems with broken translational
+symmetry (which therefore violate our assumption of a
+liquid ground state). It is worth noting in this connection
+that the SMA analog of Eq. (4. 19) yields the correct trans-
+                                                                                 0. 0
+verse magneto-phonon      dispersion curve for the Wigner
+crystal.
+    We can shed additional light on the meaning of Eq.
+                                                                                                                       u= I/5
+ (4.21) and (4.22) by considering the specific case of the
+                                                                                 -0. 5—
+Laughlin ground state. Invoking the analogy with the
+two-dimensional     one-component plasma (2DOCP) 6'
+                   —— —1 is the charge-neutrality sum rule
+                                                             '
+we see that Mo
+and Mi ——1 is the perfect screening sum rule for the
+ 2DOCP. '  ''   Making use of the 2DOCP compressibility                          -1.0
+ sum rule, '    we obtain M& and hence the exact leading
+ term in s(k),
+                —v                                                   FIG. 1. Crosses are Monte Carlo data for h(r)=g(r) —1.
+    s(k)= 1          ik   i
+                              4
+                                  +                       (4.29)
+                Sv                                                 Solid 1ine is analytic flt of Eq. (5. 1) to the data. (a) v= 3; (b)
+                                                                        1
+This result emphasizes the profound importance of the ex-
+istence of long-range forces in the 2DOCP analog system.
+These long-range forces are responsible for the charge-            analytic form of g (r) for any liquid ground state,
+neutrality and perfect screening sum rules. From these it
+follows that there is (within the SMA) a finite excitation
+                                                                        g(r)=1 —e ' ~ + g'                (r /4)~c~e            (5. 1)
+gap at k=0 and from these also follows the exactness of                                          1
+                                                                                                     m!
+the fractional charge +v of the Laughlin quasiparticles.
+                                                                   where the c are unknown coefficients and the prime on
+               V. STATIC STRUCTURE FACTOR                          the sum indicates that it is restricted to odd m only. The
+                                                                   latter is a reflection of the Fermi statistics, which requires
+   In order to go beyond the small-k limit in evaluating           that pairs of (spin-polarized) particles have odd relative
+Eq. (4. 19), we need to have s(k) for finite k. Lacking the        angular    momentum.         For the Mth Laughlin state
+experimental structure factor that was available for the           (v= 1/Mj the coefficients c are constrained by the
+case of He, we are forced to adopt a specific model for
+the ground state. %e have chosen to use the Laughlin
+ground-state wave function since it appears to be quite
+                                                                   2DOCP
+                                                                                                 '
+                                                                                charge-neutrality,
+                                                                   compressibility sum rules'
+                                                                                                      perfect
+                                                                                                    to obey
+                                                                                                                  screening,  and
+
+
+accurate' '    and because the static structure factor is
+available through the 2DOCP analogy. '            '                         g' c =(1 —M)/4,                                     (5.2)
+                                                                        m=1
+   The static structure factor for the 2DOCP has been
+computed      by   both
+                     '
+                          Monte     Carlo' ' (MC) and                       g' (m +1)c~ =(1 —M}/8,                              (5.3)
+hypernetted-chain'      (HNC} methods. The MC results                   m=1
+for g(r) used in Ref. 7 are shown in Fig. 1. Recall from
+Eq. (2.8} that we need to Fourier-transform g (r) to obtain                 g' (m +2)(m +1)c =(1 —M)2/8 .                       (5 4)
+                                                                            NI   =1
+s(k). This is most easily accomplished by transforming
+an analytic function which has been fitted to the MC               We flt a finite number (27) of the coefficients to the MC
+data. Fortunately, we can take advantage of the known              data subject to the constraints (5.2) —(5.4). The best-fit
+33                                                   MAGNETO-ROTON                                 THEORY OF COLLECTIVE EXCITATIONS. . .
+
+   TABLE I. Coefficients c obtained from fitting Eq. {5.1) to
+the MC data for g (r) subject to the constraints (5.2) —
+                                                                                                                                                                                                                                                                                                   (5.5)
+                                                           (5.4). The
+v= ~ fit is somewhat less reljttable than the v= —,' case (see text).
+                                        e       (~= 3)                                                      c (v= —,I )   Using (5.5), the quadratures in (4. 15) were computed nu-
+ 1                                      —1.00000                                                            —1.0000       merically to obtain the oscillator strength and hence the
+ 3                                      + 0.51053                                                           —1.0000       gap function b, (k).
+ 5                                      —0.02056                                                            + 0.6765
+                                        + 0.31003                                                           + 0.3130
+ 9                                      —0.49050                                                            —0.1055                          VI. EVALUATION OF THE GAP
+11                                      + 0.20102                                                           + 0.8910         Using the results of the preceding section, we have
+13                                      —0.00904                                                            —0.3750
+                                        —0.00148                                                            —0.7750       evaluated the collective-mode dispersion for filling factors
+15
+17                                      + 0.00000                                                           + 0.3700
+                                                                                                                              ', ', ',
+                                                                                                                          v= —, —, —, and —,' using the MHNC structure factors.
+19                                      + 0.001 20                                                          + 0.0100      The various gap functions for the case of the pure
+21                                      + 0.00060                                                           —0.0050       Coulomb potential are shown in Fig. 3. The MC struc-
+                                                                                                                                                '     '
+23                                      —0.001 80                                                           —0.0000       ture factors for v= —, and —, yield nearly identical results, 7
+                                                                                                            —0. 1000                                                  '
+                                                                                                                          except for a small discrepancy in the v= —, curve at small
+25                                      + 0.00000
+27                                      + 0.00000                                                           + 0.1000      k. We believe that this is due to the difficulty of extract-
+                                                                                                                          ing accurate information on the long-distance behavior of
+                                                                                                                          g(r) from the v= —,' MC data and we therefore consider
+                 '     '                                                                                                  the MHNC result more reliable for this case.
+values for v= —, and —, are displayed in Table I and the
+resultant analytic g(r) is shown in Fig. 1 along with the                                                                    Note that, as discussed earlier, the gap is finite at zero
+MC data. Having obtained an analytic form, the required
+Fourier transform is readily computed.
+   An alternative method of abtaining s(k) is to use a                                                                           0 20        1   I        I   I
+                                                                                                                                                                       l
+                                                                                                                                                                                I   I       I       I
+                                                                                                                                                                                                         l
+                                                                                                                                                                                                               I       I)~
+                                                                                                                                                                                                                                  I   I
+                                                                                                                                                                                                                                                l   )i
+                                                                                                                                                                                                                                                         I           I       I       I     0 12~
+
+
+
+
+modified hypernetted-chain     (MHNC) approximationz'
+which guarantees that the sum rules'     an s (k) are satis-                 '                                                   0. 15
+                                                                                                                                                                                                                                                                                           0. 10
+fied. This method gives a value for the energy in the
+v= —, Laughlin state of Eir3       0.4092, whi— ch is quite  ——                                                                                                                                                                                                                            0. 08
+close to the value of Sinai     0.4100+—0.0001) from the     —  —                                                                0. 10                                                                                                                                                     0. 06
+essentially exact MC method. Figure 2 displays s{k)
+computed by the MHNC and MC methods.                                                                                                                                                                                                                                                       0. 04
+   Having obtained s (k) we compute s(k) from Eq. (4. 18)                                                                        0. 05                                                                  v= k/5
+and then use this in Eq. (4. 15). We also require the in-                                                                                                                                                                                                                                  0. 02
+teraction potential u(q). Taking the unit of energy to be
+(e /eI), where e is the dielectric constant of the back-                                                                         0. 00                                                                                                                                                     0 00
+graund medium, the Coulomb potential is V{r)=llr,                                                                                     0. 0                            0. 5                              1, 0
+which has the transform
+
+
+          25        I   I   I   I       I   I    I   I       I   I   I   I       I   I   I   I          I    I   I   I
+                                                                                                                                 0. 04                                              '                                                                                                      O. 015
+                                    f                    ]                   )                    f                                                   l~ '                  l                   l
+                                                                                                                                                                                                         '         l         )1           l)i
+
+
+                                                                                                                                                                                                                       1/9                1/7                                        /
+        1.00                                                                                                                     0. 03                                                                                                                                           /
+                                                                                                                                                                                                                                                                                         —O. O1O
+                                                                                                                                                                                                                                                                         /
+                                                                                                                                                                                                                                                                     /
+        0. 75                                                                                                                                                                                                                                                    /
+                                                                                                                                 0. 02                                                                                                                       /
+                                                                                                                                                                                                                                                         /
+                                                                                                                                                                                                                                                                                           0. 005
+                                                                                                                                 0. 01
+                                                                                                                                                                                                                                                    v=1/7
+                                                                                                                                                      I           i         I           )       I        I         I          i           l          I               l           I
+                                                                                                                                                                                                                                                                                           0 000
+                                                                                                                                     0. 0            0. 2                  0. 4             0. 6               0. 8                   1.0                        1.2                     1.4
+        0. 00
+             0. 0                                                                                2. 0
+
+                                                                                                                             FIG. 3. Collective-mode dispersion. Arrows at the top indi-
+     FIG. 2. Static structure                            factor.Solid line is modified-                                   cate magnitude   of primitive reciprocal-lattice vector of corre-
+                                                                                                                                                                                   '
+hypernetted-chain               calculation.             Dashed line is from fit to Monte                                 sponding signer crystal. (a) v= 3 (scale on left}; v= —, (scale
+Carlo data.                                                                                                               on right). (1) v= 7 (scale on left); v= 9 (scale on right).
+                                S. M. GIRVIN, A. H. MacDONALD, AND P. M. PLATZMAN                                                33
+
+
+wave vector, but exhibits a deep minimum at finite k.              teresting to speculate that the lack of dispersion near the
+This magneto-roton minimum is caused by a peak in s(k)             roton minimum may combine with residual interactions
+and is, in this sense, quite analogous to the roton                to produce a strong pairing of rotons of opposite momen-
+minimum in helium. ' We interpret the deepening of the             ta leading to a two-roton bound state of small total
+                                '        '
+minimum in going from v= —, to v= —, to be a precursor             momentum. This is known to occur in helium.          For the
+of the collapse of the gap which occurs at the critical den-       present case b, i~3(0) happens to be approximately twice
+sity v, for Wigner crystallization.    From Fig. 3 we see          the minimum roton energy. Hence the two-roton bound
+that the minimum gap is very small for v& —,. This is              state which has zero oscillator strength could lie slightly
+consistent with a recent estimate    of the critical density,      below the one-phonon state which absorbs all of the oscil-
+v, =1/(6. 5+0. 5). Within mean-field theory, the Wigner            lator strength. For v & —, the two-roton state will definite-
+crystal transition is weakly first order and hence occurs          ly be the lowest-energy    state at k =0. It would be in-
+slightly before the roton mode goes completely soft. Fur-          teresting to compare the numerical excitation spectrum
+ther evidence in favor of this interpretation of the roton         with a multiphonon       continuum    computed using the
+minimum is provided by the fact that the magnitude of              dispersion curves obtained from the SMA.
+the primitive reciprocal-lattice vector for the crystal lies
+close to the position of the magneto-roton minimum, as                           VII. BACKFLOW CORRECTIONS
+indicated by the arrows in Fig. 3.
+                                                                      It is apparent from Fig. 4 that the SMA works extreme-
+    These ideas suggest the physical picture that the liquid
+is most susceptible to perturbations       whose wavelength        ly well   —better, in fact, than it does for helium. '9 Why is
+ matches the crystal lattice vector. This will be illustrated
+                                                                   this so'? Recall that, for the case of helium, the
+ in more detail in Sec. XI.
+                                                                   Feynman-Bijl formula overestimates the roton energy by
+                                                                   about a factor of 2. Feynman traces this problem to the
+    Having provided a physical interpretation of the gap
+ dispersion and the magneto-roton minimum, we now ex-
+                                                                   fact that a roton wave packet made up from the trial wave
+ amine how accurate the SMA is. Figure 4 shows the ex-
+                                                                   functions violates the continuity equation
+ cellent agreement between the SMA prediction for the gap               V    (J)=0.                                            (7. 1)
+ and exact numerical results for small (%=6,7} systems re-
+ cently obtained by Haldane and Rezayi.        Those authors       To see how this happens, consider a wave packet
+ have found by direct computation that the single-mode
+ approximation is quite accurate, particularly near the ro-
+                                                                        P(ri, . . . , rpg)=   I   d2k g(k)pkP(r„. . . , r~),   (7.2)
+ ton minimum, where the lowest excitation absorbs 98% of           where g(k) is some function (say a Gaussian) sharply
+ the oscillator strength.   This means that the overlap be-        peaked at a wave vector k located in the roton minimum.
+ tween our variational state and the exact lowest excited          It is important to note that this wave packet is quasista-
+ eigenstate exceeds 0.98. We believe this agreement con-           tionary because the roton group velocity dhldk vanishes
+ firms the validity of the SMA and the use of the                  at the roton minimum. Evaluation of the current density
+Laughlin-state static structure factor.                            gives the result schematically illustrated in Fig. 5(a). The
+  Near k =0 there is a small (-20%) discrepancy be-                current has a fixed direction and is nonzero only in the re-
+tween b, sMA(0) and the numerical calculations. It is in-          gion localized around the wave packet. This violates the
+                                                                   continuity equation (7.1} since the density is (approxi-
+                                                                   mately) time independent for the quasistationary packet.
+                    v=1/3                                          The modified variational wave function of Feynman and
+                                                                   Cohen includes the backflow shown in Fig. 5(b}. This
+              L"S
+                                                                   gives good agreement with the experimental roton energy
+                                                                   and shows that the roton can be viewed as a smoke ring
+       Q. 10                                                       (closed vortex loop).
+                                                                      A rather different result is obtained for the case of the
+                                                                   quantum Hall effect. The current density operator is
+       0.05
+                                                                                                              eA(rj }
+
+       0.00
+                        0.5         1.0        1.5         2.0                                      eA(rj )
+               O. Q
+                                                                                        + p)+                  5z (R —rj)      (7.3)
+
+                                                                   Taking P and P to be any two members of the Hilbert
+  FIG. 4. Comparison of SMA prediction of collective mode          space of analytic functions described in Sec. IV, it is
+energy for v= 3, 5, 7 with numerical results of Haldane and        straightforward to show that
+Rezayi (Ref. 20) for v= —, . Circles are from a seven-particle
+spherical system. Horizontal error bars indicate the uncertainty
+                                                                        &+ J(R) +) = —
+                                                                             I      I
+                                                                                                  -vx(e M(R) +)
+                                                                                                           I            I
+                                                                                                                               (7.4)
+in converting angular momentum       on the sphere to linear       where
+momentum.      Triangles are from a six-particle system with a
+hexagonal unit cell. Arrows have same meaning as in Fig. 3.             M(R) =p(R)R,                                           (7.5)
+                             MAGNETO-ROTON           THEORY OF COLLECTIVE EXCITATIONS. . .
+
+                                                                          V=      g V(q)Pq,                                                   (7.7)
+
+                                                                     we have, by virtue           of the nancommutivity             of the density
+                                                                     operators,
+
+                                                                               P           y V(q)p         (eke~/2        ek s/2)             (7.8)
+
+                                                                     Expanding        this to lowest order in q (smooth potential)
+                                                                     gives
+
+                                                                         t   —  —g (qxk), V(q)pi,
+                                                                              pi, ——
+                                                                             Bt                                 +q .                          (7.9)
+
+                                                                     Using the continuity equation, this can be rewritten as the
+                                                                     us~~A EX 8 drift equation
+
+                                                                          (J( ))=[VV( )xR]p( ) .                                             (7. 10)
+                                                                     We therefore recover the physically carrect result even
+                                                                     though the Hilbert space has been restricted to the lowest
+                                                                     Landau level.
+                                                                        For the case of the magneto-roton wave packet dis-
+                                                                     cussed above, we note that the excess particle density is
+                                                                     circularly symmetric. Hence the (mean} electric field is
+                                                                     radial and the particle drift is purely circular, as illustrat-
+               {c)                                                   ed previously in Fig. 5(c). Hence one is once again led to
+                                                                     the conclusian that the continuity condition is automati-
+                                                                     cally satisfied by the magneto-roton wave packet. We be-
+                                                                     lieve that this accounts for the excellent results obtained
+                                                                     using the SMA.
+   FIG. 5. Schematic illustration of the current distribution in a
+roton vrave packet: (a) helium with no backAow corrections, (b)
+helium with backflow corrections, and {c) lowest-Landau-level                  VIG. SMA AT LARGE %AVE VECTORS
+case.
+                                                                        We saw in Sec. VI that the SMA is quantitatively accu-
+                                                                     rate out to the magneto-roton minimum. Far larger wave
+                                                                     vectors the SMA rapidly breaks down as many different
+                                                                     states begin ta couple to the density. This is simply be-
+and p(R} is the density and 'R is the unit vector normal to
+                                                                     cause the density wave is not a sensible excitation for
+the plane. It follows immediately from (7.4} that
+                                                                     wavelengths smaller than the interparticle spacing.
+        V (J(R))=0                                           (7.6)      Even thaugh Eq. (4. 19}does not give a good variational
+                                                                     bound on the energy for large k, it still gives the exact
+for any state in the lowest Landau level. Hence the back-            first moment of the excitation spectrum. As we shall see
+flow condition is automatically      satisfied. The current          below, it is interesting to consider this first excitation mo-
+flow for the magneto-roton wave packet calculated from               ment in the limit of large k:
+(7.4) is illustrated schematically in Fig. 5(c). We see that
+the inagneto-roton circulation is rather different from the               I = lim f(k)ls(k) .                                                 (8. 1)
+                                                                                  k-+ co
+smoke ring in bulk helium shown in Fig. 5(b).
+   Equation (7.6) is paradoxical in that it implies                  For large k, Eqs. (2.8), (4. 18), and (5. 1) yield
+Bp/Bt =0 for every state in the lowest Landau level. This
+is merely a reflection of the fact that the kinetic energy               s(k) -(1—v}e                                                         (8.2)
+has been quenched and perturbations can cause particles              Using (8.2) to evaluate s(k+q) in Eq. (4. 15) and taking
+to move only be means of (virtual) transitions to higher             advantage of rotational symmetry yields
+Landau levels. One can resolve this paradox by noting
+that there are really two different current operators we             f(k)- QU(q)e            lk   I
+                                                                                                      &2[{1 v}e —le   I   ~ s{q}]             (8 3)
+can consider. The first is the ordinary (instantaneous)
+current discussed above. The second is the slow (time-               Using {4.18}this may be rewritten as
+averaged) EXB drift of the particles in the magnetic
+field. Restriction of the Hilbert space to the lowest Lan-           f(k) = g U(q)e          lk I'&2I[1    —s(q)] —v[1 —s&(q)]],              (8.4)
+dau level eliminates the fast degrees of freedom associated
+with the cyclotron motion but retains the slow (drift) coor-         where
+dinates. ' To illustrate this note that for an external po-
+tential projected onto the lowest Landau level                            si(q) = 1                                                           (8 5)
+2490                                            S. M. GIRVIN, A. H. MacDONALD, AND P. M. PLATZMAN                                                     33
+
+
+is the static structure factor for a filled Landau level                        (dimensionless) distance           mkl.       Hence the energy disper-
+(v= 1). The sum in (8.4) is simply related to the ground-                       sion for large k is' '
+state energy per particle, E(v),
+                                                                                    h, „(k)= 5( oo )—
+                                                                                                               1
+                                                                                                                                                  (8. 10}
+     f(k) = —2e             I
+                                    I'/ [E(v)     E( 1
+                                                 v—      }],            (8.6)                                m kl
+
+or, equivalently,                                                               where b.( oo ) is the sum of the quasihole and quasielectron
+                                                                                energies and the second term on the right-hand side of
+    f(k) =2e        E„h(v),
+                        '   I
+                                                                        (8.7)   (8. 10) represents the Coulomb attraction between the frac-
+                                                                                tional charges. Equation (8.10) is valid for large k, where
+where E„h(v) is the cohesive energy per particle.                    Substi-
+                                                                                the particles are widely separated compared to their in-
+tution of (8.7) into (8. 1) yields
+                                                                                trinsic size        (-1).
+                                                                                                        For smaller k we know that the
+     I" = 2E„h(v)                                                               density-wave state is a good description. Suppose we arbi-
+               1   —v                                                           trarily assume that the collective mode crosses over from
+                                                                                being a density wave to being an exciton at the wave vec-
+This is the exact first moment of the (intra-Landau-level)
+density-fluctuation spectrum at k = oo. Note that because
+                                                                                tor of the roton minimum,
+                                                                                SMA and exciton values of the gap,
+                                                                                                                     k;„.
+                                                                                                                     Then we can equate the
+
+the kinetic energy has been quenched, I' is finite. Also
+note that this result does not rely on the validity of the                          ~ex( k min )      ~SMA( kmin )                                (8. 11)
+SMA or on any particular assumptions about the struc-
+                                                                                Using (8. 10) leads to the prediction
+ture of the ground state (other than the restriction to the
+lowest Landau       level). For the particular case of
+                                                                                    ~( oo ) = ~sMA(kmin ) +
+                                                                                                                          1
+Laughlin's ground state, I (v) =0.603,0.508 at v = —, —, .
+                                                       '           ',                                                     kmini
+                                                                                                                                                  (8. 12)
+   We can gain greater insight into the meaning of (8.8) by
+considering the form of the variational excited state at                        From the numerical values of bsMA and k;„obtained
+large k. From (4.8) we have                                                     previously, we find b, i/3( oo ) =0.106 and b, i/5( oo ) =0.025.
+                                                                                These values lie considerably           above the results of
+                   —Ik I2/2 —ik si/2                                            HNC-approximation           calculations     of Laughlin s 2'
+P»   =         e                e
+                                                                                b i/2 i/5( oo ) =0.057,0.014,         and        Chakraborty,
+         j=1
+                                                                                hi/2  i/s(oo)=0.   053,0.014.    However,   preliminary   Monte
+               X $(zi, . . . , zj i, zi —ik, zj+ i, . . . , zA ) .      (8.9)   Carlo results of Morf and Halperin         yield a larger value,
+                                                                                5]/3( oo ) =0.099+0.009. In addition, the small-system
+                                                                                calculations of Haldane and Rezayi 0 yield a value (extra-
+We see that pk acts, in part, like a translation operator
+                                                                                polated to i' = oo } of b, i/3( oo }=0.105+0.005, in excellent
+moving particles (transversely} by a distance          k ~. For~
+
+                                                                                agreement with the present result. In summary, while the
+large k this corresponds to an incoherent single-particle                       SMA breaks down for large k, it still yields the exact first
+excitation which leaves a hole and a particle uncorrelated                      moment of the excitation spectrum [Eq. (8.8}] and can be
+with their immediate surroundings          ("undressed" }. This
+                                                                                used to obtain a good estimate of b( oo), the sum of the
+explains why the cohesive energy appears in (8.8).
+                                                                                quasihole and quasielectron          energies.
+   As an aside, we note that Eq. (8.9) can also teach us
+something about the nature of the collective modes at                                        IX. FINITE-THICKNESS EFFECTS
+small k. Recall Halperin's2      interpretation of the Laugh-
+lin wave function which notes that the Laughlin state                              The calculations discussed in the preceding sections
+                                                                                have all used the Coulomb interaction given by Eq. (5.5).
+makes the most efficient use of the zeroes of the wave
+function by putting them all at the locations of the parti-                     In order to make a comparison with experiment, it is im-
+cles. We see from (8.9) that the density wave is a linear                       portant to recognize that the finite extent of the electron
+superposition of states with some of their zeroes displaced
+                                                                                wave functions perpendicular    to the plane cuts off the
+a distance ik from one of the particles. This accounts for                      divergence of the Coulomb interaction at short distances.
+the increased energy of the state.                                              For both GaAs and Si devices, this thickness is on the or-
+   Equation (8.8) gives the exact first moment I of the                         der of 100 A, which exceeds the magnetic length at high
+density-fluctuation    excitation spectrum at k = oo. It                        fields (1=66 A at B= 15 T).
+would also be useful to find not just I but h(oo), the                             We have used the Fang-Howard       variational form for
+minimum excitation energy at very large wave vectors.                           the charge distribution normal to the plane,
+This may be done as follows. Equations (8.8) —        (8.9) show                             $3
+us that the density wave creates a particle-hole excitation.                        g (z}=          z'e                                             (9.1)
+                                                                                                2
+Recall, however, that for the I aughlin state with v= 1/m,                                                                    '
+                                                                                from which the Stern-Howard                       interaction may be ob-
+a hole (electron) is precisely a superposition of m fraction-
+                                               '                                tained,
+ally charged quasiholes (quasielectrons).         This suggests
+that at large wave vectors an improvement                on our
+                                                                                V(q) =
+                                                                                          27K
+density-eave variational state can be obtained by produc-                                           —,   (1+q/b)     [8+9(q/b)+3(q/b) ] . (9.2)
+ing a single quasihole-quasielectron      pair. An exciton' '
+formed from such quasiparticles would carry (dimension-                         This form for V(q) may be found in Eq. (2.52) of Ref. 34.
+less) momentuin     k/ if the particles were separated by a                     Figure 6 shows the collective-mode dispersion for four
+33                                         MAGNETO-ROTON                         THEORY OF COLLECTIVE EXCITATIONS. . .                                             2491
+
+     0 P0       I   I   I   I
+                                 )
+                                       I   I   I   I
+                                                        )
+                                                             I   I   I   I
+                                                                             )
+                                                                                 I   I   I    I
+                                                                                                         increased, the qi~~iparticle excitation gap continuously
+                                                                                                         closes, thereby destroying the fractional quantum Hall ef-
+                                                                                                         fect. This picture assumes a liquid state plus independent
+     O. in                                                                                               quasiparticles which interact with the disorder. This may
+                                                                                                         well be correct; however, we wish to point out a possible
+                                                                                                         alternative which may occur for some or even all of the
+     0. 10                                                                                               fractional states: The continuous-gap closing transition
+                                                                                                         may be preempted by the formation of a Wigner-glass
+                                                                                                         state ' corresponding to the collapse of the gap near
+     0. 05                                                                                               k;,    rather than k= oo. If the gap collapses to zero at
+                                                                                                         finite wave vector, then the dissipation is controlled by the
+                                                                                                         generation of rotons as the glassy crystal slides past the
+                I   I   I   I    )     I   I   I   I    )    I   I   I   I   I   I
+                                                                                                         impurities, just as occurs for phonon production in
+                                                                                                         charge-density-wave    systems.      Such a glassy state has
+         0. 0                   0. 5                   1.0                                        2. 0   been proposed to explain cyclotron-resonance anomalies in
+                                                                                                         Si devices.
+                                                                                                            The reasons this gap collapse might occur are the fol-
+   FIG. 6. Effect of finite thickness on collective-mode disper-                                         lowing. In the absence of disorder the lowest gap is at
+sion. The values of the Fang-Howard parameter bl are cz), 6, 3,                                          k =k,       the wave vector at which the system is already
+and 1 (going from the top curve to the bottom). All curves are                                           nearly unstable to crystallization.      The quasiexciton is
+      1
+for%= 3.                                                                                                 made of particles of charge       ~
+                                                                                                                                            e~ =e/m for v=1/m.
+                                                                                                                                               ~
+
+
+
+                                                                                                         Hence it responds much less strongly to the randomly
+                                                                                                         fluctuating Coulomb potential than the roton which con-
+                                                                                                         sists of charges of magnitude e. Thus the roton gap may
+different values of the dimensionless thickness parameter                                                collapse first. On the other hand, the charges in the roton
+bl. We see that experimentally relevant values of bl cause                                               are separated by a finite distance d =    k;, I . If the length
+a significant reduction in the size of the gap. Further-                                                 scale of the random potential is larger than d, then the ro-
+more, this reduction is B-field dependent. Naively, we ex-                                               tons will respond less strongly to the disorder. These
+pect b -B'/      (for fixed v) since the natural unit of energy                                          questions will be discussed in greater detail elsewhere.  '
+is e /el. However, bl-B '/ and therefore 6 does not                                                         The lowest filling factor at which evidence for a frac-
+rise as rapidly as might be expected at large B. This may                                                                                           '.
+                                                                                                         tional Hall state has been found is v= —, This state is ex-
+at least partially (but not fully) account for the saturation                                            tremely weak, however, and does not develop a plateau
+in the b, -versus-B experimental curve recently obtained by                                              even at very low temperatures.         As will be seen in the
+Boebinger et al. i
+                                                                                                                              '
+                                                                                                         next section, the —, state is much more susceptible to
+                                                                                                                                            '
+                                                                                                         external perturbations than the —, state because of the in-
+                        X. ROLE OF DISORDER                                                              cipient Wigner crystal instability. Thus the ideas present-
+                                                                                                         ed here may well explain the weakness of the anomaly at
+   There does not exist at present a good understanding of                                                   1
+                                                                                                                 ~
+                                                                                                             5
+the temperature and disorder dependence of the conduc-
+tivity. The experimental activation energy for o is gen-
+erally believed to be determined by the minimum energy                                                               XI. STATIC LINEAR RESPONSE
+to create charged excitations (quasiparticles). It has been
+suggested, however, that the scattering of thermally ac-                                                    We are now in the position of having rather accurate
+tivated rotons may also contribute to the dissipation. ~s                                                eigenfunctions pk ~0) and eigenvalues b, (k) for those
+The loioest excitation energy b, (k) occurs at k =                                   k;„cor-             states which couple to the ground state through the densi-
+responding to a neutral density wave with charges of mag-                                                ty. The dynamical structure factor is (in the SMA) given
+nitude e separated by a distance d =kl . For k                                               &k,     „
+                                                                                                         by
+and v= 1/m the excitation is a quasiexciton consisting of
+charges of magnitude e'=e/m separated by a distance                                                          S(q, 0I)=s(q)&(~ —&(q)) .
+d =mkl . Thus the charge-excitation gap corresponds to                                                   From this we can compute the susceptibility X(q, co), the
+5( oa), and from the law of mass action the number of                                                    dielectric function e(q, 0I) the loss function Im[ —1/
+qumiparticles is activated with energy b(ao)/2. The ex-                                                  e(q, oi)], and related quantities such as the coupling be-
+perimentally observed ' activation energies for dissipa-                                                 tween rotons and the substrate phonons. For example, us-
+tion are much smaller than the predicted values of                                                       ing the memory-function      formalism we have computed
+4(cc)/2 and         4,
+                     . Part of the discrepancy is due to
+finite-thickness effects which (as discussed in Sec. IX)
+                                                                                                         the ac conductivity in the presence of weak impurity
+                                                                                                         scattering. This work will be reported elsewhere.
+soften the Coulomb repulsion at short distances and hence                                                   As a simple example of what can be done with Eq.
+lower the gap. The remaining discrepancy is presumably                                                   (11.1), we consider here the static susceptibility to an
+due to the disorder in the sample and needs to be further                                                external perturbation. Zhang et al. 8 and Rezayi and Hal-
+investigated.                                                                                            dane have recently performed numerical calculations of
+   It has rImently bixn suggested ' that, as the disorder is                                                                                                      '
+                                                                                                         the charge distribution and relaxation energy of the v= —,
+                                                                       S. M. GIRVIN, A. H. MacDONALD, AND P. M. PLATZMAN                                                                                                                                        33
+
+state in the presence of a Coulomb impurity of charge Ze.                                                                                                                                I
+                                                                                                                                                                                             I
+                                                                                                                                                                                                 I
+                                                                                                                                                                                                      I
+                                                                                                                                                                                                          I
+                                                                                                                                                                                                              I
+                                                                                                                                                                                                                  I
+                                                                                                                                                                                                                      I
+                                                                                                                                                                                                                          1
+                                                                                                                                                                                                                              I
+                                                                                                                                                                                                                                  I
+                                                                                                                                                                                                                                      I
+                                                                                                                                                                                                                                          I
+                                                                                                                                                                                                                                              I
+                                                                                                                                                                                                                                                  I
+                                                                                                                                                                                                                                                      I
+                                                                                                                                                                                                                                                           g
+
+
+
+
+Below we present simple analytical calculations of the
+same quantities.
+   The static susceptibility is given by
+                                                                                                                                                                         t. 0
+    X(q) = —2 I S(q, ~) .                       N
+                                                                                                                                                    (11.2)
+
+UsingEq. (11.                       1) we have
+                                                                                                                                                                     0. 5
+          -"'" .
+    X(q)=
+                            6(q)
+                                            :
+The quantity a(q)—s(q)/h(q) is shown plotted in Fig. 7.
+Note that the susceptibility is sharply peaked at the wave
+vector corresponding to the roton minimum and that the
+                                                                                                                                                    (11.3)
+
+                                                                                                                                                                     0. 0
+                                                                                                                                                                                0   1
+                                                                                                                                                                                     I   i   I
+
+
+
+
+                                                                                                                                                                                             2
+                                                                                                                                                                                                 i    I
+
+
+
+
+                                                                                                                                                                                                      3
+                                                                                                                                                                                                          s   I
+
+
+
+
+                                                                                                                                                                                                              4
+                                                                                                                                                                                                                  i   I
+
+
+
+
+                                                                                                                                                                                                                      5
+                                                                                                                                                                                                                          i   I
+
+
+
+                                                                                                                                                                                                                              6
+                                                                                                                                                                                                                                  i   I
+
+
+
+
+                                                                                                                                                                                                                                      7
+                                                                                                                                                                                                                                          s   I
+
+
+
+
+                                                                                                                                                                                                                                              8
+                                                                                                                                                                                                                                                  i   I
+
+
+
+
+                                                                                                                                                                                                                                                      9
+                                                                                                                                                                                                                                                           s
+
+
+
+
+                                                                                                                                                                                                                                                               10
+
+magnitude of the susceptibilit~ rises very rapidly as the
+filling factor approaches v= —, . This is consistent with                                                                                                      FIG. 8. Normalized charge distribution near a repulsive
+our previous discussion in Sec. VI of the Wigner crystal                                                                                                     Coulomb impurity with Z=0. 1. Note the osci11ations at the
+                      '
+instability near v= —, .                                                                                                                                     wave1ength corresponding to the roton minimum.
+    The Fourier transform of the perturbed charge density
+is (within linear response theory)
+                                                                                                                                                                 (5ps ) =pu(q)X(q),                                                                        (11.4)
+                                                                                                                                                             where  =ev/2n 1 is the mean density and u (q)
+        8           i   i   i       &
+
+                                        ~
+                                            i   i   i   i
+                                                             t
+                                                                  i    i    i   i
+                                                                                        I
+                                                                                                i   &   i       i
+                                                                                                                        ~
+                                                                                                                                i   s   i       i      50    =2nZe /eq is the transform of the Coulomb potential.
+                                                                                                                                                             The real space-charge distribution                       is therefore
+                                                                                                                                                       40
+                                                                                                                                                                                =1+Z J0 dqX(q)IO(qr) .                                                     (11.5)
+                                                                                                                                                                     p
+                                                                                                                                                       30    This is plotted in Fig. 8 for the case Z =0. 1. Note that
+                                                                                                                                                             because X(q) is sharply peaked at the roton (crystalliza-
+                                                                                                                                                             tion) wave vector, the spatial distribution of the charge is
+                                                                                                                                                       20
+                                                                                                                                                             oscillatory. This provides a simple physical explanation
+                                                                                                                                                             of the charge oscillations first observed numerically by
+                                                                                                                                                       10    Zhang et al. 4s
+                                                                                                                                                                The impurity relaxation energy in linear response is
+                    i       l
+                                                                                                                                                                                     2
+                                                                                                                                                                 hE= —,' J
+                        I
+            0
+                                                                                                                                                                                             u(q)(5ps) .                                                   (11.6)
+            0. 0                                            1.0                                                     2. 0                            2. 5
+                                                                                                                                                             Evaluation         of ~& using Eqs. (11.3) and (11.4) yields
+                                                                                                                                                             &R= —1. 15Z2 for v= —, This compares    '.  very favorably
+    150                                                                             r       i       i
+                                                                                                            t
+                                                                                                                    i       i       i       i         400    with the numerical result &R = 1.2Z obtained by              —
+                                                                                                                                                             Zhang et al. for a small system (five particles).
+
+                                                                                                                                                      300                XII. SUMMARY AND CONCLUSIONS
+   100
+                                                                                                                                                                We have presented here a theory of the collective exci-
+                                                                                                                                                      200    tations in the fractional quantum Hall regime which is
+                                                                                                                                                             closely analogous to Feynman's theory of superfluid heli-
+    50                                                                                                                                                       um. The elementary collective excitations are density
+                                                                                                                                                             waves which exhibit a finite gap at zero wave vector and
+                                                                                                                                                             have a distinct magneto-roton minimum at finite wave
+                                                                                                                                                             vector. This feature is analogous to the roton minimum
+                                                                                                                                                             in helium and is a precursor to the gap collapse associated
+        0
+                I       I       I
+
+                                                                                                                                                             with %igner crystallization which occurs near v= —, For                                      '.
+        0. 0                            0. 5                          1.0                                                                       2. 0         larger wave vectors the lowest-lying mode crosses over
+                                                                                                                                                             from being a density wave to being a quasiparticle exci-
+                                                                                                                                                             ton 12,30
+  FIG. 7.               Susceptibility                  parameter                   a=—s(q)/6(q).                                       (a) v= 3                Our theory is based on the single-mode approximation,
+{scale on left), v= 5 (scale on right); (1) v= 7 (scale on left),                                                                                            which assumes that 100% of the (intra-Landau-level)
+v= 9 (scale on right}.                                                                                                                                       oscillator-strength sum is saturated by a single mode. By
+33                            MAGNETO-ROTON           THEORY OF COLLECTIVE EXCITATIONS. . .                                     2493
+
+
+direct numerical   diagonalization of the Hamiltonian for           such as the collective-mode dispersion and the susceptibil-
+small systems (iV & 8), Haleine and Rezayi s have found             ity. There remain, however, many further interesting
+that the single-mode approximation is quite accurate, par-          questions related to the existence of two-roton bound
+ticularly near the roton minimum, where the lowest eigen-           states, the nature of the collective excitations for the com-
+mode absorbs 98% of the oscillator strength. Another                pound ground states further down in the hierarchy,
+                                                                                                                             ~ the
+way to state this is that the overlap between our variation-        role of higher Landau levels, and so forth.
+al excited-state wave function and the exact eigenfunction             It would be particularly interesting to see whether states
+exceeds 0.98.                                                       further down in the hierarchy act as multicomponent
+   We thus have rather accurate eigenvalues and wave                fluids having more than one collective excitation branch.
+functions for those states which couple to the ground state         The projection formalism'5 discussed here can be general-
+through the density. From these we have calculated the              ized to discuss fractional states in higher Landau levels"
+dynamic structure factor and the susceptibility. As an il-          and to investigate inter-Landau-level     cyclotron-resonance
+lustration of the utility of this theory we presented a sim-        modes'z as well.
+ple calculation of the perturbed charge distribution and
+relaxation energy due to a Coulomb impurity potential.                                 ACKNOWLEDGMENTS
+The results were found to be in good agretment with nu-
+merical calculations of Zhang et al.                                  During the course of this work we have benefited from
+   The two main advantages of the present theory are that           many helpful discussions with numerous colleagues. We
+it gives a clear and useful physical picture of the nature of       would particularly like to thank C. Kallin, B. I. Halperin,
+the collective modes and it allows one to calculate rather          R. B. Laughlin, P. A. Lee, F. D. M. Haldane, F. C.
+easily and accurately experimentally      relevant quantities       Zhang, and S. Das Sarma.
+
+
+
+
+'K. von Klitzing, G. Dorda, and M. Pepper, Phys. Rev. Lett.         24P. K. Lam and S. M. Girvin, Phys. Rev. B 30, 473 (1984); 31,
+  45, 494 (1980).                                                     613(E) {1985).
+2D. C. Tsui, H. L. Stormer, and A. C. Gossard, Phys. Rev. Lett.       F. D. M. Haldane and E. H. Rezayi, Bull. Am. Phys. Soc. 30,
+  48, 1559 (1982).                                                    381 (1985).
+3H. L. Stormer, A. Chang, D. C. Tsui, J. C. M. Hwang, A. C.         26A. Zawadowski,    J. Ruvalds, and J. Solana, Phys. Rev. A 5,
+  Gossard, and W. Wiegmann, Phys. Rev. Lett. 50, 1953 (1983).         399 (1972); V. Celli and 3. Ruvalds, Phys. Rev. Lett. 28, 539
+ H. L. Stormer, in Festkorperproblerne (Advances in Solid State       (1972).
+     Physics), edited by P. Grosse     (Pergamon/Vieweg,   Braun-   278. I. Halperin, Helv. Phys. Acta 56, 75 (1983).
+     schweig, 1984), Vol. 24, p. 25.                                  P. W Anderson, Phys. Rev. 8 23, 2264 {1983).
+5D. C. Tsui, A. C. Gossard, B. F. Field, M. E. Cage, and R. F.        S. M. Girvin, Phys. Rev. B 29, 6012 (1984).
+   Dziuba, Phys. Rev. Lett. 48, 3 (1982).                           3oR. B. Laughlin, Physica 1268, 254 (1984).
+6R. B. Laughlin, Phys. Rev. Lett. $0, 1395 (1983).                  s'R. B. Laughlin, Surf. Sci. 142, 163 (1982).
+7S. M. Girvin, A. H. MacDonald, and P. M. Platzman, Phys.           s2Tapash Chakraborty, Phys. Rev. B 31, 4016 (1985).
+  Rev. Lett. 54, 581 (1985).                                          R. Morf and B. I. Halperin, Phys. Rev. B (to be published).
+ R. P. Feynman, Statistical Mechanics (Benjamin, Reading,             Tsuneya Ando, Alan B. Fowler, and Frank Stern, Rev. Mod.
+  Mass. , 1972), Chap. 11; Phys. Rev. 91, 1291, 1301 (1953); 94,      Phys. 54, 437 (1982).
+  262 (1954); R. P. Feynman and M. Cohen ibsd. 102, 1189              F. F. Fang and W. E. Howard, Phys. Rev. Lett. 16, 797
+  (1956).                                                             {1966).
+ G. D. Mahan, Many-Particle Physics (Plenum, New York,              36F. Stern and W. E. Howard, Phys. Rev. 163, 816 (1967).
+   1981).                                                           37G. S. Boebinger, A. M. Chang, H. L. Stormer, and D. C. Tsui,
+  B. I. Lundqvist, Phys. Kondens. Mater. 6, 206 (1967).               Bull. Am. Phys. Sac. 30, 301 (1985); Phys. Rev. Lett. 55, 1606
+  A. %'. Overhauser, Phys. Rev. B 3, 1888 (1971).                     (1985).
+~2C. Kallin and B. I. Halperin, Phys. Rev. 8 30, 5655 (1984).         P. M. Platzman, S. M. Girvin, and A. H. MacDonald, Phys.
+  %'. Kohn, Phys. Rev. 123, 1242 (1961).                              Rev. B 32, 8458 (1985).
+  B. Jancovici, Phys. Rev. Lett. 46, 386 (1981).                     9Neil %'. Ashcroft and N. David Mermin, Solid State Physics
+' S. M. Girvin and T. Jach, Phys. Rev. 8 29, 5617 (1984).             {Holt, Rinehart and Winston, New York, 1976), p. 574.
+'6V. Bargmann, Rev. Mod. Phys. 34, 829 (1962).                      ~A. M. Chang, P. Bergluad, D. C. Tsui, H. L. Stormer, and J.
+' J. M. Caillol, D. Levesque, J. J. Weis, and J. P. Hansen, J.        C. M. Hwang, Phys. Rev. Lett. 53, 997 (1984); S. Kawaji, J.
+   Stat. Phys. 28, 235 (1982).                                        Wakabayashi, J. Yoshino, and H. Sakaki, J. Phys. Soc. Jpn.
+1sMarc Baus and Jean-Pierre Hansen, Phys. Rep. 59, 1 {1980}.          53, 1915 (1984).
+' D. Yoshioka, Phys. Rev. 8 29, 6833 {1984);J. Phys. Soc. Jpn.        R. B. Laughlin, M. L. Cohen, J. M. Kosterlitz, H. Levine, S.
+   53, 3740 (1984).                                                   B. Libby, and A. M. M. Pruisken, Phys. Rev. 8 32, 1311
+2 F. D. M. Haldane and E. H. Rezayi, Phys. Rev. Lett. 54, 237         (1985).
+   {1985).                                                          42H. Fukuyama and P. A. Lee, Phys. Rev. 8 18, 6245 (1978).
+~~D. Levesque, J. J. %'eiss, and A. H. MacDonald, Phys. Rev. 8       38. A. Wilson, S. J. Allen, Jr., and D. C. Tsui, Phys. Rev. B 24,
+   30, 1056 (1984).                                                   5887 (1981).
+22S. M. Girvin, Phys. Rev. 8 30, 558 (1984).                        ~H. Fukuyama and P. A. Lee, Phys. Rev. 8 17, 535 {1977).
+23J. P. Hansen and D. Levesque, J. Phys. C 14, L603 (1981).         4~A. H. MacDonald, K. L. Liu, S. M. Girvin, and P. M. Platz-
+                                S. M. GIRVIN, A. H. MacDONALD, AND P. M. PLATZMAN                                           33
+
+ man, Bull. Am. Phys. Soc. 30, 301 (1985); Phys. Rev. 8 (to be     Rev. 8 32, 6920 (1985).
+ published).                                                     4~E. H. Rezayi and F. D. M. Haldane, Bull. Am. Phys. Soc. 30,
+6E. E. Mendez, M. Heiblum, L. L. Chang, and L. Esaki, Phys.        300 (1985).
+  Rev. 8 M, 4886 (1983).                                         M. D. M. Haldane, Phys. Rev. Lett. 51, 60S (1983).
+47P. M. Platzman, S. M. Girvin, and A. H. MacDonald, Bull.        A. H. MacDonald, Phys. Rev. 8 30, 3550 (1984).
+  Am. Phys. Soc. 30, 301 (1985); Phys. Rev. 8 32, 8458 (1985).   ~2A. H. MacDonald,  H. C. A. Oji, and S. M. Girvin, Phys. Rev.
+4IF. C. Zhang, V. Z. Vulovic, Y. Guo, and S. Das Sarma, Phys.     Lett. S5, 2208 (1985).
+

@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A source-grounded account of the Lean formalization of Kohn and Sham's 1965 density-functional argument, its analytic premises, and checked limits of inference.">
+  <title>Self-Consistent Equations Including Exchange and Correlation Effects — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 097</span></div>
+      <p class="kicker">Formal reconstruction · Exact density variation, the local uniform-gas approximation, self-consistent orbitals, declared validity regimes and failures, a nonlocal exchange alternative, thermal and spin extensions, rapid-oscillation corrections, and a formally exact note-added-in-proof formulation</p>
+      <h1>Self-Consistent Equations Including Exchange and Correlation Effects</h1>
+      <p class="subtitle">From a constrained density minimum to actual complex orbitals and energy accounting, with approximation, representability, and self-consistency kept distinct</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> W. Kohn and L. J. Sham</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.KohnSham1965</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">The imported Hohenberg-Kohn minimum is exact on its fixed-particle-number representable domain. The local approximation replaces only the exchange-correlation functional. For finite positive N, a normalized, orthogonal, lowest-occupied noninteracting reference, actual density variations, and explicit analytic inputs yield the local orbital equations up to a constant potential shift. Complex spin-orbital norms reconstruct the density and its integral. Integrating the equations derives the total energy with its Hartree and exchange-correlation corrections. A separate nonlocal Fock route retains its approximate correlation functional and selected-orbital identifications. The formally exact route uses the derivative of G minus T_s, not a known explicit formula, and derives the exact density and energy conditionally. Thermal, spin, accuracy, and rapid-oscillation routes retain their separately qualified scope.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">8 routes · 69 semantic claims · 69 sourced steps · 4 independent roots · 27 checked non-implication cases · shared exact density variation and canonical Gibbs probabilities, exercised by independent density and thermal consumers</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The exact density-functional minimum, a local approximation, and a one-particle representation are different assertions. This reconstruction connects them through real density variations, complex spin orbitals on three-dimensional space, the actual negative half-Laplacian, Coulomb integrals, and an explicitly qualified noninteracting reference. It derives normalization, the potential gauge relation, local orbital equations, and energy double-counting identities from lower analytic and variational inputs.</p>
+        <p>The nonlocal alternative uses the occupied density matrix and Fock exchange while preserving approximate local correlation. Its orbital variational correspondence and exchange contraction remain explicit mathematical inputs. The note added in proof follows a separate exact branch: an imported ground-density minimum, noninteracting representability, differentiability of the exact functional, and domain bridges imply the exact orbital representation and total energy. An author's statement about the absence of an explicit usable formula is recorded separately, not proved from functional existence.</p>
+        <p>The thermal branch computes fermionic Gibbs probabilities, fluctuations, weighted complex orbital densities, and chemical-potential calibration. Actual grand-potential variations give the thermal equations. Fixed mean number then removes chemical work from the free-energy slope. Literal printed entropy signs are audited separately from the thermodynamic reconstruction, and the heat-capacity conclusion retains actual derivatives and controlled remainder slopes. An independent three-mode consumer distinguishes ensembles with equal one-body densities but different fluctuations and entropies.</p>
+        <p>Finite quantum controls make the limitations substantive. Identical densities can have different kinetic energies; a normalized stationary eigenstate can fail to minimize energy; exact ground-state iteration can cycle even when a self-consistent global minimum exists; and an eigenvalue is not the interacting total energy. An independent three-site consumer proves a genuine constrained density minimum and uses the shared library without importing this paper. The stronger realization concerns finite-N ground-state logic, not a proof of continuum existence, universal convergence, quantitative local-density accuracy, or full analytic realization of every extension.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> The argument is reconstructed from the Lean main file, source map, coverage proof, and independent fidelity ledger, grounded in the archived original six-page APS article. The finite diagnostics and independent consumer are new tests of inference, not claims attributed to Kohn and Sham. Integrability, weak kinetic-domain membership, noninteracting representability, reference Euler equations, constrained-variation separation, and component functional derivatives remain explicit mathematical inputs. The local and exact orbital equations and energy rearrangements are deductions from those inputs, not cached conclusions. The nonlocal orbital correspondence, uniform-gas and asymptotic calculations, and thermal/spin/rapid extensions retain their separately declared deferred inputs. No local approximation is relabeled exact, and no finite diagnostic is presented as a continuum Coulomb solution.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#exact-foundation">2 · Exact foundation</a><a href="#local-equations">3 · Local equations</a><a href="#accuracy">4 · Accuracy and limits</a><a href="#nonlocal">5 · Nonlocal alternative</a><a href="#thermal">6 · Finite temperature</a><a href="#spin">7 · Spin response</a><a href="#rapid">8 · Rapid oscillations</a><a href="#formal-exact">9 · Formal exactness</a><a href="#shared">10 · Shared semantics</a><a href="#physical-controls">11 · Physical controls</a><a href="#independent-consumer">12 · Independent reuse</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Exact foundation, practical approximation, and independent extensions must not be collapsed</h2></div>
+        <p class="lead dropcap">The ground-state branch starts from an exact imported variational principle and the exact universal decomposition. The local self-consistent equations branch from that exact input and feed the validity assessment. The nonlocal approximation and formal exact reformulation also branch from the exact input directly rather than inheriting the completed local approximation. Finite temperature, spin response, and rapid oscillations begin independently with distinct semantic frameworks.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-independent"><div class="route-node primary"><strong>Exact ground-density foundation</strong><span>nondegenerate ground state · fixed particle number · exact minimum over representable densities</span></div><div class="route-node mode"><strong>Finite temperature</strong><span>thermal variational foundation · Fermi–Dirac occupations · specific heat</span></div><div class="route-node extension"><strong>Spin response</strong><span>weak field · small magnetization · inverse response kernel</span></div><div class="route-node warning"><strong>Rapid oscillations</strong><span>short-wavelength correction · small density change · unavailable beyond-RPA kernel</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ three branches from the exact ground-density foundation</div>
+          <div class="route-independent"><div class="route-node entropy"><strong>Local self-consistent equations</strong><span>local functional · constrained stationarity · noninteracting reference · derived orbitals and energy</span></div><div class="route-node mode"><strong>Nonlocal exchange alternative</strong><span>Fock exchange · approximate local correlation · selected orbital identification</span></div><div class="route-node primary"><strong>Formal exact formulation</strong><span>exact functional derivative · representation and domain inputs · exact density and energy</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ from the local-equations branch only</div>
+          <div class="route-node warning"><strong>Accuracy and scope</strong><span>independent slow-variation and high-density limits · surface and large-gap assessments</span></div>
+          <figcaption id="route-caption">Figure 1. Eight routes with four independent roots. Local, nonlocal, and formal-exact routes each depend directly on the exact foundation. Neither alternative inherits the completed local approximation; only the accuracy route does.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Ground state to exact density minimum</td><td><span class="status deferred">imported Hohenberg–Kohn result</span></td><td>Nondegeneracy, particle number, and representable-density domain are explicit.</td></tr>
+          <tr><td>Exact decomposition to local equations</td><td><span class="status approximation">local approximation + analytic inputs</span></td><td>The exact and local exchange-correlation functionals remain distinct.</td></tr>
+          <tr><td>Local solution to accuracy regimes</td><td><span class="status approximation">controlled asymptotic calculations</span></td><td>Slow variation and high density do not imply global accuracy.</td></tr>
+          <tr><td>Surface and large-gap regimes to failure</td><td><span class="status expectation">author assessments</span></td><td>The failure claims retain their qualitative epistemic status.</td></tr>
+          <tr><td>Exact exchange to nonlocal surface behavior</td><td><span class="status expectation">controlled ansatz + author assessment</span></td><td>Exchange improves; local correlation remains inadequate.</td></tr>
+          <tr><td>Thermal and spin foundations to extensions</td><td><span class="status approximation">imported/controlled setups + deferred calculations</span></td><td>Thermal locality, low temperature, weak field, and small magnetization are explicit.</td></tr>
+          <tr><td>Rapid oscillations to correction formulas</td><td><span class="status open">deferred calculation + unresolved kernel</span></td><td>The energy correction also needs a small density modification.</td></tr>
+          <tr><td>Exact functional to exact one-particle form</td><td><span class="status open">exact derivative + representation inputs</span></td><td>The main conclusion is exact but not an explicit calculational prescription.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="exact-foundation">
+        <div class="section-head"><span class="section-number">02</span><h2>The starting point is an exact interacting density minimum</h2></div>
+        <p class="lead">Select a nondegenerate interacting ground state in an external potential and fix its particle number. The exact total-energy functional contains external-potential energy, Hartree energy, and a universal internal functional. The imported Hohenberg–Kohn input says that the state's density attains the physical ground energy and minimizes this exact functional over densities representable at the same particle number.</p>
+
+        <div class="equation" id="eq-exact-minimum">
+          E<sub>exact</sub>[v,n] = V<sub>v</sub>[n] + E<sub>H</sub>[n] + G[n],
+          <br>
+          E<sub>exact</sub>[v,n<sub>0</sub>] = E<sub>ground</sub>[v],
+          <br>
+          E<sub>exact</sub>[v,n<sub>0</sub>] ≤ E<sub>exact</sub>[v,n]
+          for every declared representable density n with the same particle number.
+          <span class="condition">nondegenerate selected ground state; Physical Review p. A1133, equation (2.1)</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The universal functional is then decomposed exactly—not approximately—into a noninteracting kinetic functional and the exact exchange-correlation functional.</p>
+
+        <div class="equation" id="eq-exact-decomposition">
+          G[n] = T<sub>s</sub>[n] + E<sub>xc</sub><sup>exact</sup>[n].
+          <span class="condition">definition-level exact decomposition; equation (2.2)</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Exact density-functional variational principle and explanation</span><span class="status deduction">selected setup + imported foundation</span></div><p>The paper-local adapter exposes energy attainment and minimization on the fixed-particle-number density domain without adding orbitals or a local approximation. Equation (2.1) realizes the ordinary explanation and a distinct source-sensitive explanation whose token explicitly retains the imported Hohenberg-Kohn foundation rather than presenting it as a Kohn-Sham derivation.</p><span class="source-anchor"><code>exact_ground_density_inputs_realize_structural_ground_density_variational_explanation</code> · <code>kohn_sham_imported_foundation_realizes_source_structural_ground_density_variational_explanation</code> · <code>exact_ground_density_realizes_shared_variational_principle</code> · Physical Review p. A1133</span></div>
+      </section>
+
+      <section id="local-equations">
+        <div class="section-head"><span class="section-number">03</span><h2>The local equations use actual spin orbitals and constrained density variations</h2></div>
+        <p class="lead">The ground-state realization uses complex spin orbitals on three-dimensional space, in atomic units. Each occupied slot is normalized; distinct slots are orthogonal. The selected noninteracting reference solves its own orbital equations, realizes the density and T_s, and minimizes the reference energy over admissible families with the same positive count. These are representation and ground-selection inputs, not consequences of a density label.</p>
+        <div class="equation" id="eq-ground-orbital-domain">
+          r in R^3; sigma in {0,1}; psi_i(sigma,r) in C; i in {1,...,N}; N&gt;0.<br>
+          n(r)=sum_(i,sigma) |psi_i(sigma,r)|^2.<br>
+          integral sum_sigma conjugate(psi_i)*psi_j dr=delta_ij; integral n dr=N.<br>
+          K psi=-(1/2) Delta psi; each spin component and its kinetic action are square-integrable.<br>
+          The weak kinetic identity against every smooth compactly supported test function is required.
+        </div>
+        <p>The norm-square and spin sum matter: literal complex squares are not densities. Density normalization is derived by integrating the occupied norm-squares. The differential action is a real second derivative on R^3, with a weak-domain condition preventing an undefined totalized derivative from masquerading as a kinetic operator.</p>
+        <div class="equation" id="eq-local-functional">
+          V_v[n]=integral v(r)*n(r) dr; V_H[n](r)=integral n(r')/|r-r'| dr'.<br>
+          E_H[n]=(1/2)*integral n(r)*V_H[n](r) dr.<br>
+          E_xc_local[n]=integral n(r)*epsilon_xc(n(r)) dr.<br>
+          mu_xc(n)=d[n*epsilon_xc(n)]/dn.<br>
+          E_local[v,n]=V_v[n]+E_H[n]+T_s[n]+E_xc_local[n].
+        </div>
+        <p>The exact exchange-correlation functional remains G[n]-T_s[n]. Its replacement by the local uniform-gas integral is the approximation, not an identity asserted about the exact functional. The chemical potential differentiates density times energy per particle, not energy per particle alone.</p>
+        <div class="equation" id="eq-local-functional-domain">
+          At selected n, v*n, n*V_H[n], and n*epsilon_xc(n) are integrable.<br>
+          The Coulomb integrand defining V_H[n](r) is integrable for almost every r.<br>
+          d[z*epsilon_xc(z)]/dz at z=n(r) exists and equals mu_xc(n(r)), almost everywhere.<br>
+          For every admitted delta_n, some eta&gt;0 makes these energy integrals finite at n+t*delta_n for every |t|&lt;eta.<br>
+          These are explicit domain inputs; a totalized integral or derivative alone is not enough.
+        </div>
+        <p>The local solution retains this functional domain together with its orbital reference. This prevents a divergent energy integral, or a default derivative at a nondifferentiable scalar function, from being treated as a physically defined local functional. Finite energy along each admitted path is separate from the supplied calculation of its derivative.</p>
+        <div class="equation" id="eq-fixed-number-variation">
+          n_t=n+t*delta_n; integral delta_n dr=0.<br>
+          For |t|&lt;eta with eta&gt;0, n_t is nonnegative almost everywhere, integrable, normalized to N, and representable.<br>
+          dE_local[n_t]/dt at t=0=integral delta_n*(v+V_H+q_s+mu_xc) dr.<br>
+          dT_s[n_t]/dt at t=0=integral delta_n*q_s dr.<br>
+          Reference Euler input: integral delta_n*(q_s+u_ref) dr=0.<br>
+          Local stationarity therefore gives integral delta_n*(v+V_H+mu_xc-u_ref) dr=0.
+        </div>
+        <p>The derivative of each component, reference Euler equation, and required integrals are supplied separately. The variation-separation hypothesis says that a locally integrable function annihilating every admitted fixed-number variation is constant almost everywhere. It is a substantive condition on the admitted directions; it is not automatic for an arbitrary representability domain.</p>
+        <div class="equation" id="eq-local-system">
+          v_eff=v+V_H+mu_xc=u_ref+c almost everywhere.<br>
+          c=(1/N)*integral (v_eff-u_ref)*n dr; epsilon_i=epsilon_i_ref+c.<br>
+          [-(1/2) Delta+v_eff] psi_i=epsilon_i*psi_i almost everywhere.<br>
+          n=sum_(i,sigma) |psi_i|^2; integral n dr=N&gt;0.<br>
+          The selected orthonormal lowest-occupied reference and its kinetic-energy identification are retained.
+        </div>
+        <p>Comparison of the two Euler integrals derives the potential relation up to an additive constant. Transferring the reference orbital equations then derives the self-consistent equations with shifted eigenvalues. Fixing particle number does not fix an absolute potential, and neither the existence of a solution nor a numerical iteration's convergence has been asserted.</p>
+        <div class="equation" id="eq-local-energy">
+          sum_i epsilon_i=T_s+V_v+2*E_H+integral n*mu_xc dr.<br>
+          E_local=sum_i epsilon_i-E_H+E_xc_local-integral n*mu_xc dr.<br>
+          The same normalized self-consistent orbitals and explicit energy integrability are required.
+        </div>
+        <p>The double-counting formula is derived by integrating the actual orbital equations. It is not an independent equality stored in an energy-calculation premise.</p>
+        <div class="equation" id="eq-slater-comparison">
+          k_F(n)=(3*pi^2*n)^(1/3); v_x_Slater=-3*k_F/(2*pi).<br>
+          mu_x_KS=-k_F/pi=(2/3)*v_x_Slater.<br>
+          The uniform-gas exchange derivative is an explicit calculation input.
+        </div>
+        <div class="theorem-box"><div class="theorem-title"><span>Local self-consistent equations and actual energy accounting</span><span class="status approximation">local approximation + explicit analytic inputs</span></div><p>The local theorem derives the potential gauge, orbital equations, and density representation. A separate theorem derives positive electron number and the integral normalization; another integrates the equations to obtain the total energy. The exchange-only ratio consumes its own uniform-gas calculation, not the local solution as an unnecessary premise.</p><span class="source-anchor"><code>local_density_stationarity_yields_self_consistent_equations</code> · <code>the_selected_orbital_representation_has_actual_positive_electron_number</code> · <code>local_self_consistent_route_yields_energy_formula</code> · <code>exchange_only_local_potential_is_two_thirds_of_slater</code> · original equations (2.3)-(2.10), (2.18)-(2.19)</span></div>
+      </section>
+
+      <section id="accuracy">
+        <div class="section-head"><span class="section-number">04</span><h2>Two controlled success regimes coexist with two declared failures</h2></div>
+        <p class="lead">For a local self-consistent solution with slowly varying density, the supplied gradient analysis gives density correctness through second gradient order. In the high-density regime, the exchange-correlation error is negligible relative to kinetic energy and the local approximation is reliable.</p>
+
+        <div class="equation" id="eq-accuracy">
+          local solution + slowly varying density
+          → density correct through second gradient order,
+          <br>
+          local solution + high density
+          → exchange-correlation error negligible relative to kinetic energy
+          + local approximation reliable.
+          <span class="condition">controlled regimes and deferred asymptotic calculations; pp. A1134–A1135 and Appendix I</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>The paper also supplies qualitative limitation assessments. In a finite electronic system with rapid density variation and a surface or overlap region, the local approximation is not reliable. It is likewise not reliable in the selected large-gap-insulator regime. The source map classifies both assessments and their conclusions as author expectations.</p>
+
+        <div class="equation" id="eq-failures">
+          finite system + rapid surface/overlap density variation
+          → local approximation not reliable,
+          <br>
+          large-gap insulator
+          → local approximation not reliable.
+          <span class="condition">author-qualified limitation assessments; Physical Review p. A1135</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Controlled accuracy and retained limits</span><span class="status expectation">two independent calculations + two qualitative assessments</span></div><p>The slowly-varying branch and high-density branch are established by separate theorems; neither requires the other regime. A separate theorem retains the surface and large-gap failures without turning their author-assessment status into a universal mathematical result.</p><span class="source-anchor"><code>slowly_varying_local_scheme_retains_second_gradient_accuracy</code> · <code>high_density_local_scheme_retains_reliability</code> · <code>local_density_approximation_retains_surface_and_large_gap_limits</code></span></div>
+      </section>
+
+      <section id="nonlocal">
+        <div class="section-head"><span class="section-number">05</span><h2>The nonlocal alternative uses a density matrix, not an exchange label</h2></div>
+        <p class="lead">The alternative keeps Fock exchange nonlocal and correlation local. A separate occupied family and density are selected: the local and nonlocal solutions are not forced to coincide. The exchange operator, density matrix, and exchange energy are computed from those complex spin orbitals.</p>
+        <div class="equation" id="eq-nonlocal-fock">
+          gamma(sigma,r;tau,r')=sum_i psi_i(sigma,r)*conjugate(psi_i(tau,r')).<br>
+          conjugate(gamma(sigma,r;tau,r'))=gamma(tau,r';sigma,r).<br>
+          (X psi)(sigma,r)=-integral sum_tau gamma(sigma,r;tau,r')*psi(tau,r')/|r-r'| dr'.<br>
+          E_x=-(1/2)*integral integral sum_(sigma,tau) |gamma(sigma,r;tau,r')|^2/|r-r'| dr' dr.<br>
+          For every occupied orbital and spin, the action integrand is integrable in r' for almost every r.<br>
+          The inner and outer exchange-energy integrals are integrable.
+        </div>
+        <div class="equation" id="eq-nonlocal">
+          E_nonlocal=V_v+E_H+T_s+E_x+E_c_local; E_c_local=integral n*epsilon_c(n) dr.<br>
+          mu_c(n)=d[n*epsilon_c(n)]/dn.<br>
+          [-(1/2) Delta+X+v+V_H+mu_c] psi_i=epsilon_i*psi_i.<br>
+          n=sum_(i,sigma) |psi_i|^2; the occupied family is orthonormal and in the weak kinetic domain.<br>
+          This is an alternative approximate functional, not an identity for exact G.
+        </div>
+        <p>The nonlocal variational correspondence is still an explicit mathematical input. So are the identifications of the selected family's kinetic and Fock energies with the density functionals used here. Equality of densities alone would not establish either identification for arbitrary determinants. The nonlocal solution retains its actual Fock integral domain and the same local-functional domain conditions for correlation alone, with epsilon_c in place of epsilon_xc. The additional Fock contraction is separately exposed; the total-energy rearrangement is then derived.</p>
+        <div class="equation" id="eq-nonlocal-energy">
+          sum_i &lt;psi_i,(K+X)psi_i&gt;=T_s+2*E_x.<br>
+          sum_i epsilon_i=T_s+2*E_x+V_v+2*E_H+integral n*mu_c dr.<br>
+          E_nonlocal=sum_i epsilon_i-E_H-E_x+E_c_local-integral n*mu_c dr.<br>
+          The contraction, selected-orbital identifications, and integrability are explicit inputs.
+        </div>
+        <p>The surface assessment remains asymmetric and author-qualified: nonlocal exchange is expected to improve surface behavior, while local correlation near a surface remains inadequate. Exact Fock exchange does not make the correlation approximation exact.</p>
+        <div class="theorem-box"><div class="theorem-title"><span>Nonlocal exchange and energy with retained caveats</span><span class="status expectation">operator correspondence + contraction + author assessment</span></div><p>The route returns the nonlocal solution and surface caveats. Its additional energy theorem derives the two exchange and Hartree subtractions from the actual Hamiltonian expectation.</p><span class="source-anchor"><code>exact_exchange_route_yields_hartree_fock_like_system_with_caveat</code> · <code>nonlocal_self_consistency_retains_the_exchange_contraction_in_its_energy</code> · original equations (2.21)-(2.25)</span></div>
+      </section>
+
+      <section id="thermal">
+        <div class="section-head"><span class="section-number">06</span><h2>The finite-temperature extension has its own variational foundation</h2></div>
+        <p class="lead">The thermal route is independent of the completed ground-state route. The imported Mermin minimum concerns the exact grand potential at fixed temperature and chemical potential. Its exact density is distinct from the selected approximate stationary density. Equation (3.2) decomposes the <em>internal free-energy functional</em>, not the entire grand potential.</p>
+        <div class="equation" id="eq-thermal">
+          Omega_exact(T,n)=V_v[n]+E_H[n]+G(T,n)-mu*integral n dr.<br>
+          G_s(T,n)=T_s(T,n)-T*S_s(T,n); F_xc_exact(T,n)=G(T,n)-G_s(T,n).<br>
+          f_xc(T,n)=f_uniform(T,n)-f_uniform_0(T,n).<br>
+          F_xc_local(T,n)=integral n(r)*f_xc(T,n(r)) dr.<br>
+          Omega_local(T,n)=V_v[n]+E_H[n]+G_s(T,n)+F_xc_local(T,n)-mu*integral n dr.<br>
+          The exact Mermin minimum and the approximate stationary density are separate.
+        </div>
+        <p>The occupation is computed from the public canonical-weight API on the two allowed occupation states of one fermionic mode. The full noninteracting occupation law is their product measure; the coordinate occupations are independent and have the computed binary Gibbs marginals.</p>
+        <div class="equation" id="eq-thermal-gibbs">
+          k_B&gt;0; T&gt;0; beta=1/(k_B*T); n_i in {0,1}.<br>
+          Z_i=1+exp(-beta*(epsilon_i-mu)); p_i(n_i)=exp(-beta*(epsilon_i-mu)*n_i)/Z_i.<br>
+          f_i=p_i(1)=1/(exp(beta*(epsilon_i-mu))+1); 0&lt;f_i&lt;1.<br>
+          mean(n_i)=f_i; Var(n_i)=f_i*(1-f_i)&gt;0.<br>
+          S_i=-k_B*(f_i*log(f_i)+(1-f_i)*log(1-f_i)).<br>
+          Omega_i=-k_B*T*log(Z_i)=mean(E_i)-T*S_i-mu*mean(n_i).
+        </div>
+        <div class="equation" id="eq-thermal-spectrum">
+          psi_i(sigma,r) in C; the available spectral index i is countable, not the mean particle number.<br>
+          n(r)=sum_i f_i*sum_sigma |psi_i(sigma,r)|^2; integral n dr=sum_i f_i=N_mean.<br>
+          T_s=sum_i f_i*kineticEnergy(psi_i); S_s=sum_i S_i.<br>
+          Normalization, orthogonality, completeness, weak kinetic domains, and actual summability are required.<br>
+          The chemical potential calibrates N_mean=N&gt;0.<br>
+          For a finite nonempty set of M available modes at positive temperature, sum_i f_i&lt;M.
+        </div>
+        <p>The scan prints an upper summation limit <em>N</em> in (3.9). A finite list of exactly N normalized modes, each with occupation strictly below one, cannot also integrate to N particles. The formal realization therefore distinguishes the available spectrum from the mean particle number, and records this literal-notation issue rather than silently identifying the two.</p>
+        <div class="equation" id="eq-thermal-variation">
+          mu_xc(T,n)=d[n*f_xc(T,n)]/dn; v_eff=v+V_H+mu_xc.<br>
+          delta Omega_local=integral delta_n*(q_s+v_eff-mu) dr; q_s=delta G_s/delta n.<br>
+          Grand-canonical density variations may change integral n dr.<br>
+          Admitted density paths remain nonnegative, integrable, representable, and in the actual local functional domain.<br>
+          Reference Euler input: integral delta_n*(q_s+u_ref-mu_ref) dr=0.<br>
+          Stationarity and unrestricted variation separation give v_eff-u_ref=mu-mu_ref almost everywhere.<br>
+          epsilon_i=epsilon_i_ref+(mu-mu_ref); shifting energy and chemical potential together preserves every f_i and n.<br>
+          [-(1/2) Delta+v_eff] psi_i=epsilon_i*psi_i almost everywhere.
+        </div>
+        <p>Functional differentiation, the reference Euler relation, and the separation lemma are explicit analytic inputs. The desired self-consistent system is not a field of the calculation data. The independent exact minimum is retained as source context; it is not used to claim that the local approximation has the same minimizing density.</p>
+        <div class="equation" id="eq-thermal-entropy">
+          F(T)=V_v[n(T)]+E_H[n(T)]+G_s(T,n(T))+F_xc_local(T,n(T)).<br>
+          N(T)=integral n(T,r) dr; Omega(T)=F(T)-mu(T)*N(T).<br>
+          S(T)=-partial_T[G_s(T,n)+F_xc_local(T,n)] at fixed n=n(T).<br>
+          Along a stationary density path, -F'(T)=S(T)-mu(T)*N'(T).<br>
+          Fixed mean particle number near T gives N'(T)=0 and -F'(T)=S(T).<br>
+          D_xc(T)=integral n(T,r)*partial_T f_xc(T,n(T,r)) dr; S(T)=S_s(T)-D_xc(T).
+        </div>
+        <p>The calculus inputs include actual derivatives of the temperature-dependent density and free energy, differentiation under the exchange-correlation integral, and the noninteracting entropy identity. Stationarity alone does not remove chemical work when the mean particle number varies.</p>
+        <div class="equation" id="eq-thermal-printed-signs">
+          Printed (3.13): S=S_s+D_xc. Thermodynamic reconstruction: S=S_s-D_xc.<br>
+          These two entropy equations agree only when D_xc=0.<br>
+          Printed (3.15): partial_T f_xc=+A*T*(g_h-g_0).<br>
+          From f_xc=f-f_0 and s=-partial_T f: partial_T f_xc=-(s_h-s_0).<br>
+          With s_h-s_0=A*T*(g_h-g_0), the thermodynamic sign is negative.<br>
+          The two printed sign changes cancel in the displayed leading coefficient; no author-approved correction is asserted.
+        </div>
+        <p>The literal printed equations are Lean propositions distinct from the thermodynamic deductions. They are not assumed simultaneously with incompatible nonzero corrections. The controlled reconstruction below reaches the displayed final coefficient with the thermodynamically consistent signs.</p>
+        <div class="equation" id="eq-thermal-dos">
+          A=pi^2*k_B^2/3.<br>
+          A supplied energy-counting measure defines C(E)=measure((E_floor,E])/normalization; g=C'(mu_0).<br>
+          Finite band masses, positive normalization, and the actual nonnegative count derivative are required.<br>
+          The effective-state count is normalized by N; its g_s is distinct from the homogeneous interacting g_h and noninteracting g_0.<br>
+          D=integral n_0(r)*(g_h(n_0(r))-g_0(n_0(r))) dr.<br>
+          gamma=A*(N*g_s+D).
+        </div>
+        <div class="equation" id="eq-thermal-caloric-remainders">
+          S_s(T)=A*N*g_s*T+r_s(T); D_xc(T)=-A*D*T+r_xc(T).<br>
+          S(T)=gamma*T+r_s(T)-r_xc(T).<br>
+          C_V(T)=T*S'(T); C_V(T)/T=gamma+r_s'(T)-r_xc'(T).<br>
+          The remainders are defined from the actual component functions, not supplied heat-capacity values.
+        </div>
+        <div class="equation" id="eq-thermal-caloric-domain">
+          T&gt;0; k_B&gt;0; N&gt;0; d_s(T)&gt;=0; d_xc(T)&gt;=0.<br>
+          |r_s(T)|&lt;=d_s(T)*T; |r_xc(T)|&lt;=d_xc(T)*T.<br>
+          |r_s'(T)|&lt;=d_s(T); |r_xc'(T)|&lt;=d_xc(T), with actual differentiability.<br>
+          |S(T)/T-gamma|&lt;=d_s(T)+d_xc(T); |C_V(T)/T-gamma|&lt;=d_s(T)+d_xc(T).<br>
+          If the valid regime persists as T tends to 0 from above and both error budgets vanish, C_V(T)/T tends to gamma.<br>
+          An entropy asymptotic alone does not supply the required derivative limit.
+        </div>
+        <p class="logic-note"><strong>Remaining analytic scope.</strong> A complete, summable spectral reference, representability, functional and temperature calculus, and the density-of-states estimates remain explicit inputs. A finite discrete spectrum is not automatically a bulk Sommerfeld limit. The exact-exchange thermal alternative mentioned but not developed by the authors is not supplied here. Spin, gradient-accuracy, and rapid-oscillation routes still retain their separate deferred calculations.</p>
+        <div class="theorem-box"><div class="theorem-title"><span>Actual thermal equations and controlled heat capacity</span><span class="status approximation">reference physics + explicit calculus + error bounds</span></div><p>The thermal solution contains complex spectral orbitals, computed occupations, calibrated mean number, and the noninteracting free-energy identification. The caloric theorem contains the actual free-energy slope, entropy derivative, and controlled entropy and heat estimates, together with a physical reference density.</p><span class="source-anchor"><code>finite_temperature_variational_route_yields_thermal_equations</code> · <code>low_temperature_route_yields_specific_heat_formula</code> · <code>ThermalPhysics</code> · original section III, A1136-A1137</span></div>
+      </section>
+
+      <section id="spin">
+        <div class="section-head"><span class="section-number">07</span><h2>A weak field produces a linearized spin-response problem</h2></div>
+        <p class="lead">The spin route selects a zero-field density in a paramagnetic reference state, a weak magnetic field, and a small magnetization. A supplied quadratic expansion and kernel inversion give three linked outputs.</p>
+
+        <div class="equation" id="eq-spin">
+          − magnetic field + spin-kernel action on magnetization = 0,
+          <br>
+          susceptibility = integral of the inverse spin kernel,
+          <br>
+          local spin-kernel value
+          = inverse interacting uniform susceptibility
+          − inverse noninteracting uniform susceptibility.
+          <span class="condition">weak-field and small-magnetization expansion; equations (4.2)–(4.9)</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Weak-field spin response</span><span class="status approximation">controlled setup + deferred response calculation</span></div><p>The theorem returns the linearized Euler equation, inverse-kernel susceptibility, and local uniform-gas spin-kernel approximation together.</p><span class="source-anchor"><code>weak_field_expansion_yields_spin_response_and_local_kernel</code> · Physical Review p. A1137</span></div>
+      </section>
+
+      <section id="rapid">
+        <div class="section-head"><span class="section-number">08</span><h2>Short-wavelength density oscillations admit a formal correction with an unresolved kernel</h2></div>
+        <p class="lead">For an infinite electronic system with rapid quantum density oscillations, a supplied partial summation corrects both the exchange-correlation energy and the effective potential. If the induced density modification is small, stationarity permits a first-order energy correction evaluated on the unmodified density.</p>
+
+        <div class="equation" id="eq-rapid">
+          kernel correction = ½ ∫∫K<sub>xc</sub>(r,r′)[n(r) − n(r′)]²drdr′,
+          <br>
+          E<sub>xc</sub><sup>corrected</sup>
+          = E<sub>xc</sub><sup>local</sup> − kernel correction,
+          <br>
+          v<sub>eff</sub><sup>corrected</sup>
+          = v<sub>eff</sub><sup>base</sup> + rapid-oscillation correction potential,
+          <br>
+          small density modification
+          → E<sup>corrected</sup> = E<sup>base</sup> + first-order correction.
+          <span class="condition">Appendix-II calculation; equations (A2.1)–(A2.3), including the stated correction to Hohenberg–Kohn equation (83)</span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <p>The route simultaneously retains that a reliable beyond-RPA kernel is unavailable. The correction is therefore a formal structural result with an explicit open input, not a numerically closed prescription.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Rapid-oscillation correction with kernel caveat</span><span class="status open">formal correction + unavailable kernel</span></div><p>The theorem returns both corrected equations, the conditional first-order energy relation, and the kernel nonavailability statement. The corrected exchange-correlation equation separately exposes the one-half-weighted squared-density-difference kernel term.</p><span class="source-anchor"><code>corrected_exchange_correlation_equation_retains_a2_two_kernel_formula</code> · <code>rapid_oscillation_route_yields_formal_correction_with_kernel_caveat</code> · Physical Review p. A1138</span></div>
+      </section>
+
+      <section id="formal-exact">
+        <div class="section-head"><span class="section-number">09</span><h2>Formal exactness needs a derivative and a representation, not a known explicit formula</h2></div>
+        <p class="lead">The note added in proof returns directly to the exact foundation. The ground-state minimum is imported on the actual fixed-N representable domain. A domain-representation bridge makes that minimum apply to the admitted density variations. Differentiability then gives stationarity, rather than treating stationarity as a new unexplained exact-ground-state axiom.</p>
+        <div class="equation" id="eq-exact-derivative">
+          E_xc_exact[n]=G[n]-T_s[n].<br>
+          dE_xc_exact[n+t*delta_n]/dt at t=0=integral delta_n*v_xc_exact dr.<br>
+          The derivative concerns this same exact functional on admitted fixed-N variations.<br>
+          A known explicit formula is not a premise of the exact orbital theorem.
+        </div>
+        <p>Noninteracting representability, the lowest-occupied reference, kinetic and Coulomb derivatives, the reference Euler equation, variation separation, local and energy integrability, and the density-domain bridge remain explicit. Those inputs are stronger than merely giving a name to the exact exchange-correlation functional.</p>
+        <div class="equation" id="eq-formal-exact">
+          v_eff_exact=v+V_H+v_xc_exact=u_ref+c_exact almost everywhere.<br>
+          epsilon_i_exact=epsilon_i_ref+c_exact.<br>
+          [-(1/2) Delta+v_eff_exact] psi_i=epsilon_i_exact*psi_i almost everywhere.<br>
+          n_0=sum_(i,sigma) |psi_i|^2; integral n_0 dr=N&gt;0.<br>
+          E_exact[v,n_0]=E_ground[v].
+        </div>
+        <div class="equation" id="eq-exact-orbital-energy">
+          E_exact[v,n_0]=sum_i epsilon_i_exact-E_H[n_0]+E_xc_exact[n_0]-integral n_0*v_xc_exact dr.<br>
+          This identity uses the same exact functional and normalized selected orbitals, without the local approximation.
+        </div>
+        <p>The exact route derives these equations and the energy identity without inheriting the local exchange-correlation formula. It is conditional formal exactness, not a construction of all analytic inputs or a numerical method for the unknown many-body functional.</p>
+        <div class="equation" id="eq-explicit-obligation">
+          Exact one-particle formulation established under its analytic and representation premises.<br>
+          Separately supplied author-status premise: no explicit exact potential formula is known.<br>
+          The paired result retains both; it does not prove nonavailability from the functional's existence.
+        </div>
+        <div class="theorem-box"><div class="theorem-title"><span>Exact one-particle formulation with a separate availability statement</span><span class="status open">exact deduction + source-status obligation</span></div><p>The exact theorem derives stationarity from the imported minimum and follows the same actual orbital and energy reasoning. The availability statement is a separate author-status input. The finite diagnostic below tests the substantive weaker inference from one energy readout to a derivative, not an invented theorem that a specified differentiable functional has no formula.</p><span class="source-anchor"><code>exact_functional_yields_exact_one_particle_formulation</code> · <code>formal_exact_formulation_retains_explicit_potential_obligation</code> · <code>exact_formulation_does_not_inherit_local_density_approximation</code> · note added in proof, A1138</span></div>
+      </section>
+
+      <section id="shared">
+        <div class="section-head"><span class="section-number">10</span><h2>Shared density and Gibbs semantics have distinct scopes</h2></div>
+        <p class="lead">The reusable adapter selects the interacting state, external potential, fixed particle number, density map, admissible ground states and densities, external-potential energy, universal internal energy, and physical ground energy. It deliberately stops before orbitals, local exchange-correlation, or any later extension.</p>
+
+        <div class="equation" id="eq-shared">
+          selected nondegenerate ground state
+          + fixed particle number
+          + selected-density representability
+          → selected grounding setup,
+          <br>
+          + imported exact variational foundation
+          → established shared ground-density variational principle,
+          <br>
+          selected grounding setup + explicit theory use + interacting state/potential/particle-number world
+          → grounded result and claim-by-claim transfer.
+          <span class="condition">the shared semantics preserve exact energy attainment and density-domain minimization only</span>
+          <span class="eqno">(14)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Grounded exact density variation</span><span class="status deduction">imported foundation + paper-local interpretation</span></div><p>The adapter establishes and grounds the exact variational result, then transfers every shared claim to the 1965 theory and represented interacting ground system.</p><span class="source-anchor"><code>exact_ground_density_establishes_theory_model_grounded_variational_result</code> · <code>exact_ground_density_route_transfers_every_shared_claim</code></span></div>
+        <p>The thermal branch separately uses <code>FiniteCanonicalData</code> from the public canonical-Gibbs framework. The energy passed to that neutral API is the grand generator H-mu*N on binary occupations. The API computes normalized probabilities and actual probability measures; the paper derives Fermi occupations, entropy, and fluctuations from them. It does not import Jaynes's maximum-entropy derivation or Metropolis's configuration-integral explanation. Complex spectral realization, local approximation, and caloric control remain paper-local.</p>
+      </section>
+
+      <section id="physical-controls">
+        <div class="section-head"><span class="section-number">11</span><h2>Physical countermodels expose missing hypotheses</h2></div>
+        <p class="lead">The following finite diagnostics compute densities, overlaps, Hamiltonians, derivatives, and energies from actual complex wavefunctions. They test logical shortcuts; they are not continuum realizations of the original Coulomb problem.</p>
+        <div class="equation" id="eq-orbital-logic-controls">
+          psi=(1,0) and i*psi have the same normalized density, but different literal complex squares.<br>
+          Two occupied copies of psi each have norm 1 and total density mass 2, but their overlap is 1, not 0.<br>
+          K=[[1,-1],[-1,1]]; psi_plus=(1,1)/sqrt(2); psi_minus=(1,-1)/sqrt(2).<br>
+          Both densities are (1/2,1/2), but their kinetic energies are 0 and 2.<br>
+          H=diag(0,1): (0,1) is stationary for the Rayleigh quotient in every complex direction, but is not a minimum.<br>
+          H_approx=diag(1,0) has a ground state that is not a ground state of H.
+        </div>
+        <h3>A ground-state iteration can cycle despite an available self-consistent minimum</h3>
+        <p>A two-site repulsive Hartree model retains a positive kinetic quadratic form and a genuine quadratic density interaction. The Hartree potential is proved to be the derivative of that interaction energy. All selected ground-state bounds hold against every normalized complex state, not just two candidate labels.</p>
+        <div class="equation" id="eq-hartree-cycle-model">
+          K=(3/2)*[[1,-1],[-1,1]]; C=[[6,1],[1,6]].<br>
+          rho_j=|psi_j|^2; V_H=C*rho; E_H=(1/2)*rho dot C*rho.<br>
+          H[rho]=K+diag(V_H); E[psi]=psi_dagger*K*psi+E_H[rho].<br>
+          dE_H[rho+t*delta_rho]/dt at t=0=delta_rho dot V_H.<br>
+          psi_A=(3,1)/sqrt(10); psi_B=(1,3)/sqrt(10); psi_star=(1,1)/sqrt(2).<br>
+          rho_A=(9/10,1/10); rho_B=(1/10,9/10); rho_star=(1/2,1/2).
+        </div>
+        <div class="equation" id="eq-hartree-cycle">
+          H[rho_A]=[[7,-3/2],[-3/2,3]] has ground state psi_B with eigenvalue 5/2.<br>
+          H[rho_B]=[[3,-3/2],[-3/2,7]] has ground state psi_A with eigenvalue 5/2.<br>
+          H[rho_star]=[[5,-3/2],[-3/2,5]] has ground state psi_star with eigenvalue 7/2.<br>
+          For every normalized complex psi: E[psi]-7/4=(3/2)*|psi_0-psi_1|^2+(5/4)*(rho_0-rho_1)^2.<br>
+          Thus psi_star is a self-consistent global minimum, while exact ground updates alternate A,B,A,B,...<br>
+          Every update solves its actual ground eigenproblem; the density has no limit.
+        </div>
+        <p>This disproves an unconditional inference from correct ground-state diagonalization to convergence of the undamped self-consistency iteration. It does not rule out a separately justified damping or convergence method.</p>
+        <div class="equation" id="eq-hartree-energy-control">
+          E[psi_A]=E[psi_B]=63/20; E_H[rho_A]=51/20.<br>
+          The nonselfconsistent substitution 5/2-E_H[rho_A]=-1/20 is not E[psi_B]=63/20.<br>
+          At the fixed point, E[psi_star]=7/4=7/2-E_H[rho_star], with E_H[rho_star]=7/4.<br>
+          Even the self-consistent eigenvalue 7/2 is not the total energy 7/4.
+        </div>
+        <div class="equation" id="eq-functional-and-gauge-controls">
+          epsilon(n)=n^2: epsilon(2)=4, but d[n*epsilon(n)]/dn at n=2 is 12.<br>
+          F(rho)=rho_1 and G(rho)=rho_0 agree at rho=(1/2,1/2).<br>
+          Along rho(t)=(1/2+t,1/2-t), their actual derivatives are -1 and 1.<br>
+          A constant potential shift 2 pairs to zero with every fixed-number variation.<br>
+          The same normalized state has energy 0 under diag(0,1) and energy 2 under diag(2,3).
+        </div>
+        <p>These checks separate energy per particle from its local potential, a single functional value from a functional derivative, and a fixed-number variational equation from a choice of absolute potential. They do not claim that an entire specified differentiable functional fails to determine its derivative.</p>
+        <span class="source-anchor"><code>OrbitalDiagnostics</code> · <code>the_exact_ground_update_cycle_has_no_density_limit</code> · <code>the_nonselfconsistent_eigenvalue_cannot_be_used_in_the_total_energy_formula</code> · <code>one_energy_readout_does_not_supply_a_functional_derivative</code></span>
+        <h3>Thermal inference boundaries</h3>
+        <p>Eight additional boundaries use actual fermionic Gibbs ensembles, a normalized continuum density with quadratic internal free energies, and a differentiable thermodynamic path. They test implications rather than claim to solve a microscopic material.</p>
+        <div class="equation" id="eq-thermal-ensemble-controls">
+          Two zero-grand-energy fermionic modes have four configurations, each with probability 1/4.<br>
+          Their mean particle number is 1, their number variance is 1/2, and each mode has occupation 1/2.<br>
+          The fixed-one-particle sector has two configurations of probability 1/2 and number variance 0.<br>
+          Both site occupation densities are (1/2,1/2), but the entropies at k_B=1 are 2*log(2) and log(2).<br>
+          Two available modes are not two mean particles; mean-number calibration is not a sharp-number constraint.
+        </div>
+        <div class="equation" id="eq-thermal-fixed-mu-control">
+          k_B=1; epsilon=2; mu=1; f(T)=exp(-1/T)/(1+exp(-1/T)).<br>
+          At T=1, the actual grand free energy is stationary with respect to occupation.<br>
+          N'(1)=exp(-1)/(1+exp(-1))^2&gt;0.<br>
+          The actual Gibbs means give F'(1)=-S(1)+mu*N'(1), so -F'(1) is not S(1).
+        </div>
+        <div class="equation" id="eq-thermal-zero-limit-control">
+          k_B=1; epsilon=1; mu=0; positive-temperature occupations are actual Gibbs probabilities.<br>
+          As T tends to 0 from above, f(T) tends to 0.<br>
+          Direct substitution T=0 in the totalized reciprocal formula gives 1/2.<br>
+          The formula is not continuous at that substituted endpoint; substitution is not a physical zero-temperature limit.
+        </div>
+        <div class="equation" id="eq-thermal-sign-control">
+          n(r)=exp(-pi*|r|^2) in R^3 is positive and has integral 1.<br>
+          f_uniform(T)=-2*T^2; f_uniform_0(T)=-T^2; f_xc(T)=-T^2.<br>
+          The actual entropy and heat capacity are S(T)=4*T and C_V(T)=4*T; S_s(T)=2*T.<br>
+          D_xc(T)=-2*T; the printed entropy sum S_s+D_xc is 0, not 4*T.<br>
+          The uniform entropy difference is 2*T, while partial_T f_xc=-2*T.<br>
+          Both entropy and heat are positive for T&gt;0; this is a thermodynamic sign diagnostic, not a microscopic material model.
+        </div>
+        <div class="equation" id="eq-thermal-slope-control">
+          S(T)=3*T+T^2*sin(1/T); F(T)=-integral_(0..T) S(t) dt; F'(T)=-S(T).<br>
+          S(T)/T tends to 3 as T tends to 0 from above.<br>
+          C(T)=T*S'(T); S'(T)=3+2*T*sin(1/T)-cos(1/T) for T!=0.<br>
+          Both S(T) and C(T) are positive for 0&lt;T&lt;1/4.<br>
+          Along T_j=1/(2*pi*(j+1)), C(T_j)/T_j=2, so C(T)/T does not tend to 3.<br>
+          Small entropy remainders do not ensure small derivative remainders.
+        </div>
+        <span class="source-anchor"><code>ThermalDiagnostics</code> · <code>actual_grand_canonical_stationarity_does_not_identify_entropy_with_the_helmholtz_path_slope</code> · <code>the_entropy_asymptotic_does_not_supply_the_same_specific_heat_asymptotic</code></span>
+      </section>
+
+      <section id="independent-consumer">
+        <div class="section-head"><span class="section-number">12</span><h2>Independent quantum models exercise the public library</h2></div>
+        <p class="lead">The independent condensed-matter consumer imports the public density-functional framework, not paper modules or their countermodels. It proves a three-site constrained-search minimum from actual wavefunctions and then applies four shared API conclusions.</p>
+        <div class="equation" id="eq-independent-density-consumer">
+          K=3*I-J on three sites, where every entry of J is 1.<br>
+          E[psi]=3*sum_j |psi_j|^2-|sum_j psi_j|^2=sum_(j&lt;k) |psi_j-psi_k|^2.<br>
+          Admissible rho: rho_j&gt;=0 and sum_j rho_j=1.<br>
+          T_s[rho]=3-(sum_j sqrt(rho_j))^2; psi_j=sqrt(rho_j) realizes its minimum.<br>
+          Every normalized complex wave with density rho has energy at least T_s[rho].<br>
+          rho_star=(1/3,1/3,1/3) attains T_s=0.<br>
+          Changing the middle sign preserves rho_star but gives energy 8/3.<br>
+          rho_bad=(4,0,0) has totalized T_s=-1 but lies outside the fixed-number domain.
+        </div>
+        <p>The shared route is established from the physical setup and the independently proved variational calculation. It yields route applicability, the established variational principle, a nonvacuous selected minimum, and a bound for every admissible density. The negative out-of-domain value demonstrates why the admissibility predicate cannot be discarded. This is independent reuse of exact finite density logic, not a proof of continuum Kohn-Sham representability.</p>
+        <span class="source-anchor"><a href="../../tests/consumer/PhysicsLogicConsumer/CondensedMatter.lean">Independent three-site density-variational consumer</a> · <a href="../../tests/consumer/PhysicsLogicConsumer/Audit.lean">Public-API proof-use audit</a></span>
+        <h3>An independent three-mode thermal consumer</h3>
+        <p>A second construction uses the public canonical normalization, probability, mean, and log-weight APIs. It has three nonzero-energy modes and eight grand-canonical configurations, distinct from the production two-mode controls. It imports neither paper modules nor production witnesses.</p>
+        <div class="equation" id="eq-independent-thermal-consumer">
+          beta=1; E(configuration)=log(2)*N(configuration); mu=0; Z_grand=27/8.<br>
+          Each mode has occupation 1/3; the grand mean number is 1 and its variance is 2/3.<br>
+          The three fixed-one-particle configurations each have probability 1/3 and number variance 0.<br>
+          Both site occupation densities are (1/3,1/3,1/3).<br>
+          S_grand=3*log(3)-2*log(2); S_fixed=log(3); these entropies differ.<br>
+          P_grand(N=1)=4/9; conditioning on that sector gives probability 1/3 for each one-particle configuration.<br>
+          The probabilities, densities, fluctuations, and entropies are computed from the actual energy functions.
+        </div>
+        <span class="source-anchor"><a href="../../tests/consumer/PhysicsLogicConsumer/CondensedMatter.lean">Independent three-mode conditioning theorem in ThermalFermionReuse</a></span>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-exact-minimum" data-concept-definition><h3>Exact ground-density minimum</h3><p>The exact density attains the physical ground energy and minimizes the exact functional over representable densities with the same particle number.</p><span class="source-anchor"><code>HohenbergKohnVariationalFoundation</code></span></article>
+          <article class="concept-entry" id="concept-decomposition" data-concept-definition><h3>Exact universal decomposition</h3><p>The identity separating the universal functional into noninteracting kinetic energy and the exact exchange-correlation functional.</p><span class="source-anchor"><code>ExactUniversalDecomposition</code></span></article>
+          <article class="concept-entry" id="concept-local-xc" data-concept-definition><h3>Local exchange-correlation approximation</h3><p>The replacement of exact exchange-correlation energy by the selected uniform-gas integral evaluated on the local density.</p><span class="source-anchor"><code>LocalExchangeCorrelationFormula</code></span></article>
+          <article class="concept-entry" id="concept-local-solution" data-concept-definition><h3>Local self-consistent solution</h3><p>The local effective potential, complex occupied-orbital equations, norm-square density reconstruction, positive particle count, selected orthonormal lowest reference, actual local-functional domain, and a.e. potential gauge relation. Integral normalization is derived.</p><span class="source-anchor"><code>LocalSelfConsistentSolution</code></span></article>
+          <article class="concept-entry" id="concept-energy" data-concept-definition><h3>Orbital-energy formula</h3><p>The local total-energy expression formed from occupied orbital energies with Hartree and exchange-correlation double-counting subtractions.</p><span class="source-anchor"><code>LocalTotalEnergyFormula</code></span></article>
+          <article class="concept-entry" id="concept-slater" data-concept-definition><h3>Slater exchange comparison</h3><p>The exchange-only statement that the local Kohn–Sham exchange potential equals two-thirds of Slater's potential.</p><span class="source-anchor"><code>SlaterExchangeComparison</code></span></article>
+          <article class="concept-entry" id="concept-accuracy" data-concept-definition><h3>Controlled accuracy regimes</h3><p>Independent limiting branches: second-gradient density accuracy for slow variation, and reliable high-density behavior with negligible relative exchange-correlation error.</p><span class="source-anchor"><code>slowly_varying_local_scheme_retains_second_gradient_accuracy</code> · <code>high_density_local_scheme_retains_reliability</code></span></article>
+          <article class="concept-entry" id="concept-limits" data-concept-definition><h3>Surface and large-gap limits</h3><p>Author-qualified failures of local reliability in rapid surface/overlap regions and large-gap insulators.</p><span class="source-anchor"><code>local_density_approximation_retains_surface_and_large_gap_limits</code></span></article>
+          <article class="concept-entry" id="concept-nonlocal" data-concept-definition><h3>Exact-exchange/local-correlation alternative</h3><p>A Hartree–Fock-like nonlocal exchange system retaining a local correlation term and its surface caveat.</p><span class="source-anchor"><code>NonlocalExchangeDecomposition</code></span></article>
+          <article class="concept-entry" id="concept-thermal" data-concept-definition><h3>Thermal self-consistent solution</h3><p>A complete complex spectral reference with actual Gibbs occupations, normalized mean particle number, weak kinetic domains, the derived effective potential, and the same noninteracting free energy. Mean-number calibration does not make the particle number sharp.</p><span class="source-anchor"><code>ThermalSelfConsistentSolution</code></span></article>
+          <article class="concept-entry" id="concept-spin" data-concept-definition><h3>Weak-field spin response</h3><p>The linearized magnetic Euler equation, inverse-kernel susceptibility, and local uniform-gas kernel correction.</p><span class="source-anchor"><code>SpinResponseCalculation</code></span></article>
+          <article class="concept-entry" id="concept-rapid" data-concept-definition><h3>Rapid-oscillation correction</h3><p>The formal exchange-correlation and effective-potential corrections for short-wavelength density oscillations.</p><span class="source-anchor"><code>RapidOscillationCorrectionCalculation</code></span></article>
+          <article class="concept-entry" id="concept-kernel" data-concept-definition><h3>Beyond-RPA kernel obligation</h3><p>The explicit statement that a reliable response kernel beyond the selected approximation is unavailable.</p><span class="source-anchor"><code>reliableBeyondRPAKernelAvailable</code></span></article>
+          <article class="concept-entry" id="concept-formal-exact" data-concept-definition><h3>Exact one-particle formulation</h3><p>The exact potential, orbital equations, normalized density, and energy derived from the exact functional derivative, imported minimum, and explicit analytic and representation premises.</p><span class="source-anchor"><code>ExactOneParticleFormulation</code></span></article>
+          <article class="concept-entry" id="concept-explicit" data-concept-definition><h3>Explicit-potential obligation</h3><p>A separately supplied author-status statement about an unavailable explicit exact potential formula, not a mathematical nonexistence theorem.</p><span class="source-anchor"><code>ExplicitExactExchangeCorrelationPotentialKnown</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared ground-density variational model</h3><p>The reusable exact interacting density minimum grounded in a selected state, external potential, and fixed-particle-number world.</p><span class="source-anchor"><code>sharedGroundDensityModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, non-implications, and provenance</h2></div>
+        <p>The source map declares eight routes, sixty-nine claims, and sixty-nine sourced steps. Coverage interprets every atom through the ground-state, thermal, spin, or rapid-oscillation semantics and certifies every route from checked premise maps. Its exhaustive theorem constructs all eight certificates from raw paper-local inputs. The exact one-particle formulation is the main conclusion; the explicit-potential obligation is a separate output of the same route.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared outputs</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Exact variational foundation</td><td>—</td><td>Selected exact setup, imported foundation, exact decomposition, shared variational result</td><td><span class="status deferred">imported exact principle</span></td></tr>
+          <tr><td>Local self-consistent equations</td><td>Exact foundation</td><td>Local solution, positive density normalization, energy formula, Slater comparison</td><td><span class="status approximation">local approximation + calculations</span></td></tr>
+          <tr><td>Accuracy and scope</td><td>Local equations</td><td>Two controlled successes; surface and large-gap failures</td><td><span class="status expectation">controlled + author-qualified</span></td></tr>
+          <tr><td>Nonlocal exchange alternative</td><td>Exact foundation</td><td>Nonlocal solution and energy, improved exchange surface behavior, correlation caveat</td><td><span class="status expectation">controlled ansatz + assessment</span></td></tr>
+          <tr><td>Finite-temperature extension</td><td>—</td><td>Thermal self-consistent solution and low-temperature specific heat</td><td><span class="status approximation">imported + controlled</span></td></tr>
+          <tr><td>Spin-response extension</td><td>—</td><td>Linear response, susceptibility, local spin kernel</td><td><span class="status approximation">weak-field expansion</span></td></tr>
+          <tr><td>Rapid-oscillation correction</td><td>—</td><td>Corrected functional, potential, first-order energy, unavailable kernel</td><td><span class="status open">formal correction + open input</span></td></tr>
+          <tr><td>Exact one-particle formulation</td><td>Exact foundation</td><td>Exact formulation and orbital energy, separate explicit-potential obligation</td><td><span class="status open">formally exact, not explicit</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Exact variational foundation · <code>exact_variational_foundation_route_is_semantically_realized</code></summary><div>Certifies the ground-state setup, imported Hohenberg–Kohn input, exact universal decomposition, and shared exact variational conclusion.</div></details>
+        <details><summary>Local self-consistent equations · <code>local_self_consistent_equations_route_is_semantically_realized</code></summary><div>Consumes the exact foundation and certifies the local functional, potential gauge, admissible orbitals, density, count, positive integral normalization, energy, and Slater comparison.</div></details>
+        <details><summary>Accuracy and scope · <code>accuracy_and_scope_route_is_semantically_realized</code></summary><div>Consumes the local solution and certifies each controlled accuracy branch from its own regime and calculation, then separately certifies both author-qualified failure regimes.</div></details>
+        <details><summary>Nonlocal exchange alternative · <code>nonlocal_exchange_alternative_route_is_semantically_realized</code></summary><div>Consumes the exact foundation and its own occupied-orbital premise, then certifies the nonlocal solution, derived energy, and asymmetric surface assessment.</div></details>
+        <details><summary>Finite temperature · <code>finite_temperature_extension_route_is_semantically_realized</code></summary><div>Independently certifies the thermal variational setup, local thermal equations, Fermi–Dirac density, and low-temperature specific heat.</div></details>
+        <details><summary>Spin response · <code>spin_response_extension_route_is_semantically_realized</code></summary><div>Independently certifies the weak-field equation, susceptibility, and local spin-kernel approximation.</div></details>
+        <details><summary>Rapid oscillations · <code>rapid_oscillation_correction_route_is_semantically_realized</code></summary><div>Independently certifies both correction equations, conditional first-order energy, and the unavailable-kernel obligation.</div></details>
+        <details><summary>Exact one-particle formulation · <code>exact_one_particle_formulation_route_is_semantically_realized</code></summary><div>Uses the exact foundation and exact decomposition while bypassing the local exchange-correlation step, then certifies exact formal reproduction and energy, retaining the separate explicit-potential status input.</div></details>
+
+        <h3>Twenty-seven formally checked limits of inference</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Actual witness or retained scope</th></tr></thead><tbody>
+          <tr><td>Approximate ground state</td><td>Exact ground state</td><td>Opposite diagonal two-site Hamiltonians</td></tr>
+          <tr><td>Slowly varying density</td><td>High density</td><td>Separate gradient and density scales</td></tr>
+          <tr><td>High density</td><td>Slowly varying density</td><td>The converse scale separation</td></tr>
+          <tr><td>Accuracy in two limits</td><td>Global accuracy</td><td>Independent surface error</td></tr>
+          <tr><td>Normalized reconstructed density</td><td>Orbital eigenvalue equation</td><td>Site state under graph kinetic operator</td></tr>
+          <tr><td>One energy readout</td><td>A specified functional derivative</td><td>Equal diagonal expectations, opposite derivatives</td></tr>
+          <tr><td>A named rapid kernel correction</td><td>The actual (A2.2) formula</td><td>Nonzero kernel and density contrast</td></tr>
+          <tr><td>An available formal kernel correction</td><td>Small induced density change</td><td>A selected large modification</td></tr>
+          <tr><td>A formal kernel correction with a large density change</td><td>Reliable first-order corrected energy</td><td>A failed energy relation</td></tr>
+          <tr><td>Complex orbital density</td><td>Literal complex square</td><td>Actual global phase change</td></tr>
+          <tr><td>Normalized occupied slots</td><td>Orthogonality</td><td>Repeated normalized state</td></tr>
+          <tr><td>Equal density</td><td>Equal kinetic energy for arbitrary states</td><td>Plus and minus graph eigenstates</td></tr>
+          <tr><td>Full Rayleigh stationarity</td><td>Ground minimum</td><td>Normalized excited eigenstate</td></tr>
+          <tr><td>A genuine ground-state update</td><td>Self-consistency</td><td>Repulsive Hartree update A to B</td></tr>
+          <tr><td>Repeated exact ground-state updates</td><td>Density convergence</td><td>Actual alternating cycle with no limit</td></tr>
+          <tr><td>Nonselfconsistent eigenvalue and old density</td><td>Correct total energy formula</td><td>-1/20 versus 63/20</td></tr>
+          <tr><td>Self-consistent eigenvalue</td><td>Total energy</td><td>7/2 versus 7/4</td></tr>
+          <tr><td>Energy per particle</td><td>Its density-functional potential</td><td>4 versus 12</td></tr>
+          <tr><td>Fixed-number variation equation</td><td>Absolute potential</td><td>Constant shift changes energy by particle number times shift</td></tr>
+          <tr><td>Two available thermal modes</td><td>Two mean particles</td><td>Actual mean one with both occupations one half</td></tr>
+          <tr><td>Calibrated mean particle number</td><td>Sharp particle-number sector</td><td>Nonzero grand-canonical number variance</td></tr>
+          <tr><td>Equal site density and mean number</td><td>Equal ensemble entropy</td><td>Two-mode grand and fixed-number Gibbs ensembles</td></tr>
+          <tr><td>Positive-temperature Gibbs occupations</td><td>Continuous zero-temperature substitution</td><td>Actual limit zero versus totalized value one half</td></tr>
+          <tr><td>Actual grand-canonical stationarity</td><td>Entropy equals negative Helmholtz path slope</td><td>Nonzero chemical work at fixed chemical potential</td></tr>
+          <tr><td>Normalized density and positive entropy and heat</td><td>Printed entropy plus sign</td><td>Quadratic free-energy derivatives give four, not zero</td></tr>
+          <tr><td>Actual uniform entropy difference</td><td>The same-sign free-energy derivative</td><td>Two versus minus two</td></tr>
+          <tr><td>Leading entropy coefficient and positive heat</td><td>The same leading heat coefficient</td><td>Oscillatory derivative remainder</td></tr>
+        </tbody></table>
+        <div class="logic-note"><h3>Scope of the countermodels</h3><p>Thirteen ground-state orbital or functional cases use actual complex waves, Hermitian matrices, normalization, integrals or finite sums, and derivatives. Six retained reduced controls concern gradient/density accuracy and rapid-oscillation formulas. Eight thermal boundaries use computed Gibbs ensembles, a normalized continuum density, and actual free-energy and entropy derivatives. These are inference tests, not microscopic material models. None proves empirical accuracy, an arbitrary continuum solution, or mathematical nonavailability of an exact potential formula. The rapid-kernel semantics also preserve the distinction from the half-displacement product printed in Hohenberg-Kohn equation (83).</p></div>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, and <code>routes_have_exact_predecessor_graph</code> certify graph structure. <code>local_result_steps_apply_selected_inputs_and_contracts</code>, <code>accuracy_and_nonlocal_steps_apply_selected_inputs_and_contracts</code>, <code>independent_extension_steps_apply_selected_inputs_and_contracts</code>, and <code>formal_exact_steps_apply_selected_inputs_and_contracts</code> lock the checked premise lists. <code>every_source_claim_has_semantics</code> covers all sixty-nine claims, and <code>route_semantic_realization_is_exhaustive</code> constructs all eight routes from raw inputs. <code>limiting_accuracy_branches_do_not_inherit_each_other</code> checks both positive limiting-branch dependencies and both non-inheritances. <code>local_self_consistent_solution_retains_imported_foundation_and_approximation</code>, <code>rapid_correction_retains_unresolved_kernel_obligation</code>, <code>exact_formulation_does_not_inherit_local_density_approximation</code>, <code>explicit_potential_obligation_depends_on_exact_formulation_and_missing_formula</code>, and <code>alternative_and_formal_exact_routes_do_not_absorb_local_approximation</code> preserve the decisive exact/approximate/open boundaries.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>W. Kohn and L. J. Sham, <em>Self-Consistent Equations Including Exchange and Correlation Effects</em>, Physical Review (1965), A1133–A1138.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+        <p><strong>Checked paper-local theorems:</strong> <code>density_is_nonnegative</code>, <code>normalization_gives_the_actual_electron_count</code>, <code>a_constant_potential_shift_preserves_the_orbitals</code>, <code>the_orbital_equation_has_an_actual_density_weighted_identity</code>, <code>a_normalized_orbital_energy_is_its_hamiltonian_expectation</code>, <code>the_eigenvalue_sum_counts_the_full_effective_potential</code>, <code>the_actual_density_matrix_is_hermitian</code>, <code>a_general_normalized_orbital_energy_is_its_actual_hamiltonian_expectation</code>, <code>the_total_energy_removes_hartree_and_correction_double_counting</code>, <code>local_chemical_potential_is_not_just_the_energy_per_particle</code>, <code>the_hartree_mean_is_twice_the_hartree_energy</code>, <code>a_potential_gauge_shift_changes_energy_by_charge</code>, <code>Reference.a_realized_density_has_the_normalized_particle_number</code>, <code>separate_functional_derivatives_give_the_actual_total_energy_variation</code>, <code>an_actual_constrained_minimum_gives_stationarity_only_with_differentiability</code>, <code>the_actual_stationary_derivative_gives_the_local_euler_integral</code>, <code>comparing_the_two_euler_integrals_retains_fixed_number_variations</code>, <code>fixed_number_stationarity_determines_a_potential_only_up_to_a_constant</code>, <code>the_potential_gauge_constant_is_fixed_by_the_density_mean</code>, <code>the_normalized_stationary_density_identifies_the_selected_gauge_shift</code>, <code>the_noninteracting_reference_transfers_to_the_self_consistent_local_equations</code>, <code>shared_ground_density_model_retains_exact_semantics</code>, <code>paper_setup_realizes_shared_selected_ground_density_setup</code>, <code>hohenberg_kohn_foundation_realizes_shared_variational_bridge</code>, <code>hohenberg_kohn_foundation_realizes_selected_variational_calculation</code>, <code>exact_ground_density_makes_shared_variational_route_applicable</code>, <code>exact_ground_density_inputs_realize_structural_ground_density_variational_explanation</code>, <code>kohn_sham_imported_foundation_realizes_source_structural_ground_density_variational_explanation</code>, <code>exact_ground_density_establishes_shared_variational_result</code>, <code>exact_ground_density_exhibits_nonvacuous_shared_variational_principle</code>, <code>exact_ground_density_setup_realizes_physically_sound_shared_representation</code>, <code>exact_ground_density_realizes_scoped_descriptive_completeness</code>, <code>exact_ground_density_model_inputs_establish_theory_model_grounding</code>, <code>exact_ground_density_establishes_theory_model_grounded_variational_result</code>, <code>exact_ground_density_route_transfers_every_shared_claim</code>, <code>exact_ground_density_realizes_shared_variational_principle</code>, <code>local_density_stationarity_yields_self_consistent_equations</code>, <code>the_selected_orbital_representation_has_actual_positive_electron_number</code>, <code>selected_orbital_energy_accounting_uses_the_actual_correction_mean</code>, <code>local_self_consistent_route_yields_energy_formula</code>, <code>exchange_only_local_potential_is_two_thirds_of_slater</code>, <code>slowly_varying_local_scheme_retains_second_gradient_accuracy</code>, <code>high_density_local_scheme_retains_reliability</code>, <code>local_density_approximation_retains_surface_and_large_gap_limits</code>, <code>exact_exchange_route_yields_hartree_fock_like_system_with_caveat</code>, <code>nonlocal_self_consistency_retains_the_exchange_contraction_in_its_energy</code>, <code>the_exact_variation_energy_is_the_same_exact_density_functional</code>, <code>the_imported_exact_minimum_controls_the_actual_admitted_density_variations</code>, <code>exact_functional_yields_exact_one_particle_formulation</code>, <code>formal_exact_formulation_retains_explicit_potential_obligation</code>, <code>finite_temperature_variational_route_yields_thermal_equations</code>, <code>low_temperature_route_yields_specific_heat_formula</code>, <code>weak_field_expansion_yields_spin_response_and_local_kernel</code>, <code>corrected_exchange_correlation_equation_retains_a2_two_kernel_formula</code>, <code>rapid_oscillation_route_yields_formal_correction_with_kernel_caveat</code>, <code>the_real_wave_has_its_actual_density</code>, <code>the_real_wave_has_its_actual_norm</code>, <code>both_site_states_are_normalized</code>, <code>the_two_test_hamiltonians_are_hermitian</code>, <code>diagonal_energies_are_computed_from_the_wave</code>, <code>an_approximate_ground_state_need_not_be_an_exact_ground_state</code>, <code>a_global_complex_phase_preserves_density_but_not_the_literal_square</code>, <code>two_normalized_occupied_slots_do_not_supply_orthogonality</code>, <code>a_normalized_reconstructed_density_does_not_supply_an_eigenvector</code>, <code>the_graph_kinetic_energy_is_a_positive_square</code>, <code>both_phases_have_the_same_normalized_density</code>, <code>the_same_density_does_not_fix_the_kinetic_energy_of_arbitrary_states</code>, <code>a_stationary_normalized_state_need_not_minimize_the_energy</code>, <code>the_finite_hartree_potential_is_the_actual_energy_derivative</code>, <code>the_repulsive_hartree_kinetic_energy_is_nonnegative</code>, <code>the_hartree_hamiltonian_is_hermitian</code>, <code>the_trial_charge_profiles_are_computed</code>, <code>both_trial_waves_are_normalized</code>, <code>the_selected_hartree_hamiltonians_are_computed</code>, <code>the_two_updates_and_the_fixed_point_solve_the_actual_eigenproblems</code>, <code>the_three_hamiltonian_lower_bounds_are_actual_squares</code>, <code>a_normalized_eigenvector_has_its_actual_eigenvalue_energy</code>, <code>each_update_really_selects_a_ground_state</code>, <code>a_ground_eigenproblem_update_need_not_be_self_consistent</code>, <code>the_total_hartree_energy_has_its_actual_minimum_identity</code>, <code>the_trial_total_energies_and_hartree_means_are_computed</code>, <code>the_balanced_fixed_point_minimizes_the_actual_total_energy</code>, <code>every_step_of_the_cycle_solves_the_actual_ground_eigenproblem</code>, <code>the_iterated_density_stays_a_fixed_distance_from_the_fixed_point</code>, <code>correct_ground_state_updates_do_not_establish_self_consistent_convergence</code>, <code>the_exact_ground_update_cycle_has_no_density_limit</code>, <code>the_nonselfconsistent_eigenvalue_cannot_be_used_in_the_total_energy_formula</code>, <code>the_selfconsistent_total_energy_removes_the_actual_hartree_double_count</code>, <code>the_local_energy_per_particle_does_not_equal_its_potential</code>, <code>the_diagonal_density_functionals_are_actual_state_energies</code>, <code>the_two_fixed_number_functional_derivatives_are_computed</code>, <code>one_energy_value_does_not_identify_a_functional_derivative</code>, <code>a_constant_potential_shift_has_its_actual_charge_weight</code>, <code>fixed_number_variations_do_not_fix_the_absolute_potential</code>, <code>local_functional_minimizer_need_not_minimize_exact_functional</code>, <code>limiting_accuracy_regimes_are_not_joint_requirements</code>, <code>accuracy_in_two_limits_does_not_imply_global_accuracy</code>, <code>density_reconstruction_does_not_supply_orbital_equation</code>, <code>one_energy_readout_does_not_supply_a_functional_derivative</code>, <code>named_rapid_kernel_correction_does_not_supply_equation_a2_two</code>, <code>formal_kernel_correction_without_small_density_change_does_not_fix_energy</code>.</p>
+        <p><strong>Checked route-realization theorems:</strong> <code>every_source_claim_has_semantics</code>, <code>exact_variational_foundation_route_is_semantically_realized</code>, <code>local_self_consistent_equations_route_is_semantically_realized</code>, <code>accuracy_and_scope_route_is_semantically_realized</code>, <code>nonlocal_exchange_alternative_route_is_semantically_realized</code>, <code>finite_temperature_extension_route_is_semantically_realized</code>, <code>spin_response_extension_route_is_semantically_realized</code>, <code>rapid_oscillation_correction_route_is_semantically_realized</code>, <code>exact_one_particle_formulation_route_is_semantically_realized</code>, <code>route_semantic_realization_is_exhaustive</code>.</p>
+        <p><strong>Checked source-map theorems:</strong> <code>alternative_and_formal_exact_routes_do_not_absorb_local_approximation</code>, <code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>local_result_steps_apply_selected_inputs_and_contracts</code>, <code>accuracy_and_nonlocal_steps_apply_selected_inputs_and_contracts</code>, <code>independent_extension_steps_apply_selected_inputs_and_contracts</code>, <code>formal_exact_steps_apply_selected_inputs_and_contracts</code>, <code>local_self_consistent_solution_retains_imported_foundation_and_approximation</code>, <code>limiting_accuracy_branches_do_not_inherit_each_other</code>, <code>rapid_correction_retains_unresolved_kernel_obligation</code>, <code>exact_formulation_does_not_inherit_local_density_approximation</code>, <code>explicit_potential_obligation_depends_on_exact_formulation_and_missing_formula</code>.</p>
+        <p><strong>Semantic atoms:</strong> <code>exactGroundStateSetup</code>, <code>hohenbergKohnVariationalFoundation</code>, <code>sharedGroundDensityVariationalPrinciple</code>, <code>exactUniversalDecomposition</code>, <code>localExchangeCorrelationFormula</code>, <code>localStationarity</code>, <code>occupiedCount</code>, <code>localStationarityCalculation</code>, <code>localEffectivePotentialEquation</code>, <code>localOneElectronEquations</code>, <code>densityFromOccupiedOrbitals</code>, <code>selectedLocalOrbitalAdmissibility</code>, <code>localReferenceGauge</code>, <code>localSelfConsistentSolution</code>, <code>localElectronNormalization</code>, <code>localEnergyCalculation</code>, <code>localTotalEnergyFormula</code>, <code>slaterExchangeCalculation</code>, <code>slaterExchangeComparison</code>, <code>slowlyVaryingDensity</code>, <code>highDensity</code>, <code>slowVariationAccuracyCalculation</code>, <code>highDensityAccuracyCalculation</code>, <code>densityCorrectThroughSecondGradientOrder</code>, <code>highDensityApproximationReliable</code>, <code>finiteRapidSurfaceSetup</code>, <code>surfaceLimitationAssessment</code>, <code>surfaceApproximationFailure</code>, <code>largeGapSetup</code>, <code>largeGapLimitationAssessment</code>, <code>largeGapApproximationFailure</code>, <code>nonlocalExchangeDecomposition</code>, <code>nonlocalOccupiedCount</code>, <code>nonlocalStationarity</code>, <code>nonlocalStationarityCalculation</code>, <code>nonlocalSelfConsistentSolution</code>, <code>nonlocalEnergyCalculation</code>, <code>nonlocalTotalEnergyFormula</code>, <code>nonlocalSurfaceAssessment</code>, <code>nonlocalExchangeSurfaceImproved</code>, <code>localCorrelationSurfaceCaveat</code>, <code>finiteTemperatureFoundation</code>, <code>exactThermalDecomposition</code>, <code>localThermalExchangeCorrelationFormula</code>, <code>thermalStationarity</code>, <code>thermalStationarityCalculation</code>, <code>thermalSelfConsistentSolution</code>, <code>lowTemperatureRegime</code>, <code>lowTemperatureSpecificHeatCalculation</code>, <code>lowTemperatureSpecificHeatFormula</code>, <code>weakFieldSpinSetup</code>, <code>spinResponseCalculation</code>, <code>linearizedSpinResponseEquation</code>, <code>susceptibilityFromInverseKernel</code>, <code>localSpinKernelApproximation</code>, <code>infiniteRapidOscillationSetup</code>, <code>smallDensityModification</code>, <code>beyondRPAKernelUnavailable</code>, <code>rapidOscillationCorrectionCalculation</code>, <code>firstOrderEnergyCorrectionCalculation</code>, <code>correctedExchangeCorrelationEquation</code>, <code>correctedPotentialEquation</code>, <code>firstOrderEnergyCorrectionEquation</code>, <code>exactExchangeCorrelationFunctionalDerivative</code>, <code>exactOneParticleCalculation</code>, <code>exactOneParticleFormulation</code>, <code>exactTotalEnergyFormula</code>, <code>explicitExactPotentialNotKnown</code>, <code>exactFormulationRetainsExplicitPotentialObligation</code>.</p>
+        <p><strong>Source claims:</strong> <code>exactSetup</code>, <code>hkFoundation</code>, <code>sharedVariational</code>, <code>universalDecomposition</code>, <code>localXCFormula</code>, <code>localStationary</code>, <code>occupiedCount</code>, <code>localCalculation</code>, <code>localEffectivePotential</code>, <code>localOrbitalEquations</code>, <code>localDensityReconstruction</code>, <code>localOrbitalAdmissibility</code>, <code>localGauge</code>, <code>localSolution</code>, <code>localNormalization</code>, <code>localEnergyCalculation</code>, <code>localEnergyFormula</code>, <code>slaterCalculation</code>, <code>slaterComparison</code>, <code>slowlyVarying</code>, <code>highDensity</code>, <code>slowAccuracyCalculation</code>, <code>highAccuracyCalculation</code>, <code>secondGradientAccuracy</code>, <code>highDensityReliability</code>, <code>surfaceSetup</code>, <code>surfaceAssessment</code>, <code>surfaceFailure</code>, <code>largeGap</code>, <code>largeGapAssessment</code>, <code>largeGapFailure</code>, <code>nonlocalDecomposition</code>, <code>nonlocalOccupiedCount</code>, <code>nonlocalStationary</code>, <code>nonlocalCalculation</code>, <code>nonlocalSolution</code>, <code>nonlocalEnergyCalculation</code>, <code>nonlocalEnergyFormula</code>, <code>nonlocalAssessment</code>, <code>nonlocalSurfaceImproved</code>, <code>correlationSurfaceCaveat</code>, <code>thermalFoundation</code>, <code>thermalDecomposition</code>, <code>thermalLocalFormula</code>, <code>thermalStationary</code>, <code>thermalCalculation</code>, <code>thermalSolution</code>, <code>lowTemperature</code>, <code>specificHeatCalculation</code>, <code>specificHeatFormula</code>, <code>spinSetup</code>, <code>spinCalculation</code>, <code>spinResponseEquation</code>, <code>susceptibility</code>, <code>localSpinKernel</code>, <code>rapidSetup</code>, <code>smallModification</code>, <code>kernelUnavailable</code>, <code>rapidCalculation</code>, <code>correctionEnergyCalculation</code>, <code>correctedXC</code>, <code>correctedPotential</code>, <code>firstOrderEnergy</code>, <code>exactFunctional</code>, <code>exactCalculation</code>, <code>exactFormulation</code>, <code>exactEnergyFormula</code>, <code>explicitPotentialUnknown</code>, <code>explicitPotentialObligation</code>.</p>
+        <p><strong>Source-ordered inference steps:</strong> <code>stateExactSetup</code>, <code>stateHkFoundation</code>, <code>realizeSharedVariational</code>, <code>stateUniversalDecomposition</code>, <code>stateLocalXCFormula</code>, <code>stateLocalStationary</code>, <code>stateOccupiedCount</code>, <code>stateLocalCalculation</code>, <code>deriveLocalEffectivePotential</code>, <code>deriveLocalOrbitalEquations</code>, <code>deriveLocalDensityReconstruction</code>, <code>deriveLocalOrbitalAdmissibility</code>, <code>deriveLocalGauge</code>, <code>deriveLocalSolution</code>, <code>deriveLocalNormalization</code>, <code>stateLocalEnergyCalculation</code>, <code>deriveLocalEnergyFormula</code>, <code>stateSlaterCalculation</code>, <code>deriveSlaterComparison</code>, <code>stateSlowlyVarying</code>, <code>stateHighDensity</code>, <code>stateSlowAccuracyCalculation</code>, <code>stateHighAccuracyCalculation</code>, <code>deriveSecondGradientAccuracy</code>, <code>deriveHighDensityReliability</code>, <code>stateSurfaceSetup</code>, <code>stateSurfaceAssessment</code>, <code>deriveSurfaceFailure</code>, <code>stateLargeGap</code>, <code>stateLargeGapAssessment</code>, <code>deriveLargeGapFailure</code>, <code>stateNonlocalDecomposition</code>, <code>stateNonlocalOccupiedCount</code>, <code>stateNonlocalStationary</code>, <code>stateNonlocalCalculation</code>, <code>deriveNonlocalSolution</code>, <code>stateNonlocalEnergyCalculation</code>, <code>deriveNonlocalEnergyFormula</code>, <code>stateNonlocalAssessment</code>, <code>deriveNonlocalSurfaceImproved</code>, <code>deriveCorrelationSurfaceCaveat</code>, <code>stateThermalFoundation</code>, <code>stateThermalDecomposition</code>, <code>stateThermalLocalFormula</code>, <code>stateThermalStationary</code>, <code>stateThermalCalculation</code>, <code>deriveThermalSolution</code>, <code>stateLowTemperature</code>, <code>stateSpecificHeatCalculation</code>, <code>deriveSpecificHeatFormula</code>, <code>stateSpinSetup</code>, <code>stateSpinCalculation</code>, <code>deriveSpinResponseEquation</code>, <code>deriveSusceptibility</code>, <code>deriveLocalSpinKernel</code>, <code>stateRapidSetup</code>, <code>stateSmallModification</code>, <code>stateKernelUnavailable</code>, <code>stateRapidCalculation</code>, <code>stateCorrectionEnergyCalculation</code>, <code>deriveCorrectedXC</code>, <code>deriveCorrectedPotential</code>, <code>deriveFirstOrderEnergy</code>, <code>stateExactFunctional</code>, <code>stateExactCalculation</code>, <code>deriveExactFormulation</code>, <code>deriveExactEnergyFormula</code>, <code>stateExplicitPotentialUnknown</code>, <code>deriveExplicitPotentialObligation</code>.</p>
+        <p><strong>Independent argument routes:</strong> <code>exactVariationalFoundation</code>, <code>localSelfConsistentEquations</code>, <code>accuracyAndScope</code>, <code>nonlocalExchangeAlternative</code>, <code>finiteTemperatureExtension</code>, <code>spinResponseExtension</code>, <code>rapidOscillationCorrection</code>, <code>exactOneParticleFormulation</code>.</p>
+        <p><strong>Argument-route classifications:</strong> <code>importedDensityVariationalFoundation</code>, <code>localDensityApproximation</code>, <code>controlledLimitsAndFailures</code>, <code>exactExchangeLocalCorrelation</code>, <code>thermalDensityFunctional</code>, <code>weakFieldSpinResponse</code>, <code>shortWavelengthCorrection</code>, <code>formalExactReformulation</code>.</p>
+        </div>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (212)</h3><p class="identifier-run"><code>density_is_nonnegative</code>, <code>normalization_gives_the_actual_electron_count</code>, <code>a_constant_potential_shift_preserves_the_orbitals</code>, <code>the_orbital_equation_has_an_actual_density_weighted_identity</code>, <code>a_normalized_orbital_energy_is_its_hamiltonian_expectation</code>, <code>the_eigenvalue_sum_counts_the_full_effective_potential</code>, <code>the_actual_density_matrix_is_hermitian</code>, <code>a_general_normalized_orbital_energy_is_its_actual_hamiltonian_expectation</code>, <code>the_total_energy_removes_hartree_and_correction_double_counting</code>, <code>local_chemical_potential_is_not_just_the_energy_per_particle</code>, <code>the_hartree_mean_is_twice_the_hartree_energy</code>, <code>a_potential_gauge_shift_changes_energy_by_charge</code>, <code>Reference.a_realized_density_has_the_normalized_particle_number</code>, <code>separate_functional_derivatives_give_the_actual_total_energy_variation</code>, <code>an_actual_constrained_minimum_gives_stationarity_only_with_differentiability</code>, <code>the_actual_stationary_derivative_gives_the_local_euler_integral</code>, <code>comparing_the_two_euler_integrals_retains_fixed_number_variations</code>, <code>fixed_number_stationarity_determines_a_potential_only_up_to_a_constant</code>, <code>the_potential_gauge_constant_is_fixed_by_the_density_mean</code>, <code>the_normalized_stationary_density_identifies_the_selected_gauge_shift</code>, <code>the_noninteracting_reference_transfers_to_the_self_consistent_local_equations</code>, <code>shared_ground_density_model_retains_exact_semantics</code>, <code>paper_setup_realizes_shared_selected_ground_density_setup</code>, <code>hohenberg_kohn_foundation_realizes_shared_variational_bridge</code>, <code>hohenberg_kohn_foundation_realizes_selected_variational_calculation</code>, <code>exact_ground_density_makes_shared_variational_route_applicable</code>, <code>exact_ground_density_inputs_realize_structural_ground_density_variational_explanation</code>, <code>kohn_sham_imported_foundation_realizes_source_structural_ground_density_variational_explanation</code>, <code>exact_ground_density_establishes_shared_variational_result</code>, <code>exact_ground_density_exhibits_nonvacuous_shared_variational_principle</code>, <code>exact_ground_density_setup_realizes_physically_sound_shared_representation</code>, <code>exact_ground_density_realizes_scoped_descriptive_completeness</code>, <code>exact_ground_density_model_inputs_establish_theory_model_grounding</code>, <code>exact_ground_density_establishes_theory_model_grounded_variational_result</code>, <code>exact_ground_density_route_transfers_every_shared_claim</code>, <code>exact_ground_density_realizes_shared_variational_principle</code>, <code>local_density_stationarity_yields_self_consistent_equations</code>, <code>local_self_consistency_retains_the_actual_functional_domain</code>, <code>the_selected_orbital_representation_has_actual_positive_electron_number</code>, <code>selected_orbital_energy_accounting_uses_the_actual_correction_mean</code>, <code>local_self_consistent_route_yields_energy_formula</code>, <code>exchange_only_local_potential_is_two_thirds_of_slater</code>, <code>slowly_varying_local_scheme_retains_second_gradient_accuracy</code>, <code>high_density_local_scheme_retains_reliability</code>, <code>local_density_approximation_retains_surface_and_large_gap_limits</code>, <code>nonlocal_self_consistency_retains_the_actual_correlation_domain</code>, <code>nonlocal_self_consistency_retains_the_actual_fock_domain</code>, <code>exact_exchange_route_yields_hartree_fock_like_system_with_caveat</code>, <code>nonlocal_self_consistency_retains_the_exchange_contraction_in_its_energy</code>, <code>the_exact_variation_energy_is_the_same_exact_density_functional</code>, <code>the_imported_exact_minimum_controls_the_actual_admitted_density_variations</code>, <code>exact_functional_yields_exact_one_particle_formulation</code>, <code>formal_exact_formulation_retains_explicit_potential_obligation</code>, <code>the_public_canonical_api_normalizes_the_two_occupation_states</code>, <code>the_partition_is_computed_from_zero_or_one_fermion</code>, <code>empty_and_occupied_probabilities_sum_to_one</code>, <code>the_computed_occupation_is_the_fermi_dirac_law</code>, <code>both_occupation_probabilities_are_strictly_between_zero_and_one</code>, <code>the_mean_number_and_energy_are_actual_gibbs_averages</code>, <code>the_number_variance_is_the_actual_bernoulli_variance</code>, <code>a_thermal_fermion_mode_has_nonzero_number_fluctuations</code>, <code>the_entropy_is_the_fermionic_occupation_entropy</code>, <code>the_entropy_retains_energy_and_partition</code>, <code>the_gibbs_averages_give_the_actual_grand_free_energy</code>, <code>the_occupation_free_energy_has_the_same_gibbs_value</code>, <code>a_common_energy_and_chemical_potential_shift_preserves_occupation</code>, <code>a_common_grand_energy_shift_preserves_the_actual_mode_entropy</code>, <code>zero_grand_energy_has_half_occupation</code>, <code>totalized_zero_temperature_substitution_gives_half_occupation</code>, <code>the_actual_occupation_log_odds_are_the_grand_energy</code>, <code>the_fermionic_free_energy_has_the_actual_occupation_derivative</code>, <code>the_computed_fermi_occupation_is_a_stationary_grand_free_energy</code>, <code>an_above_chemical_potential_mode_empties_in_the_actual_zero_temperature_limit</code>, <code>direct_zero_temperature_substitution_disagrees_with_the_physical_limit</code>, <code>a_positive_temperature_fermion_realizes_the_thermal_gibbs_logic</code>, <code>the_noninteracting_mode_law_is_the_actual_product_of_gibbs_distributions</code>, <code>each_mode_marginal_is_its_actual_binary_gibbs_law</code>, <code>the_joint_law_has_the_computed_fermi_occupation_probability</code>, <code>each_spectral_mode_has_the_computed_fermi_dirac_occupation</code>, <code>the_weighted_orbital_density_is_nonnegative</code>, <code>integrating_each_normalized_weighted_orbital_gives_its_mean_occupation</code>, <code>spectral_summability_controls_the_actual_weighted_density_integrals</code>, <code>the_integrated_thermal_density_is_the_mean_number_not_a_state_count</code>, <code>a_finite_available_spectrum_cannot_have_every_mode_filled</code>, <code>finite_mode_count_calibration_requires_more_modes_than_mean_particles</code>, <code>the_thermal_potential_gauge_shifts_the_energy_and_chemical_potential_together</code>, <code>the_actual_schrodinger_equations_survive_a_common_thermal_gauge_shift</code>, <code>the_common_thermal_gauge_shift_preserves_kinetic_energy_and_entropy</code>, <code>a_common_thermal_gauge_shift_preserves_the_complete_reference_domain</code>, <code>a_thermal_reference_realizes_a_positive_normalized_mean_particle_number</code>, <code>the_grand_potential_variation_retains_the_chemical_number_term</code>, <code>a_grand_canonical_minimum_requires_its_actual_differentiable_domain</code>, <code>grand_stationarity_compares_the_potentials_relative_to_their_chemical_potentials</code>, <code>unrestricted_thermal_variations_fix_the_gauge_shift_to_the_chemical_potential_difference</code>, <code>a_fixed_mean_number_makes_the_actual_number_derivative_zero</code>, <code>the_density_path_term_is_chemical_work_until_number_conservation_is_used</code>, <code>differentiating_the_actual_free_energy_retains_the_chemical_work_correction</code>, <code>the_fixed_density_partial_derivative_defines_the_actual_thermal_entropy</code>, <code>fixed_number_thermodynamics_identifies_entropy_with_the_total_free_energy_slope</code>, <code>the_printed_entropy_plus_sign_agrees_with_free_energy_thermodynamics_only_when_its_correction_vanishes</code>, <code>differentiating_the_uniform_free_energy_difference_fixes_its_temperature_sign</code>, <code>the_actual_helmholtz_energy_is_grand_potential_plus_chemical_mean_number</code>, <code>a_regular_density_of_states_is_the_actual_local_state_count_derivative</code>, <code>the_displayed_gamma_is_the_sum_of_two_distinct_spectral_contributions</code>, <code>the_entropy_identity_retains_both_actual_component_remainders</code>, <code>differentiating_the_caloric_argument_requires_the_actual_remainder_derivatives</code>, <code>the_actual_specific_heat_retains_the_slope_corrections</code>, <code>the_low_temperature_caloric_route_produces_an_actual_controlled_heat_formula</code>, <code>vanishing_component_error_budgets_give_the_leading_heat_coefficient</code>, <code>the_uniform_gas_entropy_input_gives_the_opposite_sign_to_printed_equation_fifteen</code>, <code>the_two_printed_sign_changes_cancel_in_the_displayed_leading_coefficient</code>, <code>the_exact_thermal_decomposition_retains_the_internal_free_energy_functional</code>, <code>the_local_thermal_functional_is_the_actual_uniform_gas_free_energy_integral</code>, <code>the_thermal_reference_shift_is_fixed_by_actual_grand_potential_variations</code>, <code>the_selected_thermal_equations_have_actual_complex_orbitals</code>, <code>the_selected_density_has_actual_fermi_occupations_and_the_calibrated_mean_number</code>, <code>finite_temperature_variational_route_yields_thermal_equations</code>, <code>stationarity_and_admissible_temperature_variations_supply_the_actual_caloric_euler_contraction</code>, <code>the_temperature_path_inputs_supply_the_differentiable_caloric_argument</code>, <code>low_temperature_route_yields_specific_heat_formula</code>, <code>weak_field_expansion_yields_spin_response_and_local_kernel</code>, <code>corrected_exchange_correlation_equation_retains_a2_two_kernel_formula</code>, <code>rapid_oscillation_route_yields_formal_correction_with_kernel_caveat</code>, <code>the_real_wave_has_its_actual_density</code>, <code>the_real_wave_has_its_actual_norm</code>, <code>both_site_states_are_normalized</code>, <code>the_two_test_hamiltonians_are_hermitian</code>, <code>diagonal_energies_are_computed_from_the_wave</code>, <code>an_approximate_ground_state_need_not_be_an_exact_ground_state</code>, <code>a_global_complex_phase_preserves_density_but_not_the_literal_square</code>, <code>two_normalized_occupied_slots_do_not_supply_orthogonality</code>, <code>a_normalized_reconstructed_density_does_not_supply_an_eigenvector</code>, <code>the_graph_kinetic_energy_is_a_positive_square</code>, <code>both_phases_have_the_same_normalized_density</code>, <code>the_same_density_does_not_fix_the_kinetic_energy_of_arbitrary_states</code>, <code>a_stationary_normalized_state_need_not_minimize_the_energy</code>, <code>the_finite_hartree_potential_is_the_actual_energy_derivative</code>, <code>the_repulsive_hartree_kinetic_energy_is_nonnegative</code>, <code>the_hartree_hamiltonian_is_hermitian</code>, <code>the_trial_charge_profiles_are_computed</code>, <code>both_trial_waves_are_normalized</code>, <code>the_selected_hartree_hamiltonians_are_computed</code>, <code>the_two_updates_and_the_fixed_point_solve_the_actual_eigenproblems</code>, <code>the_three_hamiltonian_lower_bounds_are_actual_squares</code>, <code>a_normalized_eigenvector_has_its_actual_eigenvalue_energy</code>, <code>each_update_really_selects_a_ground_state</code>, <code>a_ground_eigenproblem_update_need_not_be_self_consistent</code>, <code>the_total_hartree_energy_has_its_actual_minimum_identity</code>, <code>the_trial_total_energies_and_hartree_means_are_computed</code>, <code>the_balanced_fixed_point_minimizes_the_actual_total_energy</code>, <code>every_step_of_the_cycle_solves_the_actual_ground_eigenproblem</code>, <code>the_iterated_density_stays_a_fixed_distance_from_the_fixed_point</code>, <code>correct_ground_state_updates_do_not_establish_self_consistent_convergence</code>, <code>the_exact_ground_update_cycle_has_no_density_limit</code>, <code>the_nonselfconsistent_eigenvalue_cannot_be_used_in_the_total_energy_formula</code>, <code>the_selfconsistent_total_energy_removes_the_actual_hartree_double_count</code>, <code>the_hartree_quadratic_form_separates_number_and_imbalance</code>, <code>a_frozen_density_eigenpair_has_an_exact_total_energy_defect</code>, <code>the_hartree_energy_correction_is_exact_iff_the_input_density_is_reproduced</code>, <code>fixed_number_energy_defect_is_five_times_the_site_density_residual_squared</code>, <code>a_density_residual_bound_controls_the_total_energy_defect</code>, <code>zero_energy_changes_do_not_certify_self_consistency</code>, <code>the_local_energy_per_particle_does_not_equal_its_potential</code>, <code>the_diagonal_density_functionals_are_actual_state_energies</code>, <code>the_two_fixed_number_functional_derivatives_are_computed</code>, <code>one_energy_value_does_not_identify_a_functional_derivative</code>, <code>a_constant_potential_shift_has_its_actual_charge_weight</code>, <code>fixed_number_variations_do_not_fix_the_absolute_potential</code>, <code>local_functional_minimizer_need_not_minimize_exact_functional</code>, <code>limiting_accuracy_regimes_are_not_joint_requirements</code>, <code>accuracy_in_two_limits_does_not_imply_global_accuracy</code>, <code>density_reconstruction_does_not_supply_orbital_equation</code>, <code>one_energy_readout_does_not_supply_a_functional_derivative</code>, <code>named_rapid_kernel_correction_does_not_supply_equation_a2_two</code>, <code>formal_kernel_correction_without_small_density_change_does_not_fix_energy</code>, <code>both_occupation_ensembles_have_computed_normalized_gibbs_weights</code>, <code>the_two_grand_canonical_modes_are_actual_half_occupied_fermions</code>, <code>every_grand_configuration_has_probability_one_quarter</code>, <code>every_fixed_one_particle_configuration_has_probability_one_half</code>, <code>the_grand_number_is_a_mean_one_with_nonzero_actual_variance</code>, <code>the_canonical_number_is_sharply_one_with_zero_actual_variance</code>, <code>the_two_different_ensembles_have_the_same_actual_one_particle_density</code>, <code>the_actual_ensemble_entropies_are_different</code>, <code>equal_density_and_mean_number_do_not_identify_canonical_and_grand_canonical_entropy</code>, <code>calibrating_one_mean_particle_does_not_remove_particle_number_fluctuations</code>, <code>two_available_fermionic_modes_do_not_supply_two_thermal_particles</code>, <code>an_actual_thermal_mode_separates_zero_substitution_from_the_one_sided_limit</code>, <code>the_fixed_chemical_potential_occupation_is_computed_from_the_binary_partition</code>, <code>the_fixed_chemical_potential_grand_potential_is_the_actual_log_partition</code>, <code>the_growing_mean_occupation_has_a_strictly_positive_temperature_derivative</code>, <code>the_grand_potential_derivative_is_minus_the_actual_gibbs_entropy</code>, <code>the_actual_helmholtz_slope_retains_chemical_work_for_a_changing_mean_number</code>, <code>actual_grand_canonical_stationarity_does_not_identify_entropy_with_the_helmholtz_path_slope</code>, <code>the_control_density_is_an_actual_normalized_positive_continuum_density</code>, <code>the_uniform_exchange_correlation_free_energy_is_the_actual_difference</code>, <code>the_quadratic_exchange_correlation_temperature_derivative_is_negative</code>, <code>the_quadratic_local_internal_free_energy_is_computed_from_the_density_integral</code>, <code>the_quadratic_entropy_is_the_actual_partial_free_energy_derivative</code>, <code>the_actual_quadratic_entropy_correction_is_minus_two_temperature</code>, <code>the_quadratic_heat_capacity_is_positive_and_linear</code>, <code>positive_entropy_and_heat_do_not_validate_the_printed_entropy_plus_sign</code>, <code>the_actual_uniform_entropy_difference_has_the_opposite_free_energy_derivative_sign</code>, <code>the_entropy_remainder_ratio_has_a_genuine_zero_limit</code>, <code>the_oscillating_thermodynamic_entropy_is_continuous</code>, <code>the_oscillating_entropy_is_an_actual_free_energy_derivative</code>, <code>the_actual_oscillating_entropy_derivative_keeps_the_cosine_term</code>, <code>the_oscillating_entropy_and_heat_are_positive_in_a_nonempty_low_temperature_interval</code>, <code>the_actual_entropy_has_leading_coefficient_three</code>, <code>the_resolving_temperature_sequence_is_strictly_positive</code>, <code>the_resolving_temperature_sequence_approaches_zero_from_above</code>, <code>the_actual_heat_coefficient_is_two_along_the_resolving_sequence</code>, <code>the_entropy_asymptotic_does_not_supply_the_same_specific_heat_asymptotic</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (10)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>exact_variational_foundation_route_is_semantically_realized</code>, <code>local_self_consistent_equations_route_is_semantically_realized</code>, <code>accuracy_and_scope_route_is_semantically_realized</code>, <code>nonlocal_exchange_alternative_route_is_semantically_realized</code>, <code>finite_temperature_extension_route_is_semantically_realized</code>, <code>spin_response_extension_route_is_semantically_realized</code>, <code>rapid_oscillation_correction_route_is_semantically_realized</code>, <code>exact_one_particle_formulation_route_is_semantically_realized</code>, <code>route_semantic_realization_is_exhaustive</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (14)</h3><p class="identifier-run"><code>alternative_and_formal_exact_routes_do_not_absorb_local_approximation</code>, <code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>local_result_steps_apply_selected_inputs_and_contracts</code>, <code>accuracy_and_nonlocal_steps_apply_selected_inputs_and_contracts</code>, <code>independent_extension_steps_apply_selected_inputs_and_contracts</code>, <code>formal_exact_steps_apply_selected_inputs_and_contracts</code>, <code>local_self_consistent_solution_retains_imported_foundation_and_approximation</code>, <code>limiting_accuracy_branches_do_not_inherit_each_other</code>, <code>rapid_correction_retains_unresolved_kernel_obligation</code>, <code>exact_formulation_does_not_inherit_local_density_approximation</code>, <code>explicit_potential_obligation_depends_on_exact_formulation_and_missing_formula</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (69)</h3><p class="identifier-run"><code>exactGroundStateSetup</code>, <code>hohenbergKohnVariationalFoundation</code>, <code>sharedGroundDensityVariationalPrinciple</code>, <code>exactUniversalDecomposition</code>, <code>localExchangeCorrelationFormula</code>, <code>localStationarity</code>, <code>occupiedCount</code>, <code>localStationarityCalculation</code>, <code>localEffectivePotentialEquation</code>, <code>localOneElectronEquations</code>, <code>densityFromOccupiedOrbitals</code>, <code>selectedLocalOrbitalAdmissibility</code>, <code>localReferenceGauge</code>, <code>localSelfConsistentSolution</code>, <code>localElectronNormalization</code>, <code>localEnergyCalculation</code>, <code>localTotalEnergyFormula</code>, <code>slaterExchangeCalculation</code>, <code>slaterExchangeComparison</code>, <code>slowlyVaryingDensity</code>, <code>highDensity</code>, <code>slowVariationAccuracyCalculation</code>, <code>highDensityAccuracyCalculation</code>, <code>densityCorrectThroughSecondGradientOrder</code>, <code>highDensityApproximationReliable</code>, <code>finiteRapidSurfaceSetup</code>, <code>surfaceLimitationAssessment</code>, <code>surfaceApproximationFailure</code>, <code>largeGapSetup</code>, <code>largeGapLimitationAssessment</code>, <code>largeGapApproximationFailure</code>, <code>nonlocalExchangeDecomposition</code>, <code>nonlocalOccupiedCount</code>, <code>nonlocalStationarity</code>, <code>nonlocalStationarityCalculation</code>, <code>nonlocalSelfConsistentSolution</code>, <code>nonlocalEnergyCalculation</code>, <code>nonlocalTotalEnergyFormula</code>, <code>nonlocalSurfaceAssessment</code>, <code>nonlocalExchangeSurfaceImproved</code>, <code>localCorrelationSurfaceCaveat</code>, <code>finiteTemperatureFoundation</code>, <code>exactThermalDecomposition</code>, <code>localThermalExchangeCorrelationFormula</code>, <code>thermalStationarity</code>, <code>thermalStationarityCalculation</code>, <code>thermalSelfConsistentSolution</code>, <code>lowTemperatureRegime</code>, <code>lowTemperatureSpecificHeatCalculation</code>, <code>lowTemperatureSpecificHeatFormula</code>, <code>weakFieldSpinSetup</code>, <code>spinResponseCalculation</code>, <code>linearizedSpinResponseEquation</code>, <code>susceptibilityFromInverseKernel</code>, <code>localSpinKernelApproximation</code>, <code>infiniteRapidOscillationSetup</code>, <code>smallDensityModification</code>, <code>beyondRPAKernelUnavailable</code>, <code>rapidOscillationCorrectionCalculation</code>, <code>firstOrderEnergyCorrectionCalculation</code>, <code>correctedExchangeCorrelationEquation</code>, <code>correctedPotentialEquation</code>, <code>firstOrderEnergyCorrectionEquation</code>, <code>exactExchangeCorrelationFunctionalDerivative</code>, <code>exactOneParticleCalculation</code>, <code>exactOneParticleFormulation</code>, <code>exactTotalEnergyFormula</code>, <code>explicitExactPotentialNotKnown</code>, <code>exactFormulationRetainsExplicitPotentialObligation</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (69)</h3><p class="identifier-run"><code>exactSetup</code>, <code>hkFoundation</code>, <code>sharedVariational</code>, <code>universalDecomposition</code>, <code>localXCFormula</code>, <code>localStationary</code>, <code>occupiedCount</code>, <code>localCalculation</code>, <code>localEffectivePotential</code>, <code>localOrbitalEquations</code>, <code>localDensityReconstruction</code>, <code>localOrbitalAdmissibility</code>, <code>localGauge</code>, <code>localSolution</code>, <code>localNormalization</code>, <code>localEnergyCalculation</code>, <code>localEnergyFormula</code>, <code>slaterCalculation</code>, <code>slaterComparison</code>, <code>slowlyVarying</code>, <code>highDensity</code>, <code>slowAccuracyCalculation</code>, <code>highAccuracyCalculation</code>, <code>secondGradientAccuracy</code>, <code>highDensityReliability</code>, <code>surfaceSetup</code>, <code>surfaceAssessment</code>, <code>surfaceFailure</code>, <code>largeGap</code>, <code>largeGapAssessment</code>, <code>largeGapFailure</code>, <code>nonlocalDecomposition</code>, <code>nonlocalOccupiedCount</code>, <code>nonlocalStationary</code>, <code>nonlocalCalculation</code>, <code>nonlocalSolution</code>, <code>nonlocalEnergyCalculation</code>, <code>nonlocalEnergyFormula</code>, <code>nonlocalAssessment</code>, <code>nonlocalSurfaceImproved</code>, <code>correlationSurfaceCaveat</code>, <code>thermalFoundation</code>, <code>thermalDecomposition</code>, <code>thermalLocalFormula</code>, <code>thermalStationary</code>, <code>thermalCalculation</code>, <code>thermalSolution</code>, <code>lowTemperature</code>, <code>specificHeatCalculation</code>, <code>specificHeatFormula</code>, <code>spinSetup</code>, <code>spinCalculation</code>, <code>spinResponseEquation</code>, <code>susceptibility</code>, <code>localSpinKernel</code>, <code>rapidSetup</code>, <code>smallModification</code>, <code>kernelUnavailable</code>, <code>rapidCalculation</code>, <code>correctionEnergyCalculation</code>, <code>correctedXC</code>, <code>correctedPotential</code>, <code>firstOrderEnergy</code>, <code>exactFunctional</code>, <code>exactCalculation</code>, <code>exactFormulation</code>, <code>exactEnergyFormula</code>, <code>explicitPotentialUnknown</code>, <code>explicitPotentialObligation</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (69)</h3><p class="identifier-run"><code>stateExactSetup</code>, <code>stateHkFoundation</code>, <code>realizeSharedVariational</code>, <code>stateUniversalDecomposition</code>, <code>stateLocalXCFormula</code>, <code>stateLocalStationary</code>, <code>stateOccupiedCount</code>, <code>stateLocalCalculation</code>, <code>deriveLocalEffectivePotential</code>, <code>deriveLocalOrbitalEquations</code>, <code>deriveLocalDensityReconstruction</code>, <code>deriveLocalOrbitalAdmissibility</code>, <code>deriveLocalGauge</code>, <code>deriveLocalSolution</code>, <code>deriveLocalNormalization</code>, <code>stateLocalEnergyCalculation</code>, <code>deriveLocalEnergyFormula</code>, <code>stateSlaterCalculation</code>, <code>deriveSlaterComparison</code>, <code>stateSlowlyVarying</code>, <code>stateHighDensity</code>, <code>stateSlowAccuracyCalculation</code>, <code>stateHighAccuracyCalculation</code>, <code>deriveSecondGradientAccuracy</code>, <code>deriveHighDensityReliability</code>, <code>stateSurfaceSetup</code>, <code>stateSurfaceAssessment</code>, <code>deriveSurfaceFailure</code>, <code>stateLargeGap</code>, <code>stateLargeGapAssessment</code>, <code>deriveLargeGapFailure</code>, <code>stateNonlocalDecomposition</code>, <code>stateNonlocalOccupiedCount</code>, <code>stateNonlocalStationary</code>, <code>stateNonlocalCalculation</code>, <code>deriveNonlocalSolution</code>, <code>stateNonlocalEnergyCalculation</code>, <code>deriveNonlocalEnergyFormula</code>, <code>stateNonlocalAssessment</code>, <code>deriveNonlocalSurfaceImproved</code>, <code>deriveCorrelationSurfaceCaveat</code>, <code>stateThermalFoundation</code>, <code>stateThermalDecomposition</code>, <code>stateThermalLocalFormula</code>, <code>stateThermalStationary</code>, <code>stateThermalCalculation</code>, <code>deriveThermalSolution</code>, <code>stateLowTemperature</code>, <code>stateSpecificHeatCalculation</code>, <code>deriveSpecificHeatFormula</code>, <code>stateSpinSetup</code>, <code>stateSpinCalculation</code>, <code>deriveSpinResponseEquation</code>, <code>deriveSusceptibility</code>, <code>deriveLocalSpinKernel</code>, <code>stateRapidSetup</code>, <code>stateSmallModification</code>, <code>stateKernelUnavailable</code>, <code>stateRapidCalculation</code>, <code>stateCorrectionEnergyCalculation</code>, <code>deriveCorrectedXC</code>, <code>deriveCorrectedPotential</code>, <code>deriveFirstOrderEnergy</code>, <code>stateExactFunctional</code>, <code>stateExactCalculation</code>, <code>deriveExactFormulation</code>, <code>deriveExactEnergyFormula</code>, <code>stateExplicitPotentialUnknown</code>, <code>deriveExplicitPotentialObligation</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (8)</h3><p class="identifier-run"><code>exactVariationalFoundation</code>, <code>localSelfConsistentEquations</code>, <code>accuracyAndScope</code>, <code>nonlocalExchangeAlternative</code>, <code>finiteTemperatureExtension</code>, <code>spinResponseExtension</code>, <code>rapidOscillationCorrection</code>, <code>exactOneParticleFormulation</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (8)</h3><p class="identifier-run"><code>importedDensityVariationalFoundation</code>, <code>localDensityApproximation</code>, <code>controlledLimitsAndFailures</code>, <code>exactExchangeLocalCorrelation</code>, <code>thermalDensityFunctional</code>, <code>weakFieldSpinResponse</code>, <code>shortWavelengthCorrection</code>, <code>formalExactReformulation</code></p></div>
+      </section>
+    </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="exactVariationalFoundation">
+        <h3 data-route-field="identifier"><code>exactVariationalFoundation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>importedDensityVariationalFoundation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateExactSetup</code>, <code>stateHkFoundation</code>, <code>stateUniversalDecomposition</code>, <code>realizeSharedVariational</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>exactSetup</code>, <code>hkFoundation</code>, <code>universalDecomposition</code>, <code>sharedVariational</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="localSelfConsistentEquations">
+        <h3 data-route-field="identifier"><code>localSelfConsistentEquations</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>localDensityApproximation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>exactVariationalFoundation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateLocalXCFormula</code>, <code>stateLocalStationary</code>, <code>stateOccupiedCount</code>, <code>stateLocalCalculation</code>, <code>deriveLocalEffectivePotential</code>, <code>deriveLocalOrbitalEquations</code>, <code>deriveLocalDensityReconstruction</code>, <code>deriveLocalOrbitalAdmissibility</code>, <code>deriveLocalGauge</code>, <code>deriveLocalSolution</code>, <code>deriveLocalNormalization</code>, <code>stateLocalEnergyCalculation</code>, <code>deriveLocalEnergyFormula</code>, <code>stateSlaterCalculation</code>, <code>deriveSlaterComparison</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>occupiedCount</code>, <code>localSolution</code>, <code>localNormalization</code>, <code>localEnergyFormula</code>, <code>slaterComparison</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="accuracyAndScope">
+        <h3 data-route-field="identifier"><code>accuracyAndScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>controlledLimitsAndFailures</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>localSelfConsistentEquations</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSlowlyVarying</code>, <code>stateHighDensity</code>, <code>stateSlowAccuracyCalculation</code>, <code>stateHighAccuracyCalculation</code>, <code>deriveSecondGradientAccuracy</code>, <code>deriveHighDensityReliability</code>, <code>stateSurfaceSetup</code>, <code>stateSurfaceAssessment</code>, <code>deriveSurfaceFailure</code>, <code>stateLargeGap</code>, <code>stateLargeGapAssessment</code>, <code>deriveLargeGapFailure</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>secondGradientAccuracy</code>, <code>highDensityReliability</code>, <code>surfaceFailure</code>, <code>largeGapFailure</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="nonlocalExchangeAlternative">
+        <h3 data-route-field="identifier"><code>nonlocalExchangeAlternative</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactExchangeLocalCorrelation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>exactVariationalFoundation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateNonlocalOccupiedCount</code>, <code>stateNonlocalDecomposition</code>, <code>stateNonlocalStationary</code>, <code>stateNonlocalCalculation</code>, <code>deriveNonlocalSolution</code>, <code>stateNonlocalEnergyCalculation</code>, <code>deriveNonlocalEnergyFormula</code>, <code>stateNonlocalAssessment</code>, <code>deriveNonlocalSurfaceImproved</code>, <code>deriveCorrelationSurfaceCaveat</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>nonlocalSolution</code>, <code>nonlocalEnergyFormula</code>, <code>nonlocalSurfaceImproved</code>, <code>correlationSurfaceCaveat</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="finiteTemperatureExtension">
+        <h3 data-route-field="identifier"><code>finiteTemperatureExtension</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>thermalDensityFunctional</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateThermalFoundation</code>, <code>stateThermalDecomposition</code>, <code>stateThermalLocalFormula</code>, <code>stateThermalStationary</code>, <code>stateThermalCalculation</code>, <code>deriveThermalSolution</code>, <code>stateLowTemperature</code>, <code>stateSpecificHeatCalculation</code>, <code>deriveSpecificHeatFormula</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>thermalSolution</code>, <code>specificHeatFormula</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="spinResponseExtension">
+        <h3 data-route-field="identifier"><code>spinResponseExtension</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>weakFieldSpinResponse</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSpinSetup</code>, <code>stateSpinCalculation</code>, <code>deriveSpinResponseEquation</code>, <code>deriveSusceptibility</code>, <code>deriveLocalSpinKernel</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>spinResponseEquation</code>, <code>susceptibility</code>, <code>localSpinKernel</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="rapidOscillationCorrection">
+        <h3 data-route-field="identifier"><code>rapidOscillationCorrection</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>shortWavelengthCorrection</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRapidSetup</code>, <code>stateSmallModification</code>, <code>stateKernelUnavailable</code>, <code>stateRapidCalculation</code>, <code>stateCorrectionEnergyCalculation</code>, <code>deriveCorrectedXC</code>, <code>deriveCorrectedPotential</code>, <code>deriveFirstOrderEnergy</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>correctedXC</code>, <code>correctedPotential</code>, <code>firstOrderEnergy</code>, <code>kernelUnavailable</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="exactOneParticleFormulation">
+        <h3 data-route-field="identifier"><code>exactOneParticleFormulation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>formalExactReformulation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>exactVariationalFoundation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateExactFunctional</code>, <code>stateExactCalculation</code>, <code>deriveExactFormulation</code>, <code>deriveExactEnergyFormula</code>, <code>stateExplicitPotentialUnknown</code>, <code>deriveExplicitPotentialObligation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>exactFormulation</code>, <code>exactEnergyFormula</code>, <code>explicitPotentialObligation</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> Eight routes, sixty-nine claims, four independent roots, twenty-seven checked inference boundaries, and explicit premise-map reconstruction. Ground-state and thermal branches now retain actual complex orbitals, functional domains, potential calibration, and computed physical quantities. The thermal branch adds actual Gibbs occupations, mean-number calibration, fixed-number thermodynamics, a printed-sign audit, and controlled caloric derivatives. Analytic existence, representation, approximation estimates, and deeper spin and rapid-oscillation realization remain visible obligations. Independent density-variational and thermal consumers use public APIs without paper imports. The constructed diagnostics are not attributed to the original paper.<div class="footer-files"><a href="../../PhysicsLogic/Papers/KohnSham1965.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/KohnSham1965/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/KohnSham1965/Coverage.lean">Coverage proof</a><a href="../../PhysicsLogic/Papers/KohnSham1965/Fidelity.lean">Independent fidelity ledger</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-exact-minimum","label":"Exact: ground-density minimum","terms":["exact ground-density minimum","exact interacting density minimum","Hohenberg–Kohn foundation","representable density domain"]},
+      {"target":"concept-decomposition","label":"Exact: universal decomposition","terms":["exact universal decomposition","universal functional","noninteracting kinetic functional","exact exchange-correlation functional"]},
+      {"target":"concept-local-xc","label":"Approximation: local exchange correlation","terms":["local exchange-correlation approximation","local uniform-gas functional","local-density approximation","uniform-gas integral"]},
+      {"target":"concept-local-solution","label":"Equations: local self consistency","terms":["local self-consistent solution","local self-consistent equations","local orbital system","closed local self-consistent system"]},
+      {"target":"concept-energy","label":"Energy: orbital rearrangement","terms":["orbital-energy formula","total-energy expression","double-counting terms","double-counting correction"]},
+      {"target":"concept-slater","label":"Exchange: Slater comparison","terms":["Slater exchange comparison","two-thirds of Slater's","Slater's potential"]},
+      {"target":"concept-accuracy","label":"Scope: controlled accuracy","terms":["controlled accuracy regimes","slowly varying density","high-density regime","second gradient order"]},
+      {"target":"concept-limits","label":"Scope: local limits","terms":["surface and large-gap limits","surface or overlap region","large-gap insulator","failure regimes"]},
+      {"target":"concept-nonlocal","label":"Alternative: nonlocal exchange","terms":["exact-exchange/local-correlation alternative","nonlocal exchange alternative","Hartree–Fock-like","local correlation caveat"]},
+      {"target":"concept-thermal","label":"Extension: finite temperature","terms":["thermal self-consistent solution","finite-temperature extension","Fermi–Dirac occupations","thermal equations"]},
+      {"target":"concept-spin","label":"Extension: spin response","terms":["weak-field spin response","linearized spin-response problem","spin-response equation","local spin-kernel approximation"]},
+      {"target":"concept-rapid","label":"Correction: rapid oscillations","terms":["rapid-oscillation correction","rapid quantum density oscillations","short-wavelength density oscillations","short-wavelength correction"]},
+      {"target":"concept-kernel","label":"Open: response kernel","terms":["beyond-RPA kernel obligation","reliable beyond-RPA kernel","unresolved kernel","kernel nonavailability"]},
+      {"target":"concept-formal-exact","label":"Exact: one-particle formulation","terms":["exact one-particle formulation","formal exact formulation","formally exact one-particle equations","formal exactness"]},
+      {"target":"concept-explicit","label":"Open: explicit potential","terms":["explicit-potential obligation","explicit exact exchange-correlation potential","explicit potential formula","missing many-body functional"]},
+      {"target":"concept-shared","label":"Semantics: exact density variation","terms":["shared ground-density variational model","shared exact variational conclusion","shared density-functional model","grounded exact density variation"]},
+      {"target":"eq-exact-minimum","label":"Equation 1: exact minimum","terms":["physical ground energy","same particle number","exact total-energy functional"]},
+      {"target":"eq-exact-decomposition","label":"Equation 2: exact decomposition","terms":["noninteracting kinetic energy","exact exchange-correlation energy"]},
+      {"target":"eq-local-functional","label":"Equation 3: local functional","terms":["local approximate total energy","uniform-gas exchange-correlation"]},
+      {"target":"eq-local-system","label":"Equation 4: orbital system","terms":["local effective potential","occupied one-electron orbitals","density reconstruction"]},
+      {"target":"eq-local-energy","label":"Equation 5: local energy","terms":["occupied orbital energies","exchange-only comparison"]},
+      {"target":"eq-accuracy","label":"Equation 6: accuracy regimes","terms":["negligible relative to kinetic energy","local approximation reliable"]},
+      {"target":"eq-failures","label":"Equation 7: failure regimes","terms":["rapid surface/overlap density variation","not reliable"]},
+      {"target":"eq-nonlocal","label":"Equation 8: nonlocal ansatz","terms":["exact exchange nonlocal","local uniform-gas correlation"]},
+      {"target":"eq-thermal","label":"Thermal free-energy functionals","terms":["grand potential","internal free energy","exact Mermin minimum","local thermal exchange-correlation"]},
+      {"target":"eq-thermal-gibbs","label":"Actual fermionic occupations","terms":["Gibbs weights","Fermi Dirac","mean particle number","occupation variance"]},
+      {"target":"eq-thermal-printed-signs","label":"Printed-sign consistency","terms":["equation 3.13","equation 3.15","entropy sign","free energy derivative"]},
+      {"target":"eq-thermal-caloric-domain","label":"Controlled caloric limit","terms":["Sommerfeld","remainder derivatives","specific heat","gamma"]},
+      {"target":"eq-spin","label":"Equation 10: spin response","terms":["inverse spin kernel","interacting uniform susceptibility","noninteracting uniform susceptibility"]},
+      {"target":"eq-rapid","label":"Equation 11: rapid correction","terms":["kernel correction","rapid-oscillation correction potential","small density modification"]},
+      {"target":"eq-formal-exact","label":"Equation 12: exact orbital form","terms":["exact effective potential equation","exact interacting ground density"]},
+      {"target":"eq-explicit-obligation","label":"Equation 13: explicit obligation","terms":["not known","not computationally explicit"]},
+      {"target":"eq-shared","label":"Equation 14: grounded variation","terms":["interacting ground system","claim-by-claim transfer"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

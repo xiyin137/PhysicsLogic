@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Gubser, Klebanov, and Polyakov's holographic correlator prescription.">
+  <title>Gauge Theory Correlators from Non-Critical String Theory — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 069</span></div>
+      <p class="kicker">Formal reconstruction · Boundary generating functionals and bulk spectra</p>
+      <h1>Gauge Theory Correlators from Non-Critical String Theory</h1>
+      <p class="subtitle">The logical anatomy of the proposed boundary/on-shell-action dictionary, its controlled supergravity regime, asymptotic conformal symmetry, massless-scalar and stress-tensor correlators, protected partial waves, massive-string dimensions, and explicit open program</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> S. S. Gubser, I. R. Klebanov, and A. M. Polyakov</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.GubserKlebanovPolyakov1998</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">In the D3 near-horizon setup with four-dimensional boundary, five-dimensional anti-de Sitter factor, five-sphere, positive radius, and suppressed string-loop and alpha-prime corrections, an admissible boundary source is extended by a regular action-minimizing bulk solution. The paper proposes—not derives—that the CFT generating functional equals the minimum supergravity action and its on-shell value. A separate source-generation rule and functional-differentiation calculation then make on-shell derivatives compute connected correlators. Permitted asymptotic bulk diffeomorphisms induce boundary conformal transformations. For a minimally coupled massless scalar, the checked boundary-flux calculation retains the nonanalytic flux −¼k⁴ log(k²R²), the momentum-conserving two-point coefficient −N²k⁴ log(k²R²)/(64π²), and the nonzero-proportionality position law N²/|x−y|⁸; it also gives momentum power four, position decay eight, dimension four, and strong-coupling protection. The quadratic action supports two-point but not three-point data. A composed route connects this spectrum result to the source dictionary and fixes the scalar two-point scaling. Polarized-graviton data transfer the scalar powers to the stress tensor and give central charge N²/4. Only afterward does a separate imported absorption comparison provide independent agreement evidence. Higher partial waves have protected dimension 4+l equal to bare dimension. Massive string modes retain the displayed full-geometry and throat radial equations, level-mass and radius relations, normalized Bessel profile, nonanalytic two-point coefficient, exact radial-index dimension 2+ν, and, for moderate levels under an accurate asymptotic assumption, a leading strong-coupling dimension. Arbitrarily excited levels, leg factors, explicit operators, exact worldsheet control, and massive higher-point functions remain unresolved; broader massless protection and multiplet extensions remain expectations.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">8 routes · 35 semantic claims · 8 independent fidelity boundaries · conjectural functional equality · controlled large-N approximation · 3 shared semantic models · stress normalization excludes imported absorption evidence · separate absorption check retains imported status · massive prediction retains approximation · open leg factors and deferred higher points · no artificial complete-synthesis route</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The first route proposes a boundary dictionary. A source couples pointwise to its assigned operator; its integrated coupling defines an exponentiated CFT generating functional. The source is extended into the bulk by a solution that solves the equation, is regular at the horizon, has vanishing horizon fluctuations, and minimizes the action. The equality of boundary functional, minimum supergravity action, and on-shell action is conjectural. Given that proposal, a separate differentiation calculation and source-generation rule establish the connected-correlator prescription.</p>
+        <p>The prescription is then restricted to leading large rank and strong coupling, where classical supergravity is reliable and loop and alpha-prime corrections are suppressed. An independent route derives boundary conformal symmetry from asymptotic diffeomorphisms. The massless-scalar route combines the dictionary with a boundary-flux calculation, retaining equations (20)–(22) as value-level nonanalytic flux, momentum-space coefficient, and position-space proportionality formulas before reading off dimension four and inverse-eighth-power position scaling. It explicitly limits the quadratic action to two-point data.</p>
+        <p>The stress-tensor route depends on both conformal symmetry and the certified massless result. A polarized graviton inherits its checked scalar powers, and a supplied normalization fixes the central charge. The prior full-D3 absorption comparison is an independent evidence route; it does not participate in the normalization derivation. Higher partial waves preserve dimensions 4+l. The massive-string route first projects a literal source-formula bundle from its wave calculation: full and throat radial equations, level mass, normalized Bessel profile, nonanalytic coefficient, radius relation, and exact 2+ν dimension. A separate strong-coupling asymptotic applies only to selected moderate levels.</p>
+        <p>The final scope route is not a completion theorem. It gathers open leg factors, exclusion of arbitrary excitation, deferred higher-point work, and expectations concerning massless protection and the supercurrent multiplet. Lean checks every implication once these proposals, calculations, approximations, comparisons, and expectations are supplied.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement, relation, numerical power, dependency, and qualifier below comes only from <code>GubserKlebanovPolyakov1998.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The regulated massless boundary flux and the displayed massive-string equations, profile, coefficient, and dimension formulas are value-level; solving the equations, Bessel asymptotics, Fourier-transform normalization, absorption comparisons, and strong-coupling accuracy remain named inputs. No later AdS/CFT terminology or result is added.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#dictionary">2 · Boundary dictionary</a><a href="#symmetry-scalar">3 · Symmetry and scalar</a><a href="#stress-partial">4 · Stress tensor and partial waves</a><a href="#massive">5 · Massive strings</a><a href="#scope">6 · Program scope</a><a href="#shared">7 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The boundary proposal is a root, not a proof of every later result</h2></div>
+        <p class="lead dropcap">The boundary dictionary and asymptotic-symmetry routes are independent. The dictionary supports the massless scalar, higher partial waves, and massive strings. Stress-tensor normalization needs both the certified massless result and conformal branch. The imported absorption comparison and program scope are independent source-status routes, not descendants of those technical conclusions.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-independent"><div class="route-node entropy"><strong>Boundary generating-functional route</strong><span>D3 setup · regular bulk extension · conjectural functional equality · differentiation · controlled supergravity</span></div><div class="route-node mode"><strong>Asymptotic symmetry</strong><span>preserving bulk diffeomorphisms · boundary conformal Killing equation · induced conformal transformations</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ source dictionary supports two spectral branches</div>
+          <div class="route-independent"><div class="route-node extension"><strong>Massless scalar</strong><span>literal equations (20)–(22) · dimension 4 · position decay 8 · protected · quadratic two-point scope</span></div><div class="route-node extension"><strong>Higher partial waves</strong><span>dimension 4+l · equality with bare dimensions · protected</span></div></div>
+          <div class="route-independent"><div class="route-node primary"><strong>Stress tensor</strong><span>needs certified scalar result + conformal symmetry · central charge N²/4</span></div><div class="route-node primary"><strong>Massive strings</strong><span>needs dictionary · exact radial-index dimension · moderate-level asymptotic</span></div></div>
+          <div class="route-node extension"><strong>Absorption check</strong><span>completed stress result + imported full-D3 comparison → independent agreement evidence</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ massless and massive results delimit the program</div>
+          <div class="route-node warning"><strong>Qualified outlook</strong><span>leg factors open · arbitrary excitation excluded · higher points deferred · protection and multiplet extensions expected</span></div>
+          <figcaption id="route-caption">Figure 1. The eight direct routes encoded in <code>routedArgument</code>. The absorption check is an independent imported-evidence sibling and cannot feed into stress normalization. The source map names the scoped massive dimension prediction as its main conclusion; it does not introduce a final conjunction route.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Qualification</th></tr></thead><tbody>
+          <tr><td>Boundary source to on-shell action</td><td><span class="status conjecture">conjectural proposal</span></td><td>The equality of generating functional and supergravity action is introduced, not derived.</td></tr>
+          <tr><td>On-shell action to correlators</td><td><span class="status paper-derivation">functional differentiation</span></td><td>Requires a separate source-generation definition and differentiation calculation.</td></tr>
+          <tr><td>Classical bulk to strong-coupling boundary sector</td><td><span class="status approximation">controlled approximation</span></td><td>Restricted to leading large N, strong coupling, and suppressed corrections.</td></tr>
+          <tr><td>Massless boundary flux to dimension and scaling</td><td><span class="status paper-derivation">semiclassical calculation</span></td><td>Equations (20)–(22) retain the nonanalytic coefficient and position law; the quadratic action supports two-point, not three-point, information.</td></tr>
+          <tr><td>Graviton normalization to central charge</td><td><span class="status principle">stress-tensor calculation</span></td><td>The central charge is fixed before absorption evidence appears.</td></tr>
+          <tr><td>Prior full-D3 absorption calculation</td><td><span class="status imported">imported comparison</span></td><td>The comparison is independent evidence, not a normalization premise or descendant.</td></tr>
+          <tr><td>Massive wave to leading strong-coupling dimension</td><td><span class="status approximation">scoped asymptotic</span></td><td>Requires moderate excitation and a separate accuracy premise.</td></tr>
+          <tr><td>Selected calculations to universal program</td><td><span class="status open">open and deferred</span></td><td>Leg factors, arbitrary levels, operators, worldsheet model, and higher points remain unresolved.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="dictionary">
+        <div class="section-head"><span class="section-number">02</span><h2>The source/action equality is proposed; correlator extraction is then calculated</h2></div>
+        <h3>D3 near-horizon and source setup</h3>
+        <p class="lead">The selected rank is positive. The boundary has dimension four, the anti-de Sitter and sphere factors each dimension five, the anti-de Sitter radius is positive, and the radial cutoff equals that radius. Alpha prime and the Yang–Mills coupling are positive.</p>
+
+        <p>An admissible source has an assigned boundary operator and bulk field. Its selected bulk solution reproduces the boundary profile point by point, solves the bulk equation, is regular at the horizon, has vanishing fluctuations there, and minimizes the action for that source.</p>
+
+        <h3>Integrated coupling and conjectural dictionary</h3>
+        <p>The boundary interaction is the integral of source profile times operator insertion. The CFT functional is the expectation of the exponential of this integrated coupling. GKP then proposes equality with the minimum supergravity action and with the action evaluated on the selected minimizing solution.</p>
+
+        <div class="equation" id="eq-dictionary">
+          boundary generating functional[source]
+          = expectation of exp(integrated source × assigned operator)
+          <br>
+          proposed = minimum supergravity action[source]
+          = supergravity action[selected bulk solution].
+          <span class="condition">the equality is the conjectural content of the route</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>A separate definition says that boundary functional derivatives are connected correlators. A separate calculation says that, for admissible boundary data and a matching bulk extension satisfying the proposed equality, derivatives of the boundary functional equal derivatives of the on-shell action.</p>
+
+        <div class="equation" id="eq-differentiation">
+          connected correlator = boundary functional derivative,
+          <br>
+          boundary functional derivative = on-shell bulk-action derivative,
+          <br>
+          → on-shell bulk derivative computes the connected correlator.
+          <span class="condition">proposal + source-generation role + differentiation bridge</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Full boundary-dictionary theorem</span><span class="status conjecture">proposal + checked transfer</span></div><p>The proposed functional equality, source-generation rule, and differentiation calculation make the shared route applicable and establish the complete source/action/correlator dictionary.</p><span class="source-anchor"><code>proposed_boundary_action_computes_connected_correlators</code> · arXiv v1 lines 427–525 and 653–717</span></div>
+
+        <h3>Controlled regime</h3>
+        <p>Classical supergravity and the gauge theory are both valid in the selected leading-large-N, strong-coupling regime. The description is leading in N, with string loops and alpha-prime corrections suppressed. Only under this joint scope does the paper construct a controlled approximation between classical bulk derivatives and the selected strong-coupling correlator sector.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Controlled-correlator theorem</span><span class="status approximation">leading large N and strong coupling</span></div><p>The established bulk computation and scoped validity conditions give equality within the selected correlator sector.</p><span class="source-anchor"><code>boundary_action_realizes_controlled_correlator_approximation</code></span></div>
+      </section>
+
+      <section id="symmetry-scalar">
+        <div class="section-head"><span class="section-number">03</span><h2>Asymptotic symmetry and massless-scalar flux supply independent structural tests</h2></div>
+        <h3>Boundary conformal symmetry</h3>
+        <p class="lead">For each asymptotic vector, preserving the bulk boundary conditions is equivalent to its boundary part solving the conformal Killing equation. Any such solution induces a boundary conformal transformation.</p>
+
+        <div class="equation" id="eq-conformal">
+          bulk vector preserves asymptotic boundary conditions
+          ↔ boundary part solves conformal Killing equation
+          → boundary conformal transformation.
+          <span class="condition">independent asymptotic-symmetry route</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Asymptotic conformal-symmetry theorem</span><span class="status paper-derivation">permitted-diffeomorphism calculation</span></div><p>Every permitted bulk diffeomorphism has the boundary conformal-Killing property and induces the corresponding conformal transformation.</p><span class="source-anchor"><code>permitted_bulk_diffeomorphisms_induce_boundary_conformal_symmetry</code> · arXiv v1 lines 535–587</span></div>
+
+        <h3>Minimal massless scalar</h3>
+        <p>The massless source selects a massless bulk scalar, a boundary operator, and a bulk solution using that field. The field couples to the operator and has zero mass squared. The supplied boundary-flux calculation retains the explicit nonanalytic part after analytic contact terms are discarded and after the momentum-conserving distribution is factored out. It then yields momentum nonanalytic power four, position-space decay power eight, operator dimension four, and protection at strong coupling.</p>
+
+        <div class="equation" id="eq-massless">
+          bulk mass squared = 0,
+          <br>
+          flux<sub>nonanalytic</sub>(k²) = −¼ k⁴ log(k²R²),
+          <br>
+          two-point coefficient(k²) = N²/(16π²) × flux<sub>nonanalytic</sub>(k²)
+          = −N² k⁴ log(k²R²)/(64π²),
+          <br>
+          position two-point(separation) = C × N² / separation⁸, &nbsp;C ≠ 0,
+          <br>
+          momentum nonanalytic power = 4,
+          &nbsp;&nbsp;position-space decay power = 8,
+          <br>
+          operator dimension = 4 and protected at strong coupling.
+          <span class="condition">massless s-wave boundary-flux calculation</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p><code>equations_twenty_and_twenty_one_fix_nonanalytic_two_point_coefficient</code> performs the algebraic substitution from the checked flux value into the checked coefficient relation. <code>massless_scalar_flux_calculation_retains_equations_twenty_through_twenty_two</code> prevents the route from collapsing those formulas back to exponent labels. The quadratic massless action supports correlator order two and explicitly does not support order three. A distinct scaling proposition identifies the connected-correlator family as the scalar two-point family at the calculated dimension.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Massless two-point theorem</span><span class="status approximation">flux calculation + quadratic scope</span></div><p>The selected coupling, literal equations (20)–(22), flux result, and scope establish the nonanalytic two-point coefficient, nonzero-proportionality inverse-eighth-power law, dimension four, protection, two-point support, and absence of three-point support from the quadratic action.</p><span class="source-anchor"><code>massless_scalar_boundary_flux_fixes_two_point_scaling</code> · arXiv v1 lines 612–732 and 799–828</span></div>
+      </section>
+
+      <section id="stress-partial">
+        <div class="section-head"><span class="section-number">04</span><h2>The graviton fixes stress normalization; higher partial waves retain bare dimensions</h2></div>
+        <h3>Stress tensor</h3>
+        <p class="lead">The metric source is paired with the stress-tensor operator and a metric bulk field. The selected graviton solution uses that field. A supplied identification gives the stress tensor the same momentum and position powers as the minimal scalar.</p>
+
+        <div class="equation" id="eq-stress">
+          stress-tensor momentum power = 4,
+          &nbsp;&nbsp;position decay power = 8,
+          <br>
+          central charge = N² / 4.
+          <span class="condition">N is the positive rank selected in the D3 setup</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Stress-tensor normalization theorem</span><span class="status principle">graviton reduction + normalization</span></div><p>The metric coupling, minimal-scalar identification, massless flux, and normalization calculation establish the momentum and position powers together with <code>c = N²/4</code>. Imported absorption evidence is not a premise.</p><span class="source-anchor"><code>graviton_two_point_function_fixes_large_n_central_charge</code> · arXiv v1 lines 734–779</span></div>
+
+        <p>The next paragraph of the original source compares this completed two-point normalization with earlier full-D3 absorption data. PhysicsLogic keeps that as a later imported-evidence route: agreement can support the calculation, but it cannot be used to derive the central charge that came first.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Absorption comparison</span><span class="status imported">independent imported evidence</span></div><p>The paper places the comparison after the stress calculation, but the source graph keeps it as a premise-free check recording agreement with the prior absorption calculation.</p><span class="source-anchor"><code>imported_absorption_evidence_separately_checks_stress_tensor_result</code> · arXiv v1 lines 781–797</span></div>
+
+        <h3>Higher partial waves</h3>
+        <p>For every angular momentum l, the supplied partial-wave calculation pairs a bulk field with an operator, assigns both its interacting and bare dimension the value 4+l, and marks the operator protected at strong coupling.</p>
+
+        <div class="equation" id="eq-partial">
+          operator dimension(l) = 4 + l = bare dimension(l),
+          <br>
+          with strong-coupling protection.
+          <span class="condition">all partial-wave angular momenta in the encoded calculation</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Protected partial-wave theorem</span><span class="status paper-derivation">wave and flux calculation</span></div><p>Each higher partial-wave operator retains its bare dimension and protection.</p><span class="source-anchor"><code>partial_wave_flux_preserves_bare_operator_dimensions</code> · arXiv v1 lines 836–881</span></div>
+      </section>
+
+      <section id="massive">
+        <div class="section-head"><span class="section-number">05</span><h2>Massive waves give an exact radial-index dimension and a scoped asymptotic prediction</h2></div>
+        <p class="lead">For each string level, the massive field couples to its assigned operator. The wave calculation no longer enters Lean as a bare label: it retains the paper's displayed full-geometry equation, level mass, reduced throat equation, normalized Bessel profile, two-point coefficient, radius relation, exact dimension, and momentum power.</p>
+
+        <div class="equation" id="eq-massive-source">
+          [d²/dr² + (5/r)d/dr − k²(1 + R⁴/r⁴) − m² square-root(1 + R⁴/r⁴)] φ̃<sub>k</sub>(r) = 0,
+          <br>
+          m²(level) = 4 level / α′,
+          <br>
+          [d²/dz² − (3/z)d/dz − k² − m²R²/z²] φ̃<sub>k</sub>(z) = 0,
+          <br>
+          φ̃<sub>k</sub>(z) = (kz)²(kR)<sup>ν−2</sup>K<sub>ν</sub>(kz) / [2<sup>ν−1</sup>Γ(ν)].
+          <span class="condition">literal imported source equations and normalized profile; no PDE or Bessel proof is claimed</span>
+          <span class="eqno">(7a)</span>
+        </div>
+
+        <div class="equation" id="eq-massive-exact">
+          R⁴ = 2N g<sub>YM</sub>²(α′)²,
+          <br>
+          (mR)²(level) = 4 level × g<sub>YM</sub> × square root of (2N),
+          <br>
+          ν(level) = square root of [4 + bulk mass²(level) × AdS radius²],
+          <br>
+          operator dimension(level) = 2 + ν(level),
+          <br>
+          momentum nonanalytic power(level) = 2ν(level).
+          <span class="condition">literal exact output retained from the encoded massive throat-wave calculation</span>
+          <span class="eqno">(7b)</span>
+        </div>
+
+        <p>After the momentum-conserving delta distribution is factored out, the retained two-point coefficient is −N²/(4π²) times Γ(1−ν)/Γ(1+ν), times (kR/2)<sup>2ν</sup>R<sup>−4</sup>. <code>level_mass_and_d3_radius_recover_dimensionless_mass</code> checks the paper's implication from the level-mass and radius identities to (mR)² on the positive D3 branch. A separate asymptotic proposition applies only when the chosen level is moderately excited and the strong-coupling asymptotic is accurate.</p>
+
+        <div class="equation" id="eq-massive-leading">
+          leading strong-coupling dimension(level)
+          = 2 × square root of [level × Yang–Mills coupling × square root of (2N)],
+          <br>
+          valid only for a moderate selected level with accurate asymptotics.
+          <span class="condition">controlled approximation, not an arbitrary-level theorem</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Massive-string source and dimension theorems</span><span class="status approximation">literal source chain + scoped leading limit</span></div><p><code>massive_string_wave_calculation_retains_source_formulas</code> prevents the route from collapsing the displayed equations into a named output. <code>level_mass_and_d3_radius_recover_dimensionless_mass</code> checks the positive-branch algebra, and <code>massive_string_source_formulas_fix_exact_dimension_and_power</code> recovers the exact 2+ν dimension and 2ν power from the bundle; moderate excitation and asymptotic accuracy then add the leading strong-coupling prediction.</p><span class="source-anchor"><code>massive_string_wave_calculation_retains_source_formulas</code> · <code>level_mass_and_d3_radius_recover_dimensionless_mass</code> · <code>massive_string_source_formulas_fix_exact_dimension_and_power</code> · <code>massive_string_wave_equation_fixes_operator_dimension</code> · <code>moderate_massive_string_levels_have_strong_coupling_prediction</code> · arXiv v1 lines 883–970</span></div>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">06</span><h2>The paper records a program, not a universal completion</h2></div>
+        <p class="lead">At a level beyond the linear scope, moderate excitation is false and the linearized bulk description is not reliable. The leg-factor issue is unresolved, no explicit gauge operator is known, no exact worldsheet model is known, and massive three-point functions have not been calculated. The authors nevertheless expect leg factors to preserve dimensions.</p>
+
+        <p>The future-program assessment separately records that the quadratic massless action does not support three-point data. It expects all massless vertex operators to be protected and expects the supercurrent-multiplet extension for the stress tensor.</p>
+
+        <div class="equation" id="eq-scope">
+          beyond controlled excitation:
+          no reliable linearized bulk description,
+          unresolved leg factor,
+          no explicit gauge operator,
+          no exact worldsheet model,
+          no massive three-point calculation;
+          <br>
+          dimension preservation and broader massless/multiplet extensions remain expectations.
+          <span class="condition">open obligations, deferred calculations, and expectations are distinct statuses</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Program-scope theorems</span><span class="status open">open obligations + deferred work + expectations</span></div><p>The massive assessment retains every control failure and leg-factor expectation; the future assessment retains missing higher points and the two broader protection expectations.</p><span class="source-anchor"><code>massive_prediction_retains_scope_and_leg_factor_obligations</code> · <code>future_extensions_remain_expectations_and_deferred_calculations</code></span></div>
+      </section>
+
+      <section id="shared">
+        <div class="section-head"><span class="section-number">07</span><h2>Three shared models expose dictionary, spectrum, and composition separately</h2></div>
+        <h3>Boundary generating functional</h3>
+        <p class="lead">The first shared model retains the source, bulk solution, functional values, derivatives, and correlator. A setup-only certificate first fixes the exact model, inhabited variation sector, and physical source extension without using the proposal or calculation. Proposal, source generation, and differentiation then establish an output-led dictionary containing the direct functional and correlator equalities. Grounding separately adds the D3 setup and supergravity scope, then transfers every shared claim to the selected theory and correlator sector.</p>
+
+        <p>The raw proposal, source-generation rule, and differentiation calculation also realize ordinary and source-sensitive structural explanations before the packaged endpoint is used. <code>proposal_generation_and_differentiation_realize_structural_boundary_dictionary_explanation</code> executes the shared route, while <code>gkp_source_inputs_realize_source_structural_boundary_dictionary_explanation</code> retains the typed minimum-action and connected-correlator differentiation origin through <code>gkpBoundaryGeneratingFunctionalDerivationObtains</code>.</p>
+
+        <h3>Bulk–boundary scalar</h3>
+        <p>The second model retains the massless field, operator, boundary dimension, dimensionless mass, dimension, scalar-field predicate, and pairing. The massless flux calculation proves the mass/dimension relation on the physical branch. Its grounding uses the same theory but a distinct massless-scalar physical sector.</p>
+
+        <p>The raw near-horizon, massless-setup, and flux inputs also realize ordinary and source-sensitive scalar explanations. <code>massless_scalar_inputs_realize_structural_bulk_boundary_scalar_explanation</code> applies the shared wave route, while <code>massless_scalar_inputs_realize_source_structural_bulk_boundary_scalar_explanation</code> retains the typed massless-flux and dimension-four branch origin through <code>gkpBulkBoundaryScalarDerivationObtains</code>.</p>
+
+        <h3>Composed scalar correlator</h3>
+        <p>The third model links the massless source to both its bulk field and operator and requires the selected bulk solution to use that field. A setup-only adapter combines those links with both selected child setups before any result or calculation is used. The technical route then composes the established dictionary and scalar spectrum with the flux scaling bridge, identifying a two-point correlator at the calculated dimension with position decay twice that dimension. The output-led endpoint stores the selected setup and direct child, link, and scaling outputs rather than the calculation route. Its inhabited variation scope prevents empty derivative families from counting as a correlator calculation.</p>
+
+        <div class="equation" id="eq-composition">
+          full boundary dictionary
+          + established massless bulk/operator dimension
+          + exact source–field–operator links
+          + two-point scaling calculation and quadratic scope
+          → dimension-controlled scalar two-point correlator.
+          <span class="condition">composition theorem; neither child result alone supplies the full conclusion</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <div class="logic-note"><h3>The composition structurally explains only its selected two-point behavior</h3><p><code>gkp_scalar_correlator_route_realizes_structural_two_point_explanation</code> uses the complete route, including the exact child dictionaries, compatibility links, flux calculation, scaling, and quadratic scope. Its proof-free constraint does not contain the terminal two-point predicate. The explained phenomenon is only the dimension-indexed boundary correlator selected by this model. <code>gkp_scalar_correlator_route_realizes_source_structural_two_point_explanation</code> adds the typed <code>gkpScalarCorrelatorCompositionDerivationObtains</code> relation, retaining the minimum-action, massless-flux, dimension-four, and quadratic-scope origin without consuming the ordinary explanation. It is not a causal mechanism, reduction, or proof of full AdS/CFT duality.</p></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Composed and grounded scalar-correlator theorem</span><span class="status deduction">two shared child routes + explicit links + independent grounding</span></div><p>The GKP inputs establish the composition, expose its direct nonvacuous endpoint, ground it in the selected theory and scalar sector, and transfer every shared composition claim.</p><span class="source-anchor"><code>gkp_routes_establish_scalar_correlator_composition</code> · <code>gkp_routes_exhibit_nonvacuous_scalar_correlator_composition</code> · <code>scalar_correlator_model_inputs_establish_theory_model_grounding</code> · <code>gkp_routes_establish_grounded_scalar_correlator_composition</code> · <code>grounded_gkp_scalar_correlator_transfers_every_shared_claim</code></span></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-d3" data-concept-definition><h3>D3 near-horizon setup</h3><p>Positive-rank geometry with four-dimensional boundary, five-dimensional AdS and sphere factors, positive radius, cutoff, alpha prime, and coupling.</p><span class="source-anchor"><code>D3NearHorizonSetup</code></span></article>
+          <article class="concept-entry" id="concept-source" data-concept-definition><h3>Boundary source setup</h3><p>An admissible source with a matching, equation-solving, horizon-regular, action-minimizing bulk extension.</p><span class="source-anchor"><code>BoundarySourceSetup</code></span></article>
+          <article class="concept-entry" id="concept-dictionary" data-concept-definition><h3>Generating-functional proposal</h3><p>The conjectural equality of the exponentiated source/operator functional, minimum supergravity action, and selected on-shell action.</p><span class="source-anchor"><code>GeneratingFunctionalProposalAt</code></span></article>
+          <article class="concept-entry" id="concept-controlled" data-concept-definition><h3>Controlled supergravity regime</h3><p>Leading large-N strong coupling with classical bulk reliability and suppressed string-loop and alpha-prime corrections.</p><span class="source-anchor"><code>LeadingLargeNSupergravityScope</code></span></article>
+          <article class="concept-entry" id="concept-conformal" data-concept-definition><h3>Asymptotic conformal symmetry</h3><p>Boundary conformal transformations induced by bulk diffeomorphisms preserving asymptotic boundary conditions.</p><span class="source-anchor"><code>AsymptoticConformalSymmetryCalculation</code></span></article>
+          <article class="concept-entry" id="concept-massless" data-concept-definition><h3>Massless scalar result</h3><p>Literal equations (20)–(22): regulated nonanalytic flux, momentum-conserving two-point coefficient, nonzero-proportionality inverse-eighth-power law, dimension four, and protection.</p><span class="source-anchor"><code>EquationsTwentyThroughTwentyTwoMasslessScalarFormulaBundleAt</code> · <code>MasslessScalarFluxCalculation</code></span></article>
+          <article class="concept-entry" id="concept-stress" data-concept-definition><h3>Stress-tensor result</h3><p>Graviton transfer of scalar powers and the central charge N²/4, established before imported evidence is considered.</p><span class="source-anchor"><code>StressTensorCentralChargeResult</code></span></article>
+          <article class="concept-entry" id="concept-absorption" data-concept-definition><h3>Absorption comparison</h3><p>A later imported agreement with the earlier full-D3 absorption calculation, kept separate from central-charge normalization.</p><span class="source-anchor"><code>StressTensorAbsorptionComparison</code></span></article>
+          <article class="concept-entry" id="concept-partial" data-concept-definition><h3>Protected partial waves</h3><p>Operators of dimension 4+l equal to their bare dimensions for every encoded angular momentum.</p><span class="source-anchor"><code>HigherPartialWaveCalculation</code></span></article>
+          <article class="concept-entry" id="concept-massive" data-concept-definition><h3>Massive string dimensions</h3><p>Literal full and throat radial equations, level mass, normalized Bessel profile, two-point coefficient, exact radial-index dimension 2+ν, and a separate moderate-level strong-coupling asymptotic.</p><span class="source-anchor"><code>EquationsMassiveStringFormulaBundleAt</code> · <code>MassiveStringWaveCalculation</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Program scope</h3><p>Open leg factors and operator identifications, excluded arbitrary excitation, deferred higher points, and author expectations.</p><span class="source-anchor"><code>MassiveStateScopeAssessment</code> · <code>FutureProgramAssessment</code></span></article>
+          <article class="concept-entry" id="concept-composition" data-concept-definition><h3>Scalar correlator composition</h3><p>The shared theorem joining source/action correlators to the massless bulk/operator dimension through exact paper-local links.</p><span class="source-anchor"><code>scalarCorrelatorCompositionModel</code></span></article>
+          <article class="concept-entry" id="concept-structural-composition" data-concept-definition><h3>Structural two-point explanation</h3><p>The selected functional and scalar dictionaries plus flux route necessitating only the selected dimension-indexed two-point behavior, with a source-sensitive refinement retaining GKP's massless-flux provenance.</p><span class="source-anchor"><code>gkp_scalar_correlator_route_realizes_structural_two_point_explanation</code> · <code>gkp_scalar_correlator_route_realizes_source_structural_two_point_explanation</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Route inventory, countermodels, and formal provenance</h2></div>
+        <p>The source map declares eight routes and thirty-five semantic claims. Coverage interprets every atom, extracts every premise-bearing step from its exact <code>ClaimsHold</code> bundle, certifies every declared output under its exact dependencies, and proves route realization exhaustive.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Boundary dictionary</td><td>—</td><td>Proposal, full dictionary, large-N scope, controlled approximation</td><td><span class="status conjecture">conjecture + controlled transfer</span></td></tr>
+          <tr><td>Asymptotic symmetry</td><td>—</td><td>Boundary conformal symmetry</td><td><span class="status paper-derivation">symmetry derivation</span></td></tr>
+          <tr><td>Massless scalar</td><td>Boundary dictionary</td><td>Equations (20)–(22), protected dimension-four two-point result, and quadratic scope</td><td><span class="status approximation">semiclassical calculation</span></td></tr>
+          <tr><td>Stress tensor</td><td>Asymptotic symmetry; massless scalar</td><td>Central charge</td><td><span class="status principle">stress-tensor normalization</span></td></tr>
+          <tr><td>Absorption check</td><td>None</td><td>Imported absorption agreement</td><td><span class="status imported">independent evidence</span></td></tr>
+          <tr><td>Higher partial waves</td><td>Boundary dictionary</td><td>Protected dimensions 4+l</td><td><span class="status paper-derivation">spectrum calculation</span></td></tr>
+          <tr><td>Massive strings</td><td>Boundary dictionary</td><td>Literal source formulas, exact dimension, and scoped asymptotic dimension</td><td><span class="status approximation">controlled prediction</span></td></tr>
+          <tr><td>Program scope</td><td>None</td><td>Open, excluded, deferred, and expected statements</td><td><span class="status open">qualified outlook</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Boundary dictionary · <code>boundary_dictionary_route_is_semantically_realized</code></summary><div>Certifies the D3 and source setups, conjectural proposal, differentiation chain, controlled regime, and approximation output.</div></details>
+        <details><summary>Asymptotic symmetry · <code>asymptotic_symmetry_route_is_semantically_realized</code></summary><div>Independently certifies the preserving-diffeomorphism calculation and boundary conformal conclusion.</div></details>
+        <details><summary>Massless scalar · <code>massless_scalar_route_is_semantically_realized</code></summary><div>Consumes the dictionary, projects equations (20)–(22) through <code>deriveMasslessFluxFormula</code>, and certifies the literal coefficient law, flux powers, dimension, protection, and quadratic scope.</div></details>
+        <details><summary>Stress tensor · <code>stress_tensor_route_is_semantically_realized</code></summary><div>Consumes conformal and massless routes and certifies the central-charge normalization without absorption evidence.</div></details>
+        <details><summary>Absorption check · <code>absorption_check_route_is_semantically_realized</code></summary><div>Consumes no technical result and certifies the separate imported comparison as independent evidence.</div></details>
+        <details><summary>Higher partial waves · <code>higher_partial_waves_route_is_semantically_realized</code></summary><div>Consumes the dictionary and certifies protected dimensions equal to bare dimensions.</div></details>
+        <details><summary>Massive strings · <code>massive_strings_route_is_semantically_realized</code></summary><div>Consumes the selected dictionary certificate, projects <code>deriveMassiveStringSourceFormula</code> from the checked wave calculation, and certifies literal source formulas plus exact and scoped approximate dimensions; the earlier partial-wave result is not a logical premise.</div></details>
+        <details><summary>Program scope · <code>program_scope_route_is_semantically_realized</code></summary><div>Consumes massless and massive results and certifies every limitation, deferral, and expectation.</div></details>
+
+        <h3>Selected formal non-implications</h3>
+        <p>The summary counts the independent Lean fidelity inventory. This table illustrates selected paper-local or shared-framework witnesses; it does not define that inventory.</p>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>A common boundary profile</td><td>A physically valid bulk solution</td><td><code>common_boundary_profile_does_not_select_a_physical_bulk_solution</code></td></tr>
+          <tr><td>Named momentum-four and position-eight scaling outputs</td><td>The literal equations (20)–(22) coefficient formula</td><td><code>named_massless_scaling_outputs_do_not_supply_equations_twenty_through_twenty_two</code></td></tr>
+          <tr><td>Named 2+ν and 2ν massive-string outputs</td><td>The literal massive level-mass, radial-equation, profile, and coefficient bundle</td><td><code>named_massive_dimension_outputs_do_not_supply_source_formulas</code></td></tr>
+          <tr><td>A quadratic action with two-point support</td><td>Three-point data</td><td><code>quadratic_action_supports_two_point_but_not_three_point_data</code></td></tr>
+          <tr><td>Protection of selected dilaton and graviton operators</td><td>Universal massless protection</td><td><code>selected_massless_protection_does_not_prove_universal_protection</code></td></tr>
+          <tr><td>Control at a moderate excitation</td><td>Control at arbitrary excitation</td><td><code>moderate_level_control_does_not_extend_to_arbitrary_excitation</code></td></tr>
+          <tr><td>Reliability of both descriptions in one regime</td><td>Equality of their functional values</td><td><code>joint_regime_reliability_does_not_prove_functional_dictionary</code></td></tr>
+          <tr><td>Completed stress-tensor normalization</td><td>Absorption agreement</td><td><code>stress_tensor_normalization_does_not_require_absorption_agreement</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, exact predecessor and dependency-closure audits, route-order and output audits, and reductio-scope audits certify graph structure. <code>all_routes_are_semantically_realizable</code> covers all eight routes from raw paper-local inputs. <code>stress_tensor_result_does_not_rely_on_imported_absorption_evidence</code> and <code>absorption_check_is_independent_imported_evidence</code> certify the corrected direction. The two shared adapters directly expose their selected source/bulk and scalar/operator pairs. Status theorems preserve conjecture, controlled approximation, imported evidence, open leg factors, and author expectation.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>S. S. Gubser, I. R. Klebanov, and A. M. Polyakov, <em>Gauge Theory Correlators from Non-Critical String Theory</em> (1998), arXiv:hep-th/9802109v1. Line anchors above refer to the author TeX recorded in <code>SourceMap.lean</code>.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (65)</h3>
+            <p class="identifier-run"><code>boundary_generating_functional_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>boundary_source_setup_realizes_shared_selected_boundary_setup</code><span aria-hidden="true"> · </span><code>boundary_generating_functional_model_retains_source_and_bulk</code><span aria-hidden="true"> · </span><code>generating_functional_proposal_realizes_shared_dictionary</code><span aria-hidden="true"> · </span><code>source_generation_realizes_shared_generation</code><span aria-hidden="true"> · </span><code>differentiation_calculation_realizes_shared_bridge</code><span aria-hidden="true"> · </span><code>proposal_generation_and_differentiation_make_shared_route_applicable</code><span aria-hidden="true"> · </span><code>gkp_source_inputs_make_shared_correlator_route_applicable</code><span aria-hidden="true"> · </span><code>proposal_generation_and_differentiation_realize_structural_boundary_dictionary_explanation</code><span aria-hidden="true"> · </span><code>gkp_source_inputs_realize_source_structural_boundary_dictionary_explanation</code><span aria-hidden="true"> · </span><code>proposed_boundary_action_computes_connected_correlators</code><span aria-hidden="true"> · </span><code>proposed_boundary_action_exhibits_nonvacuous_shared_dictionary</code><span aria-hidden="true"> · </span><code>boundary_source_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>proposed_boundary_action_establishes_theory_model_grounded_dictionary</code><span aria-hidden="true"> · </span><code>grounded_proposed_boundary_dictionary_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>boundary_action_realizes_controlled_correlator_approximation</code><span aria-hidden="true"> · </span><code>boundary_action_realizes_prediction_grounded_classical_recovery</code><span aria-hidden="true"> · </span><code>permitted_bulk_diffeomorphisms_induce_boundary_conformal_symmetry</code><span aria-hidden="true"> · </span><code>equations_twenty_and_twenty_one_fix_nonanalytic_two_point_coefficient</code><span aria-hidden="true"> · </span><code>massless_scalar_flux_calculation_retains_equations_twenty_through_twenty_two</code><span aria-hidden="true"> · </span><code>massless_scalar_bulk_boundary_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>massless_scalar_inputs_select_shared_bulk_boundary_scalar_setup</code><span aria-hidden="true"> · </span><code>massless_scalar_bulk_boundary_model_retains_field_and_operator</code><span aria-hidden="true"> · </span><code>massless_scalar_flux_realizes_shared_mass_dimension_outputs</code><span aria-hidden="true"> · </span><code>massless_scalar_flux_realizes_shared_wave_bridge</code><span aria-hidden="true"> · </span><code>massless_scalar_inputs_make_shared_spectrum_route_applicable</code><span aria-hidden="true"> · </span><code>massless_scalar_inputs_realize_structural_bulk_boundary_scalar_explanation</code><span aria-hidden="true"> · </span><code>massless_scalar_inputs_realize_source_structural_bulk_boundary_scalar_explanation</code><span aria-hidden="true"> · </span><code>massless_scalar_realizes_shared_bulk_boundary_spectrum</code><span aria-hidden="true"> · </span><code>massless_scalar_exhibits_nonvacuous_shared_bulk_boundary_spectrum</code><span aria-hidden="true"> · </span><code>massless_scalar_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>massless_scalar_establishes_theory_model_grounded_spectrum</code><span aria-hidden="true"> · </span><code>grounded_massless_scalar_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>massless_scalar_boundary_flux_fixes_two_point_scaling</code><span aria-hidden="true"> · </span><code>scalar_correlator_composition_model_retains_gkp_semantics</code><span aria-hidden="true"> · </span><code>massless_source_links_the_two_shared_models</code><span aria-hidden="true"> · </span><code>massless_inputs_realize_selected_scalar_correlator_composition_setup</code><span aria-hidden="true"> · </span><code>massless_flux_realizes_composed_two_point_bridge</code><span aria-hidden="true"> · </span><code>gkp_routes_make_scalar_correlator_composition_applicable</code><span aria-hidden="true"> · </span><code>gkp_scalar_correlator_route_realizes_structural_two_point_explanation</code><span aria-hidden="true"> · </span><code>gkp_scalar_correlator_source_derivation_makes_shared_route_applicable</code><span aria-hidden="true"> · </span><code>gkp_scalar_correlator_route_realizes_source_structural_two_point_explanation</code><span aria-hidden="true"> · </span><code>gkp_routes_establish_scalar_correlator_composition</code><span aria-hidden="true"> · </span><code>gkp_routes_exhibit_nonvacuous_scalar_correlator_composition</code><span aria-hidden="true"> · </span><code>scalar_correlator_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>gkp_routes_establish_grounded_scalar_correlator_composition</code><span aria-hidden="true"> · </span><code>grounded_gkp_scalar_correlator_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>graviton_two_point_function_fixes_large_n_central_charge</code><span aria-hidden="true"> · </span><code>imported_absorption_evidence_separately_checks_stress_tensor_result</code><span aria-hidden="true"> · </span><code>partial_wave_flux_preserves_bare_operator_dimensions</code><span aria-hidden="true"> · </span><code>level_mass_and_d3_radius_recover_dimensionless_mass</code><span aria-hidden="true"> · </span><code>massive_string_wave_calculation_retains_source_formulas</code><span aria-hidden="true"> · </span><code>massive_string_source_formulas_fix_exact_dimension_and_power</code><span aria-hidden="true"> · </span><code>massive_string_wave_equation_fixes_operator_dimension</code><span aria-hidden="true"> · </span><code>moderate_massive_string_levels_have_strong_coupling_prediction</code><span aria-hidden="true"> · </span><code>massive_prediction_retains_scope_and_leg_factor_obligations</code><span aria-hidden="true"> · </span><code>future_extensions_remain_expectations_and_deferred_calculations</code><span aria-hidden="true"> · </span><code>common_boundary_profile_does_not_select_a_physical_bulk_solution</code><span aria-hidden="true"> · </span><code>named_massless_scaling_outputs_do_not_supply_equations_twenty_through_twenty_two</code><span aria-hidden="true"> · </span><code>named_massive_dimension_outputs_do_not_supply_source_formulas</code><span aria-hidden="true"> · </span><code>quadratic_action_supports_two_point_but_not_three_point_data</code><span aria-hidden="true"> · </span><code>selected_massless_protection_does_not_prove_universal_protection</code><span aria-hidden="true"> · </span><code>moderate_level_control_does_not_extend_to_arbitrary_excitation</code><span aria-hidden="true"> · </span><code>joint_regime_reliability_does_not_prove_functional_dictionary</code><span aria-hidden="true"> · </span><code>stress_tensor_normalization_does_not_require_absorption_agreement</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (10)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>boundary_dictionary_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>asymptotic_symmetry_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>massless_scalar_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>stress_tensor_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>absorption_check_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>higher_partial_waves_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>massive_strings_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>program_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (22)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>routes_have_exact_dependency_closure</code><span aria-hidden="true"> · </span><code>route_order_is_valid</code><span aria-hidden="true"> · </span><code>route_outputs_are_produced</code><span aria-hidden="true"> · </span><code>reductio_scopes_are_route_local</code><span aria-hidden="true"> · </span><code>route_outputs_discharge_temporary_assumptions</code><span aria-hidden="true"> · </span><code>boundary_and_massless_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>stress_and_spectrum_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>scope_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>generating_functional_retains_conjecture_status</code><span aria-hidden="true"> · </span><code>controlled_correlator_retains_approximation_status</code><span aria-hidden="true"> · </span><code>stress_tensor_result_does_not_rely_on_imported_absorption_evidence</code><span aria-hidden="true"> · </span><code>absorption_check_retains_imported_evidence</code><span aria-hidden="true"> · </span><code>absorption_check_is_independent_imported_evidence</code><span aria-hidden="true"> · </span><code>massive_prediction_retains_controlled_approximation</code><span aria-hidden="true"> · </span><code>leg_factor_issue_remains_an_open_obligation</code><span aria-hidden="true"> · </span><code>universal_massless_protection_remains_an_expectation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (35)</h3>
+            <p class="identifier-run"><code>d3NearHorizonSetup</code><span aria-hidden="true"> · </span><code>boundarySourceSetup</code><span aria-hidden="true"> · </span><code>generatingFunctionalProposal</code><span aria-hidden="true"> · </span><code>sourceGeneratesConnectedCorrelators</code><span aria-hidden="true"> · </span><code>functionalDifferentiationCalculation</code><span aria-hidden="true"> · </span><code>sharedBoundaryDictionary</code><span aria-hidden="true"> · </span><code>leadingLargeNSupergravityScope</code><span aria-hidden="true"> · </span><code>controlledCorrelatorApproximation</code><span aria-hidden="true"> · </span><code>asymptoticSymmetryCalculation</code><span aria-hidden="true"> · </span><code>boundaryConformalSymmetry</code><span aria-hidden="true"> · </span><code>minimalMasslessScalarSetup</code><span aria-hidden="true"> · </span><code>masslessScalarFluxCalculation</code><span aria-hidden="true"> · </span><code>masslessScalarFormula</code><span aria-hidden="true"> · </span><code>quadraticMasslessActionScope</code><span aria-hidden="true"> · </span><code>masslessTwoPointScaling</code><span aria-hidden="true"> · </span><code>stressTensorSetup</code><span aria-hidden="true"> · </span><code>gravitonMinimalScalarIdentification</code><span aria-hidden="true"> · </span><code>stressTensorNormalizationCalculation</code><span aria-hidden="true"> · </span><code>absorptionComparison</code><span aria-hidden="true"> · </span><code>stressTensorCentralCharge</code><span aria-hidden="true"> · </span><code>higherPartialWaveCalculation</code><span aria-hidden="true"> · </span><code>protectedPartialWaveDimensions</code><span aria-hidden="true"> · </span><code>massiveStringWaveCalculation</code><span aria-hidden="true"> · </span><code>massiveStringSourceFormula</code><span aria-hidden="true"> · </span><code>strongCouplingDimensionApproximation</code><span aria-hidden="true"> · </span><code>selectedLevelModerate</code><span aria-hidden="true"> · </span><code>selectedLevelAsymptoticAccurate</code><span aria-hidden="true"> · </span><code>massiveStringDimensionPrediction</code><span aria-hidden="true"> · </span><code>massiveStateScopeAssessment</code><span aria-hidden="true"> · </span><code>futureProgramAssessment</code><span aria-hidden="true"> · </span><code>massiveLegFactorObligation</code><span aria-hidden="true"> · </span><code>arbitraryExcitationExcluded</code><span aria-hidden="true"> · </span><code>higherPointCalculationDeferred</code><span aria-hidden="true"> · </span><code>universalMasslessProtectionExpected</code><span aria-hidden="true"> · </span><code>supercurrentMultipletExtensionExpected</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (35)</h3>
+            <p class="identifier-run"><code>d3Setup</code><span aria-hidden="true"> · </span><code>sourceSetup</code><span aria-hidden="true"> · </span><code>functionalProposal</code><span aria-hidden="true"> · </span><code>sourceGeneration</code><span aria-hidden="true"> · </span><code>differentiationCalculation</code><span aria-hidden="true"> · </span><code>boundaryDictionary</code><span aria-hidden="true"> · </span><code>largeNScope</code><span aria-hidden="true"> · </span><code>controlledApproximation</code><span aria-hidden="true"> · </span><code>asymptoticCalculation</code><span aria-hidden="true"> · </span><code>conformalSymmetry</code><span aria-hidden="true"> · </span><code>masslessSetup</code><span aria-hidden="true"> · </span><code>masslessCalculation</code><span aria-hidden="true"> · </span><code>masslessFormula</code><span aria-hidden="true"> · </span><code>quadraticScope</code><span aria-hidden="true"> · </span><code>masslessResult</code><span aria-hidden="true"> · </span><code>stressSetup</code><span aria-hidden="true"> · </span><code>gravitonIdentification</code><span aria-hidden="true"> · </span><code>stressNormalization</code><span aria-hidden="true"> · </span><code>absorptionAgreement</code><span aria-hidden="true"> · </span><code>centralChargeResult</code><span aria-hidden="true"> · </span><code>partialWaveCalculation</code><span aria-hidden="true"> · </span><code>partialWaveResult</code><span aria-hidden="true"> · </span><code>massiveCalculation</code><span aria-hidden="true"> · </span><code>massiveFormula</code><span aria-hidden="true"> · </span><code>dimensionApproximation</code><span aria-hidden="true"> · </span><code>moderateLevel</code><span aria-hidden="true"> · </span><code>accurateAsymptotic</code><span aria-hidden="true"> · </span><code>massiveResult</code><span aria-hidden="true"> · </span><code>massiveScope</code><span aria-hidden="true"> · </span><code>futureScope</code><span aria-hidden="true"> · </span><code>legFactorOpen</code><span aria-hidden="true"> · </span><code>highExcitationExcluded</code><span aria-hidden="true"> · </span><code>higherPointsDeferred</code><span aria-hidden="true"> · </span><code>masslessProtectionExpectation</code><span aria-hidden="true"> · </span><code>multipletExtensionExpectation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (35)</h3>
+            <p class="identifier-run"><code>stateD3Setup</code><span aria-hidden="true"> · </span><code>stateBoundarySourceSetup</code><span aria-hidden="true"> · </span><code>proposeFunctionalEquality</code><span aria-hidden="true"> · </span><code>stateSourceGeneratingRole</code><span aria-hidden="true"> · </span><code>stateDifferentiationCalculation</code><span aria-hidden="true"> · </span><code>deriveSharedBoundaryDictionary</code><span aria-hidden="true"> · </span><code>stateLargeNScope</code><span aria-hidden="true"> · </span><code>deriveControlledApproximation</code><span aria-hidden="true"> · </span><code>stateAsymptoticCalculation</code><span aria-hidden="true"> · </span><code>deriveBoundaryConformalSymmetry</code><span aria-hidden="true"> · </span><code>stateMasslessSetup</code><span aria-hidden="true"> · </span><code>stateMasslessFluxCalculation</code><span aria-hidden="true"> · </span><code>deriveMasslessFluxFormula</code><span aria-hidden="true"> · </span><code>stateQuadraticScope</code><span aria-hidden="true"> · </span><code>deriveMasslessTwoPointScaling</code><span aria-hidden="true"> · </span><code>stateStressSetup</code><span aria-hidden="true"> · </span><code>identifyGravitonWithMinimalScalar</code><span aria-hidden="true"> · </span><code>stateStressNormalization</code><span aria-hidden="true"> · </span><code>importAbsorptionComparison</code><span aria-hidden="true"> · </span><code>deriveCentralCharge</code><span aria-hidden="true"> · </span><code>statePartialWaveCalculation</code><span aria-hidden="true"> · </span><code>deriveProtectedPartialWaveDimensions</code><span aria-hidden="true"> · </span><code>stateMassiveWaveCalculation</code><span aria-hidden="true"> · </span><code>deriveMassiveStringSourceFormula</code><span aria-hidden="true"> · </span><code>stateStrongCouplingApproximation</code><span aria-hidden="true"> · </span><code>restrictToModerateLevel</code><span aria-hidden="true"> · </span><code>stateAsymptoticAccuracy</code><span aria-hidden="true"> · </span><code>deriveMassiveDimensionPrediction</code><span aria-hidden="true"> · </span><code>stateMassiveScopeAssessment</code><span aria-hidden="true"> · </span><code>stateFutureProgramAssessment</code><span aria-hidden="true"> · </span><code>retainLegFactorObligation</code><span aria-hidden="true"> · </span><code>excludeArbitraryExcitation</code><span aria-hidden="true"> · </span><code>retainHigherPointDeferral</code><span aria-hidden="true"> · </span><code>recordMasslessProtectionExpectation</code><span aria-hidden="true"> · </span><code>recordMultipletExtensionExpectation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (8)</h3>
+            <p class="identifier-run"><code>boundaryDictionary</code><span aria-hidden="true"> · </span><code>asymptoticSymmetry</code><span aria-hidden="true"> · </span><code>masslessScalar</code><span aria-hidden="true"> · </span><code>stressTensor</code><span aria-hidden="true"> · </span><code>absorptionCheck</code><span aria-hidden="true"> · </span><code>higherPartialWaves</code><span aria-hidden="true"> · </span><code>massiveStrings</code><span aria-hidden="true"> · </span><code>programScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (8)</h3>
+            <p class="identifier-run"><code>proposalAndControlledApproximation</code><span aria-hidden="true"> · </span><code>symmetryDerivation</code><span aria-hidden="true"> · </span><code>semiclassicalCalculation</code><span aria-hidden="true"> · </span><code>stressTensorNormalization</code><span aria-hidden="true"> · </span><code>importedComparison</code><span aria-hidden="true"> · </span><code>spectrumCalculation</code><span aria-hidden="true"> · </span><code>scopedPrediction</code><span aria-hidden="true"> · </span><code>qualifiedOutlook</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="boundaryDictionary">
+        <h3 data-route-field="identifier"><code>boundaryDictionary</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>proposalAndControlledApproximation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateD3Setup</code>, <code>stateBoundarySourceSetup</code>, <code>proposeFunctionalEquality</code>, <code>stateSourceGeneratingRole</code>, <code>stateDifferentiationCalculation</code>, <code>deriveSharedBoundaryDictionary</code>, <code>stateLargeNScope</code>, <code>deriveControlledApproximation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>functionalProposal</code>, <code>boundaryDictionary</code>, <code>largeNScope</code>, <code>controlledApproximation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="asymptoticSymmetry">
+        <h3 data-route-field="identifier"><code>asymptoticSymmetry</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>symmetryDerivation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateAsymptoticCalculation</code>, <code>deriveBoundaryConformalSymmetry</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>conformalSymmetry</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="masslessScalar">
+        <h3 data-route-field="identifier"><code>masslessScalar</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>semiclassicalCalculation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>boundaryDictionary</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMasslessSetup</code>, <code>stateMasslessFluxCalculation</code>, <code>deriveMasslessFluxFormula</code>, <code>stateQuadraticScope</code>, <code>deriveMasslessTwoPointScaling</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>masslessFormula</code>, <code>masslessResult</code>, <code>quadraticScope</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="stressTensor">
+        <h3 data-route-field="identifier"><code>stressTensor</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>stressTensorNormalization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>asymptoticSymmetry</code>, <code>masslessScalar</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateStressSetup</code>, <code>identifyGravitonWithMinimalScalar</code>, <code>stateStressNormalization</code>, <code>deriveCentralCharge</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>centralChargeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="absorptionCheck">
+        <h3 data-route-field="identifier"><code>absorptionCheck</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>importedComparison</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>importAbsorptionComparison</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>absorptionAgreement</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="higherPartialWaves">
+        <h3 data-route-field="identifier"><code>higherPartialWaves</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>spectrumCalculation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>boundaryDictionary</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePartialWaveCalculation</code>, <code>deriveProtectedPartialWaveDimensions</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>partialWaveResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="massiveStrings">
+        <h3 data-route-field="identifier"><code>massiveStrings</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>scopedPrediction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>boundaryDictionary</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMassiveWaveCalculation</code>, <code>deriveMassiveStringSourceFormula</code>, <code>stateStrongCouplingApproximation</code>, <code>restrictToModerateLevel</code>, <code>stateAsymptoticAccuracy</code>, <code>deriveMassiveDimensionPrediction</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>massiveFormula</code>, <code>massiveResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="programScope">
+        <h3 data-route-field="identifier"><code>programScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedOutlook</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMassiveScopeAssessment</code>, <code>stateFutureProgramAssessment</code>, <code>retainLegFactorObligation</code>, <code>excludeArbitraryExcitation</code>, <code>retainHigherPointDeferral</code>, <code>recordMasslessProtectionExpectation</code>, <code>recordMultipletExtensionExpectation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>legFactorOpen</code>, <code>highExcitationExcluded</code>, <code>higherPointsDeferred</code>, <code>masslessProtectionExpectation</code>, <code>multipletExtensionExpectation</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving the conjectural functional equality, separate differentiation bridge, controlled large-N scope, checked boundary-dictionary inheritance, literal massless and massive source formulas, stress use of the certified massless result, independent imported absorption evidence, quadratic-order limit, excitation scope, open leg factors, deferred higher points, expectations, and independent grounding of all three shared models.<div class="footer-files"><a href="../../PhysicsLogic/Papers/GubserKlebanovPolyakov1998.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/GubserKlebanovPolyakov1998/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/GubserKlebanovPolyakov1998/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-d3","label":"Setup: D3 throat","terms":["D3 near-horizon setup","D3 setup","positive rank"]},
+      {"target":"concept-source","label":"Setup: boundary source","terms":["boundary source setup","regular bulk extension","action-minimizing bulk solution"]},
+      {"target":"concept-dictionary","label":"Proposal: functional dictionary","terms":["generating-functional proposal","boundary dictionary","functional equality","source/action/correlator dictionary"]},
+      {"target":"concept-controlled","label":"Regime: controlled supergravity","terms":["controlled supergravity regime","leading large-N","strong coupling","suppressed corrections"]},
+      {"target":"concept-conformal","label":"Symmetry: boundary conformal","terms":["asymptotic conformal symmetry","conformal Killing equation","permitted bulk diffeomorphism"]},
+      {"target":"concept-massless","label":"Spectrum: massless scalar","terms":["massless scalar result","minimal massless scalar","dimension four","position-space decay power eight"]},
+      {"target":"concept-stress","label":"Correlator: stress tensor","terms":["stress-tensor result","central charge N²/4","polarized graviton","absorption comparison"]},
+      {"target":"concept-partial","label":"Spectrum: partial waves","terms":["protected partial waves","higher partial waves","dimension 4+l"]},
+      {"target":"concept-massive","label":"Spectrum: massive strings","terms":["massive string dimensions","massive string source formulas","radial-index dimension","normalized Bessel profile","moderate levels","strong-coupling asymptotic"]},
+      {"target":"concept-scope","label":"Scope: open program","terms":["program scope","leg-factor issue","arbitrary excitation","higher-point work","massless protection"]},
+      {"target":"concept-composition","label":"Framework: scalar composition","terms":["scalar correlator composition","dimension-controlled scalar two-point correlator","three shared models"]},
+      {"target":"eq-dictionary","label":"Equation 1: proposed equality","terms":["minimum supergravity action","integrated source"]},
+      {"target":"eq-differentiation","label":"Equation 2: correlator extraction","terms":["on-shell bulk-action derivative","connected correlator"]},
+      {"target":"eq-conformal","label":"Equation 3: asymptotic symmetry","terms":["preserves asymptotic boundary conditions","boundary conformal transformation"]},
+      {"target":"eq-massless","label":"Equation 4: massless powers","terms":["momentum nonanalytic power","operator dimension = 4"]},
+      {"target":"eq-stress","label":"Equation 5: stress normalization","terms":["central charge","N² / 4"]},
+      {"target":"eq-partial","label":"Equation 6: partial waves","terms":["bare dimension(l)","strong-coupling protection"]},
+      {"target":"eq-massive-source","label":"Equation 7a: massive source formulas","terms":["massive radial equation","throat equation","level mass","Bessel profile"]},
+      {"target":"eq-massive-exact","label":"Equation 7b: exact massive dimension","terms":["ν(level)","2 + ν(level)"]},
+      {"target":"eq-massive-leading","label":"Equation 8: leading massive dimension","terms":["leading strong-coupling dimension","accurate asymptotics"]},
+      {"target":"eq-scope","label":"Equation 9: program boundary","terms":["no exact worldsheet model","no massive three-point calculation"]},
+      {"target":"eq-composition","label":"Equation 10: composed correlator","terms":["full boundary dictionary","two-point scaling calculation"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

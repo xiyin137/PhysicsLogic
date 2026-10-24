@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Englert and Brout's 1964 gauge-vector-mass paper.">
+  <title>Broken Symmetry and the Mass of Gauge Vector Mesons — The Logical Anatomy of Englert and Brout 1964</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 048</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Broken symmetry and gauge-field mass</p>
+      <h1>Broken Symmetry and the Mass of Gauge Vector Mesons</h1>
+      <p class="subtitle">
+        The logical anatomy of an assumed degenerate vacuum, lowest-order
+        polarization, compact-group mass selection, a chiral pseudovector
+        example, rotated-vacuum interpretation, and qualified scope
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> François Englert and Robert Brout</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.EnglertBrout1964</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">A compact locally gauge-invariant matter system is placed in a degenerate vacuum with nonzero order parameter by an assumed but unspecified phenomenological mechanism. In a lowest-order Abelian specialization, an orthogonal zero-momentum mode and a supplied broken-vacuum polarization calculation give transverse polarization, show that conventional terms do not generate mass, shift the gauge-field pole, relate the Abelian mass to coupling and vacuum order, and retain gauge invariance. Generalization to a compact group separately calculates a group-valued mass pattern: gauge fields associated with generators that rotate the vacuum are massive while fields for stabilizing generators remain massless. The selected compact-group mass is not identified with the preceding Abelian mass. An independent chiral fermion route uses a self-consistent mass solution, gauge-invariant current, Ward identity, and longitudinal vertex singularity to obtain nonzero zero-momentum pseudovector polarization and a pseudovector mass estimate while the spurious vector mass cancels. Rotated-vacuum intermediate states interpret the nonvanishing zero-momentum effect. The calculation remains lowest order; an arbitrary-order proof is absent, all-order validity is only surmised, and strong-interaction usefulness is an authorial hope.</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">7 routes · 25 semantic claims · 7 independent fidelity boundaries · 1 grounded shared gauge-mass model · assumed phenomenology, controlled lowest-order calculations, retained printed formulae, interpretation, open all-order obligation, and author expectation</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization begins from a phenomenological broken-vacuum route.
+          It selects a compact Lie group, a matter field representing that group, and
+          local gauge invariance in a valid regime. A separate physical assessment
+          supplies a degenerate vacuum and nonzero order parameter while declaring
+          both that the symmetry-breaking mechanism is assumed and that its physical
+          realization is unspecified. Thus the paper’s technical routes investigate
+          consequences of a broken vacuum; they do not derive its origin.
+        </p>
+        <p>
+          The Abelian route adds a one-parameter subgroup, a gauge field coupled to
+          the broken current, and an orthogonal-mode propagator with a zero-momentum
+          pole. A controlled lowest-order calculation produces seven distinct outputs:
+          the broken-vacuum polarization is calculated; the printed complex tensor
+          and mass-square equations are retained; the response is transverse;
+          conventional terms do not generate mass; the gauge-field pole shifts; the
+          mass is related to coupling and vacuum order; and gauge invariance survives
+          the generated mass. The compact-group route then compares a generator
+          rotating the vacuum with one stabilizing it. Its own lowest-order
+          mass-matrix calculation retains the printed compact tensor and equation
+          (6), produces a separate selected compact-group mass, uses that mass to
+          select the first associated gauge field as massive, and leaves the
+          residual-direction field massless.
+        </p>
+        <p>
+          A parallel chiral route is a separate self-consistent broken-symmetry
+          example, not a descendant of the phenomenological boson vacuum or the
+          compact selection result. In a self-consistent chiral fermion
+          model with vector and pseudovector gauge fields and a gauge-invariant
+          current, a controlled Ward-identity calculation gives a longitudinal vertex
+          singularity, nonzero pseudovector polarization at zero momentum, cancellation
+          of the spurious vector mass, and an estimated pseudovector mass. Separately,
+          the compact result supports an interpretation in which a gauge propagator
+          connects rotated vacua; that contribution can persist at zero momentum and
+          explain the generated mass without violating local gauge invariance.
+        </p>
+        <p>
+          The scope route reunites the Abelian, compact, chiral, and interpretive
+          branches. It explicitly records lowest-order status, absence of an
+          arbitrary-order proof, a surmise of all-order validity, and hope for strong-
+          interaction application. The complete result merely conjoins the broken-
+          vacuum, technical, interpretive, and scope results. Theory–world grounding
+          is a further independent input, and the shared gauge-field-mass framework
+          extracts the compact lowest-order structure without absorbing the chiral
+          example or upgrading the paper’s scope.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement, dependency,
+        equation-level paraphrase, and epistemic qualifier in this edition is taken
+        only from <code>EnglertBrout1964.lean</code>, <code>SourceMap.lean</code>, and
+        <code>Coverage.lean</code>. Polarization, pole shift, compact-group selection,
+        Ward-identity singularity, mass estimation, and all-order assessment remain
+        explicit proposition-valued inputs. Implication-shaped assessments,
+        calculations, and interpretation bridges are independently supplied
+        contracts; result steps apply them to predecessor-bearing setups. Fresh
+        Abelian, compact-group, chiral, and interpretation choices are separate
+        source claims; assembly steps combine each one with only its checked inherited
+        output before any calculation is applied. The compact branch inherits the
+        broken bosonic vacuum directly, while the chiral branch is independent.
+        The Abelian and compact-group masses are separately selected; no equality
+        between them is assumed. The p. 322 Abelian and compact tensor/mass displays
+        below are literal readings of proposition-valued Lean formulae; the remaining
+        displays are schematic readings of encoded relations. No later scalar-potential
+        derivation, textbook gauge choice, numerical mass, or retrospective mechanism
+        is introduced.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#broken-vacuum">2 · Broken vacuum</a>
+      <a href="#abelian">3 · Abelian mass</a>
+      <a href="#compact-chiral">4 · Compact and chiral routes</a>
+      <a href="#interpretation">5 · Rotated vacua</a>
+      <a href="#scope-grounding">6 · Scope and grounding</a>
+      <a href="#shared-semantics">7 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>An assumed broken vacuum feeds two calculation branches and one qualified synthesis</h2>
+        </div>
+
+        <p class="lead dropcap">
+          The phenomenological vacuum feeds sibling Abelian and compact-group
+          calculations; the compact selection then supports a rotated-vacuum
+          interpretation. A separate chiral branch uses a Ward identity to select a
+          pseudovector mass while canceling the spurious vector mass. The scope route
+          joins all technical and interpretive outputs, and the final route conjoins
+          them with the original vacuum assumption.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy"><strong>Assumed phenomenological broken vacuum</strong><span>compact local symmetry · matter representation · degenerate vacuum · nonzero order · mechanism assumed and unspecified</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ one-parameter subgroup + zero-momentum mode</div>
+          <div class="route-node extension"><strong>Lowest-order Abelian polarization</strong><span>printed equations (2)-(3) · transverse response · conventional terms massless · pole shift · gauge invariance maintained</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ same broken vacuum + arbitrary compact group</div>
+          <div class="route-node primary"><strong>Generator selection rule</strong><span>printed compact tensor and equation (6) · rotates vacuum → associated field massive &nbsp;│&nbsp; stabilizes vacuum → associated field massless</span></div>
+          <div class="route-independent">
+            <div class="route-node mode"><strong>Parallel chiral route</strong><span>self-consistent fermion mass · Ward identity · longitudinal singularity → pseudovector mass, no spurious vector mass</span></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ compact branch interpretation</div>
+          <div class="route-node mode"><strong>Rotated-vacuum interpretation</strong><span>propagator connects rotated vacua · zero-momentum contribution persists · mass effect interpreted</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ all branches</div>
+          <div class="route-node primary"><strong>Qualified synthesis</strong><span>lowest order · no arbitrary-order proof · all-order surmise · hoped strong-interaction application</span></div>
+          <figcaption id="route-caption">
+            Figure 1. The seven source-mapped routes. The compact branch inherits
+            the broken bosonic vacuum directly; the chiral branch is independent;
+            the rotated-vacuum interpretation depends on compact selection; scope
+            collects all four technical and interpretive outputs.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>Retained qualification</th></tr></thead>
+          <tbody>
+            <tr><td>Compact local theory to degenerate nonzero-order vacuum</td><td><span class="status interpretation">assumed physical mechanism</span></td><td>The mechanism is explicitly phenomenological and unspecified.</td></tr>
+            <tr><td>Broken vacuum to Abelian gauge mass</td><td><span class="status approximation">controlled lowest-order calculation</span></td><td>The zero-momentum mode and full polarization calculation are additional inputs; Eqs. (2)-(3) are retained literally.</td></tr>
+            <tr><td>Transverse polarization to generated mass</td><td><span class="status paper-derivation">multi-output calculation</span></td><td>Transversality does not itself supply the propagator pole shift.</td></tr>
+            <tr><td>Broken vacuum to compact-group selection</td><td><span class="status approximation">controlled lowest-order generalization</span></td><td>The compact tensor and Eq. (6) are retained separately; mass depends on whether each generator rotates or stabilizes the vacuum.</td></tr>
+            <tr><td>Chiral model to pseudovector mass</td><td><span class="status approximation">controlled Ward calculation</span></td><td>The spurious vector mass cancels rather than being generated.</td></tr>
+            <tr><td>Compact mass result to zero-momentum explanation</td><td><span class="status interpretation">interpretive inference</span></td><td>Rotated-vacuum intermediate states explain but do not calculate the pole shift anew.</td></tr>
+            <tr><td>Lowest-order results to all-order validity</td><td><span class="status open">open obligation</span></td><td>No arbitrary-order proof has been constructed.</td></tr>
+            <tr><td>Chiral route to strong-interaction relevance</td><td><span class="status expectation">author expectation</span></td><td>Usefulness is hoped for, not established.</td></tr>
+            <tr><td>Technical completion to physical application</td><td><span class="status open">independent grounding</span></td><td>Theory use and world representation must be supplied separately.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="broken-vacuum">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>The vacuum is selected phenomenologically; its breaking mechanism is not derived</h2>
+        </div>
+
+        <p class="lead">
+          The setup selects a valid system, a compact Lie group, a matter field that
+          represents the group, and local gauge invariance. The assessment then
+          supplies a vacuum degenerate under the compact group and a nonzero vacuum
+          order parameter. Two further statements delimit the model: a symmetry-
+          breaking mechanism is assumed, and the phenomenological mechanism remains
+          unspecified.
+        </p>
+
+        <div class="equation" id="eq-vacuum">
+          compact local gauge symmetry + matter representation
+          + assumed phenomenological mechanism
+          <br>
+          ⇒ degenerate vacuum with nonzero order parameter,
+          <br>
+          while the origin of the breaking remains unspecified.
+          <span class="condition">encoded starting point, not a derived scalar-potential result</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Broken-vacuum theorem</span><span class="status interpretation">logical assembly of an assumption</span></div>
+          <p>The setup and assessment establish the selected degenerate vacuum, nonzero order, assumed breaking mechanism, and explicit lack of a specified realization.</p>
+          <span class="source-anchor"><code>assumed_mechanism_selects_degenerate_broken_vacuum</code> · Physical Review Letters p. 321</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>A vacuum is not a polarization calculation</h3>
+          <p><code>broken_vacuum_does_not_supply_polarization_calculation</code> makes the degenerate vacuum available while withholding the calculation. Mass generation cannot be obtained by projecting a conclusion out of the vacuum data.</p>
+        </div>
+      </section>
+
+      <section id="abelian">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>A lowest-order broken-vacuum polarization shifts the Abelian gauge-field pole</h2>
+        </div>
+
+        <p class="lead">
+          The Abelian specialization inherits the established broken vacuum and adds
+          a valid lowest-order regime, a one-parameter subgroup, a gauge field coupled
+          to the broken current, and an orthogonal-mode propagator with a zero-
+          momentum pole. The controlled calculation then supplies seven outputs,
+          including the literal printed formula package, rather than a single
+          undifferentiated “mass mechanism.”
+        </p>
+
+        <div class="equation" id="eq-abelian">
+          Π<sub>μν</sub>(q) = (2π)<sup>4</sup> i e<sup>2</sup>
+          [g<sub>μν</sub>⟨φ<sub>1</sub>⟩<sup>2</sup>
+          − (q<sub>μ</sub>q<sub>ν</sub>/q<sup>2</sup>)
+          ⟨φ<sub>1</sub>⟩<sup>2</sup>],
+          <br>
+          μ<sup>2</sup> = e<sup>2</sup>⟨φ<sub>1</sub>⟩<sup>2</sup>.
+          <span class="condition">literal proposition-valued readings of journal p. 322, Eqs. (2)-(3); the loop evaluation and tensor conventions remain imported inputs</span>
+          <span class="eqno">(2)-(3)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Abelian mass-generation theorem</span><span class="status approximation">controlled lowest-order calculation</span></div>
+          <p>The Abelian setup and supplied polarization calculation establish calculation of the response, retain the exact complex tensor and mass-square equations, preserve transversality, exclude conventional mass generation, shift the pole, and maintain gauge invariance.</p>
+          <span class="source-anchor"><code>transverse_broken_vacuum_polarization_generates_abelian_mass</code> · <code>established_abelian_mass_retains_printed_equations_two_and_three</code> · journal pp. 321–322</span>
+        </div>
+
+        <p>
+          The pole shift is not merely another name for transversality.
+          <code>transversality_does_not_supply_mass_pole_shift</code> provides a
+          formal situation with transverse polarization but no calculated shift.
+          Likewise, <code>named_gauge_mass_calculation_does_not_supply_printed_mass_formulae</code>
+          gives a named calculation whose value readout violates the printed mass
+          equalities.
+        </p>
+      </section>
+
+      <section id="compact-chiral">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>Vacuum rotation selects massive gauge directions; the chiral example follows a separate Ward route</h2>
+        </div>
+
+        <p class="lead">
+          The compact-group generalization compares two generators. The broken
+          generator rotates the vacuum and is associated with the selected massive
+          gauge field; the stabilizing generator leaves the vacuum unchanged and is
+          associated with the residual field. A controlled group-index polarization
+          calculation produces its own selected compact-group mass, uses that mass
+          to return a massive field along the rotated direction, and leaves the
+          stabilizing direction massless. It is not a relabeling of the preceding
+          one-parameter Abelian mass.
+        </p>
+
+        <div class="equation" id="eq-selection">
+          Π<sup>a</sup><sub>μν</sub>(q) = −i(2π)<sup>4</sup>λ<sup>2</sup>
+          ⟨φ|T<sub>a</sub>T<sub>a</sub>|φ⟩
+          [g<sub>μν</sub> − q<sub>μ</sub>q<sub>ν</sub>/q<sup>2</sup>],
+          <br>
+          μ<sub>a</sub><sup>2</sup> =
+          −⟨φ|T<sub>a</sub>T<sub>a</sub>|φ⟩.
+          <span class="condition">literal compact polarization and journal p. 322, Eq. (6); the separate route then uses the generator action to select massive and massless directions</span>
+          <span class="eqno">(compact, 6)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Compact selection theorem</span><span class="status approximation">controlled group calculation</span></div>
+          <p>The compact setup and calculation retain the printed group polarization and Eq. (6), establish a separate compact-group mass and maintained gauge invariance, bridge that mass to the rotating-generator field, and leave the stabilizing-generator field massless.</p>
+          <span class="source-anchor"><code>only_gauge_fields_for_generators_rotating_vacuum_acquire_mass</code> · <code>established_compact_selection_retains_printed_polarization_and_equation_six</code> · journal p. 322</span>
+        </div>
+
+        <p>
+          The chiral route is a separate self-consistent example. It selects a chiral-
+          invariant fermion model with vector and pseudovector gauge fields, a self-
+          consistent fermion mass solution, and a gauge-invariant current. Its
+          lowest-approximation calculation applies a chiral Ward identity and
+          calculates a singular longitudinal vertex.
+        </p>
+
+        <div class="equation" id="eq-chiral">
+          self-consistent chiral model + gauge-invariant current
+          + Ward identity + longitudinal vertex singularity
+          <br>
+          ⇒ nonzero pseudovector polarization at zero momentum
+          + pseudovector mass estimate,
+          <br>
+          while the spurious vector mass cancels.
+          <span class="condition">controlled content of equations (10)–(11)</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Chiral pseudovector theorem</span><span class="status approximation">controlled Ward-identity calculation</span></div>
+          <p>The chiral setup and supplied calculation establish the Ward identity, vertex singularity, zero-momentum pseudovector response, vector cancellation, and pseudovector mass estimate.</p>
+          <span class="source-anchor"><code>ward_identity_singularity_generates_pseudovector_not_spurious_vector_mass</code> · journal pp. 322–323</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>Broken direction does not mean every direction</h3>
+          <p><code>one_broken_generator_does_not_make_every_gauge_field_massive</code> separates rotating and stabilizing generators. <code>chiral_ward_identity_does_not_generate_spurious_vector_mass</code> separately preserves the cancellation in the chiral example.</p>
+        </div>
+      </section>
+
+      <section id="interpretation">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>Rotated-vacuum intermediate states interpret the zero-momentum mass effect</h2>
+        </div>
+
+        <p class="lead">
+          The interpretive route inherits the compact selection result and enters a
+          valid zero-momentum regime. Its bridge first states the ordinary contrast:
+          a homogeneous gauge quantum associated with the residual massless field
+          normally costs no energy. Yet the vacuum symmetry is broken while local
+          gauge invariance is maintained, and the massive gauge propagator connects
+          vacua related by the broken generator.
+        </p>
+
+        <div class="equation" id="eq-rotated-vacuum">
+          gauge propagator connects rotated vacua
+          + broken vacuum with local gauge invariance maintained
+          <br>
+          ⇒ rotated-vacuum effect persists at zero momentum
+          ⇒ generated mass interpreted through those intermediate states.
+          <span class="condition">interpretive bridge, not a replacement polarization calculation</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Rotated-vacuum interpretation theorem</span><span class="status interpretation">interpretive inference</span></div>
+          <p>The setup and bridge establish the ordinary zero-energy comparison, maintained local gauge invariance, connection of rotated vacua, persistence at zero momentum, and interpretation of the generated mass.</p>
+          <span class="source-anchor"><code>rotated_vacuum_intermediate_states_explain_zero_momentum_mass_effect</code> · journal p. 323</span>
+        </div>
+      </section>
+
+      <section id="scope-grounding">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>Lowest-order success, all-order surmise, hoped application, and grounding remain four different claims</h2>
+        </div>
+
+        <p class="lead">
+          Once the Abelian, compact, chiral, and interpretive routes are established,
+          the scope assessment records the calculation as lowest order. It also
+          records a negative fact—no arbitrary-order proof is available—and two
+          qualified forward-looking claims: all-order validity is surmised and a
+          strong-interaction application is hoped for.
+        </p>
+
+        <div class="equation" id="eq-scope">
+          established lowest-order mass routes
+          <br>
+          + no arbitrary-order proof
+          + all-order validity only surmised
+          + strong-interaction application only hoped
+          <br>
+          ⇒ qualified perturbative scope.
+          <span class="condition">open obligation and author expectation remain explicit</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Scope theorem</span><span class="status open">open proof obligation + author expectation</span></div>
+          <p>The full technical setup and scope calculation preserve lowest-order status, absence of an arbitrary-order proof, the all-order surmise, and the hoped application.</p>
+          <span class="source-anchor"><code>lowest_order_result_retains_absent_all_order_proof_and_hoped_application</code> · journal pp. 321–323</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Complete-result theorem</span><span class="status deduction">logical synthesis</span></div>
+          <p>The broken vacuum, Abelian mass, compact selection, chiral mass, rotated-vacuum interpretation, and scope assessment are conjoined without changing any status.</p>
+          <span class="source-anchor"><code>complete_englert_brout_1964_logic</code></span>
+        </div>
+
+        <p>
+          Physical grounding is not inside that conjunction. The paper-local
+          grounding proposition separately requires that the broken-gauge-field
+          theory use the selected system and that the system represent the selected
+          gauge–matter world. Only with both inputs does the complete technical result
+          become grounded.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Grounded-result theorem</span><span class="status deduction">independent theory–world bridge</span></div>
+          <p>Technical completion plus explicit theory use and world representation establish the grounded complete result.</p>
+          <span class="source-anchor"><code>complete_logic_and_grounding_establish_grounded_result</code></span>
+        </div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>The shared gauge-mass model retains the compact lowest-order route and its limitations</h2>
+        </div>
+
+        <p class="lead">
+          The reusable model selects the compact-group lowest-order regime and a
+          compact-group mass calculation downstream of the selected broken vacuum,
+          not downstream of the Abelian mass result. It retains the system, symmetry
+          group, broken and residual generators, vacuum, nonzero order, massive and
+          residual gauge fields, orthogonal mode, and generated mass. It also retains
+          local gauge invariance, the broken-direction longitudinal response, residual
+          masslessness, and the full qualified scope.
+        </p>
+
+        <table>
+          <caption class="table-caption">Shared realization boundary</caption>
+          <thead><tr><th>Input route</th><th>Shared content supplied</th></tr></thead>
+          <tbody>
+            <tr><td>Broken vacuum</td><td>Compact local symmetry, degenerate vacuum, nonzero order</td></tr>
+            <tr><td>Abelian mass</td><td>Parallel one-parameter result and zero-momentum mode; its mass remains paper-local</td></tr>
+            <tr><td>Compact selection</td><td>Separate compact-group mass and invariance, rotating direction massive, stabilizing direction massless</td></tr>
+            <tr><td>Rotated-vacuum interpretation</td><td>Broken-vacuum mode supplies the longitudinal response</td></tr>
+            <tr><td>Scope assessment</td><td>Lowest order, absent proof, all-order surmise, hoped application</td></tr>
+          </tbody>
+        </table>
+
+        <p>
+          The chiral pseudovector result is not asserted by the shared compact-model
+          phenomenon. It remains paper-local, but the raw source-sensitive route
+          retains it because the paper's final scope assessment explicitly consumes
+          that result. The adapter first
+          reconstructs the compact-group setup from the shared setup, replays the
+          group calculation, and only then applies the compact mass-to-direction
+          bridge. Distinct rotating and stabilizing generators, and distinct
+          massive and massless gauge fields, are premises of the shared setup.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Shared gauge-field-mass theorem</span><span class="status deduction">semantic realization</span></div>
+          <p>The five selected paper routes make the shared route applicable and establish an output-led result containing selected semantics, the broken-vacuum setup, generated mass, maintained invariance, massive and massless direction responses, longitudinal response, and qualified scope. The established proposition stores no implication-valued route contract; the complete route is reconstructible from these outputs.</p>
+          <span class="source-anchor"><code>englert_brout_routes_establish_shared_gauge_field_mass_generation</code> · <code>englert_brout_routes_establish_nonvacuous_shared_gauge_mass_generation</code> · <code>englert_brout_routes_realize_mechanistic_gauge_field_mass_generation</code></span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Source-sensitive gauge-mass explanation</span><span class="status deduction">raw route + typed provenance</span></div>
+          <p>Eleven raw paper inputs construct the applicable shared route before any terminal paper or shared result is available. A typed token records the lowest-order polarization, compact selection, rotated-vacuum, and qualified-scope derivation. Together they establish a source-sensitive structural explanation of the selective massive-broken and massless-residual phenomenon without identifying this derivation with Higgs's linearized classical route.</p>
+          <span class="source-anchor"><code>englert_brout_source_inputs_make_shared_gauge_mass_route_applicable</code> · <code>englert_brout_source_inputs_realize_mechanistic_gauge_field_mass_generation</code> · <code>englert_brout_source_inputs_realize_source_structural_gauge_field_mass_generation_explanation</code></span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Grounded shared-model theorem</span><span class="status deduction">grounding and claim transfer</span></div>
+          <p>Adding paper-local theory–world grounding for the selected setup establishes the grounded shared result, from which every selected shared claim transfers to both theory and world. Grounding requires the broken-vacuum setup but no mass or mode-conversion conclusion.</p>
+          <span class="source-anchor"><code>englert_brout_routes_establish_grounded_shared_gauge_mass_generation</code> · <code>grounded_englert_brout_gauge_mass_transfers_every_shared_claim</code></span>
+        </div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Concept guide</h2>
+        </div>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-vacuum" data-concept-definition><h3>Phenomenological broken vacuum</h3><p>A selected degenerate vacuum with nonzero order parameter whose producing mechanism is assumed and left unspecified.</p><span class="source-anchor"><code>EstablishedBrokenVacuum</code></span></article>
+          <article class="concept-entry" id="concept-orthogonal" data-concept-definition><h3>Orthogonal zero-momentum mode</h3><p>The matter-field mode whose propagator has the zero-momentum pole used by the Abelian polarization route.</p><span class="source-anchor"><code>AbelianMassSetup</code></span></article>
+          <article class="concept-entry" id="concept-polarization" data-concept-definition><h3>Broken-vacuum polarization</h3><p>The controlled lowest-order response whose exact complex Eq. (2) tensor is retained, is transverse, and is used to obtain a gauge-field pole shift.</p><span class="source-anchor"><code>PrintedEquationTwoAbelianPolarizationAt</code> · <code>AbelianPolarizationCalculation</code></span></article>
+          <article class="concept-entry" id="concept-gauge-mass" data-concept-definition><h3>Abelian gauge-field mass</h3><p>The one-parameter pole-shift and literal Eq. (3) coupling/order mass-square relation that retains local gauge invariance in the selected lowest-order regime.</p><span class="source-anchor"><code>PrintedEquationThreeAbelianMassAt</code> · <code>EstablishedAbelianMassGeneration</code></span></article>
+          <article class="concept-entry" id="concept-selection" data-concept-definition><h3>Compact mass selection</h3><p>A separate compact-group tensor and Eq. (6) mass calculation whose mass-to-direction bridge makes rotating-generator fields massive while stabilizing-generator fields remain massless.</p><span class="source-anchor"><code>PrintedCompactGaugeMassFormulaeAt</code> · <code>CompactGroupMassiveDirectionBridge</code> · <code>EstablishedCompactGroupMassSelection</code></span></article>
+          <article class="concept-entry" id="concept-ward" data-concept-definition><h3>Chiral Ward route</h3><p>A self-consistent fermion calculation using a Ward identity and longitudinal vertex singularity.</p><span class="source-anchor"><code>ChiralWardCalculation</code></span></article>
+          <article class="concept-entry" id="concept-pseudovector" data-concept-definition><h3>Pseudovector mass result</h3><p>Nonzero zero-momentum pseudovector polarization and an estimated mass, paired with cancellation of the spurious vector mass.</p><span class="source-anchor"><code>EstablishedChiralPseudovectorMass</code></span></article>
+          <article class="concept-entry" id="concept-rotated" data-concept-definition><h3>Rotated-vacuum interpretation</h3><p>The explanation of the zero-momentum response by propagator intermediate states connecting symmetry-related vacua.</p><span class="source-anchor"><code>EstablishedRotatedVacuumInterpretation</code></span></article>
+          <article class="concept-entry" id="concept-lowest" data-concept-definition><h3>Lowest-order scope</h3><p>The explicit perturbative status of the calculation, which is not upgraded by the complete-result theorem.</p><span class="source-anchor"><code>calculationIsLowestOrderAt</code></span></article>
+          <article class="concept-entry" id="concept-all-order" data-concept-definition><h3>All-order open obligation</h3><p>An absent arbitrary-order proof accompanied only by a surmise that similar graphs extend the result.</p><span class="source-anchor"><code>arbitraryOrderProofAbsentAt</code></span></article>
+          <article class="concept-entry" id="concept-hope" data-concept-definition><h3>Hoped application</h3><p>The author expectation that the chiral mechanism may be general and useful for strong interactions.</p><span class="source-anchor"><code>strongInteractionApplicationHopedAt</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory–world grounding</h3><p>Separate claims that the theory uses the selected system and that the system represents the selected world.</p><span class="source-anchor"><code>TheoryModelGrounding</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared gauge-mass model</h3><p>The reusable compact lowest-order model retaining broken and residual directions, longitudinal response, mass generation, and qualified scope.</p><span class="source-anchor"><code>selectedGaugeFieldMassGenerationModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory, non-implications, and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares seven routes and twenty-five semantic claims. Coverage
+          interprets every atom in the paper-local framework and certifies every route
+          under its exact direct and inherited premises. Fresh local setup claims are
+          premise-free; downstream setup atoms are assembled from them and checked
+          earlier results. Implication-shaped calculations and bridges remain
+          independent until their result steps apply them.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared output</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Assumed phenomenological vacuum</td><td>—</td><td>Degenerate broken vacuum with nonzero order; mechanism assumed and unspecified</td><td><span class="status interpretation">physical assumption</span></td></tr>
+            <tr><td>Lowest-order Abelian polarization</td><td>Broken vacuum</td><td>Printed Eqs. (2)-(3), transverse response, pole shift, maintained gauge invariance</td><td><span class="status approximation">controlled approximation</span></td></tr>
+            <tr><td>Compact generator selection</td><td>Broken vacuum</td><td>Printed compact tensor and Eq. (6); broken direction massive; stabilizing direction massless</td><td><span class="status approximation">controlled approximation</span></td></tr>
+            <tr><td>Chiral Ward pseudovector</td><td>—</td><td>Pseudovector response and mass; spurious vector mass canceled</td><td><span class="status approximation">controlled approximation</span></td></tr>
+            <tr><td>Rotated-vacuum mass interpretation</td><td>Compact selection</td><td>Zero-momentum effect interpreted through rotated vacua</td><td><span class="status interpretation">interpretive inference</span></td></tr>
+            <tr><td>Qualified perturbative scope</td><td>Abelian; compact; chiral; interpretation</td><td>Lowest order, absent proof, surmise, hoped application</td><td><span class="status open">open obligation + expectation</span></td></tr>
+            <tr><td>Scoped synthesis</td><td>All six prior routes</td><td>Complete result</td><td><span class="status deduction">logical assembly</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Broken vacuum · <code>broken_vacuum_route_is_semantically_realized</code></summary><div>Certifies the compact local setup and the assumed, unspecified phenomenological vacuum assessment.</div></details>
+        <details><summary>Abelian mass · <code>abelian_mass_route_is_semantically_realized</code></summary><div>Combines the broken-vacuum result with the explicit Abelian local setup, certifies the seven calculation outputs, and retains the printed Eq. (2)-(3) formula claim.</div></details>
+        <details><summary>Compact selection · <code>compact_group_route_is_semantically_realized</code></summary><div>Combines the broken-vacuum result with the explicit compact-group local setup, retains its printed tensor/Eq. (6) claim, then certifies both massive and massless generator directions.</div></details>
+        <details><summary>Chiral mass · <code>chiral_pseudovector_route_is_semantically_realized</code></summary><div>Uses its own chiral local setup and calculation, then certifies the Ward, singularity, pseudovector, cancellation, and mass outputs.</div></details>
+        <details><summary>Rotated-vacuum interpretation · <code>rotated_vacuum_interpretation_route_is_semantically_realized</code></summary><div>Combines compact selection with the explicit zero-momentum local setup, then certifies the complete interpretation.</div></details>
+        <details><summary>Scope · <code>scope_assessment_route_is_semantically_realized</code></summary><div>Consumes all technical and interpretive branches and certifies their qualified status.</div></details>
+        <details><summary>Complete assessment · <code>complete_assessment_route_is_semantically_realized</code></summary><div>Recovers all six checked outputs from its premise map and certifies their exact complete-result conjunction.</div></details>
+
+        <h3>Selected formal non-implications</h3>
+        <p>The summary counts the independent Lean fidelity inventory. This table illustrates selected paper-local or shared-framework witnesses; it does not define that inventory.</p>
+        <table>
+          <thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead>
+          <tbody>
+            <tr><td>A degenerate broken vacuum is available</td><td>The polarization has been calculated</td><td><code>broken_vacuum_does_not_supply_polarization_calculation</code></td></tr>
+            <tr><td>The polarization is transverse</td><td>The propagator pole shift has been calculated</td><td><code>transversality_does_not_supply_mass_pole_shift</code></td></tr>
+            <tr><td>A calculation is only named</td><td>The printed Abelian and compact mass formulae</td><td><code>named_gauge_mass_calculation_does_not_supply_printed_mass_formulae</code></td></tr>
+            <tr><td>An Abelian mass has been calculated</td><td>A compact-group component mass</td><td><code>abelian_mass_does_not_supply_a_compact_group_component_mass</code></td></tr>
+            <tr><td>One generator rotates the vacuum and its field is massive</td><td>Every gauge field is massive</td><td><code>one_broken_generator_does_not_make_every_gauge_field_massive</code></td></tr>
+            <tr><td>The chiral Ward identity is available</td><td>A spurious vector mass is generated</td><td><code>chiral_ward_identity_does_not_generate_spurious_vector_mass</code></td></tr>
+            <tr><td>A lowest-order mass result is established</td><td>An arbitrary-order proof</td><td><code>lowest_order_mass_result_does_not_supply_arbitrary_order_proof</code></td></tr>
+            <tr><td>All technical routes are complete</td><td>The theory–world grounding</td><td><code>technical_completion_does_not_supply_theory_world_grounding</code></td></tr>
+            <tr><td>A model is grounded</td><td>Recovery of the omitted technical derivation</td><td><code>theory_world_grounding_does_not_reconstruct_technical_route</code></td></tr>
+          </tbody>
+        </table>
+
+        <p class="source-discipline"><strong>Finite witnesses.</strong> The broken-vacuum and transversality countermodels retain a non-null momentum, four reduced polarization components, nonzero coupling and order parameter, and the Abelian pole mass: the zero tensor is transverse but fails the displayed polarization and pole relations. The compact witness satisfies the Abelian mass formula while failing the generator-square mass relation. The chiral witness retains a nonzero broken Ward term, its longitudinal residue, a nonzero pseudovector mass, and equal-and-opposite vector and subtraction contributions, so the spurious vector mass cancels. The perturbative witness satisfies the lowest-order mass formula while carrying explicitly lowest-order, not all-order, status. The two grounding witnesses are the shared framework's completed-route/no-grounding and grounded-without-route models.</p>
+
+        <div class="logic-note">
+          <h3>Machine-checked audit boundary</h3>
+          <p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source-map structure. Exact predecessor, transitive-dependency, independent-contract, independent-initial-setup, dependent-setup, result-application, formula-retention, and certified-predecessor-consumption guards preserve proposition-level dependency directions. <code>all_routes_are_semantically_realizable</code> covers all seven routes from raw paper-local inputs. The remaining audit theorems prove that the complete result still inherits controlled approximation, interpretive inference, open obligation, and author expectation.</p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>F. Englert and R. Brout, <em>Broken Symmetry and the Mass of Gauge Vector Mesons</em>, Physical Review Letters 13 (1964), 321–323. All page locators above are stored in <code>SourceMap.lean</code>.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (31)</h3>
+            <p class="identifier-run"><code>assumed_mechanism_selects_degenerate_broken_vacuum</code><span aria-hidden="true"> · </span><code>transverse_broken_vacuum_polarization_generates_abelian_mass</code><span aria-hidden="true"> · </span><code>established_abelian_mass_retains_printed_equations_two_and_three</code><span aria-hidden="true"> · </span><code>only_gauge_fields_for_generators_rotating_vacuum_acquire_mass</code><span aria-hidden="true"> · </span><code>established_compact_selection_retains_printed_polarization_and_equation_six</code><span aria-hidden="true"> · </span><code>ward_identity_singularity_generates_pseudovector_not_spurious_vector_mass</code><span aria-hidden="true"> · </span><code>rotated_vacuum_intermediate_states_explain_zero_momentum_mass_effect</code><span aria-hidden="true"> · </span><code>lowest_order_result_retains_absent_all_order_proof_and_hoped_application</code><span aria-hidden="true"> · </span><code>complete_englert_brout_1964_logic</code><span aria-hidden="true"> · </span><code>complete_logic_and_grounding_establish_grounded_result</code><span aria-hidden="true"> · </span><code>gauge_mass_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>shared_gauge_mass_setup_recovers_compact_group_setup</code><span aria-hidden="true"> · </span><code>englert_brout_routes_make_shared_gauge_mass_route_applicable</code><span aria-hidden="true"> · </span><code>englert_brout_source_inputs_make_shared_gauge_mass_route_applicable</code><span aria-hidden="true"> · </span><code>englert_brout_source_inputs_realize_mechanistic_gauge_field_mass_generation</code><span aria-hidden="true"> · </span><code>englert_brout_source_inputs_realize_source_structural_gauge_field_mass_generation_explanation</code><span aria-hidden="true"> · </span><code>englert_brout_routes_establish_shared_gauge_field_mass_generation</code><span aria-hidden="true"> · </span><code>englert_brout_routes_establish_nonvacuous_shared_gauge_mass_generation</code><span aria-hidden="true"> · </span><code>englert_brout_routes_realize_mechanistic_gauge_field_mass_generation</code><span aria-hidden="true"> · </span><code>gauge_mass_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>englert_brout_routes_establish_grounded_shared_gauge_mass_generation</code><span aria-hidden="true"> · </span><code>grounded_englert_brout_gauge_mass_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>named_gauge_mass_calculation_does_not_supply_printed_mass_formulae</code><span aria-hidden="true"> · </span><code>broken_vacuum_does_not_supply_polarization_calculation</code><span aria-hidden="true"> · </span><code>transversality_does_not_supply_mass_pole_shift</code><span aria-hidden="true"> · </span><code>abelian_mass_does_not_supply_a_compact_group_component_mass</code><span aria-hidden="true"> · </span><code>one_broken_generator_does_not_make_every_gauge_field_massive</code><span aria-hidden="true"> · </span><code>chiral_ward_identity_does_not_generate_spurious_vector_mass</code><span aria-hidden="true"> · </span><code>lowest_order_mass_result_does_not_supply_arbitrary_order_proof</code><span aria-hidden="true"> · </span><code>technical_completion_does_not_supply_theory_world_grounding</code><span aria-hidden="true"> · </span><code>theory_world_grounding_does_not_reconstruct_technical_route</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (9)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>broken_vacuum_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>abelian_mass_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>compact_group_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>chiral_pseudovector_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>rotated_vacuum_interpretation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>scope_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (14)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>routes_have_exact_dependency_closure</code><span aria-hidden="true"> · </span><code>calculation_and_bridge_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>local_setups_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>setup_assembly_steps_name_all_selected_inputs</code><span aria-hidden="true"> · </span><code>result_steps_apply_selected_setups_and_contracts</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>abelian_result_retains_controlled_approximation</code><span aria-hidden="true"> · </span><code>interpretation_result_retains_interpretive_status</code><span aria-hidden="true"> · </span><code>scope_result_retains_open_and_expected_status</code><span aria-hidden="true"> · </span><code>complete_result_retains_approximate_interpretive_open_and_expected_inputs</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (25)</h3>
+            <p class="identifier-run"><code>brokenVacuumSetup</code><span aria-hidden="true"> · </span><code>brokenVacuumAssessment</code><span aria-hidden="true"> · </span><code>establishedBrokenVacuum</code><span aria-hidden="true"> · </span><code>abelianMassLocalSetup</code><span aria-hidden="true"> · </span><code>abelianMassSetup</code><span aria-hidden="true"> · </span><code>abelianPolarizationCalculation</code><span aria-hidden="true"> · </span><code>establishedAbelianMass</code><span aria-hidden="true"> · </span><code>printedAbelianGaugeMassFormulae</code><span aria-hidden="true"> · </span><code>compactGroupLocalSetup</code><span aria-hidden="true"> · </span><code>compactGroupSetup</code><span aria-hidden="true"> · </span><code>compactGroupCalculation</code><span aria-hidden="true"> · </span><code>establishedCompactSelection</code><span aria-hidden="true"> · </span><code>printedCompactGaugeMassFormulae</code><span aria-hidden="true"> · </span><code>chiralLocalSetup</code><span aria-hidden="true"> · </span><code>chiralSetup</code><span aria-hidden="true"> · </span><code>chiralWardCalculation</code><span aria-hidden="true"> · </span><code>establishedChiralMass</code><span aria-hidden="true"> · </span><code>interpretationLocalSetup</code><span aria-hidden="true"> · </span><code>interpretationSetup</code><span aria-hidden="true"> · </span><code>interpretationBridge</code><span aria-hidden="true"> · </span><code>establishedInterpretation</code><span aria-hidden="true"> · </span><code>scopeSetup</code><span aria-hidden="true"> · </span><code>scopeCalculation</code><span aria-hidden="true"> · </span><code>establishedScope</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (25)</h3>
+            <p class="identifier-run"><code>vacuumSetup</code><span aria-hidden="true"> · </span><code>vacuumAssessment</code><span aria-hidden="true"> · </span><code>vacuumResult</code><span aria-hidden="true"> · </span><code>abelianLocalSetup</code><span aria-hidden="true"> · </span><code>abelianSetup</code><span aria-hidden="true"> · </span><code>abelianCalculation</code><span aria-hidden="true"> · </span><code>abelianResult</code><span aria-hidden="true"> · </span><code>abelianFormulae</code><span aria-hidden="true"> · </span><code>compactLocalSetup</code><span aria-hidden="true"> · </span><code>compactSetup</code><span aria-hidden="true"> · </span><code>compactCalculation</code><span aria-hidden="true"> · </span><code>compactResult</code><span aria-hidden="true"> · </span><code>compactFormulae</code><span aria-hidden="true"> · </span><code>chiralLocalSetup</code><span aria-hidden="true"> · </span><code>chiralSetup</code><span aria-hidden="true"> · </span><code>chiralCalculation</code><span aria-hidden="true"> · </span><code>chiralResult</code><span aria-hidden="true"> · </span><code>interpretationLocalSetup</code><span aria-hidden="true"> · </span><code>interpretationSetup</code><span aria-hidden="true"> · </span><code>interpretationBridge</code><span aria-hidden="true"> · </span><code>interpretationResult</code><span aria-hidden="true"> · </span><code>scopeSetup</code><span aria-hidden="true"> · </span><code>scopeCalculation</code><span aria-hidden="true"> · </span><code>scopeResult</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (25)</h3>
+            <p class="identifier-run"><code>stateBrokenVacuumSetup</code><span aria-hidden="true"> · </span><code>assessBrokenVacuum</code><span aria-hidden="true"> · </span><code>establishBrokenVacuum</code><span aria-hidden="true"> · </span><code>stateAbelianLocalSetup</code><span aria-hidden="true"> · </span><code>assembleAbelianSetup</code><span aria-hidden="true"> · </span><code>calculateAbelianPolarization</code><span aria-hidden="true"> · </span><code>establishAbelianMass</code><span aria-hidden="true"> · </span><code>retainPrintedAbelianFormulae</code><span aria-hidden="true"> · </span><code>stateCompactLocalSetup</code><span aria-hidden="true"> · </span><code>assembleCompactSetup</code><span aria-hidden="true"> · </span><code>calculateCompactSelection</code><span aria-hidden="true"> · </span><code>establishCompactSelection</code><span aria-hidden="true"> · </span><code>retainPrintedCompactFormulae</code><span aria-hidden="true"> · </span><code>stateChiralLocalSetup</code><span aria-hidden="true"> · </span><code>assembleChiralSetup</code><span aria-hidden="true"> · </span><code>calculateChiralWardRoute</code><span aria-hidden="true"> · </span><code>establishChiralMass</code><span aria-hidden="true"> · </span><code>stateInterpretationLocalSetup</code><span aria-hidden="true"> · </span><code>assembleInterpretationSetup</code><span aria-hidden="true"> · </span><code>interpretRotatedVacuum</code><span aria-hidden="true"> · </span><code>establishInterpretation</code><span aria-hidden="true"> · </span><code>assembleScopeSetup</code><span aria-hidden="true"> · </span><code>assessScope</code><span aria-hidden="true"> · </span><code>establishScope</code><span aria-hidden="true"> · </span><code>combineCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (7)</h3>
+            <p class="identifier-run"><code>brokenVacuum</code><span aria-hidden="true"> · </span><code>abelianMassGeneration</code><span aria-hidden="true"> · </span><code>compactGroupSelection</code><span aria-hidden="true"> · </span><code>chiralPseudovectorMass</code><span aria-hidden="true"> · </span><code>rotatedVacuumInterpretation</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>completeAssessment</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (7)</h3>
+            <p class="identifier-run"><code>assumedPhenomenologicalVacuum</code><span aria-hidden="true"> · </span><code>lowestOrderAbelianPolarization</code><span aria-hidden="true"> · </span><code>compactGeneratorSelection</code><span aria-hidden="true"> · </span><code>chiralWardPseudovector</code><span aria-hidden="true"> · </span><code>rotatedVacuumMassInterpretation</code><span aria-hidden="true"> · </span><code>qualifiedPerturbativeScope</code><span aria-hidden="true"> · </span><code>scopedSynthesis</code></p>
+          </div>
+        </div>
+      </details>
+          <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="brokenVacuum">
+        <h3 data-route-field="identifier"><code>brokenVacuum</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>assumedPhenomenologicalVacuum</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateBrokenVacuumSetup</code>, <code>assessBrokenVacuum</code>, <code>establishBrokenVacuum</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>vacuumResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="abelianMassGeneration">
+        <h3 data-route-field="identifier"><code>abelianMassGeneration</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>lowestOrderAbelianPolarization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>brokenVacuum</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateAbelianLocalSetup</code>, <code>assembleAbelianSetup</code>, <code>calculateAbelianPolarization</code>, <code>establishAbelianMass</code>, <code>retainPrintedAbelianFormulae</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>abelianResult</code>, <code>abelianFormulae</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="compactGroupSelection">
+        <h3 data-route-field="identifier"><code>compactGroupSelection</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>compactGeneratorSelection</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>brokenVacuum</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCompactLocalSetup</code>, <code>assembleCompactSetup</code>, <code>calculateCompactSelection</code>, <code>establishCompactSelection</code>, <code>retainPrintedCompactFormulae</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>compactResult</code>, <code>compactFormulae</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="chiralPseudovectorMass">
+        <h3 data-route-field="identifier"><code>chiralPseudovectorMass</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>chiralWardPseudovector</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateChiralLocalSetup</code>, <code>assembleChiralSetup</code>, <code>calculateChiralWardRoute</code>, <code>establishChiralMass</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>chiralResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="rotatedVacuumInterpretation">
+        <h3 data-route-field="identifier"><code>rotatedVacuumInterpretation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>rotatedVacuumMassInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>compactGroupSelection</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateInterpretationLocalSetup</code>, <code>assembleInterpretationSetup</code>, <code>interpretRotatedVacuum</code>, <code>establishInterpretation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>interpretationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scopeAssessment">
+        <h3 data-route-field="identifier"><code>scopeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedPerturbativeScope</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>abelianMassGeneration</code>, <code>compactGroupSelection</code>, <code>chiralPseudovectorMass</code>, <code>rotatedVacuumInterpretation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleScopeSetup</code>, <code>assessScope</code>, <code>establishScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeAssessment">
+        <h3 data-route-field="identifier"><code>completeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>scopedSynthesis</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>brokenVacuum</code>, <code>abelianMassGeneration</code>, <code>compactGroupSelection</code>, <code>chiralPseudovectorMass</code>, <code>rotatedVacuumInterpretation</code>, <code>scopeAssessment</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>combineCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong> This edition translates
+      proposition-valued Lean content into expository physics prose while preserving
+      the assumed vacuum, route-specific lowest-order calculations, generator
+      selection, retained printed formulae, interpretive status, absent all-order
+      proof, and hoped application.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/EnglertBrout1964.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/EnglertBrout1964/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/EnglertBrout1964/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-vacuum","label":"Assumption: broken vacuum","terms":["phenomenological broken vacuum","assumed broken vacuum","degenerate vacuum"]},
+      {"target":"concept-orthogonal","label":"Mode: zero momentum","terms":["orthogonal zero-momentum mode","orthogonal-mode propagator","zero-momentum pole"]},
+      {"target":"concept-polarization","label":"Calculation: polarization","terms":["broken-vacuum polarization","transverse polarization","polarization calculation"]},
+      {"target":"concept-gauge-mass","label":"Result: gauge-field mass","terms":["gauge-field mass generation","Abelian mass generation","generated mass"]},
+      {"target":"concept-selection","label":"Result: generator selection","terms":["generator selection rule","compact-group selection","rotating-generator field"]},
+      {"target":"concept-ward","label":"Calculation: chiral Ward route","terms":["chiral Ward route","Ward identity","longitudinal vertex singularity"]},
+      {"target":"concept-pseudovector","label":"Result: pseudovector mass","terms":["pseudovector mass result","pseudovector mass","spurious vector mass"]},
+      {"target":"concept-rotated","label":"Interpretation: rotated vacua","terms":["rotated-vacuum interpretation","rotated vacua","rotated-vacuum intermediate states"]},
+      {"target":"concept-lowest","label":"Scope: lowest order","terms":["lowest-order scope","lowest order","controlled lowest-order"]},
+      {"target":"concept-all-order","label":"Open issue: all orders","terms":["all-order open obligation","arbitrary-order proof","all-order validity"]},
+      {"target":"concept-hope","label":"Expectation: application","terms":["hoped application","strong-interaction application","strong-interaction relevance"]},
+      {"target":"concept-grounding","label":"Semantics: grounding","terms":["theory–world grounding","physical grounding","theory use and world representation"]},
+      {"target":"concept-shared","label":"Framework: gauge mass","terms":["shared gauge-mass model","shared gauge-field-mass theorem","reusable model"]},
+      {"target":"eq-vacuum","label":"Equation 1: vacuum assumption","terms":["nonzero order parameter","mechanism remains unspecified"]},
+      {"target":"eq-abelian","label":"Equations 2-3: Abelian tensor and mass","terms":["printed Abelian polarization","gauge-field pole shift","gauge invariance maintained"]},
+      {"target":"eq-selection","label":"Compact tensor and equation 6","terms":["printed compact polarization","stabilizing generator","rotates vacuum"]},
+      {"target":"eq-chiral","label":"Equation 4: chiral route","terms":["nonzero pseudovector polarization","vector mass cancels"]},
+      {"target":"eq-rotated-vacuum","label":"Equation 5: interpretation","terms":["zero-momentum effect","propagator connects rotated vacua"]},
+      {"target":"eq-scope","label":"Equation 6: scope","terms":["qualified perturbative scope","all-order surmise"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

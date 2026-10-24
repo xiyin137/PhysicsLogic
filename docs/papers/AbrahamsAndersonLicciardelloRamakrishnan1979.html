@@ -1,0 +1,1289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A human-readable reconstruction of the logical structure encoded in the PhysicsLogic formalization of the 1979 scaling theory of localization.">
+  <title>Scaling Theory of Localization — The Logical Anatomy of One-Parameter Scaling</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 003</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Disordered electronic systems</p>
+      <h1>Scaling Theory of Localization</h1>
+      <p class="subtitle">
+        Absence of quantum diffusion in two dimensions: the logical anatomy
+        of the one-parameter scaling argument
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> E. Abrahams, P. W. Anderson, D. C. Licciardello, and T. V. Ramakrishnan</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.AbrahamsAndersonLicciardelloRamakrishnan1979</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Central conclusion</span>
+          <span class="meta-value">Within the stated scaling assumptions, two-dimensional conductance flows to zero and no true metallic phase remains</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">9 routes · 2 dimensional branches · 1 explicitly qualified synthesis</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization begins with a finite disordered hypercube and
+          defines a dimensionless Thouless number from the sensitivity of its
+          energy levels to a boundary-condition change. That number is treated
+          as proportional to finite-sample conductance, while its exact
+          equivalence to a Kubo–Greenwood conductance and its distinction from
+          macroscopic conductivity remain explicit. The paper’s central
+          physical hypothesis then asserts that, beyond the mean free path,
+          block composition and scale evolution depend on this one number
+          alone. Localized, Ohmic, and weak-localization calculations supply
+          asymptotic information, but continuity and monotonicity of the beta
+          function enter separately as physical assumptions. Under that
+          contract, the three-dimensional flow has an unstable critical point.
+          With the separate continued-trajectory premise, the negative
+          two-dimensional flow drives conductance to zero. A controlled extrapolation gives a
+          logarithmic-to-exponential crossover. The final Lean result preserves
+          the paper’s own limits: the one-parameter hypothesis is not derived
+          microscopically, the conductance equivalence and mean-free-path issue
+          remain open, the critical data are not exact, and unconditional
+          infinite-volume localization is not claimed.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical claim, dependency,
+        qualification, equation, and source locator in this edition is taken
+        only from <code>AbrahamsAndersonLicciardelloRamakrishnan1979.lean</code>,
+        <code>AbrahamsAndersonLicciardelloRamakrishnan1979/SourceMap.lean</code>,
+        and <code>AbrahamsAndersonLicciardelloRamakrishnan1979/Coverage.lean</code>.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#setting">2 · Setting</a>
+      <a href="#boundary-sensitivity">3 · Finite scale</a>
+      <a href="#one-parameter-flow">4 · Scaling flow</a>
+      <a href="#actual-scale-flow">4a · Actual scale derivative</a>
+      <a href="#asymptotics">5 · Asymptotics</a>
+      <a href="#three-dimensions">6 · Three dimensions</a>
+      <a href="#two-dimensions">7 · Two dimensions</a>
+      <a href="#crossover">8 · Crossover</a>
+      <a href="#scope">9 · Scope</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>The celebrated two-dimensional conclusion is the end of a conditional route</h2>
+        </div>
+
+        <p class="lead dropcap">
+          The formalization does not treat “all states localize in two
+          dimensions” as a primitive fact. It builds a finite-scale observable,
+          introduces a one-parameter composition hypothesis, imports
+          asymptotic calculations, and adds regularity assumptions before the
+          dimensional conclusions can be drawn. The two-dimensional limiting
+          conclusion also requires continuation to all future scales. A separate
+          scope route then records exactly what remains unresolved.
+        </p>
+
+        <p>
+          The shared framework now records why this route explains its
+          dimensional-flow conclusion. A typed analytic source derivation
+          retains the finite-hypercube conductance identification, equations
+          (4)-(5) block composition, equations (6)-(9) asymptotics, the
+          regularity assumptions, equations (10)-(16) dimensional analysis,
+          and the qualified scope. Executing those premises produces the
+          negative two-dimensional branch and three-dimensional unstable
+          separator directly. The source-facing adapter accepts those
+          components separately rather than a terminal paper result. The
+          explanation does not assume the completed
+          scaling result and does not turn the one-parameter hypothesis into a
+          microscopic derivation or an infinite-volume localization theorem.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary">
+            <strong>Finite-scale identification</strong>
+            <span>boundary sensitivity / mean level spacing · qualified conductance interpretation</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node entropy">
+            <strong>One-parameter flow</strong>
+            <span>block composition depends only on the Thouless number · β is its logarithmic scale derivative</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node mode">
+            <strong>Asymptotics and regular topology</strong>
+            <span>localized and diffusive limits · weak-localization correction · assumed continuity and monotonicity</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-columns">
+            <div class="route-branch">
+              <div class="route-node extension">
+                <strong>Three dimensions</strong>
+                <span>unstable zero · mobility edge · critical exponent relations · no conductivity jump</span>
+              </div>
+            </div>
+            <div class="route-branch">
+              <div class="route-node extension">
+                <strong>Two dimensions</strong>
+                <span>β &lt; 0 · conductance flows to zero · no true metal · logarithmic-to-exponential crossover</span>
+              </div>
+            </div>
+          </div>
+          <div class="route-independent">
+            <div class="route-node">
+              <strong>Qualified synthesis</strong>
+              <span>all eight substantive outputs retained together with unresolved equivalence, cutoff, and exactness questions</span>
+            </div>
+          </div>
+          <figcaption id="route-caption">
+            Figure 1. The nine source-mapped routes. The dimensional branches
+            share the finite-scale, flow, asymptotic, and topology routes. The
+            crossover depends specifically on the two-dimensional branch; the
+            final assessment depends on every route.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic status of the essential transitions</caption>
+          <thead>
+            <tr><th>Transition</th><th>Status retained by the source map</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Boundary sensitivity to finite-scale conductance</td><td><span class="status paper-derivation">qualified paper derivation</span></td></tr>
+            <tr><td>One-parameter block composition</td><td><span class="status principle">physical hypothesis</span></td></tr>
+            <tr><td>Localized, Ohmic, and weak-localization limits</td><td><span class="status approximation">controlled approximation</span></td></tr>
+            <tr><td>Continuity and monotonicity of β</td><td><span class="status principle">physical regularity assumptions</span></td></tr>
+            <tr><td>Three-dimensional critical relations</td><td><span class="status approximation">controlled approximation</span></td></tr>
+            <tr><td>Two-dimensional negative flow</td><td><span class="status paper-derivation">conditional paper derivation</span></td></tr>
+            <tr><td>Logarithmic-to-exponential crossover</td><td><span class="status approximation">controlled extrapolation</span></td></tr>
+            <tr><td>Final limits on the claim</td><td><span class="status open">open obligations</span></td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note">
+          <h3>What Lean checks</h3>
+          <p>
+            Lean proves that each declared route follows from its explicit
+            proposition-valued inputs and that the final result is their exact
+            conjunction. It does not derive the scaling hypothesis,
+            perturbative asymptotics, continuity, monotonicity, critical
+            calculation, or crossover calculation from microscopic disorder.
+          </p>
+        </div>
+      </section>
+
+      <section id="setting">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>A finite disordered hypercube supplies the scale-dependent observable</h2>
+        </div>
+
+        <p>
+          The paper-local <code>Framework</code> keeps the disordered system,
+          finite sample, scales, boundary conditions, spectral data,
+          conductance data, beta function, dimensional labels, critical data,
+          and physical regimes as separate objects. Their physical relations
+          are proposition-valued: the structure stores no proof of scaling and
+          no desired conclusion.
+        </p>
+
+        <div class="two-column">
+          <div>
+            <h3>Finite-sample ingredients</h3>
+            <table>
+              <thead><tr><th>Object</th><th>Role</th></tr></thead>
+              <tbody>
+                <tr><td>Finite hypercube</td><td>Zero-temperature disordered sample</td></tr>
+                <tr><td>Periodic / antiperiodic boundary</td><td>Controlled boundary replacement</td></tr>
+                <tr><td>Boundary energy shift</td><td>Spectral sensitivity to that replacement</td></tr>
+                <tr><td>Mean level spacing</td><td>Local spectral normalization</td></tr>
+                <tr><td>Boundary curvature</td><td>Alternative when individual levels cannot be matched</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <h3>Scaling ingredients</h3>
+            <table>
+              <thead><tr><th>Object</th><th>Role</th></tr></thead>
+              <tbody>
+                <tr><td>Thouless number <em>g</em></td><td>Dimensionless finite-scale variable</td></tr>
+                <tr><td>Block-composition law</td><td>Scale transformation of coupled blocks</td></tr>
+                <tr><td>β function</td><td>Logarithmic scale flow of <em>g</em></td></tr>
+                <tr><td>Critical conductance</td><td>Candidate unstable zero in three dimensions</td></tr>
+                <tr><td>Crossover / localization length</td><td>Two-dimensional long-distance scales</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>Regimes remain explicit</h3>
+        <table>
+          <thead><tr><th>Lean regime</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><code>finiteSampleRegime</code></td><td>Boundary-sensitivity calculation</td></tr>
+            <tr><td><code>scalingRegime</code></td><td>Scale beyond the mean free path and one-parameter composition</td></tr>
+            <tr><td><code>localizedRegime</code></td><td>Small-conductance exponential-localization asymptotic</td></tr>
+            <tr><td><code>diffusiveRegime</code></td><td>Ohmic and weak-localization asymptotics</td></tr>
+            <tr><td><code>criticalRegime</code></td><td>Three-dimensional fixed-point linearization</td></tr>
+            <tr><td><code>twoDimensionalRegime</code></td><td>Negative flow and crossover conclusion</td></tr>
+            <tr><td><code>experimentalRegime</code></td><td>Limited comparison of crossover with a sharp mobility edge</td></tr>
+          </tbody>
+        </table>
+
+        <aside class="notation-strip" aria-labelledby="notation-title">
+          <h3 id="notation-title">Notation at a glance</h3>
+          <dl>
+            <div><dt><em>L</em></dt><dd>observation length scale</dd></div>
+            <div><dt>δE</dt><dd>energy-level shift under boundary replacement</dd></div>
+            <div><dt>Δ</dt><dd>mean level spacing</dd></div>
+            <div><dt><em>g</em></dt><dd>Thouless number / finite-scale dimensionless conductance variable</dd></div>
+            <div><dt>β(<em>g</em>)</dt><dd>logarithmic scale derivative of <em>g</em></dd></div>
+            <div><dt><em>g</em><sub>c</sub></dt><dd>three-dimensional critical conductance</dd></div>
+            <div><dt>ν</dt><dd>localization exponent, related to the inverse beta slope</dd></div>
+            <div><dt><em>L</em><sub>×</sub></dt><dd>two-dimensional crossover length</dd></div>
+            <div><dt>ξ</dt><dd>localization length, of order <em>L</em><sub>×</sub></dd></div>
+          </dl>
+        </aside>
+      </section>
+
+      <section id="boundary-sensitivity">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>Boundary sensitivity defines a qualified finite-scale conductance</h2>
+        </div>
+
+        <p class="lead">
+          Replace periodic boundary conditions by antiperiodic ones and measure
+          how the spectrum moves. Dividing the characteristic shift by the mean
+          level spacing defines the Thouless number. If corresponding levels
+          cannot be tracked, the calculation uses boundary-phase curvature
+          instead of a direct level-by-level shift.
+        </p>
+
+        <div class="equation" id="eq-thouless-number">
+          g(L) = ΔE(L)/(dE(L)/dN) = G(L)/(e<sup>2</sup>/(2ℏ)).
+          <span class="condition">the paper's equation (3), retained as a value-level formula</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="proof-chain" aria-label="Boundary-sensitivity identification">
+          <div class="proof-step">
+            <span class="eyebrow">finite sample</span>
+            <strong>Choose a disordered hypercube at zero temperature</strong>
+            <p>The observation scale exceeds the microscopic scale.</p>
+          </div>
+          <div class="chain-arrow" aria-hidden="true">→</div>
+          <div class="proof-step">
+            <span class="eyebrow">spectral response</span>
+            <strong>Change the spatial boundary condition</strong>
+            <p>Compute a level shift or the corresponding curvature.</p>
+          </div>
+          <div class="chain-arrow" aria-hidden="true">→</div>
+          <div class="proof-step">
+            <span class="eyebrow">dimensionless ratio</span>
+            <strong>Normalize by the mean level spacing</strong>
+            <p>The result is proportional to finite-sample conductance.</p>
+          </div>
+        </div>
+
+        <div class="equation" id="eq-conductance-identification">
+          g<sub>Thouless</sub>(L) ∝ g<sub>finite sample</sub>(L),
+          &nbsp;&nbsp;
+          g<sub>finite sample</sub>(L) ≠ σ<sub>macroscopic</sub>.
+          <span class="condition">a proportional identification, not an exact equality theorem</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p class="precision-note">
+          The Lean output deliberately stops short of exact Kubo–Greenwood
+          equivalence. <code>BoundarySensitivityCalculation</code> records both
+          the useful proportionality and the statement that the precise
+          equivalence has not been proved. Finite-scale conductance is also
+          kept distinct from macroscopic conductivity.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title">
+            <span>Finite-scale identification theorem</span>
+            <span class="status deduction">Lean checked</span>
+          </div>
+          <p>
+            Given the finite-hypercube setup and the boundary-sensitivity
+            calculation, the formalization establishes the Thouless-number
+            definition, proportional finite-conductance interpretation, the
+            finite/macroscopic distinction, and the unresolved exact
+            equivalence as one qualified result. A separate checked projection
+            retains the literal equation-(3) equality instead of replacing it
+            by the name of that result.
+          </p>
+          <span class="source-anchor"><code>boundary_sensitivity_establishes_qualified_conductance_identification</code> · <code>boundary_sensitivity_retains_equation_three_formula</code></span>
+        </div>
+
+        <details class="audit-disclosure">
+          <summary>
+            <span class="audit-kicker">Formal audit</span>
+            <strong>Exact contract of the identification route</strong>
+          </summary>
+          <div class="audit-content">
+            <ol class="assumption-list">
+              <li><code>FiniteHypercubeSetup</code> supplies disorder, zero temperature, finite size, scale separation from the microscopic scale, and both boundary conditions.</li>
+              <li><code>BoundarySensitivityCalculation</code> supplies the energy shift, curvature fallback, level spacing, ratio definition, proportionality, finite/macroscopic distinction, the two explicit non-establishment statements, and the value-level equation-(3) readout.</li>
+              <li><code>ScalingFlowFormulaReadout</code> keeps the real-valued shift, spacing, conductance, and Thouless-number families separate from the abstract paper objects until explicit representation propositions are supplied.</li>
+              <li>The checked theorem only composes those outputs; it does not strengthen proportionality into equality.</li>
+            </ol>
+            <span class="source-anchor">pp. 673–674 · ideas (I) and equations (2)–(3)</span>
+          </div>
+        </details>
+      </section>
+
+      <section id="one-parameter-flow">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>One-parameter scaling is the central physical hypothesis</h2>
+        </div>
+
+        <p class="lead">
+          The scaling regime begins only after the observation scale exceeds
+          the mean free path. The paper then hypothesizes that the Thouless
+          number determines the effective coupling between blocks and that the
+          blocked system follows a trajectory with no additional running
+          parameter.
+        </p>
+
+        <div class="postulate-grid">
+          <article class="postulate" id="concept-block-composition" data-concept-definition>
+            <span class="pnum">1</span>
+            <h3>Block coupling</h3>
+            <p>The Thouless number controls the coupling-to-level-granularity ratio of the finite blocks.</p>
+          </article>
+          <article class="postulate" id="concept-one-parameter" data-concept-definition>
+            <span class="pnum">2</span>
+            <h3>Single running variable</h3>
+            <p>The block-composition trajectory is determined by <em>g</em> alone.</p>
+          </article>
+          <article class="postulate" id="concept-beta-function" data-concept-definition>
+            <span class="pnum">3</span>
+            <h3>Logarithmic flow</h3>
+            <p>The beta function is defined as the logarithmic derivative of <em>g</em> with scale.</p>
+          </article>
+          <article class="postulate" id="concept-not-microscopic" data-concept-definition>
+            <span class="pnum">!</span>
+            <h3>No microscopic derivation</h3>
+            <p>The one-parameter hypothesis is explicitly not claimed to follow from a microscopic theorem.</p>
+          </article>
+        </div>
+
+        <div class="equation" id="eq-block-flow">
+          g(bL) = f(b, g(L)).
+          <span class="condition">the paper's equation (4), with the blocked scale retained explicitly</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="equation" id="eq-beta-definition">
+          d ln g(L) / d ln L = β(g(L)).
+          <span class="condition">the paper's equation (5), with an actual derivative of the calibrated positive Thouless number</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title">
+            <span>One-parameter flow theorem</span>
+            <span class="status deduction">Lean checked composition</span>
+          </div>
+          <p>
+            Once the finite-scale identification, beyond-mean-free-path setup,
+            and one-parameter composition hypothesis are supplied, Lean
+            establishes the block law, the single-parameter trajectory, and
+            the beta-function definition together. The established result
+            retains equations (4)-(5), including calibration to a positive
+            conductance curve and its actual logarithmic derivative.
+          </p>
+          <span class="source-anchor"><code>block_composition_establishes_one_parameter_flow</code> · <code>one_parameter_composition_retains_equations_four_and_five_formula</code> · <code>source_inputs_expose_equations_three_through_five</code></span>
+        </div>
+
+        <p class="precision-note">
+          The source-map audit proves that this result still relies on a
+          <span class="status principle">physical principle</span>. The countermodel
+          theorem <code>block_composition_does_not_prove_microscopic_one_parameter_scaling</code>
+          prevents a composition law from being misreported as its own
+          microscopic derivation.
+        </p>
+
+        <details class="audit-disclosure">
+          <summary>
+            <span class="audit-kicker">Formal audit</span>
+            <strong>Inputs and exact output of the flow route</strong>
+          </summary>
+          <div class="audit-content">
+            <p>
+              <code>OneParameterScalingSetup</code> contains the qualified
+              finite-scale conductance identification and the assertion that
+              the observation scale exceeds the mean free path.
+              <code>OneParameterCompositionHypothesis</code> then supplies the
+              block coupling, block composition, one-parameter trajectory, and
+              logarithmic beta definition, while explicitly negating a
+              microscopic derivation. Its separate formula output retains
+              <code>g(b L) = f(b, g(L))</code> and
+              <code>d ln g(L)/d ln L = beta(g(L))</code>. The first is a block
+              equality; the second is a <code>HasDerivAt</code> assertion
+              about the calibrated curve, not an independently assigned
+              derivative value.
+            </p>
+            <span class="source-anchor">p. 674 · ideas (II)–(III) and equations (4)–(5)</span>
+          </div>
+        </details>
+      </section>
+
+      <section id="actual-scale-flow">
+        <div class="section-head"><span class="section-number">04a</span><h2>An actual derivative does not supply an infinite-scale continuation</h2></div>
+        <p class="lead">The beta relation is an actual derivative of the calibrated positive Thouless number.</p>
+        <div class="equation" id="eq-actual-log-trajectory">
+          t = ln L, &nbsp; g(t) = exp u(t) &gt; 0,
+          &nbsp; du/dt = beta(g(t)).
+          <span class="condition"><code>EquationFiveBetaDefinitionAt</code> identifies the selected Thouless readout with this same curve.</span>
+        </div>
+        <p>Continuation to every future logarithmic scale is a separate physical premise.</p>
+        <div class="equation" id="eq-continued-negative-bound">
+          beta(g) &lt; 0 for every g &gt; 0, &nbsp; beta monotone on g &gt; 0,
+          <br>and the actual flow equation for every t &ge; t<sub>0</sub>
+          <br>&rArr; u(t) &le; u(t<sub>0</sub>) + beta(g(t<sub>0</sub>))(t - t<sub>0</sub>).
+          <span class="condition">A negative monotone beta function and that continuation imply a zero large-scale conductance.</span>
+        </div>
+        <p><code>TwoDimensionalContinuumInputsAt</code> supplies the continuation, monotonicity, and two-dimensional readout calibration. The zero limit and exclusion of a persistent positive response are derived, not stored as output flags. This two-dimensional premise is not added to the independent three-dimensional route.</p>
+        <div class="logic-note warning">
+          <h3>Three constructed controls</h3>
+          <p>The positive curve <code>g(t) = exp(-exp t)</code> realizes the calibrated block and beta relations and tends to zero. A frozen positive conductance retains the energy and block relations but cannot have an independently assigned nonzero beta derivative. Finally, <code>g(t) = 1 - t</code> on <code>0 &le; t &lt; 1</code> realizes a negative monotone inverse-conductance beta, but this finite branch does not supply the flow equation on every future scale.</p>
+          <p>A finite positive branch need not continue to all scales. The constructed controls are not microscopic Anderson models.</p>
+        </div>
+        <span class="source-anchor"><code>the_calibrated_source_shaped_flow_has_a_zero_large_scale_limit</code> · <code>positive_conductance_and_blocking_do_not_supply_a_fictitious_beta_derivative</code> · <code>a_finite_positive_branch_does_not_supply_global_continuation</code> · <code>continuation_is_local_to_the_two_dimensional_deduction</code></span>
+      </section>
+
+      <section id="asymptotics">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>Asymptotic calculations do not determine the global flow without regularity assumptions</h2>
+        </div>
+
+        <p class="lead">
+          The calculation supplies three pieces of asymptotic information: an
+          exponentially localized small-conductance regime, Ohmic scaling in
+          the diffusive regime, and a leading weak-localization correction in
+          two dimensions. These are controlled calculations, not a microscopic
+          proof of the full beta function.
+        </p>
+
+        <div class="two-column">
+          <article class="argument-rail" id="concept-localized-asymptotic" data-concept-definition>
+            <h3>Localized side</h3>
+            <div class="legend"><span class="status approximation">controlled approximation</span></div>
+            <p>
+              Exponential localization supplies the small-<em>g</em> behavior
+              and its corresponding localized beta asymptotic.
+            </p>
+          </article>
+          <article class="argument-rail" id="concept-diffusive-asymptotic" data-concept-definition>
+            <h3>Diffusive side</h3>
+            <div class="legend"><span class="status approximation">controlled approximation</span></div>
+            <p>
+              Ohmic conductance scaling supplies the large-<em>g</em> behavior;
+              the two-dimensional calculation also retains the leading
+              weak-localization correction.
+            </p>
+          </article>
+        </div>
+
+        <div class="equation" id="eq-large-beta-limit">
+          lim<sub>g→∞</sub> β<sub>d</sub>(g) = d − 2.
+          <span class="condition">equation (6), retained as a large-conductance limit</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="equation" id="eq-small-beta-asymptotic">
+          lim<sub>g→0</sub> β<sub>d</sub>(g) = ln[g/g<sub>a</sub>(d)].
+          <span class="condition">equation (7), encoded as a positive-side vanishing-difference asymptotic</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="equation" id="eq-locator-series">
+          β = ln(g/g<sub>a</sub>)[1 + αg + ~g<sup>2</sup> + ···].
+          <span class="condition">equation (8), with an explicit quadratic-order remainder family</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="equation" id="eq-large-g-series">
+          dg/d ln L = g(d − 2 − α/g + ···).
+          <span class="condition">equation (9), with an explicit inverse-square remainder family</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>
+          The formalization does not turn those ellipses into a hidden closed
+          formula. <code>AsymptoticFormulaReadout</code> carries the selected
+          dimension, reference conductance, positive first correction, two
+          remainder families, and logarithmic-scale derivative. The remainder
+          quotients have explicit <code>Filter.Tendsto</code> limits, while the
+          paper's equation-(7) relation is one-sided because its logarithmic
+          right side diverges as <em>g</em> tends to zero.
+        </p>
+
+        <p>
+          To connect those ends into a global flow, the paper separately
+          assumes that β is continuous in both two and three dimensions and
+          monotone as a function of conductance. Neither property is recorded
+          as a microscopic theorem.
+        </p>
+
+        <div class="postulate-grid">
+          <article class="postulate" id="concept-continuity" data-concept-definition>
+            <span class="pnum">C</span>
+            <h3>Continuity</h3>
+            <p>β is continuous across the scaling regimes in two and three dimensions.</p>
+            <span class="status principle">assumption</span>
+          </article>
+          <article class="postulate" id="concept-monotonicity" data-concept-definition>
+            <span class="pnum">M</span>
+            <h3>Monotonicity</h3>
+            <p>β varies monotonically with the Thouless number in both dimensions.</p>
+            <span class="status principle">assumption</span>
+          </article>
+          <article class="postulate">
+            <span class="pnum">∅</span>
+            <h3>No built-in cusp</h3>
+            <p>The topology calculation excludes a cusp inserted by hand.</p>
+            <span class="status paper-derivation">paper derivation</span>
+          </article>
+          <article class="postulate">
+            <span class="pnum">0</span>
+            <h3>Fixed-point singularities</h3>
+            <p>Allowed singular behavior is restricted to fixed points.</p>
+            <span class="status paper-derivation">paper derivation</span>
+          </article>
+        </div>
+
+        <div class="equation" id="eq-topology-contract">
+          asymptotic limits + continuity + monotonicity
+          &nbsp;⟹&nbsp;
+          regular β-flow topology.
+          <span class="condition">the implication is conditional on both regularity assumptions</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title">
+            <span>Regular-flow topology theorem</span>
+            <span class="status deduction">Lean checked</span>
+          </div>
+          <p>
+            The asymptotic route and the separately supplied continuity,
+            monotonicity, no-cusp, and fixed-point conditions establish the
+            regular topology used by both dimensional branches.
+          </p>
+          <span class="source-anchor"><code>physical_asymptotics_establish_localized_and_diffusive_limits</code> · <code>physical_asymptotics_retain_equations_six_through_nine_formula</code> · <code>asymptotic_source_inputs_expose_equations_six_through_nine</code> · <code>continuity_and_monotonicity_establish_regular_flow_topology</code></span>
+        </div>
+
+        <div class="logic-note warning">
+          <h3>The endpoints do not determine the interpolation</h3>
+          <p>
+            The countermodels explicitly show that localized and diffusive
+            asymptotics do not force continuity, and continuity does not force
+            monotonicity. These are logically independent additions to the
+            scaling argument.
+          </p>
+        </div>
+      </section>
+
+      <section id="three-dimensions">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>Three dimensions: an unstable zero separates the two flow directions</h2>
+        </div>
+
+        <p class="lead">
+          Applied in three dimensions, the regular beta-function topology and
+          the critical calculation produce an unstable zero at a critical
+          conductance. That separator is interpreted as a mobility edge. The
+          beta function is then linearized near the zero to obtain relations
+          among its slope, the localization exponent, and the conductivity
+          exponent.
+        </p>
+
+        <div class="equation" id="eq-critical-zero">
+          β(g<sub>c</sub>) = 0,
+          &nbsp;&nbsp;
+          g &lt; g<sub>c</sub> → localized flow,
+          &nbsp;&nbsp;
+          g &gt; g<sub>c</sub> → diffusive flow.
+          <span class="condition">the zero is unstable and signals the three-dimensional mobility edge</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="equation" id="eq-critical-exponents">
+          β(g) linearized near g<sub>c</sub>,
+          &nbsp;&nbsp;
+          ν = 1 / (beta slope),
+          &nbsp;&nbsp;
+          conductivity exponent follows its scaling relation with ν and dimension.
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>
+          The calculation also excludes a discontinuous jump of the
+          three-dimensional conductivity to zero at the mobility edge. The
+          result is continuous critical scaling, but the formalization does not
+          label the critical point or exponents as exact.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title">
+            <span>Three-dimensional criticality theorem</span>
+            <span class="status approximation">conditional on controlled calculation</span>
+          </div>
+          <p>
+            Given regular flow topology and the explicit critical calculation,
+            Lean establishes the unstable zero, its mobility-edge reading, the
+            inverse-slope localization-exponent relation, and the conductivity
+            scaling relation.
+          </p>
+          <span class="source-anchor"><code>regular_flow_establishes_three_dimensional_unstable_fixed_point</code></span>
+        </div>
+
+        <details class="audit-disclosure">
+          <summary>
+            <span class="audit-kicker">Formal audit</span>
+            <strong>Three-dimensional calculation outputs</strong>
+          </summary>
+          <div class="audit-content">
+            <p>
+              <code>ThreeDimensionalCriticalCalculation</code> supplies the
+              unstable zero, mobility-edge bridge, beta linearization,
+              inverse-slope relation, conductivity-exponent relation, and the
+              absence of a conductivity jump. The source map marks this route
+              as a <span class="status approximation">controlled approximation</span>.
+              <code>ScopeAssessment</code> separately records that the critical
+              point and exponents are not established as exact.
+            </p>
+            <span class="source-anchor">p. 675 · equations (10)–(14)</span>
+          </div>
+        </details>
+      </section>
+
+      <section id="two-dimensions">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>Two dimensions: negative β drives the conductance toward zero</h2>
+        </div>
+
+        <p class="lead">
+          The two-dimensional route applies the same asymptotics and assumed
+          regular flow shape. Its calculational output is stronger than a
+          perturbative correction at one conductance: β remains negative
+          at every positive conductance. A separate continued-trajectory
+          premise licenses the large-scale deduction.
+        </p>
+
+        <div class="equation" id="eq-negative-beta">
+          β<sub>2D</sub>(g) &lt; 0
+          &nbsp;for every g &gt; 0, with monotonicity and continuation to every future logarithmic scale&nbsp;
+          ⟹
+          g(L) → 0 as L grows.
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="proof-chain" aria-label="Two-dimensional conclusion">
+          <div class="proof-step">
+            <span class="eyebrow">flow shape</span>
+            <strong>β remains negative</strong>
+            <p>Continuity and monotonicity connect the calculated asymptotics.</p>
+          </div>
+          <div class="chain-arrow" aria-hidden="true">→</div>
+          <div class="proof-step">
+            <span class="eyebrow">large scale</span>
+            <strong>Conductance flows to zero</strong>
+            <p>No finite positive-conductance fixed point is retained.</p>
+          </div>
+          <div class="chain-arrow" aria-hidden="true">→</div>
+          <div class="proof-step">
+            <span class="eyebrow">phase statement</span>
+            <strong>No true two-dimensional metal</strong>
+            <p>No sharp mobility edge or universal minimum-conductivity jump follows.</p>
+          </div>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title">
+            <span>Two-dimensional no-metal theorem</span>
+            <span class="status deduction">Lean checked conditionally</span>
+          </div>
+          <p>
+            From the certified topology route and
+            <code>TwoDimensionalFlowCalculation</code>, together with the
+            separate <code>TwoDimensionalContinuumInputsAt</code>, Lean derives negative
+            beta flow, conductance tending toward zero, absence of true
+            metallic behavior, and absence of a sharp two-dimensional mobility
+            edge.
+          </p>
+          <span class="source-anchor"><code>negative_two_dimensional_flow_establishes_no_true_metal</code></span>
+        </div>
+
+        <div class="logic-note warning">
+          <h3>Conditional is doing real work</h3>
+          <p>
+            <code>negative_two_dimensional_flow_does_not_remove_scaling_scope</code>
+            proves that the negative beta statement does not by itself upgrade
+            the result to an unconditional microscopic theorem of
+            infinite-volume localization. The one-parameter and regularity
+            hypotheses remain upstream dependencies.
+          </p>
+        </div>
+
+        <details class="audit-disclosure">
+          <summary>
+            <span class="audit-kicker">Formal audit</span>
+            <strong>Exact two-dimensional dependencies</strong>
+          </summary>
+          <div class="audit-content">
+            <p>
+              The source-map route depends on
+              <code>regularFlowTopology</code>, which transitively depends on the
+              finite-scale identification, one-parameter hypothesis,
+              asymptotic calculation, continuity, and monotonicity. Its direct
+              inputs are <code>TwoDimensionalFlowCalculation</code> and the
+              separate <code>TwoDimensionalContinuumInputsAt</code>; its output is
+              <code>EstablishedTwoDimensionalNoTrueMetal</code>. The continuation
+              step is inherited by the crossover route, not by the independent
+              three-dimensional branch.
+            </p>
+            <span class="source-anchor">abstract and p. 675 · paragraph beginning “In two dimensions”</span>
+          </div>
+        </details>
+      </section>
+
+      <section id="crossover">
+        <div class="section-head">
+          <span class="section-number">08</span>
+          <h2>The two-dimensional flow crosses from logarithmic to exponential decay</h2>
+        </div>
+
+        <p class="lead">
+          Integrating the extrapolated weak-localization flow supplies a
+          crossover length. Before that scale the conductance decrease is
+          logarithmic; afterward it is exponential. The localization length is
+          of the same order as the crossover length.
+        </p>
+
+        <div class="equation" id="eq-crossover">
+          g(L) ≈ g<sub>0</sub> − A g<sub>c</sub> ln(L/L<sub>0</sub>).
+          <span class="condition">equation (15), retained as a tolerance-bounded extrapolation</span>
+          <span class="eqno">(15)</span>
+        </div>
+
+        <div class="equation" id="eq-crossover-length">
+          L<sub>1</sub>/L<sub>0</sub>
+          = exp[(1/A)(g<sub>0</sub>/g<sub>c</sub> − 1)].
+          <span class="condition">equation (16), with g(L<sub>1</sub>) = g<sub>c</sub></span>
+          <span class="eqno">(16)</span>
+        </div>
+
+        <p>
+          <code>CrossoverFormulaReadout</code> keeps the approximate sign in
+          equation (15) honest: it carries a nonnegative tolerance family and
+          checks an absolute-error inequality only on the selected extended-side
+          scales. Equation (16) is kept as the printed equality. The later
+          exponential branch and ξ ∼ L<sub>1</sub> remain separate physical
+          outputs rather than consequences smuggled into the formula itself.
+        </p>
+
+        <p>
+          In a finite experimental window, this crossover can resemble a sharp
+          mobility edge. The Lean calculation explicitly denies the converse:
+          experimental resemblance does not establish a true mobility edge.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title">
+            <span>Crossover theorem</span>
+            <span class="status approximation">controlled approximation</span>
+          </div>
+          <p>
+            Given the two-dimensional no-metal result and the crossover
+            calculation, Lean establishes the logarithmic and exponential
+            regimes, comparable crossover and localization lengths, and the
+            limited experimental-resemblance statement. A separate checked
+            projection retains equations (15)-(16) from the same exact
+            premise pair.
+          </p>
+          <span class="source-anchor"><code>flow_integration_establishes_logarithmic_to_exponential_crossover</code> · <code>crossover_calculation_retains_equations_fifteen_and_sixteen_formula</code> · <code>crossover_source_inputs_expose_equations_fifteen_and_sixteen</code></span>
+        </div>
+
+        <p class="precision-note">
+          The source map retains the crossover route’s controlled-approximation
+          origin, and the countermodel
+          <code>crossover_resemblance_does_not_establish_mobility_edge</code>
+          blocks the visually tempting but invalid inference from crossover to
+          a genuine phase boundary.
+        </p>
+      </section>
+
+      <section id="scope">
+        <div class="section-head">
+          <span class="section-number">09</span>
+          <h2>The complete result includes the paper’s unresolved obligations</h2>
+        </div>
+
+        <p class="lead">
+          The final route does not discard caveats after obtaining the famous
+          two-dimensional flow. It promotes those caveats into the formal
+          result. The complete theorem is therefore a scoped assessment of the
+          scaling theory, not a microscopic localization theorem.
+        </p>
+
+        <div class="scope-grid">
+          <article class="scope-box applies" id="concept-established-results" data-concept-definition>
+            <h3>Established within the contract</h3>
+            <p>Finite-scale identification, one-parameter flow, asymptotic limits, regular topology, 3D criticality, 2D no-metal flow, and crossover.</p>
+          </article>
+          <article class="scope-box unresolved" id="concept-open-scope" data-concept-definition>
+            <h3>Still open or deferred</h3>
+            <p>Exact conductance equivalence, definitive mean-free-path irrelevance, a large-conductance series, and exact critical data.</p>
+          </article>
+          <article class="scope-box excluded">
+            <h3>Not claimed</h3>
+            <p>An unconditional microscopic theorem of two-dimensional infinite-volume localization.</p>
+          </article>
+        </div>
+
+        <table>
+          <caption class="table-caption">The scope assessment encoded in Lean</caption>
+          <thead><tr><th>Question</th><th>Formal status</th></tr></thead>
+          <tbody>
+            <tr><td>Is the Langer–Neal cutoff identification accepted?</td><td>No</td></tr>
+            <tr><td>Is the mean free path definitively irrelevant?</td><td>No; open obligation</td></tr>
+            <tr><td>Has a large-<em>g</em> beta series been established?</td><td>No</td></tr>
+            <tr><td>Is a fuller paper still required for the conductance equivalence?</td><td>Yes</td></tr>
+            <tr><td>Is the 2D conclusion conditional on scaling assumptions?</td><td>Yes</td></tr>
+            <tr><td>Is unconditional infinite-volume localization established?</td><td>No</td></tr>
+            <tr><td>Are the critical point and exponents exact?</td><td>No</td></tr>
+          </tbody>
+        </table>
+
+        <div class="equation" id="eq-complete-result">
+          complete scoped result
+          = identification ∧ flow ∧ asymptotics ∧ topology
+          ∧ 3D criticality ∧ 2D no-metal result ∧ crossover ∧ qualified scope.
+          <span class="eqno">(11)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title">
+            <span>Complete scoped result</span>
+            <span class="status deduction">Lean checked assembly</span>
+          </div>
+          <p>
+            The complete route extracts all eight predecessor results and the
+            distinct-sector premise from its checked map, then constructs their
+            exact conjunction. The coverage module separately builds every
+            declared route from raw source-facing setup, hypothesis,
+            calculation, assessment, and sector inputs.
+          </p>
+          <span class="source-anchor"><code>all_routes_establish_complete_scoped_result</code> · <code>complete_route_is_semantically_realized</code> · <code>all_routes_are_semantically_realizable</code> · <code>route_semantic_realization_is_exhaustive</code></span>
+        </div>
+
+        <h3>Logical guardrails proved by countermodels</h3>
+        <table>
+          <thead><tr><th>Available statement</th><th>What it does not entail</th></tr></thead>
+          <tbody>
+            <tr><td>Finite-scale proportionality</td><td>Exact Kubo–Greenwood equivalence</td></tr>
+            <tr><td>Block composition</td><td>A microscopic derivation of one-parameter scaling</td></tr>
+            <tr><td>Localized and diffusive asymptotics</td><td>Continuity of β</td></tr>
+            <tr><td>Continuity of β</td><td>Monotonicity of β</td></tr>
+            <tr><td>Negative two-dimensional flow</td><td>Unconditional infinite-volume localization</td></tr>
+            <tr><td>Crossover resemblance</td><td>A true mobility edge</td></tr>
+            <tr><td>No true metal</td><td>A universal conductivity jump</td></tr>
+            <tr><td>Finite-scale flow</td><td>Definitive irrelevance of the mean free path</td></tr>
+            <tr><td>Unstable fixed point</td><td>Exact critical exponents</td></tr>
+            <tr><td>Technical completion</td><td>Theory/world grounding</td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note"><h3>Value-level countermodel boundary</h3><p>The named flow witness retains positive Planck normalization, nonzero charge and level spacing, and positive block factor while falsifying the Thouless relation. The asymptotic witness retains a positive selected dimension and reference conductance while violating the positive-correction domain; the crossover witness retains positive scales and nonnegative tolerance while missing the crossing condition. These non-implications therefore do not rely on truth-value labels.</p></div>
+
+        <div class="logic-note">
+          <h3>Technical result and physical grounding remain distinct</h3>
+          <p>
+            <code>CompleteScopedResult</code> is the paper-local technical
+            conjunction. <code>TheoryModelGrounding</code> separately transfers
+            model conclusions to the selected one-parameter scaling theory and
+            disordered electronic world. The countermodel
+            <code>technical_completion_does_not_supply_theory_world_grounding</code>
+            ensures that one cannot be silently substituted for the other.
+          </p>
+        </div>
+
+        <details class="audit-disclosure">
+          <summary>
+            <span class="audit-kicker">Formal audit</span>
+            <strong>Qualified-scope and grounding contracts</strong>
+          </summary>
+          <div class="audit-content">
+            <p>
+              <code>ScopeAssessment</code> accepts the identification, flow,
+              two-dimensional, and crossover results and supplies every open
+              or negative scope statement listed above.
+              <code>unresolved_equivalence_and_mean_free_path_limit_the_conclusion</code>
+              checks their assembly. The shared
+              <code>OneParameterLocalizationScalingContext</code> is realized
+              only after the paper-local complete result is available;
+              theory/world grounding instead requires exact selected semantics,
+              the finite-hypercube setup, explicit theory use, world
+              representation, and claim-transfer premises, but no scaling
+              output.
+            </p>
+            <span class="source-anchor">pp. 673–676 · unresolved equivalence, cutoff, mean-free-path, series, and exactness qualifications</span>
+          </div>
+        </details>
+      </section>
+
+      <div class="appendix-break" role="separator" aria-label="Appendices">
+        <span>Appendices</span>
+      </div>
+
+      <section id="concept-guide" class="appendix-section" data-concept-definition>
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Linked concepts and notation</h2>
+        </div>
+
+        <p class="concept-intro">
+          Linked terms in the article lead here or to their controlling
+          equation. Every definition below is paper-local Lean content. A
+          “Return to reading” control appears after a concept link is followed.
+        </p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-thouless-number">
+            <h3>Thouless number</h3>
+            <p>A dimensionless ratio of a boundary-condition-induced spectral shift to the mean level spacing at a finite observation scale.</p>
+            <span class="source-anchor"><code>thoulessNumberDefinedAsEnergyShiftOverSpacingAt</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-boundary-curvature">
+            <h3>Boundary curvature</h3>
+            <p>The spectral-response formulation used when individual levels before and after the boundary replacement cannot be matched directly.</p>
+            <span class="source-anchor"><code>curvatureDefinitionUsedWhenLevelsCannotBeMatchedAt</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-finite-conductance">
+            <h3>Finite-scale conductance</h3>
+            <p>The conductance-like quantity proportional to the Thouless number. It is explicitly distinguished from macroscopic conductivity.</p>
+            <span class="source-anchor"><code>EstablishedFiniteScaleConductanceIdentification</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-kubo-gap">
+            <h3>Unresolved Kubo equivalence</h3>
+            <p>The exact Kubo–Greenwood equivalence is not proved by the finite-scale proportionality and remains part of the final scope assessment.</p>
+            <span class="source-anchor"><code>kuboGreenwoodEquivalencePreciselyProvedAt</code> · <code>fullerPaperRequiredForEquivalenceAt</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-mean-free-path">
+            <h3>Mean free path</h3>
+            <p>The one-parameter regime begins beyond this scale, but its definitive irrelevance to the finite-scale flow is not established.</p>
+            <span class="source-anchor"><code>scaleExceedsMeanFreePathAt</code> · <code>meanFreePathDefinitivelyIrrelevantAt</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-regular-topology">
+            <h3>Regular beta-flow topology</h3>
+            <p>The flow obtained after adding continuity, monotonicity, no-cusp behavior, and the restriction of singularities to fixed points.</p>
+            <span class="source-anchor"><code>EstablishedRegularFlowTopology</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-mobility-edge">
+            <h3>Mobility edge</h3>
+            <p>In three dimensions, the unstable beta-function zero signals a separator between localized and diffusive flow. No sharp two-dimensional counterpart is established.</p>
+            <span class="source-anchor"><code>unstableZeroSignalsMobilityEdgeAt</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-critical-exponents">
+            <h3>Critical exponents</h3>
+            <p>The critical calculation relates the localization exponent to the inverse beta slope and the conductivity exponent to localization scaling, without claiming exact values.</p>
+            <span class="source-anchor"><code>ThreeDimensionalCriticalCalculation</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-no-true-metal">
+            <h3>No true two-dimensional metal</h3>
+            <p>Within the one-parameter and regularity contract, a globally continued positive curve with a negative monotone beta tends to zero and excludes a persistent positive conducting response. Continuation is a separate premise.</p>
+            <span class="source-anchor"><code>EstablishedTwoDimensionalNoTrueMetal</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-crossover-length">
+            <h3>Crossover length</h3>
+            <p>The calculated scale separating logarithmic conductance decrease from exponential decrease; the localization length is of the same order.</p>
+            <span class="source-anchor"><code>CrossoverCalculation</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-scope-assessment">
+            <h3>Qualified scope</h3>
+            <p>The proposition that retains unresolved equivalence, mean-free-path, large-conductance-series, unconditional-localization, and exact-critical-data questions.</p>
+            <span class="source-anchor"><code>EstablishedQualifiedScope</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-shared-framework">
+            <h3>Shared localization-scaling framework</h3>
+            <p>The reusable technical context receives the exact paper-local model only after the complete scoped result supplies its route inputs. The theorem <code>complete_result_exhibits_nonvacuous_shared_one_parameter_localization_scaling</code> then retains the finite-scale setup and direct closure, beta-flow, regularity, asymptotic, dimensional, and qualified-scope outputs. The implication-valued analytic calculations are reconstructed rather than stored in this endpoint.</p>
+            <p><code>analytic_source_inputs_realize_structural_dimensional_localization_flow</code> gives the ordinary shared explanation from the qualified scaling route. <code>analytic_source_inputs_realize_source_structural_dimensional_localization_flow</code> separately retains the typed finite-hypercube block-composition derivation, so provenance is not confused with the physical constraint.</p>
+            <span class="source-anchor"><code>toOneParameterLocalizationScalingContext</code> · <code>complete_result_realizes_shared_one_parameter_localization_scaling</code> · <code>complete_result_exhibits_nonvacuous_shared_one_parameter_localization_scaling</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-grounding">
+            <h3>Theory/model/world grounding</h3>
+            <p>Separate bridges say that the exact selected analytic model is instantiated by the finite hypercube, belongs to the one-parameter theory, represents a disordered electronic material, and transfers model claims. This grounding does not supply the scaling route or its outputs.</p>
+            <span class="source-anchor"><code>finite_hypercube_inputs_make_shared_finite_scale_setup</code> · <code>analytic_scaling_model_inputs_establish_theory_model_grounding</code></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares nine routes and twenty-nine semantic claims.
+          Coverage interprets every source-map atom as a paper-local
+          proposition. Source-facing contracts are certified only as
+          premise-free steps; every setup assembly and result step extracts
+          its exact local and inherited propositions from a checked premise map.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Depends on</th><th>Principal output</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Finite-scale conductance identification</td><td>—</td><td>Equation-(3) formula and qualified Thouless/conductance identification</td><td><span class="status paper-derivation">paper derivation</span></td></tr>
+            <tr><td>One-parameter flow</td><td>Identification</td><td>Equations-(4)-(5) formulas, block law, single-variable trajectory, beta definition</td><td><span class="status principle">physical hypothesis</span></td></tr>
+            <tr><td>Localized and diffusive asymptotics</td><td>Flow</td><td>Equations-(6)-(9) formulas plus localized, diffusive, and weak-localization limits</td><td><span class="status approximation">controlled approximation</span></td></tr>
+            <tr><td>Regular flow topology</td><td>Asymptotics</td><td>Continuous monotone topology without a built-in cusp</td><td><span class="status principle">assumed regularity</span></td></tr>
+            <tr><td>Three-dimensional criticality</td><td>Topology</td><td>Unstable zero, mobility edge, exponent relations</td><td><span class="status approximation">controlled approximation</span></td></tr>
+            <tr><td>Two-dimensional no true metal</td><td>Topology</td><td>Negative flow, g→0, no true metal or sharp edge</td><td><span class="status paper-derivation">conditional derivation</span></td></tr>
+            <tr><td>Logarithmic-to-exponential crossover</td><td>2D result</td><td>Equations-(15)-(16) formulas, two decay regimes, and comparable length scales</td><td><span class="status approximation">controlled approximation</span></td></tr>
+            <tr><td>Qualified scope</td><td>Identification, flow, 2D result, crossover</td><td>Open and negative establishment claims</td><td><span class="status open">open obligations</span></td></tr>
+            <tr><td>Complete scoped result</td><td>All eight routes</td><td>Exact conjunction of every output</td><td><span class="status interpretation">complete assessment</span></td></tr>
+          </tbody>
+        </table>
+
+        <h3>Semantic realization theorems</h3>
+        <details>
+          <summary>Identification · <code>identification_route_is_semantically_realized</code></summary>
+          <div>Accepts premise-free <code>FiniteHypercubeSetup</code> and <code>BoundarySensitivityCalculation</code>, then applies the calculation only after extracting both checked premises. The same checked pair separately yields the equation-(3) formula output.</div>
+        </details>
+        <details>
+          <summary>Flow · <code>flow_route_is_semantically_realized</code></summary>
+          <div>Combines the certified identification with <code>OneParameterScalingLocalSetup</code>, then applies the independently supplied one-parameter composition hypothesis to that reconstructed setup. The route separately exposes equations (4)-(5) from that exact premise pair.</div>
+        </details>
+        <details>
+          <summary>Asymptotics · <code>asymptotic_route_is_semantically_realized</code></summary>
+          <div>Extracts the certified flow from its dependency map and applies the premise-free <code>AsymptoticCalculation</code>. The same exact pair separately yields the equation-(6)-(9) asymptotic formula output.</div>
+        </details>
+        <details>
+          <summary>Topology · <code>topology_route_is_semantically_realized</code></summary>
+          <div>Combines certified asymptotics with <code>FlowRegularityLocalAssumptions</code>, then applies the independently supplied <code>FlowTopologyCalculation</code>.</div>
+        </details>
+        <details>
+          <summary>Three dimensions · <code>three_dimensional_route_is_semantically_realized</code></summary>
+          <div>Consumes the topology certificate and accepts <code>ThreeDimensionalCriticalCalculation</code>.</div>
+        </details>
+        <details>
+          <summary>Two dimensions · <code>two_dimensional_route_is_semantically_realized</code></summary>
+          <div>Consumes the topology certificate and accepts <code>TwoDimensionalFlowCalculation</code> plus the separately sourced <code>TwoDimensionalContinuumInputsAt</code>.</div>
+        </details>
+        <details>
+          <summary>Crossover · <code>crossover_route_is_semantically_realized</code></summary>
+          <div>Consumes the two-dimensional certificate and accepts <code>CrossoverCalculation</code>. The exact checked pair separately yields the tolerance-bounded equation-(15)-(16) formula output.</div>
+        </details>
+        <details>
+          <summary>Scope · <code>scope_route_is_semantically_realized</code></summary>
+          <div>Reconstructs <code>ScopeAssessmentSetup</code> from the checked identification, flow, two-dimensional, and crossover outputs, then applies the premise-free <code>ScopeAssessment</code>.</div>
+        </details>
+        <details>
+          <summary>Complete synthesis · <code>complete_route_is_semantically_realized</code></summary>
+          <div>Extracts all eight preceding outputs and the independent dimensional-sector premise from its checked map, then certifies <code>CompleteScopedResult</code>. <code>all_routes_are_semantically_realizable</code> constructs the entire graph from raw source inputs.</div>
+        </details>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>
+          E. Abrahams, P. W. Anderson, D. C. Licciardello, and
+          T. V. Ramakrishnan, <em>Scaling Theory of Localization: Absence of
+          Quantum Diffusion in Two Dimensions</em>, Physical Review Letters 42
+          (1979), 673–676. All locators above are those stored in
+          <code>SourceMap.lean</code>.
+        </p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+        <p><strong>Checked paper-local theorems:</strong> <code>equation_five_calibrates_an_actual_nonvacuous_scale_derivative</code>, <code>equation_five_determines_the_reported_logarithmic_derivative</code>, <code>named_scaling_flow_output_does_not_supply_equations_three_through_five</code>, <code>the_constructed_beta_is_negative_at_every_positive_conductance</code>, <code>the_constructed_beta_is_monotone_over_positive_conductances</code>, <code>the_exponential_localization_curve_has_the_actual_source_shaped_beta</code>, <code>the_localized_readout_retains_its_actual_energy_conductance_and_block_relations</code>, <code>the_localized_readout_calibrates_equation_five_on_every_declared_scale</code>, <code>the_calibrated_source_shaped_flow_has_a_zero_large_scale_limit</code>, <code>positive_conductance_and_blocking_do_not_supply_a_fictitious_beta_derivative</code>, <code>the_inverse_conductance_beta_is_negative_and_monotone</code>, <code>the_finite_positive_branch_satisfies_the_actual_flow_equation</code>, <code>a_finite_positive_branch_does_not_supply_global_continuation</code>, <code>named_asymptotic_output_does_not_supply_equations_six_through_nine</code>, <code>named_crossover_output_does_not_supply_equations_fifteen_and_sixteen</code>, <code>boundary_sensitivity_establishes_qualified_conductance_identification</code>, <code>boundary_sensitivity_retains_equation_three_formula</code>, <code>finite_scale_identification_and_local_scaling_regime_establish_setup</code>, <code>block_composition_establishes_one_parameter_flow</code>, <code>the_established_one_parameter_flow_has_an_actual_nonvacuous_derivative</code>, <code>one_parameter_composition_retains_equations_four_and_five_formula</code>, <code>boundary_and_composition_retain_equations_three_through_five</code>, <code>physical_asymptotics_establish_localized_and_diffusive_limits</code>, <code>physical_asymptotics_retain_equations_six_through_nine_formula</code>, <code>asymptotic_limits_and_local_regularity_establish_flow_regularity</code>, <code>continuity_and_monotonicity_establish_regular_flow_topology</code>, <code>regular_flow_establishes_three_dimensional_unstable_fixed_point</code>, <code>negative_two_dimensional_flow_establishes_no_true_metal</code>, <code>flow_integration_establishes_logarithmic_to_exponential_crossover</code>, <code>crossover_calculation_retains_equations_fifteen_and_sixteen_formula</code>, <code>predecessor_results_establish_scope_assessment_setup</code>, <code>unresolved_equivalence_and_mean_free_path_limit_the_conclusion</code>, <code>all_routes_establish_complete_scoped_result</code>, <code>complete_result_and_grounding_establish_grounded_result</code>, <code>grounded_result_transfers_every_claim</code>, <code>one_parameter_localization_scaling_model_retains_paper_semantics</code>, <code>finite_hypercube_inputs_make_shared_finite_scale_setup</code>, <code>source_inputs_make_shared_scaling_route_applicable</code>, <code>complete_result_realizes_shared_scaling_route_applicability</code>, <code>analytic_source_inputs_realize_structural_dimensional_localization_flow</code>, <code>analytic_source_inputs_realize_source_structural_dimensional_localization_flow</code>, <code>complete_result_realizes_shared_one_parameter_localization_scaling</code>, <code>complete_result_exhibits_nonvacuous_shared_one_parameter_localization_scaling</code>, <code>complete_result_realizes_two_sector_rg_flow_topology</code>, <code>analytic_scaling_model_inputs_establish_theory_model_grounding</code>, <code>established_shared_scaling_and_grounding_establish_grounded_result</code>, <code>complete_result_and_model_inputs_establish_grounded_shared_scaling</code>, <code>grounded_shared_scaling_transfers_every_claim</code>, <code>finite_scale_proportionality_does_not_prove_exact_equivalence</code>, <code>block_composition_does_not_prove_microscopic_one_parameter_scaling</code>, <code>asymptotic_limits_do_not_force_continuity</code>, <code>continuity_does_not_force_monotonicity</code>, <code>negative_two_dimensional_flow_does_not_remove_scaling_scope</code>, <code>crossover_resemblance_does_not_establish_mobility_edge</code>, <code>no_true_metal_does_not_establish_universal_jump</code>, <code>finite_scale_flow_does_not_settle_mean_free_path_relevance</code>, <code>unstable_fixed_point_does_not_fix_exact_critical_exponent</code>, <code>technical_completion_does_not_supply_theory_world_grounding</code>.</p>
+        <p><strong>Checked route-realization theorems:</strong> <code>every_source_claim_has_semantics</code>, <code>identification_route_is_semantically_realized</code>, <code>flow_route_is_semantically_realized</code>, <code>asymptotic_route_is_semantically_realized</code>, <code>topology_route_is_semantically_realized</code>, <code>three_dimensional_route_is_semantically_realized</code>, <code>two_dimensional_route_is_semantically_realized</code>, <code>crossover_route_is_semantically_realized</code>, <code>scope_route_is_semantically_realized</code>, <code>complete_route_is_semantically_realized</code>, <code>source_inputs_expose_equations_three_through_five</code>, <code>asymptotic_source_inputs_expose_equations_six_through_nine</code>, <code>crossover_source_inputs_expose_equations_fifteen_and_sixteen</code>, <code>all_routes_are_semantically_realizable</code>.</p>
+        <p><strong>Checked source-map theorems:</strong> <code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, <code>source_inputs_and_calculation_contracts_are_independent_hypotheses</code>, <code>continuation_is_local_to_the_two_dimensional_deduction</code>, <code>setup_and_result_steps_apply_exact_inputs</code>, <code>formula_retention_steps_apply_exact_inputs</code>, <code>dependent_routes_consume_certified_predecessor_outputs</code>, <code>scaling_formula_claims_depend_on_source_calculations</code>, <code>asymptotic_formula_claim_depends_on_source_calculation</code>, <code>crossover_formula_claim_depends_on_source_calculation</code>, <code>flow_retains_physical_one_parameter_hypothesis</code>, <code>topology_retains_assumed_regularity</code>, <code>three_dimensional_result_retains_approximation</code>, <code>crossover_retains_controlled_approximation</code>, <code>scope_retains_open_obligations</code>.</p>
+        <p><strong>Semantic atoms:</strong> <code>finiteHypercubeSetup</code>, <code>boundarySensitivityCalculation</code>, <code>equationThreeThoulessNumberFormula</code>, <code>establishedFiniteScaleConductanceIdentification</code>, <code>oneParameterScalingLocalSetup</code>, <code>oneParameterScalingSetup</code>, <code>oneParameterCompositionHypothesis</code>, <code>equationsFourAndFiveScalingFlowFormula</code>, <code>establishedOneParameterFlow</code>, <code>asymptoticCalculation</code>, <code>equationsSixThroughNineAsymptoticFormula</code>, <code>establishedLocalizedAndDiffusiveAsymptotics</code>, <code>flowRegularityLocalAssumptions</code>, <code>flowRegularityAssumptions</code>, <code>flowTopologyCalculation</code>, <code>establishedRegularFlowTopology</code>, <code>threeDimensionalCriticalCalculation</code>, <code>establishedThreeDimensionalCriticality</code>, <code>twoDimensionalFlowCalculation</code>, <code>twoDimensionalContinuumInputs</code>, <code>establishedTwoDimensionalNoTrueMetal</code>, <code>crossoverCalculation</code>, <code>equationsFifteenAndSixteenCrossoverFormula</code>, <code>establishedLogarithmicToExponentialCrossover</code>, <code>scopeAssessmentSetup</code>, <code>scopeAssessment</code>, <code>establishedQualifiedScope</code>, <code>distinctDimensionalSectors</code>, <code>completeScopedResult</code>.</p>
+        <p><strong>Source claims:</strong> <code>finiteSetup</code>, <code>boundaryCalculation</code>, <code>thoulessNumberFormula</code>, <code>conductanceIdentification</code>, <code>scalingLocalSetup</code>, <code>scalingSetup</code>, <code>compositionHypothesis</code>, <code>scalingFlowFormula</code>, <code>oneParameterFlow</code>, <code>asymptoticCalculation</code>, <code>asymptoticFormula</code>, <code>asymptoticResult</code>, <code>regularityLocalAssumptions</code>, <code>regularityAssumptions</code>, <code>topologyCalculation</code>, <code>topologyResult</code>, <code>threeDimensionalCalculation</code>, <code>threeDimensionalResult</code>, <code>twoDimensionalCalculation</code>, <code>twoDimensionalContinuation</code>, <code>twoDimensionalResult</code>, <code>crossoverCalculation</code>, <code>crossoverFormula</code>, <code>crossoverResult</code>, <code>scopeSetup</code>, <code>scopeCalculation</code>, <code>scopeResult</code>, <code>distinctSectors</code>, <code>completeResult</code>.</p>
+        <p><strong>Source-ordered inference steps:</strong> <code>selectFiniteHypercube</code>, <code>calculateBoundarySensitivity</code>, <code>retainEquationThreeFormula</code>, <code>deriveConductanceIdentification</code>, <code>stateScalingLocalSetup</code>, <code>assembleScalingSetup</code>, <code>stateOneParameterComposition</code>, <code>retainEquationsFourAndFiveFormula</code>, <code>deriveOneParameterFlow</code>, <code>calculateAsymptotics</code>, <code>retainEquationsSixThroughNineFormula</code>, <code>deriveAsymptoticLimits</code>, <code>stateRegularityLocalAssumptions</code>, <code>assembleRegularityAssumptions</code>, <code>calculateFlowTopology</code>, <code>deriveRegularFlowTopology</code>, <code>calculateThreeDimensionalCriticality</code>, <code>deriveThreeDimensionalCriticality</code>, <code>calculateTwoDimensionalFlow</code>, <code>stateTwoDimensionalContinuation</code>, <code>deriveTwoDimensionalNoMetal</code>, <code>calculateCrossover</code>, <code>retainEquationsFifteenAndSixteenFormula</code>, <code>deriveCrossover</code>, <code>assembleScopeSetup</code>, <code>supplyScopeAssessment</code>, <code>deriveQualifiedScope</code>, <code>selectDistinctDimensionalSectors</code>, <code>assembleCompleteResult</code>.</p>
+        <p><strong>Independent argument routes:</strong> <code>finiteScaleConductanceIdentification</code>, <code>oneParameterFlow</code>, <code>localizedAndDiffusiveAsymptotics</code>, <code>regularFlowTopology</code>, <code>threeDimensionalCriticality</code>, <code>twoDimensionalNoTrueMetal</code>, <code>logarithmicToExponentialCrossover</code>, <code>qualifiedScope</code>, <code>completeScopedResult</code>.</p>
+        <p><strong>Argument-route classifications:</strong> <code>boundarySensitivityToConductance</code>, <code>oneParameterBlockComposition</code>, <code>localizedAndOhmicAsymptotics</code>, <code>assumedContinuousMonotoneFlow</code>, <code>unstableThreeDimensionalFixedPoint</code>, <code>negativeTwoDimensionalFlow</code>, <code>twoDimensionalCrossover</code>, <code>unresolvedAssumptionsAndDeferredWork</code>, <code>completePaperAssessment</code>.</p>
+        </div>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (58)</h3><p class="identifier-run"><code>equation_five_calibrates_an_actual_nonvacuous_scale_derivative</code>, <code>equation_five_determines_the_reported_logarithmic_derivative</code>, <code>named_scaling_flow_output_does_not_supply_equations_three_through_five</code>, <code>the_constructed_beta_is_negative_at_every_positive_conductance</code>, <code>the_constructed_beta_is_monotone_over_positive_conductances</code>, <code>the_exponential_localization_curve_has_the_actual_source_shaped_beta</code>, <code>the_localized_readout_retains_its_actual_energy_conductance_and_block_relations</code>, <code>the_localized_readout_calibrates_equation_five_on_every_declared_scale</code>, <code>the_calibrated_source_shaped_flow_has_a_zero_large_scale_limit</code>, <code>positive_conductance_and_blocking_do_not_supply_a_fictitious_beta_derivative</code>, <code>the_inverse_conductance_beta_is_negative_and_monotone</code>, <code>the_finite_positive_branch_satisfies_the_actual_flow_equation</code>, <code>a_finite_positive_branch_does_not_supply_global_continuation</code>, <code>named_asymptotic_output_does_not_supply_equations_six_through_nine</code>, <code>named_crossover_output_does_not_supply_equations_fifteen_and_sixteen</code>, <code>boundary_sensitivity_establishes_qualified_conductance_identification</code>, <code>boundary_sensitivity_retains_equation_three_formula</code>, <code>finite_scale_identification_and_local_scaling_regime_establish_setup</code>, <code>block_composition_establishes_one_parameter_flow</code>, <code>the_established_one_parameter_flow_has_an_actual_nonvacuous_derivative</code>, <code>one_parameter_composition_retains_equations_four_and_five_formula</code>, <code>boundary_and_composition_retain_equations_three_through_five</code>, <code>physical_asymptotics_establish_localized_and_diffusive_limits</code>, <code>physical_asymptotics_retain_equations_six_through_nine_formula</code>, <code>asymptotic_limits_and_local_regularity_establish_flow_regularity</code>, <code>continuity_and_monotonicity_establish_regular_flow_topology</code>, <code>regular_flow_establishes_three_dimensional_unstable_fixed_point</code>, <code>negative_two_dimensional_flow_establishes_no_true_metal</code>, <code>flow_integration_establishes_logarithmic_to_exponential_crossover</code>, <code>crossover_calculation_retains_equations_fifteen_and_sixteen_formula</code>, <code>predecessor_results_establish_scope_assessment_setup</code>, <code>unresolved_equivalence_and_mean_free_path_limit_the_conclusion</code>, <code>all_routes_establish_complete_scoped_result</code>, <code>complete_result_and_grounding_establish_grounded_result</code>, <code>grounded_result_transfers_every_claim</code>, <code>one_parameter_localization_scaling_model_retains_paper_semantics</code>, <code>finite_hypercube_inputs_make_shared_finite_scale_setup</code>, <code>source_inputs_make_shared_scaling_route_applicable</code>, <code>complete_result_realizes_shared_scaling_route_applicability</code>, <code>analytic_source_inputs_realize_structural_dimensional_localization_flow</code>, <code>analytic_source_inputs_realize_source_structural_dimensional_localization_flow</code>, <code>complete_result_realizes_shared_one_parameter_localization_scaling</code>, <code>complete_result_exhibits_nonvacuous_shared_one_parameter_localization_scaling</code>, <code>complete_result_realizes_two_sector_rg_flow_topology</code>, <code>analytic_scaling_model_inputs_establish_theory_model_grounding</code>, <code>established_shared_scaling_and_grounding_establish_grounded_result</code>, <code>complete_result_and_model_inputs_establish_grounded_shared_scaling</code>, <code>grounded_shared_scaling_transfers_every_claim</code>, <code>finite_scale_proportionality_does_not_prove_exact_equivalence</code>, <code>block_composition_does_not_prove_microscopic_one_parameter_scaling</code>, <code>asymptotic_limits_do_not_force_continuity</code>, <code>continuity_does_not_force_monotonicity</code>, <code>negative_two_dimensional_flow_does_not_remove_scaling_scope</code>, <code>crossover_resemblance_does_not_establish_mobility_edge</code>, <code>no_true_metal_does_not_establish_universal_jump</code>, <code>finite_scale_flow_does_not_settle_mean_free_path_relevance</code>, <code>unstable_fixed_point_does_not_fix_exact_critical_exponent</code>, <code>technical_completion_does_not_supply_theory_world_grounding</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (14)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>identification_route_is_semantically_realized</code>, <code>flow_route_is_semantically_realized</code>, <code>asymptotic_route_is_semantically_realized</code>, <code>topology_route_is_semantically_realized</code>, <code>three_dimensional_route_is_semantically_realized</code>, <code>two_dimensional_route_is_semantically_realized</code>, <code>crossover_route_is_semantically_realized</code>, <code>scope_route_is_semantically_realized</code>, <code>complete_route_is_semantically_realized</code>, <code>source_inputs_expose_equations_three_through_five</code>, <code>asymptotic_source_inputs_expose_equations_six_through_nine</code>, <code>crossover_source_inputs_expose_equations_fifteen_and_sixteen</code>, <code>all_routes_are_semantically_realizable</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (18)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, <code>source_inputs_and_calculation_contracts_are_independent_hypotheses</code>, <code>continuation_is_local_to_the_two_dimensional_deduction</code>, <code>setup_and_result_steps_apply_exact_inputs</code>, <code>formula_retention_steps_apply_exact_inputs</code>, <code>dependent_routes_consume_certified_predecessor_outputs</code>, <code>scaling_formula_claims_depend_on_source_calculations</code>, <code>asymptotic_formula_claim_depends_on_source_calculation</code>, <code>crossover_formula_claim_depends_on_source_calculation</code>, <code>flow_retains_physical_one_parameter_hypothesis</code>, <code>topology_retains_assumed_regularity</code>, <code>three_dimensional_result_retains_approximation</code>, <code>crossover_retains_controlled_approximation</code>, <code>scope_retains_open_obligations</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (29)</h3><p class="identifier-run"><code>finiteHypercubeSetup</code>, <code>boundarySensitivityCalculation</code>, <code>equationThreeThoulessNumberFormula</code>, <code>establishedFiniteScaleConductanceIdentification</code>, <code>oneParameterScalingLocalSetup</code>, <code>oneParameterScalingSetup</code>, <code>oneParameterCompositionHypothesis</code>, <code>equationsFourAndFiveScalingFlowFormula</code>, <code>establishedOneParameterFlow</code>, <code>asymptoticCalculation</code>, <code>equationsSixThroughNineAsymptoticFormula</code>, <code>establishedLocalizedAndDiffusiveAsymptotics</code>, <code>flowRegularityLocalAssumptions</code>, <code>flowRegularityAssumptions</code>, <code>flowTopologyCalculation</code>, <code>establishedRegularFlowTopology</code>, <code>threeDimensionalCriticalCalculation</code>, <code>establishedThreeDimensionalCriticality</code>, <code>twoDimensionalFlowCalculation</code>, <code>twoDimensionalContinuumInputs</code>, <code>establishedTwoDimensionalNoTrueMetal</code>, <code>crossoverCalculation</code>, <code>equationsFifteenAndSixteenCrossoverFormula</code>, <code>establishedLogarithmicToExponentialCrossover</code>, <code>scopeAssessmentSetup</code>, <code>scopeAssessment</code>, <code>establishedQualifiedScope</code>, <code>distinctDimensionalSectors</code>, <code>completeScopedResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (29)</h3><p class="identifier-run"><code>finiteSetup</code>, <code>boundaryCalculation</code>, <code>thoulessNumberFormula</code>, <code>conductanceIdentification</code>, <code>scalingLocalSetup</code>, <code>scalingSetup</code>, <code>compositionHypothesis</code>, <code>scalingFlowFormula</code>, <code>oneParameterFlow</code>, <code>asymptoticCalculation</code>, <code>asymptoticFormula</code>, <code>asymptoticResult</code>, <code>regularityLocalAssumptions</code>, <code>regularityAssumptions</code>, <code>topologyCalculation</code>, <code>topologyResult</code>, <code>threeDimensionalCalculation</code>, <code>threeDimensionalResult</code>, <code>twoDimensionalCalculation</code>, <code>twoDimensionalContinuation</code>, <code>twoDimensionalResult</code>, <code>crossoverCalculation</code>, <code>crossoverFormula</code>, <code>crossoverResult</code>, <code>scopeSetup</code>, <code>scopeCalculation</code>, <code>scopeResult</code>, <code>distinctSectors</code>, <code>completeResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (29)</h3><p class="identifier-run"><code>selectFiniteHypercube</code>, <code>calculateBoundarySensitivity</code>, <code>retainEquationThreeFormula</code>, <code>deriveConductanceIdentification</code>, <code>stateScalingLocalSetup</code>, <code>assembleScalingSetup</code>, <code>stateOneParameterComposition</code>, <code>retainEquationsFourAndFiveFormula</code>, <code>deriveOneParameterFlow</code>, <code>calculateAsymptotics</code>, <code>retainEquationsSixThroughNineFormula</code>, <code>deriveAsymptoticLimits</code>, <code>stateRegularityLocalAssumptions</code>, <code>assembleRegularityAssumptions</code>, <code>calculateFlowTopology</code>, <code>deriveRegularFlowTopology</code>, <code>calculateThreeDimensionalCriticality</code>, <code>deriveThreeDimensionalCriticality</code>, <code>calculateTwoDimensionalFlow</code>, <code>stateTwoDimensionalContinuation</code>, <code>deriveTwoDimensionalNoMetal</code>, <code>calculateCrossover</code>, <code>retainEquationsFifteenAndSixteenFormula</code>, <code>deriveCrossover</code>, <code>assembleScopeSetup</code>, <code>supplyScopeAssessment</code>, <code>deriveQualifiedScope</code>, <code>selectDistinctDimensionalSectors</code>, <code>assembleCompleteResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (9)</h3><p class="identifier-run"><code>finiteScaleConductanceIdentification</code>, <code>oneParameterFlow</code>, <code>localizedAndDiffusiveAsymptotics</code>, <code>regularFlowTopology</code>, <code>threeDimensionalCriticality</code>, <code>twoDimensionalNoTrueMetal</code>, <code>logarithmicToExponentialCrossover</code>, <code>qualifiedScope</code>, <code>completeScopedResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (9)</h3><p class="identifier-run"><code>boundarySensitivityToConductance</code>, <code>oneParameterBlockComposition</code>, <code>localizedAndOhmicAsymptotics</code>, <code>assumedContinuousMonotoneFlow</code>, <code>unstableThreeDimensionalFixedPoint</code>, <code>negativeTwoDimensionalFlow</code>, <code>twoDimensionalCrossover</code>, <code>unresolvedAssumptionsAndDeferredWork</code>, <code>completePaperAssessment</code></p></div>
+      </section>
+    </details>
+          <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="finiteScaleConductanceIdentification">
+        <h3 data-route-field="identifier"><code>finiteScaleConductanceIdentification</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>boundarySensitivityToConductance</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>selectFiniteHypercube</code>, <code>calculateBoundarySensitivity</code>, <code>retainEquationThreeFormula</code>, <code>deriveConductanceIdentification</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>thoulessNumberFormula</code>, <code>conductanceIdentification</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="oneParameterFlow">
+        <h3 data-route-field="identifier"><code>oneParameterFlow</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>oneParameterBlockComposition</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>finiteScaleConductanceIdentification</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScalingLocalSetup</code>, <code>assembleScalingSetup</code>, <code>stateOneParameterComposition</code>, <code>retainEquationsFourAndFiveFormula</code>, <code>deriveOneParameterFlow</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scalingFlowFormula</code>, <code>oneParameterFlow</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="localizedAndDiffusiveAsymptotics">
+        <h3 data-route-field="identifier"><code>localizedAndDiffusiveAsymptotics</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>localizedAndOhmicAsymptotics</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>oneParameterFlow</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateAsymptotics</code>, <code>retainEquationsSixThroughNineFormula</code>, <code>deriveAsymptoticLimits</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>asymptoticFormula</code>, <code>asymptoticResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="regularFlowTopology">
+        <h3 data-route-field="identifier"><code>regularFlowTopology</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>assumedContinuousMonotoneFlow</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>localizedAndDiffusiveAsymptotics</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRegularityLocalAssumptions</code>, <code>assembleRegularityAssumptions</code>, <code>calculateFlowTopology</code>, <code>deriveRegularFlowTopology</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>topologyResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="threeDimensionalCriticality">
+        <h3 data-route-field="identifier"><code>threeDimensionalCriticality</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>unstableThreeDimensionalFixedPoint</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>regularFlowTopology</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateThreeDimensionalCriticality</code>, <code>deriveThreeDimensionalCriticality</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>threeDimensionalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="twoDimensionalNoTrueMetal">
+        <h3 data-route-field="identifier"><code>twoDimensionalNoTrueMetal</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>negativeTwoDimensionalFlow</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>regularFlowTopology</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateTwoDimensionalFlow</code>, <code>stateTwoDimensionalContinuation</code>, <code>deriveTwoDimensionalNoMetal</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>twoDimensionalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="logarithmicToExponentialCrossover">
+        <h3 data-route-field="identifier"><code>logarithmicToExponentialCrossover</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>twoDimensionalCrossover</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>twoDimensionalNoTrueMetal</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateCrossover</code>, <code>retainEquationsFifteenAndSixteenFormula</code>, <code>deriveCrossover</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>crossoverFormula</code>, <code>crossoverResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="qualifiedScope">
+        <h3 data-route-field="identifier"><code>qualifiedScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>unresolvedAssumptionsAndDeferredWork</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>finiteScaleConductanceIdentification</code>, <code>oneParameterFlow</code>, <code>twoDimensionalNoTrueMetal</code>, <code>logarithmicToExponentialCrossover</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleScopeSetup</code>, <code>supplyScopeAssessment</code>, <code>deriveQualifiedScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeScopedResult">
+        <h3 data-route-field="identifier"><code>completeScopedResult</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>finiteScaleConductanceIdentification</code>, <code>oneParameterFlow</code>, <code>localizedAndDiffusiveAsymptotics</code>, <code>regularFlowTopology</code>, <code>threeDimensionalCriticality</code>, <code>twoDimensionalNoTrueMetal</code>, <code>logarithmicToExponentialCrossover</code>, <code>qualifiedScope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>selectDistinctDimensionalSectors</code>, <code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong>
+      This edition translates proposition-valued Lean content into expository
+      prose while preserving route dependencies and epistemic qualifiers.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/AbrahamsAndersonLicciardelloRamakrishnan1979.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/AbrahamsAndersonLicciardelloRamakrishnan1979/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/AbrahamsAndersonLicciardelloRamakrishnan1979/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>
+    ← Return to reading
+  </button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-thouless-number","label":"Concept: Thouless number","terms":["Thouless number","dimensionless Thouless number"]},
+      {"target":"concept-boundary-curvature","label":"Concept: boundary curvature","terms":["boundary-phase curvature","boundary curvature"]},
+      {"target":"concept-finite-conductance","label":"Concept: finite-scale conductance","terms":["finite-scale conductance","finite-sample conductance"]},
+      {"target":"concept-kubo-gap","label":"Concept: unresolved exact conductance equivalence","terms":["Kubo–Greenwood equivalence","exact equivalence","conductance equivalence"]},
+      {"target":"concept-mean-free-path","label":"Concept: mean free path","terms":["mean free path"]},
+      {"target":"concept-block-composition","label":"Concept: block composition","terms":["block composition","block-composition law","block law"]},
+      {"target":"concept-one-parameter","label":"Concept: one-parameter hypothesis","terms":["one-parameter scaling","one-parameter composition hypothesis","one-parameter hypothesis","single running variable"]},
+      {"target":"concept-beta-function","label":"Concept: beta function","terms":["beta function","beta-function","β function"]},
+      {"target":"concept-not-microscopic","label":"Concept: no microscopic derivation","terms":["microscopic derivation","microscopic theorem"]},
+      {"target":"concept-localized-asymptotic","label":"Concept: localized asymptotic","terms":["localized asymptotic","exponential localization","localized regime"]},
+      {"target":"concept-diffusive-asymptotic","label":"Concept: diffusive asymptotic","terms":["diffusive asymptotic","Ohmic scaling","weak-localization correction","diffusive regime"]},
+      {"target":"concept-continuity","label":"Concept: continuity assumption","terms":["continuity"]},
+      {"target":"concept-monotonicity","label":"Concept: monotonicity assumption","terms":["monotonicity"]},
+      {"target":"concept-regular-topology","label":"Concept: regular flow topology","terms":["regular flow topology","regular beta-function topology","regular topology"]},
+      {"target":"concept-mobility-edge","label":"Concept: mobility edge","terms":["mobility edge","sharp mobility edge"]},
+      {"target":"concept-critical-exponents","label":"Concept: critical exponents","terms":["critical exponents","localization exponent","conductivity exponent"]},
+      {"target":"concept-no-true-metal","label":"Concept: absence of a true 2D metal","terms":["no true metal","true metallic phase","true metallic behavior"]},
+      {"target":"concept-crossover-length","label":"Concept: crossover length","terms":["crossover length","localization length"]},
+      {"target":"concept-scope-assessment","label":"Concept: qualified scope","terms":["qualified scope","scope assessment","scoped assessment"]},
+      {"target":"concept-shared-framework","label":"Concept: shared localization-scaling framework","terms":["shared localization-scaling framework","shared framework"]},
+      {"target":"concept-grounding","label":"Concept: theory/model/world grounding","terms":["theory/model/world grounding","theory/world grounding","physical grounding"]},
+      {"target":"eq-thouless-number","label":"Equation 1: Thouless-number definition","terms":["energy levels to a boundary-condition change","spectral shift"]},
+      {"target":"eq-beta-definition","label":"Equation 4: beta-function definition","terms":["logarithmic scale derivative"]},
+      {"target":"eq-negative-beta","label":"Equation 9: negative two-dimensional flow","terms":["negative beta flow","two-dimensional flow remains negative","β remains negative"]},
+      {"target":"eq-crossover","label":"Equation 10: logarithmic-to-exponential crossover","terms":["logarithmic-to-exponential crossover"]},
+      {"target":"concept-open-scope","label":"Scope: unresolved obligations","terms":["unresolved obligations","open obligations"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

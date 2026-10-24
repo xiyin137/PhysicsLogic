@@ -1,0 +1,306 @@
+VOLUME 42, NUMBER 10                -P H   YSI CAL REVIEW LETTERS                                                5 MwRcH   1979
+
+
+       Scaling Theory of Localization:              Absence of (}uantum Diffusion in Two Dimensions
+                                                         E. Abrahams
+                   Serin Hsysics Laboratory,        Rutgers University,    Piscataway,   New Jersey 08854
+
+
+
+                      P. W. Anderson,
+            Joseph Henry Laboratones
+                                           '  D. C. Licciardello, and T. V. Ramakrishnan
+                                           of E%ysics, Princeton University, Princeton, Necv Jersey 08540
+                                               (Received 7 December 1978)
+            Arguments are presented that the T =0 conductance G of a disordered electronic system de-
+          pends on its length scale L in a universal manner. Asymptotic forms are obtained for the
+          scaling function P(G) =dlnG/dlnL, . valid for both G«G, = e2/"' and G» G, . In three dimensions,
+          G, is an unstable fixed point. In two dimensions, there is no true metallic behavior; the con-
+          ductance crosses over smoothly from logarithmic or slower to exponential decrease with            L.
+  Scaling theories of localization have been dis-                 scribed by Thouless and co-workers'
+cussed by Thouless and co-authors' ' and by Weg-
+ner. Recently Schuster, ' using methods related
+                                                                          "U"    ~ e'    25     25
+                                                                                                e'                         (2)
+to those of Aharony and Imry, ' has proposed a
+                                                                          W     dE/dN
+close relationship of the localization problem to                 Here G is the conductance (not conductivity o) of
+a dirty XY model of the same dimensionality.                      a hypercube of size L" [here L»&L, (L, =micro-
+Wegner has proposed a scaling for dimensionality                  scopic size)j, dE/dN is the mean spacing of its
+d 2 of the conductivity                                           energy levels, and       ~
+                                                                                           is the geometric mean of
+                                                                  the fluctuation in energy levels caused by replac-
+        (E E)(d-2)v
+                                                                  ing periodic by antiperiodic boundary conditions.
+while Schuster identifies v as the correlation-                   Actually, when "V/W" is relatively large, it is
+length exponent of the XF model       -
+                                     2 at d &4. The               hard to match the energy levels and, in fact, b, E
+latter proposes a universal jump of conductivity                  is defined using the curvature for small y when
+for d=2 given by e'/hm'. This is not inconsistent                 we replace periodic g(n+ 1) =$(1) by g(n+ 1) =e'"
+with the results of Wegner4 and is in rough agree-                x ((1) boundary conditions. This procedure is
+ment with the early calculations of Ref. 2. It has                valid throughout the ra, nge of interest. ' We will
+not been clear how (1) could be reconciled with                   comment on the validity of (2) in a fuller paper,
+the physical ideas of Mott' as related to the be-                 but here we add the following remarks. The
+ginning of a scaling theory by Thouless.     We '                 equivalence of the Kubo-Greenwood formula and
+here develop a renormalization-group      scheme                  the breadth v of the distribution of 4E as de-
+based on the Mott-Thouless arguments, which in                    scribed in Ref. Sa is not quite precisely provable
+many essential ways agrees with Wegner's re-                      but does not depend as stated in that reference on
+sults, and in other ways severely disagrees. In                   independence of momentum matrix elements p
+particular, we recover (1) for d&2, where v is                    and energy difference E -E & between two states,
+the localization-length exponent below E,. This
+                                      '                           only on a uniform distribution of those E     E8   -
+is in clear contradiction to Mott, who argues that                which have large p
+in all cases the conductivity jumps to zero at E,.                  Our scaling theory depends on the following
+At d =2, we find no jump in o but a steep cross-                  ideas.
+over from exponential to very slow dependence                       (I) We define a generalized dimensionless con-
+on size. There is no true metallic conductivity.                  ductance which we call the "Thouless number" as
+These results were presaged by Thouless and co-                   a function of scale I-:
+workers" to some extent, with Ref. 8 indicating
+a transition pegion for three dimensions, and Ref.                                ~(L)        G(L)
+                                                                                dE(I)/dN      e'/2K
+9 a size-dependent minimum metallic conductiv-
+ity.                                                              where we now contemplate a small finite hyper-
+   Our ideas are based on the relationship' be-                   cube of size L. In the case 1. »l, the mean free
+tween conductance as determined by the Kubo-                      path, we may use (2) to define a conductance
+Greenwood formula and the response to perturba-                   G(L) which is not related directly to the macro-
+tion of boundary conditions in a finite sample de-                scopic conductivity but is a function of L, and is
+
+                                            1979 The American Physical Society
+VOLUME 42, NUMBER 10             PHYSICAL REVIEW LETTERS                                                    5 MARCH   I979
+
+defined by (3) from the average of the Thouless        Thence
+energy-level differences at scale L. When L &I,
+                                                             lim P„(g) = In[g/g, (d)].
+there is phase coherence on a scale L andg is                g~ oo
+no longer given by (3) but it can be shown that (e'/
+                                                       Here g, is a dimensionless ratio of order unity.
+A)g =G can be defined as the conductance of a hy-
+                                                          From the asymptotics (6) and (7), we may
+percube imbedded in a perfect crystal.
+                                                       sketch the universal curve P~(g) in d =1, 2, 3 di-
+   (II) We remark that g(L) is the relevant dimen-
+                                                       mensions (Fig. 1). The central assumption of
+sionless ratio which determines the change of en-
+                                                       Fig. 1 is continuity: Since P represents the block-
+ergy levels when two hypercubes are fitted togeth-
+                                                       ing of finite groups of sites, it can have no built-
+er. This is the hypothesis of Thouless and can be
+                                                       in singularity, and hence it would be unreason-
+justified in several ways on physical grounds.
+                                                       able for it to have the cusp indicated by the
+ For instance, once L &mean free path, the phase
+                                                       dashed line: This is the curve which would be
+relationships for an arbitrary integration of the
+                                                       required to give the Mott-Schuster jump in con-
+wave equation across the cube are as random
+                                                       ductivity for d = 2. The only singularities then,
+from one side to another as those between wave
+                                                       must be fixed points P =0. Physically, it is also
+functions on different cubes. This could be shown
+                                                       certain that P is monotonic ing, since smaller
+to be related to Wegner's "neglect of eigenvalues
+                                                       V/W surely always means more localization.
+far from E~" by a scaling argument. In this limit
+                                                          In constructing Fig. I, we have used perturba-
+g(L) represents [as indicated in (2)] the "V/W" of     tion theory in V/W which shows that the first de-
+an equivalent many-level Anderson model where
+                                                       viation of P from ln(g/g, ) is Positive, with
+each block has (L/L, ) energy levels and a width
+of spectrum                                                  P =In(g/g.   )[1+ag+-g'+. . .],
+                                                       since this is essentially just the "locator" per-
+      W = (dE/dN)(L/Lo)
+
+We cannot see how any statistical feature of the
+                                                       turbat:on series first discussed by Anderson.                  "
+                                                       The steepening of the slope of P given by (8)
+energy levels other than this coupling/granularity
+                                                       makes v~ 1, as we shall see, for d = 3 or great-
+ratio can be relevant.
+                                                       er.
+  (III) We then contemplate combining b" cubes in-
+                                                          For largeg, we suppose that P may be calcu-
+to blocks of side bL and computing the new bE'/
+                                                       lated as a perturbation series in W/V =g ':
+(dE/dN)' at the resulting scale bL. The result
+will be                                                                      -
+                                                           dg /d lnL =g (d 2 —a/g +. . .).
+
+      g(bL) = f (b, g(L)),                       (4)
+or in continuous terms                                                                   dfng
+                                                                                         d)nL
+
+      d Ing(L)/d lnL =P(g(L)).                                                                  P=s/n-gcg
+                                                                                           ~
+                                                                                                                      d=3
+The scaling trajectory has only one parameter, g.
+  (IV) At large and small g we can get the asymp-
+totics of P from general physical arguments. For
+large g, macroscopic transport theory is correct
+and, as in (2),
+
+      G(L) =oL~
+
+so that
+
+      limP„(g) =d —2.                            (6)
+      g~   OO
+
+
+
+
+  For small g (V/W «1), exponential loc aliz ation        FIG. 1. Plot of p (g) vs lng for d & 2, d =2, d & 2. g(Q
+is surely valid and therefore g falls off exponen-     is the normalized "local conductance. " The approxima-
+tially:                                                tion p = s ln(g/g, ) is shown for g& 2 as the solid-circled
+                                                       line; this unphysical behavior necessary for a conduc-
+                                                       tance jump in d =2 is shown dashed.
+
+674
+VOLUME 42, +UMBER 10                     PHYSICAL REVIEW LETTERS                                     $ MARCH   1979
+
+The first correction term in this series may be           In the localized regime (g, (g, ), we get
+estimated in perturbation theory by considering
+backscattering processes of the sort first dis-             g~g, exp(-A) e( ~'L/Lo),
+cussed by Langer and Weal" in their analysis of         so that the exponent of the localization      length is
+the dependence of resistivity on impurity concen-       the inverse slope of P at    g„
+tration.
+   The use of Langer and Neal involves a rather             v    =1/s.                                         (14)
+ subtle question. Converting the calculation of         These results again agree with those of Wegner.
+ Langer and Neal to dimensionality 2 in particu-          In two dimensions, we have a strikingly differ-
+ lar, one obtains                                       ent picture (see Fig. 1). Instead of a sharp mo-
+                                                        bility edge there is no critical g, where P(g, ) =0,
+      g(L) =g, —g, lnA,
+                                                        but P is altvays negative so that in all cases g(L
+ where A is a length cutoff for a certain divergent     —~) =0. Instead of a sharp universal minimum
+ integral of second order in the density of scat-       metallic conductivity, there is a universal cross-
+ terers. Langer and Neal assume this cutoff is l,       over from logarithmic to exponential behavior
+ the mean free path; for scales L &/, it should,        which for many experimental purposes may re-
+ of course, be L and we obtain just the result ex-      semble a sharp mobility edge fairly closely. If
+                                   -
+pected from (9), d lng/d lnL -g '. On the other         we extrapolate the form we would deduce from
+ hand, our universality argument seems to re-           Langer's perturbation-theory     calculation, on the
+ quire L &l. We have restudied the cutoff question      "extended" side of the crossover
+and will show in a fuller paper that their cutoff
+is not correct.                                             g —go —Ag, ln(L/Lo)
+   On the other hand, we have been unable to show       the conductivity decreases logarithmically          with
+definitively that the mean free path does not rep-
+resent a relevant scale for the problem, since
+                                                        scale until g=g, at the scale        I,
+                                                                                         , where
+
+once L&l, we find, for example, that the coeffi-                ~
+                                                                L
+                                                                       1   ~
+                                                                  =exp — g —1
+                                                                       A g,
+                                                                                                               (16)
+cient of lnL depends on l. We must rely rather
+on our general arguments from continuity and              From this point on g decreases exponentially
+regularity, and an intuition that only g is relevant,   with L, the localization length being of order L,
+to suppose that a series development of P in g-'        as given by (16). This type of behavior was al-
+should exist, once L»l.                                 ready anticipated from computer studies, but the'
+   The consequences of Fig. 1 and Eqs. (8) and (9)      nature of the actual solution is surprising to say
+are as follows: For d &2, the P function has a          the least, as well as the fact that it appears to
+zero at g, of order unity. It is an unstable fixed      have been anticipated in terms of a diver gence of
+point which signals the mobility edge. The criti-       perturbation theory in the weak-coupling limit by
+cal behavior can be estimated by integrating P          Langer and Neal.    "
+starting from a microscopic L, and with g, near           This work is supported in part by the National
+  .
+g, We use the linear approximation                      Science Foundation Grants No. DMR 78-03015
+      P= s ln(g/g, ),                                   and No. DMR 76-23330-A-1, and by the U. S. of
+                                                 (10)
+                                                        Naval Research.
+where s &1, since n &0 in (8). For g &g„we
+obtain
+
+
+      0=A   — „' ln~
+                  2
+                                                          ' Also at Bell Laboratories, Murray Hill, N. J,
+where A is of order unity. The distance to the          07974.
+                                                         ~) On leave from Indian Institute   of Technology, Kan-
+mobility edge is measured by
+                                                        pur, India.
+      e =»(g. /g. ) =(g.   - g. )/g. ,                    'J. T. Edwards and D. J. Thouless, J. Phys. C 5, SQ7
+                                                 (i2)   (1972).
+                            '                             D. C. Licciardello and D. J. Thouless, J. Phys. C 8,
+and the factor Ae'/RL, ' in (11) is the Mott con-       4157 (1975).
+ductivity which here appears in the scaling form          3'D. J. Thouless, Phys. Rep. 13C, 93 (1974).
+proposed by Wegner.                                       3
+                                                            D. J. Thouless, to be published.
+
+                                                                                                               675
+VOLUME 42, NUMBER 10               PHYSICAL REVIEW LETTERS                                                          5 MARCH   1979
+
+
+   F. J. Wegner, Z. Phys. 25, 327 (1976).                    (1974).
+   H. G. S&huster, Z. Phys. 31, 99 (1978).                     ~D. C. Licciardello    and D.   J. Thouless, J. Phys. C
+   A. Aharony and Y. Imry, J. Phys. C 10, L487 (1977).       ll, 925 (1978).
+  VN. F. Mott, Metal Insulator Transitions (Taylor and         P. %. Anderson, Phys. Rev. 109, 1492 (1958).
+Francis, London, 1974).                                       "J. S. L~~i er and T. Neal, Phys. Rev. Lett. 16, 984
+  B. J. Last and D. J. Thouless,   J. Phys. C 7, 699         (1966).
+
+
+
+
+   Theory for the Acoustic-Wave-Induced                  Electric Field Gradient in Transition                      Metals
+                                               K. H. Bennemann'~
+                       Institut fur I'lysi@, Universitat Basel, CH&056 Baset, Stsitserland
+                                              (Received 9 October 1978)
+                For transition metals I report the dependence of the acoustic-wave-induced electric
+             field gradient (EFG) on%(0), the electronic density of states at the Fermi-energy eF.
+             It is shown that the EFG due to linear volume deformation of the unit cells of the crystal
+             is proportional to N (0), the s-electron density of states at e&, but does not correlate
+             with N(0) which is in general largely due to d electrons. However, the KFG due to long-
+             wavelength shear waves correlates linearly with Nz(0), the d-electron density of states
+             at qF.
+   Recently, the electronic contribution to the              ~q, in EFG should essentially result from the
+electric-field-gradient (EFG) tensor in Mo, Nb,              coupling of the s electrons to the acoustic wave
+
+                                           "
+and Ta caused by acoustic waves was determined
+by nuclear acoustic resonance (NAB).        The re-
+sults are shown in Fig. 1. Most remarkable is
+                                                             and thus should correlate to Ns(0), the s -elec-
+                                                             tron density of states at &F, but not to the total
+                                                             density of states N(0) which is in general largely
+the fact that the change, &q, in EFG is insensi-             determined by the d-electron density of states,
+tive to N(0), the electronic density of states at
+the Fermi energy ~F, if the acoustic wave caus-
+ing ~q only gives rise to linear dilatations of the                    Qgy
+unit cells of the crystal. However, ~q seems to
+be proportional to N(0) if the acoustic wave giving                                                   Lohgit. dist.
+rise to ~q causes shear dilatations of the unit
+cells. With the assumption that the observed
+electronic change in EFG results from the elec-
+tron-lattice coupling, it then becomes immediate-
+ly obvious that these results of the NAB experi-
+ments are of interest in understanding the coup-                                                               ~N (o)
+ling of shear modes and volume deformations to                                 shear dist.
+electrons, in particular d electrons, in transi-
+tion metals.
+  In the following simple physical arguments       and
+a simple theory are presented to explain the de-                               ~ = exp.
+pendence on N(0) of the acoustically induced EFG.                              + = calc.
+First, one expects on general physical grounds
+that in transition metals long-wavelength volume
+deformations couple essentially only to s elec-                                  Mo       Tc
+                                                                                           I
+                                                                                                Ta   Nb
+                                                                                                          I
+                                                                                                                Y
+                                                                                                                a
+
+
+trons since, because of different screening of
+                                                                                                 I
+
+                                                                                                          2
+the electron redistribution, the "compression"                                                                  states
+                                                                                                              ( eV-at. )
+and "expansion" of d-electron bonds caused by
+d-electron response to volume deformations cost                FIG. 1. Dependence on N(0) of the change, Qq, of
+much more energy than is the case for s-elec-                EFG due to an acoustic wave (Hefs. 1, 2), The parame-
+tron response. 4 Therefore, the electronic change,           ter p is discussed in Ref. 8. We put &q(Mo) =~q~+, .
+
+676                                       1979 The American Physical Society
+

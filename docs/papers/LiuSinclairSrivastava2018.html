@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Liu, Sinclair, and Srivastava's 2018 Fisher-zero theorem.">
+  <title>Fisher Zeros and Correlation Decay in the Ising Model — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 110</span></div>
+      <p class="kicker">Formal reconstruction · bounded-degree zero-field Ising model, tree uniqueness, real correlation decay, complex recurrence control, self-avoiding-walk ratios, pinned-vertex induction, Fisher zero-freeness, and an external approximation corollary</p>
+      <h1>Fisher Zeros and Correlation Decay in the Ising Model</h1>
+      <p class="subtitle">How a real uniqueness interval, a complex invariant domain, and a pinned-ratio recurrence combine to exclude interaction zeros</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Jingcheng Liu, Alistair Sinclair, and Piyush Srivastava</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.LiuSinclairSrivastava2018</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">Choose a positive real interaction β₀ in the uniqueness interval of the infinite regular tree at degree Δ. If the paper's real recurrence calculation, complex extension and invariant-domain construction, Weitz self-avoiding-walk representation, pinned base case, ratio control, cancellation calculation, and induction step are supplied, then there is a positive complex radius around β₀ on which every admissible zero-field Ising partition function of maximum degree Δ remains nonzero, including arbitrary pinning. In the ferromagnetic regime this gives a deterministic polynomial-time approximation only after adding the external Barvinok–Patel–Regts bridge.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">7 routes · 21 semantic claims · 21 sourced steps · 3 independent roots · 14 premise-free source contracts · 7 exact semantic joins · 1 exact pinned-spin configuration sum · 1 tree-uniqueness-to-real-contraction route · 1 complex invariant-domain route · 1 independent self-avoiding-walk route · 1 pinned-vertex induction · 1 external algorithmic corollary · 1 explicit scope route · 1 grounded shared finite-partition model · 9 formal countermodels · 7 premise/dependency audits · 2 status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal reconstruction separates three ingredients that are easy to conflate. Tree uniqueness and a derivative calculation control a real log-likelihood-ratio recurrence. Analytic continuation, compactness, Lipschitz control, and a separate domain construction then produce a complex region stable under internal recurrences and safe from the cancellation value after the final recurrence. Independently, the Weitz self-avoiding-walk calculation represents every selected pinned ratio by exactly this recurrence architecture.</p>
+        <p>These branches meet in an induction on the number of unpinned vertices. The two pinned child partition functions are nonzero by the induction hypothesis; domain control keeps their ratio away from −1; therefore their sum cannot vanish. The conclusion is a uniform complex neighborhood free of Fisher interaction zeros for every bounded-degree graph with arbitrary pinning.</p>
+        <p>The Lean development deliberately does not promote this result into a Lee–Yang field-zero theorem, a thermodynamic analyticity theorem, a phase-transition theorem, or the converse implication from zero-freeness to correlation decay. The approximation algorithm is also conditional on imported external technology.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement below comes only from <code>LiuSinclairSrivastava2018.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The tree-uniqueness theorem, recurrence estimates, complex-domain construction, self-avoiding-walk representation, pinned calculations, and approximation technology remain named proposition-valued inputs at exactly the boundaries encoded in Lean. Equations below are physics renderings of those propositions, not additional mathematical claims.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#model-uniqueness">2 · Model and uniqueness</a><a href="#real-contraction">3 · Real contraction</a><a href="#complex-domain">4 · Complex domain</a><a href="#saw-route">5 · SAW recurrence</a><a href="#pinned-induction">6 · Pinned induction</a><a href="#zero-free-algorithm">7 · Result and algorithm</a><a href="#scope">8 · Scope</a><a href="#shared-semantics">9 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Three roots meet only at the nonvanishing induction</h2></div>
+        <p class="lead dropcap">The proof is not a single implication from correlation decay to zero-freeness. One root fixes the finite Ising model and imports tree uniqueness. A second root imports the self-avoiding-walk ratio representation. A third states the paper's parameter scope. The first root develops through real contraction and complex-domain control; only then does it meet the recurrence representation in the pinned-vertex induction.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-independent">
+            <div class="route-node primary"><strong>Model and tree uniqueness</strong><span>zero field · degree Δ · positive real β₀ · regular-tree uniqueness interval</span></div>
+            <div class="route-node mode"><strong>Self-avoiding-walk recurrence</strong><span>unit leaf ratio · internal arity Δ−1 · one final arity Δ recurrence</span></div>
+            <div class="route-node warning"><strong>Scope assessment</strong><span>Fisher interaction zeros · four explicitly excluded upgrades</span></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ first root develops independently</div>
+          <div class="route-node entropy"><strong>Real correlation decay and recurrence contraction</strong><span>Proposition 3.1 derivative calculation inside the tree uniqueness interval</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ analytic extension plus domain construction</div>
+          <div class="route-node extension"><strong>Complex invariant domain</strong><span>initial value contained · internal closure · final image avoids −1</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ joins the self-avoiding-walk root</div>
+          <div class="route-node primary"><strong>Pinned-vertex induction</strong><span>nonzero children · controlled ratio · no cancellation · uniform Fisher zero-free neighborhood</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ ferromagnetic restriction plus imported technology</div>
+          <div class="route-node mode"><strong>Algorithmic consequence</strong><span>deterministic polynomial-time approximation</span></div>
+          <figcaption id="route-caption">Figure 1. Seven source-mapped routes. The declared main conclusion is the pinned Fisher-zero-free neighborhood; the algorithmic route is downstream and externally bridged.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status in the formalization</th><th>What Lean preserves</th></tr></thead><tbody>
+          <tr><td>Regular-tree description to uniqueness throughout the interval</td><td><span class="status imported">imported result</span></td><td>Theorem 1.1 remains an explicit premise.</td></tr>
+          <tr><td>Uniqueness setup to real recurrence contraction</td><td><span class="status paper-derivation">paper calculation</span></td><td>The strict derivative calculation is supplied as <code>CorrelationDecayCalculation</code>.</td></tr>
+          <tr><td>Real contraction to nearby complex contraction</td><td><span class="status paper-derivation">paper calculation</span></td><td>Analyticity, compactness, and Lipschitz control are not inferred by logic alone.</td></tr>
+          <tr><td>Local complex contraction to a useful domain</td><td><span class="status paper-derivation">paper construction</span></td><td>Convex reduction and chained approximations must establish all domain properties.</td></tr>
+          <tr><td>Graph ratio to recurrence tree</td><td><span class="status imported">imported result</span></td><td>The Weitz self-avoiding-walk calculation remains explicit.</td></tr>
+          <tr><td>Nonzero pinned children to nonzero parent</td><td><span class="status paper-derivation">paper calculation</span></td><td>The split identity and exclusion of ratio −1 are both required.</td></tr>
+          <tr><td>Zero-free neighborhood to approximation algorithm</td><td><span class="status imported">external bridge</span></td><td>Barvinok–Patel–Regts technology is an additional premise.</td></tr>
+          <tr><td>Fisher zero-freeness to broader phase statements</td><td><span class="status open">not established</span></td><td>Field zeros, thermodynamic analyticity, phase transition, and the converse remain outside the result.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="model-uniqueness">
+        <div class="section-head"><span class="section-number">02</span><h2>The selected system is finite, zero-field, bounded-degree, and arbitrarily pinned</h2></div>
+        <p class="lead">Fix a maximum degree Δ and a positive real interaction β₀. The selected finite graph carries the zero-field Ising model, satisfies the degree bound, and may contain arbitrary admissible pinning. The complexity used later is the number of unpinned vertices.</p>
+        <p>The Lean partition function is the actual complex-valued source sum <span>Z_G(beta; pins) = sum_{sigma compatible with pins} beta^{# disagreeing edges}</span>. Its degree bound is computed from the graph edges, incompatible prescribed-spin configurations contribute zero, and induction complexity counts exactly those vertices whose spin remains unpinned. Thus <code>partitionNonzeroAt</code> is nonvanishing of this specific pinned interaction polynomial, not an uninterpreted physical label.</p>
+
+        <div class="equation" id="eq-model-setup">
+          finite zero-field Ising graph G,
+          &nbsp; degree(G) ≤ Δ,
+          &nbsp; admissible arbitrary pinning,
+          <br>
+          complexity(G) = number of unpinned vertices.
+          <span class="condition"><code>IsingGraphSetupAt</code>; equation (1), Theorem 1.2, and proof outline</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The uniqueness regime adds more than membership in an interval. Lean records Δ &gt; 0; β₀ is real and positive; β₀ belongs to the regular-tree uniqueness interval; the corresponding infinite regular tree has a unique Gibbs measure; and the zero-field Ising description is valid in the selected regime.</p>
+
+        <div class="equation" id="eq-uniqueness-setup">
+          Δ &gt; 0,
+          &nbsp; β₀ real and positive,
+          &nbsp; β₀ ∈ B<sub>Δ</sub>,
+          <br>
+          unique Gibbs measure on the infinite Δ-regular tree
+          + validity of the selected zero-field regime.
+          <span class="condition"><code>UniquenessIntervalSetup</code>; Theorem 1.1 and Introduction</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="logic-note"><h3>The first imported boundary</h3><p>The regular-tree uniqueness input is transported as its own premise. A separate <code>UniquenessRegimeSelectionCalculation</code> then turns that imported statement into the full paper-selected setup; Lean does not derive either ingredient from the finite witness graph. The source-map audit later verifies that the zero-free result still depends on imported tree uniqueness.</p></div>
+      </section>
+
+      <section id="real-contraction">
+        <div class="section-head"><span class="section-number">03</span><h2>Inside the uniqueness interval, the real log-ratio recurrence contracts</h2></div>
+        <p class="lead">Proposition 3.1 is represented by an exact logical output: whenever the uniqueness setup holds, the infinite-tree description has correlation decay at (Δ, β₀), and the selected real logarithmic likelihood-ratio recurrence contracts there.</p>
+
+        <div class="equation conclusion" id="eq-real-contraction">
+          tree uniqueness setup at (Δ, β₀)
+          + strict derivative calculation
+          <br>
+          &Longrightarrow; correlation decay at (Δ, β₀)
+          and uniform contraction of the real log-ratio recurrence.
+          <span class="condition"><code>CorrelationDecayCalculation</code> → <code>CorrelationDecayResult</code>; Proposition 3.1</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>The theorem <code>uniqueness_interval_calculation_establishes_real_correlation_decay</code> performs only this composition. The derivative bound itself remains the named calculation supplied to the theorem.</p>
+      </section>
+
+      <section id="complex-domain">
+        <div class="section-head"><span class="section-number">04</span><h2>Real contraction is extended and then shaped into a cancellation-safe complex domain</h2></div>
+        <p class="lead">Real contraction alone is insufficient. Lemma 3.2 supplies a positive radius δ and extends contraction to every complex interaction β within that radius of β₀. The formal countermodel <code>real_uniqueness_and_decay_do_not_supply_complex_extension</code> makes this missing step explicit.</p>
+
+        <div class="equation" id="eq-complex-extension">
+          real recurrence contraction at β₀
+          + analytic, compactness, and Lipschitz calculation
+          <br>
+          &Longrightarrow; δ &gt; 0 and local complex contraction
+          for every β with distance from β₀ within δ.
+          <span class="condition"><code>ComplexContractionExtensionCalculation</code>; Lemma 3.2</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>Sections 3–5 then perform a second calculation. Convex reduction, rectangular contraction, and chained set approximations construct a domain D<sub>β</sub>. Those construction certificates are retained in the input; the downstream theorem extracts the four operational properties needed by the induction.</p>
+
+        <div class="equation conclusion" id="eq-invariant-domain">
+          1 ∈ D<sub>β</sub>,
+          &nbsp; −1 is excluded,
+          <br>
+          internal recurrences of arity at most Δ−1 keep values in D<sub>β</sub>,
+          <br>
+          the final recurrence of arity at most Δ avoids −1.
+          <span class="condition"><code>ComplexInvariantDomainResult</code>; Theorem 2.2</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>Internal closure and final exclusion are deliberately separate. The countermodel <code>internal_domain_closure_does_not_supply_final_exclusion</code> satisfies the former and falsifies the latter.</p>
+      </section>
+
+      <section id="saw-route">
+        <div class="section-head"><span class="section-number">05</span><h2>The self-avoiding-walk tree translates every selected pinned ratio into the controlled recurrence</h2></div>
+        <p class="lead">The Weitz calculation is an independent root. For any admissible graph, nonisolated unpinned vertex, and interaction, it represents the pinned ratio by the selected recurrence. Pinned leaves are normalized to the initial ratio one.</p>
+
+        <div class="equation conclusion" id="eq-saw-recurrence">
+          pinned ratio on (G, v, β)
+          = self-avoiding-walk recurrence value,
+          <br>
+          leaf input 1;
+          &nbsp; internal arity ≤ Δ−1;
+          &nbsp; at most one final arity ≤ Δ recurrence.
+          <span class="condition"><code>SAWTreeRecurrenceCalculation</code> → <code>SAWTreeRecurrenceResult</code>; Lemma 2.1</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>The semantic realization theorem retains the starting value, both arity bounds, and the ratio representation universally for every admissible graph and selected vertex. No arbitrary witness graph is needed to recover the global parts of the lemma. Lean treats the Weitz representation as imported while checking its packaging into the paper's route.</p>
+      </section>
+
+      <section id="pinned-induction">
+        <div class="section-head"><span class="section-number">06</span><h2>Pinning one vertex reduces complexity, and excluding −1 prevents recombination from vanishing</h2></div>
+        <p class="lead">For a complex interaction β in the selected neighborhood, let N<sub>t</sub>(β) mean that every admissible graph with at most t unpinned vertices has nonzero partition function. The base case N<sub>0</sub>(β) is supplied by the fact that a fully pinned partition function is a nonzero monomial near the positive real interaction.</p>
+
+        <div class="equation" id="eq-induction-base">
+          N<sub>t</sub>(β):
+          Z<sub>G</sub>(β) ≠ 0 for every admissible G with at most t unpinned vertices,
+          <br>
+          fully pinned nonzero-monomial calculation &Longrightarrow; N<sub>0</sub>(β).
+          <span class="condition"><code>NonzeroForGraphsUpTo</code> and <code>PinnedBaseCaseCalculation</code>; proof outline, p. 4</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>For the step, choose a nonisolated unpinned vertex v and form the two pinned child systems. The induction hypothesis makes both child contributions nonzero. The self-avoiding-walk representation, initial containment, internal invariance, and final exclusion make their ratio avoid the cancellation value.</p>
+
+        <div class="equation" id="eq-ratio-control">
+          SAW representation
+          + 1 ∈ D<sub>β</sub>
+          + internal closure
+          + final exclusion
+          <br>
+          &Longrightarrow; pinned contribution ratio at (G, v, β) ≠ −1.
+          <span class="condition"><code>RecurrenceDomainControlsPinnedRatio</code>; proof outline, pp. 3–4</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>The parent split is the decisive elementary identity. Writing the two nonzero pinned contributions as Z<sub>+</sub> and Z<sub>−</sub>, the ratio condition blocks their sum from cancelling.</p>
+
+        <div class="equation conclusion" id="eq-cancellation">
+          Z<sub>G</sub>(β) = Z<sub>+</sub>(β) + Z<sub>−</sub>(β),
+          <br>
+          Z<sub>+</sub>(β) ≠ 0,
+          &nbsp; Z<sub>−</sub>(β) ≠ 0,
+          &nbsp; one pinned contribution divided by the other ≠ −1
+          <br>
+          &Longrightarrow; Z<sub>G</sub>(β) ≠ 0.
+          <span class="condition"><code>PinnedCancellationCalculation</code>; proof outline, p. 3</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>Nonzero summands are not enough: <code>nonzero_pinned_contributions_do_not_exclude_parent_cancellation</code> provides a formal model in which both contributions are nonzero while the parent vanishes. With ratio control included, pinning one vertex produces the checked induction step.</p>
+
+        <div class="equation conclusion" id="eq-induction-step">
+          N<sub>t</sub>(β)
+          + controlled pinned ratio
+          + cancellation calculation
+          &Longrightarrow; N<sub>t+1</sub>(β).
+          <span class="condition"><code>PinnedInductionStepCalculation</code>; proof of Theorem 1.2</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <p>The typed relation <code>LiuSinclairSrivastavaFinitePartitionDerivationObtains</code> retains the uniqueness/correlation-decay calculation, complex extension, invariant domain, SAW recurrence, pinned cancellation, nearby interaction, and zero-unpinned base. <code>liu_sinclair_srivastava_source_derivation_makes_shared_route_applicable</code> reconstructs the common finite induction route, while <code>liu_sinclair_srivastava_pinned_spin_inputs_realize_source_structural_finite_partition_nonvanishing_explanation</code> preserves that provenance without assuming the shared established result.</p>
+      </section>
+
+      <section id="zero-free-algorithm">
+        <div class="section-head"><span class="section-number">07</span><h2>The induction is uniform over graphs; the algorithm needs one more bridge</h2></div>
+        <p class="lead">Natural-number induction applies equations (7) and (10) at every complexity. Because the radius and domain construction were selected before the graph, the resulting neighborhood is uniform over all finite admissible bounded-degree graphs and all allowed pinnings.</p>
+
+        <div class="equation conclusion" id="eq-zero-free">
+          there exists a selected radius δ &gt; 0 such that,
+          <br>
+          for every complex β within δ of β₀ and every admissible pinned G of degree at most Δ,
+          <br>
+          Z<sub>G</sub>(β) ≠ 0.
+          <span class="condition"><code>FisherZeroFreeNeighborhood</code>; Theorem 1.2; formal main conclusion</span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <p>The theorem <code>pinned_induction_establishes_uniform_fisher_zero_free_neighborhood</code> is the main checked composition. Its explicit premises are the self-avoiding-walk result, complex-domain result, recurrence-domain control, cancellation calculation, base case, and induction step. The checked projection <code>fisher_neighborhood_establishes_actual_pinned_ising_sum_nonvanishing</code> explicitly concludes that the source sum over compatible spin configurations is nonzero.</p>
+
+        <p>For the algorithmic corollary, β₀ is additionally restricted to the ferromagnetic part of the interval. The zero-free theorem is then passed to an external approximation bridge.</p>
+
+        <div class="equation" id="eq-algorithm">
+          uniform Fisher zero-free neighborhood
+          + ferromagnetic β₀
+          + Barvinok–Patel–Regts approximation bridge
+          <br>
+          &Longrightarrow; deterministic polynomial-time approximation for the selected zero-field Ising model.
+          <span class="condition"><code>BarvinokPatelRegtsApproximationBridge</code>; Discussion, p. 3</span>
+          <span class="eqno">(12)</span>
+        </div>
+
+        <p>The countermodel <code>zero_free_result_alone_does_not_supply_an_approximation_algorithm</code> blocks removal of the external bridge. The source-map audit <code>algorithmic_result_retains_external_approximation_technology</code> confirms that the final algorithmic claim still depends on imported technology.</p>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">08</span><h2>The parameter is the interaction, and the logical direction is one-way</h2></div>
+        <p class="lead">The scope route is independent because these distinctions are not consequences of the induction. It states what the selected description concerns and records four conclusions that the paper does not establish.</p>
+
+        <div class="equation conclusion" id="eq-scope">
+          concerns Fisher zeros in the interaction parameter;
+          <br>
+          does not establish Lee–Yang field-zero control;
+          <br>
+          does not establish thermodynamic analyticity or a phase transition;
+          <br>
+          does not establish zero-freeness &Longrightarrow; correlation decay.
+          <span class="condition"><code>ScopeAssessment</code> and <code>paper_scope_keeps_zero_freeness_distinct_from_phase_and_converse</code></span>
+          <span class="eqno">(13)</span>
+        </div>
+
+        <p>The formal witness <code>zero_free_result_does_not_establish_correlation_decay_converse</code> enforces the last distinction. Thus the encoded direction is correlation-decay machinery to zero-freeness, not an equivalence.</p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">09</span><h2>The pinned induction realizes a grounded shared finite-partition nonvanishing model</h2></div>
+        <p class="lead">The paper-local construction is also mapped into the repository's shared finite-partition semantics. For each nearby interaction β, the selected parameter is β; admissible systems are exactly the paper's zero-field bounded-degree pinned graphs; complexity is the unpinned-vertex count; and the target predicate is partition-function nonvanishing. An actual admissible graph with zero unpinned vertices now bounds theory/world grounding before any nonzero base value or induction output is assumed. The output-led established result stores selected data, base, step, and uniform finite nonvanishing directly, while the direct endpoint additionally records the realized nonzero base.</p>
+
+        <div class="equation" id="eq-shared-nonvanishing">
+          selected finite-partition data
+          + base nonvanishing at complexity zero
+          + nonvanishing induction step
+          <br>
+          &Longrightarrow; nonvanishing for every finite admissible system.
+          <span class="condition">shared <code>FinitePartitionNonvanishing</code> route</span>
+          <span class="eqno">(14)</span>
+        </div>
+
+        <p><code>finite_partition_model_retains_paper_selected_data</code> verifies that the adapter has not changed the selected model. The base and step realize the shared route; <code>zero_unpinned_graph_realizes_shared_base_scope</code> supplies an actual base graph, and <code>pinned_induction_exhibits_nonvacuous_shared_finite_partition_nonvanishing</code> reaches the direct endpoint. The theory and finite-world descriptions are both grounded in the selected zero-field Ising description and the nearby interaction, after which every shared claim transfers to both theory and world semantics with that base witness.</p>
+
+        <div class="logic-note"><h3>Where reuse stops</h3><p>The shared layer captures finite complexity, base nonvanishing, induction, grounding, and transfer. Tree uniqueness, complex recurrence geometry, self-avoiding-walk representation, Fisher-versus-Lee–Yang scope, and the approximation algorithm remain paper-local.</p></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-model" data-concept-definition><h3>Admissible pinned Ising graph</h3><p>A finite zero-field Ising graph of maximum degree Δ with arbitrary admissible pinning; its complexity is the number of unpinned vertices.</p><span class="source-anchor"><code>IsingGraphSetupAt</code></span></article>
+          <article class="concept-entry" id="concept-uniqueness" data-concept-definition><h3>Tree uniqueness interval</h3><p>The selected real positive interaction interval in which the infinite regular tree has a unique Gibbs measure.</p><span class="source-anchor"><code>UniquenessIntervalSetup</code></span></article>
+          <article class="concept-entry" id="concept-real" data-concept-definition><h3>Real correlation decay</h3><p>Correlation decay together with contraction of the selected real logarithmic likelihood-ratio recurrence.</p><span class="source-anchor"><code>CorrelationDecayResult</code></span></article>
+          <article class="concept-entry" id="concept-domain" data-concept-definition><h3>Complex invariant domain</h3><p>A nearby-interaction domain containing the initial ratio, stable under internal recurrences, and safe from cancellation after the final recurrence.</p><span class="source-anchor"><code>ComplexInvariantDomainResult</code></span></article>
+          <article class="concept-entry" id="concept-saw" data-concept-definition><h3>Self-avoiding-walk representation</h3><p>The Weitz recurrence representation of a graph's pinned ratio, with unit leaf input and separate internal and final arity bounds.</p><span class="source-anchor"><code>SAWTreeRecurrenceResult</code></span></article>
+          <article class="concept-entry" id="concept-cancellation" data-concept-definition><h3>Cancellation ratio</h3><p>The value −1 at which two individually nonzero pinned contributions sum to zero.</p><span class="source-anchor"><code>PinnedCancellationCalculation</code></span></article>
+          <article class="concept-entry" id="concept-induction" data-concept-definition><h3>Pinned-vertex induction</h3><p>Induction on the number of unpinned vertices, using two pinned children and ratio control to recover the parent.</p><span class="source-anchor"><code>PinnedInductionStepCalculation</code></span></article>
+          <article class="concept-entry" id="concept-fisher" data-concept-definition><h3>Fisher zero-free neighborhood</h3><p>A complex neighborhood in the interaction parameter on which every selected bounded-degree pinned partition function is nonzero.</p><span class="source-anchor"><code>FisherZeroFreeNeighborhood</code></span></article>
+          <article class="concept-entry" id="concept-algorithm" data-concept-definition><h3>External approximation bridge</h3><p>The additional Barvinok–Patel–Regts technology converting ferromagnetic zero-freeness into a deterministic polynomial-time approximation.</p><span class="source-anchor"><code>BarvinokPatelRegtsApproximationBridge</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>One-way Fisher-zero scope</h3><p>Interaction zero-freeness obtained from correlation-decay machinery, without a Lee–Yang, phase-transition, analyticity, or converse theorem.</p><span class="source-anchor"><code>ScopeAssessment</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared finite-partition semantics</h3><p>The reusable exact selected finite-base scope, output-led base and induction result, finite nonvanishing, grounding, and theory/world transfer layer.</p><span class="source-anchor"><code>finitePartitionNonvanishingModelAt</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, claim ledger, blocked shortcuts, and provenance</h2></div>
+        <p>The source map declares seven routes, twenty-one claims, and twenty-one sourced steps: fourteen premise-free source contracts and seven exact semantic joins. Coverage gives every atom proposition-valued semantics, certifies every route, and proves exhaustive route realization without extracting physics conclusions from route certificates. <code>zeroFreeResult</code> is the declared main conclusion.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared outputs</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Model and uniqueness</td><td>—</td><td>Finite model setup; uniqueness-regime setup</td><td><span class="status imported">independent root with imported uniqueness</span></td></tr>
+          <tr><td>Real correlation decay</td><td>Model and uniqueness</td><td>Correlation decay and real recurrence contraction</td><td><span class="status paper-derivation">Proposition 3.1 calculation</span></td></tr>
+          <tr><td>Complex invariant domain</td><td>Real correlation decay</td><td>Positive radius and cancellation-safe invariant domain</td><td><span class="status paper-derivation">Lemma 3.2 and Theorem 2.2</span></td></tr>
+          <tr><td>Self-avoiding-walk recurrence</td><td>—</td><td>Universal pinned-ratio recurrence representation</td><td><span class="status imported">independent Weitz root</span></td></tr>
+          <tr><td>Pinned zero-free induction</td><td>Complex domain; SAW recurrence</td><td>Uniform Fisher zero-free neighborhood</td><td><span class="status deduction">formal main route</span></td></tr>
+          <tr><td>Algorithmic consequence</td><td>Pinned zero-free induction</td><td>Deterministic polynomial-time approximation</td><td><span class="status imported">externally bridged corollary</span></td></tr>
+          <tr><td>Scope</td><td>—</td><td>Fisher-zero direction and four negative distinctions</td><td><span class="status open">independent scope root</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Model and uniqueness · <code>model_and_uniqueness_route_is_semantically_realized</code></summary><div>Certifies the witness graph setup, imported tree-uniqueness input, independent regime-selection calculation, and exact join producing the complete uniqueness interval setup.</div></details>
+        <details><summary>Real correlation decay · <code>real_correlation_decay_route_is_semantically_realized</code></summary><div>Reopens the declared uniqueness-setup and derivative-calculation premises and applies the exact paper theorem.</div></details>
+        <details><summary>Complex invariant domain · <code>complex_invariant_domain_route_is_semantically_realized</code></summary><div>Reopens the real result together with the independent complex extension and domain-construction contracts before declaring the operational domain output.</div></details>
+        <details><summary>Self-avoiding-walk recurrence · <code>saw_tree_recurrence_route_is_semantically_realized</code></summary><div>Independently certifies the imported recurrence calculation and its universal pinned-ratio result.</div></details>
+        <details><summary>Pinned zero-free induction · <code>pinned_zero_free_induction_route_is_semantically_realized</code></summary><div>Uses certificates only for dependency availability, then reopens the domain, SAW, base, recurrence-control, cancellation, and induction-step premises to derive zero-freeness.</div></details>
+        <details><summary>Algorithmic consequence · <code>algorithmic_consequence_route_is_semantically_realized</code></summary><div>Uses upstream certificates only for dependency availability, then reopens zero-freeness, ferromagnetism, and the external approximation bridge.</div></details>
+        <details><summary>Scope · <code>scope_route_is_semantically_realized</code></summary><div>Independently certifies the Fisher-interaction-zero focus and all four excluded upgrades.</div></details>
+
+        <h3>All twenty-one source-mapped claims</h3>
+        <table><thead><tr><th>Claim</th><th>Source anchor</th><th>Epistemic role</th></tr></thead><tbody>
+          <tr><td>Finite Ising model setup</td><td>equation (1), Theorem 1.2, proof outline</td><td>Definition/setup</td></tr>
+          <tr><td>Regular-tree uniqueness input</td><td>Theorem 1.1</td><td>Imported normalized result</td></tr>
+          <tr><td>Uniqueness-regime selection calculation</td><td>Introduction, pp. 1–2</td><td>Reconstructed paper calculation</td></tr>
+          <tr><td>Uniqueness regime setup</td><td>Introduction, pp. 1–2</td><td>Physical-principle composition</td></tr>
+          <tr><td>Correlation-decay calculation</td><td>Proposition 3.1</td><td>Reconstructed paper calculation</td></tr>
+          <tr><td>Real contraction result</td><td>Proposition 3.1</td><td>Main route output</td></tr>
+          <tr><td>Complex contraction extension</td><td>Lemma 3.2</td><td>Reconstructed paper calculation</td></tr>
+          <tr><td>Invariant-domain construction</td><td>Theorem 2.2 and Sections 3–5</td><td>Reconstructed paper calculation</td></tr>
+          <tr><td>Invariant-domain result</td><td>Theorem 2.2</td><td>Main route output</td></tr>
+          <tr><td>SAW-tree calculation</td><td>Lemma 2.1</td><td>Imported normalized result</td></tr>
+          <tr><td>SAW-tree result</td><td>Lemma 2.1 and proof sketch</td><td>Main route output</td></tr>
+          <tr><td>Pinned base calculation</td><td>proof outline, p. 4</td><td>Reconstructed paper calculation</td></tr>
+          <tr><td>Recurrence-domain control</td><td>proof outline, pp. 3–4</td><td>Reconstructed paper deduction</td></tr>
+          <tr><td>Pinned cancellation calculation</td><td>proof outline, p. 3</td><td>Reconstructed paper calculation</td></tr>
+          <tr><td>Pinned induction step</td><td>proof outline and proof of Theorem 1.2</td><td>Reconstructed paper deduction</td></tr>
+          <tr><td>Fisher zero-free neighborhood</td><td>Theorem 1.2</td><td>Declared main conclusion</td></tr>
+          <tr><td>Ferromagnetic setup</td><td>Introduction and Discussion</td><td>Additional physical restriction</td></tr>
+          <tr><td>Approximation bridge</td><td>Discussion, p. 3</td><td>Imported normalized result</td></tr>
+          <tr><td>Polynomial-time approximation</td><td>Discussion, p. 3</td><td>Downstream route output</td></tr>
+          <tr><td>Scope assessment</td><td>Abstract and Discussion, pp. 1–3</td><td>Independent physical assessment</td></tr>
+          <tr><td>Scope conclusion</td><td>Discussion, pp. 2–3</td><td>Main scope output</td></tr>
+        </tbody></table>
+
+        <h3>Nine formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Interaction-weighted one-edge Ising sum of three</td><td>The unweighted four-configuration spin count</td><td><code>ising_configuration_sum_is_not_unweighted_spin_count</code></td></tr>
+          <tr><td>A first-spin-pinned source sum of three halves</td><td>Equality with the unpinned source sum of three</td><td><code>pinned_ising_configuration_sum_is_not_unpinned_sum</code></td></tr>
+          <tr><td>Nonzero unpinned sum at zero interaction</td><td>Nonvanishing after opposite spins are prescribed</td><td><code>unpinned_configuration_sum_does_not_imply_arbitrary_pinned_nonvanishing</code></td></tr>
+          <tr><td>A nonzero oppositely-pinned interaction term</td><td>Nonvanishing after all spins are unpinned</td><td><code>nonzero_pinned_configuration_does_not_prevent_unpinned_cancellation</code></td></tr>
+          <tr><td>Tree uniqueness and real correlation decay</td><td>Contraction at a nearby complex interaction</td><td><code>real_uniqueness_and_decay_do_not_supply_complex_extension</code></td></tr>
+          <tr><td>Two nonzero pinned contributions</td><td>A nonzero parent sum</td><td><code>nonzero_pinned_contributions_do_not_exclude_parent_cancellation</code></td></tr>
+          <tr><td>Closure under internal recurrences</td><td>Exclusion of −1 after the final recurrence</td><td><code>internal_domain_closure_does_not_supply_final_exclusion</code></td></tr>
+          <tr><td>Fisher zero-free result</td><td>The converse implication to correlation decay</td><td><code>zero_free_result_does_not_establish_correlation_decay_converse</code></td></tr>
+          <tr><td>Fisher zero-free result</td><td>A deterministic approximation algorithm</td><td><code>zero_free_result_alone_does_not_supply_an_approximation_algorithm</code></td></tr>
+        </tbody></table>
+        <p>The nine witnesses retain the source's actual configuration sums and value-level Ising distinctions. At interaction <code>1/2</code>, the unpinned, first-spin-pinned, and oppositely-pinned one-edge sums are <code>3</code>, <code>3/2</code>, and <code>1/2</code>, with actual unpinned-spin counts two, one, and zero. At interaction zero, opposite pinning destroys unpinned nonvanishing; at interaction <code>-1</code>, a nonzero pinned term coexists with complete unpinned cancellation. The tree-uniqueness witness selects <code>Delta = 3</code> and <code>beta = 1</code>, strictly inside <code>(1/3, 3)</code>, with real derivative zero and a 50-percent contraction bound, while a nearby interaction at distance one in a radius-two neighborhood has derivative 100 percent. The pinned witness has one unpinned parent and zero-unpinned children with <code>Z+ = 1</code>, <code>Z- = -1</code>, <code>R = -1</code>, and parent <code>Z = 0</code>. The self-avoiding-walk witness keeps internal effective arity two, initial and internal ratio one in <code>(0, 2)</code>, and final effective arity three with output <code>-1</code>. The finite zero-free witness has one admissible pinned graph and one nonzero partition value, but no thermodynamic family, transition witness, correlation-decay converse, interpolation bridge, or approximation algorithm. No proposition pair or Unit-carrier truth table replaces these distinctions.</p>
+
+        <h3>Dependency and epistemic-status audits</h3><p><code>routes_have_exact_predecessor_graph</code> fixes the three-root route graph. Four source-contract audits prove that the fourteen supplied calculations and setup inputs are premise-free, while <code>early_result_steps_apply_exact_semantic_inputs</code> and <code>late_result_steps_apply_exact_semantic_inputs</code> fix all seven joins. <code>zero_free_result_retains_imported_tree_and_saw_inputs</code> preserves the imported regular-tree and self-avoiding-walk ingredients in the main conclusion. <code>algorithmic_result_retains_external_approximation_technology</code> preserves the imported algorithmic bridge in the corollary.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source-graph structure. <code>every_source_claim_has_semantics</code> covers all twenty-one claims, and <code>route_semantic_realization_is_exhaustive</code> covers all seven routes from raw source inputs. The pinned induction realizes and transfers all eight shared claims; grounding separately consumes the exact selected zero-unpinned base scope and no induction output.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>J. Liu, A. Sinclair, and P. Srivastava, <em>Fisher Zeros and Correlation Decay in the Ising Model</em>, arXiv:1807.06577v1 (2018).</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (33)</h3>
+            <p class="identifier-run"><code>partition_nonvanishing_is_exactly_pinned_ising_sum_nonvanishing</code><span aria-hidden="true"> · </span><code>pinned_induction_complexity_counts_actual_unpinned_vertices</code><span aria-hidden="true"> · </span><code>tree_uniqueness_and_regime_selection_establish_setup</code><span aria-hidden="true"> · </span><code>uniqueness_setup_realizes_regime_validity</code><span aria-hidden="true"> · </span><code>uniqueness_interval_calculation_establishes_real_correlation_decay</code><span aria-hidden="true"> · </span><code>real_contraction_and_complex_approximation_build_invariant_domain</code><span aria-hidden="true"> · </span><code>weitz_calculation_supplies_the_pinned_ratio_recurrence</code><span aria-hidden="true"> · </span><code>finite_partition_model_retains_paper_selected_data</code><span aria-hidden="true"> · </span><code>pinned_base_realizes_shared_nonvanishing_base</code><span aria-hidden="true"> · </span><code>pinned_step_realizes_shared_nonvanishing_step</code><span aria-hidden="true"> · </span><code>pinned_base_and_step_make_shared_nonvanishing_route_applicable</code><span aria-hidden="true"> · </span><code>liu_sinclair_srivastava_source_derivation_makes_shared_route_applicable</code><span aria-hidden="true"> · </span><code>liu_sinclair_srivastava_pinned_spin_inputs_realize_source_structural_finite_partition_nonvanishing_explanation</code><span aria-hidden="true"> · </span><code>pinned_induction_establishes_shared_finite_partition_nonvanishing</code><span aria-hidden="true"> · </span><code>zero_unpinned_graph_realizes_shared_base_scope</code><span aria-hidden="true"> · </span><code>pinned_induction_exhibits_nonvacuous_shared_finite_partition_nonvanishing</code><span aria-hidden="true"> · </span><code>pinned_induction_realizes_every_shared_finite_nonvanishing_claim</code><span aria-hidden="true"> · </span><code>finite_ising_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>pinned_induction_establishes_theory_model_grounded_nonvanishing</code><span aria-hidden="true"> · </span><code>grounded_pinned_induction_transfers_every_shared_finite_nonvanishing_claim</code><span aria-hidden="true"> · </span><code>pinned_induction_establishes_uniform_fisher_zero_free_neighborhood</code><span aria-hidden="true"> · </span><code>fisher_neighborhood_establishes_actual_pinned_ising_sum_nonvanishing</code><span aria-hidden="true"> · </span><code>zero_free_neighborhood_and_external_algorithmic_bridge_give_approximation</code><span aria-hidden="true"> · </span><code>paper_scope_keeps_zero_freeness_distinct_from_phase_and_converse</code><span aria-hidden="true"> · </span><code>ising_configuration_sum_is_not_unweighted_spin_count</code><span aria-hidden="true"> · </span><code>pinned_ising_configuration_sum_is_not_unpinned_sum</code><span aria-hidden="true"> · </span><code>unpinned_configuration_sum_does_not_imply_arbitrary_pinned_nonvanishing</code><span aria-hidden="true"> · </span><code>nonzero_pinned_configuration_does_not_prevent_unpinned_cancellation</code><span aria-hidden="true"> · </span><code>real_uniqueness_and_decay_do_not_supply_complex_extension</code><span aria-hidden="true"> · </span><code>nonzero_pinned_contributions_do_not_exclude_parent_cancellation</code><span aria-hidden="true"> · </span><code>internal_domain_closure_does_not_supply_final_exclusion</code><span aria-hidden="true"> · </span><code>zero_free_result_does_not_establish_correlation_decay_converse</code><span aria-hidden="true"> · </span><code>zero_free_result_alone_does_not_supply_an_approximation_algorithm</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (9)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>model_and_uniqueness_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>real_correlation_decay_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complex_invariant_domain_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>saw_tree_recurrence_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>pinned_zero_free_induction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>algorithmic_consequence_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (12)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>model_and_uniqueness_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>contraction_and_domain_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>saw_and_pinned_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>algorithm_and_scope_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>early_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>late_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>zero_free_result_retains_imported_tree_and_saw_inputs</code><span aria-hidden="true"> · </span><code>algorithmic_result_retains_external_approximation_technology</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (21)</h3>
+            <p class="identifier-run"><code>finiteIsingModelSetup</code><span aria-hidden="true"> · </span><code>treeUniquenessInput</code><span aria-hidden="true"> · </span><code>uniquenessRegimeSelectionCalculation</code><span aria-hidden="true"> · </span><code>uniquenessRegimeSetup</code><span aria-hidden="true"> · </span><code>correlationDecayCalculation</code><span aria-hidden="true"> · </span><code>correlationDecayResult</code><span aria-hidden="true"> · </span><code>complexContractionExtension</code><span aria-hidden="true"> · </span><code>invariantDomainConstruction</code><span aria-hidden="true"> · </span><code>invariantDomainResult</code><span aria-hidden="true"> · </span><code>sawTreeCalculation</code><span aria-hidden="true"> · </span><code>sawTreeResult</code><span aria-hidden="true"> · </span><code>pinnedBaseCalculation</code><span aria-hidden="true"> · </span><code>recurrenceDomainControl</code><span aria-hidden="true"> · </span><code>pinnedCancellationCalculation</code><span aria-hidden="true"> · </span><code>pinnedInductionStep</code><span aria-hidden="true"> · </span><code>fisherZeroFreeNeighborhood</code><span aria-hidden="true"> · </span><code>ferromagneticSetup</code><span aria-hidden="true"> · </span><code>externalAlgorithmicBridge</code><span aria-hidden="true"> · </span><code>polynomialTimeApproximation</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>scopeConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (21)</h3>
+            <p class="identifier-run"><code>modelSetup</code><span aria-hidden="true"> · </span><code>uniquenessInput</code><span aria-hidden="true"> · </span><code>uniquenessSelection</code><span aria-hidden="true"> · </span><code>uniquenessSetup</code><span aria-hidden="true"> · </span><code>decayCalculation</code><span aria-hidden="true"> · </span><code>decayResult</code><span aria-hidden="true"> · </span><code>extensionCalculation</code><span aria-hidden="true"> · </span><code>domainCalculation</code><span aria-hidden="true"> · </span><code>domainResult</code><span aria-hidden="true"> · </span><code>sawCalculation</code><span aria-hidden="true"> · </span><code>sawResult</code><span aria-hidden="true"> · </span><code>baseCalculation</code><span aria-hidden="true"> · </span><code>recurrenceControl</code><span aria-hidden="true"> · </span><code>cancellationCalculation</code><span aria-hidden="true"> · </span><code>inductionStep</code><span aria-hidden="true"> · </span><code>zeroFreeResult</code><span aria-hidden="true"> · </span><code>ferromagneticSetup</code><span aria-hidden="true"> · </span><code>algorithmBridge</code><span aria-hidden="true"> · </span><code>algorithmResult</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>scopeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (21)</h3>
+            <p class="identifier-run"><code>stateModelSetup</code><span aria-hidden="true"> · </span><code>importTreeUniqueness</code><span aria-hidden="true"> · </span><code>supplyUniquenessSelection</code><span aria-hidden="true"> · </span><code>deriveUniquenessSetup</code><span aria-hidden="true"> · </span><code>supplyDecayCalculation</code><span aria-hidden="true"> · </span><code>deriveDecayResult</code><span aria-hidden="true"> · </span><code>supplyComplexExtension</code><span aria-hidden="true"> · </span><code>supplyDomainConstruction</code><span aria-hidden="true"> · </span><code>deriveDomainResult</code><span aria-hidden="true"> · </span><code>importSawCalculation</code><span aria-hidden="true"> · </span><code>deriveSawResult</code><span aria-hidden="true"> · </span><code>supplyPinnedBase</code><span aria-hidden="true"> · </span><code>supplyRecurrenceControl</code><span aria-hidden="true"> · </span><code>supplyCancellationCalculation</code><span aria-hidden="true"> · </span><code>supplyInductionStep</code><span aria-hidden="true"> · </span><code>deriveZeroFreeResult</code><span aria-hidden="true"> · </span><code>stateFerromagneticSetup</code><span aria-hidden="true"> · </span><code>importAlgorithmicBridge</code><span aria-hidden="true"> · </span><code>deriveAlgorithmResult</code><span aria-hidden="true"> · </span><code>stateScopeAssessment</code><span aria-hidden="true"> · </span><code>deriveScopeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (7)</h3>
+            <p class="identifier-run"><code>modelAndUniqueness</code><span aria-hidden="true"> · </span><code>realCorrelationDecay</code><span aria-hidden="true"> · </span><code>complexInvariantDomain</code><span aria-hidden="true"> · </span><code>sawTreeRecurrence</code><span aria-hidden="true"> · </span><code>pinnedZeroFreeInduction</code><span aria-hidden="true"> · </span><code>algorithmicConsequence</code><span aria-hidden="true"> · </span><code>scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (7)</h3>
+            <p class="identifier-run"><code>boundedDegreeZeroFieldSetup</code><span aria-hidden="true"> · </span><code>treeUniquenessToRealContraction</code><span aria-hidden="true"> · </span><code>complexContractionAndInvariantRegion</code><span aria-hidden="true"> · </span><code>selfAvoidingWalkRatioRepresentation</code><span aria-hidden="true"> · </span><code>pinnedVertexInduction</code><span aria-hidden="true"> · </span><code>externalApproximationTechnology</code><span aria-hidden="true"> · </span><code>distinctionsAndLimitations</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="modelAndUniqueness">
+        <h3 data-route-field="identifier"><code>modelAndUniqueness</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>boundedDegreeZeroFieldSetup</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateModelSetup</code>, <code>importTreeUniqueness</code>, <code>supplyUniquenessSelection</code>, <code>deriveUniquenessSetup</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>modelSetup</code>, <code>uniquenessSetup</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="realCorrelationDecay">
+        <h3 data-route-field="identifier"><code>realCorrelationDecay</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>treeUniquenessToRealContraction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>modelAndUniqueness</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyDecayCalculation</code>, <code>deriveDecayResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>decayResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="complexInvariantDomain">
+        <h3 data-route-field="identifier"><code>complexInvariantDomain</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>complexContractionAndInvariantRegion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>realCorrelationDecay</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyComplexExtension</code>, <code>supplyDomainConstruction</code>, <code>deriveDomainResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>domainResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="sawTreeRecurrence">
+        <h3 data-route-field="identifier"><code>sawTreeRecurrence</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>selfAvoidingWalkRatioRepresentation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>importSawCalculation</code>, <code>deriveSawResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>sawResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="pinnedZeroFreeInduction">
+        <h3 data-route-field="identifier"><code>pinnedZeroFreeInduction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>pinnedVertexInduction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>complexInvariantDomain</code>, <code>sawTreeRecurrence</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyPinnedBase</code>, <code>supplyRecurrenceControl</code>, <code>supplyCancellationCalculation</code>, <code>supplyInductionStep</code>, <code>deriveZeroFreeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>zeroFreeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="algorithmicConsequence">
+        <h3 data-route-field="identifier"><code>algorithmicConsequence</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>externalApproximationTechnology</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>pinnedZeroFreeInduction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFerromagneticSetup</code>, <code>importAlgorithmicBridge</code>, <code>deriveAlgorithmResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>algorithmResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scope">
+        <h3 data-route-field="identifier"><code>scope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>distinctionsAndLimitations</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScopeAssessment</code>, <code>deriveScopeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving seven routes, twenty-one claims, three independent roots, fourteen premise-free source contracts, seven exact semantic joins, the actual pinned-spin interaction partition sum, two imported mathematical inputs, the real-to-complex boundary, the internal/final recurrence distinction, pinned noncancellation, the full finite-complexity induction, the externally bridged algorithm, four scope exclusions, one grounded shared model, nine countermodels, seven premise/dependency audits, and two status audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/LiuSinclairSrivastava2018.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/LiuSinclairSrivastava2018/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/LiuSinclairSrivastava2018/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-model","label":"Model: pinned bounded-degree Ising graph","terms":["admissible pinned Ising graph","finite zero-field Ising graph","admissible graph","arbitrary pinning","unpinned vertices"]},
+      {"target":"concept-uniqueness","label":"Regime: tree uniqueness interval","terms":["tree uniqueness interval","regular-tree uniqueness","unique Gibbs measure","uniqueness regime","β₀ ∈ B"]},
+      {"target":"concept-real","label":"Real route: correlation decay","terms":["real correlation decay","correlation decay","real log-ratio recurrence","real recurrence contraction","strict derivative"]},
+      {"target":"concept-domain","label":"Complex route: invariant domain","terms":["complex invariant domain","complex-domain control","domain construction","internal closure","final exclusion","cancellation-safe complex domain"]},
+      {"target":"concept-saw","label":"Representation: self-avoiding-walk tree","terms":["self-avoiding-walk representation","self-avoiding-walk recurrence","Weitz calculation","SAW-tree","pinned ratio"]},
+      {"target":"concept-cancellation","label":"Noncancellation: exclude ratio −1","terms":["cancellation ratio","cancellation value","ratio −1","avoid −1","exclusion of −1"]},
+      {"target":"concept-induction","label":"Proof: pinned-vertex induction","terms":["pinned-vertex induction","pinned induction","induction step","base case","number of unpinned vertices"]},
+      {"target":"concept-fisher","label":"Result: Fisher zero-free neighborhood","terms":["Fisher zero-free neighborhood","Fisher zero-freeness","Fisher interaction zeros","uniform complex neighborhood","formal main conclusion"]},
+      {"target":"concept-algorithm","label":"Algorithm: external bridge","terms":["external approximation bridge","Barvinok–Patel–Regts","deterministic polynomial-time approximation","algorithmic corollary"]},
+      {"target":"concept-scope","label":"Scope: one-way Fisher-zero result","terms":["one-way Fisher-zero scope","Lee–Yang field-zero","thermodynamic analyticity","phase-transition theorem","converse implication"]},
+      {"target":"concept-shared","label":"Shared semantics: finite nonvanishing","terms":["shared finite-partition semantics","shared finite-partition nonvanishing model","finite-partition semantics","theory and world semantics"]},
+      {"target":"eq-model-setup","label":"Equation 1: finite pinned model","terms":["complexity(G)","degree(G) ≤ Δ"]},
+      {"target":"eq-uniqueness-setup","label":"Equation 2: uniqueness setup","terms":["β₀ real and positive","infinite Δ-regular tree"]},
+      {"target":"eq-real-contraction","label":"Equation 3: real contraction","terms":["uniform contraction of the real"]},
+      {"target":"eq-complex-extension","label":"Equation 4: complex extension","terms":["local complex contraction","δ > 0"]},
+      {"target":"eq-invariant-domain","label":"Equation 5: invariant domain","terms":["1 ∈ D","internal recurrences of arity"]},
+      {"target":"eq-saw-recurrence","label":"Equation 6: SAW representation","terms":["leaf input 1","internal arity ≤ Δ−1"]},
+      {"target":"eq-induction-base","label":"Equation 7: base nonvanishing","terms":["fully pinned nonzero-monomial","N0"]},
+      {"target":"eq-ratio-control","label":"Equation 8: graph-ratio control","terms":["controlled pinned ratio"]},
+      {"target":"eq-cancellation","label":"Equation 9: noncancellation","terms":["Z+","Z−","pinned contributions"]},
+      {"target":"eq-induction-step","label":"Equation 10: induction step","terms":["Nt+1"]},
+      {"target":"eq-zero-free","label":"Equation 11: zero-free theorem","terms":["there exists a selected radius","every complex β"]},
+      {"target":"eq-algorithm","label":"Equation 12: algorithmic corollary","terms":["ferromagnetic β₀"]},
+      {"target":"eq-scope","label":"Equation 13: exact scope","terms":["does not establish"]},
+      {"target":"eq-shared-nonvanishing","label":"Equation 14: shared induction","terms":["selected finite-partition data","finite admissible system"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

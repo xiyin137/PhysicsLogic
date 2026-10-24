@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Rovelli's 1996 relational quantum mechanics paper.">
+  <title>Relational Quantum Mechanics — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 147</span></div>
+      <p class="kicker">Formal reconstruction · Third-person unitary measurement, observer-relative records, correlation information, physical record comparison, qualified reconstruction, and nonconscious physical observers</p>
+      <h1>Relational Quantum Mechanics</h1>
+      <p class="subtitle">From a linearly correlated third-person state to definite relative records and consistent later comparisons—without introducing an absolute outcome or claiming that two information postulates reconstruct the full formalism</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Carlo Rovelli</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Rovelli1996</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">A calibrated two-valued measurement, a superposed input, and universal linear evolution produce a third-person state containing two correlated system–observer–record alternatives. Each record is definite relative to its corresponding observer state, while the correlated state does not globally select one outcome. Two ordinary physical observers may therefore assign different correct descriptions of the same event: one assigns a definite target state and value relative to itself, while the other assigns the correlated state to the combined system; no absolute assignment is supplied. A visible correlation can reveal that a measurement occurred without revealing which value was obtained. Later comparison is itself a physical interaction and yields agreeing records. Two information postulates—bounded relevant information and perpetual availability of new information—recover a finite-dimensional Hilbert formalism only after adding a superposition postulate, supplementary assumptions, and an imported reconstruction calculation; the result remains explicitly non-rigorous. The interpretive commitment treats every observer in a nonempty observer class as a physical system, supplies a nonconscious observer witness, keeps assignments relational, and rejects an absolute state assignment.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">6 independent routes · 20 semantic claims · 20 sourced steps · 14 premise-free source contracts · 6 exact semantic joins · 1 main conclusion: distinct correct relative descriptions with no absolute assignment · 4 source-input calculation contracts · 1 explicitly audited reconstruction import · 1 operational-observer adapter · 1 relational-commitment adapter · 1 grounded shared linear-relative-measurement model · actual finite coefficient and record component · 11 formal countermodel boundaries · no all-routes synthesis</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The Lean formalization begins with a calibrated measurement interaction. Distinct eigenstates, pointer states, records, and alternatives are supplied together with a superposed input and linear dynamics. The original abstract route retains a named correlation calculation and a separate relative-record interpretation. A new finite component also computes actual complex coefficients from calibrated linear maps, without deriving a physical Hamiltonian or choosing an outcome.</p>
+        <p>The source graph then keeps five other arguments independent. A relative-description calculation assigns a definite state and value to the target relative to the first observer, assigns the correlated combined state relative to the second observer, and denies an absolute state. A correlation calculation distinguishes knowing that a measurement occurred from knowing which outcome occurred. A physical comparison calculation yields consistent records when the observers later interact. An information-theoretic route adds superposition and supplementary assumptions to the two information postulates and reaches only a finite-dimensional, non-rigorous reconstruction. A final interpretive route packages completeness, universal dynamics, physical and nonconscious observers, relational assignments, and absence of absolute assignment.</p>
+        <p>Three adapters expose the same content at reusable levels. The measurement correlations realize an operational observer role without consciousness or a special observer class. The interpretive commitments realize relational state assignment and a nonconscious physical observer. The calibrated measurement realizes a shared linear-relative-state model, is explicitly grounded in relational quantum mechanics and a selected observer comparison, and transfers every shared claim to both theory and represented world.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every premise, equation, dependency, and qualification below comes from <code>Rovelli1996.lean</code>, its imported shared semantics, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The finite record component now has actual complex amplitudes, calibrated maps, and a correlation projector. Physical realization and the reconstruction calculation remain explicit inputs. An alternative is a correlated term, not an Everettian world or an observer-independent actuality. P's own outcome-conditioned account is kept distinct from a coherent O-P description assigned by a further observer.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#measurement">2 · Third-person measurement</a>
+      <a href="#relative">3 · Relative descriptions</a>
+      <a href="#information">4 · Correlation information</a>
+      <a href="#comparison">5 · Physical comparison</a>
+      <a href="#reconstruction">6 · Qualified reconstruction</a>
+      <a href="#commitments">7 · Relational commitments</a>
+      <a href="#shared-semantics">8 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Six independent routes answer six different questions about measurement</h2></div>
+        <p class="lead dropcap">The source map declares no dependencies among its routes. The third-person route asks what linear measurement yields. The relative-description route asks how two physical reference systems may describe one event. The information route asks what a visible correlation reveals. The comparison route asks what happens when observers physically compare. The reconstruction route asks how far two information postulates go. The commitment route states the interpretation. The graph names distinct relative descriptions—not a conjunction of all six—as its main conclusion.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node primary"><strong>Third-person measurement</strong><span>calibration · superposed input · linear evolution · two correlated alternatives · relative records · no global selection</span></div></div>
+            <div class="route-branch"><div class="route-node conclusion"><strong>Relative descriptions</strong><span>definite state and value relative to O · correlated combined state relative to P · no absolute assignment</span></div></div>
+            <div class="route-branch"><div class="route-node entropy"><strong>Correlation information</strong><span>measurement known · combined-system information · neither outcome disclosed</span></div></div>
+            <div class="route-branch"><div class="route-node mode"><strong>Physical comparison</strong><span>interaction-acquired information · later comparison · agreeing records</span></div></div>
+            <div class="route-branch"><div class="route-node warning"><strong>Qualified reconstruction</strong><span>two information postulates + superposition + supplements + imported calculation · finite-dimensional · not rigorous</span></div></div>
+            <div class="route-branch"><div class="route-node extension"><strong>Relational commitment</strong><span>complete description · universal dynamics · physical observers · nonconscious witness · relative assignments only</span></div></div>
+          </div>
+          <figcaption id="route-caption">Figure 1. Six independent source-mapped routes. Narrative order does not add formal route dependencies.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Calibrated superposition to correlated alternatives</td><td><span class="status deferred">imported linear calculation</span></td><td>Lean checks use of the calculation, not Hilbert-space algebra.</td></tr>
+          <tr><td>Correlated alternatives to definite records</td><td><span class="status interpretation">relative-record interpretation</span></td><td>Definiteness is relative; global outcome selection is negated.</td></tr>
+          <tr><td>Two physical reference systems to different descriptions</td><td><span class="status deferred">imported relative-description calculation</span></td><td>Both are correct relative assignments; no absolute state is inferred.</td></tr>
+          <tr><td>Calibrated coefficients to correlation certainty</td><td><span class="status deduction">actual projector calculation</span></td><td>Outcome ignorance requires both amplitudes nonzero; the eigenstate exception is retained.</td></tr>
+          <tr><td>Calibrated comparison to record agreement</td><td><span class="status deduction">actual supported records</span></td><td>Physical realization is supplied; the coherent description uses a further reference.</td></tr>
+          <tr><td>Two information postulates to Hilbert formalism</td><td><span class="status open">imported, qualified reconstruction</span></td><td>Superposition and supplementary assumptions are additional; rigor is explicitly denied.</td></tr>
+          <tr><td>Paper commitments to relational assignment</td><td><span class="status interpretation">interpretive inference</span></td><td>Observers are ordinary physical systems and need not be conscious.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="measurement">
+        <div class="section-head"><span class="section-number">02</span><h2>Linear evolution gives a correlated state, not an absolute outcome</h2></div>
+        <p class="lead">The setup distinguishes two system eigenstates, two observer pointer states, two records, and two alternatives. The measurement interaction is calibrated on each eigenstate. The input state superposes the two eigenstates, and the universal dynamics applies linearly to the interaction.</p>
+
+        <div class="equation" id="eq-measurement-setup">
+          calibrated responses
+          S<sub>1</sub> → O<sub>1</sub>,R<sub>1</sub>
+          and S<sub>2</sub> → O<sub>2</sub>,R<sub>2</sub>
+          <br>
+          + input superposition of S<sub>1</sub> and S<sub>2</sub>
+          + linear measurement dynamics.
+          <span class="condition"><code>ThirdPersonMeasurementSetup</code>; arXiv v1 PDF p. 7</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The imported linear calculation returns a final state containing both alternatives and correlating each alternative with its corresponding system state, observer state, and record.</p>
+
+        <div class="equation" id="eq-correlation">
+          Ψ<sub>SO</sub> contains
+          [S<sub>1</sub>,O<sub>1</sub>,R<sub>1</sub>]
+          + [S<sub>2</sub>,O<sub>2</sub>,R<sub>2</sub>]
+          <span class="condition">schematic rendering of the original abstract <code>ThirdPersonLinearCalculation</code>; the separate actual coefficient realization is displayed below</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>The separate record interpretation says that R<sub>1</sub> is definite relative to O<sub>1</sub> in the first alternative and R<sub>2</sub> is definite relative to O<sub>2</sub> in the second. It simultaneously denies that Ψ<sub>SO</sub> globally selects a single outcome.</p>
+
+        <div class="equation conclusion" id="eq-relative-records">
+          correlated alternatives + relative-record interpretation
+          <br>
+          → definite records within their respective alternatives
+          + no observer-independent global outcome selection.
+          <span class="condition"><code>third_person_linear_measurement_yields_correlated_relative_records</code> · <code>RelativeRecordInterpretation</code></span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>The countermodel <code>linear_correlation_does_not_supply_an_absolute_outcome</code> establishes the same separation inside the shared measurement framework.</p>
+      </section>
+
+      <section id="relative">
+        <div class="section-head"><span class="section-number">03</span><h2>One event admits different correct descriptions relative to different systems</h2></div>
+        <p class="lead">The relative-description setup selects a physical target and two distinct observers, each an ordinary physical system. The imported calculation assigns the first eigenstate and first observable value to the target relative to the first observer. Relative to the second observer, it assigns the correlated state to the combined target–first-observer system. The descriptions differ for the same event.</p>
+
+        <div class="equation conclusion" id="eq-relative-descriptions">
+          state(S | O) = S<sub>1</sub>,
+          &nbsp; value(q | O) = q<sub>1</sub>;
+          <br>
+          state(S+O | P) = Ψ<sub>SO</sub>;
+          <br>
+          the two descriptions differ and no state(S) = S<sub>1</sub>
+          is assigned absolutely.
+          <span class="condition">reader notation for <code>same_event_admits_distinct_correct_relative_descriptions</code>; arXiv v1 PDF pp. 14–16</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Main source-map conclusion</span><span class="status paper-derivation">physical setup + imported calculation</span></div><p>State and value assertions are indexed by a physical reference system. Difference between descriptions is not inconsistency, and the theorem explicitly negates an absolute assignment.</p><span class="source-anchor"><code>ObserverRelativeDescriptionCalculation</code> · <code>distinctRelativeDescriptions</code></span></div>
+
+        <h3>An observer is an interaction-indexed physical role</h3>
+        <p>The operational adapter defines observation through a physical system interacting with a target, producing a record, and making that record available to that system about the target. It introduces no consciousness, macroscopicity, or intrinsic observer class. The measurement correlations and relative-record interpretation realize this role for the first observer.</p>
+
+        <div class="equation conclusion" id="eq-operational-observer">
+          physical observer + calibrated interaction
+          + produced correlation record
+          + record definite relative to that observer
+          → operational observer role.
+          <span class="condition"><code>physical_correlation_realizes_operational_observer_role</code> · <code>toOperationalObserverContext</code></span>
+          <span class="eqno">(5)</span>
+        </div>
+      </section>
+
+      <section id="information">
+        <div class="section-head"><span class="section-number">04</span><h2>A correlation can reveal that measurement occurred without revealing which result occurred</h2></div>
+        <p class="lead">The second observer is physical and has access to the system-pointer correlation. The source inputs now supply normalized coefficients in P's description, calibrated linear dynamics, both nonzero alternatives, and the selected information interpretation. Lean derives certainty of the match projector and the absence of certainty for either individual outcome; those conclusions are not supplied as inputs.</p>
+
+        <div class="equation" id="eq-actual-correlation-projector">
+          psi_P=a|00&gt;+b|11&gt;; |a|^2+|b|^2=1.
+          <br>
+          M=diag(1,0,0,1) in the basis (00,01,10,11); M psi_P=psi_P.
+          <br>
+          a!=0 and b!=0 imply neither individual outcome is certain.
+          <span class="condition">The eigenstate control has certain correlation and a certain individual outcome. The vanishing-amplitude exception is not discarded.</span>
+        </div>
+        <div class="equation" id="eq-correlation-record-access">
+          A_P={(i,j): psi_P(i,j)!=0}.
+          <br>
+          r_pointer(i,j)=inr(j); r_match(i,j)=inl(i=j).
+          <br>
+          A supported pointer record determines its correlated value.
+          With both alternatives supported, the match-yes record does not.
+          <span class="condition">These are two record functions within one description, not a cross-reference state identity or a general information-acquisition law.</span>
+        </div>
+        <span class="source-anchor"><code>correlation_information_retains_actual_projector_and_outcome_obstruction</code> · <code>the_same_description_has_observer_relative_outcome_access</code> · original v1 pp. 17-18</span>
+
+        <div class="equation conclusion" id="eq-information">
+          calibrated normalized correlated state visible to P, with both amplitudes nonzero
+          → P knows that O measured q
+          + P has information about S+O,
+          <br>
+          but P does not know “O obtained q<sub>1</sub>”
+          and does not know “O obtained q<sub>2</sub>.”
+          <span class="condition"><code>correlation_reveals_measurement_without_revealing_outcome</code>; arXiv v1 PDF pp. 17–18</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p><code>knowing_that_measurement_occurred_does_not_reveal_which_outcome</code> gives the corresponding formal non-implication.</p>
+        <div class="equation" id="eq-imperfect-correlation-control">
+          Balanced control: a=(1+i)/2; b=(1-i)/2.
+          <br>
+          Separate imperfect state: psi(i,j)=1/2 for all four pairs.
+          <br>
+          ||psi||^2=1; ||M psi||^2=1/2; 0&lt;||M psi||^2&lt;1.
+          <span class="condition">Imperfect correlation has nonzero, nonunit projector weight, not an impossible match. These illustrative states are not numerical data from the paper; the probability interpretation uses the usual quantum rule.</span>
+        </div>
+        <span class="source-anchor"><code>known_correlation_does_not_always_mean_an_unknown_outcome</code> · <code>imperfect_correlation_has_a_nonzero_but_nonunit_yes_weight</code> · original v1 pp. 18-19</span>
+      </section>
+
+      <section id="comparison">
+        <div class="section-head"><span class="section-number">05</span><h2>Consistency is established by a later physical comparison</h2></div>
+        <p class="lead">The comparison route independently declares physical observers and interaction-acquired information. It supplies calibrated maps and exact coefficient representations at a further physical reference, then derives agreement on the actual nonzero support. P's own outcome-conditioned account is a separate statement, not a coherent description of her own interaction.</p>
+
+        <div class="equation" id="eq-comparison-reference">
+          R!=S; R!=O; R!=P. The coherent comparison is described relative to R.
+          <br>
+          U_R e_i=e_(i,i); V_R e_(i,j)=e_(i,j,j); sum |a_R(i)|^2=1.
+          <br>
+          Psi_R=sum_i a_R(i)|i,i,i&gt;: nonempty support and matching O-P records.
+          <span class="condition">Both physical state-coordinate attachments use R. Neither agreement nor an equality between distinct reference descriptions is an input.</span>
+        </div>
+        <div class="equation" id="eq-conditioned-p-comparison">
+          chi_q(i,j)=if i=q then psi_P(i,j) else 0.
+          <br>
+          a_P(q)!=0 implies nonempty support only at (q,q).
+          <br>
+          In the balanced two-term control, chi_0 is not the same nonzero ray as psi_P.
+          <span class="condition">This unnormalized component expresses P's selected-outcome account. It neither chooses an actual outcome nor identifies that account with the further observer's coherent description.</span>
+        </div>
+        <span class="source-anchor"><code>physical_comparison_derives_actual_record_access</code> · <code>conditioned_comparison_in_p_account_has_a_matching_pointer</code> · <code>a_conditioned_outcome_is_not_the_unconditioned_coherent_description</code> · original v1 pp. 9, 34-35</span>
+
+        <div class="equation conclusion" id="eq-comparison">
+          O and P are physical observers
+          + comparison information acquired by interaction
+          + calibrated comparison in the stated reference
+          <br>
+          → O and P physically compare
+          → their records for q agree.
+          <span class="condition"><code>physical_comparison_yields_consistent_records</code>; arXiv v1 PDF pp. 18–19</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="logic-note"><h3>No hidden dependency</h3><p>The paper narrates comparison after the measurement example, but the source map certifies the comparison route independently. This edition preserves that formal architecture.</p></div>
+      </section>
+
+      <section id="reconstruction">
+        <div class="section-head"><span class="section-number">06</span><h2>Two information postulates support only a qualified reconstruction</h2></div>
+        <p class="lead">The reconstruction setup contains two claims: relevant information about the selected system and question family is bounded, and new information is always available. Those postulates are not enough for the encoded conclusion. The theorem separately requires a superposition postulate, supplementary assumptions, and the imported reconstruction calculation.</p>
+
+        <div class="equation conclusion" id="eq-reconstruction">
+          bounded relevant information
+          + always-available new information
+          + superposition postulate
+          + supplementary assumptions
+          + imported reconstruction calculation
+          <br>
+          → Hilbert formalism recovered in finite dimension
+          + reconstruction not fully rigorous.
+          <span class="condition"><code>information_postulates_support_only_qualified_reconstruction</code>; arXiv v1 PDF pp. 24–31</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p><code>reconstruction_calculation_is_explicitly_imported</code> audits the imported step. The countermodel <code>two_information_postulates_alone_do_not_supply_reconstruction</code> keeps the additional superposition and supplementary assumptions indispensable.</p>
+      </section>
+
+      <section id="commitments">
+        <div class="section-head"><span class="section-number">07</span><h2>The relational interpretation is a commitment package, not another measurement calculation</h2></div>
+        <p class="lead">The quantum-commitment adapter takes the relational description as complete at the selected regime and the universal dynamics as governing. Every observer is physical, at least one observer is nonconscious, all state assignments are relative, and no absolute assignment is available. The adapter also selects linear deterministic dynamics and supplies no stochastic law, fundamental collapse, spontaneous localization, or branch ontology.</p>
+
+        <div class="equation conclusion" id="eq-commitment">
+          completeness at the selected regime
+          + universal linear dynamics
+          + all observers physical
+          + a nonconscious observer
+          + all assignments relative
+          + no absolute assignment
+          → relational state assignment.
+          <span class="condition"><code>RelationalCommitmentInputs</code> · <code>paper_commitments_realize_relational_state_assignment</code></span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>The same inputs realize a nonconscious physical observer and refute the claim that all observers must be conscious. They also combine that witness with the universal physical-observer law to establish <code>NonvacuousAllObserversPhysicalAt</code>; an empty observer-role model shows why the universal law alone is insufficient. The standalone countermodel <code>a_physical_observer_need_not_be_conscious</code> makes the consciousness non-implication explicit.</p>
+
+        <p>The universal dynamics, observer-classification, relative-assignment, and no-absolute-assignment clauses remain separate from the substantive commitment certified by <code>paper_commitments_realize_relational_state_assignment</code>. The latter additionally requires a complete represented state domain and an actual nonconscious physical observer. Lean therefore exhibits an admissible represented state, a governed nonconscious physical target, a physical reference observer, a relative assignment, and rejection of the corresponding absolute assignment. An empty-state, empty-observer countermodel satisfies the universal law package but not the commitment.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Observer-role conclusion</span><span class="status interpretation">paper commitment</span></div><p>Physical observation is an inhabited interaction role available to ordinary systems, not a consciousness predicate.</p><span class="source-anchor"><code>relational_inputs_realize_nonconscious_physical_observer</code> · <code>relational_inputs_realize_nonvacuous_all_observers_physical</code> · original v1 p. 6</span></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Nonvacuous relational-assignment conclusion</span><span class="status interpretation">paper commitment</span></div><p>The commitment produces one concrete represented state assignment between physical systems and excludes the matching absolute assignment.</p><span class="source-anchor"><code>paper_commitments_exhibit_physical_relational_assignment</code> · arXiv v1 PDF pp. 10, 16, 22, 38</span></div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">08</span><h2>The measurement example realizes and grounds a shared linear-relative-state model</h2></div>
+        <p class="lead">The shared adapter selects the same input and correlated final states, two eigenstates, two observer states, records, alternatives, interaction, and regime. It reuses the paper’s calibration, superposition, linearity, branch containment, correlation, relative-record, and global-selection predicates exactly.</p>
+
+        <p>The paper setup realizes the shared calibrated superposition setup. The imported linear calculation realizes shared branch correlation, and the record interpretation realizes the shared relative-record interpretation. Together they make the route applicable and establish the shared result.</p>
+
+        <div class="equation conclusion" id="eq-shared">
+          calibrated superposition setup
+          + linear branch-correlation calculation
+          + relative-record interpretation
+          → applicable shared route
+          → established linear relative-state measurement.
+          <span class="condition"><code>rovelli_inputs_make_shared_relative_measurement_route_applicable</code> · <code>rovelli_third_person_measurement_realizes_shared_relative_state_measurement</code></span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <p>The interpretation identifies relational quantum mechanics as the theory and a selected observer comparison as the represented world. Both select the exact paper model and its retained semantics; theory and physical claims use the same shared claim predicate.</p>
+
+        <div class="equation conclusion" id="eq-grounding">
+          established shared measurement
+          + exact relational-theory use
+          + exact observer-comparison representation
+          → grounded shared measurement
+          → every shared claim transfers to theory and world.
+          <span class="condition"><code>rovelli_measurement_establishes_grounded_shared_relative_measurement</code> · <code>grounded_rovelli_measurement_transfers_every_shared_claim</code></span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Third-person source explanation</span><span class="status deduction">source-sensitive structural explanation</span></div><p>The raw source relation retains the O-S-P calibrated setup, equation-(2) linear correlation, and observer-relative interpretation. It realizes the common two-record explanation without importing Everettian memory ontology or Zeh's environmental mechanism. The completed first record realizes an operational observer only through Rovelli's separate physical-correlation bridge.</p><span class="source-anchor"><code>rovelliLinearRelativeStateMeasurementDerivationObtains</code> · <code>rovelli_source_inputs_make_shared_relative_measurement_route_applicable</code> · <code>rovelli_source_inputs_realize_structural_linear_relative_state_measurement_explanation</code> · <code>rovelli_source_inputs_realize_source_structural_linear_relative_state_measurement_explanation</code> · <code>first_shared_relative_record_realizes_operational_observer_bridge</code> · <code>shared_relative_measurement_realizes_operational_observer_role</code> · original v1 pp. 7–9</span></div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Terms linked throughout the article resolve to these paper-local meanings.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-third-person" data-concept-definition><h3>Third-person measurement</h3><p>A calibrated two-valued interaction applied linearly to a superposed input, producing a correlated state with two alternatives.</p><span class="source-anchor"><code>ThirdPersonMeasurementSetup</code></span></article>
+          <article class="concept-entry" id="concept-alternative" data-concept-definition><h3>Correlated alternative</h3><p>A term correlating one system state, observer state, and record inside the third-person state; not an absolute world.</p><span class="source-anchor"><code>alternativeCorrelates</code></span></article>
+          <article class="concept-entry" id="concept-relative-record" data-concept-definition><h3>Definite relative record</h3><p>A record definite relative to its corresponding observer state and alternative, without global outcome selection.</p><span class="source-anchor"><code>RelativeRecordInterpretation</code></span></article>
+          <article class="concept-entry" id="concept-relative-description" data-concept-definition><h3>Observer-relative description</h3><p>A state or value assignment indexed by a physical reference system, with no absolute counterpart supplied.</p><span class="source-anchor"><code>ObserverRelativeDescriptionCalculation</code></span></article>
+          <article class="concept-entry" id="concept-operational-observer" data-concept-definition><h3>Operational observer role</h3><p>A physical system whose interaction with a target produces information available to it about that target.</p><span class="source-anchor"><code>toOperationalObserverContext</code></span></article>
+          <article class="concept-entry" id="concept-correlation-info" data-concept-definition><h3>Correlation information</h3><p>Knowledge that a measurement occurred and information about the combined system without knowledge of either outcome.</p><span class="source-anchor"><code>CorrelationInformationCalculation</code></span></article>
+          <article class="concept-entry" id="concept-comparison" data-concept-definition><h3>Physical record comparison</h3><p>A later interaction through which two physical observers compare and obtain consistent records.</p><span class="source-anchor"><code>ObserverComparisonCalculation</code></span></article>
+          <article class="concept-entry" id="concept-information-postulates" data-concept-definition><h3>Information postulates</h3><p>Bounded relevant information together with perpetual availability of new information.</p><span class="source-anchor"><code>InformationPostulates</code></span></article>
+          <article class="concept-entry" id="concept-qualified" data-concept-definition><h3>Qualified reconstruction</h3><p>A finite-dimensional, explicitly non-rigorous recovery requiring superposition, supplementary assumptions, and an imported calculation.</p><span class="source-anchor"><code>QualifiedReconstructionCalculation</code></span></article>
+          <article class="concept-entry" id="concept-commitment" data-concept-definition><h3>Relational state assignment</h3><p>The interpretive package of completeness, universal dynamics, physical observers, relational assignments, and absence of absolute assignment.</p><span class="source-anchor"><code>RelationalCommitmentInputs</code></span></article>
+          <article class="concept-entry" id="concept-nonconscious" data-concept-definition><h3>Nonconscious physical observer</h3><p>A physical observer witness for which consciousness is false, excluding consciousness from the fundamental observer role.</p><span class="source-anchor"><code>relational_inputs_realize_nonconscious_physical_observer</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Grounded shared relative measurement</h3><p>The paper’s calibrated linear measurement model connected to relational quantum mechanics and the selected observer comparison.</p><span class="source-anchor"><code>relativeMeasurementModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route, claim, step, adapter, and non-implication inventory</h2></div>
+        <p>The source map declares six independent routes, twenty claims, and twenty sourced steps. Fourteen setup, calculation, interpretation, reconstruction-input, and commitment contracts are premise-free source hypotheses; six result steps reopen exact semantic premises. Coverage gives every atom paper-local semantics, certifies each route independently, and proves exhaustive realization.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Dependencies</th><th>Declared output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Third-person measurement</td><td>—</td><td>Correlated alternatives and relative records without global selection</td><td><span class="status interpretation">imported calculation + interpretation</span></td></tr>
+          <tr><td>Relative descriptions</td><td>—</td><td>Different correct assignments; no absolute state</td><td><span class="status paper-derivation">physical setup + imported calculation</span></td></tr>
+          <tr><td>Correlation information</td><td>—</td><td>Measurement known without outcome disclosure</td><td><span class="status paper-derivation">imported calculation</span></td></tr>
+          <tr><td>Observer comparison</td><td>—</td><td>Physical comparison with consistent records</td><td><span class="status paper-derivation">imported calculation</span></td></tr>
+          <tr><td>Qualified reconstruction</td><td>—</td><td>Finite-dimensional, non-rigorous formalism recovery</td><td><span class="status open">extra postulates + imported calculation</span></td></tr>
+          <tr><td>Relational commitment</td><td>—</td><td>Relational state assignment</td><td><span class="status interpretation">interpretive commitment</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Measurement · <code>third_person_measurement_route_is_semantically_realized</code></summary><div><code>stateMeasurementSetup</code>, <code>supplyMeasurementCalculation</code>, <code>stateMeasurementInterpretation</code>, and <code>deriveMeasurementResult</code> certify the calibrated-correlation route.</div></details>
+        <details><summary>Relative descriptions · <code>relative_descriptions_route_is_semantically_realized</code></summary><div><code>stateRelativeSetup</code>, <code>supplyRelativeCalculation</code>, and <code>deriveRelativeResult</code> certify the source graph’s main conclusion.</div></details>
+        <details><summary>Correlation information · <code>correlation_information_route_is_semantically_realized</code></summary><div><code>stateInformationSetup</code>, <code>supplyInformationCalculation</code>, and <code>deriveInformationResult</code> certify knowing-that without knowing-which.</div></details>
+        <details><summary>Comparison · <code>observer_comparison_route_is_semantically_realized</code></summary><div><code>stateComparisonSetup</code>, <code>supplyComparisonCalculation</code>, and <code>deriveComparisonResult</code> certify independent physical record agreement.</div></details>
+        <details><summary>Reconstruction · <code>qualified_reconstruction_route_is_semantically_realized</code></summary><div><code>stateReconstructionSetup</code>, <code>stateReconstructionSuperposition</code>, <code>stateReconstructionSupplements</code>, <code>supplyReconstructionCalculation</code>, and <code>deriveReconstructionResult</code> preserve every qualification.</div></details>
+        <details><summary>Commitment · <code>relational_commitment_route_is_semantically_realized</code></summary><div><code>stateCommitmentSetup</code> and <code>deriveCommitmentResult</code> certify the interpretive route.</div></details>
+
+        <h3>All twenty source-mapped claims</h3>
+        <table><thead><tr><th>Claim</th><th>Paper-local meaning</th><th>Role/status</th></tr></thead><tbody>
+          <tr><td><code>thirdPersonMeasurementSetup</code></td><td>Calibrated superposed two-valued measurement</td><td>Setup · paper derivation</td></tr>
+          <tr><td><code>thirdPersonLinearCalculation</code></td><td>Linear production of two correlations</td><td>Intermediate · imported result</td></tr>
+          <tr><td><code>relativeRecordInterpretation</code></td><td>Definite records are relative; no global outcome is selected</td><td>Setup · interpretive inference</td></tr>
+          <tr><td><code>correlatedRelativeRecords</code></td><td>Two alternatives, relative records, no global selection</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>observerRelativeDescriptionSetup</code></td><td>Distinct physical observers and target</td><td>Setup · paper derivation</td></tr>
+          <tr><td><code>observerRelativeDescriptionCalculation</code></td><td>Relative state and value assignments</td><td>Intermediate · imported result</td></tr>
+          <tr><td><code>distinctRelativeDescriptions</code></td><td>Different correct descriptions and no absolute state</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>correlationInformationSetup</code></td><td>Visible correlation for the second observer</td><td>Setup · paper derivation</td></tr>
+          <tr><td><code>correlationInformationCalculation</code></td><td>Knowing-that versus knowing-which calculation</td><td>Intermediate · imported result</td></tr>
+          <tr><td><code>measurementKnownWithoutOutcome</code></td><td>Measurement known while both outcome claims remain unknown</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>observerComparisonSetup</code></td><td>Physical observers and interaction-acquired information</td><td>Setup · paper derivation</td></tr>
+          <tr><td><code>observerComparisonCalculation</code></td><td>Physical comparison and agreement calculation</td><td>Intermediate · imported result</td></tr>
+          <tr><td><code>consistentComparisonRecords</code></td><td>Compared records agree</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>informationPostulates</code></td><td>Bounded relevance and always-new information</td><td>Setup · paper derivation</td></tr>
+          <tr><td><code>reconstructionSuperpositionInput</code></td><td>Superposition postulate added to the information postulates</td><td>Setup · paper derivation</td></tr>
+          <tr><td><code>reconstructionSupplementaryInput</code></td><td>Supplementary assumptions required for reconstruction</td><td>Setup · paper derivation</td></tr>
+          <tr><td><code>reconstructionCalculation</code></td><td>Superposition, supplements, and formalism reconstruction</td><td>Intermediate · imported result</td></tr>
+          <tr><td><code>qualifiedReconstruction</code></td><td>Finite-dimensional recovery without full rigor</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>relationalCommitmentInputs</code></td><td>Completeness, dynamics, physical observers, and relative assignments</td><td>Setup · interpretive inference</td></tr>
+          <tr><td><code>relationalStateAssignment</code></td><td>Relational interpretive commitment</td><td>Interpretation</td></tr>
+        </tbody></table>
+
+        <h3>Four formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Established linear correlation</td><td>Absolute outcome</td><td><code>linear_correlation_does_not_supply_an_absolute_outcome</code></td></tr>
+          <tr><td>Knowledge that measurement occurred</td><td>Knowledge of either outcome</td><td><code>knowing_that_measurement_occurred_does_not_reveal_which_outcome</code></td></tr>
+          <tr><td>Two information postulates</td><td>Superposition or recovered formalism</td><td><code>two_information_postulates_alone_do_not_supply_reconstruction</code></td></tr>
+          <tr><td>Physical observer status</td><td>Consciousness</td><td><code>a_physical_observer_need_not_be_conscious</code></td></tr>
+        </tbody></table>
+
+        <p>The four witnesses retain the physical distinctions: calibrated alternatives use value-sensitive state, interaction, record, and regime relations; the correlation check has matched eigenvalues one, crossed eigenvalues zero, and two nonzero amplitudes; a one-bit, two-dimensional system keeps its retained information bounded while admitting an unbounded new-question sequence but no superposition rule; and a physical recording apparatus has one interaction and two correlated records without a consciousness classification. No proposition pair or Unit-carrier truth table replaces these distinctions.</p>
+
+        <h3>Adapter and grounding audit</h3>
+        <p><code>linear_relative_state_measurement_model_retains_paper_semantics</code> identifies the exact shared model. <code>third_person_inputs_realize_shared_calibrated_setup</code>, <code>third_person_calculation_realizes_shared_branch_correlation</code>, and <code>relative_records_realize_shared_interpretation</code> preserve the three distinct inputs. <code>rovelli_measurement_exhibits_nonvacuous_shared_two_branch_route</code> exposes the direct fifteen-fact endpoint. <code>rovelli_measurement_model_inputs_establish_theory_model_grounding</code> supplies explicit theory use and world representation from the calibrated setup, independently of correlation and record outputs, before the grounded result and all-claims transfer.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source structure. <code>routes_have_exact_predecessor_graph</code>, the two source-contract audits, and the two result-input audits certify fourteen premise-free contracts and six exact joins. <code>every_source_claim_has_semantics</code> covers all twenty claims, and <code>route_semantic_realization_is_exhaustive</code> covers all six routes. All four ordinary route calculations and the reconstruction calculation remain explicit theorem parameters; <code>reconstruction_calculation_is_explicitly_imported</code> gives the dedicated ancestry audit.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>C. Rovelli, <em>Relational Quantum Mechanics</em>, <em>International Journal of Theoretical Physics</em> 35 (1996), 1637–1678; arXiv:quant-ph/9609002v1.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (45)</h3>
+            <p class="identifier-run"><code>third_person_linear_measurement_yields_correlated_relative_records</code><span aria-hidden="true"> · </span><code>same_event_admits_distinct_correct_relative_descriptions</code><span aria-hidden="true"> · </span><code>physical_correlation_realizes_operational_observer_role</code><span aria-hidden="true"> · </span><code>operational_observer_exposes_a_supported_pointer_in_the_selected_description</code><span aria-hidden="true"> · </span><code>zero_output_measurement_cannot_realize_an_operational_observer</code><span aria-hidden="true"> · </span><code>zero_input_preserves_calibration_but_cannot_realize_a_record</code><span aria-hidden="true"> · </span><code>unselected_state_coordinates_do_not_change_the_operational_role</code><span aria-hidden="true"> · </span><code>correlation_reveals_measurement_without_revealing_outcome</code><span aria-hidden="true"> · </span><code>correlation_information_retains_actual_projector_and_outcome_obstruction</code><span aria-hidden="true"> · </span><code>the_same_description_has_observer_relative_outcome_access</code><span aria-hidden="true"> · </span><code>physical_comparison_yields_consistent_records</code><span aria-hidden="true"> · </span><code>physical_comparison_derives_actual_record_access</code><span aria-hidden="true"> · </span><code>conditioned_comparison_in_p_account_has_a_matching_pointer</code><span aria-hidden="true"> · </span><code>information_postulates_support_only_qualified_reconstruction</code><span aria-hidden="true"> · </span><code>paper_commitments_realize_relational_state_assignment</code><span aria-hidden="true"> · </span><code>paper_commitments_exhibit_physical_relational_assignment</code><span aria-hidden="true"> · </span><code>relational_inputs_realize_nonconscious_physical_observer</code><span aria-hidden="true"> · </span><code>relational_inputs_realize_nonvacuous_all_observers_physical</code><span aria-hidden="true"> · </span><code>linear_relative_state_measurement_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>third_person_inputs_realize_shared_calibrated_setup</code><span aria-hidden="true"> · </span><code>third_person_calculation_realizes_shared_branch_correlation</code><span aria-hidden="true"> · </span><code>relative_records_realize_shared_interpretation</code><span aria-hidden="true"> · </span><code>rovelli_source_inputs_make_shared_relative_measurement_route_applicable</code><span aria-hidden="true"> · </span><code>rovelli_source_inputs_realize_structural_linear_relative_state_measurement_explanation</code><span aria-hidden="true"> · </span><code>rovelli_source_inputs_realize_source_structural_linear_relative_state_measurement_explanation</code><span aria-hidden="true"> · </span><code>rovelli_inputs_make_shared_relative_measurement_route_applicable</code><span aria-hidden="true"> · </span><code>rovelli_third_person_measurement_realizes_shared_relative_state_measurement</code><span aria-hidden="true"> · </span><code>rovelli_measurement_exhibits_nonvacuous_shared_two_branch_route</code><span aria-hidden="true"> · </span><code>first_shared_relative_record_realizes_operational_observer_bridge</code><span aria-hidden="true"> · </span><code>shared_relative_measurement_realizes_operational_observer_role</code><span aria-hidden="true"> · </span><code>rovelli_measurement_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>rovelli_measurement_establishes_grounded_shared_relative_measurement</code><span aria-hidden="true"> · </span><code>grounded_rovelli_measurement_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>linear_correlation_does_not_supply_an_absolute_outcome</code><span aria-hidden="true"> · </span><code>balanced_complex_record_process_is_normalized_and_calibrated</code><span aria-hidden="true"> · </span><code>balanced_complex_record_process_has_both_alternatives</code><span aria-hidden="true"> · </span><code>knowing_that_measurement_occurred_does_not_reveal_which_outcome</code><span aria-hidden="true"> · </span><code>a_correlated_pointer_record_is_not_a_public_outcome_record</code><span aria-hidden="true"> · </span><code>actual_comparison_records_agree_without_a_single_outcome_state</code><span aria-hidden="true"> · </span><code>known_correlation_does_not_always_mean_an_unknown_outcome</code><span aria-hidden="true"> · </span><code>a_conditioned_outcome_is_not_the_unconditioned_coherent_description</code><span aria-hidden="true"> · </span><code>imperfect_correlation_has_a_nonzero_but_nonunit_yes_weight</code><span aria-hidden="true"> · </span><code>imperfect_correlation_is_not_impossible_measurement</code><span aria-hidden="true"> · </span><code>two_information_postulates_alone_do_not_supply_reconstruction</code><span aria-hidden="true"> · </span><code>a_physical_observer_need_not_be_conscious</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Shared observer and source-explanation identifiers (6)</h3>
+            <p class="identifier-run"><code>first_shared_relative_record_realizes_operational_observer_bridge</code><span aria-hidden="true"> · </span><code>shared_relative_measurement_realizes_operational_observer_role</code><span aria-hidden="true"> · </span><code>rovelliLinearRelativeStateMeasurementDerivationObtains</code><span aria-hidden="true"> · </span><code>rovelli_source_inputs_make_shared_relative_measurement_route_applicable</code><span aria-hidden="true"> · </span><code>rovelli_source_inputs_realize_structural_linear_relative_state_measurement_explanation</code><span aria-hidden="true"> · </span><code>rovelli_source_inputs_realize_source_structural_linear_relative_state_measurement_explanation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (10)</h3>
+            <p class="identifier-run"><code>comparison_atom_retains_actual_record_access</code><span aria-hidden="true"> · </span><code>information_atom_retains_actual_correlation_projector</code><span aria-hidden="true"> · </span><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>third_person_measurement_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>relative_descriptions_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>correlation_information_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>observer_comparison_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>qualified_reconstruction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>relational_commitment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (9)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>early_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>late_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>early_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>late_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>reconstruction_calculation_is_explicitly_imported</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (20)</h3>
+            <p class="identifier-run"><code>thirdPersonMeasurementSetup</code><span aria-hidden="true"> · </span><code>thirdPersonLinearCalculation</code><span aria-hidden="true"> · </span><code>relativeRecordInterpretation</code><span aria-hidden="true"> · </span><code>correlatedRelativeRecords</code><span aria-hidden="true"> · </span><code>observerRelativeDescriptionSetup</code><span aria-hidden="true"> · </span><code>observerRelativeDescriptionCalculation</code><span aria-hidden="true"> · </span><code>distinctRelativeDescriptions</code><span aria-hidden="true"> · </span><code>correlationInformationSetup</code><span aria-hidden="true"> · </span><code>correlationInformationCalculation</code><span aria-hidden="true"> · </span><code>measurementKnownWithoutOutcome</code><span aria-hidden="true"> · </span><code>observerComparisonSetup</code><span aria-hidden="true"> · </span><code>observerComparisonCalculation</code><span aria-hidden="true"> · </span><code>consistentComparisonRecords</code><span aria-hidden="true"> · </span><code>informationPostulates</code><span aria-hidden="true"> · </span><code>reconstructionSuperpositionInput</code><span aria-hidden="true"> · </span><code>reconstructionSupplementaryInput</code><span aria-hidden="true"> · </span><code>reconstructionCalculation</code><span aria-hidden="true"> · </span><code>qualifiedReconstruction</code><span aria-hidden="true"> · </span><code>relationalCommitmentInputs</code><span aria-hidden="true"> · </span><code>relationalStateAssignment</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (20)</h3>
+            <p class="identifier-run"><code>measurementSetup</code><span aria-hidden="true"> · </span><code>measurementCalculation</code><span aria-hidden="true"> · </span><code>measurementInterpretation</code><span aria-hidden="true"> · </span><code>measurementResult</code><span aria-hidden="true"> · </span><code>relativeSetup</code><span aria-hidden="true"> · </span><code>relativeCalculation</code><span aria-hidden="true"> · </span><code>relativeResult</code><span aria-hidden="true"> · </span><code>informationSetup</code><span aria-hidden="true"> · </span><code>informationCalculation</code><span aria-hidden="true"> · </span><code>informationResult</code><span aria-hidden="true"> · </span><code>comparisonSetup</code><span aria-hidden="true"> · </span><code>comparisonCalculation</code><span aria-hidden="true"> · </span><code>comparisonResult</code><span aria-hidden="true"> · </span><code>reconstructionSetup</code><span aria-hidden="true"> · </span><code>reconstructionSuperposition</code><span aria-hidden="true"> · </span><code>reconstructionSupplements</code><span aria-hidden="true"> · </span><code>reconstructionCalculation</code><span aria-hidden="true"> · </span><code>reconstructionResult</code><span aria-hidden="true"> · </span><code>commitmentSetup</code><span aria-hidden="true"> · </span><code>commitmentResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (20)</h3>
+            <p class="identifier-run"><code>stateMeasurementSetup</code><span aria-hidden="true"> · </span><code>supplyMeasurementCalculation</code><span aria-hidden="true"> · </span><code>stateMeasurementInterpretation</code><span aria-hidden="true"> · </span><code>deriveMeasurementResult</code><span aria-hidden="true"> · </span><code>stateRelativeSetup</code><span aria-hidden="true"> · </span><code>supplyRelativeCalculation</code><span aria-hidden="true"> · </span><code>deriveRelativeResult</code><span aria-hidden="true"> · </span><code>stateInformationSetup</code><span aria-hidden="true"> · </span><code>supplyInformationCalculation</code><span aria-hidden="true"> · </span><code>deriveInformationResult</code><span aria-hidden="true"> · </span><code>stateComparisonSetup</code><span aria-hidden="true"> · </span><code>supplyComparisonCalculation</code><span aria-hidden="true"> · </span><code>deriveComparisonResult</code><span aria-hidden="true"> · </span><code>stateReconstructionSetup</code><span aria-hidden="true"> · </span><code>stateReconstructionSuperposition</code><span aria-hidden="true"> · </span><code>stateReconstructionSupplements</code><span aria-hidden="true"> · </span><code>supplyReconstructionCalculation</code><span aria-hidden="true"> · </span><code>deriveReconstructionResult</code><span aria-hidden="true"> · </span><code>stateCommitmentSetup</code><span aria-hidden="true"> · </span><code>deriveCommitmentResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (6)</h3>
+            <p class="identifier-run"><code>thirdPersonMeasurement</code><span aria-hidden="true"> · </span><code>relativeDescriptions</code><span aria-hidden="true"> · </span><code>correlationInformation</code><span aria-hidden="true"> · </span><code>observerComparison</code><span aria-hidden="true"> · </span><code>qualifiedReconstruction</code><span aria-hidden="true"> · </span><code>relationalCommitment</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (6)</h3>
+            <p class="identifier-run"><code>linearThirdPersonCorrelation</code><span aria-hidden="true"> · </span><code>observerRelativeStateAndValue</code><span aria-hidden="true"> · </span><code>correlationWithoutOutcomeDisclosure</code><span aria-hidden="true"> · </span><code>physicalRecordComparison</code><span aria-hidden="true"> · </span><code>incompleteInformationReconstruction</code><span aria-hidden="true"> · </span><code>relationalInterpretiveCommitment</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="thirdPersonMeasurement">
+        <h3 data-route-field="identifier"><code>thirdPersonMeasurement</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>linearThirdPersonCorrelation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMeasurementSetup</code>, <code>supplyMeasurementCalculation</code>, <code>stateMeasurementInterpretation</code>, <code>deriveMeasurementResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>measurementResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="relativeDescriptions">
+        <h3 data-route-field="identifier"><code>relativeDescriptions</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>observerRelativeStateAndValue</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRelativeSetup</code>, <code>supplyRelativeCalculation</code>, <code>deriveRelativeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>relativeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="correlationInformation">
+        <h3 data-route-field="identifier"><code>correlationInformation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>correlationWithoutOutcomeDisclosure</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateInformationSetup</code>, <code>supplyInformationCalculation</code>, <code>deriveInformationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>informationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="observerComparison">
+        <h3 data-route-field="identifier"><code>observerComparison</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>physicalRecordComparison</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateComparisonSetup</code>, <code>supplyComparisonCalculation</code>, <code>deriveComparisonResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>comparisonResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="qualifiedReconstruction">
+        <h3 data-route-field="identifier"><code>qualifiedReconstruction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>incompleteInformationReconstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateReconstructionSetup</code>, <code>stateReconstructionSuperposition</code>, <code>stateReconstructionSupplements</code>, <code>supplyReconstructionCalculation</code>, <code>deriveReconstructionResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>reconstructionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="relationalCommitment">
+        <h3 data-route-field="identifier"><code>relationalCommitment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>relationalInterpretiveCommitment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCommitmentSetup</code>, <code>deriveCommitmentResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>commitmentResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving six independent routes, twenty claims and sourced steps, fourteen premise-free source contracts, six exact semantic joins, the third-person linear correlation, relative but definite records, absence of global outcome selection, distinct correct observer-relative descriptions, knowing-that without knowing-which, physical comparison consistency, qualified reconstruction, relational commitments, operational and nonconscious observer roles, a nonvacuous all-observers-physical commitment, grounded shared semantics, four countermodels, and the imported reconstruction audit.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Rovelli1996.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Rovelli1996/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Rovelli1996/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-third-person","label":"Measurement: third-person setup","terms":["third-person measurement","calibrated measurement","two-valued measurement","superposed input","linear measurement dynamics"]},
+      {"target":"concept-alternative","label":"State: correlated alternative","terms":["correlated alternative","correlated alternatives","correlated term","two alternatives","third-person state"]},
+      {"target":"concept-relative-record","label":"Record: definite relatively","terms":["definite relative record","definite records","relative records","relative-record interpretation","global outcome selection"]},
+      {"target":"concept-relative-description","label":"Assignment: observer-relative","terms":["observer-relative description","relative description","relative assignments","absolute assignment","different correct descriptions"]},
+      {"target":"concept-operational-observer","label":"Observer: operational role","terms":["operational observer role","interaction-indexed physical role","ordinary physical system","special observer class"]},
+      {"target":"concept-correlation-info","label":"Information: correlation","terms":["correlation information","visible correlation","knowing that","knowing which","measurement known"]},
+      {"target":"concept-comparison","label":"Interaction: record comparison","terms":["physical record comparison","physical comparison","comparison interaction","agreeing records","consistent records"]},
+      {"target":"concept-information-postulates","label":"Reconstruction: information postulates","terms":["information postulates","bounded relevant information","new information is always available","always-available new information"]},
+      {"target":"concept-qualified","label":"Reconstruction: qualified","terms":["qualified reconstruction","finite-dimensional Hilbert formalism","non-rigorous reconstruction","supplementary assumptions"]},
+      {"target":"concept-commitment","label":"Interpretation: relational assignment","terms":["relational state assignment","relational commitment","relational interpretation","universal linear dynamics"]},
+      {"target":"concept-nonconscious","label":"Observer: nonconscious","terms":["nonconscious physical observer","nonconscious observer","observer must be conscious","consciousness"]},
+      {"target":"concept-shared","label":"Framework: grounded relative measurement","terms":["grounded shared relative measurement","shared linear-relative-state model","shared measurement","relational quantum mechanics","selected observer comparison"]},
+      {"target":"eq-measurement-setup","label":"Equation 1: calibrated setup","terms":["distinct eigenstates","pointer states","two records"]},
+      {"target":"eq-correlation","label":"Equation 2: correlated state","terms":["final state containing both alternatives"]},
+      {"target":"eq-relative-records","label":"Equation 3: relative definiteness","terms":["observer-independent global outcome"]},
+      {"target":"eq-relative-descriptions","label":"Equation 4: relative descriptions","terms":["state and value assertions","physical reference system"]},
+      {"target":"eq-operational-observer","label":"Equation 5: observer role","terms":["produced correlation record"]},
+      {"target":"eq-information","label":"Equation 6: knowing-that","terms":["information about the combined system","neither possible value"]},
+      {"target":"eq-comparison","label":"Equation 7: comparison consistency","terms":["interaction-acquired information"]},
+      {"target":"eq-reconstruction","label":"Equation 8: reconstruction scope","terms":["superposition postulate","imported reconstruction calculation","not fully rigorous"]},
+      {"target":"eq-commitment","label":"Equation 9: commitment package","terms":["all observers physical","no stochastic law","fundamental collapse","branch ontology"]},
+      {"target":"eq-shared","label":"Equation 10: shared measurement","terms":["calibrated superposition setup","branch-correlation calculation"]},
+      {"target":"eq-grounding","label":"Equation 11: grounded transfer","terms":["exact relational-theory use","theory and world","every shared claim"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

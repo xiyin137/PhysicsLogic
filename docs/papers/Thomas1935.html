@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Thomas's 1935 three-body collapse argument.">
+  <title>The Interaction Between a Neutron and a Proton and the Structure of H³ — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 171</span></div>
+      <p class="kicker">Formal reconstruction · deuteron-calibrated finite-range interaction, pairwise three-body model, symmetric neutron state, printed equation-(36) variational bound, arbitrarily deep triton binding, empirical range constraint, three physical alternatives, singular boundary conditions, absence of a lowest energy, pairwise-input insufficiency, numerical qualification, and Majorana exchange with support-local trial-state symmetry</p>
+      <h1>The Interaction Between a Neutron and a Proton and the Structure of H<sup>3</sup></h1>
+      <p class="subtitle">How a two-body interaction fitted to the deuteron can drive three-body collapse—and why the observed triton forces a revision of at least one model assumption</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> L. H. Thomas</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Thomas1935</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">Under a finite-range neutron–proton interaction fitted to the deuteron, with neutron–neutron forces neglected, three-body forces compounded pairwise, and a symmetric two-neutron spatial state allowed, a supplied variational calculation produces three-body binding deeper than any selected threshold as the interaction range is reduced. The observed finite triton binding and a separate comparison calculation then require a non-negligible lower range scale. An exhaustion argument yields a disjunction rather than a unique cure: neutron–neutron repulsion is nonnegligible, the symmetric neutron spatial state is prohibited, or the neutron–proton force is not confined far below the nuclear scale. An independent singular-boundary calculation shows that the analogous pairwise model has no algebraically least three-body energy and realizes a shared theorem that calibrated pairwise input is insufficient for a stable triton prediction. The numerical range estimate is explicitly uncontrolled, although the qualitative lower-bound conclusion survives; the note added in proof retains Majorana exchange only together with symmetry of the selected trial state wherever the interaction is nonzero.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">4 routes · 19 semantic claims · 19 sourced steps · original finite-range and singular source equations · 3 physical-principle steps · 11 paper-derivation steps · 1 imported-result step · 4 interpretive-inference steps · 13 source-map/status audits · 1 grounded shared model · 20 independent fidelity boundaries</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The finite-range route fixes the two-body deuteron datum while retaining a finite-range interaction, normalized deuteron state, kinetic-integral bound, neglected neutron–neutron force, pairwise-compounded three-body interaction, and symmetric two-neutron spatial state. Thomas’s supplied trial-function calculation now retains the printed p. 907 equation-(36) lower bound after the substitutions <em>l = a/ε</em> and <em>μ = (1/a)ε exp(−1/(Kε²))</em>. For every binding threshold there exists a smaller admissible range and three-body trial state whose predicted binding satisfies that bound and exceeds the threshold.</p>
+        <p>The empirical route compares that collapse with the observed finite triton mass defect. A named calculation turns the comparison into a required lower bound on the interaction range. A separate exhaustion calculation then gives the paper’s main conclusion: at least one of three assumptions must be revised. Lean preserves the disjunction and does not select a branch.</p>
+        <p>The singular route is logically independent. Singular two- and three-body boundary conditions, together with the same pairwise and symmetry assumptions, feed a second variational calculation that denies the existence of an algebraically least three-body energy. A shared framework recasts this as an output-led insufficiency endpoint for deuteron-calibrated pairwise input and grounds the selected setup in the deuteron–triton system without assuming the collapse output. Its instability adapter reconstructs the singular local setup from the shared calibration and pairwise-construction facts before invoking the setup-indexed variational calculation; a reverse adapter recovers that source setup from the established endpoint. An ordinary theorem explains the instability through the shared reductio without treating provenance as physics; a distinct source-sensitive theorem retains the singular setup and variational calculation without consuming that endpoint or selecting a remedy. Finally, the scope route preserves poor numerical control separately from the note-added Majorana qualification, whose checked setup retains both the exchange-type interaction and support-local symmetry of the selected trial state.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every setup, value-level formula, calculation, empirical premise, alternative, and qualifier below comes only from <code>Thomas1935.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The original finite-support potential, exponential deuteron, exact contact limits, two neutron-proton coincidence channels, absent triple-contact datum, mixed kinetic derivative, singular surface correction, and printed equation-(36) inequality are genuine Lean relations. Imported trial-function integrals, asymptotic estimates, the observed triton binding, and the numerical range estimate retain their separate recorded status.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#finite-collapse">2 · Finite-range collapse</a>
+      <a href="#observed-constraint">3 · Observed constraint</a>
+      <a href="#singular-collapse">4 · Singular collapse</a>
+      <a href="#shared-model">5 · Pairwise insufficiency</a>
+      <a href="#scope">6 · Qualifications</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Finite-range collapse and singular collapse are independent roots, not two names for one proof</h2></div>
+        <p class="lead dropcap">The finite-range route feeds the observed-mass constraint, the three physical alternatives, and the two scope qualifications. It exports both the selected setup and the calculated collapse, so the dependent routes cannot quietly substitute a fresh setup. The singular route starts independently from boundary conditions and ends in both absence of a lowest energy and shared pairwise-input insufficiency. The source map designates the alternatives—not the singular result—as the paper argument’s main conclusion.</p>
+
+        <p><code>ThomasTypes</code> leaves ranges, interactions, states, energies, observables, and regimes abstract. <code>ThomasFramework</code> selects the finite and singular interactions, deuteron and triton data, variational state, range data, and every physical relation. None of its fields stores a collapse proof, range bound, or preferred alternative.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node primary"><strong>1 · Finite-range variational collapse</strong><span>deuteron calibration · finite support · pairwise compounding · symmetric neutron state · arbitrary binding threshold</span></div></div>
+            <div class="route-branch"><div class="route-node primary"><strong>3 · Singular-boundary collapse</strong><span>two- and three-body boundary conditions · variational singular limit · no algebraically least energy · shared input insufficiency</span></div></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">finite-range branch + observed triton ↓</div>
+          <div class="route-node warning"><strong>2 · Empirical range constraint and alternatives</strong><span>finite observed binding · required lower range · neutron repulsion ∨ forbidden symmetry ∨ force not ultrashort</span></div>
+          <div class="route-arrow" aria-hidden="true">finite collapse + empirical constraint ↓</div>
+          <div class="route-node mode"><strong>4 · Numerical and exchange scope</strong><span>numerical lower bound uncontrolled · Majorana interaction + support-local trial symmetry → unchanged argument</span></div>
+          <figcaption id="route-caption">Figure 1. Four source-mapped routes. The singular route neither supplies nor depends on the observed-range route; it independently realizes the shared pairwise-input obstruction.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Ingredient</th><th>Status</th><th>Retained logical boundary</th></tr></thead><tbody>
+          <tr><td>Finite-range and singular model setups</td><td><span class="status principle">physical principles</span></td><td>They state the pairwise, symmetry, and boundary assumptions; neither setup alone proves collapse.</td></tr>
+          <tr><td>Finite and singular variational calculations</td><td><span class="status paper-derivation">paper derivations</span></td><td>Their exact outputs are explicit hypotheses applied by checked theorems.</td></tr>
+          <tr><td>Observed triton binding</td><td><span class="status deferred">imported result</span></td><td>The empirical datum constrains the model only after the finite collapse and comparison calculation.</td></tr>
+          <tr><td>Three physical alternatives</td><td><span class="status interpretation">interpretive inference</span></td><td>The conclusion is a disjunction; no branch is selected.</td></tr>
+          <tr><td>Numerical range estimate and Majorana note</td><td><span class="status interpretation">interpretive qualifications</span></td><td>The numerical value is uncontrolled; the Majorana scope requires exchange type, support-local trial-state symmetry, and the explicit unchanged-argument bridge.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="finite-collapse">
+        <div class="section-head"><span class="section-number">02</span><h2>A deuteron-calibrated finite-range pair force admits arbitrarily deep three-body binding</h2></div>
+        <p class="lead"><code>FiniteRangePairwiseSetup</code> retains the selected attractive potential, solved and normalized deuteron, kinetic-integral bound, neglected neutron-neutron interaction, pairwise triton construction, symmetric-neutron assumption, and the actual source equations from Physical Review pp. 903-904.</p>
+
+        <div class="equation" id="eq-thomas-finite-source">
+          V(r) &lt; 0 for 0 &lt; r &lt; a,
+          &nbsp; V(r) = 0 for r &gt; a,
+          <br>
+          phi(r) = A exp(-lambda r)/r,
+          &nbsp; h^2 lambda^2/(4 pi^2 m) = -E0,
+          <br>
+          -(h^2/(4 pi^2 m))
+          (laplacian_1 + grad_1.grad_2 + laplacian_2) psi
+          + [V(s1)+V(s2)] psi - E psi = 0.
+          <span class="condition"><code>FiniteRangePairwiseEquationsAt</code>; equations (1)-(6), (10), and (12), journal pp. 903-904</span>
+          <span class="eqno">(1b)</span>
+        </div>
+
+        <p>Checked physical witnesses reject attraction outside the selected range and removal of the exterior <code>1/r</code> radial factor. The three-body equation retains both neutron-proton pair potentials and the mixed relative-coordinate kinetic derivative; the neutron-neutron potential is zero.</p>
+
+        <p><code>FiniteRangeVariationalCalculation</code> is the paper’s supplied equations (13)–(36) in logical form. Given the setup, it first produces <code>PrintedEquationThirtySixVariationalFamily</code> and an explicit bridge from that family to <code>ArbitrarilyDeepThreeBodyBinding</code>. For every selected real threshold there is a smaller admissible range, trial state, and predicted binding that preserves the deuteron datum, satisfies the printed value inequality, and exceeds the threshold.</p>
+
+        <div class="equation" id="eq-thomas-36">
+          l = a/ε, &nbsp; μ = (1/a) ε exp(−1/(Kε<sup>2</sup>)),
+          <br>
+          E<sub>1</sub>/E<sub>0</sub> &gt;
+          [1.6/(a<sup>2</sup>λ<sup>2</sup>)]
+          exp(−2/(Kε<sup>2</sup>))/(K<sup>3</sup>ε<sup>4</sup>)
+          [1 + O(ε)].
+          <span class="condition"><code>PrintedEquationThirtySixVariationalBoundAt</code> · journal p. 907, equation (36)</span>
+          <span class="eqno">(1a)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-finite-collapse">
+          for every binding threshold E<sub>*</sub>,
+          there exist an admissible range R, trial state ψ, and predicted B<sub>3</sub>
+          <br>
+          such that the deuteron datum is fixed and B<sub>3</sub> exceeds E<sub>*</sub>.
+          <span class="condition"><code>finite_range_pairwise_model_has_arbitrarily_deep_binding</code></span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The source map reads this family as making the H<sup>3</sup> mass defect arbitrarily large when the interaction range is made sufficiently small. Lean now encodes the positive range, inverse deuteron length, imported smallness of ε and Kε<sup>2</sup>, positive K and E<sub>0</sub>, the two substitutions, the imported O(ε) correction status, the full equation-(36) lower-bound factors, and the universally quantified threshold witnesses; the trial-function integration remains the explicit calculation input.</p>
+
+        <div class="logic-note"><h3>The abstract collapse endpoint is still threshold based</h3><p><code>ArbitrarilyDeepThreeBodyBinding</code> remains the older abstract endpoint. The new <code>PrintedEquationThirtySixVariationalFamily</code> gives it value-level content: each threshold has a witness with positive range smaller than the selected finite range, a deuteron-preserving trial prediction, and the printed equation-(36) inequality. The formalization does not add a monotone sequence or prove Thomas’s asymptotic calculus.</p></div>
+
+        <div class="logic-note warning"><h3>Names are not the printed bound</h3><p><code>deuteron_calibration_does_not_supply_three_body_collapse</code> constructs a paper-shaped framework in which the finite-range setup holds but arbitrary deep binding fails. <code>named_finite_range_collapse_does_not_supply_printed_equation_thirty_six</code> separately blocks a bare collapse label from supplying the value inequality. The variational calculation and its retained formula are both indispensable.</p></div>
+      </section>
+
+      <section id="observed-constraint">
+        <div class="section-head"><span class="section-number">03</span><h2>The finite observed triton binding turns collapse into a range constraint and a three-way model revision</h2></div>
+        <p class="lead">The empirical input <code>ObservedTritonConstraintSetup</code> records the observed triton binding energy in the nuclear regime. <code>ObservedBindingConstraintCalculation</code> compares that datum with the established finite-range collapse and returns a required lower bound on the neutron–proton interaction range.</p>
+
+        <div class="equation" id="eq-range">
+          arbitrary finite-range collapse + observed finite triton binding
+          <br>
+          ⇒ a finite lower interaction range is required;
+          in the source map, the range cannot be very small compared with 10<sup>−13</sup> cm.
+          <span class="condition"><code>observed_triton_binding_imposes_finite_range_constraint</code></span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>The next input is an exhaustion calculation, not a numerical refinement. Applied to the established observed-range constraint, it yields <code>ThomasPhysicalAlternatives</code>:</p>
+
+        <div class="equation conclusion" id="eq-alternatives">
+          nonnegligible neutron–neutron repulsion
+          <br>
+          ∨ the symmetric two-neutron spatial state is prohibited
+          <br>
+          ∨ the neutron–proton force is not confined far below the nuclear scale.
+          <span class="condition"><code>observed_constraint_forces_at_least_one_model_revision</code></span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>This is the designated main conclusion. <code>alternatives_retain_interpretive_status</code> verifies that it inherits the interpretive-inference step. The countermodel <code>observed_constraint_does_not_select_one_thomas_alternative</code> shows, more narrowly, that the observed binding datum can hold while the disjunction fails; the imported datum by itself supplies neither the exhaustion argument nor a chosen remedy.</p>
+      </section>
+
+      <section id="singular-collapse">
+        <div class="section-head"><span class="section-number">04</span><h2>The singular pairwise model has no algebraically least three-body energy</h2></div>
+        <p class="lead"><code>SingularPairwiseSetup</code> replaces finite potential support by the original source's actual one-sided neutron-proton contact boundary. The deuteron datum, both distinct neutron-proton coincidence channels, mixed triton kinetic term, absent triple-contact datum, pairwise assumptions, and symmetric neutron state all remain separate.</p>
+
+        <div class="equation" id="eq-thomas-contact-source">
+          psi(r) - A(1/r-lambda) -&gt; 0 as r -&gt; 0 from above,
+          <br>
+          phi(r) = A exp(-lambda r)/r,
+          &nbsp; 4 pi A^2 = 2 lambda,
+          <br>
+          psi(s1,s2)-f(s1)(1/s2-lambda) -&gt; 0,
+          <br>
+          psi(s1,s2)-f(s2)(1/s1-lambda) -&gt; 0,
+          &nbsp; independent triple-contact datum = none.
+          <span class="condition"><code>SingularPairwiseContactEquationsAt</code>; equations (38), (41)-(46), and (49), journal pp. 907-908</span>
+          <span class="eqno">(4a)</span>
+        </div>
+
+        <p><code>exponential_radial_wave_has_original_contact_boundary</code> proves the exact one-sided contact limit from the derivative of the exponential. The two spectator-dependent limits are distinct. Thomas explicitly states that they impose no further condition at simultaneous triple coincidence, and the Lean readout retains that missing datum as <code>none</code>.</p>
+
+        <p>Two complete zero-range witnesses have exactly the same Planck constant, nucleon mass, inverse deuteron length, signed deuteron energy, normalization, and radial wave, but double-contact amplitudes <code>4</code> and <code>8</code> and three-body energies <code>-10</code> and <code>-5</code>. Pairwise deuteron calibration therefore fixes neither the triple-contact amplitude nor the triton prediction.</p>
+
+        <div class="equation" id="eq-thomas-contact-surfaces">
+          corrected numerator = bulk integral
+          + first contact surface + second contact surface + outer matching surface,
+          <br>
+          corrected trial energy =
+          (h^2/(4 pi^2 m)) corrected numerator / trial normalization,
+          <br>
+          uncorrected gradient-quadratic integral does not converge.
+          <span class="condition"><code>SurfaceCorrectedSingularVariationalFormAt</code>; equations (50)-(52), journal pp. 908-909</span>
+          <span class="eqno">(4b)</span>
+        </div>
+
+        <p>The separate <code>SingularVariationalCalculation</code> retains this indispensable surface correction together with its unbounded trial-energy family and the independent least-eigenenergy comparison. Only those source inputs establish that no algebraically least three-body energy exists for the selected triton observable.</p>
+
+        <div class="equation conclusion" id="eq-singular">
+          singular pairwise setup + singular variational limit
+          <br>
+          ⇒ no algebraically least three-body energy exists.
+          <span class="condition"><code>singular_pairwise_model_has_no_lowest_three_body_energy</code></span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>The claim is stronger than “the variational estimate is inaccurate” but narrower than a universal statement about every three-body theory. It concerns the selected singular interaction, triton observable, nuclear regime, and the paper’s retained pairwise and symmetry assumptions.</p>
+      </section>
+
+      <section id="shared-model">
+        <div class="section-head"><span class="section-number">05</span><h2>No lowest energy becomes a reusable pairwise-input insufficiency theorem</h2></div>
+        <p class="lead"><code>toSharedPairwiseInputContext</code> maps the singular model into the shared three-body framework. The two-body boundary condition calibrates the pairwise input; the three-body construction uses only that input together with the paper’s neglected-interaction, pairwise-compounding, and symmetry assumptions; absence of a lowest energy is the short-distance instability.</p>
+
+        <p>The shared logical bridge is explicit. If the calibrated pairwise input were sufficient, it would produce a stable three-body prediction, represented here by existence of an algebraically least energy. The singular instability excludes that stability. Therefore the calibrated pairwise input is insufficient.</p>
+
+        <div class="equation conclusion" id="eq-insufficiency">
+          calibrated pairwise input + pairwise-only three-body construction
+          + short-distance instability
+          <br>
+          ⇒ pairwise input is insufficient for a stable triton prediction.
+          <span class="condition"><code>singular_pairwise_model_realizes_shared_input_insufficiency</code></span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p><code>pairwise_input_model_retains_paper_semantics</code> proves exact retention of the selected model. <code>singular_setup_realizes_shared_selected_pairwise_setup</code> maps the source-native singular setup to exact shared selection plus validity, calibration, and pairwise-only construction. The instability, stability, and exclusion bridge theorems then make the shared route applicable and construct the direct established endpoint. <code>established_singular_collapse_realizes_shared_input_insufficiency</code> additionally threads the named no-lowest-energy result into that endpoint, so the source map does not bypass its own intermediate conclusion. Conversely, <code>established_shared_insufficiency_exposes_singular_source_setup</code> recovers the source setup from that endpoint. A separate interpretation grounds the setup in <code>PairwiseInputTheory</code> and <code>PairwiseInputWorld</code>: the singular setup fixes the theory model, while the observed triton datum fixes the represented deuteron–triton world. <code>grounded_thomas_insufficiency_transfers_every_shared_claim</code> then transfers every <code>ThreeBodyPairwiseInputClaim</code> to both theory and world.</p>
+
+        <div class="logic-note"><h3>The obstruction does not explain itself</h3><p><code>singular_source_inputs_realize_structural_pairwise_input_insufficiency</code> executes the ordinary shared reductio without making provenance part of its constraint. <code>singular_source_inputs_realize_source_structural_pairwise_input_insufficiency</code> separately retains the typed Thomas derivation from <code>SingularPairwiseSetup</code> and <code>SingularVariationalCalculation</code>. The source-sensitive explanation is unavailable from the output-led endpoint alone, and no finite-range, repulsive, symmetry, or counterterm remedy is selected.</p></div>
+
+        <div class="logic-note"><h3>Grounding does not feed the collapse calculation backward</h3><p><code>thomas_model_inputs_establish_theory_model_grounding</code> uses the singular setup and observed empirical system but not the variational collapse calculation. Establishment of insufficiency and physical grounding remain separate inputs until <code>singular_pairwise_model_establishes_grounded_input_insufficiency</code> joins them.</p></div>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">06</span><h2>The qualitative range constraint survives poor numerical control, and the Majorana note preserves the collapse route</h2></div>
+        <p class="lead"><code>RangeEstimateQualification</code> states that the numerical estimate of the inferred lower range bound is not controlled. The reason recorded by the source map is that the trial function need not approximate the true solution well. <code>QualitativeRangeConstraintWithUncontrolledEstimate</code> keeps that qualification together with the already established qualitative lower-bound predicate without treating poor numerical control as its source.</p>
+
+        <div class="equation" id="eq-qualification">
+          qualitative finite-range lower-bound requirement
+          + uncontrolled numerical estimate
+          <br>
+          ⇒ the qualitative requirement is retained with explicitly uncontrolled numerical status.
+          <span class="condition"><code>qualitative_range_constraint_with_uncontrolled_estimate</code></span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>The older projection theorem <code>qualitative_range_constraint_survives_uncontrolled_numerical_bound</code> still records that the qualification is not used to derive the bound. The source-mapped result instead conjoins the certified lower-bound output with the independent qualification. Numerical confidence is limited without defeating the qualitative inference.</p>
+
+        <p><code>MajoranaNoteAddedSetup</code> separates the Majorana-type interaction from <code>trialStateSymmetricWhereInteractionNonzeroAt</code>. <code>MajoranaNoteAddedCalculation</code> is then the explicit paper-local bridge from the established finite-range collapse and that setup to an unchanged collapse argument. <code>majorana_exchange_and_support_symmetry_preserve_collapse_argument</code> produces <code>EstablishedMajoranaNoteAddedQualification</code>, while <code>established_majorana_note_retains_support_symmetry_reason</code> prevents the stated reason from disappearing behind the conclusion. Coverage certifies the qualified-range output from the observed route and the Majorana output from the finite route.</p>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Highlighted terms throughout the article lead to these paper-local meanings.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-finite-setup" data-concept-definition><h3>Finite-range pairwise setup</h3><p>The deuteron-calibrated finite-support interaction together with normalization, kinetic bound, neglected neutron–neutron force, pairwise compounding, and symmetric neutron state.</p><span class="source-anchor"><code>FiniteRangePairwiseSetup</code></span></article>
+          <article class="concept-entry" id="concept-arbitrary-binding" data-concept-definition><h3>Arbitrarily deep binding</h3><p>The universally quantified variational output: every energy threshold is exceeded by some admissible deuteron-preserving three-body trial prediction.</p><span class="source-anchor"><code>ArbitrarilyDeepThreeBodyBinding</code></span></article>
+          <article class="concept-entry" id="concept-observed" data-concept-definition><h3>Observed triton constraint</h3><p>The imported finite H³ binding datum used with the collapse and comparison calculation to require a lower range.</p><span class="source-anchor"><code>ObservedTritonConstraintSetup</code></span></article>
+          <article class="concept-entry" id="concept-range" data-concept-definition><h3>Finite-range lower bound</h3><p>The qualitative requirement that the selected neutron–proton interaction not be confined to an arbitrarily short range.</p><span class="source-anchor"><code>EstablishedObservedRangeConstraint</code></span></article>
+          <article class="concept-entry" id="concept-alternatives" data-concept-definition><h3>Thomas alternatives</h3><p>The three-way disjunction revising neutron repulsion, two-neutron spatial symmetry, or the ultrashort-range force assumption.</p><span class="source-anchor"><code>ThomasPhysicalAlternatives</code></span></article>
+          <article class="concept-entry" id="concept-singular-setup" data-concept-definition><h3>Singular pairwise setup</h3><p>The two- and three-body singular boundary conditions combined with the retained pairwise and symmetry assumptions.</p><span class="source-anchor"><code>SingularPairwiseSetup</code></span></article>
+          <article class="concept-entry" id="concept-no-lowest" data-concept-definition><h3>No algebraically least energy</h3><p>The singular variational conclusion that the selected pairwise three-body model has no lowest energy in the encoded algebraic sense.</p><span class="source-anchor"><code>EstablishedSingularThreeBodyCollapse</code></span></article>
+          <article class="concept-entry" id="concept-insufficiency" data-concept-definition><h3>Pairwise-input insufficiency</h3><p>The reusable conclusion that a two-body-calibrated input, when used alone in the three-body construction, does not yield a stable triton prediction.</p><span class="source-anchor"><code>sharedPairwiseInputModel</code></span></article>
+          <article class="concept-entry" id="concept-stability" data-concept-definition><h3>Stable triton prediction</h3><p>In the shared adapter, sufficiency is connected to existence of an algebraically least three-body energy; the singular instability excludes it.</p><span class="source-anchor"><code>PairwiseInputSufficientForStableTritonPrediction</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory/model grounding</h3><p>The checked representation of the selected singular model in the Thomas theory and the observed deuteron–triton world.</p><span class="source-anchor"><code>toSharedPairwiseInputInterpretation</code></span></article>
+          <article class="concept-entry" id="concept-numerical" data-concept-definition><h3>Uncontrolled numerical estimate</h3><p>The negation of controlled numerical accuracy for the inferred range bound, retained alongside the qualitative constraint as a separate source-mapped result.</p><span class="source-anchor"><code>RangeEstimateQualification</code> · <code>QualitativeRangeConstraintWithUncontrolledEstimate</code></span></article>
+          <article class="concept-entry" id="concept-majorana" data-concept-definition><h3>Majorana exchange qualification</h3><p>The note-added claim that the collapse argument is unchanged only after retaining the Majorana-type interaction and symmetry of the selected trial state wherever that interaction is nonzero.</p><span class="source-anchor"><code>EstablishedMajoranaNoteAddedQualification</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Formal correspondence and completeness audit</h2></div>
+        <p class="lead">This ledger names every source route, claim, step, and theorem in the Thomas formalization.</p>
+
+        <h3>All four source routes</h3>
+        <table><thead><tr><th>Route / kind</th><th>Declared dependency</th><th>Outputs</th><th>Epistemic profile</th></tr></thead><tbody>
+          <tr><td><code>finiteRangeCollapse</code><br><code>finiteRangeVariationalFamily</code></td><td>None</td><td><code>finiteSetup</code>, <code>equationThirtySixFamily</code>, <code>finiteCollapse</code></td><td>Physical setup + printed bound + paper calculation</td></tr>
+          <tr><td><code>observedMassConstraint</code><br><code>empiricalRangeConstraint</code></td><td><code>finiteRangeCollapse</code></td><td><code>observedConstraint</code>, <code>rangeConstraint</code>, <code>alternatives</code></td><td>Imported observation + calculations + interpretation</td></tr>
+          <tr><td><code>singularLimitCollapse</code><br><code>singularBoundaryObstruction</code></td><td>None</td><td><code>singularCollapse</code>, <code>sharedInsufficiency</code></td><td>Physical setup + paper calculations</td></tr>
+          <tr><td><code>scopeQualifications</code><br><code>numericalAndExchangeScope</code></td><td><code>observedMassConstraint</code>, <code>finiteRangeCollapse</code></td><td><code>numericalQualification</code>, <code>qualifiedRangeConstraint</code>, <code>majoranaNote</code></td><td>Interpretive qualifications</td></tr>
+        </tbody></table>
+
+        <details><summary>Finite-range collapse · <code>finite_range_collapse_route_is_semantically_realized</code></summary><div><code>stateFiniteRangeSetup</code>, <code>supplyFiniteRangeCalculation</code>, <code>retainPrintedEquationThirtySix</code>, and <code>deriveFiniteRangeCollapse</code>.</div></details>
+        <details><summary>Observed mass constraint · <code>observed_mass_constraint_route_is_semantically_realized</code></summary><div><code>stateObservedBinding</code>, <code>supplyObservedConstraintCalculation</code>, <code>assembleObservedConstraint</code>, <code>deriveRangeConstraint</code>, <code>supplyAlternativeExhaustion</code>, and <code>derivePhysicalAlternatives</code>.</div></details>
+        <details><summary>Singular limit · <code>singular_limit_collapse_route_is_semantically_realized</code></summary><div><code>stateSingularSetup</code>, <code>supplySingularCalculation</code>, <code>deriveSingularCollapse</code>, and <code>realizeSharedPairwiseInsufficiency</code>.</div></details>
+        <details><summary>Scope · <code>scope_qualifications_route_is_semantically_realized</code></summary><div><code>stateNumericalQualification</code>, <code>deriveQualifiedRangeConstraint</code>, <code>stateMajoranaSetup</code>, <code>supplyMajoranaCalculation</code>, and <code>deriveMajoranaNote</code>.</div></details>
+
+        <h3>All nineteen source-mapped claims and steps</h3>
+        <table><thead><tr><th>Claim / atom</th><th>Source step</th><th>Meaning</th><th>Role · justification</th></tr></thead><tbody>
+          <tr><td><code>finiteSetup</code> / <code>finiteRangeSetup</code></td><td><code>stateFiniteRangeSetup</code></td><td>Finite-range deuteron-calibrated pairwise model</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>finiteCalculation</code> / <code>finiteRangeVariationalCalculation</code></td><td><code>supplyFiniteRangeCalculation</code></td><td>Trial family and variational bound</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>equationThirtySixFamily</code> / <code>printedEquationThirtySixVariationalFamily</code></td><td><code>retainPrintedEquationThirtySix</code></td><td>Printed p. 907 equation-(36) bound for every binding threshold</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>finiteCollapse</code> / <code>arbitrarilyDeepThreeBodyBinding</code></td><td><code>deriveFiniteRangeCollapse</code></td><td>Binding exceeds every selected threshold</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>observedBinding</code> / <code>observedTritonBinding</code></td><td><code>stateObservedBinding</code></td><td>Observed finite triton mass defect</td><td>Evidence · imported result</td></tr>
+          <tr><td><code>constraintCalculation</code> / <code>observedConstraintCalculation</code></td><td><code>supplyObservedConstraintCalculation</code></td><td>Collapse-to-observation comparison</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>observedConstraint</code> / <code>observedRangeConstraint</code></td><td><code>assembleObservedConstraint</code></td><td>Finite collapse and observed binding assembled into a range constraint</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>rangeConstraint</code> / <code>finiteRangeLowerBound</code></td><td><code>deriveRangeConstraint</code></td><td>Finite lower range required</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>exhaustionCalculation</code> / <code>alternativeExhaustionCalculation</code></td><td><code>supplyAlternativeExhaustion</code></td><td>Exhaustion of model revisions</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>alternatives</code> / <code>physicalAlternatives</code></td><td><code>derivePhysicalAlternatives</code></td><td>Three-way physical disjunction</td><td>Main · interpretive inference</td></tr>
+          <tr><td><code>singularSetup</code> / <code>singularPairwiseSetup</code></td><td><code>stateSingularSetup</code></td><td>Singular boundary-condition pairwise model</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>singularCalculation</code> / <code>singularVariationalCalculation</code></td><td><code>supplySingularCalculation</code></td><td>Singular-limit variational evaluation</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>singularCollapse</code> / <code>noAlgebraicallyLeastEnergy</code></td><td><code>deriveSingularCollapse</code></td><td>No algebraically least three-body energy</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>sharedInsufficiency</code> / <code>sharedPairwiseInputInsufficiency</code></td><td><code>realizeSharedPairwiseInsufficiency</code></td><td>Shared pairwise-input insufficiency result</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>numericalQualification</code> / <code>uncontrolledNumericalRangeEstimate</code></td><td><code>stateNumericalQualification</code></td><td>Numerical range bound is uncontrolled</td><td>Interpretation · interpretive inference</td></tr>
+          <tr><td><code>qualifiedRangeConstraint</code> / <code>qualitativeRangeConstraintWithUncontrolledEstimate</code></td><td><code>deriveQualifiedRangeConstraint</code></td><td>Qualitative lower range retained with uncontrolled numerical status</td><td>Interpretation · interpretive inference</td></tr>
+          <tr><td><code>majoranaSetup</code> / <code>majoranaExchangeSetup</code></td><td><code>stateMajoranaSetup</code></td><td>Majorana interaction and support-local trial-state symmetry</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>majoranaCalculation</code> / <code>majoranaExchangeCalculation</code></td><td><code>supplyMajoranaCalculation</code></td><td>Support symmetry preserves the finite-collapse argument</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>majoranaNote</code> / <code>majoranaExchangeQualification</code></td><td><code>deriveMajoranaNote</code></td><td>Majorana qualification retains its explicit symmetry reason</td><td>Interpretation · interpretive inference</td></tr>
+        </tbody></table>
+
+        <h3>All thirty-three primary theorems</h3>
+        <p><strong>Paper-local collapse, constraint, alternatives, and qualification.</strong> <code>finite_range_variational_calculation_retains_printed_equation_thirty_six</code>, <code>finite_range_pairwise_model_has_arbitrarily_deep_binding</code>, <code>observed_triton_binding_imposes_finite_range_constraint</code>, <code>observed_constraint_forces_at_least_one_model_revision</code>, <code>singular_pairwise_model_has_no_lowest_three_body_energy</code>, <code>qualitative_range_constraint_survives_uncontrolled_numerical_bound</code>, <code>qualitative_range_constraint_with_uncontrolled_estimate</code>, <code>majorana_exchange_and_support_symmetry_preserve_collapse_argument</code>, and <code>established_majorana_note_retains_support_symmetry_reason</code>.</p>
+
+        <p><strong>Shared pairwise-input realization and grounding.</strong> <code>pairwise_input_model_retains_paper_semantics</code>, <code>shared_pairwise_input_model_retains_triton_system_data</code>, <code>singular_setup_realizes_shared_pairwise_setup</code>, <code>singular_setup_realizes_shared_selected_pairwise_setup</code>, <code>shared_pairwise_setup_replays_singular_setup</code>, <code>singular_calculation_realizes_shared_instability</code>, <code>pairwise_sufficiency_realizes_shared_stability_bridge</code>, <code>singular_instability_realizes_shared_exclusion_bridge</code>, <code>singular_inputs_make_shared_pairwise_route_applicable</code>, <code>singular_source_inputs_realize_structural_pairwise_input_insufficiency</code>, <code>singular_source_inputs_realize_source_structural_pairwise_input_insufficiency</code>, <code>singular_pairwise_model_realizes_shared_input_insufficiency</code>, <code>established_singular_collapse_realizes_shared_input_insufficiency</code>, <code>established_shared_insufficiency_exposes_singular_source_setup</code>, <code>singular_pairwise_model_exhibits_nonvacuous_shared_input_insufficiency</code>, <code>singular_pairwise_model_refutes_stable_prediction_determination</code>, <code>thomas_model_inputs_establish_theory_model_grounding</code>, <code>singular_pairwise_model_establishes_grounded_input_insufficiency</code>, and <code>grounded_thomas_insufficiency_transfers_every_shared_claim</code>.</p>
+
+        <p><strong>Twenty independent fidelity boundaries.</strong> The source witnesses distinguish finite potential support, the exterior radial factor, exact deuteron normalization, the contact inverse length, two distinct neutron-proton contact channels, absence of an invented triple datum, nonunique triple-contact amplitude and three-body energy, the mixed kinetic derivative, nonconvergence of the naive quadratic form, both surface corrections, equation-(36) retention, least-eigenenergy versus unbounded trial states, remedy underdetermination, and the separate Majorana support-symmetry assumption.</p>
+
+        <h3>Coverage and source-map audits</h3>
+        <p><code>every_source_claim_has_semantics</code> covers all nineteen claims. The four route certificates are <code>finite_range_collapse_route_is_semantically_realized</code>, <code>observed_mass_constraint_route_is_semantically_realized</code>, <code>singular_limit_collapse_route_is_semantically_realized</code>, and <code>scope_qualifications_route_is_semantically_realized</code>. <code>all_routes_are_semantically_realizable</code> reconstructs them from raw paper inputs, and <code>route_semantic_realization_is_exhaustive</code> covers all four route identifiers.</p>
+
+        <p>The source-structure checks are <code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, <code>routes_expose_only_terminal_outputs</code>, <code>calculation_contracts_are_independent_hypotheses</code>, <code>equation_thirty_six_family_is_retained_from_exact_finite_inputs</code>, <code>local_setup_inputs_are_independent_hypotheses</code>, <code>empirical_and_scope_inputs_are_independent_hypotheses</code>, <code>result_steps_apply_selected_inputs_and_contracts</code>, and <code>dependent_routes_consume_certified_predecessor_outputs</code>. <code>alternatives_retain_interpretive_status</code> is the inherited-status audit.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p>The finite, observed-constraint, alternative-exhaustion, singular, and Majorana calculations remain independent named hypotheses applied only at result steps. The printed equation-(36) step consumes the exact finite setup and calculation, and the finite-collapse result consumes that retained formula family. The observed binding, numerical qualification, and Majorana setup are independent inputs. Downstream routes consume the certified finite setup and collapse rather than accepting a fresh setup, and the shared insufficiency step consumes the named singular-collapse output. The formalization proves how these ingredients compose, preserves the disjunctive main conclusion, and never projects a preferred physical revision from the empirical datum alone.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>L. H. Thomas, <em>The Interaction Between a Neutron and a Proton and the Structure of H³</em>, <em>Physical Review</em> 47 (1935), 903–909.</p>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (59)</h3><p class="identifier-run"><code>exponential_radial_wave_has_original_contact_boundary</code>, <code>unbounded_singular_variational_energies_exclude_least_ground_state</code>, <code>finite_range_setup_retains_original_neutron_proton_equations</code>, <code>finite_range_pairwise_model_has_arbitrarily_deep_binding</code>, <code>finite_range_variational_calculation_retains_printed_equation_thirty_six</code>, <code>observed_triton_binding_imposes_finite_range_constraint</code>, <code>observed_constraint_forces_at_least_one_model_revision</code>, <code>singular_pairwise_setup_retains_original_contact_boundary_equations</code>, <code>singular_variational_calculation_retains_unbounded_trial_family</code>, <code>singular_variational_calculation_retains_ground_state_comparison</code>, <code>singular_variational_calculation_retains_contact_surface_correction</code>, <code>singular_pairwise_model_has_no_lowest_three_body_energy</code>, <code>pairwise_input_model_retains_paper_semantics</code>, <code>shared_pairwise_input_model_retains_triton_system_data</code>, <code>singular_setup_realizes_shared_pairwise_setup</code>, <code>singular_setup_realizes_shared_selected_pairwise_setup</code>, <code>shared_pairwise_setup_replays_singular_setup</code>, <code>shared_pairwise_setup_retains_original_singular_contact_equations</code>, <code>singular_calculation_realizes_shared_instability</code>, <code>pairwise_sufficiency_realizes_shared_stability_bridge</code>, <code>singular_instability_realizes_shared_exclusion_bridge</code>, <code>singular_inputs_make_shared_pairwise_route_applicable</code>, <code>singular_source_inputs_realize_structural_pairwise_input_insufficiency</code>, <code>singular_source_inputs_realize_source_structural_pairwise_input_insufficiency</code>, <code>singular_pairwise_model_realizes_shared_input_insufficiency</code>, <code>established_singular_collapse_realizes_shared_input_insufficiency</code>, <code>established_shared_insufficiency_exposes_singular_source_setup</code>, <code>singular_pairwise_model_exhibits_nonvacuous_shared_input_insufficiency</code>, <code>singular_pairwise_model_refutes_stable_prediction_determination</code>, <code>thomas_model_inputs_establish_theory_model_grounding</code>, <code>singular_pairwise_model_establishes_grounded_input_insufficiency</code>, <code>grounded_thomas_insufficiency_transfers_every_shared_claim</code>, <code>qualitative_range_constraint_with_uncontrolled_estimate</code>, <code>majorana_exchange_and_support_symmetry_preserve_collapse_argument</code>, <code>established_majorana_note_retains_support_symmetry_reason</code>, <code>qualitative_range_constraint_survives_uncontrolled_numerical_bound</code>, <code>finite_range_witness_realizes_original_neutron_proton_equations</code>, <code>singular_witness_realizes_both_contact_boundaries_without_third_datum</code>, <code>singular_surface_witness_realizes_corrected_variational_form</code>, <code>finite_range_source_equation_excludes_attraction_outside_its_range</code>, <code>finite_range_exterior_wave_requires_the_inverse_radius_factor</code>, <code>positive_deuteron_contact_data_do_not_supply_printed_normalization</code>, <code>zero_range_deuteron_boundary_fixes_its_inverse_length</code>, <code>one_neutron_proton_contact_does_not_supply_the_second_contact</code>, <code>two_original_pair_contacts_do_not_supply_a_triple_contact_condition</code>, <code>calibrated_pair_contacts_do_not_determine_double_contact_amplitude</code>, <code>calibrated_pair_contacts_do_not_determine_three_body_energy</code>, <code>singular_three_body_equation_requires_the_mixed_kinetic_derivative</code>, <code>singular_surface_correction_does_not_make_naive_gradient_form_converge</code>, <code>singular_surface_correction_cannot_be_omitted</code>, <code>one_contact_surface_does_not_replace_both_contact_surfaces</code>, <code>deuteron_calibration_does_not_supply_three_body_collapse</code>, <code>named_finite_range_collapse_does_not_supply_printed_equation_thirty_six</code>, <code>no_lowest_eigenenergy_does_not_imply_unbounded_trial_family</code>, <code>unbounded_trial_family_does_not_supply_variational_ground_state_comparison</code>, <code>observed_constraint_does_not_select_one_thomas_alternative</code>, <code>thomas_realizes_shared_three_body_remedy_boundary</code>, <code>majorana_exchange_type_without_support_symmetry_does_not_preserve_argument</code>, <code>finite_collapse_and_majorana_type_do_not_supply_unchanged_argument_without_support_symmetry</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (12)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>finite_setup_atom_retains_original_neutron_proton_equations</code>, <code>singular_setup_atom_retains_both_original_pair_contact_boundaries</code>, <code>singular_calculation_atom_retains_contact_surface_correction</code>, <code>singular_calculation_atom_retains_unbounded_admissible_trial_energies</code>, <code>singular_calculation_atom_retains_variational_ground_state_comparison</code>, <code>singular_collapse_atom_excludes_admissible_least_eigenstate</code>, <code>finite_range_collapse_route_is_semantically_realized</code>, <code>observed_mass_constraint_route_is_semantically_realized</code>, <code>singular_limit_collapse_route_is_semantically_realized</code>, <code>scope_qualifications_route_is_semantically_realized</code>, <code>all_routes_are_semantically_realizable</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (13)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, <code>routes_expose_only_terminal_outputs</code>, <code>calculation_contracts_are_independent_hypotheses</code>, <code>equation_thirty_six_family_is_retained_from_exact_finite_inputs</code>, <code>local_setup_inputs_are_independent_hypotheses</code>, <code>empirical_and_scope_inputs_are_independent_hypotheses</code>, <code>result_steps_apply_selected_inputs_and_contracts</code>, <code>dependent_routes_consume_certified_predecessor_outputs</code>, <code>alternatives_retain_interpretive_status</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (19)</h3><p class="identifier-run"><code>finiteRangeSetup</code>, <code>finiteRangeVariationalCalculation</code>, <code>printedEquationThirtySixVariationalFamily</code>, <code>arbitrarilyDeepThreeBodyBinding</code>, <code>observedTritonBinding</code>, <code>observedConstraintCalculation</code>, <code>observedRangeConstraint</code>, <code>finiteRangeLowerBound</code>, <code>alternativeExhaustionCalculation</code>, <code>physicalAlternatives</code>, <code>singularPairwiseSetup</code>, <code>singularVariationalCalculation</code>, <code>noAlgebraicallyLeastEnergy</code>, <code>sharedPairwiseInputInsufficiency</code>, <code>uncontrolledNumericalRangeEstimate</code>, <code>qualitativeRangeConstraintWithUncontrolledEstimate</code>, <code>majoranaExchangeSetup</code>, <code>majoranaExchangeCalculation</code>, <code>majoranaExchangeQualification</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (19)</h3><p class="identifier-run"><code>finiteSetup</code>, <code>finiteCalculation</code>, <code>equationThirtySixFamily</code>, <code>finiteCollapse</code>, <code>observedBinding</code>, <code>constraintCalculation</code>, <code>observedConstraint</code>, <code>rangeConstraint</code>, <code>exhaustionCalculation</code>, <code>alternatives</code>, <code>singularSetup</code>, <code>singularCalculation</code>, <code>singularCollapse</code>, <code>sharedInsufficiency</code>, <code>numericalQualification</code>, <code>qualifiedRangeConstraint</code>, <code>majoranaSetup</code>, <code>majoranaCalculation</code>, <code>majoranaNote</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (19)</h3><p class="identifier-run"><code>stateFiniteRangeSetup</code>, <code>supplyFiniteRangeCalculation</code>, <code>retainPrintedEquationThirtySix</code>, <code>deriveFiniteRangeCollapse</code>, <code>stateObservedBinding</code>, <code>supplyObservedConstraintCalculation</code>, <code>assembleObservedConstraint</code>, <code>deriveRangeConstraint</code>, <code>supplyAlternativeExhaustion</code>, <code>derivePhysicalAlternatives</code>, <code>stateSingularSetup</code>, <code>supplySingularCalculation</code>, <code>deriveSingularCollapse</code>, <code>realizeSharedPairwiseInsufficiency</code>, <code>stateNumericalQualification</code>, <code>deriveQualifiedRangeConstraint</code>, <code>stateMajoranaSetup</code>, <code>supplyMajoranaCalculation</code>, <code>deriveMajoranaNote</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (4)</h3><p class="identifier-run"><code>finiteRangeCollapse</code>, <code>observedMassConstraint</code>, <code>singularLimitCollapse</code>, <code>scopeQualifications</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (4)</h3><p class="identifier-run"><code>finiteRangeVariationalFamily</code>, <code>empiricalRangeConstraint</code>, <code>singularBoundaryObstruction</code>, <code>numericalAndExchangeScope</code></p></div>
+      </section>
+    </section>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="finiteRangeCollapse">
+        <h3 data-route-field="identifier"><code>finiteRangeCollapse</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>finiteRangeVariationalFamily</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFiniteRangeSetup</code>, <code>supplyFiniteRangeCalculation</code>, <code>retainPrintedEquationThirtySix</code>, <code>deriveFiniteRangeCollapse</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>finiteSetup</code>, <code>equationThirtySixFamily</code>, <code>finiteCollapse</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="observedMassConstraint">
+        <h3 data-route-field="identifier"><code>observedMassConstraint</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>empiricalRangeConstraint</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>finiteRangeCollapse</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateObservedBinding</code>, <code>supplyObservedConstraintCalculation</code>, <code>assembleObservedConstraint</code>, <code>deriveRangeConstraint</code>, <code>supplyAlternativeExhaustion</code>, <code>derivePhysicalAlternatives</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>observedConstraint</code>, <code>rangeConstraint</code>, <code>alternatives</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="singularLimitCollapse">
+        <h3 data-route-field="identifier"><code>singularLimitCollapse</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>singularBoundaryObstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSingularSetup</code>, <code>supplySingularCalculation</code>, <code>deriveSingularCollapse</code>, <code>realizeSharedPairwiseInsufficiency</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>singularCollapse</code>, <code>sharedInsufficiency</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scopeQualifications">
+        <h3 data-route-field="identifier"><code>scopeQualifications</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>numericalAndExchangeScope</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>observedMassConstraint</code>, <code>finiteRangeCollapse</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateNumericalQualification</code>, <code>deriveQualifiedRangeConstraint</code>, <code>stateMajoranaSetup</code>, <code>supplyMajoranaCalculation</code>, <code>deriveMajoranaNote</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>numericalQualification</code>, <code>qualifiedRangeConstraint</code>, <code>majoranaNote</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition preserves four routes, nineteen claims and sourced steps, the finite-support neutron-proton equations, normalized exponential deuteron, genuine zero-range contact limit, two independent neutron-proton coincidence channels, absent triple-contact datum, mixed three-body kinetic derivative, indispensable singular surface corrections, the value-level equation-(36) family, both independent collapse arguments, certified setup replay, the imported triton datum, three-way physical alternatives, shared pairwise-input insufficiency and grounding, support-local Majorana symmetry, and twenty independent fidelity boundaries.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Thomas1935.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Thomas1935/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Thomas1935/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-finite-setup","label":"Setup: finite-range pairwise model","terms":["finite-range pairwise setup","finite-range neutron–proton interaction","finite-range route","finite-range model"]},
+      {"target":"concept-arbitrary-binding","label":"Result: arbitrary binding depth","terms":["arbitrarily deep binding","arbitrarily deep three-body binding","arbitrary binding threshold","binding exceeds"]},
+      {"target":"concept-observed","label":"Evidence: observed triton","terms":["observed triton constraint","observed triton binding","observed finite triton binding","observed binding datum"]},
+      {"target":"concept-range","label":"Result: finite lower range","terms":["finite-range lower bound","lower interaction range","range constraint","qualitative lower-bound"]},
+      {"target":"concept-alternatives","label":"Conclusion: three alternatives","terms":["Thomas alternatives","three physical alternatives","three-way model revision","three-way physical disjunction"]},
+      {"target":"concept-singular-setup","label":"Setup: singular pairwise model","terms":["singular pairwise setup","singular-boundary model","singular boundary conditions","singular model"]},
+      {"target":"concept-no-lowest","label":"Result: no lowest energy","terms":["no algebraically least energy","no algebraically least three-body energy","no lowest three-body energy","absence of a lowest energy"]},
+      {"target":"concept-insufficiency","label":"Result: pairwise insufficiency","terms":["pairwise-input insufficiency","pairwise input is insufficient","shared pairwise-input insufficiency","calibrated pairwise input"]},
+      {"target":"concept-stability","label":"Meaning: stable prediction","terms":["stable triton prediction","stable three-body prediction","pairwise input were sufficient"]},
+      {"target":"concept-grounding","label":"Meaning: theory/model grounding","terms":["theory/model grounding","theory-model grounding","represented deuteron–triton world"]},
+      {"target":"concept-numerical","label":"Scope: numerical estimate","terms":["uncontrolled numerical estimate","numerical range estimate","poor numerical control","numerical lower bound"]},
+      {"target":"concept-majorana","label":"Scope: Majorana exchange","terms":["Majorana exchange qualification","Majorana exchange","Majorana-type exchange force","Majorana note"]},
+      {"target":"eq-thomas-36","label":"Equation 36: variational bound","terms":["printed equation-(36) bound","E1/E0 lower bound","a^-2 variational scaling"]},
+      {"target":"eq-finite-collapse","label":"Equation 1: finite collapse","terms":["every binding threshold","deuteron datum is fixed"]},
+      {"target":"eq-range","label":"Equation 2: observed range bound","terms":["10−13 cm","finite lower interaction range"]},
+      {"target":"eq-alternatives","label":"Equation 3: model revisions","terms":["neutron–neutron repulsion","spatial state is prohibited","far below the nuclear scale"]},
+      {"target":"eq-singular","label":"Equation 4: singular collapse","terms":["singular variational limit"]},
+      {"target":"eq-insufficiency","label":"Equation 5: input insufficiency","terms":["pairwise-only three-body construction","short-distance instability"]},
+      {"target":"eq-qualification","label":"Equation 6: qualitative survival","terms":["qualitative finite-range lower-bound requirement"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

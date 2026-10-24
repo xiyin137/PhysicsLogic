@@ -1,0 +1,1024 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Aharonov and Bohm's 1959 potential paper.">
+  <title>Significance of Electromagnetic Potentials — The Logical Anatomy of Aharonov–Bohm 1959</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 006</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Quantum electromagnetic phases</p>
+      <h1>Significance of Electromagnetic Potentials in the Quantum Theory</h1>
+      <p class="subtitle">
+        The logical anatomy of force-free scalar and magnetic phases,
+        exact scattering, experimental prediction, and interpretation
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Y. Aharonov and D. Bohm</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.AharonovBohm1959</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">A gauge-invariant closed-loop phase makes field-free electron interference depend on enclosed flux</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">8 routes · 28 semantic claims and sourced steps · scalar and magnetic foundations · 1 unresolved interpretation</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization keeps eight routes distinct. In the scalar
+          experiment, two coherent electron packets traverse Faraday tubes with
+          spatially uniform time-dependent scalar potentials; their calculated
+          actions retain S<sub>1</sub> = e∫φ<sub>1</sub>dt,
+          S<sub>2</sub> = e∫φ<sub>2</sub>dt, and the relative phase
+          (S<sub>1</sub> − S<sub>2</sub>)/ℏ before yielding a force-free
+          interference shift. A
+          covariant route organizes the scalar and vector cases as closed
+          spacetime potential integrals. In the magnetic experiment, two paths
+          lie entirely in a region where the magnetic field vanishes but form a
+          circuit around inaccessible flux. The vector-potential circulation
+          equals the enclosed flux, and the gauge-invariant relative phase
+          shifts the recombined interference pattern. Local gauge removal is
+          possible on either branch, but a single global removal becomes
+          multivalued unless the flux is quantized. Separate routes show that a
+          perfect barrier preserves the phase, a shielded flux grating shifts
+          diffraction, and a technically feasible flux-variation experiment
+          would test the prediction. The formalization explicitly records that
+          this was a prediction, not an already observed association. An exact
+          zero-radius fixed-flux scattering calculation supplies periodic
+          cross-section behavior and confirms the two-path phase. Finally, the
+          paper proposes both a nonlocal field interpretation and a local
+          potential interpretation, selects neither, and defers related gauge
+          and superconductivity questions. The interpretive openness is the
+          source map’s main conclusion, not an omission to be silently repaired.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement,
+        dependency, equation, epistemic qualifier, and source locator in this
+        edition is taken only from <code>AharonovBohm1959.lean</code>,
+        <code>AharonovBohm1959/SourceMap.lean</code>, and
+        <code>AharonovBohm1959/Coverage.lean</code>. Coverage reconstructs
+        predecessor-bearing semantic inputs from checked premise maps; route
+        certificates establish availability only.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#scalar-route">2 · Scalar phase</a>
+      <a href="#magnetic-route">3 · Magnetic phase</a>
+      <a href="#prediction">4 · Prediction</a>
+      <a href="#shielding-grating">5 · Shielding</a>
+      <a href="#practical-test">6 · Practical test</a>
+      <a href="#exact-scattering">7 · Exact scattering</a>
+      <a href="#interpretation">8 · Interpretation</a>
+      <a href="#boundaries">9 · Boundaries</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>The phase calculation, experimental proposal, exact solution, and interpretation are different claims</h2>
+        </div>
+
+        <p class="lead dropcap">
+          The formalization refuses the familiar shortcut “field-free phase,
+          therefore potentials are uniquely real.” It first calculates scalar
+          and magnetic phases, then connects the magnetic phase to a predicted
+          interference outcome, separately studies shielding, grating,
+          feasibility, and exact scattering, and only afterward states two
+          unresolved interpretive directions.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-columns">
+            <div class="route-branch">
+              <div class="route-node entropy">
+                <strong>Scalar-potential phase</strong>
+                <span>Faraday tubes · time-dependent uniform potentials · integrated phases · force-free recombination</span>
+              </div>
+              <div class="route-arrow" aria-hidden="true">↓</div>
+              <div class="route-node extension">
+                <strong>Covariant organization</strong>
+                <span>closed spacetime potential integral · scalar and vector specializations</span>
+              </div>
+            </div>
+            <div class="route-branch">
+              <div class="route-node mode">
+                <strong>Magnetic field-free interference</strong>
+                <span>two exterior paths · inaccessible flux · gauge-invariant circulation · flux-dependent phase</span>
+              </div>
+              <div class="route-arrow" aria-hidden="true">↓</div>
+              <div class="route-node extension">
+                <strong>Robustness and tests</strong>
+                <span>perfect shielding · flux grating · practical proposal · exact fixed-flux scattering</span>
+              </div>
+            </div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary">
+            <strong>Open interpretive assessment</strong>
+            <span>gauge-invariant circulation is physical · remote field gives no local interaction account · nonlocal-field and local-potential readings both retained</span>
+          </div>
+          <figcaption id="route-caption">
+            Figure 1. The eight source-mapped routes. The scalar and magnetic
+            calculations are independent. Covariant organization inherits the
+            scalar result, the practical test inherits the magnetic result,
+            and the interpretation inherits magnetic and exact-scattering
+            results. Shielding, grating, and exact scattering are independent
+            technical branches.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger of the main transitions</caption>
+          <thead><tr><th>Transition</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Scalar and magnetic phase calculations</td><td><span class="status paper-derivation">paper derivations</span></td></tr>
+            <tr><td>Phase-to-interference observations and flux interpretations</td><td><span class="status interpretation">separate calculation and bridge</span></td></tr>
+            <tr><td>Covariant closed-loop organization</td><td><span class="status paper-derivation">paper derivation</span></td></tr>
+            <tr><td>Perfect-shielding and grating consequences</td><td><span class="status paper-derivation">paper calculations</span></td></tr>
+            <tr><td>Availability of coherent electron separation</td><td><span class="status deferred">imported result</span></td></tr>
+            <tr><td>Practical feasibility and induced-field estimate</td><td><span class="status approximation">controlled assessment</span></td></tr>
+            <tr><td>Zero-radius fixed-flux setup</td><td><span class="status approximation">controlled limiting setup</span></td></tr>
+            <tr><td>Exact scattering solution</td><td><span class="status paper-derivation">deferred technical calculation</span></td></tr>
+            <tr><td>Choice between ontological interpretations</td><td><span class="status open">left open</span></td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note">
+          <h3>What Lean checks</h3>
+          <p>
+            Lean checks the dependency structure and exact logical outputs of
+            the phase, observation, shielding, diffraction, feasibility,
+            scattering, and interpretive propositions. Schrödinger solutions,
+            phase integrations, Bessel expansions, asymptotics, cross sections,
+            and experimental estimates remain named inputs.
+          </p>
+        </div>
+      </section>
+
+      <section id="scalar-route">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>A spatially uniform scalar potential changes phase without a force</h2>
+        </div>
+
+        <p class="lead">
+          A coherent electron beam is split into two packets inside long
+          Faraday tubes. Each scalar potential is spatially uniform inside its
+          tube, varies only while its packet is deep inside, and vanishes
+          before entry and after exit. The potential therefore enters the
+          Hamiltonian as a time-dependent phase term rather than as a force
+          along the packet trajectory.
+        </p>
+
+        <div class="equation" id="eq-scalar-phases">
+          S<sub>1</sub> = e∫φ<sub>1</sub>(t)dt,
+          &nbsp;&nbsp;
+          S<sub>2</sub> = e∫φ<sub>2</sub>(t)dt,
+          &nbsp;&nbsp;
+          Δφ<sub>scalar</sub> = (S<sub>1</sub> − S<sub>2</sub>)/ℏ.
+          <span class="condition"><code>PrintedScalarTwoTubePhaseFormulaAt</code> retains both charge-weighted integrals and the positive-ℏ relative phase</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="proof-chain" aria-label="Scalar-potential interference route">
+          <div class="proof-step">
+            <span class="eyebrow">controlled packets</span>
+            <strong>Split the coherent beam inside two Faraday tubes</strong>
+            <p>The uniform potentials act only during the isolated interval.</p>
+          </div>
+          <div class="chain-arrow" aria-hidden="true">→</div>
+          <div class="proof-step">
+            <span class="eyebrow">Schrödinger calculation</span>
+            <strong>Integrate the two scalar phases</strong>
+            <p>The known unperturbed solution acquires packet-dependent phases.</p>
+          </div>
+          <div class="chain-arrow" aria-hidden="true">→</div>
+          <div class="proof-step">
+            <span class="eyebrow">observation bridge</span>
+            <strong>Recombine the packets coherently</strong>
+            <p>The interference depends on their relative phase although no force acts.</p>
+          </div>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Scalar force-free interference theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The setup, time-dependent phase calculation, and observation bridge
+            establish the calculated relative phase, coherent recombination,
+            phase-dependent interference, and force-free character together.
+            <code>scalar_potential_result_retains_printed_two_tube_phase_formula</code>
+            projects the printed action and relative-phase formula from the
+            result, while
+            <code>equal_scalar_time_integrals_give_zero_relative_phase</code>
+            checks that equal isolated time integrals produce no relative
+            shift.
+          </p>
+          <span class="source-anchor"><code>time_dependent_scalar_potentials_shift_force_free_interference</code> · <code>equal_scalar_time_integrals_give_zero_relative_phase</code> · <code>scalar_potential_result_retains_printed_two_tube_phase_formula</code></span>
+        </div>
+
+        <h3>Relativistic organization</h3>
+        <p>
+          A dependent route rewrites the scalar phase as a closed spacetime
+          integral involving scalar and vector potentials. It classifies the
+          scalar and magnetic experiments as covariant specializations of one
+          phase organization.
+        </p>
+
+        <div class="equation" id="eq-covariant-phase">
+          Δφ = closed spacetime integral of the electromagnetic potentials.
+          <span class="condition">covariant organization encoded without adding a gauge-dependent observable</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Covariant phase theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The scalar result and covariant calculation establish the closed-loop form and its scalar/vector specializations.</p>
+          <span class="source-anchor"><code>scalar_phase_has_covariant_closed_loop_organization</code></span>
+        </div>
+
+        <details class="audit-disclosure">
+          <summary><span class="audit-kicker">Formal audit</span><strong>Scalar and covariant contracts</strong></summary>
+          <div class="audit-content">
+            <p>
+              <code>ScalarPotentialCalculation</code> supplies Hamiltonian
+              coupling, known unperturbed solution, two time-integrated phases,
+              their printed charge-weighted actions and ℏ-normalized relative
+              phase, and their relative-phase relation.
+              <code>ScalarObservationBridge</code>
+              supplies coherent recombination, phase dependence, and the
+              force-free interpretation. <code>CovariantPhaseCalculation</code>
+              separately supplies the closed spacetime integral and the two
+              specializations.
+            </p>
+            <span class="source-anchor">Physical Review pp. 485–486 · scalar experiment and relativistic generalization</span>
+          </div>
+        </details>
+      </section>
+
+      <section id="magnetic-route">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>Two field-free paths can enclose a nontrivial gauge-invariant circulation</h2>
+        </div>
+
+        <p class="lead">
+          A coherent electron state travels along upper and lower paths in an
+          exterior region. The magnetic field is confined to an excluded
+          solenoid interior and vanishes everywhere along both paths. Together
+          the alternatives form a closed circuit around the field support, and
+          the vector potential remains defined in the exterior region.
+        </p>
+
+        <div class="equation" id="eq-field-free-setup">
+          B|<sub>upper path</sub> = B|<sub>lower path</sub> = 0,
+          &nbsp;&nbsp;
+          C = upper path − lower path,
+          &nbsp;&nbsp;
+          C encloses the field support.
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="equation" id="eq-magnetic-phase">
+          ∮<sub>C</sub> A·dℓ = Φ,
+          &nbsp;&nbsp;
+          Δφ<sub>magnetic</sub> = eΦ/(ℏc).
+          <span class="condition"><code>PrintedShieldedFluxPhaseFormulaAt</code> retains both circulation and flux forms with positive ℏ and c denominators</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>
+          The closed-loop phase is gauge invariant: every gauge-related
+          potential gives the same value. One may remove the vector potential
+          locally on either branch, but a single global removal would be
+          multivalued unless the flux satisfies the quantization condition.
+        </p>
+
+        <div class="equation" id="eq-gauge-structure">
+          A removable on each branch separately,
+          &nbsp;&nbsp;
+          but not by one single-valued global gauge for generic Φ.
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="proof-chain" aria-label="Magnetic interference route">
+          <div class="proof-step">
+            <span class="eyebrow">topology</span>
+            <strong>Field-free paths enclose inaccessible flux</strong>
+            <p>The exterior region is multiply connected.</p>
+          </div>
+          <div class="chain-arrow" aria-hidden="true">→</div>
+          <div class="proof-step">
+            <span class="eyebrow">phase calculation</span>
+            <strong>Closed-loop circulation fixes the relative phase</strong>
+            <p>The phase is invariant under gauge-related potentials.</p>
+          </div>
+          <div class="chain-arrow" aria-hidden="true">→</div>
+          <div class="proof-step">
+            <span class="eyebrow">observation calculation</span>
+            <strong>Recombine the paths and read the relative phase</strong>
+            <p>The interference pattern depends on the phase difference.</p>
+          </div>
+          <div class="chain-arrow" aria-hidden="true">→</div>
+          <div class="proof-step">
+            <span class="eyebrow">interpretation bridge</span>
+            <strong>Relate phase dependence to enclosed flux</strong>
+            <p>The flux-coupled phase makes the pattern flux dependent.</p>
+          </div>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Field-free magnetic-interference theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            Setup, phase calculation, observation calculation, and the
+            phase-to-flux bridge establish the circulation/flux relation,
+            gauge-invariant relative phase, phase-dependent interference, and
+            flux-dependent interference.
+          </p>
+          <span class="source-anchor"><code>shielded_flux_shifts_field_free_electron_interference</code> · <code>magnetic_phase_calculation_retains_printed_shielded_flux_formula</code></span>
+        </div>
+
+        <div class="logic-note">
+          <h3>The shared phenomenon retains this paper's split-beam provenance</h3>
+          <p>
+            <code>AharonovBohmFieldFreeInterferenceDerivationObtains</code>
+            contains the shielded-solenoid setup, branch-wavefunction and
+            closed-loop phase calculation, recombination calculation,
+            phase-to-flux bridge, and explicit path and gauge witnesses. The
+            theorem
+            <code>aharonov_bohm_field_free_source_derivation_makes_shared_route_applicable</code>
+            reconstructs the common route from those raw predicates, and
+            <code>aharonov_bohm_split_beam_inputs_realize_source_structural_field_free_magnetic_interference_explanation</code>
+            retains the typed source in the structural explanation. Neither
+            theorem uses the established shared endpoint as provenance.
+          </p>
+        </div>
+
+        <div class="logic-note warning">
+          <h3>Field-free paths alone do not calculate a phase</h3>
+          <p>
+            <code>field_free_paths_do_not_by_themselves_supply_a_phase</code>
+            blocks the inference from vanishing local magnetic field to the
+            phase result. The circuit topology, vector-potential circulation,
+            branch wavefunctions, and gauge structure are essential inputs.
+          </p>
+        </div>
+      </section>
+
+      <section id="prediction">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>The flux effect is a prediction, not a retrospectively inserted observation</h2>
+        </div>
+
+        <p class="lead">
+          The primary semantics records controlled predicted dependence rather
+          than a completed causal explanation. The paper predicts that changing
+          the selected flux changes the interference outcome, but the Lean route
+          additionally requires an available within-exposure comparison and
+          control of the transient induced electric field. It sets the “observed
+          together” relation to false, so the formal result cannot be misread as
+          a report of a completed direct observation.
+        </p>
+
+        <div class="equation" id="eq-predicted-influence">
+          intervene: Φ<sub>reference</sub> → Φ<sub>selected</sub>
+          &nbsp;⟹&nbsp;
+          reference pattern → flux-dependent pattern,
+          <span class="condition">controlled proposed intervention, not completed observation</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="equation" id="eq-mediation">
+          selected flux
+          &nbsp;→&nbsp;
+          gauge-invariant closed-loop phase
+          &nbsp;→&nbsp;
+          predicted interference outcome,
+          <span class="condition">calculational mediation without a uniquely selected physical cause</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="two-column">
+          <div class="theorem-box">
+            <div class="theorem-title"><span>No observed association asserted</span><span class="status deduction">Lean checked</span></div>
+            <p>The intervention model explicitly rules out an already-observed association in the 1959 route.</p>
+            <span class="source-anchor"><code>predicted_controlled_flux_dependence_does_not_assert_observed_association</code></span>
+          </div>
+          <div class="theorem-box">
+            <div class="theorem-title"><span>Physical cause remains open</span><span class="status deduction">Lean checked</span></div>
+            <p>Controlled flux dependence and the phase calculation coexist with the paper’s unresolved nonlocal-field/local-potential fork.</p>
+            <span class="source-anchor"><code>phase_calculation_and_controlled_dependence_leave_causal_interpretation_open</code></span>
+          </div>
+        </div>
+
+        <p class="precision-note">
+          The mediation result is neutral between the paper’s two later
+          ontological interpretations. It retains the calculated phase as a
+          calculational intermediate without declaring either “nonlocal field”
+          or “local potential” the selected physical mechanism.
+        </p>
+      </section>
+
+      <section id="shielding-grating">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>Perfect field exclusion preserves the phase and enables a flux grating</h2>
+        </div>
+
+        <p class="lead">
+          The shielding route adds a perfectly reflecting barrier around the
+          field support. Electrons are excluded from the magnetic region, yet
+          the supplied calculation states that the magnetic relative phase is
+          unchanged.
+        </p>
+
+        <div class="equation" id="eq-shielding">
+          perfect exclusion of electrons from field support
+          &nbsp;⟹&nbsp;
+          Δφ<sub>magnetic</sub> unchanged.
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Shielding robustness theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The perfect barrier and shielding calculation establish both electron exclusion and preservation of the magnetic phase.</p>
+          <span class="source-anchor"><code>perfect_field_exclusion_preserves_magnetic_phase</code></span>
+        </div>
+
+        <p>
+          A separate route arranges many individually shielded flux lines into
+          a periodic grating. Flux-dependent phases across the grating change
+          the constructive-interference directions and hence the momentum of
+          the diffracted beam.
+        </p>
+
+        <div class="equation" id="eq-grating">
+          periodic shielded-flux array
+          &nbsp;→&nbsp;
+          flux-dependent element phases
+          &nbsp;→&nbsp;
+          shifted diffraction directions and beam momentum.
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Flux-grating theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The grating setup and calculation establish element phases, shifted diffraction directions, and changed diffracted momentum.</p>
+          <span class="source-anchor"><code>shielded_flux_grating_shifts_diffracted_momentum</code></span>
+        </div>
+      </section>
+
+      <section id="practical-test">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>The proposed experiment is feasible evidence, not completed evidence</h2>
+        </div>
+
+        <p class="lead">
+          The practical route imports the availability of coherent electron
+          separation, assumes a localized flux source can fit between the
+          beams, and compares different flux values within one exposure. Its
+          controlled assessment predicts changes in band sharpness and form.
+        </p>
+
+        <div class="equation" id="eq-practical-test">
+          vary Φ within one exposure
+          &nbsp;⟹&nbsp;
+          interference-band sharpness and form change.
+          <span class="condition">proposed signal under a controlled feasibility assessment</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <p>
+          Changing flux induces an electric field, but the encoded assessment
+          says it acts only briefly and can contribute negligibly. This is not
+          an exact cancellation theorem; it is the route’s controlled
+          contamination estimate.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Practical-test assessment</span><span class="status approximation">controlled assessment</span></div>
+          <p>
+            Given the imported electron-optics setup and feasibility
+            calculation, Lean establishes the predicted band change, brief
+            induced-field action, potentially negligible contamination, and
+            the claim that the arrangement would test the effect.
+          </p>
+          <span class="source-anchor"><code>feasible_flux_variation_would_test_the_predicted_effect</code></span>
+        </div>
+
+        <p class="precision-note">
+          The source map labels the final step an interpretive inference and
+          the calculation a controlled approximation. The verb is “would
+          test,” not “was observed.”
+        </p>
+      </section>
+
+      <section id="exact-scattering">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>The fixed-flux zero-radius solution confirms the two-path phase</h2>
+        </div>
+
+        <p class="lead">
+          The exact route takes the radius of the magnetic support to zero
+          while holding total flux fixed. Its imported technical calculation
+          derives the exterior wave equation, constructs a regular
+          fractional-order Bessel expansion, imposes the correct incident
+          current, and obtains incident and scattered asymptotics.
+        </p>
+
+        <div class="proof-chain" aria-label="Exact fixed-flux scattering route">
+          <div class="proof-step">
+            <span class="eyebrow">controlled limit</span>
+            <strong>Radius tends to zero at fixed flux</strong>
+            <p>Probability inside the field support tends to zero.</p>
+          </div>
+          <div class="chain-arrow" aria-hidden="true">→</div>
+          <div class="proof-step">
+            <span class="eyebrow">exact solution</span>
+            <strong>Construct the exterior Bessel expansion</strong>
+            <p>The wavefunction is single valued and obeys the incident-current condition.</p>
+          </div>
+          <div class="chain-arrow" aria-hidden="true">→</div>
+          <div class="proof-step">
+            <span class="eyebrow">scattering output</span>
+            <strong>Obtain flux-periodic cross section and phase</strong>
+            <p>The diffraction-negligible limit recovers the two-beam result.</p>
+          </div>
+        </div>
+
+        <div class="equation" id="eq-cross-section-periodicity">
+          σ is periodic in the flux parameter;
+          &nbsp;&nbsp;
+          integer flux parameter ⇒ σ = 0;
+          &nbsp;&nbsp;
+          half-integer flux parameter ⇒ σ maximal.
+          <span class="eqno">(11)</span>
+        </div>
+
+        <div class="equation" id="eq-exact-phase-limit">
+          exact opposite-side phase
+          &nbsp;—[negligible diffraction limit]→&nbsp;
+          Δφ<sub>two beam</sub> = eΦ/(ℏc).
+          <span class="eqno">(12)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Exact fixed-flux scattering theorem</span><span class="status deduction">Lean checked from calculation</span></div>
+          <p>
+            The controlled limiting setup and exact scattering calculation
+            establish vanishing interior probability, flux-periodic cross
+            section, integer and half-integer behavior, single-valuedness,
+            opposite-side phase, and recovery of the two-beam phase.
+          </p>
+          <span class="source-anchor"><code>exact_fixed_flux_scattering_confirms_the_two_path_phase</code></span>
+        </div>
+
+        <div class="logic-note warning">
+          <h3>The approximate two-beam calculation is not the exact solution</h3>
+          <p>
+            <code>approximate_two_beam_phase_does_not_supply_exact_scattering</code>
+            blocks that reversal. The exact route requires its own limiting
+            setup, exterior equation, Bessel construction, asymptotics, and
+            cross-section calculation.
+          </p>
+        </div>
+      </section>
+
+      <section id="interpretation">
+        <div class="section-head">
+          <span class="section-number">08</span>
+          <h2>The calculation fixes a gauge-invariant effect but not a unique ontology</h2>
+        </div>
+
+        <p class="lead">
+          The interpretation route begins only after the magnetic and exact
+          results are available. It retains that multiply connected field-free
+          properties depend on the potential, while the physical effect itself
+          depends only on gauge-invariant circulation. The remote confined
+          field cannot provide a local interaction account along the paths.
+        </p>
+
+        <div class="two-column">
+          <article class="argument-rail" id="concept-nonlocal-field" data-concept-definition>
+            <h3>Nonlocal field interpretation</h3>
+            <p>Retain fields as fundamental but allow the remote confined field to act through a nonlocal account.</p>
+            <span class="status interpretation">proposed</span>
+          </article>
+          <article class="argument-rail" id="concept-local-potential" data-concept-definition>
+            <h3>Local potential interpretation</h3>
+            <p>Retain local quantum dynamics and treat electromagnetic potentials as physically effective variables.</p>
+            <span class="status interpretation">proposed</span>
+          </article>
+        </div>
+
+        <div class="equation" id="eq-interpretive-scope">
+          gauge-invariant field-free effect
+          &nbsp;⟹&nbsp;
+          {nonlocal field account, local potential account},
+          &nbsp;&nbsp;
+          but no unique selection by the paper.
+          <span class="eqno">(13)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Open interpretation theorem</span><span class="status open">open obligation retained</span></div>
+          <p>
+            The magnetic and exact results, gauge-invariant quantum setup, and
+            interpretation assessment establish both proposed accounts,
+            explicit nonselection of either, and deferral of the
+            indefinite-charge gauge observable and superconductivity
+            connection.
+          </p>
+          <span class="source-anchor"><code>field_free_effect_leaves_two_interpretive_directions_open</code></span>
+        </div>
+
+        <p class="precision-note">
+          Gauge-related potentials are not distinct physical predictions.
+          <code>gauge_related_potentials_are_not_distinct_physical_predictions</code>
+          preserves gauge equivalence while allowing the gauge-invariant
+          circulation to have observable consequences.
+        </p>
+      </section>
+
+      <section id="boundaries">
+        <div class="section-head">
+          <span class="section-number">09</span>
+          <h2>The scoped paper result retains every route without overclaiming</h2>
+        </div>
+
+        <div class="equation" id="eq-scoped-result">
+          scoped conclusion
+          = scalar result ∧ covariant result ∧ magnetic result ∧ shielding
+          ∧ grating ∧ practical test ∧ exact scattering ∧ open interpretation.
+          <span class="eqno">(14)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Scoped paper synthesis</span><span class="status deduction">Lean checked assembly</span></div>
+          <p>
+            <code>paper_routes_yield_scoped_potential_conclusion</code> combines
+            the eight paper-local results. The source map nevertheless keeps
+            them as separate routes and designates the unresolved
+            interpretation choice as the main conclusion.
+          </p>
+          <span class="source-anchor"><code>ScopedPaperConclusion</code> · <code>paper_routes_yield_scoped_potential_conclusion</code></span>
+        </div>
+
+        <table>
+          <caption class="table-caption">Claims the formalization refuses to overstate</caption>
+          <thead><tr><th>Available result</th><th>Not thereby established</th></tr></thead>
+          <tbody>
+            <tr><td>Named scalar-phase calculation</td><td>The printed S<sub>1</sub>, S<sub>2</sub>, and (S<sub>1</sub> − S<sub>2</sub>)/ℏ formula</td></tr>
+            <tr><td>Paths lie in a field-free region</td><td>The phase without the potential/circuit calculation</td></tr>
+            <tr><td>Gauge-related potentials</td><td>Distinct physical predictions</td></tr>
+            <tr><td>Approximate two-beam phase</td><td>The exact fixed-flux scattering solution</td></tr>
+            <tr><td>Predicted flux-dependent outcome</td><td>An already observed 1959 association</td></tr>
+            <tr><td>Gauge-invariant circulation effect</td><td>A uniquely selected ontology of fields or potentials</td></tr>
+            <tr><td>Brief induced electric field</td><td>An exact zero-contamination theorem</td></tr>
+          </tbody>
+        </table>
+        <p><code>named_scalar_phase_calculation_does_not_supply_printed_two_tube_formula</code> retains positive <code>hbar</code>, nonzero charge, and both packet-action equalities while falsifying the relative phase. <code>named_magnetic_phase_calculation_does_not_supply_printed_flux_formula</code> retains positive <code>hbar,c</code>, nonzero charge and flux, and equal circulation/flux while falsifying the <code>e Phi/(hbar c)</code> phase. The witnesses therefore preserve substantive partial calculations rather than substituting labels for printed physics.</p>
+
+        <div class="logic-note">
+          <h3>Shared field-free-interference framework</h3>
+          <p>
+            <code>toFieldFreeMagneticInterferenceContext</code> transfers the
+            exact paper-local magnetic setup, circulation, phase, obstruction
+            to global gauge removal, and observable interference into the
+            shared technical framework.
+            <code>magnetic_setup_realizes_shared_selected_field_free_setup</code>
+            turns the paper-local magnetic setup into the shared selected setup;
+            both route assembly
+            and setup-bounded grounding reuse it. Grounding consumes no phase,
+            observation, or interpretation calculation. The output-led result
+            stores the actual setup and realized interference outputs, while
+            its proof route is reconstructed.
+          </p>
+        </div>
+      </section>
+
+      <div class="appendix-break" role="separator" aria-label="Appendices">
+        <span>Appendices</span>
+      </div>
+
+      <section id="concept-guide" class="appendix-section" data-concept-definition>
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Linked concepts and notation</h2>
+        </div>
+
+        <p class="concept-intro">
+          Linked terms lead to their controlling paper-local Lean definition,
+          route, or equation. The entries preserve gauge and epistemic scope.
+        </p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-scalar-phase">
+            <h3>Scalar-potential phase</h3>
+            <p>The two charge-weighted time integrals S<sub>1</sub>, S<sub>2</sub> of spatially uniform scalar potentials acting on isolated packets, with relative phase (S<sub>1</sub> − S<sub>2</sub>)/ℏ.</p>
+            <span class="source-anchor"><code>PrintedScalarTwoTubePhaseFormulaAt</code> · <code>ScalarPotentialCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-covariant-loop">
+            <h3>Closed spacetime phase</h3>
+            <p>The covariant potential integral organizing the scalar and magnetic arrangements as special cases.</p>
+            <span class="source-anchor"><code>CovariantPhaseCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-field-free-region">
+            <h3>Field-free exterior region</h3>
+            <p>The multiply connected region containing both electron paths while excluding the confined magnetic-field support.</p>
+            <span class="source-anchor"><code>MagneticInterferenceSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-circulation">
+            <h3>Gauge-invariant circulation</h3>
+            <p>The closed-loop vector-potential circulation equal to enclosed flux and unchanged across gauge-related potentials.</p>
+            <span class="source-anchor"><code>MagneticPhaseCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-global-gauge">
+            <h3>Global gauge-removal obstruction</h3>
+            <p>The potential can be removed on either branch, but generic enclosed flux obstructs one single-valued global removal.</p>
+            <span class="source-anchor"><code>globalGaugeRemovalWouldBeMultivaluedUnlessFluxQuantized</code></span>
+          </article>
+          <article class="concept-entry" id="concept-magnetic-result">
+            <h3>Field-free magnetic interference</h3>
+            <p>The conjunction of circulation/flux relation, gauge-invariant relative phase, phase-dependent interference, and flux-dependent interference.</p>
+            <span class="source-anchor"><code>MagneticInterferenceResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-prediction">
+            <h3>Predicted controlled dependence</h3>
+            <p>The proposed within-exposure flux variation changes the interference pattern only after availability, background preservation, and induced-field control are supplied; it remains separate from an observed association.</p>
+            <span class="source-anchor"><code>practical_flux_variation_realizes_predicted_controlled_dependence</code></span>
+          </article>
+          <article class="concept-entry" id="concept-shielding">
+            <h3>Perfect shielding</h3>
+            <p>A reflecting barrier excludes electrons from the field support without changing the calculated magnetic phase.</p>
+            <span class="source-anchor"><code>ShieldingResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-flux-grating">
+            <h3>Flux grating</h3>
+            <p>A periodic array of shielded flux lines whose relative phases shift diffraction directions and beam momentum.</p>
+            <span class="source-anchor"><code>GratingResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-exact-scattering">
+            <h3>Exact fixed-flux scattering</h3>
+            <p>The zero-radius exterior solution with flux-periodic cross section, single-valued wavefunction, and the exact opposite-side phase.</p>
+            <span class="source-anchor"><code>ExactScatteringResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-interpretive-choice">
+            <h3>Unresolved interpretation choice</h3>
+            <p>The explicit retention of both nonlocal-field and local-potential proposals without selecting either one.</p>
+            <span class="source-anchor"><code>InterpretationResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-grounding">
+            <h3>Theory/model/world grounding</h3>
+            <p>The selected field-free magnetic model is separately tied to local quantum electromagnetic theory and the shielded electron-interference experiment.</p>
+            <span class="source-anchor"><code>magnetic_route_establishes_grounded_shared_interference</code></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares eight routes and twenty-seven semantic atoms.
+          Coverage interprets every atom through the paper-local framework and
+          supplies a checked realization for each route.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Dependencies</th><th>Principal output</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Scalar potential</td><td>—</td><td>Force-free scalar interference</td><td><span class="status interpretation">observation bridge</span></td></tr>
+            <tr><td>Covariant phase</td><td>Scalar route</td><td>Closed spacetime phase organization</td><td><span class="status paper-derivation">derivation</span></td></tr>
+            <tr><td>Magnetic interference</td><td>—</td><td>Gauge-invariant flux-dependent field-free interference</td><td><span class="status interpretation">observation calculation plus flux bridge</span></td></tr>
+            <tr><td>Shielding</td><td>—</td><td>Phase preserved under perfect exclusion</td><td><span class="status paper-derivation">calculation</span></td></tr>
+            <tr><td>Grating</td><td>—</td><td>Flux-dependent diffraction momentum shift</td><td><span class="status paper-derivation">calculation</span></td></tr>
+            <tr><td>Practical test</td><td>Magnetic route</td><td>Feasible proposed test with controlled contamination</td><td><span class="status approximation">controlled assessment</span></td></tr>
+            <tr><td>Exact scattering</td><td>—</td><td>Flux-periodic exact scattering and phase confirmation</td><td><span class="status paper-derivation">technical calculation</span></td></tr>
+            <tr><td>Interpretation</td><td>Magnetic and exact routes</td><td>Two proposals, no unique selection, deferred questions</td><td><span class="status open">open obligation</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Scalar route · <code>scalar_potential_route_is_semantically_realized</code></summary><div>Reconstructs setup, integrated phases, and recombination bridge from its checked premise map before certifying force-free interference.</div></details>
+        <details><summary>Covariant route · <code>covariant_phase_route_is_semantically_realized</code></summary><div>Uses the scalar certificate only for availability, rebuilds the covariant setup from the scalar-result premise, and certifies the closed spacetime organization.</div></details>
+        <details><summary>Magnetic route · <code>magnetic_interference_route_is_semantically_realized</code></summary><div>Reconstructs field-free setup, flux phase, coherent-recombination observation calculation, and separate flux interpretation bridge from checked premises before certifying the interference result.</div></details>
+        <details><summary>Shielding route · <code>shielding_route_is_semantically_realized</code></summary><div>Is an independent technical branch; it reconstructs perfect electron exclusion and the phase-preservation calculation from its own checked premises.</div></details>
+        <details><summary>Grating route · <code>grating_route_is_semantically_realized</code></summary><div>Is an independent technical branch; it reconstructs the shielded-array setup and diffraction calculation from its own checked premises.</div></details>
+        <details><summary>Practical route · <code>practical_test_route_is_semantically_realized</code></summary><div>Uses the magnetic certificate only for availability, then reconstructs the magnetic result, imported setup, and controlled feasibility assessment from checked premises.</div></details>
+        <details><summary>Exact route · <code>exact_scattering_route_is_semantically_realized</code></summary><div>Is an independent technical branch; it reconstructs the fixed-flux limiting setup and exact calculation from its own checked premises.</div></details>
+        <details><summary>Interpretation route · <code>interpretation_route_is_semantically_realized</code></summary><div>Uses magnetic and exact certificates only for availability, then reconstructs both results from checked premises before retaining the two proposals, their nonselection, and deferred questions.</div></details>
+
+        <div class="logic-note">
+          <h3>Exhaustive semantic coverage</h3>
+          <p>
+            <code>route_semantic_realization_is_exhaustive</code> covers every
+            route identifier. The separate theorem
+            <code>paper_routes_yield_scoped_potential_conclusion</code> can
+            combine all eight outputs, but it does not replace their individual
+            route dependencies or epistemic statuses.
+            <code>calculation_and_assessment_contracts_are_independent_hypotheses</code>
+            keeps the function-shaped contracts independent,
+            <code>observation_and_interpretation_bridges_are_independent_hypotheses</code>
+            keeps the scalar and magnetic bridges independent, and
+            <code>magnetic_result_consumes_phase_observation_and_interpretation</code>
+            checks that the magnetic result consumes phase calculation,
+            recombination observation, and flux interpretation separately.
+            <code>routes_have_exact_predecessor_graph</code>,
+            <code>independent_setup_steps_are_premise_free</code>,
+            <code>dependent_setup_steps_consume_predecessor_semantics</code>,
+            <code>result_steps_apply_exact_semantic_inputs</code>, and
+            <code>dependent_routes_consume_certified_predecessor_outputs</code>
+            audit the corrected graph. Coverage uses
+            <code>atomOfPremise</code> and
+            <code>certifyPremiseAwareStep</code> so every result is rebuilt
+            from its declared checked premises rather than extracted from a
+            route certificate.
+          </p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>
+          Y. Aharonov and D. Bohm, <em>Significance of Electromagnetic
+          Potentials in the Quantum Theory</em>, Physical Review 115 (1959),
+          485–491. All page locators above are stored in
+          <code>SourceMap.lean</code>.
+        </p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (35)</h3>
+            <p class="identifier-run"><code>equal_scalar_time_integrals_give_zero_relative_phase</code><span aria-hidden="true"> · </span><code>time_dependent_scalar_potentials_shift_force_free_interference</code><span aria-hidden="true"> · </span><code>scalar_potential_result_retains_printed_two_tube_phase_formula</code><span aria-hidden="true"> · </span><code>scalar_phase_has_covariant_closed_loop_organization</code><span aria-hidden="true"> · </span><code>shielded_flux_shifts_field_free_electron_interference</code><span aria-hidden="true"> · </span><code>magnetic_phase_calculation_retains_printed_shielded_flux_formula</code><span aria-hidden="true"> · </span><code>magnetic_route_realizes_interference_witness_against_phase_erased_mixture</code><span aria-hidden="true"> · </span><code>magnetic_interference_excludes_phase_erased_prediction_equivalence</code><span aria-hidden="true"> · </span><code>predicted_controlled_flux_dependence_does_not_assert_observed_association</code><span aria-hidden="true"> · </span><code>perfect_field_exclusion_preserves_magnetic_phase</code><span aria-hidden="true"> · </span><code>shielded_flux_grating_shifts_diffracted_momentum</code><span aria-hidden="true"> · </span><code>feasible_flux_variation_would_test_the_predicted_effect</code><span aria-hidden="true"> · </span><code>practical_flux_variation_realizes_predicted_controlled_dependence</code><span aria-hidden="true"> · </span><code>exact_fixed_flux_scattering_confirms_the_two_path_phase</code><span aria-hidden="true"> · </span><code>field_free_effect_leaves_two_interpretive_directions_open</code><span aria-hidden="true"> · </span><code>phase_calculation_and_controlled_dependence_leave_causal_interpretation_open</code><span aria-hidden="true"> · </span><code>interpretation_result_realizes_open_alternative_pair</code><span aria-hidden="true"> · </span><code>paper_routes_yield_scoped_potential_conclusion</code><span aria-hidden="true"> · </span><code>field_free_magnetic_interference_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>magnetic_setup_realizes_shared_selected_field_free_setup</code><span aria-hidden="true"> · </span><code>magnetic_inputs_make_shared_route_applicable</code><span aria-hidden="true"> · </span><code>aharonov_bohm_field_free_source_derivation_makes_shared_route_applicable</code><span aria-hidden="true"> · </span><code>aharonov_bohm_split_beam_inputs_realize_source_structural_field_free_magnetic_interference_explanation</code><span aria-hidden="true"> · </span><code>magnetic_route_realizes_shared_field_free_interference</code><span aria-hidden="true"> · </span><code>magnetic_route_exhibits_nonvacuous_shared_field_free_interference</code><span aria-hidden="true"> · </span><code>magnetic_route_realizes_nonvacuous_gauge_phase_covariance</code><span aria-hidden="true"> · </span><code>magnetic_route_realizes_representative_independent_interferometric_flux_phase</code><span aria-hidden="true"> · </span><code>field_free_interference_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>magnetic_route_establishes_grounded_shared_interference</code><span aria-hidden="true"> · </span><code>grounded_magnetic_interference_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>field_free_paths_do_not_by_themselves_supply_a_phase</code><span aria-hidden="true"> · </span><code>named_scalar_phase_calculation_does_not_supply_printed_two_tube_formula</code><span aria-hidden="true"> · </span><code>named_magnetic_phase_calculation_does_not_supply_printed_flux_formula</code><span aria-hidden="true"> · </span><code>gauge_related_potentials_are_not_distinct_physical_predictions</code><span aria-hidden="true"> · </span><code>approximate_two_beam_phase_does_not_supply_exact_scattering</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (11)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>scalar_result_atom_retains_printed_two_tube_phase_formula</code><span aria-hidden="true"> · </span><code>scalar_potential_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>covariant_phase_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>magnetic_interference_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>shielding_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>grating_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>practical_test_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>exact_scattering_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>interpretation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (15)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>independent_setup_steps_are_premise_free</code><span aria-hidden="true"> · </span><code>dependent_setup_steps_consume_predecessor_semantics</code><span aria-hidden="true"> · </span><code>calculation_and_assessment_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>observation_and_interpretation_bridges_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>magnetic_result_consumes_phase_observation_and_interpretation</code><span aria-hidden="true"> · </span><code>magnetic_formula_is_retained_from_exact_phase_inputs</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>magnetic_result_retains_observation_interpretation</code><span aria-hidden="true"> · </span><code>practical_result_retains_controlled_assessment</code><span aria-hidden="true"> · </span><code>interpretation_result_retains_open_status</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (28)</h3>
+            <p class="identifier-run"><code>scalarPotentialSetup</code><span aria-hidden="true"> · </span><code>scalarPotentialCalculation</code><span aria-hidden="true"> · </span><code>scalarObservationBridge</code><span aria-hidden="true"> · </span><code>scalarPotentialInterference</code><span aria-hidden="true"> · </span><code>covariantPhaseSetup</code><span aria-hidden="true"> · </span><code>covariantPhaseCalculation</code><span aria-hidden="true"> · </span><code>covariantPhaseOrganization</code><span aria-hidden="true"> · </span><code>magneticInterferenceSetup</code><span aria-hidden="true"> · </span><code>magneticPhaseCalculation</code><span aria-hidden="true"> · </span><code>printedShieldedFluxPhaseFormula</code><span aria-hidden="true"> · </span><code>magneticObservationCalculation</code><span aria-hidden="true"> · </span><code>magneticInterpretationBridge</code><span aria-hidden="true"> · </span><code>fieldFreeMagneticInterference</code><span aria-hidden="true"> · </span><code>shieldingSetup</code><span aria-hidden="true"> · </span><code>shieldingAssessment</code><span aria-hidden="true"> · </span><code>shieldingPreservesPhase</code><span aria-hidden="true"> · </span><code>gratingSetup</code><span aria-hidden="true"> · </span><code>gratingCalculation</code><span aria-hidden="true"> · </span><code>diffractionMomentumShift</code><span aria-hidden="true"> · </span><code>practicalTestSetup</code><span aria-hidden="true"> · </span><code>practicalTestAssessment</code><span aria-hidden="true"> · </span><code>predictedControlledFluxDependence</code><span aria-hidden="true"> · </span><code>exactScatteringSetup</code><span aria-hidden="true"> · </span><code>exactScatteringCalculation</code><span aria-hidden="true"> · </span><code>exactScatteringConfirmation</code><span aria-hidden="true"> · </span><code>interpretationSetup</code><span aria-hidden="true"> · </span><code>interpretationAssessment</code><span aria-hidden="true"> · </span><code>unresolvedInterpretationChoice</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (28)</h3>
+            <p class="identifier-run"><code>scalarSetup</code><span aria-hidden="true"> · </span><code>scalarCalculation</code><span aria-hidden="true"> · </span><code>scalarBridge</code><span aria-hidden="true"> · </span><code>scalarResult</code><span aria-hidden="true"> · </span><code>covariantSetup</code><span aria-hidden="true"> · </span><code>covariantCalculation</code><span aria-hidden="true"> · </span><code>covariantResult</code><span aria-hidden="true"> · </span><code>magneticSetup</code><span aria-hidden="true"> · </span><code>magneticCalculation</code><span aria-hidden="true"> · </span><code>magneticPhaseFormula</code><span aria-hidden="true"> · </span><code>magneticObservation</code><span aria-hidden="true"> · </span><code>magneticBridge</code><span aria-hidden="true"> · </span><code>magneticResult</code><span aria-hidden="true"> · </span><code>shieldingSetup</code><span aria-hidden="true"> · </span><code>shieldingAssessment</code><span aria-hidden="true"> · </span><code>shieldingResult</code><span aria-hidden="true"> · </span><code>gratingSetup</code><span aria-hidden="true"> · </span><code>gratingCalculation</code><span aria-hidden="true"> · </span><code>gratingResult</code><span aria-hidden="true"> · </span><code>practicalSetup</code><span aria-hidden="true"> · </span><code>practicalAssessment</code><span aria-hidden="true"> · </span><code>practicalResult</code><span aria-hidden="true"> · </span><code>exactSetup</code><span aria-hidden="true"> · </span><code>exactCalculation</code><span aria-hidden="true"> · </span><code>exactResult</code><span aria-hidden="true"> · </span><code>interpretationSetup</code><span aria-hidden="true"> · </span><code>interpretationAssessment</code><span aria-hidden="true"> · </span><code>interpretationResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (28)</h3>
+            <p class="identifier-run"><code>stateScalarSetup</code><span aria-hidden="true"> · </span><code>supplyScalarCalculation</code><span aria-hidden="true"> · </span><code>stateScalarBridge</code><span aria-hidden="true"> · </span><code>deriveScalarResult</code><span aria-hidden="true"> · </span><code>stateCovariantSetup</code><span aria-hidden="true"> · </span><code>supplyCovariantCalculation</code><span aria-hidden="true"> · </span><code>deriveCovariantResult</code><span aria-hidden="true"> · </span><code>stateMagneticSetup</code><span aria-hidden="true"> · </span><code>supplyMagneticCalculation</code><span aria-hidden="true"> · </span><code>retainPrintedShieldedFluxPhaseFormula</code><span aria-hidden="true"> · </span><code>supplyMagneticObservation</code><span aria-hidden="true"> · </span><code>stateMagneticBridge</code><span aria-hidden="true"> · </span><code>deriveMagneticResult</code><span aria-hidden="true"> · </span><code>stateShieldingSetup</code><span aria-hidden="true"> · </span><code>supplyShieldingAssessment</code><span aria-hidden="true"> · </span><code>deriveShieldingResult</code><span aria-hidden="true"> · </span><code>stateGratingSetup</code><span aria-hidden="true"> · </span><code>supplyGratingCalculation</code><span aria-hidden="true"> · </span><code>deriveGratingResult</code><span aria-hidden="true"> · </span><code>statePracticalSetup</code><span aria-hidden="true"> · </span><code>supplyPracticalAssessment</code><span aria-hidden="true"> · </span><code>derivePracticalResult</code><span aria-hidden="true"> · </span><code>stateExactSetup</code><span aria-hidden="true"> · </span><code>supplyExactCalculation</code><span aria-hidden="true"> · </span><code>deriveExactResult</code><span aria-hidden="true"> · </span><code>stateInterpretationSetup</code><span aria-hidden="true"> · </span><code>supplyInterpretationAssessment</code><span aria-hidden="true"> · </span><code>retainInterpretationScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (8)</h3>
+            <p class="identifier-run"><code>scalarPotential</code><span aria-hidden="true"> · </span><code>covariantPhase</code><span aria-hidden="true"> · </span><code>magneticInterference</code><span aria-hidden="true"> · </span><code>shielding</code><span aria-hidden="true"> · </span><code>grating</code><span aria-hidden="true"> · </span><code>practicalTest</code><span aria-hidden="true"> · </span><code>exactScattering</code><span aria-hidden="true"> · </span><code>interpretation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (8)</h3>
+            <p class="identifier-run"><code>timeDependentScalarPhase</code><span aria-hidden="true"> · </span><code>relativisticClosedLoop</code><span aria-hidden="true"> · </span><code>fieldFreeMagneticPhase</code><span aria-hidden="true"> · </span><code>excludedFieldRobustness</code><span aria-hidden="true"> · </span><code>fluxGratingDiffraction</code><span aria-hidden="true"> · </span><code>experimentalFeasibility</code><span aria-hidden="true"> · </span><code>exactFixedFluxScattering</code><span aria-hidden="true"> · </span><code>interpretiveAlternatives</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="scalarPotential">
+        <h3 data-route-field="identifier"><code>scalarPotential</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>timeDependentScalarPhase</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScalarSetup</code>, <code>supplyScalarCalculation</code>, <code>stateScalarBridge</code>, <code>deriveScalarResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scalarSetup</code>, <code>scalarCalculation</code>, <code>scalarBridge</code>, <code>scalarResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="covariantPhase">
+        <h3 data-route-field="identifier"><code>covariantPhase</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>relativisticClosedLoop</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>scalarPotential</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCovariantSetup</code>, <code>supplyCovariantCalculation</code>, <code>deriveCovariantResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>covariantSetup</code>, <code>covariantCalculation</code>, <code>covariantResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="magneticInterference">
+        <h3 data-route-field="identifier"><code>magneticInterference</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>fieldFreeMagneticPhase</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMagneticSetup</code>, <code>supplyMagneticCalculation</code>, <code>retainPrintedShieldedFluxPhaseFormula</code>, <code>supplyMagneticObservation</code>, <code>stateMagneticBridge</code>, <code>deriveMagneticResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>magneticSetup</code>, <code>magneticCalculation</code>, <code>magneticPhaseFormula</code>, <code>magneticObservation</code>, <code>magneticBridge</code>, <code>magneticResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="shielding">
+        <h3 data-route-field="identifier"><code>shielding</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>excludedFieldRobustness</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateShieldingSetup</code>, <code>supplyShieldingAssessment</code>, <code>deriveShieldingResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>shieldingSetup</code>, <code>shieldingAssessment</code>, <code>shieldingResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="grating">
+        <h3 data-route-field="identifier"><code>grating</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>fluxGratingDiffraction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateGratingSetup</code>, <code>supplyGratingCalculation</code>, <code>deriveGratingResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>gratingSetup</code>, <code>gratingCalculation</code>, <code>gratingResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="practicalTest">
+        <h3 data-route-field="identifier"><code>practicalTest</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>experimentalFeasibility</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>magneticInterference</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePracticalSetup</code>, <code>supplyPracticalAssessment</code>, <code>derivePracticalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>practicalSetup</code>, <code>practicalAssessment</code>, <code>practicalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="exactScattering">
+        <h3 data-route-field="identifier"><code>exactScattering</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactFixedFluxScattering</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateExactSetup</code>, <code>supplyExactCalculation</code>, <code>deriveExactResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>exactSetup</code>, <code>exactCalculation</code>, <code>exactResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="interpretation">
+        <h3 data-route-field="identifier"><code>interpretation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>interpretiveAlternatives</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>magneticInterference</code>, <code>exactScattering</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateInterpretationSetup</code>, <code>supplyInterpretationAssessment</code>, <code>retainInterpretationScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>interpretationSetup</code>, <code>interpretationAssessment</code>, <code>interpretationResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong>
+      This edition translates proposition-valued Lean content into expository
+      physics prose while preserving route boundaries and epistemic qualifiers.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/AharonovBohm1959.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/AharonovBohm1959/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/AharonovBohm1959/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>
+    ← Return to reading
+  </button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-scalar-phase","label":"Concept: scalar-potential phase","terms":["scalar-potential phase","scalar potential phase","time-integrated phases"]},
+      {"target":"concept-covariant-loop","label":"Concept: closed spacetime phase","terms":["closed spacetime potential integral","closed spacetime phase","covariant organization"]},
+      {"target":"concept-field-free-region","label":"Concept: field-free exterior region","terms":["field-free exterior region","field-free region","exterior region"]},
+      {"target":"concept-circulation","label":"Concept: gauge-invariant circulation","terms":["gauge-invariant circulation","vector-potential circulation","closed-loop circulation"]},
+      {"target":"concept-global-gauge","label":"Concept: global gauge-removal obstruction","terms":["global gauge removal","single-valued global gauge","local gauge removal"]},
+      {"target":"concept-magnetic-result","label":"Concept: field-free magnetic interference","terms":["field-free magnetic interference","field-free electron interference","magnetic interference"]},
+      {"target":"concept-prediction","label":"Concept: predicted interventionist influence","terms":["predicted interventionist influence","predicted flux-dependent outcome","counterfactual prediction"]},
+      {"target":"concept-shielding","label":"Concept: perfect shielding","terms":["perfect shielding","perfect field exclusion","perfect barrier"]},
+      {"target":"concept-flux-grating","label":"Concept: flux grating","terms":["flux grating","shielded flux grating","shielded-flux array"]},
+      {"target":"concept-exact-scattering","label":"Concept: exact fixed-flux scattering","terms":["exact fixed-flux scattering","exact scattering","zero-radius fixed-flux"]},
+      {"target":"concept-nonlocal-field","label":"Interpretation: nonlocal field","terms":["nonlocal field interpretation","nonlocal field account"]},
+      {"target":"concept-local-potential","label":"Interpretation: local potential","terms":["local potential interpretation","local potential account"]},
+      {"target":"concept-interpretive-choice","label":"Concept: unresolved interpretation choice","terms":["unresolved interpretive directions","interpretive openness","unique ontology"]},
+      {"target":"concept-grounding","label":"Concept: theory/model/world grounding","terms":["theory/model/world grounding","shared field-free-interference framework","physical grounding"]},
+      {"target":"eq-scalar-phases","label":"Equation 1: scalar phases","terms":["integrated scalar phase","relative scalar phase"]},
+      {"target":"eq-magnetic-phase","label":"Equation 4: magnetic flux phase","terms":["magnetic relative phase","flux-coupling formula","two-path phase"]},
+      {"target":"eq-predicted-influence","label":"Equation 6: predicted flux influence","terms":["flux-dependent pattern","intervention relation"]},
+      {"target":"eq-practical-test","label":"Equation 10: proposed practical test","terms":["flux-variation experiment","practical feasibility"]},
+      {"target":"eq-cross-section-periodicity","label":"Equation 11: flux-periodic cross section","terms":["flux-periodic cross section","integer-flux cross section","half-integer response"]},
+      {"target":"eq-interpretive-scope","label":"Equation 13: open interpretation","terms":["interpretive alternatives","two proposed accounts"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

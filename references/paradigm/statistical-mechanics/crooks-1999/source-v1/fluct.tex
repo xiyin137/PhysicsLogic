@@ -1,0 +1,834 @@
+
+%-------------------------------------------------------------------------
+%  The Gallavotti-Cohen Fluctuation Theorem and the 
+%	Nonequilibrium Work Relation for Free Energy Differences.
+%
+%			Gavin E. Crooks, Jan. 1999
+%-------------------------------------------------------------------------
+
+%----- To Do ----
+% Grant number
+
+%--------------------------
+% For Submission to XXX
+%    Wideabs on
+%    Figures should be in correct place.
+\documentstyle[twocolumn,aps,epsfig,floats]{revtex}
+
+%--------------------------
+% For Submission to PRE
+%  Remove wideabs
+%  Place figures at end of file
+%  Comment out \epsfig
+%\documentstyle[aps,preprint]{revtex}
+
+%\documentstyle[aps,preprint,epsfig,floats]{revtex}
+
+\bibliographystyle{prsty}
+
+\begin{document}
+	\wideabs{ %Do not forget to remove this line before submission.
+	\title{The Gallavotti-Cohen Fluctuation Theorem and the 
+	Nonequilibrium Work Relation for Free Energy Differences}
+	\author{Gavin E. Crooks}
+	\address{Department of Chemistry, University of California, Berkeley, 
+	CA 94720, gavinc@garnet.berkeley.edu}
+
+	\date{\today}
+
+	\maketitle
+	
+%---------  Abstract ---------------%
+	\begin{abstract}
+		 There are only a very few know relations in statistical 
+		 dynamics that are valid for systems driven arbitrarily far 
+		 from equilibrium.  One of these is the Gallavotti-Cohen 
+		 fluctuation theorem, which places conditions on the entropy 
+		 production probability distribution of nonequilibrium 
+		 systems.  Another recently discovered far from equilibrium 
+		 expression relates nonequilibrium measurements of the work 
+		 done on a system to equilibrium free energy differences.  In 
+		 this paper we derive a generalized version of the 
+		 Gallavotti-Cohen fluctuation theorem for stochastic, 
+		 microscopically reversible dynamics.  Invoking this 
+		 generalized theorem provides a succinct proof of the 
+		 nonequilibrium work relation.
+	\end{abstract}
+	
+	\pacs{05.70.Ln,47.52.+j,82.20.Mj}
+
+	} %end wideabs. Remove before submission.
+ 
+
+
+	\section{Introduction}
+
+	 Consider some finite classical system coupled to a constant 
+	 temperature heat bath, and driven out of equilibrium by some time 
+	 dependent work process.  Most relations of nonequilibrium 
+	 statistical mechanics that are applicable to systems of this sort 
+	 are valid only in the linear, near equilibrium regime.  One 
+	 exception is the Gallavotti-Cohen fluctuation 
+	 theorem\cite{GC95a,GC95b,Gallavotti96,Cohen97,Kurchan98} which is 
+	 valid for systems perturbed arbitrarily far away from 
+	 equilibrium.  In this paper we will derive the following, 
+	 somewhat generalized version of this theorem,
+	
+	\begin{equation}
+			\frac{{\mathrm P_{F}}(+\omega)}
+				{{\mathrm P_{R}}(-\omega)}
+			= e^{+\omega}.
+			\label{Eq:FT}
+	\end{equation}
+
+	\noindent Here, $\omega$ is the entropy production of the driven 
+	system, measured over some finite time interval, ${\mathrm 
+	P_{F}}(\omega)$ is the probability distribution of this entropy 
+	production, and ${\mathrm P_{R}}(\omega)$ is the probability 
+	distribution of the entropy production when the system is driven 
+	in a time reversed manner.
+	
+	As a concrete example of a system for which the above theorem is 
+	valid, consider a classical gas confined in a cylinder by a 
+	movable piston.  The walls of this cylinder are diathermal so that 
+	the gas is in thermal contact with the surroundings, which 
+	therefore act as the constant temperature heat bath.  The gas is 
+	initially in equilibrium with a fixed piston.  The piston is then 
+	moved inwards at a uniform rate, compressing the gas to some new, 
+	smaller volume.  In the corresponding time reversed process, the 
+	gas starts in equilibrium at the final volume of the forward 
+	process, and is then expanded back to the original volume at the 
+	same rate that it was compressed by the forward process.  The 
+	microscopic dynamics of the system will differ for each repetition 
+	of this process, as will the entropy production, the heat transfer 
+	and the work performed on the system.  The probability 
+	distribution of the entropy production is measured over the 
+	ensemble of repetitions.
+	
+	%*******Subsection: nonequilibrium work  relation********
+		
+	Another expression that is valid in the far from equilibrium 
+	regime is the recently discovered relationship between the 
+	difference in free energies of two equilibrium ensembles, $\Delta 
+	F$, and the amount of work, $W$, expended in switching between 
+	ensembles in a finite amount of 
+time\cite{Jarzynski97a,Jarzynski97b,Jarzynski98a,Jarzynski98b,Crooks98a},
+	\begin{equation}
+		\langle e^{-\beta W }\rangle = e^{-\beta \Delta F} .
+		\label{Eq:Work}
+	\end{equation}
+	 \noindent Here, $\beta = 1/k_{\mathrm B}T$, $k_{\mathrm B}$ is 
+	 the Boltzmann constant, $T$ is the temperature of the heat bath 
+	 that is coupled to the system, and $\langle \cdots\rangle$ 
+	 indicates an average over the work probability distribution.  For 
+	 the confined gas considered above the free energy depends on the 
+	 position of the piston.  With Eq.~(\ref{Eq:Work}), we can 
+	 calculate the free energy change when the system is compressed to 
+	 a new volume by making many measurements of the work required to 
+	 effect the change, starting each time from an equilibrated 
+	 system, and taking the above average.  In the limit of 
+	 instantaneous switching between ensembles this relation is 
+	 equivalent to the standard thermodynamic perturbation method used 
+	 to calculating free energy differences in computer 
+	 simulations\cite{Bennett76,Chandler87,Straatsma92,Frenkel96}.
+
+	 Equations (\ref{Eq:FT}) and (\ref{Eq:Work}) are actually closely 
+	 related.  We first note that whenever Eq.~(\ref{Eq:FT}) is valid 
+	 the following useful relation holds:
+	
+	\begin{eqnarray}
+		\langle e^{-\omega}\rangle  &=&
+	 		\int^{+\infty}_{-\infty}{\mathrm P_F}(+\omega) e^{-\omega} d\omega
+	 			   =\int ^{+\infty}_{-\infty} {\mathrm P_R}(-\omega) d\omega 
+	 			   \nonumber \\
+	 			   &=& 1 .
+		\label{Eq:One}
+	\end{eqnarray}
+	
+	\noindent We shall show in Sec.~\ref{SecWP} that the generalized 
+	fluctuation theorem, Eq.~(\ref{Eq:FT}), is applicable to systems 
+	that start in equilibrium and that the entropy production $\omega$ 
+	for such systems is $-\beta\Delta F +\beta W$.  The nonequilibrium 
+	work relation for the free energy change, Eq.~(\ref{Eq:Work}), can 
+	thus be derived by substituting this definition of the entropy 
+	production into Eq.~(\ref{Eq:One}), and noting that the free 
+	energy difference is a state function, and can be moved outside 
+	the average.
+
+	%*******     ********
+
+	In the following section we will derive the fluctuation theorem, 
+	Eq.~(\ref{Eq:FT}).  Then in Sec.~\ref{SecWP} we will discuss two 
+	distinct groups of driven systems for which the theorem is valid.  
+	In the first group, systems start in equilibrium, and are then 
+	actively perturbed away from equilibrium for a finite amount of 
+	time.  In the second group, systems are driven into a time 
+	symmetric nonequilibrium steady state.  We conclude by discussing 
+	several approximations that are valid when the entropy production 
+	is measured over long time periods.  The fluctuation theorem and 
+	its approximations are illustrated with data from a simple 
+	computer model.
+		
+	\section{The Fluctuation Theorem.}
+	As indicated in the introduction, we consider finite, classical systems coupled to a 
+	heat bath of constant temperature, $T=1/\beta$.  (All entropies 
+	are measured in nats\cite{Shannon48}, so that Boltzmann's constant 
+	is unity.) The state of the system is specified by $x$ and 
+	$\lambda$, where $x$ represents all the dynamical, uncontrolled 
+	degrees of freedom, and $\lambda$ is a controlled, time defendant 
+	parameter.  For the confined gas considered in the introduction 
+	the heat bath is simple the walls of the cylinder, the state 
+	vector $x$ specifies the positions and momenta of all the 
+	particles and $\lambda$ specifies the current position of the 
+	piston.  In computer simulations the controlled parameter could be 
+	a microscopic degree of freedom.  For example in a free energy 
+	calculation $\lambda$ could specify the distance between two 
+	particles or the chemical identity of an atom or 
+	molecule\cite{Bennett76,Chandler87,Straatsma92,Frenkel96}.
+
+	A particular path through phase space will be specified by the 
+	pair of functions, $\big(x(t),\lambda(t)\big)$.  It will prove 
+	convenient to shift the time origin so that the paths under 
+	consideration extend an equal time on either side of that origin, 
+	$t\in\{-\tau,+\tau\}$, or $t\in\{-\infty,+\infty\}$.  Then the 
+	corresponding time reversed path can be denoted as 
+	$\big(\overline{x}(-t),\overline{\lambda}(-t)\big)$.  The overbar 
+	indicates that quantities odd under a time reversal (such as 
+	momenta or an external magnetic field) have also changed sign.
+
+	%****** Subsection Dynamical assumptions *******
+
+	 The dynamics of the system are required to be stochastic, 
+	 Markovian\cite{Grimmett92} and ergodic.  The fluctuation theorem 
+	 was originally derived for Hamiltonian systems under the 
+	 assumption that the dynamics are dissipative, chaotic and 
+	 reversible\cite{GC95a}.  However there are fewer technical 
+	 difficulties if we simple assume stochastic, ergodic 
+	 behavior\cite{Kurchan98}.  We will also require that the dynamics 
+	 of the system are microscopically 
+	 reversible\cite{Tolman24,Tolman38,Crooks98a};
+	
+	 \begin{equation}
+	 	\frac{ {\mathcal P}[x(+t)|\lambda(+t)] }
+	 		 { {\mathcal P}[\overline{x}(-t)|\overline{\lambda}(-t)]}
+	 		 	= \exp\Big(-\beta Q[x(+t),\lambda(+t)]\Big)
+	 		 	,
+      		\label{Eq:MicroRev}
+	\end{equation}
+		
+	\noindent where ${\mathcal P}[x(+t)|\lambda(+t)]$ is the 
+	probability, given $\lambda(t)$, of following the path $x(t)$ 
+	through phase space, and ${\mathcal 
+	P}[\overline{x}(-t),|\overline{\lambda}(-t)]$ is the probability 
+	of the corresponding time reversed path.  $Q$~is the heat, the 
+	amount of energy transferred to the system from the bath.  The 
+	heat is a functional of the path, and odd under a time reversal, 
+	i.e., 
+	$Q[x(t),\lambda(t)]=-Q[\overline{x}(-t),\overline{\lambda}(-t)]$.  
+	Generally, the stochastic dynamics used to model reversible 
+	physical systems coupled to a heat bath are microscopically 
+	reversible in the sense of Eq.~(\ref{Eq:MicroRev}).  Langevin and 
+	Monte Carlo\cite{Crooks98a} dynamics are typical examples.
+
+	In current usage the terms ``microscopically reversible'' and 
+	``detailed balance'' are often used 
+	interchangeably\cite{GrootMazur69}.  However, the original meaning 
+	of microscopic reversibility\cite{Tolman24,Tolman38} is similar to 
+	Eq.~(\ref{Eq:MicroRev}).  It relates the probability of a 
+	particular path to its reverse.  This is distinct from the 
+	principle of detailed balance\cite{GrootMazur69,Chandler87} that 
+	refers to the probabilities of changing states without reference 
+	to a particular path.  It is the condition that $ {\mathrm P}(A 
+	\longrightarrow B)={\mathrm P}(B \longrightarrow A) \exp(-\beta 
+	\Delta E)$, where $\Delta E$ is the difference in energy between 
+	state $A$ and state $B$, and $P(A\longrightarrow B)$ is the 
+	probability of moving from state $A$ to state $B$ during some 
+	finite time interval. A system driven from equilibrium will not 
+	remain detailed balanced, but it can still be microscopically 
+	reversible\cite{Crooks98a}. 
+	
+	%****** Entropy production *****
+	
+	A particular work process is defined by the initial phase space 
+	distribution $\rho_{\mathrm i}(x)$, and the value of the control 
+	parameter as a function of time, $\lambda(t)$.  Each individual 
+	realization of this process is characterized by the path that the 
+	system follows through phase space, $x(t)$.  The entropy 
+	production, $\omega$, must a functional of this path.  Clearly 
+	there is a change in entropy due to the exchange of energy with 
+	the bath.  If $Q$ is the amount of energy that flows out of the 
+	bath, and into the system, then entropy of the bath must change by 
+	$-\beta Q$.  There is also a change in entropy associated with the 
+	change in the microscopic state of the system.  From an 
+	information theoretic\cite{Shannon48} perspective the entropy of a 
+	microscopic state of a system, $s(x) =-\ln \rho(x)$, is the amount 
+	of information required to describe that state given that the 
+	state occurs with the given probability.  The entropy of this 
+	(possible nonequilibrium) \emph{ensemble} of systems is 
+	$S=-\sum_{x} \rho(x) \ln \rho(x)$.  Thus, for a single realization 
+	of a process that takes some initial probability distribution, 
+	$\rho_{\mathrm i}(x)$, and changes it to some different final 
+	distribution, $\rho_{\mathrm f}(x)$, the entropy 
+	production\footnote{This definition of the entropy production is
+	 equivalent  to the quantity $\Sigma$ 
+	 used by C.~Jarzynski\cite{Jarzynski97b}.} is
+
+		\begin{equation}
+ 		\omega = \ln \rho_{\mathrm i}(x)
+						-\ln \rho_{\mathrm f}(x)
+						- \beta Q[x(t),\lambda(t)].
+			\label{Eq:EntropyProduction}
+		\end{equation}
+			
+	\noindent This is the change in the amount of information required 
+	to describe the microscopic state of the system plus the change in 
+	entropy of the bath.  This is an unconventional definition 
+	(normally we would consider the change in the ensemble entropy) 
+	but it will be shown to be appropriate for the problems under 
+	consideration.
+	
+	Recall that the fluctuation theorem, Eq.~(\ref{Eq:FT}), compares 
+	the entropy production probability distribution of a process with 
+	the entropy production distribution of the corresponding time 
+	reversed process.  For example, with the confined gas we compare 
+	the entropy production when the gas is compressed, to the entropy 
+	production when the gas is expanded.  To allow this comparison of 
+	forward and reverse processes we will require that the entropy 
+	production is odd under a time reversal, i.e.  $\omega_{\mathrm 
+	F}=-\omega_{\mathrm R}$, for the process under consideration.  
+	This condition is equivalent to requiring that the initial 
+	distribution of the forward process is the same, after a time 
+	reversal, as the final phase space distribution of the reverse 
+	process.  In the next section, we will discuss two broad types of 
+	work process that fulfill this condition.  Either the system 
+	begins and ends in equilibrium, or the system begins and ends in 
+	the same time symmetric nonequilibrium steady state.
+		
+	This time reversal symmetry of the entropy production allows the 
+	comparison of the probability of a particular path, $x(t)$, starting 
+	from some specific point in the initial distribution, with the 
+	corresponding time reversed path.
+	$$
+		\frac{ \rho_{\mathrm i}(x) {\mathcal P}[x(+t)|\lambda(+t)]}
+			{\rho_{\mathrm f}(\overline{x}) {\mathcal 
+			P}[\overline{x}(-t)|\overline{\lambda}(-t)]}
+			= e^{+\omega_{\mathrm F}}
+	$$
+	This follows from the definition of the entropy production, 
+	Eq.~(\ref{Eq:EntropyProduction}), and the condition that the 
+	system is microscopically reversible, Eq.~(\ref{Eq:MicroRev}).
+	
+	
+	Now consider the probability, ${\mathrm P_{F}}(\omega)$, of 
+	observing a particular value of this entropy production.  It is
+		\begin{eqnarray}
+			{\mathrm P}_{\mathrm F}(\omega) &= &
+			 \int \rho_{\mathrm i}(x) {\mathcal P}[x(+t)|\lambda(+t)] 
+			\delta(\omega-\omega_{\mathrm F}) {\mathcal D}[x(t)] ,\nonumber\\
+			 	&=& \int \rho_{\mathrm f}(\overline{x}) {\mathcal
+			 	P}[\overline{x}(-t)|\overline{\lambda}(-t)]  
+			 	\delta(\omega-\omega_{\mathrm F}) e^{+\omega_{F}} {\mathcal
+			 			D}[x(t)] ,\nonumber \\
+				&=& e^{+\omega}
+					\int \rho_{\mathrm f}(\overline{x}) 
+					{\mathcal P}[\overline{x}(-t)|\overline{\lambda}(-t)] 
+			 			\delta(\omega+\omega_{\mathrm R}) {\mathcal 
+			 			D}[\overline{x}(-t)] ,\nonumber\\
+			 	&=& e^{+\omega} \,{\mathrm P_R}(-\omega).
+			 	\label{EQ6}
+			\end{eqnarray}
+			
+	\noindent Here, $\int \ldots {\mathcal{D}}[x(t)]$ indicates a sum 
+	or suitable normalized integral over all paths through phase 
+	space, and all initial phase space points, over the appropriate 
+	time interval.  This result, Eq.~(\ref{EQ6}), is the fluctuation 
+	theorem, Eq.~(\ref{Eq:FT}).
+	
+	
+	%******** Alternative Ensembles and Multiple Baths. ********
+	The theorem readily generalizes to other ensembles.  As an example 
+	consider an isothermal-isobaric system.  In addition to the heat 
+	bath, the system is coupled to a volume bath, characterized by 
+	$\beta p$, where $p$ is the pressure.  Then the microscopically 
+	reversible condition, Eq.~(\ref{Eq:MicroRev}) becomes
+	
+		\begin{eqnarray}
+			\frac{{\mathcal P}[x(+t)|\lambda(+t)]}
+					{{\mathcal P}[\overline{x}(-t)|\overline{\lambda}(-t)]}
+			 = \exp\Big\{-\beta Q[&&x(t),\lambda(t)] \nonumber\\
+			 &&-\beta p\Delta 
+			 V[x(t),\lambda(t)]\Big\}.
+			 \nonumber
+		\end{eqnarray}
+
+	\noindent Both baths are considered to be large, equilibrium, 
+	thermodynamic systems.  Therefore the change in entropy of the 
+	heat bath is $-\beta Q$ and the change in entropy of the volume 
+	bath is $-\beta p\Delta V$, where $\Delta V$ is the change in 
+	volume of the system.  For a general ensemble we can write the 
+	principle of microscopic reversibility as
+		\begin{equation}
+			\frac{{\mathcal P}[x(+t)|\lambda(+t)]}
+					{{\mathcal P}[\overline{x}(-t)|\overline{\lambda}(-t)]}
+			 = e^{+\Delta S_{\mathrm baths}}, \label{Eq:MicroRev2}
+		\end{equation}
+	
+	\noindent where $\Delta S_{\mathrm baths}$ is the total change in 
+	entropy of all the baths attached to the system. 
+	The  entropy production should then be defined as
+		\begin{equation}
+	 		\omega_{{\mathrm F}} = \ln \rho_{\mathrm i}(x) 
+						-\ln \rho_{\mathrm f}(x)
+						+\Delta S_{\mathrm baths}
+				\label{Eq:EntropyProduction2}
+		\end{equation}
+
+	\noindent These definitions of microscopic reversibility and 
+	entropy production in terms of the total entropy change of the 
+	baths can be extended to any standard set of baths attached to the 
+	system.  The fluctuation theorem, Eq.~(\ref{Eq:FT}), follows as 
+	before, and can be applied to these alternate ensembles.  In the 
+	rest of this paper we shall only explicitly deal with systems 
+	coupled to a single heat bath, but the results generalize 
+	directly.
+	 
+
+		
+	
+	\section{Two Groups of Applicable Systems}\label{SecWP}				
+	%\subsection{Systems that start in equilibrium.}
+		
+	In this section we will discuss two groups of system for which the 
+	entropy fluctuation theorem, Eq.~(\ref{Eq:FT}), is valid.  These 
+	systems must satisfy the condition that the entropy production, 
+	Eq.~(\ref{Eq:EntropyProduction}), is odd under a time reversal.  The heat is odd 
+	under a time reversal, and by definition the initial distribution 
+	of the reverse process is $\rho_{\mathrm f}(\overline{x})$, the 
+	final distribution of the forward process after a time reversal.  
+	Therefore this time reversal symmetry of the entropy production 
+	implies that the final distribution of the reverse process is the 
+	same, after another time reversal, as the initial distribution of 
+	the forward process.  
+	
+			
+	First consider a system that is in equilibrium from time 
+	$t=-\infty$ to $t=-\tau$.  It is then driven from equilibrium by a 
+	change in the controlled parameter, $\lambda$.  The system is 
+	actively perturbed up to a time $t=+\tau$, and is then allowed to 
+	relax, so that it once again reaches equilibrium at $t=+\infty$.  
+	For the forward process the system starts in the equilibrium 
+	ensemble specified by $\lambda(-\infty)$, and ends in the ensemble 
+	specified by $\lambda(+\infty)$.  In the reverse process the 
+	initial and final ensembles are exchanged, and the entropy 
+	production is odd under this time reversal.  The gas confined in 
+	the diathermal cylinder satisfies these conditions if the piston 
+	moves only for a finite amount of time.
+				
+	At first sight it may appear disadvantageous that the entropy 
+	production has been defined between equilibrium ensembles 
+	separated by an infinite amount of time.  However, for these 
+	systems the entropy production has a simple and direct 
+	interpretation.  The probability distributions of the initial and 
+	final ensembles are know from equilibrium statistical mechanics;
+		
+	\begin{eqnarray}
+		{\rho}_{\mathrm eq}(x|\lambda) & = & 
+		\frac{e^{-\beta E(x,\lambda)}}
+				{\sum_{x} e^{-\beta E(x,\lambda)}} ,\nonumber \\
+		 & = & \exp\big(\beta F(\beta,\lambda) -\beta E(x,\lambda)\big) .
+		\label{Eq:canonical}
+	\end{eqnarray}
+
+	\noindent The sum is over all states of the system, and 
+	$F(\beta,\lambda) =-\beta^{-1}\ln \sum_{x}\exp\{-\beta 
+	E(x,\lambda)\}$, is the Helmholtz free energy of the system.  If 
+	these probabilities are substituted into the definition of the 
+	entropy production, Eq.~(\ref{Eq:EntropyProduction}), then we find 
+	that
+		 
+	\begin{equation}
+		\omega_{\mathrm F} = -\beta \Delta F +\beta W .
+		\label{Eq:OmegaWork}
+	\end{equation}
+
+	\noindent Here $W$ is the work and we have used the first law of 
+	thermodynamics, $\Delta E = W + Q$.
+		
+	It is therefore possible to express the fluctuation theorem in 
+	terms of the amount of work performed on a system that starts in 
+	equilibrium;
+			
+	\begin{equation}
+		\frac{{\mathrm P}_{\mathrm F}(+\beta W)}{{\mathrm P}_{\mathrm 
+		R}(-\beta W)} 
+		=e^{-\Delta F} e^{+\beta W} .\label{Eq:WorkFT}
+	\end{equation}
+		
+	\noindent The work in this expression is measure over the finite 
+	time that the system is actively perturbed.  We have now 
+	established the fluctuation theorem for systems that start in 
+	equilibrium, and have shown that the entropy production is simple 
+	related to the work and free energy change.  Therefore we have 
+	established the nonequilibrium work relation, Eq.~(\ref{Eq:Work}), 
+	discussed in the introduction.
+
+	\begin{figure}[t]
+		\centering
+		\epsfig{file=fluct1.eps, width=8.5cm} 
+		\caption{A very simple 
+		Metropolis Monte Carlo simulation is used to illustrate the 
+		fluctuation theorem and some of its approximations.  The 
+		master equation for this system can be solved, providing exact 
+		numerical results to compare with the theory.  A single 
+		particle occupies a finite number of positions in a 
+		one-dimensional box with periodic boundaries, and is coupled 
+		to a heat bath of temperature $T=5$.  The energy surface, 
+		$E(x)$, is indicated by \protect\rule[0.5mm]{1.5mm}{0.4mm} in 
+		the figure.  At each discrete time step the particle attempts 
+		to move left, right or stay put with equal probability.  The 
+		move is accepted with the standard Metropolis acceptance 
+		probability\protect\cite{Metropolis53}.  Every 8 time steps 
+		the energy surface moves right one position.  Thus the system 
+		is driven away from equilibrium, and eventually settles into a 
+		time symmetric nonequilibrium steady state.  The equilibrium 
+		($\circ$) and steady state ($\bullet$) probability 
+		distributions are shown in the figure above.  The steady state 
+		distribution is shown in the reference frame of the surface.}
+		\label{Fig:Profile}
+	\end{figure}
+		
+	
+	The validity of this expression can be illustrated with the very 
+	simple computer model described in Fig.~\ref{Fig:Profile}.  
+	Although not of immediate physical relevance, this model has the 
+	advantage that the entropy production distributions of this driven 
+	nonequilibrium system can be calculated exactly, apart from 
+	numerical error.  The resulting work distributions are shown in 
+	Fig.~\ref{Fig:Work}.  Because the process is time symmetric 
+	$\Delta F=0$, and ${\mathrm P}(+\beta W) ={\mathrm P}(-\beta W) 
+	\exp \beta W$.  This expression is exact for each of the 
+	distributions shown, even for short times when the distributions 
+	display very erratic behavior.
+	
+	\begin{figure}[t]
+		\centering
+			\epsfig{file=fluct2.eps, width=8cm}
+			 \caption{Work 
+			probability distribution (---) for the system of 
+			Fig.~\ref{Fig:Profile}, starting from equilibrium.  The 
+			work $W$, was measured over 16, 32, 64, 128 and 256 cycles 
+			($\Delta t =$ 128, 256, 512, 1024 and 2048).  For each of 
+			these distributions the fluctuation theorem, 
+			Eq.~(\ref{Eq:WorkFT}), is exact.  The dashed lines (- - -) 
+			are Gaussians fitted to the means of the distributions for 
+			$\Delta t =$ 256 and 1024.  (See Sec.~\ref{Sec:Approx}) }
+		 	\label{Fig:Work}
+	\end{figure}
+
+
+
+	%-------- Time symmetric nonequilibrium steady states. -----------
+	Systems that start and end in equilibrium are not the only ones 
+	that satisfy the fluctuation theorem.  Consider again the 
+	classical gas confined in a diathermal cylinder.  If the piston is 
+	driven in a time symmetric periodic manner (for example, the 
+	displacement of the piston is a sinusoidal function of time) the 
+	system will eventually settle into a nonequilibrium steady state 
+	ensemble.  We will now require that the dynamics are entirely 
+	diffusive, so that there are no momenta.  Then at any time that 
+	$\lambda(t)$ is time symmetric then the entire system is invariant 
+	to a time reversal.  We start from the appropriate nonequilibrium 
+	steady state, at a time symmetric point of $\lambda(t)$, and 
+	propagate forward in time a whole number of cycles.  The 
+	corresponding time reversed process is then identical to the 
+	forward process, with both starting and ending in the same steady 
+	state ensemble.  The entropy production for this system is odd 
+	under a time reversal and the fluctuation theorem is valid.
+
+	As a second example consider a fluid under a constant 
+	shear\cite{Evans93}.  The fluid is contained between parallel 
+	walls which move relative to one another, so that $\lambda(t)$ 
+	represents the displacement of the walls.  Eventually the system 
+	settles into a nonequilibrium steady state.  A time reversal of 
+	this steady state ensemble will reverse all the velocities, 
+	including the velocity of the walls.  The resulting ensemble is 
+	related to the original by a simple reflection, and is therefore 
+	effectively invariant to the time reversal.  Again the forward 
+	process is identical to the reverse process, and the entropy 
+	production is odd under a time reversal.
+	
+	In general consider a system driven by a time symmetric, periodic 
+	process.  ($\lambda(t)$ is a periodic, even function of time.)  We 
+	require that the resulting nonequilibrium steady state ensemble be 
+	invariant under time reversal, assuming that we pick a time about 
+	which $\lambda(t)$ is also symmetric.  This symmetry ensures that 
+	the the forward and reverse process are essentially 
+	indistinguishable, and therefore that the entropy production is 
+	odd under a time reversal.  It is no longer necessary to 
+	explicitly label forward and reverse processes.  ${\mathrm 
+	P_F}(\omega) ={\mathrm P_R}(\omega) ={\mathrm P}(\omega)$.  For 
+	these systems the fluctuation theorem is valid for any integer 
+	number of cycles, provided that we start in a time symmetric 
+	steady state ensemble, and can be expressed as
+			
+		\begin{equation}
+			\frac{{\mathrm P}(+\omega)}{{\mathrm P}(-\omega)} =e^{+\omega}
+				\label{Eq:NSSFT}
+		\end{equation}
+		
+	\noindent For such a system under a constant perturbation (such as 
+	the sheared fluid) this relation is valid for any finite time 
+	interval.
+		
+	\section{Long Time Approximations.}\label{Sec:Approx}
+
+		
+	 \begin{figure}[t]
+		 	\centering
+		 	\epsfig{file=fluct3.eps, width=8cm} 
+			\caption{ Heat probability distribution (---) 
+			for the nonequilibrium steady state.  The model described in 
+			Fig.~\ref{Fig:Profile} was relaxed to the steady state, 
+			and the heat $Q$, was then measured over 16, 32, 64, 128 
+			and 256 cycles ($\Delta t =$ 128, 256, 512, 1024 and 
+			2048).  Note that for long times the system forgets its 
+			initial state and the heat distribution is almost 
+			indistinguishable from the work distribution of the system 
+			that starts in equilibrium.}
+		 	\label{Fig:Heat}
+		\end{figure}
+
+	\begin{figure}[t]
+	 	\center 	
+	 	\epsfig{file=fluct4.eps, width=8cm} 
+		\caption{Deviations from the heat fluctuation theorem, 
+		Eq.~(\ref{Eq:HeatFT}), for the distributions of 
+		Fig.~(\ref{Fig:Heat}).  If the heat fluctuation theorem
+		were exact then the ratio 
+		$r =\beta Q / \ln [ {\mathrm P}(+\beta Q)/{\mathrm P}(-\beta Q)]$ 
+		 would equal one for all $|\beta Q|$.  For short 
+		times ($\Delta t \leq 256$) the fluctuation theorem is 
+		wholly inaccurate.  For times significantly longer than 
+		the relaxation time of the system ($\Delta t \approx 100$) 
+		the fluctuation theorem is accurate except for very large 
+		values of $|\beta Q|$.}
+	 	\label{Fig:Ratio}
+	 \end{figure}
+	
+		\begin{figure}[t]
+		 	\centering
+			\epsfig{file=fluct5.eps, width=8cm} 
+			\caption{ Work distribution (---) and Gaussian 
+			approximation (- - -) for $\Delta t$ =2048, with the 
+			probabilities plotted on a logarithmic scale.  The 
+			Gaussian is fitted to the mean of the distribution and has 
+			a variance half the mean.  (see Sec.~\ref{Sec:Approx}) 
+			This Gaussian approximation is very accurate, even to the 
+			very wings of the distribution, for times much longer than 
+			the relaxation time ($\Delta t\approx 100$) of the system.  
+			This same distribution is shown on a linear scale in 
+			Fig.~(\ref{Fig:Work}).}
+		 	\label{Fig:LogWork}
+	\end{figure}
+
+
+	The steady state fluctuation theorem, Eq.~(\ref{Eq:NSSFT}), is 
+	formally exact for any integer number of cycles, but is of little 
+	practical use because, unlike the equilibrium case, we have no 
+	independent method for calculating the probability of a state in a 
+	nonequilibrium ensemble.  The entropy production is not an easily 
+	measured quantity.  However, we can make a useful approximation 
+	for these nonequilibrium systems which is valid when the entropy 
+	production is measured over long time intervals.
+
+	
+	From the relation $\langle \exp(-\omega)\rangle =1$, 
+	Eq.~(\ref{Eq:One}), and the inequality $\langle \exp x\rangle 
+	\geq \exp\langle x\rangle$, which follows from the convexity of 
+	$e^{x}$, we can conclude that $\langle \omega\rangle \geq 0$.  On 
+	average the entropy production is positive.  Because the system 
+	begins and ends in the same probability distribution, the average 
+	entropy production depends only on the average amount of heat 
+	transferred to the bath.  $-\langle \omega\rangle =\langle \beta 
+	Q\rangle \leq 0$.  On average over each cycle, energy is 
+	transferred through the system and into the heat bath.  (Clausius 
+	inequality.)  The total heat transferred tends to increase with 
+	each successive cycle.  When measurements are made over many 
+	cycles the entropy production will be dominated by this heat 
+	transfer and $\omega \approx -\beta Q$.  Therefore in the long 
+	time limit the fluctuation theorem, Eq.~(\ref{Eq:HeatFT}), can be 
+	approximated as
+		
+		\begin{equation}
+		 \lim_{\Delta t\rightarrow\infty} \frac{ {\mathrm P}(+\beta Q)} 
+					{{\mathrm P}(-\beta Q)} = \exp(\beta Q) .
+			\label{Eq:HeatFT}
+		\end{equation}
+		
+	\noindent Because $-\beta Q$ is the change in entropy of the 
+	bath, this heat fluctuation theorem simple ignores the 
+	relatively small, and difficult to measure microscopic entropy 
+	of the system.  This is in effect the fluctuation theorem as 
+	derived, for example, by Kurchan\cite{Kurchan98}.
+		
+	Heat distributions for the simple computer model of a 
+	nonequilibrium steady state are shown in 
+	Fig.~\ref{Fig:Heat}, and the validity of the above 
+	approximation is shown in Fig.~\ref{Fig:Ratio}.  As 
+	expected the heat fluctuation theorem, 
+	Eq.~(\ref{Eq:HeatFT}), is accurate for times much longer 
+	than the relaxation time of the system.
+	
+	Another approximation to the entropy production 
+	probability distribution can be made in this long time 
+	limit.  For long times the entropy production $\omega$ is 
+	the sum of many weakly correlated values and its 
+	distribution should be approximately Gaussian by the 
+	central limit theorem.  If the driving process is time 
+	symmetric then ${\mathrm 
+	P_F}(\omega) ={\mathrm P_R}(\omega) ={\mathrm P}(\omega)$, and the
+	entropy production distribution is further constrained by 
+	the fluctuation theorem itself.  The only Gaussians that 
+	satisfy the fluctuation theorem have a variance twice the 
+	mean, $2 \langle\omega\rangle = \left\langle 
+	(\omega -\langle\omega\rangle)^{2}\right\rangle$.  This is 
+	a version of the standard fluctuation-dissipation 
+	relation\cite{Callen51}.  The mean 
+	entropy production (dissipation) is related to the 
+	fluctuations in the entropy production.  However, we have not used the 
+	standard assumption that the system is close to 
+	equilibrium.  Instead we have assumed that the system is 
+	driven by a time symmetric process, and that the entropy 
+	production is measured over a long time period.
+
+	Gaussian approximations are shown in Figs.~\ref{Fig:Work} 
+	and~\ref{Fig:LogWork} for the work distribution of the 
+	simple computer model.  For times much longer than the 
+	relaxation time of the system these approximations are 
+	very accurate, even in the wings of the distributions.  
+	This is presumably due to the symmetry imposed by the fluctuation 
+	theorem.  For a nonsymmetric driving process this symmetry 
+	is broken, and the distributions will not necessarily satisfy 
+	the fluctuation-dissipation relation in the long time 
+	limit.  For example see Fig.~8 of 
+	Ref.~\cite{Jarzynski97b}.  Clearly these distributions 
+	will be poorly approximated by the Gaussian distributions 
+	considered here.
+
+
+	
+	\section{Summary}
+	The Gallavotti-Cohen fluctuation theorem, 
+	Eq.~(\ref{Eq:FT}), appears to be very general.  In this 
+	paper we have derived a version that is exact for finite 
+	time intervals, and which depends on the following 
+	assumptions; the system is finite and classical, and 
+	coupled to a set of baths, each characterized by a 
+	constant intensive parameter.  The dynamics are required 
+	to be stochastic, Markovian, ergodic and microscopically 
+	reversible, Eq.~(\ref{Eq:MicroRev2}), and the entropy 
+	production, define by Eq.~(\ref{Eq:EntropyProduction2}), 
+	must be odd under a time reversal.  This final condition 
+	is shown to hold for two broad classes of system, those 
+	that start in equilibrium and those in a time symmetric 
+	nonequilibrium steady state.  For the latter systems the 
+	fluctuation theorem holds for entropy productions measured 
+	over any integer number of cycles.  This generality, and 
+	the existence of the nonequilibrium work relation 
+	discussed in the introduction, suggests that other 
+	non-trivial consequences of the fluctuation theorem are 
+	awaiting study.
+	 
+
+	\section*{Acknowledgments} This work was initiated with 
+	support from the National Science Foundation, grant number 
+	CHE-9508336, and completed with support from the 
+	Department of Energy through the Chemical Science Division 
+	of Lawrence Berkeley National Laboratory.
+	%, grant number ????????.
+	  I am indebted to C.~Jarzynski for his 
+	continuing, stimulating correspondence, and to D.~Chandler 
+	for his advice and guidance.  
+	%Change grant number
+	
+%\bibliography{fluct}
+
+\begin{thebibliography}{10}
+
+\bibitem{GC95a}
+G. Gallavotti and E.~G.~D. Cohen, Phys. Rev. Lett. {\bf 74},  2694  (1995).
+
+\bibitem{GC95b}
+G. Gallavotti and E.~G.~D. Cohen, J. Stat. Phys. {\bf 80},  931  (1995).
+
+\bibitem{Gallavotti96}
+G. Gallavotti, J. Stat. Phys. {\bf 84},  899  (1996).
+
+\bibitem{Cohen97}
+E.~G.~D. Cohen, Physica A {\bf 240},  43  (1997).
+
+\bibitem{Kurchan98}
+J. Kurchan, J. Phys. A {\bf 31},  3719  (1998).
+
+\bibitem{Jarzynski97a}
+C. Jarzynski, Phys. Rev. Lett. {\bf 78},  2690  (1997).
+
+\bibitem{Jarzynski97b}
+C. Jarzynski, Phys. Rev. E. {\bf 56},  5018  (1997).
+
+\bibitem{Jarzynski98a}
+C. Jarzynski, Acta Physica Polonica B {\bf 29},  1609  (1998).
+
+\bibitem{Jarzynski98b}
+C. Jarzynski, cond-mat/9802249 (unpublished).
+
+\bibitem{Crooks98a}
+G.~E. Crooks, J. Stat. Phys. {\bf 90},  1481  (1998).
+
+\bibitem{Bennett76}
+C.~H. Bennett, J. Comp. Phys. {\bf 22},  245  (1976).
+
+\bibitem{Chandler87}
+D. Chandler, {\em Introduction to Modern Statistical Mechanics} (Oxford
+  University Press, New York, 1987).
+
+\bibitem{Straatsma92}
+T.~P. Straatsma and J.~A. McCammon, Annu. Rev. Phys. Chem. {\bf 43},  407
+  (1992).
+
+\bibitem{Frenkel96}
+D. Frenkel and B. Smit, {\em Understanding Molecular Simulation : From
+  Algorithms to Applications} (Academic Press, San Diego, 1996).
+
+\bibitem{Shannon48}
+C.~E. Shannon, Bell Syst. Tech. J. {\bf 27},  379  (1948).
+
+\bibitem{Grimmett92}
+G.~R. Grimmett and D.~R. Stirzaker, {\em Probability and Random Processes}, 2nd
+  ed. (Clarendon Press, Oxford, 1992).
+
+\bibitem{Tolman24}
+R.~C. Tolman, Phys. Rev. {\bf 23},  693  (1924).
+
+\bibitem{Tolman38}
+R.~C. Tolman, {\em The Principles of Statistical Mechanics} (Oxford University
+  Press, London, 1938), pages 163,165.
+
+\bibitem{GrootMazur69}
+S.~R. de~Groot and P. Mazur, {\em Non-equilibrium Thermodynamics}
+  (North-Holland, Amsterdam, 1962).
+
+\bibitem{Metropolis53}
+N. Metropolis {\it et~al.}, J. Chem. Phys. {\bf 21},  1087  (1953).
+
+\bibitem{Evans93}
+D.~J. Evans, E.~G.~D. Cohen, and G.~P. Morriss, Phys. Rev. Lett. {\bf 71},
+  2401  (1993).
+
+\bibitem{Callen51}
+H.~B. Callen and T.~A. Welton, Phys. Rev. {\bf 83},  34  (1951).
+
+\end{thebibliography}
+
+
+\end{document}

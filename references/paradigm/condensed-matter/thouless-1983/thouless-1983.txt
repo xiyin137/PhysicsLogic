@@ -1,0 +1,356 @@
+PHYSICAL REVIEW B                                         VOLUME 27, NUMBER 10                                                      15 MAY 1983
+
+
+                                                  Quantization       of particle transport
+
+                                                               D. J. Thouless
+                    Department     of Physics, FM-15, University of Washington, Seattle, Washington 98195
+                                                          (Received 4 February 1983)
+
+                 The integrated particle current produced by a slow periodic variation of the potential of a
+              Schrodinger equation is evaluated. It is shown that in a finite torus the integral of the
+              current over a period can vary continuously, but in an infinite periodic system with full
+              bands it must have an integer value. This quantization of particle transport is used to clas-
+              sify the energy gaps in a one-dimensional         system with competing or incommensurate
+              periods.  It is also used to rederive Prange's results for the fractional charge of a soliton.
+
+
+
+
+                I. INTRODUCTION                                                    period L. For example, we could consider a poten-
+                                                                                   tial of the form
+    In this paper the effect of an adiabatic change of
+the potential on an electron or a system of electrons                                     V(r, t)= Vp(r)+ Vi(x              y—
+                                                                                                                          vt ,z),          (2. l)
+is considered. The question that is posed is "If the
+potential is changed slowly in such a way that it re-                              where V0 and V~ have the common period L and v
+turns to its starting value in time T, is the integrated                           is small. In this case L Iv must be a multiple of T.
+current of eltx:trons across a boundary quantized?"                                The particle current integrated over the period T
+This question, which is formulated in Sec. II, is                                  gives the total number of particles transported in a
+answered negatively for electrons in a finite torus in                             period.
+Sec. III. In Sec. IV it is shown that for electrons in                                Two versions of the problem are examined. In the
+filled bands in an infinite periodic system the parti-                             first case the system is supposed to have periodic
+cle transport is quantized. This result is closely re-                             boundary conditions in x, so that the solutions satis-
+lated to our earlier work on the quantized Hall ef-                                fy
+fect in a periodic potential. ' The result may be
+                                                                                          g(x +L,y, z) =P(x,y, z)                          (2.2)
+applicable to problems of sliding charge-density
+waves in a solid, but that application is not con-
+sidered here. In Sec. V the result is used to classify                             for all times, while in the second case the system is
+the gaps in a system with competing or incommens-                                  taken to be infinite in x. In both cases the potential
+urate periodicities. In Sec. VI the problem of one-                                is taken to confine the particles close to the x axis,
+dimensional solitons is considered. ' It is shown                                  so the first case is equivalent to a torus of cir-
+how the quantization of charge transport leads to                                  cumference L, while the second case gives an infin-
+Prange's theorem for soliton charge.                                               ite one-dimensional    periodic system whose unit cell
+                                                                                   is of length L
+                                                                                      Since the potential is slowly varying the adiabatic
+            II. ADIABATIC TRANSPORT
+                    BY A POTENTIAL                                                 approximation is used for the wave functions            —in
+                                                                                   fact the validity of the adiabatic approximation is
+   In this paper the motion of particles which satisfy                             the criterion for how slow the potential variation
+the Schrodinger equation with a slowly varying                                     must be. Expansion of the wave functions in terms
+time-dependent potential V(r, t) is considered. The                                of the instantaneous        normalized     eigenfunctions
+potential is taken to be periodic both in time t with                              g~(t),  with eigenvalues  a1(t), gives the  solution close
+period T and in one of the space variables x with                                  to Pp(t) as'
+                                                                     I
+
+
+
+                                   t
+    I
+        P(t)&=exp    —(i/fi)   f       6p(t )dt       I   Vp(t) &+'&     g PJ(t)
+                                                                               I           &(&q
+                                                                                                  —&p) '&l(tJ'(t) fp(t)
+                                                                                                                 I        &                (2.3)
+                                                                         j+0
+to first order in the time derivatives, where the phase of l(p(t) is chosen in such a way that its time derivative gp
+is orthogonal to gp. To the same order the particle current density produced by the moving potential is
+
+                                                                27                 6083                   1983 The American Physical Society
+6084                                                                    D. J. THOULESS
+
+
+
+       2m .+p (ej   —ep) (~' ~  I            &       ~: 8„'   - B. ~ +(il                    ~i&       ~: B. + 8, 6
+                                                                                                                        '                          (2.4)
+
+For the problem of a torus (periodic boundary                                   conditions)     this can be integrated        over all space to get the
+current as
+                                    r
+
+
+
+                                        —«, IPo&('~                             —«,OI&,J&«,j
+              ~ X
+   &0=                                                                 &,
+                                                                            )
+                    Wp
+                       (ep —                                                —H)
+           rP                                        ~         ~
+
+                            H) '                     1(&p&+ (1(&p (ep                                                                              (2.5)
+           mL       Bx
+                                                 l                 l
+                                                                                         Bx
+
+After some manipulation
+
+
+             2mmL
+                                                          8,
+                               this can be written in terms of the Green function as
+
+
+                      f dE f f dx'      dx                    G(x, x';E)
+                                                                                  8 G(x'—
+                                                                                             , x;E),                                               (2.6)
+
+where the contour goes round the eigenvalue E'p.
+  For an infinite periodic system with filled bands Eq. (2.6) remains valid if the integration over x is restricted
+to one period and if the integration over E surrounds the energies of the filled bands only. Equation (2.5) can
+be replaced by
+
+             f2         f»(1
+                  g f dk, f~", ,
+                                         — }
+                                                 p
+                                                              &}6k
+                                                                                               . .
+                                                                        y„, &&y„. y. &+(y. y„, &(y„.
+                                                                                         l                  l
+                                                                                                                                                   (2.7)
+
+
+
+where k is the Bloch wave number, A, and p are band                                          gives the particle transfer as
+indices, f» is unity for full bands and zero for empty
+bands, and the Bloch wave functions 1(»k are nor-                                                Cp         — g 4(mA/+fan)
+                                                                                                        (A /—
+                                                                                                            m)                       2m (L/2mnA)
+malized in a unit cell.                                                                                          n =1
+
+
+         III. TRANSFER AROUND A TORUS                                                                 =(mAL lfP)z/45 .                             (3.4)
+
+   If the wave functions in Eq. (2.5) satisfy the                                               For the other states the degeneracy is broken by
+periodic boundary conditions (2.2) the integral of the                                       the potential, so that they come in pairs separated by
+current is a continuously variable quantity. This                                            an energy 2A /L The integr. al of the gradient of one
+can be shown by evaluation of the integral for spe-                                          function multiplied by the other is
+cial cases. For example, in a pure one-dimensional
+problem with a potential of the form                                                                  (4n.n IL }
+                                                                                                                   f s— nx/L)dx = 2mn/L,
+                                                                                                                        in (2m.                            —.
+    V(x, t) = —A5(x      ut)              L/u
+                                for 0& t &—                                 (3.1)                                                                  (3.5)
+an explicit expression for the Green function can be                                         so the leading term in the integral of the current is
+obtained. The qualitative nature of the result can be
+studied by taking A to be sufficiently small that per-                                           C„=+4'tfPn ImAL,                                  (3.6}
+turbation theory is applicable. The eigenfunctions                                           with the plus sign for the lower state and the minus
+can be written as P„(x —   ut), where, for the ground                                        sign for the upper state. This also depends continu-
+state,                                                                                       ously on the strength A of the potential, but diverges
+                  '~ [1+mA (x —                                                              as A goes to zero whereas (3.4) tends to zero.
+    Pp(x) =L                   —,L) /FPL)                                   (3.2)
+up to first order in A. The overlap                      of Bgp/&}x with                              IV. FILLED BANDS IN A PERIODIC
+&I}„ is given by                                                                                                  SYSTEM
+(v 2/L)(2mA/fi L)      f (x —,               L)sin(2nnx/L}d—x                                  In Eq. (2.7) it is possible to replace
+                               = —mAV 2/mA n .                              (3.3)                  [e»(k)   ez(k))      'BIBx-
+The integral of the current Jp over the period L/u                                           by (im /fP)B/dk, as might be expected from the for-
+27                                            QUANTIZATION                OF PARTICLE TRANSPORT                                         6085
+
+mal relations between x and i B/Bk, and between the                              normalized wave functions.
+commutator of x with the Hamiltonian and B/Bx.                                       There is a slightly different way of understanding
+To show this explicitly one can write                                            the integral. Rather than allowing Pk to be analytic,
+                ikx                                                              but possibly multiple-valued functions of t and k on
+     Pk =uke                                                            (4. 1)   the torus, one can make them single-valued by
+where uk satisfies periodic boundary                    conditions and           demanding       that the functions at one particular
+the equation                                                                     reference point in space be real and positive. This
+                                                                                 definition introduces singularities at those values of
+                                                                                 t, k for which P is zero at the chosen point. The in-
+                 i A — +iiik
+        1             B                             B         B
+      2m              Bx                   2m       By
+                                                         2+ Bz2                  tegral then reduces to a sum of contributions from
+                                                                                 these singularities, and it can be shown that the con-
+                                                                                 tribution of a singularity is 2ni, with a sign that
+                                    + V —e(k) uk=0.                     (4.2)
+                                                                                 depends on the sign of Im(Q~BQ/Bk) at the refer-
+                                                                                 ence point.
+From this it follows that                                                            It is also possible to change from the variable k to
+     ~~A, k
+                                                                                 the variable E =ei(k}. The integral over a period of
+              ='g (k)ui. k                                                       k becomes a contour integral over E which sur-
+                                                                                 rounds the energy band. This integral can be contin-
+                              1                                                  ued into the complex plane by restricting        PE ) to
+                + gu„k ei (k) — eq(k}
+                                                                                                                                ~
+
+
+
+
+                                                                                 those solutions that satisfy the Floquet condition
+                                                                                 with a negative real part of the exponent; (PE is
+                                —" —. a +k
+                                                                                                                                        ~
+
+
+
+
+                                                                                 then the adjoint solution with a positive real part of
+                           )&        g k        &                 ugk
+                                m                   Bx                           the exponent. The particle transfer is
+
+                                                                        (4.3)
+where g(k) is an arbitrary               real function.       With Eq.
+(4.1) this gives
+                                                                                                                                        (4.6)
+     4'i.k =t
+                 lg (k)+x)'6k
+        k                                                                           For the one-dimensional Schrodinger problem this
+                                                                                 topological invariant can be expressed in a form that
+                                                                                 is more transparent. Firstly, 1(E can only have zeros
+                                                                                 for E on the real axis, since, from the Floquet condi-
+                                    iA          &Szk                             tion, a zero at one point implies zeros at any multi-
+                                                                        (4.4)
+                                         (~               )                      ple of L from that point, and so implies a solution
+                                                                                 of the homogeneous eigenvalue problem in a system
+Substitution into Eq. (2.7) and integration over t                               of length L. Secondly, since QE ) can be construct-
+                                                                                                                ~
+
+
+
+(which eliminates the term involving the matrix ele-                             ed by integrating the Schrodinger equation from an
+ment of x) give the particle transfer as                                         arbitrarily large value X of x to small values of x
+                                                                                 and taking the limit X—      +co, the nodes of fE) ~
+
+
+
+
+                                                                                 move monotonically toward larger values of x as E
+                                                                                 is increased. This implies that Bf/Bx and BP/BE
+                                                              ~ Ak               have opposite signs at the nodes, so that if Bg/Bt
+                                                         Ak
+                                                                                 and Bg/BE have the same sign the node is moving
+                                                                                 to the right, while if they have opposite signs at a
+                                                                        (4.5)    node it is moving to the left. If the contour in Eq.
+                                                                                 (4.6) crosses the real axis at EF and at some point
+In the paper of Thouless et al. ' it was argued that                             below all the bands, then the integral is just the sum
+such an integral over two parameters in which the                                of contributions from all those values of t for which
+Hamiltonnian is periodic should give 2mi times an in-                            there is a node at the reference point of the wave
+teger, since the integral is equal to i times the                                function at Ez, the contribution is      2nifor a no—de.
+change of phase of the wave function round the per-                              moving right and +2ni for a node moving left. The
+imeter of the region of integration. The integral de-                            particle transfer C is just the net flux of nodes mov-
+fines the first Chem class of the mapping of the                                 ing through a given point at energy EF during a
+torus in tk space on the complex projective space of                             period T.
+6086                                            D. J. THOULESS                                                        27
+
+   V. COMPETING AND INCOMMENSURATE                                        VI. SOLITON CHARGES
+                PERIODS
+                                                              There are two types of discrete solitons in one-
+  This method can be used to classify the energy           dimensional systems:
+gaps of a one-dimensional  Schrodinger equation               (a) solitons such that each soliton must be suc-
+with competing periods. The potential is taken to          ceeded by some sort of antisoliton. An example of
+have the form                                              this is a domain wall in a ferroelectric polarized
+                                                           along the chain. In this example the soliton charge
+V(x)=    g V;(x/g; —rl;) with V, (x+1)=V,(x}               is just twice the component of the dipole moment
+                                                           along the chain divided by the spacing between di-
+                                                  (5. 1)   poles. There is no constraint on the value of such a
+                                                           soliton charge.
+so that g; is the period of the component i and rt;           (b) solitons which can occur in succession without
+gives its phase. In the general case, according to the     any intervening antisoliton. The solitons in polyace-
+Wigner —   von Neumann theorem, an energy gap will         tylene [(CH)~] discussed by Su, Schrieffer, and
+not close when a single parameter g; is varied con-                                    —
+                                                           Heeger are of this sort they are breaks in the al-
+tinuously, so, if the contour of integration crosses       ternating sequence of double and single bonds along
+the real axis at E~ in an energy gap, then the gap is      the chain of carbon atoms.
+characterized by an integer t; which gives the parti-         Polyacetylene does not have fractionally charged
+cle transfer when q; is increased adiabatically by un-     solitons because the molecular orbital states are oc-
+ity; this integer is given by                              cupied by two electrons. A model in which the
+                                                           magnetic field is so strong that only one spin state is
+                                                           occupied for the valence electron can be considered.
+                                                           For example, a regular chain of alternating B and Be
+                                                           atoms joined by alternating double and single bonds
+
+                              -( " ") . (5.2)
+                                                           has solitons of type (a}, as is shown in Fig. 1(a},    -
+
+
+                                                           since the soliton illustrated, with two double bonds
+                                                           on a B atom, must be succeeded either by two single
+                                                           bonds on a B atom or by two double bonds on a Be
+The path of integration may have to be shifted as rl;      atom. The B-Be pairs carry a dipole moment, so
+is varied to keep it within an energy gap.                 movement of the soliton one unit cell (two atoms) to
+   If the gap remains open for all values of the           the right, as shown in Fig. 1(b), involves a charge
+phases and if there is a lowest common multiple            transfer which is not just one electron going half a
+g=p;g; of the periods, then a uniform translation of       unit cell to the right, as the figure suggests; but also
+the whole potential by a distance g is equivalent to       there is an additional amount which depends on the
+successive translations of the rt; by p;. This gives       polarization of the bonds.
+
+        p;t;=m,                                   (5.3)
+
+where m is the total number of particles in the
+                                                                    8   —Be=8—Be=8=Be—8=Be —8
+                                                                                      (a)
+length g all the numbers in this equation are in-
+tegers. This is a generalization of Eq. (5) of Ref. 1.
+   If the gap closes for some values of the gj, the
+values of t; may depend on the other gj. A closed
+                                                                    8   —Be=8—Be=8—Be=8=Be—8
+                                                                                      (b)
+path that goes through a single-level crossing leads
+to a half-integer value of C, since the wave function
+changes sign round such a path.                                     8   —B=B—B=B=B—B=B—B=B
+   For incommensurate potentials continuity sug-                                      (c)
+gests that these relations should still hold. If the
+gap remains open for ail values of the phases, then           FIG. 1. Possible configurations for polymers with al-
+the generalization of Eq. (5.3) is                         ternating single and double bonds when the magnetic field
+                                                           is so strong that only one spin state of the valence electron
+    g   tg/gg
+                —p,                              (5.4)     is allowed. In (a) and (b) the bonds have an electric dipole
+                                                           moment that is reversed on the two sides of the soliton.
+                                                           In (c) there is no dipole moment, but the units carry a net
+where p is the average particle density.                   charge of one unit for each pair of atoms.
+27                                QUANTIZATION        OF PARTICLE TRANSPORT                                    6087
+
+   In the polyboron shown in Fig. 1(c) there is no po-       that can be considered consists of adiabatic displace-
+larization of the bonds, but there is a net charge of        ment of the soliton one unit cell to the right, fol-
+one proton on each pair of boron atoms. This soli-           lowed by uniform displacement of the whole system
+ton can be succeeded either by a similar soliton or by       one unit cell to the left. If q, is the soliton charge,
+the antisoliton with two single bonds. The results of        this process involves the displacement of a charge
+Sec. IV can be applied to such a soliton.                    q, — mN —  m' in each length L a distance a, so the
+   The potentials in which the electrons move are, of        total charge transport, which again must be an in-
+course, associated with ionic charges, so movement           teger, is
+of the potentials involves also movement of these
+ionic charges, which are multiples of the proton                 (q,     mN —m')a—/(Na   +d) = —m .
+charge and treated classically. A periodic system is         The value of this integer must, of course, be —m
+constructed which has a large number N unit cells,           since N is large. This leads to the result
+each of length a (except near the soliton) and charge
+m units, with a soliton at the end of each group of N            q, =m' —md/     a.
+unit cells. The period of the system is
+                                                             For the type (b) solitons fractional charge is only
+     L =Na+d,                                        (6.1}   possible if there is a net charge on the chain, and if
+                                                             the fractional part of the charge is equal to minus
+so that d is the length taken up by the soliton, and         the charge per unit cell multiplied by the ratio of the
+the net charge per period is Nm +m' units, so that           length taken by the soliton to the length of a unit
+m' is the extra charge associated with the soliton.          cell. These results are identical to those originally
+From the theorem of Sec. IV translation of the               derived by Prange.
+whole system by a distance L produces transport of
+an integer number of electrons (and certainly in-                            ACKNOWLEDGMENT
+volves transport of an integer number of ionic
+charges}, provided the Fermi energy lies in a band             This work was supported in part by the National
+gap, so that m and m' are integers.                          Science Foundation under Grant No. DMR-79-
+   A second type of periodic motion of the system            20785.
+
+
+
+
+~D. J. Thouless, M. Kohmoto, P. Nightingale, and M. den         munication)   for pointing this out to me. See Y.
+  Nijs, Phys. Rev. Lett. 49, 405 (1982).                       Choquet-Bruhat, C. DeWitt-Morette, and M. Dillard-
+2W. P. Su, J. R. Schrieffer, and A. J. Heeger, Phys. Rev.       Bleick, Analysis, Manifolds, and Physics, revised ed
+  Lett. 42, 1698 (1979); Phys. Rev. B 22, 2099 (1980).          (North-Holland, Amsterdam, 1982), p. 393.
+3W. P. Su and J. R. Schrieffer, Phys. Rev. Lett. 46, 741     7J. von Neumann and E. P. Wigner, Z. Phys. ~3, 467
+   (1981).                                                     (1929).
+4R. E. Prange, Phys. Rev. B 26, 991 (1982).                   G. H. Herzberg and H. C. Longuet-Higgins, Discuss.
+sA. Messiah, Qgantum Mechanics {North-Holland, Am-             Faraday Soc. 35, 77 (1963); H. C. Longuet-Higgins,
+   sterdam, 1962), Vol. II, p. 752.                            Proc. R. Soc. London, Ser. A 344, 147 (1975).
+ I wish to thank Professor T. E. Duchamp (private com-
+

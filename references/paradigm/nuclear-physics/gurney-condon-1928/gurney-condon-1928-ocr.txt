@@ -1,0 +1,78 @@
+           SEPTEMBER 22, 1928]                                                 NATURE                                                              439
+         the formule      of Planck      and       that    of W.     Wien.      It is   that with this orbit will be associated a wave-function
+         well known, from the experiments of Lummer-Prings-                             which will die away exponentially from Dto B. Again,
+         heim      and   Rubens-Kurlbaum,                 that     the    difference    corresponding    to   motion    outside   the    nucleus    along
+         between these two formule and also the validity                                BM, there will be a wave-function which will die away
+         of the Planck formula, come out the more clearly the                           exponentially from B to D. The fact that these two
+         smaller the relation v/7’, that is, the larger the tempera-                    functions overlap in the region BD means that there is
+         ture (or the excitement)           and       the larger the wave-              a small but finite probability that the particle in the
+         length.                                                                        orbit DF will escape from the nucleus along BM,
+                                           H. KoprerMANN.                               acquiring kinetic energy equal to the height of DF BM
+                                           R. LADENBURG,                                above OX, say 4 million volts.      This occurrence will
+           Kaiser Wilhelm Institut fiir physikalische                                   be spontaneous and governed solely by chance.
+                     Chemie und Elektrochemie,                                             The rate of disintegration, that is, the probability of
+                           Berlin, Dahlem,
+                                                                                        escape, depends on the amount of overlapping of the
+                                July 28.                                                wave-functions in the regions DB and FH, and this is
+                                                                                        extremely sensitive to the height to which the poten-
+                                                                                        tial curve at C rises above BDF.         By varying this
+                                                                                        height through a small range we can obtain all periods
+                                                                                        of radioactive decay from a fraction of a second,
+          Wave      Mechanics    and   Radioactive               Disintegration.        through the 10° years of uranium, to practical stabil-
+           ArrerR the exponential law in radioactive decay had                          ity. (In considering the transmutation of a molecule
+         been discovered in 1902, it soon became clear that the                         into its isomer, Hund found a similar vast range of
+         time of disintegration of an atom was independent of                           transformation    periods,     Zeit. f. P.,     43, 810;    1927.)
+         the previous history of the atom and depended solely                           If the potential curves for the interaction of an
+         on chance.     Since a nuclear particle must be held in                        a-particle with the various radioactive nuclei are
+         the nucleus by an attractive field, we must, in order to                       similar, we can obtain a qualitative understanding of
+         explain its ejection, arrange for a spontaneous change                         the Geiger-Nuttall relation between the rate of dis-
+         from an attractive to a repulsive field. It has hitherto                       integration and the range of the emitted a-particles.
+         heen necessary to postulate some special arbitrary                             For the a-particles of high energy the wave function
+         ‘instability ’ of the nucleus ; but in the following note                      for outside motion will overlap that for the inside
+                                                                                        motion more, and the rate of disintegration will be
+                                                                                        greater.
+                                                                                           Besides obtaining a general idea of the mysterious
+                                                                                        instability of the nucleus, we can visualise in this way
+                                                                                        one of the most puzzling results of recent experimental
+                                                                                        work.    An a-particle having the same range (2-7 cm.)
+                                                                                        as those emitted by uranium should, if fired directly at
+                                                                                        the uranium nucleus, penetrate its structure ; while
+                                                                                        faster a-particles should do so, even when not fired
+                                                                                        directly at the nucleus.   It was therefore disconcert-
+                                                                                        ing when, on examining the scattering of fast a-par-
+                                                                                        ticles fired at uranium, Rutherford and Chadwick
+                                         Fi@. 1.                                        (Phil. Maq., 50, 904 ; 1925) could find no indication of
+                                                                                        any departure from the inverse square laws.          But
+          itis pointed out that disintegration is a natural conse-                      from the model outlined        above, this is what would be
+          quence of the laws of quantum mechanics without any                           expected.    For if the height of BM above OX repre-
+          special hypothesis.                                                           sents the energy of the uranium a-particles, then a
+             It is well known that the failure of classical mech-                       faster particle fired at the nucleus will simply run part
+          anics in molecular events is due to the fact that the                         way up the hill ABC and return without having en-
+          wave-length associated with the particles is not small                        countered any change in the repulsive field or any
+          compared with molecular dimensions.          The wave-                        nuclear particles (which are describing orbits within
+          length associated     with a-particles is some                 10° smaller,   the region GEC).
+iw        but since the nuclear dimensions are smaller than                                The peculiar property of the wave mechanical equa-
+ the      atomic in about the same ratio, the applicability of the                      tions which finds application here has also been applied
+| be      wave mechanics would seem to be ensured.                                      to the theory of the emission of electrons from cold
+nts.        In the classical mechanics, the orbit of a moving                           metals under the action of intense fields (Oppenheimer,
+tric      particle is entirely confined to those parts of space for                     Proc. Nat. Acad. Sci., 14, 363; 1928; and Fowler
+ould      which its potential energy is less than its total energy.                     and Nordheim, Proc. Roy. Soc., A, 119, 173; 1928).
+pon-      Ifa ball be moving in a valley of potential energy and                        Ordinarily, an atom does not lose its electrons because
+and,      lave not enough energy to get over a mountain on one                          the attractive field of the atom remains attractive to
+ding      side of the valley, it must certainly stay in the valley                      all distances.  But when an intense field is applied,
+13 as     or all time, unless it acquire the deficiency in energy                       then the attractive field is reversed in sign a short
+that      somehow.       But this is not so on the quantum mech-                        distance from the atom.       This makes the resultant
+tive.     aucs.      It will always have a small but finite chance of                   potential energy curve similar to that in the diagram,
+ f of     sping through the mountain and escaping from the                              and so the atoms begin to shed their electrons.
+eous      valley,                                                                          Much has been written of the explosive violence
+iable      Jn the diagram (Fig. 1), let O represent the centre                          with which the a-particle is hurled from its place in the
+          ‘Tanucleus, and let ABCDEFG represent a simplified                            nucleus.    But from the process pictured above, one
+onse-     one-dimensional plot of the potential energy.    The                          would rather say that the a-particle slips away almest
+sor'p:     parts ABC and GHK represent the Coulomb field of                             unnoticed.
+adda:      "pulsion outside the nucleus, and the internal part                                                         Ronautp W. GURNEY.
+             DEFG represents the attractive field which holds                                                          Epw. U. Conpbon.
+ from      ‘particles in their orbits.       Let DF be an allowed orbit                    Palmer Physical Laboratory,
+  into     theenergy of which, say 4 million volts, is given by the                           Princeton University,
+pweell      right of DF above OX.     Approximately, we can say                                      July 30.
+                No. 3073, Vou. 122] -
+

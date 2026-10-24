@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Berry's 1984 geometrical-phase paper.">
+  <title>Quantal Phase Factors Accompanying Adiabatic Changes — The Logical Anatomy of Berry 1984</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 017</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Adiabatic holonomy and geometrical phase</p>
+      <h1>Quantal Phase Factors Accompanying Adiabatic Changes</h1>
+      <p class="subtitle">
+        The logical anatomy of cyclic adiabatic transport, spectral curvature,
+        degeneracy monopoles, spin interference, and the flux-line construction
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Michael V. Berry</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.Berry1984</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">A cyclically transported eigenstate acquires an observable, traversal-rate-independent geometrical phase represented by gauge-invariant spectral-curvature flux</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">6 routes · 25 semantic claims · 2 controlled approximations · 4 explicit interpretation or observation bridges · 1 independent exact flux-line construction</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization separates six routes. A quantum Hamiltonian
+          depends on external parameters and traverses a closed circuit while a
+          discrete nondegenerate level is followed slowly from an instantaneous
+          eigenstate. A controlled adiabatic calculation keeps the selected
+          level, returns the state to its initial eigenray, and separates the
+          accumulated phase into dynamical and geometrical parts. The latter is
+          independent of traversal rate; an explicit interference bridge makes
+          it observable. On a surface spanning the circuit and avoiding
+          degeneracies, differentiation of the eigenvalue equation and Stokes's
+          theorem yield a spectral curvature. The phase is both <var>i</var>
+          times the connection line integral and minus the curvature surface
+          integral. Changing the eigenvector's phase
+          convention adds a gradient to the connection but leaves the curvature,
+          its representative value, and the closed-cycle phase invariant. A
+          separate interpretive bridge reports the line-bundle holonomy picture.
+          Near an isolated two-level degeneracy, a controlled reduction produces
+          a half-monopole curvature and a phase equal to half the subtended solid
+          angle; generic Hermitian degeneracies have codimension three. In the
+          real symmetric case the degeneracy has codimension two and an
+          encircling circuit changes the eigenvector sign, whereas a
+          nonencircling circuit does not. For a spin projection in a slowly
+          varied magnetic field, the phase is projection times solid angle and
+          is independent of total spin at fixed projection. A split-beam bridge
+          equalizes dynamical phases and makes fringe contrast follow the
+          geometrical phase, retaining the distinct full-turn and partial-circuit
+          sign predictions for fermionic and bosonic projections. An independent
+          Aharonov–Bohm route transports a charged box around a confined flux
+          line through a field-free exterior region. Exact Dirac-phase
+          eigenstates give a gauge-invariant phase qΦ/ℏ, independent of
+          level and once-winding circuit; this construction need not be
+          adiabatic, and two-box interference observes its enclosed-flux
+          dependence. The final scope route states that smooth slow change
+          exponentially suppresses nonadiabatic transitions, while close level
+          approach is not necessary, isospectral circuits can have nontrivial
+          phase, degeneracies do not completely determine it, the construction
+          extends to nonquantum Hermitian wave eigenvectors, and dynamical and
+          geometrical phases remain distinct.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement,
+        dependency, equation, epistemic qualifier, and source locator in this
+        edition is taken only from <code>Berry1984.lean</code>,
+        <code>Berry1984/TwoLevelGeometry.lean</code>,
+        <code>Berry1984/SourceMap.lean</code>,
+        <code>Berry1984/Fidelity.lean</code>, and
+        <code>Berry1984/Coverage.lean</code>. The adiabatic calculation and
+        near-degeneracy reduction retain controlled-approximation status; the
+        observability and holonomy statements retain their explicit bridges.
+        Local setups, calculation contracts, and interpretation or observation
+        bridges are independent source hypotheses; only result steps apply
+        them to the selected route inputs. Equations (6) and (9) are retained
+        as explicit real/complex value equalities, not merely as a named
+        curvature-flux predicate.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#adiabatic-cycle">2 · Adiabatic cycle</a>
+      <a href="#curvature-holonomy">3 · Curvature and holonomy</a>
+      <a href="#degeneracy">4 · Degeneracy monopole</a>
+      <a href="#spin">5 · Spin application</a>
+      <a href="#aharonov-bohm">6 · Flux-line application</a>
+      <a href="#scope">7 · Scope and generality</a>
+      <a href="#boundaries">8 · Logical boundaries</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>The paper moves from cyclic phase to curvature, then branches into three physical realizations</h2>
+        </div>
+
+        <p class="lead dropcap">
+          The core route first establishes an additional phase after slow closed
+          transport. The curvature route rewrites that phase geometrically and
+          supplies gauge and representative invariance. Two dependent
+          applications then probe spectral degeneracies and spin. A third,
+          logically independent Aharonov–Bohm construction realizes the same
+          geometric structure without requiring adiabatic transport. The scope
+          route assembles all branches and prevents the vivid monopole picture
+          from being mistaken for a complete classification of geometrical phase.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy">
+            <strong>Slow closed adiabatic cycle</strong>
+            <span>selected eigenlevel · dynamical phase · additional geometrical phase · interference</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary">
+            <strong>Spectral curvature flux and holonomy</strong>
+            <span>connection integral · Stokes surface · gauge invariance · representative invariance</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-columns">
+            <div class="route-branch">
+              <div class="route-node extension">
+                <strong>Near degeneracy</strong>
+                <span>two-level reduction · half monopole · solid angle · real sign rule</span>
+              </div>
+            </div>
+            <div class="route-branch">
+              <div class="route-node mode">
+                <strong>Spinning particle</strong>
+                <span>projection times solid angle · split-beam fringe test</span>
+              </div>
+            </div>
+          </div>
+          <div class="route-independent">
+            <div class="route-node">
+              <strong>Independent Aharonov–Bohm route</strong>
+              <span>field-free box paths · exact Dirac phase · no adiabatic requirement · flux interference</span>
+            </div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary">
+            <strong>Scoped paper conclusion</strong>
+            <span>all five physical results plus explicit limits and wave-physics generality</span>
+          </div>
+          <figcaption id="route-caption">
+            Figure 1. The six source-mapped routes. Degeneracy and spin depend on
+            the curvature route; the flux-line application is independent. The
+            final scope route consumes every physical branch.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead>
+          <tbody>
+            <tr><td>Adiabatic evolution</td><td><span class="status approximation">controlled approximation</span></td><td>Requires slow transport and a nondegenerate discrete level along the circuit.</td></tr>
+            <tr><td>Interference observability</td><td><span class="status interpretation">interpretive bridge</span></td><td>Phase accumulation alone does not assert an observed fringe.</td></tr>
+            <tr><td>Spectral curvature</td><td><span class="status paper-derivation">paper calculation</span></td><td>The spanning surface must avoid degeneracies.</td></tr>
+            <tr><td>Line-bundle holonomy</td><td><span class="status interpretation">reported interpretation</span></td><td>The geometric identification is an explicit bridge.</td></tr>
+            <tr><td>Near-degeneracy reduction</td><td><span class="status approximation">controlled two-level regime</span></td><td>Local monopole behavior does not imply degeneracies determine every phase.</td></tr>
+            <tr><td>Spin and flux observations</td><td><span class="status interpretation">observation bridges</span></td><td>Each requires a specified recombination experiment.</td></tr>
+            <tr><td>Final generality assessment</td><td><span class="status interpretation">scope interpretation</span></td><td>Preserves both positive extensions and negative overclaims.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="adiabatic-cycle">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>A slowly cycled nondegenerate eigenstate returns to its ray with two phase contributions</h2>
+        </div>
+
+        <p class="lead">
+          The setup selects a quantum Hamiltonian depending on parameters, a
+          closed circuit within that domain, and a Hamiltonian returning to its
+          initial form. The spectrum is discrete and the chosen level remains
+          nondegenerate. The state begins as an instantaneous eigenstate with a
+          chosen representative, and traversal is slow enough for the adiabatic
+          approximation.
+        </p>
+
+        <div class="equation" id="eq-cycle-setup">
+          H(R(T)) = H(R(0)),
+          &nbsp; R(T)=R(0),
+          <br>discrete spectrum + nondegenerate selected level + sufficiently slow traversal.
+          <span class="condition">closed parameter circuit and controlled adiabatic regime</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>
+          The calculation keeps the state in the selected level and returns it
+          to the initial eigenray. Its total phase contains a dynamical part and
+          an additional geometrical part. The geometrical contribution depends
+          on the circuit but not the traversal rate.
+        </p>
+
+        <div class="equation" id="eq-phase-split">
+          |ψ(T)⟩ = exp[i(δ<sub>dyn</sub> + γ<sub>geom</sub>)] |ψ(0)⟩,
+          &nbsp;&nbsp; γ<sub>geom</sub> independent of traversal rate.
+          <span class="condition">eigenray return; dynamical and geometrical phases remain distinct</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>
+          A separate bridge recombines the cycled system with an uncycled
+          reference and turns the geometrical phase into an interference
+          observable. This is a logical addition to the adiabatic calculation,
+          not a synonym for phase accumulation.
+        </p>
+
+        <div class="theorem-box primary-theorem">
+          <div class="theorem-title"><span>Observable adiabatic-cycle phase theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The ten-part setup, controlled evolution calculation, and
+            interference bridge jointly establish eigenray return, both phase
+            contributions, their sum, rate independence, and interference
+            observability.
+          </p>
+          <span class="source-anchor"><code>slow_closed_transport_yields_observable_geometrical_phase</code> · Proceedings A pp. 45–47, equations (1)–(6)</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>Shared cycle-phase grounding</h3>
+          <p>
+            <code>toAdiabaticCyclePhaseContext</code> retains parameter
+            dependence, the closed path, slow transport, level transportability,
+            Hamiltonian return, both phases, and rate independence. The model is
+            output-led: the implication-valued calculation route is reconstructed
+            from the inhabited setup and three phase outputs. Before grounding,
+            <code>berry_adiabatic_setup_realizes_shared_selected_cycle_phase_setup</code>
+            maps Berry's exact slow closed-cycle setup into the shared selected
+            setup. It is then grounded in quantum adiabatic spectral theory and
+            the selected interferometric system before
+            <code>grounded_berry_cycle_phase_transfers_every_shared_claim</code>
+            transfers its claims.
+          </p>
+          <p>
+            Source provenance remains stricter than endpoint agreement.
+            <code>BerryAdiabaticCycleDerivationObtains</code> records only the
+            pp. 45-47 instantaneous-eigenstate transport and phase-separation
+            derivation. The direct theorem
+            <code>berry_spectral_inputs_realize_source_structural_cycle_phase_explanation</code>
+            combines that relation with the applicable shared route without
+            using the established endpoint or Berry's later curvature and
+            interference arguments. A shared countermodel shows that the
+            common cycle-phase result alone does not recover this source.
+          </p>
+        </div>
+      </section>
+
+      <section id="curvature-holonomy">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>The phase is a connection integral and a gauge-invariant spectral-curvature flux</h2>
+        </div>
+
+        <p class="lead">
+          A surface spans the closed circuit without crossing a degeneracy of the
+          selected level. The calculation derives the connection line integral,
+          differentiates the eigenvalue equation through off-diagonal states,
+          applies Stokes's theorem, and expresses the resulting curvature in
+          spectral and eigenstate data.
+        </p>
+
+        <div class="equation" id="eq-curvature-flux">
+          γ<sub>n</sub>(C) = i ∮<sub>C</sub>
+          ⟨n(R)|∇<sub>R</sub>n(R)⟩ · dR
+          = − ∬<sub>S</sub> dS · V<sub>n</sub>(R),
+          &nbsp;&nbsp; ∂S=C,
+          &nbsp; S avoids degeneracies.
+          <span class="condition"><code>PrintedEquationsSixAndNinePhaseFormula</code>; imported line- and surface-integral values retain equations (6) and (9)</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>
+          Changing the phase convention of an instantaneous eigenvector changes
+          the connection by a gradient. It does not change the spectral
+          curvature. Phase-related representatives lie in one gauge orbit and
+          yield the same selected curvature value. Away from degeneracies the
+          curvature is divergence free, the choice of spanning surface does not
+          change the phase, and in higher-dimensional parameter spaces the phase
+          is represented by a two-form.
+        </p>
+
+        <div class="equation" id="eq-gauge">
+          |n(R)⟩ → e<sup>iχ(R)</sup>|n(R)⟩,
+          &nbsp; 𝒜 → 𝒜 + ∇χ,
+          &nbsp; ℱ → ℱ,
+          &nbsp; γ(C) → γ(C).
+          <span class="condition">connection gauge change; curvature, representative value, and closed-cycle flux invariant</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box primary-theorem">
+          <div class="theorem-title"><span>Gauge-invariant curvature-flux theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The surface setup and spectral calculation yield the line integral,
+            spectral curvature, flux representation, connection transformation,
+            curvature and representative invariance, common gauge orbit, surface
+            independence, and higher-dimensional two-form. A separate bridge
+            supplies the reported line-bundle holonomy interpretation. The
+            checked result separately consumes the retained printed phase
+            formula.
+          </p>
+          <span class="source-anchor"><code>curvature_calculation_retains_printed_equations_six_and_nine</code> · <code>spectral_calculation_yields_gauge_invariant_curvature_flux</code> · Proceedings A pp. 47–48, equations (6)–(10) and Appendix A</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>Shared holonomy semantics</h3>
+          <p>
+            The shared adiabatic-holonomy model distinguishes phase
+            representation, gauge orbit, representative invariance, and physical
+            significance. The paper's spectral calculation realizes the first
+            three; the interference bridge realizes significance. Separate
+            setup-bounded grounding connects the exact model and inhabited
+            adiabatic cycle to the spectral theory and physical interferometric
+            system without consuming either calculation or significance. The
+            checked adapter constructs the output-led result
+            <code>berry_routes_exhibit_nonvacuous_shared_adiabatic_holonomy</code>,
+            where the complete slow-cycle setup, both invariant routes,
+            representative-independent curvature, and interference significance
+            hold at one model.
+          </p>
+          <p>
+            The ordinary theorem
+            <code>berry_holonomy_route_realizes_structural_adiabatic_holonomy_explanation</code>
+            explains the selected holonomy directly from raw adiabatic,
+            curvature, and interference inputs. The stronger source
+            constraint is not an endpoint label.
+            <code>BerryAdiabaticHolonomyDerivation</code>, at constructor
+            <code>instantaneousEigenstateSpectralCurvatureAndInterference</code>,
+            is realized by <code>BerryAdiabaticHolonomyDerivationObtains</code>
+            only from the raw adiabatic setup and evolution, curvature setup
+            and calculation, and interference bridge. The route theorem
+            <code>berry_holonomy_source_derivation_makes_shared_route_applicable</code>
+            and source explanation theorem
+            <code>berry_holonomy_source_derivation_realizes_source_structural_adiabatic_holonomy_explanation</code>
+            therefore preserve the pp. 45–48 spectral derivation without using
+            an established shared result.
+          </p>
+        </div>
+      </section>
+
+      <section id="degeneracy">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>An isolated two-level degeneracy acts locally as a half-strength monopole</h2>
+        </div>
+
+        <p class="lead">
+          The controlled setup selects a circuit near an isolated two-state
+          degeneracy and separately a circuit of real symmetric Hamiltonians.
+          Linearization produces the standard two-by-two Hermitian form. Generic
+          Hermitian degeneracies have codimension three and generate a
+          half-monopole curvature.
+        </p>
+
+        <div class="equation" id="eq-half-monopole">
+          H(R)=½[[Z, X−iY], [X+iY, −Z]], &nbsp;&nbsp; E<sub>±</sub>=±R/2,
+          <br>V<sub>±</sub>(R)=±R/(2R<sup>3</sup>),
+          &nbsp;&nbsp; exp(iγ<sub>±</sub>)=exp(∓iΩ/2).
+          <span class="condition">equations (12), (13), (17), and (18); phase retained as a factor, not a chosen logarithm branch</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>
+          For real symmetric Hamiltonians, the degeneracy has codimension two.
+          If the circuit encircles it, the eigenvector returns with the minus-one
+          phase; if it does not, it returns with the plus-one phase.
+        </p>
+
+        <div class="equation" id="eq-real-sign">
+          real circuit encircles degeneracy &nbsp;⟹&nbsp; phase = −1;
+          <br>real circuit does not encircle degeneracy &nbsp;⟹&nbsp; phase = +1.
+          <span class="condition">real-wavefunction sign rule; codimension two</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Two-level degeneracy theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The setup and calculation retain the selected matrix, energy, monopole, phase-factor, and real-sign package before establishing surface-modulo-solid-angle independence, both codimension statements, and both conditional real-circuit sign rules.</p>
+          <span class="source-anchor"><code>two_level_calculation_retains_printed_formula_package</code> · <code>two_level_reduction_yields_monopole_phase_and_real_sign_rule</code> · Proceedings A pp. 48–50, equations (11)–(19)</span>
+        </div>
+
+        <h3>Actual operator geometry</h3>
+        <p id="berry-canonical-operator-scope">The canonical reduced Hamiltonian now has checked Hermitian spectral projectors and actual parameter derivatives. The selected paper result binds them to its coordinates, matrix entries, energies, and curvature readout. The general-system two-level approximation, physical adiabatic evolution, and arbitrary-surface integration remain separate inputs.</p>
+        <div class="equation" id="eq-berry-spectral-projectors">
+          R=sqrt(X<sup>2</sup>+Y<sup>2</sup>+Z<sup>2</sup>) &gt; 0,
+          &nbsp; P<sub>+</sub>=I/2+H/R, &nbsp; P<sub>-</sub>=I-P<sub>+</sub>,
+          <br>P<sub>&plusmn;</sub><sup>2</sup>=P<sub>&plusmn;</sub>,
+          &nbsp; tr(P<sub>&plusmn;</sub>)=1, &nbsp; HP<sub>&plusmn;</sub>=(&plusmn;R/2)P<sub>&plusmn;</sub>.
+          <span class="condition">nonzero complementary Hermitian projectors of the actual canonical matrix</span>
+        </div>
+        <div class="equation" id="eq-berry-actual-spectral-curvature">
+          d<sub>i</sub>H=&sigma;<sub>i</sub>/2,
+          <br>V<sub>+,k</sub>=Im tr(P<sub>+</sub>d<sub>i</sub>H P<sub>-</sub>d<sub>j</sub>H-P<sub>+</sub>d<sub>j</sub>H P<sub>-</sub>d<sub>i</sub>H)/R<sup>2</sup>=R<sub>k</sub>/(2R<sup>3</sup>).
+          <span class="condition">cyclic (i,j,k); derivatives are computed from the same Hamiltonian entries</span>
+        </div>
+        <div class="equation" id="eq-berry-real-circuit-eigenframes">
+          R(a)=(sin(2a),0,cos(2a)), &nbsp; 0&le;a&le;&pi;,
+          <br>v(a)=(cos(a),sin(a)), &nbsp; v(&pi;)=-v(0), &nbsp; i&lang;v,v'&rang;=0,
+          <br>u(a)=(cos(a)+i sin(a))v(a), &nbsp; u(&pi;)=u(0), &nbsp; i&lang;u,u'&rang;=-1,
+          <br>exp(i&int;<sub>0</sub><sup>&pi;</sup>(-1) da)=-1.
+          <span class="condition">both frames are normalized eigenstates of the same Hamiltonian and represent the same ray</span>
+        </div>
+        <p id="berry-eigenframe-scope">A returned eigenray need not be a returned eigenvector. Zero connection in the nonperiodic real frame does not imply a trivial phase in a periodic frame. This canonical circuit does not construct a globally single-valued eigenvector on all punctured parameter space.</p>
+        <p id="berry-geometry-boundaries">Twelve fidelity boundaries include the eigenvector/ray distinction, the periodic-frame condition, failure of an idempotent projector at degeneracy despite trace one, swapped eigenvalue assignments, and an unmatched curvature readout despite the correct spectrum.</p>
+        <div class="equation" id="eq-berry-operator-readout-deduction">
+          HP<sub>&plusmn;</sub>=E<sub>&plusmn;</sub>P<sub>&plusmn;</sub>,
+          &nbsp; c<sub>&plusmn;</sub>R<sub>k</sub>=Im tr(P<sub>&plusmn;</sub>d<sub>i</sub>H P<sub>&mp;</sub>d<sub>j</sub>H-P<sub>&plusmn;</sub>d<sub>j</sub>H P<sub>&mp;</sub>d<sub>i</sub>H)/(E<sub>+</sub>-E<sub>-</sub>)<sup>2</sup>
+          <br>&rArr; E<sub>&plusmn;</sub>=&plusmn;R/2, &nbsp; E<sub>+</sub>-E<sub>-</sub>=R,
+          &nbsp; c<sub>&plusmn;</sub>=&plusmn;1/(2R<sup>3</sup>).
+          <span class="condition">canonical matrix, computed R&gt;0, trace-one projectors, and matched actual spectral readouts; cyclic (i,j,k)</span>
+        </div>
+        <p id="berry-operator-readout-scope">The raw source route supplies eigenvalue equations and spectral trace readouts, not the finished energy or curvature formulas. Positive computed radius supplies a nonzero coordinate needed to identify the radial coefficient. Physical two-level reduction and the phase-integration/sign inputs in equations (18)-(19) remain separate.</p>
+        <div class="equation" id="eq-berry-independent-off-axis-client">
+          (X,Y,Z)=(3,4,12), &nbsp; R=13, &nbsp; v=(25,3+4i),
+          <br>&lang;v,v&rang;=650, &nbsp; Hv=(13/2)v, &nbsp; V<sub>+</sub>=(3,4,12)/4394.
+          <span class="condition">independently constructed off-axis client; no production countermodel witnesses</span>
+        </div>
+        <p id="berry-independent-readout-scope">The independent readout computes both curvature coefficients from spectral traces divided by its nonzero X coordinate. The public operator-input deduction recovers +1/4394 and -1/4394. Its supplied phase values do not prove surface integration or physical adiabatic evolution.</p>
+      </section>
+
+      <section id="spin">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>A spin projection sees a monopole whose phase is read by split-beam interference</h2>
+        </div>
+
+        <p class="lead">
+          The spin Hamiltonian is linear in a magnetic field. A selected spin
+          projection remains an instantaneous eigenstate while the field follows
+          a slow closed circuit. The zero-field point is a multiplet degeneracy,
+          and the calculation assigns a monopole strength fixed by the selected
+          projection.
+        </p>
+
+        <div class="equation" id="eq-spin-phase">
+          E<sub>n</sub>(B)=κℏBn, &nbsp;&nbsp; V<sub>n</sub>(B)=nB/B<sup>3</sup>,
+          <br>exp(iγ<sub>n</sub>)=exp(−inΩ),
+          &nbsp;&nbsp; I(θ)=cos<sup>2</sup>(nπ(1−cos θ)).
+          <span class="condition">equations (21), (26), (27), and (28); dependence is on projection n, not total spin s</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>
+          A full turn changes sign for a half-integer projection and preserves it
+          for an integer projection, while a partial circuit can also change the
+          sign of a bosonic projection. The observation bridge splits the beam
+          into cycled and uncycled arms, equalizes magnetic-field magnitudes and
+          dynamical phases, calibrates propagation phase at zero solid angle, and
+          makes fringe contrast follow the geometrical phase.
+        </p>
+
+        <div class="theorem-box primary-theorem">
+          <div class="theorem-title"><span>Spin geometrical-phase theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The spin setup, monopole calculation, and split-beam bridge jointly
+            retain the selected energy, curvature, phase-factor, and contrast
+            package, then establish total-spin independence at fixed projection,
+            fermionic and bosonic sign rules, equal dynamical phases, and the
+            fringe-contrast readout.
+          </p>
+          <span class="source-anchor"><code>spin_calculation_retains_printed_formula_package</code> · <code>spin_monopole_calculation_yields_statistics_independent_phase_test</code> · Proceedings A pp. 50–52, equations (20)–(28)</span>
+        </div>
+      </section>
+
+      <section id="aharonov-bohm">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>A transported charged box realizes the Aharonov–Bohm phase in a field-free region</h2>
+        </div>
+
+        <p class="lead">
+          The independent flux-line route prepares coherent transported and
+          reference alternatives of a charged quantum box. Both paths lie in an
+          exterior region excluding the flux line; the magnetic field is
+          supported on the line and vanishes throughout that region. The two
+          paths compose a once-winding circuit enclosing the flux, and a vector
+          potential is defined on the accessible region.
+        </p>
+
+        <div class="equation" id="eq-ab-circulation">
+          B = 0 along both box paths,
+          &nbsp;&nbsp; ∮<sub>C</sub> A·dl = Φ<sub>enclosed</sub>,
+          &nbsp;&nbsp; C winds once around the excluded flux line.
+          <span class="condition">field-free accessible region with nontrivial enclosed flux</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>
+          The calculation constructs an exact Dirac-phase eigenstate, finds the
+          box energy independent of position, and obtains the flux-coupling
+          phase. Electromagnetically gauge-related vector potentials give the
+          same closed-loop phase. The result is independent of energy level and
+          of the particular once-winding circuit, uses single-valued
+          wavefunctions, and does not require adiabatic transport.
+        </p>
+
+        <div class="equation" id="eq-ab-phase">
+          ⟨n(R)|∇<sub>R</sub>n(R)⟩=−iqA(R)/ℏ,
+          <br>γ<sub>AB</sub>=(q/ℏ)∮<sub>C</sub>A·dR=qΦ/ℏ,
+          &nbsp;&nbsp; γ<sub>AB</sub> gauge invariant,
+          level independent, and once-winding-circuit independent.
+          <span class="condition">equations (34)–(35); exact transported-box construction, no adiabatic approximation required</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>
+          A separate observation bridge recombines particles from transported
+          and reference boxes. Their interference observes the phase and depends
+          on the enclosed flux.
+        </p>
+
+        <div class="theorem-box primary-theorem">
+          <div class="theorem-title"><span>Transported-box Aharonov–Bohm theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The fifteen-part field-free setup, exact phase calculation, and
+            two-box interference bridge retain the circulation, connection,
+            and charge–flux formula package, then yield gauge invariance, level
+            and circuit independence, nonadiabatic validity, single-valuedness,
+            and observable flux-dependent interference.
+          </p>
+          <span class="source-anchor"><code>transported_box_calculation_retains_printed_formula_package</code> · <code>transported_box_yields_aharonov_bohm_geometrical_phase</code> · Proceedings A pp. 52–54, equations (30)–(35)</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>Shared field-free magnetic interference</h3>
+          <p>
+            The paper's paths, excluded support, vanishing accessible-region
+            field, coherent alternatives, gauge-invariant phase, and recombination
+            realize the shared field-free interference model.
+            <code>transported_box_setup_realizes_shared_selected_field_free_setup</code>
+            maps the physical box setup into the shared setup used by route
+            assembly and grounding. Grounding connects it to quantum spectral
+            theory and the selected interferometric system without consuming a
+            phase or interference calculation. The output-led established result
+            stores the realized setup and outputs and reconstructs its route.
+            <code>BerryFieldFreeInterferenceDerivationObtains</code> separately
+            records the exact single-valued Dirac-phase box construction,
+            including the fact that it need not be adiabatic. The theorem
+            <code>berry_field_free_source_derivation_makes_shared_route_applicable</code>
+            reconstructs the common route from that source, and
+            <code>berry_transported_box_inputs_realize_source_structural_field_free_magnetic_interference_explanation</code>
+            preserves this provenance instead of identifying it with the
+            Aharonov–Bohm split-beam derivation.
+          </p>
+        </div>
+      </section>
+
+      <section id="scope">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>The final scope is broader than near-degeneracy physics and narrower than a universal topological slogan</h2>
+        </div>
+
+        <p class="lead">
+          The scope assessment is a conjunction of eight statements, including
+          three explicit negations. It is part of the source-mapped conclusion,
+          not optional commentary.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete scope assessment</caption>
+          <thead><tr><th>Statement</th><th>Logical role</th></tr></thead>
+          <tbody>
+            <tr><td>Smooth slow change suppresses nonadiabatic transitions exponentially.</td><td>Strengthens the controlled adiabatic regime.</td></tr>
+            <tr><td>A close approach to another level is not necessary for nontrivial phase.</td><td>Blocks a near-degeneracy-only reading.</td></tr>
+            <tr><td>An isospectral circuit can have nontrivial phase.</td><td>Shows eigenvalue change is not required.</td></tr>
+            <tr><td>Degeneracies do not completely determine geometrical phase.</td><td>Limits the monopole interpretation.</td></tr>
+            <tr><td>The selected optical wave system is not quantum mechanical.</td><td>Marks a nonquantum application.</td></tr>
+            <tr><td>The construction applies to Hermitian wave eigenvectors.</td><td>Extends the mathematics beyond quantum systems.</td></tr>
+            <tr><td>An optical-mode sign change is predicted.</td><td>Gives the wider wave-physics consequence.</td></tr>
+            <tr><td>Dynamical and geometrical phases are distinct.</td><td>Preserves the paper's central decomposition.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="theorem-box primary-theorem">
+          <div class="theorem-title"><span>Scoped geometrical-phase conclusion</span><span class="status deduction">Lean checked</span></div>
+          <p>The final theorem conjoins the complete adiabatic, curvature, degeneracy, spin, Aharonov–Bohm, and eight-part scope results without weakening their assumptions or upgrading their bridges.</p>
+          <span class="source-anchor"><code>paper_routes_and_scope_yield_scoped_geometrical_phase_conclusion</code> · Proceedings A pp. 54–56</span>
+        </div>
+      </section>
+
+      <section id="boundaries">
+        <div class="section-head">
+          <span class="section-number">08</span>
+          <h2>Six distinctions prevent the geometrical phase from becoming an overbroad slogan</h2>
+        </div>
+
+        <table>
+          <caption class="table-caption">Encoded result versus stronger statement not licensed</caption>
+          <thead><tr><th>Encoded result</th><th>Not thereby established</th></tr></thead>
+          <tbody>
+            <tr><td>A slow nondegenerate closed cycle carries an additional phase.</td><td>The adiabatic approximation is exact at arbitrary traversal rate.</td></tr>
+            <tr><td>The connection changes by a gradient under phase convention.</td><td>The connection itself is gauge invariant.</td></tr>
+            <tr><td>The curvature and closed-cycle phase are gauge invariant.</td><td>A chosen eigenvector representative is physically privileged.</td></tr>
+            <tr><td>A two-level degeneracy has local monopole form.</td><td>Every nontrivial phase requires a close degeneracy or is completely determined by degeneracies.</td></tr>
+            <tr><td>A spin phase is projection times solid angle.</td><td>Only fermions can undergo a sign change; partial bosonic circuits may also do so.</td></tr>
+            <tr><td>The exact transported-box phase is geometrical.</td><td>That particular Aharonov–Bohm construction requires slow adiabatic transport.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note warning">
+          <h3>Observation and interpretation remain explicit</h3>
+          <p>
+            The general phase, spin phase, and box phase each require their own
+            interference bridge. The line-bundle holonomy is separately reported
+            as an interpretation. Lean checks the deductions conditional on those
+            bridges; it does not conflate formal phase accumulation with an
+            observed fringe or with a geometric interpretation.
+          </p>
+        </div>
+      </section>
+
+      <div class="appendix-break" role="separator" aria-label="Appendices">
+        <span>Appendices</span>
+      </div>
+
+      <section id="concept-guide" class="appendix-section" data-concept-definition>
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Linked concepts and notation</h2>
+        </div>
+
+        <p class="concept-intro">
+          Linked terms lead to their controlling paper-local definition,
+          theorem, or equation. Approximation, gauge, representative, and
+          observation qualifications are retained.
+        </p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-adiabatic-cycle">
+            <h3>Adiabatic cycle</h3>
+            <p>A closed parameter circuit along which a discrete nondegenerate level is followed slowly from an instantaneous eigenstate.</p>
+            <span class="source-anchor"><code>AdiabaticCycleSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-geometrical-phase">
+            <h3>Geometrical phase</h3>
+            <p>The circuit-dependent, traversal-rate-independent contribution additional to the dynamical phase after eigenray return.</p>
+            <span class="source-anchor"><code>AdiabaticCycleResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-interference-bridge">
+            <h3>Interference observability bridge</h3>
+            <p>The explicit implication from accumulated geometrical phase to a recombination experiment that can observe it.</p>
+            <span class="source-anchor"><code>InterferenceBridge</code></span>
+          </article>
+          <article class="concept-entry" id="concept-connection">
+            <h3>Berry connection</h3>
+            <p>The phase-convention-dependent local quantity whose closed line integral gives the geometrical phase.</p>
+            <span class="source-anchor"><code>connectionLineIntegralDerived</code></span>
+          </article>
+          <article class="concept-entry" id="concept-curvature">
+            <h3>Spectral curvature</h3>
+            <p>The gauge- and representative-invariant spectral quantity whose flux through a spanning surface gives the phase.</p>
+            <span class="source-anchor"><code>CurvatureCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-gauge-orbit">
+            <h3>Representative gauge orbit</h3>
+            <p>The class of phase-related instantaneous eigenvectors that all yield one selected spectral-curvature value.</p>
+            <span class="source-anchor"><code>SelectedCurvatureRepresentativesShareGaugeOrbit</code></span>
+          </article>
+          <article class="concept-entry" id="concept-holonomy">
+            <h3>Line-bundle holonomy</h3>
+            <p>The reported interpretation of the cyclic phase as holonomy and the spectral two-form as curvature.</p>
+            <span class="source-anchor"><code>HolonomyInterpretationBridge</code></span>
+          </article>
+          <article class="concept-entry" id="concept-half-monopole">
+            <h3>Half-monopole degeneracy</h3>
+            <p>The local curvature form obtained from the controlled two-level Hermitian reduction near an isolated degeneracy.</p>
+            <span class="source-anchor"><code>DegeneracyCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-real-sign">
+            <h3>Real-circuit sign rule</h3>
+            <p>The minus-one phase for an encircling real symmetric circuit and plus-one phase for a nonencircling circuit.</p>
+            <span class="source-anchor"><code>DegeneracyResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-spin-phase">
+            <h3>Spin geometrical phase</h3>
+            <p>The selected spin projection multiplied by the solid angle of the magnetic-field circuit.</p>
+            <span class="source-anchor"><code>SpinCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-spin-observation">
+            <h3>Split-beam spin observation</h3>
+            <p>The cycled/uncycled-arm experiment with equal dynamical phases and fringe contrast following the spin phase.</p>
+            <span class="source-anchor"><code>SpinObservationBridge</code></span>
+          </article>
+          <article class="concept-entry" id="concept-field-free-region">
+            <h3>Field-free accessible region</h3>
+            <p>The exterior box-path region excluding the flux line, where the confined magnetic field vanishes but the circuit encloses flux.</p>
+            <span class="source-anchor"><code>AharonovBohmSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-ab-phase">
+            <h3>Transported-box Aharonov–Bohm phase</h3>
+            <p>The exact gauge-invariant charge-times-flux-over-ℏ phase, independent of box level and once-winding path.</p>
+            <span class="source-anchor"><code>AharonovBohmResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-nonadiabatic-exactness">
+            <h3>Nonadiabatic exact flux-line construction</h3>
+            <p>The explicit statement that the transported-box Dirac-phase construction need not satisfy the adiabatic approximation.</p>
+            <span class="source-anchor"><code>transportNeedNotBeAdiabaticForThisConstruction</code></span>
+          </article>
+          <article class="concept-entry" id="concept-scope">
+            <h3>Geometrical-phase scope</h3>
+            <p>The eight-part assessment covering suppression, isospectral phases, limits of degeneracy explanations, wave generality, and phase distinction.</p>
+            <span class="source-anchor"><code>ScopeAssessment</code></span>
+          </article>
+          <article class="concept-entry" id="concept-grounding">
+            <h3>Theory/model/world grounding</h3>
+            <p>Explicit interpretations connecting cycle, holonomy, and field-free interference models to quantum spectral theory and the selected interferometric system.</p>
+            <span class="source-anchor"><code>toAdiabaticHolonomyInterpretation</code></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares six routes and twenty-two semantic atoms.
+          Coverage interprets every atom and certifies each route from its
+          declared dependencies.
+        </p>
+
+        <p>
+          Local setup propositions introduce only the physical conditions of
+          their own stage. The curvature, degeneracy, and spin certificates
+          extract the earlier result they use from a certified predecessor
+          route, and the final scope certificate extracts all five substantive
+          outputs before assembling the paper conclusion.
+        </p>
+
+        <p>
+          The source graph does not pretend that an implication-valued
+          calculation or interpretive bridge was derived from the setup it
+          later consumes. Those contracts are independent hypotheses, and each
+          result step explicitly applies the appropriate contract to its local
+          setup and any certified predecessor output.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Dependencies</th><th>Principal output</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Adiabatic cycle</td><td>—</td><td>Observable traversal-rate-independent geometrical phase</td><td><span class="status approximation">physical setup, controlled calculation, interference bridge</span></td></tr>
+            <tr><td>Curvature flux</td><td>Adiabatic cycle</td><td>Gauge-invariant curvature flux and holonomy</td><td><span class="status interpretation">paper calculation plus reported interpretation</span></td></tr>
+            <tr><td>Near degeneracy</td><td>Curvature flux</td><td>Half-monopole, solid-angle phase, real sign rule</td><td><span class="status approximation">controlled two-level reduction</span></td></tr>
+            <tr><td>Spinning particle</td><td>Curvature flux</td><td>Projection phase and split-beam predictions</td><td><span class="status interpretation">calculation plus observation bridge</span></td></tr>
+            <tr><td>Aharonov–Bohm</td><td>—</td><td>Exact field-free flux phase and interference</td><td><span class="status interpretation">physical setup, exact calculation, observation bridge</span></td></tr>
+            <tr><td>Scope</td><td>Degeneracy, spin, Aharonov–Bohm</td><td>Complete scoped paper conclusion</td><td><span class="status interpretation">qualification and generality assessment</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Adiabatic route · <code>adiabatic_cycle_route_is_semantically_realized</code></summary><div>Certifies the full slow-cycle setup, controlled phase calculation, interference bridge, and established cycle result.</div></details>
+        <details><summary>Curvature route · <code>curvature_flux_route_is_semantically_realized</code></summary><div>Extracts the adiabatic result from its certified route, then certifies the local surface setup, spectral calculation, <code>retainPrintedPhaseFormula</code> step, holonomy bridge, and complete curvature result.</div></details>
+        <details><summary>Degeneracy route · <code>near_degeneracy_route_is_semantically_realized</code></summary><div>Extracts the curvature result from its certified route, then certifies the local two-level setup, monopole calculation, <code>retainPrintedDegeneracyFormula</code> step, codimensions, and real sign rules.</div></details>
+        <details><summary>Spin route · <code>spinning_particle_route_is_semantically_realized</code></summary><div>Extracts the curvature result from its certified route, then certifies the local spin setup, phase calculation, <code>retainPrintedSpinFormula</code> step, observation bridge, and statistics-sensitive sign predictions.</div></details>
+        <details><summary>Flux-line route · <code>aharonov_bohm_route_is_semantically_realized</code></summary><div>Independently certifies the field-free setup, exact Dirac-phase calculation, <code>retainPrintedAharonovBohmFormula</code> step, observation bridge, and full Aharonov–Bohm result.</div></details>
+        <details><summary>Scope route · <code>scope_route_is_semantically_realized</code></summary><div>Extracts all five physical branch outputs from their certificates, keeps the scope assessment local, and certifies the complete conjunction.</div></details>
+
+        <div class="logic-note">
+          <h3>Exhaustive coverage and inherited status</h3>
+          <p>
+            <code>route_semantic_realization_is_exhaustive</code> covers all six
+            route identifiers. Dedicated source-map theorems prove that the
+            routes have the exact predecessor graph, local setups and scope
+            remain independent hypotheses, calculation and interpretation
+            contracts remain independent hypotheses, and result steps apply
+            the selected inputs and contracts. <code>printed_phase_formula_is_retained_from_exact_curvature_inputs</code> fixes the exact curvature formula edge, while <code>downstream_formula_packages_are_retained_from_exact_inputs</code> fixes the two-level, spin, and transported-box formula edges. Further theorems prove that the
+            adiabatic result retains both controlled-approximation and
+            interference ancestry, the curvature result retains the reported
+            holonomy interpretation, the spin result retains its observation
+            bridge, and the scoped conclusion retains the interpretive assessment.
+            The audits also check that curvature descendants consume certified
+            predecessors through <code>dependent_routes_consume_certified_predecessor_outputs</code>,
+            that the scope assessment is local, and that the
+            scoped conclusion depends on every route output.
+            <code>named_curvature_flux_does_not_supply_printed_phase_formula</code>
+            keeps the connection-line-integral phase and nonzero curvature
+            flux while falsifying the surface-flux equality. The downstream countermodels
+            <code>named_two_level_reduction_does_not_supply_printed_formulas</code>,
+            <code>named_spin_phase_does_not_supply_printed_formulas</code>, and
+            <code>named_transport_box_phase_does_not_supply_printed_formulas</code>
+            keep the positive-domain Hermitian matrix, spin monopole and
+            phase data, or nonzero transported-box flux and its
+            circulation-phase relation while separately falsifying the
+            missing radius/energy, energy, or circulation-flux equality in
+            equations (12)–(19), (21), (26)–(28), and (30), (34)–(35).
+          </p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>
+          M. V. Berry, <em>Quantal phase factors accompanying adiabatic
+          changes</em>, Proceedings of the Royal Society A 392 (1984), 45–57.
+          All page, equation, and appendix locators above are stored in
+          <code>SourceMap.lean</code>.
+        </p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (67)</h3>
+            <p class="identifier-run"><code>canonical_entries_identify_the_actual_hamiltonian</code><span aria-hidden="true"> · </span><code>actual_eigenvalue_readouts_derive_equation_thirteen</code><span aria-hidden="true"> · </span><code>actual_spectral_curvature_readouts_derive_equation_seventeen</code><span aria-hidden="true"> · </span><code>operator_calculation_derives_the_printed_formula_package</code><span aria-hidden="true"> · </span><code>equation_thirteen_energy_gap_equals_radius</code><span aria-hidden="true"> · </span><code>equation_seventeen_curvature_coefficients_are_opposite</code><span aria-hidden="true"> · </span><code>equation_nineteen_real_phase_factors_are_distinct</code><span aria-hidden="true"> · </span><code>named_two_level_reduction_does_not_supply_printed_formulas</code><span aria-hidden="true"> · </span><code>axis_readout_is_canonical</code><span aria-hidden="true"> · </span><code>axis_readout_has_actual_eigenvalues</code><span aria-hidden="true"> · </span><code>branch_swapping_keeps_the_spectrum_but_not_the_selected_eigenprojectors</code><span aria-hidden="true"> · </span><code>the_actual_spectrum_does_not_identify_an_unmatched_curvature_readout</code><span aria-hidden="true"> · </span><code>zero_projection_has_zero_energy</code><span aria-hidden="true"> · </span><code>zero_projection_has_zero_curvature_coefficient</code><span aria-hidden="true"> · </span><code>named_spin_phase_does_not_supply_printed_formulas</code><span aria-hidden="true"> · </span><code>equation_thirty_and_circulation_phase_force_flux_phase</code><span aria-hidden="true"> · </span><code>named_transport_box_phase_does_not_supply_printed_formulas</code><span aria-hidden="true"> · </span><code>the_selected_operator_calculation_derives_printed_formulas</code><span aria-hidden="true"> · </span><code>the_selected_two_level_formulas_realize_actual_operator_geometry</code><span aria-hidden="true"> · </span><code>adiabatic_cycle_phase_model_retains_exact_paper_semantics</code><span aria-hidden="true"> · </span><code>adiabatic_holonomy_model_retains_exact_paper_semantics</code><span aria-hidden="true"> · </span><code>berry_adiabatic_setup_realizes_shared_selected_cycle_phase_setup</code><span aria-hidden="true"> · </span><code>slow_closed_transport_yields_observable_geometrical_phase</code><span aria-hidden="true"> · </span><code>berry_adiabatic_inputs_make_shared_cycle_phase_route_applicable</code><span aria-hidden="true"> · </span><code>berry_adiabatic_route_realizes_shared_cycle_phase</code><span aria-hidden="true"> · </span><code>berry_adiabatic_route_exhibits_nonvacuous_shared_cycle_phase</code><span aria-hidden="true"> · </span><code>berry_adiabatic_route_realizes_structural_cycle_phase_explanation</code><span aria-hidden="true"> · </span><code>berry_spectral_inputs_realize_source_structural_cycle_phase_explanation</code><span aria-hidden="true"> · </span><code>established_berry_cycle_phase_realizes_every_shared_claim</code><span aria-hidden="true"> · </span><code>berry_cycle_phase_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>berry_adiabatic_route_establishes_theory_model_grounded_cycle_phase</code><span aria-hidden="true"> · </span><code>grounded_berry_cycle_phase_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>curvature_calculation_retains_printed_equations_six_and_nine</code><span aria-hidden="true"> · </span><code>spectral_calculation_yields_gauge_invariant_curvature_flux</code><span aria-hidden="true"> · </span><code>spectral_curvature_calculation_realizes_shared_representation_semantics</code><span aria-hidden="true"> · </span><code>interference_observability_realizes_shared_significance_bridge</code><span aria-hidden="true"> · </span><code>adiabatic_cycle_setup_realizes_shared_holonomy_setup</code><span aria-hidden="true"> · </span><code>berry_inputs_make_shared_holonomy_route_applicable</code><span aria-hidden="true"> · </span><code>berry_holonomy_source_derivation_makes_shared_route_applicable</code><span aria-hidden="true"> · </span><code>berry_holonomy_route_realizes_structural_adiabatic_holonomy_explanation</code><span aria-hidden="true"> · </span><code>berry_holonomy_source_derivation_realizes_source_structural_adiabatic_holonomy_explanation</code><span aria-hidden="true"> · </span><code>berry_routes_realize_shared_adiabatic_holonomy</code><span aria-hidden="true"> · </span><code>berry_routes_exhibit_nonvacuous_shared_adiabatic_holonomy</code><span aria-hidden="true"> · </span><code>established_berry_holonomy_realizes_every_shared_claim</code><span aria-hidden="true"> · </span><code>berry_holonomy_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>berry_routes_establish_theory_model_grounded_adiabatic_holonomy</code><span aria-hidden="true"> · </span><code>berry_routes_transfer_every_shared_holonomy_claim</code><span aria-hidden="true"> · </span><code>two_level_calculation_retains_printed_formula_package</code><span aria-hidden="true"> · </span><code>two_level_reduction_yields_monopole_phase_and_real_sign_rule</code><span aria-hidden="true"> · </span><code>spin_calculation_retains_printed_formula_package</code><span aria-hidden="true"> · </span><code>spin_monopole_calculation_yields_statistics_independent_phase_test</code><span aria-hidden="true"> · </span><code>transported_box_calculation_retains_printed_formula_package</code><span aria-hidden="true"> · </span><code>transported_box_yields_aharonov_bohm_geometrical_phase</code><span aria-hidden="true"> · </span><code>field_free_magnetic_interference_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>transported_box_setup_realizes_shared_selected_field_free_setup</code><span aria-hidden="true"> · </span><code>transported_box_inputs_make_shared_field_free_route_applicable</code><span aria-hidden="true"> · </span><code>berry_field_free_source_derivation_makes_shared_route_applicable</code><span aria-hidden="true"> · </span><code>berry_transported_box_inputs_realize_source_structural_field_free_magnetic_interference_explanation</code><span aria-hidden="true"> · </span><code>transported_box_realizes_shared_field_free_magnetic_interference</code><span aria-hidden="true"> · </span><code>transported_box_exhibits_nonvacuous_shared_field_free_interference</code><span aria-hidden="true"> · </span><code>transported_box_realizes_nonvacuous_gauge_phase_covariance</code><span aria-hidden="true"> · </span><code>transported_box_realizes_representative_independent_interferometric_flux_phase</code><span aria-hidden="true"> · </span><code>transported_box_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>transported_box_establishes_grounded_shared_field_free_interference</code><span aria-hidden="true"> · </span><code>grounded_transported_box_interference_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>paper_routes_and_scope_yield_scoped_geometrical_phase_conclusion</code><span aria-hidden="true"> · </span><code>named_curvature_flux_does_not_supply_printed_phase_formula</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (9)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>adiabatic_cycle_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>curvature_flux_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>near_degeneracy_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>spinning_particle_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>aharonov_bohm_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (18)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>local_setups_and_scope_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>calculation_and_interpretation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>printed_phase_formula_is_retained_from_exact_curvature_inputs</code><span aria-hidden="true"> · </span><code>downstream_formula_packages_are_retained_from_exact_inputs</code><span aria-hidden="true"> · </span><code>result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>adiabatic_result_retains_controlled_approximation</code><span aria-hidden="true"> · </span><code>adiabatic_result_retains_interference_interpretation</code><span aria-hidden="true"> · </span><code>spin_result_retains_observation_bridge</code><span aria-hidden="true"> · </span><code>curvature_result_retains_reported_holonomy_interpretation</code><span aria-hidden="true"> · </span><code>curvature_descendants_depend_on_certified_predecessors</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>scope_assessment_is_local_to_the_qualification_stage</code><span aria-hidden="true"> · </span><code>scoped_conclusion_depends_on_every_route_output</code><span aria-hidden="true"> · </span><code>scoped_conclusion_retains_interpretive_scope_assessment</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (25)</h3>
+            <p class="identifier-run"><code>adiabaticSetup</code><span aria-hidden="true"> · </span><code>adiabaticCalculation</code><span aria-hidden="true"> · </span><code>interferenceBridge</code><span aria-hidden="true"> · </span><code>adiabaticResult</code><span aria-hidden="true"> · </span><code>curvatureSetup</code><span aria-hidden="true"> · </span><code>curvatureCalculation</code><span aria-hidden="true"> · </span><code>printedEquationsSixAndNinePhaseFormula</code><span aria-hidden="true"> · </span><code>holonomyInterpretationBridge</code><span aria-hidden="true"> · </span><code>curvatureResult</code><span aria-hidden="true"> · </span><code>degeneracySetup</code><span aria-hidden="true"> · </span><code>degeneracyCalculation</code><span aria-hidden="true"> · </span><code>printedTwoLevelDegeneracyFormulaPackage</code><span aria-hidden="true"> · </span><code>degeneracyResult</code><span aria-hidden="true"> · </span><code>spinSetup</code><span aria-hidden="true"> · </span><code>spinCalculation</code><span aria-hidden="true"> · </span><code>printedSpinFormulaPackage</code><span aria-hidden="true"> · </span><code>spinObservationBridge</code><span aria-hidden="true"> · </span><code>spinResult</code><span aria-hidden="true"> · </span><code>aharonovBohmSetup</code><span aria-hidden="true"> · </span><code>aharonovBohmCalculation</code><span aria-hidden="true"> · </span><code>printedTransportedBoxFluxFormulaPackage</code><span aria-hidden="true"> · </span><code>aharonovBohmObservationBridge</code><span aria-hidden="true"> · </span><code>aharonovBohmResult</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>scopedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (25)</h3>
+            <p class="identifier-run"><code>adiabaticSetup</code><span aria-hidden="true"> · </span><code>adiabaticCalculation</code><span aria-hidden="true"> · </span><code>interferenceBridge</code><span aria-hidden="true"> · </span><code>adiabaticResult</code><span aria-hidden="true"> · </span><code>curvatureSetup</code><span aria-hidden="true"> · </span><code>curvatureCalculation</code><span aria-hidden="true"> · </span><code>phaseFormula</code><span aria-hidden="true"> · </span><code>holonomyInterpretationBridge</code><span aria-hidden="true"> · </span><code>curvatureResult</code><span aria-hidden="true"> · </span><code>degeneracySetup</code><span aria-hidden="true"> · </span><code>degeneracyCalculation</code><span aria-hidden="true"> · </span><code>degeneracyFormula</code><span aria-hidden="true"> · </span><code>degeneracyResult</code><span aria-hidden="true"> · </span><code>spinSetup</code><span aria-hidden="true"> · </span><code>spinCalculation</code><span aria-hidden="true"> · </span><code>spinFormula</code><span aria-hidden="true"> · </span><code>spinObservationBridge</code><span aria-hidden="true"> · </span><code>spinResult</code><span aria-hidden="true"> · </span><code>aharonovBohmSetup</code><span aria-hidden="true"> · </span><code>aharonovBohmCalculation</code><span aria-hidden="true"> · </span><code>aharonovBohmFormula</code><span aria-hidden="true"> · </span><code>aharonovBohmObservationBridge</code><span aria-hidden="true"> · </span><code>aharonovBohmResult</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>scopedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (25)</h3>
+            <p class="identifier-run"><code>stateAdiabaticSetup</code><span aria-hidden="true"> · </span><code>supplyAdiabaticCalculation</code><span aria-hidden="true"> · </span><code>stateInterferenceBridge</code><span aria-hidden="true"> · </span><code>deriveAdiabaticResult</code><span aria-hidden="true"> · </span><code>stateCurvatureSetup</code><span aria-hidden="true"> · </span><code>supplyCurvatureCalculation</code><span aria-hidden="true"> · </span><code>retainPrintedPhaseFormula</code><span aria-hidden="true"> · </span><code>stateHolonomyInterpretationBridge</code><span aria-hidden="true"> · </span><code>deriveCurvatureResult</code><span aria-hidden="true"> · </span><code>stateDegeneracySetup</code><span aria-hidden="true"> · </span><code>supplyDegeneracyCalculation</code><span aria-hidden="true"> · </span><code>retainPrintedDegeneracyFormula</code><span aria-hidden="true"> · </span><code>deriveDegeneracyResult</code><span aria-hidden="true"> · </span><code>stateSpinSetup</code><span aria-hidden="true"> · </span><code>supplySpinCalculation</code><span aria-hidden="true"> · </span><code>retainPrintedSpinFormula</code><span aria-hidden="true"> · </span><code>stateSpinObservationBridge</code><span aria-hidden="true"> · </span><code>deriveSpinResult</code><span aria-hidden="true"> · </span><code>stateAharonovBohmSetup</code><span aria-hidden="true"> · </span><code>supplyAharonovBohmCalculation</code><span aria-hidden="true"> · </span><code>retainPrintedAharonovBohmFormula</code><span aria-hidden="true"> · </span><code>stateAharonovBohmObservationBridge</code><span aria-hidden="true"> · </span><code>deriveAharonovBohmResult</code><span aria-hidden="true"> · </span><code>stateScopeAssessment</code><span aria-hidden="true"> · </span><code>deriveScopedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (6)</h3>
+            <p class="identifier-run"><code>adiabaticCycle</code><span aria-hidden="true"> · </span><code>curvatureFlux</code><span aria-hidden="true"> · </span><code>nearDegeneracy</code><span aria-hidden="true"> · </span><code>spinningParticle</code><span aria-hidden="true"> · </span><code>aharonovBohm</code><span aria-hidden="true"> · </span><code>scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (6)</h3>
+            <p class="identifier-run"><code>adiabaticEvolution</code><span aria-hidden="true"> · </span><code>spectralCurvature</code><span aria-hidden="true"> · </span><code>twoLevelReduction</code><span aria-hidden="true"> · </span><code>magneticSpinApplication</code><span aria-hidden="true"> · </span><code>fluxLineApplication</code><span aria-hidden="true"> · </span><code>qualificationAndGenerality</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="adiabaticCycle">
+        <h3 data-route-field="identifier"><code>adiabaticCycle</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>adiabaticEvolution</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateAdiabaticSetup</code>, <code>supplyAdiabaticCalculation</code>, <code>stateInterferenceBridge</code>, <code>deriveAdiabaticResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>adiabaticSetup</code>, <code>adiabaticCalculation</code>, <code>interferenceBridge</code>, <code>adiabaticResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="curvatureFlux">
+        <h3 data-route-field="identifier"><code>curvatureFlux</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>spectralCurvature</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>adiabaticCycle</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCurvatureSetup</code>, <code>supplyCurvatureCalculation</code>, <code>retainPrintedPhaseFormula</code>, <code>stateHolonomyInterpretationBridge</code>, <code>deriveCurvatureResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>curvatureSetup</code>, <code>curvatureCalculation</code>, <code>phaseFormula</code>, <code>holonomyInterpretationBridge</code>, <code>curvatureResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="nearDegeneracy">
+        <h3 data-route-field="identifier"><code>nearDegeneracy</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>twoLevelReduction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>curvatureFlux</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDegeneracySetup</code>, <code>supplyDegeneracyCalculation</code>, <code>retainPrintedDegeneracyFormula</code>, <code>deriveDegeneracyResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>degeneracySetup</code>, <code>degeneracyCalculation</code>, <code>degeneracyFormula</code>, <code>degeneracyResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="spinningParticle">
+        <h3 data-route-field="identifier"><code>spinningParticle</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>magneticSpinApplication</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>curvatureFlux</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSpinSetup</code>, <code>supplySpinCalculation</code>, <code>retainPrintedSpinFormula</code>, <code>stateSpinObservationBridge</code>, <code>deriveSpinResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>spinSetup</code>, <code>spinCalculation</code>, <code>spinFormula</code>, <code>spinObservationBridge</code>, <code>spinResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="aharonovBohm">
+        <h3 data-route-field="identifier"><code>aharonovBohm</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>fluxLineApplication</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateAharonovBohmSetup</code>, <code>supplyAharonovBohmCalculation</code>, <code>retainPrintedAharonovBohmFormula</code>, <code>stateAharonovBohmObservationBridge</code>, <code>deriveAharonovBohmResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>aharonovBohmSetup</code>, <code>aharonovBohmCalculation</code>, <code>aharonovBohmFormula</code>, <code>aharonovBohmObservationBridge</code>, <code>aharonovBohmResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scope">
+        <h3 data-route-field="identifier"><code>scope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualificationAndGenerality</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>nearDegeneracy</code>, <code>spinningParticle</code>, <code>aharonovBohm</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScopeAssessment</code>, <code>deriveScopedConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopeAssessment</code>, <code>scopedConclusion</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong>
+      This edition translates proposition-valued Lean content into expository
+      physics prose while preserving route boundaries and epistemic qualifiers.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/Berry1984.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/Berry1984/TwoLevelGeometry.lean">Canonical operator and eigenframe geometry</a>
+        <a href="../../PhysicsLogic/Papers/Berry1984/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/Berry1984/Coverage.lean">Coverage proof</a>
+        <a href="../../PhysicsLogic/Papers/Berry1984/Fidelity.lean">Independent fidelity certificate</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>
+    ← Return to reading
+  </button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-adiabatic-cycle","label":"Regime: adiabatic cycle","terms":["adiabatic cycle","slow closed adiabatic cycle","controlled adiabatic regime"]},
+      {"target":"concept-geometrical-phase","label":"Concept: geometrical phase","terms":["geometrical phase","geometric phase","traversal-rate-independent geometrical phase"]},
+      {"target":"concept-interference-bridge","label":"Bridge: interference observability","terms":["interference observability bridge","interference bridge","recombination experiment"]},
+      {"target":"concept-connection","label":"Concept: Berry connection","terms":["Berry connection","connection line integral","connection gauge change"]},
+      {"target":"concept-curvature","label":"Concept: spectral curvature","terms":["spectral curvature","curvature flux","spectral-curvature flux"]},
+      {"target":"concept-gauge-orbit","label":"Concept: representative gauge orbit","terms":["representative gauge orbit","phase-related representatives","representative invariance"]},
+      {"target":"concept-holonomy","label":"Interpretation: line-bundle holonomy","terms":["line-bundle holonomy","holonomy interpretation","holonomy"]},
+      {"target":"concept-half-monopole","label":"Approximation: half monopole","terms":["half-monopole degeneracy","half-monopole curvature","half monopole"]},
+      {"target":"concept-real-sign","label":"Result: real-circuit sign rule","terms":["real-circuit sign rule","real sign rule","real-wavefunction sign rule"]},
+      {"target":"concept-spin-phase","label":"Application: spin phase","terms":["spin geometrical phase","spin phase","projection times solid angle"]},
+      {"target":"concept-spin-observation","label":"Bridge: split-beam observation","terms":["split-beam spin observation","split-beam bridge","split-beam interference"]},
+      {"target":"concept-field-free-region","label":"Setup: field-free region","terms":["field-free accessible region","field-free exterior region","accessible region"]},
+      {"target":"concept-ab-phase","label":"Application: Aharonov–Bohm phase","terms":["transported-box Aharonov–Bohm phase","Aharonov–Bohm phase","flux-coupling phase"]},
+      {"target":"concept-nonadiabatic-exactness","label":"Scope: exact nonadiabatic construction","terms":["nonadiabatic exact flux-line construction","does not require adiabatic transport","no adiabatic approximation required"]},
+      {"target":"concept-scope","label":"Scope: geometrical phase","terms":["geometrical-phase scope","scope assessment","eight-part scope"]},
+      {"target":"concept-grounding","label":"Concept: theory/model/world grounding","terms":["theory/model/world grounding","shared cycle-phase grounding","shared holonomy semantics"]},
+      {"target":"eq-cycle-setup","label":"Equation 1: adiabatic setup","terms":["closed parameter circuit","nondegenerate selected level"]},
+      {"target":"eq-phase-split","label":"Equation 2: phase split","terms":["dynamical phase","eigenray return"]},
+      {"target":"eq-curvature-flux","label":"Equation 3: curvature flux","terms":["Stokes surface formula","spanning surface"]},
+      {"target":"eq-gauge","label":"Equation 4: gauge behavior","terms":["phase convention","curvature gauge invariant"]},
+      {"target":"eq-half-monopole","label":"Equation 5: half-solid-angle phase","terms":["two-level reduction","full solid angle"]},
+      {"target":"eq-real-sign","label":"Equation 6: real sign","terms":["encircling real circuit","nonencircling real circuit"]},
+      {"target":"eq-spin-phase","label":"Equation 7: spin phase","terms":["magnetic-field solid angle","total spin at fixed projection"]},
+      {"target":"eq-ab-circulation","label":"Equation 8: field-free circulation","terms":["once-winding circuit","confined magnetic field"]},
+      {"target":"eq-ab-phase","label":"Equation 9: flux phase","terms":["charge-times-flux","level independent"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

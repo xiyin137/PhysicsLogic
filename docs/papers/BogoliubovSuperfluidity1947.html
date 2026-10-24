@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A source-faithful reconstruction of the formal physics logic encoded in the PhysicsLogic treatment of Bogoliubov's 1947 theory of superfluidity.">
+  <title>On the Theory of Superfluidity - The Logical Anatomy of Bogoliubov 1947</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 022</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Quantum fluids</p>
+      <h1>On the Theory of Superfluidity</h1>
+      <p class="subtitle">
+        From the exact many-body starting point to collective excitations,
+        depletion, dilute-gas scattering, and the qualified real-liquid scope
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> N. Bogolubov</span>
+        <span><strong>Source:</strong> Journal of Physics USSR 11 (1947), 23-32</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.BogoliubovSuperfluidity1947</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">13 routes · 25 source atoms · 25 claims and steps · 15 independent fidelity boundaries</span>
+        </div>
+        <div>
+          <span class="meta-label">Shared extraction</span>
+          <span class="meta-value">Only the selected excitation threshold and frictionless-motion chain is projected to the shared subthreshold-stability component</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The formalization parses Bogoliubov's calculation as a dependency
+          graph rather than as one assumed quasiparticle spectrum. The exact
+          Hamiltonian and condensate setup precede an interaction-sign
+          restriction, weak-excitation linearization, canonical
+          diagonalization, and two spectral limits. Equilibrium occupations
+          then yield a positive energy-per-momentum threshold. One descendant
+          gives stationary frictionless relative motion; another gives the
+          molecular momentum distribution and depletion criterion. Only after
+          that criterion does the paper propose replacing the Born kernel by
+          exact zero-density pair scattering, calculate dilute-gas
+          thermodynamics, compare repulsion and attraction, and discuss a
+          semi-phenomenological extension to a real liquid.
+        </p>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#starting-point">Microscopic starting point and stability</a></li>
+        <li><a href="#quasiparticles">Linearization, diagonalization, and spectrum</a></li>
+        <li><a href="#threshold">Threshold and frictionless motion</a></li>
+        <li><a href="#distribution">Momentum distribution and validity</a></li>
+        <li><a href="#extension">Pair scattering and real-liquid scope</a></li>
+        <li><a href="#shared">Shared-framework boundary</a></li>
+        <li><a href="#formal-ledger">Formal route and identifier ledger</a></li>
+      </ol>
+    </nav>
+
+    <main id="article">
+      <section id="starting-point">
+        <div class="section-head">
+          <span class="section-number">1</span>
+          <h2>Microscopic starting point and stability</h2>
+        </div>
+
+        <p>
+          The first route fixes identical bosons in a macroscopic volume, an
+          exact kinetic-plus-pair-potential Hamiltonian, its second-quantized
+          representation and commutation rules, the momentum basis, and the
+          thermodynamic limit at fixed density. The condensate rest frame and
+          macroscopic zero-momentum occupation are selected separately from
+          the assumptions of weak interaction and weak excitation.
+        </p>
+
+        <div class="logic-note">
+          <h3>Equation (1) is not yet the approximation</h3>
+          <p>
+            <code>MicroscopicSetup</code> records the exact starting equation
+            and the regime selections. It does not contain the stability
+            result, linearized equations, or diagonal spectrum.
+          </p>
+        </div>
+
+        <p>
+          The next route analyzes the sign of the zero-momentum Fourier
+          transform in the frequency formula. The positive sign is retained as
+          the condition for a real selected spectrum. The opposite sign is
+          recorded as a long-wavelength instability, and the selected
+          positivity condition is related to thermodynamic stability. Lean
+          applies the independent
+          <code>InteractionStabilityCalculation</code> only after the
+          microscopic setup has been certified.
+        </p>
+      </section>
+
+      <section id="quasiparticles">
+        <div class="section-head">
+          <span class="section-number">2</span>
+          <h2>Linearization, diagonalization, and spectrum</h2>
+        </div>
+
+        <p>
+          Bogoliubov first splits the condensate and fluctuation fields, treats
+          the macroscopically occupied condensate operators as numbers, and
+          omits second and higher powers of the fluctuation correction. This
+          produces the retained linear equations and their collective positive
+          frequency branch. The formal result
+          <code>EstablishedLinearizedDynamics</code> therefore still carries
+          the certified stability result and the controlled approximation that
+          produced it.
+        </p>
+
+        <div class="logic-note">
+          <h3>Equation (6') remains an equation</h3>
+          <p>
+            <code>PrintedCollectiveSpectrumFormulaAt</code> retains the
+            selected mass, condensate density, interaction Fourier transform,
+            and positive square-root branch for every nonnegative momentum
+            magnitude:
+            <code>T(f) = |f|^2 / (2m)</code> and
+            <code>E(f) = sqrt(2 T(f) (N0 / V) v(f) + T(f)^2)</code>.
+            <code>LinearizedDynamicsCalculation</code> must return this
+            value-level formula and a separate bridge from it to the named
+            spectrum predicates. The reduced countermodel
+            <code>named_linearized_dynamics_does_not_supply_printed_collective_spectrum</code>
+            retains positive mass, density, nonzero momentum, the kinetic
+            relation, and a positive radicand while assigning an incorrect
+            square-root energy. Partial linearized data are therefore not by
+            themselves the printed physics.
+          </p>
+        </div>
+
+        <p>
+          A distinct canonical route then performs the linear transformation,
+          preserves the bosonic commutation relation, and diagonalizes the
+          retained Hamiltonian. Its energy is separated into a ground-state
+          term and independent bosonic quasiparticle excitations. Their
+          noninteraction is explicitly tied to the omitted higher-order terms;
+          it is not asserted as an exact microscopic ontology.
+        </p>
+
+        <p>
+          Only a further asymptotic route identifies the linear sound branch at
+          low momentum, the molecular kinetic-energy limit at high momentum,
+          and continuity between them. Small-momentum quasiparticles are
+          phonons, while the continuous branch does not support a separate
+          phonon-roton species division. The compatibility theorem
+          <code>weak_interaction_approximation_establishes_collective_quasiparticle_spectrum</code>
+          composes these four stages without erasing them from the source map.
+        </p>
+      </section>
+
+      <section id="threshold">
+        <div class="section-head">
+          <span class="section-number">3</span>
+          <h2>Threshold and frictionless relative motion</h2>
+        </div>
+
+        <p>
+          The total molecular momentum equals the quasiparticle total momentum,
+          so the latter is conserved. Quasiparticle number is not conserved;
+          residual interactions can create, destroy, and equilibrate the
+          excitations omitted from the ideal retained Hamiltonian. The
+          equilibrium occupation law and positivity of all occupations impose
+          a bound on the velocity parameter. Continuity and positivity of the
+          excitation-energy-to-momentum ratio give a strictly positive minimum.
+        </p>
+
+        <p>
+          The motion route changes between the condensate and quasiparticle-gas
+          rest frames. Below the calculated threshold, selected moving-frame
+          excitation creation cannot lower energy, the associated momentum
+          transfer and dissipation channel is absent, and the relative motion
+          is stationary and force-free in equilibrium. The formal conclusion
+          is deliberately selected-channel frictionlessness, not absence of
+          every possible dissipative process.
+        </p>
+      </section>
+
+      <section id="distribution">
+        <div class="section-head">
+          <span class="section-number">4</span>
+          <h2>Molecular momentum distribution and validity</h2>
+        </div>
+
+        <p>
+          Equations (19)-(28) are represented by their own route. A normalized
+          molecular momentum distribution is related to quasiparticle
+          occupations by comparing expectation values and applying the inverse
+          canonical transformation. At zero temperature the result has a
+          zero-momentum delta weight equal to the condensate fraction and a
+          continuous nonzero-momentum component equal to the depletion.
+        </p>
+
+        <p>
+          The depletion formula alone does not show that the approximation is
+          valid. Equation (29) supplies a further scope calculation: depletion
+          must be small, the dimensionless weak-coupling inequalities must
+          hold, finite temperature must stay low, and the original weak-potential
+          approximation cannot represent hard short-range repulsion. This
+          open validity assessment is inherited by the complete result.
+        </p>
+      </section>
+
+      <section id="extension">
+        <div class="section-head">
+          <span class="section-number">5</span>
+          <h2>Exact pair scattering and qualified extension</h2>
+        </div>
+
+        <p>
+          The paper identifies the Fourier-transformed potential as the Born
+          approximation to a binary-collision amplitude and proposes replacing
+          it by the exact zero-density two-body scattering solution with its
+          asymptotic boundary condition. Within this proposed dilute finite-radius
+          extension, the low-momentum spectrum remains linear, and leading
+          free-energy and virial-pressure calculations recover the equivalence
+          between the superfluidity condition and thermodynamic stability.
+        </p>
+
+        <p>
+          The hard-sphere example is a separate descendant. It gives a positive
+          repulsive contribution; adding a weak attraction outside the hard
+          core lowers the effective interaction. Thus repulsion encourages and
+          attraction hinders the condition in this model. The final real-liquid
+          route is also separate: it retains Bogoliubov's proposal but records
+          that it requires semi-phenomenological nonequilibrium free-energy
+          concepts and is not an exact microscopic derivation.
+        </p>
+      </section>
+
+      <section id="shared">
+        <div class="section-head">
+          <span class="section-number">6</span>
+          <h2>Shared-framework boundary</h2>
+        </div>
+
+        <p>
+          The existing adapter projects only the selected collective spectrum,
+          positive threshold, subthreshold moving-energy calculation, absent
+          selected transfer channel, and frictionless interpretation. The
+          microscopic Hamiltonian, transformation, distribution, depletion,
+          scattering, hard-core, attraction, and real-liquid routes remain
+          paper-local. <code>subthreshold_excitation_model_retains_paper_semantics</code>
+          checks the exact selected model. Grounding additionally consumes
+          <code>SelectedQuasiparticleSubthresholdSetup</code>, which realizes
+          the collective spectrum and actual subthreshold condensate-gas
+          motion, but not the positive-threshold or no-dissipation outputs.
+          The shared established endpoint stores direct outputs and
+          reconstructs its implication-valued route contracts.
+        </p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Source-sensitive microscopic weak-gas route</span><span class="status deduction">Lean checked before terminal results</span></div><p><code>bogoliubov_source_inputs_make_shared_subthreshold_route_applicable</code> executes the microscopic setup, interaction-stability selection, linearization, canonical diagonalization, spectral asymptotics, equilibrium threshold, and selected relative-motion calculation once. The ordinary and stronger explanation theorems consume that checked route. The stronger theorem also proves <code>bogoliubovSubthresholdExcitationDerivationObtains</code> for the typed microscopic weak-gas diagonalization and equilibrium-threshold derivation, then realizes the source-sensitive structural explanation. It consumes neither <code>EstablishedFrictionlessMotion</code>, a shared established or nonvacuous endpoint, nor the ordinary explanation. The molecular-distribution branch and later extensions remain outside this path.</p><span class="source-anchor"><code>weak_gas_diagonalization_realizes_source_structural_frictionless_motion_explanation</code> · Journal of Physics USSR pp. 22–29</span></div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Formal route inventory</h2>
+        </div>
+
+        <table>
+          <caption class="table-caption">Thirteen certified routes</caption>
+          <thead><tr><th>Route</th><th>Direct predecessor</th><th>Principal output</th></tr></thead>
+          <tbody>
+            <tr><td>Microscopic setup</td><td>None</td><td>Exact starting point and selected regime</td></tr>
+            <tr><td>Interaction stability</td><td>Microscopic setup</td><td>Stable zero-mode interaction class</td></tr>
+            <tr><td>Linearized dynamics</td><td>Interaction stability</td><td>Collective positive linearized spectrum</td></tr>
+            <tr><td>Canonical diagonalization</td><td>Linearized dynamics</td><td>Diagonal bosonic quasiparticles</td></tr>
+            <tr><td>Spectral asymptotics</td><td>Canonical diagonalization</td><td>Continuous phonon-to-molecular branch</td></tr>
+            <tr><td>Equilibrium threshold</td><td>Spectral asymptotics</td><td>Positive energy-per-momentum bound</td></tr>
+            <tr><td>Frictionless motion</td><td>Equilibrium threshold</td><td>Selected stationary force-free relative motion</td></tr>
+            <tr><td>Molecular momentum distribution</td><td>Equilibrium threshold</td><td>Condensate delta weight and depletion continuum</td></tr>
+            <tr><td>Approximation scope</td><td>Molecular distribution</td><td>Small-depletion and weak-coupling limits</td></tr>
+            <tr><td>Binary-collision extension</td><td>Stability and scope</td><td>Exact-pair dilute-gas replacement</td></tr>
+            <tr><td>Hard-core assessment</td><td>Binary extension</td><td>Repulsion/attraction comparison</td></tr>
+            <tr><td>Real-liquid scope</td><td>Binary extension</td><td>Semi-phenomenological qualification</td></tr>
+            <tr><td>Complete scoped result</td><td>Four terminal branches</td><td>Qualified paper-level synthesis</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Selected formal non-implications</h3>
+        <p>The summary counts the independent Lean fidelity inventory. This table illustrates selected paper-local or shared-framework witnesses; it does not define that inventory.</p>
+        <p>The finite witnesses keep the weak-gas and condensate domain, interaction and equation residuals, positive quasiparticle energy with a nonzero number change, the nonzero-momentum spectrum radicand, occupation and molecular-count data, finite depletion, separate dissipation channels, and the distinct pair-scattering, hard-core, and real-liquid extension residuals visible.</p>
+        <table>
+          <thead><tr><th>Available result</th><th>Conclusion not supplied</th></tr></thead>
+          <tbody>
+            <tr><td>Microscopic setup</td><td>Diagonal spectrum</td></tr>
+            <tr><td>Interaction stability</td><td>Linearized equations</td></tr>
+            <tr><td>Positive kinetic/radicand data</td><td>Printed square-root collective spectrum</td></tr>
+            <tr><td>Linearized dynamics</td><td>Canonical diagonalization</td></tr>
+            <tr><td>Canonical diagonalization</td><td>Spectral asymptotics</td></tr>
+            <tr><td>Quasiparticle spectrum</td><td>Equilibrium occupations</td></tr>
+            <tr><td>Positive quasiparticle energy</td><td>Quasiparticle-number conservation</td></tr>
+            <tr><td>Equilibrium threshold</td><td>Frictionless motion</td></tr>
+            <tr><td>Equilibrium threshold</td><td>Molecular depletion distribution</td></tr>
+            <tr><td>Molecular distribution</td><td>Small depletion</td></tr>
+            <tr><td>Original approximation scope</td><td>Exact pair-scattering problem</td></tr>
+            <tr><td>Binary extension</td><td>Hard-core force assessment</td></tr>
+            <tr><td>Binary extension</td><td>Real-liquid proposal</td></tr>
+            <tr><td>Selected-channel stability</td><td>Universal absence of dissipation</td></tr>
+            <tr><td>Semi-phenomenological proposal</td><td>Exact microscopic real-liquid derivation</td></tr>
+          </tbody>
+        </table>
+
+        <p>
+          The source map records exact page and equation locators for every
+          claim and step. <code>routes_have_exact_predecessor_graph</code>,
+          <code>calculation_contracts_are_independent_hypotheses</code>, and
+          <code>dependent_routes_consume_certified_predecessor_outputs</code>
+          audit the dependency structure. The coverage theorem
+          <code>route_semantic_realization_is_exhaustive</code> covers all
+          thirteen route constructors.
+        </p>
+      </section>
+
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> This ledger lists every public theorem and every constructor of the five source-map vocabularies. It introduces no additional physical claim.</p>
+
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (41)</h3>
+            <p class="identifier-run"><code>positive_zero_mode_interaction_establishes_stable_spectrum_regime</code><span aria-hidden="true"> · </span><code>weak_excitation_truncation_establishes_linearized_dynamics</code><span aria-hidden="true"> · </span><code>linearized_dynamics_retains_printed_collective_spectrum_formula</code><span aria-hidden="true"> · </span><code>canonical_transformation_establishes_diagonal_quasiparticles</code><span aria-hidden="true"> · </span><code>diagonal_quasiparticles_establish_full_spectral_asymptotics</code><span aria-hidden="true"> · </span><code>weak_interaction_approximation_establishes_collective_quasiparticle_spectrum</code><span aria-hidden="true"> · </span><code>equilibrium_distribution_establishes_positive_relative_velocity_threshold</code><span aria-hidden="true"> · </span><code>subthreshold_condensate_motion_is_stationary_and_frictionless</code><span aria-hidden="true"> · </span><code>established_frictionless_motion_exposes_selected_setup</code><span aria-hidden="true"> · </span><code>transformation_and_occupations_establish_molecular_momentum_distribution</code><span aria-hidden="true"> · </span><code>depletion_calculation_establishes_approximation_scope</code><span aria-hidden="true"> · </span><code>exact_pair_scattering_calculation_establishes_proposed_low_density_extension</code><span aria-hidden="true"> · </span><code>hard_core_and_weak_attraction_models_establish_force_assessment</code><span aria-hidden="true"> · </span><code>real_liquid_extension_remains_semi_phenomenological</code><span aria-hidden="true"> · </span><code>independent_routes_establish_complete_bogoliubov_result</code><span aria-hidden="true"> · </span><code>subthreshold_excitation_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>paper_inputs_make_shared_selected_subthreshold_setup</code><span aria-hidden="true"> · </span><code>frictionless_motion_realizes_shared_excitation_stability</code><span aria-hidden="true"> · </span><code>frictionless_motion_exhibits_nonvacuous_shared_excitation_stability</code><span aria-hidden="true"> · </span><code>frictionless_motion_realizes_structural_frictionless_motion_explanation</code><span aria-hidden="true"> · </span><code>bogoliubov_source_inputs_make_shared_subthreshold_route_applicable</code><span aria-hidden="true"> · </span><code>bogoliubov_source_inputs_realize_structural_frictionless_motion_explanation</code><span aria-hidden="true"> · </span><code>weak_gas_diagonalization_realizes_source_structural_frictionless_motion_explanation</code><span aria-hidden="true"> · </span><code>selected_subthreshold_model_inputs_establish_shared_grounding</code><span aria-hidden="true"> · </span><code>local_motion_establishes_grounded_shared_stability</code><span aria-hidden="true"> · </span><code>grounded_bogoliubov_motion_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>weak_gas_setup_does_not_supply_the_diagonal_spectrum</code><span aria-hidden="true"> · </span><code>positive_quasiparticle_energy_does_not_conserve_quasiparticle_number</code><span aria-hidden="true"> · </span><code>interaction_stability_does_not_supply_linearized_dynamics</code><span aria-hidden="true"> · </span><code>named_linearized_dynamics_does_not_supply_printed_collective_spectrum</code><span aria-hidden="true"> · </span><code>linearized_dynamics_does_not_supply_canonical_diagonalization</code><span aria-hidden="true"> · </span><code>canonical_diagonalization_does_not_supply_spectral_asymptotics</code><span aria-hidden="true"> · </span><code>quasiparticle_spectrum_does_not_supply_equilibrium_occupations</code><span aria-hidden="true"> · </span><code>equilibrium_threshold_does_not_supply_frictionless_motion</code><span aria-hidden="true"> · </span><code>equilibrium_threshold_does_not_supply_molecular_depletion_distribution</code><span aria-hidden="true"> · </span><code>molecular_distribution_does_not_establish_small_depletion</code><span aria-hidden="true"> · </span><code>original_approximation_scope_does_not_supply_exact_pair_scattering</code><span aria-hidden="true"> · </span><code>binary_collision_extension_does_not_supply_hard_core_assessment</code><span aria-hidden="true"> · </span><code>binary_collision_extension_does_not_supply_real_liquid_extension</code><span aria-hidden="true"> · </span><code>selected_quasiparticle_stability_does_not_exclude_every_dissipation_mechanism</code><span aria-hidden="true"> · </span><code>a_proposed_low_density_extension_is_not_an_exact_real_liquid_derivation</code></p>
+          </div>
+
+          <div class="identifier-group">
+            <h3>Coverage theorems (15)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>microscopic_setup_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>interaction_stability_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>linearized_dynamics_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>canonical_diagonalization_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>spectral_asymptotics_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>equilibrium_threshold_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>frictionless_motion_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>molecular_momentum_distribution_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>approximation_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>binary_collision_extension_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>hard_core_interaction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>real_liquid_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_scoped_result_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (14)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>calculation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>microscopic_setup_is_an_independent_hypothesis</code><span aria-hidden="true"> · </span><code>derived_results_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>collective_spectrum_formula_is_retained_from_linearization_inputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>linearized_dynamics_retains_controlled_approximation</code><span aria-hidden="true"> · </span><code>motion_retains_interpretive_identification</code><span aria-hidden="true"> · </span><code>binary_extension_retains_author_expectation</code><span aria-hidden="true"> · </span><code>real_liquid_scope_retains_author_expectation</code><span aria-hidden="true"> · </span><code>complete_result_retains_open_scope</code></p>
+          </div>
+
+          <div class="identifier-group">
+            <h3>Semantic atoms (25)</h3>
+            <p class="identifier-run"><code>microscopicSetup</code><span aria-hidden="true"> · </span><code>interactionStabilityCalculation</code><span aria-hidden="true"> · </span><code>establishedInteractionStability</code><span aria-hidden="true"> · </span><code>linearizedDynamicsCalculation</code><span aria-hidden="true"> · </span><code>printedCollectiveSpectrumFormula</code><span aria-hidden="true"> · </span><code>establishedLinearizedDynamics</code><span aria-hidden="true"> · </span><code>canonicalDiagonalizationCalculation</code><span aria-hidden="true"> · </span><code>establishedCanonicalDiagonalization</code><span aria-hidden="true"> · </span><code>spectralAsymptoticsCalculation</code><span aria-hidden="true"> · </span><code>establishedQuasiparticleSpectrum</code><span aria-hidden="true"> · </span><code>equilibriumThresholdCalculation</code><span aria-hidden="true"> · </span><code>establishedEquilibriumThreshold</code><span aria-hidden="true"> · </span><code>frictionlessMotionCalculation</code><span aria-hidden="true"> · </span><code>establishedFrictionlessMotion</code><span aria-hidden="true"> · </span><code>molecularMomentumDistributionCalculation</code><span aria-hidden="true"> · </span><code>establishedMolecularMomentumDistribution</code><span aria-hidden="true"> · </span><code>approximationScopeCalculation</code><span aria-hidden="true"> · </span><code>approximationScope</code><span aria-hidden="true"> · </span><code>binaryCollisionExtensionCalculation</code><span aria-hidden="true"> · </span><code>establishedBinaryCollisionExtension</code><span aria-hidden="true"> · </span><code>hardCoreInteractionCalculation</code><span aria-hidden="true"> · </span><code>establishedHardCoreInteractionAssessment</code><span aria-hidden="true"> · </span><code>realLiquidScopeAssessment</code><span aria-hidden="true"> · </span><code>qualifiedRealLiquidScope</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+
+          <div class="identifier-group">
+            <h3>Claim identifiers (25)</h3>
+            <p class="identifier-run"><code>microscopicSetup</code><span aria-hidden="true"> · </span><code>interactionStabilityCalculation</code><span aria-hidden="true"> · </span><code>interactionStabilityResult</code><span aria-hidden="true"> · </span><code>linearizedDynamicsCalculation</code><span aria-hidden="true"> · </span><code>collectiveSpectrumFormula</code><span aria-hidden="true"> · </span><code>linearizedDynamicsResult</code><span aria-hidden="true"> · </span><code>canonicalDiagonalizationCalculation</code><span aria-hidden="true"> · </span><code>canonicalDiagonalizationResult</code><span aria-hidden="true"> · </span><code>spectralAsymptoticsCalculation</code><span aria-hidden="true"> · </span><code>spectrumResult</code><span aria-hidden="true"> · </span><code>thresholdCalculation</code><span aria-hidden="true"> · </span><code>thresholdResult</code><span aria-hidden="true"> · </span><code>motionCalculation</code><span aria-hidden="true"> · </span><code>motionResult</code><span aria-hidden="true"> · </span><code>momentumDistributionCalculation</code><span aria-hidden="true"> · </span><code>momentumDistributionResult</code><span aria-hidden="true"> · </span><code>approximationScopeCalculation</code><span aria-hidden="true"> · </span><code>approximationScopeResult</code><span aria-hidden="true"> · </span><code>binaryCollisionExtensionCalculation</code><span aria-hidden="true"> · </span><code>binaryCollisionExtensionResult</code><span aria-hidden="true"> · </span><code>hardCoreInteractionCalculation</code><span aria-hidden="true"> · </span><code>hardCoreInteractionResult</code><span aria-hidden="true"> · </span><code>realLiquidScopeAssessment</code><span aria-hidden="true"> · </span><code>realLiquidScopeResult</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+
+          <div class="identifier-group">
+            <h3>Step identifiers (25)</h3>
+            <p class="identifier-run"><code>stateMicroscopicSetup</code><span aria-hidden="true"> · </span><code>calculateInteractionStability</code><span aria-hidden="true"> · </span><code>deriveInteractionStability</code><span aria-hidden="true"> · </span><code>calculateLinearizedDynamics</code><span aria-hidden="true"> · </span><code>deriveLinearizedDynamics</code><span aria-hidden="true"> · </span><code>retainPrintedCollectiveSpectrumFormula</code><span aria-hidden="true"> · </span><code>calculateCanonicalDiagonalization</code><span aria-hidden="true"> · </span><code>deriveCanonicalDiagonalization</code><span aria-hidden="true"> · </span><code>calculateSpectralAsymptotics</code><span aria-hidden="true"> · </span><code>deriveQuasiparticleSpectrum</code><span aria-hidden="true"> · </span><code>calculateEquilibriumThreshold</code><span aria-hidden="true"> · </span><code>deriveEquilibriumThreshold</code><span aria-hidden="true"> · </span><code>calculateFrictionlessMotion</code><span aria-hidden="true"> · </span><code>deriveFrictionlessMotion</code><span aria-hidden="true"> · </span><code>calculateMolecularMomentumDistribution</code><span aria-hidden="true"> · </span><code>deriveMolecularMomentumDistribution</code><span aria-hidden="true"> · </span><code>calculateApproximationScope</code><span aria-hidden="true"> · </span><code>deriveApproximationScope</code><span aria-hidden="true"> · </span><code>calculateBinaryCollisionExtension</code><span aria-hidden="true"> · </span><code>deriveBinaryCollisionExtension</code><span aria-hidden="true"> · </span><code>calculateHardCoreInteractionAssessment</code><span aria-hidden="true"> · </span><code>deriveHardCoreInteractionAssessment</code><span aria-hidden="true"> · </span><code>assessRealLiquidScope</code><span aria-hidden="true"> · </span><code>deriveQualifiedRealLiquidScope</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+
+          <div class="identifier-group">
+            <h3>Route identifiers (13)</h3>
+            <p class="identifier-run"><code>microscopicSetup</code><span aria-hidden="true"> · </span><code>interactionStability</code><span aria-hidden="true"> · </span><code>linearizedDynamics</code><span aria-hidden="true"> · </span><code>canonicalDiagonalization</code><span aria-hidden="true"> · </span><code>spectralAsymptotics</code><span aria-hidden="true"> · </span><code>equilibriumThreshold</code><span aria-hidden="true"> · </span><code>frictionlessMotion</code><span aria-hidden="true"> · </span><code>molecularMomentumDistribution</code><span aria-hidden="true"> · </span><code>approximationScope</code><span aria-hidden="true"> · </span><code>binaryCollisionExtension</code><span aria-hidden="true"> · </span><code>hardCoreInteractionAssessment</code><span aria-hidden="true"> · </span><code>realLiquidScope</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+
+          <div class="identifier-group">
+            <h3>Route kinds (13)</h3>
+            <p class="identifier-run"><code>exactManyBodyStartingPoint</code><span aria-hidden="true"> · </span><code>zeroModeInteractionStability</code><span aria-hidden="true"> · </span><code>weakExcitationLinearization</code><span aria-hidden="true"> · </span><code>canonicalQuasiparticleDiagonalization</code><span aria-hidden="true"> · </span><code>phononToMoleculeSpectralAsymptotics</code><span aria-hidden="true"> · </span><code>equilibriumOccupationVelocityBound</code><span aria-hidden="true"> · </span><code>stationaryCondensateQuasiparticleRelativeMotion</code><span aria-hidden="true"> · </span><code>molecularMomentumAndDepletionCalculation</code><span aria-hidden="true"> · </span><code>approximationValidityAssessment</code><span aria-hidden="true"> · </span><code>exactPairScatteringLowDensityExtension</code><span aria-hidden="true"> · </span><code>hardCoreAndAttractionForceAssessment</code><span aria-hidden="true"> · </span><code>semiPhenomenologicalRealLiquidAssessment</code><span aria-hidden="true"> · </span><code>completePaperAssessment</code></p>
+          </div>
+        </div>
+      </details>
+          <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="microscopicSetup">
+        <h3 data-route-field="identifier"><code>microscopicSetup</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactManyBodyStartingPoint</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMicroscopicSetup</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>microscopicSetup</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="interactionStability">
+        <h3 data-route-field="identifier"><code>interactionStability</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>zeroModeInteractionStability</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>microscopicSetup</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateInteractionStability</code>, <code>deriveInteractionStability</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>interactionStabilityResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="linearizedDynamics">
+        <h3 data-route-field="identifier"><code>linearizedDynamics</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>weakExcitationLinearization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>interactionStability</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateLinearizedDynamics</code>, <code>deriveLinearizedDynamics</code>, <code>retainPrintedCollectiveSpectrumFormula</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>linearizedDynamicsResult</code>, <code>collectiveSpectrumFormula</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="canonicalDiagonalization">
+        <h3 data-route-field="identifier"><code>canonicalDiagonalization</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>canonicalQuasiparticleDiagonalization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>linearizedDynamics</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateCanonicalDiagonalization</code>, <code>deriveCanonicalDiagonalization</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>canonicalDiagonalizationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="spectralAsymptotics">
+        <h3 data-route-field="identifier"><code>spectralAsymptotics</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>phononToMoleculeSpectralAsymptotics</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>canonicalDiagonalization</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateSpectralAsymptotics</code>, <code>deriveQuasiparticleSpectrum</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>spectrumResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="equilibriumThreshold">
+        <h3 data-route-field="identifier"><code>equilibriumThreshold</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>equilibriumOccupationVelocityBound</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>spectralAsymptotics</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateEquilibriumThreshold</code>, <code>deriveEquilibriumThreshold</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>thresholdResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="frictionlessMotion">
+        <h3 data-route-field="identifier"><code>frictionlessMotion</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>stationaryCondensateQuasiparticleRelativeMotion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>equilibriumThreshold</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateFrictionlessMotion</code>, <code>deriveFrictionlessMotion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>motionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="molecularMomentumDistribution">
+        <h3 data-route-field="identifier"><code>molecularMomentumDistribution</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>molecularMomentumAndDepletionCalculation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>equilibriumThreshold</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateMolecularMomentumDistribution</code>, <code>deriveMolecularMomentumDistribution</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>momentumDistributionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="approximationScope">
+        <h3 data-route-field="identifier"><code>approximationScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>approximationValidityAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>molecularMomentumDistribution</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateApproximationScope</code>, <code>deriveApproximationScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>approximationScopeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="binaryCollisionExtension">
+        <h3 data-route-field="identifier"><code>binaryCollisionExtension</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactPairScatteringLowDensityExtension</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>interactionStability</code>, <code>approximationScope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateBinaryCollisionExtension</code>, <code>deriveBinaryCollisionExtension</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>binaryCollisionExtensionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="hardCoreInteractionAssessment">
+        <h3 data-route-field="identifier"><code>hardCoreInteractionAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>hardCoreAndAttractionForceAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>binaryCollisionExtension</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateHardCoreInteractionAssessment</code>, <code>deriveHardCoreInteractionAssessment</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>hardCoreInteractionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="realLiquidScope">
+        <h3 data-route-field="identifier"><code>realLiquidScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>semiPhenomenologicalRealLiquidAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>binaryCollisionExtension</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assessRealLiquidScope</code>, <code>deriveQualifiedRealLiquidScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>realLiquidScopeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeScopedResult">
+        <h3 data-route-field="identifier"><code>completeScopedResult</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>frictionlessMotion</code>, <code>approximationScope</code>, <code>hardCoreInteractionAssessment</code>, <code>realLiquidScope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong>
+      This edition follows the proposition-valued Lean dependency graph and
+      preserves its approximation, interpretation, expectation, and scope
+      qualifications.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/BogoliubovSuperfluidity1947.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/BogoliubovSuperfluidity1947/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/BogoliubovSuperfluidity1947/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>Return to reading</button>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

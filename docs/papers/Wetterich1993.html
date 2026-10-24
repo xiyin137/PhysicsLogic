@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Wetterich's 1993 exact effective-action flow paper.">
+  <title>Exact Evolution Equation for the Effective Potential — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 179</span></div>
+      <p class="kicker">Formal reconstruction · regulated functional integral, modified Legendre transform, exact effective-average-action flow, ultraviolet-to-infrared interpolation, exact constant-field potential projection, useful but uncontrolled truncation, regulator zero-mode scope, and grounded scalar-field interpretation</p>
+      <h1>Exact Evolution Equation for the Effective Potential</h1>
+      <p class="subtitle">How an exact scale-dependent functional equation interpolates from the classical action to the full effective action—and why a useful local-potential reduction remains an approximation</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> C. Wetterich</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Wetterich1993</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">A scale-dependent quadratic infrared regulator is added to the classical action. From the regulated generating functional, average field, connected two-point function, and regulator-subtracted Legendre transform, a supplied inverse-Hessian identity and fixed-field scale derivative yield an exact one-loop-form evolution equation containing the full scale-dependent propagator. Positivity and endpoint conditions on the regulator make the flow ultraviolet and infrared finite, localize momentum contributions near q² = k², send the average action to the full effective action as k tends to zero, and send it toward the classical action at the ultraviolet end; with adequate ultraviolet data, integrating the exact flow determines the full action. A derivative expansion around a constant field gives an exact potential equation retaining the full wavefunction and additional kinetic dependence. Choosing a compatible regulator while neglecting derivatives of the wavefunction factor and an additional kinetic term reduces that exact equation to a useful approximate potential flow. Its neglected terms are expected to vanish at zero anomalous dimension, prior applications support usefulness, and systematic corrections are available—but no quantitative remainder bound is supplied. Sharper and softer regulator families have complementary zero-mode problems, motivating a natural masslike choice; exact correspondence with the constrained average action remains open. With explicit model realization and theory–world grounding, the exact flow, interpolation, projected potential flow, and qualified truncation transfer to the selected scalar-field system without converting the truncation into a controlled approximation.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">5 routes · 45 semantic claims · 45 sourced steps · 1 independent exact functional derivation · 1 endpoint interpolation route · 1 exact constant-field projection · 1 qualified approximation route · 1 grounded scoped assessment · 1 shared exact-flow realization · 1 shared exact-projection realization · 1 theory–world grounding and claim transfer · 19 formal countermodels · 3 inherited-status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The exact route begins by modifying the functional integral, not by truncating it. A regulator-dependent quadratic term defines a scale-dependent generating functional. A modified Legendre transform subtracts that same regulator term. Differentiation at fixed average field, together with the inverse relation between the connected propagator and the regulated Hessian, produces an exact flow containing the full propagator.</p>
+        <p>The flow equation alone does not supply its endpoint meaning. Separate regulator conditions imply convergence to the classical action in the ultraviolet and the full effective action in the infrared, with shell-localized finite momentum integration. A constant-field derivative expansion then projects the functional equation onto an exact potential flow while retaining all encoded kinetic dependence.</p>
+        <p>The practical local-potential equation is a later reduction. Its usefulness is supported by an expectation, prior evidence, and a systematic correction route; quantitative error control remains open. The final conclusion combines exact technical results, a qualified truncation, regulator-scope caveats, and explicit grounding in a selected scalar-field world.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every premise, equation, dependency, and qualifier below comes from <code>Wetterich1993.lean</code>, <code>SourceMap.lean</code>, <code>Coverage.lean</code>, and <code>Fidelity.lean</code>. The final flow is derived from the connected trace calculation and actual two-sided inverse identities in one kernel algebra. Logarithmic scale and the action derivative have mathematical definitions. General functional integration, Hessian and trace realization, regulator differentiation, analytic domains, endpoint limits, potential projection, and approximation quality remain explicit calculation or interpretation inputs.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#functional">2 · Exact flow</a>
+      <a href="#endpoints">3 · Endpoints</a>
+      <a href="#potential">4 · Potential flow</a>
+      <a href="#truncation">5 · Truncation</a>
+      <a href="#regulator">6 · Regulator scope</a>
+      <a href="#grounding">7 · Grounding</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Five routes keep exact evolution, endpoint meaning, projection, approximation, and grounding distinct</h2></div>
+        <p class="lead dropcap">The word “exact” applies to the regulated functional flow and its constant-field projection. It does not automatically apply to the regulator endpoints, the local-potential truncation, its prediction errors, or the physical interpretation of the model.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>1 · Exact functional flow</strong><span>regulated Legendre derivation</span></div>
+          <div class="route-line"></div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node mode"><strong>2 · Endpoint interpolation</strong><span>regulator limits + shell localization</span></div></div>
+            <div class="route-branch"><div class="route-node primary"><strong>3 · Exact potential flow</strong><span>constant-field derivative projection</span></div><div class="route-line"></div><div class="route-node entropy"><strong>4 · Qualified truncation</strong><span>useful, correctable, error bound open</span></div></div>
+          </div>
+          <div class="route-line"></div>
+          <div class="route-node conclusion"><strong>5 · Grounded scoped conclusion</strong><span>all exact, approximate, regulator, and physical scopes retained</span></div>
+          <figcaption id="route-caption">Figure 1. The endpoint and potential routes both depend on the exact flow. The truncation depends on the exact potential projection. The final route requires all four certificates plus regulator scope and grounding.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Component</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Effective-action flow</td><td><span class="status paper-derivation">exact paper derivation</span></td><td>Exactness follows from the supplied regulated functional calculation.</td></tr>
+          <tr><td>Classical-to-full interpolation</td><td><span class="status principle">regulator endpoint conditions</span></td><td>The exact equation alone does not supply either endpoint.</td></tr>
+          <tr><td>Potential equation</td><td><span class="status paper-derivation">exact projection</span></td><td>The projected equation retains the full encoded Z and Y dependence.</td></tr>
+          <tr><td>Local-potential reduction</td><td><span class="status approximation">qualified approximation</span></td><td>Usefulness and systematic corrections coexist with absent quantitative control.</td></tr>
+          <tr><td>Zero anomalous dimension</td><td><span class="status expectation">author expectation</span></td><td>Vanishing neglected terms is expected, not established generally.</td></tr>
+          <tr><td>Physical scalar-field conclusion</td><td><span class="status principle">explicit grounding</span></td><td>Technical completion does not supply theory–world interpretation by itself.</td></tr>
+          <tr><td>Constrained-action correspondence</td><td><span class="status open">open scope</span></td><td>Exact correspondence remains unproved in the encoded paper.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="functional">
+        <div class="section-head"><span class="section-number">02</span><h2>The regulator-subtracted Legendre transform yields an exact flow with the full propagator</h2></div>
+        <p class="lead">The construction adds a quadratic term to suppress infrared modes, defines the regulated generating functional and its connected two-point function, and takes a Legendre transform from which the same cutoff term is subtracted.</p>
+
+        <div class="equation-card" id="eq-definitions"><div class="equation-label">Regulated functionals</div><div class="equation">Delta S<sub>k</sub>[phi] = 1/2 phi · R<sub>k</sub> · phi<br>W<sub>k</sub>[J] = log ∫ Dphi exp(−S[phi] − Delta S<sub>k</sub>[phi] + J·phi)<br>Gamma<sub>k</sub>[varphi] = J·varphi − W<sub>k</sub>[J] − Delta S<sub>k</sub>[varphi]</div><div class="equation-note">Equation 1. The average field is the source derivative of W<sub>k</sub>; all definitions are route premises.</div></div>
+
+        <div class="equation-card">
+          <div class="equation-label">Actual inverse realization</div>
+          <div class="equation" id="eq-inverse">
+            A = Gamma^(2) + R; G A = I; A G = I.<br>
+            A is invertible; Ring.inverse A = G.
+          </div>
+          <div class="equation-note">Equation 2. Addition and composition are actual operations of one possibly noncommutative kernel algebra. Two-sided admissibility realizes the source's inverse notation; it is not attributed to two separately printed source equations. The analytic common domain remains an explicit mathematical obligation.</div>
+        </div>
+
+        <div class="equation-card">
+          <div class="equation-label">Connected trace before inverse substitution</div>
+          <div class="equation" id="eq-connected-flow">
+            Supplied fixed-field calculation: partial_t Gamma = (1/2) Tr[G partial_t R].<br>
+            Inverse identities then give partial_t Gamma = (1/2) Tr[(Ring.inverse A) partial_t R].
+          </div>
+          <div class="equation-note">The calculation supplies the connected trace, not the final inverse-Hessian formula. <code>connected_trace_calculation_and_inverse_identities_give_exact_flow</code> performs this substitution and transports trace definedness to the actual inverse.</div>
+        </div>
+
+        <div class="equation-card" id="eq-flow"><div class="equation-label">Exact effective-average-action flow</div><div class="equation">partial<sub>t</sub> Gamma<sub>k</sub>[varphi] = 1/2 Tr[(Gamma<sub>k</sub><sup>(2)</sup>[varphi] + R<sub>k</sub>)<sup>−1</sup> partial<sub>t</sub>R<sub>k</sub>]</div><div class="equation-note">Equation 3. <code>ExactEvolutionEquationAt</code> retains this original equation (2) as a real-valued derivative and trace relation. <code>FlowDerivativeDomainAt</code>, <code>LogarithmicScaleDomainAt</code> with k(t) &gt; 0 and dk/dt = k, regulator-derivative representation, inverse existence, and trace definedness remain explicit hypotheses. The one-loop form is exact because the inverse contains the full scale-dependent Hessian, not a bare propagator.</div></div>
+
+        <p><code>exact_flow_calculation_retains_equation_two_formula</code> derives <code>ExactFlowEquationFormulaAt</code> by combining the connected trace calculation with the inverse source premise. The source route exposes it separately as <code>exactFlowFormula</code> through <code>retainExactFlowFormula</code>. The same average-action, Hessian, regulator, and connected-propagator families are selected throughout. <code>established_shared_flow_retains_the_selected_formula</code> recovers the full equation from the paper's shared endpoint, while the neutral scale-flow framework imposes no Wetterich-specific trace convention.</p>
+
+        <div class="equation-card">
+          <div class="equation-label">Coherent quadratic control</div>
+          <div class="equation" id="eq-quadratic-flow-control">
+            m&gt;=0; R(t)=exp(t); A(t)=m+exp(t).<br>
+            W_t(J)=J^2/[2 A(t)]-log(A(t))/2; J=A(t) phi.<br>
+            Gamma_t(phi)=m phi^2/2+log(A(t))/2.<br>
+            d_J W=J/A; d_J^2 W=1/A; d_phi^2 Gamma=m.<br>
+            J phi-W_t(J)-R(t) phi^2/2=Gamma_t(phi).<br>
+            partial_t Gamma=(1/2) exp(t)/A(t).<br>
+            These controls do not construct the continuum functional integral or establish the endpoint route.
+          </div>
+          <div class="equation-note">The quadratic coefficient m, mean field, Hessians, cutoff subtraction, and scale derivative refer to the same functions. <code>the_inverse_substitution_derives_the_quadratic_control_flow</code> uses the public derivation.</div>
+        </div>
+
+        <div class="equation-card">
+          <div class="equation-label">Trace equality is not enough</div>
+          <div class="equation" id="eq-flow-domain-controls">
+            Invertible-domain control: Gamma=phi^2/2; R=exp(t); G=1/(1+exp(t)).<br>
+            At t=0, partial_t Gamma=0 but the inverse-trace contribution is 1/4.<br>
+            False-propagator control: Gamma=0; R=exp(t); G=0.<br>
+            The connected trace equality holds, but G A is not I.<br>
+            Singular control: Gamma=0; R=0; G=0.<br>
+            The totalized inverse trace equality holds, but A=0 is not invertible.
+          </div>
+          <div class="equation-note"><code>ExactFlowDomainAt</code> and <code>FlowTraceIdentityAt</code> are distinct conjuncts. The three controls reject a missing equation, a false connected inverse, and a singular domain respectively. These distinctions are certified by the fidelity matrix.</div>
+        </div>
+      </section>
+
+      <section id="endpoints">
+        <div class="section-head"><span class="section-number">03</span><h2>Separate regulator limits turn the exact flow into an interpolation</h2></div>
+        <p class="lead">A positive regulator must vanish in the infrared and diverge at fixed momentum toward the ultraviolet initialization. The momentum integral is finite at both ends and localized near the running shell q² approximately k².</p>
+
+        <div class="equation-card">
+          <div class="equation-label">Endpoint conditions</div>
+          <div class="equation" id="eq-endpoints">
+            k-&gt;0: R_k-&gt;0 and Gamma_k-&gt;Gamma.<br>
+            k-&gt;infinity at fixed momentum: R_k-&gt;infinity and Gamma_k-&gt;S.<br>
+            At a sufficiently large finite cutoff Lambda, Gamma_Lambda is approximately S.<br>
+            Adequate finite-cutoff initial data and infrared convergence are separate inputs.<br>
+            The infinite-scale ultraviolet limit is not an exact equality at a finite cutoff.
+          </div>
+          <div class="equation-note">Equation 4. With an adequate ultraviolet initial value, solving the flow down to k = 0 determines the full effective action.</div>
+        </div>
+
+        <p>The countermodel <code>exact_flow_does_not_supply_endpoint_interpolation</code> retains trace-flow equality but uses nonzero infrared/ultraviolet action mismatches, no ultraviolet growth or adequate finite-cutoff initial tolerance, and mismatched endpoint action values; the exact differential equation cannot stand in for endpoint interpolation.</p>
+      </section>
+
+      <section id="potential">
+        <div class="section-head"><span class="section-number">04</span><h2>A constant-field derivative expansion gives an exact potential equation</h2></div>
+        <p class="lead">The selected derivative expansion contains the scale-dependent potential U<sub>k</sub>, wavefunction factor Z<sub>k</sub>, and an additional kinetic function Y<sub>k</sub>. Expansion around a constant field supplies transverse and radial Hessians.</p>
+
+        <div class="equation-card" id="eq-derivative"><div class="equation-label">Derivative-expansion sector</div><div class="equation">Gamma<sub>k</sub> = ∫ [U<sub>k</sub> + 1/2 Z<sub>k</sub>(partial phi)² + terms governed by Y<sub>k</sub> + ...]</div><div class="equation-note">Equation 5. Projecting the exact functional flow on constant fields yields an exact potential equation while retaining the full Z and Y dependence encoded by the calculation.</div></div>
+      </section>
+
+      <section id="truncation">
+        <div class="section-head"><span class="section-number">05</span><h2>The practical reduction is useful and systematic, but not quantitatively controlled</h2></div>
+        <p class="lead">The truncation selects a compatible regulator, neglects derivatives of Z, and drops the additional kinetic term. A supplied reduction then recovers the earlier approximate potential equation.</p>
+
+        <div class="equation-card" id="eq-truncation"><div class="equation-label">Qualified local-potential route</div><div class="equation">exact potential flow + selected truncation ⇒ approximate potential equation<br>+ neglected terms expected to vanish at zero anomalous dimension<br>+ prior application evidence + systematic corrections<br>+ quantitative error control left open</div><div class="equation-note">Equation 6. Every conjunct belongs to the formal result; “useful” is not rewritten as “controlled.”</div></div>
+
+        <p>The theorem <code>explicit_prediction_control_would_establish_controlled_approximation</code> states the missing stronger ingredients: validity of both approximate and target descriptions in a selected regime plus prediction agreement at a stated accuracy. The paper does not supply them. The countermodel <code>approximate_equation_does_not_supply_quantitative_control</code> retains the useful zero-anomalous-dimension truncation equality but has prediction error larger than its positive tolerance.</p>
+      </section>
+
+      <section id="regulator">
+        <div class="section-head"><span class="section-number">06</span><h2>Complementary zero-mode failures motivate a natural masslike regulator</h2></div>
+        <p class="lead">The original exponential profile supplies actual limits, not independently chosen outcomes. Sharper inverse propagators have different infrared limit orders; the preferred masslike shape has equal orders. The softer regulator's ultraviolet warning requires the source's finite limiting wavefunction normalization. Multiplication by that factor can also change the sharper result.</p>
+
+        <div class="equation-card">
+          <div class="equation-label">Original positive-domain regulator family</div>
+          <div class="equation" id="eq-regulator">
+            x=q^2&gt;0; k&gt;0; a&gt;0; beta&gt;0.<br>
+            f_k(x)=exp[-a(x/k^2)^beta].<br>
+            P_(beta,a)(k,x)=x/[1-exp(-2a(x/k^2)^beta)].<br>
+            R_(beta,a,Z)(k,x)=Z(x)[P_(beta,a)(k,x)-x].
+          </div>
+          <div class="equation-note">Equation 7. P is the inverse average propagator; R is the regulator and also depends on the wavefunction factor. Their limits are not interchangeable by definition.</div>
+        </div>
+
+        <div class="equation-card">
+          <div class="equation-label">The preferred profile has an actual asymptotic remainder</div>
+          <div class="equation" id="eq-actual-preferred-regulator">
+            beta=1; a=1/2; fixed k&gt;0.<br>
+            lim_(x-&gt;0+) P_(1,1/2)(k,x)=k^2.<br>
+            lim_(x-&gt;0+) [P_(1,1/2)(k,x)-(k^2+x/2)]/x=0.<br>
+            lim_(k-&gt;0+) lim_(x-&gt;0+) P=0; lim_(x-&gt;0+) lim_(k-&gt;0+) P=0.<br>
+            The leading expression k^2+x/2 is not the exact finite-momentum inverse propagator.
+          </div>
+          <div class="equation-note">The half-momentum coefficient and the normalized remainder are checked from the exponential profile. Both limit orders use the same function and nontrivial approach filters.</div>
+        </div>
+
+        <div class="equation-card">
+          <div class="equation-label">The full sharper parameter range</div>
+          <div class="equation" id="eq-actual-sharper-regulator">
+            For every a&gt;0 and beta&gt;1:<br>
+            lim_(k-&gt;0+) lim_(x-&gt;0+) P_(beta,a)(k,x)=+infinity.<br>
+            lim_(x-&gt;0+) lim_(k-&gt;0+) P_(beta,a)(k,x)=0.<br>
+            If Z(x)-&gt;z0 with 0&lt;z0&lt;infinity, the two orders of R also give +infinity and 0.
+          </div>
+          <div class="equation-note">The positive nonzero normalization is an explicit compatibility condition for transferring the inverse-propagator result to R. It is not presented as an additional premise stated by the author.</div>
+        </div>
+
+        <div class="equation-card">
+          <div class="equation-label">The softer warning retains finite wavefunction normalization</div>
+          <div class="equation" id="eq-actual-softer-regulator">
+            For every a&gt;0 and 0&lt;beta&lt;1, if Z(x)-&gt;z0 is finite:<br>
+            lim_(x-&gt;0+) R_(beta,a,Z)(k,x)=0 for k&gt;0; lim_(k-&gt;infinity) lim_(x-&gt;0+) R=0.<br>
+            Singular control: beta=1/2, a=1/2, Z(x)=1/sqrt(x).<br>
+            Here R(k,x)&gt;0 for k,x&gt;0; lim_(x-&gt;0+) R(k,x)=k; lim_(k-&gt;infinity) lim_(x-&gt;0+) R=+infinity.<br>
+            The singular control has no finite zero-momentum wavefunction limit.
+          </div>
+          <div class="equation-note">The finite-Z qualification is explicit in the original source. Dropping it changes the conclusion even for a positive regulator.</div>
+        </div>
+
+        <div class="equation-card">
+          <div class="equation-label">Inverse-propagator noncommutation need not survive multiplication</div>
+          <div class="equation" id="eq-inverse-regulator-order-control">
+            Vanishing-normalization control: beta=2; a=1/2; Z(x)=x.<br>
+            R(k,x)&gt;0 for k,x&gt;0; lim_(x-&gt;0+) R(k,x)=k^4.<br>
+            Both infrared iterated limits of R equal 0, while the two limits of P are +infinity and 0.
+          </div>
+          <div class="equation-note">This is an actual profile calculation, not a table of assigned outcomes. It does not construct a complete interacting quantum field theory.</div>
+        </div>
+
+        <div class="equation-card">
+          <div class="equation-label">A totalized value is not the physical zero-mode limit</div>
+          <div class="equation" id="eq-totalized-zero-momentum">
+            Lean's totalized evaluation gives P_(1,1/2)(1,0)=0.<br>
+            The physical positive-side limit is lim_(x-&gt;0+) P_(1,1/2)(1,x)=1, not 0.
+          </div>
+          <div class="equation-note">The limiting zero mode must be defined through the positive-domain family, not by substituting zero into a totalized quotient.</div>
+        </div>
+        <p>The regulator-profile calculations do not discharge the functional-action endpoint, Legendre-transform, or exact-flow inputs. Exact correspondence with the constrained average action remains open.</p>
+      </section>
+
+      <section id="grounding">
+        <div class="section-head"><span class="section-number">07</span><h2>The final conclusion grounds four selected claims in a scalar-field system</h2></div>
+        <p class="lead">The complete technical result joins the exact flow, endpoint interpolation, exact potential flow, qualified truncation, and regulator qualifications. A separate realization bridge makes four selected claims consequences of the paper-local model.</p>
+
+        <div class="equation-card" id="eq-claims"><div class="equation-label">Selected claims</div><div class="equation">exact effective-action flow<br>classical-to-full interpolation<br>exact potential flow<br>qualified useful truncation</div><div class="equation-note">Equation 8. These are the exhaustive cases of <code>FlowClaim</code>.</div></div>
+
+        <p>Theory–model grounding fixes the average-action family, regulator, actual ultraviolet scale, and realized regulated functional setup before transferring each selected model conclusion to the effective-average-action theory and to truth in the selected scalar-field world. It assumes no exact flow equation, derivative-expansion setup, or projected potential equation.</p>
+
+        <div class="equation-card" id="eq-grounding"><div class="equation-label">Grounded scoped conclusion</div><div class="equation">complete technical result + model realization + theory/world grounding<br>⇒ every selected flow claim is theory-entailment ∧ true in the selected scalar system</div><div class="equation-note">Equation 9. <code>completed_technical_routes_do_not_supply_grounding</code> retains the exact, endpoint, interpolation, and approximate routes while its indexed scalar-system representation relation remains false.</div></div>
+
+        <p>The shared exact-flow framework independently audits the exact functional and exact projected routes at one selected scale. <code>regulated_functional_setup_realizes_shared_selected_scale_setup</code> supplies the setup-bounded grounding premise. The output-led established result projects to a direct endpoint where setup and both exact equations hold together; checked eliminators reconstruct the complete route before every shared claim is transferred. The exact-potential projection adapter consumes the established shared full flow and shared projection setup, recovering the local exact flow and derivative-expansion setup rather than rerunning cached paper-local premises.</p>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Linked terms in the article return here for their paper-local meaning.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-functional" data-concept-definition><h3>Regulated functional setup</h3><p>The cutoff term, W<sub>k</sub>, average field, connected propagator, and regulator-subtracted Legendre transform.</p><span class="source-anchor"><code>RegulatedFunctionalSetup</code></span></article>
+          <article class="concept-entry" id="concept-flow" data-concept-definition><h3>Exact effective-action flow</h3><p>The fixed-field scale derivative expressed through the full regulated propagator.</p><span class="source-anchor"><code>EstablishedExactFlow</code></span></article>
+          <article class="concept-entry" id="concept-endpoints" data-concept-definition><h3>Endpoint interpolation</h3><p>The independent regulator conditions connecting the classical ultraviolet action to the full infrared effective action.</p><span class="source-anchor"><code>EstablishedEndpointInterpolation</code></span></article>
+          <article class="concept-entry" id="concept-potential" data-concept-definition><h3>Exact potential flow</h3><p>The constant-field projection of the exact functional equation with the full derivative-expansion dependence retained.</p><span class="source-anchor"><code>EstablishedExactPotentialFlow</code></span></article>
+          <article class="concept-entry" id="concept-truncation" data-concept-definition><h3>Qualified useful truncation</h3><p>The reduced potential equation, usefulness evidence, systematic corrections, and explicitly open quantitative error control.</p><span class="source-anchor"><code>EstablishedQualifiedTruncation</code></span></article>
+          <article class="concept-entry" id="concept-control" data-concept-definition><h3>Controlled approximation</h3><p>The stronger validity-and-prediction-agreement notion whose required evidence is not supplied by the paper.</p><span class="source-anchor"><code>toApproximationContext</code></span></article>
+          <article class="concept-entry" id="concept-regulator" data-concept-definition><h3>Regulator scope</h3><p>Sharper and softer zero-mode problems, the natural masslike choice, and open constrained-action correspondence.</p><span class="source-anchor"><code>ScopeQualifications</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Grounded scoped conclusion</h3><p>The four selected flow claims transferred through explicit theory–model and model–world bridges.</p><span class="source-anchor"><code>GroundedScopedConclusion</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared exact-flow semantics</h3><p>The reusable exact regulated scale-flow and exact-projection framework realized by the paper-local calculations.</p><span class="source-anchor"><code>toSharedExactFlowContext</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route, claim, step, theorem, and status inventory</h2></div>
+        <p>The source map declares five routes, forty-five claims, and forty-five sourced steps. Raw source facts, calculation contracts, and bridge hypotheses are premise-free; every composed result step reconstructs its exact <code>ClaimsHold</code> premises before applying the paper-local theorem. The added formula step projects equation (2) from the same regulated-Legendre premises before the named exact-flow output is used. Coverage gives every atom paper-local semantics, certifies every route from explicit dependencies, and proves exhaustive realization.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Dependency and output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td><code>exactFlow</code></td><td>Independent → equation (2) formula and exact functional flow</td><td><code>exactFunctionalDerivation</code></td></tr>
+          <tr><td><code>endpointInterpolation</code></td><td>Exact flow → interpolation and complete solution</td><td><code>regulatorEndpointInterpretation</code></td></tr>
+          <tr><td><code>exactPotentialFlow</code></td><td>Exact flow → exact projected potential flow</td><td><code>exactConstantFieldProjection</code></td></tr>
+          <tr><td><code>qualifiedTruncation</code></td><td>Exact potential flow → useful qualified reduction</td><td><code>qualifiedApproximation</code></td></tr>
+          <tr><td><code>groundedScopedConclusion</code></td><td>All four routes → grounded scoped result</td><td><code>groundedScopedAssessment</code></td></tr>
+        </tbody></table>
+
+        <h3>All forty-five claim ids, semantic atoms, and sourced steps</h3>
+        <table><thead><tr><th>Route</th><th>Claim id → semantic atom</th><th>Sourced steps</th></tr></thead><tbody>
+          <tr><td>Exact flow</td><td><code>cutoffTerm</code> → <code>regulatedQuadraticTerm</code>; <code>generatingFunctional</code> → <code>generatingFunctional</code>; <code>averageField</code> → <code>averageFieldDefinition</code>; <code>connectedPropagator</code> → <code>connectedTwoPointFunction</code>; <code>legendreTransform</code> → <code>modifiedLegendreTransform</code>; <code>inverseIdentity</code> → <code>inverseHessianIdentity</code>; <code>scaleDerivative</code> → <code>fixedFieldScaleDerivative</code>; <code>exactFlowCalculation</code> → <code>exactFlowCalculation</code>; <code>exactFlowFormula</code> → <code>exactFlowFormula</code>; <code>exactFlow</code> → <code>exactEffectiveActionFlow</code></td><td><code>addCutoffTerm</code>, <code>defineGeneratingFunctional</code>, <code>defineAverageField</code>, <code>defineConnectedPropagator</code>, <code>defineModifiedLegendreTransform</code>, <code>deriveInverseIdentity</code>, <code>calculateScaleDerivative</code>, <code>supplyExactFlowCalculation</code>, <code>retainExactFlowFormula</code>, <code>deriveExactFlow</code></td></tr>
+          <tr><td>Endpoints</td><td><code>regulatorPositivity</code> → <code>positiveRegulator</code>; <code>infraredCondition</code> → <code>infraredRegulatorLimit</code>; <code>infraredLimit</code> → <code>infraredEffectiveActionLimit</code>; <code>ultravioletCondition</code> → <code>ultravioletRegulatorLimit</code>; <code>ultravioletLimit</code> → <code>ultravioletClassicalActionLimit</code>; <code>ultravioletInitial</code> → <code>ultravioletInitialValueAdequacy</code>; <code>shellSupport</code> → <code>shellLocalization</code>; <code>infraredEndpointCalculation</code> → <code>infraredEndpointCalculation</code>; <code>ultravioletEndpointCalculation</code> → <code>ultravioletEndpointCalculation</code>; <code>interpolationBridge</code> → <code>interpolationBridge</code>; <code>completeSolutionBridge</code> → <code>completeSolutionBridge</code>; <code>endpointResult</code> → <code>endpointResult</code>; <code>interpolation</code> → <code>endpointInterpolation</code>; <code>completeSolution</code> → <code>completeFlowSolution</code></td><td><code>stateRegulatorPositivity</code>, <code>imposeInfraredCondition</code>, <code>deriveInfraredLimit</code>, <code>imposeUltravioletCondition</code>, <code>deriveUltravioletLimit</code>, <code>retainUltravioletInitialValue</code>, <code>establishShellLocalization</code>, <code>supplyInfraredEndpointCalculation</code>, <code>supplyUltravioletEndpointCalculation</code>, <code>supplyInterpolationBridge</code>, <code>supplyCompleteSolutionBridge</code>, <code>deriveEndpointResult</code>, <code>establishInterpolation</code>, <code>interpretCompleteSolution</code></td></tr>
+          <tr><td>Potential</td><td><code>derivativeAnsatz</code> → <code>derivativeExpansionAnsatz</code>; <code>constantExpansion</code> → <code>constantFieldExpansion</code>; <code>hessian</code> → <code>potentialHessian</code>; <code>potentialProjectionCalculation</code> → <code>potentialProjectionCalculation</code>; <code>potentialFlow</code> → <code>exactPotentialFlow</code></td><td><code>selectDerivativeAnsatz</code>, <code>expandAroundConstantField</code>, <code>calculatePotentialHessian</code>, <code>supplyPotentialProjectionCalculation</code>, <code>deriveExactPotentialFlow</code></td></tr>
+          <tr><td>Truncation</td><td><code>truncationSetup</code> → <code>usefulTruncationSetup</code>; <code>approximateReductionCalculation</code> → <code>approximateReductionCalculation</code>; <code>approximateFlow</code> → <code>approximatePotentialFlow</code>; <code>anomalousExpectation</code> → <code>zeroAnomalousDimensionExpectation</code>; <code>priorEvidence</code> → <code>priorApplicationEvidence</code>; <code>systematicCorrectionBridge</code> → <code>systematicCorrectionBridge</code>; <code>corrections</code> → <code>systematicCorrections</code>; <code>errorControlScope</code> → <code>quantitativeControlOpen</code>; <code>truncationAssessment</code> → <code>qualifiedUsefulTruncation</code></td><td><code>selectUsefulTruncation</code>, <code>supplyApproximateReductionCalculation</code>, <code>reduceToApproximateFlow</code>, <code>stateZeroAnomalousExpectation</code>, <code>retainPriorEvidence</code>, <code>supplySystematicCorrectionBridge</code>, <code>retainSystematicCorrections</code>, <code>retainOpenErrorControl</code>, <code>deriveQualifiedTruncation</code></td></tr>
+          <tr><td>Scoped result</td><td><code>sharperScope</code> → <code>sharperRegulatorZeroModeProblem</code>; <code>softerScope</code> → <code>softerRegulatorZeroModeProblem</code>; <code>naturalChoice</code> → <code>naturalRegulatorChoice</code>; <code>correspondenceScope</code> → <code>constrainedActionCorrespondenceOpen</code>; <code>realization</code> → <code>modelRealizationBridge</code>; <code>grounding</code> → <code>theoryModelGrounding</code>; <code>scopedConclusion</code> → <code>groundedScopedConclusion</code></td><td><code>retainSharperZeroModeScope</code>, <code>retainSofterZeroModeScope</code>, <code>selectNaturalRegulator</code>, <code>retainCorrespondenceScope</code>, <code>stateModelRealizationBridge</code>, <code>stateGrounding</code>, <code>deriveGroundedScopedConclusion</code></td></tr>
+        </tbody></table>
+
+        <h3>Primary theorem inventory</h3>
+        <p>Paper-local route theorems are <code>regulated_legendre_calculation_establishes_exact_flow</code>, <code>exact_flow_calculation_retains_equation_two_formula</code>, <code>regulator_endpoints_establish_interpolation</code>, <code>constant_field_projection_establishes_exact_potential_flow</code>, <code>exact_potential_flow_supports_qualified_truncation</code>, <code>explicit_prediction_control_would_establish_controlled_approximation</code>, and <code>complete_routes_establish_grounded_scoped_conclusion</code>.</p>
+
+        <p>Shared exact-flow and projection semantics are <code>exact_regulated_scale_flow_model_retains_paper_semantics</code>, <code>regulated_functional_setup_realizes_shared_scale_setup</code>, <code>regulated_functional_setup_realizes_shared_selected_scale_setup</code>, <code>exact_flow_calculation_realizes_shared_calculation</code>, <code>wetterich_inputs_make_shared_exact_flow_route_applicable</code>, <code>wetterich_exact_flow_source_derivation_makes_shared_route_applicable</code>, <code>wetterich_inputs_realize_structural_exact_regulated_flow_explanation</code>, <code>wetterich_source_inputs_realize_source_structural_exact_regulated_flow_explanation</code>, <code>wetterich_exact_flow_realizes_shared_exact_regulated_scale_flow</code>, <code>derivative_expansion_realizes_shared_projection_setup</code>, <code>potential_calculation_realizes_shared_exact_projection</code>, <code>wetterich_inputs_make_shared_projection_route_applicable</code>, <code>wetterich_projection_source_derivation_makes_shared_route_applicable</code>, <code>wetterich_projection_inputs_realize_structural_exact_projected_scale_flow_explanation</code>, <code>wetterich_projection_source_inputs_realize_source_structural_exact_projected_scale_flow_explanation</code>, <code>wetterich_potential_realizes_shared_exact_projected_scale_flow</code>, and <code>wetterich_projection_exhibits_nonvacuous_shared_exact_projected_scale_flow</code>.</p>
+
+        <p>The paradigm bridge is explicit: <code>exact_flow_realizes_shared_infinitesimal_scale_generator</code>, <code>wetterich_shared_exact_flow_realizes_exact_infinitesimal_generator</code>, <code>complete_solution_bridge_realizes_shared_generator_integration_bridge</code>, and <code>endpoint_route_establishes_shared_integrated_scale_flow</code>. The ultraviolet initial-value dependency is source-mapped as atom <code>ultravioletInitialValueAdequacy</code>, claim <code>ultravioletInitial</code>, and step <code>retainUltravioletInitialValue</code>.</p>
+
+        <p>Grounding and transfer are <code>wetterich_model_inputs_establish_shared_grounding</code>, <code>wetterich_projection_establishes_grounded_shared_flow</code>, and <code>grounded_wetterich_flow_transfers_every_shared_claim</code>. Countermodels are <code>named_exact_flow_output_does_not_supply_equation_two</code>, <code>exact_flow_does_not_supply_endpoint_interpolation</code>, <code>approximate_equation_does_not_supply_quantitative_control</code>, and <code>completed_technical_routes_do_not_supply_grounding</code>.</p>
+
+        <h3>Source-map status and route-coverage inventory</h3>
+        <p>Source-map audits are <code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>exact_flow_source_inputs_are_independent_hypotheses</code>, <code>endpoint_source_inputs_are_independent_hypotheses</code>, <code>potential_and_truncation_source_inputs_are_independent_hypotheses</code>, <code>scope_and_grounding_source_inputs_are_independent_hypotheses</code>, <code>exact_and_endpoint_result_steps_apply_exact_inputs</code>, <code>exact_flow_route_exposes_equation_two_formula</code>, <code>endpoint_output_steps_project_exact_endpoint_result</code>, <code>potential_and_truncation_result_steps_apply_exact_inputs</code>, <code>grounded_result_applies_exact_technical_scope_and_grounding_inputs</code>, <code>exact_flow_retains_paper_derivation</code>, <code>qualified_truncation_retains_expectation_and_open_control</code>, and <code>scoped_conclusion_retains_approximation_and_open_scope</code>.</p>
+
+        <p>Semantic coverage consists of <code>every_source_claim_has_semantics</code>, <code>exact_flow_route_is_semantically_realized</code>, <code>endpoint_interpolation_route_is_semantically_realized</code>, <code>exact_potential_flow_route_is_semantically_realized</code>, <code>qualified_truncation_route_is_semantically_realized</code>, <code>grounded_scoped_conclusion_route_is_semantically_realized</code>, and <code>route_semantic_realization_is_exhaustive</code>.</p>
+
+        <h3>Lean-encoded bibliographic record</h3><p>C. Wetterich, <em>Exact Evolution Equation for the Effective Potential</em>, <em>Physics Letters B</em> 301 (1993), 90–94.</p>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (114)</h3><p class="identifier-run"><code>connected_inverse_identities_make_the_regulated_hessian_invertible</code>, <code>the_actual_inverse_is_the_connected_propagator</code>, <code>connected_trace_calculation_and_inverse_identities_give_exact_flow</code>, <code>exact_flow_retains_the_connected_inverse_identity</code>, <code>exact_flow_uses_a_genuine_two_sided_inverse</code>, <code>named_exact_flow_output_does_not_supply_equation_two</code>, <code>gaussian_control_has_the_actual_field_gradient</code>, <code>gaussian_control_retains_the_actual_hessian</code>, <code>gaussian_generating_function_has_the_actual_mean</code>, <code>gaussian_control_retains_the_connected_generating_hessian</code>, <code>gaussian_source_choice_returns_the_selected_average_field</code>, <code>gaussian_legendre_subtraction_recovers_the_selected_average_action</code>, <code>gaussian_control_has_the_actual_scale_derivative</code>, <code>gaussian_control_has_actual_connected_inverse_identities</code>, <code>gaussian_control_has_the_connected_trace_calculation</code>, <code>the_inverse_substitution_derives_the_quadratic_control_flow</code>, <code>a_connected_trace_equality_does_not_supply_the_inverse_identity</code>, <code>a_connected_trace_equality_does_not_supply_the_exact_flow</code>, <code>a_totalized_inverse_trace_identity_does_not_supply_an_admissible_flow</code>, <code>extended_values_distinguish_finite_and_divergent_outcomes</code>, <code>a_positive_argument_has_a_positive_exponential_denominator</code>, <code>the_exponential_denominator_has_derivative_one_at_zero</code>, <code>the_exponential_denominator_has_its_actual_small_argument_slope</code>, <code>the_exponential_normalizer_tends_to_one</code>, <code>the_half_a_source_inverse_has_the_actual_exponential_denominator</code>, <code>a_positive_scaled_momentum_approaches_zero</code>, <code>the_preferred_inverse_is_the_actual_scaled_normalizer</code>, <code>the_preferred_inverse_has_zero_momentum_limit_scale_squared</code>, <code>the_sharper_inverse_has_its_actual_singular_factor</code>, <code>the_sharper_inverse_has_the_actual_inverse_momentum_asymptotic</code>, <code>the_sharper_inverse_diverges_at_zero_momentum</code>, <code>a_fixed_positive_momentum_outgrows_a_vanishing_scale</code>, <code>every_positive_shape_has_the_unregulated_fixed_momentum_limit</code>, <code>the_softer_inverse_has_the_actual_square_root_factor</code>, <code>the_softer_inverse_has_zero_zero_momentum_limit</code>, <code>the_exponential_denominator_has_its_actual_derivative</code>, <code>the_normalizer_has_the_actual_half_linear_correction</code>, <code>the_preferred_source_inverse_has_its_actual_half_momentum_coefficient</code>, <code>the_preferred_leading_expression_has_a_remainder_smaller_than_momentum_squared</code>, <code>the_actual_regulator_retains_the_original_exponential_ratio</code>, <code>the_actual_regulator_is_positive_at_nonzero_momentum</code>, <code>finite_wavefunction_normalization_preserves_the_softer_zero_mode_limit</code>, <code>the_preferred_profile_has_actual_momentum_then_scale_limit_zero</code>, <code>a_positive_shape_has_actual_scale_then_momentum_limit_zero</code>, <code>the_preferred_profile_has_two_actual_commuting_limits</code>, <code>the_sharper_profile_has_actual_momentum_then_scale_divergence</code>, <code>the_sharper_profile_has_two_actual_noncommuting_limits</code>, <code>the_softer_zero_mode_remains_zero_in_the_ultraviolet</code>, <code>the_softer_actual_zero_mode_does_not_diverge_in_the_ultraviolet</code>, <code>totalized_zero_momentum_values_do_not_replace_physical_limits</code>, <code>the_source_inverse_retains_its_general_positive_shape_parameter</code>, <code>a_positive_power_preserves_the_positive_zero_approach</code>, <code>the_general_source_inverse_has_the_actual_small_momentum_factor</code>, <code>the_general_source_normalizer_argument_approaches_zero</code>, <code>every_sharper_positive_profile_diverges_at_zero_momentum</code>, <code>every_softer_positive_profile_has_zero_zero_momentum_limit</code>, <code>every_positive_source_profile_has_the_fixed_momentum_infrared_limit</code>, <code>the_full_sharper_parameter_range_has_actual_noncommuting_orders</code>, <code>finite_wavefunction_normalization_gives_zero_mode_failure_for_every_softer_positive_shape</code>, <code>a_singular_wavefunction_changes_the_actual_softer_zero_mode</code>, <code>the_singular_wavefunction_gives_a_nonzero_softer_zero_mode_limit</code>, <code>the_singular_softer_zero_mode_actually_diverges_in_the_ultraviolet</code>, <code>the_softer_zero_mode_warning_needs_its_finite_wavefunction_qualification</code>, <code>the_actual_regulator_has_zero_fixed_momentum_infrared_limit</code>, <code>a_nonzero_finite_wavefunction_transports_sharper_noncommutation_to_the_regulator</code>, <code>a_vanishing_wavefunction_removes_the_sharper_zero_mode_divergence</code>, <code>the_sharper_regulator_with_vanishing_wavefunction_has_actual_commuting_limits</code>, <code>inverse_propagator_noncommutation_does_not_supply_regulator_noncommutation</code>, <code>the_represented_inverse_agrees_with_the_source_on_the_positive_domain</code>, <code>positive_profile_agreement_preserves_an_actual_ordered_value</code>, <code>the_source_formula_domain_supplies_the_full_parameter_qualifications</code>, <code>original_regulator_shapes_realize_distinct_commuting_and_divergent_orders</code>, <code>preferred_shape_commutation_does_not_transfer_to_sharper_shape</code>, <code>sharper_shape_noncommutation_does_not_transfer_to_preferred_shape</code>, <code>named_regulator_shape_does_not_supply_original_exponential_profile</code>, <code>regulated_legendre_calculation_establishes_exact_flow</code>, <code>exact_flow_calculation_retains_equation_two_formula</code>, <code>established_exact_flow_retains_the_actual_inverse</code>, <code>regulator_endpoints_establish_interpolation</code>, <code>exact_flow_realizes_shared_infinitesimal_scale_generator</code>, <code>complete_solution_bridge_realizes_shared_generator_integration_bridge</code>, <code>endpoint_route_establishes_shared_integrated_scale_flow</code>, <code>constant_field_projection_establishes_exact_potential_flow</code>, <code>exact_regulated_scale_flow_model_retains_paper_semantics</code>, <code>regulated_functional_setup_realizes_shared_scale_setup</code>, <code>regulated_functional_setup_realizes_shared_selected_scale_setup</code>, <code>exact_flow_calculation_realizes_shared_calculation</code>, <code>wetterich_inputs_make_shared_exact_flow_route_applicable</code>, <code>wetterich_exact_flow_source_derivation_makes_shared_route_applicable</code>, <code>wetterich_inputs_realize_structural_exact_regulated_flow_explanation</code>, <code>wetterich_source_inputs_realize_source_structural_exact_regulated_flow_explanation</code>, <code>wetterich_exact_flow_realizes_shared_exact_regulated_scale_flow</code>, <code>wetterich_shared_exact_flow_realizes_exact_infinitesimal_generator</code>, <code>established_shared_flow_retains_the_selected_formula</code>, <code>established_shared_flow_retains_the_actual_inverse</code>, <code>derivative_expansion_realizes_shared_projection_setup</code>, <code>potential_calculation_realizes_shared_exact_projection</code>, <code>wetterich_inputs_make_shared_projection_route_applicable</code>, <code>wetterich_projection_source_derivation_makes_shared_route_applicable</code>, <code>wetterich_projection_inputs_realize_structural_exact_projected_scale_flow_explanation</code>, <code>wetterich_projection_source_inputs_realize_source_structural_exact_projected_scale_flow_explanation</code>, <code>wetterich_potential_realizes_shared_exact_projected_scale_flow</code>, <code>wetterich_projection_exhibits_nonvacuous_shared_exact_projected_scale_flow</code>, <code>wetterich_model_inputs_establish_shared_grounding</code>, <code>wetterich_projection_establishes_grounded_shared_flow</code>, <code>grounded_wetterich_flow_transfers_every_shared_claim</code>, <code>exact_potential_flow_supports_qualified_truncation</code>, <code>explicit_prediction_control_would_establish_controlled_approximation</code>, <code>scope_qualifications_distinguish_commuting_preferred_and_noncommuting_sharper_shapes</code>, <code>scope_qualifications_exclude_noncommutation_for_the_preferred_shape</code>, <code>complete_routes_establish_grounded_scoped_conclusion</code>, <code>exact_flow_does_not_supply_endpoint_interpolation</code>, <code>approximate_equation_does_not_supply_quantitative_control</code>, <code>completed_technical_routes_do_not_supply_grounding</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (12)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>zero_mode_atoms_retain_general_parameters_and_wavefunction_conditions</code>, <code>natural_regulator_atom_retains_the_actual_asymptotic_remainder</code>, <code>exact_flow_route_is_semantically_realized</code>, <code>endpoint_interpolation_route_is_semantically_realized</code>, <code>exact_potential_flow_route_is_semantically_realized</code>, <code>qualified_truncation_route_is_semantically_realized</code>, <code>grounded_scoped_conclusion_route_is_semantically_realized</code>, <code>route_semantic_realization_is_exhaustive</code>, <code>inverse_source_atom_retains_actual_kernel_identities</code>, <code>exact_flow_formula_atom_retains_actual_kernel_inverse</code>, <code>exact_flow_result_atom_retains_actual_kernel_inverse</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (16)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>exact_flow_source_inputs_are_independent_hypotheses</code>, <code>endpoint_source_inputs_are_independent_hypotheses</code>, <code>potential_and_truncation_source_inputs_are_independent_hypotheses</code>, <code>scope_and_grounding_source_inputs_are_independent_hypotheses</code>, <code>exact_and_endpoint_result_steps_apply_exact_inputs</code>, <code>exact_flow_route_exposes_equation_two_formula</code>, <code>endpoint_output_steps_project_exact_endpoint_result</code>, <code>potential_and_truncation_result_steps_apply_exact_inputs</code>, <code>grounded_result_applies_exact_technical_scope_and_grounding_inputs</code>, <code>exact_flow_retains_paper_derivation</code>, <code>qualified_truncation_retains_expectation_and_open_control</code>, <code>scoped_conclusion_retains_approximation_and_open_scope</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (45)</h3><p class="identifier-run"><code>regulatedQuadraticTerm</code>, <code>generatingFunctional</code>, <code>averageFieldDefinition</code>, <code>connectedTwoPointFunction</code>, <code>modifiedLegendreTransform</code>, <code>inverseHessianIdentity</code>, <code>fixedFieldScaleDerivative</code>, <code>exactFlowCalculation</code>, <code>exactFlowFormula</code>, <code>exactEffectiveActionFlow</code>, <code>positiveRegulator</code>, <code>infraredRegulatorLimit</code>, <code>infraredEffectiveActionLimit</code>, <code>ultravioletRegulatorLimit</code>, <code>ultravioletClassicalActionLimit</code>, <code>ultravioletInitialValueAdequacy</code>, <code>shellLocalization</code>, <code>infraredEndpointCalculation</code>, <code>ultravioletEndpointCalculation</code>, <code>interpolationBridge</code>, <code>completeSolutionBridge</code>, <code>endpointResult</code>, <code>endpointInterpolation</code>, <code>completeFlowSolution</code>, <code>derivativeExpansionAnsatz</code>, <code>constantFieldExpansion</code>, <code>potentialHessian</code>, <code>potentialProjectionCalculation</code>, <code>exactPotentialFlow</code>, <code>usefulTruncationSetup</code>, <code>approximateReductionCalculation</code>, <code>approximatePotentialFlow</code>, <code>zeroAnomalousDimensionExpectation</code>, <code>priorApplicationEvidence</code>, <code>systematicCorrectionBridge</code>, <code>systematicCorrections</code>, <code>quantitativeControlOpen</code>, <code>qualifiedUsefulTruncation</code>, <code>sharperRegulatorZeroModeProblem</code>, <code>softerRegulatorZeroModeProblem</code>, <code>naturalRegulatorChoice</code>, <code>constrainedActionCorrespondenceOpen</code>, <code>modelRealizationBridge</code>, <code>theoryModelGrounding</code>, <code>groundedScopedConclusion</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (45)</h3><p class="identifier-run"><code>cutoffTerm</code>, <code>generatingFunctional</code>, <code>averageField</code>, <code>connectedPropagator</code>, <code>legendreTransform</code>, <code>inverseIdentity</code>, <code>scaleDerivative</code>, <code>exactFlowCalculation</code>, <code>exactFlowFormula</code>, <code>exactFlow</code>, <code>regulatorPositivity</code>, <code>infraredCondition</code>, <code>infraredLimit</code>, <code>ultravioletCondition</code>, <code>ultravioletLimit</code>, <code>ultravioletInitial</code>, <code>shellSupport</code>, <code>infraredEndpointCalculation</code>, <code>ultravioletEndpointCalculation</code>, <code>interpolationBridge</code>, <code>completeSolutionBridge</code>, <code>endpointResult</code>, <code>interpolation</code>, <code>completeSolution</code>, <code>derivativeAnsatz</code>, <code>constantExpansion</code>, <code>hessian</code>, <code>potentialProjectionCalculation</code>, <code>potentialFlow</code>, <code>truncationSetup</code>, <code>approximateReductionCalculation</code>, <code>approximateFlow</code>, <code>anomalousExpectation</code>, <code>priorEvidence</code>, <code>systematicCorrectionBridge</code>, <code>corrections</code>, <code>errorControlScope</code>, <code>truncationAssessment</code>, <code>sharperScope</code>, <code>softerScope</code>, <code>naturalChoice</code>, <code>correspondenceScope</code>, <code>realization</code>, <code>grounding</code>, <code>scopedConclusion</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (45)</h3><p class="identifier-run"><code>addCutoffTerm</code>, <code>defineGeneratingFunctional</code>, <code>defineAverageField</code>, <code>defineConnectedPropagator</code>, <code>defineModifiedLegendreTransform</code>, <code>deriveInverseIdentity</code>, <code>calculateScaleDerivative</code>, <code>supplyExactFlowCalculation</code>, <code>retainExactFlowFormula</code>, <code>deriveExactFlow</code>, <code>stateRegulatorPositivity</code>, <code>imposeInfraredCondition</code>, <code>deriveInfraredLimit</code>, <code>imposeUltravioletCondition</code>, <code>deriveUltravioletLimit</code>, <code>retainUltravioletInitialValue</code>, <code>establishShellLocalization</code>, <code>supplyInfraredEndpointCalculation</code>, <code>supplyUltravioletEndpointCalculation</code>, <code>supplyInterpolationBridge</code>, <code>supplyCompleteSolutionBridge</code>, <code>deriveEndpointResult</code>, <code>establishInterpolation</code>, <code>interpretCompleteSolution</code>, <code>selectDerivativeAnsatz</code>, <code>expandAroundConstantField</code>, <code>calculatePotentialHessian</code>, <code>supplyPotentialProjectionCalculation</code>, <code>deriveExactPotentialFlow</code>, <code>selectUsefulTruncation</code>, <code>supplyApproximateReductionCalculation</code>, <code>reduceToApproximateFlow</code>, <code>stateZeroAnomalousExpectation</code>, <code>retainPriorEvidence</code>, <code>supplySystematicCorrectionBridge</code>, <code>retainSystematicCorrections</code>, <code>retainOpenErrorControl</code>, <code>deriveQualifiedTruncation</code>, <code>retainSharperZeroModeScope</code>, <code>retainSofterZeroModeScope</code>, <code>selectNaturalRegulator</code>, <code>retainCorrespondenceScope</code>, <code>stateModelRealizationBridge</code>, <code>stateGrounding</code>, <code>deriveGroundedScopedConclusion</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (5)</h3><p class="identifier-run"><code>exactFlow</code>, <code>endpointInterpolation</code>, <code>exactPotentialFlow</code>, <code>qualifiedTruncation</code>, <code>groundedScopedConclusion</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (5)</h3><p class="identifier-run"><code>exactFunctionalDerivation</code>, <code>regulatorEndpointInterpretation</code>, <code>exactConstantFieldProjection</code>, <code>qualifiedApproximation</code>, <code>groundedScopedAssessment</code></p></div>
+      </section>
+    </section>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="exactFlow">
+        <h3 data-route-field="identifier"><code>exactFlow</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactFunctionalDerivation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>addCutoffTerm</code>, <code>defineGeneratingFunctional</code>, <code>defineAverageField</code>, <code>defineConnectedPropagator</code>, <code>defineModifiedLegendreTransform</code>, <code>deriveInverseIdentity</code>, <code>calculateScaleDerivative</code>, <code>supplyExactFlowCalculation</code>, <code>retainExactFlowFormula</code>, <code>deriveExactFlow</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>exactFlowFormula</code>, <code>exactFlow</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="endpointInterpolation">
+        <h3 data-route-field="identifier"><code>endpointInterpolation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>regulatorEndpointInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>exactFlow</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRegulatorPositivity</code>, <code>imposeInfraredCondition</code>, <code>imposeUltravioletCondition</code>, <code>retainUltravioletInitialValue</code>, <code>establishShellLocalization</code>, <code>supplyInfraredEndpointCalculation</code>, <code>supplyUltravioletEndpointCalculation</code>, <code>supplyInterpolationBridge</code>, <code>supplyCompleteSolutionBridge</code>, <code>deriveEndpointResult</code>, <code>deriveInfraredLimit</code>, <code>deriveUltravioletLimit</code>, <code>establishInterpolation</code>, <code>interpretCompleteSolution</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>endpointResult</code>, <code>interpolation</code>, <code>completeSolution</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="exactPotentialFlow">
+        <h3 data-route-field="identifier"><code>exactPotentialFlow</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactConstantFieldProjection</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>exactFlow</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>selectDerivativeAnsatz</code>, <code>expandAroundConstantField</code>, <code>calculatePotentialHessian</code>, <code>supplyPotentialProjectionCalculation</code>, <code>deriveExactPotentialFlow</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>potentialFlow</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="qualifiedTruncation">
+        <h3 data-route-field="identifier"><code>qualifiedTruncation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedApproximation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>exactPotentialFlow</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>selectUsefulTruncation</code>, <code>supplyApproximateReductionCalculation</code>, <code>reduceToApproximateFlow</code>, <code>stateZeroAnomalousExpectation</code>, <code>retainPriorEvidence</code>, <code>supplySystematicCorrectionBridge</code>, <code>retainSystematicCorrections</code>, <code>retainOpenErrorControl</code>, <code>deriveQualifiedTruncation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>truncationAssessment</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="groundedScopedConclusion">
+        <h3 data-route-field="identifier"><code>groundedScopedConclusion</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>groundedScopedAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>exactFlow</code>, <code>endpointInterpolation</code>, <code>exactPotentialFlow</code>, <code>qualifiedTruncation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>retainSharperZeroModeScope</code>, <code>retainSofterZeroModeScope</code>, <code>selectNaturalRegulator</code>, <code>retainCorrespondenceScope</code>, <code>stateModelRealizationBridge</code>, <code>stateGrounding</code>, <code>deriveGroundedScopedConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopedConclusion</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving five routes, forty-five source-mapped claims and steps, premise-free source contracts, exact premise reconstruction for composed results, the literal equation-(2) trace formula, the exact functional flow, independent endpoint conditions, exact potential projection, qualified truncation, the original exponential regulator profile, shape-dependent ordered-limit outcomes, grounding, shared exact-flow realization with a direct nonvacuous endpoint, independently inhabited countermodels, and three inherited-status audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Wetterich1993.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Wetterich1993/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Wetterich1993/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-functional","label":"Setup: regulated functionals","terms":["regulated functional setup","quadratic infrared regulator","modified Legendre transform","connected two-point function"]},
+      {"target":"concept-flow","label":"Result: exact functional flow","terms":["exact effective-action flow","exact functional flow","full regulated propagator","one-loop form"]},
+      {"target":"concept-endpoints","label":"Result: endpoint interpolation","terms":["endpoint interpolation","classical-to-full interpolation","ultraviolet initialization","shell localization"]},
+      {"target":"concept-potential","label":"Result: exact potential flow","terms":["exact potential flow","constant-field projection","derivative expansion"]},
+      {"target":"concept-truncation","label":"Approximation: qualified truncation","terms":["qualified useful truncation","local-potential reduction","approximate potential equation","systematic corrections"]},
+      {"target":"concept-control","label":"Open: quantitative control","terms":["controlled approximation","quantitative error control","prediction agreement"]},
+      {"target":"concept-regulator","label":"Scope: regulator choice","terms":["regulator scope","natural masslike regulator","zero-mode problems","constrained average action"]},
+      {"target":"concept-grounding","label":"Framework: grounded result","terms":["grounded scoped conclusion","selected scalar-field system","theory–model grounding"]},
+      {"target":"concept-shared","label":"Framework: exact scale flow","terms":["shared exact-flow semantics","shared exact-flow framework"]},
+      {"target":"eq-definitions","label":"Equation 1: regulated definitions","terms":["cutoff term","average field","W_k"]},
+      {"target":"eq-inverse","label":"Equation 2: inverse Hessian","terms":["inverse identity","full scale-dependent Hessian"]},
+      {"target":"eq-flow","label":"Equation 3: Wetterich flow","terms":["effective-average-action flow","scale derivative","full propagator trace","equation two"]},
+      {"target":"eq-endpoints","label":"Equation 4: endpoints","terms":["k tends to zero","ultraviolet end","full effective action"]},
+      {"target":"eq-derivative","label":"Equation 5: derivative expansion","terms":["wavefunction factor","additional kinetic function"]},
+      {"target":"eq-truncation","label":"Equation 6: qualified reduction","terms":["zero anomalous dimension","prior application evidence"]},
+      {"target":"eq-regulator","label":"Equation 7: regulator scope","terms":["beta greater than one","beta less than one","beta = 1"]},
+      {"target":"eq-claims","label":"Equation 8: selected claims","terms":["four selected claims","FlowClaim"]},
+      {"target":"eq-grounding","label":"Equation 9: grounded transfer","terms":["model realization","theory-entailment"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

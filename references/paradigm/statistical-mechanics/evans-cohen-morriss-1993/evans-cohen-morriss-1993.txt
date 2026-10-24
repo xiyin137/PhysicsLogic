@@ -1,0 +1,332 @@
+VoLUME 71, NUMsm         15                 PHYSICAL REVIEW LETTERS                                                     11 OcToem 1993
+
+                       Probability of Second Law Violations in Shearing Steady States
+                                                              Denis 3. Evans
+     Research School of Chemistry,     Australian    lVational Uni versity, Canberra, Australian   Capital Territory 2600, Australia
+
+                                                             E. G. D. Cohen
+                             The Rockefeller University,    1230 York Avenue,       iVew York, lVew York l002I
+
+                                                          G. P. Morriss
+                     School of Physics, University of South Wales, Kensington,          lVew South Wales,   Australia
+                                                        (Received 26 March 1993)
+                %'e propose a new definition of natural invariant measure for trajectory segments of finite duration for
+             a many-particle system. On this basis we give an expression for the probability of fluctuations in the
+             shear stress of a fluid in a nonequilibrium  steady state far from equilibrium.   In particular we obtain a
+             formula for the ratio that, for a finite time, the shear stress reverses sign, violating the second law of
+             thermodynamics.     Computer simulations support this formula.
+
+             PACS numbers:    47. 10.+g, 05.20. —y
+
+
+   Recently some progress has been made in relating mac-                dex n in (1). Equation (1) and all r-dependent equations
+roscopic nonequilibrium    properties, such as the transport            in the following, are to be interpreted as specializations
+coeScients of many-particle systems, to the dynamical                   for finite z of the corresponding equations for the entire
+chaos of their phase space trajectories [1-5]. In particu-              trajectory, obtained for z
+lar, the two-dimensional      modified Lorentz model has                   Using (1), stationary state averages can be computed.
+been studied [3-5], using the natural invariant measure
+for cycle expansions in terms of unstable periodic orbits
+in a dynamical system [3,4]. Although a rather complete                                                                                 (2)
+theory has been developed for this system where one par-
+ticle moves through a periodic triangular array of hard                 is a time average of the phase function 2 over the seg-
+disks, the methods used so far are limited to this very spe-            ment i, then the average of A over all segments i all of
+cial model. Motivated by these one-dimensional results,                 duration z is
+we propose in the present paper a generalization of the
+dynamical measure, as yet not well founded, but poten-                                                                                  (3)
+tially very useful for the study of many-particle systems
+in or far from equilibrium.       In particular, we study a                Before applying the measure (1) to a many-particle
+nonequilibrium   stationary state of a Auid under an exter-             system in a nonequilibrium    stationary state we note that
+nal shear and conjecture a natural invariant measure for                in general the ratio of the probabilities for a trajectory
+trajectory segments of this many- particle system [6].                  segment i to be in a state i or in a state i defined belo~,
+This allows us to derive an expression for the ratio of the             for which the signs of the corresponding Lyapunov ex-
+probabilities to find the Auid on a phase space trajectory              ponents are reversed, is given by
+segment of duration z in a dynamical state with an in-
+duced shear stress in the direction of or opposite to, re-                   p;        exp[ —g„(+X;„r]           exp[ —g„i+a;„r]
+spectively, the externally imposed shear rate. The second                    p, »      exp[ —g„)+X,» „r]         exp[++„i X; „r]
+case constitutes, for a finite time z, a violation of the
+second law of thermodynamics.                                                       =exp                =exp[lVd(a;), r] .              (4)
+   The normalized natural invariant measure of a multidi-
+mensional system we propose as [6,7]                                    Here one has used that [2, 8]
+
+              A;             exp[ —g„i+a; „r]                               gX; „=—lVd(a, ), ,                                          (5)
+   p;(r) =              g;exp[ —g„~+t; „r]
+                                                                        where % is the number of particles of the system and d is
+Here the index i =1, . . . , M labels phase space trajectory            the dimension of space. We emphasize that (4) only in-
+
+         (
+segments I; (t) on each of which the system spends a time
+r (0» t r). M is, in our simulations, of the order 10 .
+A; is the product of expanding eigenvalues of the stability
+                                                                        volves (a;)„ i. e. , the sum of all Lyapunov exponents asso-
+                                                                        ciated with the segment i (which is, as will be shown
+                                                                        below, related to the dissipation of energy on the trajecto-
+matrix [2,6] of the trajectory segment i and [); „/ the set             ry segment i in the nonequilibrium      stationary state), not
+of corresponding positive local Lyapunov exponents, as                  the sum of the positive Lyapunov exponents alone. This
+indicated by the + signs in the summations over the in-                 enables us to make simple statements on the relative
+
+                                                003 1-9007/9 3/7 1 (1 5) /2401 (4) $06.00                                              2401
+                                                  1993 The American Physical Society
+VOLUME         71, NUMBER 15                            P H YSI CAL R EV I E%'     LETTERS                                                                                11 OCTOBER 1993
+
+weights of any states of the system, even those far from
+equilibrium.   To the best of our knowledge such a formu-
+                                                                           denoted by i and              i,
+                                                                                                  which have a given value of the pres-
+                                                                           sure tensor (P„y;), and its opposite, (P y;x), = —(P„y;)„
+la is not in the literature, where instead of the dynamical                respectively. We note that the state i~ seen in the com-
+weights used here, nonequilibrium      distribution functions              puter simulations is not the time reversed state i of i
+appear derived from the equilibrium Gibbs distribution,                    which has (P, ;z), =(P„y;), [since P y(I ) is an even
+without incorporating a thermostating mechanism to as-                     function of p] but also —y instead of y, as M (q, p, y)
+sure the existence of a stationary state [91 [cf. Eqs. (6)                  = (q, —p, —y), where M is the time reversal operator.
+below].                                                                    The observed state i with —(P„y;), and y is obtained
+   Although we would like to test Eq. (1) directly, statist-               from the state i by the transformation        M =M M,
+ical fluctuations in the value of X; „amplified by the ex-                 where M (q, p, y) = (x, —   y, z, p„, —py,      y) [81, which                                  p„—
+ponentation in Eq (1. ) make a direct numerical test of                    leaves the SLLQD equations as well as y invariant. This
+that equation very diScult. This reduces us at present to                  state i has Lyapunov exponents opposite to those of the
+a test of Eq. (4). To that end we consider a nonequilibri-                 state i, since M (but not M ) changes their signs; i. e. ,
+um stationary state of a fiuid driven by an external shear                 kK         A, 2+d — +]. Therefore   we can apply (4) to com-
+                                                                                        '
+
+rate y=Bu, /By, the gradient of the x component of the                     pute the ratio of probabilities to find a segment i with a
+local fluid velocity u in the y direction, and coupled to a                value of the pressure tensor (P,y;), equal to a given value
+thermostat to assure a stationary state. The equations of                  P„y, or to its opposite —P„y„respectively, as
+motion of the particles in such a system are the so-called
+SLLQD equations [8]:
+                                                                                                 =exp, g [Nd(a;), z]/g                                                        1, ,
+      q,
+           =' + yy, . P. =F. —yp---p'                                (6)
+                                                                               P      Pxyi                                                                                I
+
+
+
+
+                                                                           where P* indicates that in the exponent only those
+Here   j =1, . . . ,—
+                    4' labels the   particles of mass m of the
+                                         1V
+                                                                           dynamical states i for which (P„y;), =P„y, should be tak-
+Iluid, pj =mqj        imu„(qj. ) is the peculiar momentum                  en into account. Equation (8) states that the probability
+of particle j with respect to the local fluid velocity                     of seeing an i state with Pxy & 0 lasting a time r is ex-
+ux(qj) =yyj, i is the unit vector in the x direction, and Fj               ponentially smaller than that of seeing the corresponding
+is the intermolecular force on particle j. a is determined                 i state with Pxy, &0 of segment i. The exponent is pro-
+using Gauss' principle of least constraint [8], keeping the                portional to Nd(a;)„a generalized rate of entropy pro-
+internal energy Ho(I ) =gjpj/2m+@(q~, . . . , qjv) fixed,                  duction during z in the segment i (see below).
+where I =(q;, p~, . . . , q~, p~) is the phase of all particles               The molecular dynamics simulations were carried out
+and @ is the total potential energy of the fluid, leading to               for N =56 disks, in d =2, interacting with a WCA poten-
+      dHO(I )/dt = —a(I")gpj /m —P„y(I ) Vy=0.                             tial, using Lees-Edwards periodic boundary conditions
+                         J                                                  [8], for an internal energy per particle Ho/N =1.56032, a
+Here P„y(I ) is the microscopic pressure tensor                            number density n=Na /V=0. 8, shear rates y=O. I and
+
+                       N
+      Pxy(~) V = Z PjxPjy/m                  2   Z xjj'Fjj', y   I
+                                                                                                                          x = 0. 1, y = 0.5
+                   j       1                     j~j
+                                                                              0.007—         I   I   I   I    I   ~   I    I   I    I        I   I   I        I       I
+
+
+
+
+where                        jvolume
+           Fjj is the force on due to j' (Fj =pj't~j~Fjj),
+                                                                              0.006                                                 ~0
+                                                                                                                                        gg
+                                                                                                                                             /yA
+                                                                                                                                                                                  entropy
+x~~   =qj„—qj„, and V is the         of the fluid. Thus                                                                            C'
+                                                                                                                                                         1t
+                                                                                                                                                                                production
+                                                                                                                                                                                 negative
+
+      a=a(I ) =- Pxy Vy
+                                                                              0.005
+                                         '              (7)                   0.004
+                               , p,'/m
+                                                                                                                                                                  C
+
+
+
+
+and a; in Eq. (4) is given by (7) specialized to the trajec-                  0.003
+tory segment i and similarly for P„y;. In Eqs. (6) and                                                                               entropy
+                                                                                                                                   production
+ (7) and subsequent equations, all quantities are interpret-                                                                         positive
+ed as dimensionless [2], by scaling them with the particle                    0.001—
+mass       I
+          and the parameters e and o. of the steeply repul-
+sive Weeks-Chandler-Anderson       (WCA) potential 4(r)
+                                                                              0.000—
+                                                                                   -4.00         -300                 -200               -100                             000        100     2.00
+ [10], used here to compute the interparticle forces Fjj'
+@(r) =4e[(a/r) ' —(a/r) ]+a for r 2' a and
+                   )
+%(r) =0 for r 2'jsa, where r is the interparticle dis-
+                                                                 (           FIG. 1. The probability     distribution of segment averages,
+                                                                                                                                                              xy7
+
+
+
+                                                                           (P,~;)„of the xy element of the pressure tensor for 56 &CA
+tance. For this potential the flow is assumed to be hyper-                 disks at Ho/N=1. 56032, n =0.8, a shear rate y=0. 5, and a
+bolic, as for a hard sphere fluid.                                         segment time r =O. I. For those states where (P„~;), = P„~, is
+   We now apply the ratio (4) to determine the probabili-                  positive the entropy production is negative for a period of time
+ty of occurrence of two dynamical states of segment i,                     r, counter to the second law of therrnodynarnics.
+
+2402
+VOLUME
+
+      0.040 —
+      0.035—
+              —
+              71, NUMBER 15
+
+                            0 *+
+                                '
+
+
+
+                                                   +
+                                                                          PH YSICAL REVIEW LETTERS
+
+
+                                                                       z = 0. 16, y = 0. 1
+                                                                                                               0. 16 —
+                                                                                                                         )
+                                                                                                                                                      L
+
+                                                                                                                                                 —» -7=0.1
+                                                                                                                                                                 11 OCTOBER 1993
+
+
+
+                                                                                                                                                                                         0.9
+                                                                                                               0. 14—
+      0.030—                                                                                                                                          y=05                               0.8
+                                                                                                                                                                                                CD
+                                                       op++
+                                                                                                               0. 12—
+C4    0.025—                                              ~ gy                                                                                                                           0.7
+      0.020—                                                                                             o     0. 10--                                                                   0.6
+
+ A
+      0.015—                                                                                                   0.08—
+                                                                                                                                                                                         0.4
+ V    0.010—
+      0.005:    — —   -   — —
+                                    (CX)
+                                         x, Px yx
+
+                                    ~(p xyz
+                                                                                                               0.06
+                                                                                                                      0.0
+                                                                                                                             +
+                                                                                                                             0.4
+                                                                                                                                   T   T    1
+
+
+
+                                                                                                                                           0.8
+                                                                                                                                                 ~   ~ ~~
+                                                                                                                                                      T
+                                                                                                                                                      1.2
+                                                                                                                                                             ~    1
+
+
+
+
+                                                                                                                                                                 1.6
+                                                                                                                                                                       1   w   1
+
+
+
+                                                                                                                                                                                   2.0
+                                               t        'T           T'
+          -0.70           -0.60            -0.50       -0.40       -0.30      -0.20     -0. 10   0.00      FIG. 3. The slope obtained from the probability ratio H as a
+                                                                                                        function of z for y=0. 1 and 0.5. The error bars are for most of
+                                                                 xyx
+                                                                                                        the data smaller than the plotting symbols. The smooth curves
+     FIG. 2. The logarithmic                      ratio 11(P„»,) and
+                                                       probability                                      show weighted least-squares exponential fits. For y=0. 1 the
+(a), , p, , as a function of the segment       averaged shear stress                                    asymptotic   fitted slope, namely,       —0.0633 + 0.001, agrees
+Pzy    (P y, , ), for z =0. 1 6 and y =0. 1 . As can be seen the two                                    within estimated    statistical uncertainties with the slope of
+curves are essentially linear [11], with very nearly equal slopes.                                       —0.06259+ 0.00003, predicted from the (a), , p, data using
+                                                                                                                                                             ,
+The agreement between the two slopes becomes progressively                                              (8) (and indicated by the arrow). For y =0.5 the corresponding
+better as z increases. The straight line shows the results of a                                         slopes are —  0.313+ 0.01 and —0.3137+' 0.0003 (indicated by
+weighted linear least-squares fit to the logarithmic probability                                        the same arrow), respectively, consistent with the proportionali-
+ratio data.                                                                                             ty of a and y.
+
+
+
+0.5, and various times    ~ ranging from 0 to 2. The solu-                                              rather than Eq. (1), it can nevertheless be considered as
+tions to the equations (6) and (7) for q;(t), p;(t) allow an                                            an indirect check of our conjectured dynamically generat-
+evaluation of (a;)„by using (7) to compute a time aver-                                                 ed natural measure Eq. (1). We remark that the seg-
+age over the trajectory segment I.                                                                      ments i must be large enough for their measures p; to be
+   In Fig. 1, the observed probability distribution function                                            essentially independent of each other, but small enough
+of (P„«;), over the segments i = I, . . . , M is plotted. The                                           that Auctuations P„~, and —P„~, can be observed.
+distribution is approximately     Gaussian with a mean of                                                  In the limit r          ~,
+                                                                                                                                  when the segment i becomes the
+about —1. 116. The right hand tail of the distribution                                                  entire phase space trajectory and for large N, Nd(a;), /ka
+function, where (P„«;), & 0, is due to segments
+for a time i, the second law of thermodynamics is violat-
+                                                         where                        i,                (kg is Boltzmann's constant) can be considered as a gen-
+                                                                                                        eralized rate of entropy production of the system [12].
+ed. With increasing r these violations decrease and for                                                 This follows from Eq. (7), if one identifies the temper-
+z      ~, the second law requires that P„«, 0 and
+(a), &0 (cf. Fig. 3).
+                                                                                       (                ature T of the system with the kinetic temperature
+                                                                                                        (gj~=~pj /2m)/Ndkq, where the average is a time average
+   In Fig. 2 the ratio of the probabilities of observing seg-                                           over the entire trajectory. Thus the measure (1) can be
+ments i and i in states characterized by the values                                                     considered as a dynamical replacement of the Gibbs dis-
+P «, =(P„«;), and —P„«„respectively, are considered.                                                    tribution function [9] applicable also to nonequilibrium
+Plotted are II(P «, ) =—ln[p(P„«, )/p( —P„«, )]/2Nz as well                                             stationary states of realistic many-particle systems, possi-
+as (a), p, , (the average (a), of (a;), over all segments i,                                            bly very far from equilibrium, suggesting the usefulness
+at given (P «;), =P„«, ) as a function of P„«„ for y=0. 1                                               of the dynamical weight method in nonequilibrium sta-
+and z =0. 16. As can be seen both functions are essential-                                              tistical mechanics.
+ly linear in P ~, and have very nearly identical slopes                                                     We hope that these equations will be tested on other
+[11]. The dashed line is a weighted least-squares fit. For                                              problems in statistical mechanics as well.
+increasing r both functions remain linear, but the slope                                                   The authors are indebted to Professor P. Cvitanovic for
+of II(P„«, ) becomes progressively less negative, while that                                            helpful suggestions.   One of us (E.G. D. C. ) gratefully ac-
+of a remains constant. Equation (8) implies that the two                                                knowledges financial support from the Department of En-
+slopes should become identical for r            This is shown              ~.                           ergy under Grant No. DE-F602-88-ER-13847.
+in Fig. 3, where the slope of II(P„«, ) is plotted as a func-
+tion of z for y=0. 1 and y=0. 5. In determining            the
+slope, a weighted least-squares fit of the data was used.                                                    [1] W. G. Hoover and H. A. Posch, Phys. Lett. A 123, 227
+One sees that for                    i
+                          ~, the slopes indeed approach the                                                      (1987); H. A. Posch and W. G. Hoover, Phys. Rev. A 38,
+corresponding     z-independent     slopes of (a),
+      ~, indicated by the arrow. The agreement with Eq.
+                                                            for                         t,                       473 (1988); 39, 2175 (1989); G. P. Morriss, Phys. Lett. A
+                                                                                                                 134, 307 (1989).
+(8) is very good. While this result is a check of Eq. (4)                                                    [2] D. J. Evans, E. G. D. Cohen, and G. P. Morriss, Phys.
+
+                                                                                                                                                                                               2403
+VOLUME   71, NUMBER 15                  P H YSICAL R EVI E%'          LETTERS                                 11 OCTOBER 1993
+
+     Rev. A 42, S990 (1990); D .J. Evans, S. Sarman, A.          [6] J.-P. Eckmann and D. Ruelle, Rev. Mod. Phys. 57, 617
+     Baranyai, E. G. D. Cohen, and G. P. Morriss, in Micro-          (1985).
+     scopic Simulations of Complex Hydrodynamic Phenome          [7] J.-P. Eckmann and J. Procaccia, Phys. Rev. A 34, 659
+     na, edited by M. Mareschal and B. Holian, NATO ASI              (1986).
+     Series B, Vol. 292 (Plenum, New York, 1991), p. 285; S.     [8] D. J. Evans and G. P. Morriss, Statistical Mechanics of
+     Sarman, D. J. Evans, and G. P. Morriss, Phys. Rev. A 45,        Nonequilibrium Liquids (Academic, London, 1990).
+     2233 (1992).                                                [9] J. P. Dyre, Phys. Rev. A 40, 2207 (1989); G. N. Bochkov
+ [31 W. G. Hoover, B. Moran, C. G. Hoover, and W. J. Evans,          and Yu. B. Kuzovlev, Zh. Eksp. Teor. Fiz. 72, 238 (1977)
+     Phys. Lett. A 133, 114 (1988); P. Gaspard and S. A.             [Sov. Phys. JETP 45, 125 (1977)]; Physica (Amsterdam)
+     Rice, J. Chem. Phys. 9(1, 2225 (1989); 90, 2242 (1989);         106A, 443 (1981); 106A, 480 (1981), and references
+     90, 225S (1989); P. Gaspard and G. Nicolis, Phys. Rev.          therein.
+     Lett. 65, 1693 (1990); R. Artuso, E. Aurell, and P. Cvi-   [10] D. A. McQuarrie, Statistical Mechanics (Harper and
+     tanovic, Nonlinearity   3, 325 (1990), and references           Row, New York, 1976), p. 584.
+     therein; P. Cvitanovic, J-P. Eckmann, and P. Gaspard,      [11] In fact it is easy to show that, for instance, in two dimen-
+     Niels Bohr Institute Report, 1991 (unpublished);      P.        sions in the limit y      0, (a), r„r, =P„r, y/2nkeT, i.e. , is
+     Gaspard and F. Baras, in Microscopic Simulations of             precisely linear in P ~, and equals the rate of entropy pro-
+     Complex Hydrodynamical Phenomena (Ref. [2]), p. 301;            duction per degree of freedom as given by irreversible
+     P. Cvitanovic, P. Gaspard, and T. Schreiber, Chaos 2, 85        thermodynamics.
+    (1992).                                                     [12] In the linear regime y 0+ and for r           ~, Eq. (8) can
+ [4] W. N. Vance, Phys. Rev. Lett. 69, 1356 (1992).                  be obtained from the Green-Kubo expression for the
+ [5] A. Baranyai, D. J. Evans, and E. G. D. Cohen, J. Stat.          viscosity and the assumption of a Gaussian distribution of
+     Phys. 70, 1085 (1993).                                          p (Pxr, ).
+
+
+
+
+2404
+

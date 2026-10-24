@@ -1,0 +1,224 @@
+      ACADÉMIE DES SCIENCES
+              SÉANCE DU LUNDI 9 MARS 1008.
+
+                      PRÉSIDENCE DE M. H. BECQUEREL.
+
+
+
+
+               MEMOIRES ET COMMUNICATIONS
+        DES MEMBRES ET DES CORRESPONDANTS DE L'ACADÉMIE.
+
+
+CHIMIE MINÉRALE.      Sur les carbonates neutres alcalins et a/ca/ino-terrewv.
+                          Note de M. DE Forcrand.
+
+   On connait un assez grand nombre d'expériences relatives à la décompo-
+sition par la chaleur des carbonates neutres alcalins et alcalino-terreux;
+mais, jusqu'ici, il a été impossible de comparer les résultats de ces déter-
+minations avec les données thermochimiques correspondantes, plusieurs
+nombres nécessaires pour les calculs n'étant pas connus. Je me suis proposé
+tout d'abord de combler ces quelques lacunes, puis de faire des comparai-
+sons pour la série complète.
+  I. Données thermochimiques.      Les cycles sont les suivants
+
+
+
+
+   La valeur de A est nulle pour Ca, Sr et Ba. Elle est connue pour Na2
+et K.2 + 5Cal,62 et -f-6CaI,54 ( Berthelot). Je l'ai déterminée directe-
+ment. à -f-ij° pour Li3    +3Col,oG; pour Rb2       -1- 8Cal, 70, et pour Cs2
++ iiCbI, 84.
+  La chaleur de dissolution des oxydes anhydres est mieux connue aujour-
+
+ (') Ou MO pour les alcalino-lerreux.
+                                                                    A*
+motrice de la pile du circuit récepteur peut être diminuée jusqu'à la force
+électromotrice d'un élément Leclanohé et même d'un élément Daniell.
+  Ces différents effets ont été constatés avec des électrolytiques dont la
+pointe positive avait      ^5, de millimètre de diamètre.
+   J'ajoute une observation que j'ai faite il y a longtemps déjà. L'intensité
+du son au téléphone, pour une transmission donnée, est très notablement
+accrue, indépendamment de toute élévation de température ou de toute
+agitation, quand on introduit dans le circuit récepteur deux électrolytiques
+en série au lieu d'un seul. On augmente en même temps le voltage de la pile
+du circuit.
+
+
+           PHYSIQUE.       Sur la théorie du mouvement brownien.
+             Note de M. P. Laxgevin, présentée par M. Mascart.
+
+  1.  Le très grand intérêt théorique présenté par les phénomènes de mou-
+vement- brownien a été signalé par M. Gouy (') on doit à ce physicien
+d'avoir formulé nettement l'hypothèse qui voit dans ce mouvement conti-
+nuel des particules en suspension dans un fluide un écho de l'agitation ther-
+mique moléculaire, et de l'avoir justifiée expérimentalement, au moins
+de manière qualitative, en montrant la parfaite permanence du mouvement
+brownien et son indifférence aux actions extérieures lorsque celles-ci ne
+modifient pas la température du milieu.
+   Une vérification quantitative de la théorie a été rendue possible par
+M. Einstein     (),qui a donné récemment une formule permettant de prévoir
+quel est, au bout d'un temps donné t, le carré moyen A^, du déplacement Ax
+d'une particule sphérique dans une direction donnée x par suite du mouve-
+ment brownien dans un liquide, en fonction du rayon a de la particule, de
+la viscosité p. du liquide et. de la température absolue T. Cette formule est
+
+
+
+où R est la constante des gaz parfaits relative à une molécule-gramme et JN
+
+
+  (') Gouy, Joiirn. de Phys., 2e série, t. VII, 1888, p. 561j Comptes rendus, t. CIX,
+1889, p. 102.
+   (2) A. Eikstbln, Ann. d. Pltysik, !f série, t. XVII, 190D, p. 549; Ann. d. Pliysik,
+4e série, t. XIX,    fi, p. 071.
+le nombre de molécules dans une molécule-gramme, nombre bien
+                                                                  connu
+aujourd'hui et voisin de 8 x io23.
+   M. Smolnchowski         ()
+                         a tenté d'aborder le même problème par une mé-
+thode plus directe que celles employées par M. Einstein dans les deux
+démonstrations qu'il a données successivement de sa formule, et obtenu
+                                                               a
+pour A; une expression de même forme que Ci), mais qui en diffère par le
+coefficient^.
+   IL J'ai pu constater tout d'abord qu'une application correcte de la
+méthode de M. Smoluchowski conduit à retrouver la formule de M. Ein-
+stein exactement et, de plus, qu'il est facile de donner,
+                                                          par une méthode
+toute différente, une démonstration infiniment plus simple.
+  Le point de départ est toujours le même le théorème d'équiparlition de l'énergie
+cinétique entre les divers degrés de liberté d'un système en équilibre thermique exige
+qu'une particule en suspension dans un fluide quelconque possède, dans la direction
+                                                                                    x,
+ une énergie cinétique moyenne             l,
+                                    RTégale à celle
+                                                Il  d'une
+                                                    d,      l,
+                                                          molécule
+                                                                1       gazeuse de nature
+quelconque, dans une direction donnée, à la même température. Si
+                                                                            = est la
+vitesse à un instant donné de la particule dans la direction considérée,
+                                                                         on a donc pour
+la moyenne étendue à
+                       un grand nombre de particules identiques de masse m
+
+
+
+
+   Une particule comme celle que nous considérons, grande
+                                                            par rapport à la distance
+moyenne des molécules du liquide, et se mouvant par rapport à celui-ci avec la vitesse£
+subit une résistance visqueuse égale à ô^aç d'après la formule de Stores. En réalité,
+cette valeur n'est qu'une moyenne, et en raison de l'irrégularité des chocs des molé-
+cules environnantes, l'action du fluide sur la particule oscille
+                                                                 autour de la valeur
+précédente, de sorte que l'équation du mouvement est, dans la direction
+                                                                              ,r,
+
+
+
+Sur la force complémentaire X nous savons qu'elle est indifféremment positive néga-
+                                                                                   et
+tive, et sa grandeur est telle qu'elle maintient l'agitation de la particule
+la résistance visqueuse finirait par arrêter.
+                                                                             que, sans elle,
+   L'équation (3), multipliée par x, peut s'écrire
+
+
+
+
+  (') M. vos Smolughowski, Ami. d. Physik, 4° série, t. XXt, 1906, p. 756.
+  Si nous considérons un grand nombre de particules identiques et prenons la moyenne
+des équations (4) écrites pour chacune d'elles, la valeur moyenne du terme Xx est évi-
+demment nulle à cause de l'irrégularité des actions complémentaires X, et il vient, en
+
+
+
+
+prend la valeur constante du premier terme en régime permanent au bout d'un temps
+de l'ordre 67C,u« ou io~8 seconde environ pour les particules sur lesquelles le raouve-
+          6~'JL6!
+ment brownien est observable.
+ On a donc, en régime permanent d'agitation,
+
+
+
+
+d'où, pour un intervalle detemps T,
+
+
+
+  Le déplacement À>c d'une particule est donné par
+
+
+
+et, comme ces déplacements sont indifféremment positifs et négatifs,
+
+
+d'où la formule (i).
+   III. Un premier essai de vérification expérimentale vient d'être fait par
+M. T. Svedberg ('), dont les résultats ne s'écartent de ceux fournis par la
+formule (i) que dans le rapport de i à L\ environ et s'approchent davantage
+de ceux calculés par la formule de M. Smoluchowski.
+  Les deux démonstrations nouvelles que j'ai obtenues de la formule
+de M. Einstein, en suivant pour l'une d'elles la marche amorcée par
+M. Smoluchowski, me paraissent écarter définitivement la modification
+proposée par ce dernier.
+
+  (') T. Svedberg, Studien sur Lehre von dan kolloïden Lôsungen. Upsala, 1907.
+    D'ailleurs, le fait que M. Svedberg ne mesure pas réellement la
+                                                                         quan-
+ tité A^ qui figure dans la formule et l'incertitude sur le diamètre réel des
+ granules ultramicroscopiques qu'il a observés appellent de nouvelles
+                                                                           me-
+ sures faites de préférence sur des granules microscopiques de dimensions
+ plus faciles à connaitre exactement, et pour lesquels l'application de la for-
+ mule de Stokes, qui néglige les effets d'inertie du liquide, est certainement
+ plus légitime.
+
+
+        ACOUSTIQUE.      Flammes sonores renforçant plusieurs sons.
+          Note de M. G. Athanasiadis, présentée par M. Lippmann.
+
+    Tubes à flammes à deux sons.          I, L'harmonica chimique peut donner en
+même temps deux ou plusieurs sons à cause de la coexistence de différents
+mouvements vibratoires de la flamme. Pour cela, nous introduisons une
+flamme manométrique dans un tube de verre et, en réglant la hauteur de la
+flamme et la longueur du tube de verre, nous pouvons entendre ensemble le
+son propre de la flamme (qui est de la même hauteur que celui du tuyau)
+et le son de l'harmonica chimique.
+   Pour y arriver, la flamme rendant le son du tuyau, il faut abaisser le tube de la
+flamme jusqu'au moment où le son de l'harmonica
+                                                   commence à se produire. Nous réglons
+alors la hauteur de la flamme de manière à faire coexister les deux
+                                                                        sons et nous pou-
+vons changer à volonté leurs intensités relatives.
+   La coexistence des deux sons ainsi que l'intensité relative peuvent être montrées
+                                                                                       par
+le miroir tournant et surtout avec une flamme d'acétylène,            laquelle  les images
+                                                                 avec
+obtenues sont bien distinctes ('). L'expérience réussit avec
+                                                                une flamme de gaz, mais
+mieux encore avec une flamme d'hydrogène ou d'acétylène. (Dans
+                                                                         un tube de lon-
+gueur 86cm et 3cm,4de diamètre, qui donne le son sol,, nous faisôns entrer une flamme
+d'acétylène, produisant le son sol, du tuyau sonore.)
+
+   Il est possible de faire coexister trois ou plusieurs sons. Il suffit
+                                                                         pour
+cela de donner à la flamme simultanément les vibrations qui proviennent
+des capsules manométriques de deux ou de plusieurs tuyaux
+                                                             sonores.
+   II. Si l'on souffle un courant d'air ou d'un autre gaz (oxygène
+                                                                    ou acide
+carbonique) par un second tube de verre dont l'orifice (d'un diamètre
+de ira-2™) est situé plus bas que l'orifice du tube de la flamme, le
+                                                                       son de
+l'harmonica s'éteint, mais il se reproduit quand nous interrompons le
+                                                                         cou-
+
+  (') Les images des flammes peuvent être projetées sur un écran au moyen d'une
+lentille et d'un miroir tournant ou d'un miroir concave oscillant.
+

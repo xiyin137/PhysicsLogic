@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/n+yLPB/k1D3Ztz188Flb6DGjlF0</id>
+  <title>arXiv Query: search_query=&amp;id_list=hep-th/9802109&amp;start=0&amp;max_results=10</title>
+  <updated>2026-06-05T18:20:27Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=10&amp;id_list=hep-th/9802109" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/hep-th/9802109v2</id>
+    <title>Gauge Theory Correlators from Non-Critical String Theory</title>
+    <updated>1998-03-27T22:25:16Z</updated>
+    <link href="https://arxiv.org/abs/hep-th/9802109v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/hep-th/9802109v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We suggest a means of obtaining certain Green's functions in 3+1-dimensional ${\cal N} = 4$ supersymmetric Yang-Mills theory with a large number of colors via non-critical string theory. The non-critical string theory is related to critical string theory in anti-deSitter background. We introduce a boundary of the anti-deSitter space analogous to a cut-off on the Liouville coordinate of the two-dimensional string theory. Correlation functions of operators in the gauge theory are related to the dependence of the supergravity action on the boundary conditions. From the quadratic terms in supergravity we read off the anomalous dimensions. For operators that couple to massless string states it has been established through absorption calculations that the anomalous dimensions vanish, and we rederive this result. The operators that couple to massive string states at level $n$ acquire anomalous dimensions that grow as $2\left (n g_{YM} \sqrt {2 N} )^{1/2}$ for large `t Hooft coupling. This is a new prediction about the strong coupling behavior of large $N$ SYM theory.</summary>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>1998-02-16T18:38:17Z</published>
+    <arxiv:comment>15 pages, harvmac with btxmac; minor revisions, 1 reference added, the version to appear in Physics Letters B</arxiv:comment>
+    <arxiv:primary_category term="hep-th"/>
+    <arxiv:journal_ref>Phys.Lett.B428:105-114,1998</arxiv:journal_ref>
+    <author>
+      <name>S. S. Gubser</name>
+    </author>
+    <author>
+      <name>I. R. Klebanov</name>
+    </author>
+    <author>
+      <name>A. M. Polyakov</name>
+    </author>
+    <arxiv:doi>10.1016/S0370-2693(98)00377-3</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/S0370-2693(98)00377-3" title="doi"/>
+  </entry>
+</feed>

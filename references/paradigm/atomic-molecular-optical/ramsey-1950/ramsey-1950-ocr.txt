@@ -1,0 +1,441 @@
+PII YSI CAL REVIEW                                       VOLUME           78, NUM BER 6                                                     JUNE             ls,   l9SO
+
+             A Molecular Beam Resonance Method with Separated Oscillating; Fields*
+                                                             NORMAN      F. RAMSEY
+                                               Harvard    UN& ersity,   Cambridge,        Massachgsetts
+                                                         (Received February 21, 1950)
+
+                   A new molecular beam resonance method using separated oscillating 6elds at the incident and emergent
+                ends of the homogeneous field region is theoretically investigated in this paper. An expression is obtained
+                for the quantum mechanical transition probability of a system between two states when the system is sub-
+                jected to such separated oscillating 6elds. This is numerically averaged over the molecular velocity distri-
+                bution and provides the theoretical shape of the resonance curves. It is found that resonances with such a
+                technique have a theoretical half-width only 0.6 as great as those by conventional molecular beam resonance
+                methods. In addition to producing sharper resonance minima, the new method has its resonances much less
+                broadened by inhomogeneities of the 6xed field, it makes possible resonance experiments in regions into
+                which an oscillating Geld cannot be introduced, and it is more convenient and effective with short wave-
+                length radiation.
+
+
+
+                       1. INTRODUCTION                                      strong homogeneous magnetic field at the entrance and
+'                                                                           exit ends of which a weak magnetic 6eld perpendicular
+   N all previous molecular beam resonance experi-
+     ments, ' ' the oscillating 6elds which induce the
+~ ~
+             —                                                              to the 6xed 6eld rotates about an axis parallel to the
+transitions    are extended approximately        uniformly                  fixed field. The rotating magnetic 6eld then supplies a
+throughout the regions in which the energy levels of the                    torque perpendicular to the magnetic moment which
+                                                                            will cause the angular momentum to be reoriented with
+system are investigated. This, however, is not neces-
+sarily the most advantageous method of applying the                         a change in the angle p between the angular momentum
+oscillating 6eld since more useful curves for many                          and the fixed 6eld. If the rotating field is not approxi-
+purposes can often be obtained if the amplitude and                         mately of the same magnitude and direction as the
+phase of the oscillating 6eld are varied along the path                     Larmor precession, the angle P successively increases
+of the beam, ' A particular arrangement that is more                        and decreases, resulting in little net change. On the
+advantageous in many cases is one in which the oscil-                       other hand, if the two rotational frequencies are ap-
+lating 6eld is confined to a small region at the beginning                  proximately the same, the sects are cumulative, re-
+of the space in which the energy levels are being studied                   sulting in an appreciable change in p as in the theory
+and to another small region at the end, there being no                      of the "sleeping" top or of the normal molecular beam
+oscillating 6eld in between. This case is investigated in                   resonance method. ' If the angular momentum               is
+detail theoretically in the present paper.                                  initially parallel to the fixed field so that @ is equal to
+   It is superficially surprising that information can be                   zero initially, it is possible to select the magnitude of
+obtained about the energy levels of a molecule in a                         the rotating Geld to be such that &=90' at the end of
+region of space without the radiation field inducing the                    the 6rst oscillating region. While in the region with no
+transitions being extended throughout         that region.                  oscillating field, the magnetic moment simply precesses
+However, by considering the Fourier analysis of an                          with the Larmor frequency appropriate to the magnetic
+oscillating 6eld on for a time ~, oG for a time T, and                      field in that region.
+on again for a time ~, one can see that the method of
+                                                                                            0-
+separated oscillating 6elds produces transitions at fre-                                   1.
+
+
+quencies corresponding to the energy levels in the inter-
+mediate region in which no oscillating Geld exists.                                       075-
+Alternatively this can be seen by considering certain
+simple examples.
+   The simplest special case is t;hat of a magnetic                                  o-    05-
+moment associated with such a large angular momentum
+that the problem can be treated classically. Consider
+that such a magnetic moment enters a region of a fixed                                    0.25—
+
+
+   * This work has been partially supported by the Joint Program
+                                                                                                                                        I            I
+of the ONR and the AEC.                                                                                   -1.0   -0.5        0          05         1.0
+    I. I. Rabi, Phys. Rev. 51, 652 (1937).                                                                              (U, -1') L ja
+  ~Rabi, Millman, Kusch, and Zacharias, Phys, Rev. 55, 526
+(1939).                                                                        FIG. 1. Transition probability as a function of frequency near
+    «Kellogg, Rabi, Ramsey, and Zacharias,      Phys. Rev. 56, 72 8         resonance. I.=distance between oscillating Geld regions. a=most
+(1939).                                                                     probable molecule velocity. v=oscillator frequency.          New
+    4
+        Kusch, Millman, and Rabi, Phys. Rev. 57, 765 {1940).
+    s H. Hughes,    Phys. Rev. 72,' 614 (1947).
+      6 N. F. Ramsey, Phys. Rev. 76, 996 (1949).
+                                                                            method with maximum transition probability. ~
+                                                                            one-third the strength of oscillating 6eld.     —
+                                                                                                                                  ~
+
+                                                                                                                                        ——
+                                                                                                                                    Same with
+                                                                                                                             Previous method
+                                                                                                                                               ~ ~       ~
+
+
+
+
+                                                                            with maximum transition probability.
+                                                                         695
+696                                           NORMAN            F. RAM SE Y
+   When the magnetic moment enters the second oscil-             the forms
+lating fieM region there is again a torque acting to
+change @. If the frequency of the rotating field is
+                                                                               ihC„(t) = W„C,(t)+hbe*"'C, (t),
+                                                                                                                                     (3)
+exactly the same as the mean Larmor frequency in the                           ihC, (t) = hbe *"'C-„(t)+W, C, (t).
+intermediate region there is no relative phase shift
+between the angular momentum and the rotating field.             If at time    t, , C„, and C, had the values C„(t~) and
+Consequently, if the magnitude of the second rotating            C, (tq) respectively, the solution of (3) at time tq+T
+held and the length of time of its application are equal         subject to this initial condition is
+to those of the first region, the second rotating field has
+                                                                 C~(t&+ T) = {[i cos8 sin-', aT+cos-,'aT]C„(t&)
+just the same e6ect as the first one, i.e. , increases p by                     —[i sin8 sin-', aT exp(i&at&)]C, (t&) }
+another 90', making $=180', corresponding to a com-                                             'a) —(W~+W, )/2h]T },
+                                                                                      exp {i[-,
+plete reversal of the direction of the angular momentum.                                                                (4)
+On the other hand, if the field and the Larmor fre-              C, (t~+ T) = { —[i sin8 sin2aT exp( —icetq) ]C~(tq)
+quencies are slightly di6'erent so that the relative phase                      + [—i cos8 sin-,'aT+cos-,'aT]C, (t&) }
+angle between the rotating field vector and the pre-                               exp. {i[ ', —    -(W—r+ Wq)/2h]T },
+                                                                                                     cd
+
+cessing angular momentum is changed by 180' while                where
+the system is passing through the intermediate region,                        cos8= (cdo —cd)/a, sin8= 2b/a,
+the second oscillating field has just the opposite eGect                                                                             (3)
+to the first one, with the result that P is returned to                 a=[(~p cd)'+(2b)'7» c00=(H c                       W~)/h
+zero. If the Larmor frequency and the rotating field             That (4) is a solution of (3) can be confirmed readily by
+frequency diGer by just such an amount that the rela-            substitution. A particular case of (4) occurs when                b=0,
+tive phase shift in the intermediate region is exactly           in which case
+an integral multiple 360', P will again be left at 180'
+just as at exact resonance. However, in a molecular                          C„(t,+ T) = exp( —i(W„/h) T)C~(tc),
+beam resonance experiment one can easily distinguish
+between exact resonance and the other cases by the                           C, (t, + T) = exp( —i(W,/h) T)C, (t&).
+fact that in the former case the condition for no change            Consider a molecule on which the perturbation (1)
+in the relative phase of the rotating field and of the           acts while the molecule goes a distance / in time 7. after
+precessing angular momentum is independent of the                which it enters a region of length I. and duration T in
+molecular velocity, whereas in the other cases the con-          which b is zero, after which it is again acted on by the
+dition for an integral multiple of 360' relative phase           perturbation for a time v-. To achieve greater generality,
+shift is velocity dependent since a slower molecule is in        corresponding to the experimental impossibility of at-
+the intermediate region longer and so experiences a              taining completely uniform magnetic fields, assume that
+greater shift than a faster molecule. Consequently, for          the energies of the states p and ct are not constant in
+the molecular beam as a whole, the reorientations are            the intermediate region where b is zero, but that the
+incomplete in all except the resonance cases. Therefore,
+                                                                 region is divided into a number of sub-regions such that
+one would expect a resonance curve similar to that shown
+                                                                 in the k'th sub-region of duration AtI, the energies are
+in Fig. 1, in which the transition probability for a
+particle of spin ~ is plotted as a function of frequency.
+                                                                 8'„ I, and   8;  I, . Then if t is taken to be zero when the
+                                                                 first perturbation begins to act, and if
+           2. TRANSITION PROBABILITIES
+                                                                                    C„(0)= 1, C, (0) = 0,
+   Consider a molecular system which at time t~ enters
+                                                                 successive applications   of (4) and (6) yield
+a region where it is subjected to an oscillatory per-
+turbation   which induces transitions     between two                 C~(r) = [i cos8 sin-', ar+cos-,'ar]
+molecular energy eigenstates p and ct, for neither of                                 exp{i[',ce                       ,
+                                                                                                                (W„-+W—)/2h]r }, (Sa)
+which states there can be transitions to any other state
+while the system is subjected to the perturbing field.                C, (r) =   [ i sin8 si—ar] (W—„+-W—
+                                                                                           n-',
+
+Assume the perturbation V is of such a form that                                    exp{i[        ', cd                q)/2hjr},   (Sb)
+
+      V~, = &be'"',     V, „=hbe ' ',    V„„=V„=O.
+Such a perturbation arises, for example, if the transi-
+                                                          (1)     C„(r+ T) = Ifc, [exp( —iW„, c, tl, /h)] C, (r)
+                                                                           = {exp[ (c'/h)Q„—W„ I Ate] }
+                                                                           = [exp( —iW, T/h)7 C, (r),
+                                                                                                          t»,
+
+                                                                                                                           C„(r).   (Sc)
+tions of a system containing magnetic moments are
+induced by a magnetic field rotating with angular                 C, (r+T) = [exp( —   iW, T/h)] C, (r),                           (Sd)
+velocity ur about the axis of quantization. Then if
+                                                                 C„(2r+ T)= {[i cos8 sin2ar+cos2ar] C~(r+ T)
+                  +(t) =C,(t)e.+C,(t)a.                   (2)                  [i sin8 sin-', ar. expicv(r+ T)]-
+                                                                                   C, (r+T} exp {i[2co
+The Schrodinger       time dependent    equations   reduce to                                    —(W~+ Wq)/2h]r,                    (Se)
+                            9 L L C U L A R 8 E A M IC E 8 0 N A i' C I. iM E T H 0 D
+                               M                                                                              :
+C(2r+T) = I —[i sin8 sin-', ar exp( —f&o(r+ T))]       where y is the molecular velocity divided by the most
+            C~(r+ T)+ [ i—      cos8 sin-,'ar          probable molecular velocity a= (2kT/m)».
+           +costar] Cq(r+T) I expIi[ —(u                  The other interesting limit is that for frequencies so
+                                                                      -',
+
+                              —(W„+W, )/2/t)r}. (Sf) far from exact resonance that the quantity XL/(2ny)
+                                                                                       is suSciently large that in averaging over the velocities
+                                                                                       the rapidly varying factor sin'() L/ 2ay) can be replaced
+W'„= (1/T)Q„W„ I,ht I, (1/L)—
+                            p„W„gDL„
+      = space mean value of 8'„,                                                       by its average vs, lue of -'„while sin(XL/2') can be
+                                                                                 (9)   replaced by its average value of zero. In this case we
+with a similar interpretation for 5'~.                                                 have
+   The elimination of the intermediate values of the C's
+                                                                                                                                      exp( —
+                                                                                                                                                                                                (al)
+from Eqs. (8a—f) yields for C, (2r+ T),                                                (P„,,)A, =4 sin'8                                    y'-) y' sin'~
+                                                                                                                                                                                                i2.y)
+      rT) = 2f sin8[cos8 sin'-,'ar sin-,'XT
+C, (2 +
+             —'—, sinai cos-,'XT].exp I —i[(-', co                                                                                                                    —sin'"8 sin'~ (
+                                                                                                                                                                                                  al       1
+                                                                                                                                                                  1                                                dy.   (15)
+             + (W„+Wq)/2h) (2r+ T)                                                                                                                                                              (2~y)
+                                                                                                                                                                                                               )
+
+
+
+               +((W„—W, +W, W, )/—          2/t)TjI,                            (10)
+where                                                                                    The numerical work of evaluation of (14) and (15)
+                   X   = [(Wq —W„)/1't j—co.                                    (11)   can be much simplified by first reducing the expressions
+                                                                                       to sums and differences of the single integral function
+   It follows from Eq. (10) that the probability                            that the
+system changes from state p to state q is
+P, , = C, '=4 stn'8 sm'-,'ar [cos-', ) T cos ',
+         ~   ~
+
+
+
+                           —cos8 sin-,'XT sin-,'arj'.
+                                                                     ar-        (12)
+                                                                                                         I(p) =
+                                                                                                                  JO
+                                                                                                                                          exp( —y') y'cos(P/y)dy.
+
+                                                                                       With this notation Eq. (14) becomes
+  An important special case of this relation is that
+corresponding to a nuclear magnetic moment of spin —,
+with a gyromagnetic ratio g, in a fixed field of strength
+                                                                                   '
+                                                                                       (P„,,}., =-,' ——,
+                                                                                                      'l      I
+                                                                                                                  pXL+4bl i                                                         ~P, L       4bl   q—
+                                                                                                                                       n
+Ho, with a weak field of strength H~ perpendicular to Ho
+and rotating about Ho. In this case Eq. (12) applies with                                                                                                         + ', I (XL/a) -,'I(4bl/a—),—(17)
+                  Mo= gpoHO/b&          X= Mp —(d,                                     while    Eq. (15) becomes
+                   2b   = gt 0%/&= ~0Hz/Ho.                                            (P„,,)A, = sin'8 (1 ——,' sin'8) —2 sin'28 I(cl/u)
+These results can be extended to higher spins by the use
+                                                                                                                          —-', sin48 I(al/2n).
+of the Majorana formula, in the usual manner. '~                                          Both (17) and (18) depend on the value assumed for
+                                                                                       the experimentally   arbitrary parameter 2bl/n One.
+        3. AVERAGE OVER MOLECULAR VELOCITY
+                         DISTRIBUTIONS                                                          0.8-
+                                                                                                                                                                                    —(A))), i/cr =122
+  For any particular     dimensions of the experimental
+apparatus, the transition probability (12) applies to
+only a single molecular velocity, since the times T and
+r are inversely proportional to the velocity. Hence (12)                                        a. e-
+must be averaged over the distribution of molecular
+velocities occurring in the molecular beam. Without                                             0.5-
+loss of significant generality, this averaging can be
+carried out most easily by performing it in but two
+limiting cases. One of these is for frequencies so close                                                                                                          I
+                                                                                                                                                              /
+
+to resonance that ~s&0 —a&~ is much less than ~2b~, in
+                                                                                                                                                              I
+                                                                                                                                                          /
+                                                                                                                                                      /
+                                                                                                03-                                               /
+which case Eq. (12), when integrated over the molecular                                                                                           I
+                                                                                                                                              I
+velocities with the usual molecular beam weighting                                                                                        /
+                                                                                                                                              I
+
+factor, becomes                                                                                                                       /
+                                                                                                                                  II
+                                                                                                                                  I
+                                                                                                                              /
+                                                                                                                          /
+                                                                                                                      /
+(P,. )"=2~f exp(-y'). y'                                                                                          /
+                                                                                                                                                  (1)o-'V) L/a (For near resonance)
+                                                                                                                                                                       -1 0     1
+
+
+                                                                                                                                                      t
+                                                                                                                                                                        I   t   !
+                                                                                                                                                                            I               l          I
+
+
+                                                                 Lq                                                                           -05                           0            05            10
+                                      f2blq                     P.
+                            . sin']                 cos'~
+                                                            f
+                                                                      ~dy,      (14)
+                                                                                                                                              (Io VJ8/o (For off resvttanre)
+
+                                      hay   )   (
+                                                            (2ay)                        Flo. 2. Transition
+                                                                                                             resonance. —  —— Calculated ofI' reso-
+                                                                                                                       as a function of frequency.
+                                                                                           —Calculated nearprobability
+  7   E. Majorana, Nuovo Cimento 9, 43 (1932).                                         nance.    ~   ~
+                                                                                                          Interpolated.
+                                                    NORMAN                 F. RA MSE Y
+TABLE     I. Comparison   of theoretical and experimental     resonance     width of the broad background                                  maximum,         these should
+                                widths.
+                                                                            have the values
+                  Theoretical value (kc)       Experimental   value (kc)                              (dv) g = 0.64u/L,          (de)g —1.23a/L,
+                                                                                                                                                                    (22)
+                              1.16
+                              2.2
+                                                            1.2
+                                                          2.3                                                       (dv) g —1.4a/l.
+                             24.0                        30.0
+                                                                                                                   4. DISCUSSION
+                                                                               These theoretical results can be compared with the
+experimental criterion that is frequently used to fix
+                                                                            subsequent experimental observations by Kusch' on
+this parameter is that it is to be selected to make
+                                                                            potassium atoms in magnetic fields of about 1.5 gauss
+(I        a maximum at exact resonance (X = 0). At
+   q, y)A
+                                                                            as shown in Fig. 3. As can be seen, there is excellent
+exact resonance (14) becomes
+                                                                            qualitative agreement between the above theory and
+                                                                            the subsequent experimental results. The asymmetry
+         (P„,,)w, =2 ~ exp( —y') y'sin'(2bl/ay)dy,                 (19)     between the position of the sharp resonances and of the
+                                                                            broad background is presumably due to the mean field
+                                                                            in the intermediate region of the magnet being di6'erent
+which is the same form as that to which the conven-                         from the values in the vicinity of the wires carrying the
+tional case discussed by Torrey' reduces at resonance                       oscillating current, whence X and coo —  co become zero for
+since his Kq. (7) then becomes the same as our Eq.                          diferent values of co. In Table I the experimental and
+(19) except that his Po is replaced by 4bl/n. Torrey                        theoretical values of the quantities in (22) are compared
+shows that in his case (E,, „)A„ is a maximum for Po                        The theoretical values are calculated from I.=24 cm,
+= 1.200m. Therefore it will be a maximum in the present                     l= 2.5 cm, and m=4. 3X10' cm/sec. The agreement for
+case for                                                                    all except (dv)3 is excellent. The 20 percent disagree-
+                           2bl/a = 0 600~.                                  ment in the latter value is probably attributable to
+   With this value the transition probability in the                        experimental variations in the strength of the field in
+immediate vicinity of resonance as given in (17) has                        the vicinity of the wires carrying the oscillating current.
+been plotted as the full line in Fig. 1 as a function of                    The power of the method of separated oscillating fields
+(vo — v)L/u, where v= co/2s. For comparative purposes,                      is well illustrated by these experimental curves. The
+the theoretical transition probability with the con-                        homogeneity of the magnetic field obtainable in this
+ventional molecular beam resonance method as cal-                           experiment was such that the width of the broad
+culated by Torrey' is plotted with dashed lines on the                      maximum approximately measures the precision that
+same curve.                                                                 could have been obtained with the earlier molecular
+   Although the relation (20) will lead to the maximum                      beam resonance methods, whereas with new method
+transition probability at resonance, if there is plenty                     provides a maximum whose width is about twenty
+of beam intensity available a sharper though weaker                         times less.
+resonance can be obtained by using an even smaller                             For many applications, the molecular beam resonance
+perturbation b. This corresponds physically to the fact                     method with separated oscillating 6elds is superior to the
+that with the weaker perturbation the slower molecules                      conventional method in a number of ways. (1) The
+are relatively more e6'ective than the fast ones and the
+slow molecules are in the magnetic 6eld a longer time.                                                                      1
+                                                                                                                                           (d V)s = 2 3KC
+
+This result is shown by the dotted curve of Fig. 1 which
+shows the theoretical transition probability with the                           R
+                                                                                EP
+
+new method and with                                                             ~ 20
+                                                                                Ol
+                                                                                z
+                            2bl/a = 0.200.
+                                                                                tel
+                                                                   (21)         z
+                                                                                I
+
+
+
+                                                                                E
+                                                                                        l5
+
+   As an indication of the general appearance of the                            0)
+                                                                                z
+resonance over the entire resonance region, the transi-                         6
+                                                                                o iO
+tion probabilities from (17) and (18) are plotted on the                        O
+                                                                                UJ
+
+same graph in Fig. 2. The full line is the part of the
+curve calculated from (17), the dashed line is from (18),
+and the dotted portion of the curve is an interpolation
+for the intermediate region in which neither (17) nor (18)                                    I
+                                                                                             ~8 330
+                                                                                                              I
+                                                                                                             &8   305           &8   280                            ia 250
+                                                                                                                                dS
+is valid.
+   If (dv)& is the half-width of the central sharp maxi-                      Fn. 3. Experimentally observed reduction in beam intensity
+                                                                            as a function of frequency. Line 2,0 1,0 E39; H=1.5 gauss;
+                                                                             gy =8 ma; F=F —
+mum, (dv)~ is the separation of the central maximum                         I                   &F; F0=479.27 mc; total beam intensity=
+from the nearest subsidiary maximum, and (dv) 3 is the                      216 cm.
+  'b
+       H. C. Torrey, Phys. Rev. 59, 293 (1941).                                     ~   P. Kusch (private communication).
+                     MAGNETIC              SHIEI DING OF Nt~CLEI IN MOI ECU I ES
+resonance peaks with the new method are only 0.6 as                       larly important and in many cases makes possible an
+broad as the corresponding ones with conventional                         increase in precision of a factor of twenty or more.
+method and the same length of magnetic Geld. (2)                          (3) The new method is more convenient and effective at
+Unlike the earlier methods, with the new method the                       very high frequencies where the wave-length may be
+sharpness of the peak is not reduced by non-uniformities                  comparable to the length of the region in which the
+of the constant Geld since from (11) and (12) above it is                 energy levels are investigated. (4) The new method may
+only the space average value of the energies which is                     be applied to study energy levels of a system in a region
+important. The 6eld must still be fairly uniform along                    into which an oscillating field cannot be introduced;
+the height of the beam, but this is much more easily                      for example, the Larmor precession frequency of
+achieved experimentally than is uniformity along the                      neutrons can be measured while they are inside a
+length. This advantage of the new method is particu-                      magnetized iron block.
+
+
+
+
+PH YSICAL        REVIEW                                 VOLUME          78, NUMBER             6                      J UN E 15, 1950
+
+                                   Magnetic Shielding of Nuclei in Molecules*
+                                                           NoRMAN      F. RAMszv
+                                              Harvard   University,   Cambridge, Massachusetts
+                                                         (Received March 6, 1950}
+
+   An expression is developed for the magnetic field at a nucleus         order paramagnetic term can become quite large. Since both of
+resulting from the application of an external magnetic field to a         these terms are altered when the same nucleus is in different
+polyatomic molecule which has no resultant electron orbital or            molecules, they at least partially and perhaps completely explain
+spin angular momenta in the absence of the external field. The            the chemical eGect that has been reported by various observers
+field at the nucleus is not the same as the externally applied field      in measurements of nuclear moments. For linear molecules, the
+because of the field arising from the motion of the electrons in the      second-order paramagnetic term is shown to be directly related
+molecule. The expression for the electron contribution to the             to the experimentally measurable spin-rotational magnetic inter-
+magnetic Geld is shown to consist of two parts. The first is a simple     action constant of the molecule. This relation is particularly
+term that is similar to the diamagnetic correction developed by           valuable in the important case of molecular hydrogen where it is
+Lamb for atoms. The second is a complicated one arising from              shown that the correction for second-order paramagnetism        is
+second-order paramagnetism      and is analogous to the term de-          —0.56X10 '. When this is added to the Lamb-type term as
+pendent on the high frequency matrix elements in the theory of            calculated by Anderson, the total magnetic shielding constant for
+molecular diamagnetism. Under certain circumstances the second-           molecular H2 becomes 2.68)(10 g.
+
+
+
+                      I. INTRODUCTION                                    even though most of the experiments have been per-
+' 'N measurements     of nuclear magnetic moments, a                     formed with molecules instead of atoms. This has been
+~ - correction  must be made for the magnetic field                      true because the diamagnetic correction in light mole-
+arising from the motions of the molecular electrons                      cules like hydrogen is so small as to have been neg-
+which are induced by the externally applied 6eld. For                    ligible, while in molecules with heavy nuclei the dia-
+example, the application of the external magnetic 6eld                   magnetic correction is caused chieQy by the innermost
+produces a diamagnetic circulation of the electrons,                     electrons and for these the problem is approximately
+which in turn produces a magnetic 6eld at the nucleus,                   an atomic one. However, the atomic approximation is
+so that the resultant 6eld in which the nuclear Larmor                   no longer adequate in treating present experiments.
+frequency is measured divers from the applied 6eld by                    The precision of experiments with light nuclei such as
+a small but important amount. Since this shielding                       hydrogen has become so great (better than one part in
+6eld is proportional to the external field it cannot be                  a million) that the diamagnetic correction (2/ parts in
+distinguished from it merely by varying the external                     a million in H2) is important. Furthermore, with
+6eld. Until recently the correction has been made in                     heavier nuclei the ratios of the resonance frequencies
+accordance with a theory developed by Lamb. ' This                       for the same nucleus in diBerent molecules have been
+theory is strictly applicable only to atoms since it                     measured with high precision and discrepancies have
+depends on the spherical symmetry of the electric 6eld                   been found by various observers' ' that are sometimes
+of the nuclear electrical potential. Kith the precision                  called the chemical eBect. The change in diferent
+available in nuclear moment experiments up unti1.                        molecular compounds of the electronic magnetic 6elds
+recently, this method of correction has been adequate                    described in this paper will at least be an important
+ * This work was partially supported by the joint program of the                 D. Knight, Phys. Rev. 76 1260 (1949).
+ONR and AEC.                                                                ' W,
+                                                                              W. C. Dickinson, Phys. Rev. 78, 339 {1950).
+ ' W. Lamb, Phys. Rev. 60, 817 {1941).                                      4   F. Bloch (private communication).
+

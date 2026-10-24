@@ -1,0 +1,678 @@
+PHYSICAL REVIEW 0                             VOLUME             21, NUMBER         8                           15 AP RI L 1980
+
+                            Monte Carlo study of quantized                   SU(2) gauge theory
+                                                         Michael Creutz
+                         Department   of Physics, Brookhaven National Laboratory,   Upton, New York 11973
+                                                    (Received 24 October 1979)
+             Using Monte Carlo techniques, we evaluate path integrals for pure SU(2) gauge fields. Wilson's .
+           regularization procedure on a lattice of up to 10' sites controls ultraviolet divergences. Our renormalization
+           prescription, based on confinement, is to hold fixed the string tension, the coefficient of the asymptotic
+           linear potential between sources in the fundamental representation of the gauge group. Upon reducing the
+           cutoff, we observe a logarithmic decrease of the bare coupling constant in a manner consistent with the
+           perturbative renormalization-group   prediction. This supports the coexistence of confinement and asymptotic
+           freedom for quantized non-Abelian gauge fields.
+
+
+
+
+                  I. INTRODUCTION                                    regime. Such a transition is essential for the lat-
+                                                                     tice formulation of conventional electrodynamics
+   Gauge theories currently dominate our under-                      where photons and electrons exist as free parti-
+standing of elementary particle'physics.   Indeed,                   cles.
+we now conceive that all interactions represent                         Renormalization-group         analysis implies that for
+ramifications of underlying local symmetries. The                    short-distance        phenomena the effective coupling of
+elegant inclusion of the strong nuclear force into                   non-Abelian        gauge theories becomes small and
+this picture demands the phenomenon of confine-                      perturbative results become valid. ' If this "as-
+ment; indeed, physical hadrons should be gauge-                      ymptotic freedom" is to arise in the confining
+singlet bound states of the fundamental quark and                    phase of Wilson's formulation, then four space-
+gluon degrees of freedom. At our present level of                    time dimensions must be inadequate to support the
+knowledge, confinement appears to play a role                        transition of Ref. 7. As evidence for this, Migdal
+solely for the unbroken non-Abelian gauge theory                     has presented an approximate nonperturbative     re-
+of strong interactions.                                              cursion relation between different values of the
+   Theoretical evidence for quark confinement by                     cutoff parameter. ' He finds a close analogy
+gauge fields is remarkably sparse. Renormaliza-                      between d-dimensional gauge theories and (d/2)
+tion-group arguments imply that perturbation                         -dimensional nearest-neighbor spin systems of
+theory may be inapplicable at large distances, '                     statistical mechanics. On this basis he concludes
+                                                             '
+thus dismissing the lack of perturbative evidence                    that four dimensions represents a critical case
+for confinement of quarks. ' Studies of large or-                    where gauge theories based on non-Abelian groups
+ders in the weak-coupling expansion' as well as                      only possess the confining phase, whereas the
+semiclassical treatments" all suggest important                      Abelian group U(l) of electrodynamics possesses
+nonperturbative effects in non-Abelian gauge                         a peculiar transition similar to that occurring in
+theories.                                                            the two-dimensional "XY" model. '
+   Any true nonperturbative  analysis requires a                        Recently, Monte Carlo techniques have proven
+means of controlling the ultraviolet divergences of                  to be a powerful nonperturbative tool for analysis
+field theory in a manner independent of Feynman                      of quantized gauge fields.        "'"
+                                                                                                     We have seen clear
+diagrams. Wilson's formulation of gauge theory on                    confinement-spin-wave     phase transitions for U(1)
+a lattice provides such a cutoff scheme. ' This par-
+ticular regulator also preserves an exact: local
+                                                                     lattice gauge theory in four space-time dimensions
+                                                                     and for the SU(2) theory in five dimensions.     In    "
+symmetry. With the cutoff in place, Wilson de-                       contrast, this transition appears to be absent for
+rived a strong-coupling expansion in terms of                        the four-dimensional    SU(2) model. These results
+ quarks connected by strings. In this picture con-                   support the Migdal arguments on the existence of
+finement arises naturally; however, to take the                      phase transitions; however, the observation of
+continuum limit one must leave the strong-coupling                   first-order transitions in Z„Z„and Z, lattice
+domain and the expansion could fail to converge.                     gauge theories rather than the predicted second-
+Balian, Drouffe, and Itzykson have presented ar-                     order critical points shows that Migdal's approxi-
+                                                                     mate recursion relations may misidentify the na-
+guments that in a sufficient number of space-time
+dimensions, the lattice theory will exhibit a phase                  ture of the transition.      "
+transition between the strong-coupling region of                        In this paper we extend our analysis of the four-
+confinement and the weak-coupling perturbative                       dimensional SU(2) theory. Working on lattices of
+
+                                                           21         2808
+               MONTE CARLO STUDY OF QUANTIZED                           SU(2) GAUGE THEORY               2309
+
+up to 104 sites, we emphasize    the continuum limit   Here i,      j,
+                                                                   k, and l label the sites circulating about
+of the theory. Renormalizing such that the string      the square O. Our normalization is such that any
+
+                                       "
+tension, the asymptotic linear part of the quark-
+antiquark potential, remains fixed, we obtain the
+                                                       plaquette contributes a number between zero and
+                                                       two to the action. In the next section we review
+cutoff dependence of the bare coupling constant.       the classical continuum limit of this theory and
+Passing out of the strong-coupling regime at large     show that it reduces to the conventional Yang-Mills
+lattice spacing, we observe the onset of a loga-       system with coupling e0 given by
+rithmic decrease of the bare change as the con-
+tinuum limit is approached.   This decrease is at a         0
+                                                                2   ~   ~   ~
+                                                                                                        (2.5)
+rate consistent with the prediction of asymptotic
+freedom. As the renormalization scheme is based           Equation (2.2) represents the partition function
+on confinement, this provides strong evidence that     of a statistical system at temperature T =1/P. We,
+quantized SU(2) Yang-Mills fields simultaneously       treat the system by obtaining an ensemble of con-
+exhibit confinement and asymptotic freedom. This       figurations which simulates an ensemble in equil-
+unifies the nonperturbative lattice formulation and    ibrium at this temperature.    Starting in some ini-
+the more conventional perturbative treatments of       tial configuration, we successively touch a heat
+continuum non-Abelian gauge theory.                    bath to each link variable. Each U;,- in turn is re-
+   As discussed in Ref. 10, our Monte Carlo algor-     placed with a new element U', chosen randomly
+                                                                                        &
+
+ithm consists of successively touching a heat bath     from the entire group with probability density pro-
+to each gauge variable in the system. After set-       portional to the Boltzmann factor,
+                                                           dP(U') - exp[-PS(U')]d U',
+ting up the theory, we describe in Sec. II how spe-
+cial features of the group SU(2) allow the efficient                                                    (2.6)
+execution of this procedure. Section III contains a     where S(U') is the action evaluated with the given
+review of the asymptotic-freedom prediction for        link having value U', ~ and all other links fixed at
+the cutoff dependence of the bare charge. Section      their previous values. In mhat follows, one itera-
+1V presents our numerical results connecting the       tion refers to one application of this procedure to
+bare coupling, the string tension, and the cutoff.     every link in the lattice.
+In See. V we draw some further conclusions from           This algorithm satisfies the detailed-balance re-
+the analysis.
+                II. THE ALGORITHM
+                                                                                              "
+                                                       quirements which ensure that any ensemble will
+                                                       eventually be brought to equilibrium.       Of all
+                                                       possible Monte Carlo algorithms which vary only
+   The model is Wilson's lattice gauge theory with     a single spin at a time, the above method leads to
+gauge group SU(2). ' A link variable U, &, which is    equilibrium in the least number of iterations.
+an element of SU(2), is associated with each near-     This follows because repeated application of any
+                                   j
+est-neighbor pair of sites i and on a four-dimen-      valid algorithm to a single spin eventually simu-
+sional simple hypercubic lattice. The reversed         lates the heat bath.
+link is associated with the inverse element               The action of lattice gauge theory carries an
+                                                       exact local gauge symmetry. The action is un-
+                                               (2.1)
+                                                       changed by the replacement
+To eliminate surface effects we impose periodic
+boundary conditions. Regarding the connection
+                                                                                                        (2.V)
+
+                                             "'
+with Minkowski-space formulation as well estab-
+lished, me work entirely in Euclidian space.
+                                                       where the g, represent arbitrary group elements
+                                                       associated with each site i. This symmetry allows
+The path integral                                      gauge fixing; thus, in an axial gauge all U„. on
+
+    Z=        dU    e-Ps(U)
+                                                       links parallel to some particular axis mould be set
+                                                       to the identity and held fixed in the path integral."
+                                                       This procedure does not affect gauge-invariant
+defines the quantum theory. Here the integral in-
+                                                       correlation functions. Gauge fixing is an essen-
+cludes all independent link variables and uses the
+                                                       tial first step in the conventional perturbative ex-
+invariant group measure. The action S is a sum
+over all elementary squares or plaquettes & in the
+                                                       pansion about the classical ground state.  "    None-
+                                                       theless, with Wilson's cutoff the theory is well
+lattice,                                               defined without going into a particular gauge.
+                                                       Furthermore, the process of gauge fixing intro-
+    S(U}=gS„                                   (2.3}
+                                                       duces long-range interactions which are not well
+                                                       simulated by a local Monte Carlo algorithm. Al-
+where
+                                                       though the final results are the same, we have
+    S&=1 ——Tr(U, U U, Us,     ).               (2.4)   found that a fixed gauge increases the convergence
+2810                                                             MICHAEL CREUTZ                                                        21
+
+time for a simulation. Thus, the numerical re-                                 The problem reduces to generating points random-
+sults of this paper include an integral over gauges.                           ly on the surface of the unit sphere in four dimen-
+  We now discuss in detail the algorithm for gen-                              sions with exponential weighting along the a, direc-
+eration of group elements with weighting given in                              tion. Generating an element U in this manner, we
+Eq. (2.6). We parametrize SU(2) elements in the                                replace the link variable on the lattice with the
+form                                                                           product
+   U=ag+ia v,                                                         (2.8)                                                       (2. 16)
+where       a, is a real four-vector                of unit length               To generate the appropriately weighted points on
+                                                                               the four-dimensional sphere, first note that the in-
+   Qo       +a                                                        (2.9)
+                                                                               tegration over a can be done using the 5 function
+The 2 2 identity matrix is denoted
+        &&                                               I and the three           5(a' —1)d'a exp(Pkao) = & daod&(l —ao')'~'
+Pauli matrices satisfy
+                      "0'+5 'I,                                                                            &&
+                                                                                                                exp(Pkao),         (2. 1V)
+    0 a~=i&
+                                                                     (2. 10)   where dG is the differential solid angle of a and a
+   Tr(o ) =0.
+                                                                               has length (1 —a, ')'~'. Thus we need to generate
+Here,       &
+                 ~" is totally antisymmetric              with   E   =1        a, stochastically in the interval     [-I,
+                                                                                                                      + I] with
+and 0       ~   is the Kronecker function                                      probability
+                  1, n=P                                                          P(a, ) - (1 —a, ')' 'exp(Pka, ),                 (2. 1s)
+                  0, ngP.                                                      and the direction of a is chosen totally randomly.
+                                                                               Our algorithm for the ap selection begins with a
+Our group elements are stored in the computer
+                                                                               trial a„
+memory as the four numbers a for each link. In
+this notation the invariant group measure takes the
+simple form
+                                                                                   a 0 =1+—1
+                                                                                          py
+                                                                                             in(x)                                 (2. i9)
+
+                 1 -6(a' —
+                                1)d'a.                                         where x is a random number uniformly          distributed
+   dU=                                                               (2. 1i)
+                2m2                                                            in the region
+While working on a particular link (i,      we need        jj,                     e-'j &x&1.                                     (2.20)
+consider only the contribution to the action coming
+from the six plaquettes containing that link. If we                            This generates a, distributed with exponential
+denote by U, n =1, . . . , 6, the six products of                              weight e~'0. To correct for the factor (1 —a, ')'~'
+three link variables which interact with the link in                           in Eq. (2. 18), reject this a, with probability
+question, then Eq. (2.6) assumes the form                                      1 —(1 —a, ')'~' and select a new trial a, . Repeat
+                                                                               this unti1. an a, is accepted. We leave it to the
+                                P
+                                               6
+   dP(U)         - dg exp            P Tr U
+                                    —,
+                                              g     U                (2. 12)
+                                                                               interested reader to design his own scheme for
+                                              Q=$                              randomly selecting the direction for a. This com-
+                                                                               pletes the algorithm.
+A useful property of elements of the group SU(2) is                              Once the lattice is in equilibrium, one can mea-
+that any sum of them is proportional to another                                sure any desired correlation function. One simple
+SU(2) element. In particular, it follows from rep-                             quantity we shall use extensively is the average
+resentation           (2.8) that                                               action per plaquette:
+        6
+
+       g U. =uU,                                                     (2. 12)       P= &sa&.                                        (2.21)
+
+where k is given by the determinant                                            This quantity is equivalent to the "internal energy"
+                          Z/2                                                  of the equivalent statistical-mechanical   system.
+                      U                                              (2. i4)   As P runs from zero to infinity, I' falls from one
+                eel
+                                                                               to zero. In addition to I' we will study Wilson
+and U is an element of SU(2). The utility of this                              loops, which we define in the next section.
+observation appears when we use the invariance of                                 For initial conditions, we either select all ele-
+the group to measure to write                                                  ments randomly from the group or we set them all
+                                                                               to the identity. Agreement of simulations from
+       dP(UU ')-dUexp(2Pk TrU)
+                                                                               these independent starting configurations is a test
+                           1                                                   of convergence. Other "mixed" starting configura-
+                               5(a' —l)d'a exp(Pka, ) .
+                          2r2,
+                                                                     (2. 16)
+                                                                               tions as described in Refs. 8 —10 are of no particu-
+                    MONTE CARLO STUDY OF QUANTIZED                          SU(2) GAUGE THEORY                             2311
+
+lar value for this system which appears to lack any             eR in terms of some physical   correlation function
+phase transition at finite P.                                   at a scale of mass p, . The precise definition is a
+                                                                matter of convention; we merely assume it is
+            III. THE CONTINUUM LIMIT AND THE                    made such that when an ultraviolet cutoff of
+                 RENORMALIZATION      GROUP                     length scale a is in effect
+
+                                                 "
+  We begin this section with a review of the classi-
+ cal continuum limit of the lattice theory.     We
+do this in order to establish the relation of P to the
+                                                                   e~(e„p, , a) =e, +O(e, ').
+                                                                The continuum limit of the quantum theory follows
+                                                                by taking a to zero while adjusting e, to keep the
+charge of conventional perturbation theory, a low-
+                                                                physically defined eR fixed. Of course, in a
+temperature expansion about this limit. We then
+                                                                theory with more parameters such as bare mass-
+present the renormalization-group     prediction for
+the cutoff dependence of the bare coupling for the
+                                                                es, additional physical quantities need fixing. The
+                                                                Gell-Mann-Low function" is defined as
+quantized theory. Finally we define our renormal-
+ization prescription for the continuum limit of the
+quantum theory.
+                                                                                —8
+                                                                   y(e„) = p, Bp, e„(e„p,, a).                          (s. ii)
+  The classical SU(2) Yang-Mills theory follows
+                                                                If the continuum limit of the theory is physically
+from the Lagrangian density"
+                                                                sensible y(e„) should remain finite as a is taken
+        1
+    ~ = ~+~v&~v~                                        (s.i)   to zero. For SU(2) the perturbative expansion of
+where the internal-symmetry    index o. runs from
+                                             '
+                                                                y(e„) begins'
+one to three, and E~ is defined in terms of poten-                          18R 1
+tials
+                                                                   y(e„)=- 24,  +O(e„').                                (3.12)
+
+                                                        (3.2)   Through terms of order e„', the function y(e„) is
+                                                                independent of the details of the definition of eR.
+Using the Pauli matrices of Eq. (2.10) gives a
+                                                                  Remarkably, if a perturbative analysis is ever
+convenient matrix formulation
+                                                                valid for SU(2) gauge theory, then Eq. (3.12) tells
+    A„. =2cr A                                          (3.3)   us how e, must vary in the continuum limit. Be-
+    A;=Tr(o A, ),                                       (3.4)   cause eR is being held fixed, we have
+
+    F.„=-,' o'F;„=S„A„—S„A. +fe,            fA„, A„], (S.5)        O=a      —
+                                                                            d                 de 88R
+                                                                              eR(e„p., a) = ~a '+a
+                                                                                                           88R
+                                                                                                                        (s. is)
+    2=2 Tr(F„F~„).                                      (s.6)
+                                                                Simple dimensional        analysis gives
+To connect the lattice theory with this Lagrangian,
+                                                                       ~eR
+                                                                         R
+identify
+                                                                       ea     ~ 8 p.R y(e R )                           (s. i4)
+                                                        (3.7)   Combining Eqs. (3.10)-(3.14), we obtain
+                                                                              '
+where x„' are the coordinates of the site i. Con-                      d'= 11e,
+                                                                       de,
+                                                                              24, 2 +    (.').                          (s. i5)
+
+
+
+                                 „-).
+sidering a plaquette in the ( p, v) plane and Taylor
+expanding A„about the center of this plaquette,                 We now assume that e, does not get hung up on a
+we find with a little suppressed algebra                        fixed point away from the origin. If e, eventually
+                                                                is small enough that the O(e,') term in Eq. (3.15)
+    3~=1     .' T   r(U0 U, , v„U-                              is negligible, then we can integrate to obtain
+         = 8eoa Tr(F, „F „+F,        „F,)   +QO),
+                                                    5
+                                                        (s.s)
+                                                                   e,'= 1  („+O((lna) ').
+                                                                              12m
+                                                                       11ln&a a
+                                                                                                                        (s. i6)
+with no implied sum over p, and v. Here, a is the
+lattice spacing. Combining the a' with the sum                  This analysis does not determine the integration
+over plaquettes gives a four-dimensional integral               constant a. For later comparison with our Monte
+over space-time; consequently, we conclude that                 Carlo results, we rewrite Eq. (3.16) in the form
+    'Pe, ' = 1
+    —,
+
+
+reproduces the classical theory when the lattice
+                                                        (s.9)
+                                                                   a    ~ a' exp
+                                                                       ep~p
+                                                                                      —,„69p
+                                                                                         24m'
+                                                                                         ] 1ep
+                                                                                                  = a' exp —
+                                                                                                               11
+                                                                                                                    .   (3.1.7)
+spacing goes to zero. This justifies Eq. (2.5).                  This is the prediction of asymptotic freedom.
+   We now turn to the renormalization group. In                   In the lattice formulation a natural physical
+a conventional perturbation treatment of the quan-              quantity to use for renormalization purposes is
+tized theory one defines a renormalized charge                  the string tension. '2 This quantity can be extrac-
+                                             MICHAEL CREUTZ                                                                                                        2].
+
+ted from a study of Wilson loops. For a closed             In the small-P region %'ilson's strong-coupling
+contour C comprised of links in the lattice, the         expansion is valid. The first nonvanishing term
+Wilson loop is defined                                   in this expansion is
+
+                                                (3.18)
+                                                             w(c)        - ' p)"o .
+                                                                              (-.                                                                              (3.23)
+                                                         Consequently,                          we expect, at high temperatures
+Here, PO represents "path. ordering"; that is, the           a'K- -ln( 'P) .            —,                                                                     (3.24)
+U„- are ordered and oriented as they are encoun-
+tered in circulating around the contour. The sim-        'The main goal of the calculations of the next sec-
+plest Wilson loop arises when C is a single pla-         tion is to join the behaviors in Eqs. (3.22) and
+quette, in which case                                    (3.24).
+    w(      )=I-(g).                            (3.19)                                                     IV. RESULTS
+If for large separations the interaction energy of
+                                                           In Fig. 1, we illustrate the convergence of the
+two static sources in the fundamental representa-
+                                                         Monte Carlo procedure. Working at P =2.3, we
+tion of the gauge group increases linearly with
+                                                         show the average plaquette P, defined in Eq.
+distance, then one expects for large contours'
+    ln W(C) = -KA (C) + 0 (j&(C)),              (3.20)
+                                                         (2.21), as a, function of number of iterations for a
+                                                         total of 30 iterations.    We show runs begun both     "
+                                                         randomly as well as ordered and on lattices of
+where A(C) is the minimum area enclosed by C
+                                                         dimensions 4 4 & 4 & 4, 6 6 x 6 & 6, 8 && 8 x 8 x 8,
+                                                                                        &&                                &&
+and P(C) is the contour perimeter.     The string
+                                                         and 10 ~ 10 10 && 10. Note that the convergence
+                                                                               &&
+
+tension K is the coefficient of the linear part of
+                                                         rate is essentially independent of lattice size; only
+the static quark-antiquark   potential. Measuring
+                                                         the fluctuations grow on the smaller lattices. This
+A in physical units, it equals the lattice spacing
+                                                         supports the absence of a phase transition in this
+squared times No(C), the minimum number of.pla. —
+                                                         region.
+quettes forming a surface bounded by C. Thus we
+                                                            In Fig. 2 we study the evolution from the zero-
+write
+                                                         temperature ordered state on an 8 lattice for
+    ln W(C) = -(a'K)No(C)+ OQ&(C)) .            (3.21}   several values of P. Note that the convergence
+                                                         time is not strongly P dependent; a slight increase
+By measuring    the exponential falloff of W(C) with
+                                                         appears in the range P =2-2.4. At all P, equilib-
+N~, we effectively  measure the dimensionless
+                                                         rium is essentially complete after 20 iterations.
+quantity a K as a function of the bare coupling eo.
+                                                         Convergence becomes extremely good in the high-
+  As the string tension is a physical quantity, we
+                                                         and low-temperature     regions; consequently, the
+can use it to define the continuum limit of the
+                                                         method is not tied to either strong or weak coup-
+theory. Thus we consider the renormalization
+                                                         ling.
+scheme of holding A fixed by adjusting e, while the
+                                                            In Fig. 3 we show the expectation values of
+lattice spacing a is taken to zero. As K is a non-
+perturbative quantity, this scheme does not dir-
+ectly use an analog of Eq. (3.10). However, the                         0.6—X                                                           44   L AT TICE
+asymptotic-freedom result in Eq. (3.17) is inde-                                        X
+                                                                                            X
+                                                                                                X X X g
+                                                                                                          ~ g X y X ~ y y )f   X+
+                                                                                                                                    y y g X X y ~ X $ X+ y y
+pendent of renormalization method, and thus we
+expect to find for small e„ i.e. , large P,                                    +
+                                                                        0.2 'i.—X
+                                                                   w 0.   6—
+    a'K- exp      Gn'p-                         (3.22)
+                                                                   I—
+                                                                   4J
+                                                                   ~ 0.4—
+                                                                                    X
+                                                                                        XX
+                                                                                                X ~
+                                                                                                                                        64 LAT TICE
+                                                                                                  +y++g +ix+x$$g%+&&$ggaggy(((
+
+                                                                   fL   0.2.-'
+                                                                            .
+Indeed, the left-hand side of Eq. (3.15) represents                     0.6—
+a definition of a Gell-Mann-Low function for this                                                                                       84   LAT TICE
+                                                                                            XX)(~~
+                                                                        04                  ++ y + + y + + 0 C$ 0 0 04 040 x &+%&
+renormalization    prescription.                                                    +
+
+
+  Although the classical theory contains only di-
+mensionless parameters, the quantum theory re-                                          X                                           I   0 4 LATTICE
+quires introduction of a dimensional quantity such                      04                       +&X X~
+                                                                                            + + + + + + + 4 + 0 0 0 4 0 0 4 0 v 4 x 4 4 a a g ((( 4
+
+as K. This is an example of the phenomenon of
+                                                                        0.2—
+                       "
+dimensional transmutation as discussed by Cole-
+man and Weinberg.        Note also the essential sing-                                                      I
+
+                                                                                                           10                        20                   30
+ularity at vanishing coupling in Eq. (3.22). Thus                                                                    IT E RATIONS
+
+the string tension is a strictly nonperturbative           FIG. 1. The average plaquette as a function of number
+quantity.                                                of iterations at P=2. 3.
+21                                    MONTE                          CARLO STUDY OF QUANTIZED                                     SU(2) GAUGE THEORY                                                               2313
+
+              I.O                                                                                                                 I. O
+                                     sv(2)
+                                     84 LATTICE                                                                                   0.9—
+                                     ORDERED STARTS
+             0.8—                                                                                                                 0. 8—
+        UJ                       +y+++++++++ y++++++ P                                l, 2
+
+        UJ
+        ~ 06                                 +++++++ + ++++++++++ p=l. 6
+                                                                                                                               0.6—
+                                                                                                                            00
+                                         +
+                                     +
+                                 +
+
+        Q                                             ~ q   p++++++++ ++++++ p++++P=2 0-                                    & 0.5—
+        UJ                                   ++
+                                                  +
+                                                                                                                            0                                                                                2x2
+                                     ~ +
+
+        g 0.4                                                                                                               —0.4
+        UJ
+                                 + ++
+                                             ++ +++yyyy+++t+y+++p                            2 4                                                                                                             3x3
+                           + ~                                                                                                                                                                               0
+                                 + + y~
+                                        y+++y ++++++ P=2 8
+                           +
+                               +
+                                 + p yy+
+                                         t ++ ++++++++++f                         P3 2                                                                                                                       4x4
+             0.2           +
+                                                                                                                                  0.2
+                           +
+                                                                                                                                                                                         0                   5x5
+                                                                                                                                  O. I
+                                                                                                                                                                                         0
+                                                                                                                                                                                     ~           ~
+               0                                                                                                                                                                  ~~ ~
+                                                                                                                                                                                  ~~~
+                       0                              IO                     20                        30                           0
+                                                                 I   TERATIONS                                                           0
+  FIG. 2. The evolution of the average plaquette at sev-
+eral values of P.                                                                                                                  FIG. 4. Wilson loops as a function of P.
+
+
+                                                                                                                      strong-coupling                       result
+square Wilson loops at P =3 as a function of lattice
+size. These loops are taken to lie in a fundamen-                                                                         W(~)                       ~~p,
+tal plane of the lattice and are up to six links
+on a side. Each measurement is an average over
+                                                                                                                          W(2 ~2),                   „, 'P)',
+                                                                                                                                                        (-,
+
+all similar loops in the lattice and the error bars                                                                   and the weak-coupling                              limit"
+represent the standard deviation for the fluctua-
+tions over five iterations after attaining equilib-
+rium. As intuitively expected, larger loops show
+the finite-size effects most strongly. On a 104                                                                       All loops approach unity inversely with P at low
+lattice, loops of up to five sites on a side appear                                                                   temperatures.
+to have stabilized. This represents the largest                                                                         To extract a string tension at a given value of P,
+loop used in the subsequent analysis.                                                                                 we fit these loops to the form
+   In Fig. 4 we summarize the values for these
+                                                                                                                          W(S) =exp[- (A+BS+CS')],                                                                 (4.3)
+square Wilson loops as a function of P. In the im-
+portant region from P =2. 1 to P =3, these numbers                                                                    where S is the loop side. %e adjusted the para-
+came from a 10' lattice whereas elsewhere we                                                                          meters A, B, and C to minimize the mean square
+used an 84 lattice. In Fig. 4 we also plot the                                                                        deviation of this fit from the "measured" loops.
+                                                                                                                      In Fig. 5 we show some representative fits. Be-
+
+              I.O                            I              I                                          I
+
+
+                                                                                                            I   x I                 I.O
+
+                                                                                                                                                                                                     ,   9
+                                                                                                           2x2                                                                                       .I
+                                                                                                                                                                                                         3
+                                                                                                                                                                                                     .5
+        Q
+        00
+                                                                                                                            0Q0
+        z0 o.      l
+                                                                                                           4x4
+         0)                                                                                                                 z0 o.        l
+
+
+
+                                     Su (2)
+                                     P=3. 0                                                                5x5
+
+                                                                                                           6x6—
+
+             0.0   I
+                                             I
+                                             24
+                                                            I
+
+                                                            44
+                                                                        I
+
+                                                                        64
+                                                                                  I
+
+                                                                                  84               I
+                                                                                                       I
+                                                                                                       04
+                                                                                                                                  0.0        I
+                                                                LATTICE SIZE                                                                     0                   2       3               4
+                                                                                                                                                                         LOOP SIDE
+  FIG. 3. Wilson loops at P= 3 as a function of lattice
+size.                                                                                                                           FIG. 5. Representative                            fits to the loops.
+2314                                             MICHAEL CREUTZ
+
+               IO                                           behavior of Eq. (3.22) occurs rather sharply over
+                                                            a range of about 10% in P about P =2. This appear-
+                                                            ance of the confinement mechanism occurs at
+
+                                                                    = 0.16.                                    (5.1)
+                                                               4p
+               l.o
+                                                            The rapid evolution out of the perturbative regime
+                                                            may be responsible for the remarkable phenome-
+                                                                                                           "
+         a K                                                nological successes of the bag model.
+                                                                                                 "     High-
+                                                            temperature-series results, as well as semi-
+                                                            classical treatments, ' have also suggested an
+               O. I
+                                                            abrupt onset of confinement.
+                                                              Our analysis allows a determination of the re-
+                                                            normalization scale of the coupling in terms of the
+                                                            string tension. Using the observed asymptotic
+                                                            normalization
+
+           0.0    I
+
+                      0     |.
+                             O         2.0
+                                                                                                               (5.2)
+                                   4
+                                   2
+                                  eo                                                 '
+                                                            we can solve for e, to give
+  FIG. 6. The cutoff squared times the string tension
+as a function of P. The solid lines are the strong- and        eo             37T
+                                                                4w ~-0   11 ln(1/aA)'                          (5.3)
+weak-coupling limits.
+                                                            where the renormalization           scale is
+low P =2. 1 only loops of side 1 and 2 are signifi-
+cantly different from zero so we must include the                             —
+                                                                                    6m'
+                                                                                          =    1
+                                                                                                  v K.
+                                                                A=@ Kexp                                       (5.4)
+loop of side 0 in the fit. Below P =1.6 only the                                    11        200
+loop of side 1 is significant and we assume the
+                                                            Thus we see the appearance of a rather large di-
+area term C dominates. From Eq. (3.21) we iden-
+                                                            mensionless number. The uncertainty in this co-
+tify
+                                                            efficient is roughly a factor of two because of the
+                                                    (4.4)   large coefficient in the exponential. The renor-
+                                                            malization mass should be strongly dependent on
+   In Fig. 6 we summarize these results by plot-
+                                                            both the gauge group and addition of quarks.
+ting a'K versus p. Here we also plot the strong-
+                                                               We have shown the onset of asymptotic freedom
+coupling result of Eq. (3.24) and the weak-coupling
+                                                            for the bare coupling constant in a renormaliza-
+conclusion of Eq. (3.22) with an arbitrarily chosen
+                                                            tion scheme based on confinement. This is
+normalization.     From P =1.6 to 1.8 we plot both
+                                                            strongly suggestive that SU(2) non-Abelian gauge
+the least-square fit and the result of assuming
+                                                            theory simultaneously exhibits confinement and
+pure area-law behavior. For P =2.2 and 2.25 we
+                                                            asymptotic freedom. Furthermore, by reproduc-
+plot fits including and not including the loop of
+                                                            ing the asymptotic-freedom    prediction, we
+side zero. Above P =2.5 the area law is too sub-
+                                                            strengthen ties between the lattice formulation and
+dominant relative to the perimeter law for accur-
+                                                            the more conventional perturbative approaches
+ate determination.    As each temperature is treated
+                                                            to gauge theory.
+independently of the others, the fluctuations appar-
+ent in this figure represent the statistical error
+of this analysis.                                                             ACKNOWLEDGMENTS
+
+                                                              I have benefited from many interesting dis-
+                          V. DISCUSSION
+                                                            cussions with B. Freedman and R. Swendsen. This
+   Note that the changeover from the strong-coup-           research was performed under Contract No. EY-
+ling behavior of Eq. (3.24) to the weak-coupling            76-02-0016 with the U. S. Department of Energy.
+
+
+
+ D. Gross and F. Wilczek, Phys. Rev. Lett. 30, 1346         M. Both, Phys. Bev. Lett. 36, 768 (1976); 36, 1161(E)
+  {1973); Phys. Rev. D 8, 3633 (1973); H. D. Politzer,       (1976); Y. P. Yao, ibid. 36, 653 (1976); T. Appelquist,
+ Phys. Bev. Lett. 30, 1343 (1973).                          M. Dine, and I. Muzinich, Phys. Lett. 69B, 231 (1977).
+2T. Appelquist, J. Carazzone, H. Kluberg-Stern, and         L. N. Lipatov, Zh. Eksp. Teor. Fiz. Pis'ma Bed. 25,
+21             MONTE      CARLO STUDY OF QUANTIZED                   SU(2) GAUGE THEORY                           23ls
+
+ 116 (1977) IJETP Lett. 25, 104 (1977)j; E. Brezin, J. C.    42, 281 (1975).
+  Le Guillou, and J. Zinn-Justin, Phys. Rev. D 15, 1544     ~~M. Creutz, Phys. Rev. D 15, 1128 (1977).
+  (1977); 15, 1588 (1977).                                  ~5K. Binder, in Phase Transitions and CriticalPhenom-
+ A. M. Polyakov, Phys. Lett. 59B, 82 (1975); G. 't Hooft,    ena, edited by C. Domb and M. S. Green (Academic,
+  Phys. Rev. D 14, 3432 (1976).                              New York, 1976), Vol. 5B.
+5C. G. Callan, R. F. Dashen, and D. J. Gross, Phys.          S. Coleman, in Laces of Hadronic Matter, edited by
+ Hev. D19, 1826 (1979).                                     A. Zichichi {Academic, New York, 1975).
+ K. Wilson, Phys. Rev. D 10, 2445 (1974).                   VC. N. Yang and R. Mills, Phys. Rev. 96, 191 (1954).
+~R. Balian, J. M. Drouffe, and C. Itzykson, Phys. Rev.       M. Gell-Mann and F. E. Low, Phys. Rev. 95, 1300
+  D 10, 3376 (1974); ll, 2098 (1975); 11, 2104 (1975).        (1954).
+ A. A. Migdal, Zh. Eksp. Teor. Fiz. 69, 810 (1975); 69,     ' S. Coleman    and   E. Weinberg, Phys. Rev. D 7, 1888
+                        —
+  1457 (1975) [Sov. Phys. JETP 42, 413 (1975); 42, 743        (1 973).
+  (1975)j; L. P. Kadanoff, Rev. Mod. Phys. 49, 267           The plotted values represent an average obtained dur-
+  (1977) .                                                   ing the respective iteration. After touching each link
+BJ. M. Kosterlitz and D. J. Thouless, J. Phys. C 6, 1181     with the heat bath, we insert the values of all six
+  (1973) .                                                   plaquettes containing that link into this average. Thus
+~0M. Creutz, Phys. Rev. Lett. 43, 553 (1979).                every plaquette enters four times, once for each link
+ 'M. Creutz, L. Jacobs, and C. Rebbi, Phys. Rev. Lett.       it contains.
+  42, 1390 (1979); Phys. Rev. D 20, 1915 (1979).             A. Chodos, H. L. Jaffe, K. Johnson, C. B. Thorn, and
+  J. B. Kogut, H. B. Pearson, and J. Shigemitsu, Phys.       V. F. Weis, skopf, Phys. Rev. D 9, 3471 (1974); T. De-
+  Rev. Lett. 43, 484 (1979).                                 grand, R. L. Jaffe, K. Johnson, and J. Kiskis, ibid. 12,
+  K. Osterwalder and R. Schrader, Commun. Math. Phys.        2060 (1975).
+

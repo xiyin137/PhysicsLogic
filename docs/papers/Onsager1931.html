@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Onsager's 1931 reciprocal-relations paper, Part I.">
+  <title>Reciprocal Relations in Irreversible Processes. I. — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 126</span></div>
+      <p class="kicker">Formal reconstruction · entropy-production positivity, thermodynamic insufficiency, chemical detailed balance, microscopic reversibility, ensemble regression, correlation symmetry, anisotropic heat reciprocity, principal heat axes, conditional spiral flow, intermediate-time validity, dissipation potentials, variational principles, stationary flow, magnetic field reversal, Coriolis rotation, and deferred general transport</p>
+      <h1>Reciprocal Relations in Irreversible Processes. I.</h1>
+      <p class="subtitle">Why positivity is not reciprocity, how equilibrium fluctuations produce the anisotropic heat result, and where the proof's regime and scope boundaries lie</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Lars Onsager</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Onsager1931</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">For coupled linear irreversible processes, positive entropy production gives a thermodynamic bound but does not determine reciprocal cross coefficients. A separate chemical-triangle analogy combines microscopic reversibility, pairwise detailed balance, absence of cyclic equilibrium current, and near-equilibrium linearization to obtain reciprocal chemical coefficients. That branch now retains Onsager's equations (3.7)–(3.10): the ideal-solution free energy, equilibrium displacements, logarithmic forces, separately marked near-equilibrium approximations, and all three rate equations. The principal proof treats an isolated anisotropic crystal whose equilibrium energy distribution fluctuates. It explicitly assumes that the ensemble-average regression of a selected fluctuation obeys the macroscopic heat law, while individual microscopic realizations need not. The formalization also retains Onsager's equations (4.3)–(4.10): the energy-displacement moments, equal transverse fluctuation variances, force and flux laws, regression drifts, opposite-sign delayed correlations, and their equality under microscopic reversal. Their checked comparison forces ω₃ = 0 before the abstract antisymmetric-coefficient predicate and reciprocal heat-transport result are used downstream. A separate ellipsoid calculation turns that reciprocity into orthogonal principal heat axes and parallel heat flow along any principal-axis temperature gradient. For a low-symmetry planar crystal, a nonzero allowed antisymmetric coefficient instead conditionally predicts fixed-angle and spiral heat flow; Soret and Voigt's sensitive null search is retained as evidence, not as a proof of reciprocity. This macroscopic regression is controlled only for observation times large compared with microscopic lag and small compared with macroscopic relaxation, and for bodies large compared with the mean free path; it is not valid through zero time. Reciprocal resistance coefficients support a quadratic dissipation potential and prescribed-temperature and isolated-boundary variational principles. Stationary divergence-free heat flow then obeys qualified obstacle and prescribed-flux extrema. In a magnetic field, ordinary same-field reversal, reciprocity, and least dissipation fail, while simultaneous field and velocity reversal restores a modified symmetry; a rotating frame with Coriolis force supplies a distinct failure. The formal main conclusion therefore proves reciprocal anisotropic heat conduction in Part I but records the announced general transport theorem as deferred and not proved there.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">9 routes · 49 semantic claims · 49 sourced steps · typed equations-(3.7)–(3.10) chemical readout · independent implication contracts · explicit downstream local setups and isolated zero exchange · 3 independent roots · 1 thermodynamic-insufficiency route · 1 chemical detailed-balance analogy · 1 fluctuation-regression proof · 1 principal-axis and null-evidence route · 1 controlled regression-regime route · 1 dissipation-potential and variational route · 1 stationary-flow specialization · 1 combined magnetic/Coriolis qualification · 1 deferred Part-I scope route declared as the main conclusion · grounded and source-sensitive shared reciprocal-transport adapters · 24 formal countermodels · 11 provenance, source-formula, and status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal reconstruction separates three arguments often compressed into a single slogan. Thermodynamics constrains entropy production but is insufficient for reciprocity. Chemical detailed balance is a separate analogy. The heat-conduction theorem uses microscopic reversibility only together with a physical regression assumption, correlation symmetry, coefficient identification, and a supplied comparison calculation.</p>
+        <p>The regression law is an ensemble statement, not a pathwise law, and its macroscopic validity excludes the microscopic lag and the zero-time crossing. Reciprocity separately feeds the ellipsoid principal-axis consequence, while the low-symmetry spiral-flow prediction and sensitive null search remain conditional and evidential. Reciprocity also feeds explicit dissipation and variational calculations; it does not generate those principles without them.</p>
+        <p>Magnetic and rotating systems are qualified in different ways. Field reversal accompanies velocity reversal in the magnetic case; Coriolis rotation instead limits ordinary reversal and least dissipation in a rotating frame. The completed Part-I theorem remains restricted to anisotropic heat conduction.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement below comes only from <code>Onsager1931.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Entropy-production, detailed-balance, linearization, principal-axis, dissipation-potential, variational, stationary-flow, magnetic, Coriolis, and scope calculations remain independent proposition-valued contracts until substantive result steps apply them. <code>ChemicalTriangleFormulaReadout</code> separately retains equations (3.7)–(3.10) as a selected value bundle with logarithms, approximation relations, and all six rates; a checked theorem shows that its three rate equations conserve total displacement. The fluctuation branch separately retains a represented real-valued readout for equations (4.3)–(4.10), including energy-moment, force, flux, drift, and delayed-correlation formulas; its checked theorem derives equation (4.11). Route certificates establish predecessor availability only; dissipation, stationary, magnetic, and Part-I setup packages are reconstructed from exact <code>ClaimsHold</code> predecessor atoms plus separately source-mapped local inputs. Isolated-boundary zero exchange is also its own source claim. The spiral null search remains a separate evidence proposition.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#thermodynamics">2 · Thermodynamics and chemistry</a><a href="#fluctuations">3 · Fluctuation proof</a><a href="#regime">4 · Regression regime</a><a href="#dissipation">5 · Dissipation principles</a><a href="#stationary">6 · Stationary flow</a><a href="#exceptions">7 · Magnetic and rotating systems</a><a href="#scope">8 · Part-I scope</a><a href="#shared-semantics">9 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The paper contains three independent foundations and six dependent developments</h2></div>
+        <p class="lead dropcap">Thermodynamic insufficiency, the chemical kinetic analogy, the fluctuation-regression proof, and the controlled approximation route begin independently. The heat result feeds a paper-local principal-axis and spiral-evidence assessment and the dissipation route. Dissipation feeds stationary flow; heat reciprocity and dissipation together feed the nonreversible qualifications. The final scope route recovers the checked heat-reciprocity and crystal-assessment atoms while preserving the announced general theorem as deferred.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-independent">
+            <div class="route-node warning"><strong>Thermodynamic scope</strong><span>positive entropy production · positivity bound · no reciprocity from thermodynamics alone</span></div>
+            <div class="route-node extension"><strong>Chemical analogy</strong><span>microscopic reversal · detailed balance · near-equilibrium linearization</span></div>
+            <div class="route-node primary"><strong>Fluctuation-regression proof</strong><span>ensemble regression · correlation symmetry · antisymmetric coefficient vanishes</span></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ descendants of anisotropic heat reciprocity</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node primary"><strong>Principal axes and spiral evidence</strong><span>ellipsoid axes · conditional spiral prediction · sensitive null search</span></div></div>
+            <div class="route-branch"><div class="route-node entropy"><strong>Controlled regression regime</strong><span>intermediate time · large body · no zero-time extrapolation</span></div></div>
+            <div class="route-branch"><div class="route-node entropy"><strong>Dissipation and variation</strong><span>quadratic potential · prescribed temperature · isolated boundary</span></div><div class="route-arrow" aria-hidden="true">↓</div><div class="route-node extension"><strong>Stationary flow</strong><span>divergence free · obstacle monotonicity · prescribed-flux least dissipation</span></div></div>
+            <div class="route-branch"><div class="route-node warning"><strong>Magnetic and Coriolis qualifications</strong><span>modified field reversal · distinct rotating-frame obstruction</span></div></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ qualified synthesis</div>
+          <div class="route-node primary"><strong>Part-I conclusion</strong><span>anisotropic heat reciprocity proved · general transport theorem announced and deferred</span></div>
+          <figcaption id="route-caption">Figure 1. Nine routes. The thermodynamic and chemical branches illuminate reciprocity but are not source-map dependencies of the fluctuation proof.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Entropy production to positivity bound</td><td><span class="status paper-derivation">thermodynamic calculation</span></td><td>Positivity does not determine reciprocal coefficients.</td></tr>
+          <tr><td>Chemical equilibrium to pairwise balance</td><td><span class="status paper-derivation">microscopic calculation</span></td><td>Equilibrium alone does not exclude a stationary cycle.</td></tr>
+          <tr><td>Detailed balance to chemical reciprocity</td><td><span class="status approximation">near-equilibrium linearization</span></td><td>The free-energy forces are linearized only near equilibrium.</td></tr>
+          <tr><td>Fluctuation to macroscopic decay</td><td><span class="status principle">physical regression assumption</span></td><td>Only the ensemble average obeys the heat law; individual paths need not.</td></tr>
+          <tr><td>Reversal and correlations to heat reciprocity</td><td><span class="status paper-derivation">supplied calculations</span></td><td>Regression, correlation symmetry, coefficient identification, and comparison are all required.</td></tr>
+          <tr><td>Heat reciprocity to principal axes and spiral test</td><td><span class="status paper-derivation">calculation plus limited evidence</span></td><td>Parallel principal-axis flow is derived; a sensitive null spiral search does not prove reciprocity.</td></tr>
+          <tr><td>Macroscopic heat law near zero time</td><td><span class="status approximation">controlled asymptotic regime</span></td><td>Microscopic lag and the zero-time crossing are excluded.</td></tr>
+          <tr><td>Reciprocity to variational principles</td><td><span class="status paper-derivation">explicit potential and variation</span></td><td>Boundary isolation and vanishing entropy exchange are separate inputs.</td></tr>
+          <tr><td>Zero-field reciprocity to magnetic transport</td><td><span class="status paper-derivation">qualified reversal</span></td><td>Ordinary same-field reciprocity fails; simultaneous field reversal is different.</td></tr>
+          <tr><td>Heat result to general transport</td><td><span class="status deferred">deferred generalization</span></td><td>Part I announces but does not prove the general theorem.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="thermodynamics">
+        <div class="section-head"><span class="section-number">02</span><h2>Thermodynamic positivity constrains coupled transport without supplying reciprocity</h2></div>
+        <p class="lead">The coupled-transport setup selects irreversible processes governed by a phenomenological linear law and identifies two cross coefficients. A supplied entropy-production calculation yields positivity and the corresponding thermodynamic bound. A separate insufficiency assessment says that thermodynamics alone does not determine reciprocity.</p>
+
+        <div class="equation conclusion" id="eq-thermodynamic-scope">
+          coupled irreversible processes + linear force–flux law
+          + entropy-production calculation + insufficiency assessment
+          <br>
+          ⇒ positive entropy production and its thermodynamic bound,
+          but not reciprocity determined by thermodynamics alone.
+          <span class="condition"><code>thermodynamics_constrains_but_does_not_supply_reciprocity</code>; Physical Review pp. 405, 407</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>This is an obstruction result, not the proof of reciprocity. The formal countermodel even supplies a positive numerical inequality while two test coefficients remain nonreciprocal.</p>
+
+        <h3>The chemical triangle is a separate detailed-balance analogy</h3>
+        <p>Three molecular forms undergo positive-rate mass-action transitions, possess an equilibrium, and come with three specified reverse-transition pairs. Microscopic reversibility means that trajectory reversal is involutive and every admissible motion has an admissible reverse occurring equally often.</p>
+
+        <p>The detailed-balance calculation uses that microscopic premise to balance all three reverse pairs and exclude a cyclic stationary current. A second calculation then uses near-equilibrium free-energy linearization to put the chemical rate law in phenomenological form and make its cross coefficients reciprocal. <code>SelectedChemicalTriangleFormulaAt</code> keeps the selected process attached to the printed equations before that conclusion is exported.</p>
+
+        <div class="equation" id="eq-chemical-formulas">
+          Z = Z<sub>min</sub> + RT Σ<sub>i=A,B,C</sub> n<sub>i</sub> log(n<sub>i</sub>/n<sub>i</sub><sup>0</sup>),
+          <br>
+          x<sub>i</sub> = n<sub>i</sub> − n<sub>i</sub><sup>0</sup>,
+          &nbsp;&nbsp; δZ = −X<sub>A</sub>δx<sub>A</sub> − X<sub>B</sub>δx<sub>B</sub> − X<sub>C</sub>δx<sub>C</sub>,
+          <br>
+          X<sub>i</sub> = −RT log(n<sub>i</sub>/n<sub>i</sub><sup>0</sup>)
+          ≈ −RT x<sub>i</sub>/n<sub>i</sub><sup>0</sup>,
+          <br>
+          (ẋ<sub>A</sub>, ẋ<sub>B</sub>, ẋ<sub>C</sub>)
+          = the printed six-rate linear combinations of
+          (X<sub>A</sub>, X<sub>B</sub>, X<sub>C</sub>),
+          &nbsp;&nbsp; ẋ<sub>A</sub> + ẋ<sub>B</sub> + ẋ<sub>C</sub> = 0.
+          <span class="condition"><code>source_formula_retains_equations_three_seven_through_three_ten</code> · <code>equation_three_ten_conserves_total_displacement_rate</code>; Physical Review pp. 412–413, equations (3.7)–(3.10)</span>
+          <span class="eqno">(2a)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-chemical">
+          mass-action triangle + equilibrium + microscopic reversibility
+          + detailed-balance calculation
+          + near-equilibrium linearization
+          <br>
+          ⇒ pairwise detailed balance for all three transition pairs,
+          no cyclic stationary current,
+          equations (3.7)–(3.10) and a linear phenomenological chemical law,
+          and reciprocal chemical cross coefficients.
+          <span class="condition"><code>chemical_linearization_retains_equations_three_seven_through_three_ten</code> · <code>microscopic_reversibility_and_linearization_yield_chemical_reciprocity</code>; pp. 410–413</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>An explicit six-transition countermodel shows why equilibrium plus a stationary cycle does not imply pairwise detailed balance. The reverse-pair equality is a substantive consequence of microscopic reversibility, not another name for equilibrium. <code>a_named_chemical_rate_law_does_not_supply_equations_three_seven_through_three_ten</code> separately blocks replacing the value bundle by a label.</p>
+      </section>
+
+      <section id="fluctuations">
+        <div class="section-head"><span class="section-number">03</span><h2>The anisotropic heat proof combines microscopic reversal with an independent ensemble-regression principle</h2></div>
+        <p class="lead">The selected anisotropic crystal is isolated and at statistical equilibrium, but not literally motionless: it has energy-distribution fluctuations. The history of the selected distribution is irrelevant to its regression. The setup explicitly states that not every microscopic realization obeys the macroscopic heat law, while heat-conduction trajectories obey microscopic reversibility.</p>
+
+        <p>Microscopic reversibility supplies a concrete witness: reversing the selected admissible trajectory gives another admissible trajectory, the reversal is involutive, and direct and reverse motions occur equally often at equilibrium. This does not yet yield a transport coefficient equality.</p>
+
+        <p>The missing bridge is <code>RegressionAssumption</code>: conditional on the fluctuation setup, the ensemble-average regression of the selected distribution obeys the macroscopic heat law. The represented formula readout keeps equations (4.3)–(4.10) local to the paper: the energy-displacement moments, equal transverse fluctuation variances, force and flux laws, volume-weighted regression drifts, the conditional delayed displacement, the opposite-sign cross correlations, and the equality of those correlations under microscopic reversal. The checked arithmetic theorem compares the last two formulas and forces equation (4.11), ω₃ = 0. A separate represented-zero bridge connects that real-valued conclusion to the abstract antisymmetric-coefficient predicate before reciprocal heat coefficients are retained.</p>
+
+        <div class="equation" id="eq-onsager-actual-correlation">
+          C_ij(0,t) = integral a_i(x) a_j(Phi_0(t,x)) dmu_0(x).
+          <br>
+          mu_0 is normalized and stationary; the centered observables are square-integrable.
+          <br>
+          R Phi_0(t,x) = Phi_0(-t,Rx); R_*mu_0 = mu_0; a_i(Rx) = a_i(x).
+          <br>
+          With reversal-fixed zero field, C_ij(0,t) = C_ji(0,t).
+          <span class="condition"><code>the_actual_stationary_reversible_heat_ensemble_has_symmetric_correlations</code>; the two displayed cross-correlation functions are these actual integrals, not independent readouts. Microscopic realization is an explicit input; heat regression is not inferred from symmetry.</span>
+          <span class="eqno">(3c)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-onsager-correlation-chain">
+          α₁ = ∫<sub>V</sub>εx₁dV,
+          &nbsp; α₂ = ∫<sub>V</sub>εx₂dV,
+          <br>
+          ⟨α₁⟩ = ⟨α₂⟩ = 0,
+          &nbsp; ⟨α₁²⟩ = ⟨α₂²⟩ = a²,
+          &nbsp; ⟨α₁α₂⟩ = 0,
+          <br>
+          −TX₁ = TCα₁, &nbsp; −TX₂ = TCα₂,
+          <br>
+          J₁ = −λ₁Cα₁ − ω₃Cα₂,
+          &nbsp; J₂ = ω₃Cα₁ − λ₁Cα₂,
+          <br>
+          dα₁/dt = −λ₁VCα₁ − ω₃VCα₂,
+          &nbsp; dα₂/dt = ω₃VCα₁ − λ₁VCα₂,
+          <br>
+          α₂(Δt, α₁′) = ω₃VCα₁′Δt,
+          <br>
+          ⟨α₁(t)α₂(t+Δt)⟩ = ω₃VCa²Δt,
+          &nbsp; ⟨α₂(t)α₁(t+Δt)⟩ = −ω₃VCa²Δt,
+          <br>
+          microscopic reversal ⇒
+          ⟨α₁(t)α₂(t+τ)⟩ = ⟨α₂(t)α₁(t+τ)⟩
+          <br>
+          ⇒ ω₃ = 0.
+          <span class="condition"><code>equations_four_nine_and_four_ten_force_equation_four_eleven</code> · <code>heat_fluctuation_source_formula_forces_selected_coefficient_vanishes</code>; pp. 415–418, equations (4.3)–(4.11)</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-heat-reciprocity">
+          fluctuating isolated crystal + microscopic reversibility
+          + ensemble-average regression assumption
+          + two-time correlation symmetry
+          + antisymmetric-coefficient identification
+          + supplied reciprocity calculation
+          <br>
+          ⇒ the antisymmetric heat coefficient vanishes
+          and the anisotropic heat coefficients satisfy Lᵢⱼ = Lⱼᵢ.
+          <span class="condition"><code>fluctuation_regression_and_correlation_symmetry_yield_heat_reciprocity</code>; pp. 414–420, equations (4.9)–(4.10)</span>
+          <span class="eqno">(3a)</span>
+        </div>
+
+        <p>The result retains all of its distinctions: equilibrium fluctuations exist; equilibrium is not literally motionless; average regression obeys the heat law; every microscopic realization need not; reverse motions occur equally often; correlation symmetry holds; the represented equations (4.3)–(4.10) remain visible; the antisymmetric coefficient vanishes; and heat reciprocity follows.</p>
+
+        <h3>Reciprocity has a crystal-geometric consequence, while the spiral search is only evidence</h3>
+        <p>The p. 409 branch is not collapsed into the coefficient equation. A named principal-axis calculation consumes reciprocal heat coefficients and yields a nonempty family of ellipsoid-determined, orthogonal principal heat axes, with parallel heat flow whenever the temperature gradient is along one of those axes.</p>
+
+        <div class="equation conclusion" id="eq-principal-axis">
+          reciprocal anisotropic heat coefficients
+          + supplied ellipsoid principal-axis calculation
+          <br>
+          ⇒ at least one principal heat axis,
+          conducting properties determined by the ellipsoid,
+          orthogonal principal heat axes,
+          and heat flow parallel to every principal-axis temperature gradient.
+          <span class="condition"><code>reciprocal_heat_coefficients_retain_principal_axes_and_limited_spiral_evidence</code>; p. 409, equations (2.5)–(2.7)</span>
+          <span class="eqno">(3b)</span>
+        </div>
+
+        <p>A separate low-symmetry planar setup keeps the alternative conditional: if its allowed antisymmetric coefficient is nonzero, heat flow has a fixed angle to the temperature gradient and a centrally heated circular plate would show spiral flow. Soret and Voigt's sensitive failure to observe that motion is encoded as <code>SpiralNullEvidence</code>. It is inherited by the assessment but never used as a converse proof of reciprocal coefficients.</p>
+
+        <div class="logic-note"><h3>Microscopic reversibility and null evidence have different limits</h3><p>The countermodel <code>equations_four_three_through_four_nine_do_not_supply_reversal_symmetry_or_zero</code> satisfies the energy-moment, fluctuation, force, flux, drift, and opposite-sign correlation formulas with nonzero ω₃ while falsifying equation (4.10); reversal symmetry is genuinely needed for equation (4.11). The countermodel <code>microscopic_reversibility_without_regression_bridge_does_not_yield_reciprocity</code> makes the missing regression inference explicit. A third countermodel separates ensemble-average regression from pathwise regression. The countermodel <code>sensitive_null_spiral_search_does_not_establish_reciprocity</code> blocks the converse from a sensitive negative spiral search to reciprocal coefficients.</p></div>
+      </section>
+
+      <section id="regime">
+        <div class="section-head"><span class="section-number">04</span><h2>The regression law belongs to an intermediate-time, large-body asymptotic regime</h2></div>
+        <p class="lead">The approximation setup places the observation interval well above the microscopic lag and well below the macroscopic relaxation time. The crystal is large compared with the mean free path. The average fluctuation grows toward equilibrium for negative time and decays for positive time.</p>
+
+        <div class="equation conclusion" id="eq-regime">
+          microscopic lag much shorter than observation interval
+          + observation interval much shorter than relaxation time
+          + body large compared with mean free path
+          + supplied approximation calculation
+          <br>
+          ⇒ acceleration lag negligible in the macroscopic regime,
+          conduction valid macroscopically but not in the microscopic-lag regime,
+          and the conduction law not applied through zero time,
+          with negative-time growth and positive-time decay retained.
+          <span class="condition"><code>intermediate_time_and_large_body_conditions_control_regression</code>; pp. 418–419</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="equation" id="eq-onsager-actual-lag-window">
+          0&lt;delta&lt;1; 0&lt;tau_micro; tau_micro&lt;=delta*tau; tau&lt;=delta*T.
+          <br>
+          Hence 0&lt;tau and tau_micro&lt;tau&lt;T.
+          <span class="condition"><code>the_intermediate_time_contract_retains_actual_lag_separation</code>; the formula lag equals the selected physical clock. A chosen relative tolerance does not by itself justify regression.</span>
+          <span class="eqno">(4a)</span>
+        </div>
+
+        <p>The apparent zero-time discontinuity is therefore not repaired by declaring the macroscopic equation exact at all scales. The formal result removes that extrapolation. A dedicated countermodel confirms that validity in the macroscopic regime need not extend through microscopic lag.</p>
+      </section>
+
+      <section id="dissipation">
+        <div class="section-head"><span class="section-number">05</span><h2>Reciprocal resistance supports a dissipation potential only through explicit calculations and boundary data</h2></div>
+        <p class="lead">The dissipation setup now uses actual spatial temperature, resistance, conductivity, and heat-flow fields. Inverse-matrix and integral-representation calculations are explicit inputs. Reciprocal conductivity gives reciprocal resistance; the temperature-weighted bilinear pairing defines a quadratic dissipation functional. The potential gradient and variational maximum are derived, not supplied as named conclusions.</p>
+
+        <div class="equation" id="eq-onsager-dissipation-functionals">
+          T(x)&gt;0; L(x)R(x)=R(x)L(x)=I; L(x)^T=L(x) implies R(x)^T=R(x).
+          <br>
+          B(J,K)=integral_V J(x)^T R(x) K(x)/T(x) dV; Phi(J)=B(J,J)/2.
+          <br>
+          s(J)=integral_V J dot grad(1/T) dV.
+          <br>
+          Ssystem(J)=integral_V -div(J)/T dV; Sboundary(J)=integral_boundary J_n/T dA.
+          <br>
+          Green input: Ssystem(J)+Sboundary(J)=s(J) for every admissible flow.
+          <span class="condition"><code>HeatDissipationReadout</code>; pp. 420-422, equations (5.1)-(5.9). Derivatives are actual coordinate derivatives; differentiability, integrability, and the continuum integral representations remain explicit inputs.</span>
+          <span class="eqno">(5a)</span>
+        </div>
+
+        <p>At fixed temperature, entropy supply is linear in the varied flow, while dissipation is quadratic. The constitutive physical flow makes their values satisfy equation (5.10). Onsager's p. 422 warning is essential: this is not an identity to substitute for every varied flow before applying equation (5.11).</p>
+
+        <div class="equation" id="eq-onsager-variation-gap">
+          T and R are fixed throughout variation; F(J)=s(J)-Phi(J).
+          <br>
+          B(u,v)=B(v,u); constitutive flow J_* satisfies s(v)=B(v,J_*) for every v.
+          <br>
+          F(J_*+v)=F(J_*)-Phi(v).
+          <br>
+          Phi(v)&gt;=0 for all v gives a maximum; Phi(v)&gt;0 for every nonzero v gives uniqueness.
+          <span class="condition"><code>reciprocity_and_the_constitutive_equation_give_the_exact_variation_gap</code>; the desired maximum is not a variational-calculation input.</span>
+          <span class="eqno">(5b)</span>
+        </div>
+
+        <div class="equation" id="eq-onsager-physical-versus-trial">
+          At the physical flow: s(J_*)=2*Phi(J_*); this is not an identity in arbitrary trial J.
+          <br>
+          Constructed control: T=2, R=[[2,1],[1,2]], X=(4,5), J_*=(1,2).
+          <br>
+          s(J_*)=7; Phi(J_*)=7/2; s(2J_*)=14; Phi(2J_*)=14.
+          <br>
+          F(J_*)=7/2 &gt; F(2J_*)=0, while Phi(2J_*)&gt;Phi(J_*).
+          <span class="condition"><code>a_constitutive_entropy_identity_does_not_hold_for_all_trials</code>; substituting s=2*Phi before variation changes the extremum. Maximizing F does not maximize unconstrained entropy supply.</span>
+          <span class="eqno">(5c)</span>
+        </div>
+
+        <div class="equation" id="eq-onsager-dissipation-boundaries">
+          Nonsymmetric control: T=1, R=[[1,1],[-1,1]], X=(1,-1), J_*=(1,0).
+          <br>
+          Phi(x,y)=(x^2+y^2)/2 is strictly positive away from zero; s(x,y)=x-y.
+          <br>
+          Its constitutive flow is not a maximum: F(1,-1)=1 &gt; F(1,0)=1/2.
+          <br>
+          Semidefinite control: Phi(x,y)=x^2/2, s(x,y)=x; (1,0) and (1,1) are distinct maxima.
+          <br>
+          A resistance tensor and its transpose have the same quadratic dissipation but can give different forces.
+          <span class="condition"><code>positive_dissipation_and_a_constitutive_flow_do_not_supply_a_variational_maximum</code> and <code>a_positive_dissipating_physical_flow_need_not_have_a_unique_maximum</code>. The semidefinite case tests nonnegativity alone, not the full invertible-conductivity setup. These finite matrices are controls, not fitted crystals.</span>
+          <span class="eqno">(5d)</span>
+        </div>
+
+        <div class="equation" id="eq-onsager-temperature-weight">
+          Keeping R, X and J_*=(1,2) fixed while changing T from 2 to 4:
+          <br>
+          Phi changes from 7/2 to 7/4; s changes from 7 to 7/2.
+          <span class="condition"><code>the_temperature_weight_in_both_physical_functionals_is_not_optional</code>; the same constitutive flow does not fix temperature-independent numerical functionals.</span>
+          <span class="eqno">(5e)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-dissipation">
+          heat reciprocity + resistance representation
+          + inverse-matrix and integral representations
+          + Green balance + strict dissipation
+          + isolated admissible trial-flow family
+          <br>
+          ⇒ reciprocal resistance coefficients,
+          a quadratic potential with force as gradient,
+          twice-dissipation/entropy-production identity at the physical flow,
+          unique prescribed-temperature maximum,
+          derived zero isolated-boundary entropy exchange,
+          and isolated entropy-minus-dissipation maximum.
+          <span class="condition"><code>reciprocal_resistance_yields_dissipation_variational_principles</code>; pp. 420–423, equations (5.3)–(5.13)</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>Isolation means vanishing normal heat flux for the physical and every admissible trial flow in that boundary family. Lean derives zero boundary entropy exchange from the actual integral, then specializes the maximum. The source graph records these as deductions from isolation, not independent zero-exchange or maximum assumptions. This family is separate from the selected open-boundary steady flow; a nonzero stationary dissipating flow is not also asserted to be isolated.</p>
+      </section>
+
+      <section id="stationary">
+        <div class="section-head"><span class="section-number">06</span><h2>Divergence-free stationary heat flow obeys two differently constrained extremum principles</h2></div>
+        <p class="lead">The stationary route consumes the derived variational maximum and adds actual zero divergence. Green balance turns its functional into boundary entropy exchange minus dissipation. The remaining source inputs specify the constrained trial's power identity, vanishing obstacle normal flux, and prescribed boundary profile; they do not assume the desired entropy bound or least-dissipation inequality.</p>
+
+        <div class="equation" id="eq-onsager-stationary-constraints">
+          div(J_*)=div(J)=0; F(J)=Sboundary(J)-Phi(J).
+          <br>
+          Power constraints: Sboundary(J_*)=2*Phi(J_*) and Sboundary(J)=2*Phi(J).
+          <br>
+          F(J)&lt;=F(J_*) then gives Sboundary(J)&lt;=Sboundary(J_*).
+          <br>
+          The obstacle trial also satisfies J dot n_obstacle=0, using the same frozen T and R functional.
+          <span class="condition"><code>stationary_power_constraints_turn_the_variational_maximum_into_an_entropy_bound</code>; equations (6.1)-(6.5). Stationarity alone does not replace the trial power constraint.</span>
+          <span class="eqno">(6a)</span>
+        </div>
+
+        <div class="equation" id="eq-onsager-prescribed-flux">
+          Prescribe the full normal-flux profile: J_n=J_*n=g almost everywhere on the boundary.
+          <br>
+          With both flows stationary, Sboundary(J)=Sboundary(J_*), so Phi(J_*)&lt;=Phi(J).
+          <br>
+          integral_boundary g dA=0 is only compatibility, not equality of boundary profiles.
+          <span class="condition"><code>prescribed_normal_flux_gives_least_dissipation_among_stationary_trials</code>; (6.6)-(6.7). The p. 424 compatibility integral is unnumbered; equation (6.7) prescribes J_n.</span>
+          <span class="eqno">(6b)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-stationary-flow">
+          dissipation variational result + divergence-free stationary flow
+          + actual trial power and obstacle constraints
+          + compatible prescribed normal-flux profile
+          <br>
+          ⇒ prescribed-temperature stationary maximum,
+          entropy production not increased by the obstacle,
+          and prescribed-flux least dissipation.
+          <span class="condition"><code>stationary_flow_obeys_obstacle_and_prescribed_flux_principles</code>; pp. 423–425, equations (6.2)–(6.7)</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>The theorem retains the different boundary and constraint conditions. An independent finite-component client uses temperature five, a different reciprocal tensor and selected current, and a second nonsymmetric system. It derives a unique maximum in the first case and rejects that conclusion in the second despite strictly positive dissipation. This tests reuse of the functional logic, not a complete continuum heat conductor. The variational API remains paper-local until a second independent primary paper needs it.</p>
+      </section>
+
+      <section id="exceptions">
+        <div class="section-head"><span class="section-number">07</span><h2>Magnetic field reversal and Coriolis rotation require separate departures from the ordinary result</h2></div>
+        <p class="lead">The magnetic setup includes the zero-field heat reciprocity and dissipation results, then adds a magnetic field for heat and electric conduction together with the Righi–Leduc and Hall transverse responses. The ordinary-failure calculation denies ordinary time-reversal invariance, same-field reciprocity, and least dissipation for the magnetic heat system.</p>
+
+        <p>A different supplied calculation reverses the magnetic field together with all velocities and establishes modified reversal invariance.</p>
+
+        <div class="equation conclusion" id="eq-magnetic">
+          zero-field ordinary reciprocity
+          + magnetic heat and electric responses
+          + ordinary-failure calculation
+          + simultaneous field-and-velocity reversal calculation
+          <br>
+          ⇒ ordinary same-field reversal, reciprocity, and least dissipation fail,
+          while modified field reversal remains invariant.
+          <span class="condition"><code>magnetic_field_requires_modified_reversal</code>; pp. 425–426</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>The rotating-frame system is distinct. It selects viscous flow in a rotating frame with a Coriolis force. Its calculation denies ordinary rotational reversal and the ordinary least-dissipation principle in that frame.</p>
+
+        <div class="equation" id="eq-coriolis">
+          rotating viscous-fluid frame + Coriolis force
+          + supplied rotating-frame qualification
+          <br>
+          ⇒ ordinary rotation reversal fails
+          and least dissipation is not valid in the rotating frame.
+          <span class="condition"><code>coriolis_rotation_qualifies_ordinary_reversal_and_dissipation</code>; pp. 425–426</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p><code>magnetic_and_coriolis_results_form_nonreversible_qualification</code> joins the two already checked intermediate results into the final conjunction. It does not treat Coriolis rotation as magnetic-field reversal or rebuild the result from raw inputs after the source graph has selected the intermediate outputs. Two countermodels separately block extension of zero-field reciprocity to same-field magnetic reciprocity and extension of inertial-frame Stokes variation to a rotating frame.</p>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">08</span><h2>Part I proves anisotropic heat reciprocity and explicitly defers the general transport theorem</h2></div>
+        <p class="lead">The final route uses heat-reciprocity and crystal-assessment certificates only for availability, then recovers both exact result atoms from <code>ClaimsHold</code>. Its explicit scope setup says that Part I treats the anisotropic crystal, establishes heat reciprocity together with the principal-axis and limited spiral-evidence branch, announces a general transport theorem, and defers that development to Part II.</p>
+
+        <div class="equation conclusion" id="eq-part-one">
+          certified anisotropic heat reciprocity
+          + certified principal-axis and spiral-evidence assessment
+          + Part-I scope setup
+          + assessment that the announced general theorem is not proved here
+          <br>
+          ⇒ anisotropic heat conduction is treated and reciprocal,
+          the crystal assessment is retained,
+          the general transport theorem is announced and deferred,
+          and that general theorem is not proved in Part I.
+          <span class="condition"><code>part_i_proves_heat_conduction_and_defers_general_transport</code>; pp. 407, 423</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>This qualified statement is the source map's declared main conclusion. Its audits preserve the heat derivation, the crystal assessment with limited null evidence, and the genuinely deferred generalization. A formal countermodel prevents the anisotropic heat result from being relabeled as the general transport theorem.</p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">09</span><h2>The heat proof realizes a grounded zero-field reciprocal-transport model through additional explicit bridges</h2></div>
+        <p class="lead">The shared adapter selects heat conduction at zero field and assigns even time-reversal parity to the selected force variables. The paper-local fluctuation setup supplies equilibrium fluctuations and microscopic reversal. To make the reusable route applicable, the adapter additionally requires near equilibrium, zero field fixed by field reversal, an intermediate regression window, the regression and correlation calculations, coefficient identification, the heat calculation, and a bridge from paper-local heat reciprocity to equality of the selected kinetic coefficients.</p>
+
+        <div class="equation conclusion" id="eq-shared-reciprocity">
+          fluctuation setup + near equilibrium + zero field fixed by reversal
+          + intermediate regression window
+          + regression, correlation, identification, and heat calculations
+          + coefficient-equality bridge
+          <br>
+          ⇒ established field-reversed parity reciprocity;
+          because both parities are even and zero field is fixed,
+          the selected coefficients obey ordinary zero-field reciprocity.
+          <span class="condition"><code>onsager_heat_route_establishes_shared_reciprocal_transport</code> and <code>onsager_heat_route_realizes_ordinary_zero_field_reciprocity</code></span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <p>The established shared endpoint stores the selected reversible setup, scoped regression facts, correlation symmetry, universal coefficient relation, and selected off-diagonal instance directly. Its implication-valued correlation and coefficient calculations and complete applicability route are reconstructed from those facts.</p>
+
+        <p>The adapter's theory interpretation is linear irreversible thermodynamics. Its represented world is the selected anisotropic crystal. Grounding consumes the fluctuation setup, near-equilibrium condition, and reversal-invariant zero field, which together supply the selected reversible setup; it does not consume the regression result, correlation calculation, coefficient calculation, reciprocity output, or established endpoint.</p>
+
+        <div class="equation" id="eq-grounded-reciprocity">
+          selected reversible zero-field fluctuation setup
+          + established shared reciprocal transport
+          + theory/model use + anisotropic-crystal world representation
+          <br>
+          ⇒ theory–model grounded reciprocal transport,
+          with every shared claim transferred to theory entailment
+          and truth in the selected crystal world.
+          <span class="condition"><code>onsager_heat_route_establishes_theory_model_grounded_reciprocal_transport</code> and <code>onsager_heat_route_transfers_every_shared_reciprocal_transport_claim</code></span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <p>The shared model exports the zero-field heat core. It does not convert Part I into a proof of all general transport, and it does not erase the magnetic field-reversal qualification.</p>
+      </section>
+
+      <section id="symmetry-role-scope">
+        <h2>Symmetry Role Scope</h2>
+        <p>The microscopic-reversal adapter retains physical field reversal, admissibility, and the selected coefficient readout.</p>
+        <p>No selected vacuum family, descriptive classification, variational symmetry, or conservation predicate is filled in; regression and reciprocity retain their separate inputs.</p>
+        <p class="source-anchor"><code>onsager_heat_setup_realizes_microscopic_field_reversal_physical_symmetry</code></p>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-positivity" data-concept-definition><h3>Thermodynamic positivity</h3><p>Positive entropy production and its bound for the selected linear force–flux system, insufficient by themselves for reciprocity.</p><span class="source-anchor"><code>CoupledTransportResult</code></span></article>
+          <article class="concept-entry" id="concept-detailed-balance" data-concept-definition><h3>Chemical detailed balance</h3><p>Pairwise reverse-transition balance and absence of a cyclic equilibrium current, derived from microscopic reversibility.</p><span class="source-anchor"><code>ChemicalDetailedBalanceCalculation</code></span></article>
+          <article class="concept-entry" id="concept-reversibility" data-concept-definition><h3>Microscopic reversibility</h3><p>Involutive trajectory reversal with admissible direct and reverse motions occurring equally often at equilibrium.</p><span class="source-anchor"><code>MicroscopicReversibility</code></span></article>
+          <article class="concept-entry" id="concept-regression" data-concept-definition><h3>Ensemble regression assumption</h3><p>The physical bridge asserting that the ensemble-average decay of the selected fluctuation follows the macroscopic heat law.</p><span class="source-anchor"><code>RegressionAssumption</code></span></article>
+          <article class="concept-entry" id="concept-correlation" data-concept-definition><h3>Correlation symmetry</h3><p>The supplied two-time symmetry calculation used with coefficient identification to eliminate the antisymmetric heat term.</p><span class="source-anchor"><code>CorrelationSymmetryCalculation</code></span></article>
+          <article class="concept-entry" id="concept-reciprocity" data-concept-definition><h3>Anisotropic heat reciprocity</h3><p>The paper-local result that the antisymmetric coefficient vanishes and the heat-transport coefficients are reciprocal.</p><span class="source-anchor"><code>FluctuationReciprocityResult</code></span></article>
+          <article class="concept-entry" id="concept-principal-axis" data-concept-definition><h3>Principal axes and spiral evidence</h3><p>Ellipsoid-determined orthogonal heat axes and parallel principal-axis flow, kept distinct from the conditional low-symmetry spiral prediction and sensitive null search.</p><span class="source-anchor"><code>EstablishedCrystalSpiralAssessment</code></span></article>
+          <article class="concept-entry" id="concept-regime" data-concept-definition><h3>Intermediate regression regime</h3><p>Observation after microscopic lag but before macroscopic relaxation, in a body large relative to mean free path.</p><span class="source-anchor"><code>RegressionApproximationResult</code></span></article>
+          <article class="concept-entry" id="concept-dissipation" data-concept-definition><h3>Dissipation potential</h3><p>The reciprocal-resistance quadratic potential, its gradient relation, entropy-production identity, and boundary-dependent variations.</p><span class="source-anchor"><code>DissipationVariationalResult</code></span></article>
+          <article class="concept-entry" id="concept-stationary" data-concept-definition><h3>Stationary-flow extrema</h3><p>Qualified prescribed-temperature, obstacle, and prescribed-flux results for divergence-free heat flow.</p><span class="source-anchor"><code>StationaryFlowResult</code></span></article>
+          <article class="concept-entry" id="concept-magnetic" data-concept-definition><h3>Magnetic modified reversal</h3><p>Failure of ordinary same-field reciprocity and restoration of a modified operation when field and velocities reverse together.</p><span class="source-anchor"><code>MagneticQualificationResult</code></span></article>
+          <article class="concept-entry" id="concept-coriolis" data-concept-definition><h3>Coriolis qualification</h3><p>The separate rotating-frame failure of ordinary reversal and least dissipation for viscous flow.</p><span class="source-anchor"><code>CoriolisQualificationResult</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Qualified Part-I scope</h3><p>Anisotropic heat reciprocity proved; the announced general transport theorem deferred and not proved in Part I.</p><span class="source-anchor"><code>QualifiedPartIConclusion</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared reciprocal transport</h3><p>The grounded zero-field, even-parity reusable transport model realized through the paper-local heat route and explicit coefficient bridge.</p><span class="source-anchor"><code>reciprocalTransportModelAt</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, blocked shortcuts, and provenance</h2></div>
+        <p>The source map declares nine routes, forty-nine claims, and forty-nine sourced steps. Coverage interprets every atom, semantically realizes every route, and proves exhaustive realization. Implication-valued source contracts stay independent until result steps apply them; every nonempty step recovers its exact checked atoms from <code>ClaimsHold</code>, while route certificates establish predecessor availability only. The qualified Part-I conclusion is the declared main conclusion.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Thermodynamic scope</td><td>—</td><td>Positivity with thermodynamic insufficiency</td><td><span class="status paper-derivation">independent root</span></td></tr>
+          <tr><td>Chemical detailed-balance analogy</td><td>—</td><td>Detailed balance and reciprocal chemical coefficients</td><td><span class="status approximation">independent near-equilibrium analogy</span></td></tr>
+          <tr><td>Fluctuation reciprocity</td><td>—</td><td>Equations (4.3)–(4.10) and reciprocal anisotropic heat coefficients</td><td><span class="status principle">independent regression root</span></td></tr>
+          <tr><td>Crystal spiral assessment</td><td>Fluctuation reciprocity</td><td>Principal-axis consequence with conditional spiral prediction and null evidence</td><td><span class="status paper-derivation">paper-local calculation and evidence</span></td></tr>
+          <tr><td>Regression approximation scope</td><td>—</td><td>Macroscopic validity and microscopic exclusions</td><td><span class="status approximation">controlled asymptotic regime</span></td></tr>
+          <tr><td>Dissipation variational principle</td><td>Fluctuation reciprocity</td><td>Dissipation potential and two boundary variations</td><td><span class="status paper-derivation">explicit calculation chain</span></td></tr>
+          <tr><td>Stationary flow</td><td>Dissipation variation</td><td>Qualified stationary extremum principles</td><td><span class="status paper-derivation">stationary specialization</span></td></tr>
+          <tr><td>Magnetic and rotating exceptions</td><td>Fluctuation reciprocity; dissipation variation</td><td>Separate magnetic and Coriolis qualifications</td><td><span class="status paper-derivation">nonreversible limitations</span></td></tr>
+          <tr><td>Part-I scope</td><td>Fluctuation reciprocity; crystal spiral assessment</td><td>Heat theorem and crystal assessment retained, general theorem deferred</td><td><span class="status deferred">qualified main conclusion</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Thermodynamic scope · <code>thermodynamic_scope_route_is_semantically_realized</code></summary><div>Certifies the coupled linear setup, entropy-production calculation, insufficiency assessment, and constrained-but-not-reciprocal result.</div></details>
+        <details><summary>Chemical analogy · <code>chemical_detailed_balance_analogy_route_is_semantically_realized</code></summary><div>Certifies the mass-action triangle, microscopic reversal, near-equilibrium restriction, pairwise balance, linearization, and chemical reciprocity.</div></details>
+        <details><summary>Fluctuation proof · <code>fluctuation_reciprocity_route_is_semantically_realized</code></summary><div>Certifies the fluctuating-crystal setup, physical regression assumption, correlation calculation, coefficient identification, reciprocity calculation, represented equations (4.3)–(4.10), and heat result.</div></details>
+        <details><summary>Crystal assessment · <code>crystal_spiral_assessment_route_is_semantically_realized</code></summary><div>Recovers the heat-reciprocity result and local principal-axis, spiral-prediction, and null-evidence premises from <code>ClaimsHold</code> before certifying their qualified conjunction.</div></details>
+        <details><summary>Approximation scope · <code>regression_approximation_scope_route_is_semantically_realized</code></summary><div>Independently certifies the intermediate-time and large-body conditions together with macroscopic validity and microscopic exclusions.</div></details>
+        <details><summary>Dissipation variation · <code>dissipation_variational_principle_route_is_semantically_realized</code></summary><div>Consumes heat reciprocity and certifies reciprocal resistance, the quadratic potential, prescribed-temperature variation, isolated boundary, zero exchange, and isolated specialization.</div></details>
+        <details><summary>Stationary flow · <code>stationary_flow_route_is_semantically_realized</code></summary><div>Consumes the dissipation chain and certifies divergence-free stationary flow, obstacle monotonicity, and prescribed-flux least dissipation.</div></details>
+        <details><summary>Nonreversible systems · <code>magnetic_and_rotating_exceptions_route_is_semantically_realized</code></summary><div>Consumes heat and dissipation results and certifies ordinary magnetic failure, modified field reversal, the independent Coriolis failure, and their conjunction.</div></details>
+        <details><summary>Part-I scope · <code>part_i_scope_route_is_semantically_realized</code></summary><div>Recovers heat reciprocity, the crystal assessment, and local scope premises from <code>ClaimsHold</code>, then certifies the setup and assessment that restrict the proof and defer the general theorem.</div></details>
+
+        <h3>All forty-nine source-mapped claims</h3>
+        <table><thead><tr><th>Claim group</th><th>Source anchor</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Coupled setup, positivity calculation, thermodynamic assessment, and constrained result</td><td>pp. 405, 407</td><td>Physical setup, calculation, obstruction</td></tr>
+          <tr><td>Chemical setup, reversal, near-equilibrium scope, two calculations, and detailed-balance result</td><td>pp. 410–413, equations (3.7)–(3.10)</td><td>Principle, controlled approximation, paper derivations</td></tr>
+          <tr><td>Fluctuation setup, regression assumption, correlation calculation, coefficient identification, reciprocity calculation, equations (4.3)–(4.10) source formula, and heat result</td><td>pp. 411, 414–420, equations (4.3)–(4.11)</td><td>Physical premises, represented formulas, and paper derivations</td></tr>
+          <tr><td>Crystal spiral setup, null evidence, principal-axis calculation, and qualified assessment</td><td>p. 409, equations (2.5)–(2.8)</td><td>Conditional prediction, evidence, and paper derivation</td></tr>
+          <tr><td>Approximation setup, calculation, and result</td><td>pp. 418–419</td><td>Controlled asymptotic approximation</td></tr>
+          <tr><td>Dissipation local setup, reconstructed setup, potential and variational calculations, isolated boundary, zero exchange, specialization, and variational result</td><td>pp. 420–423, equations (5.3)–(5.13)</td><td>Physical premises and paper derivations</td></tr>
+          <tr><td>Stationary local setup, reconstructed setup, calculation, and result</td><td>pp. 423–425, equations (6.2)–(6.7)</td><td>Physical specialization and paper derivation</td></tr>
+          <tr><td>Magnetic local setup, reconstructed setup, ordinary failure, modified reversal, magnetic result, Coriolis setup and calculation, Coriolis result, combined qualification</td><td>pp. 425–426</td><td>Two distinct nonreversible assessments</td></tr>
+          <tr><td>Part-I local scope, reconstructed scope setup, deferred assessment, and qualified conclusion</td><td>pp. 407, 423</td><td>Proved heat result plus deferred generalization</td></tr>
+        </tbody></table>
+
+        <h3>Ten formally blocked shortcuts</h3>
+        <p>The finite witnesses retain the relevant physical data. A two-channel transport matrix has nonnegative entropy production for every force pair despite unequal cross coefficients; a three-state chemical cycle keeps positive populations, six positive rates, and all three stationarity equations while violating reverse-pair balance. The other witnesses retain the ensemble mean and individual rates, a bounded intermediate-time window, magnetic and Coriolis cross coefficients, distinct heat and general-transport pairs, the missing regression identification, a finite spiral-detection threshold, and a positive chemical formula domain that still fails the printed free-energy relation.</p>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Positive entropy production</td><td>Reciprocal coefficients</td><td><code>positive_entropy_production_does_not_imply_reciprocity</code></td></tr>
+          <tr><td>Equilibrium and a stationary cycle</td><td>Pairwise detailed balance</td><td><code>equilibrium_and_stationary_cycle_do_not_imply_detailed_balance</code></td></tr>
+          <tr><td>Ensemble-average regression</td><td>Every path follows the macroscopic law</td><td><code>ensemble_average_regression_does_not_imply_pathwise_regression</code></td></tr>
+          <tr><td>Macroscopic validity</td><td>Validity through microscopic lag</td><td><code>macroscopic_validity_does_not_extend_through_microscopic_lag</code></td></tr>
+          <tr><td>Zero-field reciprocity</td><td>Same-field magnetic reciprocity</td><td><code>zero_field_reciprocity_does_not_imply_magnetic_same_field_reciprocity</code></td></tr>
+          <tr><td>Inertial-frame Stokes principle</td><td>Ordinary rotating-frame reversal or least dissipation</td><td><code>inertial_stokes_principle_does_not_extend_to_rotating_frame</code></td></tr>
+          <tr><td>Anisotropic heat theorem</td><td>General transport theorem in Part I</td><td><code>anisotropic_heat_result_does_not_prove_general_transport_theorem</code></td></tr>
+          <tr><td>Microscopic reversibility</td><td>Macroscopic reciprocity without regression</td><td><code>microscopic_reversibility_without_regression_bridge_does_not_yield_reciprocity</code></td></tr>
+          <tr><td>Equations (4.3)–(4.9) without reversal symmetry</td><td>Equation (4.11), ω₃ = 0</td><td><code>equations_four_three_through_four_nine_do_not_supply_reversal_symmetry_or_zero</code></td></tr>
+          <tr><td>Sensitive null spiral search</td><td>Reciprocal heat coefficients</td><td><code>sensitive_null_spiral_search_does_not_establish_reciprocity</code></td></tr>
+        </tbody></table>
+
+        <h3>Ten provenance, source-formula, and status audits</h3>
+        <p><code>fluctuation_route_exposes_source_formula</code> keeps the represented equations (4.3)–(4.10) visible as a fluctuation-route output. <code>heat_reciprocity_retains_physical_regression_assumption</code> and <code>heat_reciprocity_records_regression_assumption_origin</code> preserve the physical regression premise and its exact source step. <code>crystal_spiral_result_retains_limited_evidence_status</code> keeps the null search evidential, and <code>qualified_conclusion_retains_crystal_spiral_assessment</code> keeps that assessment in the final scope statement. <code>approximation_result_retains_controlled_status</code> preserves the asymptotic qualification. <code>dissipation_result_records_isolated_boundary_specialization</code> records both isolation and specialization. <code>nonreversible_result_records_separate_magnetic_and_coriolis_origins</code> keeps the two exceptions distinct. <code>qualified_conclusion_retains_deferred_generalization</code> and <code>qualified_conclusion_retains_heat_reciprocity_derivation</code> preserve the other sides of the final scope statement.</p>
+
+        <h3>Shared-framework audit</h3>
+        <p><code>reciprocal_transport_model_retains_paper_semantics</code> verifies the exact zero-field model. <code>onsager_heat_inputs_make_shared_reciprocal_route_applicable</code> requires the additional regime, reversal, and coefficient bridges. <code>onsager_heat_calculations_realize_structural_reciprocity_explanation</code> realizes the ordinary route-bounded explanation, while <code>onsager_heat_calculations_realize_source_structural_reciprocity_explanation</code> retains the distinct token <code>zeroFieldHeatFluctuationRegressionAndCorrelationSymmetry</code> and the same raw paper premises. <code>onsager_heat_setup_realizes_microscopic_field_reversal_physical_symmetry</code> separately projects the reversal-fixed setup without assuming regression or reciprocity. <code>onsager_heat_model_inputs_establish_theory_model_grounding</code> grounds the model in linear irreversible thermodynamics and the selected anisotropic crystal only after receiving the selected fluctuation setup, near-equilibrium condition, and fixed zero field. The grounded theorem then combines that output-independent grounding with the direct technical result and transfers every shared claim.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, and <code>routes_have_exact_predecessor_graph</code> certify source structure. The six independent-input guards, <code>downstream_setup_packages_reconstruct_predecessors_and_local_inputs</code>, and the early and late result-step guards preserve the source-contract/application boundary. Coverage policy additionally rejects certificate extraction and ignored premise maps, checks each route's selected <code>ClaimsHold</code> atoms and paper-local bridge, requires the equation-(3.7)–(3.10) chemical formula output, and requires the equation-(4.3)–(4.10) fluctuation formula output. <code>every_source_claim_has_semantics</code> covers all forty-nine claims, and <code>route_semantic_realization_is_exhaustive</code> covers all nine routes. No paper calculation is hidden as a global axiom: every imported or reconstructed result remains a theorem parameter.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>L. Onsager, <em>Reciprocal Relations in Irreversible Processes. I.</em>, <em>Physical Review</em> 37 (1931), 405–426.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (131)</h3>
+            <p class="identifier-run"><code>the_finite_pairing_retains_the_resistance_and_temperature</code><span aria-hidden="true"> · </span><code>the_finite_entropy_supply_is_the_actual_force_flux_pairing</code><span aria-hidden="true"> · </span><code>the_actual_dissipation_is_quadratic</code><span aria-hidden="true"> · </span><code>the_actual_functional_variation_retains_both_resistance_orders</code><span aria-hidden="true"> · </span><code>the_dissipation_directional_derivative_uses_the_symmetric_part</code><span aria-hidden="true"> · </span><code>reciprocal_constitutive_forces_are_actual_dissipation_derivatives</code><span aria-hidden="true"> · </span><code>reciprocal_resistance_gives_the_actual_potential_gradient</code><span aria-hidden="true"> · </span><code>the_entropy_identity_holds_at_the_constitutive_flow</code><span aria-hidden="true"> · </span><code>reciprocity_and_the_constitutive_equation_give_the_exact_variation_gap</code><span aria-hidden="true"> · </span><code>nonnegative_dissipation_makes_the_constitutive_flow_a_maximum</code><span aria-hidden="true"> · </span><code>strict_dissipation_also_gives_uniqueness</code><span aria-hidden="true"> · </span><code>strict_dissipation_is_nonnegative</code><span aria-hidden="true"> · </span><code>an_active_constitutive_flow_has_a_nonvacuous_variational_maximum</code><span aria-hidden="true"> · </span><code>the_physical_entropy_identity_is_not_an_identity_in_varied_flow</code><span aria-hidden="true"> · </span><code>substituting_the_physical_identity_before_variation_loses_the_maximum</code><span aria-hidden="true"> · </span><code>the_coupled_resistance_has_an_actual_temperature_weighted_pairing</code><span aria-hidden="true"> · </span><code>the_coupled_dissipation_and_entropy_supply_are_computed</code><span aria-hidden="true"> · </span><code>the_coupled_resistance_is_reciprocal_and_strictly_dissipative</code><span aria-hidden="true"> · </span><code>the_selected_coupled_flow_satisfies_the_actual_constitutive_equation</code><span aria-hidden="true"> · </span><code>the_computed_coupled_flow_has_a_nonvacuous_unique_maximum</code><span aria-hidden="true"> · </span><code>a_constitutive_entropy_identity_does_not_hold_for_all_trials</code><span aria-hidden="true"> · </span><code>replacing_the_linear_entropy_supply_by_twice_dissipation_changes_the_extremum</code><span aria-hidden="true"> · </span><code>the_variational_maximum_is_not_an_unconstrained_entropy_maximum</code><span aria-hidden="true"> · </span><code>the_nonsymmetric_resistance_and_its_entropy_are_actual_functions</code><span aria-hidden="true"> · </span><code>the_nonsymmetric_resistance_is_strictly_dissipative</code><span aria-hidden="true"> · </span><code>the_nonsymmetric_physical_flow_satisfies_its_constitutive_equation</code><span aria-hidden="true"> · </span><code>positive_dissipation_and_a_constitutive_flow_do_not_supply_reciprocity</code><span aria-hidden="true"> · </span><code>positive_dissipation_and_a_constitutive_flow_do_not_supply_a_variational_maximum</code><span aria-hidden="true"> · </span><code>the_degenerate_resistance_has_a_real_undamped_direction</code><span aria-hidden="true"> · </span><code>the_degenerate_source_is_reciprocal_nonnegative_and_constitutive</code><span aria-hidden="true"> · </span><code>nonnegative_dissipation_does_not_supply_strict_dissipation</code><span aria-hidden="true"> · </span><code>a_positive_dissipating_physical_flow_need_not_have_a_unique_maximum</code><span aria-hidden="true"> · </span><code>transposing_the_resistance_preserves_dissipation_but_changes_the_force</code><span aria-hidden="true"> · </span><code>the_temperature_weight_in_both_physical_functionals_is_not_optional</code><span aria-hidden="true"> · </span><code>the_inverse_temperature_gradient_has_its_actual_derivative</code><span aria-hidden="true"> · </span><code>the_constitutive_relation_uses_onsagers_normalized_temperature_force</code><span aria-hidden="true"> · </span><code>inverse_reciprocal_conductivity_has_reciprocal_resistance</code><span aria-hidden="true"> · </span><code>the_actual_spatial_resistance_pairing_inherits_reciprocity</code><span aria-hidden="true"> · </span><code>the_pointwise_heat_law_identifies_the_actual_entropy_force</code><span aria-hidden="true"> · </span><code>zero_normal_heat_flux_has_zero_boundary_entropy_exchange</code><span aria-hidden="true"> · </span><code>zero_divergence_has_zero_system_entropy_rate</code><span aria-hidden="true"> · </span><code>equal_prescribed_boundary_flux_has_equal_entropy_exchange</code><span aria-hidden="true"> · </span><code>the_isolated_variation_keeps_the_boundary_constraint</code><span aria-hidden="true"> · </span><code>stationary_flow_turns_the_actual_functional_into_boundary_entropy_minus_dissipation</code><span aria-hidden="true"> · </span><code>the_stationary_power_identity_holds_at_the_constitutive_flow</code><span aria-hidden="true"> · </span><code>stationary_power_constraints_turn_the_variational_maximum_into_an_entropy_bound</code><span aria-hidden="true"> · </span><code>prescribed_normal_flux_gives_least_dissipation_among_stationary_trials</code><span aria-hidden="true"> · </span><code>the_logarithmic_force_has_the_printed_first_order_expansion</code><span aria-hidden="true"> · </span><code>equation_three_nine_is_the_calibrated_logarithmic_force</code><span aria-hidden="true"> · </span><code>the_logarithmic_force_error_is_quadratic_in_relative_displacement</code><span aria-hidden="true"> · </span><code>relative_displacement_controls_relative_force_error</code><span aria-hidden="true"> · </span><code>a_relative_displacement_cutoff_gives_a_uniform_force_error_tolerance</code><span aria-hidden="true"> · </span><code>linearized_forces_reproduce_the_mass_action_displacement_rates</code><span aria-hidden="true"> · </span><code>source_formula_retains_equations_three_seven_through_three_ten</code><span aria-hidden="true"> · </span><code>equation_three_ten_conserves_total_displacement_rate</code><span aria-hidden="true"> · </span><code>source_formulas_use_the_actual_mass_action_rates</code><span aria-hidden="true"> · </span><code>actual_free_energy_derivative_includes_the_number_change</code><span aria-hidden="true"> · </span><code>fixed_number_variations_remove_the_common_chemical_potential</code><span aria-hidden="true"> · </span><code>the_logarithmic_derivative_formula_is_exact_iff_total_variation_vanishes</code><span aria-hidden="true"> · </span><code>equation_three_eight_retains_the_conserved_displacement</code><span aria-hidden="true"> · </span><code>source_chemical_variation_is_the_actual_constrained_derivative</code><span aria-hidden="true"> · </span><code>forces_agree_on_conserved_variations_iff_they_differ_by_a_common_shift</code><span aria-hidden="true"> · </span><code>a_common_force_shift_preserves_equation_three_eight</code><span aria-hidden="true"> · </span><code>equations_four_nine_and_four_ten_force_equation_four_eleven</code><span aria-hidden="true"> · </span><code>equations_four_three_through_four_nine_do_not_supply_reversal_symmetry_or_zero</code><span aria-hidden="true"> · </span><code>the_actual_heat_ensemble_realizes_nonvacuous_correlation_reversal</code><span aria-hidden="true"> · </span><code>the_actual_stationary_reversible_heat_ensemble_has_symmetric_correlations</code><span aria-hidden="true"> · </span><code>reciprocal_transport_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>the_intermediate_time_contract_retains_actual_lag_separation</code><span aria-hidden="true"> · </span><code>heat_fluctuation_source_formula_forces_selected_coefficient_vanishes</code><span aria-hidden="true"> · </span><code>thermodynamics_constrains_but_does_not_supply_reciprocity</code><span aria-hidden="true"> · </span><code>chemical_linearization_retains_equations_three_seven_through_three_ten</code><span aria-hidden="true"> · </span><code>microscopic_reversibility_and_linearization_yield_chemical_reciprocity</code><span aria-hidden="true"> · </span><code>correlation_calculation_derives_the_actual_heat_correlation_symmetry</code><span aria-hidden="true"> · </span><code>fluctuation_reciprocity_result_exposes_heat_reciprocity</code><span aria-hidden="true"> · </span><code>microscopic_reversibility_supplies_equal_frequency_reverse_motion</code><span aria-hidden="true"> · </span><code>fluctuation_regression_and_correlation_symmetry_yield_heat_reciprocity</code><span aria-hidden="true"> · </span><code>fluctuation_calculation_retains_equations_four_three_through_four_ten</code><span aria-hidden="true"> · </span><code>fluctuation_reciprocity_result_retains_distinct_cross_force_pair</code><span aria-hidden="true"> · </span><code>reciprocal_heat_coefficients_retain_principal_axes_and_limited_spiral_evidence</code><span aria-hidden="true"> · </span><code>fluctuation_setup_realizes_shared_reciprocal_setup</code><span aria-hidden="true"> · </span><code>onsager_heat_inputs_make_shared_reciprocal_route_applicable</code><span aria-hidden="true"> · </span><code>onsager_heat_calculations_realize_structural_reciprocity_explanation</code><span aria-hidden="true"> · </span><code>onsager_heat_calculations_realize_source_structural_reciprocity_explanation</code><span aria-hidden="true"> · </span><code>onsager_heat_route_establishes_shared_reciprocal_transport</code><span aria-hidden="true"> · </span><code>onsager_heat_route_realizes_nonvacuous_reciprocal_transport</code><span aria-hidden="true"> · </span><code>onsager_heat_setup_realizes_microscopic_field_reversal_physical_symmetry</code><span aria-hidden="true"> · </span><code>onsager_heat_route_realizes_shared_reciprocal_transport</code><span aria-hidden="true"> · </span><code>onsager_heat_route_realizes_ordinary_zero_field_reciprocity</code><span aria-hidden="true"> · </span><code>onsager_heat_route_realizes_selected_cross_force_reciprocity</code><span aria-hidden="true"> · </span><code>onsager_heat_route_realizes_every_shared_reciprocal_transport_claim</code><span aria-hidden="true"> · </span><code>onsager_heat_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>onsager_heat_route_establishes_theory_model_grounded_reciprocal_transport</code><span aria-hidden="true"> · </span><code>onsager_heat_route_transfers_every_shared_reciprocal_transport_claim</code><span aria-hidden="true"> · </span><code>intermediate_time_and_large_body_conditions_control_regression</code><span aria-hidden="true"> · </span><code>macroscopic_conduction_validity_realizes_regime_semantics</code><span aria-hidden="true"> · </span><code>an_isolated_boundary_has_actual_zero_entropy_exchange</code><span aria-hidden="true"> · </span><code>the_isolated_boundary_setup_supplies_the_trial_flow_restriction</code><span aria-hidden="true"> · </span><code>source_resistance_and_spatial_calculations_give_actual_variational_inputs</code><span aria-hidden="true"> · </span><code>reciprocal_resistance_yields_dissipation_variational_principles</code><span aria-hidden="true"> · </span><code>stationary_flow_obeys_obstacle_and_prescribed_flux_principles</code><span aria-hidden="true"> · </span><code>magnetic_field_requires_modified_reversal</code><span aria-hidden="true"> · </span><code>coriolis_rotation_qualifies_ordinary_reversal_and_dissipation</code><span aria-hidden="true"> · </span><code>magnetic_field_reversal_and_coriolis_rotation_require_separate_qualifications</code><span aria-hidden="true"> · </span><code>magnetic_and_coriolis_results_form_nonreversible_qualification</code><span aria-hidden="true"> · </span><code>part_i_proves_heat_conduction_and_defers_general_transport</code><span aria-hidden="true"> · </span><code>positive_entropy_production_does_not_imply_reciprocity</code><span aria-hidden="true"> · </span><code>equilibrium_and_stationary_cycle_do_not_imply_detailed_balance</code><span aria-hidden="true"> · </span><code>ensemble_average_regression_does_not_imply_pathwise_regression</code><span aria-hidden="true"> · </span><code>macroscopic_validity_does_not_extend_through_microscopic_lag</code><span aria-hidden="true"> · </span><code>zero_field_reciprocity_does_not_imply_magnetic_same_field_reciprocity</code><span aria-hidden="true"> · </span><code>inertial_stokes_principle_does_not_extend_to_rotating_frame</code><span aria-hidden="true"> · </span><code>anisotropic_heat_result_does_not_prove_general_transport_theorem</code><span aria-hidden="true"> · </span><code>microscopic_reversibility_without_regression_bridge_does_not_yield_reciprocity</code><span aria-hidden="true"> · </span><code>sensitive_null_spiral_search_does_not_establish_reciprocity</code><span aria-hidden="true"> · </span><code>a_named_chemical_rate_law_does_not_supply_equations_three_seven_through_three_ten</code><span aria-hidden="true"> · </span><code>the_positive_chemical_reference_realizes_the_constrained_source_formulas</code><span aria-hidden="true"> · </span><code>changing_total_amount_is_not_the_fixed_number_variation</code><span aria-hidden="true"> · </span><code>constrained_variations_do_not_select_the_absolute_logarithmic_forces</code><span aria-hidden="true"> · </span><code>the_displaced_family_has_positive_source_data</code><span aria-hidden="true"> · </span><code>the_displaced_family_keeps_a_detailed_balanced_reference</code><span aria-hidden="true"> · </span><code>the_source_rate_law_reproduces_the_actual_displaced_kinetics</code><span aria-hidden="true"> · </span><code>substituting_exact_forces_leaves_a_computed_rate_residual</code><span aria-hidden="true"> · </span><code>the_exact_force_substitution_error_is_strict_at_positive_displacement</code><span aria-hidden="true"> · </span><code>the_exact_force_substitution_still_agrees_to_first_order</code><span aria-hidden="true"> · </span><code>arbitrarily_small_displacements_do_not_make_the_linearized_substitution_exact</code><span aria-hidden="true"> · </span><code>absolute_displacement_does_not_control_the_force_error_uniformly</code><span aria-hidden="true"> · </span><code>onsager_realizes_shared_field_reversal_boundary</code><span aria-hidden="true"> · </span><code>heat_reciprocity_retains_regression_and_correlation_inputs</code><span aria-hidden="true"> · </span><code>variational_principle_retains_reciprocity_and_explicit_calculations</code><span aria-hidden="true"> · </span><code>general_transport_conclusion_retains_deferred_status</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (13)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>thermodynamic_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>chemical_detailed_balance_analogy_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>fluctuation_reciprocity_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>fluctuation_route_exposes_source_formula</code><span aria-hidden="true"> · </span><code>crystal_spiral_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>regression_approximation_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>dissipation_variational_principle_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>stationary_flow_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>magnetic_and_rotating_exceptions_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>part_i_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (26)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>approximation_scope_is_local_to_its_regime_inputs</code><span aria-hidden="true"> · </span><code>part_i_scope_depends_on_certified_heat_reciprocity_and_crystal_assessment</code><span aria-hidden="true"> · </span><code>thermodynamic_and_chemical_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>fluctuation_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>crystal_and_approximation_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>dissipation_variational_inputs_retain_derived_boundary_conditions</code><span aria-hidden="true"> · </span><code>stationary_and_exception_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>scope_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>downstream_setup_packages_reconstruct_predecessors_and_local_inputs</code><span aria-hidden="true"> · </span><code>early_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>late_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>heat_reciprocity_retains_physical_regression_assumption</code><span aria-hidden="true"> · </span><code>fluctuation_route_exposes_source_formula</code><span aria-hidden="true"> · </span><code>heat_reciprocity_records_regression_assumption_origin</code><span aria-hidden="true"> · </span><code>crystal_spiral_result_retains_limited_evidence_status</code><span aria-hidden="true"> · </span><code>approximation_result_retains_controlled_status</code><span aria-hidden="true"> · </span><code>dissipation_result_records_isolated_boundary_specialization</code><span aria-hidden="true"> · </span><code>nonreversible_result_records_separate_magnetic_and_coriolis_origins</code><span aria-hidden="true"> · </span><code>qualified_conclusion_retains_deferred_generalization</code><span aria-hidden="true"> · </span><code>qualified_conclusion_retains_heat_reciprocity_derivation</code><span aria-hidden="true"> · </span><code>qualified_conclusion_retains_crystal_spiral_assessment</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (49)</h3>
+            <p class="identifier-run"><code>coupledTransportSetup</code><span aria-hidden="true"> · </span><code>thermodynamicPositivityCalculation</code><span aria-hidden="true"> · </span><code>thermodynamicInsufficiencyAssessment</code><span aria-hidden="true"> · </span><code>coupledTransportResult</code><span aria-hidden="true"> · </span><code>chemicalTriangleSetup</code><span aria-hidden="true"> · </span><code>chemicalMicroscopicReversibility</code><span aria-hidden="true"> · </span><code>chemicalNearEquilibrium</code><span aria-hidden="true"> · </span><code>chemicalDetailedBalanceCalculation</code><span aria-hidden="true"> · </span><code>chemicalLinearizationCalculation</code><span aria-hidden="true"> · </span><code>chemicalDetailedBalanceResult</code><span aria-hidden="true"> · </span><code>fluctuationRegressionSetup</code><span aria-hidden="true"> · </span><code>regressionAssumption</code><span aria-hidden="true"> · </span><code>correlationSymmetryCalculation</code><span aria-hidden="true"> · </span><code>coefficientIdentification</code><span aria-hidden="true"> · </span><code>heatReciprocityCalculation</code><span aria-hidden="true"> · </span><code>heatFluctuationSourceFormula</code><span aria-hidden="true"> · </span><code>fluctuationReciprocityResult</code><span aria-hidden="true"> · </span><code>crystalSpiralSetup</code><span aria-hidden="true"> · </span><code>spiralNullEvidence</code><span aria-hidden="true"> · </span><code>principalAxisCalculation</code><span aria-hidden="true"> · </span><code>crystalSpiralResult</code><span aria-hidden="true"> · </span><code>regressionApproximationSetup</code><span aria-hidden="true"> · </span><code>regressionApproximationCalculation</code><span aria-hidden="true"> · </span><code>regressionApproximationResult</code><span aria-hidden="true"> · </span><code>dissipationLocalSetup</code><span aria-hidden="true"> · </span><code>dissipationSetup</code><span aria-hidden="true"> · </span><code>dissipationPotentialCalculation</code><span aria-hidden="true"> · </span><code>variationalCalculation</code><span aria-hidden="true"> · </span><code>isolatedBoundarySetup</code><span aria-hidden="true"> · </span><code>isolatedZeroExchange</code><span aria-hidden="true"> · </span><code>isolatedVariationalSpecialization</code><span aria-hidden="true"> · </span><code>dissipationVariationalResult</code><span aria-hidden="true"> · </span><code>stationaryFlowLocalSetup</code><span aria-hidden="true"> · </span><code>stationaryFlowSetup</code><span aria-hidden="true"> · </span><code>stationaryFlowCalculation</code><span aria-hidden="true"> · </span><code>stationaryFlowResult</code><span aria-hidden="true"> · </span><code>magneticSystemLocalSetup</code><span aria-hidden="true"> · </span><code>magneticSystemSetup</code><span aria-hidden="true"> · </span><code>magneticOrdinaryFailureCalculation</code><span aria-hidden="true"> · </span><code>magneticModifiedReversalCalculation</code><span aria-hidden="true"> · </span><code>magneticQualificationResult</code><span aria-hidden="true"> · </span><code>coriolisSystemSetup</code><span aria-hidden="true"> · </span><code>coriolisQualificationCalculation</code><span aria-hidden="true"> · </span><code>coriolisQualificationResult</code><span aria-hidden="true"> · </span><code>nonreversibleQualificationResult</code><span aria-hidden="true"> · </span><code>partIScopeLocalSetup</code><span aria-hidden="true"> · </span><code>partIScopeSetup</code><span aria-hidden="true"> · </span><code>partIScopeAssessment</code><span aria-hidden="true"> · </span><code>qualifiedPartIConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (49)</h3>
+            <p class="identifier-run"><code>transportSetup</code><span aria-hidden="true"> · </span><code>positivityCalculation</code><span aria-hidden="true"> · </span><code>thermodynamicAssessment</code><span aria-hidden="true"> · </span><code>transportResult</code><span aria-hidden="true"> · </span><code>chemicalSetup</code><span aria-hidden="true"> · </span><code>chemicalReversibility</code><span aria-hidden="true"> · </span><code>chemicalNearEquilibrium</code><span aria-hidden="true"> · </span><code>balanceCalculation</code><span aria-hidden="true"> · </span><code>linearizationCalculation</code><span aria-hidden="true"> · </span><code>chemicalResult</code><span aria-hidden="true"> · </span><code>fluctuationSetup</code><span aria-hidden="true"> · </span><code>regressionAssumption</code><span aria-hidden="true"> · </span><code>correlationCalculation</code><span aria-hidden="true"> · </span><code>coefficientIdentification</code><span aria-hidden="true"> · </span><code>reciprocityCalculation</code><span aria-hidden="true"> · </span><code>fluctuationSourceFormula</code><span aria-hidden="true"> · </span><code>fluctuationResult</code><span aria-hidden="true"> · </span><code>crystalSpiralSetup</code><span aria-hidden="true"> · </span><code>spiralNullEvidence</code><span aria-hidden="true"> · </span><code>principalAxisCalculation</code><span aria-hidden="true"> · </span><code>crystalSpiralResult</code><span aria-hidden="true"> · </span><code>approximationSetup</code><span aria-hidden="true"> · </span><code>approximationCalculation</code><span aria-hidden="true"> · </span><code>approximationResult</code><span aria-hidden="true"> · </span><code>dissipationLocalSetup</code><span aria-hidden="true"> · </span><code>dissipationSetup</code><span aria-hidden="true"> · </span><code>potentialCalculation</code><span aria-hidden="true"> · </span><code>variationalCalculation</code><span aria-hidden="true"> · </span><code>isolatedBoundarySetup</code><span aria-hidden="true"> · </span><code>isolatedZeroExchange</code><span aria-hidden="true"> · </span><code>isolatedSpecialization</code><span aria-hidden="true"> · </span><code>dissipationResult</code><span aria-hidden="true"> · </span><code>stationaryLocalSetup</code><span aria-hidden="true"> · </span><code>stationarySetup</code><span aria-hidden="true"> · </span><code>stationaryCalculation</code><span aria-hidden="true"> · </span><code>stationaryResult</code><span aria-hidden="true"> · </span><code>magneticLocalSetup</code><span aria-hidden="true"> · </span><code>magneticSetup</code><span aria-hidden="true"> · </span><code>magneticFailureCalculation</code><span aria-hidden="true"> · </span><code>magneticModifiedCalculation</code><span aria-hidden="true"> · </span><code>magneticResult</code><span aria-hidden="true"> · </span><code>coriolisSetup</code><span aria-hidden="true"> · </span><code>coriolisCalculation</code><span aria-hidden="true"> · </span><code>coriolisResult</code><span aria-hidden="true"> · </span><code>nonreversibleResult</code><span aria-hidden="true"> · </span><code>scopeLocalSetup</code><span aria-hidden="true"> · </span><code>scopeSetup</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>qualifiedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (49)</h3>
+            <p class="identifier-run"><code>stateTransportSetup</code><span aria-hidden="true"> · </span><code>supplyPositivityCalculation</code><span aria-hidden="true"> · </span><code>stateThermodynamicAssessment</code><span aria-hidden="true"> · </span><code>deriveTransportResult</code><span aria-hidden="true"> · </span><code>stateChemicalSetup</code><span aria-hidden="true"> · </span><code>stateChemicalReversibility</code><span aria-hidden="true"> · </span><code>stateChemicalNearEquilibrium</code><span aria-hidden="true"> · </span><code>supplyBalanceCalculation</code><span aria-hidden="true"> · </span><code>supplyLinearizationCalculation</code><span aria-hidden="true"> · </span><code>deriveChemicalResult</code><span aria-hidden="true"> · </span><code>stateFluctuationSetup</code><span aria-hidden="true"> · </span><code>stateRegressionAssumption</code><span aria-hidden="true"> · </span><code>supplyCorrelationCalculation</code><span aria-hidden="true"> · </span><code>stateCoefficientIdentification</code><span aria-hidden="true"> · </span><code>supplyReciprocityCalculation</code><span aria-hidden="true"> · </span><code>retainFluctuationSourceFormula</code><span aria-hidden="true"> · </span><code>deriveFluctuationResult</code><span aria-hidden="true"> · </span><code>stateCrystalSpiralSetup</code><span aria-hidden="true"> · </span><code>stateSpiralNullEvidence</code><span aria-hidden="true"> · </span><code>calculatePrincipalAxisConsequence</code><span aria-hidden="true"> · </span><code>deriveCrystalSpiralResult</code><span aria-hidden="true"> · </span><code>stateApproximationSetup</code><span aria-hidden="true"> · </span><code>supplyApproximationCalculation</code><span aria-hidden="true"> · </span><code>deriveApproximationResult</code><span aria-hidden="true"> · </span><code>stateDissipationLocalSetup</code><span aria-hidden="true"> · </span><code>stateDissipationSetup</code><span aria-hidden="true"> · </span><code>supplyPotentialCalculation</code><span aria-hidden="true"> · </span><code>supplyVariationalCalculation</code><span aria-hidden="true"> · </span><code>stateIsolatedBoundarySetup</code><span aria-hidden="true"> · </span><code>stateIsolatedZeroExchange</code><span aria-hidden="true"> · </span><code>supplyIsolatedSpecialization</code><span aria-hidden="true"> · </span><code>deriveDissipationResult</code><span aria-hidden="true"> · </span><code>stateStationaryLocalSetup</code><span aria-hidden="true"> · </span><code>stateStationarySetup</code><span aria-hidden="true"> · </span><code>supplyStationaryCalculation</code><span aria-hidden="true"> · </span><code>deriveStationaryResult</code><span aria-hidden="true"> · </span><code>stateMagneticLocalSetup</code><span aria-hidden="true"> · </span><code>stateMagneticSetup</code><span aria-hidden="true"> · </span><code>supplyMagneticFailureCalculation</code><span aria-hidden="true"> · </span><code>supplyMagneticModifiedCalculation</code><span aria-hidden="true"> · </span><code>deriveMagneticResult</code><span aria-hidden="true"> · </span><code>stateCoriolisSetup</code><span aria-hidden="true"> · </span><code>supplyCoriolisCalculation</code><span aria-hidden="true"> · </span><code>deriveCoriolisResult</code><span aria-hidden="true"> · </span><code>deriveNonreversibleResult</code><span aria-hidden="true"> · </span><code>stateScopeLocalSetup</code><span aria-hidden="true"> · </span><code>stateScopeSetup</code><span aria-hidden="true"> · </span><code>stateScopeAssessment</code><span aria-hidden="true"> · </span><code>deriveQualifiedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (9)</h3>
+            <p class="identifier-run"><code>thermodynamicScope</code><span aria-hidden="true"> · </span><code>chemicalDetailedBalanceAnalogy</code><span aria-hidden="true"> · </span><code>fluctuationReciprocity</code><span aria-hidden="true"> · </span><code>crystalSpiralAssessment</code><span aria-hidden="true"> · </span><code>regressionApproximationScope</code><span aria-hidden="true"> · </span><code>dissipationVariationalPrinciple</code><span aria-hidden="true"> · </span><code>stationaryFlow</code><span aria-hidden="true"> · </span><code>magneticAndRotatingExceptions</code><span aria-hidden="true"> · </span><code>partIScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (9)</h3>
+            <p class="identifier-run"><code>thermodynamicInsufficiency</code><span aria-hidden="true"> · </span><code>chemicalKineticAnalogy</code><span aria-hidden="true"> · </span><code>fluctuationRegressionProof</code><span aria-hidden="true"> · </span><code>principalAxisAndNullEvidence</code><span aria-hidden="true"> · </span><code>controlledMacroscopicApproximation</code><span aria-hidden="true"> · </span><code>dissipationPotential</code><span aria-hidden="true"> · </span><code>stationarySpecialization</code><span aria-hidden="true"> · </span><code>nonreversibleLimitation</code><span aria-hidden="true"> · </span><code>deferredGeneralization</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="thermodynamicScope">
+        <h3 data-route-field="identifier"><code>thermodynamicScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>thermodynamicInsufficiency</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateTransportSetup</code>, <code>supplyPositivityCalculation</code>, <code>stateThermodynamicAssessment</code>, <code>deriveTransportResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>transportResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="chemicalDetailedBalanceAnalogy">
+        <h3 data-route-field="identifier"><code>chemicalDetailedBalanceAnalogy</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>chemicalKineticAnalogy</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateChemicalSetup</code>, <code>stateChemicalReversibility</code>, <code>stateChemicalNearEquilibrium</code>, <code>supplyBalanceCalculation</code>, <code>supplyLinearizationCalculation</code>, <code>deriveChemicalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>chemicalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="fluctuationReciprocity">
+        <h3 data-route-field="identifier"><code>fluctuationReciprocity</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>fluctuationRegressionProof</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFluctuationSetup</code>, <code>stateRegressionAssumption</code>, <code>supplyCorrelationCalculation</code>, <code>stateCoefficientIdentification</code>, <code>supplyReciprocityCalculation</code>, <code>retainFluctuationSourceFormula</code>, <code>deriveFluctuationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>fluctuationSourceFormula</code>, <code>fluctuationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="crystalSpiralAssessment">
+        <h3 data-route-field="identifier"><code>crystalSpiralAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>principalAxisAndNullEvidence</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>fluctuationReciprocity</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCrystalSpiralSetup</code>, <code>stateSpiralNullEvidence</code>, <code>calculatePrincipalAxisConsequence</code>, <code>deriveCrystalSpiralResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>crystalSpiralResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="regressionApproximationScope">
+        <h3 data-route-field="identifier"><code>regressionApproximationScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>controlledMacroscopicApproximation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateApproximationSetup</code>, <code>supplyApproximationCalculation</code>, <code>deriveApproximationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>approximationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="dissipationVariationalPrinciple">
+        <h3 data-route-field="identifier"><code>dissipationVariationalPrinciple</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>dissipationPotential</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>fluctuationReciprocity</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDissipationLocalSetup</code>, <code>stateDissipationSetup</code>, <code>supplyPotentialCalculation</code>, <code>supplyVariationalCalculation</code>, <code>stateIsolatedBoundarySetup</code>, <code>stateIsolatedZeroExchange</code>, <code>supplyIsolatedSpecialization</code>, <code>deriveDissipationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>dissipationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="stationaryFlow">
+        <h3 data-route-field="identifier"><code>stationaryFlow</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>stationarySpecialization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>dissipationVariationalPrinciple</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateStationaryLocalSetup</code>, <code>stateStationarySetup</code>, <code>supplyStationaryCalculation</code>, <code>deriveStationaryResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>stationaryResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="magneticAndRotatingExceptions">
+        <h3 data-route-field="identifier"><code>magneticAndRotatingExceptions</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>nonreversibleLimitation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>fluctuationReciprocity</code>, <code>dissipationVariationalPrinciple</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMagneticLocalSetup</code>, <code>stateMagneticSetup</code>, <code>supplyMagneticFailureCalculation</code>, <code>supplyMagneticModifiedCalculation</code>, <code>deriveMagneticResult</code>, <code>stateCoriolisSetup</code>, <code>supplyCoriolisCalculation</code>, <code>deriveCoriolisResult</code>, <code>deriveNonreversibleResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>nonreversibleResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="partIScope">
+        <h3 data-route-field="identifier"><code>partIScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>deferredGeneralization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>fluctuationReciprocity</code>, <code>crystalSpiralAssessment</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScopeLocalSetup</code>, <code>stateScopeSetup</code>, <code>stateScopeAssessment</code>, <code>deriveQualifiedConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>qualifiedConclusion</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving nine routes, forty-nine claims, independent source contracts, explicit downstream local setups and isolated zero exchange, three independent roots, thermodynamic insufficiency, chemical detailed balance, represented equations (3.7)–(3.10), ensemble regression, microscopic reversal, represented equations (4.3)–(4.10), correlation and coefficient inputs, principal-axis geometry, conditional spiral flow and limited null evidence, controlled time/size scope, dissipation and stationary-flow calculations, separate magnetic and Coriolis qualifications, deferred general transport, a grounded shared zero-field model, eleven countermodels, and eleven source-formula/status audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Onsager1931.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Onsager1931/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Onsager1931/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-positivity","label":"Boundary: positivity is not reciprocity","terms":["thermodynamic positivity","positive entropy production","thermodynamic bound","thermodynamic insufficiency"]},
+      {"target":"concept-detailed-balance","label":"Chemistry: detailed balance","terms":["chemical detailed balance","pairwise detailed balance","detailed-balance analogy","reverse-transition balance"]},
+      {"target":"concept-reversibility","label":"Microscopic principle: reversal","terms":["microscopic reversibility","microscopic reversal","reverse motions","trajectory reversal"]},
+      {"target":"concept-regression","label":"Physical bridge: ensemble regression","terms":["ensemble regression assumption","ensemble-average regression assumption","physical regression assumption","ensemble-average regression","regression principle"]},
+      {"target":"concept-correlation","label":"Calculation: correlation symmetry","terms":["correlation symmetry","two-time correlation symmetry","correlation-symmetry calculation"]},
+      {"target":"concept-reciprocity","label":"Result: anisotropic heat reciprocity","terms":["anisotropic heat reciprocity","reciprocal heat-transport coefficients","heat reciprocity","heat coefficients"]},
+      {"target":"concept-principal-axis","label":"Crystal consequence: axes and spiral evidence","terms":["principal heat axes","principal-axis consequence","ellipsoid-determined conducting properties","spiral heat flow","spiral null evidence","Soret-Voigt null search"]},
+      {"target":"concept-regime","label":"Scope: intermediate regression","terms":["intermediate regression regime","intermediate-time validity","intermediate-time and large-body conditions","microscopic lag"]},
+      {"target":"concept-dissipation","label":"Variation: dissipation potential","terms":["dissipation potential","dissipation variational result","quadratic potential","isolated entropy-minus-dissipation maximum"]},
+      {"target":"concept-stationary","label":"Stationary flow: qualified extrema","terms":["stationary-flow extrema","stationary flow","prescribed-flux least dissipation","obstacle monotonicity"]},
+      {"target":"concept-magnetic","label":"Magnetism: modified reversal","terms":["magnetic modified reversal","modified field reversal","ordinary same-field reciprocity","field-and-velocity reversal"]},
+      {"target":"concept-coriolis","label":"Rotation: Coriolis qualification","terms":["Coriolis qualification","Coriolis rotation","rotating-frame failure","rotating frame"]},
+      {"target":"concept-scope","label":"Scope: Part I only","terms":["qualified Part-I scope","Part-I conclusion","general transport theorem","deferred general transport"]},
+      {"target":"concept-shared","label":"Shared semantics: reciprocal transport","terms":["shared reciprocal transport","zero-field reciprocal-transport model","shared zero-field model","grounded reciprocal transport"]},
+      {"target":"eq-thermodynamic-scope","label":"Equation 1: thermodynamic boundary","terms":["not reciprocity determined"]},
+      {"target":"eq-chemical","label":"Equation 2: chemical analogy","terms":["three transition pairs"]},
+      {"target":"eq-onsager-correlation-chain","label":"Equation 3: correlation chain","terms":["ω₃ = 0","opposite-sign delayed correlations"]},
+      {"target":"eq-heat-reciprocity","label":"Equation 3a: heat reciprocity","terms":["Lᵢⱼ = Lⱼᵢ"]},
+      {"target":"eq-principal-axis","label":"Equation 3b: principal-axis consequence","terms":["orthogonal principal heat axes","parallel heat flow"]},
+      {"target":"eq-regime","label":"Equation 4: asymptotic regime","terms":["conduction valid macroscopically"]},
+      {"target":"eq-dissipation","label":"Equation 5: variational chain","terms":["twice-dissipation/entropy-production identity"]},
+      {"target":"eq-stationary-flow","label":"Equation 6: stationary principles","terms":["entropy production not increased"]},
+      {"target":"eq-magnetic","label":"Equation 7: magnetic reversal","terms":["simultaneous field-and-velocity reversal"]},
+      {"target":"eq-coriolis","label":"Equation 8: Coriolis limit","terms":["ordinary rotation reversal fails"]},
+      {"target":"eq-part-one","label":"Equation 9: qualified conclusion","terms":["not proved in Part I"]},
+      {"target":"eq-shared-reciprocity","label":"Equation 10: shared reciprocity","terms":["both parities are even"]},
+      {"target":"eq-grounded-reciprocity","label":"Equation 11: grounding and transfer","terms":["selected crystal world"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

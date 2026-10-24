@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Zeh's 1970 interpretation of quantum measurement.">
+  <title>On the Interpretation of Measurement in Quantum Theory — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 156</span></div>
+      <p class="kicker">Formal reconstruction · linear pointer correlation, density-matrix underdetermination, universal environmental correlation, dynamical branch decoupling, relative observer records, EPR application, environmental superselection, and qualified interpretive scope</p>
+      <h1>On the Interpretation of Measurement in Quantum Theory</h1>
+      <p class="subtitle">Why linear measurement yields correlated pointer branches, environmental interaction suppresses their operational coherence, and definite records can be branch-relative—without diagonalization, decoupling, or pragmatically ignoring a branch becoming literal collapse</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> H. D. Zeh</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Zeh1970</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">A measurement interaction maps each measured eigenstate to a distinct pointer branch. Applied linearly to a superposed input, it retains both branches in a coherent correlated state and does not derive a single outcome. Phase averaging over microscopic apparatus uncertainty can produce a density matrix diagonal in pointer sectors, but two inequivalent preparation ensembles can represent that same matrix; the preparation cannot be recovered and no actual outcome is selected. Independently, a dense macroscopic spectrum and an environmental interaction large relative to level spacing correlate apparatus and environment so strongly that the apparatus has no isolated microscopic state and only the universe is microscopically closed. When macroscopically distinct pointer alternatives correlate with distinct environment branches, the interbranch matrix element becomes negligible: interference is operationally suppressed, the branches become dynamically autonomous, and communication between them is unavailable. Both branches nevertheless remain in the universal description. Each contains a definite observer record relative to that branch, with no literal wave-function collapse. EPR records are anticorrelated within each noncommunicating branch without a superluminal message. Environmentally unstable charge-sector superpositions yield observational superselection without proving an asymmetric universal world. Thermodynamic statistics does not derive reduction; probability compatibility remains interpretive, and no probability for accidental inverse branching is supplied.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">8 routes · 23 semantic claims · 23 sourced steps · 2 independent roots · 1 linear measurement calculation · 1 density-matrix obstruction · 1 universal-correlation calculation · 1 branch-decoupling calculation · 3 interpretive application routes · 1 qualified-scope route · 3 shared semantic adapters · 28 formal countermodels · 14 source-map audit theorems</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formalization first isolates the measurement problem. A calibrated interaction correlates each of two eigenstates with its own pointer branch. Linearity applied to a general superposition produces a correlated state containing both branches coherently; it does not produce one selected pointer position. Introducing microscopic uncertainty in the apparatus and averaging phases can diagonalize a density matrix, but this operational description underdetermines how it was prepared. Two distinct ensembles represent the same matrix, so neither the selecting ensemble nor an actual outcome can be reconstructed from diagonality.</p>
+        <p>A second root begins from macroscopic environmental physics. Because the apparatus spectrum is dense and even weak environmental coupling is large relative to level spacing, the apparatus and the rest of the universe become strongly correlated. Macroscopically distinct pointer branches correlate with different environment branches. A supplied coupling calculation makes the interbranch matrix element negligible, suppresses operational coherence, and leaves the branches dynamically autonomous and unable to communicate.</p>
+        <p>The final interpretive move is relative rather than eliminative. Both branches are retained; an observer and a definite record occur in each respective branch; literal collapse does not occur. Pragmatically omitting an inaccessible component is distinguished from deleting it. Parallel applications give branch-relative anticorrelated EPR records without superluminal transmission and observational charge superselection without universal symmetry breaking. The scope route rejects a thermodynamic derivation of reduction, treats compatibility with probability as interpretation, and leaves accidental recoherence quantitatively open.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every premise, schematic equation, dependency, and qualifier below comes only from <code>Zeh1970.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Equations (2)–(3) are retained as a coefficient package: a Kronecker-delta von Neumann block condition and the coefficientwise correlated-pointer expansion. Operator evolution, state-sum reconstruction, phase averaging, level-spacing estimates, environmental correlations, interbranch matrix elements, and interpretive maps remain independent implication-valued source contracts. Downstream route-local setups retain certified predecessor meaning plus fresh local assumptions before applying those contracts. This edition does not identify a reduced diagonal density matrix with a proper outcome mixture or import later decoherence claims absent from the 1970 Lean semantics.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#linear">2 · Linear measurement</a>
+      <a href="#density">3 · Density matrix</a>
+      <a href="#environment">4 · Universal correlation</a>
+      <a href="#decoupling">5 · Branch decoupling</a>
+      <a href="#records">6 · Relative records</a>
+      <a href="#applications">7 · EPR and superselection</a>
+      <a href="#scope">8 · Scope</a>
+      <a href="#shared-semantics">9 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Two independent roots meet in environmental branch decoupling</h2></div>
+        <p class="lead dropcap">The first root is linear measurement: it produces a coherent pointer superposition and feeds a density-matrix critique. The second root is universal environmental correlation: it denies an isolated microscopic state to a macroscopic apparatus. Branch decoupling consumes both roots. From that merged result, three routes branch outward—to relative records, EPR records, and environmental superselection—while the scope route combines the density-matrix obstruction with the relative-record interpretation.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node primary"><strong>1 · Linear measurement</strong><span>eigenstate calibration + linearity → coherent pointer branches, no selected outcome</span></div><div class="route-arrow" aria-hidden="true">↓</div><div class="route-node warning"><strong>2 · Density-matrix critique</strong><span>phase averaging → diagonal matrix, but preparation and actual outcome remain unidentified</span></div></div>
+            <div class="route-branch"><div class="route-node entropy"><strong>3 · Universal correlation</strong><span>dense macroscopic spectrum + environment coupling → no isolated subsystem state</span></div></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">two roots ↓</div>
+          <div class="route-node mode"><strong>4 · Branch decoupling</strong><span>distinct environment correlations → negligible coupling, suppressed interference, autonomous noncommunicating branches</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ three applications</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node conclusion"><strong>5 · Relative records</strong><span>both branches retained · observer records definite relative to branches · no collapse</span></div><div class="route-arrow" aria-hidden="true">+ density critique ↓</div><div class="route-node warning"><strong>8 · Qualified scope</strong><span>no thermodynamic reduction · probability compatibility interpretive · inverse branching unquantified</span></div></div>
+            <div class="route-branch"><div class="route-node extension"><strong>6 · EPR application</strong><span>branch-relative anticorrelation · no cross-branch message</span></div><div class="route-node extension"><strong>7 · Environmental superselection</strong><span>unobservable sector superposition · no inferred world asymmetry</span></div></div>
+          </div>
+          <figcaption id="route-caption">Figure 1. Eight source-mapped routes. The source map designates relative records without collapse as its main conclusion; EPR, superselection, and qualified scope remain separately certified outputs.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>What does not follow</th></tr></thead><tbody>
+          <tr><td>Superposed input to correlated pointer state</td><td><span class="status paper-derivation">linear calculation</span></td><td>Linear evolution does not derive one selected outcome.</td></tr>
+          <tr><td>Phase averaging to diagonal matrix</td><td><span class="status paper-derivation">density-matrix calculation</span></td><td>Diagonality does not identify a preparation ensemble or actual outcome.</td></tr>
+          <tr><td>Environmental correlation to branch autonomy</td><td><span class="status paper-derivation">coupling calculation</span></td><td>Operational suppression does not delete either branch.</td></tr>
+          <tr><td>Autonomous branches to definite records</td><td><span class="status interpretation">relative-state interpretation</span></td><td>Branch-relative definiteness does not supply fundamental collapse.</td></tr>
+          <tr><td>Charge-sector instability to superselection</td><td><span class="status interpretation">interpretive inference</span></td><td>Observational superselection does not prove asymmetry of the universal world.</td></tr>
+          <tr><td>Universal wave function to probability</td><td><span class="status interpretation">compatibility asserted</span></td><td>No quantitative inverse-branching probability is provided.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="linear">
+        <div class="section-head"><span class="section-number">02</span><h2>Linearity preserves both pointer branches</h2></div>
+        <p class="lead">The measurement setup calibrates the interaction twice: the first eigenstate maps to the first pointer branch and the second eigenstate maps to the second pointer branch. The initial system state is a superposition of the two eigenstates, and the universal dynamics acts linearly in the measurement regime.</p>
+
+        <div class="equation" id="eq-calibration">
+          eigenstate 1 → pointer branch 1,
+          &nbsp; eigenstate 2 → pointer branch 2.
+          <br>
+          U<sub>αn</sub><sup>βm</sup>(t)
+          = δ<sub>nm</sub> u<sub>αβ</sub><sup>n</sup>(t).
+          <span class="condition"><code>LinearMeasurementSetup</code> · <code>LinearMeasurementFormulaAt</code>; p. 70, equations (1)–(2)</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The supplied calculation applies linearity to the superposed input. It retains equation (3)'s coefficient rule before concluding that the correlated final state contains both pointer branches, the two remain coherently superposed, and linear evolution has not selected one outcome.</p>
+
+        <div class="equation conclusion" id="eq-linear">
+          ψ(t) = Σ<sub>n,β</sub> c<sub>n</sub>
+          u<sub>αβ</sub><sup>n</sup>(t) φ<sub>β</sub> ψ<sub>n</sub>
+          <br>
+          branch coefficient(n, β) = c<sub>n</sub>
+          u<sub>αβ</sub><sup>n</sup>(t)
+          <br>
+          superposed measured state + calibrated linear interaction
+          <br>
+          → correlated branch 1 + correlated branch 2,
+          coherently retained;
+          <br>
+          no single outcome is derived by linear evolution.
+          <span class="condition"><code>linear_measurement_result_retains_equations_two_and_three</code> · <code>linear_measurement_evolution_retains_pointer_superposition</code> · <code>LinearMeasurementCalculation</code>; p. 70, equations (2)–(3)</span>
+          <span class="eqno">(2)</span>
+        </div>
+      </section>
+
+      <section id="density">
+        <div class="section-head"><span class="section-number">03</span><h2>A pointer-diagonal density matrix does not identify what happened</h2></div>
+        <p class="lead">The density-matrix route begins from the linear result and adds microscopic uncertainty in the apparatus plus phase averaging of the correlated state. The calculation returns a matrix diagonal in the two pointer sectors.</p>
+
+        <p>But the same calculation supplies two distinct preparation ensembles represented by that one matrix. Because the ensembles differ, the preparation cannot be recovered from the matrix. It also explicitly denies that the matrix establishes a selected outcome.</p>
+
+        <div class="equation conclusion" id="eq-density">
+          apparatus microstate uncertainty + phase averaging
+          → pointer-diagonal density matrix ρ,
+          <br>
+          ensemble E<sub>1</sub> represents ρ,
+          ensemble E<sub>2</sub> represents ρ,
+          E<sub>1</sub> ≠ E<sub>2</sub>,
+          <br>
+          → preparation not recoverable from ρ
+          and ρ does not establish an actual outcome.
+          <span class="condition"><code>diagonal_density_matrix_does_not_recover_an_outcome_ensemble</code>; pp. 71–72, equations (4)–(8)</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>The formal adapters sharpen the obstruction without adding empty semantics. Preparation identifiability is paper-local over the minimal prediction context; actual-outcome and possible-outcome selection are tested in a separate realization context. No coherent-combination, proper-mixture, or nonselective-reduction field is manufactured for this route.</p>
+
+        <div class="logic-note"><h3>Operational adequacy is not outcome selection</h3><p>A reduced description may be operationally useful while remaining unable to say which preparation produced it or which result actually occurred. <code>diagonal_density_matrix_does_not_select_an_outcome</code> provides a concrete countermodel.</p></div>
+      </section>
+
+      <section id="environment">
+        <div class="section-head"><span class="section-number">04</span><h2>A macroscopic apparatus cannot retain an isolated microscopic state</h2></div>
+        <p class="lead">The environmental root is independent of the linear-measurement route. It assumes an interaction between apparatus and environment, a densely spaced macroscopic spectrum, and an interaction large compared with that level spacing.</p>
+
+        <div class="equation conclusion" id="eq-correlation">
+          dense macroscopic spectrum
+          + environmental interaction / level spacing large
+          <br>
+          → apparatus–environment correlation in the total state
+          → no isolated microscopic apparatus state;
+          only the universe is microscopically closed.
+          <span class="condition"><code>environmental_interaction_excludes_an_isolated_macroscopic_state</code> · <code>UniversalCorrelationCalculation</code>; p. 73</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>The claim is about universal correlation, not yet about disappearance of interference or interpretation of records. Those require the next route.</p>
+      </section>
+
+      <section id="decoupling">
+        <div class="section-head"><span class="section-number">05</span><h2>Different environment records make the pointer branches dynamically autonomous</h2></div>
+        <p class="lead">The decoupling setup combines the coherent two-branch measurement result with the environmentally correlated universe. The pointer branches are distinct, occupy macroscopically distinct positions, and correlate with different environment branches.</p>
+
+        <p>The supplied calculation makes the Hamiltonian matrix element between components negligible as environmental correlation grows. Operational interbranch coherence is suppressed; the branches behave dynamically autonomously; and cross-branch communication is unavailable.</p>
+
+        <div class="equation conclusion" id="eq-decoupling">
+          macroscopically distinct pointer branches
+          + distinct correlated environment branches
+          <br>
+          → negligible interbranch matrix element
+          → operational coherence suppression
+          → dynamically autonomous, noncommunicating branches.
+          <span class="condition"><code>environmental_correlation_yields_dynamically_decoupled_branches</code> · <code>BranchDecouplingCalculation</code>; pp. 73–74, equation (9)</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>This is an operational and dynamical result, not branch destruction. The universal state still contains both components, as the relative-record route and formal countermodel make explicit.</p>
+      </section>
+
+      <section id="records">
+        <div class="section-head"><span class="section-number">06</span><h2>Observer records are definite relative to retained branches</h2></div>
+        <p class="lead">The interpretation route begins from autonomous, noncommunicating branches that are both components of the universal description. The supplied relative-state calculation retains each branch, places an observer state in each, correlates a different record with each branch, and makes each record definite for that observer.</p>
+
+        <div class="equation conclusion" id="eq-records">
+          branch 1 retained → observer carries definite record 1 in branch 1,
+          <br>
+          branch 2 retained → observer carries definite record 2 in branch 2,
+          <br>
+          while literal wave-function collapse does not occur.
+          <span class="condition"><code>decoupled_branches_give_relative_records_without_literal_collapse</code> · <code>RelativeRecordCalculation</code>; p. 74</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>An inaccessible branch may be omitted pragmatically from a local account, but it is not deleted from the universal state. The paper’s broader commitment can be represented as complete universal linear dynamics applied to a physical apparatus, no fundamental collapse, retention of all branches, an actual pointer branch, and branch-relative definiteness; together these realize a nonvacuous universal linear relative-state interpretation.</p>
+
+        <div class="equation" id="eq-relative-state">
+          complete universal description + linear universal dynamics
+          + physical apparatus + no fundamental collapse + all branches retained
+          + branch-relative definite records
+          + actual pointer-branch component
+          → universal linear relative-state realization.
+          <span class="condition"><code>paper_commitments_realize_universal_linear_relative_state</code> · <code>UniversalRelativeStateRealization</code></span>
+          <span class="eqno">(7)</span>
+        </div>
+      </section>
+
+      <section id="applications">
+        <div class="section-head"><span class="section-number">07</span><h2>EPR correlations and superselection are branch-relative applications</h2></div>
+
+        <h3>EPR records</h3>
+        <p>The EPR setup combines a correlated spin pair with dynamically autonomous pointer branches. The calculation places the corresponding anticorrelated remote records in each branch and denies any superluminal message between branches.</p>
+
+        <div class="equation conclusion" id="eq-epr">
+          correlated EPR pair + decoupled branches
+          → anticorrelated records within branch 1
+          and the complementary anticorrelated records within branch 2,
+          <br>
+          with no cross-branch superluminal message.
+          <span class="condition"><code>epr_records_are_branch_relative_without_cross_branch_message</code> · <code>EPRBranchCalculation</code>; p. 75, equation (10)</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <h3>Environmental superselection</h3>
+        <p>When the environment interacts differently with two charge sectors while an invariant universal state remains constructible, their superposition becomes observationally unavailable. The calculation simultaneously denies that the universal world itself must break the selected symmetry.</p>
+
+        <div class="equation conclusion" id="eq-superselection">
+          environment distinguishes charge sectors
+          + invariant universal state constructible
+          <br>
+          → charge-sector superposition not observable,
+          but no asymmetric universal world follows.
+          <span class="condition"><code>environmental_superselection_does_not_establish_world_asymmetry</code> · <code>EnvironmentalSuperselectionCalculation</code>; p. 75</span>
+          <span class="eqno">(9)</span>
+        </div>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">08</span><h2>Thermodynamic reduction is rejected; probability and recoherence remain qualified</h2></div>
+        <p class="lead">The scope route depends on both the density-matrix critique and the relative-record result. Its assessment contains three statements and does not merge their statuses.</p>
+
+        <table><caption class="table-caption">Interpretive scope</caption><thead><tr><th>Statement</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Thermodynamic statistics does not derive physical reduction.</td><td><span class="status open">negative scope claim</span></td></tr>
+          <tr><td>The objective universal wave-function interpretation is compatible with probability.</td><td><span class="status interpretation">interpretive assertion</span></td></tr>
+          <tr><td>The probability of accidental inverse branching has not been estimated.</td><td><span class="status open">quantitative obligation</span></td></tr>
+        </tbody></table>
+
+        <div class="equation conclusion" id="eq-scope">
+          no thermodynamic derivation of reduction
+          + interpretive probability compatibility
+          + no inverse-branching probability estimate
+          → qualified interpretive scope.
+          <span class="condition"><code>paper_scope_rejects_thermodynamic_reduction_and_keeps_recoherence_open</code> · <code>ScopeAssessment</code></span>
+          <span class="eqno">(10)</span>
+        </div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">09</span><h2>Three shared adapters preserve three different logical lessons</h2></div>
+        <p class="lead">The primary Lean module connects the paper to reusable semantics without flattening its distinctions. The density-matrix adapter expresses underdetermination; the relative-measurement adapter expresses branch-relative records under linear dynamics; and the macroscopic-suppression adapter expresses operational loss of interference.</p>
+
+        <table><caption class="table-caption">Shared semantic realizations</caption><thead><tr><th>Adapter</th><th>Paper inputs</th><th>Established content</th></tr></thead><tbody>
+          <tr><td>Density-matrix prediction and actualization</td><td>Phase-averaged diagonal matrix; two distinct represented ensembles; no selected outcome</td><td>Paper-local preparation is not identifiable; the separate shared actualization context has no unique actual or uniquely selected possible outcome.</td></tr>
+          <tr><td>Linear relative-state measurement</td><td>Calibrated eigenstate mappings; linear branch correlation; observer-record setup; relative-record calculation</td><td>Both correlations and branch-relative definite records, with no global single-outcome selection.</td></tr>
+          <tr><td>Macroscopic coherence suppression</td><td>Distinct environment-correlated branch pair; decoupling calculation</td><td>Operational coherence suppression and unavailable interference, while both branches remain in the state.</td></tr>
+        </tbody></table>
+
+        <div class="equation" id="eq-shared-measurement">
+          calibrated linear measurement + branch correlation
+          + relative-record interpretation
+          → established shared relative-state measurement.
+          <span class="condition"><code>zeh_inputs_make_shared_relative_measurement_route_applicable</code> · <code>zeh_linear_measurement_realizes_shared_relative_state_measurement</code></span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <div class="equation" id="eq-shared-suppression">
+          macroscopic branch-pair setup
+          + environmental suppression calculation
+          + interference interpretation
+          → established shared macroscopic coherence suppression.
+          <span class="condition"><code>environmental_inputs_make_shared_suppression_route_applicable</code> · <code>environmental_decoupling_realizes_shared_coherence_suppression</code></span>
+          <span class="eqno">(12)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Environmental source-mechanism theorem</span><span class="status deduction">source-sensitive mechanistic realization</span></div>
+          <p>The typed <code>ZehCoherenceSuppressionDerivation</code> source <code>denseSpectrumEnvironmentalCorrelationMatrixElementDecayAndBranchDecoupling</code> retains both stages of the original argument: dense-spectrum environmental correlation and then equation (9)'s branch-dependent environment states, decreasing intercomponent matrix element, autonomy, and noncommunication. <code>zehCoherenceSuppressionDerivationObtains</code> requires both raw setups and calculations. <code>environmental_correlation_realizes_source_mechanistic_coherence_suppression_explanation</code> concludes <code>DirectSourceMechanisticCoherenceSuppressionExplanationAt</code> without assuming an established shared result, mixture, branch deletion, collapse, or selected outcome.</p>
+          <span class="source-anchor"><code>environmental_correlation_realizes_source_mechanistic_coherence_suppression_explanation</code> · journal pp. 73–74</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Environmental relative-record source explanation</span><span class="status deduction">source-sensitive structural explanation</span></div>
+          <p>The source relation retains the pointer-superposition calculation, environmental decoupling setup and calculation, both universal branch components, and the relative-record calculation. The adapter derives branch autonomy and noncommunication before constructing <code>RelativeRecordSetup</code>; it does not assume that intermediate result. The resulting route realizes ordinary and source-sensitive explanations of the shared two-record phenomenon.</p>
+          <span class="source-anchor"><code>zehLinearRelativeStateMeasurementDerivationObtains</code> · <code>zeh_source_inputs_establish_relative_record_setup</code> · <code>zeh_source_inputs_make_shared_relative_measurement_route_applicable</code> · <code>zeh_source_inputs_realize_structural_linear_relative_state_measurement_explanation</code> · <code>zeh_source_inputs_realize_source_structural_linear_relative_state_measurement_explanation</code> · journal pp. 70–74</span>
+        </div>
+
+        <p>Each established shared result has its own theory–model grounding. Universal linear measurement is grounded in the selected observer measurement; universal linear quantum theory is grounded in the exact environment-correlated branch-pair setup and selected macroscopic apparatus–environment world. The suppression grounding consumes <code>environmental_setup_realizes_shared_macroscopic_branch_pair</code> but no decoupling calculation or suppression output. Once grounded and technically completed, every claim in the corresponding shared vocabulary transfers to theory and represented world. Grounding does not add a collapse or branch deletion premise.</p>
+
+        <div class="equation conclusion" id="eq-grounding">
+          established shared result + explicit theory–world grounding
+          → every shared claim transfers to theory and represented world.
+          <span class="condition"><code>grounded_zeh_measurement_transfers_every_shared_claim</code> · <code>grounded_environmental_suppression_transfers_every_shared_claim</code></span>
+          <span class="eqno">(13)</span>
+        </div>
+      </section>
+
+      <section id="original-source-valued-physics" class="appendix-section">
+        <div class="section-head"><span class="section-number">S</span><h2>Original source-valued spin, environmental, and branch physics</h2></div>
+        <p>The original x-spin projectors have real off-diagonal entries <code>+/-1/2</code>; the y-spin projectors have imaginary entries <code>+/-i/2</code>. Both equally weighted neutron ensembles give <code>rho=I/2</code> and <code>tr(P rho)=1/2</code>, although their preparations are distinct and no pointer outcome is selected. The trace rule presupposes the measurement postulate and does not derive it.</p>
+        <p>The printed rotator level spacing <code>10^-42 eV</code> and dipole interaction <code>10^-7 (cm/R)^3 eV</code> give ratio <code>10^35</code> at one centimeter. Coupling weakens with distance, and microscopic correlation does not erase independent coarse macroscopic observables.</p>
+        <p>The finite diagnostic for equation (9) now constructs a composite ket <code>psi(i,e)=a_i e_i(e)</code>, its positive normalized outer-product density, and the actual partial trace over environmental coordinates. Branch weights and purities are computed rather than assigned. For normalized records, the global state stays pure while the reduced off-diagonal element is <code>a_0 conj(a_1) &lt;e_1|e_0&gt;</code>.</p>
+        <p>The generic state construction and reduction proofs now use <a href="../../PhysicsLogic/Framework/Entanglement.lean"><code>TwoBranchRecordState</code></a>, shared independently with Wootters-Zurek 1982. Zeh retains his own branch interpretation and dynamical inputs; the other paper retains its distinct two-photon embedding. Both expose an actual populated-state nonvacuity result.</p>
+        <div class="equation conclusion" id="eq-actual-reduced-purity">
+          Tr(rho_S^2) = w_0^2 + w_1^2 + 2 w_0 w_1 |&lt;e_1|e_0&gt;|^2.
+          <span class="condition">Normalized composite state; <code>actual_reduced_purity</code>. Positive branch weights and squared record overlap below one imply mixedness.</span>
+          <span class="eqno">(13a)</span>
+        </div>
+        <p>Diagnostic amplitudes <code>3/5,4/5</code> give weights <code>9/25,16/25</code>. Orthogonal records give reduced purity <code>337/625</code>; overlap <code>3/5</code> instead gives purity <code>11017/15625</code> and nonzero coherence <code>36/125</code>. Identical or phase-equivalent records leave the reduced state pure. Two populated branches and unequal record vectors alone therefore do not establish a mixed state.</p>
+        <p>These finite numbers are test choices, not values printed in Zeh. Environmental-record overlap is not the interbranch Hamiltonian matrix element; the finite states do not construct the macroscopic time evolution. The shared equal-weight boundary also computes its purities from actual initial and final densities, but outcome and transition counts remain separate control data. Sugar and ammonia retain distinct tunneling regimes; the EPR branches retain <code>(+,-)</code> and <code>(-,+)</code>, and asymmetric components can sum to a globally invariant state. There are <strong>twenty-eight Zeh physical boundaries</strong>.</p>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Terms linked throughout the article resolve to these paper-local meanings.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-linear" data-concept-definition><h3>Linear measurement correlation</h3><p>Two eigenstate-to-pointer calibrations extended by linearity to a correlated state containing both coherent pointer branches.</p><span class="source-anchor"><code>LinearMeasurementCalculation</code></span></article>
+          <article class="concept-entry" id="concept-density" data-concept-definition><h3>Density-matrix underdetermination</h3><p>A diagonal pointer-sector matrix represented by two inequivalent ensembles, with neither preparation nor actual outcome recoverable.</p><span class="source-anchor"><code>DensityMatrixCalculation</code></span></article>
+          <article class="concept-entry" id="concept-correlation" data-concept-definition><h3>Universal environmental correlation</h3><p>The dense-spectrum argument that a macroscopic apparatus has no isolated microscopic state and only the universe is microscopically closed.</p><span class="source-anchor"><code>UniversalCorrelationCalculation</code></span></article>
+          <article class="concept-entry" id="concept-decoupling" data-concept-definition><h3>Dynamical branch decoupling</h3><p>Negligible interbranch coupling, operational coherence suppression, autonomous branches, and unavailable branch communication.</p><span class="source-anchor"><code>BranchDecouplingCalculation</code></span></article>
+          <article class="concept-entry" id="concept-relative" data-concept-definition><h3>Branch-relative definite records</h3><p>Both universal branches are retained, with a definite observer record relative to each and no literal collapse.</p><span class="source-anchor"><code>RelativeRecordCalculation</code></span></article>
+          <article class="concept-entry" id="concept-pragmatic" data-concept-definition><h3>Pragmatic omission</h3><p>Ignoring an inaccessible branch in a local description without deleting it from the universal wave function.</p><span class="source-anchor"><code>branchMayBePragmaticallyOmitted</code></span></article>
+          <article class="concept-entry" id="concept-epr" data-concept-definition><h3>Branch-relative EPR records</h3><p>Anticorrelated remote records within each autonomous branch, with no superluminal message between branches.</p><span class="source-anchor"><code>EPRBranchCalculation</code></span></article>
+          <article class="concept-entry" id="concept-superselection" data-concept-definition><h3>Environmental superselection</h3><p>Observational instability of charge-sector superpositions caused by distinct environmental interactions, without inferred universal symmetry breaking.</p><span class="source-anchor"><code>EnvironmentalSuperselectionCalculation</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Qualified interpretive scope</h3><p>No thermodynamic reduction, interpretive probability compatibility, and no estimate of accidental inverse branching.</p><span class="source-anchor"><code>ScopeAssessment</code></span></article>
+          <article class="concept-entry" id="concept-shared-measurement" data-concept-definition><h3>Shared relative-state measurement</h3><p>The reusable calibrated linear-correlation and branch-relative-record structure instantiated by the paper.</p><span class="source-anchor"><code>relativeMeasurementModel</code></span></article>
+          <article class="concept-entry" id="concept-shared-suppression" data-concept-definition><h3>Shared coherence suppression</h3><p>The reusable macroscopic branch-pair, environmental mechanism, suppression, and unavailable-interference structure.</p><span class="source-anchor"><code>macroscopicCoherenceSuppressionModel</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory–world grounding</h3><p>Explicit interpretations connecting the selected branch-pair setup and shared measurement models to universal linear theories and selected physical situations, without importing suppression output.</p><span class="source-anchor"><code>environmental_setup_realizes_shared_macroscopic_branch_pair</code> · <code>CoherenceSuppressionModelGroundingSetup</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route, claim, step, theorem, and countermodel inventory</h2></div>
+        <p>The source map declares eight routes, twenty-three claims, and twenty-three sourced steps. Coverage assigns every atom paper-local semantics, certifies every route from exactly its declared predecessor outputs and explicit hypotheses, and proves exhaustive realization. A downstream setup atom is route-local: it conjoins the predecessor result recovered from the checked premise map with the newly supplied physical setup for that stage.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Linear measurement<br><code>linearMeasurement</code></td><td>—</td><td>Coherent pointer superposition</td><td><code>linearMeasurementEvolution</code> · physical setup + calculation</td></tr>
+          <tr><td>Density-matrix critique<br><code>densityMatrixCritique</code></td><td>Linear measurement</td><td>Diagonal matrix without outcome</td><td><code>densityMatrixCircularityCritique</code> · obstruction</td></tr>
+          <tr><td>Universal correlation<br><code>universalCorrelation</code></td><td>—</td><td>Environmentally correlated universe</td><td><code>universalEnvironmentalCorrelation</code> · physical setup + calculation</td></tr>
+          <tr><td>Branch decoupling<br><code>branchDecoupling</code></td><td>Linear; universal correlation</td><td>Operational coherence suppression</td><td><code>dynamicalBranchDecoupling</code> · calculation</td></tr>
+          <tr><td>Relative records<br><code>relativeRecords</code></td><td>Branch decoupling</td><td>Retained branches and definite records without collapse</td><td><code>relativeStateRecordInterpretation</code> · interpretation</td></tr>
+          <tr><td>EPR application<br><code>eprApplication</code></td><td>Branch decoupling</td><td>Branch-relative anticorrelated records</td><td><code>eprBranchApplication</code> · calculation + interpretation</td></tr>
+          <tr><td>Environmental superselection<br><code>environmentalSuperselection</code></td><td>Branch decoupling</td><td>Observational superselection without world asymmetry</td><td><code>environmentInducedSuperselection</code> · calculation + interpretation</td></tr>
+          <tr><td>Scope<br><code>scope</code></td><td>Density critique; relative records</td><td>Qualified interpretive scope</td><td><code>interpretiveLimitations</code> · interpretation</td></tr>
+        </tbody></table>
+
+        <details><summary>Linear · <code>linear_measurement_route_is_semantically_realized</code></summary><div><code>stateLinearSetup</code>, <code>supplyLinearCalculation</code>, and <code>derivePointerSuperposition</code> certify the first root.</div></details>
+        <details><summary>Density matrix · <code>density_matrix_critique_route_is_semantically_realized</code></summary><div><code>stateDensitySetup</code>, <code>supplyDensityCalculation</code>, and <code>rejectDensityOutcomeInference</code> consume the linear result.</div></details>
+        <details><summary>Universal correlation · <code>universal_correlation_route_is_semantically_realized</code></summary><div><code>stateCorrelationSetup</code>, <code>supplyCorrelationCalculation</code>, and <code>deriveUniversalCorrelation</code> certify the second root.</div></details>
+        <details><summary>Decoupling · <code>branch_decoupling_route_is_semantically_realized</code></summary><div><code>stateDecouplingSetup</code>, <code>supplyDecouplingCalculation</code>, and <code>deriveOperationalSuppression</code> merge both roots.</div></details>
+        <details><summary>Relative records · <code>relative_records_route_is_semantically_realized</code></summary><div><code>stateRelativeSetup</code>, <code>supplyRelativeCalculation</code>, and <code>deriveRelativeRecords</code> retain interpretive status.</div></details>
+        <details><summary>EPR · <code>epr_application_route_is_semantically_realized</code></summary><div><code>stateEprSetup</code>, <code>supplyEprCalculation</code>, and <code>deriveBranchRelativeEpr</code> apply decoupling to the spin pair.</div></details>
+        <details><summary>Superselection · <code>environmental_superselection_route_is_semantically_realized</code></summary><div><code>stateSuperselectionSetup</code>, <code>supplySuperselectionCalculation</code>, and <code>deriveEnvironmentalSuperselection</code> preserve the world-asymmetry negation.</div></details>
+        <details><summary>Scope · <code>scope_route_is_semantically_realized</code></summary><div><code>stateScopeAssessment</code> and <code>retainQualifiedScope</code> combine the density and relative-record results.</div></details>
+
+        <h3>All twenty-three source-mapped claims</h3>
+        <table><thead><tr><th>Claim id</th><th>Semantic atom</th><th>Paper-local meaning and status</th></tr></thead><tbody>
+          <tr><td><code>linearSetup</code></td><td><code>linearMeasurementSetup</code></td><td>Eigenstate-to-pointer calibration and linear input · physical premise</td></tr>
+          <tr><td><code>linearCalculation</code></td><td><code>linearMeasurementCalculation</code></td><td>Equations-(2)-(3) coefficient package and linear correlation calculation · paper derivation</td></tr>
+          <tr><td><code>linearResult</code></td><td><code>coherentPointerSuperposition</code></td><td>Retained equations (2)-(3), both pointer branches, no selected outcome · main conclusion</td></tr>
+          <tr><td><code>densitySetup</code></td><td><code>densityMatrixSetup</code></td><td>Coherent pointer superposition plus apparatus uncertainty and phase averaging · physical premise</td></tr>
+          <tr><td><code>densityCalculation</code></td><td><code>densityMatrixCalculation</code></td><td>Diagonal matrix and inequivalent ensembles · paper derivation</td></tr>
+          <tr><td><code>densityResult</code></td><td><code>diagonalMatrixWithoutOutcome</code></td><td>No recoverable preparation or selected outcome · obstruction</td></tr>
+          <tr><td><code>correlationSetup</code></td><td><code>universalCorrelationSetup</code></td><td>Dense spectrum and effective environment coupling · physical premise</td></tr>
+          <tr><td><code>correlationCalculation</code></td><td><code>universalCorrelationCalculation</code></td><td>Interaction/level-spacing calculation · paper derivation</td></tr>
+          <tr><td><code>correlationResult</code></td><td><code>environmentallyCorrelatedUniverse</code></td><td>No isolated macroscopic state; universe closed · main conclusion</td></tr>
+          <tr><td><code>decouplingSetup</code></td><td><code>branchDecouplingSetup</code></td><td>Linear and universal-correlation results plus distinct pointer and environment branches · physical premise</td></tr>
+          <tr><td><code>decouplingCalculation</code></td><td><code>branchDecouplingCalculation</code></td><td>Interbranch coupling and suppression calculation · paper derivation</td></tr>
+          <tr><td><code>decouplingResult</code></td><td><code>operationalCoherenceSuppression</code></td><td>Autonomous noncommunicating branches · main conclusion</td></tr>
+          <tr><td><code>relativeSetup</code></td><td><code>relativeRecordSetup</code></td><td>Operational decoupling plus autonomous universal branch components · physical premise</td></tr>
+          <tr><td><code>relativeCalculation</code></td><td><code>relativeRecordCalculation</code></td><td>Retained branches and observer records · interpretation</td></tr>
+          <tr><td><code>relativeResult</code></td><td><code>relativeRecordsWithoutCollapse</code></td><td>Definite relative records without literal collapse · main conclusion/interpretation</td></tr>
+          <tr><td><code>eprSetup</code></td><td><code>eprBranchSetup</code></td><td>Operational decoupling plus correlated pair and autonomous branches · physical premise</td></tr>
+          <tr><td><code>eprCalculation</code></td><td><code>eprBranchCalculation</code></td><td>Anticorrelated branch-record calculation · paper derivation</td></tr>
+          <tr><td><code>eprResult</code></td><td><code>branchRelativeEprRecords</code></td><td>Anticorrelation without cross-branch message · interpretation</td></tr>
+          <tr><td><code>superselectionSetup</code></td><td><code>environmentalSuperselectionSetup</code></td><td>Operational decoupling plus sector-sensitive environment and invariant universal state · physical premise</td></tr>
+          <tr><td><code>superselectionCalculation</code></td><td><code>environmentalSuperselectionCalculation</code></td><td>Observational instability calculation · paper derivation</td></tr>
+          <tr><td><code>superselectionResult</code></td><td><code>observationalSuperselectionWithoutWorldAsymmetry</code></td><td>Superselection without universal asymmetry · interpretation</td></tr>
+          <tr><td><code>scopeAssessment</code></td><td><code>scopeAssessment</code></td><td>Density and relative-record conclusions plus thermodynamic, probability, and recoherence scope · interpretation</td></tr>
+          <tr><td><code>scopeResult</code></td><td><code>qualifiedInterpretiveScope</code></td><td>Qualified interpretive conclusion · interpretation</td></tr>
+        </tbody></table>
+
+        <h3>Four formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Named linear-measurement output</td><td>Equations-(2)-(3) coefficient package</td><td><code>named_linear_measurement_does_not_supply_equations_two_and_three</code></td></tr>
+          <tr><td>Pointer-diagonal density matrix</td><td>Selected outcome</td><td><code>diagonal_density_matrix_does_not_select_an_outcome</code></td></tr>
+          <tr><td>Dynamically autonomous branches</td><td>Deletion of either branch</td><td><code>dynamical_decoupling_does_not_delete_either_branch</code></td></tr>
+          <tr><td>Branch-relative definite records</td><td>Fundamental collapse</td><td><code>branch_relative_definiteness_does_not_supply_fundamental_collapse</code></td></tr>
+        </tbody></table>
+
+        <p>The four witnesses retain source-specific values: two named pointer outputs coexist with an equation-(2) coefficient forced to disagree with its delta block; the half-identity density matrix is shared by two distinct preparation axes and selects no outcome; two positive-weight environment-recorded branches have negligible interbranch matrix element and no collapse transition; and two distinct pointer positions carry matching records with no fundamental-collapse transition. No proposition pair or Unit-carrier truth table replaces these distinctions.</p>
+
+        <h3>Primary theorem inventory</h3>
+        <p>The paper-local results are <code>linear_measurement_evolution_retains_pointer_superposition</code>, <code>linear_measurement_result_retains_equations_two_and_three</code>, <code>diagonal_density_matrix_does_not_recover_an_outcome_ensemble</code>, <code>environmental_interaction_excludes_an_isolated_macroscopic_state</code>, <code>environmental_correlation_yields_dynamically_decoupled_branches</code>, <code>decoupled_branches_give_relative_records_without_literal_collapse</code>, <code>paper_commitments_realize_universal_linear_relative_state</code>, <code>epr_records_are_branch_relative_without_cross_branch_message</code>, <code>environmental_superselection_does_not_establish_world_asymmetry</code>, and <code>paper_scope_rejects_thermodynamic_reduction_and_keeps_recoherence_open</code>.</p>
+
+        <p>The density-matrix adapter proves <code>density_matrix_route_refutes_preparation_identifiability</code>, <code>density_matrix_route_does_not_select_actual_outcome</code>, and <code>density_matrix_route_does_not_realize_unique_outcome_selection</code>.</p>
+
+        <p>The relative-measurement adapter is audited by <code>linear_relative_state_measurement_model_retains_paper_semantics</code>. Its setup, calculation, and interpretation bridges are <code>linear_measurement_inputs_realize_shared_calibrated_setup</code>, <code>linear_measurement_calculation_realizes_shared_branch_correlation</code>, and <code>relative_record_route_realizes_shared_interpretation</code>. Applicability, realization, nonvacuity, setup-bounded grounding, grounded result, and transfer are <code>zeh_inputs_make_shared_relative_measurement_route_applicable</code>, <code>zeh_linear_measurement_realizes_shared_relative_state_measurement</code>, <code>zeh_measurement_exhibits_nonvacuous_shared_two_branch_route</code>, <code>zeh_relative_measurement_model_inputs_establish_theory_model_grounding</code>, <code>zeh_linear_measurement_establishes_grounded_shared_relative_measurement</code>, and <code>grounded_zeh_measurement_transfers_every_shared_claim</code>. The established shared result is the exact selected model plus its direct fifteen-fact endpoint; route contracts are reconstructed rather than stored.</p>
+
+        <p>The suppression adapter is audited by <code>macroscopic_coherence_suppression_model_retains_paper_semantics</code>. Branch-pair, suppression, and interference bridges are <code>environmental_setup_realizes_shared_macroscopic_branch_pair</code>, <code>environmental_calculation_realizes_shared_coherence_suppression</code>, and <code>environmental_calculation_realizes_shared_interference_bridge</code>. Applicability, realization, nonvacuity, ordinary mechanism, source-sensitive mechanism, grounding, grounded result, and transfer are <code>environmental_inputs_make_shared_suppression_route_applicable</code>, <code>environmental_decoupling_realizes_shared_coherence_suppression</code>, <code>environmental_decoupling_exhibits_nonvacuous_shared_macroscopic_coherence_suppression</code>, <code>environmental_decoupling_realizes_mechanistic_coherence_explanation</code>, <code>environmental_correlation_realizes_source_mechanistic_coherence_suppression_explanation</code>, <code>zeh_coherence_suppression_model_inputs_establish_theory_model_grounding</code>, <code>environmental_decoupling_establishes_grounded_shared_suppression</code>, and <code>grounded_environmental_suppression_transfers_every_shared_claim</code>.</p>
+
+        <h3>Source-map status and structure audits</h3>
+        <p><code>routes_have_exact_predecessor_graph</code>, <code>calculation_and_interpretation_contracts_are_independent_hypotheses</code>, <code>dependent_route_setups_name_certified_outputs</code>, <code>result_steps_apply_selected_inputs_and_contracts</code>, and <code>dependent_routes_consume_certified_predecessor_outputs</code> preserve the route-local source-contract boundary. <code>route_order_is_valid</code> and <code>route_outputs_are_produced</code> check route sequencing and outputs. <code>reductio_scopes_are_route_local</code> and <code>route_outputs_discharge_temporary_assumptions</code> prevent temporary assumptions from leaking. <code>relative_records_retain_interpretive_status</code> preserves the interpretive status of the main conclusion. <code>density_matrix_critique_retains_physical_setup</code> preserves the apparatus-uncertainty and phase-averaging premises of the obstruction.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source structure. <code>every_source_claim_has_semantics</code> covers all twenty-three claims, <code>coherent_pointer_superposition_atom_retains_equations_two_and_three</code> checks that the linear-result atom keeps the source formulas, and <code>route_semantic_realization_is_exhaustive</code> covers all eight routes. Every dependent route proof recovers predecessor atoms through the checked premise map before adding local inputs; calculation and interpretation contracts are not manufactured by those setups. Operator evolution, state-sum reconstruction, phase averaging, level-spacing comparison, environmental correlation, branch coupling, relative-state interpretation, EPR records, superselection, probability, and inverse-branching scope all remain explicit inputs.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>H. D. Zeh, <em>On the Interpretation of Measurement in Quantum Theory</em>, <em>Foundations of Physics</em> 1 (1970), 69–76.</p>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (98)</h3><p class="identifier-run"><code>original_x_and_y_spin_ensembles_share_i_over_two_without_selecting_an_outcome</code>, <code>original_rotator_spacing_and_dipole_coupling_realize_a_distance_dependent_ratio</code>, <code>ket_is_normalized</code>, <code>actual_global_state_is_pure</code>, <code>actual_reduced_state_is_density</code>, <code>global_purity_is_one</code>, <code>reduced_entry</code>, <code>reduced_diagonal</code>, <code>reduced_off_diagonal</code>, <code>reduced_conjugate_entry</code>, <code>actual_reduced_purity</code>, <code>weighted_records_normalized</code>, <code>reduced_purity_loss</code>, <code>distinguished_records_give_actual_mixedness</code>, <code>orthogonal_records_are_normalized</code>, <code>partially_overlapping_records_are_normalized</code>, <code>actual_orthogonal_record_purities</code>, <code>actual_partial_records_are_mixed_with_coherence</code>, <code>two_populated_branches_need_not_reduce_purity</code>, <code>different_record_vectors_need_not_reduce_purity</code>, <code>normalized_branch_records_realize_shared_reduction</code>, <code>normalized_distinguished_records_realize_purity_split</code>, <code>retained_chiral_branches_are_globally_pure_operationally_decoupled_and_uncollapsed</code>, <code>epr_anticorrelation_and_asymmetric_branches_preserve_global_symmetry</code>, <code>linear_measurement_evolution_retains_pointer_superposition</code>, <code>linear_measurement_result_retains_equations_two_and_three</code>, <code>diagonal_density_matrix_does_not_recover_an_outcome_ensemble</code>, <code>density_matrix_route_retains_original_x_and_y_spin_projectors</code>, <code>density_matrix_trace_rule_presupposes_rather_than_derives_measurement_postulate</code>, <code>density_matrix_route_refutes_preparation_identifiability</code>, <code>density_matrix_route_does_not_select_actual_outcome</code>, <code>density_matrix_route_does_not_realize_unique_outcome_selection</code>, <code>environmental_interaction_excludes_an_isolated_macroscopic_state</code>, <code>environmental_correlation_route_retains_original_rotator_and_dipole_scales</code>, <code>environmental_correlation_yields_dynamically_decoupled_branches</code>, <code>decoupling_route_retains_pure_global_state_and_distinct_chiral_times</code>, <code>decoupled_branches_give_relative_records_without_literal_collapse</code>, <code>relative_record_route_retains_both_uncollapsed_weighted_branches</code>, <code>paper_commitments_realize_universal_linear_relative_state</code>, <code>epr_records_are_branch_relative_without_cross_branch_message</code>, <code>epr_route_retains_both_original_anticorrelated_spin_branches</code>, <code>environmental_superselection_does_not_establish_world_asymmetry</code>, <code>superselection_route_distinguishes_asymmetric_branch_from_invariant_world</code>, <code>paper_scope_rejects_thermodynamic_reduction_and_keeps_recoherence_open</code>, <code>linear_relative_state_measurement_model_retains_paper_semantics</code>, <code>linear_measurement_inputs_realize_shared_calibrated_setup</code>, <code>linear_measurement_calculation_realizes_shared_branch_correlation</code>, <code>relative_record_route_realizes_shared_interpretation</code>, <code>zeh_source_inputs_establish_relative_record_setup</code>, <code>zeh_source_inputs_make_shared_relative_measurement_route_applicable</code>, <code>zeh_source_inputs_realize_structural_linear_relative_state_measurement_explanation</code>, <code>zeh_source_inputs_realize_source_structural_linear_relative_state_measurement_explanation</code>, <code>zeh_inputs_make_shared_relative_measurement_route_applicable</code>, <code>zeh_linear_measurement_realizes_shared_relative_state_measurement</code>, <code>zeh_measurement_exhibits_nonvacuous_shared_two_branch_route</code>, <code>zeh_relative_measurement_model_inputs_establish_theory_model_grounding</code>, <code>zeh_linear_measurement_establishes_grounded_shared_relative_measurement</code>, <code>grounded_zeh_measurement_transfers_every_shared_claim</code>, <code>macroscopic_coherence_suppression_model_retains_paper_semantics</code>, <code>environmental_setup_realizes_shared_macroscopic_branch_pair</code>, <code>environmental_calculation_realizes_shared_coherence_suppression</code>, <code>environmental_calculation_realizes_shared_interference_bridge</code>, <code>environmental_inputs_make_shared_suppression_route_applicable</code>, <code>environmental_correlation_realizes_source_mechanistic_coherence_suppression_explanation</code>, <code>environmental_decoupling_realizes_shared_coherence_suppression</code>, <code>environmental_decoupling_exhibits_nonvacuous_shared_macroscopic_coherence_suppression</code>, <code>environmental_decoupling_realizes_mechanistic_coherence_explanation</code>, <code>zeh_coherence_suppression_model_inputs_establish_theory_model_grounding</code>, <code>environmental_decoupling_establishes_grounded_shared_suppression</code>, <code>grounded_environmental_suppression_transfers_every_shared_claim</code>, <code>named_linear_measurement_does_not_supply_equations_two_and_three</code>, <code>diagonal_density_matrix_does_not_select_an_outcome</code>, <code>dynamical_decoupling_does_not_delete_either_branch</code>, <code>boundary_states_have_actual_global_and_reduced_purities</code>, <code>zeh_decoupling_realizes_shared_coherence_mixture_and_outcome_boundary</code>, <code>branch_relative_definiteness_does_not_supply_fundamental_collapse</code>, <code>the_same_maximally_mixed_density_does_not_identify_x_and_y_preparations</code>, <code>the_original_half_identity_does_not_select_a_pointer_outcome</code>, <code>equal_mixed_density_does_not_force_distinct_preparation_axes</code>, <code>a_diagonal_density_matrix_does_not_supply_the_original_x_spin_projectors</code>, <code>born_trace_probabilities_do_not_actualize_a_selected_outcome</code>, <code>the_born_trace_formula_does_not_independently_derive_the_measurement_postulate</code>, <code>a_tiny_absolute_dipole_interaction_can_dominate_the_rotator_level_spacing</code>, <code>strong_nearby_environmental_coupling_does_not_extend_to_every_distance</code>, <code>strong_microscopic_correlation_does_not_erase_macroscopic_autonomy</code>, <code>a_dense_rotator_spectrum_does_not_make_every_dipole_coupling_strong</code>, <code>global_purity_does_not_imply_purity_of_the_reduced_branch_state</code>, <code>a_mixed_reduced_state_need_not_be_exactly_diagonal</code>, <code>two_populated_branches_do_not_supply_environmental_distinguishability</code>, <code>unequal_environment_vectors_do_not_supply_environmental_distinguishability</code>, <code>a_locally_mixed_reduced_state_does_not_delete_a_global_branch</code>, <code>operational_branch_decoupling_does_not_require_zero_interbranch_coupling</code>, <code>retaining_two_branches_does_not_make_their_born_weights_equal</code>, <code>slow_sugar_tunneling_does_not_imply_slow_ammonia_tunneling</code>, <code>no_inverse_branching_estimate_does_not_make_interbranch_coupling_zero</code>, <code>epr_anticorrelation_does_not_require_a_superluminal_message</code>, <code>an_asymmetric_observed_component_does_not_break_global_symmetry</code>, <code>an_invariant_global_sum_does_not_make_each_observed_component_invariant</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (11)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>linear_measurement_route_is_semantically_realized</code>, <code>coherent_pointer_superposition_atom_retains_equations_two_and_three</code>, <code>density_matrix_critique_route_is_semantically_realized</code>, <code>universal_correlation_route_is_semantically_realized</code>, <code>branch_decoupling_route_is_semantically_realized</code>, <code>relative_records_route_is_semantically_realized</code>, <code>epr_application_route_is_semantically_realized</code>, <code>environmental_superselection_route_is_semantically_realized</code>, <code>scope_route_is_semantically_realized</code>, <code>route_semantic_realization_is_exhaustive</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (14)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>calculation_and_interpretation_contracts_are_independent_hypotheses</code>, <code>dependent_route_setups_name_certified_outputs</code>, <code>result_steps_apply_selected_inputs_and_contracts</code>, <code>dependent_routes_consume_certified_predecessor_outputs</code>, <code>route_order_is_valid</code>, <code>route_outputs_are_produced</code>, <code>reductio_scopes_are_route_local</code>, <code>route_outputs_discharge_temporary_assumptions</code>, <code>relative_records_retain_interpretive_status</code>, <code>density_matrix_critique_retains_physical_setup</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (23)</h3><p class="identifier-run"><code>linearMeasurementSetup</code>, <code>linearMeasurementCalculation</code>, <code>coherentPointerSuperposition</code>, <code>densityMatrixSetup</code>, <code>densityMatrixCalculation</code>, <code>diagonalMatrixWithoutOutcome</code>, <code>universalCorrelationSetup</code>, <code>universalCorrelationCalculation</code>, <code>environmentallyCorrelatedUniverse</code>, <code>branchDecouplingSetup</code>, <code>branchDecouplingCalculation</code>, <code>operationalCoherenceSuppression</code>, <code>relativeRecordSetup</code>, <code>relativeRecordCalculation</code>, <code>relativeRecordsWithoutCollapse</code>, <code>eprBranchSetup</code>, <code>eprBranchCalculation</code>, <code>branchRelativeEprRecords</code>, <code>environmentalSuperselectionSetup</code>, <code>environmentalSuperselectionCalculation</code>, <code>observationalSuperselectionWithoutWorldAsymmetry</code>, <code>scopeAssessment</code>, <code>qualifiedInterpretiveScope</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (23)</h3><p class="identifier-run"><code>linearSetup</code>, <code>linearCalculation</code>, <code>linearResult</code>, <code>densitySetup</code>, <code>densityCalculation</code>, <code>densityResult</code>, <code>correlationSetup</code>, <code>correlationCalculation</code>, <code>correlationResult</code>, <code>decouplingSetup</code>, <code>decouplingCalculation</code>, <code>decouplingResult</code>, <code>relativeSetup</code>, <code>relativeCalculation</code>, <code>relativeResult</code>, <code>eprSetup</code>, <code>eprCalculation</code>, <code>eprResult</code>, <code>superselectionSetup</code>, <code>superselectionCalculation</code>, <code>superselectionResult</code>, <code>scopeAssessment</code>, <code>scopeResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (23)</h3><p class="identifier-run"><code>stateLinearSetup</code>, <code>supplyLinearCalculation</code>, <code>derivePointerSuperposition</code>, <code>stateDensitySetup</code>, <code>supplyDensityCalculation</code>, <code>rejectDensityOutcomeInference</code>, <code>stateCorrelationSetup</code>, <code>supplyCorrelationCalculation</code>, <code>deriveUniversalCorrelation</code>, <code>stateDecouplingSetup</code>, <code>supplyDecouplingCalculation</code>, <code>deriveOperationalSuppression</code>, <code>stateRelativeSetup</code>, <code>supplyRelativeCalculation</code>, <code>deriveRelativeRecords</code>, <code>stateEprSetup</code>, <code>supplyEprCalculation</code>, <code>deriveBranchRelativeEpr</code>, <code>stateSuperselectionSetup</code>, <code>supplySuperselectionCalculation</code>, <code>deriveEnvironmentalSuperselection</code>, <code>stateScopeAssessment</code>, <code>retainQualifiedScope</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (8)</h3><p class="identifier-run"><code>linearMeasurement</code>, <code>densityMatrixCritique</code>, <code>universalCorrelation</code>, <code>branchDecoupling</code>, <code>relativeRecords</code>, <code>eprApplication</code>, <code>environmentalSuperselection</code>, <code>scope</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (8)</h3><p class="identifier-run"><code>linearMeasurementEvolution</code>, <code>densityMatrixCircularityCritique</code>, <code>universalEnvironmentalCorrelation</code>, <code>dynamicalBranchDecoupling</code>, <code>relativeStateRecordInterpretation</code>, <code>eprBranchApplication</code>, <code>environmentInducedSuperselection</code>, <code>interpretiveLimitations</code></p></div>
+      </section>
+    </section>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="linearMeasurement">
+        <h3 data-route-field="identifier"><code>linearMeasurement</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>linearMeasurementEvolution</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateLinearSetup</code>, <code>supplyLinearCalculation</code>, <code>derivePointerSuperposition</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>linearResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="densityMatrixCritique">
+        <h3 data-route-field="identifier"><code>densityMatrixCritique</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>densityMatrixCircularityCritique</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>linearMeasurement</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDensitySetup</code>, <code>supplyDensityCalculation</code>, <code>rejectDensityOutcomeInference</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>densityResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="universalCorrelation">
+        <h3 data-route-field="identifier"><code>universalCorrelation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>universalEnvironmentalCorrelation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCorrelationSetup</code>, <code>supplyCorrelationCalculation</code>, <code>deriveUniversalCorrelation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>correlationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="branchDecoupling">
+        <h3 data-route-field="identifier"><code>branchDecoupling</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>dynamicalBranchDecoupling</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>linearMeasurement</code>, <code>universalCorrelation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDecouplingSetup</code>, <code>supplyDecouplingCalculation</code>, <code>deriveOperationalSuppression</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>decouplingResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="relativeRecords">
+        <h3 data-route-field="identifier"><code>relativeRecords</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>relativeStateRecordInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>branchDecoupling</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRelativeSetup</code>, <code>supplyRelativeCalculation</code>, <code>deriveRelativeRecords</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>relativeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="eprApplication">
+        <h3 data-route-field="identifier"><code>eprApplication</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>eprBranchApplication</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>branchDecoupling</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateEprSetup</code>, <code>supplyEprCalculation</code>, <code>deriveBranchRelativeEpr</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>eprResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="environmentalSuperselection">
+        <h3 data-route-field="identifier"><code>environmentalSuperselection</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>environmentInducedSuperselection</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>branchDecoupling</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSuperselectionSetup</code>, <code>supplySuperselectionCalculation</code>, <code>deriveEnvironmentalSuperselection</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>superselectionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scope">
+        <h3 data-route-field="identifier"><code>scope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>interpretiveLimitations</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>densityMatrixCritique</code>, <code>relativeRecords</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScopeAssessment</code>, <code>retainQualifiedScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving eight routes, twenty-three claims and sourced steps, equations-(2)-(3) coefficient relations, linear pointer correlation, density-matrix underdetermination, universal environmental correlation, operational coherence suppression, retained autonomous branches, relative records without collapse, EPR and superselection applications, interpretive scope, three shared adapters, twenty-eight independently inhabited physical boundaries, and eleven structural/status audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Zeh1970.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Zeh1970/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Zeh1970/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-linear","label":"Route 1: linear correlation","terms":["linear measurement correlation","linear measurement","coherent pointer branches","coherent pointer superposition","calibrated linear interaction"]},
+      {"target":"concept-density","label":"Route 2: density-matrix obstruction","terms":["density-matrix underdetermination","density-matrix critique","pointer-diagonal density matrix","diagonal matrix","phase averaging","preparation identifiability"]},
+      {"target":"concept-correlation","label":"Route 3: universal correlation","terms":["universal environmental correlation","environmentally correlated universe","no isolated microscopic state","only the universe is microscopically closed"]},
+      {"target":"concept-decoupling","label":"Route 4: dynamical autonomy","terms":["dynamical branch decoupling","branch decoupling","operational coherence suppression","dynamically autonomous","interbranch matrix element"]},
+      {"target":"concept-relative","label":"Route 5: relative records","terms":["branch-relative definite records","relative records","relative-state interpretation","definite observer record","no literal collapse"]},
+      {"target":"concept-pragmatic","label":"Interpretation: omission is not deletion","terms":["pragmatic omission","omitted pragmatically","inaccessible branch"]},
+      {"target":"concept-epr","label":"Route 6: EPR application","terms":["branch-relative EPR records","EPR records","anticorrelated records","superluminal message"]},
+      {"target":"concept-superselection","label":"Route 7: environmental superselection","terms":["environmental superselection","observational superselection","charge-sector superposition","universal symmetry breaking"]},
+      {"target":"concept-scope","label":"Route 8: interpretive limits","terms":["qualified interpretive scope","thermodynamic reduction","probability compatibility","inverse branching","recoherence"]},
+      {"target":"concept-shared-measurement","label":"Framework: relative measurement","terms":["shared relative-state measurement","relative-measurement adapter","shared measurement"]},
+      {"target":"concept-shared-suppression","label":"Framework: coherence suppression","terms":["shared coherence suppression","macroscopic-suppression adapter","suppression adapter"]},
+      {"target":"concept-grounding","label":"Framework: theory and world","terms":["theory–world grounding","universal linear measurement","universal linear quantum theory","represented world"]},
+      {"target":"eq-calibration","label":"Equation 1: measurement calibration","terms":["eigenstate 1","pointer branch 1"]},
+      {"target":"eq-linear","label":"Equation 2: linear output","terms":["correlated branch 1","correlated branch 2"]},
+      {"target":"eq-density","label":"Equation 3: diagonal underdetermination","terms":["ensemble E1","ensemble E2","preparation not recoverable"]},
+      {"target":"eq-correlation","label":"Equation 4: macroscopic correlation","terms":["interaction / level spacing","apparatus–environment correlation"]},
+      {"target":"eq-decoupling","label":"Equation 5: suppression","terms":["distinct correlated environment branches","noncommunicating branches"]},
+      {"target":"eq-records","label":"Equation 6: relative records","terms":["record 1 in branch 1","record 2 in branch 2"]},
+      {"target":"eq-relative-state","label":"Equation 7: universal interpretation","terms":["all branches retained","universal linear relative-state realization"]},
+      {"target":"eq-epr","label":"Equation 8: EPR branches","terms":["correlated EPR pair","cross-branch"]},
+      {"target":"eq-superselection","label":"Equation 9: sector instability","terms":["environment distinguishes charge sectors","invariant universal state"]},
+      {"target":"eq-scope","label":"Equation 10: qualified scope","terms":["no inverse-branching probability estimate"]},
+      {"target":"eq-shared-measurement","label":"Equation 11: shared measurement","terms":["branch correlation"]},
+      {"target":"eq-shared-suppression","label":"Equation 12: shared suppression","terms":["macroscopic branch-pair setup","interference interpretation"]},
+      {"target":"eq-grounding","label":"Equation 13: grounded transfer","terms":["every shared claim"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

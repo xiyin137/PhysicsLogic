@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Feynman's 1954 atomic theory of the two-fluid model of liquid helium.">
+  <title>Atomic Theory of the Two-Fluid Model of Liquid Helium — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 057</span></div>
+      <p class="kicker">Formal reconstruction · Quantum liquid and two-fluid hydrodynamics</p>
+      <h1>Atomic Theory of the Two-Fluid Model of Liquid Helium</h1>
+      <p class="subtitle">The logical anatomy of the density-mode variational spectrum, phonons and rotons, dilute excitation thermodynamics, two-velocity flow, the unresolved return-flow correction, and the helium-three mass estimate</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Richard P. Feynman</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.FeynmanTwoFluid1954</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">A density-mode state built on the homogeneous zero-momentum ground state gives a fixed-nonzero-momentum variational upper bound whose norm is controlled by the structure factor. The retained equation (18) value is <code>E(k) = hbar^2 k^2 / (2 m S(k))</code>; the paper's next paragraph makes it an upper limit rather than an exact excitation eigenvalue. Its small-momentum limit is an exact phonon, while near the structure-factor maximum the state is expected to be accurate and its finite-momentum minimum is interpreted as a roton without implying intrinsic angular momentum. The roton gap is about twice the thermodynamic value, diagnosing an incomplete trial state. Separated localized excitations behave as interacting bosons in a dilute regime, but the high-momentum one-mode curve can lie above two-excitation states. Their approximate thermodynamics now retains equation (25)'s free-energy log-integral and equation (26)'s Bose occupation before yielding cubic phonon heat capacity and activated roton behavior only away from the lambda point. The moving-background calculation retains equations (39)-(43): the energy shift, constrained and local occupations, normal-density integral, and two-velocity current decomposition; the densities are not literal atom species. The localized roton current then fails continuity, motivating a lower-energy return-flow state while leaving the exact self-energy open. Independently, a helium-three backflow trial gives an effective mass near six atomic mass units, explicitly reported as below the experimental estimate near eight or nine. Lambda-transition, vortexful-flow, and superconductivity analogies remain explicitly limited.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">9 routes · 20 semantic claims · 1 six-stage main chain · 2 independent side routes · 1 shared momentum-resolved variational model · physical ansatz, controlled approximations, interpretive steps, and open obligations retained</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formalization starts with a physical ansatz. Ring, cage, correlated-motion, Bose-symmetry, and momentum arguments support multiplying the homogeneous ground state by a plane-wave density mode. The resulting nonzero, normalized, ground-state-orthogonal state carries the selected momentum and is admissible in that sector, with a center-of-mass caveat retained. A supplied calculation evaluates its structure-factor norm and kinetic numerator, then Lean retains both the numerator-over-<code>S(k)</code> quotient and equation (18)'s explicit <code>hbar^2 k^2/(2mS(k))</code> value. The variational comparison remains a separate inequality, not equality with the lowest excitation.</p>
+        <p>The structure-factor interpretation separates regimes. The long-wavelength sound limit makes the density-mode state an exact phonon. Near a local maximum of the structure factor the trial state is expected to be accurate and the variational curve has a finite-momentum minimum, interpreted as a roton; the name does not entail intrinsic angular momentum. Its calculated gap is roughly twice the thermodynamic gap, so the paper diagnoses its trial wave function as incomplete.</p>
+        <p>Localized packets extend the picture to multiple excitations. Widely separated packet energies add up to volume corrections, exchange does not create a new state, number-changing matrix elements are present, and dilute excitations behave as interacting bosons. At high momentum the one-mode branch can lie above a two-excitation state. An independent-boson approximation then retains equation (25)'s <code>k T V</code> log-integral and equation (26)'s Bose occupation before supplying low-temperature free energy, cubic phonon heat capacity, and an activated roton contribution, together with a validity criterion that explicitly fails near the lambda transition.</p>
+        <p>A moving-fluid calculation maps ground-state phase gradient to irrotational background flow and retains equations (39)-(43): the energy shift, constrained and local Bose distributions, normal-density integral, and <code>j = rho_n u + rho_s v_s</code>. Entropy follows the normal velocity, and reversible two-fluid equations result; neither density denotes a literal species of helium atoms. Finally, a localized-roton current fails the stationary continuity condition. Variational return flow restores conservation and lowers energy, but the exact roton self-energy remains uncalculated. The helium-three impurity estimate, including its disagreement with experiment, and the paper’s speculative scope are separate branches rather than consequences of this chain.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement, dependency, and qualifier below comes only from <code>FeynmanTwoFluid1954.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The variational integrals, the momentum integrals in equations (25) and (42), hydrodynamic equations, backflow variation, and impurity mass remain proposition-valued or imported analytic inputs. Calculation contracts occur only as route premises; established results retain their direct physical outputs, and result-premised retention steps project the selected formula packages as explicit route outputs. Equations (18), (25)-(26), and (39)-(43) below are value-level Lean content, while the remaining displays are schematic and add no unencoded microscopic formula.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#variational">2 · Variational spectrum</a><a href="#excitations">3 · Phonons, rotons, and packets</a><a href="#thermodynamics">4 · Thermodynamics and flow</a><a href="#backflow">5 · Backflow and impurity</a><a href="#scope-shared">6 · Scope and grounding</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>A microscopic variational route grows into hydrodynamics—and ends with its own correction still open</h2></div>
+        <p class="lead dropcap">The main chain contains six substantive routes. The density-mode upper bound supports a phonon/roton reading, which supports a dilute many-excitation picture, low-temperature thermodynamics, moving-fluid hydrodynamics, and finally the diagnosis that the original roton state violates local current conservation. Two independent branches add an impurity mass estimate and a qualified scope assessment before the complete result is assembled.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy"><strong>Density-mode variational bound</strong><span>physical ansatz · equation (18) quotient · fixed-momentum upper bound</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ interpret spectrum &nbsp;→&nbsp; localize and multiply excitations</div>
+          <div class="route-node extension"><strong>Phonon–roton and dilute-boson picture</strong><span>exact small-k phonon · qualified roton minimum · multiparticle high-k failure</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ dilute thermodynamics &nbsp;→&nbsp; moving background</div>
+          <div class="route-node mode"><strong>Two-fluid description</strong><span>equations (25)-(26) free energy and occupation · equations (39)-(43) energy shift, density, and current · entropy transport · reversible equations</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ test localized roton continuity</div>
+          <div class="route-node primary"><strong>Open return-flow obligation</strong><span>current failure · lower-energy correction · exact roton self-energy unresolved</span></div>
+          <div class="route-independent"><div class="route-node mode"><strong>Independent impurity route</strong><span>helium-three backflow trial → effective mass near six atomic mass units</span></div><div class="route-node entropy"><strong>Independent scope route</strong><span>lambda, vortex, interaction, and analogy limits</span></div></div>
+          <figcaption id="route-caption">Figure 1. The complete route depends on eight substantive routes. The impurity and scope routes have no formal dependency on the six-stage main chain.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Qualification</th></tr></thead><tbody>
+          <tr><td>Physical picture to density-mode state</td><td><span class="status principle">physical ansatz</span></td><td>Ring, cage, correlated-motion, Bose, and momentum arguments remain inputs.</td></tr>
+          <tr><td>Trial state to spectrum</td><td><span class="status paper-derivation">variational calculation</span></td><td>The result is an upper bound; neither exact equality nor response saturation is supplied.</td></tr>
+          <tr><td>Spectrum to phonon/roton reading</td><td><span class="status interpretation">regime-dependent interpretation</span></td><td>Exactness is confined to the small-momentum phonon limit; near the structure-factor maximum accuracy remains an expectation.</td></tr>
+          <tr><td>Packets to thermodynamics</td><td><span class="status approximation">controlled dilute approximation</span></td><td>Equations (25)-(26) are retained with imported integrals; the independent-excitation approximation is explicitly invalid near the lambda point.</td></tr>
+          <tr><td>Moving excitations to two fluids</td><td><span class="status interpretation">calculation + macroscopic reading</span></td><td>Equations (39)-(43) are retained; the density split is not a literal partition of atoms, and irreversible terms are omitted.</td></tr>
+          <tr><td>Continuity failure to return flow</td><td><span class="status open">open obligation</span></td><td>The correction lowers the trial energy, but no exact roton self-energy is calculated.</td></tr>
+          <tr><td>Impurity trial to mass</td><td><span class="status approximation">controlled estimate</span></td><td>The approximately six-mass value depends on a separate backflow trial and calculation and is explicitly retained as discrepant with experiment.</td></tr>
+          <tr><td>Formal bound to physical world</td><td><span class="status open">setup-bounded grounding inputs</span></td><td>The selected ground-state/momentum/mode setup, theory use, world representation, and claim transfers are explicit premises.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="variational">
+        <div class="section-head"><span class="section-number">02</span><h2>The density mode defines an admissible fixed-momentum trial state</h2></div>
+        <p class="lead">The ground state is selected as homogeneous and at zero momentum. A nonzero momentum and its plane-wave density mode are then selected. Physical ring, cage, and correlated-motion arguments support applying that mode to the ground state. The resulting state is nonzero, normalized, orthogonal to the ground state, carries the chosen momentum, and is admissible in that sector. The center-of-mass momentum caveat remains part of the ansatz.</p>
+
+        <div class="equation" id="eq-ansatz">
+          |trial(k)⟩ = density mode(k) acting on |ground⟩,
+          <br>
+          k ≠ 0,
+          &nbsp;&nbsp;⟨ground|trial(k)⟩ = 0,
+          &nbsp;&nbsp;trial(k) belongs to the selected momentum sector.
+          <span class="condition">schematic rendering of the encoded ansatz; center-of-mass caveat retained</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The supplied variational calculation evaluates a positive norm weight from the structure factor and a kinetic-energy numerator. Their quotient defines the trial energy and retains Feynman's equation (18) value. Selecting the exact sector minimum then gives the comparison in the correct direction.</p>
+
+        <div class="equation" id="eq-variational">
+          <code>hbar &gt; 0</code>, <code>m &gt; 0</code>, <code>S(k) &gt; 0</code>,
+          <br>
+          E<sub>trial</sub>(k) = N<sub>kin</sub>(k) / S(k)
+          = hbar<sup>2</sup> k<sup>2</sup> / (2 m S(k)),
+          <br>
+          E<sub>lowest</sub>(k) ≤ E<sub>trial</sub>(k).
+          <span class="condition"><code>equations_sixteen_to_eighteen_retain_feynman_quotient_and_upper_bound</code>; Physical Review pp. 265–266, Eqs. (16)–(18)</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Variational-spectrum theorem</span><span class="status paper-derivation">physical ansatz + supplied calculation</span></div><p>The ansatz and calculation establish the variational spectrum; the projection theorem keeps equation (18)'s value and its distinct fixed-momentum upper-bound status visible after packaging.</p><span class="source-anchor"><code>ansatz_and_variation_establish_feynman_spectrum</code> · <code>equations_sixteen_to_eighteen_retain_feynman_quotient_and_upper_bound</code> · Physical Review pp. 262–266</span></div>
+
+        <div class="logic-note"><h3>What “spectrum” means here</h3><p><code>complete_result_retains_variational_upper_bound</code> extracts the comparison from the complete result. <code>variational_upper_bound_does_not_supply_exact_sector_energy_value</code> gives a strict finite upper-bound report, so no theorem turns equation (18) into equality with the lowest excitation or says that the single density mode saturates the selected response.</p></div>
+      </section>
+
+      <section id="excitations">
+        <div class="section-head"><span class="section-number">03</span><h2>The same curve is exact in one regime, interpretive in another, and unreliable at high momentum</h2></div>
+        <h3>Phonon and roton regimes</h3>
+        <p class="lead">The small-momentum structure-factor sound limit makes the density-mode state an exact phonon. Near a finite-momentum local maximum of the structure factor, the density-mode trial is expected to be accurate and its variational curve has a minimum. That minimum is interpreted as a roton, but the word does not imply intrinsic angular momentum.</p>
+
+        <div class="equation" id="eq-phonon-roton">
+          small k sound limit ⇒ exact density-mode phonon,
+          <br>
+          local maximum of S(k) ⇒ finite-k minimum of E<sub>trial</sub>(k)
+          ⇒ qualified roton interpretation,
+          <br>
+          Δ<sub>calculated</sub> ≈ 2 Δ<sub>thermodynamic</sub>.
+          <span class="condition">the gap discrepancy diagnoses an incomplete trial state</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Phonon–roton theorem</span><span class="status interpretation">calculation + qualified interpretation</span></div><p>The established upper bound and structure-factor calculation yield the exact phonon limit, finite-momentum minimum, and trial-state diagnosis.</p><span class="source-anchor"><code>spectrum_and_structure_factor_establish_phonon_roton_interpretation</code> · Physical Review pp. 266–268 and Fig. 3</span></div>
+
+        <h3>Multiple excitations</h3>
+        <p>Separated localized packets are constructed so that their energies add up to volume corrections. Exchanging excitations represents the same state, while matrix elements can change excitation number. In the dilute regime these facts support an interacting-boson description. The high-momentum one-mode curve is not protected: a lower two-excitation state may exist.</p>
+
+        <div class="equation" id="eq-multiple">
+          well-separated packet energy ≈ sum of packet energies
+          + volume corrections,
+          <br>
+          dilute excitations behave as interacting bosons,
+          &nbsp;&nbsp;E<sub>single</sub>(high k) may exceed E<sub>two-excitation</sub>.
+          <span class="condition">exchange identity and number-changing couplings remain part of the calculation</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Dilute-excitation theorem</span><span class="status approximation">localized-packet approximation</span></div><p>The phonon/roton result and packet calculation establish the dilute interacting-boson picture and the high-momentum failure of the single-mode branch.</p><span class="source-anchor"><code>localized_packets_establish_dilute_excitation_picture</code> · Physical Review pp. 267–268, Eq. (24)</span></div>
+      </section>
+
+      <section id="thermodynamics">
+        <div class="section-head"><span class="section-number">04</span><h2>Dilute excitations produce low-temperature thermodynamics and a macroscopic two-velocity current</h2></div>
+        <h3>Controlled thermodynamic regime</h3>
+        <p class="lead">Treating the dilute excitations as approximately independent bosons gives a Bose free energy. The formal readout retains the positive temperature, volume, inverse-temperature, and selected-energy domain, equation (25)'s imported momentum integral, and equation (26)'s selected Bose occupation. The phonon contribution has cubic heat capacity, while the roton contribution is activated by its gap. A separate validity calculation limits this approximation and explicitly denies its applicability near the lambda transition.</p>
+
+        <div class="equation" id="eq-thermodynamics">
+          β = 1/(kT),
+          <br>
+          F = k T V ∫ log[1 − exp(−β E(k))] d<sup>3</sup>k / (2π)<sup>3</sup>,
+          <br>
+          n<sub>k</sub> = [exp(β E(k)) − 1]<sup>−1</sup>,
+          <br>
+          dilute independent-boson approximation ⇒
+          C<sub>phonon</sub> ∝ T<sup>3</sup>,
+          &nbsp;&nbsp;roton contribution activated by Δ,
+          <br>
+          approximation not valid near the lambda point.
+          <span class="condition">value-level Eqs. (25)-(26); the integral is an explicit imported analytic operation, and the later heat-capacity consequences retain controlled-approximation status</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Low-temperature thermodynamics theorem</span><span class="status approximation">controlled approximation</span></div><p>The dilute picture and thermodynamic calculation establish the free energy, cubic phonon heat capacity, and activated roton contribution while retaining the regime limit and the selected equation-(25)-(26) formula package.</p><span class="source-anchor"><code>dilute_bose_calculation_establishes_low_temperature_thermodynamics</code> · <code>thermodynamic_calculation_retains_equations_twenty_five_and_twenty_six_formula_package</code> · Physical Review pp. 268–269</span></div>
+
+        <p><code>equation_twenty_six_gives_positive_occupation</code> checks that the selected Bose occupation is positive on the encoded positive domain. <code>equation_twenty_five_zero_integral_gives_zero_free_energy</code> keeps a simple algebraic consequence of the printed free-energy relation. The finite witness <code>named_thermodynamics_does_not_supply_equations_twenty_five_and_twenty_six</code> prevents a named thermodynamic output from replacing the two equations.</p>
+
+        <h3>Moving background and two fluids</h3>
+        <p>A phase gradient in the ground state represents an irrotational background flow. The moving-excitation readout identifies that uniform background velocity with the selected macroscopic superfluid velocity, retains a selected position for the distinct local <code>v_s(r)</code> in equation (41), and then keeps the energy shift, constrained and local occupations, normal-density integral, and current split. Entropy moves with the normal velocity, and the two-fluid hydrodynamic equations follow.</p>
+
+        <div class="equation" id="eq-two-fluid">
+          E<sub>moving</sub>(p) = E(p) + p · v<sub>s</sub>,
+          <br>
+          n = {exp[β(E − p · u)] − 1}<sup>−1</sup>,
+          &nbsp;&nbsp;n<sub>moving</sub> = {exp[β(E(p) + p · v<sub>s</sub>(r) − p · u)] − 1}<sup>−1</sup>,
+          <br>
+          ρ<sub>n</sub> = β/(3m) ∫ p<sup>2</sup>{exp[βE(p)] − 1}<sup>−2</sup> d<sup>3</sup>p/(2π)<sup>3</sup>,
+          <br>
+          ρ<sub>s</sub> = ρ<sub>0</sub> − ρ<sub>n</sub>,
+          &nbsp;&nbsp;j = ρ<sub>n</sub>u + ρ<sub>s</sub>v<sub>s</sub>,
+          &nbsp;&nbsp;entropy travels with u = v<sub>n</sub>.
+          <span class="condition">value-level Eqs. (39)-(43); equation (41) retains a selected position and local v<sub>s</sub>(r), the normal-density integral is imported analytic physics, ρs and ρn are not literal atom species, and irreversible normal processes are omitted</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Two-fluid theorem</span><span class="status interpretation">moving-fluid calculation + macroscopic reading</span></div><p>Low-temperature thermodynamics and the moving-fluid calculation establish the current split, its nonliteral character, and the reversible hydrodynamic equations while retaining the selected equation-(39)-(43) formula package.</p><span class="source-anchor"><code>moving_excitation_calculation_establishes_two_fluid_description</code> · <code>moving_fluid_calculation_retains_equations_thirty_nine_through_forty_three_formula_package</code> · Physical Review pp. 269–272, Eqs. (29)–(43)</span></div>
+
+        <p><code>equation_thirty_nine_shift_is_momentum_dot_superfluid_velocity</code>, <code>equation_thirty_nine_local_substitution_and_forty_give_forty_one</code>, <code>equation_forty_two_gives_nonnegative_normal_density</code>, and <code>equation_forty_three_zero_normal_density_reduces_to_superfluid_current</code> are checked consequences of the readout. The second theorem uses the selected local energy substitution to derive equation (41) from equation (40), so the two displayed occupations are one constrained occupation rather than unrelated labels. <code>named_two_fluid_output_does_not_supply_equations_thirty_nine_through_forty_three</code> blocks a name-only two-fluid result.</p>
+      </section>
+
+      <section id="bose-response">
+        <div class="section-head"><span class="section-number">04b</span><h2>The printed density and the differentiated Bose current are distinct</h2></div>
+        <p>The original scan on p. 271 prints the occupation-squared integral in equation (42). It is retained literally, not silently corrected. Differentiation of the moving Bose occupation in equations (40)-(41) supplies a different weight. This is a conditional consistency audit, not an author-approved erratum. Here the source convention is number density and number current, with relative velocity v = u - v_s.</p>
+        <div class="equation" id="eq-bose-printed-and-response">
+          n(p)=[exp(beta E(p))-1]^(-1); C=(2 pi)^3.<br>
+          rho_printed=beta/(3m C) integral p^2 n(p)^2 dmu.<br>
+          rho_response=beta/(3m C) integral p^2 n(p)(1+n(p)) dmu.
+        </div>
+        <p>One actual measure, spectrum, and momentum geometry determine both quantities. Positive beta and mass, almost-everywhere positive energy, and the stated integrability conditions define the calculation domain. Differentiation under the same momentum integral and full tensor isotropy are separate analytic inputs, not assumptions of the desired normal-density output.</p>
+        <div class="equation" id="eq-bose-current-tensor">
+          j_i(v)=integral p_i [exp(beta(E(p)-p_j v))-1]^(-1) dmu/(m C).<br>
+          K_ij=integral p_i p_j n(p)(1+n(p)) dmu.<br>
+          Isotropy: K_ij=delta_ij integral p^2 n(p)(1+n(p)) dmu/3.<br>
+          Then d_v j_i(0)=beta K_ij/(m C)=delta_ij rho_response.
+        </div>
+        <div class="equation" id="eq-bose-density-difference">
+          rho_response-rho_printed=beta integral p^2 n(p) dmu/(3m C).<br>
+          If integral p^2 n(p) dmu&gt;0, then rho_response&gt;rho_printed.<br>
+          The literal printed coefficient cannot be the same diagonal current derivative.
+        </div>
+        <p><code>each_mode_has_the_actual_current_derivative</code> and <code>integral_differentiation_and_isotropy_derive_the_normal_density_response</code> derive the response. <code>the_two_fluid_result_retains_the_printed_density_response_boundary</code> and <code>two_fluid_result_atom_retains_the_printed_density_response_boundary</code> preserve the distinction in the assembled result and source interpretation.</p>
+        <div class="equation" id="eq-bose-six-mode-controls">
+          Six modes: p=+/-e_1,+/-e_2,+/-e_3; beta=m=1; E=log 2; n=1.<br>
+          Counting measure gives rho_printed=2/C and rho_response=4/C.<br>
+          Independent client: p=+/-2e_i; beta=1; m=2; rho_printed=4/C; rho_response=8/C.<br>
+          These finite excitation gases are not microscopic continuum helium models.
+        </div>
+        <p><code>a_literal_source_package_does_not_validate_its_density_response</code> uses the same spectrum and measure in the literal source readout and differentiated current. Conversely, <code>the_actual_current_response_does_not_reproduce_literal_equation_forty_two</code> retains the occupation and current split while rejecting the literal equation. Both are inhabited physical boundaries in the fidelity certificate.</p>
+        <p>The derivative calculation now genuinely uses <code>Framework.EquilibriumExcitationResponse</code>, independently earned with Landau 1941. The adapter preserves this paper's number-current normalization and literal printed-formula boundary. The shared result is a positive actual current response, not a paper-interpretation certificate.</p>
+        <div class="equation" id="eq-shared-excitation-reuse">
+          Feynman: sigma=1; D=m_He(2 pi)^3; the original number-current normalization is unchanged.<br>
+          Landau: D=(2 pi hbar)^3; mass response is divided by rho only for the normal mass fraction.<br>
+          Independent six-mode client: p=+/-2e_i, E=log 3, beta=1, D=3.<br>
+          n=1/2; n(1+n)=3/4; M=18; d_v j_i(0)=2 delta_ij.<br>
+          An occupation-only weight gives 4/3, not the actual diagonal derivative 2.<br>
+          These are component reuse tests, not a microscopic realization of either liquid.
+        </div>
+        <p><code>the_source_bose_calculation_realizes_the_shared_physical_response</code> is used in the printed-density consistency proof. A separate consumer imports the public framework without paper modules or production countermodel witnesses and constructs the displayed different-energy, different-momentum gas.</p>
+        <span class="source-anchor">Physical Review p. 271, Eqs. (40)-(43); the response comparison is a checked logical audit, not a replacement source formula.</span>
+      </section>
+
+      <section id="backflow">
+        <div class="section-head"><span class="section-number">05</span><h2>The current test diagnoses the trial state and opens the return-flow problem</h2></div>
+        <p class="lead">A localized roton packet leaves density approximately unchanged yet carries a finite current. In the supplied diagnosis that current is not divergence free, so the state cannot be an adequate stationary packet. The failure diagnoses the single-mode wave function as approximate.</p>
+
+        <div class="equation" id="eq-backflow">
+          localized roton packet: density approximately unchanged, current finite,
+          <br>
+          divergence of packet current ≠ 0
+          ⇒ single-mode state incomplete,
+          <br>
+          variational return flow restores current conservation and lowers trial energy.
+          <span class="condition">the exact roton self-energy remains uncalculated</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Backflow-obligation theorem</span><span class="status open">diagnosis + unresolved calculation</span></div><p>The two-fluid result and continuity diagnosis establish the need for a lower-energy return-flow trial while preserving the missing exact self-energy.</p><span class="source-anchor"><code>continuity_failure_establishes_need_for_backflow</code> · Physical Review pp. 272–274, Eqs. (44)–(48)</span></div>
+
+        <h3>Independent helium-three estimate</h3>
+        <p>The appendix starts separately with a helium-three impurity trial state surrounded by backflow. Given that trial and the supplied variational mass calculation, the effective mass is estimated at approximately six atomic mass units. The result is not presented as quantitatively successful: the encoded result also retains Feynman’s statement that experiment gave values nearer eight or nine.</p>
+
+        <div class="equation" id="eq-impurity">
+          helium-three impurity + surrounding backflow trial
+          + effective-mass calculation
+          ⇒ m<sub>effective</sub> ≈ 6 atomic mass units,
+          &nbsp;&nbsp;in disagreement with the experimental estimate near 8–9.
+          <span class="condition">independent controlled estimate and explicit discrepancy from the appendix</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Impurity-mass theorem</span><span class="status approximation">separate variational estimate</span></div><p>The impurity backflow setup and calculation establish the approximate six-mass result together with its experimental disagreement.</p><span class="source-anchor"><code>impurity_backflow_establishes_effective_mass_estimate</code> · Physical Review pp. 276–277, Appendix</span></div>
+      </section>
+
+      <section id="scope-shared">
+        <div class="section-head"><span class="section-number">06</span><h2>The formalization keeps the speculative horizon outside the established core</h2></div>
+        <p class="lead">The scope route proposes a roton velocity-field interaction but does not complete the lambda-transition account. It records a superconductivity analogy without transferring the helium density-mode argument to fermions and does not claim a description of vortexful superfluid states. These are independent open qualifications, not consequences hidden inside the main derivation.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Qualified-scope result</span><span class="status open">limitations and nontransfer</span></div><p>The scope proposition conjoins the proposed interaction with explicit failures of lambda completion, fermionic transfer, and vortexful-state coverage.</p><span class="source-anchor"><code>QualifiedScope</code> · Physical Review pp. 274–276</span></div>
+
+        <p>The density-mode variational route also instantiates a shared momentum-resolved variational model. Its selected description, liquid, ground state, momentum, mode, state, structure-factor norm, kinetic numerator, energy quotient, sector minimum, and upper-bound comparison are carried over exactly. The source structural theorem applies the variational calculation to the selected ansatz and constructs the shared applicable route before any terminal result exists. A typed source relation additionally records that this is the unprojected density-mode/structure-factor route, rather than a projected Hall-state or backflow-refined derivation. A separate compatibility adapter accepts only the terminal <code>EstablishedVariationalSpectrum</code> and extracts its direct outputs; it does not replay the implication-valued calculation. The shared established result stores exact selected semantics and direct physical outputs, not the calculation contracts. Physical grounding separately requires the inhabited ground-state/momentum/mode setup plus theory-use, world-representation, and claim-transfer premises.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Source-derived structural explanation</span><span class="status deduction">ansatz + source calculation</span></div><p>The Eqs. (16)-(18) calculation is executed on the selected density-mode ansatz, and its norm, kinetic numerator, quotient, sector minimum, and variational comparison directly realize the structural explanation of the upper bound. The theorem neither consumes the terminal spectrum nor promotes the separate expectation of accuracy.</p><span class="source-anchor"><code>feynman_source_inputs_realize_structural_sector_bound_explanation</code> · <code>variational_spectrum_realizes_structural_sector_bound_explanation</code> · Physical Review pp. 265-266</span></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Typed derivational provenance</span><span class="status deduction">unprojected structure-factor route</span></div><p>The source-sensitive explanation requires <code>unprojectedDensityModeStructureFactorQuotient</code> to obtain from the ansatz and variational calculation, together with the raw applicable route. It cannot be reconstructed from the common upper-bound endpoint or ordinary explanation.</p><span class="source-anchor"><code>feynmanMomentumResolvedVariationalDerivationObtains</code> · <code>feynman_source_inputs_make_shared_variational_route_applicable</code> · <code>unprojected_density_mode_structure_factor_quotient_realizes_source_structural_sector_bound_explanation</code></span></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Grounded shared-bound theorem</span><span class="status open">formal result + setup-bounded grounding</span></div><p>The local established spectrum supplies the shared bound and its selected setup; with the four theory/world bridges, every shared claim transfers to the atomic two-fluid theory and liquid helium four.</p><span class="source-anchor"><code>paper_inputs_make_shared_ground_state_momentum_setup</code> · <code>local_spectrum_establishes_grounded_shared_bound</code> · <code>grounded_feynman_bound_transfers_every_shared_claim</code></span></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Complete-paper theorem</span><span class="status deduction">eight substantive results assembled</span></div><p>The complete result conjoins variational, spectrum, multiple-excitation, thermodynamic, two-fluid, backflow, impurity, and scope results without erasing their qualifications.</p><span class="source-anchor"><code>all_routes_establish_complete_scoped_result</code></span></div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-density-mode" data-concept-definition><h3>Density-mode ansatz</h3><p>A fixed-momentum trial state obtained by applying the selected density mode to the homogeneous ground state.</p><span class="source-anchor"><code>ExcitedStateAnsatz</code></span></article>
+          <article class="concept-entry" id="concept-bound" data-concept-definition><h3>Variational spectrum</h3><p>Equation (18)'s value <code>hbar^2 k^2/(2mS(k))</code>, retained separately from its upper-bound comparison with the lowest excitation energy.</p><span class="source-anchor"><code>EstablishedVariationalSpectrum</code> · <code>equations_sixteen_to_eighteen_retain_feynman_quotient_and_upper_bound</code></span></article>
+          <article class="concept-entry" id="concept-phonon-roton" data-concept-definition><h3>Phonon–roton interpretation</h3><p>Exact density-mode phonons at small momentum and a qualified finite-momentum roton minimum.</p><span class="source-anchor"><code>EstablishedPhononRotonInterpretation</code></span></article>
+          <article class="concept-entry" id="concept-dilute" data-concept-definition><h3>Dilute excitation picture</h3><p>Separated localized excitations treated as interacting bosons, with high-momentum single-mode failure retained.</p><span class="source-anchor"><code>EstablishedDiluteExcitationPicture</code></span></article>
+          <article class="concept-entry" id="concept-thermo" data-concept-definition><h3>Low-temperature thermodynamics</h3><p>Free energy, cubic phonon heat capacity, and activated roton contribution within the dilute approximation.</p><span class="source-anchor"><code>EstablishedLowTemperatureThermodynamics</code></span></article>
+          <article class="concept-entry" id="concept-two-fluid" data-concept-definition><h3>Two-fluid description</h3><p>A macroscopic current split into normal and superfluid velocities, not a literal split into atom species.</p><span class="source-anchor"><code>EstablishedTwoFluidDescription</code></span></article>
+          <article class="concept-entry" id="concept-return-flow" data-concept-definition><h3>Return-flow obligation</h3><p>The lower-energy correction demanded by the localized packet’s failure of current conservation.</p><span class="source-anchor"><code>EstablishedNeedForBackflow</code></span></article>
+          <article class="concept-entry" id="concept-impurity" data-concept-definition><h3>Impurity effective mass</h3><p>The independent backflow estimate near six atomic mass units, retained with its disagreement with experiment.</p><span class="source-anchor"><code>EstablishedImpurityMassEstimate</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Qualified scope</h3><p>Incomplete lambda, vortex, and transfer claims surrounding the established low-temperature core.</p><span class="source-anchor"><code>QualifiedScope</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory–world grounding</h3><p>An inhabited selected ground-state/momentum/mode setup plus explicit bridges from the shared variational model to atomic two-fluid theory and liquid helium four.</p><span class="source-anchor"><code>paper_inputs_make_shared_ground_state_momentum_setup</code> · <code>variational_model_inputs_establish_shared_grounding</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Route inventory, logical boundaries, and formal provenance</h2></div>
+        <p>The source map declares nine routes and eighteen semantic claims. Coverage interprets every source atom and certifies every route under its exact dependency closure.</p>
+        <p>Seven calculation-dependent established stages are output-led. Their implication-valued calculations remain explicit source claims and theorem premises, but no established result stores one as proof payload. A staged false-setup countermodel makes all seven calculations true while the variational, two-fluid, impurity, and complete results remain false.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Density-mode variational upper bound</td><td>—</td><td>Fixed-momentum variational spectrum</td><td><span class="status principle">physical ansatz + derivation</span></td></tr>
+          <tr><td>Phonon–roton structure-factor reading</td><td>Variational spectrum</td><td>Exact phonon and qualified roton result</td><td><span class="status interpretation">interpretive inference</span></td></tr>
+          <tr><td>Dilute interacting-boson excitations</td><td>Phonon–roton result</td><td>Multiparticle picture and high-k failure</td><td><span class="status approximation">controlled approximation</span></td></tr>
+          <tr><td>Low-temperature thermodynamics</td><td>Multiple excitations</td><td>Eqs. (25)-(26), free energy, and phonon/roton thermodynamics</td><td><span class="status approximation">controlled approximation</span></td></tr>
+          <tr><td>Moving-background two-velocity hydrodynamics</td><td>Low-temperature thermodynamics</td><td>Eqs. (39)-(43) and two-fluid description</td><td><span class="status interpretation">paper derivation + interpretation</span></td></tr>
+          <tr><td>Continuity failure and return flow</td><td>Two-fluid description</td><td>Backflow need and unresolved self-energy</td><td><span class="status open">open obligation</span></td></tr>
+          <tr><td>Impurity backflow mass estimate</td><td>—</td><td>Approximately six atomic mass units, discrepant with experiment</td><td><span class="status approximation">controlled approximation</span></td></tr>
+          <tr><td>Limitations and nontransfer</td><td>—</td><td>Qualified scope</td><td><span class="status open">open obligation</span></td></tr>
+          <tr><td>Complete paper assessment</td><td>All eight prior routes</td><td>Complete scoped result</td><td><span class="status interpretation">logical assembly</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Variational spectrum · <code>variational_spectrum_route_is_semantically_realized</code></summary><div>Certifies the physical ansatz, supplied energy calculation, and upper-bound conclusion.</div></details>
+        <details><summary>Phonon and roton · <code>phonon_roton_route_is_semantically_realized</code></summary><div>Consumes the variational certificate and certifies the regime-dependent spectrum interpretation.</div></details>
+        <details><summary>Multiple excitations · <code>multiple_excitation_route_is_semantically_realized</code></summary><div>Certifies packet additivity, exchange, number change, interacting-boson scope, and high-momentum failure.</div></details>
+        <details><summary>Thermodynamics · <code>thermodynamic_route_is_semantically_realized</code></summary><div>Certifies the retained equations (25)-(26), controlled dilute thermodynamic consequences, and their dependency chain.</div></details>
+        <details><summary>Two fluids · <code>two_fluid_route_is_semantically_realized</code></summary><div>Certifies retained equations (39)-(43), moving-fluid inputs, two-velocity current, nonliteral densities, and hydrodynamic equations.</div></details>
+        <details><summary>Backflow · <code>backflow_route_is_semantically_realized</code></summary><div>Certifies current failure, lower-energy return flow, and the unresolved exact self-energy.</div></details>
+        <details><summary>Impurity · <code>impurity_route_is_semantically_realized</code></summary><div>Independently certifies the impurity setup, calculation, and mass estimate.</div></details>
+        <details><summary>Scope · <code>qualified_scope_route_is_semantically_realized</code></summary><div>Independently certifies the limitations and nontransfer proposition.</div></details>
+        <details><summary>Complete result · <code>complete_scoped_result_route_is_semantically_realized</code></summary><div>Consumes all eight substantive route certificates and certifies their conjunction.</div></details>
+
+        <h3>Logical boundary audit</h3>
+        <table><thead><tr><th>Established fact</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Trial energy upper-bounds the sector minimum</td><td>No equality with the exact excitation is inferred; <code>variational_upper_bound_does_not_supply_exact_sector_energy_value</code> realizes a strict bound.</td></tr>
+          <tr><td>Exact small-momentum phonon</td><td>The intermediate-momentum roton is still a variational interpretation.</td></tr>
+          <tr><td>Finite-momentum “roton” minimum</td><td>The name does not imply intrinsic angular momentum.</td></tr>
+          <tr><td>Dilute interacting-boson thermodynamics</td><td>The Eqs. (25)-(26) package is retained, a name-only output is insufficient, and the independent-excitation approximation is denied near the lambda point.</td></tr>
+          <tr><td>Normal/superfluid current decomposition</td><td>The Eqs. (39)-(43) package is retained, a name-only two-fluid output is insufficient, the two densities are not literal atom species, and irreversible terms are absent.</td></tr>
+          <tr><td>Return flow lowers trial energy</td><td>The exact roton self-energy remains uncalculated.</td></tr>
+          <tr><td>Impurity effective mass is near six atomic masses</td><td>The paper reports experimental values nearer eight or nine.</td></tr>
+          <tr><td>Superconductivity analogy</td><td>No transfer of the helium density-mode argument to fermions.</td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify the source-map structure. <code>thermodynamic_and_two_fluid_routes_expose_printed_formula_packages</code> checks that the selected packages are explicit route outputs with result-premised retention steps. <code>route_semantic_realization_is_exhaustive</code> covers all nine routes. <code>vacuous_feynman_calculations_do_not_establish_the_physics</code> now uses a physical finite witness: momentum, structure factor, sector energies, phonon slope, the factor-of-two roton discrepancy, dilute and lambda regimes, density split, packet-current divergence, impurity norm/mass comparison, and open scope are explicit. All seven implication-shaped calculations are true while every direct stage is false. The thermodynamic and moving-fluid formula witnesses satisfy their positive domains before refuting the printed equations. Status audits preserve physical-ansatz, controlled-approximation, interpretive, and open-obligation ancestry in the final result.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>R. P. Feynman, <em>Atomic Theory of the Two-Fluid Model of Liquid Helium</em>, Physical Review 94 (1954), 262–277. All page, equation, figure, section, and appendix locators above are recorded in <code>SourceMap.lean</code>.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (78)</h3>
+            <p class="identifier-run"><code>equation_twenty_six_gives_positive_occupation</code><span aria-hidden="true"> · </span><code>equation_twenty_five_zero_integral_gives_zero_free_energy</code><span aria-hidden="true"> · </span><code>named_thermodynamics_does_not_supply_equations_twenty_five_and_twenty_six</code><span aria-hidden="true"> · </span><code>equation_thirty_nine_shift_is_momentum_dot_superfluid_velocity</code><span aria-hidden="true"> · </span><code>equation_thirty_nine_local_substitution_and_forty_give_forty_one</code><span aria-hidden="true"> · </span><code>equation_forty_two_gives_nonnegative_normal_density</code><span aria-hidden="true"> · </span><code>equation_forty_three_zero_normal_density_reduces_to_superfluid_current</code><span aria-hidden="true"> · </span><code>named_two_fluid_output_does_not_supply_equations_thirty_nine_through_forty_three</code><span aria-hidden="true"> · </span><code>response_weight_is_occupation_plus_occupation_squared</code><span aria-hidden="true"> · </span><code>response_weight_is_occupation_times_one_plus_occupation</code><span aria-hidden="true"> · </span><code>the_same_number_current_is_retained</code><span aria-hidden="true"> · </span><code>the_response_density_has_the_same_mass_normalization</code><span aria-hidden="true"> · </span><code>the_calculation_domain_retains_the_actual_response_integrals</code><span aria-hidden="true"> · </span><code>the_isotropy_uses_the_same_tensor</code><span aria-hidden="true"> · </span><code>a_populated_source_momentum_sector_has_positive_actual_response</code><span aria-hidden="true"> · </span><code>the_source_bose_calculation_realizes_the_shared_physical_response</code><span aria-hidden="true"> · </span><code>each_mode_has_the_actual_current_derivative</code><span aria-hidden="true"> · </span><code>integral_differentiation_and_isotropy_derive_the_normal_density_response</code><span aria-hidden="true"> · </span><code>actual_and_printed_density_differ_by_the_occupied_momentum_moment</code><span aria-hidden="true"> · </span><code>a_populated_momentum_sector_separates_actual_response_from_the_printed_density</code><span aria-hidden="true"> · </span><code>the_printed_density_cannot_be_the_same_current_derivative</code><span aria-hidden="true"> · </span><code>six_mode_momenta_have_unit_squared_magnitude</code><span aria-hidden="true"> · </span><code>six_mode_bose_occupation_is_one</code><span aria-hidden="true"> · </span><code>six_mode_printed_weight_is_one</code><span aria-hidden="true"> · </span><code>six_mode_actual_response_weight_is_two</code><span aria-hidden="true"> · </span><code>six_mode_response_has_an_actual_calculation_domain</code><span aria-hidden="true"> · </span><code>six_mode_current_allows_actual_differentiation_under_the_integral</code><span aria-hidden="true"> · </span><code>six_mode_counting_measure_has_mass_six</code><span aria-hidden="true"> · </span><code>six_mode_current_has_an_isotropic_response_tensor</code><span aria-hidden="true"> · </span><code>six_mode_occupied_momentum_moment_is_six</code><span aria-hidden="true"> · </span><code>six_mode_inputs_realize_a_nonvacuous_bose_response</code><span aria-hidden="true"> · </span><code>six_mode_response_density_is_twice_the_printed_density</code><span aria-hidden="true"> · </span><code>the_six_mode_current_realizes_actual_bose_response_not_the_printed_coefficient</code><span aria-hidden="true"> · </span><code>equation_forty_two_retains_the_literal_occupation_squared_moment</code><span aria-hidden="true"> · </span><code>the_literal_equation_does_not_supply_the_actual_bose_current_response</code><span aria-hidden="true"> · </span><code>the_printed_source_package_retains_its_current_response_boundary</code><span aria-hidden="true"> · </span><code>the_literal_readout_uses_the_same_bose_momentum_data</code><span aria-hidden="true"> · </span><code>the_literal_readout_satisfies_the_printed_source_formula_package</code><span aria-hidden="true"> · </span><code>a_literal_source_package_does_not_validate_its_density_response</code><span aria-hidden="true"> · </span><code>the_actual_response_readout_uses_the_same_bose_momentum_data</code><span aria-hidden="true"> · </span><code>the_actual_current_response_does_not_reproduce_literal_equation_forty_two</code><span aria-hidden="true"> · </span><code>thermodynamic_calculation_retains_equations_twenty_five_and_twenty_six_formula_package</code><span aria-hidden="true"> · </span><code>moving_fluid_calculation_retains_equations_thirty_nine_through_forty_three_formula_package</code><span aria-hidden="true"> · </span><code>two_fluid_result_realizes_shared_phase_winding_circulation</code><span aria-hidden="true"> · </span><code>two_fluid_result_retains_permanent_ring_phase_source</code><span aria-hidden="true"> · </span><code>permanent_ring_source_inputs_realize_nonvacuous_phase_winding_circulation</code><span aria-hidden="true"> · </span><code>two_fluid_result_realizes_nonvacuous_phase_winding_circulation</code><span aria-hidden="true"> · </span><code>permanent_ring_source_inputs_realize_source_structural_phase_winding_circulation_explanation</code><span aria-hidden="true"> · </span><code>two_fluid_result_realizes_source_structural_phase_winding_circulation_explanation</code><span aria-hidden="true"> · </span><code>permanent_ring_winding_forces_nonzero_circulation</code><span aria-hidden="true"> · </span><code>momentum_resolved_variational_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>paper_inputs_make_shared_ground_state_momentum_setup</code><span aria-hidden="true"> · </span><code>ansatz_and_variation_establish_feynman_spectrum</code><span aria-hidden="true"> · </span><code>equations_sixteen_to_eighteen_retain_feynman_quotient_and_upper_bound</code><span aria-hidden="true"> · </span><code>feynman_source_inputs_make_shared_variational_route_applicable</code><span aria-hidden="true"> · </span><code>feynman_source_inputs_realize_structural_sector_bound_explanation</code><span aria-hidden="true"> · </span><code>unprojected_density_mode_structure_factor_quotient_realizes_source_structural_sector_bound_explanation</code><span aria-hidden="true"> · </span><code>variational_spectrum_realizes_shared_momentum_bound</code><span aria-hidden="true"> · </span><code>variational_spectrum_exhibits_nonvacuous_shared_momentum_bound</code><span aria-hidden="true"> · </span><code>variational_spectrum_realizes_structural_sector_bound_explanation</code><span aria-hidden="true"> · </span><code>spectrum_and_structure_factor_establish_phonon_roton_interpretation</code><span aria-hidden="true"> · </span><code>localized_packets_establish_dilute_excitation_picture</code><span aria-hidden="true"> · </span><code>dilute_bose_calculation_establishes_low_temperature_thermodynamics</code><span aria-hidden="true"> · </span><code>moving_excitation_calculation_establishes_two_fluid_description</code><span aria-hidden="true"> · </span><code>the_two_fluid_result_retains_the_printed_density_response_boundary</code><span aria-hidden="true"> · </span><code>continuity_failure_establishes_need_for_backflow</code><span aria-hidden="true"> · </span><code>impurity_backflow_establishes_effective_mass_estimate</code><span aria-hidden="true"> · </span><code>variational_upper_bound_does_not_supply_exact_sector_energy_value</code><span aria-hidden="true"> · </span><code>vacuous_feynman_calculations_do_not_establish_the_physics</code><span aria-hidden="true"> · </span><code>variational_model_inputs_establish_shared_grounding</code><span aria-hidden="true"> · </span><code>established_spectrum_and_model_inputs_establish_grounded_shared_bound</code><span aria-hidden="true"> · </span><code>local_spectrum_establishes_grounded_shared_bound</code><span aria-hidden="true"> · </span><code>grounded_feynman_bound_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>all_routes_establish_complete_scoped_result</code><span aria-hidden="true"> · </span><code>complete_result_retains_variational_upper_bound</code><span aria-hidden="true"> · </span><code>complete_result_retains_trial_failure_and_backflow_obligation</code><span aria-hidden="true"> · </span><code>complete_result_retains_expectation_and_impurity_discrepancy</code><span aria-hidden="true"> · </span><code>complete_result_retains_epistemic_scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (17)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>variational_spectrum_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>phonon_roton_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>multiple_excitation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>thermodynamic_result_retains_equations_twenty_five_and_twenty_six_formula_package</code><span aria-hidden="true"> · </span><code>thermodynamic_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>two_fluid_result_retains_equations_thirty_nine_through_forty_three_formula_package</code><span aria-hidden="true"> · </span><code>two_fluid_result_atom_retains_the_printed_density_response_boundary</code><span aria-hidden="true"> · </span><code>two_fluid_result_atom_retains_shared_phase_winding_circulation</code><span aria-hidden="true"> · </span><code>two_fluid_result_atom_retains_nonzero_permanent_ring_circulation</code><span aria-hidden="true"> · </span><code>two_fluid_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>backflow_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>impurity_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>qualified_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_scoped_result_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (12)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>thermodynamic_and_two_fluid_routes_expose_printed_formula_packages</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>variational_result_retains_physical_ansatz</code><span aria-hidden="true"> · </span><code>thermodynamics_retains_controlled_approximation</code><span aria-hidden="true"> · </span><code>two_fluid_result_retains_interpretive_step</code><span aria-hidden="true"> · </span><code>complete_result_retains_open_obligations</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (20)</h3>
+            <p class="identifier-run"><code>excitedStateAnsatz</code><span aria-hidden="true"> · </span><code>feynmanVariationalCalculation</code><span aria-hidden="true"> · </span><code>establishedVariationalSpectrum</code><span aria-hidden="true"> · </span><code>spectrumInterpretationCalculation</code><span aria-hidden="true"> · </span><code>establishedPhononRotonInterpretation</code><span aria-hidden="true"> · </span><code>multipleExcitationCalculation</code><span aria-hidden="true"> · </span><code>establishedDiluteExcitationPicture</code><span aria-hidden="true"> · </span><code>thermodynamicCalculation</code><span aria-hidden="true"> · </span><code>establishedLowTemperatureThermodynamics</code><span aria-hidden="true"> · </span><code>thermodynamicFormulaPackage</code><span aria-hidden="true"> · </span><code>movingFluidCalculation</code><span aria-hidden="true"> · </span><code>establishedTwoFluidDescription</code><span aria-hidden="true"> · </span><code>movingFluidFormulaPackage</code><span aria-hidden="true"> · </span><code>currentConservationDiagnosis</code><span aria-hidden="true"> · </span><code>establishedNeedForBackflow</code><span aria-hidden="true"> · </span><code>impurityTrialSetup</code><span aria-hidden="true"> · </span><code>impurityCalculation</code><span aria-hidden="true"> · </span><code>establishedImpurityMassEstimate</code><span aria-hidden="true"> · </span><code>qualifiedScope</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (20)</h3>
+            <p class="identifier-run"><code>ansatz</code><span aria-hidden="true"> · </span><code>variationalCalculation</code><span aria-hidden="true"> · </span><code>variationalSpectrum</code><span aria-hidden="true"> · </span><code>spectrumInterpretation</code><span aria-hidden="true"> · </span><code>phononRotonResult</code><span aria-hidden="true"> · </span><code>multipleCalculation</code><span aria-hidden="true"> · </span><code>dilutePicture</code><span aria-hidden="true"> · </span><code>thermodynamicCalculation</code><span aria-hidden="true"> · </span><code>thermodynamicResult</code><span aria-hidden="true"> · </span><code>thermodynamicFormula</code><span aria-hidden="true"> · </span><code>movingFluidCalculation</code><span aria-hidden="true"> · </span><code>twoFluidResult</code><span aria-hidden="true"> · </span><code>movingFluidFormula</code><span aria-hidden="true"> · </span><code>currentDiagnosis</code><span aria-hidden="true"> · </span><code>backflowResult</code><span aria-hidden="true"> · </span><code>impuritySetup</code><span aria-hidden="true"> · </span><code>impurityCalculation</code><span aria-hidden="true"> · </span><code>impurityResult</code><span aria-hidden="true"> · </span><code>scope</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (20)</h3>
+            <p class="identifier-run"><code>stateExcitedStateAnsatz</code><span aria-hidden="true"> · </span><code>calculateVariationalSpectrum</code><span aria-hidden="true"> · </span><code>deriveVariationalSpectrum</code><span aria-hidden="true"> · </span><code>calculateSpectrumInterpretation</code><span aria-hidden="true"> · </span><code>derivePhononRotonInterpretation</code><span aria-hidden="true"> · </span><code>calculateMultipleExcitations</code><span aria-hidden="true"> · </span><code>deriveDiluteExcitationPicture</code><span aria-hidden="true"> · </span><code>calculateThermodynamics</code><span aria-hidden="true"> · </span><code>deriveLowTemperatureThermodynamics</code><span aria-hidden="true"> · </span><code>retainThermodynamicFormulaPackage</code><span aria-hidden="true"> · </span><code>calculateMovingFluid</code><span aria-hidden="true"> · </span><code>deriveTwoFluidDescription</code><span aria-hidden="true"> · </span><code>retainMovingFluidFormulaPackage</code><span aria-hidden="true"> · </span><code>diagnoseCurrentConservation</code><span aria-hidden="true"> · </span><code>deriveNeedForBackflow</code><span aria-hidden="true"> · </span><code>stateImpurityTrial</code><span aria-hidden="true"> · </span><code>calculateImpurityMass</code><span aria-hidden="true"> · </span><code>deriveImpurityMass</code><span aria-hidden="true"> · </span><code>retainQualifiedScope</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (9)</h3>
+            <p class="identifier-run"><code>variationalSpectrum</code><span aria-hidden="true"> · </span><code>phononRotonInterpretation</code><span aria-hidden="true"> · </span><code>multipleExcitations</code><span aria-hidden="true"> · </span><code>lowTemperatureThermodynamics</code><span aria-hidden="true"> · </span><code>twoFluidDescription</code><span aria-hidden="true"> · </span><code>currentConservationAndBackflow</code><span aria-hidden="true"> · </span><code>impurityEffectiveMass</code><span aria-hidden="true"> · </span><code>qualifiedScope</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (9)</h3>
+            <p class="identifier-run"><code>densityModeVariationalUpperBound</code><span aria-hidden="true"> · </span><code>phononRotonStructureFactorInterpretation</code><span aria-hidden="true"> · </span><code>diluteInteractingBosonExcitations</code><span aria-hidden="true"> · </span><code>controlledLowTemperatureThermodynamics</code><span aria-hidden="true"> · </span><code>movingBackgroundAndTwoVelocityHydrodynamics</code><span aria-hidden="true"> · </span><code>continuityFailureAndReturnFlowObligation</code><span aria-hidden="true"> · </span><code>impurityBackflowMassEstimate</code><span aria-hidden="true"> · </span><code>limitationsAndNontransferScope</code><span aria-hidden="true"> · </span><code>completePaperAssessment</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="variationalSpectrum">
+        <h3 data-route-field="identifier"><code>variationalSpectrum</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>densityModeVariationalUpperBound</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateExcitedStateAnsatz</code>, <code>calculateVariationalSpectrum</code>, <code>deriveVariationalSpectrum</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>variationalSpectrum</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="phononRotonInterpretation">
+        <h3 data-route-field="identifier"><code>phononRotonInterpretation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>phononRotonStructureFactorInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>variationalSpectrum</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateSpectrumInterpretation</code>, <code>derivePhononRotonInterpretation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>phononRotonResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="multipleExcitations">
+        <h3 data-route-field="identifier"><code>multipleExcitations</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>diluteInteractingBosonExcitations</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>phononRotonInterpretation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateMultipleExcitations</code>, <code>deriveDiluteExcitationPicture</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>dilutePicture</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="lowTemperatureThermodynamics">
+        <h3 data-route-field="identifier"><code>lowTemperatureThermodynamics</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>controlledLowTemperatureThermodynamics</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>multipleExcitations</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateThermodynamics</code>, <code>deriveLowTemperatureThermodynamics</code>, <code>retainThermodynamicFormulaPackage</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>thermodynamicFormula</code>, <code>thermodynamicResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="twoFluidDescription">
+        <h3 data-route-field="identifier"><code>twoFluidDescription</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>movingBackgroundAndTwoVelocityHydrodynamics</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>lowTemperatureThermodynamics</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateMovingFluid</code>, <code>deriveTwoFluidDescription</code>, <code>retainMovingFluidFormulaPackage</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>movingFluidFormula</code>, <code>twoFluidResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="currentConservationAndBackflow">
+        <h3 data-route-field="identifier"><code>currentConservationAndBackflow</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>continuityFailureAndReturnFlowObligation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>twoFluidDescription</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>diagnoseCurrentConservation</code>, <code>deriveNeedForBackflow</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>backflowResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="impurityEffectiveMass">
+        <h3 data-route-field="identifier"><code>impurityEffectiveMass</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>impurityBackflowMassEstimate</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateImpurityTrial</code>, <code>calculateImpurityMass</code>, <code>deriveImpurityMass</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>impurityResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="qualifiedScope">
+        <h3 data-route-field="identifier"><code>qualifiedScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>limitationsAndNontransferScope</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>retainQualifiedScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scope</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeScopedResult">
+        <h3 data-route-field="identifier"><code>completeScopedResult</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>variationalSpectrum</code>, <code>phononRotonInterpretation</code>, <code>multipleExcitations</code>, <code>lowTemperatureThermodynamics</code>, <code>twoFluidDescription</code>, <code>currentConservationAndBackflow</code>, <code>impurityEffectiveMass</code>, <code>qualifiedScope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving equation (18)'s value-level structure-factor quotient, equations (25)-(26)'s thermodynamic formulas, equations (39)-(43)'s moving-fluid formulas, the separate variational inequality, momentum and temperature regimes, interpretive boundaries, and unresolved return-flow calculation.<div class="footer-files"><a href="../../PhysicsLogic/Papers/FeynmanTwoFluid1954.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/FeynmanTwoFluid1954/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/FeynmanTwoFluid1954/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-density-mode","label":"Ansatz: density mode","terms":["density-mode ansatz","density-mode state","plane-wave density mode"]},
+      {"target":"concept-bound","label":"Result: upper bound","terms":["variational spectrum","fixed-momentum upper bound","structure-factor quotient"]},
+      {"target":"concept-phonon-roton","label":"Interpretation: phonon and roton","terms":["phonon–roton interpretation","phonon-roton interpretation","roton minimum"]},
+      {"target":"concept-dilute","label":"Approximation: dilute excitations","terms":["dilute excitation picture","interacting bosons","multiple excitations"]},
+      {"target":"concept-thermo","label":"Result: thermodynamics","terms":["low-temperature thermodynamics","cubic phonon heat capacity","activated roton contribution"]},
+      {"target":"concept-two-fluid","label":"Description: two fluids","terms":["two-fluid description","two-velocity current","normal and superfluid"]},
+      {"target":"concept-return-flow","label":"Obligation: return flow","terms":["return-flow obligation","return flow","backflow"]},
+      {"target":"concept-impurity","label":"Estimate: impurity mass","terms":["impurity effective mass","helium-three mass estimate","six atomic mass units"]},
+      {"target":"concept-scope","label":"Scope: limitations","terms":["qualified scope","lambda-transition account","superconductivity analogy"]},
+      {"target":"concept-grounding","label":"Bridge: grounding","terms":["theory–world grounding","theory-world grounding","grounding premises"]},
+      {"target":"eq-ansatz","label":"Equation 1: trial state","terms":["selected momentum sector","center-of-mass momentum caveat"]},
+      {"target":"eq-variational","label":"Equation 2: energy bound","terms":["kinetic-energy numerator","structure factor"]},
+      {"target":"eq-phonon-roton","label":"Equation 3: spectrum regimes","terms":["exact phonon","gap discrepancy"]},
+      {"target":"eq-multiple","label":"Equation 4: packet spectrum","terms":["two-excitation state","high-momentum one-mode curve"]},
+      {"target":"eq-thermodynamics","label":"Equation 5: thermal behavior","terms":["Bose free energy","lambda point"]},
+      {"target":"eq-two-fluid","label":"Equation 6: current split","terms":["irrotational background flow","entropy transport"]},
+      {"target":"eq-backflow","label":"Equation 7: continuity test","terms":["current conservation","exact roton self-energy"]},
+      {"target":"eq-impurity","label":"Equation 8: mass estimate","terms":["helium-three impurity","surrounding backflow"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

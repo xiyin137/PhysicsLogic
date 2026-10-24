@@ -1,0 +1,464 @@
+ 1 rI    vs1cA. L REv1Ew                                               VOLUME 176, NUMBER                                                      10 DECEMBER 1968
+
+                               Spherical Model as the Limit of Infinite Spin Dimensionality
+                                                                               H. E. STANLKv
+                                   Lincoln Laboratory, ~ IrIassachusetts         Institute of Technology, Lexington, Massachusetts
+                                                                                       and
+                                                Physics Department,        University of California, Berkeley, Californiat
+                                                                           (Received 20 April 1968)
+
+
+                                   The Berlin-Kac spherical model (or "spherical approximation                              to the ising model" }
+
+                                                                   ~SM =   —J ~ p;pi&           with       Z u '= E
+
+                                                      is found to be equivalent      to the      ~     c   limit of the Hamiltonian
+                                                                           K(")= —J Z S.(") S;(")
+                                                                                       ( i7')
+                                              where S&(") are isotropically     interacting v-dimensional               classical spins.
+
+
+                               I. INTRODUCTION                                               Although it is perhaps not generally appreciated, it
+                                                                                             seems clear that K&"' reduces to the S= 2 Ising, classical
+
+  . .lHE Berlin-Kac
+ l'                  spherical model' has received con-
+                                                                                            planar, and classical Heisenberg models for v=1, 2,
+     siderable  attention,  particularly  because it is
+                 '
+exactly soluble, and because its solution has led to
+                                                                                             and 3, respectively.
+                                                                                               Here we argue that in the limit v~~, the free
+various ideas concerning the "mathematical mecha-
+                                                                                            energy of K&") approaches that of the spherical model.
+nism" of phase transitions. ' The spherical model (SM)
+                                                                                            This result is of particular current interest (besides
+Hamiltonian is
+                                                                                            the geometrical interpretation        it attaches to the
+                          g()SM       1j       N
+                                                                               (1a)
+                                                                                            spherical model) because of recent evidence~ that
+                                                                                            various "critical properties" of 3'.&"& are monotonic
+                                                                                            functions of v. Hence the critical properties of the
+where the energy of two parallel spins on sites4 i and is
+—                                                                                j          fairly realistic but hopelessly insoluble Heisenberg
+  Jv;;p, ;p; and the "spins" p, are continuous variables
+                                               ;                                            model (three-dimensional     spins) would appear to be
+subject only to the constraint                                                              bounded on one side by those of the Ising model (one-
+                                                                                            dimensional spins) and on the other by those of the
+                                    gj=l =
+                                       tsss        f('f.                                    spherical model (infinite-dimensional    spins) Moreover,
+                                                                                            the spherical model has in the past been interpreted as a
+                                                                                                                                                                  .
+Consider now the Hamiltonian'                                                               soluble approximation to the Ising model, whereas in
+                                     N
+                                                                                            fact the spherical model would appear to be a much
+                      g(&(v)   — rj' Q v .S (v) .S .(v)                        (2a)         better approximation to the more "realistic" Heisen-
+                                                                                            berg model.
+                  —
+where S,("&=Lot(j ), os(j ), ~ ~ ,                   . o„(j)]
+                                            are v-dim. en-
+sional vectors of magnitude v'~'. Thus the single con-                                                 II. EQUIVALENCE OF FREE ENERGIES
+straint of the spherical model is replaced by a set of N
+                                                                                                 The normalized               partition function corresponding        to
+constraints
+                                                                                           K~") 1s
+                  V
+
+
+                  Za-'(j) =v,                 j=1 2        ~ ~ ~
+                                                                   Ã           (2b)                               Qiv("&    (E) = Ztv("& (E) /ZN("& (0),
+                  n=l
+                                                                                           where
+       * Operated with support from the U. S. Air Force.
+      't
+         Present address.
+   For an interesting account of the background of the spherical                           Ztv("l      (E) =                        do.i(1) dos (1)
+model, first proposed by M. Kac in 1947, see M. Kac, Phys.
+Today 17, 40 (1964).
+     The exact solution for n. n. interactions is provided by T. H.                                           X   ~ ~
+                                                                                                                        da„(1) dot(2) dos(2)        ~ ~
+                                                                                                                                                          da„(X)
+Berlin and M. Kac, Phys. Rev. 86, 821 (1952), hereafter referred
+to as BK.
+   ' See, e.g. , M. I&ac and C. J. Thompson, Proc. Nat. Acad. Sci.
+SS, 676 {1966).
+   4The customarily considered "n.n. model" chooses v;;=1 if
+                                                                                                x II p(.—Z
+                                                                                                         n=l
+                                                                                                                        V
+
+
+                                                                                                                              .(j))i "p~~ Z.;; Z, (). (j))   V
+
+
+
+                                                                                                                                                            n=l
+              j
+sites i and are nearest neighbors and e;; =0 otherwise.
+   ' H. E. Stanley, Phys. Rev. Letters 20, 589 (1968).
+                                                                                I76        718
+                           SPHERICAL MODEL                                                       AS     LIMIT OF SPIN DIMENSIONALITY                                                      /19
+
+           J
+and E=— j21'tT. The I&r constraints are then represented                                                         The requirement that P(E, {t;})be stationary leads
+as                                                                                                             to the set of conditions
+N
+II&(
+j=1
+     —Z '(j))= II
+      n=1      j=]
+                           .                   N       g
+                                                       27K 1
+                                                                       im
+
+                                                                       —   i&x&
+                                                                                                               K=-'((~/~t ) Ll ~({tt})3) .                        i= 1, 2,     ",X       (12)
+                                                                                                               Proceeding in the customary                      fashion,   ~
+                                                                                                                                                                               we obtain the
+
+                                          Xexp{Kt L.                               Z ~ '(&') j} (S)
+                                                                                   n 1                                             E= 'X '-Q-D (E t)$-'
+and we obtain
+                      ( E )&v           co                   co
+                                                                                                                                                           = t,    &&a-
+Z&v&~&   (K) =                                 ~ ~ ~
+                                                                   d&r,       (1)   ~ ~
+                                                                                              d&r„($)                                  )&u(E, t, )
+                  I
+
+                      &2~i     j
+                               I
+
+
+
+
+                                                                                                                             t&,   =E 'g      -t&,   ;expl iq (r; —r;)).
+                                               Ck&. ~        dt~ exp(&                  E g t;)
+                                                                                                                  For a { d$-dimensional "hypercubical" (linear chain,
+                                                                                                               square, simple cubic, ~ ~ ) lattice with nonzero inter-
+          xlIe   p{—EZLt;&*;—';) (i) (j)} (6)                                                                  actions only between spins on nearest-neighbor   (n. n. )
+            n=1        tJ                                                                                      sites, 'Eq. (13) becomes
+   We next interchange the order of the do.„(j) and dt,
+integrations following the method used by BK' in                                                                                   2E= (I t, —2        g cos ] '),
+connection with their Eq. (C3). The do„( j) integra-                                                                                                   m    1
+
+tions then factorize, with the result                                                                          where the brackets indicate the "average"
+
+Z&v&"&(K)   = ( +.I
+                      (2mi
+                               N        a+ica
+
+                                           i'
+                                                   ~
+                                                 dtN   ~ ~
+                                                                   a+ico
+
+                                                                  cx
+                                                                                  dt~     ~
+                                                                                                                    &g&f   -&&)-   =' " / 0                 0
+                                                                                                                                                                d~~" ~@&i~-&& &»&
+
+                                   Xe~(.K+f;)P(E, {t;})], (7)                                                  The analogous expression determining the spherical
+
+where
+                                                                                                               model stationary point z, is Lcf. BK, Eq. (C23)                       ]
+                                                                                                                                    4E= (L», —         g                ]-'),
+I(K, {f,})=                                        do. (1)" &Eo.„(E)                                                                                   m~1
+                                                                                                                                                                cos&0                    (18)
+                                                                                                               thus t, =2@,.
+                                                                                                                 Next expand        F(E, {t,}) about the stationary points
+The evaluation of the integral in Eq. (8) is straight-
+forward, and we Gnd
+               I(E, {t;})= ( IK)""L&({t;})
+                                        3-'",                                                            (9)
+where t&&({f;})is the determinant of the quadratic form
+g;& (t;7'&;; t&;&) o„(i)o„(j)—On substituting      .
+                                               Eq. (9)                                                            ~ That the
+                                                                                                                              stationary values of all the variables i; are identical
+into Eq. (7), we finally obtain                                                                                is explained by E. Helfand and J. S. I anger, Phys. Rev. 160, 437
+                                                                                                                (196'I). These authors treated critical correlations (for T~T,)
+                                                              +'                                               in the Ising model and were thereby led to consider Eq. (10) for
+                      ( K &P f          &r&I
+                                               &v/s                                     a+i&xt
+                                                                                                               the case v=1. They remarked that the integrand of Kq. (10) for
+Z &&(K)=                                                                                                       the Ising model is stationary at {t.} (as indeed it is for alt values
+                  I
+
+                       27rip
+                      &,           E,   Kj                                                                     of v), but in their Kq. (2.14) they imply that the spherical-model
+                                                                                                               partition function is given, "except for some simple normalization
+                                                         )(exp{"»F(E, {t;}) , (10)                                   "
+                                                                                                               terms, by the value of the integrand evaluated at t, . We note
+with                                                                                                           that there appears to be no way of obtaining suitable "normali-
+                 P(E, {t;})=E                      g — in'({t;}).
+                                                             ft        -',                                     zation terms" such that the right-hand side of their Kq. (2. 14)
+                                                                                                               equals the left-hand side. One might imagine that they are
+                                                                                                               referring to a normalization term such as Z&v&"&(0) as given by
+                                                                                                               Kq. (23} of the present paper; however for the Ising model,
+                                                                                                               Z&v&'& (0) =1. fIncidentally,
+    s To apply   the BK "trick" to Eq. (6), we set
+                                                 N
+                               1 =expfXZ b, (~ Za„'(j)
+                                       j~l     n~l
+which is true for any values of the numbers b; because of the
+                                                                       r
+                                                                                        )g-                                                  it is in fact Eq. (23) when evaluated
+                                                                                                               not for v =1 but rather in the limit v-+ ~ which provides precisely
+                                                                                                               the required normalization for our                 ~~
+                                                                                                                                                                result, Eq. (27).g
+                                                                                                               Helfand and Langer were, to the best of our knowledge, the Grst
+                                                                                                               to apply saddle-point methods to integrals such as Eq. (10) . Such
+                                                                                                               integrals arose (in their work as well as in ours) from the idea of
+constraints (5). Fe choose f&; u[j=1, 2,         Ãg, where a is a                 =",                          expressing the Ising model partition function not as a sum but
+sufficiently large ositive real number that the quadratic form                                                 rather as an integral, an idea 6rst exploited (we believe) by
+Z;;f(t;+a)tt;; s;; o„(i)o„(j)is positive—de6nite. Finally, Eq. (7)                                              E. W. Montroll and T. H. Berlin, Commun. Pure Appl. Math.
+is obtained by the change of integration variable t; —+t;+u.                                                   4, 23 (1951).
+'720                                                                                  H.     E. STANLEY
+We then factor trF(K, {t,}) out of the integrand, calling                                            zero, for example, its leading term in 1/T would have
+the remaining integral                                                                               to be of order (1/T)" or smaller.
+       ( K )&V        a+too              a+i~                                                           (b) For the } 1)-dimensional linear-chain lattice we
+                                                                                                     can solve exactly for the free energy P&"& for arbitrary
+       E2s sj     aim    -a-im                  dt~       ~
+                                                              dt~
+                                                                                                     v without needing to consider an E-fold integration. We
+                                                                                                     Qn6
+X exp      —t g ( yp                         (t„—t.)(t                +
+                                                                    t, )—~            ~ ~
+                                                                                            . (20)      —4'"'=(1/)»L( K)' ""1'(l )I.ts-t(2 K)3
+           2.         ,„=q (Bt
+                             ~
+
+
+                                     Bt„~,                                                                                                                         (28)
+Thus, from Eq. (10),                                                                                 where I„(x) are the modified Bessel functions of the
+  lnZ&v&"&(K)     = s&rE ln(sr/K)+t F(K, {t, })'+1nR. (21)                                           first kind. Thus, on taking the limit v —+Do, we obtain
+
+   From Eq. (3), the limiting free energy lt                              &       &
+                                                                                       is related      PP&"— &   = —'+-', (1+16K') "'
+                                                                                                                     —,
+
+to Z&v&"& (E) by                                                                                                                — ln-', { 1+ (1+16K')'"j) (29)
+                                                                                                                                   —;
+
+       —pl(«&=—lim (t N) ' lnLZ&v&"&(K)/Ztv&"&(0) g, (22)
+                      v, N~rx&
+                                                                                                     which       is the same result     as obtained     by BK, Kq.
+                                                                                                     (C18). The fact that PM is explicitly        and rigorously
+where    p=(kT) ' and                                                                                                     P&"& for a                  lattice of
+                                                                                                     given by lim                    { 1]-dimensional
+                  Zti&"&         (0) = P(psr) "t'/pI'(-', p) g&v,                            (23)
+as is easily seen by the above methods. On using                                                                                                  v=1
+Stirling's asymptotic expansion of the I' function in
+Eq. (23) and then substituting Eqs. (21) and (23)
+into Eq. (22), we have
+  py&-&=    —— »2E+(1/X) F(K, {t,})
+                 —;     —;                                                                                                                        0=2
+                                                                      —'in'.
+                                                + lim (tN)
+                                                      u, N~rxs
+                                                                                             (24)
+
+The last term on the right-hand side of Eq. (24) can be
+                                             r
+shown to be zero. Now, F(K, {t,})=EKt, sing({t—     , })
+from Eq. (11), and
+           ink({t, })= 1n2++in st, 8;s —st;s          ~                       ~
+
+
+
+
+                     =E ln2+Efg(s. ),                                                        (25)
+where t, =2s, and
+
+                              —(inLs. —
+                      f~(s, ) =                  g        cosa&     j),                      (26)
+
+exactly as in BK, Eq. (C12) . We finally obtain
+         —PP& &= —',———' ln4K+2Ks, srfd(s, ),— (27)
+                                         ,
+which is precisely               BK, Eq. (C11).
+                                 III. DISCUSSION
+   The above argument (that the free energy of a
+system     of isotropically-interacting    v-dimensional
+                                                                                                        I'ro. i. Model of a linear chain of 1V v-dimensional classical
+classical spins approaches, in the limit v —+ ~, the free                                            spins interacting isotropically with one another via the Hamiltonian
+energy calculated by Berlin and Kac for the spherical                                                3C('). Each oval with j    at the top and n at the bottom represents
+                                                                                                     the Nth Cartesian component o„(j) (it=1, 2, ~ ~ ~, o) of the jth
+model) is supported by various other evidence, among                                                 spin S;&") (  j=1, 2, ~ ~ ~,N). The ovals interact with their (hori-
+which we mention the following:                                                                      zontal)'nearest neighbors via the exchange parameter      J   (shown
+                                                                                                     by heavy solid lines); they also "interact" with their (vertical)
+   (a) For all lattices the first 10 terms of the high-                                                                                —
+                                                                                                     mates via the cortstrosrtts S(o Z„po„'(t)) (as indicated by the
+temperature expansions of the susceptibility and free                                                thin-lined rectangles). If we now assume that there is also an
+                                                                                                     interaction between the scalar spina o„(E) and oo+i(1) (as
+energy of K&") agree, on taking the limit s — +~, with                                               indicated by the heavy dashed lines), then we obtain, in the
+those calculated for the spherical model. ' Thus, if the                                             limit v — +ac, an ¹pherical model whose thermodynamic func-
+                                                                                                     tions (according to Ref. 11) are identical with those of the or-
+last term on the right-hand side of Eq. (24) were not                                                dinary BK spherical model.
+    R. N. Lewis, in Asymptotic Solutions of D~gerential Equations
+and Their App/ications, edited by C. H. Wilcox (John Wiley R                                           9 The relevant     asymptotic expansion for modified Bessel
+Sons, Inc. , New York, 1964), p. 53 (also obtainable on request                                      functions of the first kind when both the argument and the order
+from the Courant Institute of Mathematical Sciences, iVew York                                       approach infinity is developed in G. N. Watson, Theory of Bessel
+University as NYU Research Report No. EM-197) (unpublished)                                     ).   Fttttcttols (Cambridge University Press, London, 1958), Chap. 8.
+176                SPHERICAL MOD EL AS LIMIT OF SPIN DIM ENSIONALIT Y                                                              721
+
+course proves nothing about $27- and L3]-dimensional                 the 6rst 10 or so terms of the expansions available~ for
+lattices. "                                                          general  v is misleading or spurious.
+                                                                                                               "
+    (c) We can present an intuitive explanation of our                  (b) An asymptotic expansion of the free energy for
+result based upon a recent theorem that the thermo-                  large v might provide a good approximation          to the
+dynamic functions of all "m-spherical" models are                    Heisenberg model (v=3), and could provide some
+equal to those of the BK spherical model.               "
+                                                     Here            insight into various (as yet unsolved) problems for
+"m-spherical model" refers to a model in which the                   systems of two- and three-dimensional          spins such —
+full set of lattice sites is partitioned into nz distinct            as the question of whether there exists any sort of
+subsets (or "sublattices") R Ln=1, 2,         ~, rN] with
+                                                   ~                 "phase transition'"4 for } 2$-dimensional lattices when
+Xy, K2,    ~
+               -,
+                K sites belonging to each sublattice.                v is small Lapart from the conventional    (MAO) transi-
+With each lattice site is associated a scalar spin p,;,              tion for»= 17. A treatment of some of the effects found
+and with each sublattice R is associated the con-                    when v is large but not infinite has been carried out very
+straint                                                              recently by Helfand.     "
+                                                                                      ACKNOWLEDGMENTS
+                                                                        I wish to thank Professor Norman Bleistein, Dr.
+                                                                     Eugene Helfand, and Dr. Thomas A. Kaplan for
+The theorem then states that providing the number of                 valuable advice and stimulating discussions. I have also
+sites belonging to each sublattice tends to ininity                  benefited from comments by several workers who
+(i.e., K —+eo for rr=i, 2, ~, m), we recover the
+                                  ~
+                                                                     attended the statistical-mechanics     meeting of the
+thermodynamic functions of the ordinary BK spherical                 Belfer School of Science, where I presented some of
+model (or 1-spherical model). Now the sublattices                    the above results. Thanks are also due to Dr. Herbert
+need not be contiguous, as illustrated for the case of
+the linear-chain lattice in Fig. 1. Here the thin-lined
+                                                                     j. Zeiger and Dr. Marvin M. Litvak for their encourage-
+                                                                     ment and support throughout the course of this work.
+rectangles enclose each "sublattice"
+                        =
+                                             8,
+                                             where +=1,              The point made in the Appendix arose from remarks of
+2, ~ ~ ~, 1V (i.e., m—1V here) and. each sublattice is               E. Helfand. Finally, I wish to thank Professors Mark
+composed of scalar "spins" o (n) (I=1, 2, ~ ~ &).
+                    &
+                                                          ~
+                                                                     Kac and Robert M. Mazo for a critical reading of the
+If we assume that each heavy solid line as well as the               manuscript.
+heavy dashed line represents a n. n. interaction, then
+the theorem will apply in the limit as p —  + ~. Now our                    APPENDIX: INABILITY TO RULE OUT
+model Hamiltonian Kt:"~ is obtained by breaking all                           DISCONTINUOUS BEHAVIOR OF
+the dashed lines which, for n. n. exchange interactions,                            CRITICAL INDICES
+represents an energy change of order 1/X, so that one                     The above argument that
+might expect that the theorem would continue to hold.
+   In conclusion, we should like to supplement the
+                                                                                        lim{P&" (T) }   =P"(T)                    (A1)
+remarks made in Sec. I concerning why our result may
+                                                                     is valid only for T&T„ therefore the same argument
+prove to be of some utility.
+                                                                     cannot be used to prove that, e.g. ,
+   (a) A knowledge of the properties of the model
+Hamiltonian 3C("& in the limit v — + ~ provides one with                                 limen&"&} =nsM            (A2)
+                        "
+an "anchor point, since K('") is not soluble for other
+values of     (except for the linear chain lattice and.
+               &
+                                                          —             '3Hitherto the most convincing counterargument      to these
+                                                                     "charges" was that the 10-15 available terms for the [2$-dimen-
+for L2j-dimensional     lattices, provided that v= 1) .              sional Ising model appeared to extrapolate to the exact critical
+For example, various approximation techniques (such                  values. Thus the availability of 100 terms for both [2]- and
+as extrapolation from high-temperature        expansions,            [3g-dimensional lattices for v= ~ would seem to considerably
+                                                                     strengthen the argument based upon v=1 only. Moreover, the
+Green's-function    decoupling schemes, etc. ) can be                form of the various thermodynamic         functions at the critical
+"tested" on the spherical model, for which the exact                 temperature has alw'ays been open to question, since there is no
+values of the various critical properties are known.                 Grm evidence supporting        the commonly-assumed     "power-law"
+                                                                     divergences (for example, it has not been rigorously proved, even
+It is also feasible to calculate numerically 100 terms               for the [3g-dimensional Ising model, that the susceptibility
+in the various expansions for the spherical model, and               diverges with a simple power law, let alone that the "critical
+the fact that the correct values for the various critical            exponent" yo& is 5/4). For v= ~ one can see that the suscep-
+                                                                     tibility for [3$-dimensional lattices does diverge with a power
+properties are indicated" tends to discredit the fre-                law, and that y&"&=2. Furthermore, the estimated values of y&')
+quently made charges that the regularity observed in                 for other values of v are very nearly given by the smoothly-varing
+                                                                     function y&"& = 1+tanh[ —,', (& +3) $.
+   "A more detailed treatment of the linear chain is presented          '4 Indeed, since for p&1 the spontaneous magnetization is zero
+in H. E. Stanley, Proceedings of the International Conference on     for all temperatures T)0, the phase transitions for two-dimen-
+Statistical Mechanics (to be published in J. Phys. Soc. Japan).      sional lattices indicated by high-temperature      expansions would
+  "G.    V. Bettoney and R. M. Mazo (unpublished). I wish to         have to be to a low-temperature phase [see, e.g. , H. E. Stanley
+thank Professor M. E. Fisher for calling this work to my attention   and T. A. Kaplan, Phys. Rev. Letters 17, 913 (1966) $ with no
+and Professor Robert M. Mazo for sending me an unpublished           in6nite-range order M, yet with sufhcient long-range order that
+report.                                                              x diverges   to in6nity.
+  "H. E. Stanley (unpublished)    and Ref. 10.                          n E. Helfand (to be published).
+722                                                  H.   E. STANLE V
+for the sequence of specific heat exponents n&"'. The                  Although the terms in the various high-temperature
+reason is of course that the "critical indices" (such               expansions would have to depart from their apparently
+as a&"&) are defined as the T +T, —
+                                  limit of certain func-            smooth variation with s at some order if the critical
+tionals f/&"&(T)$, and we cannot rule out the possi-                indices were to behave discontinuously as a function of
+bility that                                                         v, the fact that there is absolutely no indication of this
+            lim{ limftg&"&(T)/IN limfLP (T)). (A3)                  through order 1/T" does not prove anything one way
+                                                                    or the other.
+
+
+PHYSI CAL REVIEW                                 VOLUME 176, NUMBER                 2                     10 DECEMBER 1968
+
+                                  Magnetic Structures of Er, o, and Y1,0, $
+                          R. M. MOON, W. C. KOEHLER) H R CHILDs AND L I RAUBENHEIMER*
+                             Solid State Division, Oak Ridge National Laboratory, Oak Ridge, Tennessee
+                                                      (Received 21 June 1968)
+
+               The magnetic structures of Er20& and Yb203 have been determined by analysis of neutron diffraction data
+            on powders and single crystals. Noncollinear antiferromagnetic structures were found, with the moment
+            direction related to the local symmetry axis. For Ersoq, the moment on the Cs site is (5.36+0.08) pa and at
+            the Ca; site the moment is (6.06&0.23)ps. For Ybsor, the corresponding moments are (1.86+0.06) pe
+            and (1.05&0.06) pe. The Weel points are 3.4'K for Erst and 2.3'K for YbqOq. Calculations oi the dipole-
+            dipole energies for the observed structures indicate that the dipole forces are not sufhcient to explain the
+            structures. The dependence of the long-range magnetic order on the reduced temperature is the same in
+            both. systems. Good agreement with this temperature dependence was obtained by assuming a biquadratic
+            exchange interaction and making a simple molecular-field approximation.
+
+                  I. INTRODUCTION                                  is superexchange the interatomic exchange constants
+    &HE rare-earth oxides form an interesting class of              are related to the rare-earth-oxygen overlap integrals.
+&
+ . - magnetic materials because of their weak magnetic
+interactions. For    example, the Neel points of Kr203
+                                                                   But as the degree of magnetic order increases, these
+                                                                   overlap integrals may change because the rare-earth
+and Yb203 are 3.4 and 2.3'K, respectively. These                   ground state is changing. Thus the interatomic ex-
+temperatures are low enough that the magnetic dipole                change parameters are not constant, but become func-
+interaction must be considered a possible cause of the             tions of temperature. Applied fields can also change the
+magnetic order. One of the objectives of this investiga-           degree of admixture of the crystal-field states. This
+tion was to evaluate the importance of the dipole                  effect, in addition to the weak magnetic interaction,
+interaction by deducing the magnetic structure from                means that the magnetic structures can be easily
+                                                                   inQuenced by applied fields. As an additional com-
+neutron diffraction data, calculating the dipolar inter-
+action energy of this structure, and comparing the                 plication, we will see that there is some evidence indicat-
+result with the observed Neel temperature. Another                 ing that biquadratic exchange may be important.
+                                                                      Neutron diffraction studies have been made on single
+implication of a low Neel point is that the magnetic
+interaction, whatever its origin, is a small perturbation          crystals and powders of Er203 and Yb&03. The expected
+compared to the crystal-field interaction. The low-                complex nature of the temperature and Geld dependence
+temperature magnetic properties, therefore, should be              of the magnetic structures has been fully realized.
+                                                                      These materials all have the bixbyite' structure.
+strongly inQuenced by the crystal field. If the magnetic
+interaction is very weak compared to the energy of the             There are 32 rare-earth ions and 48 oxygens in a cubic
+                                                                   unit cell with lattice constant of about 10.5 A. The
+first excited crystal-field level, the ordered moment
+should be a property of the crystal-field ground state.            space group is Ia3 —T&~. Twenty-four of the rare
+A somewhat stronger magnetic interaction will mix the
+                                                                   earths are on sites with twofold rotational symmetry
+crystal-field states, as discussed by Bleaney, ' leading            (Cs), and eight are on sites with threefold rotary
+to a new ground state with a moment that is a function             inversion symmetry       (Cs;). There is one adjustable
+of the strength of the magnetic interaction.                       position parameter for the Cg sites, none for the C3;
+   The intermediate case, in which the ground-state                sites, and three for the oxygen sites. The oxygen co-
+wave function is dependent on the strength of the                  ordination around the two rare-earth sites is shown in
+magnetic interaction, can lead to unusual magnetic                 Fig. 1. For the C2 site, the oxygens fall almost on the
+behavior as a function of temperature and applied                  corners of a cube with the rare earth at the center and
+field. For example, if the dominant coupling mechanism             with two missing oxygens along a face diagonal. The
+                                                                   twofold axis is perpendicular to this face diagonal. One
+  1' Research sponsored by the U. S. Atomic Energy Commission
+                                                                   of the symmetry elements of the space group is the
+under contract with the Union Carbide Corporation.
+  * Present address: Atomic Energy Board, Pretoria Tvl. ,          body-centered translation, so that there are two C2
+Republic of South Africa.
+    'B. Bleaney, Proc. Roy. Soc. (London) A276, 19 (1963).            ' L. Pauling and M. D. Shappell,    Z. Kiist. 75, 128 (1930).
+

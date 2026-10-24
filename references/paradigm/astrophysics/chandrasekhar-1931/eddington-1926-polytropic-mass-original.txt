@@ -1,0 +1,253 @@
+                                                           CHAPTER             1V
+
+                                       POLYTROPIC                       GAS        SPHERES
+
+    54. We shall consider the equilibrium        of an isolated mass of gas held
+together by its own gravitational    attraction.      In the absence of rotation
+or other disturbing   causes the mass will settle down into a distribution
+with spherical    symmetry.   In view of the intended          application of the
+results, such a gas sphere will be referred to as a “‘star.”’
+        At any        point     in a fluid        in equilibrium              there         is a hydrostatic          pressure           P,
+the     same         in all directions.              If any        closed      surface         is drawn         in the       fluid     the
+reaction         of the        fluid    outside          the     surface       on     the     fluid    within       consists          of a
+force       P per       unit    area     along       the       inward       normal;           and     for   equilibrium              these
+surface        forces       must       balance       the       body      forces       such      as gravitation              acting      on
+the     interior.
+     Let p be the density at any point and g the acceleration of gravity.
+Since there is spherical symmetry P, p and g will depend only on the
+distance r from the centre.
+        The    gravitational             force     at      r is due        entirely         to the      mass     M,    interior          to
+r, since       the     symmetrical           shell       outside        r exerts       no resultant            attraction            in its
+interior.           Hence
+                                                          OP SARE NE Cece Baek aE Ree                                 Pee (54-1),
+where G is the constant of gravitation 6-66 . 10-° in c.4@.s. units. Also if
+¢ is the gravitational potential, we have by definition
+                                                           Ore                  as     ccs a totelnialnsine      sien Fs p.0i9 (54-2).
+
+        The first condition                  to be satisfied                    is the well-known                     hydrostatic
+equation
+                                                           DN ee ESTING | ae REP                        CERT Cece Cee (54-3),
+expressing the increase of pressure as we descend in a column of fluid.
+    From (54-2) and (54-3)
+                                                               WL Be DAD ESLOS po eahac ted cewaealdte's (54-4),
+
+     A second condition                     is given by Poisson’s                           equation        in the theory                of
+attractions
+
+which for spherical symmetry                               takes the form
+                                                     2
+                                                  Up             2dp_             eden:
+                                                  dr?            r dr
+
+   55. We have now two relations (54-4) and (54-6) between the three
+unknown functions of r, namely, P, p, ¢. For further progress a third
+80                      POLYTROPIC        GAS    SPHERES
+
+
+relation is necessary. The search for this will lead us far into the study of
+the thermodynamics       of the star. In this Chapter we content ourselves
+with laying down an arbitrary connection between P and p and tracing
+the consequences.      In general, whether the gas is perfect or imperfect,
+any value of the pressure can be made to correspond to given density
+by assigning an appropriate       temperature;     our procedure thus amounts
+to imposing a particular temperature        distribution  on the star. This will
+only correspond to possible actual conditions if the temperature distribu-
+tion is such that it can maintain itself automatically.
+     The third relation is taken to be of the form
+                                     BESS DY. Uouad ag tage to              (55-1),
+where « and y are disposable constants.       By taking different values of y
+a variety of temperature    distributions    are brought under survey, and
+among these the actual distribution       or one closely approximating   to it
+will be included.
+    When the equation (55-1) is obeyed the distribution is called polytropic.
+    By differentiation, we have
+                              dP = yxp’— dp,
+Hence by (54-4)
+                              yxp’* dp = dg,
+and on integration
+                         eat       KpY-1 = } + const:       &.2¥--2. eee    (55-2).
+
+    The zero from which the gravitation potential ¢ is measured, is arbitrary.
+The usual convention is to make ¢ vanish at an infinite distance from all
+matter.  But in this subject it is more convenient to take the zero of ¢ at
+the boundary of the star; the additive constant in (55-2) is then zero.
+Write
+                                   of SUE Tn       ceded          ee        (55-3)
+Then by (55-2)
+                               p     icia APsl
+                                          Sl),       ites                  (55-41),
+
+and                                euiibs
+                                   per Wis Peichaceitee ae                 (55-42),
+
+      Equation (54-6) accordingly becomes
+                            Dp
+                            Be       2dd | oan —
+                                     eh + ard ==: () PPC Yeye ee oe (55-5),
+                                          4nG
+where                            tayee iin + Ix}
+
+    The procedure will consist in solving this differential equation so as to
+determine ¢ as a function of r. Then p and P are found by (55-41) and
+(55-42). In order to standardise the solution we introduce two new variables
+                                             POLYTROPIC              GAS         SPHERES                                                 81
+
+
+u and z proportional                      respectively          to d and r. Let 4, be the value of ¢ at
+the centre, and let
+                                             db = dot,             r=      zlaaby?          tea            Mee:              (55-7).
+On substituting                  in (55-5) we obtain
+                                            du     2du                                                                        .
+                                            Fer      cp                    piaathy              eee               ven        (55:8),
+
+with        the   central         conditions
+                                        ee                du/dz      = 0, when             z = 0.
+
+The change of variables from 4, r to u, z is merely a change of units
+introduced in order to bring the differential equation and its limiting con-
+ditions to a standard form. The condition du/dz = 0 at the centre follows
+from the vanishing there of g = — dd/dr.
+
+    56. The equation    (55-8) can be solved without    quadratures  when
+n = 0, 1 or 5 (§ 61). For other values of n we obtain a start by assuming
+that for small values of z, uw can be expanded in an infinite series which
+will run
+                                             u = 1 — 427 + agz® + ayz* +...
+determining the coefficients so as to satisfy (55-8). This will not carry the
+solution very far, since it will presently diverge. But beginning with the
+values of wu and du/dz at a point conveniently reached by the series we can
+now carry the solution step by step outwards through the star by quad-
+ratures. When w becomes zero the density vanishes, so that the boundary
+of the star is indicated.
+       Extensive         tables          of the     solution      for      a number         of values         of n have            been
+calculated          by      R.     Emden*.           We     select      here       three     of the        tables     which         will
+ultimately          concern             us most.      The      values      of z, wu, du/dz           are    the     direct      result
+of quadratures;                  the    remaining         columns          are     calculated         from        these      and    are
+required          for various            applications.
+    The successive columns give the following physical quantities, ex-
+pressed in each case in terms of a unit which will depend on the star
+considered—
+       1,    Distance            from     centre.
+     2. Gravitation potential.                           Temperature              (for a perfect gas of constant
+        molecular weight).
+             Density.
+             Pressure.
+    ee Ae
+             Acceleration of gravity.
+             Reciprocal of mean density interior to the point considered.
+             Mass interior to the point considered.
+                                   * Gaskugeln (Teubner,                1907), Chapter          v.
+82                           POLYTROPIC                     GAS     SPHERES
+
+
+     Equations (55-41) and (55-42) show that for different points in the same
+star    px ¢" and   Pxpda g"+1. Hence
+                  b/bo = U,     p/po = u*,     EEE erie       eee     (56-1).
+Thus columns 2, 3, 4 of the tables give the potential, density                                       and pressure
+in terms of the central potential, density and pressure*.
+
+                                       Polytropic            Solutions.
+                                                   Table       4.
+                                        (n=2,                y=     1:5.)
+       z            U          un                     This              —dufdz          —zdz/3du         —z*dufdz    |
+
+
+     0-00      1-:00000    1-00000                 1-00000              -00000            1-0000           -0000
+     0-25       -98969       -97950                 -96940              -08247            1-:0105          “0052
+     0-50       °95937       -92040                 *88302              -15865            1-0750           -0388
+     0:75       -91128      *83042                  -75675              -22386            1-:1168          -1259
+     1-00       *84864      -72018                  -61117              °27453            1-2142           +2745
+     1-25       °77533    * -60114                  -46609              *30937            1:3468           *4834
+     1-50       -69531      -48346                  -33615              *32825            1-5232           -7386
+     1:75       -61238      *37501                  -22965              -33307            1:7514          1-0200
+     2-00       *52974      -28062                  -14866              -32640            2-0425          1:3056
+     2-50       *37463      *14035                  -05258              *29023            2°8713          1-:8140
+     3-00       -24166      -05840                  -01411              -24067            4:1550         2-1660
+     3°50       °13379      -01790                  -002395             -19169            6:0863         2-3482
+     4:00       -04866      -002368                 “000115             -15040            8-8653         2-4064
+     4:25       -01326      -000176                 -000002             -13346           10-615          2-4106
+     4-3518)    -00000      -000000                 -000000             °12729          11-396           2-4107
+
+
+                                             Table 5.
+                                       (n = 2°5, y= 1-4.)
+
+       z            u          un                    ynrt               —dufdz          —2zdz/3du        —2*dul/dz
+
+
+     0-00      1-:00000    1-00000                 1-00000              -00000            1-0000           -0000
+     0-25       ‘98971      -97450                  -96447              -08226            1:0130           -0051
+     0:50       -95961      -90202                  -86560              -15676            1:0632           -0392
+     0-75       °91242      -79520                  °72555              -21798            1-1469           -1226
+     1-00       -85196      *66997                  -57079              -26282            1:2683           -2628
+     1-25       *78246      -54156                  *42375              -29036            1-4350           *4537
+     1-50       -70809       -42192                 *29876              -30213            1-6549           -6798
+     1:75       -63246      *31811                  -20119              -29532            1-9753           “9044
+     2-00       -55961       *23428                 aa RSA!             -28614            2-3298          1-1446
+     2-50       -42473       -11756                 -04993              -25080            3°3227          1:5675
+     3°00       -31000       -05351                 -01659              -20793            4-8093          1-8714
+     3:50       -21752       -02207                 -004800             -16783            6:9517         2-0560
+     4-00       -14300       -007733                -001106             -13445            9-9170         2-1512
+     4-50       -08263       -001963                -000162             -10813           10-539          2-1896
+     5-00       -03384       -000211                -000007             -08796           18-948          2-1990
+     5:4172;    -00000       -000000                -000000             -07500          24-076           2-2010
+
+    * In this Chapter     we denote      central      values        by the   suffix   0; elsewhere     in the book
+the suffix ¢ is generally   used.
+                                     POLYTROPIC                    GAS       SPHERES                                                      83
+
+
+
+                                                        Table        6.
+
+                                               pane           11-3333)
+      z                u               un                    Tha                      —dufdz          —zd2z/3du           —22 dul/dz
+
+
+  0-00          1-00000         1-00000                 1-00000                       -00000               1-0000              -0000
+  0-25             *98975            -96960              -95966                       -08204               1-0158              ‘0051
+  0-50             *95987            *88436              -84886                       *15495               1:0756              ‘0387
+  0-75             “91355            -76242              -69650                       -21270               1-1754              -1196
+  1-00             *85505            -62513              -53451                       -25219               1-3218              *2522
+  1-25             *78897            -49111              “38747                       -27370               1-5224              -4276
+  1-50              -71948           -37244              -26797                       -27993               1-7862              6298
+  1-75              -64996           -27458              -17847                       -27460               2-1243              *8410
+  2-00              -58282           -19796              -11538                       -26149               2-5495          1-0450
+  2-50              -46109           -09803              -04520                       -22396               3°7210          1-3994
+  3°00              *35921           -04635              -01665                       -18393               5-4370             1-6553
+  3°50              -27629           -02109              -005828                      -14859               7:8697             1-8203
+  4-00              -20942           -009185             -001923                      -11998           11-113                 OU      O
+  4-50              *15529           -003746             -000582                      -09748           15:387                 1-:9740
+  5-00              PREELO           -001371             -000152                      -08003           20-826              2-0007
+  6-00              -04411           -000086             “000004                      -05599           35-720              2-0156
+  6-80              -00471           -000001             -000000                      -04360           51-987              2:0161
+  6-9011}           -00000           -000000             -000000                      -04231           54-360                 2-0150
+
+
+
+     57. Usually our problem will take the form of finding the internal
+distribution of density and pressure in a star of assigned mass and radius
+(or mean density). Thus the known data will be the mass M and radius
+R (or mean density p,,) together with the parameter n (or y) defining the
+assumed law of dependence of pressure on density. We have therefore
+to find expressions in terms of M and R.
+       Since       the boundary          of the star          is indicated                by u = 0, we have
+
+                               oN           Cad Ba           GM = (— r2ddidr)                         ji          ineseenes (57-11).
+Let                            R'=          (Z)ux0»           M’ = (= z*du/dz)y—
+
+The       values       of R’   and      M’      will    be     found             in     the    last        line     of each        table.
+Then       by      (55-7)
+                               pi care                 ee mae A 5Res FES oi
+                                                                         Y   /
+                                                                                                                           (57-2),
+                               R'           aby?” -1)                    M’             apy?” —3)
+                               GM        R’
+whence                         MR                  do
+                                                                                                           ed           at (57-3).
+                               (ar)               R' n—3im Le et {(n ai 1)Kj}|
+                                MM’              =)                “2 ae                 4nG@/
+Thus ¢, and « can be found from the given data, and the values of p) and
+P, are obtained from (55-41) and (55-42).
+                                                                                                                                   6-2
+

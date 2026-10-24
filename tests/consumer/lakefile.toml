@@ -1,0 +1,11 @@
+name = "PhysicsLogicConsumer"
+version = "0.1.0"
+defaultTargets = ["PhysicsLogicConsumer"]
+packagesDir = "../library/.lake/packages"
+
+[[require]]
+name = "PhysicsLogic"
+path = "../library"
+
+[[lean_lib]]
+name = "PhysicsLogicConsumer"

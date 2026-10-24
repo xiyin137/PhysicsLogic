@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Parker's 1969 particle-creation paper.">
+  <title>Quantized Fields and Particle Creation in Expanding Universes. I — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 131</span></div>
+      <p class="kicker">Formal reconstruction · canonical propagation, scalar statistics, Bogoliubov mixing, pair creation, infinite-volume representations, adiabatic invariance, particle definition, radiation and dust no-creation regimes, statically bounded conformal frequency preservation, qualified arbitrary-expansion extension, heuristic feedback, and a qualified present-epoch estimate</p>
+      <h1>Quantized Fields and Particle Creation in Expanding Universes. I</h1>
+      <p class="subtitle">How an expanding external geometry turns mode mixing into a particle concept—and where interpretation, approximation, and cosmological expectation enter</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Leonard Parker</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Parker1969</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">For a neutral scalar field on an expanding Euclidean three-space treated as an external metric, a supplied mode calculation propagates the bosonic canonical relations and redshifts physical momentum. Continuity across the static limit then selects scalar boson statistics. A separate Bogoliubov calculation gives nonzero negative-frequency mixing, a positive number expectation equal to the mixing norm, vacuum persistence, opposite-momentum pairs, stimulation, and density; an explicit interpretation premise is still required to call that occupation produced particles. Positive density separates the initial and later infinite-volume vacuum representations. Independently, an imported oscillator result makes mode occupation adiabatically invariant only in the infinitely slow limit, not strictly constant in a finite expansion. Parker's physical number operator is selected by a postulate minimizing its successive time variations; generic instantaneous Hamiltonian diagonalization instead gives divergent density. Three sharply scoped no-creation results follow: massless minimally coupled scalars in a flat radiation universe, infinite-mass scalars in a flat dust universe, and massless conformal nonzero-spin fields in a statically bounded expansion. Parker's broader arbitrary-scale-factor statement is retained only through an explicit paper-local interpretive extension of that detailed conformal result. The last two cosmological extensions remain qualified: feedback heuristically selects radiation and dust Friedmann forms without deriving Einstein's equation, and a rough present-epoch approximation leaves only massless spin-zero creation potentially significant.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">13 routes · 43 semantic claims · 43 sourced steps · 4 independent roots · 1 canonical branch feeding statistics and Bogoliubov creation · 1 infinite-volume consequence · 1 independent adiabatic route · 1 independent Section E particle-definition branch feeding two no-creation regimes · 1 downstream physically selected particle-content route · 1 independent conformal route with bounded proof and interpretive extension · 1 heuristic feedback route · 1 rough present-universe route · 1 twelve-part complete synthesis declared as the main conclusion · 1 conditionally grounded shared Bogoliubov adapter · 15 formal countermodels · 9 route-composition guards · 9 epistemic-status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The reconstruction separates three questions that are often compressed into one: whether the field is consistently quantized, whether a time-dependent mode decomposition has nonzero mixing, and whether the resulting positive occupation is physically interpreted as particle production. Lean joins them only through named premises.</p>
+        <p>A second logical spine concerns what counts as a particle in a changing geometry. Adiabatic invariance controls the infinitely slow limit but does not yield finite-time conservation. In a later discussion explicitly not restricted to statically bounded expansion, the paper independently adds a minimization postulate for the number operator before deriving the radiation- and dust-era no-creation results. Only after that physical selection does a separate route combine it with the Bogoliubov result to state description-relative vacuum status for the same field state.</p>
+        <p>The final routes have deliberately weaker force. Conformal invariance supplies an exact but species-restricted statically bounded no-creation theorem; the broader arbitrary-expansion statement enters through a separate paper-local interpretive extension. Creation feedback and the present-universe assessment are respectively a heuristic expectation and a controlled rough approximation, not hidden gravitational dynamics or exact phenomenology.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement below comes only from <code>Parker1969.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Equations (13), (28), (39), (40), (52), and (55) below are value-level Lean relations. Mode equations, commutator propagation, the coefficient calculation, vacuum-overlap and pair formulas, radial integration, the oscillator adiabatic argument, minimization comparison, zero-mixing calculations, Friedmann identifications, and conformal transport remain named proposition-valued inputs. Source-supplied calculations, interpretations, and postulates enter as independent hypotheses; only result steps apply them together with selected local setups and certified predecessor outputs.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#canonical">2 · Quantization and statistics</a><a href="#creation">3 · Particle creation</a><a href="#limits">4 · Volume and adiabatic limits</a><a href="#particle-definition">5 · Defining particles</a><a href="#no-creation">6 · No-creation regimes</a><a href="#cosmology">7 · Cosmological extensions</a><a href="#shared-semantics">8 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Four independent roots support twelve physical routes and one scoped synthesis</h2></div>
+        <p class="lead dropcap">Canonical quantization, adiabatic asymptotics, Parker's Section E particle definition, and conformal invariance enter independently. The canonical root branches toward statistics and Bogoliubov production; the latter leads to the infinite-volume conclusion. The Section E root supplies the minimization-selected operator used by the radiation and dust no-creation calculations, while the bounded adiabatic route remains separate. A side route joins that physical selection with the Bogoliubov result before asserting description-relative particle content. The radiation and dust results feed a heuristic feedback argument, while dust and the qualified conformal no-creation result feed the present-epoch estimate. The final theorem conjoins the twelve outputs without pretending that their epistemic strengths are identical.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node primary"><strong>Canonical quantization</strong><span>commutator propagation · Hamiltonian evolution · momentum redshift</span></div><div class="route-arrow" aria-hidden="true">↓ two branches</div><div class="route-node extension"><strong>Scalar statistics</strong><span>fermionic failure · continuity selects bosons</span></div><div class="route-node entropy"><strong>Bogoliubov creation</strong><span>positive occupation + interpretation</span></div><div class="route-arrow" aria-hidden="true">↓</div><div class="route-node warning"><strong>Infinite volume</strong><span>orthogonal vacua · nonseparable particle space</span></div></div>
+            <div class="route-branch"><div class="route-node primary"><strong>Adiabatic invariance</strong><span>independent bounded-expansion route</span></div><div class="route-node warning"><strong>Physical particle definition</strong><span>independent Section E minimization postulate</span></div><div class="route-node mode"><strong>Description-relative particle content</strong><span>side route: physical selection + Bogoliubov result</span></div><div class="route-arrow" aria-hidden="true">↓ two regimes</div><div class="route-node extension"><strong>Radiation / dust no creation</strong><span>massless scalar / infinite-mass scalar</span></div><div class="route-arrow" aria-hidden="true">↓</div><div class="route-node warning"><strong>Feedback expectation</strong><span>Friedmann forms, not Einstein equations</span></div></div>
+            <div class="route-branch"><div class="route-node primary"><strong>Conformal no creation</strong><span>massless nonzero spin · bounded proof · explicit arbitrary-scale extension</span></div><div class="route-arrow" aria-hidden="true">↓ with dust result</div><div class="route-node warning"><strong>Present-epoch estimate</strong><span>rough infinite-mass approximation</span></div></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ all twelve physical outputs</div>
+          <div class="route-node conclusion"><strong>Complete scoped result</strong><span>checked conjunction; no upgrade of interpretation, approximation, or expectation</span></div>
+          <figcaption id="route-caption">Figure 1. Thirteen source-mapped routes. Section E's particle definition is a fourth independent root, not a consequence of the bounded adiabatic route. The description-relative node is a side route requiring both the Bogoliubov result and the minimization-selected operator; it is not an extra premise for radiation or dust no creation. Arrow position records declared route dependency, not a claim that later physics is derivable without its own explicit premises.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Canonical setup to propagated relations</td><td><span class="status deferred">deferred mode calculation</span></td><td>Lean checks the consequence of the supplied calculation.</td></tr>
+          <tr><td>Fermionic propagation failure to boson statistics</td><td><span class="status interpretation">interpretive inference</span></td><td>Physical continuity across the static limit is explicit.</td></tr>
+          <tr><td>Bogoliubov mixing to produced particles</td><td><span class="status interpretation">deferred calculation + interpretation</span></td><td>Positive occupation alone is not physical production.</td></tr>
+          <tr><td>Positive density to infinite-volume separation</td><td><span class="status paper-derivation">deferred overlap calculation</span></td><td>The result is restricted to the infinite-volume setup.</td></tr>
+          <tr><td>Slow expansion to adiabatic invariance</td><td><span class="status imported">imported oscillator result</span></td><td>Finite expansion generally changes occupation.</td></tr>
+          <tr><td>Number-operator criteria to physical particles</td><td><span class="status interpretation">postulate + interpretive selection</span></td><td>The minimization rule is not derived from canonical quantization.</td></tr>
+          <tr><td>Production plus physical selection to description-relative content</td><td><span class="status interpretation">explicit bridge</span></td><td>Produced particles do not select Parker's physical observation-time description by themselves.</td></tr>
+          <tr><td>Radiation and dust equations to no creation</td><td><span class="status approximation">controlled regimes + deferred calculations</span></td><td>The dust statement is an infinite-mass limit.</td></tr>
+          <tr><td>Conformal transport to no creation</td><td><span class="status interpretation">bounded calculation + interpretive extension</span></td><td>The detailed proof is statically bounded; arbitrary expansion requires a separate extension.</td></tr>
+          <tr><td>No-creation forms to feedback selection</td><td><span class="status expectation">heuristic author expectation</span></td><td>No Einstein equation is derived or used.</td></tr>
+          <tr><td>Dust present epoch to species assessment</td><td><span class="status approximation">rough approximation + expectation</span></td><td>Only potential significance, not predicted abundance, is concluded.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="canonical">
+        <div class="section-head"><span class="section-number">02</span><h2>The field equation propagates the canonical algebra; physical continuity then selects scalar boson statistics</h2></div>
+        <p class="lead">The background is an expanding Euclidean three-space with scale factor <i>R</i>(t). It is treated as an external, unquantized metric. A neutral spin-zero field obeys its covariant free equation and is canonically quantized at an initial time with bosonic equal-time relations.</p>
+
+        <div class="equation conclusion" id="eq-canonical">
+          initial canonical scalar field + supplied mode-evolution calculation
+          <br>
+          ⇒ bosonic relations at every time,
+          Hamiltonian generation of field evolution,
+          and selected-mode physical momentum redshifting as <i>k</i>/<i>R</i>(t).
+          <span class="condition"><code>canonical_quantization_is_propagated_by_the_field_equation</code>; journal pp. 1057–1060</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>This result establishes consistency of the bosonic quantization; it does not yet prove that bosonic rather than fermionic relations are physically selected. The statistics route adds genuine time dependence and continuity as the expansion approaches a static background. Its supplied calculation says that the fermionic anticommutator acquires a nonzero Bogoliubov correction and is not generally propagated.</p>
+
+        <div class="equation conclusion" id="eq-statistics">
+          propagated canonical result + genuine time dependence
+          + continuity across the static limit
+          + failure of fermionic propagation
+          <br>
+          ⇒ the scalar field uses boson statistics.
+          <span class="condition"><code>covariant_time_evolution_selects_scalar_boson_statistics</code>; journal pp. 1060–1061</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>The source map classifies the last step as an interpretive inference. The calculation distinguishes the algebras; physical continuity supplies the selection criterion.</p>
+      </section>
+
+      <section id="creation">
+        <div class="section-head"><span class="section-number">03</span><h2>Nonzero negative-frequency mixing yields positive occupation, while a separate bridge gives it particle meaning</h2></div>
+        <p class="lead">Choose an initial vacuum and compare its annihilation operators with the particle operators at the observation time. The formalization now retains Parker's selected operator ansatz, hyperbolic coefficient parameterization, and unitary implementation before it records normalization, a nonzero creation coefficient, and a represented number expectation.</p>
+
+        <div class="equation" id="eq-operator-mixing">
+          <i>a</i><sub>k</sub>(t) = α*(k,t)<i>A</i><sub>k</sub> + β(k,t)<i>A</i><sup>†</sup><sub>−k</sub>,
+          <br>
+          α(k,t) = e<sup>−iγ<sub>α</sub>(k,t)</sup> cosh θ(k,t),
+          &nbsp; β(k,t) = e<sup>iγ<sub>β</sub>(k,t)</sup> sinh θ(k,t),
+          <br>
+          <i>a</i><sub>k</sub>(t) = <i>U</i>(t)<i>A</i><sub>k</sub><i>U</i>(t)<sup>−1</sup>,
+          &nbsp; <i>U</i>(t)<sup>−1</sup> = <i>U</i>(t)<sup>†</sup>,
+          &nbsp; <i>U</i>(t<sub>1</sub>) = 1.
+          <span class="condition">direct rendering of <code>EquationThirteenModeOperatorFormulaAt</code>, <code>EquationThirtyNineHyperbolicCoefficientFormulaAt</code>, and <code>EquationFortyUnitaryImplementationFormulaAt</code>; operator algebra remains imported</span>
+          <span class="eqno">(3a)</span>
+        </div>
+
+        <div class="equation" id="eq-mixing">
+          |α(k,t)|² − |β(k,t)|² = 1,
+          <br>
+          ⟨0|<i>N</i><sub>k</sub>(t)|0⟩ = |β(k,t)|²,
+          <br>
+          <i>n</i>(t) = [2π²<i>R</i>(t)³]<sup>−1</sup>
+          ∫<sub>0</sub><sup>∞</sup> d<i>k</i> <i>k</i>²|β(k,t)|².
+          <span class="condition">direct rendering of <code>EquationTwentyEightBogoliubovNormalizationValueAt</code>, <code>EquationFiftyTwoModeOccupationValueAt</code>, and <code>EquationFiftyFiveParticleDensityValueAt</code>; mode algebra and radial integration remain imported</span>
+          <span class="eqno">(3b)</span>
+        </div>
+
+        <p><code>bogoliubov_calculation_retains_equations_thirteen_thirty_nine_and_forty</code> and <code>bogoliubov_calculation_retains_equations_twenty_eight_fifty_two_and_fifty_five</code> project the operator and value formulas from the supplied calculation before the separate particle interpretation is applied. <code>bogoliubov_calculation_retains_complete_formula_bundle</code> keeps both packages together, while <code>equations_thirteen_and_forty_identify_selected_operator_forms</code> checks that Parker's explicit Bogoliubov sum and explicit unitary conjugation are two formulas for the same selected annihilator. The full calculation still separately retains vacuum persistence, opposite-momentum pairing, initial-boson stimulation, and the abstract integrated-density predicate.</p>
+
+        <p>There is a deliberate logical pause here. The algebraic calculation has produced a positive represented occupation; the Lean theorem does not silently identify that fact with a physical event. It takes an explicit particle interpretation saying that represented positive occupation implies particles produced from the initial vacuum.</p>
+
+        <div class="equation conclusion" id="eq-production">
+          positive represented occupation from nonzero mixing
+          + explicit physical particle interpretation
+          <br>
+          ⇒ particles are produced from the initial vacuum in the selected mode,
+          in opposite-momentum pairs, with the calculated density and stimulation properties.
+          <span class="condition"><code>bogoliubov_calculation_establishes_pair_creation_and_density</code></span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>The formal countermodel <code>a_bogoliubov_expansion_does_not_by_itself_establish_particle_creation</code> enforces exactly this boundary: a normalized mode expansion with zero creation coefficient has zero represented occupation and is not a physical production claim. Even after a nonzero coefficient and interpretation bridge give production its physical meaning, the route has not yet selected Parker's observation-time particle description; that is a later Section E premise.</p>
+      </section>
+
+      <section id="limits">
+        <div class="section-head"><span class="section-number">04</span><h2>Infinite volume changes representation theory, while the adiabatic limit does not imply exact conservation</h2></div>
+        <h3>Infinite-volume consequence</h3>
+        <p>The infinite-volume route starts from the full Bogoliubov result and additionally assumes a positive produced density. A supplied limiting calculation evaluates vacuum overlap and finite-pair amplitudes.</p>
+
+        <div class="equation conclusion" id="eq-infinite-volume">
+          positive produced density + infinite-volume limit
+          + limiting overlap calculation
+          <br>
+          ⇒ vacuum representations become orthogonal
+          and the particle Hilbert space is nonseparable in that limit.
+          <span class="condition"><code>positive_created_density_separates_infinite_volume_representations</code>; journal p. 1063, equation (56)</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <h3>Independent adiabatic route</h3>
+        <p>Adiabatic reasoning does not depend on the canonical branch in the route graph. It assumes a statically bounded expansion and particle operators with static asymptotic limits, then imports the oscillator adiabatic calculation for the selected mode.</p>
+
+        <div class="equation conclusion" id="eq-adiabatic">
+          static asymptotic particle operators + imported oscillator invariant
+          <br>
+          ⇒ mode particle number is adiabatically invariant in the infinitely slow limit,
+          but a generic finite expansion changes it,
+          so it is not strictly constant throughout expansion.
+          <span class="condition"><code>adiabatic_invariance_does_not_make_particle_number_constant</code>; journal pp. 1063–1064, equations (57)–(60)</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>The countermodel <code>adiabatic_invariance_does_not_supply_strict_conservation</code> retains a positive expansion duration and a finite adiabatic error bound while the final occupation differs from the initial one, preventing the limiting statement from being strengthened into an exact finite-time conservation law.</p>
+      </section>
+
+      <section id="particle-definition">
+        <div class="section-head"><span class="section-number">05</span><h2>A minimization postulate resolves the time-dependent particle ambiguity</h2></div>
+        <p class="lead">The candidate number operator must be Hermitian with nonnegative integer spectrum, have the correct static limit, and be measurable by a static-like apparatus. These requirements constrain a particle concept but do not uniquely select one.</p>
+
+        <p>Parker's additional physical postulate says that the apparatus measures the selected number operator and that its time variation is minimized; remaining ambiguity is removed by lexicographically minimizing successive higher time variations.</p>
+
+        <div class="equation conclusion" id="eq-minimization">
+          admissible integer-valued Hermitian number operator
+          + correct static limit + static-like apparatus
+          <br>
+          + successive time-variation minimization postulate
+          + supplied comparison calculation
+          <br>
+          ⇒ the minimized operator is the paper-local physical particle operator;
+          if generic instantaneous Hamiltonian diagonalization is used instead,
+          it yields an infinite particle density.
+          <span class="condition"><code>minimization_postulate_selects_the_paper_local_particle_operator</code>; journal pp. 1064–1065</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>The narrow theorem <code>minimization_postulate_selects_physical_particle_operator</code> retains the selected operator separately from the diagonalization warning. This matters because the earlier Bogoliubov route supplies production from the initial vacuum, but it does not by itself decide which observation-time particle description is physically admissible.</p>
+
+        <div class="equation conclusion" id="eq-relative-content">
+          Bogoliubov production result
+          + minimization-selected physical particle operator
+          + explicit description-relative interpretation bridge
+          <br>
+          ⇒ the same scalar field state is vacuum in the initial description
+          and nonvacuum in the physically selected observation-time description.
+          <span class="condition"><code>bogoliubov_result_establishes_particle_content_relativity</code>; journal pp. 1063–1065</span>
+          <span class="eqno">(7b)</span>
+        </div>
+
+        <p><code>bogoliubov_result_realizes_description_relative_particle_content</code>, <code>parker_shared_production_realizes_description_relative_particle_content</code>, and <code>parker_particle_vacuum_status_is_not_description_invariant</code> expose the formal content of this conclusion at the paper-local and shared-framework boundaries. This route depends on the Bogoliubov result and the independently selected physical particle operator, not on the bounded adiabatic result. The countermodel <code>canonical_quantization_does_not_derive_the_minimization_postulate</code> blocks any attempt to make the postulate a consequence of the earlier field algebra, while <code>produced_particles_do_not_supply_physical_particle_selection</code> blocks the converse mistake of extracting the selection rule from production alone.</p>
+      </section>
+
+      <section id="no-creation">
+        <div class="section-head"><span class="section-number">06</span><h2>Three different mechanisms produce three sharply delimited no-creation theorems</h2></div>
+        <p class="lead">The radiation and dust routes use a vanishing mode-mixing source after the particle definition has been fixed. The conformal route is independent: its detailed calculation preserves the positive–negative frequency split by transporting a conformally invariant field equation to Minkowski form in a statically bounded expansion, then separately records Parker's broader extension.</p>
+
+        <table><caption class="table-caption">Exact conclusions inside their encoded regimes</caption><thead><tr><th>Species and background</th><th>Supplied calculation</th><th>Checked result</th><th>Scope boundary</th></tr></thead><tbody>
+          <tr><td>Massless spin-zero field; radiation expansion</td><td>Radiation no-mixing scale-factor equation makes the mode-mixing source vanish and is identified with the flat radiation Friedmann solution.</td><td>No massless minimally coupled scalar particles are created.</td><td><span class="status approximation">controlled radiation regime</span></td></tr>
+          <tr><td>Spin-zero field in the infinite-mass limit; dust expansion</td><td>Dust no-mixing scale-factor equation makes the source vanish and is identified with the flat dust Friedmann solution.</td><td>No scalar particles are created in the infinite-mass limit.</td><td><span class="status approximation">controlled infinite-mass limit</span></td></tr>
+          <tr><td>Massless nonzero-spin species; statically bounded expansion, then interpretive extension</td><td>Conformal map to Minkowski form preserves the frequency split, so positive and negative parts do not mix in the bounded class.</td><td>Exact bounded no creation; arbitrary-scale-factor no creation only through the explicit extension.</td><td><span class="status interpretation">bounded calculation + interpretive extension</span></td></tr>
+        </tbody></table>
+
+        <div class="equation conclusion" id="eq-radiation">
+          massless scalar + radiation no-creation equation
+          ⇒ vanishing mixing source
+          ⇒ exact no creation in the flat radiation Friedmann universe.
+          <span class="condition"><code>radiation_friedmann_condition_extinguishes_massless_scalar_creation</code>; journal pp. 1065–1066</span>
+          <span class="eqno">(8a)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-dust">
+          infinite-mass scalar limit + dust no-creation equation
+          ⇒ vanishing mixing source
+          ⇒ exact no creation in the flat dust Friedmann universe, within that limit.
+          <span class="condition"><code>dust_friedmann_condition_extinguishes_infinite_mass_scalar_creation</code>; journal pp. 1065–1066</span>
+          <span class="eqno">(8b)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-conformal">
+          massless nonzero-spin species + conformally invariant equation
+          + expanding metric conformal to Minkowski
+          + statically bounded expansion
+          <br>
+          ⇒ preserved frequency split ⇒ no creation in the bounded class;
+          <br>
+          explicit interpretive extension ⇒ arbitrary-scale-factor no creation.
+          <span class="condition"><code>conformal_frequency_preservation_excludes_massless_nonzero_spin_creation</code> and <code>statically_bounded_conformal_result_and_author_extension_supply_arbitrary_claim</code>; journal pp. 1067–1068</span>
+          <span class="eqno">(8c)</span>
+        </div>
+
+        <p>These are not a universal no-creation theorem. <code>one_no_creation_regime_does_not_generalize_to_every_species</code> blocks that shortcut, while <code>nonzero_spin_conformal_invariance_does_not_cover_the_minimal_scalar</code> keeps the conformal result from swallowing the minimally coupled massless scalar considered in the radiation route. <code>statically_bounded_conformal_no_creation_does_not_supply_arbitrary_expansion_claim</code> separately blocks promotion of the detailed bounded proof to Parker's broader statement without the explicit interpretive extension.</p>
+      </section>
+
+      <section id="cosmology">
+        <div class="section-head"><span class="section-number">07</span><h2>The cosmological extensions retain the weaker force of heuristic feedback and a rough present-epoch estimate</h2></div>
+        <h3>Creation feedback</h3>
+        <p>The setup considers radiation- and dust-dominated universes whose predominant species can be created. Two named physical hypotheses are then added: long-time expansion minimizes creation of the predominant species, and particle-creation backreaction reduces the rate of the process that caused it.</p>
+
+        <div class="equation conclusion" id="eq-feedback">
+          radiation and dust no-creation results
+          + predominant creatable species
+          + long-time minimization hypothesis
+          + opposing-backreaction hypothesis
+          <br>
+          ⇒ heuristic selection of the radiation and dust Friedmann expansion laws,
+          while the feedback argument does not use or derive Einstein's equation.
+          <span class="condition"><code>heuristic_creation_feedback_selects_the_two_friedmann_forms</code>; journal p. 1066</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>The result is an author expectation resting on an interpretive application of the two hypotheses. <code>heuristic_feedback_does_not_derive_the_einstein_equation</code> makes its negative boundary formal.</p>
+
+        <h3>Present universe</h3>
+        <p>The last physical route assumes a spatially flat, dust-filled present expansion and that relevant created wavelengths are at least of Hubble scale. It combines the dust result and the qualified conformal arbitrary-expansion conclusion with a rough infinite-mass approximation for known massive species.</p>
+
+        <div class="equation conclusion" id="eq-present">
+          flat dust-filled present epoch + Hubble-scale wavelength estimate
+          + rough infinite-mass approximation for known massive species
+          + qualified massless nonzero-spin conformal no creation
+          <br>
+          ⇒ known massive-particle creation is negligible,
+          and only massless spin-zero creation may be significant.
+          <span class="condition"><code>rough_present_universe_argument_leaves_only_massless_scalar_creation</code>; journal p. 1067</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <p>“May be significant” is the encoded conclusion. The route does not calculate an abundance or assert detection, and the source map retains both controlled-approximation and author-expectation status.</p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">08</span><h2>The Bogoliubov route realizes reusable production semantics, but theory–world grounding remains an explicit bridge</h2></div>
+        <p class="lead">The paper-local adapter selects the initial vacuum, incoming and outgoing mode, outgoing number operator, negative-frequency mixing coefficient, and outgoing occupation. It translates Parker's predicates into the shared vocabulary without changing their meaning.</p>
+
+        <div class="equation conclusion" id="eq-shared-production">
+          exact selected model + incoming vacuum + mode mixing
+          + nonzero negative-frequency coefficient
+          + represented number expectation + occupation–norm equality
+          + positivity calculation + particle interpretation
+          <br>
+          ⇒ applicable shared Bogoliubov route
+          ⇒ positive outgoing occupation and established particle production
+          ⇒ structural explanation of the selected vacuum-to-outgoing-particle phenomenon.
+          <span class="condition"><code>parker_inputs_make_shared_bogoliubov_route_applicable</code> · <code>parker_bogoliubov_route_realizes_shared_particle_production</code> · <code>parker_inputs_realize_structural_bogoliubov_particle_production_explanation</code></span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <p>The explanatory constraint retains Parker's selected creation coefficient and occupation–norm calculation, whereas the distinct phenomenon retains the initial vacuum, represented positive observation-time occupation, and produced-particle interpretation. A terminal particle declaration without the selected mode expansion would not satisfy this explanation. The shared result does not turn expansion dynamics or Parker's later particle-operator minimization into a generic mechanism.</p>
+
+        <p>This reusable result still concerns the selected formal model. Grounding requires the actual incoming-vacuum setup and a separate premise transferring every shared claim holding in that model to both the containing expanding-universe theory and the represented expanding metric.</p>
+
+        <div class="equation" id="eq-grounding">
+          established shared production + explicit <code>BogoliubovProductionGrounding</code>
+          <br>
+          ⇒ theory–model grounded particle production,
+          and every shared claim transfers to theory entailment and physical-world truth.
+          <span class="condition"><code>parker_bogoliubov_route_establishes_grounded_particle_production</code> and <code>grounded_parker_production_transfers_every_shared_claim</code></span>
+          <span class="eqno">(12)</span>
+        </div>
+
+        <p>Grounding is not inferred from the coefficient calculation. It combines the actual incoming vacuum with a named theory/world bridge, exactly as physical particle interpretation is separate from positive occupation.</p>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-canonical" data-concept-definition><h3>Canonical propagation</h3><p>Preservation of the bosonic equal-time relations by the field equation, together with Hamiltonian evolution and momentum redshift.</p><span class="source-anchor"><code>CanonicalResult</code></span></article>
+          <article class="concept-entry" id="concept-statistics" data-concept-definition><h3>Continuity-selected statistics</h3><p>The interpretive selection of scalar boson statistics from fermionic propagation failure and continuity to static backgrounds.</p><span class="source-anchor"><code>SpinStatisticsResult</code></span></article>
+          <article class="concept-entry" id="concept-bogoliubov" data-concept-definition><h3>Bogoliubov mode mixing</h3><p>The relation between initial and observation-time mode operators, including a selected nonzero negative-frequency coefficient.</p><span class="source-anchor"><code>BogoliubovCalculation</code></span></article>
+          <article class="concept-entry" id="concept-interpretation" data-concept-definition><h3>Particle interpretation</h3><p>The explicit bridge from represented positive occupation to particles physically produced from the initial vacuum.</p><span class="source-anchor"><code>BogoliubovParticleInterpretation</code></span></article>
+          <article class="concept-entry" id="concept-infinite-volume" data-concept-definition><h3>Infinite-volume separation</h3><p>Orthogonality of vacuum representations and nonseparability of the particle Hilbert space when positive density persists at infinite volume.</p><span class="source-anchor"><code>InfiniteVolumeResult</code></span></article>
+          <article class="concept-entry" id="concept-adiabatic" data-concept-definition><h3>Adiabatic invariance</h3><p>Mode-number invariance in the infinitely slow limit, explicitly distinct from strict conservation during finite expansion.</p><span class="source-anchor"><code>AdiabaticResult</code></span></article>
+          <article class="concept-entry" id="concept-minimization" data-concept-definition><h3>Minimization postulate</h3><p>The physical rule selecting a particle number operator by minimizing successive time variations after static and spectral requirements are imposed.</p><span class="source-anchor"><code>MinimizationPostulate</code></span></article>
+          <article class="concept-entry" id="concept-particle-content" data-concept-definition><h3>Description-relative particle content</h3><p>The same field state can be vacuum in the initial description and nonvacuum in Parker's physically selected observation-time description, but only after the production and selection routes are joined by an explicit bridge.</p><span class="source-anchor"><code>ParticleContentRelativityResult</code></span></article>
+          <article class="concept-entry" id="concept-radiation" data-concept-definition><h3>Radiation no creation</h3><p>Exact absence of massless minimally coupled scalar creation in the encoded flat radiation Friedmann regime.</p><span class="source-anchor"><code>RadiationNoCreationResult</code></span></article>
+          <article class="concept-entry" id="concept-dust" data-concept-definition><h3>Dust no creation</h3><p>Exact absence of spin-zero creation in the encoded flat dust Friedmann regime, restricted to the infinite-mass limit.</p><span class="source-anchor"><code>DustNoCreationResult</code></span></article>
+          <article class="concept-entry" id="concept-conformal" data-concept-definition><h3>Conformal no creation</h3><p>Frequency-split preservation and exact no creation in a statically bounded expansion, followed by Parker's explicit extension to arbitrary scale factor for massless nonzero-spin fields.</p><span class="source-anchor"><code>ConformalArbitraryExpansionResult</code></span></article>
+          <article class="concept-entry" id="concept-feedback" data-concept-definition><h3>Heuristic feedback</h3><p>The expected selection of radiation and dust expansion forms from creation-minimization and opposing-backreaction hypotheses, without Einstein dynamics.</p><span class="source-anchor"><code>FeedbackResult</code></span></article>
+          <article class="concept-entry" id="concept-present" data-concept-definition><h3>Present-epoch estimate</h3><p>The rough conclusion that known massive creation is negligible and only massless spin-zero creation may be significant.</p><span class="source-anchor"><code>PresentUniverseResult</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory–world grounding</h3><p>The separate bridge transferring every established shared production claim from the selected model to its theory and represented spacetime.</p><span class="source-anchor"><code>BogoliubovProductionGrounding</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, blocked shortcuts, and provenance</h2></div>
+        <p>The source map declares thirteen routes, forty-three claims, and forty-three sourced steps. Coverage interprets every atom, certifies every route, and proves exhaustive realization. The twelve-part complete scoped result is the declared main conclusion.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Canonical quantization</td><td>—</td><td>Propagated bosonic algebra, Hamiltonian evolution, momentum redshift</td><td><span class="status deferred">independent physical root + deferred calculation</span></td></tr>
+          <tr><td>Spin statistics</td><td>Canonical</td><td>Scalar boson statistics selected</td><td><span class="status interpretation">continuity-based interpretation</span></td></tr>
+          <tr><td>Bogoliubov creation</td><td>Canonical</td><td>Equations (28), (52), and (55); positive occupation, interpreted production, pairs and density; no selected observation-time description</td><td><span class="status interpretation">deferred calculation + value formulas + interpretation</span></td></tr>
+          <tr><td>Infinite volume</td><td>Bogoliubov</td><td>Orthogonal vacua and nonseparable particle space</td><td><span class="status paper-derivation">limiting calculation</span></td></tr>
+          <tr><td>Adiabatic invariance</td><td>—</td><td>Adiabatic but not strict number conservation</td><td><span class="status imported">independent imported oscillator route</span></td></tr>
+          <tr><td>Physical particle definition</td><td>—</td><td>Minimized physical operator; diagonalization divergence</td><td><span class="status interpretation">independent postulate + interpretive selection</span></td></tr>
+          <tr><td>Description-relative particle content</td><td>Bogoliubov, particle definition</td><td>Same state has distinct vacuum status under the physically selected observation-time description</td><td><span class="status interpretation">explicit bridge after physical selection</span></td></tr>
+          <tr><td>Radiation no creation</td><td>Particle definition</td><td>Massless scalar no creation in flat radiation expansion</td><td><span class="status approximation">controlled regime + calculation</span></td></tr>
+          <tr><td>Dust no creation</td><td>Particle definition</td><td>Infinite-mass scalar no creation in flat dust expansion</td><td><span class="status approximation">controlled limit + calculation</span></td></tr>
+          <tr><td>Conformal no creation</td><td>—</td><td>Exact bounded no creation plus qualified arbitrary-scale extension</td><td><span class="status interpretation">independent bounded root + interpretive extension</span></td></tr>
+          <tr><td>Heuristic feedback</td><td>Radiation, dust</td><td>Expected selection of two Friedmann forms without Einstein equation</td><td><span class="status expectation">heuristic interpretation</span></td></tr>
+          <tr><td>Present-universe approximation</td><td>Dust, conformal</td><td>Only massless spin-zero creation potentially significant</td><td><span class="status expectation">rough controlled approximation</span></td></tr>
+          <tr><td>Complete scoped result</td><td>All twelve prior routes</td><td>Complete conjunction of scoped outputs</td><td><span class="status deduction">checked logical synthesis</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Canonical · <code>canonical_quantization_route_is_semantically_realized</code></summary><div>Certifies external expanding geometry, canonical setup, supplied propagation calculation, all-time bosonic relations, Hamiltonian evolution, and redshift.</div></details>
+        <details><summary>Statistics · <code>spin_statistics_route_is_semantically_realized</code></summary><div>Consumes canonical certification and certifies time dependence, static-limit continuity, failure of fermionic propagation, and bosonic selection.</div></details>
+        <details><summary>Bogoliubov · <code>bogoliubov_creation_route_is_semantically_realized</code></summary><div>Consumes canonical certification and certifies initial vacuum, selected mixing, equations (28), (52), and (55), positivity, explicit production interpretation, pairs, persistence, stimulation, and density, without selecting the later physical observation-time description.</div></details>
+        <details><summary>Infinite volume · <code>infinite_volume_route_is_semantically_realized</code></summary><div>Consumes canonical and Bogoliubov certifications and certifies positive-density vacuum separation and nonseparability.</div></details>
+        <details><summary>Adiabatic · <code>adiabatic_invariance_route_is_semantically_realized</code></summary><div>Certifies the independent asymptotic setup, imported oscillator calculation, finite-expansion change, and failure of strict constancy.</div></details>
+        <details><summary>Particle definition · <code>physical_particle_definition_route_is_semantically_realized</code></summary><div>Certifies the independent Section E number-operator criteria, minimization postulate, selected physical operator, and diagonalization divergence.</div></details>
+        <details><summary>Description-relative content · <code>description_relative_particle_content_route_is_semantically_realized</code></summary><div>Consumes the Bogoliubov and physical-particle-definition certificates, then certifies the explicit interpretation bridge and the resulting description-relative vacuum status.</div></details>
+        <details><summary>Radiation · <code>radiation_no_creation_route_is_semantically_realized</code></summary><div>Recovers the certified physical particle selection from the particle-definition route, then certifies the controlled massless radiation setup, zero mixing, Friedmann identification, and no creation.</div></details>
+        <details><summary>Dust · <code>dust_no_creation_route_is_semantically_realized</code></summary><div>Recovers the certified physical particle selection from the particle-definition route, then certifies the controlled infinite-mass dust setup, zero mixing, Friedmann identification, and no creation.</div></details>
+        <details><summary>Conformal · <code>conformal_no_creation_route_is_semantically_realized</code></summary><div>Certifies the independent statically bounded conformal setup, frequency preservation, no mixing, exact bounded no creation, and the separate interpretive extension to arbitrary scale factor.</div></details>
+        <details><summary>Feedback · <code>heuristic_feedback_route_is_semantically_realized</code></summary><div>Recovers the certified radiation and dust no-creation results, combines them with local predominant-species assumptions, then certifies hypotheses (A) and (B), heuristic selection, and nonuse of Einstein equations.</div></details>
+        <details><summary>Present universe · <code>present_universe_route_is_semantically_realized</code></summary><div>Recovers the certified dust result and the qualified conformal arbitrary-scale-factor no-creation conclusion, combines them with local present-epoch assumptions, then certifies the rough approximation, negligible massive creation, and qualified scalar conclusion.</div></details>
+        <details><summary>Complete paper · <code>complete_scoped_result_route_is_semantically_realized</code></summary><div>Consumes all twelve substantive route certificates and assembles the complete scoped result.</div></details>
+
+        <h3>All forty-three source-mapped claims</h3>
+        <table><thead><tr><th>Claim group</th><th>Primary anchor</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Canonical setup, propagation calculation, result</td><td>Section A, pp. 1057–1060</td><td>Physical principle, deferred calculation, paper derivation</td></tr>
+          <tr><td>Statistics setup, fermionic comparison, selection</td><td>Section B, pp. 1060–1061</td><td>Physical principle, deferred calculation, interpretive inference</td></tr>
+          <tr><td>Bogoliubov setup, coefficient calculation, equations (13)/(28)/(39)/(40)/(52)/(55) formula bundle, particle-production interpretation, production result</td><td>pp. 1058–1062, equations (13), (28), (39)–(55)</td><td>Definition, deferred calculation, paper derivation, interpretive inference</td></tr>
+          <tr><td>Particle-content interpretation and relativity</td><td>pp. 1063–1065</td><td>Interpretive inference after physical particle selection</td></tr>
+          <tr><td>Infinite-volume setup, overlap calculation, result</td><td>p. 1063, equation (56)</td><td>Physical principle, deferred calculation, paper derivation</td></tr>
+          <tr><td>Adiabatic setup, oscillator calculation, result</td><td>pp. 1063–1064, equations (57)–(60)</td><td>Definition, imported result, paper derivation</td></tr>
+          <tr><td>Particle setup, minimization postulate, comparison, physical selection, result</td><td>Section E, pp. 1064–1065</td><td>Definition, physical principle, deferred calculation, interpretive inference</td></tr>
+          <tr><td>Radiation setup, zero-mixing calculation, result</td><td>pp. 1065–1066, equations (63)–(67)</td><td>Controlled approximation, deferred calculation, paper derivation</td></tr>
+          <tr><td>Dust setup, zero-mixing calculation, result</td><td>pp. 1065–1066, equations (63), (66), (68)</td><td>Controlled infinite-mass approximation, deferred calculation, paper derivation</td></tr>
+          <tr><td>Conformal setup, frequency calculation, bounded result, arbitrary-expansion extension, broad result</td><td>Section H, pp. 1067–1068, equations (69)–(79)</td><td>Physical principle, deferred transport, paper derivation, interpretive inference</td></tr>
+          <tr><td>Feedback setup, hypotheses, application, result</td><td>Section F, p. 1066</td><td>Author expectation, physical principle, interpretive inference, expectation</td></tr>
+          <tr><td>Present setup, approximation, result</td><td>Section G, p. 1067</td><td>Author expectation, controlled approximation, expectation</td></tr>
+          <tr><td>Complete scoped result</td><td>Complete journal article</td><td>Checked paper-level conjunction</td></tr>
+        </tbody></table>
+
+        <h3>Ten formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Normalized zero-mixing mode expansion</td><td>Physical particle production</td><td><code>a_bogoliubov_expansion_does_not_by_itself_establish_particle_creation</code></td></tr>
+          <tr><td>Nonzero operator components and unitary-conjugated annihilator</td><td>Parker's equations (13), (39), and (40) operator formulas</td><td><code>named_bogoliubov_relation_does_not_supply_equations_thirteen_thirty_nine_and_forty</code></td></tr>
+          <tr><td>Nonnegative norms/occupation/density and positive scale factor</td><td>Parker's equations (28), (52), and (55) value formulas</td><td><code>named_bogoliubov_result_does_not_supply_equations_twenty_eight_fifty_two_and_fifty_five</code></td></tr>
+          <tr><td>Finite adiabatic error bound with changed occupation</td><td>Strict particle-number conservation</td><td><code>adiabatic_invariance_does_not_supply_strict_conservation</code></td></tr>
+          <tr><td>Canonical commutator</td><td>Derivation of the minimization postulate</td><td><code>canonical_quantization_does_not_derive_the_minimization_postulate</code></td></tr>
+          <tr><td>Positive represented occupation</td><td>Selection of Parker's physical observation-time particle operator</td><td><code>produced_particles_do_not_supply_physical_particle_selection</code></td></tr>
+          <tr><td>One zero-creation species</td><td>Universal no creation for every species</td><td><code>one_no_creation_regime_does_not_generalize_to_every_species</code></td></tr>
+          <tr><td>Feedback-reduced creation rate</td><td>Vanishing Friedmann-equation residual</td><td><code>heuristic_feedback_does_not_derive_the_einstein_equation</code></td></tr>
+          <tr><td>Nonzero-spin zero mixing</td><td>Conformal invariance of the minimally coupled scalar</td><td><code>nonzero_spin_conformal_invariance_does_not_cover_the_minimal_scalar</code></td></tr>
+          <tr><td>Positive-scale statically bounded zero mixing</td><td>Arbitrary-expansion no creation without the interpretive extension</td><td><code>statically_bounded_conformal_no_creation_does_not_supply_arbitrary_expansion_claim</code></td></tr>
+        </tbody></table>
+
+        <h3>Nine epistemic-status audits</h3>
+        <p><code>statistics_result_retains_interpretive_status</code> preserves continuity-based selection. <code>bogoliubov_result_retains_deferred_and_interpretive_status</code> preserves both the supplied coefficient calculation and the particle interpretation. <code>particle_content_relativity_retains_interpretive_status</code> keeps description-relative vacuum status downstream of its bridge. <code>adiabatic_result_retains_imported_status</code> records the oscillator input. <code>particle_result_retains_physical_and_interpretive_status</code> retains the minimization postulate. <code>dust_result_retains_infinite_mass_approximation_status</code> keeps the dust theorem inside its limit. <code>conformal_arbitrary_result_retains_interpretive_extension_status</code> prevents the arbitrary-scale claim from being mistaken for the detailed bounded calculation. <code>feedback_result_retains_expectation_and_interpretive_status</code> blocks promotion of the feedback argument. <code>present_result_retains_approximate_and_expected_status</code> keeps the present-epoch statement qualified.</p>
+
+        <h3>Shared-framework audit</h3>
+        <p><code>bogoliubov_particle_production_model_retains_paper_semantics</code> verifies exact equality with Parker's selected model. The paper separately realizes incoming vacuum, mode mixing, nonzero mixing, number representation, occupation norm, positivity, and interpretation. <code>parker_grounding_establishes_theory_model_grounding</code> consumes the incoming-vacuum setup and additional grounding premise; it does not manufacture grounding from the technical route.</p>
+        <p><code>ParkerBogoliubovParticleProductionDerivationObtains</code> separately identifies Parker's source as the canonical mode transformation, equations (13), (39), and (40)'s retained operator package, equation (46) vacuum, equation (52) creation-coefficient occupation, and observation-time particle interpretation. The full paper calculation entails <code>SharedBogoliubovProductionCalculation</code> through <code>bogoliubov_calculation_realizes_shared_source_calculation</code>; the narrowed calculation deliberately omits vacuum persistence, pair statistics, stimulation, and density while keeping those source-specific operator formulas local. <code>parker_inputs_realize_source_structural_bogoliubov_particle_production_explanation</code> constructs the complete shared route from those source premises before invoking the source-sensitive framework theorem. It does not consume the established production endpoint or the ordinary explanation, and its typed source cannot be replaced by Hawking's asymptotic beta-row derivation.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source structure. <code>routes_have_exact_predecessor_graph</code> and <code>local_setup_steps_do_not_claim_unearned_predecessors</code> keep route dependencies honest. <code>canonical_statistics_bogoliubov_and_infinite_inputs_are_independent_hypotheses</code>, <code>adiabatic_particle_and_no_creation_inputs_are_independent_hypotheses</code>, and <code>conformal_feedback_and_present_inputs_are_independent_hypotheses</code> prevent source contracts from masquerading as consequences. <code>early_result_steps_apply_selected_inputs_and_contracts</code>, <code>particle_and_no_creation_result_steps_apply_selected_inputs_and_contracts</code>, <code>late_result_steps_apply_selected_inputs_and_contracts</code>, and <code>dependent_routes_consume_certified_predecessor_outputs</code> check that result steps name and consume the inputs they actually use. <code>particle_content_route_requires_physical_selection_without_rewriting_bogoliubov</code> additionally protects the particle-content boundary. <code>every_source_claim_has_semantics</code> covers all forty-three claims, and <code>route_semantic_realization_is_exhaustive</code> covers all thirteen routes. The physical and mathematical calculations named above remain explicit theorem parameters.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>L. Parker, <em>Quantized Fields and Particle Creation in Expanding Universes. I</em>, <em>Physical Review</em> 183 (1969), 1057–1068.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (51)</h3>
+            <p class="identifier-run"><code>canonical_quantization_is_propagated_by_the_field_equation</code><span aria-hidden="true"> · </span><code>covariant_time_evolution_selects_scalar_boson_statistics</code><span aria-hidden="true"> · </span><code>equations_thirteen_and_forty_identify_selected_operator_forms</code><span aria-hidden="true"> · </span><code>bogoliubov_calculation_realizes_shared_source_calculation</code><span aria-hidden="true"> · </span><code>bogoliubov_calculation_establishes_pair_creation_and_density</code><span aria-hidden="true"> · </span><code>bogoliubov_calculation_retains_equations_twenty_eight_fifty_two_and_fifty_five</code><span aria-hidden="true"> · </span><code>bogoliubov_calculation_retains_equations_thirteen_thirty_nine_and_forty</code><span aria-hidden="true"> · </span><code>bogoliubov_calculation_retains_complete_formula_bundle</code><span aria-hidden="true"> · </span><code>bogoliubov_result_retains_complete_formula_bundle</code><span aria-hidden="true"> · </span><code>bogoliubov_result_realizes_description_relative_particle_content</code><span aria-hidden="true"> · </span><code>parker_particle_vacuum_status_is_not_description_invariant</code><span aria-hidden="true"> · </span><code>bogoliubov_result_establishes_particle_content_relativity</code><span aria-hidden="true"> · </span><code>bogoliubov_particle_production_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>bogoliubov_setup_realizes_shared_incoming_vacuum</code><span aria-hidden="true"> · </span><code>bogoliubov_calculation_realizes_shared_mode_mixing</code><span aria-hidden="true"> · </span><code>bogoliubov_calculation_realizes_shared_nonzero_mixing</code><span aria-hidden="true"> · </span><code>bogoliubov_calculation_realizes_shared_number_expectation</code><span aria-hidden="true"> · </span><code>bogoliubov_calculation_realizes_shared_occupation_norm</code><span aria-hidden="true"> · </span><code>bogoliubov_calculation_realizes_shared_positive_occupation</code><span aria-hidden="true"> · </span><code>paper_interpretation_realizes_shared_particle_interpretation</code><span aria-hidden="true"> · </span><code>parker_inputs_make_shared_bogoliubov_route_applicable</code><span aria-hidden="true"> · </span><code>parker_bogoliubov_route_realizes_shared_particle_production</code><span aria-hidden="true"> · </span><code>parker_bogoliubov_route_exhibits_nonvacuous_shared_particle_production</code><span aria-hidden="true"> · </span><code>parker_inputs_realize_structural_bogoliubov_particle_production_explanation</code><span aria-hidden="true"> · </span><code>parker_inputs_realize_source_structural_bogoliubov_particle_production_explanation</code><span aria-hidden="true"> · </span><code>parker_shared_production_realizes_description_relative_particle_content</code><span aria-hidden="true"> · </span><code>parker_grounding_establishes_theory_model_grounding</code><span aria-hidden="true"> · </span><code>parker_bogoliubov_route_establishes_grounded_particle_production</code><span aria-hidden="true"> · </span><code>grounded_parker_production_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>positive_created_density_separates_infinite_volume_representations</code><span aria-hidden="true"> · </span><code>adiabatic_invariance_does_not_make_particle_number_constant</code><span aria-hidden="true"> · </span><code>minimization_postulate_selects_physical_particle_operator</code><span aria-hidden="true"> · </span><code>minimization_postulate_selects_the_paper_local_particle_operator</code><span aria-hidden="true"> · </span><code>radiation_friedmann_condition_extinguishes_massless_scalar_creation</code><span aria-hidden="true"> · </span><code>dust_friedmann_condition_extinguishes_infinite_mass_scalar_creation</code><span aria-hidden="true"> · </span><code>heuristic_creation_feedback_selects_the_two_friedmann_forms</code><span aria-hidden="true"> · </span><code>rough_present_universe_argument_leaves_only_massless_scalar_creation</code><span aria-hidden="true"> · </span><code>conformal_frequency_preservation_excludes_massless_nonzero_spin_creation</code><span aria-hidden="true"> · </span><code>statically_bounded_conformal_result_and_author_extension_supply_arbitrary_claim</code><span aria-hidden="true"> · </span><code>conformal_result_supplies_massless_nonzero_spin_no_creation</code><span aria-hidden="true"> · </span><code>independent_routes_establish_complete_scoped_result</code><span aria-hidden="true"> · </span><code>named_bogoliubov_result_does_not_supply_equations_twenty_eight_fifty_two_and_fifty_five</code><span aria-hidden="true"> · </span><code>named_bogoliubov_relation_does_not_supply_equations_thirteen_thirty_nine_and_forty</code><span aria-hidden="true"> · </span><code>a_bogoliubov_expansion_does_not_by_itself_establish_particle_creation</code><span aria-hidden="true"> · </span><code>adiabatic_invariance_does_not_supply_strict_conservation</code><span aria-hidden="true"> · </span><code>canonical_quantization_does_not_derive_the_minimization_postulate</code><span aria-hidden="true"> · </span><code>produced_particles_do_not_supply_physical_particle_selection</code><span aria-hidden="true"> · </span><code>one_no_creation_regime_does_not_generalize_to_every_species</code><span aria-hidden="true"> · </span><code>heuristic_feedback_does_not_derive_the_einstein_equation</code><span aria-hidden="true"> · </span><code>nonzero_spin_conformal_invariance_does_not_cover_the_minimal_scalar</code><span aria-hidden="true"> · </span><code>statically_bounded_conformal_no_creation_does_not_supply_arbitrary_expansion_claim</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (16)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>canonical_quantization_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>spin_statistics_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>bogoliubov_creation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>infinite_volume_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>adiabatic_invariance_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>physical_particle_definition_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>description_relative_particle_content_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>radiation_no_creation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>dust_no_creation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>conformal_no_creation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>heuristic_feedback_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>present_universe_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_scoped_result_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (22)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>local_setup_steps_do_not_claim_unearned_predecessors</code><span aria-hidden="true"> · </span><code>canonical_statistics_bogoliubov_and_infinite_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>adiabatic_particle_and_no_creation_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>conformal_feedback_and_present_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>early_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>particle_and_no_creation_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>late_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>particle_content_route_requires_physical_selection_without_rewriting_bogoliubov</code><span aria-hidden="true"> · </span><code>statistics_result_retains_interpretive_status</code><span aria-hidden="true"> · </span><code>bogoliubov_result_retains_deferred_and_interpretive_status</code><span aria-hidden="true"> · </span><code>particle_content_relativity_retains_interpretive_status</code><span aria-hidden="true"> · </span><code>adiabatic_result_retains_imported_status</code><span aria-hidden="true"> · </span><code>particle_result_retains_physical_and_interpretive_status</code><span aria-hidden="true"> · </span><code>dust_result_retains_infinite_mass_approximation_status</code><span aria-hidden="true"> · </span><code>conformal_arbitrary_result_retains_interpretive_extension_status</code><span aria-hidden="true"> · </span><code>feedback_result_retains_expectation_and_interpretive_status</code><span aria-hidden="true"> · </span><code>present_result_retains_approximate_and_expected_status</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (43)</h3>
+            <p class="identifier-run"><code>canonicalSetup</code><span aria-hidden="true"> · </span><code>canonicalCalculation</code><span aria-hidden="true"> · </span><code>canonicalResult</code><span aria-hidden="true"> · </span><code>statisticsSetup</code><span aria-hidden="true"> · </span><code>statisticsCalculation</code><span aria-hidden="true"> · </span><code>statisticsResult</code><span aria-hidden="true"> · </span><code>bogoliubovSetup</code><span aria-hidden="true"> · </span><code>bogoliubovCalculation</code><span aria-hidden="true"> · </span><code>bogoliubovValueFormula</code><span aria-hidden="true"> · </span><code>bogoliubovParticleInterpretation</code><span aria-hidden="true"> · </span><code>bogoliubovResult</code><span aria-hidden="true"> · </span><code>particleContentInterpretation</code><span aria-hidden="true"> · </span><code>particleContentRelativity</code><span aria-hidden="true"> · </span><code>infiniteVolumeSetup</code><span aria-hidden="true"> · </span><code>infiniteVolumeCalculation</code><span aria-hidden="true"> · </span><code>infiniteVolumeResult</code><span aria-hidden="true"> · </span><code>adiabaticSetup</code><span aria-hidden="true"> · </span><code>adiabaticCalculation</code><span aria-hidden="true"> · </span><code>adiabaticResult</code><span aria-hidden="true"> · </span><code>particleDefinitionSetup</code><span aria-hidden="true"> · </span><code>minimizationPostulate</code><span aria-hidden="true"> · </span><code>particleDefinitionCalculation</code><span aria-hidden="true"> · </span><code>physicalParticleSelection</code><span aria-hidden="true"> · </span><code>particleDefinitionResult</code><span aria-hidden="true"> · </span><code>radiationSetup</code><span aria-hidden="true"> · </span><code>radiationCalculation</code><span aria-hidden="true"> · </span><code>radiationResult</code><span aria-hidden="true"> · </span><code>dustSetup</code><span aria-hidden="true"> · </span><code>dustCalculation</code><span aria-hidden="true"> · </span><code>dustResult</code><span aria-hidden="true"> · </span><code>conformalSetup</code><span aria-hidden="true"> · </span><code>conformalCalculation</code><span aria-hidden="true"> · </span><code>conformalBoundedResult</code><span aria-hidden="true"> · </span><code>conformalArbitraryExpansionInterpretation</code><span aria-hidden="true"> · </span><code>conformalResult</code><span aria-hidden="true"> · </span><code>feedbackSetup</code><span aria-hidden="true"> · </span><code>feedbackHypotheses</code><span aria-hidden="true"> · </span><code>feedbackCalculation</code><span aria-hidden="true"> · </span><code>feedbackResult</code><span aria-hidden="true"> · </span><code>presentUniverseSetup</code><span aria-hidden="true"> · </span><code>presentUniverseApproximation</code><span aria-hidden="true"> · </span><code>presentUniverseResult</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (43)</h3>
+            <p class="identifier-run"><code>canonicalSetup</code><span aria-hidden="true"> · </span><code>canonicalCalculation</code><span aria-hidden="true"> · </span><code>canonicalResult</code><span aria-hidden="true"> · </span><code>statisticsSetup</code><span aria-hidden="true"> · </span><code>statisticsCalculation</code><span aria-hidden="true"> · </span><code>statisticsResult</code><span aria-hidden="true"> · </span><code>bogoliubovSetup</code><span aria-hidden="true"> · </span><code>bogoliubovCalculation</code><span aria-hidden="true"> · </span><code>bogoliubovValueFormula</code><span aria-hidden="true"> · </span><code>bogoliubovInterpretation</code><span aria-hidden="true"> · </span><code>bogoliubovResult</code><span aria-hidden="true"> · </span><code>particleContentInterpretation</code><span aria-hidden="true"> · </span><code>particleContentRelativity</code><span aria-hidden="true"> · </span><code>infiniteSetup</code><span aria-hidden="true"> · </span><code>infiniteCalculation</code><span aria-hidden="true"> · </span><code>infiniteResult</code><span aria-hidden="true"> · </span><code>adiabaticSetup</code><span aria-hidden="true"> · </span><code>adiabaticCalculation</code><span aria-hidden="true"> · </span><code>adiabaticResult</code><span aria-hidden="true"> · </span><code>particleSetup</code><span aria-hidden="true"> · </span><code>minimizationPostulate</code><span aria-hidden="true"> · </span><code>particleCalculation</code><span aria-hidden="true"> · </span><code>particleSelection</code><span aria-hidden="true"> · </span><code>particleResult</code><span aria-hidden="true"> · </span><code>radiationSetup</code><span aria-hidden="true"> · </span><code>radiationCalculation</code><span aria-hidden="true"> · </span><code>radiationResult</code><span aria-hidden="true"> · </span><code>dustSetup</code><span aria-hidden="true"> · </span><code>dustCalculation</code><span aria-hidden="true"> · </span><code>dustResult</code><span aria-hidden="true"> · </span><code>conformalSetup</code><span aria-hidden="true"> · </span><code>conformalCalculation</code><span aria-hidden="true"> · </span><code>conformalBoundedResult</code><span aria-hidden="true"> · </span><code>conformalInterpretation</code><span aria-hidden="true"> · </span><code>conformalResult</code><span aria-hidden="true"> · </span><code>feedbackSetup</code><span aria-hidden="true"> · </span><code>feedbackHypotheses</code><span aria-hidden="true"> · </span><code>feedbackCalculation</code><span aria-hidden="true"> · </span><code>feedbackResult</code><span aria-hidden="true"> · </span><code>presentSetup</code><span aria-hidden="true"> · </span><code>presentApproximation</code><span aria-hidden="true"> · </span><code>presentResult</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (43)</h3>
+            <p class="identifier-run"><code>stateCanonicalSetup</code><span aria-hidden="true"> · </span><code>supplyCanonicalCalculation</code><span aria-hidden="true"> · </span><code>deriveCanonicalResult</code><span aria-hidden="true"> · </span><code>stateStatisticsSetup</code><span aria-hidden="true"> · </span><code>supplyStatisticsCalculation</code><span aria-hidden="true"> · </span><code>deriveStatisticsResult</code><span aria-hidden="true"> · </span><code>stateBogoliubovSetup</code><span aria-hidden="true"> · </span><code>supplyBogoliubovCalculation</code><span aria-hidden="true"> · </span><code>deriveBogoliubovValueFormula</code><span aria-hidden="true"> · </span><code>stateBogoliubovInterpretation</code><span aria-hidden="true"> · </span><code>deriveBogoliubovResult</code><span aria-hidden="true"> · </span><code>stateParticleContentInterpretation</code><span aria-hidden="true"> · </span><code>deriveParticleContentRelativity</code><span aria-hidden="true"> · </span><code>stateInfiniteSetup</code><span aria-hidden="true"> · </span><code>supplyInfiniteCalculation</code><span aria-hidden="true"> · </span><code>deriveInfiniteResult</code><span aria-hidden="true"> · </span><code>stateAdiabaticSetup</code><span aria-hidden="true"> · </span><code>supplyAdiabaticCalculation</code><span aria-hidden="true"> · </span><code>deriveAdiabaticResult</code><span aria-hidden="true"> · </span><code>stateParticleSetup</code><span aria-hidden="true"> · </span><code>stateMinimizationPostulate</code><span aria-hidden="true"> · </span><code>supplyParticleCalculation</code><span aria-hidden="true"> · </span><code>derivePhysicalParticleSelection</code><span aria-hidden="true"> · </span><code>deriveParticleResult</code><span aria-hidden="true"> · </span><code>stateRadiationSetup</code><span aria-hidden="true"> · </span><code>supplyRadiationCalculation</code><span aria-hidden="true"> · </span><code>deriveRadiationResult</code><span aria-hidden="true"> · </span><code>stateDustSetup</code><span aria-hidden="true"> · </span><code>supplyDustCalculation</code><span aria-hidden="true"> · </span><code>deriveDustResult</code><span aria-hidden="true"> · </span><code>stateConformalSetup</code><span aria-hidden="true"> · </span><code>supplyConformalCalculation</code><span aria-hidden="true"> · </span><code>deriveConformalBoundedResult</code><span aria-hidden="true"> · </span><code>stateConformalInterpretation</code><span aria-hidden="true"> · </span><code>deriveConformalResult</code><span aria-hidden="true"> · </span><code>stateFeedbackSetup</code><span aria-hidden="true"> · </span><code>stateFeedbackHypotheses</code><span aria-hidden="true"> · </span><code>supplyFeedbackCalculation</code><span aria-hidden="true"> · </span><code>deriveFeedbackResult</code><span aria-hidden="true"> · </span><code>statePresentSetup</code><span aria-hidden="true"> · </span><code>supplyPresentApproximation</code><span aria-hidden="true"> · </span><code>derivePresentResult</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (13)</h3>
+            <p class="identifier-run"><code>canonicalQuantization</code><span aria-hidden="true"> · </span><code>spinStatistics</code><span aria-hidden="true"> · </span><code>bogoliubovCreation</code><span aria-hidden="true"> · </span><code>infiniteVolume</code><span aria-hidden="true"> · </span><code>adiabaticInvariance</code><span aria-hidden="true"> · </span><code>physicalParticleDefinition</code><span aria-hidden="true"> · </span><code>descriptionRelativeParticleContent</code><span aria-hidden="true"> · </span><code>radiationNoCreation</code><span aria-hidden="true"> · </span><code>dustNoCreation</code><span aria-hidden="true"> · </span><code>conformalNoCreation</code><span aria-hidden="true"> · </span><code>heuristicFeedback</code><span aria-hidden="true"> · </span><code>presentUniverseApproximation</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (13)</h3>
+            <p class="identifier-run"><code>canonicalCommutatorPropagation</code><span aria-hidden="true"> · </span><code>continuityBasedStatisticsSelection</code><span aria-hidden="true"> · </span><code>bogoliubovPairCreation</code><span aria-hidden="true"> · </span><code>infiniteVolumeRepresentationChange</code><span aria-hidden="true"> · </span><code>oscillatorAdiabaticArgument</code><span aria-hidden="true"> · </span><code>minimizationBasedParticleDefinition</code><span aria-hidden="true"> · </span><code>physicallySelectedParticleContent</code><span aria-hidden="true"> · </span><code>radiationFriedmannNoCreation</code><span aria-hidden="true"> · </span><code>dustFriedmannNoCreation</code><span aria-hidden="true"> · </span><code>conformalFrequencyPreservation</code><span aria-hidden="true"> · </span><code>heuristicCreationBackreaction</code><span aria-hidden="true"> · </span><code>roughPresentEpochEstimate</code><span aria-hidden="true"> · </span><code>completePaperAssessment</code></p>
+          </div>
+        </div>
+      </details>
+          <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="canonicalQuantization">
+        <h3 data-route-field="identifier"><code>canonicalQuantization</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>canonicalCommutatorPropagation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCanonicalSetup</code>, <code>supplyCanonicalCalculation</code>, <code>deriveCanonicalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>canonicalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="spinStatistics">
+        <h3 data-route-field="identifier"><code>spinStatistics</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>continuityBasedStatisticsSelection</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>canonicalQuantization</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateStatisticsSetup</code>, <code>supplyStatisticsCalculation</code>, <code>deriveStatisticsResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>statisticsResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="bogoliubovCreation">
+        <h3 data-route-field="identifier"><code>bogoliubovCreation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>bogoliubovPairCreation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>canonicalQuantization</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateBogoliubovSetup</code>, <code>supplyBogoliubovCalculation</code>, <code>deriveBogoliubovValueFormula</code>, <code>stateBogoliubovInterpretation</code>, <code>deriveBogoliubovResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>bogoliubovSetup</code>, <code>bogoliubovValueFormula</code>, <code>bogoliubovResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="infiniteVolume">
+        <h3 data-route-field="identifier"><code>infiniteVolume</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>infiniteVolumeRepresentationChange</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>bogoliubovCreation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateInfiniteSetup</code>, <code>supplyInfiniteCalculation</code>, <code>deriveInfiniteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>infiniteResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="adiabaticInvariance">
+        <h3 data-route-field="identifier"><code>adiabaticInvariance</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>oscillatorAdiabaticArgument</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateAdiabaticSetup</code>, <code>supplyAdiabaticCalculation</code>, <code>deriveAdiabaticResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>adiabaticResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="physicalParticleDefinition">
+        <h3 data-route-field="identifier"><code>physicalParticleDefinition</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>minimizationBasedParticleDefinition</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateParticleSetup</code>, <code>stateMinimizationPostulate</code>, <code>supplyParticleCalculation</code>, <code>derivePhysicalParticleSelection</code>, <code>deriveParticleResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>particleSelection</code>, <code>particleResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="descriptionRelativeParticleContent">
+        <h3 data-route-field="identifier"><code>descriptionRelativeParticleContent</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>physicallySelectedParticleContent</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>bogoliubovCreation</code>, <code>physicalParticleDefinition</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateParticleContentInterpretation</code>, <code>deriveParticleContentRelativity</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>particleContentRelativity</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="radiationNoCreation">
+        <h3 data-route-field="identifier"><code>radiationNoCreation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>radiationFriedmannNoCreation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>physicalParticleDefinition</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRadiationSetup</code>, <code>supplyRadiationCalculation</code>, <code>deriveRadiationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>radiationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="dustNoCreation">
+        <h3 data-route-field="identifier"><code>dustNoCreation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>dustFriedmannNoCreation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>physicalParticleDefinition</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDustSetup</code>, <code>supplyDustCalculation</code>, <code>deriveDustResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>dustResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="conformalNoCreation">
+        <h3 data-route-field="identifier"><code>conformalNoCreation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conformalFrequencyPreservation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateConformalSetup</code>, <code>supplyConformalCalculation</code>, <code>deriveConformalBoundedResult</code>, <code>stateConformalInterpretation</code>, <code>deriveConformalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>conformalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="heuristicFeedback">
+        <h3 data-route-field="identifier"><code>heuristicFeedback</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>heuristicCreationBackreaction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>radiationNoCreation</code>, <code>dustNoCreation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFeedbackSetup</code>, <code>stateFeedbackHypotheses</code>, <code>supplyFeedbackCalculation</code>, <code>deriveFeedbackResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>feedbackResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="presentUniverseApproximation">
+        <h3 data-route-field="identifier"><code>presentUniverseApproximation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>roughPresentEpochEstimate</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>dustNoCreation</code>, <code>conformalNoCreation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePresentSetup</code>, <code>supplyPresentApproximation</code>, <code>derivePresentResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>presentResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeScopedResult">
+        <h3 data-route-field="identifier"><code>completeScopedResult</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>canonicalQuantization</code>, <code>spinStatistics</code>, <code>bogoliubovCreation</code>, <code>infiniteVolume</code>, <code>adiabaticInvariance</code>, <code>physicalParticleDefinition</code>, <code>descriptionRelativeParticleContent</code>, <code>radiationNoCreation</code>, <code>dustNoCreation</code>, <code>conformalNoCreation</code>, <code>heuristicFeedback</code>, <code>presentUniverseApproximation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving thirteen routes, forty-three claims, value-level equations (13), (28), (39), (40), (52), and (55), four independent roots, explicit particle interpretation and grounding, the later physical particle selection and description-relative content route, infinite-volume and adiabatic limits, three noninterchangeable no-creation regimes, the bounded conformal proof and qualified arbitrary-expansion extension, two qualified cosmological extensions, ten countermodels, nine route-composition guards, and nine epistemic audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Parker1969.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Parker1969/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Parker1969/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-canonical","label":"Concept: canonical propagation","terms":["canonical propagation","canonical quantization","propagated canonical result","bosonic canonical relations"]},
+      {"target":"concept-statistics","label":"Concept: scalar statistics","terms":["continuity-selected statistics","scalar boson statistics","boson statistics","fermionic propagation"]},
+      {"target":"concept-bogoliubov","label":"Concept: Bogoliubov mixing","terms":["Bogoliubov mode mixing","Bogoliubov relation","Bogoliubov mixing","negative-frequency mixing","creation coefficient"]},
+      {"target":"concept-interpretation","label":"Interpretation: produced particles","terms":["particle interpretation","physical particle interpretation","interpretation bridge","produced particles"]},
+      {"target":"concept-infinite-volume","label":"Limit: infinite-volume separation","terms":["infinite-volume separation","infinite-volume consequence","orthogonal vacua","vacuum representations"]},
+      {"target":"concept-adiabatic","label":"Limit: adiabatic invariance","terms":["adiabatic invariance","adiabatic invariant","infinitely slow limit","strict conservation"]},
+      {"target":"concept-minimization","label":"Postulate: particle definition","terms":["minimization postulate","successive time-variation minimization","physical particle operator","instantaneous Hamiltonian diagonalization"]},
+      {"target":"concept-particle-content","label":"Interpretation: description-relative content","terms":["description-relative particle content","description-relative vacuum status","particle-content relativity","physically selected observation-time description"]},
+      {"target":"concept-radiation","label":"Regime: radiation no creation","terms":["radiation no creation","radiation no-creation","radiation Friedmann universe","massless minimally coupled scalar"]},
+      {"target":"concept-dust","label":"Regime: dust no creation","terms":["dust no creation","dust no-creation","dust Friedmann universe","infinite-mass scalar"]},
+      {"target":"concept-conformal","label":"Regime: conformal no creation","terms":["conformal no creation","conformal invariance","conformally invariant","frequency-split preservation","statically bounded expansion","arbitrary-scale extension","massless nonzero-spin"]},
+      {"target":"concept-feedback","label":"Expectation: creation feedback","terms":["heuristic feedback","creation feedback","opposing-backreaction hypothesis","feedback selection"]},
+      {"target":"concept-present","label":"Approximation: present epoch","terms":["present-epoch estimate","present-universe assessment","present-universe approximation","rough present-epoch"]},
+      {"target":"concept-grounding","label":"Bridge: theory–world grounding","terms":["theory–world grounding","theory-model grounding","grounding premise","grounded particle production"]},
+      {"target":"eq-canonical","label":"Equation 1: canonical result","terms":["redshifting as"]},
+      {"target":"eq-statistics","label":"Equation 2: statistics selection","terms":["continuity across the static limit"]},
+      {"target":"eq-mixing","label":"Equation 3: occupation from mixing","terms":["integrated mixing norm"]},
+      {"target":"eq-production","label":"Equation 4: physical production","terms":["opposite-momentum pairs"]},
+      {"target":"eq-infinite-volume","label":"Equation 5: infinite volume","terms":["nonseparable in that limit"]},
+      {"target":"eq-adiabatic","label":"Equation 6: adiabatic boundary","terms":["not strictly constant"]},
+      {"target":"eq-minimization","label":"Equation 7: particle operator","terms":["infinite particle density"]},
+      {"target":"eq-relative-content","label":"Equation 7b: relative particle content","terms":["same scalar field state","physically selected observation-time description"]},
+      {"target":"eq-radiation","label":"Equation 8a: radiation regime","terms":["radiation no-creation equation"]},
+      {"target":"eq-dust","label":"Equation 8b: dust regime","terms":["dust no-creation equation"]},
+      {"target":"eq-conformal","label":"Equation 8c: conformal regime","terms":["preserved frequency split"]},
+      {"target":"eq-feedback","label":"Equation 9: feedback","terms":["long-time minimization hypothesis"]},
+      {"target":"eq-present","label":"Equation 10: present epoch","terms":["Hubble-scale wavelength estimate"]},
+      {"target":"eq-shared-production","label":"Equation 11: shared production","terms":["applicable shared Bogoliubov route"]},
+      {"target":"eq-grounding","label":"Equation 12: grounded transfer","terms":["physical-world truth"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

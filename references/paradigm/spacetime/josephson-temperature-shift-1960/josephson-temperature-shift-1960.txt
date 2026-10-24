@@ -1,0 +1,155 @@
+VOLUME   4, NUMBER 7                         PHYSICAL REVI EW LETTERS                                                   APRIL 1, 1960
+
+
+Expressed in this unit, the result is                                      been pr'eoccupied with it.
+         (hv)         /(b, v)           =+ 1.05+ 0. 10,
+                exp             theor
+                                                                              Supported in part by the joint program of the office
+where the plus sign indicates that the frequency                           of Naval Research and the U. S. Atomic Energy Com-
+increases in falling, as expected.                                         mission and by a grant from the Higgins Scientific
+  These data were collected in about 10 days of                            Trust.
+operation. We expect to continue counting with                              ~R. V. Pound and G. A. Bebka, Jr. , Phys. Rev.
+some improvements in sensitivity, and to reduce                           Letters 3, 439 (1959).
+the statistical uncertainty about fourfold. With                            2A. Einstein, Ann. Physik 35, 898 (1911).
+                                                                            3R. L. Mossbauer, Z. Physik 151, 124 (1958);
+our present experimental arrangement this should
+result in a comparable reduction in error in the                          Naturwissenschaften   45, 538 (1958); Z. Naturforsch.
+                                                                          14a, 211 (1959).
+measurement since we believe we can take ade-                               4B. V. Pound and G. A. Rebka, Jr. , Phys. Rev.
+quate steps to avoid systematic errors on the re-                         Letters 3, 554 (1959).
+sulting scale. A higher baseline or possibly a                              SR. V. Pound and G. A. Bebka, Jr. , Phys. Rev.
+narrower y ray would seem to be required to                               Letters 4, 274 (1960).
+extend the precision by a factor much larger than                           6We wish to thank Mr. F. Bosebury of the Research
+this.                                                                     Laboratory of Electronics, Massachusetts Institute of
+  We wish to express deep appreciation for the                            Technology, for providing his facilities for this treat-
+                                                                          ment.
+generosity, encouragement, and assistance with                               See E. H. Hall, Phys. Rev. 17, 245 (1903), first
+details of the experiment accorded us by our                              paragraph.
+colleagues and the entire technical staff of these                          ST. E. Cranshaw, J. P. Schiffer, and A. B. White-
+laboratories during the three months we have                              head, Phys. Rev. Letters 4, 163 (1960).
+
+
+
+
+                 TEMPERATURE-DEPENDENT                            SHIFT OF y RAYS EMITTED BY A SOLID
+                                                                B. D. Josephson
+                                                 Trinity College, Cambridge, England
+                                                       (Received March 11, 1960)
+
+
+
+  Recent experiments by Mossbauer' have shown
+that when low-energy y rays are emitted from                               by
+                                                                             The change in energy,      I,   of the solid is given
+
+nuclei in a solid a certain proportion of them are
+                                                                                  0E = (aH) = 0(P.'/2m. ) = -5m. (P.'/2m. ')
+unaffected by the Doppler effect. It is the pur-                                                                i   Z       i
+pose of this Letter to show that they are never-
+theless subject to a temperature-dependent    shift
+to lower energy which can be attributed to the
+                                                                          where Tz is the expectation value of the kinetic
+relativistic time dilatation caused by the motion
+of the nuclei.                                                            energy of the ith atom. The energy of the y ray
+                                                                          must accordingly be reduced by 5Z so there is a
+  Let us regard the solid as a system of inter-
+                                                                          shift of relative magnitude 0E/E =Tg/mtc'. The
+acting atoms with the Hamiltonian
+                                                                          same formula can be deduced by regarding the
+           H =Qp. '/2m. + V(r,
+                        2         g
+                                            r,   ~   ~ ~
+                                                           ).             shift as due to a relativistic time dilatation.
+                                                                             To estimate Ti we make the following assump-
+The Mossbauer effect is due to those processes                            tions: (i) The atoms all have the same mass,
+in which the phonon occupation numbers do not                             and the kinetic energy is equally distributed
+change. It might appear that in such cases the                            among them. (ii) The kinetic energy is half the
+energy of the solid is unaltered, but this is not                         total lattice energy, i.e. , we assume that the
+so, as the nucleus which emits the y ray changes                          forces coupling the atoms are harmonic. Under
+its mass, and this affects the lattice vibrations.                        these assumptions Tf/m; = -,'U, where U is the
+Suppose the nucleus of the ith atom emits a y ray
+of energy E, its mass changing by Dmin =                        E/c'-     lattice energy per unit mass. The relative shift
+                                                                          is thus given by 0E/E = U/2c'. For Fe at 300'K
+
+                                                                                                                                 341
+VoLUMK   4, NUMBER                    PHYSICAX. RSVrZW I. KTTKRS                                  ApmiI.   1, 1/60
+
+this has the value 8 &10 ' . Clearly a compen-              y rays,  such as those to measure the gravitation-
+sating shift would occur for absorption provided            al red shift. '~3
+source and absorber were identical and at the                 I would like to thank Dr. Ziman, Professor
+same temperature. A small difference in tem-                O. R. Frisch, and Dr. %. Marshall for helpful
+perature between source and absorber leads to               discussions.
+a relative shift per degree given by 5E/E =C~/2c'
+                                                              ~R. L. Mossbauer, Z. Physik 151, 124 (195S}.
+where C is the specific heat. For Fe at 300'K                 2R. V. Pound and G. A. Rebka, Phys. Rev. Letters
+this is 2. 2x10 "/'K. This is sufficient for it to          3, 554 {1959}.
+be necessary to take it into account in accurate              3T. E. Cranshaw, J. P. Schiffer, and A. B. White-
+experiments using the resonance absorption of               head, Phys. Rev. Letters 4, 163 {1960}.
+
+
+
+
+                 UPPER LIMIT FOR THE ANISOTROPY OF INERTIAL MASS FROM
+                           NUCLEAR RESONANCE EXPERIMENTS
+                            V. %. Hughes,     H. G. Robinson, and V. Beltran-Lopez
+                            Gibbs Laboratory,  Yale University, New Haven, Connecticut
+                                            {Received March 2, 1960}
+
+   Mach's principle states that the inertial mass           potential due to the anisotropic mass term 4m is
+of a body is determined by the total distribution
+of matter in the universe; if the matter distribu-
+tion is not isotropic, it is conceivable that the
+                                                            Here T is the average kinetic energy of the par-
+mass of a body depends on its direction of accel-
+                                                            ticle, P, is the Legendre polynomial of order 2,
+eration and is a tensor rather than a scalar
+                                                            and 8 is the angle between the direction of ac-
+quantity. Thus the matter in our galaxy is not
+                                                            celeration of the particle (determined by the
+distributed isotropically with respect to the
+                                                            direction of an external magnetic field H and by
+earth, and hence the mass of a body on the earth
+                                                            the magnetic quantum state) and the direction to
+may depend on the direction of its acceleration
+                                                            the galactic center. This equation is based on
+with respect to the direction towards the center
+                                                            the assumption that hm varies as P, (cos8). The
+of our galaxy. Cocconi and Salpeter' have pro-
+                                                            first experiment suggested was to observe the
+posed that the total inertial mass of a body on
+                                                            Zeeman splitting in an atom' and the second was
+the earth be considered the sum of an isotropic
+                                                            to observe the Zeeman splitting in the excited
+part m and an anisotropic part 4m, and that the
+contribution to the mass of a body on the earth
+                                                            nuclear state of Fe" by use of the Mossbauer
+due to a mass Rt a distance y away from the body
+                                                            effect. 3 [The change in binding energy due to
+                                                            bm will not be given exactly by Eq. (2) in the
+is proportional to &/r~ (0 + v-1). The ratio of
+                                                            nuclear case, but if the nucleus is idealized as
+4m, due to a mass ~.a distance x away, to m,
+due to the total mass in the universe, is
+                                                            a single particle in a spherically symmetric
+                                                            square well potential a similar type of equation
+           ~m    K          3- v                            applies. ] For both experiments effects are to be
+                     v          (3- v)'                     measured as a function of the angle 0. The
+            m    x       4mpR
+                                                            models used for the atom and the nucleus are
+          "
+in which p= average density of matter in the uni-
+verse (10 g/cm') and R = radius of the universe
+                                                            adequate for the order of magnitude estimate we
+                                                            require for  ~.
+(3 x10" cm). ' If bm is ascribed to our own gal-              In this Letter we report an experiment using
+axy, then. r=2. 5~10" cm and 5K=3x10 g,                     nuclear magnetic resonance in the ground state
+where the total mass of the galaxy is considered            of nuclei to test for the anisotropy of mass.
+concentrated at its center. Hence for v= 1,                 This method gives a sensitivity some factor of
+bm/m =2x10 ' and for @=0, bm/m=3 x10 '0.                    10 greater than could be achieved in the experi-
+  Cocconi and Salpeter have suggested several               ment suggested by Cocconi and Salpeter using
+experiments to test for this anisotropy of mass             the Mossbauer effect. In addition, we report
+based on the observation that the contribution to           experiments on the Zeeman effect in atoms of
+the binding energy of a particle in a Coulomb               the first type suggested by Cocconi and Salpeter.
+
+342
+

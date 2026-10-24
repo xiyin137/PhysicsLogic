@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Press and Schechter's 1974 self-similar gravitational-condensation paper.">
+  <title>Formation of Galaxies and Clusters by Self-Similar Gravitational Condensation — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 139</span></div>
+      <p class="kicker">Formal reconstruction · cold point-mass cosmology, spherical recollapse, Gaussian threshold counting, missing-mass correction, self-similar spectrum, N-body evidence, note-added-in-proof correction, observations, and prospectus scope</p>
+      <h1>Formation of Galaxies and Clusters of Galaxies by Self-Similar Gravitational Condensation</h1>
+      <p class="subtitle">The full logic of the Press–Schechter construction—from grainy initial conditions to a normalized mass spectrum, tentative numerical bootstrap, and qualified phenomenology</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> William H. Press and Paul Schechter</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.PressSchechter1974</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">Within an idealized cold, pressureless, self-gravitating point-mass gas in a post-recombination Friedmann cosmology, positive spherical overdensity is supplied as the exact criterion for recollapse; a virialization bridge converts recollapse into a sufficiently bound aggregate, and the separate effective-particle rule represents that aggregate as one larger particle. In the maximum-variance case, equations (7)-(11) retain the variance-per-volume relation, initial-spectrum second mass moment, Gaussian density, density-contrast width, and erfc tail giving the raw collapsed fraction. A distinct underdense-accretion correction retains the factor-two collapsed-mass equality while preserving spectral shape and order-unity boundary error. Equations (12)-(13) retain the differentiated tail and normalized analytic number-density spectrum with its M<sup>-3/2</sup> prefactor and exponential high-mass cutoff. Moment reproduction, disappearance of the initial scale, and separate scaling calculations establish self-similarity. Two 1000-body experiments provide qualified numerical evidence, not a definitive nonlinear bootstrap theorem. The note added in proof then retracts the ordered-case analytic scaling equations, replaces the linear mass-radius exponent 3/2 by 6/7, preserves exponent 2 in the maximum-variance case, and states that the numerical results are independent of the analytic error. Observational comparisons retain dangerous epoch/class identifications, a globular-cluster failure, a severe seed problem, a cluster-only alternative, and only a definition-sensitive broad deceleration estimate. The paper remains explicitly semiquantitative and a prospectus for future work.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">8 routes · 34 semantic claims · 34 sourced steps · 3 independent source roots · imported collapse, abundance, moment, scaling, proof-correction, and deceleration inputs · 1 author-qualified numerical conclusion · 1 controlled observational comparison · 2 grounded shared semantic adapters · 12 formal countermodels · 6 inherited-status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal argument begins with a deliberately idealized cosmological gas. Grainy point masses move coldly and pressurelessly in an expanding Friedmann background; no long-wavelength spectrum is imposed, and discreteness seeds larger-scale structure. A separately supplied rule says that a sufficiently bound aggregate may be treated as one effective particle at the next scale. For a spherical perturbation initially comoving with the background, an imported energy calculation identifies positive overdensity with recollapse. A virialization bridge supplies maximum expansion, violent relaxation, virialization, gas membership, and boundedness; only then does the effective-particle rule supply the representation.</p>
+        <p>The analytic abundance route is not a single Gaussian integral. Random positions and maximum-variance scaling retain equations (7)-(10) for variance, the initial spectrum's second mass moment, the Gaussian density, and its width; equation (11) then gives the raw above-threshold erfc tail. A separate spherical estimate asserts that initially underdense material accretes, retaining an explicit factor-two collapsed-mass equality while preserving spectral shape; boundary-overlap uncertainty remains order unity. Only after both outputs are available do equations (12)-(13) retain the differentiated tail and normalized differential spectrum with an M<sup>-3/2</sup> low-mass prefactor and exponential cutoff. Reproduction of moments and loss of the arbitrary starting scale, together with separate scaling calculations, support self-similarity.</p>
+        <p>Numerical and observational developments are weaker. The two 1000-body experiments support a tentative bootstrap reading while retaining finder bias, numerical systematics, and the need for further study. A separate route formalizes the note added in proof: the ordered analytic scaling is retracted and corrected without retracting the numerical results. Phenomenological comparison consumes that correction, depends on explicitly dangerous identifications of object classes with condensation epochs, and retains failures, unexplained seed masses, omitted baryonic physics, and only broad parameter estimates. Lean checks the dependency structure without upgrading any of those qualifications.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement below comes only from <code>PressSchechter1974.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The source map anchors calculations to original journal pages and equations, including the published note added in proof on p. 438. Implication-shaped calculations and bridges are supplied independently; result steps are where selected inputs or certified predecessor outputs are applied to them. The Lean semantics retain equations (7)-(14b) as value-level proposition-valued equalities with imported integral, erfc, and derivative operators; they do not claim to prove those calculus steps. The equal-scale reproduction consequence of equations (14a)-(14b) is checked in Lean. No modern halo formula or unsupplied 1974 expression is added.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#gas-collapse">2 · Gas and collapse</a>
+      <a href="#mass-spectrum">3 · Mass spectrum</a>
+      <a href="#self-similarity">4 · Self-similarity</a>
+      <a href="#numerical">5 · Numerical experiments</a>
+      <a href="#proof-correction">6 · Proof correction</a>
+      <a href="#observations">7 · Observational assessment</a>
+      <a href="#scope">8 · Scope and conclusion</a>
+      <a href="#shared-semantics">9 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Eight routes grow from three independent source roots before they rejoin</h2></div>
+        <p class="lead dropcap">The source graph distinguishes chronology from logical consumption. Cold gas feeds spherical collapse through the effective-particle rule. The maximum-variance abundance route is independently supplied and then feeds self-similarity. The two numerical experiments are a third independent root. The note added in proof is the first route that consumes both self-similarity and numerical evidence; the observational and prospectus conclusions then retain every qualification.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node primary"><strong>Idealized cold point-mass gas</strong><span>Friedmann expansion · pressureless hierarchy · effective-particle rule</span></div><div class="route-line"></div><div class="route-node entropy"><strong>Spherical recollapse</strong><span>positive overdensity · virialized bound condensation</span></div></div>
+            <div class="route-branch"><div class="route-node mode"><strong>Analytic mass spectrum</strong><span>Gaussian tail · missing-half correction · normalized spectrum</span></div><div class="route-line"></div><div class="route-node entropy"><strong>Self-similar scaling</strong><span>moments · initial scale drops out · radius relations</span></div></div>
+            <div class="route-branch"><div class="route-node extension"><strong>Two N-body experiments</strong><span>independent qualified numerical evidence</span></div></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ self-similarity + numerical evidence</div>
+          <div class="route-node mode"><strong>Note added in proof</strong><span>ordered equations retracted · exponent corrected · maximum-variance result retained · numerics independent</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node extension"><strong>Observational assessment</strong><span>dangerous class/epoch assumptions · selected fits and failure · seed problem · cluster alternative · broad q estimate</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ all qualifications retained</div>
+          <div class="route-node conclusion"><strong>Prospectus conclusion</strong><span>analytic, numerical, and phenomenological outputs plus omitted physics and open problems</span></div>
+          <figcaption id="route-caption">Figure 1. Eight source-mapped routes. The analytic and numerical routes are source-independent rather than consequences of collapse or self-similarity; the correction route joins self-similarity and numerics, the observational route consumes the corrected result, and the final route depends on all seven substantive predecessors.</figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>Retained qualification</th></tr></thead>
+          <tbody>
+            <tr><td>Cosmological setting to cold-gas model</td><td><span class="status approximation">controlled idealization</span></td><td>Pressure, cooling, and imposed long-wavelength structure are absent.</td></tr>
+            <tr><td>Positive overdensity to recollapse</td><td><span class="status imported">imported spherical calculation</span></td><td>Virialization and effective-particle identification require another bridge.</td></tr>
+            <tr><td>Gaussian tail to normalized spectrum</td><td><span class="status imported">imported calculations + correction</span></td><td>The factor of two is a separate underdense-accretion approximation.</td></tr>
+            <tr><td>Moment reproduction to self-similarity</td><td><span class="status interpretation">interpretive bridge</span></td><td>Analytic self-similarity does not prove nonlinear bootstrap.</td></tr>
+            <tr><td>Two experiments to bootstrap claim</td><td><span class="status expectation">tentative author qualification</span></td><td>Finder bias, numerical systematics, and further investigation remain.</td></tr>
+            <tr><td>Original ordered scaling to corrected result</td><td><span class="status imported">imported proof-stage correction</span></td><td>Equations (23)–(27) are retracted for α = 1/3; the numerical evidence is retained.</td></tr>
+            <tr><td>Selected data comparisons to formation account</td><td><span class="status approximation">controlled phenomenological comparison</span></td><td>Dangerous epoch/class and mass–luminosity assumptions are explicit.</td></tr>
+            <tr><td>All routes to paper conclusion</td><td><span class="status open">open prospectus scope</span></td><td>Six stated shortcomings remain conjuncts of the final result.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="gas-collapse">
+        <div class="section-head"><span class="section-number">02</span><h2>A cold grainy gas supplies the hierarchy; positive spherical overdensity supplies recollapse</h2></div>
+
+        <h3>The controlled cosmological gas</h3>
+        <p class="lead">The selected model is an expanding Friedmann cosmology with a parabolic early phase and matter domination after recombination. It represents the selected world, which contains a self-gravitating point-mass gas. Dynamics are pressureless; the gas is statistically homogeneous at a scale lying strictly between the interparticle and horizon scales; peculiar velocities are cold; and Newtonian dynamics is effective at the homogeneity scale.</p>
+
+        <p>No long-wavelength perturbation spectrum is imposed. Instead, particle discreteness seeds fluctuations on larger scales. The hierarchical interpretation adds a separate rule: whenever a condensation belongs to the gas and is sufficiently bound, it may be represented as one effective particle of larger mass.</p>
+
+        <div class="equation conclusion" id="eq-cold-gas">
+          expanding post-recombination Friedmann model
+          + cold pressureless self-gravitating point masses
+          + interparticle scale &lt; homogeneity scale &lt; horizon scale
+          <br>
+          + no imposed long-wave spectrum
+          + discreteness-seeded structure
+          + bound-aggregate identification
+          ⇒ established sequential-condensation gas model.
+          <span class="condition"><code>cold_gas_scope_and_bound_aggregate_rule_establish_model</code>; journal pp. 426–427</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Cold-gas theorem</span><span class="status approximation">controlled model + interpretation</span></div><p>The result retains every cosmological and scale assumption together with the conditional effective-particle rule.</p><span class="source-anchor"><code>EstablishedColdGasModel</code></span></div>
+
+        <h3>Spherical collapse and effective-particle formation</h3>
+        <p>Select a spherical overdensity in the gas and world, initially comoving with the background, and apply the Friedmann energy equation. The setup already requires its overdensity δ to be positive. The imported spherical calculation states an exact biconditional within this setup:</p>
+
+        <div class="equation" id="eq-collapse-criterion">
+          gravitational recollapse ↔ δ &gt; 0.
+          <span class="condition"><code>SphericalCollapseCalculation</code>; journal p. 429 and Appendix p. 437</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>Because positivity is part of the setup, the reverse direction yields recollapse. A virialization bridge then supplies finite maximum expansion, violent relaxation, virialization as the selected condensation, membership in the gas, and sufficient binding. The separate effective-particle rule is applied to those last two facts to produce representation as one larger particle.</p>
+
+        <div class="equation conclusion" id="eq-bound-object">
+          positive initially comoving spherical overdensity
+          + imported recollapse equivalence
+          + virialization bridge
+          + effective-particle rule
+          <br>
+          ⇒ recollapsing, violently relaxed, virialized,
+          sufficiently bound effective particle.
+          <span class="condition"><code>positive_spherical_overdensity_yields_bound_effective_particle</code>; journal p. 429</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Spherical bound-condensation theorem</span><span class="status imported">imported collapse + supplied physical bridge</span></div><p>The conclusion retains both directions of (2), the actual recollapse, and every stage from maximum expansion to effective-particle identification.</p><span class="source-anchor"><code>EstablishedSphericalBoundCondensation</code></span></div>
+      </section>
+
+      <section id="mass-spectrum">
+        <div class="section-head"><span class="section-number">03</span><h2>The normalized mass spectrum needs a missing-half correction beyond Gaussian tail counting</h2></div>
+        <p class="lead">The maximum-variance counting setup includes the cold-gas scope together with independently random particle positions, the selected maximum-variance scaling, and a Gaussian large-volume approximation for the density contrast. In the source graph that complete setup is supplied independently of the spherical-collapse endpoint. The supplied Gaussian-tail calculation now retains equations (7)-(10): sigma-squared as variance per volume and as the initial spectrum's second mass moment, the centered Gaussian density, and the fractional density-contrast width. Equation (11) then integrates above the threshold R<sub>1</sub>/R<sub>2</sub> and returns the raw already-collapsed fraction as an erfc tail.</p>
+
+        <div class="equation" id="eq-gaussian-tail">
+          σ<sup>2</sup> = Σ<sup>2</sup>(V)/V = ∫ m<sup>2</sup>n(m)dm;
+          p(δ,V) = [√(2π)δ<sub>*</sub>]<sup>-1</sup> exp[-δ<sup>2</sup>/(2δ<sub>*</sub><sup>2</sup>)];
+          P = ∫<sub>R<sub>1</sub>/R<sub>2</sub></sub><sup>∞</sup> p(δ,V)dδ
+          = 1/2 erfc(R<sub>1</sub>ρ√V/(√2 R<sub>2</sub>σ)).
+          <span class="condition"><code>GaussianTailFormulaBundle</code>; equations (7)-(11), journal pp. 428-429</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>That raw fraction is not yet a normalized account of all matter. A distinct, setup-licensed underdense-accretion correction says that initially underdense material accretes, doubles the condensed mass, and preserves the spectrum’s shape. It does not consume the Gaussian-tail result as a premise, and it retains an order-unity error from overlap at condensation boundaries.</p>
+
+        <div class="equation conclusion" id="eq-missing-half">
+          maximum-variance counting setup
+          + separate spherical estimate that initially underdense material later accretes
+          <br>
+          ⇒ collapsed mass × 2,
+          with spectral shape preserved
+          and order-unity boundary-overlap uncertainty retained.
+          <span class="condition"><code>UnderdenseAccretionCorrection</code>; journal p. 429</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>Only after the counting setup, raw tail, mass doubling, and shape preservation are supplied does the analytic spectrum calculation retain equation (12) for dP/dM and equation (13) for the number density. The latter records both the factor-two conversion from completed mass density and the closed form with its M<sup>-3/2</sup> prefactor and exponential cutoff, alongside the four qualitative outputs.</p>
+
+        <div class="equation conclusion" id="eq-spectrum">
+          dP/dM = [2√(2π)]<sup>-1</sup>(R<sub>1</sub>/R<sub>2</sub>)(√ρ<sub>0</sub>/σ<sub>0</sub>)
+          M<sup>-1/2</sup> exp[-(R<sub>1</sub><sup>2</sup>/R<sub>2</sub><sup>2</sup>)(ρ<sub>0</sub>/σ<sub>0</sub><sup>2</sup>)M/2];
+          <br>
+          n<sub>2</sub>(M) = (2/M)ρ<sub>1</sub>(R<sub>1</sub>/R<sub>2</sub>)<sup>3</sup>dP/dM
+          = [√(2π)]<sup>-1</sup>(R<sub>1</sub>/R<sub>2</sub>)<sup>4</sup>
+          (ρ<sub>1</sub><sup>3/2</sup>/σ<sub>1</sub>)M<sup>-3/2</sup>
+          exp[-(R<sub>1</sub>/R<sub>2</sub>)<sup>2</sup>(ρ<sub>1</sub>/σ<sub>1</sub><sup>2</sup>)M/2].
+          <span class="condition"><code>EquationTwelveDifferentiatedTailFormulaAt</code> + <code>EquationThirteenMassSpectrumFormulaAt</code>; equations (12)-(13), journal p. 429</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Analytic-spectrum theorem</span><span class="status imported">Gaussian and spectrum calculations + controlled correction</span></div><p>The established proposition includes the counting setup, raw fraction, all four correction statements, all four qualitative spectrum outputs, equations (7)-(11), the separate factor-two equality, and equations (12)-(13). Checked projection theorems recover each displayed formula, and <code>established_analytic_spectrum_retains_source_formula_package</code> packages them without erasing their distinctions.</p><span class="source-anchor"><code>EstablishedAnalyticMassSpectrum</code> · <code>AnalyticMassSpectrumSourceFormulaPackageAt</code></span></div>
+
+        <p><code>gaussian_tail_counting_does_not_supply_the_factor_two_normalization</code> formally blocks collapsing these stages. The countermodel has a strictly interior raw fraction but false all-mass normalization. Three further countermodels retain positive Gaussian/spectrum domains and strictly interior completed fraction while falsifying the displayed Gaussian-tail, factor-two, or analytic-spectrum equalities. A shared-framework countermodel proves the converse separation, and <code>accretion_correction_is_separate_from_gaussian_tail</code> checks the paper route directly. The source-map audit <code>analytic_spectrum_retains_imported_calculations</code> also confirms that the final analytic spectrum retains imported-result ancestry. Only after that checked result, <code>retainAnalyticSpectrumFormulaPackage</code> exposes the conjunction as the separate <code>analyticFormula</code> output.</p>
+      </section>
+
+      <section id="self-similarity">
+        <div class="section-head"><span class="section-number">04</span><h2>Moment reproduction and disappearance of the starting scale make the spectrum self-similar</h2></div>
+        <p class="lead">The moment calculation takes the established analytic spectrum and retains equations (14a)-(14b): the later density and sigma-squared are first and second moments of the derived spectrum and scale from their initial values by explicit powers of R<sub>1</sub>/R<sub>2</sub>. It also returns the named moment-reproduction and initial-scale-independence facts. A checked theorem derives the paper's equal-scale observation from the displayed equations; the interpretive bridge consumes that conditional value-level formula together with the named outputs before yielding a self-similar spectrum.</p>
+
+        <p>Another imported calculation supplies the paper's initially stated dynamical scaling properties: cutoff mass grows with expansion, both synchronic and diachronic mass–radius relations hold, and the Newtonian hierarchy remains below the horizon. Neither calculation is projected from the other. The later note added in proof qualifies the ordered-case derivation; that correction is preserved as its own route rather than silently rewriting this predecessor.</p>
+
+        <div class="equation conclusion" id="eq-self-similar">
+          ρ<sub>2</sub> = ∫ mn<sub>2</sub>(m)dm = ρ<sub>1</sub>(R<sub>1</sub>/R<sub>2</sub>)<sup>3</sup>;
+          σ<sub>2</sub><sup>2</sup> = ∫ m<sup>2</sup>n<sub>2</sub>(m)dm = σ<sub>1</sub><sup>2</sup>(R<sub>1</sub>/R<sub>2</sub>);
+          R<sub>1</sub> = R<sub>2</sub> ⇒ ρ<sub>2</sub> = ρ<sub>1</sub> and σ<sub>2</sub><sup>2</sup> = σ<sub>1</sub><sup>2</sup>.
+          <br>
+          analytic spectrum
+          + reproduced spectrum moments
+          + disappearance of the initial scale
+          + self-similarity interpretation
+          <br>
+          + cutoff-mass expansion scaling
+          + synchronic and diachronic mass–radius scaling
+          + hierarchy below the horizon
+          ⇒ established self-similar spectrum.
+          <span class="condition"><code>equations_fourteen_reproduce_parameters_at_equal_scale</code> + <code>moment_reproduction_and_scaling_establish_self_similarity</code>; equations (14a)-(14b), journal p. 429; scaling initially stated in equations (24)–(27), journal p. 430, then qualified for the ordered case on p. 438</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Self-similarity theorem</span><span class="status interpretation">imported calculations + interpretive bridge</span></div><p>The result retains the analytic spectrum, equations (14a)-(14b), their checked conditional equal-scale consequence, and every named moment, scale, and hierarchy statement as explicit conjuncts. Projection theorems recover both displayed moment formulas and the reproduction formula.</p><span class="source-anchor"><code>EstablishedSelfSimilarSpectrum</code></span></div>
+
+        <p><code>named_moment_reproduction_does_not_supply_equations_fourteen_a_and_b</code> blocks replacing the displayed moment identities with a name-only predicate. Analytic scale reproduction also does not itself establish nonlinear hierarchical bootstrap. The formal witness <code>analytic_self_similarity_does_not_establish_nonlinear_bootstrap</code> separates those propositions; numerical evidence for bootstrap belongs to the next route.</p>
+      </section>
+
+      <section id="numerical">
+        <div class="section-head"><span class="section-number">05</span><h2>Two 1000-body experiments support—but do not settle—the nonlinear bootstrap picture</h2></div>
+        <p class="lead">Both simulations place 1000 particles in an expanding sphere with perfect Hubble initial velocity, pairwise gravity with a short-range cutoff, and an overdensity-ten condensation finder. The maximum-variance experiment uses random initial positions; the second uses cell-ordered initial positions.</p>
+
+        <p>The supplied measurement calculation says that both numerical mass spectra become self-similar. The maximum-variance experiment agrees with the linear scaling, whereas the ordered experiment bootstraps faster than its linear prediction.</p>
+
+        <div class="equation conclusion" id="eq-numerical">
+          two 1000-body expanding-sphere experiments
+          + measured evolving mass spectra
+          <br>
+          ⇒ self-similar spectra in both;
+          random maximum-variance case matches linear scaling;
+          ordered case grows faster than the linear prediction.
+          <span class="condition"><code>two_nbody_experiments_support_tentative_bootstrap_conclusion</code>; journal pp. 431–433</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>The theorem also requires three qualifications. The spherical overdensity finder misses aspherical condensations; numerical systematic error has not been excluded in the ordered experiment; and the bootstrap interpretation requires careful further investigation.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Tentative numerical conclusion</span><span class="status expectation">author-qualified evidence</span></div><p>The complete result contains the experimental setup, four measured outputs, and all three limitations. It is evidence for a bootstrap reading, not a definitive theorem of nonlinear evolution.</p><span class="source-anchor"><code>TentativeNumericalConclusion</code></span></div>
+
+        <p>The audit <code>numerical_conclusion_retains_author_qualification</code> confirms that the numerical output inherits author-expectation status.</p>
+      </section>
+
+      <section id="proof-correction">
+        <div class="section-head"><span class="section-number">06</span><h2>The note added in proof retracts the ordered analytic scaling, not the numerical result</h2></div>
+        <p class="lead">The published note added in proof introduces a separate correction route. It states that the energy argument remains valid for the maximum-variance exponent α = 1/2 but fails for the ordered exponent α = 1/3. Consequently, equations (23)–(27) are retracted for the ordered case and the originally stated linear mass–radius exponent 3/2 is replaced by 6/7. The maximum-variance exponent 2 is unchanged.</p>
+
+        <p>The correction also separates the analytic error from the simulations. The numerical results are declared independent of the faulty ordered derivation. The early ordered slope is compatible with 6/7 or, under a different assumption, 6/5; its later transition toward exponent 2 is retained as support for the nonlinear-bootstrap interpretation.</p>
+
+        <div class="equation conclusion" id="eq-proof-correction">
+          self-similar analytic result + qualified numerical result
+          + imported note-added-in-proof calculation
+          <br>
+          ⇒ α = 1/2 energy argument valid and exponent 2 unchanged;
+          α = 1/3 energy argument invalid;
+          equations (23)–(27) retracted for that case;
+          3/2 replaced by 6/7;
+          numerics retained independently.
+          <span class="condition"><code>note_added_in_proof_retracts_ordered_case_scaling</code>; journal p. 438</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Established proof correction</span><span class="status imported">imported analytic correction</span></div><p>The terminal proposition retains both predecessor results and all seven correction statements. A vacuous implication cannot establish it.</p><span class="source-anchor"><code>EstablishedNoteAddedInProofCorrection</code></span></div>
+
+        <p><code>proof_correction_retains_imported_status</code> records the correction's imported status, while <code>vacuous_proof_correction_does_not_establish_corrected_result</code> blocks replacing the corrected outputs by an implication whose antecedents are false.</p>
+      </section>
+
+      <section id="observations">
+        <div class="section-head"><span class="section-number">07</span><h2>The phenomenological comparison begins with dangerous identifications and ends with mixed evidence</h2></div>
+        <p class="lead">The observational route begins only after the note-added-in-proof correction has been established. Its setup assumes that different observed object classes correspond diachronically to different condensation epochs, while members within one class can be compared synchronically. It also assumes a mass–luminosity conversion, then compares observed radii, velocity dispersions, and the luminosity function with the selected spectrum.</p>
+
+        <p>Under those assumptions, the supplied comparison says that galaxies and clusters fit the selected scaling, globular clusters do not, and the luminosity cutoff fits the spectrum. This selected fit is not a unique formation mechanism: <code>an_observational_fit_does_not_identify_a_unique_formation_mechanism</code> supplies the formal counterexample.</p>
+
+        <h3>Seed problem and cluster-only alternative</h3>
+        <p>The self-similar spectrum also feeds a seed-mass calculation. Growth from recombination to the present is limited, so large initial seed masses are required; those seeds must be isothermal, and their origin is unexplained. A separate alternative allows galaxies to form by another process and then seed the cluster hierarchy, making the cluster prediction independent of the galaxy-formation mechanism.</p>
+
+        <p>Given that alternative and a comparison of fully condensed cluster size with cluster spacing, an imported calculation yields only a broad deceleration-parameter range and explicitly says that the estimate is sensitive to cluster definitions and sizes.</p>
+
+        <div class="equation conclusion" id="eq-observations">
+          dangerous class/epoch identifications
+          + established note-added-in-proof correction
+          + mass–luminosity and structural comparisons
+          + selected data calculation
+          <br>
+          + limited growth and large unexplained isothermal seeds
+          + cluster-only alternative
+          + cluster size/spacing input
+          + definition-sensitive deceleration calculation
+          <br>
+          ⇒ qualified observational assessment:
+          galaxy/cluster scaling success, globular-cluster failure,
+          luminosity-cutoff fit, seed problem, alternative hierarchy,
+          and only a broad deceleration range.
+          <span class="condition"><code>observations_seeds_and_cluster_alternative_yield_qualified_assessment</code>; journal pp. 433–436</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Qualified observational theorem</span><span class="status approximation">controlled comparison with mixed outputs</span></div><p>Every success, failure, assumption, seed statement, alternative, comparison input, and sensitivity statement remains explicit in the established proposition.</p><span class="source-anchor"><code>QualifiedObservationalConclusion</code></span></div>
+
+        <p><code>observation_conclusion_retains_controlled_comparison</code> verifies that the result retains controlled-approximation ancestry.</p>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">08</span><h2>The final result is a prospectus, not a completed theory of galaxy formation</h2></div>
+        <p class="lead">The scope proposition lists six limitations: distinct observed condensation scales remain unexplained; gas cooling and dissipation are omitted; initial correlations are not fully controlled; the analytic treatment is semiquantitative; the numerical treatment is not definitive; and the paper is a prospectus for future work.</p>
+
+        <div class="equation conclusion" id="eq-scope">
+          unexplained distinct scales
+          + omitted cooling and dissipation
+          + incompletely controlled initial correlations
+          <br>
+          + semiquantitative analytics
+          + nondefinitive numerics
+          + explicit future-work status
+          ⇒ qualified scope.
+          <span class="condition"><code>QualifiedScope</code>; journal pp. 426, 435–436</span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <p>The final theorem takes the cold-gas model, bound spherical condensation, analytic spectrum, self-similar spectrum, tentative numerical conclusion, established proof correction, qualified observational conclusion, and this scope statement as independent inputs. It simply forms their conjunction.</p>
+
+        <div class="equation conclusion" id="eq-final">
+          cold-gas model + bound condensation + analytic spectrum
+          + self-similarity + tentative N-body evidence
+          + established proof correction
+          + qualified observational assessment + six-part scope
+          ⇒ qualified Press–Schechter paper conclusion.
+          <span class="condition"><code>complete_press_schechter_argument_retains_all_qualifications</code>; journal p. 436</span>
+          <span class="eqno">(12)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Complete qualified conclusion</span><span class="status open">Lean-checked assembly with open scope</span></div><p>No qualification is discharged by assembly. The source-map audit <code>final_conclusion_retains_open_scope</code> confirms that open-obligation ancestry reaches the main conclusion.</p><span class="source-anchor"><code>QualifiedPaperConclusion</code></span></div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">09</span><h2>Source and terminal paper routes realize reusable collapse and abundance patterns</h2></div>
+
+        <h3>Grounded collapse criterion</h3>
+        <p class="lead">The compatibility adapter consumes the terminal <code>EstablishedSphericalBoundCondensation</code> result and maps its direct outputs into a shared perturbation-collapse context. The cold-gas scope supplies background validity; the spherical representation and expansion/gravity outputs supply the setup; positive overdensity is the collapse criterion; and gravitational recollapse is the physical outcome. Because that criterion is satisfied, <code>press_schechter_satisfied_criterion_realizes_structural_collapse_explanation</code> gives the ordinary route-first explanation.</p>
+        <p>The source-sensitive lane starts before the bound-condensation endpoint. <code>PressSchechterCollapseDerivationObtains</code> records only the p. 429 spherical setup and Appendix calculation. <code>shared_collapse_setup_recovers_spherical_setup</code>, <code>spherical_collapse_calculation_realizes_shared_collapse_calculation</code>, and <code>press_schechter_source_inputs_make_shared_collapse_route_applicable</code> execute that raw route. <code>press_schechter_source_inputs_realize_source_structural_collapse_explanation</code> retains its provenance without importing virialization, mass accounting, the spectrum, simulations, or observations. Both explanations concern only selected spherical recollapse and supply no abundance distribution.</p>
+
+        <div class="equation conclusion" id="eq-shared-collapse">
+          established Press–Schechter spherical bound condensation
+          + its direct [recollapse ↔ positive overdensity] output
+          ⇒ established shared collapse criterion.
+          <br>
+          Established criterion
+          ⇒ direct nonvacuous setup-and-equivalence proposition.
+          <br>
+          Model/world grounding then transfers every shared collapse claim
+          to theory entailment and truth in the selected world.
+          <span class="condition"><code>press_schechter_route_exhibits_nonvacuous_shared_collapse_criterion</code>, <code>press_schechter_route_establishes_grounded_collapse_criterion</code>, and <code>grounded_press_schechter_collapse_criterion_transfers_every_shared_claim</code>; the direct proposition does not supply abundance.</span>
+          <span class="eqno">(13)</span>
+        </div>
+
+        <h3>Grounded thresholded abundance</h3>
+        <p>The source-input adapter begins with <code>MaximumVarianceCountingSetup</code>, applies the Gaussian-tail and underdense-accretion calculations independently to that setup, and then applies the equation-(13) spectrum calculation to their outputs. It constructs the shared applicable route before any <code>EstablishedAnalyticMassSpectrum</code> or shared abundance endpoint is available. The typed relation <code>pressSchechterAbundanceDerivationObtains</code> additionally records this maximum-variance Gaussian-tail, accretion, and spectrum derivation, so agreement with Bond et al.'s normalized endpoint does not transfer its distinct first-crossing provenance. The older output-led adapter remains useful as a compatibility path: it consumes the terminal analytic-spectrum result and reconstructs the shared calculation contracts from its retained direct outputs. A separate grounding step consumes only the selected setup and representation of the cosmological model in the selected world, not any abundance output.</p>
+
+        <div class="equation conclusion" id="eq-shared-abundance">
+          established analytic mass spectrum
+          <br>
+          ↘ direct raw Gaussian threshold fraction
+          <br>
+          ↘ direct missing-half mass accounting
+          <br>
+          ↘ direct normalized differential spectrum
+          <br>
+          ⇒ direct shared thresholded-collapse abundance
+          + independently grounded threshold-counting setup
+          ⇒ grounded shared thresholded-collapse abundance
+          with every shared claim transferred to theory and world.
+          <span class="condition"><code>press_schechter_route_establishes_grounded_shared_abundance</code> and <code>press_schechter_abundance_transfers_every_shared_claim</code></span>
+          <span class="eqno">(14)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Scoped statistical-to-abundance reduction</span><span class="status deduction">derivational reduction</span></div>
+          <p>The Gaussian-tail, underdense-accretion, and equation-(13) route directly realizes a typed reduction from the selected threshold-counting and mass-accounting description to the normalized differential spectrum. The source theorem reaches it by executing those three calculations in dependency order, not by unpacking a terminal result. The raw tail separately retains its ensemble-probability role; neither result identifies halos or proves galaxy formation.</p>
+          <span class="source-anchor"><code>press_schechter_source_inputs_make_shared_abundance_route_applicable</code> · <code>press_schechter_source_inputs_realize_shared_abundance_derivational_reduction</code> · <code>press_schechter_source_inputs_realize_source_abundance_derivational_reduction</code> · <code>press_schechter_route_realizes_shared_abundance_derivational_reduction</code> · <code>press_schechter_route_realizes_raw_threshold_ensemble_probability</code> · journal pp. 428–429</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Structural explanation of normalized abundance</span><span class="status deduction">raw route + accretion provenance</span></div>
+          <p>The same maximum-variance Gaussian-tail, underdense-accretion, and equation-(13) inputs directly exhibit the selected normalized abundance as a structural phenomenon. The typed source relation first reconstructs the raw shared route and then realizes the stronger source-sensitive explanation. Neither theorem consumes the terminal analytic-spectrum result or the ordinary derivational reduction, so agreement with Bond et al. does not erase Press-Schechter's distinct missing-mass argument.</p>
+          <span class="source-anchor"><code>press_schechter_source_inputs_realize_structural_thresholded_collapse_abundance_explanation</code> · <code>press_schechter_source_derivation_makes_shared_abundance_route_applicable</code> · <code>press_schechter_source_inputs_realize_source_structural_thresholded_collapse_abundance_explanation</code> · journal pp. 428–429</span>
+        </div>
+
+        <p>The shared physical source witness also preserves the original variance-per-volume equation, expansion-ratio collapse threshold, half-erfc raw fraction, separately assumed spherical-accretion factor of two, and equation-(13) number-density conversion. Its two 1000-body experiments remain finite evidence, boundary-overlap accounting remains uncontrolled, and no later absorbing-barrier or first-crossing derivation is retroactively attributed to this 1974 argument. The matching Bond et al. witness reaches the same doubled fraction through distinct prior-crossing mass rather than the Press–Schechter accretion assumption.</p>
+
+        <div class="logic-note warning"><h3>Calculations must be applied in an inhabited setup</h3><p>A collapse criterion still cannot replace an abundance route: <code>a_collapse_criterion_does_not_supply_an_abundance_distribution</code> gives a model in which the criterion is known but the distribution is not. Moreover, <code>vacuous_collapse_calculation_does_not_establish_condensation</code> and <code>vacuous_abundance_calculations_do_not_establish_mass_spectrum</code> show why an implication-shaped contract alone is not a result. The source-input adapter avoids that vacuity by consuming <code>MaximumVarianceCountingSetup</code> and actually applying each calculation; the compatibility adapter instead consumes direct terminal outputs.</p></div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Terms linked throughout the article resolve to these paper-local definitions and results.</p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-cold-gas" data-concept-definition><h3>Cold point-mass gas</h3><p>The controlled Friedmann-era idealization with pressureless self-gravitating particles, cold peculiar velocities, scale hierarchy, and discreteness-seeded fluctuations.</p><span class="source-anchor"><code>ColdGasScope</code></span></article>
+          <article class="concept-entry" id="concept-effective" data-concept-definition><h3>Effective-particle rule</h3><p>A sufficiently bound aggregate belonging to the gas is represented as one particle at the next hierarchical scale.</p><span class="source-anchor"><code>EffectiveParticleIdentification</code></span></article>
+          <article class="concept-entry" id="concept-collapse" data-concept-definition><h3>Positive-overdensity collapse</h3><p>The exact paper-local biconditional between gravitational recollapse and positive spherical overdensity in the selected setup.</p><span class="source-anchor"><code>SphericalCollapseCalculation</code></span></article>
+          <article class="concept-entry" id="concept-bound" data-concept-definition><h3>Bound condensation</h3><p>The recollapsed perturbation after maximum expansion, violent relaxation, virialization, and effective-particle identification.</p><span class="source-anchor"><code>EstablishedSphericalBoundCondensation</code></span></article>
+          <article class="concept-entry" id="concept-gaussian" data-concept-definition><h3>Gaussian threshold count</h3><p>The raw already-collapsed fraction obtained from the above-threshold Gaussian tail in the maximum-variance approximation.</p><span class="source-anchor"><code>GaussianTailCalculation</code></span></article>
+          <article class="concept-entry" id="concept-correction" data-concept-definition><h3>Missing-half correction</h3><p>Underdense accretion that doubles condensed mass, preserves shape, and carries order-unity boundary-overlap uncertainty.</p><span class="source-anchor"><code>UnderdenseAccretionCorrection</code></span></article>
+          <article class="concept-entry" id="concept-spectrum" data-concept-definition><h3>Analytic mass spectrum</h3><p>The normalized spectrum with low-mass power-law behavior and exponential high-mass cutoff.</p><span class="source-anchor"><code>EstablishedAnalyticMassSpectrum</code></span></article>
+          <article class="concept-entry" id="concept-similarity" data-concept-definition><h3>Self-similar spectrum</h3><p>The analytic spectrum with reproduced moments, no arbitrary initial scale, expansion and radius scalings, and a subhorizon Newtonian hierarchy.</p><span class="source-anchor"><code>EstablishedSelfSimilarSpectrum</code></span></article>
+          <article class="concept-entry" id="concept-numerical" data-concept-definition><h3>Tentative N-body evidence</h3><p>The two 1000-body results together with finder limitations, unexcluded systematics, and required further investigation.</p><span class="source-anchor"><code>TentativeNumericalConclusion</code></span></article>
+          <article class="concept-entry" id="concept-proof-correction" data-concept-definition><h3>Note-added-in-proof correction</h3><p>The terminal correction that retracts the ordered analytic scaling, replaces 3/2 by 6/7, preserves the maximum-variance exponent 2, and retains the numerical bootstrap evidence independently.</p><span class="source-anchor"><code>EstablishedNoteAddedInProofCorrection</code></span></article>
+          <article class="concept-entry" id="concept-observation" data-concept-definition><h3>Qualified observational assessment</h3><p>The controlled comparison containing selected fits, a globular-cluster failure, seed problem, cluster-only alternative, and broad sensitive deceleration estimate.</p><span class="source-anchor"><code>QualifiedObservationalConclusion</code></span></article>
+          <article class="concept-entry" id="concept-seeds" data-concept-definition><h3>Seed-mass problem</h3><p>Limited post-recombination growth implies large isothermal seeds whose origin the model does not explain.</p><span class="source-anchor"><code>SeedMassCalculation</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Prospectus scope</h3><p>The six retained limitations on scales, gas physics, correlations, analytic and numerical control, and future-work status.</p><span class="source-anchor"><code>QualifiedScope</code></span></article>
+          <article class="concept-entry" id="concept-final" data-concept-definition><h3>Qualified paper conclusion</h3><p>The eight-part conjunction of model, collapse, abundance, self-similarity, numerical evidence, proof correction, observations, and scope.</p><span class="source-anchor"><code>QualifiedPaperConclusion</code></span></article>
+          <article class="concept-entry" id="concept-shared-collapse" data-concept-definition><h3>Shared collapse criterion</h3><p>The reusable direct positive-overdensity/recollapse pattern projected from the established spherical bound-condensation result.</p><span class="source-anchor"><code>sharedCollapseModel</code></span></article>
+          <article class="concept-entry" id="concept-shared-abundance" data-concept-definition><h3>Shared thresholded abundance</h3><p>The reusable direct threshold-counting, missing-mass, and normalized-spectrum endpoint projected from the established analytic mass-spectrum result, with setup-bounded theory/world grounding added independently.</p><span class="source-anchor"><code>sharedThresholdedAbundanceModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, blocked shortcuts, and provenance</h2></div>
+        <p>The source map declares eight routes, thirty-four claims, and thirty-four sourced steps. Coverage interprets every atom through the paper-local semantics, certifies all eight routes from exact inputs, and proves exhaustive route realization.</p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared outputs</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Cold-gas model</td><td>—</td><td>Effective-particle rule; established gas model</td><td><span class="status approximation">controlled idealization</span></td></tr>
+            <tr><td>Spherical collapse</td><td>Cold gas</td><td>Setup; equivalence; bound object; shared criterion</td><td><span class="status imported">spherical calculation</span></td></tr>
+            <tr><td>Analytic mass spectrum</td><td>—</td><td>Normalized spectrum; shared abundance</td><td><span class="status imported">Gaussian + correction + spectrum calculation</span></td></tr>
+            <tr><td>Self-similar scaling</td><td>Analytic spectrum</td><td>Self-similar spectrum and scalings</td><td><span class="status interpretation">moments + bridge + scaling</span></td></tr>
+            <tr><td>Numerical experiments</td><td>—</td><td>Tentative N-body conclusion</td><td><span class="status expectation">qualified evidence</span></td></tr>
+            <tr><td>Note added in proof</td><td>Self-similarity; numerics</td><td>Established analytic correction</td><td><span class="status imported">proof-stage correction</span></td></tr>
+            <tr><td>Observational assessment</td><td>Proof correction; inherited self-similarity</td><td>Qualified phenomenological conclusion</td><td><span class="status approximation">controlled comparison</span></td></tr>
+            <tr><td>Qualified conclusion</td><td>All seven prior routes</td><td>Scope; complete paper conclusion</td><td><span class="status open">prospectus assembly</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Cold gas · <code>cold_gas_model_route_is_semantically_realized</code></summary><div>Certifies the controlled cold-gas scope, effective-particle interpretation, and assembled model.</div></details>
+        <details><summary>Spherical collapse · <code>spherical_collapse_route_is_semantically_realized</code></summary><div>Consumes the cold-gas certificate for the effective-particle rule, then certifies the independent spherical setup, imported equivalence, virialization bridge, bound object, and shared criterion.</div></details>
+        <details><summary>Analytic spectrum · <code>analytic_mass_spectrum_route_is_semantically_realized</code></summary><div>Independently certifies the complete maximum-variance setup, Gaussian counting, missing-half correction, spectrum calculation, analytic result, post-result source formula package, and shared abundance.</div></details>
+        <details><summary>Self-similarity · <code>self_similar_scaling_route_is_semantically_realized</code></summary><div>Consumes analytic ancestry and certifies moment reproduction, interpretation, scaling, and the self-similar result.</div></details>
+        <details><summary>Numerical evidence · <code>numerical_experiments_route_is_semantically_realized</code></summary><div>Independently certifies both experiments, measurements, three limitations, and tentative conclusion.</div></details>
+        <details><summary>Proof correction · <code>note_added_in_proof_correction_route_is_semantically_realized</code></summary><div>Consumes self-similar and numerical certificates and certifies the ordered-case retraction, corrected exponent, unchanged maximum-variance exponent, and independence of the numerical results.</div></details>
+        <details><summary>Observations · <code>observational_assessment_route_is_semantically_realized</code></summary><div>Consumes self-similar and correction certificates and certifies the data comparison, seed calculation, alternative, cluster input, broad deceleration estimate, and mixed conclusion.</div></details>
+        <details><summary>Qualified conclusion · <code>qualified_conclusion_route_is_semantically_realized</code></summary><div>Consumes all seven prior certificates and certifies the six-part scope and complete eight-part conjunction.</div></details>
+
+        <h3>All thirty-four source-mapped claims</h3>
+        <table>
+          <thead><tr><th>Claim group</th><th>Primary anchor</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Gas scope, particle rule, gas model</td><td>Journal pp. 426–427</td><td>Controlled approximation + interpretation</td></tr>
+            <tr><td>Collapse setup, calculation, virialization bridge, bound object, shared criterion</td><td>Journal pp. 429, 437</td><td>Controlled setup + imported calculation + physical bridge + derivation</td></tr>
+            <tr><td>Counting setup, tail, correction, spectrum, source formula package, shared abundance</td><td>Journal pp. 428–429, equations (7)–(13)</td><td>Controlled approximation + imported calculations</td></tr>
+            <tr><td>Moments, bridge, scaling, self-similarity</td><td>Journal pp. 429–430, equations (24)–(27)</td><td>Imported calculations + interpretation</td></tr>
+            <tr><td>Simulation setup, calculation, scope, conclusion</td><td>Journal pp. 431–433</td><td>Evidence + open limits + author expectation</td></tr>
+            <tr><td>Proof-correction calculation and corrected result</td><td>Journal p. 438, note added in proof</td><td>Imported analytic correction</td></tr>
+            <tr><td>Observation setup, calculation, seeds, alternative, cluster input, deceleration, conclusion</td><td>Journal pp. 433–436</td><td>Controlled comparison + evidence + imported estimate</td></tr>
+            <tr><td>Qualified scope and final conclusion</td><td>Journal pp. 426, 435–436</td><td>Open obligation</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Eleven formally blocked shortcuts</h3>
+        <p>The finite witnesses retain spherical density/overdensity and collapse residual, abundance volume/width and raw/accounting/spectrum residuals, numerical experiment count and correction residual, distinct raw/completed fractions, selected value-level equations (7)-(14b), predicted/measured growth exponents, two acceptable observational fits with nonzero mechanism separation, and an absent perturbation-distribution sample. The non-implications therefore remain physical after identifiers are renamed.</p>
+        <table>
+          <thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead>
+          <tbody>
+            <tr><td>Raw Gaussian tail count</td><td>Factor-two all-mass normalization</td><td><code>gaussian_tail_counting_does_not_supply_the_factor_two_normalization</code></td></tr>
+            <tr><td>Positive Gaussian-tail domain and admissible raw fraction</td><td>Displayed equations (7)-(11)</td><td><code>named_gaussian_tail_calculation_does_not_supply_equations_seven_through_eleven</code></td></tr>
+            <tr><td>Strictly interior raw/completed fractions</td><td>Factor-two value equality</td><td><code>named_accretion_doubling_does_not_supply_factor_two_value_equality</code></td></tr>
+            <tr><td>Positive analytic-spectrum domain</td><td>Displayed equations (12)-(13)</td><td><code>named_analytic_mass_spectrum_does_not_supply_equations_twelve_and_thirteen</code></td></tr>
+            <tr><td>Positive initial/later moment domain</td><td>Displayed equations (14a)-(14b)</td><td><code>named_moment_reproduction_does_not_supply_equations_fourteen_a_and_b</code></td></tr>
+            <tr><td>Analytic self-similarity</td><td>Nonlinear bootstrap</td><td><code>analytic_self_similarity_does_not_establish_nonlinear_bootstrap</code></td></tr>
+            <tr><td>Selected observational fit</td><td>Unique formation mechanism</td><td><code>an_observational_fit_does_not_identify_a_unique_formation_mechanism</code></td></tr>
+            <tr><td>Known collapse criterion</td><td>Abundance distribution</td><td><code>a_collapse_criterion_does_not_supply_an_abundance_distribution</code></td></tr>
+            <tr><td>Vacuous collapse-calculation implication</td><td>Established bound condensation</td><td><code>vacuous_collapse_calculation_does_not_establish_condensation</code></td></tr>
+            <tr><td>Vacuous abundance-calculation implications</td><td>Established analytic spectrum</td><td><code>vacuous_abundance_calculations_do_not_establish_mass_spectrum</code></td></tr>
+            <tr><td>Vacuous proof-correction implication</td><td>Established corrected result</td><td><code>vacuous_proof_correction_does_not_establish_corrected_result</code></td></tr>
+          </tbody>
+        </table>
+
+        <h3>Inherited-status audits</h3>
+        <p><code>analytic_spectrum_retains_imported_calculations</code> preserves imported analytic inputs. <code>accretion_correction_is_separate_from_gaussian_tail</code> checks that the correction is independently supplied rather than consuming the Gaussian-tail claim. <code>numerical_conclusion_retains_author_qualification</code> preserves the tentative bootstrap status. <code>proof_correction_retains_imported_status</code> preserves the note's imported correction status, and <code>observational_assessment_consumes_proof_correction</code> verifies that its terminal result reaches the observational route. <code>observation_conclusion_retains_controlled_comparison</code> preserves the observational approximation. <code>final_conclusion_retains_open_scope</code> preserves the prospectus boundary.</p>
+
+        <h3>Shared-framework audit</h3>
+        <p><code>collapse_model_retains_paper_semantics</code> and <code>thresholded_abundance_model_retains_paper_semantics</code> identify the exact two selected models. <code>press_schechter_inputs_realize_selected_collapse_setup</code> combines the first certificate with the spherical setup before collapse applicability or grounding. The collapse endpoint stores that selected setup and exact equivalence and reconstructs its calculation route. For abundance, the source-input adapter executes the paper-local calculations before projection, while the compatibility adapter consumes the established analytic-spectrum outputs. Grounding remains independent and transfers all shared claims to the selected theory and world.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, <code>local_inputs_are_independent_hypotheses</code>, <code>early_calculation_and_bridge_contracts_are_independent_hypotheses</code>, <code>late_calculation_and_bridge_contracts_are_independent_hypotheses</code>, <code>early_result_steps_apply_selected_inputs_and_contracts</code>, <code>analytic_route_exposes_source_formula_package</code>, <code>late_result_steps_apply_selected_inputs_and_contracts</code>, and <code>dependent_routes_consume_certified_predecessor_outputs</code> certify source structure and dependency direction. <code>accretion_correction_is_separate_from_gaussian_tail</code> preserves the separate correction. <code>every_source_claim_has_semantics</code> covers all thirty-four claims, while <code>all_routes_are_semantically_realizable</code> and <code>route_semantic_realization_is_exhaustive</code> cover all eight routes. Dynamics, statistics, simulations, proof correction, and observational calculations remain explicit theorem parameters.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>W. H. Press and P. Schechter, <em>Formation of Galaxies and Clusters of Galaxies by Self-Similar Gravitational Condensation</em>, <em>Astrophysical Journal</em> 187 (1974), 425–438.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (73)</h3>
+            <p class="identifier-run"><code>cold_gas_scope_and_bound_aggregate_rule_establish_model</code><span aria-hidden="true"> · </span><code>positive_spherical_overdensity_yields_bound_effective_particle</code><span aria-hidden="true"> · </span><code>collapse_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>spherical_setup_realizes_shared_collapse_setup</code><span aria-hidden="true"> · </span><code>press_schechter_inputs_realize_selected_collapse_setup</code><span aria-hidden="true"> · </span><code>shared_collapse_setup_recovers_spherical_setup</code><span aria-hidden="true"> · </span><code>spherical_collapse_calculation_realizes_shared_collapse_calculation</code><span aria-hidden="true"> · </span><code>press_schechter_source_inputs_make_shared_collapse_route_applicable</code><span aria-hidden="true"> · </span><code>established_spherical_collapse_realizes_shared_collapse_calculation</code><span aria-hidden="true"> · </span><code>press_schechter_inputs_make_shared_collapse_route_applicable</code><span aria-hidden="true"> · </span><code>press_schechter_route_realizes_shared_collapse_criterion</code><span aria-hidden="true"> · </span><code>press_schechter_route_exhibits_nonvacuous_shared_collapse_criterion</code><span aria-hidden="true"> · </span><code>press_schechter_satisfied_criterion_realizes_structural_collapse_explanation</code><span aria-hidden="true"> · </span><code>press_schechter_source_inputs_realize_source_structural_collapse_explanation</code><span aria-hidden="true"> · </span><code>press_schechter_collapse_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>press_schechter_route_establishes_grounded_collapse_criterion</code><span aria-hidden="true"> · </span><code>grounded_press_schechter_collapse_criterion_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>gaussian_tail_and_accretion_correction_yield_mass_spectrum</code><span aria-hidden="true"> · </span><code>established_analytic_spectrum_retains_gaussian_tail_formulae</code><span aria-hidden="true"> · </span><code>established_analytic_spectrum_retains_equation_seven</code><span aria-hidden="true"> · </span><code>established_analytic_spectrum_retains_equation_eight</code><span aria-hidden="true"> · </span><code>established_analytic_spectrum_retains_equation_nine</code><span aria-hidden="true"> · </span><code>established_analytic_spectrum_retains_equation_ten</code><span aria-hidden="true"> · </span><code>established_analytic_spectrum_retains_equation_eleven</code><span aria-hidden="true"> · </span><code>established_analytic_spectrum_retains_factor_two_mass_accounting</code><span aria-hidden="true"> · </span><code>established_analytic_spectrum_retains_equation_twelve</code><span aria-hidden="true"> · </span><code>established_analytic_spectrum_retains_equation_thirteen</code><span aria-hidden="true"> · </span><code>established_analytic_spectrum_retains_source_formula_package</code><span aria-hidden="true"> · </span><code>thresholded_abundance_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>press_schechter_source_inputs_make_shared_abundance_route_applicable</code><span aria-hidden="true"> · </span><code>press_schechter_source_inputs_realize_shared_abundance_derivational_reduction</code><span aria-hidden="true"> · </span><code>press_schechter_source_inputs_realize_structural_thresholded_collapse_abundance_explanation</code><span aria-hidden="true"> · </span><code>press_schechter_source_derivation_makes_shared_abundance_route_applicable</code><span aria-hidden="true"> · </span><code>press_schechter_source_inputs_realize_source_structural_thresholded_collapse_abundance_explanation</code><span aria-hidden="true"> · </span><code>press_schechter_spherical_and_gaussian_inputs_realize_collapse_abundance_compatibility</code><span aria-hidden="true"> · </span><code>press_schechter_spherical_and_gaussian_inputs_realize_collapse_abundance_handoff_derivation</code><span aria-hidden="true"> · </span><code>press_schechter_spherical_gaussian_and_accretion_inputs_realize_source_sensitive_abundance_composition</code><span aria-hidden="true"> · </span><code>source_sensitive_press_schechter_composition_retains_gaussian_equations_factor_two_and_recollapse</code><span aria-hidden="true"> · </span><code>press_schechter_source_inputs_realize_source_abundance_derivational_reduction</code><span aria-hidden="true"> · </span><code>maximum_variance_setup_realizes_shared_threshold_counting_setup</code><span aria-hidden="true"> · </span><code>gaussian_tail_realizes_shared_raw_threshold_calculation</code><span aria-hidden="true"> · </span><code>underdense_accretion_realizes_shared_mass_accounting</code><span aria-hidden="true"> · </span><code>analytic_spectrum_realizes_shared_normalized_spectrum_calculation</code><span aria-hidden="true"> · </span><code>press_schechter_inputs_make_shared_abundance_route_applicable</code><span aria-hidden="true"> · </span><code>press_schechter_route_realizes_shared_abundance_derivational_reduction</code><span aria-hidden="true"> · </span><code>press_schechter_route_realizes_shared_thresholded_abundance</code><span aria-hidden="true"> · </span><code>press_schechter_route_realizes_raw_threshold_ensemble_probability</code><span aria-hidden="true"> · </span><code>press_schechter_route_exhibits_nonvacuous_shared_thresholded_abundance</code><span aria-hidden="true"> · </span><code>thresholded_abundance_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>press_schechter_route_establishes_grounded_shared_abundance</code><span aria-hidden="true"> · </span><code>press_schechter_abundance_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>equations_fourteen_reproduce_parameters_at_equal_scale</code><span aria-hidden="true"> · </span><code>equations_fourteen_supply_equal_scale_reproduction_formula</code><span aria-hidden="true"> · </span><code>moment_reproduction_and_scaling_establish_self_similarity</code><span aria-hidden="true"> · </span><code>established_self_similar_spectrum_retains_equation_fourteen_a</code><span aria-hidden="true"> · </span><code>established_self_similar_spectrum_retains_equation_fourteen_b</code><span aria-hidden="true"> · </span><code>established_self_similar_spectrum_retains_equal_scale_reproduction</code><span aria-hidden="true"> · </span><code>two_nbody_experiments_support_tentative_bootstrap_conclusion</code><span aria-hidden="true"> · </span><code>note_added_in_proof_retracts_ordered_case_scaling</code><span aria-hidden="true"> · </span><code>observations_seeds_and_cluster_alternative_yield_qualified_assessment</code><span aria-hidden="true"> · </span><code>complete_press_schechter_argument_retains_all_qualifications</code><span aria-hidden="true"> · </span><code>vacuous_collapse_calculation_does_not_establish_condensation</code><span aria-hidden="true"> · </span><code>vacuous_abundance_calculations_do_not_establish_mass_spectrum</code><span aria-hidden="true"> · </span><code>vacuous_proof_correction_does_not_establish_corrected_result</code><span aria-hidden="true"> · </span><code>gaussian_tail_counting_does_not_supply_the_factor_two_normalization</code><span aria-hidden="true"> · </span><code>named_gaussian_tail_calculation_does_not_supply_equations_seven_through_eleven</code><span aria-hidden="true"> · </span><code>named_accretion_doubling_does_not_supply_factor_two_value_equality</code><span aria-hidden="true"> · </span><code>named_analytic_mass_spectrum_does_not_supply_equations_twelve_and_thirteen</code><span aria-hidden="true"> · </span><code>named_moment_reproduction_does_not_supply_equations_fourteen_a_and_b</code><span aria-hidden="true"> · </span><code>analytic_self_similarity_does_not_establish_nonlinear_bootstrap</code><span aria-hidden="true"> · </span><code>an_observational_fit_does_not_identify_a_unique_formation_mechanism</code><span aria-hidden="true"> · </span><code>a_collapse_criterion_does_not_supply_an_abundance_distribution</code><span aria-hidden="true"> · </span><code>press_schechter_realizes_shared_collapse_distribution_boundary</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (11)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>analytic_spectrum_atom_retains_source_formula_package</code><span aria-hidden="true"> · </span><code>cold_gas_model_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>spherical_collapse_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>analytic_mass_spectrum_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>self_similar_scaling_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>numerical_experiments_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>note_added_in_proof_correction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>observational_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>qualified_conclusion_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (19)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>routes_have_exact_dependency_closure</code><span aria-hidden="true"> · </span><code>local_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>early_calculation_and_bridge_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>late_calculation_and_bridge_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>early_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>analytic_route_exposes_source_formula_package</code><span aria-hidden="true"> · </span><code>late_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>analytic_spectrum_retains_imported_calculations</code><span aria-hidden="true"> · </span><code>accretion_correction_is_separate_from_gaussian_tail</code><span aria-hidden="true"> · </span><code>numerical_conclusion_retains_author_qualification</code><span aria-hidden="true"> · </span><code>proof_correction_retains_imported_status</code><span aria-hidden="true"> · </span><code>observational_assessment_consumes_proof_correction</code><span aria-hidden="true"> · </span><code>observation_conclusion_retains_controlled_comparison</code><span aria-hidden="true"> · </span><code>final_conclusion_retains_open_scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (34)</h3>
+            <p class="identifier-run"><code>coldGasScope</code><span aria-hidden="true"> · </span><code>effectiveParticleIdentification</code><span aria-hidden="true"> · </span><code>coldGasModel</code><span aria-hidden="true"> · </span><code>sphericalCollapseSetup</code><span aria-hidden="true"> · </span><code>sphericalCollapseCalculation</code><span aria-hidden="true"> · </span><code>virializationBridge</code><span aria-hidden="true"> · </span><code>boundCondensation</code><span aria-hidden="true"> · </span><code>sharedCollapseCriterion</code><span aria-hidden="true"> · </span><code>maximumVarianceCountingSetup</code><span aria-hidden="true"> · </span><code>gaussianTailCalculation</code><span aria-hidden="true"> · </span><code>underdenseAccretionCorrection</code><span aria-hidden="true"> · </span><code>analyticMassSpectrumCalculation</code><span aria-hidden="true"> · </span><code>analyticMassSpectrum</code><span aria-hidden="true"> · </span><code>analyticMassSpectrumFormulaPackage</code><span aria-hidden="true"> · </span><code>sharedThresholdedAbundance</code><span aria-hidden="true"> · </span><code>momentReproductionCalculation</code><span aria-hidden="true"> · </span><code>selfSimilarityBridge</code><span aria-hidden="true"> · </span><code>scalingCalculation</code><span aria-hidden="true"> · </span><code>selfSimilarSpectrum</code><span aria-hidden="true"> · </span><code>numericalExperimentSetup</code><span aria-hidden="true"> · </span><code>numericalExperimentCalculation</code><span aria-hidden="true"> · </span><code>numericalScope</code><span aria-hidden="true"> · </span><code>tentativeNumericalConclusion</code><span aria-hidden="true"> · </span><code>noteAddedInProofCorrectionCalculation</code><span aria-hidden="true"> · </span><code>noteAddedInProofCorrection</code><span aria-hidden="true"> · </span><code>observationalComparisonSetup</code><span aria-hidden="true"> · </span><code>observationalComparisonCalculation</code><span aria-hidden="true"> · </span><code>seedMassCalculation</code><span aria-hidden="true"> · </span><code>clusterOnlyAlternativeCalculation</code><span aria-hidden="true"> · </span><code>clusterSizeSpacingInput</code><span aria-hidden="true"> · </span><code>decelerationEstimateCalculation</code><span aria-hidden="true"> · </span><code>observationalConclusion</code><span aria-hidden="true"> · </span><code>qualifiedScope</code><span aria-hidden="true"> · </span><code>qualifiedPaperConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (34)</h3>
+            <p class="identifier-run"><code>gasScope</code><span aria-hidden="true"> · </span><code>particleRule</code><span aria-hidden="true"> · </span><code>gasModel</code><span aria-hidden="true"> · </span><code>collapseSetup</code><span aria-hidden="true"> · </span><code>collapseCalculation</code><span aria-hidden="true"> · </span><code>virializationBridge</code><span aria-hidden="true"> · </span><code>boundObject</code><span aria-hidden="true"> · </span><code>sharedCriterion</code><span aria-hidden="true"> · </span><code>countingSetup</code><span aria-hidden="true"> · </span><code>gaussianCalculation</code><span aria-hidden="true"> · </span><code>accretionCorrection</code><span aria-hidden="true"> · </span><code>spectrumCalculation</code><span aria-hidden="true"> · </span><code>analyticSpectrum</code><span aria-hidden="true"> · </span><code>analyticFormula</code><span aria-hidden="true"> · </span><code>sharedAbundance</code><span aria-hidden="true"> · </span><code>momentCalculation</code><span aria-hidden="true"> · </span><code>similarityBridge</code><span aria-hidden="true"> · </span><code>scaling</code><span aria-hidden="true"> · </span><code>selfSimilar</code><span aria-hidden="true"> · </span><code>simulationSetup</code><span aria-hidden="true"> · </span><code>simulationCalculation</code><span aria-hidden="true"> · </span><code>simulationScope</code><span aria-hidden="true"> · </span><code>numericalConclusion</code><span aria-hidden="true"> · </span><code>proofCorrectionCalculation</code><span aria-hidden="true"> · </span><code>proofCorrection</code><span aria-hidden="true"> · </span><code>observationSetup</code><span aria-hidden="true"> · </span><code>observationCalculation</code><span aria-hidden="true"> · </span><code>seedCalculation</code><span aria-hidden="true"> · </span><code>clusterAlternative</code><span aria-hidden="true"> · </span><code>clusterComparison</code><span aria-hidden="true"> · </span><code>decelerationCalculation</code><span aria-hidden="true"> · </span><code>observationConclusion</code><span aria-hidden="true"> · </span><code>scope</code><span aria-hidden="true"> · </span><code>finalConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (34)</h3>
+            <p class="identifier-run"><code>stateGasScope</code><span aria-hidden="true"> · </span><code>supplyParticleIdentification</code><span aria-hidden="true"> · </span><code>deriveGasModel</code><span aria-hidden="true"> · </span><code>stateCollapseSetup</code><span aria-hidden="true"> · </span><code>supplyCollapseCalculation</code><span aria-hidden="true"> · </span><code>supplyVirializationBridge</code><span aria-hidden="true"> · </span><code>deriveBoundObject</code><span aria-hidden="true"> · </span><code>realizeSharedCriterion</code><span aria-hidden="true"> · </span><code>stateCountingSetup</code><span aria-hidden="true"> · </span><code>supplyGaussianCalculation</code><span aria-hidden="true"> · </span><code>supplyAccretionCorrection</code><span aria-hidden="true"> · </span><code>supplySpectrumCalculation</code><span aria-hidden="true"> · </span><code>deriveAnalyticSpectrum</code><span aria-hidden="true"> · </span><code>retainAnalyticSpectrumFormulaPackage</code><span aria-hidden="true"> · </span><code>realizeSharedAbundance</code><span aria-hidden="true"> · </span><code>supplyMomentCalculation</code><span aria-hidden="true"> · </span><code>supplySimilarityBridge</code><span aria-hidden="true"> · </span><code>supplyScaling</code><span aria-hidden="true"> · </span><code>deriveSelfSimilarity</code><span aria-hidden="true"> · </span><code>stateSimulationSetup</code><span aria-hidden="true"> · </span><code>supplySimulationCalculation</code><span aria-hidden="true"> · </span><code>stateSimulationScope</code><span aria-hidden="true"> · </span><code>deriveNumericalConclusion</code><span aria-hidden="true"> · </span><code>supplyProofCorrection</code><span aria-hidden="true"> · </span><code>deriveProofCorrection</code><span aria-hidden="true"> · </span><code>stateObservationSetup</code><span aria-hidden="true"> · </span><code>supplyObservationCalculation</code><span aria-hidden="true"> · </span><code>supplySeedCalculation</code><span aria-hidden="true"> · </span><code>supplyClusterAlternative</code><span aria-hidden="true"> · </span><code>stateClusterComparison</code><span aria-hidden="true"> · </span><code>supplyDecelerationCalculation</code><span aria-hidden="true"> · </span><code>deriveObservationConclusion</code><span aria-hidden="true"> · </span><code>stateScope</code><span aria-hidden="true"> · </span><code>assembleFinalConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (8)</h3>
+            <p class="identifier-run"><code>coldGasModel</code><span aria-hidden="true"> · </span><code>sphericalCollapse</code><span aria-hidden="true"> · </span><code>analyticMassSpectrum</code><span aria-hidden="true"> · </span><code>selfSimilarScaling</code><span aria-hidden="true"> · </span><code>numericalExperiments</code><span aria-hidden="true"> · </span><code>noteAddedInProofCorrection</code><span aria-hidden="true"> · </span><code>observationalAssessment</code><span aria-hidden="true"> · </span><code>qualifiedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (8)</h3>
+            <p class="identifier-run"><code>idealizedCosmologicalGas</code><span aria-hidden="true"> · </span><code>positiveOverdensityRecollapse</code><span aria-hidden="true"> · </span><code>gaussianCountingWithAccretionCorrection</code><span aria-hidden="true"> · </span><code>reproducingSpectrum</code><span aria-hidden="true"> · </span><code>tentativeNBodyEvidence</code><span aria-hidden="true"> · </span><code>proofStageAnalyticCorrection</code><span aria-hidden="true"> · </span><code>qualifiedPhenomenologicalComparison</code><span aria-hidden="true"> · </span><code>prospectusConclusion</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="coldGasModel">
+        <h3 data-route-field="identifier"><code>coldGasModel</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>idealizedCosmologicalGas</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateGasScope</code>, <code>supplyParticleIdentification</code>, <code>deriveGasModel</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>particleRule</code>, <code>gasModel</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="sphericalCollapse">
+        <h3 data-route-field="identifier"><code>sphericalCollapse</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>positiveOverdensityRecollapse</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>coldGasModel</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCollapseSetup</code>, <code>supplyCollapseCalculation</code>, <code>supplyVirializationBridge</code>, <code>deriveBoundObject</code>, <code>realizeSharedCriterion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>collapseSetup</code>, <code>collapseCalculation</code>, <code>boundObject</code>, <code>sharedCriterion</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="analyticMassSpectrum">
+        <h3 data-route-field="identifier"><code>analyticMassSpectrum</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>gaussianCountingWithAccretionCorrection</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCountingSetup</code>, <code>supplyGaussianCalculation</code>, <code>supplyAccretionCorrection</code>, <code>supplySpectrumCalculation</code>, <code>deriveAnalyticSpectrum</code>, <code>retainAnalyticSpectrumFormulaPackage</code>, <code>realizeSharedAbundance</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>analyticFormula</code>, <code>analyticSpectrum</code>, <code>sharedAbundance</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="selfSimilarScaling">
+        <h3 data-route-field="identifier"><code>selfSimilarScaling</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>reproducingSpectrum</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>analyticMassSpectrum</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyMomentCalculation</code>, <code>supplySimilarityBridge</code>, <code>supplyScaling</code>, <code>deriveSelfSimilarity</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>selfSimilar</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="numericalExperiments">
+        <h3 data-route-field="identifier"><code>numericalExperiments</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>tentativeNBodyEvidence</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSimulationSetup</code>, <code>supplySimulationCalculation</code>, <code>stateSimulationScope</code>, <code>deriveNumericalConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>numericalConclusion</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="noteAddedInProofCorrection">
+        <h3 data-route-field="identifier"><code>noteAddedInProofCorrection</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>proofStageAnalyticCorrection</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>selfSimilarScaling</code>, <code>numericalExperiments</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyProofCorrection</code>, <code>deriveProofCorrection</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>proofCorrection</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="observationalAssessment">
+        <h3 data-route-field="identifier"><code>observationalAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedPhenomenologicalComparison</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>noteAddedInProofCorrection</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateObservationSetup</code>, <code>supplyObservationCalculation</code>, <code>supplySeedCalculation</code>, <code>supplyClusterAlternative</code>, <code>stateClusterComparison</code>, <code>supplyDecelerationCalculation</code>, <code>deriveObservationConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>observationConclusion</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="qualifiedConclusion">
+        <h3 data-route-field="identifier"><code>qualifiedConclusion</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>prospectusConclusion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>coldGasModel</code>, <code>sphericalCollapse</code>, <code>analyticMassSpectrum</code>, <code>selfSimilarScaling</code>, <code>numericalExperiments</code>, <code>noteAddedInProofCorrection</code>, <code>observationalAssessment</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScope</code>, <code>assembleFinalConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scope</code>, <code>finalConclusion</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving eight routes, thirty-four claims, the controlled cold-gas idealization, exact positive-overdensity criterion, separate virialization and effective-particle steps, equations (7)-(14b), separate missing-half correction, normalized value-level spectrum, checked equal-scale moment reproduction, interpretive self-similarity step, tentative numerical evidence, the note-added-in-proof retraction and correction, dangerous observational assumptions, seed and cluster alternatives, broad sensitive parameter estimate, two terminal-result shared adapters, eleven countermodels, and prospectus scope.<div class="footer-files"><a href="../../PhysicsLogic/Papers/PressSchechter1974.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/PressSchechter1974/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/PressSchechter1974/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-cold-gas","label":"Model: cold point-mass gas","terms":["Cold point-mass gas","cold point-mass gas","cold-gas model","controlled cosmological gas","grainy point masses"]},
+      {"target":"concept-effective","label":"Rule: effective particle","terms":["Effective-particle rule","effective-particle interpretation","bound-aggregate identification","represented as one effective particle"]},
+      {"target":"concept-collapse","label":"Criterion: positive overdensity","terms":["Positive-overdensity collapse","positive spherical overdensity","positive overdensity criterion","gravitational recollapse"]},
+      {"target":"concept-bound","label":"Result: bound condensation","terms":["Bound condensation","bound spherical condensation","virialized bound condensation","violently relaxed"]},
+      {"target":"concept-gaussian","label":"Calculation: Gaussian tail","terms":["Gaussian threshold count","Gaussian tail counting","raw above-threshold fraction","raw collapsed fraction"]},
+      {"target":"concept-correction","label":"Correction: missing half","terms":["Missing-half correction","missing-half mass accounting","underdense-accretion correction","factor of two"]},
+      {"target":"concept-spectrum","label":"Result: analytic spectrum","terms":["Analytic mass spectrum","analytic spectrum","normalized mass spectrum","exponential high-mass cutoff","power-law low-mass"]},
+      {"target":"concept-similarity","label":"Result: self-similarity","terms":["Self-similar spectrum","self-similarity","moment reproduction","arbitrary initial scale"]},
+      {"target":"concept-numerical","label":"Evidence: N-body experiments","terms":["Tentative N-body evidence","two 1000-body experiments","tentative numerical conclusion","bootstrap interpretation"]},
+      {"target":"concept-proof-correction","label":"Correction: note added in proof","terms":["Note-added-in-proof correction","note added in proof","ordered analytic scaling","corrected exponent","proof correction"]},
+      {"target":"concept-observation","label":"Assessment: observations","terms":["Qualified observational assessment","observational assessment","phenomenological comparison","dangerous identifications"]},
+      {"target":"concept-seeds","label":"Problem: seed mass","terms":["Seed-mass problem","large initial seed masses","isothermal seeds","seed origin"]},
+      {"target":"concept-scope","label":"Scope: prospectus","terms":["Prospectus scope","qualified scope","prospectus for future work","six limitations"]},
+      {"target":"concept-final","label":"Conclusion: qualified paper","terms":["Qualified paper conclusion","qualified Press–Schechter paper conclusion","complete qualified conclusion","final result"]},
+      {"target":"concept-shared-collapse","label":"Framework: collapse criterion","terms":["Shared collapse criterion","grounded collapse criterion","shared perturbation-collapse context"]},
+      {"target":"concept-shared-abundance","label":"Framework: thresholded abundance","terms":["Shared thresholded abundance","grounded shared thresholded-collapse abundance","shared abundance","normalized differential spectrum"]},
+      {"target":"eq-cold-gas","label":"Equation 1: cold-gas model","terms":["interparticle scale","homogeneity scale","horizon scale","discreteness seeds"]},
+      {"target":"eq-collapse-criterion","label":"Equation 2: collapse criterion","terms":["recollapse equivalence","δ > 0"]},
+      {"target":"eq-bound-object","label":"Equation 3: bound object","terms":["finite maximum expansion","virialization/identification bridge"]},
+      {"target":"eq-gaussian-tail","label":"Equation 4: Gaussian tail","terms":["variance per volume","Gaussian density","erfc tail","equations (7)-(11)"]},
+      {"target":"eq-missing-half","label":"Equation 5: mass correction","terms":["initially underdense material","order-unity boundary-overlap uncertainty"]},
+      {"target":"eq-spectrum","label":"Equation 6: analytic spectrum","terms":["maximum-variance Gaussian counting","total-mass normalization","equations (12)-(13)"]},
+      {"target":"eq-self-similar","label":"Equation 7: self-similarity","terms":["cutoff-mass expansion scaling","synchronic and diachronic"]},
+      {"target":"eq-numerical","label":"Equation 8: N-body evidence","terms":["maximum-variance experiment","ordered experiment","linear prediction"]},
+      {"target":"eq-proof-correction","label":"Equation 9: proof correction","terms":["equations (23)–(27) retracted","3/2 replaced by 6/7","numerics retained independently"]},
+      {"target":"eq-observations","label":"Equation 10: observations","terms":["globular-cluster failure","cluster-only alternative","deceleration-parameter range"]},
+      {"target":"eq-scope","label":"Equation 11: scope","terms":["cooling and dissipation","semiquantitative analytics","nondefinitive numerics"]},
+      {"target":"eq-final","label":"Equation 12: final synthesis","terms":["eight-part conjunction"]},
+      {"target":"eq-shared-collapse","label":"Equation 13: grounded collapse","terms":["theory entailment","truth in the selected world"]},
+      {"target":"eq-shared-abundance","label":"Equation 14: grounded abundance","terms":["raw threshold fraction","missing-mass accounting"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

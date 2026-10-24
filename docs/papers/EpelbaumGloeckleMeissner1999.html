@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Epelbaum, Glöckle, and Meißner's 1999 two-nucleon paper.">
+  <title>Nuclear Forces from Chiral Lagrangians Using the Method of Unitary Transformation II — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 050</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Chiral two-nucleon phenomenology</p>
+      <h1>Nuclear Forces from Chiral Lagrangians Using the Method of Unitary Transformation II: The Two-Nucleon System</h1>
+      <p class="subtitle">
+        The logical anatomy of an imported finite-order potential, cutoff
+        regularization, nonperturbative iteration, selected calibration,
+        parameter-free prediction, deuteron assessment, and an incomplete
+        explicit-Delta extension
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Evgeny Epelbaum, Walter Glöckle, and Ulf-G. Meißner</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.EpelbaumGloeckleMeissner1999</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">The Part-I energy-independent potential is imported and renormalized through next-to-next-to-leading order, with sound and complete counting and the encoded one-pion, leading/subleading two-pion, leading-contact, and derivative-contact content. Symmetry-compatible sharp and exponential regulators give an admissible cutoff window; the retained readout keeps V<sub>R</sub> = f<sub>R</sub> V f<sub>R</sub>, the sharp θ cutoff, the exponential cutoff, and the paper's selected n = 2 choice. The exponential modification lies beyond the retained order, and the potential is valid in the elastic prediction regime but not at short distance outside the EFT. Nonperturbative Lippmann–Schwinger iteration generates full dynamics and retains the projected scattering and homogeneous deuteron equations with their radial measures, denominators, and S-D channel restriction. A fit in two S waves, four P waves, and the ε₁ mixing channel fixes nine contact parameters and improves from NLO to NNLO. The ³D₁ phase shift is excluded from calibration and requires no additional contact through NNLO; its post-fit calculation agrees with comparison data and is stable across fit procedures. The deuteron binding energy is not fitted, deuteron properties are calculated, D-state probability is nonobservable, and spurious deep states lie outside the regime and do not affect selected low-energy observables. An iterated explicit-Delta variant remains incomplete and supports no quantitative conclusion. Higher-order repair of the selected ³D₁ behavior is an author expectation.</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">8 routes · 34 semantic claims · 14 independent fidelity boundaries · 2 grounded shared models · imported Part-I input, value-level regulator/LS formula packages, controlled cutoff approximation, deferred fits and numerical solutions, evidence claims, interpretive caveats, open Delta obligations, and author expectation</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization begins by importing the Part-I energy-independent
+          potential rather than reconstructing it. A paper-local renormalization
+          calculation extends the interaction through next-to-next-to-leading order
+          (NNLO), certifies sound counting complete through that order, and records
+          the included pion-exchange and contact structures. A controlled regulator
+          route then applies both sharp and exponential symmetry-compatible cutoffs.
+          Its selected formula package retains V<sub>R</sub> = f<sub>R</sub> V
+          f<sub>R</sub>, the θ sharp cutoff, the exponential cutoff family, and the
+          paper's n = 2 choice. The exponential modification is beyond NNLO, a
+          finite cutoff window is admissible, and validity is asserted for elastic
+          prediction while explicitly denied in the short-distance regime outside
+          the EFT.
+        </p>
+        <p>
+          A nonperturbative route takes the regulated interaction as input. A supplied
+          Lippmann–Schwinger calculation denies perturbative full dynamics, requires
+          potential iteration, says iteration generates the full dynamics, and
+          retains the projected scattering and homogeneous deuteron equations with
+          their printed radial normalization, resolvent, energy denominator, and
+          S-D orbital set. The calculation solves the scattering equation with the
+          sharp regulator and the bound-state equation with the exponential
+          regulator. Calibration then selects the two
+          S waves, four P waves, and ε₁ below the stated low-energy boundary. A
+          deferred fit fixes nine contacts, establishes agreement in those channels,
+          and records improvement from NLO to NNLO.
+        </p>
+        <p>
+          Prediction is kept separate from calibration. The selected ³D₁ phase shift
+          was excluded from the fit and requires no new contact through NNLO. A
+          supplied post-calibration calculation gives its reported value, agreement
+          with the comparison, and stability across fit procedures. The deuteron route
+          is distinct again: the binding energy is explicitly excluded from
+          calibration, the binding and other properties are calculated, D-state
+          probability is classified as nonobservable, and deep NNLO states are
+          interpreted as short-range artifacts outside the elastic regime that do not
+          affect the selected low-energy observables.
+        </p>
+        <p>
+          The explicit-Delta route is qualified rather than promoted to a finished
+          extension. Its potential is refitted and iterated, but dimension-two
+          pion–nucleon interactions not generated by the isobar are omitted, so the
+          extension is incomplete and no quantitative conclusion is established. The
+          final route assembles all seven results and retains an author expectation
+          that next-order contacts repair selected higher-wave behavior. Two reusable
+          models separately capture mixed finite-order/iterated dynamics and a target
+          predicted only after being excluded from calibration.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement, dependency,
+        equation-level paraphrase, and epistemic qualifier in this edition is taken
+        only from <code>EpelbaumGloeckleMeissner1999.lean</code>,
+        <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Renormalization,
+        regulator application, radial integration, orbital summation, partial-wave
+        projection, limiting analysis, integral-equation solution, fitting,
+        partial-wave calculation, deuteron calculation, and Delta comparison remain
+        explicit implication-valued theorem hypotheses; selected result steps recover
+        their setup, local classifications, and printed formula packages from checked
+        premise maps before applying those contracts. The Lean file parameterizes reported numerical values;
+        this edition therefore introduces no unencoded cutoff, phase shift, binding
+        energy, radius, quadrupole moment, or fit residual.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#potential-regulator">2 · Potential and cutoff</a>
+      <a href="#iteration">3 · Iterated dynamics</a>
+      <a href="#calibration-prediction">4 · Fit and prediction</a>
+      <a href="#deuteron">5 · Deuteron scope</a>
+      <a href="#delta-completion">6 · Delta and completion</a>
+      <a href="#shared-semantics">7 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>One regulated, iterated interaction feeds calibration, prediction, bound states, and a qualified extension</h2>
+        </div>
+
+        <p class="lead dropcap">
+          The argument is sequential through potential construction, regulation, and
+          nonperturbative iteration. Calibration follows. The uncalibrated ³D₁
+          prediction branches from both the finite potential and the fit; the deuteron
+          branch uses iterated dynamics and calibration; the Delta branch uses
+          iterated dynamics but retains separate incompleteness. The final route
+          combines all branches and adds only the higher-order repair expectation.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy"><strong>Imported and renormalized finite potential</strong><span>Part I input · NNLO counting · pion-exchange and contact content</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ controlled cutoff application</div>
+          <div class="route-node extension"><strong>Regulated low-energy potential</strong><span>sharp + exponential · beyond-order modification · admissible window · elastic validity · no short-distance validity</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ nonperturbative Lippmann–Schwinger solution</div>
+          <div class="route-node primary"><strong>Iterated scattering and bound-state dynamics</strong><span>full dynamics nonperturbative · iteration required and generative · two solved equations</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node mode"><strong>Selected low-wave calibration</strong><span>2 S + 4 P + ε₁ · nine contacts · agreement · NLO→NNLO improvement</span></div>
+          <div class="route-independent">
+            <div class="route-node mode"><strong>Post-calibration branches</strong><span>parameter-free ³D₁ prediction &nbsp;│&nbsp; deuteron assessment &nbsp;│&nbsp; incomplete explicit-Delta comparison</span></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ seven results + expectation</div>
+          <div class="route-node primary"><strong>Complete scoped result</strong><span>finite-order and low-energy qualifications retained</span></div>
+          <figcaption id="route-caption">
+            Figure 1. The eight source-mapped routes. Fitted agreement and an
+            excluded-target prediction are separate evidential claims; the Delta
+            comparison never enters the complete result as a quantitative conclusion.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>Retained qualification</th></tr></thead>
+          <tbody>
+            <tr><td>Part-I potential to NNLO interaction</td><td><span class="status deferred">imported result + paper calculation</span></td><td>The Part-I construction remains an imported premise.</td></tr>
+            <tr><td>Finite interaction to regulated potential</td><td><span class="status approximation">controlled cutoff approximation</span></td><td>Validity is finite-order and excludes the short-distance regime.</td></tr>
+            <tr><td>Regulated potential to full dynamics</td><td><span class="status deferred">Lippmann–Schwinger calculation</span></td><td>Full dynamics is nonperturbative and generated by iteration.</td></tr>
+            <tr><td>Iterated dynamics to low-wave agreement</td><td><span class="status deferred">calibration calculation</span></td><td>Agreement in fitted channels is evidence, not prediction.</td></tr>
+            <tr><td>Unfitted ³D₁ target to agreement</td><td><span class="status paper-derivation">post-calibration evidence</span></td><td>Exclusion from fit and absence of an NNLO contact are explicit premises.</td></tr>
+            <tr><td>Calibrated dynamics to deuteron result</td><td><span class="status deferred">numerical calculation + interpretation</span></td><td>Binding is unfitted; D-state probability is nonobservable; deep states are out of regime.</td></tr>
+            <tr><td>Iterated dynamics to Delta comparison</td><td><span class="status open">deferred calculation + open obligation</span></td><td>The extension is incomplete and quantitative judgment remains open.</td></tr>
+            <tr><td>Selected higher-wave discrepancy to next order</td><td><span class="status expectation">author expectation</span></td><td>Repair by higher-order contacts is not calculated here.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="potential-regulator">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>The NNLO potential is imported, extended, renormalized, and then given a finite low-energy domain</h2>
+        </div>
+
+        <p class="lead">
+          The setup identifies the leading, next-to-leading, and NNLO potentials and
+          explicitly marks the NLO potential as imported from Part I. The supplied
+          calculation establishes sound counting complete through NNLO, renormalizes
+          the NNLO potential through that order, and constructs it perturbatively in
+          the elastic regime.
+        </p>
+
+        <div class="equation" id="eq-potential">
+          imported Part-I interaction + Part-II renormalization
+          <br>
+          ⇒ V<sub>NNLO</sub> contains
+          one-pion exchange + leading and subleading two-pion exchange
+          <br>
+          + leading contacts + derivative contacts,
+          <br>
+          with sound counting complete through NNLO.
+          <span class="condition">content-level rendering; coefficients and numerical constants are not encoded</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Finite-potential theorem</span><span class="status deferred">imported input + renormalization</span></div>
+          <p>The input setup and calculation establish all nine counting, renormalization, construction, pion-exchange, and contact outputs.</p>
+          <span class="source-anchor"><code>imported_potential_and_renormalization_establish_finite_order_potential</code> · preprint §2 and appendix A</span>
+        </div>
+
+        <p>
+          Large-momentum behavior lies outside the EFT, so the next route adds sharp
+          and exponential regulators, each compatible with the selected symmetries.
+          The controlled calculation applies both, classifies the exponential
+          modification as beyond NNLO, selects an admissible cutoff window, and draws
+          the regime boundary explicitly.
+        </p>
+
+        <div class="equation" id="eq-regulator">
+          V<sub>R</sub>(p,p′) = f<sub>R</sub>(p) V(p,p′) f<sub>R</sub>(p′)
+          <br>
+          f<sub>R</sub><sup>sharp</sup>(p) = θ(Λ<sup>2</sup> − p<sup>2</sup>),
+          &nbsp;&nbsp;
+          f<sub>R</sub><sup>expon</sup>(p) =
+          exp(−p<sup>2n</sup>/Λ<sup>2n</sup>)
+          <br>
+          n ≥ 2, selected n = 2;
+          &nbsp;&nbsp;Λ &gt; 0, η &gt; 0, m &gt; 0
+          <br>
+          ⇒ regulated potential in an admissible cutoff window,
+          valid<sub>elastic low energy</sub>(V),
+          and not valid<sub>short distance outside EFT</sub>(V).
+          <span class="condition">selected value-level rendering of Vreg, reg1, and reg2; the step-function boundary is left unspecified</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Regulated-potential theorem</span><span class="status approximation">controlled cutoff calculation</span></div>
+          <p>The finite potential, both symmetry-compatible regulators, the supplied calculation, and its retained selected formula package establish two regulated forms, beyond-order modification, cutoff admissibility, elastic validity, and short-distance invalidity. The same calculation separately exposes the printed package before the result step consumes it.</p>
+          <span class="source-anchor"><code>regulator_calculation_retains_printed_formula_package</code> · <code>admissible_regulators_establish_scoped_regularized_potential</code> · author TeX §2, equations Vreg, reg1, reg2</span>
+        </div>
+      </section>
+
+      <section id="iteration">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>All-orders iteration supplies scattering and bound-state dynamics without making the potential infinite order</h2>
+        </div>
+
+        <p class="lead">
+          The iteration setup contains both the finite-order and regulated-potential
+          results. The supplied Lippmann–Schwinger calculation denies perturbative
+          full dynamics, requires iteration, and states that iteration of the NNLO
+          potential generates the full selected dynamics. It then separately records
+          a scattering-equation solution using the sharp regulator and a bound-state
+          solution using the exponential regulator.
+        </p>
+
+        <div class="equation" id="eq-iteration">
+          T<sup>sj</sup><sub>l′l</sub>(p′,p) =
+          V<sup>sj</sup><sub>l′l</sub>(p′,p)
+          + Σ<sub>l″</sub> ∫<sub>0</sub><sup>∞</sup>
+          dp″ p″<sup>2</sup>/(2π)<sup>3</sup>
+          V<sup>sj</sup><sub>l′l″</sub>(p′,p″)
+          [p<sup>2</sup> − p″<sup>2</sup> − iη]<sup>−1</sup>
+          T<sup>sj</sup><sub>l″l</sub>(p″,p)
+          <br>
+          φ<sub>l</sub>(p) =
+          [E<sub>d</sub> − p<sup>2</sup>/m]<sup>−1</sup>
+          Σ<sub>l′∈{0,2}</sub> ∫<sub>0</sub><sup>∞</sup>
+          dp′ p′<sup>2</sup>/(2π)<sup>3</sup>
+          V<sup>s=1,j=1</sup><sub>ll′</sub>(p,p′) φ<sub>l′</sub>(p′)
+          <br>
+          ⇒ full dynamics generated by all-orders iteration; scattering uses
+          the sharp regulator and the bound state uses the exponential regulator.
+          <span class="condition">selected value-level rendering of LSeq and LSb; η → 0<sup>+</sup>, integration, projection, and solution remain imported operations</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Iterated-dynamics theorem</span><span class="status deferred">integral-equation calculation</span></div>
+          <p>The finite and regulated results plus the supplied calculation and its retained formula package establish the complete nonperturbative scattering/bound-state dynamics result. The package keeps the two printed equations without claiming to evaluate their integrals.</p>
+          <span class="source-anchor"><code>lippmann_Schwinger_calculation_retains_printed_formula_package</code> · <code>regulated_potential_and_ls_calculation_establish_iterated_dynamics</code> · author TeX §3, equations LSeq and LSb</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>A name is not an equation</h3>
+          <p><code>named_regulated_Lippmann_Schwinger_output_does_not_supply_printed_formulas</code> keeps the positive cutoff, eta, and nucleon mass, the selected exponential power two, and a negative bound-state energy while falsifying the selected formula package. <code>selected_exponential_power_excludes_one</code> and <code>bound_state_channel_has_two_orbitals</code> check two concrete consequences of the printed package.</p>
+        </div>
+      </section>
+
+      <section id="calibration-prediction">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>Seven calibrated low-wave quantities fix nine contacts; ³D₁ remains a post-fit prediction</h2>
+        </div>
+
+        <p class="lead">
+          Calibration uses the ¹S₀ and ³S₁ waves, the ¹P₁, ³P₀, ³P₁, and ³P₂ waves,
+          and ε₁. A deferred fit sets the number of contact parameters to nine, fixes
+          them in the low-energy calibration regime, establishes agreement there, and
+          records improvement from NLO to NNLO.
+        </p>
+
+        <div class="equation" id="eq-calibration">
+          {¹S₀, ³S₁, ¹P₁, ³P₀, ³P₁, ³P₂, ε₁}<sub>below calibration boundary</sub>
+          <br>
+          + contact-fit calculation
+          ⇒ nine contact parameters fixed,
+          <br>
+          fitted-channel agreement and NLO → NNLO improvement.
+          <span class="condition">fit result, not independent predictive evidence</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Low-wave calibration theorem</span><span class="status deferred">fit calculation</span></div>
+          <p>Iterated dynamics and the supplied fit establish every selected channel, nine fixed contacts, fit agreement, and order-by-order improvement.</p>
+          <span class="source-anchor"><code>low_partial_wave_fit_establishes_calibrated_contacts</code> · preprint §4</span>
+        </div>
+
+        <p>
+          The selected uncalibrated target is the ³D₁ phase shift. It is explicitly
+          excluded from the low-wave fit and requires no additional contact through
+          NNLO. Only with those two facts does the partial-wave calculation become a
+          parameter-free post-calibration prediction. The result records calculation,
+          agreement with the comparison, and stability across fitting procedures.
+        </p>
+
+        <div class="equation" id="eq-prediction">
+          ³D₁ excluded from calibration
+          + no additional ³D₁ contact through NNLO
+          + calibrated valid potential
+          <br>
+          ⇒ ³D₁ calculated after calibration,
+          parameter free at this order,
+          agreeing with comparison and stable across fit procedures.
+          <span class="condition">post-calibration prediction, not fit agreement</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Uncalibrated-target theorem</span><span class="status paper-derivation">prediction + evidential agreement</span></div>
+          <p>Dynamics, calibration, target exclusion, absence of an NNLO contact, and the supplied calculation establish the complete ³D₁ prediction result.</p>
+          <span class="source-anchor"><code>excluded_target_and_partial_wave_calculation_establish_prediction</code> · preprint §5.1 and p. 23</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>Fit and prediction are not interchangeable</h3>
+          <p><code>low_energy_fit_does_not_calculate_an_uncalibrated_target</code> keeps the calibration residual zero while the excluded-target residual remains nonzero. <code>one_successful_prediction_does_not_establish_cutoff_independence</code> lets one cutoff match the target and a second disagree, preventing one successful ³D₁ result from becoming a global regulator-independence claim.</p>
+        </div>
+      </section>
+
+      <section id="deuteron">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>The deuteron result combines an unfitted prediction with observability and regime caveats</h2>
+        </div>
+
+        <p class="lead">
+          The deuteron calculation consumes iterated dynamics and the low-wave
+          calibration. It explicitly denies that the binding energy was used to fit
+          the free parameters. The calculation then produces the reported binding
+          energy and a grouped set of deuteron properties, corresponding in the source
+          map to radius, asymptotic quantities, and quadrupole moment.
+        </p>
+
+        <p>
+          Three interpretive statements travel with the result. D-state probability
+          is not observable. Spurious deep states do appear for the NNLO potential,
+          but they lie outside the elastic low-energy regime and do not affect the
+          selected low-energy observables.
+        </p>
+
+        <div class="equation" id="eq-deuteron">
+          iterated calibrated V<sub>NNLO</sub>
+          + binding energy excluded from fit
+          + homogeneous bound-state calculation
+          <br>
+          ⇒ predicted binding energy + calculated deuteron properties,
+          <br>
+          with D-state probability nonobservable
+          and deep artifacts outside the valid regime and low-energy influence.
+          <span class="condition">the Lean semantics store reported values abstractly; no numerical datum is added</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Scoped deuteron theorem</span><span class="status interpretation">deferred calculation + interpretation</span></div>
+          <p>Dynamics, calibration, and the supplied calculation establish the unfitted binding result, other properties, nonobservability statement, and all three deep-state scope facts.</p>
+          <span class="source-anchor"><code>iterated_calibrated_potential_yields_scoped_deuteron_result</code> · preprint §5.2 and appendix C</span>
+        </div>
+
+        <p>
+          <code>an_out_of_regime_deep_state_need_not_spoil_low_energy_observables</code>
+          compares a deep-state scale above the EFT breakdown scale with a zero
+          low-energy shift: existence of an artifact outside the model’s domain
+          does not by itself imply damage to the selected in-domain outputs.
+        </p>
+      </section>
+
+      <section id="delta-completion">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>The explicit-Delta comparison is iterated but incomplete, and the final synthesis preserves that status</h2>
+        </div>
+
+        <p class="lead">
+          The Delta calculation refits and iterates an NNLO potential with explicit
+          Delta degrees of freedom. Yet the construction omits dimension-two pion–
+          nucleon interactions not generated by the isobar. The result therefore
+          says three things together: the extension is incomplete, its potential was
+          iterated, and no quantitative Delta conclusion has been established.
+        </p>
+
+        <div class="equation" id="eq-delta">
+          refitted and iterated explicit-Delta potential
+          + omitted dimension-two pion–nucleon interactions
+          <br>
+          ⇒ incomplete NNLO-Delta extension
+          and no established quantitative conclusion.
+          <span class="condition">qualified comparison requiring a future systematic small-scale expansion</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Delta-scope theorem</span><span class="status open">deferred calculation + open obligation</span></div>
+          <p>The iterated dynamics, selected NNLO potential, and supplied Delta calculation retain incompleteness and lack of quantitative conclusion.</p>
+          <span class="source-anchor"><code>incomplete_delta_extension_retains_qualified_status</code> · preprint §5.3 and appendix B</span>
+        </div>
+
+        <p>
+          The complete result conjoins the finite potential, regulation, iteration,
+          calibration, uncalibrated prediction, deuteron assessment, and Delta
+          assessment. Its last conjunct is not another calculation: it is the authors’
+          expectation that higher-order contacts repair the selected ³D₁ behavior.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Complete scoped theorem</span><span class="status expectation">seven results + retained expectation</span></div>
+          <p>All independent route inputs establish one complete finite-order, low-energy result without converting the higher-order repair expectation into completed physics.</p>
+          <span class="source-anchor"><code>independent_routes_establish_complete_scoped_result</code> · preprint §6</span>
+        </div>
+
+        <p>
+          <code>order_by_order_improvement_does_not_establish_exact_underlying_theory</code>
+          retains a strictly smaller higher-order error together with a nonzero
+          exact-theory residual, preventing improved NNLO agreement from being
+          read as proof that the finite-order description is exact.
+        </p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>Two shared models distinguish iterative dynamics from post-calibration prediction</h2>
+        </div>
+
+        <p class="lead">
+          The primary Lean file independently realizes two reusable frameworks. The
+          first repeats the Part-I interaction/dynamics organization with the actual
+          NNLO potential and Lippmann–Schwinger result. The second formalizes what
+          makes the ³D₁ calculation a prediction: valid description, fixed calibration
+          inputs, exclusion of the target, no additional contact through the order,
+          and a subsequent target calculation.
+        </p>
+
+        <table>
+          <caption class="table-caption">Shared semantic realizations</caption>
+          <thead><tr><th>Model</th><th>Inputs retained</th><th>Grounded conclusion</th></tr></thead>
+          <tbody>
+            <tr><td>Mixed effective-interaction dynamics</td><td>Direct output: sound NNLO counting, perturbative finite interaction, typed two-nucleon scattering/bound-state dynamics, nonperturbativity, and required/generative iteration</td><td>The finite interaction and its validity ground the model independently; the iterated theory and selected system then receive every shared claim at the selected dynamics/regime pair</td></tr>
+            <tr><td>Post-calibration prediction</td><td>Valid NNLO potential, low-wave contact calibration, ³D₁ outside the fit, no NNLO ³D₁ contact, post-fit calculation</td><td>The same theory and system receive every shared prediction claim</td></tr>
+          </tbody>
+        </table>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Grounded mixed-dynamics theorem</span><span class="status deduction">semantic realization and transfer</span></div>
+          <p>The finite potential and iteration result directly establish the shared mixed-dynamics output for the selected two-nucleon scattering and bound-state dynamics. Grounding uses the exact finite potential and its low-energy validity, not the iteration result; combining the two transfers both dynamics claims at that dynamics/regime pair.</p>
+          <span class="source-anchor"><code>egm_dynamics_establishes_grounded_shared_mixed_dynamics</code> · <code>grounded_egm_dynamics_transfers_every_shared_dynamics_claim</code></span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Part-II source-sensitive reduction</span><span class="status deduction">derivational provenance</span></div>
+          <p><code>EGM1999EffectiveInteractionDerivationObtains</code> retains the imported and renormalized NNLO potential, both regulator premises, regulator calculation, and solved Lippmann–Schwinger route. The same raw chain separately realizes ordinary and source-sensitive structural explanations of the selected mixed organization. Calibration, excluded-target prediction, deuteron assessment, and the Delta extension remain downstream.</p>
+          <span class="source-anchor"><code>egm1999_source_inputs_realize_effective_interaction_derivational_reduction</code> · <code>egm1999_source_inputs_realize_source_effective_interaction_derivational_reduction</code> · <code>egm1999_source_inputs_realize_structural_effective_interaction_dynamics_explanation</code> · <code>egm1999_source_inputs_realize_source_structural_effective_interaction_dynamics_explanation</code></span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Source-sensitive parameter-free prediction</span><span class="status paper-derivation">arXiv v1 pp. 9-11 retained</span></div>
+          <p>The raw uncalibrated-target route first gives the ordinary structural explanation through <code>uncalibrated_target_inputs_realize_structural_post_calibration_prediction_explanation</code>. The typed EGM source relation separately retains the low-partial-wave contact fit, the absence of an NNLO ³D₁ contact, and the later parameter-free ³D₁ calculation. Its source theorem reconstructs raw applicability before producing the source-sensitive explanation, without consuming the established shared endpoint or ordinary explanation.</p>
+          <span class="source-anchor"><code>EGM1999PostCalibrationPredictionDerivation.lowPartialWaveContactFitAndParameterFreeThreeDOnePrediction</code> · <code>egm1999PostCalibrationPredictionDerivationObtains</code> · <code>egm1999_post_calibration_source_derivation_makes_shared_route_applicable</code> · <code>low_partial_wave_contact_fit_and_parameter_free_three_d_one_prediction_realize_source_structural_post_calibration_prediction_explanation</code></span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Grounded post-calibration theorem</span><span class="status deduction">semantic realization and transfer</span></div>
+          <p>The complete uncalibrated result establishes the output-led shared endpoint, from which the target-calculation contract and route are reconstructed. Exact selected-model semantics and potential validity ground it independently of the fit, exclusion, no-contact fact, and target calculation.</p>
+          <span class="source-anchor"><code>uncalibrated_partial_wave_establishes_grounded_shared_prediction</code> · <code>grounded_uncalibrated_prediction_transfers_every_shared_claim</code></span>
+        </div>
+
+        <p>
+          Regulators, named channels, deuteron properties, Delta degrees of freedom,
+          numerical values, and the higher-order expectation remain paper-local.
+        </p>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Concept guide</h2>
+        </div>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-import" data-concept-definition><h3>Imported Part-I potential</h3><p>The energy-independent chiral interaction taken as an explicit imported result before Part-II renormalization.</p><span class="source-anchor"><code>PotentialInputSetup</code></span></article>
+          <article class="concept-entry" id="concept-nnlo" data-concept-definition><h3>Finite NNLO potential</h3><p>The sound, NNLO-complete and renormalized interaction containing the encoded pion-exchange and contact structures.</p><span class="source-anchor"><code>FiniteOrderPotentialResult</code></span></article>
+          <article class="concept-entry" id="concept-cutoff" data-concept-definition><h3>Scoped cutoff regularization</h3><p>Sharp and exponential symmetry-compatible regulators with a selected V<sub>R</sub> = f<sub>R</sub> V f<sub>R</sub> formula package, n = 2 choice, beyond-order modification, admissible window, and explicit regime validity.</p><span class="source-anchor"><code>SelectedRegulatorFormulaPackageAt</code> · <code>RegulatedPotentialResult</code></span></article>
+          <article class="concept-entry" id="concept-iteration" data-concept-definition><h3>Iterated dynamics</h3><p>Nonperturbative full dynamics generated by Lippmann–Schwinger iteration of the finite regulated potential, retaining the projected scattering and S-D deuteron equations.</p><span class="source-anchor"><code>SelectedLippmannSchwingerFormulaPackageAt</code> · <code>IteratedDynamicsResult</code></span></article>
+          <article class="concept-entry" id="concept-calibration" data-concept-definition><h3>Low-wave calibration</h3><p>A fit of nine contact parameters to two S waves, four P waves, and ε₁ in the low-energy regime.</p><span class="source-anchor"><code>LowPartialWaveCalibrationResult</code></span></article>
+          <article class="concept-entry" id="concept-target" data-concept-definition><h3>Uncalibrated ³D₁ target</h3><p>The phase shift excluded from the fit and requiring no extra contact through NNLO.</p><span class="source-anchor"><code>SelectedUncalibratedTarget</code></span></article>
+          <article class="concept-entry" id="concept-prediction" data-concept-definition><h3>Post-calibration prediction</h3><p>The subsequent ³D₁ calculation, comparison agreement, and stability across fit procedures.</p><span class="source-anchor"><code>UncalibratedPredictionResult</code></span></article>
+          <article class="concept-entry" id="concept-deuteron" data-concept-definition><h3>Scoped deuteron result</h3><p>An unfitted binding-energy prediction and calculated properties paired with observability and EFT-regime qualifications.</p><span class="source-anchor"><code>DeuteronResult</code></span></article>
+          <article class="concept-entry" id="concept-dstate" data-concept-definition><h3>Nonobservable D-state probability</h3><p>The interpretive classification that D-state probability is not itself an observable.</p><span class="source-anchor"><code>dStateProbabilityObservable</code></span></article>
+          <article class="concept-entry" id="concept-deep" data-concept-definition><h3>Spurious deep states</h3><p>Short-range NNLO artifacts that appear outside the elastic EFT regime and do not affect the selected low-energy observables.</p><span class="source-anchor"><code>spuriousDeepStatesAppearFor</code></span></article>
+          <article class="concept-entry" id="concept-delta" data-concept-definition><h3>Incomplete Delta extension</h3><p>An iterated explicit-Delta comparison missing required dimension-two interactions and supporting no quantitative conclusion.</p><span class="source-anchor"><code>DeltaExtensionResult</code></span></article>
+          <article class="concept-entry" id="concept-expectation" data-concept-definition><h3>Higher-order repair expectation</h3><p>The author expectation that contacts at the next order repair selected ³D₁ behavior.</p><span class="source-anchor"><code>higherOrderContactsExpectedToRepair</code></span></article>
+          <article class="concept-entry" id="concept-mixed" data-concept-definition><h3>Shared mixed-dynamics model</h3><p>The reusable separation between a perturbative finite-order interaction and a typed selected two-nucleon dynamics object generated by iteration.</p><span class="source-anchor"><code>sharedEffectiveInteractionModel</code></span></article>
+          <article class="concept-entry" id="concept-postcal" data-concept-definition><h3>Shared prediction model</h3><p>The reusable logic of calculating a target only after calibration while keeping it outside the calibration data.</p><span class="source-anchor"><code>postCalibrationPredictionModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory, non-implications, and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares eight routes and thirty-four semantic claims.
+          Coverage interprets every atom in the paper-local two-nucleon framework and
+          certifies every route under its exact inherited and explicit premises.
+          Calculation contracts stay independent, while each application and
+          decomposition step rebuilds its conclusion from the checked premise map.
+          The regulator and iteration routes each expose a selected printed-formula
+          package before their result steps consume it.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared output</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Imported potential and renormalization</td><td>—</td><td>Finite NNLO potential result</td><td><span class="status deferred">imported result + calculation</span></td></tr>
+            <tr><td>Cutoff regularization</td><td>Finite potential</td><td>Selected regulator formula package + regulated potential with explicit domain</td><td><span class="status approximation">controlled approximation</span></td></tr>
+            <tr><td>Nonperturbative Lippmann–Schwinger</td><td>Regulated potential</td><td>Selected LS formula package + iterated scattering and bound-state dynamics</td><td><span class="status deferred">numerical/operator calculation</span></td></tr>
+            <tr><td>Selected partial-wave calibration</td><td>Iterated dynamics</td><td>Nine-contact low-wave calibration</td><td><span class="status deferred">fit + evidential support</span></td></tr>
+            <tr><td>Post-calibration partial-wave prediction</td><td>Iterated dynamics; calibration</td><td>Parameter-free ³D₁ result</td><td><span class="status paper-derivation">calculation + evidence</span></td></tr>
+            <tr><td>Scoped bound-state calculation</td><td>Iterated dynamics; calibration</td><td>Deuteron result and regime caveats</td><td><span class="status interpretation">calculation + interpretation</span></td></tr>
+            <tr><td>Incomplete explicit-Delta extension</td><td>Iterated dynamics</td><td>Qualified Delta result</td><td><span class="status open">calculation + open obligation</span></td></tr>
+            <tr><td>Complete paper assessment</td><td>All seven prior routes</td><td>Complete scoped result and repair expectation</td><td><span class="status expectation">assembly + author expectation</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Finite potential · <code>finite_potential_route_is_semantically_realized</code></summary><div>Certifies the imported setup and every NNLO counting, renormalization, and term-content output.</div></details>
+        <details><summary>Regulated potential · <code>regulated_potential_route_is_semantically_realized</code></summary><div>Consumes the finite result, retains the selected Vreg/reg1/reg2 package, and certifies both regulators and the full regime boundary.</div></details>
+        <details><summary>Iterated dynamics · <code>iterated_dynamics_route_is_semantically_realized</code></summary><div>Consumes regulation, retains the selected LSeq/LSb package, and certifies nonperturbativity, iteration, and both solved equations.</div></details>
+        <details><summary>Low-wave calibration · <code>low_wave_calibration_route_is_semantically_realized</code></summary><div>Certifies all selected channels, fixed contacts, agreement, and order improvement.</div></details>
+        <details><summary>Uncalibrated prediction · <code>uncalibrated_prediction_route_is_semantically_realized</code></summary><div>Certifies target exclusion, parameter freedom, calculation, agreement, and stability.</div></details>
+        <details><summary>Deuteron assessment · <code>deuteron_assessment_route_is_semantically_realized</code></summary><div>Certifies the unfitted prediction, properties, nonobservability, and deep-state scope.</div></details>
+        <details><summary>Delta assessment · <code>delta_assessment_route_is_semantically_realized</code></summary><div>Certifies iteration together with incompleteness and absence of a quantitative conclusion.</div></details>
+        <details><summary>Complete result · <code>complete_scoped_result_route_is_semantically_realized</code></summary><div>Recovers all seven certified outputs through the premise map and retains the higher-order expectation.</div></details>
+
+        <h3>Selected formal non-implications</h3>
+        <p>The summary counts the independent Lean fidelity inventory. This table illustrates selected paper-local or shared-framework witnesses; it does not define that inventory.</p>
+        <table>
+          <thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead>
+          <tbody>
+            <tr><td>A named regulated/iterated output</td><td>The printed Vreg, regulator, LSeq, and LSb formulas</td><td><code>named_regulated_Lippmann_Schwinger_output_does_not_supply_printed_formulas</code></td></tr>
+            <tr><td>Agreement in fitted low-energy channels</td><td>Calculation of a target excluded from calibration</td><td><code>low_energy_fit_does_not_calculate_an_uncalibrated_target</code></td></tr>
+            <tr><td>One successful post-fit prediction</td><td>Cutoff independence</td><td><code>one_successful_prediction_does_not_establish_cutoff_independence</code></td></tr>
+            <tr><td>A spurious deep state exists outside the EFT regime</td><td>Damage to selected low-energy observables</td><td><code>an_out_of_regime_deep_state_need_not_spoil_low_energy_observables</code></td></tr>
+            <tr><td>Agreement improves order by order</td><td>The finite-order theory is the exact underlying theory</td><td><code>order_by_order_improvement_does_not_establish_exact_underlying_theory</code></td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note">
+          <h3>Machine-checked audit boundary</h3>
+          <p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source-map structure. <code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, <code>calculation_contracts_are_independent_hypotheses</code>, <code>formula_packages_are_retained_from_exact_stage_inputs</code>, <code>result_steps_apply_selected_inputs_and_contracts</code>, and <code>dependent_routes_consume_certified_predecessor_outputs</code> preserve the source-contract, formula-retention, and premise-consumption boundary. <code>all_routes_are_semantically_realizable</code> reconstructs the route list from raw inputs, while <code>route_semantic_realization_is_exhaustive</code> covers all eight routes. The status audits preserve the imported Part-I input, controlled cutoff approximation, deuteron calculation and interpretation, Delta open obligation, and higher-order author expectation.</p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>E. Epelbaum, W. Glöckle, and U.-G. Meißner, <em>Nuclear forces from chiral Lagrangians using the method of unitary transformation II: The two-nucleon system</em> (1999), arXiv:nucl-th/9910064v1. All page, section, equation, and appendix locators above are stored in <code>SourceMap.lean</code>.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (63)</h3>
+            <p class="identifier-run"><code>selected_partial_wave_channels_have_exactly_nine_contact_parameters</code><span aria-hidden="true"> · </span><code>original_nnlo_sharp_contact_formulas_are_nonvacuously_realized</code><span aria-hidden="true"> · </span><code>common_sd_contact_coefficient_need_not_give_equal_transition_values</code><span aria-hidden="true"> · </span><code>nine_named_contact_parameters_do_not_supply_projected_channel_formulas</code><span aria-hidden="true"> · </span><code>correct_s_and_p_wave_contacts_do_not_supply_sd_mixing</code><span aria-hidden="true"> · </span><code>nine_contact_count_does_not_supply_the_four_four_one_channel_split</code><span aria-hidden="true"> · </span><code>nnlo_calibration_window_does_not_determine_the_nlo_fit_window</code><span aria-hidden="true"> · </span><code>selected_nnlo_sharp_cutoff_is_not_the_selected_exponential_cutoff</code><span aria-hidden="true"> · </span><code>nnlo_binding_improves_without_becoming_exact</code><span aria-hidden="true"> · </span><code>reported_deep_states_lie_above_the_selected_nnlo_cutoff</code><span aria-hidden="true"> · </span><code>original_deuteron_table_is_nonvacuously_realized</code><span aria-hidden="true"> · </span><code>negative_nnlo_deuteron_binding_is_not_exact_experimental_agreement</code><span aria-hidden="true"> · </span><code>reported_d_state_probability_is_not_an_experimental_observable</code><span aria-hidden="true"> · </span><code>improved_deuteron_binding_does_not_imply_improved_quadrupole_moment</code><span aria-hidden="true"> · </span><code>bound_state_channel_has_two_orbitals</code><span aria-hidden="true"> · </span><code>selected_exponential_power_excludes_one</code><span aria-hidden="true"> · </span><code>named_regulated_Lippmann_Schwinger_output_does_not_supply_printed_formulas</code><span aria-hidden="true"> · </span><code>imported_potential_and_renormalization_establish_finite_order_potential</code><span aria-hidden="true"> · </span><code>selected_nlo_contacts_are_suppressed_relative_to_leading_exchange</code><span aria-hidden="true"> · </span><code>regulator_calculation_retains_printed_formula_package</code><span aria-hidden="true"> · </span><code>admissible_regulators_establish_scoped_regularized_potential</code><span aria-hidden="true"> · </span><code>lippmann_Schwinger_calculation_retains_printed_formula_package</code><span aria-hidden="true"> · </span><code>regulated_potential_and_ls_calculation_establish_iterated_dynamics</code><span aria-hidden="true"> · </span><code>low_partial_wave_fit_establishes_calibrated_contacts</code><span aria-hidden="true"> · </span><code>calibrated_contacts_retain_printed_projected_channel_formulas</code><span aria-hidden="true"> · </span><code>excluded_target_and_partial_wave_calculation_establish_prediction</code><span aria-hidden="true"> · </span><code>iterated_calibrated_potential_yields_scoped_deuteron_result</code><span aria-hidden="true"> · </span><code>scoped_deuteron_result_retains_printed_values_and_physical_scope</code><span aria-hidden="true"> · </span><code>incomplete_delta_extension_retains_qualified_status</code><span aria-hidden="true"> · </span><code>effective_interaction_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>finite_potential_realizes_shared_finite_order_interaction</code><span aria-hidden="true"> · </span><code>ls_solution_realizes_shared_iterative_completion</code><span aria-hidden="true"> · </span><code>egm_inputs_make_shared_mixed_dynamics_route_applicable</code><span aria-hidden="true"> · </span><code>egm1999_source_inputs_realize_effective_interaction_derivational_reduction</code><span aria-hidden="true"> · </span><code>egm1999_source_inputs_realize_structural_effective_interaction_dynamics_explanation</code><span aria-hidden="true"> · </span><code>egm1999_source_inputs_realize_source_effective_interaction_derivational_reduction</code><span aria-hidden="true"> · </span><code>egm1999_source_inputs_realize_source_structural_effective_interaction_dynamics_explanation</code><span aria-hidden="true"> · </span><code>egm_potential_realizes_shared_mixed_interaction_dynamics</code><span aria-hidden="true"> · </span><code>egm_potential_exhibits_nonvacuous_shared_effective_interaction_route</code><span aria-hidden="true"> · </span><code>established_egm_potential_realizes_every_shared_technical_claim</code><span aria-hidden="true"> · </span><code>egm_dynamics_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>egm_dynamics_establishes_grounded_shared_mixed_dynamics</code><span aria-hidden="true"> · </span><code>grounded_egm_dynamics_transfers_every_shared_dynamics_claim</code><span aria-hidden="true"> · </span><code>post_calibration_prediction_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>uncalibrated_target_inputs_realize_shared_prediction_setup</code><span aria-hidden="true"> · </span><code>uncalibrated_partial_wave_realizes_shared_target_calculation</code><span aria-hidden="true"> · </span><code>uncalibrated_target_inputs_make_shared_prediction_route_applicable</code><span aria-hidden="true"> · </span><code>uncalibrated_partial_wave_realizes_shared_post_calibration_prediction</code><span aria-hidden="true"> · </span><code>uncalibrated_partial_wave_exhibits_nonvacuous_shared_post_calibration_prediction</code><span aria-hidden="true"> · </span><code>uncalibrated_target_inputs_realize_structural_post_calibration_prediction_explanation</code><span aria-hidden="true"> · </span><code>egm1999_post_calibration_source_derivation_makes_shared_route_applicable</code><span aria-hidden="true"> · </span><code>low_partial_wave_contact_fit_and_parameter_free_three_d_one_prediction_realize_source_structural_post_calibration_prediction_explanation</code><span aria-hidden="true"> · </span><code>uncalibrated_partial_wave_realizes_active_prediction_sector</code><span aria-hidden="true"> · </span><code>potential_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>uncalibrated_partial_wave_establishes_grounded_shared_prediction</code><span aria-hidden="true"> · </span><code>grounded_uncalibrated_prediction_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>established_route_outputs_assemble_complete_scoped_result</code><span aria-hidden="true"> · </span><code>independent_routes_establish_complete_scoped_result</code><span aria-hidden="true"> · </span><code>low_energy_fit_does_not_calculate_an_uncalibrated_target</code><span aria-hidden="true"> · </span><code>one_successful_prediction_does_not_establish_cutoff_independence</code><span aria-hidden="true"> · </span><code>an_out_of_regime_deep_state_need_not_spoil_low_energy_observables</code><span aria-hidden="true"> · </span><code>order_by_order_improvement_does_not_establish_exact_underlying_theory</code><span aria-hidden="true"> · </span><code>egm_realizes_shared_post_calibration_empirical_boundary</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (11)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>finite_potential_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>regulated_potential_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>iterated_dynamics_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>low_wave_calibration_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>uncalibrated_prediction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>deuteron_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>delta_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_scoped_result_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (17)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>routes_have_exact_dependency_closure</code><span aria-hidden="true"> · </span><code>calculation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>finite_potential_retains_imported_part_i_status</code><span aria-hidden="true"> · </span><code>regulated_result_retains_controlled_approximation_status</code><span aria-hidden="true"> · </span><code>deuteron_result_retains_deferred_calculation_and_interpretation</code><span aria-hidden="true"> · </span><code>delta_result_retains_open_obligation</code><span aria-hidden="true"> · </span><code>complete_result_retains_higher_order_expectation</code><span aria-hidden="true"> · </span><code>dependent_routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>dependent_setup_steps_name_inherited_outputs</code><span aria-hidden="true"> · </span><code>formula_packages_are_retained_from_exact_stage_inputs</code><span aria-hidden="true"> · </span><code>result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>paper_local_classifications_do_not_claim_unearned_predecessors</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (34)</h3>
+            <p class="identifier-run"><code>potentialInputSetup</code><span aria-hidden="true"> · </span><code>finitePotentialCalculation</code><span aria-hidden="true"> · </span><code>finitePotentialResult</code><span aria-hidden="true"> · </span><code>regulatorSetup</code><span aria-hidden="true"> · </span><code>regulatorCalculation</code><span aria-hidden="true"> · </span><code>regulatorFormulaPackage</code><span aria-hidden="true"> · </span><code>regulatedPotentialResult</code><span aria-hidden="true"> · </span><code>iterationSetup</code><span aria-hidden="true"> · </span><code>lippmannSchwingerCalculation</code><span aria-hidden="true"> · </span><code>lippmannSchwingerFormulaPackage</code><span aria-hidden="true"> · </span><code>iteratedDynamicsResult</code><span aria-hidden="true"> · </span><code>calibrationSetup</code><span aria-hidden="true"> · </span><code>lowWaveFitCalculation</code><span aria-hidden="true"> · </span><code>nineContactsFixed</code><span aria-hidden="true"> · </span><code>lowWaveAgreement</code><span aria-hidden="true"> · </span><code>calibrationResult</code><span aria-hidden="true"> · </span><code>predictionSetup</code><span aria-hidden="true"> · </span><code>targetExcludedFromFit</code><span aria-hidden="true"> · </span><code>targetParameterFree</code><span aria-hidden="true"> · </span><code>partialWaveCalculation</code><span aria-hidden="true"> · </span><code>partialWaveAgreement</code><span aria-hidden="true"> · </span><code>predictionResult</code><span aria-hidden="true"> · </span><code>deuteronCalculation</code><span aria-hidden="true"> · </span><code>bindingEnergyNotFitted</code><span aria-hidden="true"> · </span><code>dStateProbabilityNotObservable</code><span aria-hidden="true"> · </span><code>spuriousStatesOutsideRegime</code><span aria-hidden="true"> · </span><code>deuteronResult</code><span aria-hidden="true"> · </span><code>selectedNnloPotential</code><span aria-hidden="true"> · </span><code>deltaCalculation</code><span aria-hidden="true"> · </span><code>deltaExtensionIncomplete</code><span aria-hidden="true"> · </span><code>deltaQuantitativeConclusionOpen</code><span aria-hidden="true"> · </span><code>deltaResult</code><span aria-hidden="true"> · </span><code>higherOrderRepairExpectation</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (34)</h3>
+            <p class="identifier-run"><code>potentialSetup</code><span aria-hidden="true"> · </span><code>potentialCalculation</code><span aria-hidden="true"> · </span><code>potentialResult</code><span aria-hidden="true"> · </span><code>regulatorSetup</code><span aria-hidden="true"> · </span><code>regulatorCalculation</code><span aria-hidden="true"> · </span><code>regulatorFormula</code><span aria-hidden="true"> · </span><code>regulatorResult</code><span aria-hidden="true"> · </span><code>iterationSetup</code><span aria-hidden="true"> · </span><code>iterationCalculation</code><span aria-hidden="true"> · </span><code>lippmannSchwingerFormula</code><span aria-hidden="true"> · </span><code>dynamicsResult</code><span aria-hidden="true"> · </span><code>calibrationSetup</code><span aria-hidden="true"> · </span><code>fitCalculation</code><span aria-hidden="true"> · </span><code>contactsFixed</code><span aria-hidden="true"> · </span><code>fitAgreement</code><span aria-hidden="true"> · </span><code>calibrationResult</code><span aria-hidden="true"> · </span><code>predictionSetup</code><span aria-hidden="true"> · </span><code>targetExcluded</code><span aria-hidden="true"> · </span><code>targetParameterFree</code><span aria-hidden="true"> · </span><code>predictionCalculation</code><span aria-hidden="true"> · </span><code>targetAgreement</code><span aria-hidden="true"> · </span><code>predictionResult</code><span aria-hidden="true"> · </span><code>deuteronCalculation</code><span aria-hidden="true"> · </span><code>bindingNotFitted</code><span aria-hidden="true"> · </span><code>dStateNotObservable</code><span aria-hidden="true"> · </span><code>spuriousOutside</code><span aria-hidden="true"> · </span><code>deuteronResult</code><span aria-hidden="true"> · </span><code>selectedNnloPotential</code><span aria-hidden="true"> · </span><code>deltaCalculation</code><span aria-hidden="true"> · </span><code>deltaIncomplete</code><span aria-hidden="true"> · </span><code>deltaOpen</code><span aria-hidden="true"> · </span><code>deltaResult</code><span aria-hidden="true"> · </span><code>higherOrderExpectation</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (34)</h3>
+            <p class="identifier-run"><code>statePotentialSetup</code><span aria-hidden="true"> · </span><code>supplyPotentialCalculation</code><span aria-hidden="true"> · </span><code>derivePotentialResult</code><span aria-hidden="true"> · </span><code>stateRegulatorSetup</code><span aria-hidden="true"> · </span><code>supplyRegulatorCalculation</code><span aria-hidden="true"> · </span><code>retainRegulatorFormula</code><span aria-hidden="true"> · </span><code>deriveRegulatorResult</code><span aria-hidden="true"> · </span><code>stateIterationSetup</code><span aria-hidden="true"> · </span><code>supplyIterationCalculation</code><span aria-hidden="true"> · </span><code>retainLippmannSchwingerFormula</code><span aria-hidden="true"> · </span><code>deriveDynamicsResult</code><span aria-hidden="true"> · </span><code>stateCalibrationSetup</code><span aria-hidden="true"> · </span><code>supplyFitCalculation</code><span aria-hidden="true"> · </span><code>deriveContactsFixed</code><span aria-hidden="true"> · </span><code>deriveFitAgreement</code><span aria-hidden="true"> · </span><code>deriveCalibrationResult</code><span aria-hidden="true"> · </span><code>statePredictionSetup</code><span aria-hidden="true"> · </span><code>retainTargetExcluded</code><span aria-hidden="true"> · </span><code>retainTargetParameterFree</code><span aria-hidden="true"> · </span><code>supplyPredictionCalculation</code><span aria-hidden="true"> · </span><code>deriveTargetAgreement</code><span aria-hidden="true"> · </span><code>derivePredictionResult</code><span aria-hidden="true"> · </span><code>supplyDeuteronCalculation</code><span aria-hidden="true"> · </span><code>retainBindingNotFitted</code><span aria-hidden="true"> · </span><code>retainDStateNotObservable</code><span aria-hidden="true"> · </span><code>retainSpuriousOutside</code><span aria-hidden="true"> · </span><code>deriveDeuteronResult</code><span aria-hidden="true"> · </span><code>stateSelectedNnloPotential</code><span aria-hidden="true"> · </span><code>supplyDeltaCalculation</code><span aria-hidden="true"> · </span><code>retainDeltaIncomplete</code><span aria-hidden="true"> · </span><code>retainDeltaOpen</code><span aria-hidden="true"> · </span><code>deriveDeltaResult</code><span aria-hidden="true"> · </span><code>retainHigherOrderExpectation</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (8)</h3>
+            <p class="identifier-run"><code>finitePotential</code><span aria-hidden="true"> · </span><code>regulatedPotential</code><span aria-hidden="true"> · </span><code>iteratedDynamics</code><span aria-hidden="true"> · </span><code>lowWaveCalibration</code><span aria-hidden="true"> · </span><code>uncalibratedPrediction</code><span aria-hidden="true"> · </span><code>deuteronAssessment</code><span aria-hidden="true"> · </span><code>deltaAssessment</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (8)</h3>
+            <p class="identifier-run"><code>importedPotentialAndRenormalization</code><span aria-hidden="true"> · </span><code>cutoffRegularization</code><span aria-hidden="true"> · </span><code>nonperturbativeLippmannSchwinger</code><span aria-hidden="true"> · </span><code>selectedPartialWaveCalibration</code><span aria-hidden="true"> · </span><code>postCalibrationPartialWavePrediction</code><span aria-hidden="true"> · </span><code>scopedBoundStateCalculation</code><span aria-hidden="true"> · </span><code>incompleteExplicitDeltaExtension</code><span aria-hidden="true"> · </span><code>completePaperAssessment</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="finitePotential">
+        <h3 data-route-field="identifier"><code>finitePotential</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>importedPotentialAndRenormalization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePotentialSetup</code>, <code>supplyPotentialCalculation</code>, <code>derivePotentialResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>potentialResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="regulatedPotential">
+        <h3 data-route-field="identifier"><code>regulatedPotential</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>cutoffRegularization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>finitePotential</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRegulatorSetup</code>, <code>supplyRegulatorCalculation</code>, <code>retainRegulatorFormula</code>, <code>deriveRegulatorResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>regulatorFormula</code>, <code>regulatorResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="iteratedDynamics">
+        <h3 data-route-field="identifier"><code>iteratedDynamics</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>nonperturbativeLippmannSchwinger</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>finitePotential</code>, <code>regulatedPotential</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateIterationSetup</code>, <code>supplyIterationCalculation</code>, <code>retainLippmannSchwingerFormula</code>, <code>deriveDynamicsResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>lippmannSchwingerFormula</code>, <code>dynamicsResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="lowWaveCalibration">
+        <h3 data-route-field="identifier"><code>lowWaveCalibration</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>selectedPartialWaveCalibration</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>iteratedDynamics</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCalibrationSetup</code>, <code>supplyFitCalculation</code>, <code>deriveContactsFixed</code>, <code>deriveFitAgreement</code>, <code>deriveCalibrationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>calibrationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="uncalibratedPrediction">
+        <h3 data-route-field="identifier"><code>uncalibratedPrediction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>postCalibrationPartialWavePrediction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>iteratedDynamics</code>, <code>lowWaveCalibration</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePredictionSetup</code>, <code>retainTargetExcluded</code>, <code>retainTargetParameterFree</code>, <code>supplyPredictionCalculation</code>, <code>deriveTargetAgreement</code>, <code>derivePredictionResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>predictionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="deuteronAssessment">
+        <h3 data-route-field="identifier"><code>deuteronAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>scopedBoundStateCalculation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>iteratedDynamics</code>, <code>lowWaveCalibration</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyDeuteronCalculation</code>, <code>retainBindingNotFitted</code>, <code>retainDStateNotObservable</code>, <code>retainSpuriousOutside</code>, <code>deriveDeuteronResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>deuteronResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="deltaAssessment">
+        <h3 data-route-field="identifier"><code>deltaAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>incompleteExplicitDeltaExtension</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>iteratedDynamics</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSelectedNnloPotential</code>, <code>supplyDeltaCalculation</code>, <code>retainDeltaIncomplete</code>, <code>retainDeltaOpen</code>, <code>deriveDeltaResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>deltaResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeScopedResult">
+        <h3 data-route-field="identifier"><code>completeScopedResult</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>finitePotential</code>, <code>regulatedPotential</code>, <code>iteratedDynamics</code>, <code>lowWaveCalibration</code>, <code>uncalibratedPrediction</code>, <code>deuteronAssessment</code>, <code>deltaAssessment</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>retainHigherOrderExpectation</code>, <code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong> This edition translates
+      proposition-valued Lean content into expository physics prose while preserving
+      imported inputs, cutoff scope, fit/prediction separation, observable caveats,
+      Delta incompleteness, and higher-order expectation.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/EpelbaumGloeckleMeissner1999.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/EpelbaumGloeckleMeissner1999/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/EpelbaumGloeckleMeissner1999/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-import","label":"Input: Part-I potential","terms":["imported Part-I potential","Part-I energy-independent potential","Part I input"]},
+      {"target":"concept-nnlo","label":"Result: NNLO potential","terms":["finite NNLO potential","NNLO interaction","renormalized finite potential"]},
+      {"target":"concept-cutoff","label":"Approximation: cutoff scope","terms":["scoped cutoff regularization","regulated potential","admissible cutoff window"]},
+      {"target":"concept-iteration","label":"Dynamics: iteration","terms":["iterated dynamics","nonperturbative iteration","Lippmann–Schwinger iteration"]},
+      {"target":"concept-calibration","label":"Fit: low partial waves","terms":["low-wave calibration","selected partial-wave calibration","nine contact parameters"]},
+      {"target":"concept-target","label":"Target: uncalibrated ³D₁","terms":["uncalibrated ³D₁ target","³D₁ phase shift","target exclusion"]},
+      {"target":"concept-prediction","label":"Evidence: post-calibration","terms":["post-calibration prediction","uncalibrated-target theorem","parameter-free post-calibration prediction"]},
+      {"target":"concept-deuteron","label":"Result: deuteron","terms":["scoped deuteron result","deuteron assessment","deuteron result"]},
+      {"target":"concept-dstate","label":"Caveat: D-state probability","terms":["nonobservable D-state probability","D-state probability","nonobservability statement"]},
+      {"target":"concept-deep","label":"Scope: deep artifacts","terms":["spurious deep states","deep NNLO states","deep artifacts"]},
+      {"target":"concept-delta","label":"Open issue: Delta extension","terms":["incomplete Delta extension","explicit-Delta comparison","Delta assessment"]},
+      {"target":"concept-expectation","label":"Expectation: higher-order repair","terms":["higher-order repair expectation","higher-order contacts repair","repair expectation"]},
+      {"target":"concept-mixed","label":"Framework: mixed dynamics","terms":["shared mixed-dynamics model","mixed effective-interaction dynamics","mixed-dynamics theorem"]},
+      {"target":"concept-postcal","label":"Framework: prediction","terms":["shared prediction model","post-calibration prediction model","grounded post-calibration theorem"]},
+      {"target":"eq-potential","label":"Equation 1: NNLO content","terms":["leading and subleading two-pion exchange","derivative contacts"]},
+      {"target":"eq-regulator","label":"Equation 2: cutoff scope","terms":["short-distance invalidity","exponential modification"]},
+      {"target":"eq-iteration","label":"Equation 3: full dynamics","terms":["scattering equation","bound-state equation"]},
+      {"target":"eq-calibration","label":"Equation 4: calibration","terms":["fitted-channel agreement","NLO to NNLO"]},
+      {"target":"eq-prediction","label":"Equation 5: ³D₁ prediction","terms":["stable across fit procedures","no additional ³D₁ contact"]},
+      {"target":"eq-deuteron","label":"Equation 6: deuteron","terms":["binding energy excluded from fit","calculated deuteron properties"]},
+      {"target":"eq-delta","label":"Equation 7: Delta scope","terms":["dimension-two pion–nucleon interactions","no established quantitative conclusion"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

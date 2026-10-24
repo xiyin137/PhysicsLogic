@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Kennard's 1927 uncertainty paper.">
+  <title>On the Quantum Mechanics of Simple Types of Motion — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 091</span></div>
+      <p class="kicker">Formal reconstruction · Transformation amplitudes, doubled variances, Gaussian saturation, positivity, observations, and simple motions</p>
+      <h1>On the Quantum Mechanics of Simple Types of Motion</h1>
+      <p class="subtitle">From conjugate probability-amplitude descriptions to Kennard’s general precision bound, with the equality case, two measurement interpretations, and the boundary of classical-form packet motion kept logically separate</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> E. H. Kennard</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Kennard1927</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">A prepared state has normalized coordinate and momentum amplitudes related by the positive-sign Fourier formula. Each probability density is the squared modulus of its amplitude. The square of Kennard's precision is twice the corresponding variance. The zero-quadratic-phase Gaussian width calculation yields saturation at h/(2*pi). Separately, Fourier moment and integrated factorization identities yield a canceled phase current, an actual nonnegative derivative remainder, and the derived uncertainty bound on the selected finite-moment calculus domain. Alternative exact observations remain distinct from the author-qualified interpretation of a disturbing joint observation. The simple-motion conclusions and expected noncommutative departures retain their separate scope.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">7 routes · 24 semantic claims · 24 sourced steps · 2 independent roots · 1 main conclusion: the general Kennard inequality · Gaussian equality as a dependent special case · 2 distinct observation interpretations · 1 independent simple-motion and noncommutative-scope route · 2 shared grounded semantic models · 14 fidelity boundaries · raw-input all-routes synthesis</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal argument begins with transformation and wave mechanics. In a selected valid regime, a prepared state has normalized amplitudes in canonical coordinate and momentum representations. The transformation calculation supplies the actual Fourier formula and the two square-modulus probability curves. Means and precisions are integrals of those same amplitudes, with integrability explicit. The square of each precision equals twice the centered second moment, and the canonical bound is the positive value h/(2*pi).</p>
+        <p>Two mathematical routes follow. A Gaussian with zero quadratic phase has an imported Fourier width calculation from which Lean derives equality. This special case does not establish the general result. The main route instead divides an arbitrary selected amplitude by the Gaussian with matching means and coordinate precision. Fourier moment and integrated factorization identities imply cancellation of its phase current. The actual derivative remainder is nonnegative, and Lean derives the general bound without taking it as a calculation output. This result realizes the shared state-dispersion model; its theory and world interpretation still requires explicit premises.</p>
+        <p>Measurement language enters in two further routes. The first interprets the two probability curves as predictions for alternative, mutually exclusive exact observations. The second begins from one limited joint observation that disturbs the system. It invokes an author-expectation bridge to transfer the state bound to measurement precisions and to merge measurement error with statistical spread. Neither measurement disturbance nor mutual exclusivity follows from the state-dispersion formula alone. A final independent route restricts its classical-form conclusion to three simple motions and marks additional noncommutative departures as expected rather than calculated consequences of the inequality.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> This edition reconstructs <code>Kennard1927.lean</code> and its source-map, coverage, and fidelity modules. Actual amplitudes, Fourier kernels, derivatives, and integrals now give the numerical relations their content. Fourier moment identities, the unchirped Gaussian width, integration by parts, and motion solutions remain explicit calculation inputs. Lean proves their stated algebraic consequences, including remainder positivity and the product bound. The original nonzero-phase parameter formulas have an apparent inconsistency under a literal reading; that reading is explicitly tested rather than silently corrected or assumed. Finite moments and calculus-domain obligations remain visible. Source order is not a substitute for a logical premise.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#amplitudes">2 · Amplitudes</a><a href="#precision">3 · Precision</a><a href="#gaussian">4 · Gaussian equality</a><a href="#general">5 · General inequality</a><a href="#alternative">6 · Exact alternatives</a><a href="#joint">7 · Joint observation</a><a href="#motion">8 · Simple motions</a><a href="#shared">9 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The general inequality and the simple-motion assessment begin on different roots</h2></div>
+        <p class="lead dropcap">The transformation-amplitude route feeds precision definitions. Precision then branches to the Gaussian equality and the general positivity proof. The transformation route separately feeds the alternative-exact-observation interpretation, while the general inequality feeds the limited joint-observation interpretation. Simple motion and noncommutative scope form an independent route.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>Transformation amplitudes</strong><span>prepared state · canonical observables · normalized amplitudes · transformation relation · two M M* density curves</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ definitions of means, doubled-variance precisions, and positive bound</div>
+          <div class="route-node entropy"><strong>Precision sector</strong><span>Gaussian equality branch &nbsp;│&nbsp; arbitrary-amplitude positivity branch</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ general branch is the main conclusion</div>
+          <div class="route-node extension"><strong>General Kennard inequality</strong><span>factorization · nonnegative remainder · lower bound · shared state-dispersion realization</span></div>
+          <div class="route-independent"><div class="route-node mode"><strong>Observation branches</strong><span>alternative exact experiments from probability curves &nbsp;│&nbsp; limited disturbing joint observation from the general bound</span></div></div>
+          <div class="route-independent"><div class="route-node warning"><strong>Independent simple-motion route</strong><span>three selected force types · classical-form packet propagation · unavoidable initial dispersion · expected noncommutative departures</span></div></div>
+          <figcaption id="route-caption">Figure 1. Seven source-mapped routes. The general inequality is the main conclusion; Gaussian saturation and both observation readings remain distinct dependent branches.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>State to transformation amplitudes and probability curves</td><td><span class="status principle">physical principle + supplied paper calculation</span></td><td>Normalization, representation, transformation, curve generation, and square-modulus density remain separate relations.</td></tr>
+          <tr><td>Probability sector to means and precisions</td><td><span class="status principle">paper-local definitions</span></td><td>Precision squared equals twice variance; precision is not silently replaced by standard deviation.</td></tr>
+          <tr><td>Gaussian and arbitrary-amplitude results</td><td><span class="status paper-derivation">analytic inputs + checked deduction</span></td><td>Zero-phase Gaussian width and the general factorization identities are independent calculation inputs; the final bounds are derived.</td></tr>
+          <tr><td>Two curves to alternative exact experiments</td><td><span class="status interpretation">interpretive inference</span></td><td>The interpretation supplies mutual exclusivity and outcome meaning; the curves alone do not.</td></tr>
+          <tr><td>State bound to one limited joint observation</td><td><span class="status expectation">author expectation + interpretation</span></td><td>Measurement disturbance, precision transfer, and error–spread merger require additional premises.</td></tr>
+          <tr><td>Three simple motions</td><td><span class="status paper-derivation">supplied solutions + interpretive conclusion</span></td><td>Classical-form evolution coexists with unavoidable initial dispersion only for the selected cases.</td></tr>
+          <tr><td>Changed noncommutative equation form</td><td><span class="status expectation">author expectation</span></td><td>Additional departures are expected and explicitly not derived by simple uncertainty transfer.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="amplitudes">
+        <div class="section-head"><span class="section-number">02</span><h2>One state has two transformation-related amplitude descriptions</h2></div>
+        <p class="lead">The setup selects one valid description, system, state, regime, and a canonical coordinate–momentum pair. Both amplitudes are normalized and each represents the same state in its own observable representation. The supplied calculation relates them, generates a probability curve from each, and retains Kennard's density relation before any imported integration.</p>
+
+        <div class="equation" id="eq-amplitudes">
+          M_p(p)=1/sqrt(h) integral M_q(q) exp(+2*pi*i*p*q/h) dq.
+          <br>rho_q=|M_q|^2, rho_p=|M_p|^2; integral rho_q=integral rho_p=1.
+          <span class="condition">The positive Fourier convention is retained. Integrability is explicit; the transform equality is a calculation input.</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Dual probability description</span><span class="status paper-derivation">physical setup + transformation calculation</span></div><p>The checked composition returns the full state-and-observable setup, the transformation relation, both generated probability curves, and both pointwise square-modulus density formulas. A projection theorem exposes the two formulas directly from the established route, and a separate checked theorem derives pointwise nonnegativity from the square modulus without importing normalization.</p><span class="source-anchor"><code>transformation_amplitudes_define_alternative_probability_curves</code> · <code>dual_probability_description_retains_density_formulas</code> · <code>probability_curve_density_formula_is_nonnegative</code> · original journal pp. 326–328, 340</span></div>
+      </section>
+
+      <section id="precision">
+        <div class="section-head"><span class="section-number">03</span><h2>Kennard’s precision variables encode doubled variances</h2></div>
+        <p class="lead">The precision route depends on the dual probability description. It adds calculated coordinate and momentum means, two precision readouts tied to their respective amplitudes, a canonical lower bound for the pair in the selected state, and strict positivity of that bound.</p>
+
+        <div class="equation" id="eq-precision">
+          q_m=integral q*rho_q dq; p_m=integral p*rho_p dp.
+          <br>q_i^2=2 integral (q-q_m)^2*rho_q dq.
+          <br>p_i^2=2 integral (p-p_m)^2*rho_p dp.
+          <br>B=h/(2*pi); h&gt;0, q_i&gt;0, p_i&gt;=0.
+          <span class="condition">The square of precision, not precision itself, is twice the variance. The selected moments are finite.</span>
+          <span class="eqno">(2)</span>
+        </div>
+      </section>
+
+      <section id="gaussian">
+        <div class="section-head"><span class="section-number">04</span><h2>The zero-phase Gaussian reaches equality, but does not prove the general bound</h2></div>
+        <p class="lead">The special-case setup selects a nonzero normalized Gaussian with the specified coordinate width and momentum mean, and explicitly requires its additional quadratic phase to vanish. The imported Gaussian calculation gives the momentum width. Nonnegative precisions then turn the squared-width formula into the minimum product.</p>
+
+        <div class="equation" id="eq-gaussian">
+          M_0(q)=C_0 exp[-(q-q_m)^2/(2*q_i^2)-i*k*q], k=2*pi*p_m/h.
+          <br>Zero quadratic phase; p_i^2=h^2/(4*pi^2*q_i^2) is the Gaussian width input.
+          <br>Thus q_i*p_i=h/(2*pi)=B.
+          <span class="condition">Gaussian density alone does not establish saturation. This branch does not prove the general inequality.</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Gaussian saturation</span><span class="status paper-derivation">width calculation + deduction</span></div><p>The setup is checked to identify the amplitude with the reference Gaussian, not merely label its density Gaussian. The width calculation yields equality algebraically. The older case-count witness distinguishes one established case from completed general coverage; it is not a counterexample to the actual uncertainty inequality.</p><span class="source-anchor"><code>gaussian_minimum_setup_uses_reference_amplitude</code> · <code>gaussian_width_calculation_derives_minimum</code> · <code>gaussian_amplitude_saturates_kennard_bound</code> · original journal p. 338</span></div>
+      </section>
+
+      <section id="general">
+        <div class="section-head"><span class="section-number">05</span><h2>Factorization and positivity establish the general Kennard inequality</h2></div>
+        <p class="lead">The main route depends on precision definitions but not on the Gaussian-route certificate. The reference Gaussian uses exactly the selected q_m, q_i, and p_m. Its nonzero value makes the actual quotient factorization valid. The derivative remainder is nonnegative because it is the integral of a product of squared norms.</p>
+
+        <div class="equation" id="eq-general">
+          f=M_q/M_0; M_q=f*M_0; C_0!=0.
+          <br>R=integral |f'|^2*|M_0|^2 dq&gt;=0.
+          <span class="condition">The factor and its derivative are computed from the selected amplitude. The remainder is not an assigned scalar.</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="equation" id="eq-factorization-inputs">
+          N=integral |M_q|^2 dq; V=integral (q-q_m)^2*|M_q|^2 dq.
+          <br>J=integral Im(conj(M_q)*M_q') dq; D=integral |M_q'|^2 dq.
+          <br>C=integral Im(conj(f)*f')*|M_0|^2 dq.
+          <br>Fourier inputs: p_m=-h*J/(2*pi); p_i^2+2*p_m^2=h^2*D/(2*pi^2).
+          <br>Integrated factorization inputs: J=C-k*N; D=N/q_i^2-V/q_i^4+k^2*N-2*k*C+R.
+          <span class="condition">Differentiability, integrability, boundary decay, and the two integration identities remain explicit analytical obligations.</span>
+          <span class="eqno">(4a)</span>
+        </div>
+
+        <div class="equation" id="eq-derived-bound">
+          N=1, V=q_i^2/2, and the matched mean imply C=0.
+          <br>Therefore p_i^2=h^2/(2*pi^2) * [1/(2*q_i^2)+R].
+          <br>(q_i*p_i)^2-(h/(2*pi))^2=h^2/(2*pi^2)*q_i^2*R&gt;=0.
+          <br>Hence q_i*p_i&gt;=h/(2*pi); R&gt;0 makes the inequality strict.
+          <span class="condition">The final bound and the simplified balance are derived, not supplied by GeneralPositivityCalculation. This is the selected finite-moment calculus domain, not every normalized L2 state.</span>
+          <span class="eqno">(4b)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>General inequality</span><span class="status paper-derivation">analytic inputs + checked deduction</span></div><p>The mean-current equation cancels C only because the reference uses the same momentum mean. Normalization and the doubled variance reduce the derivative energy. The Fourier second moment then cancels the mean-square momentum contribution, leaving the remainder balance. The terminal result retains the actual factorization, canceled current, balance, nonnegative remainder, and bound. Its shared adapter uses those direct outputs without replaying the calculation.</p><span class="source-anchor"><code>matched_mean_cancels_factor_current</code> · <code>factorization_calculation_derives_remainder_balance</code> · <code>remainder_balance_derives_precision_product_bound</code> · <code>positivity_calculation_establishes_general_kennard_inequality</code> · original journal pp. 338-339</span></div>
+
+        <div class="equation" id="eq-continuum-controls">
+          M(gamma,c;q)=sqrt(1/sqrt(pi)) exp(-q^2/2) exp[i*(gamma*q^2+c*q)].
+          <br>Every member is normalized; its coordinate mean is 0 and variance is 1/2.
+          <br>J=c; D=(1+4*gamma^2)/2+c^2.
+          <br>For c=0 and reference gamma=0: R=2*gamma^2.
+          <br>The unshifted reference with c=1 leaves factor current C=1, not 0.
+          <span class="condition">Actual continuum derivative and moment controls. Their general Fourier and integration-by-parts interpretation remains conditional on the source identities.</span>
+          <span class="eqno">(4c)</span>
+        </div>
+
+        <div class="equation" id="eq-printed-phase-caution">
+          Literal printed phase coefficient gamma=b^2, with b=2, gives gamma=4.
+          <br>For h=2*pi, q_i=1, c=0, the actual derivative moment gives 2*D=65.
+          <br>The printed width correction read literally gives 1+4*b^2=17.
+          <span class="condition">This tests the literal reading, not an author-approved erratum. The two conflicting formulas are not assumed together. Zero-phase saturation and the separate general proof do not use this ambiguity.</span>
+          <span class="eqno">(4d)</span>
+        </div>
+      </section>
+
+      <section id="alternative">
+        <div class="section-head"><span class="section-number">06</span><h2>The two probability curves describe alternative exact experiments</h2></div>
+        <p class="lead">The coordinate and momentum observations are each declared exact in their own experimental arrangement. The interpretive calculation makes those observations mutually exclusive and connects each probability curve to the corresponding exact outcome.</p>
+
+        <div class="equation" id="eq-alternative">
+          coordinate curve → probabilities for an exact coordinate observation,
+          <br>
+          momentum curve → probabilities for an exact momentum observation,
+          <br>
+          the two exact observations are mutually exclusive.
+          <span class="condition">an interpretation of alternative experiments, not a joint exact measurement</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Alternative exact-observation interpretation</span><span class="status interpretation">physical setup + interpretive inference</span></div><p>The theorem returns mutual exclusivity and both outcome-probability readings. The coordinate branch additionally realizes the output-led shared amplitude-to-outcome-probability model, whose calculation now consumes the coordinate square-modulus density formula. Its grounding consumes only the prepared coordinate-amplitude and exact-observation setup, not the generated probability curve, density formula, or its interpretation.</p><span class="source-anchor"><code>probability_curves_describe_mutually_exclusive_exact_observations</code> · <code>alternative_exact_observation_supplies_coordinate_amplitude_probability_setup</code> · <code>kennard_probability_curve_establishes_grounded_shared_result</code> · original journal pp. 326–327, 340</span></div>
+      </section>
+
+      <section id="joint">
+        <div class="section-head"><span class="section-number">07</span><h2>A limited joint observation requires extra physical and interpretive premises</h2></div>
+        <p class="lead">The joint route begins only after the general state inequality has been certified. Its setup selects one simultaneous but limited observation, asserts that the observation disturbs the system, notes that the classical error concept requires true values, and denies physical meaning to arrangement-independent coordinate and momentum values for the selected state.</p>
+
+        <div class="equation" id="eq-joint">
+          general state-dispersion bound
+          + limited disturbing joint observation
+          + no arrangement-independent true values
+          + author-qualified interpretation
+          <br>
+          → joint-observation precisions obey the Kennard bound
+          + measurement error merges with statistical spread.
+          <span class="condition">expectational and interpretive transfer; not a mathematical corollary of the state inequality alone</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Joint-observation interpretation</span><span class="status expectation">author expectation + interpretive inference</span></div><p>The checked deduction applies the supplied interpretation only after both the general bound and the complete disturbing-measurement setup are explicit.</p><span class="source-anchor"><code>limited_joint_observation_merges_error_with_statistical_uncertainty</code> · <code>joint_observation_retains_expectational_and_interpretive_status</code> · original journal p. 340</span></div>
+      </section>
+
+      <section id="motion">
+        <div class="section-head"><span class="section-number">08</span><h2>Classical-form packet motion leaves the initial quantum spread intact</h2></div>
+        <p class="lead">The independent motion route selects exactly the paper’s uniform-electric, uniform-magnetic, and harmonic-force cases. For every selected motion, the supplied solution states that the quantum equation has classical form, the packet center follows classical motion, and the packet precision propagates classically—yet an initial canonical dispersion remains unavoidable.</p>
+
+        <div class="equation" id="eq-simple-motion">
+          selected simple motion
+          → classical-form quantum equation
+          + classically moving packet center
+          + classically propagating precision
+          + unavoidable initial canonical dispersion.
+          <span class="condition">classical center motion and quantum initial spread coexist</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>That restricted conclusion is followed by a scope assessment. When noncommutative multiplication changes the form of the equation, an additional quantum departure is expected. The paper does not obtain it by transferring the uncertainty relation into an otherwise classical formula.</p>
+
+        <div class="equation" id="eq-noncommutative-scope">
+          noncommutative multiplication changes the equation form
+          <br>
+          → additional quantum departure expected
+          + not obtained by simple uncertainty transfer.
+          <span class="condition">author expectation and interpretive scope, not a calculated universal dynamics theorem</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Simple-motion and scope result</span><span class="status expectation">supplied three-case calculation + qualified extension</span></div><p>The first theorem establishes the selected classical-form packet behavior with irreducible initial spread. The second applies the author-qualified noncommutative scope calculation only when equation form actually changes.</p><span class="source-anchor"><code>simple_motion_classical_form_leaves_initial_dispersion_as_difference</code> · <code>changed_noncommutative_equation_form_supports_additional_departures</code> · original journal pp. 344–352</span></div>
+      </section>
+
+      <section id="shared">
+        <div class="section-head"><span class="section-number">09</span><h2>Two shared adapters preserve state uncertainty and outcome probability as different semantics</h2></div>
+        <p class="lead">The state-dispersion adapter selects the description, system, state, canonical observables, doubled-variance readouts, lower bound, and regime. The amplitude-outcome adapter instead selects one representation, one amplitude, one exact observation, and one probability curve. Neither adapter turns the other relation into a theorem.</p>
+
+        <div class="equation" id="eq-shared">
+          precision setup + general amplitude factorization with nonnegative remainder
+          → Kennard-specific source-sensitive state-dispersion explanation,
+          <br>
+          the same setup + general positivity calculation
+          → output-led shared state-dispersion uncertainty
+          → grounded shared state-dispersion uncertainty,
+          <br>
+          prepared coordinate-amplitude and exact-observation setup
+          + separately established curve and interpretation
+          → grounded output-led amplitude-to-outcome probability,
+          <br>
+          explicit theory use + world representation + claim bridges
+          → transfer of each shared claim to theory and selected world.
+          <span class="condition">both models are grounded in transformation and wave mechanics and the selected canonical quantum system through explicit premises</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Source-sensitive state-dispersion explanation</span><span class="status deduction">pp. 338-339 derivation preserved</span></div><p>Kennard's typed derivation requires the prepared precision setup and the general amplitude factorization whose remainder is nonnegative. The stronger explanation starts from those raw inputs, not from the established Kennard inequality, the completed shared endpoint, or the source-neutral explanation. It therefore cannot be confused with Robertson's later Schwarz-commutator route merely because both reach a dispersion-product bound.</p><span class="source-anchor"><code>kennardStateDispersionDerivationObtains</code> · <code>general_amplitude_factorization_realizes_source_structural_state_dispersion_bound_explanation</code> · original journal pp. 338-339</span></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Ordinary and source-sensitive exact-observation explanations</span><span class="status deduction">pre-endpoint structural explanation</span></div><p>The prepared transformation setup and calculation generate the coordinate probability curve; the two exact-observation selections and separate alternative-observation calculation interpret that curve. Those raw inputs first realize the ordinary structural explanation. Kennard's typed transformation-and-alternative-observation derivation separately reconstructs the route and realizes the stronger source-sensitive explanation without invoking Born's scattering route, the completed shared endpoint, or the ordinary explanation.</p><span class="source-anchor"><code>transformation_setup_and_exact_coordinate_observation_supply_amplitude_probability_setup</code> · <code>kennard_source_inputs_make_shared_amplitude_probability_route_applicable</code> · <code>kennard_source_inputs_realize_structural_amplitude_probability_explanation</code> · <code>kennard_amplitude_probability_source_derivation_makes_shared_route_applicable</code> · <code>transformation_and_alternative_exact_observation_realize_source_structural_amplitude_probability_explanation</code> · journal pp. 326–328 and 340</span></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Grounded shared semantics</span><span class="status deduction">paper-local outputs + explicit interpretation</span></div><p>Each established shared result retains its exact selected model and direct inhabited outputs rather than an implication-valued route. The shared theorems recover route contracts from those outputs, while grounding remains setup-bounded and output-independent. The grounded results then transfer claim by claim without identifying state dispersion with measurement disturbance or a probability curve with a joint experiment.</p><span class="source-anchor"><code>kennard_general_inequality_realizes_shared_state_dispersion_uncertainty</code> · <code>kennard_general_inequality_exhibits_nonvacuous_shared_state_dispersion_uncertainty</code> · <code>coordinate_amplitude_probability_inputs_supply_shared_setup</code> · <code>kennard_probability_curve_exhibits_nonvacuous_shared_amplitude_outcome_probability</code> · <code>kennard_general_inequality_establishes_grounded_shared_uncertainty</code> · <code>grounded_kennard_uncertainty_transfers_every_shared_claim</code> · <code>grounded_kennard_amplitude_probability_transfers_every_shared_claim</code></span></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-transformation" data-concept-definition><h3>Transformation probability setup</h3><p>A valid prepared state, canonical observables, and normalized amplitudes representing the state in coordinate and momentum descriptions.</p><span class="source-anchor"><code>TransformationProbabilitySetup</code></span></article>
+          <article class="concept-entry" id="concept-dual" data-concept-definition><h3>Dual probability description</h3><p>Transformation-related coordinate and momentum amplitudes together with their generated probability curves and pointwise square-modulus density formulas.</p><span class="source-anchor"><code>EstablishedDualProbabilityDescription</code> · <code>ProbabilityCurveDensityFormulaAt</code></span></article>
+          <article class="concept-entry" id="concept-precision" data-concept-definition><h3>Kennard precision</h3><p>A nonnegative numerical readout whose square equals twice the finite centered second moment of the selected amplitude density.</p><span class="source-anchor"><code>AmplitudePrecisionFormula</code> · <code>kennardPrecisionRepresentsDoubledVarianceAt</code></span></article>
+          <article class="concept-entry" id="concept-gaussian" data-concept-definition><h3>Gaussian minimum</h3><p>The selected zero-quadratic-phase Gaussian, whose calculated Fourier width yields equality at the canonical lower bound.</p><span class="source-anchor"><code>EstablishedGaussianMinimum</code></span></article>
+          <article class="concept-entry" id="concept-general" data-concept-definition><h3>General Kennard inequality</h3><p>The arbitrary-amplitude lower bound obtained from factorization and a nonnegative remainder.</p><span class="source-anchor"><code>EstablishedGeneralKennardInequality</code></span></article>
+          <article class="concept-entry" id="concept-alternative" data-concept-definition><h3>Alternative exact observations</h3><p>Mutually exclusive exact coordinate and momentum experiments, each predicted by its corresponding probability curve.</p><span class="source-anchor"><code>EstablishedAlternativeExactObservationInterpretation</code></span></article>
+          <article class="concept-entry" id="concept-joint" data-concept-definition><h3>Limited joint observation</h3><p>A disturbing simultaneous observation with no arrangement-independent true values and an author-qualified precision interpretation.</p><span class="source-anchor"><code>JointLimitedObservationSetup</code></span></article>
+          <article class="concept-entry" id="concept-error-spread" data-concept-definition><h3>Error–spread merger</h3><p>The interpretive claim that joint-measurement error and statistical uncertainty are merged in the selected observation.</p><span class="source-anchor"><code>measurementErrorMergedWithStatisticalSpreadAt</code></span></article>
+          <article class="concept-entry" id="concept-simple" data-concept-definition><h3>Simple-motion scope</h3><p>The three selected force types whose equation, packet center, and precision propagation retain classical form while initial dispersion remains.</p><span class="source-anchor"><code>EstablishedSimpleMotionScope</code></span></article>
+          <article class="concept-entry" id="concept-noncommutative" data-concept-definition><h3>Noncommutative scope boundary</h3><p>The author-qualified expectation of additional departures when noncommutative multiplication changes equation form.</p><span class="source-anchor"><code>NoncommutativeScopeCalculation</code></span></article>
+          <article class="concept-entry" id="concept-dispersion-model" data-concept-definition><h3>Shared state-dispersion model</h3><p>The selected state, observable pair, dispersion readouts, positive lower bound, validity regime, and explicit theory–world grounding.</p><span class="source-anchor"><code>toStateDispersionUncertaintyContext</code></span></article>
+          <article class="concept-entry" id="concept-probability-model" data-concept-definition><h3>Shared amplitude-outcome model</h3><p>The output-led selected coordinate representation, amplitude, exact outcome, calculated probability curve, and interpreted probability. Grounding requires the setup but not the curve or interpretation outputs.</p><span class="source-anchor"><code>toSharedAmplitudeOutcomeProbabilityContext</code> · <code>CoordinateAmplitudeProbabilitySetup</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, non-implications, and provenance</h2></div>
+        <p>The source map declares seven routes, twenty-four claims, and twenty-four sourced steps. Coverage interprets every atom, certifies every route under its inherited dependencies, and constructs the exhaustive route list from thirteen raw paper-local inputs. Calculation contracts and route-local setup choices are premise-free where the source graph had only page order; separate assembly steps and substantive results are rebuilt from checked premise maps. The graph names the general inequality—not Gaussian equality, either measurement reading, or an all-routes conjunction—as the main conclusion.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependency</th><th>Declared output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Transformation probability</td><td>—</td><td>Dual probability description</td><td><span class="status principle">physical principle + calculation</span></td></tr>
+          <tr><td>Precision definitions</td><td>Transformation probability</td><td>Means, doubled-variance precisions, positive canonical bound</td><td><span class="status principle">definitions</span></td></tr>
+          <tr><td>Gaussian minimum</td><td>Precision definitions</td><td>Selected Gaussian equality and lower bound</td><td><span class="status paper-derivation">special-case calculation</span></td></tr>
+          <tr><td>General inequality</td><td>Precision definitions</td><td>General lower bound and shared state-dispersion result</td><td><span class="status paper-derivation">main positivity proof</span></td></tr>
+          <tr><td>Alternative exact observations</td><td>Transformation probability</td><td>Mutually exclusive exact-outcome interpretation</td><td><span class="status interpretation">interpretive inference</span></td></tr>
+          <tr><td>Limited joint observation</td><td>General inequality</td><td>Bounded joint precisions and error–spread merger</td><td><span class="status expectation">author expectation + interpretation</span></td></tr>
+          <tr><td>Simple motion and scope</td><td>—</td><td>Three-case classical-form result and expected noncommutative departures</td><td><span class="status expectation">calculation + qualified scope</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Transformation probability · <code>transformation_probability_route_is_semantically_realized</code></summary><div>Certifies the prepared-state setup, premise-free transformation contract, both probability curves, and both square-modulus density formulas from the checked result-step premises.</div></details>
+        <details><summary>Precision definitions · <code>precision_definitions_route_is_semantically_realized</code></summary><div>Introduces the local mean, doubled-variance, and positive-bound definitions premise-free, then combines them with the checked dual description to reconstruct the complete setup.</div></details>
+        <details><summary>Gaussian minimum · <code>gaussian_minimum_route_is_semantically_realized</code></summary><div>Introduces the local Gaussian choice premise-free, assembles it with the checked precision setup, and certifies only the selected Gaussian equality case.</div></details>
+        <details><summary>General inequality · <code>general_inequality_route_is_semantically_realized</code></summary><div>Recovers precision from the dependency premise map, applies the premise-free positivity contract, certifies direct factorization, nonnegativity, and bound outputs, then realizes shared uncertainty from that terminal result without replaying the contract.</div></details>
+        <details><summary>Alternative exact observations · <code>alternative_exact_observations_route_is_semantically_realized</code></summary><div>Introduces the local exact-observation selections premise-free, assembles them with the checked dual-probability result, and certifies the mutually exclusive exact-outcome reading from checked premises.</div></details>
+        <details><summary>Limited joint observation · <code>joint_limited_observation_route_is_semantically_realized</code></summary><div>Uses premise-free local setup and interpretation contracts, then consumes the checked general inequality to certify the author-qualified joint-measurement interpretation.</div></details>
+        <details><summary>Simple motion and scope · <code>simple_motion_and_scope_route_is_semantically_realized</code></summary><div>Independently certifies the three selected simple motions and the expectation-qualified noncommutative boundary from their separate checked premise maps.</div></details>
+
+        <h3>Formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>A Gaussian precision product equal to the canonical bound</td><td>Factorization and a nonnegative remainder for every amplitude case</td><td><code>gaussian_equality_does_not_establish_general_inequality</code></td></tr>
+          <tr><td>A represented nonnegative probability-density sample</td><td>The square-modulus density formula</td><td><code>named_probability_curve_generation_does_not_supply_density_formula</code></td></tr>
+          <tr><td>Two probability curves and alternative exact coordinate and momentum observations</td><td>A joint exact observation</td><td><code>dual_probability_curves_do_not_make_exact_observations_joint</code></td></tr>
+          <tr><td>A positive state-dispersion lower bound and a joint-observation trial</td><td>A recorded disturbance event</td><td><code>a_state_dispersion_formula_does_not_supply_measurement_disturbance</code></td></tr>
+          <tr><td>Equal classical and quantum packet-center displacements</td><td>Removal of the positive initial coordinate and momentum spreads</td><td><code>classical_packet_center_motion_does_not_remove_initial_dispersion</code></td></tr>
+          <tr><td>Identical normalized coordinate densities</td><td>The same phase current and momentum mean under the Fourier identity</td><td><code>same_coordinate_density_does_not_fix_momentum_current</code></td></tr>
+          <tr><td>Gaussian coordinate density</td><td>The same derivative energy, or a zero derivative remainder</td><td><code>gaussian_coordinate_density_does_not_fix_derivative_energy</code> · <code>normalized_gaussian_density_does_not_force_zero_remainder</code></td></tr>
+          <tr><td>A correctly computed Kennard precision</td><td>Equality with the ordinary root-mean-square deviation</td><td><code>kennard_precision_is_not_the_variance_or_rms</code></td></tr>
+          <tr><td>Actual Gaussian factorization</td><td>Cancellation with an unmatched reference momentum mean</td><td><code>gaussian_factorization_with_wrong_reference_mean_does_not_cancel_current</code></td></tr>
+          <tr><td>A literal reading of the printed nonzero quadratic-phase parameter</td><td>The printed squared-width correction under that same reading</td><td><code>literal_printed_phase_square_does_not_give_printed_width_correction</code></td></tr>
+        </tbody></table>
+
+        <p>The new continuum witnesses compute actual normalized densities, Gaussian moments, derivatives, currents, and quotient remainders. The older reduced witnesses retain case-coverage and observation counts, density samples, disturbance events, packet-center displacement, and initial spreads. Those older counting tests are not presented as continuum states or as counterexamples to the actual uncertainty inequality. The independent matrix checks fourteen retained-versus-rejected boundaries. No <code>Unit</code>-carrier truth table replaces these distinctions.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, and <code>routes_have_exact_dependency_closure</code> certify graph structure. <code>local_setup_steps_are_premise_free</code>, <code>independent_contract_steps_are_premise_free</code>, <code>setup_assembly_steps_consume_exact_semantic_inputs</code>, <code>result_steps_consume_exact_semantic_inputs</code>, and <code>dependent_routes_consume_certified_predecessor_outputs</code> distinguish source contracts from genuine logical edges. <code>every_source_claim_has_semantics</code> covers all twenty-four claims, and <code>all_routes_are_semantically_realizable</code> constructs all seven routes from raw paper-local inputs while <code>route_semantic_realization_is_exhaustive</code> remains its compatibility alias. Coverage contains no route-certificate output extraction; every substantive result is rebuilt from its checked premise map. <code>alternative_observation_retains_interpretive_status</code>, <code>joint_observation_retains_expectational_and_interpretive_status</code>, and <code>noncommutative_scope_retains_author_expectation</code> preserve the three major epistemic boundaries.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>E. H. Kennard, <em>Zur Quantenmechanik einfacher Bewegungstypen</em>, Zeitschrift für Physik 44 (1927), 326–352.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (82)</h3>
+            <p class="identifier-run"><code>reference_gaussian_ne_zero</code><span aria-hidden="true"> · </span><code>division_by_reference_gaussian_gives_factorization</code><span aria-hidden="true"> · </span><code>remainder_density_nonnegative</code><span aria-hidden="true"> · </span><code>remainder_nonnegative</code><span aria-hidden="true"> · </span><code>matched_mean_cancels_factor_current</code><span aria-hidden="true"> · </span><code>factorization_calculation_derives_remainder_balance</code><span aria-hidden="true"> · </span><code>remainder_balance_gives_squared_product_gap</code><span aria-hidden="true"> · </span><code>remainder_balance_derives_precision_product_bound</code><span aria-hidden="true"> · </span><code>factorization_calculation_derives_precision_product_bound</code><span aria-hidden="true"> · </span><code>positive_remainder_makes_precision_product_strict</code><span aria-hidden="true"> · </span><code>gaussian_width_calculation_derives_minimum</code><span aria-hidden="true"> · </span><code>probability_curve_density_formula_is_nonnegative</code><span aria-hidden="true"> · </span><code>transformation_amplitudes_define_alternative_probability_curves</code><span aria-hidden="true"> · </span><code>dual_probability_description_retains_density_formulas</code><span aria-hidden="true"> · </span><code>dual_probability_and_local_precision_definitions_establish_setup</code><span aria-hidden="true"> · </span><code>precision_setup_selects_actual_moments</code><span aria-hidden="true"> · </span><code>precision_and_local_gaussian_choice_establish_minimum_setup</code><span aria-hidden="true"> · </span><code>gaussian_minimum_setup_uses_reference_amplitude</code><span aria-hidden="true"> · </span><code>gaussian_amplitude_saturates_kennard_bound</code><span aria-hidden="true"> · </span><code>positivity_calculation_establishes_general_kennard_inequality</code><span aria-hidden="true"> · </span><code>state_dispersion_uncertainty_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>kennard_inputs_make_shared_dispersion_route_applicable</code><span aria-hidden="true"> · </span><code>kennard_general_inequality_realizes_structural_state_dispersion_bound_explanation</code><span aria-hidden="true"> · </span><code>general_amplitude_factorization_realizes_source_structural_state_dispersion_bound_explanation</code><span aria-hidden="true"> · </span><code>established_general_inequality_realizes_shared_state_dispersion_uncertainty</code><span aria-hidden="true"> · </span><code>kennard_general_inequality_realizes_shared_state_dispersion_uncertainty</code><span aria-hidden="true"> · </span><code>kennard_general_inequality_exhibits_nonvacuous_shared_state_dispersion_uncertainty</code><span aria-hidden="true"> · </span><code>kennard_state_dispersion_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>kennard_general_inequality_establishes_grounded_shared_uncertainty</code><span aria-hidden="true"> · </span><code>grounded_kennard_uncertainty_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>dual_probability_and_local_exact_observations_establish_setup</code><span aria-hidden="true"> · </span><code>probability_curves_describe_mutually_exclusive_exact_observations</code><span aria-hidden="true"> · </span><code>transformation_setup_and_exact_coordinate_observation_supply_amplitude_probability_setup</code><span aria-hidden="true"> · </span><code>alternative_exact_observation_supplies_coordinate_amplitude_probability_setup</code><span aria-hidden="true"> · </span><code>shared_amplitude_probability_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>coordinate_amplitude_probability_inputs_supply_shared_setup</code><span aria-hidden="true"> · </span><code>kennard_source_inputs_make_shared_amplitude_probability_route_applicable</code><span aria-hidden="true"> · </span><code>kennard_inputs_make_shared_amplitude_probability_route_applicable</code><span aria-hidden="true"> · </span><code>kennard_source_inputs_realize_structural_amplitude_probability_explanation</code><span aria-hidden="true"> · </span><code>kennard_amplitude_probability_source_derivation_makes_shared_route_applicable</code><span aria-hidden="true"> · </span><code>transformation_and_alternative_exact_observation_realize_source_structural_amplitude_probability_explanation</code><span aria-hidden="true"> · </span><code>kennard_probability_curve_realizes_shared_amplitude_outcome_probability</code><span aria-hidden="true"> · </span><code>kennard_shared_amplitude_probability_realizes_predictive_probability</code><span aria-hidden="true"> · </span><code>kennard_probability_curve_exhibits_nonvacuous_shared_amplitude_outcome_probability</code><span aria-hidden="true"> · </span><code>kennard_amplitude_probability_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>kennard_probability_curve_establishes_grounded_shared_result</code><span aria-hidden="true"> · </span><code>grounded_kennard_amplitude_probability_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>limited_joint_observation_merges_error_with_statistical_uncertainty</code><span aria-hidden="true"> · </span><code>simple_motion_classical_form_leaves_initial_dispersion_as_difference</code><span aria-hidden="true"> · </span><code>changed_noncommutative_equation_form_supports_additional_departures</code><span aria-hidden="true"> · </span><code>gaussian_control_density_formula</code><span aria-hidden="true"> · </span><code>gaussian_control_reference_ne_zero</code><span aria-hidden="true"> · </span><code>gaussian_control_reference_density</code><span aria-hidden="true"> · </span><code>gaussian_control_phase_has_unit_density</code><span aria-hidden="true"> · </span><code>gaussian_control_density_is_phase_independent</code><span aria-hidden="true"> · </span><code>gaussian_control_is_normalized</code><span aria-hidden="true"> · </span><code>gaussian_control_density_first_moment</code><span aria-hidden="true"> · </span><code>gaussian_control_density_second_moment</code><span aria-hidden="true"> · </span><code>gaussian_control_first_moment_integrable</code><span aria-hidden="true"> · </span><code>gaussian_control_second_moment_integrable</code><span aria-hidden="true"> · </span><code>gaussian_control_reference_derivative</code><span aria-hidden="true"> · </span><code>gaussian_control_phase_derivative</code><span aria-hidden="true"> · </span><code>gaussian_control_amplitude_derivative</code><span aria-hidden="true"> · </span><code>gaussian_control_derivative_density</code><span aria-hidden="true"> · </span><code>gaussian_control_current_density</code><span aria-hidden="true"> · </span><code>gaussian_control_current</code><span aria-hidden="true"> · </span><code>gaussian_control_derivative_energy</code><span aria-hidden="true"> · </span><code>gaussian_control_quotient_is_phase</code><span aria-hidden="true"> · </span><code>gaussian_control_remainder</code><span aria-hidden="true"> · </span><code>gaussian_control_factor_current</code><span aria-hidden="true"> · </span><code>linear_phase_has_negative_source_fourier_mean</code><span aria-hidden="true"> · </span><code>gaussian_factorization_with_wrong_reference_mean_does_not_cancel_current</code><span aria-hidden="true"> · </span><code>same_coordinate_density_does_not_fix_momentum_current</code><span aria-hidden="true"> · </span><code>gaussian_coordinate_density_does_not_fix_derivative_energy</code><span aria-hidden="true"> · </span><code>normalized_gaussian_density_does_not_force_zero_remainder</code><span aria-hidden="true"> · </span><code>kennard_precision_is_not_the_variance_or_rms</code><span aria-hidden="true"> · </span><code>literal_printed_phase_square_does_not_give_printed_width_correction</code><span aria-hidden="true"> · </span><code>gaussian_equality_does_not_establish_general_inequality</code><span aria-hidden="true"> · </span><code>dual_probability_curves_do_not_make_exact_observations_joint</code><span aria-hidden="true"> · </span><code>named_probability_curve_generation_does_not_supply_density_formula</code><span aria-hidden="true"> · </span><code>a_state_dispersion_formula_does_not_supply_measurement_disturbance</code><span aria-hidden="true"> · </span><code>classical_packet_center_motion_does_not_remove_initial_dispersion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (9)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>transformation_probability_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>precision_definitions_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>gaussian_minimum_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>general_inequality_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>alternative_exact_observations_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>joint_limited_observation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>simple_motion_and_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (13)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>routes_have_exact_dependency_closure</code><span aria-hidden="true"> · </span><code>local_setup_steps_are_premise_free</code><span aria-hidden="true"> · </span><code>independent_contract_steps_are_premise_free</code><span aria-hidden="true"> · </span><code>setup_assembly_steps_consume_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>result_steps_consume_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>alternative_observation_retains_interpretive_status</code><span aria-hidden="true"> · </span><code>joint_observation_retains_expectational_and_interpretive_status</code><span aria-hidden="true"> · </span><code>noncommutative_scope_retains_author_expectation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (24)</h3>
+            <p class="identifier-run"><code>transformationProbabilitySetup</code><span aria-hidden="true"> · </span><code>transformationProbabilityCalculation</code><span aria-hidden="true"> · </span><code>dualProbabilityDescription</code><span aria-hidden="true"> · </span><code>precisionLocalSetup</code><span aria-hidden="true"> · </span><code>precisionSetup</code><span aria-hidden="true"> · </span><code>gaussianMinimumLocalSetup</code><span aria-hidden="true"> · </span><code>gaussianMinimumSetup</code><span aria-hidden="true"> · </span><code>gaussianMinimumCalculation</code><span aria-hidden="true"> · </span><code>gaussianMinimum</code><span aria-hidden="true"> · </span><code>generalPositivityCalculation</code><span aria-hidden="true"> · </span><code>generalKennardInequality</code><span aria-hidden="true"> · </span><code>sharedStateDispersionUncertainty</code><span aria-hidden="true"> · </span><code>alternativeExactObservationLocalSetup</code><span aria-hidden="true"> · </span><code>alternativeExactObservationSetup</code><span aria-hidden="true"> · </span><code>alternativeExactObservationCalculation</code><span aria-hidden="true"> · </span><code>alternativeExactObservationInterpretation</code><span aria-hidden="true"> · </span><code>jointLimitedObservationSetup</code><span aria-hidden="true"> · </span><code>jointObservationInterpretationCalculation</code><span aria-hidden="true"> · </span><code>jointObservationInterpretation</code><span aria-hidden="true"> · </span><code>simpleMotionSetup</code><span aria-hidden="true"> · </span><code>simpleMotionCalculation</code><span aria-hidden="true"> · </span><code>simpleMotionScope</code><span aria-hidden="true"> · </span><code>noncommutativeScopeCalculation</code><span aria-hidden="true"> · </span><code>noncommutativeScopeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (24)</h3>
+            <p class="identifier-run"><code>transformationSetup</code><span aria-hidden="true"> · </span><code>transformationCalculation</code><span aria-hidden="true"> · </span><code>dualProbability</code><span aria-hidden="true"> · </span><code>precisionLocalSetup</code><span aria-hidden="true"> · </span><code>precisionSetup</code><span aria-hidden="true"> · </span><code>gaussianLocalSetup</code><span aria-hidden="true"> · </span><code>gaussianSetup</code><span aria-hidden="true"> · </span><code>gaussianCalculation</code><span aria-hidden="true"> · </span><code>gaussianResult</code><span aria-hidden="true"> · </span><code>positivityCalculation</code><span aria-hidden="true"> · </span><code>generalResult</code><span aria-hidden="true"> · </span><code>sharedResult</code><span aria-hidden="true"> · </span><code>alternativeLocalSetup</code><span aria-hidden="true"> · </span><code>alternativeSetup</code><span aria-hidden="true"> · </span><code>alternativeCalculation</code><span aria-hidden="true"> · </span><code>alternativeResult</code><span aria-hidden="true"> · </span><code>jointSetup</code><span aria-hidden="true"> · </span><code>jointCalculation</code><span aria-hidden="true"> · </span><code>jointResult</code><span aria-hidden="true"> · </span><code>simpleSetup</code><span aria-hidden="true"> · </span><code>simpleCalculation</code><span aria-hidden="true"> · </span><code>simpleResult</code><span aria-hidden="true"> · </span><code>scopeCalculation</code><span aria-hidden="true"> · </span><code>scopeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (24)</h3>
+            <p class="identifier-run"><code>stateTransformationSetup</code><span aria-hidden="true"> · </span><code>supplyTransformationCalculation</code><span aria-hidden="true"> · </span><code>deriveDualProbability</code><span aria-hidden="true"> · </span><code>statePrecisionLocalSetup</code><span aria-hidden="true"> · </span><code>assemblePrecisionSetup</code><span aria-hidden="true"> · </span><code>stateGaussianLocalSetup</code><span aria-hidden="true"> · </span><code>assembleGaussianSetup</code><span aria-hidden="true"> · </span><code>supplyGaussianCalculation</code><span aria-hidden="true"> · </span><code>deriveGaussianResult</code><span aria-hidden="true"> · </span><code>supplyPositivityCalculation</code><span aria-hidden="true"> · </span><code>deriveGeneralResult</code><span aria-hidden="true"> · </span><code>realizeSharedResult</code><span aria-hidden="true"> · </span><code>stateAlternativeLocalSetup</code><span aria-hidden="true"> · </span><code>assembleAlternativeSetup</code><span aria-hidden="true"> · </span><code>supplyAlternativeCalculation</code><span aria-hidden="true"> · </span><code>deriveAlternativeResult</code><span aria-hidden="true"> · </span><code>stateJointSetup</code><span aria-hidden="true"> · </span><code>supplyJointCalculation</code><span aria-hidden="true"> · </span><code>deriveJointResult</code><span aria-hidden="true"> · </span><code>stateSimpleSetup</code><span aria-hidden="true"> · </span><code>supplySimpleCalculation</code><span aria-hidden="true"> · </span><code>deriveSimpleResult</code><span aria-hidden="true"> · </span><code>supplyScopeCalculation</code><span aria-hidden="true"> · </span><code>deriveScopeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (7)</h3>
+            <p class="identifier-run"><code>transformationProbability</code><span aria-hidden="true"> · </span><code>precisionDefinitions</code><span aria-hidden="true"> · </span><code>gaussianMinimum</code><span aria-hidden="true"> · </span><code>generalInequality</code><span aria-hidden="true"> · </span><code>alternativeExactObservations</code><span aria-hidden="true"> · </span><code>jointLimitedObservation</code><span aria-hidden="true"> · </span><code>simpleMotionAndScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (7)</h3>
+            <p class="identifier-run"><code>transformationAmplitudeProbability</code><span aria-hidden="true"> · </span><code>doubledVarianceDefinition</code><span aria-hidden="true"> · </span><code>gaussianSaturationCalculation</code><span aria-hidden="true"> · </span><code>generalPositivityProof</code><span aria-hidden="true"> · </span><code>mutuallyExclusiveObservationInterpretation</code><span aria-hidden="true"> · </span><code>limitedJointMeasurementInterpretation</code><span aria-hidden="true"> · </span><code>classicalFormAndNoncommutativeScope</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="transformationProbability">
+        <h3 data-route-field="identifier"><code>transformationProbability</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>transformationAmplitudeProbability</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateTransformationSetup</code>, <code>supplyTransformationCalculation</code>, <code>deriveDualProbability</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>dualProbability</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="precisionDefinitions">
+        <h3 data-route-field="identifier"><code>precisionDefinitions</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>doubledVarianceDefinition</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>transformationProbability</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePrecisionLocalSetup</code>, <code>assemblePrecisionSetup</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>precisionSetup</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="gaussianMinimum">
+        <h3 data-route-field="identifier"><code>gaussianMinimum</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>gaussianSaturationCalculation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>precisionDefinitions</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateGaussianLocalSetup</code>, <code>assembleGaussianSetup</code>, <code>supplyGaussianCalculation</code>, <code>deriveGaussianResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>gaussianResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="generalInequality">
+        <h3 data-route-field="identifier"><code>generalInequality</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>generalPositivityProof</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>precisionDefinitions</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyPositivityCalculation</code>, <code>deriveGeneralResult</code>, <code>realizeSharedResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>generalResult</code>, <code>sharedResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="alternativeExactObservations">
+        <h3 data-route-field="identifier"><code>alternativeExactObservations</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>mutuallyExclusiveObservationInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>transformationProbability</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateAlternativeLocalSetup</code>, <code>assembleAlternativeSetup</code>, <code>supplyAlternativeCalculation</code>, <code>deriveAlternativeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>alternativeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="jointLimitedObservation">
+        <h3 data-route-field="identifier"><code>jointLimitedObservation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>limitedJointMeasurementInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>generalInequality</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateJointSetup</code>, <code>supplyJointCalculation</code>, <code>deriveJointResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>jointResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="simpleMotionAndScope">
+        <h3 data-route-field="identifier"><code>simpleMotionAndScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>classicalFormAndNoncommutativeScope</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSimpleSetup</code>, <code>supplySimpleCalculation</code>, <code>deriveSimpleResult</code>, <code>supplyScopeCalculation</code>, <code>deriveScopeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>simpleResult</code>, <code>scopeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates Lean semantics into physics prose while preserving seven routes, twenty-four claims, the actual positive-sign Fourier and moment formulas, the matched-Gaussian factorization and derived uncertainty bound, the zero-phase minimum, fourteen fidelity boundaries, and the explicit printed-phase ambiguity. The observation interpretations, simple-motion scope, and expected noncommutative extension remain separate from the state-dispersion deduction.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Kennard1927.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Kennard1927/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Kennard1927/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-transformation","label":"Setup: transformation amplitudes","terms":["transformation probability setup","prepared state","canonical coordinate–momentum pair","normalized amplitudes"]},
+      {"target":"concept-dual","label":"Result: dual probabilities","terms":["dual probability description","two probability curves","transformation-related coordinate and momentum amplitudes"]},
+      {"target":"concept-precision","label":"Definition: Kennard precision","terms":["Kennard precision","doubled-variance convention","twice the mean-square deviation","precision definitions"]},
+      {"target":"concept-gaussian","label":"Case: Gaussian equality","terms":["Gaussian minimum","Gaussian equality","Gaussian saturation","selected admissible Gaussian"]},
+      {"target":"concept-general","label":"Result: general inequality","terms":["general Kennard inequality","general inequality","general positivity proof","arbitrary-amplitude lower bound"]},
+      {"target":"concept-alternative","label":"Interpretation: exact alternatives","terms":["alternative exact observations","mutually exclusive exact observations","alternative exact experiments"]},
+      {"target":"concept-joint","label":"Interpretation: joint observation","terms":["limited joint observation","joint observation","disturbing joint observation"]},
+      {"target":"concept-error-spread","label":"Interpretation: error and spread","terms":["error–spread merger","measurement error merges with statistical spread","statistical spread"]},
+      {"target":"concept-simple","label":"Scope: simple motions","terms":["simple-motion scope","three simple motions","uniform-electric","uniform-magnetic","harmonic-force"]},
+      {"target":"concept-noncommutative","label":"Scope: noncommutative departure","terms":["noncommutative scope boundary","noncommutative multiplication","additional quantum departure","simple uncertainty transfer"]},
+      {"target":"concept-dispersion-model","label":"Semantics: state dispersion","terms":["shared state-dispersion model","shared state-dispersion uncertainty","state-dispersion adapter"]},
+      {"target":"concept-probability-model","label":"Semantics: outcome probability","terms":["shared amplitude-outcome model","amplitude-to-outcome probability","amplitude-outcome adapter"]},
+      {"target":"eq-amplitudes","label":"Equation 1: amplitudes and curves","terms":["coordinate probability curve","momentum probability curve"]},
+      {"target":"eq-precision","label":"Equation 2: precision convention","terms":["calculated coordinate and momentum means","canonical lower bound"]},
+      {"target":"eq-gaussian","label":"Equation 3: equality case","terms":["equality at the lower bound","equality at the minimum"]},
+      {"target":"eq-general","label":"Equation 4: general bound","terms":["nonnegative remainder","equation (27)","factorization and positivity"]},
+      {"target":"eq-alternative","label":"Equation 5: exact alternatives","terms":["exact coordinate observation","exact momentum observation"]},
+      {"target":"eq-joint","label":"Equation 6: joint interpretation","terms":["arrangement-independent true values","joint-observation precisions"]},
+      {"target":"eq-simple-motion","label":"Equation 7: simple motion","terms":["classical-form quantum equation","classically moving packet center","unavoidable initial canonical dispersion"]},
+      {"target":"eq-noncommutative-scope","label":"Equation 8: scope boundary","terms":["changes the equation form","not obtained by simple uncertainty transfer"]},
+      {"target":"eq-shared","label":"Equation 9: grounded semantics","terms":["selected canonical quantum system","transformation and wave mechanics","claim by claim"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

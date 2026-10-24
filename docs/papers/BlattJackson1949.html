@@ -1,0 +1,1319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Blatt and Jackson's 1949 Schwinger-variational analysis of neutron–proton scattering.">
+  <title>On the Interpretation of Neutron–Proton Scattering Data — The Logical Anatomy of Blatt–Jackson 1949</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 020</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Low-energy nuclear scattering</p>
+      <h1>On the Interpretation of Neutron–Proton Scattering Data</h1>
+      <p class="subtitle">
+        The logical anatomy of the Schwinger variational method,
+        shape-independent effective-range reduction, deuteron extraction,
+        and the limits of potential-shape inference
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> John M. Blatt and J. David Jackson</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.BlattJackson1949</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">A stationary scattering functional controls trial-wave error and supports a low-energy effective-range law, empirical triplet-range extraction, and shape-conditioned higher-order analysis without uniquely determining the nuclear potential</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">11 routes · 30 source claims · 30 sourced steps · 28 formal countermodels · 4 conventional well shapes · 2 deferred extensions</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization separates eleven routes in Blatt and Jackson’s
+          interpretation of neutron–proton scattering. The first establishes a
+          short-range neutral triplet S-wave problem over a stated energy interval
+          and realizes Schwinger's actual integral functional. At the exact scattering
+          wave the functional returns the exact phase function, while the error
+          induced by a trial wave is quadratic in the wave error; stationarity,
+          by itself gives no general upper- or lower-bound guarantee. The controlled
+          reduction then supplies the local low-energy and exact zero-energy-wave
+          premises separately, and combines them with the certified variational
+          foundation to form the interior trial-wave setup. Its normalized order-k²
+          interaction error, with uniform overlap control, transfers the trial expansion to the
+          first two exact phase-expansion coefficients, the two-parameter law
+          k cot δ = −1/a + r₀k²/2, a remainder beginning at order k⁴, and a
+          controlled match to the physical phase function. The identification
+          from the retained law and remainder to that controlled match is an
+          explicit bridge, not a hidden part of the completed result. Four
+          conventional
+          potentials—square, Gaussian, exponential, and Yukawa—are next adjusted
+          to zero-energy resonance and assigned calculated intrinsic ranges.
+          Square and Yukawa wells can share the same low-energy parameters while
+          remaining physically distinct, so the effective range does not select
+          an intrinsic range or potential shape. A separate controlled analytic
+          continuation reaches the deuteron pole and yields an approximate
+          bound-state relation. Imported epithermal cross-section, coherent-
+          amplitude, and binding-energy measurements then support the reported
+          triplet effective range. The independent singlet assessment says that
+          existing data do not determine the singlet range accurately, that
+          improved fast-neutron data could do so, and that current fast-neutron
+          data may contain systematic error. An iterated wave calculation obtains
+          the first shape-sensitive coefficient for all four wells. These central-
+          well corrections are small and support the shape-independent law, but
+          current data do not resolve the coefficient; a long Yukawa tail increases
+          sensitivity, and an uncalculated tensor force could change its order.
+          Higher-order deuteron analysis extracts intrinsic ranges and well depths
+          only conditionally on each assumed shape, supplies three interpolation-
+          formula families with stated validity domains and error, and retains
+          exact well-depth solvability for the square and exponential cases. It
+          still does not select a unique potential. The complete result preserves
+          both the deferred proton–proton companion analysis and the deferred
+          tensor-force extension.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> The paper reconstruction's physical statements,
+        dependencies, equations, numerical quotations, and epistemic qualifiers
+        come from <code>BlattJackson1949.lean</code>,
+        <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Where the
+        Lean semantics retain a named value rather than its decimal expansion,
+        the article reports a number only when the source map itself records it.
+        Calculation and interpretation contracts are independent source
+        hypotheses; result steps apply them to selected inputs and certified
+        predecessor outputs. The printed bound-state pole and effective-range
+        formulas are now an explicit source-route output.
+        The marked shared scalar controls and linked independent consumer test
+        <code>PhysicsLogic/Framework/LowEnergyEffectiveRangeReduction.lean</code>
+        and <code>tests/consumer/PhysicsLogicConsumer/NuclearScattering.lean</code>;
+        they are not additional claims attributed to the original paper.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#variational-foundation">2 · Schwinger functional</a>
+      <a href="#effective-range">3 · Effective-range reduction</a>
+      <a href="#intrinsic-range">4 · Intrinsic range</a>
+      <a href="#bound-triplet">5 · Deuteron and triplet</a>
+      <a href="#singlet">6 · Singlet assessment</a>
+      <a href="#shape-term">7 · Higher-order shape</a>
+      <a href="#higher-deuteron">8 · Conditional well parameters</a>
+      <a href="#shared-scope">9 · Shared semantics and scope</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>A controlled low-energy trunk supports empirical, interpretive, and higher-order branches</h2>
+        </div>
+
+        <p class="lead dropcap">
+          The Schwinger variational route and the zero-energy reduction form the
+          theoretical trunk. From the resulting shape-independent law, one branch
+          exposes intrinsic-range and potential-shape underdetermination; another
+          continues to the deuteron pole and combines with imported data to extract
+          the triplet range; a third computes the first shape-sensitive correction.
+          Those three branches reunite in a higher-order, shape-conditioned
+          deuteron analysis. The singlet assessment and deferred scope remain
+          logically independent.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy">
+            <strong>Schwinger variational foundation</strong>
+            <span>neutral triplet S wave · actual integral functional · directional stationarity · quadratic error · no general bound guarantee</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary">
+            <strong>Controlled zero-energy reduction</strong>
+            <span>order-k² interior trial error · exact first coefficients · two-parameter law · order-k⁴ remainder</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-columns">
+            <div class="route-branch">
+              <div class="route-node mode">
+                <strong>Intrinsic-range scope</strong>
+                <span>four well shapes · zero-energy resonance · same low-energy parameters do not fix shape</span>
+              </div>
+              <div class="route-node extension">
+                <strong>Higher-order shape</strong>
+                <span>iterated wave · first shape coefficient · small central-well correction · tensor-force opening</span>
+              </div>
+            </div>
+            <div class="route-branch">
+              <div class="route-node mode">
+                <strong>Bound-state continuation</strong>
+                <span>negative energy · deuteron pole · controlled approximate relation</span>
+              </div>
+              <div class="route-node extension">
+                <strong>Triplet extraction</strong>
+                <span>three measured inputs · reported effective range</span>
+              </div>
+            </div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary">
+            <strong>Higher-order deuteron assessment</strong>
+            <span>shape-conditioned intrinsic ranges and depths · interpolation formulas · no unique potential</span>
+          </div>
+          <div class="route-independent">
+            <div class="route-columns">
+              <div class="route-node">
+                <strong>Independent singlet assessment</strong>
+                <span>current underdetermination · improved-measurement prospect · possible systematic error</span>
+              </div>
+              <div class="route-node">
+                <strong>Shared reduction and final scope</strong>
+                <span>reusable effective-range semantics · deferred proton–proton and tensor-force analyses · complete conjunction</span>
+              </div>
+            </div>
+          </div>
+          <figcaption id="route-caption">
+            Figure 1. The eleven routes. The final complete result assembles nine
+            substantive route outputs; the reusable shared-effective-range route
+            is certified separately and is not an additional conjunct of the
+            paper’s main conclusion.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>Retained qualification</th></tr></thead>
+          <tbody>
+            <tr><td>Scattering setup</td><td><span class="status principle">physical principle</span></td><td>The neutral short-range triplet S-wave setting and analyzed energies are explicit premises.</td></tr>
+            <tr><td>Stationary functional</td><td><span class="status paper-derivation">paper calculation</span></td><td>Actual integral and phase readouts derive stationarity and the error identity; no general bound follows without further operator information.</td></tr>
+            <tr><td>Zero-energy reduction</td><td><span class="status approximation">controlled approximation</span></td><td>The k⁴ remainder remains; the result is not exact at all orders.</td></tr>
+            <tr><td>Intrinsic-range conclusion</td><td><span class="status interpretation">interpretive inference</span></td><td>Measured low-energy parameters do not identify shape without a shape assumption.</td></tr>
+            <tr><td>Deuteron continuation</td><td><span class="status approximation">controlled approximation</span></td><td>The bound-state relation is explicitly approximate.</td></tr>
+            <tr><td>Triplet and singlet evidence</td><td><span class="status principle">imported measurements</span></td><td>Triplet extraction and singlet assessment inherit empirical ancestry.</td></tr>
+            <tr><td>Higher-order shape</td><td><span class="status open">open tensor scope</span></td><td>Small central-well terms do not calculate the tensor-force correction.</td></tr>
+            <tr><td>Paper scope</td><td><span class="status deferred">deferred calculations</span></td><td>The proton–proton companion and tensor-force extension remain outside the result.</td></tr>
+          </tbody>
+        </table>
+
+      </section>
+
+      <section id="variational-foundation">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>Stationarity makes the phase error quadratic but does not make the estimate a bound</h2>
+        </div>
+
+        <p class="lead">
+          The selected problem is the neutron–proton triplet neutral S wave in a
+          short-range potential. Both the selected low energy and the upper
+          analyzed energy lie in the nuclear regime, with the former at or below
+          the latter. The exact scattering wave solves the radial equation, has
+          scattering asymptotics, and admits an equivalent integral equation.
+        </p>
+
+        <div class="assumption-panel">
+          <h3>Complete variational setup</h3>
+          <ul class="assumption-list">
+            <li>The selected channel is a neutral S wave in the nuclear regime.</li>
+            <li>The selected and upper energies are in the analyzed range, in the stated order.</li>
+            <li>The selected potential is short range for that channel.</li>
+            <li>The exact scattering wave solves the radial equation at the selected energy.</li>
+            <li>It has the required scattering asymptotics.</li>
+            <li>Its integral equation is equivalent to the radial formulation.</li>
+          </ul>
+          <span class="source-anchor"><code>VariationalSetup</code> · journal pp. 20–21, equations (2.1)–(2.10)</span>
+        </div>
+
+        <p>
+          The supplied mathematical input identifies a linear overlap and a
+          symmetric bilinear numerator with the original integrals. It retains
+          their integrability, the standing-wave integral equation, and the
+          physical phase readout. Stationarity is derived from these inputs,
+          rather than supplied as a named property.
+        </p>
+
+        <div class="equation" id="eq-schwinger-functional">
+          W = -2*mu*V/hbar^2, with hbar&gt;0 and mu&gt;0.
+          <br>G_k(r,s) = sin(k*min(r,s))*cos(k*max(r,s))/k.
+          <br>L_k[u] = (1/k) integral_0^infinity (W u)(r)*sin(k*r) dr.
+          <br>Q_k(u,v) = integral (W u)*v - integral integral (W u)(r)*G_k(r,s)*(W v)(s) dr ds.
+          <br>F_k[u] = Q_k(u,u)/L_k[u]^2, with L_k[u]!=0.
+          <span class="condition">The same potential operator acts on both waves. A local potential multiplies u(r); a nonlocal one acts through its integral kernel. All integrals are over positive radii.</span>
+          <span class="eqno">(1a)</span>
+        </div>
+
+        <p>
+          For the sine-normalized exact wave, <span>u = sin(kr) + G_k W u</span>
+          gives <span>Q_k(u,v) = k L_k[v]</span> for every variation v.
+          Its exterior cosine coefficient is <span>L_k[u] = tan(delta)</span>.
+          Thus the quotient equals <span>k cot(delta)</span> and its actual
+          directional derivative vanishes. The source representation ties this
+          wave and phase to the existing complex radial and cotangent data,
+          including the selected energy used in the later inference routes.
+        </p>
+
+        <div class="equation" id="eq-stationarity">
+          dF[u+t*v]/dt at t=0 = 2*(Q(u,v)*L[u]-Q(u,u)*L[v])/L[u]^3.
+          <br>F[u+e]-F[u] = (Q(e,e)-F[u]*L[e]^2)/L[u+e]^2.
+          <span class="condition">The error identity uses the Euler pairing at u and nonzero trial overlap. The quotient, its derivative, and this identity are encoded and checked in Lean.</span>
+          <span class="eqno">(1b)</span>
+        </div>
+
+        <p>
+          Stationarity alone gives no general upper- or lower-bound guarantee.
+          This is a method-level non-implication, not a claim that every particular
+          scattering problem lacks bounds. Computed positive and negative forms
+          show that additional operator information can supply a bound; an
+          indefinite form gives arbitrarily small trial errors of both signs.
+          Potential-null variations leave the source functional unchanged, which
+          makes the interaction-region qualification substantive.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Schwinger variational-foundation theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The actual integral equation yields the Euler pairing, directional stationarity, exact phase value, and trial-error identity. The completed foundation retains these results and the source representation, with no blanket assertion that additional positivity could never give a bound.</p>
+          <span class="source-anchor"><code>schwinger_functional_controls_phase_function_error</code> · <code>the_actual_integral_equation_gives_the_variational_pairing</code> · <code>potential_null_directions_leave_the_actual_functional_unchanged</code> · journal pp. 20–22, equation (2.11)</span>
+        </div>
+
+        <div class="equation" id="eq-schwinger-operator-controls">
+          L(x)=x0, Q_ind(x,x)=x0^2+x1^2-x2^2.
+          <br>F(1,0,0)=1; F(1,t,0)=1+t^2; F(1,0,t)=1-t^2.
+          <br>Q_plus=x0^2+x1^2+x2^2 gives F&gt;=1; Q_minus=x0^2-x1^2-x2^2 gives F&lt;=1, for x0!=0.
+          <br>F(lambda*(1,1,0))-F(lambda*(1,0,0))=1 for lambda!=0, although absolute wave error tends to zero as lambda tends to zero.
+          <span class="condition">Computed method-level operator controls, not microscopic nuclear potential fits.</span>
+          <span class="eqno">(1c)</span>
+        </div>
+      </section>
+
+      <section id="effective-range">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>The exact zero-energy wave turns quadratic stationarity into an order-k⁴ phase remainder</h2>
+        </div>
+
+        <p class="lead">
+          The controlled reduction adds a low-energy condition relative to the
+          force range and chooses the exact zero-energy radial solution as the
+          interior trial wave. That wave is normalized and defines the scattering
+          length through its actual exterior normalization. Before comparison,
+          the finite-energy exact wave is rescaled to the same cosine coefficient.
+          Explicit uniform interaction-error and denominator estimates then
+          control the difference on a nonempty interval of positive momenta.
+        </p>
+
+        <div class="equation" id="eq-normalized-variational-control">
+          u_0(0)=0, -u_0''=W u_0, and u_0(r)+alpha*r tends to 1 as r tends to infinity.
+          <br>Regular integral meaning: u_0(r)=s*r-integral_0^r (r-t)*(W u_0)(t) dt, for one slope s and locally integrable W u_0.
+          <br>u_normalized = u_exact/L_k[u_exact]; e_k=u_0-u_normalized.
+          <br>E_k = sqrt(integral |W e_k|^2).
+          <br>For all 0&lt;k&lt;R: |L_k[u_0]|&gt;=b&gt;0, |Q_k(e_k,e_k)-F_k[u_normalized]*L_k[e_k]^2|&lt;=C*E_k^2, and E_k&lt;=A*k^2.
+          <br>Therefore |F_k[u_0]-F_k[u_exact]|&lt;=(C*A^2/b^2)*k^4.
+          <span class="condition">The integral equation allows finite potential steps without pointwise second differentiability at the step. R, b, C, and A are uniform; C and A are nonnegative. The norm and quadratic-form estimates are explicit sufficient analytic obligations, not a proof that all short-range potentials satisfy them.</span>
+          <span class="eqno">(1d)</span>
+        </div>
+
+        <p>
+          Nonzero rescaling leaves the quotient unchanged. Accordingly, merely
+          shrinking both wavefunctions can make their absolute difference small
+          without improving the phase estimate. The actual operator control in
+          <code>small_unnormalized_wave_error_does_not_make_the_phase_error_small</code>
+          has wave error tending to zero and phase error staying equal to one.
+          It tests the normalization requirement, not a microscopic nuclear fit.
+        </p>
+
+        <p>The regular integral equation also enforces the actual origin boundary.
+          A pointwise differential equation away from zero, an assigned value at
+          zero, and the far-field normalization do not by themselves exclude a
+          discontinuous radial candidate. The checked theorem
+          <code>zero_energy_trial_setup_retains_the_actual_regular_origin</code>
+          transfers the integral equation's origin condition to the same complex
+          radial profile used in the rest of the paper.</p>
+
+        <div class="equation" id="eq-zero-energy-regularity-control">
+          u_bad(0)=0 and u_bad(r)=1 for r&gt;0; its first and second derivatives vanish at every positive radius, and W u_bad=0.
+          <br>The far-field limit is 1, but a regular free radial solution would require u_bad(r)=s*r for one slope s.
+          <br>At r=1 and r=2 this would require s=1 and 2*s=1, a contradiction.
+          <span class="condition">An unphysical radial candidate, not an admissible scattering solution.</span>
+          <span class="eqno">(1e)</span>
+        </div>
+
+        <div class="proof-chain">
+          <div class="proof-step">
+            <span class="eyebrow">Trial-wave control</span>
+            <strong>Interior wave error is O(k²)</strong>
+            <p>The zero-energy solution approximates the normalized exact wave in the interaction norm, with a uniform overlap lower bound.</p>
+          </div>
+          <div class="chain-arrow" aria-hidden="true">→</div>
+          <div class="proof-step">
+            <span class="eyebrow">Stationarity</span>
+            <strong>Phase error is quadratic in wave error</strong>
+            <p>The derived error identity and quadratic-form estimate square the controlled discrepancy.</p>
+          </div>
+          <div class="chain-arrow" aria-hidden="true">→</div>
+          <div class="proof-step">
+            <span class="eyebrow">Reduction</span>
+            <strong>First omitted phase term is O(k⁴)</strong>
+            <p>The first two coefficients are exact and define the shape-independent law.</p>
+          </div>
+        </div>
+
+        <p>
+          The supplied calculation expands the fixed trial functional and
+          identifies the actual integral
+          <span>r_0 = 2 integral [(1-alpha*r)^2-u_0(r)^2] dr</span>.
+          Lean transfers this trial expansion to the physical phase using the
+          shared controlled-approximation composition theorem. The coefficients
+          are actual limits as k approaches zero from positive momenta:
+        </p>
+
+        <div class="equation" id="eq-effective-range">
+          k cot δ(k)
+          = −1/a + ½ r₀k² + O(k⁴).
+          <span class="condition">lim(k-&gt;0+) phase(k)=-alpha; lim(k-&gt;0+) (phase(k)+alpha)/k^2=r0/2. A uniform quartic remainder is retained, not all-orders equality.</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="equation" id="eq-shared-effective-range-expansion">
+          F_ERE(k)=-alpha+(r0/2)*k^2; F(k)=k*cot(delta(k)).<br>
+          Uniform contract: R&gt;0, C&gt;=0, and |F(k)-F_ERE(k)|&lt;=C*k^4 for every 0&lt;k&lt;R.<br>
+          lim_(k-&gt;0+) F(k)=-alpha; lim_(k-&gt;0+) (F(k)+alpha)/k^2=r0/2.<br>
+          Any second controlled expansion of this same F has the same alpha and r0.
+          <span class="condition">The physical-to-trial and trial-to-polynomial bounds are composed; a positive overlap lower bound remains an explicit input.</span>
+        </div>
+
+        <p>The theorem <code>SchwingerFunctional.ScatteringFamily.variational_control_and_the_trial_expansion_fix_the_physical_low_energy_coefficients</code> now returns the same shared error/limit result that Bethe independently derives from a fixed-potential radial family. Existing low-energy names remain compatible delegates; the variational and comparison mechanisms remain distinct. Coefficient uniqueness does not reconstruct the full phase or potential. Shared scalar controls retain the first two limits without quartic control, or retain a quartic error without exact truncation.</p>
+
+        <p>The <a href="Bethe1949.html#eq-shared-independent-scattering">independent scattering consumer</a> constructs different real phase functions with the same coefficients and different elastic amplitudes. Its resonant comparison also rejects unchanged phase-to-amplitude tolerance transfer. These are dimensionless diagnostics, not nuclear-potential fits or an extension of this positive-momentum bound to the deuteron pole.</p>
+
+        <p>
+          In the primary semantics, the equality is stored by
+          <code>NeutralEffectiveRangeLawAt</code>. A distinct identification bridge
+          uses that equality and the order-k⁴ remainder to assert controlled
+          agreement between the physical and shape-independent phase functions.
+          This prevents an algebraic two-parameter identity from silently becoming
+          an all-orders physical equality.
+        </p>
+
+        <p>Literal evaluation of the integral quotient at k=0 is totalized to zero in Lean; it is not the scattering-length limit. The physical statement uses a nontrivial positive-momentum approach and a fixed normalized zero-energy wave.</p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Shape-independent effective-range theorem</span><span class="status approximation">controlled reduction</span></div>
+          <p>The zero-energy setup, normalized O(k²) control, trial-functional expansion, and identification bridge establish the physical low-energy result. The endpoint retains the exact limiting coefficients, law, uniform remainder, and selected phase match. The trial calculation is reconstructed from these outputs and the variational error identity when the shared adapter replays its route.</p>
+          <span class="source-anchor"><code>effective_range_trial_calculation_derives_the_physical_coefficients</code> · <code>zero_energy_trial_yields_shape_independent_effective_range_law</code> · <code>established_shape_independent_law_exposes_complete_route</code> · journal pp. 19, 21–24, equations (3.8)–(3.9)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Source-sensitive stationary-functional derivation</span><span class="status deduction">Lean checked</span></div>
+          <p>The raw stationary-functional setup, controlled zero-energy trial wave, reduction and identification calculations, and shape-term assessment realize the typed <code>stationaryFunctionalAndZeroEnergyTrial</code> source. Matching effective-range output alone cannot supply this derivation.</p>
+          <span class="source-anchor"><code>blatt_jackson_source_inputs_make_shared_reduction_applicable</code> · <code>blatt_jackson_source_inputs_realize_source_effective_range_derivational_reduction</code> · journal pp. 20–25, equations (2.11) and (3.8)–(3.9)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Controlled-phase structural explanation</span><span class="status deduction">source retained</span></div>
+          <p>The raw stationary-functional setup, controlled zero-energy trial wave, reduction and identification calculations, and shape-term assessment explain the selected controlled phase behavior without consuming an established shared endpoint or derivational-reduction wrapper. The typed stationary-functional source first reconstructs that raw route, then yields the stricter source-sensitive explanation. Matching low-energy output does not erase Blatt-Jackson's variational provenance.</p>
+          <span class="source-anchor"><code>blatt_jackson_source_inputs_realize_structural_effective_range_reduction_explanation</code> · <code>blatt_jackson_source_derivation_makes_shared_reduction_applicable</code> · <code>blatt_jackson_source_inputs_realize_source_structural_effective_range_reduction_explanation</code> · journal pp. 20–25, equations (2.11) and (3.8)–(3.9)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Shared truncation-control status</span><span class="status deduction">calculation complete + remainder controlled</span></div>
+          <p>The established law now instantiates the shared expansion-control vocabulary at the selected nuclear regime. Exact first-two-coefficient and phase-law outputs certify calculation completeness; the order-k⁴ remainder and controlled phase matching certify remainder control. The context defines empirical adequacy separately, and this theorem does not claim it.</p>
+          <span class="source-anchor"><code>effectiveRangeTruncationContext</code> · <code>established_effective_range_law_realizes_shared_controlled_truncation</code></span>
+        </div>
+
+        <div class="logic-note warning">
+          <h3>The remainder is a feature, not clutter</h3>
+          <p>
+            The formal countermodel <code>zero_energy_trial_control_does_not_remove_k4_remainder</code>
+            records the non-implication directly. Controlled use of the zero-energy
+            trial wave establishes the two-parameter approximation; it does not
+            make the expansion exact at every order.
+          </p>
+        </div>
+
+        <div class="equation" id="eq-schwinger-quartic-control">
+          A computed stationary family has exact phase=1+k^4 and fixed-trial phase=1+2*k^4.
+          <br>The actual first two coefficients are 1 and 0, while trial error=k^4 and exact phase!=1 for k&gt;0.
+          <span class="condition">The quartic term is computed from the same bilinear functional, not assigned as an independent error field.</span>
+          <span class="eqno">(2a)</span>
+        </div>
+      </section>
+
+      <section id="intrinsic-range">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>Effective range and intrinsic interaction range are not the same inference</h2>
+        </div>
+
+        <p class="lead">
+          The intrinsic-range route compares square, Gaussian, exponential, and
+          Yukawa potentials. Every potential is assigned its corresponding shape,
+          adjusted to zero-energy resonance in the triplet channel, and supplied
+          with an intrinsic range defined from and calculated using the resonance
+          wave.
+        </p>
+
+        <table>
+          <caption class="table-caption">Conventional well family encoded in Lean</caption>
+          <thead><tr><th>Potential</th><th>Encoded operation</th><th>Output retained</th></tr></thead>
+          <tbody>
+            <tr><td>Square well</td><td>Adjust to zero-energy resonance</td><td>Intrinsic range defined and calculated</td></tr>
+            <tr><td>Gaussian well</td><td>Adjust to zero-energy resonance</td><td>Intrinsic range defined and calculated</td></tr>
+            <tr><td>Exponential well</td><td>Adjust to zero-energy resonance</td><td>Intrinsic range defined and calculated</td></tr>
+            <tr><td>Yukawa well</td><td>Adjust to zero-energy resonance</td><td>Intrinsic range defined and calculated</td></tr>
+          </tbody>
+        </table>
+
+        <p>
+          The decisive comparison is explicit: the square and Yukawa potentials
+          have the same low-energy parameters, yet an interpretation states that
+          they are physically distinct and that the neutron–proton data do not
+          resolve their detailed shape.
+        </p>
+
+        <div class="equation" id="eq-shape-underdetermination">
+          same (a,r₀)
+          &nbsp;⇏&nbsp;
+          same intrinsic range or same well shape.
+          <span class="condition">the encoded witness compares the square and Yukawa potentials</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Intrinsic-range scope theorem</span><span class="status interpretation">interpretive inference</span></div>
+          <p>The shape-independent law, conventional-well calculation, and physical interpretation establish calculated intrinsic ranges together with explicit non-identifiability of potential shape.</p>
+          <span class="source-anchor"><code>identical_low_energy_parameters_do_not_identify_well_shape</code> · journal pp. 23–26</span>
+        </div>
+      </section>
+
+      <section id="bound-triplet">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>Analytic continuation supplies a controlled deuteron relation; measurements turn it into a triplet extraction</h2>
+        </div>
+
+        <p class="lead">
+          Starting from the established effective-range law, the bound-state
+          calculation supplies a deuteron wave solving the radial equation with
+          bound-state asymptotics, and identifies the growing coefficient of
+          that nonzero regular wave in the continued scattering representation.
+          Actual radial decay derives the source-convention S zero. A separate
+          guarded cotangent representation and continued phase expansion then
+          give the effective-range/bound-state relation. The latter is explicitly
+          marked as a controlled approximation. <code>BoundStateFormulaPackageAt</code>
+          retains the printed pole, cotangent, quadratic, zero-range, and
+          iterated formulas instead of leaving their content in a relation name.
+        </p>
+
+        <div class="equation" id="eq-radial-decay-to-source-zero">
+          u_ext(r)=A exp(-gamma*r)+B exp(gamma*r), gamma&gt;0.
+          <br>u_ext tends to zero at infinity iff B=0.
+          <br>Source convention: k=-i*gamma, A=1, B=-S(-i*gamma).
+          <br>The actual wave is nonzero, regular at r=0, and decaying; its matched growing coefficient therefore vanishes.
+          <span class="condition">This exact step uses neither the effective-range approximation nor the later iterative formula.</span>
+          <span class="eqno">(4a)</span>
+        </div>
+
+        <p><code>radial_continuation_derives_source_s_matrix_zero</code>
+          compares actual scaled radial limits to derive S(-i*gamma)=0.
+          The exterior comparison is not identified with the regular interior.
+          <code>bound_state_route_retains_actual_radial_boundary_conditions</code>
+          retains a nonzero actual wave, origin regularity, negative wave-number
+          square, and a nonvacuous decaying comparison mode.</p>
+
+        <div class="equation" id="eq-guarded-cotangent-continuation">
+          S=(cot(delta)+i)/(cot(delta)-i), with cot(delta)-i!=0.
+          <br>S(-i*gamma)=0 implies cot(delta)=-i.
+          <br>k*cot(delta)=-alpha+r0*k^2/2-delta_bind at k=-i*gamma.
+          <br>Therefore gamma=alpha+r0*gamma^2/2+delta_bind.
+          <span class="condition">The phase remainder and its control are retained; a totalized quotient at a pole is not a physical S zero.</span>
+          <span class="eqno">(4b)</span>
+        </div>
+
+        <p><code>radial_continuation_derives_source_cotangent</code> uses the
+          nonzero denominator, and
+          <code>continued_phase_expansion_derives_binding_formula</code>
+          derives the binding relation from the continued phase expansion.
+          Equation (5.5) is then derived from the continued quartic remainder
+          and an explicit perturbative branch. An arbitrary label saying
+          that the remainder is negligible does not suffice.</p>
+
+        <div class="equation" id="eq-bound-iteration-control">
+          alpha&gt;0, r0&gt;=0, 0&lt;gamma&lt;=2*alpha, r0*alpha&lt;=1/2, C&gt;=0.
+          <br>|delta_bind|&lt;=C*r0^3*gamma^4.
+          <br>0&lt;=theta&lt;1, C*(r0*gamma)^3&lt;=theta
+          implies |delta_bind|&lt;=theta*gamma.
+          <br>R55=gamma-(alpha+r0*alpha^2/2+r0^2*alpha^3/2).
+          <br>|R55|&lt;=(5+48*C)*r0^3*alpha^4.
+          <span class="condition">These are sufficient quantitative reconstruction bounds, not numerical error estimates printed by the authors. R55 is computed, not an independent data field. The uniform family theorem requires one common C on a positive parameter interval.</span>
+          <span class="eqno">(4d)</span>
+        </div>
+
+        <p><code>controlled_continuation_derives_the_iterated_binding_formula</code>
+          normalizes by alpha, retains the unknown shape term in the exact
+          iteration-error identity, and bounds its propagated contribution.
+          The theorem does not solve the truncated quadratic exactly or
+          determine the next coefficient. The positive-energy phase bound
+          alone is not a substitute for the continued remainder premise.</p>
+
+        <div class="equation" id="eq-bound-state-route">
+          k = −iγ, γ &gt; 0, S(−iγ) = 0, cot δ = −i;
+          <br>
+          γ ≃ α + ½r<sub>0</sub>γ<sup>2</sup>,
+          &nbsp;γ ≃ α when r<sub>0</sub> is neglected;
+          <br>
+          γ = α + ½r<sub>0</sub>α<sup>2</sup>
+          + ½r<sub>0</sub><sup>2</sup>α<sup>3</sup>
+          + O(r<sub>0</sub><sup>3</sup>α<sup>4</sup>).
+          <span class="condition">the approximation signs remain explicit remainder/control propositions rather than exact global equalities</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Bound-state continuation theorem</span><span class="status approximation">controlled approximation</span></div>
+          <p>The raw continuation readout supplies radial boundary behavior, the separate representations, and branch/error control, not the desired S zero or either finished binding formula. Checked deductions produce the printed formula package; the established result retains all eight components, including the raw readout and explicit approximation control. <code>equation_five_three_reduces_to_equation_five_four</code> checks the zero-range specialization. With the quantitative shape bound, zero range itself forces zero remainder. A separate theorem reconstructs the continuation contract for shared replay.</p>
+          <span class="source-anchor"><code>analytic_continuation_yields_approximate_deuteron_relation</code> · <code>radial_continuation_derives_printed_bound_state_formulas</code> · <code>equation_five_three_realizes_computed_bound_relation</code> · <code>equation_five_three_reduces_to_equation_five_four</code> · <code>established_bound_state_relation_retains_printed_pole_formulas</code> · <code>established_bound_state_relation_exposes_complete_route</code> · journal pp. 26–27, equations (5.1)–(5.5)</span>
+        </div>
+
+        <div class="equation" id="eq-bound-range-inference-error">
+          delta_bind=gamma-alpha-r0*gamma^2/2.
+          <br>r_inferred=2*(gamma-alpha)/gamma^2, gamma&gt;0.
+          <br>r_inferred-r0=2*delta_bind/gamma^2.
+          <br>|r_inferred-r0|&lt;=2*C*r0^3*gamma^2.
+          <span class="condition">A controlled residual is not a zero residual; positive roots of the truncated quadratic are not automatically physical bound states.</span>
+          <span class="eqno">(4c)</span>
+        </div>
+
+        <p><code>bound_state_route_exposes_range_extraction_error</code> makes
+          the error visible before the measured-data extraction, and
+          <code>bound_state_route_quantifies_the_inverse_range_extraction_error</code>
+          derives its bound. This inverse inference remains distinct from
+          the forward iteration. In particular,
+          the authors' warning against solving the approximate quadratic exactly
+          is preserved. Their singlet virtual-level energy is a positive
+          parameter with negative gamma', not silently a modern negative
+          analytic pole energy; the new radial argument concerns gamma&gt;0.</p>
+
+        <h3>Imported data and the reported triplet range</h3>
+        <p>
+          The empirical setup is independent of the theoretical derivation. It
+          states that the triplet channel has a deuteron bound state, retains
+          the deferred tensor-force scope of the uncoupled S-wave treatment,
+          and supplies three measured inputs: the epithermal cross section, the coherent
+          scattering amplitude, and the deuteron binding energy. A separate paper
+          calculation combines those measurements with the bound-state relation
+          and supplies raw scalar reduction inputs, rounding control, and the
+          independently qualified reported triplet effective range.
+        </p>
+
+        <p>Equations (6.5)-(6.6) are now explicit:
+          <code>sigma0 = pi*(3*a_t^2+a_s^2)</code> and
+          <code>f = (3*a_t+a_s)/2</code>. On the positive-triplet,
+          negative-singlet branch, their central-value decoder is
+          <code>a_t = f/2 + sqrt((sigma0/pi-f^2)/12)</code>.
+          Lean derives this decoder and uses the shared measurement API to
+          establish an inhabited record fiber with a unique central triplet
+          length. The two equations alone admit another root without the
+          branch restriction; rate data alone fail even on the selected branch.</p>
+        <p>The main output is no longer an opaque extraction predicate.
+          It bounds the reported range's distance from the central
+          <code>2*(gamma-1/a_t)/gamma^2</code> by an explicit rounding budget,
+          and calibrates these parameters to the same controlled bound-state
+          relation. Neither rounding nor central-value identifiability is a
+          derivation of experimental uncertainty or an assertion that the
+          reported centers are exact physical values. The bound-state
+          approximation retains its separate shape-remainder error.</p>
+
+        <p>The discussion after (6.8) treats agreement of the parahydrogen
+          and crystal methods as grounds for an assumption about a particular
+          contamination, not a proof of absolute accuracy. The additive Lean
+          model bounds a method-specific offset using disagreement and
+          explicit measurement-error bounds. A common offset cancels in the
+          comparison; absolute accuracy requires additional reference control.</p>
+        <p>Two concrete candidates have identical threshold and two-method
+          records yet different positive ranges, at the same binding
+          momentum. Both satisfy the selected small-range inequalities and
+          zero bound-state residual, and yield actual elastic S-wave
+          amplitudes. Their phase functions differ away from threshold.
+          These are diagnostic models, not historical data fits or
+          microscopic potential constructions. Adding an exact offset
+          reference identifies the range in the declared noiseless class;
+          correct central arithmetic alone does not supply that calibration.</p>
+        <p>Under the main route's stated central calibration,
+          <code>|reportedRange-effectiveRange| &lt;= roundingBudget + modelErrorBound</code>.
+          The inverse relation gives
+          <code>modelErrorBound = 2*residualBound/gamma^2</code>.
+          A nonzero-error example rejects replacing the sum by the maximum.
+          That central-calibration theorem alone does not propagate
+          experimental intervals or assign a confidence level.</p>
+        <p>The separate finite-accuracy route records actual rate, coherent
+          amplitude and binding momentum plus three bounded errors.
+          On the declared negative-amplitude branch and with positive
+          denominator margins, the decoder orders the possible triplet
+          lengths. The resulting conservative enclosure is
+          <code>2*(gammaLower-1/aLower)/gammaUpper^2 &lt;= range &lt;=
+          2*(gammaUpper-1/aUpper)/gammaLower^2</code>.
+          The conditions include <code>1/aLower &lt;= gammaLower</code>.
+          The main route widens this interval by the independently controlled
+          bound-state model error, without assuming exact central calibration.</p>
+        <p>Two independently instantiated candidates with all three errors
+          nonzero have the same recorded centers but different ranges inside
+          the enclosure. A candidate outside the assumed error budgets can
+          reproduce those centers and lie outside the enclosure.
+          The interval therefore needs actual error control, not merely
+          printed error bars. No stochastic independence, optimality,
+          confidence coverage, or historical uncertainty refit is claimed.</p>
+
+        <div class="equation" id="eq-triplet-value">
+          r<sub>triplet</sub>
+          = (1.56 ± 0.13) × 10<sup>−13</sup> cm.
+          <span class="condition">preferred estimate and uncertainty recorded in the Lean source map; the primary theorem retains its qualified reported status</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Triplet extraction theorem</span><span class="status deduction">Lean checked from imported data</span></div>
+          <p>The measured-input setup, controlled bound relation, and explicit arithmetic inputs establish a unique central reduction with its rounding bound. The endpoint retains the measured setup and independent experimental qualification. The shared child adapter replays this actual deduction rather than projecting an assigned extraction flag.</p>
+          <span class="source-anchor"><code>scattering_and_binding_data_extract_triplet_effective_range</code> · <code>established_triplet_extraction_exposes_complete_route</code> · journal pp. 28–29</span>
+        </div>
+
+        <p>The source-sensitive adapter keeps this derivation distinct from Bethe's comparison-wave specialization. <code>blatt_jackson_bound_state_source_inputs_make_shared_extraction_applicable</code> starts from the raw stationary functional and zero-energy trial reduction, continues the scattering asymptotics to <em>k</em> = −iγ, derives <em>S</em>(−iγ) = 0 from the radial readout, and then consumes the measured extraction inputs. <code>blatt_jackson_bound_state_source_inputs_realize_source_structural_extraction_explanation</code> attaches a Blatt–Jackson-specific typed token to that route without using an established shared extraction as a premise. The stronger composition retains both separately sourced child derivations and the paper-local handoff.</p>
+        <span class="source-anchor"><code>blatt_jackson_stationary_functional_pole_and_triplet_evidence_realize_source_sensitive_bound_state_extraction</code></span>
+      </section>
+
+      <section id="singlet">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>The singlet channel is assessed independently and remains underdetermined</h2>
+        </div>
+
+        <p class="lead">
+          No logical step transfers the triplet extraction to the singlet channel.
+          The singlet assessment instead imports its own evidential judgment. It
+          contains three clauses: existing data do not accurately determine the
+          singlet effective range; improved fast-neutron data could determine it;
+          and the existing fast-neutron data may contain systematic error.
+        </p>
+
+        <div class="equation" id="eq-singlet-scope">
+          current singlet data: underdetermined and possibly systematic;
+          &nbsp;&nbsp;
+          improved fast-neutron measurements: potentially determining.
+          <span class="condition">an evidential assessment, not a parameter extraction</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>
+          The named theorem projects only the first two clauses: present
+          underdetermination and the prospect of improved measurement. It omits
+          the possible-systematic-error clause from its conclusion. The final
+          <code>CompleteScopedResult</code>, however, includes the full
+          <code>SingletRangeAssessment</code>, so that clause is restored in the
+          complete paper-level conjunction.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Qualified singlet-range theorem</span><span class="status interpretation">evidence-based projection</span></div>
+          <p>The assessment entails that the singlet range is not accurately determined and that improved data could determine it.</p>
+          <span class="source-anchor"><code>existing_data_leave_singlet_range_underdetermined</code> · journal pp. 28–31</span>
+        </div>
+
+        <div class="logic-note warning">
+          <h3>No cross-channel shortcut</h3>
+          <p>
+            The countermodel <code>triplet_extraction_does_not_determine_singlet_range</code>
+            prevents the successful triplet analysis from being misread as a
+            singlet result.
+          </p>
+        </div>
+      </section>
+
+      <section id="shape-term">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>The first shape-sensitive term is calculated, small for central wells, and still empirically unresolved</h2>
+        </div>
+
+        <p class="lead">
+          The higher-order route iterates the zero-energy trial wave to obtain a
+          first improved wave. It calculates the shape coefficient for the
+          triplet channel and separately records its value for square, Gaussian,
+          exponential, and Yukawa wells. The coefficient is the first
+          shape-sensitive term.
+        </p>
+
+        <div class="equation" id="eq-shape-term">
+          k cot δ(k)
+          = [−1/a + ½r₀k²]
+          + [first shape-sensitive contribution beginning in the k⁴ remainder]
+          + ⋯ .
+          <span class="condition">the Lean code names and calculates the coefficient but does not introduce an unencoded closed formula for it</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>
+          The calculation says all four conventional central-well coefficients are
+          small. The interpretation therefore calls the shape-independent
+          approximation accurate at the selected low energy. Yet present data do
+          not resolve the coefficient. A long Yukawa tail increases sensitivity,
+          and a tensor force could change the coefficient’s order; the tensor-force
+          effect has not been calculated.
+        </p>
+
+        <table>
+          <caption class="table-caption">Higher-order conclusions</caption>
+          <thead><tr><th>Claim</th><th>Lean status</th><th>Inference allowed</th></tr></thead>
+          <tbody>
+            <tr><td>Coefficient calculated for four conventional shapes</td><td><span class="status paper-derivation">paper calculation</span></td><td>Compare central-well corrections.</td></tr>
+            <tr><td>All four corrections are small</td><td><span class="status approximation">controlled result</span></td><td>Support accuracy of the two-parameter law in the selected regime.</td></tr>
+            <tr><td>Current data do not resolve the coefficient</td><td><span class="status open">open empirical resolution</span></td><td>Do not claim a measured shape.</td></tr>
+            <tr><td>Yukawa tail increases sensitivity</td><td><span class="status interpretation">interpretation</span></td><td>Recognize stronger shape dependence for long tails.</td></tr>
+            <tr><td>Tensor force may change the order</td><td><span class="status open">uncalculated extension</span></td><td>Do not close tensor-force scope from central-well smallness.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Qualified higher-order shape theorem</span><span class="status open">open tensor scope retained</span></div>
+          <p>The higher-order calculation and interpretation yield all eleven encoded outputs, including smallness, accuracy, empirical non-resolution, long-tail sensitivity, and the uncalculated tensor effect.</p>
+          <span class="source-anchor"><code>calculated_shape_term_is_small_but_not_a_shape_measurement</code> · <code>established_higher_order_shape_scope_exposes_complete_route</code> · journal pp. 31–36</span>
+        </div>
+      </section>
+
+      <section id="higher-deuteron">
+        <div class="section-head">
+          <span class="section-number">08</span>
+          <h2>Higher-order deuteron analysis extracts well parameters only after a shape is chosen</h2>
+        </div>
+
+        <p class="lead">
+          This route reunites three earlier results: the empirical triplet
+          extraction, the qualified higher-order shape calculation, and the
+          intrinsic-range scope. Its supplied calculation obtains a higher-order
+          deuteron bound-state relation and then extracts an intrinsic range and
+          a well depth for each of the four conventional shapes.
+        </p>
+
+        <table>
+          <caption class="table-caption">Shape-conditioned outputs for each conventional well</caption>
+          <thead><tr><th>Output family</th><th>Variables related</th><th>Qualification</th></tr></thead>
+          <tbody>
+            <tr><td>Parameter extraction</td><td>Shape-conditioned intrinsic range and well depth</td><td>Repeated separately for square, Gaussian, exponential, and Yukawa shapes.</td></tr>
+            <tr><td>Interpolation I</td><td>&alpha;r<sub>0</sub>, s, with &alpha; the inverse scattering length</td><td>Printed interval: &minus;0.2&lt;&alpha;r<sub>0</sub>&lt;0.4; nonzero denominator and selected accuracy remain explicit.</td></tr>
+            <tr><td>Interpolation II</td><td>&alpha;b, s, with b the intrinsic range</td><td>Printed interval: &minus;0.2&lt;&alpha;b&lt;0.6; evaluated at the same selected depth.</td></tr>
+            <tr><td>Interpolation III</td><td>&gamma;b, s, with &gamma; the binding momentum</td><td>Printed interval: 0&lt;&gamma;b&lt;0.6; omitted terms remain in the physical error, not an exact polynomial identity.</td></tr>
+            <tr><td>Exact solvability</td><td>Well-depth relations</td><td>Asserted only for the square and exponential shapes.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="equation" id="eq-interpolation-accuracy">
+          |q(x)&minus;s| &le; &epsilon;s, &nbsp; &epsilon;=1/5000=0.02%, &nbsp; s&gt;0
+          &nbsp;&rArr;&nbsp; q(x)/(1+&epsilon;) &le; s &le; q(x)/(1&minus;&epsilon;).
+          <span class="condition">The error estimate is an explicit input, not a newly proved numerical accuracy result.</span>
+        </div>
+        <p>
+          <code>WellDepthInterpolation</code> gives all twelve literal printed
+          functions. The actual route evaluates them at &alpha;r<sub>0</sub>,
+          &alpha;b, and &gamma;b using the same selected parameters and positive
+          depth. This replaces abstract formula labels. The public deduction
+          transfers an assumed error estimate to a depth interval; it does not
+          identify the interpolated and physical depths exactly.
+        </p>
+        <div class="equation" id="eq-literal-yukawa-interpolation">
+          q<sub>Y,I</sub>(x) = (1&minus;3.5093x+2.0354x<sup>2</sup>)/(1&minus;4.1348x+3.7072x<sup>2</sup>),
+          &nbsp; q<sub>Y,I</sub>(9/25) = &minus;2749/50468 &lt; 0.
+          <span class="condition">9/25 lies inside the printed interval and the denominator is nonzero.</span>
+        </div>
+        <div class="logic-note" id="literal-table-accuracy-scope">
+          <h3>The printed interval is not an accuracy certificate</h3>
+          <p>At that input the literal Yukawa row cannot approximate any positive
+          depth to 0.02 percent. Lean rejects the unrestricted positive-depth
+          accuracy claim over the whole printed interval. No coefficient is
+          silently corrected, and no author-approved erratum or physical
+          realizability of this input is asserted. Selected physical accuracy
+          remains an explicit condition of the application, separate from the
+          original interval report. The independent client checks another
+          interior input, 359/1000, as well as a nonexact square-well numerical
+          contract with three dimensionless coordinates. These are numerical
+          inference tests, not reconstructed nuclear potentials.</p>
+        </div>
+
+        <div class="equation" id="eq-conditional-parameters">
+          assumed well shape
+          &nbsp;+&nbsp;
+          triplet and higher-order inputs
+          &nbsp;⇒&nbsp;
+          intrinsic range, well depth, and interpolation formulas;
+          &nbsp;&nbsp;
+          data &nbsp;⇏&nbsp; unique shape.
+          <span class="condition">parameter determination is conditional on the selected potential family</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>
+          The interpretation consumes the entire shape-conditioned extraction and
+          explicitly negates unique selection of a potential shape from triplet
+          data. Thus more calculated parameters do not undo the earlier
+          identifiability result.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Higher-order deuteron assessment</span><span class="status interpretation">shape-conditioned result</span></div>
+          <p>The three upstream results, higher-order calculation, and interpretation establish the relation, all conditional parameter and formula families, exact solvability in the two stated cases, and non-uniqueness of shape.</p>
+          <span class="source-anchor"><code>higher_order_bound_state_analysis_yields_shape_conditioned_parameters</code> · journal pp. 34–37, equations (8.1)–(8.2) and Table V</span>
+        </div>
+      </section>
+
+      <section id="shared-scope">
+        <div class="section-head">
+          <span class="section-number">09</span>
+          <h2>Reusable reduction, extraction, and truncation-control semantics preserve the paper’s scope</h2>
+        </div>
+
+        <p class="lead">
+          The primary Lean file realizes two shared technical models and one
+          paradigm-level truncation assessment. The first
+          packages the neutral low-energy setup, zero-energy reference control,
+          two-parameter phase law, small higher-order correction, and unresolved
+          detailed shape as a reusable effective-range reduction. The second
+          branches earlier from the established order-<em>k</em><sup>2</sup> law and adds
+          the deuteron bound-state relation, deferred tensor-force scope,
+          aggregate measured binding and scattering data, and qualified
+          extracted triplet parameter as a reusable bound-state extraction.
+          The truncation assessment packages the already established order-k²
+          calculation and order-k⁴ remainder control without adding empirical
+          adequacy.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Shared effective-range realization</span><span class="status deduction">Lean checked transport</span></div>
+          <p>The established local law and higher-order scope retain their realized physical outputs rather than calculation implications. Checked reconstruction theorems recover zero-energy control, reduction, identification, higher-order calculation, and interpretation contracts when the adapter establishes every shared reduction claim.</p>
+          <span class="source-anchor"><code>established_local_routes_establish_shared_reduction</code> · <code>established_blatt_jackson_reduction_realizes_every_shared_claim</code></span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Shared bound-state extraction</span><span class="status deduction">Lean checked transport</span></div>
+          <p>The established parent two-parameter law, selected deuteron and uncoupled S-wave scope, continuation calculation, imported data setup, and extraction calculation establish an output-led child result. Its grounding setup stops before the pole relation, approximation control, extracted parameter, and estimate qualification; route implications are reconstructed only when requested.</p>
+          <span class="source-anchor"><code>established_local_routes_establish_shared_bound_state_extraction</code> · <code>established_blatt_jackson_bound_state_extraction_realizes_every_shared_claim</code></span>
+        </div>
+
+        <p>
+          Both shared models are grounded in the neutral S-wave, short-range
+          setting before claims transfer to a theory and represented world. The
+          reduction grounding additionally requires the selected analyzed-energy
+          and low-energy conditions. It uses neither the paper’s stationary
+          calculation nor any controlled-reference or reduction output; those
+          enter when the applicable reduction route is established. The child
+          grounding separately requires the established parent two-parameter
+          law, selected deuteron, deferred tensor-force scope, and epithermal,
+          coherent-amplitude, and binding
+          data, but none of its relation or extraction outputs. Grounded results
+          then transfer every
+          shared claim to the selected theoretical and physical interpretations.
+        </p>
+
+        <span class="source-anchor"><code>established_local_routes_establish_grounded_shared_reduction</code> · <code>established_local_routes_establish_grounded_shared_bound_state_extraction</code></span>
+
+        <h3>Deferred scope and complete result</h3>
+        <p>
+          The independent paper-scope proposition retains two deferred
+          calculations: a proton–proton companion analysis and a tensor-force
+          extension. The complete result is a conjunction of the variational
+          foundation, shape-independent law, intrinsic-range scope, bound-state
+          relation, triplet extraction, full singlet assessment, higher-order
+          shape scope, higher-order deuteron assessment, and both deferred items.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Complete scoped result</span><span class="status deduction">Lean checked assembly</span></div>
+          <p>Nine independently certified outputs assemble into the paper’s main conjunction without strengthening any imported, approximate, interpretive, open, or deferred component.</p>
+          <span class="source-anchor"><code>independent_routes_establish_complete_scoped_result</code> · complete article</span>
+        </div>
+
+        <table>
+          <caption class="table-caption">Formal non-implications</caption>
+          <thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead>
+          <tbody>
+            <tr><td>Positive binding momentum and continued momentum −iγ</td><td>Printed complex pole, cotangent, and approximate range formulas</td><td><code>named_bound_state_relation_does_not_supply_printed_pole_formulas</code></td></tr>
+            <tr><td>Energy -1 and a nonzero decaying component, with a growing component also present.</td><td>Decay of the full radial comparison.</td><td><code>negative_energy_does_not_exclude_a_growing_radial_mode</code></td></tr>
+            <tr><td>The totalized quotient (i+i)/(i-i) equals zero.</td><td>The physical bound-state condition cot(delta)=-i.</td><td><code>totalized_cotangent_pole_is_not_the_source_bound_zero</code></td></tr>
+            <tr><td>At t=r0*alpha=3/8, the dimensionless quadratic roots are 4/3 and 4.</td><td>Both roots lying in the selected 0&lt;gamma/alpha&lt;=2 branch.</td><td><code>the_large_quadratic_root_does_not_belong_to_the_selected_branch</code></td></tr>
+            <tr><td>An analytic, on-shell unitary phase function with a genuine continued zero and controlled binding iteration.</td><td>An exact root of the truncated quadratic.</td><td><code>a_controlled_analytic_binding_branch_is_not_an_exact_quadratic_root</code></td></tr>
+            <tr><td>Two analytic, unitary phase families with the same first two effective-range coefficients, a common remainder bound, and genuine continued zeros.</td><td>A unique next coefficient in the binding expansion.</td><td><code>analytic_unitary_phase_data_do_not_determine_the_next_binding_coefficient</code></td></tr>
+            <tr><td>Stationary functional</td><td>Upper or lower bound direction</td><td><code>stationary_functional_does_not_give_a_bound_direction</code></td></tr>
+            <tr><td>Stationarity with a positive or negative quadratic form</td><td>A universal assertion that neither bound could ever hold</td><td><code>additional_operator_positivity_can_supply_an_upper_bound</code> · <code>additional_operator_negativity_can_supply_a_lower_bound</code></td></tr>
+            <tr><td>Unnormalized absolute wave error tending to zero</td><td>Phase error tending to zero</td><td><code>small_unnormalized_wave_error_does_not_make_the_phase_error_small</code></td></tr>
+            <tr><td>Pointwise free equation, assigned origin value, and normalized far field</td><td>A regular radial solution</td><td><code>pointwise_free_equation_and_boundary_values_do_not_supply_a_regular_radial_wave</code></td></tr>
+            <tr><td>Controlled zero-energy trial wave</td><td>All-orders exactness</td><td><code>zero_energy_trial_control_does_not_remove_k4_remainder</code></td></tr>
+            <tr><td>Two low-energy parameters</td><td>Unique well shape</td><td><code>two_low_energy_parameters_do_not_determine_well_shape</code></td></tr>
+            <tr><td>Triplet extraction</td><td>Determined singlet range</td><td><code>triplet_extraction_does_not_determine_singlet_range</code></td></tr>
+            <tr><td>Small central-well shape terms</td><td>Closed tensor-force scope</td><td><code>small_shape_terms_without_tensor_force_do_not_close_tensor_scope</code></td></tr>
+            <tr><td>Shape-conditioned parameters</td><td>Selected physical shape</td><td><code>shape_conditioned_parameter_extraction_does_not_select_shape</code></td></tr>
+          </tbody>
+        </table>
+
+        <p>The 28 boundaries include actual exponential radial modes, the guarded complex quotient, and the distinction between algebraic quadratic roots and a selected low-energy window. The new entire phase families retain the same first two coefficients while their controlled binding curves have third coefficients zero and one. Their real-momentum S matrices are unitary, and their lower-half-plane zeros have nonzero denominators. No finite-range Hamiltonian or regular interior potential is claimed to realize these diagnostic functions. The variational controls compute their values and derivatives from homogeneous bilinear functionals: an indefinite form has both trial-error signs, while additional positive or negative curvature permits a bound. Simultaneous wave rescaling separates absolute wave error from phase error. A fixed-trial family retains actual first-two-coefficient limits and a nonzero <code>k^4</code> term. These are method-level operator controls, not microscopic nuclear potential fits. A discontinuous free radial candidate additionally separates pointwise equations and boundary values from genuine regularity. The remaining reduced-data witnesses retain equal low-energy parameters for distinct wells, an equation-(5.3) triplet relation with unresolved singlet uncertainty, small central shape coefficients with uncontrolled tensor correction, and two successful shape-conditioned fits without a discriminating signal. Literal interpolation controls additionally separate the printed interval from positive-depth accuracy and the polynomial threshold value from membership in the strict binding-input interval. The threshold controls distinguish two-method agreement from absolute range identification, method-specific contamination from a common offset, central arithmetic from physical calibration, and a sum of rounding and model errors from their maximum. Finite-input controls retain a nonzero-width range enclosure without exact identification and separate the reported record from actual error-budget coverage.</p>
+        <p>The threshold-data controls add three distinctions: both source moments do not select a root without a physical branch; rates alone do not identify a triplet length even on the positive-triplet, negative-singlet branch; and a realized central reduction with zero rounding budget does not license a different reported range. These are exact central-value diagnostics, not a reconstruction of the historical experimental error analysis.</p>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Concept guide</h2>
+        </div>
+
+        <p>
+          Terms linked throughout the article resolve to these paper-local
+          definitions. The explanations preserve the distinctions made by the
+          proposition-valued Lean vocabulary.
+        </p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-variational" data-concept-definition>
+            <h3>Schwinger variational foundation</h3>
+            <p>The actual integral quotient, with stationarity and its trial-error identity derived from the standing-wave equation. Stationarity alone has no general bound guarantee; further operator information may supply one.</p>
+            <span class="source-anchor"><code>EstablishedVariationalFoundation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-zero-trial" data-concept-definition>
+            <h3>Zero-energy trial control</h3>
+            <p>Use of the fixed normalized zero-energy wave to approximate the correspondingly normalized finite-energy wave through order k² in the interaction norm, with uniform denominator control.</p>
+            <span class="source-anchor"><code>ZeroEnergyTrialSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-effective-law" data-concept-definition>
+            <h3>Shape-independent law</h3>
+            <p>The two-parameter neutral S-wave phase law plus controlled physical matching and a remainder beginning at order k⁴.</p>
+            <span class="source-anchor"><code>EstablishedShapeIndependentLaw</code></span>
+          </article>
+          <article class="concept-entry" id="concept-intrinsic" data-concept-definition>
+            <h3>Intrinsic range</h3>
+            <p>A potential-dependent range defined from a zero-energy resonance wave, distinct from the empirically effective range.</p>
+            <span class="source-anchor"><code>ConventionalIntrinsicRangeCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-underdetermination" data-concept-definition>
+            <h3>Shape underdetermination</h3>
+            <p>The fact that physically distinct potentials can share the same low-energy parameters, leaving detailed shape unresolved by the data.</p>
+            <span class="source-anchor"><code>EstablishedIntrinsicRangeScope</code></span>
+          </article>
+          <article class="concept-entry" id="concept-bound" data-concept-definition>
+            <h3>Bound-state continuation</h3>
+            <p>Analytic continuation to the deuteron pole producing a controlled approximate relation between scattering and bound-state data.</p>
+            <span class="source-anchor"><code>EstablishedBoundStateRelation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-triplet" data-concept-definition>
+            <h3>Triplet extraction</h3>
+            <p>Extraction of the reported triplet effective range from measured scattering inputs, binding energy, and the controlled bound-state relation.</p>
+            <span class="source-anchor"><code>EstablishedTripletExtraction</code></span>
+          </article>
+          <article class="concept-entry" id="concept-singlet" data-concept-definition>
+            <h3>Singlet assessment</h3>
+            <p>Present underdetermination, improved-measurement prospects, and possible systematic error in existing fast-neutron data.</p>
+            <span class="source-anchor"><code>SingletRangeAssessment</code></span>
+          </article>
+          <article class="concept-entry" id="concept-shape-coefficient" data-concept-definition>
+            <h3>Shape coefficient</h3>
+            <p>The first shape-sensitive phase-expansion contribution, calculated for four conventional central-well forms.</p>
+            <span class="source-anchor"><code>HigherOrderShapeCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-tensor-open" data-concept-definition>
+            <h3>Open tensor-force effect</h3>
+            <p>The encoded possibility that tensor forces change the coefficient’s order, together with an explicit denial that this effect has been calculated.</p>
+            <span class="source-anchor"><code>ShapeCoefficientInterpretation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-conditioned" data-concept-definition>
+            <h3>Shape-conditioned parameters</h3>
+            <p>Intrinsic ranges, depths, and interpolation relations extracted separately under square, Gaussian, exponential, or Yukawa assumptions.</p>
+            <span class="source-anchor"><code>ConventionalShapeParameterExtraction</code></span>
+          </article>
+          <article class="concept-entry" id="concept-truncation-control" data-concept-definition>
+            <h3>Shared truncation control</h3>
+            <p>The paradigm-level status combining a complete order-k² calculation with a controlled order-k⁴ remainder, while leaving empirical adequacy as a separate predicate.</p>
+            <span class="source-anchor"><code>effectiveRangeTruncationContext</code></span>
+          </article>
+          <article class="concept-entry" id="concept-shared-reduction" data-concept-definition>
+            <h3>Shared effective-range reduction</h3>
+            <p>The reusable framework-level realization of controlled zero-energy reduction, two-parameter phase behavior, higher-order smallness, and unresolved shape.</p>
+            <span class="source-anchor"><code>effectiveRangeReductionModel</code></span>
+          </article>
+          <article class="concept-entry" id="concept-shared-extraction" data-concept-definition>
+            <h3>Shared bound-state extraction</h3>
+            <p>The reusable framework-level realization combining an established reduction, controlled pole relation, measurements, and an extracted parameter.</p>
+            <span class="source-anchor"><code>effectiveRangeBoundStateExtractionModel</code></span>
+          </article>
+          <article class="concept-entry" id="concept-deferred" data-concept-definition>
+            <h3>Deferred extensions</h3>
+            <p>The proton–proton companion analysis and tensor-force treatment explicitly left outside the completed argument.</p>
+            <span class="source-anchor"><code>PaperScopeQualifications</code></span>
+          </article>
+          <article class="concept-entry" id="concept-complete" data-concept-definition>
+            <h3>Complete scoped result</h3>
+            <p>The nine-part conjunction retaining every theoretical, empirical, interpretive, open, and deferred qualification.</p>
+            <span class="source-anchor"><code>CompleteScopedResult</code></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares eleven routes, thirty source claims, and
+          thirty sourced steps.
+          Coverage interprets every atom and provides a realization theorem for
+          every route. The complete route depends on nine physical and scope
+          routes; the shared-effective-range route is an additional reusable
+          realization.
+        </p>
+
+        <p>The new controlled-truncation adapter is not a twelfth source-map route. Coverage invokes it inside the existing effective-range realization, so the route inventory is unchanged while the paper result gains a reusable expansion-status interpretation.</p>
+
+        <p>The zero-energy physical premises and the effective-range identification bridge are source-mapped atoms of their own. Coverage constructs the composite zero-energy setup from the certified variational result plus those local premises. Function-shaped calculation and interpretation contracts are supplied independently, and the result steps apply them to the local setup and certified predecessor outputs; in particular, the higher-order deuteron result names all three earlier physical outputs that its calculation consumes.</p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Declared dependencies</th><th>Principal output</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Variational foundation</td><td>—</td><td>Stationarity, exact phase value, quadratic error, no bounds</td><td><span class="status paper-derivation">physical setup + paper derivation</span></td></tr>
+            <tr><td>Effective-range reduction</td><td>Variational foundation</td><td>Controlled shape-independent law</td><td><span class="status approximation">controlled zero-energy reduction</span></td></tr>
+            <tr><td>Intrinsic-range scope</td><td>Effective-range reduction</td><td>Calculated ranges with shape underdetermination</td><td><span class="status interpretation">calculation + interpretation</span></td></tr>
+            <tr><td>Bound-state continuation</td><td>Effective-range reduction</td><td>Printed pole formula package and controlled approximate deuteron relation</td><td><span class="status approximation">analytic continuation</span></td></tr>
+            <tr><td>Triplet extraction</td><td>Bound-state continuation</td><td>Reported triplet effective range</td><td><span class="status principle">imported data + calculation</span></td></tr>
+            <tr><td>Singlet assessment</td><td>—</td><td>Full assessment and qualified projection</td><td><span class="status interpretation">imported evidence + interpretation</span></td></tr>
+            <tr><td>Higher-order shape</td><td>Effective-range reduction</td><td>Qualified first shape coefficient</td><td><span class="status open">calculation + open tensor scope</span></td></tr>
+            <tr><td>Higher-order deuteron</td><td>Triplet; higher shape; intrinsic scope</td><td>Conditional parameters and formulas</td><td><span class="status interpretation">calculation + non-uniqueness interpretation</span></td></tr>
+            <tr><td>Shared effective range</td><td>Effective reduction; higher shape</td><td>Reusable technical reduction</td><td><span class="status deduction">logical transport</span></td></tr>
+            <tr><td>Paper scope</td><td>—</td><td>Two deferred extensions</td><td><span class="status deferred">deferred calculation</span></td></tr>
+            <tr><td>Complete scoped result</td><td>Nine physical and scope routes</td><td>Complete nine-part conjunction</td><td><span class="status paper-derivation">logical synthesis</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Variational route · <code>variational_foundation_route_is_semantically_realized</code></summary><div>Certifies the setup, Schwinger calculation, and complete variational foundation.</div></details>
+        <details><summary>Effective-range route · <code>effective_range_reduction_route_is_semantically_realized</code></summary><div>Extracts the established variational foundation from its certificate, combines it with the independent zero-energy physical setup, and then applies the O(k²) control, reduction calculation, and identification bridge.</div></details>
+        <details><summary>Intrinsic-range route · <code>intrinsic_range_scope_route_is_semantically_realized</code></summary><div>Consumes the effective-law chain and certifies the conventional-well calculation, shape interpretation, and underdetermination result.</div></details>
+        <details><summary>Bound-state route · <code>bound_state_continuation_route_is_semantically_realized</code></summary><div>Consumes the effective-law chain and certifies the controlled analytic continuation, deuteron relation, and retained printed pole formula package.</div></details>
+        <details><summary>Triplet route · <code>triplet_extraction_route_is_semantically_realized</code></summary><div>Consumes the bound-state chain and explicit measured-data setup and extraction calculation.</div></details>
+        <details><summary>Singlet route · <code>singlet_assessment_route_is_semantically_realized</code></summary><div>Independently certifies both the full imported assessment and its two-clause qualified conclusion.</div></details>
+        <details><summary>Higher-shape route · <code>higher_order_shape_route_is_semantically_realized</code></summary><div>Consumes the effective-law chain and certifies the coefficient calculation and open-scope interpretation.</div></details>
+        <details><summary>Higher-deuteron route · <code>higher_order_deuteron_assessment_route_is_semantically_realized</code></summary><div>Consumes the triplet, shape, and intrinsic chains and certifies conditional parameter extraction and non-unique shape.</div></details>
+        <details><summary>Shared-reduction route · <code>shared_effective_range_route_is_semantically_realized</code></summary><div>Transports the effective-law and higher-order outputs into the reusable shared framework.</div></details>
+        <details><summary>Scope route · <code>paper_scope_route_is_semantically_realized</code></summary><div>Independently certifies both deferred calculations.</div></details>
+        <details><summary>Complete route · <code>complete_scoped_result_route_is_semantically_realized</code></summary><div>Consumes the nine declared route certificates and certifies the complete scoped conjunction.</div></details>
+
+        <div class="logic-note">
+          <h3>Exhaustive coverage and inherited status</h3>
+          <p>
+            <code>route_semantic_realization_is_exhaustive</code> supplies a
+            certificate for all eleven route identifiers. Source-map audit
+            theorem <code>bound_route_exposes_printed_pole_formula_package</code>
+            certifies the separate formula output. The other source-map audit
+            theorems require the exact predecessor graph, explicit staged and
+            local inputs, independent calculation and interpretation contracts,
+            and result steps that apply selected inputs and contracts. They
+            additionally retain controlled-approximation status and the
+            identification bridge in the
+            effective result, imported-data status in the triplet result, open
+            tensor scope in the higher-order result, both empirical and open
+            ancestry in the higher-order deuteron result, and deferred scope in
+            the complete conclusion.
+          </p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>
+          J. M. Blatt and J. D. Jackson, <em>On the Interpretation of
+          Neutron–Proton Scattering Data by the Schwinger Variational Method</em>,
+          Physical Review 76 (1949), 18–37. The source map records the original
+          twenty-page version-of-record article and the page and equation locators
+          used throughout this edition.
+        </p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (175)</h3>
+            <p class="identifier-run"><code>exact_iteration_error_retains_the_shape_remainder</code><span aria-hidden="true"> · </span><code>branch_control_bounds_the_iteration_amplification</code><span aria-hidden="true"> · </span><code>branch_control_bounds_the_explicit_cubic_term</code><span aria-hidden="true"> · </span><code>branch_and_shape_control_give_an_actual_second_order_error_bound</code><span aria-hidden="true"> · </span><code>one_common_shape_bound_gives_one_common_cubic_iteration_bound</code><span aria-hidden="true"> · </span><code>normalization_retains_the_actual_binding_residual</code><span aria-hidden="true"> · </span><code>normalization_retains_the_dimensional_iteration_error</code><span aria-hidden="true"> · </span><code>physical_inputs_realize_the_normalized_branch</code><span aria-hidden="true"> · </span><code>physical_inputs_realize_the_normalized_shape_bound</code><span aria-hidden="true"> · </span><code>the_dimensional_iteration_has_a_computed_error_bound</code><span aria-hidden="true"> · </span><code>the_iteration_formula_retains_its_computed_remainder</code><span aria-hidden="true"> · </span><code>nonzero_rescaling_preserves_admissibility</code><span aria-hidden="true"> · </span><code>nonzero_rescaling_preserves_the_actual_functional</code><span aria-hidden="true"> · </span><code>integral_pairing_identifies_the_phase_value</code><span aria-hidden="true"> · </span><code>the_normalized_wave_has_unit_overlap</code><span aria-hidden="true"> · </span><code>the_normalized_wave_retains_the_phase_value</code><span aria-hidden="true"> · </span><code>nonzero_rescaling_does_not_change_the_normalized_comparison</code><span aria-hidden="true"> · </span><code>integral_pairing_gives_the_euler_equation</code><span aria-hidden="true"> · </span><code>rescaling_the_wave_rescales_the_source_coefficient</code><span aria-hidden="true"> · </span><code>the_normalized_reference_retains_the_euler_equation</code><span aria-hidden="true"> · </span><code>numerator_on_a_variation_line</code><span aria-hidden="true"> · </span><code>the_actual_directional_derivative</code><span aria-hidden="true"> · </span><code>the_euler_equation_establishes_stationarity</code><span aria-hidden="true"> · </span><code>the_euler_equation_gives_the_exact_trial_error</code><span aria-hidden="true"> · </span><code>a_denominator_bound_transfers_quadratic_error</code><span aria-hidden="true"> · </span><code>a_k_squared_interior_error_gives_a_k_four_phase_bound</code><span aria-hidden="true"> · </span><code>the_standing_kernel_is_symmetric</code><span aria-hidden="true"> · </span><code>the_standing_kernel_vanishes_at_the_origin</code><span aria-hidden="true"> · </span><code>the_standing_kernel_has_the_source_cosine_tail</code><span aria-hidden="true"> · </span><code>a_local_potential_makes_the_potential_pairing_symmetric</code><span aria-hidden="true"> · </span><code>the_integrated_standing_kernel_vanishes_at_the_origin</code><span aria-hidden="true"> · </span><code>the_actual_integral_solution_is_regular_at_the_origin</code><span aria-hidden="true"> · </span><code>the_realized_functional_is_the_displayed_integral_ratio</code><span aria-hidden="true"> · </span><code>literal_evaluation_at_zero_momentum_is_totalized</code><span aria-hidden="true"> · </span><code>represented_kernel_interchange_makes_the_form_symmetric</code><span aria-hidden="true"> · </span><code>potential_null_directions_leave_the_actual_functional_unchanged</code><span aria-hidden="true"> · </span><code>the_actual_integral_equation_gives_the_variational_pairing</code><span aria-hidden="true"> · </span><code>the_original_integral_equation_establishes_stationary_phase_and_quadratic_error</code><span aria-hidden="true"> · </span><code>the_positive_energy_approach_is_nontrivial</code><span aria-hidden="true"> · </span><code>the_approach_really_tends_to_zero</code><span aria-hidden="true"> · </span><code>a_quartic_bound_realizes_controlled_approximation</code><span aria-hidden="true"> · </span><code>controlled_approximation_recovers_the_quartic_bound</code><span aria-hidden="true"> · </span><code>independent_quartic_errors_compose_through_the_shared_paradigm</code><span aria-hidden="true"> · </span><code>reversing_the_comparison_preserves_the_quartic_error</code><span aria-hidden="true"> · </span><code>every_positive_control_radius_contains_the_actual_approach</code><span aria-hidden="true"> · </span><code>a_quartic_remainder_determines_the_first_two_actual_coefficients</code><span aria-hidden="true"> · </span><code>the_regular_integral_equation_imposes_the_origin_boundary</code><span aria-hidden="true"> · </span><code>actual_source_equations_and_interior_control_give_a_uniform_quartic_phase_error</code><span aria-hidden="true"> · </span><code>variational_control_and_the_trial_expansion_fix_the_physical_low_energy_coefficients</code><span aria-hidden="true"> · </span><code>the_discontinuous_wave_is_locally_constant_away_from_the_origin</code><span aria-hidden="true"> · </span><code>the_discontinuous_wave_has_zero_first_derivative_at_positive_radii</code><span aria-hidden="true"> · </span><code>the_discontinuous_wave_has_zero_second_derivative_at_positive_radii</code><span aria-hidden="true"> · </span><code>pointwise_free_equation_and_boundary_values_do_not_supply_a_regular_radial_wave</code><span aria-hidden="true"> · </span><code>numerator_is_an_actual_operator_quadratic</code><span aria-hidden="true"> · </span><code>the_operator_form_is_symmetric</code><span aria-hidden="true"> · </span><code>the_reference_is_admissible</code><span aria-hidden="true"> · </span><code>the_reference_satisfies_the_exact_pairing</code><span aria-hidden="true"> · </span><code>the_reference_value_and_all_directional_derivatives_are_computed</code><span aria-hidden="true"> · </span><code>the_two_trial_errors_come_from_one_actual_functional</code><span aria-hidden="true"> · </span><code>an_actual_stationary_functional_has_arbitrarily_small_errors_of_both_signs</code><span aria-hidden="true"> · </span><code>stationarity_does_not_supply_either_bound_direction</code><span aria-hidden="true"> · </span><code>additional_operator_positivity_can_supply_an_upper_bound</code><span aria-hidden="true"> · </span><code>additional_operator_negativity_can_supply_a_lower_bound</code><span aria-hidden="true"> · </span><code>shrinking_the_normalization_preserves_a_nonzero_phase_error</code><span aria-hidden="true"> · </span><code>the_actual_absolute_wave_error_tends_to_zero</code><span aria-hidden="true"> · </span><code>small_unnormalized_wave_error_does_not_make_the_phase_error_small</code><span aria-hidden="true"> · </span><code>the_fixed_trial_and_actual_stationary_family_have_quartic_error</code><span aria-hidden="true"> · </span><code>actual_first_two_coefficients_do_not_erase_the_quartic_term</code><span aria-hidden="true"> · </span><code>the_controlled_family_is_not_exact_at_all_orders</code><span aria-hidden="true"> · </span><code>the_variational_template_does_not_supply_a_general_bound</code><span aria-hidden="true"> · </span><code>schwinger_functional_controls_phase_function_error</code><span aria-hidden="true"> · </span><code>established_variational_foundation_has_positive_momentum_radius</code><span aria-hidden="true"> · </span><code>established_variational_foundation_identifies_the_selected_phase</code><span aria-hidden="true"> · </span><code>established_variational_foundation_has_zero_readout_error</code><span aria-hidden="true"> · </span><code>zero_energy_trial_setup_retains_the_actual_regular_origin</code><span aria-hidden="true"> · </span><code>controlled_zero_energy_trial_has_quartic_physical_phase_error</code><span aria-hidden="true"> · </span><code>effective_range_trial_calculation_derives_the_physical_coefficients</code><span aria-hidden="true"> · </span><code>established_effective_range_law_realizes_shared_controlled_truncation</code><span aria-hidden="true"> · </span><code>established_effective_range_law_realizes_selected_controlled_prediction</code><span aria-hidden="true"> · </span><code>established_effective_range_law_realizes_selected_accuracy_bridge</code><span aria-hidden="true"> · </span><code>established_effective_range_law_realizes_selected_predictive_truncation</code><span aria-hidden="true"> · </span><code>zero_energy_trial_yields_shape_independent_effective_range_law</code><span aria-hidden="true"> · </span><code>established_shape_independent_law_exposes_complete_route</code><span aria-hidden="true"> · </span><code>identical_low_energy_parameters_do_not_identify_well_shape</code><span aria-hidden="true"> · </span><code>selected_well_realization_has_derivation_bridge</code><span aria-hidden="true"> · </span><code>square_and_yukawa_wells_realize_selected_universality_explanation</code><span aria-hidden="true"> · </span><code>selected_well_universality_retains_distinct_shape_scope</code><span aria-hidden="true"> · </span><code>selected_well_universality_entails_reduction_and_autonomous_emergence</code><span aria-hidden="true"> · </span><code>square_and_yukawa_wells_realize_reduction_and_autonomous_emergence</code><span aria-hidden="true"> · </span><code>equation_five_three_reduces_to_equation_five_four</code><span aria-hidden="true"> · </span><code>radial_continuation_derives_source_s_matrix_zero</code><span aria-hidden="true"> · </span><code>radial_continuation_derives_source_cotangent</code><span aria-hidden="true"> · </span><code>continued_shape_bound_resolves_the_selected_relative_precision</code><span aria-hidden="true"> · </span><code>continued_phase_expansion_derives_binding_formula</code><span aria-hidden="true"> · </span><code>continued_phase_and_branch_control_realize_the_iterative_inputs</code><span aria-hidden="true"> · </span><code>controlled_continuation_derives_the_iterated_binding_formula</code><span aria-hidden="true"> · </span><code>radial_continuation_derives_printed_bound_state_formulas</code><span aria-hidden="true"> · </span><code>equation_five_three_realizes_computed_bound_relation</code><span aria-hidden="true"> · </span><code>analytic_continuation_yields_approximate_deuteron_relation</code><span aria-hidden="true"> · </span><code>established_bound_state_relation_retains_printed_pole_formulas</code><span aria-hidden="true"> · </span><code>established_bound_state_relation_exposes_complete_route</code><span aria-hidden="true"> · </span><code>bound_state_route_retains_actual_radial_boundary_conditions</code><span aria-hidden="true"> · </span><code>bound_state_route_exposes_range_extraction_error</code><span aria-hidden="true"> · </span><code>bound_state_route_retains_a_quantitative_iteration_error</code><span aria-hidden="true"> · </span><code>bound_state_route_quantifies_the_inverse_range_extraction_error</code><span aria-hidden="true"> · </span><code>the_controlled_zero_range_limit_needs_no_independent_zero_remainder_assumption</code><span aria-hidden="true"> · </span><code>scattering_and_binding_data_extract_triplet_effective_range</code><span aria-hidden="true"> · </span><code>established_triplet_extraction_exposes_complete_route</code><span aria-hidden="true"> · </span><code>established_triplet_extraction_retains_the_measured_central_reduction</code><span aria-hidden="true"> · </span><code>scattering_binding_and_rounding_control_bound_the_reported_range_error</code><span aria-hidden="true"> · </span><code>finite_scattering_and_binding_records_enclose_the_effective_range</code><span aria-hidden="true"> · </span><code>existing_data_leave_singlet_range_underdetermined</code><span aria-hidden="true"> · </span><code>calculated_shape_term_is_small_but_not_a_shape_measurement</code><span aria-hidden="true"> · </span><code>established_higher_order_shape_scope_exposes_complete_route</code><span aria-hidden="true"> · </span><code>higher_order_bound_state_analysis_yields_shape_conditioned_parameters</code><span aria-hidden="true"> · </span><code>effective_range_reduction_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>shared_grounding_setup_selects_low_energy_effective_range_setup</code><span aria-hidden="true"> · </span><code>shared_low_energy_setup_recovers_zero_energy_trial_setup</code><span aria-hidden="true"> · </span><code>shared_established_two_parameter_law_recovers_shape_independent_law</code><span aria-hidden="true"> · </span><code>established_shape_independent_law_establishes_shared_two_parameter_law</code><span aria-hidden="true"> · </span><code>established_local_routes_make_shared_reduction_applicable</code><span aria-hidden="true"> · </span><code>blatt_jackson_source_inputs_make_shared_reduction_applicable</code><span aria-hidden="true"> · </span><code>blatt_jackson_source_inputs_realize_structural_effective_range_reduction_explanation</code><span aria-hidden="true"> · </span><code>blatt_jackson_source_derivation_makes_shared_reduction_applicable</code><span aria-hidden="true"> · </span><code>blatt_jackson_source_inputs_realize_source_structural_effective_range_reduction_explanation</code><span aria-hidden="true"> · </span><code>blatt_jackson_source_inputs_realize_source_effective_range_derivational_reduction</code><span aria-hidden="true"> · </span><code>established_local_routes_realize_derivational_reduction</code><span aria-hidden="true"> · </span><code>established_local_routes_establish_shared_reduction</code><span aria-hidden="true"> · </span><code>established_local_routes_exhibit_nonvacuous_shared_reduction</code><span aria-hidden="true"> · </span><code>established_local_routes_realize_controlled_truncation</code><span aria-hidden="true"> · </span><code>established_blatt_jackson_reduction_realizes_every_shared_claim</code><span aria-hidden="true"> · </span><code>blatt_jackson_effective_range_model_inputs_establish_shared_grounding</code><span aria-hidden="true"> · </span><code>established_local_routes_establish_grounded_shared_reduction</code><span aria-hidden="true"> · </span><code>grounded_blatt_jackson_reduction_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>effective_range_bound_state_extraction_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>shared_bound_state_grounding_setup_selects_extraction_setup</code><span aria-hidden="true"> · </span><code>established_local_routes_make_shared_bound_state_extraction_applicable</code><span aria-hidden="true"> · </span><code>blatt_jackson_bound_state_source_inputs_make_shared_extraction_applicable</code><span aria-hidden="true"> · </span><code>blatt_jackson_bound_state_source_inputs_realize_source_structural_extraction_explanation</code><span aria-hidden="true"> · </span><code>blatt_jackson_stationary_functional_pole_and_triplet_evidence_realize_source_sensitive_bound_state_extraction</code><span aria-hidden="true"> · </span><code>established_local_routes_establish_shared_bound_state_extraction</code><span aria-hidden="true"> · </span><code>established_local_routes_exhibit_nonvacuous_shared_bound_state_extraction</code><span aria-hidden="true"> · </span><code>established_local_routes_realize_qualified_parameter_evidence_support</code><span aria-hidden="true"> · </span><code>established_blatt_jackson_bound_state_extraction_realizes_every_shared_claim</code><span aria-hidden="true"> · </span><code>blatt_jackson_bound_state_model_inputs_establish_shared_grounding</code><span aria-hidden="true"> · </span><code>established_local_routes_establish_grounded_shared_bound_state_extraction</code><span aria-hidden="true"> · </span><code>grounded_blatt_jackson_bound_state_extraction_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>independent_routes_establish_complete_scoped_result</code><span aria-hidden="true"> · </span><code>totalized_cotangent_pole_is_not_the_source_bound_zero</code><span aria-hidden="true"> · </span><code>named_bound_state_relation_does_not_supply_printed_pole_formulas</code><span aria-hidden="true"> · </span><code>stationary_functional_does_not_give_a_bound_direction</code><span aria-hidden="true"> · </span><code>zero_energy_trial_control_does_not_remove_k4_remainder</code><span aria-hidden="true"> · </span><code>two_low_energy_parameters_do_not_determine_well_shape</code><span aria-hidden="true"> · </span><code>triplet_extraction_does_not_determine_singlet_range</code><span aria-hidden="true"> · </span><code>small_shape_terms_without_tensor_force_do_not_close_tensor_scope</code><span aria-hidden="true"> · </span><code>shape_conditioned_parameter_extraction_does_not_select_shape</code><span aria-hidden="true"> · </span><code>the_large_quadratic_root_does_not_belong_to_the_selected_branch</code><span aria-hidden="true"> · </span><code>the_unresolved_third_coefficient_is_in_the_first_omitted_order</code><span aria-hidden="true"> · </span><code>the_next_coefficient_readout_is_computed</code><span aria-hidden="true"> · </span><code>the_cubic_root_family_stays_on_the_perturbative_branch</code><span aria-hidden="true"> · </span><code>the_cubic_root_family_has_a_common_shape_remainder_bound</code><span aria-hidden="true"> · </span><code>different_third_coefficients_share_the_same_uniform_source_order</code><span aria-hidden="true"> · </span><code>uniformly_controlled_binding_curves_do_not_fix_the_third_coefficient</code><span aria-hidden="true"> · </span><code>the_constructed_phase_is_entire</code><span aria-hidden="true"> · </span><code>the_complex_phase_is_real_on_the_physical_axis</code><span aria-hidden="true"> · </span><code>the_constructed_physical_phase_has_the_same_first_two_coefficients</code><span aria-hidden="true"> · </span><code>the_real_momentum_s_matrix_denominator_is_nonzero</code><span aria-hidden="true"> · </span><code>the_constructed_s_matrix_is_unitary_at_every_positive_momentum</code><span aria-hidden="true"> · </span><code>the_shape_coefficient_has_the_source_cubic_range_bound</code><span aria-hidden="true"> · </span><code>the_continued_phase_takes_the_bound_state_value</code><span aria-hidden="true"> · </span><code>the_bound_state_is_a_genuine_source_s_matrix_zero</code><span aria-hidden="true"> · </span><code>the_cubic_branch_meets_a_strict_relative_error_budget</code><span aria-hidden="true"> · </span><code>the_controlled_branch_is_realized_by_actual_analytic_scattering_functions</code><span aria-hidden="true"> · </span><code>analytic_unitary_phase_data_do_not_determine_the_next_binding_coefficient</code><span aria-hidden="true"> · </span><code>a_controlled_analytic_binding_branch_is_not_an_exact_quadratic_root</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (14)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>variational_foundation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>effective_range_reduction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>intrinsic_range_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>bound_state_continuation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>triplet_extraction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>singlet_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>higher_order_shape_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>higher_order_deuteron_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>shared_effective_range_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>paper_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_scoped_result_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (19)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>bound_route_exposes_printed_pole_formula_package</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>staged_and_local_inputs_are_explicit</code><span aria-hidden="true"> · </span><code>calculation_and_interpretation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>output_led_results_consume_prior_calculation_outputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>complete_result_depends_on_every_retained_branch</code><span aria-hidden="true"> · </span><code>reduction_emergence_result_is_substantive_scoped_conclusion</code><span aria-hidden="true"> · </span><code>effective_result_retains_controlled_approximation_status</code><span aria-hidden="true"> · </span><code>effective_result_retains_identification_bridge</code><span aria-hidden="true"> · </span><code>triplet_result_retains_imported_data_status</code><span aria-hidden="true"> · </span><code>reduction_emergence_result_retains_interpretive_status</code><span aria-hidden="true"> · </span><code>higher_result_retains_open_tensor_scope</code><span aria-hidden="true"> · </span><code>higher_deuteron_result_retains_empirical_and_open_scope</code><span aria-hidden="true"> · </span><code>complete_result_retains_deferred_scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (30)</h3>
+            <p class="identifier-run"><code>variationalSetup</code><span aria-hidden="true"> · </span><code>schwingerVariationalCalculation</code><span aria-hidden="true"> · </span><code>establishedVariationalFoundation</code><span aria-hidden="true"> · </span><code>zeroEnergyTrialPhysicalSetup</code><span aria-hidden="true"> · </span><code>zeroEnergyTrialSetup</code><span aria-hidden="true"> · </span><code>zeroEnergyInteriorControl</code><span aria-hidden="true"> · </span><code>effectiveRangeReductionCalculation</code><span aria-hidden="true"> · </span><code>effectiveRangeIdentificationBridge</code><span aria-hidden="true"> · </span><code>establishedShapeIndependentLaw</code><span aria-hidden="true"> · </span><code>intrinsicRangeCalculation</code><span aria-hidden="true"> · </span><code>intrinsicRangeInterpretation</code><span aria-hidden="true"> · </span><code>establishedIntrinsicRangeScope</code><span aria-hidden="true"> · </span><code>selectedReductionAndAutonomousEmergence</code><span aria-hidden="true"> · </span><code>boundStateContinuationCalculation</code><span aria-hidden="true"> · </span><code>establishedBoundStateRelation</code><span aria-hidden="true"> · </span><code>boundStateFormulaPackage</code><span aria-hidden="true"> · </span><code>tripletExtractionSetup</code><span aria-hidden="true"> · </span><code>tripletExtractionCalculation</code><span aria-hidden="true"> · </span><code>establishedTripletExtraction</code><span aria-hidden="true"> · </span><code>singletRangeAssessment</code><span aria-hidden="true"> · </span><code>qualifiedSingletRangeResult</code><span aria-hidden="true"> · </span><code>higherOrderShapeCalculation</code><span aria-hidden="true"> · </span><code>shapeCoefficientInterpretation</code><span aria-hidden="true"> · </span><code>establishedHigherOrderShapeScope</code><span aria-hidden="true"> · </span><code>higherOrderDeuteronCalculation</code><span aria-hidden="true"> · </span><code>higherOrderDeuteronInterpretation</code><span aria-hidden="true"> · </span><code>establishedHigherOrderDeuteronAssessment</code><span aria-hidden="true"> · </span><code>sharedEffectiveRangeReduction</code><span aria-hidden="true"> · </span><code>paperScopeQualifications</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (30)</h3>
+            <p class="identifier-run"><code>variationalSetup</code><span aria-hidden="true"> · </span><code>variationalCalculation</code><span aria-hidden="true"> · </span><code>variationalResult</code><span aria-hidden="true"> · </span><code>effectivePhysicalSetup</code><span aria-hidden="true"> · </span><code>effectiveSetup</code><span aria-hidden="true"> · </span><code>zeroEnergyControl</code><span aria-hidden="true"> · </span><code>effectiveCalculation</code><span aria-hidden="true"> · </span><code>effectiveIdentification</code><span aria-hidden="true"> · </span><code>effectiveResult</code><span aria-hidden="true"> · </span><code>intrinsicCalculation</code><span aria-hidden="true"> · </span><code>intrinsicInterpretation</code><span aria-hidden="true"> · </span><code>intrinsicResult</code><span aria-hidden="true"> · </span><code>reductionEmergenceResult</code><span aria-hidden="true"> · </span><code>boundCalculation</code><span aria-hidden="true"> · </span><code>boundResult</code><span aria-hidden="true"> · </span><code>boundFormula</code><span aria-hidden="true"> · </span><code>tripletSetup</code><span aria-hidden="true"> · </span><code>tripletCalculation</code><span aria-hidden="true"> · </span><code>tripletResult</code><span aria-hidden="true"> · </span><code>singletAssessment</code><span aria-hidden="true"> · </span><code>singletResult</code><span aria-hidden="true"> · </span><code>higherCalculation</code><span aria-hidden="true"> · </span><code>higherInterpretation</code><span aria-hidden="true"> · </span><code>higherResult</code><span aria-hidden="true"> · </span><code>higherDeuteronCalculation</code><span aria-hidden="true"> · </span><code>higherDeuteronInterpretation</code><span aria-hidden="true"> · </span><code>higherDeuteronResult</code><span aria-hidden="true"> · </span><code>sharedReduction</code><span aria-hidden="true"> · </span><code>scope</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (30)</h3>
+            <p class="identifier-run"><code>stateVariationalSetup</code><span aria-hidden="true"> · </span><code>supplyVariationalCalculation</code><span aria-hidden="true"> · </span><code>deriveVariationalResult</code><span aria-hidden="true"> · </span><code>stateEffectivePhysicalSetup</code><span aria-hidden="true"> · </span><code>stateEffectiveSetup</code><span aria-hidden="true"> · </span><code>supplyZeroEnergyControl</code><span aria-hidden="true"> · </span><code>supplyEffectiveCalculation</code><span aria-hidden="true"> · </span><code>stateEffectiveIdentificationBridge</code><span aria-hidden="true"> · </span><code>deriveEffectiveResult</code><span aria-hidden="true"> · </span><code>supplyIntrinsicCalculation</code><span aria-hidden="true"> · </span><code>stateIntrinsicInterpretation</code><span aria-hidden="true"> · </span><code>deriveIntrinsicResult</code><span aria-hidden="true"> · </span><code>deriveReductionEmergenceResult</code><span aria-hidden="true"> · </span><code>supplyBoundCalculation</code><span aria-hidden="true"> · </span><code>deriveBoundResult</code><span aria-hidden="true"> · </span><code>retainBoundStateFormulaPackage</code><span aria-hidden="true"> · </span><code>stateTripletSetup</code><span aria-hidden="true"> · </span><code>supplyTripletCalculation</code><span aria-hidden="true"> · </span><code>deriveTripletResult</code><span aria-hidden="true"> · </span><code>stateSingletAssessment</code><span aria-hidden="true"> · </span><code>deriveSingletResult</code><span aria-hidden="true"> · </span><code>supplyHigherCalculation</code><span aria-hidden="true"> · </span><code>stateHigherInterpretation</code><span aria-hidden="true"> · </span><code>deriveHigherResult</code><span aria-hidden="true"> · </span><code>supplyHigherDeuteronCalculation</code><span aria-hidden="true"> · </span><code>stateHigherDeuteronInterpretation</code><span aria-hidden="true"> · </span><code>deriveHigherDeuteronResult</code><span aria-hidden="true"> · </span><code>realizeSharedReduction</code><span aria-hidden="true"> · </span><code>retainPaperScope</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (11)</h3>
+            <p class="identifier-run"><code>variationalFoundation</code><span aria-hidden="true"> · </span><code>effectiveRangeReduction</code><span aria-hidden="true"> · </span><code>intrinsicRangeScope</code><span aria-hidden="true"> · </span><code>boundStateContinuation</code><span aria-hidden="true"> · </span><code>tripletExtraction</code><span aria-hidden="true"> · </span><code>singletAssessment</code><span aria-hidden="true"> · </span><code>higherOrderShape</code><span aria-hidden="true"> · </span><code>higherOrderDeuteronAssessment</code><span aria-hidden="true"> · </span><code>sharedEffectiveRange</code><span aria-hidden="true"> · </span><code>paperScope</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (11)</h3>
+            <p class="identifier-run"><code>stationaryScatteringFunctional</code><span aria-hidden="true"> · </span><code>controlledZeroEnergyReduction</code><span aria-hidden="true"> · </span><code>lowEnergyShapeUnderdetermination</code><span aria-hidden="true"> · </span><code>analyticBoundStateContinuation</code><span aria-hidden="true"> · </span><code>empiricalTripletParameterExtraction</code><span aria-hidden="true"> · </span><code>qualifiedSingletDataAssessment</code><span aria-hidden="true"> · </span><code>higherOrderShapeSensitivity</code><span aria-hidden="true"> · </span><code>higherOrderBoundStateParameterExtraction</code><span aria-hidden="true"> · </span><code>sharedTechnicalRealization</code><span aria-hidden="true"> · </span><code>deferredPaperScope</code><span aria-hidden="true"> · </span><code>completePaperAssessment</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="variationalFoundation">
+        <h3 data-route-field="identifier"><code>variationalFoundation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>stationaryScatteringFunctional</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateVariationalSetup</code>, <code>supplyVariationalCalculation</code>, <code>deriveVariationalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>variationalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="effectiveRangeReduction">
+        <h3 data-route-field="identifier"><code>effectiveRangeReduction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>controlledZeroEnergyReduction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>variationalFoundation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateEffectivePhysicalSetup</code>, <code>stateEffectiveSetup</code>, <code>supplyZeroEnergyControl</code>, <code>supplyEffectiveCalculation</code>, <code>stateEffectiveIdentificationBridge</code>, <code>deriveEffectiveResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>effectiveResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="intrinsicRangeScope">
+        <h3 data-route-field="identifier"><code>intrinsicRangeScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>lowEnergyShapeUnderdetermination</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>effectiveRangeReduction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyIntrinsicCalculation</code>, <code>stateIntrinsicInterpretation</code>, <code>deriveIntrinsicResult</code>, <code>deriveReductionEmergenceResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>intrinsicResult</code>, <code>reductionEmergenceResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="boundStateContinuation">
+        <h3 data-route-field="identifier"><code>boundStateContinuation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>analyticBoundStateContinuation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>effectiveRangeReduction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyBoundCalculation</code>, <code>deriveBoundResult</code>, <code>retainBoundStateFormulaPackage</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>boundFormula</code>, <code>boundResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="tripletExtraction">
+        <h3 data-route-field="identifier"><code>tripletExtraction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>empiricalTripletParameterExtraction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>boundStateContinuation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateTripletSetup</code>, <code>supplyTripletCalculation</code>, <code>deriveTripletResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>tripletResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="singletAssessment">
+        <h3 data-route-field="identifier"><code>singletAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedSingletDataAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSingletAssessment</code>, <code>deriveSingletResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>singletAssessment</code>, <code>singletResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="higherOrderShape">
+        <h3 data-route-field="identifier"><code>higherOrderShape</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>higherOrderShapeSensitivity</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>effectiveRangeReduction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyHigherCalculation</code>, <code>stateHigherInterpretation</code>, <code>deriveHigherResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>higherResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="higherOrderDeuteronAssessment">
+        <h3 data-route-field="identifier"><code>higherOrderDeuteronAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>higherOrderBoundStateParameterExtraction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>tripletExtraction</code>, <code>higherOrderShape</code>, <code>intrinsicRangeScope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyHigherDeuteronCalculation</code>, <code>stateHigherDeuteronInterpretation</code>, <code>deriveHigherDeuteronResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>higherDeuteronResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="sharedEffectiveRange">
+        <h3 data-route-field="identifier"><code>sharedEffectiveRange</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>sharedTechnicalRealization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>effectiveRangeReduction</code>, <code>higherOrderShape</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>realizeSharedReduction</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>sharedReduction</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="paperScope">
+        <h3 data-route-field="identifier"><code>paperScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>deferredPaperScope</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>retainPaperScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scope</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeScopedResult">
+        <h3 data-route-field="identifier"><code>completeScopedResult</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>variationalFoundation</code>, <code>effectiveRangeReduction</code>, <code>intrinsicRangeScope</code>, <code>boundStateContinuation</code>, <code>tripletExtraction</code>, <code>singletAssessment</code>, <code>higherOrderShape</code>, <code>higherOrderDeuteronAssessment</code>, <code>paperScope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong>
+      This edition translates proposition-valued Lean content into expository
+      physics prose while preserving route boundaries, epistemic qualifiers,
+      and the shared controlled-truncation status.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/BlattJackson1949.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/BlattJackson1949/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/BlattJackson1949/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>
+    ← Return to reading
+  </button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-variational","label":"Method: Schwinger variational foundation","terms":["Schwinger variational foundation","stationary functional","variational foundation"]},
+      {"target":"concept-zero-trial","label":"Approximation: zero-energy trial control","terms":["zero-energy trial control","zero-energy trial wave","interior trial wave"]},
+      {"target":"concept-effective-law","label":"Result: shape-independent law","terms":["shape-independent law","two-parameter law","effective-range reduction"]},
+      {"target":"concept-intrinsic","label":"Concept: intrinsic range","terms":["intrinsic range","intrinsic-range route","potential-dependent range"]},
+      {"target":"concept-underdetermination","label":"Scope: shape underdetermination","terms":["shape underdetermination","potential-shape underdetermination","detailed shape"]},
+      {"target":"concept-bound","label":"Approximation: bound-state continuation","terms":["bound-state continuation","deuteron pole","bound-state relation"]},
+      {"target":"concept-triplet","label":"Evidence: triplet extraction","terms":["triplet extraction","reported triplet effective range","triplet-range extraction"]},
+      {"target":"concept-singlet","label":"Evidence: singlet assessment","terms":["singlet assessment","singlet range","fast-neutron data"]},
+      {"target":"concept-shape-coefficient","label":"Calculation: shape coefficient","terms":["shape coefficient","first shape-sensitive term","higher-order shape"]},
+      {"target":"concept-tensor-open","label":"Open: tensor-force effect","terms":["tensor-force effect","open tensor scope","tensor-force correction"]},
+      {"target":"concept-conditioned","label":"Result: shape-conditioned parameters","terms":["shape-conditioned parameters","conditional parameter extraction","well parameters"]},
+      {"target":"concept-truncation-control","label":"Status: shared truncation control","terms":["shared truncation control","truncation assessment","calculation completeness","remainder control","empirical adequacy"]},
+      {"target":"concept-shared-reduction","label":"Shared semantics: effective-range reduction","terms":["shared effective-range reduction","reusable effective-range reduction","shared reduction"]},
+      {"target":"concept-shared-extraction","label":"Shared semantics: bound-state extraction","terms":["shared bound-state extraction","reusable bound-state extraction","shared extraction"]},
+      {"target":"concept-deferred","label":"Scope: deferred extensions","terms":["deferred extensions","proton–proton companion analysis","deferred tensor-force extension"]},
+      {"target":"concept-complete","label":"Conclusion: complete scoped result","terms":["complete scoped result","complete paper-level conjunction","final complete result"]},
+      {"target":"eq-stationarity","label":"Equation 1: stationary functional","terms":["quadratic trial-wave error","quadratic error"]},
+      {"target":"eq-effective-range","label":"Equation 2: effective-range law","terms":["k cot δ","order-k⁴ remainder","first two phase-expansion coefficients"]},
+      {"target":"eq-shape-underdetermination","label":"Equation 3: shape underdetermination","terms":["same low-energy parameters","square and Yukawa potentials"]},
+      {"target":"eq-bound-state-route","label":"Equation 4: bound-state route","terms":["analytic continuation","controlled approximate relation"]},
+      {"target":"eq-triplet-value","label":"Equation 5: triplet range","terms":["epithermal cross section","coherent scattering amplitude","deuteron binding energy"]},
+      {"target":"eq-singlet-scope","label":"Equation 6: singlet scope","terms":["current underdetermination","improved measurements","systematic error"]},
+      {"target":"eq-shape-term","label":"Equation 7: shape term","terms":["central-well corrections","Yukawa tail"]},
+      {"target":"eq-conditional-parameters","label":"Equation 8: conditional parameters","terms":["interpolation formulas","exact solvability","unique potential"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

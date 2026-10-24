@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Dirac's 1950 generalized Hamiltonian dynamics.">
+  <title>Generalized Hamiltonian Dynamics — The Logical Anatomy of Dirac 1950</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 040</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Constrained dynamics</p>
+      <h1>Generalized Hamiltonian Dynamics</h1>
+      <p class="subtitle">
+        The logical anatomy of singular Legendre data, consistency closure,
+        first- and second-class constraints, modified brackets, relativistic
+        freedoms, and qualified quantization
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> P. A. M. Dirac</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.Dirac1950</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">A singular Lagrangian yields a Hamiltonian consisting of a canonical part plus primary-constraint terms and a generalized Hamilton equation; homogeneity makes the canonical Hamiltonian weakly zero and the evolution parameter arbitrary; consistency separates fixed second-class from arbitrary first-class multipliers; an invertible even second-class family can be eliminated by a modified bracket; an independent Hamiltonian-first construction gives first-class closure, integrable motion orbits, qualified Lagrangian recovery, relativistic freedom counts, and—after reduction and explicit quantum assumptions—generalized quantum evolution</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">8 routes · 51 semantic claims · 10 formal countermodels · 2 shared-framework realizations · 2 independent classical starting points joined by qualified quantization</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization preserves two starting points in Dirac’s argument.
+          The first begins with a singular Lagrangian: the momenta cannot be treated
+          as independent functions of the velocities, and a complete primary
+          constraint family is supplied. An explicit variational-calculation
+          hypothesis yields a canonical-plus-constraint Hamiltonian and the general
+          Hamilton equation. Its retained source readout now keeps equations
+          (5)–(11) as finite-indexed real-valued equalities: Hamiltonian definition,
+          first variation, weak canonical equality, strong shell decomposition, and
+          the two coordinate equations. If the Lagrangian is homogeneous of first degree in
+          velocities, a second supplied calculation makes the canonical Hamiltonian
+          weakly zero, leaves a Hamiltonian linear in constraints, and makes the
+          independent parameter arbitrary. Consistency is then iterated on the
+          selected primary family, with the contradictory branch explicitly
+          excluded. Its rank calculation classifies the completed constraints,
+          forces second-class multipliers to vanish, leaves first-class multipliers
+          arbitrary, and establishes consistent evolution. Supplementary conditions
+          may reduce both the first-class set and its arbitrary motions. For an even
+          second-class family with invertible bracket matrix, the modified-bracket
+          calculation supplies the Poisson laws, strong imposition of the selected
+          constraints, equivalent Hamilton equations, and fewer effective degrees
+          of freedom.
+        </p>
+        <p>
+          The second starting point assumes abstract Poisson relations, a complete
+          constraint set containing at least one first-class member, and a
+          constraint-linear Hamiltonian. Its supplied calculation closes the
+          first-class brackets, integrates their arbitrary motions, and equates
+          solution-orbit dimension with the first-class count; a separate
+          calculation recovers either a regular or a generalized Lagrangian. Form
+          deformations then determine the required first-class freedoms: four for
+          instant and point forms, three for front form, and infinitely many for a
+          general spacelike surface. Additional gauge freedom requires additional
+          first-class constraints. Quantization joins the Hamiltonian-first closure
+          route to the modified-bracket reduction route. Directly imposed quantum
+          constraints must be first class; second-class constraints are removed
+          before quantization; and generalized Schrödinger and Heisenberg evolution
+          follows only after selecting commuting time variables, normalizing their
+          constraint brackets, retaining operator-ordering ambiguity, and supplying
+          the quantum-evolution calculation. Ten fidelity boundaries distinguish the reviewed
+          shortcuts, while two shared-framework embeddings keep technical route
+          completion distinct from theory–model and model–world grounding.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement, dependency,
+        equation-level paraphrase, and epistemic qualifier in this edition is taken
+        from <code>Dirac1950.lean</code>, <code>SourceMap.lean</code>,
+        <code>Coverage.lean</code>, and <code>Fidelity.lean</code>, together with
+        the imported canonical-action framework and its independent
+        <code>ClassicalDynamics.lean</code> consumer. The equations-(5)–(11) readout is value-level
+        Lean content with explicit weak-surface and first-order-shell scopes.
+        Variational, rank, Jacobi, integrability,
+        recovery, relativistic-counting, and operator calculations remain explicit
+        named hypotheses with exactly their Lean-encoded outputs; Lean checking
+        does not establish their physical validity. The consistency,
+        Hamiltonian-first, and quantum-evolution calculations are staged
+        implication-valued contracts, and every selected result step recovers its
+        inputs from a checked premise map before applying the corresponding
+        contract. The canonical refinement derives the closure component from
+        specified Poisson laws and local first-order completeness; it does not
+        discharge the separate later orbit or quantum calculations.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#singular-hamiltonian">2 · Singular Hamiltonian</a>
+      <a href="#consistency">3 · Consistency</a>
+      <a href="#modified-bracket">4 · Modified bracket</a>
+      <a href="#hamiltonian-first">5 · Hamiltonian-first route</a>
+      <a href="#relativity-gauge">6 · Relativity and gauge</a>
+      <a href="#quantization">7 · Quantization</a>
+      <a href="#shared-semantics">8 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>Two classical starting points meet only after constraint reduction</h2>
+        </div>
+
+        <p class="lead dropcap">
+          Dirac’s Lagrangian-first branch constructs and classifies constrained
+          dynamics. His Hamiltonian-first branch establishes closure and integrable
+          first-class motions without presupposing a regular Lagrangian. The
+          relativistic route grows from the second branch; the quantum route needs
+          both the second-class reduction of the first branch and the first-class
+          closure of the second.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy"><strong>Lagrangian-first construction</strong><span>singular Legendre data → generalized Hamiltonian → homogeneous reparameterization</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node mode"><strong>Consistency and classification</strong><span>completed weak equations · second-class multipliers fixed · first-class multipliers free</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary"><strong>Second-class reduction</strong><span>even family · invertible bracket matrix · modified Poisson bracket · strong constraints</span></div>
+          <div class="route-independent">
+            <div class="route-node extension"><strong>Independent Hamiltonian-first construction</strong><span>abstract brackets · first-class closure · integrable motions · orbit dimension · qualified Lagrangian recovery</span></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node extension"><strong>Relativistic and gauge extension</strong><span>form-dependent freedom count · additional gauge freedom requires additional first-class constraints</span></div>
+          <div class="route-arrow" aria-hidden="true">↘ join ↙</div>
+          <div class="route-node primary"><strong>Qualified quantization</strong><span>first-class quantum constraints · second-class removal first · commuting times · ordering caveat retained</span></div>
+          <figcaption id="route-caption">
+            Figure 1. The eight source-mapped routes. Supplementary conditions branch
+            from consistency. Quantization declares direct dependencies on modified
+            brackets and the Hamiltonian starting point, and therefore inherits the
+            full Lagrangian-first ancestry of the modified-bracket route.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>What Lean does—and does not—supply</th></tr></thead>
+          <tbody>
+            <tr><td>Singular Legendre setup to generalized equations</td><td><span class="status deferred">deferred variational calculation</span></td><td>Lean checks the stated outputs once the equations (5)–(17) calculation is supplied.</td></tr>
+            <tr><td>Homogeneity to weakly zero canonical Hamiltonian and arbitrary parameter</td><td><span class="status deferred">deferred homogeneity calculation</span></td><td>The result also consumes the earlier decomposition and general Hamilton equation.</td></tr>
+            <tr><td>Consistency iteration to first/second-class separation</td><td><span class="status deferred">deferred rank calculation</span></td><td>The contradictory type-four branch is explicitly excluded.</td></tr>
+            <tr><td>Supplementary conditions to reduced freedom</td><td><span class="status paper-derivation">conditional paper derivation</span></td><td>Imposition alone is insufficient; classification and free first-class multipliers are separate inputs.</td></tr>
+            <tr><td>Second-class family to modified-bracket reduction</td><td><span class="status deferred">deferred bracket calculation</span></td><td>Evenness and matrix invertibility are indispensable setup premises.</td></tr>
+            <tr><td>Hamiltonian-first data to closure and integrable orbits</td><td><span class="status deferred">deferred Jacobi/integrability calculation</span></td><td>Regular Lagrangian recovery is not guaranteed; generalized recovery is the encoded alternative.</td></tr>
+            <tr><td>Relativistic form and gauge freedom to counts</td><td><span class="status paper-derivation">conditional counting derivation</span></td><td>A freedom count does not uniquely identify the form.</td></tr>
+            <tr><td>Classical constraints to quantum evolution</td><td><span class="status open">qualified calculation with open ordering</span></td><td>Operator ordering remains ambiguous and is used as a premise, not solved.</td></tr>
+            <tr><td>Technical calculation to theory and world</td><td><span class="status interpretation">independent grounding bridge</span></td><td>Shared-route completion does not manufacture theory use or physical representation.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="singular-hamiltonian">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>Singular Legendre data produces a generalized Hamiltonian, and homogeneity removes a preferred parameter</h2>
+        </div>
+
+        <p class="lead">
+          The first route assumes a Lagrangian description, failure of independent
+          momentum–velocity inversion, and a complete primary constraint set. The
+          variational calculation then retains equations (5)–(11), decomposes the
+          Hamiltonian, and supplies the general Hamilton equation with arbitrary
+          multipliers.
+        </p>
+
+        <div class="equation" id="eq-general-hamiltonian">
+          H<sub>R</sub> = ∑<sub>n</sub>p<sub>n</sub>q&#775;<sub>n</sub> − L,
+          &nbsp;&nbsp;δH = ∑<sub>n</sub>(q&#775;<sub>n</sub>δp<sub>n</sub> −
+          ∂L/∂q<sub>n</sub> δq<sub>n</sub>),
+          <br>
+          H<sub>R</sub> = H<sub>canonical</sub>,
+          &nbsp;&nbsp;δ(H − H<sub>canonical</sub>) =
+          ∑<sub>m</sub>v<sub>m</sub>δφ<sub>m</sub>,
+          <br>
+          H<sub>Rε</sub> = H<sub>canonical</sub> +
+          ∑<sub>m</sub>v<sub>m</sub>φ<sub>m</sub>,
+          <br>
+          q&#775;<sub>n</sub> = ∂H<sub>canonical</sub>/∂p<sub>n</sub> +
+          ∑<sub>m</sub>v<sub>m</sub>∂φ<sub>m</sub>/∂p<sub>n</sub>,
+          &nbsp;&nbsp;∂L/∂q<sub>n</sub> =
+          −(∂H<sub>canonical</sub>/∂q<sub>n</sub> +
+          ∑<sub>m</sub>v<sub>m</sub>∂φ<sub>m</sub>/∂q<sub>n</sub>).
+          <span class="condition">value-level Lean content for equations (5)–(11); R is the weak constraint surface and Rε the first-order shell</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Generalized-Hamiltonian theorem</span><span class="status paper-derivation">Lean checked from supplied calculation</span></div>
+          <p>The singular setup and Hamiltonian-construction calculation retain the equations-(5)–(11) source package, establish both the canonical-plus-primary decomposition and the general Hamilton equation, and show that equation (9) reduces to the canonical value when the selected primary constraints vanish.</p>
+          <span class="source-anchor"><code>hamiltonian_construction_retains_equations_five_through_eleven</code> · <code>source_formula_retains_equations_five_through_eleven</code> · <code>equation_nine_reduces_to_canonical_hamiltonian_on_constraint_surface</code> · <code>singular_legendre_data_yield_generalized_hamiltonian_equations</code> · Canadian Journal of Mathematics pp. 129–134</span>
+        </div>
+
+        <p>
+          The second route adds first-degree homogeneity in the velocities. Its
+          calculation has two logically separate inputs: the decomposition yields a
+          weakly zero canonical Hamiltonian and a constraint-linear total
+          Hamiltonian, whereas the general Hamilton equation yields arbitrariness of
+          the independent parameter.
+        </p>
+
+        <div class="equation" id="eq-homogeneous">
+          first-degree velocity homogeneity:
+          &nbsp;&nbsp;H<sub>canonical</sub> ≈ 0,
+          &nbsp;&nbsp;H = ∑<sub>a</sub>u<sup>a</sup>φ<sub>a</sub>,
+          &nbsp;&nbsp;τ is arbitrary.
+          <span class="condition">weak equality is not strong substitution; equations (18)–(21) and the reparameterization argument</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Homogeneous-velocity theorem</span><span class="status paper-derivation">Lean checked from inherited and supplied inputs</span></div>
+          <p>Homogeneous setup, decomposition, the general Hamilton equation, and the supplied calculation jointly establish all three outputs.</p>
+          <span class="source-anchor"><code>homogeneous_velocities_make_the_independent_parameter_arbitrary</code> · pp. 134–135</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>Dependency made explicit</h3>
+          <p>The source-map theorem <code>arbitrary_motion_depends_on_homogeneity_and_general_hamilton_equation</code> verifies that arbitrary motion does not follow from homogeneity alone: it relies on both the homogeneous calculation and the earlier Hamilton-equation step.</p>
+        </div>
+      </section>
+
+      <section id="consistency">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>Consistency completes the weak equations and separates fixed from arbitrary motion</h2>
+        </div>
+
+        <p class="lead">
+          The consistency setup selects the complete primary family, requires every
+          primary constraint to be preserved, and rules out the contradictory
+          type-four outcome. Given the constraint-linear Hamiltonian, the supplied
+          equations (22)–(33) calculation completes and classifies the constraint
+          family.
+        </p>
+
+        <div class="equation" id="eq-classification">
+          completed constraints = {first class} ∪ {second class},
+          <br>
+          first class: u<sup>α</sup> remains arbitrary;
+          &nbsp;&nbsp;second class: u<sup>m</sup> = 0;
+          <br>
+          the completed weak-equation family is consistent under the selected evolution.
+          <span class="condition">classification and multiplier outputs of the encoded rank calculation</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Consistency-classification theorem</span><span class="status paper-derivation">Lean checked from rank calculation</span></div>
+          <p>Constraint linearity, noncontradictory consistency setup, and the supplied calculation establish complete classification, vanishing second-class multipliers, arbitrary first-class multipliers, and consistent evolution.</p>
+          <span class="source-anchor"><code>consistency_separates_fixed_and_arbitrary_multipliers</code> · pp. 135–138</span>
+        </div>
+
+        <p>
+          A separate realization hypothesis spells out what “consistent” means for
+          the reusable completion model: every primary constraint becomes a weak
+          equation, and every completed weak equation that holds initially is
+          preserved by Hamiltonian evolution. This is stronger and more explicit
+          than merely asserting that some primary constraint exists.
+        </p>
+
+        <p>
+          Supplementary coordinate–velocity conditions form their own downstream
+          route. After they are imposed, classification permits a reduction of the
+          first-class set, while arbitrariness of the first-class multipliers permits
+          a reduction of motion freedom.
+        </p>
+
+        <div class="equation" id="eq-supplementary">
+          supplementary conditions + complete classification
+          &nbsp;⇒&nbsp; reduced first-class set,
+          <br>
+          supplementary conditions + arbitrary first-class multipliers
+          &nbsp;⇒&nbsp; reduced motion freedom.
+          <span class="condition">two distinct conditional outputs; neither conclusion follows from the new conditions alone</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Supplementary-condition theorem</span><span class="status paper-derivation">conditional reduction</span></div>
+          <p>The imposed conditions, earlier classification, free first-class multipliers, and propagation calculation establish both reductions.</p>
+          <span class="source-anchor"><code>supplementary_conditions_can_reduce_first_class_freedoms</code> · p. 138</span>
+        </div>
+      </section>
+
+      <section id="modified-bracket">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>An even, invertible second-class family can be removed without changing Hamiltonian evolution</h2>
+        </div>
+
+        <p class="lead">
+          The modified-bracket route does not apply to an arbitrary second-class
+          list. Its setup requires an even selected family and an invertible matrix
+          of mutual constraint brackets. Classification comes from consistency;
+          the general Hamilton equation comes from the original singular-Legendre
+          route.
+        </p>
+
+        <table>
+          <caption class="table-caption">Exact inputs and outputs of the modified-bracket calculation</caption>
+          <thead><tr><th>Input</th><th>Role</th><th>Output</th></tr></thead>
+          <tbody>
+            <tr><td>Even selected second-class family</td><td>Setup</td><td rowspan="2">Modified bracket obeys the Poisson laws</td></tr>
+            <tr><td>Invertible selected bracket matrix</td><td>Setup</td></tr>
+            <tr><td>Complete constraint classification</td><td>Inherited result</td><td>Selected constraints have zero modified bracket strongly; effective degrees of freedom are reduced</td></tr>
+            <tr><td>General Hamilton equation</td><td>Inherited result</td><td>The modified bracket preserves the Hamilton equations</td></tr>
+          </tbody>
+        </table>
+
+        <div class="equation" id="eq-modified-bracket">
+          χ<sub>m</sub> second class + invertible bracket matrix
+          &nbsp;⇒&nbsp;
+          [χ<sub>m</sub>, ·]<sub>modified</sub> = 0 strongly,
+          <br>
+          Poisson laws retained,
+          &nbsp;&nbsp;Hamilton equations retained,
+          &nbsp;&nbsp;effective degrees of freedom reduced.
+          <span class="condition">schematic statement of the encoded outputs; equations (36)–(42) and Appendix equations (57)–(61)</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Second-class reduction theorem</span><span class="status paper-derivation">Lean checked from supplied bracket algebra</span></div>
+          <p>Setup, classification, Hamiltonian evolution, and the modified-bracket calculation establish the Poisson laws, strong selected constraints, equivalent Hamilton equations, and reduced effective freedom.</p>
+          <span class="source-anchor"><code>modified_bracket_eliminates_selected_second_class_constraints</code> · pp. 138–141 and 147–148</span>
+        </div>
+
+        <p>
+          The source-map audit <code>second_class_reduction_depends_on_invertibility_and_classification</code> records both indispensable ancestors. The singular-matrix countermodel in Appendix B shows why invertibility cannot be silently inferred from the label “second class.”
+        </p>
+      </section>
+
+      <section id="hamiltonian-first">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>The Hamiltonian-first route closes first-class brackets and integrates their motions</h2>
+        </div>
+
+        <p class="lead">
+          Section 9 starts anew from specified abstract Poisson relations, a complete
+          primary constraint set containing at least one first-class constraint, and
+          a Hamiltonian linear in constraints. It does not depend on the singular
+          Lagrangian construction.
+        </p>
+
+
+        <h3>Weak values, first-order actions, and complete constraints</h3>
+        <p>The canonical refinement uses actual functions, a selected phase-space
+          patch, and a computed Poisson bracket. Dirac's strong equality on
+          pp. 130-131 is a first-order-shell statement, not equality throughout
+          phase space. In the polynomial canonical realization, equality of
+          values and all bracket actions is proved equivalent to equality of
+          the value and both actual coordinate derivatives.</p>
+        <div class="equation" id="eq-canonical-first-order">
+          S = {x in U : phi_i(x) = 0 for every i}.
+          <br>f approximately equals g iff f|S = g|S.
+          <br>f =_1 g iff f|S = g|S and {F,f}|S = {F,g}|S for every F.
+          <br>On S = {q=0}: q approximately equals 0, but {p,q} = -1.
+          <br>q^2 =_1 0, although q^2 is not zero everywhere.
+          <span class="condition">The value and first-order action are separate; all brackets are computed before restriction</span>
+        </div>
+        <div class="equation" id="eq-canonical-source-closure">
+          FC(f) means f|S = 0 and {f,phi_i}|S = 0 for every i.
+          <br>Completeness: f|S = 0 implies, at each x in S,
+          <br>f =_(1,x) sum_i a_i phi_i for a finite selected constraint family.
+          <br>{c,{f,g}} = {{c,f},g} - {{c,g},f}.
+          <br>Poisson laws + completeness + FC(f) + FC(g) imply FC({f,g}).
+          <span class="condition">The coefficients may be chosen locally; =_(1,x) retains the value and every bracket action at that point</span>
+        </div>
+        <p><code>canonical_source_inputs_derive_poisson_identity_closure_calculation</code>
+          derives the existing equation-(43) calculation from these inputs.
+          <code>canonical_source_inputs_retain_an_actual_nonzero_generator_action</code>
+          additionally retains a selected surface point and a nonzero action
+          on a selected observable. The later integrability, orbit dimension,
+          and physical-state identification remain separate obligations.</p>
+        <div class="equation" id="eq-singular-constraint-control">
+          phi = q^2 + p^2; S = {(0,0)}.
+          <br>q|S = p|S = 0; {q,phi}|S = (2p)|S = 0;
+          <br>{p,phi}|S = (-2q)|S = 0, but {q,p} = 1.
+          <span class="condition">Both generators pass the constraint-bracket test, yet their bracket is not a weak constraint</span>
+        </div>
+        <p>This computed singular description fails local constraint
+          completeness. It diagnoses the omitted hypothesis; it is not a
+          counterexample to Dirac's guarded closure argument. The independent
+          consumer proves completeness for p=2, computes
+          {p-2,q(p-2)}=-(p-2), and follows an actual Hamiltonian translation.</p>
+
+        <div class="equation" id="eq-first-class-orbits">
+          φ<sub>α</sub>, φ<sub>β</sub> first class
+          &nbsp;⇒&nbsp;
+          their bracket is represented by a first-class result,
+          <br>
+          arbitrary first-class motions are integrable,
+          &nbsp;&nbsp;dim(solution orbit) = first-class count.
+          <span class="condition">closure allows a linear-combination result rather than requiring a distinguished syntactic constraint</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>First-class orbit theorem</span><span class="status paper-derivation">Lean checked from supplied closure and integrability algebra</span></div>
+          <p>The Hamiltonian-first setup and equations (43)–(48) calculation establish bracket closure, integrability, and the orbit-dimension count together.</p>
+          <span class="source-anchor"><code>first_class_constraint_flows_form_integrable_solution_orbits</code> · pp. 141–143</span>
+        </div>
+
+        <p>
+          Lagrangian recovery is a separate calculation. It returns a disjunction,
+          not an unconditional regular theory: either regular recovery is available,
+          or generalized recovery is available in the singular alternative.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Qualified recovery theorem</span><span class="status paper-derivation">regular-or-generalized disjunction</span></div>
+          <p>Hamiltonian-first setup and the equations (49)–(54) recovery calculation establish one of the two recovery modes.</p>
+          <span class="source-anchor"><code>hamiltonian_starting_point_has_qualified_lagrangian_recovery</code> · pp. 143–144</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>First-class motion is not yet physical equivalence</h3>
+          <p>Lean distinguishes phase-space relatedness from representation of a physical state. An invariant observable becomes representation-independent only when an explicit one-orbit bridge says that representatives of the same state share a redundancy orbit. This is the content of <code>first_class_invariance_becomes_physical_only_through_orbit_bridge</code>; the converse shortcut is refuted by a countermodel.</p>
+        </div>
+      </section>
+
+      <section id="relativity-gauge">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>Relativistic form fixes the required freedom count, but the count does not fix the form</h2>
+        </div>
+
+        <p class="lead">
+          The relativistic route assumes that the state is specified relative to a
+          chosen form and that form deformations are generated by first-class
+          constraints. Combining this setup with the inherited orbit-dimension result
+          and a supplied counting calculation fixes the required first-class count.
+        </p>
+
+        <table>
+          <caption class="table-caption">Lean-encoded relativistic freedom counts</caption>
+          <thead><tr><th>Relativistic form</th><th>Required first-class freedoms</th><th>Logical qualification</th></tr></thead>
+          <tbody>
+            <tr><td>Instant</td><td>4</td><td rowspan="2">Equal counts do not identify equal forms</td></tr>
+            <tr><td>Point</td><td>4</td></tr>
+            <tr><td>Front</td><td>3</td><td>Finite count</td></tr>
+            <tr><td>General spacelike surface</td><td>Infinitely many</td><td>Infinite count</td></tr>
+          </tbody>
+        </table>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Relativistic-count theorem</span><span class="status paper-derivation">conditional form-deformation count</span></div>
+          <p>Orbit dimension, form-relative state setup, and the supplied calculation establish equality with the form’s required freedom count.</p>
+          <span class="source-anchor"><code>relativistic_form_fixes_the_required_first_class_freedom_count</code> · pp. 144–145</span>
+        </div>
+
+        <p>
+          The gauge extension is another conditional result. Once first-class
+          brackets close, the presence of additional gauge freedom and the supplied
+          identification calculation entail additional first-class constraints.
+        </p>
+
+        <div class="equation" id="eq-gauge-extension">
+          first-class closure + additional gauge freedom + gauge calculation
+          &nbsp;⇒&nbsp; additional first-class constraints.
+          <span class="condition">the extra constraints do not follow from closure alone</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Gauge-extension theorem</span><span class="status paper-derivation">conditional logical composition</span></div>
+          <p>The closure result, electrodynamic gauge-freedom premise, and extension calculation establish the extra first-class family.</p>
+          <span class="source-anchor"><code>additional_gauge_freedom_requires_additional_first_class_constraints</code> · p. 145</span>
+        </div>
+      </section>
+
+      <section id="quantization">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>Quantization is conditional, ordered, and deliberately leaves ordering unresolved</h2>
+        </div>
+
+        <p class="lead">
+          The quantum setup maps Poisson brackets to commutators and weak classical
+          constraints to state conditions. If the inherited first-class bracket
+          closure survives, the simultaneous quantum constraint algebra is
+          consistent, and the direct consistency calculation is supplied, every
+          directly imposed quantum constraint must be first class.
+        </p>
+
+        <div class="equation" id="eq-quantum-constraints">
+          Poisson brackets → commutators,
+          &nbsp;&nbsp;weak constraints → state conditions,
+          <br>
+          first-class closure + consistent quantum algebra
+          &nbsp;⇒&nbsp; all directly imposed quantum constraints are first class.
+          <span class="condition">the implication also requires the named direct-quantization calculation</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Direct-quantization theorem</span><span class="status paper-derivation">conditional commutator-consistency result</span></div>
+          <p>Classical closure, the two quantization rules, quantum-algebra consistency, and the supplied calculation establish the first-class requirement.</p>
+          <span class="source-anchor"><code>consistent_direct_quantization_requires_first_class_constraints</code> · pp. 145–146</span>
+        </div>
+
+        <p>
+          Second-class systems take a different path. The modified bracket must
+          already obey the Poisson laws and make the selected constraints strongly
+          zero. Only then does the reduction calculation establish that second-class
+          constraints have been removed before quantization.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Pre-quantization reduction theorem</span><span class="status paper-derivation">inherits modified-bracket route</span></div>
+          <p>Poisson-law preservation, strong selected constraints, and the reduction calculation establish second-class elimination before quantization.</p>
+          <span class="source-anchor"><code>second_class_constraints_are_removed_before_quantization</code> · p. 146</span>
+        </div>
+
+        <p>
+          Generalized evolution adds still more premises: all quantum constraints
+          are first class, solution-orbit dimension matches the classical count,
+          operator ordering is not unambiguous, commuting time variables are
+          selected, each time–constraint bracket is normalized, and the full
+          evolution calculation is supplied.
+        </p>
+
+        <div class="equation" id="eq-quantum-evolution">
+          first-class quantum constraints + classical orbit count
+          <br>
+          + ordering ambiguity + commuting times + normalized time brackets
+          <br>
+          + quantum-evolution calculation
+          <br>
+          ⇒ one Schrödinger equation per classical freedom
+          &nbsp;and&nbsp; generalized Heisenberg equations.
+          <span class="condition">equations (55)–(56); ambiguity is retained as an open obligation</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Generalized quantum-evolution theorem</span><span class="status open">checked deduction with unresolved ordering</span></div>
+          <p>The complete premise list yields both the Schrödinger-equation multiplicity and generalized Heisenberg evolution.</p>
+          <span class="source-anchor"><code>first_class_quantization_yields_the_generalized_quantum_evolution_rules</code> · pp. 146–147</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>The caveat is part of the route</h3>
+          <p><code>quantization_retains_ordering_caveat_and_second_class_reduction</code> verifies that Heisenberg evolution inherits the open operator-ordering obligation, that second-class removal inherits the Poisson-law calculation, and that the first-class quantum conclusion inherits classical bracket closure.</p>
+        </div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head">
+          <span class="section-number">08</span>
+          <h2>Two shared models expose the difference between calculation, theory, and world</h2>
+        </div>
+
+        <p class="lead">
+          The paper-local vocabulary is embedded in two reusable frameworks. These
+          embeddings do not add physics. They make explicit which calculation has
+          been established and which independent bridges are needed before its claims
+          may be attributed to a theory or to a selected physical system.
+        </p>
+
+        <table>
+          <caption class="table-caption">Shared-framework realizations</caption>
+          <thead><tr><th>Shared model</th><th>Paper-local realization</th><th>Technical result</th><th>Independent grounding</th></tr></thead>
+          <tbody>
+            <tr><td>Constraint-consistency completion</td><td>Selected Hamiltonian evolution, one actual indexed primary constraint, primary family, completed weak-equation family, states, satisfaction, and contradiction predicate</td><td>Every primary becomes a weak equation; the selected primary is concretely completed and preserved</td><td>The constraint-linear, non-type-IV selected setup is required; the generalized Hamiltonian theory must use the model; the selected singular Lagrangian system must be represented by it; each shared claim needs theory and world transfer</td></tr>
+            <tr><td>Canonical-generator bracket closure</td><td>Selected system, first-class family, bracket-result relation, and Hamiltonian-first setup</td><td>Exact selected semantics plus at least one admissible generator and closure of every selected pair; the calculation route is reconstructed</td><td>The Hamiltonian-first setup establishes a real shared canonical setup before theory and world claims transfer; no closure output is assumed</td></tr>
+          </tbody>
+        </table>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Grounded consistency-completion theorem</span><span class="status deduction">technical realization + explicit grounding</span></div>
+          <p>The Dirac consistency route realizes the shared completion model with an actual selected <var>phi</var><sub>m</sub>; that constraint is proved to enter the completed weak family and remain preserved. <code>dirac_consistency_route_exhibits_nonvacuous_shared_constraint_completion</code> projects the output-led direct result without importing gauge classification. Independently, <code>dirac_source_inputs_realize_structural_constraint_consistency_completion</code> executes the applicable route to give the ordinary explanation without consuming that endpoint or requiring provenance. <code>dirac_source_inputs_realize_source_structural_constraint_consistency_completion</code> adds the typed constraint-linear, iterative equations (22)-(25) derivation; it exposes that source token and entails the ordinary explanation when provenance is forgotten. Grounding separately requires the exact constraint-linear, non-type-IV primary setup but no classification, completion calculation, inclusion, preservation, or route output; supplied theory-use, world-representation, and claim-transfer bridges then transfer all ten shared consistency claims.</p>
+          <span class="source-anchor"><code>dirac_source_inputs_realize_structural_constraint_consistency_completion</code> · <code>dirac_source_inputs_realize_source_structural_constraint_consistency_completion</code> · <code>dirac_consistency_route_exhibits_nonvacuous_shared_constraint_completion</code> · <code>dirac_consistency_route_establishes_theory_model_grounded_completion</code> · <code>grounded_dirac_consistency_transfers_every_shared_claim</code></span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Grounded bracket-closure theorem</span><span class="status deduction">technical realization + explicit grounding</span></div>
+          <p>The Hamiltonian-first setup and calculation establish an output-led shared closure result with an actual first-class generator and pairwise closure. <code>first_class_constraints_exhibit_nonvacuous_shared_bracket_closure</code> exposes that direct output. The narrower p. 141 weak-representative and Poisson-identity calculation also constructs the raw applicable route. <code>poisson_identity_first_class_inputs_realize_source_structural_bracket_closure_explanation</code> executes that route while retaining a Dirac-specific derivation token, and stops before the p. 142 integrability argument. Complete closure and its ordinary structural explanation do not recover this provenance. Independently, the Hamiltonian-first setup establishes the shared canonical setup needed to ground the model without assuming closure.</p>
+          <span class="source-anchor"><code>first_class_constraints_exhibit_nonvacuous_shared_bracket_closure</code> · <code>poisson_identity_first_class_inputs_make_shared_bracket_route_applicable</code> · <code>poisson_identity_first_class_inputs_realize_source_structural_bracket_closure_explanation</code> · <code>dirac_first_class_brackets_establish_grounded_shared_closure</code> · <code>grounded_dirac_bracket_closure_transfers_every_shared_claim</code></span>
+        </div>
+
+        <p>
+          The consistency interpretation deliberately takes theory use, world
+          representation, theory transfer, and world transfer as explicit fields or
+          theorem parameters. The bracket interpretation can construct its bridges
+          directly from the Hamiltonian-first setup, but it still distinguishes the
+          theory, calculation model, and selected world. In neither case is physical
+          truth smuggled into a data structure as a proof field.
+        </p>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Concept guide</h2>
+        </div>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-singular" data-concept-definition><h3>Singular Legendre setup</h3><p>A Lagrangian description whose momenta are not independent functions of velocities, together with a complete primary constraint set.</p><span class="source-anchor"><code>SingularLegendreSetup</code></span></article>
+          <article class="concept-entry" id="concept-weak" data-concept-definition><h3>Weak constraint</h3><p>An equation asserted on the constraint surface; it does not license strong substitution inside every bracket.</p><span class="source-anchor"><code>weakConstraintEquation</code></span></article>
+          <article class="concept-entry" id="concept-classification" data-concept-definition><h3>First- and second-class separation</h3><p>The completed classification in which first-class multipliers remain arbitrary and second-class multipliers vanish.</p><span class="source-anchor"><code>ConsistencyClassificationCalculation</code></span></article>
+          <article class="concept-entry" id="concept-completion" data-concept-definition><h3>Consistency completion</h3><p>The noncontradictory iteration that turns primary constraints into a preserved completed weak-equation family.</p><span class="source-anchor"><code>ConstraintCompletionRealizationCalculation</code></span></article>
+          <article class="concept-entry" id="concept-supplementary" data-concept-definition><h3>Supplementary conditions</h3><p>Additional weak coordinate–velocity conditions whose propagated consequences can reduce the first-class set and arbitrary motions.</p><span class="source-anchor"><code>SupplementaryConditionCalculation</code></span></article>
+          <article class="concept-entry" id="concept-modified" data-concept-definition><h3>Modified bracket</h3><p>The bracket construction for an even second-class family with invertible bracket matrix, making selected constraints strongly zero while preserving Hamilton equations.</p><span class="source-anchor"><code>ModifiedBracketCalculation</code></span></article>
+          <article class="concept-entry" id="concept-hamiltonian-first" data-concept-definition><h3>Hamiltonian-first construction</h3><p>The independent route beginning from abstract Poisson relations, constraints, and a constraint-linear Hamiltonian.</p><span class="source-anchor"><code>HamiltonianStartingSetup</code></span></article>
+          <article class="concept-entry" id="concept-orbits" data-concept-definition><h3>First-class solution orbits</h3><p>Integrable arbitrary motions whose local solution-orbit dimension matches the number of first-class freedoms.</p><span class="source-anchor"><code>HamiltonianStartingCalculation</code></span></article>
+          <article class="concept-entry" id="concept-relativistic" data-concept-definition><h3>Relativistic forms</h3><p>Instant, point, front, and spacelike-surface descriptions with different required first-class freedom counts.</p><span class="source-anchor"><code>requiredFirstClassFreedomCount</code></span></article>
+          <article class="concept-entry" id="concept-gauge" data-concept-definition><h3>Additional gauge freedom</h3><p>Extra freedom beyond the selected form that, given closure and the gauge calculation, requires extra first-class constraints.</p><span class="source-anchor"><code>GaugeExtensionCalculation</code></span></article>
+          <article class="concept-entry" id="concept-quantization" data-concept-definition><h3>Qualified quantization</h3><p>The route that imposes only first-class quantum constraints directly, removes second-class constraints first, and derives evolution under explicit time and calculation premises.</p><span class="source-anchor"><code>QuantumEvolutionCalculation</code></span></article>
+          <article class="concept-entry" id="concept-ordering" data-concept-definition><h3>Operator-ordering ambiguity</h3><p>The unresolved choice among inequivalent operator orderings of the same classical product; retained as an open obligation.</p><span class="source-anchor"><code>operatorOrderingUnambiguous</code></span></article>
+          <article class="concept-entry" id="concept-representation" data-concept-definition><h3>Representation-orbit bridge</h3><p>The additional statement needed to turn invariance along first-class-related phase points into a physical, representation-independent value.</p><span class="source-anchor"><code>firstClassRepresentationContext</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory–model grounding</h3><p>Independent theory-use, model–world representation, and claim-transfer premises that connect a technical calculation to theoretical and physical assertions.</p><span class="source-anchor"><code>toConstraintConsistencyInterpretation</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory, countermodels, and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares eight routes and fifty-one semantic claims. Coverage
+          interprets every atom in one paper-local semantic context and certifies
+          every route under its exact setup and calculation hypotheses. Derived
+          steps rebuild their conclusions from checked premise maps, and the
+          exhaustive theorem constructs all route certificates from raw
+          paper-local inputs rather than assuming certificates as hypotheses.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared outputs</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Generalized Hamiltonian</td><td>—</td><td>Equations (5)–(11) source formula; Hamiltonian decomposition; general Hamilton equation</td><td><span class="status deferred">singular-Legendre calculation</span></td></tr>
+            <tr><td>Homogeneous velocities</td><td>Generalized Hamiltonian</td><td>Weakly zero canonical Hamiltonian; constraint-linear total Hamiltonian; arbitrary parameter</td><td><span class="status deferred">homogeneity/reparameterization calculation</span></td></tr>
+            <tr><td>Consistency classification</td><td>Homogeneous velocities</td><td>Complete classification; fixed second-class and free first-class multipliers; consistent evolution</td><td><span class="status deferred">rank and consistency calculation</span></td></tr>
+            <tr><td>Supplementary conditions</td><td>Consistency classification</td><td>Reduced first-class set; reduced motion freedom</td><td><span class="status paper-derivation">conditional reduction</span></td></tr>
+            <tr><td>Modified bracket</td><td>Consistency classification; generalized Hamiltonian</td><td>Poisson laws; strong selected constraints; equivalent Hamilton equations; reduced phase space</td><td><span class="status deferred">second-class bracket calculation</span></td></tr>
+            <tr><td>Hamiltonian starting point</td><td>—</td><td>First-class closure; integrable motions; orbit dimension; qualified Lagrangian recovery</td><td><span class="status deferred">closure, integrability, and recovery calculations</span></td></tr>
+            <tr><td>Relativistic forms</td><td>Hamiltonian starting point</td><td>Form-dependent freedom count; extra first-class constraints</td><td><span class="status deferred">counting and gauge calculations</span></td></tr>
+            <tr><td>Quantization</td><td>Modified bracket; Hamiltonian starting point</td><td>First-class quantum constraints; second-class removal; ordering caveat; Schrödinger multiplicity; Heisenberg evolution</td><td><span class="status open">qualified calculation + open obligation</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Generalized Hamiltonian · <code>generalized_hamiltonian_route_is_semantically_realized</code></summary><div>Certifies the singular setup, supplied variational calculation, retained equations-(5)–(11) source formula, decomposition, and general Hamilton equation.</div></details>
+        <details><summary>Homogeneous velocities · <code>homogeneous_velocities_route_is_semantically_realized</code></summary><div>Consumes the generalized-Hamiltonian certificate and certifies weak zero, constraint linearity, and arbitrary reparameterization.</div></details>
+        <details><summary>Consistency classification · <code>consistency_classification_route_is_semantically_realized</code></summary><div>Consumes the homogeneous ancestry, stages classification before multiplier behavior, and uses both multiplier results to certify consistent evolution.</div></details>
+        <details><summary>Supplementary conditions · <code>supplementary_conditions_route_is_semantically_realized</code></summary><div>Consumes consistency classification and certifies reduction of both the first-class set and motion freedom.</div></details>
+        <details><summary>Modified bracket · <code>modified_bracket_route_is_semantically_realized</code></summary><div>Consumes classification and the general Hamilton equation, then certifies all four reduction outputs.</div></details>
+        <details><summary>Hamiltonian starting point · <code>hamiltonian_starting_point_route_is_semantically_realized</code></summary><div>Independently stages closure, integrability, and orbit dimension, then separately certifies qualified recovery.</div></details>
+        <details><summary>Relativistic forms · <code>relativistic_forms_route_is_semantically_realized</code></summary><div>Consumes closure and orbit dimension, then certifies the form count and gauge extension.</div></details>
+        <details><summary>Quantization · <code>quantization_route_is_semantically_realized</code></summary><div>Consumes both classical branches, certifies pre-quantization reduction and first-class consistency, and retains the ordering caveat in both staged quantum-evolution branches.</div></details>
+
+        <h3>Ten formal countermodels</h3>
+        <table>
+          <thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead>
+          <tbody>
+            <tr><td>A generalized-Hamiltonian output is merely named</td><td>Dirac's equations (5)–(11) hold as the printed finite-indexed formulas</td><td><code>named_generalized_hamiltonian_does_not_supply_equations_five_through_eleven</code></td></tr>
+            <tr><td>q is zero on the actual surface q=0</td><td>Zero action on every observable (actually {p,q}=-1)</td><td><code>weak_constraint_value_does_not_determine_canonical_action</code></td></tr>
+            <tr><td>q^2 has zero value and first-order action on q=0</td><td>q^2 is zero throughout phase space</td><td><code>quadratic_constraint_is_first_order_zero_not_global_zero</code></td></tr>
+            <tr><td>q and p pass the constraint-bracket test for q^2+p^2=0</td><td>Their bracket 1 is a weak constraint</td><td><code>singular_constraint_checks_do_not_give_first_class_closure</code></td></tr>
+            <tr><td>A primary constraint exists</td><td>Every primary constraint is preserved, hence consistency</td><td><code>primary_constraints_do_not_by_themselves_guarantee_consistency</code></td></tr>
+            <tr><td>Two phase points are first-class related</td><td>They represent the same physical state</td><td><code>first_class_motion_does_not_by_itself_identify_physical_states</code></td></tr>
+            <tr><td>A completed constraint and nontrivial first-class orbit are present</td><td>The orbit identifies a single represented physical state</td><td><code>dirac_realizes_shared_constraint_gauge_boundary</code></td></tr>
+            <tr><td>A selected constraint matrix is present</td><td>It has an inverse when its determinant is zero</td><td><code>second_class_reduction_requires_an_invertible_constraint_matrix</code></td></tr>
+            <tr><td>A classical product is specified</td><td>A unique coordinate–momentum operator ordering is selected</td><td><code>classical_product_data_do_not_select_operator_ordering</code></td></tr>
+            <tr><td>The required freedom count is four</td><td>The relativistic form is uniquely instant rather than point</td><td><code>freedom_count_alone_does_not_select_a_unique_relativistic_form</code></td></tr>
+          </tbody>
+        </table>
+
+        <p>The ten fidelity boundaries retain physical data and distinct logical obligations. Three use actual canonical polynomials: a weak constraint can have nonzero action, a first-order-zero quadratic need not vanish globally, and a singular zero-set description can fail bracket closure. The remaining controls retain the source Hamiltonian formula, initial versus preserved constraints, two levels of orbit information without physical identification, the second-class determinant, operator ordering, and relativistic freedom counts; the same degree-one classical monomial admits distinct q-p and p-q factor lists. The two new canonical diagnostics do not assert additional original-paper claims. No proposition pair or Unit-carrier truth table replaces these distinctions.</p>
+
+        <div class="logic-note">
+          <h3>Machine-checked audit boundary</h3>
+          <p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source-map structure. <code>route_semantic_realization_is_exhaustive</code> proves that the eight listed certificates cover every route identifier. These are audits of the encoded argument; they do not prove the deferred physical or mathematical calculations themselves.</p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>P. A. M. Dirac, <em>Generalized Hamiltonian Dynamics</em>, Canadian Journal of Mathematics 2 (1950), 129–148. All page and equation locators above are stored in <code>SourceMap.lean</code>.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (56)</h3>
+            <p class="identifier-run"><code>source_formula_retains_equations_five_through_eleven</code><span aria-hidden="true"> · </span><code>equation_nine_reduces_to_canonical_hamiltonian_on_constraint_surface</code><span aria-hidden="true"> · </span><code>named_generalized_hamiltonian_does_not_supply_equations_five_through_eleven</code><span aria-hidden="true"> · </span><code>singular_legendre_data_yield_generalized_hamiltonian_equations</code><span aria-hidden="true"> · </span><code>hamiltonian_construction_retains_equations_five_through_eleven</code><span aria-hidden="true"> · </span><code>homogeneous_velocities_make_the_independent_parameter_arbitrary</code><span aria-hidden="true"> · </span><code>consistency_separates_fixed_and_arbitrary_multipliers</code><span aria-hidden="true"> · </span><code>constraint_consistency_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>dirac_inputs_realize_shared_selected_consistency_setup</code><span aria-hidden="true"> · </span><code>consistency_classification_realizes_shared_completion</code><span aria-hidden="true"> · </span><code>dirac_inputs_make_shared_consistency_route_applicable</code><span aria-hidden="true"> · </span><code>dirac_source_inputs_realize_structural_constraint_consistency_completion</code><span aria-hidden="true"> · </span><code>dirac_source_inputs_realize_source_structural_constraint_consistency_completion</code><span aria-hidden="true"> · </span><code>dirac_consistency_route_realizes_shared_constraint_completion</code><span aria-hidden="true"> · </span><code>dirac_consistency_route_exhibits_nonvacuous_shared_constraint_completion</code><span aria-hidden="true"> · </span><code>selected_dirac_primary_constraint_is_completed_and_preserved</code><span aria-hidden="true"> · </span><code>dirac_constraint_consistency_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>dirac_consistency_route_establishes_theory_model_grounded_completion</code><span aria-hidden="true"> · </span><code>grounded_dirac_consistency_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>supplementary_conditions_can_reduce_first_class_freedoms</code><span aria-hidden="true"> · </span><code>modified_bracket_eliminates_selected_second_class_constraints</code><span aria-hidden="true"> · </span><code>hamiltonian_starting_calculation_supplies_poisson_identity_closure</code><span aria-hidden="true"> · </span><code>first_class_constraint_flows_form_integrable_solution_orbits</code><span aria-hidden="true"> · </span><code>dirac_bracket_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>hamiltonian_starting_calculation_realizes_shared_bracket_closure</code><span aria-hidden="true"> · </span><code>poisson_identity_calculation_realizes_shared_bracket_closure</code><span aria-hidden="true"> · </span><code>dirac_inputs_make_shared_bracket_route_applicable</code><span aria-hidden="true"> · </span><code>poisson_identity_first_class_inputs_make_shared_bracket_route_applicable</code><span aria-hidden="true"> · </span><code>first_class_constraints_realize_shared_bracket_closure</code><span aria-hidden="true"> · </span><code>first_class_constraints_exhibit_nonvacuous_shared_bracket_closure</code><span aria-hidden="true"> · </span><code>completed_weak_constraints_and_poisson_identity_realize_composed_closure</code><span aria-hidden="true"> · </span><code>first_class_constraints_realize_structural_bracket_closure_explanation</code><span aria-hidden="true"> · </span><code>poisson_identity_first_class_inputs_realize_source_structural_bracket_closure_explanation</code><span aria-hidden="true"> · </span><code>completed_weak_constraints_and_poisson_identity_realize_source_sensitive_composed_closure</code><span aria-hidden="true"> · </span><code>dirac_bracket_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>dirac_first_class_brackets_establish_grounded_shared_closure</code><span aria-hidden="true"> · </span><code>grounded_dirac_bracket_closure_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>hamiltonian_starting_point_has_qualified_lagrangian_recovery</code><span aria-hidden="true"> · </span><code>relativistic_form_fixes_the_required_first_class_freedom_count</code><span aria-hidden="true"> · </span><code>additional_gauge_freedom_requires_additional_first_class_constraints</code><span aria-hidden="true"> · </span><code>first_class_invariance_becomes_physical_only_through_orbit_bridge</code><span aria-hidden="true"> · </span><code>consistent_direct_quantization_requires_first_class_constraints</code><span aria-hidden="true"> · </span><code>second_class_constraints_are_removed_before_quantization</code><span aria-hidden="true"> · </span><code>first_class_quantization_yields_the_generalized_quantum_evolution_rules</code><span aria-hidden="true"> · </span><code>weak_constraint_does_not_support_strong_poisson_substitution</code><span aria-hidden="true"> · </span><code>primary_constraints_do_not_by_themselves_guarantee_consistency</code><span aria-hidden="true"> · </span><code>first_class_motion_does_not_by_itself_identify_physical_states</code><span aria-hidden="true"> · </span><code>dirac_realizes_shared_constraint_gauge_boundary</code><span aria-hidden="true"> · </span><code>second_class_reduction_requires_an_invertible_constraint_matrix</code><span aria-hidden="true"> · </span><code>classical_product_data_do_not_select_operator_ordering</code><span aria-hidden="true"> · </span><code>freedom_count_alone_does_not_select_a_unique_relativistic_form</code><span aria-hidden="true"> · </span><code>canonical_realization_retains_the_selected_constraint_surface</code><span aria-hidden="true"> · </span><code>canonical_source_inputs_derive_poisson_identity_closure_calculation</code><span aria-hidden="true"> · </span><code>canonical_source_inputs_realize_shared_bracket_closure</code><span aria-hidden="true"> · </span><code>canonical_source_inputs_retain_an_actual_nonzero_generator_action</code><span aria-hidden="true"> · </span><code>canonical_source_closure_and_orbit_inputs_supply_hamiltonian_starting_calculation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (10)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>generalized_hamiltonian_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>homogeneous_velocities_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>consistency_classification_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>supplementary_conditions_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>modified_bracket_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>hamiltonian_starting_point_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>relativistic_forms_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>quantization_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (11)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>generalized_hamiltonian_steps_retain_source_formula</code><span aria-hidden="true"> · </span><code>consistency_steps_preserve_staged_constraint_logic</code><span aria-hidden="true"> · </span><code>hamiltonian_first_steps_preserve_sequential_orbit_logic</code><span aria-hidden="true"> · </span><code>quantization_steps_preserve_qualified_evolution_logic</code><span aria-hidden="true"> · </span><code>arbitrary_motion_depends_on_homogeneity_and_general_hamilton_equation</code><span aria-hidden="true"> · </span><code>second_class_reduction_depends_on_invertibility_and_classification</code><span aria-hidden="true"> · </span><code>quantization_retains_ordering_caveat_and_second_class_reduction</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (51)</h3>
+            <p class="identifier-run"><code>singularLegendreSetup</code><span aria-hidden="true"> · </span><code>hamiltonianConstructionCalculation</code><span aria-hidden="true"> · </span><code>hamiltonianConstructionSourceFormula</code><span aria-hidden="true"> · </span><code>hamiltonianDecomposition</code><span aria-hidden="true"> · </span><code>generalHamiltonEquation</code><span aria-hidden="true"> · </span><code>homogeneousVelocitySetup</code><span aria-hidden="true"> · </span><code>homogeneousVelocityCalculation</code><span aria-hidden="true"> · </span><code>canonicalHamiltonianWeaklyZero</code><span aria-hidden="true"> · </span><code>totalHamiltonianConstraintLinear</code><span aria-hidden="true"> · </span><code>independentParameterArbitrary</code><span aria-hidden="true"> · </span><code>consistencySetup</code><span aria-hidden="true"> · </span><code>consistencyClassificationCalculation</code><span aria-hidden="true"> · </span><code>completeConstraintClassification</code><span aria-hidden="true"> · </span><code>secondClassMultipliersVanish</code><span aria-hidden="true"> · </span><code>firstClassMultipliersArbitrary</code><span aria-hidden="true"> · </span><code>consistencyConditionsSatisfied</code><span aria-hidden="true"> · </span><code>supplementaryConditions</code><span aria-hidden="true"> · </span><code>supplementaryConditionCalculation</code><span aria-hidden="true"> · </span><code>firstClassSetReduced</code><span aria-hidden="true"> · </span><code>motionFreedomReduced</code><span aria-hidden="true"> · </span><code>modifiedBracketSetup</code><span aria-hidden="true"> · </span><code>modifiedBracketCalculation</code><span aria-hidden="true"> · </span><code>modifiedBracketPoissonLaws</code><span aria-hidden="true"> · </span><code>selectedConstraintsStronglyZero</code><span aria-hidden="true"> · </span><code>modifiedHamiltonEquations</code><span aria-hidden="true"> · </span><code>reducedDegreesOfFreedom</code><span aria-hidden="true"> · </span><code>hamiltonianStartingSetup</code><span aria-hidden="true"> · </span><code>hamiltonianStartingCalculation</code><span aria-hidden="true"> · </span><code>firstClassBracketClosure</code><span aria-hidden="true"> · </span><code>integrableFirstClassMotions</code><span aria-hidden="true"> · </span><code>solutionOrbitDimension</code><span aria-hidden="true"> · </span><code>lagrangianRecoveryCalculation</code><span aria-hidden="true"> · </span><code>qualifiedLagrangianRecovery</code><span aria-hidden="true"> · </span><code>relativisticFormSetup</code><span aria-hidden="true"> · </span><code>relativisticFreedomCalculation</code><span aria-hidden="true"> · </span><code>relativisticFreedomCount</code><span aria-hidden="true"> · </span><code>additionalGaugeFreedom</code><span aria-hidden="true"> · </span><code>gaugeExtensionCalculation</code><span aria-hidden="true"> · </span><code>additionalFirstClassConstraints</code><span aria-hidden="true"> · </span><code>quantizationSetup</code><span aria-hidden="true"> · </span><code>quantumConstraintAlgebraConsistent</code><span aria-hidden="true"> · </span><code>directQuantizationConsistencyCalculation</code><span aria-hidden="true"> · </span><code>allQuantumConstraintsFirstClass</code><span aria-hidden="true"> · </span><code>secondClassQuantizationCalculation</code><span aria-hidden="true"> · </span><code>secondClassEliminatedBeforeQuantization</code><span aria-hidden="true"> · </span><code>operatorOrderingAmbiguous</code><span aria-hidden="true"> · </span><code>commutingTimeVariablesSelected</code><span aria-hidden="true"> · </span><code>normalizedConstraintTimeBrackets</code><span aria-hidden="true"> · </span><code>quantumEvolutionCalculation</code><span aria-hidden="true"> · </span><code>schrodingerEquationMultiplicity</code><span aria-hidden="true"> · </span><code>generalizedHeisenbergEquations</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (51)</h3>
+            <p class="identifier-run"><code>singularSetup</code><span aria-hidden="true"> · </span><code>hamiltonianCalculation</code><span aria-hidden="true"> · </span><code>hamiltonianFormula</code><span aria-hidden="true"> · </span><code>decomposition</code><span aria-hidden="true"> · </span><code>hamiltonEquation</code><span aria-hidden="true"> · </span><code>homogeneousSetup</code><span aria-hidden="true"> · </span><code>homogeneousCalculation</code><span aria-hidden="true"> · </span><code>weakZeroHamiltonian</code><span aria-hidden="true"> · </span><code>constraintLinearHamiltonian</code><span aria-hidden="true"> · </span><code>arbitraryParameter</code><span aria-hidden="true"> · </span><code>consistencyInputs</code><span aria-hidden="true"> · </span><code>consistencyCalculation</code><span aria-hidden="true"> · </span><code>classification</code><span aria-hidden="true"> · </span><code>secondClassFixed</code><span aria-hidden="true"> · </span><code>firstClassFree</code><span aria-hidden="true"> · </span><code>consistentEvolution</code><span aria-hidden="true"> · </span><code>supplementaryInputs</code><span aria-hidden="true"> · </span><code>supplementaryCalculation</code><span aria-hidden="true"> · </span><code>reducedFirstClassSet</code><span aria-hidden="true"> · </span><code>reducedFreedom</code><span aria-hidden="true"> · </span><code>bracketSetup</code><span aria-hidden="true"> · </span><code>bracketCalculation</code><span aria-hidden="true"> · </span><code>poissonLaws</code><span aria-hidden="true"> · </span><code>strongSelectedConstraints</code><span aria-hidden="true"> · </span><code>equivalentHamiltonEquations</code><span aria-hidden="true"> · </span><code>reducedPhaseSpace</code><span aria-hidden="true"> · </span><code>abstractHamiltonianSetup</code><span aria-hidden="true"> · </span><code>orbitCalculation</code><span aria-hidden="true"> · </span><code>firstClassClosure</code><span aria-hidden="true"> · </span><code>integrableMotions</code><span aria-hidden="true"> · </span><code>orbitDimension</code><span aria-hidden="true"> · </span><code>recoveryCalculation</code><span aria-hidden="true"> · </span><code>lagrangianRecovery</code><span aria-hidden="true"> · </span><code>relativisticSetup</code><span aria-hidden="true"> · </span><code>relativisticCalculation</code><span aria-hidden="true"> · </span><code>formFreedomCount</code><span aria-hidden="true"> · </span><code>gaugeFreedom</code><span aria-hidden="true"> · </span><code>gaugeCalculation</code><span aria-hidden="true"> · </span><code>extraFirstClass</code><span aria-hidden="true"> · </span><code>quantumSetup</code><span aria-hidden="true"> · </span><code>quantumAlgebraConsistent</code><span aria-hidden="true"> · </span><code>directQuantumCalculation</code><span aria-hidden="true"> · </span><code>quantumFirstClass</code><span aria-hidden="true"> · </span><code>reductionBeforeQuantizationCalculation</code><span aria-hidden="true"> · </span><code>secondClassRemoved</code><span aria-hidden="true"> · </span><code>orderingCaveat</code><span aria-hidden="true"> · </span><code>commutingTimes</code><span aria-hidden="true"> · </span><code>normalizedTimeBrackets</code><span aria-hidden="true"> · </span><code>quantumEvolutionCalculation</code><span aria-hidden="true"> · </span><code>schrodingerMultiplicity</code><span aria-hidden="true"> · </span><code>heisenbergEvolution</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (51)</h3>
+            <p class="identifier-run"><code>stateSingularSetup</code><span aria-hidden="true"> · </span><code>stateHamiltonianCalculation</code><span aria-hidden="true"> · </span><code>retainHamiltonianFormula</code><span aria-hidden="true"> · </span><code>deriveHamiltonianDecomposition</code><span aria-hidden="true"> · </span><code>deriveGeneralHamiltonEquation</code><span aria-hidden="true"> · </span><code>stateHomogeneousSetup</code><span aria-hidden="true"> · </span><code>stateHomogeneousCalculation</code><span aria-hidden="true"> · </span><code>deriveWeakZeroHamiltonian</code><span aria-hidden="true"> · </span><code>deriveConstraintLinearHamiltonian</code><span aria-hidden="true"> · </span><code>deriveArbitraryParameter</code><span aria-hidden="true"> · </span><code>stateConsistencyInputs</code><span aria-hidden="true"> · </span><code>stateConsistencyCalculation</code><span aria-hidden="true"> · </span><code>deriveConstraintClassification</code><span aria-hidden="true"> · </span><code>deriveSecondClassFixed</code><span aria-hidden="true"> · </span><code>deriveFirstClassFree</code><span aria-hidden="true"> · </span><code>deriveConsistentEvolution</code><span aria-hidden="true"> · </span><code>stateSupplementaryInputs</code><span aria-hidden="true"> · </span><code>stateSupplementaryCalculation</code><span aria-hidden="true"> · </span><code>deriveReducedFirstClassSet</code><span aria-hidden="true"> · </span><code>deriveReducedFreedom</code><span aria-hidden="true"> · </span><code>stateBracketSetup</code><span aria-hidden="true"> · </span><code>stateBracketCalculation</code><span aria-hidden="true"> · </span><code>derivePoissonLaws</code><span aria-hidden="true"> · </span><code>deriveStrongSelectedConstraints</code><span aria-hidden="true"> · </span><code>deriveEquivalentHamiltonEquations</code><span aria-hidden="true"> · </span><code>deriveReducedPhaseSpace</code><span aria-hidden="true"> · </span><code>stateAbstractHamiltonianSetup</code><span aria-hidden="true"> · </span><code>stateOrbitCalculation</code><span aria-hidden="true"> · </span><code>deriveFirstClassClosure</code><span aria-hidden="true"> · </span><code>deriveIntegrableMotions</code><span aria-hidden="true"> · </span><code>deriveOrbitDimension</code><span aria-hidden="true"> · </span><code>stateRecoveryCalculation</code><span aria-hidden="true"> · </span><code>deriveLagrangianRecovery</code><span aria-hidden="true"> · </span><code>stateRelativisticSetup</code><span aria-hidden="true"> · </span><code>stateRelativisticCalculation</code><span aria-hidden="true"> · </span><code>deriveFormFreedomCount</code><span aria-hidden="true"> · </span><code>stateGaugeFreedom</code><span aria-hidden="true"> · </span><code>stateGaugeCalculation</code><span aria-hidden="true"> · </span><code>deriveExtraFirstClass</code><span aria-hidden="true"> · </span><code>stateQuantumSetup</code><span aria-hidden="true"> · </span><code>stateQuantumAlgebraConsistent</code><span aria-hidden="true"> · </span><code>stateDirectQuantumCalculation</code><span aria-hidden="true"> · </span><code>deriveQuantumFirstClass</code><span aria-hidden="true"> · </span><code>stateReductionBeforeQuantizationCalculation</code><span aria-hidden="true"> · </span><code>deriveSecondClassRemoved</code><span aria-hidden="true"> · </span><code>retainOrderingCaveat</code><span aria-hidden="true"> · </span><code>stateCommutingTimes</code><span aria-hidden="true"> · </span><code>stateNormalizedTimeBrackets</code><span aria-hidden="true"> · </span><code>stateQuantumEvolutionCalculation</code><span aria-hidden="true"> · </span><code>deriveSchrodingerMultiplicity</code><span aria-hidden="true"> · </span><code>deriveHeisenbergEvolution</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (8)</h3>
+            <p class="identifier-run"><code>generalizedHamiltonian</code><span aria-hidden="true"> · </span><code>homogeneousVelocities</code><span aria-hidden="true"> · </span><code>consistencyClassification</code><span aria-hidden="true"> · </span><code>supplementaryConditions</code><span aria-hidden="true"> · </span><code>modifiedBracket</code><span aria-hidden="true"> · </span><code>hamiltonianStartingPoint</code><span aria-hidden="true"> · </span><code>relativisticForms</code><span aria-hidden="true"> · </span><code>quantization</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (8)</h3>
+            <p class="identifier-run"><code>singularLegendreConstruction</code><span aria-hidden="true"> · </span><code>homogeneousReparameterization</code><span aria-hidden="true"> · </span><code>constraintConsistency</code><span aria-hidden="true"> · </span><code>supplementaryReduction</code><span aria-hidden="true"> · </span><code>secondClassReduction</code><span aria-hidden="true"> · </span><code>abstractHamiltonianReconstruction</code><span aria-hidden="true"> · </span><code>relativisticFreedomCounting</code><span aria-hidden="true"> · </span><code>qualifiedQuantization</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="generalizedHamiltonian">
+        <h3 data-route-field="identifier"><code>generalizedHamiltonian</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>singularLegendreConstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSingularSetup</code>, <code>stateHamiltonianCalculation</code>, <code>retainHamiltonianFormula</code>, <code>deriveHamiltonianDecomposition</code>, <code>deriveGeneralHamiltonEquation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>hamiltonianFormula</code>, <code>decomposition</code>, <code>hamiltonEquation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="homogeneousVelocities">
+        <h3 data-route-field="identifier"><code>homogeneousVelocities</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>homogeneousReparameterization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>generalizedHamiltonian</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateHomogeneousSetup</code>, <code>stateHomogeneousCalculation</code>, <code>deriveWeakZeroHamiltonian</code>, <code>deriveConstraintLinearHamiltonian</code>, <code>deriveArbitraryParameter</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>weakZeroHamiltonian</code>, <code>constraintLinearHamiltonian</code>, <code>arbitraryParameter</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="consistencyClassification">
+        <h3 data-route-field="identifier"><code>consistencyClassification</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>constraintConsistency</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>homogeneousVelocities</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateConsistencyInputs</code>, <code>stateConsistencyCalculation</code>, <code>deriveConstraintClassification</code>, <code>deriveSecondClassFixed</code>, <code>deriveFirstClassFree</code>, <code>deriveConsistentEvolution</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>classification</code>, <code>secondClassFixed</code>, <code>firstClassFree</code>, <code>consistentEvolution</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="supplementaryConditions">
+        <h3 data-route-field="identifier"><code>supplementaryConditions</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>supplementaryReduction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>consistencyClassification</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSupplementaryInputs</code>, <code>stateSupplementaryCalculation</code>, <code>deriveReducedFirstClassSet</code>, <code>deriveReducedFreedom</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>reducedFirstClassSet</code>, <code>reducedFreedom</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="modifiedBracket">
+        <h3 data-route-field="identifier"><code>modifiedBracket</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>secondClassReduction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>consistencyClassification</code>, <code>generalizedHamiltonian</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateBracketSetup</code>, <code>stateBracketCalculation</code>, <code>derivePoissonLaws</code>, <code>deriveStrongSelectedConstraints</code>, <code>deriveEquivalentHamiltonEquations</code>, <code>deriveReducedPhaseSpace</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>poissonLaws</code>, <code>strongSelectedConstraints</code>, <code>equivalentHamiltonEquations</code>, <code>reducedPhaseSpace</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="hamiltonianStartingPoint">
+        <h3 data-route-field="identifier"><code>hamiltonianStartingPoint</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>abstractHamiltonianReconstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateAbstractHamiltonianSetup</code>, <code>stateOrbitCalculation</code>, <code>deriveFirstClassClosure</code>, <code>deriveIntegrableMotions</code>, <code>deriveOrbitDimension</code>, <code>stateRecoveryCalculation</code>, <code>deriveLagrangianRecovery</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>firstClassClosure</code>, <code>integrableMotions</code>, <code>orbitDimension</code>, <code>lagrangianRecovery</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="relativisticForms">
+        <h3 data-route-field="identifier"><code>relativisticForms</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>relativisticFreedomCounting</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>hamiltonianStartingPoint</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRelativisticSetup</code>, <code>stateRelativisticCalculation</code>, <code>deriveFormFreedomCount</code>, <code>stateGaugeFreedom</code>, <code>stateGaugeCalculation</code>, <code>deriveExtraFirstClass</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>formFreedomCount</code>, <code>extraFirstClass</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="quantization">
+        <h3 data-route-field="identifier"><code>quantization</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedQuantization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>modifiedBracket</code>, <code>hamiltonianStartingPoint</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateQuantumSetup</code>, <code>stateQuantumAlgebraConsistent</code>, <code>stateDirectQuantumCalculation</code>, <code>deriveQuantumFirstClass</code>, <code>stateReductionBeforeQuantizationCalculation</code>, <code>deriveSecondClassRemoved</code>, <code>retainOrderingCaveat</code>, <code>stateCommutingTimes</code>, <code>stateNormalizedTimeBrackets</code>, <code>stateQuantumEvolutionCalculation</code>, <code>deriveSchrodingerMultiplicity</code>, <code>deriveHeisenbergEvolution</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>quantumFirstClass</code>, <code>secondClassRemoved</code>, <code>orderingCaveat</code>, <code>schrodingerMultiplicity</code>, <code>heisenbergEvolution</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong> This edition translates
+      proposition-valued Lean content into expository physics prose while preserving
+      route boundaries, staged calculation hypotheses, checked premise-map
+      reconstruction, and epistemic qualifiers.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/Dirac1950.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/Dirac1950/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/Dirac1950/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-singular","label":"Setup: singular Legendre data","terms":["singular Legendre setup","singular Legendre data","singular Lagrangian"]},
+      {"target":"concept-weak","label":"Constraint: weak equality","terms":["weak constraint","weak equality","weak equation"]},
+      {"target":"concept-classification","label":"Result: constraint classification","terms":["first- and second-class separation","complete classification","first-class multipliers","second-class multipliers"]},
+      {"target":"concept-completion","label":"Route: consistency completion","terms":["consistency completion","completed weak-equation family","consistency iteration"]},
+      {"target":"concept-supplementary","label":"Route: supplementary conditions","terms":["supplementary conditions","supplementary coordinate–velocity conditions"]},
+      {"target":"concept-modified","label":"Calculation: modified bracket","terms":["modified bracket","modified-bracket reduction","second-class reduction"]},
+      {"target":"concept-hamiltonian-first","label":"Route: Hamiltonian-first construction","terms":["Hamiltonian-first construction","Hamiltonian-first route","Hamiltonian starting point"]},
+      {"target":"concept-orbits","label":"Result: first-class orbits","terms":["first-class solution orbits","integrable first-class motions","solution-orbit dimension"]},
+      {"target":"concept-relativistic","label":"Classification: relativistic forms","terms":["relativistic forms","relativistic form","form-dependent freedom count"]},
+      {"target":"concept-gauge","label":"Extension: gauge freedom","terms":["additional gauge freedom","gauge extension"]},
+      {"target":"concept-quantization","label":"Route: qualified quantization","terms":["qualified quantization","quantum route","generalized quantum evolution"]},
+      {"target":"concept-ordering","label":"Open issue: operator ordering","terms":["operator-ordering ambiguity","operator ordering","ordering caveat"]},
+      {"target":"concept-representation","label":"Bridge: physical representation","terms":["representation-orbit bridge","physical equivalence","representation-independent"]},
+      {"target":"concept-grounding","label":"Framework: theory–model grounding","terms":["theory–model grounding","theory and world","theory–model and model–world grounding"]},
+      {"target":"eq-general-hamiltonian","label":"Equation 1: generalized Hamiltonian","terms":["canonical-plus-constraint Hamiltonian","canonical-plus-primary decomposition"]},
+      {"target":"eq-homogeneous","label":"Equation 2: homogeneous system","terms":["weakly zero canonical Hamiltonian","independent parameter arbitrary"]},
+      {"target":"eq-classification","label":"Equation 3: multiplier classification","terms":["fixed second-class","arbitrary first-class"]},
+      {"target":"eq-supplementary","label":"Equation 4: supplementary reduction","terms":["reduced first-class set","reduced motion freedom"]},
+      {"target":"eq-modified-bracket","label":"Equation 5: bracket reduction","terms":["strong selected constraints","equivalent Hamilton equations"]},
+      {"target":"eq-first-class-orbits","label":"Equation 6: closure and orbits","terms":["first-class bracket closure","orbit-dimension count"]},
+      {"target":"eq-gauge-extension","label":"Equation 7: gauge extension","terms":["additional first-class constraints"]},
+      {"target":"eq-quantum-constraints","label":"Equation 8: quantum constraints","terms":["directly imposed quantum constraints","quantum constraint algebra"]},
+      {"target":"eq-quantum-evolution","label":"Equation 9: quantum evolution","terms":["Schrödinger-equation multiplicity","generalized Heisenberg evolution"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

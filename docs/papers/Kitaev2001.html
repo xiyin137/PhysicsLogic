@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Kitaev's Majorana-wire paper.">
+  <title>Unpaired Majorana Fermions in Quantum Wires — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 094</span></div>
+      <p class="kicker">Formal reconstruction · Exact end modes, gapped boundary phases, finite-size tunneling, fermion-parity transport, the Majorana number, Pfaffian and weak-pairing criteria, and a conditional Josephson test</p>
+      <h1>Unpaired Majorana Fermions in Quantum Wires</h1>
+      <p class="subtitle">How a solvable spinless superconducting chain reveals boundary Majorana modes, how the argument extends to a gapped phase and a bulk invariant, and exactly what the proposed 4π response does—and does not—establish</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> A. Kitaev</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Kitaev2001</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">At the exactly solvable point of an open finite spinless superconducting chain, inter-site Majorana pairing leaves one localized unpaired Majorana mode at each end and produces orthogonal even- and odd-parity ground states with exact degeneracy. A separate infinite-chain boundary-root calculation distinguishes a trivial gapped phase, with no end modes, from a superconducting Majorana phase, with localized zero-energy self-conjugate boundary modes; its retained scalar package keeps the printed bulk spectrum, boundary roots, and root-domain inequalities. In a generic long finite chain those end modes couple: their energy splitting is exponentially small, not exactly zero, and is stable under the selected small parity-preserving interaction; the readout retains t = C exp(−L/l<sub>0</sub>) and ΔE = t. An adiabatic 2π superconducting phase cycle returns the physical Hamiltonian, acts with +1/−1 on the two parity states, and is interpreted as transporting one electron between the ends. Independently, a gapped short-range translationally invariant chain carries a multiplicative Z<sub>2</sub> Majorana number diagnosed by closed-loop parity; in the nondegenerate quadratic regime its retained formula reduces to endpoint Pfaffian signs at momenta zero and π. An odd normal-state Fermi-point parity yields the negative invariant and boundary modes only after a weak superconducting perturbation opens a bulk gap. The Josephson proposal is conditional: with a Majorana wire and a localized transported quasiparticle, a 2π phase advance exchanges parity branches and each branch returns after 4π; the fixed-parity current is 4π-periodic, while the energy remains two-valued and 2π-periodic. Physical realization and fault-tolerant quantum-gate operation are explicitly not established.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">9 routes · 33 semantic claims · 33 sourced steps · 6 retained scalar formula packages · 3 independent roots · 8 independent calculation contracts · 1 exact special-point route · 1 controlled boundary classification · 1 controlled finite-size route · 1 interpretive phase-cycle route · 1 bulk-invariant route · 1 deferred Pfaffian calculation · 1 controlled weak-pairing criterion · 1 expectation- and open-obligation-qualified Josephson route · 1 complete scoped synthesis as main conclusion · 2 shared semantic adapters · 13 formal countermodels</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The construction has three independent entrances. The first is an exactly solvable finite-chain point where all bulk Majoranas pair across neighboring sites and two end Majoranas remain unpaired. The second is a general infinite open chain in two selected gapped parameter domains; solving the boundary roots gives no modes in the trivial domain and localized self-conjugate zero modes in the Majorana domain. The third is a periodic, gapped, short-range, translationally invariant chain equipped with a Z<sub>2</sub> Majorana number and a closed-loop parity diagnostic.</p>
+        <p>The boundary route feeds a finite-size route: end-to-end tunneling produces an exponentially small parity splitting, so exact degeneracy belongs only to the special point in this formalization. The selected scalar readout retains the bulk square-root spectrum, boundary-root formula, root-domain inequalities, exponential tunneling relation, and parity-cycle eigenvalues before those results are consumed. The finite-chain result then supports an adiabatic closed phase cycle whose parity-resolved action is interpreted as electron transfer. The bulk route feeds a loop-parity formula, a quadratic endpoint-Pfaffian formula, and then a weak-pairing endpoint-count parity formula. Crucially, odd normal-state Fermi-point parity is not itself enough; the superconducting perturbation must open the gap before the boundary criterion can return localized unpaired modes.</p>
+        <p>The experimental route consumes the phase-cycle result and adds a junction and a branch-retention assumption. It distinguishes branch exchange after 2π, branch return after 4π, a 4π-periodic fixed-parity current, and a two-valued 2π-periodic energy with a finite-length avoided crossing. The formal result preserves the proposal's epistemic limit: it is a conditional response signature, not a demonstrated material realization or a proof of fault-tolerant quantum computation.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> The paper claims and qualifiers are retained from <code>Kitaev2001.lean</code>, its source map and coverage, with the explicitly imported shared operator and parity frameworks and a separately identified independent consumer. The scalar readout retains printed spectrum, root, tunneling, phase-cycle, loop, Pfaffian, and weak-pairing formulas. The finite refinement derives canonical adjoints, bilinear parity, and effective-mode residuals; general Hamiltonian diagonalization, boundary-root solving, tunneling, adiabatic evolution, loop reconnection, Pfaffian factorization, weak-pairing reduction, and Josephson response remain separately scoped inputs. No controlled approximation is promoted to exactness, and no formal model is promoted to material realization or fault-tolerant hardware.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#special-point">2 · Solvable point</a><a href="#boundary-phase">3 · Boundary phases</a><a href="#finite-cycle">4 · Finite chain and cycle</a><a href="#majorana-number">5 · Majorana number</a><a href="#pfaffian-weak">6 · Pfaffian and weak pairing</a><a href="#josephson">7 · Josephson test</a><a href="#synthesis">8 · Scoped synthesis</a><a href="#shared">9 · Shared semantics</a><a href="#actual-operators">10 - Actual operators</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Three independent roots meet in one scoped assessment</h2></div>
+        <p class="lead dropcap">The logical architecture is not a single derivation from the solvable chain. Exact diagonalization, general boundary classification, and the bulk Majorana-number construction enter independently. Two downstream chains then grow from the latter roots, while the final route takes all eight substantive results as direct premises.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-independent"><div class="route-node primary"><strong>Exact special point</strong><span>inter-site pairing · two unpaired end modes · exact parity doublet</span></div><div class="route-node mode"><strong>Boundary phases</strong><span>root calculation · trivial versus Majorana domain · localized zero modes</span></div><div class="route-node extension"><strong>Bulk invariant</strong><span>closed-loop parity · multiplicative Z<sub>2</sub> Majorana number</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ two dependent chains</div>
+          <div class="route-independent"><div class="route-node entropy"><strong>Finite chain → phase cycle</strong><span>exponential splitting · parity-resolved 2π action · electron transfer</span></div><div class="route-node warning"><strong>Pfaffian → weak pairing</strong><span>endpoint signs · odd Fermi-point parity · superconducting gap opening</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ phase-cycle branch only</div>
+          <div class="route-node warning"><strong>Conditional Josephson response</strong><span>2π branch exchange · 4π branch return and fixed-parity current · 2π two-valued energy · open realization</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ direct conjunction of all eight outputs</div>
+          <div class="route-node primary"><strong>Complete scoped result</strong><span>exact, approximate, deferred, interpretive, expected, and open content retained without collapse</span></div>
+          <figcaption id="route-caption">Figure 1. Nine routes with three independent roots. The Josephson proposal depends on the boundary-to-finite-to-cycle chain, not on the Pfaffian route; the final synthesis explicitly joins all branches.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Special Hamiltonian to boundary doublet</td><td><span class="status paper-derivation">exact paper derivation</span></td><td>Exact degeneracy is tied to the selected solvable point.</td></tr>
+          <tr><td>Infinite-chain domains to boundary modes</td><td><span class="status approximation">controlled setup + root calculation</span></td><td>Bulk algebra related by a Majorana shift does not imply physical boundary equivalence.</td></tr>
+          <tr><td>Boundary modes to finite-chain doublet</td><td><span class="status approximation">controlled approximation</span></td><td>The generic finite-chain states are exponentially split, not exactly degenerate.</td></tr>
+          <tr><td>Closed phase cycle to electron transfer</td><td><span class="status interpretation">interpretive inference</span></td><td>The physical Hamiltonian returns while the parity sectors acquire distinct actions.</td></tr>
+          <tr><td>Closed-loop parity to Majorana number</td><td><span class="status paper-derivation">physical setup + paper derivation</span></td><td>The route assumes a gapped, short-range, translationally invariant chain and unique closed-chain ground state.</td></tr>
+          <tr><td>Quadratic chain to endpoint formula</td><td><span class="status deferred">deferred calculation</span></td><td>Pfaffian factorization is an explicit hypothesis used by the checked deduction.</td></tr>
+          <tr><td>Odd Fermi-point parity to boundary modes</td><td><span class="status approximation">controlled weak-pairing criterion</span></td><td>A superconducting perturbation must open the bulk gap.</td></tr>
+          <tr><td>Phase cycle to Josephson signature</td><td><span class="status open">expected setup + controlled calculation + open result</span></td><td>Localization is assumed; material realization and fault tolerance remain unestablished.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="special-point">
+        <div class="section-head"><span class="section-number">02</span><h2>The solvable point leaves exactly two boundary Majoranas unpaired</h2></div>
+        <p class="lead">Begin with the open finite spinless superconducting chain at the selected point |Δ| = w &gt; 0 and μ = 0. The supplied diagonalization rewrites the Hamiltonian into inter-site Majorana pairs. Every bulk Majorana is paired across a bond, while one Majorana operator at the left boundary and one at the right boundary are absent from those bonds.</p>
+
+        <div class="equation" id="eq-special">
+          open finite chain + |Δ| = w &gt; 0 + μ = 0
+          <br>
+          → inter-site Majorana pairing in the bulk
+          <br>
+          → one localized unpaired mode at each end
+          <br>
+          → orthogonal even- and odd-parity ground states with exact degeneracy.
+          <span class="condition">exact special-point calculation; author TeX equations (6)–(7)</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The parity labels matter. The result does not merely state that the ground space is two-dimensional; it selects one even state and one odd state, proves them orthogonal in the encoded result, and associates the doublet with the two localized unpaired end modes.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Exact parity-distinguished boundary doublet</span><span class="status deduction">setup + supplied exact calculation</span></div><p>The checked theorem returns the special-point setup, bulk inter-site pairing, both unpaired localized end modes, both ground-state facts, orthogonality, opposite fermion parities, and exact degeneracy.</p><span class="source-anchor"><code>exact_special_point_has_parity_distinguished_boundary_doublet</code> · author TeX equations (6)–(7)</span></div>
+      </section>
+
+      <section id="boundary-phase">
+        <div class="section-head"><span class="section-number">03</span><h2>The boundary-root calculation distinguishes two gapped phases</h2></div>
+        <p class="lead">The general phase classification is a separate route, not a perturbative corollary of the special point. It selects an infinite open chain carrying a trivial Hamiltonian and a superconducting Majorana Hamiltonian. Both bulks are gapped, and the left boundary separates the selected phases.</p>
+
+        <p>The supplied root calculation solves the boundary conditions in both domains. In the trivial domain there is no left or right boundary mode. In the Majorana domain, the selected left mode solves the boundary equation, has zero energy, is self-conjugate, and is localized at the left end; the selected right mode is localized at the right end. Both are unpaired.</p>
+
+        <div class="equation" id="eq-boundary">
+          ε<sub>±</sub>(q) =
+          ±√((2w cos q + μ)<sup>2</sup> + 4|Δ|<sup>2</sup> sin<sup>2</sup> q),
+          &nbsp;&nbsp;−π ≤ q ≤ π
+          <br>
+          x<sub>±</sub> =
+          (−μ ± √(μ<sup>2</sup> − 4w<sup>2</sup> + 4|Δ|<sup>2</sup>))
+          /(2(w + |Δ|))
+          <br>
+          2|w| &lt; |μ| → one root inside and one outside the unit disk,
+          <br>
+          2w &gt; |μ|, |Δ| ≠ 0 → both roots inside the unit disk
+          → localized unpaired left and right modes,
+          <br>
+          left mode: boundary equation + zero energy + self-conjugacy.
+          <span class="condition">selected scalar rendering of author TeX equations (9)–(10); root solving and localization remain imported calculations</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>The formal vocabulary also records the bulk–boundary criterion: the selected Majorana number is negative exactly when the left and right modes are localized at their respective ends and unpaired in the Hamiltonian.</p>
+
+        <div class="equation" id="eq-criterion">
+          Majorana number = negative
+          <br>
+          ↔ left and right modes are end-localized and unpaired.
+          <span class="condition">paper-local bulk–boundary criterion assumed in the invariant setup</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <aside class="logic-note"><h3>Why matching bulk algebra is insufficient</h3><p>The calculation explicitly retains that the trivial and Majorana Hamiltonians have the same bulk algebra after a Majorana shift, and simultaneously retains that they are not physically equivalent boundary phases. The formal distinction blocks a purely algebraic relabeling from erasing the end physics.</p></aside>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Gapped boundary-phase classification</span><span class="status paper-derivation">controlled setup + boundary roots</span></div><p>The calculation first exposes the selected bulk-spectrum and boundary-root package, then the result theorem returns both solved root problems, absence of modes in the trivial phase, the zero-energy self-conjugate localized Majorana mode, its right-end partner, and the algebraic-but-not-physical equivalence distinction.</p><span class="source-anchor"><code>boundary_calculation_retains_scalar_formula_package</code> · <code>boundary_root_calculation_distinguishes_the_two_gapped_phases</code> · author TeX equations (9)–(10)</span></div>
+      </section>
+
+      <section id="finite-cycle">
+        <div class="section-head"><span class="section-number">04</span><h2>Finite length splits the doublet; a closed phase cycle resolves its parity</h2></div>
+        <p class="lead">Return from the infinite boundary problem to a long finite chain carrying the general Majorana Hamiltonian. The setup also allows a selected small parity-preserving interaction. The two end modes can now communicate through an effective coupling.</p>
+
+        <div class="equation" id="eq-finite">
+          t = C exp(−L/l<sub>0</sub>), &nbsp;&nbsp;C ≠ 0,
+          <br>
+          ΔE<sub>even,odd</sub> = t,
+          <br>
+          therefore generic finite-chain degeneracy is not exact,
+          <br>
+          and the selected result is stable under the small parity-preserving interaction.
+          <span class="condition">selected scalar rendering of t ∝ exp(−L/l0); controlled finite-length tunneling calculation remains imported</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>This is the essential correction to the special-point picture. The exact solvable model has an exactly degenerate boundary doublet; the general long finite chain has a doublet whose splitting is exponentially suppressed but explicitly nonzero in the encoded result.</p>
+
+        <p>The next route assumes this finite-chain result, superconductivity, and an adiabatic ground-sector cycle of the superconducting phase. The supplied calculation changes the signs of the Majorana operators while returning the physical Hamiltonian. Its action distinguishes the selected even and odd states and is interpreted as transferring one electron between the chain ends.</p>
+
+        <div class="equation" id="eq-cycle">
+          adiabatic closed 2π phase cycle
+          <br>
+          → Majorana signs change while the physical Hamiltonian returns,
+          <br>
+          V|ψ<sub>0</sub>⟩ = +|ψ<sub>0</sub>⟩,
+          &nbsp;&nbsp;V|ψ<sub>1</sub>⟩ = −|ψ<sub>1</sub>⟩,
+          <br>
+          → one electron transferred between the ends.
+          <span class="condition">selected +1/−1 eigenvalue package plus an explicitly retained interpretive inference; author TeX equation (12)</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Finite-size and phase-cycle consequences</span><span class="status interpretation">controlled splitting + interpreted cycle</span></div><p>Each calculation first exposes its selected printed package. One theorem then certifies the exponentially split, interaction-stable finite doublet; the next certifies the closed Hamiltonian cycle, parity-resolved action, and end-to-end electron-transfer interpretation.</p><span class="source-anchor"><code>finite_size_calculation_retains_scalar_formula_package</code> · <code>phase_cycle_calculation_retains_scalar_formula_package</code> · <code>finite_chain_has_exponentially_split_not_exactly_degenerate_states</code> · <code>two_pi_phase_cycle_acts_by_the_ground_state_parity</code> · author TeX equations (11)–(12)</span></div>
+      </section>
+
+      <section id="majorana-number">
+        <div class="section-head"><span class="section-number">05</span><h2>Closed-loop parity exposes a multiplicative Z<sub>2</sub> invariant</h2></div>
+        <p class="lead">The bulk-invariant route starts independently of the special-point and boundary-root calculations. It selects a short-range, translationally invariant, bulk-gapped general Majorana Hamiltonian, a periodic chain with a unique ground state, and the bulk–boundary criterion of equation (3).</p>
+
+        <p>The supplied reconnection calculation has three outputs. The Majorana number multiplies when two Hamiltonians are stacked. Reconnecting long chains relates the effective boundary Hamiltonians to the parities of the resulting loops. The ground-state parity of the closed loop then diagnoses the Majorana number.</p>
+
+        <div class="equation" id="eq-number">
+          P(H(L<sub>1</sub>+L<sub>2</sub>)) =
+          M(H) P(H(L<sub>1</sub>)) P(H(L<sub>2</sub>))
+          <br>
+          + gapped short-range translationally invariant chain
+          + unique periodic-chain ground state
+          <br>
+          → Majorana numbers multiply under stacking
+          and closed-loop parity diagnoses M(H).
+          <span class="condition">selected scalar loop-parity law; independent bulk route; author TeX equation (13)</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Loop-parity diagnostic</span><span class="status paper-derivation">physical setup + reconnection calculation</span></div><p>The calculation first exposes the selected loop-parity multiplication formula. The theorem then keeps the invariant's multiplicative stacking law, the reconnection parity relation, and the closed-loop diagnostic together with every condition under which they are asserted.</p><span class="source-anchor"><code>loop_calculation_retains_scalar_formula_package</code> · <code>loop_reconnection_exposes_the_majorana_number</code> · author TeX equation (13)</span></div>
+      </section>
+
+      <section id="pfaffian-weak">
+        <div class="section-head"><span class="section-number">06</span><h2>Quadratic Pfaffians give a computable test; weak pairing still needs a gap</h2></div>
+        <p class="lead">Specialize the invariant route to a periodic chain with a nondegenerate quadratic Hamiltonian matrix. The Pfaffian calculation is not proved locally; it enters as a named deferred calculation. It relates ground-state parity to the Pfaffian sign, shows that non-endpoint momentum pairs contribute positive factors, and leaves only momenta zero and π to determine the invariant.</p>
+
+        <div class="equation" id="eq-pfaffian">
+          ground-state parity = sign of the quadratic Pfaffian,
+          <br>
+          non-endpoint momentum factors &gt; 0,
+          <br>
+          M(H) = sgn Pf B(0) × sgn Pf B(π).
+          <span class="condition">selected endpoint-sign formula; deferred Pfaffian and Fourier factorization; author TeX equations (15)–(20)</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>The weak-pairing route then assumes that pairing is weak at the two endpoint momenta, that the normal Hamiltonian has odd Fermi-point parity on half of the Brillouin zone, and that the normal spectrum is gapless. A perturbation is separately required to open a superconducting gap in the weakly paired Hamiltonian.</p>
+
+        <div class="equation" id="eq-weak">
+          M(H<sub>0</sub>) = (−1)<sup>ν(π)−ν(0)</sup>
+          <br>
+          odd half-zone Fermi-point parity in the gapless normal system
+          <br>
+          + weak endpoint pairing
+          + superconducting perturbation that opens the bulk gap
+          <br>
+          → negative Majorana number
+          → superconducting gapped phase with localized unpaired end modes.
+          <span class="condition">selected endpoint-count parity formula plus controlled weak-pairing criterion; author TeX equation (21)</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <aside class="logic-note"><h3>The normal metal is not yet the Majorana wire</h3><p>Odd Fermi-point parity in the gapless normal Hamiltonian does not itself supply boundary Majoranas. The route reaches boundary modes only after gap opening and only through the stated bulk–boundary criterion. <code>opposite_endpoint_pfaffian_signs_force_negative_majorana_sign</code> and <code>odd_weak_pairing_count_difference_forces_negative_sign</code> check concrete consequences of the printed sign formulas.</p></aside>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Endpoint formula and weak-pairing criterion</span><span class="status approximation">deferred factorization + controlled reduction</span></div><p>The calculations first expose their selected endpoint-sign and endpoint-count formula packages. The checked result theorems then propagate the exact outputs of the supplied Pfaffian factorization and weak-pairing calculation while preserving the nondegeneracy, weak-pairing, gap-opening, and boundary-criterion premises.</p><span class="source-anchor"><code>pfaffian_calculation_retains_scalar_formula_package</code> · <code>weak_pairing_calculation_retains_scalar_formula_package</code> · <code>quadratic_chain_majorana_number_is_fixed_by_endpoint_pfaffians</code> · <code>odd_fermi_point_parity_with_gap_opening_gives_majorana_wire</code> · author TeX equations (15)–(21)</span></div>
+      </section>
+
+      <section id="josephson">
+        <div class="section-head"><span class="section-number">07</span><h2>The 4π effect belongs to a retained parity branch, not to the energy as a whole</h2></div>
+        <p class="lead">The proposed test depends on the phase-cycle chain, not on the Pfaffian chain. Its setup places the finite Majorana wire in a junction between superconducting leads and assumes that the transported quasiparticle remains localized. That branch-retention condition is essential.</p>
+
+        <p>The supplied calculation follows both parity branches. A 2π phase advance exchanges them. A second 2π advance returns either the even or the odd branch, so each fixed-parity branch closes only after 4π. Accordingly, the current followed at fixed parity is not 2π-periodic and has period 4π.</p>
+
+        <div class="equation" id="eq-josephson-current">
+          localized parity branch + 2π phase advance
+          → branch exchange,
+          <br>
+          two successive 2π advances → return of each parity branch,
+          <br>
+          fixed-parity current: not 2π-periodic, period 4π.
+          <span class="condition">conditional branch calculation in the proposed Majorana-wire junction</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>The energy statement is deliberately different. The Josephson energy is two-valued and 2π-periodic. Finite end-mode tunneling sets an avoided crossing. Thus “the Josephson effect is 4π-periodic” is too coarse for the formalization: the 4π period is assigned to the fixed-parity current and branch return, while the complete two-branch energy retains 2π periodicity.</p>
+
+        <div class="equation" id="eq-josephson-energy">
+          Josephson energy: two-valued and 2π-periodic,
+          <br>
+          finite-length avoided crossing: set by end-mode tunneling,
+          <br>
+          fractional Josephson effect: conditional 4π fixed-parity response.
+          <span class="condition">current periodicity and energy periodicity are separate predicates</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <div class="scope-box"><h3>What the response does not prove</h3><p>The complete Josephson result includes two negations as part of its conclusion: physical realization of the selected junction is not established, and quantum-gate fault tolerance is not established. These are separate source-mapped open hypotheses consumed by the result step, not omissions to be filled by rhetoric.</p></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Qualified fractional Josephson test</span><span class="status open">author expectation + controlled response + open realization</span></div><p>The theorem returns branch exchange, even- and odd-branch 4π return, non-2π and 4π fixed-parity current statements, 2π two-valued energy, the tunneling-set avoided crossing, the fractional-response interpretation, and both open-scope negations.</p><span class="source-anchor"><code>localized_parity_branch_gives_qualified_four_pi_josephson_test</code> · author TeX lines 403–442 and 682–722, sections II and IV, Figure 4</span></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Kitaev-specific response provenance</span><span class="status deduction">source-sensitive Lean theorem</span></div><p>The raw relation derives the finite-chain result and adiabatic parity cycle before constructing the localized junction branch and executing the Josephson calculation. A checked intermediate exposes electron transfer, retained localization, the two-valued energy, and its avoided crossing. The relation also retains the unestablished material and gate-realization claims. The resulting source-sensitive explanation cannot be inferred from the common four-pi response alone.</p><span class="source-anchor"><code>kitaev_source_derivation_establishes_phase_cycle_result</code> · <code>kitaev_source_derivation_exposes_phase_transfer_and_two_valued_energy</code> · <code>kitaev_source_derivation_makes_shared_fractional_josephson_route_applicable</code> · <code>kitaev_source_derivation_realizes_source_structural_fractional_josephson_explanation</code> · author TeX lines 69–73, 403–442, 682–722, and 793–794</span></div>
+      </section>
+
+      <section id="synthesis">
+        <div class="section-head"><span class="section-number">08</span><h2>The main conclusion is a conjunction, not a claim that one route proves all the others</h2></div>
+        <p class="lead">The complete scoped result contains eight components: the exact special-point doublet, boundary-phase classification, finite-size splitting, parity-resolved phase cycle, Majorana-number diagnostic, endpoint Pfaffian formula, weak-pairing criterion, and qualified Josephson test. Its theorem receives independent local setups and calculation contracts, then reconstructs each downstream composite setup from the certified result that precedes it.</p>
+
+        <div class="equation" id="eq-complete">
+          exact special point
+          + boundary classification
+          + finite-size splitting
+          + parity cycle
+          <br>
+          + Majorana number
+          + Pfaffian formula
+          + weak-pairing criterion
+          + qualified Josephson test
+          <br>
+          → complete scoped result.
+          <span class="condition">direct all-route conjunction; qualifications and open negations remain inside the result</span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <p>The synthesis therefore has a precise reading. It says that all eight results follow when independent local hypotheses and calculations are supplied and the staged outputs are threaded through the routes. It does not say that exact solvability proves the general phase, that the bulk invariant proves the finite-size estimate, or that the response calculation establishes a material platform.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Complete scoped Majorana-wire assessment</span><span class="status deduction">eight results + explicit open premises</span></div><p>The final theorem composes every paper-local route and keeps physical realization and fault tolerance explicitly open.</p><span class="source-anchor"><code>independent_routes_establish_complete_scoped_result</code> · complete author manuscript</span></div>
+      </section>
+
+      <section id="shared">
+        <div class="section-head"><span class="section-number">09</span><h2>Two reusable models preserve the boundary and response semantics</h2></div>
+        <p class="lead">The paper supplies two bridges into shared framework vocabularies. The first extracts the general boundary-phase route as a boundary-Majorana model. It retains the selected superconducting and trivial phases, bulk gaps, interface, boundary equation, localization, zero energy, and self-conjugacy. The resulting theory–model interpretation selects the general open chain and transfers each shared claim to both theory and world semantics.</p>
+
+        <div class="equation" id="eq-shared-boundary">
+          paper-local gapped phase setup
+          + bulk phase calculation
+          + boundary-mode calculation
+          <br>
+          → established shared boundary Majorana mode,
+          <br>
+          explicit theory/model/world interpretation
+          → grounded result and claim-by-claim transfer.
+          <span class="condition">the adapter retains the exact paper predicates rather than replacing them</span>
+          <span class="eqno">(12)</span>
+        </div>
+
+        <p>The second bridge extracts the Josephson route as a parity-resolved fractional-response model. It retains two physically distinct opposite-parity sectors, the localization condition, 2π exchange, 4π return, and the fixed-sector current response. Grounding additionally requires that the selected junction uses the finite Majorana wire. It does not discharge the paper's separate negation of established material realization.</p>
+
+        <div class="equation" id="eq-shared-response">
+          two opposite-parity sectors
+          + retained localized branch
+          + 2π sector exchange
+          + 4π sector return
+          + fixed-sector current calculation
+          <br>
+          → shared parity-resolved fractional response,
+          <br>
+          junction represented as using the finite Majorana wire
+          → grounded response and claim-by-claim transfer.
+          <span class="condition">model grounding is explicit and remains distinct from demonstrated material realization</span>
+          <span class="eqno">(13)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Grounded shared boundary and Josephson models</span><span class="status deduction">paper-local results + explicit interpretations</span></div><p>The boundary adapter first exposes the direct inhabited mode; both adapters then make every shared semantic claim recoverable in the corresponding theory and selected world while preserving the original route conditions.</p><span class="source-anchor"><code>boundary_phase_result_exhibits_nonvacuous_shared_boundary_majorana</code> · <code>boundary_phase_result_establishes_grounded_shared_boundary_majorana</code> · <code>grounded_boundary_phase_transfers_every_shared_majorana_claim</code> · <code>local_josephson_result_establishes_grounded_shared_response</code> · <code>grounded_kitaev_response_transfers_every_shared_claim</code></span></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Direct shared fractional-response theorem</span><span class="status deduction">paper result consumed</span></div><p>The local Josephson result also establishes the inhabited shared endpoint: the superconducting junction, opposite-parity sectors, localized branch retention, two-pi return and exchange, both four-pi returns, non-two-pi and four-pi fixed-parity current facts, and fractional-effect interpretation hold together after the route contracts are consumed.</p><span class="source-anchor"><code>local_josephson_result_exhibits_nonvacuous_shared_fractional_response</code></span></div>
+      </section>
+
+      <section id="actual-operators">
+        <div class="section-head"><span class="section-number">10</span><h2>Canonical operators connect the end-mode Hamiltonian to parity</h2></div>
+        <p>The finite operator refinement computes adjoints, products, occupation parity, and energy residuals from the same creation and annihilation matrices. Canonical anticommutation is an explicit physical representation condition; neither an operator name nor a phase label supplies it.</p>
+        <div class="equation" id="eq-actual-fermion-majorana">
+          a^2 = 0; {a, a_dag} = 1.<br>
+          c1 = a + a_dag; c2 = -i (a - a_dag).<br>
+          c1_dag = c1; c2_dag = c2; c1^2 = c2^2 = 1; {c1,c2} = 0.<br>
+          P = -i c1 c2 = 1 - 2 a_dag a; P^2 = 1; P c_j P = -c_j.<br>
+          <span class="condition">finite canonical Fock algebra; localization remains a separate physical input</span>
+        </div>
+        <p>The first identities are deductions from the canonical algebra. The two actual, nonzero parity projectors are complementary orthogonal projectors. The effective Hamiltonian preserves pair parity while splitting its two sectors, so parity conservation does not make either end operator an exact zero mode at nonzero coupling.</p>
+        <div class="equation" id="eq-actual-finite-pair-parity">
+          H_t = (i t/2) c1 c2 = t (N - 1/2) = -(t/2) P.<br>
+          Pi_plus = (1 + P)/2 != 0; Pi_minus = (1 - P)/2 != 0.<br>
+          H_t Pi_plus = -(t/2) Pi_plus; H_t Pi_minus = (t/2) Pi_minus.<br>
+          [H_t,P] = 0; [H_t,c1] = -i t c2; [H_t,c2] = i t c1.<br>
+          Nonzero t prevents exact zero modes despite parity conservation.<br>
+          <span class="condition">P is pair occupation parity; the full wire parity needs the source's bulk factor.</span>
+        </div>
+        <p>The paper adapter binds both selected end operators and the finite-chain zero-energy predicates to these actual matrices and ties the signed coupling to the selected source readout. The exponential dependence on length, validity of the effective reduction, bulk gap, and spatial localization retain their own source hypotheses. The algebra does not derive an adiabatic phase-cycle law.</p>
+        <p>An independent two-site Fock-space consumer uses hopping and pairing w = Delta = 2 and mu = 0. Its uncoupled end operators commute with the solvable Hamiltonian. Adding an end coupling 3/5 gives checked even and odd kets with energies -23/10 and -17/10; their unnormalized squared norms are both two. The coupling preserves parity but gives nonzero end-operator commutators. This is a finite solvable-point test, not a long-chain limit or a bulk topological classification.</p>
+        <span class="source-anchor"><code>canonical_electron_algebra_derives_kitaev_majorana_relations</code> ; <code>actual_end_pair_derives_paper_self_conjugacy_and_parity</code> ; <code>nonzero_finite_end_coupling_rejects_exact_paper_zero_modes</code></span>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-special" data-concept-definition><h3>Exactly solvable point</h3><p>The open finite-chain parameter choice |Δ| = w &gt; 0 and μ = 0 where bulk Majoranas pair across sites and the end-mode doublet is exactly degenerate.</p><span class="source-anchor"><code>ExactSpecialPointSetup</code></span></article>
+          <article class="concept-entry" id="concept-majorana-mode" data-concept-definition><h3>Boundary Majorana mode</h3><p>A selected self-conjugate zero-energy mode that solves the boundary equation, is localized at an end, and remains unpaired in the Majorana Hamiltonian.</p><span class="source-anchor"><code>BoundaryPhaseResult</code></span></article>
+          <article class="concept-entry" id="concept-phase" data-concept-definition><h3>Trivial and Majorana phases</h3><p>Two selected gapped domains: the trivial phase has no end modes, while the superconducting Majorana phase carries localized unpaired boundary modes.</p><span class="source-anchor"><code>BoundaryPhaseSetup</code></span></article>
+          <article class="concept-entry" id="concept-splitting" data-concept-definition><h3>Finite-size splitting</h3><p>The even–odd energy difference generated by exponentially small coupling between the two end modes in a long finite chain.</p><span class="source-anchor"><code>FiniteSizeResult</code></span></article>
+          <article class="concept-entry" id="concept-cycle" data-concept-definition><h3>Parity-resolved phase cycle</h3><p>An adiabatic closed 2π superconducting phase cycle that returns the physical Hamiltonian, acts differently on even and odd states, and is interpreted as transferring an electron.</p><span class="source-anchor"><code>PhaseCycleResult</code></span></article>
+          <article class="concept-entry" id="concept-number" data-concept-definition><h3>Majorana number</h3><p>The selected positive-or-negative Z<sub>2</sub> bulk invariant, multiplicative under stacking and diagnosed here by periodic-chain ground-state parity.</p><span class="source-anchor"><code>MajoranaNumberResult</code></span></article>
+          <article class="concept-entry" id="concept-pfaffian" data-concept-definition><h3>Endpoint Pfaffian formula</h3><p>In the nondegenerate quadratic regime, the product of the Pfaffian signs at momenta zero and π that determines the Majorana number after positive paired-momentum factors are removed.</p><span class="source-anchor"><code>PfaffianResult</code></span></article>
+          <article class="concept-entry" id="concept-fermi" data-concept-definition><h3>Odd Fermi-point criterion</h3><p>The weak-pairing reduction from odd half-zone normal-state Fermi-point parity to a negative Majorana number, conditional on superconducting gap opening.</p><span class="source-anchor"><code>WeakPairingResult</code></span></article>
+          <article class="concept-entry" id="concept-josephson" data-concept-definition><h3>Parity-resolved fractional Josephson response</h3><p>A localized branch exchanges after 2π, returns after 4π, and carries a 4π-periodic fixed-parity current even though the two-valued energy is 2π-periodic.</p><span class="source-anchor"><code>JosephsonTestResult</code></span></article>
+          <article class="concept-entry" id="concept-avoided" data-concept-definition><h3>Finite-length avoided crossing</h3><p>The junction energy crossing whose scale is set by end-mode tunneling in the selected finite wire.</p><span class="source-anchor"><code>avoidedCrossingSetByEndTunneling</code></span></article>
+          <article class="concept-entry" id="concept-open" data-concept-definition><h3>Open realization scope</h3><p>The explicit source-mapped statements that neither physical realization of the selected junction nor fault-tolerant quantum-gate operation has been established.</p><span class="source-anchor"><code>physicalRealizationOpenScope</code> · <code>quantumGateFaultToleranceOpenScope</code></span></article>
+          <article class="concept-entry" id="concept-complete" data-concept-definition><h3>Complete scoped result</h3><p>The conjunction of all eight substantive paper-local outputs, including their approximations, interpretations, deferred calculation, and open negations.</p><span class="source-anchor"><code>CompleteScopedResult</code></span></article>
+          <article class="concept-entry" id="concept-shared-boundary" data-concept-definition><h3>Shared boundary-Majorana model</h3><p>The reusable interface that preserves the paper-local phase, gap, interface, boundary-equation, localization, zero-energy, and self-conjugacy semantics.</p><span class="source-anchor"><code>toBoundaryMajoranaModeContext</code></span></article>
+          <article class="concept-entry" id="concept-shared-response" data-concept-definition><h3>Shared parity-resolved response model</h3><p>The reusable interface that preserves sector distinction, branch retention, 2π exchange, 4π return, and fixed-sector current response.</p><span class="source-anchor"><code>toParityResolvedFractionalJosephsonContext</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, non-implications, and provenance</h2></div>
+        <p>The source map declares nine routes, thirty-three claims, and thirty-three sourced steps. Coverage assigns paper-local semantics to every atom and certifies every route. The exact special point, boundary phase, and Majorana number are independent roots; the remaining substantive routes declare their dependencies exactly as shown below. Calculation contracts remain independent hypotheses, while finite-chain, phase-cycle, Pfaffian, weak-pairing, and Josephson setups are reconstructed from local premises plus certified predecessor outputs.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependency</th><th>Declared output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Exact special point</td><td>—</td><td>Parity-distinguished exact boundary doublet</td><td><span class="status paper-derivation">exact pairing calculation</span></td></tr>
+          <tr><td>Boundary phase</td><td>—</td><td>Bulk/root formula package + trivial/Majorana phase classification and end modes</td><td><span class="status approximation">controlled boundary setup</span></td></tr>
+          <tr><td>Finite chain</td><td>Boundary phase</td><td>Exponential-tunneling package + non-exact degeneracy and interaction stability</td><td><span class="status approximation">controlled tunneling</span></td></tr>
+          <tr><td>Phase cycle</td><td>Finite chain</td><td>Parity-eigenvalue package + closed-cycle action and electron transfer</td><td><span class="status interpretation">interpretive inference</span></td></tr>
+          <tr><td>Majorana number</td><td>—</td><td>Loop-parity package + stacking law and diagnostic</td><td><span class="status principle">physical setup + derivation</span></td></tr>
+          <tr><td>Pfaffian invariant</td><td>Majorana number</td><td>Endpoint-Pfaffian sign package and result</td><td><span class="status deferred">deferred calculation</span></td></tr>
+          <tr><td>Weak-pairing criterion</td><td>Pfaffian invariant</td><td>Endpoint-count parity package + negative invariant and modes after gap opening</td><td><span class="status approximation">controlled weak pairing</span></td></tr>
+          <tr><td>Josephson test</td><td>Phase cycle</td><td>Qualified parity-resolved fractional response</td><td><span class="status open">expectation + open obligation</span></td></tr>
+          <tr><td>Complete scoped result</td><td>All eight routes</td><td>Full paper-local conjunction</td><td><span class="status deduction">direct scoped synthesis</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Exact special point · <code>exact_special_point_route_is_semantically_realized</code></summary><div>Certifies the selected solvable chain, inter-site pairing, both localized unpaired end modes, the orthogonal parity doublet, and exact degeneracy.</div></details>
+        <details><summary>Boundary phase · <code>boundary_phase_route_is_semantically_realized</code></summary><div>Retains the bulk/root formula package, then certifies both root problems, absence in the trivial phase, Majorana end modes in the nontrivial phase, and the bulk-algebra/non-equivalence distinction.</div></details>
+        <details><summary>Finite chain · <code>finite_chain_route_is_semantically_realized</code></summary><div>Consumes the boundary result, retains the exponential-tunneling package, and certifies effective end coupling, parity splitting, non-exact degeneracy, and interaction stability.</div></details>
+        <details><summary>Phase cycle · <code>phase_cycle_route_is_semantically_realized</code></summary><div>Consumes the finite-chain route, retains the +1/−1 cycle package, and certifies the closed physical Hamiltonian, sign change, parity actions, and electron-transfer interpretation.</div></details>
+        <details><summary>Majorana number · <code>majorana_number_route_is_semantically_realized</code></summary><div>Retains the loop-parity formula, then certifies the invariant setup, multiplicative stacking law, loop reconnection relation, and closed-loop parity diagnostic.</div></details>
+        <details><summary>Pfaffian invariant · <code>pfaffian_invariant_route_is_semantically_realized</code></summary><div>Consumes the invariant route, retains the endpoint-sign package, and certifies the ground-parity Pfaffian relation, positive paired factors, and endpoint formula.</div></details>
+        <details><summary>Weak pairing · <code>weak_pairing_criterion_route_is_semantically_realized</code></summary><div>Consumes the Pfaffian route, retains the endpoint-count parity package, and certifies the reduction, negative invariant, superconducting gap, and both boundary modes.</div></details>
+        <details><summary>Josephson test · <code>josephson_test_route_is_semantically_realized</code></summary><div>Consumes the phase-cycle chain and certifies all current, energy, branch, avoided-crossing, fractional-response, and open-scope statements.</div></details>
+        <details><summary>Complete result · <code>complete_scoped_result_route_is_semantically_realized</code></summary><div>Certifies the exact conjunction after obtaining semantic certificates for every direct dependency.</div></details>
+
+        <h3>Five formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>A named Majorana-wire output</td><td>The printed spectrum, roots, tunneling, cycle, loop, Pfaffian, and weak-pairing formulas</td><td><code>named_majorana_wire_output_does_not_supply_printed_scalar_formulas</code></td></tr>
+          <tr><td>A bulk gap</td><td>Exact ground-state degeneracy in a generic finite chain</td><td><code>a_bulk_gap_does_not_force_exact_finite_chain_degeneracy</code></td></tr>
+          <tr><td>The same bulk algebra after a Majorana shift</td><td>Physical equivalence of boundary phases</td><td><code>an_algebra_shift_does_not_establish_physical_boundary_equivalence</code></td></tr>
+          <tr><td>Odd normal-state Fermi-point parity without gap opening</td><td>Localized unpaired boundary modes</td><td><code>odd_normal_fermi_point_parity_without_gap_opening_does_not_supply_boundary_modes</code></td></tr>
+          <tr><td>A conditional Josephson signature</td><td>An established material realization</td><td><code>a_conditional_josephson_signature_does_not_establish_a_material_realization</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Value-level countermodel boundary</h3><p>The witnesses retain positive bulk and chain scales, finite tunneling and splitting, unequal on-site and shifted boundary-mode counts, odd normal-state endpoint parity with zero pairing and gap opening, and two parity branches with a two-pi local energy and four-pi branch current. A proposed signature can remain unvalidated. These non-implications therefore do not rely on truth-value labels.</p></div>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify graph structure. <code>routes_have_exact_predecessor_graph</code>, <code>calculation_contracts_are_independent_hypotheses</code>, <code>dependent_setup_steps_name_certified_outputs</code>, <code>josephson_open_obligations_are_independent_hypotheses</code>, <code>formula_packages_are_retained_from_exact_stage_inputs</code>, <code>result_steps_apply_selected_setups_contracts_and_scope</code>, <code>complete_step_applies_exact_route_outputs</code>, and <code>dependent_routes_consume_certified_predecessor_outputs</code> certify the setup/formula/result boundary. <code>every_source_claim_has_semantics</code> covers all thirty-three claims, <code>all_routes_are_semantically_realizable</code> constructs the route list from raw inputs, and <code>route_semantic_realization_is_exhaustive</code> covers all nine routes. <code>finite_result_retains_controlled_approximation_status</code>, <code>cycle_result_retains_interpretive_status</code>, <code>pfaffian_result_retains_deferred_calculation_status</code>, and <code>josephson_result_retains_expectation_and_open_scope</code> preserve the decisive epistemic distinctions.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>A. Kitaev, <em>Unpaired Majorana Fermions in Quantum Wires</em>, arXiv:cond-mat/0010440v1 (27 October 2000), published in Physics-Uspekhi 44 (2001).</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (55)</h3>
+            <p class="identifier-run"><code>majorana_phase_roots_are_inside_unit_disk</code><span aria-hidden="true"> · </span><code>opposite_endpoint_pfaffian_signs_force_negative_majorana_sign</code><span aria-hidden="true"> · </span><code>odd_weak_pairing_count_difference_forces_negative_sign</code><span aria-hidden="true"> · </span><code>named_majorana_wire_output_does_not_supply_printed_scalar_formulas</code><span aria-hidden="true"> · </span><code>exact_special_point_has_parity_distinguished_boundary_doublet</code><span aria-hidden="true"> · </span><code>boundary_calculation_retains_scalar_formula_package</code><span aria-hidden="true"> · </span><code>boundary_root_calculation_distinguishes_the_two_gapped_phases</code><span aria-hidden="true"> · </span><code>boundary_majorana_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>boundary_phase_setup_realizes_boundary_majorana_grounding_setup</code><span aria-hidden="true"> · </span><code>boundary_phase_result_realizes_shared_interface_setup</code><span aria-hidden="true"> · </span><code>boundary_majorana_grounding_setup_realizes_shared_selected_setup</code><span aria-hidden="true"> · </span><code>boundary_phase_result_realizes_shared_selected_setup</code><span aria-hidden="true"> · </span><code>boundary_phase_result_realizes_shared_bulk_calculation</code><span aria-hidden="true"> · </span><code>boundary_phase_result_realizes_shared_boundary_calculation</code><span aria-hidden="true"> · </span><code>boundary_phase_result_makes_shared_route_applicable</code><span aria-hidden="true"> · </span><code>boundary_phase_result_establishes_shared_boundary_majorana</code><span aria-hidden="true"> · </span><code>boundary_phase_result_exhibits_nonvacuous_shared_boundary_majorana</code><span aria-hidden="true"> · </span><code>boundary_phase_result_realizes_structural_boundary_majorana_explanation</code><span aria-hidden="true"> · </span><code>boundary_root_inputs_realize_source_structural_boundary_majorana_explanation</code><span aria-hidden="true"> · </span><code>boundary_majorana_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>boundary_phase_result_establishes_grounded_shared_boundary_majorana</code><span aria-hidden="true"> · </span><code>grounded_boundary_phase_transfers_every_shared_majorana_claim</code><span aria-hidden="true"> · </span><code>finite_size_calculation_retains_scalar_formula_package</code><span aria-hidden="true"> · </span><code>finite_chain_has_exponentially_split_not_exactly_degenerate_states</code><span aria-hidden="true"> · </span><code>phase_cycle_calculation_retains_scalar_formula_package</code><span aria-hidden="true"> · </span><code>two_pi_phase_cycle_acts_by_the_ground_state_parity</code><span aria-hidden="true"> · </span><code>loop_calculation_retains_scalar_formula_package</code><span aria-hidden="true"> · </span><code>loop_reconnection_exposes_the_majorana_number</code><span aria-hidden="true"> · </span><code>pfaffian_calculation_retains_scalar_formula_package</code><span aria-hidden="true"> · </span><code>quadratic_chain_majorana_number_is_fixed_by_endpoint_pfaffians</code><span aria-hidden="true"> · </span><code>weak_pairing_calculation_retains_scalar_formula_package</code><span aria-hidden="true"> · </span><code>odd_fermi_point_parity_with_gap_opening_gives_majorana_wire</code><span aria-hidden="true"> · </span><code>localized_parity_branch_gives_qualified_four_pi_josephson_test</code><span aria-hidden="true"> · </span><code>parity_resolved_josephson_model_retains_exact_paper_semantics</code><span aria-hidden="true"> · </span><code>kitaev_inputs_realize_selected_fractional_josephson_setup</code><span aria-hidden="true"> · </span><code>kitaev_source_derivation_establishes_phase_cycle_result</code><span aria-hidden="true"> · </span><code>kitaev_source_derivation_exposes_phase_transfer_and_two_valued_energy</code><span aria-hidden="true"> · </span><code>kitaev_source_derivation_makes_shared_fractional_josephson_route_applicable</code><span aria-hidden="true"> · </span><code>kitaev_source_derivation_realizes_source_structural_fractional_josephson_explanation</code><span aria-hidden="true"> · </span><code>local_josephson_result_establishes_shared_fractional_response</code><span aria-hidden="true"> · </span><code>local_josephson_result_exhibits_nonvacuous_shared_fractional_response</code><span aria-hidden="true"> · </span><code>local_josephson_result_realizes_structural_fractional_josephson_explanation</code><span aria-hidden="true"> · </span><code>kitaev_fractional_josephson_model_inputs_establish_grounding</code><span aria-hidden="true"> · </span><code>local_josephson_result_establishes_grounded_shared_response</code><span aria-hidden="true"> · </span><code>grounded_kitaev_response_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>established_routes_establish_complete_scoped_result</code><span aria-hidden="true"> · </span><code>independent_routes_establish_complete_scoped_result</code><span aria-hidden="true"> · </span><code>a_bulk_gap_does_not_force_exact_finite_chain_degeneracy</code><span aria-hidden="true"> · </span><code>an_algebra_shift_does_not_establish_physical_boundary_equivalence</code><span aria-hidden="true"> · </span><code>odd_normal_fermi_point_parity_without_gap_opening_does_not_supply_boundary_modes</code><span aria-hidden="true"> · </span><code>a_conditional_josephson_signature_does_not_establish_a_material_realization</code><span aria-hidden="true"> · </span><code>canonical_electron_algebra_derives_kitaev_majorana_relations</code><span aria-hidden="true"> · </span><code>actual_end_pair_derives_paper_self_conjugacy_and_parity</code><span aria-hidden="true"> · </span><code>finite_end_coupling_has_the_source_number_hamiltonian</code><span aria-hidden="true"> · </span><code>nonzero_finite_end_coupling_rejects_exact_paper_zero_modes</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-sensitive derivation vocabulary (4)</h3>
+            <p class="identifier-run"><code>gappedOpenChainBoundaryRootsAndUnpairedEndMode</code><span aria-hidden="true"> · </span><code>kitaevBoundaryMajoranaDerivationObtains</code><span aria-hidden="true"> · </span><code>finiteMajoranaWireParityCycleAndLocalizedJosephsonBranch</code><span aria-hidden="true"> · </span><code>kitaevFractionalJosephsonDerivationObtains</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (12)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>exact_special_point_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>boundary_phase_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>finite_chain_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>phase_cycle_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>majorana_number_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>pfaffian_invariant_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>weak_pairing_criterion_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>josephson_test_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_scoped_result_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (15)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>calculation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>dependent_setup_steps_name_certified_outputs</code><span aria-hidden="true"> · </span><code>josephson_open_obligations_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>formula_packages_are_retained_from_exact_stage_inputs</code><span aria-hidden="true"> · </span><code>result_steps_apply_selected_setups_contracts_and_scope</code><span aria-hidden="true"> · </span><code>complete_step_applies_exact_route_outputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>finite_result_retains_controlled_approximation_status</code><span aria-hidden="true"> · </span><code>cycle_result_retains_interpretive_status</code><span aria-hidden="true"> · </span><code>pfaffian_result_retains_deferred_calculation_status</code><span aria-hidden="true"> · </span><code>josephson_result_retains_expectation_and_open_scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (33)</h3>
+            <p class="identifier-run"><code>specialPointSetup</code><span aria-hidden="true"> · </span><code>specialPointCalculation</code><span aria-hidden="true"> · </span><code>exactBoundaryDoublet</code><span aria-hidden="true"> · </span><code>boundaryPhaseSetup</code><span aria-hidden="true"> · </span><code>boundaryRootCalculation</code><span aria-hidden="true"> · </span><code>boundaryFormulaPackage</code><span aria-hidden="true"> · </span><code>boundaryPhaseClassification</code><span aria-hidden="true"> · </span><code>finiteChainSetup</code><span aria-hidden="true"> · </span><code>finiteSizeTunnelingCalculation</code><span aria-hidden="true"> · </span><code>finiteSizeFormulaPackage</code><span aria-hidden="true"> · </span><code>exponentialFiniteSizeSplitting</code><span aria-hidden="true"> · </span><code>phaseCycleSetup</code><span aria-hidden="true"> · </span><code>phaseCycleCalculation</code><span aria-hidden="true"> · </span><code>phaseCycleFormulaPackage</code><span aria-hidden="true"> · </span><code>parityResolvedPhaseCycle</code><span aria-hidden="true"> · </span><code>majoranaNumberSetup</code><span aria-hidden="true"> · </span><code>loopReconnectionCalculation</code><span aria-hidden="true"> · </span><code>loopFormulaPackage</code><span aria-hidden="true"> · </span><code>loopParityDiagnostic</code><span aria-hidden="true"> · </span><code>pfaffianSetup</code><span aria-hidden="true"> · </span><code>pfaffianCalculation</code><span aria-hidden="true"> · </span><code>pfaffianFormulaPackage</code><span aria-hidden="true"> · </span><code>endpointPfaffianFormula</code><span aria-hidden="true"> · </span><code>weakPairingSetup</code><span aria-hidden="true"> · </span><code>weakPairingCalculation</code><span aria-hidden="true"> · </span><code>weakPairingFormulaPackage</code><span aria-hidden="true"> · </span><code>oddFermiPointCriterion</code><span aria-hidden="true"> · </span><code>josephsonSetup</code><span aria-hidden="true"> · </span><code>josephsonCalculation</code><span aria-hidden="true"> · </span><code>physicalRealizationOpenScope</code><span aria-hidden="true"> · </span><code>quantumGateFaultToleranceOpenScope</code><span aria-hidden="true"> · </span><code>qualifiedJosephsonTest</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (33)</h3>
+            <p class="identifier-run"><code>specialSetup</code><span aria-hidden="true"> · </span><code>specialCalculation</code><span aria-hidden="true"> · </span><code>specialResult</code><span aria-hidden="true"> · </span><code>boundarySetup</code><span aria-hidden="true"> · </span><code>boundaryCalculation</code><span aria-hidden="true"> · </span><code>boundaryFormula</code><span aria-hidden="true"> · </span><code>boundaryResult</code><span aria-hidden="true"> · </span><code>finiteSetup</code><span aria-hidden="true"> · </span><code>finiteCalculation</code><span aria-hidden="true"> · </span><code>finiteFormula</code><span aria-hidden="true"> · </span><code>finiteResult</code><span aria-hidden="true"> · </span><code>cycleSetup</code><span aria-hidden="true"> · </span><code>cycleCalculation</code><span aria-hidden="true"> · </span><code>cycleFormula</code><span aria-hidden="true"> · </span><code>cycleResult</code><span aria-hidden="true"> · </span><code>numberSetup</code><span aria-hidden="true"> · </span><code>numberCalculation</code><span aria-hidden="true"> · </span><code>loopFormula</code><span aria-hidden="true"> · </span><code>numberResult</code><span aria-hidden="true"> · </span><code>pfaffianSetup</code><span aria-hidden="true"> · </span><code>pfaffianCalculation</code><span aria-hidden="true"> · </span><code>pfaffianFormula</code><span aria-hidden="true"> · </span><code>pfaffianResult</code><span aria-hidden="true"> · </span><code>weakSetup</code><span aria-hidden="true"> · </span><code>weakCalculation</code><span aria-hidden="true"> · </span><code>weakFormula</code><span aria-hidden="true"> · </span><code>weakResult</code><span aria-hidden="true"> · </span><code>josephsonSetup</code><span aria-hidden="true"> · </span><code>josephsonCalculation</code><span aria-hidden="true"> · </span><code>realizationOpen</code><span aria-hidden="true"> · </span><code>faultToleranceOpen</code><span aria-hidden="true"> · </span><code>josephsonResult</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (33)</h3>
+            <p class="identifier-run"><code>stateSpecialSetup</code><span aria-hidden="true"> · </span><code>supplySpecialCalculation</code><span aria-hidden="true"> · </span><code>deriveSpecialResult</code><span aria-hidden="true"> · </span><code>stateBoundarySetup</code><span aria-hidden="true"> · </span><code>supplyBoundaryCalculation</code><span aria-hidden="true"> · </span><code>retainBoundaryFormula</code><span aria-hidden="true"> · </span><code>deriveBoundaryResult</code><span aria-hidden="true"> · </span><code>stateFiniteSetup</code><span aria-hidden="true"> · </span><code>supplyFiniteCalculation</code><span aria-hidden="true"> · </span><code>retainFiniteFormula</code><span aria-hidden="true"> · </span><code>deriveFiniteResult</code><span aria-hidden="true"> · </span><code>stateCycleSetup</code><span aria-hidden="true"> · </span><code>supplyCycleCalculation</code><span aria-hidden="true"> · </span><code>retainCycleFormula</code><span aria-hidden="true"> · </span><code>deriveCycleResult</code><span aria-hidden="true"> · </span><code>stateNumberSetup</code><span aria-hidden="true"> · </span><code>supplyNumberCalculation</code><span aria-hidden="true"> · </span><code>retainLoopFormula</code><span aria-hidden="true"> · </span><code>deriveNumberResult</code><span aria-hidden="true"> · </span><code>statePfaffianSetup</code><span aria-hidden="true"> · </span><code>supplyPfaffianCalculation</code><span aria-hidden="true"> · </span><code>retainPfaffianFormula</code><span aria-hidden="true"> · </span><code>derivePfaffianResult</code><span aria-hidden="true"> · </span><code>stateWeakSetup</code><span aria-hidden="true"> · </span><code>supplyWeakCalculation</code><span aria-hidden="true"> · </span><code>retainWeakFormula</code><span aria-hidden="true"> · </span><code>deriveWeakResult</code><span aria-hidden="true"> · </span><code>stateJosephsonSetup</code><span aria-hidden="true"> · </span><code>supplyJosephsonCalculation</code><span aria-hidden="true"> · </span><code>retainRealizationOpen</code><span aria-hidden="true"> · </span><code>retainFaultToleranceOpen</code><span aria-hidden="true"> · </span><code>deriveJosephsonResult</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (9)</h3>
+            <p class="identifier-run"><code>exactSpecialPoint</code><span aria-hidden="true"> · </span><code>boundaryPhase</code><span aria-hidden="true"> · </span><code>finiteChain</code><span aria-hidden="true"> · </span><code>phaseCycle</code><span aria-hidden="true"> · </span><code>majoranaNumber</code><span aria-hidden="true"> · </span><code>pfaffianInvariant</code><span aria-hidden="true"> · </span><code>weakPairingCriterion</code><span aria-hidden="true"> · </span><code>josephsonTest</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (9)</h3>
+            <p class="identifier-run"><code>exactMajoranaPairing</code><span aria-hidden="true"> · </span><code>boundaryRootClassification</code><span aria-hidden="true"> · </span><code>finiteLengthTunneling</code><span aria-hidden="true"> · </span><code>adiabaticParityAction</code><span aria-hidden="true"> · </span><code>closedLoopParityDiagnostic</code><span aria-hidden="true"> · </span><code>quadraticPfaffianFormula</code><span aria-hidden="true"> · </span><code>weakPairingFermiSurfaceCriterion</code><span aria-hidden="true"> · </span><code>conditionalJosephsonResponse</code><span aria-hidden="true"> · </span><code>completePaperAssessment</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="exactSpecialPoint">
+        <h3 data-route-field="identifier"><code>exactSpecialPoint</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactMajoranaPairing</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSpecialSetup</code>, <code>supplySpecialCalculation</code>, <code>deriveSpecialResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>specialResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="boundaryPhase">
+        <h3 data-route-field="identifier"><code>boundaryPhase</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>boundaryRootClassification</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateBoundarySetup</code>, <code>supplyBoundaryCalculation</code>, <code>retainBoundaryFormula</code>, <code>deriveBoundaryResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>boundaryFormula</code>, <code>boundaryResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="finiteChain">
+        <h3 data-route-field="identifier"><code>finiteChain</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>finiteLengthTunneling</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>boundaryPhase</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFiniteSetup</code>, <code>supplyFiniteCalculation</code>, <code>retainFiniteFormula</code>, <code>deriveFiniteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>finiteFormula</code>, <code>finiteResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="phaseCycle">
+        <h3 data-route-field="identifier"><code>phaseCycle</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>adiabaticParityAction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>finiteChain</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCycleSetup</code>, <code>supplyCycleCalculation</code>, <code>retainCycleFormula</code>, <code>deriveCycleResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>cycleFormula</code>, <code>cycleResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="majoranaNumber">
+        <h3 data-route-field="identifier"><code>majoranaNumber</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>closedLoopParityDiagnostic</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateNumberSetup</code>, <code>supplyNumberCalculation</code>, <code>retainLoopFormula</code>, <code>deriveNumberResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>loopFormula</code>, <code>numberResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="pfaffianInvariant">
+        <h3 data-route-field="identifier"><code>pfaffianInvariant</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>quadraticPfaffianFormula</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>majoranaNumber</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePfaffianSetup</code>, <code>supplyPfaffianCalculation</code>, <code>retainPfaffianFormula</code>, <code>derivePfaffianResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>pfaffianFormula</code>, <code>pfaffianResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="weakPairingCriterion">
+        <h3 data-route-field="identifier"><code>weakPairingCriterion</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>weakPairingFermiSurfaceCriterion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>pfaffianInvariant</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateWeakSetup</code>, <code>supplyWeakCalculation</code>, <code>retainWeakFormula</code>, <code>deriveWeakResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>weakFormula</code>, <code>weakResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="josephsonTest">
+        <h3 data-route-field="identifier"><code>josephsonTest</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conditionalJosephsonResponse</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>phaseCycle</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateJosephsonSetup</code>, <code>supplyJosephsonCalculation</code>, <code>retainRealizationOpen</code>, <code>retainFaultToleranceOpen</code>, <code>deriveJosephsonResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>josephsonResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeScopedResult">
+        <h3 data-route-field="identifier"><code>completeScopedResult</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>exactSpecialPoint</code>, <code>boundaryPhase</code>, <code>finiteChain</code>, <code>phaseCycle</code>, <code>majoranaNumber</code>, <code>pfaffianInvariant</code>, <code>weakPairingCriterion</code>, <code>josephsonTest</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving nine routes, thirty-three claims, six retained scalar formula packages, three independent roots, independent calculation contracts, certified downstream setup reconstruction, exact versus exponentially split finite-chain statements, the parity-resolved phase cycle, the closed-loop and Pfaffian invariant routes, the gap-opening condition in weak pairing, the current/energy periodicity distinction, two shared semantic adapters, two source-mapped open realization statements, and five formal countermodels.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Kitaev2001.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Kitaev2001/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Kitaev2001/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-special","label":"Limit: exactly solvable point","terms":["exactly solvable point","solvable point","special-point doublet","exact special point"]},
+      {"target":"concept-majorana-mode","label":"Boundary: Majorana mode","terms":["boundary Majorana mode","Majorana end modes","unpaired end modes","localized zero modes","self-conjugate zero mode"]},
+      {"target":"concept-phase","label":"Phases: trivial and Majorana","terms":["trivial and Majorana phases","trivial phase","Majorana phase","boundary-phase classification"]},
+      {"target":"concept-splitting","label":"Finite chain: splitting","terms":["finite-size splitting","exponentially small splitting","exponentially split","end-mode coupling"]},
+      {"target":"concept-cycle","label":"Cycle: parity-resolved action","terms":["parity-resolved phase cycle","closed phase cycle","adiabatic phase cycle","electron transfer"]},
+      {"target":"concept-number","label":"Invariant: Majorana number","terms":["Majorana number","Z2 bulk invariant","closed-loop parity","loop-parity diagnostic"]},
+      {"target":"concept-pfaffian","label":"Invariant: endpoint Pfaffians","terms":["endpoint Pfaffian formula","Pfaffian formula","Pfaffian factorization","endpoint signs"]},
+      {"target":"concept-fermi","label":"Criterion: odd Fermi points","terms":["odd Fermi-point criterion","odd Fermi-point parity","half-zone Fermi-point parity","weak-pairing criterion"]},
+      {"target":"concept-josephson","label":"Response: fractional Josephson","terms":["parity-resolved fractional Josephson response","fractional Josephson effect","fixed-parity current","fixed-sector current"]},
+      {"target":"concept-avoided","label":"Finite response: avoided crossing","terms":["finite-length avoided crossing","avoided crossing"]},
+      {"target":"concept-open","label":"Scope: open realization","terms":["open realization scope","physical realization","fault-tolerant quantum-gate operation","fault tolerance"]},
+      {"target":"concept-complete","label":"Synthesis: complete scope","terms":["complete scoped result","complete scoped Majorana-wire assessment","all-route conjunction"]},
+      {"target":"concept-shared-boundary","label":"Semantics: boundary model","terms":["shared boundary-Majorana model","boundary-Majorana model","shared boundary Majorana mode"]},
+      {"target":"concept-shared-response","label":"Semantics: response model","terms":["shared parity-resolved response model","parity-resolved fractional-response model","shared parity-resolved fractional response"]},
+      {"target":"eq-special","label":"Equation 1: exact point","terms":["|Δ| = w","μ = 0","inter-site Majorana pairing","exact degeneracy"]},
+      {"target":"eq-boundary","label":"Equation 2: boundary roots","terms":["boundary-root calculation","boundary equation","zero energy","mode absence"]},
+      {"target":"eq-criterion","label":"Equation 3: bulk-boundary criterion","terms":["bulk–boundary criterion","negative Majorana number"]},
+      {"target":"eq-finite","label":"Equation 4: finite splitting","terms":["not exactly degenerate","parity-preserving interaction"]},
+      {"target":"eq-cycle","label":"Equation 5: phase cycle","terms":["Majorana signs change","physical Hamiltonian returns"]},
+      {"target":"eq-number","label":"Equation 6: loop invariant","terms":["multiply under stacking","loop reconnection"]},
+      {"target":"eq-pfaffian","label":"Equation 7: endpoint signs","terms":["sign Pf(0)","sign Pf(π)","non-endpoint momentum factors"]},
+      {"target":"eq-weak","label":"Equation 8: weak pairing","terms":["superconducting gap opening","gapless normal system"]},
+      {"target":"eq-josephson-current","label":"Equation 9: branch current","terms":["branch exchange","branch return","current period"]},
+      {"target":"eq-josephson-energy","label":"Equation 10: energy structure","terms":["two-valued energy","energy periodicity","tunneling-set avoided crossing"]},
+      {"target":"eq-complete","label":"Equation 11: scoped synthesis","terms":["direct all-route conjunction","eight substantive results"]},
+      {"target":"eq-shared-boundary","label":"Equation 12: boundary adapter","terms":["claim-by-claim transfer","general open chain"]},
+      {"target":"eq-shared-response","label":"Equation 13: response adapter","terms":["opposite-parity sectors","branch-retention condition","junction uses the finite Majorana wire"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

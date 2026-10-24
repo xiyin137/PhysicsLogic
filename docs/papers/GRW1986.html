@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Ghirardi, Rimini, and Weber's 1986 unified microscopic and macroscopic dynamics.">
+  <title>Unified Dynamics for Microscopic and Macroscopic Systems — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 062</span></div>
+      <p class="kicker">Formal reconstruction · Objective stochastic localization</p>
+      <h1>Unified Dynamics for Microscopic and Macroscopic Systems</h1>
+      <p class="subtitle">The logical anatomy of random localization, deterministic ensemble evolution and stochastic individual histories, coherence suppression, constituent amplification, parameter calibration, pointer reduction, small energy violation, and controlled classical recovery</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Gian Carlo Ghirardi, Alberto Rimini, and Tullio Weber</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.GRW1986</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">A modified evolution equation combines Hamiltonian motion with trace-preserving Gaussian localization events occurring at random times. Its nonselective density-operator evolution is a deterministic forward semigroup that preserves trace and can turn a pure statistical state into a mixed statistical state. The individual process is nevertheless stochastic and admits distinct possible final states; each realized transition selects one. For a free macroscopic particle, far-separated coherence is exponentially suppressed while position and momentum means follow classical behavior over a stated interval. Selective evolution supports trajectory tubes for long practical times, not arbitrary-time exact agreement. If every constituent localizes, constituent rates add and the center-of-mass equation acquires an amplified localization rate. Under a rigid-body approximation, internal and center-of-mass motion decouple and internal structure remains unaffected. A phenomenological parameter choice makes microscopic events rare and ineffective while making macroscopic suppression rapid and motion classically accurate over the scoped time. Applied to rapidly triggered pointer branches, amplification yields wave-packet reduction and a definite pointer record, though the exhaustive measurement analysis is deferred. The non-Hamiltonian term causes a small but nonzero secular energy increase. An approximate phase-space description obeys classical Liouville drift plus macroscopically small diffusion. The physical origin of spontaneous localization and interacting macroscopic calculations remain unsupplied.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">11 routes · 40 source claims · 40 sourced steps · 21 independent fidelity boundaries · deterministic-ensemble / stochastic-individual distinction · mixed-state / actual-outcome distinction · grounded macroscopic suppression model · controlled quantum-to-classical recovery · explicit open scope retained</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formalization begins with two distinct dynamical subjects. The ensemble route supplies the p. 473 Gaussian localization integral, coordinate damping identity, Hamiltonian-plus-localization master equation, random localization times, localization accuracy, a trace-preserving map, and an explicit initially pure statistical-state premise. Its calculation yields a trace-preserving forward semigroup, total deterministic ensemble evolution, and pure-to-mixture transformation. The individual route separately assumes stochastic localization and a branching calculation. The trajectory route constructs a measure on finite ordered localization histories from the Poisson clock factor and actual Gaussian branch trace. Normalization, regularity, projectivity, the count marginal, and representation of the selected evolution are explicit mathematical inputs; the trace/event-probability equality is derived. Existence of the full continuous stochastic dynamics is not proved.</p>
+        <p>These statements concern different subjects and are compatible: the source-map coexistence result consumes the master result together with the stochastic setup and branching contract, certifying that the ensemble relation can be deterministic while individual histories branch stochastically. Pure-to-mixture production remains a paper-local ensemble proposition, while a separate shared actualization context tracks possible and uniquely realized individual outcomes. Neither a statistical mixture nor an individual branching relation alone supplies a definite measurement record.</p>
+        <p>Two macroscopic branches descend from the master equation. The free-particle branch calculates rapid far-coherence suppression, classical mean motion, momentum conservation, and negligible spread differences over a finite interval; selective trajectory tubes inherit the same finite-time qualification. The composite branch postulates localization of every constituent and rate addition, while separately selecting two contained pointer branches with macroscopic position and constituent differences and the premise that one localization destroys their coherence. Only that combined setup yields an amplified center-of-mass equation and selected branch decorrelation. A rigid-body approximation then protects internal structure by assuming internal coordinates narrow compared with the localization length.</p>
+        <p>Parameter calibration depends on all four macroscopic results. One chosen microscopic rate and localization accuracy make microscopic effects rare and nearly ineffective, preserve standard microscopic predictions, and make macroscopic suppression rapid while preserving classical motion over the selected time. This calibrated amplification supports a scoped rapid-trigger pointer-reduction result. Separate downstream routes expose small energy nonconservation and derive an approximate phase-space Fokker–Planck equation with Liouville drift and small diffusion. Lean checks the logical structure; the operator solutions, rate sums, numerical estimates, pointer interpretation, and phase-space calculation remain explicit inputs.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every physical statement, dependency, and qualifier below comes only from <code>GRW1986.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The Lean file retains the original p. 473 Gaussian localization integral, coordinate damping factor, master equation, and non-Hamiltonian localization term, and the source route now exposes that package explicitly. Numerical calibration, free-particle solutions, constituent-rate sums, and diffusion coefficients remain supplied propositions; no later textbook GRW normalization is imported.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#dynamics">2 · Ensemble and individual dynamics</a><a href="#free">3 · Free motion and trajectories</a><a href="#amplification">4 · Amplification and calibration</a><a href="#measurement">5 · Measurement and energy</a><a href="#classical-scope">6 · Classical recovery and scope</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>A deterministic ensemble equation and a stochastic individual process remain distinct</h2></div>
+        <p class="lead dropcap">The master equation supports free-particle behavior and constituent amplification. Those branches lead to trajectories and rigid-body reduction, and all four feed parameter calibration. Calibration then supports measurement reduction, energy assessment, and phase-space recovery. The stochastic setup and branching contract are independently supplied, while their route conclusion consumes the master result to certify coexistence with deterministic ensemble evolution. The scope route remains independent of this dependency tree.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-independent"><div class="route-node entropy"><strong>Ensemble master equation</strong><span>fixed forward semigroup · trace preservation · pure state → mixture</span></div><div class="route-node mode"><strong>Individual process</strong><span>independent stochastic premises · coexistence with ensemble result</span></div></div>
+          <div class="route-independent"><div class="route-node extension"><strong>Free-particle branch</strong><span>coherence damping · classical means · finite-time trajectories</span></div><div class="route-node extension"><strong>Composite branch</strong><span>constituent-rate addition · amplified center-of-mass localization · rigid-body control</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ all four macroscopic inputs</div>
+          <div class="route-node primary"><strong>Parameter calibration</strong><span>microscopic agreement · rapid macroscopic suppression · scoped classical motion</span></div>
+          <div class="route-independent"><div class="route-node mode"><strong>Pointer and energy consequences</strong><span>scoped definite record · small nonzero heating</span></div><div class="route-node mode"><strong>Controlled classical recovery</strong><span>approximate phase-space density · Liouville drift · small diffusion</span></div></div>
+          <figcaption id="route-caption">Figure 1. The paper argument has no final conjunction route. The source map names microscopic/macroscopic parameter separation as its main conclusion, while independently auditing all eleven routes.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Qualification</th></tr></thead><tbody>
+          <tr><td>Postulated localization to ensemble dynamics</td><td><span class="status principle">physical principle + derivation</span></td><td>The localization process and random occurrence law are postulated.</td></tr>
+          <tr><td>Individual random events to branching</td><td><span class="status paper-derivation">probability calculation</span></td><td>Individual branching does not make the ensemble relation branch.</td></tr>
+          <tr><td>Free solution to classical behavior</td><td><span class="status approximation">controlled approximation</span></td><td>Means and spreads agree only over the stated interval.</td></tr>
+          <tr><td>Constituent localizations to composite suppression</td><td><span class="status paper-derivation">amplification calculation</span></td><td>Internal protection requires the separate rigid-body approximation.</td></tr>
+          <tr><td>Parameters to micro/macro separation</td><td><span class="status approximation">phenomenological choice</span></td><td>One chosen rate and accuracy are assessed, not derived from deeper physics.</td></tr>
+          <tr><td>Amplification to definite pointer</td><td><span class="status interpretation">scoped interpretive bridge</span></td><td>Rapid triggering is selected; exhaustive measurement analysis is deferred.</td></tr>
+          <tr><td>Localization to energy behavior</td><td><span class="status approximation">controlled estimate</span></td><td>Energy is not exactly conserved, although the increase is negligible.</td></tr>
+          <tr><td>Quantum state to classical phase space</td><td><span class="status approximation">controlled recovery</span></td><td>The result contains small stochastic diffusion, not exact classical mechanics.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="dynamics">
+        <div class="section-head"><span class="section-number">02</span><h2>The density operator evolves deterministically while individual states localize stochastically</h2></div>
+        <h3>Nonselective ensemble equation</h3>
+        <div class="logic-note"><h3>Weighted selection and conditioning</h3><p>Equation (2.7) restricts the same Gaussian sandwich integral to a measurable localization-result region I. Equation (2.8) reads the weight from that kernel's coordinate trace. The selected kernel includes the event weight; it is not yet a unit-trace conditional kernel. The latter is obtained by dividing by a strictly positive weight.</p><p>Complementary regions reconstruct the nonselective kernel. Given a unit-trace input, equations (2.9)-(2.10), and explicit trace regularity, their weights sum to one. If both are positive, both conditional kernels have unit trace and their weighted average recovers the nonselective result. Unit trace does not prove operator positivity or choose an individual outcome.</p><span class="source-anchor"><code>equationTwoSevenSelectiveLocalizationKernelValueAt</code> · <code>equationTwoEightLocalizationProbabilityValueAt</code> · <code>positive_complementary_results_give_normalized_trace_conditionals</code> · <code>master_equation_setup_supplies_the_selective_partition</code> · Physical Review D p. 473</span></div>
+        <p class="lead">The selected master equation contains a Hamiltonian part and an elementary localization part. Localization occurs randomly at a specified rate, has a specified accuracy, and its map preserves trace. The supplied calculation says the resulting master equation is trace preserving, forms a forward semigroup, and defines a total deterministic relation for statistical states.</p>
+
+        <div class="equation" id="eq-master">
+          T[ρ] = √(α/π) ∫ dx
+          e<sup>−(α/2)(q̂−x)<sup>2</sup></sup> ρ
+          e<sup>−(α/2)(q̂−x)<sup>2</sup></sup>,
+          <br>
+          ⟨q′|T[ρ]|q″⟩ =
+          e<sup>−(α/4)(q′−q″)<sup>2</sup></sup>⟨q′|ρ|q″⟩,
+          <br>
+          dρ/dt = −(i/ℏ)[H,ρ] − λ(ρ − T[ρ]),
+          <br>
+          λ⟨q′|(ρ − T[ρ])|q″⟩ =
+          λ(1 − e<sup>−(α/4)(q′−q″)<sup>2</sup></sup>)⟨q′|ρ|q″⟩.
+          <span class="condition"><code>LocalizationMasterFormulaPackageAt</code>; α, λ, ℏ &gt; 0; original journal p. 473, equations (2.9)–(3.4)</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p><code>master_equation_setup_retains_printed_localization_formulas</code> retains the original formula package. The master route now ties its derivative readout to the actual forward kernel path and identifies that path's endpoints with the selected initial and evolved states. Purity and mixedness are defined on those kernels, not supplied as independent named predicates.</p>
+        <div class="equation" id="eq-purity-loss">
+          P(t) = ∫ dq dq′ |ρ(q,q′,t)|<sup>2</sup>,
+          <br>
+          P′(t) = −2λ ∫ dq dq′
+          (1 − e<sup>−α(q−q′)<sup>2</sup>/4</sup>) |ρ(q,q′,t)|<sup>2</sup> &lt; 0.
+          <span class="condition">The density domain, trace-square differentiation, and Hamiltonian trace cyclicity are explicit; original journal p. 473, equation (3.3).</span>
+          <span class="eqno">(1b)</span>
+        </div>
+        <p>The positive normalized density expansion uses measurable square-integrable wave functions and is only a mathematical representation. The kernel has Hermitian symmetry, unit trace, and a positive finite squared norm. Since the coordinate diagonal has zero pair measure, the Gaussian loss integral is strictly positive. The trace-square calculation retains the Hamiltonian contribution until its separate cyclicity input sets it to zero. Checked comparison then makes the actual initially pure state mixed at every positive elapsed time. This establishes neither a physically selected ensemble decomposition nor one actual outcome.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Master-equation theorem</span><span class="status paper-derivation">trace calculation + derived purity loss</span></div><p>The semigroup calculation remains explicit. The main theorem derives actual final mixedness from the trace-square calculation, Hamiltonian cyclicity, and initial purity; it no longer assumes the mixed-state conclusion.</p><span class="source-anchor"><code>random_localization_yields_trace_preserving_mixture_dynamics</code> · <code>master_calculation_derives_the_actual_purity_decrease</code> · Physical Review D p. 473</span></div>
+
+        <h3>Selective individual histories</h3>
+        <p>Individual stochastic localization and its branching calculation remain explicit premises. The checked route permits two distinct final individual states and identifies one final state for each supplied realization. It does not construct the history probability law from the Gaussian operation integral.</p>
+
+        <div class="equation" id="eq-individual">
+          fixed initial individual state
+          → first possible localized state or second possible localized state,
+          <br>
+          while the ensemble map remains a single total deterministic forward relation.
+          <span class="condition">objective chance for individuals coexists with deterministic nonselective evolution</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Individual/ensemble coexistence theorem</span><span class="status paper-derivation">two distinct dynamical subjects</span></div><p>Given both setups and calculations, individual forward branching and deterministic ensemble evolution hold together.</p><span class="source-anchor"><code>deterministic_ensemble_evolution_coexists_with_individual_branching</code> · <code>objective_localization_chance_coexists_with_deterministic_ensemble_evolution</code></span></div>
+
+        <div class="logic-note"><h3>Mixture is not actualization</h3><p><code>nonselective_mixture_and_individual_actualization_remain_distinct</code> preserves the type-level difference between a proper ensemble mixture and selection of one individual outcome. A mixture alone does not supply a definite record.</p></div>
+      </section>
+
+      <section id="free">
+        <div class="logic-note"><h3>Finite suppression is not exact erasure</h3><p>For the elementary nonselective map in equation (2.10), the Gaussian multiplier is positive at every finite accuracy and separation, and less than one at distinct coordinates. A nonzero coordinate kernel therefore remains nonzero; diagonal entries are unchanged as in equation (3.2). The reduced test uses input one, localized value exp(-4), and master term -(1-exp(-4)). Its exact-erasure control fails the actual Gaussian identity despite satisfying the algebraic master term. These are illustrative test values, not the paper's parameter calibration or a constructed continuous density operator.</p><span class="source-anchor"><code>finite_localization_preserves_nonzero_coordinate_kernel</code> · <code>coordinate_localization_preserves_the_diagonal</code> · <code>distinct_coordinates_have_strictly_partial_localization</code> · Physical Review D p. 473</span></div>
+        <div class="section-head"><span class="section-number">03</span><h2>The exact free solution suppresses distant coherence while classical agreement remains time scoped</h2></div>
+        <p class="lead">Specializing the master equation to a one-dimensional free macroscopic particle, with localization accuracy tied to a distance scale, yields the supplied free-particle calculation. Off-diagonal coherence for widely separated positions is exponentially damped, and a far-separated superposition is suppressed.</p>
+
+        <div class="equation" id="eq-free">
+          large position separation
+          → off-diagonal coherence exponentially suppressed by rate and accuracy,
+          <br>
+          mean position follows classical motion,
+          &nbsp;&nbsp;mean momentum is conserved,
+          <br>
+          spread difference remains negligible until the selected macroscopic time.
+          <span class="condition">free one-dimensional macroscopic-particle calculation</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Free-macroscopic-particle theorem</span><span class="status approximation">exact solution + scoped comparison</span></div><p>The master-equation setup and free calculation establish coherence suppression and the finite-time classical-mean statements.</p><span class="source-anchor"><code>free_particle_solution_suppresses_far_coherence_and_tracks_classical_means</code> · Physical Review D pp. 474–477</span></div>
+
+        <p>The trajectory route evolves the selected, unnormalized kernel on nonnegative time. The trace/interchange calculation retains the Hamiltonian's zero trace and the actual region-restricted Gaussian operation. A history records each localization time and center. Between jumps the kernel undergoes represented Hamiltonian conjugation; each jump applies the Gaussian sandwich. The ordered reference density is exp(-lambda t) lambda^n: the time simplex, not an additional factor in the density, supplies t^n/n!. The same Hamiltonian supplies the selected evolution's commutator.</p>
+        <div class="equation">d rho/dt = -(i/hbar)[H,rho] - lambda rho + lambda T_I(t)[rho]<br>mass'(t) &le; -lambda Gamma mass(t), &nbsp; Gamma = 1 - erf(M sqrt(alpha)/2)<br>mass(t) &le; exp(-lambda Gamma t), &nbsp; mass(t) &rarr; 0<span class="condition">A common finite bound M on interval widths; explicit trace/interchange and Gaussian estimates; forward-time comparison theorem.</span></div>
+        <p>Resolution and expected-count margins are explicit chosen inputs. Practical classical accuracy is a separate approximation: an upper bound near one does not prove high survival. The fixed-diffusion infinite-frequency limit retains a fixed finite width and an explicit Gaussian asymptotic calculation. These statements neither normalize away the lost ensemble weight nor imply continuous tube containment between tests. The full, nonselective real line instead has zero selection loss.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Scoped-trajectory theorem</span><span class="status approximation">derived survival bound + separate practical approximation</span></div><p>The route derives the trace/event-probability identity by integrating normalized conditional branches over the tube event and interchanging the integrals. Positivity and state regularity are retained separately from normalization. The actual Poisson count marginal gives a nonzero chance exp(-lambda t) of no tests and hence a lower survival bound; a large mean count is not a per-history guarantee. Practical accuracy remains independently supplied.</p><span class="source-anchor"><code>selective_evolution_defines_scoped_macroscopic_trajectories</code> · <code>the_trajectory_probability_inherits_the_computed_survival_bound</code> · <code>the_fixed_diffusion_infinite_frequency_limit_has_zero_survival</code> · Physical Review D p. 477</span></div>
+      </section>
+
+      <div class="logic-note"><h3>What the history law does not assert</h3><p>Conditional state positivity, integral interchange, normalization of the full law, consistency under restriction to earlier records, and the selected-kernel representation are exact mathematical hypotheses on the constructed objects. No ordinary coordinate kernel is assigned to an unbounded Hamiltonian outside its represented domain. A pointwise localization weight is a center density, not a singleton probability. The law is not a proof that a continuous classical path exists.</p><p>Concrete tests retain equal counts but different survival, a continuous path that agrees with the recorded center yet leaves the tube between tests, and an accepted one-test history that fails even a two-test requirement. The empty branch still evolves under the Hamiltonian. These examples reject logical overextensions without claiming to solve the full GRW dynamics.</p><span class="source-anchor"><code>TrajectoryHistoryCalculation</code> · <code>the_selected_ensemble_trace_is_the_actual_survival_probability</code> · <code>the_resolution_margin_bounds_the_mean_not_every_realized_count</code> · reconstructed from original pp. 473, 477</span></div>
+
+      <section id="amplification">
+        <div class="section-head"><span class="section-number">04</span><h2>Universality at the constituent level amplifies localization for composites</h2></div>
+        <p class="lead">Every microscopic constituent is postulated to undergo the same elementary localization process at a microscopic rate. The branch pair is a separate setup: both selected pointer branches are contained in the evolved statistical state, differ macroscopically in position and constituents, and one constituent localization destroys their coherence. The supplied calculation traces over internal variables and sums constituent frequencies, yielding a center-of-mass equation of the same form with an amplified rate and decorrelation for that selected pair.</p>
+
+        <div class="equation" id="eq-amplification">
+          macroscopic localization rate = sum of constituent localization rates,
+          <br>
+          constituent localization + selected macroscopic branch pair
+          → same-form center-of-mass equation
+          → amplified decorrelation of distinct pointer branches.
+          <span class="condition">composite amplification of equations (6.1)–(6.10)</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Amplification theorem</span><span class="status paper-derivation">constituent postulate + branch-pair setup + rate calculation</span></div><p>Universal constituent localization and rate addition establish induced center-of-mass dynamics; selected branch decorrelation additionally consumes the explicit macroscopic branch-pair setup.</p><span class="source-anchor"><code>constituent_localizations_amplify_and_induce_center_of_mass_dynamics</code> · Physical Review D pp. 478–480</span></div>
+
+        <p>Amplification alone does not protect internal structure. The rigid-body route separately assumes internal coordinates are narrow relative to the localization length. Its controlled factorization then approximately decouples internal and center-of-mass motion, keeps internal structure unaffected, and preserves the same center-of-mass localization form.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Rigid-body reduction theorem</span><span class="status approximation">controlled internal-width approximation</span></div><p>The rigid setup and calculation establish center-of-mass localization without internal damage in that regime.</p><span class="source-anchor"><code>rigid_body_approximation_localizes_center_of_mass_without_internal_damage</code> · Physical Review D pp. 479–480</span></div>
+
+        <h3>Phenomenological parameter calibration</h3>
+        <p>The parameter route depends on free suppression, finite-time trajectories, amplification, and rigid-body stability. It selects one elementary rate and localization accuracy that are simultaneously admissible, then supplies estimates across microscopic and macroscopic scales.</p>
+
+        <div class="equation" id="eq-parameters">
+          chosen microscopic rate and localization accuracy
+          <br>
+          → microscopic events extremely rare and nearly ineffective
+          → microscopic predictions agree with standard quantum mechanics,
+          <br>
+          while macroscopic suppression is rapid
+          and macroscopic motion remains classically accurate until the selected time.
+          <span class="condition">phenomenological scale separation; numerical parameter values are not encoded here</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Microscopic/macroscopic separation theorem</span><span class="status approximation">calibrated parameter choice</span></div><p>The full calibration basis and supplied estimates establish microscopic agreement, rapid macroscopic suppression, and scoped classical motion.</p><span class="source-anchor"><code>one_parameter_choice_separates_microscopic_and_macroscopic_behavior</code> · Physical Review D pp. 480–482</span></div>
+      </section>
+
+      <section id="measurement">
+        <div class="section-head"><span class="section-number">05</span><h2>Rapidly triggered, macroscopically distinct pointer branches yield a scoped definite record</h2></div>
+        <p class="lead">The measurement route selects an interaction producing two pointer branches whose positions and constituent configurations differ macroscopically. One constituent localization destroys coherence between them, branch decorrelation occurs at the amplified rate, and a separate rapid-triggering bridge converts calibrated rapid macroscopic suppression into rapid apparatus triggering.</p>
+
+        <div class="equation" id="eq-pointer">
+          rapid measurement interaction → macroscopically distinct pointer branches,
+          <br>
+          one constituent localization + amplified rate
+          → branch reduction → definite pointer position and record.
+          <span class="condition">scoped rapid-triggering case; the exhaustive measurement analysis is deferred</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Pointer-reduction theorem</span><span class="status interpretation">amplification + interpretive calculation</span></div><p>The trigger setup and measurement calculation establish wave-packet reduction, definite pointer position, and a record made definite by GRW dynamics.</p><span class="source-anchor"><code>amplified_localization_yields_scoped_pointer_reduction</code> · Physical Review D p. 482</span></div>
+
+        <h3>Energy assessment</h3>
+        <p>The non-Hamiltonian localization term changes the energy balance. Given the master equation and calibrated parameters, the supplied estimate produces a secular energy increase. Exact conservation is denied, while both the microscopic energy increase and macroscopic temperature increase are assessed as empirically negligible.</p>
+
+        <div class="equation" id="eq-energy">
+          non-Hamiltonian localization term
+          → energy expectation increases over time,
+          <br>
+          exact energy conservation fails,
+          but estimated energy and bulk-temperature increases are negligible.
+          <span class="condition">small does not mean zero</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Energy-nonconservation theorem</span><span class="status approximation">controlled heating estimate</span></div><p>The energy setup and calculation establish all four statements, including explicit failure of exact conservation.</p><span class="source-anchor"><code>energy_nonconservation_is_explicit_but_parametrically_small</code> · Physical Review D pp. 482–483</span></div>
+      </section>
+
+      <section id="classical-scope">
+        <div class="section-head"><span class="section-number">06</span><h2>Classical recovery is a controlled drift–diffusion approximation</h2></div>
+        <p class="lead">The phase-space route selects the calibrated free macroscopic particle whose mean follows classical motion and whose spread difference is negligible over the chosen time. A supplied approximation constructs a phase-space density and a Fokker–Planck-type diffusion equation.</p>
+
+        <div class="equation" id="eq-phase-space">
+          approximate phase-space density f
+          obeys
+          <br>
+          time change of f = classical Liouville drift + small diffusion,
+          <br>
+          with macroscopically small diffusion coefficients.
+          <span class="condition">controlled recovery from the free-particle quantum regime to the macroscopic classical regime</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Controlled classical-recovery theorem</span><span class="status approximation">phase-space approximation</span></div><p>The setup and diffusion calculation establish stochastic classical phase-space mechanics and realize the shared controlled-recovery context.</p><span class="source-anchor"><code>phase_space_route_realizes_controlled_classical_recovery</code> · Physical Review D pp. 483–489</span></div>
+
+        <h3>Macroscopic coherence-suppression model</h3>
+        <p>A separate shared model takes two macroscopically distinct pointer branches contained in one statistical state, a localization mechanism acting on that pair, amplified suppression, and an interpretation that makes interbranch interference unavailable. The GRW adapter reconstructs the paper-local macroscopic branch-pair setup from the shared setup, replays the constituent amplification calculation on that setup, and passes the same setup to the interference interpretation. Grounding requires that exact branch-pair setup through <code>localization_setup_realizes_shared_macroscopic_branch_pair</code>, together with GRW dynamics governing a physical apparatus, stochastic spontaneous localization, and the selected modified equation with a localization term. It does not assume the amplification calculation or either suppression output.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Grounded coherence-suppression theorem</span><span class="status open">setup-bounded grounding + replayed calculation</span></div><p>The exact branch setup grounds the selected model independently of output; replaying the constituent calculation and interference bridge then establishes and transfers every shared macroscopic-suppression claim.</p><span class="source-anchor"><code>localization_setup_realizes_shared_macroscopic_branch_pair</code> · <code>amplified_localization_establishes_grounded_shared_suppression</code> · <code>grounded_amplified_localization_transfers_every_shared_claim</code></span></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>GRW source-mechanism theorem</span><span class="status deduction">source-sensitive mechanistic realization</span></div><p>The typed <code>GRWCoherenceSuppressionDerivation</code> source <code>universalStochasticConstituentLocalizationAndAmplifiedBranchDecorrelation</code> retains the randomly timed localization equation, universal constituent-wise application, macroscopically distinct pointer pair, amplified-rate calculation, and interference bridge. <code>grwCoherenceSuppressionDerivationObtains</code> requires those raw premises. <code>constituent_localization_realizes_source_mechanistic_coherence_suppression_explanation</code> concludes <code>DirectSourceMechanisticCoherenceSuppressionExplanationAt</code> without assuming established suppression, mixed-state production, wave-packet reduction, or a definite pointer.</p><span class="source-anchor"><code>constituent_localization_realizes_source_mechanistic_coherence_suppression_explanation</code> · Physical Review D pp. 478–480</span></div>
+
+        <p>A further commitment package is deliberately not derived from the dynamical routes. <code>ObjectiveLocalizationRealization</code> separately assumes completeness of the GRW description, stochastic fundamental collapse, spontaneous localization, universal dynamics, macroscopic definiteness, empirical equivalence with standard quantum theory in the selected microscopic observable sector, a physical measuring apparatus, and a macroscopic selected pointer record. Given that package, <code>paper_commitments_realize_objective_stochastic_localization</code> derives a nonvacuous objective stochastic localization commitment with governed physical dynamics and a definite macroscopic record; the law-only package remains distinct because its universal clauses can hold over empty scopes.</p>
+
+        <h3>Explicit limitations</h3>
+        <p>The scope route is independent. It denies that the physical origin of localization is supplied, restricts the detailed analysis to a free one-dimensional case, denies an interacting macroscopic calculation, records that fuller measurement treatment is deferred, and denies that the current measurement analysis is exhaustive.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Scope theorem</span><span class="status open">postulate, approximation, and deferral limits</span></div><p>The independent scope assessment retains all five limitations unchanged.</p><span class="source-anchor"><code>paper_scope_retains_postulate_approximations_and_deferred_measurement</code> · Physical Review D pp. 471–472, 482, and 489</span></div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-master" data-concept-definition><h3>Localization master equation</h3><p>A deterministic nonselective statistical-state equation combining Hamiltonian and random localization terms.</p><span class="source-anchor"><code>MacroscopicMasterEquationSetup</code></span></article>
+          <article class="concept-entry" id="concept-individual" data-concept-definition><h3>Individual stochastic process</h3><p>Objective random localization histories with distinct possible final individual states.</p><span class="source-anchor"><code>IndividualStochasticSetup</code></span></article>
+          <article class="concept-entry" id="concept-mixture" data-concept-definition><h3>Proper mixture versus actual outcome</h3><p>The distinction between nonselective ensemble mixing and one realized individual endpoint.</p><span class="source-anchor"><code>nonselective_mixture_and_individual_actualization_remain_distinct</code></span></article>
+          <article class="concept-entry" id="concept-objective" data-concept-definition><h3>Objective stochastic localization</h3><p>A separate interpretive commitment package combining completeness, spontaneous fundamental collapse, universal dynamics, macroscopic definiteness, and microscopic empirical equivalence.</p><span class="source-anchor"><code>ObjectiveLocalizationRealization</code></span></article>
+          <article class="concept-entry" id="concept-free" data-concept-definition><h3>Free macroscopic behavior</h3><p>Far-coherence damping with classical means and finite-time spread control.</p><span class="source-anchor"><code>FreeMacroscopicCalculation</code></span></article>
+          <article class="concept-entry" id="concept-amplification" data-concept-definition><h3>Constituent amplification</h3><p>Addition of constituent localization rates into a rapid composite center-of-mass process.</p><span class="source-anchor"><code>CompositeAmplificationCalculation</code></span></article>
+          <article class="concept-entry" id="concept-rigid" data-concept-definition><h3>Rigid-body approximation</h3><p>Controlled decoupling that localizes center of mass while leaving narrow internal structure unaffected.</p><span class="source-anchor"><code>RigidBodyCalculation</code></span></article>
+          <article class="concept-entry" id="concept-calibration" data-concept-definition><h3>Parameter calibration</h3><p>A phenomenological rate and accuracy choice separating microscopic agreement from rapid macroscopic suppression.</p><span class="source-anchor"><code>ParameterCalibrationCalculation</code></span></article>
+          <article class="concept-entry" id="concept-pointer" data-concept-definition><h3>Scoped pointer reduction</h3><p>Definite apparatus position and record for rapidly triggered, macroscopically separated branches.</p><span class="source-anchor"><code>MeasurementReductionCalculation</code></span></article>
+          <article class="concept-entry" id="concept-classical" data-concept-definition><h3>Controlled classical recovery</h3><p>An approximate phase-space density with Liouville drift and small stochastic diffusion.</p><span class="source-anchor"><code>toClassicalRecoveryContext</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Explicit limitations</h3><p>Unexplained localization origin, free one-dimensional calculations, missing interactions, and deferred exhaustive measurement analysis.</p><span class="source-anchor"><code>ScopeAssessment</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Route inventory, countermodels, and formal provenance</h2></div>
+        <p>The source map declares eleven routes, forty source claims, and forty sourced steps. Coverage interprets every atom and certifies every route under its exact dependency closure. There is no artificial final assembly route.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct certificate dependencies</th><th>Output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Random-localization master equation</td><td>—</td><td>Printed localization formula package and trace-preserving deterministic mixture dynamics</td><td><span class="status principle">postulate + derivation</span></td></tr>
+          <tr><td>Stochastic individual evolution</td><td>Master equation</td><td>Well-posed ensemble evolution with individual branching</td><td><span class="status principle">postulate + derivation</span></td></tr>
+          <tr><td>Exact free-particle solution</td><td>None</td><td>Coherence suppression and classical means</td><td><span class="status approximation">controlled comparison</span></td></tr>
+          <tr><td>Selective trajectory construction</td><td>None</td><td>Trace survival bounds and separate practical accuracy</td><td><span class="status approximation">controlled approximation</span></td></tr>
+          <tr><td>Composite rate amplification</td><td>None</td><td>Amplified center-of-mass dynamics</td><td><span class="status paper-derivation">paper derivation</span></td></tr>
+          <tr><td>Rigid-body reduction</td><td>None</td><td>Internal stability and localized center of mass</td><td><span class="status approximation">controlled approximation</span></td></tr>
+          <tr><td>Phenomenological parameter choice</td><td>Free; trajectory; amplification; rigid body</td><td>Microscopic/macroscopic separation</td><td><span class="status approximation">controlled estimates</span></td></tr>
+          <tr><td>Scoped measurement interpretation</td><td>Amplification; calibration</td><td>Definite pointer reduction</td><td><span class="status interpretation">interpretive inference</span></td></tr>
+          <tr><td>Energy-violation estimate</td><td>None</td><td>Small nonzero energy increase</td><td><span class="status approximation">controlled estimate</span></td></tr>
+          <tr><td>Controlled phase-space approximation</td><td>Free behavior</td><td>Stochastic classical mechanics</td><td><span class="status approximation">controlled recovery</span></td></tr>
+          <tr><td>Explicit limitations</td><td>—</td><td>Qualified scope</td><td><span class="status open">open obligations</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Master equation · <code>ensemble_master_equation_route_is_semantically_realized</code></summary><div>Certifies the setup, explicit printed localization formula package, independent calculation contract, pure-state premise, and deterministic trace-preserving mixture result.</div></details>
+        <details><summary>Individual process · <code>individual_stochastic_process_route_is_semantically_realized</code></summary><div>Consumes the master certificate, then combines independently supplied stochastic premises with the total deterministic ensemble result.</div></details>
+        <details><summary>Free behavior · <code>free_macroscopic_behavior_route_is_semantically_realized</code></summary><div>Uses its own master-equation-based local setup and free-particle calculation to certify suppression and classical means.</div></details>
+        <details><summary>Trajectories · <code>trajectory_description_route_is_semantically_realized</code></summary><div>Uses its own selective evolution, trace calculation, and practical-accuracy and interpretation inputs to certify the scoped trajectory result.</div></details>
+        <details><summary>Amplification · <code>constituent_amplification_route_is_semantically_realized</code></summary><div>Uses local constituent-localization and macroscopic branch-pair inputs with its own amplification calculation.</div></details>
+        <details><summary>Rigid body · <code>rigid_body_reduction_route_is_semantically_realized</code></summary><div>Uses its own rigid-body setup and controlled decoupling calculation.</div></details>
+        <details><summary>Parameters · <code>parameter_calibration_route_is_semantically_realized</code></summary><div>Consumes free, trajectory, amplification, and rigid-body certificates and certifies the scale separation.</div></details>
+        <details><summary>Measurement · <code>measurement_reduction_route_is_semantically_realized</code></summary><div>Consumes amplification, calibration, and their inherited dependencies and certifies scoped pointer reduction.</div></details>
+        <details><summary>Energy · <code>energy_assessment_route_is_semantically_realized</code></summary><div>Uses an independent local energy setup and calculation to certify small nonconservation.</div></details>
+        <details><summary>Phase space · <code>phase_space_classical_limit_route_is_semantically_realized</code></summary><div>Consumes the free-behavior certificate and combines it with local phase-space approximation inputs.</div></details>
+        <details><summary>Scope · <code>scope_route_is_semantically_realized</code></summary><div>Independently certifies all explicit limitations.</div></details>
+
+        <h3>Selected formal non-implications</h3>
+        <p>The summary counts the independent Lean fidelity inventory. This table illustrates selected paper-local or shared-framework witnesses; it does not define that inventory.</p>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Two equal-weight pure-preparation pairs with the same mixed density</td><td>The same preparation support</td><td><code>the_same_density_does_not_identify_preparation_support</code></td></tr>
+          <tr><td>A positive mixed density with computed purity 5/8 and coherence 1/4</td><td>Exact diagonalization</td><td><code>a_mixed_state_readout_does_not_require_exact_diagonalization</code></td></tr>
+          <tr><td>A positive unit-trace density</td><td>Purity</td><td><code>unit_trace_does_not_supply_purity</code></td></tr>
+          <tr><td>A Hermitian unit-trace matrix</td><td>Positivity and density-state validity</td><td><code>unit_trace_does_not_supply_a_positive_density</code></td></tr>
+          <tr><td>An initially normalized exponentially selected kernel and its unit-trace conditional</td><td>Preserved unit survival mass</td><td><code>normalized_conditioning_does_not_preserve_survival_mass</code></td></tr>
+          <tr><td>Actual weight 1/4 below an upper bound 99/100</td><td>Survival at least 9/10</td><td><code>a_near_one_upper_bound_does_not_establish_high_survival</code></td></tr>
+          <tr><td>Individually bounded, measurable intervals</td><td>A common finite width bound for all times</td><td><code>finite_intervals_do_not_supply_a_common_width_bound</code></td></tr>
+          <tr><td>A normalized box preparation and its computed half-weight subensemble</td><td>Unit trace before conditioning</td><td><code>a_half_weight_subensemble_is_not_its_normalized_conditional_kernel</code></td></tr>
+          <tr><td>A normalized input and a computed zero-weight selection</td><td>A unit-trace conditional state</td><td><code>a_zero_weight_selection_does_not_define_a_unit_trace_conditional</code></td></tr>
+          <tr><td>A finite Gaussian map acting on a nonzero coordinate kernel</td><td>Exact coordinate-kernel erasure</td><td><code>finite_gaussian_localization_is_not_exact_coordinate_erasure</code></td></tr>
+          <tr><td>Exact erasure with a valid algebraic master term</td><td>The finite Gaussian localization identity</td><td><code>exact_erasure_does_not_satisfy_the_finite_gaussian_formula</code></td></tr>
+          <tr><td>A named modified evolution equation</td><td>The printed Gaussian localization and master-equation formulas</td><td><code>named_modified_evolution_equation_does_not_supply_printed_localization_formulas</code></td></tr>
+          <tr><td>Stochastic dynamics</td><td>Spontaneous localization</td><td><code>stochastic_dynamics_does_not_imply_spontaneous_localization</code></td></tr>
+          <tr><td>Branching individual relation</td><td>A branching ensemble relation</td><td><code>branching_individual_process_need_not_make_ensemble_relation_branch</code></td></tr>
+          <tr><td>Statistical mixture state</td><td>A record definite of that state</td><td><code>statistical_mixture_does_not_by_itself_supply_a_measurement_record</code></td></tr>
+          <tr><td>Rapid coherence suppression</td><td>Exact energy conservation</td><td><code>rapid_suppression_does_not_imply_exact_energy_conservation</code></td></tr>
+          <tr><td>Constituent-rate addition</td><td>Selected branch-pair setup or decorrelation</td><td><code>constituent_rate_addition_does_not_by_itself_supply_selected_branch_decorrelation</code></td></tr>
+          <tr><td>Center-of-mass localization</td><td>Protection of internal structure</td><td><code>center_of_mass_localization_does_not_by_itself_protect_internal_structure</code></td></tr>
+          <tr><td>Definite pointer record</td><td>Exhaustive measurement analysis</td><td><code>definite_pointer_record_does_not_make_measurement_analysis_exhaustive</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, and <code>master_route_exposes_printed_localization_formula_package</code> certify structure and the explicit p. 473 formula output. Exact-graph, setup-boundary, independent-contract, and result-application audits prevent renamed claims from hiding false dependency edges. <code>all_routes_are_semantically_realizable</code> covers all eleven routes and all forty source claims. Status audits preserve controlled approximations in the free and rigid results, the interpretive bridge in pointer reduction, and open obligations in scope.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>G. C. Ghirardi, A. Rimini, and T. Weber, <em>Unified Dynamics for Microscopic and Macroscopic Systems</em>, Physical Review D 34 (1986), 470–491. All page, section, and equation locators above are recorded in <code>SourceMap.lean</code>.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (141)</h3>
+            <p class="identifier-run"><code>positive_real_trace_normalizes_conditioning</code><span aria-hidden="true"> · </span><code>positive_weight_recovers_the_weighted_subensemble</code><span aria-hidden="true"> · </span><code>zero_weight_cannot_produce_unit_trace</code><span aria-hidden="true"> · </span><code>subunit_weight_is_not_a_normalized_state</code><span aria-hidden="true"> · </span><code>conditioning_changes_a_positive_subunit_subensemble</code><span aria-hidden="true"> · </span><code>real_trace_weight_is_the_integral_of_the_diagonal</code><span aria-hidden="true"> · </span><code>the_selected_mass_is_nonnegative</code><span aria-hidden="true"> · </span><code>the_gaussian_window_bounds_the_actual_accepted_trace</code><span aria-hidden="true"> · </span><code>a_finite_window_loses_weight_from_every_positive_mass</code><span aria-hidden="true"> · </span><code>the_trace_equation_implies_the_survival_differential_inequality</code><span aria-hidden="true"> · </span><code>the_selected_trace_obeys_the_exponential_survival_bound</code><span aria-hidden="true"> · </span><code>the_finite_width_selected_ensemble_has_vanishing_survival</code><span aria-hidden="true"> · </span><code>the_fixed_diffusion_infinite_frequency_limit_has_zero_survival</code><span aria-hidden="true"> · </span><code>purity_loss_integrand_is_nonnegative</code><span aria-hidden="true"> · </span><code>purity_loss_integrand_is_positive_off_diagonal</code><span aria-hidden="true"> · </span><code>coordinate_diagonal_has_zero_pair_volume</code><span aria-hidden="true"> · </span><code>statistical_kernel_has_nonzero_off_diagonal_support</code><span aria-hidden="true"> · </span><code>actual_statistical_kernel_has_strict_purity_loss</code><span aria-hidden="true"> · </span><code>purity_below_one_is_not_a_pure_statistical_state</code><span aria-hidden="true"> · </span><code>equation_three_three_has_strictly_negative_purity_derivative</code><span aria-hidden="true"> · </span><code>actual_nonselective_purity_strictly_decreases</code><span aria-hidden="true"> · </span><code>a_pure_preparation_becomes_an_actual_mixed_kernel</code><span aria-hidden="true"> · </span><code>two_branch_diagonal</code><span aria-hidden="true"> · </span><code>two_branch_off_diagonal</code><span aria-hidden="true"> · </span><code>two_branch_density_has_an_actual_positive_decomposition</code><span aria-hidden="true"> · </span><code>the_two_branch_matrix_is_a_density</code><span aria-hidden="true"> · </span><code>two_branch_purity_is_computed_from_the_actual_density</code><span aria-hidden="true"> · </span><code>the_reference_preparation_is_an_actual_pure_density</code><span aria-hidden="true"> · </span><code>the_diagonal_reference_is_an_actual_mixed_density</code><span aria-hidden="true"> · </span><code>a_mixed_density_need_not_have_zero_off_diagonal_coherence</code><span aria-hidden="true"> · </span><code>unit_trace_does_not_supply_purity</code><span aria-hidden="true"> · </span><code>unit_trace_does_not_supply_a_positive_density</code><span aria-hidden="true"> · </span><code>basis_preparations_are_actual_pure_states</code><span aria-hidden="true"> · </span><code>phase_preparations_are_actual_pure_states</code><span aria-hidden="true"> · </span><code>the_two_preparation_pairs_have_the_same_density</code><span aria-hidden="true"> · </span><code>the_same_density_does_not_identify_preparation_support</code><span aria-hidden="true"> · </span><code>no_tests_pass_every_tube</code><span aria-hidden="true"> · </span><code>a_wider_tube_retains_every_accepted_history</code><span aria-hidden="true"> · </span><code>zero_count_passes_every_tube</code><span aria-hidden="true"> · </span><code>zero_duration_retains_the_represented_kernel</code><span aria-hidden="true"> · </span><code>unitary_propagation_stays_in_the_represented_domain</code><span aria-hidden="true"> · </span><code>the_represented_hamiltonian_flow_composes</code><span aria-hidden="true"> · </span><code>conjugation_preserves_adjoint_symmetry</code><span aria-hidden="true"> · </span><code>no_jumps_still_leave_hamiltonian_evolution</code><span aria-hidden="true"> · </span><code>the_history_normalization_integral_gives_a_probability_law</code><span aria-hidden="true"> · </span><code>the_no_jump_probability_is_strictly_positive_at_finite_time</code><span aria-hidden="true"> · </span><code>no_jump_histories_give_a_lower_survival_bound</code><span aria-hidden="true"> · </span><code>positive_rate_does_not_mean_every_history_contains_a_jump</code><span aria-hidden="true"> · </span><code>the_history_mathematics_supplies_the_normalized_law_domain</code><span aria-hidden="true"> · </span><code>regular_history_branches_are_actual_statistical_states</code><span aria-hidden="true"> · </span><code>the_conditional_branch_is_normalized_almost_surely</code><span aria-hidden="true"> · </span><code>the_selected_ensemble_trace_is_the_actual_survival_probability</code><span aria-hidden="true"> · </span><code>the_selected_ensemble_has_real_integrable_trace</code><span aria-hidden="true"> · </span><code>the_selected_trace_weight_is_the_event_probability</code><span aria-hidden="true"> · </span><code>actual_history_probability_inherits_the_survival_bound</code><span aria-hidden="true"> · </span><code>one_test_has_a_valid_time</code><span aria-hidden="true"> · </span><code>identical_test_counts_do_not_fix_survival</code><span aria-hidden="true"> · </span><code>passing_tests_does_not_imply_continuous_path_confinement</code><span aria-hidden="true"> · </span><code>an_accepted_single_test_history_does_not_supply_many_tests</code><span aria-hidden="true"> · </span><code>finite_localization_preserves_nonzero_coordinate_kernel</code><span aria-hidden="true"> · </span><code>coordinate_localization_preserves_the_diagonal</code><span aria-hidden="true"> · </span><code>distinct_coordinates_have_strictly_partial_localization</code><span aria-hidden="true"> · </span><code>equation_three_four_follows_from_equation_two_ten</code><span aria-hidden="true"> · </span><code>master_equation_setup_retains_printed_localization_formulas</code><span aria-hidden="true"> · </span><code>master_equation_setup_retains_actual_purity_evolution</code><span aria-hidden="true"> · </span><code>static_and_trajectory_selection_use_the_same_gaussian_operation</code><span aria-hidden="true"> · </span><code>forgetting_the_localization_result_recovers_the_nonselective_kernel</code><span aria-hidden="true"> · </span><code>complementary_localization_results_reconstruct_the_nonselective_kernel</code><span aria-hidden="true"> · </span><code>the_coordinate_localization_map_preserves_unit_trace</code><span aria-hidden="true"> · </span><code>the_full_result_region_has_unit_weight_and_needs_no_renormalization</code><span aria-hidden="true"> · </span><code>complementary_event_trace_weights_sum_to_one</code><span aria-hidden="true"> · </span><code>positive_selective_weight_gives_a_unit_trace_conditional_kernel</code><span aria-hidden="true"> · </span><code>positive_complementary_conditionals_recover_the_nonselective_kernel</code><span aria-hidden="true"> · </span><code>an_empty_result_region_cannot_define_a_unit_trace_conditional_state</code><span aria-hidden="true"> · </span><code>positive_complementary_results_give_normalized_trace_conditionals</code><span aria-hidden="true"> · </span><code>master_equation_setup_supplies_the_selective_partition</code><span aria-hidden="true"> · </span><code>master_calculation_derives_the_actual_purity_decrease</code><span aria-hidden="true"> · </span><code>random_localization_yields_trace_preserving_mixture_dynamics</code><span aria-hidden="true"> · </span><code>individual_stochastic_setup_realizes_objective_localization_rate</code><span aria-hidden="true"> · </span><code>deterministic_ensemble_evolution_coexists_with_individual_branching</code><span aria-hidden="true"> · </span><code>master_equation_route_realizes_mixed_state_production</code><span aria-hidden="true"> · </span><code>individual_localization_realizes_distinct_possible_outcomes</code><span aria-hidden="true"> · </span><code>nonselective_mixture_and_individual_actualization_remain_distinct</code><span aria-hidden="true"> · </span><code>objective_localization_chance_coexists_with_deterministic_ensemble_evolution</code><span aria-hidden="true"> · </span><code>free_particle_solution_suppresses_far_coherence_and_tracks_classical_means</code><span aria-hidden="true"> · </span><code>trajectory_history_calculation_defines_actual_probabilities</code><span aria-hidden="true"> · </span><code>the_actual_trajectory_event_probability_is_the_selected_trace</code><span aria-hidden="true"> · </span><code>selective_evolution_defines_scoped_macroscopic_trajectories</code><span aria-hidden="true"> · </span><code>the_trajectory_probability_inherits_the_computed_survival_bound</code><span aria-hidden="true"> · </span><code>the_actual_trajectory_probability_is_between_the_no_jump_and_leakage_bounds</code><span aria-hidden="true"> · </span><code>the_resolution_margin_bounds_the_mean_not_every_realized_count</code><span aria-hidden="true"> · </span><code>constituent_localizations_amplify_and_induce_center_of_mass_dynamics</code><span aria-hidden="true"> · </span><code>rigid_body_approximation_localizes_center_of_mass_without_internal_damage</code><span aria-hidden="true"> · </span><code>one_parameter_choice_separates_microscopic_and_macroscopic_behavior</code><span aria-hidden="true"> · </span><code>one_grw_dynamics_and_parameter_choice_unify_micro_macro_behavior</code><span aria-hidden="true"> · </span><code>amplified_localization_yields_scoped_pointer_reduction</code><span aria-hidden="true"> · </span><code>paper_commitments_realize_objective_stochastic_localization</code><span aria-hidden="true"> · </span><code>macroscopic_coherence_suppression_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>localization_setup_realizes_shared_macroscopic_branch_pair</code><span aria-hidden="true"> · </span><code>amplification_calculation_realizes_shared_coherence_suppression</code><span aria-hidden="true"> · </span><code>grw_interpretation_realizes_shared_interference_bridge</code><span aria-hidden="true"> · </span><code>grw_inputs_make_shared_suppression_route_applicable</code><span aria-hidden="true"> · </span><code>constituent_localization_realizes_source_mechanistic_coherence_suppression_explanation</code><span aria-hidden="true"> · </span><code>amplified_localization_realizes_shared_coherence_suppression</code><span aria-hidden="true"> · </span><code>amplified_localization_exhibits_nonvacuous_shared_macroscopic_coherence_suppression</code><span aria-hidden="true"> · </span><code>amplified_localization_realizes_mechanistic_coherence_explanation</code><span aria-hidden="true"> · </span><code>grw_coherence_suppression_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>amplified_localization_establishes_grounded_shared_suppression</code><span aria-hidden="true"> · </span><code>grounded_amplified_localization_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>energy_nonconservation_is_explicit_but_parametrically_small</code><span aria-hidden="true"> · </span><code>approximated_macroscopic_state_obeys_small_diffusion_classical_mechanics</code><span aria-hidden="true"> · </span><code>phase_space_route_realizes_controlled_classical_recovery</code><span aria-hidden="true"> · </span><code>phase_space_route_realizes_effective_but_not_exact_classical_recovery</code><span aria-hidden="true"> · </span><code>paper_scope_retains_postulate_approximations_and_deferred_measurement</code><span aria-hidden="true"> · </span><code>the_partially_coherent_readout_keeps_actual_purity_and_coherence</code><span aria-hidden="true"> · </span><code>a_mixed_state_readout_does_not_require_exact_diagonalization</code><span aria-hidden="true"> · </span><code>finite_gaussian_localization_is_not_exact_coordinate_erasure</code><span aria-hidden="true"> · </span><code>exact_erasure_does_not_satisfy_the_finite_gaussian_formula</code><span aria-hidden="true"> · </span><code>complete_reduced_grw_localization_readout_realizes_source_boundaries</code><span aria-hidden="true"> · </span><code>grw_localization_realizes_shared_coherence_mixture_and_outcome_boundary</code><span aria-hidden="true"> · </span><code>named_modified_evolution_equation_does_not_supply_printed_localization_formulas</code><span aria-hidden="true"> · </span><code>stochastic_dynamics_does_not_imply_spontaneous_localization</code><span aria-hidden="true"> · </span><code>branching_individual_process_need_not_make_ensemble_relation_branch</code><span aria-hidden="true"> · </span><code>statistical_mixture_does_not_by_itself_supply_a_measurement_record</code><span aria-hidden="true"> · </span><code>rapid_suppression_does_not_imply_exact_energy_conservation</code><span aria-hidden="true"> · </span><code>constituent_rate_addition_does_not_by_itself_supply_selected_branch_decorrelation</code><span aria-hidden="true"> · </span><code>center_of_mass_localization_does_not_by_itself_protect_internal_structure</code><span aria-hidden="true"> · </span><code>definite_pointer_record_does_not_make_measurement_analysis_exhaustive</code><span aria-hidden="true"> · </span><code>the_nonselective_full_region_has_no_selection_trace_loss</code><span aria-hidden="true"> · </span><code>weighted_box_diagonal_is_the_weighted_interval_indicator</code><span aria-hidden="true"> · </span><code>weighted_box_diagonal_is_integrable</code><span aria-hidden="true"> · </span><code>the_weighted_box_trace_is_calculated_from_its_kernel</code><span aria-hidden="true"> · </span><code>the_weighted_box_has_real_trace</code><span aria-hidden="true"> · </span><code>the_box_preparation_has_unit_trace</code><span aria-hidden="true"> · </span><code>half_weight_conditioning_recovers_the_box_preparation</code><span aria-hidden="true"> · </span><code>a_half_weight_subensemble_is_not_its_normalized_conditional_kernel</code><span aria-hidden="true"> · </span><code>a_zero_weight_selection_does_not_define_a_unit_trace_conditional</code><span aria-hidden="true"> · </span><code>the_selected_exponential_kernel_has_its_actual_survival_weight</code><span aria-hidden="true"> · </span><code>normalized_conditioning_does_not_preserve_survival_mass</code><span aria-hidden="true"> · </span><code>a_near_one_upper_bound_does_not_establish_high_survival</code><span aria-hidden="true"> · </span><code>finite_intervals_do_not_supply_a_common_width_bound</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (13)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>ensemble_master_equation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>individual_stochastic_process_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>free_macroscopic_behavior_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>trajectory_description_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>constituent_amplification_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>rigid_body_reduction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>parameter_calibration_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>measurement_reduction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>energy_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>phase_space_classical_limit_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (20)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>master_route_exposes_printed_localization_formula_package</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>routes_have_exact_dependency_closure</code><span aria-hidden="true"> · </span><code>routes_expose_only_terminal_outputs</code><span aria-hidden="true"> · </span><code>early_source_local_setups_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>late_source_local_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>derived_setups_use_selected_predecessor_outputs</code><span aria-hidden="true"> · </span><code>early_calculation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>late_calculation_and_exactness_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>early_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>late_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>free_particle_result_retains_controlled_approximation</code><span aria-hidden="true"> · </span><code>rigid_body_result_retains_controlled_approximation</code><span aria-hidden="true"> · </span><code>effective_classical_recovery_retains_approximate_and_interpretive_status</code><span aria-hidden="true"> · </span><code>pointer_reduction_retains_interpretive_bridge</code><span aria-hidden="true"> · </span><code>qualified_scope_retains_open_obligations</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (40)</h3>
+            <p class="identifier-run"><code>masterEquationSetup</code><span aria-hidden="true"> · </span><code>localizationMasterFormulaPackage</code><span aria-hidden="true"> · </span><code>masterEquationCalculation</code><span aria-hidden="true"> · </span><code>pureInitialStatisticalState</code><span aria-hidden="true"> · </span><code>tracePreservingMixtureDynamics</code><span aria-hidden="true"> · </span><code>individualStochasticSetup</code><span aria-hidden="true"> · </span><code>individualBranchingCalculation</code><span aria-hidden="true"> · </span><code>individualStochasticEvolution</code><span aria-hidden="true"> · </span><code>freeParticleSetup</code><span aria-hidden="true"> · </span><code>freeParticleCalculation</code><span aria-hidden="true"> · </span><code>coherenceSuppressionAndClassicalMeans</code><span aria-hidden="true"> · </span><code>trajectorySetup</code><span aria-hidden="true"> · </span><code>trajectoryCalculation</code><span aria-hidden="true"> · </span><code>scopedTrajectoryDescription</code><span aria-hidden="true"> · </span><code>constituentSetup</code><span aria-hidden="true"> · </span><code>macroscopicBranchPairSetup</code><span aria-hidden="true"> · </span><code>amplificationCalculation</code><span aria-hidden="true"> · </span><code>amplifiedCenterOfMassDynamics</code><span aria-hidden="true"> · </span><code>rigidBodySetup</code><span aria-hidden="true"> · </span><code>rigidBodyCalculation</code><span aria-hidden="true"> · </span><code>rigidBodyReduction</code><span aria-hidden="true"> · </span><code>parameterLocalInputs</code><span aria-hidden="true"> · </span><code>parameterSetup</code><span aria-hidden="true"> · </span><code>parameterCalculation</code><span aria-hidden="true"> · </span><code>microscopicMacroscopicSeparation</code><span aria-hidden="true"> · </span><code>measurementLocalInputs</code><span aria-hidden="true"> · </span><code>measurementSetup</code><span aria-hidden="true"> · </span><code>measurementCalculation</code><span aria-hidden="true"> · </span><code>pointerReduction</code><span aria-hidden="true"> · </span><code>energySetup</code><span aria-hidden="true"> · </span><code>energyCalculation</code><span aria-hidden="true"> · </span><code>smallEnergyNonconservation</code><span aria-hidden="true"> · </span><code>phaseSpaceLocalInputs</code><span aria-hidden="true"> · </span><code>phaseSpaceSetup</code><span aria-hidden="true"> · </span><code>phaseSpaceCalculation</code><span aria-hidden="true"> · </span><code>stochasticClassicalMechanics</code><span aria-hidden="true"> · </span><code>phaseSpaceExactnessBridge</code><span aria-hidden="true"> · </span><code>effectiveClassicalRecovery</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>qualifiedScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (40)</h3>
+            <p class="identifier-run"><code>masterSetup</code><span aria-hidden="true"> · </span><code>masterFormula</code><span aria-hidden="true"> · </span><code>masterCalculation</code><span aria-hidden="true"> · </span><code>pureInitialState</code><span aria-hidden="true"> · </span><code>masterResult</code><span aria-hidden="true"> · </span><code>stochasticSetup</code><span aria-hidden="true"> · </span><code>stochasticCalculation</code><span aria-hidden="true"> · </span><code>stochasticResult</code><span aria-hidden="true"> · </span><code>freeSetup</code><span aria-hidden="true"> · </span><code>freeCalculation</code><span aria-hidden="true"> · </span><code>freeResult</code><span aria-hidden="true"> · </span><code>trajectorySetup</code><span aria-hidden="true"> · </span><code>trajectoryCalculation</code><span aria-hidden="true"> · </span><code>trajectoryResult</code><span aria-hidden="true"> · </span><code>constituentSetup</code><span aria-hidden="true"> · </span><code>branchPairSetup</code><span aria-hidden="true"> · </span><code>amplificationCalculation</code><span aria-hidden="true"> · </span><code>amplificationResult</code><span aria-hidden="true"> · </span><code>rigidSetup</code><span aria-hidden="true"> · </span><code>rigidCalculation</code><span aria-hidden="true"> · </span><code>rigidResult</code><span aria-hidden="true"> · </span><code>parameterInputs</code><span aria-hidden="true"> · </span><code>parameterSetup</code><span aria-hidden="true"> · </span><code>parameterCalculation</code><span aria-hidden="true"> · </span><code>parameterResult</code><span aria-hidden="true"> · </span><code>measurementInputs</code><span aria-hidden="true"> · </span><code>measurementSetup</code><span aria-hidden="true"> · </span><code>measurementCalculation</code><span aria-hidden="true"> · </span><code>measurementResult</code><span aria-hidden="true"> · </span><code>energySetup</code><span aria-hidden="true"> · </span><code>energyCalculation</code><span aria-hidden="true"> · </span><code>energyResult</code><span aria-hidden="true"> · </span><code>phaseSpaceInputs</code><span aria-hidden="true"> · </span><code>phaseSpaceSetup</code><span aria-hidden="true"> · </span><code>phaseSpaceCalculation</code><span aria-hidden="true"> · </span><code>phaseSpaceResult</code><span aria-hidden="true"> · </span><code>phaseSpaceExactnessBridge</code><span aria-hidden="true"> · </span><code>effectiveClassicalResult</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>scopeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (40)</h3>
+            <p class="identifier-run"><code>stateMasterSetup</code><span aria-hidden="true"> · </span><code>retainLocalizationMasterFormulaPackage</code><span aria-hidden="true"> · </span><code>supplyMasterCalculation</code><span aria-hidden="true"> · </span><code>statePureInitialState</code><span aria-hidden="true"> · </span><code>deriveMasterResult</code><span aria-hidden="true"> · </span><code>stateStochasticSetup</code><span aria-hidden="true"> · </span><code>supplyStochasticCalculation</code><span aria-hidden="true"> · </span><code>deriveStochasticResult</code><span aria-hidden="true"> · </span><code>stateFreeSetup</code><span aria-hidden="true"> · </span><code>supplyFreeCalculation</code><span aria-hidden="true"> · </span><code>deriveFreeResult</code><span aria-hidden="true"> · </span><code>stateTrajectorySetup</code><span aria-hidden="true"> · </span><code>supplyTrajectoryCalculation</code><span aria-hidden="true"> · </span><code>deriveTrajectoryResult</code><span aria-hidden="true"> · </span><code>stateConstituentSetup</code><span aria-hidden="true"> · </span><code>stateMacroscopicBranchPairSetup</code><span aria-hidden="true"> · </span><code>supplyAmplificationCalculation</code><span aria-hidden="true"> · </span><code>deriveAmplificationResult</code><span aria-hidden="true"> · </span><code>stateRigidSetup</code><span aria-hidden="true"> · </span><code>supplyRigidCalculation</code><span aria-hidden="true"> · </span><code>deriveRigidResult</code><span aria-hidden="true"> · </span><code>stateParameterInputs</code><span aria-hidden="true"> · </span><code>deriveParameterSetup</code><span aria-hidden="true"> · </span><code>supplyParameterCalculation</code><span aria-hidden="true"> · </span><code>deriveParameterResult</code><span aria-hidden="true"> · </span><code>stateMeasurementInputs</code><span aria-hidden="true"> · </span><code>deriveMeasurementSetup</code><span aria-hidden="true"> · </span><code>supplyMeasurementCalculation</code><span aria-hidden="true"> · </span><code>deriveMeasurementResult</code><span aria-hidden="true"> · </span><code>stateEnergySetup</code><span aria-hidden="true"> · </span><code>supplyEnergyCalculation</code><span aria-hidden="true"> · </span><code>deriveEnergyResult</code><span aria-hidden="true"> · </span><code>statePhaseSpaceInputs</code><span aria-hidden="true"> · </span><code>derivePhaseSpaceSetup</code><span aria-hidden="true"> · </span><code>supplyPhaseSpaceCalculation</code><span aria-hidden="true"> · </span><code>derivePhaseSpaceResult</code><span aria-hidden="true"> · </span><code>supplyPhaseSpaceExactnessBridge</code><span aria-hidden="true"> · </span><code>deriveEffectiveClassicalResult</code><span aria-hidden="true"> · </span><code>stateScopeAssessment</code><span aria-hidden="true"> · </span><code>deriveScopeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (11)</h3>
+            <p class="identifier-run"><code>ensembleMasterEquation</code><span aria-hidden="true"> · </span><code>individualStochasticProcess</code><span aria-hidden="true"> · </span><code>freeMacroscopicBehavior</code><span aria-hidden="true"> · </span><code>trajectoryDescription</code><span aria-hidden="true"> · </span><code>constituentAmplification</code><span aria-hidden="true"> · </span><code>rigidBodyReduction</code><span aria-hidden="true"> · </span><code>parameterCalibration</code><span aria-hidden="true"> · </span><code>measurementReduction</code><span aria-hidden="true"> · </span><code>energyAssessment</code><span aria-hidden="true"> · </span><code>phaseSpaceClassicalLimit</code><span aria-hidden="true"> · </span><code>scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (11)</h3>
+            <p class="identifier-run"><code>randomLocalizationMasterEquation</code><span aria-hidden="true"> · </span><code>stochasticIndividualEvolution</code><span aria-hidden="true"> · </span><code>exactFreeParticleSolution</code><span aria-hidden="true"> · </span><code>selectiveTrajectoryConstruction</code><span aria-hidden="true"> · </span><code>compositeRateAmplification</code><span aria-hidden="true"> · </span><code>controlledRigidBodyApproximation</code><span aria-hidden="true"> · </span><code>phenomenologicalParameterChoice</code><span aria-hidden="true"> · </span><code>scopedMeasurementInterpretation</code><span aria-hidden="true"> · </span><code>energyViolationEstimate</code><span aria-hidden="true"> · </span><code>controlledPhaseSpaceApproximation</code><span aria-hidden="true"> · </span><code>explicitLimitations</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="ensembleMasterEquation">
+        <h3 data-route-field="identifier"><code>ensembleMasterEquation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>randomLocalizationMasterEquation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMasterSetup</code>, <code>retainLocalizationMasterFormulaPackage</code>, <code>supplyMasterCalculation</code>, <code>statePureInitialState</code>, <code>deriveMasterResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>masterFormula</code>, <code>masterResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="individualStochasticProcess">
+        <h3 data-route-field="identifier"><code>individualStochasticProcess</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>stochasticIndividualEvolution</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>ensembleMasterEquation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateStochasticSetup</code>, <code>supplyStochasticCalculation</code>, <code>deriveStochasticResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>stochasticResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="freeMacroscopicBehavior">
+        <h3 data-route-field="identifier"><code>freeMacroscopicBehavior</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactFreeParticleSolution</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFreeSetup</code>, <code>supplyFreeCalculation</code>, <code>deriveFreeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>freeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="trajectoryDescription">
+        <h3 data-route-field="identifier"><code>trajectoryDescription</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>selectiveTrajectoryConstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateTrajectorySetup</code>, <code>supplyTrajectoryCalculation</code>, <code>deriveTrajectoryResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>trajectoryResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="constituentAmplification">
+        <h3 data-route-field="identifier"><code>constituentAmplification</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>compositeRateAmplification</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateConstituentSetup</code>, <code>stateMacroscopicBranchPairSetup</code>, <code>supplyAmplificationCalculation</code>, <code>deriveAmplificationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>amplificationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="rigidBodyReduction">
+        <h3 data-route-field="identifier"><code>rigidBodyReduction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>controlledRigidBodyApproximation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRigidSetup</code>, <code>supplyRigidCalculation</code>, <code>deriveRigidResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>rigidResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="parameterCalibration">
+        <h3 data-route-field="identifier"><code>parameterCalibration</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>phenomenologicalParameterChoice</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>freeMacroscopicBehavior</code>, <code>trajectoryDescription</code>, <code>constituentAmplification</code>, <code>rigidBodyReduction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateParameterInputs</code>, <code>deriveParameterSetup</code>, <code>supplyParameterCalculation</code>, <code>deriveParameterResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>parameterResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="measurementReduction">
+        <h3 data-route-field="identifier"><code>measurementReduction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>scopedMeasurementInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>constituentAmplification</code>, <code>parameterCalibration</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMeasurementInputs</code>, <code>deriveMeasurementSetup</code>, <code>supplyMeasurementCalculation</code>, <code>deriveMeasurementResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>measurementResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="energyAssessment">
+        <h3 data-route-field="identifier"><code>energyAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>energyViolationEstimate</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateEnergySetup</code>, <code>supplyEnergyCalculation</code>, <code>deriveEnergyResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>energyResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="phaseSpaceClassicalLimit">
+        <h3 data-route-field="identifier"><code>phaseSpaceClassicalLimit</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>controlledPhaseSpaceApproximation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>freeMacroscopicBehavior</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePhaseSpaceInputs</code>, <code>derivePhaseSpaceSetup</code>, <code>supplyPhaseSpaceCalculation</code>, <code>derivePhaseSpaceResult</code>, <code>supplyPhaseSpaceExactnessBridge</code>, <code>deriveEffectiveClassicalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>effectiveClassicalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scope">
+        <h3 data-route-field="identifier"><code>scope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>explicitLimitations</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScopeAssessment</code>, <code>deriveScopeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving ensemble/individual distinctions, mixed-state versus actualization, amplification dependencies, finite-time and rigid-body approximations, energy nonconservation, and deferred measurement scope.<div class="footer-files"><a href="../../PhysicsLogic/Papers/GRW1986.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/GRW1986/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/GRW1986/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-master","label":"Dynamics: master equation","terms":["localization master equation","ensemble master equation","deterministic ensemble evolution"]},
+      {"target":"concept-individual","label":"Dynamics: individual process","terms":["individual stochastic process","stochastic individual histories","objective chance"]},
+      {"target":"concept-mixture","label":"Distinction: mixture and outcome","terms":["mixed statistical state versus actual outcome","mixed statistical state","individual actualization"]},
+      {"target":"concept-objective","label":"Commitment: objective collapse","terms":["objective stochastic localization","commitment package","fundamental collapse"]},
+      {"target":"concept-free","label":"Result: free behavior","terms":["free macroscopic behavior","far-coherence damping","classical means"]},
+      {"target":"concept-amplification","label":"Mechanism: amplification","terms":["constituent amplification","rate addition","amplified localization"]},
+      {"target":"concept-rigid","label":"Approximation: rigid body","terms":["rigid-body approximation","internal structure","center-of-mass localization"]},
+      {"target":"concept-calibration","label":"Choice: parameters","terms":["parameter calibration","microscopic/macroscopic separation","phenomenological parameter choice"]},
+      {"target":"concept-pointer","label":"Result: pointer reduction","terms":["scoped pointer reduction","definite pointer record","wave-packet reduction"]},
+      {"target":"concept-classical","label":"Limit: classical recovery","terms":["controlled classical recovery","phase-space density","Liouville drift"]},
+      {"target":"concept-scope","label":"Scope: limitations","terms":["explicit limitations","localization origin","exhaustive measurement analysis"]},
+      {"target":"eq-master","label":"Equation 1: ensemble evolution","terms":["Hamiltonian part","localization term","forward semigroup"]},
+      {"target":"eq-individual","label":"Equation 2: branching histories","terms":["distinct possible final states","total deterministic forward relation"]},
+      {"target":"eq-free","label":"Equation 3: free particle","terms":["off-diagonal coherence","spread difference"]},
+      {"target":"eq-amplification","label":"Equation 4: composite rate","terms":["macroscopic localization rate","center-of-mass equation"]},
+      {"target":"eq-parameters","label":"Equation 5: scale separation","terms":["microscopic events","rapid macroscopic suppression"]},
+      {"target":"eq-pointer","label":"Equation 6: measurement trigger","terms":["macroscopically distinct pointer branches","definite record"]},
+      {"target":"eq-energy","label":"Equation 7: energy increase","terms":["energy nonconservation","bulk-temperature increase"]},
+      {"target":"eq-phase-space","label":"Equation 8: drift and diffusion","terms":["Fokker–Planck","small diffusion"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

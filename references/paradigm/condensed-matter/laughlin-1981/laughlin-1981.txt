@@ -1,0 +1,141 @@
+ PHYSICAL REVIE% B                                  VOLUME 23, NUMBER 10                                              15 MAY 1981
+
+
+                                   Quantized     Hall conductivity         in tsto dimensions
+
+                                                          R, B. Laughlin
+                                         Bell Laboratories,   Murray Hill, )Ver Jersey 07974
+                                                    (Received 20 January    1981)
+                   It is shown that the quantization of the Hall conductivity of two-dimensional metals which has
+                been observed recently by Klitzing, Dorda, and Pepper and by Tsui and Gossard is a conse-
+                quence of gauge invariance and the existence of a mobility gap. Edge effects are shown to have
+                no influence on the accuracy of quantization.     An estimate of the error based on thermal activa-
+                tion of carriers to the mobility edge is suggested.
+
+
+
+
+     There has been considerable interest in the re-                   in a mobility gap, as shown.
+  markable observation made recently by von Klitzing,                     We wish to relate the total current I carried around
+  Dorda, and Pepper' and by Tsui and Gossard that,                     the loop to the potential drop V from one edge to
+  under suitable conditions, the Hall conductivity of an               another. This current is equal to the adiabatic deriva-
+  inversion layer is quantized to better than one part in              tive of the total electronic energy U of the system
+   105 to integral muitiples of e2/h. The singularity of               with respect to the magnetic flux $ through the loop.
+  the result lies in the apparent total absence of the                 This may be obtained by differentiating with respect
+  usual dependence of this quantity on the density of                  to a uniform vector potential A pointing around the
+  mobile electrons, a sample-dependent     parameter, As               loop, in the manner
+  it has been proposed' to use this effect to define a
+                                                                                    BU    ~9U
+  new resistance standard or to refine the known value
+  of the fine-structure constant, an important issue at                             04    LOA
+
+ present is to what accuracy the quantization is exact,                This derivative is nonzero only by virtue of the phase
+ particularly in the regime of high impurity density,                  coherence of the wave functions around the loop. If,
+ Some light has been shed on this question by the re-                  for example, all the states are localized then the only
+ normalized weak-scattering calculations of Ando, '                    effect of A is to multiply each wave function by
+ who has sho~n that the presence of an isolated im-                    exp(ieAx /&c), where x is the coordinate around the
+ purity does not affect the Hall current. A similar                    loop, and the energy change and current are zero. If
+ result has been obtained recently by Prange, who                      a state is extended, on the other hand, such a gauge
+ has shown that an isolated 5-function impurity does                   transformation is illegal unless
+ not affect the Hall conductivity to lowest order in the
+ drift velocity u =cE/H, even though it binds a local-                      A=n-hc
+                                                                                  eL
+ ized state, because the remaining delocalized states
+carry exactly enough extra current to compensate for                     In the case on noninteracting electrons, phase
+ its loss. The exactness of these results and their ap-                coherence enables a vector potential increment to
+ parent insensitivity to the type or location of the im-
+purity suggest that the effect is due, ultimately, to a
+fundamental principle. In this communication, we
+point out that it is, in fact, due to the long-range
+phase rigidity characteristic of a supercurrent, and
+that quantization can be derived from gauge invari-
+ance and the existence of a mobility gap.
+    We consider the situation illustrated in Fig. 1, of a
+ribbon of two-dimensional metal bent into a loop of
+circumference L, and pierced every~here by a mag-
+netic field Ho normal to its surface. The density of
+states of this system, also illustrated in Fig. 1, con-
+sists, in the absence of disorder, of a sequence of 8
+functions, one for each Landau level. These                              FIG. 1. Left: Diagram of metallic loop. Right: Density
+broaden, in the presence of disorder, into bands of                   of states without (top) and with (bottom) disorder. Regions
+extended states separated by tails of localized ones.                 of delocalized states are shaded. The dashed line indicates
+We consider the disordered case with the Fermi level                   the Fermi level,
+23                                                                  RAPID COMMUNICATIONS                                             5633
+
+change the total energy by forcing the filled states to-                         Hamiltonian cannot excite quasiparticles across this
+ward one edge of the ribbon. Specifically, if one                                gap, it can only produce an excitation of the charge-
+adopts the usual isotropic effective-mass Hamiltonian,                           transfer variety discussed in the ideal case, although
+
+     H     =, e-2m
+                     1
+                              p
+                                  ——A +eEpy
+                                       c
+                                                                                 the number of electrons transferred need not be the
+                                                                                 ideal number, and can be zero, as is the case for
+                                                                                 most systems with gaps. Therefore, Eq. (11) is al-
+                                                                                 ways true, as a bulk property, for some integer n
+where Ep is the electric field across the ribbon, and                            whenever the local Fermi level lies everywhere in a
+adopts Landau gauge                                                              gap in the extended-state spectrum.
+     A =Hpyx                                                             (4)         At the edges of the ribbon, the effective gap col-
+                                                                                 lapses and communication between the extended
+then the wave functions, given by
+                                                                                 states and the local Fermi level is reestablished. Par-
+       =e 4 (p yo)
+     4a,                                                                         ticles injected into this region rapidly thermalize to
+~here $„ is the solution to the harmonic-oscillator                              the Fermi level, in the process losing all memory of
+equation                                                                         having been mapped adiabatically. This would be a
+                                                                                 significant source of error in Eq. (11) were it not for
+                                                                                 the fact that isothermal differentiation with respect to
+  2m'„p~'+,
+        2m'                       c
+                                            y' qb„= (n + —, )tru,   $„. (6)      @, the thermodynamically      correct procedure for ob-
+                                                                                 taining I, is equivalent to adiabatic differentiation in
+and yp is related to k by                                                        the sample interior and is reversible. Thus, slow ad-
+                                                                                 dition of 4P physically removes a particle from the
+                1            hk        cEp
+     yp=                                                                         local Fermi level at one edge of the ribbon and in-
+                0)           m             Hp
+                                                                                 jects it at the local Fermi level of the other, acting as
+                                                                                 a pump. Since the Fermi energy is defined as the
+are affected by a vector potential increment AAx only
+through the location of their centers, in the manner                             change in V resulting from the injection of a particle,
+                                                                                 and since e V is defined to be the Fermi-level differ-
+                             AA
+     yp        yp                                                                ence, edge effects are not a source of error in Eq. (11).
+                             Hp                                                      Several other sources remain to be investigated, in-
+The energy of the state, still given by                                          cluding possible $ dependence, the effect of substi-
+                                                                                 tuting the ring geometry of Fig. 1 for the usual strip
+           k
+               = (n. + 2 )@co, + eEayp + 2 m (cEO/Hp)                    (9)     geometry, and effects of tunneling. However, we
+thus changes linearly with 4A. This gives rise to the                            find it intuitively appealing that the quantum effect
+derivative in Eq. (1), which may be conveniently                                  should go hand in hand with the persistence of
+evaluated via the substitution                                                   currents, and thus that the physically significant
+                                                                                  source of error should be thermal activation of car-
+        9U               4U                                             (10)      riers to the mobility edge. These carriers produce a
+                                                                                  large, but finite, normal resistance per square R,
+with A$ = hc/e a flux quantum.  Since, by gauge in-                               which in the steady-state strip geometry, results in a
+variance (2), adding hQ maps the system back into                                 Hall resistance too small in the amount
+itself, the energy increase due to it results from. the                                                12
+net transfer of n eiectrons (no spin degeneracy) from                                                                                (12)
+one edge to the other. The current is thus                                              RH         R
+                         V             V                                         In summary, we have shown that the quantum Hall
+                                                                        (11)
+                                   h                                             effect is intimately related to the extended nature of
+   We now consider the dirty interacting system. As                              the states near the center of the disorder-broadened
+in the ideal case, gauge invariance is an exact sym-                             Landau level, and that edge effects do not influence
+metry forcing the addition of a flux quantum to                                  the accuracy of the quantization.    We speculate that
+result only in excitation or deexcitation of the original                        the only significant source of error is thermal activa-
+system. Also as in the ideal case, there is a gap,                               tion of carriers to the mobility edge.
+although the gap now exists between the electrons
+                                                                                                   ACKNOWLEDGMENTS
+and holes affected by the perturbation, those contigu-
+ous about the loop, rather than in the density of                                  I am grateful to P. A. Lee, D. C. Tsui, R. E.
+states. Since adiabatic change of the many-body                                  Prange, and H. Stormer for helpful discussions.
+
+
+'K. V. Klitzing„G. Dorda and M. Pepper, Phys. Rev. Lett.                          (unpublished).
+   45, 494 (1980).                                                                T. Ando, J. Phys. Soc. Jpn. 37, 622 (1974).
+2ldentical behavior has been seen in GaAs-Al„Ga~ „As                             4R. E. Prange (unpublished).
+   heterostructures. D. C. Tsui and A. C. Gossard
+

@@ -1,0 +1,202 @@
+%\documentclass[prl,twocolumn,amsmath,amssymb,floatfix,showpacs, galley]{revtex4}
+\documentclass[prl,twocolumn,amsmath,amssymb,floatfix,tighten,bibtex]{revtex4-1}
+\usepackage{graphicx}% Include figure files
+\usepackage{bm}% bold mat
+\usepackage{amssymb}
+\usepackage{color}
+\usepackage{epsfig}
+\usepackage{subfigure}
+
+\marginparwidth=5cm
+\newcommand{\be}{\begin{equation}}
+\newcommand{\ee}{\end{equation}}
+\addtolength{\topmargin}{1.0cm}
+
+\begin{document}
+
+%FELIX I changed the title.
+\title {Helical liquids and Majorana bound states in quantum wires}
+
+\author{Yuval Oreg,$^1$ Gil Refael,$^2$ and Felix von Oppen$^3$}
+
+\affiliation{$^1$Department of Condensed Matter Physics, Weizmann
+Institute of Science, Rehovot, 76100, Israel }
+\affiliation{$^2$Department of Physics, California Institute of Technology, Pasadena, California 91125, USA}
+\affiliation{$^3$Dahlem Center for Complex Quantum Systems and Fachbereich Physik, Freie Universit\"at Berlin, 14195 Berlin, Germany}
+\begin{abstract}
+We show that the combination of spin-orbit coupling with a Zeeman field or strong interactions may lead to the formation of a helical liquid in single-channel quantum wires. In a helical liquid, electrons with opposite velocities
+have opposite spin precessions. We argue that zero-energy Majorana bound states are formed in various situations
+when the wire is situated in proximity to a conventional $s$-wave superconductor. This occurs when the external magnetic field, the superconducting gap, or the chemical potential vary along the wire. We discuss experimental consequences of the formation of the helical liquid and the Majorana bound states.
+\end{abstract}
+
+ \maketitle
+
+{\it Introduction}.---States of matter that support Majorana fermions have received much attention in the context of quantum computation. A widely separated pair of Majorana bound states forms a nonlocal fermionic state which is immune to local sources of decoherence, thus providing a platform for fault-tolerant quantum memory.
+Moreover, since Majorana states realize a representation of the non-Abelian braid group, topological quantum information processing can, in principle, be effected by braiding operations~\cite{Nayak08}.
+To create these states in a geometry where they can be readily moved around and manipulated is therefore highly desirable.
+
+There are several suggestions for physical systems that support Majorana states, for particular ways to manipulate them, and for measuring their properties. These include fractional quantum Hall states at filling factor $\nu=5/2$~\cite{Moore91}, $p$-wave superconductors~\cite{Rice95}, surfaces of three-dimensional topological insulators in proximity to a superconductor~\cite{Fu08}, and helical edge modes of two-dimensional topological insulators in proximity to a ferromagnet and a superconductor~\cite{Nilsson08}. Recently, it was suggested that a semiconducting thin film sandwiched between an $s$-wave superconductor and a magnetic insulator~\cite{Sau10} will host Majorana states associated with superconducting vortices.
+
+In this manuscript, we show that quantum wires with strong spin-orbit coupling, such as InAs wires or banded carbon nanotubes form, similar to the edges of a topological insulator, a helical liquid. Consequently, we find that the quantum wires can support Majorana states when they are in proximity to $s$-wave superconductors. Locating the quantum wire on top of the superconductor would enable relatively easy manipulation and observation of the Majorana states.
+
+We find that the Majorana states can be formed in several ways. We will argue that they are formed when the chemical potential, the superconducting gap, or the external magnetic field have a particular spatial dependence. We will formulate precise conditions for their existence and discuss in detail their experimental signatures. The possible generalization to two-dimensional networks of wires will be also discussed.
+
+{\it Quantum wires with spin-orbit coupling}.---Spin-orbit coupling in wires adiabatically connected to reservoirs was considered long ago, both without electron-electron interactions~\cite{Moroz99} and with interactions~\cite{Moroz00} in the framework of Luttinger-liquid theory. Recently, this problem attracted renewed theoretical \cite{Hattori06} and experimental \cite{Wan09} interest, both with and without external magnetic field.
+
+Let us assume for definiteness that the electrons propagate along the $y$ direction, the spin-orbit coupling is in the $z$ direction, and the external magnetic field points along the $x$ direction. Including the proximity-induced superconducting gap $\Delta$ (assumed to be real), the Hamiltonian of the system is given by~\cite{Fu08}
+\begin{eqnarray}
+\label{eq:H0}
+H&=&\int \Psi^\dagger(y) {\cal H} \Psi(y) dy\; ; \;\;  \Psi^\dagger=\left(\psi^\dagger_\uparrow,\psi^\dagger_\downarrow,\psi_\downarrow,-\psi_\uparrow \right) \\
+{\cal H}&=&\left[p^2/{2m}-\mu(y)\right]\tau_z+ u(y) p\; \sigma_z \tau_z+B(y)\sigma_x+\Delta(y)\tau_x. \nonumber
+\end{eqnarray}
+Here, $\psi_{\uparrow,(\downarrow)}(y)$ is the annihilation operator of electrons with up (down) spin at position $y$.  The Pauli matrices $\sigma$ and $\tau$ operate in spin and particle-hole space, respectively.
+
+As we will see below, the main effect of a constant Zeeman field $B$ is to open up a gap in the spectrum near momentum $p=0$. We expect that a gap will also be opened near $p=0$ due to strong electron-electron interactions. \cite{Xu06,Wu06}. The parameter $B$ can therefore be interpreted more generally as the gap due to a magnetic field in a direction perpendicular to the spin-orbit coupling or the gap induced by electron-electron interactions. Neither the Zeeman field nor the interaction will open a gap at finite $p$ as this would require large momentum transfers. However, an antiferromagnet with periodicity comparable to $2 k_F$ of the wire will induce a magnetic gap near $p_1 = \pm k_F$ when brought in proximity to the wire. In the following, we will concentrate on the first option although in certain situations it may be easier to open a gap at $p_1$.
+
+To establish the possible phases of the wire, it is useful first to examine the system when the chemical potential $\mu$, the gap $\Delta$, the magnetic field $B$, and the spin-orbit coupling parameter $u$ (with dimension of velocity) are uniform along the wire. Denoting $\xi_p=p^2/2m-\mu$, we find the spectrum
+\begin{equation}
+\label{eq:Eigen}
+ E_\pm^2=B^2+\Delta^2+\xi_p^2+(u p)^2 \pm 2 \sqrt{B^2 \Delta^2+B^2 \xi_p^2+(u p)^2 \xi_p^2}
+\end{equation}
+In Fig.~\ref{fg:spectrum}, we plot the spectrum for several values of $B$, $\Delta$, and $\mu$ to exemplify the possible phases.
+There are two interesting points in the spectrum where gaps are opening. The first is in the central part of the spectrum near $p=0$ and the second near $\xi_p \pm u p =0 $.  We will denote these gaps as $E_0$ and $E_1$, respectively.
+\begin{figure}[b]
+%
+\begin{center}
+\includegraphics*[width=.2\textwidth]{Spec1.eps}
+\includegraphics*[width=.2\textwidth]{Spec2.eps}
+\includegraphics*[width=.2\textwidth]{Spec3.eps}
+\includegraphics*[width=.2\textwidth]{Spec4.eps}
+\includegraphics*[width=.2\textwidth]{Spec5.eps}
+\includegraphics*[width=.2\textwidth]{Spec6.eps}
+\includegraphics*[width=.2\textwidth]{Spec7.eps}
+\includegraphics*[width=.2\textwidth]{Spec8.eps}
+\end{center}
+\caption{\label{fg:spectrum} (a) Single-particle spectrum for $\mu=B=\Delta=0$. (The two colors denote the different spin components). The energy (momentum) scale is set by $m u^2/2$ (by $m u$), with $u$ the spin-orbit coupling strength. (b) Excitation spectrum of adding or removing an electron for $\mu=B=\Delta=0$. (c) Excitation spectrum for $B=1/4$, $\Delta=\mu=0$ where a spin gap opens near $p=0$.  (d) $B=2.5, \Delta = 1/2$, $\mu=0$ with a superconducting gap in the wings and a spin gap near the origin. This situation is analogous to a $p$-wave superconductor. We refer to this phase as the "spin gap phase" (e) $B=1/4=\Delta=1/4$, $\mu=0$. The gap near $p=0$ closes, the gap at finite $p$ persists. At this critical point a quantum phase transition occurs. (f) $B=1/4, \Delta=0.3$, $\mu=0$. All gaps in the excitation spectrum are controlled by $\Delta$. (g) $B=1/4, \Delta = .1,\mu=\sqrt{B^2-\Delta^2}=\sqrt{21}/20$. The gap at $p=0$ closes due to the shift in chemical potential. (h)
+A superconducting gap opens up in the entire spectrum due to the shift of the chemical potential above its critical value $\Delta=1/10, B=1/4,\mu=0.3$.}
+\end{figure}
+
+In the absence of pairing, a constant magnetic field perpendicular to the wire opens a gap at $p=0$ (cf.\ Fig.~\ref{fg:spectrum}c). When the chemical potential is situated in the gap, the system is very similar to the helical liquids formed at the edges of a topological insulator~\cite{Wu06}. Due to the finite Zeeman field, backscattering is not strictly suppressed due to time reversal symmetry. Nevertheless, backscattering from $p_1$ to $-p_1$ can be weak, especially when the scattering potential is sufficiently smooth. The suppression is less pronounced for local impurities~\cite{Maciejko09}. In the clean limit, the two-terminal conductance is $4 e^2/h$ for $|\mu|>B$ but
+$ 2 e^2/h$ as in helical liquids for $|\mu|<B$ \cite{Quay09}.
+
+Examining $E_-$ we notice that
+\begin{equation}
+\label{eq:E0}
+E_0=E(p=0)= |B-\sqrt{\Delta^2+\mu^2}|.
+\end{equation}
+For $B^2> \Delta^2+\mu^2$,  $E_0$ is a spin gap due to the Zeeman field (or strong interaction), while for $B^2< \Delta^2+\mu^2$ it is a superconducting gap. For  $B^2= \Delta^2+\mu^2$ a quantum phase transition occurs. At the same time the gap $E_1$ near $p^2=2 \mu m$ is always a superconducting gap which is less sensitive to the magnetic field and the chemical potential $\mu$. For non-zero $\Delta$, it remains finite.
+
+{\it Majorana states}.---The fact that $E_0$ can be closed by tuning $B$, $\Delta$, or $\mu$ enables the formation of zero-energy Majorana state in various ways. When $E_0$ is a spin gap we have a special situation in that the gap $E_1$ is with spin-up electrons for positive $p$ and with spin-down electrons for negative $p$. This is reminiscent of a one-dimensional $p$-wave superconductor \cite{Notepwave10}.
+
+
+Similar to the situation for edge states of 2D topological insulators \cite{Fu08}, we expect to find a Majorana bound state when $B$ changes in space and crosses $\Delta$, e.g. at $y=0$ (cf.\ Fig~\ref{fg:maj}b). An analogous effect will occur if $\Delta$ varies in space and crosses $B$ (cf. Fig~\ref{fg:maj}d). Most importantly, in wires with strong spin-orbit coupling we find yet another tuning parameter, the chemical potential $\mu$, to form a Majorana state. Assume that $B>\Delta$ so that for $\mu=0$ we have a spin gap $E_0$. On the other hand, the gap is a superconducting gap when $\mu >\sqrt{B^2-\Delta^2}$. Thus, we can form a Majorana state by tuning $\mu$ between these two values (cf.\ Fig~\ref{fg:maj}c). We note that changes in $\mu$ do not significantly influence the gap $E_1$, so that the electronic states near $\pm k_F$ do not play a role.
+
+It is well known that vortices of a $p$-wave superconductor support a zero-energy bound state~\cite{Read00}.
+Similarly, the ``$p$-wave" gap at $E_1$ enables the formation of Majorana states when $\Delta$ changes sign. These Majorana states are the relevant low-energy excitations when there is a simultaneous spin gap $E_0$ near $p=0$. It is important to note that due to the broken azimuthal symmetry, we find two Majorana states at the core rather than one.
+
+The one-dimensional geometry allows for a simple demonstration of how
+to form Majorana states, while having exact expressions for their wave
+functions in certain model situations. More specifically, let us consider a long ring with one conducting channel in proximity to a superconductor, as illustrated in Fig.\ \ref{fg:maj}a.
+
+{\bf Spatially varying $B$}.---(Fig.\ \ref{fg:maj}b) Assume that $B>\Delta$ for $y>0$ and $B<\Delta$ for $y<0$. (As shown in Fig.~\ref{fg:maj}b, the periodic boundary conditions require another point where $B=\Delta$.) Near the crossing point $y=0$, we can linearize $B(y) = \Delta + b y$. We thus consider the effective Hamiltonian (labeled by a subscript $b$ in reference to Fig.~\ref{fg:maj}b)
+\begin{equation}
+\label{eq:B}
+{\cal H}_b= u p \; \sigma_z \tau_z + B(y) \sigma_x + \Delta \tau_x
+\end{equation}
+with $\Delta>0$.
+Due to particle-hole symmetry, it is useful to square this Hamiltonian to diagonalize it. In addition to the square of each term and the mixed $B \Delta$ term, we obtain a term $\{u p \sigma_z \tau_z, B \sigma_x \}= i \sigma_y \tau_z u [p,B]= \sigma_y \tau_z u b $ which arises because $B$ depends on space and does not anticommute with the spin-orbit coupling. Collecting all terms, we have
+\begin{equation}
+\label{eq:H2B}
+  {\cal H}^2_b = (u p )^2 +B(y)^2+\Delta^2+ u b \sigma_y \tau_z +2 \Delta B(y) \sigma_x \tau_x
+\end{equation}
+Rotating ${\cal H}_b^2$ by $U^\dagger_b=1/2\left(\tau_z-i \tau_x - i \sigma_x \tau_z+ \sigma_x \tau_x \right)$, we find that $U_b\cdot{\cal H}_b^2\cdot U_b^\dagger$ is diagonal with components $(u p)^2+\left(\Delta\pm B\right)^2 \pm u b$.
+The interesting modes are those with a minus sign in the brackets, $\Delta-B$. They correspond to a simple harmonic oscillator Hamiltonian with ground-state wave function $\varphi(y)=( b/(u \pi)^{1/4})  e^{- b y^2/ (2 u)}$  and energies
+$E^2_n= 2 u b (n +1/2) \pm u b,\; n=0,1,2,\ldots$. For $b>0$, the minus sign yields a zero-energy state with creation operator
+\begin{eqnarray}
+\label{eq:sol}
+ \gamma^\dagger_b&=& \gamma_b= \frac{1}{\sqrt{2}} \left(\eta_1 - \eta_2\right)=\frac{1}{2}\left( \psi_\uparrow - i \psi_{\downarrow}+ i \psi^\dagger_\downarrow+\psi^\dagger_\uparrow \right) \nonumber \\
+\eta_1&=&1/\sqrt{2}\left({\psi^\dagger_\uparrow+\psi_\uparrow}\right); \;
+\eta_2=1/(\sqrt{2} i ) \left({\psi^\dagger_\downarrow-\psi_\downarrow}\right).
+\end{eqnarray}
+The Majorana state at the second crossing point along the ring follows by $b \rightarrow -b$. Thus, this zero-energy state is $E^+_0=0$ with Majorana operator $-i/\sqrt{2} (\eta_1+\eta_2)$.
+
+{\bf Spatially varying $\Delta$}.---(Fig.\ref{fg:maj}c) If $\Delta$ depends on $y$, say as $\Delta(y)= B + d y$, with $B$ being constant, the Hamiltonian becomes
+\begin{equation}
+\label{eq:H2D}
+ {\cal H}^2_d = (u p )^2 +B^2 + \Delta(y)^2+ u d \sigma_z \tau_y + 2 \Delta(y) B \sigma_x \tau_x.
+\end{equation}
+The symmetry between $\tau$ and $\sigma$ in Eqs.~(\ref{eq:H2B}) and (\ref{eq:H2D}) implies that Majorana states also emerge in this case and that the diagonalizing matrix now takes the form $U^\dagger_d= U^\dagger_b (\tau \leftrightarrow \sigma)$. This yields (for positive $d$) $\gamma_d=\gamma_d^\dagger=\left(\eta_1-\eta_2\right)/\sqrt{2}$.
+\begin{figure}[h]
+\begin{center}
+\includegraphics*[width=.4\textwidth]{Majall.eps}
+\end{center}
+\vspace{-.5cm}
+\caption{\label{fg:maj} (a) Wire in a ring geometry. Both halves have constant parameters and are joined by short junctions with a linearly varying parameter. Majorana states (marked by circles) are formed at the junctions. (b) Majorana state in the sector $p=0$ when $B$ varies. The gap in the finite-$p$ sector remains finite in the entire wire. (c) Majorana state in the sector $p=0$ when $\Delta$ varies. (d) Majorana state in the sector $p=0$ when $\mu$ varies. (e) ``$p$-wave" Majorana state when $\Delta$ changes sign. The sector $p=0$ remains gapped in the entire wire. Each crossing with $\Delta=0$ hosts two Majorana states.}
+\end{figure}
+
+{\bf Spatially varying $\mu$}.---(Fig.\ref{fg:maj}d) If $B>\Delta$ in the entire wire, then the interface between regions with $\mu^2 < B^2-\Delta^2$ where there is a spin gap and with $|\mu|^2> B^2-\Delta^2 $ where the gap is  superconduting, will also support a Majorana state.
+
+To derive the wave function of the Majorana state, we assume that $\mu$ jumps abruptly at $y=0$ with $\mu_l^2 < B^2-\Delta^2$ for $y<0$ and $\mu_r^2 > B^2-\Delta^2$ for for $y>0$. We match the wave function at $y=0$, using the ansatz $\psi_r \propto e^{-k_r y} $ for $y>0$ and $\psi_l \propto e^{k_l y} $ for $y<0$. This gives $ {\cal H} = - (\Theta(y)k_r-\Theta(-y)k_l)i u \tau_z \sigma_z - \mu \tau_z + B\sigma_x +\Delta \tau_x$ with eigenvalues $u k_{r,(l)\pm}= \Delta \pm \sqrt{B^2-\mu_{(l)r}^2}$ and corresponding eigenvectors $\psi_\pm^r=e^{-(+)k_{r(l) \pm} y}\left(1,e^{\pm i\theta_{r(l)}},i,-i e^{\pm i \theta_{r(l)}} \right)^T/2$ with $B e^{i\theta_{r(l)}}= \mu_{r(l)}+i \sqrt{B^2-\mu_{r(l)}^2}$. It is straightforward to verify that $\psi_{r(l)}\cdot \Psi =(\psi_{r(l)}\cdot \Psi)^\dagger$ are Majorana operators, with $\psi$ a simple c-number. Thus, we find that the wave function $\psi(y)$ of the Majorana state is
+\begin{equation}
+\label{eq:mu}
+\left\{\begin{array}{lc}
+2i\sin\theta_r\cdot\psi^{(0)\ell}_{-} & y<0 \\
+(e^{-i\theta_l}-e^{-i\theta_r})\psi^{(0)r}_{+}+
+(e^{i\theta_r}-e^{-i\theta_l})\psi^{(0)r}_{-} &
+y>0
+\end{array}\right.
+\end{equation}
+
+{\bf ``$p$-wave" Majorana modes}.---(Fig.\ \ref{fg:maj}e) An
+interesting situation occurs when $B>|\Delta|$ in the entire wire so
+that there is a gap near $p=0$. A sign change of $\Delta$ will then
+support two Majorana bound states arising from the region $\pm k_F$ of
+the dispersion. These states which are located near the zeroes of
+$\Delta$ are one-dimensional analogs of the situation discussed in
+``$p$-wave" superconductors \cite{Moore91} and its semiconductor
+version~\cite{Sau10}. Formally, it is very similar to the case of
+edges of two-dimensional topological superconductor. If we choose
+$\mu=0$ and linearize the spectrum for spin up (down) electrons, the
+two Majorana states emerge from an analysis which is similar to the
+one given above for linearly varying $\Delta$ and $B$.
+
+
+Denoting $p_1=2 m u c$, $(2 c^2-1)^2= 1+\left[B/(m u^2/2)\right]^2/4$ and shifting the momentum for spin up (down) electrons by $p_1$ ($-p_1$), we find ${\cal H}_e \approx \tilde u p \sigma_z \tau_z + d y \tau_x$, with $\tilde u = u (2c-1/c) $. This Hamiltonian separates into two $2 \times 2$ matrices each of which has a zero-energy solution, $a_1=1/\sqrt{2} \left( i \psi_{\uparrow}+ \psi^\dagger_{\downarrow} \right)\varphi(y)$ and $a_2=1/\sqrt{2} \left( i \psi_{\downarrow}+ \psi^\dagger_{\uparrow} \right)\varphi(y)$ with $\varphi(y) =e^{-d y^2/2 \tilde u}/\sqrt{2 \pi d/\tilde u}$. These are separated from the excited states with energy $\sqrt {2 \tilde u d}$. From the two degenerate states, we can build two Majorana modes $2(a_1-i a_2) =\psi^\dagger_\downarrow+\psi_\downarrow-i \psi^\dagger_\uparrow + i \psi_\uparrow$ and $2(a_1+i a_2) = i \psi^\dagger_\uparrow+i \psi_\uparrow+ \psi^\dagger_\downarrow - \psi_\downarrow$.
+
+{\it Experimental realization}.---There are several candidates of wires with strong spin-orbit coupling. In carbon nanotubes, spin-orbit coupling arises due to curvature effects~\cite{Kuemmeth08}. Here we need the spin-orbit coupling to be strong in the direction of propagation, requiring that the tube is bent along its axis. Alternatively, one could introduce a strong electric field perpendicular to the axis. Another candidate is a wire of InAs in the wurtzite structure which is known to have strong spin-orbit coupling~\cite{Fasth07}. The velocity $u$ is related to the experimentally measured parameter $\lambda_{\rm S0} = 100
+nm = m u$ and $\Delta_{\rm SO} = 250 \mu V= m u^2/2$ via $u \sim \hbar 2 \Delta_{\rm SO} \lambda_{\rm SO} \approx 7.6 \times 10^6$cm/sec and $m= \hbar^2/\lambda_{\rm SO}^2 2 \Delta= 0.015 m_e$, with $m_e$ the free electron mass.
+
+Majorana states can now be realized by spatial variations of the Zeeman field, of proximity-induced superconductivity, or, most importantly, of the chemical potential. The Majorana state will be situated near locations with $B^2-(\mu^2+\Delta^2)=0$. It appears to be particularly attractive to tune the chemical potential (Fig~\ref{fg:maj}d), which can be achieved by a gate electrode or by separate superconducting substrates with an adjustable chemical potential. STM experiments should provide the most direct signatures of the Majorana states \cite{Kraus09}. Case (e) is special in that each zero of $\Delta$ hosts two Majorana states which would split in energy due to a small coupling~\cite{Cheng09}.
+
+When $\Delta$ changes its sign at one point only in case (e) (e.g.\ by threading the loop by half a superconducting flux quantum), the system becomes a very close analog of the rf SQUID setup discussed in Ref.\ \cite{Fu09}, where the Majorana states are formed at the interface between a superconductor  and a spin-Hall insulating segment. Thus, we also find a fractional Josephson effect with flux periodicity $h/e$ rather the $h/(2 e)$, as in Ref.\ \cite{Fu09}. Low-frequency shot noise would also reveal the anomalous Josephson periodicity.
+
+Moreover, the configuration of Fig.~\ref{fg:var} provides additional flexibility to probe the system when the central region is also in contact with a superconductor. When $B>\Delta$, there is a superconducting gap near $p_1$ over the entire sample and a $\Delta-B-\Delta$ gap structure with the associated Majorana states at the interfaces for the sector near $p=0$. One can now manipulate and measure each Majorana fermion separately by tuning the phase differences between the adjacent superconductors independently. 
+%For example, we may pass a vortex (associated with two Majorana states from the $p_1$-sector of the spectrum when the vortex is located at the quantum wire) through the central ($B$) region. One may expect that this causes an effective $\pi$ phase shift between the two Majorana states, reminiscent of braiding operations of the Majorana modes~\cite{Ivanov01,Ady04}
+
+For example, we may expect that a vortex which crosses the middle (B) sector will have non-trivial effects on the Majorana wave functions, effectively braiding with them~\cite{Ivanov01,Ady04}. More generally, one can now explore the persistent current in this system as a function of both phase differences $\phi_l-\phi_c$ and $\phi_c-\phi_r$ (cf. Fig.~\ref{fg:var}). We leave a more detailed investigation of these aspects for future work.
+
+
+
+\begin{figure}[t]
+\begin{center}
+\includegraphics*[width=.45\textwidth]{var.eps}
+\end{center}
+\vspace{-1cm}
+\caption{\label{fg:var} $\mu$, $B$ or $\Delta$ are tuned so that in the middle superconductor we have a spin gap while the other superconductors have a superconduting gap. In this configuration, it is possible to manipulate the two junctions separately by changing the superconducting phase difference between the neighboring regions.}
+\end{figure}
+
+{\it Conclusions}.---We have shown that wires with strong spin-orbit coupling in proximity to a superconductor host an interesting effective helical state. By tuning the superconducting gap $\Delta$, the spin gap $B$, or the chemical potential $\mu$,  Majorana states can be created and detected in various experimental ways.
+
+In principle, one can fabricate more complicated networks of wires situated on top of a conventional superconductor. With appropriate gates, pairs of Majorana states can be created, manipulated, and interchanged. The non-Abelian character of the system should become apparent in such networks. Methods to manipulate the Majorana modes and experimental consequences for the conductance will be the subject of future research.
+
+While finishing this manuscript we became aware of the preprint \cite{Lutchyn10} which has some overlap with our results.
+
+{\it Acknowledgements}.---We would like to thank Joel Moore, Jason
+Alicea and Erez Berg for enlightening discussions. The research was
+supported by ISF, BSF and DIP grants, as well as Packard and Sloan
+fellowships and from the Institute for Quantum Information under NSF
+grants PHY-0456720 and PHY-0803371.
+\bibliographystyle{prsty}
+\bibliography {F:/oreg/MyDocs/G-disk-Active/ref/library}
+%\bibliography{library}
+\end{document}

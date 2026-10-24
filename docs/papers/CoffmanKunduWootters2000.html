@@ -1,0 +1,887 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Coffman, Kundu, and Wootters on distributed three-qubit entanglement.">
+  <title>Distributed Entanglement — The Logical Anatomy of Coffman–Kundu–Wootters 2000</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 034</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Quantum information</p>
+      <h1>Distributed Entanglement</h1>
+      <p class="subtitle">
+        The logical anatomy of three-qubit tangle monogamy, its mixed-state
+        extension, the invariant residual tangle, and the conjectural many-qubit scope
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> V. Coffman, J. Kundu, and W. K. Wootters</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.CoffmanKunduWootters2000</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">For a pure three-qubit state, the pairwise tangles sharing qubit A obey τ<sub>AB</sub> + τ<sub>AC</sub> ≤ τ<sub>A(BC)</sub>; convex-roof averaging extends the bound to mixed states, a saturating family makes the pure bound sharp, and the nonnegative permutation-invariant residual is interpreted as three-way tangle</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">5 independent routes · 25 semantic claims · 25 sourced steps · 15 premise-free source contracts · 10 exact semantic joins · 12 paper-local countermodels · 18 independently audited fidelity boundaries · 1 typed tangle definition · 1 author-level n-qubit conjecture</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization separates five independent routes in
+          Coffman–Kundu–Wootters. The primary route selects a pure state of three
+          binary subsystems and retains equations (1)-(2) for the spin-flipped
+          pair density matrix and ordered four-root tangle definition. The
+          interpretation of tangle remains a paper-local physical premise. A
+          typed equations-(3)-(10) readout retains
+          the two nonzero-eigenvalue formulas, the three-qubit coefficient
+          expansion, the ten-index coefficient contraction, the epsilon
+          convention, and the determinant reductions.
+          Lean derives from that package that the AB and AC tangles are bounded
+          by the corresponding spin-flip traces and that their trace sum is four
+          times the determinant of the reduced state of A. A separate output
+          identifies the same determinant with the tangle between A and the
+          composite subsystem BC. Linear arithmetic then gives τ<sub>AB</sub> + τ<sub>AC</sub> ≤
+          τ<sub>A(BC)</sub>. A separate mixed-state route takes an optimal
+          pure-state decomposition and convexity as supplied calculation outputs
+          and yields the analogous convex-roof bound. A third route exhibits a
+          family realizing every nonnegative pair of tangles whose sum is at most
+          one, so the pure inequality is sharp. An interpretive assessment says no
+          monotone function of tangle strengthens it, while an explicit W-state
+          calculation shows that entanglement of formation does not obey the same
+          additive inequality: 0.601 + 0.601 exceeds 1. The fourth route defines
+          the residual tangle as the part of τ<sub>A(BC)</sub> not assigned to the
+          two pairs. All eight complex state amplitudes give the original four
+          diagonal, six planar, and two tetrahedral monomials, and the imported
+          determinant on the two-dimensional spectral range yields
+          τ<sub>ABC</sub> = 4|d<sub>1</sub> − 2d<sub>2</sub> + 4d<sub>3</sub>|.
+          Lean proves the polynomials permutation invariant; only then is the
+          residual interpreted as genuine three-way entanglement. The final route contrasts
+          GHZ and single-excitation states and states the arbitrary-n-qubit
+          monogamy relation as an author expectation, not as a consequence of the
+          proved three-qubit and mixed-state bounds.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement, dependency,
+        equation-level paraphrase, and epistemic qualifier in this edition is taken
+        only from <code>CoffmanKunduWootters2000.lean</code>,
+        <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The spin-flip
+        general spectral and coefficient-contraction proofs and convex-roof
+        minimization remain explicit Lean hypotheses. The printed
+        equations-(1)-(10) are retained as proposition-valued source formulas;
+        finite density matrices now independently realize the singlet and GHZ
+        examples and the actual equation-(1) spin flip.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#tangle-scope">2 · Tangle and scope</a>
+      <a href="#pure-monogamy">3 · Pure-state bound</a>
+      <a href="#mixed-sharpness">4 · Mixed states and sharpness</a>
+      <a href="#residual">5 · Three-way residual</a>
+      <a href="#examples-scope">6 · Examples and n-qubit scope</a>
+      <a href="#shared-semantics">7 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>The monogamy inequality, residual invariant, and many-qubit conjecture occupy different logical routes</h2>
+        </div>
+
+        <p class="lead dropcap">
+          The main conclusion is the pure three-qubit tangle inequality. The
+          mixed-state extension, proof of sharpness, residual-tangle analysis, and
+          examples-plus-generalization route are source-mapped independently. This
+          prevents two common collapses of logic: pairwise entanglement alone does
+          not define a three-way invariant, and a proved three-qubit bound does not
+          prove the conjectured arbitrary-qubit extension.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary">
+            <strong>Pure-state monogamy</strong>
+            <span>equations-(1)-(2) definition · equations-(3)-(10) readout · derived trace bounds · composite tangle · shared constraint</span>
+          </div>
+          <div class="route-independent">
+            <div class="route-columns">
+              <div class="route-node mode"><strong>Mixed-state extension</strong><span>optimal decomposition · convexity · convex-roof inequality</span></div>
+              <div class="route-node mode"><strong>Sharpness and measures</strong><span>saturating family · strongest tangle bound · formation counterexample</span></div>
+            </div>
+            <div class="route-columns">
+              <div class="route-node extension"><strong>Residual three-way tangle</strong><span>residual definition · invariant polynomial · permutation symmetry · interpretation</span></div>
+              <div class="route-node extension"><strong>Examples and scope</strong><span>GHZ · W family · arbitrary-n-qubit author expectation</span></div>
+            </div>
+          </div>
+          <figcaption id="route-caption">
+            Figure 1. All five routes are formally independent. The pure route is
+            the paper argument’s main conclusion; the other routes refine its
+            applicability, sharpness, interpretation, and proposed generalization.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>Retained qualification</th></tr></thead>
+          <tbody>
+            <tr><td>Spin-flip and tangle definition</td><td><span class="status paper-derivation">typed source formulas</span></td><td>Equations (1)-(2) are retained; positivity, spectral existence, and interpretation are supplied, not reproved.</td></tr>
+            <tr><td>Pure three-qubit inequality</td><td><span class="status paper-derivation">paper derivation</span></td><td>Pair bounds, trace identity, and composite identification are explicit inputs.</td></tr>
+            <tr><td>Mixed-state extension</td><td><span class="status paper-derivation">convex-roof calculation</span></td><td>Optimal decomposition and convexity remain named calculation outputs.</td></tr>
+            <tr><td>Sharpness</td><td><span class="status paper-derivation">saturating-family calculation</span></td><td>Every admissible pair of tangles is realized by a pure state.</td></tr>
+            <tr><td>Alternative-measure claim</td><td><span class="status interpretation">interpretive assessment</span></td><td>It is conditional on the sharpness result.</td></tr>
+            <tr><td>Residual polynomial</td><td><span class="status paper-derivation">paper calculation</span></td><td>Nonnegativity and permutation invariance are supplied exact outputs.</td></tr>
+            <tr><td>Residual as three-way entanglement</td><td><span class="status interpretation">interpretive inference</span></td><td>The interpretation requires the invariant decomposition.</td></tr>
+            <tr><td>Arbitrary n-qubit extension</td><td><span class="status expectation">author expectation</span></td><td>The three-qubit proofs do not establish it.</td></tr>
+          </tbody>
+        </table>
+
+      </section>
+
+      <section id="tangle-scope">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>Tangle is selected as the pair-entanglement measure for three binary subsystems</h2>
+        </div>
+
+        <p class="lead">
+          The opening scope consists of a three-qubit system with binary subsystems
+          A, B, and C. Tangle measures pair entanglement in the selected regime.
+          The definition calculation supplies the AB and AC reduced density
+          matrices, their spin flips, and their tangles. For both pairs it retains
+          the standard pair basis, printed σ<sub>y</sub> matrix, tensor-square
+          action, entrywise complex conjugation, ordered nonnegative roots, and
+          max-squared tangle formula. It also supplies the
+          interpretation that zero tangle means unentangled, unit tangle means
+          completely entangled, and entanglement of formation is monotone in tangle.
+        </p>
+
+        <div class="equation" id="eq-spin-flip-definition">
+          ρ̃<sub>AB</sub>
+          = (σ<sub>y</sub> ⊗ σ<sub>y</sub>)
+          ρ<sub>AB</sub><sup>*</sup>
+          (σ<sub>y</sub> ⊗ σ<sub>y</sub>),
+          <br>
+          σ<sub>y</sub> =
+          [0 −i; i 0].
+          <span class="condition">equation (1), retained entrywise in the standard pair basis</span>
+        </div>
+
+        <div class="equation" id="eq-tangle-definition">
+          τ<sub>AB</sub>
+          = [max{λ<sub>1</sub> − λ<sub>2</sub> − λ<sub>3</sub> − λ<sub>4</sub>, 0}]<sup>2</sup>,
+          <br>
+          λ<sub>1</sub> ≥ λ<sub>2</sub> ≥ λ<sub>3</sub> ≥ λ<sub>4</sub> ≥ 0.
+          <span class="condition">equation (2), four ordered square roots of nonnegative product eigenvalues</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>What Lean does and does not calculate here</h3>
+          <p>
+            <code>TangleDefinitionCalculation</code> carries separate
+            <code>TangleDefinitionFormulaAt</code> readouts for AB and AC.
+            <code>MatrixDomainAt</code> requires positivity, unit trace, and
+            the characteristic polynomial of the actual spin-flip product.
+            Lean checks that equation (2) makes each selected pair tangle
+            nonnegative. General spectral existence remains an explicit input;
+            the concrete singlet and GHZ reductions are checked separately.
+            The separate
+            <code>SpinFlipTraceFormulaAt</code> package retains the ordered
+            square-root eigenvalues, equations (3)–(7), the unit-trace
+            determinant reduction, and the symmetric AC formula.
+            Lean derives the pairwise bounds and equation-(10) identity from
+            those propositions; it does not assume the desired monogamy
+            inequality as part of the definition.
+          </p>
+        </div>
+
+        <p>
+          The pure-state setup adds that the selected state is a pure state of the
+          three-qubit system. A formal countermodel,
+          <code>pure_tripartite_setup_does_not_supply_the_monogamy_calculation</code>,
+          makes explicit that this setup alone contains no sharing inequality.
+        </p>
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Actual two-qubit density operators</span><span class="status deduction">Lean checked</span></div>
+          <p>The finite realization uses convex mixtures of product density matrices as the definition of separability. The singlet has spin-flip roots 1,0,0,0 and tangle one. The actual GHZ reduction is the equal mixture of the 00 and 11 projectors; its roots are 1/2,1/2,0,0, its tangle is zero, and its marginal entropy is log 2. A positive numeric root list cannot replace the characteristic polynomial, and unit trace cannot replace positivity.</p>
+          <span class="source-anchor"><code>singlet_has_unit_source_tangle</code> · <code>ghz_reduction_realizes_zero_two_qubit_tangle</code> · <code>named_positive_roots_do_not_supply_the_actual_matrix_spectrum</code> · <code>certified_tangle_definition_retains_both_actual_matrix_spectra</code></span>
+        </div>
+      </section>
+
+      <section id="pure-monogamy">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>Two trace bounds and one determinant identity force pure-state monogamy</h2>
+        </div>
+
+        <p class="lead">
+          For each reduced pair, the typed source formula records the two
+          ordered nonnegative square-root eigenvalues and the trace identity
+          behind the bound:
+        </p>
+
+        <div class="equation" id="eq-eigenvalue-formulas">
+          τ<sub>AB</sub> = (λ<sub>1</sub><sup>AB</sup> − λ<sub>2</sub><sup>AB</sup>)<sup>2</sup>,
+          &nbsp;
+          T<sub>AB</sub> = (λ<sub>1</sub><sup>AB</sup>)<sup>2</sup> + (λ<sub>2</sub><sup>AB</sup>)<sup>2</sup>,
+          <br>
+          and likewise for AC.
+          <span class="condition">equation (3) and its AC analogue</span>
+        </div>
+
+        <p>
+          Nonnegativity of those square roots gives the two exact trace bounds:
+        </p>
+
+        <div class="equation" id="eq-pair-bounds">
+          τ<sub>AB</sub> ≤ T<sub>AB</sub>,
+          &nbsp;&nbsp;
+          τ<sub>AC</sub> ≤ T<sub>AC</sub>.
+          <span class="condition">pairwise eigenvalue calculation, equations (3)–(4)</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>
+          The coefficient contraction in equation (6), its equation-(7)
+          determinant reduction, the two-by-two unit-trace identity, and the
+          symmetric AC formula give
+        </p>
+
+        <div class="equation" id="eq-determinant-pair">
+          T<sub>AB</sub> = 2(det ρ<sub>A</sub> + det ρ<sub>B</sub> − det ρ<sub>C</sub>),
+          <br>
+          T<sub>AC</sub> = 2(det ρ<sub>A</sub> + det ρ<sub>C</sub> − det ρ<sub>B</sub>).
+          <span class="condition">equations (7)–(9)</span>
+        </div>
+
+        <p>
+          Adding those formulas and using the composite-tangle identification
+          makes the same quantity appear on both sides:
+        </p>
+
+        <div class="equation" id="eq-trace-identity">
+          T<sub>AB</sub> + T<sub>AC</sub>
+          = 4 det ρ<sub>A</sub>
+          = τ<sub>A(BC)</sub>.
+          <span class="condition">equations (7)–(10) plus the A|(BC) identification</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>
+          Adding the two upper bounds and substituting the identity yields the main
+          result:
+        </p>
+
+        <div class="equation" id="eq-pure-monogamy">
+          τ<sub>AB</sub> + τ<sub>AC</sub>
+          ≤ τ<sub>A(BC)</sub>.
+          <span class="condition">pure three-qubit tangle monogamy</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Pure-state monogamy theorem</span><span class="status paper-derivation">Lean checked by linear arithmetic</span></div>
+          <p>The equations-(3)-(10) readout yields the pair trace bounds and summed trace identity; with composite-tangle identification, these imply the tangle-sharing inequality.</p>
+          <span class="source-anchor"><code>spin_flip_trace_formula_establishes_pair_trace_bounds</code> · <code>spin_flip_trace_formula_establishes_trace_determinant_identity</code> · <code>pure_three_qubit_tangle_is_monogamous</code> · arXiv v2 pp. 4–5, equation (12)</span>
+        </div>
+
+        <p>
+          The paper-local model maps τ<sub>AB</sub> and τ<sub>AC</sub> to two
+          competing demands and τ<sub>A(BC)</sub> to their joint capacity. Thus the
+          same result realizes a shared tripartite sharing constraint: entanglement
+          committed to one pair is unavailable to the competing pair.
+        </p>
+      </section>
+
+      <section id="mixed-sharpness">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>Convex-roof averaging extends the bound, and a saturating family proves it is sharp</h2>
+        </div>
+
+        <p class="lead">
+          The mixed-state route packages a mixed state, an optimal pure-state
+          decomposition, convexity of tangle on pair states, and the averaged
+          inequality as one supplied calculation. Its checked theorem projects the
+          resulting bound:
+        </p>
+
+        <div class="equation" id="eq-mixed-monogamy">
+          τ<sub>AB</sub>(ρ) + τ<sub>AC</sub>(ρ)
+          ≤ τ<sub>A(BC)</sub><sup>mixed</sup>(ρ).
+          <span class="condition">optimal decomposition and convexity, equation (14)</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Mixed-state monogamy theorem</span><span class="status paper-derivation">convex-roof output</span></div>
+          <p>The supplied optimal-decomposition and convexity calculation establishes the mixed bound.</p>
+          <span class="source-anchor"><code>optimal_decomposition_and_convexity_give_mixed_monogamy</code> · arXiv v2 p. 6</span>
+        </div>
+
+        <h3>The pure inequality is as strong as possible</h3>
+        <p>
+          The saturating-family calculation is quantified over any two
+          nonnegative real numbers x and y with x + y ≤ 1. It supplies a pure state
+          whose AB and AC tangles are x and y and whose A|(BC) tangle is exactly
+          their sum.
+        </p>
+
+        <div class="equation" id="eq-sharpness">
+          x ≥ 0, &nbsp; y ≥ 0, &nbsp; x + y ≤ 1
+          <br>
+          ⇒ ∃ |ψ⟩:
+          τ<sub>AB</sub> = x,
+          &nbsp; τ<sub>AC</sub> = y,
+          &nbsp; τ<sub>A(BC)</sub> = x + y.
+          <span class="condition">saturation for every admissible pair, equation (15)</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Sharpness theorem</span><span class="status paper-derivation">Lean checked from saturating family</span></div>
+          <p>The universally quantified saturating calculation establishes that the pure monogamy bound cannot be tightened as a tangle inequality.</p>
+          <span class="source-anchor"><code>saturating_family_establishes_sharpness</code> · arXiv v2 p. 6</span>
+        </div>
+
+        <p>
+          The alternative-measure assessment then says that a monotone function of
+          tangle cannot strengthen this bound. Entanglement of formation does not
+          simply inherit the additive inequality: the supplied W-state values are
+        </p>
+
+        <div class="equation" id="eq-formation-counterexample">
+          E<sub>AB</sub> = E<sub>AC</sub> = 0.601,
+          &nbsp; E<sub>A(BC)</sub> = 1,
+          <br>
+          1 &lt; 0.601 + 0.601.
+          <span class="condition">explicit failure of the tangle-style sum bound</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Formation-measure counterexample</span><span class="status paper-derivation">numerical calculation</span></div>
+          <p>The three supplied values prove that entanglement of formation violates the analogous additive inequality.</p>
+          <span class="source-anchor"><code>entanglement_of_formation_does_not_obey_the_tangle_sum_bound</code> · arXiv v2 p. 7</span>
+        </div>
+      </section>
+
+      <section id="residual">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>The unassigned tangle becomes three-way entanglement only after an invariant-polynomial calculation</h2>
+        </div>
+
+        <p class="lead">
+          The residual route first defines the remainder after subtracting both
+          pairwise tangles from the tangle across A|(BC):
+        </p>
+
+        <div class="equation" id="eq-residual-definition">
+          τ<sub>res</sub>
+          = τ<sub>A(BC)</sub> − τ<sub>AB</sub> − τ<sub>AC</sub>.
+          <span class="condition">definition of the unaccounted share</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>
+          The residual readout keeps the same selected pure state, eight complex
+          amplitudes, and ordered AB and AC eigenvalue products as the earlier
+          spin-flip calculation. Its three coefficient polynomials are retained
+          term by term rather than represented by an opaque named output:
+        </p>
+
+        <div class="equation" id="eq-coefficient-polynomials">
+          d<sub>1</sub> = a<sub>000</sub><sup>2</sup>a<sub>111</sub><sup>2</sup>
+          + a<sub>001</sub><sup>2</sup>a<sub>110</sub><sup>2</sup>
+          + a<sub>010</sub><sup>2</sup>a<sub>101</sub><sup>2</sup>
+          + a<sub>100</sub><sup>2</sup>a<sub>011</sub><sup>2</sup>;
+          <br>
+          d<sub>2</sub> = a<sub>000</sub>a<sub>111</sub>a<sub>011</sub>a<sub>100</sub>
+          + a<sub>000</sub>a<sub>111</sub>a<sub>101</sub>a<sub>010</sub>
+          + a<sub>000</sub>a<sub>111</sub>a<sub>110</sub>a<sub>001</sub>
+          <br>
+          + a<sub>011</sub>a<sub>100</sub>a<sub>101</sub>a<sub>010</sub>
+          + a<sub>011</sub>a<sub>100</sub>a<sub>110</sub>a<sub>001</sub>
+          + a<sub>101</sub>a<sub>010</sub>a<sub>110</sub>a<sub>001</sub>;
+          <br>
+          d<sub>3</sub> = a<sub>000</sub>a<sub>110</sub>a<sub>101</sub>a<sub>011</sub>
+          + a<sub>111</sub>a<sub>001</sub>a<sub>010</sub>a<sub>100</sub>;
+          <br>
+          τ<sub>ABC</sub> = 4|d<sub>1</sub> − 2d<sub>2</sub> + 4d<sub>3</sub>|.
+          <span class="condition">four diagonal, six planar, and two tetrahedral source monomials</span>
+          <span class="eqno">(7a)</span>
+        </div>
+
+        <p>
+          The determinant is taken only on the actual two-dimensional range:
+          the determinant of the full four-dimensional operator vanishes and
+          cannot supply its two nonzero eigenvalue product. The spectral
+          calculation remains an explicit imported paper premise. Lean proves
+          each printed polynomial invariant under both generating qubit swaps
+          and derives the nonnegative absolute-value formula. Permutation
+          invariance itself means that the same selected physical residual
+          equals the formula for the original coefficient vector and for both
+          permuted vectors; it is proved rather than supplied as an opaque
+          proposition or paper-framework field. Lean then rewrites the
+          residual definition as a decomposition:
+        </p>
+
+        <div class="equation" id="eq-three-way-decomposition">
+          τ<sub>A(BC)</sub>
+          = τ<sub>AB</sub> + τ<sub>AC</sub> + τ<sub>res</sub>,
+          <br>
+          τ<sub>res</sub> ≥ 0
+          and permutation invariant.
+          <span class="condition">coefficient polynomial, equations (20)–(24)</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Invariant decomposition theorem</span><span class="status paper-derivation">Lean checked from polynomial output</span></div>
+          <p>The exact printed coefficient polynomials and restricted spectral products prove actual permutation invariance; the residual definition then establishes the decomposition.</p>
+          <span class="source-anchor"><code>residual_calculation_gives_permutation_invariant_decomposition</code> · arXiv v2 pp. 8–10</span>
+        </div>
+
+        <p>
+          A separate bridge interprets a permutation-invariant residual as
+          three-way tangle. The interpretation is therefore downstream of the
+          symmetry result, not encoded into the subtraction itself.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Three-way-tangle interpretation theorem</span><span class="status interpretation">interpretive bridge</span></div>
+          <p>The invariant decomposition and paper-local interpretation establish pairwise-plus-three-way entanglement.</p>
+          <span class="source-anchor"><code>invariant_residual_is_interpreted_as_three_way_tangle</code></span>
+        </div>
+
+        <p>
+          <code>pairwise_entanglement_does_not_by_itself_supply_three_way_tangle</code>
+          supplies the corresponding formal non-implication.
+        </p>
+      </section>
+
+      <section id="examples-scope">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>GHZ and W-type states place entanglement in different parts of the decomposition</h2>
+        </div>
+
+        <p class="lead">
+          The exactly normalized GHZ amplitudes
+          a<sub>000</sub> = a<sub>111</sub> = √2/2 put all unit tangle into the
+          residual term: the two selected pairwise tangles vanish while the A|(BC)
+          tangle and residual are one. For every complex α, β, and γ, the
+          single-excitation state α|100⟩ + β|010⟩ + γ|001⟩ instead has zero
+          coefficient polynomial and exactly saturates the printed pairwise
+          equality; state normalization remains a separate physical premise.
+        </p>
+
+        <div class="equation" id="eq-examples">
+          GHZ: &nbsp; τ<sub>A(BC)</sub> = 1,
+          &nbsp; τ<sub>AB</sub> = τ<sub>AC</sub> = 0,
+          &nbsp; τ<sub>res</sub> = 1;
+          <br>
+          W family: &nbsp; τ<sub>AB</sub> + τ<sub>AC</sub>
+          = τ<sub>A(BC)</sub>,
+          &nbsp; τ<sub>res</sub> = 0.
+          <span class="condition">exact normalized GHZ amplitudes and the full complex single-excitation family</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>
+          Three additional normalized coefficient vectors distinguish the
+          source formula from attractive but incorrect simplifications. A
+          planar state has d<sub>1</sub> = 1/8 and d<sub>2</sub> = 1/16, so
+          the printed −2 coefficient cancels the residual exactly. A
+          tetrahedral state has d<sub>3</sub> = 1/16 and unit three-tangle,
+          requiring the printed factor 4. Reversing one tetrahedral phase
+          gives d<sub>1</sub> − 2d<sub>2</sub> + 4d<sub>3</sub> = −1/4 while
+          the residual tangle remains +1, requiring the absolute value.
+        </p>
+
+        <h3>The arbitrary-n-qubit inequality remains conjectural</h3>
+        <p>
+          The final generalization scope contains three separate propositions: the
+          proved pure three-qubit bound, the proved mixed-state bound, and the
+          arbitrary-n-qubit monogamy conjecture. The theorem that packages them does
+          not derive the conjecture from the first two; it requires the conjecture
+          as its own parameter.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Qualified generalization theorem</span><span class="status expectation">author expectation retained</span></div>
+          <p>The pure and mixed results coexist with, but do not prove, the arbitrary-n-qubit conjecture.</p>
+          <span class="source-anchor"><code>proved_three_qubit_results_do_not_promote_the_n_qubit_conjecture</code> · arXiv v2 p. 10</span>
+        </div>
+
+        <p>
+          The source audit <code>n_qubit_extension_retains_conjectural_status</code>
+          and the countermodel
+          <code>proved_three_qubit_bound_does_not_prove_arbitrary_n_qubit_extension</code>
+          enforce this boundary independently.
+        </p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>Pure tangle monogamy realizes a shared tripartite sharing constraint</h2>
+        </div>
+
+        <p class="lead">
+          The paper maps its selected pure state and three-qubit system into the
+          shared tripartite-sharing framework. The AB tangle is the first demand,
+          the AC tangle is the second demand, and the A|(BC) tangle is their joint
+          capacity.
+        </p>
+
+        <table>
+          <caption class="table-caption">Paper-local realization of the shared constraint</caption>
+          <thead><tr><th>Shared component</th><th>CKW realization</th></tr></thead>
+          <tbody>
+            <tr><td>Tripartite setup</td><td>Selected pure state of the selected three-qubit system</td></tr>
+            <tr><td>First demand</td><td>τ<sub>AB</sub></td></tr>
+            <tr><td>Second demand</td><td>τ<sub>AC</sub></td></tr>
+            <tr><td>Joint capacity</td><td>τ<sub>A(BC)</sub></td></tr>
+            <tr><td>Sharing bound</td><td>τ<sub>AB</sub> + τ<sub>AC</sub> ≤ τ<sub>A(BC)</sub></td></tr>
+          </tbody>
+        </table>
+
+        <p>
+          A pure-state premise and the paper’s monogamy result establish the shared
+          constraint. The same pure-state premise independently grounds the exact
+          model in the selected theory and system. To transfer every shared claim,
+          the final theorem additionally assumes the dominant-demand inequality
+          τ<sub>A(BC)</sub> ≤ τ<sub>AB</sub>. With that explicit saturation
+          premise, <code>saturated_pure_monogamy_exhibits_nonvacuous_shared_tripartite_constraint</code>
+          reaches the direct endpoint where the competing AC demand is actually
+          excluded, rather than merely conditionally excluded.
+          <code>shared_tripartite_setup_uses_pairwise_distinct_qubits</code>
+          separately checks that the three retained roles are genuinely distinct.
+        </p>
+
+        <p>
+          The source-sensitive route keeps the paper's derivation rather than
+          recovering it from the monogamy endpoint. The helper
+          <code>spin_flip_trace_determinant_and_composite_tangle_make_shared_route_applicable</code>
+          starts from the pure-state setup, typed equations-(3)-(10) readout,
+          and composite-tangle identification. It derives the pair bounds and
+          summed trace/determinant identity from the readout before entering
+          the common route. With exact selected-pair saturation,
+          <code>spin_flip_trace_determinant_and_composite_tangle_realize_source_structural_tripartite_exclusion</code>
+          records the typed CKW provenance, which the AMPS entropy route and the
+          ordinary sharing explanation do not imply.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Grounded sharing-constraint theorem</span><span class="status deduction">semantic transport</span></div>
+          <p>The opening scope and selected pure-state fact ground the actual distinct A-B-C setup independently of the monogamy bound. Pure-state monogamy establishes the output-led conditional constraint; with the explicit dominant-demand premise, the direct nonvacuous endpoint and every shared claim transfer to theory and represented system.</p>
+          <span class="source-anchor"><code>saturated_pure_monogamy_exhibits_nonvacuous_shared_tripartite_constraint</code> · <code>pure_monogamy_establishes_grounded_shared_constraint</code> · <code>grounded_pure_monogamy_transfers_every_shared_claim</code></span>
+        </div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Concept guide</h2>
+        </div>
+
+        <p>
+          Terms linked throughout the article resolve to these paper-local
+          definitions, calculations, and interpretations.
+        </p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-tangle" data-concept-definition>
+            <h3>Tangle</h3>
+            <p>The max-squared expression built from four ordered square roots of the spin-flipped product spectrum, selected to measure pair entanglement; zero and one mark unentangled and completely entangled cases.</p>
+            <span class="source-anchor"><code>TangleDefinitionFormulaAt</code> · <code>TangleDefinitionCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-pure" data-concept-definition>
+            <h3>Pure-state monogamy</h3>
+            <p>The sharing bound τ<sub>AB</sub> + τ<sub>AC</sub> ≤ τ<sub>A(BC)</sub> for the selected pure three-qubit state.</p>
+            <span class="source-anchor"><code>PureMonogamyBound</code></span>
+          </article>
+          <article class="concept-entry" id="concept-trace" data-concept-definition>
+            <h3>Trace–determinant identity</h3>
+            <p>The equation-(10) equality between the sum of pair spin-flip traces and four times the determinant of the reduced A state, derived from the typed equations-(3)-(10) readout.</p>
+            <span class="source-anchor"><code>SpinFlipTraceFormulaAt</code> · <code>TraceDeterminantIdentityCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-composite" data-concept-definition>
+            <h3>Composite tangle</h3>
+            <p>The tangle between qubit A and subsystem BC, identified with four times det ρ<sub>A</sub>.</p>
+            <span class="source-anchor"><code>CompositeTangleIdentification</code></span>
+          </article>
+          <article class="concept-entry" id="concept-mixed" data-concept-definition>
+            <h3>Mixed-state extension</h3>
+            <p>The convex-roof monogamy inequality supplied by optimal pure-state decomposition and convexity.</p>
+            <span class="source-anchor"><code>MixedMonogamyBound</code></span>
+          </article>
+          <article class="concept-entry" id="concept-sharp" data-concept-definition>
+            <h3>Sharpness</h3>
+            <p>The realization of equality for every admissible nonnegative pair of tangles with sum at most one.</p>
+            <span class="source-anchor"><code>PureMonogamyBoundIsSharp</code></span>
+          </article>
+          <article class="concept-entry" id="concept-formation" data-concept-definition>
+            <h3>Entanglement-of-formation counterexample</h3>
+            <p>The W-state values 0.601, 0.601, and 1 that violate the tangle-style additive bound.</p>
+            <span class="source-anchor"><code>EntanglementOfFormationCounterexample</code></span>
+          </article>
+          <article class="concept-entry" id="concept-residual" data-concept-definition>
+            <h3>Residual tangle</h3>
+            <p>The difference between composite tangle and the two pairwise tangles.</p>
+            <span class="source-anchor"><code>ResidualTangleDefinition</code></span>
+          </article>
+          <article class="concept-entry" id="concept-invariant" data-concept-definition>
+            <h3>Permutation-invariant polynomial</h3>
+            <p>The actual eight-amplitude expression 4|d₁ − 2d₂ + 4d₃|, with four diagonal, six planar, and two tetrahedral monomials; each polynomial is invariant under the generating qubit swaps.</p>
+            <span class="source-anchor"><code>ResidualPolynomialCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-three-way" data-concept-definition>
+            <h3>Three-way tangle</h3>
+            <p>The interpretation assigned to the nonnegative permutation-invariant residual.</p>
+            <span class="source-anchor"><code>ThreeWayTangleInterpretation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-ghz" data-concept-definition>
+            <h3>GHZ example</h3>
+            <p>A state with unit composite and residual tangle but vanishing selected pair tangles.</p>
+            <span class="source-anchor"><code>GHZExampleCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-w" data-concept-definition>
+            <h3>W-family example</h3>
+            <p>A single-excitation family that saturates the pairwise bound and has zero residual tangle.</p>
+            <span class="source-anchor"><code>WFamilyExampleCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-n-qubit" data-concept-definition>
+            <h3>Arbitrary-n-qubit conjecture</h3>
+            <p>The author-level generalization retained separately from the proved pure and mixed three-qubit inequalities.</p>
+            <span class="source-anchor"><code>arbitraryNQubitMonogamyConjecture</code></span>
+          </article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition>
+            <h3>Shared tripartite sharing constraint</h3>
+            <p>The reusable demand-versus-capacity framework instantiated by the two pair tangles and composite tangle.</p>
+            <span class="source-anchor"><code>toTripartiteSharingContext</code></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares five independent routes, twenty-five semantic
+          claims, and twenty-five sourced steps: fifteen premise-free contracts
+          and ten exact semantic joins. Coverage interprets every atom through
+          the paper-local distributed-entanglement framework, reopens every
+          nonempty premise map, and certifies every route.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Dependencies</th><th>Principal outputs</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Pure monogamy</td><td>—</td><td>Pure tangle bound and shared sharing constraint</td><td><span class="status paper-derivation">typed definition + paper derivation</span></td></tr>
+            <tr><td>Mixed extension</td><td>—</td><td>Mixed convex-roof monogamy</td><td><span class="status paper-derivation">decomposition and convexity calculation</span></td></tr>
+            <tr><td>Sharpness and measures</td><td>—</td><td>Sharp bound, measure assessment, formation counterexample</td><td><span class="status interpretation">calculation + interpretation</span></td></tr>
+            <tr><td>Residual three-way tangle</td><td>—</td><td>Invariant decomposition and three-way interpretation</td><td><span class="status interpretation">polynomial calculation + interpretation</span></td></tr>
+            <tr><td>Examples and scope</td><td>—</td><td>GHZ and W results; n-qubit conjecture</td><td><span class="status expectation">calculations + author expectation</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Pure route · <code>pure_monogamy_route_is_semantically_realized</code></summary><div>Certifies independent scope, equations-(1)-(2) tangle definition, equations-(3)-(10) readout, and selected pure-state inputs; joins the latter readout into the pair bounds and trace identity; then combines those derived outputs with the independent composite identification in the pure inequality and shared realization.</div></details>
+        <details><summary>Mixed route · <code>mixed_extension_route_is_semantically_realized</code></summary><div>Certifies the averaging calculation and mixed monogamy result.</div></details>
+        <details><summary>Sharpness route · <code>sharpness_and_measures_route_is_semantically_realized</code></summary><div>Certifies the saturating family, derives sharpness, then applies the independent alternative-measure assessment bridge before retaining the separate entanglement-of-formation counterexample.</div></details>
+        <details><summary>Residual route · <code>residual_three_way_route_is_semantically_realized</code></summary><div>Certifies independent residual-definition and polynomial inputs, derives the invariant decomposition, then applies the independent three-way interpretation bridge.</div></details>
+        <details><summary>Examples route · <code>examples_and_scope_route_is_semantically_realized</code></summary><div>Certifies both example calculations and retains the arbitrary-n-qubit conjecture as an independent premise.</div></details>
+
+        <h3>Formal non-implications</h3>
+        <table>
+          <thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead>
+          <tbody>
+            <tr><td>Named spin-flip and tangle predicates</td><td>Equations (1)–(2)</td><td><code>named_spin_flip_and_tangle_predicates_do_not_supply_equations_one_and_two</code></td></tr>
+            <tr><td>Named spin-flip values</td><td>Equations (3)–(10)</td><td><code>named_spin_flip_trace_values_do_not_supply_equations_three_through_ten</code></td></tr>
+            <tr><td>Pure tripartite setup</td><td>Monogamy calculation</td><td><code>pure_tripartite_setup_does_not_supply_the_monogamy_calculation</code></td></tr>
+            <tr><td>Pairwise entanglement values</td><td>Three-way tangle</td><td><code>pairwise_entanglement_does_not_by_itself_supply_three_way_tangle</code></td></tr>
+            <tr><td>Proved three-qubit sharing bound</td><td>Arbitrary-n-qubit extension</td><td><code>proved_three_qubit_bound_does_not_prove_arbitrary_n_qubit_extension</code></td></tr>
+          </tbody>
+        </table>
+
+        <p>The three logical-boundary witnesses retain source-shaped values. The pure-setup witness has three distinct qubits, unit state norm, and nonnegative tangles while violating the monogamy inequality; the residual witness has two positive pair tangles while violating the three-way decomposition; and the extension witness satisfies the three-qubit bound but fails the corresponding four-qubit bound. No constant proposition, enum truth table, or assumed countermodel conclusion is used.</p>
+
+        <p>Four additional inhabited residual witnesses reject a named unit tangle missing its printed tetrahedral monomial, the zero determinant of the full operator substituted for the restricted two-eigenvalue product, a nonzero residual after planar cancellation, and a negative tangle obtained by omitting the polynomial absolute value. Three further matrix-level witnesses reject a fabricated spectrum, a nonpositive unit-trace operator, and entanglement inferred from the GHZ pair's mixed marginal. The independent fidelity certificate contains eighteen audited logical boundaries.</p>
+
+        <div class="logic-note">
+          <h3>Exhaustive coverage and conjectural scope</h3>
+          <p>
+            <code>route_semantic_realization_is_exhaustive</code> covers all five
+            route identifiers. Exact-predecessor, independent-source, and
+            exact-result-input audits pin the premise-aware boundary. The source-map audit
+            <code>n_qubit_extension_retains_conjectural_status</code> proves that
+            the proposed many-qubit inequality still depends on an author
+            expectation rather than on the proved three-qubit routes.
+          </p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>
+          V. Coffman, J. Kundu, and W. K. Wootters, <em>Distributed
+          Entanglement</em>, Physical Review A 61 (2000), 052306,
+          arXiv:quant-ph/9907047v2. All page locators above refer to the arXiv v2
+          PDF and are stored in <code>SourceMap.lean</code>.
+        </p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (93)</h3>
+            <p class="identifier-run"><code>source_formula_retains_actual_matrix_domain</code><span aria-hidden="true"> · </span><code>equation_two_gives_nonnegative_tangle</code><span aria-hidden="true"> · </span><code>equation_three_formulas_give_pair_trace_bounds</code><span aria-hidden="true"> · </span><code>equation_seven_and_unit_trace_give_equation_eight</code><span aria-hidden="true"> · </span><code>equations_eight_and_nine_give_equation_ten</code><span aria-hidden="true"> · </span><code>printed_diagonal_polynomial_is_permutation_invariant</code><span aria-hidden="true"> · </span><code>printed_planar_polynomial_is_permutation_invariant</code><span aria-hidden="true"> · </span><code>printed_tetrahedral_polynomial_is_permutation_invariant</code><span aria-hidden="true"> · </span><code>printed_residual_polynomial_is_permutation_invariant</code><span aria-hidden="true"> · </span><code>printed_residual_magnitude_is_permutation_invariant</code><span aria-hidden="true"> · </span><code>normalized_ghz_amplitude_has_half_probability_and_square</code><span aria-hidden="true"> · </span><code>original_normalized_ghz_state_has_unit_residual_tangle</code><span aria-hidden="true"> · </span><code>single_excitation_family_has_zero_residual_polynomial</code><span aria-hidden="true"> · </span><code>single_excitation_family_saturates_printed_pairwise_tangle_bound</code><span aria-hidden="true"> · </span><code>planar_product_state_cancels_diagonal_and_planar_contributions</code><span aria-hidden="true"> · </span><code>tetrahedral_ghz_state_requires_the_printed_factor_four</code><span aria-hidden="true"> · </span><code>phase_reversed_tetrahedron_requires_absolute_polynomial_value</code><span aria-hidden="true"> · </span><code>restricted_determinant_products_give_printed_residual_formula</code><span aria-hidden="true"> · </span><code>source_formula_gives_nonnegative_printed_residual</code><span aria-hidden="true"> · </span><code>tangle_definition_calculation_retains_equations_one_and_two</code><span aria-hidden="true"> · </span><code>tangle_definition_calculation_retains_both_matrix_spectra</code><span aria-hidden="true"> · </span><code>tangle_definition_formulas_give_nonnegative_selected_pair_tangles</code><span aria-hidden="true"> · </span><code>opening_scope_pure_state_and_tangle_definition_establish_pure_setup</code><span aria-hidden="true"> · </span><code>spin_flip_trace_formula_establishes_pair_trace_bounds</code><span aria-hidden="true"> · </span><code>spin_flip_trace_formula_establishes_trace_determinant_identity</code><span aria-hidden="true"> · </span><code>pure_three_qubit_tangle_is_monogamous</code><span aria-hidden="true"> · </span><code>optimal_decomposition_and_convexity_give_mixed_monogamy</code><span aria-hidden="true"> · </span><code>saturating_family_establishes_sharpness</code><span aria-hidden="true"> · </span><code>sharpness_and_alternative_measure_assessment_establish_result</code><span aria-hidden="true"> · </span><code>entanglement_of_formation_does_not_obey_the_tangle_sum_bound</code><span aria-hidden="true"> · </span><code>residual_coefficient_formula_retains_all_printed_source_equations</code><span aria-hidden="true"> · </span><code>residual_calculation_retains_printed_polynomial_and_qubit_symmetry</code><span aria-hidden="true"> · </span><code>residual_calculation_establishes_permutation_invariance</code><span aria-hidden="true"> · </span><code>residual_calculation_gives_permutation_invariant_decomposition</code><span aria-hidden="true"> · </span><code>invariant_residual_is_interpreted_as_three_way_tangle</code><span aria-hidden="true"> · </span><code>proved_three_qubit_results_do_not_promote_the_n_qubit_conjecture</code><span aria-hidden="true"> · </span><code>bipartite_entanglement_model_retains_ckw_pair_semantics</code><span aria-hidden="true"> · </span><code>pure_three_qubit_reduction_realizes_shared_bipartite_setup</code><span aria-hidden="true"> · </span><code>selected_pair_tangle_positive_realizes_shared_entanglement_witness</code><span aria-hidden="true"> · </span><code>selected_pair_separability_bridge_realizes_shared_witness_bound</code><span aria-hidden="true"> · </span><code>selected_pair_tangle_establishes_shared_bipartite_entanglement</code><span aria-hidden="true"> · </span><code>selected_pair_tangle_realizes_source_structural_bipartite_entanglement_explanation</code><span aria-hidden="true"> · </span><code>selected_pair_tangle_exhibits_nonvacuous_bipartite_entanglement</code><span aria-hidden="true"> · </span><code>selected_pair_entanglement_realizes_paradigm_nonseparability</code><span aria-hidden="true"> · </span><code>positive_pair_tangle_realizes_paradigm_quantum_nonseparability</code><span aria-hidden="true"> · </span><code>selected_pair_model_inputs_establish_bipartite_theory_model_grounding</code><span aria-hidden="true"> · </span><code>positive_pair_tangle_establishes_grounded_bipartite_entanglement</code><span aria-hidden="true"> · </span><code>grounded_ckw_pair_entanglement_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>tripartite_sharing_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>pure_state_realizes_shared_tripartite_setup</code><span aria-hidden="true"> · </span><code>shared_tripartite_setup_uses_pairwise_distinct_qubits</code><span aria-hidden="true"> · </span><code>pure_monogamy_realizes_shared_sharing_bound</code><span aria-hidden="true"> · </span><code>saturated_first_pair_realizes_shared_dominant_demand</code><span aria-hidden="true"> · </span><code>spin_flip_trace_determinant_and_composite_tangle_make_shared_route_applicable</code><span aria-hidden="true"> · </span><code>pure_monogamy_establishes_shared_constraint</code><span aria-hidden="true"> · </span><code>saturated_pure_monogamy_exhibits_nonvacuous_shared_tripartite_constraint</code><span aria-hidden="true"> · </span><code>selected_ab_tangle_realizes_composed_entanglement_sharing</code><span aria-hidden="true"> · </span><code>saturated_pure_monogamy_realizes_structural_tripartite_sharing_explanation</code><span aria-hidden="true"> · </span><code>spin_flip_trace_determinant_and_composite_tangle_realize_source_structural_tripartite_exclusion</code><span aria-hidden="true"> · </span><code>selected_ab_tangle_realizes_source_sensitive_composed_entanglement_sharing</code><span aria-hidden="true"> · </span><code>pure_tripartite_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>pure_monogamy_establishes_grounded_shared_constraint</code><span aria-hidden="true"> · </span><code>grounded_pure_monogamy_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>tetrahedral_original_residual_formula_is_nonvacuous</code><span aria-hidden="true"> · </span><code>planar_product_original_residual_formula_is_nonvacuous</code><span aria-hidden="true"> · </span><code>phase_reversed_original_residual_formula_is_nonvacuous</code><span aria-hidden="true"> · </span><code>named_unit_residual_does_not_supply_printed_tetrahedral_coefficient</code><span aria-hidden="true"> · </span><code>full_zero_determinant_does_not_supply_restricted_eigenvalue_product</code><span aria-hidden="true"> · </span><code>planar_coefficient_support_does_not_remove_destructive_cancellation</code><span aria-hidden="true"> · </span><code>negative_signed_polynomial_does_not_supply_a_negative_tangle</code><span aria-hidden="true"> · </span><code>named_spin_flip_and_tangle_predicates_do_not_supply_equations_one_and_two</code><span aria-hidden="true"> · </span><code>named_spin_flip_trace_values_do_not_supply_equations_three_through_ten</code><span aria-hidden="true"> · </span><code>pure_tripartite_setup_does_not_supply_the_monogamy_calculation</code><span aria-hidden="true"> · </span><code>pairwise_entanglement_does_not_by_itself_supply_three_way_tangle</code><span aria-hidden="true"> · </span><code>proved_three_qubit_bound_does_not_prove_arbitrary_n_qubit_extension</code><span aria-hidden="true"> · </span><code>normalized_coefficients_give_actual_density</code><span aria-hidden="true"> · </span><code>normalized_coefficients_give_actual_reduced_pair</code><span aria-hidden="true"> · </span><code>actual_matrices_realize_printed_spin_flip</code><span aria-hidden="true"> · </span><code>actual_spectrum_realizes_original_tangle_definition</code><span aria-hidden="true"> · </span><code>original_matrix_readout_retains_actual_spectrum</code><span aria-hidden="true"> · </span><code>singlet_spinFlip</code><span aria-hidden="true"> · </span><code>singlet_spectrum</code><span aria-hidden="true"> · </span><code>singlet_has_unit_source_tangle</code><span aria-hidden="true"> · </span><code>classicalPair_spinFlip</code><span aria-hidden="true"> · </span><code>classicalPair_spectrum</code><span aria-hidden="true"> · </span><code>classical_pair_has_zero_source_tangle</code><span aria-hidden="true"> · </span><code>named_positive_roots_do_not_supply_the_actual_matrix_spectrum</code><span aria-hidden="true"> · </span><code>unit_trace_does_not_supply_a_positive_density_matrix</code><span aria-hidden="true"> · </span><code>ghz_isDensity</code><span aria-hidden="true"> · </span><code>ghz_reduction_is_classical_product_mixture</code><span aria-hidden="true"> · </span><code>ghz_reduced_pair_is_separable_with_mixed_marginal</code><span aria-hidden="true"> · </span><code>ghz_reduction_realizes_zero_two_qubit_tangle</code><span aria-hidden="true"> · </span><code>singlet_with_third_qubit_realizes_shared_entanglement</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (8)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>pure_monogamy_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>mixed_extension_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>sharpness_and_measures_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>residual_three_way_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>residual_calculation_atom_retains_printed_coefficient_polynomial</code><span aria-hidden="true"> · </span><code>examples_and_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (9)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>early_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>late_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>early_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>late_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>n_qubit_extension_retains_conjectural_status</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (25)</h3>
+            <p class="identifier-run"><code>openingScope</code><span aria-hidden="true"> · </span><code>tangleDefinitionCalculation</code><span aria-hidden="true"> · </span><code>spinFlipTraceFormula</code><span aria-hidden="true"> · </span><code>pureStateSelection</code><span aria-hidden="true"> · </span><code>pureThreeQubitSetup</code><span aria-hidden="true"> · </span><code>pairTraceBoundCalculation</code><span aria-hidden="true"> · </span><code>traceDeterminantIdentity</code><span aria-hidden="true"> · </span><code>compositeTangleIdentification</code><span aria-hidden="true"> · </span><code>pureMonogamyBound</code><span aria-hidden="true"> · </span><code>sharedTripartiteConstraint</code><span aria-hidden="true"> · </span><code>mixedStateAveragingCalculation</code><span aria-hidden="true"> · </span><code>mixedMonogamyBound</code><span aria-hidden="true"> · </span><code>saturatingFamilyCalculation</code><span aria-hidden="true"> · </span><code>pureBoundSharp</code><span aria-hidden="true"> · </span><code>alternativeMeasureAssessment</code><span aria-hidden="true"> · </span><code>alternativeMeasureResult</code><span aria-hidden="true"> · </span><code>entanglementOfFormationCounterexample</code><span aria-hidden="true"> · </span><code>residualTangleDefinition</code><span aria-hidden="true"> · </span><code>residualPolynomialCalculation</code><span aria-hidden="true"> · </span><code>threeWayTangleInterpretationContract</code><span aria-hidden="true"> · </span><code>threeWayTangleInterpretation</code><span aria-hidden="true"> · </span><code>threeWayTangleDecomposition</code><span aria-hidden="true"> · </span><code>ghzExample</code><span aria-hidden="true"> · </span><code>wFamilyExample</code><span aria-hidden="true"> · </span><code>arbitraryNQubitConjecture</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (25)</h3>
+            <p class="identifier-run"><code>scope</code><span aria-hidden="true"> · </span><code>tangleDefinition</code><span aria-hidden="true"> · </span><code>spinFlipFormula</code><span aria-hidden="true"> · </span><code>pureState</code><span aria-hidden="true"> · </span><code>pureSetup</code><span aria-hidden="true"> · </span><code>pairTraceBounds</code><span aria-hidden="true"> · </span><code>traceIdentity</code><span aria-hidden="true"> · </span><code>compositeIdentification</code><span aria-hidden="true"> · </span><code>pureMonogamy</code><span aria-hidden="true"> · </span><code>sharedConstraint</code><span aria-hidden="true"> · </span><code>mixedCalculation</code><span aria-hidden="true"> · </span><code>mixedMonogamy</code><span aria-hidden="true"> · </span><code>saturatingCalculation</code><span aria-hidden="true"> · </span><code>sharpness</code><span aria-hidden="true"> · </span><code>alternativeMeasureAssessment</code><span aria-hidden="true"> · </span><code>alternativeMeasure</code><span aria-hidden="true"> · </span><code>formationCounterexample</code><span aria-hidden="true"> · </span><code>residualDefinition</code><span aria-hidden="true"> · </span><code>residualCalculation</code><span aria-hidden="true"> · </span><code>threeWayInterpretationContract</code><span aria-hidden="true"> · </span><code>threeWayInterpretation</code><span aria-hidden="true"> · </span><code>threeWayDecomposition</code><span aria-hidden="true"> · </span><code>ghz</code><span aria-hidden="true"> · </span><code>wFamily</code><span aria-hidden="true"> · </span><code>nQubitConjecture</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (25)</h3>
+            <p class="identifier-run"><code>stateScope</code><span aria-hidden="true"> · </span><code>defineTangle</code><span aria-hidden="true"> · </span><code>stateSpinFlipTraceFormula</code><span aria-hidden="true"> · </span><code>statePureState</code><span aria-hidden="true"> · </span><code>establishPureSetup</code><span aria-hidden="true"> · </span><code>calculatePairTraceBounds</code><span aria-hidden="true"> · </span><code>calculateTraceIdentity</code><span aria-hidden="true"> · </span><code>identifyCompositeTangle</code><span aria-hidden="true"> · </span><code>derivePureMonogamy</code><span aria-hidden="true"> · </span><code>establishSharedConstraint</code><span aria-hidden="true"> · </span><code>calculateMixedAverage</code><span aria-hidden="true"> · </span><code>deriveMixedMonogamy</code><span aria-hidden="true"> · </span><code>calculateSaturatingFamily</code><span aria-hidden="true"> · </span><code>establishSharpness</code><span aria-hidden="true"> · </span><code>stateAlternativeMeasureAssessment</code><span aria-hidden="true"> · </span><code>assessAlternativeMeasures</code><span aria-hidden="true"> · </span><code>calculateFormationCounterexample</code><span aria-hidden="true"> · </span><code>defineResidualTangle</code><span aria-hidden="true"> · </span><code>calculateResidualPolynomial</code><span aria-hidden="true"> · </span><code>stateThreeWayInterpretation</code><span aria-hidden="true"> · </span><code>interpretThreeWayTangle</code><span aria-hidden="true"> · </span><code>deriveThreeWayDecomposition</code><span aria-hidden="true"> · </span><code>calculateGHZExample</code><span aria-hidden="true"> · </span><code>calculateWFamilyExample</code><span aria-hidden="true"> · </span><code>stateNQubitConjecture</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (5)</h3>
+            <p class="identifier-run"><code>pureMonogamy</code><span aria-hidden="true"> · </span><code>mixedExtension</code><span aria-hidden="true"> · </span><code>sharpnessAndMeasures</code><span aria-hidden="true"> · </span><code>residualThreeWayTangle</code><span aria-hidden="true"> · </span><code>examplesAndScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (5)</h3>
+            <p class="identifier-run"><code>pureThreeQubitTangleInequality</code><span aria-hidden="true"> · </span><code>convexRoofMixedStateExtension</code><span aria-hidden="true"> · </span><code>saturatingFamilyAndMeasureAssessment</code><span aria-hidden="true"> · </span><code>permutationInvariantResidualTangle</code><span aria-hidden="true"> · </span><code>examplesAndQualifiedGeneralization</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="pureMonogamy">
+        <h3 data-route-field="identifier"><code>pureMonogamy</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>pureThreeQubitTangleInequality</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScope</code>, <code>defineTangle</code>, <code>stateSpinFlipTraceFormula</code>, <code>statePureState</code>, <code>establishPureSetup</code>, <code>calculatePairTraceBounds</code>, <code>calculateTraceIdentity</code>, <code>identifyCompositeTangle</code>, <code>derivePureMonogamy</code>, <code>establishSharedConstraint</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>pureMonogamy</code>, <code>sharedConstraint</code>, <code>tangleDefinition</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="mixedExtension">
+        <h3 data-route-field="identifier"><code>mixedExtension</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>convexRoofMixedStateExtension</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateMixedAverage</code>, <code>deriveMixedMonogamy</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>mixedMonogamy</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="sharpnessAndMeasures">
+        <h3 data-route-field="identifier"><code>sharpnessAndMeasures</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>saturatingFamilyAndMeasureAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateSaturatingFamily</code>, <code>establishSharpness</code>, <code>stateAlternativeMeasureAssessment</code>, <code>assessAlternativeMeasures</code>, <code>calculateFormationCounterexample</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>sharpness</code>, <code>alternativeMeasure</code>, <code>formationCounterexample</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="residualThreeWayTangle">
+        <h3 data-route-field="identifier"><code>residualThreeWayTangle</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>permutationInvariantResidualTangle</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>defineResidualTangle</code>, <code>calculateResidualPolynomial</code>, <code>deriveThreeWayDecomposition</code>, <code>stateThreeWayInterpretation</code>, <code>interpretThreeWayTangle</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>threeWayDecomposition</code>, <code>threeWayInterpretation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="examplesAndScope">
+        <h3 data-route-field="identifier"><code>examplesAndScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>examplesAndQualifiedGeneralization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateGHZExample</code>, <code>calculateWFamilyExample</code>, <code>stateNQubitConjecture</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>ghz</code>, <code>wFamily</code>, <code>nQubitConjecture</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong>
+      This edition translates proposition-valued Lean content into expository
+      physics prose while preserving route boundaries and epistemic qualifiers.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/CoffmanKunduWootters2000.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/CoffmanKunduWootters2000/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/CoffmanKunduWootters2000/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>
+    ← Return to reading
+  </button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-tangle","label":"Measure: tangle","terms":["tangle definition","tangle measures pair entanglement","spin-flip construction"]},
+      {"target":"concept-pure","label":"Result: pure-state monogamy","terms":["pure-state monogamy","pure three-qubit tangle inequality","pure monogamy bound"]},
+      {"target":"concept-trace","label":"Calculation: trace–determinant identity","terms":["trace–determinant identity","summed trace identity","trace identity"]},
+      {"target":"concept-composite","label":"Quantity: composite tangle","terms":["composite tangle","A|(BC) tangle","tangle between A and the composite subsystem BC"]},
+      {"target":"concept-mixed","label":"Result: mixed-state extension","terms":["mixed-state extension","mixed-state monogamy","convex-roof bound"]},
+      {"target":"concept-sharp","label":"Result: sharpness","terms":["sharpness","pure inequality is sharp","saturating family"]},
+      {"target":"concept-formation","label":"Counterexample: entanglement of formation","terms":["entanglement-of-formation counterexample","entanglement of formation does not obey","formation-measure counterexample"]},
+      {"target":"concept-residual","label":"Definition: residual tangle","terms":["residual tangle","residual term","unassigned tangle"]},
+      {"target":"concept-invariant","label":"Calculation: invariant polynomial","terms":["permutation-invariant polynomial","coefficient-polynomial calculation","invariant-polynomial calculation"]},
+      {"target":"concept-three-way","label":"Interpretation: three-way tangle","terms":["three-way tangle","three-way entanglement","three-way invariant"]},
+      {"target":"concept-ghz","label":"Example: GHZ","terms":["GHZ calculation","GHZ example","GHZ state"]},
+      {"target":"concept-w","label":"Example: W family","terms":["W-family calculation","W-family example","single-excitation W-family"]},
+      {"target":"concept-n-qubit","label":"Scope: n-qubit conjecture","terms":["arbitrary-n-qubit conjecture","n-qubit conjecture","arbitrary-qubit extension"]},
+      {"target":"concept-shared","label":"Framework: tripartite sharing","terms":["shared tripartite sharing constraint","tripartite sharing constraint","shared constraint"]},
+      {"target":"eq-pair-bounds","label":"Equation 1: pair trace bounds","terms":["pairwise trace bounds","two upper bounds"]},
+      {"target":"eq-trace-identity","label":"Equation 2: determinant identity","terms":["four times the determinant","4 det rho_A"]},
+      {"target":"eq-pure-monogamy","label":"Equation 3: pure monogamy","terms":["tangle-sharing inequality","main result"]},
+      {"target":"eq-mixed-monogamy","label":"Equation 4: mixed monogamy","terms":["mixed bound","analogous convex-roof bound"]},
+      {"target":"eq-sharpness","label":"Equation 5: saturation","terms":["every admissible pair","realizing every nonnegative pair"]},
+      {"target":"eq-formation-counterexample","label":"Equation 6: formation counterexample","terms":["0.601 + 0.601 exceeds 1","three supplied values"]},
+      {"target":"eq-residual-definition","label":"Equation 7: residual definition","terms":["unaccounted share","remainder after subtracting"]},
+      {"target":"eq-three-way-decomposition","label":"Equation 8: three-way decomposition","terms":["pairwise-plus-three-way entanglement","decomposition"]},
+      {"target":"eq-examples","label":"Equation 9: GHZ and W examples","terms":["unit residual tangle","zero residual tangle"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

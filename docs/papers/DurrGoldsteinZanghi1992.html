@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Dürr, Goldstein, and Zanghì's 1992 quantum-equilibrium paper.">
+  <title>Quantum Equilibrium and the Origin of Absolute Uncertainty — The Logical Anatomy of Dürr–Goldstein–Zanghì 1992</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 041</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Quantum foundations</p>
+      <h1>Quantum Equilibrium and the Origin of Absolute Uncertainty</h1>
+      <p class="subtitle">
+        The logical anatomy of guided dynamics, equivariant density, conditional
+        wave functions, single-world typicality, multitime statistics, and an
+        environment-grounded limit on knowledge
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Detlef Dürr, Sheldon Goldstein, and Nino Zanghì</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.DurrGoldsteinZanghi1992</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">Schrödinger evolution, an actual configuration, and symmetry-selected guidance determine a nonrelativistic history; equality of an ensemble density with the wave density is equivariant under their common guided continuity evolution; branch selection gives effective and conditional subsystem waves; universal equilibrium plus conditional disintegration gives the subsystem wave-density formula; product waves, conditional independence, a weak law, and typicality yield equal-time statistics in one actual universe; environment-recorded selection extends the result to multitime experiments; and environment-grounded information cannot improve on the wave density even though an objective actual configuration remains</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">10 routes · 44 semantic claims · 44 sourced steps · 29 inhabited fidelity boundaries · 1 shared equivariance realization · exact source-level complex formulas · deterministic ontology with probabilistic typicality and explicitly nonrelativistic scope</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization divides the paper into nine routes. Guided dynamics
+          begins with Schrödinger evolution, actual particle configuration, completion
+          of the wave description by that configuration, and homogeneity, time-
+          reversal, and Galilean requirements. A supplied symmetry calculation
+          selects the actual complex guidance velocity
+          v<sub>k</sub> = (hbar/m<sub>k</sub>) Im(grad<sub>k</sub> psi / psi), and the two first-order
+          laws determine the entire history from initial wave and configuration. The
+          paper retains both the printed antisymmetric complex current and its exact
+          identity <code>J = |psi|^2 v</code>. Equivariance is a separate inference:
+          if ensemble and squared-wave densities agree initially and share the guided
+          continuity evolution after current-flux substitution, an imported
+          uniqueness calculation preserves their agreement later. This is
+          preservation of equilibrium, not relaxation from arbitrary nonequilibrium.
+        </p>
+        <p>
+          The subsystem route splits universal configuration into subsystem and
+          environment. A controlled branch-selection calculation uses macroscopically
+          disjoint support and the actual environment to identify an effective wave
+          with the conditional wave obtained from the universal wave at the actual
+          environment; that wave guides the subsystem. Autonomous Schrödinger
+          evolution is not part of this result. Universal quantum equilibrium,
+          equivariance, the subsystem result, and imported conditional disintegration
+          then yield normalized conditional squared-amplitude probabilities and
+          conditional independence. A concrete source model has conditional
+          amplitudes <code>(3,4)</code>, probabilities
+          <code>(9/25,16/25)</code>, and exactly one actual configuration. For
+          simultaneous subsystems with a product effective wave,
+          a further calculation gives conditional identical independence; an imported
+          weak law bounds each selected test's failure probability. A checked
+          finite union bound controls their joint failure using the sum of those
+          budgets. This gives a large agreement set, not agreement of a selected
+          configuration. A distinct typicality route retains conditional-to-global
+          disintegration and membership of the actual configuration in that set.
+          Born-reference identification then supplies the property bridge. It does
+          not posit an ensemble of universes.
+        </p>
+        <p>
+          Random-system and multitime statistics require experimental selection to
+          be recorded in the environment, the selected effective wave to be fixed for
+          the experiment, and earlier outcomes to remain recorded before later
+          selections. An imported iterated factorization then gives independent
+          outcomes with their quantum distributions. Absolute uncertainty comes last:
+          once all possible information is grounded in the environment, an
+          interpretive bridge turns the conditional formula into the claim that such
+          information cannot improve on the wave density. The theorem simultaneously
+          retains the actual subsystem configuration. The final synthesis also keeps
+          quantum equilibrium distinct from thermodynamic equilibrium, requires no
+          convergence or ergodicity, allows records through global thermodynamic
+          nonequilibrium, and records that spin, indistinguishability, and a
+          relativistic generalization are not supplied.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement, dependency,
+        equation-level paraphrase, and epistemic qualifier in this edition is taken
+        only from <code>DurrGoldsteinZanghi1992.lean</code>,
+        <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Continuity-
+        equation uniqueness, probability disintegration, weak-law estimates,
+        selected typicality, and multitime factorization remain named hypotheses.
+        The finite union bound, reference-identification bridge, and finite
+        probability diagnostics are checked deductions, with their scope explicit.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#dynamics-equivariance">2 · Dynamics and equivariance</a>
+      <a href="#subsystem-wave">3 · Subsystem wave</a>
+      <a href="#conditional-probability">4 · Conditional probability</a>
+      <a href="#equal-time">5 · Equal-time statistics</a>
+      <a href="#typicality">6 · Typicality</a>
+      <a href="#multitime">7 · Multitime experiments</a>
+      <a href="#uncertainty-scope">8 · Uncertainty and scope</a>
+      <a href="#shared-semantics">9 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>The wave-density formula reaches experience through two different bridges</h2>
+        </div>
+
+        <p class="lead dropcap">
+          The central chain moves from deterministic guided dynamics to equivariant
+          universal density, then through the actual environment to a conditional
+          subsystem distribution. From there it forks. Equal-time product systems
+          lead through a weak law to conditioned agreement sets and then through
+          selected typicality to one actual universe. Environment-recorded random
+          systems lead through retained records to multitime outcomes. Absolute
+          uncertainty consumes the conditional formula with its own interpretive
+          premise, not the equal-time or multitime conclusions.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy"><strong>Guided dynamics</strong><span>Schrödinger wave · actual configuration · symmetry-selected velocity · first-order history</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node mode"><strong>Two descendants</strong><span>equivariant universal density &nbsp;│&nbsp; effective and conditional subsystem wave</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ join</div>
+          <div class="route-node primary"><strong>Fundamental conditional probability</strong><span>universal equilibrium · conditional disintegration · wave density · conditional independence</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node extension"><strong>Two empirical routes</strong><span>equal-time product systems → weak law → typical one-world frequencies<br>environment-recorded random systems → retained records → multitime distributions</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ join</div>
+          <div class="route-node primary"><strong>Absolute uncertainty and qualified scope</strong><span>environment-grounded knowledge · actual configuration retained · no relaxation claim · nonrelativistic omissions retained</span></div>
+          <figcaption id="route-caption">
+            Figure 1. The nine source-mapped routes. Equivariance inherits guided
+            dynamics; the subsystem-wave route is independent. Conditional
+            probability joins them. Typicality and multitime experiments branch
+            separately, and the scope route finally assembles every result.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>Retained qualification</th></tr></thead>
+          <tbody>
+            <tr><td>Symmetry requirements to guidance law</td><td><span class="status paper-derivation">paper calculation</span></td><td>The velocity law is supplied as a proposition-valued calculation; Lean checks its consequences.</td></tr>
+            <tr><td>Initial density equality to later equality</td><td><span class="status deferred">imported continuity uniqueness</span></td><td>Equivariance preserves equality; it does not establish relaxation from nonequilibrium.</td></tr>
+            <tr><td>Branch decomposition to effective wave</td><td><span class="status approximation">controlled branch selection</span></td><td>Macroscopic disjointness and the actual environment are explicit premises.</td></tr>
+            <tr><td>Universal measure to conditional formula</td><td><span class="status deferred">imported probability disintegration</span></td><td>The universal equilibrium measure and subsystem result are both required.</td></tr>
+            <tr><td>Conditional independent trials to an agreement set</td><td><span class="status deferred">imported weak law + checked finite union bound</span></td><td>Finite selected tests retain their summed failure budget at one time.</td></tr>
+            <tr><td>Agreement set to one actual configuration</td><td><span class="status deferred">disintegration + selected typicality</span></td><td>The Born-reference bridge is derived; actual membership remains a premise.</td></tr>
+            <tr><td>Recorded selections to multitime distributions</td><td><span class="status deferred">imported iterated factorization</span></td><td>Selected wave and record retention must be stated separately.</td></tr>
+            <tr><td>Conditional independence to absolute uncertainty</td><td><span class="status interpretation">interpretive inference</span></td><td>All possible information must be grounded in the environment.</td></tr>
+            <tr><td>Final synthesis</td><td><span class="status open">open scope retained</span></td><td>No relativistic generalization and no explicit spin or indistinguishability analysis are supplied.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="dynamics-equivariance">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>Deterministic history and equivariant density are distinct claims</h2>
+        </div>
+
+        <p class="lead">
+          Guided dynamics assumes a Schrödinger-evolving universal wave, an actual
+          configuration at the initial time, completion of the wave description by
+          that configuration, and homogeneity, time-reversal, and Galilean symmetry
+          requirements. The symmetry calculation selects the guidance law; because
+          both wave and configuration obey first-order evolution, their initial data
+          determine the history.
+        </p>
+
+        <div class="equation" id="eq-guided-history">
+          v<sub>k</sub><sup>ψ</sup>(Q) =
+          (ℏ / m<sub>k</sub>) Im(∇<sub>k</sub>ψ / ψ)(Q),
+          &nbsp;&nbsp;ψ(Q) ≠ 0,
+          <br>
+          ρ<sub>ψ</sub> = |ψ|²,
+          &nbsp;&nbsp;J<sub>k</sub> =
+          [ℏ / (2i m<sub>k</sub>)]
+          (ψ*∇<sub>k</sub>ψ − ψ∇<sub>k</sub>ψ*)
+          = ρ<sub>ψ</sub>v<sub>k</sub><sup>ψ</sup>,
+          <br>
+          Ψ(t<sub>0</sub>) + Q(t<sub>0</sub>) + the two first-order equations
+          ⇒ Ψ(t) and Q(t) form a determined history.
+          <span class="condition">the actual complex guidance, Born density, current identity, and antisymmetric current are encoded as value-level Lean relations; source equations (3.8)–(3.10), (3.17), and (3.18)</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Guided-dynamics theorem</span><span class="status paper-derivation">Lean checked from symmetry calculation</span></div>
+          <p>The setup and supplied guidance calculation retain Schrödinger evolution, actual configuration, positive Planck constant and mass, nonzero wave amplitude, the printed imaginary-part velocity, and history determination. Separate source theorems derive the exact current identity and wave-guidance continuity from the actual complex formulas.</p>
+          <span class="source-anchor"><code>schrodinger_evolution_actual_configuration_and_symmetry_yield_guided_dynamics</code> · archived author PDF pp. 10–13</span>
+        </div>
+
+        <p>
+          Equivariance starts from a different setup: at the initial time the
+          selected ensemble law equals the actual squared-wave Born measure.
+          The analytic calculation realizes common configuration transport and
+          regularity. Equality at the later time is then derived from those
+          pushforwards, not supplied as the calculation's answer.
+        </p>
+
+        <div class="equation" id="eq-equivariance">
+          ∂<sub>t</sub>ρ<sub>ens</sub> + div(ρ<sub>ens</sub>v) = 0,
+          &nbsp;&nbsp;∂<sub>t</sub>ρ<sub>ψ</sub> + div J = 0,
+          &nbsp;&nbsp;J = ρ<sub>ψ</sub>v,
+          <br>
+          ρ<sub>t₀</sub> = |Ψ<sub>t₀</sub>|²
+          &nbsp;and common guided continuity evolution
+          <br>
+          ⇒ ρ<sub>t</sub> = |Ψ<sub>t</sub>|².
+          <span class="condition">ensemble continuity is equation (3.15), equivariance is equation (3.16), and the current identity is equation (3.17)</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="equation" id="eq-dgz-born-transport">
+          For measurable events A: nu_t(A)=integral_A |psi_t(q)|^2 d lambda(q).<br>
+          nu_t=(Phi_s,t)_*nu_s; mu_t=(Phi_s,t)_*mu_s.<br>
+          mu_s=nu_s implies mu_t=nu_t, with normalized laws at both times.
+          <span class="condition">The initial wave is square-integrable and its Born law normalized; the later wave is a.e. strongly measurable. The flow map is a.e. measurable under both initial laws. The nonvacuous result also requires s!=t and an initial event with probability strictly between zero and one.</span>
+          <span class="eqno">(2a)</span>
+        </div>
+        <p>
+          This is the measure-level commutative diagram in section 3's footnote.
+          The original density representatives are calibrated to the actual
+          complex wave; ensemble densities must be nonnegative and a.e.
+          measurable. Flow construction from guidance and continuity remains an
+          explicit analytic input. The forward theorem does not presume global
+          invertibility at wave-function nodes.
+        </p>
+        <span class="source-anchor"><code>the_actual_guided_ensemble_realizes_nonvacuous_born_equivariance</code> · <code>actual_equivariance_retains_the_source_density_calibration</code></span>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Equivariance theorem</span><span class="status deferred">imported continuity mathematics</span></div>
+          <p>Initial equality, realized common transport, and state regularity establish later equality of the actual measures and a normalized square-integrable later wave.</p>
+          <span class="source-anchor"><code>quantum_equilibrium_route_realizes_shared_guided_density_equivariance</code> · archived author PDF pp. 14–15</span>
+
+          <p>
+            <code>dgz_source_inputs_establish_equivariance_setup_and_calculation</code>
+            derives common flow through ensemble continuity, Schrödinger
+            current continuity, <code>J = |psi|^2 v</code>, and substitution.
+            <code>dgz_source_inputs_make_shared_equivariance_route_applicable</code>
+            then enters the shared route. The conclusions
+            <code>dgz_source_inputs_realize_structural_guided_density_equivariance_explanation</code>
+            and
+            <code>dgz_source_inputs_realize_source_structural_guided_density_equivariance_explanation</code>
+            keep the mechanism-neutral explanation distinct from the one
+            retaining the typed 1992 derivation.
+          </p>
+        </div>
+
+        <p>
+          The shared established result is the direct initial/common-evolution/later
+          endpoint. Its theory-model grounding requires the selected initial
+          agreement and common evolution, but not the imported propagation
+          calculation or later agreement.
+        </p>
+
+        <div class="logic-note">
+          <h3>No relaxation theorem is hidden here</h3>
+          <p>The field <code>arbitraryNonequilibriumRelaxesToWaveDensity</code> remains absent from the equivariance setup and conclusion. The strengthened boundary now uses an actual oscillator wave and two transported Gaussian laws; the older scalar history is only a formula-level illustration.</p>
+        </div>
+
+        <h3>An evolving normalized wave tests the distinction</h3>
+        <div class="equation" id="eq-dgz-actual-gaussian-wave">
+          hbar=2, m=1; V(x)=x^2/2.<br>
+          A_t(x)=sqrt(1/sqrt(2*pi))*exp(-(x-sin(t))^2/4).<br>
+          theta_t(x)=cos(t)*x/2-sin(t)*cos(t)/4-t/2; psi_t=A_t*exp(i*theta_t).<br>
+          2*i*d_t psi=-2*d_xx psi+V*psi; v=2*Im(d_x psi/psi)=cos(t).<br>
+          Phi_s,t(x)=x+sin(t)-sin(s); nu_t=N(sin(t),1).<br>
+          J=|psi|^2*v; d_t |psi|^2+d_x J=0.
+          <span class="condition">The wave, current, derivatives, and trajectory law are computed from the same functions. This is a constructed control, not an additional calculation attributed to the original paper's universal system.</span>
+          <span class="eqno">(2b)</span>
+        </div>
+        <span class="source-anchor"><code>the_actual_wave_satisfies_the_harmonic_schrodinger_equation</code> · <code>the_actual_configuration_trajectories_obey_the_same_wave_guidance</code> · <code>the_actual_wave_and_current_satisfy_the_continuity_equation</code></span>
+        <div class="equation" id="eq-dgz-stationarity-and-phase">
+          nu_0=N(0,1), but nu_(pi/2)=N(1,1): equivariance is not stationarity.<br>
+          At t=0, psi and conjugate(psi) have the same Born law,<br>
+          but their actual guidance velocities are +1 and -1.
+          <span class="condition">The phase comparison is instantaneous; timewise conjugation is not asserted to solve the same forward Schrodinger evolution. A frozen ensemble has initial Born agreement but fails common transport and later agreement.</span>
+          <span class="eqno">(2c)</span>
+        </div>
+        <span class="source-anchor"><code>actual_equivariance_does_not_make_the_born_distribution_stationary</code> · <code>the_same_instantaneous_born_law_does_not_determine_guidance</code> · <code>initial_born_agreement_does_not_preserve_an_untransported_ensemble</code></span>
+        <div class="equation" id="eq-dgz-modular-record">
+          mu_t=N(sin(t)+1,1); nu_t=N(sin(t),1); R(x)=x-floor(x).<br>
+          R_*mu_t=R_*nu_t, while mu_t!=nu_t.<br>
+          0 &lt; (R_*nu_t)([0,1/4]) &lt; 1.
+          <span class="condition">The record is measurable and genuinely random, not a constant readout. The two full laws follow the same actual guided flow. Selected record statistics do not reconstruct the full configuration law.</span>
+          <span class="eqno">(2d)</span>
+        </div>
+        <span class="source-anchor"><code>nontrivial_record_agreement_does_not_supply_full_born_equilibrium</code></span>
+        <div class="equation" id="eq-dgz-exact-transport-scope">
+          With common transport and a measurable embedding Phi_s,t:<br>
+          mu_t=nu_t if and only if mu_s=nu_s.
+          <span class="condition">Only finite-time exact fine-grained equilibration is excluded. Weak, asymptotic, and coarse-grained relaxation are different questions; a global inverse through nodes is not assumed by forward equivariance.</span>
+          <span class="eqno">(2e)</span>
+        </div>
+      </section>
+
+      <section id="subsystem-wave">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>The actual environment selects a conditional and effective subsystem wave</h2>
+        </div>
+
+        <p class="lead">
+          The universal configuration is split into subsystem and environment. The
+          universal wave is decomposed into branches, the selected branch has
+          macroscopically disjoint environment support, and the actual environment
+          occupies that branch. A controlled calculation then supplies four outputs:
+          an effective wave, a conditional-wave identity, equality between the
+          selected and conditional waves, and guidance of the subsystem by that wave.
+        </p>
+
+        <div class="equation" id="eq-conditional-wave">
+          universal configuration = (X,Y),
+          &nbsp;&nbsp;actual environment = Y,
+          <br>
+          Ψ(x,y) = ψ(x)Φ(y) + Ψ<sub>⊥</sub>(x,y),
+          &nbsp;&nbsp;Y ∈ supp Φ,
+          &nbsp;&nbsp;supp<sub>y</sub> Φ ∩ supp<sub>y</sub> Ψ<sub>⊥</sub> = ∅,
+          <br>
+          ψ<sub>Y</sub>(x) = Ψ(x,Y) = ψ(x)Φ(Y),
+          &nbsp;&nbsp;ψ guides X.
+          <span class="condition">effective branch equations (5.17)–(5.18); actual-environment conditional wave equation (5.19); Φ(Y) is nonzero</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Subsystem-wave theorem</span><span class="status approximation">controlled branch calculation</span></div>
+          <p>Subsystem–environment splitting, the actual complex branch decomposition, disjoint environment support, actual occupied-branch selection, and the supplied calculation establish the effective and conditional waves. The selected conditional wave agrees with the effective branch up to its nonzero environment factor.</p>
+          <span class="source-anchor"><code>branch_decomposition_and_actual_environment_yield_effective_and_conditional_wave</code> · archived author PDF pp. 21–26</span>
+        </div>
+
+        <p>
+          The result says that the conditional wave guides the subsystem. It does not
+          say that this wave necessarily obeys an autonomous Schrödinger equation.
+          The theorem <code>conditional_wave_source_does_not_supply_autonomous_schrodinger_evolution</code> exhibits the full complex source model with actual branch selection and normalized Born probabilities but without autonomous conditional evolution.
+        </p>
+      </section>
+
+      <section id="conditional-probability">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>Universal equilibrium descends to the subsystem only through conditional disintegration</h2>
+        </div>
+
+        <p class="lead">
+          The conditional-probability route joins the two descendants of guided
+          dynamics. It consumes established equivariance, the effective/conditional
+          subsystem wave, and a universal quantum-equilibrium measure defined by the
+          squared universal-wave density. An imported conditional-probability
+          calculation disintegrates that universal density at the actual environment.
+        </p>
+
+        <div class="equation" id="eq-fundamental-conditional">
+          P(X<sub>t</sub> ∈ dx │ Y<sub>t</sub>) = |ψ<sub>t</sub>(x)|² dx,
+          &nbsp;&nbsp;ψ<sub>t</sub> normalized,
+          <br>
+          P(X=x │ Y) = |Ψ(x,Y)|² / Σ<sub>z</sub>|Ψ(z,Y)|²,
+          <br>
+          and subsystem configuration and environment are conditionally independent
+          given ψ<sub>t</sub>.
+          <span class="condition">source equation (6.1), with normalization explicitly required by footnote 24; the finite Lean model proves the probabilities sum to one</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Fundamental conditional-probability theorem</span><span class="status deferred">imported disintegration</span></div>
+          <p>Established universal equivariance, the universal measure, the subsystem-wave result, and the supplied calculation establish normalized squared-amplitude conditional probabilities and conditional independence. For the selected actual environment, amplitudes <code>(3,4)</code> produce exactly <code>(9/25,16/25)</code>, while the subsystem has exactly one actual configuration.</p>
+          <span class="source-anchor"><code>universal_equivariance_and_conditional_wave_yield_fundamental_conditional_probability</code> · archived author PDF pp. 30–31</span>
+        </div>
+
+        <p>
+          The theorem explicitly extracts later-time density agreement from the
+          equivariance certificate, but the conditional calculation remains an
+          independent hypothesis. The source-map audit
+          <code>equivariance_retains_imported_mathematics</code> prevents the shared
+          continuity argument from being mistaken for a proof of probability
+          disintegration.
+        </p>
+      </section>
+
+      <section id="equal-time">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>Product structure and a weak law bound a conditioned agreement set</h2>
+        </div>
+
+        <p class="lead">
+          Consider many simultaneous subsystems whose effective state has product
+          form. Applying the conditional formula to that product makes their
+          configurations conditionally independent and identically distributed at
+          the selected time. A weak-law hypothesis controls failure of a finite
+          nonempty family of bounded tests, for a positive tolerance and nonempty
+          sample. All measures are normalized, and the reference is identified
+          with the subsystem Born law. The resulting bound is conditional on the
+          selected environment; it does not yet assert empirical agreement of the
+          actual initial configuration.
+        </p>
+
+        <div class="equation" id="eq-equal-time">
+          product effective wave + conditional formula
+          &nbsp;⇒&nbsp; X₁,…,X<sub>n</sub> conditionally i.i.d. with density |ψ|²,
+          <br>
+          A<sub>Y</sub> = {Q : for every selected j,
+          |M<sup>-1</sup>Σ<sub>i</sub>f<sub>j</sub>(X<sub>i</sub>(Q)) - ∫f<sub>j</sub>dρ<sub>Y</sub>| ≤ ε},
+          <br>
+          P<sup>Y</sup>(A<sub>Y</sub><sup>c</sup>) ≤ Σ<sub>j</sub>δ<sub>Y,j</sub> ≤ δ &lt; 1.
+          <span class="condition">conditioned agreement-set bound, not universal or selected-configuration agreement</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Equal-time empirical-statistics theorem</span><span class="status deferred">paper independence + imported weak law</span></div>
+          <p>The product-wave setup, actual test domain, conditional-independence calculation, and weak-law input establish a nonvacuous conditioned agreement set. The finite union bound is proved, and a strict total failure budget exhibits an agreeing configuration in the same environment fiber.</p>
+          <span class="source-anchor"><code>product_effective_wave_and_conditional_formula_yield_conditioned_agreement_bounds</code> · archived author PDF pp. 33-36, equations (7.3)-(7.7)</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>The imported probability theorem remains visible</h3>
+          <p><code>empirical_statistics_retain_weak_law_dependency</code> certifies that the equal-time result inherits an imported result. The formalization therefore does not turn conditional independence alone into an empirical-frequency theorem.</p>
+        </div>
+      </section>
+
+      <section id="conditioned-typicality-scope">
+        <div class="section-head">
+          <span class="section-number">05a</span>
+          <h2>Probability bounds do not select the actual configuration</h2>
+        </div>
+        <p>Finite tests use the sum of the individual failure budgets. The
+          conditional-to-global step retains the integral identity
+          <code>unconditionalFailure = integral conditionalFailure</code>.
+          A small average does not certify every admissible environment.
+          Applying the empirical bound to the actual configuration still requires
+          membership in the agreement set, and agreement with an unrelated
+          reference measure does not supply agreement with the Born law.</p>
+        <ul>
+          <li>Two independent Bernoulli coordinates with excitation probability
+            <code>1/3</code> give a computed failure probability <code>1/9</code>.
+            The double-excitation configuration remains a positive-probability exception.</li>
+          <li>Three tests each fail with probability <code>1/3</code>, while their
+            joint failure probability is <code>1</code>, not <code>1/3</code>.</li>
+          <li>A rare environment has probability <code>1/100</code> and conditional
+            failure <code>1</code>, despite unconditional failure <code>1/100</code>.</li>
+        </ul>
+        <p>Empty samples and empty test families do not satisfy the nonvacuous
+          contract. These are finite probability diagnostics, not complete Bohmian
+          universes. The weak law's general large-sample limit remains an imported
+          calculation; this route uses its selected finite-sample bounds. It does
+          not infer full joint independence from an empirical histogram.</p>
+        <span class="source-anchor">Section 7, archived author PDF pp. 33-36;
+          <code>EmpiricalAgreementData</code> and <code>EmpiricalAgreementControls</code></span>
+      </section>
+
+      <section id="typicality">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>Quantum equilibrium is used as typicality for one actual universe</h2>
+        </div>
+
+        <p class="lead">
+          The typicality route does not reinterpret the selected ensemble as many
+          existing universes. It uses the universal quantum-equilibrium measure to
+          classify initial universal configurations as typical. The actual initial
+          configuration is assumed typical in its actual environment fiber.
+          The conditioned bounds and an explicit disintegration identity establish
+          the global typical-property statement. The Born-reference identification
+          derives the bridge to the selected configuration's empirical tests.
+        </p>
+
+        <div class="equation" id="eq-typicality">
+          quantum-equilibrium measure + small disagreement set
+          <br>
+          + typical actual initial configuration + typical-property bridge
+          <br>
+          ⇒ one-universe empirical statistics governed by the wave density.
+          <span class="condition">typicality selects a configuration; it is not an ensemble-of-universes frequency statement</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Typical single-world theorem</span><span class="status paper-derivation">conditioned bounds + explicit selection</span></div>
+          <p>The theorem retains, rather than derives, typicality of the selected initial configuration. It derives the selected Born-probe inequalities and normalized empirical frequencies for configuration events. High measure alone does not supply the selection premise.</p>
+          <span class="source-anchor"><code>quantum_equilibrium_typicality_places_empirical_statistics_in_one_universe</code> · archived author PDF pp. 30 and 33-36</span>
+        </div>
+
+        <p>
+          The separate countermodel formalizes the conceptual gap: a distribution over universes, by itself,
+          does not give frequencies within one universe. The typicality setup and
+          bridge are the encoded answer to that gap.
+        </p>
+        <span class="source-anchor"><code>ensemble_of_universes_does_not_supply_single_world_empirical_frequencies</code></span>
+      </section>
+
+      <section id="multitime">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>Multitime statistics require selection and memory to be physical records</h2>
+        </div>
+
+        <p class="lead">
+          A random system is not represented as an unexplained random variable. Its
+          subsystem and time are selected by an experiment, and that selection is
+          recorded in the environment. The fundamental conditional formula can then
+          be extended to the selected system. To compare several times, the selected
+          effective wave must be nonrandom for the experiment and earlier outcomes
+          must remain in the environment before later selections.
+        </p>
+
+        <div class="equation" id="eq-multitime">
+          environment-recorded selection + conditional wave-density formula
+          <br>
+          + fixed selected wave + retained prior records + iterated factorization
+          <br>
+          ⇒ selected outcomes are independent and have the quantum distributions.
+          <span class="condition">ordered recorded experiments; archived author PDF pp. 40–45</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Random-system multitime theorem</span><span class="status deferred">paper selection rule + imported factorization</span></div>
+          <p>Recorded selection, the random-system conditional calculation, a fixed selected wave, retained records, and the multitime calculation establish the selected conditional formula, independence, and quantum outcome distribution.</p>
+          <span class="source-anchor"><code>environment_recorded_selection_and_retained_records_yield_multitime_quantum_statistics</code> · archived author PDF pp. 40–45</span>
+        </div>
+
+        <p>
+          The result concerns statistics of a deterministic guided history. It does
+          not add randomness to the underlying history. The countermodel
+          <code>deterministic_history_and_quantum_statistics_do_not_imply_ontic_randomness</code>
+          keeps this logical distinction explicit.
+        </p>
+      </section>
+
+      <section id="uncertainty-scope">
+        <div class="section-head">
+          <span class="section-number">08</span>
+          <h2>Absolute uncertainty limits environment-grounded knowledge, not objective configuration</h2>
+        </div>
+
+        <p class="lead">
+          The formal route is placed downstream of equal-time and multitime
+          statistics. Its core setup combines the fundamental conditional result
+          with a physical premise: every device, record, or knower carrying
+          information about the subsystem is grounded in the environment. The
+          interpretive bridge says that this environment-grounded information cannot
+          improve on the conditional wave density.
+        </p>
+
+        <div class="equation" id="eq-absolute-uncertainty">
+          all accessible information is environment-grounded
+          <br>
+          + P(X ∈ dx │ Y) = |ψ(x)|²dx + uncertainty bridge
+          <br>
+          ⇒ no such information improves on |ψ|²,
+          &nbsp;&nbsp;absolute uncertainty holds,
+          <br>
+          while the actual subsystem configuration still exists.
+          <span class="condition">epistemic limitation with ontology retained</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Absolute-uncertainty theorem</span><span class="status interpretation">explicit environment-grounding bridge</span></div>
+          <p>The conditional result, environment-grounding premise, interpretive bridge, and existence of actual configuration establish all three conjuncts.</p>
+          <span class="source-anchor"><code>conditional_independence_and_environmental_grounding_yield_absolute_uncertainty</code> · archived author PDF pp. 46–49</span>
+        </div>
+
+        <p>
+          The scope assessment then records six qualifications: quantum equilibrium
+          functions as a typicality measure; convergence or ergodicity is not
+          required; thermodynamic and quantum equilibrium are distinct; global
+          thermodynamic nonequilibrium permits records; spin and indistinguishability
+          are not explicitly analyzed; and no relativistic generalization is
+          supplied.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Qualified paper conclusion</span><span class="status open">all routes assembled with scope intact</span></div>
+          <p>Guided dynamics, equivariance, conditional probability, equal-time statistics, typicality, multitime statistics, absolute uncertainty, and the scope assessment are retained as one conjunction.</p>
+          <span class="source-anchor"><code>paper_conclusion_retains_dynamics_statistics_uncertainty_and_scope</code> · archived author PDF p. 56</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>Three statements the conclusion does not make</h3>
+          <p>It does not derive dynamical relaxation, it does not convert statistical predictions into ontic randomness, and it does not deny the actual configuration. The source-map theorems <code>absolute_uncertainty_retains_interpretive_bridge</code> and <code>final_conclusion_retains_nonrelativistic_scope</code> ensure that the interpretation and omissions remain inherited.</p>
+        </div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head">
+          <span class="section-number">09</span>
+          <h2>The shared framework isolates the exact equivariance inference</h2>
+        </div>
+
+        <p class="lead">
+          Only the equivariance route is extracted into shared infrastructure. The
+          selected model retains the universal wave, selected ensemble, initial and
+          later times, nonrelativistic regime, the two density maps, and their common
+          guided continuity evolution. Subsystem probability, typicality, multitime
+          records, and uncertainty remain paper-local.
+        </p>
+
+        <table>
+          <caption class="table-caption">Shared guided-density model</caption>
+          <thead><tr><th>Layer</th><th>Encoded content</th></tr></thead>
+          <tbody>
+            <tr><td>Selected semantics</td><td>The exact paper-local wave, ensemble, times, regime, densities, and common evolution</td></tr>
+            <tr><td>Setup</td><td>Initial ensemble density equals initial wave density; common guided continuity evolution holds</td></tr>
+            <tr><td>Calculation</td><td>The paper's analytic input realizes common pushforwards and regularity; actual later equality is derived</td></tr>
+            <tr><td>Established result</td><td>All shared setup and later-agreement claims hold for the selected model</td></tr>
+            <tr><td>Grounding</td><td>The paper-local framework is the selected theory; a world records the exact wave, ensemble, times, and regime</td></tr>
+          </tbody>
+        </table>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Grounded shared-equivariance theorem</span><span class="status deduction">semantic realization and transfer</span></div>
+          <p>The paper setup and calculation establish the shared route and its direct nonvacuous projection; the exact theory/model/world interpretation then transfers every shared claim to both theory and world.</p>
+          <span class="source-anchor"><code>quantum_equilibrium_route_exhibits_nonvacuous_shared_guided_density_equivariance</code> · <code>quantum_equilibrium_route_establishes_theory_model_grounded_equivariance</code> · <code>grounded_quantum_equilibrium_transfers_every_shared_claim</code></span>
+        </div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Concept guide</h2>
+        </div>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-guidance" data-concept-definition><h3>Guided dynamics</h3><p>First-order wave and configuration evolution selected under the paper’s symmetry requirements and fixed by initial data.</p><span class="source-anchor"><code>GuidedDynamicsResult</code></span></article>
+          <article class="concept-entry" id="concept-equivariance" data-concept-definition><h3>Equivariance</h3><p>Preservation of equality between actual ensemble and squared-wave measures under common configuration transport. It need not be stationarity of either measure.</p><span class="source-anchor"><code>EquivarianceCalculation</code> · <code>actual_configuration_transport_derives_later_density_agreement</code></span></article>
+          <article class="concept-entry" id="concept-effective" data-concept-definition><h3>Effective wave</h3><p>The macroscopically disjoint universal-wave branch occupied by the actual environment.</p><span class="source-anchor"><code>SubsystemWaveResult</code></span></article>
+          <article class="concept-entry" id="concept-conditional-wave" data-concept-definition><h3>Conditional wave</h3><p>The universal wave evaluated at the actual environment configuration; in the selected branch it equals the effective wave and guides the subsystem.</p><span class="source-anchor"><code>conditionalWaveIdentityAt</code></span></article>
+          <article class="concept-entry" id="concept-conditional-probability" data-concept-definition><h3>Fundamental conditional probability</h3><p>The wave-density distribution of subsystem configuration conditional on the environment, plus conditional independence given the subsystem wave.</p><span class="source-anchor"><code>FundamentalConditionalProbabilityResult</code></span></article>
+          <article class="concept-entry" id="concept-equal-time" data-concept-definition><h3>Equal-time empirical statistics</h3><p>Conditional i.i.d. subsystem configurations and nonvacuous agreement-set bounds for finite bounded tests, before any actual configuration is selected.</p><span class="source-anchor"><code>EqualTimeEmpiricalStatisticsResult</code></span></article>
+          <article class="concept-entry" id="concept-typicality" data-concept-definition><h3>Quantum-equilibrium typicality</h3><p>Use of the universal equilibrium measure together with a separate typicality premise for the actual initial configuration in its environment fiber.</p><span class="source-anchor"><code>TypicalitySetup</code></span></article>
+          <article class="concept-entry" id="concept-random-system" data-concept-definition><h3>Random system</h3><p>A subsystem and time whose experimental selection is itself recorded in the environment.</p><span class="source-anchor"><code>RandomSystemSetup</code></span></article>
+          <article class="concept-entry" id="concept-multitime" data-concept-definition><h3>Multitime statistics</h3><p>Independent quantum-distributed outcomes obtained when selected waves are fixed and prior outcomes remain recorded.</p><span class="source-anchor"><code>RandomSystemMultitimeResult</code></span></article>
+          <article class="concept-entry" id="concept-uncertainty" data-concept-definition><h3>Absolute uncertainty</h3><p>The environment-grounded limit saying available information cannot improve on the subsystem wave density, while actual configuration remains objective.</p><span class="source-anchor"><code>AbsoluteUncertaintyResult</code></span></article>
+          <article class="concept-entry" id="concept-thermodynamic" data-concept-definition><h3>Thermodynamic distinction</h3><p>Quantum equilibrium is a global typicality measure distinct from thermodynamic equilibrium; nonequilibrium can be required for records.</p><span class="source-anchor"><code>ScopeAssessment</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory–model grounding</h3><p>The exact identification of the shared equivariance model with the paper-local theory and selected wave–ensemble world.</p><span class="source-anchor"><code>toGuidedDensityEquivarianceInterpretation</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory, countermodels, and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares nine routes, forty-one semantic claims, and forty-one
+          sourced steps. Raw physical and calculation inputs are premise-free;
+          every nonempty result step reconstructs its exact <code>ClaimsHold</code>
+          premises before applying the paper-local theorem. Coverage interprets
+          every atom in the paper-local framework and certifies every route under
+          its exact direct predecessor outputs and explicit hypotheses.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared output</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Guided dynamics</td><td>—</td><td>Symmetry-selected first-order guided history</td><td><span class="status paper-derivation">paper calculation</span></td></tr>
+            <tr><td>Density equivariance</td><td>Guided dynamics</td><td>Later ensemble–wave density agreement</td><td><span class="status deferred">imported continuity uniqueness</span></td></tr>
+            <tr><td>Subsystem wave</td><td>—</td><td>Effective/conditional wave identity and subsystem guidance</td><td><span class="status approximation">controlled branch selection</span></td></tr>
+            <tr><td>Conditional probability</td><td>Density equivariance; subsystem wave</td><td>Conditional wave-density formula and independence</td><td><span class="status deferred">imported disintegration</span></td></tr>
+            <tr><td>Equal-time statistics</td><td>Conditional probability</td><td>Conditional i.i.d. structure and agreement-set bounds</td><td><span class="status deferred">weak-law dependency</span></td></tr>
+            <tr><td>Typical single-world statistics</td><td>Equal-time statistics</td><td>Statistics for a separately selected typical actual configuration</td><td><span class="status paper-derivation">disintegration + selection + derived bridge</span></td></tr>
+            <tr><td>Random-system multitime statistics</td><td>Conditional probability</td><td>Independent quantum-distributed recorded outcomes</td><td><span class="status deferred">imported multitime factorization</span></td></tr>
+            <tr><td>Absolute uncertainty</td><td>Conditional probability</td><td>No environment-grounded improvement; uncertainty with actual configuration</td><td><span class="status interpretation">interpretive bridge</span></td></tr>
+            <tr><td>Paper scope</td><td>Guided dynamics; density equivariance; conditional probability; equal-time statistics; typicality; multitime statistics; absolute uncertainty</td><td>Qualified conjunction of every route</td><td><span class="status open">nonrelativistic scope</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Guided dynamics · <code>guided_dynamics_route_is_semantically_realized</code></summary><div>Certifies the nonrelativistic setup, symmetry calculation, and deterministic guided-history result.</div></details>
+        <details><summary>Density equivariance · <code>density_equivariance_route_is_semantically_realized</code></summary><div>Consumes guided dynamics, separately sourced initial agreement and continuity calculations, and the imported propagation calculation before certifying preservation.</div></details>
+        <details><summary>Subsystem wave · <code>subsystem_wave_route_is_semantically_realized</code></summary><div>Independently certifies the controlled effective/conditional wave result from branch setup and calculation.</div></details>
+        <details><summary>Conditional probability · <code>conditional_probability_route_is_semantically_realized</code></summary><div>Joins equivariance and subsystem-wave certificates with the universal measure and disintegration calculation.</div></details>
+        <details><summary>Equal-time statistics · <code>equal_time_statistics_route_is_semantically_realized</code></summary><div>Consumes conditional probability and the nonempty test domain, then certifies product-wave independence, weak-law use, and conditioned agreement-set bounds.</div></details>
+        <details><summary>Typicality · <code>typical_single_world_statistics_route_is_semantically_realized</code></summary><div>Consumes equal-time statistics and certifies the selected typical configuration’s one-world statistics.</div></details>
+        <details><summary>Random-system multitime statistics · <code>random_system_multitime_route_is_semantically_realized</code></summary><div>Consumes conditional probability and certifies recorded selection, retained memory, independence, and quantum distributions.</div></details>
+        <details><summary>Absolute uncertainty · <code>absolute_uncertainty_route_is_semantically_realized</code></summary><div>Consumes the conditional-probability result together with premise-free information grounding, actual configuration, and interpretive bridge.</div></details>
+        <details><summary>Qualified scope · <code>paper_scope_route_is_semantically_realized</code></summary><div>Consumes all inherited routes and certifies the final scoped conjunction.</div></details>
+
+        <h3>Physically inhabited fidelity boundaries</h3>
+        <table>
+          <thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead>
+          <tbody>
+            <tr><td>Actual Gaussian Born equivariance and guided dynamics</td><td>Finite-time exact equilibration of the displaced ensemble</td><td><code>the_displaced_ensemble_never_acquires_exact_born_equilibrium</code></td></tr>
+            <tr><td>Actual Born equivariance</td><td>A stationary Born distribution</td><td><code>actual_equivariance_does_not_make_the_born_distribution_stationary</code></td></tr>
+            <tr><td>Initial Born agreement</td><td>Preservation without common ensemble transport</td><td><code>initial_born_agreement_does_not_preserve_an_untransported_ensemble</code></td></tr>
+            <tr><td>The same instantaneous Born law</td><td>The same phase-dependent guidance</td><td><code>the_same_instantaneous_born_law_does_not_determine_guidance</code></td></tr>
+            <tr><td>Equal genuinely random modular-position records</td><td>Full configuration-law equilibrium</td><td><code>nontrivial_record_agreement_does_not_supply_full_born_equilibrium</code></td></tr>
+            <tr><td>A subsystem wave equals the conditional wave</td><td>It obeys autonomous Schrödinger evolution</td><td><code>conditional_wave_identity_does_not_supply_autonomous_evolution</code></td></tr>
+            <tr><td>A distribution over universes is given</td><td>Empirical frequencies hold inside one universe</td><td><code>ensemble_of_universes_does_not_supply_single_world_empirical_frequencies</code></td></tr>
+            <tr><td>History is determinate and outcomes have quantum statistics</td><td>The history is ontically random</td><td><code>deterministic_history_and_quantum_statistics_do_not_imply_ontic_randomness</code></td></tr>
+            <tr><td>Absolute uncertainty holds</td><td>No objective actual configuration exists</td><td><code>absolute_uncertainty_does_not_deny_actual_configuration</code></td></tr>
+            <tr><td>A zero-wave node has a totalized zero quotient</td><td>It defines physically admissible Bohmian guidance</td><td><code>zero_wave_node_does_not_define_a_physical_guidance_velocity</code></td></tr>
+            <tr><td>The real wave gradient is nonzero</td><td>Its real part supplies the Bohmian velocity</td><td><code>real_amplitude_gradient_does_not_supply_bohmian_velocity</code></td></tr>
+            <tr><td>The mass and a proposed velocity are positive</td><td>The velocity has the printed hbar/m coefficient</td><td><code>wrong_mass_coefficient_does_not_supply_printed_guidance</code></td></tr>
+            <tr><td>A nonzero current has the correct magnitude</td><td>Reversing its sign preserves the Born-guidance identity</td><td><code>reversing_only_the_current_breaks_born_guidance_identity</code></td></tr>
+            <tr><td>The amplitude and assigned density are both positive</td><td>The linear amplitude is the squared Born density</td><td><code>linear_amplitude_is_not_born_density</code></td></tr>
+            <tr><td>Schrödinger-current continuity holds</td><td>The guidance-flux divergence substitution holds</td><td><code>schrodinger_current_continuity_does_not_supply_guidance_flux_substitution</code></td></tr>
+            <tr><td>An alternative environment defines a valid different wave</td><td>That wave is conditional on the actual selected environment</td><td><code>alternative_environment_wave_is_not_actual_conditional_wave</code></td></tr>
+            <tr><td>Linear-amplitude weights are positive and normalized</td><td>They equal normalized squared Born weights</td><td><code>normalized_linear_weights_are_not_conditional_born_probabilities</code></td></tr>
+            <tr><td>Branch decomposition, conditional identity, and normalized probabilities hold</td><td>The occupied and discarded branches have disjoint support</td><td><code>overlapping_environment_branch_does_not_supply_effective_wave_selection</code></td></tr>
+            <tr><td>The full complex conditional-wave and Born source relations hold</td><td>The conditional wave obeys autonomous Schrödinger evolution</td><td><code>conditional_wave_source_does_not_supply_autonomous_schrodinger_evolution</code></td></tr>
+            <tr><td>Both conditional outcomes have strictly positive probability</td><td>More than one subsystem configuration is actually realized</td><td><code>nontrivial_born_probabilities_coexist_with_one_actual_configuration</code></td></tr>
+            <tr><td>Conditional product law and nonvacuous agreement with failure 1/9</td><td>The double-excitation configuration passes</td><td><code>high_measure_agreement_does_not_make_every_configuration_agree</code></td></tr>
+            <tr><td>Each of three tests has failure 1/3</td><td>The joint failure is bounded by 1/3</td><td><code>the_joint_failure_is_one_not_the_individual_budget</code></td></tr>
+            <tr><td>Actual disintegration and average failure 1/100</td><td>Every admitted environment has a small conditional failure</td><td><code>small_averaged_failure_does_not_control_every_admissible_environment</code></td></tr>
+            <tr><td>A sample agrees with a different normalized reference</td><td>It agrees with the selected Born probe</td><td><code>agreement_with_a_different_reference_is_not_born_probe_agreement</code></td></tr>
+            <tr><td>Normalized probability laws and a totalized empty frequency</td><td>A nonempty empirical experiment is realized</td><td><code>totalized_empty_sampling_does_not_realize_an_empirical_experiment</code></td></tr>
+            <tr><td>Every configuration vacuously passes an empty test family</td><td>A nonvacuous agreement contract is realized</td><td><code>empty_tests_do_not_supply_nonvacuous_agreement</code></td></tr>
+          </tbody>
+        </table>
+        <p>The 26 boundaries include actual Gaussian transport, complex source formulas, conditional-wave selection, and the six finite empirical-test distinctions above. The probability diagnostics use computed measures, finite sample functions, and actual reference integrals. They are not complete Bohmian-universe constructions.</p>
+
+        <div class="logic-note">
+          <h3>Machine-checked audit boundary</h3>
+          <p><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, and <code>routes_have_exact_predecessor_graph</code> certify source-map structure. Three source-input audits require premise-free raw hypotheses, and three result-step audits require exact premise lists for every composition. <code>route_semantic_realization_is_exhaustive</code> proves that the nine listed certificates cover every route identifier. The status audits retain imported mathematics, the interpretive uncertainty bridge, and the open nonrelativistic scope rather than converting them into proved foundations.</p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>D. Dürr, S. Goldstein, and N. Zanghì, <em>Quantum Equilibrium and the Origin of Absolute Uncertainty</em>, Journal of Statistical Physics 67 (1992), 843–907. All locators above refer to the archived author PDF pages stored in <code>SourceMap.lean</code>.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (182)</h3>
+            <p class="identifier-run"><code>finite_test_failures_combine_with_the_sum_of_the_budgets</code><span aria-hidden="true"> · </span><code>the_conditional_failure_is_bounded_by_the_selected_total_budget</code><span aria-hidden="true"> · </span><code>a_strict_failure_budget_has_an_agreeing_configuration_in_the_same_fiber</code><span aria-hidden="true"> · </span><code>conditional_control_and_disintegration_bound_unconditional_disagreement</code><span aria-hidden="true"> · </span><code>nonvacuous_conditioned_agreement_exhibits_a_selected_test_state</code><span aria-hidden="true"> · </span><code>a_nonempty_sample_has_a_normalized_empirical_frequency</code><span aria-hidden="true"> · </span><code>an_indicator_probe_computes_the_actual_empirical_frequency</code><span aria-hidden="true"> · </span><code>joint_failure_bound_iff_explicit_empirical_union</code><span aria-hidden="true"> · </span><code>most_times_bound_iff_explicit_empirical_fraction</code><span aria-hidden="true"> · </span><code>common_initial_law_transfers_conditioned_bounds_to_each_selected_time</code><span aria-hidden="true"> · </span><code>selected_times_combine_under_one_measure_without_independence</code><span aria-hidden="true"> · </span><code>the_fraction_of_disagreeing_times_is_measurable</code><span aria-hidden="true"> · </span><code>expected_disagreement_fraction_is_bounded_by_average_failure</code><span aria-hidden="true"> · </span><code>small_average_failure_controls_most_selected_times</code><span aria-hidden="true"> · </span><code>a_strict_joint_budget_exhibits_one_configuration_passing_every_selected_time</code><span aria-hidden="true"> · </span><code>a_strict_most_times_budget_exhibits_a_configuration_with_few_bad_times</code><span aria-hidden="true"> · </span><code>common_born_measure_controls_joint_and_most_time_agreement</code><span aria-hidden="true"> · </span><code>the_disagreement_fraction_is_at_most_one</code><span aria-hidden="true"> · </span><code>source_born_density_is_strictly_positive</code><span aria-hidden="true"> · </span><code>born_density_and_guidance_give_printed_current_identity</code><span aria-hidden="true"> · </span><code>current_substitution_gives_wave_guidance_continuity</code><span aria-hidden="true"> · </span><code>equal_initial_density_and_common_flux_give_equal_density_derivatives</code><span aria-hidden="true"> · </span><code>conditional_wave_equals_occupied_effective_branch_up_to_nonzero_factor</code><span aria-hidden="true"> · </span><code>conditional_born_probabilities_are_normalized</code><span aria-hidden="true"> · </span><code>conditional_born_probability_is_nonnegative</code><span aria-hidden="true"> · </span><code>actual_subsystem_configuration_is_unique</code><span aria-hidden="true"> · </span><code>traveling_wave_realizes_printed_guidance_current_and_continuity</code><span aria-hidden="true"> · </span><code>time_reversed_wave_reverses_guidance_velocity_and_current</code><span aria-hidden="true"> · </span><code>real_stationary_wave_has_nonzero_born_density_without_motion</code><span aria-hidden="true"> · </span><code>zero_wave_node_does_not_define_a_physical_guidance_velocity</code><span aria-hidden="true"> · </span><code>real_amplitude_gradient_does_not_supply_bohmian_velocity</code><span aria-hidden="true"> · </span><code>wrong_mass_coefficient_does_not_supply_printed_guidance</code><span aria-hidden="true"> · </span><code>reversing_only_the_current_breaks_born_guidance_identity</code><span aria-hidden="true"> · </span><code>linear_amplitude_is_not_born_density</code><span aria-hidden="true"> · </span><code>schrodinger_current_continuity_does_not_supply_guidance_flux_substitution</code><span aria-hidden="true"> · </span><code>selected_environment_realizes_printed_conditional_wave_and_born_probabilities</code><span aria-hidden="true"> · </span><code>nontrivial_born_probabilities_coexist_with_one_actual_configuration</code><span aria-hidden="true"> · </span><code>conditional_wave_source_does_not_supply_autonomous_schrodinger_evolution</code><span aria-hidden="true"> · </span><code>alternative_environment_changes_selected_conditional_wave_and_probability</code><span aria-hidden="true"> · </span><code>nonzero_wave_rescaling_preserves_normalized_conditional_probabilities</code><span aria-hidden="true"> · </span><code>alternative_environment_wave_is_not_actual_conditional_wave</code><span aria-hidden="true"> · </span><code>normalized_linear_weights_are_not_conditional_born_probabilities</code><span aria-hidden="true"> · </span><code>overlapping_environment_branch_does_not_supply_effective_wave_selection</code><span aria-hidden="true"> · </span><code>the_gaussian_amplitude_is_strictly_positive</code><span aria-hidden="true"> · </span><code>the_squared_amplitude_is_the_actual_gaussian_density</code><span aria-hidden="true"> · </span><code>the_phase_factor_has_unit_modulus</code><span aria-hidden="true"> · </span><code>the_actual_wave_born_density_is_gaussian</code><span aria-hidden="true"> · </span><code>the_wave_is_square_integrable</code><span aria-hidden="true"> · </span><code>the_actual_born_measure_is_a_normalized_gaussian</code><span aria-hidden="true"> · </span><code>the_actual_configuration_maps_obey_time_composition</code><span aria-hidden="true"> · </span><code>the_actual_configuration_maps_are_measurable_embeddings</code><span aria-hidden="true"> · </span><code>the_actual_trajectories_have_the_common_velocity</code><span aria-hidden="true"> · </span><code>the_model_born_law_uses_the_evolving_wave</code><span aria-hidden="true"> · </span><code>both_actual_laws_follow_the_same_configuration_transport</code><span aria-hidden="true"> · </span><code>the_wave_is_a_normalized_born_state</code><span aria-hidden="true"> · </span><code>actual_equilibrium_is_exactly_the_zero_density_offset</code><span aria-hidden="true"> · </span><code>the_actual_gaussian_law_assigns_positive_mass_to_intervals</code><span aria-hidden="true"> · </span><code>the_actual_born_law_has_a_nontrivial_configuration_event</code><span aria-hidden="true"> · </span><code>the_coherent_wave_and_its_ensemble_realize_nonvacuous_equivariance</code><span aria-hidden="true"> · </span><code>actual_equivariance_does_not_make_the_born_distribution_stationary</code><span aria-hidden="true"> · </span><code>the_displaced_ensemble_never_acquires_exact_born_equilibrium</code><span aria-hidden="true"> · </span><code>the_amplitude_has_its_actual_spatial_derivative</code><span aria-hidden="true"> · </span><code>the_amplitude_has_its_actual_time_derivative</code><span aria-hidden="true"> · </span><code>the_phase_has_its_actual_spatial_derivative</code><span aria-hidden="true"> · </span><code>the_phase_has_its_actual_time_derivative</code><span aria-hidden="true"> · </span><code>the_wave_has_its_actual_spatial_derivative</code><span aria-hidden="true"> · </span><code>the_wave_has_its_actual_time_derivative</code><span aria-hidden="true"> · </span><code>the_spatial_log_derivative_has_its_actual_derivative</code><span aria-hidden="true"> · </span><code>the_wave_has_its_actual_second_spatial_derivative</code><span aria-hidden="true"> · </span><code>the_actual_wave_satisfies_the_harmonic_schrodinger_equation</code><span aria-hidden="true"> · </span><code>the_actual_wave_has_no_nodes</code><span aria-hidden="true"> · </span><code>the_actual_wave_guidance_is_the_configuration_velocity</code><span aria-hidden="true"> · </span><code>the_actual_configuration_trajectories_obey_the_same_wave_guidance</code><span aria-hidden="true"> · </span><code>the_actual_probability_current_is_born_density_times_guidance</code><span aria-hidden="true"> · </span><code>the_actual_born_density_has_its_time_derivative</code><span aria-hidden="true"> · </span><code>the_actual_born_density_has_its_spatial_derivative</code><span aria-hidden="true"> · </span><code>the_actual_wave_and_current_satisfy_the_continuity_equation</code><span aria-hidden="true"> · </span><code>the_same_wave_and_flow_realize_the_oscillator_dynamics</code><span aria-hidden="true"> · </span><code>the_untransported_ensemble_has_a_normalized_initial_wave</code><span aria-hidden="true"> · </span><code>the_untransported_ensemble_has_initial_born_equilibrium</code><span aria-hidden="true"> · </span><code>the_untransported_ensemble_lacks_later_born_equilibrium</code><span aria-hidden="true"> · </span><code>initial_born_agreement_does_not_preserve_an_untransported_ensemble</code><span aria-hidden="true"> · </span><code>the_frozen_ensemble_fails_the_required_common_transport</code><span aria-hidden="true"> · </span><code>conjugating_the_actual_wave_preserves_its_instantaneous_born_law</code><span aria-hidden="true"> · </span><code>conjugating_the_actual_wave_reverses_its_instantaneous_guidance</code><span aria-hidden="true"> · </span><code>the_same_instantaneous_born_law_does_not_determine_guidance</code><span aria-hidden="true"> · </span><code>the_displaced_and_born_ensembles_have_the_same_modular_position_law</code><span aria-hidden="true"> · </span><code>the_modular_position_record_has_a_genuinely_random_event</code><span aria-hidden="true"> · </span><code>nontrivial_record_agreement_does_not_supply_full_born_equilibrium</code><span aria-hidden="true"> · </span><code>schrodinger_evolution_actual_configuration_and_symmetry_yield_guided_dynamics</code><span aria-hidden="true"> · </span><code>guided_result_retains_actual_bohmian_velocity</code><span aria-hidden="true"> · </span><code>the_actual_guided_ensemble_realizes_nonvacuous_born_equivariance</code><span aria-hidden="true"> · </span><code>actual_configuration_transport_derives_later_density_agreement</code><span aria-hidden="true"> · </span><code>a_realized_source_density_defines_the_actual_born_measure</code><span aria-hidden="true"> · </span><code>actual_equivariance_retains_the_source_density_calibration</code><span aria-hidden="true"> · </span><code>guided_dynamics_and_continuity_calculations_yield_equivariance_setup</code><span aria-hidden="true"> · </span><code>source_derivation_retains_printed_guidance_current_and_continuity</code><span aria-hidden="true"> · </span><code>source_derivation_yields_actual_born_guidance_current_identity</code><span aria-hidden="true"> · </span><code>source_derivation_yields_actual_wave_guidance_continuity</code><span aria-hidden="true"> · </span><code>dgz_source_inputs_establish_equivariance_setup_and_calculation</code><span aria-hidden="true"> · </span><code>guided_density_equivariance_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>paper_equivariance_setup_realizes_shared_setup</code><span aria-hidden="true"> · </span><code>paper_equivariance_calculation_realizes_shared_calculation</code><span aria-hidden="true"> · </span><code>quantum_equilibrium_inputs_make_shared_equivariance_route_applicable</code><span aria-hidden="true"> · </span><code>dgz_source_inputs_make_shared_equivariance_route_applicable</code><span aria-hidden="true"> · </span><code>dgz_source_inputs_realize_structural_guided_density_equivariance_explanation</code><span aria-hidden="true"> · </span><code>dgz_source_inputs_realize_source_structural_guided_density_equivariance_explanation</code><span aria-hidden="true"> · </span><code>quantum_equilibrium_route_realizes_shared_guided_density_equivariance</code><span aria-hidden="true"> · </span><code>quantum_equilibrium_route_exhibits_nonvacuous_shared_guided_density_equivariance</code><span aria-hidden="true"> · </span><code>established_quantum_equilibrium_realizes_every_shared_claim</code><span aria-hidden="true"> · </span><code>quantum_equilibrium_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>quantum_equilibrium_route_establishes_theory_model_grounded_equivariance</code><span aria-hidden="true"> · </span><code>grounded_quantum_equilibrium_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>branch_decomposition_and_actual_environment_yield_effective_and_conditional_wave</code><span aria-hidden="true"> · </span><code>subsystem_result_retains_actual_environment_conditioned_wave</code><span aria-hidden="true"> · </span><code>subsystem_result_retains_nonzero_occupied_effective_branch</code><span aria-hidden="true"> · </span><code>universal_equivariance_and_conditional_wave_yield_fundamental_conditional_probability</code><span aria-hidden="true"> · </span><code>conditional_result_retains_normalized_born_probability</code><span aria-hidden="true"> · </span><code>conditional_result_probabilities_sum_to_one</code><span aria-hidden="true"> · </span><code>conditional_result_probabilities_are_nonnegative</code><span aria-hidden="true"> · </span><code>conditional_probability_and_product_wave_yield_equal_time_setup</code><span aria-hidden="true"> · </span><code>the_finite_test_union_bound_realizes_the_frequency_calculation</code><span aria-hidden="true"> · </span><code>product_effective_wave_and_conditional_formula_yield_conditioned_agreement_bounds</code><span aria-hidden="true"> · </span><code>identified_born_probes_realize_the_typicality_bridge</code><span aria-hidden="true"> · </span><code>conditioned_agreement_and_disintegration_establish_the_typical_property</code><span aria-hidden="true"> · </span><code>the_typical_property_has_an_actual_selected_configuration</code><span aria-hidden="true"> · </span><code>quantum_equilibrium_typicality_places_empirical_statistics_in_one_universe</code><span aria-hidden="true"> · </span><code>one_initial_born_measure_controls_joint_and_most_selected_times</code><span aria-hidden="true"> · </span><code>conditional_probability_and_recorded_selection_yield_random_system_setup</code><span aria-hidden="true"> · </span><code>environment_recorded_selection_and_retained_records_yield_multitime_quantum_statistics</code><span aria-hidden="true"> · </span><code>conditional_independence_and_environmental_grounding_yield_absolute_uncertainty</code><span aria-hidden="true"> · </span><code>paper_conclusion_retains_dynamics_statistics_uncertainty_and_scope</code><span aria-hidden="true"> · </span><code>qualified_conclusion_retains_actual_guidance_and_conditional_probability</code><span aria-hidden="true"> · </span><code>equivariance_does_not_imply_relaxation_from_nonequilibrium</code><span aria-hidden="true"> · </span><code>conditional_wave_identity_does_not_supply_autonomous_evolution</code><span aria-hidden="true"> · </span><code>ensemble_of_universes_does_not_supply_single_world_empirical_frequencies</code><span aria-hidden="true"> · </span><code>deterministic_history_and_quantum_statistics_do_not_imply_ontic_randomness</code><span aria-hidden="true"> · </span><code>absolute_uncertainty_does_not_deny_actual_configuration</code><span aria-hidden="true"> · </span><code>bit_weights</code><span aria-hidden="true"> · </span><code>the_subsystem_reference_is_the_computed_bernoulli_mean</code><span aria-hidden="true"> · </span><code>the_two_actual_coordinates_have_the_conditional_product_law</code><span aria-hidden="true"> · </span><code>the_empirical_probe_fails_exactly_on_the_double_excitation</code><span aria-hidden="true"> · </span><code>the_disagreement_event_is_the_actual_double_excitation</code><span aria-hidden="true"> · </span><code>the_double_excitation_has_positive_probability</code><span aria-hidden="true"> · </span><code>the_sample_and_test_domain_is_nonempty</code><span aria-hidden="true"> · </span><code>the_conditional_and_initial_laws_are_actual_probabilities</code><span aria-hidden="true"> · </span><code>the_selected_budget_is_strictly_less_than_one</code><span aria-hidden="true"> · </span><code>the_individual_error_budget_is_computed_from_the_product_law</code><span aria-hidden="true"> · </span><code>the_conditional_and_unconditional_failures_are_one_ninth</code><span aria-hidden="true"> · </span><code>the_conditioning_identity_is_realized</code><span aria-hidden="true"> · </span><code>the_actual_product_law_realizes_nonvacuous_conditioned_agreement</code><span aria-hidden="true"> · </span><code>high_measure_agreement_does_not_make_every_configuration_agree</code><span aria-hidden="true"> · </span><code>agreement_with_a_different_reference_is_not_born_probe_agreement</code><span aria-hidden="true"> · </span><code>totalized_empty_sampling_does_not_realize_an_empirical_experiment</code><span aria-hidden="true"> · </span><code>empty_tests_do_not_supply_nonvacuous_agreement</code><span aria-hidden="true"> · </span><code>each_cell_has_one_third_of_the_probability</code><span aria-hidden="true"> · </span><code>each_reference_test_has_mean_one_third</code><span aria-hidden="true"> · </span><code>each_probe_fails_on_its_own_cell</code><span aria-hidden="true"> · </span><code>every_individual_test_has_failure_one_third</code><span aria-hidden="true"> · </span><code>no_configuration_passes_all_three_tests</code><span aria-hidden="true"> · </span><code>the_joint_failure_is_one_not_the_individual_budget</code><span aria-hidden="true"> · </span><code>the_rare_environment_has_nonzero_probability</code><span aria-hidden="true"> · </span><code>agreement_is_the_actual_zero_outcome</code><span aria-hidden="true"> · </span><code>the_disagreement_is_the_true_outcome</code><span aria-hidden="true"> · </span><code>the_conditioned_failure_is_an_actual_indicator</code><span aria-hidden="true"> · </span><code>the_initial_and_conditioned_laws_form_a_probability_setup</code><span aria-hidden="true"> · </span><code>the_unconditional_failure_is_one_percent</code><span aria-hidden="true"> · </span><code>the_actual_conditioned_failures_integrate_to_the_average</code><span aria-hidden="true"> · </span><code>small_averaged_failure_does_not_control_every_admissible_environment</code><span aria-hidden="true"> · </span><code>a_time_fails_exactly_on_its_selected_cell</code><span aria-hidden="true"> · </span><code>the_collection_has_one_normalized_initial_law</code><span aria-hidden="true"> · </span><code>each_selected_time_has_failure_one_third</code><span aria-hidden="true"> · </span><code>timewise_bounds_are_computed_from_the_common_measure</code><span aria-hidden="true"> · </span><code>every_configuration_fails_at_one_selected_time</code><span aria-hidden="true"> · </span><code>the_actual_bad_time_fraction_is_one_third</code><span aria-hidden="true"> · </span><code>the_joint_budget_and_average_budget_are_different</code><span aria-hidden="true"> · </span><code>most_times_agreement_does_not_supply_all_times_agreement</code><span aria-hidden="true"> · </span><code>changing_the_measure_can_make_each_failure_zero</code><span aria-hidden="true"> · </span><code>time_dependent_zero_failures_do_not_give_a_common_zero_failure</code><span aria-hidden="true"> · </span><code>the_per_time_empirical_inputs_are_realized</code><span aria-hidden="true"> · </span><code>the_complete_time_typicality_route_has_inhabited_inputs</code><span aria-hidden="true"> · </span><code>empty_time_selection_does_not_realize_the_empirical_domain</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (17)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>guided_dynamics_atom_retains_printed_bohmian_velocity</code><span aria-hidden="true"> · </span><code>subsystem_wave_atom_retains_actual_environment_conditional_wave</code><span aria-hidden="true"> · </span><code>conditional_probability_atom_retains_normalized_born_distribution</code><span aria-hidden="true"> · </span><code>qualified_conclusion_atom_retains_guidance_and_born_probability</code><span aria-hidden="true"> · </span><code>time_collection_atom_retains_born_measure_and_distinct_time_bounds</code><span aria-hidden="true"> · </span><code>guided_dynamics_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>density_equivariance_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>subsystem_wave_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>conditional_probability_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>equal_time_statistics_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>typical_single_world_statistics_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>common_measure_time_collection_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>random_system_multitime_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>absolute_uncertainty_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>paper_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (14)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>guided_and_equivariance_source_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>subsystem_conditional_and_equal_time_source_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>typicality_random_uncertainty_and_scope_source_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>guided_and_equivariance_result_steps_apply_exact_inputs</code><span aria-hidden="true"> · </span><code>subsystem_conditional_and_equal_time_result_steps_apply_exact_inputs</code><span aria-hidden="true"> · </span><code>typicality_random_uncertainty_and_scope_result_steps_apply_exact_inputs</code><span aria-hidden="true"> · </span><code>equivariance_retains_imported_mathematics</code><span aria-hidden="true"> · </span><code>empirical_statistics_retain_weak_law_dependency</code><span aria-hidden="true"> · </span><code>absolute_uncertainty_retains_interpretive_bridge</code><span aria-hidden="true"> · </span><code>final_conclusion_retains_nonrelativistic_scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (44)</h3>
+            <p class="identifier-run"><code>guidedDynamicsSetup</code><span aria-hidden="true"> · </span><code>guidanceLawCalculation</code><span aria-hidden="true"> · </span><code>guidedDynamicsResult</code><span aria-hidden="true"> · </span><code>initialQuantumEquilibriumDensity</code><span aria-hidden="true"> · </span><code>ensembleGuidanceContinuityCalculation</code><span aria-hidden="true"> · </span><code>waveCurrentContinuityCalculation</code><span aria-hidden="true"> · </span><code>currentVelocitySubstitutionCalculation</code><span aria-hidden="true"> · </span><code>commonGuidedContinuityCalculation</code><span aria-hidden="true"> · </span><code>equivarianceSetup</code><span aria-hidden="true"> · </span><code>equivarianceCalculation</code><span aria-hidden="true"> · </span><code>establishedEquivariance</code><span aria-hidden="true"> · </span><code>subsystemWaveSetup</code><span aria-hidden="true"> · </span><code>subsystemWaveCalculation</code><span aria-hidden="true"> · </span><code>subsystemWaveResult</code><span aria-hidden="true"> · </span><code>universalEquilibriumMeasure</code><span aria-hidden="true"> · </span><code>conditionalProbabilityCalculation</code><span aria-hidden="true"> · </span><code>fundamentalConditionalProbability</code><span aria-hidden="true"> · </span><code>equalTimeStatisticsSetup</code><span aria-hidden="true"> · </span><code>simultaneousProductWave</code><span aria-hidden="true"> · </span><code>empiricalTestSetup</code><span aria-hidden="true"> · </span><code>equalTimeIndependenceCalculation</code><span aria-hidden="true"> · </span><code>weakLawCalculation</code><span aria-hidden="true"> · </span><code>empiricalFrequencyCalculation</code><span aria-hidden="true"> · </span><code>equalTimeEmpiricalStatistics</code><span aria-hidden="true"> · </span><code>typicalitySetup</code><span aria-hidden="true"> · </span><code>typicalityCalculation</code><span aria-hidden="true"> · </span><code>typicalityBridge</code><span aria-hidden="true"> · </span><code>typicalSingleWorldStatistics</code><span aria-hidden="true"> · </span><code>timeCollectionSetup</code><span aria-hidden="true"> · </span><code>perTimeTypicalityInputs</code><span aria-hidden="true"> · </span><code>timeCollectionResult</code><span aria-hidden="true"> · </span><code>randomSystemSelection</code><span aria-hidden="true"> · </span><code>randomSystemSetup</code><span aria-hidden="true"> · </span><code>randomSystemConditionalCalculation</code><span aria-hidden="true"> · </span><code>selectedWaveNonrandom</code><span aria-hidden="true"> · </span><code>priorRecordsRetained</code><span aria-hidden="true"> · </span><code>multitimeStatisticsCalculation</code><span aria-hidden="true"> · </span><code>randomSystemMultitimeStatistics</code><span aria-hidden="true"> · </span><code>informationEnvironmentGrounded</code><span aria-hidden="true"> · </span><code>absoluteUncertaintyBridge</code><span aria-hidden="true"> · </span><code>actualConfiguration</code><span aria-hidden="true"> · </span><code>absoluteUncertainty</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>qualifiedPaperConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (44)</h3>
+            <p class="identifier-run"><code>guidedSetup</code><span aria-hidden="true"> · </span><code>guidanceCalculation</code><span aria-hidden="true"> · </span><code>guidedResult</code><span aria-hidden="true"> · </span><code>initialDensityAgreement</code><span aria-hidden="true"> · </span><code>ensembleContinuityCalculation</code><span aria-hidden="true"> · </span><code>waveCurrentCalculation</code><span aria-hidden="true"> · </span><code>currentVelocitySubstitution</code><span aria-hidden="true"> · </span><code>commonContinuityCalculation</code><span aria-hidden="true"> · </span><code>equivarianceSetup</code><span aria-hidden="true"> · </span><code>equivarianceCalculation</code><span aria-hidden="true"> · </span><code>equivarianceResult</code><span aria-hidden="true"> · </span><code>subsystemSetup</code><span aria-hidden="true"> · </span><code>subsystemCalculation</code><span aria-hidden="true"> · </span><code>subsystemResult</code><span aria-hidden="true"> · </span><code>universalMeasure</code><span aria-hidden="true"> · </span><code>conditionalCalculation</code><span aria-hidden="true"> · </span><code>conditionalResult</code><span aria-hidden="true"> · </span><code>equalTimeSetup</code><span aria-hidden="true"> · </span><code>productWave</code><span aria-hidden="true"> · </span><code>empiricalTests</code><span aria-hidden="true"> · </span><code>independenceCalculation</code><span aria-hidden="true"> · </span><code>weakLaw</code><span aria-hidden="true"> · </span><code>frequencyCalculation</code><span aria-hidden="true"> · </span><code>equalTimeResult</code><span aria-hidden="true"> · </span><code>typicalitySetup</code><span aria-hidden="true"> · </span><code>typicalityCalculation</code><span aria-hidden="true"> · </span><code>typicalityBridge</code><span aria-hidden="true"> · </span><code>typicalityResult</code><span aria-hidden="true"> · </span><code>timeCollectionSetup</code><span aria-hidden="true"> · </span><code>perTimeInputs</code><span aria-hidden="true"> · </span><code>timeCollectionResult</code><span aria-hidden="true"> · </span><code>randomSelection</code><span aria-hidden="true"> · </span><code>randomSetup</code><span aria-hidden="true"> · </span><code>randomCalculation</code><span aria-hidden="true"> · </span><code>selectedWave</code><span aria-hidden="true"> · </span><code>priorRecords</code><span aria-hidden="true"> · </span><code>multitimeCalculation</code><span aria-hidden="true"> · </span><code>multitimeResult</code><span aria-hidden="true"> · </span><code>informationGrounding</code><span aria-hidden="true"> · </span><code>uncertaintyBridge</code><span aria-hidden="true"> · </span><code>actualConfiguration</code><span aria-hidden="true"> · </span><code>uncertaintyResult</code><span aria-hidden="true"> · </span><code>scope</code><span aria-hidden="true"> · </span><code>qualifiedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (44)</h3>
+            <p class="identifier-run"><code>stateGuidedSetup</code><span aria-hidden="true"> · </span><code>supplyGuidanceCalculation</code><span aria-hidden="true"> · </span><code>deriveGuidedResult</code><span aria-hidden="true"> · </span><code>stateInitialDensityAgreement</code><span aria-hidden="true"> · </span><code>supplyEnsembleContinuityCalculation</code><span aria-hidden="true"> · </span><code>supplyWaveCurrentContinuityCalculation</code><span aria-hidden="true"> · </span><code>supplyCurrentVelocitySubstitutionCalculation</code><span aria-hidden="true"> · </span><code>supplyCommonContinuityCalculation</code><span aria-hidden="true"> · </span><code>deriveEquivarianceSetup</code><span aria-hidden="true"> · </span><code>supplyEquivarianceCalculation</code><span aria-hidden="true"> · </span><code>deriveEquivarianceResult</code><span aria-hidden="true"> · </span><code>stateSubsystemSetup</code><span aria-hidden="true"> · </span><code>supplySubsystemCalculation</code><span aria-hidden="true"> · </span><code>deriveSubsystemResult</code><span aria-hidden="true"> · </span><code>stateUniversalMeasure</code><span aria-hidden="true"> · </span><code>supplyConditionalCalculation</code><span aria-hidden="true"> · </span><code>deriveConditionalResult</code><span aria-hidden="true"> · </span><code>stateProductWave</code><span aria-hidden="true"> · </span><code>stateEmpiricalTests</code><span aria-hidden="true"> · </span><code>deriveEqualTimeSetup</code><span aria-hidden="true"> · </span><code>supplyIndependenceCalculation</code><span aria-hidden="true"> · </span><code>supplyWeakLaw</code><span aria-hidden="true"> · </span><code>supplyFrequencyCalculation</code><span aria-hidden="true"> · </span><code>deriveEqualTimeResult</code><span aria-hidden="true"> · </span><code>stateTypicalitySetup</code><span aria-hidden="true"> · </span><code>supplyTypicalityCalculation</code><span aria-hidden="true"> · </span><code>stateTypicalityBridge</code><span aria-hidden="true"> · </span><code>deriveTypicalityResult</code><span aria-hidden="true"> · </span><code>stateTimeCollectionSetup</code><span aria-hidden="true"> · </span><code>supplyPerTimeInputs</code><span aria-hidden="true"> · </span><code>deriveTimeCollectionResult</code><span aria-hidden="true"> · </span><code>stateRandomSelection</code><span aria-hidden="true"> · </span><code>deriveRandomSetup</code><span aria-hidden="true"> · </span><code>supplyRandomCalculation</code><span aria-hidden="true"> · </span><code>stateSelectedWave</code><span aria-hidden="true"> · </span><code>statePriorRecords</code><span aria-hidden="true"> · </span><code>supplyMultitimeCalculation</code><span aria-hidden="true"> · </span><code>deriveMultitimeResult</code><span aria-hidden="true"> · </span><code>stateInformationGrounding</code><span aria-hidden="true"> · </span><code>stateUncertaintyBridge</code><span aria-hidden="true"> · </span><code>stateActualConfiguration</code><span aria-hidden="true"> · </span><code>deriveUncertaintyResult</code><span aria-hidden="true"> · </span><code>stateScope</code><span aria-hidden="true"> · </span><code>assembleQualifiedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (10)</h3>
+            <p class="identifier-run"><code>guidedDynamics</code><span aria-hidden="true"> · </span><code>densityEquivariance</code><span aria-hidden="true"> · </span><code>subsystemWave</code><span aria-hidden="true"> · </span><code>conditionalProbability</code><span aria-hidden="true"> · </span><code>equalTimeStatistics</code><span aria-hidden="true"> · </span><code>typicalSingleWorldStatistics</code><span aria-hidden="true"> · </span><code>commonMeasureTimeCollection</code><span aria-hidden="true"> · </span><code>randomSystemMultitime</code><span aria-hidden="true"> · </span><code>absoluteUncertainty</code><span aria-hidden="true"> · </span><code>paperScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (10)</h3>
+            <p class="identifier-run"><code>symmetrySelectedGuidedDynamics</code><span aria-hidden="true"> · </span><code>continuityEquationEquivariance</code><span aria-hidden="true"> · </span><code>effectiveAndConditionalSubsystemWave</code><span aria-hidden="true"> · </span><code>universalToSubsystemConditionalProbability</code><span aria-hidden="true"> · </span><code>singleWorldEmpiricalFrequency</code><span aria-hidden="true"> · </span><code>quantumEquilibriumTypicality</code><span aria-hidden="true"> · </span><code>commonInitialMeasureTimeTypicality</code><span aria-hidden="true"> · </span><code>environmentSelectedMultitimeExperiment</code><span aria-hidden="true"> · </span><code>environmentGroundedKnowledgeLimitation</code><span aria-hidden="true"> · </span><code>typicalityAndNonrelativisticScope</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="guidedDynamics">
+        <h3 data-route-field="identifier"><code>guidedDynamics</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>symmetrySelectedGuidedDynamics</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateGuidedSetup</code>, <code>supplyGuidanceCalculation</code>, <code>deriveGuidedResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>guidedResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="densityEquivariance">
+        <h3 data-route-field="identifier"><code>densityEquivariance</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>continuityEquationEquivariance</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>guidedDynamics</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateInitialDensityAgreement</code>, <code>supplyEnsembleContinuityCalculation</code>, <code>supplyWaveCurrentContinuityCalculation</code>, <code>supplyCurrentVelocitySubstitutionCalculation</code>, <code>supplyCommonContinuityCalculation</code>, <code>deriveEquivarianceSetup</code>, <code>supplyEquivarianceCalculation</code>, <code>deriveEquivarianceResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>equivarianceResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="subsystemWave">
+        <h3 data-route-field="identifier"><code>subsystemWave</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>effectiveAndConditionalSubsystemWave</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSubsystemSetup</code>, <code>supplySubsystemCalculation</code>, <code>deriveSubsystemResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>subsystemResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="conditionalProbability">
+        <h3 data-route-field="identifier"><code>conditionalProbability</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>universalToSubsystemConditionalProbability</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>densityEquivariance</code>, <code>subsystemWave</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateUniversalMeasure</code>, <code>supplyConditionalCalculation</code>, <code>deriveConditionalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>conditionalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="equalTimeStatistics">
+        <h3 data-route-field="identifier"><code>equalTimeStatistics</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>singleWorldEmpiricalFrequency</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>conditionalProbability</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateProductWave</code>, <code>stateEmpiricalTests</code>, <code>deriveEqualTimeSetup</code>, <code>supplyIndependenceCalculation</code>, <code>supplyWeakLaw</code>, <code>supplyFrequencyCalculation</code>, <code>deriveEqualTimeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>equalTimeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="typicalSingleWorldStatistics">
+        <h3 data-route-field="identifier"><code>typicalSingleWorldStatistics</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>quantumEquilibriumTypicality</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>equalTimeStatistics</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateTypicalitySetup</code>, <code>supplyTypicalityCalculation</code>, <code>stateTypicalityBridge</code>, <code>deriveTypicalityResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>typicalityResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="commonMeasureTimeCollection">
+        <h3 data-route-field="identifier"><code>commonMeasureTimeCollection</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>commonInitialMeasureTimeTypicality</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateTimeCollectionSetup</code>, <code>supplyPerTimeInputs</code>, <code>deriveTimeCollectionResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>timeCollectionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="randomSystemMultitime">
+        <h3 data-route-field="identifier"><code>randomSystemMultitime</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>environmentSelectedMultitimeExperiment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>conditionalProbability</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRandomSelection</code>, <code>deriveRandomSetup</code>, <code>supplyRandomCalculation</code>, <code>stateSelectedWave</code>, <code>statePriorRecords</code>, <code>supplyMultitimeCalculation</code>, <code>deriveMultitimeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>multitimeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="absoluteUncertainty">
+        <h3 data-route-field="identifier"><code>absoluteUncertainty</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>environmentGroundedKnowledgeLimitation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>conditionalProbability</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateInformationGrounding</code>, <code>stateUncertaintyBridge</code>, <code>stateActualConfiguration</code>, <code>deriveUncertaintyResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>uncertaintyResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="paperScope">
+        <h3 data-route-field="identifier"><code>paperScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>typicalityAndNonrelativisticScope</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>guidedDynamics</code>, <code>densityEquivariance</code>, <code>conditionalProbability</code>, <code>equalTimeStatistics</code>, <code>typicalSingleWorldStatistics</code>, <code>randomSystemMultitime</code>, <code>absoluteUncertainty</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScope</code>, <code>assembleQualifiedConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>qualifiedConclusion</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong> This edition translates
+      proposition-valued Lean content into expository physics prose while preserving
+      route boundaries, imported calculations, interpretations, and scope.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/DurrGoldsteinZanghi1992.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/DurrGoldsteinZanghi1992/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/DurrGoldsteinZanghi1992/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-guidance","label":"Dynamics: guided history","terms":["guided dynamics","guided history","symmetry-selected guidance"]},
+      {"target":"concept-equivariance","label":"Result: density equivariance","terms":["equivariance","equivariant density","density is equivariant"]},
+      {"target":"concept-effective","label":"Subsystem: effective wave","terms":["effective wave","effective branch"]},
+      {"target":"concept-conditional-wave","label":"Subsystem: conditional wave","terms":["conditional wave","conditional-wave identity"]},
+      {"target":"concept-conditional-probability","label":"Probability: fundamental conditional formula","terms":["fundamental conditional probability","conditional-probability formula","conditional wave-density formula"]},
+      {"target":"concept-equal-time","label":"Statistics: equal-time frequencies","terms":["equal-time empirical statistics","equal-time statistics","empirical approximation"]},
+      {"target":"concept-typicality","label":"Probability role: typicality","terms":["quantum-equilibrium typicality","typicality","typical-property bridge"]},
+      {"target":"concept-random-system","label":"Experiment: random system","terms":["random system","random-system"]},
+      {"target":"concept-multitime","label":"Statistics: multitime experiments","terms":["multitime statistics","multitime outcomes","multitime experiments"]},
+      {"target":"concept-uncertainty","label":"Interpretation: absolute uncertainty","terms":["absolute uncertainty","environment-grounded knowledge"]},
+      {"target":"concept-thermodynamic","label":"Scope: thermodynamic distinction","terms":["thermodynamic distinction","thermodynamic equilibrium","global thermodynamic nonequilibrium"]},
+      {"target":"concept-grounding","label":"Framework: grounding","terms":["theory–model grounding","shared equivariance model","theory/model/world interpretation"]},
+      {"target":"eq-guided-history","label":"Equation 1: guided history","terms":["first-order history","determined first-order history"]},
+      {"target":"eq-equivariance","label":"Equation 2: equivariance","terms":["later density agreement","initial density agreement"]},
+      {"target":"eq-conditional-wave","label":"Equation 3: subsystem wave","terms":["actual environment selects","macroscopically disjoint branch"]},
+      {"target":"eq-fundamental-conditional","label":"Equation 4: conditional probability","terms":["conditional independence","wave-density distribution"]},
+      {"target":"eq-equal-time","label":"Equation 5: empirical density","terms":["conditionally independent and identically distributed","weak-law estimate"]},
+      {"target":"eq-typicality","label":"Equation 6: typical configuration","terms":["typical initial configuration","small disagreement set"]},
+      {"target":"eq-multitime","label":"Equation 7: recorded outcomes","terms":["environment-recorded selection","retained prior records"]},
+      {"target":"eq-absolute-uncertainty","label":"Equation 8: uncertainty","terms":["cannot improve on the wave density","actual subsystem configuration"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Kubo's 1957 linear-response and fluctuation-dissipation paper.">
+  <title>Statistical-Mechanical Theory of Irreversible Processes. I — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 100</span></div>
+      <p class="kicker">Formal reconstruction · weak Hamiltonian perturbation, past-supported retarded after-effects, first-order ensemble response, conditional Abel admittance, unresolved operational interpretation, canonical relaxation, separate isolated-versus-isothermal statics, equilibrium correlations, exact magnetic and conductive applications, field-reversed reciprocity, frequency-scoped fluctuation–dissipation, sum rules, and Einstein relations</p>
+      <h1>Statistical-Mechanical Theory of Irreversible Processes. I</h1>
+      <p class="subtitle">General theory and simple applications to magnetic and conduction problems: the logical architecture of response, fluctuation, and transport</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> R. Kubo</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" id="paper-metadata" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Kubo1957</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">Actual retarded density solutions, conserved phase volume, and admitted trace operations derive the classical and quantum first-order mean responses. Normalization, boundary conditions, and real observables are explicit. This time-domain result is independent of finite periodic calibration; nonzero switched probes and convergent density readouts separately derive Abel admittance. Neither finite-amplitude exactness nor undisturbed observation follows. The later canonical-relaxation, static/isothermal, correlation, reciprocity, conductivity, sum-rule, and Einstein branches retain their own representation, approximation, and observation inputs.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">11 routes · 33 semantic claims · 33 sourced steps · 1 time-domain root · 1 finite-periodic-response extension · 1 operational-scope branch · 1 canonical-relaxation route · 1 sibling static-limit branch · 1 equilibrium-correlation route · 1 exact magnetic/conduction application route · 2 sibling branches for reciprocity and fluctuation-dissipation · 1 full-frequency sum-rule route · 1 classical/interacting Einstein route · 2 grounded shared-framework adapters · 44 independent fidelity boundaries</span></div>
+      </div>
+
+      <div class="abstract" id="abstract">
+        <h2>Abstract</h2>
+        <div style="display: grid; gap: 1rem;">
+          <p>The formal reconstruction begins with the linearized density equations for a weak Hamiltonian force. Retarded density solutions and explicit analytic domains are inputs; the classical Poisson bracket, phase-space mean, quantum commutator, operator trace, and time convolution are actual Lean operations. The time-domain route derives the first-order response, probability preservation, and real observable readout without a finite periodic gain or Gibbs-state assumption. A separate extension derives the negative-sign Abel transform from two real probe quadratures and their steady density means. Physical matrix controls distinguish this result from exact finite-amplitude dynamics, positivity of a truncated density, convergence at resonance, and measurement without disturbance.</p>
+          <p>Actual cutoff-force density preparation, canonical operator data, and an Abel zero-frequency average now derive the invariant-subtracted relaxation function and both regulated admittance identities. Finite matrix systems prove the preparation, source integrals, and fixed-time readout limit. An Abel tail does not imply ordinary settling, and a finite relaxation transform is not required for static gain. A sibling static-limit branch distinguishes isolated and perturbed-Gibbs isothermal response; exact equality requires the separate invariant-factorization bridge. The correlation route uses canonical relaxation without absorbing that branch. One faithful ordinary energy-coefficient representation joins the Hamiltonian, density, propagator, and observable matrices to the section-2 operators. Stationary fluctuation still has the inherited operational qualification; specialization to magnetism and conduction does not justify an approximate transport equation.</p>
+          <p>Time reversal and field reversal yield value-level reciprocity equations: the real admittance part is even in frequency, the imaginary part is odd, and field reversal swaps components with the product of their time-reversal signs. Lean then derives field-even symmetric and field-odd antisymmetric tensor parts for the selected conductivity components. Equilibrium conduction and spontaneous current fluctuation yield the frequency-scoped fluctuation–dissipation theorem, retaining equation (7.6)'s ordered equilibrium current trace, its symmetric cosine and antisymmetric negative-sine transform relations, equation (4.9)'s oscillator energy, and both symmetric and antisymmetric Theorem 5 equations at each selected frequency. Full-spectrum moment rules and diffusion–conductivity relations follow in later routes, but one-band projection, antisymmetric response, independent-particle classical limits, interacting density fluctuation, and deferred applications remain visible rather than being flattened into a universal formula.</p>
+        </div>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> This edition follows the Lean definitions, deductions, source maps, coverage, and independent fidelity cases. Density solutions and analytic domains are lower calculation inputs, not the final response formulas. Actual integrals, brackets, matrix products, and traces support the deductions. A common energy-coefficient contract now connects the section-2 operators to the canonical response, with a generic finite matrix realization. It does not construct a general unbounded propagator or a generalized continuum basis. Band reconstruction, sum rules, diffusion calculations, and empirical readout identifications retain their own inputs. The analytic domains are sufficient for the checked deductions, not a proof that every expression in the source satisfies them; the added diagnostic models are not examples attributed to Kubo.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#linear-response">2 · Linear response</a><a href="#operational-scope">3 · Operational scope</a><a href="#relaxation">4 · Relaxation</a><a href="#correlations">5 · Correlations</a><a href="#applications">6 · Applications</a><a href="#reciprocity">7 · Reciprocity</a><a href="#fdt">8 · Fluctuation–dissipation</a><a href="#sum-einstein">9 · Sum and Einstein</a><a href="#shared-semantics">10 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>An exact response chain carries several independent qualifications and branches</h2></div>
+        <p class="lead dropcap">The root is the first-order time-domain density response. Finite periodic calibration is an additional route, followed by the current operational and canonical-relaxation branches. Canonical relaxation feeds both static limits and equilibrium correlations; the static/isothermal branch is not a premise of correlation. Reciprocity and fluctuation-dissipation are sibling applications. Sum rules require both applications and FDT; Einstein relations add their own classical and diffusion conditions.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>First-order time-domain response</strong><span>retarded density solutions · actual phase volume and trace · conserved probability · no finite-gain premise</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ nonzero probe, density readout, and convergence</div>
+          <div class="route-node primary"><strong>Finite periodic response</strong><span>negative-sign Abel admittance · actual nonzero response witness · fixed-time switched readout</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ two different continuations</div>
+          <div class="route-independent"><div class="route-node warning"><strong>Operational scope</strong><span>continuous particular-system observation · unproved bridge · unknown exact condition · deferred gradient transport</span></div><div class="route-node entropy"><strong>Canonical relaxation → correlation → applications</strong><span>relaxation-function core · stationary fluctuation · exact susceptibility and conductivity</span></div><div class="route-node mode"><strong>Static-limit branch</strong><span>isolated/isothermal comparison · ergodic bath · qualified Markov reduction</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ application branch splits</div>
+          <div class="route-independent"><div class="route-node mode"><strong>Field-reversed reciprocity</strong><span>time reversal · frequency parity · field parity</span></div><div class="route-node primary"><strong>Fluctuation–dissipation</strong><span>conductivity · spontaneous current correlation · selected frequency sector</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ downstream specializations</div>
+          <div class="route-independent"><div class="route-node extension"><strong>Full-frequency sum rules</strong><span>moments · band caveat · magnetic absorption</span></div><div class="route-node warning"><strong>Einstein relations</strong><span>classical independent particles · interacting density fluctuation · deferred applications</span></div></div>
+          <figcaption id="route-caption">Figure 1. Eleven routes. The time-domain root is independent of periodic convergence. The conductivity FDT remains the formal main conclusion; downstream interpretations and approximations have explicit additional inputs.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Retarded density solutions to first-order means</td><td><span class="status deduction">lower calculation + checked integral deduction</span></td><td>Phase-volume and trace domains, probability normalization, remote preparation, and the quadratic residual are explicit.</td></tr>
+          <tr><td>First-order means to finite periodic gain</td><td><span class="status deduction">nonzero probe + steady calibration</span></td><td>Two real quadratures, positive switching rate, and a finite Abel limit are additional conditions.</td></tr>
+          <tr><td>Ensemble change to observed macroscopic variation</td><td><span class="status open">unproved operational bridge</span></td><td>Continuous observation of one particular macroscopic system is separate; the exact condition and optical readout bridge remain unresolved.</td></tr>
+          <tr><td>Canonical removal to relaxation function</td><td><span class="status deduction">paper calculation</span></td><td>The relaxation value and admittance relation are available before static-limit assumptions.</td></tr>
+          <tr><td>Canonical relaxation to static response</td><td><span class="status approximation">controlled bath qualification</span></td><td>Isolated and isothermal values may differ; Markov reduction is qualified.</td></tr>
+          <tr><td>Equilibrium correlation to stationary fluctuation</td><td><span class="status approximation">calculation + inherited operational qualification</span></td><td>The quantum factor and classical limit are retained.</td></tr>
+          <tr><td>General response to susceptibility and conductivity</td><td><span class="status deduction">exact but abstract formulas</span></td><td>Approximate transport equations are unnecessary and not thereby justified.</td></tr>
+          <tr><td>Time reversal to reciprocity</td><td><span class="status deduction">paper derivation</span></td><td>Field reversal and component/frequency parity are explicit.</td></tr>
+          <tr><td>Conductivity to current fluctuation</td><td><span class="status deduction">frequency-scoped exact relation</span></td><td>The equality is required at every frequency in the selected sector.</td></tr>
+          <tr><td>Full-frequency response to moments</td><td><span class="status deduction">scoped calculation</span></td><td>One-band and antisymmetric rules require modification or extra structure.</td></tr>
+          <tr><td>FDT to diffusion relations</td><td><span class="status approximation">classical-limit specialization</span></td><td>The interacting relation is separate from the simple one.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="linear-response">
+        <div class="section-head"><span class="section-number">02</span><h2>First-order density evolution comes before finite admittance</h2></div>
+        <p class="lead">The selected system, Hamiltonian, coupling, observable, density, flow, and real force protocol are identified with actual data. The classical phase space is a finite-dimensional canonical real space with a measurable region and phase volume. The quantum data form an operator algebra with explicit trace and test domains. A stationary normalized positive density is required; section 2 does not require a canonical Gibbs density.</p>
+
+        <div class="equation" id="eq-response-setup">
+          H_lambda(t) = H_0 - lambda*A*F(t).
+          <br>
+          F(t), delta f_1(t), and weak delta rho_1(t) tend to zero in the remote past.
+          <br>
+          The physical setup selects a weak force and a first-order coefficient.
+          <span class="condition"><code>LinearResponseSetup</code>, <code>SelectedFirstOrderDensitySystemAt</code>, and both <code>RetardedBoundaryAt</code> definitions</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="equation" id="eq-density-evolution">
+          d(delta f_1)/dt = {H_0,delta f_1} - F(t){A,f_0}.
+          <br>
+          i*hbar*d(delta rho_1)/dt = [H_0,delta rho_1] - F(t)[A,rho_0].
+          <br>
+          {A,B}=sum(A_q B_p-A_p B_q); [A,B]=AB-BA.
+          <span class="condition">Actual derivatives and products; classical pointwise and quantum weak equations, with their retarded Duhamel solutions as lower inputs</span>
+          <span class="eqno">(1a)</span>
+        </div>
+
+        <p>The density calculation is not the final observable response. The classical input gives the Duhamel density and joint source integrability; the quantum input gives its weak integral identity against every admitted test operator. Conserved phase volume and admitted trace cyclicity move natural evolution onto the observable. Equal past forces almost everywhere give equal means, and admissible force sums and scalings give the corresponding linear responses.</p>
+
+        <div class="equation" id="eq-density-probability">
+          integral {A,f_0} dGamma = 0, with integrable density and measured sources.
+          <br>
+          Therefore integral delta f_1 dGamma = 0; Tr(delta rho_1)=0.
+          <br>
+          No net probability flux does not remove every observable-weighted boundary term.
+          <span class="condition"><code>ProbabilitySourceDomainAt</code> and the classical/quantum trace-normalization deductions</span>
+          <span class="eqno">(1b)</span>
+        </div>
+
+        <div class="equation" id="eq-after-effect-formula">
+          delta B_1(t) = -integral_{s&lt;=t} integral {A,f_0} B(t-s) dGamma F(s) ds.
+          <br>
+          phi_classical(tau) = -integral {A,f_0} B(tau) dGamma.
+          <br>
+          delta B_1(t) = integral_{s&lt;=t} phi_classical(t-s) F(s) ds.
+          <span class="condition"><code>EquationsTwoEightThroughTenFormulaAt</code>; equations (2.8)-(2.10), p. 572</span>
+          <span class="eqno">(2a)</span>
+        </div>
+
+        <div class="equation" id="eq-quantum-after-effect">
+          B(tau)=U(-tau) B U(tau); U(0)=1.
+          <br>
+          d Tr(U(t) C)/dt=-(i/hbar) Tr(H_0 U(t) C) for separating admitted evolution probes.
+          <br>
+          phi_quantum(tau)=-Tr([A,rho_0] B(tau))/(i*hbar).
+          <br>
+          delta B_1(t)=Tr(delta rho_1(t) B)=integral_{s&lt;=t} phi_quantum(t-s) F(s) ds.
+          <br>
+          Hermitian data and admitted trace operations make the real-force response real.
+          <span class="condition"><code>QuantumDensity</code>; equations (2.11)-(2.19), p. 573. The weak generator interface is explicit, not a general unbounded operator exponential construction. Moving the commutator onto B has a further cyclicity requirement.</span>
+          <span class="eqno">(2b)</span>
+        </div>
+
+        <div class="equation" id="eq-evolution-probe-domains">
+          Density tests include 1; evolution probes C are a separate domain.<br>
+          Tr(U(t) C) and Tr(H U(t) C) must both be admitted.<br>
+          Equal Tr(X C) for every admitted evolution probe implies equal X.<br>
+          The weak generator fixes H for a given U, not existence of U from H.
+          <span class="condition"><code>EvolutionGeneratorAt</code>, <code>EvolutionProbesSeparateAt</code>, and <code>separating_evolution_probes_determine_the_hamiltonian</code></span>
+          <span class="eqno">(2c)</span>
+        </div>
+
+        <div class="equation" id="eq-infinite-trace-domain-control">
+          n=0,1,...: E_n=n+1; beta=log(2); p_n=2^(-n-1); sum p_n=1.<br>
+          |U_n(t)|=1, so the unweighted diagonal series is not absolutely summable.<br>
+          Rank-one diagonal probes give finite sums and separate diagonal operators.<br>
+          The candidate H=sigma_z, U=1 passes the identity-only trace test but fails separation.
+          <span class="condition"><code>density_normalization_does_not_make_the_propagator_trace_class</code> and <code>trace_only_evolution_cannot_certify_the_declared_hamiltonian</code>; an infinite diagonal-series domain diagnostic and a separate finite matrix counterexample, not a general Hilbert-space construction</span>
+          <span class="eqno">(2d)</span>
+        </div>
+
+        <div class="equation" id="eq-response-result">
+          Lower density solutions + phase-volume and trace domains
+          <br>
+          imply first-order mean formulas and probability preservation.
+          <br>
+          This time-domain result needs neither finite periodic gain nor a nonzero selected response.
+          <span class="condition"><code>FirstOrderEnsembleResponseAt</code> and <code>first_order_time_domain_route_is_semantically_realized</code></span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>A normalized zero-coupling classical model realizes this complete density problem with zero mean variation. Conversely, a normalized positive stationary two-level population mixture solves even the exact density equation but has the wrong remote-past preparation. Thus the initial condition is independent of the differential equation and probability normalization. A separate canonical-box calculation gives different values before and after a boundary-sensitive Poisson rearrangement; this is a boundary diagnostic, not a confined Hamiltonian response solution.</p>
+
+        <div class="equation" id="eq-abel-readout">
+          chi_epsilon(omega)=integral_0^infinity phi(tau) exp(-epsilon*tau-i*omega*tau) d tau.
+          <br>
+          epsilon&gt;0: actual integrability; chi=lim_{epsilon-&gt;0+} chi_epsilon.
+          <br>
+          F_epsilon(t)=a exp((epsilon+i*omega)t), reconstructed from two real forces.
+          <br>
+          At every fixed t, the complexified density mean tends to a exp(i*omega*t) chi.
+          <br>
+          The real force has the real part of that mean. No uniform-in-time convergence is asserted.
+          <span class="condition"><code>PeriodicDensityReadoutAt</code>, <code>switched_density_readouts_derive_both_abel_admittances</code>, and the fixed-time density-readout theorems; (2.20)-(2.23)</span>
+          <span class="eqno">(2c)</span>
+        </div>
+
+        <p>The additional input is a nonzero probe and its steady density mean at time zero, not the desired Fourier equality. The classical and quantum quadrature calculations derive their own gains; no equality between classical and quantum predictions is assumed. A nonzero selected mean supplies an actual past contribution, which the public response-causality paradigm uses to establish nonvacuous retardation. A zero probe cannot identify a gain.</p>
+
+        <div class="equation" id="eq-retarded-resonance-control">
+          H_0=0; rho_0=diag(1,0); A=sigma_y; B=sigma_x; hbar=1.
+          <br>
+          F(t)=exp(t): delta B_1(t)=-2 exp(t); phi(tau)=-2.
+          <br>
+          chi_epsilon(omega)=-2/(epsilon+i*omega).
+          <br>
+          At omega=1 the Abel gain is 2i; at omega=0 no finite Abel gain exists.
+          <br>
+          The unregulated omega=1 integrand is not absolutely integrable.
+          <span class="condition">An actual stationary positive state and retarded matrix-density solution, not a Gibbs-state or macroscopic observation claim</span>
+          <span class="eqno">(2d)</span>
+        </div>
+
+        <div class="equation" id="eq-finite-amplitude-control">
+          Same driven Hamiltonian and retarded unitary preparation:
+          <br>
+          exact Delta B(0)=-sin(2 lambda); first-order prediction=-2 lambda.
+          <br>
+          They differ for every lambda&gt;0, including arbitrarily small finite lambda.
+          <br>
+          A trace-one first-order truncation can have a negative quadratic expectation.
+          <span class="condition">The exact rotation, its positive evolved state, and the omitted quadratic Liouville generator are independently checked.</span>
+          <span class="eqno">(2e)</span>
+        </div>
+
+        <p>An unread intermediate projective measurement changes the later z mean from -1 to 0 in a finite matrix experiment. It demonstrates protocol dependence, not a theorem about a continuously observed macroscopic system. A force with height one only at a single time has zero ordinary time integral even with a nonzero kernel; it is not a unit Dirac impulse.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Separate checked deductions</span><span class="status deduction">time domain, finite gain, and physical controls</span></div><p><code>first_order_density_inputs_derive_the_ensemble_response</code> derives the mean formulas. <code>the_time_domain_response_does_not_inherit_the_finite_periodic_calibration</code> checks the source dependency separation. <code>first_order_response_and_steady_readouts_establish_finite_linear_response</code> adds the finite-gain and activity assumptions. The two fixed-time readout theorems recover equation (2.20) from actual density means, including the real physical force. The full probability, convergence, nonlinear-response, and measurement diagnostics occur in the independent fidelity matrix.</p><span class="source-anchor"><code>first_order_time_domain_route_is_semantically_realized</code> · <code>linear_response_route_is_semantically_realized</code> · <code>first_order_ensemble_response_retains_the_classical_generator_residual</code> · <code>first_order_ensemble_response_retains_the_quantum_generator_residual</code></span></div>
+      </section>
+
+      <section id="operational-scope">
+        <div class="section-head"><span class="section-number">03</span><h2>Exact ensemble dynamics does not automatically become an observation</h2></div>
+        <p class="lead">The operational route preserves the distinction between a quantum ensemble description and continuous observation of one particular macroscopic system. The selected observable is macroscopic, the continuous-observation protocol is a separate proposition, and the ensemble response is identified with observed variation only in the intended interpretation; that bridge is introduced without a general proof and its exact macroscopic condition is unknown.</p>
+
+        <div class="equation" id="eq-operational-bridge">
+          exact ensemble response
+          &ne; operational observation by logic alone,
+          <br>
+          continuous observation of one particular macroscopic system
+          + observation bridge introduced,
+          but exact macroscopic condition unknown,
+          <br>
+          optical admittance has a distinct readout
+          whose bridge remains unresolved.
+          <span class="condition">end of §2, pp. 574–575; open obligation</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>Higher-order response is recorded as formally available, not carried out as a completed route. Heat and mass flow driven by temperature or chemical-potential gradients is explicitly not completed in this paper and is deferred to a continuation.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Operational scope conclusion</span><span class="status interpretation">exact formula + explicit interpretive limits</span></div><p>The result is simply the conjunction of established ensemble response and the full operational assessment. A projection theorem exposes the continuous particular-system observation directly, and source-map auditing proves that the open obligation reaches this conclusion.</p><span class="source-anchor"><code>operational_assessment_retains_continuous_particular_observation</code> · <code>ensemble_formula_and_operational_bridge_remain_distinct</code> · <code>operational_result_retains_open_obligation</code></span></div>
+      </section>
+
+      <section id="relaxation">
+        <div class="section-head"><span class="section-number">04</span><h2>Force removal derives an Abel tail, not ordinary settling</h2></div>
+        <p class="lead">The canonical-relaxation route now uses actual force histories, retarded density preparation, and a measured time curve. Its lower inputs are operator representation, derivative and integral domains, and the density-readout limit. The relaxation formula and admittance identities are deductions, not supplied proposition fields. This is isolated driving; equilibration in the perturbed Gibbs state is a different preparation.</p>
+
+        <div class="equation" id="eq-static-separation">
+          F_epsilon(s)=a exp(epsilon*s) for s&lt;=0, and 0 for s&gt;0.<br>
+          T_epsilon(phi,t)=integral_t^infinity phi(u) exp(-epsilon*u) du.<br>
+          delta B_epsilon(t)=a exp(epsilon*t) T_epsilon(phi,t), for t&gt;=0.<br>
+          Phi(t)=lim_{epsilon-&gt;0+} T_epsilon(phi,t).<br>
+          A nonzero a and the actual density-limit readout identify Phi.
+          <span class="condition"><code>the_removed_force_response_is_the_regulated_tail</code> and <code>a_nonzero_density_readout_identifies_the_actual_abel_relaxation</code>; equations (3.3)-(3.4), p. 575</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>For every positive rate the weak Duhamel calculation is imposed against every admitted density test, with the actual retarded boundary. The weak equation is required for t&gt;0, not at the discontinuity. Changing from source time to lag derives the displayed tail and its finite-rate factor. The readout premise contains only a limit of the actual first-order mean, not a canonical-correlation identity.</p>
+
+        <div class="equation" id="eq-abel-relaxation-normalization">
+          C_full'(t)=-phi(t), from the same canonical operators.<br>
+          T_epsilon(phi,t)=C_full(t) exp(-epsilon*t)-epsilon*T_epsilon(C_full,t).<br>
+          epsilon*T_epsilon(C_full,t) -&gt; beta*I_AB.<br>
+          Therefore Phi(t)=C_full(t)-beta*I_AB.<br>
+          I_AB retains all equal-energy blocks, including degenerate off-diagonal entries.
+          <span class="condition"><code>the_canonical_operator_correlations_derive_force_removal_relaxation</code>; explicit integrability and vanishing weighted boundary, equations (3.6)-(3.12). No ordinary limit of C_full is assumed.</span>
+        </div>
+
+        <div class="equation" id="eq-relaxation-admittance">
+          L_epsilon(f)=integral_0^infinity f(t) exp(-epsilon*t-i*omega*t) dt.<br>
+          chi_epsilon=(phi(0)+L_epsilon(phi'))/(epsilon+i*omega).<br>
+          chi_epsilon=Phi(0)-(epsilon+i*omega)*L_epsilon(Phi).<br>
+          omega!=0: finite chi derives L(Phi)=(Phi(0)-chi)/(i*omega).<br>
+          omega=0: the Abel tail gives chi(0)=Phi(0).<br>
+          A finite half-line transform of Phi is not required at zero frequency.
+          <span class="condition"><code>the_same_response_gain_derives_both_relaxation_admittance_formulas</code>; equation (3.5). Positive-rate integrability and the weighted boundary are retained. This half-line transform is not the full spectral coefficient of section 4.</span>
+        </div>
+
+        <div class="equation" id="eq-finite-cutoff-density">
+          nu_ij=(E_j-E_i)/hbar; c_ij=A_ij*(p_j-p_i).<br>
+          delta rho_ij(t)=(i/hbar)*a*c_ij*exp(i*nu_ij*t)<br>
+          &nbsp; *exp((epsilon-i*nu_ij)*min(t,0))/(epsilon-i*nu_ij).<br>
+          Fixed epsilon&gt;0: the density perturbation vanishes in the remote past.<br>
+          After cutoff t&gt;0 it obeys the free weak Hamiltonian equation.<br>
+          Finite matrices prove the source integral, trace interchange, and fixed-time Abel readout.
+          <span class="condition"><code>the_actual_removed_density_has_a_computed_matrix_entry</code> and <code>the_finite_canonical_removed_density_converges_to_the_derived_relaxation</code>; a finite realization, not a continuum or thermodynamic-limit theorem</span>
+        </div>
+
+        <div class="equation" id="eq-abel-nonsettling-control">
+          Same canonical system: beta=1, hbar=2, E=(0,log 2), A=sigma_x, B=sigma_y.<br>
+          Phi(t)=-2*sin(log(2)*t/2)/(3*log 2).<br>
+          Its actual density has an Abel relaxation readout at every fixed t&gt;=0.<br>
+          Two diverging time sequences give different values: no ordinary late-time limit exists.
+          <span class="condition"><code>the_abel_relaxation_has_no_ordinary_late_time_limit</code>; an independently constructed physical diagnostic. The source's conditional ordinary limit and observational smoothing are not replaced by a finite-system decay theorem.</span>
+        </div>
+
+        <div class="equation" id="eq-isolated-gibbs-preparation-control">
+          H_0=0; rho_0=I/2; beta=1; A=B=sigma_z.<br>
+          C_full(t)=1; phi(t)=0; Phi(t)=0.<br>
+          Isolated cutoff preparation: delta B_1=0.<br>
+          Same force Hamiltonian H'=-a*sigma_z, but perturbed-Gibbs equilibration:<br>
+          rho_a=diag(exp(a),exp(-a))/(exp(a)+exp(-a)).<br>
+          B_Gibbs(a)=(exp(a)-exp(-a))/(exp(a)+exp(-a)); B_Gibbs'(0)=1.<br>
+          Both states are normalized and positive; their susceptibilities differ.
+          <span class="condition"><code>the_isolated_preparation_does_not_equal_the_isothermal_susceptibility</code>; distinction between (3.3)-(3.4) and the separate isothermal calculation (3.16), not an example attributed to Kubo</span>
+        </div>
+
+        <div class="equation" id="eq-zero-removal-probe">
+          a=0: every reported curve gives the same zero density-limit readout.<br>
+          In the degenerate canonical model the true Phi is 0, not the reported constant 1.<br>
+          The nonzero-probe condition is necessary for identifying the time curve.
+          <span class="condition"><code>a_zero_removal_probe_cannot_identify_the_relaxation_curve</code></span>
+        </div>
+
+        <p>A sibling static-limit route begins from that canonical-relaxation result. The actual tail at the origin gives the isolated state-pair formula through <code>canonical_relaxation_has_the_actual_isolated_static_gain</code>. Equations (3.15)-(3.16) share a full imaginary-time canonical integral but subtract different terms. The selected Hamiltonian, original observables, positive inverse temperature, normalized state, convergent integrals, and physical zero-driving-frequency readout are retained by <code>CanonicalStaticReadoutAt</code>. The separate isothermal interpretation, observation smoothing, and continuum or bath limits are not established by the finite matrix realization.</p>
+
+        <div class="equation" id="eq-full-canonical-response">
+          K_beta(Delta) = integral_0^beta exp(-lambda Delta) d lambda.<br>
+          K_beta(0)=beta; for Delta!=0, K_beta(Delta)=(1-exp(-beta Delta))/Delta.<br>
+          C_full(Delta)=K_beta(Delta) F; g=E_beta(Delta) C_full(Delta), for beta&gt;0.<br>
+          At zero gap, C_full=beta*F and commutator=0.
+          <span class="condition">derived shared canonical kernel, before invariant subtraction; (3.11b)-(3.16) supply its physical interpretation</span>
+        </div>
+
+        <div class="equation" id="eq-static-invariant-covariance">
+          chi_iso(0)=C_full(all gaps)-beta*I_AB.<br>
+          chi_T=C_full(all gaps)-beta*&lt;A&gt;&lt;B&gt;.<br>
+          I_AB=&lt;A_invariant B_invariant&gt;=F_canonical({0}).<br>
+          chi_T-chi_iso(0)=beta*(I_AB-&lt;A&gt;&lt;B&gt;).
+          <span class="condition"><code>static_response_difference_is_actual_invariant_covariance</code>; original equations (3.15)-(3.17), with actual state-pair integrals</span>
+        </div>
+
+        <div class="equation" id="eq-bath-bridge">
+          beta&gt;0: chi_iso(0)=chi_T iff I_AB=&lt;A&gt;&lt;B&gt;.<br>
+          The separate ergodic-and-bath bridge supplies exact invariant factorization.<br>
+          A large finite bath alone does not prove exact equality.
+          <span class="condition"><code>StaticEqualityBridge</code> and <code>static_response_equality_requires_exact_invariant_factorization</code>; (3.17), (3.24)-(3.26), with practical approximations kept separate</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>The checked equality is derived from invariant factorization, not stored as a desired conclusion. The large-heat-capacity and bath discussion on p. 577 includes practical approximations and expectations, not an unconditional exact theorem for every large finite bath. The Markov approximation remains qualified; its failure may require treating the combined system, and a rigorous Markov reduction proof remains deferred.</p>
+
+        <div class="equation" id="eq-static-spectral-atom-control">
+          H=0; beta=1; p=(1/2,1/2); A=B=sigma_z.<br>
+          I_AB=1; C_full(all gaps)=1; &lt;A&gt;=&lt;B&gt;=0.<br>
+          chi_iso(0)=0, while chi_T=1.<br>
+          The zero-gap spectral atom has mass 1, not an ordinary integrable density.
+          <span class="condition"><code>canonical_equilibrium_does_not_identify_static_and_isothermal_values</code> and <code>static_canonical_spectrum_has_an_atom_not_an_ordinary_density</code>; a computed finite magnetic-isolation control</span>
+        </div>
+
+        <div class="equation" id="eq-driving-zero-not-internal-gap-zero">
+          omega_drive=0: chi_iso(0)=C_full({Delta: Delta!=0}).<br>
+          For E=(0,log(2)), beta=1, A=B=sigma_x: F_canonical({0})=0.<br>
+          Nevertheless chi_iso(0)=2/(3 log(2))!=0.<br>
+          Zero driving frequency is not the zero internal transition gap.
+          <span class="condition"><code>static_frequency_response_uses_nonzero_internal_gaps</code> and <code>no_zero_gap_atom_does_not_mean_zero_static_admittance</code></span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Canonical relaxation and static-response conclusion</span><span class="status approximation">deductive core + controlled bath branch</span></div><p>The first checked result retains the relaxation function and admittance relation without static-limit assumptions. The sibling result retains the actual canonical susceptibilities and their invariant-covariance difference, the magnetic-isolation example, qualified Markov approximation, combined-system fallback, deferred rigorous reduction, and equality conditional on the independent factorization bridge.</p><span class="source-anchor"><code>canonical_relaxation_establishes_relaxation_function</code> · <code>static_limit_calculation_separates_static_and_isothermal_response</code> · <code>static_result_retains_controlled_bath_qualification</code></span></div>
+      </section>
+
+      <section id="correlations">
+        <div class="section-head"><span class="section-number">05</span><h2>Equilibrium correlation represents response only with quantum, classical, and operational scope attached</h2></div>
+        <p class="lead">The correlation route depends on the canonical-relaxation result, not on the sibling static-limit branch, and centers both the conjugate and response observables. Its calculation constructs the symmetrized equilibrium correlation and relates it to relaxation and response.</p>
+
+        <div class="equation" id="eq-correlation-response">
+          invariant-subtracted conjugate observable + invariant-subtracted response observable
+          <br>
+          + symmetrized equilibrium-correlation calculation
+          <br>
+          &Longrightarrow; relaxation–correlation relation
+          with quantum oscillator factor,
+          <br>
+          and the corresponding classical correlation limit.
+          <span class="condition">equations (4.4)-(4.9), Theorem 3; the spectral-series argument on p. 579</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>The stored correlation value represents stationary fluctuation at the selected system, observables, and frequency. The operational observation bridge is still qualified. The formal route therefore does not convert a formal equilibrium correlation into unconditionally observed noise.</p>
+
+        <p>The Lean semantics now factors this result at its physical boundary. <code>CorrelationTransportConclusion</code> retains canonical relaxation, the symmetrized correlation, the relaxation-correlation relation, the quantum oscillator factor, stationary-fluctuation representation, and the observation qualification. The subsequent zero-Planck selection, kernel-limit calculation, and classical correlation bridge occur only in the broader correlation conclusion and controlled classical-recovery route. <code>equilibrium_correlation_calculation_yields_transport_relation</code> establishes the core result, while <code>full_correlation_calculation_supplies_transport_calculation</code> proves that the broader calculation contains it.</p>
+
+        <p>The same route retains <code>CorrelationSpectralIdentificationAt</code> and derives both <code>NonzeroCorrelationFluctuationDissipationAt</code> and <code>CanonicalOperatorResponseAt</code>. Canonical weights come from a positive, integrable partition function. The observables may differ, so their matrix-element product and cross spectrum remain complex. The operator representation and spectral-transform reconstruction are explicit lower inputs; neither the operator response equality nor FDT is supplied as a representation premise.</p>
+
+        <div class="equation" id="eq-shared-imaginary-time-trace">
+          C_full(t)=integral_0^beta Tr(rho exp(lambda H) A exp(-lambda H) B(t)) d lambda.<br>
+          The shared finite operator model uses the same H, rho, and U(t).<br>
+          dC_full/dt=-phi_AB(t).<br>
+          Force-removal relaxation remains Phi(t)=C_full(t)-beta*I_AB.<br>
+          Nakano's current kernel uses the full integral; these physical roles are not identified.<br>
+          <span class="condition">This common canonical correlation does not establish a continuum spectrum, ordinary DC convergence, or macroscopic relaxation.</span>
+        </div>
+        <p>The shared finite realization now identifies the imaginary-time Gibbs trace with the same canonical time correlation used by this paper's response derivative. <code>the_shared_canonical_trace_uses_the_same_hamiltonian_and_density</code> and <code>the_shared_heisenberg_operator_uses_the_same_physical_evolution</code> retain the original density and propagator. <code>the_actual_imaginary_time_trace_has_the_negative_response_derivative</code> then connects that actual trace to the operator response. The common core is independently used in Nakano's equations (2)-(4); the force-removal and conductivity meanings remain paper-specific.</p>
+        <div class="equation" id="eq-common-operator-representation">
+          One linear coefficient map represents H, rho, U(t), A, and B.<br>
+          It is injective, sends 1 to delta_ij, and respects adjoints; state measure is counting.<br>
+          (H X)_ij=E_i X_ij; (X H)_ij=X_ij E_j.<br>
+          (rho X)_ij=p_i X_ij; (X rho)_ij=X_ij p_j; p_i=exp(-beta E_i)/Z.<br>
+          (U(t) X)_ij=exp(-i E_i t/hbar) X_ij.<br>
+          (X U(t))_ij=X_ij exp(-i E_j t/hbar).<br>
+          Admitted products have integrable double sums and Tr(XY)=sum_ij X_ij Y_ji.
+          <span class="condition"><code>CanonicalOperatorRepresentationAt</code> and <code>RepresentsOperatorsAt</code>; sufficient ordinary energy-coefficient conditions, not a construction of a basis or distributional continuum eigenvectors</span>
+          <span class="eqno">(6a)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-operator-to-spectral-response">
+          Delta_ij=E_j-E_i.<br>
+          phi(t)=(1/(i*hbar)) sum_ij exp(i Delta_ij t/hbar)(p_i-p_j) A_ij B_ji.<br>
+          Removing full equal-energy blocks leaves this response unchanged.<br>
+          C_full(t)=sum_ij exp(i Delta_ij t/hbar) K_beta(Delta_ij) p_i A_ij B_ji.<br>
+          Derivative-sum interchange implies d C_full(t)/dt=-phi(t).<br>
+          Finite matrix systems prove the representation and interchange.
+          <span class="condition"><code>the_identified_correlation_spectrum_has_the_same_operator_response</code>, <code>correlation_transport_route_derives_the_operator_canonical_derivative</code>, and <code>the_same_finite_operator_response_is_the_negative_canonical_time_derivative</code>; the derivative theorem additionally requires the stated analytic interchange</span>
+          <span class="eqno">(6b)</span>
+        </div>
+
+        <div class="equation" id="eq-physical-canonical-operator-control">
+          E=(0,log 2); beta=1; hbar=2; A=sigma_x; B=sigma_y.<br>
+          rho=diag(2/3,1/3); U(t)=diag(1,exp(-i log(2)t/2)).<br>
+          phi(t)=[exp(i log(2)t/2)+exp(-i log(2)t/2)]/6; phi(0)=1/3.<br>
+          Keeping U,rho,A,B but replacing declared H by 2H preserves that kernel.<br>
+          The changed candidate fails the common Hamiltonian representation.
+          <span class="condition"><code>the_nonzero_hamiltonian_model_is_physical_and_canonically_represented</code>, <code>the_nonunit_planck_constant_and_both_energy_phases_are_retained</code>, and <code>the_common_energy_representation_rejects_the_changed_hamiltonian</code>; the changed candidate is not asserted to satisfy natural motion</span>
+          <span class="eqno">(6c)</span>
+        </div>
+
+        <div class="equation" id="eq-canonical-complex-spectrum">
+          F = integral p(initial) A_initial,final B_final,initial dnu.<br>
+          B = integral p(final) A_initial,final B_final,initial dnu.<br>
+          E(final)-E(initial) = Delta almost everywhere; B = exp(-beta Delta) F.
+          <span class="condition">normalized canonical measure, common gap, and integrable ordered spectrum</span>
+        </div>
+
+        <div class="equation" id="eq-fixed-correlation-system">
+          One Hamiltonian energy function, beta, and observable pair serve every frequency.<br>
+          A_dynamic = A-A_invariant; B_dynamic = B-B_invariant.<br>
+          InvariantPart(A_dynamic) = InvariantPart(B_dynamic) = 0.
+          <span class="condition"><code>FixedCorrelationSystemAt</code> and <code>identified_observables_have_no_invariant_energy_blocks</code>; the selected Hamiltonian and observable matrix elements are explicitly identified</span>
+        </div>
+
+        <div class="equation" id="eq-fixed-hamiltonian-time-phase">
+          p_i A_ij(t1) B_ji(t2) = exp(i Delta (t2-t1)/hbar) p_i A_ij B_ji.<br>
+          A common time shift leaves this integrand unchanged.<br>
+          Delta=hbar omega and hbar!=0: exp(-i omega t) p_i A_ij B_ji(t) = p_i A_ij B_ji.
+          <span class="condition"><code>identified_nonzero_fourier_lines_use_the_fixed_hamiltonian</code>; a selected spectral-line phase, not an existence theorem for its Fourier integral</span>
+        </div>
+
+        <div class="equation" id="eq-invariant-energy-dynamics">
+          [H,A]_ij = (E_i-E_j) A_ij; [H,A]=0 iff A_invariant=A.<br>
+          H=0 and A=sigma_x: A(t)=A for all t, but A_01=1.<br>
+          At nonzero gap, invariant subtraction leaves F and B unchanged.
+          <span class="condition"><code>the_actual_selected_hamiltonian_commutes_exactly_with_invariant_observables</code> upgrades the coefficient statement <code>selected_hamiltonian_commutation_characterizes_invariant_observables</code> using injectivity; <code>an_off_diagonal_degenerate_observable_is_time_invariant</code> and <code>original_nonzero_spectra_equal_invariant_subtracted_spectra</code> retain degeneracies</span>
+        </div>
+
+        <div class="equation" id="eq-undamped-thermal-line">
+          For the active two-level sigma_x line, |line(t)|=2/3 for every real t.<br>
+          Its thermal FDT holds, but line is not in L1(Real,dt).<br>
+          A discrete spectral coefficient is not an ordinary integrable Fourier transform.
+          <span class="condition"><code>thermal_line_coefficients_do_not_give_an_integrable_time_correlation</code>; finite undamped dynamics do not supply the alternative decay assumptions</span>
+        </div>
+
+        <p>The fixed family prevents changes of Hamiltonian, canonical state, or observables between frequencies. The additional <code>CanonicalBandSpectralIdentificationAt</code> makes reconstruction and multiplicity exact requirements on every measurable sub-band of the declared window. These remain imported spectral-representation inputs, not consequences of local FDT. A separate control changes the negative-frequency observable to twice its original value: its local thermal FDT survives, but fixed-observable reversal fails.</p>
+
+        <div class="equation" id="eq-canonical-band-reconstruction">
+          For every measurable B inside W, both resolved ordered weights equal the canonical state-pair integrals.<br>
+          Kernels: p_i A_ij B_ji and p_j A_ij B_ji; selected pairs have E_j-E_i in B.<br>
+          Measurability and integrability are explicit; countably additive complex measures agree on W.
+          <span class="condition"><code>identified_correlation_bands_reconstruct_both_spectral_measures</code>; no conclusion about omitted energies or existence of a Hamiltonian spectral representation</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-weighted-band-theorem-three">
+          B is measurable, lies inside W, and excludes zero gap.<br>
+          (F_canonical(B)+B_canonical(B))/2 = integral_{Delta in B} E_beta(Delta) f_BA(omega) dnu.<br>
+          Delta=hbar*omega; the energy-dependent factor remains inside the integral.<br>
+          An ordinary Fourier-density reading additionally uses angular-frequency volume as reference.
+          <span class="condition"><code>correlation_transport_route_retains_canonical_band_fdt</code> and <code>ContinuousFourierBandReferenceAt</code>; atomic lines are not ordinary continuous densities</span>
+        </div>
+
+        <div class="equation" id="eq-band-multiplicity-control">
+          Same H, beta, and operators: the canonical total forward weight is 1.<br>
+          Doubling only the reference measure gives weight 2, with every local nonzero-gap FDT unchanged.<br>
+          Fixed-system pointwise FDT therefore does not establish canonical spectral multiplicity.
+          <span class="condition"><code>fixed_system_local_fdt_does_not_fix_spectral_multiplicity</code>; the band contract rejects the doubled measure</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-derived-section-four-fdt">
+          beta &gt; 0; Delta = hbar omega != 0.<br>
+          f = (F-B)/Delta; g = (F+B)/2.<br>
+          g = E_beta(Delta) f; E_beta(Delta) = (Delta/2)coth(beta Delta/2).<br>
+          No reality or positivity is assumed for a cross spectrum.
+          <span class="condition"><code>canonical_spectral_representations_derive_theorem_three</code>; both signs of nonzero frequency are allowed</span>
+        </div>
+
+        <div class="equation" id="eq-hermitian-cross-control">
+          p = (2/3, 1/3); A = sigma_x; B_operator = sigma_y.<br>
+          F = 2i/3; B = i/3; g = i/2.<br>
+          Both observables are Hermitian, but this cross spectrum is not real.
+          <span class="condition"><code>hermitian_cross_correlations_need_not_have_real_spectra</code>; the complex FDT still holds</span>
+        </div>
+
+        <div class="equation" id="eq-invariant-zero-frequency">
+          H = 0; p = (1/2, 1/2); A = sigma_z; Tr(rho A) = 0.<br>
+          Static fluctuation = 1; commutator = 0; totalized (F-B)/0 = 0.<br>
+          E_1(0) = 1 does not turn 1 into 1*0.<br>
+          A_invariant(i,j) = A(i,j) when E_i = E_j, including degenerate off-diagonal entries.<br>
+          Mean centering is weaker than invariant subtraction.
+          <span class="condition"><code>scalar_static_continuation_does_not_supply_invariant_sector_fdt</code>; (4.5)-(4.6) retain a separate invariant-sector issue</span>
+        </div>
+
+        <div class="equation" id="eq-fourier-sign-control">
+          (4.7): exp(-i omega t); last integral printed in (4.14): exp(+i omega t).<br>
+          Consistent self-spectrum: f_minus = ((1-r)/Delta) F.<br>
+          Literal mixed-sign reading: f_minus = ((1-r)/Delta) B.<br>
+          For the two-level control, F = 2/3 and B = 1/3, so these readings differ.<br>
+          The checked route uses the consistent negative-sign spectral representation, not the literal mixed-sign equality.
+          <span class="condition"><code>canonical_self_spectrum_rejects_the_literal_mixed_sign_reading</code>; spectral line coefficients, not an ordinary integrable Fourier transform of an undamped finite system</span>
+        </div>
+
+        <p>Neither the scalar static continuation nor mean centering establishes a full zero-frequency FDT. The actual imaginary-time kernel now gives the separate full-canonical-response identity above; it does not make the totalized commutator quotient correct at zero. For the section-4 invariant-subtracted observables, <code>identified_dynamic_spectrum_has_no_zero_gap_weight</code> proves that both the canonical forward band and canonical-response band at zero vanish. This statement concerns singleton mass, not the value of an ordinary density at one point. The source's spectral-series rearrangement or its alternative decay/analytic-strip argument remains a representation and convergence input. No new observation, reservoir, or classical-limit theorem is inferred.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Correlation–response conclusion</span><span class="status approximation">paper calculation + inherited operational qualification</span></div><p>The source map classifies the final composition as controlled because the physical stationary-fluctuation interpretation retains the earlier operational boundary. A checked route-graph theorem also records that the correlation route does not absorb the later static/isothermal, bath, or Markov qualifications.</p><span class="source-anchor"><code>equilibrium_correlation_calculation_yields_response_relation</code> · <code>correlation_route_uses_canonical_relaxation_without_static_limit_branch</code> · <code>correlation_result_retains_operational_qualification</code></span></div>
+      </section>
+
+      <section id="applications">
+        <div class="section-head"><span class="section-number">06</span><h2>Magnetism and conduction receive exact abstract formulas, not justified kinetic equations</h2></div>
+        <p class="lead">The application route specializes the correlation formalism twice. A magnetic field perturbs the magnetic moment of the selected magnetic system; an electric force perturbs charge position in the selected conductor. Magnetic moment and electric current are chosen as response observables.</p>
+
+        <div class="equation" id="eq-applications">
+          general correlation response
+          + magnetic field &rarr; magnetic moment
+          + electric force &rarr; charge position
+          <br>
+          &Longrightarrow; represented exact susceptibility &chi;<sub>ij</sub>(&omega;)
+          and represented exact conductivity &sigma;<sub>ij</sub>(&omega;).
+          <span class="condition">equations (5.1)–(5.16), §5</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>The conclusion expressly says that a transport equation is an approximation, while the exact abstract formula is available without it. A strong-field application is deferred. A formal countermodel blocks the inference from exact formula to justified transport equation.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Exact magnetic and electrical applications</span><span class="status deduction">exact formal specialization</span></div><p>The route certifies both represented tensors and their calculational scope without adding a Boltzmann–Bloch equation or strong-field result.</p><span class="source-anchor"><code>magnetic_and_conduction_applications_retain_exact_abstract_formulas</code> · <code>exact_abstract_formula_does_not_justify_transport_equation</code></span></div>
+      </section>
+
+      <section id="reciprocity">
+        <div class="section-head"><span class="section-number">07</span><h2>Time reversal produces value-typed reciprocity and parity equations</h2></div>
+        <p class="lead">Starting from the exact application result, the selected conduction components admit time reversal, the selected field-reversal map sends the external magnetic field to its reversed value, both frequency and field reversal are involutions, and the component signs are explicitly restricted to &epsilon;<sub>A</sub>, &epsilon;<sub>B</sub> &isin; {+1, −1}. The supplied calculation now carries equations (6.5)–(6.7) as equalities of real and imaginary admittance parts.</p>
+
+        <div class="equation" id="eq-reciprocity">
+          Re &alpha;<sub>AB</sub>(&omega;, H) = Re &alpha;<sub>AB</sub>(−&omega;, H),
+          &nbsp; Im &alpha;<sub>AB</sub>(&omega;, H) = −Im &alpha;<sub>AB</sub>(−&omega;, H),
+          <br>
+          &alpha;<sub>AB</sub>(&omega;, −H) = &epsilon;<sub>A</sub>&epsilon;<sub>B</sub>&alpha;<sub>BA</sub>(&omega;, H),
+          <br>
+          &epsilon;<sub>A</sub>&epsilon;<sub>B</sub> = 1
+          &Longrightarrow; symmetric part is field-even and antisymmetric part is field-odd.
+          <span class="condition">equations (6.1)–(6.14), Theorem 4</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p><code>ReciprocityFormulaData</code> stores the frequency reversal, field reversal, time-reversal signs, and real/imaginary admittance maps; <code>FrequencyReversalIsInvolutive</code> and <code>FieldReversalIsInvolutive</code> keep those reversals from becoming arbitrary relabelings. <code>HasFrequencyParityAt</code> and <code>HasFieldReversedReciprocityAt</code> are the exact propositions consumed by the route. <code>field_reversed_reciprocity_and_even_parity_yield_selected_tensor_field_parity</code> is the checked algebraic deduction of the symmetric/antisymmetric field behavior. The countermodel <code>field_reciprocity_does_not_supply_frequency_parity</code> prevents the two distinct symmetry claims from collapsing into one label.</p>
+      </section>
+
+      <section id="fdt">
+        <div class="section-head"><span class="section-number">08</span><h2>Conductivity predicts spontaneous current correlation throughout a selected frequency sector</h2></div>
+        <p class="lead">The main route begins from the exact application result and adds a valid near-equilibrium conductor at the selected temperature, linear dissipative behavior, the generalized electric force, spontaneous equilibrium current fluctuation, and membership of the selected frequency in the declared sector.</p>
+
+        <div class="equation" id="eq-fdt-setup">
+          exact conduction application
+          + valid equilibrium conductor
+          + &beta; &gt; 0
+          + linear dissipation
+          <br>
+          + generalized electric force
+          + spontaneous current fluctuation
+          + selected frequency in the declared sector.
+          <span class="condition"><code>ConductivityFDTSetup</code>; §7</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>The supplied calculation certifies exact conductivity, equation (7.6)'s ordered equilibrium current trace, its cosine/sine spectral transform equalities, the current-correlation spectrum, and the fluctuation–dissipation calculation. Crucially, its represented values, typed prediction equality, and explicit Theorem 5 tensor-sector equations are universally quantified over every frequency belonging to the selected frequency sector.</p>
+
+        <div class="equation" id="eq-current-trace">
+          &Psi;<sub>&mu;&nu;</sub>(t)
+          = Tr &rho; {j<sub>&nu;</sub>(0) j<sub>&mu;</sub>(t)}.
+          <span class="condition"><code>CurrentCorrelationTraceFormulaAt</code>; equation (7.6)</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-fdt-relation">
+          for every &omega; in the selected sector:
+          <br>
+          E<sub>&beta;</sub>(&omega;) =
+          (&hbar;&omega;/2)coth(&beta;&hbar;&omega;/2),
+          &nbsp; E<sub>&beta;</sub>(0) = 1/&beta;,
+          <br>
+          &pi;g<sup>s</sup><sub>ij</sub>(&omega;) = C[&Psi;<sup>s</sup><sub>ij</sub>](&omega;),
+          &nbsp; &pi;(g<sup>a</sup><sub>ij</sub>(&omega;)/i) = -S[&Psi;<sup>a</sup><sub>ij</sub>](&omega;),
+          <br>
+          E<sub>&beta;</sub>(&omega;) Re &sigma;<sup>s</sup><sub>ij</sub>(&omega;)
+          = &pi; g<sup>s</sup><sub>ij</sub>(&omega;),
+          <br>
+          E<sub>&beta;</sub>(&omega;) Im &sigma;<sup>a</sup><sub>ij</sub>(&omega;)
+          = &pi; (g<sup>a</sup><sub>ij</sub>(&omega;)/i),
+          <br>
+          C<sub>JJ,ij</sub>(&omega;)
+          = P(T, &omega;, &sigma;<sub>ij</sub>(&omega;)).
+          <span class="condition"><code>CurrentCorrelationSpectrumTransformFormulaAt</code>; <code>quantumOscillatorEnergyValueAt</code>, including its removable static continuation; <code>ConductivityTheoremFiveFormulaAt</code>; equations (4.9), (7.7a), and (7.7b)</span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <p>The full conclusion additionally records that symmetric static conductivity is obtained from the correlation, that the antisymmetric part requires a quantum kernel, and that Nyquist current noise is a specialization. One countermodel shows why equality at one frequency cannot establish the whole sector; a second shows that the typed predictor alone does not reconstruct the explicit Theorem 5 equations; a third keeps the named spectrum while falsifying the ordered trace formula; a fourth keeps the trace while refusing to perform the cosine/sine transform calculation.</p>
+
+        <div class="equation" id="eq-fdt-qualifications">
+          symmetric static conductivity &larr; current correlation,
+          <br>
+          antisymmetric response requires quantum kernel,
+          <br>
+          Nyquist current noise is recovered as a specialization.
+          <span class="condition">Theorem 5, pp. 581–583</span>
+          <span class="eqno">(12)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Conductivity fluctuation–dissipation theorem</span><span class="status deduction">formal main conclusion</span></div><p><code>conductivity_correlation_calculation_establishes_kubo_fdt</code> builds the shared equilibrium noise–dissipation result, retains equation (7.6)'s ordered trace, the cosine/sine spectrum bridge, and the explicit Theorem 5 formula at every selected frequency, then appends the static, antisymmetric, and Nyquist qualifications. <code>conductivity_fdt_conclusion_retains_current_correlation_trace_formula</code> projects the trace formula directly from the conclusion, while <code>conductivity_fdt_conclusion_retains_current_correlation_spectrum_transform_formula</code> projects its frequency-space bridge. The symmetric and antisymmetric values are component-swap averages and differences; <code>current_correlation_time_parts_have_component_exchange_parity</code> and <code>theorem_five_tensor_parts_have_component_exchange_parity</code> check their time- and frequency-space exchange behavior. <code>conductivity_fdt_conclusion_retains_theorem_five_formula</code> projects the conductivity equations directly from the established conclusion. The source-sensitive route begins with the correlation-response predecessor, derives the exact conductivity application, and applies the Section 7 FDT calculation. The source-map shared-output step then projects the already retained shared result from <code>ConductivityFDTConclusion</code>; it does not replay the raw conductivity calculation. The route retains the typed <code>responseCorrelationConductivityTheorem</code> derivation and the symmetrized current-correlation convention without asserting causal production.</p><span class="source-anchor"><code>conductivity_fdt_conclusion_retains_current_correlation_trace_formula</code> · <code>conductivity_fdt_conclusion_retains_current_correlation_spectrum_transform_formula</code> · <code>current_correlation_time_parts_have_component_exchange_parity</code> · <code>theorem_five_tensor_parts_have_component_exchange_parity</code> · <code>kubo_section_seven_inputs_make_shared_noise_dissipation_route_applicable</code> · <code>kubo_section_seven_inputs_realize_source_structural_noise_dissipation_explanation</code> · <code>conductivity_correlation_calculation_establishes_kubo_fdt</code> · <code>conductivity_fdt_conclusion_retains_theorem_five_formula</code> · <code>conductivity_fdt_conclusion_realizes_shared_noise_dissipation</code> · equation (7.6) and Theorem 5, pp. 582–583</span></div>
+      </section>
+
+      <section id="sum-einstein">
+        <div class="section-head"><span class="section-number">09</span><h2>Full-spectrum moments and diffusion relations are downstream, differently scoped consequences</h2></div>
+        <h3>Full-frequency sum rules</h3>
+        <p>The sum-rule route requires both the exact application conclusion and the fluctuation–dissipation conclusion. A supplied full-frequency calculation yields a represented sum-rule value that is independent of interaction, temperature, and statistics and remains valid with magnetic field.</p>
+
+        <div class="equation" id="eq-sum-rules">
+          exact response + FDT + full-frequency moment calculation
+          <br>
+          &Longrightarrow; represented full-spectrum sum rule,
+          <br>
+          independent of interaction, temperature, and statistics,
+          and valid with magnetic field.
+          <span class="condition">equations (8.1)–(8.20), §§8</span>
+          <span class="eqno">(12)</span>
+        </div>
+
+        <p>A one-band projection requires a modified rule. Antisymmetric sum rules require field or rotation. The route separately supplies a magnetic-absorption sum rule and says that integrated circular absorption determines the gyromagnetic ratio.</p>
+
+        <h3>Einstein relations</h3>
+        <p>The Einstein route instead starts from the FDT conclusion and adds the independent-particle classical limit and decaying velocity correlation. Its calculation yields a conductivity–diffusion relation, a simple Einstein relation, an interacting density-fluctuation calculation and interacting Einstein relation, and a represented diffusion tensor.</p>
+
+        <div class="equation" id="eq-einstein">
+          FDT + independent-particle classical limit
+          + decaying velocity correlation
+          <br>
+          &Longrightarrow; conductivity–diffusion relation
+          + simple Einstein relation
+          <br>
+          + interacting density-fluctuation relation
+          + interacting Einstein relation.
+          <span class="condition">equations (9.1)–(9.12), §9</span>
+          <span class="eqno">(13)</span>
+        </div>
+
+        <p>The degenerate-Fermi temperature factor cancels in the encoded result, while gas and condensed-phase applications are deferred. The simple relation does not logically supply the interacting one; a formal countermodel exhibits that separation.</p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">10</span><h2>Two grounded adapters expose different reusable cores</h2></div>
+        <h3>Linear-response transport</h3>
+        <p>The first shared adapter selects the near-equilibrium system, perturbation protocol, force, response observable as flux, selected frequency, equilibrium correlation as response kernel, and admittance as transport value. Established response and the narrow correlation-transport conclusion construct an output-led endpoint containing the inhabited setup, three calculation facts, retarded response, full selected-frequency kernel representation, and represented admittance. Its causal-response, kernel, and transport bridges are reconstructed from those outputs. <code>kubo_shared_transport_realizes_retarded_after_effect</code> reaches temporal causality only through the paper's checked after-effect support. The operational assessment independently grounds the selected setup in an exact linear-response theory and an operationally interpreted equilibrium-system world, preserving continuous observation of one particular macroscopic system and the unproved observational bridge.</p>
+
+        <p>The same source-ordered response, canonical-relaxation, and core correlation inputs directly realize a typed derivational reduction from the selected equilibrium response description to represented driven transport. <code>kubo_routes_realize_equilibrium_transport_derivational_reduction</code> starts from the completed local routes, while <code>kubo_source_inputs_realize_equilibrium_transport_derivational_reduction</code> rebuilds them from the paper's calculation inputs and now invokes the raw applicable-route theorem directly. <code>kubo_source_inputs_realize_source_equilibrium_transport_derivational_reduction</code> additionally retains the typed canonical-response, relaxation, and correlation-admittance source relation, keeping it distinct from Nakano's pulse/thermal-trace calculation. The same raw chain separately yields <code>kubo_source_inputs_realize_structural_linear_response_transport_explanation</code>; <code>kubo_source_derivation_makes_shared_linear_response_transport_route_applicable</code> reconstructs the typed raw route used by <code>kubo_source_inputs_realize_source_structural_linear_response_transport_explanation</code>. Thus the structural explanation does not consume the established endpoint, either reduction bundle, or the separate classical-limit extension, and it does not claim reduction of the complete equilibrium and nonequilibrium theories.</p>
+
+        <div class="equation" id="eq-shared-transport">
+          established past-supported retarded response + equilibrium-correlation conclusion
+          &Longrightarrow; shared linear-response transport,
+          <br>
+          response setup + operational assessment
+          &Longrightarrow; theory/world grounding.
+          <span class="condition"><code>LinearResponseTransport</code> adapter</span>
+          <span class="eqno">(14)</span>
+        </div>
+
+        <h3>Equilibrium noise and dissipation</h3>
+        <p>The second adapter selects conductivity as dissipation, the equation (7.6) symmetrized current-correlation spectrum as noise, and the paper-encoded predictor as their frequency-dependent relation. <code>kubo_conductivity_realizes_shared_noise_dissipation</code> directly retains the inhabited setup, completed calculations, represented conductivity and correlation readouts, symmetrized convention, and sector-wide relation; the implication-valued route is separately reconstructible. Its theory is exact linear response; its represented world is the selected equilibrium conductor. Application setup, validity, equilibrium, linear dissipation, generalized force, spontaneous fluctuation, and an actual frequency-sector member establish grounding without assuming any FDT output.</p>
+
+        <div class="equation" id="eq-shared-noise">
+          represented dissipation = conductivity,
+          &nbsp; represented noise = symmetrized current correlation,
+          <br>
+          direct FDT calculation outputs
+          &Longrightarrow; grounded equilibrium noise–dissipation relation.
+          <span class="condition"><code>EquilibriumNoiseDissipation</code> adapter · <code>shared_relation_retains_symmetrized_current_correlation_spectrum</code></span>
+          <span class="eqno">(15)</span>
+        </div>
+
+        <div class="logic-note"><h3>Scope of reuse</h3><p>The first adapter captures response, equilibrium kernel, and transport assembly. The second captures the narrower quantitative noise–dissipation equality. Static/isothermal distinctions, reciprocity, sum rules, Einstein relations, and Kubo's operational commentary remain paper-local.</p></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-response-setup" data-concept-definition><h3>Weak Hamiltonian response setup</h3><p>An isolated equilibrium system under an adiabatically introduced weak force term, with a selected observable and linear approximation.</p><span class="source-anchor"><code>LinearResponseSetup</code></span></article>
+          <article class="concept-entry" id="concept-ensemble" data-concept-definition><h3>First-order ensemble response</h3><p>Actual density-derived classical and quantum mean formulas, probability preservation, real-force readout, and retarded preparation. Finite Abel gain and nonzero selected response are additional conditions of the later endpoint.</p><span class="source-anchor"><code>FirstOrderEnsembleResponseAt</code> · <code>EstablishedLinearResponse</code></span></article>
+          <article class="concept-entry" id="concept-retarded" data-concept-definition><h3>Retarded after-effect</h3><p>A response represented by a kernel supported only from source times no later than response time, with an actual stimulus–response witness.</p><span class="source-anchor"><code>RetardedAfterEffectAt</code></span></article>
+          <article class="concept-entry" id="concept-operational" data-concept-definition><h3>Operational observation bridge</h3><p>Continuous observation of one particular macroscopic system plus the separately unproved identification between quantum ensemble variation and observed change, including the unresolved optical readout.</p><span class="source-anchor"><code>continuousObservationOfParticularMacroscopicSystemAt</code> · <code>OperationalInterpretationAssessment</code></span></article>
+          <article class="concept-entry" id="concept-static" data-concept-definition><h3>Static-response distinction</h3><p>Isolated static and isothermal admittance subtract invariant correlation and mean product, respectively. At positive inverse temperature their equality is equivalent to invariant factorization. Zero driving frequency does not select only zero internal transition gap.</p><span class="source-anchor"><code>StaticResponseConclusion</code></span></article>
+          <article class="concept-entry" id="concept-bath" data-concept-definition><h3>Ergodic bath bridge</h3><p>A separate physical bridge from the selected ergodic-and-bath interpretation to exact invariant factorization. Large finite heat capacity alone is not an exact equality theorem, and the source's practical approximations remain qualified.</p><span class="source-anchor"><code>ErgodicBathBridge</code> · <code>StaticEqualityBridge</code></span></article>
+          <article class="concept-entry" id="concept-correlation" data-concept-definition><h3>Equilibrium correlation response</h3><p>The symmetrized centered correlation representation with quantum oscillator factor, classical limit, and operational qualification.</p><span class="source-anchor"><code>CorrelationResponseConclusion</code></span></article>
+          <article class="concept-entry" id="concept-applications" data-concept-definition><h3>Exact abstract applications</h3><p>Represented magnetic susceptibility and electrical conductivity obtained without assuming an approximate transport equation.</p><span class="source-anchor"><code>ExactApplicationConclusion</code></span></article>
+          <article class="concept-entry" id="concept-reciprocity" data-concept-definition><h3>Field-reversed reciprocity</h3><p>The time-reversal result encoded by real/imaginary admittance equalities under frequency reversal and component-swapping field reversal, with the symmetric/antisymmetric tensor behavior derived for even combined parity.</p><span class="source-anchor"><code>ReciprocityFormulaData</code> · <code>ReciprocityConclusion</code></span></article>
+          <article class="concept-entry" id="concept-fdt" data-concept-definition><h3>Conductivity fluctuation–dissipation</h3><p>The ordered equilibrium trace defining &Psi;<sub>&mu;&nu;</sub>(t), its cosine/sine bridge to g<sup>s</sup> and g<sup>a</sup>/i, then the selected-frequency-sector relations E<sub>&beta;</sub>(&omega;) Re &sigma;<sup>s</sup> = &pi;g<sup>s</sup>, E<sub>&beta;</sub>(&omega;) Im &sigma;<sup>a</sup> = &pi;(g<sup>a</sup>/i), and the typed symmetrized current-correlation prediction.</p><span class="source-anchor"><code>ConductivityFDTConclusion</code></span></article>
+          <article class="concept-entry" id="concept-frequency" data-concept-definition><h3>Selected frequency sector</h3><p>The predicate restricting every represented conductivity, noise, and equality statement in the fluctuation–dissipation calculation.</p><span class="source-anchor"><code>selectedFrequencySector</code></span></article>
+          <article class="concept-entry" id="concept-sum" data-concept-definition><h3>Scoped sum rules</h3><p>Full-frequency moment results with interaction, temperature, statistics, field, band, antisymmetric, and absorption qualifications.</p><span class="source-anchor"><code>SumRuleConclusion</code></span></article>
+          <article class="concept-entry" id="concept-einstein" data-concept-definition><h3>Einstein-relation branch</h3><p>The classical independent-particle and interacting density-fluctuation diffusion–conductivity results.</p><span class="source-anchor"><code>EinsteinRelationConclusion</code></span></article>
+          <article class="concept-entry" id="concept-shared-transport" data-concept-definition><h3>Shared linear-response transport model</h3><p>The reusable response-kernel-to-transport semantics grounded with Kubo's operational assessment.</p><span class="source-anchor"><code>linearResponseTransportModel</code></span></article>
+          <article class="concept-entry" id="concept-shared-noise" data-concept-definition><h3>Shared noise–dissipation model</h3><p>The reusable equilibrium relation instantiated by conductivity, current correlation, temperature, and frequency.</p><span class="source-anchor"><code>equilibriumNoiseDissipationModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, non-implications, and provenance</h2></div>
+        <p>The source map declares eleven routes, thirty-three claims, and thirty-three sourced steps. Coverage interprets every atom through the paper-local response framework and constructs every route from explicit setup, calculation, bridge, and scope inputs. The first-order root is independent of finite periodic calibration. Route certificates establish predecessor availability; nonempty-premise steps recover their semantic inputs from the checked premise map. The conductivity FDT remains the main conclusion, with a shared-framework output in the same route.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared outputs</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>First-order time domain</td><td>None</td><td>Density-derived first-order means and equations (2.8)-(2.10)</td><td><span class="status deduction">retarded density evolution</span></td></tr>
+          <tr><td>Finite periodic response</td><td>First-order time domain</td><td>Finite Abel gain, represented mean, and active retarded response</td><td><span class="status deduction">nonzero probe + convergent steady readout</span></td></tr>
+          <tr><td>Operational scope</td><td>Linear response</td><td>Response plus continuous particular-system observation, unresolved identification, and subject-matter scope</td><td><span class="status open">interpretive conclusion</span></td></tr>
+          <tr><td>Canonical relaxation</td><td>Linear response</td><td>Relaxation function, represented relaxation value, admittance relation</td><td><span class="status deduction">paper calculation</span></td></tr>
+          <tr><td>Relaxation and static limits</td><td>Canonical relaxation</td><td>Isolated/isothermal values, conditional equality, bath qualifications</td><td><span class="status approximation">controlled bath limit</span></td></tr>
+          <tr><td>Correlation response</td><td>Canonical relaxation</td><td>Symmetrized correlation, quantum factor, classical limit, qualified fluctuation</td><td><span class="status approximation">operationally qualified</span></td></tr>
+          <tr><td>Magnetic and conduction applications</td><td>Correlation response</td><td>Exact susceptibility and conductivity; transport and strong-field scope</td><td><span class="status deduction">exact abstract formulas</span></td></tr>
+          <tr><td>Field-reversed reciprocity</td><td>Magnetic/conduction</td><td>Frequency parity, field-reversed component reciprocity, and derived tensor field parity</td><td><span class="status deduction">time-reversal derivation</span></td></tr>
+          <tr><td>Fluctuation–dissipation</td><td>Magnetic/conduction</td><td>Paper-local FDT and shared noise–dissipation result</td><td><span class="status deduction">formal main route</span></td></tr>
+          <tr><td>Sum rules</td><td>Magnetic/conduction; FDT</td><td>Full-frequency, band, antisymmetric, magnetic, and circular-absorption results</td><td><span class="status deduction">scoped moments</span></td></tr>
+          <tr><td>Einstein relations</td><td>FDT</td><td>Simple and interacting diffusion–conductivity relations and deferred applications</td><td><span class="status approximation">classical-limit branch</span></td></tr>
+        </tbody></table>
+
+        <details><summary>First-order time domain · <code>first_order_time_domain_route_is_semantically_realized</code></summary><div>Requires the selected setup, retarded density solutions, and actual analytic domains. It derives the first-order mean formulas and probability preservation without a finite periodic calibration or activity requirement.</div></details>
+        <details><summary>Finite periodic response · <code>linear_response_route_is_semantically_realized</code></summary><div>Uses the first-order certificate, two real switched-probe density calculations, the steady means, a nonzero probe, and an actual nonzero selected response. Its gain is derived as a negative-sign Abel transform.</div></details>
+        <details><summary>Operational scope · <code>operational_scope_route_is_semantically_realized</code></summary><div>Consumes the linear-response certificate and the full open operational assessment, including continuous observation of one particular macroscopic system.</div></details>
+        <details><summary>Canonical relaxation · <code>canonical_relaxation_route_is_semantically_realized</code></summary><div>Adds a common canonical operator representation, actual cutoff density preparation, derivative and integral domains, and a nonzero density-limit readout. The route derives the invariant-subtracted time function and both regulated admittance formulas. A finite relaxation transform is derived at nonzero frequency, not assumed at zero.</div></details>
+        <details><summary>Relaxation/static limits · <code>relaxation_and_static_limits_route_is_semantically_realized</code></summary><div>Consumes the canonical-relaxation certificate and adds isolated/isothermal representation plus the conditional ergodic-bath equality bridge.</div></details>
+        <details><summary>Correlation response · <code>correlation_response_route_is_semantically_realized</code></summary><div>Consumes the canonical-relaxation certificate, centers both observables, and applies the correlation calculation without requiring the static-limit branch.</div></details>
+        <details><summary>Magnetic/conduction applications · <code>magnetic_and_conduction_route_is_semantically_realized</code></summary><div>Adds magnetic and electric perturbations, both response selections, and the exact application calculation.</div></details>
+        <details><summary>Reciprocity · <code>field_reversed_reciprocity_route_is_semantically_realized</code></summary><div>Adds time-reversal admissibility, selected field-reversal-map equality, involutive frequency and field reversals, physical component parity signs, and the explicit real/imaginary reciprocity calculation to the application chain.</div></details>
+        <details><summary>Fluctuation–dissipation · <code>fluctuation_dissipation_route_is_semantically_realized</code></summary><div>Adds valid equilibrium conduction, linear dissipation, generalized force, spontaneous fluctuation, and the frequency-sector calculation; certifies both FDT outputs.</div></details>
+        <details><summary>Sum rules · <code>sum_rules_route_is_semantically_realized</code></summary><div>Consumes both application and FDT certificates and a full-frequency moment calculation.</div></details>
+        <details><summary>Einstein relations · <code>einstein_relations_route_is_semantically_realized</code></summary><div>Consumes the FDT certificate, independent-particle classical limit, velocity-correlation decay, and diffusion calculation.</div></details>
+
+        <h3>Five force-removal boundaries</h3>
+        <p>The complete fidelity matrix now has forty-four cases. These five tests retain actual preparation, time dependence, integral limits, and susceptibility values.</p>
+        <table><thead><tr><th>Retained physics</th><th>Stronger claim rejected</th><th>Lean diagnostic</th></tr></thead><tbody>
+          <tr><td>A physical non-Gibbs system with finite nonzero-frequency Abel gain</td><td>A finite Abel relaxation tail</td><td><code>a_finite_nonzero_frequency_gain_does_not_supply_an_abel_relaxation_tail</code></td></tr>
+          <tr><td>Canonical matrix dynamics, actual cutoff preparation, and a fixed-time Abel relaxation readout</td><td>An ordinary late-time limit of the oscillating relaxation function</td><td><code>the_abel_relaxation_has_no_ordinary_late_time_limit</code></td></tr>
+          <tr><td>A full canonical correlation with the correct negative response derivative</td><td>Its identification as the invariant-subtracted relaxation function</td><td><code>the_full_correlation_derivative_does_not_fix_the_relaxation_normalization</code></td></tr>
+          <tr><td>The same Hamiltonian force and two positive normalized preparations</td><td>Equality of isolated response and perturbed-Gibbs susceptibility</td><td><code>the_isolated_preparation_does_not_equal_the_isothermal_susceptibility</code></td></tr>
+          <tr><td>A zero probe and a matching zero density-limit readout</td><td>Identification of the reported time curve</td><td><code>a_zero_removal_probe_cannot_identify_the_relaxation_curve</code></td></tr>
+        </tbody></table>
+
+        <h3>Four operator-representation boundaries</h3>
+        <p>These four cases test actual operator and trace-domain distinctions, separately from the nine first-order cases below.</p>
+        <table><thead><tr><th>Retained physics</th><th>Stronger claim rejected</th><th>Lean diagnostic</th></tr></thead><tbody>
+          <tr><td>Positive normalized infinite Gibbs populations, unit-modulus evolution, and finite rank-one probe traces</td><td>An absolutely summable unweighted propagator trace</td><td><code>density_normalization_does_not_make_the_propagator_trace_class</code></td></tr>
+          <tr><td>A physical stationary density and the identity-only weak generator equation</td><td>Separating probes certifying the declared Hamiltonian</td><td><code>trace_only_evolution_cannot_certify_the_declared_hamiltonian</code></td></tr>
+          <tr><td>A represented physical two-level response and identical candidate kernel values</td><td>The altered Hamiltonian belongs to that same representation</td><td><code>the_common_energy_representation_rejects_the_changed_hamiltonian</code></td></tr>
+          <tr><td>An injective linear coefficient map obtained by doubling actual matrix entries</td><td>The ordinary identity-normalized energy-coefficient representation</td><td><code>injective_coefficients_do_not_supply_an_orthonormal_energy_basis</code></td></tr>
+        </tbody></table>
+
+        <h3>Nine first-order physical boundaries</h3>
+        <table><thead><tr><th>Retained physics</th><th>Stronger claim rejected</th><th>Lean diagnostic</th></tr></thead><tbody>
+          <tr><td>Normalized positive stationary mixtures, trace-zero variation, and even exact density evolution</td><td>The required remote-past preparation</td><td><code>the_normalized_homogeneous_solution_does_not_have_the_retarded_preparation</code></td></tr>
+          <tr><td>Normalized canonical box and actual coordinate-momentum bracket</td><td>Boundary-free transfer of the Poisson bracket to the observable</td><td><code>normalized_phase_volume_does_not_remove_the_poisson_boundary_term</code></td></tr>
+          <tr><td>Nonzero retarded first-order matrix response</td><td>Finite resonant Abel admittance</td><td><code>the_resonant_admittance_has_no_finite_abel_limit</code></td></tr>
+          <tr><td>Finite nonresonant Abel gain</td><td>Ordinary absolute Fourier integrability</td><td><code>the_unregulated_fourier_integrand_is_not_absolutely_integrable</code></td></tr>
+          <tr><td>Steady zero-probe readout</td><td>Identification of a gain</td><td><code>a_zero_probe_cannot_determine_the_resonant_admittance</code></td></tr>
+          <tr><td>The same driven unitary and initial preparation</td><td>Exact first-order response on any positive finite amplitude interval</td><td><code>arbitrarily_small_finite_drives_still_retain_a_nonlinear_correction</code></td></tr>
+          <tr><td>Trace-one first-order density truncation</td><td>Positivity of that truncation</td><td><code>the_normalized_first_order_truncation_has_a_negative_quadratic_expectation</code></td></tr>
+          <tr><td>Unitary evolution and normalized unread projective measurement</td><td>An unchanged later observable mean</td><td><code>fresh_preparation_and_intermediate_measurement_have_different_later_means</code></td></tr>
+          <tr><td>Point-height force and nonzero kernel</td><td>A unit-impulse response from an ordinary integral</td><td><code>a_nonzero_point_force_is_not_a_unit_impulse_response</code></td></tr>
+        </tbody></table>
+
+        <p>The independent thermal-noise consumer constructs the kernel (3/2) exp(-tau/2), integrates a real exponential drive, and proves 2 m' + m = 3 F. It uses two public causality theorems and checks that a different future force leaves the earlier mean unchanged. This is a separate effective relaxation model, not a microscopic Hamiltonian realization or a continuous-observation theorem.</p>
+        <p>The same external fixture now constructs a different three-level matrix model with E=(0,log 2,2log 2), beta=1, and hbar=3. Its actual ordered trace is (16/7) exp(i log(2)t/3)+(8/7) exp(-i log(2)t/3), equal to 24/7 at zero time. Six new source theorems include three audited uses of public Gibbs normalization and Heisenberg-evolution APIs. This consumer imports neither the paper-local energy adapter nor any production control. It demonstrates reuse of existing public physics infrastructure without prematurely promoting the new Kubo-specific representation contract.</p>
+
+        <h3>Selected later non-implications</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Weak linear-response setup</td><td>The classical response calculation</td><td><code>weak_linear_response_setup_does_not_perform_the_calculation</code></td></tr>
+          <tr><td>Named after-effect output with an ordered nonzero pulse and response</td><td>Equations (2.8)–(2.10)</td><td><code>named_after_effect_output_does_not_supply_equations_two_eight_through_ten</code></td></tr>
+          <tr><td>Exact quantum ensemble description</td><td>Operationally observed variation</td><td><code>exact_ensemble_response_does_not_supply_operational_observation</code></td></tr>
+          <tr><td>Macroscopic observable, ensemble description, and identified variation</td><td>Continuous observation of one particular macroscopic system</td><td><code>macroscopic_identification_does_not_supply_continuous_particular_observation</code></td></tr>
+          <tr><td>Canonical equilibrium</td><td>Equality of isolated static and isothermal values</td><td><code>canonical_equilibrium_does_not_identify_static_and_isothermal_values</code></td></tr>
+          <tr><td>Selected zero-Planck kernel limit</td><td>Recovered classical correlation relation</td><td><code>kernel_limit_calculation_does_not_by_itself_establish_classical_recovery</code></td></tr>
+          <tr><td>Exact abstract conductivity formula</td><td>Justification of an approximate transport equation</td><td><code>exact_abstract_formula_does_not_justify_transport_equation</code></td></tr>
+          <tr><td>Field-reversed reciprocity</td><td>Even/odd frequency parity</td><td><code>field_reciprocity_does_not_supply_frequency_parity</code></td></tr>
+          <tr><td>Typed FDT equality at one of two distinct numerical frequencies</td><td>Equality throughout the selected sector</td><td><code>relation_at_one_frequency_does_not_establish_the_full_sector</code></td></tr>
+          <tr><td>Positive symmetrized current spectrum and nonzero current insertion</td><td>Equation (7.6)'s ordered equilibrium trace</td><td><code>named_current_spectrum_does_not_supply_current_trace_formula</code></td></tr>
+          <tr><td>Equation (7.6)'s valid scalar trace</td><td>The &pi;g<sup>s</sup> cosine and &pi;(g<sup>a</sup>/i) negative-sine transforms</td><td><code>current_trace_does_not_supply_spectrum_transform_formula</code></td></tr>
+          <tr><td>Typed sector-wide correlation prediction with positive inverse temperature and zero-&hbar;&omega; continuation</td><td>The explicit symmetric/antisymmetric Theorem 5 tensor equations</td><td><code>typed_correlation_prediction_does_not_supply_theorem_five_formula</code></td></tr>
+          <tr><td>Full-frequency sum rule</td><td>The unchanged rule after one-band projection</td><td><code>a_full_frequency_rule_does_not_transfer_unchanged_to_one_band</code></td></tr>
+          <tr><td>Simple Einstein relation</td><td>The interacting Einstein relation</td><td><code>the_simple_einstein_relation_does_not_supply_the_interacting_relation</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Value-level countermodel boundary</h3><p>The response witnesses retain nonzero weak forcing, an ordered source/response time, ensemble and observed response values, operational and continuous-observation counts, and distinct isolated and isothermal admittances. The later witnesses retain an evaluated zero-Planck kernel with an independently failed correlation recovery, an explicit Markov error budget, distinct full-spectrum and projected-band weights, and the density-fluctuation factor separating interacting from independent-particle diffusion. The formula witnesses additionally retain two distinct numerical frequencies, a positive density-trace weight and nonzero current insertion, the ordered scalar trace, explicit cosine/negative-sine slots, positive inverse temperature, the zero-&hbar;&omega; oscillator continuation, and both tensor sectors. Formula and scope failures are therefore physical non-implications rather than truth-value labels or a Unit truth table.</p></div>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>the_time_domain_response_does_not_inherit_the_finite_periodic_calibration</code> protects the new root distinction. <code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify graph structure. <code>routes_have_exact_predecessor_graph</code>, <code>local_setup_steps_do_not_claim_unearned_predecessors</code>, <code>response_relaxation_and_correlation_contracts_are_independent_hypotheses</code>, <code>application_reciprocity_and_fdt_contracts_are_independent_hypotheses</code>, <code>sum_rule_and_einstein_contracts_are_independent_hypotheses</code>, <code>dependent_steps_name_inherited_outputs</code>, <code>result_steps_apply_exact_semantic_inputs</code>, and <code>dependent_routes_consume_certified_predecessor_outputs</code> separate supplied implication-shaped contracts from conclusions that consume certified outputs. Coverage additionally reconstructs every nonempty-premise result from <code>ClaimsHold</code>, so route certificates prove availability but are not mined for semantic witnesses. <code>every_source_claim_has_semantics</code> covers all thirty-three claims, and <code>route_semantic_realization_is_exhaustive</code> constructs all eleven routes from raw inputs. <code>field_reversed_reciprocity_and_even_parity_yield_selected_tensor_field_parity</code> derives the tensor field behavior from value-typed reciprocity, while <code>field_reciprocity_does_not_supply_frequency_parity</code> blocks conflating the two symmetry families. <code>established_linear_response_realizes_retarded_after_effect</code> exposes the temporal-support conclusion directly. <code>operational_assessment_retains_continuous_particular_observation</code> exposes the continuous observation protocol, while its countermodel prevents macroscopic identification from manufacturing that protocol. <code>correlation_route_uses_canonical_relaxation_without_static_limit_branch</code> exposes the separated dependency direction. The transport model exposes all six selected physical indices, and its frequency-domain kernel and admittance relations are restricted to the selected generalized force and near-equilibrium regime. The source-map status audits preserve the open operational obligation, controlled bath qualification, canonical-relaxation/static separation, operationally qualified correlation result, and classical-limit scope of the Einstein branch. The two shared adapters each establish theory/model grounding and transfer every generic claim to the represented theory and world.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>R. Kubo, <em>Statistical-Mechanical Theory of Irreversible Processes. I</em>, Journal of the Physical Society of Japan 12 (1957), 570–586.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (358)</h3>
+            <p class="identifier-run"><code>equal_past_forces_preserve_finite_response</code><span aria-hidden="true"> · </span><code>the_actual_time_integral_superposes_admissible_forces</code><span aria-hidden="true"> · </span><code>the_actual_time_integral_scales_an_admissible_force</code><span aria-hidden="true"> · </span><code>changing_to_elapsed_time_preserves_the_actual_integral</code><span aria-hidden="true"> · </span><code>changing_to_elapsed_time_preserves_finiteness</code><span aria-hidden="true"> · </span><code>a_nonzero_response_has_an_actual_past_contribution</code><span aria-hidden="true"> · </span><code>the_actual_complex_force_response_comes_from_two_real_force_responses</code><span aria-hidden="true"> · </span><code>the_real_convolution_embeds_in_the_complex_response</code><span aria-hidden="true"> · </span><code>the_harmonic_force_factors_at_the_actual_elapsed_time</code><span aria-hidden="true"> · </span><code>actual_switched_response_has_the_negative_frequency_transform</code><span aria-hidden="true"> · </span><code>a_nonzero_probe_recovers_the_regulated_integral_domain</code><span aria-hidden="true"> · </span><code>the_nonzero_steady_response_readout_derives_the_abel_admittance</code><span aria-hidden="true"> · </span><code>the_abel_admittance_predicts_every_fixed_time_in_the_switched_limit</code><span aria-hidden="true"> · </span><code>the_canonical_bracket_is_antisymmetric</code><span aria-hidden="true"> · </span><code>a_linear_combination_in_the_first_bracket_slot</code><span aria-hidden="true"> · </span><code>a_linear_combination_in_the_second_bracket_slot</code><span aria-hidden="true"> · </span><code>the_classical_source_sign_is_the_reversed_density_bracket</code><span aria-hidden="true"> · </span><code>the_actual_hamiltonian_force_term_has_a_quadratic_discarded_generator</code><span aria-hidden="true"> · </span><code>the_linearized_solution_retains_its_actual_quadratic_liouville_residual</code><span aria-hidden="true"> · </span><code>conserved_phase_volume_moves_the_natural_motion_to_the_observable</code><span aria-hidden="true"> · </span><code>the_driven_source_pairing_retains_the_force_factor</code><span aria-hidden="true"> · </span><code>the_joint_source_domain_makes_both_measured_integrals_finite</code><span aria-hidden="true"> · </span><code>the_density_solution_and_phase_volume_derive_the_after_effect_response</code><span aria-hidden="true"> · </span><code>a_retarded_density_solution_with_no_net_source_preserves_total_probability</code><span aria-hidden="true"> · </span><code>the_actual_operator_generator_retains_the_omitted_quadratic_commutator</code><span aria-hidden="true"> · </span><code>the_linearized_quantum_solution_retains_its_actual_quadratic_residual</code><span aria-hidden="true"> · </span><code>admitted_cyclicity_moves_the_density_evolution_to_the_observable</code><span aria-hidden="true"> · </span><code>the_weak_density_solution_derives_the_quantum_after_effect_response</code><span aria-hidden="true"> · </span><code>reversing_the_commutator_retains_the_printed_quantum_sign</code><span aria-hidden="true"> · </span><code>moving_the_commutator_to_the_observable_needs_its_own_admissibility</code><span aria-hidden="true"> · </span><code>the_source_prefactor_is_the_positive_imaginary_inverse_planck_constant</code><span aria-hidden="true"> · </span><code>admitted_hermitian_observables_have_a_real_quantum_response_kernel</code><span aria-hidden="true"> · </span><code>the_weak_density_solution_preserves_first_order_trace_normalization</code><span aria-hidden="true"> · </span><code>separating_evolution_probes_determine_the_hamiltonian</code><span aria-hidden="true"> · </span><code>the_same_hamiltonian_has_the_selected_energy_commutator</code><span aria-hidden="true"> · </span><code>the_same_propagator_has_the_selected_heisenberg_matrix</code><span aria-hidden="true"> · </span><code>the_canonical_density_fixes_both_commutator_population_weights</code><span aria-hidden="true"> · </span><code>the_same_density_and_observables_derive_both_ordered_time_integrands</code><span aria-hidden="true"> · </span><code>the_same_operator_traces_derive_both_ordered_time_correlations</code><span aria-hidden="true"> · </span><code>the_canonical_energy_representation_derives_the_operator_response_kernel</code><span aria-hidden="true"> · </span><code>invariant_energy_blocks_cancel_in_the_canonical_commutator_weight</code><span aria-hidden="true"> · </span><code>invariant_subtraction_preserves_the_actual_canonical_response_kernel</code><span aria-hidden="true"> · </span><code>the_canonical_thermal_weight_times_the_gap_is_the_population_factor</code><span aria-hidden="true"> · </span><code>the_derivative_weight_is_the_same_canonical_commutator_weight</code><span aria-hidden="true"> · </span><code>the_canonical_time_derivative_is_the_negative_operator_response</code><span aria-hidden="true"> · </span><code>complexification_preserves_the_two_actual_real_response_calculations</code><span aria-hidden="true"> · </span><code>real_past_kernel_and_real_force_have_a_real_response</code><span aria-hidden="true"> · </span><code>the_actual_real_density_response_has_a_finite_complex_embedding</code><span aria-hidden="true"> · </span><code>two_real_force_density_calculations_derive_the_complexified_classical_response</code><span aria-hidden="true"> · </span><code>changing_only_the_future_force_preserves_the_classical_density_response</code><span aria-hidden="true"> · </span><code>two_real_force_density_calculations_derive_the_complexified_quantum_response</code><span aria-hidden="true"> · </span><code>changing_only_the_future_force_preserves_the_quantum_density_response</code><span aria-hidden="true"> · </span><code>every_matrix_trace_and_test_is_in_the_actual_finite_domain</code><span aria-hidden="true"> · </span><code>the_actual_finite_trace_has_its_cyclic_rule</code><span aria-hidden="true"> · </span><code>all_transported_sources_have_admissible_trace_products</code><span aria-hidden="true"> · </span><code>the_actual_matrix_trace_respects_the_adjoint</code><span aria-hidden="true"> · </span><code>the_stationary_unperturbed_motion_has_the_actual_zero_hamiltonian</code><span aria-hidden="true"> · </span><code>the_initial_state_has_actual_positive_expectations</code><span aria-hidden="true"> · </span><code>the_matrix_response_has_a_normalized_stationary_physical_state</code><span aria-hidden="true"> · </span><code>the_source_commutator_is_computed</code><span aria-hidden="true"> · </span><code>the_transported_density_source_is_the_same_commutator</code><span aria-hidden="true"> · </span><code>the_admitted_weak_density_solution_uses_the_actual_past_integral</code><span aria-hidden="true"> · </span><code>the_actual_x_response_kernel_is_nonzero</code><span aria-hidden="true"> · </span><code>the_actual_z_response_kernel_vanishes</code><span aria-hidden="true"> · </span><code>the_switched_real_force_has_a_computed_nonzero_first_order_mean</code><span aria-hidden="true"> · </span><code>the_stationary_model_has_an_actual_retarded_density_boundary</code><span aria-hidden="true"> · </span><code>the_switched_density_obeys_the_actual_first_order_operator_equation</code><span aria-hidden="true"> · </span><code>every_positive_switching_rate_has_an_actual_finite_admittance_integral</code><span aria-hidden="true"> · </span><code>the_abel_regularized_admittance_is_computed_from_the_actual_matrix_kernel</code><span aria-hidden="true"> · </span><code>the_nonresonant_abel_admittance_exists_with_the_negative_fourier_sign</code><span aria-hidden="true"> · </span><code>the_resonant_admittance_has_no_finite_abel_limit</code><span aria-hidden="true"> · </span><code>the_unregulated_fourier_integrand_is_not_absolutely_integrable</code><span aria-hidden="true"> · </span><code>a_zero_probe_cannot_determine_the_resonant_admittance</code><span aria-hidden="true"> · </span><code>the_actual_rotation_is_unitary</code><span aria-hidden="true"> · </span><code>the_switched_rotation_solves_the_same_hamiltonian_equation</code><span aria-hidden="true"> · </span><code>the_actual_unitary_has_the_same_remote_past_initial_condition</code><span aria-hidden="true"> · </span><code>the_finite_amplitude_state_is_normalized</code><span aria-hidden="true"> · </span><code>the_finite_amplitude_state_has_actual_positive_expectations</code><span aria-hidden="true"> · </span><code>the_full_x_mean_is_the_actual_nonlinear_sine</code><span aria-hidden="true"> · </span><code>the_full_z_mean_has_a_nonzero_second_order_change</code><span aria-hidden="true"> · </span><code>a_positive_finite_amplitude_does_not_equal_its_first_order_prediction</code><span aria-hidden="true"> · </span><code>arbitrarily_small_finite_drives_still_retain_a_nonlinear_correction</code><span aria-hidden="true"> · </span><code>the_normalized_first_order_truncation_has_a_negative_quadratic_expectation</code><span aria-hidden="true"> · </span><code>successive_rotations_have_the_actual_composed_angle</code><span aria-hidden="true"> · </span><code>the_unobserved_two_step_state_has_twice_the_angle</code><span aria-hidden="true"> · </span><code>the_intermediate_projective_measurement_has_a_computed_mixed_state</code><span aria-hidden="true"> · </span><code>the_midpoint_measurement_preserves_normalization</code><span aria-hidden="true"> · </span><code>fresh_preparation_and_intermediate_measurement_have_different_later_means</code><span aria-hidden="true"> · </span><code>a_nonzero_point_force_is_not_a_unit_impulse_response</code><span aria-hidden="true"> · </span><code>the_x_observable_is_hermitian</code><span aria-hidden="true"> · </span><code>the_kernel_reality_trace_domain_is_actually_finite</code><span aria-hidden="true"> · </span><code>the_stationary_model_realizes_the_retarded_first_order_quantum_problem</code><span aria-hidden="true"> · </span><code>the_population_shift_has_a_physical_stationary_background</code><span aria-hidden="true"> · </span><code>the_population_shift_has_zero_trace_and_nonzero_mean</code><span aria-hidden="true"> · </span><code>the_homogeneous_population_shift_solves_the_linearized_density_equation</code><span aria-hidden="true"> · </span><code>the_shifted_population_is_the_actual_probability_mixture</code><span aria-hidden="true"> · </span><code>the_stationary_population_mixture_is_normalized_and_positive</code><span aria-hidden="true"> · </span><code>the_stationary_mixture_solves_the_exact_weak_density_equation</code><span aria-hidden="true"> · </span><code>the_normalized_homogeneous_solution_does_not_have_the_retarded_preparation</code><span aria-hidden="true"> · </span><code>the_energy_coefficients_are_the_actual_matrix_entries</code><span aria-hidden="true"> · </span><code>the_matrix_coefficients_are_an_actual_orthonormal_representation</code><span aria-hidden="true"> · </span><code>the_finite_thermal_ensemble_has_a_positive_partition</code><span aria-hidden="true"> · </span><code>actual_matrix_multiplication_has_the_selected_energy_and_population_actions</code><span aria-hidden="true"> · </span><code>the_actual_diagonal_propagator_has_the_energy_basis_action</code><span aria-hidden="true"> · </span><code>actual_finite_matrix_traces_have_the_required_double_sum</code><span aria-hidden="true"> · </span><code>the_finite_operator_system_has_one_faithful_canonical_spectral_family</code><span aria-hidden="true"> · </span><code>the_common_representation_derives_the_actual_finite_matrix_response</code><span aria-hidden="true"> · </span><code>the_diagonal_evolution_starts_at_the_identity</code><span aria-hidden="true"> · </span><code>the_diagonal_evolution_has_the_group_composition</code><span aria-hidden="true"> · </span><code>the_diagonal_evolution_has_the_actual_unitary_inverse</code><span aria-hidden="true"> · </span><code>the_actual_finite_evolution_obeys_its_weak_hamiltonian_equation</code><span aria-hidden="true"> · </span><code>the_finite_energy_evolution_has_separating_probes</code><span aria-hidden="true"> · </span><code>the_finite_energy_evolution_has_the_actual_declared_generator</code><span aria-hidden="true"> · </span><code>the_thermal_quadratic_expectation_is_a_sum_of_positive_matrix_weights</code><span aria-hidden="true"> · </span><code>the_thermal_state_is_trace_normalized</code><span aria-hidden="true"> · </span><code>the_thermal_state_has_positive_real_expectations</code><span aria-hidden="true"> · </span><code>the_same_thermal_operator_model_has_the_required_physical_state</code><span aria-hidden="true"> · </span><code>the_trace_only_candidate_retains_a_normalized_stationary_physical_state</code><span aria-hidden="true"> · </span><code>the_identity_probe_misses_a_nonzero_hamiltonian</code><span aria-hidden="true"> · </span><code>the_identity_is_not_a_separating_evolution_probe</code><span aria-hidden="true"> · </span><code>trace_only_evolution_cannot_certify_the_declared_hamiltonian</code><span aria-hidden="true"> · </span><code>the_infinite_population_is_normalized</code><span aria-hidden="true"> · </span><code>every_population_is_strictly_positive</code><span aria-hidden="true"> · </span><code>the_population_is_the_gibbs_weight_for_the_same_energy</code><span aria-hidden="true"> · </span><code>each_evolution_entry_has_unit_norm</code><span aria-hidden="true"> · </span><code>the_unweighted_evolution_is_not_trace_summable</code><span aria-hidden="true"> · </span><code>a_rank_one_probe_has_an_actual_finite_evolution_trace</code><span aria-hidden="true"> · </span><code>rank_one_diagonal_probes_recover_each_actual_coefficient</code><span aria-hidden="true"> · </span><code>the_finite_probes_separate_diagonal_operators</code><span aria-hidden="true"> · </span><code>density_normalization_does_not_make_the_propagator_trace_class</code><span aria-hidden="true"> · </span><code>the_actual_state_pair_integral_is_the_finite_double_sum</code><span aria-hidden="true"> · </span><code>the_actual_finite_canonical_correlation_has_its_differentiated_state_sum</code><span aria-hidden="true"> · </span><code>the_same_finite_operator_response_is_the_negative_canonical_time_derivative</code><span aria-hidden="true"> · </span><code>the_shared_canonical_trace_uses_the_same_hamiltonian_and_density</code><span aria-hidden="true"> · </span><code>the_shared_heisenberg_operator_uses_the_same_physical_evolution</code><span aria-hidden="true"> · </span><code>the_shared_imaginary_time_integrand_is_the_actual_canonical_operator_mean</code><span aria-hidden="true"> · </span><code>the_shared_thermal_trace_derives_kubos_full_canonical_time_correlation</code><span aria-hidden="true"> · </span><code>the_actual_imaginary_time_trace_has_the_negative_response_derivative</code><span aria-hidden="true"> · </span><code>the_canonical_kubo_operators_exhibit_nonvacuous_shared_thermal_correlation</code><span aria-hidden="true"> · </span><code>the_two_gibbs_populations_are_fixed_by_the_declared_hamiltonian</code><span aria-hidden="true"> · </span><code>the_actual_y_observable_is_hermitian</code><span aria-hidden="true"> · </span><code>the_nonzero_hamiltonian_model_is_physical_and_canonically_represented</code><span aria-hidden="true"> · </span><code>the_nonunit_planck_constant_and_both_energy_phases_are_retained</code><span aria-hidden="true"> · </span><code>the_same_canonical_operator_model_has_a_computed_nonzero_response</code><span aria-hidden="true"> · </span><code>a_changed_declared_hamiltonian_preserves_the_ungrounded_kernel</code><span aria-hidden="true"> · </span><code>the_common_energy_representation_rejects_the_changed_hamiltonian</code><span aria-hidden="true"> · </span><code>the_rescaled_matrix_coefficients_are_still_injective</code><span aria-hidden="true"> · </span><code>injective_coefficients_do_not_supply_an_orthonormal_energy_basis</code><span aria-hidden="true"> · </span><code>the_removed_force_vanishes_after_the_cutoff</code><span aria-hidden="true"> · </span><code>the_removed_force_retains_its_actual_past_profile</code><span aria-hidden="true"> · </span><code>positive_switching_prepares_the_removed_force_in_the_remote_past</code><span aria-hidden="true"> · </span><code>the_removed_force_integrand_has_the_actual_elapsed_time_cutoff</code><span aria-hidden="true"> · </span><code>the_removed_force_response_is_the_regulated_tail</code><span aria-hidden="true"> · </span><code>an_admitted_tail_makes_the_removed_force_response_finite</code><span aria-hidden="true"> · </span><code>an_abel_tail_predicts_the_actual_fixed_time_removed_response</code><span aria-hidden="true"> · </span><code>the_actual_density_after_removal_has_the_same_regulated_tail</code><span aria-hidden="true"> · </span><code>a_nonzero_density_readout_identifies_the_actual_abel_relaxation</code><span aria-hidden="true"> · </span><code>a_canonical_derivative_and_boundary_derive_the_regulated_tail</code><span aria-hidden="true"> · </span><code>the_canonical_zero_frequency_average_derives_the_abel_relaxation</code><span aria-hidden="true"> · </span><code>the_weighted_derivative_integral_retains_its_boundary</code><span aria-hidden="true"> · </span><code>the_differentiated_kernel_derives_the_original_admittance_quotient</code><span aria-hidden="true"> · </span><code>the_relaxation_derivative_derives_the_regulated_admittance</code><span aria-hidden="true"> · </span><code>two_finite_abel_limits_derive_the_source_relaxation_admittance</code><span aria-hidden="true"> · </span><code>zero_frequency_admittance_is_the_relaxation_origin</code><span aria-hidden="true"> · </span><code>each_damped_line_has_an_actual_finite_tail</code><span aria-hidden="true"> · </span><code>each_damped_line_has_a_computed_tail</code><span aria-hidden="true"> · </span><code>every_finite_signal_has_an_admitted_damped_tail</code><span aria-hidden="true"> · </span><code>the_actual_finite_signal_tail_is_the_sum_of_line_tails</code><span aria-hidden="true"> · </span><code>a_line_abel_average_selects_exactly_its_zero_frequency</code><span aria-hidden="true"> · </span><code>the_finite_abel_average_selects_the_actual_zero_frequency_sum</code><span aria-hidden="true"> · </span><code>every_damped_line_has_a_vanishing_boundary</code><span aria-hidden="true"> · </span><code>every_finite_signal_has_a_vanishing_damped_boundary</code><span aria-hidden="true"> · </span><code>the_actual_finite_signal_has_its_frequency_weighted_derivative</code><span aria-hidden="true"> · </span><code>the_canonical_operator_correlations_derive_force_removal_relaxation</code><span aria-hidden="true"> · </span><code>the_canonical_relaxation_derivative_retains_the_same_operator_response</code><span aria-hidden="true"> · </span><code>the_energy_phase_retains_the_actual_transition_frequency</code><span aria-hidden="true"> · </span><code>the_zero_frequency_canonical_coefficient_is_the_invariant_block</code><span aria-hidden="true"> · </span><code>the_actual_canonical_correlation_is_a_finite_signal</code><span aria-hidden="true"> · </span><code>the_actual_operator_response_is_a_finite_signal</code><span aria-hidden="true"> · </span><code>the_canonical_zero_frequency_sum_is_the_actual_invariant_trace</code><span aria-hidden="true"> · </span><code>the_actual_finite_canonical_model_satisfies_the_tail_domains</code><span aria-hidden="true"> · </span><code>the_actual_finite_canonical_operator_has_abel_relaxation</code><span aria-hidden="true"> · </span><code>equal_positive_time_readouts_have_the_same_regulated_transform</code><span aria-hidden="true"> · </span><code>equal_positive_time_readouts_preserve_the_abel_transform</code><span aria-hidden="true"> · </span><code>equal_after_removal_readouts_preserve_the_abel_tail</code><span aria-hidden="true"> · </span><code>a_nonzero_frequency_response_gain_recovers_the_relaxation_transform</code><span aria-hidden="true"> · </span><code>the_abel_relaxation_origin_has_a_finite_static_gain</code><span aria-hidden="true"> · </span><code>the_damped_fourier_integrand_shifts_only_the_frequency</code><span aria-hidden="true"> · </span><code>every_finite_signal_has_an_admitted_regulated_fourier_transform</code><span aria-hidden="true"> · </span><code>every_finite_signal_has_a_vanishing_regulated_fourier_boundary</code><span aria-hidden="true"> · </span><code>the_actual_regulated_fourier_transform_is_the_shifted_line_sum</code><span aria-hidden="true"> · </span><code>the_cutoff_oscillator_source_is_an_actual_damped_past_integrand</code><span aria-hidden="true"> · </span><code>the_cutoff_oscillator_has_an_integrable_past_source</code><span aria-hidden="true"> · </span><code>the_cutoff_oscillator_has_a_computed_past_integral</code><span aria-hidden="true"> · </span><code>the_actual_transported_matrix_source_has_its_energy_frequency</code><span aria-hidden="true"> · </span><code>the_actual_removed_density_has_a_computed_matrix_entry</code><span aria-hidden="true"> · </span><code>entrywise_integrals_derive_the_actual_weak_density_solution</code><span aria-hidden="true"> · </span><code>the_finite_removed_density_has_its_actual_weak_integral</code><span aria-hidden="true"> · </span><code>the_removed_density_before_cutoff_is_the_switching_exponential</code><span aria-hidden="true"> · </span><code>the_removed_density_after_cutoff_has_the_free_energy_phase</code><span aria-hidden="true"> · </span><code>the_removed_density_has_the_actual_remote_past_preparation</code><span aria-hidden="true"> · </span><code>the_post_cutoff_density_entries_solve_the_free_generator</code><span aria-hidden="true"> · </span><code>the_removed_density_solves_the_actual_post_cutoff_weak_equation</code><span aria-hidden="true"> · </span><code>the_finite_canonical_trace_domains_are_actual_sums</code><span aria-hidden="true"> · </span><code>the_finite_canonical_removed_density_converges_to_the_derived_relaxation</code><span aria-hidden="true"> · </span><code>the_finite_canonical_model_satisfies_the_regulated_fourier_domains</code><span aria-hidden="true"> · </span><code>a_finite_nonzero_frequency_gain_does_not_supply_an_abel_relaxation_tail</code><span aria-hidden="true"> · </span><code>the_oscillating_canonical_system_has_an_actual_abel_relaxation</code><span aria-hidden="true"> · </span><code>the_canonical_cross_relaxation_has_its_computed_sinusoidal_value</code><span aria-hidden="true"> · </span><code>the_abel_relaxation_has_no_ordinary_late_time_limit</code><span aria-hidden="true"> · </span><code>the_degenerate_gibbs_populations_are_computed</code><span aria-hidden="true"> · </span><code>the_degenerate_background_is_an_actual_normalized_canonical_system</code><span aria-hidden="true"> · </span><code>the_degenerate_density_is_the_maximally_mixed_state</code><span aria-hidden="true"> · </span><code>the_degenerate_isolated_density_has_zero_response</code><span aria-hidden="true"> · </span><code>the_full_degenerate_correlation_is_not_its_isolated_relaxation</code><span aria-hidden="true"> · </span><code>the_full_correlation_derivative_does_not_fix_the_relaxation_normalization</code><span aria-hidden="true"> · </span><code>the_perturbed_gibbs_state_uses_the_same_hamiltonian_force_term</code><span aria-hidden="true"> · </span><code>every_perturbed_gibbs_state_is_normalized_and_positive</code><span aria-hidden="true"> · </span><code>the_normalized_perturbed_gibbs_mean_is_computed</code><span aria-hidden="true"> · </span><code>the_perturbed_gibbs_state_has_unit_isothermal_susceptibility</code><span aria-hidden="true"> · </span><code>the_isolated_preparation_does_not_equal_the_isothermal_susceptibility</code><span aria-hidden="true"> · </span><code>a_zero_removal_probe_cannot_identify_the_relaxation_curve</code><span aria-hidden="true"> · </span><code>the_relaxation_origin_is_the_isolated_static_state_pair_integral</code><span aria-hidden="true"> · </span><code>static_difference_is_invariant_covariance</code><span aria-hidden="true"> · </span><code>static_equality_iff_invariant_factorization</code><span aria-hidden="true"> · </span><code>isolated_static_response_integrates_nonzero_internal_gaps</code><span aria-hidden="true"> · </span><code>the_actual_past_integral_uses_only_not_later_sources</code><span aria-hidden="true"> · </span><code>the_actual_past_integral_respects_equality</code><span aria-hidden="true"> · </span><code>the_actual_past_integral_negates</code><span aria-hidden="true"> · </span><code>equations_two_eight_and_two_nine_yield_equation_two_ten</code><span aria-hidden="true"> · </span><code>the_density_calculation_derives_the_printed_after_effect_formulas</code><span aria-hidden="true"> · </span><code>the_canonical_box_has_actual_unit_phase_volume</code><span aria-hidden="true"> · </span><code>the_unsupported_density_change_has_an_actual_unit_mean</code><span aria-hidden="true"> · </span><code>the_zero_coupling_has_an_actual_zero_after_effect_kernel</code><span aria-hidden="true"> · </span><code>named_after_effect_output_does_not_supply_equations_two_eight_through_ten</code><span aria-hidden="true"> · </span><code>the_coordinate_momentum_bracket_is_the_actual_canonical_one</code><span aria-hidden="true"> · </span><code>normalized_phase_volume_does_not_remove_the_poisson_boundary_term</code><span aria-hidden="true"> · </span><code>the_named_output_has_a_normalized_stationary_background_and_actual_natural_motion</code><span aria-hidden="true"> · </span><code>the_wrong_homogeneous_density_change_satisfies_the_linearized_equation</code><span aria-hidden="true"> · </span><code>the_linearized_equation_alone_does_not_select_the_retarded_density_solution</code><span aria-hidden="true"> · </span><code>zero_coupling_realizes_the_normalized_retarded_classical_density_problem</code><span aria-hidden="true"> · </span><code>field_reversed_reciprocity_and_even_parity_yield_selected_tensor_field_parity</code><span aria-hidden="true"> · </span><code>the_identified_correlation_spectrum_has_the_same_operator_response</code><span aria-hidden="true"> · </span><code>the_actual_selected_hamiltonian_commutes_exactly_with_invariant_observables</code><span aria-hidden="true"> · </span><code>canonical_spectral_representations_derive_theorem_three</code><span aria-hidden="true"> · </span><code>active_kubo_transition_spectrum_is_nonvacuous</code><span aria-hidden="true"> · </span><code>identified_observables_have_no_invariant_energy_blocks</code><span aria-hidden="true"> · </span><code>identified_dynamic_spectrum_has_no_zero_gap_weight</code><span aria-hidden="true"> · </span><code>selected_hamiltonian_commutation_characterizes_invariant_observables</code><span aria-hidden="true"> · </span><code>original_nonzero_spectra_equal_invariant_subtracted_spectra</code><span aria-hidden="true"> · </span><code>identified_nonzero_fourier_lines_use_the_fixed_hamiltonian</code><span aria-hidden="true"> · </span><code>active_correlation_family_has_one_canonical_state</code><span aria-hidden="true"> · </span><code>identified_correlation_bands_reconstruct_both_spectral_measures</code><span aria-hidden="true"> · </span><code>identified_nonzero_band_is_thermal</code><span aria-hidden="true"> · </span><code>canonical_band_spectrum_has_theorem_three_weight</code><span aria-hidden="true"> · </span><code>canonical_band_spectrum_equals_integrated_paper_relaxation</code><span aria-hidden="true"> · </span><code>active_identified_band_has_nonzero_canonical_weight</code><span aria-hidden="true"> · </span><code>theorem_five_tensor_parts_have_component_exchange_parity</code><span aria-hidden="true"> · </span><code>current_correlation_time_parts_have_component_exchange_parity</code><span aria-hidden="true"> · </span><code>after_effect_kernel_calculation_realizes_retarded_response</code><span aria-hidden="true"> · </span><code>first_order_density_inputs_derive_the_ensemble_response</code><span aria-hidden="true"> · </span><code>first_order_ensemble_response_retains_the_classical_generator_residual</code><span aria-hidden="true"> · </span><code>first_order_ensemble_response_retains_the_quantum_generator_residual</code><span aria-hidden="true"> · </span><code>switched_density_readouts_derive_both_abel_admittances</code><span aria-hidden="true"> · </span><code>the_finite_steady_calibration_predicts_both_actual_fixed_time_density_means</code><span aria-hidden="true"> · </span><code>the_real_harmonic_force_has_the_real_part_of_the_fixed_time_density_response</code><span aria-hidden="true"> · </span><code>a_density_derived_nonzero_mean_supplies_the_actual_retarded_kernel_witness</code><span aria-hidden="true"> · </span><code>first_order_response_and_steady_readouts_establish_finite_linear_response</code><span aria-hidden="true"> · </span><code>weak_hamiltonian_perturbation_yields_exact_ensemble_response</code><span aria-hidden="true"> · </span><code>linear_response_calculation_retains_equations_two_eight_through_ten</code><span aria-hidden="true"> · </span><code>established_linear_response_realizes_retarded_after_effect</code><span aria-hidden="true"> · </span><code>operational_assessment_retains_continuous_particular_observation</code><span aria-hidden="true"> · </span><code>ensemble_formula_and_operational_bridge_remain_distinct</code><span aria-hidden="true"> · </span><code>the_removed_density_readout_identifies_the_canonical_relaxation</code><span aria-hidden="true"> · </span><code>the_prepared_density_derives_the_reported_relaxation_function</code><span aria-hidden="true"> · </span><code>the_same_response_gain_derives_both_relaxation_admittance_formulas</code><span aria-hidden="true"> · </span><code>canonical_relaxation_establishes_relaxation_function</code><span aria-hidden="true"> · </span><code>canonical_relaxation_retains_the_actual_invariant_subtracted_time_function</code><span aria-hidden="true"> · </span><code>canonical_relaxation_has_the_actual_isolated_static_gain</code><span aria-hidden="true"> · </span><code>static_limit_calculation_separates_static_and_isothermal_response</code><span aria-hidden="true"> · </span><code>static_response_difference_is_actual_invariant_covariance</code><span aria-hidden="true"> · </span><code>static_response_equality_requires_exact_invariant_factorization</code><span aria-hidden="true"> · </span><code>static_response_uses_a_normalized_canonical_state</code><span aria-hidden="true"> · </span><code>static_frequency_response_uses_nonzero_internal_gaps</code><span aria-hidden="true"> · </span><code>equilibrium_correlation_calculation_yields_transport_relation</code><span aria-hidden="true"> · </span><code>correlation_transport_route_retains_canonical_band_fdt</code><span aria-hidden="true"> · </span><code>correlation_transport_route_derives_the_operator_canonical_derivative</code><span aria-hidden="true"> · </span><code>full_correlation_calculation_supplies_transport_calculation</code><span aria-hidden="true"> · </span><code>equilibrium_correlation_calculation_yields_response_relation</code><span aria-hidden="true"> · </span><code>correlation_inputs_make_classical_recovery_route_applicable</code><span aria-hidden="true"> · </span><code>kubo_correlation_limit_realizes_controlled_classical_recovery</code><span aria-hidden="true"> · </span><code>linear_response_transport_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>linear_response_transport_model_retains_all_physical_indices</code><span aria-hidden="true"> · </span><code>kubo_inputs_make_shared_linear_response_transport_route_applicable</code><span aria-hidden="true"> · </span><code>kubo_routes_realize_equilibrium_transport_derivational_reduction</code><span aria-hidden="true"> · </span><code>kubo_source_inputs_realize_equilibrium_transport_derivational_reduction</code><span aria-hidden="true"> · </span><code>kubo_source_inputs_realize_source_equilibrium_transport_derivational_reduction</code><span aria-hidden="true"> · </span><code>kubo_source_inputs_realize_structural_linear_response_transport_explanation</code><span aria-hidden="true"> · </span><code>kubo_source_derivation_makes_shared_linear_response_transport_route_applicable</code><span aria-hidden="true"> · </span><code>kubo_source_inputs_realize_source_structural_linear_response_transport_explanation</code><span aria-hidden="true"> · </span><code>kubo_routes_realize_shared_linear_response_transport</code><span aria-hidden="true"> · </span><code>kubo_routes_exhibit_nonvacuous_shared_linear_response_transport</code><span aria-hidden="true"> · </span><code>kubo_shared_transport_realizes_retarded_after_effect</code><span aria-hidden="true"> · </span><code>kubo_response_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>kubo_route_establishes_theory_model_grounded_transport</code><span aria-hidden="true"> · </span><code>grounded_kubo_transport_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>magnetic_and_conduction_applications_retain_exact_abstract_formulas</code><span aria-hidden="true"> · </span><code>time_reversal_calculation_yields_field_reversed_reciprocity</code><span aria-hidden="true"> · </span><code>equilibrium_noise_dissipation_model_retains_exact_paper_semantics</code><span aria-hidden="true"> · </span><code>kubo_inputs_make_shared_noise_dissipation_route_applicable</code><span aria-hidden="true"> · </span><code>kubo_section_seven_inputs_make_shared_noise_dissipation_route_applicable</code><span aria-hidden="true"> · </span><code>kubo_source_inputs_realize_structural_noise_dissipation_explanation</code><span aria-hidden="true"> · </span><code>kubo_section_seven_inputs_realize_source_structural_noise_dissipation_explanation</code><span aria-hidden="true"> · </span><code>correlation_response_retains_pre_limit_transport_conclusion</code><span aria-hidden="true"> · </span><code>kubo_conductivity_inputs_realize_response_noise_compatibility</code><span aria-hidden="true"> · </span><code>kubo_conductivity_inputs_realize_response_noise_handoff_derivation</code><span aria-hidden="true"> · </span><code>kubo_response_and_conductivity_inputs_realize_source_sensitive_noise_composition</code><span aria-hidden="true"> · </span><code>source_sensitive_kubo_response_noise_composition_retains_exact_formula_and_symmetrized_spectrum</code><span aria-hidden="true"> · </span><code>kubo_conductivity_realizes_shared_noise_dissipation</code><span aria-hidden="true"> · </span><code>kubo_conductivity_realizes_structural_noise_dissipation_explanation</code><span aria-hidden="true"> · </span><code>kubo_route_exhibits_nonvacuous_shared_noise_dissipation</code><span aria-hidden="true"> · </span><code>shared_relation_retains_symmetrized_current_correlation_spectrum</code><span aria-hidden="true"> · </span><code>kubo_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>kubo_route_establishes_theory_model_grounded_noise_dissipation</code><span aria-hidden="true"> · </span><code>grounded_kubo_relation_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>conductivity_correlation_calculation_establishes_kubo_fdt</code><span aria-hidden="true"> · </span><code>conductivity_fdt_conclusion_retains_current_correlation_trace_formula</code><span aria-hidden="true"> · </span><code>conductivity_fdt_conclusion_retains_current_correlation_spectrum_transform_formula</code><span aria-hidden="true"> · </span><code>conductivity_fdt_conclusion_retains_theorem_five_formula</code><span aria-hidden="true"> · </span><code>conductivity_fdt_conclusion_realizes_shared_noise_dissipation</code><span aria-hidden="true"> · </span><code>exact_admittance_formulas_yield_scoped_sum_rules</code><span aria-hidden="true"> · </span><code>conductivity_correlation_yields_einstein_relations</code><span aria-hidden="true"> · </span><code>weak_linear_response_setup_does_not_perform_the_calculation</code><span aria-hidden="true"> · </span><code>exact_ensemble_response_does_not_supply_operational_observation</code><span aria-hidden="true"> · </span><code>macroscopic_identification_does_not_supply_continuous_particular_observation</code><span aria-hidden="true"> · </span><code>canonical_equilibrium_does_not_identify_static_and_isothermal_values</code><span aria-hidden="true"> · </span><code>no_zero_gap_atom_does_not_mean_zero_static_admittance</code><span aria-hidden="true"> · </span><code>kernel_limit_calculation_does_not_by_itself_establish_classical_recovery</code><span aria-hidden="true"> · </span><code>exact_abstract_formula_does_not_justify_transport_equation</code><span aria-hidden="true"> · </span><code>relation_at_one_frequency_does_not_establish_the_full_sector</code><span aria-hidden="true"> · </span><code>named_current_spectrum_does_not_supply_current_trace_formula</code><span aria-hidden="true"> · </span><code>current_trace_does_not_supply_spectrum_transform_formula</code><span aria-hidden="true"> · </span><code>typed_correlation_prediction_does_not_supply_theorem_five_formula</code><span aria-hidden="true"> · </span><code>a_full_frequency_rule_does_not_transfer_unchanged_to_one_band</code><span aria-hidden="true"> · </span><code>the_simple_einstein_relation_does_not_supply_the_interacting_relation</code><span aria-hidden="true"> · </span><code>field_reciprocity_does_not_supply_frequency_parity</code><span aria-hidden="true"> · </span><code>canonical_self_spectrum_rejects_the_literal_mixed_sign_reading</code><span aria-hidden="true"> · </span><code>the_energy_basis_density_is_the_same_canonical_probability</code><span aria-hidden="true"> · </span><code>the_diagonal_operator_mean_is_the_actual_population_mean</code><span aria-hidden="true"> · </span><code>diagonal_response_pairs_retain_only_same_state_population_weights</code><span aria-hidden="true"> · </span><code>diagonal_invariant_pairs_retain_the_same_population_weights</code><span aria-hidden="true"> · </span><code>the_diagonal_canonical_band_is_beta_times_the_actual_cross_moment</code><span aria-hidden="true"> · </span><code>the_diagonal_invariant_weight_is_the_actual_cross_moment</code><span aria-hidden="true"> · </span><code>a_positive_temperature_finite_preparation_is_admissible</code><span aria-hidden="true"> · </span><code>diagonal_isolated_static_response_vanishes_without_changing_populations</code><span aria-hidden="true"> · </span><code>diagonal_isothermal_response_is_the_actual_canonical_covariance</code><span aria-hidden="true"> · </span><code>isothermal_admittance_is_the_actual_normalized_preparation_derivative</code><span aria-hidden="true"> · </span><code>the_isothermal_coefficient_controls_a_local_preparation_prediction</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (15)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>first_order_time_domain_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>linear_response_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>source_inputs_expose_equations_two_eight_through_ten</code><span aria-hidden="true"> · </span><code>operational_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>canonical_relaxation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>relaxation_and_static_limits_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>correlation_response_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>magnetic_and_conduction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>field_reversed_reciprocity_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>fluctuation_dissipation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>sum_rules_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>einstein_relations_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (19)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>local_setup_steps_do_not_claim_unearned_predecessors</code><span aria-hidden="true"> · </span><code>response_relaxation_and_correlation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>after_effect_formula_claim_depends_on_source_calculation</code><span aria-hidden="true"> · </span><code>the_time_domain_response_does_not_inherit_the_finite_periodic_calibration</code><span aria-hidden="true"> · </span><code>application_reciprocity_and_fdt_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>sum_rule_and_einstein_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>dependent_steps_name_inherited_outputs</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>operational_result_retains_open_obligation</code><span aria-hidden="true"> · </span><code>static_result_retains_controlled_bath_qualification</code><span aria-hidden="true"> · </span><code>correlation_route_uses_canonical_relaxation_without_static_limit_branch</code><span aria-hidden="true"> · </span><code>correlation_result_retains_operational_qualification</code><span aria-hidden="true"> · </span><code>correlation_result_retains_limit_calculation_and_bridge</code><span aria-hidden="true"> · </span><code>einstein_result_retains_classical_limit_scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (33)</h3>
+            <p class="identifier-run"><code>linearResponseSetup</code><span aria-hidden="true"> · </span><code>densityResponseCalculation</code><span aria-hidden="true"> · </span><code>firstOrderEnsembleResponse</code><span aria-hidden="true"> · </span><code>linearResponseCalculation</code><span aria-hidden="true"> · </span><code>afterEffectFormula</code><span aria-hidden="true"> · </span><code>establishedLinearResponse</code><span aria-hidden="true"> · </span><code>operationalAssessment</code><span aria-hidden="true"> · </span><code>operationalScopeConclusion</code><span aria-hidden="true"> · </span><code>relaxationSetup</code><span aria-hidden="true"> · </span><code>relaxationCalculation</code><span aria-hidden="true"> · </span><code>canonicalRelaxationConclusion</code><span aria-hidden="true"> · </span><code>staticResponseCalculation</code><span aria-hidden="true"> · </span><code>staticEqualityBridge</code><span aria-hidden="true"> · </span><code>staticResponseConclusion</code><span aria-hidden="true"> · </span><code>correlationSetup</code><span aria-hidden="true"> · </span><code>correlationCalculation</code><span aria-hidden="true"> · </span><code>classicalCorrelationLimitBridge</code><span aria-hidden="true"> · </span><code>correlationResponseConclusion</code><span aria-hidden="true"> · </span><code>applicationSetup</code><span aria-hidden="true"> · </span><code>applicationCalculation</code><span aria-hidden="true"> · </span><code>exactApplicationConclusion</code><span aria-hidden="true"> · </span><code>reciprocitySetup</code><span aria-hidden="true"> · </span><code>reciprocityCalculation</code><span aria-hidden="true"> · </span><code>reciprocityConclusion</code><span aria-hidden="true"> · </span><code>conductivityFDTSetup</code><span aria-hidden="true"> · </span><code>conductivityFDTCalculation</code><span aria-hidden="true"> · </span><code>conductivityFDTConclusion</code><span aria-hidden="true"> · </span><code>sharedNoiseDissipation</code><span aria-hidden="true"> · </span><code>sumRuleCalculation</code><span aria-hidden="true"> · </span><code>sumRuleConclusion</code><span aria-hidden="true"> · </span><code>einsteinSetup</code><span aria-hidden="true"> · </span><code>einsteinCalculation</code><span aria-hidden="true"> · </span><code>einsteinConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (33)</h3>
+            <p class="identifier-run"><code>responseSetup</code><span aria-hidden="true"> · </span><code>densityResponseCalculation</code><span aria-hidden="true"> · </span><code>firstOrderResponseResult</code><span aria-hidden="true"> · </span><code>responseCalculation</code><span aria-hidden="true"> · </span><code>afterEffectFormula</code><span aria-hidden="true"> · </span><code>responseResult</code><span aria-hidden="true"> · </span><code>operationalAssessment</code><span aria-hidden="true"> · </span><code>operationalResult</code><span aria-hidden="true"> · </span><code>relaxationSetup</code><span aria-hidden="true"> · </span><code>relaxationCalculation</code><span aria-hidden="true"> · </span><code>relaxationResult</code><span aria-hidden="true"> · </span><code>staticCalculation</code><span aria-hidden="true"> · </span><code>staticEqualityBridge</code><span aria-hidden="true"> · </span><code>staticResult</code><span aria-hidden="true"> · </span><code>correlationSetup</code><span aria-hidden="true"> · </span><code>correlationCalculation</code><span aria-hidden="true"> · </span><code>classicalLimitBridge</code><span aria-hidden="true"> · </span><code>correlationResult</code><span aria-hidden="true"> · </span><code>applicationSetup</code><span aria-hidden="true"> · </span><code>applicationCalculation</code><span aria-hidden="true"> · </span><code>applicationResult</code><span aria-hidden="true"> · </span><code>reciprocitySetup</code><span aria-hidden="true"> · </span><code>reciprocityCalculation</code><span aria-hidden="true"> · </span><code>reciprocityResult</code><span aria-hidden="true"> · </span><code>fdtSetup</code><span aria-hidden="true"> · </span><code>fdtCalculation</code><span aria-hidden="true"> · </span><code>fdtResult</code><span aria-hidden="true"> · </span><code>sharedFDTResult</code><span aria-hidden="true"> · </span><code>sumRuleCalculation</code><span aria-hidden="true"> · </span><code>sumRuleResult</code><span aria-hidden="true"> · </span><code>einsteinSetup</code><span aria-hidden="true"> · </span><code>einsteinCalculation</code><span aria-hidden="true"> · </span><code>einsteinResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (33)</h3>
+            <p class="identifier-run"><code>stateResponseSetup</code><span aria-hidden="true"> · </span><code>supplyDensityResponseCalculation</code><span aria-hidden="true"> · </span><code>deriveFirstOrderResponse</code><span aria-hidden="true"> · </span><code>supplyResponseCalculation</code><span aria-hidden="true"> · </span><code>retainAfterEffectFormula</code><span aria-hidden="true"> · </span><code>deriveResponseResult</code><span aria-hidden="true"> · </span><code>stateOperationalAssessment</code><span aria-hidden="true"> · </span><code>deriveOperationalResult</code><span aria-hidden="true"> · </span><code>stateRelaxationSetup</code><span aria-hidden="true"> · </span><code>supplyRelaxationCalculation</code><span aria-hidden="true"> · </span><code>deriveRelaxationResult</code><span aria-hidden="true"> · </span><code>supplyStaticCalculation</code><span aria-hidden="true"> · </span><code>supplyStaticEqualityBridge</code><span aria-hidden="true"> · </span><code>deriveStaticResult</code><span aria-hidden="true"> · </span><code>stateCorrelationSetup</code><span aria-hidden="true"> · </span><code>supplyCorrelationCalculation</code><span aria-hidden="true"> · </span><code>supplyClassicalLimitBridge</code><span aria-hidden="true"> · </span><code>deriveCorrelationResult</code><span aria-hidden="true"> · </span><code>stateApplicationSetup</code><span aria-hidden="true"> · </span><code>supplyApplicationCalculation</code><span aria-hidden="true"> · </span><code>deriveApplicationResult</code><span aria-hidden="true"> · </span><code>stateReciprocitySetup</code><span aria-hidden="true"> · </span><code>supplyReciprocityCalculation</code><span aria-hidden="true"> · </span><code>deriveReciprocityResult</code><span aria-hidden="true"> · </span><code>stateFDTSetup</code><span aria-hidden="true"> · </span><code>supplyFDTCalculation</code><span aria-hidden="true"> · </span><code>deriveFDTResult</code><span aria-hidden="true"> · </span><code>realizeSharedFDT</code><span aria-hidden="true"> · </span><code>supplySumRuleCalculation</code><span aria-hidden="true"> · </span><code>deriveSumRuleResult</code><span aria-hidden="true"> · </span><code>stateEinsteinSetup</code><span aria-hidden="true"> · </span><code>supplyEinsteinCalculation</code><span aria-hidden="true"> · </span><code>deriveEinsteinResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (11)</h3>
+            <p class="identifier-run"><code>firstOrderTimeDomain</code><span aria-hidden="true"> · </span><code>linearResponse</code><span aria-hidden="true"> · </span><code>operationalScope</code><span aria-hidden="true"> · </span><code>canonicalRelaxation</code><span aria-hidden="true"> · </span><code>relaxationAndStaticLimits</code><span aria-hidden="true"> · </span><code>correlationResponse</code><span aria-hidden="true"> · </span><code>magneticAndConduction</code><span aria-hidden="true"> · </span><code>fieldReversedReciprocity</code><span aria-hidden="true"> · </span><code>fluctuationDissipation</code><span aria-hidden="true"> · </span><code>sumRules</code><span aria-hidden="true"> · </span><code>einsteinRelations</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (11)</h3>
+            <p class="identifier-run"><code>retardedDensityEvolution</code><span aria-hidden="true"> · </span><code>weakHamiltonianPerturbation</code><span aria-hidden="true"> · </span><code>ensembleOperationalQualification</code><span aria-hidden="true"> · </span><code>canonicalRelaxationFunction</code><span aria-hidden="true"> · </span><code>staticBathLimit</code><span aria-hidden="true"> · </span><code>equilibriumCorrelationRepresentation</code><span aria-hidden="true"> · </span><code>exactMagneticAndElectricalApplication</code><span aria-hidden="true"> · </span><code>timeReversalAndFieldReversal</code><span aria-hidden="true"> · </span><code>currentCorrelationFluctuationDissipation</code><span aria-hidden="true"> · </span><code>fullFrequencyMomentRelations</code><span aria-hidden="true"> · </span><code>diffusionConductivityRelations</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="canonical-preparation" class="appendix-section">
+      <h2>Isothermal response from actual populations</h2>
+      <p><code>the_isothermal_coefficient_controls_a_local_preparation_prediction</code> turns the same derivative into the paradigm's <code>ControlledApproximation</code>. For each fixed ensemble, coupling, observable, and positive tolerance, some positive field radius gives absolute error at most <code>tolerance*radius</code>; the underlying remainder is at most <code>tolerance*|h|</code>.</p>
+      <p>The radius is model-dependent, not a numerical cutoff or a uniform thermodynamic-limit bound. In the independent four-state consumer, tripling the coupling divides the controlled window by three and moves the same exact finite bias to field <code>log(2)/6</code>. No noncommuting expansion, bath evolution, or quadratic error constant follows from this finite commuting result.</p>
+      <p>For Kubo's pp. 576-577, equations (3.15)-(3.17) and (3.21)-(3.22), the finite diagonal specialization now identifies the existing spectral isothermal admittance with the derivative of a normalized field-biased ensemble. Energy-basis densities, operator means, and pair integrals use the same computed populations.</p>
+      <p><code>isothermal_admittance_is_the_actual_normalized_preparation_derivative</code> retains positive temperature, normalizability, integrability, and actual normalized probabilities. It separately gives zero isolated admittance in the diagonal sector. This does not equate changing equilibrium populations with isolated evolution.</p>
+      <p>An independent nonuniform four-state client at inverse temperature two obtains susceptibility <code>2/3</code>, invariant under adding seven to the measured observable. A different centered orthogonal observable has zero derivative but mean <code>2/13</code> at field <code>log(2)/2</code>. No paper or production diagnostic is imported.</p>
+      <p>This finite commuting bridge does not establish bath equilibration, the noncommuting Gibbs expansion, or continuum static limits. Existing source routes are unchanged.</p>
+    </section>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="firstOrderTimeDomain">
+        <h3 data-route-field="identifier"><code>firstOrderTimeDomain</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>retardedDensityEvolution</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateResponseSetup</code>, <code>supplyDensityResponseCalculation</code>, <code>deriveFirstOrderResponse</code>, <code>retainAfterEffectFormula</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>firstOrderResponseResult</code>, <code>afterEffectFormula</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="linearResponse">
+        <h3 data-route-field="identifier"><code>linearResponse</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>weakHamiltonianPerturbation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>firstOrderTimeDomain</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyResponseCalculation</code>, <code>deriveResponseResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>responseResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="operationalScope">
+        <h3 data-route-field="identifier"><code>operationalScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>ensembleOperationalQualification</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>linearResponse</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateOperationalAssessment</code>, <code>deriveOperationalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>operationalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="canonicalRelaxation">
+        <h3 data-route-field="identifier"><code>canonicalRelaxation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>canonicalRelaxationFunction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>linearResponse</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRelaxationSetup</code>, <code>supplyRelaxationCalculation</code>, <code>deriveRelaxationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>relaxationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="relaxationAndStaticLimits">
+        <h3 data-route-field="identifier"><code>relaxationAndStaticLimits</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>staticBathLimit</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>canonicalRelaxation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyStaticCalculation</code>, <code>supplyStaticEqualityBridge</code>, <code>deriveStaticResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>staticResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="correlationResponse">
+        <h3 data-route-field="identifier"><code>correlationResponse</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>equilibriumCorrelationRepresentation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>canonicalRelaxation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCorrelationSetup</code>, <code>supplyCorrelationCalculation</code>, <code>supplyClassicalLimitBridge</code>, <code>deriveCorrelationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>correlationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="magneticAndConduction">
+        <h3 data-route-field="identifier"><code>magneticAndConduction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactMagneticAndElectricalApplication</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>correlationResponse</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateApplicationSetup</code>, <code>supplyApplicationCalculation</code>, <code>deriveApplicationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>applicationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="fieldReversedReciprocity">
+        <h3 data-route-field="identifier"><code>fieldReversedReciprocity</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>timeReversalAndFieldReversal</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>magneticAndConduction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateReciprocitySetup</code>, <code>supplyReciprocityCalculation</code>, <code>deriveReciprocityResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>reciprocityResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="fluctuationDissipation">
+        <h3 data-route-field="identifier"><code>fluctuationDissipation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>currentCorrelationFluctuationDissipation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>magneticAndConduction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFDTSetup</code>, <code>supplyFDTCalculation</code>, <code>deriveFDTResult</code>, <code>realizeSharedFDT</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>fdtResult</code>, <code>sharedFDTResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="sumRules">
+        <h3 data-route-field="identifier"><code>sumRules</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>fullFrequencyMomentRelations</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>magneticAndConduction</code>, <code>fluctuationDissipation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplySumRuleCalculation</code>, <code>deriveSumRuleResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>sumRuleResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="einsteinRelations">
+        <h3 data-route-field="identifier"><code>einsteinRelations</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>diffusionConductivityRelations</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>fluctuationDissipation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateEinsteinSetup</code>, <code>supplyEinsteinCalculation</code>, <code>deriveEinsteinResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>einsteinResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> Eleven routes and thirty-three claims retain the first-order density response, its separate finite-periodic calibration, the unresolved observation bridge, canonical relaxation, isolated/isothermal static distinctions, and equilibrium correlations. A common operator representation derives the canonical spectral response with separate evolution probes and trace domains. Exact applications, reciprocity, conductivity FDT, sum rules, and Einstein branches preserve their additional inputs. Two grounded shared models and forty-four independent fidelity boundaries test the logical scope; general unbounded-operator and empirical realizations remain open.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Kubo1957.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Kubo1957/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Kubo1957/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-response-setup","label":"Setup: weak Hamiltonian response","terms":["weak Hamiltonian response setup","weak Hamiltonian perturbation","weak-response setup","linear approximation"]},
+      {"target":"concept-ensemble","label":"Result: ensemble response","terms":["established ensemble response","exact ensemble response","classical and quantum response functions","superposition of after-effects"]},
+      {"target":"concept-retarded","label":"Causality: retarded after-effect","terms":["retarded after-effect","retarded response","past-supported kernel","temporal support","response witness","source time is no later"]},
+      {"target":"concept-operational","label":"Open: observation bridge","terms":["operational observation bridge","operational bridge","continuous observation","particular macroscopic system","observed macroscopic variation","optical readout bridge","exact observation condition"]},
+      {"target":"concept-static","label":"Statics: isolated versus isothermal","terms":["static-response distinction","isolated static and isothermal admittance","isolated static admittance","isothermal admittance","static admittances"]},
+      {"target":"concept-bath","label":"Condition: ergodic bath","terms":["ergodic bath bridge","bath large relative to the observed sector","Markov bath approximation","combined system"]},
+      {"target":"concept-correlation","label":"Representation: equilibrium correlation","terms":["equilibrium correlation response","symmetrized equilibrium correlation","quantum oscillator factor","classical correlation limit","stationary fluctuation"]},
+      {"target":"concept-applications","label":"Application: exact tensors","terms":["exact abstract applications","exact abstract formula","magnetic susceptibility","electrical conductivity","transport equation"]},
+      {"target":"concept-reciprocity","label":"Symmetry: field reversal","terms":["field-reversed reciprocity","time reversal","frequency parity","magnetic-field parity"]},
+      {"target":"concept-fdt","label":"Main result: fluctuation–dissipation","terms":["conductivity fluctuation–dissipation","fluctuation–dissipation theorem","fluctuation–dissipation result","current correlation","Nyquist current noise"]},
+      {"target":"concept-frequency","label":"Scope: frequency sector","terms":["selected frequency sector","frequency-scoped","throughout the selected sector","every frequency"]},
+      {"target":"concept-sum","label":"Extension: sum rules","terms":["scoped sum rules","full-frequency sum rules","full-spectrum sum rule","one-band projection","antisymmetric sum rules"]},
+      {"target":"concept-einstein","label":"Extension: Einstein relations","terms":["Einstein-relation branch","Einstein relations","simple Einstein relation","interacting Einstein relation","diffusion–conductivity"]},
+      {"target":"concept-shared-transport","label":"Shared semantics: response transport","terms":["shared linear-response transport model","linear-response transport","response-kernel-to-transport","shared transport"]},
+      {"target":"concept-shared-noise","label":"Shared semantics: noise and dissipation","terms":["shared noise–dissipation model","equilibrium noise–dissipation","noise versus dissipation","shared equilibrium noise"]},
+      {"target":"eq-response-setup","label":"Equation 1: response setup","terms":["Hamiltonian force term","selected response observable"]},
+      {"target":"eq-response-result","label":"Equation 2: ensemble output","terms":["represented response value","periodic admittance"]},
+      {"target":"eq-operational-bridge","label":"Equation 3: interpretive boundary","terms":["exact ensemble dynamics","higher-order response","gradient transport"]},
+      {"target":"eq-static-separation","label":"Equation 4: static values","terms":["perturbation removed","relaxation function"]},
+      {"target":"eq-bath-bridge","label":"Equation 5: conditional equality","terms":["observed quantities ergodic","conditional bridge"]},
+      {"target":"eq-correlation-response","label":"Equation 6: correlation representation","terms":["centered observables","relaxation–correlation relation"]},
+      {"target":"eq-applications","label":"Equation 7: susceptibility and conductivity","terms":["magnetic field perturbs moment","electric force perturbs charge position"]},
+      {"target":"eq-reciprocity","label":"Equation 8: parity and reciprocity","terms":["real part even","imaginary part odd","symmetric response","antisymmetric response"]},
+      {"target":"eq-fdt-setup","label":"Equation 9: conducting setup","terms":["valid equilibrium conductor","linear dissipation","spontaneous current fluctuation"]},
+      {"target":"eq-fdt-relation","label":"Equation 10: noise–conductivity equality","terms":["correlation prediction from conductivity","paper-encoded predictor","represented current correlation"]},
+      {"target":"eq-fdt-qualifications","label":"Equation 11: FDT qualifications","terms":["symmetric static conductivity","antisymmetric quantum kernel"]},
+      {"target":"eq-sum-rules","label":"Equation 12: full-spectrum moments","terms":["independent of interaction","independent of temperature","independent of statistics"]},
+      {"target":"eq-einstein","label":"Equation 13: diffusion relations","terms":["independent-particle classical limit","decaying velocity correlation","interacting density fluctuation"]},
+      {"target":"eq-shared-transport","label":"Equation 14: grounded transport","terms":["operationally interpreted equilibrium system","exact linear-response theory"]},
+      {"target":"eq-shared-noise","label":"Equation 15: grounded noise relation","terms":["selected equilibrium conductor","represented dissipation","represented noise"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

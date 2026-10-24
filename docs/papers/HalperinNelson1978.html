@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Halperin and Nelson's theory of two-dimensional melting.">
+  <title>Theory of Two-Dimensional Melting — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 074</span></div>
+      <p class="kicker">Formal reconstruction · Defect unbinding and two-stage melting</p>
+      <h1>Theory of Two-Dimensional Melting</h1>
+      <p class="subtitle">Bound dislocations, perturbative recursion flow, an orientational liquid crystal, critical asymptotics, disclination unbinding, periodic-substrate alternatives, and the explicitly nonexclusive scope of the mechanism</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> B. I. Halperin and David R. Nelson</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.HalperinNelson1978</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">A triangular two-dimensional solid on a smooth substrate has bound dislocation pairs, algebraic translational correlations, true long-range sixfold orientational order, and renormalized nonzero elasticity. Recursion relations calculated through quadratic order in dislocation fugacity flow to bound defects at low temperature and to large fugacity with vanishing elastic coupling above melting. An explicit interpretation bridge turns that instability into free dislocations, exponentially decaying translational order, finite Bragg-point structure factor, vanishing long-wavelength Lamé coefficients, and an orientational liquid crystal with algebraic sixfold order. The recursion analysis separately supplies the critical coupling 16π, essential correlation-length divergence, only an essential specific-heat singularity, finite limiting elastic constants, and a universal elastic relation. A second calculated transition unbinds disclinations and produces an isotropic fluid; its superfluid universality class and quarter orientational exponent remain author expectations. A weak commensurate substrate introduces epitaxial and floating solids with direct and dual transitions, while the transition away from the dual point remains unknown. The whole construction is perturbative in dislocation fugacity and does not rule out first-order melting or premature disclination unbinding.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">6 routes · 19 semantic claims · smooth solid → dislocation unbinding · 3 downstream branches for critical behavior, orientational melting, and periodic-substrate competition · final scope route depending on all branches · 1 shared defect-unbinding realization with explicit theory/world grounding · 24 physically inhabited boundaries</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formalization begins with continuum elasticity for a triangular solid on a smooth substrate. A supplied calculation decomposes displacement into phonon and defect parts, separates the elastic Hamiltonian, assigns lattice Burgers vectors with vector neutrality, and establishes the low-temperature correlations and bound-dislocation structure.</p>
+        <p>The melting route then combines perturbative recursion flow with a separate physical bridge. The recursion is calculated only through quadratic fugacity order. Its high-temperature flow sends dislocation fugacity large and elastic coupling to zero; the bridge interprets those flows as defect-pair unbinding and the loss of translational rigidity, leaving an orientational liquid crystal.</p>
+        <p>Three routes branch from this result. Critical recursion analysis yields essential rather than ordinary power-law singular behavior and a universal elastic relation. An orientational calculation lets disclinations unbind into an isotropic fluid, while keeping the claimed universality class and quarter exponent as expectations. A periodic substrate produces locked epitaxial and intermediate floating solids, with an unresolved transition away from the dual point.</p>
+        <p>The final route does not declare the theory exclusive. It retains perturbative validity and self-consistency together with open first-order and premature-disclination alternatives and the fact that the Letter defers detailed derivation.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every physical assertion, dependency, and qualifier below comes only from <code>HalperinNelson1978.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Lean retains equations (3)-(5), the following <i>K</i><sup>-1</sup> relation, the exact critical value <i>K</i><sub>c</sub> = 16π, and equation (7) through <code>HalperinNelsonFormulaReadout</code>. The modified Bessel functions have genuine angular-integral definitions with proved positivity, while the solid-side limit remains explicit mathematics. Equation (6), whose exponent is printed as 0.44817..., remains bounded and approximate rather than an invented exact decimal equality.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#solid">2 · Smooth solid</a><a href="#unbinding">3 · Dislocation melting</a><a href="#critical">4 · Critical behavior</a><a href="#orientational">5 · Second transition</a><a href="#substrate">6 · Periodic substrate</a><a href="#scope">7 · Scope</a><a href="#shared">8 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>One defect-unbinding route opens three branches, and all three feed the scope assessment</h2></div>
+        <p class="lead dropcap">The smooth-solid route is independent. Dislocation unbinding depends on it. Critical behavior and the orientational phase each depend on dislocation unbinding; the periodic-substrate route depends directly on both the smooth solid and unbinding. The final scope route requires all three downstream branches and preserves open alternatives rather than changing the main physical conclusion.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy"><strong>Smooth triangular solid</strong><span>elastic decomposition · bound dislocations · algebraic translation · long-range sixfold order</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ perturbative flow + interpretation bridge</div>
+          <div class="route-node primary"><strong>Dislocation unbinding</strong><span>large fugacity · zero elastic coupling · free defects · orientational liquid crystal</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ three downstream analyses</div>
+          <div class="route-independent"><div class="route-node extension"><strong>Critical behavior</strong><span>16π coupling · essential singularities · universal elastic relation</span></div><div class="route-node extension"><strong>Orientational transition</strong><span>disclination unbinding · isotropic fluid · separate expectations</span></div></div>
+          <div class="route-node extension"><strong>Periodic substrate</strong><span>epitaxial and floating solids · direct and dual transitions · unresolved away from duality</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ all branches</div>
+          <div class="route-node warning"><strong>Perturbative scope and alternatives</strong><span>stable and self-consistent in regime · not exclusive · first order and premature disclinations remain possible</span></div>
+          <figcaption id="route-caption">Figure 1. Direct route dependencies. The source map names the dislocation-unbinding result—not the later scope conjunction—as the paper’s main conclusion.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Qualification</th></tr></thead><tbody>
+          <tr><td>Elastic setup to smooth-solid correlations</td><td><span class="status deferred">deferred calculation</span></td><td>The continuum decomposition and defect constraints are supplied outputs.</td></tr>
+          <tr><td>Recursion relations for dislocations</td><td><span class="status approximation">controlled approximation</span></td><td>Calculated through quadratic order in fugacity.</td></tr>
+          <tr><td>Large fugacity and zero stiffness to unbinding</td><td><span class="status interpretation">interpretive bridge</span></td><td>The RG flow and its physical phase interpretation are represented separately.</td></tr>
+          <tr><td>Critical asymptotics</td><td><span class="status deferred">deferred calculation</span></td><td>All five critical outputs are explicit hypotheses.</td></tr>
+          <tr><td>Disclination unbinding to isotropic phase</td><td><span class="status deferred">deferred calculation</span></td><td>The transition is calculated; its universality class and quarter exponent are expectations.</td></tr>
+          <tr><td>Periodic-substrate phase competition</td><td><span class="status approximation">controlled approximation</span></td><td>The nature of one transition away from the dual point is explicitly unestablished.</td></tr>
+          <tr><td>Exclusivity of the melting mechanism</td><td><span class="status open">open alternatives</span></td><td>First-order melting and premature disclination unbinding are not ruled out.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="solid">
+        <div class="section-head"><span class="section-number">02</span><h2>Bound dislocations renormalize the solid without destroying its long-wavelength order</h2></div>
+        <p class="lead">The selected regime is a valid triangular two-dimensional solid on a smooth substrate with nonzero long-wavelength elastic constants. Displacement separates into phonon and defect parts, the elastic Hamiltonian separates accordingly, each dislocation carries a lattice Burgers vector, and the total vector charge is neutral.</p>
+
+        <p>The inhabited source lattice has e_1=(1,0), e_2=(1/2,sqrt(3)/2), e_1 dot e_2=1/2, integer Burgers charges (1,0) and (-1,0), and sum b=0. Its positive core energy E_c=log(10) gives y=exp[-E_c/(k_B T)]=1/10; global neutrality alone does not require dislocations to stay bound.</p>
+
+        <div class="equation" id="eq-solid">
+          bound neutral dislocation pairs + nonzero bare long-wavelength elasticity
+          → renormalized elastic constants,
+          <br>
+          algebraic translational decay + true long-range sixfold orientational order.
+          <span class="condition">smooth substrate and low-temperature validity regime</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Smooth-solid theorem</span><span class="status paper-derivation">setup + supplied elastic calculation</span></div><p>The theorem retains all eight calculation outputs: both forms of order, bound pairs, elastic renormalization, displacement and Hamiltonian decomposition, Burgers-vector character, and vector neutrality.</p><span class="source-anchor"><code>bound_dislocations_yield_the_smooth_solid_long_wavelength_structure</code> · PRL pp. 121–122</span></div>
+      </section>
+
+      <section id="unbinding">
+        <div class="section-head"><span class="section-number">03</span><h2>Dislocation unbinding removes translational rigidity but leaves algebraic orientational order</h2></div>
+        <p class="lead">The recursion calculation is explicitly truncated at quadratic order in dislocation fugacity. At low temperature the fugacity flows to zero. Above melting it flows large while the elastic coupling flows to zero. A separate bridge interprets those two high-temperature flows.</p>
+
+        <p>The retained formula readout keeps the paper's two inverse-elastic flows distinct from the fugacity flow. It also retains the unnumbered definition of <i>K</i><sup>-1</sup> following equation (5); the flow claim is therefore more than the name “recursion calculated.”</p>
+
+        <div class="equation" id="eq-recursion">
+          d μ̄<sup>-1</sup>/d<i>l</i> = 3π<i>y</i><sup>2</sup> e<sup>-<i>K</i>/(8π)</sup> <i>I</i><sub>0</sub>(<i>K</i>/(8π)),
+          <br>
+          d [μ̄ + λ̄]<sup>-1</sup>/d<i>l</i> = 3π<i>y</i><sup>2</sup> e<sup>-<i>K</i>/(8π)</sup> [<i>I</i><sub>0</sub>(<i>K</i>/(8π)) + <i>I</i><sub>1</sub>(<i>K</i>/(8π))],
+          <br>
+          d<i>y</i>/d<i>l</i> = (2 - <i>K</i>/(8π))<i>y</i> + 2π<i>y</i><sup>2</sup> e<sup>-<i>K</i>/(16π)</sup> <i>I</i><sub>0</sub>(<i>K</i>/(16π)),
+          <br>
+          <i>K</i><sup>-1</sup> = ¼ {μ̄<sup>-1</sup> + [μ̄ + λ̄]<sup>-1</sup>}.
+          <span class="condition">selected triangular lattice; retained through quadratic fugacity order</span>
+          <span class="eqno">(2a)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Formula-retention theorem</span><span class="status paper-derivation">checked projection from RG calculation</span></div><p><code>dislocation_rg_calculation_retains_equations_three_through_five</code> projects all four identities from the supplied calculation. <code>named_melting_outputs_do_not_supply_equations_three_through_five_and_seven</code> retains the elastic/critical domains, bulk and fugacity flows, and coupling definition while falsifying the independent shear and critical relations.</p><span class="source-anchor"><code>EquationsThreeThroughFiveRecursionFormulaAt</code> · PRL p. 122</span></div>
+
+        <p>The nonzero-fugacity witness has y=1/10 and K=16 pi. Its shear flow derivative=(3 pi/100) exp(-2) I_0(2), strictly larger bulk flow derivative=(3 pi/100) exp(-2)[I_0(2)+I_1(2)], and fugacity derivative=(pi/50) exp(-1) I_0(1). The positive Bessel factors are genuine angular integrals. A separate y=0 critical fixed point retains the solid-side elastic limit=1/(4 pi) without producing a positive quadratic shear correction.</p>
+
+        <div class="equation" id="eq-rg">
+          low temperature: dislocation fugacity → 0,
+          <br>
+          above melting: dislocation fugacity → large and elastic coupling → 0,
+          <br>
+          interpretation bridge → dislocation pairs unbind and free-defect density becomes positive.
+          <span class="condition">recursion relations retained only through quadratic fugacity order</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>The unbound phase has exponentially decaying translational correlations, a finite structure factor at Bragg points, and vanishing long-wavelength Lamé coefficients. Yet sixfold orientational correlations still decay only algebraically. The phase is therefore identified as an orientational liquid crystal rather than the final isotropic fluid.</p>
+
+        <div class="equation" id="eq-liquid-crystal">
+          free dislocations
+          → exponential translational decay + finite Bragg response + zero long-wavelength Lamé coefficients,
+          <br>
+          while sixfold orientation remains algebraic
+          → orientational liquid crystal.
+          <span class="condition">first melting transition on the smooth substrate</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Dislocation-unbinding theorem</span><span class="status approximation">controlled RG + interpretive bridge</span></div><p>The checked composition establishes unbinding, positive defect density, lost translational rigidity, algebraic orientational order, and identification of the intermediate phase.</p><span class="source-anchor"><code>dislocation_rg_instability_yields_orientational_liquid_crystal</code> · PRL pp. 121–122</span></div>
+      </section>
+
+      <section id="critical">
+        <div class="section-head"><span class="section-number">04</span><h2>The recursion analysis gives essential critical behavior and a universal elastic relation</h2></div>
+        <p class="lead">A separate calculation consumes the existence of the quadratic-order recursion relations. It retains the exact value <i>K</i><sub>c</sub> = 16π and equation (7) as a solid-side limit, while the 0.44817... exponent in equation (6) remains an approximate named conclusion. The calculation also supplies the essential correlation-length and specific-heat behavior and finite elastic limits.</p>
+
+        <div class="equation" id="eq-critical-formula">
+          <i>K</i><sub>c</sub> = 16π,
+          <br>
+          lim<sub><i>T</i>→<i>T</i><sub>m</sub><sup>-</sup></sub>
+          {1/μ<sub>R</sub>(<i>T</i>) + 1/[μ<sub>R</sub>(<i>T</i>) + λ<sub>R</sub>(<i>T</i>)]}
+          = <i>a</i><sub>0</sub><sup>2</sup>/(4π<i>k</i><sub>B</sub><i>T</i><sub>m</sub>).
+          <span class="condition">exact critical relation retained from equation (7); limit approached from the solid side</span>
+          <span class="eqno">(4a)</span>
+        </div>
+
+        <div class="equation" id="eq-critical">
+          critical elastic coupling = 16π,
+          <br>
+          correlation length has an essential divergence,
+          <br>
+          specific heat has only an essential singularity,
+          <br>
+          renormalized elastic constants approach finite limits
+          + universal elastic relation at the transition.
+          <span class="condition">all outputs of the explicit critical-behavior calculation</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Critical-behavior theorem</span><span class="status deferred">recursion input + critical calculation</span></div><p><code>critical_calculation_retains_critical_coupling_and_equation_seven</code> projects the exact formula bundle. <code>recursion_analysis_yields_critical_melting_behavior</code> checks all five qualitative consequences and their source-valued essential-singularity witness without upgrading the printed approximate exponent.</p><span class="source-anchor"><code>CriticalCouplingAndEquationSevenFormulaAt</code> · PRL p. 122</span></div>
+
+        <p>The certified source value retains xi_+(T)=a exp[b/(T/T_m-1)^nu] with 0.44816&lt;nu&lt;0.44818. This bounded approximation is neither the distinct KT exponent 1/2 nor an exact assertion that nu=0.44817.</p>
+      </section>
+
+      <section id="orientational">
+        <div class="section-head"><span class="section-number">05</span><h2>Disclination unbinding supplies the second transition; universality remains expected</h2></div>
+        <p class="lead">Just above the first melting transition, orientational stiffness is infinite and decreases with temperature. Free dislocations screen disclination binding, and a dislocation is treated as a tightly bound disclination pair. At the higher transition the disclination pairs unbind.</p>
+
+        <div class="equation" id="eq-orientational">
+          screened disclination binding + rising temperature
+          → disclination-pair unbinding
+          → exponential translational and sixfold-orientational decay
+          → isotropic fluid.
+          <span class="condition">calculated second transition on the smooth substrate</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>The orientational liquid crystal is mapped to a two-dimensional superfluid and the disclination plays the vortex role. But the statements that the transition belongs to the same universality class and has orientational exponent one quarter are kept in a separate expectation premise.</p>
+
+        <p>The inhabited hexatic has psi_6=exp(6 i theta), eta_6=18 k_B T/(pi K_A)=1/8, K_A=216/pi, exponentially decaying translation, algebraic sixfold orientation, one free dislocation, and zero free disclinations. The order parameter is unchanged by theta -&gt; theta+pi/3; eta_6(T_i)=1/4 remains a separate higher-transition expectation.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Orientational-transition theorem</span><span class="status expectation">calculation + distinct author expectation</span></div><p>The theorem returns the calculated stiffness, screening, unbinding, isotropic correlations, phase identification, superfluid analogy, and vortex role, then conjoins—without upgrading—the universality and exponent expectations.</p><span class="source-anchor"><code>disclination_unbinding_yields_isotropic_fluid_with_separate_expectations</code> · PRL pp. 121–123</span></div>
+      </section>
+
+      <section id="substrate">
+        <div class="section-head"><span class="section-number">06</span><h2>A weak commensurate substrate introduces locked and floating solids</h2></div>
+        <p class="lead">Replacing the smooth substrate with a selected weak periodic one yields an epitaxial solid at low temperature and a floating solid at intermediate temperature. The epitaxial state has substrate Bragg peaks; the floating state has power-law Bragg singularities.</p>
+
+        <div class="equation" id="eq-substrate">
+          relevant substrate locking at low temperature → epitaxial solid,
+          <br>
+          stability against both substrate and dislocation perturbations at intermediate temperature → floating solid,
+          <br>
+          floating transitions dual at the special point; transition away from it not established.
+          <span class="condition">controlled periodic-substrate calculation</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>The calculation also allows a direct epitaxial-to-fluid transition, says the floating-to-fluid transition qualitatively matches dislocation unbinding, and records that substrate bias alters the orientational transition.</p>
+
+        <p>The exact source relevance test is lambda_M=2-eta_M/2. A floating witness has eta_M=6, lambda_M=-1, K_R=20 pi, and reciprocal magnitude=9 pi, so both lambda_M&lt;0 and K_R&gt;16 pi hold. The distinct commensurate witness keeps K_R=20 pi but has eta_M=2, lambda_M=1, and reciprocal magnitude=7 pi; elastic stability does not prevent substrate pinning.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Periodic-substrate alternatives</span><span class="status approximation">controlled calculation with open transition</span></div><p>All eleven original qualitative outputs and the independent floating/pinning source witness are retained, including the explicit negative result that the transition away from the dual point is not established.</p><span class="source-anchor"><code>periodic_substrate_yields_floating_and_epitaxial_phase_alternatives</code> · PRL p. 123</span></div>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">07</span><h2>Self-consistency inside the perturbative regime is not exclusivity</h2></div>
+        <p class="lead">The perturbative description is valid in the selected fugacity regime, perturbative in dislocation fugacity, and assessed as stable and self-consistent. The scope theorem nevertheless says other melting mechanisms are not ruled out, first-order melting remains possible, premature disclination unbinding remains possible, and the Letter does not contain the detailed derivation.</p>
+
+        <div class="equation" id="eq-scope">
+          perturbatively valid + stable + self-consistent
+          does not imply exclusive,
+          <br>
+          first-order melting and premature disclination unbinding remain open alternatives.
+          <span class="condition">scope statement, not a countermodel theorem</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Scoped conclusion</span><span class="status open">validity + open obligations</span></div><p>The final scope theorem preserves all three regime-validity facts and all four limitations.</p><span class="source-anchor"><code>paper_scope_retains_perturbative_validity_and_open_alternatives</code> · PRL p. 124</span></div>
+      </section>
+
+      <section id="shared">
+        <div class="section-head"><span class="section-number">08</span><h2>The first transition realizes a shared defect-unbinding pattern</h2></div>
+        <p class="lead">The shared model retains the selected triangular description, solid, orientational liquid crystal, low- and high-temperature regimes, dislocation, fugacity, and elastic stiffness. The smooth-solid calculation realizes the bound-defect phase; the RG calculation realizes fugacity growth and stiffness loss; the paper bridge interprets those flows as unbinding and lost rigidity.</p>
+
+        <div class="equation" id="eq-shared">
+          bound-defect ordered phase + unbinding flow + physical interpretation bridge
+          → established defect-unbinding transition,
+          <br>
+          established transition → direct nonvacuous selected-model endpoint,
+          <br>
+          inhabited bound-dislocation phase + exact triangular-system and smooth-substrate data
+          → theory/world grounding → transfer of every shared claim.
+          <span class="condition">the output-led result stores realized physics; grounding does not assume the high-temperature RG flow or melting conclusion</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Shared realization and grounding</span><span class="status deduction">checked semantic transfer</span></div><p>The paper-local route establishes an output-led shared transition: exact selected semantics plus the direct endpoint where the ordered and unbound relations hold together. The route is reconstructed from those realized facts. The inhabited bound-dislocation phase and selected-system inputs ground the model without assuming the high-temperature flow or transition output.</p><span class="source-anchor"><code>dislocation_route_realizes_shared_defect_unbinding_transition</code> · <code>dislocation_route_exhibits_nonvacuous_shared_defect_unbinding_transition</code> · <code>defect_unbinding_model_inputs_establish_theory_model_grounding</code> · <code>grounded_dislocation_transition_transfers_every_shared_claim</code></span></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Source-sensitive mechanism</span><span class="status deduction">paper-local derivation retained</span></div><p>The same physical route realizes an ordinary defect-unbinding mechanism and a stricter source mechanism. The source activity additionally requires the smooth-solid elastic decomposition, lattice Burgers-vector and neutrality calculation, recursion through quadratic order in fugacity, unbinding bridge, and perturbative-fugacity scope. It is not inferred from the established shared transition.</p><span class="source-anchor"><code>dislocation_route_realizes_mechanistic_defect_unbinding_explanation</code> · <code>quadratic_fugacity_dislocation_rg_realizes_source_mechanistic_defect_unbinding_explanation</code></span></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-solid" data-concept-definition><h3>Smooth triangular solid</h3><p>A two-dimensional elastic solid on a smooth substrate with algebraic translational and true sixfold orientational order.</p><span class="source-anchor"><code>SmoothSolidSetup</code></span></article>
+          <article class="concept-entry" id="concept-dislocation" data-concept-definition><h3>Bound dislocations</h3><p>Neutral Burgers-vector defect pairs that renormalize, but do not eliminate, long-wavelength elasticity.</p><span class="source-anchor"><code>SmoothSolidCalculation</code></span></article>
+          <article class="concept-entry" id="concept-rg" data-concept-definition><h3>Dislocation RG flow</h3><p>Quadratic-fugacity recursion with a low-temperature bound flow and a high-temperature unbinding instability.</p><span class="source-anchor"><code>DislocationRGCalculation</code></span></article>
+          <article class="concept-entry" id="concept-liquid-crystal" data-concept-definition><h3>Orientational liquid crystal</h3><p>The phase with lost translational rigidity but algebraically correlated sixfold orientation.</p><span class="source-anchor"><code>DislocationUnbindingBridge</code></span></article>
+          <article class="concept-entry" id="concept-critical" data-concept-definition><h3>Essential critical behavior</h3><p>Critical coupling 16π, essential correlation-length and heat-capacity behavior, and a universal elastic relation.</p><span class="source-anchor"><code>CriticalBehaviorCalculation</code></span></article>
+          <article class="concept-entry" id="concept-disclination" data-concept-definition><h3>Disclination transition</h3><p>Unbinding of orientational defects into an isotropic fluid at a second transition.</p><span class="source-anchor"><code>OrientationalCalculation</code></span></article>
+          <article class="concept-entry" id="concept-expectation" data-concept-definition><h3>Universality expectation</h3><p>The separately qualified expectation of superfluid universality and a quarter orientational exponent.</p><span class="source-anchor"><code>OrientationalTransitionExpectation</code></span></article>
+          <article class="concept-entry" id="concept-substrate" data-concept-definition><h3>Periodic-substrate competition</h3><p>Locking and defect perturbations generating epitaxial, floating, and fluid alternatives.</p><span class="source-anchor"><code>PeriodicSubstrateCalculation</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Perturbative nonexclusive scope</h3><p>Validity and self-consistency within the fugacity expansion without exclusion of other melting mechanisms.</p><span class="source-anchor"><code>ScopeAssessment</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared defect-unbinding model</h3><p>The reusable bound-phase, flow-instability, unbinding, and rigidity-loss pattern realized by the first transition.</p><span class="source-anchor"><code>defectUnbindingModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory and formal provenance</h2></div>
+        <p>The source map declares six routes and nineteen claims. Coverage interprets every atom, certifies each route with its inherited dependencies, and proves route realization exhaustive. Its 24 physically inhabited boundaries separately distinguish integer Burgers assignments from neutrality, neutrality from binding, all three RG equations, hexatic from isotropic order, approximate from exact critical exponents, and the independent substrate and dislocation stability conditions.</p>
+
+        <div class="logic-note"><h3>Value-level countermodel boundary</h3><p>The melting witness retains positive elastic and critical scales, nonnegative fugacity, the bulk and fugacity recursion equations, and the inverse-elastic coupling definition while its shear-flow derivative and critical coupling falsify the remaining printed relations. The non-implication therefore does not rely on a truth-value label.</p></div>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependency</th><th>Declared outputs</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Smooth solid</td><td>—</td><td>Setup, elastic calculation, bound-pair solid</td><td><span class="status deferred">physical setup + deferred calculation</span></td></tr>
+          <tr><td>Dislocation unbinding</td><td>Smooth solid</td><td>RG calculation, equations (3)-(5), interpretation bridge, orientational liquid crystal</td><td><span class="status approximation">controlled approximation + interpretation</span></td></tr>
+          <tr><td>Critical behavior</td><td>Dislocation unbinding</td><td>Critical calculation, equation (7), and five-part result</td><td><span class="status deferred">deferred calculation</span></td></tr>
+          <tr><td>Orientational phase</td><td>Dislocation unbinding</td><td>Calculated second transition plus separate expectations</td><td><span class="status expectation">calculation + author expectation</span></td></tr>
+          <tr><td>Periodic substrate</td><td>Smooth solid; dislocation unbinding</td><td>Epitaxial/floating alternatives and unresolved off-dual transition</td><td><span class="status approximation">controlled approximation</span></td></tr>
+          <tr><td>Scope and alternatives</td><td>Critical; orientational; substrate</td><td>Perturbative validity and open mechanisms</td><td><span class="status open">open obligation</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Smooth solid · <code>smooth_solid_route_is_semantically_realized</code></summary><div>Independently certifies the elastic setup, calculation, and complete bound-dislocation result.</div></details>
+        <details><summary>Dislocation unbinding · <code>dislocation_unbinding_route_is_semantically_realized</code></summary><div>Consumes the smooth certificate and certifies the printed recursion formulas, perturbative flow, and physical unbinding bridge.</div></details>
+        <details><summary>Critical behavior · <code>critical_behavior_route_is_semantically_realized</code></summary><div>Consumes the unbinding chain and certifies the exact equation (7) bundle plus every qualified critical output.</div></details>
+        <details><summary>Orientational phase · <code>orientational_phase_route_is_semantically_realized</code></summary><div>Consumes the unbinding chain and preserves the difference between calculation and expectation.</div></details>
+        <details><summary>Periodic substrate · <code>periodic_substrate_route_is_semantically_realized</code></summary><div>Consumes smooth-solid and unbinding results and certifies all substrate alternatives.</div></details>
+        <details><summary>Scope and alternatives · <code>scope_and_alternatives_route_is_semantically_realized</code></summary><div>Consumes all downstream branches and certifies the nonexclusive perturbative conclusion.</div></details>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify graph structure. <code>every_source_claim_has_semantics</code> covers all nineteen claims, and <code>route_semantic_realization_is_exhaustive</code> covers all six routes. <code>formula_routes_expose_equations_three_through_five_and_seven</code> checks that the two formula atoms are route outputs with exact predecessor lists. Status theorems preserve controlled fugacity and substrate approximations, orientational expectations, and open alternative mechanisms.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>B. I. Halperin and David R. Nelson, <em>Theory of Two-Dimensional Melting</em>, Physical Review Letters 41 (1978), 121–124.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (67)</h3>
+            <p class="identifier-run"><code>imported_modified_bessel_i0_is_positive</code><span aria-hidden="true"> · </span><code>imported_modified_bessel_i1_is_positive</code><span aria-hidden="true"> · </span><code>original_critical_crystal_realizes_the_source_elastic_jump</code><span aria-hidden="true"> · </span><code>original_nonzero_fugacity_realizes_all_three_bessel_recursions</code><span aria-hidden="true"> · </span><code>original_nonzero_fugacity_has_distinct_shear_and_bulk_recursions</code><span aria-hidden="true"> · </span><code>named_melting_outputs_do_not_supply_equations_three_through_five_and_seven</code><span aria-hidden="true"> · </span><code>original_triangular_burgers_vectors_are_neutral_with_nonzero_core_fugacity</code><span aria-hidden="true"> · </span><code>original_hexatic_has_sixfold_order_but_no_free_disclinations</code><span aria-hidden="true"> · </span><code>original_melting_length_retains_the_bounded_non_kt_exponent</code><span aria-hidden="true"> · </span><code>original_floating_solid_satisfies_both_independent_stability_tests</code><span aria-hidden="true"> · </span><code>original_commensurate_substrate_is_relevant_despite_stable_elasticity</code><span aria-hidden="true"> · </span><code>defect_unbinding_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>bound_dislocations_yield_the_smooth_solid_long_wavelength_structure</code><span aria-hidden="true"> · </span><code>smooth_solid_route_retains_triangular_burgers_neutrality_and_core_fugacity</code><span aria-hidden="true"> · </span><code>smooth_solid_result_realizes_shared_neutral_dislocation_configuration</code><span aria-hidden="true"> · </span><code>smooth_solid_result_realizes_nonvacuous_neutral_dislocations</code><span aria-hidden="true"> · </span><code>smooth_solid_result_realizes_source_structural_neutral_defect_configuration_explanation</code><span aria-hidden="true"> · </span><code>smooth_solid_result_realizes_shared_logarithmic_defect_thermodynamics</code><span aria-hidden="true"> · </span><code>smooth_solid_result_realizes_nonvacuous_logarithmic_thermodynamics</code><span aria-hidden="true"> · </span><code>smooth_solid_result_realizes_source_structural_logarithmic_defect_thermodynamics_explanation</code><span aria-hidden="true"> · </span><code>dislocation_rg_calculation_retains_equations_three_through_five</code><span aria-hidden="true"> · </span><code>smooth_solid_and_rg_realize_shared_bound_defect_phase</code><span aria-hidden="true"> · </span><code>dislocation_rg_realizes_shared_unbinding_flow_calculation</code><span aria-hidden="true"> · </span><code>paper_bridge_realizes_shared_unbinding_interpretation</code><span aria-hidden="true"> · </span><code>dislocation_inputs_make_shared_unbinding_route_applicable</code><span aria-hidden="true"> · </span><code>dislocation_route_realizes_shared_defect_unbinding_transition</code><span aria-hidden="true"> · </span><code>dislocation_route_exhibits_nonvacuous_shared_defect_unbinding_transition</code><span aria-hidden="true"> · </span><code>quadratic_fugacity_dislocations_realize_composed_defect_unbinding</code><span aria-hidden="true"> · </span><code>dislocation_route_realizes_mechanistic_defect_unbinding_explanation</code><span aria-hidden="true"> · </span><code>established_dislocation_transition_realizes_every_shared_claim</code><span aria-hidden="true"> · </span><code>defect_unbinding_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>dislocation_route_establishes_theory_model_grounded_transition</code><span aria-hidden="true"> · </span><code>grounded_dislocation_transition_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>dislocation_rg_instability_yields_orientational_liquid_crystal</code><span aria-hidden="true"> · </span><code>recursion_analysis_yields_critical_melting_behavior</code><span aria-hidden="true"> · </span><code>critical_calculation_retains_critical_coupling_and_equation_seven</code><span aria-hidden="true"> · </span><code>critical_route_retains_essential_singularity_and_non_kt_exponent</code><span aria-hidden="true"> · </span><code>disclination_unbinding_yields_isotropic_fluid_with_separate_expectations</code><span aria-hidden="true"> · </span><code>orientational_route_retains_sixfold_correlations_and_distinct_defects</code><span aria-hidden="true"> · </span><code>periodic_substrate_yields_floating_and_epitaxial_phase_alternatives</code><span aria-hidden="true"> · </span><code>substrate_route_retains_both_independent_floating_stability_tests</code><span aria-hidden="true"> · </span><code>perturbative_setup_realizes_regime_validity</code><span aria-hidden="true"> · </span><code>paper_scope_retains_perturbative_validity_and_open_alternatives</code><span aria-hidden="true"> · </span><code>quadratic_fugacity_dislocation_rg_realizes_source_mechanistic_defect_unbinding_explanation</code><span aria-hidden="true"> · </span><code>quadratic_fugacity_dislocations_realize_source_sensitive_composed_defect_unbinding</code><span aria-hidden="true"> · </span><code>stiffness_relation_does_not_supply_quarter_transition_expectation</code><span aria-hidden="true"> · </span><code>dislocation_unbinding_does_not_supply_disclination_unbinding</code><span aria-hidden="true"> · </span><code>perturbative_dislocation_control_does_not_exclude_first_order_melting</code><span aria-hidden="true"> · </span><code>integer_triangular_burgers_vectors_do_not_supply_charge_neutrality</code><span aria-hidden="true"> · </span><code>positive_dislocation_core_energy_does_not_supply_charge_neutrality</code><span aria-hidden="true"> · </span><code>global_burgers_neutrality_does_not_require_bound_dislocation_pairs</code><span aria-hidden="true"> · </span><code>zero_fugacity_fixed_point_does_not_supply_a_nonzero_shear_correction</code><span aria-hidden="true"> · </span><code>positive_dislocation_fugacity_does_not_supply_perturbative_control</code><span aria-hidden="true"> · </span><code>the_printed_shear_flow_does_not_supply_the_independent_bulk_flow</code><span aria-hidden="true"> · </span><code>the_two_elastic_flows_do_not_supply_the_independent_fugacity_flow</code><span aria-hidden="true"> · </span><code>exponential_translational_decay_does_not_impose_exponential_hexatic_decay</code><span aria-hidden="true"> · </span><code>algebraic_sixfold_order_does_not_supply_true_long_range_order</code><span aria-hidden="true"> · </span><code>sixfold_rotational_invariance_does_not_unbind_disclinations</code><span aria-hidden="true"> · </span><code>free_hexatic_dislocations_do_not_supply_free_disclinations</code><span aria-hidden="true"> · </span><code>printed_hexatic_stiffness_does_not_imply_the_upper_transition_exponent</code><span aria-hidden="true"> · </span><code>the_source_melting_exponent_is_not_the_kt_half_exponent</code><span aria-hidden="true"> · </span><code>the_printed_approximation_does_not_fix_its_truncated_decimal_exactly</code><span aria-hidden="true"> · </span><code>substrate_irrelevance_does_not_supply_dislocation_stability</code><span aria-hidden="true"> · </span><code>dislocation_stability_does_not_make_a_commensurate_substrate_irrelevant</code><span aria-hidden="true"> · </span><code>stable_inequality_signs_do_not_supply_the_printed_substrate_eigenvalue</code><span aria-hidden="true"> · </span><code>a_short_commensurate_reciprocal_vector_does_not_preserve_floating_stability</code><span aria-hidden="true"> · </span><code>stable_substrate_and_dislocation_signs_do_not_supply_nonzero_pinning</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (10)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>smooth_solid_result_atom_retains_shared_neutral_dislocation_configuration</code><span aria-hidden="true"> · </span><code>smooth_solid_result_atom_retains_shared_logarithmic_defect_thermodynamics</code><span aria-hidden="true"> · </span><code>smooth_solid_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>dislocation_unbinding_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>critical_behavior_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>orientational_phase_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>periodic_substrate_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>scope_and_alternatives_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (12)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>source_contracts_and_expectations_are_premise_free</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_physical_predecessors</code><span aria-hidden="true"> · </span><code>formula_routes_expose_equations_three_through_five_and_seven</code><span aria-hidden="true"> · </span><code>scope_caveats_are_an_independent_route</code><span aria-hidden="true"> · </span><code>dislocation_result_retains_controlled_fugacity_status</code><span aria-hidden="true"> · </span><code>orientational_result_retains_author_expectation</code><span aria-hidden="true"> · </span><code>substrate_result_retains_controlled_approximation</code><span aria-hidden="true"> · </span><code>scope_result_retains_open_alternative_mechanisms</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (19)</h3>
+            <p class="identifier-run"><code>smoothSolidSetup</code><span aria-hidden="true"> · </span><code>smoothSolidCalculation</code><span aria-hidden="true"> · </span><code>smoothSolidResult</code><span aria-hidden="true"> · </span><code>dislocationRGCalculation</code><span aria-hidden="true"> · </span><code>dislocationFormula</code><span aria-hidden="true"> · </span><code>dislocationUnbindingBridge</code><span aria-hidden="true"> · </span><code>dislocationUnbindingResult</code><span aria-hidden="true"> · </span><code>criticalBehaviorCalculation</code><span aria-hidden="true"> · </span><code>criticalFormula</code><span aria-hidden="true"> · </span><code>criticalBehaviorResult</code><span aria-hidden="true"> · </span><code>orientationalCalculation</code><span aria-hidden="true"> · </span><code>orientationalExpectation</code><span aria-hidden="true"> · </span><code>orientationalTransitionResult</code><span aria-hidden="true"> · </span><code>periodicSubstrateSetup</code><span aria-hidden="true"> · </span><code>periodicSubstrateCalculation</code><span aria-hidden="true"> · </span><code>periodicSubstrateResult</code><span aria-hidden="true"> · </span><code>perturbativeScopeSetup</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>scopedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (19)</h3>
+            <p class="identifier-run"><code>smoothSetup</code><span aria-hidden="true"> · </span><code>smoothCalculation</code><span aria-hidden="true"> · </span><code>smoothResult</code><span aria-hidden="true"> · </span><code>dislocationCalculation</code><span aria-hidden="true"> · </span><code>dislocationFormula</code><span aria-hidden="true"> · </span><code>dislocationBridge</code><span aria-hidden="true"> · </span><code>dislocationResult</code><span aria-hidden="true"> · </span><code>criticalCalculation</code><span aria-hidden="true"> · </span><code>criticalFormula</code><span aria-hidden="true"> · </span><code>criticalResult</code><span aria-hidden="true"> · </span><code>orientationalCalculation</code><span aria-hidden="true"> · </span><code>orientationalExpectation</code><span aria-hidden="true"> · </span><code>orientationalResult</code><span aria-hidden="true"> · </span><code>substrateSetup</code><span aria-hidden="true"> · </span><code>substrateCalculation</code><span aria-hidden="true"> · </span><code>substrateResult</code><span aria-hidden="true"> · </span><code>scopeSetup</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>scopeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (19)</h3>
+            <p class="identifier-run"><code>stateSmoothSetup</code><span aria-hidden="true"> · </span><code>supplySmoothCalculation</code><span aria-hidden="true"> · </span><code>deriveSmoothResult</code><span aria-hidden="true"> · </span><code>supplyDislocationCalculation</code><span aria-hidden="true"> · </span><code>retainDislocationFormula</code><span aria-hidden="true"> · </span><code>stateDislocationBridge</code><span aria-hidden="true"> · </span><code>deriveDislocationResult</code><span aria-hidden="true"> · </span><code>supplyCriticalCalculation</code><span aria-hidden="true"> · </span><code>retainCriticalFormula</code><span aria-hidden="true"> · </span><code>deriveCriticalResult</code><span aria-hidden="true"> · </span><code>supplyOrientationalCalculation</code><span aria-hidden="true"> · </span><code>stateOrientationalExpectation</code><span aria-hidden="true"> · </span><code>deriveOrientationalResult</code><span aria-hidden="true"> · </span><code>stateSubstrateSetup</code><span aria-hidden="true"> · </span><code>supplySubstrateCalculation</code><span aria-hidden="true"> · </span><code>deriveSubstrateResult</code><span aria-hidden="true"> · </span><code>stateScopeSetup</code><span aria-hidden="true"> · </span><code>stateScopeAssessment</code><span aria-hidden="true"> · </span><code>retainScopedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (6)</h3>
+            <p class="identifier-run"><code>smoothSolid</code><span aria-hidden="true"> · </span><code>dislocationUnbinding</code><span aria-hidden="true"> · </span><code>criticalBehavior</code><span aria-hidden="true"> · </span><code>orientationalPhase</code><span aria-hidden="true"> · </span><code>periodicSubstrate</code><span aria-hidden="true"> · </span><code>scopeAndAlternatives</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (6)</h3>
+            <p class="identifier-run"><code>boundDislocationElasticity</code><span aria-hidden="true"> · </span><code>dislocationFlowInstability</code><span aria-hidden="true"> · </span><code>criticalRecursionAnalysis</code><span aria-hidden="true"> · </span><code>disclinationTransition</code><span aria-hidden="true"> · </span><code>substrateLockingCompetition</code><span aria-hidden="true"> · </span><code>perturbativeScopeAssessment</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="smoothSolid">
+        <h3 data-route-field="identifier"><code>smoothSolid</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>boundDislocationElasticity</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSmoothSetup</code>, <code>supplySmoothCalculation</code>, <code>deriveSmoothResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>smoothSetup</code>, <code>smoothCalculation</code>, <code>smoothResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="dislocationUnbinding">
+        <h3 data-route-field="identifier"><code>dislocationUnbinding</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>dislocationFlowInstability</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>smoothSolid</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyDislocationCalculation</code>, <code>retainDislocationFormula</code>, <code>stateDislocationBridge</code>, <code>deriveDislocationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>dislocationCalculation</code>, <code>dislocationFormula</code>, <code>dislocationBridge</code>, <code>dislocationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="criticalBehavior">
+        <h3 data-route-field="identifier"><code>criticalBehavior</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>criticalRecursionAnalysis</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>dislocationUnbinding</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyCriticalCalculation</code>, <code>retainCriticalFormula</code>, <code>deriveCriticalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>criticalCalculation</code>, <code>criticalFormula</code>, <code>criticalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="orientationalPhase">
+        <h3 data-route-field="identifier"><code>orientationalPhase</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>disclinationTransition</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>dislocationUnbinding</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyOrientationalCalculation</code>, <code>stateOrientationalExpectation</code>, <code>deriveOrientationalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>orientationalCalculation</code>, <code>orientationalExpectation</code>, <code>orientationalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="periodicSubstrate">
+        <h3 data-route-field="identifier"><code>periodicSubstrate</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>substrateLockingCompetition</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>smoothSolid</code>, <code>dislocationUnbinding</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSubstrateSetup</code>, <code>supplySubstrateCalculation</code>, <code>deriveSubstrateResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>substrateSetup</code>, <code>substrateCalculation</code>, <code>substrateResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scopeAndAlternatives">
+        <h3 data-route-field="identifier"><code>scopeAndAlternatives</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>perturbativeScopeAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScopeSetup</code>, <code>stateScopeAssessment</code>, <code>retainScopedConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopeSetup</code>, <code>scopeAssessment</code>, <code>scopeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving six routes, nineteen source-mapped claims, value-level equations (3)-(5) and (7), the RG/interpretation split, qualified critical asymptotics, the calculated/expected distinction at the second transition, periodic-substrate alternatives, explicit perturbative scope, and shared defect-unbinding grounding with a direct nonvacuous endpoint.<div class="footer-files"><a href="../../PhysicsLogic/Papers/HalperinNelson1978.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/HalperinNelson1978/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/HalperinNelson1978/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-solid","label":"Phase: smooth solid","terms":["smooth triangular solid","triangular solid","smooth substrate"]},
+      {"target":"concept-dislocation","label":"Defects: bound dislocations","terms":["bound dislocations","dislocation pairs","Burgers vector","vector neutrality"]},
+      {"target":"concept-rg","label":"Flow: dislocation RG","terms":["dislocation RG flow","recursion relations","quadratic fugacity","elastic coupling"]},
+      {"target":"concept-liquid-crystal","label":"Phase: orientational liquid crystal","terms":["orientational liquid crystal","algebraic orientational order","lost translational rigidity"]},
+      {"target":"concept-critical","label":"Criticality: essential behavior","terms":["essential critical behavior","critical coupling 16π","essential divergence","universal elastic relation"]},
+      {"target":"concept-disclination","label":"Defects: disclination transition","terms":["disclination transition","disclination unbinding","isotropic fluid"]},
+      {"target":"concept-expectation","label":"Expectation: universality","terms":["universality expectation","superfluid universality","quarter orientational exponent"]},
+      {"target":"concept-substrate","label":"Substrate: locking competition","terms":["periodic-substrate competition","periodic substrate","epitaxial solid","floating solid","dual point"]},
+      {"target":"concept-scope","label":"Scope: perturbative and nonexclusive","terms":["perturbative nonexclusive scope","perturbative validity","first-order melting","premature disclination"]},
+      {"target":"concept-shared","label":"Framework: defect unbinding","terms":["shared defect-unbinding model","defect-unbinding transition"]},
+      {"target":"eq-solid","label":"Equation 1: bound-pair solid","terms":["renormalized elastic constants","true long-range sixfold"]},
+      {"target":"eq-recursion","label":"Equation 2a: printed recursion formulas","terms":["inverse elastic flow","fugacity flow","modified Bessel functions","K inverse"]},
+      {"target":"eq-rg","label":"Equation 2: RG instability","terms":["fugacity → large","fugacity → 0"]},
+      {"target":"eq-liquid-crystal","label":"Equation 3: intermediate phase","terms":["finite Bragg response","zero long-wavelength Lamé coefficients"]},
+      {"target":"eq-critical-formula","label":"Equation 4a: critical elastic relation","terms":["Kc = 16π","solid-side limit","universal elastic relation"]},
+      {"target":"eq-critical","label":"Equation 4: critical outputs","terms":["specific heat","finite limits"]},
+      {"target":"eq-orientational","label":"Equation 5: second transition","terms":["screened disclination binding","sixfold-orientational decay"]},
+      {"target":"eq-substrate","label":"Equation 6: substrate phases","terms":["substrate locking","direct epitaxial-to-fluid transition"]},
+      {"target":"eq-scope","label":"Equation 7: nonexclusivity","terms":["does not imply exclusive","open alternatives"]},
+      {"target":"eq-shared","label":"Equation 8: shared transition","terms":["physical interpretation bridge","transfer of every shared claim"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

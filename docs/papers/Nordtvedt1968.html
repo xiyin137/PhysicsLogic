@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Nordtvedt's 1968 massive-body equivalence paper.">
+  <title>Equivalence Principle for Massive Bodies. II. Theory — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 124</span></div>
+      <p class="kicker">Formal reconstruction · weak-field metric theories, test-element geodesics, massive self-gravitating bodies, operational mass calibration, metric-coefficient combinations, Brans–Dicke cancellation failure, witnessed extended free-fall violation, stationary binaries, virialized spheres, oscillatory accelerations, open coordinate interpretation, and body-dependent gravitational response</p>
+      <h1>Equivalence Principle for Massive Bodies. II. Theory</h1>
+      <p class="subtitle">Why geodesic test elements do not settle massive-body free fall, and how stationary and nonstationary calculations probe the missing structure</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Kenneth Nordtvedt, Jr.</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Nordtvedt1968</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">Within weak-field, slow-motion geometrical metric theories, geodesic motion of sufficiently small mass elements fixes the test-element behavior but does not by itself settle universality for massive self-gravitating bodies. An operational calibration and a supplied general-metric calculation identify a newly probed metric-coefficient combination. The Brans–Dicke branch now retains equations (39a) and (40) as the literal coefficient relation <code>8δ - 4β - 3γ - λ = -1/(2+ω)</code>; Lean checks that its defined reciprocal cannot vanish before a separate bridge converts that numerical fact into failure of the first stationary cancellation condition. For a stationary circular two-body system, the supplied acceleration reduction then yields a unit gravitational-to-inertial ratio in Einstein theory and an anomalous inverse-square acceleration in Brans–Dicke theory. The value-level equation-(3)/(40) response package retains all three components of <code>d²x/dt² = (m<sub>g</sub>/m<sub>i</sub>)g</code>, one nonzero external-field component, the unit test response, and the nonunit Brans–Dicke response; Lean checks that these force unequal acceleration components. Through the separate free-fall interpretation bridge, the calculated responses then yield unequal fall results in one actual trial, witnessing failure of combined free-fall universality and therefore of a necessary strong-equivalence free-fall clause. A separate equilibrium-sphere route uses directional and virial reduction to obtain the corresponding theory-discriminating massive-sphere test. Equality of selected free-fall results for the test element, binary, and sphere in Einstein theory follows only through explicit ratio-to-free-fall bridges. For inclined circular, elliptical, and pulsating systems, supplied calculations retain instantaneous oscillatory anomalous accelerations whose period averages vanish, while coordinate independence and measurability remain unresolved. The stationary Brans–Dicke route also establishes an output-led reusable self-gravity response when explicit body and response noncollapse witnesses are supplied; its inhabited pre-response setup is grounded separately without consuming the anomaly output.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">7 routes · 33 semantic claims · 33 sourced steps · 1 independent scope root · 1 operational metric-probe route · 1 Brans–Dicke appendix route with independent equation-(39a)/(40) formula and failure-bridge atoms · 1 stationary two-body route · 1 dependent massive-body violation route with an independent equation-(3)/(40) formula atom · 1 virialized-sphere route with a selected free-fall bridge · 1 nonstationary route with an open coordinate obligation · witnessed Brans–Dicke extended free-fall violation declared as the source-map main conclusion · 1 grounded shared self-gravity adapter · 4 epistemic-status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal reconstruction begins with a scope distinction. A small mass element follows the metric geodesic, but massive bodies contain self-gravity; the Lean theorem therefore combines the geodesic principle with an explicit statement that massive-body universality is not yet settled.</p>
+        <p>The quantitative work is represented at its exact logical boundary. General metric expansion, assignment of the Brans–Dicke coefficients, circular-orbit averaging, virial reduction, and nonstationary acceleration calculations are proposition-valued inputs. Lean does evaluate two displayed scalar spines: equation (40) makes the first cancellation combination nonzero, and the componentwise equation-(3)/(40) package converts a nonzero external-field component and unit/nonunit response difference into unequal acceleration components.</p>
+        <p>The stationary routes distinguish Einstein cancellation from a Brans–Dicke anomaly. The nonstationary route is more cautious: oscillatory terms survive instantaneously and average to zero, but the paper leaves open whether they are coordinate-independent physical effects.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement below comes only from <code>Nordtvedt1968.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The Lean semantics now contains the p. 1022 equation-(39a)/(40) coefficient formula and the p. 1017 componentwise equation-(3) acceleration package. The assignment of individual metric coefficients, stationary averaging, virial reduction, and nonstationary acceleration calculations remain named proposition-valued inputs rather than invented component formulas.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#scope">2 · Test versus massive bodies</a><a href="#metric-probe">3 · Operational metric probe</a><a href="#stationary">4 · Stationary systems</a><a href="#sphere">5 · Equilibrium sphere</a><a href="#nonstationary">6 · Nonstationary systems</a><a href="#shared-semantics">7 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The argument advances through seven routes and deliberately ends one branch with an open question</h2></div>
+        <p class="lead dropcap">The scope route is the only independent root. It separates test-element geodesic motion from the unsolved massive-body question. Operational calibration and a general metric expansion then expose a new coefficient combination; the Brans–Dicke appendix evaluates the relevant coefficients. The stationary binary calculation supplies the response anomaly. A dependent interpretation route combines it with the paper's equation-(3) bridge and an actual cross-scope trial to obtain the source map's declared main conclusion: witnessed failure of combined free-fall universality. The stationary result also feeds the equilibrium sphere and three nonstationary examples.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>Test element versus massive body</strong><span>geodesic principle for small elements · massive-body universality remains open</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ operational calibration and general metric expansion</div>
+          <div class="route-node entropy"><strong>Metric probe</strong><span>previously constrained data plus a newly probed coefficient combination</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ Brans–Dicke appendix coefficient evaluation</div>
+          <div class="route-node warning"><strong>Stationary two-body comparison</strong><span>Einstein cancellation to unit ratio · Brans–Dicke inverse-square anomaly</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ equation-(3) response bridge and actual cross-scope trial</div>
+          <div class="route-node warning"><strong>Brans–Dicke massive-body violation</strong><span>distinct test and massive responses · unequal fall results · combined universality refuted</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ two physically distinct continuations</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node extension"><strong>Equilibrium gaseous sphere</strong><span>directional and virial reduction · massive-body ratio test · selected free-fall comparison</span></div></div>
+            <div class="route-branch"><div class="route-node warning"><strong>Nonstationary systems</strong><span>instantaneous oscillations · zero period averages · coordinate interpretation still open</span></div></div>
+          </div>
+          <figcaption id="route-caption">Figure 1. Seven source-mapped routes. The witnessed Brans–Dicke test-body/massive-body mismatch is the formal main conclusion; the sphere and nonstationary routes preserve later extensions without forcing them into a synthetic final conjunction.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Weak-field geometrical scope</td><td><span class="status approximation">controlled approximation</span></td><td>The formal paper is restricted to the weak-field, slow-motion regime.</td></tr>
+          <tr><td>Small mass element to geodesic motion</td><td><span class="status principle">physical principle</span></td><td>The principle applies to sufficiently small elements, not automatically to composite self-gravitating bodies.</td></tr>
+          <tr><td>Operational calibration to metric probe</td><td><span class="status interpretation">interpretive inference</span></td><td>The general metric calculation is separately supplied under controlled approximation.</td></tr>
+          <tr><td>Brans–Dicke coefficients to cancellation failure</td><td><span class="status paper-derivation">paper calculation</span></td><td>The appendix calculation is an explicit hypothesis, not recomputed in Lean.</td></tr>
+          <tr><td>Stationary binary to theory comparison</td><td><span class="status approximation">controlled approximation</span></td><td>Circular internal motion, a distant external field, summation, and orbital averaging are retained.</td></tr>
+          <tr><td>Equilibrium sphere to theory comparison</td><td><span class="status approximation">virial approximation</span></td><td>Directional averaging and virial equilibrium are explicit inputs.</td></tr>
+          <tr><td>Unit ratios to equal selected free fall</td><td><span class="status interpretation">interpretive bridges</span></td><td>Ratio-to-result implications and a selected-trial bridge are required.</td></tr>
+          <tr><td>Oscillatory terms to physical observability</td><td><span class="status open">open obligation</span></td><td>Zero period average does not establish coordinate independence.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">02</span><h2>Geodesic motion of a test element opens rather than closes the massive-body problem</h2></div>
+        <p class="lead">The paper scope selects Einstein and Brans–Dicke theories as geometrical metric theories, a weak-field slow-motion regime, one small test body, a self-gravitating binary, and a self-gravitating gaseous sphere. All three bodies are placed in the selected external field.</p>
+
+        <p>The physical principle says that every sufficiently small selected mass element follows the metric geodesic of any geometrical theory in scope. The formal result does not extrapolate that statement to a composite body. It also requires the explicit negative premise that test-element geodesics do not settle massive-body universality.</p>
+
+        <div class="equation conclusion" id="eq-open-question">
+          weak-field geometrical scope
+          + geodesic principle for the selected small mass element
+          + test-element geodesics do not settle massive-body universality
+          <br>
+          ⇒ test-element geodesic motion holds, while the massive-body question remains open.
+          <span class="condition"><code>geodesic_test_element_scope_keeps_massive_body_question_open</code>; journal p. 1017</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>This distinction is structural, not rhetorical. The negative premise is part of <code>MassiveBodyQuestionRemainsOpen</code>; the theorem cannot manufacture it from the geodesic principle.</p>
+      </section>
+
+      <section id="metric-probe">
+        <div class="section-head"><span class="section-number">03</span><h2>An operational mass ratio exposes metric data that earlier tests do not fix</h2></div>
+        <p class="lead">The operational setup calibrates coordinate time at infinity, determines the binary's orbital radius by round-trip light time, calibrates the external source mass with a small test body, and treats the selected observable as a gravitational-to-inertial mass-ratio measurement for the binary in Einstein theory.</p>
+
+        <p>The supplied general metric calculation takes this calibration together with the paper scope. It establishes applicability of the general expansion to both Einstein and Brans–Dicke theory. For the Einstein coefficients it supplies metric description, the Newtonian limit, previously constrained metric data, and a newly probed combination.</p>
+
+        <div class="equation conclusion" id="eq-metric-probe">
+          operational calibration + paper scope
+          + supplied one- and many-source metric calculation
+          <br>
+          ⇒ the general expansion applies to both theories,
+          and the Einstein coefficient set contains previously constrained data
+          together with a newly probed metric combination.
+          <span class="condition"><code>operational_mass_ratio_calibration_probes_new_metric_combination</code>; journal pp. 1017–1020, equations (4)–(20)</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <h3>The appendix evaluates the scalar–tensor case</h3>
+        <p>The Brans–Dicke appendix calculation is a separate proposition-valued input. Given applicability of the general metric expansion, it says that the Brans–Dicke coefficients describe that metric, satisfy the Newtonian limit, and fail the first stationary cancellation condition.</p>
+
+        <div class="equation conclusion" id="eq-brans-dicke">
+          general metric expansion applicable to Brans–Dicke theory
+          + supplied appendix coefficient calculation
+          <br>
+          ⇒ Brans–Dicke coefficients describe the metric
+          and fail stationary cancellation condition A.
+          <span class="condition"><code>appendix_calculation_exposes_brans_dicke_cancellation_failure</code>; journal pp. 1024–1025, Appendix, equations (A1)–(A23)</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="equation" id="eq-equation-forty">
+          <code>firstCancellationCombinationValue = 8δ - 4β - 3γ - λ</code>
+          and
+          <code>firstCancellationCombinationValue = -1/(2+ω)</code>,
+          with <code>2+ω ≠ 0</code>
+          <br>
+          ⇒ <code>firstCancellationCombinationValue ≠ 0</code>,
+          so the first stationary cancellation condition fails through a
+          separate interpretation bridge.
+          <span class="condition"><code>selected_equation_forty_formula_establishes_cancellation_failure</code>; journal p. 1022 equations (39a) and (40)</span>
+          <span class="eqno">(3a)</span>
+        </div>
+
+        <p>The individual Brans–Dicke coefficient assignments remain imported from the appendix calculation. Lean retains the displayed first combination and reciprocal relation, then keeps the step from its nonzero value to the abstract cancellation predicate as a separate bridge. <code>named_brans_dicke_failure_does_not_supply_equation_forty</code> is a genuine partial-formula witness: the first combination is defined, nonzero, and equals <code>8δ - 4β - 3γ - λ</code>, but it is not the Brans–Dicke reciprocal <code>-1/(2+ω)</code>. A cancellation failure therefore does not determine the theory-specific coefficient formula.</p>
+      </section>
+
+      <section id="stationary">
+        <div class="section-head"><span class="section-number">04</span><h2>A circular self-gravitating binary separates Einstein cancellation from the Brans–Dicke anomaly</h2></div>
+        <p class="lead">The stationary setup is a self-gravitating two-body system with stationary internal structure, moving on the selected circular internal orbit while placed in the external field. The supplied section-V calculation sums the accelerations of its mass elements and averages over the orbit.</p>
+
+        <p>That calculation has a sharply specified output. For the Einstein coefficient set it supplies both stationary cancellation conditions and converts their conjunction into a unit gravitational-to-inertial ratio. For the Brans–Dicke set it converts failure of condition A into an anomalous inverse-square acceleration.</p>
+
+        <div class="equation conclusion" id="eq-stationary">
+          stationary circular binary
+          + Einstein and Brans–Dicke metric descriptions
+          + supplied two-body acceleration calculation
+          + failure of Brans–Dicke cancellation A
+          <br>
+          ⇒ mass ratio of the binary in Einstein theory = unit ratio,
+          while Brans–Dicke theory has an anomalous inverse-square acceleration.
+          <span class="condition"><code>stationary_two_body_calculation_separates_einstein_cancellation_from_brans_dicke_anomaly</code>; journal pp. 1020–1022, equations (21)–(40)</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>This conjunction is an intermediate calculated result. It is conditional on the metric descriptions, the Brans–Dicke failure, and the supplied stationary calculation; none is hidden as a global axiom.</p>
+
+        <div class="equation" id="eq-equation-three">
+          for each spatial component <i>i</i>,
+          <code>a<sub>test</sub><sup>i</sup> = 1 · g<sup>i</sup></code>
+          and
+          <code>a<sub>massive</sub><sup>i</sup> = (m<sub>g</sub>/m<sub>i</sub>) · g<sup>i</sup></code>
+          for the Brans–Dicke massive body;
+          <br>
+          selected <code>g<sup>i</sup> ≠ 0</code>
+          + the Brans–Dicke <code>m<sub>g</sub>/m<sub>i</sub> ≠ 1</code>
+          <br>
+          ⇒ <code>a<sub>test</sub><sup>i</sup> ≠ a<sub>massive</sub><sup>i</sup></code>
+          on the selected component.
+          <span class="condition"><code>selected_equation_three_formula_forces_selected_acceleration_difference</code>; journal p. 1017 equation (3), and p. 1022 equation (40)</span>
+          <span class="eqno">(4a)</span>
+        </div>
+
+        <p><code>named_equation_three_bridge_does_not_supply_source_formula</code> retains a nonzero field component, the unit test response, a nonunit massive-body response, and the massive-body component equation, while its test-body acceleration is wrong. Separately, <code>response_difference_does_not_supply_free_fall_difference_without_equation_three_bridge</code> has unequal response ratios in a nonzero field but equal fall results. Neither witness uses a response-label truth table.</p>
+
+        <p>The independent fidelity certificate now also checks a fully inhabited stationary Brans–Dicke witness: <code>ω = 6</code>, cancellation combination <code>-1/8</code>, gravitational binding fraction <code>1/10</code>, test-body response <code>1</code>, massive-body response <code>79/80</code>, external field <code>2</code>, and respective accelerations <code>2</code> and <code>79/40</code>. This concrete source-valued model proves that unit test-body response does not imply either massive-body universality or equal acceleration. Three separate controls retain Einstein cancellation with equal fall, positive self-binding with zero external field, and the Brans–Dicke coefficient relation with zero binding energy; each fails to reproduce the original massive-body effect for its own physical reason.</p>
+
+        <div class="equation conclusion" id="eq-extended-violation">
+          distinct test body and self-gravitating binary
+          + one actual external-field trial
+          + calculated and distinguished response ratios
+          + checked equation-(3)/(40) acceleration difference
+          + separate response-to-free-fall interpretation bridge
+          <br>
+          ⇒ fall result(test body) ≠ fall result(binary),
+          so combined test-body/self-gravitating free-fall universality fails.
+          <span class="condition"><code>stationary_brans_dicke_response_realizes_extended_free_fall_violation</code>; journal p. 1017 equation (3), and p. 1022 equation (40)</span>
+          <span class="eqno">(4b)</span>
+        </div>
+
+        <p>This witnessed mismatch is the source map's declared main conclusion. The paper-local theorem refutes universal and nonvacuous free fall over the extended scope. A separate generic theorem refutes any complete strong-equivalence conjunction only after its independent local-experiment context is supplied; Nordtvedt is not made to supply those modern clauses.</p>
+      </section>
+
+      <section id="sphere">
+        <div class="section-head"><span class="section-number">05</span><h2>Virial equilibrium turns a gaseous sphere into a second massive-body test</h2></div>
+        <p class="lead">The second stationary system is a self-gravitating gaseous sphere with stationary internal structure and kinetic-pressure support. The setup explicitly invokes virial equilibrium. Its supplied calculation performs directional averaging and a virial-theorem reduction.</p>
+
+        <div class="equation conclusion" id="eq-sphere">
+          equilibrium self-gravitating sphere
+          + both metric descriptions
+          + Einstein cancellations A and B
+          + failure of Brans–Dicke cancellation A
+          + supplied virial reduction
+          <br>
+          ⇒ the sphere's mass ratio is tested,
+          equals the unit ratio in Einstein theory,
+          and has a Brans–Dicke inverse-square anomaly.
+          <span class="condition"><code>virial_reduction_yields_theory_discriminating_massive_sphere_test</code>; journal pp. 1022–1023, equations (41)–(47)</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <h3>From unit ratios to equality of selected fall results</h3>
+        <p>The formalization does not identify a unit ratio with equal experimental fall results by definition. It introduces a test-element bridge from Einstein geodesic motion to the unit ratio, two implications from unit ratios to selected free-fall agreement, and a bridge that evaluates all three bodies in the same selected trial.</p>
+
+        <div class="equation" id="eq-free-fall">
+          Einstein geodesic test element + test-element ratio bridge
+          + unit ratios for binary and sphere
+          + two ratio-to-agreement implications + selected-trial bridge
+          <br>
+          ⇒ fall result(test element) = fall result(binary)
+          and fall result(test element) = fall result(sphere),
+          for the selected trial.
+          <span class="condition"><code>stationary_einstein_results_realize_selected_test_and_massive_free_fall_comparisons</code></span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>The equilibrium-sphere coverage theorem consumes the scope, metric, appendix, and stationary route certificates, then uses these additional interpretation bridges to certify the selected free-fall output. The equality is therefore a checked conditional inference, not an unqualified translation of the ratio statement.</p>
+      </section>
+
+      <section id="nonstationary">
+        <div class="section-head"><span class="section-number">06</span><h2>Nonstationary internal motion retains instantaneous terms even when every period average vanishes</h2></div>
+        <p class="lead">The nonstationary setup contains three cases: an inclined circular binary, an elliptical binary, and a radially pulsating gaseous sphere. Each configuration oscillates relative to the external source in the same weak, slow regime.</p>
+
+        <p>The supplied calculation returns an oscillatory anomalous acceleration for all three motions in Einstein theory, together with a zero period average of the selected acceleration observable for each motion.</p>
+
+        <div class="equation conclusion" id="eq-oscillations">
+          inclined circular binary, elliptical binary, and pulsating sphere
+          + supplied nonstationary acceleration calculation
+          <br>
+          ⇒ an instantaneous oscillatory anomalous acceleration in each case,
+          with period average equal to zero in each case.
+          <span class="condition"><code>nonstationary_systems_retain_oscillatory_terms_with_zero_period_average</code>; journal pp. 1023–1024, equations (48)–(58)</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>Vanishing average is not the end of the logical route. <code>CoordinateInterpretationRemainsOpen</code> explicitly states, for each of the three motions, that coordinate independence of the selected observable has not been established.</p>
+
+        <div class="equation" id="eq-coordinate-open">
+          three zero period averages
+          + explicit non-establishment of coordinate independence
+          <br>
+          ⇒ the zero-average results are retained together with
+          the unresolved coordinate and measurability interpretation.
+          <span class="condition"><code>oscillatory_terms_retain_coordinate_interpretation_obligation</code>; journal p. 1024</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="logic-note"><h3>What zero average does not say</h3><p>The Lean conclusion is not “there is no effect,” and it is not “the effect is observable.” It records instantaneous oscillatory terms, their three vanishing period averages, and three separate failures to establish coordinate-independent status.</p></div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">07</span><h2>The stationary anomaly realizes a reusable body-dependent self-gravity response</h2></div>
+        <p class="lead">Outside the six source-map routes, the primary Lean file translates the stationary Brans–Dicke result into a shared framework. The comparison body is the small test element, the selected body is the binary, both share the external field, and the two response descriptors are the unit test-body response and the selected Brans–Dicke massive-body response.</p>
+
+        <p>Applicability of the shared route requires more than the stationary anomaly. The setup says that the regime is weak and slow, the comparison body is small and geodesic in Brans–Dicke theory, the binary satisfies the stationary setup, and its internal self-gravity affects inertial mass. A response calculation must assign and distinguish the two response values. An interpretation must attribute the anomaly to their difference.</p>
+
+        <div class="equation conclusion" id="eq-shared-response">
+          stationary Brans–Dicke anomaly
+          + common-field and self-gravity setup
+          + calculated and distinguished test/body responses
+          + response-difference interpretation
+          + explicit test-body/massive-body and response noncollapse
+          <br>
+          ⇒ an established body-dependent self-gravity response.
+          <span class="condition"><code>stationary_brans_dicke_result_establishes_shared_response</code></span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>The shared mechanism now has a source-sensitive refinement. Nordtvedt's typed derivation is realized from the paper's scope and operational calibration, the general metric expansion, the Brans–Dicke coefficient calculation, the stationary bound-system average, the response calculation, and the anomaly interpretation. It is not inferred from the established shared response or from the ordinary mechanism.</p>
+
+        <div class="equation" id="eq-source-mechanism">
+          raw metric-expansion and stationary-bound-system premises
+          + applicable common response route
+          + explicit body and response noncollapse
+          <br>
+          ⇒ a Nordtvedt-source mechanistic explanation.
+          <span class="condition"><code>metric_expansion_and_stationary_bound_system_average_realize_source_mechanistic_self_gravity_explanation</code></span>
+          <span class="eqno">(9a)</span>
+        </div>
+
+        <p>The adapter preserves the paper-local semantics definitionally. Its paper-local interpretation identifies a Brans–Dicke massive-body theory and a selected massive-body-in-external-field world with that same model; the theory and world claim predicates both reuse the model's claim relation. The common-field self-gravity setup and explicit body noncollapse establish theory–model grounding before the response and anomaly outputs are used.</p>
+
+        <div class="equation" id="eq-grounded-response">
+          established shared response + paper-local theory/model grounding
+          <br>
+          ⇒ grounded shared response,
+          and every shared self-gravity claim transfers to both
+          theory entailment and truth in the selected world.
+          <span class="condition"><code>stationary_brans_dicke_result_establishes_grounded_shared_response</code> and <code>grounded_nordtvedt_response_transfers_every_shared_claim</code></span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <p>This shared adapter exports the stationary Brans–Dicke comparison. It does not erase the virial assumptions of the sphere route or resolve the coordinate status of the nonstationary terms.</p>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Weak-field metric scope</h3><p>The selected Einstein and Brans–Dicke geometrical theories, bodies, external field, and weak slow-motion regime.</p><span class="source-anchor"><code>PaperScope</code></span></article>
+          <article class="concept-entry" id="concept-geodesic" data-concept-definition><h3>Test-element geodesic principle</h3><p>The physical principle that a sufficiently small selected mass element follows the metric geodesic of every geometrical theory in scope.</p><span class="source-anchor"><code>TestElementGeodesicPrinciple</code></span></article>
+          <article class="concept-entry" id="concept-massive-question" data-concept-definition><h3>Open massive-body question</h3><p>Test-element geodesics hold, but they are explicitly insufficient to settle universality for self-gravitating composite bodies.</p><span class="source-anchor"><code>MassiveBodyQuestionRemainsOpen</code></span></article>
+          <article class="concept-entry" id="concept-calibration" data-concept-definition><h3>Operational ratio calibration</h3><p>Time, radius, and source-mass conventions used to interpret the binary observable as a mass-ratio probe.</p><span class="source-anchor"><code>OperationalRatioSetup</code></span></article>
+          <article class="concept-entry" id="concept-metric" data-concept-definition><h3>New metric combination</h3><p>The coefficient combination exposed by the supplied general metric calculation beyond previously constrained metric data.</p><span class="source-anchor"><code>GeneralMetricCalculation</code></span></article>
+          <article class="concept-entry" id="concept-cancellation" data-concept-definition><h3>Stationary cancellation conditions</h3><p>Two named coefficient conditions; Einstein satisfies both in the two-body calculation, while the appendix makes Brans–Dicke fail condition A.</p><span class="source-anchor"><code>StationaryTwoBodyAccelerationCalculation</code></span></article>
+          <article class="concept-entry" id="concept-stationary" data-concept-definition><h3>Stationary binary comparison</h3><p>The controlled circular-orbit route yielding an Einstein unit ratio and Brans–Dicke inverse-square anomaly.</p><span class="source-anchor"><code>stationary_two_body_calculation_separates_einstein_cancellation_from_brans_dicke_anomaly</code></span></article>
+          <article class="concept-entry" id="concept-extended-violation" data-concept-definition><h3>Extended free-fall violation</h3><p>An actual common trial with a distinct test body and self-gravitating body whose fall results differ.</p><span class="source-anchor"><code>ExtendedFreeFallViolation</code></span></article>
+          <article class="concept-entry" id="concept-sphere" data-concept-definition><h3>Virialized sphere test</h3><p>The equilibrium gaseous-sphere route using directional and virial reduction to compare the two theories.</p><span class="source-anchor"><code>GasSphereVirialCalculation</code></span></article>
+          <article class="concept-entry" id="concept-free-fall" data-concept-definition><h3>Selected free-fall bridge</h3><p>The additional implications connecting unit ratios to equal outcomes for a particular trial.</p><span class="source-anchor"><code>SelectedTestAndMassiveFreeFallBridge</code></span></article>
+          <article class="concept-entry" id="concept-oscillatory" data-concept-definition><h3>Oscillatory zero-average result</h3><p>Instantaneous anomalous accelerations in three nonstationary systems, each with a vanishing period average.</p><span class="source-anchor"><code>NonstationaryAccelerationCalculation</code></span></article>
+          <article class="concept-entry" id="concept-coordinate" data-concept-definition><h3>Open coordinate interpretation</h3><p>The explicit failure to establish coordinate independence for any of the three oscillatory effects.</p><span class="source-anchor"><code>CoordinateInterpretationRemainsOpen</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared self-gravity response</h3><p>A grounded comparison model in which a small test body and a self-gravitating binary have calculated, distinguished responses whose difference explains the anomaly.</p><span class="source-anchor"><code>sharedBodyDependentSelfGravityModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, semantic boundaries, and provenance</h2></div>
+        <p>The source map declares seven routes, thirty-three claims, and thirty-three sourced steps. Coverage interprets every atom with paper-local propositions, semantically realizes every route, and proves that the route certification is exhaustive. Eight independently certified physical countermodels now distinguish the printed Brans–Dicke coefficient and acceleration formulas, missing response-to-free-fall interpretation, test-body versus massive-body universality, Einstein versus Brans–Dicke cancellation, nonzero external gravity, and nonzero gravitational binding energy. Paper-local unresolved claims remain explicit hypotheses or open obligations.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared outputs</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Test element versus massive body</td><td>—</td><td>Scope, geodesic principle, open massive-body question</td><td><span class="status principle">independent physical root</span></td></tr>
+          <tr><td>Operational metric expansion</td><td>Scope</td><td>Calibration, general calculation, new metric probe</td><td><span class="status approximation">controlled calculation plus interpretation</span></td></tr>
+          <tr><td>Brans–Dicke appendix</td><td>Metric probe</td><td>Coefficient calculation, equation-(39a)/(40) formula, failure bridge, and cancellation-A failure</td><td><span class="status paper-derivation">paper derivation</span></td></tr>
+          <tr><td>Stationary two-body system</td><td>Scope; metric probe; Brans–Dicke appendix</td><td>Setup, acceleration calculation, Einstein/Brans–Dicke comparison</td><td><span class="status approximation">controlled circular-orbit reduction</span></td></tr>
+          <tr><td>Brans–Dicke massive-body violation</td><td>Scope; stationary two-body</td><td>Cross-scope setup, response calculation, equation-(3) formula, response bridge, witnessed extended free-fall violation</td><td><span class="status paper-derivation">paper calculation plus interpretation</span></td></tr>
+          <tr><td>Equilibrium sphere</td><td>Metric probe; appendix; stationary two-body</td><td>Sphere setup, virial calculation, theory comparison, selected free-fall agreement</td><td><span class="status approximation">virial reduction plus interpretation</span></td></tr>
+          <tr><td>Nonstationary systems</td><td>Scope</td><td>Oscillatory zero-average result and open coordinate scope</td><td><span class="status open">paper derivation ending in open obligation</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Scope · <code>scope_route_is_semantically_realized</code></summary><div>Certifies the controlled paper scope, test-element geodesic principle, and the theorem retaining the open massive-body question.</div></details>
+        <details><summary>Metric probe · <code>metric_probe_route_is_semantically_realized</code></summary><div>Consumes the scope certificate and certifies the operational calibration, supplied general metric calculation, and newly probed combination.</div></details>
+        <details><summary>Brans–Dicke appendix · <code>brans_dicke_appendix_route_is_semantically_realized</code></summary><div>Consumes the metric route and certifies the appendix calculation, equation-(39a)/(40) formula, separate nonzero-to-failure bridge, and failure of stationary cancellation condition A.</div></details>
+        <details><summary>Stationary binary · <code>stationary_two_body_route_is_semantically_realized</code></summary><div>Consumes scope, metric, and appendix certificates and certifies the circular-system setup, controlled calculation, and two-theory result.</div></details>
+        <details><summary>Brans–Dicke massive-body violation · <code>brans_dicke_massive_body_violation_route_is_semantically_realized</code></summary><div>Consumes the scope and stationary certificates, retains the explicit response calculation, value-level equation-(3) formula, and separate bridge, and certifies an actual unequal test-body/massive-body free-fall comparison.</div></details>
+        <details><summary>Equilibrium sphere · <code>equilibrium_sphere_route_is_semantically_realized</code></summary><div>Consumes all stationary prerequisites, certifies the virialized sphere comparison, and uses explicit ratio and agreement bridges for the selected free-fall equalities.</div></details>
+        <details><summary>Nonstationary systems · <code>nonstationary_systems_route_is_semantically_realized</code></summary><div>Consumes the scope route and certifies three instantaneous oscillatory terms, three zero averages, and the unresolved coordinate interpretation.</div></details>
+
+        <h3>All thirty-three source-mapped claims</h3>
+        <table><thead><tr><th>Claim group</th><th>Source anchor</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Paper scope, test-element geodesic principle, and open massive-body question</td><td>journal p. 1017</td><td>Controlled scope, physical principle, checked separation</td></tr>
+          <tr><td>Operational setup, general metric calculation, and metric-probe result</td><td>pp. 1017–1020, equations (4)–(20)</td><td>Physical calibration, controlled reconstruction, interpretation</td></tr>
+          <tr><td>Brans–Dicke coefficient calculation, equation-(39a)/(40) formula, nonzero-to-failure bridge, and cancellation failure</td><td>p. 1022 equations (39a)–(40); pp. 1024–1025 Appendix equations (A1)–(A23)</td><td>Paper calculation, value-level formula, interpretation bridge, and deduction</td></tr>
+          <tr><td>Stationary binary setup, calculation, and theory comparison</td><td>pp. 1020–1022, equations (21)–(40)</td><td>Physical setup, controlled approximation, paper deduction</td></tr>
+          <tr><td>Brans–Dicke response setup, response calculation, equation-(3) formula, response bridge, and extended free-fall violation</td><td>p. 1017 equation (3), and p. 1022 equation (40)</td><td>Physical setup, value-level component equations, reconstructed response bridge, checked interpretation</td></tr>
+          <tr><td>Sphere setup, virial calculation, theory comparison, and selected free-fall agreement</td><td>pp. 1017, 1020, 1022–1023, equations (41)–(47)</td><td>Physical setup, controlled virial approximation, deduction, interpretation</td></tr>
+          <tr><td>Nonstationary setup, calculation, zero-average result, and coordinate scope</td><td>pp. 1023–1024, equations (48)–(58)</td><td>Physical setup, paper calculation, deduction, open obligation</td></tr>
+        </tbody></table>
+
+        <h3>Four epistemic-status audits</h3>
+        <p><code>test_element_scope_retains_physical_principle_status</code> preserves the geodesic premise as a physical principle. <code>stationary_comparison_retains_controlled_approximation</code> propagates the controlled two-body calculation into the main comparison. <code>sphere_comparison_retains_virial_approximation</code> propagates the virial approximation into the sphere result. <code>coordinate_interpretation_retains_open_obligation</code> preserves the unresolved coordinate status at the end of the nonstationary route.</p>
+
+        <h3>Shared-framework audit</h3>
+        <p><code>body_dependent_self_gravity_model_retains_paper_semantics</code> verifies the exact paper-local model. <code>stationary_brans_dicke_result_makes_shared_response_route_applicable</code> packages the common-field setup, response calculation, anomaly, and interpretation. <code>stationary_brans_dicke_result_exhibits_nonvacuous_shared_response</code> records body and response noncollapse in the output-led result. <code>nordtvedt_self_gravity_model_inputs_establish_theory_model_grounding</code> grounds only the inhabited pre-response setup in its selected paper-local theory and world; the grounded theorem then supports transfer of every <code>BodyDependentSelfGravityClaim</code>.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source structure. <code>every_source_claim_has_semantics</code> covers all thirty-three claims, and <code>route_semantic_realization_is_exhaustive</code> covers all seven routes. The actual metric expansions, coefficient evaluations, orbital averages, virial reduction, response calculation, equation-(3) bridge, and coordinate assessment remain visible theorem inputs.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>K. Nordtvedt, Jr., <em>Equivalence Principle for Massive Bodies. II. Theory</em>, <em>Physical Review</em> 169 (1968), 1017–1025.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems and source derivation</h3>
+            <p class="identifier-run"><code>equation_forty_forces_nonzero_first_cancellation_combination</code><span aria-hidden="true"> · </span><code>named_brans_dicke_failure_does_not_supply_equation_forty</code><span aria-hidden="true"> · </span><code>selected_equation_forty_formula_retains_printed_combination</code><span aria-hidden="true"> · </span><code>selected_equation_forty_formula_forces_nonzero_combination</code><span aria-hidden="true"> · </span><code>selected_equation_forty_formula_establishes_cancellation_failure</code><span aria-hidden="true"> · </span><code>source_formula_forces_distinct_selected_acceleration_components</code><span aria-hidden="true"> · </span><code>named_equation_three_bridge_does_not_supply_source_formula</code><span aria-hidden="true"> · </span><code>selected_equation_three_formula_retains_both_acceleration_equations</code><span aria-hidden="true"> · </span><code>selected_equation_three_formula_forces_selected_acceleration_difference</code><span aria-hidden="true"> · </span><code>oscillatory_result_retains_coordinate_interpretation_obligation</code><span aria-hidden="true"> · </span><code>response_difference_does_not_supply_free_fall_difference_without_equation_three_bridge</code><span aria-hidden="true"> · </span><code>geodesic_test_element_scope_keeps_massive_body_question_open</code><span aria-hidden="true"> · </span><code>operational_mass_ratio_calibration_probes_new_metric_combination</code><span aria-hidden="true"> · </span><code>appendix_calculation_exposes_brans_dicke_cancellation_failure</code><span aria-hidden="true"> · </span><code>stationary_two_body_calculation_separates_einstein_cancellation_from_brans_dicke_anomaly</code><span aria-hidden="true"> · </span><code>stationary_brans_dicke_response_realizes_extended_free_fall_violation</code><span aria-hidden="true"> · </span><code>stationary_brans_dicke_response_refutes_strong_equivalence</code><span aria-hidden="true"> · </span><code>witnessed_brans_dicke_mismatch_establishes_massive_body_equivalence_failure</code><span aria-hidden="true"> · </span><code>virial_reduction_yields_theory_discriminating_massive_sphere_test</code><span aria-hidden="true"> · </span><code>stationary_einstein_results_realize_selected_test_and_massive_free_fall_comparisons</code><span aria-hidden="true"> · </span><code>nonstationary_systems_retain_oscillatory_terms_with_zero_period_average</code><span aria-hidden="true"> · </span><code>oscillatory_terms_retain_coordinate_interpretation_obligation</code><span aria-hidden="true"> · </span><code>body_dependent_self_gravity_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>stationary_brans_dicke_result_makes_shared_response_route_applicable</code><span aria-hidden="true"> · </span><code>nordtvedtSelfGravityDerivationObtains</code><span aria-hidden="true"> · </span><code>metric_expansion_and_stationary_bound_system_average_realize_source_mechanistic_self_gravity_explanation</code><span aria-hidden="true"> · </span><code>stationary_brans_dicke_result_establishes_shared_response</code><span aria-hidden="true"> · </span><code>stationary_brans_dicke_result_exhibits_nonvacuous_shared_response</code><span aria-hidden="true"> · </span><code>stationary_brans_dicke_result_realizes_mechanistic_self_gravity_explanation</code><span aria-hidden="true"> · </span><code>nordtvedt_self_gravity_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>stationary_brans_dicke_result_establishes_grounded_shared_response</code><span aria-hidden="true"> · </span><code>grounded_nordtvedt_response_transfers_every_shared_claim</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (9)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>metric_probe_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>brans_dicke_appendix_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>stationary_two_body_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>brans_dicke_massive_body_violation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>equilibrium_sphere_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>nonstationary_systems_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (13)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>early_source_contracts_are_premise_free</code><span aria-hidden="true"> · </span><code>response_and_sphere_bridges_are_premise_free</code><span aria-hidden="true"> · </span><code>nonstationary_source_contracts_are_premise_free</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_physical_predecessors</code><span aria-hidden="true"> · </span><code>nonstationary_route_uses_scope_without_stationary_result</code><span aria-hidden="true"> · </span><code>test_element_scope_retains_physical_principle_status</code><span aria-hidden="true"> · </span><code>stationary_comparison_retains_controlled_approximation</code><span aria-hidden="true"> · </span><code>sphere_comparison_retains_virial_approximation</code><span aria-hidden="true"> · </span><code>coordinate_interpretation_retains_open_obligation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (33)</h3>
+            <p class="identifier-run"><code>paperScope</code><span aria-hidden="true"> · </span><code>testElementGeodesicPrinciple</code><span aria-hidden="true"> · </span><code>massiveBodyQuestionAssessment</code><span aria-hidden="true"> · </span><code>massiveBodyQuestionOpen</code><span aria-hidden="true"> · </span><code>operationalRatioSetup</code><span aria-hidden="true"> · </span><code>generalMetricCalculation</code><span aria-hidden="true"> · </span><code>metricProbeResult</code><span aria-hidden="true"> · </span><code>bransDickeCoefficientCalculation</code><span aria-hidden="true"> · </span><code>equationFortyCoefficientFormula</code><span aria-hidden="true"> · </span><code>equationFortyFailureBridge</code><span aria-hidden="true"> · </span><code>bransDickeCoefficientFailure</code><span aria-hidden="true"> · </span><code>stationaryTwoBodySetup</code><span aria-hidden="true"> · </span><code>stationaryTwoBodyCalculation</code><span aria-hidden="true"> · </span><code>stationaryTheoryComparison</code><span aria-hidden="true"> · </span><code>bransDickeResponseSetup</code><span aria-hidden="true"> · </span><code>bransDickeFreeFallScope</code><span aria-hidden="true"> · </span><code>bransDickeBodyResponseCalculation</code><span aria-hidden="true"> · </span><code>equationThreeResponseFormula</code><span aria-hidden="true"> · </span><code>bransDickeResponseDifferenceBridge</code><span aria-hidden="true"> · </span><code>bransDickeExtendedFreeFallViolation</code><span aria-hidden="true"> · </span><code>gasSphereSetup</code><span aria-hidden="true"> · </span><code>gasSphereCalculation</code><span aria-hidden="true"> · </span><code>gasSphereTheoryComparison</code><span aria-hidden="true"> · </span><code>testElementUnitRatioBridge</code><span aria-hidden="true"> · </span><code>testTwoBodyFreeFallBridge</code><span aria-hidden="true"> · </span><code>testSphereFreeFallBridge</code><span aria-hidden="true"> · </span><code>selectedFreeFallBridge</code><span aria-hidden="true"> · </span><code>selectedTestMassiveFreeFallAgreement</code><span aria-hidden="true"> · </span><code>nonstationarySetup</code><span aria-hidden="true"> · </span><code>nonstationaryCalculation</code><span aria-hidden="true"> · </span><code>oscillatoryZeroAverage</code><span aria-hidden="true"> · </span><code>coordinateInterpretationAssessment</code><span aria-hidden="true"> · </span><code>coordinateInterpretationOpen</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (33)</h3>
+            <p class="identifier-run"><code>scope</code><span aria-hidden="true"> · </span><code>testGeodesic</code><span aria-hidden="true"> · </span><code>massiveQuestionAssessment</code><span aria-hidden="true"> · </span><code>massiveQuestion</code><span aria-hidden="true"> · </span><code>operationalSetup</code><span aria-hidden="true"> · </span><code>metricCalculation</code><span aria-hidden="true"> · </span><code>metricProbe</code><span aria-hidden="true"> · </span><code>bransDickeCalculation</code><span aria-hidden="true"> · </span><code>equationFortyFormula</code><span aria-hidden="true"> · </span><code>equationFortyBridge</code><span aria-hidden="true"> · </span><code>bransDickeFailure</code><span aria-hidden="true"> · </span><code>twoBodySetup</code><span aria-hidden="true"> · </span><code>twoBodyCalculation</code><span aria-hidden="true"> · </span><code>stationaryComparison</code><span aria-hidden="true"> · </span><code>bransDickeResponseSetup</code><span aria-hidden="true"> · </span><code>bransDickeFreeFallScope</code><span aria-hidden="true"> · </span><code>bransDickeResponseCalculation</code><span aria-hidden="true"> · </span><code>equationThreeFormula</code><span aria-hidden="true"> · </span><code>bransDickeResponseBridge</code><span aria-hidden="true"> · </span><code>bransDickeEquivalenceViolation</code><span aria-hidden="true"> · </span><code>sphereSetup</code><span aria-hidden="true"> · </span><code>sphereCalculation</code><span aria-hidden="true"> · </span><code>sphereComparison</code><span aria-hidden="true"> · </span><code>testUnitRatioBridge</code><span aria-hidden="true"> · </span><code>testTwoBodyBridge</code><span aria-hidden="true"> · </span><code>testSphereBridge</code><span aria-hidden="true"> · </span><code>selectedFreeFallBridge</code><span aria-hidden="true"> · </span><code>selectedFreeFallAgreement</code><span aria-hidden="true"> · </span><code>nonstationarySetup</code><span aria-hidden="true"> · </span><code>nonstationaryCalculation</code><span aria-hidden="true"> · </span><code>oscillatoryResult</code><span aria-hidden="true"> · </span><code>coordinateAssessment</code><span aria-hidden="true"> · </span><code>coordinateScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (33)</h3>
+            <p class="identifier-run"><code>stateScope</code><span aria-hidden="true"> · </span><code>stateTestGeodesic</code><span aria-hidden="true"> · </span><code>stateMassiveQuestionAssessment</code><span aria-hidden="true"> · </span><code>deriveMassiveQuestion</code><span aria-hidden="true"> · </span><code>stateOperationalSetup</code><span aria-hidden="true"> · </span><code>supplyMetricCalculation</code><span aria-hidden="true"> · </span><code>deriveMetricProbe</code><span aria-hidden="true"> · </span><code>supplyBransDickeCalculation</code><span aria-hidden="true"> · </span><code>stateEquationFortyFormula</code><span aria-hidden="true"> · </span><code>stateEquationFortyFailureBridge</code><span aria-hidden="true"> · </span><code>deriveBransDickeFailure</code><span aria-hidden="true"> · </span><code>stateTwoBodySetup</code><span aria-hidden="true"> · </span><code>supplyTwoBodyCalculation</code><span aria-hidden="true"> · </span><code>deriveStationaryComparison</code><span aria-hidden="true"> · </span><code>stateBransDickeResponseSetup</code><span aria-hidden="true"> · </span><code>stateBransDickeFreeFallScope</code><span aria-hidden="true"> · </span><code>supplyBransDickeResponseCalculation</code><span aria-hidden="true"> · </span><code>stateEquationThreeFormula</code><span aria-hidden="true"> · </span><code>stateBransDickeResponseBridge</code><span aria-hidden="true"> · </span><code>deriveBransDickeEquivalenceViolation</code><span aria-hidden="true"> · </span><code>stateSphereSetup</code><span aria-hidden="true"> · </span><code>supplySphereCalculation</code><span aria-hidden="true"> · </span><code>deriveSphereComparison</code><span aria-hidden="true"> · </span><code>stateTestUnitRatioBridge</code><span aria-hidden="true"> · </span><code>stateTestTwoBodyFreeFallBridge</code><span aria-hidden="true"> · </span><code>stateTestSphereFreeFallBridge</code><span aria-hidden="true"> · </span><code>stateSelectedFreeFallBridge</code><span aria-hidden="true"> · </span><code>deriveSelectedFreeFallAgreement</code><span aria-hidden="true"> · </span><code>stateNonstationarySetup</code><span aria-hidden="true"> · </span><code>supplyNonstationaryCalculation</code><span aria-hidden="true"> · </span><code>deriveOscillatoryResult</code><span aria-hidden="true"> · </span><code>stateCoordinateAssessment</code><span aria-hidden="true"> · </span><code>retainCoordinateScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (7)</h3>
+            <p class="identifier-run"><code>scope</code><span aria-hidden="true"> · </span><code>metricProbe</code><span aria-hidden="true"> · </span><code>bransDickeAppendix</code><span aria-hidden="true"> · </span><code>stationaryTwoBody</code><span aria-hidden="true"> · </span><code>bransDickeMassiveBodyViolation</code><span aria-hidden="true"> · </span><code>equilibriumSphere</code><span aria-hidden="true"> · </span><code>nonstationarySystems</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (7)</h3>
+            <p class="identifier-run"><code>testElementVersusMassiveBody</code><span aria-hidden="true"> · </span><code>operationalMetricExpansion</code><span aria-hidden="true"> · </span><code>scalarTensorCoefficientEvaluation</code><span aria-hidden="true"> · </span><code>stationaryBoundSystemCancellation</code><span aria-hidden="true"> · </span><code>scalarTensorMassiveBodyViolation</code><span aria-hidden="true"> · </span><code>virialMassiveSphereReduction</code><span aria-hidden="true"> · </span><code>oscillatoryAccelerationAssessment</code></p>
+          </div>
+        </div>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (31)</h3><p class="identifier-run"><code>equation_forty_forces_nonzero_first_cancellation_combination</code>, <code>named_brans_dicke_failure_does_not_supply_equation_forty</code>, <code>source_formula_forces_distinct_selected_acceleration_components</code>, <code>named_equation_three_bridge_does_not_supply_source_formula</code>, <code>geodesic_test_element_scope_keeps_massive_body_question_open</code>, <code>operational_mass_ratio_calibration_probes_new_metric_combination</code>, <code>selected_equation_forty_formula_retains_printed_combination</code>, <code>selected_equation_forty_formula_forces_nonzero_combination</code>, <code>selected_equation_forty_formula_establishes_cancellation_failure</code>, <code>appendix_calculation_exposes_brans_dicke_cancellation_failure</code>, <code>stationary_two_body_calculation_separates_einstein_cancellation_from_brans_dicke_anomaly</code>, <code>selected_equation_three_formula_retains_both_acceleration_equations</code>, <code>selected_equation_three_formula_forces_selected_acceleration_difference</code>, <code>stationary_brans_dicke_response_realizes_extended_free_fall_violation</code>, <code>stationary_brans_dicke_response_refutes_strong_equivalence</code>, <code>witnessed_brans_dicke_mismatch_establishes_massive_body_equivalence_failure</code>, <code>virial_reduction_yields_theory_discriminating_massive_sphere_test</code>, <code>stationary_einstein_results_realize_selected_test_and_massive_free_fall_comparisons</code>, <code>nonstationary_systems_retain_oscillatory_terms_with_zero_period_average</code>, <code>oscillatory_result_retains_coordinate_interpretation_obligation</code>, <code>oscillatory_terms_retain_coordinate_interpretation_obligation</code>, <code>response_difference_does_not_supply_free_fall_difference_without_equation_three_bridge</code>, <code>body_dependent_self_gravity_model_retains_paper_semantics</code>, <code>stationary_brans_dicke_result_makes_shared_response_route_applicable</code>, <code>metric_expansion_and_stationary_bound_system_average_realize_source_mechanistic_self_gravity_explanation</code>, <code>stationary_brans_dicke_result_establishes_shared_response</code>, <code>stationary_brans_dicke_result_exhibits_nonvacuous_shared_response</code>, <code>stationary_brans_dicke_result_realizes_mechanistic_self_gravity_explanation</code>, <code>nordtvedt_self_gravity_model_inputs_establish_theory_model_grounding</code>, <code>stationary_brans_dicke_result_establishes_grounded_shared_response</code>, <code>grounded_nordtvedt_response_transfers_every_shared_claim</code></p></div>
+      </section>
+    </details>
+          <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="scope">
+        <h3 data-route-field="identifier"><code>scope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>testElementVersusMassiveBody</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScope</code>, <code>stateTestGeodesic</code>, <code>stateMassiveQuestionAssessment</code>, <code>deriveMassiveQuestion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scope</code>, <code>testGeodesic</code>, <code>massiveQuestionAssessment</code>, <code>massiveQuestion</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="metricProbe">
+        <h3 data-route-field="identifier"><code>metricProbe</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>operationalMetricExpansion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>scope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateOperationalSetup</code>, <code>supplyMetricCalculation</code>, <code>deriveMetricProbe</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>operationalSetup</code>, <code>metricCalculation</code>, <code>metricProbe</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="bransDickeAppendix">
+        <h3 data-route-field="identifier"><code>bransDickeAppendix</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>scalarTensorCoefficientEvaluation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>metricProbe</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyBransDickeCalculation</code>, <code>stateEquationFortyFormula</code>, <code>stateEquationFortyFailureBridge</code>, <code>deriveBransDickeFailure</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>bransDickeCalculation</code>, <code>equationFortyFormula</code>, <code>equationFortyBridge</code>, <code>bransDickeFailure</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="stationaryTwoBody">
+        <h3 data-route-field="identifier"><code>stationaryTwoBody</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>stationaryBoundSystemCancellation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>scope</code>, <code>metricProbe</code>, <code>bransDickeAppendix</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateTwoBodySetup</code>, <code>supplyTwoBodyCalculation</code>, <code>deriveStationaryComparison</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>twoBodySetup</code>, <code>twoBodyCalculation</code>, <code>stationaryComparison</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="bransDickeMassiveBodyViolation">
+        <h3 data-route-field="identifier"><code>bransDickeMassiveBodyViolation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>scalarTensorMassiveBodyViolation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>scope</code>, <code>stationaryTwoBody</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateBransDickeResponseSetup</code>, <code>stateBransDickeFreeFallScope</code>, <code>supplyBransDickeResponseCalculation</code>, <code>stateEquationThreeFormula</code>, <code>stateBransDickeResponseBridge</code>, <code>deriveBransDickeEquivalenceViolation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>bransDickeResponseSetup</code>, <code>bransDickeFreeFallScope</code>, <code>bransDickeResponseCalculation</code>, <code>equationThreeFormula</code>, <code>bransDickeResponseBridge</code>, <code>bransDickeEquivalenceViolation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="equilibriumSphere">
+        <h3 data-route-field="identifier"><code>equilibriumSphere</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>virialMassiveSphereReduction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>metricProbe</code>, <code>bransDickeAppendix</code>, <code>stationaryTwoBody</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSphereSetup</code>, <code>supplySphereCalculation</code>, <code>deriveSphereComparison</code>, <code>stateTestUnitRatioBridge</code>, <code>stateTestTwoBodyFreeFallBridge</code>, <code>stateTestSphereFreeFallBridge</code>, <code>stateSelectedFreeFallBridge</code>, <code>deriveSelectedFreeFallAgreement</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>sphereSetup</code>, <code>sphereCalculation</code>, <code>sphereComparison</code>, <code>testUnitRatioBridge</code>, <code>testTwoBodyBridge</code>, <code>testSphereBridge</code>, <code>selectedFreeFallBridge</code>, <code>selectedFreeFallAgreement</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="nonstationarySystems">
+        <h3 data-route-field="identifier"><code>nonstationarySystems</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>oscillatoryAccelerationAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>scope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateNonstationarySetup</code>, <code>supplyNonstationaryCalculation</code>, <code>deriveOscillatoryResult</code>, <code>stateCoordinateAssessment</code>, <code>retainCoordinateScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>nonstationarySetup</code>, <code>nonstationaryCalculation</code>, <code>oscillatoryResult</code>, <code>coordinateAssessment</code>, <code>coordinateScope</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving seven routes, thirty-three claims, the test-element/massive-body distinction, operational metric calibration, general and Brans–Dicke coefficient inputs, value-level equation-(39a)/(40) and equation-(3) packages, a witnessed extended free-fall violation, stationary binary and virialized-sphere comparisons, explicit free-fall bridges, three zero-average oscillatory terms, the open coordinate obligation, four status audits, and the grounded shared self-gravity response.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Nordtvedt1968.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Nordtvedt1968/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Nordtvedt1968/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-scope","label":"Scope: weak-field metric theories","terms":["weak-field metric scope","weak-field geometrical scope","weak-field, slow-motion geometrical metric theories","weak slow-motion regime"]},
+      {"target":"concept-geodesic","label":"Principle: test-element geodesics","terms":["test-element geodesic principle","geodesic principle for the selected small mass element","test-element geodesics","small mass element follows the metric geodesic"]},
+      {"target":"concept-massive-question","label":"Boundary: massive-body question","terms":["open massive-body question","massive-body question remains open","massive-body universality","massive self-gravitating bodies"]},
+      {"target":"concept-calibration","label":"Measurement: operational calibration","terms":["operational ratio calibration","operational calibration","round-trip light time","source-mass conventions"]},
+      {"target":"concept-metric","label":"Probe: new metric combination","terms":["new metric combination","newly probed metric combination","general metric expansion","general metric calculation"]},
+      {"target":"concept-cancellation","label":"Coefficients: cancellation conditions","terms":["stationary cancellation conditions","cancellation condition A","cancellation conditions A and B","Brans–Dicke cancellation failure"]},
+      {"target":"concept-stationary","label":"Result: stationary binary","terms":["stationary binary comparison","stationary circular binary","stationary two-body comparison","Brans–Dicke inverse-square anomaly"]},
+      {"target":"concept-extended-violation","label":"Result: extended free-fall violation","terms":["extended free-fall violation","combined free-fall universality","test-body/massive-body mismatch","Brans–Dicke massive-body violation"]},
+      {"target":"concept-sphere","label":"Test: virialized sphere","terms":["virialized sphere test","equilibrium gaseous sphere","equilibrium sphere","virial reduction"]},
+      {"target":"concept-free-fall","label":"Interpretation: selected free fall","terms":["selected free-fall bridge","selected free-fall agreement","ratio-to-free-fall bridges","ratio-to-agreement implications"]},
+      {"target":"concept-oscillatory","label":"Dynamics: oscillatory terms","terms":["oscillatory zero-average result","oscillatory anomalous acceleration","instantaneous oscillatory terms","zero period average"]},
+      {"target":"concept-coordinate","label":"Open: coordinate interpretation","terms":["open coordinate interpretation","coordinate interpretation still open","coordinate independence","coordinate-independent status"]},
+      {"target":"concept-shared","label":"Shared semantics: self-gravity response","terms":["shared self-gravity response","body-dependent self-gravity response","shared response","grounded shared response"]},
+      {"target":"eq-open-question","label":"Equation 1: scope distinction","terms":["massive-body problem"]},
+      {"target":"eq-metric-probe","label":"Equation 2: metric probe","terms":["previously constrained data"]},
+      {"target":"eq-brans-dicke","label":"Equation 3: appendix failure","terms":["appendix coefficient calculation"]},
+      {"target":"eq-equation-forty","label":"Equation 3a: Brans-Dicke cancellation formula","terms":["first cancellation combination","nonzero Brans-Dicke reciprocal"]},
+      {"target":"eq-stationary","label":"Equation 4: stationary comparison","terms":["mass ratio of the binary"]},
+      {"target":"eq-equation-three","label":"Equation 4a: response-to-acceleration formula","terms":["selected nonzero field component","unit test response","nonunit Brans-Dicke response"]},
+      {"target":"eq-sphere","label":"Equation 5: sphere comparison","terms":["sphere's mass ratio"]},
+      {"target":"eq-free-fall","label":"Equation 6: selected fall results","terms":["fall result(test element)"]},
+      {"target":"eq-oscillations","label":"Equation 7: oscillatory result","terms":["inclined circular binary, elliptical binary"]},
+      {"target":"eq-coordinate-open","label":"Equation 8: unresolved status","terms":["explicit non-establishment"]},
+      {"target":"eq-shared-response","label":"Equation 9: shared response","terms":["calculated and distinguished test/body responses"]},
+      {"target":"eq-grounded-response","label":"Equation 10: grounding and transfer","terms":["truth in the selected world"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

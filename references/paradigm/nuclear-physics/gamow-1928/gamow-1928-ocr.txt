@@ -1,0 +1,432 @@
+204
+
+
+
+                 Zur      Quantentheorie              des     Atomkernes.
+                            Von    G. Gamow,       z. Zt. in Gottingen.
+                 Mit 5 Abbildungen.       (Eingegangen       am    2. August 1928.)
+
+Bs wird       der Versuch    gemacht,    die Prozesse     der a-Ausstrahlung         auf Grund   der
+Wellenmechanik naher zu untersuchen und den experimentell festgesteliten Zu-
+sammenhang zwischen Zerfallskonstante und Energie der a-Partikel theoretisch zu
+                                    erhalten.
+
+     § 1. Es ist schon dfters* die Vermutung ausgesprochen worden,
+da8 im Atomkern die nichtcoulombschen Anziehungskrafte eime sehr
+wichtige Rolle spielen. Uber die Natur dieser Krafte kénnen wir viele
+Hypothesen machen.
+         Es    kénnen   die Anziehungen           zwischen        den magnetischen Momenten
+der einzelnen Kernbauelemente                 oder    die von elektrischer und magne-
+                                                          tischer Polarisation herriihren-
+  U       ‘                                               den Krafte sein.
+                                                                Jedenialls nehmen diese
+                                                          Krafte mit wachsender Ent-
+                                                          fernung yom Kern sehr schnell —
+                                                          ab, und nur in unmittelbarer
+                                                          Nahe des Kernes iiberwiegen
+                                                          sie den Einflu8 der Coulomb-
+                                                          schen Kraft.
+                                                                Aus Experimenten iiber
+                                                          Zerstreuung      der «-Strahlen
+                            Fig.                           kiénnen wir schlieBen, daS, fir
+                                                           schwere    Elemente,   die An-
+‘ ziehungskrafte bis zu einer Entfernung ~ 10—2cm                           noch nicht merklich
+ sind.        So kénnen     wir    das   auf Fig.1      gezeichnete Bild        fiir den Verlaut
+ der potentiellen Energie annehmen.
+       Hier bedeutet 9°” die Entfernung, bis zu welcher experimentell nach-
+ gewiesen ist, daB Coulombsche Anziehung allein existiert.      Von #' be-
+ ginnen die Abweichungen (7 ist unbekannt und vielleicht viel kleiner
+ als #””) und bei 9”, hat die U-Kurve ein Maximum. Fiir » < #, herrschen
+ schon        die Anziehungskrifte        vor,     in diesem       Gebiet   wiirde     das Teilchen
+ den Kernrest wie ein Satelit umkreisen.
+
+          * J. Frenkel,      ZS.   f. Phys.      37, 243, 1926;      E. Rutherford,       Phil. Mag.
+ 4, 580, 1927; D. Enskog,           ZS. f. Phys. 45, 852,         1927.
+                 G. Gamow,   Zur Quantentheorie   des Atomkernes.                205
+
+
+     Diese Bewegung ist aber nicht stabil, da seine Energie positiv ist,
+und nach einiger Zeit wird das a-Teilchen wegfliegen (w-Ausstrahlung).
+Hier aber begegnen wir einer prinzipiellen Schwierigkeit.
+      Um wegzufliegen, muf das o-Teilchen eine Potentialschwelle von
+der Héhe U, (Fig. 1) iiberwinden, seine Energie darf nicht kleiner als U,
+sein.   Aber die Energie der o-Partikel ist, wie experimentell nach-
+gewiesen ist, viel kleiner.  Z. B. findet man* bei der Untersuchung der
+Streuung von   RaC’-w-Strahlen,      als sehr schnelle   Partikel,   an Uran,     da8
+fiir den Urankern das Coulombsche Gesetz bis zu einer Entfernung von
+3,2.10-12 cm gilt. Andererseits haben die von Uran selbst emittierten
+a-Partikeln eine Energie, die auf der AbstoSungskurve einem Kernabstand
+von 6,3.10—12cm (7, in Fig. 1) entspricht. Soll eine q-Partikel, die aus
+dem Inneren des Kernes kommt, wegfliegen, so miifte sie das Gebiet
+zwischen 7°, und 7, durchlaufen, wo ibre kinetische Energie negativ wire,
+was nach klassischen Vorstellungen natiirlich unméglich ist.
+      Um diese Schwierigkeit zu iiberwinden, machte Rutherford ** die
+Annahme, da die «-Partikel im Kerne neutral ist, da sie dort noch zwei
+Elektronen enthalten soll. Erst bei emem gewissen Kernabstand jenseits
+des Potentialmaximums verliert sie, nach Rutherford, ihre beiden Elek-
+tronen, die in den Kern zuriickfallen, und fliegt weiter unter Entwirkung
+der Coulombschen AbstofSungskraft.       Aber diese Annahme scheint sehr
+unnatiirlich und diirfte kaum den Tatsachen entsprechen.
+
+       § 2. Betrachten wir die Frage vom Standpunkt der Wellenmechanik,
+ so fallt die oben erwahnte Schwierigkeit von selbst fort. In der Wellen-
+ mechanik nimlich gibt es fiir ein
+‘Teilchen immer eine von Null ver-
+ schiedene Ubergangswahrscheinlich-
+keit, von einem Gebiet in ein anderes
+Gebiet gleicher Energie, das durch
+eme beliebig, aber endlich hohe
+Potentialschwelle von dem ersten
+getrennt ist ***,
+      Wie wir weiter -sehen werden, ist die Wahrscheinlichkeit eines
+solehen Uberganges allerdings sehr klein, und zwar um so kleiner, je
+
+       * Rutherford, |. c., 8.581.
+     #* Derselbe, l.c., 8. 584.
+    *** Siehe z. B. Oppenheimer,     Phys. Rev. 31, 66, 1928;   Nordheim,       ZS. f.
+Phys. 46, 833, 1927.
+                                                                     14*
+  4\
+206                                           G. Gamow,
+
+
+héher die zu tiberwindende Potentialschwelle ist. Um diese Tatsache
+zu erliutern, wollen wir ein einfaches Beispiel untersuchen.
+      Wir haben eine rechteckige Potentialschwelle und wir wollen die
+Lisung der Schriédingerschen Gleichung finden, welche den Durchgang
+der Partikel von rechts nach links darstellt. Fiir die Energie # schreiben
+wir die Wellenfunktion ~ in der folgenden Form:                            ;
+                                          _ 2aiE
+                                  A             Ce      ee
+wo 4 (g) der Amplitudengleichung:
+                             Ow        . Satm
+                             Og            he     (E—U)V7=—0                        (1)
+geniigt.
+       Fiir das Gebiet I haben wir die Lésung
+                                  BP, = Acos(kq + a),
+wo A und @ zwei beliebige Konstanten sind und
+                                              222m            .—
+                                       k= -       :       -VE                      (2a)
+bedeutet.       In dem Gebiet II lautet die Lisung
+                                                pay)               Ul
+                              B,, =       Be       Ba   + Boet*@,
+wo
+                                  es          Se earns
+                                  k=      LAL i.ju,—£                              (2b)
+ist.
+       An der Grenze         g=        0 gelten die Bedingungen:
+
+                vr (0) = dr (0) und               Sel.                      Sel.
+woraus      wir leicht
+                         A    :                                         A    .
+           4.      gang           C9)                Be
+erhalten, wo
+                                                          1
+                                       sin
+                                         f =
+
+
+ist.
+       Die Lisung im Gebiet II lautet daher:
+
+             Po ;        2sing-
+                                  [sin (@ + &).e-* 4 — sin(a — 9) et #4.
+       In UI haben wir wieder:
+                                  Pr      =     Coos (kq + 8).
+                           Zur Quantentheorie    des Atomkernes.                        207
+
+
+      An der Grenze g = U haben wir aus den Grenzbedingungen:
+
+      Bede [sin (% + #) e— *’ — sin (a — #) et /*"] —                 Coos (kl + B)
+mud
+ A    ;    :              :   :                ,
+eae Ki [— sin(a + &) e— /* — sin (& — &) et '*’)] —=                  —k Cocos
+                                                                             (kl + 8B).
+
+      So ist:
+                     og terme tant
+                              ae      tf her)|simt@            mayen
+
+                            —|1 -‘2 sin (% — $) sin (% + ) _
+
+
+                            +[1+ (Z) |sint @ + operat.                                   (3)
+      Die Ausrechnung des # ist fiir uns nicht von Interesse.        Uns
+interessiert nur der Fall, wo Uk’ sehr gro$ ist, so da8 wir nur das erste
+Glied in (3) zu beriicksichtigen brauchen.
+      So haben wir die folgende Liésung:
+            Links:                                       Rechts :
+                       ; ¥.                           Hs 292
+      Acos(kq+ a) ... ae                           + (=)ie. e+          cos (kg + B).
+
+
+      Wenn wir jetzt a — $ statt a schreiben, die erhaltene Lésung mit ¢
+
+ multiplizieren und beide Liésungen addieren, so erhalten wir links:
+                                     yw —     Actat+a,                                  (4a)
+ rechts aber:
+
+
+              = gca| + GG) feet tein @ — 9) cos ea +
+                     — icos (o + #)cos(kg + B')},                                       (4b)
+ wo f' die neue Phase ist.
+                                  f             EB
+                                         ., 2mi=t                 ae
+            shits 8     ibe st
+       Multiplizieren wir diese Lisung mit e    ” , so erhalten wir fiir p
+ links die (von rechts nach links) laufende Welle, rechts aber den kom-
+ plizierten, von der stehenden Welle wenig abweichenden Schwingungs-
+ prozeB mit einer sehr grofen (e’*’) Amplitude.      Das bedeutet nichts
+-anderes,     als daB die von        rechts   kommende    Welle     teils reflektiert   und
+ teils durchgegangen ist.
+208                                  G. Gamow,
+
+
+      So sehen wir, dai die Amplitude der durchgegangenen Welle um so
+kleiner ist, je Kleiner die Gesamtenergie HW ist, und zwar spielt der
+Faktor:
+                           pr                    ye
+                                   27. Jas
+                                         m To
+
+
+
+in dieser Abhiingigkeit die wichtigste Rolle.
+      $3. Jetzt kdnnen wir das Problem fiir zwei symmetrische Potential-
+schwellen (Fig. 3) lésen.  Wir werden zwei Lisungen suchen,
+      Eine Lisung soll fiir positive q gelten und fir g > q +€ die
+Welle:
+                                 Ae “C y tr tate)
+geben. Die andere Lisung gilt fiir negative g und gibt fir ¢ << — (q +9
+die Welle
+                                    i (FF wt+qx'—«)
+                                   Py     Soh          ‘
+      Dann kinnen wir die beiden Lisungen an der Grenze g = 0 nicht
+stetig aneinanderfiigen, denn wir haben hier zwei Grenzbedingungen zu
+
+
+
+
+ erfiillen und nur eine Konstante a zur Verfiigung. Die physikalische
+.Ursache dieser Unmiglichkeit ist, daB die aus diesen zwei Lésungen
+ konstruierte w-Funktion dem Erhaltungssatz
+                   + (Qo
+                       +0
+
+              5\
+              Ot     veydg  i        zene eradwy
+                                = 2 Gere      wy —— yverad
+                                                        grad wp);
+                 = (tapeb))
+nicht geniigt.
+      Um    diese Schwierigkeit zu iiberwinden,            miissen wir annehmen,   daf
+die Schwingungen gediimpft sind, und # komplex setzen:
+
+                                  E=£,+3         ei
+                                                 4x’
+wo HE, die gewéhnliche Energie ist und A das Dimpfungsdekrement
+(Zerfallskonstante). Dann sehen wir aber aus den Relationen (2a) und (2b),
+                         Zur Quantentheorie        des Atomkernes.                   209
+
+
+  da8$ auch #& und k’ komplex sein sollen, d. h., da die Amplitude unserer
+  Wellen auch von der Koordinate q expotentiell abhingt.      Z. B. fir die
+  lanfende Welle wird die Amplitude in Richtung der Wellenausbreitung
+  wachsen. Das bedeutet aber nichts weiter als daS, wenn die Schwingung
+  am Ausgangspunkt der Welle gedimpit ist, die Amplitude des friiher
+  ausgegangenen Wellenstiickes gréfer sein mu.       Wir kénnen jetzt a so
+  wiahlen, da die Grenzbedingungen erfillt werden.        Aber die strenge
+  Liésung interessiert uns nicht.        Wenn A im Vergleich mit g klein ist
+                                                                              h
+
+  (far RaC’       ist sae       Pee gh 9 Qu
+                                          occh                     A         10+ 6 sec
+                             10-27 sec                            Paste             ey
+  so ist die Anderung der ¥ (q) sehr klein, und wir kénnen einfach die alte
+
+  Lésung mit ee multiplizieren.
+       Dann lautet der Erhaltungssatz:
+
+           et,
+           ee                      gy)   gg                      ahORR. git
+           Ot ?     |Piru        Pum          44                CSO elke      oka
+                    — (q+)
+  woraus
+
+                               4hk sin? &                       BE NS      eae 5      J
+              i=                                           -€      h                 (5)
+                     amt + (7
+                            5)J20 + a                  #
+
+  folgt, wo x eine Zahl.von der GréSenordnung | ist.
+        Diese Formel gibt die Abhingigkeit der Zerfallkonstante von der
+  Zerfallsenergie fiir unser einfaches Kernmodell.
+        § 4. Jetzt kénnen wir zu dem Falle des wirklichen Kernes iiber-
+  gehen.
+        Wir kénnen die entsprechende Wellengleichung nicht lésen, da wir
+  den genauen Potentialverlauf in der Nahe des Kernes nicht kennen. Aber
+  einige, fiir unser einfaches Modell erhaltene, Ergebnisse kénnen wir auch
+  auf den wirklichen Kern ohne genaue Kenntnis des Potentialverlauis
+  iibertragen.
+        Wie gewohnlich im Falle der Zentralkraft, werden wir die Lisung
+  in Polarkoordinaten suchen, und zwar in der Form
+                                  wu (0,9) 4(0).
+       Fiir w erhalten wir die Kugelfunktionen, und y mu8 der Differential-
+_ gleichung:
+       0’         dy     2um           f     oon(m+1))7        __
+       or.” a4             Catal = ro                 r? ‘|x=0
+210                                    G. Gamow,
+
+
+gentigen, wo ” die Ordnung der Kugelfunktion ist. Wir kénnen m = 0
+annehmen, denn wenn 7” >> 0, wiirde das wirklich sein, als ob die potentielle
+Energie vergréfert wire, und infolgedessen wird fiir diese Schwingungen                     Gr
+                                                                                            ee
+                                                                                             t
+
+
+                                       die Dampfung viel kleiner.     Die
+                                       Partikel mu8 zuerst in den Zustand
+                                                 ” =   0 iibergehen und kann erst
+                                                 dann wegfliegen.
+                                                      Es ist sehr gut méglich, dab
+                                                 derartige Ubergiinge die y-Strah-
+                                                 len    verursachen,      welche    stets
+                                     o-Emission begleiten. Der wahr-
+                                      scheinliche Verlauf von U ist in
+                                     Fig. 4 wiedergegeben.
+      Fiir groBe Werte von 9 werden wir fiir y die Liésung
+                               aes 9)(22amt             kr)
+                                   r
+annehmen.
+      Obgleich man die genaue Liésung des Problems in diesem Falle nicht
+erhalten kann, kénnen wir doch sagen, da8 in den Gebieten I und II |
+yx im Mittel   nicht   rasch   (in dreidimensionalem          Falle    etwa   wie -) ab-
+
+nehmen wird.
+     Im Gebiet IIf wird aber y expotentiell abnehmen, und zwar kénnen
+wir in Analogie mit unserem einfachen Falle erwarten, da der Zu-
+sammenhang zwischen Amplitudenabnahme und # durch den Faktor:
+
+                                 ele            (gay
+                                                   Bar
+                                            r
+angenahert gegeben ist.            s
+     Bei Anwendung des Erhaltungssatzes kénnen wir wieder die Formel:
+
+                                         In Jam (\u—#
+                         A=D.e                             Edr                        (6)
+                                                   a)
+schreiben, wo JD von den besonderen Eigenschaften des Kernmodells
+abhingt. Die Abhingigkeit des JD von H kénnen wir neben den der
+expotentiellen Abhingigkeit des zweiten Faktors vernachlissigen.
+      Wir kénnen auch statt des Integrals
+
+                                   (Vo—Bar
+                                  Fy
+                               Zur Quantentheorie                        des Atomkernes.                                      211
+
+
+ angenihert das Integral:
+                                              2 Ze
+                                                  EE       2
+
+                                                    Ze
+                                                  \yV ‘ ad                              9
+                                                  0
+ setzen.
+      Der     relative        Fehler,              den       wir         dabei     begehen,            wird   von       Grifen-
+ ordnung                                          a
+
+
+
+
+                                             So
+
+
+
+         Da _ klein ist, so wird dieser Fehler nicht sehr gro.                                                   Da bei den
+           2
+ verschiedenen        radioaktiven Elementen                                 #/ nicht sehr verschiedene                  Werte
+ hat, schreiben wir angenihert:
+                                    2 Zer                                                   2 Ze
+                          y             Eo                                                  “Fan
+                     4n2V2m                       2Ze                                   0          2Ze
+ 1gi—lgD
+    =I]  —                :         (lV :                        a   Bart               2[] Ear
+                                                                                        —    a                           %   an|
+                                                                                                                               iH}
+
+     d                              0                                                       0
+
+
+ a                                       Ig — Const,
+                                                 + Br. dE,
+
+                                je                                                                 F
+ wo                             272                                                                2 Ze2
+
+
+                     2m          WZe                                               Aa       V2m               dr
+ oe              ee                 |                        oe                         ree Sera
+                                                                                                        | a
+                                0                                                                  0
+         Setzen wir:
+
+                                                       Rear”
+                                                             —           E
+
+
+
+
+ so ist:                      ee:                            é                                  we                            (7)
+
+             » —       St V2m.22e                                    dg           sx    2m.                2Ze
+                 i            2h Ele                             y2           ;                 h Bele              j
+                                                        rs           Q
+                                                       0
+
+         Nun wollen       wir diese Forme]                               mit den experimentellen Tatsachen
+_ vergleichen.       Es ist bekannt*,                        daS, wenn             wir als Abszisse die Energie
+
+         * Geiger     und Nuttall,                    Phil: Mag. 28, 439, 1912; Swinne,                          Phys. ZS. 18,
+ 14, 1912.
+                  &. Gamow, Zar Quantentheorie des Atomkernes.               --
+212                                          —
+
+
+
+der w-Partikel, als Ordimate den Logarithmus der Zerfallkonstam
+tragen, alle Punkte far eine bestimmte radioaktive Familie auf
+Geraden liegen.  Fir verschiedene Familien erhalt               man    verse
+parallele Gerade. Die empirische Formel lautet:
+                              lgi =   Const + bE,
+wo b eine allen radioaktiven Familien gemeinsame Konstante ist.
+                                       _ Der experimentelle Wert
+                                   (aus RaA und Ra berechnet) ist
+                                                  bape.== 1,022 50s
+                                                Wenn wir aber in unsere Forme
+                                        den Energiewert fiir RaA einsetzen,
+                                        so gibt die Rechnung
+                                                  Uneor == 0          AGG
+                                             Die Ubereinstimmung der GréBen-
+                   oes                  ordnung      zeigt,     da     die     Grund-—
+ annahme     der Theorie richtig sein dirfte.     Nach unserer Theorie miissen
+
+ Energie muS 6 abnehmen, dh, daS log/ etwas langsamer als H ab
+ nehmen mu.    Hiermit stimmten die Messungen von Jacobsen*
+
+ konstante    den Wert 8,4. 10° erhalt, wabrend aus           dem linearen
+ der Wert 5.10° folgt.
+     Zam Schlu8 méchte ich noch meinem Freund N. Kotschin me
+ pears Dank pa     ce fiir die frenndliche sSesperiiets says ee 1
+
+: lag in seinem Institut zu arbeiten, herilich danken.
+
+      whine cir Institut fir theoretische Physik, 29. Juli 1928.
+
+      * Pir andere Elemente    erhalten wir angenahert denselben Wert, da Z fi
+ verschiedene radioaktive Elemente nur wenig verschieden ist.
+      7% Jacobsen, Phil. Mag. 47, 23, 1924.
+

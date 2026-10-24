@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Hastings and Koma's spectral-gap clustering paper.">
+  <title>Spectral Gap and Exponential Decay of Correlations — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 077</span></div>
+      <p class="kicker">Formal reconstruction · Finite propagation, spectral filtering, and clustering</p>
+      <h1>Spectral Gap and Exponential Decay of Correlations</h1>
+      <p class="subtitle">Power-law and exponential propagation bounds, Gaussian frequency filtering, uniform thermodynamic-limit transfer, corrected bosonic clustering, unsubtracted fermionic decay, self-similarity strengthening, U(1) model upgrades, controlled degeneracy growth, and the exact scope of the gap–correlation implication</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> M. B. Hastings and T. Koma</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.HastingsKoma2006</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">For local quantum lattice systems, time slicing and iteration over overlapping supports yield state-independent Lieb–Robinson propagation bounds. Power-law interactions produce a finite-velocity interpretation with an algebraic spatial tail; exponentially decaying interactions produce exponential suppression outside an effective cone. Independently, a uniform gap above a possibly degenerate ground sector and a Gaussian negative-frequency filter separate excited-sector and ground-sector contributions. Combining either propagation form with filtering first produces a uniformly controlled corrected-clustering estimate in every admissible finite volume; an explicit bridge transfers that property through the selected thermodynamic-limit ground state. The resulting infinite-volume bosonic correlation decays only after its ground-sector correction is subtracted. The analogous fermionic anticommutator calculation, together with a normalized ground-projection identity, cancels the correction and establishes decay of the unsubtracted fermionic correlation. Finite ground degeneracy plus distant self-similar copies and prior decay removes the bosonic correction as well. Translations realize this mechanism in selected finite-range U(1)-symmetric XXZ or Hubbard models, upgrading an imported stretched-exponential result to exponential decay. A further controlled route allows finite-volume ground degeneracy to grow slowly enough. The proof uses only real-time propagation, does not prove the converse from clustering to a gap, and does not claim raw decay for every gapped bosonic correlation.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">9 routes · 45 semantic claims · 3 independent roots for power-law propagation, exponential propagation, and spectral filtering · explicit finite-volume-to-limit transfer inside corrected bosonic clustering · sibling corrected-bosonic and fermionic branches · 3 strengthenings branching from corrected bosonic clustering · complete scoped synthesis · 12 independent fidelity boundaries · 3 shared semantic adapters, with explicit theory/world grounding for propagation and clustering</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formalization separates dynamics from spectral analysis. Two independent support-chain routes begin with the same local lattice and separated-observable setup but assume different interaction decay. Their calculations produce power-law or exponential real-time propagation estimates; interpreting the velocity scale as an information speed is retained as an interpretive step.</p>
+        <p>A third independent route assumes a uniformly positive volume-independent gap, a ground-sector projection, and convergent ground expectations. Spectral decomposition and a Gaussian negative-frequency lemma isolate excited-frequency terms while leaving an explicit ground-sector contribution.</p>
+        <p>Bosonic clustering composes either propagation form with filtering, bounds a real-time integral, and optimizes the decay parameter against distance and gap. It then separately requires pointwise finite-volume corrected clustering, uniformity of the estimate, and a selected thermodynamic-limit relation before transferring decay to the infinite-volume ground state. The paper-local result retains the printed ground-sector subtraction, the power-law and exponential branches, and the velocity- and gap-dependent tilde rates. Fermionic clustering repeats the real-time construction with anticommutators and then uses a projection identity to reach the unsubtracted correlation.</p>
+        <p>Three later routes strengthen or apply the corrected bosonic theorem: finite-degeneracy self-similarity removes the correction; translation and an imported U(1) decay theorem yield exponential model correlations; and controlled finite-volume degeneracy growth extends the result. Lean preserves every correction, imported premise, growth condition, and nonconverse scope.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every physical statement, dependency, and qualifier below comes only from <code>HastingsKoma2006.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Support-chain estimates, Gaussian filtering, thermodynamic limits, parameter optimization, matrix arguments, and model-specific decay bounds remain proposition-valued inputs. Equation (4) is the encoded selected scalar component of the original v3 pp. 5–6 corrected bosonic bound; no other unencoded numerical decay formula is introduced.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#propagation">2 · Propagation</a><a href="#filtering">3 · Filtering</a><a href="#bosonic">4 · Bosonic clustering</a><a href="#fermionic">5 · Fermionic decay</a><a href="#strengthening">6 · Strengthenings</a><a href="#scope">7 · Scope</a><a href="#shared">8 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Propagation and filtering are independent; corrected clustering is the junction</h2></div>
+        <p class="lead dropcap">Power-law propagation, exponential propagation, and spectral filtering begin independently. The local clustering premise accepts either propagation result, but the source-map certification lists both propagation routes and filtering as declared dependencies. Bosonic and fermionic routes then diverge. Self-similarity, U(1) models, and controlled degeneracy growth branch only from corrected bosonic clustering.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-independent"><div class="route-node entropy"><strong>Power-law propagation</strong><span>support chains · algebraic tail · finite-velocity interpretation</span></div><div class="route-node entropy"><strong>Exponential propagation</strong><span>support chains · exponential outside-cone suppression · finite velocity</span></div></div>
+          <div class="route-node entropy"><strong>Spectral filtering</strong><span>uniform gap · spectral decomposition · Gaussian negative-frequency filter · ground-sector term</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ propagation alternative + filtering</div>
+          <div class="route-independent"><div class="route-node primary"><strong>Corrected bosonic clustering</strong><span>real-time integral · optimized rate · uniform finite-volume estimate · thermodynamic-limit transfer · printed corrected bound</span></div><div class="route-node primary"><strong>Fermionic decay</strong><span>anticommutator calculation · projection identity · unsubtracted correlation</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ bosonic branch only</div>
+          <div class="route-independent"><div class="route-node extension"><strong>Self-similarity</strong><span>finite degeneracy · distant copies · correction vanishes</span></div><div class="route-node extension"><strong>U(1) model upgrade</strong><span>imported stretched decay · translations · exponential result</span></div></div>
+          <div class="route-node extension"><strong>Infinite-degeneracy extension</strong><span>controlled finite-volume growth · distant-copy matrix estimate · infinite-volume limit</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ every route + scope</div>
+          <div class="route-node warning"><strong>Complete scoped result</strong><span>finite optimized rate · real-time only · no converse · bosonic correction remains necessary in general</span></div>
+          <figcaption id="route-caption">Figure 1. Direct dependencies. Corrected bosonic decay is not raw decay, and neither propagation nor a gap supplies the other ingredients.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Qualification</th></tr></thead><tbody>
+          <tr><td>Support-chain bound to information velocity</td><td><span class="status interpretation">interpretive inference</span></td><td>The commutator estimate is calculated; its velocity is interpreted as an upper information speed.</td></tr>
+          <tr><td>Gap to frequency separation</td><td><span class="status paper-derivation">spectral/filter calculation</span></td><td>Spectral decomposition and Gaussian filtering are independent explicit inputs.</td></tr>
+          <tr><td>Propagation plus filtering to finite-volume control</td><td><span class="status paper-derivation">calculation</span></td><td>The real-time integral is bounded and the filter parameter optimized before the limit is taken.</td></tr>
+          <tr><td>Finite-volume control to infinite-volume clustering</td><td><span class="status paper-derivation">uniform limit transfer</span></td><td>Every admissible volume must satisfy the corrected estimate, the family must be uniform, and the selected ground state must be its thermodynamic limit.</td></tr>
+          <tr><td>Corrected to raw fermionic correlation</td><td><span class="status paper-derivation">projection identity</span></td><td>A normalized ground-average identity cancels the fermionic correction.</td></tr>
+          <tr><td>Corrected to raw bosonic correlation</td><td><span class="status paper-derivation">self-similarity matrix argument</span></td><td>Finite degeneracy alone is insufficient; distant symmetry copies and prior decay are required.</td></tr>
+          <tr><td>U(1) example upgrade</td><td><span class="status imported">imported result</span></td><td>Earlier stretched-exponential decay is invoked, then strengthened using translation self-similarity.</td></tr>
+          <tr><td>Growing degeneracy extension</td><td><span class="status approximation">controlled extension</span></td><td>Finite-volume degeneracy must be small relative to volume and satisfy a matrix estimate.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="propagation">
+        <div class="section-head"><span class="section-number">02</span><h2>One support-chain mechanism yields two spatial decay regimes</h2></div>
+        <p class="lead">The shared setup is a valid local Hamiltonian system on a graph-metric lattice with finite-dimensional local Hilbert spaces and an available fermionic Fock description. Two observables occupy disjoint, metrically separated regions. Time slicing gives a commutator integral inequality, and iteration over overlapping supports converges.</p>
+
+        <div class="equation" id="eq-support">
+          time-sliced commutator inequality
+          + convergent overlapping-support expansion
+          + interaction-decay control
+          → state-independent real-time propagation bound.
+          <span class="condition">support-chain calculation shared by the two propagation routes</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>Under a power-law interaction assumption, controlled chain sums yield a Lieb–Robinson estimate with an algebraic spatial tail. Under an exponential interaction assumption, they yield exponential suppression outside the effective cone. Each selected interaction class is explicit.</p>
+
+        <div class="equation" id="eq-propagation">
+          power-law interaction → finite-velocity bound with algebraic tail,
+          <br>
+          exponential interaction → finite-velocity bound with exponential outside-cone suppression.
+          <span class="condition">velocity-as-information-speed is an interpretation of the calculated parameter</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Two propagation theorems</span><span class="status interpretation">calculation + physical interpretation</span></div><p>Both theorems retain setup, chain control, calculated bound, state independence, spatial tail, and finite-velocity interpretation.</p><span class="source-anchor"><code>support_chain_iteration_establishes_power_law_propagation</code> · <code>support_chain_iteration_establishes_exponential_propagation</code> · v3 pp. 18–22</span></div>
+      </section>
+
+      <section id="filtering">
+        <div class="section-head"><span class="section-number">03</span><h2>A uniform spectral gap enables filtering but does not provide propagation</h2></div>
+        <p class="lead">The filtering setup uses actual finite Hamiltonian and spectral-projection matrices. The selected band lies at the bottom of the spectrum; its width tends to zero, while a positive lower bound on the gap above it is independent of volume. Exact finite-volume degeneracy is not required. Normalized vector states, normalized ground-sector traces, and their projected bilinear weak-star limits remain distinct.</p>
+        <p>The <a href="../review/StatePositivity.html">state-positivity review</a> exposes the shared expectation condition: every a* a has a real nonnegative expectation, not merely a nonnegative real part. A checked projection bound and an independent two-outcome counterexample make the distinction inspectable. The finite vector and ground-average constructions and their weak-limit preservation retain this stronger condition; positivity alone does not identify a physical ground sector. Human semantic review remains pending.</p>
+        <p>The finite-sector Hamiltonian now supplies an actual unitary generator, and the local restriction intertwines that evolution with the source Hamiltonian. Contractive imaginary time requires an additional nonnegative-energy premise. A checked family with energies <code>0, 1/(n+1), 2</code> has a uniform gap and vanishing band splitting, yet its two-dimensional ground-band projection is never its exact finite-volume kernel projection. <span class="source-anchor"><code>ground_bands_realize_finite_hamiltonian_dynamics</code> · <code>QuasiDegenerateGroundControl.actual_finite_band_dynamics_do_not_require_exact_kernel</code> · v3 pp. 5–6</span></p>
+
+        <div class="equation" id="eq-filter">
+          uniform gap + ground-state spectral decomposition
+          + Gaussian negative-frequency filter
+          → extracted negative-frequency term
+          + explicitly separated ground-sector contribution.
+          <span class="condition">separated local observables; no propagation conclusion follows from the gap alone</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Spectral-filtering theorem</span><span class="status paper-derivation">decomposition + Gaussian lemma</span></div><p>The theorem certifies the complete filtering setup and all four spectral outputs without importing a Lieb–Robinson estimate.</p><span class="source-anchor"><code>gaussian_filter_separates_excited_and_ground_sector_terms</code> · v3 pp. 10–12</span></div>
+      </section>
+
+      <section id="bosonic">
+        <div class="section-head"><span class="section-number">04</span><h2>The generic bosonic conclusion is decay after a ground-sector subtraction</h2></div>
+        <p class="lead">For a separated commuting bosonic pair, the setup combines filtering with either established propagation form. The real-time integral is bounded by the propagation estimate, and the filter parameter is optimized against separation and the gap. Those finite-volume estimates do not become an infinite-volume theorem automatically.</p>
+
+        <p>The transfer setup selects an exhausting sequence of admissible volumes and actual normalized vectors in their ground bands. The finite corrected correlations satisfy a common bound plus an error tending to zero. Weak-star convergence of both the ordinary and projected terms then proves the limiting inequality in Lean. The analytic estimates remain explicit inputs.</p>
+
+        <div class="equation" id="eq-bosonic">
+          |&omega;(A<sub>X</sub>B<sub>Y</sub>)
+          − 1/2 [&omega;(A<sub>X</sub>P<sub>0</sub>B<sub>Y</sub>)
+          + &omega;(B<sub>Y</sub>P<sub>0</sub>A<sub>X</sub>)]|
+          <br>
+          &le; Const. &times;
+          { [1 + dist(X,Y)]<sup>−&eta;&#771;</sup> for power-law interactions;
+          exp[−&mu;&#771; dist(X,Y)] for exponential interactions },
+          <br>
+          &eta;&#771; = &eta; / (1 + 2v<sub>&eta;</sub>/&Delta;E),
+          &mu;&#771; = &mu; / (1 + 2v<sub>&mu;</sub>/&Delta;E).
+          <span class="condition">literal selected scalar component of the original v3 pp. 5–6 corrected bosonic theorem; raw decay is not established in general</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>The formula readout keeps the two projection terms separate and chooses the power-law or exponential branch from the selected interaction class. Its domain requires an actual selected separation, positive gap and bare decay parameters, nonnegative velocity scales, and a nonnegative prefactor. The finite-volume transfer remains a separate logical step; the formula is retained beside, rather than substituted for, the shared clustering endpoint.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Uniform transfer and corrected bosonic clustering</span><span class="status paper-derivation">real-time integral + optimization + thermodynamic transfer</span></div><p>The limit theorem first establishes corrected clustering for the selected infinite-volume ground state from pointwise finite-volume control, uniformity, and the limit relation. The strengthened clustering theorem then returns the specified correction, calculated corrected bound, transferred decay, and printed value-level formula.</p><span class="source-anchor"><code>uniform_finite_volume_bounds_transfer_bosonic_clustering</code> · <code>gap_filter_and_real_time_bound_establish_bosonic_clustering_with_formula</code> · <code>bosonic_clustering_result_retains_printed_bound</code> · v3 pp. 5–7, 10–14, and 17–22</span></div>
+      </section>
+
+      <section id="fermionic">
+        <div class="section-head"><span class="section-number">05</span><h2>The fermionic anticommutator route reaches the unsubtracted correlation</h2></div>
+        <p class="lead">For a separated anticommuting pair, the filtering calculation retains a corrected bound for the chosen vector-state limit and a separate corrected bound for the normalized ground-sector average. Only the latter is combined with the trace identity. A bound for one arbitrary ground vector cannot be substituted for the average's bound.</p>
+
+        <div class="equation" id="eq-fermionic">
+          anticommutator propagation + filtering + corrected ground-average bound
+          + normalized ground-projection identity
+          → decay of the unsubtracted normalized ground-average fermionic correlation.
+          <span class="condition">the projection identity, not statistics alone, removes the correction</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Fermionic correlation-decay theorem</span><span class="status paper-derivation">anticommutator calculation + identity bridge</span></div><p>The theorem retains both corrected-state bounds. Trace cyclicity, its bilinear weak-star limit, and the average's corrected estimate give the raw result by a checked deduction.</p><span class="source-anchor"><code>anticommutator_route_and_projection_identity_yield_fermion_decay</code> · <code>actual_ground_average_correction_derives_fermionic_bridge</code> · v3 pp. 5–6 and 14</span></div>
+      </section>
+
+      <section id="strengthening">
+        <div class="section-head"><span class="section-number">06</span><h2>Three later routes strengthen or transport the corrected bosonic theorem</h2></div>
+        <h3>Finite-degeneracy self-similarity</h3>
+        <p class="lead">Finite ground-sector degeneracy is combined with symmetry transformations producing distant Hamiltonian-preserving copies and with prior correlation decay to zero. Linear dependence among ground-sector matrix-element vectors forces the relevant matrix elements to vanish.</p>
+        <div class="equation" id="eq-self">
+          finite ground degeneracy + arbitrarily distant symmetry copies + prior decay
+          → ground-sector matrix elements vanish
+          → unsubtracted bosonic correlation decays.
+          <span class="condition">self-similarity is additional structure, not a consequence of finite degeneracy</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <h3>U(1)-symmetric XXZ or Hubbard models</h3>
+        <p>The model route selects a finite-range globally U(1)-symmetric XXZ or Hubbard family below two dimensions, with both observables transforming as U(1) vectors. It imports an earlier stretched-exponential decay result and identifies translations as self-similarity.</p>
+        <div class="equation" id="eq-uone">
+          imported stretched-exponential decay
+          + translation self-similarity + corrected bosonic clustering
+          → exponential decay for the selected model correlation.
+          <span class="condition">model-specific upgrade; the initial decay theorem is imported</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <h3>Controlled infinite degeneracy</h3>
+        <p>Infinite-volume degeneracy is admitted only through finite-volume control: the ground degeneracy must remain small relative to volume, and distant copies must satisfy a matrix estimate. Those inputs support the controlled infinite-volume extension.</p>
+        <div class="equation" id="eq-degeneracy">
+          corrected clustering + controlled finite-volume degeneracy growth
+          + distant-copy matrix estimate
+          → infinite-degeneracy clustering extension.
+          <span class="condition">finite degeneracy without growth control is insufficient</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Three strengthening theorems</span><span class="status approximation">matrix argument · imported model input · controlled limit</span></div><p>Each branch has a distinct extra premise and conclusion; none is folded into generic corrected clustering.</p><span class="source-anchor"><code>self_similarity_removes_the_ground_sector_correction</code> · <code>imported_uone_decay_and_translation_upgrade_model_correlations</code> · <code>controlled_finite_volume_degeneracy_extends_clustering</code></span></div>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">07</span><h2>The theorem is one-way, real-time, and correction-sensitive</h2></div>
+        <p class="lead">The scope assessment asserts a finite optimized exponential rate and says the filtering proof uses only real-time propagation. No complex-time propagation bound is established. Clustering does not imply a spectral gap. Nor does every bosonic correlation in a gapped system decay without the ground-sector correction.</p>
+
+        <div class="equation" id="eq-scope">
+          controlled interaction decay + finite propagation + uniform spectral gap + filtering
+          → qualified clustering,
+          <br>
+          but clustering ⇏ gap,
+          and gap ⇏ raw decay for every bosonic pair.
+          <span class="condition">one-way implication with explicit correction and real-time scope</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Complete scoped result</span><span class="status deduction">nine-part checked conjunction</span></div><p>The complete theorem conjoins both propagation results, filtering, both statistics routes, all three strengthenings, and the five-part scope assessment.</p><span class="source-anchor"><code>independent_routes_establish_complete_scoped_result</code></span></div>
+      </section>
+
+      <section id="shared">
+        <div class="section-head"><span class="section-number">08</span><h2>Two reusable frameworks retain the dynamical and clustering layers separately</h2></div>
+        <table><caption class="table-caption">Shared semantic adapters</caption><thead><tr><th>Adapter</th><th>Paper-local realization</th><th>Boundary retained</th></tr></thead><tbody>
+          <tr><td>Finite-velocity commutator cone</td><td>Established exponential propagation</td><td>Real-time state-independent cone suppression and velocity interpretation; no spectral filtering.</td></tr>
+          <tr><td>Uniform thermodynamic-limit transfer</td><td>Finite-volume corrected clustering transported to the selected ground state</td><td>Pointwise validity, uniformity, and the limit relation are distinct premises; the bridge transfers only the stated correlation property.</td></tr>
+          <tr><td>Spectral-gap clustering</td><td>Established corrected bosonic clustering</td><td>Local gapped setup, either propagation form, frequency filtering, thermodynamic transfer, explicit correction, and corrected decay.</td></tr>
+        </tbody></table>
+
+        <div class="equation" id="eq-shared">
+          exponential propagation → shared finite-velocity commutator cone,
+          <br>
+          pointwise finite-volume clustering + uniformity + selected limit relation
+          → shared infinite-volume correlation property,
+          <br>
+          gapped setup + admissible propagation + filtering + corrected correlation calculation
+          → shared spectral-gap clustering,
+          <br>
+          exact selected models + setup-only grounding → every shared claim transfers to theory and world.
+          <span class="condition">clustering grounding is established before propagation, filtering, or decay is assumed</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <p>The terminal shared commutator-cone result retains the inhabited exponential-dynamics setup, calculated bound, state independence, exterior-cone suppression, and finite information velocity rather than the implication-valued support-chain and interpretation contracts. Shared grounding directly requires the exact selected model and setup, but it remains logically earlier than the propagation calculation.</p>
+
+        <p>The exponential route directly realizes <code>exponential_propagation_realizes_structural_information_propagation_explanation</code>. Its typed constraint retains the selected lattice system, interaction, observables, supports, bound, and regime, while its distinct phenomenon retains only finite information propagation. The proof does not consume the established cone, the power-law branch, or clustering.</p>
+
+        <p>The source-sensitive route uses <code>exponential_source_inputs_make_shared_commutator_route_applicable</code> and proves <code>exponential_support_chain_source_inputs_realize_source_structural_information_propagation_explanation</code>. Its typed token records the exponential time-slicing and support-chain derivation, separately from the velocity interpretation; the power-law branch and clustering remain outside this provenance claim.</p>
+
+        <p>The completed bosonic route also exposes <code>bosonic_clustering_exhibits_nonvacuous_shared_spectral_gap_clustering</code>. Its selected model contains the gapped setup, admissible propagation, Gaussian filtering, ground-sector correction, corrected bound, and decay together as a direct clustering statement rather than only as implication-valued contracts. The terminal shared result stores those realized facts rather than the three implication-valued calculation functions; the paper-local <code>BosonicCorrectedClusteringResult</code> additionally retains the printed corrected-correlation formula without adding it to the shared interface.</p>
+
+        <p>That completed route also realizes <code>bosonic_clustering_realizes_structural_corrected_clustering_explanation</code>. The typed constraint contains the gapped-local propagation, filtering, correction, and decay calculation; the explained phenomenon is the distinct corrected-correlation result. The projection does not identify the exponential and power-law propagation mechanisms or imply raw bosonic decay.</p>
+
+        <p>The source-sensitive clustering route is stricter. <code>hastingsKomaCorrectedClusteringDerivationObtains</code> realizes <code>gaussianFilteringRealTimePropagationAndFiniteVolumeTransfer</code> only from the pp. 10–14 Gaussian-filter and real-time inputs together with the pp. 17–22 finite-volume setup, transfer, and corrected bosonic calculation. <code>gaussian_filter_and_finite_volume_inputs_realize_source_structural_corrected_clustering_explanation</code> rebuilds that route without consuming the terminal bosonic result, shared clustering endpoint, or ordinary explanation.</p>
+
+        <p>The generic bosonic route still permits either propagation branch. When the independently established exponential branch is supplied, <code>exponential_propagation_and_bosonic_clustering_exhibit_nonvacuous_finite_velocity_supported_shared_spectral_gap_clustering</code> additionally retains the direct nonvacuous commutator-cone child, exact cone route, admissibility bridge, gapped setup, and completed clustering together; it does not recast the distinct power-law route as an exponential cone.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Shared realizations, limit bridge, and grounding</span><span class="status deduction">three semantic adapters</span></div><p>The exponential route realizes the commutator cone. The finite-volume family realizes the generic thermodynamic-transfer setup and bridge. The corrected bosonic route then realizes the full spectral-gap clustering pattern. The propagation and clustering models retain their separate theory/world grounding theorems.</p><span class="source-anchor"><code>exponential_propagation_establishes_grounded_shared_commutator_cone</code> · <code>uniform_finite_volume_route_realizes_shared_limit_property</code> · <code>bosonic_clustering_establishes_grounded_shared_clustering</code> · <code>grounded_bosonic_clustering_transfers_every_shared_claim</code></span></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-support" data-concept-definition><h3>Support-chain propagation</h3><p>Time-sliced commutator control iterated through overlapping interaction supports.</p><span class="source-anchor"><code>SupportChainCalculation</code></span></article>
+          <article class="concept-entry" id="concept-power" data-concept-definition><h3>Power-law propagation</h3><p>A state-independent finite-velocity bound retaining an algebraic spatial tail.</p><span class="source-anchor"><code>EstablishedPowerLawPropagation</code></span></article>
+          <article class="concept-entry" id="concept-exponential" data-concept-definition><h3>Exponential propagation</h3><p>A state-independent real-time bound exponentially suppressed outside its effective cone.</p><span class="source-anchor"><code>EstablishedExponentialPropagation</code></span></article>
+          <article class="concept-entry" id="concept-filter" data-concept-definition><h3>Gaussian spectral filtering</h3><p>Negative-frequency extraction separating excited-sector response from a ground-sector contribution.</p><span class="source-anchor"><code>EstablishedSpectralFiltering</code></span></article>
+          <article class="concept-entry" id="concept-limit-transfer" data-concept-definition><h3>Uniform thermodynamic-limit transfer</h3><p>Passage of corrected clustering from every admissible finite volume to the selected infinite-volume ground state under a volume-uniform bound and explicit limit relation.</p><span class="source-anchor"><code>EstablishedFiniteVolumeThermodynamicClustering</code></span></article>
+          <article class="concept-entry" id="concept-bosonic" data-concept-definition><h3>Corrected bosonic clustering</h3><p>Decay after subtracting the specified ground-sector projection term, with the selected power-law or exponential printed bound retained.</p><span class="source-anchor"><code>BosonicCorrectedClusteringResult</code></span></article>
+          <article class="concept-entry" id="concept-fermionic" data-concept-definition><h3>Unsubtracted fermionic decay</h3><p>Anticommutator clustering whose correction is removed by a projection identity.</p><span class="source-anchor"><code>EstablishedFermionicCorrelationDecay</code></span></article>
+          <article class="concept-entry" id="concept-self" data-concept-definition><h3>Self-similarity strengthening</h3><p>Distant symmetry copies force ground-sector matrix elements to vanish and remove the bosonic correction.</p><span class="source-anchor"><code>EstablishedSelfSimilarityStrengthening</code></span></article>
+          <article class="concept-entry" id="concept-uone" data-concept-definition><h3>U(1) model upgrade</h3><p>Translation self-similarity upgrading imported stretched decay to exponential decay in selected models.</p><span class="source-anchor"><code>EstablishedUOneModelUpgrade</code></span></article>
+          <article class="concept-entry" id="concept-degeneracy" data-concept-definition><h3>Controlled degeneracy extension</h3><p>An infinite-volume extension permitted only under finite-volume growth and matrix-estimate control.</p><span class="source-anchor"><code>EstablishedInfiniteDegeneracyExtension</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>One-way clustering scope</h3><p>Real-time gap-to-correlation reasoning without a converse or universal raw bosonic decay.</p><span class="source-anchor"><code>PaperScopeAssessment</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared clustering semantics</h3><p>Separate reusable models for finite propagation and corrected spectral-gap clustering.</p><span class="source-anchor"><code>selectedSpectralGapClusteringModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, formal separations, and provenance</h2></div>
+        <p>The source map declares nine routes and forty-five claims. Coverage interprets every atom, treats raw paper contracts as premise-free source hypotheses, reconstructs exact named premises for every composed result, certifies every route under explicit and transitive dependencies, and proves semantic realization exhaustive.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependency</th><th>Output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Power-law propagation</td><td>—</td><td>Algebraic-tail finite-velocity bound</td><td><span class="status interpretation">calculation + interpretation</span></td></tr>
+          <tr><td>Exponential propagation</td><td>—</td><td>Exponential cone suppression</td><td><span class="status interpretation">calculation + interpretation</span></td></tr>
+          <tr><td>Spectral filtering</td><td>—</td><td>Excited/ground-sector separation</td><td><span class="status paper-derivation">spectral + Gaussian calculations</span></td></tr>
+          <tr><td>Corrected bosonic clustering</td><td>Both propagation routes; filtering</td><td>Infinite-volume decay with ground-sector correction and printed bound</td><td><span class="status paper-derivation">real-time bound + optimization + uniform limit transfer</span></td></tr>
+          <tr><td>Fermionic correlation decay</td><td>Both propagation routes; filtering</td><td>Unsubtracted fermionic decay</td><td><span class="status paper-derivation">anticommutator + identity</span></td></tr>
+          <tr><td>Self-similarity strengthening</td><td>Corrected bosonic clustering</td><td>Unsubtracted bosonic decay</td><td><span class="status paper-derivation">matrix vanishing</span></td></tr>
+          <tr><td>U(1) model upgrade</td><td>Corrected bosonic clustering</td><td>Exponential XXZ/Hubbard model decay</td><td><span class="status imported">imported prior theorem + translation</span></td></tr>
+          <tr><td>Infinite-degeneracy extension</td><td>Corrected bosonic clustering</td><td>Controlled growing-degeneracy result</td><td><span class="status approximation">controlled extension</span></td></tr>
+          <tr><td>Complete scoped result</td><td>All eight routes</td><td>Full conjunction with scope</td><td><span class="status deduction">logical assembly</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Power law · <code>power_law_propagation_route_is_semantically_realized</code></summary><div>Certifies support-chain iteration, algebraic-tail bound, state independence, and velocity interpretation.</div></details>
+        <details><summary>Exponential · <code>exponential_propagation_route_is_semantically_realized</code></summary><div>Certifies support-chain iteration, exponential suppression, state independence, and velocity interpretation.</div></details>
+        <details><summary>Filtering · <code>spectral_filtering_route_is_semantically_realized</code></summary><div>Independently certifies gap setup, decomposition, Gaussian lemma, and separated ground contribution.</div></details>
+        <details><summary>Bosonic clustering · <code>bosonic_corrected_clustering_route_is_semantically_realized</code></summary><div>Certifies pointwise finite-volume control, uniformity, thermodynamic-limit transfer, and the corrected—not raw—bosonic correlation theorem with its printed bound.</div></details>
+        <details><summary>Fermionic decay · <code>fermionic_correlation_decay_route_is_semantically_realized</code></summary><div>Certifies corrected calculation, projection identity, and raw fermionic decay.</div></details>
+        <details><summary>Self-similarity · <code>self_similarity_strengthening_route_is_semantically_realized</code></summary><div>Certifies matrix-element vanishing and removal of the bosonic correction.</div></details>
+        <details><summary>U(1) upgrade · <code>uone_model_upgrade_route_is_semantically_realized</code></summary><div>Preserves the imported prior decay theorem and model-specific translation argument.</div></details>
+        <details><summary>Infinite degeneracy · <code>infinite_degeneracy_extension_route_is_semantically_realized</code></summary><div>Certifies the finite-volume matrix estimate and controlled limit.</div></details>
+        <details><summary>Complete result · <code>complete_scoped_result_route_is_semantically_realized</code></summary><div>Consumes every prior certificate and certifies the full scope-qualified result.</div></details>
+
+        <h3>Selected formal non-implications</h3>
+        <p>The summary counts the independent Lean fidelity inventory. This table illustrates selected paper-local or shared-framework witnesses; it does not define that inventory.</p>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Positive gap and separated lattice distance with excessive interaction norm</td><td>Controlled interaction decay</td><td><code>spectral_gap_does_not_supply_interaction_decay</code></td></tr>
+          <tr><td>Propagation bound with nonzero filter and ground-sector-separation residuals</td><td>Spectral filter</td><td><code>propagation_bound_does_not_supply_spectral_filter</code></td></tr>
+          <tr><td>Positive corrected-clustering domain, exponential class, and both tilde-rate relations</td><td>Printed corrected-correlation bound</td><td><code>corrected_clustering_domain_and_rates_do_not_supply_printed_bound</code></td></tr>
+          <tr><td>Vanishing corrected correlation with nondecaying ground-sector contribution</td><td>Raw bosonic decay</td><td><code>corrected_bosonic_clustering_does_not_supply_raw_decay</code></td></tr>
+          <tr><td>Stretched-exponential correlation at positive separation</td><td>Exponential model upgrade</td><td><code>stretched_exponential_decay_is_not_the_exponential_upgrade</code></td></tr>
+          <tr><td>Finite ground degeneracy q = 2 requiring four distant copies but supplying one</td><td>Self-similarity</td><td><code>finite_ground_degeneracy_does_not_supply_self_similarity</code></td></tr>
+          <tr><td>Ground degeneracy q = 4 requiring sixteen copies in volume ten</td><td>Growth control for the extension</td><td><code>finite_volume_degeneracy_without_growth_control_does_not_extend</code></td></tr>
+          <tr><td>Exponentially clustered sequence with zero gap</td><td>Spectral gap</td><td><code>exponential_clustering_does_not_imply_a_gap</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, and <code>routes_have_exact_predecessor_graph</code> certify graph structure. <code>every_source_claim_has_semantics</code> covers all forty-five claims, and <code>route_semantic_realization_is_exhaustive</code> covers all nine routes. The source-contract audits pin premise-free raw inputs, while the result-step audits pin exact premise lists for propagation, filtering, finite-volume transfer, clustering, late strengthenings, and the complete result. <code>bosonic_clustering_depends_on_thermodynamic_transfer</code> proves that the limit step is a genuine dependency. Other status theorems preserve propagation interpretation, imported U(1) input, controlled degeneracy growth, and their transitive presence in the complete result.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>M. B. Hastings and T. Koma, <em>Spectral Gap and Exponential Decay of Correlations</em>, arXiv:math-ph/0507008v3; Communications in Mathematical Physics 265 (2006), 781–804.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (82)</h3>
+            <p class="identifier-run"><code>source_formula_bounds_actual_domain</code><span aria-hidden="true"> · </span><code>source_formula_positive_decay_parameters</code><span aria-hidden="true"> · </span><code>source_formula_realizes_shared_corrected_correlation_decay</code><span aria-hidden="true"> · </span><code>nonzero_source_formula_realizes_nonvacuous_corrected_decay</code><span aria-hidden="true"> · </span><code>nonzero_source_formula_realizes_source_structural_corrected_correlation_decay_explanation</code><span aria-hidden="true"> · </span><code>source_formula_suppresses_the_corrected_correlation_channel</code><span aria-hidden="true"> · </span><code>power_law_source_formula_bounds_selected_distance</code><span aria-hidden="true"> · </span><code>exponential_source_formula_bounds_selected_distance</code><span aria-hidden="true"> · </span><code>corrected_clustering_domain_and_rates_do_not_supply_printed_bound</code><span aria-hidden="true"> · </span><code>vector_limit_is_normalized_positive</code><span aria-hidden="true"> · </span><code>average_limit_is_normalized_positive</code><span aria-hidden="true"> · </span><code>finite_ground_average_projection_identity</code><span aria-hidden="true"> · </span><code>ground_average_limit_projection_identity</code><span aria-hidden="true"> · </span><code>average_corrected_fermionic_bound_is_raw_bound</code><span aria-hidden="true"> · </span><code>vanishing_finite_volume_error_transfers_bosonic_bound</code><span aria-hidden="true"> · </span><code>vanishing_finite_volume_error_transfers_average_fermionic_bound</code><span aria-hidden="true"> · </span><code>ground_bands_realize_finite_hamiltonian_dynamics</code><span aria-hidden="true"> · </span><code>nonnegative_finite_hamiltonian_realizes_heat_dynamics</code><span aria-hidden="true"> · </span><code>actual_finite_band_dynamics_do_not_require_exact_kernel</code><span aria-hidden="true"> · </span><code>represented_profile_is_actual_corrected_correlation</code><span aria-hidden="true"> · </span><code>decay_bound_matches_readout</code><span aria-hidden="true"> · </span><code>actual_ground_sector_realizes_uniform_gap_setup</code><span aria-hidden="true"> · </span><code>uniform_gap_setup_retains_actual_ground_sector</code><span aria-hidden="true"> · </span><code>support_chain_iteration_establishes_power_law_propagation</code><span aria-hidden="true"> · </span><code>support_chain_iteration_establishes_exponential_propagation</code><span aria-hidden="true"> · </span><code>gaussian_filter_separates_excited_and_ground_sector_terms</code><span aria-hidden="true"> · </span><code>bosonic_setup_derives_actual_corrected_limit</code><span aria-hidden="true"> · </span><code>corrected_formula_derives_actual_bosonic_bound</code><span aria-hidden="true"> · </span><code>actual_weak_star_semantics_supply_finite_volume_transfer</code><span aria-hidden="true"> · </span><code>finite_volume_setup_realizes_shared_thermodynamic_transfer_setup</code><span aria-hidden="true"> · </span><code>finite_volume_transfer_realizes_shared_uniform_property_bridge</code><span aria-hidden="true"> · </span><code>uniform_finite_volume_route_realizes_shared_limit_property</code><span aria-hidden="true"> · </span><code>uniform_finite_volume_bounds_transfer_bosonic_clustering</code><span aria-hidden="true"> · </span><code>source_formula_and_actual_ground_state_supply_bosonic_calculation</code><span aria-hidden="true"> · </span><code>gap_filter_and_real_time_bound_establish_bosonic_clustering</code><span aria-hidden="true"> · </span><code>gap_filter_and_real_time_bound_establish_bosonic_clustering_with_formula</code><span aria-hidden="true"> · </span><code>bosonic_clustering_result_retains_printed_bound</code><span aria-hidden="true"> · </span><code>bosonic_clustering_result_retains_shared_correlation_decay</code><span aria-hidden="true"> · </span><code>fermionic_setup_derives_actual_corrected_limit</code><span aria-hidden="true"> · </span><code>actual_ground_average_supplies_projection_identity</code><span aria-hidden="true"> · </span><code>actual_ground_average_correction_derives_fermionic_bridge</code><span aria-hidden="true"> · </span><code>anticommutator_route_and_projection_identity_yield_fermion_decay</code><span aria-hidden="true"> · </span><code>self_similarity_removes_the_ground_sector_correction</code><span aria-hidden="true"> · </span><code>imported_uone_decay_and_translation_upgrade_model_correlations</code><span aria-hidden="true"> · </span><code>controlled_finite_volume_degeneracy_extends_clustering</code><span aria-hidden="true"> · </span><code>independent_routes_establish_complete_scoped_result</code><span aria-hidden="true"> · </span><code>finite_velocity_commutator_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>exponential_source_inputs_make_shared_commutator_route_applicable</code><span aria-hidden="true"> · </span><code>exponential_propagation_realizes_shared_setup</code><span aria-hidden="true"> · </span><code>exponential_propagation_realizes_shared_calculation</code><span aria-hidden="true"> · </span><code>exponential_propagation_realizes_shared_interpretation</code><span aria-hidden="true"> · </span><code>exponential_propagation_makes_shared_commutator_route_applicable</code><span aria-hidden="true"> · </span><code>exponential_propagation_realizes_structural_information_propagation_explanation</code><span aria-hidden="true"> · </span><code>exponential_support_chain_source_inputs_realize_source_structural_information_propagation_explanation</code><span aria-hidden="true"> · </span><code>exponential_propagation_establishes_shared_commutator_cone</code><span aria-hidden="true"> · </span><code>exponential_propagation_exhibits_nonvacuous_shared_commutator_route</code><span aria-hidden="true"> · </span><code>exponential_dynamics_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>exponential_propagation_establishes_grounded_shared_commutator_cone</code><span aria-hidden="true"> · </span><code>grounded_exponential_propagation_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>spectral_gap_clustering_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>exponential_cone_bound_is_admissible_for_shared_clustering</code><span aria-hidden="true"> · </span><code>bosonic_clustering_realizes_shared_setup</code><span aria-hidden="true"> · </span><code>bosonic_clustering_realizes_shared_propagation</code><span aria-hidden="true"> · </span><code>bosonic_clustering_realizes_shared_filtering</code><span aria-hidden="true"> · </span><code>bosonic_clustering_realizes_shared_correlation_calculation</code><span aria-hidden="true"> · </span><code>bosonic_clustering_makes_shared_route_applicable</code><span aria-hidden="true"> · </span><code>bosonic_clustering_establishes_shared_spectral_gap_clustering</code><span aria-hidden="true"> · </span><code>bosonic_clustering_exhibits_nonvacuous_shared_spectral_gap_clustering</code><span aria-hidden="true"> · </span><code>bosonic_clustering_realizes_structural_corrected_clustering_explanation</code><span aria-hidden="true"> · </span><code>gaussian_filter_and_finite_volume_inputs_realize_source_structural_corrected_clustering_explanation</code><span aria-hidden="true"> · </span><code>exponential_propagation_and_bosonic_clustering_exhibit_nonvacuous_finite_velocity_supported_shared_spectral_gap_clustering</code><span aria-hidden="true"> · </span><code>exponential_support_chain_gaussian_filter_and_finite_volume_transfer_realize_source_sensitive_clustering</code><span aria-hidden="true"> · </span><code>bosonic_gapped_model_inputs_establish_grounding</code><span aria-hidden="true"> · </span><code>bosonic_clustering_establishes_grounded_shared_clustering</code><span aria-hidden="true"> · </span><code>grounded_bosonic_clustering_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>spectral_gap_does_not_supply_interaction_decay</code><span aria-hidden="true"> · </span><code>propagation_bound_does_not_supply_spectral_filter</code><span aria-hidden="true"> · </span><code>corrected_bosonic_clustering_does_not_supply_raw_decay</code><span aria-hidden="true"> · </span><code>stretched_exponential_decay_is_not_the_exponential_upgrade</code><span aria-hidden="true"> · </span><code>finite_ground_degeneracy_does_not_supply_self_similarity</code><span aria-hidden="true"> · </span><code>finite_volume_degeneracy_without_growth_control_does_not_extend</code><span aria-hidden="true"> · </span><code>exponential_clustering_does_not_imply_a_gap</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (19)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>bosonic_clustering_atom_retains_printed_bound</code><span aria-hidden="true"> · </span><code>bosonic_clustering_atom_retains_shared_correlation_decay</code><span aria-hidden="true"> · </span><code>power_law_propagation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>exponential_propagation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>spectral_filtering_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>bosonic_corrected_clustering_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>fermionic_correlation_decay_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>self_similarity_strengthening_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>uone_model_upgrade_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>infinite_degeneracy_extension_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_scoped_result_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code><span aria-hidden="true"> · </span><code>actual_ground_sector_inputs_realize_source_filtering_route</code><span aria-hidden="true"> · </span><code>actual_weak_star_inputs_realize_source_bosonic_route</code><span aria-hidden="true"> · </span><code>actual_ground_average_inputs_realize_source_fermionic_route</code><span aria-hidden="true"> · </span><code>bosonic_clustering_atom_retains_actual_ground_sector</code><span aria-hidden="true"> · </span><code>bosonic_clustering_atom_realizes_finite_hamiltonian_dynamics</code><span aria-hidden="true"> · </span><code>fermionic_decay_atom_retains_distinct_state_bounds</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (16)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>propagation_and_filtering_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>clustering_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>late_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>propagation_filtering_and_transfer_results_apply_exact_inputs</code><span aria-hidden="true"> · </span><code>clustering_and_late_results_apply_exact_inputs</code><span aria-hidden="true"> · </span><code>complete_result_applies_every_scoped_branch</code><span aria-hidden="true"> · </span><code>power_law_propagation_retains_interpretive_status</code><span aria-hidden="true"> · </span><code>exponential_propagation_retains_interpretive_status</code><span aria-hidden="true"> · </span><code>bosonic_clustering_depends_on_thermodynamic_transfer</code><span aria-hidden="true"> · </span><code>uone_upgrade_retains_imported_status</code><span aria-hidden="true"> · </span><code>infinite_degeneracy_extension_retains_controlled_status</code><span aria-hidden="true"> · </span><code>complete_result_retains_imported_interpretive_and_controlled_scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (45)</h3>
+            <p class="identifier-run"><code>powerLawSetup</code><span aria-hidden="true"> · </span><code>powerLawSupportChain</code><span aria-hidden="true"> · </span><code>powerLawCalculation</code><span aria-hidden="true"> · </span><code>powerLawInterpretation</code><span aria-hidden="true"> · </span><code>powerLawPropagation</code><span aria-hidden="true"> · </span><code>exponentialSetup</code><span aria-hidden="true"> · </span><code>exponentialSupportChain</code><span aria-hidden="true"> · </span><code>exponentialCalculation</code><span aria-hidden="true"> · </span><code>propagationInterpretation</code><span aria-hidden="true"> · </span><code>exponentialPropagation</code><span aria-hidden="true"> · </span><code>filteringSetup</code><span aria-hidden="true"> · </span><code>spectralDecomposition</code><span aria-hidden="true"> · </span><code>gaussianFilterLemma</code><span aria-hidden="true"> · </span><code>filteringCalculation</code><span aria-hidden="true"> · </span><code>spectralFiltering</code><span aria-hidden="true"> · </span><code>bosonicSetup</code><span aria-hidden="true"> · </span><code>realTimeIntegral</code><span aria-hidden="true"> · </span><code>decayOptimization</code><span aria-hidden="true"> · </span><code>finiteVolumeSetup</code><span aria-hidden="true"> · </span><code>finiteVolumeTransfer</code><span aria-hidden="true"> · </span><code>thermodynamicTransfer</code><span aria-hidden="true"> · </span><code>bosonicCalculation</code><span aria-hidden="true"> · </span><code>bosonicClustering</code><span aria-hidden="true"> · </span><code>fermionicSetup</code><span aria-hidden="true"> · </span><code>fermionicRealTimeIntegral</code><span aria-hidden="true"> · </span><code>fermionicDecayOptimization</code><span aria-hidden="true"> · </span><code>fermionicCalculation</code><span aria-hidden="true"> · </span><code>projectionIdentity</code><span aria-hidden="true"> · </span><code>fermionicBridge</code><span aria-hidden="true"> · </span><code>fermionicDecay</code><span aria-hidden="true"> · </span><code>selfSimilaritySetup</code><span aria-hidden="true"> · </span><code>selfSimilarityMatrix</code><span aria-hidden="true"> · </span><code>selfSimilarityBridge</code><span aria-hidden="true"> · </span><code>selfSimilarityStrengthening</code><span aria-hidden="true"> · </span><code>uOneSetup</code><span aria-hidden="true"> · </span><code>importedUOneDecay</code><span aria-hidden="true"> · </span><code>translationSelfSimilarity</code><span aria-hidden="true"> · </span><code>uOneUpgradeCalculation</code><span aria-hidden="true"> · </span><code>uOneModelUpgrade</code><span aria-hidden="true"> · </span><code>infiniteDegeneracySetup</code><span aria-hidden="true"> · </span><code>infiniteDegeneracyMatrix</code><span aria-hidden="true"> · </span><code>infiniteDegeneracyCalculation</code><span aria-hidden="true"> · </span><code>infiniteDegeneracyExtension</code><span aria-hidden="true"> · </span><code>paperScope</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (45)</h3>
+            <p class="identifier-run"><code>powerLawSetup</code><span aria-hidden="true"> · </span><code>powerLawSupportChain</code><span aria-hidden="true"> · </span><code>powerLawCalculation</code><span aria-hidden="true"> · </span><code>powerLawInterpretation</code><span aria-hidden="true"> · </span><code>powerLawPropagation</code><span aria-hidden="true"> · </span><code>exponentialSetup</code><span aria-hidden="true"> · </span><code>exponentialSupportChain</code><span aria-hidden="true"> · </span><code>exponentialCalculation</code><span aria-hidden="true"> · </span><code>propagationInterpretation</code><span aria-hidden="true"> · </span><code>exponentialPropagation</code><span aria-hidden="true"> · </span><code>filteringSetup</code><span aria-hidden="true"> · </span><code>spectralDecomposition</code><span aria-hidden="true"> · </span><code>gaussianFilterLemma</code><span aria-hidden="true"> · </span><code>filteringCalculation</code><span aria-hidden="true"> · </span><code>spectralFiltering</code><span aria-hidden="true"> · </span><code>bosonicSetup</code><span aria-hidden="true"> · </span><code>realTimeIntegral</code><span aria-hidden="true"> · </span><code>decayOptimization</code><span aria-hidden="true"> · </span><code>finiteVolumeSetup</code><span aria-hidden="true"> · </span><code>finiteVolumeTransfer</code><span aria-hidden="true"> · </span><code>thermodynamicTransfer</code><span aria-hidden="true"> · </span><code>bosonicCalculation</code><span aria-hidden="true"> · </span><code>bosonicClustering</code><span aria-hidden="true"> · </span><code>fermionicSetup</code><span aria-hidden="true"> · </span><code>fermionicRealTimeIntegral</code><span aria-hidden="true"> · </span><code>fermionicDecayOptimization</code><span aria-hidden="true"> · </span><code>fermionicCalculation</code><span aria-hidden="true"> · </span><code>projectionIdentity</code><span aria-hidden="true"> · </span><code>fermionicBridge</code><span aria-hidden="true"> · </span><code>fermionicDecay</code><span aria-hidden="true"> · </span><code>selfSimilaritySetup</code><span aria-hidden="true"> · </span><code>selfSimilarityMatrix</code><span aria-hidden="true"> · </span><code>selfSimilarityBridge</code><span aria-hidden="true"> · </span><code>selfSimilarityStrengthening</code><span aria-hidden="true"> · </span><code>uOneSetup</code><span aria-hidden="true"> · </span><code>importedUOneDecay</code><span aria-hidden="true"> · </span><code>translationSelfSimilarity</code><span aria-hidden="true"> · </span><code>uOneUpgradeCalculation</code><span aria-hidden="true"> · </span><code>uOneModelUpgrade</code><span aria-hidden="true"> · </span><code>infiniteDegeneracySetup</code><span aria-hidden="true"> · </span><code>infiniteDegeneracyMatrix</code><span aria-hidden="true"> · </span><code>infiniteDegeneracyCalculation</code><span aria-hidden="true"> · </span><code>infiniteDegeneracyExtension</code><span aria-hidden="true"> · </span><code>paperScope</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (45)</h3>
+            <p class="identifier-run"><code>statePowerLawSetup</code><span aria-hidden="true"> · </span><code>supplyPowerLawSupportChain</code><span aria-hidden="true"> · </span><code>supplyPowerLawCalculation</code><span aria-hidden="true"> · </span><code>supplyPowerLawInterpretation</code><span aria-hidden="true"> · </span><code>derivePowerLawPropagation</code><span aria-hidden="true"> · </span><code>stateExponentialSetup</code><span aria-hidden="true"> · </span><code>supplyExponentialSupportChain</code><span aria-hidden="true"> · </span><code>supplyExponentialCalculation</code><span aria-hidden="true"> · </span><code>supplyPropagationInterpretation</code><span aria-hidden="true"> · </span><code>deriveExponentialPropagation</code><span aria-hidden="true"> · </span><code>stateFilteringSetup</code><span aria-hidden="true"> · </span><code>supplySpectralDecomposition</code><span aria-hidden="true"> · </span><code>supplyGaussianFilterLemma</code><span aria-hidden="true"> · </span><code>supplyFilteringCalculation</code><span aria-hidden="true"> · </span><code>deriveSpectralFiltering</code><span aria-hidden="true"> · </span><code>stateBosonicSetup</code><span aria-hidden="true"> · </span><code>supplyRealTimeIntegral</code><span aria-hidden="true"> · </span><code>supplyDecayOptimization</code><span aria-hidden="true"> · </span><code>stateFiniteVolumeSetup</code><span aria-hidden="true"> · </span><code>supplyFiniteVolumeTransfer</code><span aria-hidden="true"> · </span><code>transferThermodynamicLimit</code><span aria-hidden="true"> · </span><code>supplyBosonicCalculation</code><span aria-hidden="true"> · </span><code>deriveBosonicClustering</code><span aria-hidden="true"> · </span><code>stateFermionicSetup</code><span aria-hidden="true"> · </span><code>supplyFermionicRealTimeIntegral</code><span aria-hidden="true"> · </span><code>supplyFermionicDecayOptimization</code><span aria-hidden="true"> · </span><code>supplyFermionicCalculation</code><span aria-hidden="true"> · </span><code>supplyProjectionIdentity</code><span aria-hidden="true"> · </span><code>supplyFermionicBridge</code><span aria-hidden="true"> · </span><code>deriveFermionicDecay</code><span aria-hidden="true"> · </span><code>stateSelfSimilaritySetup</code><span aria-hidden="true"> · </span><code>supplySelfSimilarityMatrix</code><span aria-hidden="true"> · </span><code>supplySelfSimilarityBridge</code><span aria-hidden="true"> · </span><code>deriveSelfSimilarityStrengthening</code><span aria-hidden="true"> · </span><code>stateUOneSetup</code><span aria-hidden="true"> · </span><code>supplyImportedUOneDecay</code><span aria-hidden="true"> · </span><code>supplyTranslationSelfSimilarity</code><span aria-hidden="true"> · </span><code>supplyUOneUpgradeCalculation</code><span aria-hidden="true"> · </span><code>deriveUOneModelUpgrade</code><span aria-hidden="true"> · </span><code>stateInfiniteDegeneracySetup</code><span aria-hidden="true"> · </span><code>supplyInfiniteDegeneracyMatrix</code><span aria-hidden="true"> · </span><code>supplyInfiniteDegeneracyCalculation</code><span aria-hidden="true"> · </span><code>deriveInfiniteDegeneracyExtension</code><span aria-hidden="true"> · </span><code>recordPaperScope</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (9)</h3>
+            <p class="identifier-run"><code>powerLawPropagation</code><span aria-hidden="true"> · </span><code>exponentialPropagation</code><span aria-hidden="true"> · </span><code>spectralFiltering</code><span aria-hidden="true"> · </span><code>bosonicCorrectedClustering</code><span aria-hidden="true"> · </span><code>fermionicCorrelationDecay</code><span aria-hidden="true"> · </span><code>selfSimilarityStrengthening</code><span aria-hidden="true"> · </span><code>uOneModelUpgrade</code><span aria-hidden="true"> · </span><code>infiniteDegeneracyExtension</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (9)</h3>
+            <p class="identifier-run"><code>powerLawSupportChainIteration</code><span aria-hidden="true"> · </span><code>exponentialSupportChainIteration</code><span aria-hidden="true"> · </span><code>gaussianNegativeFrequencyFiltering</code><span aria-hidden="true"> · </span><code>correctedBosonicGapClustering</code><span aria-hidden="true"> · </span><code>anticommutatorFermionClustering</code><span aria-hidden="true"> · </span><code>selfSimilarityMatrixVanishing</code><span aria-hidden="true"> · </span><code>importedUOneApplication</code><span aria-hidden="true"> · </span><code>controlledDegeneracyExtension</code><span aria-hidden="true"> · </span><code>completePaperAssessment</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="powerLawPropagation">
+        <h3 data-route-field="identifier"><code>powerLawPropagation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>powerLawSupportChainIteration</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePowerLawSetup</code>, <code>supplyPowerLawSupportChain</code>, <code>supplyPowerLawCalculation</code>, <code>supplyPowerLawInterpretation</code>, <code>derivePowerLawPropagation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>powerLawPropagation</code>, <code>powerLawInterpretation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="exponentialPropagation">
+        <h3 data-route-field="identifier"><code>exponentialPropagation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exponentialSupportChainIteration</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateExponentialSetup</code>, <code>supplyExponentialSupportChain</code>, <code>supplyExponentialCalculation</code>, <code>supplyPropagationInterpretation</code>, <code>deriveExponentialPropagation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>exponentialPropagation</code>, <code>propagationInterpretation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="spectralFiltering">
+        <h3 data-route-field="identifier"><code>spectralFiltering</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>gaussianNegativeFrequencyFiltering</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFilteringSetup</code>, <code>supplySpectralDecomposition</code>, <code>supplyGaussianFilterLemma</code>, <code>supplyFilteringCalculation</code>, <code>deriveSpectralFiltering</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>spectralFiltering</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="bosonicCorrectedClustering">
+        <h3 data-route-field="identifier"><code>bosonicCorrectedClustering</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>correctedBosonicGapClustering</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>powerLawPropagation</code>, <code>exponentialPropagation</code>, <code>spectralFiltering</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateBosonicSetup</code>, <code>supplyRealTimeIntegral</code>, <code>supplyDecayOptimization</code>, <code>stateFiniteVolumeSetup</code>, <code>supplyFiniteVolumeTransfer</code>, <code>transferThermodynamicLimit</code>, <code>supplyBosonicCalculation</code>, <code>deriveBosonicClustering</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>bosonicClustering</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="fermionicCorrelationDecay">
+        <h3 data-route-field="identifier"><code>fermionicCorrelationDecay</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>anticommutatorFermionClustering</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>powerLawPropagation</code>, <code>exponentialPropagation</code>, <code>spectralFiltering</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFermionicSetup</code>, <code>supplyFermionicRealTimeIntegral</code>, <code>supplyFermionicDecayOptimization</code>, <code>supplyFermionicCalculation</code>, <code>supplyProjectionIdentity</code>, <code>supplyFermionicBridge</code>, <code>deriveFermionicDecay</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>fermionicDecay</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="selfSimilarityStrengthening">
+        <h3 data-route-field="identifier"><code>selfSimilarityStrengthening</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>selfSimilarityMatrixVanishing</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>bosonicCorrectedClustering</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSelfSimilaritySetup</code>, <code>supplySelfSimilarityMatrix</code>, <code>supplySelfSimilarityBridge</code>, <code>deriveSelfSimilarityStrengthening</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>selfSimilarityStrengthening</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="uOneModelUpgrade">
+        <h3 data-route-field="identifier"><code>uOneModelUpgrade</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>importedUOneApplication</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>bosonicCorrectedClustering</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateUOneSetup</code>, <code>supplyImportedUOneDecay</code>, <code>supplyTranslationSelfSimilarity</code>, <code>supplyUOneUpgradeCalculation</code>, <code>deriveUOneModelUpgrade</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>uOneModelUpgrade</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="infiniteDegeneracyExtension">
+        <h3 data-route-field="identifier"><code>infiniteDegeneracyExtension</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>controlledDegeneracyExtension</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>bosonicCorrectedClustering</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateInfiniteDegeneracySetup</code>, <code>supplyInfiniteDegeneracyMatrix</code>, <code>supplyInfiniteDegeneracyCalculation</code>, <code>deriveInfiniteDegeneracyExtension</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>infiniteDegeneracyExtension</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeScopedResult">
+        <h3 data-route-field="identifier"><code>completeScopedResult</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>powerLawPropagation</code>, <code>exponentialPropagation</code>, <code>spectralFiltering</code>, <code>bosonicCorrectedClustering</code>, <code>fermionicCorrelationDecay</code>, <code>selfSimilarityStrengthening</code>, <code>uOneModelUpgrade</code>, <code>infiniteDegeneracyExtension</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>recordPaperScope</code>, <code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving nine routes, forty-five claims, premise-aware result composition, independent propagation and filtering inputs, explicit uniform thermodynamic-limit transfer, bosonic correction semantics, fermionic identity cancellation, three distinct strengthenings, eight formal non-implications, real-time and nonconverse scope, and three shared semantic adapters.<div class="footer-files"><a href="../../PhysicsLogic/Papers/HastingsKoma2006.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/HastingsKoma2006/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/HastingsKoma2006/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-support","label":"Dynamics: support chains","terms":["support-chain propagation","support-chain iteration","overlapping supports","time slicing"]},
+      {"target":"concept-power","label":"Bound: power-law propagation","terms":["power-law propagation","algebraic spatial tail"]},
+      {"target":"concept-exponential","label":"Bound: exponential propagation","terms":["exponential propagation","outside-cone suppression","effective cone"]},
+      {"target":"concept-filter","label":"Spectrum: Gaussian filter","terms":["Gaussian spectral filtering","Gaussian negative-frequency filter","spectral filtering","ground-sector contribution"]},
+      {"target":"concept-limit-transfer","label":"Limit: uniform transfer","terms":["uniform thermodynamic-limit transfer","finite-volume clustering","volume-uniform estimate","selected ground-state thermodynamic limit"]},
+      {"target":"concept-bosonic","label":"Correlation: corrected bosonic","terms":["corrected bosonic clustering","corrected bosonic correlation","ground-sector correction"]},
+      {"target":"concept-fermionic","label":"Correlation: fermionic","terms":["unsubtracted fermionic decay","fermionic correlation","projection identity"]},
+      {"target":"concept-self","label":"Strengthening: self-similarity","terms":["self-similarity strengthening","distant symmetry copies","matrix elements vanish"]},
+      {"target":"concept-uone","label":"Application: U(1) models","terms":["U(1) model upgrade","XXZ","Hubbard","translation self-similarity"]},
+      {"target":"concept-degeneracy","label":"Extension: degeneracy","terms":["controlled degeneracy extension","infinite-degeneracy extension","degeneracy growth"]},
+      {"target":"concept-scope","label":"Scope: one-way clustering","terms":["one-way clustering scope","real-time propagation","clustering does not imply a spectral gap"]},
+      {"target":"concept-shared","label":"Framework: clustering semantics","terms":["shared clustering semantics","finite-velocity commutator cone","spectral-gap clustering"]},
+      {"target":"eq-support","label":"Equation 1: support chains","terms":["commutator integral inequality","state-independent real-time"]},
+      {"target":"eq-propagation","label":"Equation 2: propagation regimes","terms":["power-law interaction","exponential interaction","information speed"]},
+      {"target":"eq-filter","label":"Equation 3: gap filtering","terms":["negative-frequency term","uniform gap"]},
+      {"target":"eq-bosonic","label":"Equation 4: corrected clustering","terms":["pointwise finite-volume clustering","selected ground-state thermodynamic limit","bosonic correlation − ground-sector","raw decay"]},
+      {"target":"eq-fermionic","label":"Equation 5: fermionic bridge","terms":["anticommutator propagation","unsubtracted ground-state"]},
+      {"target":"eq-self","label":"Equation 6: self-similarity","terms":["finite ground degeneracy","unsubtracted bosonic"]},
+      {"target":"eq-uone","label":"Equation 7: model upgrade","terms":["stretched-exponential decay","exponential decay for the selected model"]},
+      {"target":"eq-degeneracy","label":"Equation 8: controlled limit","terms":["finite-volume degeneracy","distant-copy matrix estimate"]},
+      {"target":"eq-scope","label":"Equation 9: implication scope","terms":["gap ⇏ raw decay","clustering ⇏ gap"]},
+      {"target":"eq-shared","label":"Equation 10: shared adapters","terms":["admissible propagation","setup-only grounding"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Calderbank and Shor's 1996 quantum error-correction paper.">
+  <title>Good Quantum Error-Correcting Codes Exist — The Logical Anatomy of Calderbank–Shor 1996</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 028</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Quantum information</p>
+      <h1>Good Quantum Error-Correcting Codes Exist</h1>
+      <p class="subtitle">
+        The logical anatomy of nested classical codes, complementary syndromes,
+        exact supported recovery, nonconstructive asymptotic existence,
+        memoryless-channel fidelity, and the boundary before fault tolerance
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> A. R. Calderbank and Peter W. Shor</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.CalderbankShor1996</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">Nested binary codes provide complementary syndrome recoveries that exactly restore an arbitrary encoded state after arbitrary decoherence on the declared support; separate arguments establish nonconstructive asymptotic code existence and high fidelity for an independent-qubit channel</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">8 routes · 19 semantic claims · 19 sourced steps · 33 primary theorems · 5 paper-local countermodels · 14 independently audited fidelity boundaries · 4 regimes · 2 syndrome stages · 1 complete scoped result</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization separates eight routes in Calderbank and Shor’s
+          quantum error-correction argument. Two binary linear codes are nested,
+          the dual of the smaller code is selected, and minimum-distance premises
+          are attached both to the larger code and to that dual. Their construction
+          yields an orthogonal quantum-code subspace of declared dimension, a
+          unitary encoding of an arbitrary logical state, and two complementary
+          codeword expansions: one in the computational basis using the larger
+          code and one in the rotated basis using the dual. Phase errors become
+          bit errors in the rotated basis. The declared decoherence is an arbitrary
+          unitary coupling of the encoded state to an environment on a support
+          correctable by the selected distance, followed by tracing the
+          environment. A computational-basis syndrome identifies the supported
+          error without revealing the logical state, records the syndrome in an
+          ancilla, and corrects the bit component. A rotated-basis syndrome does
+          the same for the phase component while preserving the two-stage
+          correction. A further calculation expands the most general supported
+          decoherence, leaves a unique logical codeword after correction, restores
+          the encoded state exactly, and factors it from a residual ancilla–
+          environment state independent of the logical state. From that exact
+          recovery result, a separate weakly self-dual-code counting argument uses
+          uniform vector incidence, a Gilbert–Varshamov existence calculation, and
+          an asymptotic rate formula to prove that codes with the stated rate and
+          distance exist; the proof is explicitly nonconstructive. Another
+          separate route assumes a memoryless channel acting independently on
+          qubits and a specified worst-case single-qubit fidelity. A correctable-
+          subspace projection calculation then gives high encoded fidelity. The
+          scope route denies that the paper has established exact noisy quantum
+          capacity or fault tolerance for noisy recovery operations; the recovery
+          operations used by the channel argument are assumed noiseless. The final
+          theorem conjoins exact supported recovery, asymptotic existence, channel
+          fidelity, and these limitations without strengthening any of them.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement,
+        dependency, equation-level paraphrase, and epistemic qualifier in this
+        edition is taken only from <code>CalderbankShor1996.lean</code>,
+        <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The Lean
+        files retain the original binary-entropy function, the distinct
+        encoded and weakly self-dual classical dimensions, the counting bound,
+        and the abstract's correctable-error rate as actual real-valued
+        formulas. Unproved Hilbert-space, counting, and channel calculations
+        remain explicit source inputs. Nonempty-premise result steps rebuild
+        their conclusions from checked claims rather than mining completed
+        route certificates.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#code-construction">2 · Two-basis code</a>
+      <a href="#bit-recovery">3 · Bit syndrome</a>
+      <a href="#phase-exact">4 · Phase and exact recovery</a>
+      <a href="#existence">5 · Asymptotic existence</a>
+      <a href="#channel">6 · Channel fidelity</a>
+      <a href="#scope-synthesis">7 · Scope and synthesis</a>
+      <a href="#shared-recovery">8 · Shared recovery semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>Exact decoding, asymptotic existence, and channel fidelity are three different conclusions</h2>
+        </div>
+
+        <p class="lead dropcap">
+          The principal chain constructs a two-basis code, corrects a supported bit
+          component, corrects the complementary phase component, and then proves
+          exact recovery for arbitrary decoherence on that support. Only after this
+          chain is complete do two sibling routes begin: one proves that suitable
+          code families exist asymptotically, while the other derives high fidelity
+          in a memoryless channel model. A fourth, independent route records what
+          the paper does not establish. The complete result conjoins these three
+          achievements with that scope.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy">
+            <strong>Nested-code construction</strong>
+            <span>C₂ contained in C₁ · dual code · distances · orthogonal quantum subspace · computational and rotated expansions</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node mode">
+            <strong>Computational-basis recovery</strong>
+            <span>declared supported decoherence · nonrevealing bit syndrome · ancilla record · bit correction</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node mode">
+            <strong>Rotated-basis recovery</strong>
+            <span>phase errors become bit errors · nonrevealing phase syndrome · complementary correction preserved</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary">
+            <strong>Exact supported recovery</strong>
+            <span>arbitrary system–environment unitary on declared support · encoded state restored · residual systems logically independent</span>
+          </div>
+          <div class="route-independent">
+            <div class="route-columns">
+              <div class="route-node extension"><strong>Asymptotic existence</strong><span>weakly self-dual family · uniform incidence · Gilbert–Varshamov counting · nonconstructive rate result</span></div>
+              <div class="route-node extension"><strong>Memoryless-channel fidelity</strong><span>independent qubit errors · worst-case single-qubit fidelity · correctable projection · high encoded fidelity</span></div>
+            </div>
+          </div>
+          <div class="route-independent">
+            <div class="route-node extension">
+              <strong>Independent scope route</strong>
+              <span>nonconstructive existence · no exact capacity · noiseless recovery · no noisy-recovery fault tolerance</span>
+            </div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary">
+            <strong>Complete scoped result</strong>
+            <span>exact recovery + existence + channel fidelity + retained limitations</span>
+          </div>
+          <figcaption id="route-caption">
+            Figure 1. The eight source-mapped routes. Existence and channel
+            fidelity share the exact-recovery ancestry but neither follows from
+            exact recovery alone. Scope is independent. The final route assembles
+            all four terminal outputs.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>Retained qualification</th></tr></thead>
+          <tbody>
+            <tr><td>Nested codes to two-basis structure</td><td><span class="status paper-derivation">paper calculation</span></td><td>Classical coding identities, orthogonality, dimension, and basis expansions are explicit inputs.</td></tr>
+            <tr><td>Bit and phase syndrome recovery</td><td><span class="status paper-derivation">paper calculation</span></td><td>Both syndrome calculations are supplied and explicitly nonrevealing of the logical state.</td></tr>
+            <tr><td>Arbitrary supported decoherence</td><td><span class="status paper-derivation">physical model + paper derivation</span></td><td>Support correctability, arbitrary environment coupling, expansion, and exact restoration are explicit.</td></tr>
+            <tr><td>Asymptotic existence and rate</td><td><span class="status paper-derivation">imported counting result</span></td><td>The weakly self-dual incidence and Gilbert–Varshamov calculation are supplied; existence is nonconstructive.</td></tr>
+            <tr><td>Memoryless-channel fidelity</td><td><span class="status approximation">controlled channel model</span></td><td>Independent qubit action and specified single-qubit fidelity are premises.</td></tr>
+            <tr><td>Capacity and recovery scope</td><td><span class="status open">open obligation</span></td><td>No exact noisy capacity and no fault tolerance for noisy recovery are established.</td></tr>
+            <tr><td>Complete paper</td><td><span class="status deduction">Lean-checked assembly</span></td><td>The final conjunction inherits the imported, controlled, nonconstructive, and open statuses.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="code-construction">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>Two nested binary codes give one quantum subspace and two complementary classical views</h2>
+        </div>
+
+        <p class="lead">
+          The construction begins in a valid code regime with binary linear codes
+          C<sub>1</sub>, C<sub>2</sub>, and the dual of C<sub>2</sub>, with
+          C<sub>2</sub> ⊂ C<sub>1</sub>. Both C<sub>1</sub> and the selected dual
+          have the declared minimum distance. A
+          quantum code is constructed from (C_1) and (C_2); its codewords are
+          orthogonal and its subspace has the declared dimension. An arbitrary
+          logical state is encoded unitarily into an encoded state in that
+          subspace.
+        </p>
+
+        <div class="equation" id="eq-code">
+          binary C<sub>2</sub> ⊂ C<sub>1</sub>
+          + dual(C<sub>2</sub>)
+          + declared distances
+          <br>
+          ⇒ orthogonal quantum-code subspace of declared dimension
+          + unitary encoding of an arbitrary logical state.
+          <span class="condition">the complete setup before the basis-expansion calculation</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>
+          The two-basis calculation expands the quantum codewords in the
+          computational basis using (C_1), and in the rotated basis using the
+          dual of (C_2). In the rotated basis, phase errors appear as bit errors.
+          This is the structural reason two classical decoders can address the two
+          complementary components.
+        </p>
+
+        <div class="equation" id="eq-two-basis">
+          computational expansion governed by C<sub>1</sub>,
+          <br>
+          rotated-basis expansion governed by dual(C<sub>2</sub>),
+          <br>
+          phase error in the computational view
+          → bit error in the rotated view.
+          <span class="condition">two complementary representations of the same encoded subspace</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Two-basis code-structure theorem</span><span class="status paper-derivation">Lean checked from supplied calculation</span></div>
+          <p>The nested-code setup and basis-change calculation establish the computational expansion, rotated expansion, and phase-to-bit conversion together.</p>
+          <span class="source-anchor"><code>nested_codes_and_basis_change_establish_two_basis_code_structure</code> · author TeX, Quantum Codes; arXiv pp. 7–9</span>
+        </div>
+
+        <p>
+          <code>code_construction_does_not_supply_decoding_calculation</code>
+          gives the explicit seven-qubit example: the nested dimensions are
+          four and three, both classical distances are three, one supported
+          error is correctable, and two logical codewords are present, while
+          both basis expansions and both syndrome counts are zero. A code
+          subspace is not yet a recovery procedure.
+        </p>
+        <p>
+          <code>original_hamming_code_realizes_signed_private_bounded_recovery</code>
+          separately retains all sixteen binary Hamming words printed in the
+          original paper and generates their even dual from
+          <code>0011101</code>, <code>0100111</code>, and
+          <code>1001110</code>. Both logical states have sixteen amplitudes
+          of magnitude <code>1/4</code>; their odd-weight sectors differ in
+          sign, giving unit normalization and zero overlap. The actual GF(2)
+          parity checks distinguish every single-qubit error while revealing
+          no logical coset. Errors on the first two qubits mimic a
+          sixth-qubit syndrome, and the single-error decoder then flips the
+          logical state, so the supported-error bound cannot be discarded.
+        </p>
+      </section>
+
+      <section id="bit-recovery">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>The declared decoherence is arbitrary on its support, but that support must be distance-correctable</h2>
+        </div>
+
+        <p class="lead">
+          The selected decoherence belongs to the correctable error family and is
+          supported on a chosen set of qubits. The minimum distance is assumed to
+          correct that support. On those qubits, the error is modeled as an
+          arbitrary unitary coupling between the encoded state and an environment,
+          after which the environment is traced. “Arbitrary” therefore refers to
+          the coupling on the declared support, not to an unrestricted number of
+          corrupted qubits.
+        </p>
+
+        <div class="equation" id="eq-decoherence">
+          error in correctable family
+          + support corrected by distance
+          + arbitrary unitary system–environment coupling on that support
+          <br>
+          + environment traced
+          ⇒ declared supported decoherence.
+          <span class="condition">the exact physical error model consumed by both syndrome stages</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>
+          The computational-basis syndrome identifies the supported error using
+          (C_1) but does not reveal the encoded logical state. The bit recovery
+          records the syndrome in an ancilla and corrects that supported component.
+          The nonrevelation clause is part of the formal result, not a rhetorical
+          gloss.
+        </p>
+
+        <div class="equation" id="eq-bit">
+          two-basis code + declared supported decoherence
+          <br>
+          → bit syndrome identifies supported C<sub>1</sub> error
+          → syndrome recorded in ancilla
+          → bit component corrected,
+          <br>
+          while syndrome reveals no logical-state information.
+          <span class="condition">computational-basis recovery</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Nonrevealing bit-recovery theorem</span><span class="status paper-derivation">Lean checked</span></div>
+          <p>The two-basis structure, declared decoherence, and supplied bit-syndrome calculation establish identification, privacy, ancilla recording, and correction.</p>
+          <span class="source-anchor"><code>computational_basis_syndrome_corrects_bit_errors_without_reading_codeword</code> · arXiv pp. 9–12</span>
+        </div>
+      </section>
+
+      <section id="phase-exact">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>The rotated-basis syndrome and supported-noise equations derive coherent restoration</h2>
+        </div>
+
+        <p class="lead">
+          Starting from established bit recovery, the phase syndrome identifies
+          the supported error using the dual of (C_2). It likewise reveals no
+          logical-state information, is recorded in a second ancilla, and drives
+          phase recovery. The calculation also states that the two correction
+          stages preserve one another’s work.
+        </p>
+
+        <div class="equation" id="eq-phase">
+          established bit recovery
+          → rotated-basis phase syndrome using dual(C<sub>2</sub>)
+          <br>
+          → nonrevealing ancilla record
+          → phase component corrected
+          + two-stage correction preserved.
+          <span class="condition">complementary recovery, still prior to the arbitrary-decoherence expansion</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Two-basis correction theorem</span><span class="status paper-derivation">Lean checked</span></div>
+          <p>The established bit result and rotated-basis calculation yield the full bit-plus-phase correction structure.</p>
+          <span class="source-anchor"><code>rotated_basis_syndrome_adds_phase_recovery_without_spoiling_bit_recovery</code> · arXiv pp. 9–13</span>
+        </div>
+
+        <h3>Exact recovery requires the arbitrary-decoherence calculation</h3>
+        <p>
+          The final calculation retains the supported binary noise components,
+          the inverse Fourier identity, a normalized logical input, and the
+          physical encoding, coupling, and local recovery isometries. The first
+          and second correction equations come from the preceding results.
+          Linearity then derives one residual environment vector for every
+          logical superposition. Its normalization and the restored reduced
+          density follow from norm preservation; they are not supplied as
+          completed outputs of the calculation.
+        </p>
+
+        <div class="equation" id="eq-exact">
+          R_2 R_1 D_E Enc(c) = Enc(c) tensor eta_E,
+          for every logical amplitude c,
+          <br>
+          ||eta_E||^2 = 1,
+          &nbsp; rho_recovered = rho_encoded.
+          <br>
+          eta_E contains both apparatus records and the environment,
+          and has no logical-state argument.
+          <span class="condition">Actual vector equality and partial trace, under the supported component equations and physical normalization inputs; noiseless recovery only</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Exact supported-decoherence recovery theorem</span><span class="status paper-derivation">Lean checked</span></div>
+          <p>The two-basis correction and arbitrary-decoherence calculation establish all six exact-restoration outputs as one result.</p>
+          <span class="source-anchor"><code>two_basis_decoding_restores_arbitrary_supported_decoherence</code> · Decoding Quantum Codes, Theorem 1; arXiv pp. 10–13</span>
+        </div>
+
+        <p><code>certified_exact_recovery_restores_density_and_decouples_environment</code>
+          exposes these state-level consequences from the certified paper route.
+          The inverse binary Fourier coefficient is <code>2^(-t)</code> times
+          its parity character. Environment branches may be unnormalized and
+          nonorthogonal. Both recovery matrices act locally and are fixed
+          independently of the chosen environment response.</p>
+
+        <h3>A derived corollary preserves an untouched reference</h3>
+        <p>The same two correction stages act on the encoded system for every
+          reference coefficient. A normalized joint input and the source's
+          common environment factor therefore determine the whole reference-code
+          density matrix, including its off-diagonal correlations.</p>
+        <div class="equation" id="eq-reference-recovery">
+          Σ<sub>r,l</sub>|a<sub>rl</sub>|<sup>2</sup> = 1;
+          &nbsp; |Ψ<sub>RQ</sub>&gt; = (I<sub>R</sub> ⊗ V)|Ψ<sub>RL</sub>&gt;.
+          <br>
+          (I<sub>R</sub> ⊗ R<sub>2</sub>R<sub>1</sub>D<sub>E</sub>V)|Ψ<sub>RL</sub>&gt;
+          = |Ψ<sub>RQ</sub>&gt; ⊗ |η<sub>A1A2E</sub>&gt;,
+          &nbsp; ||η<sub>A1A2E</sub>||<sup>2</sup> = 1.
+          <br>
+          ρ<sub>RQ</sub><sup>out</sup> = Tr<sub>A1A2E</sub>|output&gt;&lt;output|
+          = ρ<sub>RQ</sub><sup>in</sup>.
+          <br>
+          Separable(ρ<sub>RQ</sub><sup>out</sup>) ↔ Separable(ρ<sub>RQ</sub><sup>in</sup>).
+          <span class="condition">One fixed recovery and common environment; arbitrary finite reference; no reference-separability premise</span>
+        </div>
+        <span class="source-anchor"><code>source_component_calculation_restores_every_reference_input</code></span>
+        <p>A positive calibrated partial-transpose witness before recovery also
+          yields the shared entanglement result after recovery through
+          <code>source_component_calculation_preserves_reference_entanglement</code>.
+          This is a checked consequence of the original factorization, not a
+          claim that the paper used a partial-transpose test.</p>
+        <div class="equation" id="eq-reference-marginal-control">
+          B|b&gt; = |b&gt; ⊗ |b&gt;, b = 0,1, is an isometry.
+          <br>
+          ρ<sub>RQ</sub><sup>in</sup> = |Φ<sup>+</sup>&gt;&lt;Φ<sup>+</sup>|;
+          &nbsp; ρ<sub>RQ</sub><sup>out</sup>
+          = (|00&gt;&lt;00| + |11&gt;&lt;11|)/2.
+          <br>
+          ρ<sub>R</sub><sup>out</sup> = ρ<sub>R</sub><sup>in</sup> = I/2,
+          &nbsp; ρ<sub>Q</sub><sup>out</sup> = ρ<sub>Q</sub><sup>in</sup> = I/2.
+          <br>
+          The input is nonseparable; the output is separable.
+          <span class="condition">Basis densities and both local marginals agree, but the joint quantum state is not restored</span>
+        </div>
+        <span class="source-anchor"><code>basis_density_and_local_marginals_do_not_preserve_reference_entanglement</code></span>
+        <div class="equation" id="eq-noise-reference-separation">
+          ρ<sub>RQA</sub> = |Φ<sup>+</sup>&gt;&lt;Φ<sup>+</sup>| ⊗ |0&gt;&lt;0|<sub>A</sub>
+          is a normalized density matrix.
+          <br>
+          Tr<sub>A</sub>ρ<sub>RQA</sub> = |Φ<sup>+</sup>&gt;&lt;Φ<sup>+</sup>|,
+          &nbsp; not separable across R:Q.
+          <span class="condition">The auxiliary factor A is exactly decoupled while reference-code entanglement remains</span>
+        </div>
+        <span class="source-anchor"><code>environment_decoupling_does_not_erase_reference_entanglement</code></span>
+        <p>These two small diagnostic models distinguish the recovery claims.
+          They are not the paper's code construction and do not establish
+          correction at every unknown error location or noisy fault tolerance.</p>
+      </section>
+
+      <section id="existence">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>The existence theorem is a nonconstructive counting result, not a decoder extracted from exact recovery</h2>
+        </div>
+
+        <p class="lead">
+          The existence route consumes exact recovery but introduces new
+          mathematics: a weakly self-dual code family, uniform incidence counting
+          of vectors in that family, a Gilbert–Varshamov existence calculation,
+          and a calculated asymptotic rate formula. Those inputs establish codes
+          with the selected rate and minimum distance. The result explicitly
+          negates constructivity of the proof.
+        </p>
+
+        <div class="equation" id="eq-existence">
+          exact supported recovery
+          + weakly self-dual family
+          + uniform vector incidence
+          <br>
+          + Gilbert–Varshamov counting
+          + H<sub>2</sub>(p) = -p log<sub>2</sub> p
+            - (1-p) log<sub>2</sub>(1-p)
+          <br>
+          + R = (n - 2k)/n &ge; 1 - 2H<sub>2</sub>(d/n)
+          + R<sub>asymptotic</sub> = 1 - 2H<sub>2</sub>(2t/n)
+          <br>
+          ⇒ codes exist with the stated rate and distance,
+          but the existence proof is nonconstructive.
+          <span class="condition">imported asymptotic counting route</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Asymptotic code-existence theorem</span><span class="status paper-derivation">imported, nonconstructive calculation</span></div>
+          <p>The theorem retains exact recovery and every counting, rate, existence, and nonconstructivity clause.</p>
+          <span class="source-anchor"><code>weakly_self_dual_counting_proves_nonconstructive_asymptotic_codes</code> · Weakly Self-Dual Codes; arXiv pp. 14–15</span>
+        </div>
+
+        <p>
+          The countermodel
+          <code>exact_recovery_does_not_by_itself_prove_asymptotic_existence</code>
+          retains one correctable supported error, both recovery stages, and
+          two restored logical states while the asymptotic block-length,
+          uniform-incidence, and rate-bound counts are zero. Recoverability
+          of a given code does not count a good asymptotic family into
+          existence.
+        </p>
+      </section>
+
+      <section id="channel">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>High encoded fidelity follows in a memoryless channel model, not for arbitrary correlated noise</h2>
+        </div>
+
+        <p class="lead">
+          The channel route also starts from exact supported recovery. It then
+          assumes that the selected channel acts independently on individual
+          qubits and that its worst-case single-qubit fidelity is specified. A
+          supplied calculation projects the channel output onto the correctable
+          subspace and obtains high fidelity for the encoded quantum code.
+        </p>
+
+        <div class="equation" id="eq-channel">
+          exact supported recovery
+          + independent action on qubits
+          + specified worst-case single-qubit fidelity
+          <br>
+          + correctable-subspace projection calculation
+          ⇒ high-fidelity encoded transmission.
+          <span class="condition">controlled memoryless-channel consequence</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Memoryless-channel fidelity theorem</span><span class="status approximation">controlled channel model</span></div>
+          <p>The theorem retains exact recovery, both channel premises, the correctable projection, and the high-fidelity conclusion.</p>
+          <span class="source-anchor"><code>independent_channel_errors_give_high_fidelity_encoded_transmission</code> · Quantum Channels; arXiv pp. 16–18</span>
+        </div>
+      </section>
+
+      <section id="scope-synthesis">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>High fidelity is not an exact capacity theorem, and noiseless recovery is not fault tolerance</h2>
+        </div>
+
+        <p class="lead">
+          The independent scope route has four clauses. The asymptotic existence
+          proof is nonconstructive. Exact quantum capacity of the memoryless
+          channel is not established. The bit and phase recovery operations used
+          in the channel regime are noiseless. Fault tolerance when the recovery
+          itself is noisy is not established.
+        </p>
+
+        <div class="equation" id="eq-scope">
+          nonconstructive existence
+          + no exact noisy-channel capacity result
+          <br>
+          + noiseless recovery operations
+          + no established noisy-recovery fault tolerance
+          ⇒ qualified scope.
+          <span class="condition">independent open-obligation route</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>
+          <code>exact_supported_recovery_does_not_establish_noisy_fault_tolerance</code>
+          witnesses the final distinction directly: two exact noiseless
+          recovery operations may be available while no noisy-recovery trial
+          has been analyzed.
+        </p>
+
+        <div class="equation" id="eq-complete">
+          exact supported recovery
+          + asymptotic code existence
+          + memoryless-channel fidelity
+          + qualified scope
+          ⇒ complete scoped result.
+          <span class="condition">logical assembly without promotion of any component</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Complete Calderbank–Shor result</span><span class="status deduction">Lean-checked synthesis</span></div>
+          <p>The four terminal results are conjoined; the nonconstructive, memoryless, capacity, and noisy-recovery qualifications remain present.</p>
+          <span class="source-anchor"><code>recovery_existence_channel_and_scope_assemble_complete_result</code> · complete article</span>
+        </div>
+      </section>
+
+      <section id="shared-recovery">
+        <div class="section-head">
+          <span class="section-number">08</span>
+          <h2>The paper’s two-stage decoder realizes a shared exact-recovery pattern</h2>
+        </div>
+
+        <p class="lead">
+          The module maps its code, logical and encoded states, error family,
+          selected error, bit and phase syndromes, recoveries, environment, and
+          decoding regime into a shared exact-quantum-error-recovery framework.
+          The bit stage becomes amplitude recovery; the rotated-basis stage becomes
+          phase recovery.
+        </p>
+
+        <table>
+          <caption class="table-caption">Paper-local realization of shared exact recovery</caption>
+          <thead><tr><th>Shared stage</th><th>Calderbank–Shor realization</th></tr></thead>
+          <tbody>
+            <tr><td>Encoding and declared error</td><td>Unitary encoding into the nested-code subspace and arbitrary environment coupling on the selected support</td></tr>
+            <tr><td>Amplitude recovery</td><td>Computational-basis bit syndrome identifies and removes the correctable component without revealing the logical state</td></tr>
+            <tr><td>Phase recovery</td><td>Rotated-basis syndrome identifies and removes the complementary component without revealing the logical state</td></tr>
+            <tr><td>Arbitrary-error reduction</td><td>Two-stage decoder reduces the arbitrary supported decoherence</td></tr>
+            <tr><td>Exact restoration</td><td>Encoded state is restored and residual environment information is independent of the logical state</td></tr>
+          </tbody>
+        </table>
+
+        <p>The three witnesses retain nested-code dimensions and distances, supported-error size, logical-codeword and syndrome counts, recovery stages, asymptotic-family and incidence counts, rate bounds, and noisy-recovery trials. No code-label or Unit-carrier truth table replaces these distinctions.</p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Source-sensitive nested-code derivation</span><span class="status deduction">Lean checked without a terminal endpoint</span></div>
+          <p><code>calderbank_shor_source_inputs_make_shared_recovery_route_applicable</code> executes nested-code construction, supported decoherence, bit-syndrome recovery, rotated-basis phase recovery, and arbitrary-decoherence restoration from the raw contracts. The source-sensitive theorem additionally proves <code>calderbankShorRecoveryDerivationObtains</code> for the typed Fourier-decoding and ancilla-factorization derivation. The final residual ancilla/environment state is required to be independent of the logical codeword.</p>
+          <span class="source-anchor"><code>nested_code_fourier_decoding_realizes_source_mechanistic_exact_recovery_explanation</code> · original decoding sequence</span>
+        </div>
+
+        <p>
+          The exact paper-local recovery result is enough to realize the shared
+          recovery route and, through
+          <code>exact_decoding_exhibits_nonvacuous_shared_exact_recovery</code>,
+          the output-led model-native proposition requiring encoding, both private
+          recovery stages, arbitrary-error reduction, restoration, and
+          environmental decoupling. It does not import the later asymptotic or
+          channel routes. Theory–world grounding is deliberately separate: it
+          additionally requires the direct unitary-encoding and declared
+          environment-coupling setup, plus explicit premises that the quantum-error-correcting
+          theory uses the selected model, that the model represents the selected
+          encoded system, and that every shared claim transfers to the theory and
+          world predicates. It assumes no syndrome or recovery output. Only with those bridges does the grounded theorem
+          transfer every shared claim. For clients that already possess the
+          terminal paper result,
+          <code>exact_decoding_realizes_mechanistic_recovery_explanation</code>
+          remains the compatibility projection. The source-stage ordinary
+          projection <code>calderbank_shor_source_inputs_realize_mechanistic_recovery_explanation</code>
+          retains the common mechanism but deliberately forgets the typed
+          derivation provenance.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Grounded shared-recovery theorem</span><span class="status deduction">semantic transport</span></div>
+          <p>Exact decoding exposes its encoded-state and environment-action setup and realizes direct shared recovery; with separate theory-use, world-representation, and claim-transfer premises, it yields a grounded result and universal theory/world transfer.</p>
+          <span class="source-anchor"><code>exact_decoding_establishes_grounded_shared_recovery</code> · <code>grounded_calderbank_shor_recovery_transfers_every_shared_claim</code></span>
+        </div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Concept guide</h2>
+        </div>
+
+        <p>
+          Terms linked throughout the article resolve to these paper-local
+          definitions and results.
+        </p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-nested" data-concept-definition>
+            <h3>Nested classical codes</h3>
+            <p>The binary codes C₂ contained in C₁, together with the dual of C₂ and their selected minimum distances.</p>
+            <span class="source-anchor"><code>QuantumCodeSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-two-basis" data-concept-definition>
+            <h3>Two-basis code structure</h3>
+            <p>Computational and rotated codeword expansions in which the latter turns phase errors into bit errors.</p>
+            <span class="source-anchor"><code>EstablishedTwoBasisCodeStructure</code></span>
+          </article>
+          <article class="concept-entry" id="concept-supported" data-concept-definition>
+            <h3>Declared supported decoherence</h3>
+            <p>An arbitrary system–environment unitary on a selected support that is correctable by the declared distance.</p>
+            <span class="source-anchor"><code>DeclaredSupportedDecoherence</code></span>
+          </article>
+          <article class="concept-entry" id="concept-bit" data-concept-definition>
+            <h3>Nonrevealing bit recovery</h3>
+            <p>Computational-basis syndrome identification, ancilla recording, and correction without disclosure of the encoded logical state.</p>
+            <span class="source-anchor"><code>EstablishedBitRecovery</code></span>
+          </article>
+          <article class="concept-entry" id="concept-phase" data-concept-definition>
+            <h3>Complementary phase recovery</h3>
+            <p>Rotated-basis syndrome identification and correction using the dual code while preserving the first recovery stage.</p>
+            <span class="source-anchor"><code>EstablishedTwoBasisCorrection</code></span>
+          </article>
+          <article class="concept-entry" id="concept-exact" data-concept-definition>
+            <h3>Exact supported recovery</h3>
+            <p>Restoration of the original encoded and logical state with residual ancilla–environment information independent of the logical state.</p>
+            <span class="source-anchor"><code>EstablishedExactSupportedDecoherenceRecovery</code></span>
+          </article>
+          <article class="concept-entry" id="concept-existence" data-concept-definition>
+            <h3>Nonconstructive asymptotic existence</h3>
+            <p>Existence of weakly self-dual quantum codes with a calculated rate and distance, proved by counting rather than construction.</p>
+            <span class="source-anchor"><code>EstablishedAsymptoticCodeExistence</code></span>
+          </article>
+          <article class="concept-entry" id="concept-channel" data-concept-definition>
+            <h3>Memoryless-channel fidelity</h3>
+            <p>High encoded fidelity obtained from independent qubit errors, specified single-qubit fidelity, and a correctable-subspace projection.</p>
+            <span class="source-anchor"><code>EstablishedMemorylessChannelFidelity</code></span>
+          </article>
+          <article class="concept-entry" id="concept-capacity" data-concept-definition>
+            <h3>Capacity limitation</h3>
+            <p>The explicit statement that exact quantum capacity of the selected noisy channel is not established.</p>
+            <span class="source-anchor"><code>exactQuantumCapacityEstablishedAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-fault" data-concept-definition>
+            <h3>Noisy-recovery fault tolerance</h3>
+            <p>The stronger problem excluded by the noiseless recovery assumption and left unestablished in the paper.</p>
+            <span class="source-anchor"><code>noisyRecoveryFaultToleranceEstablishedAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition>
+            <h3>Qualified scope</h3>
+            <p>The conjunction of nonconstructivity, absent exact capacity, noiseless recovery, and absent noisy-recovery fault tolerance.</p>
+            <span class="source-anchor"><code>QualifiedScope</code></span>
+          </article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition>
+            <h3>Shared exact-recovery model</h3>
+            <p>The reusable direct nonvacuous encoding, two-basis reduction, restoration, and environment-independence pattern realized by the decoder.</p>
+            <span class="source-anchor"><code>toExactQuantumErrorRecoveryModel</code></span>
+          </article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition>
+            <h3>Theory–world grounding</h3>
+            <p>The direct encoding and declared environment-action setup plus theory-use, world-representation, and transfer bridges required to interpret the shared model physically, without assuming recovery outputs.</p>
+            <span class="source-anchor"><code>SelectedExactRecoverySetup</code> · <code>recovery_model_inputs_establish_shared_grounding</code></span>
+          </article>
+          <article class="concept-entry" id="concept-complete" data-concept-definition>
+            <h3>Complete scoped result</h3>
+            <p>The conjunction of exact recovery, asymptotic existence, memoryless-channel fidelity, and qualified scope.</p>
+            <span class="source-anchor"><code>CompleteScopedResult</code></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares eight routes, nineteen semantic claims, and
+          nineteen sourced steps.
+          Coverage interprets every atom through the paper-local code framework
+          and certifies every route from exact checked premise maps and eleven
+          twelve raw paper-local inputs.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Direct dependencies</th><th>Principal outputs</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Code construction</td><td>—</td><td>Established two-basis structure</td><td><span class="status paper-derivation">paper derivation</span></td></tr>
+            <tr><td>Bit recovery</td><td>Code construction</td><td>Established supported bit recovery</td><td><span class="status paper-derivation">physical setup + derivation</span></td></tr>
+            <tr><td>Phase recovery</td><td>Bit recovery</td><td>Established two-basis correction</td><td><span class="status paper-derivation">paper derivation</span></td></tr>
+            <tr><td>Exact supported recovery</td><td>Phase recovery</td><td>Established exact supported recovery</td><td><span class="status paper-derivation">physical model + derivation</span></td></tr>
+            <tr><td>Asymptotic existence</td><td>Exact supported recovery</td><td>Nonconstructive existence result</td><td><span class="status paper-derivation">imported result</span></td></tr>
+            <tr><td>Memoryless-channel fidelity</td><td>Exact supported recovery</td><td>Model-conditioned high-fidelity result</td><td><span class="status approximation">controlled approximation</span></td></tr>
+            <tr><td>Qualified scope</td><td>—</td><td>Capacity and noisy-recovery limitations</td><td><span class="status open">open obligation</span></td></tr>
+            <tr><td>Complete scoped result</td><td>Exact; existence; channel; scope</td><td>Four-part complete conjunction</td><td><span class="status deduction">logical synthesis</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Construction route · <code>code_construction_route_is_semantically_realized</code></summary><div>Independently certifies the nested-code setup, both basis expansions, phase-to-bit conversion, and established code structure.</div></details>
+        <details><summary>Bit route · <code>bit_recovery_route_is_semantically_realized</code></summary><div>Uses the checked construction output, then applies premise-free supported-decoherence and syndrome contracts to certify bit recovery.</div></details>
+        <details><summary>Phase route · <code>phase_recovery_route_is_semantically_realized</code></summary><div>Uses the checked bit-recovery output and a premise-free phase contract to certify complementary phase recovery.</div></details>
+        <details><summary>Exact route · <code>exact_supported_recovery_route_is_semantically_realized</code></summary><div>Uses the checked phase output and a premise-free arbitrary-decoherence contract to certify exact restoration.</div></details>
+        <details><summary>Existence route · <code>asymptotic_existence_route_is_semantically_realized</code></summary><div>Uses the checked exact-recovery output, weakly self-dual counting contract, and independently checked binary-entropy source formulas to certify nonconstructive existence.</div></details>
+        <details><summary>Channel route · <code>memoryless_channel_fidelity_route_is_semantically_realized</code></summary><div>Uses the checked exact-recovery output together with explicit independent-channel and single-fidelity claims before applying the premise-free channel calculation.</div></details>
+        <details><summary>Scope route · <code>qualified_scope_route_is_semantically_realized</code></summary><div>Independently certifies all four limitation clauses.</div></details>
+        <details><summary>Complete route · <code>complete_scoped_result_route_is_semantically_realized</code></summary><div>Consumes the four checked terminal claims and certifies the complete scoped conjunction.</div></details>
+
+        <h3>Formal non-implications</h3>
+        <table>
+          <thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead>
+          <tbody>
+            <tr><td>Quantum-code construction</td><td>Two-basis decoding calculation</td><td><code>code_construction_does_not_supply_decoding_calculation</code></td></tr>
+            <tr><td>Exact recovery of a selected code</td><td>Asymptotic existence of a good family</td><td><code>exact_recovery_does_not_by_itself_prove_asymptotic_existence</code></td></tr>
+            <tr><td>Named nonnegative quantum code rate</td><td>Printed binary-entropy and dimension formulas</td><td><code>named_quantum_code_rate_does_not_supply_printed_entropy_formula</code></td></tr>
+            <tr><td>Weakly self-dual counting lower bound</td><td>The abstract's correctable-error rate formula</td><td><code>counting_entropy_bound_does_not_supply_abstract_error_rate_formula</code></td></tr>
+            <tr><td>Exact supported recovery with noiseless operations</td><td>Fault tolerance under noisy recovery</td><td><code>exact_supported_recovery_does_not_establish_noisy_fault_tolerance</code></td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note">
+          <h3>Exhaustive coverage and inherited status</h3>
+          <p>
+            <code>all_routes_are_semantically_realizable</code> constructs all
+            eight route identifiers from twelve raw paper-local inputs, while
+            <code>route_semantic_realization_is_exhaustive</code> remains its
+            compatibility alias. Exact predecessor and closure audits keep direct
+            dependencies minimal; premise-free input and calculation audits keep
+            source contracts separate from result steps; terminal-output audits
+            prevent predecessor contracts from leaking downstream. Dedicated
+            status audits preserve the physical and derivational ancestry of exact
+            recovery, the imported and nonconstructive ancestry of existence, the
+            controlled independent-channel status of the fidelity result, and the
+            open obligation carried by the complete result.
+          </p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>
+          A. R. Calderbank and P. W. Shor, <em>Good Quantum Error-Correcting Codes
+          Exist</em>, Physical Review A 54 (1996), 1098–1105;
+          arXiv:quant-ph/9512032v2. Source locators above refer to the archived
+          author TeX and stable arXiv PDF recorded in <code>SourceMap.lean</code>.
+        </p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (33)</h3>
+            <p class="identifier-run"><code>named_quantum_code_rate_does_not_supply_printed_entropy_formula</code><span aria-hidden="true"> · </span><code>counting_entropy_bound_does_not_supply_abstract_error_rate_formula</code><span aria-hidden="true"> · </span><code>source_component_inputs_derive_coherent_recovery</code><span aria-hidden="true"> · </span><code>source_component_calculation_restores_every_reference_input</code><span aria-hidden="true"> · </span><code>source_component_calculation_preserves_reference_entanglement</code><span aria-hidden="true"> · </span><code>source_component_calculation_retains_nonseparable_reference_state</code><span aria-hidden="true"> · </span><code>coherent_recovery_derives_source_restoration_outputs</code><span aria-hidden="true"> · </span><code>nested_codes_and_basis_change_establish_two_basis_code_structure</code><span aria-hidden="true"> · </span><code>computational_basis_syndrome_corrects_bit_errors_without_reading_codeword</code><span aria-hidden="true"> · </span><code>rotated_basis_syndrome_adds_phase_recovery_without_spoiling_bit_recovery</code><span aria-hidden="true"> · </span><code>two_basis_result_retains_coherent_corrections</code><span aria-hidden="true"> · </span><code>established_exact_recovery_exposes_selected_setup</code><span aria-hidden="true"> · </span><code>two_basis_decoding_restores_arbitrary_supported_decoherence</code><span aria-hidden="true"> · </span><code>exact_recovery_retains_operator_level_coherent_recovery</code><span aria-hidden="true"> · </span><code>weakly_self_dual_counting_proves_nonconstructive_asymptotic_codes</code><span aria-hidden="true"> · </span><code>independent_channel_errors_give_high_fidelity_encoded_transmission</code><span aria-hidden="true"> · </span><code>recovery_existence_channel_and_scope_assemble_complete_result</code><span aria-hidden="true"> · </span><code>exact_recovery_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>paper_inputs_make_shared_selected_recovery_setup</code><span aria-hidden="true"> · </span><code>calderbank_shor_source_inputs_make_shared_recovery_route_applicable</code><span aria-hidden="true"> · </span><code>calderbank_shor_source_inputs_realize_mechanistic_recovery_explanation</code><span aria-hidden="true"> · </span><code>nested_code_fourier_decoding_realizes_source_mechanistic_exact_recovery_explanation</code><span aria-hidden="true"> · </span><code>nested_code_recovery_and_independent_no_cloning_realize_source_sensitive_compatibility</code><span aria-hidden="true"> · </span><code>exact_decoding_realizes_shared_recovery_route</code><span aria-hidden="true"> · </span><code>exact_decoding_exhibits_nonvacuous_shared_exact_recovery</code><span aria-hidden="true"> · </span><code>exact_decoding_realizes_mechanistic_recovery_explanation</code><span aria-hidden="true"> · </span><code>recovery_model_inputs_establish_shared_grounding</code><span aria-hidden="true"> · </span><code>exact_decoding_establishes_grounded_shared_recovery</code><span aria-hidden="true"> · </span><code>grounded_calderbank_shor_recovery_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>original_hamming_code_realizes_signed_private_bounded_recovery</code><span aria-hidden="true"> · </span><code>code_construction_does_not_supply_decoding_calculation</code><span aria-hidden="true"> · </span><code>exact_recovery_does_not_by_itself_prove_asymptotic_existence</code><span aria-hidden="true"> · </span><code>exact_supported_recovery_does_not_establish_noisy_fault_tolerance</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (10)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>code_construction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>bit_recovery_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>phase_recovery_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>exact_supported_recovery_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>asymptotic_existence_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>memoryless_channel_fidelity_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>qualified_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_scoped_result_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (13)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>routes_have_exact_dependency_closure</code><span aria-hidden="true"> · </span><code>local_input_steps_are_premise_free</code><span aria-hidden="true"> · </span><code>calculation_contract_steps_are_premise_free</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>routes_expose_only_terminal_outputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>exact_recovery_retains_supported_arbitrary_decoherence_route</code><span aria-hidden="true"> · </span><code>asymptotic_existence_retains_imported_and_nonconstructive_scope</code><span aria-hidden="true"> · </span><code>channel_result_retains_independent_channel_model_status</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (19, including the source-formula appendix)</h3>
+            <p class="identifier-run"><code>quantumCodeSetup</code><span aria-hidden="true"> · </span><code>twoBasisCodeCalculation</code><span aria-hidden="true"> · </span><code>establishedTwoBasisCodeStructure</code><span aria-hidden="true"> · </span><code>declaredSupportedDecoherence</code><span aria-hidden="true"> · </span><code>bitSyndromeCalculation</code><span aria-hidden="true"> · </span><code>establishedBitRecovery</code><span aria-hidden="true"> · </span><code>phaseSyndromeCalculation</code><span aria-hidden="true"> · </span><code>establishedTwoBasisCorrection</code><span aria-hidden="true"> · </span><code>arbitraryDecoherenceCalculation</code><span aria-hidden="true"> · </span><code>establishedExactRecovery</code><span aria-hidden="true"> · </span><code>weaklySelfDualExistenceCalculation</code><span aria-hidden="true"> · </span><code>establishedAsymptoticExistence</code><span aria-hidden="true"> · </span><code>independentChannelAssumption</code><span aria-hidden="true"> · </span><code>singleQubitFidelityAssumption</code><span aria-hidden="true"> · </span><code>memorylessChannelCalculation</code><span aria-hidden="true"> · </span><code>establishedChannelFidelity</code><span aria-hidden="true"> · </span><code>qualifiedScope</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (19, including the source-formula appendix)</h3>
+            <p class="identifier-run"><code>codeSetup</code><span aria-hidden="true"> · </span><code>basisCalculation</code><span aria-hidden="true"> · </span><code>basisResult</code><span aria-hidden="true"> · </span><code>supportedDecoherence</code><span aria-hidden="true"> · </span><code>bitCalculation</code><span aria-hidden="true"> · </span><code>bitResult</code><span aria-hidden="true"> · </span><code>phaseCalculation</code><span aria-hidden="true"> · </span><code>phaseResult</code><span aria-hidden="true"> · </span><code>arbitraryCalculation</code><span aria-hidden="true"> · </span><code>exactResult</code><span aria-hidden="true"> · </span><code>existenceCalculation</code><span aria-hidden="true"> · </span><code>existenceResult</code><span aria-hidden="true"> · </span><code>independentChannel</code><span aria-hidden="true"> · </span><code>singleFidelity</code><span aria-hidden="true"> · </span><code>channelCalculation</code><span aria-hidden="true"> · </span><code>channelResult</code><span aria-hidden="true"> · </span><code>scope</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (19, including the source-formula appendix)</h3>
+            <p class="identifier-run"><code>stateCodeSetup</code><span aria-hidden="true"> · </span><code>calculateTwoBasisStructure</code><span aria-hidden="true"> · </span><code>deriveTwoBasisStructure</code><span aria-hidden="true"> · </span><code>stateSupportedDecoherence</code><span aria-hidden="true"> · </span><code>calculateBitSyndrome</code><span aria-hidden="true"> · </span><code>deriveBitRecovery</code><span aria-hidden="true"> · </span><code>calculatePhaseSyndrome</code><span aria-hidden="true"> · </span><code>deriveTwoBasisCorrection</code><span aria-hidden="true"> · </span><code>calculateArbitraryDecoherence</code><span aria-hidden="true"> · </span><code>deriveExactRecovery</code><span aria-hidden="true"> · </span><code>calculateWeaklySelfDualExistence</code><span aria-hidden="true"> · </span><code>deriveAsymptoticExistence</code><span aria-hidden="true"> · </span><code>stateIndependentChannel</code><span aria-hidden="true"> · </span><code>stateSingleQubitFidelity</code><span aria-hidden="true"> · </span><code>calculateMemorylessChannel</code><span aria-hidden="true"> · </span><code>deriveChannelFidelity</code><span aria-hidden="true"> · </span><code>retainQualifiedScope</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (8)</h3>
+            <p class="identifier-run"><code>codeConstruction</code><span aria-hidden="true"> · </span><code>bitRecovery</code><span aria-hidden="true"> · </span><code>phaseRecovery</code><span aria-hidden="true"> · </span><code>exactSupportedRecovery</code><span aria-hidden="true"> · </span><code>asymptoticExistence</code><span aria-hidden="true"> · </span><code>memorylessChannelFidelity</code><span aria-hidden="true"> · </span><code>qualifiedScope</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (8)</h3>
+            <p class="identifier-run"><code>nestedClassicalCodeConstruction</code><span aria-hidden="true"> · </span><code>computationalBasisSyndromeRecovery</code><span aria-hidden="true"> · </span><code>conjugateBasisSyndromeRecovery</code><span aria-hidden="true"> · </span><code>arbitrarySupportedDecoherenceRecovery</code><span aria-hidden="true"> · </span><code>nonconstructiveWeaklySelfDualExistence</code><span aria-hidden="true"> · </span><code>independentChannelFidelity</code><span aria-hidden="true"> · </span><code>unresolvedCapacityAndNoisyRecoveryScope</code><span aria-hidden="true"> · </span><code>completePaperAssessment</code></p>
+          </div>
+        </div>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (19)</h3><p class="identifier-run"><code>quantumCodeSetup</code>, <code>twoBasisCodeCalculation</code>, <code>establishedTwoBasisCodeStructure</code>, <code>declaredSupportedDecoherence</code>, <code>bitSyndromeCalculation</code>, <code>establishedBitRecovery</code>, <code>phaseSyndromeCalculation</code>, <code>establishedTwoBasisCorrection</code>, <code>arbitraryDecoherenceCalculation</code>, <code>establishedExactRecovery</code>, <code>weaklySelfDualExistenceCalculation</code>, <code>asymptoticBinaryEntropyRateFormula</code>, <code>establishedAsymptoticExistence</code>, <code>independentChannelAssumption</code>, <code>singleQubitFidelityAssumption</code>, <code>memorylessChannelCalculation</code>, <code>establishedChannelFidelity</code>, <code>qualifiedScope</code>, <code>completeScopedResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (19)</h3><p class="identifier-run"><code>codeSetup</code>, <code>basisCalculation</code>, <code>basisResult</code>, <code>supportedDecoherence</code>, <code>bitCalculation</code>, <code>bitResult</code>, <code>phaseCalculation</code>, <code>phaseResult</code>, <code>arbitraryCalculation</code>, <code>exactResult</code>, <code>existenceCalculation</code>, <code>entropyRateFormula</code>, <code>existenceResult</code>, <code>independentChannel</code>, <code>singleFidelity</code>, <code>channelCalculation</code>, <code>channelResult</code>, <code>scope</code>, <code>completeResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (19)</h3><p class="identifier-run"><code>stateCodeSetup</code>, <code>calculateTwoBasisStructure</code>, <code>deriveTwoBasisStructure</code>, <code>stateSupportedDecoherence</code>, <code>calculateBitSyndrome</code>, <code>deriveBitRecovery</code>, <code>calculatePhaseSyndrome</code>, <code>deriveTwoBasisCorrection</code>, <code>calculateArbitraryDecoherence</code>, <code>deriveExactRecovery</code>, <code>calculateWeaklySelfDualExistence</code>, <code>retainAsymptoticEntropyRateFormula</code>, <code>deriveAsymptoticExistence</code>, <code>stateIndependentChannel</code>, <code>stateSingleQubitFidelity</code>, <code>calculateMemorylessChannel</code>, <code>deriveChannelFidelity</code>, <code>retainQualifiedScope</code>, <code>assembleCompleteResult</code></p></div>
+      </section>
+    </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="codeConstruction">
+        <h3 data-route-field="identifier"><code>codeConstruction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>nestedClassicalCodeConstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCodeSetup</code>, <code>calculateTwoBasisStructure</code>, <code>deriveTwoBasisStructure</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>basisResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="bitRecovery">
+        <h3 data-route-field="identifier"><code>bitRecovery</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>computationalBasisSyndromeRecovery</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>codeConstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSupportedDecoherence</code>, <code>calculateBitSyndrome</code>, <code>deriveBitRecovery</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>bitResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="phaseRecovery">
+        <h3 data-route-field="identifier"><code>phaseRecovery</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conjugateBasisSyndromeRecovery</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>bitRecovery</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculatePhaseSyndrome</code>, <code>deriveTwoBasisCorrection</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>phaseResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="exactSupportedRecovery">
+        <h3 data-route-field="identifier"><code>exactSupportedRecovery</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>arbitrarySupportedDecoherenceRecovery</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>phaseRecovery</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateArbitraryDecoherence</code>, <code>deriveExactRecovery</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>exactResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="asymptoticExistence">
+        <h3 data-route-field="identifier"><code>asymptoticExistence</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>nonconstructiveWeaklySelfDualExistence</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>exactSupportedRecovery</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateWeaklySelfDualExistence</code>, <code>retainAsymptoticEntropyRateFormula</code>, <code>deriveAsymptoticExistence</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>existenceResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="memorylessChannelFidelity">
+        <h3 data-route-field="identifier"><code>memorylessChannelFidelity</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>independentChannelFidelity</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>exactSupportedRecovery</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateIndependentChannel</code>, <code>stateSingleQubitFidelity</code>, <code>calculateMemorylessChannel</code>, <code>deriveChannelFidelity</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>channelResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="qualifiedScope">
+        <h3 data-route-field="identifier"><code>qualifiedScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>unresolvedCapacityAndNoisyRecoveryScope</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>retainQualifiedScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scope</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeScopedResult">
+        <h3 data-route-field="identifier"><code>completeScopedResult</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>exactSupportedRecovery</code>, <code>asymptoticExistence</code>, <code>memorylessChannelFidelity</code>, <code>qualifiedScope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong>
+      This edition translates proposition-valued Lean content into expository
+      physics prose while preserving route boundaries and epistemic qualifiers.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/CalderbankShor1996.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/CalderbankShor1996/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/CalderbankShor1996/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>
+    ← Return to reading
+  </button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-nested","label":"Construction: nested classical codes","terms":["nested classical codes","nested-code construction","binary linear codes","dual of C₂"]},
+      {"target":"concept-two-basis","label":"Construction: two-basis structure","terms":["two-basis code structure","computational expansion","rotated-basis expansion","phase errors become bit errors"]},
+      {"target":"concept-supported","label":"Error model: supported decoherence","terms":["declared supported decoherence","arbitrary supported decoherence","selected support","system–environment unitary"]},
+      {"target":"concept-bit","label":"Recovery: bit syndrome","terms":["nonrevealing bit recovery","bit syndrome","computational-basis recovery","bit recovery"]},
+      {"target":"concept-phase","label":"Recovery: phase syndrome","terms":["complementary phase recovery","phase syndrome","rotated-basis syndrome","phase recovery"]},
+      {"target":"concept-exact","label":"Result: exact supported recovery","terms":["exact supported recovery","exact recovery","exact restoration","residual ancilla–environment state"]},
+      {"target":"concept-existence","label":"Result: asymptotic existence","terms":["nonconstructive asymptotic existence","asymptotic code existence","weakly self-dual code family","Gilbert–Varshamov existence"]},
+      {"target":"concept-channel","label":"Result: memoryless-channel fidelity","terms":["memoryless-channel fidelity","high encoded fidelity","independent qubit errors","correctable-subspace projection"]},
+      {"target":"concept-capacity","label":"Scope: capacity limitation","terms":["capacity limitation","exact quantum capacity","no exact capacity"]},
+      {"target":"concept-fault","label":"Scope: noisy-recovery fault tolerance","terms":["noisy-recovery fault tolerance","fault tolerance","noiseless recovery"]},
+      {"target":"concept-scope","label":"Scope: qualified limitations","terms":["qualified scope","scope route","retained limitations"]},
+      {"target":"concept-shared","label":"Framework: shared exact recovery","terms":["shared exact-recovery model","shared recovery route","shared exact-quantum-error-recovery framework"]},
+      {"target":"concept-grounding","label":"Semantics: theory–world grounding","terms":["theory–world grounding","theory-use","world-representation","claim-transfer premises"]},
+      {"target":"concept-complete","label":"Conclusion: complete scoped result","terms":["complete scoped result","complete result","four terminal results"]},
+      {"target":"eq-code","label":"Equation 1: code construction","terms":["orthogonal quantum-code subspace","declared dimension","unitary encoding"]},
+      {"target":"eq-two-basis","label":"Equation 2: complementary bases","terms":["complementary classical views","same encoded subspace"]},
+      {"target":"eq-decoherence","label":"Equation 3: error model","terms":["correctable error family","distance-correctable","environment traced"]},
+      {"target":"eq-bit","label":"Equation 4: bit recovery","terms":["syndrome recorded in ancilla","reveals no logical-state information"]},
+      {"target":"eq-phase","label":"Equation 5: phase recovery","terms":["two-stage correction","dual(C₂)"]},
+      {"target":"eq-exact","label":"Equation 6: exact restoration","terms":["recovered encoded state","unique logical codeword","faithfully reconstructed"]},
+      {"target":"eq-existence","label":"Equation 7: code existence","terms":["uniform vector incidence","asymptotic rate calculation"]},
+      {"target":"eq-channel","label":"Equation 8: channel fidelity","terms":["worst-case single-qubit fidelity","memoryless channel model"]},
+      {"target":"eq-scope","label":"Equation 9: scope","terms":["nonconstructive existence","noisy-channel capacity"]},
+      {"target":"eq-complete","label":"Equation 10: complete synthesis","terms":["logical assembly","exact recovery + existence"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

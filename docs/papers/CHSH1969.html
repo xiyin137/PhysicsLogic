@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of the 1969 CHSH experiment proposal.">
+  <title>Proposed Experiment to Test Local Hidden-Variable Theories — The Logical Anatomy of CHSH 1969</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 027</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Quantum foundations and experiment</p>
+      <h1>Proposed Experiment to Test Local Hidden-Variable Theories</h1>
+      <p class="subtitle">
+        The logical anatomy of imperfect correlations, local response functions,
+        counting-rate inequalities, detector assumptions, quantum violation,
+        finite-efficiency design, and conditional experimental discrimination
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> J. F. Clauser, M. A. Horne, A. Shimony, and R. A. Holt</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.CHSH1969</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical conclusion</span>
+          <span class="meta-value">A realizable optical experiment can discriminate the paper’s local hidden-variable bound from the quantum counting-rate prediction, conditionally on the emergence-to-detection bridge and a finite-acceptance polarizer-efficiency criterion</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">8 routes · 42 semantic claims · 11 formal countermodels · 6 displayed formulas/inequalities · 2 prior experiments · 2 cascade choices</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization separates eight routes in the 1969 CHSH
+          experiment proposal. A local deterministic hidden-variable account
+          describes correlated pairs measured by adjustable apparatuses with one
+          binary outcome per particle. Its unrestricted bipartite responses must
+          factor through local response functions of the local setting and shared
+          hidden state. The hidden-state distribution is normalized, independent
+          of the settings, and used to average the correlation. Unlike a perfect
+          anticorrelation argument, the encoded reference correlation is imperfect:
+          it equals one minus a defect parameter between zero and one. A supplied
+          hidden-state calculation yields generalized inequality (1a), and an
+          additional difference-only representation yields (1b). These are bounds
+          on an emergence correlation, not immediately on detector counts. Five
+          detector and flux assumptions plus a positive no-polarizer reference
+          rate and a supplied bookkeeping calculation establish the correlation–
+          rate identity. Bell's bound and a separate selected single-rate
+          calibration then establish counting inequality (2a); relative-angle dependence
+          then yields (2b). A separate caveat says that controlled calibration may
+          sample a different hidden-variable distribution, so the detector bridge
+          is not independently established, though reconciling local emergence
+          with the quantum rates would require a pathological detector response.
+          The Wu–Shaknov Compton experiment lacks an intrinsic binary decision and
+          no imposed partition can violate the inequality; its data are
+          insufficient. The Kocher–Commins optical experiment is governed by the
+          inequality, but inefficient polarizers and too few orientations leave
+          its published data insufficient. Independently, a quantum calculation
+          for either selected electric-dipole cascade retains equation (3)'s
+          normalized coincidence and single-rate formulas, the signed cascade
+          factor, and the finite-aperture F and G functions before the paper’s
+          optimal angles use only two relative orientations and violate (2b). A finite-
+          acceptance apparatus route assumes negligible minimum transmission and
+          equal maximum polarizer efficiencies. Equation (4) then supplies the
+          decisive design requirement, makes uncoated calcite feasible, and says
+          antireflection coating can enlarge acceptance and rate. Only the detector
+          bridge, local rate bound, quantum violation, and satisfied apparatus
+          criterion together establish a decisive conditional test.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement,
+        dependency, equation, and epistemic qualifier in this edition is taken
+        only from <code>CHSH1969.lean</code>, <code>SourceMap.lean</code>, and
+        <code>Coverage.lean</code>. The article follows the paper’s counting-rate
+        form rather than importing later textbook presentations of the CHSH
+        expectation-value parameter. Equation (3)'s normalized rates and
+        finite-aperture functions are value-level; the optical quantum
+        evaluation and Figure 1 numerics remain imported calculations.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#local-bound">2 · Local bound</a>
+      <a href="#rate-translation">3 · Counting rates</a>
+      <a href="#caveat-prior">4 · Caveat and prior tests</a>
+      <a href="#quantum-prediction">5 · Quantum prediction</a>
+      <a href="#apparatus">6 · Apparatus criterion</a>
+      <a href="#decisive">7 · Conditional test</a>
+      <a href="#shared-locality">8 · Shared locality</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>A mathematical no-go route and an experimental translation route meet only at the final conditional test</h2>
+        </div>
+
+        <p class="lead dropcap">
+          The formal paper has two independent trunks. The first derives a bound
+          for local hidden-variable correlations and then translates it into
+          measurable rates using additional detector assumptions. The second
+          imports a quantum rate formula, evaluates it at selected angles, and
+          designs an apparatus capable of resolving the predicted violation. The
+          detector caveat and the assessments of earlier experiments remain
+          separate. The final route consumes the two trunks but not the caveat,
+          so its conclusion is explicitly conditional on the detector bridge.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-columns">
+            <div class="route-node entropy">
+              <strong>Generalized local bound</strong>
+              <span>local deterministic responses · setting-independent hidden distribution · imperfect reference correlation · equations (1a) and (1b)</span>
+            </div>
+            <div class="route-node mode">
+              <strong>Quantum cascade prediction</strong>
+              <span>electric-dipole cascade · rate formula · optimal angles · two orientations · violation of (2b)</span>
+            </div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-columns">
+            <div class="route-node primary">
+              <strong>Counting-rate translation</strong>
+              <span>detector/flux bridge · positive reference count · rate identity · equations (2a) and (2b)</span>
+            </div>
+            <div class="route-node primary">
+              <strong>Finite-acceptance apparatus</strong>
+              <span>minimum transmission · equal efficiency · equation (4) · calcite feasibility · coating improvement</span>
+            </div>
+          </div>
+          <div class="route-independent">
+            <div class="route-columns">
+              <div class="route-node extension"><strong>Detector caveat</strong><span>calibration distribution differs · bridge challengeable · pathological response required</span></div>
+              <div class="route-node extension"><strong>Prior experiments</strong><span>Wu–Shaknov partition failure · Kocher–Commins applicability but insufficient data</span></div>
+            </div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary">
+            <strong>Conditional decisive experiment</strong>
+            <span>detector bridge + local counting bound + quantum violation + apparatus criterion ⇒ discriminating prediction</span>
+          </div>
+          <figcaption id="route-caption">
+            Figure 1. The eight source-mapped routes. The detector caveat depends
+            on the counting-rate translation but is not an ancestor of the quantum
+            calculation. Wu–Shaknov is independent. Kocher–Commins depends on the
+            rate bound. The decisive route depends directly on counting rates,
+            quantum prediction, and apparatus design.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>Retained qualification</th></tr></thead>
+          <tbody>
+            <tr><td>Local responses to inequality (1a)</td><td><span class="status paper-derivation">paper derivation</span></td><td>Factorization, normalized setting-independent distribution, hidden averaging, and imperfect reference correlation are explicit premises.</td></tr>
+            <tr><td>Difference forms (1b) and (2b)</td><td><span class="status deduction">logical rewriting</span></td><td>They require that correlations or rates depend only on relative apparatus differences.</td></tr>
+            <tr><td>Correlation to counting rates</td><td><span class="status paper-derivation">physical bridge + bookkeeping</span></td><td>Five detector/flux assumptions and a positive no-polarizer rate are additional inputs; the identity does not require constant marginal rates.</td></tr>
+            <tr><td>Specialization to (2a)</td><td><span class="status principle">conditional empirical calibration</span></td><td>The four selected single-rate equalities are supplied independently of the detector bridge and probability bookkeeping.</td></tr>
+            <tr><td>Detector caveat</td><td><span class="status interpretation">author expectation + interpretation</span></td><td>Calibration-distribution mismatch leaves the detector bridge independently challengeable.</td></tr>
+            <tr><td>Prior experiments</td><td><span class="status interpretation">calculation + interpretation</span></td><td>Agreement with quantum predictions is distinguished from testing the inequality.</td></tr>
+            <tr><td>Quantum violation</td><td><span class="status paper-derivation">imported formula + deferred calculation</span></td><td>The finite-acceptance rate evaluation is supplied, not rederived by Lean.</td></tr>
+            <tr><td>Apparatus feasibility</td><td><span class="status approximation">controlled approximations + derivation</span></td><td>Negligible minimum transmission and equal maximum efficiencies are assumed.</td></tr>
+            <tr><td>Decisive conclusion</td><td><span class="status deduction">conditional paper derivation</span></td><td>Discrimination follows only from the bridge, local bound, quantum violation, and design criterion together.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="local-bound">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>Local deterministic response functions and a setting-independent hidden distribution yield the generalized bound</h2>
+        </div>
+
+        <p class="lead">
+          The generalized setup selects a correlated-pair experiment with
+          adjustable apparatus parameters and exactly one of two outcomes for
+          each particle. Hidden information is carried locally by the particles.
+          The unrestricted bipartite response must factor through two deterministic
+          functions: the left outcome depends only on the left setting and shared
+          hidden state, and the right outcome only on the right setting and that
+          state. The hidden-state distribution is normalized, independent of both
+          settings, and used to average the correlation.
+        </p>
+
+        <div class="equation" id="eq-factorization">
+          A = A(a, λ),
+          &nbsp;&nbsp;
+          B = B(b, λ),
+          <br>
+          normalized ρ(λ), independent of a and b,
+          &nbsp;&nbsp;
+          P(a,b) = hidden-state average.
+          <span class="condition">paper-local deterministic response form; λ is shared, settings remain local</span>
+          <span class="eqno">(0)</span>
+        </div>
+
+        <p>
+          The reference correlation is deliberately imperfect. For selected
+          settings <em>b</em>′ and <em>b</em>, the code assumes
+          P(<em>b</em>′,<em>b</em>) = 1 − δ with 0 ≤ δ ≤ 1. The hidden-state partition
+          and dichotomic algebra are packaged as an explicit calculation
+          hypothesis. Together they yield equation (1a).
+        </p>
+
+        <div class="equation" id="eq-1a">
+          |P(a,b) − P(a,c)|
+          ≤ 2 − P(b′,b) − P(b′,c).
+          <span class="condition">generalized Bell inequality (1a), valid with imperfect reference correlation</span>
+          <span class="eqno">(1a)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Generalized local-bound theorem</span><span class="status paper-derivation">Lean checked from supplied calculation</span></div>
+          <p>The complete local-response setup, imperfect reference correlation, and hidden-state calculation establish equation (1a).</p>
+          <span class="source-anchor"><code>local_hidden_variables_with_imperfect_correlation_obey_equation_1a</code> · Physical Review Letters p. 881</span>
+        </div>
+
+        <p>
+          A further representation says that each of the four correlations depends
+          only on a relative apparatus-parameter difference. Substitution into
+          (1a)—and nothing stronger—produces equation (1b).
+        </p>
+
+        <div class="equation" id="eq-1b">
+          |P(α) − P(α+β)|
+          ≤ 2 − P(γ) − P(β+γ).
+          <span class="condition">difference-form inequality (1b), conditional on relative-difference representation</span>
+          <span class="eqno">(1b)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Difference-specialization theorem</span><span class="status deduction">exact rewriting</span></div>
+          <p>The four correlation identities in the difference representation rewrite equation (1a) into equation (1b).</p>
+          <span class="source-anchor"><code>difference_dependence_specializes_equation_1a_to_equation_1b</code> · Physical Review Letters p. 881</span>
+        </div>
+
+        <div class="logic-note warning">
+          <h3>Two assumptions that do not follow from weaker ones</h3>
+          <p>
+            <code>normalization_does_not_imply_setting_independence</code> gives a
+            positive, setting-by-setting normalized weight that nevertheless
+            depends on the setting. <code>imperfect_correlation_does_not_imply_perfect_correlation</code>
+            supplies a reference correlation equal to one half, satisfying the
+            imperfect form but not perfect correlation.
+          </p>
+        </div>
+      </section>
+
+      <section id="rate-translation">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>An inequality for hidden emergence probabilities controls detector rates only through an additional physical bridge</h2>
+        </div>
+
+        <p class="lead">
+          The detector-and-flux bridge contains five clauses. Emergence is the
+          positive channel; removing a polarizer forces emergence; conditional
+          joint detection given emergence is independent of settings; incident
+          flux is setting independent; coincidence counts are proportional to
+          joint emergence. Constancy of the selected single-polarizer rates is
+          a separate input. A positive
+          coincidence rate with both polarizers removed supplies the denominator.
+        </p>
+
+        <p>
+          With those inputs, the supplied probability bookkeeping relates the
+          hidden correlation to coincidence and single-polarizer rates. Writing
+          (R(x,y)) for the coincidence rate, the one-polarizer rates are
+          R(x,&infin;) and R(&infin;,y). The reference is
+          R<sub>0</sub>=R(&infin;,&infin;). The identity retains those actual
+          setting-dependent marginals, including the exceptional removed setting.
+        </p>
+
+        <div class="equation" id="eq-rate-identity">
+          P(x,y)
+          = 4R(x,y)/R<sub>0</sub>
+          − 2R(x,&infin;)/R<sub>0</sub>
+          − 2R(&infin;,y)/R<sub>0</sub>
+          + 1.
+          <span class="condition">correlation–rate identity, for every pair of settings</span>
+          <span class="eqno">(R)</span>
+        </div>
+
+        <p>
+          The separate selected-orientation calibration is
+          R(a,&infin;)=R(b&prime;,&infin;)=R<sub>1</sub> and
+          R(&infin;,b)=R(&infin;,c)=R<sub>2</sub>.
+          Constancy at these orientations does not include polarizer removal.
+          Substitution into (1a), with positive R<sub>0</sub>, is now a checked
+          algebraic deduction of the directly measurable inequality (2a).
+        </p>
+
+        <div class="equation" id="eq-2a">
+          |R(a,b) − R(a,c)|
+          + R(b′,b) + R(b′,c)
+          − R<sub>1</sub> − R<sub>2</sub>
+          ≤ 0.
+          <span class="condition">counting-rate inequality (2a), conditional on the detector/flux bridge</span>
+          <span class="eqno">(2a)</span>
+        </div>
+
+        <div class="theorem-box" id="separate-marginal-calibration">
+          <div class="theorem-title"><span>Counting-rate translation theorem</span><span class="status paper-derivation">Lean checked from bookkeeping</span></div>
+          <p>The supplied bookkeeping yields only the actual marginal identity, without Bell's bound or constancy of single-polarizer rates. The four selected single-rate equalities are a separate conditional empirical input. Adding those equalities and equation (1a) yields equation (2a) by checked positive rescaling.</p>
+          <span class="source-anchor"><code>detector_and_flux_assumptions_translate_1a_to_counting_rates</code> · Physical Review Letters pp. 881–882</span>
+        </div>
+
+        <div class="equation" id="eq-varying-marginal-bound">
+          |R(a,b) &minus; R(a,c) &minus; [S<sub>R</sub>(b)&minus;S<sub>R</sub>(c)]/2|
+          + R(b&prime;,b) + R(b&prime;,c) &minus; S<sub>L</sub>(b&prime;)
+          &minus; [S<sub>R</sub>(b)+S<sub>R</sub>(c)]/2 &le; 0.
+          <span class="condition">S<sub>L</sub>(x)=R(x,&infin;), S<sub>R</sub>(y)=R(&infin;,y).
+          Derived substitution form, not a separately printed CHSH equation.
+          No constant-marginal assumption is used.</span>
+        </div>
+
+        <div class="logic-note" id="varying-marginal-control">
+          <h3>Valid bookkeeping with varying marginal rates</h3>
+          <p>A local binary response can have zero single rates at the first
+          orientation and nonzero rates at the second. Its actual probability
+          identity and variable-marginal bound remain valid. Using the first
+          rates as constants makes the uncalibrated (2a) expression positive:
+          1/2 in the binary control and 3 in the independent three-state client.
+          The latter also checks P(b&prime;,b)=1/3 with reference imperfection
+          &delta;=2/3, within the source's interval 0&le;&delta;&le;1.
+          This diagnoses missing marginal calibration, not failure of locality
+          or of detector bookkeeping.
+          <code>probability_bookkeeping_does_not_supply_constant_singles</code>
+          and <code>unspecialized_bound_does_not_supply_equation_2a_without_calibration</code>
+          retain these distinct boundaries. No optical detector model or quantum
+          counting-rate formula is inferred.</p>
+        </div>
+
+        <div class="logic-note" id="removed-polarizer-calibration">
+          <h3>Removal is not an orientation</h3>
+          <p>A uniform shared binary response gives R<sub>0</sub>=1 and selected
+          single rates 1/2, while satisfying the actual identity and the counting
+          bound. Substituting those constants at both removed settings would
+          incorrectly give correlation 3 instead of 1.
+          <code>orientation_constants_do_not_extend_to_polarizer_removal</code>
+          proves the separation. An independent three-state source client uses
+          reference rate 9, left rate 6, right rate 3 and coincidence rate 3;
+          it consumes the same public counting-bound deduction without importing
+          this countermodel. These are finite logical controls, not optical
+          quantum-rate or detector-efficiency calculations.</p>
+        </div>
+
+        <p>
+          If the four coincidence rates depend only on relative polarizer
+          orientation, (2a) becomes equation (2b).
+        </p>
+
+        <div class="equation" id="eq-2b">
+          |R(α) − R(α+β)|
+          + R(γ) + R(β+γ)
+          − R<sub>1</sub> − R<sub>2</sub>
+          ≤ 0.
+          <span class="condition">relative-angle counting-rate inequality (2b)</span>
+          <span class="eqno">(2b)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Relative-angle rate theorem</span><span class="status deduction">exact rewriting</span></div>
+          <p>The four rate identities in the difference-rate representation specialize equation (2a) to equation (2b).</p>
+          <span class="source-anchor"><code>difference_dependence_specializes_equation_2a_to_equation_2b</code> · Physical Review Letters p. 882</span>
+        </div>
+
+        <p>
+          The formal countermodel
+          <code>emergence_inequality_without_detector_bridge_does_not_control_rates</code>
+          satisfies the emergence-correlation inequality while violating the rate
+          inequality. This is why the bridge is a substantive experimental premise,
+          not harmless notation.
+        </p>
+      </section>
+
+      <section id="caveat-prior">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>The detector caveat and the two earlier experiments answer different questions</h2>
+        </div>
+
+        <p class="lead">
+          The detector caveat assumes the bridge but also the author’s expectation
+          that a controlled calibration does not sample the same pair hidden-state
+          distribution as the actual experiment. Under the paper’s caveat
+          calculation, the detector bridge is therefore not independently
+          established. At the same time, reproducing the quantum counting rates
+          while retaining local emergence would require a pathological detector
+          response.
+        </p>
+
+        <div class="equation" id="eq-caveat">
+          detector/flux bridge
+          + calibration distribution differs from the pair distribution
+          <br>
+          ⇒ bridge not independently established
+          + pathological detector response required for reconciliation.
+          <span class="condition">footnote-8 qualification; interpretive, not part of the quantum rate calculation</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Detector-caveat theorem</span><span class="status interpretation">author expectation + interpretation</span></div>
+          <p>The bridge, hidden-distribution mismatch, and caveat calculation establish both the independent-calibration limitation and the pathological-response qualification.</p>
+          <span class="source-anchor"><code>controlled_calibration_does_not_close_the_detector_caveat</code> · footnote 8, pp. 883–884</span>
+        </div>
+
+        <h3>Wu–Shaknov: no intrinsic binary decision</h3>
+        <p>
+          The Wu–Shaknov experiment uses Compton polarimetry, lacks an intrinsic
+          binary outcome, and has Compton directions that do not strongly track
+          linear polarization. A supplied partition calculation quantifies every
+          imposed binary partition: none violates equation (2), and the data are
+          insufficient to test the inequality.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Wu–Shaknov assessment</span><span class="status interpretation">deferred partition calculation</span></div>
+          <p>Every partition that defines a binary decision is nonviolating, and the available data remain insufficient.</p>
+          <span class="source-anchor"><code>wu_shaknov_partitioning_cannot_violate_equation_2</code> · Physical Review Letters p. 882 and footnote 9</span>
+        </div>
+
+        <h3>Kocher–Commins: applicable inequality, insufficient settings</h3>
+        <p>
+          Kocher–Commins uses direct linear polarizers, so the counting inequality
+          is applicable under the local account. Yet the polarizers are not
+          efficient enough and the measurements cover only zero- and ninety-degree
+          orientations. The published data therefore do not test (2b).
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Kocher–Commins assessment</span><span class="status interpretation">applicable but insufficient</span></div>
+          <p>Given the local bound, its setup, and the paper’s assessment calculation, the experiment is in scope for the inequality but lacks sufficient data to test it.</p>
+          <span class="source-anchor"><code>kocher_commins_is_applicable_but_its_data_are_insufficient</code> · Physical Review Letters p. 882</span>
+        </div>
+
+        <p>
+          <code>quantum_compatible_prior_data_need_not_test_local_hidden_variables</code>
+          formalizes the common mistake: agreement with a quantum prediction does
+          not entail that the data tested the local hidden-variable inequality.
+        </p>
+      </section>
+
+      <section id="quantum-prediction">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>The quantum route is independent of the local bound and uses a finite-acceptance rate calculation</h2>
+        </div>
+
+        <p class="lead">
+          The proposed experiment selects either a zero–one–zero or zero–one–one
+          electric-dipole cascade. The optical derivation is imported, but its
+          displayed equation (3), including positive R<sub>0</sub>, is retained literally before the paper supplies
+          the angle triples that maximize the violation and a separate numerical
+          evaluation at those angles.
+        </p>
+
+        <div class="equation" id="eq-3">
+          R<sub>0</sub> &gt; 0,
+          <br>
+          R(φ)/R<sub>0</sub>
+          = ¼(ε<sub>M</sub><sup>II</sup> + ε<sub>m</sub><sup>II</sup>)(ε<sub>M</sub><sup>I</sup> + ε<sub>m</sub><sup>I</sup>)
+          + ¼(ε<sub>M</sub><sup>I</sup> − ε<sub>m</sub><sup>I</sup>)(ε<sub>M</sub><sup>II</sup> − ε<sub>m</sub><sup>II</sup>) F<sub>signed</sub>(θ) cos 2φ,
+          <br>
+          R<sub>1</sub>/R<sub>0</sub> = ½(ε<sub>M</sub><sup>I</sup> + ε<sub>m</sub><sup>I</sup>),
+          R<sub>2</sub>/R<sub>0</sub> = ½(ε<sub>M</sub><sup>II</sup> + ε<sub>m</sub><sup>II</sup>),
+          <br>
+          F<sub>signed</sub> = F<sub>1</sub> for 0–1–0, but −F<sub>2</sub> for 0–1–1.
+          <span class="condition">literal equation (3), not merely a named quantum-rate calculation</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="equation" id="eq-3-aperture">
+          F<sub>1</sub>(θ) = 2G<sub>1</sub>(θ)² / [G<sub>2</sub>(θ)² + ½G<sub>3</sub>(θ)²],
+          <br>
+          F<sub>2</sub>(θ) = 2G<sub>1</sub>(θ)² / [2G<sub>2</sub>(θ)G<sub>3</sub>(θ) + ½G<sub>3</sub>(θ)²],
+          <br>
+          G<sub>1</sub>(θ) = ¼(4/3 − cos θ + sin²θ − (1/3)cos³θ),
+          <br>
+          G<sub>2</sub>(θ) = 2/3 − (1/3)(sin²θ + 2)cos θ,
+          G<sub>3</sub>(θ) = 4/3 − cos θ − (1/3)cos³θ.
+          <span class="condition">finite-aperture functions retained from pp. 882–883</span>
+          <span class="eqno">(3a)</span>
+        </div>
+
+        <div class="equation" id="eq-quantum">
+          available electric-dipole cascade
+          + imported quantum rate calculation
+          + literal equation (3) formula bundle
+          + paper-optimal angle triple
+          + finite-acceptance evaluation
+          <br>
+          ⇒ only two relative orientations are required
+          + quantum rates violate equation (2b).
+          <span class="condition">the violation retains deferred-calculation status</span>
+          <span class="eqno">(Q)</span>
+        </div>
+
+        <p>
+          The four arguments of the inequality reduce to relative orientations of
+          22.5 degrees and 67.5 degrees. This geometrical economy is an output of
+          the selected-angle calculation; it is not sufficient by itself to make
+          the experiment decisive.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Quantum rate-formula and violation theorems</span><span class="status paper-derivation">literal equation (3) + deferred calculation</span></div>
+          <p><code>quantum_rate_calculation_retains_equation_three_formula</code> projects the printed normalized rates and aperture functions from the checked quantum premises. The same cascade, imported formula, optimal angles, and supplied evaluation then establish both the two-orientation design and violation of the relative-angle counting inequality.</p>
+          <span class="source-anchor"><code>quantum_rate_calculation_retains_equation_three_formula</code> · <code>quantum_rate_formula_at_selected_angles_violates_equation_2b</code> · Physical Review Letters pp. 882–883</span>
+        </div>
+      </section>
+
+      <section id="apparatus">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>Finite acceptance and polarizer efficiency impose a separate apparatus inequality</h2>
+        </div>
+
+        <p class="lead">
+          The apparatus route consumes both the named quantum prediction and
+          the literal equation-(3) formula claim, then adds two controlled
+          approximations: minimum transmission is negligible and the two maximum
+          polarizer efficiencies are equal. Let F<sub>j</sub>(θ) be the
+          cascade-dependent acceptance factor at the apparatus half-angle and
+          ε<sub>M</sub> the maximum efficiency. The decisive design requirement is
+          encoded exactly as equation (4).
+        </p>
+
+        <div class="equation" id="eq-4">
+          √2 F<sub>j</sub>(θ) + 1
+          &gt; 2 / ε<sub>M</sub>.
+          <span class="condition">paper design criterion (4): finite acceptance versus maximum polarizer efficiency</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>
+          Given the named quantum formula, literal equation-(3) bundle, optimal
+          angles, both controlled approximations, equation (4), and the apparatus
+          calculation, the code concludes that the criterion is satisfied,
+          uncoated calcite is feasible, and antireflection coating permits a
+          larger acceptance angle and event rate.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Apparatus-design theorem</span><span class="status approximation">controlled design calculation</span></div>
+          <p>Equation (4) supplies the essential apparatus requirement and yields both the uncoated-calcite feasibility and coating-improvement conclusions.</p>
+          <span class="source-anchor"><code>equation_4_supplies_the_decisive_apparatus_requirement</code> · Physical Review Letters p. 883</span>
+        </div>
+
+        <p>
+          The countermodel
+          <code>two_orientations_without_apparatus_control_are_not_decisive</code>
+          satisfies the two-orientation condition while failing the efficiency
+          criterion and therefore the decisive-experiment conjunction.
+        </p>
+      </section>
+
+      <section id="decisive">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>“Decisive” is a four-premise conditional conclusion</h2>
+        </div>
+
+        <p class="lead">
+          The final calculation does not infer discrimination from a quantum
+          violation alone. It receives the detector/flux bridge for the proposed
+          experiment, the local difference-counting bound, the quantum violation
+          for the selected cascade, and the satisfied apparatus criterion. Only
+          their conjunction makes the proposed experiment discriminate the two
+          predictions.
+        </p>
+
+        <div class="equation" id="eq-decisive">
+          detector/flux bridge
+          + local equation (2b)
+          + quantum violation of (2b)
+          + apparatus criterion (4)
+          <br>
+          ⇒ proposed experiment discriminates the predictions.
+          <span class="condition">conditional experimental discrimination; every premise remains visible</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Conditional decisive-experiment theorem</span><span class="status deduction">Lean-checked composition</span></div>
+          <p>The four physical and mathematical inputs plus the final comparison calculation establish the paper’s main conclusion.</p>
+          <span class="source-anchor"><code>proposed_experiment_is_decisive_conditional_on_detector_bridge</code> · abstract and Physical Review Letters pp. 880–883</span>
+        </div>
+
+        <div class="logic-note warning">
+          <h3>A violation does not diagnose its failed premise</h3>
+          <p>
+            <code>observed_violation_does_not_identify_which_assumption_failed</code>
+            constructs an observed counting-rate violation alongside an intact
+            local-response factorization and a failed detector bridge. A measured
+            violation of the translated inequality does not, by logic alone,
+            select which ancestor assumption failed.
+          </p>
+        </div>
+      </section>
+
+      <section id="shared-locality">
+        <div class="section-head">
+          <span class="section-number">08</span>
+          <h2>The paper-local response functions realize a shared deterministic-locality model</h2>
+        </div>
+
+        <p class="lead">
+          Before deriving the inequality, the Lean module maps CHSH’s response
+          functions into a shared deterministic-local-response framework.
+          Factorization makes that route applicable. The established result
+          stores a nonempty hidden-state domain, distinct settings, exact and
+          generic factorization, total support, and no-signalling; a checked
+          theorem reconstructs the route. For an explicitly
+          supplied hidden-state value and setting pair, it also establishes
+          witnessed common-cause support screening. The raw factorization
+          route and nontrivial domain separately realize an ordinary
+          structural explanation, while a source-sensitive refinement retains
+          CHSH's locally carried shared information and setting-independent
+          normalized distribution.
+        </p>
+
+        <table>
+          <caption class="table-caption">Theory and experiment remain distinct in the grounding layer</caption>
+          <thead><tr><th>Side</th><th>Encoded content</th></tr></thead>
+          <tbody>
+            <tr><td>Local hidden-variable theory</td><td>Local hidden information, normalized hidden-state distribution, setting independence, and hidden-state averaging</td></tr>
+            <tr><td>Represented experiment</td><td>Correlated-pair ensemble, adjustable apparatus parameters, and exactly one binary channel per particle</td></tr>
+            <tr><td>Shared response calculation</td><td>Unrestricted bipartite responses, local functions, a nonempty hidden-state domain, and distinct settings; factorization remains a separate technical output</td></tr>
+          </tbody>
+        </table>
+
+        <p>
+          Once the response route and this theory–experiment grounding are both
+          supplied, every shared local-response claim transfers to theory
+          entailment and truth in the represented experiment. This semantic layer
+          does not prove equation (1a); it clarifies exactly what physical theory
+          and experimental world the factorized response calculation is claimed to
+          represent.
+        </p>
+
+        <p>
+          The screening theorem follows CHSH p. 881, where the hidden
+          information is shared during past contact and then carried locally.
+          It is a proposition about possible-outcome support at fixed settings,
+          not probabilistic conditional independence after averaging over the
+          hidden-state distribution. The explicit hidden-state argument prevents
+          an empty hidden domain from satisfying the substantive claim, while
+          the selected setup also blocks singleton-setting grounding.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Witnessed support screening</span><span class="status deduction">Lean checked</span></div>
+          <p>Local deterministic responses make the selected hidden-state value support-screen both outcomes at the selected setting pair; the direct nonvacuous route also requires a distinct alternative setting, so a singleton setting space cannot masquerade as a Bell test. The ordinary and source-sensitive explanations stay separate from the averaged correlation and detector bridge.</p>
+          <span class="source-anchor"><code>local_responses_realize_structural_deterministic_local_response_explanation</code> · <code>chsh_deterministic_local_response_source_derivation_makes_shared_route_applicable</code> · <code>chsh_source_inputs_realize_source_structural_deterministic_local_response_explanation</code> · <code>localized_hidden_information_realizes_common_cause_support_screening</code> · <code>local_responses_exhibit_nonvacuous_shared_factorization</code></span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Grounded local-response theorem</span><span class="status deduction">semantic transport</span></div>
+          <p>The selected nontrivial response setup grounds the exact calculation independently of factorization. Combining that grounding with the established outputs transfers every shared claim to both theory and experiment predicates.</p>
+          <span class="source-anchor"><code>chsh_inputs_realize_selected_deterministic_response_setup</code> · <code>local_response_route_establishes_theory_model_grounded_response</code> · <code>grounded_local_response_route_transfers_every_shared_claim</code></span>
+        </div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Concept guide</h2>
+        </div>
+
+        <p>
+          Terms linked throughout the article resolve to these paper-local
+          definitions and results.
+        </p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-local-response" data-concept-definition>
+            <h3>Local deterministic response</h3>
+            <p>A pair of binary response functions, each depending only on its local setting and the shared hidden state.</p>
+            <span class="source-anchor"><code>HasLocalResponseForm</code></span>
+          </article>
+          <article class="concept-entry" id="concept-factorization" data-concept-definition>
+            <h3>Response factorization</h3>
+            <p>The requirement that unrestricted bipartite responses be reproduced by the two paper-local response functions.</p>
+            <span class="source-anchor"><code>LocalResponsesFactorize</code></span>
+          </article>
+          <article class="concept-entry" id="concept-hidden-distribution" data-concept-definition>
+            <h3>Setting-independent hidden distribution</h3>
+            <p>A normalized hidden-state distribution whose weights do not change with either apparatus setting.</p>
+            <span class="source-anchor"><code>GeneralizedBellSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-imperfect" data-concept-definition>
+            <h3>Imperfect reference correlation</h3>
+            <p>The relation P(b′,b) = 1 − δ with the defect parameter between zero and one.</p>
+            <span class="source-anchor"><code>ImperfectReferenceCorrelation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-local-bound" data-concept-definition>
+            <h3>Generalized Bell bound</h3>
+            <p>Equation (1a), derived from the local response setup and imperfect reference correlation.</p>
+            <span class="source-anchor"><code>SatisfiesGeneralizedBellInequality</code></span>
+          </article>
+          <article class="concept-entry" id="concept-difference" data-concept-definition>
+            <h3>Difference representation</h3>
+            <p>The additional assumption that correlations or rates depend only on relative apparatus orientation.</p>
+            <span class="source-anchor"><code>DifferenceCorrelationRepresentation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-bridge" data-concept-definition>
+            <h3>Detector-and-flux bridge</h3>
+            <p>Five physical assumptions connecting positive-channel emergence probabilities to measured rates; selected single-rate constancy is a separate premise.</p>
+            <span class="source-anchor"><code>DetectorAndFluxBridge</code></span>
+          </article>
+          <article class="concept-entry" id="concept-rate-bound" data-concept-definition>
+            <h3>Counting-rate inequality</h3>
+            <p>Equation (2a), or its relative-angle form (2b), obtained only after applying the detector bridge.</p>
+            <span class="source-anchor"><code>SatisfiesDifferenceCountingRateInequality</code></span>
+          </article>
+          <article class="concept-entry" id="concept-caveat" data-concept-definition>
+            <h3>Detector caveat</h3>
+            <p>The calibration-distribution challenge to independently establishing the bridge, paired with the pathological-response qualification.</p>
+            <span class="source-anchor"><code>DetectorCaveatCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-wu" data-concept-definition>
+            <h3>Wu–Shaknov assessment</h3>
+            <p>A Compton-polarimetry experiment for which no imposed binary partition violates the inequality and the data are insufficient.</p>
+            <span class="source-anchor"><code>WuShaknovSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-kocher" data-concept-definition>
+            <h3>Kocher–Commins assessment</h3>
+            <p>A direct-polarizer experiment to which the inequality applies but whose efficiency and sampled orientations are insufficient.</p>
+            <span class="source-anchor"><code>KocherComminsSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-quantum" data-concept-definition>
+            <h3>Quantum rate violation</h3>
+            <p>Literal equation-(3) normalized rates and finite-aperture functions, followed by the deferred evaluation showing that the selected cascade and optimal angles violate equation (2b).</p>
+            <span class="source-anchor"><code>EquationThreeQuantumCountingRateFormulaAt</code> · <code>QuantumRateCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-design" data-concept-definition>
+            <h3>Apparatus design criterion</h3>
+            <p>Equation (4), relating cascade acceptance at the chosen half-angle to maximum polarizer efficiency.</p>
+            <span class="source-anchor"><code>SatisfiesPaperDesignCriterion</code></span>
+          </article>
+          <article class="concept-entry" id="concept-decisive" data-concept-definition>
+            <h3>Conditional decisive test</h3>
+            <p>Experimental discrimination established only from the detector bridge, local bound, quantum violation, and apparatus criterion together.</p>
+            <span class="source-anchor"><code>DecisiveExperimentCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition>
+            <h3>Theory–experiment grounding</h3>
+            <p>The separation of local hidden-variable assumptions, experimental pair/apparatus facts, and their shared factorized response model.</p>
+            <span class="source-anchor"><code>toDeterministicLocalResponseInterpretation</code></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares eight routes and forty-one semantic claims. Coverage
+          interprets every atom through one paper-local experimental context and
+          certifies every route from checked <code>ClaimsHold</code> premise
+          maps. Certificates establish predecessor availability; they are not
+          unpacked directly into atom witnesses.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Direct dependencies</th><th>Principal outputs</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Generalized Bell</td><td>—</td><td>Equations (1a) and (1b)</td><td><span class="status paper-derivation">physical setup + paper derivation</span></td></tr>
+            <tr><td>Counting-rate translation</td><td>Generalized Bell</td><td>Bridge, rate identity, equations (2a) and (2b)</td><td><span class="status paper-derivation">physical bridge + transport</span></td></tr>
+            <tr><td>Detector caveat</td><td>Counting translation</td><td>Bridge not independently established; pathological response required</td><td><span class="status interpretation">expectation + interpretation</span></td></tr>
+            <tr><td>Wu–Shaknov</td><td>—</td><td>No partition violation; insufficient data</td><td><span class="status interpretation">deferred calculation + interpretation</span></td></tr>
+            <tr><td>Kocher–Commins</td><td>Counting translation</td><td>Inequality applicable; insufficient data</td><td><span class="status interpretation">derivation + interpretation</span></td></tr>
+            <tr><td>Quantum rate prediction</td><td>—</td><td>Equation (3), optimal angles, two orientations, violation</td><td><span class="status paper-derivation">literal formula + deferred calculation</span></td></tr>
+            <tr><td>Apparatus design</td><td>Quantum prediction</td><td>Criterion, calcite feasibility, coating improvement</td><td><span class="status approximation">controlled approximations + derivation</span></td></tr>
+            <tr><td>Decisive experiment</td><td>Counting; quantum; apparatus</td><td>Conditional experimental discrimination</td><td><span class="status deduction">logical composition</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Generalized route · <code>generalized_bell_route_is_semantically_realized</code></summary><div>Certifies the local setup, imperfect reference, supplied hidden-state calculation, equation (1a), relative-difference representation, and equation (1b).</div></details>
+        <details><summary>Counting route · <code>counting_rate_translation_route_is_semantically_realized</code></summary><div>Reconstructs equation (1a), bridges, positive reference rates, and translation calculations from checked premises before certifying identities and both rate inequalities for the proposed and Kocher–Commins experiments.</div></details>
+        <details><summary>Caveat route · <code>detector_caveat_route_is_semantically_realized</code></summary><div>Reconstructs the detector bridge from checked counting premises and certifies the calibration-distribution caveat and both interpretive outputs.</div></details>
+        <details><summary>Wu–Shaknov route · <code>wu_shaknov_assessment_route_is_semantically_realized</code></summary><div>Independently certifies its apparatus limitations, universal partition result, and data insufficiency.</div></details>
+        <details><summary>Kocher–Commins route · <code>kocher_commins_assessment_route_is_semantically_realized</code></summary><div>Reconstructs the counting-rate bound from checked premises and certifies applicability plus data insufficiency.</div></details>
+        <details><summary>Quantum route · <code>quantum_rate_prediction_route_is_semantically_realized</code></summary><div>Independently certifies the cascade, imported formula, optimal angles, supplied evaluation, projected equation-(3) formula bundle, two-orientation result, and violation.</div></details>
+        <details><summary>Apparatus route · <code>apparatus_design_route_is_semantically_realized</code></summary><div>Reconstructs the quantum formula, equation-(3) bundle, and angles from checked premises before certifying the controlled transmission/efficiency assumptions, equation (4), feasibility, and improvement.</div></details>
+        <details><summary>Decisive route · <code>decisive_experiment_route_is_semantically_realized</code></summary><div>Reconstructs detector bridge, counting bound, quantum violation, apparatus criterion, and local calculation from checked premises before certifying the final discriminating conclusion.</div></details>
+
+        <h3>Formal non-implications</h3>
+        <table>
+          <thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead>
+          <tbody>
+            <tr><td>Distribution normalized at every setting</td><td>Distribution independent of setting</td><td><code>normalization_does_not_imply_setting_independence</code></td></tr>
+            <tr><td>Imperfect reference correlation</td><td>Perfect reference correlation</td><td><code>imperfect_correlation_does_not_imply_perfect_correlation</code></td></tr>
+            <tr><td>Named quantum-rate calculation</td><td>Literal equation-(3) normalized rates and aperture functions</td><td><code>named_quantum_rate_calculation_does_not_supply_equation_three_formula</code></td></tr>
+            <tr><td>Emergence-correlation inequality</td><td>Counting-rate inequality without bridge</td><td><code>emergence_inequality_without_detector_bridge_does_not_control_rates</code></td></tr>
+            <tr><td>Prior data agree with quantum predictions</td><td>Prior data test local hidden variables</td><td><code>quantum_compatible_prior_data_need_not_test_local_hidden_variables</code></td></tr>
+            <tr><td>Two relative orientations measured</td><td>Decisive experiment without apparatus control</td><td><code>two_orientations_without_apparatus_control_are_not_decisive</code></td></tr>
+            <tr><td>Counting-rate violation observed</td><td>Unique identification of the failed assumption</td><td><code>observed_violation_does_not_identify_which_assumption_failed</code></td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note"><h3>Value-level countermodel boundary</h3><p>The witnesses retain a positive reference rate, normalized coincidence and single rates, four bounded polarizer transmissions, the cascade factor and relative angle, appropriate and removed-polarizer configuration counts, the equation-(4) efficiency threshold, and a positive counting-rate violation with local responses but setting-dependent joint detection. These non-implications therefore do not rely on truth-value labels.</p></div>
+
+        <div class="logic-note">
+          <h3>Exhaustive coverage and dependency audits</h3>
+          <p>
+            <code>route_semantic_realization_is_exhaustive</code> covers all eight
+            route identifiers. Source-map audits prove that the rate bound depends
+            on the detector bridge, the quantum violation retains deferred-
+            calculation ancestry, the decisive conclusion depends on the local
+            bound, quantum violation, and design criterion, and the detector
+            caveat is not an ancestor of the quantum calculation.
+            <code>routes_have_exact_predecessor_graph</code>,
+            <code>source_contracts_are_independent_hypotheses</code>,
+            <code>result_steps_apply_exact_semantic_inputs</code>, and
+            <code>dependent_routes_consume_certified_predecessor_outputs</code>
+            freeze the premise-aware route boundary.
+          </p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>
+          J. F. Clauser, M. A. Horne, A. Shimony, and R. A. Holt,
+          <em>Proposed Experiment to Test Local Hidden-Variable Theories</em>,
+          Physical Review Letters 23 (1969), 880–884. All page locators above are
+          stored in <code>SourceMap.lean</code>.
+        </p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (36)</h3>
+            <p class="identifier-run"><code>local_responses_make_factorization_route_applicable</code><span aria-hidden="true"> · </span><code>local_responses_establish_deterministic_local_response</code><span aria-hidden="true"> · </span><code>local_responses_realize_structural_deterministic_local_response_explanation</code><span aria-hidden="true"> · </span><code>chsh_deterministic_local_response_source_derivation_makes_shared_route_applicable</code><span aria-hidden="true"> · </span><code>chsh_source_inputs_realize_source_structural_deterministic_local_response_explanation</code><span aria-hidden="true"> · </span><code>local_responses_realize_every_shared_claim</code><span aria-hidden="true"> · </span><code>local_responses_realize_generic_factorization</code><span aria-hidden="true"> · </span><code>localized_hidden_information_realizes_common_cause_support_screening</code><span aria-hidden="true"> · </span><code>local_responses_have_rectangular_joint_support</code><span aria-hidden="true"> · </span><code>local_responses_realize_total_no_signalling_support</code><span aria-hidden="true"> · </span><code>local_responses_exhibit_nonvacuous_shared_factorization</code><span aria-hidden="true"> · </span><code>generalized_bell_setup_exposes_response_model_setup</code><span aria-hidden="true"> · </span><code>deterministic_local_response_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>chsh_inputs_realize_selected_deterministic_response_setup</code><span aria-hidden="true"> · </span><code>chsh_local_response_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>local_response_route_establishes_theory_model_grounded_response</code><span aria-hidden="true"> · </span><code>grounded_local_response_route_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>local_hidden_variables_with_imperfect_correlation_obey_equation_1a</code><span aria-hidden="true"> · </span><code>difference_dependence_specializes_equation_1a_to_equation_1b</code><span aria-hidden="true"> · </span><code>detector_bookkeeping_supplies_the_rate_identity</code><span aria-hidden="true"> · </span><code>detector_and_flux_assumptions_translate_1a_to_counting_rates</code><span aria-hidden="true"> · </span><code>difference_dependence_specializes_equation_2a_to_equation_2b</code><span aria-hidden="true"> · </span><code>controlled_calibration_does_not_close_the_detector_caveat</code><span aria-hidden="true"> · </span><code>wu_shaknov_partitioning_cannot_violate_equation_2</code><span aria-hidden="true"> · </span><code>kocher_commins_is_applicable_but_its_data_are_insufficient</code><span aria-hidden="true"> · </span><code>quantum_rate_calculation_retains_equation_three_formula</code><span aria-hidden="true"> · </span><code>quantum_rate_formula_at_selected_angles_violates_equation_2b</code><span aria-hidden="true"> · </span><code>equation_4_supplies_the_decisive_apparatus_requirement</code><span aria-hidden="true"> · </span><code>proposed_experiment_is_decisive_conditional_on_detector_bridge</code><span aria-hidden="true"> · </span><code>normalization_does_not_imply_setting_independence</code><span aria-hidden="true"> · </span><code>imperfect_correlation_does_not_imply_perfect_correlation</code><span aria-hidden="true"> · </span><code>named_quantum_rate_calculation_does_not_supply_equation_three_formula</code><span aria-hidden="true"> · </span><code>emergence_inequality_without_detector_bridge_does_not_control_rates</code><span aria-hidden="true"> · </span><code>quantum_compatible_prior_data_need_not_test_local_hidden_variables</code><span aria-hidden="true"> · </span><code>two_orientations_without_apparatus_control_are_not_decisive</code><span aria-hidden="true"> · </span><code>observed_violation_does_not_identify_which_assumption_failed</code></p>
+            <p class="identifier-run"><strong>Selected response setup:</strong> <code>chsh_inputs_realize_selected_deterministic_response_setup</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (11)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>generalized_bell_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>counting_rate_translation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>detector_caveat_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>wu_shaknov_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>kocher_commins_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>quantum_rate_prediction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>apparatus_design_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>decisive_experiment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (11)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>counting_rate_bound_depends_on_detector_bridge</code><span aria-hidden="true"> · </span><code>quantum_violation_retains_deferred_calculation</code><span aria-hidden="true"> · </span><code>decisive_conclusion_depends_on_local_bound_quantum_violation_and_design</code><span aria-hidden="true"> · </span><code>detector_caveat_remains_separate_from_quantum_rate_calculation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (42)</h3>
+            <p class="identifier-run"><code>generalizedSetup</code><span aria-hidden="true"> · </span><code>imperfectReferenceCorrelation</code><span aria-hidden="true"> · </span><code>generalizedBellCalculation</code><span aria-hidden="true"> · </span><code>generalizedBellInequalityEq1a</code><span aria-hidden="true"> · </span><code>differenceCorrelationRepresentation</code><span aria-hidden="true"> · </span><code>differenceBellInequalityEq1b</code><span aria-hidden="true"> · </span><code>detectorAndFluxBridge</code><span aria-hidden="true"> · </span><code>positiveNoPolarizerRate</code><span aria-hidden="true"> · </span><code>countingRateTranslationCalculation</code><span aria-hidden="true"> · </span><code>correlationRateIdentity</code><span aria-hidden="true"> · </span><code>selectedSinglePolarizerRates</code><span aria-hidden="true"> · </span><code>countingRateInequalityEq2a</code><span aria-hidden="true"> · </span><code>differenceRateRepresentation</code><span aria-hidden="true"> · </span><code>countingRateInequalityEq2b</code><span aria-hidden="true"> · </span><code>controlledCalibrationDistributionDiffers</code><span aria-hidden="true"> · </span><code>detectorCaveatCalculation</code><span aria-hidden="true"> · </span><code>detectorBridgeNotIndependentlyEstablished</code><span aria-hidden="true"> · </span><code>pathologicalDetectorResponseRequired</code><span aria-hidden="true"> · </span><code>wuShaknovSetup</code><span aria-hidden="true"> · </span><code>wuShaknovPartitionCalculation</code><span aria-hidden="true"> · </span><code>noWuShaknovPartitionViolates</code><span aria-hidden="true"> · </span><code>wuShaknovDataInsufficient</code><span aria-hidden="true"> · </span><code>kocherComminsSetup</code><span aria-hidden="true"> · </span><code>kocherComminsAssessmentCalculation</code><span aria-hidden="true"> · </span><code>kocherComminsInequalityApplicable</code><span aria-hidden="true"> · </span><code>kocherComminsDataInsufficient</code><span aria-hidden="true"> · </span><code>cascadeAvailable</code><span aria-hidden="true"> · </span><code>quantumCountingRateFormula</code><span aria-hidden="true"> · </span><code>equationThreeQuantumRateFormula</code><span aria-hidden="true"> · </span><code>selectedAnglesOptimal</code><span aria-hidden="true"> · </span><code>quantumRateCalculation</code><span aria-hidden="true"> · </span><code>selectedAnglesUseTwoOrientations</code><span aria-hidden="true"> · </span><code>quantumRatesViolateEq2b</code><span aria-hidden="true"> · </span><code>negligibleMinimumTransmission</code><span aria-hidden="true"> · </span><code>equalMaximumEfficiencies</code><span aria-hidden="true"> · </span><code>paperDesignCriterionEq4</code><span aria-hidden="true"> · </span><code>apparatusDesignCalculation</code><span aria-hidden="true"> · </span><code>apparatusCriterionSatisfied</code><span aria-hidden="true"> · </span><code>uncoatedCalciteFeasible</code><span aria-hidden="true"> · </span><code>coatingImprovesAcceptanceAndRate</code><span aria-hidden="true"> · </span><code>decisiveExperimentCalculation</code><span aria-hidden="true"> · </span><code>experimentDiscriminatesPredictions</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (42)</h3>
+            <p class="identifier-run"><code>setup</code><span aria-hidden="true"> · </span><code>imperfectReference</code><span aria-hidden="true"> · </span><code>generalizedCalculation</code><span aria-hidden="true"> · </span><code>equation1a</code><span aria-hidden="true"> · </span><code>differenceCorrelation</code><span aria-hidden="true"> · </span><code>equation1b</code><span aria-hidden="true"> · </span><code>detectorBridge</code><span aria-hidden="true"> · </span><code>positiveReferenceRate</code><span aria-hidden="true"> · </span><code>countingCalculation</code><span aria-hidden="true"> · </span><code>rateIdentity</code><span aria-hidden="true"> · </span><code>selectedSingleRates</code><span aria-hidden="true"> · </span><code>equation2a</code><span aria-hidden="true"> · </span><code>differenceRates</code><span aria-hidden="true"> · </span><code>equation2b</code><span aria-hidden="true"> · </span><code>calibrationDistribution</code><span aria-hidden="true"> · </span><code>caveatCalculation</code><span aria-hidden="true"> · </span><code>bridgeNotEstablished</code><span aria-hidden="true"> · </span><code>pathologicalDetector</code><span aria-hidden="true"> · </span><code>wsSetup</code><span aria-hidden="true"> · </span><code>wsCalculation</code><span aria-hidden="true"> · </span><code>wsNoPartitionViolation</code><span aria-hidden="true"> · </span><code>wsInsufficient</code><span aria-hidden="true"> · </span><code>kcSetup</code><span aria-hidden="true"> · </span><code>kcCalculation</code><span aria-hidden="true"> · </span><code>kcApplicable</code><span aria-hidden="true"> · </span><code>kcInsufficient</code><span aria-hidden="true"> · </span><code>cascade</code><span aria-hidden="true"> · </span><code>quantumFormula</code><span aria-hidden="true"> · </span><code>equationThreeFormula</code><span aria-hidden="true"> · </span><code>optimalAngles</code><span aria-hidden="true"> · </span><code>quantumCalculation</code><span aria-hidden="true"> · </span><code>twoOrientations</code><span aria-hidden="true"> · </span><code>quantumViolation</code><span aria-hidden="true"> · </span><code>minimumTransmission</code><span aria-hidden="true"> · </span><code>equalEfficiencies</code><span aria-hidden="true"> · </span><code>designCriterion</code><span aria-hidden="true"> · </span><code>apparatusCalculation</code><span aria-hidden="true"> · </span><code>criterionSatisfied</code><span aria-hidden="true"> · </span><code>calciteFeasible</code><span aria-hidden="true"> · </span><code>coatingImprovement</code><span aria-hidden="true"> · </span><code>decisiveCalculation</code><span aria-hidden="true"> · </span><code>discrimination</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (42)</h3>
+            <p class="identifier-run"><code>stateGeneralizedSetup</code><span aria-hidden="true"> · </span><code>stateImperfectReference</code><span aria-hidden="true"> · </span><code>stateGeneralizedCalculation</code><span aria-hidden="true"> · </span><code>deriveEquation1a</code><span aria-hidden="true"> · </span><code>stateDifferenceCorrelation</code><span aria-hidden="true"> · </span><code>deriveEquation1b</code><span aria-hidden="true"> · </span><code>stateDetectorBridge</code><span aria-hidden="true"> · </span><code>statePositiveReferenceRate</code><span aria-hidden="true"> · </span><code>stateCountingCalculation</code><span aria-hidden="true"> · </span><code>deriveRateIdentity</code><span aria-hidden="true"> · </span><code>stateSelectedSingleRates</code><span aria-hidden="true"> · </span><code>deriveEquation2a</code><span aria-hidden="true"> · </span><code>stateDifferenceRates</code><span aria-hidden="true"> · </span><code>deriveEquation2b</code><span aria-hidden="true"> · </span><code>stateCalibrationDistribution</code><span aria-hidden="true"> · </span><code>stateCaveatCalculation</code><span aria-hidden="true"> · </span><code>deriveBridgeNotEstablished</code><span aria-hidden="true"> · </span><code>derivePathologicalDetector</code><span aria-hidden="true"> · </span><code>stateWsSetup</code><span aria-hidden="true"> · </span><code>stateWsCalculation</code><span aria-hidden="true"> · </span><code>deriveWsNoPartitionViolation</code><span aria-hidden="true"> · </span><code>deriveWsInsufficient</code><span aria-hidden="true"> · </span><code>stateKcSetup</code><span aria-hidden="true"> · </span><code>stateKcCalculation</code><span aria-hidden="true"> · </span><code>deriveKcApplicable</code><span aria-hidden="true"> · </span><code>deriveKcInsufficient</code><span aria-hidden="true"> · </span><code>stateCascade</code><span aria-hidden="true"> · </span><code>stateQuantumFormula</code><span aria-hidden="true"> · </span><code>deriveEquationThreeQuantumRateFormula</code><span aria-hidden="true"> · </span><code>stateOptimalAngles</code><span aria-hidden="true"> · </span><code>stateQuantumCalculation</code><span aria-hidden="true"> · </span><code>deriveTwoOrientations</code><span aria-hidden="true"> · </span><code>deriveQuantumViolation</code><span aria-hidden="true"> · </span><code>stateMinimumTransmission</code><span aria-hidden="true"> · </span><code>stateEqualEfficiencies</code><span aria-hidden="true"> · </span><code>stateDesignCriterion</code><span aria-hidden="true"> · </span><code>stateApparatusCalculation</code><span aria-hidden="true"> · </span><code>deriveCriterionSatisfied</code><span aria-hidden="true"> · </span><code>deriveCalciteFeasible</code><span aria-hidden="true"> · </span><code>deriveCoatingImprovement</code><span aria-hidden="true"> · </span><code>stateDecisiveCalculation</code><span aria-hidden="true"> · </span><code>deriveDiscrimination</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (8)</h3>
+            <p class="identifier-run"><code>generalizedBell</code><span aria-hidden="true"> · </span><code>countingRateTranslation</code><span aria-hidden="true"> · </span><code>detectorCaveat</code><span aria-hidden="true"> · </span><code>wuShaknovAssessment</code><span aria-hidden="true"> · </span><code>kocherComminsAssessment</code><span aria-hidden="true"> · </span><code>quantumRatePrediction</code><span aria-hidden="true"> · </span><code>apparatusDesign</code><span aria-hidden="true"> · </span><code>decisiveExperiment</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (8)</h3>
+            <p class="identifier-run"><code>imperfectCorrelationNoGo</code><span aria-hidden="true"> · </span><code>emergenceToDetectionTranslation</code><span aria-hidden="true"> · </span><code>detectorAssumptionQualification</code><span aria-hidden="true"> · </span><code>priorComptonExperiment</code><span aria-hidden="true"> · </span><code>priorOpticalExperiment</code><span aria-hidden="true"> · </span><code>quantumCascadeCalculation</code><span aria-hidden="true"> · </span><code>finiteAcceptanceDesign</code><span aria-hidden="true"> · </span><code>conditionalExperimentalDiscrimination</code></p>
+          </div>
+        </div>
+      </details>
+          <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="generalizedBell">
+        <h3 data-route-field="identifier"><code>generalizedBell</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>imperfectCorrelationNoGo</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateGeneralizedSetup</code>, <code>stateImperfectReference</code>, <code>stateGeneralizedCalculation</code>, <code>deriveEquation1a</code>, <code>stateDifferenceCorrelation</code>, <code>deriveEquation1b</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>equation1a</code>, <code>equation1b</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="countingRateTranslation">
+        <h3 data-route-field="identifier"><code>countingRateTranslation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>emergenceToDetectionTranslation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>generalizedBell</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDetectorBridge</code>, <code>statePositiveReferenceRate</code>, <code>stateCountingCalculation</code>, <code>deriveRateIdentity</code>, <code>stateSelectedSingleRates</code>, <code>deriveEquation2a</code>, <code>stateDifferenceRates</code>, <code>deriveEquation2b</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>detectorBridge</code>, <code>rateIdentity</code>, <code>equation2a</code>, <code>equation2b</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="detectorCaveat">
+        <h3 data-route-field="identifier"><code>detectorCaveat</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>detectorAssumptionQualification</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>countingRateTranslation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCalibrationDistribution</code>, <code>stateCaveatCalculation</code>, <code>deriveBridgeNotEstablished</code>, <code>derivePathologicalDetector</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>bridgeNotEstablished</code>, <code>pathologicalDetector</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="wuShaknovAssessment">
+        <h3 data-route-field="identifier"><code>wuShaknovAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>priorComptonExperiment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateWsSetup</code>, <code>stateWsCalculation</code>, <code>deriveWsNoPartitionViolation</code>, <code>deriveWsInsufficient</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>wsNoPartitionViolation</code>, <code>wsInsufficient</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="kocherComminsAssessment">
+        <h3 data-route-field="identifier"><code>kocherComminsAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>priorOpticalExperiment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>countingRateTranslation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateKcSetup</code>, <code>stateKcCalculation</code>, <code>deriveKcApplicable</code>, <code>deriveKcInsufficient</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>kcApplicable</code>, <code>kcInsufficient</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="quantumRatePrediction">
+        <h3 data-route-field="identifier"><code>quantumRatePrediction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>quantumCascadeCalculation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCascade</code>, <code>stateQuantumFormula</code>, <code>stateOptimalAngles</code>, <code>stateQuantumCalculation</code>, <code>deriveEquationThreeQuantumRateFormula</code>, <code>deriveTwoOrientations</code>, <code>deriveQuantumViolation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>quantumFormula</code>, <code>equationThreeFormula</code>, <code>optimalAngles</code>, <code>twoOrientations</code>, <code>quantumViolation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="apparatusDesign">
+        <h3 data-route-field="identifier"><code>apparatusDesign</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>finiteAcceptanceDesign</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>quantumRatePrediction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMinimumTransmission</code>, <code>stateEqualEfficiencies</code>, <code>stateDesignCriterion</code>, <code>stateApparatusCalculation</code>, <code>deriveCriterionSatisfied</code>, <code>deriveCalciteFeasible</code>, <code>deriveCoatingImprovement</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>criterionSatisfied</code>, <code>calciteFeasible</code>, <code>coatingImprovement</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="decisiveExperiment">
+        <h3 data-route-field="identifier"><code>decisiveExperiment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conditionalExperimentalDiscrimination</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>countingRateTranslation</code>, <code>quantumRatePrediction</code>, <code>apparatusDesign</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDecisiveCalculation</code>, <code>deriveDiscrimination</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>discrimination</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong>
+      This edition translates proposition-valued Lean content into expository
+      physics prose while preserving route boundaries, literal equation-(3)
+      rate formulas, and epistemic qualifiers.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/CHSH1969.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/CHSH1969/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/CHSH1969/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>
+    ← Return to reading
+  </button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-local-response","label":"Locality: deterministic response","terms":["local deterministic response","local response functions","binary response functions","local hidden-variable account"]},
+      {"target":"concept-factorization","label":"Locality: response factorization","terms":["response factorization","factor through local response functions","rectangular joint support"]},
+      {"target":"concept-hidden-distribution","label":"Assumption: hidden distribution","terms":["setting-independent hidden distribution","hidden-state distribution","setting independence"]},
+      {"target":"concept-imperfect","label":"Assumption: imperfect correlation","terms":["imperfect reference correlation","reference correlation","defect parameter"]},
+      {"target":"concept-local-bound","label":"Result: generalized Bell bound","terms":["generalized Bell bound","generalized inequality","equation (1a)","local correlation bound"]},
+      {"target":"concept-difference","label":"Assumption: difference representation","terms":["difference representation","difference-only representation","relative apparatus-parameter difference","relative-angle dependence"]},
+      {"target":"concept-bridge","label":"Assumption: detector and flux bridge","terms":["detector-and-flux bridge","detector/flux bridge","detector bridge","emergence-to-detection bridge"]},
+      {"target":"concept-rate-bound","label":"Result: counting-rate inequality","terms":["counting-rate inequality","counting inequality","equation (2a)","equation (2b)","local counting-rate bound"]},
+      {"target":"concept-caveat","label":"Qualification: detector caveat","terms":["detector caveat","calibration-distribution mismatch","pathological detector response"]},
+      {"target":"concept-wu","label":"Prior experiment: Wu–Shaknov","terms":["Wu–Shaknov assessment","Wu–Shaknov experiment","Compton polarimetry"]},
+      {"target":"concept-kocher","label":"Prior experiment: Kocher–Commins","terms":["Kocher–Commins assessment","Kocher–Commins experiment","direct linear polarizers"]},
+      {"target":"concept-quantum","label":"Prediction: quantum rate violation","terms":["quantum rate violation","quantum violation","quantum counting-rate formula","equation (3)","finite-aperture functions","optimal angles"]},
+      {"target":"concept-design","label":"Design: apparatus criterion","terms":["apparatus design criterion","apparatus criterion","equation (4)","polarizer efficiency"]},
+      {"target":"concept-decisive","label":"Conclusion: conditional decisive test","terms":["conditional decisive test","decisive conditional test","conditional experimental discrimination","discriminate the predictions"]},
+      {"target":"concept-grounding","label":"Semantics: theory–experiment grounding","terms":["theory–experiment grounding","grounded deterministic local response","represented experiment"]},
+      {"target":"eq-factorization","label":"Equation 0: local responses","terms":["shared hidden state","hidden-state average"]},
+      {"target":"eq-1a","label":"Equation 1a: generalized bound","terms":["inequality (1a)","P(a,b)"]},
+      {"target":"eq-1b","label":"Equation 1b: difference bound","terms":["inequality (1b)","P(α)"]},
+      {"target":"eq-rate-identity","label":"Rate identity","terms":["correlation–rate identity","no-polarizer rate","single-polarizer rates"]},
+      {"target":"eq-2a","label":"Equation 2a: counting bound","terms":["inequality (2a)","coincidence rate"]},
+      {"target":"eq-2b","label":"Equation 2b: relative-angle bound","terms":["inequality (2b)","relative-angle counting"]},
+      {"target":"eq-caveat","label":"Detector qualification","terms":["controlled calibration","independently established"]},
+      {"target":"eq-3","label":"Equation 3: quantum rates","terms":["normalized coincidence rate","single-polarizer rates","signed cascade factor"]},
+      {"target":"eq-3-aperture","label":"Equation 3a: aperture functions","terms":["F1","F2","G1","G2","G3"]},
+      {"target":"eq-quantum","label":"Quantum violation route","terms":["electric-dipole cascade","two relative orientations","22.5 degrees","67.5 degrees"]},
+      {"target":"eq-4","label":"Equation 4: apparatus design","terms":["acceptance factor","acceptance half-angle","maximum efficiency"]},
+      {"target":"eq-decisive","label":"Equation 5: conditional discrimination","terms":["four physical and mathematical inputs","proposed experiment"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

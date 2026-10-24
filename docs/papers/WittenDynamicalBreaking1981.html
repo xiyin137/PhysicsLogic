@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Witten's 1981 dynamical supersymmetry-breaking paper.">
+  <title>Dynamical Breaking of Supersymmetry — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 170</span></div>
+      <p class="kicker">Formal reconstruction · exact global vacuum-energy criterion, Goldstino current algebra, finite-order perturbative protection, U(1) D-term exception, supersymmetric quantum mechanics, three-dimensional instantons, four-dimensional zero-mode obstruction, gravitational proposals, supersymmetric technicolor, and an explicitly open four-dimensional conclusion</p>
+      <h1>Dynamical Breaking of Supersymmetry</h1>
+      <p class="subtitle">How exact positivity diagnoses global supersymmetry breaking, how lower-dimensional nonperturbative examples evade finite-order protection, and why the proposed four-dimensional mechanisms remain obstructed, conditional, or open</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> E. Witten</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.WittenDynamicalBreaking1981</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">For global supersymmetry, the Hamiltonian sum-of-squares calculation makes every state energy nonnegative and gives zero energy exactly for supersymmetric states. With an actual ground state, supersymmetry is broken exactly when the ground energy is positive. When ground energy equals vacuum-energy density, a supplied current-algebra calculation gives a massless neutral Goldstone fermion with ρ<sub>vac</sub>=f². The formalization separately retains Witten's warning that derivative supercurrent creation of a massless fermion does not supply the nonderivative Goldstino surface term. In semisimple gauge theories without a fundamental U(1), an imported finite-order superspace calculation removes all elementary auxiliary expectations; since perturbative breaking would require one, tree-level unbroken supersymmetry survives every finite order. A fundamental U(1) and loop-generated D term are an explicit exception. Two exact lower-dimensional examples then demonstrate nonperturbative breaking: a two-zero supersymmetric quantum-mechanics model has two tree states and zero perturbative vacuum energy at every order but no exact invariant state; a 2+1-dimensional two-zero-mode instanton model breaks supersymmetry only after a supersymmetric discrete-symmetry-breaking deformation lifts instanton/anti-instanton cancellation. In four dimensions, a plausible hierarchy estimate coexists with four instanton zero modes and a two-mode target insertion, blocking the straightforward mechanism. Pure supergravity lacks both the needed asymptotically Euclidean instanton and spin-half super-Higgs partner; matter-coupled gravitational instantons and supersymmetric technicolor remain conditional expectations. The paper explicitly supplies no realistic four-dimensional mechanism and leaves the question open.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">8 independent routes · 42 semantic claims · 42 sourced steps · 1 exact global vacuum criterion · 1 Goldstino consequence · 1 derivative-coupling qualification · 1 imported perturbative nonrenormalization result · 1 U(1) exception · 1 exact quantum-mechanics example with explicit count-to-breaking criterion · 1 deformation-dependent 2+1D instanton example with explicit order-parameter criterion · 1 four-dimensional zero-mode obstruction · 2 conditional four-dimensional proposals · 1 global/local vacuum-energy distinction · 1 shared zero-state-to-unbroken vacuum-energy route · 1 paper-local converse breaking route · 4 logical noncollapse checks · 5 inherited-status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The exact route begins with the global supersymmetry algebra. The Hamiltonian is nonnegative and vanishes precisely on states annihilated by every supercharge. Once a true ground state is supplied, absence of a supersymmetric state is equivalent to positive ground energy. Current algebra then turns positive vacuum-energy density into a Goldstino statement, while a separate source-mapped qualification rejects a merely derivative supercurrent coupling.</p>
+        <p>Finite-order perturbation theory is a separate route. For semisimple groups, the supplied superspace result eliminates all auxiliary-field order parameters; because perturbative breaking requires such an expectation value, finite-order breaking is excluded. The lower-dimensional examples show why this does not settle the exact theory: normalizability and instanton effects can remove invariant states or generate an order parameter beyond all finite orders. Their last bridges remain explicit: exact state count implies breaking only through the selected quantum-mechanics criterion, and a nonzero instanton order parameter implies breaking only through the selected 2+1-dimensional criterion.</p>
+        <p>The four-dimensional discussion is not promoted into a mechanism. Zero-mode mismatch blocks the direct instanton route. Pure supergravity is obstructed. Gravity plus matter and supersymmetric technicolor are conditional proposals whose crucial existence or strong-dynamics inputs remain expectations. The final route preserves the paper’s qualitative scope, the global/local vacuum-energy distinction, and the open four-dimensional question.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every premise, equation, dependency, and qualifier below comes only from <code>WittenDynamicalBreaking1981.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Superspace nonrenormalization, wavefunction normalizability, instanton determinants, zero-mode counts, current algebra, derivative-versus-nonderivative supercurrent coupling, exact-state-count and order-parameter criteria, and strong-coupling dynamics remain explicit calculation or physical-principle inputs.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#vacuum">2 · Vacuum energy</a>
+      <a href="#actual-vacuum-operators">2a. Actual charge operators</a>
+      <a href="#perturbative">3 · Perturbative protection</a>
+      <a href="#quantum-mechanics">4 · Quantum mechanics</a>
+      <a href="#three-dimensional">5 · 2+1D instantons</a>
+      <a href="#four-dimensional">6 · 4D obstruction</a>
+      <a href="#proposals">7 · Gravity and technicolor</a>
+      <a href="#scope">8 · Scope</a>
+      <a href="#shared-semantics">9 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Eight independent routes separate exact criteria, examples, obstructions, proposals, and scope</h2></div>
+        <p class="lead dropcap">None of the model routes is used to prove another. The exact vacuum criterion supplies the common meaning of global breaking, but the source map certifies each physical route independently. The paper-level main conclusion is not “four-dimensional breaking occurs”; it is that the realistic four-dimensional question remains open.</p>
+        <p>Calculation and bridge propositions are source contracts, not consequences smuggled out of earlier route certificates. Every nonempty result step reopens its declared <code>ClaimsHold</code> map and applies the matching paper-local theorem; all eight route certificates establish route availability only.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node primary"><strong>1 · Vacuum energy and Goldstino</strong><span>exact global criterion + current algebra</span></div></div>
+            <div class="route-branch"><div class="route-node mode"><strong>2 · Perturbative protection</strong><span>semisimple nonrenormalization + U(1) exception</span></div></div>
+          </div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node primary"><strong>3 · Quantum mechanics</strong><span>exact two-zero model</span></div></div>
+            <div class="route-branch"><div class="route-node entropy"><strong>4 · Three-dimensional instanton</strong><span>deformation lifts cancellation</span></div></div>
+          </div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node entropy"><strong>5 · Four-dimensional assessment</strong><span>plausible scale, fatal zero-mode mismatch</span></div></div>
+            <div class="route-branch"><div class="route-node mode"><strong>6–7 · Qualified proposals</strong><span>gravity–matter instantons and supersymmetric technicolor</span></div></div>
+          </div>
+          <div class="route-node conclusion"><strong>8 · Paper scope</strong><span>qualitative discussion + no realistic mechanism + global/local distinction + open question</span></div>
+          <figcaption id="route-caption">Figure 1. The eight source-mapped routes are independent. Their coexistence is the paper’s analysis; there is no hidden route from the lower-dimensional examples to realistic four-dimensional breaking.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Route input</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Hamiltonian squares and ground-state realization</td><td><span class="status paper-derivation">exact calculation + physical principle</span></td><td>The algebra is global, not the local supergravity criterion.</td></tr>
+          <tr><td>Finite-order auxiliary-field result</td><td><span class="status imported">imported nonrenormalization result</span></td><td>Protection is finite-order, with a U(1) exception.</td></tr>
+          <tr><td>Three-dimensional deformation</td><td><span class="status approximation">deformation argument</span></td><td>The undeformed instanton contributions cancel.</td></tr>
+          <tr><td>Four-dimensional hierarchy scale</td><td><span class="status approximation">controlled estimate</span></td><td>A reasonable scale does not cure the zero-mode mismatch.</td></tr>
+          <tr><td>Gravity plus matter</td><td><span class="status expectation">expectation + deferred calculation</span></td><td>The required instanton and mass generation are conditional.</td></tr>
+          <tr><td>Supersymmetric technicolor</td><td><span class="status expectation">strong-coupling expectation</span></td><td>A bound Goldstino is assumed, not derived.</td></tr>
+          <tr><td>Realistic four-dimensional mechanism</td><td><span class="status open">open obligation</span></td><td>The paper explicitly says none is supplied.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="vacuum">
+        <div class="section-head"><span class="section-number">02</span><h2>The global supersymmetry algebra makes zero energy equivalent to an invariant state</h2></div>
+        <p class="lead">The Hamiltonian sum-of-squares calculation assigns nonnegative energy to every admissible state and equates zero energy with annihilation by all supercharges.</p>
+
+        <div class="equation" id="eq-hamiltonian">
+          H = Σ Q<sup>†</sup>Q,
+          &nbsp;&nbsp;E(ψ) ≥ 0,
+          <br>
+          E(ψ)=0 ↔ Qψ=0 for every supercharge Q.
+          <span class="condition"><code>HamiltonianSquareCalculation</code></span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>A separate ground-state calculation supplies an admissible minimizing state and identifies its energy with E<sub>0</sub>. Lean proves both directions of the global criterion.</p>
+
+        <div class="equation conclusion" id="eq-global-criterion">
+          unbroken global supersymmetry ↔ E<sub>0</sub>=0,
+          <br>
+          broken global supersymmetry ↔ E<sub>0</sub>&gt;0.
+          <span class="condition"><code>global_breaking_iff_positive_ground_energy</code></span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>If ground energy equals vacuum-energy density, current algebra supplies a <code>GoldstinoAt</code>: a massless neutral spin-one-half state created nonderivatively by the supercurrent.</p>
+
+        <div class="equation conclusion" id="eq-goldstino">
+          ρ<sub>vac</sub>&gt;0
+          → ∃ Goldstino χ:
+          m<sub>χ</sub>=0,
+          &nbsp;&nbsp;ρ<sub>vac</sub>=f<sub>χ</sub><sup>2</sup>.
+          <span class="condition"><code>broken_global_supersymmetry_has_goldstino</code> · <code>GoldstinoCurrentAlgebraCalculation</code></span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>A derivative coupling is not silently accepted as the same thing. <code>DerivativeSupercurrentCouplingQualificationAt</code> keeps Witten's p. 518 boundary explicit, and <code>derivative_massless_neutral_fermion_does_not_supply_goldstino</code> is a finite countermodel to the collapse.</p>
+      </section>
+
+      <section id="actual-vacuum-operators">
+        <div class="section-head"><span class="section-number">02a</span><h2>Actual charges distinguish a vacuum from an unattained infimum</h2></div>
+        <p>The operator refinement of pp. 515-516 computes the Hamiltonian and energy expectation from linear charges. The common invariant inner-product domain need not be complete or finite dimensional. The selected source representation identifies admissible states with norm one, energy with the actual expectation, and annihilation predicates with the actual charge action.</p>
+        <div class="equation" id="eq-actual-charge-energy">
+          <span>H = c sum_alpha Q_alpha^2; c &gt; 0; &lt;Q_alpha x,y&gt; = &lt;x,Q_alpha y&gt;.</span><br>
+          <span>E(psi) = Re &lt;psi,H psi&gt; = c sum_alpha ||Q_alpha psi||^2.</span><br>
+          <span>E(psi) = 0 iff Q_alpha psi = 0 for every alpha.</span><br>
+          <span>A physical vacuum additionally has ||psi|| = 1.</span><br>
+          <span class="condition">Witten 1981 equation (1): c = 1 and four charges; this does not assert the rest of the super-Poincare algebra.</span>
+        </div>
+
+        <p><code>actual_charge_representation_derives_hamiltonian_square_calculation</code> derives the earlier Hamiltonian calculation input. <code>global_equation_one_operators_and_attainment_derive_vacuum_criterion</code> retains a genuine selected ground state and derives the global breaking criterion. A scalar shift in the Hamiltonian cannot be ignored in this criterion.</p>
+        <div class="equation" id="eq-actual-attained-vacuum">
+          <span>If E0 is attained by a normalized ground state, E0 = 0 iff a normalized common-kernel state exists.</span><br>
+          <span>No normalized common-kernel state implies E0 &gt; 0 only with that attainment premise.</span><br>
+          <span>For H_shift = H + a I: E_shift(psi) = E(psi) + a ||psi||^2.</span><br>
+          <span class="condition">Domain symmetry is not essential self-adjointness; the global criterion is not a supergravity criterion.</span>
+        </div>
+
+        <p>The inhabited counterexample below is a constructed test of the missing attainment premise, not an additional model asserted by Witten. The charge has trivial kernel even though normalized positive-energy states exist arbitrarily close to zero.</p>
+        <div class="equation" id="eq-zero-infimum-no-vacuum">
+          <span>On l2(N) plus l2(N), A e_n = e_n/(n+1); Q(b,f) = (A f,A b); Gamma(b,f) = (b,-f).</span><br>
+          <span>E_n = 1/(n+1)^2 &gt; 0.</span><br>
+          <span>For every epsilon &gt; 0 an actual normalized state has 0 &lt; E &lt; epsilon.</span><br>
+          <span>Every normalized state has positive energy, yet inf E = 0 and no ground energy is attained.</span><br>
+          <span class="condition">This constructed boundary violates finite-energy-sublevel finiteness; it is not asserted to be a finite-volume SYM model.</span>
+        </div>
+
+        <p>The fidelity boundaries <code>zeroInfimumNotAttainedGroundState</code> and <code>positiveStateEnergiesNotUniformGap</code> reject replacing a ground state by an infimum or replacing pointwise positivity by a uniform positive gap. Source representation, the full supersymmetry algebra, continuum domain adequacy, and current-algebra dynamics remain separate obligations.</p>
+      </section>
+
+      <section id="perturbative">
+        <div class="section-head"><span class="section-number">03</span><h2>Semisimple theories are protected at every finite perturbative order</h2></div>
+        <p class="lead">The finite-order setup assumes a semisimple gauge group with no fundamental U(1), only full-superspace operators, and no generated chiral-superspace operator. The imported auxiliary-field calculation then says no elementary F or D auxiliary acquires a vacuum expectation value.</p>
+
+        <p>A separate physical criterion says that perturbative breaking would require such an auxiliary expectation. Lean closes the contradiction.</p>
+
+        <div class="equation conclusion" id="eq-perturbative">
+          semisimple finite-order setup
+          + ⟨F⟩=⟨D⟩=0 for all elementary auxiliaries
+          + breaking requires ⟨auxiliary⟩≠0
+          <br>
+          → no supersymmetry breaking at any finite perturbative order.
+          <span class="condition"><code>semisimple_nonrenormalization_protects_finite_order_supersymmetry</code></span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>The route keeps its exception: a fundamental U(1) can acquire a loop-generated D term and hence a gauge-D auxiliary order parameter.</p>
+      </section>
+
+      <section id="quantum-mechanics">
+        <div class="section-head"><span class="section-number">04</span><h2>A two-zero quantum-mechanics model is unbroken order by order but broken exactly</h2></div>
+        <p class="lead">The model has two zeros of the superpotential and therefore two tree-level supersymmetric states. Perturbative vacuum energy remains zero at every finite order, while tunneling connects the two classical zeros.</p>
+
+        <p>The two-zero source setup retains same-sign large-field behavior. Its actual primitive-tail bound now excludes nonzero square-integrable solutions of both first-order spin equations. This is stronger than checking two assigned tail signs: a formal solution must belong to the physical L2 state space. The separate exact-state-count and breaking interpretation still require their stated bridges.</p>
+
+        <div class="equation" id="eq-actual-scalar-normalizability">
+          <span>U is the function called W in the 1981 paper; S' = U and hbar &gt; 0.</span><br>
+          <span>psi_s' = (s U/hbar) psi_s; psi_s(x) = psi_s(0) exp(s [S(x)-S(0)]/hbar).</span><br>
+          <span>A normalizable zero mode requires a nonzero solution and integral_R |psi_s|^2 &lt; infinity.</span><br>
+          <span>An actual nondecaying tail on a half-line excludes square integrability; a tail label alone does not.</span><br>
+          <span>For the constructed U(x) = x^2 - 1 and S(x) = x^3/3 - x, neither spin component has a nonzero normalizable zero mode.</span><br>
+          <span class="condition">The general primitive-tail bound is an explicit calculation input; the constructed polynomial satisfies it.</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-qm">
+          N<sub>zeros</sub>=2,
+          &nbsp;&nbsp;N<sub>SUSY</sub><sup>tree</sup>=2,
+          &nbsp;&nbsp;E<sub>vac</sub><sup>(n)</sup>=0 for every finite n,
+          <br>
+          but N<sub>SUSY</sub><sup>exact</sup>=0
+          → exact supersymmetry breaking.
+          <span class="condition"><code>two_zero_normalizability_gives_no_exact_invariant_state</code> · <code>two_zero_exact_count_establishes_dynamical_breaking</code></span>
+          <span class="eqno">(5)</span>
+        </div>
+      </section>
+
+      <section id="three-dimensional">
+        <div class="section-head"><span class="section-number">05</span><h2>A discrete-symmetry-breaking deformation exposes a 2+1-dimensional instanton order parameter</h2></div>
+        <p class="lead">The instanton and anti-instanton each have two fermion zero modes and opposite nonzero topological charges. Their zero modes forbid a vacuum-amplitude contribution but permit the supersymmetry-breaking bilinear insertion.</p>
+
+        <p>With the discrete spacetime symmetries intact, the two contributions cancel. A supersymmetric deformation breaks the relevant discrete symmetry; a supplied deformed-sum calculation then removes the cancellation and yields a nonzero order parameter. The final breaking conclusion additionally consumes the selected order-parameter criterion rather than treating “nonzero” as self-interpreting.</p>
+
+        <div class="equation conclusion" id="eq-three-dimensional">
+          two zero modes per instanton
+          + order-parameter saturation
+          + discrete-breaking deformation
+          + no instanton/anti-instanton cancellation
+          <br>
+          → nonzero supersymmetry order parameter
+          → broken supersymmetry in 2+1 dimensions.
+          <span class="condition"><code>deformed_three_dimensional_instantons_break_supersymmetry</code></span>
+          <span class="eqno">(6)</span>
+        </div>
+      </section>
+
+      <section id="four-dimensional">
+        <div class="section-head"><span class="section-number">06</span><h2>The straightforward four-dimensional instanton has too many zero modes</h2></div>
+        <p class="lead">The preliminary conditions require a massless neutral fermion and a low-dimension invariant operator absent at finite orders. If generated nonperturbatively, the resulting grand-unified hierarchy estimate is supplied as numerically reasonable.</p>
+
+        <p>The zero-mode calculation blocks the mechanism: the instanton has four Majorana zero modes, while the target breaking insertion can absorb only two, so the desired matrix element vanishes.</p>
+
+        <div class="equation conclusion" id="eq-four-dimensional">
+          N<sub>zero modes</sub>=4,
+          &nbsp;&nbsp;N<sub>target capacity</sub>=2
+          <br>
+          → target matrix element = 0
+          → straightforward 4D instanton route blocked.
+          <span class="condition"><code>four_dimensional_zero_modes_block_straightforward_instanton_route</code></span>
+          <span class="eqno">(7)</span>
+        </div>
+      </section>
+
+      <section id="proposals">
+        <div class="section-head"><span class="section-number">07</span><h2>Gravity–matter instantons and technicolor remain qualified proposals</h2></div>
+        <p class="lead">Pure supergravity is obstructed twice: it lacks an asymptotically Euclidean instanton and lacks the massless spin-half state needed as the super-Higgs partner. The proposed escape adds matter or torsion and assumes an asymptotically Euclidean instanton with two zero modes and the required spin-half state.</p>
+
+        <div class="equation" id="eq-gravity">
+          gravity + matter two-zero-mode setup
+          + deferred Rarita–Schwinger mass calculation
+          + local criterion (m<sub>3/2</sub>≠0 ↔ local SUSY broken)
+          <br>
+          → conditional local supersymmetry breaking.
+          <span class="condition"><code>gravity_matter_two_zero_mode_route_conditionally_breaks_supersymmetry</code></span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>The technicolor route assumes strong gauge dynamics binds a Goldstino. A physical bridge says that such a bound Goldstino would break both supersymmetry and SU(2)×U(1).</p>
+
+        <div class="equation" id="eq-technicolor">
+          strong technicolor dynamics + bound Goldstino
+          → supersymmetry breaking ∧ electroweak breaking.
+          <span class="condition"><code>bound_goldstino_would_break_supersymmetry_and_electroweak_symmetry</code></span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>Chiral symmetry breaking is insufficient by itself. The formal countermodel has chiral breaking and a nonzero scalar bilinear, but no fermion bilinear and no supersymmetry breaking.</p>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">08</span><h2>The paper’s declared four-dimensional conclusion is open</h2></div>
+        <p class="lead">The assessment says the discussion is qualitative and establishes no realistic four-dimensional mechanism. It also keeps global and local supersymmetry distinct: global breaking cannot occur at zero vacuum energy under the exact criterion, whereas supergravity breaking at zero vacuum energy is possible.</p>
+
+        <div class="equation conclusion" id="eq-scope">
+          qualitative analysis
+          + ¬ realistic 4D mechanism established
+          + global/local vacuum-energy distinction
+          <br>
+          → whether dynamical supersymmetry breaking occurs realistically in 4D remains open.
+          <span class="condition"><code>paper_concludes_four_dimensional_mechanism_remains_open</code> · <code>PaperScopeAssessment</code></span>
+          <span class="eqno">(10)</span>
+        </div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">09</span><h2>The exact global criterion supplies one shared route and one paper-local converse</h2></div>
+        <p class="lead">The shared model retains only the selected regime, existence of a zero-energy state, ground-state energy, the zero value, and global supersymmetry breaking. Local supergravity is explicitly outside this interpretation.</p>
+
+        <p>The Hamiltonian and ground-state calculations realize both directions locally: a zero-energy state fixes ground energy to zero, and absence of such a state gives positive ground energy and global breaking. Only the first route is independently repeated in Witten 1982 and therefore exported by the shared framework. Here the ordinary structural explanation is <code>zero_state_and_calculations_realize_structural_unbroken_vacuum_explanation</code>, while <code>hamiltonian_ground_and_zero_state_realize_source_structural_unbroken_vacuum_explanation</code> retains the specifically 1981 Hamiltonian-square, ground-state, and zero-state derivation. The converse remains a checked paper-local criterion.</p>
+
+        <div class="equation" id="eq-shared">
+          ∃ zero-energy state
+          → established shared unbroken zero-energy vacuum,
+          <br>
+          ¬∃ zero-energy state
+          → paper-local global supersymmetry breaking.
+          <span class="condition"><code>zero_state_and_calculations_establish_shared_unbroken_vacuum</code> · <code>zero_state_and_calculations_exhibit_nonvacuous_shared_unbroken_vacuum</code> · <code>hamiltonian_and_ground_calculations_establish_global_vacuum_energy_criterion</code> · <code>global_breaking_iff_positive_ground_energy</code></span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <p>The proof-free model is grounded in the selected global supersymmetric theory and selected ground-state sector independently of the technical route. The grounded shared result transfers all ten common claims to both theory and represented world.</p>
+
+        <div class="equation conclusion" id="eq-grounding">
+          established shared unbroken route
+          + theory–world grounding
+          → every shared claim transfers.
+          <span class="condition"><code>global_unbroken_vacuum_transfers_every_shared_unbroken_claim</code></span>
+          <span class="eqno">(12)</span>
+        </div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Terms linked throughout the article resolve to these paper-local meanings.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-global" data-concept-definition><h3>Global vacuum-energy criterion</h3><p>The exact equivalence between global supersymmetry breaking and strictly positive ground energy, given the Hamiltonian and ground-state calculations.</p><span class="source-anchor"><code>global_breaking_iff_positive_ground_energy</code></span></article>
+          <article class="concept-entry" id="concept-goldstino" data-concept-definition><h3>Goldstino consequence</h3><p>The current-algebra result that positive vacuum-energy density yields a massless neutral fermion created nonderivatively by the supercurrent with ρ=f²; derivative creation alone is insufficient.</p><span class="source-anchor"><code>GoldstinoAt</code> · <code>DerivativeSupercurrentCouplingQualificationAt</code></span></article>
+          <article class="concept-entry" id="concept-perturbative" data-concept-definition><h3>Finite-order protection</h3><p>The semisimple superspace route excluding auxiliary-field expectations and hence perturbative breaking at every finite order.</p><span class="source-anchor"><code>PerturbativeSemisimpleSetup</code></span></article>
+          <article class="concept-entry" id="concept-uone" data-concept-definition><h3>Fundamental U(1) exception</h3><p>The loop-generated D-term route that supplies an auxiliary order parameter outside the semisimple protection theorem.</p><span class="source-anchor"><code>FundamentalUOneDTermException</code></span></article>
+          <article class="concept-entry" id="concept-qm" data-concept-definition><h3>Two-zero quantum mechanics</h3><p>The model that remains supersymmetric at every finite perturbative order but has no exact normalizable invariant state.</p><span class="source-anchor"><code>QuantumMechanicsDynamicallyBroken</code></span></article>
+          <article class="concept-entry" id="concept-three" data-concept-definition><h3>Deformed 2+1D instanton mechanism</h3><p>The two-zero-mode instanton route whose order-parameter contributions cease to cancel after a discrete-symmetry-breaking deformation.</p><span class="source-anchor"><code>DeformedInstantonSumCalculation</code></span></article>
+          <article class="concept-entry" id="concept-four" data-concept-definition><h3>Four-dimensional zero-mode obstruction</h3><p>The mismatch between four instanton zero modes and a target insertion able to absorb only two.</p><span class="source-anchor"><code>FourDimensionalZeroModeCalculation</code></span></article>
+          <article class="concept-entry" id="concept-gravity" data-concept-definition><h3>Qualified gravitational proposal</h3><p>The expected gravity–matter two-zero-mode setup and deferred mass-generation route, contrasted with pure-supergravity obstruction.</p><span class="source-anchor"><code>GravityMatterTwoZeroModeSetup</code></span></article>
+          <article class="concept-entry" id="concept-technicolor" data-concept-definition><h3>Supersymmetric technicolor</h3><p>The expected strong-dynamics mechanism in which a bound Goldstino would break supersymmetry and electroweak symmetry.</p><span class="source-anchor"><code>SupersymmetricTechnicolorSetup</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Open four-dimensional conclusion</h3><p>The qualitative assessment that no realistic mechanism is supplied and the four-dimensional question remains unanswered.</p><span class="source-anchor"><code>PaperScopeAssessment</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared supersymmetric vacuum-energy model</h3><p>The reusable zero-state, ground-energy, and breaking criterion ending in an unbroken zero-energy vacuum; the converse breaking route remains paper-local.</p><span class="source-anchor"><code>toSupersymmetricVacuumEnergyContext</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory–world grounding</h3><p>The assessment-specific interpretation in the selected global supersymmetric theory and ground-state sector.</p><span class="source-anchor"><code>toSupersymmetricVacuumEnergyInterpretation</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route, claim, step, theorem, and status inventory</h2></div>
+        <p>The source map declares eight independent routes, forty-two claims, and forty-two sourced steps. Coverage gives every atom paper-local semantics, keeps implication-valued contracts premise-free, reconstructs every nonempty result from checked premises, and rebuilds every route from raw source-facing inputs.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td><code>vacuumEnergyAndGoldstino</code></td><td>Vacuum criterion, positive energy, Goldstino, derivative-coupling qualification</td><td><code>exactVacuumCriterion</code></td></tr>
+          <tr><td><code>perturbativeProtection</code></td><td>Finite-order protection and U(1) exception</td><td><code>perturbativeNonrenormalization</code></td></tr>
+          <tr><td><code>quantumMechanicsExample</code></td><td>Zero exact count and dynamical breaking</td><td><code>exactLowerDimensionalModel</code></td></tr>
+          <tr><td><code>threeDimensionalInstanton</code></td><td>Cancellation, deformed sum, breaking</td><td><code>semiclassicalInstantonCalculation</code></td></tr>
+          <tr><td><code>fourDimensionalAssessment</code></td><td>Conditions, scale evidence, obstruction</td><td><code>zeroModeObstruction</code></td></tr>
+          <tr><td><code>gravitationalInstantons</code></td><td>Pure obstruction and conditional matter breaking</td><td><code>qualifiedGravitationalProposal</code></td></tr>
+          <tr><td><code>supersymmetricTechnicolor</code></td><td>Conditional breaking and chiral insufficiency</td><td><code>qualifiedStrongCouplingProposal</code></td></tr>
+          <tr><td><code>paperScope</code></td><td>No realistic mechanism, global/local distinction, open question</td><td><code>unresolvedConclusion</code></td></tr>
+        </tbody></table>
+
+        <h3>All forty-two claims and sourced steps, by route</h3>
+        <table><thead><tr><th>Route</th><th>Claim id → semantic atom</th><th>Sourced steps</th></tr></thead><tbody>
+          <tr><td>Vacuum</td><td><code>hamiltonian</code> → <code>hamiltonianSquareCalculation</code>; <code>groundState</code> → <code>groundStateCalculation</code>; <code>vacuumCriterion</code> → <code>globalVacuumEnergyCriterion</code>; <code>positiveEnergy</code> → <code>brokenGlobalSupersymmetryHasPositiveEnergy</code>; <code>currentAlgebra</code> → <code>goldstinoCurrentAlgebraCalculation</code>; <code>goldstino</code> → <code>brokenGlobalSupersymmetryHasGoldstino</code>; <code>derivativeQualification</code> → <code>derivativeSupercurrentCouplingQualification</code></td><td><code>stateHamiltonianCalculation</code>, <code>stateGroundStateCalculation</code>, <code>deriveVacuumCriterion</code>, <code>derivePositiveEnergy</code>, <code>stateCurrentAlgebraCalculation</code>, <code>deriveGoldstino</code>, <code>retainDerivativeQualification</code></td></tr>
+          <tr><td>Perturbative</td><td><code>perturbativeSetup</code> → <code>perturbativeSemisimpleSetup</code>; <code>auxiliaryCalculation</code> → <code>finiteOrderAuxiliaryCalculation</code>; <code>auxiliaryNecessity</code> → <code>perturbativeBreakingRequiresAuxiliary</code>; <code>perturbativeProtection</code> → <code>finiteOrderSupersymmetryProtected</code>; <code>uOneException</code> → <code>fundamentalUOneDTermException</code></td><td><code>statePerturbativeSetup</code>, <code>stateAuxiliaryCalculation</code>, <code>stateAuxiliaryNecessity</code>, <code>derivePerturbativeProtection</code>, <code>retainUOneException</code></td></tr>
+          <tr><td>Quantum mechanics</td><td><code>quantumMechanicsSetup</code> → <code>twoZeroQuantumMechanicsSetup</code>; <code>normalizability</code> → <code>quantumMechanicsNormalizabilityCalculation</code>; <code>quantumMechanicsCriterion</code> → <code>quantumMechanicsExactBreakingCriterion</code>; <code>exactCountZero</code> → <code>exactInvariantStateCountZero</code>; <code>quantumMechanicsBreaking</code> → <code>quantumMechanicsDynamicallyBroken</code></td><td><code>stateQuantumMechanicsSetup</code>, <code>stateNormalizabilityCalculation</code>, <code>stateQuantumMechanicsCriterion</code>, <code>deriveExactCountZero</code>, <code>deriveQuantumMechanicsBreaking</code></td></tr>
+          <tr><td>Three-dimensional</td><td><code>threeDimensionalSetup</code> → <code>threeDimensionalInstantonSetup</code>; <code>threeDimensionalCalculation</code> → <code>threeDimensionalZeroModeCalculation</code>; <code>threeDimensionalCriterion</code> → <code>threeDimensionalOrderParameterBreakingCriterion</code>; <code>undeformedCancellation</code> → <code>undeformedDiscreteCancellation</code>; <code>deformation</code> → <code>discreteBreakingDeformation</code>; <code>deformedSum</code> → <code>deformedInstantonSumCalculation</code>; <code>threeDimensionalBreaking</code> → <code>threeDimensionalSupersymmetryBroken</code></td><td><code>stateThreeDimensionalSetup</code>, <code>stateThreeDimensionalCalculation</code>, <code>stateThreeDimensionalCriterion</code>, <code>retainUndeformedCancellation</code>, <code>stateDiscreteBreakingDeformation</code>, <code>stateDeformedSumCalculation</code>, <code>deriveThreeDimensionalBreaking</code></td></tr>
+          <tr><td>Four-dimensional</td><td><code>fourDimensionalConditions</code> → <code>fourDimensionalPreliminaryConditions</code>; <code>scaleAssessment</code> → <code>instantonScaleAssessment</code>; <code>fourDimensionalCalculation</code> → <code>fourDimensionalZeroModeCalculation</code>; <code>fourDimensionalObstruction</code> → <code>straightforwardFourDimensionalRouteBlocked</code>; <code>threeFermionLoophole</code> → <code>fourDimensionalThreeFermionLoopholeAssessment</code>; <code>gaugeSectorZeroModes</code> → <code>fourDimensionalGaugeSectorZeroModeAssessment</code></td><td><code>stateFourDimensionalConditions</code>, <code>assessInstantonScale</code>, <code>stateFourDimensionalCalculation</code>, <code>deriveFourDimensionalObstruction</code>, <code>assessThreeFermionLoophole</code>, <code>assessGaugeSectorZeroModes</code></td></tr>
+          <tr><td>Gravity</td><td><code>pureGravityObstruction</code> → <code>pureSupergravityInstantonObstruction</code>; <code>gravityMatterSetup</code> → <code>gravityMatterTwoZeroModeSetup</code>; <code>gravitationalMassCalculation</code> → <code>gravitationalMassGenerationCalculation</code>; <code>gravityMatterBreaking</code> → <code>conditionalGravityMatterBreaking</code></td><td><code>statePureGravityObstruction</code>, <code>stateGravityMatterSetup</code>, <code>stateGravitationalMassCalculation</code>, <code>deriveConditionalGravityMatterBreaking</code></td></tr>
+          <tr><td>Technicolor</td><td><code>technicolorSetup</code> → <code>supersymmetricTechnicolorSetup</code>; <code>boundGoldstinoBridge</code> → <code>boundGoldstinoBreakingBridge</code>; <code>technicolorBreaking</code> → <code>conditionalTechnicolorBreaking</code>; <code>chiralInsufficiency</code> → <code>chiralBreakingInsufficient</code></td><td><code>stateTechnicolorSetup</code>, <code>stateBoundGoldstinoBridge</code>, <code>deriveConditionalTechnicolorBreaking</code>, <code>retainChiralInsufficiency</code></td></tr>
+          <tr><td>Scope</td><td><code>qualitativeScope</code> → <code>qualitativeScopeAssessment</code>; <code>noRealisticMechanism</code> → <code>noRealisticFourDimensionalMechanism</code>; <code>globalLocalDistinction</code> → <code>globalLocalVacuumEnergyDistinction</code>; <code>openQuestion</code> → <code>fourDimensionalQuestionOpen</code></td><td><code>stateQualitativeScope</code>, <code>retainNoRealisticMechanism</code>, <code>distinguishGlobalAndLocalVacuumEnergy</code>, <code>retainOpenQuestion</code></td></tr>
+        </tbody></table>
+
+        <h3>Primary theorem inventory</h3>
+        <p>The exact global results are <code>supersymmetric_state_is_zero_energy_ground_state</code>, <code>zero_energy_state_is_supersymmetric</code>, <code>supersymmetric_state_sets_ground_energy_to_zero</code>, <code>broken_supersymmetry_has_positive_ground_energy</code>, <code>global_breaking_iff_positive_ground_energy</code>, <code>positive_ground_energy_and_current_algebra_establish_goldstino</code>, <code>broken_global_supersymmetry_has_goldstino</code>, and <code>derivative_supercurrent_coupling_does_not_establish_goldstino</code>.</p>
+
+        <p>The shared vacuum model is audited by <code>global_vacuum_energy_model_retains_paper_semantics</code>. The selected physical regime is retained by <code>selected_vacuum_regime_realizes_shared_vacuum_energy_setup</code>. Its shared bridges are <code>hamiltonian_and_ground_calculations_realize_zero_state_bridge</code> and <code>hamiltonian_and_ground_calculations_realize_breaking_criterion</code>. The reusable route is <code>zero_state_and_calculations_make_shared_unbroken_route_applicable</code>, <code>zero_state_and_calculations_establish_shared_unbroken_vacuum</code>, <code>zero_state_and_calculations_exhibit_nonvacuous_shared_unbroken_vacuum</code>, and <code>zero_state_and_calculations_realize_every_shared_unbroken_vacuum_claim</code>. Its ordinary and source-sensitive structural explanations are <code>zero_state_and_calculations_realize_structural_unbroken_vacuum_explanation</code> and <code>hamiltonian_ground_and_zero_state_realize_source_structural_unbroken_vacuum_explanation</code>. The stronger bidirectional result is retained locally by <code>hamiltonian_and_ground_calculations_establish_global_vacuum_energy_criterion</code> and <code>global_breaking_iff_positive_ground_energy</code>.</p>
+
+        <p>Grounding is supplied by <code>global_vacuum_energy_model_inputs_establish_theory_model_grounding</code>. The grounded shared results are <code>global_unbroken_vacuum_establishes_theory_model_grounded_vacuum</code> and <code>global_unbroken_vacuum_transfers_every_shared_unbroken_claim</code>.</p>
+
+        <p>The remaining paper-local deductions are <code>semisimple_nonrenormalization_protects_finite_order_supersymmetry</code>, <code>fundamental_uone_exception_supplies_auxiliary_order_parameter</code>, <code>two_zero_normalizability_gives_no_exact_invariant_state</code>, <code>two_zero_exact_count_establishes_dynamical_breaking</code>, <code>two_zero_quantum_mechanics_is_broken_nonperturbatively</code>, <code>deformed_three_dimensional_instantons_break_supersymmetry</code>, <code>four_dimensional_zero_modes_block_straightforward_instanton_route</code>, <code>three_fermion_loophole_is_qualified_and_closed_in_simple_models</code>, <code>broken_and_unbroken_gauge_instantons_keep_distinct_zero_mode_status</code>, <code>four_dimensional_obstruction_retains_qualified_loopholes</code>, <code>pure_supergravity_instanton_route_is_blocked</code>, <code>gravity_matter_two_zero_mode_route_conditionally_breaks_supersymmetry</code>, <code>bound_goldstino_would_break_supersymmetry_and_electroweak_symmetry</code>, <code>derivative_massless_neutral_fermion_does_not_supply_goldstino</code>, <code>four_zero_mode_count_does_not_close_three_fermion_loophole</code>, <code>deferred_unbroken_two_zero_mode_sector_does_not_establish_breaking</code>, <code>chiral_breaking_does_not_logically_force_supersymmetry_breaking</code>, <code>paper_scope_excludes_realistic_four_dimensional_mechanism</code>, <code>paper_scope_distinguishes_global_and_local_vacuum_energy</code>, <code>qualitative_scope_and_no_mechanism_keep_question_open</code>, and <code>paper_concludes_four_dimensional_mechanism_remains_open</code>.</p>
+
+        <h3>Source-map status and route-coverage inventory</h3>
+        <p>Structural audits are <code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>route_order_is_valid</code>, <code>route_outputs_are_produced</code>, <code>reductio_scopes_are_route_local</code>, and <code>route_outputs_discharge_temporary_assumptions</code>. Premise-graph audits are <code>routes_have_exact_predecessor_graph</code>, <code>calculation_and_bridge_contracts_are_independent_hypotheses</code>, <code>vacuum_and_perturbative_results_apply_exact_semantic_inputs</code>, <code>goldstino_route_retains_derivative_coupling_qualification</code>, <code>lower_dimensional_results_apply_exact_semantic_inputs</code>, <code>late_results_apply_exact_semantic_inputs</code>, <code>scope_results_apply_exact_assessment_inputs</code>, <code>downstream_results_consume_checked_outputs</code>, <code>four_dimensional_loophole_and_unbroken_sector_retain_qualified_status</code>, and <code>four_dimensional_qualified_assessments_are_independent_inputs</code>. Status audits are <code>perturbative_protection_retains_imported_result</code>, <code>three_dimensional_result_retains_deformation_status</code>, <code>gravity_matter_route_remains_expected_and_deferred</code>, <code>technicolor_route_remains_an_expectation</code>, and <code>four_dimensional_question_remains_open</code>.</p>
+
+        <p>Semantic coverage consists of <code>every_source_claim_has_semantics</code>, <code>vacuum_energy_and_goldstino_route_is_semantically_realized</code>, <code>perturbative_protection_route_is_semantically_realized</code>, <code>quantum_mechanics_example_route_is_semantically_realized</code>, <code>three_dimensional_instanton_route_is_semantically_realized</code>, <code>four_dimensional_assessment_route_is_semantically_realized</code>, <code>gravitational_instantons_route_is_semantically_realized</code>, <code>supersymmetric_technicolor_route_is_semantically_realized</code>, <code>paper_scope_route_is_semantically_realized</code>, <code>all_routes_are_semantically_realizable</code>, and its alias <code>route_semantic_realization_is_exhaustive</code>.</p>
+
+        <h3>Lean-encoded bibliographic record</h3><p>E. Witten, <em>Dynamical Breaking of Supersymmetry</em>, <em>Nuclear Physics B</em> 188 (1981), 513–554.</p>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (93)</h3><p class="identifier-run"><code>positive_vacuum_energy_requires_nonderivative_goldstino_coupling</code>, <code>derivative_current_coupling_vanishes_at_zero_momentum</code>, <code>original_goldstino_current_formula_is_nonvacuously_realized</code>, <code>the_source_primitive_realizes_the_shared_first_order_zero_mode_equation</code>, <code>the_source_exponents_are_the_actual_integrating_factors</code>, <code>actual_primitive_tails_obstruct_both_normalizable_spin_components</code>, <code>two_zero_model_has_no_normalizable_zero_energy_spin_component</code>, <code>quadratic_two_zero_witness_realizes_original_general_equations</code>, <code>scalar_potential_has_both_symmetric_and_higgsed_zero_energy_vacua</code>, <code>two_zero_modes_forbid_vacuum_but_saturate_bilinear</code>, <code>opposite_monopoles_cancel_before_discrete_deformation</code>, <code>unequal_deformed_weights_generate_nonzero_order_parameter</code>, <code>original_monopole_and_deformation_formulas_are_nonvacuously_realized</code>, <code>derivative_supercurrent_coupling_does_not_establish_goldstino</code>, <code>supersymmetric_state_is_zero_energy_ground_state</code>, <code>zero_energy_state_is_supersymmetric</code>, <code>supersymmetric_state_sets_ground_energy_to_zero</code>, <code>broken_supersymmetry_has_positive_ground_energy</code>, <code>global_breaking_iff_positive_ground_energy</code>, <code>global_vacuum_energy_model_retains_paper_semantics</code>, <code>selected_vacuum_regime_realizes_shared_vacuum_energy_setup</code>, <code>hamiltonian_and_ground_calculations_realize_zero_state_bridge</code>, <code>hamiltonian_and_ground_calculations_realize_breaking_criterion</code>, <code>hamiltonian_and_ground_calculations_establish_global_vacuum_energy_criterion</code>, <code>zero_state_and_calculations_make_shared_unbroken_route_applicable</code>, <code>zero_state_and_calculations_realize_structural_unbroken_vacuum_explanation</code>, <code>hamiltonian_ground_and_zero_state_realize_source_structural_unbroken_vacuum_explanation</code>, <code>zero_state_and_calculations_establish_shared_unbroken_vacuum</code>, <code>zero_state_and_calculations_exhibit_nonvacuous_shared_unbroken_vacuum</code>, <code>zero_state_and_calculations_realize_every_shared_unbroken_vacuum_claim</code>, <code>global_vacuum_energy_model_inputs_establish_theory_model_grounding</code>, <code>global_unbroken_vacuum_establishes_theory_model_grounded_vacuum</code>, <code>global_unbroken_vacuum_transfers_every_shared_unbroken_claim</code>, <code>actual_charge_representation_identifies_invariant_states</code>, <code>actual_charge_representation_derives_hamiltonian_square_calculation</code>, <code>actual_charge_representation_identifies_normalizable_supersymmetric_states</code>, <code>selected_ground_calculation_exhibits_actual_attained_energy</code>, <code>actual_nonvacuous_charge_vacuum_supplies_paper_ground_state</code>, <code>actual_kernel_and_selected_ground_realize_shared_unbroken_vacuum</code>, <code>global_equation_one_operators_and_attainment_derive_vacuum_criterion</code>, <code>positive_ground_energy_and_current_algebra_establish_goldstino</code>, <code>broken_global_supersymmetry_has_goldstino</code>, <code>semisimple_nonrenormalization_protects_finite_order_supersymmetry</code>, <code>fundamental_uone_exception_supplies_auxiliary_order_parameter</code>, <code>quantum_mechanics_normalizability_retains_equations_twenty_eight_through_thirty_one</code>, <code>two_zero_normalizability_gives_no_exact_invariant_state</code>, <code>two_zero_exact_count_establishes_dynamical_breaking</code>, <code>two_zero_quantum_mechanics_is_broken_nonperturbatively</code>, <code>three_dimensional_setup_retains_signed_monopole_zero_mode_formula</code>, <code>three_dimensional_setup_retains_both_classical_scalar_vacua</code>, <code>deformed_instanton_sum_retains_genuine_discrete_breaking_formula</code>, <code>deformed_three_dimensional_instantons_break_supersymmetry</code>, <code>four_dimensional_zero_modes_block_straightforward_instanton_route</code>, <code>three_fermion_loophole_is_qualified_and_closed_in_simple_models</code>, <code>broken_and_unbroken_gauge_instantons_keep_distinct_zero_mode_status</code>, <code>four_dimensional_obstruction_retains_qualified_loopholes</code>, <code>pure_supergravity_instanton_route_is_blocked</code>, <code>gravity_matter_two_zero_mode_route_conditionally_breaks_supersymmetry</code>, <code>bound_goldstino_would_break_supersymmetry_and_electroweak_symmetry</code>, <code>derivative_massless_neutral_fermion_does_not_supply_goldstino</code>, <code>four_zero_mode_count_does_not_close_three_fermion_loophole</code>, <code>deferred_unbroken_two_zero_mode_sector_does_not_establish_breaking</code>, <code>chiral_breaking_does_not_logically_force_supersymmetry_breaking</code>, <code>scalar_chiral_condensate_does_not_force_supersymmetry_breaking</code>, <code>positive_vacuum_energy_does_not_determine_goldstino_coupling_formula</code>, <code>derivative_current_coefficient_does_not_give_nonzero_soft_coupling</code>, <code>correct_current_falloff_does_not_supply_nonzero_surface_residue</code>, <code>derivative_supercurrent_formula_does_not_supply_goldstino_coupling</code>, <code>vacuum_coupling_identity_does_not_supply_goldstino_surface_pole</code>, <code>two_classical_zeros_do_not_supply_a_normalizable_exact_state</code>, <code>one_decaying_tail_does_not_make_a_spin_component_normalizable</code>, <code>scalar_supercharge_coefficients_do_not_determine_pauli_axis_assignment</code>, <code>correct_supercharges_do_not_supply_hamiltonian_spin_derivative</code>, <code>numerical_hamiltonian_formula_does_not_determine_sigma_three_axis</code>, <code>symmetric_su_two_vacuum_is_not_the_analyzed_higgsed_monopole_branch</code>, <code>higgsed_gauge_breaking_does_not_supply_massless_goldstino_candidate</code>, <code>higgsed_gauge_breaking_does_not_determine_higgs_triplet_content</code>, <code>opposite_nonzero_monopole_fluxes_do_not_supply_bianchi_identity</code>, <code>selected_higgsed_zero_energy_does_not_supply_the_symmetric_vacuum</code>, <code>two_total_zero_modes_do_not_supply_mixed_fermion_bilinear_saturation</code>, <code>two_fermion_zero_modes_do_not_saturate_a_vacuum_insertion</code>, <code>bilinear_saturation_does_not_imply_vacuum_saturation</code>, <code>nonzero_monopole_insertion_does_not_prevent_signed_cancellation</code>, <code>opposite_monopole_charges_do_not_make_undeformed_weights_unequal</code>, <code>total_derivative_theta_term_does_not_supply_genuine_discrete_breaking</code>, <code>two_zero_modes_do_not_supply_genuine_discrete_breaking</code>, <code>equal_weights_do_not_cancel_without_opposite_topological_charges</code>, <code>three_dimensional_deformed_weights_do_not_establish_four_dimensional_breaking</code>, <code>finite_order_zero_vacuum_energy_does_not_imply_exact_unbroken_vacuum</code>, <code>paper_scope_excludes_realistic_four_dimensional_mechanism</code>, <code>paper_scope_distinguishes_global_and_local_vacuum_energy</code>, <code>qualitative_scope_and_no_mechanism_keep_question_open</code>, <code>paper_concludes_four_dimensional_mechanism_remains_open</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (15)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>goldstino_atom_retains_original_current_coupling_formula</code>, <code>normalizability_atom_retains_original_quantum_mechanics_equations</code>, <code>monopole_setup_atom_retains_signed_topological_zero_modes</code>, <code>monopole_setup_atom_retains_both_classical_scalar_vacua</code>, <code>deformed_sum_atom_retains_genuine_discrete_breaking</code>, <code>vacuum_energy_and_goldstino_route_is_semantically_realized</code>, <code>perturbative_protection_route_is_semantically_realized</code>, <code>quantum_mechanics_example_route_is_semantically_realized</code>, <code>three_dimensional_instanton_route_is_semantically_realized</code>, <code>four_dimensional_assessment_route_is_semantically_realized</code>, <code>gravitational_instantons_route_is_semantically_realized</code>, <code>supersymmetric_technicolor_route_is_semantically_realized</code>, <code>paper_scope_route_is_semantically_realized</code>, <code>all_routes_are_semantically_realizable</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (22)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>route_order_is_valid</code>, <code>route_outputs_are_produced</code>, <code>reductio_scopes_are_route_local</code>, <code>route_outputs_discharge_temporary_assumptions</code>, <code>routes_have_exact_predecessor_graph</code>, <code>calculation_and_bridge_contracts_are_independent_hypotheses</code>, <code>vacuum_and_perturbative_results_apply_exact_semantic_inputs</code>, <code>goldstino_route_retains_derivative_coupling_qualification</code>, <code>lower_dimensional_results_apply_exact_semantic_inputs</code>, <code>late_results_apply_exact_semantic_inputs</code>, <code>scope_results_apply_exact_assessment_inputs</code>, <code>downstream_results_consume_checked_outputs</code>, <code>perturbative_protection_retains_imported_result</code>, <code>three_dimensional_result_retains_deformation_status</code>, <code>gravity_matter_route_remains_expected_and_deferred</code>, <code>technicolor_route_remains_an_expectation</code>, <code>four_dimensional_loophole_and_unbroken_sector_retain_qualified_status</code>, <code>four_dimensional_qualified_assessments_are_independent_inputs</code>, <code>four_dimensional_question_remains_open</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (42)</h3><p class="identifier-run"><code>hamiltonianSquareCalculation</code>, <code>groundStateCalculation</code>, <code>globalVacuumEnergyCriterion</code>, <code>brokenGlobalSupersymmetryHasPositiveEnergy</code>, <code>goldstinoCurrentAlgebraCalculation</code>, <code>brokenGlobalSupersymmetryHasGoldstino</code>, <code>derivativeSupercurrentCouplingQualification</code>, <code>perturbativeSemisimpleSetup</code>, <code>finiteOrderAuxiliaryCalculation</code>, <code>perturbativeBreakingRequiresAuxiliary</code>, <code>finiteOrderSupersymmetryProtected</code>, <code>fundamentalUOneDTermException</code>, <code>twoZeroQuantumMechanicsSetup</code>, <code>quantumMechanicsNormalizabilityCalculation</code>, <code>quantumMechanicsExactBreakingCriterion</code>, <code>exactInvariantStateCountZero</code>, <code>quantumMechanicsDynamicallyBroken</code>, <code>threeDimensionalInstantonSetup</code>, <code>threeDimensionalZeroModeCalculation</code>, <code>threeDimensionalOrderParameterBreakingCriterion</code>, <code>undeformedDiscreteCancellation</code>, <code>discreteBreakingDeformation</code>, <code>deformedInstantonSumCalculation</code>, <code>threeDimensionalSupersymmetryBroken</code>, <code>fourDimensionalPreliminaryConditions</code>, <code>instantonScaleAssessment</code>, <code>fourDimensionalZeroModeCalculation</code>, <code>fourDimensionalThreeFermionLoopholeAssessment</code>, <code>fourDimensionalGaugeSectorZeroModeAssessment</code>, <code>straightforwardFourDimensionalRouteBlocked</code>, <code>pureSupergravityInstantonObstruction</code>, <code>gravityMatterTwoZeroModeSetup</code>, <code>gravitationalMassGenerationCalculation</code>, <code>conditionalGravityMatterBreaking</code>, <code>supersymmetricTechnicolorSetup</code>, <code>boundGoldstinoBreakingBridge</code>, <code>conditionalTechnicolorBreaking</code>, <code>chiralBreakingInsufficient</code>, <code>qualitativeScopeAssessment</code>, <code>noRealisticFourDimensionalMechanism</code>, <code>globalLocalVacuumEnergyDistinction</code>, <code>fourDimensionalQuestionOpen</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (42)</h3><p class="identifier-run"><code>hamiltonian</code>, <code>groundState</code>, <code>vacuumCriterion</code>, <code>positiveEnergy</code>, <code>currentAlgebra</code>, <code>goldstino</code>, <code>derivativeQualification</code>, <code>perturbativeSetup</code>, <code>auxiliaryCalculation</code>, <code>auxiliaryNecessity</code>, <code>perturbativeProtection</code>, <code>uOneException</code>, <code>quantumMechanicsSetup</code>, <code>normalizability</code>, <code>quantumMechanicsCriterion</code>, <code>exactCountZero</code>, <code>quantumMechanicsBreaking</code>, <code>threeDimensionalSetup</code>, <code>threeDimensionalCalculation</code>, <code>threeDimensionalCriterion</code>, <code>undeformedCancellation</code>, <code>deformation</code>, <code>deformedSum</code>, <code>threeDimensionalBreaking</code>, <code>fourDimensionalConditions</code>, <code>scaleAssessment</code>, <code>fourDimensionalCalculation</code>, <code>threeFermionLoophole</code>, <code>gaugeSectorZeroModes</code>, <code>fourDimensionalObstruction</code>, <code>pureGravityObstruction</code>, <code>gravityMatterSetup</code>, <code>gravitationalMassCalculation</code>, <code>gravityMatterBreaking</code>, <code>technicolorSetup</code>, <code>boundGoldstinoBridge</code>, <code>technicolorBreaking</code>, <code>chiralInsufficiency</code>, <code>qualitativeScope</code>, <code>noRealisticMechanism</code>, <code>globalLocalDistinction</code>, <code>openQuestion</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (42)</h3><p class="identifier-run"><code>stateHamiltonianCalculation</code>, <code>stateGroundStateCalculation</code>, <code>deriveVacuumCriterion</code>, <code>derivePositiveEnergy</code>, <code>stateCurrentAlgebraCalculation</code>, <code>deriveGoldstino</code>, <code>retainDerivativeQualification</code>, <code>statePerturbativeSetup</code>, <code>stateAuxiliaryCalculation</code>, <code>stateAuxiliaryNecessity</code>, <code>derivePerturbativeProtection</code>, <code>retainUOneException</code>, <code>stateQuantumMechanicsSetup</code>, <code>stateNormalizabilityCalculation</code>, <code>stateQuantumMechanicsCriterion</code>, <code>deriveExactCountZero</code>, <code>deriveQuantumMechanicsBreaking</code>, <code>stateThreeDimensionalSetup</code>, <code>stateThreeDimensionalCalculation</code>, <code>stateThreeDimensionalCriterion</code>, <code>retainUndeformedCancellation</code>, <code>stateDiscreteBreakingDeformation</code>, <code>stateDeformedSumCalculation</code>, <code>deriveThreeDimensionalBreaking</code>, <code>stateFourDimensionalConditions</code>, <code>assessInstantonScale</code>, <code>stateFourDimensionalCalculation</code>, <code>deriveFourDimensionalObstruction</code>, <code>assessThreeFermionLoophole</code>, <code>assessGaugeSectorZeroModes</code>, <code>statePureGravityObstruction</code>, <code>stateGravityMatterSetup</code>, <code>stateGravitationalMassCalculation</code>, <code>deriveConditionalGravityMatterBreaking</code>, <code>stateTechnicolorSetup</code>, <code>stateBoundGoldstinoBridge</code>, <code>deriveConditionalTechnicolorBreaking</code>, <code>retainChiralInsufficiency</code>, <code>stateQualitativeScope</code>, <code>retainNoRealisticMechanism</code>, <code>distinguishGlobalAndLocalVacuumEnergy</code>, <code>retainOpenQuestion</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (8)</h3><p class="identifier-run"><code>vacuumEnergyAndGoldstino</code>, <code>perturbativeProtection</code>, <code>quantumMechanicsExample</code>, <code>threeDimensionalInstanton</code>, <code>fourDimensionalAssessment</code>, <code>gravitationalInstantons</code>, <code>supersymmetricTechnicolor</code>, <code>paperScope</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (8)</h3><p class="identifier-run"><code>exactVacuumCriterion</code>, <code>perturbativeNonrenormalization</code>, <code>exactLowerDimensionalModel</code>, <code>semiclassicalInstantonCalculation</code>, <code>zeroModeObstruction</code>, <code>qualifiedGravitationalProposal</code>, <code>qualifiedStrongCouplingProposal</code>, <code>unresolvedConclusion</code></p></div>
+      </section>
+    </section>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="vacuumEnergyAndGoldstino">
+        <h3 data-route-field="identifier"><code>vacuumEnergyAndGoldstino</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactVacuumCriterion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateHamiltonianCalculation</code>, <code>stateGroundStateCalculation</code>, <code>deriveVacuumCriterion</code>, <code>derivePositiveEnergy</code>, <code>stateCurrentAlgebraCalculation</code>, <code>deriveGoldstino</code>, <code>retainDerivativeQualification</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>vacuumCriterion</code>, <code>positiveEnergy</code>, <code>goldstino</code>, <code>derivativeQualification</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="perturbativeProtection">
+        <h3 data-route-field="identifier"><code>perturbativeProtection</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>perturbativeNonrenormalization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePerturbativeSetup</code>, <code>stateAuxiliaryCalculation</code>, <code>stateAuxiliaryNecessity</code>, <code>derivePerturbativeProtection</code>, <code>retainUOneException</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>perturbativeProtection</code>, <code>uOneException</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="quantumMechanicsExample">
+        <h3 data-route-field="identifier"><code>quantumMechanicsExample</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactLowerDimensionalModel</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateQuantumMechanicsSetup</code>, <code>stateNormalizabilityCalculation</code>, <code>stateQuantumMechanicsCriterion</code>, <code>deriveExactCountZero</code>, <code>deriveQuantumMechanicsBreaking</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>exactCountZero</code>, <code>quantumMechanicsBreaking</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="threeDimensionalInstanton">
+        <h3 data-route-field="identifier"><code>threeDimensionalInstanton</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>semiclassicalInstantonCalculation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateThreeDimensionalSetup</code>, <code>stateThreeDimensionalCalculation</code>, <code>stateThreeDimensionalCriterion</code>, <code>retainUndeformedCancellation</code>, <code>stateDiscreteBreakingDeformation</code>, <code>stateDeformedSumCalculation</code>, <code>deriveThreeDimensionalBreaking</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>undeformedCancellation</code>, <code>deformedSum</code>, <code>threeDimensionalBreaking</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="fourDimensionalAssessment">
+        <h3 data-route-field="identifier"><code>fourDimensionalAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>zeroModeObstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFourDimensionalConditions</code>, <code>assessInstantonScale</code>, <code>stateFourDimensionalCalculation</code>, <code>deriveFourDimensionalObstruction</code>, <code>assessThreeFermionLoophole</code>, <code>assessGaugeSectorZeroModes</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>fourDimensionalConditions</code>, <code>scaleAssessment</code>, <code>fourDimensionalObstruction</code>, <code>threeFermionLoophole</code>, <code>gaugeSectorZeroModes</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="gravitationalInstantons">
+        <h3 data-route-field="identifier"><code>gravitationalInstantons</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedGravitationalProposal</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePureGravityObstruction</code>, <code>stateGravityMatterSetup</code>, <code>stateGravitationalMassCalculation</code>, <code>deriveConditionalGravityMatterBreaking</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>pureGravityObstruction</code>, <code>gravityMatterBreaking</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="supersymmetricTechnicolor">
+        <h3 data-route-field="identifier"><code>supersymmetricTechnicolor</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedStrongCouplingProposal</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateTechnicolorSetup</code>, <code>stateBoundGoldstinoBridge</code>, <code>deriveConditionalTechnicolorBreaking</code>, <code>retainChiralInsufficiency</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>technicolorBreaking</code>, <code>chiralInsufficiency</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="paperScope">
+        <h3 data-route-field="identifier"><code>paperScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>unresolvedConclusion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateQualitativeScope</code>, <code>retainNoRealisticMechanism</code>, <code>distinguishGlobalAndLocalVacuumEnergy</code>, <code>retainOpenQuestion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>noRealisticMechanism</code>, <code>globalLocalDistinction</code>, <code>openQuestion</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving eight routes, forty-two claims and sourced steps, the exact global vacuum criterion, Goldstino consequence, derivative-coupling qualification, finite-order protection and U(1) exception, two lower-dimensional nonperturbative examples with explicit criteria, four-dimensional zero-mode obstruction, qualified gravitational and technicolor proposals, open scope, shared vacuum-energy grounding, four logical noncollapse checks, and five inherited-status audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/WittenDynamicalBreaking1981.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/WittenDynamicalBreaking1981/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/WittenDynamicalBreaking1981/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-global","label":"Criterion: global vacuum energy","terms":["global vacuum-energy criterion","exact global vacuum criterion","positive ground energy","zero-energy state"]},
+      {"target":"concept-goldstino","label":"Result: Goldstino","terms":["Goldstino consequence","massless neutral fermion","Goldstone fermion","current algebra","derivative supercurrent coupling","nonderivative supercurrent coupling"]},
+      {"target":"concept-perturbative","label":"Result: finite-order protection","terms":["finite-order protection","perturbative protection","semisimple nonrenormalization","auxiliary-field order parameters"]},
+      {"target":"concept-uone","label":"Exception: fundamental U(1)","terms":["fundamental U(1) exception","loop-generated D term","U(1) exception"]},
+      {"target":"concept-qm","label":"Example: quantum mechanics","terms":["two-zero quantum mechanics","exact invariant state","normalizability calculation"]},
+      {"target":"concept-three","label":"Example: 2+1D instantons","terms":["deformed 2+1D instanton mechanism","three-dimensional instanton","discrete-symmetry-breaking deformation","instanton/anti-instanton cancellation"]},
+      {"target":"concept-four","label":"Obstruction: four dimensions","terms":["four-dimensional zero-mode obstruction","straightforward four-dimensional instanton","zero-mode mismatch"]},
+      {"target":"concept-gravity","label":"Proposal: gravitational instantons","terms":["qualified gravitational proposal","gravity–matter instanton","pure supergravity obstruction","Rarita–Schwinger mass"]},
+      {"target":"concept-technicolor","label":"Proposal: technicolor","terms":["supersymmetric technicolor","bound Goldstino","strong technicolor dynamics"]},
+      {"target":"concept-scope","label":"Conclusion: open 4D question","terms":["open four-dimensional conclusion","realistic four-dimensional mechanism","four-dimensional question remains open"]},
+      {"target":"concept-shared","label":"Framework: vacuum energy","terms":["shared supersymmetric vacuum-energy model","shared vacuum-energy framework","unbroken zero-energy vacuum"]},
+      {"target":"concept-grounding","label":"Framework: grounding","terms":["theory–world grounding","selected ground-state sector","global supersymmetric theory"]},
+      {"target":"eq-hamiltonian","label":"Equation 1: Hamiltonian squares","terms":["sum of squares","Qψ=0"]},
+      {"target":"eq-global-criterion","label":"Equation 2: breaking criterion","terms":["E0>0","ground energy"]},
+      {"target":"eq-goldstino","label":"Equation 3: Goldstino","terms":["ρvac=f²"]},
+      {"target":"eq-perturbative","label":"Equation 4: protection","terms":["F expectation","D expectation"]},
+      {"target":"eq-qm","label":"Equation 5: exact QM breaking","terms":["two tree-level supersymmetric states","zero exact state count"]},
+      {"target":"eq-three-dimensional","label":"Equation 6: 2+1D breaking","terms":["two zero modes per instanton","nonzero order parameter"]},
+      {"target":"eq-four-dimensional","label":"Equation 7: 4D obstruction","terms":["four Majorana zero modes","target insertion capacity"]},
+      {"target":"eq-gravity","label":"Equation 8: gravity–matter route","terms":["local supersymmetry breaking"]},
+      {"target":"eq-technicolor","label":"Equation 9: technicolor route","terms":["electroweak breaking"]},
+      {"target":"eq-scope","label":"Equation 10: open conclusion","terms":["global/local vacuum-energy distinction"]},
+      {"target":"eq-shared","label":"Equation 11: shared routes","terms":["no zero-energy state"]},
+      {"target":"eq-grounding","label":"Equation 12: grounded transfer","terms":["every corresponding shared claim"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

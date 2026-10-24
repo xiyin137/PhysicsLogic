@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Smoluchowski's 1906 kinetic theory of Brownian motion and suspensions.">
+  <title>Smoluchowski’s Kinetic Theory of Brownian Motion — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 162</span></div>
+      <p class="kicker">Formal reconstruction · experimental exclusions, finite collision imbalance, equipartition, persistent random flight, relaxation and Stokes drag, diffusion, suspension stability, and explicit verification limits</p>
+      <h1>On the Kinetic Theory of Brownian Molecular Motion and Suspensions</h1>
+      <p class="subtitle">A strongly supported molecular mechanism whose small- and large-particle calculations, diffusion interpretation, numerical comparison, and suspension scope remain deliberately qualified</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> M. von Smoluchowski</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.SmoluchowskiBrownian1906</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">Observed Brownian motion is general across substances, stronger for smaller particles, viscosity dependent, persistent while suspended, and insensitive to controlled external changes. These facts exclude convection, illumination, and capillarity as the named macroscopic explanations without claiming an exhaustive causal survey. In the kinetic account, enormous but finite numbers of statistically balanced molecular impacts leave a square-root random excess rather than exact cancellation; the paper’s equiprobable positive and negative excess model supports distinct predictive alternatives without by itself asserting ontic branching. Equipartition fixes a stationary energy and prevents unbounded speed growth, while the microscope records an averaged projected path rather than the microscopic velocity. A controlled persistent-direction model for particles small relative to the mean free path gives linear mean-square displacement, square-root rms spread, and mass independence. A distinct controlled relaxation-and-Stokes model for large particles gives the same scaling and near—but explicitly not exact—agreement with Einstein’s coefficient. Separate interpretive bridges carry the spread into diffusion and then into gravitational suspension. Real stability is limited for visible particles; viscous settling may look stable; aggregation remains unresolved. The complete conclusion strongly supports the kinetic interpretation while denying completed direct verification and unqualified liquid accuracy.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">8 routes · 33 semantic claims · 33 sourced steps · 80 primary theorems · 10 coverage theorems · 11 source-structure audits · 4 controlled-approximation steps · 3 deferred-calculation steps · 3 interpretive-inference steps · 1 open-obligation step · 8 countermodels · 4 inherited-status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>Smoluchowski’s argument begins experimentally. The observed generality, size dependence, viscosity dependence, persistence, and resistance to controlled changes are used to reject several named macroscopic causes. The conclusion is deliberately non-exhaustive. The kinetic replacement is a finite-statistics argument: collision directions are statistically balanced, but a finite count fluctuates by a square-root excess and therefore does not cancel exactly. Equipartition supplies a stationary energy scale, rapid microscopic direction changes produce a zigzag trajectory, and the observed motion is an averaged projection rather than the instantaneous microscopic velocity.</p>
+        <p>Two controlled models then treat different size regimes. For a particle small compared with the molecular mean free path, independent isotropic collisions, nearly constant speed, direction persistence, and equal path segments retain Smoluchowski’s printed large-<em>nδ</em> displacement, deflection, mass-cancellation, and one-second formulas. The exact cosine loss is strictly smaller than its separately bounded quadratic approximation. The result is mass independent inside that model and explicitly not an exact microscopic trajectory law. For a particle large compared with the mean free path, neighboring fluid response, relaxation time, a random-flight replacement, and Stokes resistance retain the exponential relaxation, effective path, preliminary random-flight displacement, distinct corrected prefactor, and Stokes-substituted spread. The corrected prediction exceeds the preliminary prediction by its derived factor and nearly agrees with Einstein’s result without erasing the numerical discrepancy.</p>
+        <p>Diffusion is not identified with square-root spread by definition. A regime bridge and gas-molecule analogy are explicit inputs to the deferred diffusion calculation. Another interpretive bridge carries the diffusion result into the gravitational suspension problem. The calculated profile distinguishes limited real stability from apparent stability caused by slow viscous settling and leaves aggregation unresolved. The final route joins all conclusions with an open scope assessment: direct experimental verification was not completed, the liquid approximations are not unconditionally valid, coefficient agreement is not exact, and the aggregation mechanism is not resolved.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every relation and qualifier below comes only from <code>SmoluchowskiBrownian1906.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Implication-valued assessments, calculations, and regime bridges are independent source contracts; dependent steps recover selected inputs from checked premise maps before applying those contracts. The pp. 767–772 persistent-flight and relaxation/Stokes formulas are encoded directly as value-level propositions. Diffusion, suspension, empirical comparison, and later numerical claims remain named hypotheses, so this edition does not import unformalized formulas or numerical constants.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#experiment">2 · Experimental case</a>
+      <a href="#kinetic">3 · Collision mechanism</a>
+      <a href="#spread">4 · Two spread regimes</a>
+      <a href="#diffusion">5 · Diffusion</a>
+      <a href="#suspension">6 · Suspension</a>
+      <a href="#scope">7 · Qualified conclusion</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>One empirical exclusion route supports a kinetic trunk, which branches into two size regimes before diffusion and suspension</h2></div>
+        <p class="lead dropcap">The experimental route is independent. Its named exclusions feed the kinetic-impulse route. A separate binomial route turns equiprobable positive and negative finite collision excesses into predictive branching. The kinetic result supports separate small- and large-particle calculations; only the small-particle branch is used by the paper’s routed diffusion argument. Diffusion then feeds gravitational suspension. The final scope route consumes all seven preceding routes and a separate open-obligation assessment.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>1 · Experimental generality and exclusions</strong><span>five observed regularities · assessment of convection, illumination, and capillarity · survey explicitly non-exhaustive</span></div>
+          <div class="route-arrow" aria-hidden="true">named exclusions ↓</div>
+          <div class="route-node entropy"><strong>2 · Kinetic impulses</strong><span>molecular impacts · finite square-root excess · equipartition · microscopic zigzag · visible averaged projection</span></div>
+          <div class="route-node primary"><strong>P · Predictive collision-excess branching</strong><span>equiprobable positive and negative excesses · positive support · distinct predictive alternatives · no ontic completeness claim</span></div>
+          <div class="route-arrow" aria-hidden="true">two controlled size regimes ↓</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node mode"><strong>3 · Small-particle persistence</strong><span>mean-free-path separation · independent isotropic impacts · persistent equal segments · √time spread · mass independence</span></div><div class="route-arrow" aria-hidden="true">interpretive bridge ↓</div><div class="route-node extension"><strong>5 · Diffusion</strong><span>gas-molecule analogy · coefficient calculation · transport · emulsion support · osmotic consequences</span></div><div class="route-arrow" aria-hidden="true">interpretive bridge ↓</div><div class="route-node extension"><strong>6 · Suspension stability</strong><span>gravity · stationary profile · real versus apparent stability · aggregation unresolved</span></div></div>
+            <div class="route-branch"><div class="route-node warning"><strong>4 · Large-particle drag</strong><span>fluid response · relaxation · effective random flight · Stokes resistance · near but not exact Einstein agreement</span></div></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">all seven preceding routes + independent scope assessment ↓</div>
+          <div class="route-node warning"><strong>7 · Qualified conclusion</strong><span>strong kinetic support · no completed direct verification · liquid approximations qualified · coefficient mismatch · aggregation open</span></div>
+          <figcaption id="route-caption">Figure 1. Eight source-mapped routes, including the independent probability-branching route. The shared-framework adapters also show that either small- or large-particle square-root spread can be bridged into the diffusion regime, although the paper’s certified diffusion route directly depends on the small-particle branch.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Statement</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Experimental regularities and kinetic setup</td><td><span class="status principle">physical premises</span></td><td>The cause survey excludes named mechanisms, not every conceivable external cause.</td></tr>
+          <tr><td>Finite collision excess, diffusion coefficient, suspension profile</td><td><span class="status deferred">deferred calculations</span></td><td>Their exact proposition-valued outputs are explicit theorem parameters.</td></tr>
+          <tr><td>Small-particle persistent path</td><td><span class="status approximation">controlled approximation</span></td><td>Valid in the small-particle regime; not exact microscopic dynamics.</td></tr>
+          <tr><td>Large-particle relaxation and Stokes drag</td><td><span class="status approximation">controlled approximation</span></td><td>Valid in its distinct regime; not unqualified for liquids.</td></tr>
+          <tr><td>Spread → diffusion and diffusion → suspension</td><td><span class="status interpretation">interpretive bridges</span></td><td>Neither downstream physical meaning follows from the scaling law alone.</td></tr>
+          <tr><td>Near Einstein coefficient</td><td><span class="status paper-derivation">calculated comparison</span></td><td>A numerical factor differs; exact agreement is explicitly false.</td></tr>
+          <tr><td>Final kinetic assessment</td><td><span class="status interpretation">qualified interpretation</span> <span class="status open">open obligations</span></td><td>Strong support is conjoined with absent direct verification and unresolved aggregation.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="experiment">
+        <div class="section-head"><span class="section-number">02</span><h2>The empirical record excludes named macroscopic causes without pretending to exhaust the possibilities</h2></div>
+        <p class="lead">The experimental record contains five regularities: Brownian motion occurs across substances, grows stronger as particles become smaller, depends on the medium’s viscosity, persists while the particle remains suspended, and survives controlled external changes.</p>
+
+        <div class="equation conclusion" id="eq-exclusions">
+          generality + size dependence + viscosity dependence
+          + persistence + controlled-change insensitivity
+          <br>
+          ⇒ convection excluded,
+          illumination excluded,
+          capillarity excluded,
+          <br>
+          but the external-cause survey is not exhaustive.
+          <span class="condition"><code>experimental_generality_and_controls_exclude_named_macroscopic_causes</code></span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The negative final clause is part of the theorem, not editorial caution added afterward. The route supports a molecular alternative while leaving logical room for unexamined causes.</p>
+      </section>
+
+      <section id="kinetic">
+        <div class="section-head"><span class="section-number">03</span><h2>Statistical balance does not mean exact cancellation in a finite collision count</h2></div>
+        <p class="lead">The kinetic description is declared valid in its selected regime. Molecular impacts drive the particle, each impulse is microscopically small, and collision directions are statistically balanced. The deferred random-excess calculation concerns an enormous but finite number of impacts during the observation interval.</p>
+
+        <div class="equation" id="eq-collision-excess">
+          N statistically balanced collision directions
+          ⇒ typical finite excess scales as √N,
+          <br>
+          therefore finite impulses do not cancel exactly
+          and the excess produces a macroscopic velocity change.
+          <span class="condition"><code>RandomExcessAndEquipartitionCalculation</code></span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>The independent probability route selects distinct positive and negative collision excesses and assigns positive predictive support to both through <code>BinomialExcessBranchingSetup</code> and <code>BinomialPositiveSupportCalculation</code>. The checked theorem <code>equiprobable_binomial_excess_realizes_predictive_branching</code> concludes predictive branching only. <code>binomial_excess_entails_ontic_branching_only_through_complete_state_and_soundness</code> reaches ontic branching only after adding an explicit complete-state premise and a support-to-physical-possibility soundness bridge.</p>
+
+        <p>Equipartition fixes a stationary kinetic energy, which bounds velocity growth. Meanwhile the microscopic direction changes rapidly. The microscope tracks position averaged over its observation interval and sees a projection of the spatial zigzag; the visible velocity is explicitly not identified with the microscopic velocity.</p>
+
+        <div class="equation conclusion" id="eq-visible-motion">
+          finite collision imbalance + stationary equipartition energy
+          + rapid microscopic direction changes
+          + observational averaging
+          <br>
+          ⇒ visible Brownian motion without unlimited speed growth.
+          <span class="condition"><code>finite_collision_imbalance_and_equipartition_explain_visible_motion</code></span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p><code>balanced_collision_directions_do_not_imply_exact_cancellation</code> blocks the tempting but invalid inference from directional balance to zero finite-sample excess.</p>
+      </section>
+
+      <section id="spread">
+        <div class="section-head"><span class="section-number">04</span><h2>Two controlled models yield square-root spread for different physical reasons</h2></div>
+        <h3>Small compared with the mean free path</h3>
+        <p>The small-particle setup assumes negligible neighboring-medium response, independent successive collisions, isotropic collision planes, nearly constant typical speed, persistence of direction across one collision, and equal path segments. A supplied angular average and many-collision limit then produce the displacement law.</p>
+
+        <div class="equation" id="eq-finite-flight-moments">
+          q = cos(epsilon); n collisions join n+1 segments.<br>
+          E[|S_(n+1)|^2] = l^2 J_n.<br>
+          J_n = n(1+q)/(1-q) + (1-2q-q^2+2q^(n+2))/(1-q)^2.<br>
+          J_0 = 1; J_(n+1) = J_n + 1 + 2q(1-q^(n+1))/(1-q).
+          <span class="condition">Actual uniform independent azimuths and fixed-angle three-dimensional rotations; original pp. 766-767, equations (5)-(8). The angular integration remains an explicit mathematical input.</span>
+          <span class="eqno">(4a)</span>
+        </div>
+        <p><code>constructed_flight_has_fixed_segment_length</code>, <code>constructed_flight_has_fixed_deflection</code>, and <code>constructed_flight_has_square_integrable_steps</code> check the geometry and integrability of an actual normalized path law. <code>AngularProjectionCalculationAt</code> is the one-step angular-integration input. <code>angular_average_derives_actual_finite_path_mean_square</code> derives the finite moment, and <code>certified_persistent_route_retains_actual_finite_path_moments</code> retains it in the small-particle route. Independent collision-plane choices are not replaced by independent displacement directions.</p>
+
+        <div class="equation" id="eq-fixed-loss-limit">
+          delta_exact = 1-q, 0 &lt;= q &lt; 1.<br>
+          lim_(n-&gt;infinity) J_n / (2 n / delta_exact) = (1+q)/2 = 1 - delta_exact/2 &lt; 1.<br>
+          q=1/2, n=3: n delta_exact = 3/2 &gt; 1, J_n = 33/4, but 2n/delta_exact = 12.<br>
+          Fixed first direction: raw mean-square displacement = l^2, central dispersion = 0.
+          <span class="condition">The large-count limit does not erase the separate small-deflection correction. Raw cross moments are not centered covariance, and n delta &gt; 1 alone is not an accuracy guarantee.</span>
+          <span class="eqno">(4b)</span>
+        </div>
+        <p><code>large_count_limit_does_not_erase_fixed_deflection_correction</code> proves the fixed-loss limit. The later equation-(12) estimate also neglects small-loss corrections; equations (13)-(15) additionally use the quadratic deflection approximation. <code>positive_raw_displacement_does_not_supply_statistical_dispersion</code> uses an actual first-segment law, and <code>independent_collision_azimuths_do_not_erase_raw_cross_moments</code> retains a nonzero adjacent raw moment. Neither test asserts that a nonzero raw cross moment by itself disproves statistical independence.</p>
+
+        <div class="equation conclusion" id="eq-small-spread">
+          A = l√(2n/δ),
+          &nbsp;&nbsp;δ = ε<sup>2</sup>/2 = (9/32)(mc/MC)<sup>2</sup> = 9m/(32M),
+          <br>
+          δ<sub>exact</sub> = 1 − cos ε &lt; δ,
+          &nbsp;&nbsp;|δ<sub>exact</sub> − δ| ≤ tolerance &lt; δ,
+          <br>
+          A = (8l/3)√(Mn/m),
+          &nbsp;&nbsp;l = C/n = (c/n)√(m/M),
+          <br>
+          A = 8c/(3√n).
+          <span class="condition"><code>OriginalPersistentFlightFormulaPackageAt</code> · original journal pp. 767–769, equations (12)–(15), under the controlled large-<em>nδ</em> approximation</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p><code>persistent_direction_model_gives_large_step_square_root_spread</code> returns the named spread laws together with <code>OriginalPersistentFlightFormulaPackageAt</code>; <code>persistent_path_calculation_retains_original_formulas</code> projects the printed chain directly. <code>original_persistent_flight_derives_strict_small_angle_truncation_gap</code> proves that the exact nonzero cosine loss is strictly smaller than its bounded quadratic approximation. <code>toSmallAngleApproximationContext</code> supplies the selected physical loss observable, exact and quadratic descriptions, valid small-particle regime, actual target prediction, and numerical error tolerance. <code>small_angle_gap_realizes_foundational_controlled_approximation</code> then realizes the foundational controlled-approximation paradigm, while <code>controlled_small_angle_approximation_does_not_imply_exact_prediction</code> disproves zero-tolerance exact agreement. The theorem also returns the denial that the persistent-path formula is exact microscopic dynamics. This is a controlled random-flight approximation, not a literal reconstruction of every molecular impact. <code>named_persistent_flight_spread_does_not_supply_original_formulas</code> blocks replacing the chain by a label, and <code>controlled_small_angle_approximation_does_not_make_truncation_exact</code> constructs a positive physical angle on which the two losses differ.</p>
+
+        <h3>Large compared with the mean free path</h3>
+        <p>For a large particle, neighboring fluid partly follows the particle. A relaxation law defines an effective straight segment; the path is replaced by a random flight; and Stokes resistance is applied. The controlled calculation again yields linear mean-square displacement and square-root rms spread.</p>
+
+        <div class="equation conclusion" id="eq-large-spread">
+          V(t) = C exp(−t/τ), &nbsp;&nbsp;τ = M/S, &nbsp;&nbsp;λ = Cτ,
+          <br>
+          A<sub>preliminary</sub> = C√(2τ) = C√(2M/S) = c√(2m/S),
+          <br>
+          A<sub>corrected</sub> = [8√2/(3√3)]c√(m/S)
+          = [8/(3√3)]A<sub>preliminary</sub>
+          &gt; A<sub>preliminary</sub>,
+          &nbsp;&nbsp;S = 6πμR,
+          <br>
+          A<sub>corrected</sub> = [8/(9√π)]c√m/√(μR).
+          <span class="condition"><code>OriginalRelaxationStokesFormulaPackageAt</code> · original journal pp. 770–772, equations (16)–(18) and (23)–(25), inside the declared approximation</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p><code>relaxation_and_stokes_drag_give_approximate_large_particle_spread</code> returns the printed formula package together with the three comparison relations: near agreement, a factor difference, and failure of exact agreement. <code>relaxation_stokes_calculation_retains_original_formulas</code> projects the package, <code>original_relaxation_formula_starts_at_particle_speed</code> checks that the exponential law has the intended value <em>C</em> at zero elapsed time, and <code>original_relaxation_formulas_derive_distinct_corrected_prediction</code> proves the strict factor relating the preliminary and corrected predictions. <code>original_relaxation_stages_do_not_identify_preliminary_and_corrected_spread</code> supplies an inhabited source-valued witness that those stages cannot be collapsed. <code>named_relaxation_stokes_spread_does_not_supply_original_formulas</code> blocks replacing the package by a name; <code>near_coefficient_agreement_does_not_imply_exact_agreement</code> keeps the comparison qualification intact.</p>
+      </section>
+
+      <section id="diffusion">
+        <div class="section-head"><span class="section-number">05</span><h2>Square-root stochastic spread becomes diffusion only through an explicit regime bridge and gas analogy</h2></div>
+        <p class="lead">The routed proof carries the small-particle linear mean-square and square-root rms laws into the diffusion regime by <code>SpreadRegimeBridge</code>. Diffusion-regime validity and a gas-molecule analogy are then added as physical premises. A deferred calculation turns those inputs into transport.</p>
+
+        <div class="equation conclusion" id="eq-diffusion">
+          controlled stochastic spread
+          + spread-regime bridge
+          + independently moving gas-molecule analogy
+          <br>
+          ⇒ diffusive transport + calculated diffusion coefficient
+          <br>
+          ⇒ suspended particles diffuse through the medium,
+          with observational support and expected osmotic consequences.
+          <span class="condition"><code>gas_kinetic_analogy_turns_stochastic_spread_into_diffusion</code></span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>The bridge is indispensable. <code>square_root_spread_does_not_supply_diffusion_bridge</code> exhibits square-root spread while diffusive transport is false. The shared random-displacement framework independently verifies the setup, spread calculation, transport calculation, applicability, established diffusion, and theory/model/world grounding without changing the paper’s controlled assumptions.</p>
+      </section>
+
+      <section id="suspension">
+        <div class="section-head"><span class="section-number">06</span><h2>Diffusion under gravity separates real stability from viscosity-hidden settling</h2></div>
+        <p class="lead">A second interpretive bridge transfers suspended-particle diffusion from the diffusion regime to the gravitational suspension regime. Given validity there and the action of gravity, the deferred suspension calculation returns a stationary gravitational profile.</p>
+
+        <div class="equation conclusion" id="eq-stability">
+          diffusion in the suspension regime + gravity
+          ⇒ stationary gravitational profile,
+          <br>
+          real stability is not significant for visible particles,
+          while viscous settling may be observationally hidden
+          and therefore create apparent stability.
+          <span class="condition"><code>diffusion_and_gravity_distinguish_real_and_apparent_stability</code></span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>The result also says that the aggregation mechanism is unresolved and that the listed stability mechanisms do not exhaust all observations. Slow settling therefore does not solve aggregation; the countermodel <code>slow_settling_does_not_resolve_aggregation</code> isolates that non-implication.</p>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">07</span><h2>The final conclusion is strong support with four explicit limitations</h2></div>
+        <p class="lead">The scope assessment is an independent root claim. It is not generated by a failed calculation; it records the paper’s own epistemic boundary. Coverage then conjoins it with the six certified physical outputs.</p>
+
+        <div class="equation conclusion" id="eq-qualified">
+          named exclusions + kinetic visible motion
+          + small- and large-particle spreads
+          + diffusion + suspension assessment
+          <br>
+          + no completed direct verification
+          + no unqualified liquid validity
+          + no exact Einstein coefficient agreement
+          + unresolved aggregation
+          <br>
+          ⇒ a strongly supported but qualified kinetic interpretation.
+          <span class="condition"><code>QualifiedConclusion</code> · <code>scope_route_is_semantically_realized</code></span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <h3>Shared random-displacement and thermal-drag semantics</h3>
+        <p>The paper supplies two reusable views. The random-displacement adapter retains the selected kinetic description, suspension system, zigzag path, observation time, diffusion regime, controlled coarse step, directional control, inter-step dependence, spread laws, and diffusion. The thermal-drag adapter combines that established diffusion with the large-particle carrier, medium, Stokes resistance, relaxation calculation, diffusion coefficient, and rms transport law. Its spread and drag/coefficient calculations are siblings: this paper obtains relaxation spread before its later gas-kinetic coefficient, rather than being rewritten into Einstein’s coefficient-first order.</p>
+
+        <p>Both adapters prove applicability and established shared results only from explicit paper-local inputs. The random-displacement grounding theorem requires the inhabited small-particle collision setup and diffusion-regime validity, but neither the persistent-path nor gas-kinetic diffusion calculation. The thermal-drag adapter unpacks the shared setup to recover the large-particle and nested-diffusion premises before invoking either sibling calculation. Both also have separate interpretations and grounding theorems connecting the selected model to kinetic-collision theory and the selected suspension world. Grounding transfers the claims; it does not remove the controlled approximation, coefficient discrepancy, or open aggregation scope.</p>
+
+        <p>The random-displacement source relation uses <code>SmoluchowskiRandomDisplacementDiffusionDerivation</code> and its constructor <code>persistentCollisionFlightAndGasKineticDiffusionAnalogy</code>. <code>smoluchowskiRandomDisplacementDiffusionDerivationObtains</code> retains the small-particle setup, diffusion-regime validity, persistent-flight calculation, regime bridge, gas-molecule analogy, and diffusion calculation. <code>persistent_collision_flight_and_gas_kinetic_analogy_realize_source_structural_random_displacement_explanation</code> combines those raw inputs with route applicability, rather than deriving source provenance from the established endpoint or ordinary explanation.</p>
+
+        <p>The source-sensitive adapter additionally retains the typed <code>SmoluchowskiThermalDragDerivation</code>, with constructor <code>collisionEquipartitionPersistentFlightRelaxationStokesAndGasDiffusion</code>. <code>SmallParticleConditions</code> and <code>LargeParticleConditions</code> deliberately omit equipartition; <code>smoluchowski_source_inputs_make_shared_thermal_drag_route_applicable</code> obtains it from collision imbalance before constructing the persistent-flight/gas-diffusion and relaxation/Stokes branches. The relation <code>smoluchowskiThermalDragDerivationObtains</code> records those raw premises, and <code>collision_relaxation_and_gas_diffusion_realize_source_mechanistic_thermal_drag_explanation</code> concludes <code>DirectSourceMechanisticThermalDragExplanationAt</code> without accepting an established diffusion or thermal-drag endpoint. <code>smoluchowski_source_inputs_realize_source_diffusion_and_thermal_drag_explanations</code> keeps the reconstructed small-particle diffusion provenance together with the distinct large-particle thermal-drag mechanism.</p>
+
+        <p>The ordinary explanation projections remain distinct: <code>smoluchowski_route_realizes_structural_random_displacement_explanation</code> retains the controlled persistent-flight and gas-kinetic structure, while <code>smoluchowski_thermal_drag_route_realizes_shared_mechanistic_explanation</code> realizes the ordinary thermal-drive/drag mechanism. Neither identifies that shared behavior with the typed source derivation.</p>
+      </section>
+
+      <section id="concept-guide">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Highlighted concepts in the article link to these paper-local meanings.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-record" data-concept-definition><h3>Experimental record</h3><p>Generality, smaller-particle enhancement, viscosity dependence, persistence while suspended, and insensitivity to controlled external changes.</p><span class="source-anchor"><code>ExperimentalRecord</code></span></article>
+          <article class="concept-entry" id="concept-exclusions" data-concept-definition><h3>Named macroscopic exclusions</h3><p>Exclusion of convection, illumination, and capillarity together with the explicit denial that the survey is exhaustive.</p><span class="source-anchor"><code>ExperimentalExclusionResult</code></span></article>
+          <article class="concept-entry" id="concept-imbalance" data-concept-definition><h3>Finite collision imbalance</h3><p>The deferred square-root random-excess calculation for an enormous finite number of statistically balanced impacts.</p><span class="source-anchor"><code>RandomExcessAndEquipartitionCalculation</code></span></article>
+          <article class="concept-entry" id="concept-predictive" data-concept-definition><h3>Predictive collision branching</h3><p>Positive and negative finite collision excesses are distinct equiprobable supported alternatives. This is predictive branching, not ontic branching without completeness and soundness.</p><span class="source-anchor"><code>PredictiveCollisionExcessBranching</code></span></article>
+          <article class="concept-entry" id="concept-visible" data-concept-definition><h3>Visible averaged motion</h3><p>The microscope tracks an averaged projected position, not the rapidly changing instantaneous microscopic velocity.</p><span class="source-anchor"><code>KineticVisibleMotionResult</code></span></article>
+          <article class="concept-entry" id="concept-small" data-concept-definition><h3>Small-particle persistent path</h3><p>A controlled independent-collision, isotropic-plane, nearly constant-speed, equal-segment model for a particle small relative to the mean free path.</p><span class="source-anchor"><code>SmallParticleSetup</code></span></article>
+          <article class="concept-entry" id="concept-large" data-concept-definition><h3>Large-particle thermal drag</h3><p>A controlled relaxation-time and Stokes-resistance random-flight model for a particle large relative to the mean free path.</p><span class="source-anchor"><code>LargeParticleSetup</code> · <code>RelaxationDragCalculation</code></span></article>
+          <article class="concept-entry" id="concept-spread" data-concept-definition><h3>Square-root spread</h3><p>Linear mean-square displacement and rms displacement proportional to the square root of time in a declared regime.</p><span class="source-anchor"><code>SpreadRegimeBridge</code></span></article>
+          <article class="concept-entry" id="concept-diffusion" data-concept-definition><h3>Gas-kinetic diffusion bridge</h3><p>The explicit regime and analogy inputs needed to interpret stochastic spread as suspended-particle diffusion.</p><span class="source-anchor"><code>DiffusionSetup</code></span></article>
+          <article class="concept-entry" id="concept-stability" data-concept-definition><h3>Real and apparent suspension stability</h3><p>A stationary gravity–diffusion profile with limited real stability, potentially hidden settling, and unresolved aggregation.</p><span class="source-anchor"><code>StabilityResult</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Qualified kinetic conclusion</h3><p>Strong support conjoined with no completed direct verification, no unqualified liquid approximation, no exact coefficient agreement, and no resolved aggregation mechanism.</p><span class="source-anchor"><code>QualifiedConclusion</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory/model grounding</h3><p>Explicit interpretations connecting the selected shared diffusion and thermal-drag models to kinetic-collision theory and the selected suspension process.</p><span class="source-anchor"><code>TheoryModelGroundingAt</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route, claim, step, theorem, and non-implication inventory</h2></div>
+        <p>The source map declares eight routes, thirty claims, and thirty sourced steps. Coverage interprets every atom and certifies the exact dependency closure of every route. Its dependent setup and result proofs recover their atoms from the checked premise map, so a declared predecessor is used as logic rather than merely listed as chronology.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route and kind</th><th>Direct dependencies</th><th>Output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td><code>experimentalExclusions</code><br><code>empiricalGeneralityAndExclusion</code></td><td>—</td><td>Named exclusions, non-exhaustive survey</td><td>Physical record + paper assessment</td></tr>
+          <tr><td><code>kineticImpulses</code><br><code>collisionImbalanceAndEquipartition</code></td><td>Experimental exclusions</td><td>Kinetic visible-motion result</td><td>Physical setup + deferred calculation</td></tr>
+          <tr><td><code>probabilityBranching</code><br><code>equiprobableBinomialExcess</code></td><td>—</td><td>Predictive collision-excess branching</td><td>Probabilistic setup + paper calculation</td></tr>
+          <tr><td><code>smallParticlePersistence</code><br><code>persistentDirectionRandomFlight</code></td><td>Kinetic impulses</td><td>Small-particle spread</td><td>Controlled approximation</td></tr>
+          <tr><td><code>largeParticleDrag</code><br><code>relaxationAndStokesResistance</code></td><td>Kinetic impulses</td><td>Large-particle spread</td><td>Controlled approximation</td></tr>
+          <tr><td><code>diffusion</code><br><code>gasKineticDiffusionAnalogy</code></td><td>Small-particle persistence</td><td>Diffusion result</td><td>Interpretive bridge + physical analogy + deferred calculation</td></tr>
+          <tr><td><code>suspensionStability</code><br><code>gravityDiffusionStability</code></td><td>Diffusion</td><td>Stability result</td><td>Interpretive bridge + gravity + deferred calculation</td></tr>
+          <tr><td><code>scope</code><br><code>approximationAndVerificationAssessment</code></td><td>All seven preceding routes</td><td>Qualified conclusion</td><td>Open obligation + interpretive assembly</td></tr>
+        </tbody></table>
+
+        <details><summary>Experimental route · <code>experimental_exclusions_route_is_semantically_realized</code></summary><div><code>stateExperimentalRecord</code>, <code>assessExternalCauses</code>, and <code>deriveNamedExclusions</code>.</div></details>
+        <details><summary>Kinetic route · <code>kinetic_impulses_route_is_semantically_realized</code></summary><div><code>stateKineticConditions</code>, <code>stateKineticSetup</code>, <code>supplyRandomExcessCalculation</code>, and <code>deriveKineticVisibleMotion</code>.</div></details>
+        <details><summary>Probability route · <code>probability_branching_route_is_semantically_realized</code></summary><div><code>stateBinomialSetup</code>, <code>supplyBinomialSupport</code>, and <code>derivePredictiveBranching</code>.</div></details>
+        <details><summary>Small-particle route · <code>small_particle_route_is_semantically_realized</code></summary><div><code>stateSmallParticleConditions</code>, <code>stateSmallParticleSetup</code>, <code>supplyPersistentPathCalculation</code>, and <code>deriveSmallParticleSpread</code>.</div></details>
+        <details><summary>Large-particle route · <code>large_particle_route_is_semantically_realized</code></summary><div><code>stateLargeParticleConditions</code>, <code>stateLargeParticleSetup</code>, <code>supplyRelaxationDragCalculation</code>, and <code>deriveLargeParticleSpread</code>.</div></details>
+        <details><summary>Diffusion route · <code>diffusion_route_is_semantically_realized</code></summary><div><code>stateSpreadBridge</code>, <code>stateDiffusionConditions</code>, <code>stateDiffusionSetup</code>, <code>supplyDiffusionCalculation</code>, and <code>deriveDiffusion</code>.</div></details>
+        <details><summary>Suspension route · <code>suspension_stability_route_is_semantically_realized</code></summary><div><code>stateSuspensionBridge</code>, <code>stateSuspensionConditions</code>, <code>stateSuspensionSetup</code>, <code>supplySuspensionCalculation</code>, and <code>deriveStabilityResult</code>.</div></details>
+        <details><summary>Scope route · <code>scope_route_is_semantically_realized</code></summary><div><code>stateScopeAssessment</code> and <code>retainQualifiedConclusion</code>.</div></details>
+
+        <h3>All thirty source-mapped claims and steps</h3>
+        <table><thead><tr><th>Claim / atom</th><th>Source step</th><th>Meaning</th><th>Role · justification</th></tr></thead><tbody>
+          <tr><td><code>experimentalRecord</code> / <code>experimentalRecord</code></td><td><code>stateExperimentalRecord</code></td><td>Five observed Brownian regularities</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>causeAssessment</code> / <code>externalCauseAssessment</code></td><td><code>assessExternalCauses</code></td><td>Assessment of named macroscopic causes</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>exclusionResult</code> / <code>namedMacroscopicCausesExcluded</code></td><td><code>deriveNamedExclusions</code></td><td>Three exclusions; survey non-exhaustive</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>kineticConditions</code> / <code>kineticImpulseConditions</code></td><td><code>stateKineticConditions</code></td><td>Local molecular-impact and balanced-direction conditions</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>kineticSetup</code> / <code>kineticImpulseSetup</code></td><td><code>stateKineticSetup</code></td><td>Molecular impacts, small impulses, balanced directions</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>binomialSetup</code> / <code>binomialExcessBranchingSetup</code></td><td><code>stateBinomialSetup</code></td><td>Distinct equiprobable positive and negative collision excesses</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>binomialCalculation</code> / <code>binomialPositiveSupportCalculation</code></td><td><code>supplyBinomialSupport</code></td><td>Positive predictive support for both excess directions</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>predictiveBranching</code> / <code>predictiveCollisionExcessBranching</code></td><td><code>derivePredictiveBranching</code></td><td>Predictive branching without ontic completeness</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>kineticCalculation</code> / <code>randomExcessEquipartitionCalculation</code></td><td><code>supplyRandomExcessCalculation</code></td><td>Finite excess, equipartition, and observation calculation</td><td>Intermediate · deferred calculation</td></tr>
+          <tr><td><code>kineticResult</code> / <code>kineticVisibleMotionResult</code></td><td><code>deriveKineticVisibleMotion</code></td><td>Visible averaged projection from finite stochastic imbalance</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>smallConditions</code> / <code>smallParticleConditions</code></td><td><code>stateSmallParticleConditions</code></td><td>Local independent persistent-flight conditions</td><td>Setup · controlled approximation</td></tr>
+          <tr><td><code>smallSetup</code> / <code>smallParticleSetup</code></td><td><code>stateSmallParticleSetup</code></td><td>Small-particle persistent random-flight regime</td><td>Setup · controlled approximation</td></tr>
+          <tr><td><code>persistentCalculation</code> / <code>persistentPathCalculation</code></td><td><code>supplyPersistentPathCalculation</code></td><td>Angular average and many-collision limit</td><td>Intermediate · controlled approximation</td></tr>
+          <tr><td><code>smallSpread</code> / <code>smallParticleSpreadResult</code></td><td><code>deriveSmallParticleSpread</code></td><td>√time spread, mass independence, not exact dynamics</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>smallAngleTruncationGap</code> / <code>controlledSmallAngleTruncationGap</code></td><td><code>deriveSmallAngleTruncationGap</code></td><td>Exact cosine loss is strictly smaller than its bounded quadratic approximation</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>foundationalApproximation</code> / <code>foundationalControlledSmallAngleApproximation</code></td><td><code>deriveFoundationalSmallAngleApproximation</code></td><td>Actual physical observable, target prediction, regime, and error instantiate foundational controlled approximation</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>largeConditions</code> / <code>largeParticleConditions</code></td><td><code>stateLargeParticleConditions</code></td><td>Local large-particle medium-response conditions</td><td>Setup · controlled approximation</td></tr>
+          <tr><td><code>largeSetup</code> / <code>largeParticleSetup</code></td><td><code>stateLargeParticleSetup</code></td><td>Large-particle medium-response and relaxation regime</td><td>Setup · controlled approximation</td></tr>
+          <tr><td><code>dragCalculation</code> / <code>relaxationDragCalculation</code></td><td><code>supplyRelaxationDragCalculation</code></td><td>Relaxation, random flight, Stokes drag, coefficient comparison</td><td>Intermediate · controlled approximation</td></tr>
+          <tr><td><code>largeSpread</code> / <code>largeParticleSpreadResult</code></td><td><code>deriveLargeParticleSpread</code></td><td>Approximate spread; near but nonexact Einstein agreement</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>correctedRelaxationFactor</code> / <code>correctedRelaxationApproximation</code></td><td><code>deriveCorrectedRelaxationFactor</code></td><td>Corrected displacement strictly exceeds the preliminary equation-(18) prediction</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>spreadBridge</code> / <code>spreadRegimeBridge</code></td><td><code>stateSpreadBridge</code></td><td>Carry stochastic scaling into diffusion regime</td><td>Setup · interpretive inference</td></tr>
+          <tr><td><code>diffusionConditions</code> / <code>diffusionConditions</code></td><td><code>stateDiffusionConditions</code></td><td>Local diffusion validity and gas-molecule analogy</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>diffusionSetup</code> / <code>diffusionSetup</code></td><td><code>stateDiffusionSetup</code></td><td>Valid diffusion regime and gas-molecule analogy</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>diffusionCalculation</code> / <code>diffusionCalculation</code></td><td><code>supplyDiffusionCalculation</code></td><td>Transport and coefficient calculation</td><td>Intermediate · deferred calculation</td></tr>
+          <tr><td><code>diffusionResult</code> / <code>diffusionResult</code></td><td><code>deriveDiffusion</code></td><td>Diffusion, observation support, osmotic consequences</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>suspensionBridge</code> / <code>diffusionToSuspensionBridge</code></td><td><code>stateSuspensionBridge</code></td><td>Carry diffusion into gravity regime</td><td>Setup · interpretive inference</td></tr>
+          <tr><td><code>suspensionConditions</code> / <code>suspensionConditions</code></td><td><code>stateSuspensionConditions</code></td><td>Local gravity and suspension-regime conditions</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>suspensionSetup</code> / <code>suspensionSetup</code></td><td><code>stateSuspensionSetup</code></td><td>Valid diffusing suspension under gravity</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>suspensionCalculation</code> / <code>suspensionCalculation</code></td><td><code>supplySuspensionCalculation</code></td><td>Profile, settling, and stability calculation</td><td>Intermediate · deferred calculation</td></tr>
+          <tr><td><code>stabilityResult</code> / <code>stabilityResult</code></td><td><code>deriveStabilityResult</code></td><td>Limited real stability, apparent stability, aggregation open</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>scopeAssessment</code> / <code>scopeAssessment</code></td><td><code>stateScopeAssessment</code></td><td>Verification, liquid validity, coefficient, aggregation limits</td><td>Setup · open obligation</td></tr>
+          <tr><td><code>qualifiedConclusion</code> / <code>qualifiedConclusion</code></td><td><code>retainQualifiedConclusion</code></td><td>Supported kinetic account with all limits retained</td><td>Main · interpretive inference</td></tr>
+        </tbody></table>
+
+        <h3>All forty-one primary theorems</h3>
+        <p><strong>Paper-local deductions.</strong> <code>experimental_generality_and_controls_exclude_named_macroscopic_causes</code>, <code>finite_collision_imbalance_and_equipartition_explain_visible_motion</code>, <code>persistent_direction_model_gives_large_step_square_root_spread</code>, <code>persistent_path_calculation_retains_original_formulas</code>, <code>original_persistent_flight_derives_strict_small_angle_truncation_gap</code>, <code>small_angle_gap_realizes_foundational_controlled_approximation</code>, <code>controlled_small_angle_approximation_does_not_imply_exact_prediction</code>, <code>relaxation_and_stokes_drag_give_approximate_large_particle_spread</code>, <code>relaxation_stokes_calculation_retains_original_formulas</code>, <code>original_relaxation_formula_starts_at_particle_speed</code>, <code>original_relaxation_formulas_derive_distinct_corrected_prediction</code>, <code>gas_kinetic_analogy_turns_stochastic_spread_into_diffusion</code>, <code>diffusion_and_gravity_distinguish_real_and_apparent_stability</code>, and <code>paper_scope_retains_verification_and_approximation_limits</code>.</p>
+
+        <p><strong>Probability semantics.</strong> <code>equiprobable_binomial_excess_realizes_predictive_branching</code> and <code>binomial_excess_entails_ontic_branching_only_through_complete_state_and_soundness</code>.</p>
+
+        <p><strong>Shared random-displacement semantics.</strong> <code>random_displacement_model_retains_paper_selected_data</code>, <code>small_particle_setup_realizes_shared_random_displacement_setup</code>, <code>persistent_path_and_regime_bridge_realize_shared_spread_calculation</code>, <code>gas_kinetic_analogy_realizes_shared_diffusive_transport_calculation</code>, <code>smoluchowski_inputs_make_shared_random_displacement_route_applicable</code>, <code>smoluchowski_route_realizes_structural_random_displacement_explanation</code>, <code>persistent_collision_flight_and_gas_kinetic_analogy_realize_source_structural_random_displacement_explanation</code>, <code>smoluchowski_route_realizes_shared_random_displacement_diffusion</code>, <code>smoluchowski_route_exhibits_nonvacuous_shared_random_displacement_diffusion</code>, <code>smoluchowski_diffusion_model_inputs_establish_theory_model_grounding</code>, <code>smoluchowski_route_establishes_theory_model_grounded_diffusion</code>, and <code>grounded_smoluchowski_diffusion_transfers_every_shared_claim</code>.</p>
+
+        <p><strong>Shared thermal-drag semantics.</strong> <code>thermal_drag_model_retains_exact_paper_semantics</code>, <code>smoluchowski_large_particle_setup_realizes_shared_thermal_drag_setup</code>, <code>smoluchowski_relaxation_and_diffusion_realize_shared_drag_transport</code>, <code>smoluchowski_relaxation_realizes_shared_drag_spread</code>, <code>smoluchowski_inputs_make_shared_thermal_drag_route_applicable</code>, <code>smoluchowski_source_inputs_make_shared_thermal_drag_route_applicable</code>, <code>collision_relaxation_and_gas_diffusion_realize_source_mechanistic_thermal_drag_explanation</code>, <code>smoluchowski_source_inputs_realize_source_diffusion_and_thermal_drag_explanations</code>, <code>smoluchowski_routes_establish_shared_thermal_drag_transport</code>, <code>smoluchowski_routes_exhibit_nonvacuous_shared_thermal_drag_transport</code>, <code>established_smoluchowski_thermal_drag_transport_realizes_every_shared_claim</code>, <code>smoluchowski_thermal_drag_model_inputs_establish_grounding</code>, <code>smoluchowski_routes_establish_grounded_shared_thermal_drag_transport</code>, and <code>grounded_smoluchowski_thermal_drag_transport_transfers_every_shared_claim</code>.</p>
+
+        <p><strong>Eight value-level countermodels.</strong> Equal collision-direction probabilities coexist with unequal finite collision counts; the one-second many-collision domain fails the persistent-flight 8/3 prefactor; a positive controlled angle separates exact cosine loss from quadratic truncation; positive relaxation, resistance, viscosity, and radius fail the Stokes-resistance equality; the preliminary and corrected random-flight displacements are distinct positive physical values; positive square-root spread fails the local diffusion bridge; explicit numerical tolerance does not imply coefficient equality; and sub-resolution settling supplies no aggregation observation. The checked witnesses are <code>balanced_collision_directions_do_not_imply_exact_cancellation</code>, <code>named_persistent_flight_spread_does_not_supply_original_formulas</code>, <code>controlled_small_angle_approximation_does_not_make_truncation_exact</code>, <code>named_relaxation_stokes_spread_does_not_supply_original_formulas</code>, <code>original_relaxation_stages_do_not_identify_preliminary_and_corrected_spread</code>, <code>square_root_spread_does_not_supply_diffusion_bridge</code>, <code>near_coefficient_agreement_does_not_imply_exact_agreement</code>, and <code>slow_settling_does_not_resolve_aggregation</code>.</p>
+
+        <h3>Coverage and inherited-status audits</h3>
+        <p><code>every_source_claim_has_semantics</code> covers all thirty claims. The eight route certificates are <code>experimental_exclusions_route_is_semantically_realized</code>, <code>kinetic_impulses_route_is_semantically_realized</code>, <code>probability_branching_route_is_semantically_realized</code>, <code>small_particle_route_is_semantically_realized</code>, <code>large_particle_route_is_semantically_realized</code>, <code>diffusion_route_is_semantically_realized</code>, <code>suspension_stability_route_is_semantically_realized</code>, and <code>scope_route_is_semantically_realized</code>. <code>all_routes_are_semantically_realizable</code> assembles the exact raw inputs; <code>route_semantic_realization_is_exhaustive</code> covers every route identifier.</p>
+
+        <p>The source-structure checks are <code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, <code>routes_expose_only_terminal_outputs</code>, <code>local_condition_steps_are_independent_hypotheses</code>, <code>source_contracts_are_independent_hypotheses</code>, <code>dependent_setup_steps_apply_local_and_certified_inputs</code>, <code>result_steps_apply_selected_inputs_and_contracts</code>, and <code>dependent_routes_consume_certified_predecessor_outputs</code>. The four status audits are <code>persistent_path_retains_controlled_approximation</code>, <code>large_particle_result_retains_controlled_approximation</code>, <code>diffusion_retains_explicit_interpretive_bridge</code>, and <code>final_scope_retains_open_obligations</code>.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p>The final claim preserves all seven paper conclusions, including predictive branching, and all four explicit limits. Source calculations and bridges stay independent implication contracts, while the checked premise maps force each selected application and final assembly to consume its declared inputs. The formalization does not strengthen statistical balance to exact cancellation, predictive support to ontic completeness, spread scaling to diffusion without a bridge, near coefficient agreement to equality, or apparent stability to a resolved aggregation mechanism. Shared semantic grounding is additional structure, not a substitute for the paper-local calculations.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>M. von Smoluchowski, <em>Zur kinetischen Theorie der Brownschen Molekularbewegung und der Suspensionen</em>, <em>Annalen der Physik</em> 326, 756–780 (1906).</p>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (80)</h3><p class="identifier-run"><code>collision_azimuths_are_independent_and_uniform</code>, <code>initial_frame_is_orthonormal</code>, <code>fixed_angle_rotation_preserves_frame</code>, <code>flight_frame_is_orthonormal</code>, <code>constructed_flight_has_fixed_segment_length</code>, <code>constructed_flight_has_fixed_deflection</code>, <code>flight_coordinates_are_continuous</code>, <code>constructed_flight_has_square_integrable_steps</code>, <code>constructed_flight_is_a_probability_moment_model</code>, <code>diagonal_cross_moment_is_segment_square</code>, <code>actual_angular_projection_gives_source_recurrence</code>, <code>angular_projection_sums_to_geometric_persistence</code>, <code>finite_path_starts_with_one_segment</code>, <code>finite_path_factor_obeys_printed_recurrence</code>, <code>angular_average_derives_actual_finite_path_mean_square</code>, <code>finite_path_factor_is_positive</code>, <code>actual_finite_flight_realizes_nonvacuous_displacement</code>, <code>finite_path_factor_retains_exact_loss_remainder</code>, <code>finite_path_to_leading_ratio_retains_count_correction</code>, <code>large_count_limit_does_not_erase_fixed_deflection_correction</code>, <code>actual_adjacent_cross_moment_retains_deflection</code>, <code>first_segment_has_raw_second_moment</code>, <code>fixed_initial_direction_has_zero_central_dispersion</code>, <code>positive_raw_displacement_does_not_supply_statistical_dispersion</code>, <code>independent_collision_azimuths_do_not_erase_raw_cross_moments</code>, <code>coarse_many_collision_gate_does_not_make_finite_factor_exactly_leading</code>, <code>increasing_count_alone_does_not_give_unit_relative_asymptotics</code>, <code>experimental_generality_and_controls_exclude_named_macroscopic_causes</code>, <code>equiprobable_binomial_excess_realizes_predictive_branching</code>, <code>binomial_excess_entails_ontic_branching_only_through_complete_state_and_soundness</code>, <code>finite_collision_imbalance_and_equipartition_explain_visible_motion</code>, <code>original_persistent_flight_derives_strict_small_angle_truncation_gap</code>, <code>small_angle_gap_realizes_foundational_controlled_approximation</code>, <code>controlled_small_angle_approximation_does_not_imply_exact_prediction</code>, <code>actual_finite_flight_follows_from_original_angular_input</code>, <code>persistent_direction_model_gives_large_step_square_root_spread</code>, <code>persistent_path_calculation_retains_original_formulas</code>, <code>original_relaxation_formulas_derive_distinct_corrected_prediction</code>, <code>relaxation_and_stokes_drag_give_approximate_large_particle_spread</code>, <code>relaxation_stokes_calculation_retains_original_formulas</code>, <code>original_relaxation_formula_starts_at_particle_speed</code>, <code>gas_kinetic_analogy_turns_stochastic_spread_into_diffusion</code>, <code>diffusion_and_gravity_distinguish_real_and_apparent_stability</code>, <code>paper_scope_retains_verification_and_approximation_limits</code>, <code>random_displacement_model_retains_paper_selected_data</code>, <code>small_particle_setup_realizes_shared_random_displacement_setup</code>, <code>persistent_path_and_regime_bridge_realize_shared_spread_calculation</code>, <code>gas_kinetic_analogy_realizes_shared_diffusive_transport_calculation</code>, <code>smoluchowski_inputs_make_shared_random_displacement_route_applicable</code>, <code>smoluchowski_route_realizes_structural_random_displacement_explanation</code>, <code>persistent_collision_flight_and_gas_kinetic_analogy_realize_source_structural_random_displacement_explanation</code>, <code>smoluchowski_route_realizes_shared_random_displacement_diffusion</code>, <code>smoluchowski_route_exhibits_nonvacuous_shared_random_displacement_diffusion</code>, <code>smoluchowski_diffusion_model_inputs_establish_theory_model_grounding</code>, <code>smoluchowski_route_establishes_theory_model_grounded_diffusion</code>, <code>grounded_smoluchowski_diffusion_transfers_every_shared_claim</code>, <code>thermal_drag_model_retains_exact_paper_semantics</code>, <code>smoluchowski_large_particle_setup_realizes_shared_thermal_drag_setup</code>, <code>smoluchowski_relaxation_and_diffusion_realize_shared_drag_transport</code>, <code>smoluchowski_relaxation_realizes_shared_drag_spread</code>, <code>smoluchowski_inputs_make_shared_thermal_drag_route_applicable</code>, <code>smoluchowski_source_inputs_make_shared_thermal_drag_route_applicable</code>, <code>collision_relaxation_and_gas_diffusion_realize_source_mechanistic_thermal_drag_explanation</code>, <code>smoluchowski_source_inputs_realize_source_diffusion_and_thermal_drag_explanations</code>, <code>persistent_small_particle_diffusion_and_large_particle_relaxation_realize_source_sensitive_brownian_transport</code>, <code>smoluchowski_routes_establish_shared_thermal_drag_transport</code>, <code>smoluchowski_routes_exhibit_nonvacuous_shared_thermal_drag_transport</code>, <code>smoluchowski_thermal_drag_route_realizes_shared_mechanistic_explanation</code>, <code>established_smoluchowski_thermal_drag_transport_realizes_every_shared_claim</code>, <code>smoluchowski_thermal_drag_model_inputs_establish_grounding</code>, <code>smoluchowski_routes_establish_grounded_shared_thermal_drag_transport</code>, <code>grounded_smoluchowski_thermal_drag_transport_transfers_every_shared_claim</code>, <code>named_persistent_flight_spread_does_not_supply_original_formulas</code>, <code>named_relaxation_stokes_spread_does_not_supply_original_formulas</code>, <code>controlled_small_angle_approximation_does_not_make_truncation_exact</code>, <code>original_relaxation_stages_do_not_identify_preliminary_and_corrected_spread</code>, <code>balanced_collision_directions_do_not_imply_exact_cancellation</code>, <code>square_root_spread_does_not_supply_diffusion_bridge</code>, <code>near_coefficient_agreement_does_not_imply_exact_agreement</code>, <code>slow_settling_does_not_resolve_aggregation</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (10)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>experimental_exclusions_route_is_semantically_realized</code>, <code>kinetic_impulses_route_is_semantically_realized</code>, <code>probability_branching_route_is_semantically_realized</code>, <code>small_particle_route_is_semantically_realized</code>, <code>large_particle_route_is_semantically_realized</code>, <code>diffusion_route_is_semantically_realized</code>, <code>suspension_stability_route_is_semantically_realized</code>, <code>scope_route_is_semantically_realized</code>, <code>all_routes_are_semantically_realizable</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (15)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, <code>routes_expose_only_terminal_outputs</code>, <code>local_condition_steps_are_independent_hypotheses</code>, <code>source_contracts_are_independent_hypotheses</code>, <code>dependent_setup_steps_apply_local_and_certified_inputs</code>, <code>result_steps_apply_selected_inputs_and_contracts</code>, <code>dependent_routes_consume_certified_predecessor_outputs</code>, <code>persistent_path_retains_controlled_approximation</code>, <code>large_particle_result_retains_controlled_approximation</code>, <code>diffusion_retains_explicit_interpretive_bridge</code>, <code>final_scope_retains_open_obligations</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (33)</h3><p class="identifier-run"><code>experimentalRecord</code>, <code>externalCauseAssessment</code>, <code>namedMacroscopicCausesExcluded</code>, <code>kineticImpulseConditions</code>, <code>kineticImpulseSetup</code>, <code>binomialExcessBranchingSetup</code>, <code>binomialPositiveSupportCalculation</code>, <code>predictiveCollisionExcessBranching</code>, <code>randomExcessEquipartitionCalculation</code>, <code>kineticVisibleMotionResult</code>, <code>smallParticleConditions</code>, <code>smallParticleSetup</code>, <code>persistentPathCalculation</code>, <code>smallParticleSpreadResult</code>, <code>controlledSmallAngleTruncationGap</code>, <code>foundationalControlledSmallAngleApproximation</code>, <code>largeParticleConditions</code>, <code>largeParticleSetup</code>, <code>relaxationDragCalculation</code>, <code>largeParticleSpreadResult</code>, <code>correctedRelaxationApproximation</code>, <code>spreadRegimeBridge</code>, <code>diffusionConditions</code>, <code>diffusionSetup</code>, <code>diffusionCalculation</code>, <code>diffusionResult</code>, <code>diffusionToSuspensionBridge</code>, <code>suspensionConditions</code>, <code>suspensionSetup</code>, <code>suspensionCalculation</code>, <code>stabilityResult</code>, <code>scopeAssessment</code>, <code>qualifiedConclusion</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (33)</h3><p class="identifier-run"><code>experimentalRecord</code>, <code>causeAssessment</code>, <code>exclusionResult</code>, <code>kineticConditions</code>, <code>kineticSetup</code>, <code>binomialSetup</code>, <code>binomialCalculation</code>, <code>predictiveBranching</code>, <code>kineticCalculation</code>, <code>kineticResult</code>, <code>smallConditions</code>, <code>smallSetup</code>, <code>persistentCalculation</code>, <code>smallSpread</code>, <code>smallAngleTruncationGap</code>, <code>foundationalApproximation</code>, <code>largeConditions</code>, <code>largeSetup</code>, <code>dragCalculation</code>, <code>largeSpread</code>, <code>correctedRelaxationFactor</code>, <code>spreadBridge</code>, <code>diffusionConditions</code>, <code>diffusionSetup</code>, <code>diffusionCalculation</code>, <code>diffusionResult</code>, <code>suspensionBridge</code>, <code>suspensionConditions</code>, <code>suspensionSetup</code>, <code>suspensionCalculation</code>, <code>stabilityResult</code>, <code>scopeAssessment</code>, <code>qualifiedConclusion</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (33)</h3><p class="identifier-run"><code>stateExperimentalRecord</code>, <code>assessExternalCauses</code>, <code>deriveNamedExclusions</code>, <code>stateKineticConditions</code>, <code>stateKineticSetup</code>, <code>stateBinomialSetup</code>, <code>supplyBinomialSupport</code>, <code>derivePredictiveBranching</code>, <code>supplyRandomExcessCalculation</code>, <code>deriveKineticVisibleMotion</code>, <code>stateSmallParticleConditions</code>, <code>stateSmallParticleSetup</code>, <code>supplyPersistentPathCalculation</code>, <code>deriveSmallParticleSpread</code>, <code>deriveSmallAngleTruncationGap</code>, <code>deriveFoundationalSmallAngleApproximation</code>, <code>stateLargeParticleConditions</code>, <code>stateLargeParticleSetup</code>, <code>supplyRelaxationDragCalculation</code>, <code>deriveLargeParticleSpread</code>, <code>deriveCorrectedRelaxationFactor</code>, <code>stateSpreadBridge</code>, <code>stateDiffusionConditions</code>, <code>stateDiffusionSetup</code>, <code>supplyDiffusionCalculation</code>, <code>deriveDiffusion</code>, <code>stateSuspensionBridge</code>, <code>stateSuspensionConditions</code>, <code>stateSuspensionSetup</code>, <code>supplySuspensionCalculation</code>, <code>deriveStabilityResult</code>, <code>stateScopeAssessment</code>, <code>retainQualifiedConclusion</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (8)</h3><p class="identifier-run"><code>experimentalExclusions</code>, <code>kineticImpulses</code>, <code>probabilityBranching</code>, <code>smallParticlePersistence</code>, <code>largeParticleDrag</code>, <code>diffusion</code>, <code>suspensionStability</code>, <code>scope</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (8)</h3><p class="identifier-run"><code>empiricalGeneralityAndExclusion</code>, <code>collisionImbalanceAndEquipartition</code>, <code>equiprobableBinomialExcess</code>, <code>persistentDirectionRandomFlight</code>, <code>relaxationAndStokesResistance</code>, <code>gasKineticDiffusionAnalogy</code>, <code>gravityDiffusionStability</code>, <code>approximationAndVerificationAssessment</code></p></div>
+      </section>
+    </section>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="experimentalExclusions">
+        <h3 data-route-field="identifier"><code>experimentalExclusions</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>empiricalGeneralityAndExclusion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateExperimentalRecord</code>, <code>assessExternalCauses</code>, <code>deriveNamedExclusions</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>exclusionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="kineticImpulses">
+        <h3 data-route-field="identifier"><code>kineticImpulses</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>collisionImbalanceAndEquipartition</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>experimentalExclusions</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateKineticConditions</code>, <code>stateKineticSetup</code>, <code>supplyRandomExcessCalculation</code>, <code>deriveKineticVisibleMotion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>kineticResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="probabilityBranching">
+        <h3 data-route-field="identifier"><code>probabilityBranching</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>equiprobableBinomialExcess</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateBinomialSetup</code>, <code>supplyBinomialSupport</code>, <code>derivePredictiveBranching</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>predictiveBranching</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="smallParticlePersistence">
+        <h3 data-route-field="identifier"><code>smallParticlePersistence</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>persistentDirectionRandomFlight</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>kineticImpulses</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSmallParticleConditions</code>, <code>stateSmallParticleSetup</code>, <code>supplyPersistentPathCalculation</code>, <code>deriveSmallParticleSpread</code>, <code>deriveSmallAngleTruncationGap</code>, <code>deriveFoundationalSmallAngleApproximation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>smallSpread</code>, <code>smallAngleTruncationGap</code>, <code>foundationalApproximation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="largeParticleDrag">
+        <h3 data-route-field="identifier"><code>largeParticleDrag</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>relaxationAndStokesResistance</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>kineticImpulses</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateLargeParticleConditions</code>, <code>stateLargeParticleSetup</code>, <code>supplyRelaxationDragCalculation</code>, <code>deriveLargeParticleSpread</code>, <code>deriveCorrectedRelaxationFactor</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>largeSpread</code>, <code>correctedRelaxationFactor</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="diffusion">
+        <h3 data-route-field="identifier"><code>diffusion</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>gasKineticDiffusionAnalogy</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>smallParticlePersistence</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSpreadBridge</code>, <code>stateDiffusionConditions</code>, <code>stateDiffusionSetup</code>, <code>supplyDiffusionCalculation</code>, <code>deriveDiffusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>diffusionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="suspensionStability">
+        <h3 data-route-field="identifier"><code>suspensionStability</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>gravityDiffusionStability</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>diffusion</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSuspensionBridge</code>, <code>stateSuspensionConditions</code>, <code>stateSuspensionSetup</code>, <code>supplySuspensionCalculation</code>, <code>deriveStabilityResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>stabilityResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scope">
+        <h3 data-route-field="identifier"><code>scope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>approximationAndVerificationAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>experimentalExclusions</code>, <code>kineticImpulses</code>, <code>probabilityBranching</code>, <code>smallParticlePersistence</code>, <code>largeParticleDrag</code>, <code>diffusion</code>, <code>suspensionStability</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScopeAssessment</code>, <code>retainQualifiedConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>qualifiedConclusion</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition preserves the source-derived route, claim, theorem, and fidelity inventory above, named experimental exclusions, predictive collision-excess branching, actual correlated finite paths, distinct controlled size-regime approximations, diffusion and suspension conclusions, explicit limitations, and grounded shared-model adapters.<div class="footer-files"><a href="../../PhysicsLogic/Papers/SmoluchowskiBrownian1906.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/SmoluchowskiBrownian1906/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/SmoluchowskiBrownian1906/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-record","label":"Evidence: experimental record","terms":["experimental record","five regularities","observed regularities"]},
+      {"target":"concept-exclusions","label":"Result: named exclusions","terms":["named macroscopic exclusions","named exclusions","external-cause survey","macroscopic causes"]},
+      {"target":"concept-imbalance","label":"Mechanism: finite collision imbalance","terms":["finite collision imbalance","finite square-root excess","random excess","finite-sample excess"]},
+      {"target":"concept-predictive","label":"Probability: predictive branching","terms":["predictive collision branching","binomial excess","equiprobable collision excesses","predictive branching"]},
+      {"target":"concept-visible","label":"Observation: averaged visible motion","terms":["visible averaged motion","averaged projected path","visible motion","microscopic velocity"]},
+      {"target":"concept-small","label":"Approximation: small-particle path","terms":["small-particle persistent path","small-particle branch","small-particle setup","persistent-direction model"]},
+      {"target":"concept-large","label":"Approximation: large-particle drag","terms":["large-particle thermal drag","large-particle drag","relaxation-and-Stokes model","Stokes resistance"]},
+      {"target":"concept-spread","label":"Scaling: square-root spread","terms":["square-root spread","linear mean-square displacement","square-root rms spread","√time spread"]},
+      {"target":"concept-diffusion","label":"Bridge: diffusion interpretation","terms":["gas-kinetic diffusion bridge","gas-molecule analogy","diffusion interpretation","diffusive transport"]},
+      {"target":"concept-stability","label":"Scope: suspension stability","terms":["real and apparent suspension stability","real stability","apparent stability","gravitational suspension"]},
+      {"target":"concept-scope","label":"Conclusion: qualified kinetic account","terms":["qualified kinetic conclusion","qualified kinetic interpretation","strongly supported but qualified kinetic interpretation","scope assessment"]},
+      {"target":"concept-grounding","label":"Meaning: theory/model grounding","terms":["theory/model grounding","theory-model grounding","shared-framework adapters","shared semantic grounding"]},
+      {"target":"eq-exclusions","label":"Equation 1: empirical exclusions","terms":["convection excluded","illumination excluded","capillarity excluded"]},
+      {"target":"eq-collision-excess","label":"Equation 2: square-root collision excess","terms":["statistically balanced molecular impacts","finite collision count"]},
+      {"target":"eq-visible-motion","label":"Equation 3: visible-motion mechanism","terms":["stationary kinetic energy","unlimited speed growth"]},
+      {"target":"eq-small-spread","label":"Equation 4: small-particle spread","terms":["mass independence","many-collision limit"]},
+      {"target":"eq-large-spread","label":"Equation 5: large-particle spread","terms":["near agreement with Einstein","numerical-factor difference"]},
+      {"target":"eq-diffusion","label":"Equation 6: diffusion route","terms":["spread-regime bridge","calculated diffusion coefficient","osmotic consequences"]},
+      {"target":"eq-stability","label":"Equation 7: stability result","terms":["stationary gravitational profile","viscous settling"]},
+      {"target":"eq-qualified","label":"Equation 8: qualified conclusion","terms":["no completed direct verification","unqualified liquid validity","unresolved aggregation"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

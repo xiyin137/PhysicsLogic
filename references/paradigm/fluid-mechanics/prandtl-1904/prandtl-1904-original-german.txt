@@ -1,0 +1,317 @@
+    Über Flüssigkeitsbewegung bei sehr kleiner Reibung.
+                                     Von
+                        L. PRANDTL aus Hannover.
+                          (Hierzu eine Figurentafel.)
+
+
+     In der klassischen Hydrodynamik wird vorwiegend die Bewegung
+der reibungslosen Flüssigkeit behandelt. Von der reibenden Flüssigkeit
+besitzt man die Differentialgleichung der Bewegung, deren Ansatz durch
+physikalische Beobachtungen wohl bestätigt ist. An Lösungen dieser
+Differentialgleichung hat man außer eindimensionalen Problemen, wie
+sie u. a. von Lord Rayleigh*) gegeben wurden, nur solche, bei denen
+die Trägheit der Flüssigkeit vernachlässigt ist, oder wenigstens keine
+Rolle spielt. Das zwei- und dreidimensionale Problem mit Berück-
+sichtigung von Reibung und Trägheit harrt noch der Lösung. Der
+Grund hierfür hegt wohl in den unangenehmen Eigenschaften der
+Differentialgleichung. Diese lautet in Gibbs scher Vektorsymbohk**)
+
+                 * (I? + v ° V v ) + v (y+p) - *v2v                       (i)
+(v Geschwindigkeit, Q Dichte, V Kiräftefunktion, p Druck, Je Reibungs-
+konstante); dazu kommt noch die Kontinuitätsgleichung: für inkom-
+pressible Flüssigkeiten, die hier allein behandelt werden sollen, wird
+einfach                         ...     ~
+                               div v = 0.
+     Der Differentialgleichung ist leicht zu entnehmen, daß bei ge-
+nügend langsamen und auch langsam veränderten Bewegungen der
+Faktor von Q gegenüber den andern Gliedern behebig klein wird, so
+daß hier mit genügender Annäherung der Einfluß der Trägheit ver-
+nachlässigt werden darf. Umgekehrt wird bei genügend rascher Be-
+
+       *) Proceedings Lond. Math. Soc. 11 S. 57 == Papers I S. 474 f.
+      **) a o b skalares Produkt, ax b Vektorprodukt, V H am il tonscher Diffe-
+rentiator ( V = i ö— + i ö h ^ Q-I •
+          \v      dx ' dy ' oz)
+               G. Vorträge in den Sektionssitzungen: Prandtl.      485
+
+wegung das in v quadratische Glied v o V v (Änderung der Geschwin-
+digkeit infolge Ortswechsels) groß genug, um die ReibungsWirkung hV2v
+als ganz nebensächlich erscheinen zu lassen. In den in der Technik
+in Frage kommenden Fällen von Flüssigkeitsbewegungen trifft letzteres
+fast immer zu. Es liegt also hier nahe, einfach die Gleichung der
+reibungslosen Flüssigkeit zu benutzen. Man weiß indessen, daß die
+bekannten Lösungen dieser Gleichung meist sehr schlecht mit der Er-
+fahrung übereinstimmen; ich erinnere nur an die Dirichletsche Kugel,
+die sich nach der Theorie widerstandslos bewegen soll.
+      Ich habe mir nun die Aufgabe gestellt, systematisch die Bewegungs-
+gesetze einer Flüssigkeit zu durchforschen, deren Reibung als sehr Mein
+angenommen wird. Die Reibung soll so klein sein, daß sie überall
+vernachlässigt werden darf, wo nicht etwa große Geschwindigkeits-
+unterschiede auftreten, oder eine akkumulierende Wirkung der Reibung
+stattfindet. Dieser Plan hat sich als sehr fruchtbar erwiesen, indem
+man einerseits auf mathematische Formulierungen kommt, die eine Be-
+wältigung der Probleme ermöglichen, andrerseits die Übereinstimmung
+mit der Beobachtung sehr befriedigend zu werden verspricht. Um
+eines gleich hier zu erwähnen: wenn man, z. B. bei der stationierenden
+Bewegung um eine Kugel herum, von der Bewegung mit Reibung zur
+Grenze der Reibungslosigkeit übergeht, so erhält man etwas ganz
+anderes als die Dirichlet-Bewegung. Die Dirichlet-Bewegung ist
+nur mehr ein Anfangszustand, der alsbald durch die Wirkung einer
+auch noch so kleinen Reibung gestört wird.
+      Ich gehe nun zu den Einzelfragen über. Die Kraft auf den Ein-
+heitswürfel, welche von der Reibung herrührt, ist
+                               K -                  fcW,           (2)
+bezeichnet man mit w = $ rot v den Wirbel, so ist nach einer be-
+kannten vektor-analytischen Umformung unter Berücksichtigung, daß
+divt? = ü ist: K=2krotw.        Hieraus ergibt sich ohne weiteres, daß
+für w = 0 auch K = 0 wird, d. h. daß auch bei beliebig starker Rei-
+bung die wirbelfreie Bewegung eine mögliche Bewegung darstellt; wenn
+sie trotzdem sich in gewissen Fällen nicht erhält, so liegt das daran,
+daß sich vom Rande her wirbelnde Flüssigkeit in die wirbelfreie hinein-
+schiebt.
+     Bei einer behebigen periodischen oder zyklischen Bewegung kann
+sich bei längerer Dauer die Wirkung der Reibung, auch wenn sie sehr
+klein ist, anhäufen.
+     Man muß daher für den Beharrungszustand verlangen, daß die
+Arbeit von K, also das Linienintegral JK o ds längs jeder Stromlinie
+486                  H- Teil: Wissenschaftliche Vorträge.
+
+bei zyklischen Bewegungen für einen vollen Zyklus gleich Null wird;
+bei nach dem Orte periodischen Strömungen hat man
+                      L
+
+
+                   fKoäs = (F, + A ) - (Tx + ft).
+     Bei zweidimensionalen Bewegungen, bei denen eine Stromfunk-
+tion ^*) existiert, läßt sich hieraus mit Hilfe der Helmholtzschen
+Wirbelgesetze eine allgemeine Aussage über die Verteilung des Wirbels
+herleiten. Bei der ebenen Bewegung erhält man**)
+                          dw     (Fa+A)-(Fi+ft).
+                          dt -          /
+                                    2kjvo ds
+bei geschlossenen Stromlinien wird dies gleich Null; also ergibt sich
+hier das einfache Resultat, daß innerhalb eines Gebietes von ge-
+schlossenen Stromlinien der Wirbel einen konstanten Wert annimmt.
+     Bei axialsymmetrischen Bewegungen mit Strömung in Meridian-
+ebenen wird für geschlossene Stromlinien der Wirbel proportional dem
+Radius: w = er; dies ergibt eine Kraft K = 4he in Richtung der Achse.
+     Die bei weitem wichtigste Frage des Problems ist das Verhalten
+der Flüssigkeit an den Wänden der festen Körper. Den physika-
+lischen Vorgängen in der Grenzschicht zwischen Flüssigkeit und
+festem Körper wird man in genügender Weise gerecht, wenn man
+annimmt, daß die Flüssigkeit an den Wänden hafte, daß also dort
+die Geschwindigkeit überall gleich Null bezw. gleich der Körper-
+geschwindigkeit sei. Ist nun die Reibung sehr klein und der Weg
+der Flüssigkeit längs der Wand nicht allzu lang, so wird schon in
+nächster Nähe der Wand die Geschwindigkeit ihren normalen Wert
+haben. In der schmalen Übergangsschicht ergeben dann die schroffen
+ Geschwindigkeitsunterschiede trotz der kleinen Reibungskonstanten merk-
+liche Wirkungen.
+      Man behandelt dieses Problem am besten, indem man in der allge-
+meinen Differentialgleichung planmäßige Vernachlässigungen vornimmt.
+Nimmt man Z" als klein von der zweiten Ordnung, so wird die Dicke
+ der Übergangsschicht klein von der ersten Ordnung, ebenso die Normal-
+ komponente der Geschwindigkeit. Die Querunterschiede des Druckes
+
+      *) Vgl. Encyklopädie der mathem. Wissensch. IV 14, 7.
+     **) Nach Helmholtz ist der Wirbel eines Teilchens dauernd dessen Länge
+in der Richtung der Wirbelachse proportional; also ist bei der stationären ebenen
+Bewegung auf jeder Stromlinie (i/> = const.) w konstant, also w = f(ty); hiermit
+wird
+       JK O ds = 2 Je /rot w o ds = 2kf'(if))Jrotif> o ds = 2kf'(ij))Jv o ds.
+                    C. Vorträge in den Sektionssitzungen: Prandtl.      487
+können vernachlässigt werden, ebenso eine etwaige Krümmung der
+Stromlinien. Die Druckverteilung wird unserer Übergangsschicht von
+der freien Flüssigkeit aufgeprägt.
+     Für das ebene Problem, das ich bisher allein behandelt habe, er-
+hält man beim stationären Zustand (X-Richtung tangential, Y- Richtung
+normal, u und v die entsprechenden Geschwindigkeitskomponenten) die
+Differentialgleichung                          2
+                        / du . du\ .dp      ,ddzut
+                      * \ dx     dy/ dx       o%
+dazu kommt noch
+                             du . dv _ c,
+                             dx^    dy"
+Ist, wie gewöhnlich, -p durchaus gegeben, ferner für den Anfangsquer-
+schnitt der Verlauf von u9 so läßt sich jede derartige Aufgabe nume-
+risch bewältigen, indem man durch Quadraturen aus jedem u das zu-
+gehörige TT^ gewinnen kann; damit kann man mit Hufe eines der
+bekannten Näherungsverfahren*) immer wieder um einen Schritt in
+der X-Richtung weiterkommen. Eine Schwierigkeit besteht dabei aller-
+dings in verschiedenen am festen Rande auftretenden Singularitäten.
+Der einfachste Fall der hier behandelten Bewegungszustände ist der,
+daß das Wasser an einer ebenen dünnen Platte entlang strömt. Hier
+ist eine Reduktion der Variablen möglich; man kann u=*f(         ,_ j
+setzen. Durch numerische Auflösung der entstehenden Differential-
+gleichung kommt man auf eine Formel für den Widerstand
+                              B-1,1---6WV
+(b Breite, l Länge der Platte, u0 Geschwindigkeit des ungestörten Wassers
+gegenüber der Platte). Den Verlauf von u gibt Fig. 1.
+
+
+
+
+          Fig. 1.                                        Fig. 2.
+
+     Das für die Anwendung wichtigste Ergebnis dieser Untersuchungen
+ist aber das, daß sich in bestimmten Fällen an einer durch die äußeren
+Bedingungen vollständig gegebenen Stelle der Flüssiglceitsstrom von der
+ Wand ablöst (vgl. Fig. 2). Es schiebt sich also eine Flüssigkeits-
+    *) Vgl. z. B. Zeitschr. f. Math. u. Physik Bd. 46 S. 435 (Kutta).
+488                  II. Teil: Wissenschaftliche Vorträge.
+
+Schicht, die durch die Reibung an der Wand in Rotation versetzt ist,
+in die freie Flüssigkeit hinaus und spielt dort, eine völlige Umgestal-
+tung der Bewegung bewirkend, dieselbe Rolle wie die Helmholtzschen
+Trennungsschichten. Bei einer Veränderung der Reibungskonstanten h
+ändert sich lediglich die Dicke der Wirbelschicht (sie ist der Größe
+
+v,— proportional), alles übrige bleibt unverändert; man kann also,
+wenn man will, zur Grenze ifc = 0 übergehen und behält immer noch
+dieselbe Strömungsfigur.
+     Wie eine nähere Diskussion ergibt, ist die notwendige Bedingung
+
+
+
+
+                Fig. 8.
+
+                                                             Fig. 5.
+
+
+
+
+               Fig. 4.                                       Fig. 6.
+
+
+
+für das Ablösen des Strahles die, daß längs der Wand in der Richtung
+der Strömung eine Drucksteigerung vorhanden ist. Welche Größe diese
+Drucksteigerung in bestimmten Fällen haben muß, kann erst aus der
+noch vorzunehmenden numerischen Auswertung des Problems ent-
+nommen werden. Als einen plausiblen Grund für das Ablösen der
+Strömung kann man angeben, daß bei einer Drucksteigerung die freie
+Flüssigkeit ihre kinetische Energie zum Teil in potentielle umsetzt.
+Die Übergangsschichten haben aber einen großen Teil ihrer kinetischen
+ Energie eingebüßt; sie besitzen nicht mehr genug, um in das Gebiet
+              G. Vorträge in den Sektionssitzungen: Prandtl.       489
+höheren Druckes einzudringen, und werden daher diesem seitlich aus-
+weichen.
+     Nach dem Vorhergehenden zerfällt also che Behandlung eines
+bestimmten Strömungsvorganges in zwei miteinander in Wechsel-
+wirkung stehende Teile: einerseits hat man die freie Flüssigkeit, die
+als reibungslos nach den Helmholtzschen Wirbelgesetzen behandelt
+werden kann, andrerseits die Übergangsschichten an den festen Grenzen,
+deren Bewegung durch die freie Flüssigkeit geregelt wird, die aber
+ihrerseits durch die Aussendung von Wirbelschichten der freien Be-
+wegung das charakteristische Gepräge geben.
+     Ich habe versucht, in ein paar Fällen den Vorgang durch Zeichnen
+der Stromlinien näher zu verfolgen; die Ergebnisse machen indes auf
+quantitative Richtigkeit keinen Anspruch. Soweit die Bewegung wirbel-
+frei ist, benutzt man mit Vorteil beim Zeichnen den Umstand, daß die
+
+
+
+
+               Fig. 7.                                 Fig. 8.
+
+
+
+Stromlinien mit den Linien konstanten Geschwindigkeitspotentials ein
+quadratisches Kurvennetz bilden.
+     Fig. 3 und 4 zeigen den Beginn der Bewegung um eine in die
+Strömung hineinragende Wand in zwei Stadien. Die wirbelfreie An-
+fangsbewegung wird durch eine von der Kante des Hindernisses aus-
+gehende und sich spiralig aufwickelnde Trennungsschicht (gestrichelt)
+rasch umgestaltet; der Wirbel rückt immer weiter ab und läßt hinter
+der zum Schluß stationären Trennungsschicht ruhendes Wasser zurück.
+     Wie sich der analoge Vorgang bei einem Kreiszylinder abspielt,
+ist aus Fig. 5 und 6 zu ersehen; die von der Reibung in Rotation
+versetzten Flüssigkeitsschichten sind wieder durch Strichelung kenntlich
+gemacht. Die Trennungsflächen erstrecken sich auch hier im Be-
+harrungszustande ins Unendliche. All diese Trennungsflächen sind be-
+kanntlich labil; ist eine kleine sinusförmige Störung vorhanden, so
+entstehen Bewegungen, wie sie in Fig. 7 und 8 dargestellt sind. Man
+sieht, wie sich durch das Ineinandergreifen der Flüssigkeitsströme deut-
+lich gesonderte Wirbel ausbilden Die Wirbelschicht wird im Innern
+490                 II. Teil: Wissenschaftliche Vorträge.
+
+dieser Wirbel aufgerollt, wie in Fig. 9 angedeutet ist. Die Linien
+dieser Figur sind keine Stromlinien, sondern solche, wie sie etwa
+durch Beigabe von gefärbter Flüssigkeit erhalten würden.
+      Ich will nun noch kurz von Versuchen berichten, die ich zum
+Vergleich mit der Theorie unternommen habe. Der Versuchsapparat
+(in Fig. 10 in Aufriß und Grundriß dargestellt) besteht aus einer
+1% m langen Wanne mit einem Zwischenboden. Das Wasser wird
+durch ein Schaufelrad in Umlauf versetzt und tritt, durch einen Leit-
+                                    apparat a und vier Siebe b geordnet
+                                    und beruhigt, ziemlich wirbelfrei in
+                                    den Oberlauf ein; bei e wird das zu
+                                    untersuchende Objekt eingesetzt. Im
+                                    Wasser ist ein aus feinen glänzenden
+               M 9
+                e                   Blättchen bestehendes Mineral (Eisen-
+                                    glimmer) suspendiert; dadurch treten
+alle einigermaßen deformierten Stellen des Wassers, also besonders
+alle Wirbel durch einen eigentümlichen Glanz hervor, der durch die
+Orientierung der dort befindlichen Blättchen hervorgerufen wird.
+      Die auf der Tafel zusammengestellten Photogramme sind auf diese
+Weise erhalten. Bei allen geht die Strömung von links nach rechts.
+Nr. 1—4 behandelt die Bewegung an einer in die Strömung hineinragen-
+                                ^           den Wand. Man erkennt die
+                                /^M^       Trennungsfläche, die von der
+                                           Kante ausgeht; sie ist in 1
+                                           noch sehr klein, in 2 bereits
+                                           mit starken Störungen über-
+
+
+
+       üiL
+           ^x^mii
+                 F i g . XO.
+                               u           deckt, in 3 reicht der Wirbel-
+                                           über das ganze Bild, 4 zeigt
+                                           den „Beharrungszustand"; man
+                                           bemerkt auch oberhalb der
+                                           Wand eine Störung; da in der
+                                           Ecke infolge der Stauung des
+Wasserstroms ein höherer Druck herrscht, löst sich (vgl. S. 488) mit der
+Zeit auch hier der Flüssigkeitsstrom von der Wand ab. Die verschiedenen
+im „wirbelfreien" Teil der Strömung sichtbaren Streifen (besonders in
+Nr. 1 und 2) rühren davon her, daß beim Beginn der Bewegung die
+Flüssigkeit nicht völlig ruhig war. Nr. 5 und 6 gibt die Strömung um
+ein kreisförmig gebogenes Hindernis, oder, wenn man will, durch einen
+stetig verengten und wieder erweiterten Kanal. Nr. 5 zeigt ein Stadium
+kurz nach Beginn der Bewegung. Die obere Trennungsfläche ist zu
+einer Spirale aufgewunden, die untere langgestreckt und in sehr regel-
+               C. Vorträge in den Sektionssitzungen: Prandtl.      491
+
+mäßige Wirbel zerfallen. Auf der konvexen Seite nahe am rechten Ende
+bemerkt man den Beginn einer sich ablösenden Strömung; Nr. 6 zeigt den
+Beharrungszustand, bei dem sich die Strömung ungefähr in engstem
+Querschnitt ablöst.
+     Nr. 7—10 zeigt die Strömung um ein kreiszylindrisches Hindernis
+(einen Pfahl). Nr. 7 zeigt den Beginn der Ablösung, 8 und 9 weitere
+Stadien; zwischen den beiden Wirbeln ist ein Strich sichtbar, dieser
+besteht aus Wasser, das vor Beginn der Ablösung der Übergangsschicht
+angehört hatte. Nr. 10 zeigt den Beharrungszustand. Der Schweif
+von wirbelndem Wasser hinter dem Zylinder pendelt hin und her,
+daher die unsymmetrische Augenblicksgestait. Der Zylinder enthält
+einen längs einer Erzeugenden verlaufenden Spalt; stellt man diesen
+so, wie in Nr. 11 und 12 und saugt mit einem Schlauch Wasser aus
+dem Zylinderinnern ab, so kann man die Übergangsschicht einer Seite
+abfangen. Wenn sie fehlt, muß auch ihre Wirkung, die Ablösung, aus-
+bleiben. In Nr. 11, das zeitlich Nr. 9 entspricht, sieht man nur
+einen Wirbel und den Strich. In Nr. 12 (Beharrungszustand) schließt
+sich, obwohl, wie man sieht, nur ein verschwindender Teil des Wassers
+ins Innere des Zylinders tritt, die Strömung bis zum Schlitz eng an die
+Wand des Zylinders an; dafür hat sich aber jetzt an der ebenen Außen-
+wand der Wanne eine Trennungsfläche gebildet (eine erste Andeutung
+dieser Erscheinung ist bereits in 11 zu sehen). Da in der sich er-
+weiternden Durchflußöffnung die Geschwindigkeit abnehmen muß und
+daher der Druck steigt*), sind die Bedingungen für ein Ablösen der
+Strömung von der Wand gegeben, so daß auch diese auffallende Er-
+scheinung in der vorgetragenen Theorie ihre Begründung erhält.
+
+    *) Es ist \ QV* + V+ p = const, auf jeder Stromlinie.
+

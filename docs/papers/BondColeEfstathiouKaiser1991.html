@@ -1,0 +1,1519 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Bond, Cole, Efstathiou, and Kaiser's 1991 excursion-set theory.">
+  <title>Excursion Set Mass Functions for Hierarchical Gaussian Fluctuations — The Logical Anatomy of Bond et al. 1991</title>
+  <link rel="stylesheet" href="paper.css?v=20260823density">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 025</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Cosmological structure formation</p>
+      <h1>Excursion Set Mass Functions for Hierarchical Gaussian Fluctuations</h1>
+      <p class="subtitle">
+        The logical anatomy of Gaussian smoothing histories, absorbing-barrier
+        first crossings, filter-dependent spectra, simulation calibration,
+        conditional merger histories, and the limits of halo interpretation
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> J. R. Bond, S. Cole, G. Efstathiou, and N. Kaiser</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.BondColeEfstathiouKaiser1991</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">First upcrossings of a sharp-k Markov trajectory repair the cloud-in-cloud mass deficit and reproduce a normalized Press–Schechter spectrum, while general filters, halo identification, merger histories, and physical interpretation retain their numerical, calibrated, or restricted status</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">7 routes · 23 semantic claims · 39 formal countermodels · 3 filters · 2 epochs · 1 complete qualified result</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization separates seven routes in the 1991
+          excursion-set argument. A hierarchical background is modeled by a
+          homogeneous and isotropic Gaussian initial density field, uniquely
+          specified by its power spectrum and smoothed along a continuous
+          resolution history containing the selected scale.
+          Linear growth is encoded by a moving collapse threshold imported from
+          a spherical model. Filter scale is mapped to mass through a calibration,
+          and threshold excursions are interpreted as virialized mass; ordinary
+          one-scale thresholding is acknowledged to suffer from cloud-in-cloud
+          miscounting. For a sharp k-space filter, independent Gaussian mode
+          additions support Markov prediction. The continuum Gaussian path,
+          absorbing barrier, law-preserving reflection, and Langevin description
+          remain separately scoped inputs; finite band controls alone do not
+          construct a Brownian first-passage process. The actual reflected
+          density solution supplies the selected diffusion calculation.
+          Prior crossings restore the missing half of the raw Gaussian tail,
+          normalize the collapsed fraction, and yield the differential
+          Press–Schechter mass spectrum. Gaussian and real-space top-hat filters
+          are treated through correlated histories whose surviving past need
+          not be captured by the current field. This is not nonexistence of
+          every one-time kernel or PDE. The paper uses trajectory ensembles,
+          crossing bounds, and numerical spectra, with filter-dependent shifts between
+          high- and low-mass abundance. N-body comparisons then preserve a
+          deliberately mixed verdict: reasonable mean massive-halo agreement,
+          poor low-mass particle identification, limited dynamic range,
+          insufficient rare-object statistics, and no decisive filter choice.
+          A two-barrier route provides conditional histories, a constrained mass
+          function, biased massive progenitors, and a reported simulation
+          comparison. The final result retains the solution of cloud-in-cloud
+          counting but not a unique field-scale-to-halo calibration, notes local
+          filter failure at halo edges and low mass, limits confidence to a
+          high-mass statistical estimate, and requires additional dissipative
+          physics for galaxies.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement,
+        dependency, equation-level paraphrase, and epistemic qualifier in this
+        edition is taken only from <code>BondColeEfstathiouKaiser1991.lean</code>,
+        <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. No explicit
+        formula is imported from outside those files: equation (3.9) is
+        displayed below because the Lean semantics now encode its physical
+        domain, actual derivative realization, positive abundance, and separate
+        literal expressions. A source transcription is not asserted true by
+        being preserved.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#gaussian-setup">2 · Gaussian setup</a>
+      <a href="#sharp-k-route">3 · Sharp-k crossing</a>
+      <a href="#actual-sharp-k-density">Actual density and mass conventions</a>
+      <a href="#actual-conditional-histories">Actual conditional histories</a>
+      <a href="#actual-first-passage">Actual first-passage measures</a>
+      <a href="#actual-crossing-rates">Actual crossing counts and rates</a>
+      <a href="#actual-gaussian-crossing-rates">Actual Gaussian gradients and rates</a>
+      <a href="#actual-survivor-histories">Actual survivor-conditioned histories</a>
+      <a href="#general-filters">4 · General filters</a>
+      <a href="#simulation">5 · N-body comparison</a>
+      <a href="#merger-bias">6 · Merger and bias</a>
+      <a href="#scope-synthesis">7 · Scope and synthesis</a>
+      <a href="#shared-semantics">8 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>One statistical construction branches into exact, numerical, empirical, and conditional routes</h2>
+        </div>
+
+        <p class="lead dropcap">
+          The formal paper is not a single uninterrupted derivation. Its common
+          foundation is a Gaussian hierarchy plus a calibrated interpretation of
+          threshold crossings as collapsed mass. From there the sharp-k and
+          general-filter calculations separate. Their outputs meet again in the
+          simulation comparison, whereas the merger-and-bias route depends only
+          on the sharp-k result. A scope route records what none of those successes
+          establishes. The final theorem assembles these outputs without raising
+          the epistemic status of any one of them.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy">
+            <strong>Gaussian threshold construction</strong>
+            <span>hierarchical Gaussian field · smoothing hierarchy · moving collapse threshold · calibrated scale-to-mass interpretation</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-columns">
+            <div class="route-node primary">
+              <strong>Exact sharp-k first passage</strong>
+              <span>independent modes · Markov walk · absorbing barrier · reflection · normalized first-crossing spectrum</span>
+            </div>
+            <div class="route-node mode">
+              <strong>Correlated-filter numerics</strong>
+              <span>Gaussian and top-hat histories · non-Markov memory · crossing bounds · numerical spectra</span>
+            </div>
+          </div>
+          <div class="route-independent">
+            <div class="route-columns">
+              <div class="route-node extension">
+                <strong>N-body assessment</strong>
+                <span>consumes both spectrum routes · mean agreement · particle-level failure · limited selection power</span>
+              </div>
+              <div class="route-node extension">
+                <strong>Two-barrier history</strong>
+                <span>depends on sharp-k · conditional crossings · constrained mass · biased progenitors</span>
+              </div>
+            </div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary">
+            <strong>Qualified complete assessment</strong>
+            <span>explicit low-mass, calibration, edge, rare-object, and galaxy-physics limitations retained</span>
+          </div>
+          <figcaption id="route-caption">
+            Figure 1. The seven source-mapped routes. The scope route depends on
+            the sharp-k, general-filter, and simulation results; the complete
+            route combines setup, both spectra, simulation, merger/bias, and
+            scope. The shared-abundance realization is an additional output of
+            the sharp-k route rather than an eighth route.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>What remains explicit</th></tr></thead>
+          <tbody>
+            <tr><td>Gaussian hierarchy and threshold-to-mass map</td><td><span class="status interpretation">physical principle + interpretation</span></td><td>Background model, spherical-collapse threshold, calibration, and virialized-mass reading are premises.</td></tr>
+            <tr><td>Sharp-k first crossing</td><td><span class="status paper-derivation">paper calculation</span></td><td>The reflection, diffusion, Langevin, and first-passage outputs are supplied as one calculation hypothesis.</td></tr>
+            <tr><td>General filters</td><td><span class="status approximation">controlled approximation</span></td><td>Exact analytic crossing laws are unavailable; ensembles and spectra are numerical.</td></tr>
+            <tr><td>N-body comparison</td><td><span class="status interpretation">evidence + interpretation</span></td><td>Dynamic range and rare-object statistics are limited; no filter is selected decisively.</td></tr>
+            <tr><td>Two-barrier merger and bias</td><td><span class="status approximation">controlled calculation</span></td><td>Sharp-k conditional crossing is calculated; general-filter histories remain numerical.</td></tr>
+            <tr><td>Physical scope</td><td><span class="status open">open obligation</span></td><td>Halo calibration, low mass, halo edges, and dissipative galaxy physics remain outside the solved counting problem.</td></tr>
+            <tr><td>Complete result</td><td><span class="status deduction">Lean-checked assembly</span></td><td>The conclusion inherits every numerical, interpretive, and open-scope ancestor.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="gaussian-setup">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>The excursion set begins with two different ingredients: a Gaussian hierarchy and a physical mass interpretation</h2>
+        </div>
+
+        <p class="lead">
+          The statistical setup selects a world and background described by
+          hierarchical gravitational instability. Its initial density field is
+          Gaussian, homogeneous, isotropic, and uniquely specified by a power
+          spectrum. The selected scale belongs to one continuous resolution
+          history. Sharp-k, Gaussian, and real-space top-hat filters smooth the
+          field along that history, while sharp-k variance parameterizes it.
+          Linear growth is represented by moving the collapse threshold with
+          epoch. The threshold itself is imported from a spherical-collapse
+          model rather than derived inside the route.
+        </p>
+
+        <div class="equation" id="eq-hierarchy">
+          hierarchical background + Gaussian homogeneous field + power spectrum
+          <br>
+          + selected scale in a continuous resolution history
+          <br>
+          + three filter smoothings along it + sharp-k variance as resolution
+          <br>
+          + moving spherical threshold
+          <br>
+          ⇒ Gaussian hierarchy setup.
+          <span class="condition">the complete statistical premise, not yet a halo mass function</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>
+          A second premise performs the physical interpretation. Filter scale is
+          mapped to mass through a selected calibration; a threshold excursion is
+          read as virialized mass; and raw thresholding is explicitly said to
+          miscount nested clouds. This distinction matters: Gaussian field
+          statistics alone do not identify a filter scale with a halo.
+        </p>
+
+        <div class="equation" id="eq-threshold-map">
+          calibrated filter scale → mass
+          &nbsp;+&nbsp;
+          threshold excursion → virialized mass
+          &nbsp;+&nbsp;
+          raw cloud-in-cloud miscount
+          <br>
+          ⇒ threshold–mass interpretation setup.
+          <span class="condition">a paper-local interpretive premise, separate from the Gaussian statistics</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Excursion-set setup theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The Gaussian hierarchy and the threshold–mass interpretation jointly establish the complete excursion-set setup; the theorem performs only this conjunction.</p>
+          <span class="source-anchor"><code>gaussian_hierarchy_and_threshold_mapping_establish_excursion_setup</code> · Astrophysical Journal pp. 440–443</span>
+        </div>
+
+        <div class="logic-note warning">
+          <h3>A scale is not yet a hierarchy</h3>
+          <p>
+            <code>gaussian_hierarchy_retains_continuous_resolution_history</code>
+            exposes the selected scale, the shared continuous resolution
+            history, all three smoothing relations, and the sharp-k variance
+            parameterization retained by the setup. The countermodel
+            <code>one_smoothed_scale_does_not_supply_a_continuous_resolution_history</code>
+            prevents a one-scale field from silently standing in for that
+            trajectory-level premise.
+          </p>
+        </div>
+      </section>
+
+      <section id="sharp-k-route">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>Independent sharp-k increments turn cloud accounting into an exact first-passage problem</h2>
+        </div>
+
+        <p class="lead">
+          The special sharp-k setup adds independent Gaussian modes as resolution
+          changes along the selected resolution history. The selected
+          smoothed-density trajectory under that same history is therefore a
+          Markov Brownian walk, and an absorbing barrier is placed at the
+          collapse threshold. These assumptions—not generic Gaussianity by
+          itself—make the local diffusion and reflection treatment available.
+        </p>
+
+        <div class="equation" id="eq-sharp-k">
+          established excursion setup + independent sharp-k mode additions
+          <br>
+          + trajectory under the filter along that history
+          <br>
+          + Markov Brownian history + absorbing barrier
+          <br>
+          ⇒ reflection pairing, absorbing-boundary diffusion solution,
+          and an equivalent Langevin walk.
+          <span class="condition">the sharp-k first-passage setup and the first three outputs of its supplied calculation</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>
+          The same calculation counts the raw one-point Gaussian tail and computes
+          the first-upcrossing rate. First crossing remembers whether a trajectory
+          crossed earlier, so it corrects the cloud-in-cloud omission. In the Lean
+          semantics this accounting doubles the raw tail, normalizes the collapsed
+          mass fraction, produces a calibrated differential mass spectrum, and
+          identifies that spectrum with the Press–Schechter formula. The stronger
+          sharp-k result also retains the selected real-valued equation-(3.9)
+          readout attached to this field, filter, threshold, completed fraction,
+          scale, spectrum, calibration, and resolution history.
+        </p>
+
+        <div class="equation" id="eq-tail-accounting">
+          raw Gaussian tail
+          &nbsp;→&nbsp;
+          first upcrossing with prior-crossing accounting
+          &nbsp;→&nbsp;
+          doubled raw tail
+          <br>
+          → normalized collapsed fraction
+          &nbsp;→&nbsp;
+          calibrated differential Press–Schechter spectrum.
+          <span class="condition">the missing half is supplied by crossing history, not by an arbitrary normalization step</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="equation" id="eq-three-nine">
+          Positive reflection-derived differential mass abundance:<br>
+          A(M)=-(1/Omega) dOmega_v(M)/dlnM = (dlnLambda/dlnM)(Lambda/2)[partial Pi/partial F]_(F=-infinity)^(F=f_v)<br>
+          = -(1/sqrt(2 pi))(f_v/sqrt(Lambda)) exp[-f_v^2/(2 Lambda)] dlnLambda/dlnM.<br>
+          M&gt;0; Omega&gt;0; f_v&gt;0; Lambda&gt;0; dlnLambda/dlnM&lt;0.
+        </div>
+
+        <div class="equation" id="eq-three-nine-printed">
+          Literal final expression printed in (3.9):<br>
+          L(M)=-(1/sqrt(2 pi))(f_v^2/sqrt(Lambda)) exp[-f_v/(2 Lambda)] dlnLambda/dlnM.<br>
+          L(M) is recorded separately, not asserted equal to the positive abundance.
+        </div>
+        <p>
+          <code>GaussianPressSchechterFormAt</code> keeps the prefactor linear
+          in the barrier and the exponent quadratic.
+          <code>LiterallyPrintedEquationThreeNineGaussianAt</code> separately
+          records the opposite placement of the square on the original page.
+          It is not asserted equal to the positive abundance. The nonunit-barrier
+          control now has an actual varying mass-variance curve and the actual
+          negative boundary derivative. It also rejects the hybrid that squares
+          the barrier in both places. The printed negative boundary factor is
+          preserved separately below as a signed cumulative derivative.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Sharp-k mass-spectrum theorem</span><span class="status paper-derivation">exact route, Lean checked</span></div>
+          <p>Given the sharp-k setup and its calculation, the stronger theorem retains the route, raw tail, prior-crossing accounting, factor-of-two correction, mass normalization, differential spectrum, and Press–Schechter identification. The positive formula and literal equation-(3.9) expressions are separate. The actual density realization strengthens the source-atom contract: the signed printed boundary term cannot equal positive abundance on the hierarchical branch. The intermediate theorem <code>sharp_k_setup_retains_continuous_resolution_history</code> retains the resolution hierarchy as an explicit source commitment.</p>
+          <span class="source-anchor"><code>sharp_k_absorbing_barrier_establishes_normalized_mass_spectrum_with_equation_three_nine</code> · <code>sharp_k_absorbing_barrier_establishes_normalized_mass_spectrum</code> · Astrophysical Journal pp. 445–446</span>
+        </div>
+
+        <div class="logic-note warning">
+          <h3>Why the raw tail is not enough</h3>
+          <p>
+            The actual Gaussian histories in
+            <code>identical_gaussian_marginals_and_markov_prediction_do_not_fix_first_crossing_probability</code>
+            have matching one-point laws and Markov prediction but different
+            first-crossing probabilities. The older arbitrary-tail/count test
+            is retained only as assigned bookkeeping, not as a Gaussian-law
+            fidelity guarantee.
+          </p>
+          <p>
+            The finite witness
+            <code>named_sharp_k_spectrum_does_not_supply_equation_three_nine</code>
+            also blocks a spectrum with the right name from standing in for the
+            printed equation: its normalized derivative is nonzero while its
+            absorbing-barrier derivative form vanishes.
+          </p>
+        </div>
+      </section>
+
+      <section id="actual-sharp-k-density">
+        <h2>Actual density, boundary flux, and mass conventions</h2>
+        <p>
+          The sharp-k density is now an explicit Gaussian image solution.
+          Its field and variance derivatives, Gaussian integral, and boundary
+          limits are checked for the same function. The older table with zero
+          derivative readouts is proved impossible to realize by that density.
+          Its arithmetic satisfiability is no longer a physical nonvacuity claim.
+        </p>
+        <div class="equation" id="eq-sharp-k-actual-density">
+          V=Lambda&gt;0; b=f_v&gt;0; phi_V(x)=exp[-x^2/(2V)]/sqrt(2 pi V).<br>
+          H(b,V,x)=phi_V(x)-phi_V(2b-x).<br>
+          K(b,V,x)=H(b,V,x) for x&lt;b; K(b,V,x)=0 for x&gt;=b.<br>
+          K&gt;=0; K(b,V,b)=0; partial_V K=(1/2) partial_x^2 K for x&lt;b.<br>
+          H(b,V,2b-x)=-H(b,V,x); the unrestricted reflection extension is not a global nonnegative density.
+        </div>
+
+        <div class="equation" id="eq-sharp-k-survival-integral">
+          Q_b(V)=N(0,V)([b,infinity)).<br>
+          Integral_(x&lt;b) K(b,V,x) dx=1-2 Q_b(V).<br>
+          Density derivatives and this integral are computed from the same K, not independently assigned numbers.<br>
+          Identifying K with a path family's killed law remains a separate realization obligation.
+        </div>
+
+        <div class="equation" id="eq-sharp-k-one-sided-flux">
+          D_-K(b,V,b)=-2b phi_V(b)/V&lt;0; D_+K(b,V,b)=0.<br>
+          lim_(x-&gt;-infinity) partial_x H(b,V,x)=0.<br>
+          K is not two-sided differentiable at b; Lean's totalized deriv K(b) is zero.<br>
+          The physical boundary flux uses derivWithin K (-infinity,b] b, not that totalized two-sided derivative.
+        </div>
+
+        <p>
+          Mass differentiation retains the actual mass-variance curve.
+          The first-passage probability and the cumulative halo-mass assignment
+          are separate objects. Reflection and a precise Gaussian-tail
+          derivative calculation give the probability derivative; the halo
+          interpretation requires an additional nearby identification.
+        </p>
+        <div class="equation" id="eq-sharp-k-mass-chain">
+          M&gt;0; V(M)&gt;0; ell=(M/V(M)) V'(M)&lt;0; the variance slope is an actual derivative.<br>
+          C(M)=P{there exists r in [0,V(M)] with F_r&gt;=b}.<br>
+          Use one normalized path law, actual Gaussian marginals, and law-preserving first-hit reflections at nearby variances.<br>
+          Explicit Gaussian calculus input: Q_b'(V)=phi_V(b) b/(2V).<br>
+          M C'(M)=ell b phi_V(b)&lt;0; A(M)=-M C'(M)=-ell b phi_V(b)&gt;0.<br>
+          A(M)=ell (V/2) D_-K(b,V,b).<br>
+          Only an explicit nearby identification Omega_v=Omega C, with Omega&gt;0, transports these to halo mass.
+        </div>
+
+        <div class="equation" id="eq-three-nine-boundary-printed">
+          Literal boundary expression printed in (3.9):<br>
+          B(M)=(dlnLambda/dlnM)(-Lambda/2)[partial Pi/partial F]_(F=-infinity)^(F=f_v).<br>
+          With the actual reflected derivative, B(M)=M C'(M)=-A(M), not positive abundance.<br>
+          The negative variance factor is preserved as printed, not silently changed in the transcription.
+        </div>
+
+        <div class="equation" id="eq-three-eight-printed">
+          Literal (3.8) keeps an inner log-mass derivative and an additional variance slope:<br>
+          S(M)=1-C(M); L8(M)=-ell dS(M)/dlnM=-ell A(M).<br>
+          For a realized killed density, S is its surviving-density integral.<br>
+          The extra factor is not generally one; this expression is not silently identified with A(M).
+        </div>
+
+        <div class="equation" id="eq-sharp-k-nonunit-mass-control">
+          Actual calibration: V(M)=M^(-2); at M=1, V=1, b=2, ell=-2.<br>
+          Let w=exp(-2)/sqrt(2 pi)&gt;0.<br>
+          D_-K=-4w; positive boundary abundance A=4w; literal boundary expression B=-4w.<br>
+          The extra-slope expression is 8w; the literal final Gaussian expression is 8 exp(-1)/sqrt(2 pi).<br>
+          Neither literal expression equals A; the unit slope ell=-1 would hide the extra-slope error.
+        </div>
+
+        <div class="equation" id="eq-sharp-k-zero-variance">
+          GaussianLaw(0,0)=Dirac(0), whereas gaussianPDFReal 0 0 is the zero function.<br>
+          The zero density defines the zero measure, not Dirac(0).<br>
+          The initial singular law must not be replaced by the positive-variance density formula at V=0.
+        </div>
+
+        <p>
+          <code>actual_reflection_and_calibration_supply_the_mass_spectrum_formula_table</code>
+          builds the readout from the actual crossing event.
+          <code>RealizesMassSpectrumDensityAt</code> checks the variance
+          derivative, left boundary derivative, and zero lower-end limit.
+          The two typography tests now retain this realization. Four older
+          scalar-only tests are retired from the physical fidelity matrix;
+          seven new tests cover actual diffusion, unbound readouts, one-sided
+          flux, signed mass, calibration, the extra slope, and singular initial data.
+          This does not construct the full cosmological Fourier field or
+          derive a halo catalog.
+        </p>
+        <p class="source-anchor">Original journal pp. 445-446, equations (3.1), (3.5), and (3.7)-(3.9); the differing literal expressions are preserved alongside the derived conventions.</p>
+      </section>
+
+      <section id="actual-conditional-histories">
+        <div class="section-heading">
+          <p class="section-number">Conditional-law refinement</p>
+          <h2>Actual Gaussian laws distinguish sharp-k prediction from Gaussian-filter memory</h2>
+        </div>
+        <p>
+          <code>GaussianResolutionHistory</code> now retains an actual initial
+          measure, observed field, variance function, baseline, and ordered
+          resolution domain. <code>SharpKBandPreparationAt</code> requires
+          measurable fields and Gaussian increments independent of the whole
+          observed past. It does not contain a Markov conclusion. The shared
+          framework derives that conclusion for all integrable measurable queries.
+          Resolution order is not physical cosmic time.
+        </p>
+        <div class="equation" id="eq-actual-sharp-k-conditioning">
+          H_s = sigma(F_r: r observed, r &lt;= s).<br>
+          Delta F = F_t-F_s; Law(Delta F | H_s) = N(0,Lambda_t-Lambda_s) almost surely.<br>
+          E[q(F_t) | H_s] = integral q(F_s+x) dN(0,Lambda_t-Lambda_s)(x).<br>
+          Every measurable integrable query q; normalized initial law; Gaussian bands independent of the whole past.<br>
+          Finite band realizations do not supply continuous paths or an absorbing-barrier first-passage theorem.
+        </div>
+        <p>
+          <code>actual_independent_gaussian_bands_realize_sharp_k_preparation</code>
+          constructs this preparation for arbitrarily many finite independent
+          Gaussian bands, with individually selected nonnegative variances.
+          A positive band yields <code>NonvacuousMarkovOn</code>.
+          <code>RealizesIncrementReadoutAt</code> also ties the older equation-(3.3)
+          scalar readout to actual means and covariances; the source increment
+          formula is then derived from the Gaussian preparation.
+        </p>
+        <div class="equation" id="eq-sharp-k-stochastic-closure">
+          Z0,Z1,Z2 are independent N(0,1); S_n=sum_(j&lt;n) Zj, n=0,1,2,3.<br>
+          The actual full-history process has nonvacuous Markov predictions.<br>
+          S_2(0,0,0)=S_2(0,0,1)=0; S_3(0,0,0)=0; S_3(0,0,1)=1.<br>
+          Markov prediction does not imply pointwise deterministic state closure.
+        </div>
+        <p>
+          A different finite realization keeps two initial bands fixed and
+          changes their Gaussian-window weights. Its exact one-point Gaussian
+          laws do not determine conditional predictions from the full history.
+          The displayed residual is past-measurable, independent of the entire
+          present scalar state, and has positive actual variance.
+        </p>
+        <div class="equation" id="eq-actual-gaussian-filter-history">
+          W(k,R)=exp(-k^2 R^2/2); R^2=-2 log(a); 0&lt;a&lt;=1; selected k^2=1,2.<br>
+          Z0,Z1 are independent N(0,1); F(a)=a Z0+a^2 Z1; Law(F(a))=N(0,a^2+a^4).<br>
+          F(1)=-8 F(1/4)+6 F(1/2).<br>
+          r=F(1)-(12/5)F(1/2)=-(1/5)Z0+(2/5)Z1; Var(r)=1/5.<br>
+          r is independent of F(1/2) but known from the observed past.<br>
+          This finite Gaussian-filter history is not Markov.
+        </div>
+        <p>
+          <code>gaussian_filtered_one_point_laws_do_not_make_the_history_markov</code>
+          proves the obstruction using the shared residual criterion.
+          This is a nondegenerate two-band logical control, not a numerical
+          example asserted by the original authors or a theorem about every
+          possible Gaussian-window spectrum. It makes the distinction behind
+          footnote 5 explicit: an unrestricted one-point law cannot stand in
+          for the law of trajectories that have avoided a barrier.
+        </p>
+        <p class="source-anchor">
+          Source pp. 441, 445-449, equations (2.1), (3.2)-(3.3), and footnote 5.
+          Continuum field construction, continuous-path first passage,
+          reflection, and the field-to-halo correspondence remain separate inputs.
+        </p>
+      </section>
+
+      <section id="actual-first-passage">
+        <div class="section-head">
+          <span class="section-number">03B</span>
+          <h2>First crossing retains the whole trajectory and the lost survival mass</h2>
+        </div>
+        <p>
+          <code>crossedBy</code> is an existential event over earlier selected
+          scales, whereas <code>survivedThrough</code> requires every earlier
+          value to remain below the barrier. <code>survivingLaw</code> first
+          restricts the actual initial ensemble to surviving paths and then
+          pushes it forward to the current field. A later downcrossing cannot
+          remove an earlier crossing from the absorbed population.
+        </p>
+        <div class="equation" id="eq-actual-surviving-path-law">
+          C_t={omega: exists s in D with s&lt;=t and F_s(omega)&gt;=b}; S_t=C_t^c.<br>
+          mu_t(A)=P(S_t intersect {omega: F_t(omega) in A}).<br>
+          mu_t(R)=P(S_t); P(C_t)=1-P(S_t).<br>
+          P(C_t)=P(F_t&gt;=b)+P(C_t and F_t&lt;b).<br>
+          Measurable crossing event and current readout; P is a probability law.
+        </div>
+        <p>
+          Countable observation domains give measurable crossing events from
+          measurable field observations. For continuous resolution, crossing-event
+          measurability remains an explicit mathematical premise. The surviving
+          measure is not normalized after absorption. Its actual density integral
+          supplies the selected equation-(3.7) readout.
+        </p>
+        <p>
+          <code>ReflectsAfterFirstHitAt</code> records the first-hit value, the
+          absence of earlier hits, and the actual path transformation. The
+          separate law-preservation hypothesis is indispensable. A nondegenerate
+          Gaussian endpoint has no barrier atom, which permits the strict and
+          non-strict endpoint tails to be identified in the final probability.
+        </p>
+        <div class="equation" id="eq-law-preserving-first-hit-reflection">
+          tau is the actual first hit of b; F_tau=b and F_s&lt;b before tau.<br>
+          For a crossed path: F_s(R omega)=F_s(omega) up to tau, and 2b-F_s(omega) thereafter.<br>
+          Uncrossed paths are unchanged through t; these identities hold P-almost surely.<br>
+          R preserves P =&gt; P(C_t and F_t&lt;b)=P(F_t&gt;b).<br>
+          With F_t~N(0,Lambda), Lambda&gt;0: P(C_t)=2 P(F_t&gt;=b).
+        </div>
+        <p>
+          The new Gaussian comparison is a constructed logical control, not a
+          numerical result attributed to the authors. Both histories have
+          genuine fluctuating observations and satisfy the shared full-history
+          Markov contract on the selected three-point grid. Their one-point laws
+          agree at every observed scale, but their absorbed probabilities differ.
+        </p>
+        <div class="equation" id="eq-first-crossing-gaussian-comparison">
+          Z0,Z1 independent N(0,1); observed indices n=0,1,2; barrier b=1.<br>
+          X=(0,Z0,Z0+Z1); Y=(0,Z0,sqrt(2) Z0).<br>
+          Law(X_n)=Law(Y_n)=N(0,n); both histories have nonvacuous Markov prediction.<br>
+          P(C_2^Y)=P(Y_2&gt;=1)=P(X_2&gt;=1)&lt;P(C_2^X).<br>
+          2&lt;Z0&lt;3 and -4&lt;Z1&lt;-3 has positive probability: X crossed at 1 and returned below 1 at 2.
+        </div>
+        <p>
+          The coherent history's surviving law is the Gaussian endpoint law
+          restricted below the barrier. It has positive absorption, so it is not
+          a normalized conditional distribution. This actual killed measure
+          assigns zero mass at or above the barrier without forcing the selected
+          density representative to vanish at the boundary. The absorbing
+          boundary in the diffusion calculation is therefore additional content.
+        </p>
+        <div class="equation" id="eq-killed-density-and-diffusion">
+          mu_Lambda=(Lebesgue restricted to F&lt;b) with density p(Lambda,F).<br>
+          Integral_(F&lt;b) p(Lambda,F) dF=P(S_Lambda); no normalization by P(S_Lambda).<br>
+          The same killed-law family is realized for Lambda in a neighborhood of the selected variance.<br>
+          HasDerivAt bindings retain actual partial_Lambda p and partial_F^2 p.<br>
+          partial_Lambda p=(1/2) partial_F^2 p and p(Lambda,b)=0 remain explicit calculation inputs.<br>
+          The killed law is not generally a probability law; the measure does not determine the density value at b.
+        </div>
+        <p>
+          <code>RealizesDiffusionReadoutAt</code> identifies the stored derivative
+          values with derivatives of one density family.
+          <code>RealizesKilledDensityFamilyOn</code> ties nearby variance slices
+          to the same actual surviving paths. Together with the original
+          reflection, Gaussian-image, increment, and Langevin calculation inputs,
+          the formalization derives the existing selected first-passage source
+          contract without assigning the absorbed and returned fractions by hand.
+        </p>
+        <p class="source-anchor">
+          Source pp. 445-447, Fig. 4 and equations (3.1), (3.5), and (3.7).
+          Continuous Gaussian-path construction, law-preserving reflection,
+          diffusion calculations, and the field-to-halo interpretation remain
+          explicit mathematical or physical inputs. Finite sampled histories do
+          not themselves establish the continuum first-passage formula.
+        </p>
+      </section>
+
+      <section id="actual-crossing-rates">
+        <div class="section-head">
+          <span class="section-number">03C</span>
+          <h2>Crossing counts, point measures, and ensemble rates are distinct</h2>
+        </div>
+        <p>
+          <code>SampledCrossings</code> counts actual below-to-above and
+          above-to-below transitions. Its first flag remembers all earlier
+          sampled observations. The source's rate bound uses a separate
+          increment inequality, not differentiation of a cumulative inequality.
+        </p>
+        <div class="equation" id="eq-actual-sampled-crossing-counts">
+          u_n=1{F_n&lt;b&lt;=F_(n+1)}; d_n=1{F_(n+1)&lt;b&lt;=F_n}; N_up(n)=sum_(j&lt;n) u_j; N_down(n)=sum_(j&lt;n) d_j.<br>
+          I_n=1{exists j&lt;=n: F_j&gt;=b}; F_0&lt;b.<br>
+          N_up(n)-N_down(n)=1{F_n&gt;=b}; N_up(n)&gt;=I_n&gt;=N_up(n)-N_down(n).<br>
+          For m&lt;=n: I_n-I_m&lt;=N_up(n)-N_up(m).<br>
+          These are sampled counts; continuous crossing completeness is not assumed.
+        </div>
+        <p>
+          <code>upTimes</code> and <code>downTimes</code> instead select actual
+          continuous-parameter roots with derivative witnesses.
+          <code>noEarlierUp</code> uses strictly earlier events, as in the
+          pre-event count in equation (3.19). Including the current crossing
+          in that exclusion would erase every first event.
+        </p>
+        <div class="equation" id="eq-transverse-crossing-measures">
+          U={t&gt;0: F(t)=b and HasDerivAt F v t for some v&gt;0}; D uses v&lt;0.<br>
+          I={t in U: no s in U with s&lt;t}.<br>
+          nu_up=count restricted to U; nu_down=count restricted to D; nu_first=count restricted to I.<br>
+          If tau is in I, nu_first=delta_tau; this nonzero point measure has no Lebesgue density.<br>
+          Smooth transverse regime: F(0)&lt;b, continuous on t&gt;=0, and every positive barrier root has nonzero derivative.
+        </div>
+        <p>
+          <code>meanMeasure</code> averages the random counting measure under
+          the initial law. <code>RealizesMeanIntensity</code> binds a rate
+          function to this actual measure. The checked inequality is first
+          almost everywhere; <code>RealizesRateReadoutAt</code> reaches the
+          selected scalar source contract only with the stated continuity.
+        </p>
+        <div class="equation" id="eq-ensemble-crossing-intensity-bound">
+          M_i(A)=E_P[nu_i(A)] for measurable random crossing measures.<br>
+          nu_first&lt;=nu_up =&gt; M_first&lt;=M_up on every measurable window.<br>
+          M_i=Lebesgue with measurable density r_i&gt;=0 =&gt; r_first&lt;=r_up almost everywhere.<br>
+          Continuity of both intensities at the selected variance gives the pointwise bound there.<br>
+          For normalized P: M_first(R)&lt;=1. Finite ensemble rates use r_net=r_up-r_down.
+        </div>
+        <p>
+          A normalized, continuously shifted cubic trajectory supplies a
+          nonzero test of all three intensity realizations. The extra upward
+          crossing is not a second first crossing, and the cumulative lower
+          bound does not become a lower bound on the first-crossing rate.
+        </p>
+        <div class="equation" id="eq-repeated-crossing-ensemble">
+          u~Uniform(0,1); F_u(t)=1+(t-u-1)(t-u-2)(t-u-3); b=1.<br>
+          Roots u+1,u+2,u+3 have slopes 2,-1,2; only u+1 is the first crossing.<br>
+          r_first=1_(1,2); r_down=1_(2,3); r_up=1_(1,2)+1_(3,4).<br>
+          At t=7/2: (r_first,r_up,r_down)=(0,1,0); at t=5/2: r_net=-1.<br>
+          Every path u&gt;=0 retains the cumulative count bounds; this is a constructed control, not a cosmological Gaussian field.
+        </div>
+        <div class="equation" id="eq-crossing-limit-and-representative-scope">
+          For u=0, samples t=0,5/2 see no crossing, but nu_first((0,5/2])=1.<br>
+          For u=0 at t=2: F_0(2)=b while N_up-N_down=0 with the endpoint included.<br>
+          Replacing r_first(7/2) by 2 leaves M_first unchanged but violates the selected pointwise bound.<br>
+          Up_n=n+c and Down_n=n both diverge; their regulated difference has limit c.<br>
+          The sharp-k singular limit needs a separate cancellation input; smooth transverse crossings do not construct it.
+        </div>
+        <p class="source-anchor">
+          Source pp. 448-449, the count and increment inequalities,
+          equations (3.12)-(3.13), the endpoint convention in (3.17), and
+          the strictly earlier history in (3.19). The original sharp-k limit
+          uses a one-sided derivative and divergent up/down rates.
+          The next section binds the Gaussian field-gradient integration
+          and coherence formulas to actual measures and derivatives, with
+          their calculation inputs and printed sign conventions explicit.
+          None of them is supplied by the cubic control alone.
+        </p>
+      </section>
+
+
+      <section id="actual-gaussian-crossing-rates">
+        <div class="section-head">
+          <span class="section-number">03D</span>
+          <h2>Gaussian rates require a common field, derivative, and crossing calculation</h2>
+        </div>
+        <p>
+          <code>RealizesContinuousCountReadoutAt</code> equates finite integer
+          readouts with actual counting measures. It cannot turn an infinite
+          count into a natural number by truncation.
+          <code>ResolvesContinuousCrossingsOn</code> states precisely what a
+          sampling mesh must resolve. The cubic control supplies such a mesh;
+          its coarse two-endpoint observation still misses a first crossing.
+        </p>
+        <div class="equation" id="eq-continuous-count-realization">
+          Finite readouts: N_i in Nat and N_i=nu_i((0,Lambda]) for i=up,down,first; latestField=F(Lambda).<br>
+          N_net=N_up-N_down; N_first is 0 or 1; N_first=0 iff N_up=0.<br>
+          A resolving mesh starts at 0, increases strictly, and equates each interval's actual up/down measure with its sampled transition flag.<br>
+          With F(0)&lt;b and this resolving mesh, the continuous readouts inherit the sampled count contracts.<br>
+          Cubic control at shift 0: t_n=4n/5, n=0,...,5 gives (N_up,N_down,N_first)=(2,1,1) at Lambda=4.
+        </div>
+        <p>
+          Continuity itself is now a property of the resolution field:
+          a field supported only at resolution 1 and the linear field agree
+          at 0 and 1, but only the linear field is continuous on nonnegative
+          resolution. A pair of unequal endpoint values is not continuity.
+        </p>
+        <p>
+          <code>GaussianGradientFieldOnPositiveResolution</code> retains all
+          finite-dimensional Gaussian laws and actual positive-resolution
+          derivatives. <code>RealizesGaussianGradientAt</code> specifies the
+          actual independent Gaussian residual. The shared initial-ensemble
+          query theorem then computes the conditional kernel, while the
+          source-specific crossing calculation remains paper-local.
+        </p>
+        <div class="equation" id="eq-actual-joint-gaussian-gradients">
+          P is normalized; every finite collection of positive-resolution field values is jointly Gaussian.<br>
+          For Lambda&gt;0: G=dF/dLambda almost surely; F~N(0,Lambda); mu&gt;0; c&gt;0.<br>
+          R=G-F/mu; R~N(0,Lambda/c^2) and R is independent of F.<br>
+          For every measurable q with q(F,G) in L1(P):<br>
+          E_P[q(F,G)|sigma(F)]=integral q(F,v) dN(F/mu,Lambda/c^2)(v) almost surely.<br>
+          This is an all-query conditional law, not an arbitrary conditional value on the null event F=b.
+        </div>
+        <div class="equation" id="eq-gaussian-rice-window-bridge">
+          rho_Lambda is the density of N(0,Lambda); U(m,s2)=integral_(v&gt;0) v dN(m,s2); D(m,s2)=integral_(v&lt;=0) (-v) dN(m,s2).<br>
+          U(m,s2)-D(m,s2)=m; r_up=rho_Lambda(b) U(b/mu,Lambda/c^2); r_down=rho_Lambda(b) D(b/mu,Lambda/c^2).<br>
+          Explicit Gaussian crossing-window calculation: E_P[nu_i(A)]=integral_A r_i(Lambda) dLambda for every measurable A, i=up,down.<br>
+          The field, derivative, path regularity, probability law, and measurable random measures are the same throughout.<br>
+          A separate realized first intensity and selected continuity give r_first&lt;=r_up at the selected variance.<br>
+          Gaussian laws alone do not discharge this crossing-window calculation.
+        </div>
+        <p>
+          The lower half-moment integration and the crossing-window identity
+          are separately named mathematical inputs. The remaining deductions
+          bind their output to the existing source rate readout.
+          <code>the_same_continuous_gaussian_ensemble_supplies_counts_rates_and_coherence</code>
+          composes counts, rates, and dispersion without switching the field
+          or initial law between conclusions.
+        </p>
+        <div class="equation" id="eq-gaussian-crossing-three-fourteen">
+          phi is the N(0,1) density; Q(x)=N(0,1)([x,infinity)); erfc(x)=2 Q(sqrt(2)x).<br>
+          Lambda,mu,c&gt;0; nu=b/sqrt(Lambda); lambda=c/mu; s=sqrt(Lambda)/c.<br>
+          Explicit half-moment calculation: D(m,s^2)=s phi(m/s)-m Q(m/s).<br>
+          r_down=phi(nu)/c [phi(lambda nu)-(lambda nu/2) erfc(lambda nu/sqrt(2))].<br>
+          r_net=phi(nu) nu/mu; r_up=r_net+r_down.<br>
+          These are the three (3.14) expressions under the stated Gaussian and integration inputs, not a closed formula for r_first.
+        </div>
+        <p>
+          Original (3.15a) visibly prints a minus sign and the following
+          residual definition prints a plus sign. Those two conventions are
+          coherent with each other. Their identification with the later
+          positive mean scale is a separate issue, exposed by actual moments
+          rather than silently corrected in transcription.
+        </p>
+        <div class="equation" id="eq-gaussian-coherence-and-printed-sign">
+          E_P[F^2]=Lambda; explicit derivative-interchange calculation: d E_P[F^2]/dLambda=2 E_P[FG].<br>
+          Hence E_P[FG]=1/2 and the positive regression scale is mu=2 Lambda.<br>
+          c^(-2)=E_P[G^2]/Lambda-(E_P[FG]/Lambda)^2.<br>
+          Literal (3.15a): mu_print^(-1)=-E_P[FG]/E_P[F^2]; printed residual DeltaG=G+F/mu_print.<br>
+          The literal minus/plus pair recovers the independent residual when mu_print^(-1)=-1/mu.<br>
+          The printed relation cannot simultaneously identify mu_print with the positive regression scale mu.
+        </div>
+        <div class="equation" id="eq-rotating-gaussian-gradient-control">
+          Z0,Z1 are independent N(0,1); t&gt;0; F_t=sqrt(t)[cos(t)Z0+sin(t)Z1].<br>
+          R_t=sqrt(t)[-sin(t)Z0+cos(t)Z1]; G_t=F_t/(2t)+R_t; F_0=0.<br>
+          F_t'=G_t; Var(F_t)=Var(R_t)=t; R_t is independent of F_t; Cov(F_t,G_t)=1/2.<br>
+          Every finite field vector is Gaussian; mu(t)=2t and c(t)=1.<br>
+          At t=1, Cov(F_1,G_1+F_1/2)=1, so this positive-scale printed residual is not independent of F_1.<br>
+          This is a constructed smooth Gaussian control, not a cosmological Fourier-window realization.
+        </div>
+        <p>
+          A joint probability law fixes its density only almost everywhere.
+          A flux evaluated on the barrier line therefore needs a specified
+          representative and its crossing-window justification. The following
+          normalized Gaussian control proves that this distinction has content.
+        </p>
+        <div class="equation" id="eq-gaussian-barrier-density-version">
+          p(x,v)=phi(x)phi(v); p_b(x,v)=2p(x,v) when x=b, and p(x,v) otherwise.<br>
+          Both are measurable nonnegative densities of the same normalized independent Gaussian joint law.<br>
+          The line x=b has joint Lebesgue measure zero.<br>
+          J(p,b)=integral_(v&gt;0) v p(b,v) dv&gt;0; J(p_b,b)=2 J(p,b)!=J(p,b).<br>
+          The modified density is not continuous at (b,0); equality of joint laws alone does not fix a barrier-slice flux.
+        </div>
+        <p>
+          The one-sided difference on original p. 449 is conditioned on the
+          current field, not the earlier field. Its exact two-time Gaussian
+          realization distinguishes the conditional predictions and retains
+          the divergent residual variance. A signed sampled-event regulator
+          has its own limit; equality with another regulated expression is
+          not inferred from matching field variance.
+        </p>
+        <div class="equation" id="eq-sharp-k-conditioning-and-regulators">
+          0&lt;h&lt;Lambda: A~N(0,Lambda-h), B~N(0,h), independent; F=A+B; V=B/h.<br>
+          Cov(F,V)=1; E[V|A]=0 while E[V|F]=F/Lambda almost surely; the conditional predictions differ.<br>
+          Var(V-F/Lambda)=1/h-1/Lambda -&gt; infinity as h -&gt; 0+.<br>
+          Q_b(t)=N(0,t)([b,infinity)); S_h=[P(up)-P(down)]/h=[Q_b(Lambda)-Q_b(Lambda-h)]/h.<br>
+          With the explicit Gaussian-tail derivative calculation: S_h -&gt; rho_Lambda(b) b/(2 Lambda).<br>
+          The canonical current-conditioned velocity expression is rho_Lambda(b) b/Lambda, unequal to this limit for b&gt;0.<br>
+          These exact two-time laws do not construct a consistent continuous Brownian path family or identify the two regulators.
+        </div>
+        <p>
+          There is also a positive first-passage route.
+          <code>ReflectedGaussianFamilyNear</code> uses actual path reflections
+          and separate law preservation at nearby resolutions. The previously
+          checked event-pairing theorem then doubles the Gaussian tail before
+          the explicit tail-calculus input is used.
+        </p>
+        <div class="equation" id="eq-reflected-gaussian-first-passage-rate">
+          For all s near Lambda&gt;0: F_s~N(0,s), C_s is the actual measurable ever-crossed event, and P is normalized.<br>
+          Actual first-hit path reflection identities hold P-almost surely; law preservation is a separate hypothesis.<br>
+          These nearby reflection hypotheses give P(C_s)=2 Q_b(s), not an assigned absorbed fraction.<br>
+          Explicit Gaussian-tail derivative calculation: Q_b'(Lambda)=rho_Lambda(b) b/(2 Lambda).<br>
+          Hence dP(C_Lambda)/dLambda=rho_Lambda(b) b/Lambda=sourceNetRate(Lambda,Lambda,b).<br>
+          This first-passage normalization does not identify the signed sampled-count limit with the absorbed-rate derivative.
+        </div>
+        <p class="source-anchor">
+          Original pp. 445-449, equations (3.12)-(3.17), with the reflection
+          construction on pp. 445-447. The Gaussian half-moment, crossing-window,
+          variance-interchange, and tail-derivative calculations are explicit
+          theorem hypotheses. This refinement does not construct the
+          cosmological Fourier-filter path law, its spectral coherence formula
+          (3.18), the full survival-history law, or the field-to-halo calibration.
+        </p>
+      </section>
+
+      <section id="actual-survivor-histories">
+        <div class="section-head">
+          <span class="section-number">03E</span>
+          <h2>Surviving histories can share a current law and still predict different crossings</h2>
+        </div>
+        <p class="lead">
+          Equation (3.10) retains all preceding barrier tests before reading the
+          next field value. Actual restricted measures now express that order;
+          normalized conditioning is a separate operation.
+        </p>
+        <div class="equation" id="eq-pre-step-survival-law">
+          P is normalized; each F_j is measurable; F_0&lt;b almost surely.<br>
+          S_before(n)={initial: F_j&lt;b for every j&lt;n}; Pi_n=(F_n)_*(P restricted to S_before(n)).<br>
+          Pi_n(A)=P(S_before(n) intersect {F_n in A}); Pi_n(Real)=P(S_before(n)).<br>
+          S_before(n+1)=S_before(n) intersect {F_n&lt;b}.<br>
+          The killed law after step n is Pi_n restricted to (-infinity,b), not automatically a normalized probability law.
+        </div>
+        <div class="equation" id="eq-positive-resolution-history-density">
+          For n&gt;=1, H_n=(F_1,...,F_n)_*P; the fixed zero-resolution baseline is excluded from this density coordinate.<br>
+          If H_n=rho_n dF_1...dF_n with measurable rho_n, then<br>
+          Pi_n(A)=integral 1{F_1&lt;b,...,F_(n-1)&lt;b,F_n in A} rho_n dF_1...dF_n.<br>
+          This is the actual joint-law restriction in (3.10); no independent marginal product is substituted.<br>
+          An arbitrary finite-band history need not possess such a nondegenerate joint density.
+        </div>
+        <p>
+          The joint-density premise is an exact equality with the history
+          pushforward, not a freely assigned density. The measure identity also
+          applies when no such density exists. In particular, a deterministic
+          zero baseline cannot be included as a nondegenerate Lebesgue-density
+          coordinate.
+        </p>
+        <div class="equation" id="eq-continuous-survivor-conditioning">
+          Under P, Z0,Z1 are independent N(0,1); F_a=a Z0+a^2 Z1 on 0&lt;=a&lt;=1.<br>
+          The resolution weight a is not cosmic time or the variance Lambda(a)=a^2+a^4.<br>
+          S={F_a&lt;1 for every a in [0,1/2]} is measurable and P(S)&gt;0; P_S=P[.|S] is normalized.<br>
+          The full past H contains all F_a with 0&lt;=a&lt;=1/2, not just a finite sample.<br>
+          F_1=-8 F_(1/4)+6 F_(1/2); full-past reconstruction is special to this two-band control.
+        </div>
+        <div class="equation" id="eq-positive-survivor-cohort-laws">
+          C=F_(1/2); R=F_1-(12/5)C; under P, (C,R) has law N(0,5/16) times N(0,1/5).<br>
+          A_low={0&lt;C&lt;1/10,-1/2&lt;R&lt;-1/4}; A_high={0&lt;C&lt;1/10,2&lt;R&lt;3}.<br>
+          Both cohorts lie in S, are H-measurable, and have strictly positive P_S probability.<br>
+          Law(C|A_low)=Law(C|A_high)=N(0,5/16) conditioned on (0,1/10).<br>
+          These are equal actual conditional distributions, not equal means or values assigned at null histories.
+        </div>
+        <p>
+          The current value and residual reconstruct both initial bands:
+          Z0=(8/5)C-R and Z1=(4/5)C+2R. Since the observed past also reconstructs
+          F_1, selecting either cohort uses past information rather than a
+          prospective outcome. Both cohorts survive every intermediate
+          resolution, not merely the selected sampling points.
+        </p>
+        <div class="equation" id="eq-opposite-survivor-crossing-outcomes">
+          E={F_1&gt;=1}; T={there exists a in [0,1] with F_a&gt;=1}.<br>
+          On A_low, F_a&lt;1 for every a in [0,1]; on A_high, F_1&gt;1.<br>
+          P(E|A_low)=P(T|A_low)=0; P(E|A_high)=P(T|A_high)=1.<br>
+          Endpoint crossing E and ever-crossed T are not identified on the whole ensemble.<br>
+          Both indicators are integrable under P_S and measurable from the full observed past.
+        </div>
+        <div class="equation" id="eq-survivor-forecast-distinction">
+          For Y=1_E and separately Y=1_T, E_PS[Y|H] and E_PS[Y|sigma(C)] are not equal almost surely.<br>
+          For Y=1_T, the two forecasts nevertheless have the same surviving-ensemble mean.<br>
+          A measurable k exists with E_PS[1_T|sigma(C)]=k(C) and 0&lt;=k(C)&lt;=1 almost surely.<br>
+          Thus a bounded current-averaged forecast exists without reproducing full-history prediction.<br>
+          This is not nonexistence of every one-time kernel or PDE.
+        </div>
+        <div class="logic-note warning">
+          <h3>Assigned probabilities are not conditional laws</h3>
+          <p>
+            The earlier tests are now named
+            <code>AssignedHistoryProbabilityContrastAt</code> and
+            <code>SingleValueFitsAssignedProbabilitiesAt</code>. They concern
+            scalar consistency only. Their old second prior value equals the
+            barrier, so that readout never realized two strictly surviving
+            histories. The accepted history-fidelity boundary now uses the
+            actual positive cohorts above. Three additional boundaries retain
+            first-passage prediction, matching ensemble means, and the existing
+            current-averaged forecast.
+          </p>
+        </div>
+        <p class="source-anchor">
+          Original p. 447, equation (3.10) and footnote 5. The cohorts are
+          constructed logical controls, not author-reported simulations or
+          the full cosmological Fourier-window process. Spectral coherence,
+          two-barrier laws, the older sharp-k scalar density/derivative witness,
+          and halo calibration remain separate semantic-audit work.
+        </p>
+      </section>
+
+      <section id="general-filters">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>Gaussian and top-hat filters retain memory, so their first crossings are numerical rather than analytic</h2>
+        </div>
+
+        <p class="lead">
+          For Gaussian and real-space top-hat filters, trajectories along the
+          same selected resolution history are correlated and non-Markov. The
+          source-specific setup rules out closing that survival calculation
+          with the sharp-k local Smoluchowski model. This is retained as a
+          premise, not a universal theorem excluding every one-time kernel or
+          local-looking equation. The sharp-k absorbing-barrier solution
+          therefore cannot simply be carried over.
+        </p>
+
+        <p>
+          The general-filter calculation generates Langevin trajectory ensembles
+          for both filters, computes upper- and lower-crossing bounds, declares
+          exact analytic first-crossing distributions unavailable, and supplies
+          numerical first-crossing spectra. Relative to the sharp-k spectrum, the
+          calculation reports fewer high-mass and more low-mass objects for each
+          general filter. It also records the spectrum’s dependence on the filter.
+        </p>
+
+        <div class="equation" id="eq-general">
+          correlated history + non-Markov trajectory + no local survival equation
+          <br>
+          ⇒ trajectory ensembles + crossing bounds + numerical first-crossing spectra,
+          <br>
+          with exact analytic distributions unavailable and abundance filter dependent.
+          <span class="condition">controlled numerical route for Gaussian and real-space top-hat filters</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>General-filter assessment theorem</span><span class="status approximation">controlled numerical result</span></div>
+          <p>The packaged theorem retains the full applicable route, analytic unavailability for both filters, both numerical spectra, and both filter-dependence statements. The high-/low-mass comparisons remain outputs of the supplied calculation but are not repeated in this narrower result predicate.</p>
+          <span class="source-anchor"><code>correlated_filter_histories_require_numerical_first_crossings</code> · Astrophysical Journal pp. 447–449</span>
+        </div>
+
+        <div class="logic-note warning">
+          <h3>Exactness is filter local</h3>
+          <p>
+            <code>sharp_k_markov_exactness_does_not_transfer_to_general_filters</code>
+            is a formal countermodel: possessing the sharp-k Markov feature does
+            not supply the general-filter Markov feature. The complete paper thus
+            carries an exact sharp-k result alongside a controlled numerical
+            general-filter result, not one universal analytic solution.
+          </p>
+        </div>
+      </section>
+
+      <section id="simulation">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>Mean abundance can agree even when particle-by-particle halo identification fails</h2>
+        </div>
+
+        <p class="lead">
+          The empirical route selects Gaussian power-law N-body simulations and
+          friends-of-friends catalogs. The collapse threshold and mass relation
+          are calibrated against the simulation, and the sharp-k, Gaussian, and
+          top-hat excursion assignments are each compared with the catalog. Thus
+          the comparison is not independent of calibration.
+        </p>
+
+        <p>
+          Its supplied calculation says that massive sharp-k regions roughly
+          correspond to catalog halos. At low mass, particle identification is
+          poor for all three filters. Mean mass functions nevertheless fit
+          reasonably in the calibrated massive-halo regime for all three. The
+          simulation range is limited, rare-object statistics are insufficient,
+          and no filter is decisively selected. Quantitatively, the sharp-k
+          Press–Schechter curve overestimates the abundance peak by at most 20
+          percent, while the Gaussian and top-hat curves underestimate it by
+          comparable amounts.
+        </p>
+
+        <div class="equation" id="eq-simulation">
+          reasonable mean mass function in the calibrated massive regime
+          <br>
+          does not imply good low-mass particle identification;
+          <br>
+          limited range + weak rare-object statistics ⇒ no decisive filter selection.
+          <br>
+          sharp-k peak overshoot ≤ 20% + comparable Gaussian/top-hat undershoot.
+          <span class="condition">the empirical verdict is intentionally qualified rather than uniformly positive</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Qualified N-body assessment</span><span class="status interpretation">evidence interpreted, Lean checked</span></div>
+          <p>The terminal result retains the setup and every calculated output: all three low-mass failures, all three mean-fit assessments, the evidence limitations, and a typed error bound whose natural-percent value is 20 together with the three peak-comparison relations. It does not retain the implication-valued calculation contract.</p>
+          <span class="source-anchor"><code>mean_mass_function_agreement_retains_particle_level_failure</code> · <code>qualified_nbody_assessment_retains_peak_abundance_comparison</code> · Astrophysical Journal pp. 450–454</span>
+        </div>
+
+        <p>
+          The theorem’s title is itself a logical warning, made executable by
+          <code>a_mean_mass_function_fit_does_not_identify_halo_particles</code>:
+          a feature model may satisfy mean mass-function agreement while failing
+          particle identification. Aggregate abundance and object-by-object
+          assignment are distinct claims.
+        </p>
+      </section>
+
+      <section id="merger-bias">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>Two barriers convert the sharp-k history into conditional growth and environmental bias</h2>
+        </div>
+
+        <p class="lead">
+          The merger route selects a common trajectory at an early and a late
+          epoch with two collapse barriers. It again assumes the sharp-k
+          trajectory is Markov Brownian. The supplied calculation obtains the
+          sharp-k conditional first crossing analytically and the Gaussian and
+          top-hat conditional crossings numerically.
+        </p>
+
+        <p>
+          Those conditional histories yield a constrained mass function in the
+          selected cluster environment at the early epoch. The calculation then
+          states that massive clusters are built from biased massive progenitors
+          between the two epochs and that the constrained sharp-k prediction
+          agrees with the selected simulation.
+        </p>
+
+        <div class="equation" id="eq-two-barrier">
+          two barriers on one Markov sharp-k history
+          &nbsp;→&nbsp;
+          conditional first crossing
+          <br>
+          → constrained early-epoch mass function
+          &nbsp;→&nbsp;
+          biased massive progenitors
+          &nbsp;+&nbsp;
+          simulation agreement.
+          <span class="condition">general-filter conditional histories remain numerical terminal outputs</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Merger-and-bias theorem</span><span class="status approximation">conditional calculation, Lean checked</span></div>
+          <p>The established result retains the setup and all six direct outputs: sharp-k conditional crossing, both numerical general-filter conditional crossings, constrained mass, biased progenitors, and simulation agreement. It does not store the implication-valued calculation contract.</p>
+          <span class="source-anchor"><code>two_barrier_absorption_establishes_merger_bias_result</code> · Astrophysical Journal pp. 454–457</span>
+        </div>
+      </section>
+
+      <section id="scope-synthesis">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>Solving cloud-in-cloud counting does not finish the map from a smoothed field to a physical halo</h2>
+        </div>
+
+        <p class="lead">
+          The scope predicate is not a residue inferred from failed calculations;
+          it is an explicit six-part input. Excursion-set first crossings solve
+          the cloud-in-cloud accounting problem. Yet the field-scale-to-halo map
+          remains model dependent, a local filter misses halo edges in the
+          low-mass regime, and the excursion-set description breaks down there.
+          The sharp-k spectrum is retained as a reasonable high-mass statistical
+          estimate, while galaxy applications require dissipative physics beyond
+          this route.
+        </p>
+
+        <div class="equation" id="eq-scope">
+          cloud-in-cloud accounting solved
+          &nbsp;≠&nbsp;
+          calibrated field-scale-to-halo map;
+          <br>
+          high-mass statistical reasonableness
+          &nbsp;coexists with&nbsp;
+          low-mass breakdown, missed edges, and missing dissipative galaxy physics.
+          <span class="condition">the explicit qualified scope carried into the complete conclusion</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>
+          The countermodel
+          <code>solving_cloud_in_cloud_does_not_calibrate_the_halo_map</code>
+          enforces the first distinction formally. The source map classifies the
+          scope step as an obstruction justified by an open obligation, and its
+          audit proves that this status reaches the complete result.
+        </p>
+
+        <div class="equation" id="eq-complete">
+          established setup
+          + sharp-k spectrum
+          + general-filter assessment
+          + qualified simulation assessment
+          <br>
+          + merger-and-bias result
+          + explicit scope
+          ⇒ complete qualified paper result.
+          <span class="condition">logical assembly only; no component is strengthened</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Complete Bond–Cole–Efstathiou–Kaiser result</span><span class="status deduction">Lean-checked synthesis</span></div>
+          <p>Six established components are conjoined into the complete paper result. The proof does not derive the scope clauses from the spectrum calculations; it receives them as an independent explicit premise.</p>
+          <span class="source-anchor"><code>independent_routes_establish_complete_qualified_result</code> · Astrophysical Journal pp. 458–459</span>
+        </div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head">
+          <span class="section-number">08</span>
+          <h2>The sharp-k route realizes a reusable thresholded-abundance pattern without erasing its paper-local meaning</h2>
+        </div>
+
+        <p class="lead">
+          After the paper-local results, the Lean module transports the sharp-k
+          argument into a shared thresholded-collapse abundance framework. The
+          selected field, background, and spectrum are fixed to this paper’s
+          objects. The shared route has one threshold-counting setup, two
+          separately licensed paper-local calculations for the raw threshold
+          fraction and missing-mass accounting, and a final normalized
+          differential-spectrum conversion that consumes both outputs.
+          Its source-input theorem obtains those shared stages by actually
+          applying the paper-local sharp-k first-crossing calculation to the
+          selected setup. It assumes neither the established sharp-k spectrum
+          nor a shared abundance endpoint. The typed relation
+          <code>bondExcursionSetAbundanceDerivationObtains</code> separately
+          retains the absorbing-barrier first-crossing derivation, so the
+          common normalized spectrum does not assign Press-Schechter's
+          accretion provenance to this route.
+        </p>
+
+        <table>
+          <caption class="table-caption">Output-led compatibility realization of the shared abundance route</caption>
+          <thead><tr><th>Shared stage</th><th>Bond et al. realization</th><th>Lean certificate</th></tr></thead>
+          <tbody>
+            <tr><td>Threshold-counting setup</td><td>Sharp-k first-crossing setup retained by the terminal result</td><td><code>established_sharp_k_result_realizes_shared_threshold_counting_setup</code></td></tr>
+            <tr><td>Raw threshold calculation</td><td>Retained raw Gaussian-tail output</td><td><code>established_sharp_k_result_realizes_shared_raw_threshold_calculation</code></td></tr>
+            <tr><td>Missing-mass accounting</td><td>Retained prior crossings, doubling, and normalized collapsed fraction</td><td><code>established_sharp_k_result_realizes_shared_mass_accounting</code></td></tr>
+            <tr><td>Normalized spectrum</td><td>Retained differential spectrum and Press–Schechter equality</td><td><code>established_sharp_k_result_realizes_shared_normalized_spectrum_calculation</code></td></tr>
+          </tbody>
+        </table>
+
+        <p>
+          The shared contract does not make prior-crossing accounting a
+          consequence of the one-point raw tail. Bond et al. happen to use the
+          same terminal sharp-k result to witness both separate calculations
+          in the compatibility path; the paper-local implication contract is
+          not replayed there. The stronger source-input path instead executes
+          <code>SharpKFirstCrossingCalculation</code> once and destructures its
+          reflection, diffusion, Langevin, raw-tail, first-crossing,
+          prior-crossing, normalization, differential-spectrum, and formula
+          outputs before projecting only the repeated shared content. The
+          normalized-spectrum bridge is the first shared stage that consumes
+          both shared results. The established shared endpoint retains the
+          selected setup and three direct outputs; the implication-valued
+          calculation route is reconstructed from them afterward.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Scoped first-crossing-to-abundance reduction</span><span class="status deduction">derivational reduction</span></div>
+          <p>The sharp-k first-crossing, prior-crossing accounting, and equation-(3.9) conversion directly realize the typed reduction to the normalized differential spectrum. The source theorem reaches it directly from the selected setup and first-crossing calculation, before any terminal paper result exists. The one-point tail separately retains its ensemble-probability role. General-filter exactness, particle-level halo identity, and galaxy formation do not follow.</p>
+          <span class="source-anchor"><code>bond_sharp_k_source_inputs_make_shared_abundance_route_applicable</code> · <code>bond_sharp_k_source_inputs_realize_shared_abundance_derivational_reduction</code> · <code>bond_sharp_k_source_inputs_realize_source_abundance_derivational_reduction</code> · <code>bond_sharp_k_route_realizes_shared_abundance_derivational_reduction</code> · <code>bond_sharp_k_route_realizes_raw_threshold_ensemble_probability</code> · journal pp. 441, 445–447</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Structural explanation of normalized abundance</span><span class="status deduction">raw route + first-crossing provenance</span></div>
+          <p>The same sharp-k setup and absorbing-barrier first-crossing calculation directly exhibit the selected normalized abundance as a structural phenomenon. The typed Bond source first reconstructs the raw shared route and then realizes the stronger source-sensitive explanation. Neither theorem consumes the terminal sharp-k mass-spectrum result or the ordinary derivational reduction, so agreement with Press-Schechter does not turn first-crossing accounting into its accretion estimate.</p>
+          <span class="source-anchor"><code>bond_sharp_k_source_inputs_realize_structural_thresholded_collapse_abundance_explanation</code> · <code>bond_source_derivation_makes_shared_abundance_route_applicable</code> · <code>bond_source_inputs_realize_source_structural_thresholded_collapse_abundance_explanation</code> · journal pp. 441, 445–447</span>
+        </div>
+
+        <p>The shared physical source witness separately retains independent sharp-k increments, the absorbing boundary and reflection argument, prior-crossing mass, derived rather than assumed spherical-accretion factor-two normalization, and both printed equation-(3.9) mass-function expressions. Gaussian and top-hat histories have nonzero increment correlations and only bounded numerical first-crossing results. The source comparison preserves the at-most-20-percent sharp-k peak discrepancy and comparable Gaussian/top-hat underestimates, persistent low-mass particle-identification failure, separately supplied halo-mass calibration, limited simulation discrimination among filters, and the distinct second barrier required by the conditional merger route. None of those source-local limitations is discharged by the common normalized abundance.</p>
+
+        <p>
+          Consequently the established sharp-k mass spectrum establishes the
+          shared abundance result. A further grounding theorem requires only the
+          retained <code>SharpKFirstCrossingSetup</code> and the paper-local
+          premise that the selected background model describes the selected
+          world; it consumes no raw-tail, prior-crossing, or spectrum output.
+          Under that interpretation, every shared abundance claim
+          transfers both to theory entailment and to truth in the represented
+          world. This is a formal grounding layer, not an additional empirical
+          test or a stronger mass-spectrum calculation.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Grounded shared-abundance theorem</span><span class="status deduction">semantic transport</span></div>
+          <p>The terminal sharp-k result establishes the direct abundance endpoint, while its setup alone combines with the world-representation premise to establish grounding; a universal transfer theorem then carries every reconstructed shared claim to both theory and world predicates.</p>
+          <span class="source-anchor"><code>bond_established_sharp_k_result_establishes_grounded_shared_abundance</code> · <code>bond_sharp_k_abundance_transfers_every_shared_claim</code></span>
+        </div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Concept guide</h2>
+        </div>
+
+        <p>
+          Terms linked throughout the article resolve to these paper-local
+          definitions and results.
+        </p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-hierarchy" data-concept-definition>
+            <h3>Gaussian hierarchy</h3>
+            <p>A hierarchical background with a homogeneous, isotropic Gaussian field, power-spectrum specification, a selected scale in a continuous resolution history, three filter smoothings along it, sharp-k variance resolution, and a moving collapse threshold.</p>
+            <span class="source-anchor"><code>GaussianHierarchySetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-threshold-map" data-concept-definition>
+            <h3>Threshold–mass interpretation</h3>
+            <p>A calibrated map from filter scale to mass together with the interpretation of threshold excursions as virialized objects.</p>
+            <span class="source-anchor"><code>ThresholdMassInterpretationSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-cloud" data-concept-definition>
+            <h3>Cloud-in-cloud problem</h3>
+            <p>The miscount caused by one-scale thresholding when a region belongs to a larger region that crossed the threshold earlier.</p>
+            <span class="source-anchor"><code>cloudInCloudMiscountAffectsRawThresholding</code></span>
+          </article>
+          <article class="concept-entry" id="concept-sharp-walk" data-concept-definition>
+            <h3>Sharp-k Markov walk</h3>
+            <p>A trajectory along the selected resolution history whose independent Gaussian mode additions make it Brownian and Markov, permitting a local absorbing-barrier treatment.</p>
+            <span class="source-anchor"><code>SharpKFirstCrossingSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-first-crossing" data-concept-definition>
+            <h3>First upcrossing</h3>
+            <p>The first passage of the smoothed trajectory through the collapse threshold, which accounts for crossings at coarser resolution.</p>
+            <span class="source-anchor"><code>firstUpcrossingRateCalculated</code></span>
+          </article>
+          <article class="concept-entry" id="concept-press-schechter" data-concept-definition>
+            <h3>Normalized Press–Schechter spectrum</h3>
+            <p>The calibrated differential spectrum obtained after prior-crossing accounting doubles the raw tail and normalizes collapsed mass, with the selected equation-(3.9) barrier-derivative and Gaussian forms retained together.</p>
+            <span class="source-anchor"><code>SharpKMassSpectrumResult</code> · <code>EquationThreeNineMassSpectrumFormulaAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-shared-abundance" data-concept-definition>
+            <h3>Shared thresholded abundance</h3>
+            <p>The reusable direct endpoint in which one selected setup, raw count, prior-crossing mass accounting, and normalized differential abundance all hold; the calculation route and setup-bounded grounding are reconstructed separately.</p>
+            <span class="source-anchor"><code>sharedThresholdedAbundanceModel</code></span>
+          </article>
+          <article class="concept-entry" id="concept-general" data-concept-definition>
+            <h3>General-filter histories</h3>
+            <p>Correlated Gaussian- and top-hat-filter trajectories along the selected resolution history that are non-Markov and require numerical first-crossing treatment.</p>
+            <span class="source-anchor"><code>EstablishedGeneralFilterAssessment</code></span>
+          </article>
+          <article class="concept-entry" id="concept-simulation" data-concept-definition>
+            <h3>Qualified N-body assessment</h3>
+            <p>A calibrated comparison retaining all three mean fits and low-mass failures, limited discriminatory power, and the typed 20 percent sharp-k peak-overestimate comparison.</p>
+            <span class="source-anchor"><code>QualifiedNBodyAssessment</code></span>
+          </article>
+          <article class="concept-entry" id="concept-particle" data-concept-definition>
+            <h3>Particle identification</h3>
+            <p>Agreement between excursion-set assignment and catalog membership particle by particle, logically distinct from a fit to the mean abundance.</p>
+            <span class="source-anchor"><code>lowMassParticleIdentificationPoor</code></span>
+          </article>
+          <article class="concept-entry" id="concept-two-barrier" data-concept-definition>
+            <h3>Two-barrier history</h3>
+            <p>A common trajectory tested against collapse thresholds at two epochs to obtain conditional mass and progenitor information.</p>
+            <span class="source-anchor"><code>TwoBarrierSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition>
+            <h3>Qualified scope</h3>
+            <p>The conjunction of solved cloud accounting with model-dependent calibration, low-mass and edge failures, high-mass statistical validity, and missing dissipative galaxy physics.</p>
+            <span class="source-anchor"><code>EstablishedQualifiedScope</code></span>
+          </article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition>
+            <h3>Theory–world grounding</h3>
+            <p>The semantic layer requiring that the selected background model describe the selected world before shared claims transfer to both theory and world predicates.</p>
+            <span class="source-anchor"><code>toSharedThresholdedAbundanceInterpretation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-complete" data-concept-definition>
+            <h3>Complete qualified result</h3>
+            <p>The conjunction of setup, sharp-k spectrum, general-filter assessment, simulation assessment, merger/bias result, and explicit scope.</p>
+            <span class="source-anchor"><code>CompletePaperResult</code></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares seven routes and twenty-three semantic claims.
+          Coverage interprets every source atom through the paper-local framework.
+          Premise-free source statements are certified only as premise-free
+          steps; every premise-bearing assembly or result step extracts its
+          exact local and inherited claims from a checked premise map.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Direct dependencies</th><th>Outputs</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Excursion-set setup</td><td>—</td><td>Established Gaussian and threshold–mass setup</td><td><span class="status interpretation">physical + interpretive premises</span></td></tr>
+            <tr><td>Sharp-k first crossing</td><td>Setup</td><td>Normalized spectrum; shared abundance</td><td><span class="status paper-derivation">exact paper calculation</span></td></tr>
+            <tr><td>General filters</td><td>Setup</td><td>Numerical, filter-dependent assessment</td><td><span class="status approximation">controlled approximation</span></td></tr>
+            <tr><td>N-body assessment</td><td>Sharp-k; general filters</td><td>Qualified comparison result</td><td><span class="status interpretation">limited evidence + interpretation</span></td></tr>
+            <tr><td>Merger and bias</td><td>Sharp-k</td><td>Conditional mass and biased-progenitor result</td><td><span class="status approximation">controlled calculation</span></td></tr>
+            <tr><td>Qualified scope</td><td>Sharp-k; general filters; N-body</td><td>Six explicit domain limitations and qualifications</td><td><span class="status open">open obligation</span></td></tr>
+            <tr><td>Complete result</td><td>All six prior routes</td><td>Complete six-component conjunction</td><td><span class="status deduction">logical synthesis</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Setup route · <code>excursion_set_setup_route_is_semantically_realized</code></summary><div>Given the Gaussian hierarchy and threshold–mass interpretation, certifies both premise-free inputs and composes the established setup from their checked premise map.</div></details>
+        <details><summary>Sharp-k route · <code>sharp_k_first_crossing_route_is_semantically_realized</code></summary><div>Uses the certified setup dependency together with a local sharp-k premise, reconstructs the full sharp-k setup, then applies the supplied calculation to obtain the normalized spectrum, retained equation-(3.9) formula, and shared abundance.</div></details>
+        <details><summary>General-filter route · <code>general_filter_route_is_semantically_realized</code></summary><div>Uses the certified setup dependency together with a local correlated-filter premise, reconstructs the full setup, then applies the numerical calculation to obtain the qualified assessment.</div></details>
+        <details><summary>Simulation route · <code>n_body_assessment_route_is_semantically_realized</code></summary><div>Combines certified sharp-k and general-filter outputs with the local catalog-comparison premise, then applies the evidence calculation to obtain the qualified interpretation.</div></details>
+        <details><summary>Merger route · <code>merger_and_bias_route_is_semantically_realized</code></summary><div>Combines the certified sharp-k output with the local two-barrier premise, then applies the conditional calculation to obtain the merger/bias result.</div></details>
+        <details><summary>Scope route · <code>qualified_scope_route_is_semantically_realized</code></summary><div>Combines certified sharp-k, general-filter, and simulation outputs with independently supplied local limitations to establish the qualified scope.</div></details>
+        <details><summary>Complete route · <code>complete_result_route_is_semantically_realized</code></summary><div>Extracts all six certified predecessor outputs from its checked premise map and assembles the complete paper conjunction.</div></details>
+
+        <h3>Formal non-implications</h3>
+        <p>The reduced excursion-set witnesses retain first-crossing counts, selected tail fractions, selected scale and smoothed-field value, an actual resolution field and its continuity, mean mass-function error and particle-mismatch count, unaccounted cloud fraction and halo-calibration residual, and separate sharp-k/general-filter increment covariances. The assigned scalar controls are distinct from the actual-law and actual-trajectory realizations developed above; they do not establish those stronger realizations.</p>
+        <table>
+          <thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead>
+          <tbody>
+            <tr><td>One smoothed scale</td><td>Continuous resolution history</td><td><code>one_smoothed_scale_does_not_supply_a_continuous_resolution_history</code></td></tr>
+            <tr><td>Implication-valued calculation with false setup</td><td>Direct established stage result</td><td><code>vacuous_stage_calculation_does_not_establish_terminal_result</code></td></tr>
+            <tr><td>One-point Gaussian tail</td><td>First-crossing history</td><td><code>an_interior_assigned_fraction_does_not_record_first_crossing_counts</code></td></tr>
+            <tr><td>Named sharp-k spectrum</td><td>Printed equation-(3.9) mass spectrum</td><td><code>named_sharp_k_spectrum_does_not_supply_equation_three_nine</code></td></tr>
+            <tr><td>Mean mass-function fit</td><td>Particle-by-particle halo identification</td><td><code>a_mean_mass_function_fit_does_not_identify_halo_particles</code></td></tr>
+            <tr><td>Cloud-in-cloud accounting</td><td>Calibrated field-scale-to-halo map</td><td><code>solving_cloud_in_cloud_does_not_calibrate_the_halo_map</code></td></tr>
+            <tr><td>Sharp-k Markov exactness</td><td>General-filter Markov exactness</td><td><code>sharp_k_markov_exactness_does_not_transfer_to_general_filters</code></td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note">
+          <h3>Exhaustive coverage and inherited status</h3>
+          <p>
+            <code>all_routes_are_semantically_realizable</code> constructs all
+            seven route certificates from the raw hierarchy, interpretation,
+            route-local setup, calculation, and scope hypotheses; the exhaustive
+            alias does not assume completed route certificates. The source-map
+            audits separately establish the exact direct graph and transitive
+            dependency closure, that the sharp-k result is not numerically
+            justified, that the general-filter result retains controlled numerical
+            ancestry, that the simulation result retains interpretive ancestry,
+            and that the complete result retains the open scope obligation.
+          </p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>
+          J. R. Bond, S. Cole, G. Efstathiou, and N. Kaiser,
+          <em>Excursion Set Mass Functions for Hierarchical Gaussian
+          Fluctuations</em>, Astrophysical Journal 379 (1991), 440–460. All page
+          locators above are stored in <code>SourceMap.lean</code>.
+        </p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (418)</h3>
+            <p class="identifier-run"><code>reflected_survival_density_vanishes_at_absorbing_barrier</code><span aria-hidden="true"> · </span><code>unrestricted_gaussian_density_is_positive_at_absorbing_barrier</code><span aria-hidden="true"> · </span><code>unrestricted_and_surviving_distributions_disagree_at_barrier</code><span aria-hidden="true"> · </span><code>reflected_prior_crossings_double_the_raw_gaussian_tail</code><span aria-hidden="true"> · </span><code>distinct_sharp_k_impulses_have_zero_force_covariance</code><span aria-hidden="true"> · </span><code>the_assigned_sharp_k_formula_readouts_are_satisfiable</code><span aria-hidden="true"> · </span><code>assigned_increment_moments_do_not_supply_a_reflected_density</code><span aria-hidden="true"> · </span><code>assigned_density_and_integral_values_do_not_supply_returned_probability</code><span aria-hidden="true"> · </span><code>assigned_increment_moments_do_not_supply_force_covariance</code><span aria-hidden="true"> · </span><code>unequal_assigned_probabilities_exclude_single_value_fitting</code><span aria-hidden="true"> · </span><code>unrestricted_one_point_gaussian_is_positive_at_absorbing_barrier</code><span aria-hidden="true"> · </span><code>assigned_density_and_probability_readouts_remain_distinct</code><span aria-hidden="true"> · </span><code>first_crossing_persists_after_a_selected_downcrossing</code><span aria-hidden="true"> · </span><code>the_assigned_correlated_crossing_formulas_are_satisfiable</code><span aria-hidden="true"> · </span><code>a_downcrossed_trajectory_retains_its_earlier_first_crossing</code><span aria-hidden="true"> · </span><code>unrestricted_gaussian_drift_does_not_supply_absorbing_survival</code><span aria-hidden="true"> · </span><code>the_assigned_history_probabilities_cannot_share_one_value</code><span aria-hidden="true"> · </span><code>repeated_upcrossings_do_not_count_multiple_first_crossings</code><span aria-hidden="true"> · </span><code>a_later_downcrossing_does_not_erase_first_upcrossing</code><span aria-hidden="true"> · </span><code>physical_abundance_equates_barrier_and_gaussian_forms</code><span aria-hidden="true"> · </span><code>equation_three_nine_separately_retains_literal_printed_typography</code><span aria-hidden="true"> · </span><code>named_sharp_k_spectrum_does_not_supply_equation_three_nine</code><span aria-hidden="true"> · </span><code>nonunit_barrier_realizes_reflection_consistent_and_printed_values</code><span aria-hidden="true"> · </span><code>literal_printed_typography_does_not_equal_physical_first_passage_result</code><span aria-hidden="true"> · </span><code>squared_prefactor_hybrid_does_not_equal_reflection_derived_spectrum</code><span aria-hidden="true"> · </span><code>gaussian_hierarchy_retains_continuous_resolution_history</code><span aria-hidden="true"> · </span><code>gaussian_hierarchy_and_threshold_mapping_establish_excursion_setup</code><span aria-hidden="true"> · </span><code>sharp_k_setup_retains_continuous_resolution_history</code><span aria-hidden="true"> · </span><code>sharp_k_absorbing_barrier_establishes_normalized_mass_spectrum</code><span aria-hidden="true"> · </span><code>sharp_k_absorbing_barrier_establishes_normalized_mass_spectrum_with_equation_three_nine</code><span aria-hidden="true"> · </span><code>sharp_k_mass_spectrum_result_retains_equation_three_nine</code><span aria-hidden="true"> · </span><code>sharp_k_mass_spectrum_result_retains_reflection_diffusion_and_first_passage</code><span aria-hidden="true"> · </span><code>sharp_k_mass_spectrum_distinguishes_one_point_and_survival_densities</code><span aria-hidden="true"> · </span><code>sharp_k_mass_spectrum_derives_factor_two_from_reflected_prior_crossings</code><span aria-hidden="true"> · </span><code>correlated_filter_histories_require_numerical_first_crossings</code><span aria-hidden="true"> · </span><code>general_filter_assessment_retains_selected_crossing_formula_readouts</code><span aria-hidden="true"> · </span><code>correlated_filter_assessment_retains_distinct_assigned_readouts</code><span aria-hidden="true"> · </span><code>mean_mass_function_agreement_retains_particle_level_failure</code><span aria-hidden="true"> · </span><code>qualified_nbody_assessment_retains_peak_abundance_comparison</code><span aria-hidden="true"> · </span><code>two_barrier_absorption_establishes_merger_bias_result</code><span aria-hidden="true"> · </span><code>dependent_results_and_scope_establish_qualified_scope</code><span aria-hidden="true"> · </span><code>independent_routes_establish_complete_qualified_result</code><span aria-hidden="true"> · </span><code>thresholded_abundance_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>bond_sharp_k_source_inputs_make_shared_abundance_route_applicable</code><span aria-hidden="true"> · </span><code>bond_sharp_k_source_inputs_realize_shared_abundance_derivational_reduction</code><span aria-hidden="true"> · </span><code>bond_sharp_k_source_inputs_realize_structural_thresholded_collapse_abundance_explanation</code><span aria-hidden="true"> · </span><code>bond_source_derivation_makes_shared_abundance_route_applicable</code><span aria-hidden="true"> · </span><code>bond_source_inputs_realize_source_structural_thresholded_collapse_abundance_explanation</code><span aria-hidden="true"> · </span><code>bond_sharp_k_source_inputs_realize_source_abundance_derivational_reduction</code><span aria-hidden="true"> · </span><code>established_sharp_k_result_realizes_shared_threshold_counting_setup</code><span aria-hidden="true"> · </span><code>established_sharp_k_result_realizes_shared_raw_threshold_calculation</code><span aria-hidden="true"> · </span><code>established_sharp_k_result_realizes_shared_mass_accounting</code><span aria-hidden="true"> · </span><code>established_sharp_k_result_realizes_shared_normalized_spectrum_calculation</code><span aria-hidden="true"> · </span><code>established_sharp_k_result_makes_shared_abundance_route_applicable</code><span aria-hidden="true"> · </span><code>bond_sharp_k_route_realizes_shared_abundance_derivational_reduction</code><span aria-hidden="true"> · </span><code>bond_established_sharp_k_result_realizes_shared_thresholded_abundance</code><span aria-hidden="true"> · </span><code>bond_sharp_k_route_realizes_raw_threshold_ensemble_probability</code><span aria-hidden="true"> · </span><code>bond_established_sharp_k_result_exhibits_nonvacuous_shared_abundance</code><span aria-hidden="true"> · </span><code>thresholded_abundance_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>bond_established_sharp_k_result_establishes_grounded_shared_abundance</code><span aria-hidden="true"> · </span><code>bond_sharp_k_abundance_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>vacuous_stage_calculation_does_not_establish_terminal_result</code><span aria-hidden="true"> · </span><code>an_interior_assigned_fraction_does_not_record_first_crossing_counts</code><span aria-hidden="true"> · </span><code>the_selected_spike_is_not_a_continuous_resolution_field</code><span aria-hidden="true"> · </span><code>one_smoothed_scale_does_not_supply_a_continuous_resolution_history</code><span aria-hidden="true"> · </span><code>an_actual_linear_resolution_field_realizes_the_same_selected_scale</code><span aria-hidden="true"> · </span><code>a_mean_mass_function_fit_does_not_identify_halo_particles</code><span aria-hidden="true"> · </span><code>solving_cloud_in_cloud_does_not_calibrate_the_halo_map</code><span aria-hidden="true"> · </span><code>sharp_k_markov_exactness_does_not_transfer_to_general_filters</code><span aria-hidden="true"> · </span><code>independent_sharp_k_bands_give_actual_current_state_prediction</code><span aria-hidden="true"> · </span><code>conditioning_on_the_whole_past_preserves_the_gaussian_band_law</code><span aria-hidden="true"> · </span><code>every_integrable_future_query_uses_the_actual_gaussian_transition</code><span aria-hidden="true"> · </span><code>the_zero_baseline_and_gaussian_bands_fix_each_one_point_law</code><span aria-hidden="true"> · </span><code>each_observed_variance_is_the_actual_field_variance</code><span aria-hidden="true"> · </span><code>positive_sharp_k_variance_gives_nonvacuous_markov_prediction</code><span aria-hidden="true"> · </span><code>sharp_k_band_moments_follow_from_the_actual_independent_gaussian_law</code><span aria-hidden="true"> · </span><code>actual_gaussian_band_preparation_supplies_the_source_increment_formula</code><span aria-hidden="true"> · </span><code>the_resolved_band_sets_grow_with_resolution</code><span aria-hidden="true"> · </span><code>the_increment_adds_only_newly_resolved_bands</code><span aria-hidden="true"> · </span><code>new_bands_are_independent_of_the_entire_accumulated_past</code><span aria-hidden="true"> · </span><code>the_initial_band_coordinates_have_their_gaussian_laws</code><span aria-hidden="true"> · </span><code>each_selected_band_sum_has_the_gaussian_sum_variance</code><span aria-hidden="true"> · </span><code>actual_independent_gaussian_bands_realize_sharp_k_preparation</code><span aria-hidden="true"> · </span><code>a_positive_finite_band_gives_nonvacuous_sharp_k_prediction</code><span aria-hidden="true"> · </span><code>three_actual_sharp_k_bands_are_markov_without_deterministic_closure</code><span aria-hidden="true"> · </span><code>a_positive_resolution_below_one_has_a_nonnegative_squared_radius</code><span aria-hidden="true"> · </span><code>the_gaussian_window_reweights_the_same_two_initial_bands</code><span aria-hidden="true"> · </span><code>the_two_initial_band_laws_are_actual_unit_gaussians</code><span aria-hidden="true"> · </span><code>the_two_band_initial_law_is_jointly_gaussian</code><span aria-hidden="true"> · </span><code>each_linear_readout_is_an_actual_gaussian</code><span aria-hidden="true"> · </span><code>the_initial_band_covariances_are_orthonormal</code><span aria-hidden="true"> · </span><code>linear_readout_covariance_retains_both_spectral_weights</code><span aria-hidden="true"> · </span><code>each_linear_readout_has_actual_zero_mean</code><span aria-hidden="true"> · </span><code>each_filtered_one_point_law_is_the_actual_gaussian</code><span aria-hidden="true"> · </span><code>the_two_band_past_recovers_the_future</code><span aria-hidden="true"> · </span><code>the_actual_prediction_residual_retains_the_orthogonal_band_combination</code><span aria-hidden="true"> · </span><code>the_actual_prediction_residual_has_positive_variance</code><span aria-hidden="true"> · </span><code>the_gaussian_residual_is_independent_of_the_whole_present_state</code><span aria-hidden="true"> · </span><code>gaussian_filtered_one_point_laws_do_not_make_the_history_markov</code><span aria-hidden="true"> · </span><code>survival_is_the_complement_of_ever_crossing</code><span aria-hidden="true"> · </span><code>an_earlier_crossing_cannot_be_erased_by_a_later_downcrossing</code><span aria-hidden="true"> · </span><code>survival_at_a_selected_scale_implies_a_below_barrier_readout</code><span aria-hidden="true"> · </span><code>every_current_tail_event_is_an_earlier_crossing_event</code><span aria-hidden="true"> · </span><code>a_countable_observation_domain_has_measurable_crossing_events</code><span aria-hidden="true"> · </span><code>surviving_probability_and_absorbed_probability_partition_the_initial_ensemble</code><span aria-hidden="true"> · </span><code>the_surviving_density_law_has_the_actual_survival_mass</code><span aria-hidden="true"> · </span><code>the_killed_law_assigns_zero_mass_to_above_barrier_current_values</code><span aria-hidden="true"> · </span><code>absorbed_trajectories_split_into_the_current_tail_and_prior_returned_crossers</code><span aria-hidden="true"> · </span><code>the_actual_absorbed_mass_retains_the_missing_returned_trajectories</code><span aria-hidden="true"> · </span><code>actual_absorption_is_one_minus_actual_survival</code><span aria-hidden="true"> · </span><code>positive_absorption_prevents_a_normalized_surviving_law</code><span aria-hidden="true"> · </span><code>an_actual_killed_density_integrates_to_survival_probability</code><span aria-hidden="true"> · </span><code>actual_path_measure_accounting_supplies_equation_three_seven</code><span aria-hidden="true"> · </span><code>actual_returned_trajectories_supply_the_missing_mass_term</code><span aria-hidden="true"> · </span><code>actual_first_hit_reflection_preserves_whether_a_path_has_crossed</code><span aria-hidden="true"> · </span><code>an_actual_reflected_crossing_has_the_reflected_endpoint</code><span aria-hidden="true"> · </span><code>reflection_pairs_returned_crossings_with_the_strict_current_tail</code><span aria-hidden="true"> · </span><code>law_preserving_first_hit_reflection_gives_the_actual_returned_tail_probability</code><span aria-hidden="true"> · </span><code>a_nondegenerate_gaussian_endpoint_has_no_barrier_atom</code><span aria-hidden="true"> · </span><code>law_preserving_path_reflection_doubles_the_actual_gaussian_tail</code><span aria-hidden="true"> · </span><code>nondegenerate_gaussian_tails_have_positive_actual_probability</code><span aria-hidden="true"> · </span><code>actual_reflection_and_event_readouts_supply_the_source_missing_mass_accounting</code><span aria-hidden="true"> · </span><code>the_two_histories_start_at_zero_and_have_the_same_first_observation</code><span aria-hidden="true"> · </span><code>both_resolution_histories_have_measurable_observations</code><span aria-hidden="true"> · </span><code>every_selected_one_point_gaussian_law_agrees</code><span aria-hidden="true"> · </span><code>the_independent_band_history_has_nonvacuous_markov_prediction</code><span aria-hidden="true"> · </span><code>the_coherent_history_retains_no_past_information_beyond_its_current_value</code><span aria-hidden="true"> · </span><code>the_coherent_band_history_has_nonvacuous_markov_prediction</code><span aria-hidden="true"> · </span><code>the_coherent_history_has_no_previously_crossed_paths_below_the_current_barrier</code><span aria-hidden="true"> · </span><code>the_independent_band_history_has_positive_probability_of_crossing_and_returning</code><span aria-hidden="true"> · </span><code>matching_current_gaussians_give_the_same_instantaneous_tail_probability</code><span aria-hidden="true"> · </span><code>matching_markov_gaussian_marginals_have_different_actual_absorbed_probabilities</code><span aria-hidden="true"> · </span><code>identical_gaussian_marginals_and_markov_prediction_do_not_fix_first_crossing_probability</code><span aria-hidden="true"> · </span><code>the_coherent_history_survives_exactly_when_its_current_value_is_below_the_barrier</code><span aria-hidden="true"> · </span><code>the_coherent_history_has_an_actual_truncated_gaussian_survival_law</code><span aria-hidden="true"> · </span><code>the_coherent_history_has_strictly_positive_actual_absorption</code><span aria-hidden="true"> · </span><code>the_actual_gaussian_survival_law_is_not_a_normalized_conditioned_distribution</code><span aria-hidden="true"> · </span><code>an_actual_killed_density_law_does_not_supply_a_pointwise_absorbing_boundary</code><span aria-hidden="true"> · </span><code>an_actual_coherent_gaussian_history_does_not_supply_the_reflection_factor_two</code><span aria-hidden="true"> · </span><code>realized_diffusion_readouts_are_equivalent_to_the_actual_selected_pde</code><span aria-hidden="true"> · </span><code>a_realized_diffusion_family_retains_the_actual_surviving_path_law</code><span aria-hidden="true"> · </span><code>actual_survival_and_reflection_complete_the_selected_first_passage_source_formula</code><span aria-hidden="true"> · </span><code>the_next_crossing_event_retains_all_previous_crossings</code><span aria-hidden="true"> · </span><code>a_new_first_crossing_is_an_actual_upward_step</code><span aria-hidden="true"> · </span><code>first_crossing_flags_gain_only_a_new_first_crossing</code><span aria-hidden="true"> · </span><code>signed_step_changes_equal_the_change_of_current_occupancy</code><span aria-hidden="true"> · </span><code>actual_crossing_counts_telescope_to_current_occupancy</code><span aria-hidden="true"> · </span><code>the_actual_first_crossing_flag_is_bounded_by_the_number_of_upward_steps</code><span aria-hidden="true"> · </span><code>current_above_barrier_occupancy_is_bounded_by_the_actual_first_crossing_flag</code><span aria-hidden="true"> · </span><code>the_source_count_bounds_follow_from_the_actual_sampled_trajectory</code><span aria-hidden="true"> · </span><code>the_first_crossing_increment_is_bounded_by_the_upcrossing_increment</code><span aria-hidden="true"> · </span><code>the_first_crossing_increment_bound_holds_for_every_sampled_window</code><span aria-hidden="true"> · </span><code>cumulative_order_alone_does_not_supply_the_source_rate_bound</code><span aria-hidden="true"> · </span><code>the_first_crossing_flag_is_binary</code><span aria-hidden="true"> · </span><code>no_first_crossing_means_no_upcrossing</code><span aria-hidden="true"> · </span><code>the_actual_first_crossing_flag_vanishes_exactly_when_no_upcrossing_occurred</code><span aria-hidden="true"> · </span><code>actual_sampled_counts_supply_the_source_integer_bookkeeping_contracts</code><span aria-hidden="true"> · </span><code>an_actual_transverse_first_hit_is_the_first_upcrossing_point</code><span aria-hidden="true"> · </span><code>an_actual_crossing_cannot_have_both_orientations</code><span aria-hidden="true"> · </span><code>the_first_crossing_point_measure_is_dominated_by_all_upcrossings</code><span aria-hidden="true"> · </span><code>first_crossing_points_use_the_strictly_earlier_history</code><span aria-hidden="true"> · </span><code>the_actual_first_crossing_set_has_at_most_one_point</code><span aria-hidden="true"> · </span><code>including_the_current_event_in_the_void_condition_erases_every_first_crossing</code><span aria-hidden="true"> · </span><code>an_actual_first_event_has_exactly_one_dirac_mass</code><span aria-hidden="true"> · </span><code>the_total_first_crossing_mass_is_zero_or_one</code><span aria-hidden="true"> · </span><code>an_actual_first_crossing_point_mass_is_not_an_ordinary_density</code><span aria-hidden="true"> · </span><code>the_first_crossing_increment_bound_holds_on_every_continuous_window</code><span aria-hidden="true"> · </span><code>realized_ensemble_intensities_integrate_actual_crossing_counts</code><span aria-hidden="true"> · </span><code>actual_point_measure_domination_survives_ensemble_averaging</code><span aria-hidden="true"> · </span><code>normalized_ensembles_have_at_most_one_mean_first_crossing</code><span aria-hidden="true"> · </span><code>actual_first_crossing_intensities_are_bounded_almost_everywhere</code><span aria-hidden="true"> · </span><code>continuous_selected_intensities_obey_the_pointwise_source_bound</code><span aria-hidden="true"> · </span><code>realized_crossing_intensities_supply_the_selected_source_rate_contract</code><span aria-hidden="true"> · </span><code>the_control_trajectory_has_actual_smooth_crossing_derivatives</code><span aria-hidden="true"> · </span><code>the_control_has_exactly_three_barrier_roots</code><span aria-hidden="true"> · </span><code>the_control_starts_below_the_positive_barrier</code><span aria-hidden="true"> · </span><code>the_three_roots_have_up_down_up_slopes</code><span aria-hidden="true"> · </span><code>the_actual_upcrossings_are_the_first_and_third_roots</code><span aria-hidden="true"> · </span><code>the_actual_downcrossing_is_the_middle_root</code><span aria-hidden="true"> · </span><code>the_first_event_does_not_recur_at_the_last_upcrossing</code><span aria-hidden="true"> · </span><code>the_control_has_two_up_masses_one_down_mass_and_one_first_mass</code><span aria-hidden="true"> · </span><code>the_control_is_a_regular_barrier_path</code><span aria-hidden="true"> · </span><code>the_shift_ensemble_is_normalized</code><span aria-hidden="true"> · </span><code>the_shift_ensemble_almost_surely_has_regular_crossing_paths</code><span aria-hidden="true"> · </span><code>interval_intensities_are_measurable_and_nonnegative</code><span aria-hidden="true"> · </span><code>a_uniform_crossing_time_has_the_actual_translated_intensity</code><span aria-hidden="true"> · </span><code>the_actual_crossing_measure_families_are_measurable</code><span aria-hidden="true"> · </span><code>the_actual_mean_crossing_measures_are_translated_uniform_laws</code><span aria-hidden="true"> · </span><code>all_three_crossing_rates_realize_the_actual_ensemble_intensities</code><span aria-hidden="true"> · </span><code>actual_ensemble_upcrossings_strictly_overcount_first_events_after_a_return</code><span aria-hidden="true"> · </span><code>the_continuous_control_retains_the_source_cumulative_count_bounds</code><span aria-hidden="true"> · </span><code>a_downcrossing_endpoint_is_not_the_closed_above_barrier_indicator</code><span aria-hidden="true"> · </span><code>the_actual_intensities_are_continuous_at_the_selected_comparison</code><span aria-hidden="true"> · </span><code>changing_one_intensity_value_preserves_the_actual_mean_crossing_measure</code><span aria-hidden="true"> · </span><code>actual_mean_intensity_realization_alone_does_not_bound_a_selected_representative</code><span aria-hidden="true"> · </span><code>the_spiked_representative_fails_the_required_selected_continuity</code><span aria-hidden="true"> · </span><code>separately_diverging_rates_can_have_any_prescribed_finite_difference</code><span aria-hidden="true"> · </span><code>separate_infinite_limits_do_not_determine_the_regulated_net_rate</code><span aria-hidden="true"> · </span><code>a_smooth_continuous_first_crossing_can_be_missed_by_the_sampled_counts</code><span aria-hidden="true"> · </span><code>separate_divergence_does_not_transfer_a_regulated_difference</code><span aria-hidden="true"> · </span><code>actual_natural_count_readouts_require_finite_continuous_windows</code><span aria-hidden="true"> · </span><code>every_actual_first_crossing_window_has_mass_at_most_one</code><span aria-hidden="true"> · </span><code>actual_continuous_first_counts_are_binary_and_bounded_by_upcounts</code><span aria-hidden="true"> · </span><code>a_finite_nonempty_upcrossing_window_contains_the_actual_first_event</code><span aria-hidden="true"> · </span><code>realized_continuous_first_counts_vanish_exactly_with_all_upcrossings</code><span aria-hidden="true"> · </span><code>a_resolved_clock_stays_on_nonnegative_resolution</code><span aria-hidden="true"> · </span><code>adjacent_resolution_windows_add_the_actual_crossing_measures</code><span aria-hidden="true"> · </span><code>a_resolving_mesh_counts_the_same_continuous_up_and_down_events</code><span aria-hidden="true"> · </span><code>a_resolved_continuous_readout_has_the_same_first_flag_as_its_samples</code><span aria-hidden="true"> · </span><code>actual_continuous_counts_supply_the_source_integer_contracts_on_a_resolving_mesh</code><span aria-hidden="true"> · </span><code>a_five_interval_mesh_resolves_every_actual_cubic_crossing</code><span aria-hidden="true"> · </span><code>the_observed_integer_counts_are_the_actual_continuous_point_masses</code><span aria-hidden="true"> · </span><code>the_resolved_control_realizes_all_three_source_count_contracts</code><span aria-hidden="true"> · </span><code>equal_below_barrier_endpoints_do_not_resolve_the_crossing_window</code><span aria-hidden="true"> · </span><code>both_actual_gaussian_half_fluxes_are_nonnegative</code><span aria-hidden="true"> · </span><code>the_signed_gaussian_flux_is_the_gaussian_mean</code><span aria-hidden="true"> · </span><code>the_gaussian_up_and_down_rate_expressions_are_nonnegative</code><span aria-hidden="true"> · </span><code>the_net_gaussian_rate_retains_the_actual_drift_normalization</code><span aria-hidden="true"> · </span><code>every_linear_readout_has_its_exact_gaussian_law</code><span aria-hidden="true"> · </span><code>orthogonal_actual_gaussian_readouts_are_independent</code><span aria-hidden="true"> · </span><code>the_smooth_gaussian_control_starts_at_zero</code><span aria-hidden="true"> · </span><code>the_rotating_control_has_actual_derivative_bound_gradients</code><span aria-hidden="true"> · </span><code>both_rotating_readouts_have_the_selected_variance</code><span aria-hidden="true"> · </span><code>the_field_and_gradient_residual_have_actual_gaussian_laws</code><span aria-hidden="true"> · </span><code>the_actual_gradient_residual_is_independent_of_the_current_field</code><span aria-hidden="true"> · </span><code>every_finite_set_of_resolutions_has_an_actual_joint_gaussian_law</code><span aria-hidden="true"> · </span><code>the_smooth_field_gradient_covariance_is_one_half</code><span aria-hidden="true"> · </span><code>the_gradient_is_recovered_from_the_field_and_its_actual_residual</code><span aria-hidden="true"> · </span><code>realized_gaussian_gradients_have_the_actual_product_residual_law</code><span aria-hidden="true"> · </span><code>realized_field_gradient_pairs_have_the_canonical_joint_gaussian_law</code><span aria-hidden="true"> · </span><code>the_actual_conditional_gradient_law_predicts_every_integrable_query</code><span aria-hidden="true"> · </span><code>the_gaussian_gradient_regression_is_actual_conditional_expectation</code><span aria-hidden="true"> · </span><code>actual_gaussian_field_gradient_covariance_fixes_the_regression_coefficient</code><span aria-hidden="true"> · </span><code>the_smooth_control_realizes_the_same_field_and_gradient_law</code><span aria-hidden="true"> · </span><code>the_smooth_control_has_the_actual_positive_conditional_drift</code><span aria-hidden="true"> · </span><code>the_scaled_erfc_is_twice_the_actual_standard_gaussian_tail</code><span aria-hidden="true"> · </span><code>positive_coherence_scales_fix_the_actual_residual_standard_deviation</code><span aria-hidden="true"> · </span><code>the_gaussian_density_expression_has_the_source_variance_rescaling</code><span aria-hidden="true"> · </span><code>the_actual_gaussian_half_moment_calculation_supplies_all_three_source_rates</code><span aria-hidden="true"> · </span><code>both_positive_resolution_gaussian_intensities_are_nonnegative</code><span aria-hidden="true"> · </span><code>actual_gaussian_crossing_windows_realize_both_ensemble_intensities</code><span aria-hidden="true"> · </span><code>realized_gaussian_rate_readouts_retain_the_three_closed_source_expressions</code><span aria-hidden="true"> · </span><code>the_smooth_control_realizes_a_variance_normalized_gaussian_gradient_field</code><span aria-hidden="true"> · </span><code>a_realized_gaussian_gradient_has_a_finite_second_moment</code><span aria-hidden="true"> · </span><code>realized_gaussian_fields_gradients_and_residuals_have_zero_mean</code><span aria-hidden="true"> · </span><code>the_actual_gradient_variance_separates_regression_and_residual_dispersion</code><span aria-hidden="true"> · </span><code>the_source_second_moments_are_actual_gaussian_ensemble_integrals</code><span aria-hidden="true"> · </span><code>the_actual_gaussian_second_moments_supply_the_source_residual_dispersion</code><span aria-hidden="true"> · </span><code>positive_regression_does_not_satisfy_the_literal_signed_mean_scale</code><span aria-hidden="true"> · </span><code>actual_gaussian_calculations_supply_source_rates_and_the_first_crossing_bound</code><span aria-hidden="true"> · </span><code>the_smooth_gaussian_control_separates_the_printed_sign_from_positive_scales</code><span aria-hidden="true"> · </span><code>the_independent_density_represents_an_actual_joint_gaussian_probability_law</code><span aria-hidden="true"> · </span><code>a_barrier_line_has_zero_joint_lebesgue_measure</code><span aria-hidden="true"> · </span><code>modifying_the_entire_barrier_slice_preserves_the_joint_density_almost_everywhere</code><span aria-hidden="true"> · </span><code>the_modified_slice_has_exactly_the_same_normalized_gaussian_joint_law</code><span aria-hidden="true"> · </span><code>the_actual_unit_gaussian_has_positive_upward_flux</code><span aria-hidden="true"> · </span><code>the_actual_gaussian_flux_equals_its_density_weighted_half_integral</code><span aria-hidden="true"> · </span><code>the_joint_gaussian_barrier_flux_is_positive_and_factorizes</code><span aria-hidden="true"> · </span><code>the_same_actual_joint_law_does_not_fix_a_barrier_slice_crossing_flux</code><span aria-hidden="true"> · </span><code>the_modified_barrier_density_fails_the_required_continuous_version</code><span aria-hidden="true"> · </span><code>the_backward_slope_is_the_actual_difference_of_the_two_field_values</code><span aria-hidden="true"> · </span><code>the_actual_two_time_gaussian_readouts_retain_all_four_variances</code><span aria-hidden="true"> · </span><code>the_fresh_gaussian_increment_is_independent_of_the_earlier_field</code><span aria-hidden="true"> · </span><code>the_current_field_backward_slope_covariance_is_one</code><span aria-hidden="true"> · </span><code>the_two_time_current_slope_residual_has_the_actual_conditional_variance</code><span aria-hidden="true"> · </span><code>the_current_field_and_backward_slope_realize_the_actual_gaussian_regression</code><span aria-hidden="true"> · </span><code>the_actual_backward_slope_has_zero_conditional_mean_given_the_past</code><span aria-hidden="true"> · </span><code>the_actual_backward_slope_has_nonzero_regression_on_the_current_field</code><span aria-hidden="true"> · </span><code>current_conditioning_does_not_equal_past_conditioning_for_the_same_backward_slope</code><span aria-hidden="true"> · </span><code>the_two_time_residual_variance_is_positive</code><span aria-hidden="true"> · </span><code>the_current_conditioned_velocity_flux_is_twice_the_smooth_variance_normalized_flux</code><span aria-hidden="true"> · </span><code>the_signed_sampled_crossing_probability_is_the_difference_of_actual_gaussian_tails</code><span aria-hidden="true"> · </span><code>the_actual_two_time_residual_variance_diverges_as_the_step_vanishes</code><span aria-hidden="true"> · </span><code>the_actual_sampled_count_regulator_converges_to_the_gaussian_tail_derivative</code><span aria-hidden="true"> · </span><code>the_sampled_count_limit_cannot_be_replaced_by_the_current_conditioned_velocity_flux</code><span aria-hidden="true"> · </span><code>matching_field_variance_does_not_identify_the_actual_gradient_fluxes</code><span aria-hidden="true"> · </span><code>the_actual_variance_normalized_gaussian_ensemble_has_unit_second_moment_derivative</code><span aria-hidden="true"> · </span><code>differentiating_the_same_gaussian_variance_fixes_the_smooth_mean_scale</code><span aria-hidden="true"> · </span><code>the_smooth_gaussian_control_realizes_the_variance_derivative_interchange</code><span aria-hidden="true"> · </span><code>the_same_continuous_gaussian_ensemble_supplies_counts_rates_and_coherence</code><span aria-hidden="true"> · </span><code>the_literal_signed_scale_recovers_the_actual_independent_residual</code><span aria-hidden="true"> · </span><code>the_positive_scale_printed_residual_is_not_independent_of_the_field</code><span aria-hidden="true"> · </span><code>actual_law_preserving_reflections_double_the_gaussian_absorption_family_nearby</code><span aria-hidden="true"> · </span><code>reflection_doubling_and_gaussian_tail_calculus_give_the_actual_first_passage_rate</code><span aria-hidden="true"> · </span><code>the_reflected_first_passage_rate_has_the_source_sharp_k_mean_scale_normalization</code><span aria-hidden="true"> · </span><code>no_step_has_yet_been_removed_before_the_initial_observation</code><span aria-hidden="true"> · </span><code>surviving_one_more_step_tests_the_new_field_value</code><span aria-hidden="true"> · </span><code>the_pre_step_survival_event_is_measurable</code><span aria-hidden="true"> · </span><code>the_observed_prefix_is_the_actual_measurable_history</code><span aria-hidden="true"> · </span><code>the_surviving_history_region_is_measurable</code><span aria-hidden="true"> · </span><code>the_joint_history_region_retains_every_preceding_survival_test</code><span aria-hidden="true"> · </span><code>the_pre_step_law_retains_the_actual_observed_prefix</code><span aria-hidden="true"> · </span><code>the_pre_step_law_has_the_actual_remaining_mass</code><span aria-hidden="true"> · </span><code>killing_at_the_current_step_restricts_the_propagated_law</code><span aria-hidden="true"> · </span><code>pre_step_survival_and_the_existing_through_step_event_agree</code><span aria-hidden="true"> · </span><code>the_existing_killed_law_is_the_after_step_restriction</code><span aria-hidden="true"> · </span><code>positive_surviving_mass_gives_an_actual_conditional_probability_law</code><span aria-hidden="true"> · </span><code>survivor_conditioning_preserves_null_events</code><span aria-hidden="true"> · </span><code>an_integrable_query_remains_integrable_after_positive_survival_conditioning</code><span aria-hidden="true"> · </span><code>an_actual_past_known_future_with_no_current_recovery_has_survival_history_dependence</code><span aria-hidden="true"> · </span><code>both_conditional_predictions_preserve_the_same_surviving_ensemble_average</code><span aria-hidden="true"> · </span><code>a_nonatomic_independent_residual_prevents_every_current_state_reconstruction</code><span aria-hidden="true"> · </span><code>every_sampled_filter_observation_has_its_actual_gaussian_law</code><span aria-hidden="true"> · </span><code>every_sampled_filter_observation_is_measurable</code><span aria-hidden="true"> · </span><code>the_current_and_innovation_have_their_actual_product_gaussian_law</code><span aria-hidden="true"> · </span><code>the_actual_filter_future_has_no_measurable_reconstruction_from_the_current_field</code><span aria-hidden="true"> · </span><code>a_positive_gaussian_rectangle_survives_the_entire_selected_past</code><span aria-hidden="true"> · </span><code>the_full_surviving_past_still_recovers_the_actual_future_field</code><span aria-hidden="true"> · </span><code>the_actual_gaussian_filter_retains_history_dependence_after_survival_conditioning</code><span aria-hidden="true"> · </span><code>the_positive_resolution_prefix_is_measurable</code><span aria-hidden="true"> · </span><code>equation_three_ten_uses_the_actual_joint_history_law</code><span aria-hidden="true"> · </span><code>an_actual_joint_density_supplies_the_source_history_integral</code><span aria-hidden="true"> · </span><code>a_markov_history_supplies_the_selected_forward_prediction</code><span aria-hidden="true"> · </span><code>null_current_reconstruction_graphs_remain_impossible_after_positive_conditioning</code><span aria-hidden="true"> · </span><code>a_past_known_query_without_current_recovery_obstructs_the_selected_prediction</code><span aria-hidden="true"> · </span><code>the_continuous_survival_event_tests_every_intermediate_resolution</code><span aria-hidden="true"> · </span><code>the_continuous_gaussian_first_hit_event_is_closed</code><span aria-hidden="true"> · </span><code>the_actual_continuous_survival_event_is_open_and_measurable</code><span aria-hidden="true"> · </span><code>an_actual_positive_gaussian_population_survives_every_intermediate_resolution</code><span aria-hidden="true"> · </span><code>actual_continuous_survivors_have_a_normalized_initial_law</code><span aria-hidden="true"> · </span><code>the_continuous_past_retains_the_future_reconstruction</code><span aria-hidden="true"> · </span><code>the_actual_gaussian_history_is_not_current_sufficient_even_after_continuous_survival</code><span aria-hidden="true"> · </span><code>the_conditioned_continuous_filter_history_is_not_markov</code><span aria-hidden="true"> · </span><code>an_actual_product_cohort_has_the_product_probability</code><span aria-hidden="true"> · </span><code>conditioning_an_actual_product_cohort_keeps_the_same_current_law</code><span aria-hidden="true"> · </span><code>two_positive_surviving_cohorts_with_identical_current_laws_and_opposite_outcomes_exclude_current_recovery</code><span aria-hidden="true"> · </span><code>a_past_known_observable_without_current_recovery_obstructs_prediction</code><span aria-hidden="true"> · </span><code>both_survivor_cohort_coordinates_are_measurable</code><span aria-hidden="true"> · </span><code>an_actual_open_gaussian_interval_has_positive_probability</code><span aria-hidden="true"> · </span><code>both_actual_survivor_cohorts_are_measurable</code><span aria-hidden="true"> · </span><code>both_actual_survivor_cohorts_have_positive_probability</code><span aria-hidden="true"> · </span><code>both_cohorts_have_the_same_current_conditional_gaussian_law</code><span aria-hidden="true"> · </span><code>the_current_and_residual_reconstruct_both_band_amplitudes</code><span aria-hidden="true"> · </span><code>every_resolution_retains_the_current_and_second_band</code><span aria-hidden="true"> · </span><code>every_low_cohort_trajectory_survives_through_resolution_one</code><span aria-hidden="true"> · </span><code>every_high_cohort_trajectory_survives_the_past_but_crosses_at_resolution_one</code><span aria-hidden="true"> · </span><code>both_actual_cohorts_survive_the_entire_continuous_past</code><span aria-hidden="true"> · </span><code>both_future_crossing_events_are_measurable</code><span aria-hidden="true"> · </span><code>the_two_positive_cohorts_have_opposite_endpoint_and_first_passage_outcomes</code><span aria-hidden="true"> · </span><code>the_actual_conditional_endpoint_crossing_probabilities_are_zero_and_one</code><span aria-hidden="true"> · </span><code>the_actual_conditional_first_passage_probabilities_are_zero_and_one</code><span aria-hidden="true"> · </span><code>the_endpoint_indicator_is_an_actual_future_field_query</code><span aria-hidden="true"> · </span><code>the_two_band_past_measurably_reconstructs_the_entire_initial_sample</code><span aria-hidden="true"> · </span><code>both_actual_cohorts_are_selected_by_the_observed_past</code><span aria-hidden="true"> · </span><code>both_actual_cohorts_have_positive_probability_among_continuous_survivors</code><span aria-hidden="true"> · </span><code>both_actual_crossing_indicators_are_known_from_the_two_band_past</code><span aria-hidden="true"> · </span><code>both_actual_crossing_indicators_are_integrable_under_survivor_conditioning</code><span aria-hidden="true"> · </span><code>both_actual_crossing_indicators_fail_almost_sure_current_reconstruction</code><span aria-hidden="true"> · </span><code>the_actual_endpoint_and_first_passage_forecasts_both_require_the_surviving_history</code><span aria-hidden="true"> · </span><code>the_actual_future_barrier_query_refutes_current_state_sufficiency</code><span aria-hidden="true"> · </span><code>the_actual_gaussian_law_realizes_the_surviving_history_contrast</code><span aria-hidden="true"> · </span><code>both_actual_first_passage_forecasts_have_the_same_surviving_ensemble_mean</code><span aria-hidden="true"> · </span><code>an_actual_bounded_current_averaged_first_passage_forecast_exists</code><span aria-hidden="true"> · </span><code>an_existing_current_averaged_forecast_does_not_reproduce_the_full_surviving_history</code><span aria-hidden="true"> · </span><code>the_free_density_is_the_actual_gaussian_density</code><span aria-hidden="true"> · </span><code>the_free_gaussian_density_is_strictly_positive</code><span aria-hidden="true"> · </span><code>the_free_density_has_its_actual_field_derivative</code><span aria-hidden="true"> · </span><code>the_first_field_derivative_has_the_actual_second_derivative</code><span aria-hidden="true"> · </span><code>the_free_density_second_derivative_is_not_an_assigned_readout</code><span aria-hidden="true"> · </span><code>the_reflected_density_has_its_actual_field_derivative</code><span aria-hidden="true"> · </span><code>the_reflected_field_derivative_has_the_actual_second_derivative</code><span aria-hidden="true"> · </span><code>the_reflected_second_derivative_is_the_derivative_of_the_same_density</code><span aria-hidden="true"> · </span><code>the_reflection_image_vanishes_at_the_barrier</code><span aria-hidden="true"> · </span><code>the_actual_barrier_derivative_has_the_negative_flux_sign</code><span aria-hidden="true"> · </span><code>the_actual_barrier_derivative_is_strictly_negative</code><span aria-hidden="true"> · </span><code>the_reflected_density_is_positive_strictly_below_the_barrier</code><span aria-hidden="true"> · </span><code>the_reflection_extension_changes_sign_across_the_barrier</code><span aria-hidden="true"> · </span><code>the_killed_density_is_nonnegative_and_absorbing</code><span aria-hidden="true"> · </span><code>the_gaussian_normalization_has_its_actual_variance_derivative</code><span aria-hidden="true"> · </span><code>the_free_density_has_its_actual_variance_derivative</code><span aria-hidden="true"> · </span><code>the_reflected_density_has_its_actual_variance_derivative</code><span aria-hidden="true"> · </span><code>the_reflected_density_satisfies_the_actual_absorbing_heat_equation</code><span aria-hidden="true"> · </span><code>the_killed_density_agrees_on_the_closed_surviving_region</code><span aria-hidden="true"> · </span><code>the_killed_density_has_the_actual_interior_field_derivative</code><span aria-hidden="true"> · </span><code>the_killed_density_has_the_actual_interior_second_derivative</code><span aria-hidden="true"> · </span><code>the_killed_density_has_the_actual_interior_variance_derivative</code><span aria-hidden="true"> · </span><code>the_killed_density_satisfies_the_actual_absorbing_heat_equation</code><span aria-hidden="true"> · </span><code>the_killed_density_has_the_actual_left_boundary_flux</code><span aria-hidden="true"> · </span><code>the_killed_density_has_zero_right_boundary_derivative</code><span aria-hidden="true"> · </span><code>the_killed_density_is_not_two_sided_differentiable_at_the_barrier</code><span aria-hidden="true"> · </span><code>a_totalized_two_sided_derivative_cannot_replace_the_physical_boundary_flux</code><span aria-hidden="true"> · </span><code>zero_variance_initial_data_is_a_dirac_law_not_the_zero_density</code><span aria-hidden="true"> · </span><code>the_image_density_is_an_actual_shifted_gaussian</code><span aria-hidden="true"> · </span><code>the_reflected_density_is_integrable</code><span aria-hidden="true"> · </span><code>the_gaussian_density_integral_is_its_actual_event_probability</code><span aria-hidden="true"> · </span><code>the_image_mass_below_the_barrier_is_the_actual_free_tail</code><span aria-hidden="true"> · </span><code>the_surviving_density_integral_is_one_minus_twice_the_actual_gaussian_tail</code><span aria-hidden="true"> · </span><code>clipping_above_the_barrier_keeps_the_actual_survival_integral</code><span aria-hidden="true"> · </span><code>the_density_readout_has_derivatives_of_the_same_actual_surface</code><span aria-hidden="true"> · </span><code>the_density_formula_table_uses_actual_derivatives_and_gaussian_integrals</code><span aria-hidden="true"> · </span><code>actual_path_reflections_realize_the_density_table_event_probabilities</code><span aria-hidden="true"> · </span><code>actual_free_gaussian_diffusion_does_not_supply_the_absorbing_boundary</code><span aria-hidden="true"> · </span><code>the_unit_reflected_density_has_a_strictly_negative_second_derivative_at_zero</code><span aria-hidden="true"> · </span><code>the_legacy_density_formula_is_the_same_reflection_extension</code><span aria-hidden="true"> · </span><code>the_legacy_zero_second_derivative_cannot_realize_its_own_density</code><span aria-hidden="true"> · </span><code>the_logarithmic_readout_is_an_actual_log_mass_coordinate_derivative</code><span aria-hidden="true"> · </span><code>actual_reflection_and_mass_calibration_give_the_signed_cumulative_derivative</code><span aria-hidden="true"> · </span><code>actual_first_passage_mass_readout_retains_the_signed_chain_rule</code><span aria-hidden="true"> · </span><code>the_actual_left_boundary_gives_positive_abundance_with_the_positive_variance_factor</code><span aria-hidden="true"> · </span><code>the_literal_negative_variance_factor_is_the_signed_cumulative_derivative</code><span aria-hidden="true"> · </span><code>the_hierarchical_branch_separates_negative_cumulative_derivative_and_positive_abundance</code><span aria-hidden="true"> · </span><code>a_cumulative_halo_mass_identification_transports_both_signed_and_positive_readouts</code><span aria-hidden="true"> · </span><code>the_literal_equation_three_eight_keeps_its_extra_log_mass_slope</code><span aria-hidden="true"> · </span><code>the_inverse_square_mass_curve_has_actual_logarithmic_slope_minus_two</code><span aria-hidden="true"> · </span><code>a_constant_variance_curve_cannot_have_a_negative_logarithmic_mass_slope</code><span aria-hidden="true"> · </span><code>the_free_density_field_derivative_decays_at_both_infinite_endpoints</code><span aria-hidden="true"> · </span><code>the_reflected_density_has_zero_lower_boundary_derivative</code><span aria-hidden="true"> · </span><code>the_normalized_abundance_has_the_linear_barrier_and_squared_exponent</code><span aria-hidden="true"> · </span><code>the_path_mass_readout_uses_actual_calibration_and_both_boundary_endpoints</code><span aria-hidden="true"> · </span><code>actual_reflection_and_calibration_supply_the_mass_spectrum_formula_table</code><span aria-hidden="true"> · </span><code>the_nonunit_mass_control_has_an_actual_variance_curve_and_negative_boundary_derivative</code><span aria-hidden="true"> · </span><code>every_realized_hierarchical_mass_readout_separates_cumulative_sign_and_abundance</code><span aria-hidden="true"> · </span><code>the_nonunit_density_and_mass_control_is_actually_realized</code><span aria-hidden="true"> · </span><code>the_actual_nonunit_mass_control_rejects_the_literal_gaussian_expression</code><span aria-hidden="true"> · </span><code>the_actual_nonunit_mass_control_rejects_the_squared_prefactor_hybrid</code><span aria-hidden="true"> · </span><code>the_literal_boundary_expression_is_not_positive_abundance_in_the_actual_nonunit_control</code><span aria-hidden="true"> · </span><code>the_nonunit_mass_curve_detects_a_spurious_second_logarithmic_slope</code><span aria-hidden="true"> · </span><code>both_shared_abundance_controls_have_the_actual_negative_left_boundary_derivative</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (16)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>sharp_k_mass_spectrum_atom_retains_equation_three_nine</code><span aria-hidden="true"> · </span><code>a_realized_sharp_k_atom_separates_signed_cumulative_mass_and_positive_abundance</code><span aria-hidden="true"> · </span><code>sharp_k_mass_spectrum_atom_retains_reflection_diffusion_and_langevin</code><span aria-hidden="true"> · </span><code>sharp_k_mass_spectrum_atom_separates_one_point_and_surviving_densities</code><span aria-hidden="true"> · </span><code>sharp_k_mass_spectrum_atom_derives_reflected_factor_two</code><span aria-hidden="true"> · </span><code>general_filter_atom_retains_selected_crossing_formula_readouts</code><span aria-hidden="true"> · </span><code>complete_result_atom_retains_sharp_and_correlated_filter_semantics</code><span aria-hidden="true"> · </span><code>excursion_set_setup_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>sharp_k_first_crossing_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>general_filter_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>n_body_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>merger_and_bias_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>qualified_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_result_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (13)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>routes_have_exact_dependency_closure</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>local_inputs_and_calculation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>setup_and_result_steps_apply_exact_inputs</code><span aria-hidden="true"> · </span><code>shared_abundance_consumes_terminal_sharp_k_result</code><span aria-hidden="true"> · </span><code>sharp_k_result_is_not_numerically_justified</code><span aria-hidden="true"> · </span><code>general_filter_result_retains_numerical_status</code><span aria-hidden="true"> · </span><code>simulation_result_retains_interpretive_status</code><span aria-hidden="true"> · </span><code>complete_result_retains_open_scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (23)</h3>
+            <p class="identifier-run"><code>gaussianHierarchySetup</code><span aria-hidden="true"> · </span><code>thresholdMassInterpretationSetup</code><span aria-hidden="true"> · </span><code>establishedExcursionSetSetup</code><span aria-hidden="true"> · </span><code>sharpKFirstCrossingLocalSetup</code><span aria-hidden="true"> · </span><code>sharpKFirstCrossingSetup</code><span aria-hidden="true"> · </span><code>sharpKFirstCrossingCalculation</code><span aria-hidden="true"> · </span><code>sharpKMassSpectrum</code><span aria-hidden="true"> · </span><code>sharedThresholdedAbundance</code><span aria-hidden="true"> · </span><code>generalFilterLocalSetup</code><span aria-hidden="true"> · </span><code>generalFilterSetup</code><span aria-hidden="true"> · </span><code>generalFilterCalculation</code><span aria-hidden="true"> · </span><code>generalFilterAssessment</code><span aria-hidden="true"> · </span><code>nBodyComparisonLocalSetup</code><span aria-hidden="true"> · </span><code>nBodyComparisonSetup</code><span aria-hidden="true"> · </span><code>nBodyComparisonCalculation</code><span aria-hidden="true"> · </span><code>qualifiedNBodyAssessment</code><span aria-hidden="true"> · </span><code>twoBarrierLocalSetup</code><span aria-hidden="true"> · </span><code>twoBarrierSetup</code><span aria-hidden="true"> · </span><code>twoBarrierCalculation</code><span aria-hidden="true"> · </span><code>mergerAndBiasResult</code><span aria-hidden="true"> · </span><code>qualifiedScopeLocal</code><span aria-hidden="true"> · </span><code>qualifiedScope</code><span aria-hidden="true"> · </span><code>completePaperResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (23)</h3>
+            <p class="identifier-run"><code>hierarchySetup</code><span aria-hidden="true"> · </span><code>thresholdMapping</code><span aria-hidden="true"> · </span><code>excursionSetup</code><span aria-hidden="true"> · </span><code>sharpLocalSetup</code><span aria-hidden="true"> · </span><code>sharpSetup</code><span aria-hidden="true"> · </span><code>sharpCalculation</code><span aria-hidden="true"> · </span><code>sharpResult</code><span aria-hidden="true"> · </span><code>sharedAbundance</code><span aria-hidden="true"> · </span><code>generalLocalSetup</code><span aria-hidden="true"> · </span><code>generalSetup</code><span aria-hidden="true"> · </span><code>generalCalculation</code><span aria-hidden="true"> · </span><code>generalResult</code><span aria-hidden="true"> · </span><code>simulationLocalSetup</code><span aria-hidden="true"> · </span><code>simulationSetup</code><span aria-hidden="true"> · </span><code>simulationCalculation</code><span aria-hidden="true"> · </span><code>simulationResult</code><span aria-hidden="true"> · </span><code>mergerLocalSetup</code><span aria-hidden="true"> · </span><code>mergerSetup</code><span aria-hidden="true"> · </span><code>mergerCalculation</code><span aria-hidden="true"> · </span><code>mergerResult</code><span aria-hidden="true"> · </span><code>scopeLocal</code><span aria-hidden="true"> · </span><code>scope</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (23)</h3>
+            <p class="identifier-run"><code>stateHierarchySetup</code><span aria-hidden="true"> · </span><code>stateThresholdMapping</code><span aria-hidden="true"> · </span><code>deriveExcursionSetup</code><span aria-hidden="true"> · </span><code>stateSharpLocalSetup</code><span aria-hidden="true"> · </span><code>assembleSharpSetup</code><span aria-hidden="true"> · </span><code>supplySharpCalculation</code><span aria-hidden="true"> · </span><code>deriveSharpResult</code><span aria-hidden="true"> · </span><code>realizeSharedAbundance</code><span aria-hidden="true"> · </span><code>stateGeneralLocalSetup</code><span aria-hidden="true"> · </span><code>assembleGeneralSetup</code><span aria-hidden="true"> · </span><code>supplyGeneralCalculation</code><span aria-hidden="true"> · </span><code>deriveGeneralResult</code><span aria-hidden="true"> · </span><code>stateSimulationLocalSetup</code><span aria-hidden="true"> · </span><code>assembleSimulationSetup</code><span aria-hidden="true"> · </span><code>supplySimulationCalculation</code><span aria-hidden="true"> · </span><code>deriveSimulationResult</code><span aria-hidden="true"> · </span><code>stateMergerLocalSetup</code><span aria-hidden="true"> · </span><code>assembleMergerSetup</code><span aria-hidden="true"> · </span><code>supplyMergerCalculation</code><span aria-hidden="true"> · </span><code>deriveMergerResult</code><span aria-hidden="true"> · </span><code>stateQualifiedScopeLocal</code><span aria-hidden="true"> · </span><code>deriveQualifiedScope</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (7)</h3>
+            <p class="identifier-run"><code>excursionSetSetup</code><span aria-hidden="true"> · </span><code>sharpKFirstCrossing</code><span aria-hidden="true"> · </span><code>generalFilters</code><span aria-hidden="true"> · </span><code>nBodyAssessment</code><span aria-hidden="true"> · </span><code>mergerAndBias</code><span aria-hidden="true"> · </span><code>qualifiedScope</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (7)</h3>
+            <p class="identifier-run"><code>gaussianThresholdConstruction</code><span aria-hidden="true"> · </span><code>exactSharpKFirstPassage</code><span aria-hidden="true"> · </span><code>correlatedFilterNumerics</code><span aria-hidden="true"> · </span><code>limitedSimulationComparison</code><span aria-hidden="true"> · </span><code>conditionalTwoBarrierHistory</code><span aria-hidden="true"> · </span><code>explicitDomainLimitations</code><span aria-hidden="true"> · </span><code>completeQualifiedAssessment</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="excursionSetSetup">
+        <h3 data-route-field="identifier"><code>excursionSetSetup</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>gaussianThresholdConstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateHierarchySetup</code>, <code>stateThresholdMapping</code>, <code>deriveExcursionSetup</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>excursionSetup</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="sharpKFirstCrossing">
+        <h3 data-route-field="identifier"><code>sharpKFirstCrossing</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactSharpKFirstPassage</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>excursionSetSetup</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSharpLocalSetup</code>, <code>assembleSharpSetup</code>, <code>supplySharpCalculation</code>, <code>deriveSharpResult</code>, <code>realizeSharedAbundance</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>sharpResult</code>, <code>sharedAbundance</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="generalFilters">
+        <h3 data-route-field="identifier"><code>generalFilters</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>correlatedFilterNumerics</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>excursionSetSetup</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateGeneralLocalSetup</code>, <code>assembleGeneralSetup</code>, <code>supplyGeneralCalculation</code>, <code>deriveGeneralResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>generalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="nBodyAssessment">
+        <h3 data-route-field="identifier"><code>nBodyAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>limitedSimulationComparison</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>sharpKFirstCrossing</code>, <code>generalFilters</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSimulationLocalSetup</code>, <code>assembleSimulationSetup</code>, <code>supplySimulationCalculation</code>, <code>deriveSimulationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>simulationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="mergerAndBias">
+        <h3 data-route-field="identifier"><code>mergerAndBias</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conditionalTwoBarrierHistory</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>sharpKFirstCrossing</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMergerLocalSetup</code>, <code>assembleMergerSetup</code>, <code>supplyMergerCalculation</code>, <code>deriveMergerResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>mergerResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="qualifiedScope">
+        <h3 data-route-field="identifier"><code>qualifiedScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>explicitDomainLimitations</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>sharpKFirstCrossing</code>, <code>generalFilters</code>, <code>nBodyAssessment</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateQualifiedScopeLocal</code>, <code>deriveQualifiedScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scope</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeResult">
+        <h3 data-route-field="identifier"><code>completeResult</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completeQualifiedAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>excursionSetSetup</code>, <code>sharpKFirstCrossing</code>, <code>generalFilters</code>, <code>nBodyAssessment</code>, <code>mergerAndBias</code>, <code>qualifiedScope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong>
+      This edition translates proposition-valued Lean content into expository
+      physics prose while preserving route boundaries and epistemic qualifiers.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/BondColeEfstathiouKaiser1991.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/BondColeEfstathiouKaiser1991/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/BondColeEfstathiouKaiser1991/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>
+    ← Return to reading
+  </button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-hierarchy","label":"Setup: Gaussian hierarchy","terms":["Gaussian hierarchy","hierarchical background","moving collapse threshold"]},
+      {"target":"concept-threshold-map","label":"Interpretation: threshold to mass","terms":["threshold–mass interpretation","threshold-to-mass map","filter scale is mapped to mass","virialized mass"]},
+      {"target":"concept-cloud","label":"Problem: cloud in cloud","terms":["cloud-in-cloud problem","cloud-in-cloud miscounting","cloud-in-cloud accounting","nested clouds"]},
+      {"target":"concept-sharp-walk","label":"Setup: sharp-k Markov walk","terms":["sharp-k Markov walk","Markov Brownian walk","independent Gaussian modes","sharp-k setup"]},
+      {"target":"concept-first-crossing","label":"Calculation: first upcrossing","terms":["first upcrossing","first-upcrossing rate","first-crossing history","prior crossings"]},
+      {"target":"concept-press-schechter","label":"Result: normalized Press–Schechter spectrum","terms":["normalized Press–Schechter spectrum","Press–Schechter mass spectrum","factor-of-two correction","normalized collapsed fraction"]},
+      {"target":"concept-shared-abundance","label":"Framework: shared thresholded abundance","terms":["shared thresholded abundance","shared abundance result","thresholded-collapse abundance framework","missing-mass accounting"]},
+      {"target":"concept-general","label":"Route: general-filter histories","terms":["general-filter histories","general filters","correlated-filter numerics","non-Markov histories"]},
+      {"target":"concept-simulation","label":"Evidence: qualified N-body assessment","terms":["qualified N-body assessment","N-body comparison","simulation comparison","friends-of-friends catalogs"]},
+      {"target":"concept-particle","label":"Evidence: particle identification","terms":["particle identification","particle-by-particle halo identification","low-mass particle identification"]},
+      {"target":"concept-two-barrier","label":"Route: two-barrier history","terms":["two-barrier history","two barriers","conditional first crossing","biased massive progenitors"]},
+      {"target":"concept-scope","label":"Scope: qualified limitations","terms":["qualified scope","field-scale-to-halo map","low-mass breakdown","dissipative galaxy physics"]},
+      {"target":"concept-grounding","label":"Semantics: theory–world grounding","terms":["theory–world grounding","grounding theorem","represented world","world-representation premise"]},
+      {"target":"concept-complete","label":"Conclusion: complete qualified result","terms":["complete qualified result","complete paper result","complete six-component conjunction"]},
+      {"target":"eq-hierarchy","label":"Equation 1: Gaussian hierarchy","terms":["variance as resolution","spherical-collapse threshold"]},
+      {"target":"eq-threshold-map","label":"Equation 2: threshold and mass","terms":["calibrated filter scale","threshold excursion"]},
+      {"target":"eq-sharp-k","label":"Equation 3: sharp-k first passage","terms":["absorbing barrier","reflection construction","diffusion solution","Langevin description"]},
+      {"target":"eq-tail-accounting","label":"Equation 4: tail accounting","terms":["raw Gaussian tail","differential mass spectrum"]},
+      {"target":"eq-three-nine","label":"Source equation 3.9: mass spectrum","terms":["equation 3.9","absorbing-barrier derivative","Gaussian Press–Schechter form","sqrt 2 pi"]},
+      {"target":"eq-general","label":"Equation 5: correlated filters","terms":["local Smoluchowski equation","trajectory ensembles","crossing bounds","numerical first-crossing spectra"]},
+      {"target":"eq-simulation","label":"Equation 6: empirical distinction","terms":["mean mass-function agreement","rare-object statistics","decisive filter selection"]},
+      {"target":"eq-two-barrier","label":"Equation 7: conditional history","terms":["constrained mass function","early epoch","late epoch"]},
+      {"target":"eq-scope","label":"Equation 8: domain limits","terms":["halo edges","high-mass statistical estimate","galaxy applications"]},
+      {"target":"eq-complete","label":"Equation 9: complete synthesis","terms":["logical assembly","six established components"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

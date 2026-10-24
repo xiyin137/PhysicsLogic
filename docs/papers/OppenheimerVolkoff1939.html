@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Oppenheimer and Volkoff's 1939 massive-neutron-core paper.">
+  <title>On Massive Neutron Cores — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 127</span></div>
+      <p class="kicker">Formal reconstruction · static spherical general relativity, perfect-fluid hydrostatics, cold ideal neutron matter, numerical equilibrium families, mass turning points, fixed-particle-number stability, Tolman comparisons, high-density de-idealization, finite translated bounds, nonstatic scope, contraction expectation, and explicit absence of a horizon theorem</p>
+      <h1>On Massive Neutron Cores</h1>
+      <p class="subtitle">From Einstein hydrostatics to an ideal-neutron mass curve—and from that model-dependent static limit to a carefully qualified stellar-evolution outlook</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> J. Robert Oppenheimer and George M. Volkoff</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.OppenheimerVolkoff1939</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">For a static, spherically symmetric, isotropic neutron core with no mass motion, no transverse stress, and zero cosmological constant, a supplied Einstein-equation calculation yields equation (5)'s pressure-gradient relation and, on regular interior points, the coupled enclosed-mass and pressure equations (9)-(10), together with a zero-pressure surface and continuous matching to exterior Schwarzschild geometry. Adding a controlled cold ideal-neutron model—no thermal energy, radiation, energy generation, or interparticle forces—plus a supplied Fermi calculation now retains the printed equations (11)-(19): density, pressure, EOS scale, maximum-momentum parameter, proper particle density, geometrized radial system, unit choice, and dimensionless radial system. Numerical integration then produces an equilibrium family and a singular infinite-central-pressure solution with finite particle number. The calculated mass curve first rises, reaches a maximum, and falls: it has one low-mass equilibrium, two intermediate-mass equilibria, no static equilibrium above the model limit, and a numerical maximum near 0.7 solar masses. A separate fixed-particle-number free-energy calculation classifies the quasi-Newtonian branch as stable and the condensed and singular branches as unstable. Imported Tolman solutions give only rough qualitative support for the finite mass scale and singular behavior. Application to stellar matter is explicitly qualified by imported lower-core and ordinary-matter scales, uncertainty in the high-density equation of state, and neglected nuclear forces. Repulsive high-density forces may raise the bound to a distinct value, while the paper's stated energy–pressure condition retains only finiteness, not the original numerical limit. Nonstatic evolution is required but left open; continued contraction and distant-observer slowing are author expectations, and no black-hole or horizon conclusion is established. The complete scoped result is a conjunction of these six technical and interpretive outputs, while theory–world grounding remains an additional premise.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">7 routes · 26 semantic claims · 26 sourced steps · 124 primary semantic theorems · 1 independent relativistic-equilibrium root · 1 cold-neutron numerical route with an independently derived vacuum surface · 1 mass-curve route · 2 parallel stability and Tolman branches · 1 high-density stellar-matter scope route · 1 complete synthesis route declared as the main conclusion · 1 translated de-idealization adapter · 1 grounded shared self-gravitating mass-limit adapter with source-sensitive provenance · 26 formal countermodels · 6 epistemic-status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal reconstruction separates kinematics from calculation. Static spherical labels do not supply the relativistic hydrostatic equations. The imported calculation supplies differentiability and Einstein equations (3)-(5); Lean defines mass from the actual radial metric and derives the coupled equations (9)-(10). Boundary conditions and exterior matching remain separate inputs.</p>
+        <p>The cold-neutron calculation is not a prose label: its selected scalar readout retains equations (11)-(19), while a named Fermi-EOS output alone is refuted by a finite countermodel. Even with those formulas, the equation of state does not supply a maximum-mass curve by itself. Numerical integration generates the equilibrium family, and a second calculation identifies its turning point and multiplicity. Stability is then a separate fixed-particle-number free-energy classification, not an automatic reading of the turning point.</p>
+        <p>The source map treats each implication-shaped calculation as an independent supplied contract. Certified predecessor results and local assumptions are consumed only by the later result steps that apply those contracts; they do not manufacture the existence of the calculations themselves.</p>
+        <p>The 0.7-solar-mass static limit belongs to the cold ideal Fermi model. The final route retains uncertain high-density matter, an alternative finite bound under repulsive forces, an open nonstatic problem, and only a qualified contraction expectation. It explicitly withholds a horizon or finite-time-collapse theorem.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement below comes only from <code>OppenheimerVolkoff1939.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Einstein reduction, the Fermi-integral derivation, numerical integration, mass-curve extraction, free-energy classification, Tolman comparison, and high-density assessment remain independent proposition-valued inputs. The equation-(5)/(9)/(10) hydrostatic package and equation-(11)-(19) cold-neutron package are separate source-map outputs reconstructed from checked established results; result steps still apply the imported calculations to selected setups and checked <code>ClaimsHold</code> predecessor maps. No modern black-hole interpretation is added.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#equilibrium">2 · Relativistic equilibrium</a><a href="#neutron-family">3 · Cold-neutron family</a><a href="#mass-curve">4 · Mass curve</a><a href="#stability">5 · Stability and analytic checks</a><a href="#stellar-scope">6 · Stellar-matter scope</a><a href="#nonstatic">7 · Nonstatic outlook</a><a href="#shared-semantics">8 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>A single hydrostatic root develops into a model family, a turning point, two diagnostic branches, and a qualified synthesis</h2></div>
+        <p class="lead dropcap">The static Einstein system is the only independent route. The cold ideal-neutron specialization depends on it, and the mass curve depends on the resulting numerical family. From that curve the argument branches: one route classifies stability by fixed-particle-number free energy, while another compares imported Tolman solutions. The stellar-matter route requires the curve and both diagnostics; the final route conjoins all six preceding results.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>Relativistic hydrostatic system</strong><span>static spherical perfect fluid · equations (5), (9), (10) · zero-pressure boundary · Schwarzschild matching</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ cold ideal-neutron equation of state and numerical integration</div>
+          <div class="route-node entropy"><strong>Cold-neutron equilibrium family</strong><span>equations (11)-(19) · finite central-pressure family · singular infinite-pressure solution · finite particle number</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ central-parameter mass curve</div>
+          <div class="route-node warning"><strong>Model-dependent static mass limit</strong><span>one / two / no equilibria · maximum near 0.7 solar masses</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ two distinct checks</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node extension"><strong>Free-energy stability</strong><span>quasi-Newtonian stable · condensed and singular unstable</span></div></div>
+            <div class="route-branch"><div class="route-node extension"><strong>Tolman comparison</strong><span>imported analytic solutions · rough order-of-magnitude and singular-branch support</span></div></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ high-density application with caveats</div>
+          <div class="route-node primary"><strong>Complete scoped assessment</strong><span>translated finite bound · nonstatic problem open · contraction expected · no horizon conclusion</span></div>
+          <figcaption id="route-caption">Figure 1. Seven routes. The complete assessment is a checked conjunction, but its later interpretive components retain their imported, approximate, open, and expectational statuses.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Static spherical matter to hydrostatic equations</td><td><span class="status paper-derivation">Einstein-equation calculation</span></td><td>The metric labels alone do not supply the equations or boundary matching.</td></tr>
+          <tr><td>Relativistic system to cold-neutron family</td><td><span class="status approximation">controlled idealization</span></td><td>Thermal energy and interparticle forces are neglected.</td></tr>
+          <tr><td>Equation of state to mass curve</td><td><span class="status paper-derivation">numerical integration and curve extraction</span></td><td>The equation of state alone does not yield a turning point.</td></tr>
+          <tr><td>Turning point to stable/unstable branches</td><td><span class="status approximation">controlled free-energy reasoning</span></td><td>Stability requires a separate fixed-particle-number calculation.</td></tr>
+          <tr><td>Tolman solutions to confirmation</td><td><span class="status imported">imported and approximate evidence</span></td><td>The comparisons are explicitly qualitative.</td></tr>
+          <tr><td>Ideal model to actual stellar matter</td><td><span class="status approximation">qualified extrapolation</span></td><td>The high-density equation of state and nuclear forces remain uncertain.</td></tr>
+          <tr><td>Static mass limit to future evolution</td><td><span class="status open">open nonstatic obligation</span></td><td>No horizon or finite-time-collapse theorem follows.</td></tr>
+          <tr><td>Continued contraction</td><td><span class="status expectation">author expectation</span></td><td>It is retained alongside, not substituted for, the open evolution problem.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="equilibrium">
+        <div class="section-head"><span class="section-number">02</span><h2>Einstein's equations turn the static spherical perfect-fluid setup into a boundary-value problem</h2></div>
+        <p class="lead">The setup selects a physical neutron core in general relativity, a static spherically symmetric metric, matter with no bulk motion, no transverse stress, an isotropic perfect-fluid stress tensor, and zero cosmological constant.</p>
+
+        <p>The supplied calculation inserts the metric and stress tensor into Einstein's equations and supplies the literal reduction (3)-(5) for differentiable radial metric, temporal metric, and pressure functions. Each equation system selects its metric explicitly. The calculation separately supplies the zero-pressure surface, exterior vacuum, continuous matching, distant-mass identification, and central conditions. It does not assume the first-order rewrite.</p>
+
+        <div class="equation" id="eq-static-einstein-reduction">
+          8*pi*p=exp(-lambda)*(nu'/r+1/r^2)-1/r^2.
+          <br>8*pi*rho=exp(-lambda)*(lambda'/r-1/r^2)+1/r^2.
+          <br>p'=-(p+rho)*nu'/2.
+          <span class="condition">Actual differentiable functions; G=c=1; rho is proper energy density evaluated through rho(p(r)).</span>
+        </div>
+
+        <div class="equation" id="eq-actual-metric-mass">
+          u(r)=r*(1-exp(-lambda(r)))/2; exp(-lambda(r))=1-2*u(r)/r.
+          <br>For r&gt;0: r-2*u(r)=r*exp(-lambda(r))&gt;0.
+          <span class="condition">Finite real potentials cover the static patch, not a continuation through a horizon or a proof of central regularity.</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-equilibrium">
+          static spherical isotropic core + general relativity
+          + supplied Einstein-equation and boundary calculation
+          <br>
+          ⇒ on <code>0 &lt; r</code>, <code>0 &lt; p</code>, <code>2u &lt; r</code>:
+          <code>dp/dr = -((p + rho(p))/2) nu'</code>,
+          <code>du/dr = 4 pi rho(p) r^2</code>, and
+          <code>dp/dr = -((p + rho(p))/(r(r - 2u)))(4 pi p r^3 + u)</code>,
+          with zero-pressure surface and continuous Schwarzschild matching.
+          <span class="condition"><code>einstein_equations_establish_relativistic_hydrostatic_system</code> and <code>equations_five_nine_and_ten_retain_relativistic_hydrostatic_values</code>; journal pp. 375–376, equations (3)–(10)</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>Lean differentiates the metric mass and uses equation (4) to derive equation (9). Eliminating the temporal metric derivative between equations (3) and (5) derives equation (10), retaining both pressure contributions and the static-metric denominator. The source map exposes the result as a separate <code>equilibriumFormula</code> output. This is coordinate-volume gravitational mass balance, not an integral of proper rest mass over proper volume.</p>
+
+        <div class="equation" id="eq-actual-relativistic-first-order">
+          u'(r)=4*pi*r^2*rho(r).
+          <br>p'(r)=-(p(r)+rho(r))*(4*pi*p(r)*r^3+u(r))/(r*(r-2*u(r))).
+          <span class="condition">Derived from equations (3)-(5) and the metric definition of u, not independently assigned derivative values.</span>
+        </div>
+
+        <p>Three smooth local diagnostics retain positive pressure, energy
+          density, and mass at r=1. They separate mass balance plus pressure
+          conservation from the missing Einstein pressure equation, the two
+          Einstein metric equations from pressure conservation, and the
+          relativistic pressure law from its Newtonian replacement. They are
+          not global neutron-star solutions. The older named-system and scalar
+          report controls remain separate diagnostics.</p>
+      </section>
+
+      <section id="neutron-family">
+        <div class="section-head"><span class="section-number">03</span><h2>The cold ideal-neutron family requires both an equation of state and numerical integration</h2></div>
+        <p class="lead">The specialization is a controlled model of a nonradiating core with no energy generation. Matter is a cold degenerate Fermi gas of particles with neutron rest mass; thermal energy and interparticle forces are neglected.</p>
+
+        <p><code>ColdNeutronEquationOfStateFormulaReadout</code> retains the parametric density and pressure, neutron-mass EOS scale, logarithmic momentum parameter, and proper particle density. The raw calculation supplies geometrized equations (16)-(17) and represented physical constants. The dimensionless fields and unit choice are derived. The literal plus-sign equation (19) remains a separate predicate, not a premise about the actual rescaled derivative. The selected matter, metric, state, and corresponding radial points are tied together by <code>ColdNeutronEquationOfStateFormulaReadoutRepresentsSelectedPhysicsAt</code>.</p>
+
+        <div class="equation derivation">
+          <code>rho = K (sinh t - t)</code>,
+          <code>p = (1/3) K (sinh t - 8 sinh(t/2) + 3t)</code>,
+          <code>K = pi neutronRestMassValue^4 lightSpeedValue^5 / (4 planckConstantValue^3)</code>,
+          <br>
+          <code>t = 4 log(maximumMomentumValue/(neutronRestMassValue lightSpeedValue) + sqrt(1 + (maximumMomentumValue/(neutronRestMassValue lightSpeedValue))^2))</code>,
+          <code>properParticleNumberDensityValue = (8 pi/(3 planckConstantValue^3)) maximumMomentumValue^3</code>,
+          <br>
+          <code>du/dr = 4 pi r^2 K (sinh t - t)</code>,
+          <code>dt/dr = -4/[r(r-2u)] · [(sinh t - 2 sinh(t/2))/(cosh t - 4 cosh(t/2) + 3)] · [(4/3) pi K r^3 (sinh t - 8 sinh(t/2) + 3t) + u]</code>,
+          <br>
+          <code>K = 1/(4 pi)</code>,
+          <code>du/dr = r^2 (sinh t - t)</code>,
+          <code>dt/dr = -4/[r(r-2u)] · [(sinh t - 2 sinh(t/2))/(cosh t - 4 cosh(t/2) + 3)] · [(1/3) r^3 (sinh t + 8 sinh(t/2) + 3t) + u]</code>.
+          <span class="condition">Original p. 377, equations (11)-(19). <code>GeometrizedSourceInputsAt</code> supplies (11)-(17); <code>EquationsEighteenAndNineteenDimensionlessSystemAt</code> records the literal printed claim, not an accepted derivative equation.</span>
+        </div>
+
+        <p>The last displayed bracket preserves equation (19) exactly as printed, with <code>+ 8 sinh(t/2)</code>; equations (12) and (17) contain <code>- 8 sinh(t/2)</code>. Actual rescaling preserves the latter sign. Lean checks this distinction and proves that the printed equation cannot describe the same derivative at a positive-density interior. It also checks the logarithm domain, positive EOS scale, nonnegative particle density, and equation (18)'s zero-parameter mass derivative.</p>
+
+        <p>The selected readout now represents an actual positive-pressure,
+          positive-energy-density interior point. Metric, pressure, mass,
+          Fermi-parameter, and rescaled slopes are derivatives of their
+          corresponding functions. The Fermi and dimensionless fields have
+          explicit differentiability conditions at the stated points. Their
+          actual unit map now derives the dimensionless system and exposes
+          the printed discrepancy. This does not certify which sign was used
+          in the reported numerical integrations or revalidate Table I.</p>
+
+        <div class="equation" id="eq-dimensional-constant-map">
+          m_g=G*m/c^2; h_g=G*h/c^3; p_g=G*p_max/c^3.
+          <br>K_phys=pi*m^4*c^5/(4*h^3); K_g=G*K_phys/c^4.
+          <br>p_g/m_g=p_max/(m*c); (8*pi/(3*h_g^3))*p_g^3=(8*pi/(3*h^3))*p_max^3.
+          <span class="condition">h is Planck's constant, not hbar. This geometrization preserves the initial length unit; final dimensionless volume rescaling is separate.</span>
+        </div>
+
+        <div class="equation" id="eq-physical-unit-calibration">
+          a=1/sqrt(4*pi*K_g)&gt;0; b=c^2*a/G; tau=a/c.
+          <br>a^2=h^3/(pi^2*m^4*c*G); a^2*K_g=1/(4*pi).
+          <br>c*tau/a=1; G*b*tau^2/a^3=1; K_phys/(b*c^2/a^3)=1/(4*pi).
+          <span class="condition">m,c,h,G&gt;0. The positive squared form retains the original length formula; no exact identification with rounded numerical unit reports is asserted.</span>
+        </div>
+
+        <div class="equation" id="eq-actual-unit-map">
+          R=a*s; v(s)=u(a*s)/a; T(s)=t(a*s).
+          <br>dv/ds=du/dR at R=a*s; dT/ds=a*dt/dR at R=a*s.
+          <br>u(R)=a*v(s); M_grav=b*v(s).
+          <span class="condition">Actual functions and derivatives at corresponding points. Dimensional gravitational mass is not proper rest mass or an independently assigned numerical table label.</span>
+        </div>
+
+        <div class="equation derivation" id="eq-derived-dimensionless-system">
+          F(T)=(sinh(T)-2*sinh(T/2))/(cosh(T)-4*cosh(T/2)+3).
+          <br>v'=s^2*(sinh(T)-T).
+          <br>T'_derived=-4*F(T)/(s*(s-2*v))*[s^3*(sinh(T)-8*sinh(T/2)+3*T)/3+v].
+          <span class="condition"><code>DerivedDimensionlessSystemAt</code> follows from (16)-(17), represented constants, and the actual unit map. The raw calculation does not assume this output.</span>
+        </div>
+
+        <div class="equation" id="eq-printed-rate-discrepancy">
+          T'_printed=-4*F(T)/(s*(s-2*v))*[s^3*(sinh(T)+8*sinh(T/2)+3*T)/3+v].
+          <br>s&gt;0, 2*v&lt;s, T&gt;0 imply T'_printed&lt;T'_derived.
+          <span class="condition">Printed equation (19) is retained literally and rejected as the same actual derivative. <code>neutron_family_exposes_printed_equation_nineteen_discrepancy</code> derives this obstruction from positive energy density.</span>
+        </div>
+
+        <div class="equation" id="eq-nonunit-radial-control">
+          a=2; K_g=1/(16*pi); R=2; s=1; u=1/2; v=1/4; T=log(4).
+          <br>u(R)=1/2+(15/8-log(4))*(R-2); t(R)=log(4)+(27/2-12*log(4))*(R-2).
+          <br>u'=v'=15/8-log(4)&gt;0; t'=27/2-12*log(4)&lt;0.
+          <br>T'_derived=27-24*log(4); T'_printed=-69-24*log(4); T'_derived-T'_printed=96.
+          <span class="condition">Smooth local diagnostics with positive pressure and density, not whole neutron-star solutions. The same fields reject a missing parameter-derivative factor and omitted mass normalization.</span>
+        </div>
+
+        <div class="equation" id="eq-particle-mass-scaling">
+          m becomes q*m, q&gt;0: a becomes a/q^2 and b becomes b/q^2.
+          <br>Doubling particle mass quarters both units; it does not halve them.
+          <span class="condition">h,c,G remain fixed. Comparing whole physical stars additionally requires the same dimensionless profile; global solution uniqueness is not inferred from a change of units.</span>
+        </div>
+
+        <div class="equation" id="eq-neutron-radial-growth">
+          At the selected matter interior: r&gt;0, p(r)&gt;0, rho(r)&gt;0, 2*u(r)&lt;r.
+          <br>u'(r)=4*pi*r^2*rho(r)&gt;0.
+          <span class="condition">The completed neutron family derives and consumes NonvacuousMassGrowthAt; it does not assume the mass-growth conclusion.</span>
+        </div>
+
+        <p>A separately selected zero-Fermi-parameter stellar surface has its own boundary-indexed readout and a domain retaining positive mass, light speed, Planck constant, radius, and regular enclosed-mass geometry. Equation (14) proves that <code>t_b = 0</code> is equivalent to zero maximum Fermi momentum. Equations (11)-(12), (15), and (18) therefore derive zero maximum momentum, energy density, pressure, particle density, and enclosed-mass derivative without importing those outputs.</p>
+
+        <div class="equation derivation">
+          <code>t_b = 0</code>
+          <code>⇔ maximumMomentumValue = 0</code>
+          <br>
+          <code>⇒ rho = p = properParticleNumberDensityValue = du/dr = 0</code>,
+          <code>cosh(t_b) - 4 cosh(t_b/2) + 3 = 0</code>.
+          <span class="condition"><code>equation_fourteen_zero_parameter_iff_zero_maximum_momentum</code>, <code>surface_source_inputs_derive_vacuum_boundary</code>, <code>cold_neutron_family_derives_vacuum_surface</code>; journal p. 377, equations (11)-(15), (18), and the stated surface endpoint</span>
+        </div>
+
+        <p>The radial Fermi-factor denominator vanishes at the endpoint, so equations (17) and (19) are not asserted there. The explicit unit-scale counterexample <code>physical_vacuum_surface_is_not_a_regular_fermi_interior</code> satisfies the surface-source equations while falsifying the interior nonzero-denominator condition: this physically inhabited boundary is not a regular interior point.</p>
+        <p>The separately represented surface mass function is differentiable.
+          Its zero dimensionless slope is therefore an actual derivative,
+          as checked by <code>neutron_vacuum_surface_has_actual_zero_dimensionless_mass_derivative</code>,
+          rather than the default value of a derivative at a nonsmooth point.</p>
+
+        <p>Because analytic integration is unavailable, the equilibrium equations are integrated numerically from a finite central parameter to the zero-pressure surface; mass and radius are calculated. A singular infinite-central-pressure solution is also constructed, with finite total particle number.</p>
+
+        <div class="equation conclusion" id="eq-neutron-family">
+          relativistic hydrostatic system
+          + cold ideal-neutron assumptions
+          + Fermi equation-of-state calculation
+          + center-to-surface numerical integration
+          <br>
+          ⇒ an equilibrium family with calculated mass and radius,
+          together with the derived actual unit map and a singular infinite-central-pressure solution
+          whose total particle number is finite.
+          <span class="condition"><code>cold_neutron_calculation_derives_rescaled_formula_package</code>, <code>cold_neutron_equation_of_state_and_numerics_establish_equilibrium_family</code>; original pp. 374, 377-378</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>A named cold Fermi equation of state does not itself supply the printed formulas, and the printed formulas do not themselves supply an integrated family. The countermodels <code>named_cold_neutron_equation_of_state_does_not_supply_printed_formulas</code> and <code>cold_neutron_equation_of_state_does_not_supply_mass_curve</code> preserve both distinctions; the source map exposes the retained package as its own <code>neutronFormula</code> output and independently derives the <code>neutronSurface</code> output from the checked family result.</p>
+      </section>
+
+      <section id="mass-curve">
+        <div class="section-head"><span class="section-number">04</span><h2>The numerical family rises to a maximum mass and then turns back</h2></div>
+        <p class="lead">The mass-curve route takes the calculated equilibrium family parameterized by central degeneracy. Its supplied Table-I/Figure-1 calculation follows the mass as that central parameter increases.</p>
+
+        <div class="equation conclusion" id="eq-mass-curve">
+          integrated cold-neutron equilibrium family
+          + supplied central-parameter mass-curve calculation
+          <br>
+          ⇒ mass initially rises, reaches a maximum, and falls;
+          one equilibrium below the lower range,
+          two equilibria in the intermediate range,
+          no static equilibrium above the model limit,
+          and a maximum near 0.7 solar masses.
+          <span class="condition"><code>numerical_family_establishes_mass_curve_and_static_limit</code>; journal p. 378, Table I and Figure 1</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>This is a finite static-equilibrium limit within the cold ideal-neutron regime. It is not yet a stability theorem, an actual-matter universal bound, or a conclusion about dynamical collapse.</p>
+      </section>
+
+      <section id="stability">
+        <div class="section-head"><span class="section-number">05</span><h2>Stability and analytic comparison are two separate descendants of the mass curve</h2></div>
+        <h3>Fixed-particle-number free energy</h3>
+        <p class="lead">The stability setup selects free energy at fixed particle number and retains the expected low-density match with a nonrelativistic polytropic analysis. The supplied calculation imports the first stable minimum, keeps the free-energy curve continuous in the central parameter, records the second equilibrium position, and uses a separate classification rule to make that second point a maximum or inflection rather than another minimum.</p>
+
+        <div class="equation conclusion" id="eq-stability">
+          equilibrium mass curve
+          + expected low-density polytrope match
+          + imported first minimum
+          + continuous fixed-particle-number curve
+          + second-equilibrium classification rule
+          <br>
+          ⇒ quasi-Newtonian branch stable,
+          condensed branch unstable,
+          and singular branch unstable.
+          <span class="condition"><code>free_energy_route_classifies_stable_and_unstable_branches</code>; journal pp. 378–379</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>The turning point alone is insufficient: <code>mass_turning_point_does_not_supply_free_energy_stability_classification</code> gives a formal witness. Stable and unstable branch labels also do not reconstruct the continuous curve: <code>stable_and_unstable_branch_labels_do_not_supply_continuous_free_energy_curve</code> blocks that shortcut. The source map marks the free-energy classification as controlled approximation.</p>
+
+        <h3>Imported Tolman solutions</h3>
+        <p>Tolman solutions IV and VI are selected as analytic comparisons. A supplied approximate comparison says that solution IV has a comparable equation of state, a finite maximum mass of the relevant order, and that solution VI matches the singular high-density behavior.</p>
+
+        <div class="equation" id="eq-tolman">
+          numerical mass curve + imported Tolman IV and VI
+          + rough analytic comparison
+          <br>
+          ⇒ qualitative support for a finite maximum-mass scale
+          and for the singular high-density branch.
+          <span class="condition"><code>tolman_solutions_qualitatively_confirm_mass_limit_and_singular_branch</code>; journal pp. 379–380</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>This is evidence, not a second exact derivation of the numerical result. Its audit retains both imported-result and controlled-approximation status.</p>
+      </section>
+
+      <section id="stellar-scope">
+        <div class="section-head"><span class="section-number">06</span><h2>Actual stellar matter requires a translated bound, not identification with the ideal 0.7-solar-mass value</h2></div>
+        <p class="lead">The scope setup combines the mass curve, stability classification, Tolman comparison, and validity of a high-density extrapolation. The assessment then imports an approximately 0.1-solar-mass minimum stable neutron-core estimate and an approximately 1.5-solar-mass ordinary-matter threshold, using them to delimit the ideal-core application.</p>
+
+        <p>The high-density Fermi equation of state is uncertain. Attractive nuclear forces can facilitate contraction. Repulsive high-density forces can increase the pressure and relax the ideal limiting mass to a distinct upper-bound parameter.</p>
+
+        <div class="equation conclusion" id="eq-translated-bound">
+          ideal cold-neutron static limit
+          + uncertain high-density equation of state
+          + selected repulsive-force de-idealization
+          + paper's nonnegative energy-density-minus-three-pressure condition
+          <br>
+          ⇒ the ideal limit is translated to a different upper mass,
+          while finiteness of the mass bound is retained.
+          <span class="condition"><code>stellar_scope_realizes_robust_translated_finite_mass_bound</code> and <code>selected_repulsive_force_model_retains_translated_finite_mass_bound</code>; journal p. 381</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>The translated bound is not asserted equal to the ideal numerical value. The generic de-idealization context explicitly distinguishes the cold Fermi equation of state, the repulsive force model, the ideal mass parameter, and the new finite upper-bound parameter. The countermodel <code>ideal_fermi_mass_limit_is_not_a_universal_actual_matter_limit</code> enforces the same boundary.</p>
+      </section>
+
+      <section id="nonstatic">
+        <div class="section-head"><span class="section-number">07</span><h2>The static calculation ends with an open evolution problem and a qualified contraction expectation</h2></div>
+        <p class="lead">The stellar-matter assessment says that the static model does not determine nonstatic evolution and that nonstatic solutions are required for long-time behavior. It separately records the expectation that sufficiently massive cores continue contracting and that the evolution slows for a distant observer.</p>
+
+        <div class="equation conclusion" id="eq-qualified-outlook">
+          mass curve + stability + analytic comparison
+          + imported stellar scales + high-density assessment
+          <br>
+          ⇒ ideal-core range retained as limited,
+          high-density equation of state retained as uncertain,
+          repulsive-force bound retained as finite but shifted,
+          nonstatic solutions required,
+          continued contraction expected,
+          and no black-hole or horizon conclusion established.
+          <span class="condition"><code>model_limit_and_caveats_yield_qualified_contraction_outlook</code>; journal pp. 380–381</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>The distinction is exact: the nonstatic problem is an open obligation, continued contraction is an author expectation, and absence of a horizon conclusion is an explicit output. <code>no_static_equilibrium_does_not_prove_horizon_or_finite_time_collapse</code> blocks the modernized shortcut.</p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">08</span><h2>The complete assessment and the reusable mass-limit model retain separate grounding requirements</h2></div>
+        <p class="lead">The complete source-map route conjoins six established results: the relativistic hydrostatic system, cold-neutron family, mass curve, stability classification, Tolman comparison, and qualified stellar-matter conclusion.</p>
+
+        <div class="equation conclusion" id="eq-complete">
+          hydrostatic system + cold-neutron family + mass curve
+          + stability classification + Tolman comparison
+          + qualified stellar-matter outlook
+          <br>
+          ⇒ complete scoped assessment.
+          <span class="condition"><code>independent_routes_establish_complete_scoped_result</code>; declared main conclusion</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>This technical conjunction is not automatically grounded. <code>TheoryModelGrounding</code> separately requires that the relativistic cold-neutron-core theory use the selected core and that the core represent the selected massive-neutron-core world. Given both inputs, <code>complete_result_and_grounding_establish_grounded_assessment</code> forms the grounded complete assessment. The formal countermodel shows that completed routes alone do not supply these links.</p>
+
+        <p>The shared self-gravitating mass-limit adapter selects the cold ideal-neutron body, general-relativistic gravity, equation of state, equilibrium construction, limiting mass, and model scope. Its numerical turning-point construction remains paper-local. The established neutron family first exposes <code>SelectedColdNeutronEquilibriumSetup</code>: static spherical isotropic perfect-fluid GR with zero cosmological constant and cold nonradiating, noninteracting neutron matter. The Einstein-equation reduction, boundary matching, Fermi equation of state, numerical integration, turning point, finite limit, retained scope, and no-static-equilibrium conclusion are not setup assumptions.</p>
+
+        <p>The source-sensitive adapter records the derivation that earns the shared phenomenon. <code>OppenheimerVolkoffMassLimitDerivation</code> selects the relativistic-hydrostatic, cold-neutron numerical, turning-point, and qualified-limit route. <code>OppenheimerVolkoffMassLimitDerivationObtains</code> requires the raw equilibrium and integration contracts, mass-curve calculation, independently certified stability and Tolman branches, and final scope assessment. <code>neutron_core_source_inputs_make_shared_mass_limit_route_applicable</code> reconstructs the route from those stages without identifying it with Chandrasekhar's analytic index-three-polytrope calculation.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Source-sensitive neutron-core explanation</span><span class="status deduction">raw relativistic numerical derivation + shared route</span></div><p>The model-scoped static mass limit carries an Oppenheimer–Volkoff-specific source while preserving its high-density uncertainty and no-horizon scope.</p><span class="source-anchor"><code>neutron_core_limit_realizes_structural_mass_limit_explanation</code> · <code>neutron_core_source_inputs_realize_structural_mass_limit_explanation</code> · <code>neutron_core_source_inputs_realize_source_structural_mass_limit_explanation</code> · journal pp. 375–381</span></div>
+
+        <p>A checked bridge maps that source-native input conjunction to the complete shared setup required for grounding. Grounding consumes no hydrostatic, equation-of-state, mass-curve, finite-limit, scope, or maximum-interpretation output. The established shared endpoint has the complementary output-led shape: it stores exact selected semantics and all direct realized facts, from which the calculation and maximum-interpretation contracts are reconstructed.</p>
+
+        <div class="equation" id="eq-shared-limit">
+          qualified stellar-matter result + explicit maximum-interpretation bridge
+          ⇒ established shared self-gravitating equilibrium mass limit;
+          <br>
+          plus explicit theory/core and core/world grounding
+          ⇒ grounded shared mass limit,
+          with every shared claim transferred to theory and world semantics.
+          <span class="condition"><code>established_equilibrium_family_exposes_selected_cold_neutron_setup</code>, <code>paper_inputs_make_shared_selected_equilibrium_limit_setup</code>, <code>neutron_core_route_establishes_shared_mass_limit</code>, <code>neutron_core_limit_establishes_grounded_shared_mass_limit</code>, and <code>grounded_neutron_core_limit_transfers_every_shared_claim</code></span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>The adapter exports the model-dependent equilibrium limit together with its uncertainty and no-horizon scope. It does not turn that model into a universal law for actual high-density matter.</p>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-equilibrium" data-concept-definition><h3>Relativistic hydrostatic system</h3><p>The static spherical perfect-fluid Einstein reduction retaining equation (5) and regular-interior coupled equations (9)-(10), together with the zero-pressure surface and exterior matching.</p><span class="source-anchor"><code>EstablishedRelativisticEquilibriumSystem</code> · <code>equations_five_nine_and_ten_retain_relativistic_hydrostatic_values</code></span></article>
+          <article class="concept-entry" id="concept-idealization" data-concept-definition><h3>Cold ideal-neutron model</h3><p>A degenerate neutron Fermi gas neglecting thermal energy, radiation, energy generation, and interparticle forces.</p><span class="source-anchor"><code>ColdNeutronIntegrationSetup</code></span></article>
+          <article class="concept-entry" id="concept-family" data-concept-definition><h3>Numerical equilibrium family</h3><p>The physical EOS, derived unit-rescaled system, separate center-to-zero-pressure numerical inputs, and singular infinite-central-pressure solution with finite particle number. The conflicting printed equation (19) is not assumed of the actual functions.</p><span class="source-anchor"><code>SelectedColdNeutronEquationOfStateFormulaPackageAt</code> · <code>EstablishedColdNeutronEquilibriumFamily</code></span></article>
+          <article class="concept-entry" id="concept-vacuum-surface" data-concept-definition><h3>Cold-neutron vacuum surface</h3><p>The independently represented zero-Fermi-parameter endpoint, with derived zero maximum momentum, density, pressure, particle density, and enclosed-mass derivative; the radial Fermi denominator vanishes there.</p><span class="source-anchor"><code>SelectedColdNeutronVacuumSurfaceAt</code> · <code>cold_neutron_family_derives_vacuum_surface</code></span></article>
+          <article class="concept-entry" id="concept-mass-curve" data-concept-definition><h3>Model static mass limit</h3><p>The numerical rise, maximum, and fall of equilibrium mass, with one, two, or no static solutions across mass ranges.</p><span class="source-anchor"><code>EstablishedEquilibriumMassCurve</code></span></article>
+          <article class="concept-entry" id="concept-stability" data-concept-definition><h3>Free-energy stability</h3><p>The controlled fixed-particle-number chain from expected low-density polytrope agreement and a continuous central-parameter curve to the stable, unstable, and maximum-or-inflection classifications.</p><span class="source-anchor"><code>EstablishedStabilityClassification</code></span></article>
+          <article class="concept-entry" id="concept-tolman" data-concept-definition><h3>Tolman comparison</h3><p>Imported approximate analytic evidence for the finite mass scale and singular high-density behavior.</p><span class="source-anchor"><code>EstablishedTolmanComparison</code></span></article>
+          <article class="concept-entry" id="concept-deidealization" data-concept-definition><h3>Translated finite bound</h3><p>A distinct upper mass under the selected repulsive-force model, preserving finiteness without preserving the ideal numerical value.</p><span class="source-anchor"><code>toRepulsiveForceTranslatedDeidealizationContext</code></span></article>
+          <article class="concept-entry" id="concept-nonstatic" data-concept-definition><h3>Open nonstatic evolution</h3><p>The explicit statement that static equilibria do not determine long-time dynamics and no horizon conclusion is established.</p><span class="source-anchor"><code>EstablishedQualifiedStellarMatterConclusion</code></span></article>
+          <article class="concept-entry" id="concept-contraction" data-concept-definition><h3>Contraction expectation</h3><p>The author expectation of indefinite contraction and distant-observer slowing, retained separately from proof.</p><span class="source-anchor"><code>StellarMatterScopeAssessment</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory–world grounding</h3><p>The additional links saying the selected theory uses the core and the core represents the selected physical world.</p><span class="source-anchor"><code>TheoryModelGrounding</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared self-gravitating mass limit</h3><p>The reusable setup and direct relativistic numerical turning-point outputs, with grounding kept free of calculated conclusions.</p><span class="source-anchor"><code>selectedSelfGravitatingMassLimitModel</code> · <code>SelectedColdNeutronEquilibriumSetup</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, blocked shortcuts, and provenance</h2></div>
+        <p>The source map declares seven routes, twenty-six claims, and twenty-six sourced steps. Coverage interprets every atom, certifies every route from checked premise maps, and proves exhaustive realization. Route certificates establish inherited availability only. The six-part complete scoped result is the declared main conclusion.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Relativistic equilibrium</td><td>—</td><td>Hydrostatic formula package + static spherical system</td><td><span class="status paper-derivation">independent Einstein root</span></td></tr>
+          <tr><td>Cold-neutron integration</td><td>Relativistic equilibrium</td><td>EOS formula package + derived vacuum surface + ideal-neutron numerical family</td><td><span class="status approximation">controlled idealization</span></td></tr>
+          <tr><td>Equilibrium mass curve</td><td>Cold-neutron integration</td><td>Multiplicity and static mass limit</td><td><span class="status paper-derivation">numerical turning point</span></td></tr>
+          <tr><td>Stability classification</td><td>Mass curve</td><td>Stable and unstable branches</td><td><span class="status approximation">fixed-particle free energy</span></td></tr>
+          <tr><td>Tolman comparison</td><td>Mass curve</td><td>Qualitative analytic confirmation</td><td><span class="status imported">imported approximate evidence</span></td></tr>
+          <tr><td>Stellar-matter scope</td><td>Mass curve; stability; Tolman comparison</td><td>Translated bound and qualified evolution outlook</td><td><span class="status open">approximate, imported, open, expectational</span></td></tr>
+          <tr><td>Complete assessment</td><td>All six prior routes</td><td>Complete scoped conjunction</td><td><span class="status deduction">logical synthesis</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Relativistic equilibrium · <code>relativistic_equilibrium_route_is_semantically_realized</code></summary><div>Certifies the static spherical setup and supplied Einstein reduction, reconstructs the established system, then projects equation (5) and regular-interior coupled equations (9)-(10) as a separate checked formula output.</div></details>
+        <details><summary>Cold-neutron integration · <code>cold_neutron_integration_route_is_semantically_realized</code></summary><div>Reconstructs the hydrostatic result from checked premises, derives the unit-rescaled system from physical inputs, retains the separate numerical-family assumptions, and derives the zero-Fermi-parameter vacuum surface. The printed equation-(19) discrepancy is exposed, not adopted as a derivative premise.</div></details>
+        <details><summary>Mass curve · <code>equilibrium_mass_curve_route_is_semantically_realized</code></summary><div>Reconstructs the checked numerical family and certifies the turning point, equilibrium multiplicity, no-static-solution region, and approximate numerical maximum.</div></details>
+        <details><summary>Stability · <code>stability_classification_route_is_semantically_realized</code></summary><div>Reconstructs the checked curve and certifies the fixed-particle-number setup, free-energy calculation, and three branch classifications.</div></details>
+        <details><summary>Tolman comparison · <code>tolman_comparison_route_is_semantically_realized</code></summary><div>Reconstructs the checked curve and certifies selection of imported analytic solutions and their qualitative approximate comparison.</div></details>
+        <details><summary>Stellar scope · <code>stellar_matter_scope_route_is_semantically_realized</code></summary><div>Reconstructs curve, stability, and Tolman premises and certifies imported scales, translated finite bound, open nonstatic scope, expectation, and qualified conclusion.</div></details>
+        <details><summary>Complete paper · <code>complete_assessment_route_is_semantically_realized</code></summary><div>Reconstructs all six prior results from checked premises and assembles the complete six-part scoped result.</div></details>
+
+        <h3>All twenty-six source-mapped claims</h3>
+        <table><thead><tr><th>Claim group</th><th>Source anchor</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Relativistic setup, Einstein calculation, and hydrostatic system</td><td>journal pp. 375–376, equations (3)–(10)</td><td>Physical setup and paper derivation</td></tr>
+          <tr><td>Separate equation-(5)/(9)/(10) hydrostatic formula package</td><td>journal pp. 375–376</td><td>Formula projection from the checked system</td></tr>
+          <tr><td>Cold-neutron setup, equation/integration calculation, and equilibrium family</td><td>pp. 374, 377–378, equations (11)–(19)</td><td>Controlled idealization and paper derivation</td></tr>
+          <tr><td>Physical EOS and actual unit-rescaled system, with printed-(19) distinction</td><td>original p. 377</td><td>Derived rescaling retained by the checked family</td></tr>
+          <tr><td>Zero-Fermi-parameter vacuum surface and singular interior-denominator boundary</td><td>journal p. 377, equations (11)-(15), (18)</td><td>Derived physical endpoint from the checked family</td></tr>
+          <tr><td>Mass-curve calculation and static-limit result</td><td>p. 378, Table I and Figure 1</td><td>Numerical paper derivation from the certified family</td></tr>
+          <tr><td>Stability setup, calculation, and classification</td><td>pp. 378–379</td><td>Controlled free-energy reasoning</td></tr>
+          <tr><td>Tolman setup, comparison calculation, and evidential result</td><td>pp. 379–380</td><td>Imported and approximate evidence</td></tr>
+          <tr><td>Scope setup and assessment; imported bounds; repulsive bound; nonstatic scope; contraction expectation; qualified conclusion</td><td>pp. 375, 377, 380–381</td><td>Controlled, imported, open, and expectational</td></tr>
+          <tr><td>Complete scoped result</td><td>pp. 374–381</td><td>Checked conjunction</td></tr>
+        </tbody></table>
+
+        <h3>Selected formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Positive-pressure actual source system and unit rescaling</td><td>Literal plus-sign equation (19) for the same derivative</td><td><code>a_positive_actual_rescaling_does_not_supply_printed_equation_nineteen</code></td></tr>
+          <tr><td>Invariant Fermi parameter under a non-unit radial change</td><td>Unchanged radial parameter derivative</td><td><code>invariant_fermi_parameter_does_not_leave_its_radial_derivative_unchanged</code></td></tr>
+          <tr><td>Rescaled radial coordinate</td><td>Correct mass equation without mass normalization</td><td><code>changing_radius_without_mass_normalization_breaks_the_mass_equation</code></td></tr>
+          <tr><td>Physical energy density</td><td>Rest-mass-density conversion factor</td><td><code>energy_density_conversion_is_not_rest_mass_conversion</code></td></tr>
+          <tr><td>Changed particle rest mass with fixed h,c,G</td><td>Inverse-linear length scale</td><td><code>particle_mass_changes_are_not_inverse_linear_length_changes</code></td></tr>
+          <tr><td>Static and spherical labels</td><td>Relativistic hydrostatic equations</td><td><code>static_spherical_labels_do_not_supply_relativistic_equilibrium_equations</code></td></tr>
+          <tr><td>A named relativistic hydrostatic system</td><td>The printed equation-(5)/(9)/(10) package</td><td><code>named_relativistic_hydrostatic_system_does_not_supply_equations_five_nine_and_ten</code></td></tr>
+          <tr><td>Equation (9)'s mass derivative at a regular interior point</td><td>Equation (10)'s pressure derivative</td><td><code>mass_equation_nine_does_not_supply_pressure_equation_ten</code></td></tr>
+          <tr><td>Actual mass balance and pressure conservation with positive local matter</td><td>Relativistic first-order pressure law</td><td><code>mass_and_pressure_conservation_do_not_supply_relativistic_pressure_balance</code></td></tr>
+          <tr><td>Actual Einstein metric equations (3)-(4)</td><td>Pressure conservation</td><td><code>metric_equations_hold_without_pressure_conservation</code></td></tr>
+          <tr><td>Actual positive relativistic radial system</td><td>Newtonian pressure gradient</td><td><code>relativistic_radial_balance_does_not_supply_newtonian_pressure_law</code></td></tr>
+          <tr><td>Named cold-neutron Fermi-EOS output</td><td>Printed equations (11)-(19)</td><td><code>named_cold_neutron_equation_of_state_does_not_supply_printed_formulas</code></td></tr>
+          <tr><td>Physically inhabited zero-pressure stellar surface</td><td>Regular nonzero Fermi-factor interior denominator</td><td><code>physical_vacuum_surface_is_not_a_regular_fermi_interior</code></td></tr>
+          <tr><td>Cold-neutron equation of state</td><td>Integrated maximum-mass curve</td><td><code>cold_neutron_equation_of_state_does_not_supply_mass_curve</code></td></tr>
+          <tr><td>Position beyond the turning point</td><td>Free-energy instability</td><td><code>mass_turning_point_does_not_supply_free_energy_stability_classification</code></td></tr>
+          <tr><td>Stable and unstable branch labels</td><td>Continuous fixed-particle-number free-energy curve</td><td><code>stable_and_unstable_branch_labels_do_not_supply_continuous_free_energy_curve</code></td></tr>
+          <tr><td>Ideal Fermi model limit</td><td>Universal actual-matter limit</td><td><code>ideal_fermi_mass_limit_is_not_a_universal_actual_matter_limit</code></td></tr>
+          <tr><td>No static equilibrium</td><td>Horizon formation or finite-time collapse</td><td><code>no_static_equilibrium_does_not_prove_horizon_or_finite_time_collapse</code></td></tr>
+          <tr><td>Completed technical routes</td><td>Theory–world grounding</td><td><code>completed_technical_routes_do_not_supply_theory_model_grounding</code></td></tr>
+        </tbody></table>
+
+        <h3>Six epistemic-status audits</h3>
+        <p><code>cold_neutron_family_retains_controlled_idealization</code> preserves the ideal-gas assumptions. <code>stability_result_retains_controlled_free_energy_reasoning</code> retains the separate stability approximation. <code>tolman_comparison_retains_imported_and_approximate_status</code> records both evidence qualifiers. <code>qualified_scope_retains_imported_open_and_expected_inputs</code> preserves imported mass scales, nonstatic openness, and author expectation. <code>qualified_scope_retains_translated_bound_as_controlled_approximation</code> preserves the de-idealized bound's status. <code>complete_result_retains_idealized_approximate_open_and_expected_inputs</code> propagates those boundaries into the main conclusion.</p>
+
+        <h3>Shared-framework audits</h3>
+        <p><code>self_gravitating_mass_limit_model_retains_paper_semantics</code> checks the selected reusable model. <code>established_equilibrium_family_exposes_selected_cold_neutron_setup</code> and <code>paper_inputs_make_shared_selected_equilibrium_limit_setup</code> isolate the source-native input boundary. <code>neutron_core_limit_makes_shared_mass_limit_route_applicable</code> reconstructs the calculation contracts, while <code>neutron_core_limit_exhibits_nonvacuous_shared_mass_limit</code> records the direct output-led endpoint. <code>mass_limit_model_inputs_establish_theory_model_grounding</code> consumes only the complete setup and independent theory/world links. The translated-de-idealization theorems separately prove that finiteness survives the selected repulsive-force translation without identifying the two mass values.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source structure. <code>relativistic_equilibrium_route_exposes_equations_five_nine_and_ten_formula_package</code>, <code>cold_neutron_route_exposes_equations_eleven_through_nineteen_formula_package</code>, <code>routes_have_exact_predecessor_graph</code>, <code>local_setup_steps_do_not_claim_unearned_predecessors</code>, <code>calculation_and_assessment_contracts_are_independent_hypotheses</code>, <code>dependent_steps_name_inherited_outputs</code>, <code>result_steps_apply_exact_semantic_inputs</code>, <code>mass_curve_route_consumes_certified_family_without_setup_wrapper</code>, and <code>dependent_routes_consume_certified_predecessor_outputs</code> pin formula outputs, the derived vacuum surface, independent contracts, result-step applications, the family-to-curve chain, and all later inherited outputs. Coverage reconstructs those outputs from <code>ClaimsHold</code> rather than directly unpacking certificates. <code>every_source_claim_has_semantics</code> covers all twenty-five claims, and <code>route_semantic_realization_is_exhaustive</code> covers all seven routes. Every technical calculation and extrapolative judgment remains an explicit theorem input.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>J. R. Oppenheimer and G. M. Volkoff, <em>On Massive Neutron Cores</em>, <em>Physical Review</em> 55 (1939), 374–381.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (124)</h3>
+            <p class="identifier-run"><code>metric_mass_retains_static_denominator</code><span aria-hidden="true"> · </span><code>finite_metric_has_positive_static_denominator</code><span aria-hidden="true"> · </span><code>equation_eight_recovers_inverse_radial_metric</code><span aria-hidden="true"> · </span><code>metric_mass_has_actual_derivative</code><span aria-hidden="true"> · </span><code>einstein_density_equation_derives_mass_balance</code><span aria-hidden="true"> · </span><code>einstein_pressure_equation_determines_temporal_gradient</code><span aria-hidden="true"> · </span><code>einstein_reduction_derives_pressure_balance</code><span aria-hidden="true"> · </span><code>einstein_reduction_establishes_actual_first_order_system</code><span aria-hidden="true"> · </span><code>einstein_reduction_exhibits_nonvacuous_radial_mass_growth</code><span aria-hidden="true"> · </span><code>physical_first_order_pressure_decreases</code><span aria-hidden="true"> · </span><code>diagnostic_inverse_radial_metric</code><span aria-hidden="true"> · </span><code>diagnostic_mass_is_actual_metric_mass</code><span aria-hidden="true"> · </span><code>positive_mass_and_pressure_conservation_hold_for_actual_fields</code><span aria-hidden="true"> · </span><code>mass_and_pressure_conservation_do_not_supply_relativistic_pressure_balance</code><span aria-hidden="true"> · </span><code>temporal_diagnostic_has_actual_gradient</code><span aria-hidden="true"> · </span><code>metric_equations_hold_without_pressure_conservation</code><span aria-hidden="true"> · </span><code>relativistic_diagnostic_has_actual_pressure_gradient</code><span aria-hidden="true"> · </span><code>relativistic_diagnostic_satisfies_einstein_reduction</code><span aria-hidden="true"> · </span><code>relativistic_radial_balance_does_not_supply_newtonian_pressure_law</code><span aria-hidden="true"> · </span><code>converted_constants_are_positive</code><span aria-hidden="true"> · </span><code>geometrized_eos_scale_uses_converted_constants</code><span aria-hidden="true"> · </span><code>geometrized_momentum_preserves_the_fermi_parameter_ratio</code><span aria-hidden="true"> · </span><code>length_preserving_geometrization_preserves_particle_density</code><span aria-hidden="true"> · </span><code>length_unit_is_positive</code><span aria-hidden="true"> · </span><code>length_unit_squared_is_inverse_eos_scale</code><span aria-hidden="true"> · </span><code>length_unit_normalizes_geometrized_eos</code><span aria-hidden="true"> · </span><code>original_length_and_mass_scales</code><span aria-hidden="true"> · </span><code>restored_units_make_light_speed_and_gravity_one</code><span aria-hidden="true"> · </span><code>energy_density_units_give_the_normalized_eos</code><span aria-hidden="true"> · </span><code>changing_particle_mass_preserves_positive_constants</code><span aria-hidden="true"> · </span><code>particle_mass_changes_both_units_by_inverse_square</code><span aria-hidden="true"> · </span><code>RadialProfile.rescaled_mass_has_actual_derivative</code><span aria-hidden="true"> · </span><code>RadialProfile.rescaled_parameter_has_actual_derivative</code><span aria-hidden="true"> · </span><code>rescaling_equation_seventeen_preserves_its_pressure_sign</code><span aria-hidden="true"> · </span><code>positive_parameter_has_positive_fermi_factor</code><span aria-hidden="true"> · </span><code>printed_equation_nineteen_differs_at_every_positive_static_interior</code><span aria-hidden="true"> · </span><code>RadialProfile.actual_source_system_derives_rescaled_derivatives</code><span aria-hidden="true"> · </span><code>RadialProfile.actual_source_system_excludes_printed_parameter_equation</code><span aria-hidden="true"> · </span><code>nonunit_profile_has_actual_derivatives</code><span aria-hidden="true"> · </span><code>nonunit_profile_has_corresponding_physical_values</code><span aria-hidden="true"> · </span><code>logarithmic_parameter_has_exact_hyperbolic_factors</code><span aria-hidden="true"> · </span><code>logarithmic_parameter_has_positive_pressure_and_density</code><span aria-hidden="true"> · </span><code>nonunit_profile_has_three_distinct_parameter_rates</code><span aria-hidden="true"> · </span><code>nonunit_profile_realizes_the_positive_source_system</code><span aria-hidden="true"> · </span><code>nonunit_profile_has_actual_rescaled_derivatives</code><span aria-hidden="true"> · </span><code>a_positive_actual_rescaling_does_not_supply_printed_equation_nineteen</code><span aria-hidden="true"> · </span><code>invariant_fermi_parameter_does_not_leave_its_radial_derivative_unchanged</code><span aria-hidden="true"> · </span><code>changing_radius_without_mass_normalization_breaks_the_mass_equation</code><span aria-hidden="true"> · </span><code>nonunit_constants_have_physical_units</code><span aria-hidden="true"> · </span><code>energy_density_conversion_is_not_rest_mass_conversion</code><span aria-hidden="true"> · </span><code>particle_mass_changes_are_not_inverse_linear_length_changes</code><span aria-hidden="true"> · </span><code>actual_rescaling_derives_the_dimensionless_system</code><span aria-hidden="true"> · </span><code>equation_fourteen_log_argument_is_positive</code><span aria-hidden="true"> · </span><code>equation_thirteen_gives_positive_eos_scale</code><span aria-hidden="true"> · </span><code>positive_energy_density_selects_positive_fermi_parameter</code><span aria-hidden="true"> · </span><code>rescaled_positive_density_excludes_printed_equation_nineteen</code><span aria-hidden="true"> · </span><code>equation_fifteen_gives_nonnegative_particle_density</code><span aria-hidden="true"> · </span><code>equation_eighteen_gives_zero_mass_derivative_at_zero_parameter</code><span aria-hidden="true"> · </span><code>equation_fourteen_zero_parameter_iff_zero_maximum_momentum</code><span aria-hidden="true"> · </span><code>zero_parameter_makes_radial_fermi_denominator_vanish</code><span aria-hidden="true"> · </span><code>surface_source_inputs_derive_vacuum_boundary</code><span aria-hidden="true"> · </span><code>named_cold_neutron_equation_of_state_does_not_supply_printed_formulas</code><span aria-hidden="true"> · </span><code>physical_vacuum_surface_is_not_a_regular_fermi_interior</code><span aria-hidden="true"> · </span><code>source_value_distinguishes_rest_mass_from_gravitational_mass</code><span aria-hidden="true"> · </span><code>approximate_binding_excess_does_not_imply_exact_ten_percent</code><span aria-hidden="true"> · </span><code>positive_rest_mass_does_not_supply_positive_binding_deficit</code><span aria-hidden="true"> · </span><code>positive_gravitational_mass_does_not_supply_fixed_particle_number</code><span aria-hidden="true"> · </span><code>positive_gravitational_mass_does_not_supply_neutron_rest_mass</code><span aria-hidden="true"> · </span><code>positive_masses_do_not_determine_the_binding_mass_deficit</code><span aria-hidden="true"> · </span><code>positive_binding_does_not_supply_its_approximation_tolerance</code><span aria-hidden="true"> · </span><code>paper_binding_mass_witnesses_realize_shared_stellar_source_witnesses</code><span aria-hidden="true"> · </span><code>einstein_equations_establish_relativistic_hydrostatic_system</code><span aria-hidden="true"> · </span><code>equations_five_nine_and_ten_retain_relativistic_hydrostatic_values</code><span aria-hidden="true"> · </span><code>established_equilibrium_retains_actual_radial_system</code><span aria-hidden="true"> · </span><code>selected_formula_attachment_retains_actual_physical_interior</code><span aria-hidden="true"> · </span><code>selected_physical_fields_derive_actual_rescaling</code><span aria-hidden="true"> · </span><code>selected_units_and_inputs_derive_formula_package</code><span aria-hidden="true"> · </span><code>cold_neutron_equation_of_state_and_numerics_establish_equilibrium_family</code><span aria-hidden="true"> · </span><code>neutron_family_exhibits_nonvacuous_radial_mass_growth</code><span aria-hidden="true"> · </span><code>neutron_family_derives_original_length_and_mass_units</code><span aria-hidden="true"> · </span><code>neutron_family_retains_dimensional_momentum_and_particle_density</code><span aria-hidden="true"> · </span><code>neutron_family_retains_actual_unit_map</code><span aria-hidden="true"> · </span><code>neutron_family_restores_dimensional_radius_and_gravitational_mass</code><span aria-hidden="true"> · </span><code>neutron_family_exposes_printed_equation_nineteen_discrepancy</code><span aria-hidden="true"> · </span><code>neutron_family_retains_actual_fermi_and_rescaled_mass_derivatives</code><span aria-hidden="true"> · </span><code>cold_neutron_calculation_derives_rescaled_formula_package</code><span aria-hidden="true"> · </span><code>cold_neutron_family_derives_vacuum_surface</code><span aria-hidden="true"> · </span><code>neutron_vacuum_surface_has_actual_zero_dimensionless_mass_derivative</code><span aria-hidden="true"> · </span><code>numerical_family_establishes_mass_curve_and_static_limit</code><span aria-hidden="true"> · </span><code>numerical_mass_curve_retains_attained_universal_solar_mass_bound</code><span aria-hidden="true"> · </span><code>numerical_mass_curve_distinguishes_table_maximum_from_rounded_prose</code><span aria-hidden="true"> · </span><code>numerical_mass_curve_retains_positive_gravitational_binding_deficit</code><span aria-hidden="true"> · </span><code>free_energy_route_classifies_stable_and_unstable_branches</code><span aria-hidden="true"> · </span><code>stability_classification_retains_continuity_based_second_equilibrium</code><span aria-hidden="true"> · </span><code>tolman_solutions_qualitatively_confirm_mass_limit_and_singular_branch</code><span aria-hidden="true"> · </span><code>model_limit_and_caveats_yield_qualified_contraction_outlook</code><span aria-hidden="true"> · </span><code>stellar_scope_realizes_robust_translated_finite_mass_bound</code><span aria-hidden="true"> · </span><code>selected_repulsive_force_model_retains_translated_finite_mass_bound</code><span aria-hidden="true"> · </span><code>complete_result_retains_attained_universal_solar_mass_bound</code><span aria-hidden="true"> · </span><code>independent_routes_establish_complete_scoped_result</code><span aria-hidden="true"> · </span><code>complete_result_and_grounding_establish_grounded_assessment</code><span aria-hidden="true"> · </span><code>established_equilibrium_family_exposes_selected_cold_neutron_setup</code><span aria-hidden="true"> · </span><code>self_gravitating_mass_limit_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>paper_inputs_make_shared_selected_equilibrium_limit_setup</code><span aria-hidden="true"> · </span><code>neutron_core_limit_makes_shared_mass_limit_route_applicable</code><span aria-hidden="true"> · </span><code>neutron_core_route_establishes_shared_mass_limit</code><span aria-hidden="true"> · </span><code>neutron_core_limit_realizes_structural_mass_limit_explanation</code><span aria-hidden="true"> · </span><code>neutron_core_source_inputs_make_shared_mass_limit_route_applicable</code><span aria-hidden="true"> · </span><code>neutron_core_source_inputs_realize_structural_mass_limit_explanation</code><span aria-hidden="true"> · </span><code>neutron_core_source_inputs_realize_source_structural_mass_limit_explanation</code><span aria-hidden="true"> · </span><code>neutron_core_limit_exhibits_nonvacuous_shared_mass_limit</code><span aria-hidden="true"> · </span><code>mass_limit_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>neutron_core_limit_establishes_grounded_shared_mass_limit</code><span aria-hidden="true"> · </span><code>grounded_neutron_core_limit_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>named_relativistic_hydrostatic_system_does_not_supply_equations_five_nine_and_ten</code><span aria-hidden="true"> · </span><code>mass_equation_nine_does_not_supply_pressure_equation_ten</code><span aria-hidden="true"> · </span><code>static_spherical_labels_do_not_supply_relativistic_equilibrium_equations</code><span aria-hidden="true"> · </span><code>cold_neutron_equation_of_state_does_not_supply_mass_curve</code><span aria-hidden="true"> · </span><code>reported_supported_neutron_mass_does_not_bound_every_equilibrium</code><span aria-hidden="true"> · </span><code>mass_turning_point_does_not_supply_free_energy_stability_classification</code><span aria-hidden="true"> · </span><code>stable_and_unstable_branch_labels_do_not_supply_continuous_free_energy_curve</code><span aria-hidden="true"> · </span><code>ideal_fermi_mass_limit_is_not_a_universal_actual_matter_limit</code><span aria-hidden="true"> · </span><code>no_static_equilibrium_does_not_prove_horizon_or_finite_time_collapse</code><span aria-hidden="true"> · </span><code>completed_technical_routes_do_not_supply_theory_model_grounding</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (19)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>equilibrium_atom_retains_actual_radial_system</code><span aria-hidden="true"> · </span><code>neutron_family_atom_exhibits_nonvacuous_radial_mass_growth</code><span aria-hidden="true"> · </span><code>mass_curve_atom_retains_attained_universal_solar_mass_bound</code><span aria-hidden="true"> · </span><code>mass_curve_atom_distinguishes_table_maximum_from_rounded_prose</code><span aria-hidden="true"> · </span><code>mass_curve_atom_retains_positive_gravitational_binding_deficit</code><span aria-hidden="true"> · </span><code>complete_result_atom_retains_attained_universal_solar_mass_bound</code><span aria-hidden="true"> · </span><code>relativistic_equilibrium_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>cold_neutron_integration_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>cold_neutron_result_retains_derived_rescaling_formula_package</code><span aria-hidden="true"> · </span><code>neutron_family_atom_retains_actual_unit_rescaling</code><span aria-hidden="true"> · </span><code>neutron_family_atom_exposes_printed_equation_nineteen_discrepancy</code><span aria-hidden="true"> · </span><code>equilibrium_mass_curve_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>stability_classification_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>tolman_comparison_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>stellar_matter_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (19)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>relativistic_equilibrium_route_exposes_equations_five_nine_and_ten_formula_package</code><span aria-hidden="true"> · </span><code>cold_neutron_route_exposes_equations_eleven_through_nineteen_formula_package</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>local_setup_steps_do_not_claim_unearned_predecessors</code><span aria-hidden="true"> · </span><code>calculation_and_assessment_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>dependent_steps_name_inherited_outputs</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>mass_curve_route_consumes_certified_family_without_setup_wrapper</code><span aria-hidden="true"> · </span><code>mass_curve_route_exposes_qualified_gravitational_binding_mass</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>cold_neutron_family_retains_controlled_idealization</code><span aria-hidden="true"> · </span><code>stability_result_retains_controlled_free_energy_reasoning</code><span aria-hidden="true"> · </span><code>tolman_comparison_retains_imported_and_approximate_status</code><span aria-hidden="true"> · </span><code>qualified_scope_retains_imported_open_and_expected_inputs</code><span aria-hidden="true"> · </span><code>qualified_scope_retains_translated_bound_as_controlled_approximation</code><span aria-hidden="true"> · </span><code>complete_result_retains_idealized_approximate_open_and_expected_inputs</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (26)</h3>
+            <p class="identifier-run"><code>relativisticEquilibriumSetup</code><span aria-hidden="true"> · </span><code>relativisticEquilibriumCalculation</code><span aria-hidden="true"> · </span><code>relativisticEquilibriumSystem</code><span aria-hidden="true"> · </span><code>relativisticHydrostaticFormulaPackage</code><span aria-hidden="true"> · </span><code>coldNeutronIntegrationSetup</code><span aria-hidden="true"> · </span><code>coldNeutronIntegrationCalculation</code><span aria-hidden="true"> · </span><code>coldNeutronEquilibriumFamily</code><span aria-hidden="true"> · </span><code>coldNeutronEquationOfStateFormulaPackage</code><span aria-hidden="true"> · </span><code>coldNeutronVacuumSurface</code><span aria-hidden="true"> · </span><code>equilibriumMassCurveCalculation</code><span aria-hidden="true"> · </span><code>equilibriumMassCurve</code><span aria-hidden="true"> · </span><code>gravitationalBindingMassAccounting</code><span aria-hidden="true"> · </span><code>stabilitySetup</code><span aria-hidden="true"> · </span><code>stabilityCalculation</code><span aria-hidden="true"> · </span><code>stabilityClassification</code><span aria-hidden="true"> · </span><code>tolmanComparisonSetup</code><span aria-hidden="true"> · </span><code>tolmanComparisonCalculation</code><span aria-hidden="true"> · </span><code>tolmanComparison</code><span aria-hidden="true"> · </span><code>stellarMatterScopeSetup</code><span aria-hidden="true"> · </span><code>stellarMatterScopeAssessment</code><span aria-hidden="true"> · </span><code>importedStellarMassBounds</code><span aria-hidden="true"> · </span><code>repulsiveForceFiniteBound</code><span aria-hidden="true"> · </span><code>nonstaticEvolutionScope</code><span aria-hidden="true"> · </span><code>contractionExpectation</code><span aria-hidden="true"> · </span><code>qualifiedStellarMatterConclusion</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (26)</h3>
+            <p class="identifier-run"><code>equilibriumSetup</code><span aria-hidden="true"> · </span><code>equilibriumCalculation</code><span aria-hidden="true"> · </span><code>equilibriumResult</code><span aria-hidden="true"> · </span><code>equilibriumFormula</code><span aria-hidden="true"> · </span><code>neutronSetup</code><span aria-hidden="true"> · </span><code>neutronCalculation</code><span aria-hidden="true"> · </span><code>neutronResult</code><span aria-hidden="true"> · </span><code>neutronFormula</code><span aria-hidden="true"> · </span><code>neutronSurface</code><span aria-hidden="true"> · </span><code>massCurveCalculation</code><span aria-hidden="true"> · </span><code>massCurveResult</code><span aria-hidden="true"> · </span><code>massBinding</code><span aria-hidden="true"> · </span><code>stabilitySetup</code><span aria-hidden="true"> · </span><code>stabilityCalculation</code><span aria-hidden="true"> · </span><code>stabilityResult</code><span aria-hidden="true"> · </span><code>tolmanSetup</code><span aria-hidden="true"> · </span><code>tolmanCalculation</code><span aria-hidden="true"> · </span><code>tolmanResult</code><span aria-hidden="true"> · </span><code>scopeSetup</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>importedBounds</code><span aria-hidden="true"> · </span><code>repulsiveBound</code><span aria-hidden="true"> · </span><code>nonstaticScope</code><span aria-hidden="true"> · </span><code>contractionExpectation</code><span aria-hidden="true"> · </span><code>scopeResult</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (26)</h3>
+            <p class="identifier-run"><code>stateEquilibriumSetup</code><span aria-hidden="true"> · </span><code>supplyEquilibriumCalculation</code><span aria-hidden="true"> · </span><code>deriveEquilibriumSystem</code><span aria-hidden="true"> · </span><code>retainRelativisticHydrostaticFormula</code><span aria-hidden="true"> · </span><code>stateNeutronSetup</code><span aria-hidden="true"> · </span><code>supplyNeutronCalculation</code><span aria-hidden="true"> · </span><code>deriveNeutronFamily</code><span aria-hidden="true"> · </span><code>retainColdNeutronFormula</code><span aria-hidden="true"> · </span><code>deriveColdNeutronVacuumSurface</code><span aria-hidden="true"> · </span><code>supplyMassCurveCalculation</code><span aria-hidden="true"> · </span><code>deriveMassCurve</code><span aria-hidden="true"> · </span><code>retainGravitationalBindingMass</code><span aria-hidden="true"> · </span><code>stateStabilitySetup</code><span aria-hidden="true"> · </span><code>supplyStabilityCalculation</code><span aria-hidden="true"> · </span><code>deriveStabilityClassification</code><span aria-hidden="true"> · </span><code>stateTolmanSetup</code><span aria-hidden="true"> · </span><code>supplyTolmanCalculation</code><span aria-hidden="true"> · </span><code>deriveTolmanComparison</code><span aria-hidden="true"> · </span><code>stateScopeSetup</code><span aria-hidden="true"> · </span><code>supplyScopeAssessment</code><span aria-hidden="true"> · </span><code>retainImportedBounds</code><span aria-hidden="true"> · </span><code>retainRepulsiveBound</code><span aria-hidden="true"> · </span><code>retainNonstaticScope</code><span aria-hidden="true"> · </span><code>retainContractionExpectation</code><span aria-hidden="true"> · </span><code>deriveQualifiedScope</code><span aria-hidden="true"> · </span><code>combineCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (7)</h3>
+            <p class="identifier-run"><code>relativisticEquilibrium</code><span aria-hidden="true"> · </span><code>coldNeutronIntegration</code><span aria-hidden="true"> · </span><code>equilibriumMassCurve</code><span aria-hidden="true"> · </span><code>stabilityClassification</code><span aria-hidden="true"> · </span><code>tolmanComparison</code><span aria-hidden="true"> · </span><code>stellarMatterScope</code><span aria-hidden="true"> · </span><code>completeAssessment</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (7)</h3>
+            <p class="identifier-run"><code>staticSphericalEinsteinHydrostatics</code><span aria-hidden="true"> · </span><code>coldFermiEquationOfStateAndNumericalFamily</code><span aria-hidden="true"> · </span><code>numericalTurningPointAndStaticLimit</code><span aria-hidden="true"> · </span><code>fixedParticleNumberFreeEnergyClassification</code><span aria-hidden="true"> · </span><code>analyticSolutionComparison</code><span aria-hidden="true"> · </span><code>qualifiedExtrapolationToStellarMatter</code><span aria-hidden="true"> · </span><code>scopedSynthesis</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="relativisticEquilibrium">
+        <h3 data-route-field="identifier"><code>relativisticEquilibrium</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>staticSphericalEinsteinHydrostatics</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateEquilibriumSetup</code>, <code>supplyEquilibriumCalculation</code>, <code>deriveEquilibriumSystem</code>, <code>retainRelativisticHydrostaticFormula</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>equilibriumFormula</code>, <code>equilibriumResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="coldNeutronIntegration">
+        <h3 data-route-field="identifier"><code>coldNeutronIntegration</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>coldFermiEquationOfStateAndNumericalFamily</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>relativisticEquilibrium</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateNeutronSetup</code>, <code>supplyNeutronCalculation</code>, <code>deriveNeutronFamily</code>, <code>retainColdNeutronFormula</code>, <code>deriveColdNeutronVacuumSurface</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>neutronFormula</code>, <code>neutronSurface</code>, <code>neutronResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="equilibriumMassCurve">
+        <h3 data-route-field="identifier"><code>equilibriumMassCurve</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>numericalTurningPointAndStaticLimit</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>coldNeutronIntegration</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyMassCurveCalculation</code>, <code>deriveMassCurve</code>, <code>retainGravitationalBindingMass</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>massCurveResult</code>, <code>massBinding</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="stabilityClassification">
+        <h3 data-route-field="identifier"><code>stabilityClassification</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>fixedParticleNumberFreeEnergyClassification</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>equilibriumMassCurve</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateStabilitySetup</code>, <code>supplyStabilityCalculation</code>, <code>deriveStabilityClassification</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>stabilityResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="tolmanComparison">
+        <h3 data-route-field="identifier"><code>tolmanComparison</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>analyticSolutionComparison</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>equilibriumMassCurve</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateTolmanSetup</code>, <code>supplyTolmanCalculation</code>, <code>deriveTolmanComparison</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>tolmanResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="stellarMatterScope">
+        <h3 data-route-field="identifier"><code>stellarMatterScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedExtrapolationToStellarMatter</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>equilibriumMassCurve</code>, <code>stabilityClassification</code>, <code>tolmanComparison</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScopeSetup</code>, <code>supplyScopeAssessment</code>, <code>retainImportedBounds</code>, <code>retainRepulsiveBound</code>, <code>retainNonstaticScope</code>, <code>retainContractionExpectation</code>, <code>deriveQualifiedScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>repulsiveBound</code>, <code>scopeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeAssessment">
+        <h3 data-route-field="identifier"><code>completeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>scopedSynthesis</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>relativisticEquilibrium</code>, <code>coldNeutronIntegration</code>, <code>equilibriumMassCurve</code>, <code>stabilityClassification</code>, <code>tolmanComparison</code>, <code>stellarMatterScope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>combineCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving seven routes, twenty-five claims, separate value-level equation-(5)/(9)/(10) and equation-(11)-(19) outputs, the independently derived cold-neutron vacuum surface, numerical mass turning point, continuity-based free-energy stability reasoning, separate stability and Tolman branches, imported stellar scales, translated finite bound, open nonstatic evolution, contraction expectation, no-horizon scope, complete synthesis, two shared adapters, eleven countermodels, and six audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/OppenheimerVolkoff1939.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/OppenheimerVolkoff1939/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/OppenheimerVolkoff1939/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-equilibrium","label":"Dynamics: relativistic equilibrium","terms":["relativistic hydrostatic system","hydrostatic system","static Einstein system","Einstein hydrostatics"]},
+      {"target":"concept-idealization","label":"Model: cold ideal neutrons","terms":["cold ideal-neutron model","cold ideal-neutron assumptions","cold ideal-neutron regime","ideal cold-neutron"]},
+      {"target":"concept-family","label":"Calculation: numerical family","terms":["numerical equilibrium family","cold-neutron equilibrium family","integrated family","singular infinite-central-pressure solution"]},
+      {"target":"concept-mass-curve","label":"Result: model mass limit","terms":["model static mass limit","static mass limit","mass curve","turning point","0.7 solar masses"]},
+      {"target":"concept-stability","label":"Classification: free-energy stability","terms":["free-energy stability","fixed-particle-number free energy","stability classification","stable and unstable branches"]},
+      {"target":"concept-tolman","label":"Evidence: Tolman comparison","terms":["Tolman comparison","Tolman solutions","analytic comparison"]},
+      {"target":"concept-deidealization","label":"De-idealization: translated bound","terms":["translated finite bound","translated bound","repulsive-force de-idealization","repulsive high-density forces"]},
+      {"target":"concept-nonstatic","label":"Open problem: nonstatic evolution","terms":["open nonstatic evolution","nonstatic evolution","nonstatic problem","no horizon conclusion"]},
+      {"target":"concept-contraction","label":"Expectation: continued contraction","terms":["contraction expectation","continued contraction","indefinite contraction","distant-observer slowing"]},
+      {"target":"concept-grounding","label":"Semantics: theory–world grounding","terms":["theory–world grounding","theory/core and core/world grounding","grounding requirement"]},
+      {"target":"concept-shared","label":"Shared semantics: mass limit","terms":["shared self-gravitating mass limit","shared mass limit","reusable mass-limit model"]},
+      {"target":"eq-equilibrium","label":"Equation 1: hydrostatic system","terms":["two-first-order-equation"]},
+      {"target":"eq-neutron-family","label":"Equation 2: numerical family","terms":["center-to-surface numerical integration"]},
+      {"target":"eq-mass-curve","label":"Equation 3: static limit","terms":["two equilibria in the intermediate"]},
+      {"target":"eq-stability","label":"Equation 4: branch stability","terms":["condensed branch unstable"]},
+      {"target":"eq-tolman","label":"Equation 5: analytic evidence","terms":["qualitative support"]},
+      {"target":"eq-translated-bound","label":"Equation 6: finite translated bound","terms":["different upper mass"]},
+      {"target":"eq-qualified-outlook","label":"Equation 7: qualified outlook","terms":["no black-hole or horizon"]},
+      {"target":"eq-complete","label":"Equation 8: complete result","terms":["complete scoped assessment"]},
+      {"target":"eq-shared-limit","label":"Equation 9: shared grounding","terms":["every shared claim"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

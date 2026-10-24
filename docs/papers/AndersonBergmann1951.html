@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Anderson and Bergmann's 1951 constraint analysis.">
+  <title>Constraints in Covariant Field Theories — The Logical Anatomy of Anderson–Bergmann 1951</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 009</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Covariant Hamiltonian constraints</p>
+      <h1>Constraints in Covariant Field Theories</h1>
+      <p class="subtitle">
+        The logical anatomy of singular variational systems, canonical-generator closure,
+        consistency completion, and the qualified initial-value conclusion
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> J. L. Anderson and P. G. Bergmann</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.AndersonBergmann1951</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">A finite, preserved, closing constraint family turns completed initial data and a spacetime Hamiltonian into a unique canonical solution</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">7 routes · 20 semantic claims · 6 deferred calculations · 11 formal countermodels · 1 quantization obligation</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization separates seven routes. An invariant variational
+          field theory has a quadratic first-derivative Lagrangian, an
+          arbitrary-function descriptor group, and a Lagrangian that changes
+          only by a divergence. A deferred variational and Legendre calculation
+          yields generalized Bianchi identities, a singular Legendre matrix,
+          at least one primary constraint, and a constructed canonical
+          Hamiltonian. A second deferred calculation identifies invariant
+          Lagrangian transformations with canonical generators. Each generator
+          extends an invariant transformation and is ambiguous by terms
+          quadratic in primary constraints; Poisson brackets of invariant
+          generators remain in the invariant family, while their brackets with
+          the Hamiltonian close. The consistency route begins from this
+          Hamiltonian, the primary family, both closure facts, and the absence
+          of contradiction. Iterative preservation supplies a completed family
+          that contains every primary constraint, remains satisfied under the
+          same canonical evolution, is finite, forms a function group, and has
+          a count bounded by the descriptor-derivative structure. Two
+          independent local applications compute the counts. Electromagnetic gauge invariance,
+          with one descriptor and its first time derivative, retains the
+          momentum relation, the primary and secondary constraint surfaces,
+          the gauge generator, and the Hamiltonian-bracket chain before giving
+          one primary and two completed constraints. Coordinate invariance, with four such
+          descriptors, gives four primary and eight completed constraints and
+          retains the pointwise degeneracy, primary/secondary surfaces,
+          primary-proportional velocity terms, quasi-inverse identity,
+          velocity-bracket rule, and closing bracket pattern. Finally, when every
+          completed constraint holds on one initial hypersurface and a
+          Hamiltonian is chosen for all spacetime, the paper’s deferred
+          initial-value calculation yields a unique canonical solution and
+          states that a later coordinate change changes the Hamiltonian.
+          Separately, an independent singular-region assessment says that if
+          no proper formulation of singular regions is available, covariant
+          quantization is explicitly not ready.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement,
+        dependency, equation, epistemic qualifier, and source locator in this
+        edition is taken from <code>AndersonBergmann1951.lean</code>,
+        <code>AndersonBergmann1951/SourceMap.lean</code>,
+        <code>AndersonBergmann1951/Coverage.lean</code>, and
+        <code>AndersonBergmann1951/Fidelity.lean</code>, together with the
+        imported canonical-action framework and the independent
+        <code>ClassicalDynamics.lean</code> consumer. Canonical diagnostic
+        examples are distinguished from the original field-theory claims.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#variational-identities">2 · Identities and Hamiltonian</a>
+      <a href="#canonical-generators">3 · Canonical generators</a>
+      <a href="#consistency-completion">4 · Consistency completion</a>
+      <a href="#applications">5 · Electromagnetic and coordinate cases</a>
+      <a href="#initial-value">6 · Initial value and quantization</a>
+      <a href="#boundaries">7 · Logical boundaries</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>Variational identities begin the argument, but preservation under a chosen Hamiltonian completes it</h2>
+        </div>
+
+        <p class="lead dropcap">
+          The formalization blocks a tempting shortcut: singular variational
+          identities do not by themselves produce a complete Hamiltonian
+          constraint theory. The paper separately constructs the Hamiltonian,
+          computes the canonical-generator algebra, and iterates preservation
+          until a finite closing family is obtained. Only that completed family
+          supports the initial-value statement; the two field-theory
+          applications retain separate local counting calculations.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy">
+            <strong>Invariant variational identities</strong>
+            <span>divergence invariance · generalized identities · singular Legendre matrix · primary constraints · Hamiltonian construction</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node mode">
+            <strong>Canonical generators</strong>
+            <span>invariant transformation generators · quadratic-primary ambiguity · Poisson-bracket and Hamiltonian closure</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary">
+            <strong>Consistency completion</strong>
+            <span>all primaries included · preservation · finite family · function group · descriptor-order bound</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-columns">
+            <div class="route-node extension">
+              <strong>Electromagnetic specialization</strong>
+              <span>equations (6.6)–(6.9) · one primary · two completed constraints · closing algebra</span>
+            </div>
+            <div class="route-node extension">
+              <strong>Coordinate specialization</strong>
+              <span>equations (7.1)–(7.7) · four primary · eight completed constraints · primary-proportional velocities</span>
+            </div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-columns">
+            <div class="route-node primary">
+              <strong>Qualified initial-value conclusion</strong>
+              <span>unique canonical solution for the chosen Hamiltonian · coordinate changes alter future Hamiltonian</span>
+            </div>
+            <div class="route-node extension">
+              <strong>Independent quantization scope</strong>
+              <span>singular-region formulation absent · covariant quantization not ready</span>
+            </div>
+          </div>
+          <figcaption id="route-caption">
+            Figure 1. The seven source-mapped routes in article order. Only the
+            qualified initial-value route depends on certified consistency
+            completion. Electromagnetic and coordinate formula
+            retention/counting are parallel, independent local
+            specializations; the quantization scope is an
+            independent open assessment.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger of the argument</caption>
+          <thead><tr><th>Transition</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Invariant variational, consistency, and application setups</td><td><span class="status principle">physical principles</span></td></tr>
+            <tr><td>Variational identities, Legendre singularity, and Hamiltonian construction</td><td><span class="status deferred">deferred calculation</span></td></tr>
+            <tr><td>Generator brackets and Hamiltonian closure</td><td><span class="status deferred">deferred calculation</span></td></tr>
+            <tr><td>Iterative constraint completion</td><td><span class="status deferred">deferred calculation</span></td></tr>
+            <tr><td>Electromagnetic, coordinate, and initial-value computations</td><td><span class="status deferred">deferred calculations</span></td></tr>
+            <tr><td>Composition of every declared output</td><td><span class="status paper-derivation">paper derivations</span></td></tr>
+            <tr><td>Covariant quantization in singular regions</td><td><span class="status open">open obligation</span></td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note">
+          <h3>What Lean checks</h3>
+          <p>
+            Lean checks the dependency chain from six explicitly supplied
+            calculations to the twenty source-mapped claims. It does not
+            rebuild the calculus of variations, singular Legendre theory,
+            functional Poisson brackets, or canonical field theory. Their exact
+            paper-level outputs remain named theorem parameters.
+          </p>
+        </div>
+      </section>
+
+      <section id="variational-identities">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>Arbitrary-function invariance makes the Legendre description singular and introduces primary constraints</h2>
+        </div>
+
+        <p class="lead">
+          The starting theory is variational, has a quadratic first-derivative
+          Lagrangian, and is invariant under transformations described by
+          arbitrary functions. Its Lagrangian may change, but only by a
+          divergence. The supplied identity and Hamiltonian calculation then
+          produces four outputs at once.
+        </p>
+
+        <div class="equation" id="eq-identity-hamiltonian">
+          invariant descriptor transformations + Lagrangian change by a divergence
+          <br>⟹ generalized Bianchi identities + singular Legendre matrix
+          <br>+ at least one primary constraint + a constructed canonical Hamiltonian.
+          <span class="condition">the implication is the named variational/Legendre calculation, not a definition of invariance</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>
+          The singularity matters because the velocity-to-momentum relation is
+          not treated as freely invertible. The formalization records the
+          resulting existence of a primary constraint, but does not identify
+          that existence alone with a completed constraint family.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Identity–Hamiltonian theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The invariant variational setup and the deferred calculation imply
+            the generalized identities, Legendre singularity, existence of a
+            primary constraint, and Hamiltonian construction together.
+          </p>
+          <span class="source-anchor"><code>invariant_variational_identities_yield_primary_constraints</code> · Physical Review pp. 1018–1021, equations (3.1)–(4.9)</span>
+        </div>
+
+        <details class="audit-disclosure">
+          <summary><span class="audit-kicker">Formal audit</span><strong>Identity route contract</strong></summary>
+          <div class="audit-content">
+            <p>
+              <code>InvariantVariationalSetup</code> contains the four premises.
+              <code>IdentityHamiltonianCalculation</code> is classified as a
+              deferred calculation. Its four-part consequent is exposed by the
+              theorem without adding any global axiom.
+            </p>
+          </div>
+        </details>
+      </section>
+
+      <section id="canonical-generators">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>Invariant transformations acquire canonical generators whose Poisson brackets remain in the family</h2>
+        </div>
+
+        <p class="lead">
+          Once the descriptor group, Hamiltonian, and at least one primary
+          constraint are available, the paper identifies invariant Lagrangian
+          transformations with canonical transformations. The generator
+          calculation supplies an invariant canonical generator and a descriptor
+          it extends, while retaining the generator’s ambiguity by terms
+          quadratic in primary constraints.
+        </p>
+
+
+        <h3>Canonical actions retain the original commutator logic</h3>
+        <p>The refinement represents generators by functions and their
+          infinitesimal action by an actual bracket evaluated on the selected
+          primary surface. Its source input is the invariant transformation
+          commutator together with the Poisson laws and an actual descriptor
+          extension. The generator bracket result is then derived.</p>
+        <div class="equation" id="eq-canonical-action-commutator">
+          delta_G F = {F,G}.
+          <br>(delta_G' delta_G - delta_G delta_G')F|S
+          <br>= {F,{G,G'}}|S.
+          <br>Invariant action commutators + Poisson laws
+          <br>imply invariant action of the generator {G,G'}.
+          <span class="condition">Nested brackets are evaluated before restriction to S; the order matches original equations (5.5)-(5.6)</span>
+        </div>
+        <div class="equation" id="eq-quadratic-primary-action">
+          G_alt = G + sum_i a_i phi_i psi_i,
+          <br>with each phi_i and psi_i a selected primary constraint.
+          <br>G_alt|S = G|S;
+          <br>{F,G_alt}|S = {F,G}|S for every F.
+          <span class="condition">Quadratic primary additions preserve the value and first-order canonical action, not the generator everywhere</span>
+        </div>
+        <p><code>canonical_source_actions_derive_function_group_calculation</code>
+          derives both this quadratic ambiguity and the existing invariant
+          generator function-group calculation. The interpretation is tied to
+          the same primary constraint functions and Lagrangian surface.
+          Hamiltonian compatibility, descriptor counts, subsequent constraint
+          completion, and quantization remain separate source inputs.</p>
+        <div class="equation" id="eq-surface-action-substitution-control">
+          On S = {q=0}, q^2 and 0 have equal values and bracket actions.
+          <br>{q^2,p} = 2q, but {p,{q^2,p}} = -2.
+          <br>Thus {q^2,p} and {0,p} do not have equal first-order actions on S.
+          <span class="condition">The generator p moves points off S; equality on S does not license substitution in arbitrary further brackets</span>
+        </div>
+        <p>This is a diagnostic of the surface-preservation condition in the
+          original canonical-extension argument, not a counterexample to the
+          invariant transformation group. The polynomial examples are finite
+          canonical models; they do not construct the paper's continuum field
+          theory or prove every ambiguity is quadratic without additional
+          regularity assumptions.</p>
+
+        <div class="equation" id="eq-generator-closure">
+          G[ε] ≃ G[ε] + terms quadratic in primary constraints,
+          <br>{G[ε<sub>1</sub>], G[ε<sub>2</sub>]} = G[ε<sub>3</sub>] within the invariant family,
+          &nbsp; and brackets with H close.
+          <span class="condition">schematic rendering of generator ambiguity and the two encoded closure properties</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>
+          “Function group” is used here in the paper’s canonical sense: for any
+          two invariant generators, their Poisson bracket is represented by
+          another invariant generator. Closure with the Hamiltonian is retained
+          as a separate output rather than folded into that definition.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Invariant-generator function-group theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The canonical-generator setup and deferred bracket calculation
+            establish generator existence and extension, quadratic-primary
+            ambiguity, invariant-generator closure, and Hamiltonian closure.
+          </p>
+          <span class="source-anchor"><code>invariant_canonical_generators_form_a_function_group</code> · Physical Review pp. 1021–1023, equations (5.4)–(5.13)</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>Shared bracket-closure grounding</h3>
+          <p>
+            <code>toCanonicalGeneratorBracketClosureContext</code> transfers the
+            exact selected system, invariant generator family, and bracket
+            result into the shared closure framework. The established endpoint
+            retains that exact semantics together with the direct inhabited
+            function-group output, exposed by
+            <code>invariant_generators_exhibit_nonvacuous_shared_bracket_closure</code>;
+            its calculation route is reconstructed. The narrower p. 1022
+            transformation-commutator and canonical-expansion calculation
+            constructs the raw applicable route. Its source-sensitive theorem
+            retains an Anderson-Bergmann-specific derivation token and stops
+            before the p. 1023 Hamiltonian-bracket calculation. Complete
+            closure and its ordinary structural explanation do not recover
+            this provenance. A separate interpretation
+            uses the invariant variational and generator setups to establish a
+            real shared canonical setup and ground the model without assuming
+            closure; descriptor-derivative structure and later completion
+            remain paper-local.
+          </p>
+        </div>
+      </section>
+
+      <section id="consistency-completion">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>Primary constraints become a physical constraint system only after preservation is iterated to closure</h2>
+        </div>
+
+        <p class="lead">
+          The consistency route combines the constructed Hamiltonian, an actual
+          selected indexed primary constraint, invariant-generator closure, closure with the Hamiltonian,
+          and an explicit no-contradiction premise. The deferred completion
+          calculation iterates preservation under that same canonical evolution
+          until no new constraints are required.
+        </p>
+
+        <div class="equation" id="eq-preservation">
+          C holds at the initial phase point + canonical evolution by H
+          ⟹ C holds at the final phase point,
+          <span class="condition">definition of preservation for each completed constraint</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="equation" id="eq-completion">
+          primary family + H + generator closure + no contradiction
+          <br>⟹ completed family contains all primaries, is preserved, finite,
+          closes as a function group, and is bounded in count by descriptor order.
+          <span class="condition">the finite completion is supplied by the named iterative calculation</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="proof-chain" aria-label="Constraint consistency route">
+          <div class="proof-step">
+            <span class="eyebrow">seed</span>
+            <strong>Start with every primary constraint</strong>
+            <p>The singular Legendre calculation supplies an actual indexed primary constraint inside the selected family.</p>
+          </div>
+          <div class="chain-arrow" aria-hidden="true">→</div>
+          <div class="proof-step">
+            <span class="eyebrow">consistency</span>
+            <strong>Demand preservation under the selected Hamiltonian</strong>
+            <p>New conditions are incorporated provided no contradiction is generated.</p>
+          </div>
+          <div class="chain-arrow" aria-hidden="true">→</div>
+          <div class="proof-step">
+            <span class="eyebrow">completion</span>
+            <strong>Stop at a finite closing family</strong>
+            <p>The selected family includes the primaries and remains preserved.</p>
+          </div>
+        </div>
+
+        <div class="theorem-box primary-theorem">
+          <div class="theorem-title"><span>Finite preserved completion theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The consistency setup and deferred completion calculation yield the
+            five outputs of equation (4). Preservation is universal over every
+            completed constraint and every admissible initial-to-final
+            canonical evolution.
+          </p>
+          <span class="source-anchor"><code>preservation_completion_is_finite_and_closes</code> · Physical Review p. 1023</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>Shared consistency grounding</h3>
+          <p>
+            <code>toConstraintConsistencyCompletionContext</code> keeps the
+            Hamiltonian dynamics, one actual primary constraint, primary family, completed family, phase-point
+            predicate, satisfaction relation, and contradictory condition
+            explicit. Theory/model/world grounding requires the exact
+            constructed-Hamiltonian setup, an actual primary member, and
+            exclusion of a contradictory generated condition; it assumes no
+            completion calculation, inclusion, preservation, route, or result.
+            <code>completed_covariant_constraints_exhibit_nonvacuous_shared_consistency</code>
+            projects the output-led direct selected-dynamics, inclusion, and
+            preservation proposition without importing generator interpretation.
+            Separately,
+            <code>covariant_source_inputs_realize_structural_constraint_consistency_completion</code>
+            executes the applicable completion route to give the ordinary
+            explanation without consuming that endpoint or requiring
+            provenance. The stricter
+            <code>covariant_source_inputs_realize_source_structural_constraint_consistency_completion</code>
+            adds the typed canonical-primary and Hamiltonian-bracket
+            derivation, exposes it, and entails the ordinary explanation when
+            provenance is forgotten, still without importing finite-count or
+            function-group consequences.
+          </p>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Selected-primary completion theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The selected indexed <var>g</var><sub>i</sub> belongs to the completed constraint family and remains satisfied under the same canonical evolution. This concrete result cannot be obtained from universally quantified laws over empty families.</p>
+          <span class="source-anchor"><code>selected_covariant_primary_constraint_is_completed_and_preserved</code> · equations (4.8), (5.13) · Physical Review pp. 1020, 1023</span>
+        </div>
+      </section>
+
+      <section id="applications">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>Gauge and coordinate invariance instantiate the same completion logic with different counts</h2>
+        </div>
+
+        <p class="lead">
+          The two field-theory applications occur after the completed general
+          route in the article, but their Lean routes are independent local
+          specializations with their own setup and deferred algebra calculation.
+          Both routes additionally retain paper-local canonical formulas used
+          to identify their constraints. A finite descriptor-order bound alone
+          does not determine either numerical answer.
+        </p>
+
+        <div class="two-column">
+          <div class="assumption-panel">
+            <h3>Electromagnetic gauge invariance</h3>
+            <ul class="assumption-list">
+              <li>Gauge-invariant electromagnetic theory</li>
+              <li>One arbitrary descriptor</li>
+              <li>First time derivative of that descriptor retained</li>
+              <li>Nonempty field-point domain</li>
+              <li>Lagrangian points embed into the canonical phase space</li>
+              <li>Equation (6.6) momentum relation and symmetric metric retained</li>
+              <li>Primary and secondary surfaces, generator, and bracket chain retained</li>
+              <li>One primary constraint</li>
+              <li>Two completed constraints</li>
+              <li>Calculated algebra forms a function group</li>
+            </ul>
+          </div>
+          <div class="assumption-panel">
+            <h3>Coordinate invariance</h3>
+            <ul class="assumption-list">
+              <li>Coordinate-invariant theory</li>
+              <li>Quadratic first-derivative Lagrangian</li>
+              <li>Four arbitrary descriptors</li>
+              <li>First time derivatives retained</li>
+              <li>Nonempty field-point, finite field-component, and canonical-functional domains</li>
+              <li>Pointwise equations (7.1)–(7.7) retained structurally</li>
+              <li>Four distinct primary and four distinct secondary constraints</li>
+              <li>Four primary and eight completed constraints</li>
+              <li>Generator requires velocity terms; algebra closes</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="equation" id="eq-electromagnetic-canonical">
+          π<sup>μ</sup> = (1/4π)(η<sup>μσ</sup>η<sup>ν4</sup> − η<sup>μν</sup>η<sup>4σ</sup>)φ<sub>ν,σ</sub>;
+          π<sup>4</sup> = 0;
+          <br>C = π<sup>s</sup><sub>,s</sub> ξ + π<sup>4</sup> ξ<sub>,4</sub>;
+          (π<sup>4</sup>, H) = π<sup>s</sup><sub>,s</sub>,
+          (π<sup>s</sup><sub>,s</sub>, H) = 0.
+          <span class="condition">equations (6.6)–(6.9), retained as value-level propositions</span>
+          <span class="eqno">(5a)</span>
+        </div>
+
+        <div class="equation" id="eq-constraint-counts">
+          electromagnetic: 1 descriptor of derivative order 1 ⟹ 1 primary, 2 completed constraints;
+          <br>coordinate invariant: 4 descriptors of derivative order 1 ⟹ 4 primary, 8 completed constraints.
+          <span class="condition">both numerical outputs come from their paper-specific calculations</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="equation" id="eq-coordinate-canonical">
+          Λ<sup>A4B4</sup>F<sub>Aμ</sub><sup>B4</sup>y<sub>B</sub> = 0;
+          g<sub>μ</sub> = F<sub>Aμ</sub><sup>B4</sup>y<sub>B</sub>π<sup>A</sup> = 0;
+          <br>C = Σ<sub>μ</sub> g<sub>μ</sub> ξ̇<sup>μ</sup> − Σ<sub>μ</sub> brace<sub>μ</sub> ξ<sup>μ</sup>;
+          L̄<sub>μ</sub> = −brace<sub>μ</sub>;
+          L<sub>μ</sub> = (g<sub>μ</sub>, H);
+          velocity contribution = Σ<sub>ν</sub> g<sub>ν</sub> · coefficient<sub>μν</sub>;
+          <br>(ẏ<sub>A</sub>, F) = ∂(y<sub>A</sub>, F)/∂t;
+          primary/secondary brackets close into primary/secondary values.
+          <span class="condition">structural content of equations (7.1)–(7.7); the long tensor calculation in (7.4) remains deferred</span>
+          <span class="eqno">(5b)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Electromagnetic constraint theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The electromagnetic setup and calculation establish the one-plus-one constraint count, calculated algebra, and function-group closure while retaining equations (6.6)–(6.9) as the canonical formula package used by the route.</p>
+          <span class="source-anchor"><code>gauge_invariance_yields_two_closing_constraints</code> · Physical Review pp. 1023–1024, equations (6.1)–(6.9)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Lagrangian primary-surface theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>Equation (6.6) and metric symmetry put every selected Lagrangian point on the π<sup>4</sup> = 0 primary surface, without asserting that arbitrary canonical phase points already satisfy the constraint.</p>
+          <span class="source-anchor"><code>equation_six_six_puts_lagrangian_points_on_primary_surface</code> · Physical Review p. 1023, equations (6.6)–(6.7)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Coordinate-invariant constraint theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The coordinate setup and calculation establish four distinct primary and four distinct secondary constraints, velocity-dependent generator terms, the calculated algebra, and closure while retaining the section-VII canonical package.</p>
+          <span class="source-anchor"><code>coordinate_invariance_yields_eight_closing_constraints</code> · Physical Review pp. 1024–1025, equations (7.1)–(7.7)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Primary-surface velocity theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>Because every explicit velocity contribution in the generator is a finite linear combination of primary values, satisfying all selected primary surfaces makes that contribution vanish.</p>
+          <span class="source-anchor"><code>coordinate_velocity_terms_vanish_on_primary_surface</code> · Physical Review p. 1024, equation (7.3)</span>
+        </div>
+      </section>
+
+      <section id="initial-value">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>Completed initial data determine a unique canonical solution only relative to a Hamiltonian chosen for all spacetime</h2>
+        </div>
+
+        <p class="lead">
+          The initial-value setup requires every completed constraint to hold at
+          the selected initial phase point and requires a Hamiltonian chosen for
+          all spacetime. The preserved-family result is then passed to a separate
+          deferred interpretation of canonical evolution.
+        </p>
+
+        <div class="equation" id="eq-initial-value">
+          all completed constraints satisfied initially
+          + one Hamiltonian chosen for all spacetime
+          + completed family preserved
+          <br>⟹ unique canonical solution for that Hamiltonian
+          + a coordinate change away from the initial surface changes the future Hamiltonian.
+          <span class="condition">qualified uniqueness; no coordinate-independent Hamiltonian is asserted</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box primary-theorem">
+          <div class="theorem-title"><span>Qualified canonical initial-value theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            Initial constraint satisfaction, the spacetime Hamiltonian choice,
+            preservation, and the deferred initial-value calculation yield
+            uniqueness and the coordinate-change qualification together. The
+            source map selects this two-part result as its main conclusion.
+          </p>
+          <span class="source-anchor"><code>completed_initial_data_and_hamiltonian_determine_the_canonical_solution</code> · Physical Review p. 1025, §VIII</span>
+        </div>
+
+        <h3>Classical completion is not covariant quantization</h3>
+        <p>
+          A separate source assessment carries a conditional open obligation.
+          If a proper formulation of singular regions is unavailable, then
+          covariant quantization is not ready. The antecedent is not proved
+          globally by the initial-value theorem; the conditional itself is
+          retained exactly.
+        </p>
+
+        <div class="equation" id="eq-quantization-scope">
+          no formulation for singular regions ⟹ covariant quantization not ready.
+          <span class="condition">explicit open obligation, independent of classical canonical uniqueness</span>
+          <span class="eqno">(7)</span>
+        </div>
+      </section>
+
+      <section id="boundaries">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>Eleven fidelity boundaries distinguish values, actions, and independent calculations</h2>
+        </div>
+
+        <p class="lead">
+          The Lean file constructs small semantic countermodels and one scoped
+          implication. Their purpose is not to model new field theories, but to
+          show that adjacent statements cannot be collapsed into one another.
+        </p>
+
+        <table>
+          <caption class="table-caption">Available fact versus conclusion not licensed by that fact alone</caption>
+          <thead><tr><th>Available result</th><th>Not thereby established</th></tr></thead>
+          <tbody>
+            <tr><td>A primary constraint has zero value on its surface</td><td>Its infinitesimal canonical action is zero</td></tr>
+            <tr><td>A quadratic primary addition has zero value and action on the surface</td><td>The generator is unchanged throughout phase space</td></tr>
+            <tr><td>Two generators have the same first-order action on the primary surface</td><td>They can be substituted in arbitrary further brackets</td></tr>
+            <tr><td>Invariant variational setup, generalized identities, and singular Legendre matrix</td><td>Construction of a canonical Hamiltonian</td></tr>
+            <tr><td>A primary constraint satisfied on one initial surface</td><td>Preservation under canonical evolution</td></tr>
+            <tr><td>Generator function-group closure and Hamiltonian bracket closure</td><td>Preservation of the completed constraint family</td></tr>
+            <tr><td>A finite descriptor-order bound</td><td>The electromagnetic total of exactly two constraints</td></tr>
+            <tr><td>A named electromagnetic algebra and the correct count</td><td>The value-level canonical formulas (6.6)–(6.9)</td></tr>
+            <tr><td>A named coordinate algebra, velocity label, and eight-count</td><td>The section-VII canonical package (7.1)–(7.7)</td></tr>
+            <tr><td>Full initial-value setup, preservation, calculation, and qualified result</td><td>The independent singular-region quantization assessment</td></tr>
+            <tr><td>Shared first-class closure at the selected canonical system</td><td>Completion and preservation of the selected constraint</td></tr>
+          </tbody>
+        </table>
+
+        <p>The eleven fidelity boundaries include three actual canonical-function diagnostics for weak values, quadratic ambiguity, and unrestricted bracket substitution. The earlier controls retain variational and Legendre data, initial versus preserved constraints, invariant-generator and shared first-class closure, descriptor bounds, electromagnetic and coordinate formulas, and the independent quantization assessment. In particular, they include an electromagnetic one-primary, two-completed, three-bracket setup with canonical time momentum one instead of zero, and a coordinate four-primary, eight-completed, three-bracket velocity-dependent setup with generator density one instead of its primary-surface value zero. These examples guard distinct source obligations; they are not new continuum field theories or a proof of covariant quantization. No proposition pair or Unit-carrier truth table replaces these distinctions.</p>
+
+        <div class="logic-note">
+          <h3>No hidden strengthening</h3>
+          <p>
+            The formal result is not “covariance fixes all dynamics and
+            quantization.” It is a chain from specified invariant variational
+            data, through named calculations and a no-contradiction condition,
+            to a completed classical constraint system and a Hamiltonian-relative
+            initial-value result, with quantization still conditional and open.
+          </p>
+        </div>
+      </section>
+
+      <div class="appendix-break" role="separator" aria-label="Appendices">
+        <span>Appendices</span>
+      </div>
+
+      <section id="concept-guide" class="appendix-section" data-concept-definition>
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Linked concepts and notation</h2>
+        </div>
+
+        <p class="concept-intro">
+          Linked terms lead to their controlling paper-local definition,
+          theorem, or equation. Each entry preserves the selected Hamiltonian
+          and constraint-family scope.
+        </p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-variational-setup">
+            <h3>Invariant variational setup</h3>
+            <p>A quadratic first-derivative variational theory with arbitrary-function transformations and only a divergence change of the Lagrangian.</p>
+            <span class="source-anchor"><code>InvariantVariationalSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-bianchi-identities">
+            <h3>Generalized Bianchi identities</h3>
+            <p>The variational identities produced by the deferred invariant-theory calculation.</p>
+            <span class="source-anchor"><code>generalizedBianchiIdentitiesHold</code></span>
+          </article>
+          <article class="concept-entry" id="concept-legendre-singularity">
+            <h3>Singular Legendre matrix</h3>
+            <p>The nonregular Legendre structure supplied together with primary constraints and Hamiltonian construction.</p>
+            <span class="source-anchor"><code>legendreMatrixSingular</code></span>
+          </article>
+          <article class="concept-entry" id="concept-primary-constraint">
+            <h3>Primary constraint</h3>
+            <p>A constraint arising at the first Hamiltonian stage; every such constraint must be included in the completed family.</p>
+            <span class="source-anchor"><code>PrimaryConstraintsIncluded</code></span>
+          </article>
+          <article class="concept-entry" id="concept-generator-group">
+            <h3>Invariant-generator function group</h3>
+            <p>Closure of invariant canonical generators under their paper-local Poisson-bracket result.</p>
+            <span class="source-anchor"><code>invariantGeneratorsFormFunctionGroup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-generator-ambiguity">
+            <h3>Quadratic-primary ambiguity</h3>
+            <p>The retained freedom to alter a canonical generator by terms quadratic in primary constraints.</p>
+            <span class="source-anchor"><code>generatorAmbiguousByQuadraticPrimaryTerms</code></span>
+          </article>
+          <article class="concept-entry" id="concept-preservation">
+            <h3>Constraint preservation</h3>
+            <p>A constraint satisfied initially remains satisfied at the final phase point under the selected canonical evolution.</p>
+            <span class="source-anchor"><code>ConstraintPreservedByCanonicalEvolution</code></span>
+          </article>
+          <article class="concept-entry" id="concept-completed-family">
+            <h3>Completed constraint family</h3>
+            <p>The finite preserved family containing all primaries, closing as a function group, and bounded by descriptor order.</p>
+            <span class="source-anchor"><code>ConsistencyCompletionCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-electromagnetic-case">
+            <h3>Electromagnetic specialization</h3>
+            <p>The one-descriptor gauge-invariant application retaining the momentum relation, π<sup>4</sup> primary surface, π<sup>s</sup><sub>,s</sub> secondary surface, generator density, and bracket chain before concluding one primary and two completed constraints.</p>
+            <span class="source-anchor"><code>ElectromagneticApplicationCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-coordinate-case">
+            <h3>Coordinate-invariant specialization</h3>
+            <p>The four-descriptor application retaining pointwise degeneracy and constraint surfaces, primary-proportional generator velocities, quasi-inverse identity, velocity-bracket rule, and closure pattern before concluding four primary and eight completed constraints.</p>
+            <span class="source-anchor"><code>CoordinateApplicationCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-initial-value">
+            <h3>Qualified initial-value result</h3>
+            <p>Uniqueness relative to a Hamiltonian chosen for all spacetime, together with its coordinate-change dependence.</p>
+            <span class="source-anchor"><code>InitialValueConclusionCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-quantization">
+            <h3>Quantization caveat</h3>
+            <p>The conditional obstruction from an unavailable singular-region formulation to covariant-quantization readiness.</p>
+            <span class="source-anchor"><code>covariantQuantizationReady</code></span>
+          </article>
+          <article class="concept-entry" id="concept-grounding">
+            <h3>Theory/model/world grounding</h3>
+            <p>Separate interpretations connect the generator and consistency models to the invariant Hamiltonian theory and selected variational field system.</p>
+            <span class="source-anchor"><code>toConstraintConsistencyInterpretation</code></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares seven routes and twenty semantic atoms.
+          Coverage interprets every atom through one paper-local covariant
+          constraint framework. Each dependent step reconstructs its conclusion
+          from the exact checked premise map instead of extracting a completed
+          route output out of band.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Dependencies</th><th>Principal output</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Identity and Hamiltonian</td><td>—</td><td>Identities, singularity, primaries, Hamiltonian</td><td><span class="status deferred">deferred calculation</span></td></tr>
+            <tr><td>Canonical generators</td><td>Identity route</td><td>Generator and Hamiltonian function-group closure</td><td><span class="status deferred">deferred calculation</span></td></tr>
+            <tr><td>Consistency completion</td><td>Identity; generators</td><td>Finite preserved closing family</td><td><span class="status deferred">deferred calculation</span></td></tr>
+            <tr><td>Electromagnetic application</td><td>—</td><td>Equations (6.6)–(6.9), one primary, two completed constraints</td><td><span class="status deferred">deferred calculation</span></td></tr>
+            <tr><td>Coordinate application</td><td>—</td><td>Section-VII canonical package, four primary, eight completed constraints</td><td><span class="status deferred">deferred calculation</span></td></tr>
+            <tr><td>Initial-value conclusion</td><td>Consistency completion</td><td>Qualified uniqueness</td><td><span class="status deferred">deferred calculation</span></td></tr>
+            <tr><td>Quantization scope</td><td>—</td><td>Singular-region obstruction</td><td><span class="status open">open obligation</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Identity route · <code>identity_hamiltonian_route_is_semantically_realized</code></summary><div>Certifies the setup, deferred calculation, and four-part identity/Hamiltonian result.</div></details>
+        <details><summary>Generator route · <code>canonical_generator_route_is_semantically_realized</code></summary><div>Uses the checked variational setup and identity output to assemble the generator setup, then certifies generator existence, ambiguity, and both closure outputs.</div></details>
+        <details><summary>Consistency route · <code>consistency_completion_route_is_semantically_realized</code></summary><div>Uses checked identity and generator outputs plus the explicit noncontradictory branch to assemble completion, then certifies the complete five-part family result.</div></details>
+        <details><summary>Electromagnetic route · <code>electromagnetic_route_is_semantically_realized</code></summary><div>Certifies the independent electromagnetic setup, retained canonical formula package, local count calculation, and algebra.</div></details>
+        <details><summary>Coordinate route · <code>coordinate_route_is_semantically_realized</code></summary><div>Certifies the independent coordinate setup, retained section-VII canonical package, local count calculation, velocity terms, and algebra.</div></details>
+        <details><summary>Initial-value route · <code>initial_value_route_is_semantically_realized</code></summary><div>Consumes the preserved completion and certifies qualified uniqueness plus Hamiltonian change.</div></details>
+        <details><summary>Quantization scope · <code>quantization_scope_route_is_semantically_realized</code></summary><div>Certifies the independent singular-region open assessment without borrowing initial data or completed preservation.</div></details>
+
+        <div class="logic-note">
+          <h3>Exhaustive semantic coverage</h3>
+          <p>
+            <code>route_semantic_realization_is_exhaustive</code> covers all seven
+            route identifiers. Eight source-map audits retain the premise-free
+            source contracts, exact assembly/result predecessors, independent
+            local applications, deferred variational/Poisson/completion
+            calculations, and open quantization obligation.
+          </p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>
+          J. L. Anderson and P. G. Bergmann, <em>Constraints in Covariant Field
+          Theories</em>, Physical Review 83 (1951), 1018–1025. All page and
+          equation locators above are stored in <code>SourceMap.lean</code>.
+        </p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (54)</h3>
+            <p class="identifier-run"><code>invariant_variational_identities_yield_primary_constraints</code><span aria-hidden="true"> · </span><code>identity_output_supplies_canonical_generator_setup</code><span aria-hidden="true"> · </span><code>invariant_generator_calculation_supplies_function_group_calculation</code><span aria-hidden="true"> · </span><code>invariant_canonical_generators_form_a_function_group</code><span aria-hidden="true"> · </span><code>canonical_generator_bracket_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>invariant_generator_calculation_realizes_shared_bracket_closure</code><span aria-hidden="true"> · </span><code>invariant_function_group_calculation_realizes_shared_bracket_closure</code><span aria-hidden="true"> · </span><code>invariant_generator_inputs_make_shared_bracket_route_applicable</code><span aria-hidden="true"> · </span><code>invariant_transformation_commutator_inputs_make_shared_bracket_route_applicable</code><span aria-hidden="true"> · </span><code>invariant_generators_realize_shared_bracket_closure</code><span aria-hidden="true"> · </span><code>invariant_generators_exhibit_nonvacuous_shared_bracket_closure</code><span aria-hidden="true"> · </span><code>invariant_generators_realize_structural_bracket_closure_explanation</code><span aria-hidden="true"> · </span><code>invariant_transformation_commutator_inputs_realize_source_structural_bracket_closure_explanation</code><span aria-hidden="true"> · </span><code>invariant_generator_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>invariant_generator_route_establishes_grounded_shared_closure</code><span aria-hidden="true"> · </span><code>grounded_invariant_generator_closure_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>identity_and_generator_outputs_supply_consistency_completion_setup</code><span aria-hidden="true"> · </span><code>preservation_completion_is_finite_and_closes</code><span aria-hidden="true"> · </span><code>constraint_consistency_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>covariant_inputs_realize_shared_selected_consistency_setup</code><span aria-hidden="true"> · </span><code>consistency_calculation_realizes_shared_completion</code><span aria-hidden="true"> · </span><code>covariant_inputs_make_shared_consistency_route_applicable</code><span aria-hidden="true"> · </span><code>covariant_source_inputs_realize_structural_constraint_consistency_completion</code><span aria-hidden="true"> · </span><code>covariant_source_inputs_realize_source_structural_constraint_consistency_completion</code><span aria-hidden="true"> · </span><code>completed_covariant_constraints_realize_shared_consistency</code><span aria-hidden="true"> · </span><code>completed_covariant_constraints_exhibit_nonvacuous_shared_consistency</code><span aria-hidden="true"> · </span><code>invariant_generators_and_hamiltonian_brackets_realize_composed_completion</code><span aria-hidden="true"> · </span><code>invariant_generators_and_hamiltonian_brackets_realize_source_sensitive_composed_completion</code><span aria-hidden="true"> · </span><code>selected_covariant_primary_constraint_is_completed_and_preserved</code><span aria-hidden="true"> · </span><code>covariant_constraint_consistency_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>covariant_constraint_route_establishes_theory_model_grounded_completion</code><span aria-hidden="true"> · </span><code>grounded_covariant_consistency_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>equation_six_six_puts_lagrangian_points_on_primary_surface</code><span aria-hidden="true"> · </span><code>gauge_invariance_yields_two_closing_constraints</code><span aria-hidden="true"> · </span><code>electromagnetic_application_retains_equations_six_six_to_six_nine</code><span aria-hidden="true"> · </span><code>coordinate_invariance_yields_eight_closing_constraints</code><span aria-hidden="true"> · </span><code>coordinate_application_retains_equations_seven_one_to_seven_seven</code><span aria-hidden="true"> · </span><code>coordinate_velocity_terms_vanish_on_primary_surface</code><span aria-hidden="true"> · </span><code>completed_initial_data_and_hamiltonian_determine_the_canonical_solution</code><span aria-hidden="true"> · </span><code>singular_region_scope_defers_covariant_quantization</code><span aria-hidden="true"> · </span><code>variational_identities_do_not_construct_a_hamiltonian</code><span aria-hidden="true"> · </span><code>primary_constraints_on_one_surface_do_not_ensure_preservation</code><span aria-hidden="true"> · </span><code>generator_function_group_does_not_by_itself_complete_constraints</code><span aria-hidden="true"> · </span><code>anderson_bergmann_realizes_shared_constraint_gauge_boundary</code><span aria-hidden="true"> · </span><code>a_finite_bound_does_not_fix_the_electromagnetic_constraint_count</code><span aria-hidden="true"> · </span><code>named_electromagnetic_counts_do_not_supply_canonical_formula_package</code><span aria-hidden="true"> · </span><code>named_coordinate_counts_do_not_supply_canonical_formula_package</code><span aria-hidden="true"> · </span><code>initial_value_conclusion_does_not_supply_quantization_assessment</code><span aria-hidden="true"> · </span><code>completed_canonical_logic_does_not_remove_the_quantization_caveat</code><span aria-hidden="true"> · </span><code>canonical_realization_retains_the_primary_constraint_surface</code><span aria-hidden="true"> · </span><code>canonical_source_actions_derive_function_group_calculation</code><span aria-hidden="true"> · </span><code>canonical_source_actions_realize_shared_function_group</code><span aria-hidden="true"> · </span><code>canonical_source_actions_retain_an_actual_nonzero_generator_action</code><span aria-hidden="true"> · </span><code>canonical_source_quadratic_ambiguity_preserves_the_same_primary_surface_action</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (9)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>identity_hamiltonian_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>canonical_generator_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>consistency_completion_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>electromagnetic_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>coordinate_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>initial_value_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>quantization_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (12)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>source_contracts_are_premise_free</code><span aria-hidden="true"> · </span><code>assembly_and_result_steps_apply_exact_predecessors</code><span aria-hidden="true"> · </span><code>application_routes_are_independent_local_calculations</code><span aria-hidden="true"> · </span><code>quantization_scope_route_is_independent</code><span aria-hidden="true"> · </span><code>identity_route_retains_deferred_variational_calculation</code><span aria-hidden="true"> · </span><code>generator_route_retains_deferred_poisson_calculation</code><span aria-hidden="true"> · </span><code>consistency_route_retains_deferred_completion_calculation</code><span aria-hidden="true"> · </span><code>quantization_scope_route_retains_open_obligation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (20)</h3>
+            <p class="identifier-run"><code>variationalSetup</code><span aria-hidden="true"> · </span><code>identityHamiltonianCalculation</code><span aria-hidden="true"> · </span><code>identityHamiltonianResult</code><span aria-hidden="true"> · </span><code>generatorSetup</code><span aria-hidden="true"> · </span><code>generatorCalculation</code><span aria-hidden="true"> · </span><code>generatorResult</code><span aria-hidden="true"> · </span><code>noncontradictionAssessment</code><span aria-hidden="true"> · </span><code>consistencySetup</code><span aria-hidden="true"> · </span><code>consistencyCalculation</code><span aria-hidden="true"> · </span><code>consistencyResult</code><span aria-hidden="true"> · </span><code>electromagneticSetup</code><span aria-hidden="true"> · </span><code>electromagneticCalculation</code><span aria-hidden="true"> · </span><code>electromagneticResult</code><span aria-hidden="true"> · </span><code>coordinateSetup</code><span aria-hidden="true"> · </span><code>coordinateCalculation</code><span aria-hidden="true"> · </span><code>coordinateResult</code><span aria-hidden="true"> · </span><code>initialValueSetup</code><span aria-hidden="true"> · </span><code>initialValueCalculation</code><span aria-hidden="true"> · </span><code>initialValueResult</code><span aria-hidden="true"> · </span><code>quantizationDeferred</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (20)</h3>
+            <p class="identifier-run"><code>variationalSetup</code><span aria-hidden="true"> · </span><code>identityCalculation</code><span aria-hidden="true"> · </span><code>identityResult</code><span aria-hidden="true"> · </span><code>generatorSetup</code><span aria-hidden="true"> · </span><code>generatorCalculation</code><span aria-hidden="true"> · </span><code>generatorResult</code><span aria-hidden="true"> · </span><code>noncontradictionAssessment</code><span aria-hidden="true"> · </span><code>consistencySetup</code><span aria-hidden="true"> · </span><code>consistencyCalculation</code><span aria-hidden="true"> · </span><code>consistencyResult</code><span aria-hidden="true"> · </span><code>electromagneticSetup</code><span aria-hidden="true"> · </span><code>electromagneticCalculation</code><span aria-hidden="true"> · </span><code>electromagneticResult</code><span aria-hidden="true"> · </span><code>coordinateSetup</code><span aria-hidden="true"> · </span><code>coordinateCalculation</code><span aria-hidden="true"> · </span><code>coordinateResult</code><span aria-hidden="true"> · </span><code>initialSetup</code><span aria-hidden="true"> · </span><code>initialCalculation</code><span aria-hidden="true"> · </span><code>initialResult</code><span aria-hidden="true"> · </span><code>quantizationScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (20)</h3>
+            <p class="identifier-run"><code>stateVariationalSetup</code><span aria-hidden="true"> · </span><code>supplyIdentityCalculation</code><span aria-hidden="true"> · </span><code>deriveIdentityResult</code><span aria-hidden="true"> · </span><code>assembleGeneratorSetup</code><span aria-hidden="true"> · </span><code>supplyGeneratorCalculation</code><span aria-hidden="true"> · </span><code>deriveGeneratorResult</code><span aria-hidden="true"> · </span><code>stateNoncontradictionAssessment</code><span aria-hidden="true"> · </span><code>assembleConsistencySetup</code><span aria-hidden="true"> · </span><code>supplyConsistencyCalculation</code><span aria-hidden="true"> · </span><code>deriveConsistencyResult</code><span aria-hidden="true"> · </span><code>stateElectromagneticSetup</code><span aria-hidden="true"> · </span><code>supplyElectromagneticCalculation</code><span aria-hidden="true"> · </span><code>deriveElectromagneticResult</code><span aria-hidden="true"> · </span><code>stateCoordinateSetup</code><span aria-hidden="true"> · </span><code>supplyCoordinateCalculation</code><span aria-hidden="true"> · </span><code>deriveCoordinateResult</code><span aria-hidden="true"> · </span><code>stateInitialSetup</code><span aria-hidden="true"> · </span><code>supplyInitialCalculation</code><span aria-hidden="true"> · </span><code>deriveInitialResult</code><span aria-hidden="true"> · </span><code>stateQuantizationScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (7)</h3>
+            <p class="identifier-run"><code>identityHamiltonian</code><span aria-hidden="true"> · </span><code>canonicalGenerators</code><span aria-hidden="true"> · </span><code>consistencyCompletion</code><span aria-hidden="true"> · </span><code>electromagneticApplication</code><span aria-hidden="true"> · </span><code>coordinateApplication</code><span aria-hidden="true"> · </span><code>initialValueConclusion</code><span aria-hidden="true"> · </span><code>quantizationScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (7)</h3>
+            <p class="identifier-run"><code>invariantVariationalIdentities</code><span aria-hidden="true"> · </span><code>canonicalGeneratorFunctionGroup</code><span aria-hidden="true"> · </span><code>preservationCompletion</code><span aria-hidden="true"> · </span><code>gaugeInvariantSpecialization</code><span aria-hidden="true"> · </span><code>coordinateInvariantSpecialization</code><span aria-hidden="true"> · </span><code>qualifiedInitialValueConclusion</code><span aria-hidden="true"> · </span><code>singularRegionQuantizationScope</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="identityHamiltonian">
+        <h3 data-route-field="identifier"><code>identityHamiltonian</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>invariantVariationalIdentities</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateVariationalSetup</code>, <code>supplyIdentityCalculation</code>, <code>deriveIdentityResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>variationalSetup</code>, <code>identityResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="canonicalGenerators">
+        <h3 data-route-field="identifier"><code>canonicalGenerators</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>canonicalGeneratorFunctionGroup</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>identityHamiltonian</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleGeneratorSetup</code>, <code>supplyGeneratorCalculation</code>, <code>deriveGeneratorResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>generatorResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="consistencyCompletion">
+        <h3 data-route-field="identifier"><code>consistencyCompletion</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>preservationCompletion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>identityHamiltonian</code>, <code>canonicalGenerators</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateNoncontradictionAssessment</code>, <code>assembleConsistencySetup</code>, <code>supplyConsistencyCalculation</code>, <code>deriveConsistencyResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>consistencyResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="electromagneticApplication">
+        <h3 data-route-field="identifier"><code>electromagneticApplication</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>gaugeInvariantSpecialization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateElectromagneticSetup</code>, <code>supplyElectromagneticCalculation</code>, <code>deriveElectromagneticResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>electromagneticResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="coordinateApplication">
+        <h3 data-route-field="identifier"><code>coordinateApplication</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>coordinateInvariantSpecialization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCoordinateSetup</code>, <code>supplyCoordinateCalculation</code>, <code>deriveCoordinateResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>coordinateResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="initialValueConclusion">
+        <h3 data-route-field="identifier"><code>initialValueConclusion</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedInitialValueConclusion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>consistencyCompletion</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateInitialSetup</code>, <code>supplyInitialCalculation</code>, <code>deriveInitialResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>initialResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="quantizationScope">
+        <h3 data-route-field="identifier"><code>quantizationScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>singularRegionQuantizationScope</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateQuantizationScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>quantizationScope</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong>
+      This edition translates proposition-valued Lean content into expository
+      physics prose while preserving route boundaries and epistemic qualifiers.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/AndersonBergmann1951.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/AndersonBergmann1951/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/AndersonBergmann1951/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>
+    ← Return to reading
+  </button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-variational-setup","label":"Concept: invariant variational setup","terms":["invariant variational setup","variational field theory","arbitrary-function descriptor group"]},
+      {"target":"concept-bianchi-identities","label":"Concept: generalized Bianchi identities","terms":["generalized Bianchi identities","variational identities"]},
+      {"target":"concept-legendre-singularity","label":"Concept: singular Legendre matrix","terms":["singular Legendre matrix","Legendre singularity","singular Legendre structure"]},
+      {"target":"concept-primary-constraint","label":"Concept: primary constraint","terms":["primary constraint","primary constraints","primary family"]},
+      {"target":"concept-generator-group","label":"Concept: invariant-generator function group","terms":["invariant-generator function group","invariant generator family","generator function-group closure"]},
+      {"target":"concept-generator-ambiguity","label":"Concept: quadratic-primary ambiguity","terms":["quadratic-primary ambiguity","terms quadratic in primary constraints","generator ambiguity"]},
+      {"target":"concept-preservation","label":"Concept: constraint preservation","terms":["constraint preservation","preservation under canonical evolution","preserved-family result"]},
+      {"target":"concept-completed-family","label":"Concept: completed constraint family","terms":["completed constraint family","finite closing family","consistency completion"]},
+      {"target":"concept-electromagnetic-case","label":"Application: electromagnetic constraints","terms":["electromagnetic specialization","electromagnetic constraint theorem","electromagnetic application","primary surface","secondary surface"]},
+      {"target":"concept-coordinate-case","label":"Application: coordinate constraints","terms":["coordinate specialization","coordinate-invariant specialization","coordinate application","velocity-dependent generator","primary-proportional velocity"]},
+      {"target":"concept-initial-value","label":"Conclusion: qualified initial value","terms":["qualified initial-value result","initial-value statement","canonical initial-value theorem"]},
+      {"target":"concept-quantization","label":"Scope: quantization caveat","terms":["quantization caveat","covariant quantization","singular-region formulation"]},
+      {"target":"concept-grounding","label":"Concept: theory/model/world grounding","terms":["theory/model/world grounding","shared bracket-closure grounding","shared consistency grounding"]},
+      {"target":"eq-identity-hamiltonian","label":"Equation 1: identity and Hamiltonian","terms":["identity and Hamiltonian calculation","Hamiltonian construction"]},
+      {"target":"eq-generator-closure","label":"Equation 2: generator closure","terms":["Poisson-bracket closure","brackets with the Hamiltonian close"]},
+      {"target":"eq-preservation","label":"Equation 3: preservation","terms":["definition of preservation","same canonical evolution"]},
+      {"target":"eq-completion","label":"Equation 4: finite completion","terms":["iterative preservation","descriptor-order bound"]},
+      {"target":"eq-electromagnetic-canonical","label":"Equation 5a: electromagnetic canonical formulas","terms":["equation 6.6","equation 6.7","equation 6.8","equation 6.9","canonical formula package","momentum relation","Hamiltonian-bracket chain"]},
+      {"target":"eq-coordinate-canonical","label":"Equation 5b: coordinate canonical formulas","terms":["equation 7.1","equation 7.2","equation 7.3","equation 7.4","equation 7.5","equation 7.6","equation 7.7","coordinate canonical package","velocity-bracket rule"]},
+      {"target":"eq-constraint-counts","label":"Equation 5: application counts","terms":["constraint counts","one primary and two completed constraints","four primary and eight completed constraints"]},
+      {"target":"eq-initial-value","label":"Equation 6: initial value","terms":["unique canonical solution","Hamiltonian chosen for all spacetime"]},
+      {"target":"eq-quantization-scope","label":"Equation 7: quantization scope","terms":["quantization not ready","classical completion"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

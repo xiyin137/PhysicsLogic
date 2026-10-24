@@ -1,0 +1,930 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic Adams et al. 2006 formalization.">
+  <title>Causality, Analyticity, and an IR Obstruction to UV Completion — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 004</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Effective field theory and S-matrix analyticity</p>
+      <h1>Causality, Analyticity, and an IR Obstruction to UV Completion</h1>
+      <p class="subtitle">
+        The logical anatomy of the wrong-sign background diagnosis and the
+        forward-amplitude positivity argument
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> A. Adams, N. Arkani-Hamed, S. Dubovsky, A. Nicolis, and R. Rattazzi</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.AdamsEtAl2006</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Central result</span>
+          <span class="meta-value">A wrong-sign derivative EFT is incompatible with the standard local analytic completion assumed by the dispersive argument</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">4 routes · 29 semantic claims · 29 sourced steps · 2 independent diagnoses · 1 sign-conflict obstruction</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization separates two related arguments. In the first,
+          a local Lorentz-invariant shift-symmetric scalar effective theory is
+          placed on a small nontrivial background that remains inside its
+          derivative expansion. For the selected negative leading coefficient,
+          an imported fluctuation calculation produces superluminal modes;
+          separate diagnoses then record the failure of Lorentz-invariant
+          causal ordering and the obstruction to local Hamiltonian evolution.
+          In the second argument, a mildly infrared-regulated forward elastic
+          amplitude is assumed to obey the exact massive reflection
+          <em>A</em>(s) = <em>A</em>(4μ<sup>2</sup> - s), analyticity away from
+          physical cuts, and a Froissart-type high-energy bound. A contour calculation
+          yields a weighted sum rule. The optical theorem turns its spectral
+          data into a nonnegative total cross section, and a genuinely
+          interacting channel makes the integral strictly positive, forcing
+          the low-energy coefficient to be positive. A separate transport
+          premise preserves the wrong sign when passing from the controlled
+          background regime to the regulated scattering regime. Standard
+          analytic completion would then require a positive coefficient,
+          contradicting the transported negative sign. The conclusion is
+          scoped: it obstructs the specified standard completion, retains
+          infrared modification or macroscopic nonlocality as alternatives,
+          and explicitly leaves massless-gravity, fermionic, and higher-point
+          extensions outside the established result.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical claim, dependency,
+        equation, qualifier, and locator in this edition is taken only from
+        <code>AdamsEtAl2006.lean</code>,
+        <code>AdamsEtAl2006/SourceMap.lean</code>, and
+        <code>AdamsEtAl2006/Coverage.lean</code>.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#setting">2 · EFT setting</a>
+      <a href="#background-route">3 · Background route</a>
+      <a href="#positivity-route">4 · Positivity route</a>
+      <a href="#obstruction-route">5 · UV obstruction</a>
+      <a href="#scope-route">6 · Applications</a>
+      <a href="#logical-boundaries">7 · Boundaries</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>The infrared and S-matrix arguments are independent until the sign conflict</h2>
+        </div>
+
+        <p class="lead dropcap">
+          A negative Wilson coefficient is diagnosed twice. The controlled
+          background route asks what fluctuations do in the low-energy theory.
+          The forward-amplitude route asks what sign is permitted by a standard
+          analytic, unitary scattering completion. Neither route is a disguised
+          version of the other. The UV obstruction consumes both certificates
+          and an explicit rule transporting the coefficient’s sign between
+          their two regimes.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-columns">
+            <div class="route-branch">
+              <div class="route-node entropy">
+                <strong>Controlled-background diagnosis</strong>
+                <span>valid scalar EFT · small nontrivial background · negative coefficient · superluminal fluctuation cone · causal obstruction</span>
+              </div>
+            </div>
+            <div class="route-branch">
+              <div class="route-node mode">
+                <strong>Regulated dispersive positivity</strong>
+                <span>forward elastic channel · small mass regulator · crossing and analyticity · contour sum rule · optical theorem · strict positivity</span>
+              </div>
+            </div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary">
+            <strong>Wrong-sign UV-completion obstruction</strong>
+            <span>standard completion supplies dispersive inputs · sign persists under mild IR deformation · positive and negative signs conflict</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node extension">
+            <strong>Applications and qualified scope</strong>
+            <span>IR modification or macroscopic nonlocality · DGP · electroweak chiral couplings · perturbative strings · gravity and open extensions</span>
+          </div>
+          <figcaption id="route-caption">
+            Figure 1. The four source-mapped routes. Background superluminality
+            and forward positivity have no dependencies on each other. The
+            obstruction route depends on both, and the final scope route
+            depends on all three.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger of the central transitions</caption>
+          <thead><tr><th>Transition</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Select a controlled EFT and nontrivial background</td><td><span class="status approximation">controlled approximation</span></td></tr>
+            <tr><td>Choose the negative coefficient case</td><td><span class="status principle">physical case assumption</span></td></tr>
+            <tr><td>Calculate the fluctuation equation and enlarged cone</td><td><span class="status paper-derivation">paper derivation</span></td></tr>
+            <tr><td>Read the loss of Lorentz-invariant causal ordering</td><td><span class="status interpretation">interpretive inference</span></td></tr>
+            <tr><td>Introduce the regulated forward channel</td><td><span class="status approximation">controlled approximation</span></td></tr>
+            <tr><td>Use analyticity, contour closure, and the optical theorem</td><td><span class="status paper-derivation">paper derivation with physical principle</span></td></tr>
+            <tr><td>Transport the sign between regimes</td><td><span class="status paper-derivation">deformation argument</span></td></tr>
+            <tr><td>Standard completion supplies dispersive inputs</td><td><span class="status principle">physical principle</span></td></tr>
+            <tr><td>Application and extension assessment</td><td><span class="status open">open obligations retained</span></td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note">
+          <h3>What Lean checks</h3>
+          <p>
+            Lean checks the compositions from the named background,
+            scattering, dispersive, unitarity, sign-transport, obstruction, and
+            scope propositions. The fluctuation equation, contour calculation,
+            optical-theorem identification, completion principle, and
+            application-specific physics remain explicit inputs.
+          </p>
+        </div>
+      </section>
+
+      <section id="setting">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>One coefficient is examined in two controlled regimes</h2>
+        </div>
+
+        <p>
+          The paper-local <code>PaperFramework</code> selects a scalar EFT, a
+          nontrivial background, a forward elastic channel and amplitude, a
+          leading derivative coefficient, regulated spectral data, and two
+          regimes. The controlled-EFT regime supports the background
+          calculation; the regulated-dispersive regime supports the S-matrix
+          calculation. The sign is not silently identified across them.
+        </p>
+
+        <div class="two-column">
+          <article class="argument-rail">
+            <h3>Controlled background regime</h3>
+            <ul>
+              <li>The effective description is valid.</li>
+              <li>The Lagrangian is local and Lorentz invariant.</li>
+              <li>The scalar description is shift symmetric.</li>
+              <li>The selected leading derivative coefficient is identified.</li>
+              <li>The nontrivial translational background remains within the derivative expansion.</li>
+            </ul>
+          </article>
+          <article class="argument-rail">
+            <h3>Regulated dispersive regime</h3>
+            <ul>
+              <li>The effective description is valid.</li>
+              <li>A forward elastic channel is selected.</li>
+              <li>The amplitude describes that channel.</li>
+              <li>The same selected coefficient appears in its low-energy expansion.</li>
+              <li>A small mass regulates the infrared cuts.</li>
+            </ul>
+          </article>
+        </div>
+
+        <aside class="notation-strip" aria-labelledby="notation-title">
+          <h3 id="notation-title">Notation at a glance</h3>
+          <dl>
+            <div><dt>𝓛<sub>EFT</sub></dt><dd>selected scalar effective Lagrangian</dd></div>
+            <div><dt><em>c</em></dt><dd>selected leading derivative coefficient</dd></div>
+            <div><dt><em>B</em></dt><dd>controlled nontrivial background</dd></div>
+            <div><dt>𝓐</dt><dd>regulated forward elastic amplitude</dd></div>
+            <div><dt>μ</dt><dd>small infrared mass regulator</dd></div>
+            <div><dt>ρ</dt><dd>regulated spectral / total-cross-section data</dd></div>
+            <div><dt>𝓘[ρ]</dt><dd>positive weighted dispersive integral</dd></div>
+          </dl>
+        </aside>
+
+        <p class="precision-note">
+          <code>WrongSignRegimeTransport</code> is a separate proposition. It
+          states that negativity in the controlled background regime survives
+          the mild infrared deformation into the regulated scattering regime.
+          Without this bridge, the two sign statements could not be placed in
+          direct contradiction.
+        </p>
+      </section>
+
+      <section id="background-route">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>Wrong sign on a controlled background produces a superluminal cone</h2>
+        </div>
+
+        <p class="lead">
+          The route first selects a small translationally invariant background
+          that remains inside the derivative expansion. It then considers the
+          negative sign of the leading derivative interaction. An imported
+          linearized fluctuation calculation supplies the effective
+          propagation equation and the broadened characteristic cone.
+        </p>
+
+        <div class="equation" id="eq-background-superluminality">
+          controlled EFT + controlled B + c &lt; 0
+          &nbsp;—[fluctuation calculation]→&nbsp;
+          v<sub>fluctuation</sub>(B) &gt; 1.
+          <span class="condition">superluminality is asserted only for the calculated controlled background</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="proof-chain" aria-label="Infrared background route">
+          <div class="proof-step">
+            <span class="eyebrow">controlled expansion</span>
+            <strong>Select a small nontrivial background</strong>
+            <p>The EFT and derivative expansion remain valid.</p>
+          </div>
+          <div class="chain-arrow" aria-hidden="true">→</div>
+          <div class="proof-step">
+            <span class="eyebrow">calculation</span>
+            <strong>Linearize with the negative coefficient</strong>
+            <p>The calculated characteristic cone is wider than the luminal cone.</p>
+          </div>
+          <div class="chain-arrow" aria-hidden="true">→</div>
+          <div class="proof-step">
+            <span class="eyebrow">diagnosis</span>
+            <strong>Causal ordering and local evolution fail</strong>
+            <p>Boosted orderings, constraint shells, and effective closed timelike curves obstruct the usual local description.</p>
+          </div>
+        </div>
+
+        <div class="equation" id="eq-causal-obstruction">
+          superluminal fluctuations on B
+          &nbsp;⟹&nbsp;
+          no Lorentz-invariant causal ordering
+          &nbsp;∧&nbsp;
+          local Hamiltonian evolution obstructed.
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title">
+            <span>Controlled-background infrared theorem</span>
+            <span class="status deduction">Lean checked conditionally</span>
+          </div>
+          <p>
+            Given the controlled background, negative coefficient, explicit
+            fluctuation calculation, and causality diagnosis, Lean constructs
+            <code>EstablishedInfraredPathology</code>: the calculated equation,
+            superluminality, failure of invariant causal ordering, and
+            obstruction to local Hamiltonian evolution.
+          </p>
+          <span class="source-anchor"><code>wrong_sign_background_establishes_superluminality_and_causal_obstruction</code></span>
+        </div>
+
+        <div class="logic-note warning">
+          <h3>The negative sign does not calculate its own background</h3>
+          <p>
+            The countermodels retain two boundaries. Stability of the trivial
+            vacuum does not exclude superluminality on a nontrivial background,
+            and the bare statement <em>c</em> &lt; 0 does not supply the fluctuation
+            equation. Both the background control and calculation remain
+            indispensable.
+          </p>
+        </div>
+
+        <details class="audit-disclosure">
+          <summary>
+            <span class="audit-kicker">Formal audit</span>
+            <strong>All eight outputs of the background route</strong>
+          </summary>
+          <div class="audit-content">
+            <ol class="assumption-list">
+              <li><code>ControlledScalarEFTSetup</code> supplies EFT validity, locality, Lorentz invariance, shift symmetry, and coefficient identification.</li>
+              <li><code>ControlledBackgroundSetup</code> adds the nontrivial translational background and derivative-expansion control.</li>
+              <li><code>SuperluminalBackgroundCalculation</code> maps that setup and the negative sign to the fluctuation equation and superluminality.</li>
+              <li><code>CausalityDiagnosisCalculation</code> maps superluminality to the two causal/evolution obstructions.</li>
+            </ol>
+            <span class="source-anchor">paper sections 2–3.3 · controlled backgrounds, enlarged cone, frame ordering, constraint shells, and effective closed timelike curves</span>
+          </div>
+        </details>
+      </section>
+
+      <section id="positivity-route">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>The regulated forward amplitude turns unitarity into a strict sign</h2>
+        </div>
+
+        <p class="lead">
+          The dispersive route starts independently of the background route.
+          A positive small mass regulates the infrared problem. The selected
+          complex forward amplitude obeys the exact reflection
+          <em>A</em>(s) = <em>A</em>(4μ<sup>2</sup> - s), equivalently evenness
+          about s = 2μ<sup>2</sup>; it is analytic away from its physical cuts
+          and sufficiently bounded at high energy for the contour at infinity
+          to close.
+        </p>
+
+        <div class="postulate-grid">
+          <article class="postulate" id="concept-ir-regulator" data-concept-definition>
+            <span class="pnum">μ</span>
+            <h3>Infrared control</h3>
+            <p>A small mass separates and regulates the forward cuts.</p>
+            <span class="status approximation">controlled regulator</span>
+          </article>
+          <article class="postulate" id="concept-crossing" data-concept-definition>
+            <span class="pnum">×</span>
+            <h3>Crossing</h3>
+            <p>The selected amplitude satisfies <em>A</em>(s) = <em>A</em>(4μ<sup>2</sup> - s) for every complex s.</p>
+            <span class="status paper-derivation">dispersive input</span>
+            <span class="source-anchor"><code>massiveForwardAmplitudeEvenAboutCrossingPointAt</code> · <code>regulatedCrossingReflection</code></span>
+          </article>
+          <article class="postulate" id="concept-analyticity" data-concept-definition>
+            <span class="pnum">A</span>
+            <h3>Analyticity</h3>
+            <p>The amplitude continues analytically away from physical cuts.</p>
+            <span class="status principle">standard completion input</span>
+          </article>
+          <article class="postulate" id="concept-froissart" data-concept-definition>
+            <span class="pnum">∞</span>
+            <h3>High-energy bound</h3>
+            <p>A Froissart-type bound makes the large contour contribution close.</p>
+            <span class="status principle">standard completion input</span>
+          </article>
+        </div>
+
+        <div class="equation" id="eq-massive-crossing">
+          A(s) = A(4μ<sup>2</sup> - s),
+          &nbsp;&nbsp;s ∈ ℂ,
+          &nbsp;&nbsp;μ<sup>2</sup> &gt; 0.
+          <span class="condition">the reflection is involutive and fixes s = 2μ<sup>2</sup></span>
+          <span class="eqno">(3a)</span>
+        </div>
+
+        <div class="equation" id="eq-dispersive-sum-rule">
+          c<sub>lead</sub>
+          = 𝓘[ρ]
+          = ∫<sub>physical cuts</sub> w(s) ρ(s) ds,
+          &nbsp;&nbsp;w(s) &gt; 0.
+          <span class="condition">schematic form of the weighted contour sum rule encoded by the Lean relation</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>
+          The optical theorem identifies the spectral data with the total
+          cross section. Unitarity supplies nonnegativity. Strict positivity,
+          however, needs more: the selected channel must actually interact, so
+          its total cross section is not identically zero.
+        </p>
+
+        <div class="equation" id="eq-strict-positivity">
+          σ<sub>tot</sub>(s) ≥ 0
+          &nbsp;and&nbsp;
+          σ<sub>tot</sub> not identically zero
+          &nbsp;⟹&nbsp;
+          𝓘[ρ] &gt; 0
+          &nbsp;⟹&nbsp;
+          c<sub>lead</sub> &gt; 0.
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title">
+            <span>Forward-coefficient positivity theorem</span>
+            <span class="status deduction">Lean checked</span>
+          </div>
+          <p>
+            Given the regulated forward setup, analytic dispersion
+            calculation, optical-theorem calculation, positive-integral rule,
+            and sum-rule sign calculation, Lean establishes every dispersive
+            input and the strict positivity of the selected coefficient. The
+            theorem <code>massive_forward_crossing_retains_regulator_and_reflection</code>
+            exposes the positive regulator and universal reflected-amplitude
+            equation retained inside that input. The
+            shared adapter executes those inputs directly into
+            <code>paper_calculations_realize_shared_positivity_route</code>;
+            the output-led endpoint is downstream. Separate forward and
+            reverse setup theorems prove that the shared setup retains exactly
+            the regulated source inputs.
+          </p>
+          <span class="source-anchor"><code>regulated_dispersion_and_unitarity_force_strict_coefficient_positivity</code></span>
+        </div>
+
+        <p>The stronger theorem <code>paper_calculations_realize_source_structural_forward_coefficient_positivity</code> retains the typed small-mass-regulator, Froissart-contour, optical-theorem, positive-integral, and sign derivation. The ordinary structural explanation and final positive coefficient do not reconstruct that Adams-specific provenance.</p>
+
+        <p class="precision-note">
+          Three guardrails are formalized. Agreement at the fixed crossing
+          point does not supply the universal reflection equation; analyticity
+          without the infrared regulator need not close this argument; and
+          merely nonnegative cross sections do not yield strict positivity in
+          a noninteracting channel. The global crossing and nonzero-interaction
+          premises are logically essential.
+        </p>
+
+        <details class="audit-disclosure">
+          <summary>
+            <span class="audit-kicker">Formal audit</span>
+            <strong>Complete positivity contract</strong>
+          </summary>
+          <div class="audit-content">
+            <ol class="assumption-list">
+              <li><code>RegulatedForwardAmplitudeSetup</code> selects the valid EFT, elastic channel, amplitude, and low-energy coefficient.</li>
+              <li><code>AnalyticDispersionCalculation</code> supplies the regulator, crossing symmetry, off-cut analyticity, contour bound, and weighted sum rule.</li>
+              <li><code>OpticalTheoremCalculation</code> identifies the spectral data and supplies nonnegative and nonzero scattering.</li>
+              <li><code>PositiveWeightedIntegralCalculation</code> converts those last two facts into strict integral positivity.</li>
+              <li><code>SumRuleSignCalculation</code> converts the sum rule and positive integral into <em>c</em> &gt; 0.</li>
+            </ol>
+            <span class="source-anchor">paper section 4 · regulated forward scattering and equations (31)–(34)</span>
+          </div>
+        </details>
+      </section>
+
+      <section id="obstruction-route">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>The UV obstruction is a contradiction inside a specified completion class</h2>
+        </div>
+
+        <p class="lead">
+          A standard local analytic UV completion is assumed to supply the
+          dispersive inputs used above. A separate calculation then maps those
+          inputs to a positive coefficient. Meanwhile the deformation bridge
+          carries the negative background-regime sign into the regulated
+          scattering regime.
+        </p>
+
+        <div class="equation" id="eq-completion-positive">
+          standard analytic completion
+          &nbsp;⟹&nbsp;
+          standard dispersive inputs
+          &nbsp;⟹&nbsp;
+          c<sub>lead, regulated</sub> &gt; 0.
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="equation" id="eq-sign-transport">
+          c<sub>lead, controlled</sub> &lt; 0
+          &nbsp;—[mild IR deformation]→&nbsp;
+          c<sub>lead, regulated</sub> &lt; 0.
+          <span class="condition">explicit sign-transport premise</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="proof-chain" aria-label="UV-completion obstruction">
+          <div class="proof-step">
+            <span class="eyebrow">completion principle</span>
+            <strong>A standard completion supplies analyticity inputs</strong>
+            <p>This is an explicit physical principle, not a Lean theorem about all UV theories.</p>
+          </div>
+          <div class="chain-arrow" aria-hidden="true">→</div>
+          <div class="proof-step">
+            <span class="eyebrow">dispersive output</span>
+            <strong>The selected coefficient must be positive</strong>
+            <p>The regulated positivity calculation fixes the sign.</p>
+          </div>
+          <div class="chain-arrow" aria-hidden="true">↯</div>
+          <div class="proof-step">
+            <span class="eyebrow">transported IR sign</span>
+            <strong>The same coefficient remains negative</strong>
+            <p><code>WrongSignExcludesPositiveSign</code> closes the contradiction.</p>
+          </div>
+        </div>
+
+        <div class="equation" id="eq-obstruction">
+          [c<sub>regulated</sub> &lt; 0]
+          ∧
+          [standard completion ⇒ c<sub>regulated</sub> &gt; 0]
+          &nbsp;⟹&nbsp;
+          no standard analytic completion of the selected kind.
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title">
+            <span>Wrong-sign completion obstruction</span>
+            <span class="status deduction">Lean checked reductio</span>
+          </div>
+          <p>
+            Under the transported wrong sign, standard-completion positivity
+            principle, completion-to-positivity calculation, sign-conflict
+            rule, and obstruction bridge, Lean proves
+            <code>standardCompletionObstructedAt</code> for the selected EFT,
+            coefficient, forward channel, and regulated regime.
+          </p>
+          <span class="source-anchor"><code>wrong_sign_obstructs_standard_analytic_uv_completion</code></span>
+        </div>
+
+        <div class="logic-note warning">
+          <h3>“No UV completion” would be too strong</h3>
+          <p>
+            The theorem excludes the completion class that supplies the stated
+            local analytic S-matrix inputs. The subsequent alternatives retain
+            infrared modification or macroscopic nonlocality precisely because
+            the formal result is not a universal impossibility theorem for
+            every conceivable high-energy description.
+          </p>
+        </div>
+      </section>
+
+      <section id="scope-route">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>Applications test the sign rule while preserving its limitations</h2>
+        </div>
+
+        <p class="lead">
+          The final route combines the background pathology, forward
+          positivity, and completion obstruction with an application-specific
+          assessment. These examples are not interchangeable; each appears as
+          a separate paper-local proposition.
+        </p>
+
+        <table>
+          <caption class="table-caption">Application and scope outputs encoded in Lean</caption>
+          <thead><tr><th>Application</th><th>Formalized assessment</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>DGP</td><td>Uses the selected coefficient and violates strict forward positivity</td><td><span class="status paper-derivation">application diagnosis</span></td></tr>
+            <tr><td>Electroweak chiral theory</td><td>Requires positive quartic couplings</td><td><span class="status paper-derivation">sign constraint</span></td></tr>
+            <tr><td>Perturbative string theory</td><td>Satisfies the forward-positivity condition</td><td><span class="status paper-derivation">consistency example</span></td></tr>
+            <tr><td>Massless gravity</td><td>Forward graviton exchange limits the non-gravitational argument</td><td><span class="status open">scope limitation</span></td></tr>
+            <tr><td>Fermionic and higher-point amplitudes</td><td>Extensions remain open</td><td><span class="status open">open obligation</span></td></tr>
+          </tbody>
+        </table>
+
+        <div class="equation" id="eq-ir-alternatives">
+          established IR pathology
+          ∧
+          standard-completion obstruction
+          &nbsp;⟹&nbsp;
+          infrared modification or macroscopic nonlocality required.
+          <span class="condition">interpretive alternative retained by the paper</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="equation" id="eq-complete-result">
+          complete scoped result
+          = IR pathology ∧ strict forward positivity ∧ completion obstruction
+          ∧ IR/nonlocal alternative ∧ application-and-scope assessment.
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title">
+            <span>Complete scoped IR and UV result</span>
+            <span class="status deduction">Lean checked assembly</span>
+          </div>
+          <p>
+            Given the two established routes, the completion obstruction,
+            alternative calculation, and application assessment, Lean
+            constructs <code>CompleteScopedResult</code>. Coverage certifies the
+            final route without erasing the open-extension status.
+          </p>
+          <span class="source-anchor"><code>central_routes_establish_scoped_ir_and_uv_obstruction</code> · <code>applications_and_scope_route_is_semantically_realized</code></span>
+        </div>
+
+        <p class="precision-note">
+          <code>complete_result_retains_open_extension_scope</code> checks that
+          the main conclusion still depends on an open-obligation step. The
+          massless-gravity limitation and fermionic/higher-point extensions are
+          part of the result’s meaning, not editorial footnotes.
+        </p>
+      </section>
+
+      <section id="logical-boundaries">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>The formalization guards six tempting overstatements</h2>
+        </div>
+
+        <div class="scope-grid">
+          <article class="scope-box applies">
+            <h3>Established</h3>
+            <p>Controlled-background pathology, regulated forward positivity, and obstruction of the specified standard analytic completion.</p>
+          </article>
+          <article class="scope-box unresolved">
+            <h3>Open or limited</h3>
+            <p>Massless-gravity forward scattering and fermionic or higher-point extensions.</p>
+          </article>
+          <article class="scope-box excluded">
+            <h3>Not established</h3>
+            <p>A universal theorem excluding every possible UV completion or superluminality from the trivial vacuum alone.</p>
+          </article>
+        </div>
+
+        <table>
+          <caption class="table-caption">Countermodel ledger</caption>
+          <thead><tr><th>Tempting inference</th><th>Formal verdict</th></tr></thead>
+          <tbody>
+            <tr><td>Agreement at the massive crossing point supplies global crossing symmetry</td><td>Invalid</td></tr>
+            <tr><td>A stable trivial vacuum excludes superluminal nontrivial backgrounds</td><td>Invalid</td></tr>
+            <tr><td>A negative coefficient supplies the background fluctuation calculation</td><td>Invalid</td></tr>
+            <tr><td>Forward analyticity alone closes the contour without an IR regulator</td><td>Invalid</td></tr>
+            <tr><td>Nonnegative cross sections imply a strictly positive integral without interaction</td><td>Invalid</td></tr>
+            <tr><td>The non-gravitational forward argument automatically covers massless gravity</td><td>Invalid</td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note">
+          <h3>Shared technical framework and physical grounding</h3>
+          <p>
+            The forward-amplitude route realizes the shared
+            <code>ForwardAmplitudePositivityContext</code>. Its technical
+            endpoint is output-led: <code>EstablishedForwardCoefficientPositivity</code>
+            directly realizes the shared model, and the implication-valued route
+            is reconstructed from those outputs. Grounding separately consumes
+            the regulated validity, elastic-channel, amplitude, and coefficient
+            setup together with explicit theory use, world representation, and
+            claim-transfer premises. It consumes no contour, optical-theorem,
+            integral, sign, or positivity output.
+          </p>
+        </div>
+      </section>
+
+      <div class="appendix-break" role="separator" aria-label="Appendices">
+        <span>Appendices</span>
+      </div>
+
+      <section id="concept-guide" class="appendix-section" data-concept-definition>
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Linked concepts and notation</h2>
+        </div>
+
+        <p class="concept-intro">
+          Linked terms elsewhere in the article lead to the paper-local Lean
+          definition, equation, or route that controls their meaning.
+        </p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-controlled-eft">
+            <h3>Controlled scalar EFT</h3>
+            <p>A valid local Lorentz-invariant shift-symmetric scalar description with a selected leading derivative coefficient.</p>
+            <span class="source-anchor"><code>ControlledScalarEFTSetup</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-controlled-background">
+            <h3>Controlled nontrivial background</h3>
+            <p>A translational background small enough to remain inside the derivative expansion of the selected EFT.</p>
+            <span class="source-anchor"><code>ControlledBackgroundSetup</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-wrong-sign">
+            <h3>Wrong sign</h3>
+            <p>Negativity of the selected leading derivative coefficient in the relevant regime. Its persistence across regimes requires a separate bridge.</p>
+            <span class="source-anchor"><code>coefficientNegativeAt</code> · <code>WrongSignRegimeTransport</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-superluminality">
+            <h3>Background superluminality</h3>
+            <p>The output of the calculated fluctuation equation on the controlled background, not a conclusion inferred from the coefficient sign alone.</p>
+            <span class="source-anchor"><code>SuperluminalBackgroundCalculation</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-causal-ordering">
+            <h3>Lorentz-invariant causal ordering</h3>
+            <p>The frame-independent causal ordering whose failure is diagnosed after the superluminal background result.</p>
+            <span class="source-anchor"><code>CausalityDiagnosisCalculation</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-forward-amplitude">
+            <h3>Regulated forward amplitude</h3>
+            <p>The selected forward elastic amplitude after introduction of a small mass regulator; the coefficient appears in its low-energy expansion.</p>
+            <span class="source-anchor"><code>RegulatedForwardAmplitudeSetup</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-dispersion">
+            <h3>Dispersion calculation</h3>
+            <p>Crossing, off-cut analyticity, high-energy boundedness, and contour evaluation combine to give the weighted coefficient sum rule.</p>
+            <span class="source-anchor"><code>AnalyticDispersionCalculation</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-optical-theorem">
+            <h3>Optical theorem</h3>
+            <p>The physical principle identifying the forward discontinuity or spectral data with total scattering information.</p>
+            <span class="source-anchor"><code>OpticalTheoremCalculation</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-strictness">
+            <h3>Strict positivity</h3>
+            <p>Nonnegative spectral weight becomes a strictly positive integral only because the selected channel has a nonzero cross section.</p>
+            <span class="source-anchor"><code>PositiveWeightedIntegralCalculation</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-standard-completion">
+            <h3>Standard analytic UV completion</h3>
+            <p>The specified completion class assumed to supply the standard dispersive S-matrix inputs. The obstruction theorem is scoped to this class.</p>
+            <span class="source-anchor"><code>StandardCompletionPositivityPrinciple</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-ir-alternatives">
+            <h3>Infrared alternatives</h3>
+            <p>Once the IR pathology and standard-completion obstruction coexist, the formalized alternative is infrared modification or macroscopic nonlocality.</p>
+            <span class="source-anchor"><code>InfraredCompletionAlternativesCalculation</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-gravity-limit">
+            <h3>Massless-gravity limitation</h3>
+            <p>Forward massless-graviton exchange prevents automatic application of the non-gravitational dispersive argument.</p>
+            <span class="source-anchor"><code>masslessGravitonExchangeLimitsForwardArgumentAt</code></span>
+          </article>
+
+          <article class="concept-entry" id="concept-grounding">
+            <h3>Theory/model/world grounding</h3>
+            <p>The regulated forward-channel setup and explicit interpretation premises connect the shared model to the standard completion theory and low-energy scattering world without importing dispersive or positivity outputs.</p>
+            <span class="source-anchor"><code>forward_positivity_model_inputs_establish_theory_model_grounding</code></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares four routes and twenty-nine semantic atoms. The
+          coverage file interprets every atom and provides a checked semantic
+          realization for every route.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Kind</th><th>Dependencies</th><th>Principal outputs</th></tr></thead>
+          <tbody>
+            <tr><td>Background superluminality</td><td>Controlled background diagnosis</td><td>—</td><td>EFT/background setup, negative sign, fluctuation equation, superluminality, causal and local-evolution obstructions</td></tr>
+            <tr><td>Forward-amplitude positivity</td><td>Regulated dispersive positivity</td><td>—</td><td>Forward setup, dispersion and optical calculations, positive integral, positive coefficient</td></tr>
+            <tr><td>UV-completion obstruction</td><td>Wrong-sign obstruction</td><td>Background route</td><td>Completion principle, regulated wrong sign, standard-completion obstruction</td></tr>
+            <tr><td>Applications and scope</td><td>Qualified assessment</td><td>All three routes</td><td>IR/nonlocal alternatives, applications, gravity/open-extension scope, complete result</td></tr>
+          </tbody>
+        </table>
+
+        <details>
+          <summary>Background route · <code>background_superluminality_route_is_semantically_realized</code></summary>
+          <div>Accepts scalar-EFT setup, background-local data, negative sign, fluctuation calculation, and causal diagnosis; certifies all eleven declared outputs.</div>
+        </details>
+        <details>
+          <summary>Positivity route · <code>forward_amplitude_positivity_route_is_semantically_realized</code></summary>
+          <div>Accepts the regulated forward setup and four calculational bridges; certifies setup, dispersion, optical, strict-integral, sign, and coefficient outputs.</div>
+        </details>
+        <details>
+          <summary>Obstruction route · <code>uv_completion_obstruction_route_is_semantically_realized</code></summary>
+          <div>Consumes the background route certificate and accepts the completion principle, regime transport, completion calculation, sign conflict, and obstruction bridge.</div>
+        </details>
+        <details>
+          <summary>Scope route · <code>applications_and_scope_route_is_semantically_realized</code></summary>
+          <div>Consumes all preceding certificates and accepts the infrared-alternatives and application/scope calculations; certifies the complete scoped result.</div>
+        </details>
+
+        <div class="logic-note">
+          <h3>Exhaustive route coverage</h3>
+          <p>
+            <code>route_semantic_realization_is_exhaustive</code> performs a case
+            split over every route identifier and returns its certificate. The
+            formal coverage therefore includes both independent arguments,
+            their obstruction synthesis, and the qualified application route.
+          </p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>
+          A. Adams, N. Arkani-Hamed, S. Dubovsky, A. Nicolis, and R. Rattazzi,
+          <em>Causality, Analyticity and an IR Obstruction to UV Completion</em>,
+          arXiv:hep-th/0602178v2 (2006). All section references above are those
+          stored in <code>SourceMap.lean</code>.
+        </p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (33)</h3>
+            <p class="identifier-run"><code>regulated_crossing_reflection_is_involutive</code><span aria-hidden="true"> · </span><code>massive_forward_crossing_retains_regulator_and_reflection</code><span aria-hidden="true"> · </span><code>scalar_setup_and_background_local_data_yield_controlled_background_setup</code><span aria-hidden="true"> · </span><code>background_setup_wrong_sign_and_calculation_yield_fluctuation_equation</code><span aria-hidden="true"> · </span><code>background_setup_wrong_sign_and_calculation_yield_superluminality</code><span aria-hidden="true"> · </span><code>superluminality_and_diagnosis_yield_causality_failure</code><span aria-hidden="true"> · </span><code>superluminality_and_diagnosis_yield_local_evolution_obstruction</code><span aria-hidden="true"> · </span><code>selected_background_outputs_establish_infrared_pathology</code><span aria-hidden="true"> · </span><code>wrong_sign_background_establishes_superluminality_and_causal_obstruction</code><span aria-hidden="true"> · </span><code>regulated_dispersion_and_unitarity_force_strict_coefficient_positivity</code><span aria-hidden="true"> · </span><code>regulated_setup_optical_and_integral_calculations_yield_positive_integral</code><span aria-hidden="true"> · </span><code>regulated_dispersion_optical_positive_integral_and_sign_force_positivity</code><span aria-hidden="true"> · </span><code>wrong_sign_obstructs_standard_analytic_uv_completion</code><span aria-hidden="true"> · </span><code>central_routes_establish_scoped_ir_and_uv_obstruction</code><span aria-hidden="true"> · </span><code>established_routes_and_scoped_outputs_yield_complete_result</code><span aria-hidden="true"> · </span><code>forward_amplitude_positivity_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>regulated_setup_realizes_shared_forward_setup</code><span aria-hidden="true"> · </span><code>shared_forward_setup_replays_regulated_setup</code><span aria-hidden="true"> · </span><code>established_forward_coefficient_positivity_realizes_shared_nonvacuous_positivity</code><span aria-hidden="true"> · </span><code>paper_calculations_realize_shared_positivity_route</code><span aria-hidden="true"> · </span><code>paper_calculations_establish_shared_forward_amplitude_positivity</code><span aria-hidden="true"> · </span><code>paper_calculations_realize_structural_forward_coefficient_positivity</code><span aria-hidden="true"> · </span><code>paper_calculations_realize_source_structural_forward_coefficient_positivity</code><span aria-hidden="true"> · </span><code>paper_calculations_exhibit_nonvacuous_shared_forward_amplitude_positivity</code><span aria-hidden="true"> · </span><code>forward_positivity_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>established_paper_positivity_and_model_inputs_establish_grounded_shared_positivity</code><span aria-hidden="true"> · </span><code>grounded_paper_positivity_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>crossing_point_agreement_does_not_supply_crossing_evenness</code><span aria-hidden="true"> · </span><code>stable_trivial_vacuum_does_not_exclude_background_superluminality</code><span aria-hidden="true"> · </span><code>a_wrong_sign_does_not_by_itself_supply_the_background_calculation</code><span aria-hidden="true"> · </span><code>forward_analyticity_without_an_ir_regulator_need_not_close_the_argument</code><span aria-hidden="true"> · </span><code>nonnegative_cross_sections_without_interaction_do_not_give_strictness</code><span aria-hidden="true"> · </span><code>the_non_gravitational_forward_argument_does_not_cover_massless_gravity</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (6)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>background_superluminality_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>forward_amplitude_positivity_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>uv_completion_obstruction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>applications_and_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (13)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>early_source_contracts_and_local_data_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>middle_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>late_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>early_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>middle_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>late_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>superluminality_result_retains_controlled_background_status</code><span aria-hidden="true"> · </span><code>completion_obstruction_retains_analyticity_principle</code><span aria-hidden="true"> · </span><code>complete_result_retains_open_extension_scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (29)</h3>
+            <p class="identifier-run"><code>controlledScalarEFTSetup</code><span aria-hidden="true"> · </span><code>controlledBackgroundLocalData</code><span aria-hidden="true"> · </span><code>controlledNontrivialBackground</code><span aria-hidden="true"> · </span><code>leadingCoefficientHasWrongSign</code><span aria-hidden="true"> · </span><code>superluminalBackgroundCalculation</code><span aria-hidden="true"> · </span><code>fluctuationEquationCalculated</code><span aria-hidden="true"> · </span><code>backgroundFluctuationsAreSuperluminal</code><span aria-hidden="true"> · </span><code>causalityDiagnosisCalculation</code><span aria-hidden="true"> · </span><code>LorentzInvariantCausalityFails</code><span aria-hidden="true"> · </span><code>localEvolutionIsObstructed</code><span aria-hidden="true"> · </span><code>completeInfraredPathology</code><span aria-hidden="true"> · </span><code>regulatedForwardAmplitudeSetup</code><span aria-hidden="true"> · </span><code>analyticDispersionCalculation</code><span aria-hidden="true"> · </span><code>opticalTheoremCalculation</code><span aria-hidden="true"> · </span><code>positiveWeightedIntegralCalculation</code><span aria-hidden="true"> · </span><code>weightedIntegralIsStrictlyPositive</code><span aria-hidden="true"> · </span><code>sumRuleSignCalculation</code><span aria-hidden="true"> · </span><code>forwardCoefficientIsStrictlyPositive</code><span aria-hidden="true"> · </span><code>standardCompletionSuppliesDispersiveInputs</code><span aria-hidden="true"> · </span><code>wrongSignRegimeTransport</code><span aria-hidden="true"> · </span><code>wrongSignPersistsInRegulatedRegime</code><span aria-hidden="true"> · </span><code>standardCompletionDispersiveCalculation</code><span aria-hidden="true"> · </span><code>wrongSignExcludesPositiveSign</code><span aria-hidden="true"> · </span><code>uvCompletionObstructionCalculation</code><span aria-hidden="true"> · </span><code>wrongSignObstructsStandardCompletion</code><span aria-hidden="true"> · </span><code>infraredCompletionAlternativesCalculation</code><span aria-hidden="true"> · </span><code>infraredModificationOrNonlocalityIsRequired</code><span aria-hidden="true"> · </span><code>applicationsAndScope</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (29)</h3>
+            <p class="identifier-run"><code>scalarSetup</code><span aria-hidden="true"> · </span><code>backgroundLocalData</code><span aria-hidden="true"> · </span><code>backgroundSetup</code><span aria-hidden="true"> · </span><code>wrongSign</code><span aria-hidden="true"> · </span><code>backgroundCalculation</code><span aria-hidden="true"> · </span><code>fluctuationEquation</code><span aria-hidden="true"> · </span><code>superluminality</code><span aria-hidden="true"> · </span><code>causalityDiagnosis</code><span aria-hidden="true"> · </span><code>causalityFailure</code><span aria-hidden="true"> · </span><code>localEvolutionObstruction</code><span aria-hidden="true"> · </span><code>infraredPathology</code><span aria-hidden="true"> · </span><code>forwardSetup</code><span aria-hidden="true"> · </span><code>dispersionCalculation</code><span aria-hidden="true"> · </span><code>opticalCalculation</code><span aria-hidden="true"> · </span><code>positiveIntegralCalculation</code><span aria-hidden="true"> · </span><code>positiveIntegral</code><span aria-hidden="true"> · </span><code>signCalculation</code><span aria-hidden="true"> · </span><code>coefficientPositivity</code><span aria-hidden="true"> · </span><code>completionPrinciple</code><span aria-hidden="true"> · </span><code>wrongSignTransport</code><span aria-hidden="true"> · </span><code>regulatedWrongSign</code><span aria-hidden="true"> · </span><code>completionCalculation</code><span aria-hidden="true"> · </span><code>signConflict</code><span aria-hidden="true"> · </span><code>obstructionCalculation</code><span aria-hidden="true"> · </span><code>completionObstruction</code><span aria-hidden="true"> · </span><code>alternativesCalculation</code><span aria-hidden="true"> · </span><code>infraredAlternatives</code><span aria-hidden="true"> · </span><code>applicationScope</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (29)</h3>
+            <p class="identifier-run"><code>stateScalarSetup</code><span aria-hidden="true"> · </span><code>stateBackgroundLocalData</code><span aria-hidden="true"> · </span><code>deriveControlledBackground</code><span aria-hidden="true"> · </span><code>assumeWrongSign</code><span aria-hidden="true"> · </span><code>supplySuperluminalBackgroundCalculation</code><span aria-hidden="true"> · </span><code>deriveFluctuationEquation</code><span aria-hidden="true"> · </span><code>deriveSuperluminality</code><span aria-hidden="true"> · </span><code>supplyCausalityDiagnosis</code><span aria-hidden="true"> · </span><code>diagnoseCausalityFailure</code><span aria-hidden="true"> · </span><code>diagnoseLocalEvolutionObstruction</code><span aria-hidden="true"> · </span><code>assembleInfraredPathology</code><span aria-hidden="true"> · </span><code>stateForwardSetup</code><span aria-hidden="true"> · </span><code>performDispersionCalculation</code><span aria-hidden="true"> · </span><code>supplyOpticalTheoremCalculation</code><span aria-hidden="true"> · </span><code>supplyPositiveIntegralCalculation</code><span aria-hidden="true"> · </span><code>derivePositiveIntegral</code><span aria-hidden="true"> · </span><code>supplySumRuleSignCalculation</code><span aria-hidden="true"> · </span><code>deriveCoefficientPositivity</code><span aria-hidden="true"> · </span><code>stateCompletionPrinciple</code><span aria-hidden="true"> · </span><code>supplyWrongSignRegimeTransport</code><span aria-hidden="true"> · </span><code>deriveRegulatedWrongSign</code><span aria-hidden="true"> · </span><code>supplyCompletionDispersiveCalculation</code><span aria-hidden="true"> · </span><code>supplySignConflict</code><span aria-hidden="true"> · </span><code>supplyObstructionCalculation</code><span aria-hidden="true"> · </span><code>deriveCompletionObstruction</code><span aria-hidden="true"> · </span><code>supplyInfraredAlternativesCalculation</code><span aria-hidden="true"> · </span><code>deriveInfraredAlternatives</code><span aria-hidden="true"> · </span><code>assessApplicationsAndScope</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (4)</h3>
+            <p class="identifier-run"><code>backgroundSuperluminality</code><span aria-hidden="true"> · </span><code>forwardAmplitudePositivity</code><span aria-hidden="true"> · </span><code>uvCompletionObstruction</code><span aria-hidden="true"> · </span><code>applicationsAndScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (4)</h3>
+            <p class="identifier-run"><code>controlledBackgroundDiagnosis</code><span aria-hidden="true"> · </span><code>regulatedDispersivePositivity</code><span aria-hidden="true"> · </span><code>wrongSignUVObstruction</code><span aria-hidden="true"> · </span><code>applicationAndScopeAssessment</code></p>
+          </div>
+        </div>
+      </details>
+          <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="backgroundSuperluminality">
+        <h3 data-route-field="identifier"><code>backgroundSuperluminality</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>controlledBackgroundDiagnosis</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScalarSetup</code>, <code>stateBackgroundLocalData</code>, <code>deriveControlledBackground</code>, <code>assumeWrongSign</code>, <code>supplySuperluminalBackgroundCalculation</code>, <code>deriveFluctuationEquation</code>, <code>deriveSuperluminality</code>, <code>supplyCausalityDiagnosis</code>, <code>diagnoseCausalityFailure</code>, <code>diagnoseLocalEvolutionObstruction</code>, <code>assembleInfraredPathology</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scalarSetup</code>, <code>backgroundLocalData</code>, <code>backgroundSetup</code>, <code>wrongSign</code>, <code>backgroundCalculation</code>, <code>fluctuationEquation</code>, <code>superluminality</code>, <code>causalityDiagnosis</code>, <code>causalityFailure</code>, <code>localEvolutionObstruction</code>, <code>infraredPathology</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="forwardAmplitudePositivity">
+        <h3 data-route-field="identifier"><code>forwardAmplitudePositivity</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>regulatedDispersivePositivity</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateForwardSetup</code>, <code>performDispersionCalculation</code>, <code>supplyOpticalTheoremCalculation</code>, <code>supplyPositiveIntegralCalculation</code>, <code>derivePositiveIntegral</code>, <code>supplySumRuleSignCalculation</code>, <code>deriveCoefficientPositivity</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>forwardSetup</code>, <code>dispersionCalculation</code>, <code>opticalCalculation</code>, <code>positiveIntegralCalculation</code>, <code>positiveIntegral</code>, <code>signCalculation</code>, <code>coefficientPositivity</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="uvCompletionObstruction">
+        <h3 data-route-field="identifier"><code>uvCompletionObstruction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>wrongSignUVObstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>backgroundSuperluminality</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCompletionPrinciple</code>, <code>supplyWrongSignRegimeTransport</code>, <code>deriveRegulatedWrongSign</code>, <code>supplyCompletionDispersiveCalculation</code>, <code>supplySignConflict</code>, <code>supplyObstructionCalculation</code>, <code>deriveCompletionObstruction</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completionPrinciple</code>, <code>wrongSignTransport</code>, <code>regulatedWrongSign</code>, <code>completionCalculation</code>, <code>signConflict</code>, <code>obstructionCalculation</code>, <code>completionObstruction</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="applicationsAndScope">
+        <h3 data-route-field="identifier"><code>applicationsAndScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>applicationAndScopeAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>backgroundSuperluminality</code>, <code>forwardAmplitudePositivity</code>, <code>uvCompletionObstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyInfraredAlternativesCalculation</code>, <code>deriveInfraredAlternatives</code>, <code>assessApplicationsAndScope</code>, <code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>alternativesCalculation</code>, <code>infraredAlternatives</code>, <code>applicationScope</code>, <code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong>
+      This edition translates proposition-valued Lean content into expository
+      physics prose while preserving route boundaries and epistemic qualifiers.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/AdamsEtAl2006.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/AdamsEtAl2006/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/AdamsEtAl2006/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>
+    ← Return to reading
+  </button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-controlled-eft","label":"Concept: controlled scalar EFT","terms":["controlled scalar effective theory","controlled scalar EFT","scalar EFT"]},
+      {"target":"concept-controlled-background","label":"Concept: controlled background","terms":["controlled nontrivial background","controlled background","nontrivial background"]},
+      {"target":"concept-wrong-sign","label":"Concept: wrong-sign coefficient","terms":["wrong-sign derivative EFT","wrong sign","negative coefficient","coefficient’s sign"]},
+      {"target":"concept-superluminality","label":"Concept: background superluminality","terms":["background superluminality","superluminal fluctuations","superluminal modes","superluminality"]},
+      {"target":"concept-causal-ordering","label":"Concept: Lorentz-invariant causal ordering","terms":["Lorentz-invariant causal ordering","causal ordering"]},
+      {"target":"concept-forward-amplitude","label":"Concept: regulated forward amplitude","terms":["regulated forward elastic amplitude","regulated forward amplitude","forward elastic amplitude","forward amplitude"]},
+      {"target":"concept-ir-regulator","label":"Concept: infrared regulator","terms":["small mass regulator","infrared regulator","IR regulator"]},
+      {"target":"concept-crossing","label":"Concept: crossing","terms":["crossing point","crossing"]},
+      {"target":"concept-analyticity","label":"Concept: analyticity","terms":["analyticity","analytic"]},
+      {"target":"concept-froissart","label":"Concept: Froissart-type bound","terms":["Froissart-type high-energy bound","Froissart-type bound","high-energy bound"]},
+      {"target":"concept-dispersion","label":"Concept: dispersion calculation","terms":["dispersion calculation","dispersive argument","weighted sum rule","contour calculation"]},
+      {"target":"concept-optical-theorem","label":"Concept: optical theorem","terms":["optical theorem"]},
+      {"target":"concept-strictness","label":"Concept: strict positivity","terms":["strict positivity","strictly positive","nonzero cross section"]},
+      {"target":"concept-standard-completion","label":"Concept: standard analytic UV completion","terms":["standard local analytic UV completion","standard analytic UV completion","standard completion"]},
+      {"target":"concept-ir-alternatives","label":"Concept: infrared alternatives","terms":["infrared modification or macroscopic nonlocality","infrared modification","macroscopic nonlocality"]},
+      {"target":"concept-gravity-limit","label":"Concept: massless-gravity limitation","terms":["massless-gravity limitation","massless gravity","massless-graviton exchange"]},
+      {"target":"concept-grounding","label":"Concept: theory/model/world grounding","terms":["theory/model/world grounding","theory use","world representation","grounding premises"]},
+      {"target":"eq-background-superluminality","label":"Equation 1: wrong sign and superluminal fluctuations","terms":["broadened characteristic cone","enlarged cone"]},
+      {"target":"eq-strict-positivity","label":"Equation 4: strict positivity chain","terms":["interaction-induced strictness","interaction premise"]},
+      {"target":"eq-sign-transport","label":"Equation 6: sign transport","terms":["sign transport","transporting the coefficient’s sign","transported negative sign"]},
+      {"target":"eq-obstruction","label":"Equation 7: completion obstruction","terms":["UV-completion obstruction","completion obstruction","sign-conflict obstruction"]},
+      {"target":"scope-route","label":"Section 6: applications and scope","terms":["application-specific assessment","applications and scope"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Witten's 1998 Anti-de Sitter space and holography paper.">
+  <title>Anti-de Sitter Space and Holography — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 168</span></div>
+      <p class="kicker">Formal reconstruction · conformal boundary, boundary values as sources, generating-functional proposal, classical supergravity saddle, on-shell correlators, scalar mass–dimension dictionary, protected N = 4/Kaluza–Klein spectrum, spin-selected Hawking–Page transition, Hamiltonian correspondence, and three grounded shared models</p>
+      <h1>Anti-de Sitter Space and Holography</h1>
+      <p class="subtitle">How the boundary-source proposal becomes a semiclassical correlator prescription, an exact scalar mass–dimension relation, quantitative protected-spectrum evidence, and two conditional thermal and Hamiltonian extensions—without treating the correspondence itself as derived</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> E. Witten</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.WittenHolography1998</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">AdS<sub>d+1</sub> has a d-dimensional conformal boundary, and a boundary profile φ<sub>0</sub> couples to a boundary operator O through ∫φ<sub>0</sub>O. Witten’s central proposal identifies the CFT expectation value ⟨exp(∫φ<sub>0</sub>O)⟩ with the bulk string partition function having boundary value φ<sub>0</sub>. In the classical supergravity regime, for a sufficiently small admissible source with a classical bulk extension solving the equations, an explicit saddle calculation gives Z = exp(−I<sub>on-shell</sub>); a separate differentiation principle then yields boundary correlators from the classical action. For a massive scalar, the near-boundary wave equation λ(λ+d)=m², the larger root, source weight Δ=d+λ<sub>+</sub>, an explicit dual-pair identification, and a two-point calculation give Δ(Δ−d)=m² and |x−x′|<sup>−2Δ</sup>. Three protected N=4 operator families satisfy this relation and match imported AdS<sub>5</sub>×S<sup>5</sup> Kaluza–Klein masses. In the thermal route, the printed beta and action-difference formulas derive the Hawking–Page ordering switch; spin-structure extension permits both saddles in the ordinary trace and excludes the black-hole saddle from the graded trace. In the Hamiltonian route, imported state–operator correspondence, a Hilbert-space identification conditional on the generating-functional proposal, generator matching, and an imported scalar lowest-energy calculation recover the same mass–dimension formula.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">6 routes · 33 semantic claims · 33 sourced steps · 4 independent roots · 24 premise-free source contracts · 9 exact semantic joins · 1 central conjecture · 1 controlled small-source restriction · 1 open bulk-extension obligation · 5 deferred calculations · 4 imported results · 1 exact scalar algebraic derivation · 3 protected scalar families · 1 quantitative spectrum comparison · 1 spin-selected thermal transition · 1 conditional Hamiltonian dictionary · 3 shared-framework realizations and groundings · 5 formal countermodels · 6 premise/dependency audits · 8 epistemic-origin audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The paper’s logical center is a proposal, not a calculated theorem: the boundary CFT generating functional equals the bulk partition function with prescribed boundary data. The classical correlator route adds all of the machinery needed to use that proposal—admissible small sources, a bulk extension, solved classical equations, a supergravity regime, saddle evaluation, source generation, and functional differentiation.</p>
+        <p>The massive-scalar route is independent of the saddle route beyond the common source dictionary. Solving the scalar asymptotics and selecting the larger root gives the exact mass–dimension relation; a source-weight principle and two-point calculation supply its physical CFT meaning, while a separate dual-pair identification remains conjectural. Protected CFT operators and an imported KK spectrum then provide quantitative evidence.</p>
+        <p>The thermal and Hamiltonian routes have different logical status. The thermal route retains Witten's printed beta and action-difference formulas, derives their branch signs, and then combines the resulting crossing with spin topology to select the ordinary thermal Hawking–Page transition. The Hamiltonian route remains conditional on the central proposal through an explicit generating-functional-to-Hilbert bridge; state–operator correspondence and an imported AdS scalar spectrum then recover the mass–dimension formula. Lean verifies these compositions and their reusable grounded interfaces while preserving every non-deductive input.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every premise, equation, dependency, and qualifier below comes only from <code>WittenHolography1998.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Exact algebraic checks in the Lean file are displayed as exact; wave-equation solutions, KK spectra, gravitational evaluation of the Hawking–Page actions, state–operator correspondence, and scalar energies remain explicit imported or deferred inputs.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#proposal">2 · Boundary proposal</a>
+      <a href="#classical">3 · Classical correlators</a>
+      <a href="#scalar">4 · Scalar dictionary</a>
+      <a href="#protected">5 · Protected spectrum</a>
+      <a href="#thermal">6 · Thermal extension</a>
+      <a href="#hamiltonian">7 · Hamiltonian extension</a>
+      <a href="#shared-semantics">8 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Four roots keep proposal, spectrum evidence, and thermal topology distinct</h2></div>
+        <p class="lead dropcap">The boundary dictionary is the root for classical correlators, the scalar dictionary, and the Hamiltonian interpretation. Protected-spectrum evidence is an independent root because its encoded theorem consumes protected operator data, imported KK masses, and an operator/mode identification principle directly. The thermal saddle route is another independent root because its encoded conclusion is the spin-selected saddle dominance switch, not a CFT identification.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>1 · Boundary dictionary</strong><span>AdS conformal boundary + boundary source coupling + conjectured equality of generating functionals</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ three proposal-dependent extensions</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node mode"><strong>2 · Classical correlators</strong><span>controlled source + classical solution + saddle + differentiation</span></div></div>
+            <div class="route-branch"><div class="route-node primary"><strong>3 · Scalar mass–dimension</strong><span>asymptotics + source weight + dual pairing + two-point function</span></div></div>
+          </div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node entropy"><strong>5 · Thermal extension</strong><span>independent spin structures + beta/action formulas + Hawking–Page crossing</span></div></div>
+            <div class="route-branch"><div class="route-node mode"><strong>6 · Hamiltonian extension</strong><span>proposal bridge + state–operator + Hilbert identification + scalar energy</span></div></div>
+          </div>
+          <div class="route-node conclusion"><strong>4 · Protected spectrum</strong><span>independent protected operator families + imported KK families + identification principle → quantitative evidence</span></div>
+          <figcaption id="route-caption">Figure 1. Six source-mapped routes. Route numbering follows the source map; protected spectrum and thermal saddles are independent roots under their encoded proposition-valued meanings.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Boundary retained</th></tr></thead><tbody>
+          <tr><td>Boundary source to equality of CFT and bulk functionals</td><td><span class="status conjecture">central conjecture</span></td><td>The proposal is not derived from the conformal boundary.</td></tr>
+          <tr><td>Source to classical bulk solution</td><td><span class="status open">open extension obligation</span></td><td>Functional equality does not supply a solution.</td></tr>
+          <tr><td>Classical equations and on-shell action</td><td><span class="status deferred">deferred calculations</span></td><td>The supergravity and small-source restrictions remain explicit.</td></tr>
+          <tr><td>Massive scalar to boundary operator</td><td><span class="status conjecture">dual-pair identification</span></td><td>A correct numerical mass relation does not identify physical objects.</td></tr>
+          <tr><td>Protected CFT/KK comparison</td><td><span class="status imported">imported KK evidence</span></td><td>The match is quantitative evidence, not a proof of the proposal.</td></tr>
+          <tr><td>Thermal saddle transition</td><td><span class="status imported">formula-backed imported crossing</span></td><td>The printed beta/action formulas derive the crossing; crossing alone does not make saddles contribute.</td></tr>
+          <tr><td>Hamiltonian CFT/AdS identification</td><td><span class="status conjecture">conditional proposal</span></td><td>State–operator correspondence and spectra do not pair Hilbert states.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="proposal">
+        <div class="section-head"><span class="section-number">02</span><h2>Boundary values become sources, and their generating functionals are proposed to agree</h2></div>
+        <p class="lead">The geometric starting point is exact within the paper model: the bulk dimension is one greater than the boundary dimension. A source profile φ<sub>0</sub> is assigned both a bulk field and a boundary operator O, and its coupling is represented by the boundary integral ∫φ<sub>0</sub>O.</p>
+
+        <div class="equation" id="eq-source">
+          ∂AdS<sub>d+1</sub> = conformal boundary in d dimensions,
+          <br>
+          S<sub>source</sub> = ∫<sub>∂AdS</sub> φ<sub>0</sub> O.
+          <span class="condition"><code>HasAdSConformalBoundary</code> · <code>boundary_source_has_integrated_operator_coupling</code></span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>Witten’s central ansatz equates the boundary generating functional with the bulk partition function constrained by the same boundary data.</p>
+
+        <div class="equation conclusion" id="eq-proposal">
+          ⟨ exp(∫ φ<sub>0</sub> O) ⟩<sub>CFT</sub>
+          = Z<sub>bulk</sub>[φ<sub>0</sub>].
+          <span class="condition"><code>GeneratingFunctionalProposal</code> · <code>generating_functional_proposal_has_exponentiated_coupling_form</code></span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>Lean proves that this proposal realizes empirical equivalence of the represented boundary and bulk predictions for admissible sources. That theorem remains conditional on the proposal itself.</p>
+      </section>
+
+      <section id="classical">
+        <div class="section-head"><span class="section-number">03</span><h2>The tree-level correlator prescription needs an admissible source and a solved classical extension</h2></div>
+        <p class="lead">The route restricts the source to a sufficiently small neighborhood, assumes a classical bulk extension with the prescribed boundary profile, requires that extension to use the selected field and solve the bulk equations, and assumes the source differentiates to the represented CFT correlators.</p>
+
+        <p>In the large-N, large-radius regime where classical supergravity applies, the supplied saddle evaluation gives the bulk partition function as the exponential of minus the on-shell action.</p>
+
+        <div class="equation" id="eq-saddle">
+          Z<sub>bulk</sub>[φ<sub>0</sub>]
+          = exp(−I<sub>bulk</sub>[φ<sub>cl</sub>]),
+          <br>
+          φ<sub>cl</sub>|<sub>boundary</sub> = φ<sub>0</sub>,
+          &nbsp;&nbsp;EOM[φ<sub>cl</sub>] = 0.
+          <span class="condition"><code>ClassicalSaddleEvaluation</code>; controlled supergravity regime and deferred bulk solution</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>A separate physical principle identifies functional derivatives of the two equal functionals. Lean composes proposal, saddle, source-generation, and derivative extraction.</p>
+
+        <div class="equation conclusion" id="eq-correlators">
+          δ<sup>n</sup> log Z<sub>CFT</sub>/δφ<sub>0</sub><sup>n</sup>
+          = δ<sup>n</sup>(−I<sub>on-shell</sub>)/δφ<sub>0</sub><sup>n</sup>
+          = ⟨O⋯O⟩.
+          <span class="condition"><code>classical_bulk_action_computes_boundary_correlators</code> · <code>CorrelatorsComputedFromBulkAction</code></span>
+          <span class="eqno">(4)</span>
+        </div>
+      </section>
+
+      <section id="scalar">
+        <div class="section-head"><span class="section-number">04</span><h2>The larger near-boundary root fixes the massive-scalar operator dimension</h2></div>
+        <p class="lead">The imported asymptotic wave-equation calculation assigns an exponent λ to a massive bulk scalar and selects the larger root.</p>
+
+        <div class="equation" id="eq-root">
+          λ(λ+d) = m<sup>2</sup>,
+          &nbsp;&nbsp;λ = λ<sub>+</sub> ≥ −d/2.
+          <span class="condition"><code>MassiveScalarAsymptoticCalculation</code> · <code>IsLargerAsymptoticRoot</code></span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>Conformal covariance of the source gives Δ=d+λ<sub>+</sub>. Lean proves the closed larger-root formula and the exact mass–dimension equation from the asymptotic equation.</p>
+
+        <div class="equation conclusion" id="eq-mass-dimension">
+          Δ = d + λ<sub>+</sub>
+          = (d + √(d<sup>2</sup> + 4m<sup>2</sup>))/2,
+          <br>
+          Δ(Δ−d) = m<sup>2</sup>,
+          &nbsp;&nbsp;Δ ≥ d/2.
+          <span class="condition"><code>dimension_from_larger_asymptotic_root</code> · <code>larger_asymptotic_root_gives_mass_dimension_relation</code></span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>The physical dictionary needs more than this algebra. The source must select the massive field and couple to O, the field and operator must be identified as dual, and a deferred on-shell calculation must give the conformal two-point function.</p>
+
+        <div class="equation conclusion" id="eq-two-point">
+          ⟨O(x)O(x′)⟩
+          = C |x−x′|<sup>−2Δ</sup>.
+          <span class="condition"><code>MassiveScalarTwoPointCalculation</code> · <code>massive_scalar_source_realizes_witten_dictionary</code></span>
+          <span class="eqno">(7)</span>
+        </div>
+      </section>
+
+      <section id="protected">
+        <div class="section-head"><span class="section-number">05</span><h2>Three protected operator families match three imported Kaluza–Klein mass families</h2></div>
+        <p class="lead">The Lean file contains exact numerical formulas for the three protected scalar families in AdS<sub>5</sub>. It proves the mass–dimension relation, the stability bound m²≥−4, and the larger-root bound Δ≥2 in each admissible mode range.</p>
+
+        <table><caption class="table-caption">Protected scalar families encoded exactly in Lean</caption><thead><tr><th>Family</th><th>Modes</th><th>Δ</th><th>m²</th></tr></thead><tbody>
+          <tr><td><code>symmetricChiral</code></td><td>k ≥ 2</td><td>k</td><td>k(k−4)</td></tr>
+          <tr><td><code>fieldStrengthChiral</code></td><td>k ≥ 1</td><td>k+2</td><td>(k+2)(k−2)</td></tr>
+          <tr><td><code>prepotential</code></td><td>all k</td><td>k+4</td><td>k(k+4)</td></tr>
+        </tbody></table>
+
+        <div class="equation" id="eq-protected">
+          for every admissible family and k:
+          <br>
+          Δ(Δ−4)=m<sup>2</sup>,
+          &nbsp;&nbsp;m<sup>2</sup>≥−4,
+          &nbsp;&nbsp;Δ≥2.
+          <span class="condition"><code>mass_dimension_equation</code> · <code>mass_obeys_ads5_stability_bound</code> · <code>operator_dimension_above_ads5_midpoint</code></span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>A protected CFT calculation supplies the dimensions and quantum numbers. An imported Type IIB KK calculation supplies masses and bulk quantum numbers. A separate identification principle turns matching representations and the mass equation into field/operator dual pairs.</p>
+
+        <div class="equation conclusion" id="eq-spectrum">
+          protected CFT data
+          + imported KK data
+          + mass–dimension equation
+          + mode-identification principle
+          → quantitative protected spectrum match.
+          <span class="condition"><code>protected_operator_families_match_kk_spectrum</code> · <code>ProtectedKaluzaKleinSpectrumMatch</code></span>
+          <span class="eqno">(9)</span>
+        </div>
+      </section>
+
+      <section id="thermal">
+        <div class="section-head"><span class="section-number">06</span><h2>Spin topology selects which Hawking–Page saddle can enter each trace</h2></div>
+        <p class="lead">A saddle contributes exactly when the boundary spin structure extends over it. The graded trace has periodic spinors and the ordinary thermal trace has antiperiodic spinors. Thermal AdS admits both structures; the AdS–Schwarzschild filling, whose thermal circle is contractible, admits only the antiperiodic structure.</p>
+
+        <div class="equation" id="eq-spin">
+          thermal AdS: periodic ✓, antiperiodic ✓,
+          <br>
+          AdS–Schwarzschild: periodic ✗, antiperiodic ✓.
+          <span class="condition"><code>ThermalAdSSpinCompatibility</code> · <code>BlackHoleSpinCompatibility</code></span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <p>Witten quotes two formulas from the Hawking–Page calculation. The selected readouts keep the inverse temperature and the action difference between the AdS–Schwarzschild filling X<sub>2</sub> and thermal AdS X<sub>1</sub>. Lean checks that the action difference is positive on a selected small-radius branch and negative on a selected large-radius branch; an explicit inverse-temperature ordering then yields the action crossing.</p>
+
+        <div class="equation" id="eq-action">
+          &beta; = 12&pi;r<sub>+</sub>/(1+3r<sub>+</sub><sup>2</sup>),
+          <br>
+          I(X<sub>2</sub>) - I(X<sub>1</sub>)
+          = &pi;r<sub>+</sub><sup>2</sup>(1-r<sub>+</sub><sup>2</sup>)/
+          (1+3r<sub>+</sub><sup>2</sup>),
+          <br>
+          0&lt;r<sub>+</sub>&lt;1 &Longrightarrow; I(X<sub>2</sub>)-I(X<sub>1</sub>)&gt;0,
+          &nbsp;&nbsp;r<sub>+</sub>&gt;1 &Longrightarrow; I(X<sub>2</sub>)-I(X<sub>1</sub>)&lt;0.
+          <span class="condition"><code>SelectedHawkingPageActionFormulaAt</code> · <code>selected_hawking_page_action_formula_realizes_crossing</code>; author TeX lines 1762-1769</span>
+          <span class="eqno">(11a)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-thermal">
+          ordinary trace:
+          thermal AdS + black hole + action crossing
+          → large-N dominance switch,
+          <br>
+          graded trace: black-hole saddle excluded.
+          <span class="condition"><code>spin_structure_selects_hawking_page_transition</code> · <code>LargeNSaddleDominanceSwitch</code></span>
+          <span class="eqno">(11b)</span>
+        </div>
+      </section>
+
+      <section id="hamiltonian">
+        <div class="section-head"><span class="section-number">07</span><h2>The Hamiltonian dictionary recovers the scalar formula only after identifying Hilbert states</h2></div>
+        <p class="lead">Radial quantization supplies the CFT state–operator correspondence and equates dilation energy with operator dimension. The generating-functional proposal is then used by an additional bridge to propose an identification of the corresponding CFT and AdS Hilbert states and their energies.</p>
+
+        <div class="equation" id="eq-hamiltonian">
+          O ↔ |O⟩<sub>CFT</sub>,
+          &nbsp;&nbsp;D-energy = Δ,
+          <br>
+          proposed |O⟩<sub>CFT</sub> ↔ |φ⟩<sub>AdS</sub>,
+          &nbsp;&nbsp;D = H<sub>AdS</sub>.
+          <span class="condition"><code>CFTStateOperatorPrinciple</code> · <code>GeneratingFunctionalImpliesHamiltonianIdentification</code></span>
+          <span class="eqno">(12)</span>
+        </div>
+
+        <p>An imported lowest-energy calculation for an AdS scalar supplies E<sub>0</sub>=(d+√(d²+4m²))/2. Lean then checks the common energy chain.</p>
+
+        <div class="equation conclusion" id="eq-hamiltonian-result">
+          Δ = E<sub>AdS</sub>
+          = (d + √(d<sup>2</sup>+4m<sup>2</sup>))/2.
+          <span class="condition"><code>hamiltonian_correspondence_recovers_mass_dimension</code></span>
+          <span class="eqno">(13)</span>
+        </div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">08</span><h2>Three shared frameworks expose the functional, scalar, and composed correlator interfaces</h2></div>
+        <p class="lead">The classical source route instantiates a reusable boundary-generating-functional model. Its exact interface contains the selected source and bulk solution, the two functionals and their derivatives, the correlator, source admissibility, and boundary-data extension. A setup-only certificate first fixes that model, an inhabited variation sector, and the source extension without invoking Witten's proposal, saddle evaluation, or correlator extraction. Those later inputs establish an output-led dictionary of direct functional and correlator equalities.</p>
+
+        <p>The massive-scalar route separately instantiates a reusable bulk/boundary scalar model containing field, operator, dimensionless mass, operator dimension, scalar-field status, and physical pairing. A third model composes the two children through the same source, solution, field, and operator, then adds the Green-function two-point scaling bridge.</p>
+
+        <div class="equation" id="eq-shared">
+          full boundary functional dictionary
+          + established bulk/boundary scalar spectrum
+          + linked massive source
+          + Green-function two-point bridge
+          <br>
+          → established direct scalar-correlator composition with inhabited variation scope.
+          <span class="condition"><code>witten_routes_establish_scalar_correlator_composition</code> · <code>witten_routes_exhibit_nonvacuous_scalar_correlator_composition</code></span>
+          <span class="eqno">(14)</span>
+        </div>
+
+        <div class="logic-note"><h3>The composed route supplies a bounded structural explanation</h3><p><code>witten_scalar_correlator_route_realizes_structural_two_point_explanation</code> consumes the complete selected generating-functional, massive-scalar, and Green-function route. Its constraint omits the terminal two-point predicate, while its distinct phenomenon retains only the selected boundary correlator, source, operator, and dimension. <code>witten_scalar_correlator_route_realizes_source_structural_two_point_explanation</code> adds <code>wittenScalarCorrelatorCompositionDerivationObtains</code>, retaining the partition-function saddle, massive larger-root, source-weight, and Green-function origin without consuming the ordinary explanation. The theorem does not turn Witten's proposal into a causal mechanism, derivational reduction, or proof of full AdS/CFT duality.</p></div>
+
+        <p>All three models have explicit grounding in the selected boundary CFT and either its classical correlator sector or massive scalar sector. Boundary-functional grounding also requires an inhabited variation sector. A setup-only composition adapter combines that selected boundary setup, the selected scalar setup, and the exact source/solution/field/operator links before any result or calculation is used. Together the groundings retain the conformal boundary, regime, source, extension, equations, physical pair, and—where relevant—the solution’s use of the selected field. They do not consume the functional equality, either child result, or the correlator calculation.</p>
+
+        <div class="equation conclusion" id="eq-grounding">
+          established shared result + paper-local theory–world grounding
+          → grounded functional, scalar, or composed dictionary
+          → every shared claim transfers.
+          <span class="condition"><code>grounded_classical_boundary_dictionary_transfers_every_shared_claim</code> · <code>grounded_massive_scalar_transfers_every_shared_claim</code> · <code>grounded_witten_scalar_correlator_transfers_every_shared_claim</code></span>
+          <span class="eqno">(15)</span>
+        </div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Terms linked throughout the article resolve to these paper-local meanings.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-boundary" data-concept-definition><h3>AdS conformal boundary</h3><p>The d-dimensional conformal boundary of the selected AdS<sub>d+1</sub> bulk.</p><span class="source-anchor"><code>HasAdSConformalBoundary</code></span></article>
+          <article class="concept-entry" id="concept-source" data-concept-definition><h3>Boundary source</h3><p>A boundary profile assigned to a bulk field and coupled to its boundary operator by the integrated source term.</p><span class="source-anchor"><code>BoundarySourceSetup</code></span></article>
+          <article class="concept-entry" id="concept-proposal" data-concept-definition><h3>Generating-functional proposal</h3><p>The conjectural equality of the CFT exponential source expectation and bulk partition function for admissible boundary data.</p><span class="source-anchor"><code>GeneratingFunctionalProposal</code></span></article>
+          <article class="concept-entry" id="concept-classical" data-concept-definition><h3>Classical correlator prescription</h3><p>The supergravity saddle and functional-differentiation route from the proposal to boundary correlators computed by the on-shell action.</p><span class="source-anchor"><code>classical_bulk_action_computes_boundary_correlators</code></span></article>
+          <article class="concept-entry" id="concept-scalar" data-concept-definition><h3>Massive-scalar dictionary</h3><p>The source, bulk field, operator, larger-root dimension, mass relation, dual pairing, and conformal two-point scaling.</p><span class="source-anchor"><code>MassiveScalarDictionary</code></span></article>
+          <article class="concept-entry" id="concept-protected" data-concept-definition><h3>Protected spectrum match</h3><p>The three-family quantitative match between protected N=4 operator data and imported AdS<sub>5</sub>×S<sup>5</sup> KK data.</p><span class="source-anchor"><code>ProtectedKaluzaKleinSpectrumMatch</code></span></article>
+          <article class="concept-entry" id="concept-thermal" data-concept-definition><h3>Spin-selected thermal transition</h3><p>The ordinary-trace Hawking–Page dominance switch selected by spin-structure extension and the formula-derived action crossing.</p><span class="source-anchor"><code>SelectedHawkingPageActionFormulaAt</code> · <code>SpinStructureSelectionPrinciple</code></span></article>
+          <article class="concept-entry" id="concept-hamiltonian" data-concept-definition><h3>Hamiltonian dictionary</h3><p>The conditional identification of CFT dilation energy and AdS energy for proposed corresponding Hilbert states.</p><span class="source-anchor"><code>HamiltonianCorrespondenceProposal</code></span></article>
+          <article class="concept-entry" id="concept-functional-shared" data-concept-definition><h3>Shared boundary functional</h3><p>The reusable source, bulk saddle, functional equality, differentiation, and correlator interface.</p><span class="source-anchor"><code>toBoundaryGeneratingFunctionalContext</code></span></article>
+          <article class="concept-entry" id="concept-scalar-shared" data-concept-definition><h3>Shared scalar spectrum</h3><p>The reusable massive field/operator pairing and exact mass–dimension relation.</p><span class="source-anchor"><code>toBulkBoundaryScalarContext</code></span></article>
+          <article class="concept-entry" id="concept-composed" data-concept-definition><h3>Composed scalar correlator</h3><p>The shared model linking the functional dictionary, scalar spectrum, selected source, and two-point Green-function scaling.</p><span class="source-anchor"><code>toScalarCorrelatorCompositionContext</code></span></article>
+          <article class="concept-entry" id="concept-structural-composition" data-concept-definition><h3>Structural two-point explanation</h3><p>The exact functional and scalar dictionaries plus Green-function route necessitating only the selected dimension-indexed boundary two-point behavior, with a source-sensitive refinement retaining Witten's massive Green-function provenance.</p><span class="source-anchor"><code>witten_scalar_correlator_route_realizes_structural_two_point_explanation</code> · <code>witten_scalar_correlator_route_realizes_source_structural_two_point_explanation</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory–world grounding</h3><p>The explicit interpretation of each shared model in the selected boundary CFT and represented correlator or massive-scalar sector.</p><span class="source-anchor"><code>HolographicTheory</code> · <code>HolographicWorld</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route, claim, step, theorem, and non-implication inventory</h2></div>
+        <p>The source map declares six routes, thirty-three claims, and thirty-three sourced steps: twenty-four premise-free source contracts and nine exact semantic joins. Coverage interprets every claim, certifies every route from exactly its declared predecessors and explicit hypotheses, and proves exhaustive realization without extracting physics conclusions from route certificates.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Dependency</th><th>Output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td><code>boundaryDictionary</code></td><td>Independent</td><td>Boundary, source, proposal</td><td><code>proposal</code></td></tr>
+          <tr><td><code>classicalCorrelators</code></td><td>Boundary dictionary</td><td>Classical correlator prescription and setup</td><td><code>semiclassicalCalculation</code></td></tr>
+          <tr><td><code>scalarMassDimension</code></td><td>Boundary dictionary</td><td>Massive-scalar dictionary</td><td><code>exactDictionary</code></td></tr>
+          <tr><td><code>protectedSpectrum</code></td><td>Independent</td><td>Quantitative spectrum match</td><td><code>quantitativeEvidence</code></td></tr>
+          <tr><td><code>thermalExtension</code></td><td>Independent</td><td>Spin-selected transition</td><td><code>conditionalThermalExtension</code></td></tr>
+          <tr><td><code>hamiltonianExtension</code></td><td>Boundary dictionary</td><td>Hamiltonian dictionary</td><td><code>conditionalHamiltonianExtension</code></td></tr>
+        </tbody></table>
+
+        <h3>All thirty-three claims and sourced steps, by route</h3>
+        <table><thead><tr><th>Route</th><th>Claim id → semantic atom</th><th>Sourced steps</th></tr></thead><tbody>
+          <tr><td>Boundary</td><td><code>conformalBoundary</code> → <code>adsHasConformalBoundary</code>; <code>boundarySource</code> → <code>boundaryValueActsAsSource</code>; <code>generatingFunctionalProposal</code> → <code>cftAndBulkGeneratingFunctionalsAgree</code></td><td><code>identifyConformalBoundary</code>, <code>identifyBoundarySources</code>, <code>proposeGeneratingFunctionalEquality</code></td></tr>
+          <tr><td>Classical</td><td><code>admissibleSource</code> → <code>boundarySourceIsAdmissible</code>; <code>classicalExtension</code> → <code>classicalSolutionExtendsBoundarySource</code>; <code>bulkEquations</code> → <code>classicalSolutionSolvesBulkEquations</code>; <code>sourceGeneratesCorrelators</code> → <code>boundarySourceGeneratesCftCorrelators</code>; <code>supergravityRegime</code> → <code>classicalSupergravityRegimeApplies</code>; <code>saddleCalculation</code> → <code>classicalSaddleEvaluationCalculation</code>; <code>saddleEvaluation</code> → <code>classicalSaddleEvaluatesBulkPartitionFunction</code>; <code>correlatorExtraction</code> → <code>onShellActionDifferentiationProducesCorrelators</code>; <code>classicalCorrelatorPrescription</code> → <code>classicalBulkActionComputesBoundaryCorrelators</code></td><td><code>restrictToAdmissibleSource</code>, <code>extendBoundarySource</code>, <code>solveBulkEquations</code>, <code>identifySourceGeneratingRole</code>, <code>restrictToClassicalRegime</code>, <code>supplyClassicalSaddleEvaluation</code>, <code>evaluateClassicalSaddle</code>, <code>importCorrelatorExtraction</code>, <code>deriveClassicalCorrelatorPrescription</code></td></tr>
+          <tr><td>Scalar</td><td><code>scalarAsymptotics</code> → <code>massiveScalarAsymptoticsObeyPaperEquation</code>; <code>scalarSourceWeight</code> → <code>scalarSourceWeightFixesOperatorDimension</code>; <code>scalarTwoPoint</code> → <code>massiveScalarTwoPointHasConformalPower</code>; <code>scalarDuality</code> → <code>massiveScalarFieldAndOperatorAreDual</code>; <code>scalarDictionary</code> → <code>massiveScalarDictionaryIsRealized</code></td><td><code>solveMassiveScalarAsymptotics</code>, <code>deriveSourceWeight</code>, <code>evaluateMassiveScalarTwoPointFunction</code>, <code>identifyScalarDualPair</code>, <code>assembleMassiveScalarDictionary</code></td></tr>
+          <tr><td>Protected</td><td><code>protectedOperators</code> → <code>protectedCftFamiliesHavePaperData</code>; <code>kkSpectrum</code> → <code>kkFamiliesHavePaperData</code>; <code>protectedIdentification</code> → <code>matchingProtectedDataIdentifiesDualModes</code>; <code>spectrumMatch</code> → <code>protectedKkSpectrumMatches</code></td><td><code>computeProtectedOperatorFamilies</code>, <code>importKaluzaKleinSpectrum</code>, <code>importProtectedModeIdentification</code>, <code>matchProtectedSpectrum</code></td></tr>
+          <tr><td>Thermal</td><td><code>spinSelection</code> → <code>saddleContributionRequiresSpinExtension</code>; <code>thermalAdSSpins</code> → <code>thermalAdSExtendsBothSpinStructures</code>; <code>blackHoleSpin</code> → <code>blackHoleExtendsOnlyAntiperiodicSpinStructure</code>; <code>actionFormula</code> → <code>hawkingPageActionSourceFormula</code>; <code>actionCrossing</code> → <code>hawkingPageActionsCross</code>; <code>thermalTransition</code> → <code>spinStructureSelectsThermalTransition</code></td><td><code>importSpinStructureSelection</code>, <code>identifyThermalAdSSpinStructures</code>, <code>identifyBlackHoleSpinStructure</code>, <code>retainHawkingPageActionSourceFormula</code>, <code>importHawkingPageActionCrossing</code>, <code>deriveSpinSelectedTransition</code></td></tr>
+          <tr><td>Hamiltonian</td><td><code>stateOperator</code> → <code>cftStateOperatorCorrespondence</code>; <code>hamiltonianBridge</code> → <code>generatingFunctionalHamiltonianBridge</code>; <code>hilbertIdentification</code> → <code>cftAndAdSHilbertStatesAreIdentified</code>; <code>generatorIdentification</code> → <code>dilationGeneratorEqualsAdSEnergy</code>; <code>scalarEnergy</code> → <code>scalarLowestEnergyHasPaperValue</code>; <code>hamiltonianDictionary</code> → <code>hamiltonianRouteRecoversMassDimension</code></td><td><code>importStateOperatorCorrespondence</code>, <code>supplyHamiltonianBridge</code>, <code>proposeHilbertSpaceIdentification</code>, <code>identifyDilationWithAdSEnergy</code>, <code>importScalarLowestEnergy</code>, <code>deriveHamiltonianMassDimension</code></td></tr>
+        </tbody></table>
+
+        <h3>Primary theorem inventory</h3>
+        <p>The exact scalar and protected-family algebra is checked by <code>mass_dimension_equation</code>, <code>mass_obeys_ads5_stability_bound</code>, <code>operator_dimension_above_ads5_midpoint</code>, <code>dimension_from_larger_asymptotic_root</code>, and <code>larger_asymptotic_root_gives_mass_dimension_relation</code>.</p>
+
+        <p>The boundary-source and classical route is represented by <code>boundary_source_has_integrated_operator_coupling</code>, <code>generating_functional_proposal_realizes_empirical_equivalence</code>, <code>generating_functional_proposal_has_exponentiated_coupling_form</code>, <code>bulk_extension_restricts_to_source_profile</code>, and <code>classical_bulk_action_computes_boundary_correlators</code>. Its shared-model theorems are <code>boundary_generating_functional_model_retains_paper_semantics</code>, <code>classical_source_setup_realizes_shared_selected_boundary_setup</code>, <code>classical_prescription_makes_shared_correlator_route_applicable</code>, <code>classical_correlator_prescription_realizes_shared_boundary_dictionary</code>, <code>classical_correlator_prescription_exhibits_nonvacuous_shared_boundary_dictionary</code>, <code>classical_source_model_inputs_establish_theory_model_grounding</code>, <code>classical_prescription_establishes_theory_model_grounded_dictionary</code>, and <code>grounded_classical_boundary_dictionary_transfers_every_shared_claim</code>.</p>
+
+        <p>The raw classical inputs also realize ordinary and source-sensitive explanations before the shared endpoint is packaged: <code>witten_source_inputs_make_shared_correlator_route_applicable</code>, <code>classical_prescription_realizes_structural_boundary_dictionary_explanation</code>, and <code>witten_source_inputs_realize_source_structural_boundary_dictionary_explanation</code>. The latter retains Witten's partition-function saddle and on-shell differentiation origin through <code>wittenBoundaryGeneratingFunctionalDerivationObtains</code>.</p>
+
+        <p>The scalar dictionary is established by <code>massive_scalar_source_realizes_witten_dictionary</code>. Its shared-model theorems are <code>massive_scalar_bulk_boundary_model_retains_paper_semantics</code>, <code>massive_scalar_inputs_select_shared_bulk_boundary_scalar_setup</code>, <code>massive_scalar_dictionary_realizes_shared_mass_dimension_outputs</code>, <code>massive_scalar_dictionary_realizes_shared_wave_bridge</code>, <code>massive_scalar_inputs_make_shared_spectrum_route_applicable</code>, <code>massive_scalar_realizes_shared_bulk_boundary_spectrum</code>, <code>massive_scalar_exhibits_nonvacuous_shared_bulk_boundary_spectrum</code>, <code>massive_scalar_model_inputs_establish_theory_model_grounding</code>, <code>massive_scalar_establishes_theory_model_grounded_spectrum</code>, and <code>grounded_massive_scalar_transfers_every_shared_claim</code>.</p>
+
+        <p>The raw massive-scalar route also realizes <code>massive_scalar_inputs_realize_structural_bulk_boundary_scalar_explanation</code> and <code>massive_scalar_inputs_realize_source_structural_bulk_boundary_scalar_explanation</code>. The latter retains Witten's asymptotic larger-root and source-weight origin through <code>wittenBulkBoundaryScalarDerivationObtains</code>.</p>
+
+        <p>The composed route is audited and realized by <code>scalar_correlator_composition_model_retains_witten_semantics</code>, <code>massive_source_links_the_two_shared_models</code>, <code>massive_inputs_realize_selected_scalar_correlator_composition_setup</code>, <code>massive_green_function_realizes_composed_two_point_bridge</code>, <code>witten_routes_make_scalar_correlator_composition_applicable</code>, <code>witten_scalar_correlator_route_realizes_structural_two_point_explanation</code>, <code>witten_scalar_correlator_source_derivation_makes_shared_route_applicable</code>, <code>witten_scalar_correlator_route_realizes_source_structural_two_point_explanation</code>, <code>witten_routes_establish_scalar_correlator_composition</code>, <code>witten_routes_exhibit_nonvacuous_scalar_correlator_composition</code>, <code>scalar_correlator_model_inputs_establish_theory_model_grounding</code>, <code>witten_routes_establish_grounded_scalar_correlator_composition</code>, and <code>grounded_witten_scalar_correlator_transfers_every_shared_claim</code>.</p>
+
+        <p>The thermal formula readout is checked by <code>source_formula_makes_inverse_temperature_positive</code>, <code>source_formula_makes_action_difference_positive_below_unit_radius</code>, <code>source_formula_makes_action_difference_negative_above_unit_radius</code>, <code>source_formula_retains_beta_and_action_difference_values</code>, and <code>selected_hawking_page_action_formula_realizes_crossing</code>.</p>
+
+        <p>The remaining paper deductions are <code>protected_operator_families_match_kk_spectrum</code>, <code>hawking_page_crossing_realizes_large_n_dominance_switch</code>, <code>spin_structure_selects_hawking_page_transition</code>, <code>hamiltonian_identification_uses_generating_functional_proposal</code>, <code>hamiltonian_correspondence_recovers_mass_dimension</code>, and <code>hamiltonian_inputs_and_generator_establish_mass_dimension</code>.</p>
+
+        <p><strong>Selected-pair retention.</strong> <code>boundary_generating_functional_model_retains_source_and_bulk</code> exposes the selected boundary source and classical bulk extension. <code>massive_scalar_bulk_boundary_model_retains_field_and_operator</code> exposes every theorem instance's selected massive field and boundary operator.</p>
+
+        <h3>Countermodels, source-status audits, and route coverage</h3>
+        <p>The five non-implications are <code>functional_equality_does_not_supply_bulk_solution</code>, <code>correct_mass_dimension_relation_does_not_identify_dual_pair</code>, <code>named_hawking_page_crossing_does_not_supply_source_formulas</code>, <code>action_crossing_does_not_supply_saddle_contributions</code>, and <code>state_operator_and_spectrum_do_not_supply_hilbert_identification</code>.</p>
+
+        <p>Structural audits are <code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>argument_is_auditable</code>, and <code>routed_argument_is_well_formed</code>. Dependency audits are <code>routes_have_exact_predecessor_graph</code>, <code>boundary_and_classical_source_contracts_are_independent_hypotheses</code>, <code>scalar_and_protected_source_contracts_are_independent_hypotheses</code>, <code>thermal_and_hamiltonian_source_contracts_are_independent_hypotheses</code>, <code>early_result_steps_apply_exact_semantic_inputs</code>, and <code>late_result_steps_apply_exact_semantic_inputs</code>. Exact epistemic-origin audits are <code>generating_functional_retains_conjecture_status</code>, <code>generating_functional_records_exact_conjecture_origin</code>, <code>classical_correlator_prescription_retains_full_epistemic_basis</code>, <code>classical_correlator_prescription_records_exact_non_deductive_origins</code>, <code>massive_scalar_dictionary_retains_conjectural_and_calculational_inputs</code>, <code>protected_spectrum_retains_imported_kk_evidence</code>, <code>thermal_transition_retains_spin_selection_and_imported_action</code>, and <code>hamiltonian_dictionary_retains_conjectural_and_imported_inputs</code>.</p>
+
+        <p>The semantic certificates are <code>every_source_claim_has_semantics</code>, <code>boundary_dictionary_route_is_semantically_realized</code>, <code>classical_correlator_route_is_semantically_realized</code>, <code>scalar_mass_dimension_route_is_semantically_realized</code>, <code>protected_spectrum_route_is_semantically_realized</code>, <code>thermal_extension_route_is_semantically_realized</code>, <code>hamiltonian_extension_route_is_semantically_realized</code>, and <code>route_semantic_realization_is_exhaustive</code>.</p>
+
+        <h3>Lean-encoded bibliographic record</h3><p>E. Witten, <em>Anti-de Sitter Space and Holography</em>, hep-th/9802150v1 (1998).</p>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (65)</h3><p class="identifier-run"><code>mass_dimension_equation</code>, <code>mass_obeys_ads5_stability_bound</code>, <code>operator_dimension_above_ads5_midpoint</code>, <code>dimension_from_larger_asymptotic_root</code>, <code>larger_asymptotic_root_gives_mass_dimension_relation</code>, <code>boundary_source_has_integrated_operator_coupling</code>, <code>generating_functional_proposal_realizes_empirical_equivalence</code>, <code>generating_functional_proposal_has_exponentiated_coupling_form</code>, <code>bulk_extension_restricts_to_source_profile</code>, <code>classical_bulk_action_computes_boundary_correlators</code>, <code>boundary_generating_functional_model_retains_paper_semantics</code>, <code>classical_source_setup_realizes_shared_selected_boundary_setup</code>, <code>boundary_generating_functional_model_retains_source_and_bulk</code>, <code>classical_prescription_makes_shared_correlator_route_applicable</code>, <code>witten_source_inputs_make_shared_correlator_route_applicable</code>, <code>classical_prescription_realizes_structural_boundary_dictionary_explanation</code>, <code>witten_source_inputs_realize_source_structural_boundary_dictionary_explanation</code>, <code>classical_correlator_prescription_realizes_shared_boundary_dictionary</code>, <code>classical_correlator_prescription_exhibits_nonvacuous_shared_boundary_dictionary</code>, <code>classical_source_model_inputs_establish_theory_model_grounding</code>, <code>classical_prescription_establishes_theory_model_grounded_dictionary</code>, <code>grounded_classical_boundary_dictionary_transfers_every_shared_claim</code>, <code>massive_scalar_source_realizes_witten_dictionary</code>, <code>massive_scalar_bulk_boundary_model_retains_paper_semantics</code>, <code>massive_scalar_inputs_select_shared_bulk_boundary_scalar_setup</code>, <code>massive_scalar_bulk_boundary_model_retains_field_and_operator</code>, <code>massive_scalar_dictionary_realizes_shared_mass_dimension_outputs</code>, <code>massive_scalar_dictionary_realizes_shared_wave_bridge</code>, <code>massive_scalar_inputs_make_shared_spectrum_route_applicable</code>, <code>massive_scalar_inputs_realize_structural_bulk_boundary_scalar_explanation</code>, <code>massive_scalar_inputs_realize_source_structural_bulk_boundary_scalar_explanation</code>, <code>massive_scalar_realizes_shared_bulk_boundary_spectrum</code>, <code>massive_scalar_exhibits_nonvacuous_shared_bulk_boundary_spectrum</code>, <code>massive_scalar_model_inputs_establish_theory_model_grounding</code>, <code>massive_scalar_establishes_theory_model_grounded_spectrum</code>, <code>grounded_massive_scalar_transfers_every_shared_claim</code>, <code>scalar_correlator_composition_model_retains_witten_semantics</code>, <code>massive_source_links_the_two_shared_models</code>, <code>massive_inputs_realize_selected_scalar_correlator_composition_setup</code>, <code>massive_green_function_realizes_composed_two_point_bridge</code>, <code>witten_routes_make_scalar_correlator_composition_applicable</code>, <code>witten_scalar_correlator_route_realizes_structural_two_point_explanation</code>, <code>witten_scalar_correlator_source_derivation_makes_shared_route_applicable</code>, <code>witten_scalar_correlator_route_realizes_source_structural_two_point_explanation</code>, <code>witten_routes_establish_scalar_correlator_composition</code>, <code>witten_routes_exhibit_nonvacuous_scalar_correlator_composition</code>, <code>scalar_correlator_model_inputs_establish_theory_model_grounding</code>, <code>witten_routes_establish_grounded_scalar_correlator_composition</code>, <code>grounded_witten_scalar_correlator_transfers_every_shared_claim</code>, <code>protected_operator_families_match_kk_spectrum</code>, <code>source_formula_makes_inverse_temperature_positive</code>, <code>source_formula_makes_action_difference_positive_below_unit_radius</code>, <code>source_formula_makes_action_difference_negative_above_unit_radius</code>, <code>source_formula_retains_beta_and_action_difference_values</code>, <code>named_hawking_page_crossing_does_not_supply_source_formulas</code>, <code>selected_hawking_page_action_formula_realizes_crossing</code>, <code>hawking_page_crossing_realizes_large_n_dominance_switch</code>, <code>spin_structure_selects_hawking_page_transition</code>, <code>hamiltonian_identification_uses_generating_functional_proposal</code>, <code>hamiltonian_correspondence_recovers_mass_dimension</code>, <code>hamiltonian_inputs_and_generator_establish_mass_dimension</code>, <code>functional_equality_does_not_supply_bulk_solution</code>, <code>correct_mass_dimension_relation_does_not_identify_dual_pair</code>, <code>action_crossing_does_not_supply_saddle_contributions</code>, <code>state_operator_and_spectrum_do_not_supply_hilbert_identification</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (8)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>boundary_dictionary_route_is_semantically_realized</code>, <code>classical_correlator_route_is_semantically_realized</code>, <code>scalar_mass_dimension_route_is_semantically_realized</code>, <code>protected_spectrum_route_is_semantically_realized</code>, <code>thermal_extension_route_is_semantically_realized</code>, <code>hamiltonian_extension_route_is_semantically_realized</code>, <code>route_semantic_realization_is_exhaustive</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (19)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>argument_is_auditable</code>, <code>routed_argument_is_well_formed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>boundary_and_classical_source_contracts_are_independent_hypotheses</code>, <code>scalar_and_protected_source_contracts_are_independent_hypotheses</code>, <code>thermal_and_hamiltonian_source_contracts_are_independent_hypotheses</code>, <code>early_result_steps_apply_exact_semantic_inputs</code>, <code>late_result_steps_apply_exact_semantic_inputs</code>, <code>generating_functional_retains_conjecture_status</code>, <code>generating_functional_records_exact_conjecture_origin</code>, <code>classical_correlator_prescription_retains_full_epistemic_basis</code>, <code>classical_correlator_prescription_records_exact_non_deductive_origins</code>, <code>massive_scalar_dictionary_retains_conjectural_and_calculational_inputs</code>, <code>protected_spectrum_retains_imported_kk_evidence</code>, <code>thermal_transition_retains_spin_selection_and_imported_action</code>, <code>hamiltonian_dictionary_retains_conjectural_and_imported_inputs</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (33)</h3><p class="identifier-run"><code>adsHasConformalBoundary</code>, <code>boundaryValueActsAsSource</code>, <code>cftAndBulkGeneratingFunctionalsAgree</code>, <code>boundarySourceIsAdmissible</code>, <code>classicalSolutionExtendsBoundarySource</code>, <code>classicalSolutionSolvesBulkEquations</code>, <code>boundarySourceGeneratesCftCorrelators</code>, <code>classicalSupergravityRegimeApplies</code>, <code>classicalSaddleEvaluationCalculation</code>, <code>classicalSaddleEvaluatesBulkPartitionFunction</code>, <code>onShellActionDifferentiationProducesCorrelators</code>, <code>classicalBulkActionComputesBoundaryCorrelators</code>, <code>massiveScalarAsymptoticsObeyPaperEquation</code>, <code>scalarSourceWeightFixesOperatorDimension</code>, <code>massiveScalarTwoPointHasConformalPower</code>, <code>massiveScalarFieldAndOperatorAreDual</code>, <code>massiveScalarDictionaryIsRealized</code>, <code>protectedCftFamiliesHavePaperData</code>, <code>kkFamiliesHavePaperData</code>, <code>matchingProtectedDataIdentifiesDualModes</code>, <code>protectedKkSpectrumMatches</code>, <code>saddleContributionRequiresSpinExtension</code>, <code>thermalAdSExtendsBothSpinStructures</code>, <code>blackHoleExtendsOnlyAntiperiodicSpinStructure</code>, <code>hawkingPageActionSourceFormula</code>, <code>hawkingPageActionsCross</code>, <code>spinStructureSelectsThermalTransition</code>, <code>cftStateOperatorCorrespondence</code>, <code>generatingFunctionalHamiltonianBridge</code>, <code>cftAndAdSHilbertStatesAreIdentified</code>, <code>dilationGeneratorEqualsAdSEnergy</code>, <code>scalarLowestEnergyHasPaperValue</code>, <code>hamiltonianRouteRecoversMassDimension</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (33)</h3><p class="identifier-run"><code>conformalBoundary</code>, <code>boundarySource</code>, <code>generatingFunctionalProposal</code>, <code>admissibleSource</code>, <code>classicalExtension</code>, <code>bulkEquations</code>, <code>sourceGeneratesCorrelators</code>, <code>supergravityRegime</code>, <code>saddleCalculation</code>, <code>saddleEvaluation</code>, <code>correlatorExtraction</code>, <code>classicalCorrelatorPrescription</code>, <code>scalarAsymptotics</code>, <code>scalarSourceWeight</code>, <code>scalarTwoPoint</code>, <code>scalarDuality</code>, <code>scalarDictionary</code>, <code>protectedOperators</code>, <code>kkSpectrum</code>, <code>protectedIdentification</code>, <code>spectrumMatch</code>, <code>spinSelection</code>, <code>thermalAdSSpins</code>, <code>blackHoleSpin</code>, <code>actionFormula</code>, <code>actionCrossing</code>, <code>thermalTransition</code>, <code>stateOperator</code>, <code>hamiltonianBridge</code>, <code>hilbertIdentification</code>, <code>generatorIdentification</code>, <code>scalarEnergy</code>, <code>hamiltonianDictionary</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (33)</h3><p class="identifier-run"><code>identifyConformalBoundary</code>, <code>identifyBoundarySources</code>, <code>proposeGeneratingFunctionalEquality</code>, <code>restrictToAdmissibleSource</code>, <code>extendBoundarySource</code>, <code>solveBulkEquations</code>, <code>identifySourceGeneratingRole</code>, <code>restrictToClassicalRegime</code>, <code>supplyClassicalSaddleEvaluation</code>, <code>evaluateClassicalSaddle</code>, <code>importCorrelatorExtraction</code>, <code>deriveClassicalCorrelatorPrescription</code>, <code>solveMassiveScalarAsymptotics</code>, <code>deriveSourceWeight</code>, <code>evaluateMassiveScalarTwoPointFunction</code>, <code>identifyScalarDualPair</code>, <code>assembleMassiveScalarDictionary</code>, <code>computeProtectedOperatorFamilies</code>, <code>importKaluzaKleinSpectrum</code>, <code>importProtectedModeIdentification</code>, <code>matchProtectedSpectrum</code>, <code>importSpinStructureSelection</code>, <code>identifyThermalAdSSpinStructures</code>, <code>identifyBlackHoleSpinStructure</code>, <code>retainHawkingPageActionSourceFormula</code>, <code>importHawkingPageActionCrossing</code>, <code>deriveSpinSelectedTransition</code>, <code>importStateOperatorCorrespondence</code>, <code>supplyHamiltonianBridge</code>, <code>proposeHilbertSpaceIdentification</code>, <code>identifyDilationWithAdSEnergy</code>, <code>importScalarLowestEnergy</code>, <code>deriveHamiltonianMassDimension</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (6)</h3><p class="identifier-run"><code>boundaryDictionary</code>, <code>classicalCorrelators</code>, <code>scalarMassDimension</code>, <code>protectedSpectrum</code>, <code>thermalExtension</code>, <code>hamiltonianExtension</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (6)</h3><p class="identifier-run"><code>proposal</code>, <code>semiclassicalCalculation</code>, <code>exactDictionary</code>, <code>quantitativeEvidence</code>, <code>conditionalThermalExtension</code>, <code>conditionalHamiltonianExtension</code></p></div>
+      </section>
+    </section>
+          <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="boundaryDictionary">
+        <h3 data-route-field="identifier"><code>boundaryDictionary</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>proposal</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>identifyConformalBoundary</code>, <code>identifyBoundarySources</code>, <code>proposeGeneratingFunctionalEquality</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>conformalBoundary</code>, <code>boundarySource</code>, <code>generatingFunctionalProposal</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="classicalCorrelators">
+        <h3 data-route-field="identifier"><code>classicalCorrelators</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>semiclassicalCalculation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>boundaryDictionary</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>restrictToAdmissibleSource</code>, <code>extendBoundarySource</code>, <code>solveBulkEquations</code>, <code>identifySourceGeneratingRole</code>, <code>restrictToClassicalRegime</code>, <code>supplyClassicalSaddleEvaluation</code>, <code>evaluateClassicalSaddle</code>, <code>importCorrelatorExtraction</code>, <code>deriveClassicalCorrelatorPrescription</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>admissibleSource</code>, <code>classicalExtension</code>, <code>bulkEquations</code>, <code>sourceGeneratesCorrelators</code>, <code>supergravityRegime</code>, <code>saddleEvaluation</code>, <code>classicalCorrelatorPrescription</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scalarMassDimension">
+        <h3 data-route-field="identifier"><code>scalarMassDimension</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactDictionary</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>boundaryDictionary</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>solveMassiveScalarAsymptotics</code>, <code>deriveSourceWeight</code>, <code>evaluateMassiveScalarTwoPointFunction</code>, <code>identifyScalarDualPair</code>, <code>assembleMassiveScalarDictionary</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scalarAsymptotics</code>, <code>scalarSourceWeight</code>, <code>scalarTwoPoint</code>, <code>scalarDictionary</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="protectedSpectrum">
+        <h3 data-route-field="identifier"><code>protectedSpectrum</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>quantitativeEvidence</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>computeProtectedOperatorFamilies</code>, <code>importKaluzaKleinSpectrum</code>, <code>importProtectedModeIdentification</code>, <code>matchProtectedSpectrum</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>protectedOperators</code>, <code>kkSpectrum</code>, <code>spectrumMatch</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="thermalExtension">
+        <h3 data-route-field="identifier"><code>thermalExtension</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conditionalThermalExtension</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>importSpinStructureSelection</code>, <code>identifyThermalAdSSpinStructures</code>, <code>identifyBlackHoleSpinStructure</code>, <code>retainHawkingPageActionSourceFormula</code>, <code>importHawkingPageActionCrossing</code>, <code>deriveSpinSelectedTransition</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>spinSelection</code>, <code>thermalAdSSpins</code>, <code>blackHoleSpin</code>, <code>actionFormula</code>, <code>actionCrossing</code>, <code>thermalTransition</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="hamiltonianExtension">
+        <h3 data-route-field="identifier"><code>hamiltonianExtension</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conditionalHamiltonianExtension</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>boundaryDictionary</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>importStateOperatorCorrespondence</code>, <code>supplyHamiltonianBridge</code>, <code>proposeHilbertSpaceIdentification</code>, <code>identifyDilationWithAdSEnergy</code>, <code>importScalarLowestEnergy</code>, <code>deriveHamiltonianMassDimension</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>stateOperator</code>, <code>hilbertIdentification</code>, <code>generatorIdentification</code>, <code>hamiltonianDictionary</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving six routes, thirty-three claims and sourced steps, four independent roots, twenty-four premise-free source contracts, nine exact semantic joins, the conjectural generating-functional equality, controlled classical correlator prescription, exact scalar algebra, conjectural dual pairing, protected KK evidence, formula-backed spin-selected thermal transition, conditional Hamiltonian dictionary, three grounded shared models, five countermodels, six premise/dependency audits, and eight exact epistemic-origin audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/WittenHolography1998.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/WittenHolography1998/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/WittenHolography1998/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-boundary","label":"Geometry: conformal boundary","terms":["AdS conformal boundary","conformal boundary","boundary dimension"]},
+      {"target":"concept-source","label":"Dictionary: boundary source","terms":["boundary source","boundary profile","integrated source term","source coupling"]},
+      {"target":"concept-proposal","label":"Proposal: functional equality","terms":["generating-functional proposal","central proposal","bulk partition function","CFT generating functional"]},
+      {"target":"concept-classical","label":"Calculation: classical correlators","terms":["classical correlator prescription","on-shell correlators","classical supergravity saddle","functional differentiation"]},
+      {"target":"concept-scalar","label":"Dictionary: massive scalar","terms":["massive-scalar dictionary","scalar mass–dimension relation","larger near-boundary root","conformal two-point function"]},
+      {"target":"concept-protected","label":"Evidence: protected spectrum","terms":["protected spectrum match","protected N=4 operator families","Kaluza–Klein spectrum","quantitative spectrum comparison"]},
+      {"target":"concept-thermal","label":"Extension: thermal saddles","terms":["spin-selected thermal transition","Hawking–Page transition","ordinary thermal trace","graded trace"]},
+      {"target":"concept-hamiltonian","label":"Extension: Hamiltonian dictionary","terms":["Hamiltonian dictionary","Hilbert-space identification","dilation energy","AdS energy"]},
+      {"target":"concept-functional-shared","label":"Framework: boundary functional","terms":["shared boundary functional","boundary-generating-functional model","full boundary functional dictionary"]},
+      {"target":"concept-scalar-shared","label":"Framework: scalar spectrum","terms":["shared scalar spectrum","bulk/boundary scalar model"]},
+      {"target":"concept-composed","label":"Framework: scalar correlator","terms":["composed scalar correlator","scalar-correlator composition","Green-function two-point bridge"]},
+      {"target":"concept-grounding","label":"Framework: grounding","terms":["theory–world grounding","selected boundary CFT","massive scalar sector"]},
+      {"target":"eq-source","label":"Equation 1: source coupling","terms":["∫φ0 O"]},
+      {"target":"eq-proposal","label":"Equation 2: central proposal","terms":["exp(∫ φ0 O)"]},
+      {"target":"eq-saddle","label":"Equation 3: classical saddle","terms":["exp(−I)","bulk equations"]},
+      {"target":"eq-correlators","label":"Equation 4: correlators","terms":["source derivatives","on-shell action derivatives"]},
+      {"target":"eq-root","label":"Equation 5: asymptotic root","terms":["λ(λ+d)=m²","lambda plus"]},
+      {"target":"eq-mass-dimension","label":"Equation 6: mass and dimension","terms":["Δ(Δ−d)=m²","larger-root formula"]},
+      {"target":"eq-two-point","label":"Equation 7: two-point scaling","terms":["|x−x′|−2Δ"]},
+      {"target":"eq-protected","label":"Equation 8: protected checks","terms":["AdS5 stability bound","Δ≥2"]},
+      {"target":"eq-spectrum","label":"Equation 9: spectrum evidence","terms":["matching protected representations"]},
+      {"target":"eq-spin","label":"Equation 10: spin structures","terms":["periodic spinors","antiperiodic spinors","contractible thermal circle"]},
+      {"target":"eq-action","label":"Equation 11a: Hawking-Page formulas","terms":["beta(r+)","action difference","small-radius branch","large-radius branch"]},
+      {"target":"eq-thermal","label":"Equation 11b: dominance switch","terms":["action crossing","large-N dominance switch"]},
+      {"target":"eq-hamiltonian","label":"Equation 12: state energies","terms":["state–operator correspondence"]},
+      {"target":"eq-hamiltonian-result","label":"Equation 13: Hamiltonian mass relation","terms":["scalar lowest energy"]},
+      {"target":"eq-shared","label":"Equation 14: composed result","terms":["established scalar-correlator composition"]},
+      {"target":"eq-grounding","label":"Equation 15: grounded transfer","terms":["every shared claim"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

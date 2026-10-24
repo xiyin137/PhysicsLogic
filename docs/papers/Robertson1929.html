@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Robertson's 1929 uncertainty paper.">
+  <title>The Uncertainty Principle — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 144</span></div>
+      <p class="kicker">Formal reconstruction · Hermitian means, rms dispersions, integration by parts, Schwarz inequality, commutator bound, canonical specialization, angular momentum, saturation, and stated operator scope</p>
+      <h1>The Uncertainty Principle</h1>
+      <p class="subtitle">From state-dependent operator dispersions to Robertson’s commutator inequality—with the proved linear-momentum case, physical specializations, interpretive optimality, and expected broader scope kept distinct</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> H. P. Robertson</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Robertson1929</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">For two selected Hermitian observables in one normalized prepared state, the paper identifies conjugate-weighted expectation means and centered root-mean-square deviations. In the explicitly sketched one-particle case—operators linear in momenta, Hermiticity conditions, vanishing boundary terms, and the actual centered-vector Schwarz overlap—a supplied calculation reduces its antisymmetric part to [A,B] = hC/(2πi), identifies the absolute h|C<sub>0</sub>|/(4π) lower bound, and establishes the dispersion-product inequality. Actual complex 2 × 2 observables exhibit both a saturated positive bound and a zero bound with strictly positive state dispersions. Actual Hermitian 3 × 3 integer-spin generators realize the l = 1, m = 0 zero-bound state and the extremal l = 1, m = 1 saturated state. The polynomial-momentum extension remains an author expectation, not a proved theorem.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">6 routes · 21 semantic claims · 21 sourced steps · 4 explicit printed-formula route outputs · 1 independent definitions root · 1 main conclusion: the general commutator inequality in its explicit proof scope · 1 shared state-dispersion realization and grounding · 2 physical applications · 1 interpretive saturation result · 1 author-expected operator extension · 34 formal countermodels · no all-routes synthesis theorem</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The Lean formalization begins from a conjugate-weighted, unit-normalized prepared wavefunction, two selected Hermitian observables, and actual expectation and centered-square rms formulas. Its one-particle, momentum-linear proof scope retains the overlap of the two centered operator-state vectors, the quantitative Schwarz inequality, vanishing integration-by-parts surface terms, and the antisymmetric-overlap reduction to the ordered commutator expectation. Integration and domain analysis remain explicit imported mathematics; Lean checks the physical dependency structure and the retained real-valued formulas.</p>
+        <p>Concrete complex 2 × 2 matrices satisfy [X,Y] = 2iZ. A normalized spin-up state saturates the bound at one; a normalized complex equatorial state has means 3/5 and 4/5, dispersions 4/5 and 3/5, and zero commutator expectation despite the same nonzero operator commutator. A spin-down state reverses the commutator expectation while preserving the positive absolute bound. Genuine Hermitian 3 × 3 integer-spin matrices independently realize [J<sub>x</sub>,J<sub>y</sub>] = iJ<sub>z</sub>, the l = 1, m = 0 branch with transverse variances one and zero bound, and the l = 1, m = 1 branch with transverse variances 1/2, total square two, and exact extremal saturation.</p>
+        <p>The general result also realizes the reusable prepared-state dispersion framework without turning the argument into an apparatus error-disturbance theorem. Thirty-four independently inhabited countermodels separate normalized from unconjugated or unnormalized states, Hermitian from imaginary-mean observables, centered variance from the raw second moment, source-ordered from sign-reversed commutators, absolute from signed bounds, operator noncommutation from state expectation, state-dependent zero bounds from positive spreads, doubled Schwarz pairing from single-vector covariance, the two integer-spin magnetic branches, legitimate nonsaturation, and the stated but unproved polynomial extension.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement below comes only from <code>Robertson1929.lean</code>, <code>SourceMap.lean</code>, <code>Coverage.lean</code>, and <code>Fidelity.lean</code>. The reader-facing symbols transcribe actual normalized complex wavefunctions, Hermitian observable matrices, centered variances and Schwarz overlaps, the selected commutator action [A,B] = hC/(2πi), the h|C<sub>0</sub>|/(4π) bound, the h/(4π) canonical specialization, and integer-angular-momentum component and saturation formulas. Operator-domain analysis, integration by parts, Schwarz’s inequality, and spherical-harmonic calculations remain explicit imported hypotheses rather than hidden proofs.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#definitions">2 · Means and dispersions</a>
+      <a href="#general-proof">3 · General proof</a>
+      <a href="#canonical">4 · Canonical pair</a>
+      <a href="#angular">5 · Angular momentum</a>
+      <a href="#scope">6 · Operator scope</a>
+      <a href="#shared-semantics">7 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>One proved core supports three branches, but the branches do not fuse into a new theorem</h2></div>
+        <p class="lead dropcap">The independent root introduces means and rms dispersions for two Hermitian observables. The central route adds the one-particle linear-momentum proof setup and the supplied Schwarz–commutator calculation, producing both the paper-local inequality and its shared state-dispersion realization. Canonical specialization, angular application, and broader operator scope then branch from that result. Saturation depends on the angular branch. The source graph names the general commutator result—not a conjunction of every later application—as its main conclusion.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>Mean and rms definitions</strong><span>valid regime · prepared state · two selected Hermitian observables · expectation-integral means · centered-square rms equations</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ one-particle linear-momentum setup + integration by parts + Schwarz</div>
+          <div class="route-node conclusion"><strong>General commutator uncertainty</strong><span>[A,B] = hC/(2πi) · h|C<sub>0</sub>|/(4π) lower bound · dispersion-product inequality · shared realization</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ three dependent branches</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node mode"><strong>Canonical pair</strong><span>|C<sub>0</sub>| = 1 → h/(4π)</span></div></div>
+            <div class="route-branch"><div class="route-node entropy"><strong>Angular momentum</strong><span>M<sub>z</sub>, M<sup>2</sup>, rms squares → l(l+1) ≥ m(m+1) → extremal equality</span></div></div>
+            <div class="route-branch"><div class="route-node warning"><strong>Polynomial scope</strong><span>expandability + author expectation → proof said to follow the same lines</span></div></div>
+          </div>
+          <figcaption id="route-caption">Figure 1. Six source-mapped routes. The angular-saturation route is one level below the angular application; the polynomial branch is expectation-qualified.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Observables to means and rms deviations</td><td><span class="status principle">paper-local definition</span></td><td>Conjugate-wavefunction integrals and centered-square operators are explicit, but definitions do not establish an inequality.</td></tr>
+          <tr><td>Linear-momentum proof setup to commutator inequality</td><td><span class="status paper-derivation">supplied paper calculation</span></td><td>Integration by parts, vanishing boundary terms, Schwarz, and the commutator reduction remain explicit.</td></tr>
+          <tr><td>General inequality to canonical result</td><td><span class="status paper-derivation">physical specialization + calculation</span></td><td>The h/(4π) value is checked from the retained h|C<sub>0</sub>|/(4π) formula and |C<sub>0</sub>| = 1.</td></tr>
+          <tr><td>General inequality to angular relation</td><td><span class="status paper-derivation">physical application + calculation</span></td><td>Means, total square, rms squares, bound, and l–m reduction are retained as value-level formulas.</td></tr>
+          <tr><td>Extremal-state equality to “most restrictive”</td><td><span class="status interpretation">interpretive inference</span></td><td>Saturation is calculated; optimality is the retained reading of it.</td></tr>
+          <tr><td>Linear proof to momentum-polynomial operators</td><td><span class="status expectation">author expectation</span></td><td>Expandability alone does not extend the proof.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="definitions">
+        <div class="section-head"><span class="section-number">02</span><h2>The uncertainty variables are state-dependent rms deviations of Hermitian observables</h2></div>
+        <p class="lead">The definitions route selects a valid physical description and regime, a prepared state ψ in a selected system, and two observables A and B. Both observables are selected for that system and Hermitian in the description. Their means are equated to selected complex-integral readouts of ψ* Aψ and ψ* Bψ, with vanishing imaginary parts; their nonnegative dispersions have squares equated to the corresponding centered-square operator integrals, again with vanishing imaginary parts.</p>
+
+        <div class="equation" id="eq-definitions">
+          A<sub>0</sub> = Re ∫ ψ* Aψ dτ, &nbsp; B<sub>0</sub> = Re ∫ ψ* Bψ dτ,
+          <br>
+          (Δ<sub>ψ</sub>A)<sup>2</sup> = Re ∫ ψ* (A − A<sub>0</sub>)<sup>2</sup>ψ dτ,
+          &nbsp; (Δ<sub>ψ</sub>B)<sup>2</sup> = Re ∫ ψ* (B − B<sub>0</sub>)<sup>2</sup>ψ dτ.
+          <span class="condition"><code>MeanRmsFormulaPackageAt</code> inside <code>MeanRmsSetup</code>; Physical Review p. 163</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Definitions route</span><span class="status principle">independent definitional root</span></div><p>The route certifies the complete validity, preparation, observable-selection, Hermiticity, expectation, and rms-deviation setup together with the printed integral equations. It asserts no product bound.</p><span class="source-anchor"><code>mean_rms_setup_retains_printed_formulas</code> · <code>mean_rms_definitions_route_is_semantically_realized</code></span></div>
+      </section>
+
+      <section id="general-proof">
+        <div class="section-head"><span class="section-number">03</span><h2>Robertson’s displayed proof has an explicit one-particle, linear-momentum domain</h2></div>
+        <p class="lead">The proof setup includes the normalized-state and centered-variance definitions and then narrows the system. It is a one-particle system; A and B are linear in momenta; their coefficients obey the needed Hermiticity conditions; and the boundary term vanishes for each operator. Robertson applies Schwarz to a doubled pair of centered functions. The selected conjugate-first convention has exactly the printed bilinear integrand, checked pointwise. Integration by parts identifies its antisymmetric overlap with the source-ordered commutator expectation.</p>
+
+        <div class="equation" id="eq-proof-setup">
+          prepared one-particle state
+          + A and B linear in momenta
+          + Hermiticity coefficient conditions
+          + vanishing surface terms
+          + doubled centered vectors and quantitative Schwarz inequality
+          + twice-variance norm calibration
+          + antisymmetric-overlap commutator reduction
+          <br>
+          → domain of the displayed commutator calculation.
+          <span class="condition"><code>OneParticleLinearOperatorProofSetup</code>; Physical Review p. 164</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="equation" id="eq-doubled-schwarz">
+          u=(A-A0)psi, v=(B-B0)psi; F=(u,conj(u)), G=(v,-conj(v)).<br>
+          z=integral sum_i conj(F_i)*G_i=integral [conj(u)*v-u*conj(v)].<br>
+          N_F=2*(dA)^2, N_G=2*(dB)^2; |z|^2&lt;=N_F*N_G=4*(dA*dB)^2.<br>
+          &lt;[A,B]&gt;=z; dA&gt;=0, dB&gt;=0 imply |z|/2&lt;=dA*dB.
+          <span class="condition">The printed bilinear convention has f=(conj(u),u) and g=G. The integrand agrees pointwise. The final product bound is derived, not a calculation premise. Operator-domain, norm-calibration, Schwarz, and surface-term obligations remain explicit. Journal p. 164.</span>
+          <span class="source-anchor"><code>robertson_schwarz_pairing_is_the_printed_antisymmetric_integrand</code> · <code>centered_schwarz_overlap_retains_printed_integrand</code> · <code>proof_setup_derives_half_absolute_commutator_bound</code></span>
+          <span class="eqno">(2a)</span>
+        </div>
+
+        <p>The remaining <code>SchwarzCommutatorCalculation</code> supplies only <code>GeneralCommutatorCalibrationAt</code>: the ordered commutator, its represented mean, the normalized coefficient and its mean, and the half-absolute-value readout. It does not supply the product inequality. Lean derives that inequality from the doubled Schwarz inputs and the nonnegative rms convention. <code>DispersionProductReadoutAgreementAt</code> defines the selected product relation to agree with the numerical inequality, allowing the derived bound to enter the shared relation-level framework.</p>
+
+        <div class="equation conclusion" id="eq-general">
+          [A,B] = hC/(2πi), &nbsp; C<sub>0</sub> = Re ∫ ψ* Cψ dτ,
+          <br>
+          B<sub>AB</sub>(ψ) = ½ |⟨[A,B]⟩<sub>ψ</sub>| = h|C<sub>0</sub>|/(4π),
+          &nbsp; Δ<sub>ψ</sub>A · Δ<sub>ψ</sub>B ≥ B<sub>AB</sub>(ψ).
+          <span class="condition"><code>NormalizedCommutatorActionFormulaAt</code> · <code>GeneralCommutatorFormulaPackageAt</code> · <code>general_formula_package_identifies_robertson_bound</code></span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>General commutator uncertainty</span><span class="status deduction">Schwarz inputs supplied, product bound derived</span></div><p>Lean combines the doubled norms, quantitative Schwarz inequality, commutator reduction, and nonnegative rms values. The established result retains the scoped setup, all four direct named outputs, and the printed real-valued formula package, but not the implication-valued calibration contract. The algebra from the half-commutator magnitude to h|C<sub>0</sub>|/(4π) is also checked.</p><span class="source-anchor"><code>schwarz_commutator_calculation_derives_general_result</code> · <code>schwarz_commutator_calculation_establishes_general_uncertainty</code> · <code>established_general_uncertainty_retains_printed_formulas</code> · <code>general_formula_package_identifies_robertson_bound</code></span></div>
+
+        <div class="equation" id="eq-doubled-schwarz-controls">
+          Pauli X,Y and spin-up: dA=dB=1, N_F=N_G=2, z=2i.<br>
+          Replacing -conj(v) by +conj(v) gives the wrong overlap 0.<br>
+          Equatorial state: single overlap=-12/25, doubled overlap=0;<br>
+          N_F=32/25, N_G=18/25. Single-vector Schwarz saturates, doubled Schwarz does not.
+          <span class="condition">Finite normalized operator-state controls, not realizations of the source's momentum-linear differential-operator domain. Zero commutator expectation does not erase centered covariance.</span>
+          <span class="source-anchor"><code>spin_up_doubled_schwarz_values</code> · <code>equatorial_doubled_schwarz_values</code> · <code>single_vector_schwarz_saturation_does_not_saturate_source_pairing</code></span>
+          <span class="eqno">(2b)</span>
+        </div>
+
+        <p>The word “general” must be read with care. It means that the bound is expressed through the commutator rather than tied to one canonical pair, but the encoded displayed proof still carries its one-particle linear-momentum premises. The separate polynomial-scope route records the claimed enlargement.</p>
+
+        <div class="logic-note"><h3>Calculation contracts are not conclusions</h3><p><code>vacuous_schwarz_calculation_does_not_establish_uncertainty</code> exhibits a false setup for which the implication-valued calculation contract holds but the direct established result does not. Separately, the framework contains a predicate for a strictly positive lower bound, but the established Robertson result does not assume or conclude it. <code>a_calculated_commutator_need_not_give_a_positive_state_bound</code> blocks the inference “commutator calculated, hence a positive state-dependent bound.”</p></div>
+      </section>
+
+      <section id="canonical">
+        <div class="section-head"><span class="section-number">04</span><h2>A canonical pair recovers the paper’s Heisenberg lower bound by specialization</h2></div>
+        <p class="lead">The canonical branch begins from the established general inequality. It additionally selects A and B as canonically conjugate and retains |C<sub>0</sub>| = 1 for the normalized commutator coefficient. A supplied specialization calculation keeps the physical Heisenberg-value relation, while a separate checked algebra theorem substitutes the unit magnitude into the general h|C<sub>0</sub>|/(4π) formula.</p>
+
+        <div class="equation conclusion" id="eq-canonical">
+          general commutator inequality
+          + canonical conjugacy
+          + |C<sub>0</sub>| = 1
+          <br>
+          → B<sub>AB</sub> = h/(4π),
+          &nbsp; Δ<sub>ψ</sub>A · Δ<sub>ψ</sub>B ≥ h/(4π).
+          <span class="condition"><code>ConjugateCoefficientFormulaAt</code> · <code>HeisenbergLowerBoundFormulaAt</code> · <code>general_formula_and_unit_coefficient_identify_heisenberg_value</code></span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Conjugate-variable specialization</span><span class="status deduction">specialization calculation + checked substitution</span></div><p>The checked theorem combines the physical lower-bound identification with the explicit h/(4π) formula and the product inequality already retained inside the general result.</p><span class="source-anchor"><code>conjugate_variables_recover_heisenberg_lower_bound</code> · <code>established_conjugate_specialization_retains_heisenberg_formula</code> · <code>EstablishedConjugateSpecialization</code></span></div>
+      </section>
+
+      <section id="angular">
+        <div class="section-head"><span class="section-number">05</span><h2>Angular momentum supplies a second application, followed by a separate equality argument</h2></div>
+        <p class="lead">The angular setup relates a selected angular state to the prepared state, retains the operator-action formula M<sub>x</sub>M<sub>y</sub> − M<sub>y</sub>M<sub>x</sub> = −hM<sub>z</sub>/(2πi), and assigns quantum numbers l and m. The angular calculation takes both this setup and the established general inequality. It retains the printed z-component mean, total-square value, vanishing x and y means, transverse rms squares, zero z dispersion, oriented x–y bound, and the reduced relation between l and m.</p>
+
+        <div class="equation conclusion" id="eq-angular">
+          general commutator inequality
+          + M<sub>x</sub>M<sub>y</sub> − M<sub>y</sub>M<sub>x</sub> = −hM<sub>z</sub>/(2πi)
+          + selected state labelled by (l,m)
+          <br>
+          M<sub>z</sub> = m h/(2π), &nbsp; M<sup>2</sup> = l(l+1)(h/(2π))<sup>2</sup>,
+          <br>
+          (ΔM<sub>x</sub>)<sup>2</sup> = (ΔM<sub>y</sub>)<sup>2</sup> =
+          ½[l(l+1) − m<sup>2</sup>](h/(2π))<sup>2</sup>, &nbsp; ΔM<sub>z</sub> = 0,
+          <br>
+          ΔM<sub>x</sub> · ΔM<sub>y</sub> ≥ (h/(4π))⟨M<sub>z</sub>⟩
+          → l(l+1) ≥ m(m+1).
+          <span class="condition"><code>AngularMomentumCommutatorActionFormulaAt</code> · <code>AngularMomentumFormulaPackageAt</code> · <code>AngularReducedQuantumNumberFormulaAt</code></span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Angular-momentum uncertainty</span><span class="status deduction">physical setup + supplied angular calculation</span></div><p>The established result retains the general theorem, angular setup, all calculated named outputs, and the full printed value-level angular package.</p><span class="source-anchor"><code>angular_momentum_commutator_yields_quantum_number_inequality</code> · <code>established_angular_uncertainty_retains_printed_formulas</code> · <code>EstablishedAngularMomentumUncertainty</code></span></div>
+
+        <p>Saturation is another route, not part of the preceding calculation. It selects the extremal magnetic state together with the value equation m = l. A further calculation substitutes that state into the angular dispersions and bound, returning the named equality and the assessment that the x–y angular inequality is the most restrictive bound of this form. Independently of that imported calculation, Lean checks that m = l makes l(l+1) ≥ m(m+1) an equality.</p>
+
+        <div class="equation conclusion" id="eq-saturation">
+          established angular uncertainty + extremal state m = l
+          <br>
+          → ΔJ<sub>x</sub> · ΔJ<sub>y</sub> = B<sub>J</sub>
+          and l(l+1) = m(m+1)
+          → interpreted as the most restrictive x–y angular bound of this form.
+          <span class="condition"><code>ExtremalMagneticFormulaAt</code> · <code>extremal_magnetic_formula_saturates_reduced_relation</code>; bound equality is calculated, optimality is classified as interpretation</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p><code>angular_uncertainty_does_not_imply_saturation</code> exhibits a model in which the angular bound holds but equality fails. The extremal-state premise and saturation calculation are therefore essential.</p>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">06</span><h2>The broader operator claim is preserved as Robertson’s expectation, not silently proved</h2></div>
+        <p class="lead">The displayed proof is encoded for operators linear in momenta. The final branch considers A and B when they are expandable in powers of the momenta. Robertson’s assessment is represented as a conditional statement: under that expandability premise, the general proof follows the same lines.</p>
+
+        <div class="equation" id="eq-polynomial">
+          A and B expandable in momentum powers
+          + Robertson’s stated scope assessment
+          <br>
+          ⇢ the general proof is expected to follow the same lines.
+          <span class="condition"><code>PolynomialOperatorScopeAssessment</code>; author expectation, not a derivation from linearity</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Momentum-polynomial scope</span><span class="status expectation">author expectation retained conditionally</span></div><p>Lean checks only the application of the supplied conditional assessment to the expandability premise. The source-map audit preserves that ancestry.</p><span class="source-anchor"><code>polynomial_operator_extension_retains_author_scope_assessment</code> · <code>polynomial_extension_retains_author_expectation</code></span></div>
+
+        <p>The formal witness <code>linear_operator_proof_does_not_establish_polynomial_extension</code> makes the boundary concrete: linear-momentum applicability and polynomial expandability can both hold while “the proof follows the same lines” is false.</p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">07</span><h2>The commutator result realizes and grounds a reusable state-dispersion pattern</h2></div>
+        <p class="lead">The paper-local adapter selects the same description, system, state, observables, dispersions, lower bound, and regime. A dispersion readout is witnessed by a mean that represents the observable expectation together with an rms-deviation relation. A lower bound is witnessed by a calculated commutator, its state expectation, and the half-absolute-mean relation. The paper’s product predicate is used unchanged.</p>
+
+        <div class="equation conclusion" id="eq-shared">
+          one-particle linear-operator setup
+          + integration-by-parts and Schwarz-commutator calculation
+          → Robertson-specific source-sensitive explanation;
+          <br>
+          established Robertson commutator result
+          → direct selected rms, bound, and product outputs
+          → output-led established shared uncertainty model;
+          the applicable route is independently exposed and recoverable.
+          <span class="condition"><code>robertson_source_inputs_make_shared_dispersion_route_applicable</code> · <code>schwarz_commutator_route_realizes_source_structural_state_dispersion_bound_explanation</code> · <code>robertson_inputs_make_shared_dispersion_route_applicable</code> · <code>robertson_general_result_realizes_shared_state_dispersion_uncertainty</code> · <code>robertson_general_result_exhibits_nonvacuous_shared_state_dispersion_uncertainty</code></span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Source-sensitive state-dispersion explanation</span><span class="status deduction">pp. 163-164 derivation preserved</span></div><p>The provenance adapter begins before the terminal general result. Robertson's typed derivation requires the Hermitian rms one-particle setup and the raw integration-by-parts, Schwarz, and commutator calculation. It does not infer that provenance from the common inequality, and it remains formally distinct from Kennard's nonnegative-remainder factorization.</p><span class="source-anchor"><code>robertsonStateDispersionDerivationObtains</code> · <code>robertson_source_inputs_make_shared_dispersion_route_applicable</code> · <code>schwarz_commutator_route_realizes_source_structural_state_dispersion_bound_explanation</code> · original journal pp. 163-164</span></div>
+
+        <p>The interpretation names operator quantum mechanics as the theory and the selected prepared quantum system as the represented world. Both select exactly the paper’s shared model and require its valid prepared-state/two-observable setup. Theory claims and physical claims are identified with the same shared-claim predicate; this is a transparent structural grounding, not an added dynamical calculation, and it cannot ground a false setup merely by declaring every claim true.</p>
+
+        <div class="equation conclusion" id="eq-grounding">
+          established shared uncertainty
+          + exact model use by operator quantum mechanics
+          + exact representation of the selected prepared system
+          <br>
+          → grounded shared uncertainty
+          → every shared claim transfers to theory entailment and truth in the represented world.
+          <span class="condition"><code>robertson_general_result_establishes_grounded_shared_uncertainty</code> · <code>grounded_robertson_uncertainty_transfers_every_shared_claim</code></span>
+          <span class="eqno">(9)</span>
+        </div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Terms linked throughout the article resolve to these paper-local meanings.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-mean-rms" data-concept-definition><h3>Mean and rms setup</h3><p>A valid prepared-state setting with two selected Hermitian observables, conjugate-wavefunction expectation integrals, centered-square operators, and nonnegative rms deviations.</p><span class="source-anchor"><code>MeanRmsFormulaPackageAt</code> · <code>MeanRmsSetup</code></span></article>
+          <article class="concept-entry" id="concept-linear-proof" data-concept-definition><h3>Linear-momentum proof scope</h3><p>The one-particle setting with momentum-linear operators, Hermiticity coefficient conditions, vanishing surface terms, and applicable Schwarz inequality.</p><span class="source-anchor"><code>OneParticleLinearOperatorProofSetup</code></span></article>
+          <article class="concept-entry" id="concept-commutator-bound" data-concept-definition><h3>Commutator lower bound</h3><p>The selected bound identified with half the absolute commutator expectation and checked equal to h|C<sub>0</sub>|/(4π).</p><span class="source-anchor"><code>GeneralCommutatorFormulaPackageAt</code></span></article>
+          <article class="concept-entry" id="concept-general" data-concept-definition><h3>General commutator uncertainty</h3><p>The complete scoped setup together with the calculated commutator, its normalized action formula, coefficient mean, selected lower bound, and dispersion-product inequality. The proof contract has already been consumed.</p><span class="source-anchor"><code>EstablishedGeneralCommutatorUncertainty</code></span></article>
+          <article class="concept-entry" id="concept-canonical" data-concept-definition><h3>Canonical specialization</h3><p>A canonical pair with |C<sub>0</sub>| = 1 whose selected bound is checked equal to h/(4π).</p><span class="source-anchor"><code>HeisenbergLowerBoundFormulaAt</code> · <code>EstablishedConjugateSpecialization</code></span></article>
+          <article class="concept-entry" id="concept-angular" data-concept-definition><h3>Angular-momentum application</h3><p>The general result specialized through angular commutation, a state labelled by l and m, and the printed component, rms, bound, and l–m formulas.</p><span class="source-anchor"><code>AngularMomentumFormulaPackageAt</code> · <code>EstablishedAngularMomentumUncertainty</code></span></article>
+          <article class="concept-entry" id="concept-saturation" data-concept-definition><h3>Extremal-state saturation</h3><p>Named bound equality plus checked reduced-relation equality for m = l, accompanied by the interpretive assessment that the x–y inequality is most restrictive.</p><span class="source-anchor"><code>EstablishedAngularSaturation</code></span></article>
+          <article class="concept-entry" id="concept-polynomial" data-concept-definition><h3>Polynomial operator scope</h3><p>The expectation-qualified claim that the proof follows the same lines for operators expandable in momentum powers.</p><span class="source-anchor"><code>PolynomialOperatorScopeAssessment</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared state-dispersion model</h3><p>The reusable model built from the same prepared state, observable dispersions, commutator lower bound, and product inequality.</p><span class="source-anchor"><code>sharedStateDispersionModel</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Operator-theory grounding</h3><p>The explicit connection of the shared model to operator quantum mechanics and the selected prepared quantum system.</p><span class="source-anchor"><code>toStateDispersionUncertaintyInterpretation</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route, claim, step, and non-implication inventory</h2></div>
+        <p>The source map declares six routes, twenty-one claims, and twenty-one sourced steps. Coverage gives every atom paper-local semantics, certifies each route from exactly its declared dependencies, and proves exhaustive semantic realization.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependency</th><th>Output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Mean/rms definitions</td><td>—</td><td>Prepared Hermitian setup; printed mean/rms package</td><td><span class="status principle">definition</span></td></tr>
+          <tr><td>General commutator proof</td><td>Definitions</td><td>General result; printed commutator package; shared realization</td><td><span class="status paper-derivation">imported Schwarz input + paper derivation</span></td></tr>
+          <tr><td>Conjugate specialization</td><td>General proof</td><td>Paper’s Heisenberg lower bound; explicit h/(4π) formula</td><td><span class="status paper-derivation">canonical-pair calculation</span></td></tr>
+          <tr><td>Angular application</td><td>General proof</td><td>Angular bound and l–m relation; printed angular package</td><td><span class="status paper-derivation">commutator application</span></td></tr>
+          <tr><td>Angular saturation</td><td>Angular application</td><td>Equality and optimality assessment</td><td><span class="status interpretation">calculation + interpretation</span></td></tr>
+          <tr><td>Polynomial operator scope</td><td>General proof</td><td>Claimed same-lines extension</td><td><span class="status expectation">author expectation</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Definitions · <code>mean_rms_definitions_route_is_semantically_realized</code></summary><div><code>stateMeanRms</code> introduces the complete mean/rms setup, and <code>retainMeanRmsFormulaPackage</code> exposes the printed formula package from that setup.</div></details>
+        <details><summary>General proof · <code>general_commutator_proof_route_is_semantically_realized</code></summary><div><code>stateProofSetup</code>, <code>supplySchwarzCalculation</code>, <code>deriveGeneralResult</code>, <code>retainGeneralFormulaPackage</code>, and <code>realizeSharedResult</code> consume the definitions certificate and certify all declared outputs.</div></details>
+        <details><summary>Canonical pair · <code>conjugate_specialization_route_is_semantically_realized</code></summary><div><code>stateConjugateSetup</code>, <code>supplyConjugateCalculation</code>, <code>deriveConjugateResult</code>, and <code>retainHeisenbergFormula</code> consume the general and definitions certificates.</div></details>
+        <details><summary>Angular application · <code>angular_momentum_application_route_is_semantically_realized</code></summary><div><code>stateAngularSetup</code>, <code>supplyAngularCalculation</code>, <code>deriveAngularResult</code>, and <code>retainAngularFormulaPackage</code> recover the general result from its route certificate before exposing the angular formulas.</div></details>
+        <details><summary>Angular saturation · <code>angular_saturation_route_is_semantically_realized</code></summary><div><code>stateExtremalState</code>, <code>supplySaturationCalculation</code>, and <code>deriveSaturationResult</code> consume the angular, general, and definitions certificates.</div></details>
+        <details><summary>Polynomial scope · <code>polynomial_operator_scope_route_is_semantically_realized</code></summary><div><code>statePolynomialExpansion</code>, <code>statePolynomialAssessment</code>, and <code>derivePolynomialResult</code> certify the expectation-qualified branch.</div></details>
+
+        <h3>All twenty-one source-mapped claims</h3>
+        <table><thead><tr><th>Claim</th><th>Paper-local meaning</th><th>Role/status</th></tr></thead><tbody>
+          <tr><td><code>meanRmsSetup</code></td><td>Hermitian expectation-integral means and centered-square rms equations</td><td>Setup premise · definition</td></tr>
+          <tr><td><code>meanRmsFormulaPackage</code></td><td>Printed expectation-integral mean and centered-square rms formula package</td><td>Intermediate · retained formula</td></tr>
+          <tr><td><code>oneParticleLinearProofSetup</code></td><td>One-particle linear-momentum proof conditions</td><td>Setup premise · imported result</td></tr>
+          <tr><td><code>schwarzCommutatorCalculation</code></td><td>Commutator calibration without an assumed product bound</td><td>Intermediate · reconstructed paper step</td></tr>
+          <tr><td><code>generalCommutatorUncertainty</code></td><td>Normalized commutator action, h|C0|/(4π) bound, and dispersion product</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>generalCommutatorFormulaPackage</code></td><td>Printed normalized commutator, coefficient mean, and lower-bound formula package</td><td>Intermediate · retained formula</td></tr>
+          <tr><td><code>sharedStateDispersionUncertainty</code></td><td>Shared-model realization of the same bound</td><td>Main conclusion · normalized statement</td></tr>
+          <tr><td><code>conjugateSpecializationSetup</code></td><td>Canonical pair with |C0| = 1</td><td>Setup premise · physical principle</td></tr>
+          <tr><td><code>conjugateSpecializationCalculation</code></td><td>Substitution into the general formula</td><td>Intermediate · paper calculation</td></tr>
+          <tr><td><code>conjugateSpecialization</code></td><td>Recovery of the explicit h/(4π) Heisenberg value</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>heisenbergLowerBoundFormula</code></td><td>Explicit h/(4π) conjugate-variable lower-bound formula</td><td>Intermediate · retained formula</td></tr>
+          <tr><td><code>angularMomentumSetup</code></td><td>Angular components and selected (l,m) state</td><td>Setup premise · physical principle</td></tr>
+          <tr><td><code>angularMomentumCalculation</code></td><td>M_z, M^2, rms squares, bound, and l–m reduction</td><td>Intermediate · paper calculation</td></tr>
+          <tr><td><code>angularMomentumUncertainty</code></td><td>Angular uncertainty and l(l+1) ≥ m(m+1)</td><td>Main conclusion · paper derivation</td></tr>
+          <tr><td><code>angularMomentumFormulaPackage</code></td><td>Printed angular means, rms squares, bound, and l–m formula package</td><td>Intermediate · retained formula</td></tr>
+          <tr><td><code>extremalMagneticState</code></td><td>Selection with retained value equality m = l</td><td>Setup premise · physical principle</td></tr>
+          <tr><td><code>angularSaturationCalculation</code></td><td>Extremal-state substitution</td><td>Intermediate · paper calculation</td></tr>
+          <tr><td><code>angularSaturationAndOptimality</code></td><td>Equality plus most-restrictive assessment</td><td>Interpretation</td></tr>
+          <tr><td><code>polynomialOperatorExpansion</code></td><td>Operators expandable in momentum powers</td><td>Setup premise · physical principle</td></tr>
+          <tr><td><code>polynomialScopeAssessment</code></td><td>Conditional same-lines assessment</td><td>Intermediate · author expectation</td></tr>
+          <tr><td><code>polynomialScopeResult</code></td><td>Retained broader-scope claim</td><td>Main conclusion · author expectation</td></tr>
+        </tbody></table>
+
+        <h3>Selected formally blocked physical shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>A normalized Pauli state with variance one</td><td>Doubled Schwarz norm one; the actual value is two</td><td><code>doubled_schwarz_norm_is_not_the_single_variance</code></td></tr>
+          <tr><td>Antisymmetric doubled overlap 2i</td><td>The same overlap after replacing the negative conjugate by a positive one</td><td><code>symmetric_pairing_loses_the_source_commutator</code></td></tr>
+          <tr><td>Zero doubled overlap in a normalized equatorial state</td><td>Zero centered covariance</td><td><code>zero_doubled_overlap_does_not_erase_centered_covariance</code></td></tr>
+          <tr><td>Single-vector Schwarz saturation</td><td>Saturation of the source's doubled pairing</td><td><code>single_vector_schwarz_saturation_does_not_saturate_source_pairing</code></td></tr>
+          <tr><td>A valid dispersion-product bound</td><td>The normalized commutator magnitude and lower-bound formulas</td><td><code>named_general_uncertainty_relations_do_not_supply_printed_formulas</code></td></tr>
+          <tr><td>An angular product bound</td><td>The printed component means, transverse rms squares, and quantum-number relation</td><td><code>named_angular_relations_do_not_supply_printed_formulas</code></td></tr>
+          <tr><td>Prepared state, Hermitian pair, and vanishing surface term with no available Schwarz pair</td><td>A nonvacuous uncertainty result</td><td><code>vacuous_schwarz_calculation_does_not_establish_uncertainty</code></td></tr>
+          <tr><td>Represented expectation data and rms values</td><td>Commutator inequality</td><td><code>mean_and_rms_definitions_do_not_supply_commutator_inequality</code></td></tr>
+          <tr><td>A calculated zero commutator expectation</td><td>Strictly positive state bound</td><td><code>a_calculated_commutator_need_not_give_a_positive_state_bound</code></td></tr>
+          <tr><td>A strict angular uncertainty bound</td><td>Saturation</td><td><code>angular_uncertainty_does_not_imply_saturation</code></td></tr>
+          <tr><td>Two linear-momentum operators and an expandable quadratic term analyzed only to first order</td><td>Same-lines polynomial extension</td><td><code>linear_operator_proof_does_not_establish_polynomial_extension</code></td></tr>
+          <tr><td>A normalized genuinely complex prepared state</td><td>Normalization after deleting the complex conjugate</td><td><code>removing_conjugation_destroys_complex_state_normalization</code></td></tr>
+          <tr><td>An observable with imaginary expectation i</td><td>Hermiticity of the selected observable</td><td><code>a_nonhermitian_observable_can_have_an_imaginary_state_mean</code></td></tr>
+          <tr><td>An eigenstate with raw second moment one</td><td>Centered variance one; its actual variance is zero</td><td><code>raw_second_moment_is_not_centered_eigenstate_variance</code></td></tr>
+          <tr><td>Noncommuting X and Y matrices in a normalized equatorial state</td><td>Nonzero commutator expectation or strictly positive state bound</td><td><code>noncommuting_observables_need_not_have_nonzero_state_commutator</code></td></tr>
+          <tr><td>State dispersions 4/5 and 3/5</td><td>A strictly positive Robertson lower bound</td><td><code>strictly_positive_state_dispersions_need_not_give_a_positive_bound</code></td></tr>
+          <tr><td>A negative imaginary commutator expectation</td><td>A negative lower bound instead of the half-absolute value</td><td><code>a_signed_commutator_is_not_robertsons_absolute_lower_bound</code></td></tr>
+          <tr><td>An established prepared-state dispersion inequality</td><td>An apparatus error-disturbance product inequality</td><td><code>state_dispersion_uncertainty_does_not_imply_apparatus_disturbance</code></td></tr>
+          <tr><td>The normalized l = 1, m = 0 integer-angular-momentum state</td><td>Positive angular lower bound or extremal saturation</td><td><code>zero_magnetic_angular_state_does_not_saturate_source_bound</code></td></tr>
+          <tr><td>The normalized l = 1, m = 1 integer-angular-momentum state</td><td>Zero magnetic quantum number or the m = 0 transverse variance</td><td><code>extremal_magnetic_angular_state_saturates_source_bound</code></td></tr>
+        </tbody></table>
+
+        <p>The thirty-four independently inhabited boundaries retain actual complex state vectors and matrix observables, normalized and unnormalized wavefunctions, conjugated and unconjugated expectations, Hermiticity, centered and raw moments, ordered commutators and absolute bounds, state-dependent positive and zero lower bounds, doubled Schwarz norms and antisymmetric overlaps, single-vector covariance, integer-spin angular matrices and magnetic states, apparatus variables, and analyzed momentum power. No candidate-label, false-setup, or <code>Unit</code>-carrier truth table replaces these distinctions.</p>
+
+        <h3>Inherited-status audits</h3>
+        <p><code>general_result_retains_imported_schwarz_input</code> preserves the imported proof input in the main result’s ancestry. <code>saturation_result_retains_interpretive_status</code> preserves the status of optimality. <code>polynomial_extension_retains_author_expectation</code> prevents the scope extension from being misreported as a completed derivation.</p>
+
+        <h3>Shared-framework audit</h3>
+        <p><code>state_dispersion_uncertainty_model_retains_paper_semantics</code> identifies the selected shared model exactly. The terminal Robertson result alone makes the endpoint route applicable, establishes it, and exposes its direct nonvacuous proposition. Separately, the raw setup and Schwarz calculation make the route applicable before terminal packaging and realize the source-sensitive explanation. <code>robertson_state_dispersion_model_inputs_establish_theory_model_grounding</code> supplies structural grounding, after which the grounded theorem and all-claims transfer follow.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source structure. <code>every_source_claim_has_semantics</code> covers all twenty-one claims, and <code>route_semantic_realization_is_exhaustive</code> covers all six routes. <code>formula_routes_expose_checked_printed_packages</code> checks that the mean/rms, general commutator, canonical, and angular formula packages are explicit route outputs with the exact established-result premises. Operator-domain analysis, integration by parts, Schwarz’s inequality, integral evaluation, spherical-harmonic calculations, named saturation, and broader-scope assessment remain explicit theorem parameters rather than hidden global axioms.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>H. P. Robertson, <em>The Uncertainty Principle</em>, <em>Physical Review</em> 34 (1929), 163–164.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (95)</h3>
+            <p class="identifier-run"><code>robertson_schwarz_pairing_is_the_printed_antisymmetric_integrand</code><span aria-hidden="true"> · </span><code>pauli_observables_have_actual_nonzero_commutator</code><span aria-hidden="true"> · </span><code>pauli_observable_commutator_is_nonzero</code><span aria-hidden="true"> · </span><code>spin_up_realizes_source_state_dependent_uncertainty</code><span aria-hidden="true"> · </span><code>equatorial_complex_state_is_normalized</code><span aria-hidden="true"> · </span><code>equatorial_state_has_nonzero_conjugate_sensitive_phases</code><span aria-hidden="true"> · </span><code>equatorial_state_has_nonzero_transverse_means</code><span aria-hidden="true"> · </span><code>equatorial_state_has_zero_longitudinal_mean</code><span aria-hidden="true"> · </span><code>equatorial_state_has_positive_centered_variances</code><span aria-hidden="true"> · </span><code>equatorial_state_has_zero_commutator_expectation</code><span aria-hidden="true"> · </span><code>equatorial_state_realizes_zero_bound_with_positive_dispersions</code><span aria-hidden="true"> · </span><code>spin_up_doubled_schwarz_values</code><span aria-hidden="true"> · </span><code>doubled_schwarz_norm_is_not_the_single_variance</code><span aria-hidden="true"> · </span><code>symmetric_pairing_loses_the_source_commutator</code><span aria-hidden="true"> · </span><code>equatorial_doubled_schwarz_values</code><span aria-hidden="true"> · </span><code>zero_doubled_overlap_does_not_erase_centered_covariance</code><span aria-hidden="true"> · </span><code>single_vector_schwarz_saturation_does_not_saturate_source_pairing</code><span aria-hidden="true"> · </span><code>spin_down_has_negative_commutator_expectation</code><span aria-hidden="true"> · </span><code>negative_commutator_still_has_positive_absolute_bound</code><span aria-hidden="true"> · </span><code>the_same_noncommuting_observables_have_state_dependent_bounds</code><span aria-hidden="true"> · </span><code>zero_state_bound_preserves_two_strictly_positive_dispersions</code><span aria-hidden="true"> · </span><code>removing_conjugation_destroys_complex_state_normalization</code><span aria-hidden="true"> · </span><code>an_unnormalized_wavefunction_is_not_a_source_prepared_state</code><span aria-hidden="true"> · </span><code>a_nonhermitian_observable_can_have_an_imaginary_state_mean</code><span aria-hidden="true"> · </span><code>raw_second_moment_is_not_centered_eigenstate_variance</code><span aria-hidden="true"> · </span><code>centered_eigenstate_realizes_zero_dispersion_uncertainty</code><span aria-hidden="true"> · </span><code>spin_up_has_positive_imaginary_commutator_expectation</code><span aria-hidden="true"> · </span><code>reversing_commutator_order_changes_the_source_expectation</code><span aria-hidden="true"> · </span><code>a_signed_commutator_is_not_robertsons_absolute_lower_bound</code><span aria-hidden="true"> · </span><code>noncommuting_observables_need_not_have_nonzero_state_commutator</code><span aria-hidden="true"> · </span><code>nonzero_operator_commutator_need_not_give_a_positive_bound</code><span aria-hidden="true"> · </span><code>strictly_positive_state_dispersions_need_not_give_a_positive_bound</code><span aria-hidden="true"> · </span><code>valid_state_uncertainty_does_not_imply_saturation</code><span aria-hidden="true"> · </span><code>state_dispersion_uncertainty_does_not_imply_apparatus_disturbance</code><span aria-hidden="true"> · </span><code>saturated_operator_state_agrees_with_shared_robertson_readout</code><span aria-hidden="true"> · </span><code>spin_one_generators_realize_source_angular_commutator</code><span aria-hidden="true"> · </span><code>spin_one_generators_are_hermitian</code><span aria-hidden="true"> · </span><code>zero_magnetic_angular_state_is_normalized</code><span aria-hidden="true"> · </span><code>zero_magnetic_angular_state_has_source_component_means</code><span aria-hidden="true"> · </span><code>zero_magnetic_angular_state_has_source_component_variances</code><span aria-hidden="true"> · </span><code>zero_magnetic_angular_state_has_l_one_total_square</code><span aria-hidden="true"> · </span><code>extremal_magnetic_angular_state_is_normalized</code><span aria-hidden="true"> · </span><code>extremal_magnetic_state_is_a_unit_z_eigenvector</code><span aria-hidden="true"> · </span><code>extremal_magnetic_angular_state_has_source_component_means</code><span aria-hidden="true"> · </span><code>extremal_magnetic_angular_state_has_source_component_variances</code><span aria-hidden="true"> · </span><code>extremal_magnetic_angular_state_has_l_one_total_square</code><span aria-hidden="true"> · </span><code>zero_magnetic_state_has_zero_angular_commutator_expectation</code><span aria-hidden="true"> · </span><code>extremal_magnetic_state_has_unit_angular_commutator_expectation</code><span aria-hidden="true"> · </span><code>extremal_magnetic_rms_product_saturates_source_angular_bound</code><span aria-hidden="true"> · </span><code>integer_angular_momentum_realizes_both_source_magnetic_branches</code><span aria-hidden="true"> · </span><code>zero_magnetic_angular_state_does_not_saturate_source_bound</code><span aria-hidden="true"> · </span><code>extremal_magnetic_angular_state_saturates_source_bound</code><span aria-hidden="true"> · </span><code>zero_magnetic_angular_state_has_no_strictly_positive_bound</code><span aria-hidden="true"> · </span><code>extremal_magnetic_angular_state_has_a_strictly_positive_bound</code><span aria-hidden="true"> · </span><code>integer_angular_states_obey_the_source_l_m_variance_formula</code><span aria-hidden="true"> · </span><code>zero_magnetic_spin_one_agrees_with_shared_robertson_readout</code><span aria-hidden="true"> · </span><code>centered_schwarz_overlap_retains_printed_integrand</code><span aria-hidden="true"> · </span><code>general_formula_package_identifies_robertson_bound</code><span aria-hidden="true"> · </span><code>mean_rms_setup_retains_printed_formulas</code><span aria-hidden="true"> · </span><code>proof_setup_bounds_actual_doubled_overlap</code><span aria-hidden="true"> · </span><code>proof_setup_derives_half_absolute_commutator_bound</code><span aria-hidden="true"> · </span><code>schwarz_commutator_calculation_derives_general_result</code><span aria-hidden="true"> · </span><code>general_commutator_result_retains_calibration</code><span aria-hidden="true"> · </span><code>schwarz_commutator_calculation_establishes_general_uncertainty</code><span aria-hidden="true"> · </span><code>established_general_uncertainty_retains_printed_formulas</code><span aria-hidden="true"> · </span><code>established_general_uncertainty_retains_normalized_wavefunction</code><span aria-hidden="true"> · </span><code>established_general_uncertainty_retains_centered_schwarz_formulas</code><span aria-hidden="true"> · </span><code>established_general_uncertainty_retains_centered_commutator_reduction</code><span aria-hidden="true"> · </span><code>established_general_uncertainty_bounds_actual_centered_overlap</code><span aria-hidden="true"> · </span><code>state_dispersion_uncertainty_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>robertson_source_inputs_make_shared_dispersion_route_applicable</code><span aria-hidden="true"> · </span><code>robertson_inputs_make_shared_dispersion_route_applicable</code><span aria-hidden="true"> · </span><code>robertson_general_result_realizes_structural_state_dispersion_bound_explanation</code><span aria-hidden="true"> · </span><code>schwarz_commutator_route_realizes_source_structural_state_dispersion_bound_explanation</code><span aria-hidden="true"> · </span><code>robertson_general_result_realizes_shared_state_dispersion_uncertainty</code><span aria-hidden="true"> · </span><code>robertson_general_result_exhibits_nonvacuous_shared_state_dispersion_uncertainty</code><span aria-hidden="true"> · </span><code>robertson_state_dispersion_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>robertson_general_result_establishes_grounded_shared_uncertainty</code><span aria-hidden="true"> · </span><code>grounded_robertson_uncertainty_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>general_formula_and_unit_coefficient_identify_heisenberg_value</code><span aria-hidden="true"> · </span><code>conjugate_variables_recover_heisenberg_lower_bound</code><span aria-hidden="true"> · </span><code>established_conjugate_specialization_retains_heisenberg_formula</code><span aria-hidden="true"> · </span><code>extremal_magnetic_formula_saturates_reduced_relation</code><span aria-hidden="true"> · </span><code>angular_momentum_commutator_yields_quantum_number_inequality</code><span aria-hidden="true"> · </span><code>established_angular_uncertainty_retains_printed_formulas</code><span aria-hidden="true"> · </span><code>extremal_magnetic_state_saturates_angular_uncertainty_bound</code><span aria-hidden="true"> · </span><code>established_angular_saturation_retains_reduced_equality</code><span aria-hidden="true"> · </span><code>polynomial_operator_extension_retains_author_scope_assessment</code><span aria-hidden="true"> · </span><code>named_general_uncertainty_relations_do_not_supply_printed_formulas</code><span aria-hidden="true"> · </span><code>named_angular_relations_do_not_supply_printed_formulas</code><span aria-hidden="true"> · </span><code>vacuous_schwarz_calculation_does_not_establish_uncertainty</code><span aria-hidden="true"> · </span><code>mean_and_rms_definitions_do_not_supply_commutator_inequality</code><span aria-hidden="true"> · </span><code>a_calculated_commutator_need_not_give_a_positive_state_bound</code><span aria-hidden="true"> · </span><code>angular_uncertainty_does_not_imply_saturation</code><span aria-hidden="true"> · </span><code>linear_operator_proof_does_not_establish_polynomial_extension</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (9)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>mean_rms_definitions_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>general_commutator_proof_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>conjugate_specialization_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>angular_momentum_application_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>angular_saturation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>polynomial_operator_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (12)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>formula_routes_expose_checked_printed_packages</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>local_input_steps_are_premise_free</code><span aria-hidden="true"> · </span><code>calculation_contracts_are_premise_free</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>general_result_retains_imported_schwarz_input</code><span aria-hidden="true"> · </span><code>saturation_result_retains_interpretive_status</code><span aria-hidden="true"> · </span><code>polynomial_extension_retains_author_expectation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (21)</h3>
+            <p class="identifier-run"><code>meanRmsSetup</code><span aria-hidden="true"> · </span><code>meanRmsFormulaPackage</code><span aria-hidden="true"> · </span><code>oneParticleLinearProofSetup</code><span aria-hidden="true"> · </span><code>schwarzCommutatorCalculation</code><span aria-hidden="true"> · </span><code>generalCommutatorUncertainty</code><span aria-hidden="true"> · </span><code>generalCommutatorFormulaPackage</code><span aria-hidden="true"> · </span><code>sharedStateDispersionUncertainty</code><span aria-hidden="true"> · </span><code>conjugateSpecializationSetup</code><span aria-hidden="true"> · </span><code>conjugateSpecializationCalculation</code><span aria-hidden="true"> · </span><code>conjugateSpecialization</code><span aria-hidden="true"> · </span><code>heisenbergLowerBoundFormula</code><span aria-hidden="true"> · </span><code>angularMomentumSetup</code><span aria-hidden="true"> · </span><code>angularMomentumCalculation</code><span aria-hidden="true"> · </span><code>angularMomentumUncertainty</code><span aria-hidden="true"> · </span><code>angularMomentumFormulaPackage</code><span aria-hidden="true"> · </span><code>extremalMagneticState</code><span aria-hidden="true"> · </span><code>angularSaturationCalculation</code><span aria-hidden="true"> · </span><code>angularSaturationAndOptimality</code><span aria-hidden="true"> · </span><code>polynomialOperatorExpansion</code><span aria-hidden="true"> · </span><code>polynomialScopeAssessment</code><span aria-hidden="true"> · </span><code>polynomialScopeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (21)</h3>
+            <p class="identifier-run"><code>meanRms</code><span aria-hidden="true"> · </span><code>meanRmsFormula</code><span aria-hidden="true"> · </span><code>proofSetup</code><span aria-hidden="true"> · </span><code>schwarzCalculation</code><span aria-hidden="true"> · </span><code>generalResult</code><span aria-hidden="true"> · </span><code>generalFormula</code><span aria-hidden="true"> · </span><code>sharedResult</code><span aria-hidden="true"> · </span><code>conjugateSetup</code><span aria-hidden="true"> · </span><code>conjugateCalculation</code><span aria-hidden="true"> · </span><code>conjugateResult</code><span aria-hidden="true"> · </span><code>heisenbergFormula</code><span aria-hidden="true"> · </span><code>angularSetup</code><span aria-hidden="true"> · </span><code>angularCalculation</code><span aria-hidden="true"> · </span><code>angularResult</code><span aria-hidden="true"> · </span><code>angularFormula</code><span aria-hidden="true"> · </span><code>extremalState</code><span aria-hidden="true"> · </span><code>saturationCalculation</code><span aria-hidden="true"> · </span><code>saturationResult</code><span aria-hidden="true"> · </span><code>polynomialExpansion</code><span aria-hidden="true"> · </span><code>polynomialAssessment</code><span aria-hidden="true"> · </span><code>polynomialResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (21)</h3>
+            <p class="identifier-run"><code>stateMeanRms</code><span aria-hidden="true"> · </span><code>retainMeanRmsFormulaPackage</code><span aria-hidden="true"> · </span><code>stateProofSetup</code><span aria-hidden="true"> · </span><code>supplySchwarzCalculation</code><span aria-hidden="true"> · </span><code>deriveGeneralResult</code><span aria-hidden="true"> · </span><code>retainGeneralFormulaPackage</code><span aria-hidden="true"> · </span><code>realizeSharedResult</code><span aria-hidden="true"> · </span><code>stateConjugateSetup</code><span aria-hidden="true"> · </span><code>supplyConjugateCalculation</code><span aria-hidden="true"> · </span><code>deriveConjugateResult</code><span aria-hidden="true"> · </span><code>retainHeisenbergFormula</code><span aria-hidden="true"> · </span><code>stateAngularSetup</code><span aria-hidden="true"> · </span><code>supplyAngularCalculation</code><span aria-hidden="true"> · </span><code>deriveAngularResult</code><span aria-hidden="true"> · </span><code>retainAngularFormulaPackage</code><span aria-hidden="true"> · </span><code>stateExtremalState</code><span aria-hidden="true"> · </span><code>supplySaturationCalculation</code><span aria-hidden="true"> · </span><code>deriveSaturationResult</code><span aria-hidden="true"> · </span><code>statePolynomialExpansion</code><span aria-hidden="true"> · </span><code>statePolynomialAssessment</code><span aria-hidden="true"> · </span><code>derivePolynomialResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (6)</h3>
+            <p class="identifier-run"><code>meanRmsDefinitions</code><span aria-hidden="true"> · </span><code>generalCommutatorProof</code><span aria-hidden="true"> · </span><code>conjugateSpecialization</code><span aria-hidden="true"> · </span><code>angularMomentumApplication</code><span aria-hidden="true"> · </span><code>angularSaturation</code><span aria-hidden="true"> · </span><code>polynomialOperatorScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (6)</h3>
+            <p class="identifier-run"><code>statisticalOperatorDefinitions</code><span aria-hidden="true"> · </span><code>integrationByPartsAndSchwarz</code><span aria-hidden="true"> · </span><code>canonicalPairRecovery</code><span aria-hidden="true"> · </span><code>angularMomentumCommutatorApplication</code><span aria-hidden="true"> · </span><code>extremalStateOptimality</code><span aria-hidden="true"> · </span><code>statedGeneralOperatorExtension</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="meanRmsDefinitions">
+        <h3 data-route-field="identifier"><code>meanRmsDefinitions</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>statisticalOperatorDefinitions</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMeanRms</code>, <code>retainMeanRmsFormulaPackage</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>meanRms</code>, <code>meanRmsFormula</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="generalCommutatorProof">
+        <h3 data-route-field="identifier"><code>generalCommutatorProof</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>integrationByPartsAndSchwarz</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>meanRmsDefinitions</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateProofSetup</code>, <code>supplySchwarzCalculation</code>, <code>deriveGeneralResult</code>, <code>retainGeneralFormulaPackage</code>, <code>realizeSharedResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>generalResult</code>, <code>generalFormula</code>, <code>sharedResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="conjugateSpecialization">
+        <h3 data-route-field="identifier"><code>conjugateSpecialization</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>canonicalPairRecovery</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>generalCommutatorProof</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateConjugateSetup</code>, <code>supplyConjugateCalculation</code>, <code>deriveConjugateResult</code>, <code>retainHeisenbergFormula</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>conjugateResult</code>, <code>heisenbergFormula</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="angularMomentumApplication">
+        <h3 data-route-field="identifier"><code>angularMomentumApplication</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>angularMomentumCommutatorApplication</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>generalCommutatorProof</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateAngularSetup</code>, <code>supplyAngularCalculation</code>, <code>deriveAngularResult</code>, <code>retainAngularFormulaPackage</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>angularResult</code>, <code>angularFormula</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="angularSaturation">
+        <h3 data-route-field="identifier"><code>angularSaturation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>extremalStateOptimality</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>angularMomentumApplication</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateExtremalState</code>, <code>supplySaturationCalculation</code>, <code>deriveSaturationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>saturationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="polynomialOperatorScope">
+        <h3 data-route-field="identifier"><code>polynomialOperatorScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>statedGeneralOperatorExtension</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>generalCommutatorProof</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePolynomialExpansion</code>, <code>statePolynomialAssessment</code>, <code>derivePolynomialResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>polynomialResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving six routes, twenty-one claims and sourced steps, four explicit printed-formula route outputs, conjugate-weighted wavefunction normalization, centered operator moments and doubled Schwarz overlaps, actual complex observable matrices, normalized commutator action, derived h|C<sub>0</sub>|/(4π) and h/(4π) bounds, genuine integer-spin angular operators, zero-magnetic and extremally saturated states, the one-particle linear-momentum proof scope, imported integration-by-parts mathematics, source-qualified polynomial extension, shared grounding, thirty-four inhabited physical countermodels, and three inherited-status audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Robertson1929.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Robertson1929/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Robertson1929/Coverage.lean">Coverage proof</a><a href="../../PhysicsLogic/Papers/Robertson1929/Fidelity.lean">Physical fidelity certificate</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-mean-rms","label":"Definitions: means and rms dispersions","terms":["mean and rms setup","means and rms dispersions","rms deviations","expectation means"]},
+      {"target":"concept-linear-proof","label":"Scope: linear-momentum proof","terms":["linear-momentum proof scope","one-particle linear-momentum proof setup","one-particle linear-momentum premises","displayed proof"]},
+      {"target":"concept-commutator-bound","label":"Relation: commutator lower bound","terms":["commutator lower bound","half the absolute commutator mean","state-dependent lower bound","selected lower bound"]},
+      {"target":"concept-general","label":"Conclusion: general uncertainty","terms":["general commutator uncertainty","general commutator result","general inequality","commutator uncertainty relation"]},
+      {"target":"concept-canonical","label":"Application: canonical pair","terms":["canonical specialization","canonically conjugate","canonical pair","Heisenberg value"]},
+      {"target":"concept-angular","label":"Application: angular momentum","terms":["angular-momentum application","angular uncertainty","angular relation","angular-momentum components"]},
+      {"target":"concept-saturation","label":"Interpretation: extremal saturation","terms":["extremal-state saturation","extremal magnetic state","most restrictive bound","saturation"]},
+      {"target":"concept-polynomial","label":"Expectation: polynomial scope","terms":["polynomial operator scope","momentum-polynomial operators","broader operator extension","broader operator scope"]},
+      {"target":"concept-shared","label":"Framework: shared dispersion model","terms":["shared state-dispersion model","shared state-dispersion realization","shared uncertainty model","shared state-dispersion uncertainty"]},
+      {"target":"concept-grounding","label":"Semantics: operator-theory grounding","terms":["operator-theory grounding","operator quantum mechanics","selected prepared quantum system","structural grounding"]},
+      {"target":"eq-definitions","label":"Equation 1: mean and rms quantities","terms":["prepared state ψ","two observables A and B"]},
+      {"target":"eq-proof-setup","label":"Equation 2: proof domain","terms":["Hermiticity coefficient conditions","vanishing surface terms","Schwarz inequality"]},
+      {"target":"eq-general","label":"Equation 3: Robertson bound","terms":["dispersion-product inequality","commutator expectation"]},
+      {"target":"eq-canonical","label":"Equation 4: canonical specialization","terms":["unit commutator coefficient"]},
+      {"target":"eq-angular","label":"Equation 5: angular application","terms":["quantum numbers l and m","l–m relation","component means and dispersions"]},
+      {"target":"eq-saturation","label":"Equation 6: extremal equality","terms":["m = l","extremal-state equality","interpretive optimality"]},
+      {"target":"eq-polynomial","label":"Equation 7: expected extension","terms":["expandable in momentum powers","proof follows the same lines","same-lines extension"]},
+      {"target":"eq-shared","label":"Equation 8: shared realization","terms":["applicable shared state-dispersion route"]},
+      {"target":"eq-grounding","label":"Equation 9: grounded transfer","terms":["theory entailment","represented world","every shared claim"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

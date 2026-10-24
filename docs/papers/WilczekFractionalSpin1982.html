@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Wilczek's 1982 fractional-spin paper.">
+  <title>Quantum Mechanics of Fractional-Spin Particles — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 180</span></div>
+      <p class="kicker">Formal reconstruction · singular-gauge angular-momentum shift, two-anyon exchange phase, continuously interpolating statistics, generalized spin–statistics, relative-motion barrier, harmonic-well spectrum, winding-path interpretation, and the unresolved many-anyon configuration space</p>
+      <h1>Quantum Mechanics of Fractional-Spin Particles</h1>
+      <p class="subtitle">How a planar charge–flux composite acquires shifted angular momentum, how interchange becomes a continuously variable quantum phase, and where the two-body construction stops</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> F. Wilczek</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.WilczekFractionalSpin1982</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">A charged particle tightly bound to a flux tube is treated in an effectively two-dimensional system. Outside the tube the magnetic field vanishes, yet the azimuthal potential changes the quantum state. A singular gauge removes that exterior potential at the price of a multivalued gauge function and a twisted full-rotation boundary condition. The anomalous angular momentum is Delta = q Phi/(2 pi), so allowed one-particle angular momenta are integer plus Delta. For two identical charge–flux composites in a weak-electrostatic regime with q Phi fixed, two interchanges make one full relative winding: the full-winding phase is 4 pi Delta and a single exchange phase is 2 pi Delta. Delta = 0 and 1/2 give the Bose and Fermi endpoints; intermediate values yield fractional exchange statistics. The same phase matches a generalized spin–statistics relation with composite spin equal to intrinsic spin plus Delta. Relative angular momentum is 2m + 2 Delta, producing a centrifugal barrier when Delta is nonzero. In a two-dimensional harmonic well, the relative branches begin at (1 + 2 Delta) times the oscillator spacing and (3 − 2 Delta) times that spacing, and intermediate-statistics pair levels are not simple one-particle combinations. A path formulation ties phase to relative winding and permits either a topological-interaction or extended-state interpretation. For three or more anyons, the wavefunction lives on a universal cover of coincidence-free permutation configuration space; that cover is awkward to parametrize, no complete solution is supplied, and many-anyon statistical mechanics remains open.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">7 routes · 30 semantic claims · 30 sourced steps · 1 independent one-anyon gauge route · 1 controlled two-anyon exchange route · 4 consequences branching from the exchange phase · 1 open many-anyon generalization · 1 shared planar-exchange realization · 1 theory–world grounding and claim transfer · 2 explicit main conclusions: fractional exchange statistics and the physically realized charge–flux interpolation family</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The one-particle argument begins with an Aharonov–Bohm-like fact: a vector potential can matter even where its magnetic field vanishes. Removing that potential by a singular gauge transformation transfers the physics into a twisted boundary condition. The resulting orbital spectrum is shifted by the continuous charge–flux parameter Delta.</p>
+        <p>For two identical composites, a pi rotation of the relative coordinate is one interchange and a full 2 pi winding is two interchanges. The boundary-condition calculation therefore fixes the exchange phase to half the full-winding phase. Every Delta between zero and one-half has its own physical charge–flux composite, identical-pair state, and exact source phase formulas; those formulas imply genuine continuous interpolation between the Bose and Fermi endpoints.</p>
+        <p>The paper then tests the construction through spin–statistics, relative motion, an oscillator spectrum, and a winding-path formulation. All four are dependent routes. The many-particle extension is not solved: the universal-cover formulation identifies the topology of the problem while retaining its configuration-space and statistical-mechanics obstruction.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every premise, equation, dependency, and qualifier below comes only from <code>WilczekFractionalSpin1982.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The gauge transformations, boundary phases, oscillator spectrum, and universal-cover construction remain explicit calculation hypotheses.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#one-anyon">2 · One anyon</a>
+      <a href="#exchange">3 · Exchange</a>
+      <a href="#spin">4 · Spin–statistics</a>
+      <a href="#relative">5 · Relative motion</a>
+      <a href="#oscillator">6 · Harmonic well</a>
+      <a href="#paths">7 · Winding paths</a>
+      <a href="#many">8 · Many anyons</a>
+      <a href="#shared">9 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>One gauge calculation feeds one exchange route and five distinct consequences</h2></div>
+        <p class="lead dropcap">The route graph has a narrow waist. The one-anyon angular-momentum result is required to set up the two-anyon calculation. Once the exchange phase is established, spin, relative motion, oscillator levels, path topology, and many-particle scope become separate branches.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>1 · One-anyon angular momentum</strong><span>singular gauge + twisted boundary</span></div>
+          <div class="route-line"></div>
+          <div class="route-node conclusion"><strong>2 · Two-anyon exchange</strong><span>full winding = two exchanges; fractional phase</span></div>
+          <div class="route-line"></div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node mode"><strong>3 · Spin–statistics</strong><span>generalized connection</span></div><div class="route-node mode"><strong>4 · Relative motion</strong><span>centrifugal barrier</span></div></div>
+            <div class="route-branch"><div class="route-node entropy"><strong>5 · Harmonic well</strong><span>shifted pair spectrum</span></div><div class="route-node entropy"><strong>6 · Winding paths</strong><span>topological interpretation</span></div></div>
+          </div>
+          <div class="route-node conclusion"><strong>7 · Many-anyon scope</strong><span>universal cover formulated; solution remains open</span></div>
+          <figcaption id="route-caption">Figure 1. All later routes depend on the two-anyon exchange certificate; none is used to retroactively define the exchange phase.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Component</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>One-anyon singular-gauge calculation</td><td><span class="status paper-derivation">paper derivation</span></td><td>The gauge and boundary-condition calculation is an explicit hypothesis.</td></tr>
+          <tr><td>Two-anyon local regime</td><td><span class="status approximation">controlled approximation</span></td><td>Planarity, weak electrostatic forces, and fixed q Phi remain assumptions.</td></tr>
+          <tr><td>Bose/Fermi endpoint and continuity classification</td><td><span class="status interpretation">classification bridge</span></td><td>Endpoints, strict intermediate bounds, physically realized charge–flux family, exact source phase laws, derived continuity, and fractional phase remain distinct.</td></tr>
+          <tr><td>Generalized spin–statistics and spectra</td><td><span class="status paper-derivation">paper calculations</span></td><td>They are consequences of the established exchange phase.</td></tr>
+          <tr><td>Winding formulation</td><td><span class="status interpretation">path interpretation</span></td><td>Topological interaction and extended-state descriptions are retained as views.</td></tr>
+          <tr><td>Many-anyon mechanics</td><td><span class="status open">open generalization</span></td><td>The universal-cover setup is stated; a complete solution is explicitly absent.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="one-anyon">
+        <div class="section-head"><span class="section-number">02</span><h2>A singular gauge removes the exterior potential and twists the boundary condition</h2></div>
+        <p class="lead">A charge q is tightly bound to a flux tube of flux Phi in an effectively planar system. The magnetic field vanishes outside the tube, but the azimuthal vector potential still acts on the quantum state.</p>
+
+        <p>In the regular gauge the wavefunction is single-valued. A singular gauge transformation removes the exterior potential; because its gauge function is multivalued, the transformed wavefunction acquires a nontrivial full-rotation boundary condition.</p>
+
+        <div class="equation-card" id="eq-one"><div class="equation-label">Anomalous angular momentum</div><div class="equation">Delta = q Phi / (2 pi)<br>L<sub>one</sub> = n + Delta, &nbsp; n integer</div><div class="equation-note">Equation 1. The physical effect of the exterior potential has moved into the boundary condition and the shifted angular-momentum spectrum.</div></div>
+      </section>
+
+      <section id="exchange">
+        <div class="section-head"><span class="section-number">03</span><h2>A pi rotation of the relative coordinate is one exchange</h2></div>
+        <p class="lead">The pair consists of identical tightly bound charge–flux composites, restricted to a plane. Electrostatic forces are perturbatively small while q Phi is held fixed. Center-of-mass and relative coordinates separate the exchange geometry.</p>
+
+        <p>In the regular gauge the underlying bosonic pair wavefunction is exchange invariant. In the singular gauge the long-range potential disappears and the same physics reappears in winding and exchange boundary phases.</p>
+
+        <div class="equation-card" id="eq-exchange"><div class="equation-label">Winding and interchange</div><div class="equation">Theta<sub>wind</sub> = 4 pi Delta<br>theta<sub>exchange</sub> = 2 pi Delta<br>Theta<sub>wind</sub> = 2 theta<sub>exchange</sub></div><div class="equation-note">Equation 2. Two exchanges trace one full relative winding.</div></div>
+
+        <div class="equation-card" id="eq-statistics"><div class="equation-label">Physically realized fractional-statistics family</div><div class="equation">for every 0 ≤ Delta ≤ 1/2: a physical charge–flux composite exists<br>q(Delta) Phi(Delta) = 2 pi Delta<br>theta<sub>exchange</sub>(Delta) = 2 pi Delta<br>Theta<sub>wind</sub>(Delta) = 4 pi Delta = 2 theta<sub>exchange</sub>(Delta)<br>Delta = 0 ⇒ Bose endpoint; Delta = 1/2 ⇒ Fermi endpoint<br>0 &lt; Delta &lt; 1/2 ⇒ genuinely intermediate exchange phase</div><div class="equation-note">Equation 3. The linear source formula proves continuity on the entire interval. The weak-force approximation fixes q Phi for each selected composite separately; it does not hold the same product fixed across the physically different Bose and Fermi composites.</div></div>
+      </section>
+
+      <section id="spin">
+        <div class="section-head"><span class="section-number">04</span><h2>The composite spin shift matches the exchange phase</h2></div>
+        <p class="lead">The anomalous angular momentum adds to the intrinsic spin of the charge–flux composite.</p>
+
+        <div class="equation-card" id="eq-spin"><div class="equation-label">Generalized spin–statistics</div><div class="equation">s<sub>anyon</sub> = s<sub>intrinsic</sub> + Delta<br>exchange phase agrees with exp(2 pi i s<sub>anyon</sub>)</div><div class="equation-note">Equation 4. The paper-local calculation supplies the generalized spin–statistics connection; the source discussion retains the extra sign appropriate to fermionic underlying fields.</div></div>
+      </section>
+
+      <section id="relative">
+        <div class="section-head"><span class="section-number">05</span><h2>Fractional exchange shifts relative angular momentum away from zero</h2></div>
+        <p class="lead">The same boundary condition restricts the relative angular-momentum sector to even integers shifted by twice Delta.</p>
+
+        <div class="equation-card" id="eq-relative"><div class="equation-label">Relative motion</div><div class="equation">L<sub>rel</sub> = 2m + 2 Delta, &nbsp; m integer<br>Delta ≠ 0 ⇒ centrifugal barrier</div><div class="equation-note">Equation 5. Nonzero anomalous angular momentum prevents a vanishing relative-angular-momentum channel in the encoded assessment.</div></div>
+      </section>
+
+      <section id="oscillator">
+        <div class="section-head"><span class="section-number">06</span><h2>A harmonic well exposes a pair spectrum not reducible to one-particle levels</h2></div>
+        <p class="lead">In a two-dimensional harmonic potential with positive spacing omega, center-of-mass and relative motion separate. The relative oscillator uses the shifted angular momenta.</p>
+
+        <div class="equation-card" id="eq-oscillator"><div class="equation-label">Lowest encoded branches</div><div class="equation">E<sub>CM,0</sub> = omega<br>E<sub>rel,−</sub> = (1 + 2 Delta) omega<br>E<sub>rel,+</sub> = (3 − 2 Delta) omega</div><div class="equation-note">Equation 6. For intermediate Delta, the total two-anyon spectrum is assembled from center and relative spectra but is not simply generated from the one-anyon spectrum.</div></div>
+      </section>
+
+      <section id="paths">
+        <div class="section-head"><span class="section-number">07</span><h2>The phase can be assigned to path winding or absorbed into extended states</h2></div>
+        <p class="lead">The path formulation makes the topological content explicit: the amplitude phase is proportional to the relative winding number, and the relative turning angle controls the amplitude.</p>
+
+        <div class="equation-card" id="eq-winding"><div class="equation-label">Winding interpretation</div><div class="equation">path with relative winding w ⇒ amplitude phase proportional to w Theta<sub>wind</sub><br>equivalently: topological interaction or extended non-2-pi-periodic states</div><div class="equation-note">Equation 7. The formal conclusion preserves both descriptions rather than selecting a later field-theoretic formulation.</div></div>
+      </section>
+
+      <section id="many">
+        <div class="section-head"><span class="section-number">08</span><h2>The many-anyon configuration space is formulated but not solved</h2></div>
+        <p class="lead">For three or more identical anyons, physical configurations identify permutations and exclude coincidences. Exchange boundary conditions lift to points of a universal cover that project to the same physical configuration.</p>
+
+        <div class="equation-card" id="eq-many"><div class="equation-label">Open many-particle problem</div><div class="equation">configuration space = coincidence-free configurations / permutations<br>wavefunction defined on universal cover<br>cover awkward to parametrize ∧ no complete solution ∧ statistical mechanics open</div><div class="equation-note">Equation 8. The open status is a declared route output, not a gap silently filled by later anyon theory.</div></div>
+      </section>
+
+      <section id="shared">
+        <div class="section-head"><span class="section-number">09</span><h2>The two-anyon result realizes and grounds the shared planar-exchange semantics</h2></div>
+        <p class="lead">The paper-local pair, paths, phases, and regime are mapped exactly into the repository’s shared planar-exchange model. A named adapter maps the identical planar pair and both paths to the selected pre-output setup; separate phase-calculation and fractional-classification bridges then establish the output-led shared result. A source-sensitive adapter additionally retains the p. 958 regular-gauge exchange-symmetry and singular-gauge boundary-condition derivation rather than identifying it with the later Hall-quasihole argument.</p>
+
+        <div class="equation-card" id="eq-shared"><div class="equation-label">Shared exchange route</div><div class="equation">identical planar pair + full/exchange paths + two exchanges per winding<br>+ calculated phases + fractional classification<br>⇒ established planar exchange statistics</div><div class="equation-note">Equation 9. The shared model retains the same weak-electrostatic and fixed-charge–flux regime, and the direct nonvacuous result requires all displayed facts at one model.</div></div>
+
+        <p>The theory–world interpretation identifies the theory as charge–flux-composite quantum mechanics and the world as the selected planar composite pair. Grounding requires the selected identical-pair and path setup but no phase or classification output. Grounding plus the established result transfers every shared claim to both theory entailment and physical truth in that selected world. The continuous interpolation in the charge–flux parameter stays Wilczek-local rather than becoming an unsupported assumption of the independently reused shared route.</p>
+        <p><code>two_anyon_phase_calculation_supplies_singular_gauge_exchange_calculation</code> and <code>fractional_statistics_bridge_supplies_singular_gauge_classification</code> project the broader paper route to its narrow source contracts. <code>two_anyon_inputs_make_shared_planar_exchange_route_applicable</code> and <code>two_anyon_route_realizes_structural_planar_exchange_statistics_explanation</code> execute the ordinary route directly. <code>singular_gauge_inputs_make_shared_planar_exchange_route_applicable</code> and <code>singular_gauge_inputs_realize_source_structural_planar_exchange_statistics_explanation</code> retain the Wilczek-specific derivation token. Complete exchange statistics and its ordinary explanation do not recover that provenance.</p>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Linked terms in the article return here for their paper-local meaning.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-one" data-concept-definition><h3>One-anyon gauge shift</h3><p>The singular-gauge boundary condition and angular-momentum shift Delta = q Phi/(2 pi).</p><span class="source-anchor"><code>OneAnyonAngularMomentumResult</code></span></article>
+          <article class="concept-entry" id="concept-exchange" data-concept-definition><h3>Two-anyon exchange phase</h3><p>The planar pair result in which one full winding is two exchanges and the exchange phase is 2 pi Delta.</p><span class="source-anchor"><code>TwoAnyonExchangePhaseResult</code></span></article>
+          <article class="concept-entry" id="concept-fractional" data-concept-definition><h3>Fractional statistics</h3><p>The separately retained Bose endpoint, Fermi endpoint, strictly intermediate selected classification, physically realized typed charge–flux family, derived continuous exchange law, and fractional exchange phase.</p><span class="source-anchor"><code>FractionalStatisticsResult</code> · <code>SourceChargeFluxInterpolationFamily</code></span></article>
+          <article class="concept-entry" id="concept-spin" data-concept-definition><h3>Generalized spin–statistics</h3><p>The equality between the exchange phase and the phase generated by intrinsic plus anomalous composite spin.</p><span class="source-anchor"><code>GeneralizedSpinStatisticsCalculation</code></span></article>
+          <article class="concept-entry" id="concept-relative" data-concept-definition><h3>Relative-motion barrier</h3><p>The shifted even relative angular momenta and their nonzero-Delta centrifugal consequence.</p><span class="source-anchor"><code>RelativeMotionAssessment</code></span></article>
+          <article class="concept-entry" id="concept-oscillator" data-concept-definition><h3>Harmonic-well spectrum</h3><p>The separated center and Delta-shifted relative spectra whose pair levels are not simple one-particle combinations.</p><span class="source-anchor"><code>HarmonicWellSpectrumCalculation</code></span></article>
+          <article class="concept-entry" id="concept-winding" data-concept-definition><h3>Winding-path phase</h3><p>The topological or extended-state interpretation of a phase controlled by relative winding.</p><span class="source-anchor"><code>WindingPathCalculation</code></span></article>
+          <article class="concept-entry" id="concept-many" data-concept-definition><h3>Open many-anyon problem</h3><p>The universal-cover formulation and explicitly unresolved many-particle quantum and statistical mechanics.</p><span class="source-anchor"><code>ManyAnyonConfigurationAssessment</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared planar-exchange semantics</h3><p>The reusable pair/path/phase model exactly realized by the paper’s exchange route.</p><span class="source-anchor"><code>toPlanarExchangeStatisticsContext</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory–world grounding</h3><p>The interpretation connecting charge–flux-composite quantum mechanics to the selected planar pair.</p><span class="source-anchor"><code>toPlanarExchangeStatisticsInterpretation</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route, claim, step, theorem, and status inventory</h2></div>
+        <p>The source map declares seven routes, thirty claims, and thirty sourced steps. Coverage gives every atom paper-local semantics, certifies every route from explicit dependencies, and proves exhaustive realization. The physical charge–flux continuum is an independently reviewed main conclusion alongside the selected fractional exchange phase.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Dependency and output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td><code>oneAnyonAngularMomentum</code></td><td>Independent → shifted one-anyon momentum</td><td><code>singularGaugeAngularMomentum</code></td></tr>
+          <tr><td><code>twoAnyonExchange</code></td><td>One anyon → exchange phase and fractional statistics</td><td><code>planarExchangeStatistics</code></td></tr>
+          <tr><td><code>generalizedSpinStatistics</code></td><td>Exchange → spin–statistics result</td><td><code>spinStatisticsInterpretation</code></td></tr>
+          <tr><td><code>relativeMotion</code></td><td>Exchange → centrifugal barrier</td><td><code>relativeMotionConsequence</code></td></tr>
+          <tr><td><code>harmonicWell</code></td><td>Exchange → oscillator spectrum</td><td><code>oscillatorSpectrum</code></td></tr>
+          <tr><td><code>windingPaths</code></td><td>Exchange → winding-path interpretation</td><td><code>pathTopologyInterpretation</code></td></tr>
+          <tr><td><code>manyAnyonScope</code></td><td>Fractional statistics → unresolved generalization</td><td><code>unresolvedGeneralization</code></td></tr>
+        </tbody></table>
+
+        <h3>All thirty claim ids, semantic atoms, and sourced steps</h3>
+        <table><thead><tr><th>Route</th><th>Claim id → semantic atom</th><th>Sourced steps</th></tr></thead><tbody>
+          <tr><td>One anyon</td><td><code>oneSetup</code> → <code>oneAnyonSetup</code>; <code>oneCalculation</code> → <code>oneAnyonGaugeCalculation</code>; <code>oneResult</code> → <code>shiftedOneAnyonAngularMomentum</code></td><td><code>stateOneAnyonSetup</code>, <code>supplyOneAnyonCalculation</code>, <code>deriveOneAnyonResult</code></td></tr>
+          <tr><td>Exchange</td><td><code>twoLocalSetup</code> → <code>twoAnyonLocalSetup</code>; <code>twoSetup</code> → <code>twoAnyonExchangeSetup</code>; <code>twoCalculation</code> → <code>twoAnyonPhaseCalculation</code>; <code>exchangePhase</code> → <code>twoAnyonExchangePhase</code>; <code>intermediateParameter</code> → <code>intermediateStatisticsParameter</code>; <code>classificationBridge</code> → <code>fractionalClassificationBridge</code>; <code>fractionalStatistics</code> → <code>fractionalExchangeStatistics</code>; <code>continuousFamily</code> → <code>continuousChargeFluxCompositeFamily</code></td><td><code>stateTwoAnyonLocalSetup</code>, <code>deriveTwoAnyonSetup</code>, <code>supplyTwoAnyonCalculation</code>, <code>deriveExchangePhase</code>, <code>stateIntermediateParameter</code>, <code>stateClassificationBridge</code>, <code>deriveFractionalStatistics</code>, <code>retainContinuousChargeFluxFamily</code></td></tr>
+          <tr><td>Spin</td><td><code>spinLocalSetup</code> → <code>spinStatisticsLocalSetup</code>; <code>spinSetup</code> → <code>spinStatisticsSetup</code>; <code>spinCalculation</code> → <code>spinStatisticsCalculation</code>; <code>spinResult</code> → <code>generalizedSpinStatistics</code></td><td><code>stateSpinLocalSetup</code>, <code>deriveSpinSetup</code>, <code>supplySpinCalculation</code>, <code>deriveSpinResult</code></td></tr>
+          <tr><td>Relative</td><td><code>relativeLocalData</code> → <code>relativeMotionLocalData</code>; <code>relativeAssessment</code> → <code>relativeMotionAssessment</code>; <code>relativeResult</code> → <code>centrifugalBarrier</code></td><td><code>stateRelativeLocalData</code>, <code>supplyRelativeAssessment</code>, <code>deriveRelativeResult</code></td></tr>
+          <tr><td>Harmonic</td><td><code>harmonicLocalSetup</code> → <code>harmonicWellLocalSetup</code>; <code>harmonicSetup</code> → <code>harmonicWellSetup</code>; <code>harmonicIntermediateParameter</code> → <code>intermediateStatisticsParameter</code>; <code>harmonicCalculation</code> → <code>harmonicSpectrumCalculation</code>; <code>harmonicResult</code> → <code>noncompositeTwoAnyonSpectrum</code></td><td><code>stateHarmonicLocalSetup</code>, <code>deriveHarmonicSetup</code>, <code>stateHarmonicIntermediateParameter</code>, <code>supplyHarmonicCalculation</code>, <code>deriveHarmonicResult</code></td></tr>
+          <tr><td>Winding</td><td><code>windingSetup</code> → <code>windingPathSetup</code>; <code>windingCalculation</code> → <code>windingPathCalculation</code>; <code>windingResult</code> → <code>topologicalWindingPhase</code></td><td><code>deriveWindingSetup</code>, <code>supplyWindingCalculation</code>, <code>deriveWindingResult</code></td></tr>
+          <tr><td>Many anyons</td><td><code>manyLocalSetup</code> → <code>manyAnyonLocalSetup</code>; <code>manySetup</code> → <code>manyAnyonSetup</code>; <code>manyAssessment</code> → <code>manyAnyonConfigurationAssessment</code>; <code>manyResult</code> → <code>unresolvedManyAnyonProblem</code></td><td><code>stateManyAnyonLocalSetup</code>, <code>deriveManyAnyonSetup</code>, <code>supplyManyAnyonAssessment</code>, <code>retainManyAnyonLimitation</code></td></tr>
+        </tbody></table>
+
+        <h3>Primary theorem inventory</h3>
+        <p>Paper-local results are <code>singular_gauge_boundary_condition_shifts_one_anyon_angular_momentum</code>, <code>one_anyon_result_and_two_anyon_local_setup_yield_two_anyon_setup</code>, <code>two_anyon_boundary_conditions_identify_exchange_phase</code>, <code>intermediate_charge_flux_parameter_yields_fractional_statistics</code>, <code>fractional_statistics_result_retains_endpoint_classification</code>, <code>fractional_statistics_result_retains_continuous_interpolation</code>, <code>fractional_statistics_result_retains_physical_charge_flux_family</code>, <code>source_charge_flux_family_has_continuous_exchange_phase</code>, <code>source_charge_flux_family_recovers_bose_and_fermi_exchange_phases</code>, <code>source_charge_flux_family_varies_product_between_statistics_endpoints</code>, <code>exchange_phase_and_spin_local_setup_yield_spin_setup</code>, <code>generalized_spin_statistics_matches_exchange_phase</code>, <code>shifted_relative_angular_momentum_produces_centrifugal_barrier</code>, <code>exchange_phase_and_harmonic_local_setup_yield_harmonic_setup</code>, <code>harmonic_well_two_anyon_levels_are_not_simple_one_anyon_combinations</code>, <code>exchange_phase_yields_winding_path_setup</code>, <code>winding_number_controls_two_anyon_path_phase</code>, <code>fractional_statistics_and_many_anyon_local_setup_yield_many_anyon_setup</code>, and <code>many_anyon_configuration_space_remains_unsolved</code>.</p>
+
+        <p>The finite countermodel <code>endpoint_intermediate_and_fractional_phase_do_not_supply_continuous_interpolation</code> prevents endpoint labels from standing in for continuity. The inhabited witness <code>source_charge_flux_interpolation_family_is_inhabited</code> supplies the correct full source family. Independent countermodels <code>three_physical_charge_flux_composites_do_not_supply_the_full_family</code>, <code>continuous_phase_formulas_do_not_realize_charge_flux_composites</code>, <code>fixed_charge_flux_product_does_not_interpolate_between_statistics</code>, <code>charge_flux_and_two_exchange_relation_do_not_fix_source_phases</code>, and <code>differing_from_bose_and_fermi_endpoints_does_not_make_delta_intermediate</code> separately reject finite sampling, unrealized mathematical phases, a globally fixed charge–flux product, incorrect source exchange laws, and parameters outside the strict intermediate interval. <code>complete_charge_flux_family_does_not_solve_many_anyon_dynamics</code> preserves the paper's original many-body limitation even after establishing the full two-body family.</p>
+
+        <p>Shared semantics and grounding are <code>planar_exchange_statistics_model_retains_paper_semantics</code>, <code>two_anyon_setup_realizes_shared_selected_exchange_setup</code>, <code>two_anyon_inputs_make_shared_planar_exchange_route_applicable</code>, <code>two_anyon_route_realizes_shared_planar_exchange_statistics</code>, <code>two_anyon_route_realizes_structural_planar_exchange_statistics_explanation</code>, <code>two_anyon_route_exhibits_nonvacuous_shared_planar_exchange_statistics</code>, <code>singular_gauge_inputs_make_shared_planar_exchange_route_applicable</code>, <code>singular_gauge_inputs_realize_source_structural_planar_exchange_statistics_explanation</code>, <code>two_anyon_exchange_model_inputs_establish_theory_model_grounding</code>, <code>two_anyon_route_establishes_theory_model_grounded_exchange_statistics</code>, and <code>grounded_two_anyon_exchange_transfers_every_shared_claim</code>. The narrow projections are <code>two_anyon_phase_calculation_supplies_singular_gauge_exchange_calculation</code> and <code>fractional_statistics_bridge_supplies_singular_gauge_classification</code>.</p>
+
+        <h3>Source-map and route-coverage inventory</h3>
+        <p>Source-map audits are <code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>two_anyon_route_exposes_physical_charge_flux_family</code>, <code>early_source_contracts_and_local_data_are_independent_hypotheses</code>, <code>late_source_contracts_and_local_data_are_independent_hypotheses</code>, <code>early_result_steps_apply_exact_semantic_inputs</code>, <code>late_result_steps_apply_exact_semantic_inputs</code>, and <code>source_map_is_well_formed</code>.</p>
+
+        <p>Semantic coverage consists of <code>every_source_claim_has_semantics</code>, <code>one_anyon_angular_momentum_route_is_semantically_realized</code>, <code>two_anyon_exchange_route_is_semantically_realized</code>, <code>generalized_spin_statistics_route_is_semantically_realized</code>, <code>relative_motion_route_is_semantically_realized</code>, <code>harmonic_well_route_is_semantically_realized</code>, <code>winding_paths_route_is_semantically_realized</code>, <code>many_anyon_scope_route_is_semantically_realized</code>, and <code>route_semantic_realization_is_exhaustive</code>.</p>
+
+        <h3>Lean-encoded bibliographic record</h3><p>F. Wilczek, <em>Quantum Mechanics of Fractional-Spin Particles</em>, <em>Physical Review Letters</em> 49 (1982), 957–959.</p>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (42)</h3><p class="identifier-run"><code>singular_gauge_boundary_condition_shifts_one_anyon_angular_momentum</code>, <code>one_anyon_result_and_two_anyon_local_setup_yield_two_anyon_setup</code>, <code>two_anyon_boundary_conditions_identify_exchange_phase</code>, <code>two_anyon_phase_calculation_supplies_singular_gauge_exchange_calculation</code>, <code>source_charge_flux_family_has_continuous_exchange_phase</code>, <code>source_charge_flux_family_recovers_bose_and_fermi_exchange_phases</code>, <code>source_charge_flux_family_varies_product_between_statistics_endpoints</code>, <code>intermediate_charge_flux_parameter_yields_fractional_statistics</code>, <code>fractional_statistics_bridge_supplies_singular_gauge_classification</code>, <code>fractional_statistics_result_retains_endpoint_classification</code>, <code>fractional_statistics_result_retains_continuous_interpolation</code>, <code>fractional_statistics_result_retains_physical_charge_flux_family</code>, <code>planar_exchange_statistics_model_retains_paper_semantics</code>, <code>two_anyon_setup_realizes_shared_selected_exchange_setup</code>, <code>two_anyon_inputs_make_shared_planar_exchange_route_applicable</code>, <code>two_anyon_route_realizes_shared_planar_exchange_statistics</code>, <code>singular_gauge_inputs_make_shared_planar_exchange_route_applicable</code>, <code>two_anyon_route_exhibits_nonvacuous_shared_planar_exchange_statistics</code>, <code>two_anyon_route_realizes_structural_planar_exchange_statistics_explanation</code>, <code>singular_gauge_inputs_realize_source_structural_planar_exchange_statistics_explanation</code>, <code>two_anyon_exchange_model_inputs_establish_theory_model_grounding</code>, <code>two_anyon_route_establishes_theory_model_grounded_exchange_statistics</code>, <code>grounded_two_anyon_exchange_transfers_every_shared_claim</code>, <code>exchange_phase_and_spin_local_setup_yield_spin_setup</code>, <code>generalized_spin_statistics_matches_exchange_phase</code>, <code>shifted_relative_angular_momentum_produces_centrifugal_barrier</code>, <code>exchange_phase_and_harmonic_local_setup_yield_harmonic_setup</code>, <code>harmonic_well_two_anyon_levels_are_not_simple_one_anyon_combinations</code>, <code>exchange_phase_yields_winding_path_setup</code>, <code>winding_number_controls_two_anyon_path_phase</code>, <code>fractional_statistics_and_many_anyon_local_setup_yield_many_anyon_setup</code>, <code>many_anyon_configuration_space_remains_unsolved</code>, <code>endpoint_intermediate_and_fractional_phase_do_not_supply_continuous_interpolation</code>, <code>source_charge_flux_interpolation_family_is_inhabited</code>, <code>three_physical_charge_flux_composites_do_not_supply_the_full_family</code>, <code>continuous_phase_formulas_do_not_realize_charge_flux_composites</code>, <code>fixed_charge_flux_product_does_not_interpolate_between_statistics</code>, <code>charge_flux_and_two_exchange_relation_do_not_fix_source_phases</code>, <code>differing_from_bose_and_fermi_endpoints_does_not_make_delta_intermediate</code>, <code>full_winding_phase_does_not_supply_the_exchange_boundary_condition</code>, <code>two_anyon_spectrum_does_not_solve_many_anyon_statistical_mechanics</code>, <code>complete_charge_flux_family_does_not_solve_many_anyon_dynamics</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (9)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>one_anyon_angular_momentum_route_is_semantically_realized</code>, <code>two_anyon_exchange_route_is_semantically_realized</code>, <code>generalized_spin_statistics_route_is_semantically_realized</code>, <code>relative_motion_route_is_semantically_realized</code>, <code>harmonic_well_route_is_semantically_realized</code>, <code>winding_paths_route_is_semantically_realized</code>, <code>many_anyon_scope_route_is_semantically_realized</code>, <code>route_semantic_realization_is_exhaustive</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (10)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>two_anyon_route_exposes_physical_charge_flux_family</code>, <code>early_source_contracts_and_local_data_are_independent_hypotheses</code>, <code>late_source_contracts_and_local_data_are_independent_hypotheses</code>, <code>early_result_steps_apply_exact_semantic_inputs</code>, <code>late_result_steps_apply_exact_semantic_inputs</code>, <code>source_map_is_well_formed</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (29)</h3><p class="identifier-run"><code>oneAnyonSetup</code>, <code>oneAnyonGaugeCalculation</code>, <code>shiftedOneAnyonAngularMomentum</code>, <code>twoAnyonLocalSetup</code>, <code>twoAnyonExchangeSetup</code>, <code>twoAnyonPhaseCalculation</code>, <code>twoAnyonExchangePhase</code>, <code>intermediateStatisticsParameter</code>, <code>fractionalClassificationBridge</code>, <code>fractionalExchangeStatistics</code>, <code>continuousChargeFluxCompositeFamily</code>, <code>spinStatisticsLocalSetup</code>, <code>spinStatisticsSetup</code>, <code>spinStatisticsCalculation</code>, <code>generalizedSpinStatistics</code>, <code>relativeMotionLocalData</code>, <code>relativeMotionAssessment</code>, <code>centrifugalBarrier</code>, <code>harmonicWellLocalSetup</code>, <code>harmonicWellSetup</code>, <code>harmonicSpectrumCalculation</code>, <code>noncompositeTwoAnyonSpectrum</code>, <code>windingPathSetup</code>, <code>windingPathCalculation</code>, <code>topologicalWindingPhase</code>, <code>manyAnyonLocalSetup</code>, <code>manyAnyonSetup</code>, <code>manyAnyonConfigurationAssessment</code>, <code>unresolvedManyAnyonProblem</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (30)</h3><p class="identifier-run"><code>oneSetup</code>, <code>oneCalculation</code>, <code>oneResult</code>, <code>twoLocalSetup</code>, <code>twoSetup</code>, <code>twoCalculation</code>, <code>exchangePhase</code>, <code>intermediateParameter</code>, <code>classificationBridge</code>, <code>fractionalStatistics</code>, <code>continuousFamily</code>, <code>spinLocalSetup</code>, <code>spinSetup</code>, <code>spinCalculation</code>, <code>spinResult</code>, <code>relativeLocalData</code>, <code>relativeAssessment</code>, <code>relativeResult</code>, <code>harmonicLocalSetup</code>, <code>harmonicSetup</code>, <code>harmonicIntermediateParameter</code>, <code>harmonicCalculation</code>, <code>harmonicResult</code>, <code>windingSetup</code>, <code>windingCalculation</code>, <code>windingResult</code>, <code>manyLocalSetup</code>, <code>manySetup</code>, <code>manyAssessment</code>, <code>manyResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (30)</h3><p class="identifier-run"><code>stateOneAnyonSetup</code>, <code>supplyOneAnyonCalculation</code>, <code>deriveOneAnyonResult</code>, <code>stateTwoAnyonLocalSetup</code>, <code>deriveTwoAnyonSetup</code>, <code>supplyTwoAnyonCalculation</code>, <code>deriveExchangePhase</code>, <code>stateIntermediateParameter</code>, <code>stateClassificationBridge</code>, <code>deriveFractionalStatistics</code>, <code>retainContinuousChargeFluxFamily</code>, <code>stateSpinLocalSetup</code>, <code>deriveSpinSetup</code>, <code>supplySpinCalculation</code>, <code>deriveSpinResult</code>, <code>stateRelativeLocalData</code>, <code>supplyRelativeAssessment</code>, <code>deriveRelativeResult</code>, <code>stateHarmonicLocalSetup</code>, <code>deriveHarmonicSetup</code>, <code>stateHarmonicIntermediateParameter</code>, <code>supplyHarmonicCalculation</code>, <code>deriveHarmonicResult</code>, <code>deriveWindingSetup</code>, <code>supplyWindingCalculation</code>, <code>deriveWindingResult</code>, <code>stateManyAnyonLocalSetup</code>, <code>deriveManyAnyonSetup</code>, <code>supplyManyAnyonAssessment</code>, <code>retainManyAnyonLimitation</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (7)</h3><p class="identifier-run"><code>oneAnyonAngularMomentum</code>, <code>twoAnyonExchange</code>, <code>generalizedSpinStatistics</code>, <code>relativeMotion</code>, <code>harmonicWell</code>, <code>windingPaths</code>, <code>manyAnyonScope</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (7)</h3><p class="identifier-run"><code>singularGaugeAngularMomentum</code>, <code>planarExchangeStatistics</code>, <code>spinStatisticsInterpretation</code>, <code>relativeMotionConsequence</code>, <code>oscillatorSpectrum</code>, <code>pathTopologyInterpretation</code>, <code>unresolvedGeneralization</code></p></div>
+      </section>
+    </section>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="oneAnyonAngularMomentum">
+        <h3 data-route-field="identifier"><code>oneAnyonAngularMomentum</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>singularGaugeAngularMomentum</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateOneAnyonSetup</code>, <code>supplyOneAnyonCalculation</code>, <code>deriveOneAnyonResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>oneResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="twoAnyonExchange">
+        <h3 data-route-field="identifier"><code>twoAnyonExchange</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>planarExchangeStatistics</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>oneAnyonAngularMomentum</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateTwoAnyonLocalSetup</code>, <code>deriveTwoAnyonSetup</code>, <code>supplyTwoAnyonCalculation</code>, <code>deriveExchangePhase</code>, <code>stateIntermediateParameter</code>, <code>stateClassificationBridge</code>, <code>deriveFractionalStatistics</code>, <code>retainContinuousChargeFluxFamily</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>exchangePhase</code>, <code>fractionalStatistics</code>, <code>continuousFamily</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="generalizedSpinStatistics">
+        <h3 data-route-field="identifier"><code>generalizedSpinStatistics</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>spinStatisticsInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>twoAnyonExchange</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSpinLocalSetup</code>, <code>deriveSpinSetup</code>, <code>supplySpinCalculation</code>, <code>deriveSpinResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>spinResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="relativeMotion">
+        <h3 data-route-field="identifier"><code>relativeMotion</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>relativeMotionConsequence</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>twoAnyonExchange</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRelativeLocalData</code>, <code>supplyRelativeAssessment</code>, <code>deriveRelativeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>relativeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="harmonicWell">
+        <h3 data-route-field="identifier"><code>harmonicWell</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>oscillatorSpectrum</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>twoAnyonExchange</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateHarmonicLocalSetup</code>, <code>deriveHarmonicSetup</code>, <code>stateHarmonicIntermediateParameter</code>, <code>supplyHarmonicCalculation</code>, <code>deriveHarmonicResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>harmonicResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="windingPaths">
+        <h3 data-route-field="identifier"><code>windingPaths</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>pathTopologyInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>twoAnyonExchange</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>deriveWindingSetup</code>, <code>supplyWindingCalculation</code>, <code>deriveWindingResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>windingResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="manyAnyonScope">
+        <h3 data-route-field="identifier"><code>manyAnyonScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>unresolvedGeneralization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>twoAnyonExchange</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateManyAnyonLocalSetup</code>, <code>deriveManyAnyonSetup</code>, <code>supplyManyAnyonAssessment</code>, <code>retainManyAnyonLimitation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>manyResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving seven routes, thirty claims and sourced steps, the singular-gauge shift, two-anyon exchange phase, endpoint classification, physically realized charge–flux interpolation, derived continuity, generalized spin–statistics, relative barrier, oscillator levels, winding interpretation, open many-anyon problem, and shared theory–world grounding.<div class="footer-files"><a href="../../PhysicsLogic/Papers/WilczekFractionalSpin1982.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/WilczekFractionalSpin1982/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/WilczekFractionalSpin1982/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-one","label":"Result: one-anyon shift","terms":["one-anyon gauge shift","singular gauge transformation","anomalous angular momentum","twisted boundary condition"]},
+      {"target":"concept-exchange","label":"Result: exchange phase","terms":["two-anyon exchange phase","full relative winding","single exchange phase"]},
+      {"target":"concept-fractional","label":"Result: fractional statistics","terms":["fractional statistics","anyonic statistics","Bose and Fermi endpoints","intermediate exchange phase","continuous interpolation"]},
+      {"target":"concept-spin","label":"Result: spin–statistics","terms":["generalized spin–statistics","composite spin","intrinsic spin"]},
+      {"target":"concept-relative","label":"Consequence: relative barrier","terms":["relative-motion barrier","centrifugal barrier","relative angular momentum"]},
+      {"target":"concept-oscillator","label":"Calculation: harmonic spectrum","terms":["harmonic-well spectrum","relative oscillator","pair spectrum"]},
+      {"target":"concept-winding","label":"Interpretation: winding phase","terms":["winding-path phase","topological interaction","extended states","relative winding"]},
+      {"target":"concept-many","label":"Open: many anyons","terms":["open many-anyon problem","universal cover","many-anyon statistical mechanics"]},
+      {"target":"concept-shared","label":"Framework: planar exchange","terms":["shared planar-exchange semantics","shared planar-exchange model"]},
+      {"target":"concept-grounding","label":"Framework: grounding","terms":["theory–world grounding","selected planar composite pair"]},
+      {"target":"eq-one","label":"Equation 1: angular shift","terms":["Delta = q Phi","integer plus Delta"]},
+      {"target":"eq-exchange","label":"Equation 2: winding and exchange","terms":["two exchanges","full-winding phase"]},
+      {"target":"eq-statistics","label":"Equation 3: endpoint classification","terms":["Delta = 0","Delta = 1/2"]},
+      {"target":"eq-spin","label":"Equation 4: spin–statistics","terms":["exchange phase agrees","fermionic underlying fields"]},
+      {"target":"eq-relative","label":"Equation 5: relative motion","terms":["2m + 2 Delta","nonzero anomalous"]},
+      {"target":"eq-oscillator","label":"Equation 6: oscillator branches","terms":["center-of-mass ground","relative branches"]},
+      {"target":"eq-winding","label":"Equation 7: winding interpretation","terms":["amplitude phase","non-2-pi-periodic"]},
+      {"target":"eq-many","label":"Equation 8: many-particle scope","terms":["coincidence-free configurations","permutations"]},
+      {"target":"eq-shared","label":"Equation 9: shared route","terms":["established planar exchange statistics"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

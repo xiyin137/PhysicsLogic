@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Kibble's 1976 cosmic-domain and defect paper.">
+  <title>Topology of Cosmic Domains and Strings — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 093</span></div>
+      <p class="kicker">Formal reconstruction · Finite-temperature symmetry breaking, random protodomains, homotopy obstructions, initial defect estimates, evolution, and open cosmological scope</p>
+      <h1>Topology of Cosmic Domains and Strings</h1>
+      <p class="subtitle">How a cooling universe acquires a nonequilibrium domain structure, how disconnected components, loops, and surfaces obstruct ordered interpolation, and why initial formation does not settle later abundance or cosmological effectiveness</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> T. W. B. Kibble</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Kibble1976</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">A hot big-bang universe cools through a transition that restores a symmetry group above the critical temperature and breaks it to an isotropy subgroup below, giving a vacuum manifold represented as the coset G/H. With no preferred vacuum, random uncorrelated choices in sufficiently separated regions and a supplied correlation-scale calculation support an expectation of nonequilibrium protodomains, even though the true ground state is uniform. Given that domain assignment, disconnected vacuum components can obstruct interpolation across a two-domain boundary and trap a wall; a selected noncontractible loop around a three-domain edge can trap a string; and a selected noncontractible surface around a four-domain vertex can trap a monopole. Nontrivial homotopy alone is insufficient without the selected collective configuration. The one-in-four string and one-in-eight monopole estimates additionally require separate circular and two-sphere examples, independent choices, and shortest-path interpolation. Wall and string evolution is assessed separately. Present monopole density, a detailed effective string mechanism, and the physical relevance of a possible global π<sub>3</sub> invariant remain unresolved.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">9 routes · 21 semantic claims · 21 sourced steps · 1 independent root · 1 expectation-qualified protodomain route · 3 sibling topological formation routes · 1 controlled initial-production estimate · 1 imported-and-expected evolution assessment · 1 open scope route · 1 complete scoped synthesis as main conclusion · 1 monopole-based shared causal-defect model · 15 formal countermodels</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The construction starts from a finite-temperature symmetry-breaking setup in an expanding universe. Above the selected critical temperature the full symmetry is restored; below it the symmetry is broken to a subgroup, and the ordered phase takes values in a degenerate vacuum manifold. A supplied formation calculation combines the absence of a preferred vacuum, random local selection, separation and lack of correlation between distinct domains, and a calculated correlation scale. The result is explicitly expectational: an initial nonequilibrium protodomain structure is anticipated, while the true ground state remains spatially uniform.</p>
+        <p>Topology acts only after those local assignments and collective cell configurations are present. Across a two-domain boundary, distinct connected components block a smooth ordered interpolation and trap a wall. Around a three-domain edge, a noncontractible loop blocks extension and traps a string. Around a four-domain vertex, a noncontractible surface blocks extension and traps a monopole. Each route also retains its unobstructed comparison: a continuous path smooths the wall boundary, a null-homotopic loop permits three-domain fusion, and a contractible surface permits four-domain fusion.</p>
+        <p>Formation, production rate, and survival are not identified. The initial numerical estimates use additional controlled assumptions. The evolution assessment imports dynamical inputs and retains author expectations about wall exclusion and possible early string effects. The final scope explicitly leaves monopole annihilation, detailed string effectiveness, and global π<sub>3</sub> relevance open. A shared framework extracts the monopole route as a causal sequence from independent domains through collective assembly and topological obstruction to a trapped defect. Its output-led established statement stores exact selection with those direct realized facts. Grounding starts instead from a paper-local valid transition and independent protodomains, plus explicit theory, world, and claim-transfer premises.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every physical premise, topological dependency, production qualifier, evolution claim, and open question below comes only from <code>Kibble1976.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The printed equation-(7) correlation-length relation remains a value-level proposition. The one-quarter and one-eighth initial fractions are evaluated normalized sums over actual three-domain and four-domain orientation configurations, supported by explicit unit-circle and unit-sphere simplex examples. Their independence, unbiasedness, and continuum shortest-path geometric reduction remain separate assumptions; the original paper does not prove that reduction. Finite-temperature theory, homotopy tests, defect solutions, network evolution, annihilation, and gravitational bounds remain proposition-valued inputs. The edition does not turn topology alone into formation, an initial estimate into present density, or a possible early effect into a demonstrated mechanism.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#transition">2 · Transition and domains</a><a href="#walls">3 · Walls</a><a href="#strings">4 · Strings</a><a href="#monopoles">5 · Monopoles</a><a href="#production">6 · Initial estimates</a><a href="#evolution">7 · Evolution</a><a href="#scope">8 · Open scope</a><a href="#shared">9 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Thermal history supplies domains; topology tests particular assemblies</h2></div>
+        <p class="lead dropcap">Symmetry breaking is the sole independent root. It feeds protodomain formation. Walls, strings, and monopoles then branch as three different obstruction problems. Production estimates consume string and monopole formation; evolution consumes wall and string formation; scope consumes both later assessments; and the final route packages the entire closure without removing any qualification.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>Thermal symmetry breaking</strong><span>hot expanding universe · critical temperature · G restored above · G broken to H below · vacuum manifold G/H</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ random local selection + correlation-scale calculation</div>
+          <div class="route-node entropy"><strong>Nonequilibrium protodomains</strong><span>at least two domains · sufficiently separated · uncorrelated vacuum choices · initial size set by correlation scale</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ three collective obstruction tests</div>
+          <div class="route-independent"><div class="route-node mode"><strong>Boundary</strong><span>π<sub>0</sub> obstruction → wall</span></div><div class="route-node extension"><strong>Edge</strong><span>π<sub>1</sub> loop obstruction → string</span></div><div class="route-node primary"><strong>Vertex</strong><span>π<sub>2</sub> surface obstruction → monopole</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ added statistical assumptions and separate evolution inputs</div>
+          <div class="route-node warning"><strong>Qualified cosmological assessment</strong><span>initial rates · wall/string evolution · unresolved monopole density, string mechanism, and π<sub>3</sub> relevance</span></div>
+          <figcaption id="route-caption">Figure 1. Nine routes. The main conclusion is the complete scoped assessment, not defect formation from homotopy groups alone.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Hot universe to symmetry-breaking setup</td><td><span class="status principle">physical principles</span></td><td>Thermal history, phases, group breaking, and vacuum coset are explicit premises.</td></tr>
+          <tr><td>Symmetry breaking to protodomains</td><td><span class="status expectation">paper calculation + author expectation</span></td><td>Random local choices and the nonequilibrium structure are not deduced from symmetry breaking alone.</td></tr>
+          <tr><td>Selected domain assembly to trapped defect</td><td><span class="status paper-derivation">topological calculation</span></td><td>Each result requires a concrete boundary, loop, or surface and its noncontractibility.</td></tr>
+          <tr><td>Formation to one-in-four / one-in-eight rates</td><td><span class="status approximation">controlled approximation</span></td><td>Uncorrelated choices, shortest-path interpolation, and special vacuum manifolds are additional assumptions.</td></tr>
+          <tr><td>Wall and string formation to evolution</td><td><span class="status expectation">imported dynamics + author expectation</span></td><td>Tension, damping, gravity, and network-scale inputs are separate from topology.</td></tr>
+          <tr><td>Present density, detailed mechanism, and π<sub>3</sub></td><td><span class="status open">open obligations</span></td><td>The final result records non-establishment rather than silently resolving these questions.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="transition">
+        <div class="section-head"><span class="section-number">02</span><h2>Cooling through the critical temperature creates a vacuum-choice problem</h2></div>
+        <p class="lead">The selected description is a hot big-bang cosmos that expands and cools through one critical temperature. The normal phase above the transition restores the symmetry group G. The ordered phase below breaks G to an isotropy subgroup H, and its order parameter takes values in the vacuum manifold G/H.</p>
+
+        <div class="equation" id="eq-transition">
+          temperature above critical: symmetry G restored,
+          <br>
+          temperature below critical: G broken to H,
+          <br>
+          ordered-phase vacuum manifold = G/H.
+          <span class="condition">finite-temperature symmetry-breaking setup in the formation regime</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>No vacuum value is preferred. The protodomain calculation selects a family containing at least two distinct regions. Every member belongs to the transition and receives a local vacuum value from random fluctuations. Distinct members are sufficiently separated and their choices are uncorrelated. The selected correlation scale is tied to Kibble's printed equation (7), <code>ξ⁻¹ = m<sub>s</sub> = g|⟨φ⟩|</code>, before it fixes the initial domain size.</p>
+
+        <div class="equation" id="eq-protodomains">
+          ξ⁻¹ = m<sub>s</sub> = g |⟨φ⟩|,<br>
+          no preferred vacuum
+          + random, separated, uncorrelated local choices
+          + correlation-scale calculation
+          <br>
+          → expected initial protodomain structure,
+          <br>
+          nonequilibrium even though the true ground state is uniform.
+          <span class="condition">the structure-formation conclusion retains author-expectation status</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Nonequilibrium protodomain formation</span><span class="status expectation">calculated scale + expected random structure</span></div><p>The checked theorem returns every independence condition, the equation-(7) correlation relation, the initial-size relation, formation of the domain structure, uniformity of the true ground state, and nonequilibrium status.</p><span class="source-anchor"><code>finite_temperature_symmetry_breaking_establishes_vacuum_manifold_setup</code> · <code>independent_random_vacuum_choices_form_nonequilibrium_protodomains</code> · <code>established_protodomain_formation_retains_original_correlation_length_formula</code> · journal pp. 1387–1391</span></div>
+      </section>
+
+      <section id="walls">
+        <div class="section-head"><span class="section-number">03</span><h2>Disconnected vacuum components obstruct a two-domain interpolation</h2></div>
+        <p class="lead">Choose two protodomains meeting on a boundary. If a continuous path in the vacuum manifold connects their values, the ordered phase can interpolate smoothly across that boundary. The defect route instead chooses values in distinct connected components and assumes nontrivial π<sub>0</sub>.</p>
+
+        <div class="equation" id="eq-wall">
+          continuous connecting path → smooth ordered boundary,
+          <br>
+          nontrivial π<sub>0</sub> + values in distinct components
+          → no smooth ordered interpolation
+          → normal phase trapped on the boundary → domain wall.
+          <span class="condition">a topological obstruction applied to a selected two-domain boundary</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Wall obstruction</span><span class="status paper-derivation">protodomains + selected boundary + topology</span></div><p>Separate theorems retain both sides: a continuous path smooths the boundary, while disconnected components trap the normal phase and establish a wall.</p><span class="source-anchor"><code>continuous_path_smooths_two_domain_boundary</code> · <code>disconnected_vacuum_components_trap_domain_wall</code> · journal pp. 1391–1392</span></div>
+      </section>
+
+      <section id="strings">
+        <div class="section-head"><span class="section-number">04</span><h2>A selected noncontractible loop around a three-domain edge traps a string</h2></div>
+        <p class="lead">When three domains meet along an edge, interpolation between their values traces a closed loop in the vacuum manifold. If that selected loop is null-homotopic, the ordered phase extends across the edge. String formation requires more: nontrivial π<sub>1</sub> and a selected loop that is actually noncontractible.</p>
+
+        <div class="equation" id="eq-string">
+          null-homotopic edge loop → ordered phase extends across the edge,
+          <br>
+          nontrivial π<sub>1</sub> + selected noncontractible edge loop
+          → no ordered extension
+          → normal phase trapped along the edge → cosmic string.
+          <span class="condition">nontrivial π₁ alone does not select the required loop</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>String obstruction</span><span class="status paper-derivation">three-domain assembly + loop calculation</span></div><p>The route certifies the meeting domains, interpolating loop, homotopy class, failed extension, trapped normal phase, and string interpretation.</p><span class="source-anchor"><code>null_homotopic_loop_allows_three_domain_fusion</code> · <code>noncontractible_loop_traps_cosmic_string</code> · journal pp. 1392–1393</span></div>
+      </section>
+
+      <section id="monopoles">
+        <div class="section-head"><span class="section-number">05</span><h2>A selected noncontractible surface around a four-domain vertex traps a monopole</h2></div>
+        <p class="lead">At a vertex where four domains meet, their assigned order-parameter values trace a closed curvilinear tetrahedral surface in the vacuum manifold. Contractibility permits the ordered phase to extend through the vertex. Monopole formation requires nontrivial π<sub>2</sub>, the collective four-domain assembly, and a noncontractible selected surface.</p>
+
+        <div class="equation" id="eq-monopole">
+          contractible vertex surface → ordered phase extends through the vertex,
+          <br>
+          nontrivial π<sub>2</sub> + four-domain vertex + selected noncontractible surface
+          → no ordered extension
+          → localized normal phase trapped at the vertex → monopole.
+          <span class="condition">nontrivial π₂ without the collective vertex does not form the selected defect</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Monopole obstruction</span><span class="status paper-derivation">four-domain assembly + surface calculation</span></div><p>The paired theorems certify extension for a contractible surface and defect formation for the selected noncontractible one.</p><span class="source-anchor"><code>contractible_surface_allows_four_domain_fusion</code> · <code>noncontractible_surface_traps_monopole</code> · journal p. 1393</span></div>
+      </section>
+
+      <section id="production">
+        <div class="section-head"><span class="section-number">06</span><h2>The numerical production estimates need extra geometry and statistics</h2></div>
+        <p class="lead">The estimate route does not reuse the generic domain family without qualification. It selects a circular vacuum manifold for strings and a two-sphere for monopoles, supplies separate independent unbiased protodomain families, and assumes shortest-path interpolation between neighboring domains in each case. The continuum-to-orientation-chamber reduction is an explicit additional physical assumption, not a geometric probability proof silently attributed to the source.</p>
+
+        <div class="equation" id="eq-production">
+          circle vacuum + independent unbiased choices + shortest paths
+          → 2 trapped configurations / 8 three-domain configurations = 1/4,
+          <br>
+          two-sphere vacuum + independent unbiased choices + shortest paths
+          → 2 trapped configurations / 16 four-domain configurations = 1/8.
+          <span class="condition"><code>independent_shortest_path_chambers_compute_original_defect_fractions</code>; controlled initial-production estimates, not universal rates</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>Actual rational vacuum vectors lie on their selected unit circle or sphere. Their signed triangle or tetrahedron coefficients determine whether the origin is enclosed; vectors confined to one semicircle or hemisphere do not trap the corresponding defect. Bias changes the independent fractions to 7/16 and 41/128, perfect correlations give probability 1, and omitting shortest-path obstruction gives probability 0. The same calculation says that annihilation mechanisms determine the later monopole density and explicitly denies that the present density has been calculated.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Qualified initial defect estimates</span><span class="status approximation">special manifolds + uncorrelated shortest-path model</span></div><p>The result retains both initial rates and the unresolved annihilation-to-present-density step.</p><span class="source-anchor"><code>shortest_path_rule_yields_qualified_initial_defect_estimates</code> · journal pp. 1392–1393</span></div>
+      </section>
+
+      <section id="evolution">
+        <div class="section-head"><span class="section-number">07</span><h2>Formation is followed by separate wall and string dynamics</h2></div>
+        <p class="lead">The evolution calculation imports dynamical inputs beyond topology. Wall surface tension controls motion, matter interaction supplies damping, and the wall scale grows. Wall gravity produces background anisotropy; large-scale walls are observationally excluded. A small initial bias can select one phase, and unbiased discrete-symmetry wall models are disfavored.</p>
+
+        <p>Strings have their own evolution: tension and matter interaction control the network and its scale grows. A significant number of directly visible strings is not expected at the later time, while an early network may affect cosmology. The detailed effective mechanism is not established.</p>
+
+        <div class="equation" id="eq-evolution">
+          wall formation + imported tension, damping, growth, and gravity inputs
+          → large-scale wall exclusion + bias-sensitive wall assessment,
+          <br>
+          string formation + imported tension, matter, and growth inputs
+          → few present strings expected + possible early effect,
+          <br>
+          but no detailed string mechanism established.
+          <span class="condition">imported dynamics followed by author-qualified conclusions</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Qualified wall and string evolution</span><span class="status expectation">imported assessment + author expectation</span></div><p>The theorem returns every wall and string evolution component without converting possible early influence into a demonstrated causal mechanism.</p><span class="source-anchor"><code>tension_matter_and_gravity_yield_qualified_wall_string_assessment</code> · journal pp. 1393–1397</span></div>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">08</span><h2>Three questions remain open in the complete assessment</h2></div>
+        <p class="lead">If the lower homotopy groups are trivial and the finite universe is homeomorphic to a three-sphere, a π<sub>3</sub> invariant may characterize the universe. The calculation does not establish its physical relevance. It also repeats that present monopole density is uncalculated and that the detailed string mechanism is absent.</p>
+
+        <div class="equation" id="eq-scope">
+          trivial lower homotopy + finite universe homeomorphic to a three-sphere
+          → π<sub>3</sub> may characterize the universe,
+          <br>
+          physical relevance of π<sub>3</sub>: not established,
+          <br>
+          present monopole density: not calculated,
+          <br>
+          detailed string mechanism: not established.
+          <span class="condition">open obligations retained by the main conclusion</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Complete scoped result</span><span class="status open">all route outputs + unresolved scope</span></div><p>The final synthesis packages symmetry breaking, expected protodomains, all three topological defects, approximate production, evolution, and the open assessment. Its audits preserve expectation, approximation, and open-obligation status.</p><span class="source-anchor"><code>final_scope_retains_annihilation_string_and_pi_three_obligations</code> · <code>independent_routes_establish_complete_kibble_1976_result</code> · <code>complete_result_retains_expectation_approximation_and_open_scope</code></span></div>
+      </section>
+
+      <section id="shared">
+        <div class="section-head"><span class="section-number">09</span><h2>The shared causal-defect model is realized by the monopole route</h2></div>
+        <p class="lead">The reusable model selects the description, transition, independent domain family, local order-parameter assignment, four-domain vertex, interpolating surface, monopole, and formation regime. It interprets the vertex as a collective assembly, noncontractibility as the obstruction, failed extension as the calculation, and trapped normal phase as the defect.</p>
+
+        <div class="equation" id="eq-shared">
+          independent local domains
+          + collective four-domain assembly
+          + noncontractible surface and failed extension
+          + trapped normal phase
+          → shared causal domain-defect formation,
+          <br>
+          explicit theory use + hot-big-bang world representation
+          + theory/world claim bridges
+          → grounded formation and claim-by-claim transfer.
+          <span class="condition">grounding maps a valid selected transition and independent protodomains to the shared setup but does not assume the collective vertex or monopole conclusion</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Grounded shared monopole formation</span><span class="status deduction">paper-local monopole route + explicit interpretation</span></div><p>The shared theorem preserves the full causal order from domain independence through collective assembly and topological obstruction to a localized defect. A source-sensitive theorem executes the original protodomain, four-domain surface, noncontractibility, and topology-calculation inputs directly; grounding itself still stops before the collective vertex or monopole conclusion.</p><span class="source-anchor"><code>established_monopole_formation_exposes_selected_independent_setup</code> · <code>monopole_source_inputs_make_shared_defect_formation_applicable</code> · <code>kibble_source_inputs_realize_source_structural_defect_formation_explanation</code> · <code>monopole_route_realizes_shared_causal_domain_defect_formation</code> · <code>monopole_route_exhibits_nonvacuous_shared_causal_domain_defect_formation</code> · <code>monopole_route_realizes_structural_defect_formation_explanation</code> · <code>monopole_route_establishes_grounded_shared_defect_formation</code> · <code>grounded_kibble_defect_formation_transfers_every_shared_claim</code></span></div>
+      </section>
+
+      <section id="selected-state-scope">
+        <h2>Selected-State Scope</h2>
+        <p>Selected states belong to the low-temperature vacuum family. Free-energy selection of equilibrium values and the later formation of local domains remain distinct.</p>
+        <p>The neutral adapter has no physical-classification field and makes no unconditional claim of nonphysical transformation. A full selected-family action, the vacuum-orbit bridge, and the thermal approximation remain separate source inputs.</p>
+        <p class="source-anchor"><code>the_cosmological_vacuum_orbit_retains_law_specific_state_selection</code></p>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-vacuum" data-concept-definition><h3>Vacuum manifold G/H</h3><p>The degenerate ordered-phase values after symmetry group G breaks to isotropy subgroup H.</p><span class="source-anchor"><code>SymmetryBreakingSetup</code></span></article>
+          <article class="concept-entry" id="concept-protodomain" data-concept-definition><h3>Independent protodomains</h3><p>A nontrivial family of transition domains with random local vacuum assignments and uncorrelated choices in distinct sufficiently separated regions.</p><span class="source-anchor"><code>IndependentProtodomainFamilyAt</code></span></article>
+          <article class="concept-entry" id="concept-correlation" data-concept-definition><h3>Correlation scale</h3><p>The calculated formation scale that sets the initial size of the protodomain structure.</p><span class="source-anchor"><code>EstablishedProtodomainFormation</code></span></article>
+          <article class="concept-entry" id="concept-wall" data-concept-definition><h3>Domain wall</h3><p>Normal phase trapped on a two-domain boundary by disconnected vacuum components.</p><span class="source-anchor"><code>EstablishedWallFormation</code></span></article>
+          <article class="concept-entry" id="concept-string" data-concept-definition><h3>Cosmic string</h3><p>Normal phase trapped along a three-domain edge by a selected noncontractible loop.</p><span class="source-anchor"><code>EstablishedStringFormation</code></span></article>
+          <article class="concept-entry" id="concept-monopole" data-concept-definition><h3>Monopole</h3><p>A localized normal region trapped at a four-domain vertex by a selected noncontractible surface.</p><span class="source-anchor"><code>EstablishedMonopoleFormation</code></span></article>
+          <article class="concept-entry" id="concept-shortest" data-concept-definition><h3>Shortest-path estimate</h3><p>The controlled rule, together with special manifolds and independent domain families, used for the initial one-in-four and one-in-eight rates.</p><span class="source-anchor"><code>ProductionEstimateAssumptions</code></span></article>
+          <article class="concept-entry" id="concept-evolution" data-concept-definition><h3>Defect evolution</h3><p>The separate tension, matter, damping, gravity, growth, and network assessment applied after wall and string formation.</p><span class="source-anchor"><code>EstablishedEvolutionAssessment</code></span></article>
+          <article class="concept-entry" id="concept-density" data-concept-definition><h3>Present monopole density</h3><p>An annihilation-dependent quantity explicitly not calculated by the initial production estimate.</p><span class="source-anchor"><code>EstablishedProductionEstimates</code></span></article>
+          <article class="concept-entry" id="concept-pi3" data-concept-definition><h3>Possible global π<sub>3</sub> invariant</h3><p>A conditional global characterization whose physical relevance remains unestablished.</p><span class="source-anchor"><code>EstablishedScopeAssessment</code></span></article>
+          <article class="concept-entry" id="concept-complete" data-concept-definition><h3>Complete scoped result</h3><p>The full conjunction of thermal setup, domains, three defects, initial estimates, evolution, and open obligations.</p><span class="source-anchor"><code>CompleteScopedResult</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared causal defect formation</h3><p>The monopole-based reusable sequence from independent domain choices to collective assembly, obstruction, and defect.</p><span class="source-anchor"><code>toCausalDomainDefectFormationContext</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, non-implications, and provenance</h2></div>
+        <p>The source map declares nine routes, twenty claims, and twenty sourced steps. Coverage gives every atom paper-local semantics and certifies all routes. The complete route directly depends on scope assessment; dependency closure supplies all earlier formation, estimate, and evolution certificates.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependency</th><th>Declared output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Symmetry breaking</td><td>—</td><td>Hot-universe finite-temperature vacuum-manifold setup</td><td><span class="status principle">physical principles</span></td></tr>
+          <tr><td>Protodomain formation</td><td>Symmetry breaking</td><td>Calculated scale and expected nonequilibrium domains</td><td><span class="status expectation">author expectation</span></td></tr>
+          <tr><td>Wall formation</td><td>Protodomains</td><td>π<sub>0</sub> obstruction and trapped wall</td><td><span class="status paper-derivation">boundary topology</span></td></tr>
+          <tr><td>String formation</td><td>Protodomains</td><td>π<sub>1</sub> loop obstruction and trapped string</td><td><span class="status paper-derivation">edge topology</span></td></tr>
+          <tr><td>Monopole formation</td><td>Protodomains</td><td>π<sub>2</sub> surface obstruction and trapped monopole</td><td><span class="status paper-derivation">vertex topology</span></td></tr>
+          <tr><td>Production estimates</td><td>Strings; monopoles</td><td>Qualified initial rates and unresolved present density</td><td><span class="status approximation">controlled assumptions</span></td></tr>
+          <tr><td>Evolution assessment</td><td>Walls; strings</td><td>Qualified wall exclusion and string expectations</td><td><span class="status expectation">imported + expected</span></td></tr>
+          <tr><td>Scope assessment</td><td>Production; evolution</td><td>π<sub>3</sub>, monopole-density, and string-mechanism obligations</td><td><span class="status open">open scope</span></td></tr>
+          <tr><td>Complete scoped result</td><td>Scope assessment</td><td>All-route conjunction</td><td><span class="status deduction">dependency-closed synthesis</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Symmetry breaking · <code>symmetry_breaking_route_is_semantically_realized</code></summary><div>Certifies the complete thermal, group, subgroup, coset, phase, and order-parameter setup.</div></details>
+        <details><summary>Protodomains · <code>protodomain_formation_route_is_semantically_realized</code></summary><div>Consumes symmetry breaking and certifies independent assignments, correlation scale, expected formation, uniform ground state, and nonequilibrium status.</div></details>
+        <details><summary>Walls · <code>wall_formation_route_is_semantically_realized</code></summary><div>Consumes protodomains and certifies both the interpolation comparison and disconnected-component obstruction.</div></details>
+        <details><summary>Strings · <code>string_formation_route_is_semantically_realized</code></summary><div>Consumes protodomains and certifies the selected edge loop, failed extension, trapping, and string interpretation.</div></details>
+        <details><summary>Monopoles · <code>monopole_formation_route_is_semantically_realized</code></summary><div>Consumes protodomains and certifies the collective vertex, selected surface, failed extension, trapping, and monopole interpretation.</div></details>
+        <details><summary>Production estimates · <code>production_estimates_route_is_semantically_realized</code></summary><div>Consumes string and monopole formation while adding all special-manifold, independence, and shortest-path assumptions.</div></details>
+        <details><summary>Evolution · <code>evolution_assessment_route_is_semantically_realized</code></summary><div>Consumes wall and string formation and certifies the imported dynamics and qualified conclusions.</div></details>
+        <details><summary>Scope · <code>scope_assessment_route_is_semantically_realized</code></summary><div>Consumes production and evolution and certifies all three unresolved questions.</div></details>
+        <details><summary>Complete result · <code>complete_scoped_result_route_is_semantically_realized</code></summary><div>Uses dependency closure to certify the exact complete conjunction.</div></details>
+
+        <h3>Source-grounded formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>A named broken phase without its printed thermal potential</td><td>The source finite-temperature equations</td><td><code>named_broken_phase_does_not_supply_printed_thermal_potential</code></td></tr>
+          <tr><td>The scalar thermal contribution without the gauge contribution</td><td>Kibble's complete original effective potential</td><td><code>gauge_blind_potential_does_not_supply_original_gauge_thermal_term</code></td></tr>
+          <tr><td>Degenerate vacua and a nonzero order parameter with only one independently oriented domain</td><td>Protodomain formation</td><td><code>symmetry_breaking_alone_does_not_form_protodomains</code></td></tr>
+          <tr><td>Nontrivial π<sub>1</sub></td><td>A string without a selected noncontractible loop</td><td><code>nontrivial_pi_one_without_selected_noncontractible_loop_does_not_form_string</code></td></tr>
+          <tr><td>Nontrivial π<sub>2</sub></td><td>A monopole without a four-domain collective vertex</td><td><code>nontrivial_pi_two_without_collective_vertex_does_not_form_monopole</code></td></tr>
+          <tr><td>Independent biased circular-vacuum choices and shortest-path geometry</td><td>The unbiased one-quarter string fraction</td><td><code>biased_independent_three_domain_choices_change_string_fraction</code></td></tr>
+          <tr><td>Independent biased spherical-vacuum choices and shortest-path geometry</td><td>The unbiased one-eighth monopole fraction</td><td><code>biased_independent_four_domain_choices_change_monopole_fraction</code></td></tr>
+          <tr><td>Unbiased one-domain marginals with perfectly correlated domain configurations</td><td>The independent one-quarter string fraction</td><td><code>unbiased_correlated_choices_do_not_give_source_string_fraction</code></td></tr>
+          <tr><td>Independent unbiased domains without a shortest-path obstruction</td><td>Any nonzero string-production probability</td><td><code>independent_unbiased_choices_without_shortest_path_form_no_string</code></td></tr>
+          <tr><td>The actual three-domain one-quarter string probability</td><td>The same probability for four-domain monopoles</td><td><code>string_and_monopole_chamber_arities_produce_distinct_fractions</code></td></tr>
+          <tr><td>Two favorable sign configurations before normalization</td><td>Equality of favorable weight and normalized probability</td><td><code>favorable_configuration_weight_is_not_normalized_probability</code></td></tr>
+          <tr><td>Three actual unit-circle vacuum vectors within one semicircle</td><td>An origin-enclosing string obstruction</td><td><code>actual_circle_vacuum_vectors_distinguish_string_obstruction</code></td></tr>
+          <tr><td>Four actual unit-sphere vacuum vectors within one hemisphere</td><td>An origin-enclosing monopole obstruction</td><td><code>actual_sphere_vacuum_vectors_distinguish_monopole_obstruction</code></td></tr>
+          <tr><td>The same one-in-eight initial monopole estimate with either zero or complete annihilation</td><td>A unique present density</td><td><code>initial_monopole_estimate_does_not_determine_present_density</code></td></tr>
+          <tr><td>A nonempty, tension-bearing string network with matter interaction</td><td>An analyzed inhomogeneity mechanism</td><td><code>possible_early_string_effect_does_not_establish_its_mechanism</code></td></tr>
+        </tbody></table>
+
+        <p>The finite witnesses retain the thermal gauge term, correlation scale, independent-domain count, selected loop winding, four-domain vertex, surface charge, actual unit-vacuum vectors, signed simplex coefficients, orientation probabilities, unbiasedness, correlations, shortest-path events, normalization, initial vertex and monopole counts, annihilation history, string tension, and interaction channels. No formation-stage or status-enum truth table replaces these distinctions.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify graph structure. <code>every_source_claim_has_semantics</code> covers all twenty-one claims, and <code>route_semantic_realization_is_exhaustive</code> covers all nine routes. The protodomain and production results retain the equation-(7) formula and explicitly evaluated one-quarter/one-eighth configuration probabilities. <code>protodomain_result_retains_author_expectation_status</code>, <code>production_estimates_retain_controlled_approximation_status</code>, <code>evolution_result_retains_imported_and_expected_status</code>, <code>scope_retains_open_annihilation_and_effectiveness_obligations</code>, and <code>complete_result_retains_expectation_approximation_and_open_scope</code> preserve the essential status distinctions.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>T. W. B. Kibble, <em>Topology of Cosmic Domains and Strings</em>, Journal of Physics A 9 (1976), 1387–1398.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (59)</h3>
+            <p class="identifier-run"><code>equation_five_forces_nonzero_broken_phase_order_parameter</code><span aria-hidden="true"> · </span><code>named_broken_phase_does_not_supply_printed_thermal_potential</code><span aria-hidden="true"> · </span><code>gauge_blind_potential_does_not_supply_original_gauge_thermal_term</code><span aria-hidden="true"> · </span><code>independent_unbiased_shortest_path_ensemble_is_canonical</code><span aria-hidden="true"> · </span><code>unbiased_three_domain_chambers_compute_one_quarter</code><span aria-hidden="true"> · </span><code>unbiased_four_domain_chambers_compute_one_eighth</code><span aria-hidden="true"> · </span><code>biased_independent_three_domain_choices_change_string_fraction</code><span aria-hidden="true"> · </span><code>biased_independent_four_domain_choices_change_monopole_fraction</code><span aria-hidden="true"> · </span><code>unbiased_correlated_choices_do_not_give_source_string_fraction</code><span aria-hidden="true"> · </span><code>independent_unbiased_choices_without_shortest_path_form_no_string</code><span aria-hidden="true"> · </span><code>string_and_monopole_chamber_arities_produce_distinct_fractions</code><span aria-hidden="true"> · </span><code>actual_chamber_counts_distinguish_strings_from_monopoles</code><span aria-hidden="true"> · </span><code>favorable_configuration_weight_is_not_normalized_probability</code><span aria-hidden="true"> · </span><code>actual_circle_vacuum_vectors_distinguish_string_obstruction</code><span aria-hidden="true"> · </span><code>actual_sphere_vacuum_vectors_distinguish_monopole_obstruction</code><span aria-hidden="true"> · </span><code>circle_signed_coefficients_cancel_actual_vacuum_vectors</code><span aria-hidden="true"> · </span><code>sphere_signed_coefficients_cancel_actual_vacuum_vectors</code><span aria-hidden="true"> · </span><code>finite_temperature_formula_forces_nonzero_order_parameter</code><span aria-hidden="true"> · </span><code>finite_temperature_symmetry_breaking_establishes_vacuum_manifold_setup</code><span aria-hidden="true"> · </span><code>symmetry_setup_retains_printed_thermal_potential_formulas</code><span aria-hidden="true"> · </span><code>cosmological_transition_realizes_continuous_vacuum_orbit_breaking</code><span aria-hidden="true"> · </span><code>the_cosmological_vacuum_orbit_retains_law_specific_state_selection</code><span aria-hidden="true"> · </span><code>independent_random_vacuum_choices_form_nonequilibrium_protodomains</code><span aria-hidden="true"> · </span><code>protodomain_formation_calculation_retains_original_correlation_length_formula</code><span aria-hidden="true"> · </span><code>established_protodomain_formation_retains_original_correlation_length_formula</code><span aria-hidden="true"> · </span><code>continuous_path_smooths_two_domain_boundary</code><span aria-hidden="true"> · </span><code>disconnected_vacuum_components_trap_domain_wall</code><span aria-hidden="true"> · </span><code>null_homotopic_loop_allows_three_domain_fusion</code><span aria-hidden="true"> · </span><code>noncontractible_loop_traps_cosmic_string</code><span aria-hidden="true"> · </span><code>established_protodomain_formation_exposes_selected_independent_setup</code><span aria-hidden="true"> · </span><code>established_monopole_formation_exposes_selected_independent_setup</code><span aria-hidden="true"> · </span><code>contractible_surface_allows_four_domain_fusion</code><span aria-hidden="true"> · </span><code>noncontractible_surface_traps_monopole</code><span aria-hidden="true"> · </span><code>independent_shortest_path_chambers_compute_original_defect_fractions</code><span aria-hidden="true"> · </span><code>source_chamber_assumptions_establish_actual_defect_production_claims</code><span aria-hidden="true"> · </span><code>actual_vacuum_chamber_sums_realize_shared_physical_defect_fractions</code><span aria-hidden="true"> · </span><code>shortest_path_rule_yields_qualified_initial_defect_estimates</code><span aria-hidden="true"> · </span><code>production_estimate_calculation_retains_original_fraction_formulas</code><span aria-hidden="true"> · </span><code>established_production_estimates_retain_original_fraction_formulas</code><span aria-hidden="true"> · </span><code>tension_matter_and_gravity_yield_qualified_wall_string_assessment</code><span aria-hidden="true"> · </span><code>final_scope_retains_annihilation_string_and_pi_three_obligations</code><span aria-hidden="true"> · </span><code>independent_routes_establish_complete_kibble_1976_result</code><span aria-hidden="true"> · </span><code>defect_formation_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>paper_inputs_make_shared_selected_defect_formation_setup</code><span aria-hidden="true"> · </span><code>monopole_source_inputs_make_shared_defect_formation_applicable</code><span aria-hidden="true"> · </span><code>monopole_route_makes_shared_defect_formation_applicable</code><span aria-hidden="true"> · </span><code>monopole_route_realizes_shared_causal_domain_defect_formation</code><span aria-hidden="true"> · </span><code>monopole_route_exhibits_nonvacuous_shared_causal_domain_defect_formation</code><span aria-hidden="true"> · </span><code>monopole_route_realizes_structural_defect_formation_explanation</code><span aria-hidden="true"> · </span><code>kibble_source_inputs_realize_source_structural_defect_formation_explanation</code><span aria-hidden="true"> · </span><code>established_kibble_defect_formation_realizes_every_shared_claim</code><span aria-hidden="true"> · </span><code>kibble_defect_model_inputs_establish_grounding</code><span aria-hidden="true"> · </span><code>monopole_route_establishes_grounded_shared_defect_formation</code><span aria-hidden="true"> · </span><code>grounded_kibble_defect_formation_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>symmetry_breaking_alone_does_not_form_protodomains</code><span aria-hidden="true"> · </span><code>nontrivial_pi_one_without_selected_noncontractible_loop_does_not_form_string</code><span aria-hidden="true"> · </span><code>nontrivial_pi_two_without_collective_vertex_does_not_form_monopole</code><span aria-hidden="true"> · </span><code>initial_monopole_estimate_does_not_determine_present_density</code><span aria-hidden="true"> · </span><code>possible_early_string_effect_does_not_establish_its_mechanism</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (11)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>symmetry_breaking_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>protodomain_formation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>wall_formation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>string_formation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>monopole_formation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>production_estimates_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>evolution_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>scope_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_scoped_result_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (13)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>routes_have_exact_dependency_closure</code><span aria-hidden="true"> · </span><code>source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>protodomain_result_depends_on_printed_finite_temperature_equations</code><span aria-hidden="true"> · </span><code>protodomain_result_retains_author_expectation_status</code><span aria-hidden="true"> · </span><code>production_estimates_retain_controlled_approximation_status</code><span aria-hidden="true"> · </span><code>evolution_result_retains_imported_and_expected_status</code><span aria-hidden="true"> · </span><code>scope_retains_open_annihilation_and_effectiveness_obligations</code><span aria-hidden="true"> · </span><code>complete_result_retains_expectation_approximation_and_open_scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (21)</h3>
+            <p class="identifier-run"><code>symmetryBreakingSetup</code><span aria-hidden="true"> · </span><code>finiteTemperaturePhaseSourceFormula</code><span aria-hidden="true"> · </span><code>protodomainFormationCalculation</code><span aria-hidden="true"> · </span><code>establishedProtodomainFormation</code><span aria-hidden="true"> · </span><code>wallObstructionSetup</code><span aria-hidden="true"> · </span><code>wallTopologyCalculation</code><span aria-hidden="true"> · </span><code>establishedWallFormation</code><span aria-hidden="true"> · </span><code>stringObstructionSetup</code><span aria-hidden="true"> · </span><code>stringTopologyCalculation</code><span aria-hidden="true"> · </span><code>establishedStringFormation</code><span aria-hidden="true"> · </span><code>monopoleObstructionSetup</code><span aria-hidden="true"> · </span><code>monopoleTopologyCalculation</code><span aria-hidden="true"> · </span><code>establishedMonopoleFormation</code><span aria-hidden="true"> · </span><code>productionEstimateAssumptions</code><span aria-hidden="true"> · </span><code>productionEstimateCalculation</code><span aria-hidden="true"> · </span><code>establishedProductionEstimates</code><span aria-hidden="true"> · </span><code>evolutionAssessmentCalculation</code><span aria-hidden="true"> · </span><code>establishedEvolutionAssessment</code><span aria-hidden="true"> · </span><code>scopeAssessmentCalculation</code><span aria-hidden="true"> · </span><code>establishedScopeAssessment</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (21)</h3>
+            <p class="identifier-run"><code>symmetrySetup</code><span aria-hidden="true"> · </span><code>thermalPhaseFormula</code><span aria-hidden="true"> · </span><code>protodomainCalculation</code><span aria-hidden="true"> · </span><code>protodomainResult</code><span aria-hidden="true"> · </span><code>wallSetup</code><span aria-hidden="true"> · </span><code>wallCalculation</code><span aria-hidden="true"> · </span><code>wallResult</code><span aria-hidden="true"> · </span><code>stringSetup</code><span aria-hidden="true"> · </span><code>stringCalculation</code><span aria-hidden="true"> · </span><code>stringResult</code><span aria-hidden="true"> · </span><code>monopoleSetup</code><span aria-hidden="true"> · </span><code>monopoleCalculation</code><span aria-hidden="true"> · </span><code>monopoleResult</code><span aria-hidden="true"> · </span><code>productionAssumptions</code><span aria-hidden="true"> · </span><code>productionCalculation</code><span aria-hidden="true"> · </span><code>productionResult</code><span aria-hidden="true"> · </span><code>evolutionCalculation</code><span aria-hidden="true"> · </span><code>evolutionResult</code><span aria-hidden="true"> · </span><code>scopeCalculation</code><span aria-hidden="true"> · </span><code>scopeResult</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (21)</h3>
+            <p class="identifier-run"><code>stateSymmetrySetup</code><span aria-hidden="true"> · </span><code>retainThermalPhaseFormula</code><span aria-hidden="true"> · </span><code>calculateProtodomains</code><span aria-hidden="true"> · </span><code>deriveProtodomains</code><span aria-hidden="true"> · </span><code>stateWallSetup</code><span aria-hidden="true"> · </span><code>calculateWallTopology</code><span aria-hidden="true"> · </span><code>deriveWall</code><span aria-hidden="true"> · </span><code>stateStringSetup</code><span aria-hidden="true"> · </span><code>calculateStringTopology</code><span aria-hidden="true"> · </span><code>deriveString</code><span aria-hidden="true"> · </span><code>stateMonopoleSetup</code><span aria-hidden="true"> · </span><code>calculateMonopoleTopology</code><span aria-hidden="true"> · </span><code>deriveMonopole</code><span aria-hidden="true"> · </span><code>stateProductionAssumptions</code><span aria-hidden="true"> · </span><code>calculateProductionEstimates</code><span aria-hidden="true"> · </span><code>deriveProductionEstimates</code><span aria-hidden="true"> · </span><code>calculateEvolution</code><span aria-hidden="true"> · </span><code>deriveEvolution</code><span aria-hidden="true"> · </span><code>calculateScope</code><span aria-hidden="true"> · </span><code>deriveScope</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (9)</h3>
+            <p class="identifier-run"><code>symmetryBreaking</code><span aria-hidden="true"> · </span><code>protodomainFormation</code><span aria-hidden="true"> · </span><code>wallFormation</code><span aria-hidden="true"> · </span><code>stringFormation</code><span aria-hidden="true"> · </span><code>monopoleFormation</code><span aria-hidden="true"> · </span><code>productionEstimates</code><span aria-hidden="true"> · </span><code>evolutionAssessment</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (9)</h3>
+            <p class="identifier-run"><code>finiteTemperatureSymmetryBreaking</code><span aria-hidden="true"> · </span><code>randomProtodomainFormation</code><span aria-hidden="true"> · </span><code>disconnectedVacuumWallObstruction</code><span aria-hidden="true"> · </span><code>noncontractibleLoopStringObstruction</code><span aria-hidden="true"> · </span><code>noncontractibleSurfaceMonopoleObstruction</code><span aria-hidden="true"> · </span><code>shortestPathInitialProductionEstimate</code><span aria-hidden="true"> · </span><code>wallAndStringEvolutionAssessment</code><span aria-hidden="true"> · </span><code>unresolvedDensityAndGlobalTopologyScope</code><span aria-hidden="true"> · </span><code>completePaperAssessment</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="symmetryBreaking">
+        <h3 data-route-field="identifier"><code>symmetryBreaking</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>finiteTemperatureSymmetryBreaking</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSymmetrySetup</code>, <code>retainThermalPhaseFormula</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>symmetrySetup</code>, <code>thermalPhaseFormula</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="protodomainFormation">
+        <h3 data-route-field="identifier"><code>protodomainFormation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>randomProtodomainFormation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>symmetryBreaking</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateProtodomains</code>, <code>deriveProtodomains</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>protodomainCalculation</code>, <code>protodomainResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="wallFormation">
+        <h3 data-route-field="identifier"><code>wallFormation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>disconnectedVacuumWallObstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>protodomainFormation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateWallSetup</code>, <code>calculateWallTopology</code>, <code>deriveWall</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>wallSetup</code>, <code>wallCalculation</code>, <code>wallResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="stringFormation">
+        <h3 data-route-field="identifier"><code>stringFormation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>noncontractibleLoopStringObstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>protodomainFormation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateStringSetup</code>, <code>calculateStringTopology</code>, <code>deriveString</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>stringSetup</code>, <code>stringCalculation</code>, <code>stringResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="monopoleFormation">
+        <h3 data-route-field="identifier"><code>monopoleFormation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>noncontractibleSurfaceMonopoleObstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>protodomainFormation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMonopoleSetup</code>, <code>calculateMonopoleTopology</code>, <code>deriveMonopole</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>monopoleSetup</code>, <code>monopoleCalculation</code>, <code>monopoleResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="productionEstimates">
+        <h3 data-route-field="identifier"><code>productionEstimates</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>shortestPathInitialProductionEstimate</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>stringFormation</code>, <code>monopoleFormation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateProductionAssumptions</code>, <code>calculateProductionEstimates</code>, <code>deriveProductionEstimates</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>productionAssumptions</code>, <code>productionCalculation</code>, <code>productionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="evolutionAssessment">
+        <h3 data-route-field="identifier"><code>evolutionAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>wallAndStringEvolutionAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>wallFormation</code>, <code>stringFormation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateEvolution</code>, <code>deriveEvolution</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>evolutionCalculation</code>, <code>evolutionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scopeAssessment">
+        <h3 data-route-field="identifier"><code>scopeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>unresolvedDensityAndGlobalTopologyScope</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>productionEstimates</code>, <code>evolutionAssessment</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateScope</code>, <code>deriveScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopeCalculation</code>, <code>scopeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeScopedResult">
+        <h3 data-route-field="identifier"><code>completeScopedResult</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>scopeAssessment</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates Lean content into physics prose while preserving nine routes, twenty-one claims, the expectation-qualified protodomain stage, all three topological obstruction routes and their unobstructed comparisons, evaluated vacuum-configuration production probabilities, separate evolution assessment, three open cosmological questions, monopole-based shared grounding, and fifteen formal countermodels.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Kibble1976.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Kibble1976/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Kibble1976/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-vacuum","label":"Setup: vacuum manifold","terms":["vacuum manifold G/H","vacuum manifold","symmetry group G","isotropy subgroup H"]},
+      {"target":"concept-protodomain","label":"Formation: protodomains","terms":["independent protodomains","nonequilibrium protodomains","protodomain formation","random local choices","uncorrelated vacuum choices"]},
+      {"target":"concept-correlation","label":"Scale: correlation","terms":["correlation scale","initial domain size","formation scale"]},
+      {"target":"concept-wall","label":"Defect: wall","terms":["domain wall","wall obstruction","two-domain boundary","disconnected vacuum components"]},
+      {"target":"concept-string","label":"Defect: string","terms":["cosmic string","string obstruction","three-domain edge","noncontractible loop"]},
+      {"target":"concept-monopole","label":"Defect: monopole","terms":["monopole","monopole obstruction","four-domain vertex","noncontractible surface"]},
+      {"target":"concept-shortest","label":"Estimate: shortest path","terms":["shortest-path estimate","shortest-path interpolation","one-in-four","one-in-eight"]},
+      {"target":"concept-evolution","label":"Dynamics: evolution","terms":["defect evolution","wall and string evolution","tension and matter interaction","network-scale"]},
+      {"target":"concept-density","label":"Open: monopole density","terms":["present monopole density","annihilation mechanisms","present density after annihilation"]},
+      {"target":"concept-pi3","label":"Open: global pi-three","terms":["global π3 invariant","possible global π3 invariant","physical relevance of π3"]},
+      {"target":"concept-complete","label":"Synthesis: complete scope","terms":["complete scoped result","complete scoped assessment","all-route conjunction"]},
+      {"target":"concept-shared","label":"Semantics: causal formation","terms":["shared causal defect formation","shared causal-defect model","collective assembly","topological obstruction"]},
+      {"target":"eq-transition","label":"Equation 1: thermal transition","terms":["critical temperature","symmetry G restored","G broken to H"]},
+      {"target":"eq-protodomains","label":"Equation 2: domain formation","terms":["no preferred vacuum","true ground state is uniform"]},
+      {"target":"eq-wall","label":"Equation 3: wall obstruction","terms":["nontrivial π0","smooth ordered boundary"]},
+      {"target":"eq-string","label":"Equation 4: string obstruction","terms":["nontrivial π1","null-homotopic edge loop"]},
+      {"target":"eq-monopole","label":"Equation 5: monopole obstruction","terms":["nontrivial π2","contractible vertex surface"]},
+      {"target":"eq-production","label":"Equation 6: initial estimates","terms":["circle vacuum","two-sphere vacuum","initial vertices"]},
+      {"target":"eq-evolution","label":"Equation 7: later dynamics","terms":["large-scale wall exclusion","possible early effect","detailed string mechanism"]},
+      {"target":"eq-scope","label":"Equation 8: unresolved scope","terms":["finite universe homeomorphic to a three-sphere","not calculated","not established"]},
+      {"target":"eq-shared","label":"Equation 9: grounded formation","terms":["failed extension","trapped normal phase","hot-big-bang world representation","claim-by-claim transfer"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

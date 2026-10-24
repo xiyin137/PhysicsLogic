@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Hubble's 1929 nebular distance–velocity paper.">
+  <title>A Relation between Distance and Radial Velocity among Extra-Galactic Nebulae — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 085</span></div>
+      <p class="kicker">Formal reconstruction · Distance calibration, radial-velocity fitting, consistency checks, and cosmological restraint</p>
+      <h1>A Relation between Distance and Radial Velocity among Extra-Galactic Nebulae</h1>
+      <p class="subtitle">How a qualified distance scale, individual and grouped solutions, pre-conclusion checks, a downstream distant-object test, and an explicitly tentative interpretation preserve a restricted rough-linear relation</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Edwin Hubble</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Hubble1929</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">From 46 available radial velocities, a selected sample of 24 nebulae receives individually estimated distances whose considerable probable errors are retained. The p. 170 equation of condition is retained literally as <i>rK</i> + <i>X</i> cos α cos δ + <i>Y</i> sin α cos δ + <i>Z</i> sin δ = <i>v</i>, with an explicit residual in the data-level formula so the fit is not mistaken for an exact law. A proportional distance term is fitted together with solar motion: the individual solution reports 465 ± 50 and a 9-group solution reports 513 ± 60, motivating the adopted round intermediate coefficient 500 kilometres per second per million parsecs. Distinct residual means of 150 and 110 kilometres per second are interpreted as individual and grouped peculiar motions. Four most-distant Virgo objects with shared cluster motion influence the fit; a mean check uses all 22 additional nebulae, while a separate velocity-derived luminosity comparison excludes one low-velocity object from that pool because its peculiar motion must be large compared with the distance effect. An admissible distance assignment keeps its motion and magnitude in range, so the exclusion need not make it an exception. These checks support the relation while preserving uncertainty. The formal conclusion is a roughly linear first approximation over a restricted range, not an exact universal law. Only after that conclusion is established does a separate route retain NGC 7619 as consistent with it. A de Sitter effect is possible but not established, and detailed cosmological consequences remain premature.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">7 routes · 19 semantic claims · 19 sourced steps · 5 sample sizes or group counts · 3 reported coefficient values · 3 distinct solar solutions · 2 residual means · 1 inhabited two-megaparsec maximal Virgo subset · 1 conditional solar-corrected NGC 404 comparison · 1 downstream NGC 7619 consistency route · 1 tentative de Sitter route · 23 formal countermodels · 1 shared calibration model</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The first route constructs the observational data rather than assuming a ready-made distance axis. The selected 24-nebula sample is drawn from 46 available radial velocities. Its distance scale uses a Cepheid zero point, resolved-star criteria, a deliberately rough and cautious brightest-star criterion, and cluster mean luminosities. Individual distances and radial velocities are assigned, but considerable probable errors remain part of the setup.</p>
+        <p>The second route is source-ordered internally. It first introduces distance into the solar-motion equations, retains the literal <i>rK</i> + <i>X</i> cos α cos δ + <i>Y</i> sin α cos δ + <i>Z</i> sin δ structure with a visible fit residual, and selects a proportional velocity–distance model. A second contract performs the individual and grouped reductions and retains their two coefficients. A third contract adopts the round intermediate value and calibrates the selected relation. The third route keeps two residual profiles distinct: means of 150 and 110 kilometres per second represent individual and grouped peculiar motions. It also selects four most-distant Virgo objects whose shared cluster motion influences the fit, before adding the need for more distant data. Its two additional-sample uses stay separate: the mean check uses all 22 nebulae, whereas the velocity-derived absolute-magnitude comparison excludes one low-velocity object from that pool because its peculiar motion must be large compared with the distance effect. An admissible distance assignment keeps motion and magnitude in range, so the object need not be an exception. These checks support the fit; they do not eliminate uncertainty.</p>
+        <p>The fourth route converts that evidence into a carefully bounded conclusion: the relation is roughly linear and dominates the selected velocity distribution, yet remains a first approximation over a restricted range, with future data capable of changing its significance. A fifth route then applies that established conclusion to NGC 7619 and retains only consistency with the present conclusion. A sixth route records a de Sitter reading as possible and unestablished. The final route assembles data, calibration, validation, qualified relation, distant-object consistency, and interpretive scope without strengthening any stage.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every observational statement, number, dependency, and qualifier below comes only from <code>Hubble1929.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The p. 170 equation of condition is a value-level proposition using distance, radial velocity, right ascension, declination, solar-motion components, coefficient, and residual accessors; it is also a separate source-map claim and proportional-fit route output. Zero residual recovers the printed equation without asserting that the noisy fit is exact. Measurements, numerical reductions, residual analyses, and consistency checks otherwise remain named proposition-valued inputs. Coverage reconstructs every premise-bearing semantic input from its checked premise map; route certificates establish inherited availability only. No modern expansion interpretation, revised distance scale, or later value of the coefficient is imported.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#data">2 · Distance and velocity data</a><a href="#fit">3 · Proportional fit</a><a href="#distance-calibration">3a · Distance calibration</a><a href="#validation">4 · Independent checks</a><a href="#conclusion">5 · Qualified relation</a><a href="#distant-check">6 · NGC 7619 check</a><a href="#interpretation">7 · de Sitter scope</a><a href="#shared">8 · Shared calibration</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The evidential chain runs from constructed distances to a scoped interpretation</h2></div>
+        <p class="lead dropcap">The Lean argument has no shortcut from measured radial velocities to a universal cosmological law. Data construction precedes calibration, calibration precedes validation, and validation precedes the restricted conclusion. Only after that conclusion do two distinct downstream uses appear: NGC 7619 is checked for consistency, while a de Sitter reading is retained only as possible. A final route packages all six substantive stages.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node mode"><strong>Qualified distance construction</strong><span>46 available velocities · 24 selected nebulae · Cepheid and resolved-star scale · rough criteria · considerable errors</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ numerical reduction</div>
+          <div class="route-node entropy"><strong>Individual and grouped proportional fit</strong><span>distance-weighted K-term model · 24-object solution · 9-group solution · adopted intermediate coefficient</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ evidential checks</div>
+          <div class="route-node extension"><strong>Residual and independent validation</strong><span>150/110 residual means · four most-distant Virgo objects · all-22 mean · scoped velocity-derived luminosity comparison</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ controlled assessment</div>
+          <div class="route-node primary"><strong>Restricted rough-linear conclusion</strong><span>dominant relation · uncertainty retained · sampled range · not exact or universal · future revision possible</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ two downstream uses</div>
+          <div class="route-independent"><div class="route-node extension"><strong>NGC 7619 consistency</strong><span>apply established relation · compare inferred and independent distance · consistent, not premise</span></div><div class="route-node warning"><strong>Possible de Sitter effect</strong><span>two proposed redshift sources · possibility retained · explanation not established · consequences premature</span></div></div>
+          <figcaption id="route-caption">Figure 1. Six substantive routes preserve the paper order; a seventh route assembles them into the complete scoped result.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Stage</th><th>Status in the source map</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Observational data</td><td><span class="status paper-derivation">physical and observational input</span></td><td>Distance estimates are constructed through qualified criteria and retain considerable probable errors.</td></tr>
+          <tr><td>Proportional fit</td><td><span class="status paper-derivation">numerical calculation</span></td><td>Individual and grouped coefficients are supplied reductions, not Lean-derived arithmetic.</td></tr>
+          <tr><td>Independent validation</td><td><span class="status paper-derivation">evidential support</span></td><td>Distinct individual/group residuals, the four-object Virgo scope, and the low-velocity exclusion scope remain explicit before the external checks support the relation.</td></tr>
+          <tr><td>Rough-linear conclusion</td><td><span class="status approximation">controlled approximation</span></td><td>Restricted range, nonuniversality, possible future revision, and premature consequences remain explicit.</td></tr>
+          <tr><td>NGC 7619 consistency</td><td><span class="status paper-derivation">downstream evidential support</span></td><td>The distant object is consistent with the present conclusion; it is not used to establish that conclusion.</td></tr>
+          <tr><td>de Sitter interpretation</td><td><span class="status expectation">author-qualified possibility</span></td><td>Possible does not mean established.</td></tr>
+          <tr><td>Complete assessment</td><td><span class="status deduction">logical assembly</span></td><td>Approximation and expectation ancestry survive in the main conclusion.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="data">
+        <div class="section-head"><span class="section-number">02</span><h2>The distance axis is itself an observational construction</h2></div>
+        <p class="lead">The data route begins with a valid observational description and 46 available radial velocities. It selects 24 nebulae for which individual distances are judged most reliable. The Cepheid zero point fixes the scale; resolved stars, brightest stars, and cluster mean luminosities supply distance criteria. The brightest-star criterion is encoded as rough and cautious, not exact.</p>
+        <p>The source-map provenance describes the historical construction as using Cepheids, novae, brightest resolved stars, and cluster luminosities. The proposition-valued setup groups that material more coarsely into a Cepheid zero point, resolved-star criteria, a separately qualified brightest-star criterion, and cluster means; it does not create a standalone nova predicate.</p>
+
+        <div class="equation" id="eq-data">
+          46 available radial velocities
+          → 24-nebula selected sample,
+          <br>
+          Cepheid zero point
+          + resolved-star criteria
+          + rough brightest-star criterion
+          + cluster mean luminosity
+          <br>
+          → assigned individual distances and radial velocities,
+          with considerable probable distance errors retained.
+          <span class="condition">data construction only; no fitted relation yet</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Observational data setup</span><span class="status paper-derivation">selected sample + qualified distance scale</span></div><p>The theorem packages all eleven observational premises into the setup consumed by the fit calculation.</p><span class="source-anchor"><code>selected_reliable_sample_has_distance_and_velocity_data</code> · journal pp. 168–170 and Table 1</span></div>
+      </section>
+
+      <section id="fit">
+        <div class="section-head"><span class="section-number">03</span><h2>Two solutions calibrate one adopted proportional coefficient</h2></div>
+        <p class="lead">The first supplied calculation records that the data indicate a linear correlation. Distance is included as a term in the solar-motion equations, the p. 170 equation of condition is retained with a visible fit residual, and a proportional velocity–distance model is selected. Only after that model is established does a second calculation solve the 24 nebulae individually and collect them into 9 directional-distance groups. A third calculation then adopts the round intermediate coefficient.</p>
+
+        <div class="equation" id="eq-model">
+          <i>rK</i> + <i>X</i> cos α cos δ
+          + <i>Y</i> sin α cos δ + <i>Z</i> sin δ + ε = <i>v</i>,
+          <br>
+          ε = 0 recovers the printed equation of condition,
+          <br>
+          K<sub>individual</sub> = 465 ± 50,
+          &nbsp;&nbsp; K<sub>grouped</sub> = 513 ± 60,
+          <br>
+          K<sub>adopted</sub> = 500 kilometres per second per million parsecs.
+          <span class="condition">journal p. 170 equation of condition; 500 is reported as a round intermediate value between the two calibrated solutions</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>The formal route keeps <code>EstablishedProportionalModel</code> and <code>EstablishedIndividualAndGroupedFit</code> separate. The individual and grouped equations use their own solar selections and residual profiles, and both samples are explicitly inhabited. <code>the_established_fit_retains_distinct_solar_solutions_and_actual_residuals</code> derives distinct individual, grouped, and adopted selections from their reported speeds and identifies the actual residuals after the corresponding solar subtraction. The numerical reductions remain inputs: the original does not give all sky coordinates, the nine group memberships, or a fitting algorithm.</p>
+
+        <div class="equation" id="eq-hubble-observer-residual">
+          v_s=X cos(alpha) cos(delta)+Y sin(alpha) cos(delta)+Z sin(delta).
+          <br>
+          v=K*r+v_s+epsilon; u=v-v_s; D=K*r; w=u-D.
+          <br>
+          The fitted equation gives epsilon=w and u=D+epsilon.
+          <span class="condition"><code>the_source_equation_identifies_the_actual_corrected_residual</code>; the solar argument belongs to the selected fit. Zero residual recovers the printed equation, not a universal exact law.</span>
+          <span class="eqno">(2a)</span>
+        </div>
+
+        <div class="equation" id="eq-hubble-solar-solutions">
+          Individual: K=465 +/- 50; (X,Y,Z)=(-65,226,-195); (A,D_apex,V0)=(286,40,306).
+          <br>
+          Grouped: K=513 +/- 60; (X,Y,Z)=(3,230,-133); (A,D_apex,V0)=(269,33,247).
+          <br>
+          Adopted: K=500; (A,D_apex,V0)=(277,36,280).
+          <span class="condition">A and D_apex are in degrees; velocities are km/s; K is km/s/Mpc. These are separate reported solutions, not one common solar correction.</span>
+          <span class="eqno">(2b)</span>
+        </div>
+
+        <div class="equation" id="eq-hubble-report-precision">
+          Individual Cartesian squared norm: 93326; printed speed squared: 93636.
+          <br>
+          Grouped Cartesian squared norm: 70598; printed speed squared: 61009.
+          <span class="condition">The printed central values are preserved without asserting joint exactness or silently repairing the discrepancy. No exact Cartesian-to-polar identification is assumed.</span>
+          <span class="eqno">(2c)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Established proportional fit</span><span class="status paper-derivation">model choice + two fits + adoption</span></div><p><code>zero_residual_recovers_printed_equation_of_condition</code> checks the p. 170 formula boundary, and <code>established_proportional_model_retains_equation_of_condition_formula</code> keeps that formula in the selected model. <code>reported_fit_coefficients_retain_values_and_uncertainties</code> exposes 465 ± 50, 513 ± 60, and adopted 500 as value-level facts. Lean then checks that the indicated correlation selects the distance-weighted solar-motion model, that the two numerical systems establish their two coefficients, and only then that the adopted round value calibrates the relation. <code>established_individual_and_grouped_fit_and_adoption_calibrate_distance_coefficient</code> makes the last step consume the retained two-solution fit and adoption calculation exactly; the older bundled theorem remains a compatibility wrapper around those three contracts.</p><span class="source-anchor"><code>zero_residual_recovers_printed_equation_of_condition</code> · <code>established_proportional_model_retains_equation_of_condition_formula</code> · <code>reported_fit_coefficients_retain_values_and_uncertainties</code> · <code>indicated_correlation_selects_distance_weighted_solar_motion_model</code> · <code>individual_and_grouped_solar_motion_solutions_establish_two_coefficients</code> · <code>established_individual_and_grouped_fit_and_adoption_calibrate_distance_coefficient</code> · <code>source_ordered_model_fits_and_adoption_calibrate_distance_coefficient</code> · <code>individual_and_grouped_solutions_calibrate_distance_coefficient</code> · journal pp. 170–171</span></div>
+
+        <p><code>distance_weighted_model_does_not_supply_two_reported_solutions</code> and <code>two_reported_solutions_do_not_supply_adopted_round_calibration</code> make the two new route boundaries model-theoretic rather than merely narrative.</p>
+      </section>
+
+      <section id="distance-calibration">
+        <div class="section-head"><span class="section-number">03a</span><h2>A velocity fit does not independently set the distance scale</h2></div>
+        <p class="lead">The distance scale is set by external calibration, not by agreement of the radial fits alone. Hubble identifies the Cepheid period-luminosity zero point as the ultimate scale input. The individual and grouped fits reuse observations; their agreement is not independent validation.</p>
+        <p>The formalization now constructs an actual family of calibrated distances and coefficients. The transformation keeps each selected solar solution and velocity data fixed. The individual, grouped, and adopted solutions each retain their own coefficient and solar correction.</p>
+        <div class="equation" id="eq-distance-scale-family">
+          v_i=K*r_i+solar_i+epsilon_i, with epsilon_i the actual residual.<br>
+          r_i'=lambda*r_i; K'=K/lambda; lambda&gt;0.<br>
+          K'*r_i'=K*r_i; v_i and solar_i are unchanged.<br>
+          (v_i-solar_i)-K'*r_i'=(v_i-solar_i)-K*r_i.<br>
+          sum_i w_i*epsilon_i'^2=sum_i w_i*epsilon_i^2 on any finite sample.<br>
+          K&gt;0 and lambda!=1 imply K'!=K.
+          <span class="condition">No fitting algorithm or new group construction is inferred from this identity.</span>
+        </div>
+        <p>Fit-only rescaling freedom does not mean every rescaling is admissible after the Cepheid calibration is supplied. The equality concerns the computed radial readout, including its distance effect and solar-corrected residual. It is not an exact universal velocity-distance law.</p>
+        <span class="source-anchor"><code>rescaling_distance_and_coefficient_preserves_each_radial_readout</code> · <code>distance_rescaling_preserves_the_actual_weighted_residual_loss</code> · <code>the_calibrated_fit_retains_distance_scale_dependence</code> · original pp. 168 and 170</span>
+
+        <h3>What a distance anchor adds</h3>
+        <p>A nonzero exact distance anchor removes this rescaling freedom, not every other source of fit uncertainty. A controlled positive reference distance instead bounds the scale change. A positive lower scale bound then controls the reciprocal coefficient change.</p>
+        <div class="equation" id="eq-distance-calibration-anchor">
+          r_ref!=0 and lambda*r_ref=r_ref imply lambda=1.<br>
+          r_ref&gt;0 and |lambda*r_ref-r_ref|&lt;=e_r imply |lambda-1|&lt;=e_r/r_ref.<br>
+          With that same controlled anchor, 0&lt;ell&lt;=lambda and K&gt;=0 imply<br>
+          |K/lambda-K|&lt;=K*e_r/(ell*r_ref).
+          <span class="condition">The quantitative anchor bound is a sufficient conditional reconstruction, not Hubble's reported probable error.</span>
+        </div>
+        <span class="source-anchor"><code>an_independent_distance_anchor_removes_this_scale_freedom</code> · <code>a_distance_anchor_bounds_the_calibrated_fit_coefficient</code> · distance-calibration dependence on original p. 168</span>
+
+        <h3>An inhabited calibration counterexample</h3>
+        <p>These two-object data are diagnostics, not historical measurements or a revised Hubble constant. They use positive distances, the actual angular solar projection, and nonzero residuals. Both calibrations satisfy the same finite residual tolerance.</p>
+        <div class="equation" id="eq-distance-scale-control">
+          r=(1,2), v=(700,1050), K=500.<br>
+          alpha_i=delta_i=0 and (X,Y,Z)=(100,0,0) give solar_i=100.<br>
+          epsilon=(100,-50); both residual magnitudes are at most 100.<br>
+          lambda=2 gives r'=(2,4), K'=250, with the same radial readouts and residuals.
+          <span class="condition">The counterexample changes the calibration assignment; it does not recompute the published observations.</span>
+        </div>
+        <span class="source-anchor"><code>identical_fitted_velocities_and_residuals_do_not_fix_the_distance_scale_or_coefficient</code> · <code>the_control_has_two_positive_distances_and_nonzero_fit_residuals</code></span>
+      </section>
+
+      <section id="validation">
+        <div class="section-head"><span class="section-number">04</span><h2>The checks support the relation while diagnosing why the scatter remains</h2></div>
+        <p class="lead">The two fit solutions produce distinct residual profiles. Their reported means are real values 150 kilometres per second for individual nebulae and 110 kilometres per second for groups; <code>reported_residual_means_retain_distinct_values</code> checks that they are numerically unequal before the two profiles receive separate peculiar-motion interpretations. The route then selects four Virgo objects inside the individual sample, retains that they are the most distant objects, and records that their shared cluster motion influences the fitted relation. More distant data are explicitly needed to reduce the relative importance of such motions. Only then does the route add two external consistencies with different sample scopes: a mean check on all 22 additional nebulae, and a velocity-derived absolute-magnitude comparison that excludes one low-velocity object from that pool because its peculiar motion must be large compared with the distance effect. A distance can still be assigned for which its motion and magnitude remain in range, so the exclusion does not establish an exception to the relation.</p>
+
+        <div class="equation" id="eq-validation">
+          established proportional fit
+          + individual residual mean 150 and group residual mean 110
+          + separate peculiar-motion interpretations
+          <br>
+          + four most-distant Virgo objects
+          + shared cluster-motion influence on the fit
+          <br>
+          + all-22-nebula mean check
+          + scoped velocity-derived luminosity-distribution agreement
+          <br>
+          + low-velocity exclusion from that comparison
+          + conditional solar-corrected relative peculiar-motion bound
+          + admissible distance assignment without exception status
+          <br>
+          ⇒ independent support for the fitted relation,
+          while more distant data remain necessary.
+          <span class="condition">support is evidential; uncertainty is not eliminated</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Established independent validation</span><span class="status paper-derivation">pre-conclusion residual and consistency evidence</span></div><p>The checked deduction retains the two residual means and the inhabited four-object Virgo subset, including its two-megaparsec assignments and maximality within the parent sample. <code>validation_retains_corrected_ngc_404_velocity_and_peculiar_bound</code> derives corrected central velocity <code>+40 km/s</code> from the two printed velocity contributions. Its peculiar-motion bound requires an independently assigned distance and an explicit relative-smallness tolerance. <code>VelocityDerivedComparisonInputs</code> does not supply that bound as a desired conclusion: <code>corrected_velocity_inputs_derive_the_relative_peculiar_comparison</code> proves it. Exclusion remains confined to the velocity-derived luminosity comparison, with membership in the all-22 pool and the non-exception qualification retained.</p><span class="source-anchor"><code>residual_and_independent_checks_support_the_fitted_relation</code> · journal pp. 170–173, Tables 1–2 and Figure 1</span></div>
+
+        <div class="equation" id="eq-hubble-relative-motion">
+          D&gt;0; 0&lt;=eta&lt;1; |u|&lt;=eta*D, with u=v-v_s.
+          <br>
+          Then w=u-D&lt;0 and (1-eta)*D&lt;=|w|&lt;=(1+eta)*D.
+          <br>
+          NGC 404: v=-25, v_s=-65, hence u=40 km/s.
+          <br>
+          Under these conditions its positive u gives 0&lt;|w|&lt;D, not D&lt;|w|.
+          <span class="condition">The assigned distance and eta are explicit conditional inputs. Hubble gives no numerical eta and leaves the NGC 404 distance entry blank.</span>
+          <span class="eqno">(3a)</span>
+        </div>
+
+        <div class="equation" id="eq-hubble-correction-controls">
+          NGC 278 central readouts: (650-(-110))/500=1.52 Mpc; adding the reflex gives the wrong distance.
+          <br>
+          Constructed NGC 404 distance effect D=40: u=40 and w=0, despite v=-25.
+          <br>
+          Constructed D=400: eta=1/10, u=40, w=-360; the relative bound holds without |w|&gt;D.
+          <span class="condition">These distance effects are diagnostic assignments, not determinations of NGC 404's physical distance.</span>
+          <span class="eqno">(3b)</span>
+        </div>
+
+        <div class="equation" id="eq-hubble-observer-change">
+          Consistent projected observer change: v'=v-b and v_s'=v_s-b, with D fixed.
+          <br>
+          Therefore u'=u and w'=w; relative smallness is unchanged.
+          <span class="condition">Changing v alone is not a consistent observer change. The independent client uses a different sky direction, solar vector, distance scale, and observer shift.</span>
+          <span class="eqno">(3c)</span>
+        </div>
+
+        <p><code>individual_residuals_do_not_supply_grouped_peculiar_motion</code>, <code>uncounted_virgo_influence_does_not_supply_four_object_scope</code>, <code>two_megaparsec_virgo_subset_does_not_imply_farthest_parent_members</code>, <code>small_unsigned_velocity_does_not_supply_dominant_peculiar_motion</code>, and <code>twenty_two_object_mean_check_does_not_supply_low_velocity_exclusion_scope</code> block five tempting compressions: one residual interpretation is not the other, a generic Virgo-influence label is not yet the four-object qualification, an actual two-megaparsec Virgo member can coexist with a three-megaparsec parent object, a small positive observed velocity does not imply a dominant peculiar residual, and the all-22 mean check does not itself establish the separate velocity-derived comparison scope.</p>
+      </section>
+
+      <section id="conclusion">
+        <div class="section-head"><span class="section-number">05</span><h2>The conclusion is deliberately rough, restricted, and revisable</h2></div>
+        <p class="lead">The qualified assessment says that a roughly linear relation with the adopted coefficient is established for the selected sample and dominates its velocity distribution. At the same time, observational uncertainty remains qualified, the distance range is restricted, an exact universal relation is explicitly not established, future data may change the significance, and detailed consequences are premature.</p>
+
+        <div class="equation" id="eq-conclusion">
+          independent validation
+          + controlled assessment
+          <br>
+          ⇒ roughly linear first approximation over the sampled range,
+          <br>
+          with uncertainty retained,
+          exact universal status denied,
+          and future revision allowed.
+          <span class="condition">this is the established distance–velocity conclusion</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Qualified rough-linear relation</span><span class="status approximation">restricted first approximation</span></div><p>Lean composes the validation certificate with the complete scope assessment. The source-map audit proves that controlled-approximation status remains in the conclusion.</p><span class="source-anchor"><code>checks_establish_only_a_qualified_rough_linear_relation</code> · <code>qualified_conclusion_retains_controlled_approximation_status</code> · journal p. 173</span></div>
+      </section>
+
+      <section id="distant-check">
+        <div class="section-head"><span class="section-number">06</span><h2>NGC 7619 checks the conclusion after it is stated</h2></div>
+        <p class="lead">Hubble next records the first definite distant-object result, NGC 7619. The calculation applies the already adopted coefficient, compares the inferred distance and absolute magnitude with the independently estimated cluster distance, and retains only that the object is thoroughly consistent with the present conclusions.</p>
+
+        <div class="equation" id="eq-distant-check">
+          established qualified rough-linear relation
+          + NGC 7619 distance-and-magnitude comparison
+          <br>
+          ⇒ distant-object consistency with the present conclusion,
+          <br>
+          not a premise that established the conclusion.
+          <span class="condition">journal p. 173: downstream consistency evidence</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Downstream NGC 7619 consistency</span><span class="status paper-derivation">post-conclusion evidential check</span></div><p>The theorem consumes the certified qualified conclusion and returns the distant-object consistency result. The source-map audit blocks reversing that order.</p><span class="source-anchor"><code>ngc_7619_check_is_consistent_with_established_rough_relation</code> · <code>rough_relation_precedes_distant_object_consistency_check</code> · journal p. 173</span></div>
+      </section>
+
+      <section id="interpretation">
+        <div class="section-head"><span class="section-number">07</span><h2>The de Sitter reading is preserved as a possibility, not promoted to an explanation</h2></div>
+        <p class="lead">The interpretation route records three propositions: a de Sitter effect is considered possible for the fitted relation, it is not established, and the interpretation invokes two sources of spectral displacement. The Lean status adapter turns the first two propositions into a formal tentative status.</p>
+
+        <div class="equation" id="eq-interpretation">
+          de Sitter effect considered possible
+          + de Sitter effect not established
+          + two proposed redshift sources
+          <br>
+          ⇒ tentative cosmological interpretation.
+          <span class="condition">possibility is not falsity, but neither is it establishment</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Tentative de Sitter scope</span><span class="status expectation">possible and unestablished</span></div><p>The paper-local theorem packages the three interpretive statements; a second theorem realizes the generic tentative epistemic status without adding a cosmological derivation.</p><span class="source-anchor"><code>de_sitter_effect_remains_a_possible_interpretation</code> · <code>de_sitter_scope_realizes_tentative_epistemic_status</code> · journal p. 173</span></div>
+
+        <div class="equation" id="eq-complete">
+          observational data
+          + proportional fit
+          + independent validation
+          + qualified rough-linear conclusion
+          + NGC 7619 consistency
+          + tentative interpretation
+          <br>
+          ⇒ complete scoped Hubble 1929 result.
+          <span class="condition">the main result retains both approximation and author-expectation ancestry</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Complete paper assessment</span><span class="status deduction">scope-preserving assembly</span></div><p>The final theorem conjoins the six substantive route outputs. It proves no new observational or cosmological proposition beyond them.</p><span class="source-anchor"><code>independent_routes_establish_complete_hubble_1929_result</code> · <code>complete_result_retains_approximation_and_expectation_scope</code></span></div>
+      </section>
+
+      <section id="shared">
+        <div class="section-head"><span class="section-number">08</span><h2>The shared calibration semantics separates setup, calibration, scope, interpretation, and grounding</h2></div>
+        <div class="theorem-box" id="shared-radial-data">
+          <div class="theorem-title"><span>Shared actual radial data</span><span class="status deduction">kinematics only</span></div>
+          <p><code>NebularRadialData</code> now supplies the radial-product, residual, and finite weighted-loss identities used by the paper. The adapter retains the selected angular solar-reflex projection; grouping and stellar distance calibration remain paper-local.</p>
+          <p>The shared coefficient is prescribed, not a recomputed estimator. The loss identity uses the same fixed weights on both sides. Nonvacuity means a nonempty finite sample with positive old and new distances.</p>
+          <p>The shared comparison does not establish a fit, a new uncertainty bound, or a cosmological interpretation. Paired numerical offsets alone do not establish a physical observer transformation.</p>
+          <span class="source-anchor"><code>the_shared_radial_adapter_retains_the_actual_solar_correction</code> · <code>the_actual_finite_fit_realizes_shared_radial_scale_comparison</code> · <code>distance_rescaling_preserves_the_actual_weighted_residual_loss</code> · original p. 170</span>
+        </div>
+        <p class="lead">The paper-local framework instantiates a reusable nebular distance–velocity calibration model. Its selected objects are the description, 24-nebula sample, distance and velocity data, proportional relation, adopted coefficient, and observational regime. The qualified paper conclusion supplies the shared setup, proportional calibration, uncertainty and restricted-range assessment, and rough-linear interpretation, then proves that those qualified ingredients hold together directly at one selected model.</p>
+
+        <div class="equation" id="eq-shared">
+          qualified paper conclusion
+          → applicable shared calibration route
+          → established qualified calibration
+          → direct nonvacuous qualified calibration
+          → every shared calibration claim,
+          <br>
+          selected sample and assigned data
+          + explicit theory use and world representation
+          + claim-transfer premises
+          → theory–model grounding,
+          <br>
+          established calibration + grounding
+          → claims transferred to empirical theory and observed world.
+          <span class="condition"><code>qualified_conclusion_exhibits_nonvacuous_shared_calibration</code>; grounding begins with the data setup and does not erase the restricted-range qualification</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Shared calibration realization</span><span class="status deduction">paper-local adapter + explicit grounding</span></div><p>The shared model retains the paper semantics by definition. A named setup adapter combines exact selection with the 24-nebula sample and assigned data before grounding. Separate checked theorems realize every shared claim and transfer those claims only under explicit theory and world premises.</p><span class="source-anchor"><code>calibration_model_retains_paper_semantics</code> · <code>hubble_calibration_setup_realizes_shared_selected_setup</code> · <code>qualified_conclusion_realizes_shared_calibration</code> · <code>qualified_conclusion_realizes_every_shared_claim</code> · <code>hubble_calibration_model_inputs_establish_theory_model_grounding</code> · <code>qualified_conclusion_establishes_grounded_shared_calibration</code> · <code>grounded_hubble_calibration_transfers_every_shared_claim</code></span></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Direct qualified calibration</span><span class="status approximation">nonvacuous shared result</span></div><p>The selected 24-nebula conclusion keeps assigned data, proportional fit, adopted coefficient, uncertainty, restricted range, explicit non-universality, and rough linearity together at one model.</p><span class="source-anchor"><code>qualified_conclusion_exhibits_nonvacuous_shared_calibration</code></span></div>
+
+        <p>The source-facing adapter distinguishes the qualified relation from the route that explains it. <code>hubble_source_inputs_make_shared_calibration_route_applicable</code> constructs the raw shared route from the observational setup, distance-weighted model selection, separate two-solution calculation, adopted-coefficient calculation, independent validation, and qualified assessment. <code>hubble_source_inputs_realize_structural_qualified_calibration_explanation</code> explains only the scoped rough relation. <code>HubbleQualifiedCalibrationDerivationObtains</code> retains that sample-model-fit-adoption-validation-assessment provenance; <code>hubble_source_derivation_makes_shared_calibration_route_applicable</code> reconstructs the route from it, and <code>hubble_source_inputs_realize_source_structural_qualified_calibration_explanation</code> preserves it without turning the result into a cosmological cause. The evidence projection remains separately visible as <code>qualified_conclusion_supports_shared_relation_model</code>.</p>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-data" data-concept-definition><h3>Observational data setup</h3><p>The selected 24-nebula sample with assigned radial velocities, qualified individual distances, and the full distance-scale construction.</p><span class="source-anchor"><code>ObservationalDataSetup</code></span></article>
+          <article class="concept-entry" id="concept-distance" data-concept-definition><h3>Qualified distance construction</h3><p>Cepheid, resolved-star, brightest-star, and cluster-luminosity criteria with the roughness and probable errors preserved.</p><span class="source-anchor"><code>brightestStarCriterionRoughAndCautiousAt</code></span></article>
+          <article class="concept-entry" id="concept-fit" data-concept-definition><h3>Proportional fit</h3><p>The distance term in the solar-motion equation, individual and grouped solutions, and calibration of the adopted coefficient.</p><span class="source-anchor"><code>EstablishedProportionalFit</code></span></article>
+          <article class="concept-entry" id="concept-validation" data-concept-definition><h3>Independent validation</h3><p>Distinct individual/group residual means and peculiar-motion interpretations, a counted most-distant Virgo subset, an all-22 mean check, and a separately scoped velocity-derived luminosity comparison whose excluded low-velocity object retains both the large-motion reason and the admissible-distance non-exception reason.</p><span class="source-anchor"><code>EstablishedIndependentValidation</code></span></article>
+          <article class="concept-entry" id="concept-rough" data-concept-definition><h3>Restricted rough-linear relation</h3><p>A dominant first approximation for the sampled range with uncertainty, nonuniversality, and possible future revision retained.</p><span class="source-anchor"><code>EstablishedQualifiedConclusion</code></span></article>
+          <article class="concept-entry" id="concept-distant" data-concept-definition><h3>NGC 7619 consistency</h3><p>A downstream comparison showing that the distant object is consistent with the already established qualified relation, without using it to establish that relation.</p><span class="source-anchor"><code>EstablishedDistantObjectConsistency</code></span></article>
+          <article class="concept-entry" id="concept-de-sitter" data-concept-definition><h3>Possible de Sitter interpretation</h3><p>A cosmological reading considered possible while explicitly not established and not developed into detailed consequences.</p><span class="source-anchor"><code>CosmologicalInterpretationScope</code></span></article>
+          <article class="concept-entry" id="concept-complete" data-concept-definition><h3>Complete scoped result</h3><p>The conjunction of data construction, calibrated fit, validation, qualified relation, downstream distant-object consistency, and tentative interpretation.</p><span class="source-anchor"><code>CompleteScopedResult</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared calibration model</h3><p>The reusable semantics for selected data, proportional calibration, uncertainty, restricted range, rough relation, and explicit theory–world grounding, including a direct proposition that the qualified route ingredients hold at one model.</p><span class="source-anchor"><code>toNebularDistanceVelocityCalibrationContext</code> · <code>qualified_conclusion_exhibits_nonvacuous_shared_calibration</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, formal separations, and provenance</h2></div>
+        <p>The source map declares seven routes, sixteen claims, and sixteen steps. Coverage assigns every atom its paper-local proposition, certifies each route from its exact dependency closure, reconstructs premise-bearing semantics from checked premise maps, and proves the route realization exhaustive.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependency</th><th>Output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Observational data</td><td>—</td><td>Qualified distance and velocity setup</td><td><span class="status paper-derivation">qualified distance construction</span></td></tr>
+          <tr><td>Proportional fit</td><td>Observational data</td><td>Calculation and calibrated fit</td><td><span class="status paper-derivation">individual and grouped linear fit</span></td></tr>
+          <tr><td>Independent validation</td><td>Proportional fit</td><td>Two residual scales, scoped Virgo influence, and distinct additional-sample checks</td><td><span class="status paper-derivation">evidential checks</span></td></tr>
+          <tr><td>Qualified conclusion</td><td>Independent validation</td><td>Restricted rough-linear relation</td><td><span class="status approximation">controlled approximation</span></td></tr>
+          <tr><td>Distant-object consistency</td><td>Qualified conclusion</td><td>NGC 7619 consistency with present conclusion</td><td><span class="status paper-derivation">post-conclusion evidence</span></td></tr>
+          <tr><td>Cosmological interpretation</td><td>Qualified conclusion</td><td>Raw possible scope plus qualified, unestablished de Sitter interpretation</td><td><span class="status expectation">author expectation</span></td></tr>
+          <tr><td>Complete scoped result</td><td>All six substantive routes</td><td>Complete paper assessment</td><td><span class="status deduction">logical assembly</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Observational data · <code>observational_data_route_is_semantically_realized</code></summary><div>Certifies the selected and qualified data setup as an independent premise-free route.</div></details>
+        <details><summary>Proportional fit · <code>proportional_fit_route_is_semantically_realized</code></summary><div>Uses the data certificate only for availability, reconstructs data plus model calculation, projects the residual-aware equation formula from the retained model, then reconstructs retained model plus two-solution calculation, and finally retained two-solution fit plus adoption calculation from checked premise maps.</div></details>
+        <details><summary>Independent validation · <code>independent_validation_route_is_semantically_realized</code></summary><div>Uses the fit certificate only for availability, reconstructs fit plus validation calculation from checked premises, and certifies the residual, Virgo, and additional-sample checks.</div></details>
+        <details><summary>Qualified conclusion · <code>qualified_conclusion_route_is_semantically_realized</code></summary><div>Uses validation only for availability, reconstructs validation plus the controlled assessment from checked premises, and preserves every restriction in the rough-linear conclusion.</div></details>
+        <details><summary>Distant-object consistency · <code>distant_object_consistency_route_is_semantically_realized</code></summary><div>Uses the qualified-conclusion certificate only for availability, reconstructs conclusion plus distant-object calculation from checked premises, and certifies NGC 7619 only as downstream consistency.</div></details>
+        <details><summary>Cosmological interpretation · <code>cosmological_interpretation_route_is_semantically_realized</code></summary><div>First certifies the raw tentative de Sitter scope as a premise-free author hypothesis, then uses the qualified-conclusion certificate only for availability and reconstructs both conclusion and scope from checked premises before producing the qualified interpretation.</div></details>
+        <details><summary>Complete result · <code>complete_scoped_result_route_is_semantically_realized</code></summary><div>Uses all six route certificates only for availability, reconstructs their six outputs from checked premises, and certifies the scope-preserving conjunction.</div></details>
+
+        <h3>Formal countermodels</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>A central fitted coefficient value</td><td>The quoted uncertainty report</td><td><code>central_coefficient_value_does_not_supply_reported_uncertainty</code></td></tr>
+          <tr><td>Assigned distances and velocities</td><td>A fitted relation</td><td><code>assigning_distances_and_velocities_does_not_fit_a_relation</code></td></tr>
+          <tr><td>Distance-weighted solar-motion model</td><td>Two reported fitted coefficients</td><td><code>distance_weighted_model_does_not_supply_two_reported_solutions</code></td></tr>
+          <tr><td>A named distance-weighted solar-motion model</td><td>The residual-aware p. 170 equation of condition</td><td><code>named_distance_weighted_model_does_not_supply_residual_aware_equation_of_condition</code></td></tr>
+          <tr><td>Two reported fitted coefficients</td><td>Adopted round calibration</td><td><code>two_reported_solutions_do_not_supply_adopted_round_calibration</code></td></tr>
+          <tr><td>Two positive-distance calibrations with identical actual radial readouts and nonzero residuals</td><td>An absolute coefficient fixed by the radial fit alone</td><td><code>identical_fitted_velocities_and_residuals_do_not_fix_the_distance_scale_or_coefficient</code></td></tr>
+          <tr><td>A rough restricted approximation</td><td>An exact universal law</td><td><code>a_rough_restricted_relation_is_not_an_exact_universal_law</code></td></tr>
+          <tr><td>A possible de Sitter effect</td><td>An established de Sitter explanation</td><td><code>a_possible_de_sitter_effect_is_not_an_established_explanation</code></td></tr>
+          <tr><td>Independent consistency checks</td><td>Elimination of uncertainty</td><td><code>independent_consistency_checks_do_not_eliminate_uncertainty</code></td></tr>
+          <tr><td>Distant-object consistency alone</td><td>Established rough relation</td><td><code>distant_object_consistency_does_not_establish_rough_relation</code></td></tr>
+          <tr><td>Individual residual interpretation</td><td>Grouped peculiar-motion interpretation</td><td><code>individual_residuals_do_not_supply_grouped_peculiar_motion</code></td></tr>
+          <tr><td>Uncounted Virgo influence</td><td>Four-object most-distant Virgo scope</td><td><code>uncounted_virgo_influence_does_not_supply_four_object_scope</code></td></tr>
+          <tr><td>Inhabited two-megaparsec Virgo subset</td><td>Maximal distance among all parent-sample nebulae</td><td><code>two_megaparsec_virgo_subset_does_not_imply_farthest_parent_members</code></td></tr>
+          <tr><td>Small unsigned observed velocity</td><td>Peculiar-velocity residual larger than the distance effect</td><td><code>small_unsigned_velocity_does_not_supply_dominant_peculiar_motion</code></td></tr>
+          <tr><td>Original negative observed velocity and solar reflex</td><td>Nonzero peculiar velocity without an assigned distance</td><td><code>negative_tabulated_velocity_does_not_force_a_nonzero_peculiar_motion</code></td></tr>
+          <tr><td>Small solar-corrected velocity relative to distance effect</td><td>Peculiar residual exceeding the distance effect</td><td><code>corrected_relative_smallness_does_not_make_peculiar_motion_exceed_the_distance_effect</code></td></tr>
+          <tr><td>Table 2 corrected distance</td><td>Adding rather than subtracting the solar reflex</td><td><code>table_two_velocity_distance_uses_subtraction_of_the_solar_reflex</code></td></tr>
+          <tr><td>Same observed velocity and distance effect</td><td>Identical residual with different solar corrections</td><td><code>one_distance_coefficient_does_not_identify_two_solar_corrected_residuals</code></td></tr>
+          <tr><td>Printed grouped Cartesian and speed reports</td><td>Exact Cartesian-to-polar speed agreement</td><td><code>the_grouped_cartesian_and_polar_reports_are_not_jointly_exact</code></td></tr>
+          <tr><td>Printed individual Cartesian and speed reports</td><td>Exact Cartesian-to-polar speed agreement</td><td><code>the_individual_cartesian_and_polar_reports_are_not_jointly_exact</code></td></tr>
+          <tr><td>Changing the observed velocity alone</td><td>Preservation of the consistently corrected peculiar motion</td><td><code>changing_only_observed_velocity_does_not_preserve_the_peculiar_motion</code></td></tr>
+          <tr><td>All-22-nebula mean check</td><td>Velocity-derived low-velocity exclusion scope</td><td><code>twenty_two_object_mean_check_does_not_supply_low_velocity_exclusion_scope</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify graph structure. <code>routes_have_exact_predecessor_graph</code>, <code>local_setup_steps_do_not_claim_unearned_predecessors</code>, <code>calculation_contracts_are_independent_hypotheses</code>, <code>interpretation_scope_is_independent_author_hypothesis</code>, <code>proportional_fit_route_consumes_source_ordered_intermediates_without_setup_wrappers</code>, <code>proportional_fit_route_exposes_equation_of_condition_formula</code>, and <code>downstream_result_steps_apply_selected_inputs</code> pin the corrected dependency direction. <code>every_source_claim_has_semantics</code> covers all nineteen claims, and <code>route_semantic_realization_is_exhaustive</code> starts from eight raw paper-local inputs and covers every route. Coverage uses <code>atomOfPremise</code> and <code>certifyPremiseAwareStep</code> so inherited physics is rebuilt from checked premises rather than extracted from route certificates. <code>rough_relation_precedes_distant_object_consistency_check</code> prevents the NGC check from flowing backward into the conclusion. Dedicated audits preserve controlled-approximation status in the relation, author-expectation status in the interpretation, and both in the complete result.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>Edwin Hubble, <em>A Relation between Distance and Radial Velocity among Extra-Galactic Nebulae</em>, Proceedings of the National Academy of Sciences 15 (1929), 168–173.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Checked paper-local theorems:</strong> <code>the_equatorial_zero_direction_selects_the_x_reflex</code>, <code>the_fitted_residual_is_the_solar_corrected_peculiar_velocity</code>, <code>corrected_velocity_is_distance_effect_plus_residual</code>, <code>relative_smallness_of_corrected_velocity_bounds_the_peculiar_motion</code>, <code>positive_small_corrected_velocity_gives_less_than_the_full_distance_effect</code>, <code>consistent_observer_change_preserves_corrected_and_peculiar_velocities</code>, <code>consistent_observer_change_preserves_relative_smallness</code>, <code>the_shared_radial_adapter_retains_the_actual_solar_correction</code>, <code>the_shared_radial_adapter_commutes_with_prescribed_calibration</code>, <code>the_actual_finite_fit_realizes_shared_radial_scale_comparison</code>, <code>rescaling_distance_and_coefficient_preserves_each_radial_readout</code>, <code>rescaling_preserves_the_actual_observer_correction_and_residual</code>, <code>a_positive_distance_rescaling_preserves_the_finite_physical_fit</code>, <code>a_nontrivial_positive_rescaling_changes_the_inferred_coefficient</code>, <code>the_shared_radial_adapter_retains_the_actual_fixed_weight_loss</code>, <code>distance_rescaling_preserves_the_actual_weighted_residual_loss</code>, <code>an_exact_nonzero_distance_anchor_fixes_the_common_scale</code>, <code>a_controlled_positive_distance_anchor_bounds_the_common_scale</code>, <code>a_scale_floor_and_distance_anchor_bound_the_calibrated_coefficient</code>, <code>the_control_has_two_positive_distances_and_nonzero_fit_residuals</code>, <code>identical_fitted_velocities_and_residuals_do_not_fix_the_distance_scale_or_coefficient</code>, <code>distance_calibration_uses_the_selected_radial_data</code>, <code>positive_fitted_coefficient_retains_radial_fit_scale_degeneracy</code>, <code>an_independent_distance_anchor_removes_this_scale_freedom</code>, <code>the_three_reported_solar_solutions_require_distinct_selections</code>, <code>corrected_ngc_404_velocity_bounds_the_relative_peculiar_motion</code>, <code>reported_fit_coefficients_retain_values_and_uncertainties</code>, <code>reported_fit_coefficients_derive_overlapping_probable_error_bands</code>, <code>reported_fit_and_adopted_coefficients_derive_physical_agreement</code>, <code>reported_residual_means_retain_distinct_values</code>, <code>the_source_equation_identifies_the_actual_corrected_residual</code>, <code>zero_residual_recovers_printed_equation_of_condition</code>, <code>selected_reliable_sample_has_distance_and_velocity_data</code>, <code>indicated_correlation_selects_distance_weighted_solar_motion_model</code>, <code>established_proportional_model_retains_equation_of_condition_formula</code>, <code>individual_and_grouped_solar_motion_solutions_establish_two_coefficients</code>, <code>established_individual_and_grouped_fit_derives_reported_band_compatibility</code>, <code>established_individual_and_grouped_fit_and_adoption_calibrate_distance_coefficient</code>, <code>the_calibrated_fit_retains_distance_scale_dependence</code>, <code>a_distance_anchor_bounds_the_calibrated_fit_coefficient</code>, <code>the_established_fit_retains_distinct_solar_solutions_and_actual_residuals</code>, <code>source_ordered_model_fits_and_adoption_calibrate_distance_coefficient</code>, <code>individual_and_grouped_solutions_calibrate_distance_coefficient</code>, <code>corrected_velocity_inputs_derive_the_relative_peculiar_comparison</code>, <code>residual_and_independent_checks_support_the_fitted_relation</code>, <code>validation_retains_two_residual_scales_and_four_virgo_objects</code>, <code>validation_retains_inhabited_two_megaparsec_farthest_virgo_sample</code>, <code>validation_retains_low_velocity_exclusion_scope</code>, <code>validation_retains_corrected_ngc_404_velocity_and_peculiar_bound</code>, <code>validation_realizes_open_scoped_coefficient_uncertainty_assessment</code>, <code>validation_establishes_open_coefficient_uncertainty_scope</code>, <code>checks_establish_only_a_qualified_rough_linear_relation</code>, <code>ngc_7619_check_is_consistent_with_established_rough_relation</code>, <code>de_sitter_effect_remains_a_possible_interpretation</code>, <code>de_sitter_scope_realizes_tentative_epistemic_status</code>, <code>qualified_conclusion_and_scope_establish_cosmological_interpretation</code>, <code>independent_routes_establish_complete_hubble_1929_result</code>, <code>calibration_model_retains_paper_semantics</code>, <code>hubble_calibration_setup_realizes_shared_selected_setup</code>, <code>qualified_conclusion_makes_shared_calibration_route_applicable</code>, <code>hubble_source_inputs_make_shared_calibration_route_applicable</code>, <code>hubble_source_inputs_realize_structural_qualified_calibration_explanation</code>, <code>hubble_source_derivation_makes_shared_calibration_route_applicable</code>, <code>hubble_source_inputs_realize_source_structural_qualified_calibration_explanation</code>, <code>qualified_conclusion_realizes_shared_calibration</code>, <code>qualified_conclusion_exhibits_nonvacuous_shared_calibration</code>, <code>qualified_conclusion_supports_shared_relation_model</code>, <code>qualified_conclusion_realizes_every_shared_claim</code>, <code>hubble_calibration_model_inputs_establish_theory_model_grounding</code>, <code>qualified_conclusion_establishes_grounded_shared_calibration</code>, <code>grounded_hubble_calibration_transfers_every_shared_claim</code>, <code>small_unsigned_velocity_does_not_supply_dominant_peculiar_motion</code>, <code>negative_tabulated_velocity_does_not_force_a_nonzero_peculiar_motion</code>, <code>corrected_relative_smallness_does_not_make_peculiar_motion_exceed_the_distance_effect</code>, <code>the_ngc_404_diagnostic_has_a_computed_comparable_negative_residual</code>, <code>table_two_velocity_distance_uses_subtraction_of_the_solar_reflex</code>, <code>one_distance_coefficient_does_not_identify_two_solar_corrected_residuals</code>, <code>the_two_cartesian_solar_reports_give_different_equatorial_corrections</code>, <code>the_grouped_cartesian_and_polar_reports_are_not_jointly_exact</code>, <code>the_individual_cartesian_and_polar_reports_are_not_jointly_exact</code>, <code>changing_only_observed_velocity_does_not_preserve_the_peculiar_motion</code>, <code>two_megaparsec_virgo_subset_does_not_imply_farthest_parent_members</code>, <code>named_distance_weighted_model_does_not_supply_residual_aware_equation_of_condition</code>, <code>central_coefficient_value_does_not_supply_reported_uncertainty</code>, <code>assigning_distances_and_velocities_does_not_fit_a_relation</code>, <code>distance_weighted_model_does_not_supply_two_reported_solutions</code>, <code>two_reported_solutions_do_not_supply_adopted_round_calibration</code>, <code>overlapping_reported_probable_error_bands_do_not_select_a_unique_coefficient</code>, <code>a_rough_restricted_relation_is_not_an_exact_universal_law</code>, <code>a_possible_de_sitter_effect_is_not_an_established_explanation</code>, <code>independent_consistency_checks_do_not_eliminate_uncertainty</code>, <code>distant_object_consistency_does_not_establish_rough_relation</code>, <code>individual_residuals_do_not_supply_grouped_peculiar_motion</code>, <code>uncounted_virgo_influence_does_not_supply_four_object_scope</code>, <code>twenty_two_object_mean_check_does_not_supply_low_velocity_exclusion_scope</code>.</p>
+          <p><strong>Checked route-realization theorems:</strong> <code>every_source_claim_has_semantics</code>, <code>observational_data_route_is_semantically_realized</code>, <code>proportional_fit_route_is_semantically_realized</code>, <code>independent_validation_route_is_semantically_realized</code>, <code>qualified_conclusion_route_is_semantically_realized</code>, <code>distant_object_consistency_route_is_semantically_realized</code>, <code>cosmological_interpretation_route_is_semantically_realized</code>, <code>complete_scoped_result_route_is_semantically_realized</code>, <code>route_semantic_realization_is_exhaustive</code>.</p>
+          <p><strong>Checked source-map theorems:</strong> <code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>local_setup_steps_do_not_claim_unearned_predecessors</code>, <code>calculation_contracts_are_independent_hypotheses</code>, <code>interpretation_scope_is_independent_author_hypothesis</code>, <code>proportional_fit_route_consumes_source_ordered_intermediates_without_setup_wrappers</code>, <code>proportional_fit_route_exposes_equation_of_condition_formula</code>, <code>downstream_result_steps_apply_selected_inputs</code>, <code>rough_relation_precedes_distant_object_consistency_check</code>, <code>dependent_routes_consume_certified_predecessor_outputs</code>, <code>qualified_conclusion_retains_controlled_approximation_status</code>, <code>interpretation_scope_retains_author_expectation_status</code>, <code>complete_result_retains_approximation_and_expectation_scope</code>.</p>
+          <p><strong>Semantic atoms:</strong> <code>observationalDataSetup</code>, <code>proportionalModelSelectionCalculation</code>, <code>establishedProportionalModel</code>, <code>equationOfConditionFormula</code>, <code>individualAndGroupedFitCalculation</code>, <code>establishedIndividualAndGroupedFit</code>, <code>reportedFitBandCompatibility</code>, <code>adoptedCoefficientCalculation</code>, <code>establishedProportionalFit</code>, <code>independentValidationCalculation</code>, <code>establishedIndependentValidation</code>, <code>openCoefficientUncertaintyScope</code>, <code>qualifiedConclusionAssessment</code>, <code>establishedQualifiedConclusion</code>, <code>distantObjectConsistencyCalculation</code>, <code>establishedDistantObjectConsistency</code>, <code>cosmologicalInterpretationScope</code>, <code>qualifiedCosmologicalInterpretationScope</code>, <code>completeScopedResult</code>.</p>
+          <p><strong>Source claims:</strong> <code>observationalData</code>, <code>modelSelectionCalculation</code>, <code>proportionalModelResult</code>, <code>equationFormula</code>, <code>individualAndGroupedFitCalculation</code>, <code>individualAndGroupedFitResult</code>, <code>reportedFitBandCompatibility</code>, <code>adoptedCoefficientCalculation</code>, <code>fitResult</code>, <code>validationCalculation</code>, <code>validationResult</code>, <code>coefficientUncertaintyScope</code>, <code>conclusionAssessment</code>, <code>qualifiedConclusion</code>, <code>distantCheckCalculation</code>, <code>distantCheckResult</code>, <code>interpretationScope</code>, <code>qualifiedInterpretation</code>, <code>completeResult</code>.</p>
+          <p><strong>Source-ordered inference steps:</strong> <code>stateObservationalData</code>, <code>supplyProportionalModelSelectionCalculation</code>, <code>deriveProportionalModel</code>, <code>retainEquationOfConditionFormula</code>, <code>supplyIndividualAndGroupedFitCalculation</code>, <code>deriveIndividualAndGroupedFit</code>, <code>deriveReportedFitBandCompatibility</code>, <code>supplyAdoptedCoefficientCalculation</code>, <code>deriveProportionalFit</code>, <code>calculateIndependentValidation</code>, <code>deriveIndependentValidation</code>, <code>deriveOpenCoefficientUncertaintyScope</code>, <code>assessQualifiedConclusion</code>, <code>deriveQualifiedConclusion</code>, <code>calculateDistantObjectConsistency</code>, <code>deriveDistantObjectConsistency</code>, <code>stateInterpretationScope</code>, <code>retainInterpretationScope</code>, <code>assembleCompleteResult</code>.</p>
+          <p><strong>Independent argument routes:</strong> <code>observationalData</code>, <code>proportionalFit</code>, <code>independentValidation</code>, <code>qualifiedConclusion</code>, <code>distantObjectConsistency</code>, <code>cosmologicalInterpretation</code>, <code>completeScopedResult</code>.</p>
+          <p><strong>Argument-route classifications:</strong> <code>qualifiedDistanceConstruction</code>, <code>individualAndGroupedLinearFit</code>, <code>residualAndIndependentChecks</code>, <code>restrictedRoughLinearConclusion</code>, <code>postConclusionDistantObjectCheck</code>, <code>possibleDeSitterInterpretation</code>, <code>completePaperAssessment</code>.</p>
+        </div>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (106)</h3><p class="identifier-run"><code>the_equatorial_zero_direction_selects_the_x_reflex</code>, <code>antipodal_directions_have_opposite_solar_reflex</code>, <code>the_fitted_residual_is_the_solar_corrected_peculiar_velocity</code>, <code>corrected_velocity_is_distance_effect_plus_residual</code>, <code>relative_smallness_of_corrected_velocity_bounds_the_peculiar_motion</code>, <code>positive_small_corrected_velocity_gives_less_than_the_full_distance_effect</code>, <code>consistent_observer_change_preserves_corrected_and_peculiar_velocities</code>, <code>consistent_observer_change_preserves_relative_smallness</code>, <code>the_shared_radial_adapter_retains_the_actual_solar_correction</code>, <code>the_shared_radial_adapter_commutes_with_prescribed_calibration</code>, <code>the_actual_finite_fit_realizes_shared_radial_scale_comparison</code>, <code>rescaling_distance_and_coefficient_preserves_each_radial_readout</code>, <code>rescaling_preserves_the_actual_observer_correction_and_residual</code>, <code>a_positive_distance_rescaling_preserves_the_finite_physical_fit</code>, <code>a_nontrivial_positive_rescaling_changes_the_inferred_coefficient</code>, <code>the_shared_radial_adapter_retains_the_actual_fixed_weight_loss</code>, <code>distance_rescaling_preserves_the_actual_weighted_residual_loss</code>, <code>a_positive_recalibration_preserves_the_finite_fit_but_changes_its_coefficient</code>, <code>an_exact_nonzero_distance_anchor_fixes_the_common_scale</code>, <code>a_controlled_positive_distance_anchor_bounds_the_common_scale</code>, <code>a_scale_floor_and_distance_anchor_bound_the_calibrated_coefficient</code>, <code>a_subdistance_anchor_error_bounds_the_calibrated_coefficient</code>, <code>an_antipodal_pair_decodes_the_coefficient_after_its_residuals_are_removed</code>, <code>an_antipodal_pair_with_bounded_residuals_bounds_the_coefficient</code>, <code>an_antipodal_pair_identifies_the_coefficient_even_when_the_solar_solution_changes</code>, <code>a_same_direction_pair_at_distinct_distances_decodes_the_coefficient</code>, <code>an_exact_distance_scale_does_not_remove_a_joint_solar_coefficient_degeneracy</code>, <code>the_control_has_two_positive_distances_and_nonzero_fit_residuals</code>, <code>identical_fitted_velocities_and_residuals_do_not_fix_the_distance_scale_or_coefficient</code>, <code>distinct_directions_and_exact_distances_can_retain_a_joint_fit_ambiguity</code>, <code>nonzero_residuals_saturate_the_antipodal_coefficient_error_bound</code>, <code>bounded_antipodal_residuals_do_not_identify_an_exact_coefficient</code>, <code>distance_calibration_uses_the_selected_radial_data</code>, <code>positive_fitted_coefficient_retains_radial_fit_scale_degeneracy</code>, <code>an_independent_distance_anchor_removes_this_scale_freedom</code>, <code>the_three_reported_solar_solutions_require_distinct_selections</code>, <code>corrected_ngc_404_velocity_bounds_the_relative_peculiar_motion</code>, <code>reported_fit_coefficients_retain_values_and_uncertainties</code>, <code>reported_fit_coefficients_derive_overlapping_probable_error_bands</code>, <code>reported_fit_and_adopted_coefficients_derive_physical_agreement</code>, <code>reported_residual_means_retain_distinct_values</code>, <code>the_source_equation_identifies_the_actual_corrected_residual</code>, <code>zero_residual_recovers_printed_equation_of_condition</code>, <code>selected_reliable_sample_has_distance_and_velocity_data</code>, <code>indicated_correlation_selects_distance_weighted_solar_motion_model</code>, <code>established_proportional_model_retains_equation_of_condition_formula</code>, <code>individual_and_grouped_solar_motion_solutions_establish_two_coefficients</code>, <code>established_individual_and_grouped_fit_derives_reported_band_compatibility</code>, <code>established_individual_and_grouped_fit_and_adoption_calibrate_distance_coefficient</code>, <code>the_calibrated_fit_retains_distance_scale_dependence</code>, <code>a_distance_anchor_bounds_the_calibrated_fit_coefficient</code>, <code>the_established_fit_retains_distinct_solar_solutions_and_actual_residuals</code>, <code>source_ordered_model_fits_and_adoption_calibrate_distance_coefficient</code>, <code>individual_and_grouped_solutions_calibrate_distance_coefficient</code>, <code>corrected_velocity_inputs_derive_the_relative_peculiar_comparison</code>, <code>residual_and_independent_checks_support_the_fitted_relation</code>, <code>validation_retains_two_residual_scales_and_four_virgo_objects</code>, <code>validation_retains_inhabited_two_megaparsec_farthest_virgo_sample</code>, <code>validation_retains_low_velocity_exclusion_scope</code>, <code>validation_retains_corrected_ngc_404_velocity_and_peculiar_bound</code>, <code>validation_realizes_open_scoped_coefficient_uncertainty_assessment</code>, <code>validation_establishes_open_coefficient_uncertainty_scope</code>, <code>checks_establish_only_a_qualified_rough_linear_relation</code>, <code>ngc_7619_check_is_consistent_with_established_rough_relation</code>, <code>de_sitter_effect_remains_a_possible_interpretation</code>, <code>de_sitter_scope_realizes_tentative_epistemic_status</code>, <code>qualified_conclusion_and_scope_establish_cosmological_interpretation</code>, <code>independent_routes_establish_complete_hubble_1929_result</code>, <code>calibration_model_retains_paper_semantics</code>, <code>hubble_calibration_setup_realizes_shared_selected_setup</code>, <code>qualified_conclusion_makes_shared_calibration_route_applicable</code>, <code>hubble_source_inputs_make_shared_calibration_route_applicable</code>, <code>hubble_source_inputs_realize_structural_qualified_calibration_explanation</code>, <code>hubble_source_derivation_makes_shared_calibration_route_applicable</code>, <code>hubble_source_inputs_realize_source_structural_qualified_calibration_explanation</code>, <code>qualified_conclusion_realizes_shared_calibration</code>, <code>qualified_conclusion_exhibits_nonvacuous_shared_calibration</code>, <code>qualified_conclusion_supports_shared_relation_model</code>, <code>qualified_conclusion_realizes_every_shared_claim</code>, <code>hubble_calibration_model_inputs_establish_theory_model_grounding</code>, <code>qualified_conclusion_establishes_grounded_shared_calibration</code>, <code>grounded_hubble_calibration_transfers_every_shared_claim</code>, <code>small_unsigned_velocity_does_not_supply_dominant_peculiar_motion</code>, <code>negative_tabulated_velocity_does_not_force_a_nonzero_peculiar_motion</code>, <code>corrected_relative_smallness_does_not_make_peculiar_motion_exceed_the_distance_effect</code>, <code>the_ngc_404_diagnostic_has_a_computed_comparable_negative_residual</code>, <code>table_two_velocity_distance_uses_subtraction_of_the_solar_reflex</code>, <code>one_distance_coefficient_does_not_identify_two_solar_corrected_residuals</code>, <code>the_two_cartesian_solar_reports_give_different_equatorial_corrections</code>, <code>the_grouped_cartesian_and_polar_reports_are_not_jointly_exact</code>, <code>the_individual_cartesian_and_polar_reports_are_not_jointly_exact</code>, <code>changing_only_observed_velocity_does_not_preserve_the_peculiar_motion</code>, <code>two_megaparsec_virgo_subset_does_not_imply_farthest_parent_members</code>, <code>named_distance_weighted_model_does_not_supply_residual_aware_equation_of_condition</code>, <code>central_coefficient_value_does_not_supply_reported_uncertainty</code>, <code>assigning_distances_and_velocities_does_not_fit_a_relation</code>, <code>distance_weighted_model_does_not_supply_two_reported_solutions</code>, <code>two_reported_solutions_do_not_supply_adopted_round_calibration</code>, <code>overlapping_reported_probable_error_bands_do_not_select_a_unique_coefficient</code>, <code>a_rough_restricted_relation_is_not_an_exact_universal_law</code>, <code>a_possible_de_sitter_effect_is_not_an_established_explanation</code>, <code>independent_consistency_checks_do_not_eliminate_uncertainty</code>, <code>distant_object_consistency_does_not_establish_rough_relation</code>, <code>individual_residuals_do_not_supply_grouped_peculiar_motion</code>, <code>uncounted_virgo_influence_does_not_supply_four_object_scope</code>, <code>twenty_two_object_mean_check_does_not_supply_low_velocity_exclusion_scope</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (9)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>observational_data_route_is_semantically_realized</code>, <code>proportional_fit_route_is_semantically_realized</code>, <code>independent_validation_route_is_semantically_realized</code>, <code>qualified_conclusion_route_is_semantically_realized</code>, <code>distant_object_consistency_route_is_semantically_realized</code>, <code>cosmological_interpretation_route_is_semantically_realized</code>, <code>complete_scoped_result_route_is_semantically_realized</code>, <code>route_semantic_realization_is_exhaustive</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (15)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>local_setup_steps_do_not_claim_unearned_predecessors</code>, <code>calculation_contracts_are_independent_hypotheses</code>, <code>interpretation_scope_is_independent_author_hypothesis</code>, <code>proportional_fit_route_consumes_source_ordered_intermediates_without_setup_wrappers</code>, <code>proportional_fit_route_exposes_equation_of_condition_formula</code>, <code>downstream_result_steps_apply_selected_inputs</code>, <code>rough_relation_precedes_distant_object_consistency_check</code>, <code>dependent_routes_consume_certified_predecessor_outputs</code>, <code>qualified_conclusion_retains_controlled_approximation_status</code>, <code>interpretation_scope_retains_author_expectation_status</code>, <code>complete_result_retains_approximation_and_expectation_scope</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (19)</h3><p class="identifier-run"><code>observationalDataSetup</code>, <code>proportionalModelSelectionCalculation</code>, <code>establishedProportionalModel</code>, <code>equationOfConditionFormula</code>, <code>individualAndGroupedFitCalculation</code>, <code>establishedIndividualAndGroupedFit</code>, <code>reportedFitBandCompatibility</code>, <code>adoptedCoefficientCalculation</code>, <code>establishedProportionalFit</code>, <code>independentValidationCalculation</code>, <code>establishedIndependentValidation</code>, <code>openCoefficientUncertaintyScope</code>, <code>qualifiedConclusionAssessment</code>, <code>establishedQualifiedConclusion</code>, <code>distantObjectConsistencyCalculation</code>, <code>establishedDistantObjectConsistency</code>, <code>cosmologicalInterpretationScope</code>, <code>qualifiedCosmologicalInterpretationScope</code>, <code>completeScopedResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (19)</h3><p class="identifier-run"><code>observationalData</code>, <code>modelSelectionCalculation</code>, <code>proportionalModelResult</code>, <code>equationFormula</code>, <code>individualAndGroupedFitCalculation</code>, <code>individualAndGroupedFitResult</code>, <code>reportedFitBandCompatibility</code>, <code>adoptedCoefficientCalculation</code>, <code>fitResult</code>, <code>validationCalculation</code>, <code>validationResult</code>, <code>coefficientUncertaintyScope</code>, <code>conclusionAssessment</code>, <code>qualifiedConclusion</code>, <code>distantCheckCalculation</code>, <code>distantCheckResult</code>, <code>interpretationScope</code>, <code>qualifiedInterpretation</code>, <code>completeResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (19)</h3><p class="identifier-run"><code>stateObservationalData</code>, <code>supplyProportionalModelSelectionCalculation</code>, <code>deriveProportionalModel</code>, <code>retainEquationOfConditionFormula</code>, <code>supplyIndividualAndGroupedFitCalculation</code>, <code>deriveIndividualAndGroupedFit</code>, <code>deriveReportedFitBandCompatibility</code>, <code>supplyAdoptedCoefficientCalculation</code>, <code>deriveProportionalFit</code>, <code>calculateIndependentValidation</code>, <code>deriveIndependentValidation</code>, <code>deriveOpenCoefficientUncertaintyScope</code>, <code>assessQualifiedConclusion</code>, <code>deriveQualifiedConclusion</code>, <code>calculateDistantObjectConsistency</code>, <code>deriveDistantObjectConsistency</code>, <code>stateInterpretationScope</code>, <code>retainInterpretationScope</code>, <code>assembleCompleteResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (7)</h3><p class="identifier-run"><code>observationalData</code>, <code>proportionalFit</code>, <code>independentValidation</code>, <code>qualifiedConclusion</code>, <code>distantObjectConsistency</code>, <code>cosmologicalInterpretation</code>, <code>completeScopedResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (7)</h3><p class="identifier-run"><code>qualifiedDistanceConstruction</code>, <code>individualAndGroupedLinearFit</code>, <code>residualAndIndependentChecks</code>, <code>restrictedRoughLinearConclusion</code>, <code>postConclusionDistantObjectCheck</code>, <code>possibleDeSitterInterpretation</code>, <code>completePaperAssessment</code></p></div>
+      </section>
+    </details>
+          <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="observationalData">
+        <h3 data-route-field="identifier"><code>observationalData</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedDistanceConstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateObservationalData</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>observationalData</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="proportionalFit">
+        <h3 data-route-field="identifier"><code>proportionalFit</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>individualAndGroupedLinearFit</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>observationalData</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyProportionalModelSelectionCalculation</code>, <code>deriveProportionalModel</code>, <code>retainEquationOfConditionFormula</code>, <code>supplyIndividualAndGroupedFitCalculation</code>, <code>deriveIndividualAndGroupedFit</code>, <code>deriveReportedFitBandCompatibility</code>, <code>supplyAdoptedCoefficientCalculation</code>, <code>deriveProportionalFit</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>equationFormula</code>, <code>fitResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="independentValidation">
+        <h3 data-route-field="identifier"><code>independentValidation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>residualAndIndependentChecks</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>proportionalFit</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateIndependentValidation</code>, <code>deriveIndependentValidation</code>, <code>deriveOpenCoefficientUncertaintyScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>validationCalculation</code>, <code>validationResult</code>, <code>coefficientUncertaintyScope</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="qualifiedConclusion">
+        <h3 data-route-field="identifier"><code>qualifiedConclusion</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>restrictedRoughLinearConclusion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>independentValidation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assessQualifiedConclusion</code>, <code>deriveQualifiedConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>conclusionAssessment</code>, <code>qualifiedConclusion</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="distantObjectConsistency">
+        <h3 data-route-field="identifier"><code>distantObjectConsistency</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>postConclusionDistantObjectCheck</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>qualifiedConclusion</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateDistantObjectConsistency</code>, <code>deriveDistantObjectConsistency</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>distantCheckCalculation</code>, <code>distantCheckResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="cosmologicalInterpretation">
+        <h3 data-route-field="identifier"><code>cosmologicalInterpretation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>possibleDeSitterInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>qualifiedConclusion</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateInterpretationScope</code>, <code>retainInterpretationScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>interpretationScope</code>, <code>qualifiedInterpretation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeScopedResult">
+        <h3 data-route-field="identifier"><code>completeScopedResult</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>observationalData</code>, <code>proportionalFit</code>, <code>independentValidation</code>, <code>qualifiedConclusion</code>, <code>distantObjectConsistency</code>, <code>cosmologicalInterpretation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition preserves seven routes and nineteen claims, the reported samples and coefficients, distinct solar solutions, both residual means, the inhabited maximal Virgo subset, and the source-ordered model/formula/fit/adoption chain. NGC 404's peculiar-motion comparison is derived conditionally after solar subtraction; its negative observed velocity alone does not establish the comparison. The restricted first-approximation conclusion, downstream NGC 7619 consistency, tentative de Sitter scope, twenty-three countermodels, and shared calibration grounding remain separate. The fit retains its actual distance-scale dependence; a distance anchor is a separate input.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Hubble1929.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Hubble1929/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Hubble1929/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-data","label":"Stage: observational data","terms":["observational data setup","selected 24-nebula sample","assigned radial velocities"]},
+      {"target":"concept-distance","label":"Method: distance construction","terms":["qualified distance construction","distance scale","considerable probable errors","brightest-star criterion"]},
+      {"target":"concept-fit","label":"Result: proportional fit","terms":["proportional fit","proportional velocity–distance model","adopted coefficient","individual and grouped solutions"]},
+      {"target":"concept-validation","label":"Evidence: independent validation","terms":["independent validation","consistency checks","150 and 110","peculiar motions","four most-distant Virgo objects","Virgo-cluster motions","low-velocity exclusion","large relative peculiar motion","admissible distance assignment"]},
+      {"target":"concept-rough","label":"Result: rough linear relation","terms":["restricted rough-linear relation","roughly linear first approximation","exact universal law","sampled range"]},
+      {"target":"concept-distant","label":"Evidence: NGC 7619 consistency","terms":["NGC 7619","distant-object consistency","present conclusions","post-conclusion evidence"]},
+      {"target":"concept-de-sitter","label":"Interpretation: de Sitter","terms":["possible de Sitter interpretation","de Sitter effect","tentative cosmological interpretation"]},
+      {"target":"concept-complete","label":"Synthesis: scoped result","terms":["complete scoped result","complete paper assessment"]},
+      {"target":"concept-shared","label":"Semantics: shared calibration","terms":["shared calibration model","shared calibration semantics","theory–model grounding"]},
+      {"target":"eq-data","label":"Equation 1: data construction","terms":["46 available radial velocities","24-nebula selected sample"]},
+      {"target":"eq-model","label":"Equation 2: fitted coefficients","terms":["465 ± 50","513 ± 60","500 kilometres per second per million parsecs","solar-motion contribution"]},
+      {"target":"eq-validation","label":"Equation 3: supporting checks","terms":["150 and 110","four most-distant Virgo objects","22-nebula mean check","velocity-derived luminosity comparison","low-velocity exclusion"]},
+      {"target":"eq-conclusion","label":"Equation 4: qualified relation","terms":["future revision","observational uncertainty"]},
+      {"target":"eq-distant-check","label":"Equation 5: downstream consistency","terms":["NGC 7619 distance-and-magnitude comparison","distant-object consistency"]},
+      {"target":"eq-interpretation","label":"Equation 6: tentative status","terms":["two proposed redshift sources","possible and unestablished"]},
+      {"target":"eq-complete","label":"Equation 7: complete result","terms":["scope-preserving assembly","approximation and author-expectation ancestry"]},
+      {"target":"eq-shared","label":"Equation 8: shared grounding","terms":["established qualified calibration","transfer of every shared claim","observed world"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

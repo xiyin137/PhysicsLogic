@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Gaiotto, Kapustin, Seiberg, and Willett's Generalized Global Symmetries.">
+  <title>Generalized Global Symmetries — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 065</span></div>
+      <p class="kicker">Formal reconstruction · Higher-form symmetry and pure Maxwell theory</p>
+      <h1>Generalized Global Symmetries</h1>
+      <p class="subtitle">The logical anatomy of topological symmetry defects, Abelian positive-form groups, linking actions, compact-space selection rules, electric and magnetic Maxwell symmetries, their mixed anomaly, and the photon as a double Goldstone mode</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> D. Gaiotto, A. Kapustin, N. Seiberg, and B. Willett</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.GeneralizedGlobalSymmetries2014</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">A q-form global symmetry is encoded by faithful group-labeled topological defects of codimension q+1, with fusion following group multiplication and charged operators supported in q dimensions. For positive q, an explicit continuous deformation exchanging the time-ordered parallel defects forces the ordered products, and hence the faithful group labels, to commute. Linked defects act on charged operators by representation-valued phases. On compact spacetime, a charged loop wrapping a nontrivial cycle has vanishing expectation only when the Ward identity and nontrivial phase are both supplied. In pure four-dimensional U(1) Maxwell theory, the equation of motion and Bianchi identity close the electric and magnetic two-form currents; an explicit current-to-symmetry principle yields two continuous one-form symmetries. A generic magnetic background obstructs electric-current conservation, no well-defined improvement restores it, and an anomaly criterion gives a mixed anomaly and forbids simultaneous gauging. Unit Wilson and 't Hooft loops carry electric and magnetic line charges. Their Coulomb behavior diagnoses spontaneous breaking of both symmetries. A massless photon has the stated matrix elements with both currents; an explicit generalized Goldstone principle then identifies that same photon as the Goldstone mode of both one-form symmetries.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">6 routes · 40 semantic claims · 40 sourced steps · 6 formal countermodels · 3 independent roots · Maxwell current route forks into anomaly and Goldstone branches · functional line-charge realization · two shared broken-spectrum realizations · theory/model grounding kept separate</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The first route gives an intrinsic definition of higher-form symmetry. Group elements label faithful topological defects, their support has the required codimension, fusion realizes group multiplication, and charged operators have the form degree as their worldvolume dimension. For positive form degree, a topological deformation exchanges two parallel defects. Faithfulness then turns equality of exchanged defects into commutativity of their group labels. A separate linking law makes the action phases a group representation and supplies the phase action on linked charged operators.</p>
+        <p>The second independent route is a compact-spacetime selection rule. A charged loop wraps a homologically nontrivial cycle. A symmetry change of variables produces a Ward identity in which the expectation value equals its nontrivial phase times itself; algebra then forces the expectation value to vanish. Compactness and charge alone do not suffice without the Ward identity.</p>
+        <p>The third root specializes to pure four-dimensional Maxwell theory. The displayed electric and magnetic two-form currents are closed by the equation of motion and Bianchi identity. Once assigned to their sectors, a closed-current principle produces electric and magnetic one-form symmetries. Two downstream routes use this result independently. Coupling a generic magnetic background makes the electric current nonconserved and, with the absence of a well-defined improvement, triggers the mixed-anomaly criterion. Separately, Wilson and 't Hooft line data, Coulomb loop behavior, and a loop-breaking criterion show both symmetries are spontaneously broken. The current-photon matrix elements and generalized Goldstone principle then make the massless photon the Goldstone mode of both.</p>
+        <p>Lean proves the exact logical consequences of the stated definitions and hypotheses. Differential-form linearity, field equations, background response, Coulomb behavior, current-photon matrix elements, and the physical current, anomaly, breaking, and Goldstone principles remain named inputs.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement, equation, dependency, and qualifier below comes only from <code>GeneralizedGlobalSymmetries2014.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Twenty-three source contracts are premise-free; each of the ten dependent steps reopens its exact declared premise map before applying a paper-local theorem. Route certificates establish predecessor availability and are not mined for semantic witnesses. The formulas shown are direct typographic translations of relations encoded there; no additional examples, gauge groups, phase classifications, or consequences from the broader paper are introduced.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#kinematics">2 · Defects and linking</a><a href="#selection">3 · Selection rule</a><a href="#maxwell">4 · Maxwell symmetries</a><a href="#anomaly">5 · Mixed anomaly</a><a href="#breaking">6 · Breaking and photon</a><a href="#shared">7 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Three independent roots support five logically distinct routes</h2></div>
+        <p class="lead dropcap">General higher-form kinematics and the compact selection rule do not depend on the Maxwell example. The Maxwell-current construction is a third independent root. Its declared route dependency makes the current assignments and two-symmetry result available to both downstream branches; the certificate itself is not used as a source of semantic witnesses. The anomaly route and spontaneous-breaking route do not depend on one another.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-independent"><div class="route-node entropy"><strong>Higher-form kinematics</strong><span>topological defects · fusion · positive-form Abelianity · linking phases</span></div><div class="route-node mode"><strong>Compact selection rule</strong><span>nontrivial winding · Ward identity · nontrivial phase · vanishing loop amplitude</span></div></div>
+          <div class="route-node extension"><strong>Pure Maxwell current construction</strong><span>electric and magnetic currents · closure · sector assignment · two one-form symmetries</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ two independent consequences</div>
+          <div class="route-independent"><div class="route-node warning"><strong>Mixed-anomaly branch</strong><span>magnetic background · electric obstruction · no improvement · not jointly gaugeable</span></div><div class="route-node primary"><strong>Spontaneous-breaking branch</strong><span>Wilson/'t Hooft order parameters · Coulomb law · both symmetries broken · photon Goldstone</span></div></div>
+          <figcaption id="route-caption">Figure 1. Direct dependencies encoded in <code>routes</code>. The source map names the photon-Goldstone statement as its main conclusion while certifying the other four routes independently.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>What the formalization requires</th></tr></thead><tbody>
+          <tr><td>Defect definition to positive-form Abelianity</td><td><span class="status paper-derivation">topological deformation</span></td><td>Positive degree, continuous exchange witness, ordered-product equality, fusion, and injective labeling.</td></tr>
+          <tr><td>Linked defect to charged-operator phase</td><td><span class="status paper-derivation">definition + deduction</span></td><td>A separate linking action whose phases obey identity and multiplication laws.</td></tr>
+          <tr><td>Compact charged loop to zero expectation</td><td><span class="status principle">Ward identity</span></td><td>Compact winding, charge, the change-of-variables identity, and nontrivial phase.</td></tr>
+          <tr><td>Maxwell fields to closed currents</td><td><span class="status principle">imported field equations</span></td><td>Current definitions, exterior-derivative linearity, equation of motion, and Bianchi identity.</td></tr>
+          <tr><td>Closed currents to symmetries</td><td><span class="status principle">physical principle</span></td><td>Sector assignments and the principle that a closed two-form current generates a continuous one-form symmetry.</td></tr>
+          <tr><td>Background obstruction to mixed anomaly</td><td><span class="status paper-derivation">obstruction + criterion</span></td><td>Generic background response, no well-defined current improvement, and an explicit anomaly criterion.</td></tr>
+          <tr><td>Coulomb loops to broken symmetries</td><td><span class="status principle">imported behavior + criterion</span></td><td>Genuine charged line data, Coulomb loop laws, and the loop-order-parameter breaking principle.</td></tr>
+          <tr><td>Broken currents to photon Goldstone</td><td><span class="status principle">matrix elements + Goldstone principle</span></td><td>Masslessness, both current matrix elements, current assignments, and the generalized Goldstone bridge.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="kinematics">
+        <div class="section-head"><span class="section-number">02</span><h2>A higher-form symmetry is defined by faithful topological defects and their linked action</h2></div>
+        <p class="lead">Let the spacetime dimension be d and the symmetry form degree be q, with q smaller than d. Every group label selects a topological defect. Its support dimension is d−q−1; fusion of two defects follows multiplication of their labels; and the label map is injective. Every charged operator has support dimension q.</p>
+
+        <div class="equation" id="eq-definition">
+          defect support dimension + q + 1 = spacetime dimension,
+          <br>
+          defect(g) fused with defect(h) = defect(gh),
+          <br>
+          faithful labels + q-dimensional charged operators.
+          <span class="condition">intrinsic higher-form symmetry kinematics</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <h3>Why positive-form symmetry groups commute</h3>
+        <p>When q is positive, the defect at t+epsilon can be continuously deformed to t-epsilon. Lean keeps a deformation witness for every pair before accepting equality of their ordered fused defects. The fusion law then identifies those products with the defects labeled gh and hg, and faithfulness turns equality of defects into equality of labels.</p>
+
+        <div class="equation" id="eq-abelian">
+          q &gt; 0 and exists continuous deformation D(g,h)
+          <br>
+          and defect(g)·defect(h) = defect(h)·defect(g)
+          <br>
+          → defect(gh) = defect(hg)
+          → gh = hg.
+          <span class="condition">injectivity is the final logical step</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Positive-form Abelianity theorem</span><span class="status paper-derivation">continuous exchange + faithful fusion</span></div><p>The intrinsic kinematics and witness-bearing positive-form exchange premise establish commutativity of all symmetry labels. <code>positive_form_exchange_retains_continuous_deformation</code> exposes the witness separately, while <code>commuting_ordered_products_do_not_supply_continuous_defect_exchange</code> blocks replacing it with the resulting algebraic equality.</p><span class="source-anchor"><code>positive_form_symmetry_labels_commute</code> · §3</span></div>
+
+        <h3>Linking action</h3>
+        <p>The phase assigned by a defect to a charged operator is itself required to be a group representation: the identity label acts with identity phase, and the phase of a product is the product of phases. If the defect links the charged operator, moving it through the operator multiplies the reversed ordering by that phase.</p>
+
+        <div class="equation" id="eq-linking">
+          phase(1; V) = 1,
+          &nbsp;&nbsp;phase(gh; V) = phase(g; V) phase(h; V),
+          <br>
+          linked defect(g) acting on V
+          = phase(g; V) × V with defect(g) on the reverse side.
+          <span class="condition">schematic rendering of equations (3.3)–(3.4)</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Charged linking-action theorem</span><span class="status paper-derivation">kinematics + linking law</span></div><p>Every linked charged operator has q-dimensional support and obeys the specified phase action.</p><span class="source-anchor"><code>all_charged_operators_have_q_dimensional_linking_action</code> · <code>linking_action_phases_form_group_representation</code></span></div>
+      </section>
+
+      <section id="selection">
+        <div class="section-head"><span class="section-number">03</span><h2>A compact charged loop vanishes only through its Ward identity</h2></div>
+        <p class="lead">The selected loop lives in compact spacetime, wraps a homologically nontrivial cycle, and is charged under a one-form symmetry. A symmetry change of variables leaves the functional integral unchanged while multiplying the loop insertion by its symmetry phase.</p>
+
+        <div class="equation" id="eq-ward">
+          expectation of loop = symmetry phase × expectation of loop,
+          <br>
+          symmetry phase ≠ 1
+          → expectation of loop = 0.
+          <span class="condition">compactness and winding specify where the Ward identity is applied</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Compact-space selection-rule theorem</span><span class="status paper-derivation">Ward identity + nontrivial charge</span></div><p>The setup, Ward identity, and nontrivial phase algebraically force the charged-loop expectation to vanish.</p><span class="source-anchor"><code>compact_charged_loop_expectation_vanishes</code> · §7.1</span></div>
+
+        <div class="logic-note"><h3>The Ward identity is indispensable</h3><p>The formal countermodel supplies a compact, nontrivially winding, charged loop with nontrivial phase and nonzero expectation. What fails is precisely the Ward identity. Geometry and charge alone therefore do not prove the selection rule.</p></div>
+      </section>
+
+      <section id="maxwell">
+        <div class="section-head"><span class="section-number">04</span><h2>Pure four-dimensional Maxwell theory has two closed two-form currents</h2></div>
+        <p class="lead">The Maxwell framework assumes nonzero coupling and defines electric and magnetic two-form currents from the field strength and its Hodge dual. The exterior derivative is linear and sends a scaled zero three-form to zero.</p>
+
+        <div class="equation" id="eq-currents">
+          jₑ = (2/g²) ★F,
+          &nbsp;&nbsp;jₘ = F/(2π),
+          &nbsp;&nbsp;g ≠ 0.
+          <span class="condition">current definitions encoded in the paper-local Maxwell framework</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>The Maxwell equation of motion closes the dual field strength, while the Bianchi identity closes the field strength itself. Linearity then transports these closure statements to the two currents.</p>
+
+        <div class="equation" id="eq-closure">
+          d★F = 0 and dF = 0
+          → djₑ = 0 and djₘ = 0.
+          <span class="condition">definitions + derivative linearity + equation of motion + Bianchi identity</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Current-closure theorem</span><span class="status paper-derivation">imported equations + checked substitution</span></div><p>The two displayed currents are closed under the exact supplied differential-form premises.</p><span class="source-anchor"><code>maxwell_currents_are_closed</code> · §4.1</span></div>
+
+        <p>Closure is still not synonymous with a named symmetry. The currents are separately assigned to electric and magnetic sectors, and an explicit physical principle says that a closed two-form current assigned to a sector generates a continuous one-form global symmetry in four dimensions.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Two-one-form-symmetries theorem</span><span class="status principle">closed currents + sector assignments + current principle</span></div><p>Pure Maxwell theory has continuous electric and magnetic one-form symmetries.</p><span class="source-anchor"><code>pure_maxwell_has_electric_and_magnetic_one_form_symmetries</code></span></div>
+      </section>
+
+      <section id="anomaly">
+        <div class="section-head"><span class="section-number">05</span><h2>A magnetic background obstructs electric conservation and exposes the mixed anomaly</h2></div>
+        <p class="lead">Coupling a generic background for the magnetic sector produces a nonzero background curvature. The source map separately records the selected background's genericity, so the anomaly witness is not hidden outside the route. In that background the derivative of the electric current equals the gauge current, which equals the curvature. Electric-current conservation would force this gauge current to vanish, contradicting generic nonzero curvature.</p>
+
+        <div class="equation" id="eq-background">
+          magnetic sector coupled to a generic background,
+          <br>
+          djₑ = gauge current = background curvature ≠ 0
+          → electric current is not conserved.
+          <span class="condition">the zero-current consequence of conservation is proved separately by equality reasoning</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>The paper also supplies the obstruction that no globally well-defined electric-current improvement exists for such a background. An explicit anomaly criterion then says: if both symmetries exist, coupling one destroys the other's current, and no improvement restores it, the pair has a mixed 't Hooft anomaly and cannot be gauged simultaneously.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Electric–magnetic mixed-anomaly theorem</span><span class="status paper-derivation">background obstruction + anomaly criterion</span></div><p>The two one-form symmetries, generic magnetic background equation, explicit selected generic background, absence of an improvement, and criterion establish both the mixed anomaly and failure of joint gauging.</p><span class="source-anchor"><code>pure_maxwell_electric_magnetic_mixed_anomaly</code> · §4.1</span></div>
+      </section>
+
+      <section id="breaking">
+        <div class="section-head"><span class="section-number">06</span><h2>Wilson and 't Hooft loops diagnose breaking; both currents create the same photon</h2></div>
+        <h3>Genuine line operators and their charges</h3>
+        <p class="lead">The unit Wilson loop is a genuine one-dimensional line with electric/magnetic charge (1,0) and holonomy observable. The unit 't Hooft loop is a genuine one-dimensional line with charge (0,1) and one magnetic flux quantum. A separate electromagnetic-charge principle assigns the Wilson line to the electric symmetry and the 't Hooft line to the magnetic symmetry.</p>
+
+        <div class="equation" id="eq-lines">
+          Wilson line: charge (1,0), observable exp(i × gauge-potential line integral),
+          <br>
+          't Hooft line: charge (0,1), magnetic flux 2π,
+          <br>
+          → electric and magnetic one-form order parameters.
+          <span class="condition">both lines must be genuine and one dimensional</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Maxwell order-parameter theorem</span><span class="status paper-derivation">line realizations + charge principle</span></div><p>The line data establish their shared charge sectors and their electric or magnetic one-form charges.</p><span class="source-anchor"><code>wilson_and_thooft_data_realize_maxwell_order_parameters</code></span></div>
+
+        <h3>Coulomb behavior and spontaneous breaking</h3>
+        <p>For each loop, the supplied four-dimensional Coulomb law has a nonzero coefficient, potential proportional to inverse separation, and renormalized loop expectation equal to the exponential of minus that potential. Its large-separation limit is one, hence nonzero. The breaking criterion says that a genuine charged loop with this behavior signals spontaneous breaking of its one-form symmetry.</p>
+
+        <div class="equation" id="eq-coulomb">
+          V(r) = nonzero coefficient / r,
+          &nbsp;&nbsp;renormalized loop expectation = exp(−V(r)),
+          <br>
+          large-separation loop limit → 1 ≠ 0
+          → corresponding one-form symmetry is spontaneously broken.
+          <span class="condition">applied once to the Wilson loop and once to the 't Hooft loop</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <h3>The photon as both Goldstone modes</h3>
+        <p>The selected photon is massless. For both electric and magnetic currents, its matrix element has the paper's antisymmetric polarization–momentum tensor structure and plane-wave phase.</p>
+
+        <div class="equation" id="eq-photon">
+          current–photon matrix element at indices μ,ν
+          <br>
+          = (polarization μ × momentum ν − polarization ν × momentum μ)
+          × exp(i × momentum–position pairing).
+          <span class="condition">the same tensor form is supplied for electric and magnetic currents</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <p>An explicit generalized Goldstone principle takes a massless photon, a broken sector, a current assigned to that sector, and the current-photon matrix element, and concludes that the photon is the sector's Goldstone mode. Applying it twice yields the main result.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Double-Goldstone theorem</span><span class="status paper-derivation">order parameters + Coulomb behavior + matrix elements + principle</span></div><p>The photon is massless; both one-form symmetries are spontaneously broken; and the same photon is the Goldstone mode of both the electric and magnetic symmetries.</p><span class="source-anchor"><code>pure_maxwell_photon_is_goldstone_of_both_one_form_symmetries</code> · §5.1</span></div>
+      </section>
+
+      <section id="shared">
+        <div class="section-head"><span class="section-number">07</span><h2>Shared charge and spectrum semantics make the physical bridges explicit</h2></div>
+        <h3>Functional charge assignment</h3>
+        <p class="lead">For any genuine one-dimensional Maxwell line, the paper defines a shared charge model whose charge is the ordered integer pair supplied by the line-charge function. The model is functionally realized: each admissible line has exactly the charge returned by that function. Unit Wilson and 't Hooft data therefore expose well-defined electric and magnetic shared charges.</p>
+
+        <p>The charge interpretation grounds the model in the selected Maxwell framework and represented line only after one-dimensional support and genuineness are supplied. A genuine line directly establishes functional realization, occupancy, and uniqueness; grounding then transfers every shared charge claim to theory and represented line.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Grounded line-charge theorems</span><span class="status deduction">output-led assignment</span></div><p>Admissibility makes the route applicable and independently supports the direct output-led assignment; the grounded assignment transfers all shared charge claims.</p><span class="source-anchor"><code>genuine_line_establishes_charge_assignment</code> · <code>genuine_line_establishes_theory_model_grounded_charge_assignment</code> · <code>grounded_genuine_line_charge_assignment_transfers_every_shared_claim</code></span></div>
+
+        <h3>Broken-symmetry spectrum realization</h3>
+        <p>A separate semantics selects a vacuum, Coulomb phase, and physical photon spectrum. It explicitly bridges the paper's loop-based breaking predicate to the shared foundation's broken-phase predicate and separately requires that the photon belong to the physical spectrum. The current matrix element and Goldstone principle then provide the spectral bridge for each sector.</p>
+
+        <div class="equation" id="eq-shared-spectrum">
+          paper breaking ↔ shared broken phase,
+          <br>
+          selected photon belongs to physical spectrum,
+          <br>
+          current matrix element + Goldstone principle
+          → established electric spectrum and established magnetic spectrum.
+          <span class="condition">two sector-specific models share the same selected photon spectrum</span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <p>The loop-order-parameter diagnosis supplies a selected broken-phase setup for each sector. <code>pure_maxwell_inputs_realize_structural_goldstone_spectrum_explanation</code> realizes the ordinary typed structural explanation for either sector from the complete loop, current, and photon route, while <code>pure_maxwell_inputs_realize_source_structural_goldstone_spectrum_explanation</code> separately retains the higher-form current matrix-element derivation. Model grounding consumes the setup without assuming current assignment, photon membership, or the current-to-photon Goldstone calculation. The output-led established results directly retain the broken vacuum data and in-spectrum photon; their complete Goldstone routes are reconstructible. Combining grounding with those outputs yields theory/model-grounded electric and magnetic spectrum results and transfers every shared spectrum claim to theory and physical spectrum.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Ordinary, source-sensitive, and grounded Goldstone-spectrum theorems</span><span class="status deduction">two checked realizations + independent grounding</span></div><p>The Maxwell inputs make both shared routes applicable, ordinarily and source-sensitively explain and establish both Goldstone spectra, ground each model, and transfer all shared claims for each sector.</p><span class="source-anchor"><code>pure_maxwell_inputs_realize_structural_goldstone_spectrum_explanation</code> · <code>pure_maxwell_inputs_realize_source_structural_goldstone_spectrum_explanation</code> · <code>pure_maxwell_photon_realizes_shared_goldstone_spectra</code> · <code>pure_maxwell_photon_establishes_theory_model_grounded_goldstone_spectra</code> · <code>grounded_pure_maxwell_photon_transfers_every_shared_goldstone_spectrum_claim</code></span></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Concept links use these paper-local definitions rather than importing the paper's broader catalogue of examples.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-higher" data-concept-definition><h3>Higher-form symmetry</h3><p>Faithfully group-labeled topological defects of codimension q+1, with group-law fusion and q-dimensional charged operators.</p><span class="source-anchor"><code>HasHigherFormSymmetry</code></span></article>
+          <article class="concept-entry" id="concept-abelian" data-concept-definition><h3>Positive-form Abelianity</h3><p>Commutativity of symmetry labels derived from a continuous defect-exchange witness, ordered-product equality, and injective labeling when q is positive.</p><span class="source-anchor"><code>SymmetryLabelsCommute</code></span></article>
+          <article class="concept-entry" id="concept-linking" data-concept-definition><h3>Linking action</h3><p>A representation-valued phase relating the two orderings of a linked defect and charged operator.</p><span class="source-anchor"><code>HasLinkingAction</code></span></article>
+          <article class="concept-entry" id="concept-selection" data-concept-definition><h3>Compact selection rule</h3><p>Vanishing of a nontrivially charged winding loop expectation from its Ward identity.</p><span class="source-anchor"><code>ChargedLoopExpectationVanishes</code></span></article>
+          <article class="concept-entry" id="concept-currents" data-concept-definition><h3>Maxwell two-form currents</h3><p>The electric dual-field-strength current and magnetic field-strength current with the encoded normalizations.</p><span class="source-anchor"><code>HasPureMaxwellCurrentDefinitions</code></span></article>
+          <article class="concept-entry" id="concept-oneform" data-concept-definition><h3>Electric and magnetic one-form symmetries</h3><p>The two continuous symmetries obtained from closed currents, sector assignments, and the current principle.</p><span class="source-anchor"><code>ClosedCurrentGeneratesOneFormSymmetry</code></span></article>
+          <article class="concept-entry" id="concept-anomaly" data-concept-definition><h3>Mixed anomaly</h3><p>The obstruction to preserving electric-current conservation in a generic magnetic background, with no well-defined improvement and no simultaneous gauging.</p><span class="source-anchor"><code>ElectricMagneticMixedAnomalyCriterion</code></span></article>
+          <article class="concept-entry" id="concept-lines" data-concept-definition><h3>Wilson and 't Hooft lines</h3><p>Genuine unit electric and unit magnetic line operators used as charged order parameters.</p><span class="source-anchor"><code>HasWilsonTHooftLoopRealizations</code></span></article>
+          <article class="concept-entry" id="concept-coulomb" data-concept-definition><h3>Coulomb loop behavior</h3><p>Inverse-separation potential and renormalized loop expectation approaching the nonzero value one.</p><span class="source-anchor"><code>HasCoulombLoopBehavior</code></span></article>
+          <article class="concept-entry" id="concept-goldstone" data-concept-definition><h3>Photon Goldstone mode</h3><p>The massless photon created by each broken sector's current with the encoded antisymmetric matrix element.</p><span class="source-anchor"><code>BrokenOneFormCurrentMakesPhotonGoldstone</code></span></article>
+          <article class="concept-entry" id="concept-charge" data-concept-definition><h3>Shared line-charge model</h3><p>A functional assignment of integer electric/magnetic charge pairs to genuine one-dimensional Maxwell lines.</p><span class="source-anchor"><code>lineChargeModel</code></span></article>
+          <article class="concept-entry" id="concept-spectrum" data-concept-definition><h3>Shared Goldstone spectrum</h3><p>A sector-specific broken-symmetry model connecting the Coulomb phase, selected photon, current, and physical spectrum.</p><span class="source-anchor"><code>brokenSymmetrySpectrumModelAt</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Route inventory, countermodel, and formal provenance</h2></div>
+        <p>The source map declares five routes, thirty-three semantic claims, and thirty-three sourced steps. Coverage interprets every atom, keeps twenty-three source contracts premise-free, reconstructs ten dependent steps from exact premise maps, and proves the five-route realization exhaustive.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared outputs</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Higher-form kinematics</td><td>—</td><td>Positive-form Abelianity; linked q-dimensional action</td><td><span class="status paper-derivation">definitions + deformation</span></td></tr>
+          <tr><td>Compact selection rule</td><td>—</td><td>Vanishing charged-loop expectation</td><td><span class="status principle">Ward identity + algebra</span></td></tr>
+          <tr><td>Maxwell one-form symmetries</td><td>—</td><td>Closed currents; sector assignments; two symmetries</td><td><span class="status principle">imported equations + current principle</span></td></tr>
+          <tr><td>Maxwell mixed anomaly</td><td>Maxwell symmetries</td><td>Electric obstruction; mixed anomaly and no joint gauging</td><td><span class="status paper-derivation">background obstruction + criterion</span></td></tr>
+          <tr><td>Maxwell spontaneous breaking</td><td>Maxwell symmetries</td><td>Both symmetries broken; photon Goldstone of both</td><td><span class="status paper-derivation">order parameters + imported spectrum data + principle</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Higher-form kinematics · <code>higher_form_kinematics_route_is_semantically_realized</code></summary><div>Certifies the definition, continuous defect-exchange witness, ordered-product equality, Abelian conclusion, linking law, and charged-operator action.</div></details>
+        <details><summary>Compact selection rule · <code>compact_selection_rule_route_is_semantically_realized</code></summary><div>Certifies the setup, Ward identity, nontrivial phase, and vanishing expectation.</div></details>
+        <details><summary>Maxwell symmetries · <code>maxwell_one_form_symmetries_route_is_semantically_realized</code></summary><div>Certifies current definitions, imported differential identities, closure, assignments, current principle, and both one-form symmetries.</div></details>
+        <details><summary>Mixed anomaly · <code>maxwell_mixed_anomaly_route_is_semantically_realized</code></summary><div>Uses the Maxwell route dependency, separately certifies field equation, conservation criterion, no-improvement premise, selected generic background, and anomaly criterion, then reconstructs obstruction and anomaly from their exact premise maps.</div></details>
+        <details><summary>Spontaneous breaking · <code>maxwell_spontaneous_breaking_route_is_semantically_realized</code></summary><div>Uses the Maxwell route dependency, certifies line data, order parameters, Coulomb diagnosis, breaking, matrix elements, and double-Goldstone result, and reconstructs each dependent conclusion from its exact premise map.</div></details>
+
+        <h3>Formal non-implication</h3>
+        <table><thead><tr><th>Available facts</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Compact spacetime, nontrivial winding, charged loop, and nontrivial phase</td><td>Vanishing expectation without the Ward identity</td><td><code>compact_nontrivially_charged_loop_need_not_have_zero_expectation</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source-graph structure. Exact-predecessor, independent-source, and exact-result-input audits pin down the premise-aware graph. <code>every_source_claim_has_semantics</code> covers all thirty-three claims, and <code>route_semantic_realization_is_exhaustive</code> covers all five routes. Shared charge and broken-spectrum theorems add semantic realization and grounding but are not extra source-map routes.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>D. Gaiotto, A. Kapustin, N. Seiberg, and B. Willett, <em>Generalized Global Symmetries</em>, arXiv:1412.5148v1 (2014). Section and equation anchors above follow the original arXiv v1 record encoded in <code>SourceMap.lean</code>.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (62)</h3>
+            <p class="identifier-run"><code>positive_form_symmetry_labels_commute</code><span aria-hidden="true"> · </span><code>positive_form_exchange_retains_continuous_deformation</code><span aria-hidden="true"> · </span><code>linking_action_phases_form_group_representation</code><span aria-hidden="true"> · </span><code>charged_operator_has_q_dimensional_linking_action</code><span aria-hidden="true"> · </span><code>all_charged_operators_have_q_dimensional_linking_action</code><span aria-hidden="true"> · </span><code>commuting_ordered_products_do_not_supply_continuous_defect_exchange</code><span aria-hidden="true"> · </span><code>compact_charged_loop_expectation_vanishes</code><span aria-hidden="true"> · </span><code>compact_nontrivially_charged_loop_need_not_have_zero_expectation</code><span aria-hidden="true"> · </span><code>line_charge_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>line_charge_context_is_functionally_realized</code><span aria-hidden="true"> · </span><code>line_charge_context_is_realized_by_loop_charge</code><span aria-hidden="true"> · </span><code>genuine_line_makes_charge_route_applicable</code><span aria-hidden="true"> · </span><code>genuine_line_establishes_charge_assignment</code><span aria-hidden="true"> · </span><code>genuine_line_exhibits_nonvacuous_shared_charge_assignment</code><span aria-hidden="true"> · </span><code>established_genuine_line_charge_assignment_realizes_every_shared_claim</code><span aria-hidden="true"> · </span><code>line_charge_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>genuine_line_establishes_theory_model_grounded_charge_assignment</code><span aria-hidden="true"> · </span><code>grounded_genuine_line_charge_assignment_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>maxwell_currents_are_closed</code><span aria-hidden="true"> · </span><code>closed_maxwell_currents_generate_electric_and_magnetic_one_form_symmetries</code><span aria-hidden="true"> · </span><code>pure_maxwell_has_electric_and_magnetic_one_form_symmetries</code><span aria-hidden="true"> · </span><code>electric_conservation_forces_zero_background_gauge_current</code><span aria-hidden="true"> · </span><code>magnetic_background_and_conservation_criterion_obstruct_electric_conservation</code><span aria-hidden="true"> · </span><code>generic_magnetic_background_obstructs_electric_conservation</code><span aria-hidden="true"> · </span><code>obstruction_and_generic_background_yield_mixed_anomaly</code><span aria-hidden="true"> · </span><code>pure_maxwell_electric_magnetic_mixed_anomaly</code><span aria-hidden="true"> · </span><code>unit_wilson_loop_has_well_defined_shared_charge</code><span aria-hidden="true"> · </span><code>unit_tHooft_loop_has_well_defined_shared_charge</code><span aria-hidden="true"> · </span><code>wilson_and_thooft_data_realize_maxwell_order_parameters</code><span aria-hidden="true"> · </span><code>four_dimensional_coulomb_law_has_nonzero_large_loop_limit</code><span aria-hidden="true"> · </span><code>maxwell_loop_order_parameters_and_coulomb_law_break_both_symmetries</code><span aria-hidden="true"> · </span><code>maxwell_current_matrix_elements_have_paper_tensor_structure</code><span aria-hidden="true"> · </span><code>broken_symmetry_spectrum_model_retains_paper_selected_data</code><span aria-hidden="true"> · </span><code>broken_maxwell_symmetries_and_current_matrix_elements_make_photon_goldstone</code><span aria-hidden="true"> · </span><code>current_matrix_elements_realize_shared_goldstone_bridge</code><span aria-hidden="true"> · </span><code>pure_maxwell_photon_is_goldstone_of_both_one_form_symmetries</code><span aria-hidden="true"> · </span><code>pure_maxwell_loop_inputs_realize_shared_goldstone_setup</code><span aria-hidden="true"> · </span><code>pure_maxwell_inputs_make_shared_goldstone_routes_applicable</code><span aria-hidden="true"> · </span><code>pure_maxwell_inputs_realize_structural_goldstone_spectrum_explanation</code><span aria-hidden="true"> · </span><code>pure_maxwell_inputs_realize_source_structural_goldstone_spectrum_explanation</code><span aria-hidden="true"> · </span><code>pure_maxwell_photon_realizes_shared_goldstone_spectra</code><span aria-hidden="true"> · </span><code>pure_maxwell_photon_spectra_exhibit_nonvacuous_broken_phases_and_modes</code><span aria-hidden="true"> · </span><code>pure_maxwell_photon_realizes_every_shared_goldstone_spectrum_claim</code><span aria-hidden="true"> · </span><code>pure_maxwell_spectrum_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>pure_maxwell_photon_establishes_theory_model_grounded_goldstone_spectra</code><span aria-hidden="true"> · </span><code>grounded_pure_maxwell_photon_transfers_every_shared_goldstone_spectrum_claim</code><span aria-hidden="true"> · </span><code>divergent_coulomb_potential_suppresses_charged_order_expectation</code><span aria-hidden="true"> · </span><code>low_dimensional_infrared_route_forbids_spontaneous_breaking</code><span aria-hidden="true"> · </span><code>infrared_order_suppression_model_retains_higher_form_semantics</code><span aria-hidden="true"> · </span><code>higher_form_scope_and_charge_make_shared_infrared_setup</code><span aria-hidden="true"> · </span><code>coulomb_calculation_realizes_shared_expectation_suppression</code><span aria-hidden="true"> · </span><code>higher_form_criterion_realizes_shared_no_breaking_bridge</code><span aria-hidden="true"> · </span><code>higher_form_inputs_make_shared_infrared_route_applicable</code><span aria-hidden="true"> · </span><code>higher_form_source_inputs_realize_source_structural_infrared_order_suppression_explanation</code><span aria-hidden="true"> · </span><code>higher_form_route_establishes_shared_infrared_no_order</code><span aria-hidden="true"> · </span><code>higher_form_route_exhibits_nonvacuous_infrared_order_suppression</code><span aria-hidden="true"> · </span><code>higher_form_infrared_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>higher_form_route_establishes_grounded_shared_infrared_no_order</code><span aria-hidden="true"> · </span><code>grounded_higher_form_infrared_no_order_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>continuous_one_form_three_dimensional_infrared_limit_is_unbroken</code><span aria-hidden="true"> · </span><code>low_dimension_and_coulomb_law_do_not_supply_infrared_divergence</code><span aria-hidden="true"> · </span><code>infrared_divergence_without_expectation_law_does_not_forbid_breaking</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (8)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>higher_form_kinematics_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>compact_selection_rule_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>maxwell_one_form_symmetries_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>maxwell_mixed_anomaly_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>maxwell_spontaneous_breaking_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code><span aria-hidden="true"> · </span><code>infrared_no_order_route_is_semantically_realized</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (9)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>early_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>late_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>infrared_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>early_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>late_result_steps_apply_exact_semantic_inputs</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (40)</h3>
+            <p class="identifier-run"><code>higherFormSymmetryHasTopologicalDefectKinematics</code><span aria-hidden="true"> · </span><code>positiveFormDefectsCanBeTopologicallyExchanged</code><span aria-hidden="true"> · </span><code>positiveFormSymmetryLabelsCommute</code><span aria-hidden="true"> · </span><code>higherFormLinkingActionLawHolds</code><span aria-hidden="true"> · </span><code>linkedChargedOperatorsHaveQDimensionalAction</code><span aria-hidden="true"> · </span><code>compactLoopWrapsNontrivialCycleAndIsCharged</code><span aria-hidden="true"> · </span><code>chargedLoopWardIdentityHolds</code><span aria-hidden="true"> · </span><code>loopHasNontrivialOneFormCharge</code><span aria-hidden="true"> · </span><code>compactChargedLoopExpectationVanishes</code><span aria-hidden="true"> · </span><code>maxwellCurrentsHavePaperDefinitions</code><span aria-hidden="true"> · </span><code>exteriorDerivativeIsLinear</code><span aria-hidden="true"> · </span><code>maxwellEquationOfMotionClosesDualFieldStrength</code><span aria-hidden="true"> · </span><code>bianchiIdentityClosesFieldStrength</code><span aria-hidden="true"> · </span><code>maxwellCurrentsAreClosed</code><span aria-hidden="true"> · </span><code>currentsAreAssignedToElectricAndMagneticSectors</code><span aria-hidden="true"> · </span><code>closedTwoFormCurrentsGenerateOneFormSymmetries</code><span aria-hidden="true"> · </span><code>maxwellHasElectricAndMagneticOneFormSymmetries</code><span aria-hidden="true"> · </span><code>magneticBackgroundProducesNonzeroGaugeCurrent</code><span aria-hidden="true"> · </span><code>electricConservationRequiresZeroGaugeCurrent</code><span aria-hidden="true"> · </span><code>noWellDefinedElectricCurrentImprovementExists</code><span aria-hidden="true"> · </span><code>genericMagneticBackgroundObstructsElectricConservation</code><span aria-hidden="true"> · </span><code>selectedMagneticBackgroundIsGeneric</code><span aria-hidden="true"> · </span><code>obstructionImpliesMixedAnomaly</code><span aria-hidden="true"> · </span><code>electricMagneticSymmetriesHaveMixedAnomaly</code><span aria-hidden="true"> · </span><code>wilsonAndTHooftLoopsHaveDefiningLineData</code><span aria-hidden="true"> · </span><code>electromagneticLineChargesDetermineOneFormCharges</code><span aria-hidden="true"> · </span><code>wilsonAndTHooftLoopsAreOrderParameters</code><span aria-hidden="true"> · </span><code>maxwellLoopsHaveCoulombBehavior</code><span aria-hidden="true"> · </span><code>coulombLawSignalsOneFormBreaking</code><span aria-hidden="true"> · </span><code>bothMaxwellOneFormSymmetriesAreBroken</code><span aria-hidden="true"> · </span><code>maxwellCurrentsCreateThePhoton</code><span aria-hidden="true"> · </span><code>brokenOneFormCurrentMakesPhotonGoldstone</code><span aria-hidden="true"> · </span><code>photonIsGoldstoneOfBothOneFormSymmetries</code><span aria-hidden="true"> · </span><code>lowDimensionalHigherFormNoOrderScopeHolds</code><span aria-hidden="true"> · </span><code>selectedHigherFormOrderParameterIsCharged</code><span aria-hidden="true"> · </span><code>infraredPotentialDivergesAtLargeSeparation</code><span aria-hidden="true"> · </span><code>coulombExpectationLawHolds</code><span aria-hidden="true"> · </span><code>chargedOrderExpectationIsSuppressed</code><span aria-hidden="true"> · </span><code>suppressedChargedOrderImpliesUnbroken</code><span aria-hidden="true"> · </span><code>lowDimensionalHigherFormSymmetryIsUnbroken</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (40)</h3>
+            <p class="identifier-run"><code>higherFormKinematics</code><span aria-hidden="true"> · </span><code>positiveFormExchange</code><span aria-hidden="true"> · </span><code>abelianPositiveFormSymmetry</code><span aria-hidden="true"> · </span><code>linkingActionLaw</code><span aria-hidden="true"> · </span><code>linkedChargedOperatorAction</code><span aria-hidden="true"> · </span><code>compactChargedLoopSetup</code><span aria-hidden="true"> · </span><code>chargedLoopWardIdentity</code><span aria-hidden="true"> · </span><code>nontrivialLoopCharge</code><span aria-hidden="true"> · </span><code>selectionRule</code><span aria-hidden="true"> · </span><code>maxwellCurrentDefinitions</code><span aria-hidden="true"> · </span><code>linearExteriorDerivative</code><span aria-hidden="true"> · </span><code>maxwellEquation</code><span aria-hidden="true"> · </span><code>bianchiIdentity</code><span aria-hidden="true"> · </span><code>closedMaxwellCurrents</code><span aria-hidden="true"> · </span><code>currentSectorAssignments</code><span aria-hidden="true"> · </span><code>currentSymmetryPrinciple</code><span aria-hidden="true"> · </span><code>twoMaxwellOneFormSymmetries</code><span aria-hidden="true"> · </span><code>magneticBackgroundEquation</code><span aria-hidden="true"> · </span><code>electricConservationCriterion</code><span aria-hidden="true"> · </span><code>noCurrentImprovement</code><span aria-hidden="true"> · </span><code>electricConservationObstruction</code><span aria-hidden="true"> · </span><code>genericMagneticBackground</code><span aria-hidden="true"> · </span><code>mixedAnomalyCriterion</code><span aria-hidden="true"> · </span><code>maxwellMixedAnomaly</code><span aria-hidden="true"> · </span><code>loopRealizations</code><span aria-hidden="true"> · </span><code>lineChargePrinciple</code><span aria-hidden="true"> · </span><code>loopOrderParameters</code><span aria-hidden="true"> · </span><code>coulombLoopBehavior</code><span aria-hidden="true"> · </span><code>loopBreakingCriterion</code><span aria-hidden="true"> · </span><code>bothSymmetriesBroken</code><span aria-hidden="true"> · </span><code>currentPhotonMatrixElements</code><span aria-hidden="true"> · </span><code>photonGoldstonePrinciple</code><span aria-hidden="true"> · </span><code>maxwellPhotonGoldstone</code><span aria-hidden="true"> · </span><code>lowDimensionalNoOrderScope</code><span aria-hidden="true"> · </span><code>selectedChargedOrderParameter</code><span aria-hidden="true"> · </span><code>infraredPotentialDivergence</code><span aria-hidden="true"> · </span><code>coulombExpectationLaw</code><span aria-hidden="true"> · </span><code>chargedOrderSuppression</code><span aria-hidden="true"> · </span><code>unbrokenSymmetryCriterion</code><span aria-hidden="true"> · </span><code>lowDimensionalSymmetryUnbroken</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (40)</h3>
+            <p class="identifier-run"><code>defineHigherFormSymmetry</code><span aria-hidden="true"> · </span><code>exchangePositiveFormDefects</code><span aria-hidden="true"> · </span><code>deriveAbelianity</code><span aria-hidden="true"> · </span><code>stateLinkingActionLaw</code><span aria-hidden="true"> · </span><code>deriveLinkedChargedOperatorAction</code><span aria-hidden="true"> · </span><code>chooseCompactChargedLoop</code><span aria-hidden="true"> · </span><code>applyChargedLoopWardIdentity</code><span aria-hidden="true"> · </span><code>identifyNontrivialLoopCharge</code><span aria-hidden="true"> · </span><code>deriveSelectionRule</code><span aria-hidden="true"> · </span><code>identifyMaxwellCurrents</code><span aria-hidden="true"> · </span><code>importExteriorDerivativeLinearity</code><span aria-hidden="true"> · </span><code>applyMaxwellEquation</code><span aria-hidden="true"> · </span><code>applyBianchiIdentity</code><span aria-hidden="true"> · </span><code>deriveCurrentClosure</code><span aria-hidden="true"> · </span><code>assignCurrentSectors</code><span aria-hidden="true"> · </span><code>applyCurrentSymmetryPrinciple</code><span aria-hidden="true"> · </span><code>deriveTwoOneFormSymmetries</code><span aria-hidden="true"> · </span><code>coupleMagneticBackground</code><span aria-hidden="true"> · </span><code>identifyElectricConservationCriterion</code><span aria-hidden="true"> · </span><code>rejectCurrentImprovement</code><span aria-hidden="true"> · </span><code>deriveElectricConservationObstruction</code><span aria-hidden="true"> · </span><code>selectGenericMagneticBackground</code><span aria-hidden="true"> · </span><code>applyMixedAnomalyCriterion</code><span aria-hidden="true"> · </span><code>deriveMixedAnomaly</code><span aria-hidden="true"> · </span><code>identifyWilsonTHooftLineData</code><span aria-hidden="true"> · </span><code>applyLineChargePrinciple</code><span aria-hidden="true"> · </span><code>deriveLoopOrderParameters</code><span aria-hidden="true"> · </span><code>identifyCoulombLoopBehavior</code><span aria-hidden="true"> · </span><code>applyLoopBreakingCriterion</code><span aria-hidden="true"> · </span><code>deriveBothSymmetriesBroken</code><span aria-hidden="true"> · </span><code>importCurrentPhotonMatrixElements</code><span aria-hidden="true"> · </span><code>applyPhotonGoldstonePrinciple</code><span aria-hidden="true"> · </span><code>derivePhotonGoldstoneConclusion</code><span aria-hidden="true"> · </span><code>identifyLowDimensionalNoOrderScope</code><span aria-hidden="true"> · </span><code>selectChargedOrderParameter</code><span aria-hidden="true"> · </span><code>identifyInfraredPotentialDivergence</code><span aria-hidden="true"> · </span><code>stateCoulombExpectationLaw</code><span aria-hidden="true"> · </span><code>deriveChargedOrderSuppression</code><span aria-hidden="true"> · </span><code>applyUnbrokenSymmetryCriterion</code><span aria-hidden="true"> · </span><code>deriveLowDimensionalSymmetryUnbroken</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (6)</h3>
+            <p class="identifier-run"><code>higherFormKinematics</code><span aria-hidden="true"> · </span><code>compactSelectionRule</code><span aria-hidden="true"> · </span><code>maxwellOneFormSymmetries</code><span aria-hidden="true"> · </span><code>maxwellMixedAnomaly</code><span aria-hidden="true"> · </span><code>maxwellSpontaneousBreaking</code><span aria-hidden="true"> · </span><code>infraredNoOrder</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (6)</h3>
+            <p class="identifier-run"><code>intrinsicDefinition</code><span aria-hidden="true"> · </span><code>wardIdentitySelectionRule</code><span aria-hidden="true"> · </span><code>currentConstruction</code><span aria-hidden="true"> · </span><code>backgroundAnomaly</code><span aria-hidden="true"> · </span><code>orderParameterGoldstone</code><span aria-hidden="true"> · </span><code>infraredSuppression</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="higherFormKinematics">
+        <h3 data-route-field="identifier"><code>higherFormKinematics</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>intrinsicDefinition</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>defineHigherFormSymmetry</code>, <code>exchangePositiveFormDefects</code>, <code>deriveAbelianity</code>, <code>stateLinkingActionLaw</code>, <code>deriveLinkedChargedOperatorAction</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>abelianPositiveFormSymmetry</code>, <code>linkedChargedOperatorAction</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="compactSelectionRule">
+        <h3 data-route-field="identifier"><code>compactSelectionRule</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>wardIdentitySelectionRule</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>chooseCompactChargedLoop</code>, <code>applyChargedLoopWardIdentity</code>, <code>identifyNontrivialLoopCharge</code>, <code>deriveSelectionRule</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>selectionRule</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="maxwellOneFormSymmetries">
+        <h3 data-route-field="identifier"><code>maxwellOneFormSymmetries</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>currentConstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>identifyMaxwellCurrents</code>, <code>importExteriorDerivativeLinearity</code>, <code>applyMaxwellEquation</code>, <code>applyBianchiIdentity</code>, <code>deriveCurrentClosure</code>, <code>assignCurrentSectors</code>, <code>applyCurrentSymmetryPrinciple</code>, <code>deriveTwoOneFormSymmetries</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>closedMaxwellCurrents</code>, <code>currentSectorAssignments</code>, <code>twoMaxwellOneFormSymmetries</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="maxwellMixedAnomaly">
+        <h3 data-route-field="identifier"><code>maxwellMixedAnomaly</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>backgroundAnomaly</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>maxwellOneFormSymmetries</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>coupleMagneticBackground</code>, <code>identifyElectricConservationCriterion</code>, <code>rejectCurrentImprovement</code>, <code>deriveElectricConservationObstruction</code>, <code>selectGenericMagneticBackground</code>, <code>applyMixedAnomalyCriterion</code>, <code>deriveMixedAnomaly</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>electricConservationObstruction</code>, <code>maxwellMixedAnomaly</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="maxwellSpontaneousBreaking">
+        <h3 data-route-field="identifier"><code>maxwellSpontaneousBreaking</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>orderParameterGoldstone</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>maxwellOneFormSymmetries</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>identifyWilsonTHooftLineData</code>, <code>applyLineChargePrinciple</code>, <code>deriveLoopOrderParameters</code>, <code>identifyCoulombLoopBehavior</code>, <code>applyLoopBreakingCriterion</code>, <code>deriveBothSymmetriesBroken</code>, <code>importCurrentPhotonMatrixElements</code>, <code>applyPhotonGoldstonePrinciple</code>, <code>derivePhotonGoldstoneConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>bothSymmetriesBroken</code>, <code>maxwellPhotonGoldstone</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="infraredNoOrder">
+        <h3 data-route-field="identifier"><code>infraredNoOrder</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>infraredSuppression</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>identifyLowDimensionalNoOrderScope</code>, <code>selectChargedOrderParameter</code>, <code>identifyInfraredPotentialDivergence</code>, <code>stateCoulombExpectationLaw</code>, <code>deriveChargedOrderSuppression</code>, <code>applyUnbrokenSymmetryCriterion</code>, <code>deriveLowDimensionalSymmetryUnbroken</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>chargedOrderSuppression</code>, <code>lowDimensionalSymmetryUnbroken</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving the continuous positive-form defect-exchange witness, the three independent roots, the Maxwell anomaly/breaking fork, every imported field or spectrum input, the Ward-identity boundary, line-charge and Goldstone-spectrum realizations, and independent theory/model grounding.<div class="footer-files"><a href="../../PhysicsLogic/Papers/GeneralizedGlobalSymmetries2014.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/GeneralizedGlobalSymmetries2014/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/GeneralizedGlobalSymmetries2014/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-higher","label":"Definition: higher-form symmetry","terms":["higher-form symmetry","intrinsic definition","topological defects","codimension q+1"]},
+      {"target":"concept-abelian","label":"Result: positive-form Abelianity","terms":["positive-form Abelianity","positive-form symmetry groups commute","commutativity of symmetry labels","continuous defect exchange"]},
+      {"target":"concept-linking","label":"Action: linking phase","terms":["linking action","representation-valued phase","linked charged operators"]},
+      {"target":"concept-selection","label":"Rule: compact charged loop","terms":["compact selection rule","charged-loop expectation","Ward identity","homologically nontrivial cycle"]},
+      {"target":"concept-currents","label":"Maxwell: two-form currents","terms":["Maxwell two-form currents","electric and magnetic two-form currents","current definitions"]},
+      {"target":"concept-oneform","label":"Maxwell: one-form symmetries","terms":["electric and magnetic one-form symmetries","two continuous one-form symmetries","closed-current principle"]},
+      {"target":"concept-anomaly","label":"Obstruction: mixed anomaly","terms":["mixed anomaly","mixed 't Hooft anomaly","simultaneous gauging","current improvement"]},
+      {"target":"concept-lines","label":"Operators: Wilson and 't Hooft","terms":["Wilson and 't Hooft lines","Wilson loop","'t Hooft loop","genuine line operators"]},
+      {"target":"concept-coulomb","label":"Phase: Coulomb behavior","terms":["Coulomb loop behavior","Coulomb law","large-separation loop limit"]},
+      {"target":"concept-goldstone","label":"Spectrum: photon Goldstone","terms":["photon Goldstone mode","double-Goldstone theorem","generalized Goldstone principle"]},
+      {"target":"concept-charge","label":"Framework: line charge","terms":["shared line-charge model","functional charge assignment","electric/magnetic charge pairs"]},
+      {"target":"concept-spectrum","label":"Framework: Goldstone spectrum","terms":["shared Goldstone spectrum","broken-symmetry spectrum","physical photon spectrum"]},
+      {"target":"eq-definition","label":"Equation 1: defect kinematics","terms":["defect support dimension","fusion law","faithful labels"]},
+      {"target":"eq-abelian","label":"Equation 2: defect exchange","terms":["topological exchange","continuous deformation","gh = hg"]},
+      {"target":"eq-linking","label":"Equation 3: linking action","terms":["phase(gh; V)","reverse side"]},
+      {"target":"eq-ward","label":"Equation 4: Ward selection","terms":["symmetry phase","expectation of loop"]},
+      {"target":"eq-currents","label":"Equation 5: Maxwell currents","terms":["jₑ","jₘ","Hodge dual"]},
+      {"target":"eq-closure","label":"Equation 6: current closure","terms":["d★F","dF","Bianchi identity"]},
+      {"target":"eq-background","label":"Equation 7: background obstruction","terms":["generic magnetic background","background curvature","electric current is not conserved"]},
+      {"target":"eq-lines","label":"Equation 8: unit line data","terms":["charge (1,0)","charge (0,1)","magnetic flux 2π"]},
+      {"target":"eq-coulomb","label":"Equation 9: Coulomb diagnosis","terms":["V(r)","renormalized loop expectation","spontaneously broken"]},
+      {"target":"eq-photon","label":"Equation 10: current–photon matrix element","terms":["polarization μ","momentum ν","momentum–position pairing"]},
+      {"target":"eq-shared-spectrum","label":"Equation 11: shared spectra","terms":["paper breaking","shared broken phase","sector-specific models"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

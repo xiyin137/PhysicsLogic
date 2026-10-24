@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Chandrasekhar's 1931 ideal-white-dwarf mass limit.">
+  <title>The Maximum Mass of Ideal White Dwarfs — The Logical Anatomy of Chandrasekhar 1931</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 032</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Stellar structure</p>
+      <h1>The Maximum Mass of Ideal White Dwarfs</h1>
+      <p class="subtitle">
+        The logical anatomy of relativistic degeneracy pressure, the index-three
+        polytropic mass calculation, and its model-scoped upper-limit interpretation
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> S. Chandrasekhar</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.Chandrasekhar1931</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">A relativistic pressure-and-composition calculation and numerical reduction supply the four-thirds equation of state. The imported normalized polytropic profile then yields an actual surface-mass relation and a unique positive mass. Its reports, 1.822 times 10<sup>33</sup> g and nearly 0.91 solar masses, remain separate from the computed mass and from the ideal upper-limit interpretation.</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">5 routes · 15 semantic claims · 124 primary semantic theorems · 28 formal countermodels · 2 degeneracy regimes · 1 shared self-gravitating mass-limit realization with source-sensitive provenance</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization divides Chandrasekhar’s two-page note into five
+          source-mapped routes. First, it recalls an earlier nonrelativistic model:
+          a cold degenerate electron gas in a polytropic sphere supplies a density
+          calculation whose comparison with Stoner’s uniform-density treatment is
+          reported to be substantially better. This recalled route is independent
+          of the relativistic argument. Second, for a fully ionized ideal white
+          dwarf above the explicit 6 × 10<sup>29</sup> electron-number-density threshold, the code marks
+          the relativistic-degeneracy regime as a controlled approximation. A
+          deferred calculation first supplies the value-level relativistic pressure
+          formula and n = ρ/(μH(1+f)) composition relation. A separate deferred
+          reduction inserts μ = 2.5, retains the usually-negligible-f premise, and
+          supplies the reduced-model P = Kρ<sup>4/3</sup> and separately reports K = 3.619 × 10<sup>14</sup>. Third, γ = 4/3
+          = 1 + 1/n selects an index-three
+          polytrope under Newtonian polytropic gravity. The setup explicitly imports
+          the normalized Lane-Emden profile. Lean derives the surface-mass equation,
+          positive-root uniqueness, and independence of central potential, while
+          retaining the reports 1.822 times 10<sup>33</sup> g and nearly 0.91 solar masses
+          separately from the computed mass. Fourth, that mass is not definitionally a
+          maximum. Under retained ideal extreme-degeneracy conditions, an
+          interpretive inference regards it as the upper limit for an ideal white
+          dwarf, compares it with Stoner’s 2.2 × 10<sup>33</sup> g estimate, calls the agreement surprising,
+          and preserves the warning that the uniform-density model has serious
+          deviations in the nonrelativistic regime. Finally, a synthesis theorem
+          conjoins the four results. A separate grounding layer connects the
+          technical model to an ideal-white-dwarf theory and selected physical
+          world; the code gives a countermodel showing that completed calculations
+          alone do not supply that connection.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement, dependency,
+        equation-level paraphrase, and epistemic qualifier in this edition is taken
+        only from <code>Chandrasekhar1931.lean</code>, <code>SourceMap.lean</code>,
+        and <code>Coverage.lean</code>. The Lean source encodes the threshold and
+        equations (2)–(6) as value equalities or inequalities inside
+        source-ordered contracts. The Fermi-pressure calculation, existence and
+        numerical integration of the Lane-Emden profile, and physical maximum
+        interpretation remain explicit inputs. The mass algebra and local
+        enclosed-mass balance are checked deductions from the actual profile.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#prior-route">2 · Prior comparison</a>
+      <a href="#equation-of-state">3 · Equation of state</a>
+      <a href="#mass-route">4 · Polytropic mass</a>
+      <a href="#limit-route">5 · Upper-limit interpretation</a>
+      <a href="#synthesis">6 · Synthesis and grounding</a>
+      <a href="#shared-semantics">7 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>The calculated mass and the interpreted limit are distinct logical results</h2>
+        </div>
+
+        <p class="lead dropcap">
+          The relativistic argument is a three-stage chain, with the first stage
+          itself source-ordered. A controlled regime and deferred pressure-and-
+          composition calculation establish an intermediate; a separate numerical
+          reduction establishes the equation of state. An imported
+          polytropic relation and a paper calculation establish a unique model mass.
+          Only then does an interpretive inference, under ideal conditions, call the
+          mass an upper limit. The recalled nonrelativistic comparison runs beside
+          this chain and joins it only in the complete assessment.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node extension">
+            <strong>Independent prior comparison</strong>
+            <span>nonrelativistic Fermi gas · polytropic sphere · recalled density calculation · better than uniform density</span>
+          </div>
+          <div class="route-independent">
+            <div class="route-node entropy">
+              <strong>Relativistic equation of state</strong>
+              <span>threshold · controlled approximation · pressure/composition intermediate · numerical composition insertion · four-thirds exponent</span>
+            </div>
+            <div class="route-arrow" aria-hidden="true">↓</div>
+            <div class="route-node mode">
+              <strong>Unique index-three polytropic mass</strong>
+              <span>Newtonian gravity, normalized profile, surface derivative, positive-root uniqueness, separate numerical reports</span>
+            </div>
+            <div class="route-arrow" aria-hidden="true">↓</div>
+            <div class="route-node primary">
+              <strong>Ideal-model upper-limit interpretation</strong>
+              <span>extreme-degeneracy scope · interpretive inference · Stoner comparison · qualified conclusion</span>
+            </div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary">
+            <strong>Complete scoped assessment</strong>
+            <span>prior comparison + equation of state + unique mass + ideal upper-limit interpretation</span>
+          </div>
+          <figcaption id="route-caption">
+            Figure 1. The five source-mapped routes. The prior comparison and the
+            relativistic equation-of-state route have no dependencies; the mass and
+            limit routes form a chain; the final route synthesizes all four outputs.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>What remains explicit</th></tr></thead>
+          <tbody>
+            <tr><td>Earlier nonrelativistic setup and density formula</td><td><span class="status deferred">imported result</span></td><td>The earlier calculation is recalled, not rederived.</td></tr>
+            <tr><td>Relativistic-degeneracy regime</td><td><span class="status approximation">controlled approximation</span></td><td>The selected star is above 6 × 10<sup>29</sup> electrons per cubic centimetre and treated in the extreme relativistic regime.</td></tr>
+            <tr><td>Relativistic pressure and composition</td><td><span class="status deferred">deferred calculation</span></td><td>Equation (2) and n = ρ/(μH(1+f)) are value-level outputs of the p. 81 intermediate.</td></tr>
+            <tr><td>Numerical composition insertion to P = Kρ<sup>4/3</sup></td><td><span class="status deferred">deferred calculation</span></td><td>The p. 82 reduction records μ = 2.5, the usually-negligible-f premise, K = 3.619 × 10<sup>14</sup>, and γ = 4/3.</td></tr>
+            <tr><td>Four-thirds equation of state to mass setup</td><td><span class="status deferred">imported mathematical model</span></td><td>The normalized Lane-Emden solution, physical parameter domains, and selected polytropic construction are explicit.</td></tr>
+            <tr><td>Application of the mass relation</td><td><span class="status paper-derivation">checked deduction</span></td><td>The exponent relation selects n=3. Actual derivatives yield the mass equation and positive-root uniqueness; the gram and solar-unit reports remain separate inputs.</td></tr>
+            <tr><td>Unique mass to maximum mass</td><td><span class="status interpretation">interpretive inference</span></td><td>Ideal extreme-degeneracy conditions and model scope remain attached.</td></tr>
+            <tr><td>Complete scoped result</td><td><span class="status deduction">checked synthesis</span></td><td>The four route results are conjoined without erasing their inherited status.</td></tr>
+          </tbody>
+        </table>
+
+        <p>The source-sensitive adapter records the analytic route that earns this shared result. <code>ChandrasekharMassLimitDerivation</code> selects the relativistic-electron-degeneracy, index-three-polytrope, and ideal-limit derivation. <code>ChandrasekharMassLimitDerivationObtains</code> interprets it through seven raw contracts: equation-of-state setup, pressure/composition calculation, numerical reduction, polytropic setup and calculation, and interpretation setup and rule. <code>ideal_white_dwarf_source_inputs_make_shared_mass_limit_route_applicable</code> reconstructs the shared route from those inputs, while the source explanation keeps this derivation distinct from Oppenheimer–Volkoff's relativistic neutron-core numerics.</p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Source-sensitive mass-limit explanation</span><span class="status deduction">raw analytic derivation + shared route</span></div>
+          <p>The same model-scoped maximum-mass phenomenon carries a Chandrasekhar-specific source without consuming a shared established or nonvacuous endpoint.</p>
+          <span class="source-anchor"><code>ideal_white_dwarf_limit_realizes_structural_mass_limit_explanation</code> · <code>ideal_white_dwarf_source_inputs_realize_structural_mass_limit_explanation</code> · <code>ideal_white_dwarf_source_inputs_realize_source_structural_mass_limit_explanation</code> · Astrophysical Journal pp. 81–82</span>
+        </div>
+      </section>
+
+      <section id="prior-route">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>The recalled nonrelativistic calculation is evidence against the uniform-density simplification</h2>
+        </div>
+
+        <p class="lead">
+          The prior route selects a physical ideal white dwarf in the
+          nonrelativistic-degeneracy regime, fully ionized matter, a cold degenerate
+          electron gas, nonrelativistic Fermi statistics, and a polytropic gas
+          sphere. Its supplied calculation recalls the earlier density formula,
+          selects Stoner’s uniform-density model for comparison, and reports that
+          the polytropic result agrees substantially better.
+        </p>
+
+        <div class="equation" id="eq-prior-comparison">
+          nonrelativistic degeneracy + cold electron gas + polytropic sphere
+          <br>
+          ⇒ recalled density formula
+          + better agreement than the uniform-density treatment.
+          <span class="condition">an imported comparison, independent of the relativistic route</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>
+          The formal result does not validate the uniform-density model. It records
+          a comparison in which the polytropic description performs better; a
+          later countermodel makes the missing validation inference explicit.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Prior-comparison theorem</span><span class="status deferred">Lean checked from imported calculation</span></div>
+          <p>The recalled setup and calculation establish the density result and its improved comparison with the uniform-density model.</p>
+          <span class="source-anchor"><code>prior_polytropic_calculation_improves_uniform_density_comparison</code> · Astrophysical Journal p. 81</span>
+        </div>
+      </section>
+
+      <section id="equation-of-state">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>A controlled relativistic regime and a deferred calculation yield the four-thirds equation of state</h2>
+        </div>
+
+        <p class="lead">
+          The selected object is a physical ideal white dwarf composed of fully
+          ionized matter and a cold degenerate electron gas. Its electron number
+          density lies above 6 × 10<sup>29</sup> electrons per cubic centimetre, and relativistic Fermi
+          statistics are selected. These facts define the setup; the applicability
+          of the relativistic-degenerate approximation is itself one of the
+          calculation’s explicit outputs.
+        </p>
+
+        <p>
+          The first supplied calculation gives equation (2), the relativistic
+          Fermi-pressure formula, and equation (3),
+          n = ρ/(μH(1+f)). Lean packages those value-level outputs as
+          <code>EstablishedRelativisticPressureAndComposition</code>. The second
+          supplied calculation consumes that established intermediate, inserts
+          μ = 2.5 while retaining the paper's qualitative statement that f is
+          usually negligible for this reduction, derives the reduced-model
+          P = Kρ<sup>4/3</sup>, separately records K = 3.619 × 10<sup>14</sup>, and records γ = 4/3.
+          The source map classifies both calculations as deferred rather than
+          locally proved.
+        </p>
+
+        <div class="equation" id="eq-four-thirds">
+          n &gt; 6 × 10<sup>29</sup>
+          + P = ⅛(3/π)<sup>1/3</sup>hcn<sup>4/3</sup>
+          + n = ρ/(μH(1+f))
+          + μ = 2.5, f usually negligible for the reduction
+          <br>
+          ⇒ P_reduced = K_model ρ<sup>4/3</sup>, reported K = 3.619 × 10<sup>14</sup>, γ = 4/3.
+          <span class="condition">source approximation and deferred equations (2)–(4), not a numerical error certificate</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Relativistic equation-of-state theorem</span><span class="status approximation">controlled + deferred</span></div>
+          <p>The p. 81 setup retains the numerical threshold; the pressure/composition intermediate exposes equations (2) and (3); the p. 82 reduction then consumes that intermediate to establish the coefficient and four-thirds exponent.</p>
+          <span class="source-anchor"><code>relativistic_setup_retains_six_times_ten_to_twenty_nine_threshold</code> · <code>equations_two_and_three_retain_pressure_and_composition_values</code> · <code>relativistic_pressure_and_composition_calculation_establishes_intermediate</code> · <code>relativistic_pressure_and_composition_feed_four_thirds_equation_of_state</code> · <code>relativistic_fermi_calculation_establishes_four_thirds_equation_of_state</code> · <code>equation_four_retains_coefficient_and_four_thirds_exponent</code> · <code>equation_four_reduction_retains_composition_input</code> · Astrophysical Journal pp. 81–82</span>
+        </div>
+
+        <p>
+          <code>relativistic_degeneracy_label_does_not_supply_equation_of_state</code>
+          formally separates selecting the regime from actually calculating its
+          equation of state. <code>pressure_and_composition_do_not_supply_numerical_equation_of_state_reduction</code>
+          separately blocks the p. 81 intermediate from supplying the p. 82
+          numerical insertion and reduction by itself.
+        </p>
+      </section>
+
+      <section id="retained-and-reduced-pressure">
+        <div class="section-head"><h2>Composition correction and numerical report</h2></div>
+        <p><code>CompositionPressureModel</code> computes distinct retained-composition and reduced-model pressures. The two are tied by equations (2)-(3), not assigned independently. The model coefficient and the printed numerical report are distinct as well.</p>
+        <div class="equation">A=(1/8)(3/pi)^(1/3)hc; b=mu H; K_model=A/b^(4/3).<br>P_reduced=K_model rho^(4/3).<br>P_retained=P_reduced/(1+f)^(4/3).<br>(P_reduced-P_retained)/P_reduced=1-1/(1+f)^(4/3).</div>
+        <p>On the physical domain both pressures are positive. Positive f strictly lowers the retained pressure; exact equality requires f=0. <code>equation_four_retains_the_composition_correction_to_physical_pressure</code> exposes this correction through the source result, while <code>reportedEquationOfStateCoefficientAt</code> records the historical decimal without asserting that it equals the exact coefficient. The Lane-Emden calculation uses the derived model coefficient.</p>
+        <p>These are exact composition identities within the selected relativistic pressure law, not a proof of finite-mass or thermal accuracy. The qualitative negligible-f input is not a numerical error bound. The independent diagnostics use f=1/100 and a coefficient differing from the report; neither is asserted to be the historical material or its measured calibration error.</p>
+        <p>The <a href="../../scripts/CheckIndependentReuse.lean">independent pressure-reduction client</a> uses different pressure and composition data to check positive unequal pressures, the actual relative error, the derived coefficient law, the zero-f boundary, and the source-adapter implication.</p>
+      </section>
+      <section id="mass-route">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>The normalized profile yields a unique positive mass, while its radius varies</h2>
+        </div>
+
+        <p class="lead">
+          The established four-thirds exponent and the polytropic relation
+          gamma=1+1/n imply n=3. The mass setup selects Newtonian gravity and
+          an actual normalized Lane-Emden profile. Positive G and K, a positive
+          central potential, and a first zero with negative surface slope are
+          explicit physical-domain conditions.
+        </p>
+
+        <div class="equation" id="eq-index-three-selection">
+          gamma=4/3 and gamma=1+1/n imply n=3.
+          <span class="condition">The completed index selection is derived, not supplied by the mass-calculation input.</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>
+          Eddington's original definitions, cited by Chandrasekhar, fix both
+          the mass coefficient and the physical surface mass through derivatives.
+          The potential is zero at the surface and positive inside. Mathematical
+          existence and numerical integration of the normalized solution are
+          still external inputs.
+        </p>
+
+        <div class="equation" id="eq-polytropic-profile">
+          u(0)=1; u'(0)=0; u(R')=0; R'&gt;0; u'(R')&lt;0.
+          <br>For 0&lt;z&lt;R': u(z)&gt;0 and u''(z)+2*u'(z)/z+u(z)^3=0.
+          <br>M'=-R'^2*u'(R'); d(-z^2*u'(z))/dz=z^2*u(z)^3.
+          <span class="condition">The mass coefficient and local balance use actual derivatives of one profile.</span>
+        </div>
+
+        <div class="equation" id="eq-polytropic-scaling">
+          alpha=sqrt(4*pi*G/(4*K)^3); a=1/(alpha*phi0); R=a*R'.
+          <br>phi(r)=phi0*u(r/a); M=-R^2*phi'(R)/G=M'/(G*alpha).
+          <br>G&gt;0, K&gt;0, phi0&gt;0. Doubling phi0 halves R and leaves M unchanged.
+          <span class="condition">The same mass does not imply the same radius.</span>
+        </div>
+
+        <div class="equation" id="eq-radial-density-pressure">
+          rho(r)=(phi(r)/(4*K))^3; P(r)=rho(r)*phi(r)/4=K*rho(r)^(4/3).
+          <br>rho(r)&gt;0 and P(r)&gt;0 for 0&lt;r&lt;R; rho(R)=P(R)=0.
+          <span class="condition">Eddington (55.41)-(55.42) reconstruct actual fields from the same surface-zero potential.</span>
+        </div>
+
+        <div class="equation" id="eq-actual-newtonian-radial-balance">
+          M(r)=-r^2*phi'(r)/G; M'(r)=4*pi*r^2*rho(r).
+          <br>P'(r)=rho(r)*phi'(r)=-G*M(r)*rho(r)/r^2, for 0&lt;r&lt;R.
+          <br>M'(R/2)&gt;0, with actual positive source density at R/2.
+          <span class="condition">The Lane-Emden equation supplies gravitational mass balance. EOS and force balance alone do not supply it.</span>
+        </div>
+
+        <p>The completed mass route now consumes the shared
+          <code>NonvacuousMassGrowthAt</code> result through
+          <code>unique_polytropic_mass_exhibits_nonvacuous_radial_mass_growth</code>.
+          Only the radial mass relation is shared with Oppenheimer-Volkoff;
+          Newtonian mass density is not identified with proper energy density,
+          and the two pressure laws are not identified.</p>
+
+        <div class="equation" id="eq-unique-mass">
+          (G*M/M')^2=(4*K)^3/(4*pi*G), with M&gt;0.
+          <br>Every positive solution equals M'/(G*alpha).
+          <span class="condition">Uniqueness is proved on the positive branch; the squared equation alone also admits a negative root.</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="equation" id="eq-polytropic-reports">
+          Original table reports: R'=6.9011; -u'(R')=0.04231; M'=2.0150.
+          <br>Mass reports: 1.822e33 g and nearly 0.91 solar masses.
+          <span class="condition">Reported decimals are not exact profile constraints or an exact computed mass. No unstated numerical error certificate is asserted.</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Unique-polytropic-mass theorem</span><span class="status paper-derivation">imported relation + paper calculation</span></div>
+          <p>The input supplies the exponent relation, coefficient binding, positive central potential, surface-mass realization, and numerical reports. Lean derives n=3, the printed mass relation, positive-root uniqueness, central-potential independence, actual density and pressure, and both radial balance laws.</p>
+          <span class="source-anchor"><code>index_three_polytrope_establishes_unique_model_mass</code> · <code>index_three_selection_retains_gamma_relation_and_index</code> · <code>equation_five_retains_gram_and_solar_mass_reports</code> · Astrophysical Journal p. 82, equation (5)</span>
+        </div>
+
+        <p>
+          <code>four_thirds_equation_does_not_supply_polytropic_mass_calculation</code>
+          records the older scalar diagnostic: a route can possess the equation of state
+          while lacking the integrated mass result.
+          <code>gram_mass_report_does_not_supply_solar_unit_report</code>
+          separately prevents the gram report from being mistaken for the paper's
+          nearly-equal solar-unit report.
+        </p>
+        <p id="polytropic-controls">The smooth test profile u(z)=1-z^2 has a
+          normalized first surface but fails the Lane-Emden equation. Its mass-sign
+          and homology controls are diagnostics, not white-dwarf solutions.
+          The three original table entries do not satisfy their exact surface
+          identity simultaneously; numerical reports must remain distinct from
+          the actual profile.</p>
+        <p>The same smooth quadratic diagnostic has positive density and
+          pressure, satisfies the four-thirds EOS and actual hydrostatic force
+          balance, but fails gravitational mass-density balance at an interior
+          point. The missing Lane-Emden input therefore cannot be replaced by
+          the pressure law. This is a checked functional counterexample,
+          not a stellar solution.</p>
+      </section>
+
+      <section id="limit-route">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>“Maximum mass” is a model-scoped interpretation of the calculated mass</h2>
+        </div>
+
+        <p class="lead">
+          The interpretation receives the established unique mass and a separate
+          local setup containing the ideal conditions of extreme relativistic
+          degeneracy. It regards the selected computed mass as an upper limit,
+          supplies Stoner’s 2.2 × 10<sup>33</sup> g uniform-density estimate, compares the two masses,
+          calls their agreement surprising, and retains the serious deviations of
+          the uniform-density approximation in the nonrelativistic regime.
+        </p>
+
+        <div class="equation" id="eq-upper-limit">
+          Selected computed mass M*=M'/(G*alpha) is supported.
+          <br>Every supported ideal equilibrium has 0&lt;M&lt;=M*.
+          <span class="condition">This is a separate model-scoped interpretation, not an exact bound at the printed decimal.</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="equation" id="eq-rounded-mass-boundary">
+          A rounded maximum can differ from its printed report.
+          <br>Example: supported masses are 1.822e33+1 g and 1.822e33-1 g.
+          <br>The actual maximum rounds to 1.822e33 g at a 1e30 g step, but exceeds that decimal.
+          <span class="condition">This is a rounding diagnostic, not a claimed error bound for either original calculation.</span>
+        </div>
+
+        <p>
+          The theorem’s conclusion preserves the setup and the interpretation; it
+          records the upper-limit reading, the comparison, and the paper’s
+          “surprising” assessment. It does not convert the result into an
+          unrestricted mass bound for arbitrary stellar matter or gravity models.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Ideal-white-dwarf limit theorem</span><span class="status interpretation">controlled scope + interpretation</span></div>
+          <p>The unique mass, ideal extreme-degeneracy conditions, and supplied interpretation establish the model-scoped upper-limit result and qualified Stoner comparison; the numerical comparison datum remains explicit.</p>
+          <span class="source-anchor"><code>ideal_extreme_degeneracy_mass_is_interpreted_as_upper_limit</code> · <code>equation_six_retains_stoner_uniform_density_mass_report</code> · Astrophysical Journal p. 82</span>
+        </div>
+
+        <p>
+          <code>unique_extreme_mass_does_not_definitionally_supply_upper_limit</code>
+          proves that the calculated unique mass and its upper-limit interpretation
+          are logically separable. Likewise,
+          <code>approximate_agreement_does_not_validate_uniform_density_model</code>
+          blocks the inference from numerical agreement to model validity.
+        </p>
+      </section>
+
+      <section id="synthesis">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>The complete assessment conjoins four results; physical grounding is additional</h2>
+        </div>
+
+        <p class="lead">
+          The complete scoped result contains the prior nonrelativistic assessment,
+          established relativistic equation of state, established unique
+          polytropic mass, and established ideal-white-dwarf mass limit. The final
+          source route performs no new calculation: it composes those four results.
+        </p>
+
+        <div class="equation" id="eq-complete-result">
+          prior comparison
+          + relativistic equation of state
+          + unique polytropic mass
+          + ideal-model upper limit
+          <br>
+          ⇒ complete scoped result.
+          <span class="condition">checked conjunction with inherited provenance intact</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Complete-assessment theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The four independently established route outputs form the complete scoped result.</p>
+          <span class="source-anchor"><code>independent_routes_establish_complete_scoped_result</code></span>
+        </div>
+
+        <p>
+          A distinct grounding proposition says that the ideal-white-dwarf theory
+          uses the selected star and that the star represents the selected physical
+          world. Only the conjunction of the complete result with these premises is
+          called a theory–model-grounded assessment.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Grounded-assessment theorem</span><span class="status interpretation">explicit grounding required</span></div>
+          <p>A complete technical result and independent theory–model grounding establish the grounded assessment.</p>
+          <span class="source-anchor"><code>complete_result_and_grounding_establish_grounded_assessment</code></span>
+        </div>
+
+        <p>
+          The countermodel
+          <code>completed_technical_routes_do_not_supply_theory_model_grounding</code>
+          ensures that formal completion is not mistaken for empirical
+          representation.
+        </p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>The paper realizes a shared self-gravitating equilibrium mass-limit route</h2>
+        </div>
+
+        <p class="lead">
+          The module maps the paper-local star, matter, Newtonian gravity,
+          relativistic equation of state, index-three construction, selected mass,
+          and extreme-relativistic regime into the shared
+          self-gravitating-equilibrium framework. The index-three construction
+          remains paper-local rather than becoming a shared route label.
+        </p>
+
+        <table>
+          <caption class="table-caption">Paper-local realization of the shared route</caption>
+          <thead><tr><th>Shared component</th><th>Chandrasekhar realization</th></tr></thead>
+          <tbody>
+            <tr><td>Physical body and support</td><td>Selected ideal white dwarf with fully ionized cold degenerate matter above the relativistic threshold</td></tr>
+            <tr><td>Gravity and equation of state</td><td>Newtonian polytropic gravity and the selected four-thirds relativistic equation of state</td></tr>
+            <tr><td>Equilibrium construction</td><td>Index-three polytropic model paired with its imported mass formula</td></tr>
+            <tr><td>Calculated outputs</td><td>Equation of state, actual equilibrium mass, derived uniqueness and local balance, and separate gram and solar-unit reports</td></tr>
+            <tr><td>Interpretation bridge</td><td>Calculated finite mass plus retained ideal extreme-degeneracy scope implies the paper's upper-limit interpretation</td></tr>
+          </tbody>
+        </table>
+
+        <p>
+          The established paper-local limit first exposes a source-native physical
+          setup. That setup contains the ideal white dwarf, relativistic electron
+          degeneracy, Newtonian polytropic gravity, imported index-three relation,
+          and ideal extreme-degeneracy conditions, but not the calculated
+          four-thirds equation, <code>n = 3</code> selection, unique mass, or
+          upper-limit interpretation. A separate retained-scope output carries
+          those setup conditions into the result. A checked bridge supplies the
+          complete shared setup required for grounding. The established shared
+          endpoint conversely stores exact selected semantics and the direct
+          calculated outputs, from which its calculation and interpretation
+          contracts are reconstructed. Once combined with separate theory and world
+          links, every shared claim transfers to both.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Shared mass-limit theorem</span><span class="status deduction">semantic transport</span></div>
+          <p>The paper-local result exposes and bridges a setup-only grounding boundary, while its direct calculations realize the output-led shared endpoint; the grounded result then transfers every shared claim.</p>
+          <span class="source-anchor"><code>established_limit_exposes_selected_ideal_white_dwarf_setup</code> · <code>paper_inputs_make_shared_selected_equilibrium_limit_setup</code> · <code>ideal_white_dwarf_route_establishes_shared_mass_limit</code> · <code>ideal_white_dwarf_limit_establishes_grounded_shared_mass_limit</code> · <code>grounded_ideal_white_dwarf_limit_transfers_every_shared_claim</code></span>
+        </div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Concept guide</h2>
+        </div>
+
+        <p>
+          Terms linked throughout the article resolve to these paper-local
+          definitions, hypotheses, and results.
+        </p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-prior" data-concept-definition>
+            <h3>Prior nonrelativistic comparison</h3>
+            <p>The independent recalled route comparing an earlier polytropic density calculation with a uniform-density treatment.</p>
+            <span class="source-anchor"><code>EstablishedPriorNonrelativisticAssessment</code></span>
+          </article>
+          <article class="concept-entry" id="concept-relativistic-regime" data-concept-definition>
+            <h3>Extreme relativistic degeneracy</h3>
+            <p>The regime selected above the explicit 6 × 10<sup>29</sup> electron-number-density threshold for the ideal cold degenerate gas.</p>
+            <span class="source-anchor"><code>extremeRelativisticDegeneracy</code> · <code>relativistic_setup_retains_six_times_ten_to_twenty_nine_threshold</code></span>
+          </article>
+          <article class="concept-entry" id="concept-approximation" data-concept-definition>
+            <h3>Controlled approximation</h3>
+            <p>The retained applicability of the relativistic-degenerate idealization, not an unrestricted statement about all white dwarfs.</p>
+            <span class="source-anchor"><code>RelativisticEquationOfStateSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-deferred" data-concept-definition>
+            <h3>Deferred pressure calculation</h3>
+            <p>The supplied equation (2), n = ρ/(μH(1+f)), μ = 2.5 insertion, and numerical reduction outputs whose mathematical derivation is not performed locally.</p>
+            <span class="source-anchor"><code>RelativisticEquationOfStateCalculation</code> · <code>equations_two_and_three_retain_pressure_and_composition_values</code></span>
+          </article>
+          <article class="concept-entry" id="concept-four-thirds" data-concept-definition>
+            <h3>Four-thirds equation of state</h3>
+            <p>The calculated relation P = Kρ<sup>4/3</sup> with K = 3.619 × 10<sup>14</sup> and γ = 4/3 for the selected relativistically degenerate matter.</p>
+            <span class="source-anchor"><code>EstablishedRelativisticEquationOfState</code> · <code>equation_four_retains_coefficient_and_four_thirds_exponent</code> · <code>equation_four_reduction_retains_composition_input</code></span>
+          </article>
+          <article class="concept-entry" id="concept-index-three" data-concept-definition>
+            <h3>Index-three polytrope</h3>
+            <p>The polytropic equilibrium model selected by γ = 4/3 = 1 + 1/n with n = 3.</p>
+            <span class="source-anchor"><code>indexThreePolytrope</code> · <code>index_three_selection_retains_gamma_relation_and_index</code></span>
+          </article>
+          <article class="concept-entry" id="concept-imported-relation" data-concept-definition>
+            <h3>Imported polytropic model</h3>
+            <p>The normalized profile, its first surface and Lane-Emden equation, and positive physical constants supplied before the mass calculation. The surface-mass relation is then derived from these inputs.</p>
+            <span class="source-anchor"><code>indexThreePolytropicMassRelationImportedAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-unique-mass" data-concept-definition>
+            <h3>Unique model mass</h3>
+            <p>The computed mass M'/(G*alpha), the unique positive solution of the model's squared mass equation. The equation (5) reports, 1.822e33 g and nearly 0.91 solar masses, are retained separately.</p>
+            <span class="source-anchor"><code>EstablishedUniquePolytropicMass</code> · <code>equation_five_retains_gram_and_solar_mass_reports</code></span>
+          </article>
+          <article class="concept-entry" id="concept-upper-limit" data-concept-definition>
+            <h3>Upper-limit interpretation</h3>
+            <p>The additional inference that reads the unique mass as a maximum under ideal extreme-degeneracy conditions.</p>
+            <span class="source-anchor"><code>MaximumMassInterpretation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-stoner" data-concept-definition>
+            <h3>Stoner comparison</h3>
+            <p>The comparison with Stoner's 2.2 × 10<sup>33</sup> g uniform-density estimate, whose agreement is called surprising without validating that model.</p>
+            <span class="source-anchor"><code>modelMassComparedWithStonerAt</code> · <code>equation_six_retains_stoner_uniform_density_mass_report</code></span>
+          </article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition>
+            <h3>Model scope</h3>
+            <p>The ideal extreme-degeneracy conditions retained alongside the maximum-mass interpretation.</p>
+            <span class="source-anchor"><code>idealExtremeDegeneracyConditionsAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-complete" data-concept-definition>
+            <h3>Complete scoped result</h3>
+            <p>The conjunction of the prior comparison, equation of state, unique mass, and ideal-model limit.</p>
+            <span class="source-anchor"><code>CompleteScopedResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition>
+            <h3>Theory–model grounding</h3>
+            <p>The independent premises that the theory uses the selected star and that the star represents the selected world.</p>
+            <span class="source-anchor"><code>TheoryModelGrounding</code></span>
+          </article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition>
+            <h3>Shared mass-limit endpoint</h3>
+            <p>The reusable setup and direct ultrarelativistic-polytropic outputs, with grounding kept free of calculated mass-limit conclusions.</p>
+            <span class="source-anchor"><code>selectedSelfGravitatingMassLimitContext</code> · <code>SelectedIdealWhiteDwarfMassLimitSetup</code></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares five routes and fifteen semantic claims.
+          Coverage interprets every atom through the paper-local framework and
+          certifies every declared route with a substantive theorem.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Direct dependencies</th><th>Output</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Prior nonrelativistic assessment</td><td>—</td><td>Density result and improved uniform-density comparison</td><td><span class="status deferred">recalled imported result</span></td></tr>
+            <tr><td>Relativistic equation of state</td><td>—</td><td>P = Kρ<sup>4/3</sup></td><td><span class="status approximation">controlled approximation + deferred calculation</span></td></tr>
+            <tr><td>Polytropic mass</td><td>Equation of state</td><td>Unique positive computed mass and separate numerical reports</td><td><span class="status paper-derivation">imported profile + checked deduction</span></td></tr>
+            <tr><td>Maximum-mass interpretation</td><td>Polytropic mass</td><td>Ideal-model upper limit and qualified comparison</td><td><span class="status interpretation">controlled scope + interpretive inference</span></td></tr>
+            <tr><td>Complete assessment</td><td>All four routes</td><td>Complete scoped result</td><td><span class="status deduction">checked synthesis</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Prior route · <code>prior_nonrelativistic_route_is_semantically_realized</code></summary><div>Independently certifies the recalled setup, imported calculation, and comparative assessment.</div></details>
+        <details><summary>Equation-of-state route · <code>relativistic_equation_of_state_route_is_semantically_realized</code></summary><div>Independently certifies the relativistic setup, deferred pressure/composition calculation, established intermediate, deferred numerical reduction, and four-thirds result.</div></details>
+        <details><summary>Mass route · <code>polytropic_mass_route_is_semantically_realized</code></summary><div>Consumes the equation-of-state certificate together with local imported-polytrope data, uses the four-thirds exponent to select <em>n</em> = 3, then certifies the mass calculation and unique numerical mass.</div></details>
+        <details><summary>Limit route · <code>maximum_mass_interpretation_route_is_semantically_realized</code></summary><div>Consumes the mass certificate together with the local ideal-extreme-degeneracy condition, then certifies the scoped interpretation and qualified limit.</div></details>
+        <details><summary>Complete route · <code>complete_assessment_route_is_semantically_realized</code></summary><div>Consumes all four certificates and certifies their complete conjunction.</div></details>
+
+        <h3>Formal non-implications</h3>
+        <table>
+          <thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead>
+          <tbody>
+            <tr><td>Relativistic-degeneracy regime selected</td><td>Four-thirds equation calculated</td><td><code>relativistic_degeneracy_label_does_not_supply_equation_of_state</code></td></tr>
+            <tr><td>Pressure formula and composition relation established</td><td>Numerical composition insertion and four-thirds reduction</td><td><code>pressure_and_composition_do_not_supply_numerical_equation_of_state_reduction</code></td></tr>
+            <tr><td>Gram mass report</td><td>Nearly-equal solar-unit report</td><td><code>gram_mass_report_does_not_supply_solar_unit_report</code></td></tr>
+            <tr><td>Four-thirds equation of state</td><td>Unique polytropic mass calculation</td><td><code>four_thirds_equation_does_not_supply_polytropic_mass_calculation</code></td></tr>
+            <tr><td>Actual positive polytropic fields, EOS, and hydrostatic force balance</td><td>Gravitational mass-density balance</td><td><code>hydrostatic_polytropic_fields_do_not_supply_gravitational_density_balance</code></td></tr>
+            <tr><td>Unique extreme-regime mass calculated</td><td>Upper-limit interpretation</td><td><code>unique_extreme_mass_does_not_definitionally_supply_upper_limit</code></td></tr>
+            <tr><td>Approximate agreement of estimates</td><td>Validation of the uniform-density model</td><td><code>approximate_agreement_does_not_validate_uniform_density_model</code></td></tr>
+            <tr><td>All technical routes complete</td><td>Theory–world grounding</td><td><code>completed_technical_routes_do_not_supply_theory_model_grounding</code></td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note">
+          <h3>Exhaustive coverage and inherited status</h3>
+          <p>
+            <code>route_semantic_realization_is_exhaustive</code> covers every
+            route identifier. <code>routes_have_exact_predecessor_graph</code>,
+            <code>local_setup_steps_do_not_claim_unearned_predecessors</code>,
+            <code>calculation_and_interpretation_contracts_are_independent_hypotheses</code>,
+            <code>dependent_steps_name_inherited_outputs</code>,
+            <code>equation_of_state_reduction_consumes_certified_pressure_and_composition_without_setup_wrapper</code>,
+            <code>mass_and_limit_routes_consume_predecessors_without_setup_wrappers</code>,
+            and <code>dependent_routes_consume_certified_predecessor_outputs</code>
+            pin the equation-of-state-to-mass-to-limit chain. Source-map audits
+            also prove that the equation-of-state
+            result retains controlled-approximation and deferred-calculation
+            status; the unique mass retains both the imported relation and paper
+            calculation; the limit retains controlled and interpretive status;
+            and the complete result still relies on imported, deferred, and
+            interpretive inputs.
+          </p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>
+          S. Chandrasekhar, <em>The Maximum Mass of Ideal White Dwarfs</em>,
+          Astrophysical Journal 74 (1931), 81–82. All page locators above are
+          stored in <code>SourceMap.lean</code>.
+        </p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (124)</h3>
+            <p class="identifier-run"><code>normalized_surface_has_positive_mass_coefficient</code><span aria-hidden="true"> · </span><code>central_enclosed_mass_is_zero</code><span aria-hidden="true"> · </span><code>index_three_equation_derives_enclosed_mass_balance</code><span aria-hidden="true"> · </span><code>alpha_is_positive</code><span aria-hidden="true"> · </span><code>alpha_squared</code><span aria-hidden="true"> · </span><code>length_scale_is_positive</code><span aria-hidden="true"> · </span><code>radius_is_positive</code><span aria-hidden="true"> · </span><code>physical_radius_selects_profile_interior</code><span aria-hidden="true"> · </span><code>interior_potential_and_density_are_positive</code><span aria-hidden="true"> · </span><code>reconstructed_fields_satisfy_four_thirds_eos</code><span aria-hidden="true"> · </span><code>scaled_potential_has_actual_derivative</code><span aria-hidden="true"> · </span><code>scaled_potential_derivative</code><span aria-hidden="true"> · </span><code>actual_radial_mass_is_rescaled_profile_mass</code><span aria-hidden="true"> · </span><code>index_three_equation_derives_physical_mass_balance</code><span aria-hidden="true"> · </span><code>reconstructed_pressure_has_potential_gradient</code><span aria-hidden="true"> · </span><code>reconstructed_pressure_satisfies_hydrostatic_balance</code><span aria-hidden="true"> · </span><code>physical_polytrope_establishes_radial_equilibrium</code><span aria-hidden="true"> · </span><code>normalized_surface_has_zero_density_and_pressure</code><span aria-hidden="true"> · </span><code>doubled_central_potential_halves_radius</code><span aria-hidden="true"> · </span><code>doubled_central_potential_changes_radius</code><span aria-hidden="true"> · </span><code>scaled_potential_has_actual_surface_derivative</code><span aria-hidden="true"> · </span><code>actual_surface_mass_is_independent_of_central_potential</code><span aria-hidden="true"> · </span><code>unique_mass_is_positive</code><span aria-hidden="true"> · </span><code>unique_mass_satisfies_printed_relation</code><span aria-hidden="true"> · </span><code>printed_relation_has_only_one_positive_mass</code><span aria-hidden="true"> · </span><code>quadratic_profile_has_derivative</code><span aria-hidden="true"> · </span><code>quadratic_profile_actual_derivative</code><span aria-hidden="true"> · </span><code>quadratic_profile_has_normalized_first_surface</code><span aria-hidden="true"> · </span><code>normalized_first_surface_does_not_supply_lane_emden_equation</code><span aria-hidden="true"> · </span><code>unit_profile_model_has_physical_parameters</code><span aria-hidden="true"> · </span><code>quadratic_model_has_actual_hydrostatic_polytropic_fields</code><span aria-hidden="true"> · </span><code>quadratic_profile_enclosed_mass_has_derivative</code><span aria-hidden="true"> · </span><code>half_radius_is_an_actual_interior_point</code><span aria-hidden="true"> · </span><code>half_radius_has_scaled_coordinate_one_half</code><span aria-hidden="true"> · </span><code>quadratic_model_has_actual_mass_slope_at_half_radius</code><span aria-hidden="true"> · </span><code>hydrostatic_polytropic_fields_do_not_supply_gravitational_density_balance</code><span aria-hidden="true"> · </span><code>squared_mass_relation_does_not_select_positive_mass</code><span aria-hidden="true"> · </span><code>equal_homologous_mass_does_not_fix_radius</code><span aria-hidden="true"> · </span><code>original_table_reports_are_not_exact_surface_identity</code><span aria-hidden="true"> · </span><code>the_reduced_pressure_has_the_derived_four_thirds_coefficient</code><span aria-hidden="true"> · </span><code>the_retained_pressure_keeps_the_composition_factor</code><span aria-hidden="true"> · </span><code>both_pressure_readouts_are_strictly_positive</code><span aria-hidden="true"> · </span><code>a_positive_ion_fraction_strictly_lowers_the_retained_pressure</code><span aria-hidden="true"> · </span><code>exact_pressure_agreement_iff_zero_ion_fraction</code><span aria-hidden="true"> · </span><code>the_relative_pressure_error_is_an_actual_composition_quantity</code><span aria-hidden="true"> · </span><code>the_composition_pressure_model_has_physical_domain</code><span aria-hidden="true"> · </span><code>the_pressure_calculation_realizes_the_retained_composition_pressure</code><span aria-hidden="true"> · </span><code>physical_composition_denominator_is_strictly_positive</code><span aria-hidden="true"> · </span><code>exact_composition_equation_recovers_mass_density</code><span aria-hidden="true"> · </span><code>positive_ion_ratio_strictly_reduces_electron_number_density</code><span aria-hidden="true"> · </span><code>zero_ion_ratio_recovers_neglected_composition_equation</code><span aria-hidden="true"> · </span><code>exact_and_neglected_composition_equations_force_zero_ion_ratio</code><span aria-hidden="true"> · </span><code>prior_polytropic_calculation_improves_uniform_density_comparison</code><span aria-hidden="true"> · </span><code>relativistic_pressure_and_composition_calculation_establishes_intermediate</code><span aria-hidden="true"> · </span><code>relativistic_setup_retains_six_times_ten_to_twenty_nine_threshold</code><span aria-hidden="true"> · </span><code>relativistic_setup_retains_physical_pressure_and_composition_domains</code><span aria-hidden="true"> · </span><code>equations_two_and_three_retain_pressure_and_composition_values</code><span aria-hidden="true"> · </span><code>established_relativistic_pressure_is_strictly_positive</code><span aria-hidden="true"> · </span><code>established_composition_denominator_is_strictly_positive</code><span aria-hidden="true"> · </span><code>established_positive_ion_ratio_excludes_neglected_composition</code><span aria-hidden="true"> · </span><code>relativistic_pressure_and_composition_feed_four_thirds_equation_of_state</code><span aria-hidden="true"> · </span><code>relativistic_fermi_calculation_establishes_four_thirds_equation_of_state</code><span aria-hidden="true"> · </span><code>equation_four_retains_coefficient_and_four_thirds_exponent</code><span aria-hidden="true"> · </span><code>equation_four_reduction_retains_composition_input</code><span aria-hidden="true"> · </span><code>equation_four_retains_the_derived_coefficient_model</code><span aria-hidden="true"> · </span><code>equation_four_retains_the_composition_correction_to_physical_pressure</code><span aria-hidden="true"> · </span><code>equation_four_positive_ion_fraction_keeps_nonzero_pressure_error</code><span aria-hidden="true"> · </span><code>equation_four_retains_exact_composition_and_controlled_approximation</code><span aria-hidden="true"> · </span><code>equation_four_positive_ion_ratio_excludes_neglected_composition</code><span aria-hidden="true"> · </span><code>four_thirds_polytropic_exponent_forces_index_three</code><span aria-hidden="true"> · </span><code>index_three_polytrope_establishes_unique_model_mass</code><span aria-hidden="true"> · </span><code>index_three_selection_retains_gamma_relation_and_index</code><span aria-hidden="true"> · </span><code>unique_polytropic_mass_retains_actual_surface_mass</code><span aria-hidden="true"> · </span><code>unique_polytropic_mass_retains_printed_relation</code><span aria-hidden="true"> · </span><code>unique_polytropic_mass_excludes_distinct_positive_solution</code><span aria-hidden="true"> · </span><code>unique_polytropic_mass_retains_local_density_balance</code><span aria-hidden="true"> · </span><code>unique_polytropic_mass_retains_actual_radial_equilibrium</code><span aria-hidden="true"> · </span><code>unique_polytropic_mass_exhibits_nonvacuous_radial_mass_growth</code><span aria-hidden="true"> · </span><code>equation_five_retains_gram_and_solar_mass_reports</code><span aria-hidden="true"> · </span><code>ideal_extreme_degeneracy_mass_is_interpreted_as_upper_limit</code><span aria-hidden="true"> · </span><code>equation_six_retains_stoner_uniform_density_mass_report</code><span aria-hidden="true"> · </span><code>ideal_white_dwarf_limit_retains_inhabited_universal_gram_bound</code><span aria-hidden="true"> · </span><code>complete_result_retains_inhabited_universal_gram_bound</code><span aria-hidden="true"> · </span><code>complete_result_retains_exact_composition_and_controlled_approximation</code><span aria-hidden="true"> · </span><code>independent_routes_establish_complete_scoped_result</code><span aria-hidden="true"> · </span><code>complete_result_and_grounding_establish_grounded_assessment</code><span aria-hidden="true"> · </span><code>established_limit_exposes_selected_ideal_white_dwarf_setup</code><span aria-hidden="true"> · </span><code>self_gravitating_mass_limit_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>paper_inputs_make_shared_selected_equilibrium_limit_setup</code><span aria-hidden="true"> · </span><code>ideal_white_dwarf_limit_makes_shared_mass_limit_route_applicable</code><span aria-hidden="true"> · </span><code>ideal_white_dwarf_route_establishes_shared_mass_limit</code><span aria-hidden="true"> · </span><code>ideal_white_dwarf_limit_realizes_structural_mass_limit_explanation</code><span aria-hidden="true"> · </span><code>ideal_white_dwarf_source_inputs_make_shared_mass_limit_route_applicable</code><span aria-hidden="true"> · </span><code>ideal_white_dwarf_source_inputs_realize_structural_mass_limit_explanation</code><span aria-hidden="true"> · </span><code>ideal_white_dwarf_source_inputs_realize_source_structural_mass_limit_explanation</code><span aria-hidden="true"> · </span><code>ideal_white_dwarf_limit_exhibits_nonvacuous_shared_mass_limit</code><span aria-hidden="true"> · </span><code>mass_limit_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>ideal_white_dwarf_limit_establishes_grounded_shared_mass_limit</code><span aria-hidden="true"> · </span><code>grounded_ideal_white_dwarf_limit_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>relativistic_degeneracy_label_does_not_supply_equation_of_state</code><span aria-hidden="true"> · </span><code>nonzero_ion_pressure_model_is_physical</code><span aria-hidden="true"> · </span><code>a_small_positive_ion_fraction_does_not_make_the_reduced_pressure_exact</code><span aria-hidden="true"> · </span><code>the_printed_coefficient_does_not_determine_the_exact_model_coefficient</code><span aria-hidden="true"> · </span><code>physical_nonzero_ion_composition_is_nonvacuously_realized</code><span aria-hidden="true"> · </span><code>exact_composition_equation_does_not_supply_physical_domain</code><span aria-hidden="true"> · </span><code>exact_composition_equation_does_not_supply_nonnegative_ion_ratio</code><span aria-hidden="true"> · </span><code>exact_composition_equation_does_not_supply_nonzero_denominator</code><span aria-hidden="true"> · </span><code>exact_composition_equation_does_not_supply_positive_hydrogen_mass</code><span aria-hidden="true"> · </span><code>exact_composition_equation_does_not_supply_positive_molecular_weight</code><span aria-hidden="true"> · </span><code>exact_positive_ion_ratio_composition_is_not_neglected_composition</code><span aria-hidden="true"> · </span><code>reported_molecular_weight_does_not_force_zero_ion_ratio</code><span aria-hidden="true"> · </span><code>neglected_positive_ion_ratio_composition_is_not_exact_composition</code><span aria-hidden="true"> · </span><code>formal_pressure_formula_does_not_supply_positive_planck_constant</code><span aria-hidden="true"> · </span><code>formal_pressure_formula_does_not_supply_positive_pressure</code><span aria-hidden="true"> · </span><code>pressure_and_composition_do_not_supply_numerical_equation_of_state_reduction</code><span aria-hidden="true"> · </span><code>gram_mass_report_does_not_supply_solar_unit_report</code><span aria-hidden="true"> · </span><code>rounded_mass_family_has_an_actual_positive_maximum</code><span aria-hidden="true"> · </span><code>rounded_mass_report_is_not_exact_computed_mass</code><span aria-hidden="true"> · </span><code>rounded_computed_maximum_does_not_supply_reported_decimal_bound</code><span aria-hidden="true"> · </span><code>four_thirds_equation_does_not_supply_polytropic_mass_calculation</code><span aria-hidden="true"> · </span><code>unique_extreme_mass_does_not_definitionally_supply_upper_limit</code><span aria-hidden="true"> · </span><code>reported_supported_mass_does_not_bound_every_ideal_equilibrium</code><span aria-hidden="true"> · </span><code>approximate_agreement_does_not_validate_uniform_density_model</code><span aria-hidden="true"> · </span><code>completed_technical_routes_do_not_supply_theory_model_grounding</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (18)</h3>
+            <p class="identifier-run"><code>setup_atom_retains_physical_pressure_and_composition_domains</code><span aria-hidden="true"> · </span><code>pressure_composition_atom_retains_positive_pressure_and_safe_denominator</code><span aria-hidden="true"> · </span><code>equation_of_state_atom_retains_exact_composition_and_controlled_approximation</code><span aria-hidden="true"> · </span><code>the_equation_of_state_atom_retains_the_actual_pressure_correction</code><span aria-hidden="true"> · </span><code>complete_result_atom_retains_exact_composition_and_controlled_approximation</code><span aria-hidden="true"> · </span><code>mass_atom_retains_actual_profile_mass_balance</code><span aria-hidden="true"> · </span><code>mass_atom_exhibits_nonvacuous_radial_mass_growth</code><span aria-hidden="true"> · </span><code>complete_result_atom_retains_actual_polytropic_mass_relation</code><span aria-hidden="true"> · </span><code>ideal_limit_atom_retains_inhabited_universal_gram_bound</code><span aria-hidden="true"> · </span><code>complete_result_atom_retains_inhabited_universal_gram_bound</code><span aria-hidden="true"> · </span><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>prior_nonrelativistic_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>relativistic_equation_of_state_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>polytropic_mass_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>maximum_mass_interpretation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (14)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>local_setup_steps_do_not_claim_unearned_predecessors</code><span aria-hidden="true"> · </span><code>calculation_and_interpretation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>dependent_steps_name_inherited_outputs</code><span aria-hidden="true"> · </span><code>equation_of_state_reduction_consumes_certified_pressure_and_composition_without_setup_wrapper</code><span aria-hidden="true"> · </span><code>mass_and_limit_routes_consume_predecessors_without_setup_wrappers</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>equation_of_state_retains_approximation_and_deferred_calculation</code><span aria-hidden="true"> · </span><code>unique_mass_retains_imported_relation_and_paper_calculation</code><span aria-hidden="true"> · </span><code>ideal_mass_limit_retains_controlled_and_interpretive_status</code><span aria-hidden="true"> · </span><code>complete_result_retains_imported_deferred_and_interpretive_inputs</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (15)</h3>
+            <p class="identifier-run"><code>priorNonrelativisticSetup</code><span aria-hidden="true"> · </span><code>priorNonrelativisticCalculation</code><span aria-hidden="true"> · </span><code>priorNonrelativisticAssessment</code><span aria-hidden="true"> · </span><code>relativisticEquationOfStateSetup</code><span aria-hidden="true"> · </span><code>relativisticPressureAndCompositionCalculation</code><span aria-hidden="true"> · </span><code>relativisticPressureAndComposition</code><span aria-hidden="true"> · </span><code>relativisticEquationOfStateReductionCalculation</code><span aria-hidden="true"> · </span><code>relativisticEquationOfState</code><span aria-hidden="true"> · </span><code>polytropicMassLocalSetup</code><span aria-hidden="true"> · </span><code>polytropicMassCalculation</code><span aria-hidden="true"> · </span><code>uniquePolytropicMass</code><span aria-hidden="true"> · </span><code>maximumMassInterpretationLocalSetup</code><span aria-hidden="true"> · </span><code>maximumMassInterpretation</code><span aria-hidden="true"> · </span><code>idealWhiteDwarfMassLimit</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (15)</h3>
+            <p class="identifier-run"><code>priorSetup</code><span aria-hidden="true"> · </span><code>priorCalculation</code><span aria-hidden="true"> · </span><code>priorAssessment</code><span aria-hidden="true"> · </span><code>equationOfStateSetup</code><span aria-hidden="true"> · </span><code>pressureCompositionCalculation</code><span aria-hidden="true"> · </span><code>pressureCompositionResult</code><span aria-hidden="true"> · </span><code>equationOfStateReductionCalculation</code><span aria-hidden="true"> · </span><code>equationOfStateResult</code><span aria-hidden="true"> · </span><code>massLocalSetup</code><span aria-hidden="true"> · </span><code>massCalculation</code><span aria-hidden="true"> · </span><code>massResult</code><span aria-hidden="true"> · </span><code>limitLocalSetup</code><span aria-hidden="true"> · </span><code>limitInterpretation</code><span aria-hidden="true"> · </span><code>limitResult</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (15)</h3>
+            <p class="identifier-run"><code>statePriorSetup</code><span aria-hidden="true"> · </span><code>supplyPriorCalculation</code><span aria-hidden="true"> · </span><code>derivePriorAssessment</code><span aria-hidden="true"> · </span><code>stateEquationOfStateSetup</code><span aria-hidden="true"> · </span><code>supplyPressureCompositionCalculation</code><span aria-hidden="true"> · </span><code>derivePressureComposition</code><span aria-hidden="true"> · </span><code>supplyEquationOfStateReductionCalculation</code><span aria-hidden="true"> · </span><code>deriveEquationOfState</code><span aria-hidden="true"> · </span><code>stateMassLocalSetup</code><span aria-hidden="true"> · </span><code>supplyMassCalculation</code><span aria-hidden="true"> · </span><code>deriveUniqueMass</code><span aria-hidden="true"> · </span><code>stateLimitLocalSetup</code><span aria-hidden="true"> · </span><code>supplyLimitInterpretation</code><span aria-hidden="true"> · </span><code>deriveMassLimit</code><span aria-hidden="true"> · </span><code>combineCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (5)</h3>
+            <p class="identifier-run"><code>priorNonrelativisticAssessment</code><span aria-hidden="true"> · </span><code>relativisticEquationOfState</code><span aria-hidden="true"> · </span><code>polytropicMass</code><span aria-hidden="true"> · </span><code>maximumMassInterpretation</code><span aria-hidden="true"> · </span><code>completeAssessment</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (5)</h3>
+            <p class="identifier-run"><code>recalledNonrelativisticComparison</code><span aria-hidden="true"> · </span><code>relativisticDegenerateEquationOfState</code><span aria-hidden="true"> · </span><code>importedPolytropicRelationAndMassCalculation</code><span aria-hidden="true"> · </span><code>modelScopedMaximumMassInterpretation</code><span aria-hidden="true"> · </span><code>scopedSynthesis</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="priorNonrelativisticAssessment">
+        <h3 data-route-field="identifier"><code>priorNonrelativisticAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>recalledNonrelativisticComparison</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePriorSetup</code>, <code>supplyPriorCalculation</code>, <code>derivePriorAssessment</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>priorAssessment</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="relativisticEquationOfState">
+        <h3 data-route-field="identifier"><code>relativisticEquationOfState</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>relativisticDegenerateEquationOfState</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateEquationOfStateSetup</code>, <code>supplyPressureCompositionCalculation</code>, <code>derivePressureComposition</code>, <code>supplyEquationOfStateReductionCalculation</code>, <code>deriveEquationOfState</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>equationOfStateResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="polytropicMass">
+        <h3 data-route-field="identifier"><code>polytropicMass</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>importedPolytropicRelationAndMassCalculation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>relativisticEquationOfState</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMassLocalSetup</code>, <code>supplyMassCalculation</code>, <code>deriveUniqueMass</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>massResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="maximumMassInterpretation">
+        <h3 data-route-field="identifier"><code>maximumMassInterpretation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>modelScopedMaximumMassInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>polytropicMass</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateLimitLocalSetup</code>, <code>supplyLimitInterpretation</code>, <code>deriveMassLimit</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>limitResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeAssessment">
+        <h3 data-route-field="identifier"><code>completeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>scopedSynthesis</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>priorNonrelativisticAssessment</code>, <code>relativisticEquationOfState</code>, <code>polytropicMass</code>, <code>maximumMassInterpretation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>combineCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong>
+      This edition translates proposition-valued Lean content into expository
+      physics prose while preserving route boundaries and epistemic qualifiers.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/Chandrasekhar1931.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/Chandrasekhar1931/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/Chandrasekhar1931/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>
+    ← Return to reading
+  </button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-prior","label":"Route: prior comparison","terms":["prior nonrelativistic comparison","prior comparison","recalled nonrelativistic model"]},
+      {"target":"concept-relativistic-regime","label":"Regime: extreme relativistic degeneracy","terms":["extreme relativistic degeneracy","extreme-degeneracy regime","relativistic-degeneracy regime"]},
+      {"target":"concept-approximation","label":"Status: controlled approximation","terms":["controlled approximation","relativistic-degenerate approximation"]},
+      {"target":"concept-deferred","label":"Input: deferred calculation","terms":["deferred pressure-and-composition calculation","deferred calculation","pressure and composition calculation"]},
+      {"target":"concept-four-thirds","label":"Result: four-thirds equation of state","terms":["four-thirds equation of state","four-thirds law","four-thirds exponent"]},
+      {"target":"concept-index-three","label":"Model: index-three polytrope","terms":["index-three polytrope","index-three polytropic model","index-three polytropic construction"]},
+      {"target":"concept-imported-relation","label":"Input: imported polytropic model","terms":["normalized Lane-Emden profile","imported polytropic relation","imported mass relation"]},
+      {"target":"concept-unique-mass","label":"Result: unique model mass","terms":["unique model mass","unique polytropic mass","calculated model mass"]},
+      {"target":"concept-upper-limit","label":"Interpretation: upper limit","terms":["upper-limit interpretation","maximum-mass interpretation","model-scoped upper-limit interpretation"]},
+      {"target":"concept-stoner","label":"Comparison: Stoner estimate","terms":["Stoner comparison","Stoner’s estimate","uniform-density estimate"]},
+      {"target":"concept-scope","label":"Qualification: model scope","terms":["model scope","ideal extreme-degeneracy conditions","ideal conditions of extreme degeneracy"]},
+      {"target":"concept-complete","label":"Synthesis: complete scoped result","terms":["complete scoped result","complete assessment","complete technical result"]},
+      {"target":"concept-grounding","label":"Framework: theory–model grounding","terms":["theory–model grounding","theory–world grounding","physical grounding"]},
+      {"target":"concept-shared","label":"Framework: shared mass-limit route","terms":["shared mass-limit route","shared mass-limit result","shared self-gravitating equilibrium mass-limit route"]},
+      {"target":"eq-prior-comparison","label":"Equation 1: prior comparison","terms":["recalled density formula","better agreement than the uniform-density treatment"]},
+      {"target":"eq-four-thirds","label":"Equation 2: four-thirds law","terms":["relativistic Fermi-pressure formula","equations (2)–(4)"]},
+      {"target":"eq-index-three-selection","label":"Equation 3: polytropic selection","terms":["Newtonian polytropic gravity","selected index-three"]},
+      {"target":"eq-unique-mass","label":"Equation 4: unique positive mass","terms":["positive-root uniqueness","surface-mass equation"]},
+      {"target":"eq-polytropic-reports","label":"Numerical reports","terms":["nearly 0.91 solar masses","separate numerical reports"]},
+      {"target":"eq-upper-limit","label":"Equation 5: ideal upper limit","terms":["ideal-model upper limit","upper limit for an ideal white dwarf"]},
+      {"target":"eq-complete-result","label":"Equation 6: scoped synthesis","terms":["checked conjunction","synthesis theorem"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Zabusky and Kruskal's 1965 soliton and recurrence paper.">
+  <title>Interaction of “Solitons” and the Recurrence of Initial States — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 159</span></div>
+      <p class="kicker">Formal reconstruction · periodic Korteweg–de Vries regime, isolated sech-squared pulse, controlled finite-difference evolution, numerical soliton identification, identity-preserving nonlinear interaction, phase-focusing near recurrence, and qualified long-time expectation</p>
+      <h1>Interaction of “Solitons” in a Collisionless Plasma and the Recurrence of Initial States</h1>
+      <p class="subtitle">How a calculated isolated pulse becomes a numerically identified train, how stable identity and phase focusing explain a near return, and why neither that return nor the famous name “soliton” settles the unresolved asymptotic physics</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> N. J. Zabusky and M. D. Kruskal</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.ZabuskyKruskal1965</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">In a selected periodic one-dimensional small-finite-amplitude regime, an isolated stationary moving-frame KdV calculation gives a localized sech-squared pulse with separate amplitude–width and amplitude–speed relations. A cosine-profile finite-difference run at dispersion parameter 0.022 is retained after exact momentum conservation, five-significant-figure energy conservation, and an explicit reliability interpretation. Steepening and dispersion then produce a pulse train whose first seven measured widths and velocities agree with the isolated calculation. The pulses preserve identity outside nonlinear overlap, while the close-interaction mechanism remains unresolved. Their measured trajectories, almost in-phase arrival, and a positive recurrence time support only profile near recurrence. Stable identity and near recurrence in turn support the author expectation that thermalization occurs only after extremely long times, if ever. The conclusion explicitly retains poorer second recurrence, unresolved overlap, non-exclusion of asymptotic thermalization, and deferred numerical detail.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">5 routes · 26 semantic claims · 26 sourced steps · 1 isolated-pulse calculation · 3 interpretation bridges · 1 controlled numerical protocol · 2 conservation checks with unequal precision · 1 pulse-identification result · 1 open interaction obligation · 1 profile near-return result · 1 author expectation · 1 six-part scope assessment · 3 shared-framework realizations and groundings · 9 formal countermodels · 6 inherited-status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal argument has five routes. The first selects the physical KdV regime and derives an isolated permanent-form pulse from a stationary moving-frame calculation. The second adds a controlled numerical protocol, validation checks, and an interpretation of those checks as evidence that profiles and trajectories are reliable. Agreement of measured and calculated widths and speeds then identifies the emerging pulses with the isolated solution.</p>
+        <p>The third route studies interaction. The numerical calculation supplies identity preservation outside overlap, genuinely nonlinear overlap, and apparent amplitude exchange between comparable pulses; a separate premise records that the close-interaction mechanism is not resolved. The fourth route uses measured phase focusing, almost in-phase arrival, and stable identity to interpret the observed reconstruction as a near recurrence of the profile at a positive time—not an exact recurrence of the full state.</p>
+        <p>The final route draws a deliberately weaker long-time conclusion. The recurring, identity-preserving pulses support an expectation of extremely delayed or absent thermalization, but the formal conclusion does not establish exact interacting multisoliton dynamics, exact recurrence, or asymptotic nonthermalization. Lean checks every composition and every route dependency while leaving the numerical calculations and interpretive bridges visible as hypotheses.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every premise, equation, dependency, and qualifier below comes only from <code>ZabuskyKruskal1965.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The Lean encoding retains the value-level sech-squared profile, delta-dependent width, and background-plus-one-third-contrast speed from PRL p. 240 equations (2)-(4). The stationary reduction that supplies them remains an explicit imported calculation. No inverse-scattering result or later exact multisoliton theory is imported.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#physical-regime">2 · KdV regime</a>
+      <a href="#isolated-pulse">3 · Isolated pulse</a>
+      <a href="#numerical-formation">4 · Numerical train</a>
+      <a href="#interaction">5 · Interaction</a>
+      <a href="#recurrence">6 · Near recurrence</a>
+      <a href="#long-time">7 · Long-time scope</a>
+      <a href="#shared-semantics">8 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Five routes carry the argument from an asymptotic equation to a qualified long-time claim</h2></div>
+        <p class="lead dropcap">The dependency order matters. The isolated calculation does not by itself identify the pulses in the finite numerical run. Numerical validation does not by itself establish soliton formation. Stable interaction does not by itself establish recurrence. And finite near recurrence does not establish asymptotic nonthermalization.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>1 · Physical setup and isolated pulse</strong><span>periodic asymptotic KdV regime + stationary calculation + interpretation → shape-preserving solitary pulse</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ calculated profile becomes a comparison standard</div>
+          <div class="route-node mode"><strong>2 · Validated numerical formation</strong><span>cosine protocol + conservation checks + reliability + measured agreement → identified pulse train</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ train and validated run</div>
+          <div class="route-node entropy"><strong>3 · Nonlinear interaction</strong><span>identity outside overlap + nonlinear overlap + apparent amplitude exchange + unresolved mechanism</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ stable identity enters the recurrence interpretation</div>
+          <div class="route-node primary"><strong>4 · Phase-focusing recurrence</strong><span>common focus + almost in-phase arrival + positive time → near reconstruction of the profile</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ finite evidence enters a qualified interpretation</div>
+          <div class="route-node conclusion"><strong>5 · Thermalization and scope</strong><span>author expectation + independent limitations → qualified conclusion</span></div>
+          <figcaption id="route-caption">Figure 1. The complete source-mapped dependency chain. Each arrow denotes certified use of predecessor outputs, not a claim that the downstream physics follows without its separately named hypotheses.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>What is not smuggled in</th></tr></thead><tbody>
+          <tr><td>Stationary KdV setup to localized profile, nonzero background contrast, width, and speed</td><td><span class="status paper-derivation">paper calculation</span></td><td>The setup alone does not calculate the pulse.</td></tr>
+          <tr><td>Calculated localized profile to solitary-wave status</td><td><span class="status interpretive">interpretive bridge</span></td><td>Permanent-form interpretation remains explicit.</td></tr>
+          <tr><td>Conservation checks to reliable profiles and trajectories</td><td><span class="status interpretive">validation interpretation</span></td><td>Exact momentum does not make numerical energy exact.</td></tr>
+          <tr><td>Measured agreement to identification of train members</td><td><span class="status interpretive">identification bridge</span></td><td>An isolated profile alone does not classify interacting pulses.</td></tr>
+          <tr><td>Phase focusing to near reconstruction</td><td><span class="status interpretive">phenomenological bridge</span></td><td>Near profile return is not exact full-state recurrence.</td></tr>
+          <tr><td>Near recurrence to long-time thermalization assessment</td><td><span class="status expectation">author expectation</span></td><td>A finite return does not exclude later thermalization.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="physical-regime">
+        <div class="section-head"><span class="section-number">02</span><h2>The theorem begins in a selected periodic, one-dimensional asymptotic regime</h2></div>
+        <p class="lead">The paper-local framework selects a physical system, a KdV equation, and a regime. The system is one dimensional and periodic, its period is normalized to two, and the amplitude is small but finite. KdV is taken as the long-time asymptotic description of the selected medium.</p>
+
+        <p>The type of medium can be <code>shallowWater</code>, <code>collisionlessPlasma</code>, or <code>anharmonicCrystal</code>; the selected instance remains a parameter of the framework. What the route needs is the proposition that KdV is the long-time asymptotic description for that selected medium.</p>
+
+        <div class="equation" id="eq-physical">
+          periodic 1D system, period = 2
+          <br>
+          + small finite amplitude
+          + long-time asymptotic KdV description
+          → physical KdV setup.
+          <span class="condition"><code>PhysicalKdVSetup</code>; PRL p. 240</span>
+          <span class="eqno">(1)</span>
+        </div>
+      </section>
+
+      <section id="isolated-pulse">
+        <div class="section-head"><span class="section-number">03</span><h2>A stationary moving-frame calculation supplies the isolated pulse</h2></div>
+        <p class="lead">The isolated route adds validity of the selected description in the selected regime, the nonlinear-dispersive character of the equation, a stationary moving frame, and a pulse approaching a constant background at infinity. The supplied calculation then reduces the equation to a stationary ordinary differential equation and obtains the localized profile.</p>
+
+        <div class="equation" id="eq-pulse">
+          ξ = x − ct,
+          &nbsp;&nbsp;u(ξ) = u<sub>∞</sub> + (u<sub>0</sub> − u<sub>∞</sub>) sech<sup>2</sup>[(ξ − x<sub>0</sub>)/Δ],
+          <br>
+          Δ = δ [(u<sub>0</sub> − u<sub>∞</sub>)/12]<sup>−1/2</sup>,
+          &nbsp;&nbsp;c = u<sub>∞</sub> + (u<sub>0</sub> − u<sub>∞</sub>)/3.
+          <span class="condition"><code>EquationTwoThroughFourIsolatedPulseFormulaBundleAt</code>; PRL p. 240 equations (2)-(4). The stationary ODE reduction remains supplied physics.</span>
+          <span class="eqno">(2)-(4)</span>
+        </div>
+
+        <p>The calculation has six outputs: stationary reduction, localized profile, nonzero <em>u</em><sub>0</sub> - <em>u</em><sub>∞</sub> pulse-background contrast, abstract amplitude–width relation, abstract amplitude–speed relation, and the literal equation-(2)-(4) formula bundle above. The separate <code>IsolatedSolitonInterpretationBridge</code> says that, under the same setup, the first five outputs warrant classifying the solution as a shape-preserving solitary wave. Lean checks that interpretation while retaining the formula bundle as a separate fact.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Isolated-pulse theorem</span><span class="status deduction">checked composition</span></div><p>The selected setup, supplied stationary calculation, explicit equation-(2)-(4) formula bundle, and supplied interpretation establish an isolated shape-preserving pulse while retaining its reduction, profile, nonzero background contrast, width relation, speed relation, and literal values.</p><span class="source-anchor"><code>isolated_soliton_calculation_retains_equations_two_through_four</code> · <code>stationary_reduction_and_profile_calculations_fix_width_and_speed</code> · <code>IsolatedSolitonResult</code></span></div>
+      </section>
+
+      <section id="numerical-formation">
+        <div class="section-head"><span class="section-number">04</span><h2>A controlled numerical run turns steepening into an identified pulse train</h2></div>
+        <p class="lead">The numerical protocol starts from a periodic cosine profile and fixes the dispersion parameter at 22/1000. A rectangular finite-difference scheme is used, and the run is assumed stable. Its two reported checks have deliberately different strengths.</p>
+
+        <div class="equation" id="eq-validation">
+          δ = 22/1000 = 0.022,
+          <br>
+          momentum: exactly conserved,
+          &nbsp;&nbsp;energy: conserved to five significant figures.
+          <span class="condition"><code>NumericalProtocol</code> · <code>NumericalValidationCalculation</code>; pp. 241, 243</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>The <code>NumericalReliabilityBridge</code> interprets the protocol and checks as sufficient to retain wave profiles and trajectories. Thus <code>protocol_checks_and_bridge_establish_validated_kdv_run</code> proves <code>ValidatedNumericalRun</code>. “Validated” here has exactly this observable-specific meaning; it is not a claim of exact numerical evolution.</p>
+
+        <p>The formation calculation reports nonlinear steepening, dispersive oscillations that prevent a discontinuity, and a separated train of almost steady pulses. For the first seven pulses, observed and calculated widths agree, and observed and calculated velocities agree. The identification bridge combines those agreements with the isolated-pulse result.</p>
+
+        <div class="equation conclusion" id="eq-formation">
+          validated run + steepening arrested by dispersion
+          <br>
+          + separated train + first-seven width and velocity agreement
+          + isolated-pulse comparison
+          <br>
+          → every train member is identified as a soliton.
+          <span class="condition"><code>validated_evolution_and_isolated_profile_identify_the_soliton_train</code> · <code>SolitonFormationResult</code></span>
+          <span class="eqno">(4)</span>
+        </div>
+      </section>
+
+      <section id="interaction">
+        <div class="section-head"><span class="section-number">05</span><h2>The pulses preserve identity, although their close overlap is not explained</h2></div>
+        <p class="lead">Given the validated run and identified train, the interaction calculation states that every train member preserves its identity outside overlap. The overlap is nonlinear rather than a linear superposition, and comparable pulses seem to exchange amplitude.</p>
+
+        <div class="equation conclusion" id="eq-interaction">
+          identity preserved outside overlap
+          + nonlinear overlap
+          + apparent amplitude exchange
+          + ¬ resolved close-interaction mechanism
+          <br>
+          → scoped interaction result.
+          <span class="condition"><code>interacting_pulses_preserve_identity_with_unresolved_overlap_mechanism</code> · <code>InteractionResult</code></span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>The negative premise is part of the result, not an editorial aside: <code>closeInteractionMechanismResolved</code> is explicitly false for the selected run. This is why the route is an identity-preserving numerical interaction result rather than an exact interacting multisoliton solution.</p>
+      </section>
+
+      <section id="recurrence">
+        <div class="section-head"><span class="section-number">06</span><h2>Measured phase focusing explains a near return of the profile</h2></div>
+        <p class="lead">The phase-focusing calculation uses the validated run, formed train, and interaction result. It reports that measured trajectories support a common focus at the selected recurrence time and that the solitons arrive almost in phase.</p>
+
+        <p>The <code>NearRecurrenceInterpretationBridge</code> adds the phenomenological claim: phase focusing together with persistent identity explains the near reconstruction. It also supplies an evolution witness and profile nearness between the initial and recurrence-time states. A separate premise says that the recurrence time is positive.</p>
+
+        <div class="equation conclusion" id="eq-recurrence">
+          t<sub>R</sub> &gt; 0,
+          &nbsp;&nbsp;state(t<sub>R</sub>) = evolution(t<sub>R</sub>, state(0)),
+          <br>
+          profile(state(t<sub>R</sub>)) ≈ profile(state(0)),
+          <br>
+          with common focusing and almost in-phase arrival.
+          <span class="condition"><code>phase_focusing_and_stable_identity_yield_profile_near_recurrence</code> · <code>NearRecurrenceResult</code>; pp. 241–242</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>The nearness relation is paper-local and concerns the profile observable. The Lean result does not assert <code>exactFullStateRecurrenceEstablished</code>, nor does it assert <code>exactInteractingMultisolitonSolutionEstablished</code>.</p>
+      </section>
+
+      <section id="long-time">
+        <div class="section-head"><span class="section-number">07</span><h2>The long-time statement remains an expectation with six explicit limits</h2></div>
+        <p class="lead">Stable identity through interaction and the finite near recurrence are fed into <code>ThermalizationInterpretation</code>. Its output is the author expectation that thermalization occurs only after extremely long times, if ever. Lean checks that application but does not promote the expectation into an asymptotic theorem.</p>
+
+        <p>The independent <code>ScopeAssessment</code> records six limits: no exact interacting multisoliton solution is established; the close-interaction mechanism is unresolved; exact full-state recurrence is not established; the second profile is less near than the first; asymptotic thermalization is not excluded; and the paper does not publish all numerical details.</p>
+
+        <div class="equation conclusion" id="eq-qualified">
+          formed soliton train
+          + scoped interaction result
+          + profile near recurrence
+          + expectation of extremely late or absent thermalization
+          + six-part scope assessment
+          <br>
+          → qualified paper conclusion.
+          <span class="condition"><code>paper_conclusion_retains_numerical_interpretive_and_asymptotic_scope</code> · <code>QualifiedConclusion</code></span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="logic-note"><h3>What is actually established</h3><p>The checked conclusion preserves a controlled numerical formation result, an interaction result containing an open obligation, a phenomenologically interpreted near return, and a long-time author expectation. It does not convert any of these into an exact solution or asymptotic theorem.</p></div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">08</span><h2>Three technical frameworks and one evidence contract expose exactly what the paper contributes</h2></div>
+        <p class="lead">The isolated calculation is mapped into a shared solitary-traveling-wave framework in two independent ways. The output-led path constructs the direct physical result: selected setup, stationary reduction, nontrivial localized profile, width and speed relations, and shape preservation all hold together. The source path applies the raw isolated-pulse calculation and interpretation directly to construct shared applicability, then retains Zabusky–Kruskal's typed stationary-substitution provenance in a source-sensitive derivational reduction. That raw route directly realizes the ordinary structural explanation of the distinct amplitude-indexed pulse phenomenon; the typed source reconstructs the route again and realizes the stronger source-sensitive structural explanation without identifying it with the 1895 hydrodynamic calculation. The recurrence route likewise has ordinary and source-sensitive explanations. The ordinary projection explains the selected waveform-neighborhood return from the validated recurrence result. The source-sensitive projection instead reconstructs validation, the isolated pulse, train identification, interaction with unresolved close overlap, phase focusing, and waveform reconstruction from their raw inputs before recording the typed Zabusky–Kruskal derivation. The recurrence result is separately output-led: each existential recurrence profile defines one selected model whose established proposition directly contains its setup, checks, reliability, evolution, and waveform-neighborhood return. Refinement to general validated numerical prediction preserves that same selected output directly, and both numerical routes are reconstructed from their outputs. The initial profile remains an input to evolution and comparison, and the selected recurrence witness realizes scoped computational evidence without becoming exact recurrence or a long-time theorem.</p>
+
+        <div class="equation" id="eq-shared">
+          isolated KdV calculation → established solitary traveling wave,
+          <br>
+          complete isolated-pulse route → structural explanation of the selected pulse,
+          <br>
+          raw KdV validation + pulse formation + interaction + focusing → source-sensitive waveform-return explanation,
+          <br>
+          validated profile recurrence → established numerical near return,
+          <br>
+          established near return = exact selection + direct nonvacuous near return,
+          <br>
+          established near return → established validated numerical prediction,
+          <br>
+          selected validated prediction → scoped computational evidence.
+          <span class="condition"><code>isolated_pulse_realizes_shared_solitary_traveling_wave</code> · <code>isolated_pulse_inputs_make_shared_solitary_wave_route_applicable</code> · <code>isolated_pulse_realizes_shared_derivational_reduction</code> · <code>isolated_pulse_source_inputs_realize_source_derivational_reduction</code> · <code>isolated_pulse_source_inputs_realize_structural_explanation</code> · <code>zabusky_kruskal_source_derivation_makes_shared_route_applicable</code> · <code>isolated_pulse_source_inputs_realize_source_structural_explanation</code> · <code>isolated_pulse_realizes_shared_structural_explanation</code> · <code>recurrence_inputs_realize_structural_validated_numerical_near_return_explanation</code> · <code>soliton_focusing_source_inputs_realize_source_structural_validated_near_return_explanation</code> · <code>recurrence_route_establishes_shared_validated_near_return</code> · <code>recurrence_route_exhibits_nonvacuous_shared_validated_near_return</code> · <code>recurrence_route_realizes_validated_numerical_prediction</code> · <code>recurrence_route_realizes_scoped_computational_evidence</code></span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>Each shared result has explicit theory–world grounding. The solitary-wave model is grounded in <code>isolatedKdVWave</code> theory and the <code>idealizedNonlinearDispersiveMedium</code> world. The numerical models are grounded in <code>finiteDifferenceKdVEvolution</code> and the <code>selectedPeriodicKdVSystem</code>. Grounding requires the same physical setup—and, for the near return, positivity of the recurrence time—certified by <code>periodic_kdv_regime_realizes_selected_near_return_setup</code>; it does not assume protocol outputs.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Direct isolated solitary wave</span><span class="status deduction">output-led shared result</span></div><p>The selected isolated profile directly satisfies the complete nonvacuous solitary-wave proposition, including its nonzero pulse-background contrast rather than allowing the background itself to count as a pulse. The generic route is a derived view of this result.</p><span class="source-anchor"><code>isolated_pulse_realizes_shared_solitary_traveling_wave</code> · <code>isolated_pulse_exhibits_nonvacuous_shared_solitary_wave</code> · <code>isolated_pulse_has_nonzero_background_contrast</code></span></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Source-sensitive isolated-pulse explanation</span><span class="status paper-derivation">1965 stationary-substitution provenance retained</span></div><p>The ordinary explanation runs the raw isolated-pulse setup, stationary substitution, profile calculation, and interpretation without accepting an established pulse. The stronger theorem reconstructs that route from the typed 1965 source and then retains its provenance; forgetting that source returns the ordinary explanation, while the common pulse does not identify the 1965 and 1895 histories.</p><span class="source-anchor"><code>isolated_pulse_source_inputs_realize_structural_explanation</code> · <code>zabusky_kruskal_source_derivation_makes_shared_route_applicable</code> · <code>isolated_pulse_source_inputs_realize_source_structural_explanation</code> · PRL p. 240</span></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Soliton-focusing source explanation</span><span class="status paper-derivation">validated KdV run + pulse route + waveform reconstruction</span></div><p>The source-sensitive near-return theorem accepts no packaged recurrence result. It derives the validated run, isolated pulse, identified train, scoped interaction, and near recurrence in source order, then realizes the periodic-KdV/soliton-focusing derivation for the selected waveform-return witness. Exact recurrence and the long-time thermalization expectation remain outside this explanation.</p><span class="source-anchor"><code>zabuskyKruskalValidatedNearReturnDerivationObtains</code> · <code>recurrence_inputs_realize_structural_validated_numerical_near_return_explanation</code> · <code>soliton_focusing_source_inputs_realize_source_structural_validated_near_return_explanation</code> · PRL pp. 240–243</span></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Prediction observable retention</span><span class="status deduction">typed refinement</span></div><p>The broader validated-prediction model retains waveform-profile nearness as its observable rather than relabeling the initial KdV profile.</p><span class="source-anchor"><code>validated_numerical_prediction_selects_waveform_criterion</code></span></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Direct selected numerical prediction</span><span class="status deduction">nonvacuous shared result</span></div><p>The selected recurrence profile also satisfies the broader direct numerical-prediction proposition at the same model, without replacing the existentially calculated witness.</p><span class="source-anchor"><code>recurrence_route_exhibits_nonvacuous_shared_validated_numerical_prediction</code></span></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Lower prediction source explanation</span><span class="status paper-derivation">periodic-KdV soliton-focusing provenance retained</span></div><p>The raw recurrence inputs first refine to the lower validated-prediction route without consuming an established recurrence or prediction. The source-sensitive theorem then retains the same typed periodic-KdV validation, isolated-pulse identification, interaction, phase focusing, and waveform-reconstruction derivation for the existentially calculated recurrence profile. Exact recurrence and the long-time thermalization expectation remain outside it.</p><span class="source-anchor"><code>recurrence_inputs_make_shared_validated_numerical_prediction_route_applicable</code> · <code>zabusky_kruskal_validated_numerical_prediction_source_derivation_makes_shared_route_applicable</code> · <code>soliton_focusing_source_inputs_realize_source_structural_validated_numerical_prediction_explanation</code> · PRL pp. 240–243</span></div>
+
+        <div class="equation conclusion" id="eq-grounding">
+          established shared result + paper-specific theory–world grounding
+          <br>
+          → every shared claim transfers to both the selected theory and represented world.
+          <span class="condition"><code>grounded_zk_solitary_wave_transfers_every_shared_claim</code> · <code>grounded_recurrence_route_transfers_every_shared_near_return_claim</code> · <code>grounded_recurrence_route_transfers_every_shared_validated_numerical_claim</code></span>
+          <span class="eqno">(9)</span>
+        </div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Terms linked throughout the article resolve to these paper-local meanings.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-kdv" data-concept-definition><h3>Physical KdV regime</h3><p>The selected periodic one-dimensional, period-two, small-finite-amplitude system for which KdV is a long-time asymptotic description.</p><span class="source-anchor"><code>PhysicalKdVSetup</code></span></article>
+          <article class="concept-entry" id="concept-isolated" data-concept-definition><h3>Isolated solitary pulse</h3><p>A stationary moving-frame localized sech-squared profile approaching but differing nontrivially from a background, with the p. 240 delta-dependent width and background-plus-one-third-contrast speed values, abstract calculated relations, and an explicit shape-preserving interpretation.</p><span class="source-anchor"><code>EquationTwoThroughFourIsolatedPulseFormulaBundleAt</code> · <code>IsolatedSolitonResult</code></span></article>
+          <article class="concept-entry" id="concept-validation" data-concept-definition><h3>Validated numerical run</h3><p>The cosine-profile run at δ = 0.022, with exact momentum conservation, five-significant-figure energy conservation, and a bridge to reliability for profiles and trajectories.</p><span class="source-anchor"><code>ValidatedNumericalRun</code></span></article>
+          <article class="concept-entry" id="concept-train" data-concept-definition><h3>Identified soliton train</h3><p>The separated pulse train formed by steepening and dispersion, whose members are identified by agreement with the isolated calculation for the first seven widths and velocities.</p><span class="source-anchor"><code>SolitonFormationResult</code></span></article>
+          <article class="concept-entry" id="concept-interaction" data-concept-definition><h3>Scoped nonlinear interaction</h3><p>Identity preservation outside nonlinear overlap and apparent amplitude exchange, paired with an explicitly unresolved close-interaction mechanism.</p><span class="source-anchor"><code>InteractionResult</code></span></article>
+          <article class="concept-entry" id="concept-recurrence" data-concept-definition><h3>Profile near recurrence</h3><p>A positive-time evolved state whose profile is near the initial profile, phenomenologically explained by common focusing and almost in-phase arrival.</p><span class="source-anchor"><code>NearRecurrenceResult</code></span></article>
+          <article class="concept-entry" id="concept-thermalization" data-concept-definition><h3>Thermalization expectation</h3><p>The author’s expectation that thermalization is delayed to extremely long times or never, inferred interpretively from stable interaction and near recurrence.</p><span class="source-anchor"><code>ThermalizationInterpretation</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Qualified conclusion</h3><p>The conjunction of formation, interaction, recurrence, long-time expectation, and the six explicit limitations collected in the scope assessment.</p><span class="source-anchor"><code>QualifiedConclusion</code></span></article>
+          <article class="concept-entry" id="concept-shared-wave" data-concept-definition><h3>Shared solitary-wave semantics</h3><p>The reusable solitary-traveling-wave route instantiated and grounded by the isolated KdV calculation.</p><span class="source-anchor"><code>toSolitaryTravelingWaveContext</code></span></article>
+          <article class="concept-entry" id="concept-shared-return" data-concept-definition><h3>Shared validated near return</h3><p>The reusable numerical near-return route instantiated by protocol, validation, reliability indexed by the selected waveform-neighborhood criterion, positive time, evolution, and profile nearness. The selected recurrence profile proves those ingredients together at one model; trajectory reliability alone cannot replace waveform reconstruction.</p><span class="source-anchor"><code>toValidatedNumericalNearReturnContext</code> · <code>recurrence_route_exhibits_nonvacuous_shared_validated_near_return</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory–world grounding</h3><p>The explicit statement that each shared model belongs to the selected paper theory and represents the selected physical or numerical world.</p><span class="source-anchor"><code>toValidatedNumericalInterpretation</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route, claim, step, theorem, and non-implication inventory</h2></div>
+        <p>The source map declares five routes, twenty-four claims, and twenty-four sourced steps. Coverage assigns every atom paper-local semantics, certifies each route from exactly its declared predecessor outputs and explicit hypotheses, and proves exhaustive realization.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependency</th><th>Declared outputs</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Physical and isolated soliton<br><code>physicalAndIsolatedSoliton</code></td><td>Independent</td><td>Physical setup; equations (2)-(4); isolated result</td><td><code>asymptoticKdVAndIsolatedPulse</code></td></tr>
+          <tr><td>Validated numerical formation<br><code>validatedNumericalFormation</code></td><td>Physical and isolated soliton</td><td>Validated run; formation result</td><td><code>controlledNumericalPulseFormation</code></td></tr>
+          <tr><td>Nonlinear interaction<br><code>nonlinearInteraction</code></td><td>Validated formation</td><td>Interaction result</td><td><code>identityPreservingNonlinearInteraction</code></td></tr>
+          <tr><td>Phase-focusing recurrence<br><code>phaseFocusingRecurrence</code></td><td>Nonlinear interaction</td><td>Recurrence result</td><td><code>interpretedNearRecurrence</code></td></tr>
+          <tr><td>Thermalization and scope<br><code>thermalizationAndScope</code></td><td>Phase-focusing recurrence</td><td>Thermalization expectation; qualified conclusion</td><td><code>qualifiedLongTimeConclusion</code></td></tr>
+        </tbody></table>
+
+        <h3>All twenty-four sourced steps</h3>
+        <details><summary>Route 1 · <code>physical_and_isolated_soliton_route_is_semantically_realized</code></summary><div><code>statePhysicalSetup</code> introduces <code>physicalSetup</code>; <code>stateIsolatedSetup</code> derives <code>isolatedSetup</code>; <code>supplyIsolatedCalculation</code> supplies <code>isolatedCalculation</code>; <code>deriveIsolatedFormula</code> projects the p. 240 value bundle as <code>isolatedFormula</code>; <code>stateIsolatedInterpretation</code> supplies <code>isolatedInterpretation</code>; and <code>deriveIsolatedResult</code> establishes <code>isolatedResult</code>.</div></details>
+        <details><summary>Route 2 · <code>validated_numerical_formation_route_is_semantically_realized</code></summary><div><code>stateNumericalProtocol</code> introduces <code>protocol</code>; <code>supplyValidationCalculation</code> supplies <code>validation</code>; <code>stateReliabilityBridge</code> supplies <code>reliability</code>; <code>establishValidatedRun</code> derives <code>validatedRun</code>; <code>supplyFormationCalculation</code> supplies <code>formationCalculation</code>; <code>stateIdentificationBridge</code> supplies <code>identificationBridge</code>; and <code>deriveFormationResult</code> establishes <code>formationResult</code>.</div></details>
+        <details><summary>Route 3 · <code>nonlinear_interaction_route_is_semantically_realized</code></summary><div><code>supplyInteractionCalculation</code> supplies <code>interactionCalculation</code>; <code>retainUnresolvedInteraction</code> records <code>unresolvedInteraction</code>; and <code>deriveInteractionResult</code> establishes <code>interactionResult</code>.</div></details>
+        <details><summary>Route 4 · <code>phase_focusing_recurrence_route_is_semantically_realized</code></summary><div><code>supplyFocusingCalculation</code> supplies <code>focusingCalculation</code>; <code>stateRecurrenceBridge</code> supplies <code>recurrenceBridge</code>; <code>statePositiveTime</code> supplies <code>positiveTime</code>; and <code>deriveRecurrenceResult</code> establishes <code>recurrenceResult</code>.</div></details>
+        <details><summary>Route 5 · <code>thermalization_and_scope_route_is_semantically_realized</code></summary><div><code>stateThermalizationInterpretation</code> supplies <code>thermalizationInterpretation</code>; <code>deriveThermalizationExpectation</code> establishes <code>thermalizationExpectation</code>; <code>stateScopeAssessment</code> independently supplies <code>scopeAssessment</code>; and <code>retainQualifiedConclusion</code> establishes <code>qualifiedConclusion</code>.</div></details>
+
+        <h3>All twenty-four source-mapped claims</h3>
+        <table><thead><tr><th>Claim id</th><th>Semantic atom</th><th>Role and content</th></tr></thead><tbody>
+          <tr><td><code>physicalSetup</code></td><td><code>physicalKdVSetup</code></td><td>Periodic asymptotic KdV regime · setup premise</td></tr>
+          <tr><td><code>isolatedSetup</code></td><td><code>isolatedSolitonSetup</code></td><td>Stationary moving-frame pulse approaching background · setup premise</td></tr>
+          <tr><td><code>isolatedCalculation</code></td><td><code>isolatedSolitonCalculation</code></td><td>Reduction, profile, nonzero background contrast, width, and speed · intermediate calculation</td></tr>
+          <tr><td><code>isolatedFormula</code></td><td><code>isolatedSolitonFormula</code></td><td>Value-level p. 240 equations (2)-(4): sech-squared profile, width, and speed · intermediate calculation</td></tr>
+          <tr><td><code>isolatedInterpretation</code></td><td><code>isolatedSolitonInterpretationBridge</code></td><td>Localized permanent form becomes solitary pulse · reconstructed interpretation</td></tr>
+          <tr><td><code>isolatedResult</code></td><td><code>isolatedSolitonResult</code></td><td>Shape-preserving isolated pulse · intermediate result</td></tr>
+          <tr><td><code>protocol</code></td><td><code>numericalProtocol</code></td><td>Cosine data, δ = 0.022, finite differences, stability · setup premise</td></tr>
+          <tr><td><code>validation</code></td><td><code>numericalValidationCalculation</code></td><td>Momentum and energy checks · intermediate calculation</td></tr>
+          <tr><td><code>reliability</code></td><td><code>numericalReliabilityBridge</code></td><td>Checks warrant retained observables · reconstructed interpretation</td></tr>
+          <tr><td><code>validatedRun</code></td><td><code>validatedNumericalRun</code></td><td>Run retained for profiles and trajectories · evidence</td></tr>
+          <tr><td><code>formationCalculation</code></td><td><code>solitonFormationCalculation</code></td><td>Steepening, dispersion, train, measured agreement · intermediate calculation</td></tr>
+          <tr><td><code>identificationBridge</code></td><td><code>solitonIdentificationBridge</code></td><td>Agreement identifies train members · reconstructed interpretation</td></tr>
+          <tr><td><code>formationResult</code></td><td><code>solitonFormationResult</code></td><td>Numerically identified soliton train · main conclusion</td></tr>
+          <tr><td><code>interactionCalculation</code></td><td><code>interactionCalculation</code></td><td>Identity, nonlinear overlap, apparent exchange · intermediate calculation</td></tr>
+          <tr><td><code>unresolvedInteraction</code></td><td><code>closeInteractionUnresolved</code></td><td>Close interaction not explained · open premise</td></tr>
+          <tr><td><code>interactionResult</code></td><td><code>interactionResult</code></td><td>Identity-preserving but unresolved interaction · main conclusion</td></tr>
+          <tr><td><code>focusingCalculation</code></td><td><code>phaseFocusingCalculation</code></td><td>Measured trajectories support common focus · intermediate calculation</td></tr>
+          <tr><td><code>recurrenceBridge</code></td><td><code>nearRecurrenceInterpretationBridge</code></td><td>Phase and identity explain reconstruction · reconstructed interpretation</td></tr>
+          <tr><td><code>positiveTime</code></td><td><code>positiveRecurrenceTime</code></td><td>Recurrence time is positive · setup premise</td></tr>
+          <tr><td><code>recurrenceResult</code></td><td><code>nearRecurrenceResult</code></td><td>Profile near recurrence · main conclusion</td></tr>
+          <tr><td><code>thermalizationInterpretation</code></td><td><code>thermalizationInterpretation</code></td><td>Stable identity enters long-time assessment · reconstructed interpretation</td></tr>
+          <tr><td><code>thermalizationExpectation</code></td><td><code>thermalizationExpectation</code></td><td>Thermalization extremely late or never · author expectation</td></tr>
+          <tr><td><code>scopeAssessment</code></td><td><code>scopeAssessment</code></td><td>Second recurrence, interaction, asymptotic, and reporting limits · open scope</td></tr>
+          <tr><td><code>qualifiedConclusion</code></td><td><code>qualifiedConclusion</code></td><td>Complete scoped result · main conclusion</td></tr>
+        </tbody></table>
+
+        <h3>Primary theorem inventory</h3>
+        <p>The paper-local deductions are <code>isolated_soliton_calculation_retains_equations_two_through_four</code>, <code>stationary_reduction_and_profile_calculations_fix_width_and_speed</code>, <code>protocol_checks_and_bridge_establish_validated_kdv_run</code>, <code>validated_evolution_and_isolated_profile_identify_the_soliton_train</code>, <code>interacting_pulses_preserve_identity_with_unresolved_overlap_mechanism</code>, <code>phase_focusing_and_stable_identity_yield_profile_near_recurrence</code>, <code>stable_solitons_and_recurrence_support_only_qualified_thermalization_expectation</code>, and <code>paper_conclusion_retains_numerical_interpretive_and_asymptotic_scope</code>.</p>
+
+        <p>The solitary-wave adapter is audited and realized by <code>solitary_wave_model_retains_paper_semantics</code>, <code>zabuskyKruskalSolitaryWaveDerivationObtains</code>, <code>isolated_pulse_inputs_make_shared_solitary_wave_route_applicable</code>, <code>isolated_pulse_realizes_shared_solitary_traveling_wave</code>, <code>isolated_pulse_realizes_shared_derivational_reduction</code>, <code>isolated_pulse_source_inputs_realize_source_derivational_reduction</code>, <code>isolated_pulse_source_inputs_realize_structural_explanation</code>, <code>zabusky_kruskal_source_derivation_makes_shared_route_applicable</code>, <code>isolated_pulse_source_inputs_realize_source_structural_explanation</code>, <code>isolated_pulse_realizes_shared_structural_explanation</code>, <code>isolated_pulse_exhibits_nonvacuous_shared_solitary_wave</code>, <code>isolated_pulse_has_nonzero_background_contrast</code>, and <code>isolated_pulse_realizes_every_shared_solitary_wave_claim</code>. Its grounding theorems are <code>zk_solitary_wave_model_inputs_establish_theory_model_grounding</code>, <code>isolated_pulse_establishes_grounded_shared_solitary_wave</code>, and <code>grounded_zk_solitary_wave_transfers_every_shared_claim</code>.</p>
+
+        <p>The near-return and prediction adapters are audited by <code>validated_near_return_model_retains_paper_semantics</code>, <code>periodic_kdv_regime_realizes_selected_near_return_setup</code>, and <code>validated_numerical_model_retains_paper_semantics</code>. Their construction, explanations, provenance, and claim transfer are <code>recurrence_inputs_make_shared_near_return_route_applicable</code>, <code>recurrence_inputs_realize_structural_validated_numerical_near_return_explanation</code>, <code>zabuskyKruskalValidatedNearReturnDerivationObtains</code>, <code>soliton_focusing_source_inputs_realize_source_structural_validated_near_return_explanation</code>, <code>recurrence_inputs_make_shared_validated_numerical_prediction_route_applicable</code>, <code>zabusky_kruskal_validated_numerical_prediction_source_derivation_makes_shared_route_applicable</code>, <code>soliton_focusing_source_inputs_realize_source_structural_validated_numerical_prediction_explanation</code>, <code>recurrence_route_establishes_shared_validated_near_return</code>, <code>recurrence_route_exhibits_nonvacuous_shared_validated_near_return</code>, <code>recurrence_route_establishes_waveform_return_criterion</code>, <code>recurrence_route_realizes_every_shared_near_return_claim</code>, <code>recurrence_route_realizes_validated_numerical_near_return</code>, <code>recurrence_route_realizes_validated_numerical_prediction</code>, <code>recurrence_route_exhibits_nonvacuous_shared_validated_numerical_prediction</code>, <code>recurrence_route_realizes_scoped_computational_evidence</code>, and <code>recurrence_route_realizes_every_shared_validated_numerical_claim</code>.</p>
+
+        <p>The corresponding grounding results are <code>zk_near_return_model_inputs_establish_theory_model_grounding</code>, <code>recurrence_route_establishes_theory_model_grounded_near_return</code>, <code>grounded_recurrence_route_transfers_every_shared_near_return_claim</code>, <code>zk_numerical_model_inputs_establish_theory_model_grounding</code>, <code>recurrence_route_establishes_theory_model_grounded_numerical_prediction</code>, and <code>grounded_recurrence_route_transfers_every_shared_validated_numerical_claim</code>.</p>
+
+        <h3>Countermodels and inherited-status audits</h3>
+        <p><code>named_isolated_pulse_does_not_supply_equations_two_through_four</code> separates a pulse label from the literal p. 240 values. <code>isolated_profile_calculation_does_not_identify_interacting_pulses</code> separates an isolated profile from membership in the interacting train. <code>exact_momentum_conservation_does_not_make_numerical_energy_exact</code> preserves the unequal validation strengths. <code>profile_reconstruction_does_not_establish_exact_state_recurrence</code> separates observable nearness from exact state return. <code>finite_numerical_recurrence_does_not_exclude_thermalization</code> separates finite recurrence from asymptotic nonthermalization.</p>
+
+        <p>The source-map audits are <code>formation_result_retains_controlled_numerical_status</code>, <code>isolated_result_retains_interpretive_bridge</code>, <code>interaction_result_retains_open_overlap_obligation</code>, <code>recurrence_result_retains_interpretive_bridge</code>, <code>thermalization_claim_retains_author_expectation</code>, and <code>qualified_conclusion_retains_open_scope</code>.</p>
+
+        <p>The graph and premise audits are <code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, <code>early_source_contracts_are_independent_hypotheses</code>, <code>middle_source_contracts_are_independent_hypotheses</code>, <code>late_source_contracts_are_independent_hypotheses</code>, <code>early_result_steps_apply_exact_semantic_inputs</code>, and <code>late_result_steps_apply_exact_semantic_inputs</code>. They keep the equation-(2)-(4) projection and every later result tied to the exact declared premise map.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source structure. <code>every_source_claim_has_semantics</code> covers all twenty-four claims. The five route certificates are <code>physical_and_isolated_soliton_route_is_semantically_realized</code>, <code>validated_numerical_formation_route_is_semantically_realized</code>, <code>nonlinear_interaction_route_is_semantically_realized</code>, <code>phase_focusing_recurrence_route_is_semantically_realized</code>, and <code>thermalization_and_scope_route_is_semantically_realized</code>; <code>all_routes_are_semantically_realizable</code> constructs them from raw inputs and <code>route_semantic_realization_is_exhaustive</code> covers every route. Calculations, numerical reliability, physical identifications, recurrence interpretation, and long-time interpretation remain explicit theorem parameters.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>N. J. Zabusky and M. D. Kruskal, <em>Interaction of “Solitons” in a Collisionless Plasma and the Recurrence of Initial States</em>, <em>Physical Review Letters</em> 15 (1965), 240–243.</p>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (60)</h3><p class="identifier-run"><code>physical_kdv_setup_retains_printed_equation_one</code>, <code>stationary_reduction_and_profile_calculations_fix_width_and_speed</code>, <code>isolated_soliton_calculation_retains_equations_two_through_four</code>, <code>solitary_wave_model_retains_paper_semantics</code>, <code>isolated_pulse_realizes_shared_solitary_traveling_wave</code>, <code>isolated_pulse_inputs_make_shared_solitary_wave_route_applicable</code>, <code>isolated_pulse_source_inputs_realize_structural_explanation</code>, <code>zabusky_kruskal_source_derivation_makes_shared_route_applicable</code>, <code>isolated_pulse_source_inputs_realize_source_structural_explanation</code>, <code>isolated_pulse_exhibits_nonvacuous_shared_solitary_wave</code>, <code>isolated_pulse_realizes_shared_derivational_reduction</code>, <code>isolated_pulse_source_inputs_realize_source_derivational_reduction</code>, <code>isolated_pulse_realizes_shared_structural_explanation</code>, <code>isolated_pulse_has_nonzero_background_contrast</code>, <code>isolated_pulse_realizes_every_shared_solitary_wave_claim</code>, <code>zk_solitary_wave_model_inputs_establish_theory_model_grounding</code>, <code>isolated_pulse_establishes_grounded_shared_solitary_wave</code>, <code>grounded_zk_solitary_wave_transfers_every_shared_claim</code>, <code>numerical_protocol_retains_printed_periodic_cosine_initial_data</code>, <code>protocol_checks_and_bridge_establish_validated_kdv_run</code>, <code>validated_evolution_and_isolated_profile_identify_the_soliton_train</code>, <code>interacting_pulses_preserve_identity_with_unresolved_overlap_mechanism</code>, <code>phase_focusing_and_stable_identity_yield_profile_near_recurrence</code>, <code>validated_near_return_model_retains_paper_semantics</code>, <code>periodic_kdv_regime_realizes_selected_near_return_setup</code>, <code>validated_numerical_model_retains_paper_semantics</code>, <code>validated_numerical_prediction_selects_waveform_criterion</code>, <code>recurrence_inputs_make_shared_near_return_route_applicable</code>, <code>recurrence_inputs_make_shared_validated_numerical_prediction_route_applicable</code>, <code>recurrence_inputs_realize_structural_validated_numerical_near_return_explanation</code>, <code>soliton_focusing_source_inputs_realize_source_structural_validated_near_return_explanation</code>, <code>zabusky_kruskal_validated_numerical_prediction_source_derivation_makes_shared_route_applicable</code>, <code>soliton_focusing_source_inputs_realize_source_structural_validated_numerical_prediction_explanation</code>, <code>recurrence_route_establishes_shared_validated_near_return</code>, <code>recurrence_route_exhibits_nonvacuous_shared_validated_near_return</code>, <code>recurrence_route_establishes_waveform_return_criterion</code>, <code>recurrence_route_realizes_every_shared_near_return_claim</code>, <code>zk_near_return_model_inputs_establish_theory_model_grounding</code>, <code>recurrence_route_establishes_theory_model_grounded_near_return</code>, <code>grounded_recurrence_route_transfers_every_shared_near_return_claim</code>, <code>recurrence_route_realizes_validated_numerical_near_return</code>, <code>recurrence_route_realizes_validated_numerical_prediction</code>, <code>recurrence_route_exhibits_nonvacuous_shared_validated_numerical_prediction</code>, <code>recurrence_route_realizes_scoped_computational_evidence</code>, <code>recurrence_route_realizes_every_shared_validated_numerical_claim</code>, <code>zk_numerical_model_inputs_establish_theory_model_grounding</code>, <code>recurrence_route_establishes_theory_model_grounded_numerical_prediction</code>, <code>grounded_recurrence_route_transfers_every_shared_validated_numerical_claim</code>, <code>stable_solitons_and_recurrence_support_only_qualified_thermalization_expectation</code>, <code>paper_conclusion_retains_numerical_interpretive_and_asymptotic_scope</code>, <code>periodic_kdv_soliton_focusing_and_imperfect_waveform_realize_source_sensitive_near_return</code>, <code>inviscid_steepening_does_not_supply_original_dispersive_equation</code>, <code>linear_dispersion_does_not_supply_original_nonlinear_equation</code>, <code>periodic_unit_amplitude_profile_does_not_fix_source_cosine_phase</code>, <code>named_isolated_pulse_does_not_supply_equations_two_through_four</code>, <code>isolated_profile_calculation_does_not_identify_interacting_pulses</code>, <code>calculated_pulse_train_does_not_resolve_close_interaction</code>, <code>exact_momentum_conservation_does_not_make_numerical_energy_exact</code>, <code>profile_reconstruction_does_not_establish_exact_state_recurrence</code>, <code>finite_numerical_recurrence_does_not_exclude_thermalization</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (7)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>physical_and_isolated_soliton_route_is_semantically_realized</code>, <code>validated_numerical_formation_route_is_semantically_realized</code>, <code>nonlinear_interaction_route_is_semantically_realized</code>, <code>phase_focusing_recurrence_route_is_semantically_realized</code>, <code>thermalization_and_scope_route_is_semantically_realized</code>, <code>all_routes_are_semantically_realizable</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (17)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, <code>early_source_contracts_are_independent_hypotheses</code>, <code>middle_source_contracts_are_independent_hypotheses</code>, <code>late_source_contracts_are_independent_hypotheses</code>, <code>early_result_steps_apply_exact_semantic_inputs</code>, <code>original_dynamics_and_initial_data_are_explicit_route_dependencies</code>, <code>late_result_steps_apply_exact_semantic_inputs</code>, <code>formation_result_retains_controlled_numerical_status</code>, <code>isolated_result_retains_interpretive_bridge</code>, <code>interaction_result_retains_open_overlap_obligation</code>, <code>recurrence_result_retains_interpretive_bridge</code>, <code>thermalization_claim_retains_author_expectation</code>, <code>qualified_conclusion_retains_open_scope</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (26)</h3><p class="identifier-run"><code>physicalKdVSetup</code>, <code>printedKdVEvolutionEquation</code>, <code>isolatedSolitonSetup</code>, <code>isolatedSolitonCalculation</code>, <code>isolatedSolitonFormula</code>, <code>isolatedSolitonInterpretationBridge</code>, <code>isolatedSolitonResult</code>, <code>numericalProtocol</code>, <code>printedPeriodicCosineInitialCondition</code>, <code>numericalValidationCalculation</code>, <code>numericalReliabilityBridge</code>, <code>validatedNumericalRun</code>, <code>solitonFormationCalculation</code>, <code>solitonIdentificationBridge</code>, <code>solitonFormationResult</code>, <code>interactionCalculation</code>, <code>closeInteractionUnresolved</code>, <code>interactionResult</code>, <code>phaseFocusingCalculation</code>, <code>nearRecurrenceInterpretationBridge</code>, <code>positiveRecurrenceTime</code>, <code>nearRecurrenceResult</code>, <code>thermalizationInterpretation</code>, <code>thermalizationExpectation</code>, <code>scopeAssessment</code>, <code>qualifiedConclusion</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (26)</h3><p class="identifier-run"><code>physicalSetup</code>, <code>evolutionEquation</code>, <code>isolatedSetup</code>, <code>isolatedCalculation</code>, <code>isolatedFormula</code>, <code>isolatedInterpretation</code>, <code>isolatedResult</code>, <code>protocol</code>, <code>initialCondition</code>, <code>validation</code>, <code>reliability</code>, <code>validatedRun</code>, <code>formationCalculation</code>, <code>identificationBridge</code>, <code>formationResult</code>, <code>interactionCalculation</code>, <code>unresolvedInteraction</code>, <code>interactionResult</code>, <code>focusingCalculation</code>, <code>recurrenceBridge</code>, <code>positiveTime</code>, <code>recurrenceResult</code>, <code>thermalizationInterpretation</code>, <code>thermalizationExpectation</code>, <code>scopeAssessment</code>, <code>qualifiedConclusion</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (26)</h3><p class="identifier-run"><code>statePhysicalSetup</code>, <code>retainEvolutionEquation</code>, <code>stateIsolatedSetup</code>, <code>supplyIsolatedCalculation</code>, <code>deriveIsolatedFormula</code>, <code>stateIsolatedInterpretation</code>, <code>deriveIsolatedResult</code>, <code>stateNumericalProtocol</code>, <code>retainInitialCondition</code>, <code>supplyValidationCalculation</code>, <code>stateReliabilityBridge</code>, <code>establishValidatedRun</code>, <code>supplyFormationCalculation</code>, <code>stateIdentificationBridge</code>, <code>deriveFormationResult</code>, <code>supplyInteractionCalculation</code>, <code>retainUnresolvedInteraction</code>, <code>deriveInteractionResult</code>, <code>supplyFocusingCalculation</code>, <code>stateRecurrenceBridge</code>, <code>statePositiveTime</code>, <code>deriveRecurrenceResult</code>, <code>stateThermalizationInterpretation</code>, <code>deriveThermalizationExpectation</code>, <code>stateScopeAssessment</code>, <code>retainQualifiedConclusion</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (5)</h3><p class="identifier-run"><code>physicalAndIsolatedSoliton</code>, <code>validatedNumericalFormation</code>, <code>nonlinearInteraction</code>, <code>phaseFocusingRecurrence</code>, <code>thermalizationAndScope</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (5)</h3><p class="identifier-run"><code>asymptoticKdVAndIsolatedPulse</code>, <code>controlledNumericalPulseFormation</code>, <code>identityPreservingNonlinearInteraction</code>, <code>interpretedNearRecurrence</code>, <code>qualifiedLongTimeConclusion</code></p></div>
+      </section>
+    </section>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="physicalAndIsolatedSoliton">
+        <h3 data-route-field="identifier"><code>physicalAndIsolatedSoliton</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>asymptoticKdVAndIsolatedPulse</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePhysicalSetup</code>, <code>retainEvolutionEquation</code>, <code>stateIsolatedSetup</code>, <code>supplyIsolatedCalculation</code>, <code>deriveIsolatedFormula</code>, <code>stateIsolatedInterpretation</code>, <code>deriveIsolatedResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>physicalSetup</code>, <code>evolutionEquation</code>, <code>isolatedFormula</code>, <code>isolatedResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="validatedNumericalFormation">
+        <h3 data-route-field="identifier"><code>validatedNumericalFormation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>controlledNumericalPulseFormation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>physicalAndIsolatedSoliton</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateNumericalProtocol</code>, <code>retainInitialCondition</code>, <code>supplyValidationCalculation</code>, <code>stateReliabilityBridge</code>, <code>establishValidatedRun</code>, <code>supplyFormationCalculation</code>, <code>stateIdentificationBridge</code>, <code>deriveFormationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>initialCondition</code>, <code>validatedRun</code>, <code>formationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="nonlinearInteraction">
+        <h3 data-route-field="identifier"><code>nonlinearInteraction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>identityPreservingNonlinearInteraction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>validatedNumericalFormation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyInteractionCalculation</code>, <code>retainUnresolvedInteraction</code>, <code>deriveInteractionResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>interactionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="phaseFocusingRecurrence">
+        <h3 data-route-field="identifier"><code>phaseFocusingRecurrence</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>interpretedNearRecurrence</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>nonlinearInteraction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyFocusingCalculation</code>, <code>stateRecurrenceBridge</code>, <code>statePositiveTime</code>, <code>deriveRecurrenceResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>recurrenceResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="thermalizationAndScope">
+        <h3 data-route-field="identifier"><code>thermalizationAndScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedLongTimeConclusion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>phaseFocusingRecurrence</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateThermalizationInterpretation</code>, <code>deriveThermalizationExpectation</code>, <code>stateScopeAssessment</code>, <code>retainQualifiedConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>thermalizationExpectation</code>, <code>qualifiedConclusion</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving five routes, twenty-four claims and sourced steps, the asymptotic KdV setup, value-level isolated-pulse equations (2)-(4), controlled numerical protocol, unequal conservation checks, pulse identification, unresolved nonlinear interaction, phenomenological profile recurrence, qualified thermalization expectation, three shared-framework realizations and groundings, five countermodels, and six status audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/ZabuskyKruskal1965.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/ZabuskyKruskal1965/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/ZabuskyKruskal1965/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-kdv","label":"Setup: physical KdV regime","terms":["physical KdV regime","periodic asymptotic KdV regime","selected KdV regime","long-time asymptotic description"]},
+      {"target":"concept-isolated","label":"Calculation: isolated pulse","terms":["isolated solitary pulse","isolated pulse","sech-squared pulse","stationary moving-frame calculation","shape-preserving solitary wave"]},
+      {"target":"concept-validation","label":"Evidence: validated run","terms":["validated numerical run","controlled numerical protocol","conservation checks","reliable profiles and trajectories"]},
+      {"target":"concept-train","label":"Result: soliton train","terms":["identified soliton train","pulse train","soliton formation","first seven pulses"]},
+      {"target":"concept-interaction","label":"Result: scoped interaction","terms":["scoped nonlinear interaction","nonlinear interaction","identity preservation","close-interaction mechanism","unresolved overlap"]},
+      {"target":"concept-recurrence","label":"Result: near recurrence","terms":["profile near recurrence","near recurrence","near return","phase focusing","near reconstruction"]},
+      {"target":"concept-thermalization","label":"Expectation: thermalization","terms":["thermalization expectation","long-time expectation","extremely long times, if ever"]},
+      {"target":"concept-scope","label":"Conclusion: qualified scope","terms":["qualified conclusion","scope assessment","six explicit limits"]},
+      {"target":"concept-shared-wave","label":"Framework: solitary wave","terms":["shared solitary-wave semantics","solitary-traveling-wave framework"]},
+      {"target":"concept-shared-return","label":"Framework: validated return","terms":["shared validated near return","validated numerical near-return framework","validated numerical prediction framework"]},
+      {"target":"concept-grounding","label":"Framework: grounding","terms":["theory–world grounding","selected theory and represented world","grounding"]},
+      {"target":"eq-physical","label":"Equation 1: KdV domain","terms":["period normalized to two","small finite amplitude"]},
+      {"target":"eq-pulse","label":"Equations 2-4: isolated pulse values","terms":["amplitude–width relation","amplitude–speed relation","localized profile","delta-dependent width","background-plus-one-third-contrast speed"]},
+      {"target":"eq-validation","label":"Equation 3: validation","terms":["0.022","five significant figures","exact momentum conservation"]},
+      {"target":"eq-formation","label":"Equation 4: formation","terms":["width and velocity agreement","train member"]},
+      {"target":"eq-interaction","label":"Equation 5: interaction","terms":["amplitude exchange","nonlinear overlap"]},
+      {"target":"eq-recurrence","label":"Equation 6: recurrence","terms":["positive recurrence time","almost in phase","profile nearness"]},
+      {"target":"eq-qualified","label":"Equation 7: conclusion","terms":["asymptotic thermalization","deferred numerical detail"]},
+      {"target":"eq-shared","label":"Equation 8: shared results","terms":["established validated numerical prediction"]},
+      {"target":"eq-grounding","label":"Equation 9: grounded transfer","terms":["every shared claim"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

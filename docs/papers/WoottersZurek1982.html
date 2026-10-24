@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Wootters and Zurek's 1982 no-cloning paper.">
+  <title>A Single Quantum Cannot Be Cloned — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 163</span></div>
+      <p class="kicker">Formal reconstruction · polarization amplifier, linear superposition, apparatus records, two-copy cross terms, arbitrary-state replication obstruction, conditional EPR signalling scheme, special orthogonal states, all-system generalization, stimulated-emission noise, and experimental status</p>
+      <h1>A Single Quantum Cannot Be Cloned</h1>
+      <p class="subtitle">How linear quantum evolution makes the output for a superposed photon differ from the state required for two exact copies—and how that obstruction limits a proposed EPR communication scheme without forbidding amplification of selected distinguishable states</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> W. K. Wootters and W. H. Zurek</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.WoottersZurek1982</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">Assume a ready amplifier exactly copies vertical and horizontal photon polarizations and evolves linearly. For a nontrivial superposition, linearity fixes a branch output. Physically distinguishable apparatus record rays give a mixed photon pair; equal representatives leave a pure correlated pair. Neither case equals the required tensor-square clone output, whose expansion contains cross terms. Together with uniqueness of the selected unitary output, this mismatch excludes an arbitrary-polarization amplifier and realizes a general linear state-replication obstruction. Many exact copies would otherwise permit Stokes-parameter determination of the original state. In a selected nonseparable EPR protocol, hypothetical cloning would reveal a remote linear-versus-circular measurement choice and thereby conditionally enable superluminal signalling; because this protocol has no independent readout mechanism, no cloning blocks that selected scheme. The obstruction does not exclude amplification of two special distinguishable polarizations, while the same linearity argument is supplied as applicable to all quantum systems. An independent stimulated-emission route retains an imported spontaneous-emission noise calculation, the prediction of a random companion photon per perfect clone, and the report that a replication experiment was under way.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">7 routes · 29 semantic claims · 29 sourced steps · 1 Stokes readout calculation · 1 conditional EPR threat · 1 six-input linear replication obstruction · 1 selected-protocol failure · 1 special-state and all-system scope result · 1 independent stimulated-emission assessment · 1 complete conjunction · 1 shared linear-replication realization and grounding · 1 shared finite-record reduction · 26 formal countermodels · 2 inherited-status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The no-cloning calculation starts from an amplifier that copies two selected polarization states. Linear evolution fixes what the same apparatus does to their superposition. A perfect two-copy target has a different algebraic structure: it contains cross-polarization terms absent from the linear branch output. The paper considers both possibilities for the apparatus records and supplies the mismatch in either case. With uniqueness of unitary evolution, Lean checks the obstruction to arbitrary-state replication.</p>
+        <p>Two motivational routes remain logically distinct. First, a beam of identical copies would make the original polarization exactly ascertainable through Stokes measurements. Second, for a selected EPR-correlated pair, cloning would conditionally turn a remote choice of measurement basis into a readable signal. The no-cloning result blocks that protocol only after explicit premises say that its readout requires arbitrary replication and its signalling requires that readout.</p>
+        <p>The paper also preserves two boundaries. Copying a selected orthogonal pair is not the same as copying an arbitrary state, even though the linearity obstruction generalizes to other quantum systems. And stimulated emission is assessed independently: an imported unpublished calculation supplies random spontaneous-emission noise, from which the paper rejects perfect amplification and predicts a random companion photon. The complete result is a conjunction of these routes, not a single undifferentiated theorem.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every premise, equation, dependency, and qualifier below comes only from <code>WoottersZurek1982.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The selected real-amplitude domain, equal-record coefficients, ordered two-copy coefficients, and mixed-term mismatch below are value-level Lean content. Finite normalized record-state reduction and photon-pair purity are checked through the imported shared state API. The selected output and clone density representations, general dynamical evolution, EPR correlations, and stimulated-emission probabilities remain explicit inputs. The reconstructed density formulas are not claimed to be printed in the original paper.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#readout">2 · Amplification readout</a>
+      <a href="#linearity">3 · Linearity obstruction</a>
+      <a href="#epr">4 · EPR scheme</a>
+      <a href="#scope">5 · Scope</a>
+      <a href="#emission">6 · Stimulated emission</a>
+      <a href="#complete">7 · Complete result</a>
+      <a href="#shared-semantics">8 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The paper contains three independent openings and four dependent conclusions</h2></div>
+        <p class="lead dropcap">The state-readout motivation, the conditional EPR threat, the linearity obstruction, and the stimulated-emission assessment are not collapsed into one argument. The no-cloning route is the paper’s main source-mapped conclusion. It later blocks the selected EPR scheme, supports the scope assessment, and enters the complete result alongside the independent emission route.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node primary"><strong>1 · Amplification readout</strong><span>many copies → exact polarization determination</span></div></div>
+            <div class="route-branch"><div class="route-node entropy"><strong>2 · Conditional EPR threat</strong><span>hypothetical clones → remote-basis readout → signalling</span></div></div>
+          </div>
+          <div class="route-node conclusion"><strong>3 · Linearity obstruction</strong><span>basis copying + linear evolution + apparatus cases + clone cross terms + output uniqueness → no arbitrary amplifier</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ obstruction has two dependent consequences</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node mode"><strong>4 · EPR scheme failure</strong><span>conditional threat + no independent readout → selected protocol blocked</span></div></div>
+            <div class="route-branch"><div class="route-node primary"><strong>5 · Replication scope</strong><span>special states remain possible; argument generalizes to all quantum systems</span></div></div>
+          </div>
+          <div class="route-node entropy"><strong>6 · Stimulated emission</strong><span>copying channel + imported noise → not a perfect amplifier + random companion prediction</span></div>
+          <div class="route-arrow" aria-hidden="true">obstruction + EPR failure + scope + emission ↓</div>
+          <div class="route-node conclusion"><strong>7 · Complete paper</strong><span>four scoped results retained together</span></div>
+          <figcaption id="route-caption">Figure 1. Seven source-mapped routes. The readout route motivates amplification but is not a declared dependency of the complete-result route.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Many copies to exact polarization readout</td><td><span class="status paper-derivation">Stokes calculation + interpretation</span></td><td>The calculation is conditional on an arbitrary replicator.</td></tr>
+          <tr><td>EPR cloning to superluminal communication</td><td><span class="status paper-derivation">conditional threat</span></td><td>The route says what cloning would enable, not that cloning exists.</td></tr>
+          <tr><td>Basis-state copying to superposition output</td><td><span class="status paper-derivation">linearity calculation</span></td><td>Output uniqueness remains an explicit theorem input.</td></tr>
+          <tr><td>Linear output versus two-copy target</td><td><span class="status deduction">checked obstruction</span></td><td>The mismatch needs apparatus cases and target expansion.</td></tr>
+          <tr><td>No arbitrary cloning to EPR scheme failure</td><td><span class="status deduction">protocol-specific deduction</span></td><td>Readout and signalling necessity premises are explicit.</td></tr>
+          <tr><td>Stimulated emission to noisy non-amplifier</td><td><span class="status imported">imported noise calculation</span></td><td>Milonni’s unpublished calculation is not proved locally.</td></tr>
+          <tr><td>Reported replication experiment</td><td><span class="status deferred">historical experiment status</span></td><td>“Under way” is retained as evidence, not as a result.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="readout">
+        <div class="section-head"><span class="section-number">02</span><h2>Perfect amplification would turn one polarization into an exactly readable ensemble</h2></div>
+        <p class="lead">The first route is independent of the no-cloning proof. Its supplied Stokes calculation says that if an apparatus were an arbitrary-state replicator, the resulting beam of identical photons would allow the original polarization to be exactly ascertained.</p>
+
+        <div class="equation" id="eq-readout">
+          one unknown polarization
+          + arbitrary perfect replication
+          → many identical copies
+          → exact Stokes-parameter state determination.
+          <span class="condition"><code>StokesReadoutCalculation</code> · <code>stokes_calculation_establishes_readout_consequence</code>; Nature p. 802</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p><code>EstablishedAmplificationReadoutConsequence</code> retains both the calculation itself and its implication. It explains the informational power attributed to the hypothetical amplifier; it does not establish that such an amplifier exists.</p>
+      </section>
+
+      <section id="linearity">
+        <div class="section-head"><span class="section-number">03</span><h2>Linearity fixes a branch output that cannot equal the required two-copy state</h2></div>
+        <p class="lead">The selected amplifier begins ready and exactly copies two distinct basis polarizations, vertical and horizontal. The selected photon superposition is nontrivial, the description is valid in the selected regime, and the device evolves linearly.</p>
+
+        <div class="equation" id="eq-basis-copying">
+          U(|V⟩|A<sub>0</sub>⟩) = |V⟩|V⟩|A<sub>V</sub>⟩,
+          <br>
+          U(|H⟩|A<sub>0</sub>⟩) = |H⟩|H⟩|A<sub>H</sub>⟩.
+          <span class="condition">Schematic rendering of <code>PolarizationAmplifierSetup</code>; equations (1)–(3), p. 802</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>For the selected superposed polarization, an explicit paper-local bridge supplies normalized real amplitudes |ψ⟩ = α|V⟩ + β|H⟩ with α and β both nonzero. Linearity fixes the three-factor state below. When the apparatus record representatives are identical, the photon coefficient tuple is <code>(α, 0, 0, β)</code> in the ordered (VV, VH, HV, HH) basis.</p>
+
+        <div class="equation" id="eq-linear-output">
+          U(|ψ⟩|A<sub>0</sub>⟩)
+          = α|VV⟩|A<sub>V</sub>⟩ + β|HH⟩|A<sub>H</sub>⟩.
+          <span class="condition"><code>LinearBranchCoefficientExpansionAt</code> · <code>branchSuperpositionOutputAt</code>; equation (4), p. 802</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>The apparatus-case contract supplies normalized records and the actual density representation of the selected output. Equal record representatives give a pure correlated photon pair; physically distinguishable rays with squared overlap below one give a mixed pair. Unequal vectors differing only by phase do not establish mixedness. These conclusions are now derived from actual density operators, not supplied as free output predicates.</p>
+        <p>The verbal equal-versus-different split must not exclude unequal representatives of the same ray. <code>apparatus_cases_retain_source_density_calculation</code> retains the source density for every record case. <code>actual_pair_representations_force_mismatch_without_record_cases</code> then compares the zero VH population of the linear output with the nonzero VH population of the required clone. The certified argument uses this comparison when the unequal records are not physically distinguishable. This is an explicit reconstructed clarification of the original argument.</p>
+        <p><code>the_two_record_cases_are_not_exhaustive</code> supplies normalized records outside the equal-vector-or-distinct-ray partition. <code>phase_equivalent_unequal_records_give_an_actual_pure_nonclone_pair</code> checks that their actual photon-pair density is pure but is not the tensor-square clone; it does not merely assign a purity readout.</p>
+        <div class="equation" id="eq-record-reduction">
+          rho_pair = Tr_A |Psi&gt;&lt;Psi|,<br>
+          Tr(rho_pair^2) = alpha^4 + beta^4 + 2 alpha^2 beta^2 |&lt;A_H|A_V&gt;|^2.
+          <span class="condition"><code>actualPhotonPairDensity</code> · <code>pair_purity_preserves_the_same_polarization_embedding</code>; the compressed two-by-two matrix is the VV/HH block, not a single-photon marginal.</span>
+          <span class="eqno">(3a)</span>
+        </div>
+        <p>The common reduction uses <a href="../../PhysicsLogic/Framework/Entanglement.lean"><code>TwoBranchRecordState</code></a>, also needed by Zeh 1970. Wootters-Zurek keeps the explicit two-photon-plus-apparatus ket, photon-swap symmetry, and zero VH/HV linear-output amplitudes. Tracing the apparatus and tracing one photon are different operations. In the finite 3/5,4/5 identical-record diagnostic, the pair is pure, but one photon's marginal has purity 337/625 and zero off-diagonal entry while VV/HH pair coherence remains nonzero. The pure correlated pair is not the perfect tensor-square clone.</p>
+
+        <div class="equation" id="eq-required-clone">
+          |ψ⟩⊗|ψ⟩
+          = α<sup>2</sup>|VV⟩
+          + αβ|VH⟩ + αβ|HV⟩
+          + β<sup>2</sup>|HH⟩.
+          <span class="condition"><code>RequiredCloneCoefficientExpansionAt</code> · <code>requiredCloneExpansionHasCrossTermsAt</code>; ordered tensor-square coefficients encoded in Lean.</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-mismatch">
+          linear branch output ≠ required two-copy output
+          <br>
+          → no arbitrary-state polarization amplifier.
+          <span class="condition"><code>apparatus_cases_and_clone_expansion_force_output_mismatch</code> · <code>UnitaryOutputUniqueness</code> · <code>arbitrary_polarization_amplifier_is_excluded</code></span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>Lean checks the equal-record branch directly: <code>nontrivial_real_amplitudes_have_nonzero_clone_cross_coefficient</code> makes αβ nonzero, and <code>equal_record_branch_and_clone_expansion_force_coefficient_mismatch</code> contradicts the linear branch's zero mixed coefficient. <code>OutputMismatchCalculation</code> now identifies the required output's density with the normalized tensor-square clone. <code>represented_pure_clone_excludes_an_actual_mixed_output</code> proves the mixed-versus-pure exclusion from this representation; no output inequality is assumed. <code>apparatus_cases_and_clone_expansion_force_output_mismatch</code> combines both cases before output uniqueness establishes the reusable replication obstruction.</p>
+      </section>
+
+      <section id="epr">
+        <div class="section-head"><span class="section-number">04</span><h2>Cloning creates a conditional EPR signalling threat; no cloning blocks that selected scheme</h2></div>
+        <p class="lead">The EPR setup contains a nonseparably correlated photon pair and two distinct remote measurement choices: linear and circular polarization. The conditional route says that exact cloning of the distant photon would make the remote basis choice readable, and readable choice would make superluminal communication possible.</p>
+
+        <div class="equation" id="eq-epr-threat">
+          EPR correlations
+          + remote choice {linear, circular}
+          + hypothetical arbitrary cloning
+          <br>
+          → exact remote-choice readout
+          → conditional superluminal signalling.
+          <span class="condition"><code>EPRCloningProtocolSetup</code> · <code>CloningWouldEnableRemoteChoiceReadout</code> · <code>RemoteChoiceReadoutWouldEnableSignalling</code></span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>The failure theorem adds two converse dependency statements specific to this protocol: any exact remote readout requires arbitrary replication, and any protocol signal requires the remote readout. The established replication obstruction therefore negates both readout and signalling.</p>
+
+        <div class="equation conclusion" id="eq-epr-failure">
+          ¬ arbitrary replication
+          + (readout → arbitrary replication)
+          + (signal → readout)
+          <br>
+          → ¬ remote-choice readout
+          ∧ ¬ superluminal signal by this protocol.
+          <span class="condition"><code>no_cloning_blocks_the_selected_epr_signalling_scheme</code> · <code>EstablishedEPRCloningSchemeFailure</code></span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>This is a scheme-specific obstruction. The Lean theorem does not infer a universal no-signalling theorem from no cloning alone; it retains the two protocol-necessity premises.</p>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">05</span><h2>Two special states may still be copied, while arbitrary-state obstruction generalizes</h2></div>
+        <p class="lead">The argument does not exclude amplification of the selected vertical and horizontal pair. Because the states are distinguishable, a measurement can identify which one arrived and trigger the matching amplification procedure.</p>
+
+        <div class="equation" id="eq-scope">
+          copying |V⟩ and |H⟩
+          ≠ copying every superposition,
+          <br>
+          yet the same linearity mismatch applies to arbitrary states
+          in every quantum system covered by the selected description.
+          <span class="condition"><code>SpecialStateScope</code> · <code>AllQuantumSystemsGeneralization</code> · <code>photon_obstruction_preserves_special_scope_and_generalizes</code></span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>The formal countermodel <code>copying_selected_polarizations_is_not_arbitrary_replication</code> makes this boundary concrete: the selected basis states are replicated, while the same model is not an arbitrary-state replicator.</p>
+      </section>
+
+      <section id="emission">
+        <div class="section-head"><span class="section-number">06</span><h2>Stimulated emission copies polarization but adds spontaneous-emission noise</h2></div>
+        <p class="lead">The independent emission route begins with a process in which stimulated emission can produce a second photon with the incoming vertical polarization. The key noise input is explicitly imported: Milonni’s unpublished calculation, quoted by the paper, gives equal probability for accompanying spontaneous emission with random polarization.</p>
+
+        <div class="equation" id="eq-emission-noise">
+          stimulated copy of input polarization
+          + equal-probability spontaneous emission
+          + random spontaneous polarization
+          <br>
+          → not a perfect quantum amplifier.
+          <span class="condition"><code>StimulatedEmissionNoiseCalculation</code> · <code>RandomEmissionPrecludesPerfectAmplification</code>; Nature pp. 802–803</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>The same noise calculation yields the paper’s prediction: each perfect clone is accompanied by one randomly polarized spontaneous photon. The route also records, without upgrading it into an outcome, that a photon-replication experiment was under way.</p>
+
+        <div class="equation conclusion" id="eq-emission-result">
+          emission setup + imported noise calculation
+          + non-amplification inference + random-companion prediction
+          + experiment-under-way status
+          → stimulated-emission assessment.
+          <span class="condition"><code>stimulated_emission_noise_precludes_perfect_amplification</code> · <code>EstablishedStimulatedEmissionAssessment</code></span>
+          <span class="eqno">(10)</span>
+        </div>
+      </section>
+
+      <section id="complete">
+        <div class="section-head"><span class="section-number">07</span><h2>The complete paper result is a conjunction, not a stronger hidden claim</h2></div>
+        <p class="lead">The final theorem retains four established components: the linear state-replication obstruction, failure of the selected EPR cloning scheme, the special-state/all-system scope assessment, and the stimulated-emission assessment.</p>
+
+        <div class="equation conclusion" id="eq-complete">
+          linear replication obstruction
+          ∧ selected EPR scheme failure
+          ∧ replication scope
+          ∧ stimulated-emission assessment
+          → complete paper result.
+          <span class="condition"><code>complete_logic_from_independent_routes</code> · <code>CompletePaperResult</code></span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <p>The source map designates exclusion of the arbitrary amplifier as its main conclusion. The complete route preserves the additional physical and historical material without using it to strengthen the linearity theorem.</p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">08</span><h2>The polarization calculation realizes a grounded general replication obstruction</h2></div>
+        <p class="lead">The paper maps its description, photon system, two basis states, superposed state, amplifier, ready machine state, linear output, clone-output map, and regime into a reusable linear state-replication model. <code>polarization_amplifier_setup_uses_pairwise_distinct_states</code> records that the two basis polarizations and selected superposition are three different state objects.</p>
+
+        <p>The paper’s linear-output calculation realizes the actual shared superposition output. The apparatus cases, clone-target expansion, and output comparison realize its actual mismatch with the required clone output. Together with the inhabited setup and output uniqueness these facts directly establish the output-led obstruction; the implication-valued calculation route is then reconstructible.</p>
+
+        <p>The source-sensitive path begins from those six raw inputs instead. <code>polarization_source_inputs_realize_structural_replication_obstruction</code> records the typed polarization-linearity derivation and invokes the same checked contradiction used by <code>polarization_argument_realizes_structural_replication_obstruction</code>, without consuming the completed or nonvacuous obstruction. The EPR motivation and stimulated-emission discussion remain outside the explained phenomenon.</p>
+
+        <div class="equation" id="eq-shared">
+          selected-state replication setup
+          + unique linear evolution output
+          + superposition calculation
+          + perfect-copy mismatch
+          <br>
+          → output-led established linear state-replication obstruction
+          → reconstructed calculation route.
+          <span class="condition"><code>paper_inputs_make_shared_replication_route_applicable</code> · <code>polarization_source_inputs_realize_structural_replication_obstruction</code> · <code>arbitrary_polarization_amplifier_is_excluded</code> · <code>polarization_argument_exhibits_nonvacuous_shared_replication_obstruction</code></span>
+          <span class="eqno">(12)</span>
+        </div>
+
+        <p>The model is explicitly grounded in <code>linearQuantumMechanics</code> and the <code>selectedPhotonExperiment</code>. Grounding requires the selected two-polarization copying setup and unique unitary output, but no calculated superposition output, mismatch, route, or obstruction. With that theory–world interpretation, every shared claim transfers to both the theory and represented experiment.</p>
+
+        <div class="equation conclusion" id="eq-grounding">
+          established obstruction + linear-quantum/photon grounding
+          <br>
+          → grounded replication obstruction
+          → every shared claim transfers to theory and experiment.
+          <span class="condition"><code>paper_calculations_establish_grounded_replication_obstruction</code> · <code>grounded_replication_obstruction_transfers_every_shared_claim</code></span>
+          <span class="eqno">(13)</span>
+        </div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Terms linked throughout the article resolve to these paper-local meanings.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-readout" data-concept-definition><h3>Amplification readout</h3><p>The conditional Stokes-parameter calculation by which many exact copies would make one input polarization exactly ascertainable.</p><span class="source-anchor"><code>EstablishedAmplificationReadoutConsequence</code></span></article>
+          <article class="concept-entry" id="concept-amplifier" data-concept-definition><h3>Polarization amplifier setup</h3><p>A ready linear device that exactly copies the selected vertical and horizontal polarization states.</p><span class="source-anchor"><code>PolarizationAmplifierSetup</code></span></article>
+          <article class="concept-entry" id="concept-linear" data-concept-definition><h3>Linear superposition output</h3><p>The branch output fixed by applying linear evolution to a nontrivial superposition of the copied basis states.</p><span class="source-anchor"><code>LinearSuperpositionOutputCalculation</code></span></article>
+          <article class="concept-entry" id="concept-mismatch" data-concept-definition><h3>Clone-output mismatch</h3><p>The inequality between the unique linear branch output and the required tensor-square clone output with cross terms.</p><span class="source-anchor"><code>OutputMismatchCalculation</code></span></article>
+          <article class="concept-entry" id="concept-obstruction" data-concept-definition><h3>Arbitrary-state replication obstruction</h3><p>The established impossibility of one selected linear device exactly replicating every state, while it may replicate the two chosen basis states.</p><span class="source-anchor"><code>arbitrary_polarization_amplifier_is_excluded</code></span></article>
+          <article class="concept-entry" id="concept-epr" data-concept-definition><h3>Conditional EPR threat</h3><p>The hypothetical chain from cloning a remotely correlated photon to measurement-basis readout and then to superluminal signalling.</p><span class="source-anchor"><code>EPRCloningProtocolSetup</code></span></article>
+          <article class="concept-entry" id="concept-epr-failure" data-concept-definition><h3>Selected EPR scheme failure</h3><p>The protocol-specific negation of cloning-based remote readout and signalling once arbitrary replication is excluded.</p><span class="source-anchor"><code>EstablishedEPRCloningSchemeFailure</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Special-state and all-system scope</h3><p>Selected distinguishable states may be amplified, while the arbitrary-state linearity argument is supplied as applicable to all quantum systems.</p><span class="source-anchor"><code>EstablishedScopeAssessment</code></span></article>
+          <article class="concept-entry" id="concept-emission" data-concept-definition><h3>Stimulated-emission assessment</h3><p>The independent noisy-copying route containing the imported spontaneous-emission calculation, non-amplification result, prediction, and experiment status.</p><span class="source-anchor"><code>EstablishedStimulatedEmissionAssessment</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared linear replication obstruction</h3><p>The reusable selected-state setup, superposition linearity, target mismatch, and arbitrary-replication obstruction instantiated by the photon calculation.</p><span class="source-anchor"><code>toLinearStateReplicationContext</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory–world grounding</h3><p>The explicit interpretation of the shared model in linear quantum mechanics and the selected photon experiment.</p><span class="source-anchor"><code>toLinearStateReplicationInterpretation</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route, claim, step, theorem, and non-implication inventory</h2></div>
+        <p>The source map declares seven routes, twenty-nine claims, and twenty-nine sourced steps. Coverage assigns every atom paper-local semantics, certifies every route from exactly its declared dependencies and explicit theorem inputs, and proves exhaustive realization.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependency</th><th>Declared outputs</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Amplification readout<br><code>amplificationReadout</code></td><td>Independent</td><td>Readout consequence</td><td><code>amplificationEnablesStateDetermination</code></td></tr>
+          <tr><td>Conditional EPR threat<br><code>conditionalEprSignallingThreat</code></td><td>Independent</td><td>Conditional EPR threat</td><td><code>conditionalEprCommunication</code></td></tr>
+          <tr><td>Linearity obstruction<br><code>linearityReplicationObstruction</code></td><td>Independent</td><td>No arbitrary amplifier; shared obstruction</td><td><code>linearSuperpositionMismatch</code></td></tr>
+          <tr><td>EPR scheme failure<br><code>eprSchemeFailure</code></td><td>EPR threat; linearity</td><td>Selected scheme failure</td><td><code>noCloningBlocksSelectedProtocol</code></td></tr>
+          <tr><td>Replication scope<br><code>replicationScope</code></td><td>Linearity</td><td>Scope assessment</td><td><code>specialStateAndAllSystemScope</code></td></tr>
+          <tr><td>Stimulated emission<br><code>stimulatedEmissionAssessment</code></td><td>Independent</td><td>Emission assessment</td><td><code>stimulatedAndSpontaneousEmission</code></td></tr>
+          <tr><td>Complete paper<br><code>completePaper</code></td><td>Linearity; EPR failure; scope; emission</td><td>Complete result</td><td><code>completeScopedArgument</code></td></tr>
+        </tbody></table>
+
+        <h3>All twenty-nine sourced steps</h3>
+        <details><summary>Route 1 · <code>amplification_readout_route_is_semantically_realized</code></summary><div><code>supplyStokesCalculation</code> supplies <code>stokesCalculation</code>; <code>deriveReadoutConsequence</code> establishes <code>readoutConsequence</code>.</div></details>
+        <details><summary>Route 2 · <code>conditional_epr_threat_route_is_semantically_realized</code></summary><div><code>stateEprSetup</code> introduces <code>eprSetup</code>; <code>supplyConditionalReadout</code> supplies <code>conditionalReadout</code>; <code>supplyConditionalSignal</code> supplies <code>conditionalSignal</code>; and <code>deriveConditionalEprThreat</code> establishes <code>eprThreat</code>.</div></details>
+        <details><summary>Route 3 · <code>linearity_replication_obstruction_route_is_semantically_realized</code></summary><div><code>stateAmplifierSetup</code> introduces <code>amplifierSetup</code>; <code>supplyLinearCalculation</code> supplies <code>linearCalculation</code>; <code>supplyApparatusCases</code> supplies <code>apparatusCases</code>; <code>supplyRequiredCloneCalculation</code> supplies <code>requiredCloneCalculation</code>; <code>supplyMismatchCalculation</code> supplies <code>mismatchCalculation</code>; <code>deriveNoArbitraryAmplifier</code> establishes <code>noArbitraryAmplifier</code>; and <code>realizeSharedObstruction</code> establishes <code>sharedObstruction</code>.</div></details>
+        <details><summary>Route 4 · <code>epr_scheme_failure_route_is_semantically_realized</code></summary><div><code>deriveEprFailure</code> combines <code>eprThreat</code> and <code>noArbitraryAmplifier</code> into <code>eprFailure</code>.</div></details>
+        <details><summary>Route 5 · <code>replication_scope_route_is_semantically_realized</code></summary><div><code>stateSpecialScope</code> supplies <code>specialScope</code>; <code>supplyAllSystemsGeneralization</code> supplies <code>allSystemsGeneralization</code>; and <code>deriveScopeResult</code> establishes <code>scopeResult</code>.</div></details>
+        <details><summary>Route 6 · <code>stimulated_emission_route_is_semantically_realized</code></summary><div><code>stateEmissionSetup</code> introduces <code>emissionSetup</code>; <code>supplyEmissionNoise</code> supplies <code>emissionNoise</code>; <code>deriveEmissionNotAmplifier</code> establishes <code>emissionNotAmplifier</code>; <code>deriveCompanionPrediction</code> supplies <code>companionPrediction</code>; <code>recordExperimentStatus</code> records <code>experimentStatus</code>; and <code>deriveEmissionResult</code> establishes <code>emissionResult</code>.</div></details>
+        <details><summary>Route 7 · <code>complete_paper_route_is_semantically_realized</code></summary><div><code>deriveCompleteResult</code> combines <code>sharedObstruction</code>, <code>eprFailure</code>, <code>scopeResult</code>, and <code>emissionResult</code> into <code>completeResult</code>.</div></details>
+
+        <h3>All twenty-nine source-mapped claims</h3>
+        <table><thead><tr><th>Claim id</th><th>Semantic atom</th><th>Role and content</th></tr></thead><tbody>
+          <tr><td><code>stokesCalculation</code></td><td><code>stokesReadoutCalculation</code></td><td>Copies enable state determination · paper calculation</td></tr>
+          <tr><td><code>readoutConsequence</code></td><td><code>amplificationReadoutConsequence</code></td><td>Perfect amplification makes the state ascertainable · interpretation</td></tr>
+          <tr><td><code>eprSetup</code></td><td><code>eprProtocolSetup</code></td><td>Correlated photons and two remote basis choices · setup</td></tr>
+          <tr><td><code>conditionalReadout</code></td><td><code>cloningConditionalReadout</code></td><td>Cloning would reveal the remote choice · conditional derivation</td></tr>
+          <tr><td><code>conditionalSignal</code></td><td><code>readoutConditionalSignal</code></td><td>Readable choice would encode a signal · conditional derivation</td></tr>
+          <tr><td><code>eprThreat</code></td><td><code>conditionalEprThreat</code></td><td>Conditional faster-than-light consequence · intermediate</td></tr>
+          <tr><td><code>amplifierSetup</code></td><td><code>polarizationAmplifierSetup</code></td><td>Ready device copies vertical and horizontal states · setup</td></tr>
+          <tr><td><code>linearCalculation</code></td><td><code>linearSuperpositionCalculation</code></td><td>Linear output for a superposition · paper calculation</td></tr>
+          <tr><td><code>apparatusCases</code></td><td><code>apparatusRecordCaseCalculation</code></td><td>Mixed versus pure branch-output cases · paper calculation</td></tr>
+          <tr><td><code>requiredCloneCalculation</code></td><td><code>requiredCloneOutputCalculation</code></td><td>Two-copy target and cross terms · paper calculation</td></tr>
+          <tr><td><code>mismatchCalculation</code></td><td><code>outputMismatchCalculation</code></td><td>Linear output differs from clone target · paper calculation</td></tr>
+          <tr><td><code>noArbitraryAmplifier</code></td><td><code>arbitraryAmplifierExcluded</code></td><td>No arbitrary-polarization amplifier · main conclusion</td></tr>
+          <tr><td><code>sharedObstruction</code></td><td><code>sharedLinearReplicationObstruction</code></td><td>Reusable replication obstruction · main conclusion</td></tr>
+          <tr><td><code>eprFailure</code></td><td><code>eprCloningSchemeFailure</code></td><td>Selected EPR signalling scheme blocked · main conclusion</td></tr>
+          <tr><td><code>specialScope</code></td><td><code>specialStateScope</code></td><td>Two special polarizations may be amplified · scope</td></tr>
+          <tr><td><code>allSystemsGeneralization</code></td><td><code>allQuantumSystemsGeneralization</code></td><td>Same linearity argument for all quantum systems · transport</td></tr>
+          <tr><td><code>scopeResult</code></td><td><code>scopeAssessment</code></td><td>Special-state exception plus arbitrary-state generalization · conclusion</td></tr>
+          <tr><td><code>emissionSetup</code></td><td><code>stimulatedEmissionSetup</code></td><td>Stimulated emission copies input polarization · setup</td></tr>
+          <tr><td><code>emissionNoise</code></td><td><code>stimulatedEmissionNoiseCalculation</code></td><td>Equal-probability random spontaneous emission · imported result</td></tr>
+          <tr><td><code>emissionNotAmplifier</code></td><td><code>stimulatedEmissionNotPerfectAmplifier</code></td><td>Stimulated emission is not perfect amplification · conclusion</td></tr>
+          <tr><td><code>companionPrediction</code></td><td><code>randomCompanionPrediction</code></td><td>One random companion per perfect clone · prediction</td></tr>
+          <tr><td><code>experimentStatus</code></td><td><code>replicationExperimentStatus</code></td><td>Replication experiment reported under way · evidence</td></tr>
+          <tr><td><code>emissionResult</code></td><td><code>stimulatedEmissionAssessment</code></td><td>Complete noisy-emission assessment · main conclusion</td></tr>
+          <tr><td><code>completeResult</code></td><td><code>completePaperResult</code></td><td>Conjunction of obstruction, EPR, scope, and emission routes</td></tr>
+        </tbody></table>
+
+        <h3>Primary theorem inventory</h3>
+        <p>The paper-local deductions are <code>stokes_calculation_establishes_readout_consequence</code>, <code>nontrivial_real_amplitudes_have_nonzero_clone_cross_coefficient</code>, <code>equal_record_branch_and_clone_expansion_force_coefficient_mismatch</code>, <code>apparatus_cases_and_clone_expansion_force_output_mismatch</code>, <code>arbitrary_polarization_amplifier_is_excluded</code>, <code>no_cloning_blocks_the_selected_epr_signalling_scheme</code>, <code>photon_obstruction_preserves_special_scope_and_generalizes</code>, <code>stimulated_emission_noise_precludes_perfect_amplification</code>, and <code>complete_logic_from_independent_routes</code>.</p>
+
+        <p>The shared model is audited by <code>linear_replication_model_retains_paper_semantics</code>. Its calculation adapters are <code>paper_linear_output_realizes_shared_linearity_calculation</code> and <code>paper_output_comparison_realizes_shared_mismatch_calculation</code>. Source-sensitive and output-led structural explanations are <code>polarization_source_inputs_realize_structural_replication_obstruction</code> and <code>polarization_argument_realizes_structural_replication_obstruction</code>. Applicability, establishment, and all-claim realization are <code>paper_inputs_make_shared_replication_route_applicable</code>, <code>arbitrary_polarization_amplifier_is_excluded</code>, and <code>established_polarization_obstruction_realizes_every_shared_claim</code>.</p>
+
+        <p>Grounding is supplied by <code>replication_model_inputs_establish_theory_model_grounding</code> from the selected physical setup and output uniqueness, independently of the calculated outputs. The grounded paper result and all-claim transfer are <code>paper_calculations_establish_grounded_replication_obstruction</code> and <code>grounded_replication_obstruction_transfers_every_shared_claim</code>.</p>
+
+        <h3>Non-implication and inherited-status audits</h3>
+        <p><code>copying_selected_polarizations_is_not_arbitrary_replication</code> proves that replication of the two selected basis states coexists with failure of arbitrary replication. <code>emission_result_retains_imported_noise_calculation</code> preserves the imported status of Milonni’s noise result. <code>complete_result_retains_deferred_experiment_status</code> preserves the historical experiment report inside the complete result.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source structure. <code>every_source_claim_has_semantics</code> covers all twenty-nine claims. The seven route certificates are <code>amplification_readout_route_is_semantically_realized</code>, <code>conditional_epr_threat_route_is_semantically_realized</code>, <code>linearity_replication_obstruction_route_is_semantically_realized</code>, <code>epr_scheme_failure_route_is_semantically_realized</code>, <code>replication_scope_route_is_semantically_realized</code>, <code>stimulated_emission_route_is_semantically_realized</code>, and <code>complete_paper_route_is_semantically_realized</code>; <code>route_semantic_realization_is_exhaustive</code> covers every route. The selected real-amplitude coefficient mismatch, finite apparatus partial trace, pair positivity, and pure-versus-mixed comparison are kernel-checked. Output-density representations, general dynamical evolution, EPR correlations, stimulated-emission probabilities, and output uniqueness remain explicit inputs.</p></div>
+
+        <p class="identifier-run"><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>readout_epr_and_linearity_source_contracts_are_premise_free</code><span aria-hidden="true"> · </span><code>scope_and_emission_source_contracts_are_premise_free</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code></p>
+        <p class="identifier-run"><code>protocolReadoutRequirement</code><span aria-hidden="true"> · </span><code>protocolSignallingRequirement</code><span aria-hidden="true"> · </span><code>unitaryOutputUniqueness</code><span aria-hidden="true"> · </span><code>randomEmissionPreclusion</code><span aria-hidden="true"> · </span><code>randomCompanionCalculation</code></p>
+        <p class="identifier-run"><code>readoutRequirement</code><span aria-hidden="true"> · </span><code>signallingRequirement</code><span aria-hidden="true"> · </span><code>unitaryUniqueness</code><span aria-hidden="true"> · </span><code>emissionPreclusion</code><span aria-hidden="true"> · </span><code>companionCalculation</code></p>
+        <p class="identifier-run"><code>stateReadoutRequirement</code><span aria-hidden="true"> · </span><code>stateSignallingRequirement</code><span aria-hidden="true"> · </span><code>stateUnitaryOutputUniqueness</code><span aria-hidden="true"> · </span><code>stateEmissionPreclusion</code><span aria-hidden="true"> · </span><code>stateCompanionCalculation</code></p>
+
+        <h3>Lean-encoded bibliographic record</h3><p>W. K. Wootters and W. H. Zurek, <em>A Single Quantum Cannot Be Cloned</em>, <em>Nature</em> 299 (1982), 802–803.</p>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (72)</h3><p class="identifier-run"><code>reduced_photon_source_density_has_unit_trace</code>, <code>physically_distinct_records_give_strictly_mixed_photon_state</code>, <code>unit_record_overlap_preserves_pure_photon_state</code>, <code>orthogonal_records_remove_reduced_photon_coherence</code>, <code>source_domain_normalizes_actual_records</code>, <code>source_record_overlap_is_actual</code>, <code>normalized_apparatus_records_realize_shared_reduction</code>, <code>actual_photon_pair_ket_is_symmetric</code>, <code>actual_pair_apparatus_state_is_pure</code>, <code>actual_photon_pair_is_density</code>, <code>actual_photon_pair_entry</code>, <code>pair_purity_preserves_the_same_polarization_embedding</code>, <code>actual_distinguished_apparatus_records_mix_the_pair</code>, <code>source_density_is_actual_reduced_block</code>, <code>actual_photon_pair_square_entry</code>, <code>pure_compressed_state_gives_a_pure_pair</code>, <code>identical_apparatus_records_leave_the_pair_pure</code>, <code>one_photon_marginal_has_only_branch_populations</code>, <code>normalized_perfect_clone_is_pure</code>, <code>perfect_clone_retains_nonzero_mixed_polarization_weight</code>, <code>actual_linear_pair_and_perfect_clone_are_distinct</code>, <code>actual_pair_representations_force_mismatch_without_record_cases</code>, <code>linear_replication_model_retains_paper_semantics</code>, <code>polarization_amplifier_setup_uses_pairwise_distinct_states</code>, <code>apparatus_cases_retain_source_density_calculation</code>, <code>equal_record_case_derives_actual_pair_purity</code>, <code>distinguished_record_case_derives_actual_pair_mixedness</code>, <code>nontrivial_real_amplitudes_have_nonzero_clone_cross_coefficient</code>, <code>equal_record_branch_and_clone_expansion_force_coefficient_mismatch</code>, <code>represented_pure_clone_excludes_an_actual_mixed_output</code>, <code>apparatus_cases_and_clone_expansion_force_output_mismatch</code>, <code>equal_apparatus_records_retain_coherent_pure_reduced_photon_state</code>, <code>distinct_apparatus_records_retain_actual_mixed_reduced_photon_state</code>, <code>paper_linear_output_realizes_shared_linearity_calculation</code>, <code>paper_output_comparison_realizes_shared_mismatch_calculation</code>, <code>paper_inputs_make_shared_replication_route_applicable</code>, <code>polarization_source_inputs_realize_structural_replication_obstruction</code>, <code>arbitrary_polarization_amplifier_is_excluded</code>, <code>polarization_argument_exhibits_nonvacuous_shared_replication_obstruction</code>, <code>polarization_argument_realizes_structural_replication_obstruction</code>, <code>established_polarization_obstruction_realizes_every_shared_claim</code>, <code>replication_model_inputs_establish_theory_model_grounding</code>, <code>paper_calculations_establish_grounded_replication_obstruction</code>, <code>grounded_replication_obstruction_transfers_every_shared_claim</code>, <code>stokes_calculation_establishes_readout_consequence</code>, <code>no_cloning_blocks_the_selected_epr_signalling_scheme</code>, <code>photon_obstruction_preserves_special_scope_and_generalizes</code>, <code>quoted_noise_calculation_retains_one_photon_equal_probabilities</code>, <code>quoted_noise_calculation_retains_input_independent_polarization</code>, <code>stimulated_emission_noise_precludes_perfect_amplification</code>, <code>established_emission_assessment_retains_one_for_one_photon_counts</code>, <code>complete_logic_from_independent_routes</code>, <code>identical_apparatus_records_realize_a_pure_reduced_photon_state</code>, <code>orthogonal_apparatus_records_realize_a_genuinely_mixed_photon_state</code>, <code>unequal_phase_equivalent_records_do_not_imply_physical_decoherence</code>, <code>nonorthogonal_distinct_records_retain_off_diagonal_photon_coherence</code>, <code>physically_distinct_record_rays_need_not_be_orthogonal</code>, <code>normalized_records_do_not_supply_their_actual_inner_product</code>, <code>record_inner_product_does_not_supply_reduced_photon_density_matrix</code>, <code>reduced_density_matrix_does_not_supply_its_reported_purity</code>, <code>identical_photon_populations_do_not_determine_apparatus_coherence</code>, <code>equal_probabilities_do_not_supply_one_incoming_photon</code>, <code>equal_one_photon_probabilities_need_not_be_one_half</code>, <code>equal_probabilities_do_not_make_spontaneous_polarization_random</code>, <code>equal_random_emission_does_not_supply_one_for_one_companions</code>, <code>matching_zero_counts_do_not_realize_random_companions</code>, <code>copying_selected_polarizations_is_not_arbitrary_replication</code>, <code>the_coherent_pair_is_pure_but_its_photon_marginal_is_mixed</code>, <code>a_pure_symmetric_photon_pair_need_not_be_a_perfect_clone</code>, <code>one_photon_diagonality_does_not_erase_pair_coherence</code>, <code>the_two_record_cases_are_not_exhaustive</code>, <code>phase_equivalent_unequal_records_give_an_actual_pure_nonclone_pair</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (18)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>apparatus_case_atom_retains_actual_reduced_photon_density</code>, <code>apparatus_case_atom_retains_unit_overlap_and_pure_reduced_state</code>, <code>apparatus_case_atom_retains_actual_pure_pair</code>, <code>apparatus_case_atom_retains_distinguishable_record_and_mixed_state</code>, <code>emission_noise_atom_retains_actual_single_photon_probabilities</code>, <code>emission_noise_atom_retains_nontrivial_random_polarization</code>, <code>companion_prediction_atom_retains_nonvacuous_one_for_one_counts</code>, <code>emission_assessment_atom_retains_actual_probability_and_counts</code>, <code>amplification_readout_route_is_semantically_realized</code>, <code>conditional_epr_threat_route_is_semantically_realized</code>, <code>linearity_replication_obstruction_route_is_semantically_realized</code>, <code>epr_scheme_failure_route_is_semantically_realized</code>, <code>replication_scope_route_is_semantically_realized</code>, <code>stimulated_emission_route_is_semantically_realized</code>, <code>complete_paper_route_is_semantically_realized</code>, <code>all_routes_are_semantically_realizable</code>, <code>route_semantic_realization_is_exhaustive</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (9)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>readout_epr_and_linearity_source_contracts_are_premise_free</code>, <code>scope_and_emission_source_contracts_are_premise_free</code>, <code>result_steps_apply_exact_semantic_inputs</code>, <code>emission_result_retains_imported_noise_calculation</code>, <code>complete_result_retains_deferred_experiment_status</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (29)</h3><p class="identifier-run"><code>stokesReadoutCalculation</code>, <code>amplificationReadoutConsequence</code>, <code>eprProtocolSetup</code>, <code>cloningConditionalReadout</code>, <code>readoutConditionalSignal</code>, <code>conditionalEprThreat</code>, <code>protocolReadoutRequirement</code>, <code>protocolSignallingRequirement</code>, <code>polarizationAmplifierSetup</code>, <code>unitaryOutputUniqueness</code>, <code>linearSuperpositionCalculation</code>, <code>apparatusRecordCaseCalculation</code>, <code>requiredCloneOutputCalculation</code>, <code>outputMismatchCalculation</code>, <code>arbitraryAmplifierExcluded</code>, <code>sharedLinearReplicationObstruction</code>, <code>eprCloningSchemeFailure</code>, <code>specialStateScope</code>, <code>allQuantumSystemsGeneralization</code>, <code>scopeAssessment</code>, <code>stimulatedEmissionSetup</code>, <code>stimulatedEmissionNoiseCalculation</code>, <code>randomEmissionPreclusion</code>, <code>randomCompanionCalculation</code>, <code>stimulatedEmissionNotPerfectAmplifier</code>, <code>randomCompanionPrediction</code>, <code>replicationExperimentStatus</code>, <code>stimulatedEmissionAssessment</code>, <code>completePaperResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (29)</h3><p class="identifier-run"><code>stokesCalculation</code>, <code>readoutConsequence</code>, <code>eprSetup</code>, <code>conditionalReadout</code>, <code>conditionalSignal</code>, <code>eprThreat</code>, <code>readoutRequirement</code>, <code>signallingRequirement</code>, <code>amplifierSetup</code>, <code>unitaryUniqueness</code>, <code>linearCalculation</code>, <code>apparatusCases</code>, <code>requiredCloneCalculation</code>, <code>mismatchCalculation</code>, <code>noArbitraryAmplifier</code>, <code>sharedObstruction</code>, <code>eprFailure</code>, <code>specialScope</code>, <code>allSystemsGeneralization</code>, <code>scopeResult</code>, <code>emissionSetup</code>, <code>emissionNoise</code>, <code>emissionPreclusion</code>, <code>companionCalculation</code>, <code>emissionNotAmplifier</code>, <code>companionPrediction</code>, <code>experimentStatus</code>, <code>emissionResult</code>, <code>completeResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (29)</h3><p class="identifier-run"><code>supplyStokesCalculation</code>, <code>deriveReadoutConsequence</code>, <code>stateEprSetup</code>, <code>supplyConditionalReadout</code>, <code>supplyConditionalSignal</code>, <code>deriveConditionalEprThreat</code>, <code>stateReadoutRequirement</code>, <code>stateSignallingRequirement</code>, <code>stateAmplifierSetup</code>, <code>stateUnitaryOutputUniqueness</code>, <code>supplyLinearCalculation</code>, <code>supplyApparatusCases</code>, <code>supplyRequiredCloneCalculation</code>, <code>supplyMismatchCalculation</code>, <code>deriveNoArbitraryAmplifier</code>, <code>realizeSharedObstruction</code>, <code>deriveEprFailure</code>, <code>stateSpecialScope</code>, <code>supplyAllSystemsGeneralization</code>, <code>deriveScopeResult</code>, <code>stateEmissionSetup</code>, <code>supplyEmissionNoise</code>, <code>stateEmissionPreclusion</code>, <code>stateCompanionCalculation</code>, <code>deriveEmissionNotAmplifier</code>, <code>deriveCompanionPrediction</code>, <code>recordExperimentStatus</code>, <code>deriveEmissionResult</code>, <code>deriveCompleteResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (7)</h3><p class="identifier-run"><code>amplificationReadout</code>, <code>conditionalEprSignallingThreat</code>, <code>linearityReplicationObstruction</code>, <code>eprSchemeFailure</code>, <code>replicationScope</code>, <code>stimulatedEmissionAssessment</code>, <code>completePaper</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (7)</h3><p class="identifier-run"><code>amplificationEnablesStateDetermination</code>, <code>conditionalEprCommunication</code>, <code>linearSuperpositionMismatch</code>, <code>noCloningBlocksSelectedProtocol</code>, <code>specialStateAndAllSystemScope</code>, <code>stimulatedAndSpontaneousEmission</code>, <code>completeScopedArgument</code></p></div>
+      </section>
+    </section>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="amplificationReadout">
+        <h3 data-route-field="identifier"><code>amplificationReadout</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>amplificationEnablesStateDetermination</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyStokesCalculation</code>, <code>deriveReadoutConsequence</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>readoutConsequence</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="conditionalEprSignallingThreat">
+        <h3 data-route-field="identifier"><code>conditionalEprSignallingThreat</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conditionalEprCommunication</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateEprSetup</code>, <code>supplyConditionalReadout</code>, <code>supplyConditionalSignal</code>, <code>deriveConditionalEprThreat</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>eprThreat</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="linearityReplicationObstruction">
+        <h3 data-route-field="identifier"><code>linearityReplicationObstruction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>linearSuperpositionMismatch</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateAmplifierSetup</code>, <code>stateUnitaryOutputUniqueness</code>, <code>supplyLinearCalculation</code>, <code>supplyApparatusCases</code>, <code>supplyRequiredCloneCalculation</code>, <code>supplyMismatchCalculation</code>, <code>deriveNoArbitraryAmplifier</code>, <code>realizeSharedObstruction</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>noArbitraryAmplifier</code>, <code>sharedObstruction</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="eprSchemeFailure">
+        <h3 data-route-field="identifier"><code>eprSchemeFailure</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>noCloningBlocksSelectedProtocol</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>conditionalEprSignallingThreat</code>, <code>linearityReplicationObstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateReadoutRequirement</code>, <code>stateSignallingRequirement</code>, <code>deriveEprFailure</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>eprFailure</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="replicationScope">
+        <h3 data-route-field="identifier"><code>replicationScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>specialStateAndAllSystemScope</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>linearityReplicationObstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSpecialScope</code>, <code>supplyAllSystemsGeneralization</code>, <code>deriveScopeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="stimulatedEmissionAssessment">
+        <h3 data-route-field="identifier"><code>stimulatedEmissionAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>stimulatedAndSpontaneousEmission</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateEmissionSetup</code>, <code>supplyEmissionNoise</code>, <code>stateEmissionPreclusion</code>, <code>stateCompanionCalculation</code>, <code>deriveEmissionNotAmplifier</code>, <code>deriveCompanionPrediction</code>, <code>recordExperimentStatus</code>, <code>deriveEmissionResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>emissionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completePaper">
+        <h3 data-route-field="identifier"><code>completePaper</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completeScopedArgument</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>linearityReplicationObstruction</code>, <code>eprSchemeFailure</code>, <code>replicationScope</code>, <code>stimulatedEmissionAssessment</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>deriveCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving seven routes, twenty-nine claims and sourced steps, Stokes readout, conditional EPR motivation, basis-state copying, value-level real-amplitude coefficients, apparatus cases, clone-target cross terms, arbitrary-state obstruction, selected-protocol failure, special-state scope, all-system generalization, stimulated-emission noise and prediction, shared grounding, twenty-six physical countermodels, and two inherited-status audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/WoottersZurek1982.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/WoottersZurek1982/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/WoottersZurek1982/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-readout","label":"Motivation: exact readout","terms":["amplification readout","Stokes-parameter state determination","exact polarization readout"]},
+      {"target":"concept-amplifier","label":"Setup: basis-state amplifier","terms":["polarization amplifier setup","selected amplifier","basis-state copying","ready linear device"]},
+      {"target":"concept-linear","label":"Calculation: linear output","terms":["linear superposition output","linear branch output","superposition calculation"]},
+      {"target":"concept-mismatch","label":"Calculation: clone mismatch","terms":["clone-output mismatch","output mismatch","two-copy target","cross terms"]},
+      {"target":"concept-obstruction","label":"Result: no arbitrary cloning","terms":["arbitrary-state replication obstruction","no arbitrary-state polarization amplifier","linearity obstruction","no-cloning result"]},
+      {"target":"concept-epr","label":"Motivation: conditional EPR threat","terms":["conditional EPR threat","conditional EPR signalling","remote basis choice"]},
+      {"target":"concept-epr-failure","label":"Result: selected EPR failure","terms":["selected EPR scheme failure","EPR cloning scheme failure","protocol-specific obstruction"]},
+      {"target":"concept-scope","label":"Boundary: replication scope","terms":["special-state and all-system scope","special states","selected orthogonal pair","all quantum systems"]},
+      {"target":"concept-emission","label":"Route: stimulated emission","terms":["stimulated-emission assessment","stimulated emission","random companion photon","spontaneous-emission noise"]},
+      {"target":"concept-shared","label":"Framework: linear replication","terms":["shared linear replication obstruction","reusable linear state-replication model","shared obstruction"]},
+      {"target":"concept-grounding","label":"Framework: grounding","terms":["theory–world grounding","linear quantum mechanics","selected photon experiment"]},
+      {"target":"eq-readout","label":"Equation 1: readout consequence","terms":["many identical copies"]},
+      {"target":"eq-basis-copying","label":"Equation 2: selected copies","terms":["vertical polarization","horizontal polarization"]},
+      {"target":"eq-linear-output","label":"Equation 3: linear branch","terms":["apparatus records"]},
+      {"target":"eq-required-clone","label":"Equation 4: clone target","terms":["tensor square"]},
+      {"target":"eq-mismatch","label":"Equation 5: obstruction","terms":["unique linear evolution output"]},
+      {"target":"eq-epr-threat","label":"Equation 6: conditional threat","terms":["linear and circular polarization"]},
+      {"target":"eq-epr-failure","label":"Equation 7: scheme blocked","terms":["remote-choice readout","superluminal signal"]},
+      {"target":"eq-scope","label":"Equation 8: scope","terms":["distinguishing measurement"]},
+      {"target":"eq-emission-noise","label":"Equation 9: emission noise","terms":["equal-probability spontaneous emission"]},
+      {"target":"eq-emission-result","label":"Equation 10: emission result","terms":["experiment under way"]},
+      {"target":"eq-complete","label":"Equation 11: complete result","terms":["complete paper result"]},
+      {"target":"eq-shared","label":"Equation 12: shared obstruction","terms":["established linear state-replication obstruction"]},
+      {"target":"eq-grounding","label":"Equation 13: grounded transfer","terms":["every shared claim"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

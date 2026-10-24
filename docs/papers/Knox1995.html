@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Knox's 1995 CMB forecast paper.">
+  <title>Determination of Inflationary Observables by CMB Anisotropy Experiments — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 095</span></div>
+      <p class="kicker">Formal reconstruction · Inflationary spectra, one-sky sampling variance, fixed-weight beam design, conditional likelihood precision, a limited consistency test, cosmological corrections, and cosmic confusion</p>
+      <h1>Determination of Inflationary Observables by Cosmic Microwave Background Anisotropy Experiments</h1>
+      <p class="subtitle">How an ensemble prediction becomes a noisy inference from one sky, why perfect detectors do not remove cosmic variance, and why small conditional error bars need not survive cosmological nuisance uncertainty</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> L. Knox</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Knox1995</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">An inflationary model with fixed cosmological parameters supplies approximately power-law, nearly scale-invariant scalar and tensor spectra and four selected observables: scalar amplitude, tensor ratio, scalar tilt, and tensor tilt. The scalar amplitude and tensor ratio are ensemble quadrupole parameters; the formal result explicitly rejects identifying the scalar amplitude with an actual-sky quadrupole parameter. For one possible observed full sky, a supplied estimator calculation gives an unbiased chi-square estimator and strictly positive residual sampling variance even when detector noise is absent. This irreducible one-realization uncertainty is cosmic variance and prevents exact recovery of the ensemble target from every possible sky. At fixed total detector weight, a narrower Gaussian beam is no worse at any multipole, strictly better at high multipoles, and can synthesize the wider beam, subject to a foreground treatment that degrades effective noise but omits realistic foreground correlations. A fixed-cosmology likelihood calculation forecasts scalar-tilt uncertainty 0.016, tensor-ratio uncertainty 0.11, and relative pivot-amplitude uncertainty 0.003, with pivot amplitude decorrelated from tilt. The lowest-order relation r = −7n<sub>T</sub> holds at the selected r = 1, n<sub>T</sub> = −1/7 test point, yet limited tensor leverage prevents distinguishing that tilt from zero and makes a significant deviation necessary for falsification. With a nonzero cosmological constant, the scalar low-multipole response changes more strongly than the tensor response and the relation becomes r = −7[f<sub>T</sub>/f<sub>S</sub>]n<sub>T</sub>. Finally, a supplied nuisance calculation says cosmological uncertainty can dominate both the scalar-tilt and tensor-ratio statistical forecasts; higher multipoles may lift the degeneracy, but that remains an author expectation. The satellite capability is therefore explicitly conditional.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">7 routes · 38 semantic claims · 38 sourced steps · 1 typed equation-(4)/(5) estimator formula package · 1 deferred spectrum parameterization · 1 deferred single-sky estimator calculation · 1 fixed-weight instrument comparison with controlled foreground scope · 1 fixed-cosmology likelihood forecast · 1 limited and partly interpretive consistency test · 1 deferred numerical cosmological correction · 1 nuisance-qualified main conclusion with an expected higher-multipole outlook · 1 shared sampling-variance adapter · 24 formal countermodels</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal reconstruction begins with scalar and tensor primordial spectra, parameterized by amplitudes and tilts while the background cosmology is held fixed. The first distinction is statistical rather than instrumental: the quadrupole parameters describe an ensemble of possible skies, whereas observation supplies only one realization. A full-sky estimator can be unbiased and detector-noise-free while retaining positive sampling variance because different possible skies give different estimates.</p>
+        <p>Instrument design and parameter recovery are then layered on top of that irreducible variance. Comparing full-sky experiments at fixed detector weight favors the narrower Gaussian beam, especially at high multipoles, while the foreground model both worsens effective noise and leaves realistic correlations outside scope. The selected fixed-cosmology likelihood calculation produces three small forecast uncertainties and a useful pivot-amplitude decorrelation. Those numbers are conditional outputs of the likelihood and simulation calculation, not a complete error budget.</p>
+        <p>The later routes test and qualify the inflationary interpretation. A lowest-order tensor consistency relation can be true without being observationally distinguishable at the selected test point. A nonzero cosmological constant changes the scalar and tensor quadrupole responses unequally, requiring numerical correction factors. Once uncertain nuisance cosmology is admitted, its induced shifts can dominate the conditional statistical precision in both scalar tilt and tensor ratio. The final result retains, rather than resolves, the expectation that higher multipoles may break those degeneracies.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every premise, numerical forecast, dependency, qualification, and non-implication below comes only from <code>Knox1995.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Spectrum evolution, map construction, estimator distributions, likelihood recovery, tensor-tilt sensitivity, cosmological correction factors, foreground treatment, and nuisance shifts remain named proposition-valued inputs; the manuscript's equations (4)-(5) are separately retained as a source-local real-valued formula package and exposed by an explicit route claim derived from the selected sky setup and estimator calculation. The edition does not turn an ensemble mean into the observed sky, a noise-free instrument into an exact cosmological measurement, or a fixed-cosmology forecast into a total uncertainty.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#observables">2 · Inflationary observables</a><a href="#variance">3 · One sky and variance</a><a href="#design">4 · Instrument design</a><a href="#forecast">5 · Conditional forecast</a><a href="#consistency">6 · Consistency and correction</a><a href="#confusion">7 · Cosmic confusion</a><a href="#shared">8 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>A forecast becomes meaningful only through its full dependency chain</h2></div>
+        <p class="lead dropcap">The seven routes preserve manuscript order without manufacturing a dependency chain. Spectrum parameterization, single-sky variance, instrument comparison, likelihood recovery, consistency testing, and numerical cosmological correction are source-local calculations. Only the final nuisance route consumes the checked likelihood precision, so its main conclusion compares nuisance shifts against the conditional statistical forecast rather than replacing it.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>Spectra and observables</strong><span>scalar/tensor power laws · four parameters · ensemble versus actual sky</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ one-realization estimator</div>
+          <div class="route-node entropy"><strong>Cosmic variance</strong><span>unbiased chi-square estimator · positive noise-free variance · no exact ensemble recovery</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ fixed total detector weight</div>
+          <div class="route-node mode"><strong>Experiment design</strong><span>narrower beam · high-multipole gain · beam synthesis · qualified foreground model</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ fixed-cosmology likelihood</div>
+          <div class="route-node extension"><strong>Statistical forecast</strong><span>three reported uncertainties · pivot decorrelation</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ relation test and numerical correction</div>
+          <div class="route-independent"><div class="route-node warning"><strong>Consistency test</strong><span>true lowest-order relation · limited tensor lever arm · weak distinguishability</span></div><div class="route-node warning"><strong>Cosmological correction</strong><span>unequal scalar/tensor response · numerical factors · corrected relation</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ compare nuisance shifts with the conditional forecast</div>
+          <div class="route-node primary"><strong>Conditional satellite capability</strong><span>nuisance dominance for scalar tilt and tensor ratio · higher-multipole relief remains expected</span></div>
+          <figcaption id="route-caption">Figure 1. Manuscript order, with the final likelihood-to-confusion dependence made explicit. The other arrows organize exposition rather than claiming undeclared logical use. The main conclusion does not discard the forecast; it states the precise conditions under which the forecast is and is not the limiting uncertainty.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Inflationary setup to power-law observables</td><td><span class="status deferred">deferred spectrum calculation</span></td><td>The parameterization and near-scale-invariance outputs are supplied, not rederived.</td></tr>
+          <tr><td>One full sky to estimator variance</td><td><span class="status deferred">deferred estimator calculation</span></td><td>Noise exclusion and positive sampling variance are separate facts.</td></tr>
+          <tr><td>Fixed-weight beam comparison</td><td><span class="status approximation">calculation + controlled foreground scope</span></td><td>Realistic frequency and spatial foreground correlations are explicitly absent.</td></tr>
+          <tr><td>Likelihood to three forecast errors</td><td><span class="status approximation">fixed-cosmology forecast</span></td><td>The background cosmological parameters are held fixed.</td></tr>
+          <tr><td>Consistency relation to practical test</td><td><span class="status interpretation">deferred sensitivity + interpretation</span></td><td>A valid relation does not guarantee that the predicted tensor tilt is distinguishable from zero.</td></tr>
+          <tr><td>Nonzero cosmological constant to corrected relation</td><td><span class="status deferred">numerical correction calculation</span></td><td>The scalar and tensor response factors are explicit computational inputs.</td></tr>
+          <tr><td>Statistical precision to satellite capability</td><td><span class="status expectation">nuisance calculation + author expectation</span></td><td>Nuisance shifts dominate; higher-multipole degeneracy breaking is only expected.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="observables">
+        <div class="section-head"><span class="section-number">02</span><h2>Inflation supplies four observables, but quadrupoles remain ensemble quantities</h2></div>
+        <p class="lead">The selected model is inflationary and carries scalar and tensor primordial spectra. Background cosmological parameters are fixed for the forecast. A supplied spectrum calculation makes both spectra approximately power law and nearly scale invariant, then identifies scalar amplitude, tensor ratio, scalar tilt, and tensor tilt as observables of the model.</p>
+
+        <div class="equation" id="eq-observables">
+          inflationary model + selected scalar and tensor spectra
+          + fixed background cosmology
+          <br>
+          → approximately power-law, nearly scale-invariant spectra
+          <br>
+          → scalar amplitude, tensor ratio, scalar tilt, tensor tilt.
+          <span class="condition">deferred spectrum parameterization; author manuscript p. 2, equation (1)</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The same output identifies the scalar amplitude and tensor ratio as ensemble quadrupole parameters. It explicitly denies that the scalar amplitude is an actual-sky quadrupole parameter. This is the first guardrail: a parameter of the probability distribution over skies is not the measured value on every possible realization.</p>
+
+        <div class="equation" id="eq-ensemble">
+          scalar amplitude and tensor ratio: ensemble quadrupole parameters,
+          <br>
+          scalar amplitude: not an actual-sky quadrupole parameter,
+          <br>
+          therefore ensemble prediction ≠ realization-by-realization identity.
+          <span class="condition">the formal negation is asserted explicitly for the selected scalar-amplitude parameter</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Power-law observable description</span><span class="status deduction">setup + supplied spectrum calculation</span></div><p>The checked theorem returns all four observable classifications and preserves the exact ensemble/actual-sky distinction.</p><span class="source-anchor"><code>spectrum_calculation_yields_power_law_observables</code> · author manuscript pp. 2–3</span></div>
+      </section>
+
+      <section id="variance">
+        <div class="section-head"><span class="section-number">03</span><h2>A perfect measurement of one sky still has cosmic variance</h2></div>
+        <p class="lead">Select Gaussian perturbations, a full-sky experiment, the observed sky as a possible realization of the model, and an accessible multipole. The main calculation now uses actual real harmonic amplitudes, with a physical sky and detector realization kept separate. Lean derives the mean and variance from their correlations and Wick fourth moments. The full affine Gaussian-square estimator law requires a separate Gaussian mode-law input.</p>
+
+        <div class="equation" id="eq-actual-harmonic-estimator">
+          n = 2ℓ+1 real modes, b = ℓ<sup>2</sup>σ<sub>b</sub><sup>2</sup>, N = w<sup>−1</sup>;
+          <br>
+          X<sub>i</sub> = exp(−b/2) S<sub>i</sub> + D<sub>i</sub>,
+          &nbsp; Ĉ<sub>ℓ</sub> = exp(b) [n<sup>−1</sup> Σ<sub>i</sub>X<sub>i</sub><sup>2</sup> − N].
+          <br>
+          Signal temperature-variance contribution = n C<sub>ℓ</sub> W<sub>ℓ</sub>/(4π).
+          <br>
+          The noise-free sky ensemble is the sky marginal of the joint experiment measure.
+          <span class="condition"><code>HarmonicSkyMap</code> · <code>HarmonicObservationAt</code> · equation (3) and appendix equations (26)-(30)</span>
+        </div>
+
+        <div class="equation" id="eq-variance">
+          (ΔC<sub>ℓ</sub>)<sup>2</sup> =
+          [2/(2ℓ+1)]
+          [C<sub>ℓ</sub> + w<sup>−1</sup> exp(ℓ<sup>2</sup>σ<sub>b</sub><sup>2</sup>)]<sup>2</sup>,
+          <br>
+          ΔC<sub>ℓ</sub>/C<sub>ℓ</sub> =
+          √[2/(2ℓ+1)]
+          [1 + ℓ<sup>2</sup>w<sup>−1</sup>exp(ℓ<sup>2</sup>σ<sub>b</sub><sup>2</sup>)/(ℓ<sup>2</sup>C<sub>ℓ</sub>)],
+          <br>
+          w = ∞ (σ<sub>pix</sub> = 0)
+          → (ΔC<sub>ℓ</sub>)<sup>2</sup> = 2C<sub>ℓ</sub><sup>2</sup>/(2ℓ+1) &gt; 0
+          → cosmic variance remains.
+          <span class="condition">Integer ℓ ≥ 2 and positive C<sub>ℓ</sub>; harmonic projection and Gaussian moment evaluation remain inputs, while the mode-to-estimator mean and variance are checked deductions.</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="equation" id="eq-knox-quadrupole-witness">
+          multipole l=2; independent harmonic modes=2l+1=5;
+          angular power=1; detector weight=1; beam width=0:
+          finite-detector variance=8/5;
+          zero-detector-noise cosmic variance=2/5.
+          <span class="condition"><code>single_sky_setup_retains_printed_harmonic_covariance_and_mode_count</code> · <code>physical_quadrupole_realizes_printed_variance_and_cosmic_variance</code></span>
+        </div>
+
+        <p>
+          Full-sky coverage is an actual source hypothesis, not an automatic
+          conclusion about a half-sky experiment. Nor does equal angular
+          power determine higher moments without the independently retained
+          Gaussian assumption: two checked mode distributions have the same
+          second moment 1 but distinct fourth moments 1 and 4.
+        </p>
+
+        <p>Positive actual noise-free variance, together with ensemble support on possible accessible skies, now derives two different possible-sky estimates. That witness is not supplied independently. It excludes exact recovery of the ensemble target from every realization. A known noise-mean subtraction does not remove sampling fluctuations.</p>
+        <span class="source-anchor"><code>harmonic_field_calculation_derives_estimator_outputs</code></span>
+
+        <div class="equation" id="eq-calibrated-negative-estimator">
+          Independent finite signal S and detector D each take −1 or +1;
+          E[S] = E[D] = 0, E[S<sup>2</sup>] = E[D<sup>2</sup>] = 1.
+          <br>
+          Ĉ = (S+D)<sup>2</sup> − 1 has E[Ĉ] = 1,
+          but Ĉ(−1,+1) = −1.
+          <span class="condition">A calibrated finite detector diagnostic, not a Gaussian full-sky ensemble.</span>
+        </div>
+        <span class="source-anchor"><code>actual_noise_mean_subtraction_does_not_preserve_pointwise_nonnegativity</code></span>
+
+        <div class="equation" id="eq-no-recovery">
+          distinct possible skies can yield distinct estimates
+          <br>
+          → no rule recovers the ensemble target from every realization,
+          <br>
+          even in the detector-noise-free limit.
+          <span class="condition">single-realization obstruction, not a claim of estimator bias</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Noise-free cosmic-variance theorem</span><span class="status deduction">single-sky setup + variance calculation</span></div><p>The theorem keeps noise exclusion, positive variance, the name “cosmic variance,” failure of universal ensemble recovery, and the selected equation-(4)/(5) formula package in one conclusion.</p><span class="source-anchor"><code>noise_free_measurement_retains_cosmic_variance</code> · <code>noise_free_cosmic_variance_retains_selected_formula_package</code> · author manuscript pp. 3, 5–8, 25–26</span></div>
+
+        <p>The typed route <code>fullSkyChiSquareNoiseFreeVariance</code> preserves that Gaussian full-sky setup and the estimator calculation as source evidence. <code>EstimatorVarianceFormulaReadout</code> ties the printed values to the selected experiment, multipole, Gaussian beam, angular power, detector weight, and represented variance values before that calculation can return them. <code>equation_four_noise_free_limit_is_positive</code> checks the positive limit, while <code>named_estimator_output_does_not_supply_printed_formula_package</code> blocks a name-only estimator predicate from masquerading as equations (4)-(5).</p>
+
+        <p><code>knox_source_inputs_make_shared_sampling_variance_route_applicable</code> constructs the common route, while <code>knox_source_inputs_realize_structural_sampling_variance_explanation</code> and <code>knox_source_inputs_realize_source_structural_sampling_variance_explanation</code> distinguish the ordinary and source-sensitive explanations. Neither theorem treats the already established cosmic-variance conclusion as its derivation, and the shared framework does not inherit Knox's CMB normalization conventions.</p>
+      </section>
+
+      <section id="design">
+        <div class="section-head"><span class="section-number">04</span><h2>At fixed detector weight, finer angular resolution never loses precision</h2></div>
+        <p class="lead">Compare two full-sky experiments with Gaussian beams and the same total detector weight. One beam is narrower. The supplied beam-dependent variance calculation says that the narrow-beam experiment is no worse at every multipole and strictly better at high multipoles. The broader beam can be synthesized from the finer-resolution data.</p>
+
+        <div class="equation" id="eq-resolution">
+          equal total detector weight + full-sky coverage
+          + Gaussian beams with narrow &lt; wide
+          <br>
+          → narrow-beam precision no worse at every multipole,
+          <br>
+          → strictly better at high multipoles,
+          <br>
+          → wide beam synthesizable from narrow-beam data.
+          <span class="condition">fixed-weight comparison; author manuscript pp. 7 and 9</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="equation" id="eq-knox-detector-weight">
+          pixel-noise variance=sensitivity squared/pixel observing time;
+          detector weight=1/(pixel-noise variance times pixel solid angle).
+          <br>
+          Fine pixels: solid angle 1/4, time 1, noise variance 4, weight 1.
+          Coarse pixels: solid angle 1/2, time 2, noise variance 2, weight 1.
+          Beam variances: 8/5 and (2/5)(1+exp(4))^2.
+          <span class="condition"><code>beam_route_retains_detector_weight_beam_and_foreground_equations</code></span>
+        </div>
+
+        <p>The result is deliberately not advertised as a universal instrument theorem. A foreground model and multifrequency separation are included, and foregrounds degrade the effective noise. Realistic foreground frequency and spatial correlations are explicitly not included in that model.</p>
+
+        <p>
+          The physical foreground witness has clean pixel variance 1,
+          degraded variance 4, actual cross-pixel covariance 1/2, and
+          simplified covariance 0. A scalar effective-noise correction
+          therefore does not establish independent foreground-cleaned pixels.
+        </p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Fixed-weight angular-resolution comparison</span><span class="status approximation">beam calculation + simplified foregrounds</span></div><p>The theorem returns the all-multipole ordering, strict high-multipole gain, beam-synthesis fact, foreground noise degradation, and omitted-correlation qualification.</p><span class="source-anchor"><code>fixed_weight_smaller_beam_improves_multipole_precision</code> · author manuscript pp. 7–9</span></div>
+      </section>
+
+      <section id="forecast">
+        <div class="section-head"><span class="section-number">05</span><h2>The reported precision is a fixed-cosmology likelihood forecast</h2></div>
+        <p class="lead">The likelihood route selects a full-sky experiment and likelihood for the chosen model while holding the cosmological parameters fixed. A supplied maximum-likelihood and simulation calculation produces the three reported uncertainties. The source map anchors them to the selected 20-arcminute forecast.</p>
+
+        <div class="equation" id="eq-forecast">
+          fixed-cosmology full-sky likelihood recovery
+          <br>
+          → uncertainty in scalar tilt = 0.016,
+          <br>
+          → uncertainty in tensor ratio = 0.11,
+          <br>
+          → relative uncertainty in pivot amplitude = 0.003,
+          <br>
+          with pivot amplitude uncorrelated with scalar tilt.
+          <span class="condition">conditional likelihood and Monte Carlo calculation; manuscript pp. 10–13 and 17</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="equation" id="eq-knox-chi-square-source">
+          n = 2ℓ+1, ℓ ≥ 2, N<sub>b</sub> = w<sup>−1</sup> exp(b);
+          <br>
+          V = n(Ĉ<sub>ℓ</sub>+N<sub>b</sub>)/(C<sub>ℓ</sub>+N<sub>b</sub>),
+          &nbsp; Ĉ<sub>ℓ</sub> ≥ −N<sub>b</sub>.
+          <br>
+          p(Ĉ<sub>ℓ</sub>) =
+          n V<sup>n/2−1</sup> exp(−V/2) /
+          [(C<sub>ℓ</sub>+N<sub>b</sub>) 2<sup>n/2</sup> Γ(n/2)] for V &gt; 0;
+          p = 0 at the lower endpoint.
+          <span class="condition"><code>RetainsPrintedEstimatorLikelihood</code> · appendix (31)-(32), including the Jacobian</span>
+        </div>
+        <span class="source-anchor"><code>likelihood_recovery_retains_original_chi_square_density</code></span>
+
+        <div class="equation" id="eq-general-negative-likelihood">
+          ℓ = 3, n = 7, C<sub>ℓ</sub> = 1, N<sub>b</sub> = 1,
+          Ĉ<sub>ℓ</sub> = −1/2 gives V = 7/4.
+          <span class="condition">A negative estimate inside the printed support, with seven rather than five degrees of freedom.</span>
+        </div>
+        <span class="source-anchor"><code>general_estimator_likelihood_allows_negative_nonquadrupole_estimates</code></span>
+
+        <p>Choosing the pivot amplitude removes the selected amplitude–tilt correlation, but it does not relax the fixed-cosmology premise. The formal result is therefore named <em>scoped parameter precision</em>. It is a statistical forecast inside the selected model, not a claim that all cosmological and foreground uncertainties are smaller.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Scoped likelihood precision</span><span class="status approximation">controlled fixed-cosmology forecast</span></div><p>The theorem returns the fixed-cosmology condition, all three forecast uncertainties, and the pivot decorrelation.</p><span class="source-anchor"><code>likelihood_calculation_yields_scoped_parameter_precision</code> · author manuscript pp. 10–13, 17</span></div>
+      </section>
+
+      <section id="consistency">
+        <div class="section-head"><span class="section-number">06</span><h2>A valid consistency relation can still be a weak observational test</h2></div>
+        <p class="lead">The selected consistency test uses tensor ratio r = 1 and tensor tilt n<sub>T</sub> = −1/7, which satisfy the lowest-order inflationary relation. A supplied sensitivity calculation says the tensor lever arm is limited and the predicted tilt is not distinguished from zero. The paper's interpretive output is that a significant deviation is required for a useful falsification test.</p>
+
+        <div class="equation" id="eq-consistency">
+          r = 1, n<sub>T</sub> = −1/7, and r = −7n<sub>T</sub>,
+          <br>
+          but limited tensor lever arm
+          → predicted n<sub>T</sub> not distinguished from zero,
+          <br>
+          → significant deviation needed to falsify the relation.
+          <span class="condition">deferred tensor-tilt calculation plus interpretive testing criterion; manuscript pp. 17–20</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>A nonzero cosmological constant then changes the mapping from primordial quantities to low-multipole anisotropies. The late integrated Sachs–Wolfe effect changes the scalar low multipoles, while tensor low multipoles are only weakly affected. A Boltzmann-code calculation supplies separate scalar and tensor correction factors.</p>
+
+        <div class="equation" id="eq-correction">
+          nonzero cosmological constant
+          → strong scalar low-multipole correction f<sub>S</sub>
+          and weak tensor correction f<sub>T</sub>,
+          <br>
+          r = −7 [f<sub>T</sub> / f<sub>S</sub>] n<sub>T</sub>.
+          <span class="condition">numerically computed correction factors; manuscript pp. 20–21, equation (16)</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="equation" id="eq-knox-quadrupole-corrections">
+          scalar quadrupole 1 to 2 gives scalar correction 4;
+          tensor quadrupole 1 to 1 gives tensor correction 1;
+          tensor tilt -4/7 gives corrected ratio 1, whereas the
+          uncorrected relation would give ratio 4.
+          <span class="condition"><code>cosmological_correction_retains_both_squared_quadrupole_ratios</code></span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Limited test and corrected relation</span><span class="status deferred">sensitivity and Boltzmann-code calculations retained</span></div><p>One theorem separates truth of the lowest-order relation from its weak distinguishability; the other returns the unequal low-multipole responses, numerical correction factors, and corrected relation with its minus sign.</p><span class="source-anchor"><code>limited_tensor_lever_arm_weakens_consistency_test</code> · <code>cosmological_constant_requires_corrected_consistency_relation</code> · manuscript pp. 17–21</span></div>
+      </section>
+
+      <section id="confusion">
+        <div class="section-head"><span class="section-number">07</span><h2>Cosmological nuisance uncertainty can dominate the statistical precision</h2></div>
+        <p class="lead">The final route relaxes the assumption of perfectly known background cosmology. It selects a nuisance cosmological parameter that is uncertain and shifts both the scalar-tilt and tensor-ratio forecasts. A supplied confusion calculation says those shifts dominate the corresponding conditional statistical uncertainties.</p>
+
+        <div class="equation" id="eq-confusion">
+          scoped likelihood precision
+          + uncertain nuisance cosmology
+          + nuisance-induced shifts in scalar tilt and tensor ratio
+          <br>
+          → nuisance uncertainty dominates both statistical forecasts.
+          <span class="condition">deferred parameter-shift and degeneracy calculation; manuscript pp. 21–22</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>
+          The original equations multiply fractional baryon uncertainty by
+          1/4 for scalar tilt and 13/10 for tensor ratio. At fractional
+          uncertainty 1/10, the induced shifts 1/40 and 13/100 exceed the
+          conditional errors 16/1000 and 11/100, respectively.
+          <span class="source-anchor"><code>cosmic_confusion_retains_printed_baryon_response_coefficients</code> · author manuscript p. 22, equations (17)–(18)</span>
+        </p>
+
+        <p>
+          The independent certificate has <strong>20 physically inhabited
+          boundaries</strong>, covering full-sky mode counts, non-Gaussian
+          higher moments, pixel versus detector noise, beam calculations,
+          chi-square likelihoods, correlated foregrounds, squared
+          cosmological corrections, and baryon nuisance response.
+        </p>
+
+        <p>The calculation also returns that higher multipoles may lift the degeneracy. The source map classifies that last statement as an author expectation. It is part of the conditional capability result, but it is not a demonstrated degeneracy-removal theorem.</p>
+
+        <div class="equation" id="eq-capability">
+          conditional satellite capability
+          = fixed-cosmology statistical precision
+          + nuisance dominance for two parameters
+          + possible higher-multipole relief.
+          <span class="condition">main conclusion; precision preserved, total-error interpretation qualified</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Nuisance-qualified satellite capability</span><span class="status expectation">deferred confusion calculation + expected outlook</span></div><p>The main theorem combines the scoped precision with nuisance dominance for scalar tilt and tensor ratio and the higher-multipole outlook. It does not convert that outlook into established parameter separation.</p><span class="source-anchor"><code>nuisance_uncertainty_can_dominate_statistical_precision</code> · author manuscript pp. 21–24</span></div>
+      </section>
+
+      <section id="shared">
+        <div class="section-head"><span class="section-number">08</span><h2>The one-sky calculation realizes a shared sampling-variance model</h2></div>
+        <p class="lead">The reusable adapter selects the ensemble cosmological model, observed sky, multipole, estimate, and full-sky experiment. It maps the paper-local possible-sky, accessibility, estimator, ensemble-target, observed-sky, noise-exclusion, independence, unbiasedness, estimator-law, variance, and positive-residual-variance predicates directly into the shared power-spectrum sampling-variance framework.</p>
+
+        <div class="equation" id="eq-shared">
+          single observed realization
+          + possible-sky and accessibility setup
+          + unbiased estimator law
+          + calculated positive variance with instrument noise excluded
+          <br>
+          → established shared power-spectrum sampling variance,
+          <br>
+          exact selected model + full-sky one-realization setup
+          → theory use + observed-sky representation
+          → grounded result and claim-by-claim transfer.
+          <span class="condition">grounding consumes no estimator law, variance, positivity, or recovery output</span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Grounded shared sampling variance</span><span class="status deduction">output-led result + setup-bounded grounding</span></div><p>The full-sky setup grounds the exact model before estimator outputs are supplied. The calculation then establishes the direct nonvacuous result, realizes every shared claim, and transfers those claims to theory and world semantics.</p><span class="source-anchor"><code>single_sky_setup_realizes_shared_sampling_variance_setup</code> · <code>knox_estimator_variance_realizes_shared_route</code> · <code>knox_estimator_variance_exhibits_nonvacuous_shared_sampling_variance</code> · <code>knox_estimator_variance_establishes_theory_model_grounded_sampling_variance</code> · <code>knox_estimator_variance_transfers_every_shared_sampling_variance_claim</code></span></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-observables" data-concept-definition><h3>Inflationary observables</h3><p>The selected scalar amplitude, tensor ratio, scalar tilt, and tensor tilt obtained from approximately power-law scalar and tensor spectra.</p><span class="source-anchor"><code>PowerLawObservableDescription</code></span></article>
+          <article class="concept-entry" id="concept-ensemble" data-concept-definition><h3>Ensemble quadrupole parameter</h3><p>A parameter of the distribution over possible skies, explicitly separated from an actual-sky quadrupole parameter.</p><span class="source-anchor"><code>ensembleQuadrupoleParameter</code></span></article>
+          <article class="concept-entry" id="concept-cosmic-variance" data-concept-definition><h3>Cosmic variance</h3><p>The positive sampling variance remaining for a full-sky estimator when instrumental noise at the selected multipole is absent, with the selected equation-(4)/(5) value package retained.</p><span class="source-anchor"><code>NoiseFreeCosmicVarianceConclusion</code></span></article>
+          <article class="concept-entry" id="concept-estimator" data-concept-definition><h3>Single-sky estimator</h3><p>The unbiased chi-square-distributed estimate calculated from one possible observed sky rather than from an ensemble of skies; its paper-local readout retains the printed variance and relative-uncertainty formulas.</p><span class="source-anchor"><code>EstimatorVarianceCalculation</code> · <code>EstimatorVarianceFormulaReadout</code></span></article>
+          <article class="concept-entry" id="concept-resolution" data-concept-definition><h3>Fixed-weight beam comparison</h3><p>The comparison of two full-sky Gaussian-beam experiments with equal total detector weight and different angular resolution.</p><span class="source-anchor"><code>AngularResolutionSetup</code></span></article>
+          <article class="concept-entry" id="concept-foreground" data-concept-definition><h3>Foreground qualification</h3><p>Multifrequency separation degrades effective noise while realistic frequency and spatial correlations remain outside the calculation.</p><span class="source-anchor"><code>AngularResolutionCalculation</code></span></article>
+          <article class="concept-entry" id="concept-scoped-precision" data-concept-definition><h3>Scoped parameter precision</h3><p>The three reported likelihood uncertainties under the explicit condition that background cosmology is fixed.</p><span class="source-anchor"><code>ScopedParameterPrecision</code></span></article>
+          <article class="concept-entry" id="concept-pivot" data-concept-definition><h3>Pivot amplitude</h3><p>The selected amplitude parameter whose forecast is uncorrelated with scalar tilt in the likelihood calculation.</p><span class="source-anchor"><code>pivotAmplitudeUncorrelatedWithTilt</code></span></article>
+          <article class="concept-entry" id="concept-consistency" data-concept-definition><h3>Lowest-order consistency relation</h3><p>The relation r = −7n<sub>T</sub>, retained separately from the experiment's ability to distinguish the predicted tensor tilt from zero.</p><span class="source-anchor"><code>lowestOrderConsistencyRelation</code></span></article>
+          <article class="concept-entry" id="concept-lever" data-concept-definition><h3>Limited tensor lever arm</h3><p>The restricted angular-scale leverage that weakens the selected tensor-tilt consistency test.</p><span class="source-anchor"><code>ConsistencyTestCalculation</code></span></article>
+          <article class="concept-entry" id="concept-correction" data-concept-definition><h3>Cosmological-constant correction</h3><p>The unequal scalar and tensor low-multipole response factors that modify the quadrupole consistency relation.</p><span class="source-anchor"><code>correctedConsistencyRelation</code></span></article>
+          <article class="concept-entry" id="concept-confusion" data-concept-definition><h3>Cosmic confusion</h3><p>Nuisance cosmological uncertainty whose induced parameter shifts dominate the conditional scalar-tilt and tensor-ratio forecasts.</p><span class="source-anchor"><code>CosmicConfusionCalculation</code></span></article>
+          <article class="concept-entry" id="concept-capability" data-concept-definition><h3>Conditional satellite capability</h3><p>The main conclusion combining fixed-cosmology precision, nuisance dominance, and the expected possibility of higher-multipole degeneracy breaking.</p><span class="source-anchor"><code>ConditionalSatelliteCapability</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared sampling-variance model</h3><p>The reusable single-realization framework grounded in the selected cosmological model, observed sky, multipole, and full-sky experiment.</p><span class="source-anchor"><code>selectedSamplingVarianceContext</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, non-implications, and provenance</h2></div>
+        <p>The source map declares seven routes, thirty-eight claims, and thirty-eight sourced steps. Coverage assigns paper-local semantics to every atom and certifies each route. The main conclusion is the conditional satellite capability; the other route outputs remain separately available rather than being hidden inside one undifferentiated forecast.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared outputs</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Spectra and observables</td><td>—</td><td>Power-law parameters; ensemble distinction</td><td><span class="status deferred">deferred spectrum calculation</span></td></tr>
+          <tr><td>Cosmic variance</td><td>—</td><td>Estimator law; residual variance; equation-(4)/(5) formula package; cosmic variance; no exact recovery</td><td><span class="status deferred">deferred estimator calculation</span></td></tr>
+          <tr><td>Experiment design</td><td>—</td><td>All-multipole ordering; high-ℓ gain; beam synthesis; foreground scope</td><td><span class="status approximation">fixed-weight comparison</span></td></tr>
+          <tr><td>Likelihood recovery</td><td>—</td><td>Scoped precision; pivot decorrelation</td><td><span class="status approximation">fixed-cosmology forecast</span></td></tr>
+          <tr><td>Consistency test</td><td>—</td><td>Relation; limited lever arm; zero-tilt non-distinction; falsification requirement</td><td><span class="status interpretation">controlled + interpretive</span></td></tr>
+          <tr><td>Cosmological correction</td><td>—</td><td>Response difference; numerical factors; corrected relation</td><td><span class="status deferred">numerical calculation</span></td></tr>
+          <tr><td>Confusion and scope</td><td>Likelihood recovery</td><td>Nuisance dominance; conditional capability; expected high-ℓ relief</td><td><span class="status expectation">deferred + expected</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Spectra and observables · <code>spectra_and_observables_route_is_semantically_realized</code></summary><div>Certifies the inflationary setup, deferred spectrum calculation, four observables, and ensemble/actual-sky distinction.</div></details>
+        <details><summary>Cosmic variance · <code>cosmic_variance_route_is_semantically_realized</code></summary><div>Certifies the source-local full-sky setup, typed equation-(4)/(5) estimator package, estimator distribution, positive noise-free variance, cosmic-variance name, and no-exact-recovery obstruction.</div></details>
+        <details><summary>Experiment design · <code>experiment_design_route_is_semantically_realized</code></summary><div>Certifies the source-local fixed-weight precision ordering, high-multipole gain, beam synthesis, and foreground qualification.</div></details>
+        <details><summary>Likelihood recovery · <code>likelihood_recovery_route_is_semantically_realized</code></summary><div>Certifies the source-local three scoped uncertainties and pivot decorrelation.</div></details>
+        <details><summary>Consistency test · <code>consistency_test_route_is_semantically_realized</code></summary><div>Certifies the source-local relation, lever-arm limit, zero-tilt non-distinction, and interpretive falsification requirement.</div></details>
+        <details><summary>Cosmological correction · <code>cosmological_correction_route_is_semantically_realized</code></summary><div>Certifies the source-local unequal responses, numerical correction factors, and corrected relation.</div></details>
+        <details><summary>Confusion and scope · <code>confusion_and_scope_route_is_semantically_realized</code></summary><div>Consumes checked likelihood precision and certifies nuisance dominance, conditional capability, and the expected higher-multipole outlook.</div></details>
+
+        <h3>Four formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>A named estimator-variance output</td><td>Knox's printed equation-(4)/(5) values or positive noise-free limit</td><td><code>named_estimator_output_does_not_supply_printed_formula_package</code></td></tr>
+          <tr><td>Every selected sky is detector-noise-free</td><td>All possible skies give the same estimate or identify the ensemble target</td><td><code>noise_free_skies_need_not_identify_ensemble_target</code></td></tr>
+          <tr><td>A positive conditional statistical precision</td><td>Nuisance-induced shifts are smaller than the forecast uncertainty</td><td><code>statistical_precision_does_not_exclude_nuisance_dominance</code></td></tr>
+          <tr><td>The test point satisfies r = −7n<sub>T</sub></td><td>The predicted tensor tilt is experimentally distinguishable from zero</td><td><code>a_consistency_relation_does_not_make_it_distinguishable</code></td></tr>
+        </tbody></table>
+
+        <p>The four witnesses retain source-shaped numerical distinctions. The named estimator readout has physical multipole, angular-power, detector-weight, and beam-width domain data while its equation-(4)/(5) outputs are wrong. Two positive normalized sky weights give distinct detector-noise-free estimates and their unbiased ensemble target. A positive conditional forecast uncertainty is smaller than a nuisance-induced shift, and the valid tensor relation remains below the selected experimental resolution. No constant proposition, sky-label truth table, or assumed countermodel conclusion is used.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify graph structure. <code>every_source_claim_has_semantics</code> covers all thirty-eight claims, and <code>route_semantic_realization_is_exhaustive</code> covers all seven routes. <code>cosmic_variance_route_exposes_estimator_formula_package</code> checks the explicit <code>estimatorFormula</code> output and its selected-input retention step, while <code>cosmic_variance_result_retains_selected_estimator_formula_package</code> supplies the equation-(4)/(5) package in coverage. <code>noise_free_variance_depends_on_estimator_calculation</code>, <code>forecast_precision_retains_fixed_cosmology_scope</code>, <code>corrected_relation_retains_numerical_calculation</code>, and <code>final_capability_retains_confusion_and_expectation</code> preserve the remaining calculation and scope boundaries.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>L. Knox, <em>Determination of Inflationary Observables by Cosmic Microwave Background Anisotropy Experiments</em> (1995), original astro-ph/9504054v1 manuscript.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (76)</h3>
+            <p class="identifier-run"><code>gaussian_mode_law_determines_affine_estimator_distribution</code><span aria-hidden="true"> · </span><code>equation_four_noise_free_limit_is_positive</code><span aria-hidden="true"> · </span><code>physical_quadrupole_realizes_printed_variance_and_cosmic_variance</code><span aria-hidden="true"> · </span><code>named_estimator_output_does_not_supply_printed_formula_package</code><span aria-hidden="true"> · </span><code>printed_full_sky_sampling_retains_real_mode_count</code><span aria-hidden="true"> · </span><code>printed_full_sky_sampling_retains_five_quadrupole_modes</code><span aria-hidden="true"> · </span><code>printed_quadrupole_likelihood_has_five_degrees_of_freedom</code><span aria-hidden="true"> · </span><code>selected_estimator_formula_package_exposes_positive_noise_free_variance</code><span aria-hidden="true"> · </span><code>sampling_variance_model_retains_exact_paper_semantics</code><span aria-hidden="true"> · </span><code>actual_noise_free_harmonic_moments_determine_variance</code><span aria-hidden="true"> · </span><code>actual_noise_free_harmonic_moments_are_unbiased</code><span aria-hidden="true"> · </span><code>actual_noise_free_variance_realizes_sampling_variation</code><span aria-hidden="true"> · </span><code>actual_noise_free_variance_excludes_exact_ensemble_recovery</code><span aria-hidden="true"> · </span><code>spectrum_calculation_yields_power_law_observables</code><span aria-hidden="true"> · </span><code>single_sky_setup_retains_printed_harmonic_covariance_and_mode_count</code><span aria-hidden="true"> · </span><code>observed_sky_realizes_nonvacuous_available_multipole_sector</code><span aria-hidden="true"> · </span><code>harmonic_moments_exhibit_nonvacuous_sky_and_map_sampling</code><span aria-hidden="true"> · </span><code>harmonic_moments_derive_unbiased_sky_and_map_estimators</code><span aria-hidden="true"> · </span><code>harmonic_moments_derive_equation_four_and_noise_free_limit</code><span aria-hidden="true"> · </span><code>gaussian_map_modes_derive_the_affine_estimator_law</code><span aria-hidden="true"> · </span><code>harmonic_field_calculation_derives_estimator_outputs</code><span aria-hidden="true"> · </span><code>single_sky_setup_realizes_shared_sampling_variance_setup</code><span aria-hidden="true"> · </span><code>knox_estimator_outputs_make_shared_route_applicable</code><span aria-hidden="true"> · </span><code>knox_estimator_variance_makes_shared_route_applicable</code><span aria-hidden="true"> · </span><code>knox_source_inputs_make_shared_sampling_variance_route_applicable</code><span aria-hidden="true"> · </span><code>knox_source_inputs_realize_structural_sampling_variance_explanation</code><span aria-hidden="true"> · </span><code>knox_source_inputs_realize_source_structural_sampling_variance_explanation</code><span aria-hidden="true"> · </span><code>knox_estimator_variance_realizes_shared_route</code><span aria-hidden="true"> · </span><code>knox_estimator_variance_exhibits_nonvacuous_shared_sampling_variance</code><span aria-hidden="true"> · </span><code>measure_grounded_estimator_moments_reconstruct_estimator_outputs</code><span aria-hidden="true"> · </span><code>measure_grounded_estimator_route_exhibits_nonvacuous_sampling_variance</code><span aria-hidden="true"> · </span><code>knox_estimator_variance_realizes_every_shared_sampling_variance_claim</code><span aria-hidden="true"> · </span><code>knox_sampling_variance_model_establishes_theory_model_grounding</code><span aria-hidden="true"> · </span><code>knox_estimator_variance_establishes_theory_model_grounded_sampling_variance</code><span aria-hidden="true"> · </span><code>knox_estimator_variance_transfers_every_shared_sampling_variance_claim</code><span aria-hidden="true"> · </span><code>noise_free_measurement_retains_cosmic_variance</code><span aria-hidden="true"> · </span><code>noise_free_cosmic_variance_retains_selected_formula_package</code><span aria-hidden="true"> · </span><code>estimator_route_retains_printed_chi_square_likelihood_variable</code><span aria-hidden="true"> · </span><code>fixed_weight_smaller_beam_improves_multipole_precision</code><span aria-hidden="true"> · </span><code>beam_route_retains_detector_weight_beam_and_foreground_equations</code><span aria-hidden="true"> · </span><code>likelihood_calculation_yields_scoped_parameter_precision</code><span aria-hidden="true"> · </span><code>likelihood_recovery_retains_original_chi_square_density</code><span aria-hidden="true"> · </span><code>limited_tensor_lever_arm_weakens_consistency_test</code><span aria-hidden="true"> · </span><code>cosmological_constant_requires_corrected_consistency_relation</code><span aria-hidden="true"> · </span><code>cosmological_correction_retains_both_squared_quadrupole_ratios</code><span aria-hidden="true"> · </span><code>nuisance_uncertainty_can_dominate_statistical_precision</code><span aria-hidden="true"> · </span><code>cosmic_confusion_retains_printed_baryon_response_coefficients</code><span aria-hidden="true"> · </span><code>finite_signal_plus_noise_estimator_retains_actual_calibration</code><span aria-hidden="true"> · </span><code>actual_noise_mean_subtraction_does_not_preserve_pointwise_nonnegativity</code><span aria-hidden="true"> · </span><code>general_estimator_likelihood_allows_negative_nonquadrupole_estimates</code><span aria-hidden="true"> · </span><code>full_sky_quadrupole_realizes_original_five_mode_covariance</code><span aria-hidden="true"> · </span><code>printed_full_sky_harmonic_sampling_is_not_restricted_to_the_quadrupole</code><span aria-hidden="true"> · </span><code>five_exactly_measured_full_sky_modes_do_not_remove_cosmic_variance</code><span aria-hidden="true"> · </span><code>finite_detector_weight_does_not_realize_the_zero_noise_limit</code><span aria-hidden="true"> · </span><code>partial_sky_power_does_not_supply_full_sky_cosmic_variance_domain</code><span aria-hidden="true"> · </span><code>full_sky_coverage_does_not_supply_the_printed_mode_count</code><span aria-hidden="true"> · </span><code>original_detector_weight_stays_fixed_while_pixel_noise_changes</code><span aria-hidden="true"> · </span><code>fixed_detector_weight_does_not_mean_equal_pixel_noise</code><span aria-hidden="true"> · </span><code>original_fixed_weight_beams_realize_both_variance_equations</code><span aria-hidden="true"> · </span><code>original_narrower_beam_strictly_reduces_quadrupole_variance</code><span aria-hidden="true"> · </span><code>equal_detector_weight_does_not_make_distinct_beams_equally_precise</code><span aria-hidden="true"> · </span><code>a_narrower_beam_without_variance_calculation_does_not_improve_precision</code><span aria-hidden="true"> · </span><code>original_quadrupole_likelihood_realizes_five_degree_chi_square</code><span aria-hidden="true"> · </span><code>a_named_positive_likelihood_does_not_supply_its_chi_square_mode_count</code><span aria-hidden="true"> · </span><code>a_correct_mode_count_does_not_supply_the_printed_likelihood_variable</code><span aria-hidden="true"> · </span><code>foreground_cleaning_realizes_degradation_and_omitted_pixel_correlation</code><span aria-hidden="true"> · </span><code>scalar_foreground_degradation_does_not_remove_pixel_correlations</code><span aria-hidden="true"> · </span><code>a_zero_simplified_foreground_covariance_does_not_describe_actual_noise</code><span aria-hidden="true"> · </span><code>cosmological_constant_realizes_distinct_squared_quadrupole_corrections</code><span aria-hidden="true"> · </span><code>corrected_inflationary_relation_does_not_imply_uncorrected_relation</code><span aria-hidden="true"> · </span><code>named_scalar_tensor_factors_do_not_supply_squared_quadrupole_ratios</code><span aria-hidden="true"> · </span><code>original_baryon_response_exceeds_both_conditional_forecast_errors</code><span aria-hidden="true"> · </span><code>identical_angular_power_without_gaussianity_does_not_fix_higher_moments</code><span aria-hidden="true"> · </span><code>noise_free_skies_need_not_identify_ensemble_target</code><span aria-hidden="true"> · </span><code>statistical_precision_does_not_exclude_nuisance_dominance</code><span aria-hidden="true"> · </span><code>a_consistency_relation_does_not_make_it_distinguishable</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (10)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>spectra_and_observables_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>cosmic_variance_result_retains_selected_estimator_formula_package</code><span aria-hidden="true"> · </span><code>cosmic_variance_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>experiment_design_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>likelihood_recovery_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>consistency_test_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>cosmological_correction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>confusion_and_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (18)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>cosmic_variance_route_exposes_estimator_formula_package</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>routes_have_exact_dependency_closure</code><span aria-hidden="true"> · </span><code>routes_expose_only_terminal_outputs</code><span aria-hidden="true"> · </span><code>early_source_inputs_and_contracts_are_premise_free</code><span aria-hidden="true"> · </span><code>late_source_inputs_and_contracts_are_premise_free</code><span aria-hidden="true"> · </span><code>early_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>forecast_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>consistency_and_correction_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>confusion_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>noise_free_variance_depends_on_estimator_calculation</code><span aria-hidden="true"> · </span><code>forecast_precision_retains_fixed_cosmology_scope</code><span aria-hidden="true"> · </span><code>corrected_relation_retains_numerical_calculation</code><span aria-hidden="true"> · </span><code>final_capability_retains_confusion_and_expectation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (38)</h3>
+            <p class="identifier-run"><code>inflationaryObservableSetup</code><span aria-hidden="true"> · </span><code>inflationarySpectrumCalculation</code><span aria-hidden="true"> · </span><code>powerLawObservableDescription</code><span aria-hidden="true"> · </span><code>ensembleQuadrupoleDistinction</code><span aria-hidden="true"> · </span><code>singleSkyEstimatorSetup</code><span aria-hidden="true"> · </span><code>estimatorVarianceCalculation</code><span aria-hidden="true"> · </span><code>unbiasedChiSquareEstimator</code><span aria-hidden="true"> · </span><code>positiveNoiseFreeSamplingVariance</code><span aria-hidden="true"> · </span><code>estimatorVarianceFormulaPackage</code><span aria-hidden="true"> · </span><code>cosmicVarianceConclusion</code><span aria-hidden="true"> · </span><code>noExactEnsembleRecovery</code><span aria-hidden="true"> · </span><code>angularResolutionSetup</code><span aria-hidden="true"> · </span><code>angularResolutionCalculation</code><span aria-hidden="true"> · </span><code>noWorseAtEveryMultipole</code><span aria-hidden="true"> · </span><code>strictlyBetterAtHighMultipoles</code><span aria-hidden="true"> · </span><code>largerBeamSynthesis</code><span aria-hidden="true"> · </span><code>foregroundQualification</code><span aria-hidden="true"> · </span><code>likelihoodForecastSetup</code><span aria-hidden="true"> · </span><code>likelihoodRecoveryCalculation</code><span aria-hidden="true"> · </span><code>scopedParameterPrecision</code><span aria-hidden="true"> · </span><code>pivotAmplitudeDecorrelation</code><span aria-hidden="true"> · </span><code>consistencyTestSetup</code><span aria-hidden="true"> · </span><code>consistencyTestCalculation</code><span aria-hidden="true"> · </span><code>lowestOrderConsistencyRelation</code><span aria-hidden="true"> · </span><code>limitedTensorLeverArm</code><span aria-hidden="true"> · </span><code>zeroTiltNotDistinguished</code><span aria-hidden="true"> · </span><code>significantDeviationNeeded</code><span aria-hidden="true"> · </span><code>cosmologicalCorrectionSetup</code><span aria-hidden="true"> · </span><code>cosmologicalCorrectionCalculation</code><span aria-hidden="true"> · </span><code>scalarTensorResponseDifference</code><span aria-hidden="true"> · </span><code>numericalCorrectionFactors</code><span aria-hidden="true"> · </span><code>correctedConsistencyRelation</code><span aria-hidden="true"> · </span><code>cosmicConfusionSetup</code><span aria-hidden="true"> · </span><code>cosmicConfusionCalculation</code><span aria-hidden="true"> · </span><code>nuisanceDominatesTiltPrecision</code><span aria-hidden="true"> · </span><code>nuisanceDominatesRatioPrecision</code><span aria-hidden="true"> · </span><code>conditionalSatelliteCapability</code><span aria-hidden="true"> · </span><code>higherMultipolesMayLiftDegeneracy</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (38)</h3>
+            <p class="identifier-run"><code>observableSetup</code><span aria-hidden="true"> · </span><code>spectrumCalculation</code><span aria-hidden="true"> · </span><code>powerLawDescription</code><span aria-hidden="true"> · </span><code>ensembleDistinction</code><span aria-hidden="true"> · </span><code>skySetup</code><span aria-hidden="true"> · </span><code>varianceCalculation</code><span aria-hidden="true"> · </span><code>estimatorDistribution</code><span aria-hidden="true"> · </span><code>residualVariance</code><span aria-hidden="true"> · </span><code>estimatorFormula</code><span aria-hidden="true"> · </span><code>cosmicVariance</code><span aria-hidden="true"> · </span><code>noExactRecovery</code><span aria-hidden="true"> · </span><code>resolutionSetup</code><span aria-hidden="true"> · </span><code>resolutionCalculation</code><span aria-hidden="true"> · </span><code>allMultipolePrecision</code><span aria-hidden="true"> · </span><code>highMultipolePrecision</code><span aria-hidden="true"> · </span><code>beamSynthesis</code><span aria-hidden="true"> · </span><code>foregroundScope</code><span aria-hidden="true"> · </span><code>likelihoodSetup</code><span aria-hidden="true"> · </span><code>likelihoodCalculation</code><span aria-hidden="true"> · </span><code>statisticalPrecision</code><span aria-hidden="true"> · </span><code>pivotDecorrelation</code><span aria-hidden="true"> · </span><code>consistencySetup</code><span aria-hidden="true"> · </span><code>consistencyCalculation</code><span aria-hidden="true"> · </span><code>lowestOrderRelation</code><span aria-hidden="true"> · </span><code>limitedLeverArm</code><span aria-hidden="true"> · </span><code>noZeroTiltDistinction</code><span aria-hidden="true"> · </span><code>falsificationRequirement</code><span aria-hidden="true"> · </span><code>correctionSetup</code><span aria-hidden="true"> · </span><code>correctionCalculation</code><span aria-hidden="true"> · </span><code>responseDifference</code><span aria-hidden="true"> · </span><code>correctionFactors</code><span aria-hidden="true"> · </span><code>correctedRelation</code><span aria-hidden="true"> · </span><code>confusionSetup</code><span aria-hidden="true"> · </span><code>confusionCalculation</code><span aria-hidden="true"> · </span><code>tiltConfusion</code><span aria-hidden="true"> · </span><code>ratioConfusion</code><span aria-hidden="true"> · </span><code>conditionalCapability</code><span aria-hidden="true"> · </span><code>degeneracyOutlook</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (38)</h3>
+            <p class="identifier-run"><code>stateObservableSetup</code><span aria-hidden="true"> · </span><code>stateSpectrumCalculation</code><span aria-hidden="true"> · </span><code>derivePowerLawDescription</code><span aria-hidden="true"> · </span><code>deriveEnsembleDistinction</code><span aria-hidden="true"> · </span><code>stateSkySetup</code><span aria-hidden="true"> · </span><code>stateVarianceCalculation</code><span aria-hidden="true"> · </span><code>deriveEstimatorDistribution</code><span aria-hidden="true"> · </span><code>deriveResidualVariance</code><span aria-hidden="true"> · </span><code>retainEstimatorFormulaPackage</code><span aria-hidden="true"> · </span><code>identifyCosmicVariance</code><span aria-hidden="true"> · </span><code>excludeExactRecovery</code><span aria-hidden="true"> · </span><code>stateResolutionSetup</code><span aria-hidden="true"> · </span><code>stateResolutionCalculation</code><span aria-hidden="true"> · </span><code>deriveAllMultipolePrecision</code><span aria-hidden="true"> · </span><code>deriveHighMultipolePrecision</code><span aria-hidden="true"> · </span><code>deriveBeamSynthesis</code><span aria-hidden="true"> · </span><code>retainForegroundScope</code><span aria-hidden="true"> · </span><code>stateLikelihoodSetup</code><span aria-hidden="true"> · </span><code>stateLikelihoodCalculation</code><span aria-hidden="true"> · </span><code>deriveStatisticalPrecision</code><span aria-hidden="true"> · </span><code>derivePivotDecorrelation</code><span aria-hidden="true"> · </span><code>stateConsistencySetup</code><span aria-hidden="true"> · </span><code>stateConsistencyCalculation</code><span aria-hidden="true"> · </span><code>retainLowestOrderRelation</code><span aria-hidden="true"> · </span><code>deriveLimitedLeverArm</code><span aria-hidden="true"> · </span><code>deriveNoZeroTiltDistinction</code><span aria-hidden="true"> · </span><code>deriveFalsificationRequirement</code><span aria-hidden="true"> · </span><code>stateCorrectionSetup</code><span aria-hidden="true"> · </span><code>stateCorrectionCalculation</code><span aria-hidden="true"> · </span><code>deriveResponseDifference</code><span aria-hidden="true"> · </span><code>deriveCorrectionFactors</code><span aria-hidden="true"> · </span><code>deriveCorrectedRelation</code><span aria-hidden="true"> · </span><code>stateConfusionSetup</code><span aria-hidden="true"> · </span><code>stateConfusionCalculation</code><span aria-hidden="true"> · </span><code>deriveTiltConfusion</code><span aria-hidden="true"> · </span><code>deriveRatioConfusion</code><span aria-hidden="true"> · </span><code>deriveConditionalCapability</code><span aria-hidden="true"> · </span><code>retainDegeneracyOutlook</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (7)</h3>
+            <p class="identifier-run"><code>spectraAndObservables</code><span aria-hidden="true"> · </span><code>cosmicVariance</code><span aria-hidden="true"> · </span><code>experimentDesign</code><span aria-hidden="true"> · </span><code>likelihoodRecovery</code><span aria-hidden="true"> · </span><code>consistencyTest</code><span aria-hidden="true"> · </span><code>cosmologicalCorrection</code><span aria-hidden="true"> · </span><code>confusionAndScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (7)</h3>
+            <p class="identifier-run"><code>inflationaryParameterization</code><span aria-hidden="true"> · </span><code>singleRealizationEstimator</code><span aria-hidden="true"> · </span><code>fixedWeightInstrumentComparison</code><span aria-hidden="true"> · </span><code>conditionalLikelihoodForecast</code><span aria-hidden="true"> · </span><code>limitedConsistencyTest</code><span aria-hidden="true"> · </span><code>numericalCosmologicalCorrection</code><span aria-hidden="true"> · </span><code>nuisanceParameterQualification</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="spectraAndObservables">
+        <h3 data-route-field="identifier"><code>spectraAndObservables</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>inflationaryParameterization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateObservableSetup</code>, <code>stateSpectrumCalculation</code>, <code>derivePowerLawDescription</code>, <code>deriveEnsembleDistinction</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>powerLawDescription</code>, <code>ensembleDistinction</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="cosmicVariance">
+        <h3 data-route-field="identifier"><code>cosmicVariance</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>singleRealizationEstimator</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSkySetup</code>, <code>stateVarianceCalculation</code>, <code>deriveEstimatorDistribution</code>, <code>deriveResidualVariance</code>, <code>retainEstimatorFormulaPackage</code>, <code>identifyCosmicVariance</code>, <code>excludeExactRecovery</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>estimatorDistribution</code>, <code>residualVariance</code>, <code>estimatorFormula</code>, <code>cosmicVariance</code>, <code>noExactRecovery</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="experimentDesign">
+        <h3 data-route-field="identifier"><code>experimentDesign</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>fixedWeightInstrumentComparison</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateResolutionSetup</code>, <code>stateResolutionCalculation</code>, <code>deriveAllMultipolePrecision</code>, <code>deriveHighMultipolePrecision</code>, <code>deriveBeamSynthesis</code>, <code>retainForegroundScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>allMultipolePrecision</code>, <code>highMultipolePrecision</code>, <code>beamSynthesis</code>, <code>foregroundScope</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="likelihoodRecovery">
+        <h3 data-route-field="identifier"><code>likelihoodRecovery</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conditionalLikelihoodForecast</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateLikelihoodSetup</code>, <code>stateLikelihoodCalculation</code>, <code>deriveStatisticalPrecision</code>, <code>derivePivotDecorrelation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>statisticalPrecision</code>, <code>pivotDecorrelation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="consistencyTest">
+        <h3 data-route-field="identifier"><code>consistencyTest</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>limitedConsistencyTest</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateConsistencySetup</code>, <code>stateConsistencyCalculation</code>, <code>retainLowestOrderRelation</code>, <code>deriveLimitedLeverArm</code>, <code>deriveNoZeroTiltDistinction</code>, <code>deriveFalsificationRequirement</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>lowestOrderRelation</code>, <code>limitedLeverArm</code>, <code>noZeroTiltDistinction</code>, <code>falsificationRequirement</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="cosmologicalCorrection">
+        <h3 data-route-field="identifier"><code>cosmologicalCorrection</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>numericalCosmologicalCorrection</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCorrectionSetup</code>, <code>stateCorrectionCalculation</code>, <code>deriveResponseDifference</code>, <code>deriveCorrectionFactors</code>, <code>deriveCorrectedRelation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>responseDifference</code>, <code>correctionFactors</code>, <code>correctedRelation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="confusionAndScope">
+        <h3 data-route-field="identifier"><code>confusionAndScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>nuisanceParameterQualification</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>likelihoodRecovery</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateConfusionSetup</code>, <code>stateConfusionCalculation</code>, <code>deriveTiltConfusion</code>, <code>deriveRatioConfusion</code>, <code>deriveConditionalCapability</code>, <code>retainDegeneracyOutlook</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>tiltConfusion</code>, <code>ratioConfusion</code>, <code>conditionalCapability</code>, <code>degeneracyOutlook</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving seven routes, thirty-eight claims, the ensemble/one-sky distinction, equations (4)-(5)'s selected estimator formulas and positive noise-free limit, fixed-weight beam comparison, foreground limitation, three conditional forecast uncertainties, the weak consistency test, numerical cosmological correction, nuisance-dominated main conclusion, expected higher-multipole outlook, one grounded shared sampling-variance model, and four formal countermodels.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Knox1995.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Knox1995/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Knox1995/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-observables","label":"Parameters: inflationary observables","terms":["inflationary observables","four selected observables","scalar amplitude, tensor ratio, scalar tilt, and tensor tilt","power-law observables"]},
+      {"target":"concept-ensemble","label":"Statistics: ensemble quadrupole","terms":["ensemble quadrupole parameter","ensemble quadrupole parameters","ensemble prediction","distribution over possible skies"]},
+      {"target":"concept-cosmic-variance","label":"Statistics: cosmic variance","terms":["cosmic variance","positive residual sampling variance","irreducible one-realization uncertainty","positive noise-free limit"]},
+      {"target":"concept-estimator","label":"Statistics: single-sky estimator","terms":["single-sky estimator","unbiased chi-square estimator","chi-square sampling law","one-realization estimator","equation-(4)/(5) formula package"]},
+      {"target":"concept-resolution","label":"Design: fixed-weight beams","terms":["fixed-weight beam comparison","fixed total detector weight","narrower Gaussian beam","angular resolution"]},
+      {"target":"concept-foreground","label":"Scope: foregrounds","terms":["foreground qualification","foreground model","realistic foreground correlations","multifrequency separation"]},
+      {"target":"concept-scoped-precision","label":"Forecast: scoped precision","terms":["scoped parameter precision","fixed-cosmology likelihood forecast","conditional statistical precision","three reported uncertainties"]},
+      {"target":"concept-pivot","label":"Forecast: pivot amplitude","terms":["pivot amplitude","pivot decorrelation","amplitude–tilt correlation"]},
+      {"target":"concept-consistency","label":"Inflation: consistency relation","terms":["lowest-order consistency relation","tensor consistency relation","r = −7nT"]},
+      {"target":"concept-lever","label":"Test: tensor lever arm","terms":["limited tensor lever arm","limited tensor leverage","weak observational test"]},
+      {"target":"concept-correction","label":"Cosmology: Lambda correction","terms":["cosmological-constant correction","numerical correction factors","scalar and tensor correction factors","corrected relation"]},
+      {"target":"concept-confusion","label":"Scope: cosmic confusion","terms":["cosmic confusion","nuisance cosmological uncertainty","nuisance dominance","nuisance shifts"]},
+      {"target":"concept-capability","label":"Conclusion: conditional capability","terms":["conditional satellite capability","nuisance-qualified satellite capability","main conclusion"]},
+      {"target":"concept-shared","label":"Semantics: sampling variance","terms":["shared sampling-variance model","shared power-spectrum sampling variance","shared sampling variance"]},
+      {"target":"eq-observables","label":"Equation 1: observables","terms":["approximately power-law","nearly scale invariant","fixed background cosmology"]},
+      {"target":"eq-ensemble","label":"Equation 2: ensemble distinction","terms":["actual-sky quadrupole parameter","realization-by-realization identity"]},
+      {"target":"eq-variance","label":"Equation 3: noise-free variance","terms":["detector noise absent","computed positive residual sampling variance"]},
+      {"target":"eq-no-recovery","label":"Equation 4: no exact recovery","terms":["distinct possible skies","exact recovery of the ensemble target"]},
+      {"target":"eq-resolution","label":"Equation 5: beam ordering","terms":["strictly better at high multipoles","wide beam synthesizable"]},
+      {"target":"eq-forecast","label":"Equation 6: forecast errors","terms":["uncertainty in scalar tilt","uncertainty in tensor ratio","relative uncertainty in pivot amplitude"]},
+      {"target":"eq-consistency","label":"Equation 7: consistency test","terms":["not distinguished from zero","significant deviation needed"]},
+      {"target":"eq-correction","label":"Equation 8: corrected relation","terms":["integrated Sachs–Wolfe effect","strong scalar low-multipole correction","weak tensor correction"]},
+      {"target":"eq-confusion","label":"Equation 9: nuisance dominance","terms":["nuisance-induced shifts","dominates both statistical forecasts"]},
+      {"target":"eq-capability","label":"Equation 10: conditional capability","terms":["possible higher-multipole relief","higher multipoles may lift the degeneracy"]},
+      {"target":"eq-shared","label":"Equation 11: grounded sampling variance","terms":["observed-sky representation","claim-by-claim transfer"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

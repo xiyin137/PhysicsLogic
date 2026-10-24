@@ -1,0 +1,144 @@
+VoLUME 1$, NUMBER 16                               PHYSICAL REVIEW LETTERS                                                                           19 OcTQBER 1964
+
+                            BROKEN SYMMETRIES AND THE MASSES OF GAUGE BOSONS
+                                                               Peter W. Higgs
+              Tait Institute of Mathematical              Physics, University of Edinburgh,                Edinburgh,              Scotland
+                                                          (Received 31 August 1964)
+
+  In a recent note' it was shown that the Gold-                            about the "vacuum" solution                                  y, (x) =0, y, (x) = y, :
+                   '
+stone theorem, that Lorentz-covaria. nt field
+theories in which spontaneous breakdown of                                                   s "(s (np                      )-ep 0A ) =0,                      (2a)
+                                                                                                                        1
+symmetry under an internal Lie group occurs
+contain zero-mass particles, fails if and only if
+the conserved currents associated with the in-
+                                                                                             (&'-4e, 'V" (y, ')f(&y, ) = 0,                                     (2b)
+ternal group are coupled to gauge fields. The
+purpose of the present note is to report that,                                      s r"'=eq
+                                                                                         V                          0
+                                                                                                                        (s"(c,p,1 ) ep 0A -t.                   (2c)
+                                                                                                                                          p,
+as a consequence of this coupling, the spin-one
+quanta of some of the gauge fields acquire mass;                            Equation (2b) describes waves whose quanta have
+the longitudinal degrees of freedom of these par-                           (bare) mass 2po(V"(yo'))'"; Eqs. (2a) and (2c)
+ticles (which would be absent if their mass were                            may be transformed, by the introduction of new
+zero) go over into the Goldstone bosons when the                            var iables
+coupling tends to zero. This phenomenon is just                                               fl          =A        -(ey 0) '8 (n, (p 1'
+                                                                                                                                       ),
+the relativistic analog of the plasmon phenome-                                                                p.                        p,
+non to which Anderson' has drawn attention:                                                               =8 B -BB =F
+                                                                                             G
+that the scalar zero-mass excitations of a super-                                                IL(. V        p.       V      V   p,         LL(V
+
+conducting neutral Fermi gas become longitudi-
+                                                                            into the form
+nal plasmon modes of finite mass when the gas
+is charged.                                                                                                                 t" Pv +e 2 y 2 8          =0.
+   The simplest theory which exhibits this be-
+                                                                                    8        B =0,                  8                                            (4)
+                                                                                                                        v               0
+havior is a gauge-invariant version of a model
+used by Goldstone' himself: Two real' scalar                                Equation (4) describes vector waves whose quanta
+fields y„y, and a real vector field A interact                              have (bare) mass ey, . In the absence of the gauge
+through the Lagrangian density                                              field coupling (e =0) the situation is quite differ-
+                                                                            ent: Equations (2a) and (2c) describe zero-mass
+                       2                   2                                scalar and vector bosons, respectively. In pass-
+       L =-&(&v )          -@'7v 2 )
+                   1                                                        ing, we note that the right-hand side of (2c) is
+                           —V(rp 2 + y 2 ) -P'
+                                            ~              JL(,   V         just the linear approximation to the conserved
+                                1     2        P, v                         current: It is linear in the vector potential,
+where                                                                       gauge invariance being maintained by the pres-
+                                                                            ence of the gradient term. '
+               V       p 1 =~ p 1 -eA p, 2'
+                               jL(,
+                                                                               When one considers theoretical models in
+                                                                            which spontaneous breakdown of symmetry under
+                                                                            a semisimple group occurs, one encounters a
+                                      p2 +eA       {p1'                     variety of possible situations corresponding to
+                                                                            the various distinct irreducible representations
+                                                                            to which the scalar fields may belong; the gauge
+                   F        =8 A -BA
+                       PV              V                                    field always belongs to the adjoint representa-
+                                                                            tion. ' The model of the most immediate inter-
+                               P,              V
+
+
+e is a dimensionless coupling constant, and the                             est is that in which the scalar fields form an
+metric is taken as -+++. I. is invariant under                              octet under SU(3): Here one finds the possibil-
+simultaneous gauge transformations of the first                             ity of two nonvanishing vacuum expectation val-
+kind on y, + iy, and of the second kind on A                                ues, which may be chosen to be the two Y=0,
+Let us suppose that V'(cpa') = 0, V"(&p, ') 0; then        )                I3=0 members of the octet. There are two
+spontaneous breakdown of U(1) symmetry occurs.                               massive scalar bosons with just these quantum
+Consider the equations [derived from (1) by                                 numbers; the remaining six components of the
+treating ~y„ay„and A & as small quantities]                                 scalar octet combine with the corresponding
+governing the propagation of small oscillations                             components of the gauge-field octet to describe
+
+ 508
+VOLUME   13, NUMBER 16               PHYSI CAL RE VIE%' LETTERS                                             19 OcTOBER 1964
+
+
+massive vector bosons. There are two I= ~                           In the present note the model is discussed mainly in
+vector doublets, degenerate in mass between                      classical terms; nothing is proved about the quantized
+                                                                 theory. It should be understood, therefore, that the
+F =+1 but with an electromagnetic mass split-                    conclusions which are presented concerning the masses
+ting between I, =+&, and the I, =+1 components                   of particles are conjectures based on the quantization
+of a V =0, I=1 triplet whose mass is entirely                    of linearized classical field equations. However, es-
+electromagnetic. The two Y =0, I=O gauge                         sentially the same conclusions have been reached in-
+fields remain massless: This is associated                       dependently by F. Englert and R. Brout, Phys. Rev.
+with the residual unbroken symmetry under the                    Letters 13, 321 (1964): These authors discuss the
+Abelian group generated by Y and I, . It may be                  same model quantum mechanically in lowest order
+                                                                 perturbation theory about the self-consistent vacuum.
+expected that when a. further mechanism (pre-                      ~In the theory of superconductivity  such a term arises
+ sumably related to the weak interactions) is in-                from collective excitations of the Fermi gas.
+troduced in order to break Y conservation, one                      6See, for example, S. L. Glashow and M. Gell-Mann,
+of these gauge fields will acquire mass, leaving                 Ann. Phys. {N.Y. ) 15, 437 {1961).
+the photon as the only massless vector particle.                     These are just the parameters which, if the scalar
+A detailed discussion of these questions will be                 octet interacts with baryons and mesons, lead to the
+presented elsewhere.                                             Gell-Mann-Okubo and electromagnetic mass splittings:
+   It is worth noting that an essential feature of               See S. Coleman and S. L. Glashow, Phys. Rev. 134,
+                                                                 B671 (1964) .
+ the type of theory which has been described in                      Tentative proposals that incomplete SU(3) octets of
+this note is the prediction of incomplete multi-                 scalar particles exist have been made by a number of
+ plets of scalar and vector bosons. It is to be                  people. Such a role, as an isolated Y = ~1, I =~ state,
+ expected that this feature will appear also in                  was proposed for the K meson (725 MeV) by Y. Nambu
+ theories in which the symmetry-breaking      scalar             and    J. J.Sakurai, Phys. Rev. Letters 11, 42 (1963).
+ fields are not elementary dynamic variables but                 More recently the possibility that the 0 meson (385
+ bilinear combinations of Fermi fields. '                        MeV) may be the Y=I=O member of an incomplete
+                                                                 octet has been considered by L. M. Brown, Phys. Rev.
+                                                                  Letters 13, 42 (1964).
+  P. W. Higgs, to be published.                                      In the theory of superconductivity  the scalar fields
+  J. Goldstone, Nuovo Cimento 19, 154 (1961);                     are associated with fermion pairs; the doubly charged
+J. Goldstone, A. Salam, and S. %einberg, Phys. Rev.               excitation responsible for the quantization of mag-
+127, 965 (1962).                                                 netic flux is then the surviving member of a U(1) doub-
+  P. W. Anderson,     Phys. Rev. 130, 439 (1963).                let.
+
+
+                                     SPLITTING OF THE 70-PLET OF SU(6)
+                                                  Mirza A. Baqi Bdg
+                                    The Rockefeller Institute,    New    York, New York
+
+                                                           and
+                                                    Virendra Singh*
+                                  Institute for Advanced Study, Princeton, New Jersey
+                                               (Received 18 September 1964)
+
+   1. In a previous  note, ' hereafter called I, we               nances.        Furthermore,    since the SU(3) CgISU(2)
+proposed an expression for the mass operator                      content is
+responsible for lifting the degeneracies of spin-                               70= (1, 2)+(8, 2)+(10, 2)+ (8, 4),          (2)
+unitary spin supermultiplets     [Eq. (31)-Ij. The
+purpose of the present note is to apply this ex-                  we may assume that partial occupancy of the 70
+pression to the 70-dimensional representation of                  representation        has already been established
+SU(6).                                                            through                         (32) . Recent ex-
+                                                                                the so-called y octet'
+   The importance of the 70-dimensional represen-                 periments  appear to indicate that some (';)
+tation has already been underlined by Pais. '                     states may also be at hand. ' With six masses at
+Since                                                             one's disposal, our formulas can predict the
+                                                                  masses of all the other occupants of 70 and also
+           35@56 = 56' 707001134,
+                                                                  provide a consistency check on the input. Our
+ it follows that 70 is the natural candidate for ac-              discussion of the 70 representation thus appears
+ commodating the higher meson-baryon reso-                        to be of immediate physical interest.
+                                                                                                                  509
+

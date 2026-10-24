@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Arovas, Schrieffer, and Wilczek's 1984 fractional-statistics paper.">
+  <title>Fractional Statistics and the Quantum Hall Effect — The Logical Anatomy of Arovas–Schrieffer–Wilczek 1984</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 011</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Fractional quantum Hall excitations</p>
+      <h1>Fractional Statistics and the Quantum Hall Effect</h1>
+      <p class="subtitle">
+        The logical anatomy of adiabatic quasihole transport,
+        fractional charge, exchange phase, and statistical-potential reformulation
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> D. Arovas, J. R. Schrieffer, and F. Wilczek</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.ArovasSchriefferWilczek1984</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">At filling ν = 1/m, a quasihole carries charge magnitude νe and two quasiholes exchange with phase πν, giving fractional statistics for nonintegral ν</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">8 routes · 33 semantic claims · charge and statistics derived on separate branches · typed equations-(13)–(14) statistical-potential readout · 1 name-only formula countermodel · 3 author expectations</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization separates eight routes. A two-dimensional
+          electron gas in the strong-field quantum limit is placed at filling
+          ν = 1/m with positive odd m, and the Laughlin ground state is selected.
+          Paper calculations construct localized one-quasihole and quasiparticle
+          trial states. A controlled slow-transport setup and an imported
+          adiabatic theorem then move the quasihole around a closed loop,
+          returning the Hamiltonian while retaining the selected state and
+          producing an additional phase distinct from the dynamical phase and
+          independent of traversal duration. One downstream branch evaluates
+          the large-loop electron density and matches the adiabatic phase to an
+          electromagnetic loop phase, identifying quasihole charge magnitude
+          νe. A deferred analogous calculation places the quasiparticle in the
+          opposite −νe charge sector. A logically separate branch introduces
+          two well-separated quasiholes. Comparing a loop with the second hole
+          outside to one with it inside changes the enclosed electron number by
+          −ν and gives a full-winding phase 2πν. Since two exchanges trace one
+          full winding, the exchange phase is πν. An explicit classification
+          bridge recovers fermionic statistics at ν = 1 and identifies
+          nonintegral ν as fractional statistics, the source map’s main
+          conclusion. The authors further expect a nearby third quasihole to
+          make the exchange phase path-dependent, limiting a bare pair-
+          permutation classification. A nondynamical statistical vector
+          potential can reproduce the phase while using conventional
+          statistics: its selected quasihole charge and circulation obey
+          equation (13), its planar components retain equation (14) away from
+          the source singularity, and the fermionic convention replaces Φ₀ by
+          Φ₀(1 − 1/ν). An author-expectation route extends the
+          charge argument to arbitrary inserted physical flux, giving
+          accumulated charge νeΦ/Φ₀ without requiring rational Φ/Φ₀. Finally,
+          the paper retains that the quasihole trial state is variational rather
+          than the actual adiabatic state: robustness is expected and an exact
+          model Hamiltonian is possible, but arbitrary many-body corrections
+          are not proved harmless.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement,
+        dependency, equation, epistemic qualifier, and source locator in this
+        edition is taken only from <code>ArovasSchriefferWilczek1984.lean</code>,
+        <code>ArovasSchriefferWilczek1984/SourceMap.lean</code>, and
+        <code>ArovasSchriefferWilczek1984/Coverage.lean</code>. Implication-shaped
+        calculations, classification, and assessment clauses are independent
+        hypotheses; result steps apply them to local setups or certified
+        predecessor outputs. <code>StatisticalPotentialFormulaReadout</code>
+        keeps the p. 723 circulation equality, the two-component azimuthal
+        potential, its nonzero separation domain, and the separate fermionic
+        flux replacement rather than replacing equations (13)–(14) by an
+        “inverse-separation” label.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#hall-states">2 · Hall states</a>
+      <a href="#adiabatic-cycle">3 · Adiabatic cycle</a>
+      <a href="#fractional-charge">4 · Fractional charge</a>
+      <a href="#exchange-statistics">5 · Exchange statistics</a>
+      <a href="#path-and-potential">6 · Paths and statistical potential</a>
+      <a href="#flux-extension">7 · Flux extension</a>
+      <a href="#variational-scope">8 · Variational scope</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>One adiabatic phase supports two different deductions: charge matching and exchange statistics</h2>
+        </div>
+
+        <p class="lead dropcap">
+          The formalization does not infer fractional statistics from fractional
+          charge, nor fractional charge from exchange statistics. Both branches
+          begin with localized Hall excitations and a traversal-independent
+          adiabatic cycle phase. Charge follows by matching that phase to an
+          electromagnetic loop phase. Statistics follows by comparing two-
+          quasihole loops and halving the full-winding phase.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy">
+            <strong>Laughlin state and localized excitations</strong>
+            <span>ν = 1/m with odd m · quasihole and quasiparticle trial wavefunctions · localization at a selected position</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node mode">
+            <strong>Adiabatic quasihole cycle</strong>
+            <span>closed parameter-space loop · selected state retained · additional duration-independent phase</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-columns">
+            <div class="route-branch">
+              <div class="route-node extension">
+                <strong>Charge branch</strong>
+                <span>large-loop density · electromagnetic phase matching · |q<sub>h</sub>| = νe</span>
+              </div>
+              <div class="route-arrow" aria-hidden="true">↓</div>
+              <div class="route-node">
+                <strong>Physical-flux extension</strong>
+                <span>Q = νeΦ/Φ₀ · arbitrary flux ratio · author expectation</span>
+              </div>
+            </div>
+            <div class="route-branch">
+              <div class="route-node primary">
+                <strong>Exchange-statistics branch</strong>
+                <span>inside/outside comparison · winding phase 2πν · exchange phase πν · fractional classification</span>
+              </div>
+              <div class="route-arrow" aria-hidden="true">↓</div>
+              <div class="route-node">
+                <strong>Statistical-potential reformulation</strong>
+                <span>quasihole charge · equations (13)–(14) · nondynamical vector potential · conventional statistics</span>
+              </div>
+            </div>
+          </div>
+          <div class="route-independent">
+            <div class="route-columns">
+              <div class="route-node">
+                <strong>Opposite quasiparticle charge</strong>
+                <span>separate deferred calculation from the constructed quasiparticle state</span>
+              </div>
+              <div class="route-node">
+                <strong>Variational qualification</strong>
+                <span>trial state mismatch · robustness expected · exact model option · no arbitrary-correction proof</span>
+              </div>
+            </div>
+          </div>
+          <figcaption id="route-caption">
+            Figure 1. The eight source-mapped routes. The quasiparticle-charge
+            branch depends only on the state construction. The scope route is
+            independent. The statistical-potential reformulation consumes both
+            quasihole charge and fractional statistics. Fractional statistics,
+            not the charge result, is the source map’s designated main
+            conclusion.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger of the main transitions</caption>
+          <thead><tr><th>Transition</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Laughlin-state and two-quasihole physical setups</td><td><span class="status principle">physical premises</span></td></tr>
+            <tr><td>Localized trial-state construction</td><td><span class="status paper-derivation">paper calculation</span></td></tr>
+            <tr><td>Slow-cycle setup</td><td><span class="status approximation">controlled approximation</span></td></tr>
+            <tr><td>Adiabatic theorem</td><td><span class="status deferred">imported result</span></td></tr>
+            <tr><td>Large-loop density evaluation</td><td><span class="status approximation">controlled approximation</span></td></tr>
+            <tr><td>Quasiparticle opposite-charge calculation</td><td><span class="status deferred">deferred calculation</span></td></tr>
+            <tr><td>Two-quasihole phase comparison</td><td><span class="status approximation">controlled approximation</span></td></tr>
+            <tr><td>Statistics classification</td><td><span class="status interpretation">interpretive inference</span></td></tr>
+            <tr><td>Third-particle, physical-flux, and robustness claims</td><td><span class="status expectation">author expectations</span></td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note">
+          <h3>What Lean checks</h3>
+          <p>
+            Lean checks every implication from the explicit setup and
+            calculation propositions to the charge, phase, statistics,
+            reformulation, flux, and scope outputs. Wavefunction integrals,
+            screening estimates, density integrals, and phase evaluations
+            remain named hypotheses. No later topological-order vocabulary is
+            imported into the paper’s argument.
+          </p>
+        </div>
+      </section>
+
+      <section id="hall-states">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>The calculation begins with localized trial excitations of a Laughlin state</h2>
+        </div>
+
+        <p class="lead">
+          The selected electron gas lies in the strong-field quantum limit at
+          lowest-Landau-level filling ν. A positive odd integer m fixes the
+          filling, and the Laughlin state is selected at that value.
+        </p>
+
+        <div class="equation" id="eq-filling">
+          ν = 1/m,
+          &nbsp;&nbsp; m &gt; 0 and odd.
+          <span class="condition">strong-field, lowest-Landau-level Laughlin-state setup</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>
+          The paper calculation supplies a one-quasihole wavefunction and a
+          quasiparticle wavefunction built from the Laughlin ground state. It
+          identifies each state with its excitation and localizes both at the
+          selected position. Normalization enters later in the adiabatic setup.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Localized excitation-state theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The Hall setup and wavefunction calculation establish representation and localization of both quasihole and quasiparticle states.</p>
+          <span class="source-anchor"><code>selected_wavefunctions_realize_localized_excitations</code> · Physical Review Letters p. 722, equations (1)–(3)</span>
+        </div>
+      </section>
+
+      <section id="adiabatic-cycle">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>Slow closed-loop transport produces an additional phase independent of traversal duration</h2>
+        </div>
+
+        <p class="lead">
+          The quasihole Hamiltonian depends on the quasihole position. The
+          normalized one-quasihole state is transported slowly around a closed
+          loop in that parameter space; the selected state is transportable and
+          the Hamiltonian returns after the loop. These are controlled setup
+          conditions, not conclusions of the adiabatic theorem.
+        </p>
+
+        <div class="equation" id="eq-adiabatic-phase">
+          closed slow cycle + transportable normalized state + returning Hamiltonian
+          <br>⟹ selected state retained and an additional phase γ obtained,
+          <br>γ separated from the dynamical phase and independent of traversal duration.
+          <span class="condition">the phase derivative is supplied by the state inner product along the quasihole path</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Adiabatic quasihole-cycle theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The controlled transport setup and imported adiabatic calculation
+            establish a complete cycle-phase result with setup, phase,
+            separation, and duration-independence retained.
+          </p>
+          <span class="source-anchor"><code>adiabatic_transport_establishes_shared_cycle_phase</code> · Physical Review Letters p. 722, equations (4)–(7)</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>Shared cycle-phase grounding</h3>
+          <p>
+            <code>toAdiabaticCyclePhaseContext</code> preserves the selected
+            Hamiltonian family, parameter space, loop, state sector, and phase.
+            The established result is output-led. Before grounding,
+            <code>quasihole_adiabatic_setup_realizes_shared_selected_cycle_phase_setup</code>
+            maps represented, normalized, slow closed-loop quasihole transport
+            to the exact shared setup. A separate interpretation then grounds
+            the model in quasihole adiabatic-transport theory and the represented localized Hall
+            quasihole; charge and statistics remain downstream paper-local routes.
+          </p>
+          <p>
+            The p. 722 normalized-quasihole state-inner-product derivation is
+            retained separately by
+            <code>ArovasAdiabaticCycleDerivationObtains</code>.
+            <code>quasihole_adiabatic_inputs_realize_source_structural_cycle_phase_explanation</code>
+            combines that source relation directly with the applicable shared
+            route. It uses neither an established cycle-phase endpoint nor the
+            later density, charge, exchange, or statistical-potential routes,
+            and the common endpoint cannot reconstruct this provenance.
+          </p>
+        </div>
+      </section>
+
+      <section id="fractional-charge">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>Matching the density phase to an electromagnetic loop phase identifies fractional charge</h2>
+        </div>
+
+        <p class="lead">
+          The density route introduces an electron density for the one-quasihole
+          state, decomposed into a uniform term and a localized correction. For
+          a loop large compared with the magnetic length, the localized
+          correction vanishes in the loop integral. The mean enclosed electron
+          number is then fixed by filling and enclosed flux.
+        </p>
+
+        <div class="equation" id="eq-density-charge">
+          N̄<sub>enclosed</sub> = ν Φ/Φ₀,
+          &nbsp;&nbsp; γ<sub>density</sub> = γ<sub>electromagnetic</sub>
+          <br>⟹ |q<sub>quasihole</sub>| = νe.
+          <span class="condition">large-loop density approximation and explicit phase-matching calculation</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box primary-theorem">
+          <div class="theorem-title"><span>Quasihole fractional-charge theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            Admissibility of the quasihole, the established cycle phase, the
+            density calculation, and phase matching place the quasihole in the
+            charge sector νe in the bulk regime. The shared adapter also keeps
+            this as a direct nonvacuous model-level endpoint rather than only
+            behind route applicability.
+          </p>
+          <span class="source-anchor"><code>adiabatic_density_phase_identifies_quasihole_charge</code> · <code>adiabatic_phase_matching_exhibits_nonvacuous_shared_fractional_hall_quasihole_charge</code> · Physical Review Letters pp. 722–723, equations (7)–(10)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Density-phase source explanation</span><span class="status paper-derivation">normalized adiabatic state + electromagnetic matching</span></div><p>The source-sensitive route derives the needed cycle phase from the raw transport setup and state-inner-product calculation, then combines the density phase with electromagnetic loop matching. Its provenance is independent of the later two-quasihole exchange and statistics branch.</p><span class="source-anchor"><code>arovasFractionalHallChargeDerivationObtains</code> · <code>normalizedDensityBerryPhaseAndElectromagneticLoopMatching</code> · <code>density_phase_matching_inputs_make_shared_fractional_charge_route_applicable</code> · <code>density_phase_matching_inputs_realize_source_structural_fractional_hall_charge_explanation</code> · PRL pp. 722–723, equations (4)–(10)</span></div>
+
+        <h3>The quasiparticle charge is a separate asserted calculation</h3>
+        <p>
+          The constructed quasiparticle state enters a distinct deferred route.
+          Given its representation and admissibility, the analogous calculation
+          assigns the opposite charge sector.
+        </p>
+
+        <div class="equation" id="eq-opposite-charge">
+          q<sub>quasiparticle</sub> = −νe.
+          <span class="condition">deferred analogous quasiparticle calculation; not inferred merely by negating the quasihole state</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Opposite quasiparticle-charge theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The represented admissible quasiparticle and its deferred charge calculation establish the −νe sector.</p>
+          <span class="source-anchor"><code>quasiparticle_calculation_identifies_opposite_charge</code> · Physical Review Letters p. 723</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>Shared charge semantics</h3>
+          <p>
+            The general <code>excitationChargeContext</code> and the specialized
+            <code>toFractionalHallQuasiholeChargeContext</code> retain admissibility,
+            charge assignment, filling, and electron-charge magnitude as
+            selected data. Their grounding theorems connect the computed sector
+            to both the framework theory and the represented excitation only
+            after selected-excitation admissibility is supplied. The generic
+            charge endpoint directly retains functional realization,
+            occupancy, and uniqueness.
+          </p>
+          <p>
+            The same generic route now realizes its ordinary structural
+            explanation before the output-led assignment is consumed. The
+            normalized-density Berry-phase and electromagnetic-loop source
+            relation then realizes the source-sensitive version, separately
+            from the narrower fractional-Hall charge explanation.
+          </p>
+          <span class="source-anchor"><code>admissible_excitation_makes_shared_charge_route_applicable</code> · <code>admissible_excitation_realizes_structural_functional_charge_assignment_explanation</code> · <code>arovas_fractional_charge_source_makes_shared_charge_route_applicable</code> · <code>normalized_density_phase_matching_realizes_source_structural_functional_charge_assignment_explanation</code></span>
+        </div>
+      </section>
+
+      <section id="exchange-statistics">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>An inside–outside loop comparison turns filling into an exchange phase</h2>
+        </div>
+
+        <p class="lead">
+          The two-quasihole setup uses an identical pair restricted to a plane.
+          The holes are well separated; the second hole can be placed well
+          outside or well inside the moving hole’s loop. A full winding path and
+          a single exchange path are selected, with two exchanges composing the
+          full winding.
+        </p>
+
+        <div class="equation" id="eq-exchange-phase">
+          ΔN<sub>inside−outside</sub> = −ν,
+          &nbsp;&nbsp; θ<sub>winding</sub> = 2πν,
+          &nbsp;&nbsp; θ<sub>winding</sub> = 2θ<sub>exchange</sub>,
+          <br>therefore θ<sub>exchange</sub> = πν.
+          <span class="condition">controlled comparison of well-separated two-quasihole configurations</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Two-quasihole exchange-phase theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The statistics setup and phase calculation establish both the full-winding phase 2πν and exchange phase πν.</p>
+          <span class="source-anchor"><code>two_quasihole_comparison_identifies_exchange_phase</code> · Physical Review Letters p. 723, equations (11)–(12)</span>
+        </div>
+
+        <p>
+          A separate classification bridge interprets the numerical phase. It
+          recovers Fermi statistics at unit filling and classifies nonintegral
+          filling as fractional statistics.
+        </p>
+
+        <div class="equation" id="eq-statistics-classification">
+          ν = 1 ⟹ θ<sub>exchange</sub> = π and fermionic statistics;
+          <br>ν nonintegral ⟹ θ<sub>exchange</sub> = πν and fractional statistics.
+          <span class="condition">interpretive classification bridge followed by a checked paper deduction</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box primary-theorem">
+          <div class="theorem-title"><span>Fractional-statistics theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The exchange result, nonintegral filling premise, and classification
+            bridge establish fractional exchange statistics. This is the source
+            map’s main conclusion.
+          </p>
+          <span class="source-anchor"><code>nonintegral_filling_establishes_fractional_statistics</code></span>
+        </div>
+
+        <div class="logic-note">
+          <h3>Shared planar-exchange grounding</h3>
+          <p>
+            <code>toPlanarExchangeStatisticsContext</code> preserves the
+            identical planar pair, full winding, exchange path, both phases,
+            and separated regime. The named
+            <code>two_quasihole_setup_realizes_shared_selected_exchange_setup</code>
+            adapter supplies the pre-output setup to both route assembly and
+            grounding. Grounding connects that setup to the Hall-quasihole
+            exchange theory and selected two-quasihole configuration without
+            assuming either phase or the fractional classification.
+            <code>two_quasihole_route_exhibits_nonvacuous_shared_planar_exchange_statistics</code>
+            separately records that setup, both paths, both phases, composition,
+            and fractional classification hold together at one selected model.
+            The p. 723 source adapter instead retains the inside/outside
+            adiabatic comparison, equation-(12) encircling phase, exchange
+            half-phase, and nonintegral-filling classification. It excludes
+            Hall charge and the later statistical-potential reformulation.
+            <code>adiabatic_encircling_inputs_make_shared_planar_exchange_route_applicable</code>
+            constructs the raw shared route, while
+            <code>adiabatic_encircling_inputs_realize_source_structural_planar_exchange_statistics_explanation</code>
+            executes it with an Arovas-Schrieffer-Wilczek-specific source token.
+            Complete exchange statistics do not reconstruct that provenance.
+          </p>
+        </div>
+      </section>
+
+      <section id="path-and-potential">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>A nearby third quasihole exposes path dependence, while a nondynamical potential can repackage the phase</h2>
+        </div>
+
+        <p class="lead">
+          The authors expect that bringing a third quasihole nearby makes the
+          exchange phase depend on the path. Under that assessment, a bare
+          pair-permutation classification—sufficient for the Bose/Fermi
+          alternative—is no longer sufficient. This statement is conditional
+          on the separately source-mapped nearby-third-particle premise and
+          retains author-expectation status.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Path-dependent exchange-scope theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>A nearby third quasihole plus the paper’s assessment yields path-dependent exchange phase and insufficiency of pair permutation alone.</p>
+          <span class="source-anchor"><code>nearby_third_quasihole_rejects_bare_pair_permutation_classification</code> · Physical Review Letters p. 723</span>
+        </div>
+
+        <h3>Equivalent bookkeeping with a statistical vector potential</h3>
+        <p>
+          Starting from the established quasihole charge, exchange result,
+          and fractional classification, the paper introduces a vector
+          potential with no independent dynamics. The Lean readout keeps
+          equation (13) as a charge-weighted circulation equality and keeps
+          equation (14) componentwise as the azimuthal vector perpendicular
+          to the radial displacement. The formula is restricted away from the
+          second-quasihole singularity. The post-equation sentence separately
+          retains the fermionic replacement of Φ₀, rather than silently
+          choosing only the bosonic convention.
+        </p>
+
+        <div class="equation" id="eq-statistical-potential">
+          (e*/ℏc) ∮ A<sub>φ</sub> · d<strong>l</strong>
+          = Δγ = 2πν,
+          <br>
+          A<sub>φ</sub>(<strong>r</strong> − <strong>r</strong><sub>b</sub>)
+          = Φ₀ [ẑ × (<strong>r</strong> − <strong>r</strong><sub>b</sub>)]
+          / [2π |<strong>r</strong> − <strong>r</strong><sub>b</sub>|²],
+          &nbsp;&nbsp; <strong>r</strong> ≠ <strong>r</strong><sub>b</sub>,
+          <br>
+          fermionic convention: Φ₀ → Φ₀(1 − 1/ν),
+          <br>
+          fractional statistics ⇔ conventional statistics + nondynamical A<sub>φ</sub>.
+          <span class="condition"><code>statistical_potential_calculation_retains_equations_thirteen_and_fourteen</code> · <code>equation_fourteen_is_transverse_to_radial_displacement</code> · paper-level effective-potential reformulation, not an independently propagating field</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Statistical-potential reformulation theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The setup consumes the established quasihole-charge sector together with the exchange and fractional-statistics outputs. The calculation retains <code>SelectedStatisticalPotentialFormulaAt</code>, nondynamical character, phase-producing circulation, the older inverse-separation predicate, and conventional-statistics equivalence.</p>
+          <span class="source-anchor"><code>nondynamical_statistical_potential_reexpresses_fractional_statistics</code> · Physical Review Letters p. 723, equations (13)–(14)</span>
+        </div>
+        <p>The countermodel instantiates the complete two-component statistical-potential readout, including distinct source and probe coordinates, Planck and light-speed factors, charge, both flux conventions, filling, phase, circulation, and potential components. Its noncoincident configuration separately refutes the circulation/phase equation (13) and the azimuthal-potential equation (14); an identified potential does not supply either formula. The formal witness is <code>a_named_statistical_potential_does_not_supply_equations_thirteen_and_fourteen</code>.</p>
+      </section>
+
+      <section id="flux-extension">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>The phase argument is expected to extend to a physical flux tube of arbitrary strength</h2>
+        </div>
+
+        <p class="lead">
+          Given the established quasihole charge sector, the extension inserts a
+          physical flux tube through the plane and assumes a nonzero flux
+          quantum. The paper expects the same phase logic to accumulate charge
+          around the tube without requiring the inserted-flux ratio to be rational.
+        </p>
+
+        <div class="equation" id="eq-flux-charge">
+          Q<sub>accumulated</sub> = νe (Φ<sub>inserted</sub>/Φ₀),
+          &nbsp;&nbsp; Φ<sub>inserted</sub>/Φ₀ need not be rational.
+          <span class="condition">physical-flux extension classified as author expectation</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Arbitrary-flux charge theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            Conditional on the physical-flux setup and the expected extension
+            calculation, charge accumulation, the formula, and irrational-ratio
+            allowance follow together.
+          </p>
+          <span class="source-anchor"><code>arbitrary_flux_tube_accumulates_fractional_charge</code> · Physical Review Letters p. 723</span>
+        </div>
+      </section>
+
+      <section id="variational-scope">
+        <div class="section-head">
+          <span class="section-number">08</span>
+          <h2>The trial quasihole state is not silently promoted to the exact adiabatic state</h2>
+        </div>
+
+        <p class="lead">
+          The final independent route formalizes footnote 10. The chosen
+          quasihole state is variational rather than the actual adiabatic state.
+          The statistics are expected to be insensitive to that mismatch, and a
+          model Hamiltonian can make the state exact. But arbitrary many-body
+          corrections have not been proved harmless.
+        </p>
+
+        <div class="equation" id="eq-variational-scope">
+          variational state ≠ exact adiabatic state;
+          <br>robustness expected + exact model Hamiltonian available
+          + no proof that arbitrary many-body corrections are harmless.
+          <span class="condition">scope assessment retained, not upgraded into a general robustness theorem</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Variational-qualification theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The assessment reproduces all four scope statements, including the robustness expectation and the missing general correction proof.</p>
+          <span class="source-anchor"><code>paper_scope_preserves_variational_qualification</code> · Physical Review Letters p. 723, footnote 10</span>
+        </div>
+
+        <h3>Logical boundaries of the paper</h3>
+        <table>
+          <caption class="table-caption">Available result versus conclusion not licensed by that result alone</caption>
+          <thead><tr><th>Available result</th><th>Not thereby established</th></tr></thead>
+          <tbody>
+            <tr><td>Localized quasihole trial wavefunction</td><td>An exact adiabatic eigenstate for an arbitrary interacting Hamiltonian</td></tr>
+            <tr><td>Traversal-independent adiabatic phase</td><td>Fractional charge without density evaluation and electromagnetic matching</td></tr>
+            <tr><td>Quasihole charge νe</td><td>Fractional exchange statistics without the two-hole comparison</td></tr>
+            <tr><td>Full-winding phase 2πν</td><td>Exchange phase without the two-exchanges-to-one-winding relation</td></tr>
+            <tr><td>Exchange phase πν</td><td>Statistics classification without the interpretive bridge</td></tr>
+            <tr><td>Fractional pair statistics</td><td>Path-independent classification in the presence of a nearby third quasihole</td></tr>
+            <tr><td>Exactness for a model Hamiltonian</td><td>Harmlessness of arbitrary many-body corrections</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div class="appendix-break" role="separator" aria-label="Appendices">
+        <span>Appendices</span>
+      </div>
+
+      <section id="concept-guide" class="appendix-section" data-concept-definition>
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Linked concepts and notation</h2>
+        </div>
+
+        <p class="concept-intro">
+          Linked terms lead to their controlling paper-local definition,
+          theorem, or equation. Phase orientation and charge-sector conventions
+          are preserved as encoded.
+        </p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-laughlin-state">
+            <h3>Laughlin-state setup</h3>
+            <p>The strong-field lowest-Landau-level state at inverse odd-denominator filling.</p>
+            <span class="source-anchor"><code>QuantumHallStateSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-localized-excitations">
+            <h3>Localized trial excitations</h3>
+            <p>The paper’s one-quasihole and quasiparticle wavefunctions and their excitation/localization assignments.</p>
+            <span class="source-anchor"><code>QuasiparticleStateCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-adiabatic-phase">
+            <h3>Adiabatic cycle phase</h3>
+            <p>The additional phase acquired in a slow closed quasihole cycle, separated from dynamics and independent of traversal duration.</p>
+            <span class="source-anchor"><code>AdiabaticTheoremCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-density-phase">
+            <h3>Large-loop density phase</h3>
+            <p>The phase evaluation after splitting the electron density into uniform and localized contributions and suppressing the latter on a large loop.</p>
+            <span class="source-anchor"><code>DensityPhaseCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-quasihole-charge">
+            <h3>Quasihole charge sector</h3>
+            <p>The admissible bulk quasihole assigned charge magnitude ν times the electron-charge magnitude.</p>
+            <span class="source-anchor"><code>QuasiholeFractionalChargeSector</code></span>
+          </article>
+          <article class="concept-entry" id="concept-quasiparticle-charge">
+            <h3>Opposite quasiparticle charge</h3>
+            <p>The separately calculated −νe sector of the localized quasiparticle.</p>
+            <span class="source-anchor"><code>QuasiparticleOppositeChargeSector</code></span>
+          </article>
+          <article class="concept-entry" id="concept-full-winding">
+            <h3>Full winding</h3>
+            <p>A closed path of one quasihole around the other, equal to two consecutive exchanges and carrying phase 2πν.</p>
+            <span class="source-anchor"><code>TwoQuasiholeConfigurationSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-exchange-phase">
+            <h3>Exchange phase</h3>
+            <p>Half of the full-winding statistical phase, equal to πν for the selected two-quasihole configuration.</p>
+            <span class="source-anchor"><code>ExchangePhaseResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-fractional-statistics">
+            <h3>Fractional statistics</h3>
+            <p>The classification of the nonintegral-filling exchange phase after applying the paper-local statistics bridge.</p>
+            <span class="source-anchor"><code>StatisticsClassificationBridge</code></span>
+          </article>
+          <article class="concept-entry" id="concept-path-dependence">
+            <h3>Third-particle path dependence</h3>
+            <p>The expected dependence of exchange phase on path when another quasihole lies nearby, invalidating pair permutation alone.</p>
+            <span class="source-anchor"><code>ThirdQuasiholePathAssessment</code></span>
+          </article>
+          <article class="concept-entry" id="concept-statistical-potential">
+            <h3>Statistical vector potential</h3>
+            <p>A nondynamical p. 723 potential whose charge-weighted circulation is 2πν and whose planar components are the transverse Φ₀ẑ×(<strong>r</strong>−<strong>r</strong><sub>b</sub>)/[2π|<strong>r</strong>−<strong>r</strong><sub>b</sub>|²] field, with a separate fermionic flux replacement.</p>
+            <span class="source-anchor"><code>StatisticalPotentialFormulaReadout</code></span>
+          </article>
+          <article class="concept-entry" id="concept-flux-charge">
+            <h3>Arbitrary-flux charge accumulation</h3>
+            <p>The expected accumulated charge νeΦ/Φ₀ around a physical inserted flux tube without rationality restriction.</p>
+            <span class="source-anchor"><code>PhysicalFluxTubeCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-variational-scope">
+            <h3>Variational-state qualification</h3>
+            <p>The mismatch between trial and actual adiabatic state, expected robustness, exact model option, and absent arbitrary-correction proof.</p>
+            <span class="source-anchor"><code>VariationalScopeAssessment</code></span>
+          </article>
+          <article class="concept-entry" id="concept-grounding">
+            <h3>Theory/model/world grounding</h3>
+            <p>Separate bridges connect the charge, cycle-phase, and exchange models to the paper’s Hall theories and represented excitations.</p>
+            <span class="source-anchor"><code>toPlanarExchangeStatisticsInterpretation</code></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares eight routes and thirty-three semantic atoms.
+          Coverage supplies paper-local semantics for every atom and certifies
+          every route from its declared predecessors and explicit hypotheses.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Dependencies</th><th>Principal output</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Quasiparticle states</td><td>—</td><td>Localized quasihole and quasiparticle states</td><td><span class="status paper-derivation">paper calculation</span></td></tr>
+            <tr><td>Adiabatic cycle</td><td>States</td><td>Traversal-independent additional phase</td><td><span class="status deferred">imported theorem under controlled setup</span></td></tr>
+            <tr><td>Quasihole charge</td><td>Adiabatic cycle</td><td>Charge magnitude νe</td><td><span class="status approximation">density approximation plus derivation</span></td></tr>
+            <tr><td>Quasiparticle charge</td><td>States</td><td>Opposite charge −νe</td><td><span class="status deferred">deferred calculation</span></td></tr>
+            <tr><td>Fractional statistics</td><td>Adiabatic cycle</td><td>Exchange phase, fractional classification, path scope</td><td><span class="status interpretation">controlled calculation and interpretation</span></td></tr>
+            <tr><td>Statistical potential</td><td>Quasihole charge + fractional statistics</td><td>Equations-(13)–(14) conventional-statistics reformulation</td><td><span class="status paper-derivation">paper calculation</span></td></tr>
+            <tr><td>Arbitrary flux tube</td><td>Quasihole charge</td><td>Charge νeΦ/Φ₀</td><td><span class="status expectation">author expectation</span></td></tr>
+            <tr><td>Scope</td><td>—</td><td>Variational mismatch and robustness qualification</td><td><span class="status expectation">author expectation</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>State route · <code>quasiparticle_states_route_is_semantically_realized</code></summary><div>Certifies the Hall setup, trial-state calculation, and all four representation/localization outputs.</div></details>
+        <details><summary>Cycle route · <code>adiabatic_cycle_route_is_semantically_realized</code></summary><div>Consumes the state certificate and certifies the controlled setup and imported traversal-independent phase.</div></details>
+        <details><summary>Quasihole-charge route · <code>quasihole_charge_route_is_semantically_realized</code></summary><div>Consumes the cycle certificate and certifies density evaluation, phase matching, and the νe sector.</div></details>
+        <details><summary>Quasiparticle-charge route · <code>quasiparticle_charge_route_is_semantically_realized</code></summary><div>Consumes the state certificate and certifies the deferred opposite-charge calculation.</div></details>
+        <details><summary>Statistics route · <code>fractional_statistics_route_is_semantically_realized</code></summary><div>Consumes the cycle certificate and certifies exchange phase, classification, the explicit nearby-third-quasihole setup, and its conditional path scope.</div></details>
+        <details><summary>Potential route · <code>statistical_potential_route_is_semantically_realized</code></summary><div>Consumes the quasihole-charge and statistics certificates and certifies equations (13)–(14), the fermionic replacement, and the nondynamical effective-potential reformulation.</div></details>
+        <details><summary>Flux route · <code>arbitrary_flux_tube_route_is_semantically_realized</code></summary><div>Consumes the quasihole-charge certificate and certifies the expected arbitrary-flux formula.</div></details>
+        <details><summary>Scope route · <code>scope_route_is_semantically_realized</code></summary><div>Independently certifies all four variational-state qualifications.</div></details>
+
+        <div class="logic-note">
+          <h3>Exhaustive semantic coverage</h3>
+          <p>
+            <code>all_routes_are_semantically_realizable</code> constructs and
+            <code>route_semantic_realization_is_exhaustive</code> covers every
+            route identifier. Dependent coverage theorems recover established
+            outputs from predecessor certificates instead of accepting them a
+            second time as assumptions. <code>routes_have_exact_predecessor_graph</code>
+            fixes the eight route edges; <code>routes_have_exact_dependency_closure</code>
+            and <code>routes_expose_only_terminal_outputs</code> fix transitive
+            dependencies and exports; <code>source_local_inputs_are_independent_hypotheses</code>
+            records the Hall, nearby-third-quasihole, and scope inputs;
+            <code>calculation_and_assessment_contracts_are_independent_hypotheses</code>
+            prevents implication-valued contracts from inheriting page order;
+            and the early, late, and dependent-route guards record where those
+            inputs are actually applied.
+          </p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>
+          D. Arovas, J. R. Schrieffer, and F. Wilczek, <em>Fractional Statistics
+          and the Quantum Hall Effect</em>, Physical Review Letters 53 (1984),
+          722–723. All page and equation locators above are stored in
+          <code>SourceMap.lean</code>.
+        </p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (61)</h3>
+            <p class="identifier-run"><code>source_formula_retains_equations_thirteen_and_fourteen</code><span aria-hidden="true"> · </span><code>equation_fourteen_is_transverse_to_radial_displacement</code><span aria-hidden="true"> · </span><code>excitation_charge_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>excitation_charge_context_is_realized</code><span aria-hidden="true"> · </span><code>admissible_excitation_makes_shared_charge_route_applicable</code><span aria-hidden="true"> · </span><code>admissible_excitation_realizes_structural_functional_charge_assignment_explanation</code><span aria-hidden="true"> · </span><code>admissible_excitation_establishes_shared_charge_assignment</code><span aria-hidden="true"> · </span><code>admissible_excitation_exhibits_nonvacuous_shared_charge_assignment</code><span aria-hidden="true"> · </span><code>established_excitation_charge_assignment_realizes_every_shared_claim</code><span aria-hidden="true"> · </span><code>excitation_charge_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>admissible_excitation_establishes_theory_model_grounded_charge_assignment</code><span aria-hidden="true"> · </span><code>grounded_excitation_charge_assignment_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>adiabatic_cycle_phase_model_retains_exact_paper_semantics</code><span aria-hidden="true"> · </span><code>planar_exchange_statistics_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>two_quasihole_setup_realizes_shared_selected_exchange_setup</code><span aria-hidden="true"> · </span><code>selected_wavefunctions_realize_localized_excitations</code><span aria-hidden="true"> · </span><code>quasihole_adiabatic_setup_realizes_shared_selected_cycle_phase_setup</code><span aria-hidden="true"> · </span><code>quasihole_adiabatic_inputs_make_shared_cycle_phase_route_applicable</code><span aria-hidden="true"> · </span><code>adiabatic_transport_establishes_shared_cycle_phase</code><span aria-hidden="true"> · </span><code>adiabatic_transport_exhibits_nonvacuous_shared_cycle_phase</code><span aria-hidden="true"> · </span><code>adiabatic_transport_realizes_structural_cycle_phase_explanation</code><span aria-hidden="true"> · </span><code>quasihole_adiabatic_inputs_realize_source_structural_cycle_phase_explanation</code><span aria-hidden="true"> · </span><code>established_quasihole_cycle_phase_realizes_every_shared_claim</code><span aria-hidden="true"> · </span><code>quasihole_cycle_phase_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>adiabatic_transport_establishes_theory_model_grounded_cycle_phase</code><span aria-hidden="true"> · </span><code>grounded_quasihole_cycle_phase_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>adiabatic_density_phase_identifies_quasihole_charge</code><span aria-hidden="true"> · </span><code>fractional_hall_quasihole_charge_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>arovas_fractional_charge_source_makes_shared_charge_route_applicable</code><span aria-hidden="true"> · </span><code>normalized_density_phase_matching_realizes_source_structural_functional_charge_assignment_explanation</code><span aria-hidden="true"> · </span><code>selected_quasihole_realizes_shared_hall_quasihole_setup</code><span aria-hidden="true"> · </span><code>density_phase_matching_inputs_make_shared_fractional_charge_route_applicable</code><span aria-hidden="true"> · </span><code>adiabatic_phase_matching_realizes_shared_fractional_hall_quasihole_charge</code><span aria-hidden="true"> · </span><code>adiabatic_phase_matching_exhibits_nonvacuous_shared_fractional_hall_quasihole_charge</code><span aria-hidden="true"> · </span><code>adiabatic_phase_matching_realizes_structural_fractional_hall_charge_explanation</code><span aria-hidden="true"> · </span><code>density_phase_matching_inputs_realize_source_structural_fractional_hall_charge_explanation</code><span aria-hidden="true"> · </span><code>normalized_berry_density_and_electromagnetic_matching_realize_source_sensitive_fractional_hall_charge</code><span aria-hidden="true"> · </span><code>arovas_inputs_realize_selected_fractional_hall_quasihole_setup</code><span aria-hidden="true"> · </span><code>established_fractional_charge_establishes_shared_grounding</code><span aria-hidden="true"> · </span><code>adiabatic_phase_matching_establishes_grounded_shared_fractional_charge</code><span aria-hidden="true"> · </span><code>grounded_arovas_fractional_charge_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>quasiparticle_calculation_identifies_opposite_charge</code><span aria-hidden="true"> · </span><code>two_quasihole_comparison_identifies_exchange_phase</code><span aria-hidden="true"> · </span><code>statistics_classification_bridge_supplies_adiabatic_encircling_classification</code><span aria-hidden="true"> · </span><code>nonintegral_filling_establishes_fractional_statistics</code><span aria-hidden="true"> · </span><code>unit_filling_recovers_fermionic_statistics</code><span aria-hidden="true"> · </span><code>two_quasihole_inputs_make_shared_planar_exchange_route_applicable</code><span aria-hidden="true"> · </span><code>two_quasihole_route_realizes_shared_planar_exchange_statistics</code><span aria-hidden="true"> · </span><code>adiabatic_encircling_inputs_make_shared_planar_exchange_route_applicable</code><span aria-hidden="true"> · </span><code>two_quasihole_route_exhibits_nonvacuous_shared_planar_exchange_statistics</code><span aria-hidden="true"> · </span><code>two_quasihole_route_realizes_structural_planar_exchange_statistics_explanation</code><span aria-hidden="true"> · </span><code>adiabatic_encircling_inputs_realize_source_structural_planar_exchange_statistics_explanation</code><span aria-hidden="true"> · </span><code>two_quasihole_exchange_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>two_quasihole_route_establishes_theory_model_grounded_exchange_statistics</code><span aria-hidden="true"> · </span><code>grounded_two_quasihole_exchange_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>nearby_third_quasihole_rejects_bare_pair_permutation_classification</code><span aria-hidden="true"> · </span><code>statistical_potential_calculation_retains_equations_thirteen_and_fourteen</code><span aria-hidden="true"> · </span><code>nondynamical_statistical_potential_reexpresses_fractional_statistics</code><span aria-hidden="true"> · </span><code>a_named_statistical_potential_does_not_supply_equations_thirteen_and_fourteen</code><span aria-hidden="true"> · </span><code>arbitrary_flux_tube_accumulates_fractional_charge</code><span aria-hidden="true"> · </span><code>paper_scope_preserves_variational_qualification</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (10; plus compatibility alias)</h3>
+            <p class="identifier-run"><code>all_routes_are_semantically_realizable</code></p>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>quasiparticle_states_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>adiabatic_cycle_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>quasihole_charge_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>quasiparticle_charge_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>fractional_statistics_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>statistical_potential_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>arbitrary_flux_tube_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (12)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>source_map_is_well_formed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>routes_have_exact_dependency_closure</code><span aria-hidden="true"> · </span><code>routes_expose_only_terminal_outputs</code><span aria-hidden="true"> · </span><code>source_local_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>calculation_and_assessment_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>early_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>late_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (33)</h3>
+            <p class="identifier-run"><code>quantumHallStateSetup</code><span aria-hidden="true"> · </span><code>quasiparticleStateCalculation</code><span aria-hidden="true"> · </span><code>localizedQuasiparticleStates</code><span aria-hidden="true"> · </span><code>adiabaticLocalInputs</code><span aria-hidden="true"> · </span><code>adiabaticTransportSetup</code><span aria-hidden="true"> · </span><code>adiabaticTheoremCalculation</code><span aria-hidden="true"> · </span><code>traversalIndependentCyclePhase</code><span aria-hidden="true"> · </span><code>densityPhaseCalculation</code><span aria-hidden="true"> · </span><code>quasiholeAdmissibility</code><span aria-hidden="true"> · </span><code>quasiholeChargeCalculation</code><span aria-hidden="true"> · </span><code>quasiholeFractionalCharge</code><span aria-hidden="true"> · </span><code>quasiparticleAdmissibility</code><span aria-hidden="true"> · </span><code>quasiparticleChargeCalculation</code><span aria-hidden="true"> · </span><code>quasiparticleOppositeCharge</code><span aria-hidden="true"> · </span><code>twoQuasiholeConfiguration</code><span aria-hidden="true"> · </span><code>twoQuasiholeStatisticsSetup</code><span aria-hidden="true"> · </span><code>twoQuasiholePhaseCalculation</code><span aria-hidden="true"> · </span><code>exchangePhase</code><span aria-hidden="true"> · </span><code>statisticsClassificationBridge</code><span aria-hidden="true"> · </span><code>nonintegralFillingInput</code><span aria-hidden="true"> · </span><code>fractionalStatistics</code><span aria-hidden="true"> · </span><code>thirdQuasiholeSetup</code><span aria-hidden="true"> · </span><code>thirdQuasiholeAssessment</code><span aria-hidden="true"> · </span><code>pathDependentExchangeScope</code><span aria-hidden="true"> · </span><code>statisticalPotentialSetup</code><span aria-hidden="true"> · </span><code>statisticalPotentialCalculation</code><span aria-hidden="true"> · </span><code>conventionalStatisticsReformulation</code><span aria-hidden="true"> · </span><code>physicalFluxLocalInputs</code><span aria-hidden="true"> · </span><code>physicalFluxTubeSetup</code><span aria-hidden="true"> · </span><code>physicalFluxTubeCalculation</code><span aria-hidden="true"> · </span><code>arbitraryFluxCharge</code><span aria-hidden="true"> · </span><code>variationalScopeAssessment</code><span aria-hidden="true"> · </span><code>qualifiedPaperScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (33)</h3>
+            <p class="identifier-run"><code>stateSetup</code><span aria-hidden="true"> · </span><code>stateCalculation</code><span aria-hidden="true"> · </span><code>localizedStates</code><span aria-hidden="true"> · </span><code>adiabaticLocalInputs</code><span aria-hidden="true"> · </span><code>adiabaticSetup</code><span aria-hidden="true"> · </span><code>adiabaticCalculation</code><span aria-hidden="true"> · </span><code>adiabaticPhase</code><span aria-hidden="true"> · </span><code>densityCalculation</code><span aria-hidden="true"> · </span><code>quasiholeAdmissibility</code><span aria-hidden="true"> · </span><code>quasiholeChargeCalculation</code><span aria-hidden="true"> · </span><code>quasiholeCharge</code><span aria-hidden="true"> · </span><code>quasiparticleAdmissibility</code><span aria-hidden="true"> · </span><code>quasiparticleChargeCalculation</code><span aria-hidden="true"> · </span><code>quasiparticleCharge</code><span aria-hidden="true"> · </span><code>statisticsLocalInputs</code><span aria-hidden="true"> · </span><code>statisticsSetup</code><span aria-hidden="true"> · </span><code>statisticsCalculation</code><span aria-hidden="true"> · </span><code>exchangePhase</code><span aria-hidden="true"> · </span><code>classificationBridge</code><span aria-hidden="true"> · </span><code>nonintegralFilling</code><span aria-hidden="true"> · </span><code>fractionalStatistics</code><span aria-hidden="true"> · </span><code>thirdParticleSetup</code><span aria-hidden="true"> · </span><code>thirdParticleAssessment</code><span aria-hidden="true"> · </span><code>pathDependentScope</code><span aria-hidden="true"> · </span><code>potentialSetup</code><span aria-hidden="true"> · </span><code>potentialCalculation</code><span aria-hidden="true"> · </span><code>potentialReformulation</code><span aria-hidden="true"> · </span><code>fluxLocalInputs</code><span aria-hidden="true"> · </span><code>fluxSetup</code><span aria-hidden="true"> · </span><code>fluxCalculation</code><span aria-hidden="true"> · </span><code>fluxCharge</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>scopeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (33)</h3>
+            <p class="identifier-run"><code>stateQuantumHallSetup</code><span aria-hidden="true"> · </span><code>supplyQuasiparticleStates</code><span aria-hidden="true"> · </span><code>deriveLocalizedStates</code><span aria-hidden="true"> · </span><code>stateAdiabaticLocalInputs</code><span aria-hidden="true"> · </span><code>deriveAdiabaticSetup</code><span aria-hidden="true"> · </span><code>supplyAdiabaticCalculation</code><span aria-hidden="true"> · </span><code>deriveAdiabaticPhase</code><span aria-hidden="true"> · </span><code>supplyDensityCalculation</code><span aria-hidden="true"> · </span><code>stateQuasiholeAdmissibility</code><span aria-hidden="true"> · </span><code>supplyQuasiholeChargeCalculation</code><span aria-hidden="true"> · </span><code>deriveQuasiholeCharge</code><span aria-hidden="true"> · </span><code>stateQuasiparticleAdmissibility</code><span aria-hidden="true"> · </span><code>supplyQuasiparticleChargeCalculation</code><span aria-hidden="true"> · </span><code>deriveQuasiparticleCharge</code><span aria-hidden="true"> · </span><code>stateStatisticsLocalInputs</code><span aria-hidden="true"> · </span><code>deriveStatisticsSetup</code><span aria-hidden="true"> · </span><code>supplyStatisticsCalculation</code><span aria-hidden="true"> · </span><code>deriveExchangePhase</code><span aria-hidden="true"> · </span><code>stateClassificationBridge</code><span aria-hidden="true"> · </span><code>stateNonintegralFilling</code><span aria-hidden="true"> · </span><code>deriveFractionalStatistics</code><span aria-hidden="true"> · </span><code>stateThirdParticleSetup</code><span aria-hidden="true"> · </span><code>stateThirdParticleAssessment</code><span aria-hidden="true"> · </span><code>derivePathDependentScope</code><span aria-hidden="true"> · </span><code>statePotentialSetup</code><span aria-hidden="true"> · </span><code>supplyPotentialCalculation</code><span aria-hidden="true"> · </span><code>derivePotentialReformulation</code><span aria-hidden="true"> · </span><code>stateFluxLocalInputs</code><span aria-hidden="true"> · </span><code>deriveFluxSetup</code><span aria-hidden="true"> · </span><code>supplyFluxCalculation</code><span aria-hidden="true"> · </span><code>deriveFluxCharge</code><span aria-hidden="true"> · </span><code>stateScopeAssessment</code><span aria-hidden="true"> · </span><code>retainQualifiedScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (8)</h3>
+            <p class="identifier-run"><code>quasiparticleStates</code><span aria-hidden="true"> · </span><code>adiabaticCycle</code><span aria-hidden="true"> · </span><code>quasiholeCharge</code><span aria-hidden="true"> · </span><code>quasiparticleCharge</code><span aria-hidden="true"> · </span><code>fractionalStatistics</code><span aria-hidden="true"> · </span><code>statisticalPotential</code><span aria-hidden="true"> · </span><code>arbitraryFluxTube</code><span aria-hidden="true"> · </span><code>scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (8)</h3>
+            <p class="identifier-run"><code>stateConstruction</code><span aria-hidden="true"> · </span><code>adiabaticPhase</code><span aria-hidden="true"> · </span><code>chargeIdentification</code><span aria-hidden="true"> · </span><code>oppositeChargeIdentification</code><span aria-hidden="true"> · </span><code>exchangeStatistics</code><span aria-hidden="true"> · </span><code>effectivePotentialReformulation</code><span aria-hidden="true"> · </span><code>physicalFluxExtension</code><span aria-hidden="true"> · </span><code>approximationQualification</code></p>
+          </div>
+        </div>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (10)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>quasiparticle_states_route_is_semantically_realized</code>, <code>adiabatic_cycle_route_is_semantically_realized</code>, <code>quasihole_charge_route_is_semantically_realized</code>, <code>quasiparticle_charge_route_is_semantically_realized</code>, <code>fractional_statistics_route_is_semantically_realized</code>, <code>statistical_potential_route_is_semantically_realized</code>, <code>arbitrary_flux_tube_route_is_semantically_realized</code>, <code>scope_route_is_semantically_realized</code>, <code>all_routes_are_semantically_realizable</code></p></div>
+      </section>
+    </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="quasiparticleStates">
+        <h3 data-route-field="identifier"><code>quasiparticleStates</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>stateConstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateQuantumHallSetup</code>, <code>supplyQuasiparticleStates</code>, <code>deriveLocalizedStates</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>localizedStates</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="adiabaticCycle">
+        <h3 data-route-field="identifier"><code>adiabaticCycle</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>adiabaticPhase</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>quasiparticleStates</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateAdiabaticLocalInputs</code>, <code>deriveAdiabaticSetup</code>, <code>supplyAdiabaticCalculation</code>, <code>deriveAdiabaticPhase</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>adiabaticPhase</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="quasiholeCharge">
+        <h3 data-route-field="identifier"><code>quasiholeCharge</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>chargeIdentification</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>adiabaticCycle</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyDensityCalculation</code>, <code>stateQuasiholeAdmissibility</code>, <code>supplyQuasiholeChargeCalculation</code>, <code>deriveQuasiholeCharge</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>quasiholeCharge</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="quasiparticleCharge">
+        <h3 data-route-field="identifier"><code>quasiparticleCharge</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>oppositeChargeIdentification</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>quasiparticleStates</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateQuasiparticleAdmissibility</code>, <code>supplyQuasiparticleChargeCalculation</code>, <code>deriveQuasiparticleCharge</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>quasiparticleCharge</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="fractionalStatistics">
+        <h3 data-route-field="identifier"><code>fractionalStatistics</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exchangeStatistics</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>adiabaticCycle</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateStatisticsLocalInputs</code>, <code>deriveStatisticsSetup</code>, <code>supplyStatisticsCalculation</code>, <code>deriveExchangePhase</code>, <code>stateClassificationBridge</code>, <code>stateNonintegralFilling</code>, <code>deriveFractionalStatistics</code>, <code>stateThirdParticleSetup</code>, <code>stateThirdParticleAssessment</code>, <code>derivePathDependentScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>exchangePhase</code>, <code>fractionalStatistics</code>, <code>pathDependentScope</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="statisticalPotential">
+        <h3 data-route-field="identifier"><code>statisticalPotential</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>effectivePotentialReformulation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>fractionalStatistics</code>, <code>quasiholeCharge</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePotentialSetup</code>, <code>supplyPotentialCalculation</code>, <code>derivePotentialReformulation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>potentialReformulation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="arbitraryFluxTube">
+        <h3 data-route-field="identifier"><code>arbitraryFluxTube</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>physicalFluxExtension</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>quasiholeCharge</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFluxLocalInputs</code>, <code>deriveFluxSetup</code>, <code>supplyFluxCalculation</code>, <code>deriveFluxCharge</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>fluxCharge</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scope">
+        <h3 data-route-field="identifier"><code>scope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>approximationQualification</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScopeAssessment</code>, <code>retainQualifiedScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong>
+      This edition translates proposition-valued Lean content into expository
+      physics prose while preserving route boundaries and epistemic qualifiers.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/ArovasSchriefferWilczek1984.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/ArovasSchriefferWilczek1984/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/ArovasSchriefferWilczek1984/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>
+    ← Return to reading
+  </button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-laughlin-state","label":"Setup: Laughlin state","terms":["Laughlin-state setup","Laughlin ground state","inverse odd-denominator filling"]},
+      {"target":"concept-localized-excitations","label":"Concept: localized trial excitations","terms":["localized trial excitations","localized quasihole and quasiparticle states","trial-state construction"]},
+      {"target":"concept-adiabatic-phase","label":"Concept: adiabatic cycle phase","terms":["adiabatic cycle phase","additional phase","traversal-independent adiabatic phase"]},
+      {"target":"concept-density-phase","label":"Calculation: large-loop density phase","terms":["large-loop density phase","density evaluation","localized density correction"]},
+      {"target":"concept-quasihole-charge","label":"Conclusion: quasihole charge","terms":["quasihole charge sector","quasihole charge magnitude","fractional charge"]},
+      {"target":"concept-quasiparticle-charge","label":"Conclusion: opposite quasiparticle charge","terms":["opposite quasiparticle charge","quasiparticle charge","opposite charge sector"]},
+      {"target":"concept-full-winding","label":"Concept: full winding","terms":["full winding","full-winding phase","two exchanges trace one full winding"]},
+      {"target":"concept-exchange-phase","label":"Concept: exchange phase","terms":["exchange phase","interchange phase","two-quasihole exchange phase"]},
+      {"target":"concept-fractional-statistics","label":"Conclusion: fractional statistics","terms":["fractional statistics","fractional exchange statistics","statistics classification"]},
+      {"target":"concept-path-dependence","label":"Scope: third-particle path dependence","terms":["third-particle path dependence","nearby third quasihole","pair-permutation classification"]},
+      {"target":"concept-statistical-potential","label":"Concept: statistical vector potential","terms":["statistical vector potential","statistical-potential reformulation","nondynamical vector potential"]},
+      {"target":"concept-flux-charge","label":"Extension: arbitrary-flux charge","terms":["arbitrary-flux charge accumulation","physical flux tube","inserted physical flux"]},
+      {"target":"concept-variational-scope","label":"Scope: variational-state qualification","terms":["variational-state qualification","variational mismatch","robustness expectation"]},
+      {"target":"concept-grounding","label":"Concept: theory/model/world grounding","terms":["theory/model/world grounding","shared cycle-phase grounding","shared planar-exchange grounding","shared charge semantics"]},
+      {"target":"eq-filling","label":"Equation 1: filling","terms":["filling ν","positive odd m"]},
+      {"target":"eq-adiabatic-phase","label":"Equation 2: adiabatic phase","terms":["closed slow cycle","dynamical phase"]},
+      {"target":"eq-density-charge","label":"Equation 3: density and charge","terms":["mean enclosed electron number","electromagnetic loop phase"]},
+      {"target":"eq-opposite-charge","label":"Equation 4: opposite charge","terms":["−νe sector","analogous quasiparticle calculation"]},
+      {"target":"eq-exchange-phase","label":"Equation 5: exchange phase","terms":["inside–outside loop comparison","inside-outside comparison","winding phase 2πν"]},
+      {"target":"eq-statistics-classification","label":"Equation 6: statistics classification","terms":["unit filling","nonintegral filling"]},
+      {"target":"eq-statistical-potential","label":"Equation 7: statistical potential","terms":["inverse-separation form","conventional statistics"]},
+      {"target":"eq-flux-charge","label":"Equation 8: flux charge","terms":["charge νeΦ/Φ₀","flux ratio"]},
+      {"target":"eq-variational-scope","label":"Equation 9: variational scope","terms":["exact model Hamiltonian","arbitrary many-body corrections"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of de la Ossa and Quevedo's 1992 non-abelian duality paper.">
+  <title>Duality Symmetries from Non-Abelian Isometries — The Logical Anatomy of de la Ossa–Quevedo 1992</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 037</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · String duality</p>
+      <h1>Duality Symmetries from Non-Abelian Isometries in String Theory</h1>
+      <p class="subtitle">
+        The logical anatomy of the gauged parent path integral, its two local
+        reductions, determinant-induced dilaton correction, explicit dual geometries,
+        and the unresolved global-equivalence problem
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> X. C. de la Ossa and F. Quevedo</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.DeLaOssaQuevedo1992</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">A gauged non-abelian parent path integral with a flatness multiplier locally recovers the original sigma-model action when the multiplier is eliminated and produces a gauge-fixed dual action when the gauge field is eliminated; functional determinants fix the dual measure and leading dilaton shift, while global CFT equivalence remains open</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">7 routes · 29 semantic claims · 4 formal countermodels · local parent-action theorem · one-loop measure correction · leading-order applications · unresolved global completion</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization separates seven routes. An abelian review first
+          records that opposite eliminations of a first-order parent action recover
+          the original and abelian-dual actions. The main non-abelian route chooses
+          a non-abelian isometry group and subgroup, gauges that subgroup, introduces
+          a multiplier imposing non-abelian flatness, and assumes admissible gauge
+          fixing. A deferred construction supplies the parent path integral while
+          retaining the componentwise curvature and selected multiplier-curvature
+          worldsheet integral as literal Lean propositions.
+          Eliminating the multiplier and gauge fixing recovers the original action
+          locally; eliminating the gauge field and gauge fixing produces the dual
+          action and its background formula, with the selected predual action
+          integral retained explicitly. A dependent one-loop route calculates
+          the gauge-field and Faddeev–Popov determinants, the dual measure, and the
+          literal logarithmic dilaton shift, preserving leading conformal invariance. Independent
+          applications of the local construction show that the SO(2) case recovers
+          abelian radius inversion while SO(3)-type duals may lose the original
+          isometry and may have no continuous isometry. Leading-order black-hole
+          calculations produce dual backgrounds that solve the leading string
+          equations but are non-asymptotically flat and nakedly singular; exact
+          all-orders validity is explicitly not established. The global route then
+          records the central caveat. With nontrivial worldsheet sectors, the range
+          of the multiplier, the full duality group, and global CFT equivalence
+          remain unknown. A qualified orbifold relation is recorded without being
+          promoted to equivalence. The complete theorem conjoins these six results
+          without turning a local dual reduction into a global duality theorem.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement, dependency,
+        equation, and epistemic qualifier in this edition is taken only
+        from <code>DeLaOssaQuevedo1992.lean</code>, <code>SourceMap.lean</code>, and
+        <code>Coverage.lean</code>. Equations (3.2), (3.3), (3.10), and (3.15)
+        are rendered from value-level Lean propositions with finite Lie-index
+        sums, actual derivatives, integrals over an explicit selected worldsheet measure, and
+        <code>Real.log</code>. Functional path integration, determinant evaluation,
+        gauge fixing, background formulas, Killing equations, and string-equation
+        checks remain named hypotheses rather than reconstructed calculations.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#parent-action">2 · Parent action</a>
+      <a href="#measure-dilaton">3 · Measure and dilaton</a>
+      <a href="#examples">4 · SO(N) examples</a>
+      <a href="#black-holes">5 · Black-hole duals</a>
+      <a href="#global-caveat">6 · Global caveat</a>
+      <a href="#shared-semantics">7 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The parent action proves two local reductions; every stronger claim requires another route</h2></div>
+        <p class="lead dropcap">
+          The abelian review feeds the non-abelian construction. From that local
+          parent route, three branches depart: one-loop measure correction, explicit
+          SO(N) examples, and the global-equivalence caveat. The black-hole route
+          additionally depends on the measure-and-dilaton result. A final synthesis
+          collects all branches while preserving their local, approximate, and open status.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy"><strong>Abelian first-order review</strong><span>commuting isometries · parent variables · original and radius-dual reductions</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary"><strong>Non-abelian parent path integral</strong><span>gauged subgroup · flatness multiplier · gauge fixing · local original recovery · local dual construction</span></div>
+          <div class="route-independent"><div class="route-columns">
+            <div class="route-node mode"><strong>Measure and dilaton</strong><span>one-loop determinants · dual measure · shifted dilaton · leading conformal invariance</span></div>
+            <div class="route-node mode"><strong>SO(N) examples</strong><span>SO(2) radius inversion · SO(3) dual geometry · possible isometry loss</span></div>
+          </div><div class="route-node extension"><strong>Global caveat</strong><span>worldsheet sectors · unknown multiplier range · orbifold relation · global equivalence and duality group open</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node extension"><strong>Leading-order black-hole applications</strong><span>dual background · leading equations · non-flat asymptotics · naked singularity · no all-orders result</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary"><strong>Complete qualified paper result</strong><span>six substantive route outputs conjoined without epistemic promotion</span></div>
+          <figcaption id="route-caption">Figure 1. The seven source-mapped routes and their direct dependency structure.</figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>Retained qualification</th></tr></thead>
+          <tbody>
+            <tr><td>Abelian parent action to two actions</td><td><span class="status deferred">deferred calculation</span></td><td>A review result used to motivate the non-abelian construction.</td></tr>
+            <tr><td>Non-abelian parent integral to original and dual</td><td><span class="status paper-derivation">paper derivation from deferred reductions</span></td><td>Both recoveries are local and gauge-fixed.</td></tr>
+            <tr><td>Determinants to measure and dilaton</td><td><span class="status approximation">one-loop controlled approximation</span></td><td>Conformal invariance is retained at leading order.</td></tr>
+            <tr><td>SO(N) geometries</td><td><span class="status paper-derivation">deferred explicit calculation</span></td><td>Original non-abelian isometry need not survive dualization.</td></tr>
+            <tr><td>Black-hole duals</td><td><span class="status approximation">leading small-curvature calculation</span></td><td>Exact all-orders solution status is denied.</td></tr>
+            <tr><td>Orbifold and global equivalence</td><td><span class="status open">interpretation + open obligations</span></td><td>An orbifold relation does not establish global CFT equivalence.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="parent-action">
+        <div class="section-head"><span class="section-number">02</span><h2>Opposite eliminations of one gauged parent produce the local original and dual descriptions</h2></div>
+        <p class="lead">
+          In the abelian review, a parent action gauges a commuting subgroup.
+          Eliminating the multiplier recovers the original action, while eliminating
+          the gauge field produces the abelian dual action.
+        </p>
+        <div class="equation" id="eq-abelian-reductions">
+          S<sub>parent</sub><sup>abelian</sup>
+          ⟶<span class="condition">eliminate multiplier</span> S<sub>original</sub>,
+          &nbsp;&nbsp;
+          S<sub>parent</sub><sup>abelian</sup>
+          ⟶<span class="condition">eliminate gauge field</span> S<sub>dual</sub>.
+          <span class="eqno">(1)</span>
+        </div>
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Abelian review theorem</span><span class="status deferred">Lean checked from supplied eliminations</span></div>
+          <p>The abelian setup and first-order calculation establish both reductions.</p>
+          <span class="source-anchor"><code>abelian_first_order_review_recovers_original_and_dual_actions</code> · v2 PDF pp. 4–5</span>
+        </div>
+
+        <p>
+          The non-abelian setup adds a non-abelian isometry group, a gauged subgroup,
+          a multiplier constraining the gauge field to be flat, and admissible gauge
+          fixing. The parent path integral is constructed separately. Its two
+          reductions are then supplied as distinct calculations:
+        </p>
+        <div class="equation" id="eq-nonabelian-reductions">
+          F<sup>α</sup> = ∂Ā<sup>α</sup> − ∂̄A<sup>α</sup> + Σ<sub>βγ</sub>c<sub>βγ</sub><sup>α</sup>A<sup>β</sup>Ā<sup>γ</sup>,
+          <br>
+          S<sub>parent</sub> = S<sub>gauged</sub> + ∫d<sup>2</sup>z Σ<sub>α</sub>λ<sub>α</sub>F<sup>α</sup>,
+          <br>
+          S′ = S − [4πα′]<sup>−1</sup>∫d<sup>2</sup>z Σ<sub>αβ</sub>h̄<sub>α</sub>(f<sup>−1</sup>)<sup>αβ</sup>h<sub>β</sub>.
+          <span class="condition">literal selected formulas (3.2), (3.3), and (3.10); the two functional eliminations remain source contracts</span>
+          <span class="eqno">(2)</span>
+        </div>
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Non-abelian parent-reduction theorem</span><span class="status paper-derivation">local dual reduction</span></div>
+          <p>The setup, parent construction, and two elimination calculations establish the parent integral, local original recovery, dual production, dual-action formula, componentwise curvature, multiplier-curvature action term, and selected predual-action integral.</p>
+          <span class="source-anchor"><code>nonabelian_parent_path_integral_yields_local_original_and_dual_reductions</code> · v2 PDF pp. 5–7</span>
+        </div>
+      </section>
+
+      <section id="measure-dilaton">
+        <div class="section-head"><span class="section-number">03</span><h2>Functional determinants fix the dual measure and the leading dilaton shift</h2></div>
+        <p class="lead">
+          The measure route assumes the established local parent reduction and a
+          valid one-loop regime. Its deferred calculation supplies the gauge-field
+          integration determinant, the Faddeev–Popov determinant, the resulting
+          dual measure, and the dilaton shift.
+        </p>
+        <div class="equation" id="eq-measure-dilaton">
+          det<sub>field</sub> + det<sub>FP</sub>
+          ⇒ dual path-integral measure,
+          <br>
+          Φ′ = Φ − log det f
+          ⇒ leading conformal invariance retained.
+          <span class="condition">equation (3.15) is literal under an explicit positive-determinant domain; determinant evaluation remains deferred</span>
+          <span class="eqno">(3)</span>
+        </div>
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Measure-and-dilaton theorem</span><span class="status approximation">one-loop + deferred calculation</span></div>
+          <p>The two determinants establish the dual measure, shifted dilaton, leading conformal result, and the retained logarithmic shift formula.</p>
+          <span class="source-anchor"><code>determinants_fix_dual_measure_and_leading_dilaton_shift</code> · <code>parent_and_measure_retain_equations_three_two_three_ten_and_fifteen</code> · v2 PDF p. 7</span>
+        </div>
+      </section>
+
+      <section id="examples">
+        <div class="section-head"><span class="section-number">04</span><h2>The abelian limit recovers radius inversion, while non-abelian dualization may erase continuous isometries</h2></div>
+        <p class="lead">
+          The explicit-example route selects a spherical geometry with SO(N)
+          isometry and calculates its gauge-fixed dual. Its SO(2) limit recovers the
+          abelian radius inversion. For the non-abelian examples, the original
+          isometry is lost in the dual geometry, which may have no continuous
+          isometry at all.
+        </p>
+        <div class="equation" id="eq-examples">
+          SO(2) dual: abelian radius inversion recovered;
+          <br>
+          non-abelian SO(N) dual: original isometry may disappear,
+          and continuous dual isometry is not guaranteed.
+          <span class="condition">explicit SO(2) and SO(3) geometry calculations</span>
+          <span class="eqno">(4)</span>
+        </div>
+        <div class="theorem-box">
+          <div class="theorem-title"><span>SO(N) examples theorem</span><span class="status paper-derivation">deferred explicit calculation</span></div>
+          <p>The selected geometry and calculation establish the dual, its abelian limit, original-isometry loss, and possible absence of continuous isometry.</p>
+          <span class="source-anchor"><code>son_examples_recover_abelian_limit_and_allow_isometry_loss</code> · v2 PDF pp. 8–13</span>
+        </div>
+        <p><code>nonabelian_isometry_does_not_force_dual_isometry</code> formalizes the corresponding non-implication.</p>
+      </section>
+
+      <section id="black-holes">
+        <div class="section-head"><span class="section-number">05</span><h2>The black-hole duals solve the leading equations but are not promoted to exact string backgrounds</h2></div>
+        <p class="lead">
+          This route depends on the measure-and-dilaton result. It selects an
+          original background solving the leading string equations in a
+          small-curvature regime. The supplied calculation constructs the dual
+          black-hole geometry and checks the leading equations.
+        </p>
+        <div class="equation" id="eq-black-hole">
+          original leading solution + small-curvature regime
+          <br>
+          ⇒ dual leading-order solution
+          + non-asymptotically-flat behavior
+          + naked singularity,
+          <br>
+          but no exact all-orders solution established.
+          <span class="condition">controlled leading-order application</span>
+          <span class="eqno">(5)</span>
+        </div>
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Black-hole application theorem</span><span class="status approximation">leading order only</span></div>
+          <p>The scoped setup and background calculation establish all four positive properties and the explicit all-orders non-establishment claim.</p>
+          <span class="source-anchor"><code>black_hole_duals_are_leading_order_solutions_with_qualified_scope</code> · v2 PDF pp. 14–16</span>
+        </div>
+        <p><code>leading_string_equations_do_not_establish_exact_all_orders_solution</code> blocks the missing upgrade.</p>
+      </section>
+
+      <section id="global-caveat">
+        <div class="section-head"><span class="section-number">06</span><h2>Nontrivial worldsheet sectors leave the global duality problem open</h2></div>
+        <p class="lead">
+          The global route returns to the local parent reduction and adds nontrivial
+          worldsheet configurations. It then records, rather than solves, the global
+          questions: the multiplier range is unknown, global CFT equivalence is not
+          established, and the full duality group is unknown.
+        </p>
+        <div class="equation" id="eq-global-caveat">
+          local parent-action dual reduction
+          + nontrivial worldsheet sectors
+          <br>
+          ⇏ known multiplier range,
+          global CFT equivalence,
+          or full duality group.
+          <span class="condition">global completion remains an open obligation</span>
+          <span class="eqno">(6)</span>
+        </div>
+        <p>
+          The paper also records that equivalence is not necessary and claims a
+          qualified orbifold relation. That interpretive relation is not converted
+          into a global-equivalence theorem.
+        </p>
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Global-equivalence caveat theorem</span><span class="status open">open + interpretive status retained</span></div>
+          <p>The global setup, three negative knowledge claims, non-necessity assessment, and orbifold claim establish the complete caveat.</p>
+          <span class="source-anchor"><code>nonabelian_global_configurations_leave_equivalence_and_group_open</code> · v2 PDF p. 17</span>
+        </div>
+        <p>
+          <code>local_parent_action_reduction_does_not_establish_global_cft_equivalence</code>
+          and <code>qualified_orbifold_relation_does_not_supply_global_equivalence</code>
+          make both gaps formal.
+        </p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">07</span><h2>The local construction realizes a shared parent-action dual-reduction framework</h2></div>
+        <p class="lead">
+          The shared model contains the original description and system, gauged
+          subgroup, original, parent, and dual actions, gauge field, multiplier, and
+          local non-abelian regime. Its setup retains validity, symmetry action,
+          gauging, flatness, and admissible gauge fixing.
+        </p>
+        <table>
+          <caption class="table-caption">Shared parent-action route</caption>
+          <thead><tr><th>Stage</th><th>Paper-local realization</th></tr></thead>
+          <tbody>
+            <tr><td>Parent setup</td><td>Non-abelian subgroup gauged; multiplier imposes auxiliary-field flatness</td></tr>
+            <tr><td>Original calculation</td><td>Constraint-field elimination recovers the original action</td></tr>
+            <tr><td>Dual calculation</td><td>Auxiliary gauge-field elimination produces the dual action</td></tr>
+            <tr><td>Scope</td><td>Selected local non-abelian regime; no global CFT claim included</td></tr>
+          </tbody>
+        </table>
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Source-sensitive non-abelian reductions</span><span class="status paper-derivation">parent path integral</span></div>
+          <p>The selected subgroup, gauged parent action, non-abelian flatness multiplier, parent path-integral construction, gauge fixing, and two elimination calculations directly realize separate typed reductions to the original and dual actions. The theorem remains local and consumes neither an established shared endpoint nor the paper's unresolved global-equivalence claim.</p>
+          <span class="source-anchor"><code>DeLaOssaQuevedoParentActionDerivationObtains</code> · <code>nonabelian_source_inputs_make_shared_parent_action_route_applicable</code> · <code>nonabelian_source_inputs_realize_both_parent_action_derivational_reductions</code> · author TeX lines 440-535</span>
+        </div>
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Paired-output structural explanation</span><span class="status paper-derivation">non-abelian source retained</span></div>
+          <p>The raw subgroup setup, parent path-integral construction, and elimination calculation explain the paired local phenomenon of recovered original action and produced dual action without consuming an established endpoint or a derivational-reduction wrapper. The typed non-abelian parent-elimination relation first reconstructs the shared route and then yields the stricter source-sensitive explanation. It preserves the local calculation without closing the paper's unresolved global-equivalence question.</p>
+          <span class="source-anchor"><code>nonabelian_source_inputs_realize_structural_parent_action_dual_reduction_explanation</code> · <code>nonabelian_source_derivation_makes_shared_parent_action_route_applicable</code> · <code>nonabelian_source_inputs_realize_source_structural_parent_action_dual_reduction_explanation</code> · author TeX lines 440-535</span>
+        </div>
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Grounded shared parent-action theorem</span><span class="status deduction">semantic transport</span></div>
+          <p>The local non-abelian result establishes the direct conjunction of validity, system description, symmetry action, gauging, flatness, gauge fixing, original recovery, and dual production at one selected model. Checked projections reconstruct the two implication-valued elimination contracts. Grounding separately consumes the non-abelian parent setup, theory use, and world representation, but neither elimination output; only then does every shared claim transfer to the selected theory and background.</p>
+          <span class="source-anchor"><code>nonabelian_route_exhibits_nonvacuous_shared_parent_action_dual_reduction</code> · <code>nonabelian_route_establishes_grounded_shared_parent_action_result</code> · <code>grounded_parent_action_result_transfers_every_shared_claim</code></span>
+        </div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-abelian" data-concept-definition><h3>Abelian review</h3><p>The first-order two-reduction construction for commuting isometries.</p><span class="source-anchor"><code>EstablishedAbelianReview</code></span></article>
+          <article class="concept-entry" id="concept-parent" data-concept-definition><h3>Non-abelian parent action</h3><p>The gauged action containing the auxiliary gauge field, componentwise non-abelian curvature, and the multiplier-curvature worldsheet integral.</p><span class="source-anchor"><code>NonAbelianParentSetup</code> · <code>EquationThreeTwoMultiplierConstraintFormulaAt</code></span></article>
+          <article class="concept-entry" id="concept-original" data-concept-definition><h3>Original recovery</h3><p>The local recovery of the original action by eliminating the multiplier and fixing gauge.</p><span class="source-anchor"><code>integratingOutMultiplierRecoversAt</code></span></article>
+          <article class="concept-entry" id="concept-dual" data-concept-definition><h3>Dual construction</h3><p>The local dual action and background obtained by eliminating the gauge field and fixing gauge, with the selected bar-h/f-inverse/h predual action retained.</p><span class="source-anchor"><code>integratingOutGaugeFieldsProducesAt</code> · <code>EquationThreeTenPredualActionFormulaAt</code></span></article>
+          <article class="concept-entry" id="concept-measure" data-concept-definition><h3>Dual measure</h3><p>The one-loop path-integral measure fixed by field-integration and Faddeev–Popov determinants.</p><span class="source-anchor"><code>MeasureAndDilatonCalculation</code></span></article>
+          <article class="concept-entry" id="concept-dilaton" data-concept-definition><h3>Dilaton shift</h3><p>The determinant-dependent logarithmic correction accompanying the dual action at leading order.</p><span class="source-anchor"><code>dilatonShiftCalculatedAt</code> · <code>EquationThreeFifteenDilatonShiftFormulaAt</code></span></article>
+          <article class="concept-entry" id="concept-isometry" data-concept-definition><h3>Isometry loss</h3><p>The possibility that the dual geometry retains neither the original non-abelian symmetry nor any continuous isometry.</p><span class="source-anchor"><code>dualMayHaveNoContinuousIsometryAt</code></span></article>
+          <article class="concept-entry" id="concept-black-hole" data-concept-definition><h3>Leading black-hole dual</h3><p>A calculated dual satisfying the leading equations while lacking asymptotic flatness and possessing a naked singularity.</p><span class="source-anchor"><code>EstablishedBlackHoleApplications</code></span></article>
+          <article class="concept-entry" id="concept-global" data-concept-definition><h3>Global CFT equivalence</h3><p>The unestablished relation between original and dual descriptions in nontrivial global sectors.</p><span class="source-anchor"><code>EstablishedGlobalEquivalenceCaveat</code></span></article>
+          <article class="concept-entry" id="concept-orbifold" data-concept-definition><h3>Qualified orbifold relation</h3><p>An interpretive claim retained without making it sufficient for global equivalence.</p><span class="source-anchor"><code>orbifoldRelationClaimedAt</code></span></article>
+          <article class="concept-entry" id="concept-complete" data-concept-definition><h3>Complete paper result</h3><p>The conjunction of the abelian, parent, measure, example, black-hole, and global results.</p><span class="source-anchor"><code>CompletePaperResult</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared parent-action reduction</h3><p>The reusable local two-elimination framework instantiated by the non-abelian route, including its direct nonvacuous model-level conjunction.</p><span class="source-anchor"><code>toSharedParentActionDualReductionContext</code> · <code>nonabelian_route_exhibits_nonvacuous_shared_parent_action_dual_reduction</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Route inventory and formal provenance</h2></div>
+        <p>The source map declares seven routes and twenty-two semantic claims. Coverage interprets every atom and certifies every declared route.</p>
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Direct dependencies</th><th>Output</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Abelian review</td><td>—</td><td>Original and abelian-dual reductions</td><td><span class="status deferred">definition + deferred calculation</span></td></tr>
+            <tr><td>Non-abelian parent reduction</td><td>Abelian review</td><td>Local original and dual reductions</td><td><span class="status paper-derivation">deferred construction + derivation</span></td></tr>
+            <tr><td>Measure and dilaton</td><td>Parent reduction</td><td>Dual measure, dilaton shift, leading conformal invariance</td><td><span class="status approximation">one-loop controlled approximation</span></td></tr>
+            <tr><td>SO(N) examples</td><td>Parent reduction</td><td>Radius limit and possible isometry loss</td><td><span class="status paper-derivation">deferred examples</span></td></tr>
+            <tr><td>Black-hole applications</td><td>Measure and dilaton</td><td>Qualified leading-order dual backgrounds</td><td><span class="status approximation">controlled leading order</span></td></tr>
+            <tr><td>Global caveat</td><td>Parent reduction</td><td>Open equivalence, multiplier, group, and orbifold assessment</td><td><span class="status open">open + interpretive</span></td></tr>
+            <tr><td>Complete paper</td><td>All six routes</td><td>Complete conjunction</td><td><span class="status deduction">logical assembly</span></td></tr>
+          </tbody>
+        </table>
+        <details><summary>Abelian route · <code>abelian_review_route_is_semantically_realized</code></summary><div>Certifies setup, supplied reduction calculation, and abelian result.</div></details>
+        <details><summary>Parent route · <code>nonabelian_parent_reduction_route_is_semantically_realized</code></summary><div>Certifies the non-abelian setup, parent integral, both eliminations, and local result.</div></details>
+        <details><summary>Measure route · <code>measure_and_dilaton_route_is_semantically_realized</code></summary><div>Certifies one-loop scope, determinants, measure, dilaton, and leading conformal output.</div></details>
+        <details><summary>Examples route · <code>son_examples_route_is_semantically_realized</code></summary><div>Certifies the SO(N) setup, explicit geometries, abelian limit, and isometry loss.</div></details>
+        <details><summary>Black-hole route · <code>black_hole_applications_route_is_semantically_realized</code></summary><div>Certifies leading scope, calculated dual properties, and non-establishment at all orders.</div></details>
+        <details><summary>Global route · <code>global_equivalence_caveat_route_is_semantically_realized</code></summary><div>Certifies all global unknowns and the qualified orbifold assessment.</div></details>
+        <details><summary>Complete route · <code>complete_paper_route_is_semantically_realized</code></summary><div>Certifies the conjunction of all six substantive results.</div></details>
+
+        <h3>Formal non-implications</h3>
+        <table><thead><tr><th>Available result</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Original non-abelian isometry</td><td>Retained dual isometry</td><td><code>nonabelian_isometry_does_not_force_dual_isometry</code></td></tr>
+          <tr><td>Local parent-action reduction</td><td>Global CFT equivalence</td><td><code>local_parent_action_reduction_does_not_establish_global_cft_equivalence</code></td></tr>
+          <tr><td>Leading string-equation solution</td><td>Exact all-orders solution</td><td><code>leading_string_equations_do_not_establish_exact_all_orders_solution</code></td></tr>
+          <tr><td>Qualified orbifold relation</td><td>Global equivalence</td><td><code>qualified_orbifold_relation_does_not_supply_global_equivalence</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Inherited status</h3><p><code>route_semantic_realization_is_exhaustive</code> covers all seven routes. Source-map audits prove that the black-hole result retains controlled-approximation status and that the global result retains both open-obligation and interpretive status.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>X. C. de la Ossa and F. Quevedo, <em>Duality Symmetries from Non-Abelian Isometries in String Theory</em>, hep-th/9210021v2. All page locators above refer to the original-author v2 PDF and are stored in <code>SourceMap.lean</code>.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (37)</h3>
+            <p class="identifier-run"><code>abelian_first_order_review_recovers_original_and_dual_actions</code><span aria-hidden="true"> · </span><code>nonabelian_parent_path_integral_yields_local_original_and_dual_reductions</code><span aria-hidden="true"> · </span><code>abelian_review_and_local_data_establish_nonabelian_parent_setup</code><span aria-hidden="true"> · </span><code>parent_construction_applies_to_selected_nonabelian_setup</code><span aria-hidden="true"> · </span><code>parent_calculation_recovers_original_action</code><span aria-hidden="true"> · </span><code>parent_calculation_constructs_dual_action</code><span aria-hidden="true"> · </span><code>selected_parent_outputs_establish_local_dual_reduction</code><span aria-hidden="true"> · </span><code>determinants_fix_dual_measure_and_leading_dilaton_shift</code><span aria-hidden="true"> · </span><code>parent_and_measure_retain_equations_three_two_three_ten_and_fifteen</code><span aria-hidden="true"> · </span><code>parent_result_and_local_measure_data_establish_measure_setup</code><span aria-hidden="true"> · </span><code>son_examples_recover_abelian_limit_and_allow_isometry_loss</code><span aria-hidden="true"> · </span><code>parent_result_and_local_example_data_establish_example_setup</code><span aria-hidden="true"> · </span><code>black_hole_duals_are_leading_order_solutions_with_qualified_scope</code><span aria-hidden="true"> · </span><code>measure_result_and_local_black_hole_data_establish_application_setup</code><span aria-hidden="true"> · </span><code>nonabelian_global_configurations_leave_equivalence_and_group_open</code><span aria-hidden="true"> · </span><code>parent_result_and_local_global_data_establish_global_setup</code><span aria-hidden="true"> · </span><code>selected_open_inputs_establish_global_open_problems</code><span aria-hidden="true"> · </span><code>selected_orbifold_inputs_establish_orbifold_assessment</code><span aria-hidden="true"> · </span><code>selected_global_outputs_establish_equivalence_caveat</code><span aria-hidden="true"> · </span><code>paper_conclusions_from_distinct_routes</code><span aria-hidden="true"> · </span><code>shared_parent_action_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>nonabelian_source_inputs_make_shared_parent_action_route_applicable</code><span aria-hidden="true"> · </span><code>nonabelian_source_inputs_realize_both_parent_action_derivational_reductions</code><span aria-hidden="true"> · </span><code>nonabelian_source_inputs_realize_structural_parent_action_dual_reduction_explanation</code><span aria-hidden="true"> · </span><code>nonabelian_source_derivation_makes_shared_parent_action_route_applicable</code><span aria-hidden="true"> · </span><code>nonabelian_source_inputs_realize_source_structural_parent_action_dual_reduction_explanation</code><span aria-hidden="true"> · </span><code>nonabelian_inputs_make_shared_parent_action_route_applicable</code><span aria-hidden="true"> · </span><code>nonabelian_route_realizes_shared_parent_action_dual_reduction</code><span aria-hidden="true"> · </span><code>nonabelian_parent_action_realizes_both_derivational_reductions</code><span aria-hidden="true"> · </span><code>nonabelian_route_exhibits_nonvacuous_shared_parent_action_dual_reduction</code><span aria-hidden="true"> · </span><code>parent_action_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>nonabelian_route_establishes_grounded_shared_parent_action_result</code><span aria-hidden="true"> · </span><code>grounded_parent_action_result_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>nonabelian_isometry_does_not_force_dual_isometry</code><span aria-hidden="true"> · </span><code>local_parent_action_reduction_does_not_establish_global_cft_equivalence</code><span aria-hidden="true"> · </span><code>leading_string_equations_do_not_establish_exact_all_orders_solution</code><span aria-hidden="true"> · </span><code>qualified_orbifold_relation_does_not_supply_global_equivalence</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (9)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>abelian_review_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>nonabelian_parent_reduction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>measure_and_dilaton_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>son_examples_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>black_hole_applications_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>global_equivalence_caveat_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_paper_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (12)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>local_setups_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>calculation_and_scope_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>parent_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>application_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>global_and_complete_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>black_hole_result_retains_controlled_approximation</code><span aria-hidden="true"> · </span><code>global_result_retains_open_and_interpretive_status</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (29)</h3>
+            <p class="identifier-run"><code>abelianSetup</code><span aria-hidden="true"> · </span><code>abelianCalculation</code><span aria-hidden="true"> · </span><code>abelianResult</code><span aria-hidden="true"> · </span><code>nonAbelianLocalSetup</code><span aria-hidden="true"> · </span><code>nonAbelianSetup</code><span aria-hidden="true"> · </span><code>parentConstruction</code><span aria-hidden="true"> · </span><code>parentPathIntegral</code><span aria-hidden="true"> · </span><code>parentCalculation</code><span aria-hidden="true"> · </span><code>originalRecovery</code><span aria-hidden="true"> · </span><code>dualConstruction</code><span aria-hidden="true"> · </span><code>nonAbelianResult</code><span aria-hidden="true"> · </span><code>measureLocalSetup</code><span aria-hidden="true"> · </span><code>measureSetup</code><span aria-hidden="true"> · </span><code>determinantCalculation</code><span aria-hidden="true"> · </span><code>measureResult</code><span aria-hidden="true"> · </span><code>exampleLocalSetup</code><span aria-hidden="true"> · </span><code>exampleSetup</code><span aria-hidden="true"> · </span><code>exampleCalculation</code><span aria-hidden="true"> · </span><code>exampleResult</code><span aria-hidden="true"> · </span><code>blackHoleLocalSetup</code><span aria-hidden="true"> · </span><code>blackHoleSetup</code><span aria-hidden="true"> · </span><code>blackHoleCalculation</code><span aria-hidden="true"> · </span><code>blackHoleResult</code><span aria-hidden="true"> · </span><code>globalLocalSetup</code><span aria-hidden="true"> · </span><code>globalSetup</code><span aria-hidden="true"> · </span><code>globalOpen</code><span aria-hidden="true"> · </span><code>orbifoldAssessment</code><span aria-hidden="true"> · </span><code>globalResult</code><span aria-hidden="true"> · </span><code>completePaperResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (29)</h3>
+            <p class="identifier-run"><code>abelianSetup</code><span aria-hidden="true"> · </span><code>abelianCalculation</code><span aria-hidden="true"> · </span><code>abelianResult</code><span aria-hidden="true"> · </span><code>nonAbelianLocalSetup</code><span aria-hidden="true"> · </span><code>nonAbelianSetup</code><span aria-hidden="true"> · </span><code>parentConstruction</code><span aria-hidden="true"> · </span><code>parentPathIntegral</code><span aria-hidden="true"> · </span><code>parentCalculation</code><span aria-hidden="true"> · </span><code>originalRecovery</code><span aria-hidden="true"> · </span><code>dualConstruction</code><span aria-hidden="true"> · </span><code>nonAbelianResult</code><span aria-hidden="true"> · </span><code>measureLocalSetup</code><span aria-hidden="true"> · </span><code>measureSetup</code><span aria-hidden="true"> · </span><code>determinantCalculation</code><span aria-hidden="true"> · </span><code>measureResult</code><span aria-hidden="true"> · </span><code>exampleLocalSetup</code><span aria-hidden="true"> · </span><code>exampleSetup</code><span aria-hidden="true"> · </span><code>exampleCalculation</code><span aria-hidden="true"> · </span><code>exampleResult</code><span aria-hidden="true"> · </span><code>blackHoleLocalSetup</code><span aria-hidden="true"> · </span><code>blackHoleSetup</code><span aria-hidden="true"> · </span><code>blackHoleCalculation</code><span aria-hidden="true"> · </span><code>blackHoleResult</code><span aria-hidden="true"> · </span><code>globalLocalSetup</code><span aria-hidden="true"> · </span><code>globalSetup</code><span aria-hidden="true"> · </span><code>globalOpen</code><span aria-hidden="true"> · </span><code>orbifoldAssessment</code><span aria-hidden="true"> · </span><code>globalResult</code><span aria-hidden="true"> · </span><code>completePaperResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (29)</h3>
+            <p class="identifier-run"><code>stateAbelianSetup</code><span aria-hidden="true"> · </span><code>calculateAbelianReduction</code><span aria-hidden="true"> · </span><code>deriveAbelianResult</code><span aria-hidden="true"> · </span><code>stateNonAbelianLocalSetup</code><span aria-hidden="true"> · </span><code>stateNonAbelianSetup</code><span aria-hidden="true"> · </span><code>supplyParentConstruction</code><span aria-hidden="true"> · </span><code>constructParentPathIntegral</code><span aria-hidden="true"> · </span><code>supplyParentCalculation</code><span aria-hidden="true"> · </span><code>recoverOriginal</code><span aria-hidden="true"> · </span><code>constructDual</code><span aria-hidden="true"> · </span><code>deriveNonAbelianResult</code><span aria-hidden="true"> · </span><code>stateMeasureLocalSetup</code><span aria-hidden="true"> · </span><code>stateMeasureSetup</code><span aria-hidden="true"> · </span><code>calculateDeterminants</code><span aria-hidden="true"> · </span><code>deriveMeasureResult</code><span aria-hidden="true"> · </span><code>stateExampleLocalSetup</code><span aria-hidden="true"> · </span><code>stateExampleSetup</code><span aria-hidden="true"> · </span><code>calculateExamples</code><span aria-hidden="true"> · </span><code>deriveExampleResult</code><span aria-hidden="true"> · </span><code>stateBlackHoleLocalSetup</code><span aria-hidden="true"> · </span><code>stateBlackHoleSetup</code><span aria-hidden="true"> · </span><code>calculateBlackHoleDuals</code><span aria-hidden="true"> · </span><code>deriveBlackHoleResult</code><span aria-hidden="true"> · </span><code>stateGlobalLocalSetup</code><span aria-hidden="true"> · </span><code>stateGlobalSetup</code><span aria-hidden="true"> · </span><code>recordGlobalOpenProblem</code><span aria-hidden="true"> · </span><code>assessOrbifoldRelation</code><span aria-hidden="true"> · </span><code>deriveGlobalResult</code><span aria-hidden="true"> · </span><code>assembleCompletePaper</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (7)</h3>
+            <p class="identifier-run"><code>abelianReview</code><span aria-hidden="true"> · </span><code>nonAbelianParentReduction</code><span aria-hidden="true"> · </span><code>measureAndDilaton</code><span aria-hidden="true"> · </span><code>soNExamples</code><span aria-hidden="true"> · </span><code>blackHoleApplications</code><span aria-hidden="true"> · </span><code>globalEquivalenceCaveat</code><span aria-hidden="true"> · </span><code>completePaper</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (7)</h3>
+            <p class="identifier-run"><code>abelianFirstOrderReview</code><span aria-hidden="true"> · </span><code>nonAbelianParentPathIntegral</code><span aria-hidden="true"> · </span><code>determinantAndDilatonCorrection</code><span aria-hidden="true"> · </span><code>explicitSymmetryExamples</code><span aria-hidden="true"> · </span><code>leadingOrderBlackHoleDuals</code><span aria-hidden="true"> · </span><code>unresolvedGlobalEquivalence</code><span aria-hidden="true"> · </span><code>completeAssessment</code></p>
+          </div>
+        </div>
+      </details>
+          <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="abelianReview">
+        <h3 data-route-field="identifier"><code>abelianReview</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>abelianFirstOrderReview</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateAbelianSetup</code>, <code>calculateAbelianReduction</code>, <code>deriveAbelianResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>abelianResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="nonAbelianParentReduction">
+        <h3 data-route-field="identifier"><code>nonAbelianParentReduction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>nonAbelianParentPathIntegral</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>abelianReview</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateNonAbelianLocalSetup</code>, <code>stateNonAbelianSetup</code>, <code>supplyParentConstruction</code>, <code>constructParentPathIntegral</code>, <code>supplyParentCalculation</code>, <code>recoverOriginal</code>, <code>constructDual</code>, <code>deriveNonAbelianResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>nonAbelianResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="measureAndDilaton">
+        <h3 data-route-field="identifier"><code>measureAndDilaton</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>determinantAndDilatonCorrection</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>nonAbelianParentReduction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMeasureLocalSetup</code>, <code>stateMeasureSetup</code>, <code>calculateDeterminants</code>, <code>deriveMeasureResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>measureResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="soNExamples">
+        <h3 data-route-field="identifier"><code>soNExamples</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>explicitSymmetryExamples</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>nonAbelianParentReduction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateExampleLocalSetup</code>, <code>stateExampleSetup</code>, <code>calculateExamples</code>, <code>deriveExampleResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>exampleResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="blackHoleApplications">
+        <h3 data-route-field="identifier"><code>blackHoleApplications</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>leadingOrderBlackHoleDuals</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>measureAndDilaton</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateBlackHoleLocalSetup</code>, <code>stateBlackHoleSetup</code>, <code>calculateBlackHoleDuals</code>, <code>deriveBlackHoleResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>blackHoleResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="globalEquivalenceCaveat">
+        <h3 data-route-field="identifier"><code>globalEquivalenceCaveat</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>unresolvedGlobalEquivalence</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>nonAbelianParentReduction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateGlobalLocalSetup</code>, <code>stateGlobalSetup</code>, <code>recordGlobalOpenProblem</code>, <code>assessOrbifoldRelation</code>, <code>deriveGlobalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>globalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completePaper">
+        <h3 data-route-field="identifier"><code>completePaper</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completeAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>abelianReview</code>, <code>nonAbelianParentReduction</code>, <code>measureAndDilaton</code>, <code>soNExamples</code>, <code>blackHoleApplications</code>, <code>globalEquivalenceCaveat</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompletePaper</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completePaperResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into expository physics prose while preserving route boundaries and epistemic qualifiers.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/DeLaOssaQuevedo1992.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/DeLaOssaQuevedo1992/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/DeLaOssaQuevedo1992/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-abelian","label":"Route: abelian review","terms":["abelian review","abelian first-order review","commuting isometries"]},
+      {"target":"concept-parent","label":"Construction: non-abelian parent","terms":["non-abelian parent action","parent path integral","gauged parent path integral"]},
+      {"target":"concept-original","label":"Reduction: original action","terms":["original recovery","recovers the original action","local original recovery"]},
+      {"target":"concept-dual","label":"Reduction: dual action","terms":["dual construction","produces the dual action","local dual construction"]},
+      {"target":"concept-measure","label":"Calculation: dual measure","terms":["dual measure","path-integral measure","Faddeev–Popov determinants"]},
+      {"target":"concept-dilaton","label":"Correction: dilaton shift","terms":["dilaton shift","shifted dilaton","leading conformal invariance"]},
+      {"target":"concept-isometry","label":"Result: isometry loss","terms":["isometry loss","original isometry is lost","may have no continuous isometry"]},
+      {"target":"concept-black-hole","label":"Application: black-hole dual","terms":["black-hole duals","dual black-hole geometry","leading-order black-hole applications"]},
+      {"target":"concept-global","label":"Open problem: global equivalence","terms":["global CFT equivalence","global-equivalence problem","global completion"]},
+      {"target":"concept-orbifold","label":"Assessment: orbifold relation","terms":["qualified orbifold relation","orbifold relation"]},
+      {"target":"concept-complete","label":"Synthesis: complete paper result","terms":["complete paper result","complete qualified paper result"]},
+      {"target":"concept-shared","label":"Framework: parent-action reduction","terms":["shared parent-action reduction","shared parent-action dual-reduction framework","shared two-reduction model"]},
+      {"target":"eq-abelian-reductions","label":"Equation 1: abelian reductions","terms":["opposite eliminations","abelian dual action"]},
+      {"target":"eq-nonabelian-reductions","label":"Equation 2: non-abelian reductions","terms":["eliminating the multiplier","eliminating the gauge field"]},
+      {"target":"eq-measure-dilaton","label":"Equation 3: measure and dilaton","terms":["gauge-field integration determinant","one-loop determinants"]},
+      {"target":"eq-examples","label":"Equation 4: SO(N) examples","terms":["abelian radius inversion","SO(3)-type duals"]},
+      {"target":"eq-black-hole","label":"Equation 5: black-hole scope","terms":["non-asymptotically flat","naked singularity"]},
+      {"target":"eq-global-caveat","label":"Equation 6: global caveat","terms":["multiplier range is unknown","full duality group"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

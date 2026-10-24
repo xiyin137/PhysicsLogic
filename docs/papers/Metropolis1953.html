@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of the 1953 Metropolis Monte Carlo paper.">
+  <title>Equation of State Calculations by Fast Computing Machines — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 115</span></div>
+      <p class="kicker">Formal reconstruction · rapid-falloff minimum-image finite periodic cell, canonical configuration target, rejection of naive weighted sampling, positive-width periodic local proposals, successive finite-probability move attempts, energy-based acceptance, rejected-state counting, detailed balance, accessibility, asymptotic equilibration, rigid-sphere overlap rejection, exact virial/contact-density equations (7)-(10), finite MANIAC evidence, and convergence/finite-size scope</p>
+      <h1>Equation of State Calculations by Fast Computing Machines</h1>
+      <p class="subtitle">The modified Monte Carlo argument from canonical target to finite rigid-sphere evidence—without turning asymptotic sampling into molecular dynamics or a thermodynamic-limit theorem</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> N. Metropolis, A. W. Rosenbluth, M. N. Rosenbluth, A. H. Teller, and E. Teller</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Metropolis1953</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">A finite periodic classical particle cell with spherical two-body interactions and rapidly falling potential uses the minimum periodic image contribution, represents the selected one-phase substance, and reduces surface effects. For velocity-independent forces, the canonical average reduces to a Boltzmann-weighted configuration integral. Uniform configuration sampling followed by weighting is impractical in dense systems, motivating a positive-width symmetric one-particle displacement update with periodic wraparound, successive particle attempts, finite-probability allowed moves, and an explicit selected-update/proposal link: the disjoint conditions DeltaE &lt; 0 and 0 &lt; DeltaE trigger downhill acceptance and uphill acceptance with probability exp(-DeltaE/kT), rejected moves retain the old configuration, and every attempt counts as a sample. The supplied forward/reverse flux calculation establishes detailed balance, while a separate repeated-local-move argument consumes the finite periodic model and complete move protocol to supply configuration accessibility. Together with an equilibration calculation and ensemble interpretation, these yield asymptotic canonical sampling. For rigid spheres the rule becomes acceptance of nonoverlapping moves and rejection of overlaps. The pressure route retains the selected real-valued Clausius virial, mean-contact-force, internal-virial, and pressure equations (7)-(10), rather than only a named virial bridge; finite runs with discarded transients, radial-distribution extrapolation, model comparisons, and roughly three-percent statistical error provide qualified equation-of-state evidence. No finite convergence rate, physical-dynamics interpretation, exact thermodynamic-limit equation of state, or finite-size systematic control is established.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">8 routes · 30 semantic claims · 30 sourced steps · 1 finite-periodic root · 1 canonical-reduction route · 1 algorithm-construction route · 1 asymptotic-equilibration route · 1 rigid-sphere specialization · 1 virial route with retained source formulas · 1 finite numerical-evidence route · 1 scope route · 1 grounded shared equilibrium-sampling model · 20 formal countermodels · 5 dependency audits · 6 status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal reconstruction begins by identifying the finite periodic one-phase model, retaining the rapid-falloff condition that licenses its minimum-image interaction reduction, and then selecting its canonical configuration-space target. It distinguishes the failure of naive uniform sampling from the construction of the modified update.</p>
+        <p>A symmetric proposal is not enough for equilibrium sampling. The normalized canonical weights, equal positive proposal probabilities, acceptance-weighted uphill transition, and unsuppressed downhill transition yield the actual positive population-flux equation <code>p_r T_rs = p_s T_sr</code>; counting rejected attempts is necessary for that equality. Configuration-space accessibility is a second premise, and its paper-local calculation retains the finite periodic cell, positive proposal width, periodic wraparound, successive particle attempts, finite move probability, and the selected update's implementation of the proposal. A further asymptotic equilibration calculation and a canonical-ensemble interpretation are required before the update is said to sample equilibrium.</p>
+        <p>Rigid-sphere overlap rejection and the retained equations (7)-(10) support the reported finite pressure curve: the Clausius identity, average contact force, negative internal virial, and pressure equation stay visible as one source-formula conjunction. The complete conclusion keeps its qualifications: asymptotic convergence has no specified finite rate, sampling alone does not determine physical dynamics, statistical error does not control finite-size systematics, and a one-phase periodic cell does not represent a two-phase system.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement below comes only from <code>Metropolis1953.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Multidimensional integrals, the naive close-packing argument, balance fluxes, finite-cell accessibility, convergence, contact extrapolation, and numerical runs remain named proposition-valued inputs. Their implication-valued calculation and interpretation contracts are supplied independently, then result steps apply them to the selected setups and certified predecessor outputs. The virial branch is more explicit: <code>RigidSphereVirialFormulaReadout</code> stores selected real values and <code>SourceFormulaAt</code> conjoins the physical domain with equations (7)-(10). Dependent routes recover the finite-model, canonical-target, update, sampling, rigid-sphere, virial-formula, virial-result, and finite-evidence propositions from certified predecessor outputs before using them. The accept/reject step likewise computes the proposed real-valued energy difference, keeps downhill and uphill as conditional branches, and uses <code>uphillBoltzmannProbabilityFormulaAt</code> to equate the uphill acceptance probability with exp(-DeltaE/kT).</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#model-target">2 · Model and target</a><a href="#modified-update">3 · Modified update</a><a href="#equilibration">4 · Equilibration</a><a href="#rigid-spheres">5 · Rigid spheres</a><a href="#numerical-evidence">6 · Finite evidence</a><a href="#scope">7 · Scope</a><a href="#shared-semantics">8 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The algorithmic proof and the rigid-sphere equation-of-state calculation branch after the update</h2></div>
+        <p class="lead dropcap">The route graph begins with the finite periodic model and canonical target, then constructs the modified update. The naive close-packing argument is a separate calculation whose output is the impracticality assessment. One branch proves asymptotic canonical sampling from balance, accessibility, equilibration, and interpretation. Another specializes the certified update to rigid spheres and imports a virial pressure calculation. The finite numerical route consumes both certified branches. A final independent scope assessment is conjoined with the extracted sampling and numerical-evidence outputs.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>Finite periodic one-phase model</strong><span>classical particles · spherical two-body forces · rapid falloff · minimum periodic image · periodic replicas · reduced surface effects</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ velocity-independent canonical reduction</div>
+          <div class="route-node entropy"><strong>Configuration-space target</strong><span>momentum integrals separate · Boltzmann-weighted canonical average</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ naive method rejected; modified update constructed</div>
+          <div class="route-node mode"><strong>Positive-window periodic local update</strong><span>successive finite-probability attempts · selected update implements proposal · DeltaE-sign branches · exp(-DeltaE/kT) uphill probability · rejected state retained</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ two branches</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node extension"><strong>Canonical equilibration</strong><span>detailed balance + accessibility + asymptotic convergence + ensemble interpretation</span></div></div>
+            <div class="route-branch"><div class="route-node primary"><strong>Rigid-sphere pressure</strong><span>overlap rejection · contact density · equations (7)-(10) retained</span></div></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ branches reunite</div>
+          <div class="route-node warning"><strong>Finite equation-of-state evidence and scope</strong><span>finite cycles · contact extrapolation · statistical error · no finite-rate or thermodynamic-limit upgrade</span></div>
+          <figcaption id="route-caption">Figure 1. Eight routes. The declared main conclusion is the qualified conjunction of canonical sampling, finite numerical evidence, and four negative scope statements.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Finite periodic cell to substance</td><td><span class="status paper-derivation">one-phase idealization</span></td><td>Minimum-image reduction requires rapid potential falloff; the cell does not represent a two-phase system.</td></tr>
+          <tr><td>Canonical average to configuration integral</td><td><span class="status paper-derivation">canonical reduction</span></td><td>Velocity-independent forces are explicit.</td></tr>
+          <tr><td>Symmetric proposal to canonical balance</td><td><span class="status paper-derivation">acceptance-flux calculation</span></td><td>Symmetry alone is insufficient.</td></tr>
+          <tr><td>Balance to equilibrium sampling</td><td><span class="status principle">balance plus accessibility and convergence</span></td><td>Accessibility separately consumes the finite periodic model and complete move protocol.</td></tr>
+          <tr><td>Asymptotic sampling to finite run</td><td><span class="status open">rate unspecified</span></td><td>No finite convergence rate or selected-run convergence is established.</td></tr>
+          <tr><td>Contact density to pressure</td><td><span class="status imported">virial calculation with source formulas</span></td><td>The imported physical calculation now retains equations (7)-(10) as selected real-valued propositions.</td></tr>
+          <tr><td>Finite pressure curve to equation of state</td><td><span class="status approximation">controlled finite evidence</span></td><td>No exact thermodynamic limit or finite-size control follows.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="model-target">
+        <div class="section-head"><span class="section-number">02</span><h2>A periodic finite cell represents one phase and reduces the canonical target to configurations</h2></div>
+        <p class="lead">The selected description assumes classical statistics, finitely many particles, spherical two-body interactions, and a potential that falls off rapidly with distance. Periodic replicas reduce surface effects and model a selected one-phase substance; the rapid falloff separately licenses keeping only the minimum periodic image contribution.</p>
+
+        <div class="equation" id="eq-finite-cell">
+          finite classical particle cell
+          + spherical two-body interactions
+          + rapidly falling potential
+          + periodic replicas
+          <br>
+          ⇒ reduced surface effects, minimum-image sufficiency,
+          and representation of the selected one-phase substance.
+          <span class="condition"><code>FinitePeriodicModelResult</code>; journal p. 1087</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>Periodic replication alone does not perform that energy reduction:
+          <code>periodic_replica_construction_does_not_supply_minimum_image_reduction</code>
+          gives a direct countermodel. The checked retention theorem
+          <code>finite_periodic_model_retains_minimum_image_scope</code>
+          keeps the minimum-image conclusion in the finite model consumed by
+          downstream routes.</p>
+
+        <p>For velocity-independent forces, the momentum variables separate from the canonical average. The desired observable is therefore represented by a Boltzmann-weighted configuration-space integral.</p>
+
+        <div class="equation conclusion" id="eq-canonical-target">
+          canonical equilibrium target
+          + velocity-independent forces
+          <br>
+          ⇒ momentum integrals separate
+          and the observable average reduces to configuration space.
+          <span class="condition"><code>CanonicalTargetResult</code>; Eq. (2)</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>Uniformly choosing configurations and applying Boltzmann weights afterward is assessed separately. Near close packing, most uniformly drawn configurations have negligible weight, making the naive scheme impractical.</p>
+      </section>
+
+      <section id="modified-update">
+        <div class="section-head"><span class="section-number">03</span><h2>The modified update samples locally and counts rejected states</h2></div>
+        <p class="lead">A selected particle is displaced by a positive-width symmetric local proposal with periodic wraparound. The selected update implements that proposal, attempts particles successively, and gives each allowed local move finite probability. The acceptance calculation computes the proposed energy difference and keeps the lowering and raising cases as disjoint conditional branches; the counting rule preserves the old configuration after rejection.</p>
+
+        <div class="equation conclusion" id="eq-acceptance-rule">
+          DeltaE &lt; 0: accept;
+          <br>
+          0 &lt; DeltaE: accept with probability exp(-DeltaE/kT), with kT &gt; 0;
+          <br>
+          rejection: retain the old configuration;
+          &nbsp; every attempted move counts as the next sample.
+          <span class="condition"><code>MetropolisUpdateResult</code>; Eqs. (3)–(4)</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>The two energy branches are not simultaneous facts about one proposal. <code>downhill_and_uphill_energy_branches_are_disjoint</code> proves their incompatibility, while <code>uphill_boltzmann_formula_gives_probability_strictly_between_zero_and_one</code> derives the expected probability range from positive DeltaE and positive kT. The proposal protocol and the last two clauses are part of the mathematical update, not bookkeeping trivia: rejected configurations contribute the required residence time in high-probability regions.</p>
+      </section>
+
+      <section id="equilibration">
+        <div class="section-head"><span class="section-number">04</span><h2>Pairwise balance and configuration accessibility are independent premises</h2></div>
+        <p class="lead">Equations (5)–(6) compare actual positive forward and reverse ensemble fluxes. For admissible configurations connected by equal proposal probabilities, the normalized equation-(2) canonical weights combine with <code>T_rs = P_rs exp(-ΔE/kT)</code> and <code>T_sr = P_sr</code> to give <code>p_r T_rs = p_s T_sr</code>. A separate calculation argues that repeated finite-probability local displacements, using the positive window, periodic wraparound, and successive attempts inside the certified finite periodic cell, can reach every configuration.</p>
+
+        <div class="equation" id="eq-balance-accessibility">
+          p_r &gt; 0, p_s &gt; 0, P_rs = P_sr &gt; 0,
+          <br>
+          T_rs = P_rs exp(-DeltaE/kT), T_sr = P_sr,
+          <br>
+          ⇒ p_r T_rs = p_s T_sr,
+          <br>
+          finite-periodic repeated local moves ⇒ configuration-space accessibility.
+          <span class="condition"><code>PairwiseBalanceResult</code>; journal p. 1089</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p><code>canonical_equation_two_and_transition_formulas_balance_population_flux</code> derives this equation from the actual Boltzmann factors, while <code>established_metropolis_balance_retains_population_flux_equation</code> and <code>canonical_sampling_retains_population_flux_equation</code> preserve it through the complete route. Neither balance nor accessibility contains the other. The formal countermodels show that proposal symmetry need not imply detailed balance, that discarding rejected attempts or using noncanonical populations destroys the directional equality, that detailed balance need not imply accessibility, and that a bare local proposal does not supply positive width, periodic wraparound, finite move probability, or successive particle attempts.</p>
+
+        <p>An additional equilibration calculation turns balance plus accessibility into approach to the canonical distribution. The ensemble interpretation then says that this limiting distribution is canonical equilibrium sampling.</p>
+
+        <div class="equation conclusion" id="eq-canonical-sampling">
+          canonical target
+          + detailed balance
+          + accessibility
+          + asymptotic equilibration
+          + ensemble interpretation
+          <br>
+          ⇒ repeated updates produce the canonical ensemble
+          while retaining p_r T_rs = p_s T_sr.
+          <span class="condition"><code>CanonicalSamplingResult</code>; journal p. 1089</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>This is an asymptotic sampling result. It supplies neither a finite rate nor physical molecular dynamics.</p>
+        <p><code>FiniteMetropolisRun</code> replaces assigned bias values with an actual finite accept/reject process. Energies 0 and log(3) at kT=1 have canonical probabilities 3/4 and 1/4. The symmetric proposal q gives uphill transition q/3, downhill transition q, and a diagonal term that counts rejected attempts. <code>actual_metropolis_branches_retain_rejected_attempts</code> and <code>target_is_the_actual_boltzmann_distribution</code> check these relations.</p>
+        <div class="equation">
+          mu<sub>n</sub>(i) = pi(i) + (1-4q/3)<sup>n</sup>[mu<sub>0</sub>(i)-pi(i)],
+          &nbsp; mu<sub>n</sub>(i) &rarr; pi(i).
+          <span class="condition">The actual finite-state kernel; positive q at most 3/4.</span>
+        </div>
+        <p><code>the_actual_sampling_distribution_converges</code> proves the limit, while <code>no_fixed_run_length_uniformly_removes_the_actual_bias</code> chooses q=3/[8(n+1)] and proves bias at least 1/8 at the prescribed length n. Every transition remains positive. The 64-attempt fidelity boundary therefore fails tolerance 1/100 using the computed distribution, not independently assigned errors. This is a finite mechanism diagnostic for the report's pp. 7-8 argument, not the historical rigid-disk run.</p>
+      </section>
+
+      <section id="rigid-spheres">
+        <div class="section-head"><span class="section-number">05</span><h2>Hard-core energy turns the general rule into overlap rejection</h2></div>
+        <p class="lead">For rigid spheres, a proposed energy change is zero or infinite. The acceptance game therefore simplifies completely.</p>
+
+        <div class="equation conclusion" id="eq-rigid-update">
+          nonoverlapping rigid-sphere proposal ⇒ accept,
+          <br>
+          overlapping rigid-sphere proposal ⇒ reject.
+          <span class="condition"><code>RigidSphereUpdateResult</code>; journal p. 1089</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>The pressure route then applies the virial theorem and estimates the surface contact density. The imported physical step is not represented merely by the words “virial pressure”: its selected values retain the displayed Clausius, contact-force, internal-virial, and pressure equations.</p>
+
+        <div class="equation conclusion" id="eq-virial-pressure">
+          sum_i X_i^(tot) dot r_i = 2 P A + sum_i X_i^(int) dot r_i = 2 E_kin,
+          <br>
+          E_kin = N m vbar^2 / 2,
+          <br>
+          Fbar_i = m vbar^2 pi d_0 nbar,
+          <br>
+          sum_i X_i^(int) dot r_i = -(N m vbar^2 / 2) pi d_0^2 nbar,
+          <br>
+          P A = E_kin (1 + pi d_0^2 nbar / 2)
+          = N k T (1 + pi d_0^2 nbar / 2).
+          <span class="condition"><code>RigidSphereVirialSourceFormulaAt</code>; journal pp. 1089-1090, Eqs. (7)-(10)</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p><code>RigidSphereVirialFormulaReadout.SourceFormulaAt</code> conjoins the positive physical domain with all four displayed equations, and <code>virial_pressure_calculation_retains_source_formula</code> makes that conjunction an explicit route output. Under positive particle count, thermal energy, diameter, and contact density, <code>equation_ten_makes_pressure_area_exceed_ideal_gas_term</code> checks the nonzero hard-sphere correction <code>N k T &lt; P A</code>. The countermodel <code>named_virial_pressure_calculation_does_not_supply_source_formulas</code> blocks a bare calculation label from manufacturing these equations.</p>
+      </section>
+
+      <section id="numerical-evidence">
+        <div class="section-head"><span class="section-number">06</span><h2>Finite MANIAC cycles provide a pressure curve with statistical, not finite-size, control</h2></div>
+        <p class="lead">The numerical setup uses the canonical sampler and virial pressure relation, discards an initial transient, and accumulates finitely many cycles at each density. The radial distribution is extrapolated to contact and compared with free-volume and virial-expansion curves.</p>
+
+        <div class="equation conclusion" id="eq-finite-evidence">
+          discarded transient
+          + finite sampled cycles
+          + contact extrapolation
+          + comparison with two equation-of-state models
+          <br>
+          ⇒ finite rigid-sphere pressure evidence with roughly 3% statistical error.
+          <span class="condition"><code>FiniteEquationOfStateEvidence</code>; journal p. 1091</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>The statistical-error assessment does not control finite-size systematics, and finite evidence does not establish the exact thermodynamic-limit equation of state. Both non-implications are formalized.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Open computational-evidence theorem</span><span class="status open">selected checks + finite-size obligation</span></div><p>The finite cycles realize scoped support under the selected transient, statistical, and comparison checks, while finite-size systematic control remains a relevant unpassed check and the thermodynamic-limit claim is not mathematically certified.</p><span class="source-anchor"><code>finite_cycles_realize_open_scoped_computational_evidence_without_thermodynamic_proof</code> · journal pp. 1091–1092</span></div>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">07</span><h2>The qualified conclusion keeps four limitations inside the theorem statement</h2></div>
+        <p class="lead">The final route conjoins the canonical sampling result, finite equation-of-state evidence, and a scope assessment. It does not merely append caveats in prose.</p>
+
+        <div class="equation conclusion" id="eq-qualified-result">
+          asymptotic canonical sampling
+          + finite equation-of-state evidence,
+          <br>
+          but no established finite convergence rate,
+          no identification with physical molecular dynamics,
+          no exact thermodynamic-limit equation of state,
+          and no controlled finite-size systematic.
+          <span class="condition"><code>QualifiedConclusion</code>; formal main conclusion</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>The periodic model also retains one-phase scope: reduced surface effects do not make it a representation of phase coexistence.</p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">08</span><h2>The canonical branch realizes equilibrium sampling while the finite branch retains open evidence</h2></div>
+        <p class="lead">The shared adapter selects the finite periodic description, finite-model regime, modified update, and canonical ensemble. Its setup requires validity, the equilibrium target, detailed balance, and accessibility. The paper's equilibration calculation and interpretation bridge then establish equilibrium sampling.</p>
+
+        <div class="equation" id="eq-shared-sampling">
+          valid equilibrium target
+          + detailed balance
+          + accessible target space
+          + equilibration calculation
+          + equilibrium interpretation
+          <br>
+          ⇒ established shared equilibrium sampling.
+          <span class="condition">shared <code>EquilibriumSampling</code> route</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Source-sensitive Metropolis explanation</span><span class="status deduction">pp. 1088-1089 derivation preserved</span></div><p>The typed provenance route begins before the packaged canonical and balance results. It reconstructs the finite-periodic and canonical reductions, symmetric positive-width proposal, disjoint conditional DeltaE branches, explicit exp(-DeltaE/kT) uphill acceptance, repeated rejected configurations, reachability, pairwise population flow, asymptotic equilibration, and canonical interpretation. The common equilibrium-sampling endpoint therefore cannot turn this accept/reject derivation into Creutz's conditional heat bath.</p><span class="source-anchor"><code>metropolisEquilibriumSamplingDerivationObtains</code> · <code>metropolis_source_inputs_make_shared_equilibrium_sampling_route_applicable</code> · <code>symmetric_proposal_acceptance_and_population_flow_realize_source_structural_equilibrium_sampling_explanation</code> · original report pp. 6-8 / journal pp. 1088-1089</span></div>
+
+        <p>The established shared endpoint is output-led: exact selection is conjoined directly with validity, target, balance, accessibility, convergence, and equilibrium production, rather than storing the calculation or route proof. The latter can be reconstructed from those inhabited relations. This is exhibited by <code>metropolis_route_exhibits_nonvacuous_shared_equilibrium_sampling</code>. Grounding is earlier and narrower: it requires the exact selected model and the valid target, balance, and accessibility setup, but neither convergence nor equilibrium production. The model is thereby grounded in the modified-Monte-Carlo framework and an accessible sampling process, and every shared claim transfers to both only after the independently completed route is combined with that grounding. The adapter remains asymptotic: it stores a distinct finite-run-convergence predicate but the 1953 route does not establish it.</p>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-periodic" data-concept-definition><h3>Finite periodic one-phase model</h3><p>A classical finite cell with periodic replicas used to reduce surface effects for one selected phase.</p><span class="source-anchor"><code>FinitePeriodicModelResult</code></span></article>
+          <article class="concept-entry" id="concept-target" data-concept-definition><h3>Canonical configuration target</h3><p>The Boltzmann-weighted configuration integral left after velocity-independent momentum variables separate.</p><span class="source-anchor"><code>CanonicalTargetResult</code></span></article>
+          <article class="concept-entry" id="concept-update" data-concept-definition><h3>Modified Metropolis update</h3><p>A positive-width periodic symmetric local proposal, implemented by the selected update and attempted successively with finite move probability, together with energy-based acceptance, rejection residence, and one sample per attempt.</p><span class="source-anchor"><code>MetropolisUpdateResult</code></span></article>
+          <article class="concept-entry" id="concept-balance" data-concept-definition><h3>Balance plus accessibility</h3><p>The separate canonical flux and finite-periodic reachability inputs needed before equilibration is invoked.</p><span class="source-anchor"><code>PairwiseBalanceResult</code></span></article>
+          <article class="concept-entry" id="concept-equilibrium" data-concept-definition><h3>Asymptotic canonical sampling</h3><p>Approach to and interpretation as the canonical ensemble, without a finite convergence rate.</p><span class="source-anchor"><code>CanonicalSamplingResult</code></span></article>
+          <article class="concept-entry" id="concept-rigid" data-concept-definition><h3>Rigid-sphere specialization</h3><p>The zero-or-infinite energy case in which only overlaps are rejected.</p><span class="source-anchor"><code>RigidSphereUpdateResult</code></span></article>
+          <article class="concept-entry" id="concept-pressure" data-concept-definition><h3>Virial contact-density pressure</h3><p>The selected Clausius, contact-force, internal-virial, and pressure equations that turn a surface contact-density estimate into the pressure curve.</p><span class="source-anchor"><code>RigidSphereVirialSourceFormulaAt</code> · <code>VirialPressureResult</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Finite numerical scope</h3><p>Statistical evidence without finite-rate, physical-dynamics, thermodynamic-limit, or finite-size-systematic conclusions.</p><span class="source-anchor"><code>ScopeAssessment</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared equilibrium-sampling model</h3><p>The reusable setup, equilibration, interpretation, grounding, and theory/world transfer semantics.</p><span class="source-anchor"><code>equilibriumSamplingModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, blocked shortcuts, and provenance</h2></div>
+        <p>The source map declares eight routes, thirty claims, and thirty sourced steps. Coverage interprets every atom, certifies every route, and proves exhaustive semantic realization. The qualified conjunction is the declared main conclusion. The finite-cell, target, naive-method, update, rigid-sphere, virial, numerical, and scope setups are independent local premises; certified predecessor outputs appear only at the result steps that use them. Implication-valued calculation and interpretation contracts are likewise independent inputs applied only at those result steps. The virial route has a separate source-formula output, so the pressure result cannot silently erase equations (7)-(10).</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Finite periodic model</td><td>—</td><td>Selected one-phase finite model</td><td><span class="status paper-derivation">independent idealization root</span></td></tr>
+          <tr><td>Canonical configuration target</td><td>Finite model</td><td>Configuration-space canonical average</td><td><span class="status paper-derivation">canonical reduction</span></td></tr>
+          <tr><td>Modified importance update</td><td>Canonical target</td><td>Naive-method assessment and modified update</td><td><span class="status paper-derivation">algorithm construction</span></td></tr>
+          <tr><td>Canonical equilibration</td><td>Modified update; inherited finite model</td><td>Asymptotic canonical sampling</td><td><span class="status principle">balance/accessibility proof</span></td></tr>
+          <tr><td>Rigid-sphere specialization</td><td>Modified update</td><td>Overlap-rejection update</td><td><span class="status paper-derivation">hard-core specialization</span></td></tr>
+          <tr><td>Virial pressure</td><td>Rigid spheres</td><td>Equations (7)-(10) and contact-density pressure equation</td><td><span class="status imported">imported virial calculation with retained formulas</span></td></tr>
+          <tr><td>Numerical equation of state</td><td>Equilibration; virial pressure</td><td>Finite pressure evidence</td><td><span class="status approximation">controlled numerical route</span></td></tr>
+          <tr><td>Scope</td><td>Numerical equation of state</td><td>Qualified conclusion</td><td><span class="status open">convergence and finite-size limit</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Finite model · <code>finite_periodic_model_route_is_semantically_realized</code></summary><div>Certifies the classical finite-cell setup, periodic construction, reduced surface effects, and one-phase representation.</div></details>
+        <details><summary>Canonical target · <code>canonical_configuration_target_route_is_semantically_realized</code></summary><div>Consumes the finite model and certifies the target, momentum separation, and configuration integral.</div></details>
+        <details><summary>Modified update · <code>modified_importance_update_route_is_semantically_realized</code></summary><div>Consumes the target and certifies both the naive-method rejection and the complete proposal, acceptance, rejection, and counting protocol.</div></details>
+        <details><summary>Equilibration · <code>canonical_equilibration_route_is_semantically_realized</code></summary><div>Consumes the update plus the inherited finite model and certifies balance, accessibility, convergence, interpretation, and canonical sampling.</div></details>
+        <details><summary>Rigid spheres · <code>rigid_sphere_specialization_route_is_semantically_realized</code></summary><div>Consumes the update and certifies zero/infinite energy specialization and overlap rejection.</div></details>
+        <details><summary>Virial pressure · <code>virial_pressure_route_is_semantically_realized</code></summary><div>Consumes the rigid update and adds the virial theorem, contact estimate, the retained equations (7)-(10), and the pressure result. <code>virial_pressure_route_recovers_source_formula</code> separately exposes the source-formula atom.</div></details>
+        <details><summary>Finite evidence · <code>numerical_equation_of_state_route_is_semantically_realized</code></summary><div>Consumes equilibrium sampling and virial pressure before certifying transient removal, finite cycles, extrapolation, error assessment, comparisons, and evidence.</div></details>
+        <details><summary>Scope · <code>scope_route_is_semantically_realized</code></summary><div>Consumes numerical evidence and retains all four negative scope statements in the main conclusion.</div></details>
+
+        <h3>All thirty source-mapped claims</h3>
+        <table><thead><tr><th>Claim group</th><th>Source anchor</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Finite setup, calculation, result</td><td>p. 1087</td><td>Physical model and paper derivation</td></tr>
+          <tr><td>Canonical setup, reduction, target</td><td>p. 1088, Eq. (2)</td><td>Physical principle and paper derivation</td></tr>
+          <tr><td>Naive setup/calculation/assessment; update setup/calculation/result</td><td>p. 1088, Eqs. (3)–(4)</td><td>Paper derivation, interpretive assessment, and algorithm derivation</td></tr>
+          <tr><td>Balance, accessibility, balance result, equilibration, interpretation, sampling</td><td>p. 1089, Eqs. (5)–(6)</td><td>Calculation, physical reachability, interpretation, derivation</td></tr>
+          <tr><td>Rigid setup, calculation, result</td><td>p. 1089</td><td>Physical specialization and derivation</td></tr>
+          <tr><td>Virial setup, calculation, source formula, result</td><td>pp. 1089-1090, Eqs. (7)-(10)</td><td>Physical setup, imported calculation, exact formula retention, derivation</td></tr>
+          <tr><td>Numerical setup, calculation, evidence</td><td>p. 1091</td><td>Finite controlled approximation</td></tr>
+          <tr><td>Scope assessment and qualified conclusion</td><td>pp. 1087–1092</td><td>Open obligation</td></tr>
+        </tbody></table>
+
+        <h3>Three dynamical levels</h3>
+        <p>The actual finite sampler now consumes the existing dynamics paradigm on normalized probability laws and, separately, on retained configurations. Stochastic rows give well-posed law evolution and actual retained successors. Positive branching at a configuration with positive canonical mass excludes retained-state uniqueness. <code>actual_canonical_update_separates_distribution_and_state_levels</code> derives this nonvacuous distinction from the kernel.</p>
+        <p>A constructed two-coordinate swap is deterministic on its larger state space and starts from the sampler's actual joint law. Its observed one-step statistics match exactly. After two swaps it returns to the initial observed state, whereas the q=3/8 Markov kernel gives joint mass 9/64 for (false,true). <code>one_step_realization_does_not_supply_the_next_canonical_joint_law</code> retains canonical sampling and convergence while rejecting that stronger history claim. This is not molecular dynamics, the historical random-number implementation, or a denial of other deterministic realizations of a Markov history.</p>
+        <h3>Equilibrium marginals and actual adjacent-update laws</h3>
+        <p><code>FiniteMetropolisRun</code> now compares proposals 3/8 and 3/4 for the same canonical target (3/4,1/4). Both kernels satisfy detailed balance, have normalized consecutive-configuration laws with both marginals equal to the target, and genuinely converge. The centered occupation has variance 3/16 but adjacent-update correlations 3/32 and 0. <code>identical_canonical_marginals_do_not_determine_the_actual_joint_law</code> therefore separates an equilibrium distribution from its history law.</p>
+        <p>The old assigned clock and energy residual have been removed. <code>the_actual_sampler_is_not_deterministic_on_configuration_states</code> instead uses two positive-probability destinations to reject a single deterministic update map on the retained states alone. It does not exclude hidden momenta or bath variables, nor assert that stochastic open-system dynamics is unphysical. These update-index correlations are not calibrated molecular-time correlations or reconstructed rigid-disk data.</p>
+        <h3>Representative formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Periodic replica construction</td><td>Minimum-image energy reduction without rapid falloff</td><td><code>periodic_replica_construction_does_not_supply_minimum_image_reduction</code></td></tr>
+          <tr><td>Canonical target and naive setup</td><td>Naive-method impracticality</td><td><code>canonical_target_and_naive_setup_do_not_supply_impracticality</code></td></tr>
+          <tr><td>Positive uphill energy and positive kT</td><td>Unit acceptance probability in place of exp(-DeltaE/kT)</td><td><code>positive_uphill_energy_does_not_supply_unit_acceptance_probability</code></td></tr>
+          <tr><td>Named virial-pressure calculation</td><td>The Clausius, force, internal-virial, and pressure source formulas</td><td><code>named_virial_pressure_calculation_does_not_supply_source_formulas</code></td></tr>
+          <tr><td>Symmetric proposal</td><td>Detailed balance</td><td><code>symmetric_proposal_does_not_supply_detailed_balance</code></td></tr>
+          <tr><td>Normalized canonical populations, symmetric proposals, and a correct downhill transition</td><td>Population-flux balance when rejected uphill attempts are discarded</td><td><code>discarding_rejected_attempts_destroys_canonical_population_balance</code></td></tr>
+          <tr><td>Symmetric proposals and the correct acceptance-weighted uphill/downhill transitions</td><td>Population-flux balance with non-Boltzmann state populations</td><td><code>correct_acceptance_without_canonical_population_does_not_balance_flux</code></td></tr>
+          <tr><td>Pairwise balance</td><td>Configuration accessibility</td><td><code>pairwise_balance_does_not_supply_configuration_accessibility</code></td></tr>
+          <tr><td>Bare local proposal</td><td>Positive width, periodic wraparound, finite move probability, and successive attempts</td><td><code>local_proposal_alone_does_not_supply_metropolis_accessibility_inputs</code></td></tr>
+          <tr><td>Asymptotic convergence</td><td>A finite convergence rate</td><td><code>asymptotic_convergence_does_not_determine_a_finite_rate</code></td></tr>
+          <tr><td>Same canonical marginals and convergent sampling</td><td>Unique adjacent-update correlation</td><td><code>canonical_sampling_does_not_determine_adjacent_step_correlations</code></td></tr>
+          <tr><td>Valid canonical sampler, unique law evolution, and a deterministic larger-state realization</td><td>Unique evolution of the retained configuration states</td><td><code>canonical_branching_has_a_deterministic_larger_state_realization</code></td></tr>
+          <tr><td>Valid canonical sampler and matching deterministic one-step realization</td><td>The same two-step Markov joint law</td><td><code>one_step_realization_does_not_supply_the_next_canonical_joint_law</code></td></tr>
+          <tr><td>Finite equation-of-state evidence</td><td>Exact thermodynamic-limit equation of state</td><td><code>finite_equation_of_state_evidence_does_not_establish_thermodynamic_limit</code></td></tr>
+          <tr><td>Statistical-error assessment</td><td>Control of finite-size systematics</td><td><code>statistical_error_assessment_does_not_control_finite_size_systematics</code></td></tr>
+          <tr><td>One-phase periodic representation</td><td>Representation of a two-phase substance</td><td><code>one_phase_periodic_representation_does_not_cover_two_phase_systems</code></td></tr>
+        </tbody></table>
+
+        <p>The countermodels are value-level witnesses. They retain positive thermal and pressure domains, Boltzmann weight and kinetic normalization, symmetric proposal rates with unequal target-weighted flows, normalized canonical populations (2/3, 1/3) with discarded rejected attempts, correct uphill acceptance with noncanonical populations (1/2, 1/2), pairwise balance with zero cross-component reach probability, local displacement with missing width/wrap/move/attempt inputs, sixty-four-cycle finite bias, the reported three-percent statistical error with a larger finite-size shift, and explicit interface and other-image contributions. The failed conclusions are precisely directional population balance, accessibility, finite rate, identification of adjacent-update correlations and deterministic retained-state evolution, thermodynamic or finite-size control, two-phase coverage, and minimum-image sufficiency.</p>
+
+        <h3>Five source-dependency audits and six status audits</h3><p><code>routes_have_exact_predecessor_graph</code> fixes the eight direct route dependencies. <code>local_setups_are_independent_hypotheses</code> prevents fresh physical setups from masquerading as consequences of earlier route outputs. <code>calculation_and_interpretation_contracts_are_independent_hypotheses</code> prevents implication-valued contracts from masquerading as derived outputs. <code>result_steps_apply_selected_inputs_and_contracts</code> checks every application site, and <code>dependent_routes_consume_certified_predecessor_outputs</code> checks the inherited route chain.</p><p><code>sampling_result_retains_paper_derivation</code> preserves the paper calculation behind canonical sampling, while <code>sampling_result_depends_on_target_and_update_routes</code> checks that the sampling claim really inherits both the canonical target and modified update. <code>numerical_evidence_retains_controlled_status</code> preserves the finite approximation. <code>qualified_conclusion_retains_open_convergence_obligation</code> preserves the unspecified finite rate, <code>qualified_conclusion_retains_numerical_input</code> preserves dependence on the controlled run, and <code>qualified_conclusion_depends_on_sampling_and_numerical_evidence</code> checks that the final conjunction inherits both substantive branches.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source structure. The five dependency guards additionally certify exact predecessor routes, independent local setups, independent contracts, result-step applications, and certified predecessor-output use. <code>every_source_claim_has_semantics</code> covers all thirty claims, and <code>route_semantic_realization_is_exhaustive</code> covers all eight routes. Coverage extracts every direct inherited route output instead of accepting a fresh copy of the result as a theorem parameter, including the separate virial-source-formula output. The canonical branch separately establishes, grounds, and transfers every claim of the shared equilibrium-sampling model.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>N. Metropolis, A. W. Rosenbluth, M. N. Rosenbluth, A. H. Teller, and E. Teller, <em>Equation of State Calculations by Fast Computing Machines</em>, <em>Journal of Chemical Physics</em> 21 (1953) 1087–1092.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (86)</h3>
+            <p class="identifier-run"><code>equation_ten_makes_pressure_area_exceed_ideal_gas_term</code><span aria-hidden="true"> · </span><code>named_virial_pressure_calculation_does_not_supply_source_formulas</code><span aria-hidden="true"> · </span><code>target_is_the_actual_boltzmann_distribution</code><span aria-hidden="true"> · </span><code>target_and_initial_are_normalized</code><span aria-hidden="true"> · </span><code>actual_metropolis_branches_retain_rejected_attempts</code><span aria-hidden="true"> · </span><code>the_accept_reject_kernel_is_a_computed_refresh</code><span aria-hidden="true"> · </span><code>actual_sampling_kernel_is_nonvacuous</code><span aria-hidden="true"> · </span><code>the_sampling_kernel_obeys_actual_detailed_balance</code><span aria-hidden="true"> · </span><code>a_small_positive_proposal_has_positive_transitions</code><span aria-hidden="true"> · </span><code>actual_run_law_is_normalized</code><span aria-hidden="true"> · </span><code>the_actual_finite_run_retains_its_relaxation_factor</code><span aria-hidden="true"> · </span><code>the_actual_sampling_distribution_converges</code><span aria-hidden="true"> · </span><code>slow_proposal_has_a_positive_physical_domain</code><span aria-hidden="true"> · </span><code>no_fixed_run_length_uniformly_removes_the_actual_bias</code><span aria-hidden="true"> · </span><code>canonical_occupation_has_zero_mean_and_positive_variance</code><span aria-hidden="true"> · </span><code>the_actual_occupation_is_a_relaxation_mode</code><span aria-hidden="true"> · </span><code>the_actual_adjacent_occupation_correlation</code><span aria-hidden="true"> · </span><code>the_actual_canonical_sampler_has_stationary_joint_laws</code><span aria-hidden="true"> · </span><code>the_actual_sampler_is_not_deterministic_on_configuration_states</code><span aria-hidden="true"> · </span><code>two_canonical_samplers_have_different_actual_adjacent_correlations</code><span aria-hidden="true"> · </span><code>identical_canonical_marginals_do_not_determine_the_actual_joint_law</code><span aria-hidden="true"> · </span><code>actual_canonical_update_separates_distribution_and_state_levels</code><span aria-hidden="true"> · </span><code>canonical_branching_has_a_deterministic_larger_state_realization</code><span aria-hidden="true"> · </span><code>the_actual_second_step_has_nonzero_canonical_transition_mass</code><span aria-hidden="true"> · </span><code>one_step_realization_does_not_supply_the_next_canonical_joint_law</code><span aria-hidden="true"> · </span><code>positive_update_step_realizes_finite_reachability</code><span aria-hidden="true"> · </span><code>finite_positive_update_paths_compose</code><span aria-hidden="true"> · </span><code>downhill_and_uphill_energy_branches_are_disjoint</code><span aria-hidden="true"> · </span><code>uphill_boltzmann_formula_gives_probability_strictly_between_zero_and_one</code><span aria-hidden="true"> · </span><code>finite_periodic_cell_represents_the_selected_one_phase_system</code><span aria-hidden="true"> · </span><code>finite_periodic_model_retains_minimum_image_scope</code><span aria-hidden="true"> · </span><code>velocity_independence_reduces_the_canonical_average_to_configuration_space</code><span aria-hidden="true"> · </span><code>canonical_target_retains_printed_equation_two_configuration_formula</code><span aria-hidden="true"> · </span><code>canonical_equation_two_and_transition_formulas_balance_population_flux</code><span aria-hidden="true"> · </span><code>shared_canonical_weight_is_the_printed_metropolis_boltzmann_factor</code><span aria-hidden="true"> · </span><code>finite_periodic_canonical_target_realizes_nonvacuous_gibbs_normalization</code><span aria-hidden="true"> · </span><code>periodic_canonical_inputs_realize_source_gibbs_explanation</code><span aria-hidden="true"> · </span><code>shared_source_metropolis_gibbs_route_retains_original_derivation</code><span aria-hidden="true"> · </span><code>dense_configuration_weight_concentration_rejects_naive_sampling</code><span aria-hidden="true"> · </span><code>symmetric_proposal_and_acceptance_rule_define_the_modified_update</code><span aria-hidden="true"> · </span><code>metropolis_update_retains_canonical_equation_two</code><span aria-hidden="true"> · </span><code>acceptance_ratio_and_reachability_supply_balance_and_accessibility</code><span aria-hidden="true"> · </span><code>established_metropolis_balance_retains_population_flux_equation</code><span aria-hidden="true"> · </span><code>established_metropolis_balance_equates_every_admissible_population_flux</code><span aria-hidden="true"> · </span><code>established_metropolis_balance_connects_every_admissible_configuration</code><span aria-hidden="true"> · </span><code>balance_accessibility_and_iteration_yield_canonical_sampling</code><span aria-hidden="true"> · </span><code>canonical_sampling_retains_population_flux_equation</code><span aria-hidden="true"> · </span><code>canonical_sampling_connects_every_admissible_configuration</code><span aria-hidden="true"> · </span><code>equilibrium_sampling_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>paper_calculation_realizes_shared_equilibration</code><span aria-hidden="true"> · </span><code>paper_interpretation_realizes_shared_equilibrium_bridge</code><span aria-hidden="true"> · </span><code>metropolis_inputs_make_shared_equilibrium_sampling_route_applicable</code><span aria-hidden="true"> · </span><code>metropolis_inputs_realize_structural_equilibrium_sampling_explanation</code><span aria-hidden="true"> · </span><code>metropolis_source_inputs_make_shared_equilibrium_sampling_route_applicable</code><span aria-hidden="true"> · </span><code>metropolis_source_inputs_realize_structural_equilibrium_sampling_explanation</code><span aria-hidden="true"> · </span><code>symmetric_proposal_acceptance_and_population_flow_realize_source_structural_equilibrium_sampling_explanation</code><span aria-hidden="true"> · </span><code>metropolis_route_realizes_shared_equilibrium_sampling</code><span aria-hidden="true"> · </span><code>metropolis_route_exhibits_nonvacuous_shared_equilibrium_sampling</code><span aria-hidden="true"> · </span><code>metropolis_route_realizes_scoped_asymptotic_sampling_solution</code><span aria-hidden="true"> · </span><code>metropolis_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>metropolis_route_establishes_theory_model_grounded_equilibrium_sampling</code><span aria-hidden="true"> · </span><code>metropolis_route_transfers_every_shared_equilibrium_sampling_claim</code><span aria-hidden="true"> · </span><code>hard_core_energy_specializes_the_update_to_overlap_rejection</code><span aria-hidden="true"> · </span><code>contact_density_and_virial_bridge_determine_the_pressure_curve</code><span aria-hidden="true"> · </span><code>virial_pressure_calculation_retains_source_formula</code><span aria-hidden="true"> · </span><code>finite_cycles_supply_qualified_equation_of_state_evidence</code><span aria-hidden="true"> · </span><code>canonical_gibbs_realization_preserves_metropolis_average_and_open_scope</code><span aria-hidden="true"> · </span><code>algorithmic_and_numerical_conclusions_retain_paper_scope</code><span aria-hidden="true"> · </span><code>finite_cycles_realize_open_scoped_computational_evidence_without_thermodynamic_proof</code><span aria-hidden="true"> · </span><code>named_canonical_target_does_not_supply_printed_equation_two_normalization</code><span aria-hidden="true"> · </span><code>positive_uphill_energy_does_not_supply_unit_acceptance_probability</code><span aria-hidden="true"> · </span><code>canonical_target_and_naive_setup_do_not_supply_impracticality</code><span aria-hidden="true"> · </span><code>symmetric_proposal_does_not_supply_detailed_balance</code><span aria-hidden="true"> · </span><code>discarding_rejected_attempts_destroys_canonical_population_balance</code><span aria-hidden="true"> · </span><code>correct_acceptance_without_canonical_population_does_not_balance_flux</code><span aria-hidden="true"> · </span><code>pairwise_balance_does_not_supply_configuration_accessibility</code><span aria-hidden="true"> · </span><code>disconnected_two_state_positive_step_preserves_component</code><span aria-hidden="true"> · </span><code>disconnected_two_state_finite_positive_path_preserves_component</code><span aria-hidden="true"> · </span><code>global_detailed_balance_does_not_connect_disconnected_markov_components</code><span aria-hidden="true"> · </span><code>local_proposal_alone_does_not_supply_metropolis_accessibility_inputs</code><span aria-hidden="true"> · </span><code>asymptotic_convergence_does_not_determine_a_finite_rate</code><span aria-hidden="true"> · </span><code>canonical_sampling_does_not_determine_adjacent_step_correlations</code><span aria-hidden="true"> · </span><code>finite_equation_of_state_evidence_does_not_establish_thermodynamic_limit</code><span aria-hidden="true"> · </span><code>statistical_error_assessment_does_not_control_finite_size_systematics</code><span aria-hidden="true"> · </span><code>one_phase_periodic_representation_does_not_cover_two_phase_systems</code><span aria-hidden="true"> · </span><code>periodic_replica_construction_does_not_supply_minimum_image_reduction</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (12)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>finite_periodic_model_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>canonical_configuration_target_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>modified_importance_update_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>canonical_equilibration_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>rigid_sphere_specialization_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>virial_pressure_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>virial_pressure_route_recovers_source_formula</code><span aria-hidden="true"> · </span><code>numerical_equation_of_state_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (15)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>local_setups_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>calculation_and_interpretation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>virial_route_exposes_source_formula</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>sampling_result_retains_paper_derivation</code><span aria-hidden="true"> · </span><code>sampling_result_depends_on_target_and_update_routes</code><span aria-hidden="true"> · </span><code>numerical_evidence_retains_controlled_status</code><span aria-hidden="true"> · </span><code>qualified_conclusion_retains_open_convergence_obligation</code><span aria-hidden="true"> · </span><code>qualified_conclusion_retains_numerical_input</code><span aria-hidden="true"> · </span><code>qualified_conclusion_depends_on_sampling_and_numerical_evidence</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (30)</h3>
+            <p class="identifier-run"><code>finitePeriodicSetup</code><span aria-hidden="true"> · </span><code>finitePeriodicCalculation</code><span aria-hidden="true"> · </span><code>finitePeriodicResult</code><span aria-hidden="true"> · </span><code>canonicalTargetSetup</code><span aria-hidden="true"> · </span><code>canonicalReductionCalculation</code><span aria-hidden="true"> · </span><code>canonicalTargetResult</code><span aria-hidden="true"> · </span><code>naiveSamplingSetup</code><span aria-hidden="true"> · </span><code>naiveSamplingCalculation</code><span aria-hidden="true"> · </span><code>naiveSamplingAssessment</code><span aria-hidden="true"> · </span><code>updateSetup</code><span aria-hidden="true"> · </span><code>acceptanceCalculation</code><span aria-hidden="true"> · </span><code>updateResult</code><span aria-hidden="true"> · </span><code>balanceCalculation</code><span aria-hidden="true"> · </span><code>accessibilityCalculation</code><span aria-hidden="true"> · </span><code>balanceResult</code><span aria-hidden="true"> · </span><code>equilibrationCalculation</code><span aria-hidden="true"> · </span><code>ensembleInterpretation</code><span aria-hidden="true"> · </span><code>canonicalSamplingResult</code><span aria-hidden="true"> · </span><code>rigidSphereSetup</code><span aria-hidden="true"> · </span><code>rigidSphereCalculation</code><span aria-hidden="true"> · </span><code>rigidSphereResult</code><span aria-hidden="true"> · </span><code>virialSetup</code><span aria-hidden="true"> · </span><code>virialCalculation</code><span aria-hidden="true"> · </span><code>virialSourceFormula</code><span aria-hidden="true"> · </span><code>virialResult</code><span aria-hidden="true"> · </span><code>numericalSetup</code><span aria-hidden="true"> · </span><code>numericalCalculation</code><span aria-hidden="true"> · </span><code>finiteEquationOfStateEvidence</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>qualifiedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (30)</h3>
+            <p class="identifier-run"><code>finiteSetup</code><span aria-hidden="true"> · </span><code>finiteCalculation</code><span aria-hidden="true"> · </span><code>finiteResult</code><span aria-hidden="true"> · </span><code>targetSetup</code><span aria-hidden="true"> · </span><code>targetCalculation</code><span aria-hidden="true"> · </span><code>targetResult</code><span aria-hidden="true"> · </span><code>naiveSetup</code><span aria-hidden="true"> · </span><code>naiveCalculation</code><span aria-hidden="true"> · </span><code>naiveAssessment</code><span aria-hidden="true"> · </span><code>updateSetup</code><span aria-hidden="true"> · </span><code>acceptanceCalculation</code><span aria-hidden="true"> · </span><code>updateResult</code><span aria-hidden="true"> · </span><code>balanceCalculation</code><span aria-hidden="true"> · </span><code>accessibilityCalculation</code><span aria-hidden="true"> · </span><code>balanceResult</code><span aria-hidden="true"> · </span><code>equilibrationCalculation</code><span aria-hidden="true"> · </span><code>ensembleInterpretation</code><span aria-hidden="true"> · </span><code>samplingResult</code><span aria-hidden="true"> · </span><code>rigidSetup</code><span aria-hidden="true"> · </span><code>rigidCalculation</code><span aria-hidden="true"> · </span><code>rigidResult</code><span aria-hidden="true"> · </span><code>virialSetup</code><span aria-hidden="true"> · </span><code>virialCalculation</code><span aria-hidden="true"> · </span><code>virialFormula</code><span aria-hidden="true"> · </span><code>virialResult</code><span aria-hidden="true"> · </span><code>numericalSetup</code><span aria-hidden="true"> · </span><code>numericalCalculation</code><span aria-hidden="true"> · </span><code>numericalEvidence</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>qualifiedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (30)</h3>
+            <p class="identifier-run"><code>stateFiniteSetup</code><span aria-hidden="true"> · </span><code>supplyFiniteCalculation</code><span aria-hidden="true"> · </span><code>deriveFiniteResult</code><span aria-hidden="true"> · </span><code>stateTargetSetup</code><span aria-hidden="true"> · </span><code>supplyTargetCalculation</code><span aria-hidden="true"> · </span><code>deriveTargetResult</code><span aria-hidden="true"> · </span><code>stateNaiveSetup</code><span aria-hidden="true"> · </span><code>supplyNaiveCalculation</code><span aria-hidden="true"> · </span><code>assessNaiveMethod</code><span aria-hidden="true"> · </span><code>stateUpdateSetup</code><span aria-hidden="true"> · </span><code>supplyAcceptanceCalculation</code><span aria-hidden="true"> · </span><code>deriveUpdateResult</code><span aria-hidden="true"> · </span><code>supplyBalanceCalculation</code><span aria-hidden="true"> · </span><code>supplyAccessibilityCalculation</code><span aria-hidden="true"> · </span><code>deriveBalanceResult</code><span aria-hidden="true"> · </span><code>supplyEquilibrationCalculation</code><span aria-hidden="true"> · </span><code>supplyEnsembleInterpretation</code><span aria-hidden="true"> · </span><code>deriveSamplingResult</code><span aria-hidden="true"> · </span><code>stateRigidSetup</code><span aria-hidden="true"> · </span><code>supplyRigidCalculation</code><span aria-hidden="true"> · </span><code>deriveRigidResult</code><span aria-hidden="true"> · </span><code>stateVirialSetup</code><span aria-hidden="true"> · </span><code>supplyVirialCalculation</code><span aria-hidden="true"> · </span><code>retainVirialSourceFormula</code><span aria-hidden="true"> · </span><code>deriveVirialResult</code><span aria-hidden="true"> · </span><code>stateNumericalSetup</code><span aria-hidden="true"> · </span><code>supplyNumericalCalculation</code><span aria-hidden="true"> · </span><code>deriveNumericalEvidence</code><span aria-hidden="true"> · </span><code>stateScopeAssessment</code><span aria-hidden="true"> · </span><code>retainQualifiedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (8)</h3>
+            <p class="identifier-run"><code>finitePeriodicModel</code><span aria-hidden="true"> · </span><code>canonicalConfigurationTarget</code><span aria-hidden="true"> · </span><code>modifiedImportanceUpdate</code><span aria-hidden="true"> · </span><code>canonicalEquilibration</code><span aria-hidden="true"> · </span><code>rigidSphereSpecialization</code><span aria-hidden="true"> · </span><code>virialPressure</code><span aria-hidden="true"> · </span><code>numericalEquationOfState</code><span aria-hidden="true"> · </span><code>scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (8)</h3>
+            <p class="identifier-run"><code>finitePeriodicIdealization</code><span aria-hidden="true"> · </span><code>canonicalReduction</code><span aria-hidden="true"> · </span><code>algorithmConstruction</code><span aria-hidden="true"> · </span><code>asymptoticEquilibriumProof</code><span aria-hidden="true"> · </span><code>hardCoreSpecialization</code><span aria-hidden="true"> · </span><code>importedVirialCalculation</code><span aria-hidden="true"> · </span><code>finiteNumericalEvidence</code><span aria-hidden="true"> · </span><code>convergenceAndFiniteSizeLimitation</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="finitePeriodicModel">
+        <h3 data-route-field="identifier"><code>finitePeriodicModel</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>finitePeriodicIdealization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFiniteSetup</code>, <code>supplyFiniteCalculation</code>, <code>deriveFiniteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>finiteResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="canonicalConfigurationTarget">
+        <h3 data-route-field="identifier"><code>canonicalConfigurationTarget</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>canonicalReduction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>finitePeriodicModel</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateTargetSetup</code>, <code>supplyTargetCalculation</code>, <code>deriveTargetResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>targetResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="modifiedImportanceUpdate">
+        <h3 data-route-field="identifier"><code>modifiedImportanceUpdate</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>algorithmConstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>canonicalConfigurationTarget</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateNaiveSetup</code>, <code>supplyNaiveCalculation</code>, <code>assessNaiveMethod</code>, <code>stateUpdateSetup</code>, <code>supplyAcceptanceCalculation</code>, <code>deriveUpdateResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>naiveAssessment</code>, <code>updateResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="canonicalEquilibration">
+        <h3 data-route-field="identifier"><code>canonicalEquilibration</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>asymptoticEquilibriumProof</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>modifiedImportanceUpdate</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyBalanceCalculation</code>, <code>supplyAccessibilityCalculation</code>, <code>deriveBalanceResult</code>, <code>supplyEquilibrationCalculation</code>, <code>supplyEnsembleInterpretation</code>, <code>deriveSamplingResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>samplingResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="rigidSphereSpecialization">
+        <h3 data-route-field="identifier"><code>rigidSphereSpecialization</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>hardCoreSpecialization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>modifiedImportanceUpdate</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRigidSetup</code>, <code>supplyRigidCalculation</code>, <code>deriveRigidResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>rigidResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="virialPressure">
+        <h3 data-route-field="identifier"><code>virialPressure</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>importedVirialCalculation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>rigidSphereSpecialization</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateVirialSetup</code>, <code>supplyVirialCalculation</code>, <code>retainVirialSourceFormula</code>, <code>deriveVirialResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>virialFormula</code>, <code>virialResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="numericalEquationOfState">
+        <h3 data-route-field="identifier"><code>numericalEquationOfState</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>finiteNumericalEvidence</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>canonicalEquilibration</code>, <code>virialPressure</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateNumericalSetup</code>, <code>supplyNumericalCalculation</code>, <code>deriveNumericalEvidence</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>numericalEvidence</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scope">
+        <h3 data-route-field="identifier"><code>scope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>convergenceAndFiniteSizeLimitation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>numericalEquationOfState</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScopeAssessment</code>, <code>retainQualifiedConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>qualifiedConclusion</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving eight routes, thirty claims, one rapid-falloff minimum-image root, the one-phase model, canonical reduction, the explicit naive-method calculation and assessment, the conditional DeltaE branches and exp(-DeltaE/kT) uphill formula, full modified update, the checked positive directional population-flux equality, finite-cell accessibility, separate balance and accessibility premises, the pp. 1088-1089 accept/reject and pairwise-flow provenance, asymptotic sampling, rigid-sphere specialization, retained equations (7)-(10), finite numerical evidence, four negative scope clauses, one grounded shared model, seventeen countermodels, five dependency audits, and six status audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Metropolis1953.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Metropolis1953/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Metropolis1953/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-periodic","label":"Model: finite periodic cell","terms":["finite periodic one-phase model","finite periodic cell","periodic replicas","one-phase substance"]},
+      {"target":"concept-target","label":"Target: canonical configurations","terms":["canonical configuration target","canonical target","configuration-space target","Boltzmann-weighted configuration"]},
+      {"target":"concept-update","label":"Algorithm: modified update","terms":["modified Metropolis update","modified update","positive-width periodic local proposal","symmetric local proposal","successive attempts","finite move probability","rejected states","every attempt"]},
+      {"target":"concept-balance","label":"Proof: balance and accessibility","terms":["balance plus accessibility","detailed balance","finite-periodic accessibility","configuration accessibility","accessibility"]},
+      {"target":"concept-equilibrium","label":"Result: asymptotic canonical sampling","terms":["asymptotic canonical sampling","canonical sampling","canonical ensemble","finite convergence rate"]},
+      {"target":"concept-rigid","label":"Specialization: rigid spheres","terms":["rigid-sphere specialization","rigid spheres","overlap rejection","hard-core energy"]},
+      {"target":"concept-pressure","label":"Thermodynamics: contact-density pressure","terms":["virial contact-density pressure","contact density","virial pressure","pressure curve","Clausius virial relation","equations (7)-(10)"]},
+      {"target":"concept-scope","label":"Scope: finite numerical evidence","terms":["finite numerical scope","finite equation-of-state evidence","thermodynamic-limit","finite-size systematic","physical molecular dynamics"]},
+      {"target":"concept-shared","label":"Shared semantics: equilibrium sampling","terms":["shared equilibrium-sampling model","shared equilibrium sampling","EquilibriumSampling"]},
+      {"target":"eq-finite-cell","label":"Equation 1: periodic model","terms":["representation of the selected one-phase"]},
+      {"target":"eq-canonical-target","label":"Equation 2: canonical reduction","terms":["momentum integrals separate"]},
+      {"target":"eq-acceptance-rule","label":"Equation 3: acceptance rule","terms":["lower-energy proposal","higher-energy proposal"]},
+      {"target":"eq-balance-accessibility","label":"Equation 4: proof inputs","terms":["acceptance-ratio flux"]},
+      {"target":"eq-canonical-sampling","label":"Equation 5: equilibrium result","terms":["repeated updates produce"]},
+      {"target":"eq-rigid-update","label":"Equation 6: hard spheres","terms":["nonoverlapping rigid-sphere"]},
+      {"target":"eq-virial-pressure","label":"Equation 7: retained virial formulas","terms":["Clausius virial relation","contact force","internal virial","pressure equation"]},
+      {"target":"eq-finite-evidence","label":"Equation 8: finite pressure evidence","terms":["roughly 3% statistical error"]},
+      {"target":"eq-qualified-result","label":"Equation 9: qualified conclusion","terms":["no established finite convergence"]},
+      {"target":"eq-shared-sampling","label":"Equation 10: shared sampling","terms":["valid equilibrium target"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

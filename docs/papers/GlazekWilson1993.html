@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Głazek and Wilson's Renormalization of Hamiltonians.">
+  <title>Renormalization of Hamiltonians — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 067</span></div>
+      <p class="kicker">Formal reconstruction · Similarity renormalization of Hamiltonians</p>
+      <h1>Renormalization of Hamiltonians</h1>
+      <p class="subtitle">The logical anatomy of ultraviolet energy jumps, small denominators, a finite unitary band-producing transformation, recursive perturbative counterterms, an all-order test model, and the counterexample limiting nonperturbative claims</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> S. D. Głazek and K. G. Wilson</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.GlazekWilson1993</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">A finite-cutoff Hamiltonian in a known free eigenbasis exhibits two distinct perturbative obstacles: interaction terms making large energy jumps generate finite-order cutoff dependence, while nearly degenerate terms generate small denominators. A selected finite unitary similarity transformation eliminates a specified far-off-diagonal sector, produces a band-diagonal transformed Hamiltonian, preserves a selected spectrum, and leaves denominators comparable to energy sums. A recursive Q-equation and selected counterterms cancel divergences so that finite-index transformed-Hamiltonian matrix elements are cutoff independent through any chosen finite perturbative order. In a logarithmically divergent solvable model, constant counterterms suffice, the induction closes to all orders, the running counterterm is fixed by a fitted observable, and observables become cutoff independent in the limit. These results do not establish universal nonperturbative cutoff independence: large within-band elements remain possible, a band-diagonal counterexample exhibits nonperturbative cutoff dependence, and convergence of iteration requires case-by-case analysis.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">6 routes · 18 semantic claims · diagnostic and constructive stages separated · arbitrary finite order distinguished from all-order test model · explicit nonperturbative counterexample · open-obligation status retained · shared finite unitary-similarity realization · independent theory/world grounding</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formalization first diagnoses two problems in a cutoff Hamiltonian. Large energy jumps create ultraviolet cutoff dependence at finite perturbative order; near-degenerate matrix elements create small denominators. These are different failures and motivate a construction that removes the far-off-diagonal sector without diagonalizing the Hamiltonian completely.</p>
+        <p>A finite unitary similarity matrix transforms the bare Hamiltonian into a band-diagonal one. A supplied calculation makes the chosen far-off-diagonal elements vanish, preserves the selected spectrum by unitarity, and controls the remaining denominators relative to energy sums. The theorem is explicitly perturbatively scoped.</p>
+        <p>Downstream, a recursive equation selects counterterms that cancel divergences and makes finite-index matrix elements cutoff independent through an arbitrary but finite order. A logarithmically divergent solvable model then demonstrates a stronger model-specific result: constant counterterms, all-order inductive closure, the printed running-counterterm quotient and transformed interaction matrix element, and cutoff-independent limiting observables after one observable is fitted.</p>
+        <p>A separate branch returns directly to the similarity construction and supplies the nonperturbative limitation. Band diagonality permits large within-band matrix elements, and a counterexample retains cutoff dependence nonperturbatively. Thus iteration convergence is a case-by-case obligation. Lean checks this scoped composition; the transformation, recursive calculation, test-model solution, and counterexample are explicit inputs.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement, dependency, and qualifier below comes only from <code>GlazekWilson1993.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. These files retain the journal pp. 5863–5864 three-level Hamiltonian entry by entry and encode the logical outputs of equations (2.2)–(2.25), the recursive Q-equation, and the solvable-model calculation as propositions. The journal p. 5870 equations (4.2)–(4.3) are also retained literally as a selected real-valued readout; other transformation kernels and unencoded coefficients remain schematic.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#diagnosis">2 · Two obstacles</a><a href="#similarity">3 · Similarity construction</a><a href="#counterterms">4 · Counterterms and model</a><a href="#scope">5 · Nonperturbative limit</a><a href="#shared">6 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The constructive chain and its limitation diverge after band formation</h2></div>
+        <p class="lead dropcap">The divergence diagnosis feeds the unitary similarity construction. From there, one branch develops finite-order counterterm recursion and an all-order solvable model. A second branch assesses nonperturbative scope directly. The final route conjoins both the success and its limitation.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy"><strong>Divergence diagnosis</strong><span>large energy jumps → cutoff dependence · near degeneracy → small denominators</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ finite unitary transformation</div>
+          <div class="route-node primary"><strong>Similarity construction</strong><span>far-off-diagonal elimination · band Hamiltonian · spectrum preservation · controlled remaining denominators</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ two logical branches</div>
+          <div class="route-independent"><div class="route-node extension"><strong>Perturbative recursion → solvable model</strong><span>arbitrary finite order · divergence cancellation · all-order model induction · limiting observables</span></div><div class="route-node warning"><strong>Nonperturbative scope</strong><span>large within-band elements · counterexample · no universal cutoff independence · case-specific convergence</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ complete synthesis</div>
+          <div class="route-node primary"><strong>Complete qualified result</strong><span>construction, perturbative success, model demonstration, and open nonperturbative obligation retained together</span></div>
+          <figcaption id="route-caption">Figure 1. The six routes encoded in <code>routes</code>. The nonperturbative-scope route depends on the similarity result but not on the counterterm recursion or solvable model.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Qualification</th></tr></thead><tbody>
+          <tr><td>Cutoff Hamiltonian to two obstacles</td><td><span class="status paper-derivation">diagnostic calculation</span></td><td>Ultraviolet jumps and near-degenerate denominators are recorded separately.</td></tr>
+          <tr><td>Unitary similarity to band Hamiltonian</td><td><span class="status paper-derivation">paper calculation</span></td><td>Elimination and spectral preservation concern the selected finite route and band.</td></tr>
+          <tr><td>Recursion to cutoff independence</td><td><span class="status paper-derivation">perturbative induction</span></td><td>The result holds through an arbitrary chosen finite order.</td></tr>
+          <tr><td>Test model to all orders</td><td><span class="status paper-derivation">model-specific solution</span></td><td>All-order closure belongs to the selected logarithmic model.</td></tr>
+          <tr><td>Band diagonality to nonperturbative control</td><td><span class="status open">counterexample and open obligation</span></td><td>Band diagonality is insufficient; convergence remains case dependent.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="diagnosis">
+        <div class="section-head"><span class="section-number">02</span><h2>Large energy jumps and near degeneracy create different perturbative failures</h2></div>
+        <p class="lead">The setup selects a finite ultraviolet cutoff, a bare Hamiltonian representing the system, and a decomposition into a known free Hamiltonian plus interaction in the free eigenbasis.</p>
+
+        <div class="equation" id="eq-diagnosis">
+          bare Hamiltonian = free Hamiltonian + interaction,
+          <br>
+          large-energy-jump interaction terms
+          → finite-order ultraviolet-cutoff dependence,
+          <br>
+          near-degenerate interaction terms
+          → small perturbative denominators.
+          <span class="condition">two diagnosed obstacles, not two names for one divergence</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="equation" id="eq-three-level-diagnosis">
+          H = [ [Λ, gΛ, gΛ],<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[gΛ, m, gm],<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[gΛ, gm, m] ],
+          &nbsp; 0 &lt; m &lt; Λ, &nbsp; g ≠ 0.
+          <br>
+          high/low gap = Λ − m &gt; 0;
+          &nbsp; low/low gap = m − m = 0.
+          <span class="condition">the four gΛ transitions and two gm transitions are distinct nonzero physical sectors</span>
+          <span class="eqno">(1a)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Divergence-diagnosis theorem</span><span class="status paper-derivation">setup + supplied calculation</span></div><p>The Hamiltonian setup and diagnostic calculation establish the presence and distinct consequences of both types of interaction term.</p><span class="source-anchor"><code>large_jumps_and_near_degeneracy_expose_perturbative_obstacles</code> · Physical Review D pp. 5863–5864</span></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Original three-level Hamiltonian</span><span class="status deduction">source-valued matrix + independent sectors</span></div><p>The established diagnosis retains all nine printed entries and their representation of the selected bare, free, and interaction Hamiltonians and cutoff. It proves a positive high/low energy gap, an exactly vanishing low/low gap, and nonzero couplings in both sectors.</p><span class="source-anchor"><code>established_diagnosis_retains_original_three_level_hamiltonian</code> · <code>established_diagnosis_exposes_distinct_original_matrix_sectors</code> · <code>diagnosis_route_exposes_original_three_level_hamiltonian</code></span></div>
+
+        <div class="logic-note"><h3>The two obstacles are physically independent</h3><p>One inhabited matrix retains the nonzero degenerate low-energy coupling while erasing all ultraviolet jumps; another retains cutoff-sized jumps while removing the low-energy coupling. A third retains both nonzero named obstacle sectors while giving the high/low entries the wrong cutoff scaling, and therefore fails to represent the original source matrix.</p><span class="source-anchor"><code>degenerate_low_energy_coupling_does_not_supply_ultraviolet_jumps</code> · <code>ultraviolet_jumps_do_not_supply_degenerate_low_energy_coupling</code> · <code>named_obstacle_sectors_do_not_supply_the_original_three_level_matrix</code></span></div>
+      </section>
+
+      <section id="similarity">
+        <div class="section-head"><span class="section-number">03</span><h2>A finite unitary similarity removes the selected remotum without changing the spectrum</h2></div>
+        <p class="lead">The similarity setup retains the diagnosis and selects both bare and transformed Hamiltonians, a finite applicable route, a unitary similarity matrix, a far-off-diagonal energy sector, and a spectrum to be tracked. The construction is explicitly qualified as perturbative.</p>
+
+        <div class="equation" id="eq-similarity">
+          transformed Hamiltonian = unitary similarity transform of bare Hamiltonian,
+          <br>
+          selected far-off-diagonal elements → 0,
+          <br>
+          transformed Hamiltonian becomes band diagonal,
+          <br>
+          selected spectrum(transformed) = selected spectrum(bare).
+          <span class="condition">finite similarity route; schematic content of equations (2.2)–(2.25)</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>The supplied calculation also states that the denominators remaining in the transformation are comparable to energy sums. This addresses the diagnosed small-denominator problem in the selected construction while preserving unitarity's spectral content.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Unitary-similarity theorem</span><span class="status paper-derivation">finite transformation calculation</span></div><p>The setup and calculation establish far-off-diagonal elimination, band diagonality, spectrum preservation, and the remaining-denominator condition.</p><span class="source-anchor"><code>unitary_similarity_eliminates_far_off_diagonal_elements_and_preserves_spectrum</code> · Physical Review D pp. 5864–5866</span></div>
+
+        <div class="logic-note"><h3>Band diagonal does not mean diagonal</h3><p>The theorem suppresses one selected off-diagonal sector. It neither says that all interactions vanish nor bounds every matrix element inside the retained band. That distinction becomes decisive in the nonperturbative branch.</p></div>
+      </section>
+
+      <section id="counterterms">
+        <div class="section-head"><span class="section-number">04</span><h2>Recursive counterterms give arbitrary finite-order control; a test model goes further</h2></div>
+        <h3>Perturbative recursion</h3>
+        <p class="lead">After the similarity result, the framework selects an arbitrary finite perturbative order. A supplied recursive Q-equation determines the order-by-order structure of a counterterm, which cancels the divergence at the cutoff.</p>
+
+        <div class="equation" id="eq-recursion">
+          choose arbitrary finite order n,
+          <br>
+          recursive Q-equation + counterterm at order n
+          → divergence cancellation through n
+          → finite-index transformed-Hamiltonian matrix elements
+          are cutoff independent through n.
+          <span class="condition">arbitrary finite n, not a universal nonperturbative limit</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Finite-order counterterm theorem</span><span class="status paper-derivation">recursive perturbative calculation</span></div><p>The recursion setup and calculation establish the Q-equation, counterterm choice, cancellation, and cutoff independence through the selected arbitrary finite order.</p><span class="source-anchor"><code>recursive_counterterms_establish_finite_order_cutoff_independence</code> · Physical Review D pp. 5865–5871</span></div>
+
+        <h3>Logarithmic solvable model</h3>
+        <p>The model route additionally selects a logarithmically divergent exactly solvable integral Hamiltonian. In this special model constant counterterms suffice, the induction closes at every perturbative order, the cutoff running of the counterterm is solved using a fitted observable, and observables are cutoff independent in the limit.</p>
+
+        <div class="equation" id="eq-model">
+          selected logarithmic test model
+          + constant counterterms
+          + all-order inductive closure
+          + running fixed by one fitted observable
+          → cutoff-independent observables in the limit.
+          <span class="condition">all-order result for the selected solvable model</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>The formalization does not leave that running as a name-only relation. A selected readout records the positive cutoff and reference-cutoff domain, a nonzero displayed denominator, the finite parameter fixed by the observable, and the two printed source equations. Because the paper's <em>z</em> is a squared transverse momentum, the transformed-interaction formula is retained for every nonnegative pair of model labels.</p>
+
+        <div class="equation" id="eq-running">
+          u(Λ) =
+          [f − g(f + g) log(Λ/Λ<sub>0</sub>)] /
+          [1 + (f + g) log(Λ/Λ<sub>0</sub>)],
+          <br>
+          &lt;z|V'|z'&gt; = −g − u(Λ) for z,z' ≥ 0,
+          <br>
+          Λ = Λ<sub>0</sub> → u(Λ<sub>0</sub>) = f
+          and &lt;z|V'|z'&gt; = −g − f throughout that domain.
+          <span class="condition">positive cutoffs; displayed denominator nonzero; journal p. 5870 equations (4.2)–(4.3)</span>
+          <span class="eqno">(4a)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>All-order model theorem</span><span class="status paper-derivation">model calculation + retained source formula</span></div><p>The solvable-model setup and calculation establish constant counterterms, all-order closure, running, the selected equation-(4.2)–(4.3) package, and limiting observable independence. The package ties each scalar value to the selected cutoff, fitted observable, interaction, recursive counterterm, and transformed interaction, then separately requires that interaction to be part of the transformed Hamiltonian.</p><span class="source-anchor"><code>constant_counterterm_model_closes_all_orders</code> · <code>established_solvable_model_retains_running_counterterm_formula_package</code> · Physical Review D pp. 5867–5870</span></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Reference-cutoff specialization</span><span class="status deduction">checked source algebra</span></div><p>At the selected reference cutoff, equation (4.2) recovers the fitted finite parameter, and equations (4.2)–(4.3) together recover the printed transformed matrix element for every nonnegative source-label pair.</p><span class="source-anchor"><code>equation_four_two_at_reference_cutoff_recovers_finite_parameter</code> · <code>equations_four_two_and_four_three_at_reference_cutoff</code> · <code>established_solvable_model_recovers_reference_cutoff_values</code></span></div>
+
+        <div class="logic-note"><h3>A name is not the formula</h3><p>The countermodel <code>named_running_counterterm_does_not_supply_equations_four_two_and_four_three</code> satisfies a generic named-running-counterterm predicate while falsifying the source formula package. The formula is therefore a real logical obligation, not decorative vocabulary.</p></div>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">05</span><h2>A band-diagonal counterexample blocks a universal nonperturbative conclusion</h2></div>
+        <p class="lead">The scope route branches from the established similarity construction. Its assessment allows large elements within the retained band and exhibits nonperturbative cutoff dependence for a band-diagonal Hamiltonian. Band diagonality is therefore not sufficient for nonperturbative cutoff independence.</p>
+
+        <div class="equation" id="eq-scope">
+          far-off-diagonal sector removed
+          does not imply small retained-band elements,
+          <br>
+          band-diagonal Hamiltonian
+          does not imply nonperturbative cutoff independence,
+          <br>
+          → convergence of the similarity iteration requires case-by-case analysis.
+          <span class="condition">explicit scope assessment anchored to the Appendix B counterexample</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Nonperturbative-scope theorem</span><span class="status open">counterexample + convergence obligation</span></div><p>The similarity result and scope assessment establish all four limitations as part of the paper's positive formal result.</p><span class="source-anchor"><code>band_diagonal_counterexample_limits_nonperturbative_claim</code> · Physical Review D pp. 5866 and 5871</span></div>
+
+        <p>The final theorem conjoins the divergence diagnosis, similarity construction, finite-order recursion, solvable model, and nonperturbative scope. The source audit proves that the complete result still relies on the open nonperturbative obligation.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Complete-result theorem</span><span class="status deduction">checked scoped synthesis</span></div><p>All five established route results imply their conjunction without promoting model success into general convergence.</p><span class="source-anchor"><code>complete_glazek_wilson_1993_logic</code></span></div>
+      </section>
+
+      <section id="shared">
+        <div class="section-head"><span class="section-number">06</span><h2>The similarity result realizes a shared finite unitary-decoupling model</h2></div>
+        <p class="lead">The adapter selects the initial and transformed Hamiltonians, the actual finite unitary similarity matrix, far-off-diagonal sector, preserved spectrum, and similarity-construction regime. Construction applicability and perturbative scope are indexed by that selected matrix rather than by a duplicate route tag.</p>
+
+        <div class="equation" id="eq-shared">
+          selected finite unitary transformation
+          + off-diagonal suppression calculation
+          + band-diagonal result
+          + spectrum-preservation calculation
+          + qualified scope
+          → established shared unitary-similarity decoupling.
+          <span class="condition">the shared model realizes the similarity route, not the later all-order test model</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>The source-sensitive adapter begins earlier than the terminal similarity result. It takes the raw divergence setup and calculation together with the local finite-similarity setup and calculation, constructs the shared route, and records the typed 1993 derivation. It does not assume an <code>EstablishedSimilarityConstruction</code>. This keeps finite band elimination and selected spectrum preservation tied to the paper's actual route on journal pp. 5864–5866.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Source-sensitive structural explanation</span><span class="status paper-derivation">raw paper route + checked explanation</span></div><p>The raw diagnosis and finite-similarity inputs satisfy the selected source constraint and necessitate the qualified band-decoupling phenomenon without consuming a completed decoupling endpoint.</p><span class="source-anchor"><code>glazek_wilson_source_inputs_make_shared_unitary_similarity_route_applicable</code> · <code>glazek_wilson_source_inputs_realize_structural_unitary_band_decoupling_explanation</code></span></div>
+
+        <p>The terminal shared result stores exact selected semantics plus the direct realized setup, suppression, band form, preserved spectrum, and perturbative scope; its calculation contracts and route are reconstructed. Theory/model grounding is separate and stops at <code>similarity_local_setup_realizes_shared_qualified_transformation_setup</code>: the finite unitary construction and perturbative scope must hold, the cutoff Hamiltonian theory must use the selected system, and that system must represent the selected Hamiltonian world. No elimination, band, or spectrum-preservation output is assumed by grounding.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Shared decoupling and grounding theorems</span><span class="status deduction">paper-local adapter + setup-bounded grounding</span></div><p>The established similarity route produces the output-led shared decoupling result; the qualified local setup plus explicit theory and world bridges ground it without replaying any output.</p><span class="source-anchor"><code>glazek_wilson_routes_establish_shared_unitary_similarity_decoupling</code> · <code>unitary_similarity_model_inputs_establish_theory_model_grounding</code> · <code>glazek_wilson_routes_establish_grounded_shared_decoupling</code> · <code>grounded_glazek_wilson_decoupling_transfers_every_shared_claim</code></span></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-diagnosis" data-concept-definition><h3>Two-obstacle diagnosis</h3><p>Large energy jumps cause cutoff dependence; near-degenerate terms cause small denominators.</p><span class="source-anchor"><code>EstablishedDivergenceDiagnosis</code></span></article>
+          <article class="concept-entry" id="concept-similarity" data-concept-definition><h3>Finite unitary similarity</h3><p>A selected unitary transformation suppressing the far-off-diagonal sector while preserving the selected spectrum.</p><span class="source-anchor"><code>EstablishedSimilarityConstruction</code></span></article>
+          <article class="concept-entry" id="concept-band" data-concept-definition><h3>Band-diagonal Hamiltonian</h3><p>A transformed Hamiltonian with the selected far-off-diagonal elements absent, while within-band elements may remain large.</p><span class="source-anchor"><code>bandDiagonalAt</code></span></article>
+          <article class="concept-entry" id="concept-recursion" data-concept-definition><h3>Counterterm recursion</h3><p>The recursive Q-equation and counterterm construction giving cutoff independence through arbitrary finite order.</p><span class="source-anchor"><code>EstablishedCountertermRecursion</code></span></article>
+          <article class="concept-entry" id="concept-model" data-concept-definition><h3>Solvable logarithmic model</h3><p>The special model in which constant counterterms close the induction to all orders, equations (4.2)–(4.3) retain the selected running readout, and limiting observables are cutoff independent.</p><span class="source-anchor"><code>EstablishedSolvableModel</code> · <code>RunningCountertermFormulaPackageAt</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Nonperturbative limitation</h3><p>The counterexample showing that band diagonality does not guarantee nonperturbative cutoff independence or convergence.</p><span class="source-anchor"><code>EstablishedNonperturbativeScope</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared unitary decoupling</h3><p>The finite-similarity realization of suppression, band formation, invariant spectral content, and qualified scope.</p><span class="source-anchor"><code>selectedUnitarySimilarityModel</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory/model grounding</h3><p>The independent use and representation relations connecting the shared model to theory and selected Hamiltonian world.</p><span class="source-anchor"><code>selectedUnitarySimilarityInterpretation</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Route inventory and formal provenance</h2></div>
+        <p>The source map declares six routes and seventeen semantic claims. Coverage interprets every atom, certifies every route under its exact dependency closure, and proves the six-route realization exhaustive.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Divergence diagnosis</td><td>—</td><td>Ultraviolet and small-denominator obstacles</td><td><span class="status paper-derivation">diagnostic derivation</span></td></tr>
+          <tr><td>Similarity construction</td><td>Diagnosis</td><td>Band Hamiltonian with preserved spectrum</td><td><span class="status paper-derivation">finite unitary calculation</span></td></tr>
+          <tr><td>Counterterm recursion</td><td>Similarity</td><td>Arbitrary finite-order cutoff independence</td><td><span class="status paper-derivation">perturbative induction</span></td></tr>
+          <tr><td>Solvable model</td><td>Recursion</td><td>All-order model closure and limiting observables</td><td><span class="status paper-derivation">analytic test model</span></td></tr>
+          <tr><td>Nonperturbative scope</td><td>Similarity</td><td>Counterexample and case-specific convergence</td><td><span class="status open">open obligation</span></td></tr>
+          <tr><td>Complete assessment</td><td>All five routes</td><td>Qualified conjunction</td><td><span class="status deduction">logical synthesis</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Diagnosis · <code>divergence_diagnosis_route_is_semantically_realized</code></summary><div>Certifies the cutoff setup, supplied calculation, and two-obstacle result.</div></details>
+        <details><summary>Similarity · <code>similarity_construction_route_is_semantically_realized</code></summary><div>Consumes diagnosis and certifies the unitary, band, spectrum, and denominator outputs.</div></details>
+        <details><summary>Recursion · <code>counterterm_recursion_route_is_semantically_realized</code></summary><div>Consumes similarity and certifies the finite-order recursive counterterm result.</div></details>
+        <details><summary>Solvable model · <code>solvable_model_route_is_semantically_realized</code></summary><div>Consumes recursion and certifies the model's all-order calculation.</div></details>
+        <details><summary>Nonperturbative scope · <code>nonperturbative_scope_route_is_semantically_realized</code></summary><div>Branches from similarity and certifies the counterexample-based limitation.</div></details>
+        <details><summary>Complete assessment · <code>complete_assessment_route_is_semantically_realized</code></summary><div>Consumes all five route certificates and certifies the complete scoped result.</div></details>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify graph structure. <code>route_semantic_realization_is_exhaustive</code> covers all six routes. <code>scope_result_retains_open_nonperturbative_obligation</code> and <code>complete_result_retains_nonperturbative_limitation</code> prove that final assembly does not hide the open convergence boundary.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>S. D. Głazek and K. G. Wilson, <em>Renormalization of Hamiltonians</em>, Physical Review D 48 (1993), 5863–5872. All page and equation anchors above are recorded in <code>SourceMap.lean</code>.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (32)</h3>
+            <p class="identifier-run"><code>source_matrix_exposes_distinct_cutoff_jumps_and_degenerate_couplings</code><span aria-hidden="true"> · </span><code>original_three_level_diagnostic_hamiltonian_is_inhabited</code><span aria-hidden="true"> · </span><code>degenerate_low_energy_coupling_does_not_supply_ultraviolet_jumps</code><span aria-hidden="true"> · </span><code>ultraviolet_jumps_do_not_supply_degenerate_low_energy_coupling</code><span aria-hidden="true"> · </span><code>named_obstacle_sectors_do_not_supply_the_original_three_level_matrix</code><span aria-hidden="true"> · </span><code>equation_four_two_at_reference_cutoff_recovers_finite_parameter</code><span aria-hidden="true"> · </span><code>equations_four_two_and_four_three_at_reference_cutoff</code><span aria-hidden="true"> · </span><code>named_running_counterterm_does_not_supply_equations_four_two_and_four_three</code><span aria-hidden="true"> · </span><code>large_jumps_and_near_degeneracy_expose_perturbative_obstacles</code><span aria-hidden="true"> · </span><code>established_diagnosis_retains_original_three_level_hamiltonian</code><span aria-hidden="true"> · </span><code>established_diagnosis_exposes_distinct_original_matrix_sectors</code><span aria-hidden="true"> · </span><code>unitary_similarity_eliminates_far_off_diagonal_elements_and_preserves_spectrum</code><span aria-hidden="true"> · </span><code>recursive_counterterms_establish_finite_order_cutoff_independence</code><span aria-hidden="true"> · </span><code>constant_counterterm_model_closes_all_orders</code><span aria-hidden="true"> · </span><code>established_solvable_model_retains_running_counterterm_formula_package</code><span aria-hidden="true"> · </span><code>established_solvable_model_recovers_reference_cutoff_values</code><span aria-hidden="true"> · </span><code>band_diagonal_counterexample_limits_nonperturbative_claim</code><span aria-hidden="true"> · </span><code>complete_glazek_wilson_1993_logic</code><span aria-hidden="true"> · </span><code>unitary_similarity_model_retains_glazek_wilson_semantics</code><span aria-hidden="true"> · </span><code>similarity_local_setup_realizes_shared_qualified_transformation_setup</code><span aria-hidden="true"> · </span><code>glazek_wilson_source_inputs_make_shared_unitary_similarity_route_applicable</code><span aria-hidden="true"> · </span><code>glazek_wilson_source_inputs_realize_structural_unitary_band_decoupling_explanation</code><span aria-hidden="true"> · </span><code>glazek_wilson_routes_make_shared_unitary_similarity_route_applicable</code><span aria-hidden="true"> · </span><code>glazek_wilson_routes_realize_structural_unitary_band_decoupling_explanation</code><span aria-hidden="true"> · </span><code>glazek_wilson_routes_establish_shared_unitary_similarity_decoupling</code><span aria-hidden="true"> · </span><code>glazek_wilson_unitary_decoupling_realizes_selected_content_equivalence</code><span aria-hidden="true"> · </span><code>glazek_wilson_routes_exhibit_nonvacuous_shared_unitary_similarity_decoupling</code><span aria-hidden="true"> · </span><code>unitary_similarity_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>glazek_wilson_routes_establish_grounded_shared_decoupling</code><span aria-hidden="true"> · </span><code>grounded_glazek_wilson_decoupling_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>selected_unitary_spectrum_does_not_control_nonperturbative_dynamics</code><span aria-hidden="true"> · </span><code>finite_order_counterterms_do_not_establish_all_order_cutoff_independence</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (10)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>diagnosis_result_atom_retains_original_three_level_hamiltonian</code><span aria-hidden="true"> · </span><code>divergence_diagnosis_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>similarity_construction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>counterterm_recursion_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>solvable_model_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>nonperturbative_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (12)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>local_setup_steps_are_premise_free</code><span aria-hidden="true"> · </span><code>calculation_and_assessment_contracts_are_premise_free</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>diagnosis_route_exposes_original_three_level_hamiltonian</code><span aria-hidden="true"> · </span><code>running_counterterm_formula_is_retained_from_model_result</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>scope_result_retains_open_nonperturbative_obligation</code><span aria-hidden="true"> · </span><code>complete_result_retains_nonperturbative_limitation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (18)</h3>
+            <p class="identifier-run"><code>diagnosisSetup</code><span aria-hidden="true"> · </span><code>diagnosisCalculation</code><span aria-hidden="true"> · </span><code>diagnosisResult</code><span aria-hidden="true"> · </span><code>diagnosticThreeLevelHamiltonian</code><span aria-hidden="true"> · </span><code>similaritySetup</code><span aria-hidden="true"> · </span><code>similarityCalculation</code><span aria-hidden="true"> · </span><code>similarityResult</code><span aria-hidden="true"> · </span><code>recursionSetup</code><span aria-hidden="true"> · </span><code>recursionCalculation</code><span aria-hidden="true"> · </span><code>recursionResult</code><span aria-hidden="true"> · </span><code>modelSetup</code><span aria-hidden="true"> · </span><code>modelCalculation</code><span aria-hidden="true"> · </span><code>modelResult</code><span aria-hidden="true"> · </span><code>runningCountertermFormulaPackage</code><span aria-hidden="true"> · </span><code>scopeSetup</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>scopeResult</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (18)</h3>
+            <p class="identifier-run"><code>diagnosisSetup</code><span aria-hidden="true"> · </span><code>diagnosisCalculation</code><span aria-hidden="true"> · </span><code>diagnosisResult</code><span aria-hidden="true"> · </span><code>diagnosisHamiltonian</code><span aria-hidden="true"> · </span><code>similaritySetup</code><span aria-hidden="true"> · </span><code>similarityCalculation</code><span aria-hidden="true"> · </span><code>similarityResult</code><span aria-hidden="true"> · </span><code>recursionSetup</code><span aria-hidden="true"> · </span><code>recursionCalculation</code><span aria-hidden="true"> · </span><code>recursionResult</code><span aria-hidden="true"> · </span><code>modelSetup</code><span aria-hidden="true"> · </span><code>modelCalculation</code><span aria-hidden="true"> · </span><code>modelResult</code><span aria-hidden="true"> · </span><code>modelFormula</code><span aria-hidden="true"> · </span><code>scopeSetup</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>scopeResult</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (18)</h3>
+            <p class="identifier-run"><code>stateDiagnosisSetup</code><span aria-hidden="true"> · </span><code>calculateDiagnosis</code><span aria-hidden="true"> · </span><code>deriveDiagnosis</code><span aria-hidden="true"> · </span><code>retainDiagnosticThreeLevelHamiltonian</code><span aria-hidden="true"> · </span><code>stateSimilaritySetup</code><span aria-hidden="true"> · </span><code>calculateSimilarity</code><span aria-hidden="true"> · </span><code>deriveSimilarity</code><span aria-hidden="true"> · </span><code>stateRecursionSetup</code><span aria-hidden="true"> · </span><code>deriveCountertermRecursion</code><span aria-hidden="true"> · </span><code>deriveFiniteOrderResult</code><span aria-hidden="true"> · </span><code>stateModelSetup</code><span aria-hidden="true"> · </span><code>calculateSolvableModel</code><span aria-hidden="true"> · </span><code>deriveModelResult</code><span aria-hidden="true"> · </span><code>retainRunningCountertermFormula</code><span aria-hidden="true"> · </span><code>stateScopeSetup</code><span aria-hidden="true"> · </span><code>assessNonperturbativeScope</code><span aria-hidden="true"> · </span><code>deriveScopeResult</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (6)</h3>
+            <p class="identifier-run"><code>divergenceDiagnosis</code><span aria-hidden="true"> · </span><code>similarityConstruction</code><span aria-hidden="true"> · </span><code>countertermRecursion</code><span aria-hidden="true"> · </span><code>solvableModel</code><span aria-hidden="true"> · </span><code>nonperturbativeScope</code><span aria-hidden="true"> · </span><code>completeAssessment</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (6)</h3>
+            <p class="identifier-run"><code>ultravioletAndDenominatorDiagnosis</code><span aria-hidden="true"> · </span><code>finiteUnitarySimilarityTransformation</code><span aria-hidden="true"> · </span><code>perturbativeCountertermInduction</code><span aria-hidden="true"> · </span><code>analyticallySolvableModel</code><span aria-hidden="true"> · </span><code>explicitNonperturbativeLimitation</code><span aria-hidden="true"> · </span><code>completePaperSynthesis</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="divergenceDiagnosis">
+        <h3 data-route-field="identifier"><code>divergenceDiagnosis</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>ultravioletAndDenominatorDiagnosis</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDiagnosisSetup</code>, <code>calculateDiagnosis</code>, <code>deriveDiagnosis</code>, <code>retainDiagnosticThreeLevelHamiltonian</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>diagnosisResult</code>, <code>diagnosisHamiltonian</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="similarityConstruction">
+        <h3 data-route-field="identifier"><code>similarityConstruction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>finiteUnitarySimilarityTransformation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>divergenceDiagnosis</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSimilaritySetup</code>, <code>calculateSimilarity</code>, <code>deriveSimilarity</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>similarityResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="countertermRecursion">
+        <h3 data-route-field="identifier"><code>countertermRecursion</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>perturbativeCountertermInduction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>similarityConstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRecursionSetup</code>, <code>deriveCountertermRecursion</code>, <code>deriveFiniteOrderResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>recursionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="solvableModel">
+        <h3 data-route-field="identifier"><code>solvableModel</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>analyticallySolvableModel</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>countertermRecursion</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateModelSetup</code>, <code>calculateSolvableModel</code>, <code>deriveModelResult</code>, <code>retainRunningCountertermFormula</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>modelResult</code>, <code>modelFormula</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="nonperturbativeScope">
+        <h3 data-route-field="identifier"><code>nonperturbativeScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>explicitNonperturbativeLimitation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>similarityConstruction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScopeSetup</code>, <code>assessNonperturbativeScope</code>, <code>deriveScopeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopeAssessment</code>, <code>scopeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeAssessment">
+        <h3 data-route-field="identifier"><code>completeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperSynthesis</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>divergenceDiagnosis</code>, <code>similarityConstruction</code>, <code>countertermRecursion</code>, <code>solvableModel</code>, <code>nonperturbativeScope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving the two-obstacle diagnosis, finite-unitary construction, finite-order/all-order-model distinction, the literal running-counterterm readout, spectrum preservation, within-band counterexample, open convergence obligation, shared decoupling realization, and independent grounding.<div class="footer-files"><a href="../../PhysicsLogic/Papers/GlazekWilson1993.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/GlazekWilson1993/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/GlazekWilson1993/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-diagnosis","label":"Diagnosis: two obstacles","terms":["two-obstacle diagnosis","large energy jumps","near degeneracy","small denominators"]},
+      {"target":"concept-similarity","label":"Construction: unitary similarity","terms":["finite unitary similarity","unitary similarity construction","finite unitary transformation"]},
+      {"target":"concept-band","label":"Result: band Hamiltonian","terms":["band-diagonal Hamiltonian","band diagonality","far-off-diagonal sector","within-band elements"]},
+      {"target":"concept-recursion","label":"Method: counterterm recursion","terms":["counterterm recursion","recursive Q-equation","arbitrary finite order"]},
+      {"target":"concept-model","label":"Example: solvable model","terms":["solvable logarithmic model","logarithmic test model","constant counterterms","all-order closure"]},
+      {"target":"concept-scope","label":"Scope: nonperturbative limit","terms":["nonperturbative limitation","nonperturbative scope","counterexample","case-by-case analysis"]},
+      {"target":"concept-shared","label":"Framework: shared decoupling","terms":["shared unitary decoupling","shared unitary-similarity vocabulary","selected finite similarity matrix"]},
+      {"target":"concept-grounding","label":"Grounding: theory and world","terms":["theory/model grounding","selected Hamiltonian world"]},
+      {"target":"eq-diagnosis","label":"Equation 1: obstacle diagnosis","terms":["bare Hamiltonian","cutoff dependence"]},
+      {"target":"eq-similarity","label":"Equation 2: similarity result","terms":["spectrum(transformed)","selected spectrum"]},
+      {"target":"eq-recursion","label":"Equation 3: finite-order recursion","terms":["order n","divergence cancellation"]},
+      {"target":"eq-model","label":"Equation 4: model limit","terms":["fitted observable","cutoff-independent observables"]},
+      {"target":"eq-running","label":"Equation 4a: running counterterm","terms":["running counterterm formula","reference cutoff","transformed interaction matrix element"]},
+      {"target":"eq-scope","label":"Equation 5: nonperturbative boundary","terms":["nonperturbative cutoff independence","similarity iteration"]},
+      {"target":"eq-shared","label":"Equation 6: shared decoupling","terms":["off-diagonal suppression calculation","spectrum-preservation calculation"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

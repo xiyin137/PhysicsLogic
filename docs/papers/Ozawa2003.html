@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Ozawa's 2003 error–disturbance paper.">
+  <title>Universally Valid Reformulation of the Heisenberg Uncertainty Principle on Noise and Disturbance in Measurement — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 130</span></div>
+      <p class="kicker">Formal reconstruction · preparation dispersion, device error, sequential joint measurements, rms operational definitions, object–probe dynamics, noise and disturbance operators, commutator identity, correlation correction, generalized all-apparatus relation, independent intervention, BAE benchmark, dependent noiseless transducer, and unconfirmed optical proposal</p>
+      <h1>Universally Valid Reformulation of the Heisenberg Uncertainty Principle on Noise and Disturbance in Measurement</h1>
+      <p class="subtitle">Three uncertainty formulations, two universal relations, one sufficient condition for the product law, and a dependent-intervention counterexample that preserves the generalized bound</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Masanao Ozawa</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Ozawa2003</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">The preparation uncertainty of an input state, a measuring device's noise–disturbance product, and a joint-measurement noise relation are distinct formulations. Appending a noiseless measurement of the disturbed observable identifies the two joint-output noises with the first apparatus's error and disturbance, but the reduction to the product law remains conditional on joint unbiasedness; noiseless follow-up does not guarantee that condition, and preparation dispersion does not directly constrain device accuracy. In a general object–probe model with product input, finite unitary interaction, probe meter, and Born-rule output, measurement error is the rms meter-output deviation and disturbance is the rms change of the second observable, with exact zero-value criteria. Commutation of the output meter and output observable, a supplied commutator identity, triangle inequality, and operator-dispersion bound yield a universal error–disturbance relation containing a correlation term. Bounding that term with represented input dispersions yields a generalized relation universal for arbitrary apparatus, observables, and input state. Independent intervention makes the correlation term vanish and recovers the product-only law as a sufficient-condition theorem. A back-action-evading amplifier realizes that regime and attains the minimum product benchmark. A dependent noiseless transducer instead has zero measurement error, nearly leaves the measured quadrature undisturbed, and makes the error times conjugate disturbance zero: it violates the product-only bound while retaining the generalized relation, and shows that linearity alone does not guarantee independent intervention. A five-step optical factorization with homodyne readout is proposed as an implementation, but experimental confirmation remains uncompleted.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">9 routes · 34 semantic claims · 34 sourced steps · 2 independent roots · 1 conceptual-formulation route · 1 operational-definition route · 1 universal correlation tradeoff · 3 retained value-level formula outputs · 2 branches to a generalized universal relation and an independent-intervention product law · 1 BAE benchmark · 1 dependent-transducer counterexample · 1 optical proposal · 1 eight-part complete synthesis declared as the main conclusion · 1 conditionally grounded shared operational error–disturbance adapter · 12 formal countermodels · 13 source-map audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal reconstruction first separates preparation from measurement. Robertson state dispersion constrains how a state is prepared; it is not the operational error of an apparatus. A sequential joint-measurement construction reproduces the apparatus error and disturbance as two output noises only under an additional unbiasedness premise.</p>
+        <p>The universal operator route defines rms error and disturbance inside an indirect measurement model, then derives a correlation-corrected relation. The Lean route now retains equation (14) as a real-valued inequality with an explicit half-correlation term. Input dispersions bound the correlation terms and produce the value-level equation (15). The familiar product-only equation (2) is recovered only for independent intervention.</p>
+        <p>The two examples mark that boundary. A BAE amplifier satisfies independent intervention and reaches the product benchmark. A dependent transducer violates the product law while satisfying the generalized one. Its optical realization is a proposal, not an experimental confirmation.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement below comes only from <code>Ozawa2003.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Operator algebra, cross-term bounds, amplifier and transducer calculations, and optical factorization remain named proposition-valued inputs. Equations (2), (14), and (15) are value-level propositions over <code>TradeoffFormulaReadout</code>: the selected error, disturbance, dispersions, commutator half-bound, and correlation magnitude are real values with nonnegative rms/magnitude domains.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#formulations">2 · Three formulations</a><a href="#definitions">3 · Operational definitions</a><a href="#universal">4 · Universal relations</a><a href="#independent">5 · Independent intervention</a><a href="#transducer">6 · Dependent transducer</a><a href="#optical">7 · Optical proposal</a><a href="#shared-semantics">8 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Two independent foundations feed a universal relation and two physically different intervention branches</h2></div>
+        <p class="lead dropcap">The conceptual separation and the operational measurement model are independent roots. Operational definitions feed the universal correlation tradeoff. From there one branch adds input dispersions to obtain the generalized relation; the other imposes independent intervention to recover the product-only law. A BAE amplifier realizes the latter. A dependent transducer tests the generalized branch and feeds the optical proposal. The final route conjoins all eight results.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node warning"><strong>Three uncertainty formulations</strong><span>preparation dispersion · device noise/disturbance · joint measurement · no universal reduction</span></div></div>
+            <div class="route-branch"><div class="route-node primary"><strong>Operational object–probe model</strong><span>rms error · rms disturbance · zero-value equivalences</span></div><div class="route-arrow" aria-hidden="true">↓ commutator identity</div><div class="route-node entropy"><strong>Universal correlation tradeoff</strong><span>error × disturbance plus correlation contribution</span></div></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ two descendants of the universal relation</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node extension"><strong>Independent intervention</strong><span>correlation vanishes · product-only law</span></div><div class="route-arrow" aria-hidden="true">↓</div><div class="route-node primary"><strong>BAE benchmark</strong><span>minimum product attained</span></div></div>
+            <div class="route-branch"><div class="route-node extension"><strong>Generalized relation</strong><span>input dispersions bound cross terms · arbitrary apparatus</span></div><div class="route-arrow" aria-hidden="true">↓</div><div class="route-node warning"><strong>Dependent transducer</strong><span>zero product violates product-only law · generalized relation retained</span></div><div class="route-arrow" aria-hidden="true">↓</div><div class="route-node warning"><strong>Optical implementation proposal</strong><span>factorization and homodyne readout · not experimentally confirmed</span></div></div>
+          </div>
+          <figcaption id="route-caption">Figure 1. Nine routes. The product-only and generalized relations occupy different logical branches; the transducer violates only the former.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Prepared-state dispersion to device accuracy</td><td><span class="status paper-derivation">formally separated</span></td><td>Preparation and apparatus error are distinct.</td></tr>
+          <tr><td>Sequential noiseless follow-up to product law</td><td><span class="status paper-derivation">conditional reduction</span></td><td>Joint unbiasedness is required and not guaranteed.</td></tr>
+          <tr><td>Object–probe dynamics to rms meanings</td><td><span class="status paper-derivation">operational calculation</span></td><td>Error and disturbance have separate zero-value criteria.</td></tr>
+          <tr><td>Output commutation to correlation tradeoff</td><td><span class="status paper-derivation">operator calculation</span></td><td>The additional correlation term is retained.</td></tr>
+          <tr><td>Correlation tradeoff to generalized relation</td><td><span class="status imported">input-dispersion bound plus derivation</span></td><td>Represented state dispersions are explicit inputs.</td></tr>
+          <tr><td>Universal relation to product-only law</td><td><span class="status paper-derivation">sufficient condition</span></td><td>Independent intervention makes the correlation term vanish.</td></tr>
+          <tr><td>Linear interaction to independent intervention</td><td><span class="status paper-derivation">formally blocked</span></td><td>The dependent transducer is linear but outside the sufficient condition.</td></tr>
+          <tr><td>Optical factorization to experiment</td><td><span class="status expectation">implementation proposal</span></td><td>Experimental confirmation is explicitly incomplete.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="formulations">
+        <div class="section-head"><span class="section-number">02</span><h2>Preparation dispersion, device noise–disturbance, and joint-measurement noise are not the same uncertainty statement</h2></div>
+        <p class="lead">The setup contains three relations. Robertson dispersion concerns the prepared state's two observable dispersions. A product noise–disturbance law is proposed for a selected apparatus. A joint-measurement product law is conditional on unbiased joint measurement.</p>
+
+        <p>The sequential assessment appends a noiseless measurement of the disturbed observable. The first joint-output noise equals the original apparatus error; the second equals its disturbance. Thus the joint law would imply the product-only error–disturbance law if the combined apparatus were jointly unbiased.</p>
+
+        <div class="equation conclusion" id="eq-formulations">
+          first apparatus + noiseless follow-up measurement
+          <br>
+          ⇒ joint noise 1 = original measurement error,
+          joint noise 2 = original disturbance,
+          and joint unbiasedness would imply the product-only law;
+          <br>
+          but noiseless follow-up does not guarantee joint unbiasedness,
+          the reduction is not universal,
+          and prepared-state dispersion does not directly constrain device accuracy.
+          <span class="condition"><code>sequential_joint_measurement_analysis_separates_three_formulations</code>; arXiv PDF pp. 1–2</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>Two countermodels isolate the gaps: prepared-state dispersion need not supply a device tradeoff, and a noiseless follow-up need not force joint unbiasedness.</p>
+      </section>
+
+      <section id="definitions">
+        <div class="section-head"><span class="section-number">03</span><h2>Error and disturbance acquire operational meaning in a general indirect-measurement model</h2></div>
+        <p class="lead">The model selects an object and probe, an input object state and probe state in product form, a finite unitary measuring interaction, a probe meter read after that interaction, a recorded output, and the Born-rule distribution.</p>
+
+        <div class="equation conclusion" id="eq-definitions">
+          product object–probe input + unitary interaction + output probe meter
+          + supplied definitions calculation
+          <br>
+          ⇒ measurement error = rms output-meter deviation from the input observable,
+          zero error iff the measurement is precise,
+          <br>
+          disturbance = rms change of the second observable,
+          zero disturbance iff its distribution is unchanged.
+          <span class="condition"><code>system_probe_model_establishes_operational_definitions</code>; arXiv PDF p. 2, equations (7)–(8)</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>These are apparatus- and intervention-dependent quantities. They are not identified with the input state's dispersions.</p>
+      </section>
+
+      <section id="universal">
+        <div class="section-head"><span class="section-number">04</span><h2>The operator identity first yields a correlation-corrected relation, then dispersion bounds yield the generalized form</h2></div>
+        <p class="lead">The universal setup defines noise and disturbance operators and assumes that the output meter commutes with the output disturbed observable. The supplied calculation derives their commutator identity, applies the triangle inequality, and applies state dispersion to the noise and disturbance operators.</p>
+
+        <div class="equation conclusion" id="eq-correlation">
+          output-meter/output-observable commutation
+          + noise and disturbance operators
+          + commutator identity + triangle and operator-dispersion bounds
+          <br>
+          ⇒ commutatorHalfBound ≤ error × disturbance
+          + correlationMagnitude / 2.
+          <span class="condition"><code>EquationFourteenUniversalCorrelationTradeoffFormulaAt</code> retained by <code>universal_correlation_tradeoff_calculation_retains_equation_fourteen</code>; arXiv PDF p. 3, equation (14)</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>The generalized route additionally represents the two input-state dispersions. Its cross-term calculation bounds the correlation contribution by error, disturbance, and those dispersions.</p>
+
+        <div class="equation conclusion" id="eq-generalized">
+          commutatorHalfBound ≤ error × disturbance
+          + error × input dispersion of the disturbed observable
+          + input dispersion of the measured observable × disturbance,
+          <br>
+          universally for the selected description, apparatus, observables, and input state.
+          <span class="condition"><code>EquationFifteenGeneralizedTradeoffFormulaAt</code> retained by <code>generalized_tradeoff_calculation_retains_equation_fifteen</code>; arXiv PDF p. 3, equation (15)</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>The source map records the input-dispersion representation as an imported result. Violation of the product-only law therefore does not refute this generalized relation.</p>
+      </section>
+
+      <section id="independent">
+        <div class="section-head"><span class="section-number">05</span><h2>Independent intervention removes the correlation contribution and recovers the product-only law</h2></div>
+        <p class="lead">Independent intervention is a definition: the noise and disturbance operators are probe-only in the selected regime. The supplied calculation then makes the correlation term vanish.</p>
+
+        <div class="equation conclusion" id="eq-product-law">
+          established universal correlation relation
+          + independent intervention
+          <br>
+          ⇒ correlation contribution = 0
+          and commutatorHalfBound ≤ error × disturbance.
+          <span class="condition"><code>EquationTwoProductOnlyTradeoffFormulaAt</code> retained by <code>independent_intervention_calculation_retains_equation_two</code>; arXiv PDF p. 3, equation (2)</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <h3>Back-action-evading benchmark</h3>
+        <p>The BAE setup selects quadrature input–output relations, a scaled probe meter, a vacuum probe, and independent intervention. Its calculation leaves the measured quadrature undisturbed, calculates error and conjugate disturbance, and attains the minimum product benchmark.</p>
+
+        <div class="equation" id="eq-bae">
+          BAE amplifier + selected meter + vacuum probe
+          + independent intervention calculation
+          <br>
+          ⇒ measured quadrature undisturbed,
+          error and conjugate disturbance calculated,
+          and minimum product 1/4 attained in the paper's normalization.
+          <span class="condition"><code>bae_amplifier_attains_independent_intervention_product_bound</code>; arXiv PDF p. 4</span>
+          <span class="eqno">(6)</span>
+        </div>
+      </section>
+
+      <section id="transducer">
+        <div class="section-head"><span class="section-number">06</span><h2>A dependent noiseless transducer violates the product-only law without violating the generalized relation</h2></div>
+        <p class="lead">The transducer setup consumes the generalized relation, selects linear input–output relations, a probe-quadrature meter, a nearly sharp probe preparation, and dependent intervention.</p>
+
+        <div class="equation conclusion" id="eq-transducer">
+          noiseless quadrature transducer + nearly sharp probe
+          + dependent-intervention calculation
+          <br>
+          ⇒ measurement error = 0,
+          measured quadrature nearly undisturbed,
+          error × conjugate disturbance = 0,
+          product-only bound violated,
+          generalized tradeoff retained,
+          and linearity not sufficient for the product-only law.
+          <span class="condition"><code>dependent_transducer_violates_product_law_not_generalized_tradeoff</code>; arXiv PDF p. 4, equations (22)–(23)</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>This is not a contradiction with the BAE route. The BAE amplifier satisfies independent intervention; the transducer is explicitly dependent. The countermodel <code>linear_interaction_does_not_force_independent_intervention</code> prevents linear dynamics from erasing that distinction.</p>
+      </section>
+
+      <section id="optical">
+        <div class="section-head"><span class="section-number">07</span><h2>The violation is accompanied by a calculated optical implementation proposal, not a completed experiment</h2></div>
+        <p class="lead">The optical setup starts from the dependent-transducer result and specifies a five-step sequence—three polarization rotations and two opposite parametric amplifications—with a selected parameter constraint.</p>
+
+        <div class="equation conclusion" id="eq-optical">
+          five-step linear-optical sequence + parameter constraint
+          + supplied factorization and readout calculation
+          <br>
+          ⇒ conjugate BAE factorization,
+          composition realizes the transducer,
+          homodyne readout implements the selected measurement,
+          experimental implementation proposed,
+          and experimental confirmation not completed.
+          <span class="condition"><code>optical_sequence_establishes_implementation_proposal</code>; arXiv PDF pp. 5–6</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>The proposal's source-map step has author-expectation status. A formal countermodel blocks the inference from implementability proposal to experimental confirmation.</p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">08</span><h2>The formulation, definition, universal, and generalized routes realize a reusable operational tradeoff</h2></div>
+        <p class="lead">The shared adapter selects the object system, prepared object state, composite interaction-input state, apparatus, intervention, two observables, record, operational error and disturbance, and commutator bound. It retains the product-state bridge that embeds the prepared object state into the object-probe input.</p>
+
+        <p>Applicability consumes the operational definitions, universal correlation result, generalized result, and formulation distinction. Its paper-local tradeoff predicate retains <code>EquationFourteenUniversalCorrelationTradeoffFormulaAt</code> together with the named universal calculation. It retains a universal operational scope while explicitly denying universal reduction to joint measurement and denying identification of device error/disturbance with prepared-state dispersion.</p>
+
+        <p>The scalar <code>TradeoffFormulaReadout</code> is intentionally not promoted into the shared framework: Heisenberg's microscope route has a different numerical calculation. The shared layer keeps the apparatus-level logical organization; Ozawa's equations (2), (14), and (15) remain paper-local until independent reuse earns a common value-level interface.</p>
+
+        <p>The same route directly realizes <code>universal_measurement_route_realizes_structural_operational_tradeoff_explanation</code>. Its typed constraint retains the complete object-probe apparatus instance, whereas the distinct phenomenon retains only the observable- and apparatus-indexed RMS error/disturbance tradeoff. Satisfaction requires equations (7)-(8), the universal relation, its qualified scope, and the explicit preparation-dispersion separation; no established terminal result is consumed.</p>
+        <p>The stronger source-sensitive route starts from eight raw paper premises: the system-probe setup and rms-definition calculation, local commutator/correlation setup and calculation, generalized setup and calculation, and the formulation setup and assessment. <code>system_probe_source_inputs_make_shared_operational_route_applicable</code> reconstructs the shared route, while <code>system_probe_source_inputs_realize_source_structural_operational_tradeoff_explanation</code> supplies the typed <code>systemProbeRmsDefinitionsCommutatorCorrelationAndFormulationSeparation</code> token. The resulting apparatus phenomenon is shared without identifying this derivation with Heisenberg's microscope argument.</p>
+
+        <div class="equation conclusion" id="eq-shared-operational">
+          operational definitions + universal correlation tradeoff
+          + generalized universal tradeoff + formulation distinction
+          + prepared-object-to-product-input bridge
+          <br>
+          ⇒ established shared operational error–disturbance relation
+          with the preparation/device and joint-reduction scope retained.
+          <span class="condition"><code>product_preparation_supplies_composite_measurement_input</code> and <code>universal_measurement_results_realize_shared_operational_tradeoff</code></span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>Grounding is conditional and setup-bounded. It requires the selected general object–probe measurement setup and preparation-to-product-input bridge, that indirect quantum-measurement theory use the selected model, that the model represent the selected system–probe experiment, and that every shared claim transfer to both theory and world predicates. It does not consume the RMS-definition result, either inequality, the scope result, or the established endpoint.</p>
+
+        <div class="equation" id="eq-grounded-operational">
+          selected general measurement setup
+          + established shared relation
+          + theory use + world representation
+          + theory and world claim-transfer bridges
+          <br>
+          ⇒ grounded operational error–disturbance result,
+          and every shared claim transfers to theory entailment and experimental-world truth.
+          <span class="condition"><code>paper_routes_establish_grounded_operational_error_disturbance</code> and <code>grounded_operational_route_transfers_every_shared_claim</code></span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <p>The full <code>CompleteScopedResult</code> separately conjoins the formulation distinction, definitions, both universal relations, independent law, BAE example, transducer violation, and optical proposal.</p>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-formulations" data-concept-definition><h3>Three uncertainty formulations</h3><p>Preparation dispersion, device noise–disturbance, and joint-measurement noise, with only conditional links among them.</p><span class="source-anchor"><code>EstablishedUncertaintyFormulationDistinction</code></span></article>
+          <article class="concept-entry" id="concept-error" data-concept-definition><h3>Operational measurement error</h3><p>The rms deviation of the output probe meter from the measured input observable, with zero equivalent to precision.</p><span class="source-anchor"><code>EstablishedOperationalDefinitions</code></span></article>
+          <article class="concept-entry" id="concept-disturbance" data-concept-definition><h3>Operational disturbance</h3><p>The rms change in the disturbed observable, with zero equivalent to unchanged output distribution.</p><span class="source-anchor"><code>EstablishedOperationalDefinitions</code></span></article>
+          <article class="concept-entry" id="concept-correlation" data-concept-definition><h3>Universal correlation tradeoff</h3><p>The operator-derived error–disturbance relation retaining an additional correlation contribution.</p><span class="source-anchor"><code>EstablishedUniversalCorrelationTradeoff</code></span></article>
+          <article class="concept-entry" id="concept-generalized" data-concept-definition><h3>Generalized universal relation</h3><p>The apparatus-independent bound obtained by controlling correlation cross terms with input-state dispersions.</p><span class="source-anchor"><code>EstablishedGeneralizedTradeoff</code></span></article>
+          <article class="concept-entry" id="concept-independent" data-concept-definition><h3>Independent intervention</h3><p>The sufficient condition under which the correlation term vanishes and the product-only law is recovered.</p><span class="source-anchor"><code>EstablishedIndependentInterventionProductLaw</code></span></article>
+          <article class="concept-entry" id="concept-bae" data-concept-definition><h3>BAE product benchmark</h3><p>The independent-intervention amplifier example attaining the minimum product value.</p><span class="source-anchor"><code>EstablishedBAEProductBenchmark</code></span></article>
+          <article class="concept-entry" id="concept-transducer" data-concept-definition><h3>Dependent transducer violation</h3><p>The zero-product example violating only the product law while retaining the generalized relation.</p><span class="source-anchor"><code>EstablishedDependentInterventionViolation</code></span></article>
+          <article class="concept-entry" id="concept-optical" data-concept-definition><h3>Optical implementation proposal</h3><p>The BAE-factorized five-step optical sequence with homodyne readout and no completed experimental confirmation.</p><span class="source-anchor"><code>EstablishedOpticalImplementationProposal</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared operational tradeoff</h3><p>The reusable apparatus-level error–disturbance semantics with an explicit prepared-object-to-product-input bridge, universal scope, and preparation/joint-measurement boundaries.</p><span class="source-anchor"><code>product_preparation_supplies_composite_measurement_input</code> · <code>sharedOperationalErrorDisturbanceModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, blocked shortcuts, and provenance</h2></div>
+        <p>The source map declares nine routes, thirty-four claims, and thirty-four sourced steps. Three of those claims retain the value-level formulas for equations (2), (14), and (15). Coverage interprets every atom, certifies every route, and proves exhaustive realization. The eight-part complete scoped result is the declared main conclusion.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Uncertainty formulations</td><td>—</td><td>Preparation/device/joint distinction</td><td><span class="status paper-derivation">independent conceptual root</span></td></tr>
+          <tr><td>Operational definitions</td><td>—</td><td>Rms error and disturbance meanings</td><td><span class="status paper-derivation">independent measurement root</span></td></tr>
+          <tr><td>Universal correlation tradeoff</td><td>Operational definitions</td><td>Correlation-corrected relation and equation (14)</td><td><span class="status paper-derivation">operator commutator derivation</span></td></tr>
+          <tr><td>Generalized tradeoff</td><td>Universal correlation</td><td>Universal dispersion-augmented relation and equation (15)</td><td><span class="status imported">imported dispersion plus derivation</span></td></tr>
+          <tr><td>Independent intervention</td><td>Universal correlation</td><td>Product-only law and equation (2) under sufficient condition</td><td><span class="status paper-derivation">conditional recovery</span></td></tr>
+          <tr><td>BAE benchmark</td><td>Independent intervention</td><td>Minimum product attained</td><td><span class="status paper-derivation">independent example</span></td></tr>
+          <tr><td>Dependent transducer</td><td>Generalized tradeoff</td><td>Product violation with generalized bound retained</td><td><span class="status paper-derivation">dependent counterexample</span></td></tr>
+          <tr><td>Optical implementation</td><td>Dependent transducer</td><td>Unconfirmed implementation proposal</td><td><span class="status expectation">experimental proposal</span></td></tr>
+          <tr><td>Complete assessment</td><td>All eight prior routes</td><td>Complete scoped conjunction</td><td><span class="status deduction">logical synthesis</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Formulations · <code>uncertainty_formulations_route_is_semantically_realized</code></summary><div>Certifies the three formulations, sequential noiseless follow-up, conditional transfer, and three failures of universal identification.</div></details>
+        <details><summary>Definitions · <code>operational_definitions_route_is_semantically_realized</code></summary><div>Certifies the complete object–probe setup, rms definitions, and both zero-value equivalences.</div></details>
+        <details><summary>Correlation relation · <code>universal_correlation_tradeoff_route_is_semantically_realized</code></summary><div>Consumes definitions and certifies output commutation, operator identity, triangle bound, operator dispersion, the value-level equation (14), and universal correlation result.</div></details>
+        <details><summary>Generalized relation · <code>generalized_tradeoff_route_is_semantically_realized</code></summary><div>Consumes the universal route and certifies represented input dispersions, cross-term bounds, the value-level equation (15), and all-apparatus universality.</div></details>
+        <details><summary>Independent intervention · <code>independent_intervention_route_is_semantically_realized</code></summary><div>Consumes the universal route and certifies correlation cancellation, the recovered value-level equation (2), and conditional product-law universality.</div></details>
+        <details><summary>BAE benchmark · <code>bae_benchmark_route_is_semantically_realized</code></summary><div>Consumes the independent branch and certifies its quadrature setup, error/disturbance calculation, and minimum product.</div></details>
+        <details><summary>Dependent transducer · <code>dependent_transducer_route_is_semantically_realized</code></summary><div>Consumes the generalized branch and certifies zero error/product, product violation, generalized retention, and the linearity limitation.</div></details>
+        <details><summary>Optical proposal · <code>optical_implementation_route_is_semantically_realized</code></summary><div>Consumes the transducer and certifies optical factorization, composition, homodyne readout, proposal, and lack of confirmation.</div></details>
+        <details><summary>Complete paper · <code>complete_assessment_route_is_semantically_realized</code></summary><div>Consumes all eight substantive certificates and assembles the complete scoped result.</div></details>
+
+        <h3>All thirty-four source-mapped claims</h3>
+        <table><thead><tr><th>Claim group</th><th>Source anchor</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Formulation setup, sequential assessment, and distinction</td><td>arXiv PDF pp. 1–2, equations (4a–b)</td><td>Physical setup and paper derivation</td></tr>
+          <tr><td>Measurement setup, definitions calculation, and operational definitions</td><td>p. 2, equations (7)–(8)</td><td>Physical setup and paper derivation</td></tr>
+          <tr><td>Universal local setup, assembled setup, commutator calculation, equation (14), and correlation tradeoff</td><td>pp. 2–3, equation (14)</td><td>Physical setup and operator derivation</td></tr>
+          <tr><td>Generalized local setup, assembled setup, cross-term calculation, equation (15), and universal relation</td><td>p. 3, equation (15)</td><td>Imported dispersion input and derivation</td></tr>
+          <tr><td>Independent local setup, assembled setup, cancellation calculation, equation (2), and product law</td><td>p. 3</td><td>Definition and paper derivation</td></tr>
+          <tr><td>BAE local setup, assembled setup, calculation, and benchmark</td><td>p. 4, equations (17a–d)</td><td>Physical example and calculation</td></tr>
+          <tr><td>Transducer local setup, assembled setup, calculation, and dependent violation</td><td>p. 4, equations (22a–d), (23a–c)</td><td>Physical example and obstruction</td></tr>
+          <tr><td>Optical local setup, assembled setup, calculation, and proposal</td><td>pp. 5–6</td><td>Calculation and author expectation</td></tr>
+          <tr><td>Complete scoped result</td><td>p. 6</td><td>Checked conjunction</td></tr>
+        </tbody></table>
+
+        <h3>Six formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Prepared-state dispersion</td><td>Device error tradeoff</td><td><code>prepared_state_dispersion_does_not_supply_device_error_tradeoff</code></td></tr>
+          <tr><td>Noiseless follow-up</td><td>Joint unbiasedness</td><td><code>noiseless_followup_does_not_force_joint_unbiasedness</code></td></tr>
+          <tr><td>Product-only violation</td><td>Refutation of generalized tradeoff</td><td><code>product_only_violation_does_not_refute_generalized_tradeoff</code></td></tr>
+          <tr><td>Linear interaction</td><td>Independent intervention</td><td><code>linear_interaction_does_not_force_independent_intervention</code></td></tr>
+          <tr><td>Implementation proposal</td><td>Experimental confirmation</td><td><code>implementation_proposal_does_not_supply_experimental_confirmation</code></td></tr>
+          <tr><td>Nonnegative rms/magnitude data with positive commutator half-bound</td><td>Equations (2), (14), and (15)</td><td><code>named_tradeoff_outputs_do_not_supply_equations_two_fourteen_and_fifteen</code></td></tr>
+        </tbody></table>
+
+        <p>The six witnesses are quantitative. A valid prepared-state dispersion product coexists with a failed device product bound; a noiseless follow-up retains nonzero output bias; a dependent readout violates equation (2) while satisfying equations (14) and (15); a linear interaction retains object disturbance coupling; and a specified five-step homodyne proposal has no completed experimental trial. No apparatus-label truth table is used.</p>
+
+        <h3>Dependency and epistemic-status audits</h3>
+        <p><code>routes_have_exact_predecessor_graph</code> checks the nine direct route dependencies. The early and late source-contract audits keep local setups and implication-valued calculations premise-free; the early, middle, and late semantic-input audits check every setup, result, formula-retention, and synthesis step against its exact premise list. <code>tradeoff_routes_expose_equations_two_fourteen_and_fifteen</code> checks that all three value-level formulas are route outputs. <code>dependent_routes_consume_certified_predecessor_outputs</code> checks the remaining transitive source order. <code>generalized_tradeoff_retains_imported_dispersion_input</code> keeps the generalized relation dependent on represented state dispersions. <code>optical_proposal_retains_expectational_status</code> preserves the distinction between a calculated implementable sequence and an experimentally confirmed result.</p>
+
+        <h3>Shared-framework audit</h3>
+        <p><code>operational_error_disturbance_model_retains_paper_semantics</code> verifies the exact apparatus model. Applicability reconstructs operational setup, the prepared-object-to-product-input bridge, calculation, universal scope, and the two exclusions from four route results. <code>universal_measurement_results_realize_nonvacuous_shared_operational_route</code> exposes the complete direct route-used proposition. Theory–world grounding additionally requires the selected <code>GeneralMeasurementModelSetup</code> and remains independent of its RMS-definition, inequality, and scope outputs; the four explicit model-use, representation, and transfer bridges remain separate inputs.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source structure. <code>routes_have_exact_predecessor_graph</code> and the six premise/formula-boundary audits check that local setups, implication-valued contracts, and printed formulas are not hidden inside predecessor certificates. <code>every_source_claim_has_semantics</code> covers all thirty-four claims, and <code>route_semantic_realization_is_exhaustive</code> covers all nine routes. Operator, example, and optical calculations remain explicit theorem inputs.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>M. Ozawa, <em>Universally Valid Reformulation of the Heisenberg Uncertainty Principle on Noise and Disturbance in Measurement</em>, <em>Physical Review A</em> 67 (2003), 042105.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (36)</h3>
+            <p class="identifier-run"><code>named_tradeoff_outputs_do_not_supply_equations_two_fourteen_and_fifteen</code><span aria-hidden="true"> · </span><code>sequential_joint_measurement_analysis_separates_three_formulations</code><span aria-hidden="true"> · </span><code>system_probe_model_establishes_operational_definitions</code><span aria-hidden="true"> · </span><code>operational_definitions_and_universal_local_setup_yield_universal_setup</code><span aria-hidden="true"> · </span><code>commutator_identity_establishes_universal_correlation_tradeoff</code><span aria-hidden="true"> · </span><code>universal_correlation_tradeoff_calculation_retains_equation_fourteen</code><span aria-hidden="true"> · </span><code>universal_tradeoff_and_generalized_local_setup_yield_generalized_setup</code><span aria-hidden="true"> · </span><code>cross_term_bounds_establish_generalized_tradeoff</code><span aria-hidden="true"> · </span><code>generalized_tradeoff_calculation_retains_equation_fifteen</code><span aria-hidden="true"> · </span><code>universal_tradeoff_and_independent_local_setup_yield_independent_setup</code><span aria-hidden="true"> · </span><code>independent_intervention_recovers_product_only_law</code><span aria-hidden="true"> · </span><code>independent_intervention_calculation_retains_equation_two</code><span aria-hidden="true"> · </span><code>independent_product_law_and_bae_local_setup_yield_bae_setup</code><span aria-hidden="true"> · </span><code>bae_amplifier_attains_independent_intervention_product_bound</code><span aria-hidden="true"> · </span><code>generalized_tradeoff_and_transducer_local_setup_yield_transducer_setup</code><span aria-hidden="true"> · </span><code>dependent_transducer_violates_product_law_not_generalized_tradeoff</code><span aria-hidden="true"> · </span><code>dependent_violation_and_optical_local_setup_yield_optical_setup</code><span aria-hidden="true"> · </span><code>optical_sequence_establishes_implementation_proposal</code><span aria-hidden="true"> · </span><code>complete_paper_logic</code><span aria-hidden="true"> · </span><code>operational_error_disturbance_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>product_preparation_supplies_composite_measurement_input</code><span aria-hidden="true"> · </span><code>universal_measurement_results_make_shared_operational_route_applicable</code><span aria-hidden="true"> · </span><code>system_probe_source_inputs_make_shared_operational_route_applicable</code><span aria-hidden="true"> · </span><code>universal_measurement_route_realizes_structural_operational_tradeoff_explanation</code><span aria-hidden="true"> · </span><code>system_probe_source_inputs_realize_structural_operational_tradeoff_explanation</code><span aria-hidden="true"> · </span><code>system_probe_source_inputs_realize_source_structural_operational_tradeoff_explanation</code><span aria-hidden="true"> · </span><code>universal_measurement_results_realize_shared_operational_tradeoff</code><span aria-hidden="true"> · </span><code>universal_measurement_results_realize_nonvacuous_shared_operational_route</code><span aria-hidden="true"> · </span><code>operational_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>paper_routes_establish_grounded_operational_error_disturbance</code><span aria-hidden="true"> · </span><code>grounded_operational_route_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>prepared_state_dispersion_does_not_supply_device_error_tradeoff</code><span aria-hidden="true"> · </span><code>noiseless_followup_does_not_force_joint_unbiasedness</code><span aria-hidden="true"> · </span><code>product_only_violation_does_not_refute_generalized_tradeoff</code><span aria-hidden="true"> · </span><code>linear_interaction_does_not_force_independent_intervention</code><span aria-hidden="true"> · </span><code>implementation_proposal_does_not_supply_experimental_confirmation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (11)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>uncertainty_formulations_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>operational_definitions_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>universal_correlation_tradeoff_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>generalized_tradeoff_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>independent_intervention_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>bae_benchmark_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>dependent_transducer_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>optical_implementation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (13)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>early_source_contracts_and_local_setups_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>late_source_contracts_and_local_setups_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>early_setup_and_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>middle_setup_and_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>late_setup_and_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>tradeoff_routes_expose_equations_two_fourteen_and_fifteen</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>generalized_tradeoff_retains_imported_dispersion_input</code><span aria-hidden="true"> · </span><code>optical_proposal_retains_expectational_status</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (34)</h3>
+            <p class="identifier-run"><code>uncertaintyFormulationSetup</code><span aria-hidden="true"> · </span><code>sequentialJointMeasurementAssessment</code><span aria-hidden="true"> · </span><code>uncertaintyFormulationDistinction</code><span aria-hidden="true"> · </span><code>generalMeasurementModelSetup</code><span aria-hidden="true"> · </span><code>operationalDefinitionsCalculation</code><span aria-hidden="true"> · </span><code>operationalDefinitions</code><span aria-hidden="true"> · </span><code>universalCorrelationTradeoffLocalSetup</code><span aria-hidden="true"> · </span><code>universalCorrelationTradeoffSetup</code><span aria-hidden="true"> · </span><code>universalCorrelationTradeoffCalculation</code><span aria-hidden="true"> · </span><code>universalCorrelationTradeoffFormula</code><span aria-hidden="true"> · </span><code>universalCorrelationTradeoff</code><span aria-hidden="true"> · </span><code>generalizedTradeoffLocalSetup</code><span aria-hidden="true"> · </span><code>generalizedTradeoffSetup</code><span aria-hidden="true"> · </span><code>generalizedTradeoffCalculation</code><span aria-hidden="true"> · </span><code>generalizedTradeoffFormula</code><span aria-hidden="true"> · </span><code>generalizedTradeoff</code><span aria-hidden="true"> · </span><code>independentInterventionLocalSetup</code><span aria-hidden="true"> · </span><code>independentInterventionSetup</code><span aria-hidden="true"> · </span><code>independentInterventionCalculation</code><span aria-hidden="true"> · </span><code>independentInterventionProductFormula</code><span aria-hidden="true"> · </span><code>independentInterventionProductLaw</code><span aria-hidden="true"> · </span><code>baeAmplifierLocalSetup</code><span aria-hidden="true"> · </span><code>baeAmplifierSetup</code><span aria-hidden="true"> · </span><code>baeAmplifierCalculation</code><span aria-hidden="true"> · </span><code>baeProductBenchmark</code><span aria-hidden="true"> · </span><code>noiselessTransducerLocalSetup</code><span aria-hidden="true"> · </span><code>noiselessTransducerSetup</code><span aria-hidden="true"> · </span><code>noiselessTransducerCalculation</code><span aria-hidden="true"> · </span><code>dependentInterventionViolation</code><span aria-hidden="true"> · </span><code>opticalImplementationLocalSetup</code><span aria-hidden="true"> · </span><code>opticalImplementationSetup</code><span aria-hidden="true"> · </span><code>opticalImplementationCalculation</code><span aria-hidden="true"> · </span><code>opticalImplementationProposal</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (34)</h3>
+            <p class="identifier-run"><code>formulationSetup</code><span aria-hidden="true"> · </span><code>sequentialAssessment</code><span aria-hidden="true"> · </span><code>formulationDistinction</code><span aria-hidden="true"> · </span><code>measurementSetup</code><span aria-hidden="true"> · </span><code>definitionsCalculation</code><span aria-hidden="true"> · </span><code>operationalDefinitions</code><span aria-hidden="true"> · </span><code>universalLocalSetup</code><span aria-hidden="true"> · </span><code>universalSetup</code><span aria-hidden="true"> · </span><code>universalCalculation</code><span aria-hidden="true"> · </span><code>universalFormula</code><span aria-hidden="true"> · </span><code>universalTradeoff</code><span aria-hidden="true"> · </span><code>generalizedLocalSetup</code><span aria-hidden="true"> · </span><code>generalizedSetup</code><span aria-hidden="true"> · </span><code>generalizedCalculation</code><span aria-hidden="true"> · </span><code>generalizedFormula</code><span aria-hidden="true"> · </span><code>generalizedTradeoff</code><span aria-hidden="true"> · </span><code>independentLocalSetup</code><span aria-hidden="true"> · </span><code>independentSetup</code><span aria-hidden="true"> · </span><code>independentCalculation</code><span aria-hidden="true"> · </span><code>independentProductFormula</code><span aria-hidden="true"> · </span><code>independentProductLaw</code><span aria-hidden="true"> · </span><code>baeLocalSetup</code><span aria-hidden="true"> · </span><code>baeSetup</code><span aria-hidden="true"> · </span><code>baeCalculation</code><span aria-hidden="true"> · </span><code>baeBenchmark</code><span aria-hidden="true"> · </span><code>transducerLocalSetup</code><span aria-hidden="true"> · </span><code>transducerSetup</code><span aria-hidden="true"> · </span><code>transducerCalculation</code><span aria-hidden="true"> · </span><code>dependentViolation</code><span aria-hidden="true"> · </span><code>opticalLocalSetup</code><span aria-hidden="true"> · </span><code>opticalSetup</code><span aria-hidden="true"> · </span><code>opticalCalculation</code><span aria-hidden="true"> · </span><code>opticalProposal</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (34)</h3>
+            <p class="identifier-run"><code>stateFormulationSetup</code><span aria-hidden="true"> · </span><code>supplySequentialAssessment</code><span aria-hidden="true"> · </span><code>deriveFormulationDistinction</code><span aria-hidden="true"> · </span><code>stateMeasurementSetup</code><span aria-hidden="true"> · </span><code>supplyDefinitionsCalculation</code><span aria-hidden="true"> · </span><code>deriveOperationalDefinitions</code><span aria-hidden="true"> · </span><code>stateUniversalLocalSetup</code><span aria-hidden="true"> · </span><code>deriveUniversalSetup</code><span aria-hidden="true"> · </span><code>supplyUniversalCalculation</code><span aria-hidden="true"> · </span><code>retainUniversalFormula</code><span aria-hidden="true"> · </span><code>deriveUniversalTradeoff</code><span aria-hidden="true"> · </span><code>stateGeneralizedLocalSetup</code><span aria-hidden="true"> · </span><code>deriveGeneralizedSetup</code><span aria-hidden="true"> · </span><code>supplyGeneralizedCalculation</code><span aria-hidden="true"> · </span><code>retainGeneralizedFormula</code><span aria-hidden="true"> · </span><code>deriveGeneralizedTradeoff</code><span aria-hidden="true"> · </span><code>stateIndependentLocalSetup</code><span aria-hidden="true"> · </span><code>deriveIndependentSetup</code><span aria-hidden="true"> · </span><code>supplyIndependentCalculation</code><span aria-hidden="true"> · </span><code>retainIndependentProductFormula</code><span aria-hidden="true"> · </span><code>deriveIndependentProductLaw</code><span aria-hidden="true"> · </span><code>stateBaeLocalSetup</code><span aria-hidden="true"> · </span><code>deriveBaeSetup</code><span aria-hidden="true"> · </span><code>supplyBaeCalculation</code><span aria-hidden="true"> · </span><code>deriveBaeBenchmark</code><span aria-hidden="true"> · </span><code>stateTransducerLocalSetup</code><span aria-hidden="true"> · </span><code>deriveTransducerSetup</code><span aria-hidden="true"> · </span><code>supplyTransducerCalculation</code><span aria-hidden="true"> · </span><code>deriveDependentViolation</code><span aria-hidden="true"> · </span><code>stateOpticalLocalSetup</code><span aria-hidden="true"> · </span><code>deriveOpticalSetup</code><span aria-hidden="true"> · </span><code>supplyOpticalCalculation</code><span aria-hidden="true"> · </span><code>deriveOpticalProposal</code><span aria-hidden="true"> · </span><code>combineCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (9)</h3>
+            <p class="identifier-run"><code>uncertaintyFormulations</code><span aria-hidden="true"> · </span><code>operationalDefinitions</code><span aria-hidden="true"> · </span><code>universalCorrelationTradeoff</code><span aria-hidden="true"> · </span><code>generalizedTradeoff</code><span aria-hidden="true"> · </span><code>independentIntervention</code><span aria-hidden="true"> · </span><code>baeBenchmark</code><span aria-hidden="true"> · </span><code>dependentTransducer</code><span aria-hidden="true"> · </span><code>opticalImplementation</code><span aria-hidden="true"> · </span><code>completeAssessment</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (9)</h3>
+            <p class="identifier-run"><code>conceptualSeparation</code><span aria-hidden="true"> · </span><code>operationalDefinition</code><span aria-hidden="true"> · </span><code>operatorCommutatorDerivation</code><span aria-hidden="true"> · </span><code>universalBoundDerivation</code><span aria-hidden="true"> · </span><code>sufficientConditionRecovery</code><span aria-hidden="true"> · </span><code>independentInterventionExample</code><span aria-hidden="true"> · </span><code>dependentInterventionCounterexample</code><span aria-hidden="true"> · </span><code>experimentalProposal</code><span aria-hidden="true"> · </span><code>scopedSynthesis</code></p>
+          </div>
+        </div>
+      </details>
+          <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="uncertaintyFormulations">
+        <h3 data-route-field="identifier"><code>uncertaintyFormulations</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conceptualSeparation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFormulationSetup</code>, <code>supplySequentialAssessment</code>, <code>deriveFormulationDistinction</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>formulationDistinction</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="operationalDefinitions">
+        <h3 data-route-field="identifier"><code>operationalDefinitions</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>operationalDefinition</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMeasurementSetup</code>, <code>supplyDefinitionsCalculation</code>, <code>deriveOperationalDefinitions</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>operationalDefinitions</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="universalCorrelationTradeoff">
+        <h3 data-route-field="identifier"><code>universalCorrelationTradeoff</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>operatorCommutatorDerivation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>operationalDefinitions</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateUniversalLocalSetup</code>, <code>deriveUniversalSetup</code>, <code>supplyUniversalCalculation</code>, <code>retainUniversalFormula</code>, <code>deriveUniversalTradeoff</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>universalFormula</code>, <code>universalTradeoff</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="independentIntervention">
+        <h3 data-route-field="identifier"><code>independentIntervention</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>sufficientConditionRecovery</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>universalCorrelationTradeoff</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateIndependentLocalSetup</code>, <code>deriveIndependentSetup</code>, <code>supplyIndependentCalculation</code>, <code>retainIndependentProductFormula</code>, <code>deriveIndependentProductLaw</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>independentProductFormula</code>, <code>independentProductLaw</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="generalizedTradeoff">
+        <h3 data-route-field="identifier"><code>generalizedTradeoff</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>universalBoundDerivation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>universalCorrelationTradeoff</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateGeneralizedLocalSetup</code>, <code>deriveGeneralizedSetup</code>, <code>supplyGeneralizedCalculation</code>, <code>retainGeneralizedFormula</code>, <code>deriveGeneralizedTradeoff</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>generalizedFormula</code>, <code>generalizedTradeoff</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="baeBenchmark">
+        <h3 data-route-field="identifier"><code>baeBenchmark</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>independentInterventionExample</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>independentIntervention</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateBaeLocalSetup</code>, <code>deriveBaeSetup</code>, <code>supplyBaeCalculation</code>, <code>deriveBaeBenchmark</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>baeBenchmark</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="dependentTransducer">
+        <h3 data-route-field="identifier"><code>dependentTransducer</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>dependentInterventionCounterexample</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>generalizedTradeoff</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateTransducerLocalSetup</code>, <code>deriveTransducerSetup</code>, <code>supplyTransducerCalculation</code>, <code>deriveDependentViolation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>dependentViolation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="opticalImplementation">
+        <h3 data-route-field="identifier"><code>opticalImplementation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>experimentalProposal</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>dependentTransducer</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateOpticalLocalSetup</code>, <code>deriveOpticalSetup</code>, <code>supplyOpticalCalculation</code>, <code>deriveOpticalProposal</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>opticalProposal</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeAssessment">
+        <h3 data-route-field="identifier"><code>completeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>scopedSynthesis</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>uncertaintyFormulations</code>, <code>operationalDefinitions</code>, <code>universalCorrelationTradeoff</code>, <code>independentIntervention</code>, <code>generalizedTradeoff</code>, <code>baeBenchmark</code>, <code>dependentTransducer</code>, <code>opticalImplementation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>combineCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving nine routes, thirty-four claims, three value-level tradeoff formulas, three-formulation separation, rms operational definitions, correlation and generalized universal relations, conditional product law, BAE benchmark, dependent-transducer violation, unconfirmed optical proposal, grounded shared semantics, six countermodels, and thirteen source-map audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Ozawa2003.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Ozawa2003/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Ozawa2003/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-formulations","label":"Concepts: three formulations","terms":["three uncertainty formulations","preparation dispersion","joint-measurement noise","formulation distinction"]},
+      {"target":"concept-error","label":"Definition: measurement error","terms":["operational measurement error","measurement error","rms output-meter deviation","device error"]},
+      {"target":"concept-disturbance","label":"Definition: disturbance","terms":["operational disturbance","observable disturbance","rms change","zero disturbance"]},
+      {"target":"concept-correlation","label":"Universal: correlation tradeoff","terms":["universal correlation tradeoff","correlation-corrected relation","correlation contribution","correlation term"]},
+      {"target":"concept-generalized","label":"Universal: generalized relation","terms":["generalized universal relation","generalized relation","generalized tradeoff","input-state dispersions"]},
+      {"target":"concept-independent","label":"Condition: independent intervention","terms":["independent intervention","product-only law","sufficient condition"]},
+      {"target":"concept-bae","label":"Example: BAE benchmark","terms":["BAE product benchmark","BAE amplifier","back-action-evading amplifier","minimum product"]},
+      {"target":"concept-transducer","label":"Counterexample: dependent transducer","terms":["dependent transducer violation","dependent noiseless transducer","noiseless quadrature transducer","zero-product example"]},
+      {"target":"concept-optical","label":"Proposal: optical implementation","terms":["optical implementation proposal","five-step optical sequence","homodyne readout","optical factorization"]},
+      {"target":"concept-shared","label":"Shared semantics: operational tradeoff","terms":["shared operational tradeoff","shared operational error–disturbance relation","shared adapter"]},
+      {"target":"eq-formulations","label":"Equation 1: conditional reduction","terms":["joint noise 1"]},
+      {"target":"eq-definitions","label":"Equation 2: rms meanings","terms":["zero error iff"]},
+      {"target":"eq-correlation","label":"Equation 3: correlation relation","terms":["error × disturbance + correlation"]},
+      {"target":"eq-generalized","label":"Equation 4: generalized relation","terms":["input dispersion of the disturbed"]},
+      {"target":"eq-product-law","label":"Equation 5: product recovery","terms":["correlation contribution = 0"]},
+      {"target":"eq-bae","label":"Equation 6: BAE benchmark","terms":["minimum product 1/4"]},
+      {"target":"eq-transducer","label":"Equation 7: dependent violation","terms":["error × conjugate disturbance = 0"]},
+      {"target":"eq-optical","label":"Equation 8: optical proposal","terms":["experimental confirmation not completed"]},
+      {"target":"eq-shared-operational","label":"Equation 9: shared relation","terms":["preparation/device"]},
+      {"target":"eq-grounded-operational","label":"Equation 10: grounding and transfer","terms":["system–probe experiment"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

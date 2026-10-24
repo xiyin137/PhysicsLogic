@@ -1,0 +1,1326 @@
+                                      Spectral Gap and Exponential Decay of Correlations
+
+
+                                                                        Matthew B. Hastings1
+
+
+
+
+arXiv:math-ph/0507008v3 16 Dec 2005
+                                                                             Tohru Koma2
+
+                                      1
+                                          Center for Nonlinear Studies and Theoretical Division, Los Alamos National Laboratory, Los
+                                                                      Alamos, New Mexico 87545, USA
+                                                                       e-mail: hastings@lanl.gov
+                                      2
+                                          Department of Physics, Gakushuin University, Mejiro, Toshima-ku, Tokyo 171-8588, JAPAN
+                                                                 e-mail: tohru.koma@gakushuin.ac.jp
+
+
+
+
+                                      We study the relation between the spectral gap above the ground state and the decay of
+                                      the correlations in the ground state in quantum spin and fermion systems with short-range
+                                      interactions on a wide class of lattices. We prove that, if two observables anticommute
+                                      with each other at large distance, then the nonvanishing spectral gap implies exponential
+                                      decay of the corresponding correlation. When two observables commute with each other
+                                      at large distance, the connected correlation function decays exponentially under the gap
+                                      assumption. If the observables behave as a vector under the U(1) rotation of a global sym-
+                                      metry of the system, we use previous results on the large distance decay of the correlation
+                                      function to show the stronger statement that the correlation function itself, rather than
+                                      just the connected correlation function, decays exponentially under the gap assumption on
+                                      a lattice with a certain self-similarity in (fractal) dimensions D < 2. In particular, if the
+                                      system is translationally invariant in one of the spatial directions, then this self-similarity
+                                      condition is automatically satisfied. We also treat systems with long-range, power-law
+                                      decaying interactions.
+Spectral Gap and Exponential Decay of Correlations                                           2
+
+
+1     Introduction
+In non-relativistic quantum many-body systems, a folk theorem states that a nonvanishing
+spectral gap above the ground state implies exponentially decaying correlations in the
+ground state. Perhaps this has been the most popular folk theorem in this field since
+Haldane [1] predicted a “massive phase” in low dimensional, isotropic quantum systems.
+Quite recently, this statement was partially proved [2] for quantum lattice systems with a
+global U(1) symmetry in (fractal) dimensions D < 2. More precisely, a bound which decays
+to zero at large distance was obtained for correlation functions whose observables behave
+as a vector under the U(1)-rotation. Unfortunately, the bound is weaker than the expected
+exponential decay. On the other hand, exponential clustering of the correlations was also
+proved recently [3, 4] for quantum many-body lattice systems under the gap assumption.
+This is a non-relativistic version of Fredenhagen’s theorem [5, 6] of relativistic quantum
+field theory. Clearly the following natural question arises: can this clustering property
+be combined with the above bound for the decay of the correlations to yield the tighter,
+exponentially decaying bound for the correlation functions themselves, rather than just
+for the connected correlation functions? We emphasize that these are different statements;
+given clustering, the decay of the correlation functions requires also that certain matrix
+elements vanish in the ground state sector.
+    In this paper, we address this problem and reexamine the above folk theorem by relying
+on the exponential clustering of the correlations. Our first step is to provide a rigorous
+proof of the exponential clustering. We extend the previous results in this case to treat
+long-range interactions including both power-law and exponentially decaying interactions.
+In the former case, all the upper bounds for the correlations become power-law bounds.
+    We then prove that ground state correlation functions of observables which transform
+as vectors under a U(1) symmetry decay exponentially or with a power law, depending on
+the form of the interaction, given an additional assumption on a certain self-similarity. In
+particular, if the system is translationally invariant in one of the spatial directions, this
+self-similarity condition is automatically satisfied. Therefore the corresponding correlation
+functions decay exponentially for translationally invariant systems on one-dimensional
+regular lattices. As a byproduct, we also prove that, if two observables anticommute with
+each other at large distance, then the corresponding correlation in the ground state decays
+exponentially under the gap assumption for a wide class of lattice fermion systems with
+exponentially decaying interactions in any dimensions. In this case, we do not need any
+other assumption except for those on the interactions and the spectral gap.
+    This paper is organized as follows: In the next section, we give the precise definitions of
+the models, and describe our main results. In Section 3, we prove the clustering of generic
+correlation functions under the gap assumption, and obtain the upper decaying bound for
+the fermionic correlations. The decay of the bosonic correlations are treated in Section 4.
+Appendix A is devoted to the proof of the Lieb-Robinson bound for the group velocity
+of the information propagation in the models with a long-range interaction decaying by
+power law.
+Spectral Gap and Exponential Decay of Correlations                                                   3
+
+
+2     Models and main results
+We consider quantum systems on generic lattices [7]. Let Λs be a set of the sites,
+x, y, z, w, . . ., and Λb a set of the bonds, i.e., pairs of sites, {x, y}, {z, w}, . . .. We call
+the pair, Λ := (Λs , Λb), the lattice. If a sequence of sites, x0 , x1 , x2 , . . . , xn , satisfies
+{xj−1 , xj } ∈ Λb for j = 1, 2, . . . , n, then we say that the path, {x0 , x1 , x2 , . . . , xn }, has
+length n and connects x0 to xn . We denote by dist(x, y) the graph-theoretic distance
+which is defined to be the shortest path length that one needs to connect x to y. We
+denote by |X| the cardinality of the finite set X. The Hamiltonian HΛ is defined on the
+tensor product x∈Λs Hx of a finite dimensional Hilbert space Hx at each site x. We
+                     N
+
+assume supΛs supx dim Hx ≤ N < ∞. For a lattice fermion system, we consider the Fock
+space.
+    Consider the Hamiltonian of the form,
+                                                       X
+                                              HΛ =            hX ,                               (2.1)
+                                                       X⊂Λs
+
+where hX is the local Hamiltonian of the compact support X. We consider both power-law
+and exponentially decaying interactions hX .
+   For the power-law decaying interactions hX , we require the following conditions:
+
+Assumption 2.1 The interaction hX satisfies
+                                      X                       λ0
+                                             khX k ≤                                             (2.2)
+                                     X∋x,y             [1 + dist(x, y)]η
+
+with positive constants, λ0 and η, and the lattice Λ equipped with the metric satisfies
+                   X            1                   1                  p0
+                                        η
+                                          ×                 η
+                                                              ≤                                  (2.3)
+                   z∈Λs [1 + dist(x, z)]    [1 + dist(z, y)]    [1 + dist(x, y)]η
+
+with a positive constant p0 .
+
+Remark: If
+                                             X            1
+                                sup sup                           η
+                                                                    < ∞,                         (2.4)
+                                Λs      x    y∈Λs [1 + dist(x, y)]
+
+then the inequality (2.3) holds as follows:
+                    X           1                   1
+                                        η
+                                          ×
+                   z∈Λs [1 + dist(x, z)]    [1 + dist(z, y)]η
+                            1          X           [1 + dist(x, y)]η
+               =
+                    [1 + dist(x, y)]η z∈Λs [1 + dist(x, z)]η [1 + dist(z, y)]η
+                                                            η                     η
+                         1          X
+                                          η [1 + dist(x, z)] + [1 + dist(z, y)]
+               ≤                        2
+                 [1 + dist(x, y)]η z∈Λs       [1 + dist(x, z)]η [1 + dist(z, y)]η
+                                                 (                                     )
+                         1                        1                   1
+                                       2η
+                                   X
+               ≤                 η                        η
+                                                            +                   ,                (2.5)
+                 [1 + dist(x, y)] z∈Λs    [1 + dist(x, z)]    [1 + dist(z, y)]η
+Spectral Gap and Exponential Decay of Correlations                                               4
+
+
+where we have used the inequality, [1 + dist(x, y)]η ≤ 2η ([1 + dist(x, z)]η + [1 + dist(z, y)]η ).
+From the assumption (2.2) and the condition (2.4), one has
+                                            X
+                                      sup         khX k|X| ≤ s0 < ∞,                         (2.6)
+                                       x    X∋x
+
+where s0 is a positive constant which is independent of the volume of |Λs |.
+   Instead of these conditions, we can also require:
+
+Assumption 2.2 The interaction hX satisfies
+
+                                      khX k|X|[1 + diam(X)]η ≤ s1 < ∞,
+                                X
+                          sup                                                                (2.7)
+                           x    X∋x
+
+where η is a positive constant, diam(X) is the diameter of the set X, i.e., diam(X) =
+max{dist(x, y)| x, y ∈ X}, and s1 is a positive constant which is independent of the volume
+of |Λs |.
+
+   For exponentially decaying interactions hX , we require one of the following two as-
+sumptions:
+
+Assumption 2.3 There exists a positive η satisfying the condition (2.4). The interaction
+hX satisfies          X
+                          khX k ≤ λ0 exp[−(µ + ε) dist(x, y)]                      (2.8)
+                            X∋x,y
+
+with some positive constants, λ0 , µ and ε.
+
+Remark: From the conditions, we have
+
+                                                  λ′0 exp[−µ dist(x, y)]
+                       exp[−(µ + ε) dist(x, y)] ≤                                            (2.9)
+                                                      [1 + dist(x, y)]η
+
+with a positive constant λ′0 , and
+          X exp[−µ dist(x, z)]             exp[−µ dist(z, y)]   p0 exp[−µ dist(x, y)]
+                                      ×                       ≤                             (2.10)
+         z∈Λs   [1 + dist(x, z)]η           [1 + dist(z, y)]η      [1 + dist(x, y)]η
+
+with a positive constant p0 in the same way as in the preceding remark.
+
+
+Assumption 2.4 The interaction hX satisfies
+                                X
+                         sup          khX k|X| exp[µ diam(X)] ≤ s1 < ∞,                     (2.11)
+                           x    X∋x
+
+where µ is a positive constant, and s1 is a positive constant which is independent of the
+volume of |Λs |.
+Spectral Gap and Exponential Decay of Correlations                                              5
+
+
+Remark: This assumption is milder than that in [6] by the absence of the factor N 2|X|
+in the summand.
+   Further we assume the existence of a “uniform gap” above the ground state sector of
+the Hamiltonian HΛ . The precise definition of the “uniform gap” is:
+Definition 2.5 (Uniform gap): We say that there is a uniform gap above the ground
+state sector if the spectrum σ(HΛ ) of the Hamiltonian HΛ satisfies the following conditions:
+The ground state of the Hamiltonian HΛ is q-fold (quasi)degenerate in the sense that there
+are q eigenvalues, E0,1 , . . . , E0,q , in the ground state sector at the bottom of the spectrum
+of HΛ such that
+                       ∆E := max        {|E0,µ − E0,µ′ |} → 0 as |Λs | → ∞.                 (2.12)
+                               µ,µ   ′
+
+
+Further the distance between the spectrum, {E0,1 , . . . , E0,q }, of the ground state and the
+rest of the spectrum is larger than a positive constant ∆E which is independent of the
+volume |Λs |. Namely there is a spectral gap ∆E above the ground state sector.
+    Let AX , BY be observables with the support X, Y ⊂ Λs , respectively. We say that
+the pair of two observables, AX and BY , is fermionic if they satisfy the anicommutation
+relation, {AX , BY } = 0 for X ∩ Y = ∅. If they satisfy the commutation relation, then we
+call the pair bosonic.
+    Define the ground-state expectation as
+                                              1
+                                 h· · ·i0,Λ := Tr (· · ·)P0,Λ ,                     (2.13)
+                                              q
+where P0,Λ is the projection onto the ground state sector. For the infinite volume,
+                                h· · ·i0 := weak∗ - lim h· · ·i0,Λ ,                       (2.14)
+                                                   |Λs |↑∞
+
+where we take a suitable subsequence of finite lattices Λ going to the infinite volume so
+that the expectation converges to a linear functional for a set of quasilocal observables.
+Although the ground-state expectation thus constructed depends on the subsequence of
+the lattices and on the observables, our results below hold for any ground-state expectation
+thus constructed. Further, we denote by
+                             ω(· · ·) := weak∗ - lim hΦΛ , (· · ·)ΦΛ i                     (2.15)
+                                                |Λs |↑∞
+
+the ground-state expectation in the infinite volume for a normalized vector ΦΛ in the
+sector of the ground state for finite lattice Λ.
+Theorem 2.6 (Clustering of fermionic correlations): Let AX , BY be fermionic ob-
+servables with a compact support. Assume that there exists a uniform spectral gap ∆E > 0
+above the ground state sector in the spectrum of the Hamiltonian HΛ in the sense of Def-
+inition 2.5. Let ω be a ground-state expectation (2.15) in the infinite volume limit. Then
+the following bound is valid:
+                               1
+                 ω(AX BY ) − [ω(AX P0 BY ) − ω(BY P0 AX )]
+                         (
+                               2
+                            [1 + dist(X, Y )]−η̃ , for power-law decaying hX ;
+             ≤ Const. ×                                                              (2.16)
+                            exp[−µ̃ dist(X, Y )], for exponentially decaying hX ,
+Spectral Gap and Exponential Decay of Correlations                                                            6
+
+
+where P0 is the projection onto the sector of the infinite-volume ground state,1 and
+                                         η                             µ
+                             η̃ =                    and µ̃ =                 .                         (2.17)
+                                    1 + 2vη /∆E                   1 + 2vµ /∆E
+
+Here vη and vµ are, respectively, an increasing function of η and µ, and give an upper
+bound of the group velocity of the information propagation.
+
+Remark: Clearly there exists a maximum µmax such that the bound (2.8) holds for
+any µ ≤ µmax . Combining this observation with (2.17), there exists a maximum µ̃ =
+maxµ≤µmax {µ/(1 + 2vµ/∆E)} which gives the optimal decay bound. When the interaction
+hX is of finite range, one can take any large µ. But the upper bound vµ of the group
+velocity exponentially increases as µ increases because vµ depends on λ0 of (2.8). In
+consequence, a finite µ̃ gives the optimal bound.
+    Formally applying the identity, hAX P0 BY i0 = hBY P0 AX i0 , for the bound (2.16), we
+have the following decay bound for the correlation:2
+
+Corollary 2.7 Let AX , BY be fermionic observables with a compact support. Assume that
+there exists a uniform spectral gap ∆E > 0 above the ground state sector in the spectrum
+of the Hamiltonian HΛ in the sense of Definition 2.5. Then the following bound is valid:
+                                (
+                                    [1 + dist(X, Y )]−η̃ ,    for power-law decaying hX ;
+   |hAX BY i0 | ≤ Const. ×                                                                              (2.18)
+                                    exp[−µ̃ dist(X, Y )],     for exponentially decaying hX ,
+
+in the infinite volume limit, where η̃, µ̃ are as defined above.
+
+
+Theorem 2.8 (Clustering of bosonic correlations): Let AX , BY be bosonic observ-
+ables with a compact support. Assume that there exists a uniform spectral gap ∆E > 0
+above the ground state sector in the spectrum of the Hamiltonian HΛ in the sense of Def-
+inition 2.5. Let ω be a ground-state expectation (2.15) in the infinite volume limit. Then
+the following bound is valid:
+                               1
+                    ω(AX BY ) −  [ω(AX P0 BY ) + ω(BY P0 AX )]
+                          (
+                               2
+                            [1 + dist(X, Y )]−η̃ , for power-law decaying hX ;
+               ≤ Const. ×                                                                               (2.19)
+                            exp[−µ̃ dist(X, Y )], for exponentially decaying hX ,
+
+where η̃, µ̃ are as defined above.
+
+Remark: Theorem 2.8 is a clustering bound for the connected correlation functions.
+We now make some additional definitions that will enable us, in certain cases, to prove
+the decay of [ω(AX P0 BY ) + ω(BY P0 AX )] /2 so that Theorem 2.8 can be replaced with a
+stronger bound below, Theorem 2.10.
+   1
+     ω(· · · P0 · · ·) is also defined as a bilinear functional for a set of quasilocal observables in the weak∗
+limit.
+   2
+     See Section 3 for details.
+Spectral Gap and Exponential Decay of Correlations                                                        7
+
+
+Definition 2.9 (Self-similarity): Write m = q 2 with the degeneracy q of the ground
+state sector. We say that the system has self-similarity if the following conditions are
+satisfied: For any observable A of compact support and any given large L > 0, there
+exist transformations, R1 , R2 , . . . , Rm , and observables, B (1) , B (2) , . . . , B (m) , such that the
+Hamiltonian HΛ is invariant under the transformations, i.e., Rj (HΛ ) = HΛ for any lattice
+Λ with sufficiently large |Λs |, and that the observables satisfy the following conditions:
+                                                      †
+                 B (j) = Rj (A)     and        B (j)        = Rj (A† )   for j = 1, 2, . . . , m,   (2.20)
+
+                       dist(supp A, supp B (j) ) ≥ L              for j = 1, 2, . . . , m,          (2.21)
+and
+                           dist(supp B (j) , supp B (k) ) ≥ L            for j 6= k.                (2.22)
+
+    In Section 4, we will discuss other conditions similar to this self-similarity condition.
+
+Theorem 2.10 Assume that the degeneracy q of the ground state sector of the Hamil-
+tonian HΛ is finite in the infinite volume limit, and that there exists a uniform spectral
+gap ∆E > 0 above the ground state sector in the spectrum of the Hamiltonian HΛ in the
+sense of Definition 2.5. Further assume that the system has self-similarity in the sense
+of Definition 2.9, and that there exists a subset Asb of bosonic observables with a compact
+support such that Rj (Asb ) ⊂ Asb = (Asb )† for j = 1, 2, . . . , m, and that hA′X BY′ i0 → 0 as
+dist(X, Y ) → ∞ for any pair of bosonic observables, A′X , BY′ ∈ Asb . Let ω be a ground-
+state expectation (2.15) in the infinite volume limit, and let AX , BY be a pair of bosonic
+observables satisfying AX ∈ Asb . Then the following bound is valid:
+                               (
+                                   [1 + dist(X, Y )]−η̃ ,         for power-law decaying hX ;
+   |ω(AX BY )| ≤ Const. ×                                                                           (2.23)
+                                   exp[−µ̃ dist(X, Y )],          for exponentially decaying hX ,
+where η̃, µ̃ are as defined above.
+
+Remark: 1. If the finite system is translationally invariant in one of the spatial directions
+with a periodic boundary condition, then the self-similarity condition of Definition 2.9 is
+automatically satisfied by taking the translation as the transformation Rj . Thus we do
+not need an additional assumption for such systems.
+2. Theorem 2.10 can be extended to a system having infinite degeneracy of the ground
+state sector in the infinite volume limit if the degeneracy for finite volume is sufficiently
+small compared to the volume of the system. See Theorem 4.1 in Section 4 for details.
+
+    In order to apply this theorem, we need to be able to show that hAX BY i0 → 0 as
+dist(X, Y ) → ∞ in the infinite volume for any pair of bosonic observables, AX , BY ∈ Asb .
+However, this was proven [2] for quantum spin or fermion systems with a global U(1)
+symmetry on a class of lattices with (fractal) dimension D < 2 as defined in (2.25) below,
+so long as the observables behave as a vector under the U(1) rotation.
+    We first define the dimension for these lattices. The “sphere”, Sr (x), centered at x ∈ Λs
+with the radius r is defined as
+                                   Sr (x) := {y ∈ Λs |dist(y, x) = r}.                              (2.24)
+Spectral Gap and Exponential Decay of Correlations                                                  8
+
+
+Assume that there exists a “(fractal) dimension” D ≥ 1 of the lattice Λ such that the
+number |Sr (x)| of the sites in the sphere satisfies
+                                               sup |Sr (x)| ≤ C0 r D−1                          (2.25)
+                                              x∈Λs
+
+with some positive constant C0 . This class of the lattices is the same as in [8].
+    Consider spin or fermion systems with a global U(1) symmetry on the lattice Λ with
+(fractal) dimension 1 ≤ D < 2, and require the existence of a uniform gap above the ground
+state sector of the Hamiltonian HΛ in the sense of Definition 2.5. Although the method
+of [2] can be applied to a wide class of such systems, we consider only two important
+examples, the Heisenberg and the Hubbard models. We take the set Asb to be the bosonic
+observables which behave as a vector under the U(1) rotation. In the rest of this section we
+use the results of [2] to show as in (2.29,2.31) that the correlation function for this class of
+observables in these models does decay to zero as dist(X, Y ) → ∞. The bounds (2.29,2.31)
+provide only a slow bound on the decay. However, this slow bound on the decay suffices,
+in conjunction with the self-similarity condition of Definition 2.9 to apply Theorem 2.10.
+Thus, under the self-similarity assumption as well as the gap assumption, all the upper
+bounds below (2.29,2.31) are replaced with exponentially decaying bounds by Theorem 2.10.
+In particular, a system with a translational invariance automatically satisfies the self-
+similarity condition as mentioned above. Therefore the corresponding correlations show
+exponential decay for translationally invariant systems on one-dimensional regular lattices.
+
+
+XXZ Heisenberg model: The Hamiltonian HΛ is given by
+                                             HΛ = HΛXY + VΛ ({Sx(3) })                          (2.26)
+with                                                         h                          i
+                           HΛXY = 2                      XY
+                                                             Sx(1) Sy(1) + Sx(2) Sy(2) ,
+                                               X
+                                                        Jx,y                                    (2.27)
+                                             {x,y}∈Λb
+
+where Sx = (Sx(1) , Sx(2) , Sx(3) ) is the spin operator at the site x ∈ Λs with the spin S =
+                         XY
+1/2, 1, 3/2, . . ., and Jx,y are real coupling constants; VΛ ({Sx(3) }) is a real function of the
+z-components, {Sx(3) }x∈Λs , of the spins. For simplicity, we take
+                                 VΛ ({Sx(3) }) =                      Z
+                                                                          Sx(3) Sy(3)
+                                                             X
+                                                                     Jx,y                       (2.28)
+                                                          {x,y}∈Λb
+
+                               Z                                               XY       Z
+with real coupling constants Jx,y . Assume that there are positive constants, Jmax and Jmax ,
+                XY       XY         Z       Z
+which satisfy |Jx,y | ≤ Jmax and |Jx,y | ≤ Jmax for any
+                                                     D
+                                                         bond
+                                                            E
+                                                              {x, y} ∈ Λb .
+   Consider the transverse spin-spin correlation, Sx Sy , where Sx± := Sx(1) ± iSx(2) .
+                                                        + −
+                                                                                 0
+
+Theorem 2.11 Assume that the fractal dimension D of (2.25) satisfies 1 ≤ D < 2, and
+that there exists a uniform spectral gap ∆E > 0 above the ground state sector in the
+spectrum of the Hamiltonian HΛ of (2.26) in the sense of Definition 2.5. Then there exists
+a positive constant γ such that the transverse spin-spin correlation satisfies the bound,
+                       D             E                        h                             i
+                           Sx+ Sy−           ≤ Const. exp −γ{dist(x, y)}1−D/2 ,                 (2.29)
+                                         0
+
+in the thermodynamic limit |Λs | → ∞.
+Spectral Gap and Exponential Decay of Correlations                                                            9
+
+
+    The proof is given in [2], and we remark that the result    D     can be extendedEto more
+complicated correlations such as the multispin correlation, Sx1 · · · Sx+j Sy−1 · · · Sy−j . If the
+                                                                    +
+                                                                                           0
+system satisfies the self-similarity condition of Definition 2.9, then the upper bound, (2.29),
+can be replaced with a stronger exponentially decaying one by Theorem 2.10.
+Hubbard model [9, 10]: The Hamiltonian on the lattice Λ is given by
+                           X                                        
+                                   tx,y c†x,α cy,α + t∗x,y c†y,α cx,α + V ({nx,α}) +
+                 X                                                                     X
+     HΛ = −                                                                                   Bx · Sx ,   (2.30)
+              {x,y}∈Λb α=↑,↓                                                           x∈Λs
+
+
+where c†x,α , cx,α are, respectively, the electron creation and annihilation operators with the
+z component of the spin µ =↑, ↓, nx,α = c†x,αcx,α is the corresponding number operator,
+                                                                                        (a)
+and Sx = (Sx(1) , Sx(2) , Sx(3) ) are the spin operator given by Sx(a) = α,β=↑,↓ c†x,α σα,β cx,β with
+                                                                        P
+                               (a)
+the Pauli spin matrix (σα,β ) for a = 1, 2, 3; ti,j ∈ C are the hopping amplitude, V ({nx,α })
+is a real function of the number operators, and Bx = (Bx(1) , Bx(2) , Bx(3) ) ∈ R3 are local
+magnetic fields. Assume that the interaction V ({nx,α}) is of finite range in the sense of
+the graph theoretic distance.
+
+Theorem 2.12 Assume that the fractal dimension D of (2.25) satisfies 1 ≤ D < 2,
+and that there exists a uniform spectral gap ∆E > 0 above the ground state sector in
+the spectrum of the Hamiltonian HΛ of (2.30) in the sense of Definition 2.5. Then the
+following bound is valid:
+                     D                           E                   h                        i
+                         c†x,↑ c†x,↓ cy,↑ cy,↓           ≤ Const. exp −γ{dist(x, y)}1−D/2                 (2.31)
+                                                     0
+
+with some constant γ in the thermodynamic limit |Λs | → ∞. If the local magnetic field
+has the form Bx = (0, 0, Bx ), then we further have
+                            D             E                      h                     i
+                                Sx+ Sy−       ≤ Const. exp −γ ′ {dist(x, y)}1−D/2                         (2.32)
+                                          0
+
+with some constant γ ′ .
+
+   The proof is given in [2]. Clearly the Hamiltonian HΛ of (2.30) commutes with the
+total number operator NΛ = x∈Λs µ=↑,↓ nx,µ for a finite volume |Λs | < ∞. We denote
+                                P      P
+
+by HΛ,N the restriction of HΛ onto the eigenspace of NΛ with the eigenvalue N. Let P0,Λ,N
+be the projection onto the ground state sector of HΛ,N , and we denote the ground-state
+expectation by
+                                                      1
+                         h· · ·i0,ν = weak∗ - lim       Tr (· · ·)P0,Λ,N ,         (2.33)
+                                             |Λs |↑∞ qN
+
+where qN is the degeneracy of the ground state, and ν is the limit of the filling factor
+N/|Λs | of the electrons. Since the operators Sx± do not connect the sectors with the
+different eigenvalues N, we have
+
+Theorem 2.13 Assume that the fractal dimension D of (2.25) satisfies 1 ≤ D < 2,
+and that there exists a uniform spectral gap ∆E > 0 above the ground state sector in the
+Spectral Gap and Exponential Decay of Correlations                                                                         10
+
+
+spectrum of the Hamiltonian HΛ,N in the sense of Definition 2.5. Then the following bound
+is valid for the filling factor ν of the electrons:
+                       D             E                               h                           i
+                           Sx+ Sy−             ≤ Const. exp −γ ′ {dist(x, y)}1−D/2                                      (2.34)
+                                         0,ν
+
+with some constant γ ′ in the infinite volume limit.
+    The proof is given in [2]. If the system satisfies the self-similarity condition of Defini-
+tion 2.9, then these three upper bounds, (2.31), (2.32) and (2.34), can be replaced with a
+stronger exponentially decaying one by Theorem 2.10.
+
+
+3      Clustering of correlations
+In order to prove the power-law and the exponential clustering, Theorems 2.6 and 2.8,
+we follow the method [3]. The key tools of the proof are Lemma 3.1 below and the Lieb-
+Robinson bound [6, 11] for the group velocity of the information propagation. The sketch
+of the proof is that the static correlation function can be derived from the time-dependent
+correlation function by the lemma, and the large-distance behavior of the time-dependent
+correlation function is estimated by the Lieb-Robinson bound. As a byproduct, we obtain
+the decay bound (2.18) for fermionic observables.
+    Consider first the case of the bosonic observables. Let AX , BY be bosonic observables
+with compact supports X, Y ⊂ Λs , respectively, and let AX (t) = eitHΛ AX e−itHΛ , where
+t ∈ R and HΛ is the Hamiltonian for finite volume. Let Φ be a normalized vector in the
+ground state sector. The ground state expectation of the commutator is written as
+        hΦ, [AX (t), BY ]Φi = hΦ, AX (t)(1 − P0,Λ )BY Φi − hΦ, BY (1 − P0,Λ )AX (t)Φi
+                            + hΦ, AX (t)P0,Λ BY Φi − hΦ, BY P0,Λ AX (t)Φi .           (3.1)
+In terms of the ground state vectors Φ0,ν , ν = 1, 2, . . . , q, with the energy eigenvalues, E0,ν ,
+and the excited state vectors Φn with En , n = 1, 2, . . ., one has
+                                                        a∗ν aν ′ hΦ0,ν , AX Φn i hΦn , BY Φ0,ν ′ i e−it(En −E0,ν ) ,
+                                          XX
+    hΦ, AX (t)(1 − P0,Λ )BY Φi =                                                                                         (3.2)
+                                          ν,ν ′ n6=0
+
+                                                        a∗ν aν ′ hΦ0,ν , BY Φn i hΦn , AX Φ0,ν ′ i eit(En −E0,ν ′ ) ,
+                                           XX
+    hΦ, BY (1 − P0,Λ )AX (t)Φi =                                                                                         (3.3)
+                                           ν,ν ′ n6=0
+
+                                               a∗ν aν ′ hΦ0,ν , AX Φ0,µ i hΦ0,µ , BY Φ0,ν ′ i e−it(E0,µ −E0,ν )
+                               XX
+      hΦ, AX (t)P0,Λ BY Φi =                                                                                             (3.4)
+                                ν,ν ′ µ
+
+and
+                                               a∗ν aν ′ hΦ0,ν , BY Φ0,µ i hΦ0,µ , AX Φ0,ν ′ i eit(E0,µ −E0,ν ′ ) ,
+                                XX
+      hΦ, BY P0,Λ AX (t)Φi =                                                                                             (3.5)
+                                ν,ν ′ µ
+
+where we have written                                         q
+                                                              X
+                                                       Φ=           aν Φ0,ν .                                            (3.6)
+                                                              ν=1
+    In order to get the bound for hΦ, AX (t = 0)BY Φi, we want to extract only the “neg-
+ative frequency part” (3.2) from the time-dependent correlation functions (3.1). For this
+purpose, we use the following lemma [3]:
+Spectral Gap and Exponential Decay of Correlations                                                                   11
+
+
+Lemma 3.1 Let E ∈ R, and α > 0. Then
+                                             2
+                  i       e−iEt e−αt       1 π 0
+                      Z T                                          r     Z
+        lim lim                      dt =            dω exp[−(ω + E)2 /(4α)]
+        T ↑∞ ǫ↓0 2π    −T   t + iǫ        2π α −∞
+                                          (
+                                            1 + O(exp[−∆E 2 /(4α)]) for E ≥ ∆E;
+                                        =                                        (3.7)
+                                            O(exp[−∆E 2 /(4α)])     for E ≤ −∆E.
+
+Proof: Write
+                                                                                    2
+                                      i                               e−iEt e−αt
+                                                                  Z T
+                              I(E) =                                             dt.                               (3.8)
+                                     2π                            −T   t + iǫ
+Using the Fourier transformation,
+                                                  1       πZ∞
+                                                      r
+                                     2
+                       e−iEt e−αt =                            exp[−(ω + E)2 /(4α)]eiωt dω,                        (3.9)
+                                                 2π       α −∞
+we decompose the integral I(E) into three parts as
+
+                                         I(E) = I− (E) + I0 (E) + I+ (E),                                         (3.10)
+
+where
+                    i 1          π                       1
+                             r       Z T                         Z −∆ω
+          I− (E) =                                dt                     dω exp[−(ω + E)2 /(4α)]eiωt ,            (3.11)
+                   2π 2π         α       −T            t + iǫ     −∞
+
+                        i 1              π               1
+                                 r           Z T                    Z ∆ω
+              I0 (E) =                              dt                        dω exp[−(ω + E)2 /(4α)]eiωt ,       (3.12)
+                       2π 2π             α       −T    t + iǫ           −∆ω
+
+and                                                                     Z ∞
+                        i 1              π                       1
+                                     r           Z T
+              I+ (E) =                                    dt                  dω exp[−(ω + E)2 /(4α)]eiωt ,       (3.13)
+                       2π 2π             α        −T           t + iǫ   ∆ω
+
+where we choose ∆ω = bT −1/2 with some positive constant b.
+   First let us estimate I0 (E). Note that
+                                                   1        t       iǫ
+                                                        = 2     −        .                                        (3.14)
+                                                 t + iǫ   t + ǫ2 t2 + ǫ2
+Using this identity, one has
+             i 1          π Z ∆ω                        Z T
+                                                               t sin ωt iǫ cos ωt
+                      r                                                                                      
+                                                2
+   I0 (E) =                      dω exp[−(ω + E) /(4α)]     dt 2       − 2        ,                               (3.15)
+            2π 2π         α −∆ω                          −T    t + ǫ2    t + ǫ2
+where we have interchanged the order of the double integral by relying on |t| ≤ T < ∞.
+Since the integral about t can be bounded by some constant, one obtains
+
+                       |I0 (E)| ≤ Const. × α−1/2 ∆ω ≤ Const. × α−1/2 T −1/2 .                                     (3.16)
+
+Therefore the corresponding contribution is vanishing in the limit T ↑ ∞.
+   Note that
+                              eiωt
+                                      (
+                    i T                 O(ω −1 T −1 )      for ω > 0;
+                      Z
+                          dt        =    ǫω        −1 −1                                                          (3.17)
+                   2π −T     t + iǫ     e + O(ω T ) for ω < 0.
+Spectral Gap and Exponential Decay of Correlations                                          12
+
+
+Using this, the function I+ (E) of (3.13) can be evaluated as
+
+                                       |I+ (E)| ≤ Const. × T −1/2 .                      (3.18)
+
+This is also vanishing in the limit.
+   Thus it is enough to consider only the integral I− (E). In the same way as the above,
+one has
+                         1 π Z −∆ω
+                           r
+              I− (E) =               dω exp[−(ω + E)2 /(4α)]eǫω + O(T −1/2 ).     (3.19)
+                        2π α −∞
+Since eǫω ≤ 1 for ω < 0, one has
+                                            1       π
+                                                r       Z 0
+                          lim lim I− (E) =                    dω exp[−(ω + E)2 /(4α)].   (3.20)
+                          T ↑∞ ǫ↓0         2π       α    −∞
+
+Note that, for E ≤ −∆E,
+                      1       πZ0                           1
+                          r
+                                   dω exp[−(ω + E)2 /(4α)] ≤ exp[−∆E 2 /(4α)],           (3.21)
+                     2π       α −∞                          2
+and, for E ≥ ∆E,
+       1       π                                 1 π ∞
+           r       Z 0                                           r   Z
+                                          2
+                       dω exp[−(ω + E) /(4α)] =           dω exp[−(ω + E)2 /(4α)]
+      2π       α    −∞                          2π α −∞
+                                                 1 π ∞
+                                                   r Z
+                                              −           dω exp[−(ω + E)2 /(4α)]
+                                                2π α 0
+                                              = 1 + O(exp[−∆E 2 /(4α)]).          (3.22)
+
+Clearly these imply (3.7).
+
+    From Lemma 3.1 and the expression (3.1) of the correlation function with (3.2) and
+(3.3), one has
+
+                    i T         1
+                               Z
+                                                             2
+               lim lim     dt        hΦ, [AX (t), BY ]Φi e−αt
+          T ↑∞ ǫ↓0 2π −T      t + iǫ
+        = hΦ, AX (1 − P0,Λ )BY Φi + O(exp[−∆E 2 /(4α)])
+                    i T         1
+                     Z
+                                                                                       2
+        + lim lim          dt        [hΦ, AX (t)P0,Λ BY Φi − hΦ, BY P0,Λ AX (t)Φi] e−αt (3.23)
+          T ↑∞ ǫ↓0 2π −T      t + iǫ
+for finite volume.
+    In the following, we treat only the power-law decaying interaction hX because one can
+treat the exponentially decaying interactions in the same way. See also refs. [3, 4] in which
+the exponential clustering of the correlations is proved for finite-range interactions under
+the gap assumption along the same line as below.
+    In order to estimate the left-hand side, we recall the Lieb-Robinson estimate (A.1) in
+Appendix A,
+                         1                              1    ev|t| − 1
+                           [AX (t), BY ] ≤ Const. ×                    ,                (3.24)
+                         t                          (1 + r)η |t|
+Spectral Gap and Exponential Decay of Correlations                                                 13
+
+
+for r > 0, where we have written r = dist(X, Y ). Using this estimate, the integral can be
+evaluated as
+                Z T
+                   hΦ, [AX (t), BY ]Φi −αt2
+                       dt               e
+            −T             t + iǫ
+                      hΦ, [AX (t), BY ]Φi −αt2                hΦ, [AX (t), BY ]Φi −αt2
+           Z                                      Z
+         ≤         dt                     e    +           dt                    e
+            |t|≤cℓ            t + iǫ                |t|>cℓ          t + iǫ
+                            1         Const.
+         ≤ Const. ×            η−cv
+                                     + √     exp[−αc2 ℓ2 ],                                    (3.25)
+                      (1 + r)             αℓ
+where c is a positive, small parameter, and ℓ = log(1 + r), and we have used
+                                         Z
+                                                 ev|t| − 1
+                                                           dt ≤ 2ecvℓ .                        (3.26)
+                                          |t|≤cℓ     |t|
+   In order to estimate the integral in the right-hand side of (3.23), we consider the matrix
+element hΦ0,ν , AX (t)P0,Λ BY Φ0,ν ′ i because the other matrix elements in the ground state
+can be treated in the same way. Using Lemma 3.1, one has
+                     i          1
+                            Z T
+                                                                         2
+           lim lim                dt  hΦ0,ν , AX (t)P0,Λ BY Φ0,ν ′ i e−αt
+           T ↑∞ ǫ↓0 2π −T     t + iǫ
+          q
+                                                    1 π 0
+                                                      r Z
+                                                              dω exp[−(ω + ∆Eµ,ν )2 /(4α)],
+         X
+       =     hΦ0,ν , AX Φ0,µ i hΦ0,µ , BY Φ0,ν ′ i
+         µ=1                                       2π  α  −∞
+
+                                                                                               (3.27)
+
+where ∆Eµ,ν = E0,µ − E0,ν . Using the assumption (2.12) and the dominated convergence
+theorem, we have that, for any given ε > 0, there exists a sufficiently large volume of the
+lattice Λs such that
+                              2
+            i          e−αt                                   1
+                Z T
+  lim lim           dt        hΦ0,ν , AX (t)P0,Λ BY Φ0,ν ′ i − hΦ0,ν , AX P0,Λ BY Φ0,ν ′ i < ε. (3.28)
+  T ↑∞ ǫ↓0 2π    −T    t + iǫ                                 2
+Combining this observation, (3.23) and (3.25), and choosing α = ∆E/(2cℓ), one obtains
+                                       1
+                                  ω(AX BY ) −
+                                         [ω(AX P0 BY ) + ω(BY P0 AX )]
+                                       2
+                                        1                        c∆E
+                                                                        
+                        ≤ Const. ×             + Const. × exp −        ℓ                       (3.29)
+                                   (1 + r)η−cv                     2
+in the infinite volume limit, where the ground-state expectation ω is given by (2.15).
+Choosing c = η/(v + ∆E/2), we have
+                                  1                                      Const.
+                ω(AX BY ) −         [ω(AX P0 BY ) + ω(BY P0 AX )] ≤                     ,      (3.30)
+                                  2                                 [1 + dist(X, Y )]η̃
+with η̃ = η/(1 + 2v/∆E). In the same way, we have
+                      1
+    ω(AX BY ) −         [ω(AX P0 BY ) + ω(BY P0 AX )] ≤ Const. × exp[−µ̃ dist(X, Y )]          (3.31)
+                      2
+Spectral Gap and Exponential Decay of Correlations                                             14
+
+
+for the exponentially decaying interaction hX , where µ̃ = µ/(1 + 2v/∆E). This proves
+Theorem 2.8. The corresponding bound for finite-range interactions was already obtained
+in [4]. Using the definition (2.13) of the expectation h· · ·i0,Λ and the identity,
+
+                                 hAX P0 BY i0,Λ = hBY P0 AX i0,Λ ,                          (3.32)
+
+for the integral in the right-hand side of (3.23), we obtain
+
+                 hAX BY i0,Λ − hAX P0,Λ BY i0,Λ
+                           (
+                               [1 + dist(X, Y )]−η̃ , for power-law decaying hX ;
+            ≤ Const. ×                                                                      (3.33)
+                               exp[−µ̃ dist(X, Y )], for exponentially decaying hX
+
+for any finite lattice Λs ⊃ X, Y in the same way as in the above.
+    Next consider the case that the pair, AX , BY , is fermionic. Note that
+
+              hΦ0,ν , {AX (t), BY }Φ0,ν ′ i
+            = hΦ0,ν , AX (t)(1 − P0,Λ )BY Φ0,ν ′ i + hΦ0,ν , BY (1 − P0,Λ )AX (t)Φ0,ν ′ i
+            + hΦ0,ν , AX (t)P0,Λ BY Φ0,ν ′ i + hΦ0,ν , BY P0,Λ AX (t)Φ0,ν ′ i .             (3.34)
+
+Since the difference between bosonic and fermionic observables is in the signs of some
+terms, one has
+                            1
+                 ω(AX BY ) −  [ω(AX P0 BY ) − ω(BY P0 AX )]
+                       (
+                            2
+                         [1 + dist(X, Y )]−η̃ , for power-law decaying hX ;
+            ≤ Const. ×                                                                      (3.35)
+                         exp[−µ̃ dist(X, Y )], for exponentially decaying hX .
+
+In particular, thanks to the identity (3.32), we obtain
+                                  (
+                                      [1 + dist(X, Y )]−η̃ , for power-law decaying hX ;
+    |hAX BY i0 | ≤ Const. ×
+                                      exp[−µ̃ dist(X, Y )], for exponentially decaying hX .
+                                                                                         (3.36)
+
+This is nothing but the desired bound. We stress that, for infinite degeneracy of the
+infinite-volume ground state, this upper bound is also justified in the same argument with
+the dominated convergence theorem.
+
+
+4     Vanishing of the matrix elements in the ground
+      state
+The aim of this section is to prove the bound (2.23) for the correlation and discuss an
+extension of Theorem 2.10 to a system having infinite degeneracy of infinite-volume ground
+state. The latter result is summarized as Theorem 4.1 below. We will give only the proof
+of Theorem 4.1 because Theorem 2.10 is proved in the same way. By the clustering bounds
+(3.30) and (3.31), it is sufficient to show that all the matrix elements, hΦ0,ν ′ AX Φ0,ν i, in
+Spectral Gap and Exponential Decay of Correlations                                                             15
+
+
+the sector of the ground state are vanishing. The key idea of the proof is to estimate the
+absolute values of the matrix elements by using the self-similarity condition and the decay
+bound (4.2) below of the correlations at a sufficiently large distance.
+   We denote by qΛ the degeneracy of the sector of the ground state for the finite lattice
+Λ, and we allow qΛ → ∞ as |Λs | ↑ ∞. We write m = qΛ2 for short. To begin with, we
+write the bound (3.33) as
+
+                         hAX BY i0,Λ − hAX P0,Λ BY i0,Λ ≤ G0 (dist(X, Y )),                                  (4.1)
+
+where we have written the upper bound of the right-hand side by the function G0 of the
+distance. We assume that the following bound holds:
+
+                                       hAX BY i0,Λ ≤ G1 (dist(X, Y ))                                        (4.2)
+
+with an upper bound G1 which is vanishing at the infinite distance. Further we define G̃Λ
+as
+                G̃Λ (AX , BY ) := max {G0 (dist(X, Y )), G1 (dist(X, Y ))} .        (4.3)
+
+Theorem 4.1 Let ω be a ground-state expectation (2.15) in the infinite volume limit, and
+let AX , BY be a pair of bosonic observable with compact supports X, Y . Assume that there
+exists a uniform spectral gap ∆E > 0 above the ground state sector in the spectrum of the
+Hamiltonian HΛ in the sense of Definition 2.5. Suppose that, for any given ǫ > 0, there
+exists M0 > 0 such that, for any large lattice Λ satisfying |Λs | ≥ M0 , there exists a set
+of observables, B (j) , j = 1, 2, . . . , m, and a set of transformations, Rj , j = 1, 2, . . . , m,
+satisfying the following conditions: Any pair of the observables, AX , B (1) , . . . , B (m) , is
+bosonic,
+                 B (j) = Rj (A), (B (j) )† = Rj (A†X ) and Rj (HΛ ) = HΛ ,                    (4.4)
+and                                                                  †             
+                            qΛ3        max           G̃Λ        B (i)        , B (j)        < ǫ,             (4.5)
+                                  i,j∈{0,1,...,m}:
+                                       i6=j
+
+where we have written B (0) = A†X . Then we have the bound,
+                                  (
+                                      [1 + dist(X, Y )]−η̃ ,             for power-law decaying hX ;
+    |ω(AX BY )| ≤ Const. ×                                                                                   (4.6)
+                                      exp[−µ̃ dist(X, Y )],              for exponentially decaying hX ,
+
+in the infinite volume limit.
+
+Proof: From the bound (3.30) or (3.31) and the Schwarz inequality,
+
+                           |ω(AX P0 BY )|2 ≤ ω(AX P0 A†X )ω(BY† P0 BY ),                                     (4.7)
+
+it is sufficient to show ω(AX P0 A†X ) = ω(A†X P0 AX ) = 0. Further, we have
+                    D                    E           D             E                   D           E
+                        Φ, AP0,Λ A† Φ ≤ qΛ AP0,Λ A†                           = qΛ A† P0,Λ A                 (4.8)
+                                                                        0,Λ                            0,Λ
+Spectral Gap and Exponential Decay of Correlations                                                                                                  16
+
+
+for any ground state vector
+                          D Φ with norm
+                                     E one and any observable A on the finite lattice Λ.
+                                   †
+Therefore we estimate qΛ AX P0,Λ AX     .
+                                                               0,Λ
+   Note that, from the clustering bound (4.1), (4.2) and (4.3), we have
+
+               hAX P0,Λ BY i0,Λ                ≤     hAX BY i0,Λ + hAX BY i0,Λ − hAX P0,Λ BY i0,Λ
+                                               ≤ 2G̃Λ (AX , BY ).                                                                                 (4.9)
+
+We define
+                                                     (j)
+                                                                   D                            E
+                                                    Bi       := Φ0,ν ′ , B (j) Φ0,ν                                                              (4.10)
+for j = 0, 1, . . . , m and for the finite lattice Λ, where we have written i = (ν ′ , ν) with
+                                         (j)  (j)        (j)
+i = 1, 2, . . . , m for short. Since (B1 , B2 , . . . , Bm   ) is an m-dimensional vector, there
+exist complex numbers, Cj , j = 0, 1, . . . , m, such that, at least, one of Cj is nonvanishing
+and that                                    m                X          (j)
+                                                                   Cj Bi       = 0.                                                              (4.11)
+                                                             j=0
+
+Let ℓ be the index which satisfies |Cℓ | = max{|C0 |, |C1|, . . . , |Cm|}. Clearly, we have
+
+                                                         (ℓ)           X Cj              (j)
+                                                     Bi = −                         Bi .                                                         (4.12)
+                                                                       j6=ℓ Cℓ
+
+Therefore
+         D                          E               1 m
+                                                      X (ℓ) 2     X Cj 1 X    m
+                                                                                   (ℓ)   (j)
+             (B (ℓ) )† P0,Λ B (ℓ)             =           Bi  = −                (Bi )∗ Bi
+                                        0,Λ        qΛ i=1         j6=ℓ Cℓ qΛ i=1
+                                                                                                    D                             E         
+                                                                           ≤ m max                        (B (ℓ) )† P0,Λ B (j)
+                                                                                          j6=ℓ                                         0,Λ
+                                                                                                      n                               o
+                                                                           ≤ 2qΛ2 max G̃Λ (B (ℓ) )† , B (j)                                  ,   (4.13)
+                                                                                               j6=ℓ
+
+where we have used the inequality (4.9) for getting the last bound. When ℓ = 0, we obtain
+                                                         D                     E
+                                                    qΛ AX P0,Λ A†X                       ≤ 2ǫ                                                    (4.14)
+                                                                                   0,Λ
+
+
+from B (0) = A†X and the assumption (4.5). When ℓ 6= 0, we reach the same conclusion by
+using the relation,
+                                                                                                                           
+                                                                                                      (ℓ) †
+         D                 E             D                                 E                             
+             A†X P0,Λ AX     =                Rℓ (A†X )P0,Λ Rℓ (A)     =                         B            P0,Λ B   (ℓ)
+                                                                                                                                   ,             (4.15)
+                         0,Λ                                       0,Λ                                                       0,Λ
+
+which is derived from the assumption (4.4).
+
+Remark: 1. The advantage of Theorem 4.1 is that it is easier to find B (j) and Rj because
+of the finiteness of the lattice. Actually one can construct B (j) , Rj and Λ satisfying
+the requirement by connecting m copies of a qsmall, finite lattice to each other at their
+boundaries. But, if the degeneracy qΛ exceeds |Λs |, we cannot find the observables, B (j) ,
+and the transformations, Rj . Therefore our argument does not work in such cases.
+Spectral Gap and Exponential Decay of Correlations                                                                   17
+
+
+2. Under the weaker assumption,
+                                                                                       
+                                                                       (i) †
+                                                                          
+                                                                                    (j)
+                           qΛ2            max           G̃Λ        B           ,B              < ǫ,               (4.16)
+                                 i,j∈{0,1,...,m}:
+                                      i6=j
+
+
+than (4.5), we can obtain the bound,
+                              (
+                                  [1 + dist(X, Y )]−η̃ , for power-law decaying hX ;
+    |hAX BY i0 | ≤ Const. ×                                                                                       (4.17)
+                                  exp[−µ̃ dist(X, Y )], for exponentially decaying hX ,
+
+in the infinite volume limit.
+3. Consider the situation of the above Remark 2 or the case with a finite degeneracy of
+the infinite-volume ground state. Then, instead of introducing the transformations Rj , we
+can directly require
+                  D               E                   †              
+                      A†X P0 AX           =     B (j)        P0 B (j)          for j = 1, 2, . . . , m,           (4.18)
+                                      0                                  0
+
+in the infinite volume limit, and at infinite distance between the observables AX and B (j) .
+
+
+
+A      Lieb-Robinson bound for group velocity
+Quite recently, Nachtergaele and Sims [6] have extended the Lieb-Robinson bound [11]
+to a wide class of models with long-range, exponentially decaying interactions. In this
+appendix, we further extend the bound to the power-law decaying interactions. We also
+tighten the bound on the exponentially decaying case. (See Assumption 2.4 compared to
+that in [6]). However, in our proof, the time t must be real.
+    In the following, we treat only the case with bosonic observables and with the power-
+law decaying interaction hX because the other cases including the previous results can be
+treated in the same way.
+
+Theorem A.1 Let AX , BY be a pair of bosonic observables with the compact support,
+X, Y , respectively. Assume that the system satisfies the conditions in Assumption 2.1 or
+2.2. Then
+                                               ev|t| − 1
+     k[AX (t), BY ]k ≤ CkAX kkBY k|X||Y |                                                  for dist(X, Y ) > 0,   (A.1)
+                                          [1 + dist(X, Y )]η
+
+where the positive constants, C and v, depend only on the interaction of the Hamiltonian
+and the metric of the lattice.
+
+Remark: The same bound for fermionic observables is obtained by replacing the com-
+mutator with the anticommutator in the left-hand side.
+
+    For exponentially decaying interaction hX , the following bound is valid:
+Spectral Gap and Exponential Decay of Correlations                                             18
+
+
+Theorem A.2 Let AX , BY be a pair of bosonic observables with the compact support,
+X, Y , respectively. Assume that the system satisfies the conditions in Assumption 2.3 or
+2.4. Then
+                                                                 h         i
+k[AX (t), BY ]k ≤ CkAX kkBY k|X||Y | exp[−µ dist(X, Y )] ev|t| − 1  for dist(X, Y ) > 0,
+                                                                                    (A.2)
+where the positive constants, C and v, depend only on the interaction of the Hamiltonian
+and the metric of the lattice.
+
+Remark: For the proof under Assumption 2.3, we rely on the inequalities, (2.9) and
+(2.10). Assumption 2.4 is milder than that in ref. [6] as remarked in Section 2.
+
+    We assume that the volume |Λs | of the lattice Λ is finite. If it is necessary to consider the
+infinite volume limit, we take the limit after deriving the desired Lieb-Robinson bounds
+which hold uniformly in the size of the lattice. Let A, B be observables supported by
+compact sets, X, Y ⊂ Λs , respectively. The time evolution of A is given by A(t) =
+eitHΛ Ae−itHΛ . First, let us derive the inequality (A.12) below for the commutator [A(t), B].
+We assume t > 0 because the negative t can be treated in the same way. Let ǫ = t/N
+with a large positive integer N, and let
+                                       t
+                                tn =     n for n = 0, 1, . . . , N.                         (A.3)
+                                       N
+Then we have
+                                            N −1
+                                            X           k[A(tn+1 ), B]k − k[A(tn ), B]k
+             k[A(t), B]k − k[A(0), B]k =           ǫ×                                   .   (A.4)
+                                             i=0                       ǫ
+
+In order to obtain the bound (A.12) below, we want to estimate the summand in the
+right-hand side. To begin with, we note that the identity, kU ∗ OUk = kOk, holds for any
+observable O and for any unitary operator U. Using this fact, we have
+
+  k[A(tn+1 ), B]k − k[A(tn ), B]k = k[A(ǫ), B(−tn )]k − k[A, B(−tn )]k
+                                  ≤ k[A + iǫ[HΛ , A], B(−tn )]k − k[A, B(−tn )]k + O(ǫ2 )
+                                  = k[A + iǫ[IX , A], B(−tn )]k − k[A, B(−tn )]k + O(ǫ2 )
+                                                                                     (A.5)
+
+with                                               X
+                                        IX =              hZ ,                              (A.6)
+                                               Z:Z∩X6=∅
+
+where we have used
+                                A(ǫ) = A + iǫ[HΛ , A] + O(ǫ2 )                              (A.7)
+and the triangle inequality. Further, by using
+
+                            A + iǫ[IX , A] = eiǫIX Ae−iǫIX + O(ǫ2 ),                        (A.8)
+Spectral Gap and Exponential Decay of Correlations                                                      19
+
+
+we have
+
+          k[A + iǫ[IX , A], B(−tn )]k ≤       [eiǫIX Ae−iǫIX , B(−tn )] + O(ǫ2 )
+                                        =     [A, e−iǫIX B(−tn )eiǫIX ] + O(ǫ2 )
+                                        ≤ k[A, B(−ti ) − iǫ[IX , B(−tn )]]k + O(ǫ2 )
+                                        ≤ k[A, B(−tn )]k + ǫ k[A, [IX , B(−tn )]]k + O(ǫ2 ). (A.9)
+
+Substituting this into the right-hand side in the last line of (A.5), we obtain
+
+                   k[A(tn+1 ), B]k − k[A(tn ), B]k ≤ ǫ k[A, [IX , B(−tn )]]k + O(ǫ2 )
+                                                   ≤ 2ǫkAk k[IX (tn ), B]k + O(ǫ2 ).                 (A.10)
+
+Further, substituting this into the right-hand side of (A.4) and using (A.6), we have
+                                                      N
+                                                      X −1
+           k[A(t), B]k − k[A(0), B]k ≤ 2kAk                  ǫ × k[IX (tn ), B]k + O(ǫ)
+                                                      n=0
+                                                        X        N
+                                                                 X −1
+                                         ≤ 2kAk                         ǫ × k[hZ (tn ), B]k + O(ǫ). (A.11)
+                                                      Z:Z∩X6=∅ n=0
+
+
+Since hZ (t) is the continuous function of the time t for a finite volume, the sum in the
+right-hand side converges to the integral in the limit ǫ ↓ 0 (N ↑ ∞) for any fixed finite
+lattice Λ. In consequence, we obtain
+                                                              X     Z |t|
+                   k[A(t), B]k − k[A(0), B]k ≤ 2kAk                             ds k[hZ (s), B]k .   (A.12)
+                                                                        0
+                                                         Z:Z∩X6=∅
+
+       We define
+                                                        k[A(t), B]k
+                                   CB (X, t) := sup                 ,                                (A.13)
+                                                   A∈AX    kAk
+where AX is the set of observables supported by the compact set X. Then we have3
+                                                      X                 Z |t|
+                       CB (X, t) ≤ CB (X, 0) + 2               khZ k            ds CB (Z, s)         (A.14)
+                                                    Z:Z∩X6=∅             0
+
+
+from the above bound (A.12).
+    We recall that the observables, A and B, are, respectively, supported by the compact
+sets, X, Y ⊂ Λs . Assume dist(X, Y ) > 0. Then we have CB (X, 0) = 0 from the definition
+of CB (X, t), and note that
+
+                                                  2kBk, for Z ∩ Y 6= ∅;
+                                              
+                                CB (Z, 0) ≤                                                          (A.15)
+                                                  0,    otherwise.
+   3
+    Since the local interaction hZ with Z ⊂ X does not change the support X of A in the time evolution,
+we can expect that the sum in the right-hand side of (A.14) can be restricted to the set Z satisfying
+Z ∩ X 6= ∅ and Z \ X 6= ∅. However, this restriction does not affect the resulting Lieb-Robinson bound.
+Therefore we omit the discussion.
+Spectral Gap and Exponential Decay of Correlations                                                                     20
+
+
+Using these facts and the above bound (A.14) iteratively, we obtain
+                          X                  Z |t|
+ CB (X, t) ≤ 2                     khZ1 k            ds1 CB (Z1 , s1 )
+                   Z1 :Z1 ∩X6=∅               0
+
+                          X                  Z |t|
+           ≤ 2                     khZ1 k            ds1 CB (Z1 , 0)
+                                              0
+                   Z1 :Z1 ∩X6=∅
+                                                                        Z |t|         Z |s1 |
+           + 22
+                          X                          X
+                                    khZ1 k                     khZ2 k           ds1             ds2 CB (Z2 , s2 )
+                                                                         0             0
+                    Z1 :Z1 ∩X6=∅              Z2 :Z2 ∩Z1 6=∅
+                                             X
+           ≤ 2kBk(2|t|)                                       khZ1 k
+                                   Z1 :Z1 ∩X6=∅,Z1 ∩Y 6=∅
+                                   2
+                          (2|t|)          X                 X
+           + 2kBk                           khZ1 k                          khZ2 k
+                            2! Z1 :Z1 ∩X6=∅        Z2 :Z2 ∩Z1 6=∅,Z2 ∩Y 6=∅
+
+                          (2|t|)3   X                   X                         X
+           + 2kBk                           khZ1 k                khZ2 k                          khZ3 k + · · ·
+                            3! Z1 :Z1 ∩X6=∅        Z2 :Z2 ∩Z1 6=∅        Z3 :Z3 ∩Z2 6=∅,Z3 ∩Y 6=∅
+                                                                                                                    (A.16)
+
+
+
+Proof of Theorem A.1 under Assumption 2.1: The first sum in the power series (A.16) is
+estimated as
+                                     X                                  X X X
+                                                      khZ1 k ≤                                  khZ1 k
+                          Z1 :Z1 ∩X6=∅,Z1 ∩Y 6=∅                       x∈X y∈Y Z1 ∋x,y
+
+                                                                            λ0 |X||Y |
+                                                                 ≤                                                  (A.17)
+                                                                        [1 + dist(X, Y )]η
+
+from the assumption (2.2). The second, double sum is estimated as
+                                   X                              X
+                                             khZ1 k                               khZ2 k
+                              Z1 :Z1 ∩X6=∅             Z2 :Z2 ∩Z1 6=∅,Z2 ∩Y 6=∅
+                              X X X                     X                     X
+                      ≤                                         khZ1 k                khZ2 k
+                              x∈X y∈Y z12 ∈Λs Z1 ∋x,z12                  Z2 ∋z12 ,y
+                              X X X                   λ0                  λ0
+                      ≤                                          η                   η
+                              x∈X y∈Y z12 ∈Λs [1 + dist(x, z12 )] [1 + dist(z12 , y)]
+
+                           λ20 p0 |X||Y |
+                      ≤                    ,                                                                        (A.18)
+                        [1 + dist(X, Y )]η
+
+where we have used the assumptions (2.2) and (2.3). Similarly, the third, triple sum can
+be estimated as
+               X                        X                               X
+                          khZ1 k                     khZ2 k                                khZ3 k
+           Z1 :Z1 ∩X6=∅            Z2 :Z2 ∩Z1 6=∅             Z3 :Z3 ∩Z2 6=∅,Z3 ∩Y 6=∅
+           X X X                 X           X                     X                        X
+       ≤                                              khZ1 k                  khZ2 k                 khZ3 k
+           x∈X y∈Y z12 ∈Λs z23 ∈Λs Z1 ∋x,z12                   Z2 ∋z12 ,z23             Z3 ∋z23 ,y
+Spectral Gap and Exponential Decay of Correlations                                                               21
+
+             X X X                X          λ0                   λ0                    λ0
+        ≤                                               η                      η                   η
+             x∈X y∈Y z12 ∈Λs z23 ∈Λs [1 + dist(x, z12 )] [1 + dist(z12 , z23 )] [1 + dist(z23 , y)]
+             X X X                   λ0                 λ20 p0
+        ≤                                       η                   η
+             x∈X y∈Y z12 ∈Λs [1 + dist(x, z12 )] [1 + dist(z12 , y)]
+
+                λ30 p20 |X||Y |
+        ≤                       .                                                                             (A.19)
+             [1 + dist(X, Y )]η
+From these observations, we have
+
+                                                  (2|t|)2 2         (2|t|)3 3 2
+                                                       (                                                  )
+                       2kBk|X||Y |
+        CB (X, t) ≤                     2|t|λ 0 +         λ 0 p 0 +        λ 0 p0 + · · ·
+                    [1 + dist(X, Y )]η               2!               3!
+                     2p−1
+                        0 kBk|X||Y |
+                  =                    {exp[2λ0 p0 |t|] − 1} .                                                (A.20)
+                    [1 + dist(X, Y )]η
+Consequently, we obtain
+
+                                          2p0−1 kAkkBk|X||Y |
+                      k[A(t), B]k ≤                           {exp[2λ0 p0 |t|] − 1}                           (A.21)
+                                           [1 + dist(X, Y )]η
+
+from (A.13).
+
+Proof of Theorem A.1 under Assumption 2.2: The first sum in the power series (A.16) is
+estimated as
+              X                              X X X
+                              khZ1 k ≤                           khZ1 k
+     Z1 :Z1 ∩X6=∅,Z1 ∩Y 6=∅                  x∈X y∈Y Z1 ∋x,y
+
+                                                                 khZ1 k[1 + dist(x, y)]−η [1 + diam(Z1 )]η
+                                             X X X
+                                      ≤
+                                             x∈X y∈Y Z1 ∋x,y
+
+                                      ≤ [1 + dist(X, Y )]−η |X||Y |s0 ,                                       (A.22)
+
+where
+                                                          khZ k[1 + diam(Z)]η .
+                                                    X
+                                     s0 = sup                                                                 (A.23)
+                                               x    Z∋x
+
+Clearly, this constant s0 is finite from the assumption (2.7). The second, double sum is
+estimated as
+                         X                              X
+                                    khZ1 k                              khZ2 k
+                     Z1 :Z1 ∩X6=∅            Z2 :Z2 ∩Z1 6=∅,Z2 ∩Y 6=∅
+                      X X X                  X                  X
+                ≤                                    khZ1 k                khZ2 k
+                     x∈X y∈Y z12 ∈Λs Z1 ∋x,z12                Z2 ∋z12 ,y
+
+                                       [1 + dist(x, z12 )]−η [1 + dist(z12 , y)]−η
+                      X X X
+                ≤
+                     x∈X y∈Y z12 ∈Λs
+
+                                 khZ1 k[1 + diam(Z1 )]η                       khZ2 k[1 + diam(Z2 )]η
+                        X                                           X
+                ×
+                     Z1 ∋x,z12                                   Z2 ∋z12 ,y
+                                             −η
+                                                                                 khZ1 k[1 + diam(Z1 )]η
+                                                   X X X                   X
+                ≤ [1 + dist(X, Y )]
+                                                   x∈X y∈Y z12 ∈Λs Z1 ∋x,z12
+Spectral Gap and Exponential Decay of Correlations                                                                 22
+
+
+                                khZ2 k[1 + diam(Z2 )]η
+                      X
+               ×
+                   Z2 ∋z12 ,y
+
+               ≤ [1 + dist(X, Y )]−η                               khZ1 k[1 + diam(Z1 )]η
+                                                 X X X
+
+                                                x∈X y∈Y Z1 ∋x
+
+                           khZ2 k|Z2 |[1 + diam(Z2 )]η
+                    X
+               ×
+                   Z2 ∋y
+
+               ≤ [1 + dist(X, Y )]−η |X||Y |s0 s1 ,                                                             (A.24)
+
+where we have used the assumption (2.7) and the inequality,
+
+                        [1 + dist(x, z)]−η [1 + dist(z, y)]−η
+                      = [1 + dist(x, z) + dist(z, y) + dist(x, z)dist(z, y)]−η
+                      ≤ [1 + dist(x, z) + dist(z, y)]−η
+                      ≤ [1 + dist(x, y)]−η ,                                                                    (A.25)
+
+for any z ∈ Λs . Similarly, the third, triple sum can be estimated as
+                   X                         X                              X
+                              khZ1 k                    khZ2 k                              khZ3 k
+               Z1 :Z1 ∩X6=∅            Z2 :Z2 ∩Z1 6=∅            Z3 :Z3 ∩Z2 6=∅,Z3 ∩Y 6=∅
+                X X X               X           X                     X                      X
+          ≤                                              khZ1 k                  khZ2 k                khZ3 k
+               x∈X y∈Y z12 ∈Λs z23 ∈Λs Z1 ∋x,z12                  Z2 ∋z12 ,z23            Z3 ∋z23 ,y
+
+          ≤ [1 + dist(X, Y )]−η                                                     khZ1 k[1 + diam(Z1 )]η
+                                             X X X                X          X
+
+                                            x∈X y∈Y z12 ∈Λs z23 ∈Λs Z1 ∋x,z12
+
+                              khZ2 k[1 + diam(Z2 )]η                       khZ3 k[1 + diam(Z3 )]η
+                   X                                             X
+          ×
+               Z2 ∋z12 ,z23                                   Z3 ∋z23 ,y
+                                       −η
+          ≤ [1 + dist(X, Y )]               |X||Y |s0 s21 .                                                     (A.26)
+
+From these observations, we have
+                                                                  ∞
+                                              2s0 s−1
+                                                   1 kBk|X||Y |
+                                                                 X   (2s1 |t|)n
+                      CB (X, t) ≤
+                                              [1 + dist(X, Y )]η n=1    n!
+                                              2s0 s−1
+                                                   1 kBk|X||Y |
+                                       =                         {exp[2s1 |t|] − 1} .                           (A.27)
+                                              [1 + dist(X, Y )]η
+As a result, we obtain
+                                            2s0 s−1
+                                                 1 kAkkBk|X||Y |
+                    k[A(t), B]k ≤                                {exp[2s1 |t|] − 1}                             (A.28)
+                                              [1 + dist(X, Y )]η
+from (A.13).
+
+
+Acknowledgements: We would like to thank Jens Eisert and Tobias Osborne for useful
+comments. TK thanks Bruno Nachtergaele and Hal Tasaki for helpful discussions. MBH
+was supported by US DOE W-7405-ENG-36.
+Spectral Gap and Exponential Decay of Correlations                                     23
+
+
+References
+ [1] F. D. M. Haldane, Continuum dynamics of the 1-D Heisenberg antiferromagnet: iden-
+     tification with the O(3) nonlinear sigma model, Phys. Lett. 93 A: 464–468 (1983);
+     Nonlinear field theory of large-spin Heisenberg antiferromagnets: semiclassically
+     quantized solitons of the one-dimensional easy-axis Néel state, Phys. Rev. Lett. 50:
+     1153–1156 (1983).
+
+ [2] T. Koma, Spectral gap and decay of correlations in U(1)-symmetric lattice systems
+     in dimensions D < 2, arXiv:math-ph/0505022
+
+ [3] M. B. Hastings, Lieb-Schultz-Mattis in higher dimensions, Phys. Rev. B69: 104431(13
+     pages) 2004.
+
+ [4] M. B. Hastings, Locality in quantum and Markov dynamics on lattices and networks,
+     Phys. Rev. Lett. 93: 140402(4 pages) 2004.
+
+ [5] K. Fredenhagen, A remark on the cluster theorem, Commun. Math. Phys. 97: 461–
+     463 (1985).
+
+ [6] B. Nachtergaele and R. Sims, Lieb-Robinson bounds and the exponential clustering
+     theorem, arXiv:math-ph/0506030.
+
+ [7] D. Dhar, Lattices of effectively nonintergal dimensionality, J. Math. Phys. 18: 577–
+     585 (1977);
+     H. Tasaki, Critical phenomena in fractal spin systems, J. Phys. A: Math. Gen. 20:
+     4521–4529 (1987).
+
+ [8] T. Koma and H. Tasaki, Classical XY model in 1.99 dimensions, Phys. Rev. Lett. 74:
+     3916–3919 (1995).
+
+ [9] T. Koma and H. Tasaki, Decay of superconducting and magnetic correlations in one-
+     and two-dimensional Hubbard models, Phys. Rev. Lett. 68: 3248–3251 (1992).
+
+[10] N. Macris and J. Ruiz, A remark on the decay of superconducting correlations in one-
+     and two-dimensional Hubbard models, J. Stat. Phys. 75: 1179–1184 (1994).
+
+[11] E. H. Lieb and D. W. Robinson, The finite group velocity of quantum spin systems,
+     Commun. Math. Phys. 28: 251–257 (1972).
+

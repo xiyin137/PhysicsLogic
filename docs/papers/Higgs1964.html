@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Higgs's 1964 gauge-boson mass paper.">
+  <title>Broken Symmetries and the Masses of Gauge Bosons — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 082</span></div>
+      <p class="kicker">Formal reconstruction · Broken gauge symmetry, longitudinal modes, and carefully qualified mass generation</p>
+      <h1>Broken Symmetries and the Masses of Gauge Bosons</h1>
+      <p class="subtitle">A gauge-invariant U(1) model with a nonzero vacuum, classical linearized vector-mass generation, the zero-coupling Goldstone limit, semisimple broken-versus-residual directions, phenomenological expectations, and conjectural quantum scope</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Peter W. Higgs</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Higgs1964</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">A locally gauge-invariant U(1) model with two real scalar fields and a vector gauge field admits a stationary vacuum with positive radial curvature and nonzero order parameter, thereby spontaneously breaking the U(1) symmetry. In a controlled small-oscillation approximation, the linearized field equations and a gauge-invariant vector redefinition produce a transverse vector wave whose bare mass is the gauge coupling times the vacuum value, together with a massive radial scalar, while gauge invariance is maintained. In the zero-coupling limit the vector and Goldstone scalar are separately massless, and the longitudinal mode of the coupled massive vector tends to the Goldstone scalar, exhibiting a reassignment of degrees of freedom. In the semisimple extension, scalar components combine with gauge fields along broken generator directions, making those gauge fields massive, whereas residual generators preserve the vacuum and their gauge fields remain massless; the selected semisimple component mass is not identified with the earlier U(1) bare mass. Further breaking, a photon-only massless vector, incomplete multiplets, and composite order parameters remain expectations or predictions with detailed phenomenology deferred. The mass calculation is classical and linearized; no quantized-theory proof is claimed, and particle-mass statements are retained as conjectures despite noted lowest-order agreement.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">7 routes · 22 semantic claims · broken-U(1) root · dependent linearized-mass route · sibling zero-coupling and semisimple branches · phenomenological outlook from the semisimple branch · quantization scope depending on all three technical results · complete qualified synthesis · 8 formal countermodels · 1 shared gauge-field mass-generation model with separate grounding</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formalization begins with a gauge-invariant scalar–vector Lagrangian and a selected nonzero stationary vacuum. Positive radial curvature stabilizes radial fluctuations, and the nonzero order parameter breaks the U(1) symmetry.</p>
+        <p>Only after imposing a small-oscillation approximation are the field equations linearized. A gauge-invariant vector combination is introduced, its componentwise equation-(3) redefinition and equation-(4) transverse massive-vector relation are retained, and its transverse modes acquire a coupling-times-vacuum mass. The radial scalar receives a mass from the potential. This is the paper's technical mass-generation route.</p>
+        <p>The zero-coupling route separately identifies the coupled vector's longitudinal polarization with the Goldstone scalar that reappears when the coupling vanishes. The semisimple route calculates its own selected component-mass pattern, separates broken generator directions whose associated gauge fields become massive, and retains residual directions that preserve the vacuum and remain massless. It does not reuse the U(1) bare mass as the semisimple component mass.</p>
+        <p>Phenomenological extensions are expectations with deferred detail. The quantized theory is not proved: particle-mass claims are conjectures based on quantizing the linearized classical equations, with independent lowest-order agreement recorded but not promoted to a proof.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every physical statement, dependency, formula-level paraphrase, and epistemic qualifier below comes only from <code>Higgs1964.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Vacuum selection, field linearization, vector redefinition, U(1) mass calculation, separate semisimple component-mass calculation, zero-coupling identification, phenomenological expectations, and quantum agreement remain named proposition-valued inputs. The p. 508 equation-(3)-(4) component relations and mass coefficients are separate value-level propositions derived from the checked linearized calculation; derivative values remain imported mathematics. Outlook expectation and deferral are distinct contracts, as are classical proof scope and quantum mass conjecture. Implication-shaped contracts are supplied independently and applied only by result steps. Those steps reconstruct their inputs from checked premise maps; they do not extract physics from completed route certificates. No later electroweak interpretation is imported.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#vacuum">2 · Broken vacuum</a><a href="#linearized">3 · Vector mass</a><a href="#zero-coupling">4 · Goldstone limit</a><a href="#semisimple">5 · Semisimple extension</a><a href="#outlook">6 · Outlook and scope</a><a href="#shared">7 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>A classical calculation branches into a mode limit, a group-theoretic extension, and qualified interpretations</h2></div>
+        <p class="lead dropcap">The broken-vacuum route is independent. It licenses the linearized mass calculation. From that result, the zero-coupling and semisimple routes branch. The phenomenological outlook depends only on the semisimple branch, while quantization scope requires the linearized, zero-coupling, and semisimple results. A final route conjoins all six qualified physical outputs.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy"><strong>Broken U(1) vacuum</strong><span>local gauge invariance · stationary potential · positive radial curvature · nonzero order parameter</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary"><strong>Linearized classical mass generation</strong><span>small oscillations · transformed transverse vector · mass from coupling and order · radial scalar mass</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ two technical branches</div>
+          <div class="route-independent"><div class="route-node extension"><strong>Zero-coupling mode conversion</strong><span>massless scalar and vector · longitudinal mode tends to Goldstone scalar</span></div><div class="route-node extension"><strong>Semisimple mass selection</strong><span>broken directions massive · residual directions massless · unbroken residual symmetry</span></div></div>
+          <div class="route-independent"><div class="route-node warning"><strong>Phenomenological outlook</strong><span>further breaking · photon expectation · incomplete multiplets · deferred detail</span></div><div class="route-node warning"><strong>Quantization scope</strong><span>classical discussion · absent quantum proof · conjectural particle masses · lowest-order agreement</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ all six routes</div>
+          <div class="route-node primary"><strong>Complete assessment</strong><span>technical results assembled without erasing approximation, deformation, expectation, deferral, or conjecture</span></div>
+          <figcaption id="route-caption">Figure 1. Direct dependency structure. Phenomenology does not enter the technical mass calculation, and lowest-order quantum agreement does not upgrade the classical proof.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>What Lean preserves</th></tr></thead><tbody>
+          <tr><td>Gauge-invariant model to broken vacuum</td><td><span class="status principle">vacuum-selection principle</span></td><td>Stationarity, positive radial curvature, nonzero order, and spontaneous breaking are explicit outputs.</td></tr>
+          <tr><td>Broken vacuum to massive vector</td><td><span class="status approximation">controlled linearization</span></td><td>Small oscillations and calculated field equations are required; symmetry breaking alone is insufficient.</td></tr>
+          <tr><td>Massive vector to Goldstone limit</td><td><span class="status interpretation">deformation + interpretation</span></td><td>The zero-coupling limit and longitudinal-mode identification are separate premises.</td></tr>
+          <tr><td>U(1) mechanism to semisimple groups</td><td><span class="status paper-derivation">group-extension calculation</span></td><td>Broken and residual generators are distinguished, with different gauge-field masses.</td></tr>
+          <tr><td>Semisimple example to particle phenomenology</td><td><span class="status expectation">expectation + prediction</span></td><td>Further breaking, photon survival, incomplete multiplets, and composite scalars are not derived technical results.</td></tr>
+          <tr><td>Outlook to a detailed model</td><td><span class="status deferred">deferred calculation</span></td><td>The detailed phenomenological discussion is explicitly postponed.</td></tr>
+          <tr><td>Classical mass calculation to quantized particles</td><td><span class="status conjecture">open + conjectural</span></td><td>No quantized-theory proof is present; lowest-order agreement is evidence, not a proof-status upgrade.</td></tr>
+          <tr><td>Technical result to represented physical world</td><td><span class="status interpretation">separate grounding</span></td><td>Theory use and world representation do not follow from the equations alone.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="vacuum">
+        <div class="section-head"><span class="section-number">02</span><h2>A nonzero stationary vacuum breaks U(1) inside a locally gauge-invariant model</h2></div>
+        <p class="lead">The setup selects a U(1) gauge theory, two real scalar fields, a vector gauge field, a covariant gauge transformation, a field strength, and a local gauge-invariant Lagrangian. The potential is stationary at a chosen order parameter, has positive curvature in the radial direction, and selects a nonzero vacuum value.</p>
+
+        <div class="equation" id="eq-vacuum">
+          local U(1) gauge invariance
+          + stationary potential at nonzero vacuum order
+          + positive radial curvature
+          → spontaneously broken U(1) vacuum.
+          <span class="condition">vacuum selection; no field-equation linearization yet</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Established broken U(1) vacuum</span><span class="status deduction">setup + vacuum selection</span></div><p>The theorem returns the full gauge-invariant setup together with stationarity, stability in the radial direction, nonzero order, and spontaneous breaking.</p><span class="source-anchor"><code>stationary_nonzero_vacuum_breaks_the_u1_symmetry</code> · journal page 508, equation (1)</span></div>
+      </section>
+
+      <section id="linearized">
+        <div class="section-head"><span class="section-number">03</span><h2>Small oscillations convert the broken-vacuum mode into a longitudinal vector response</h2></div>
+        <p class="lead">The mass route adds a selected small-oscillation approximation about the broken vacuum. The scalar and vector equations are linearized. A gauge-invariant combination of the vector and Goldstone field is defined, and its transformed equation is calculated.</p>
+
+        <div class="equation" id="eq-mass">
+          broken vacuum + small-oscillation approximation
+          + linearized scalar and vector equations
+          + gauge-invariant vector redefinition
+          <br>
+          <i>B</i><sub>mu</sub> = <i>A</i><sub>mu</sub> - (e phi<sub>0</sub>)<sup>-1</sup> partial<sub>mu</sub> Delta phi<sub>1</sub>,
+          <br>
+          partial<sub>mu</sub> <i>B</i><sup>mu</sup> = 0,
+          &nbsp; partial<sub>nu</sub> <i>G</i><sup>mu nu</sup> + e<sup>2</sup> phi<sub>0</sub><sup>2</sup> <i>B</i><sup>mu</sup> = 0,
+          <br>
+          → transverse transformed vector with bare mass
+          <i>m</i><sub>V</sub> = e phi<sub>0</sub>,
+          <br>
+          together with a radial-scalar mass fixed by the potential.
+          <span class="condition">nonzero coupled branch; derivative values are imported mathematics; classical linearized field equations retain gauge invariance</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Linearized mass generation</span><span class="status approximation">controlled approximation + calculation</span></div><p>The route first projects the componentwise equation-(3)-(4) bundle from the checked calculation, including the inverse gradient coefficient, vanishing transformed divergence, massive-vector equation, mass-squared coefficient, and bare mass. The established theorem then preserves that bundle with the linearized equations, vector redefinition, transformed equation, transversality, radial mass, and gauge-invariant gradient term.</p><span class="source-anchor"><code>linearized_calculation_retains_equations_three_and_four_gauge_mass_formula</code> · <code>linearized_equations_give_a_transverse_massive_vector</code> · journal page 508, equations (2a)–(4)</span></div>
+      </section>
+
+      <section id="zero-coupling">
+        <div class="section-head"><span class="section-number">04</span><h2>As the coupling vanishes, the longitudinal polarization returns to the Goldstone scalar</h2></div>
+        <p class="lead">The zero-coupling route is a deformation of the established massive-vector result. At zero gauge coupling, the Goldstone scalar and vector gauge field are separately massless. A dedicated bridge identifies the coupled massive vector's longitudinal degree of freedom and tracks it to the Goldstone scalar in the limit.</p>
+
+        <div class="equation" id="eq-zero">
+          nonzero coupling: transverse modes + longitudinal mode form a massive vector,
+          <br>
+          coupling → 0: massless vector + massless Goldstone scalar,
+          <br>
+          with the longitudinal vector mode tending to the Goldstone mode.
+          <span class="condition">degree-of-freedom reassignment is an explicit interpretive bridge</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Zero-coupling mode conversion</span><span class="status interpretation">deformation + mode identification</span></div><p>The theorem returns both massless uncoupled modes, the longitudinal-mode identification, the limiting relation, and the reassignment of degrees of freedom.</p><span class="source-anchor"><code>longitudinal_vector_mode_returns_to_the_goldstone_scalar</code> · journal page 508</span></div>
+      </section>
+
+      <section id="semisimple">
+        <div class="section-head"><span class="section-number">05</span><h2>Only gauge fields along broken generator directions acquire mass</h2></div>
+        <p class="lead">The extension selects a semisimple gauge theory with local gauge invariance, a scalar representation, and gauge fields in the adjoint representation. One generator rotates the vacuum, while another preserves it; the associated gauge fields are tracked separately. The selected semisimple component mass is calculated within this route rather than inherited as the U(1) bare mass.</p>
+
+        <div class="equation" id="eq-semisimple">
+          broken generator + scalar component combining with its gauge field
+          → massive gauge field,
+          <br>
+          residual generator preserving the vacuum
+          → massless residual gauge field + unbroken residual symmetry.
+          <span class="condition">mass generation is direction-selective, not universal across the gauge group</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>For the encoded SU(3) octet example, the source map records six scalar components combining with gauge fields while two residual gauge fields remain massless. The semantic theorem states the general broken-versus-residual selection.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Semisimple mass selection</span><span class="status paper-derivation">broken-generator calculation</span></div><p>The result retains the scalar–gauge combination, a separate semisimple component-mass calculation, maintained semisimple gauge invariance, a mass-to-broken-direction bridge, masslessness of the residual field, and the residual unbroken symmetry.</p><span class="source-anchor"><code>SemisimpleMassiveDirectionBridge</code> · <code>broken_directions_become_massive_while_residual_directions_stay_massless</code> · journal pages 508–509</span></div>
+      </section>
+
+      <section id="outlook">
+        <div class="section-head"><span class="section-number">06</span><h2>Phenomenological predictions and quantum mass claims remain explicitly qualified</h2></div>
+        <h3>Phenomenological outlook</h3>
+        <p class="lead">Further symmetry breaking is expected. One residual gauge field is expected to become massive, leaving only the photon massless. Incomplete multiplets are predicted, and composite symmetry-breaking scalar fields are expected. Detailed phenomenology is deferred.</p>
+
+        <div class="equation" id="eq-outlook">
+          semisimple mass selection + proposed further breaking
+          → expected photon-only massless vector
+          + predicted incomplete multiplets
+          + expected composite order parameters,
+          <br>
+          with detailed phenomenology deferred.
+          <span class="condition">expectations and predictions, not outputs of the linearized calculation</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Qualified phenomenological outlook</span><span class="status expectation">expectation + deferred detail</span></div><p>The theorem preserves all five outlook statements and the explicit deferral as one qualified result.</p><span class="source-anchor"><code>phenomenological_extensions_remain_predictions_and_expectations</code> · journal page 509</span></div>
+
+        <h3>Quantization scope</h3>
+        <p>The paper is discussed mainly classically and proves nothing about the quantized theory. Particle-mass claims are conjectures based on quantizing the linearized equations. Independent lowest-order quantum agreement is noted but does not change that status.</p>
+
+        <div class="equation" id="eq-quantum">
+          classical linearized mass result
+          + conjectural quantization of the linearized equations
+          + noted lowest-order agreement
+          → conjectural particle-mass interpretation,
+          <br>
+          not a proof of the quantized theory.
+          <span class="condition">footnote 4 scope retained</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Classical and conjectural quantum scope</span><span class="status conjecture">open obligation + conjecture</span></div><p>The theorem returns the classical character, absent quantum proof, conjectural status for both the U(1) and selected semisimple mass claims, their linearized basis, and the independent lowest-order agreement.</p><span class="source-anchor"><code>classical_linearized_result_retains_conjectural_quantum_scope</code> · journal page 509, footnote 4</span></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Complete qualified logic</span><span class="status deduction">six-part checked conjunction</span></div><p>The final theorem conjoins the broken vacuum, linearized mass generation, zero-coupling conversion, semisimple selection, phenomenological outlook, and quantization scope without strengthening any qualifier.</p><span class="source-anchor"><code>complete_higgs_1964_logic</code></span></div>
+      </section>
+
+      <section id="shared">
+        <div class="section-head"><span class="section-number">07</span><h2>The shared model retains broken and residual directions, mode conversion, and classical scope</h2></div>
+        <p class="lead">The reusable gauge-field mass-generation model selects the semisimple group, broken and residual generators, vacuum and order parameter, massive and residual gauge fields, Goldstone source mode, the separately calculated semisimple component mass, and semisimple regime. It does not identify that selected mass with the earlier U(1) bare mass.</p>
+
+        <div class="equation" id="eq-shared">
+          broken vacuum + linearized U(1) mass calculation
+          + zero-coupling longitudinal bridge
+          + separate semisimple component-mass and broken/residual selection
+          + explicit classical and conjectural scope
+          → established shared gauge-field mass generation,
+          <br>
+          separate theory–world grounding
+          → transfer to the broken gauge-scalar theory and selected system.
+          <span class="condition">technical completion and grounding imply neither one another nor reconstruction in reverse</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Shared gauge-mass realization and grounding</span><span class="status deduction">semantic realization + theory/world transfer</span></div><p>The shared route reconstructs the semisimple setup, including distinct broken/residual generators and gauge fields, replays the group-level component-mass calculation, and consumes that mass through its direction bridge. The output-led established result contains selected semantics, setup, realized mass and invariance, massive and massless direction responses, longitudinal response, and qualified scope; it stores no implication-valued route contract, though the complete route is reconstructible. Separate grounding identifies theory use and world representation for the selected setup without assuming any mass conclusion before all shared claims transfer.</p><span class="source-anchor"><code>shared_gauge_mass_setup_recovers_semisimple_extension_setup</code> · <code>higgs_routes_establish_shared_gauge_field_mass_generation</code> · <code>higgs_routes_establish_nonvacuous_shared_gauge_mass_generation</code> · <code>higgs_routes_realize_mechanistic_gauge_field_mass_generation</code> · <code>higgs_routes_establish_grounded_shared_gauge_mass_generation</code> · <code>grounded_higgs_gauge_mass_transfers_every_shared_claim</code></span></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Source-sensitive gauge-mass explanation</span><span class="status deduction">raw route + typed provenance</span></div><p>Eleven raw paper inputs construct the applicable shared route before any terminal paper or shared result is available. A typed token records the linearized U(1), zero-coupling mode-conversion, semisimple-selection, and conjectural quantum-scope derivation. Together they establish a source-sensitive structural explanation of the selective massive-broken and massless-residual phenomenon without identifying this derivation with Englert-Brout's lowest-order polarization route.</p><span class="source-anchor"><code>higgs_source_inputs_make_shared_gauge_mass_route_applicable</code> · <code>higgs_source_inputs_realize_mechanistic_gauge_field_mass_generation</code> · <code>higgs_source_inputs_realize_source_structural_gauge_field_mass_generation_explanation</code></span></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-gauge-invariance" data-concept-definition><h3>Local gauge invariance</h3><p>The U(1) or semisimple symmetry of the selected scalar–vector Lagrangian, retained through the vector redefinition.</p><span class="source-anchor"><code>BrokenU1Setup</code></span></article>
+          <article class="concept-entry" id="concept-vacuum" data-concept-definition><h3>Broken vacuum</h3><p>A stationary, radially stable, nonzero order parameter that spontaneously breaks U(1).</p><span class="source-anchor"><code>EstablishedBrokenU1Vacuum</code></span></article>
+          <article class="concept-entry" id="concept-linearized" data-concept-definition><h3>Linearized mass generation</h3><p>A small-oscillation classical calculation producing a transverse massive vector and massive radial scalar.</p><span class="source-anchor"><code>EstablishedLinearizedMassGeneration</code></span></article>
+          <article class="concept-entry" id="concept-longitudinal" data-concept-definition><h3>Goldstone–longitudinal bridge</h3><p>The identification of the coupled vector's longitudinal mode with the massless Goldstone scalar recovered at zero coupling.</p><span class="source-anchor"><code>ZeroCouplingModeBridge</code></span></article>
+          <article class="concept-entry" id="concept-broken-direction" data-concept-definition><h3>Broken generator direction</h3><p>A generator that rotates the vacuum and whose separately calculated semisimple component mass is bridged to the associated massive gauge field.</p><span class="source-anchor"><code>SemisimpleMassiveDirectionBridge</code> · <code>brokenDirectionGaugeFieldMassiveAt</code></span></article>
+          <article class="concept-entry" id="concept-residual" data-concept-definition><h3>Residual gauge symmetry</h3><p>A generator preserving the vacuum, with an associated massless gauge field.</p><span class="source-anchor"><code>residualUnbrokenSymmetryAt</code></span></article>
+          <article class="concept-entry" id="concept-outlook" data-concept-definition><h3>Phenomenological outlook</h3><p>Expected further breaking, photon survival, incomplete multiplets, composite scalars, and deferred detail.</p><span class="source-anchor"><code>EstablishedPhenomenologicalOutlook</code></span></article>
+          <article class="concept-entry" id="concept-quantum-scope" data-concept-definition><h3>Conjectural quantum scope</h3><p>Particle-mass claims based on quantized linearized equations without a proof of the quantized theory.</p><span class="source-anchor"><code>EstablishedQuantizationScope</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory–world grounding</h3><p>The separate identification of the selected system with a theory and represented world.</p><span class="source-anchor"><code>TheoryModelGrounding</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, formal separations, and provenance</h2></div>
+        <p>The source map declares seven routes and twenty-two claims. Coverage interprets every atom, certifies every route under its declared dependencies, and proves semantic realization exhaustive from fourteen raw paper-local inputs rather than assumed route certificates. The outlook and scope pairs are distinct propositions rather than duplicate labels. Selection, calculation, bridge, expectation, deferral, and assessment contracts remain independent until result steps apply them to exact inherited outputs and local setups recovered from checked premise maps.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependency</th><th>Output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Broken U(1) vacuum</td><td>—</td><td>Stationary nonzero broken vacuum</td><td><span class="status principle">definition + physical selection</span></td></tr>
+          <tr><td>Linearized mass generation</td><td>Broken vacuum</td><td>Equation-(3)-(4) bundle, transverse massive vector, and radial scalar</td><td><span class="status approximation">controlled approximation</span></td></tr>
+          <tr><td>Zero-coupling mode conversion</td><td>Linearized mass</td><td>Goldstone–longitudinal limiting identification</td><td><span class="status interpretation">deformation + interpretation</span></td></tr>
+          <tr><td>Semisimple mass selection</td><td>Linearized mass</td><td>Broken massive and residual massless directions</td><td><span class="status paper-derivation">group-extension calculation</span></td></tr>
+          <tr><td>Phenomenological outlook</td><td>Semisimple selection</td><td>Qualified expectations and predictions</td><td><span class="status expectation">expected + deferred</span></td></tr>
+          <tr><td>Quantization scope</td><td>Linearized; zero coupling; semisimple</td><td>Classical result with conjectural quantum status</td><td><span class="status conjecture">open + conjectural</span></td></tr>
+          <tr><td>Complete assessment</td><td>All six physical routes</td><td>Full qualified conjunction</td><td><span class="status deduction">logical synthesis</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Broken vacuum · <code>broken_u1_route_is_semantically_realized</code></summary><div>Certifies the gauge-invariant setup, vacuum selection, and spontaneous U(1) breaking.</div></details>
+        <details><summary>Linearized mass · <code>linearized_mass_route_is_semantically_realized</code></summary><div>Certifies every step of the controlled classical mass calculation, derives and consumes the componentwise equation-(3)-(4) formula claim, and reconstructs the broken-vacuum input from its checked premise map.</div></details>
+        <details><summary>Zero coupling · <code>zero_coupling_route_is_semantically_realized</code></summary><div>Certifies the deformation limit, two massless uncoupled modes, longitudinal bridge, and degree reassignment from the checked linearized-result premise.</div></details>
+        <details><summary>Semisimple extension · <code>semisimple_route_is_semantically_realized</code></summary><div>Certifies mass selection along broken versus residual generator directions from the checked linearized-result premise.</div></details>
+        <details><summary>Phenomenological outlook · <code>outlook_route_is_semantically_realized</code></summary><div>Preserves author expectations, predictions, composite-scalar outlook, and deferral while reconstructing the semisimple premise.</div></details>
+        <details><summary>Quantization scope · <code>quantization_scope_route_is_semantically_realized</code></summary><div>Certifies classical scope, absent quantum proof, conjectural masses, and lowest-order agreement from the checked technical-result premises.</div></details>
+        <details><summary>Complete assessment · <code>complete_assessment_route_is_semantically_realized</code></summary><div>Depends on all six physical routes, reconstructs their outputs from the checked complete-step premise map, and certifies the complete qualified result.</div></details>
+
+        <h3>Eight formal countermodels</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>A broken vacuum</td><td>Calculated linearized field equations</td><td><code>broken_vacuum_does_not_supply_linearized_field_equations</code></td></tr>
+          <tr><td>A calculated vector mass</td><td>The zero-coupling mode bridge</td><td><code>massive_vector_does_not_supply_the_zero_coupling_mode_bridge</code></td></tr>
+          <tr><td>A named gauge-mass calculation</td><td>The displayed equation-(4) coefficient</td><td><code>named_gauge_mass_calculation_does_not_supply_equation_four_coefficient</code></td></tr>
+          <tr><td>A U(1) bare mass has been calculated</td><td>A semisimple component mass</td><td><code>u1_mass_does_not_supply_a_semisimple_component_mass</code></td></tr>
+          <tr><td>A massive broken-direction field</td><td>Mass for residual gauge fields</td><td><code>a_broken_direction_does_not_make_residual_gauge_fields_massive</code></td></tr>
+          <tr><td>A classical linearized mass</td><td>A proof of the quantized theory</td><td><code>linearized_classical_mass_does_not_supply_a_quantized_theory_proof</code></td></tr>
+          <tr><td>Completed technical routes</td><td>Theory–world grounding</td><td><code>technical_completion_does_not_supply_theory_world_grounding</code></td></tr>
+          <tr><td>A grounded model</td><td>Reconstruction of the technical routes</td><td><code>theory_world_grounding_does_not_reconstruct_technical_routes</code></td></tr>
+        </tbody></table>
+
+        <p class="source-discipline"><strong>Finite witnesses.</strong> The broken-vacuum countermodel retains nonzero coupling and vacuum order, the equation-(3) transformed component, its vanishing divergence, and a field-strength divergence that fails equation (4). The finite-coupling witness satisfies the displayed vector-mass coefficient while retaining a nonzero uncoupled scalar mass and failed Goldstone-longitudinal identification. The semisimple witness satisfies the U(1) mass formula while assigning zero mass to the broken direction and positive mass to the residual direction. The classical witness satisfies the mass coefficient with explicitly linearized-classical, not quantized-theory, status. The two grounding witnesses are the shared framework's completed-route/no-grounding and grounded-without-route models.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify graph structure. Exact-predecessor, independent-contract, initial-setup, exact-result-application, local-downstream-setup, formula-exposure, and certified-predecessor-consumption guards preserve proposition-level dependency directions. <code>every_source_claim_has_semantics</code> covers all twenty-two claims, and <code>route_semantic_realization_is_exhaustive</code> constructs all seven routes from raw paper-local inputs. Coverage uses a conclusion-only helper only for premise-free source inputs; every result step rebuilds its physics from the declared checked premise map and contains no route-certificate output extraction. Status theorems preserve controlled linearization; deformation and interpretation in the zero-coupling result; expectation and deferral in the outlook; open and conjectural quantum scope; and all seven qualified inputs transitively in the complete result.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>Peter W. Higgs, <em>Broken Symmetries and the Masses of Gauge Bosons</em>, Physical Review Letters 13 (1964), 508–509.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (29)</h3>
+            <p class="identifier-run"><code>stationary_nonzero_vacuum_breaks_the_u1_symmetry</code><span aria-hidden="true"> · </span><code>linearized_calculation_retains_equations_three_and_four_gauge_mass_formula</code><span aria-hidden="true"> · </span><code>linearized_equations_give_a_transverse_massive_vector</code><span aria-hidden="true"> · </span><code>longitudinal_vector_mode_returns_to_the_goldstone_scalar</code><span aria-hidden="true"> · </span><code>broken_directions_become_massive_while_residual_directions_stay_massless</code><span aria-hidden="true"> · </span><code>phenomenological_extensions_remain_predictions_and_expectations</code><span aria-hidden="true"> · </span><code>classical_linearized_result_retains_conjectural_quantum_scope</code><span aria-hidden="true"> · </span><code>complete_higgs_1964_logic</code><span aria-hidden="true"> · </span><code>complete_logic_and_grounding_establish_grounded_result</code><span aria-hidden="true"> · </span><code>gauge_mass_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>shared_gauge_mass_setup_recovers_semisimple_extension_setup</code><span aria-hidden="true"> · </span><code>higgs_routes_make_shared_gauge_mass_route_applicable</code><span aria-hidden="true"> · </span><code>higgs_source_inputs_make_shared_gauge_mass_route_applicable</code><span aria-hidden="true"> · </span><code>higgs_source_inputs_realize_mechanistic_gauge_field_mass_generation</code><span aria-hidden="true"> · </span><code>higgs_source_inputs_realize_source_structural_gauge_field_mass_generation_explanation</code><span aria-hidden="true"> · </span><code>higgs_routes_establish_shared_gauge_field_mass_generation</code><span aria-hidden="true"> · </span><code>higgs_routes_establish_nonvacuous_shared_gauge_mass_generation</code><span aria-hidden="true"> · </span><code>higgs_routes_realize_mechanistic_gauge_field_mass_generation</code><span aria-hidden="true"> · </span><code>gauge_mass_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>higgs_routes_establish_grounded_shared_gauge_mass_generation</code><span aria-hidden="true"> · </span><code>grounded_higgs_gauge_mass_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>named_gauge_mass_calculation_does_not_supply_equation_four_coefficient</code><span aria-hidden="true"> · </span><code>broken_vacuum_does_not_supply_linearized_field_equations</code><span aria-hidden="true"> · </span><code>massive_vector_does_not_supply_the_zero_coupling_mode_bridge</code><span aria-hidden="true"> · </span><code>u1_mass_does_not_supply_a_semisimple_component_mass</code><span aria-hidden="true"> · </span><code>a_broken_direction_does_not_make_residual_gauge_fields_massive</code><span aria-hidden="true"> · </span><code>linearized_classical_mass_does_not_supply_a_quantized_theory_proof</code><span aria-hidden="true"> · </span><code>technical_completion_does_not_supply_theory_world_grounding</code><span aria-hidden="true"> · </span><code>theory_world_grounding_does_not_reconstruct_technical_routes</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (10)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>broken_u1_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>linearized_mass_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>zero_coupling_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>semisimple_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>outlook_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>quantization_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (16)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>calculation_bridge_and_assessment_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>initial_setup_is_independent_hypothesis</code><span aria-hidden="true"> · </span><code>result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>downstream_setups_are_local_to_their_routes</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>linearized_result_retains_controlled_approximation</code><span aria-hidden="true"> · </span><code>linearized_route_exposes_equations_three_and_four</code><span aria-hidden="true"> · </span><code>zero_coupling_result_retains_deformation_and_interpretation</code><span aria-hidden="true"> · </span><code>outlook_result_retains_expected_and_deferred_status</code><span aria-hidden="true"> · </span><code>scope_result_retains_open_and_conjectural_status</code><span aria-hidden="true"> · </span><code>complete_result_retains_all_qualified_inputs</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (22)</h3>
+            <p class="identifier-run"><code>brokenU1Setup</code><span aria-hidden="true"> · </span><code>brokenU1VacuumSelection</code><span aria-hidden="true"> · </span><code>establishedBrokenU1</code><span aria-hidden="true"> · </span><code>linearizedMassSetup</code><span aria-hidden="true"> · </span><code>linearizedMassCalculation</code><span aria-hidden="true"> · </span><code>equationsThreeAndFourGaugeMassFormula</code><span aria-hidden="true"> · </span><code>establishedLinearizedMass</code><span aria-hidden="true"> · </span><code>zeroCouplingSetup</code><span aria-hidden="true"> · </span><code>zeroCouplingBridge</code><span aria-hidden="true"> · </span><code>establishedZeroCoupling</code><span aria-hidden="true"> · </span><code>semisimpleSetup</code><span aria-hidden="true"> · </span><code>semisimpleCalculation</code><span aria-hidden="true"> · </span><code>establishedSemisimpleSelection</code><span aria-hidden="true"> · </span><code>outlookSetup</code><span aria-hidden="true"> · </span><code>outlookExpectation</code><span aria-hidden="true"> · </span><code>outlookDeferral</code><span aria-hidden="true"> · </span><code>establishedOutlook</code><span aria-hidden="true"> · </span><code>scopeSetup</code><span aria-hidden="true"> · </span><code>classicalScopeAssessment</code><span aria-hidden="true"> · </span><code>quantumMassConjecture</code><span aria-hidden="true"> · </span><code>establishedScope</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (22)</h3>
+            <p class="identifier-run"><code>vacuumSetup</code><span aria-hidden="true"> · </span><code>vacuumSelection</code><span aria-hidden="true"> · </span><code>vacuumResult</code><span aria-hidden="true"> · </span><code>linearizedSetup</code><span aria-hidden="true"> · </span><code>linearizedCalculation</code><span aria-hidden="true"> · </span><code>linearizedFormula</code><span aria-hidden="true"> · </span><code>linearizedResult</code><span aria-hidden="true"> · </span><code>zeroCouplingSetup</code><span aria-hidden="true"> · </span><code>zeroCouplingBridge</code><span aria-hidden="true"> · </span><code>zeroCouplingResult</code><span aria-hidden="true"> · </span><code>semisimpleSetup</code><span aria-hidden="true"> · </span><code>semisimpleCalculation</code><span aria-hidden="true"> · </span><code>semisimpleResult</code><span aria-hidden="true"> · </span><code>outlookSetup</code><span aria-hidden="true"> · </span><code>outlookExpectation</code><span aria-hidden="true"> · </span><code>outlookDeferral</code><span aria-hidden="true"> · </span><code>outlookResult</code><span aria-hidden="true"> · </span><code>scopeSetup</code><span aria-hidden="true"> · </span><code>classicalScope</code><span aria-hidden="true"> · </span><code>quantumConjecture</code><span aria-hidden="true"> · </span><code>scopeResult</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (22)</h3>
+            <p class="identifier-run"><code>stateBrokenU1Setup</code><span aria-hidden="true"> · </span><code>selectBrokenU1Vacuum</code><span aria-hidden="true"> · </span><code>establishBrokenU1Vacuum</code><span aria-hidden="true"> · </span><code>stateLinearizedSetup</code><span aria-hidden="true"> · </span><code>calculateLinearizedMass</code><span aria-hidden="true"> · </span><code>deriveLinearizedMassFormula</code><span aria-hidden="true"> · </span><code>establishLinearizedMass</code><span aria-hidden="true"> · </span><code>stateZeroCouplingSetup</code><span aria-hidden="true"> · </span><code>identifyZeroCouplingModes</code><span aria-hidden="true"> · </span><code>establishZeroCouplingConversion</code><span aria-hidden="true"> · </span><code>stateSemisimpleSetup</code><span aria-hidden="true"> · </span><code>calculateSemisimpleSelection</code><span aria-hidden="true"> · </span><code>establishSemisimpleSelection</code><span aria-hidden="true"> · </span><code>stateOutlookSetup</code><span aria-hidden="true"> · </span><code>statePhenomenologicalExpectations</code><span aria-hidden="true"> · </span><code>deferDetailedPhenomenology</code><span aria-hidden="true"> · </span><code>establishOutlook</code><span aria-hidden="true"> · </span><code>stateScopeSetup</code><span aria-hidden="true"> · </span><code>assessClassicalScope</code><span aria-hidden="true"> · </span><code>stateQuantumMassConjecture</code><span aria-hidden="true"> · </span><code>establishScope</code><span aria-hidden="true"> · </span><code>combineCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (7)</h3>
+            <p class="identifier-run"><code>brokenU1Vacuum</code><span aria-hidden="true"> · </span><code>linearizedMassGeneration</code><span aria-hidden="true"> · </span><code>zeroCouplingModeConversion</code><span aria-hidden="true"> · </span><code>semisimpleMassSelection</code><span aria-hidden="true"> · </span><code>phenomenologicalOutlook</code><span aria-hidden="true"> · </span><code>quantizationScope</code><span aria-hidden="true"> · </span><code>completeAssessment</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (7)</h3>
+            <p class="identifier-run"><code>gaugeInvariantBrokenVacuum</code><span aria-hidden="true"> · </span><code>linearizedClassicalEquations</code><span aria-hidden="true"> · </span><code>goldstoneLongitudinalLimit</code><span aria-hidden="true"> · </span><code>semisimpleBrokenGeneratorSelection</code><span aria-hidden="true"> · </span><code>qualifiedPhenomenologicalExpectation</code><span aria-hidden="true"> · </span><code>conjecturalQuantizedInterpretation</code><span aria-hidden="true"> · </span><code>scopedSynthesis</code></p>
+          </div>
+        </div>
+      </details>
+          <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="brokenU1Vacuum">
+        <h3 data-route-field="identifier"><code>brokenU1Vacuum</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>gaugeInvariantBrokenVacuum</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateBrokenU1Setup</code>, <code>selectBrokenU1Vacuum</code>, <code>establishBrokenU1Vacuum</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>vacuumResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="linearizedMassGeneration">
+        <h3 data-route-field="identifier"><code>linearizedMassGeneration</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>linearizedClassicalEquations</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>brokenU1Vacuum</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateLinearizedSetup</code>, <code>calculateLinearizedMass</code>, <code>deriveLinearizedMassFormula</code>, <code>establishLinearizedMass</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>linearizedResult</code>, <code>linearizedFormula</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="zeroCouplingModeConversion">
+        <h3 data-route-field="identifier"><code>zeroCouplingModeConversion</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>goldstoneLongitudinalLimit</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>linearizedMassGeneration</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateZeroCouplingSetup</code>, <code>identifyZeroCouplingModes</code>, <code>establishZeroCouplingConversion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>zeroCouplingResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="semisimpleMassSelection">
+        <h3 data-route-field="identifier"><code>semisimpleMassSelection</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>semisimpleBrokenGeneratorSelection</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>linearizedMassGeneration</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSemisimpleSetup</code>, <code>calculateSemisimpleSelection</code>, <code>establishSemisimpleSelection</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>semisimpleResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="phenomenologicalOutlook">
+        <h3 data-route-field="identifier"><code>phenomenologicalOutlook</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedPhenomenologicalExpectation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>semisimpleMassSelection</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateOutlookSetup</code>, <code>statePhenomenologicalExpectations</code>, <code>deferDetailedPhenomenology</code>, <code>establishOutlook</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>outlookResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="quantizationScope">
+        <h3 data-route-field="identifier"><code>quantizationScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conjecturalQuantizedInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>linearizedMassGeneration</code>, <code>zeroCouplingModeConversion</code>, <code>semisimpleMassSelection</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScopeSetup</code>, <code>assessClassicalScope</code>, <code>stateQuantumMassConjecture</code>, <code>establishScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeAssessment">
+        <h3 data-route-field="identifier"><code>completeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>scopedSynthesis</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>brokenU1Vacuum</code>, <code>linearizedMassGeneration</code>, <code>zeroCouplingModeConversion</code>, <code>semisimpleMassSelection</code>, <code>phenomenologicalOutlook</code>, <code>quantizationScope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>combineCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving seven routes, twenty-two claims, broken-vacuum selection, controlled classical linearization, the componentwise equation-(3)-(4) gauge-mass bundle, the Goldstone–longitudinal bridge, semisimple direction selection, phenomenological expectations, conjectural quantum scope, eight countermodels, and one grounded shared gauge-mass model.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Higgs1964.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Higgs1964/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Higgs1964/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-gauge-invariance","label":"Symmetry: local gauge invariance","terms":["local gauge invariance","gauge-invariant U(1) model","gauge-invariant vector redefinition"]},
+      {"target":"concept-vacuum","label":"Vacuum: spontaneous breaking","terms":["broken vacuum","nonzero stationary vacuum","spontaneously broken U(1)","vacuum order"]},
+      {"target":"concept-linearized","label":"Calculation: linearized mass","terms":["linearized mass generation","small-oscillation approximation","transverse massive vector","radial scalar","equations (3)-(4)","e^2 phi_0^2"]},
+      {"target":"concept-longitudinal","label":"Limit: Goldstone mode","terms":["Goldstone–longitudinal bridge","longitudinal vector mode","Goldstone scalar","zero-coupling limit"]},
+      {"target":"concept-broken-direction","label":"Generator: broken direction","terms":["broken generator direction","broken generator","broken-direction field"]},
+      {"target":"concept-residual","label":"Generator: residual symmetry","terms":["residual gauge symmetry","residual generator","residual gauge field","unbroken residual symmetry"]},
+      {"target":"concept-outlook","label":"Status: phenomenological outlook","terms":["phenomenological outlook","further symmetry breaking","photon-only massless vector","incomplete multiplets","composite order parameters"]},
+      {"target":"concept-quantum-scope","label":"Scope: conjectural quantization","terms":["conjectural quantum scope","quantized-theory proof","particle-mass claims","lowest-order agreement"]},
+      {"target":"concept-grounding","label":"Semantics: grounding","terms":["theory–world grounding","theory use","world representation"]},
+      {"target":"eq-vacuum","label":"Equation 1: broken vacuum","terms":["stationary potential","positive radial curvature"]},
+      {"target":"eq-mass","label":"Equation 2: vector mass","terms":["gauge coupling × vacuum order","classical linearized field equations","B_mu","e phi_0"]},
+      {"target":"eq-zero","label":"Equation 3: zero-coupling modes","terms":["coupling → 0","degree-of-freedom reassignment"]},
+      {"target":"eq-semisimple","label":"Equation 4: generator selection","terms":["massive gauge field","massless residual gauge field"]},
+      {"target":"eq-outlook","label":"Equation 5: phenomenology","terms":["predicted incomplete multiplets","detailed phenomenology deferred"]},
+      {"target":"eq-quantum","label":"Equation 6: quantum scope","terms":["conjectural particle-mass interpretation","not a proof"]},
+      {"target":"eq-shared","label":"Equation 7: shared gauge mass","terms":["shared gauge-field mass generation","technical completion","separate theory–world grounding"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

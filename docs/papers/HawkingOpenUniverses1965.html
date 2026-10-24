@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Hawking's 1965 open-universe singularity paper.">
+  <title>Occurrence of Singularities in Open Universes — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 079</span></div>
+      <p class="kicker">Formal reconstruction · Past trapping, global obstruction, and finite-margin robustness</p>
+      <h1>Occurrence of Singularities in Open Universes</h1>
+      <p class="subtitle">Large past-trapped spheres in expanding flat or open cosmologies, an imported Penrose reductio, persistence under controlled departures from homogeneity, proposed weaker global conditions, and the exact directional scope of the result</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> S. W. Hawking</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.HawkingOpenUniverses1965</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">For an expanding homogeneous and isotropic cosmology with flat or open spatial curvature and normal matter, the actual metric and area derivative give normalized convergence rho, while the printed scalar P = 2 Rdot/R +/- 2 sqrt(1 - K r^2)/(rR) is retained as P = 2 rho. The expanding Friedmann branch 3(K + Rdot^2)/R^2 = mu gives both past-directed null families orthogonal to a sufficiently large closed two-sphere positive convergence by a finite margin. The sphere is therefore past trapped. Under validity, nonsingular Lorentzian and time-orientation assumptions, a noncompact Cauchy hypersurface, and the null energy condition, an imported Penrose route shows by reductio that the spacetime cannot be past null complete. If a nearby universe is large-scale similar but lacks exact local symmetry, and its perturbation is small relative to the finite convergence margin, past trapping persists. Reapplying the imported global route yields past null incompleteness and supports the interpretation that local irregularities do not remove it. The result is directional and qualified: curvature divergence is not calculated, future incompleteness is not established, and the closed-universe extension remains open.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">6 routes · 34 semantic claims · 3 independent roots for historical scope, the large-sphere calculation, and weaker global conditions · 2 incompleteness reductios sharing the imported Penrose pattern · metric-derived normal-area and pointwise perturbation branches · directional scope conclusion · 24 formal fidelity boundaries · 2 shared semantic frameworks with explicit grounding</span></div>
+      </div>
+
+      <div class="abstract" id="paper-abstract">
+        <h2>Abstract</h2>
+        <div>
+        <p>The formalization separates Hawking's cosmological calculation from the global singularity theorem it activates. In the expanding flat or open Robertson–Walker model, sufficiently large spheres have both past-directed orthogonal null congruences converging by a finite positive amount. This gives a closed past-trapped surface.</p>
+        <p>Past null incompleteness then follows only after importing three global bridges: finite-affine-parameter focusing under a temporary completeness hypothesis, compactness of the resulting causal boundary, and a topological obstruction from the noncompact Cauchy hypersurface. The contradiction discharges the temporary completeness assumption.</p>
+        <p>The robustness argument uses the strict convergence margin. A sufficiently small perturbation preserves both convergences and hence the past-trapped surface even when exact local symmetry is absent. With the global causal assumptions and imported bridges retained in the nearby spacetime, the same reductio gives past null incompleteness.</p>
+        <p>A separate route proposes matter-flow conditions as a weaker replacement for the original Cauchy assumption. The final route records the paper's physical-singularity language while preserving three limitations: no curvature-divergence calculation, no future result, and no established closed-universe extension.</p>
+        </div>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> The reconstruction follows <code>HawkingOpenUniverses1965.lean</code>, its source map, coverage, and independent fidelity proofs. Local metric components, normal orientation, area derivatives, and the large-radius threshold are calculated in Lean. The literal printed convergence scalar is retained separately from a normalized screen reconstruction: the latter gives half the printed value. This is a checked comparison, not an author-approved erratum or an explanation of the historical convention. Friedmann evolution, ambient-geometric representation, whole-surface perturbation estimates, global focusing and topology, and physical interpretation remain explicit inputs. No global Robertson-Walker solution, perturbed Einstein solution, or curvature-divergence theorem is claimed.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#motivation">2 · Motivation and model</a><a href="#trapping">3 · Large-sphere trapping</a><a href="#reductio">4 · Global reductio</a><a href="#robustness">5 · Perturbations</a><a href="#weaker">6 · Weaker conditions</a><a href="#scope">7 · Scope</a><a href="#shared">8 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>One optical calculation feeds two global reductios; two contextual routes remain independent</h2></div>
+        <p class="lead dropcap">The historical route isolates a claim left open by earlier exact-symmetry results. Independently, the large-sphere route calculates a past-trapped surface. That output feeds a homogeneous incompleteness route and a finite-margin perturbation route. The latter continues to the paper's qualified conclusion. A proposed weaker-global-conditions route begins independently and is not silently substituted into either reductio.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-independent"><div class="route-node entropy"><strong>Historical scope</strong><span>observed expansion · earlier exact symmetry · perturbation claim left to test</span></div><div class="route-node entropy"><strong>Large-sphere calculation</strong><span>flat or open model · two past null families · finite positive convergence margin</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ trapped-surface output feeds two routes</div>
+          <div class="route-independent"><div class="route-node primary"><strong>Homogeneous incompleteness</strong><span>global causal setup · temporary past completeness · imported focusing, boundary, and topology obstruction</span></div><div class="route-node primary"><strong>Perturbation robustness</strong><span>small relative to margin · trapping preserved · imported global reductio repeated</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ perturbation route only</div>
+          <div class="route-node warning"><strong>Directional scope</strong><span>past null incompleteness · physical-singularity interpretation · no curvature, future, or closed-universe theorem</span></div>
+          <div class="route-node extension"><strong>Independent weaker-global proposal</strong><span>matter congruence · causal cover · complete noncompact surface · density and flow bounds</span></div>
+          <figcaption id="route-caption">Figure 1. Direct route dependencies. Historical scope and the weaker-global proposal do not supply premises to the main perturbative conclusion.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>What Lean preserves</th></tr></thead><tbody>
+          <tr><td>Open cosmological model to past-trapped sphere</td><td><span class="status paper-derivation">paper calculation</span></td><td>Both orthogonal past null families converge by the same finite positive margin.</td></tr>
+          <tr><td>Past trapping to homogeneous incompleteness</td><td><span class="status imported">imported global theorem</span></td><td>Focusing, compact-boundary, and topology steps are explicit hypotheses.</td></tr>
+          <tr><td>Past completeness inside either global route</td><td><span class="status deduction">reductio hypothesis</span></td><td>Completeness is local to the contradiction and is discharged from the output.</td></tr>
+          <tr><td>Homogeneous to nearby inhomogeneous trapping</td><td><span class="status approximation">controlled approximation</span></td><td>Smallness is relative to a strict finite convergence margin; large-scale similarity and loss of exact symmetry are explicit.</td></tr>
+          <tr><td>Perturbed incompleteness to failure of local-irregularity avoidance</td><td><span class="status interpretation">interpretive inference</span></td><td>The physical reading is supplied separately from the null-incompleteness theorem.</td></tr>
+          <tr><td>Matter-flow conditions to a global replacement</td><td><span class="status paper-derivation">proposed calculation</span></td><td>The route establishes the replacement proposition but is not composed into the main reductio.</td></tr>
+          <tr><td>Null incompleteness to “physical singularity”</td><td><span class="status interpretation">interpretive terminology</span></td><td>No curvature blow-up is inferred.</td></tr>
+          <tr><td>Final conclusion</td><td><span class="status open">interpretive + open</span></td><td>Past direction is fixed; future incompleteness, curvature divergence, and the closed case remain unestablished.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="motivation">
+        <div class="section-head"><span class="section-number">02</span><h2>Expansion motivates a test of whether exact symmetry was doing the real work</h2></div>
+        <p class="lead">The historical setup combines observed expansion, absence of matter creation, increasing density toward the past, the exact-symmetry requirement of earlier results, and a claim that perturbations might avoid a past singularity. The checked conclusion is modest: the earlier exact result leaves that perturbation claim open.</p>
+        <div class="theorem-box"><div class="theorem-title"><span>Historical scope</span><span class="status deduction">logical extraction</span></div><p>The theorem isolates the two propositions relevant to the new paper: exact symmetry was previously required, and avoidance by perturbations therefore remains a claim to test.</p><span class="source-anchor"><code>earlier_exact_results_leave_the_perturbation_claim_open</code> · journal page 689, column 1</span></div>
+
+        <p>The physical model is an expanding homogeneous and isotropic Robertson–Walker spacetime with normal matter. Its spatial curvature class is restricted to the flat or open cases.</p>
+        <div class="equation" id="eq-model">
+          spatial curvature K ∈ {0, −1},
+          <br>
+          increasing scale factor + normal matter + exact homogeneity and isotropy
+          → open-universe optical setup.
+          <span class="condition">validity in the selected regime is an explicit premise</span>
+          <span class="eqno">(1)</span>
+        </div>
+      </section>
+
+      <section id="trapping">
+        <div class="section-head"><span class="section-number">03</span><h2>A sufficiently large sphere traps light toward the past by a strict finite margin</h2></div>
+        <p class="lead">The reference calculation begins with the actual metric and area, not independently assigned convergence values. Spatially outward and inward past normals have opposite radial signs but the same negative time component. Their area variations determine the convergence branches.</p>
+
+        <div class="equation" id="eq-metric-normals">
+          F=1-Kr^2&gt;0; R&gt;0; r&gt;0.<br>
+          ds^2=dt^2-R^2[dr^2/F+r^2(dtheta^2+sin(theta)^2 dphi^2)].<br>
+          V=(1,0); q=(0,sqrt(F)/R); l_out=-V+q; l_in=-V-q.<br>
+          g(l_b,l_b)=0; g(V,l_b)=-1; both normals are orthogonal to the sphere.<br>
+          The past outward branch has positive radial velocity and the minus convergence term.
+          <span class="eqno">(2a)</span>
+        </div>
+
+        <div class="equation" id="eq-normal-area">
+          A(R,r)=integral_0^pi integral_0^(2pi) R^2 r^2 sin(theta) dphi dtheta=4pi(Rr)^2.<br>
+          A_b(s)=4pi[R(t+s*l_b^t)*(r+s*l_b^r)]^2.<br>
+          theta_b=A'_b(0)/A_b(0); rho_b=-theta_b/2.<br>
+          The compact S2 readout uses these actual normal curves and area derivatives.<br>
+          Its local frames and area data still require an explicit ambient-geometric interpretation.
+          <span class="eqno">(2b)</span>
+        </div>
+
+        <div class="equation" id="eq-screen-normalization">
+          m=(s+i*t)/sqrt(2); the real screen vectors s,t are orthonormal and spacelike.<br>
+          On a regular polar chart, l_(a;b) m^a conjugate(m)^b=rho_b.<br>
+          The local metric connection-component reconstruction gives P_b=2*rho_b.<br>
+          P_b is the literal printed scalar; rho_b is the normalized screen and half-area convergence.<br>
+          This comparison is not an author-approved erratum or a global connection theorem.
+          <span class="eqno">(2c)</span>
+        </div>
+
+        <div class="equation" id="eq-trapping">
+          P_in=2*Rdot/R+2*sqrt(F)/(r*R); P_out=2*Rdot/R-2*sqrt(F)/(r*R).<br>
+          rho_in=P_in/2; rho_out=P_out/2; delta=P_out/2.<br>
+          Both past families contract if and only if Rdot*r&gt;sqrt(F).<br>
+          When this holds, every point and both families satisfy rho_b&gt;=delta&gt;0.<br>
+          The formula and the positive uniform margin are derived, not supplied as finished conclusions.
+          <span class="eqno">(2d)</span>
+        </div>
+
+        <div class="equation" id="eq-density-threshold">
+          3*(K+Rdot^2)/R^2=mu; Rdot&gt;0.<br>
+          P_in/out=(2/R)[sqrt(mu*R^2/3-K) +/- sqrt(F)/r], with plus for inward.<br>
+          Both past families contract if and only if mu*(R*r)^2&gt;3.<br>
+          For mu&gt;0 and K=0 or -1, every r&gt;sqrt(3/mu)/R gives a past-trapped round readout.<br>
+          The expanding branch is an independent input; the squared Friedmann equation does not select it.
+          <span class="eqno">(2e)</span>
+        </div>
+
+        <p><code>LargeSpherePastConvergenceCalculation</code> supplies differentiability of the scale factor, its positive derivative, density, the Friedmann relation, the radius inequality, the actual round readout, and its representation. <code>large_sphere_metric_inputs_derive_geometry_and_uniform_margin</code> derives regular past-normal geometry and uniform convergence. The formula retention theorem calculates the literal expressions and their factor-of-two comparison with that same readout.</p>
+        <div class="theorem-box"><div class="theorem-title"><span>Large-sphere past trapping</span><span class="status paper-derivation">metric + area + expanding Friedmann branch</span></div><p><code>sufficiently_large_flat_or_open_sphere_is_past_trapped</code> uses the derived geometry and margin to establish the represented trapped-surface input. No finished optical formula, trapping result, or convergence-margin predicate is a field of the raw calculation contract. The global incompleteness theorem remains logically separate.</p><span class="source-anchor"><code>PrintedLargeSphereConvergenceFormulaAt</code> · <code>large_sphere_calculation_retains_printed_convergence_formula</code> · <code>sufficiently_large_flat_or_open_sphere_is_past_trapped</code> · journal page 689, equation (1) and columns 1–2</span></div>
+      </section>
+
+      <section id="reductio">
+        <div class="section-head"><span class="section-number">04</span><h2>The homogeneous conclusion is a global topological reductio, not a local curvature calculation</h2></div>
+        <p class="lead">The global setup requires a valid nonsingular Lorentzian spacetime, time orientation, a noncompact Cauchy hypersurface, and the null energy condition, together with the closed past-trapped sphere. Past null completeness is then assumed temporarily.</p>
+        <p>The imported focusing bridge says that, under completeness, the orthogonal null congruences focus at finite affine parameter. A second imported bridge turns this into a compact causal boundary generated by finite null segments. The final imported topology result says that such a compact boundary is incompatible with the required projection to a noncompact Cauchy hypersurface.</p>
+
+        <div class="equation" id="eq-reductio">
+          global causal setup + null energy + closed past-trapped sphere
+          + temporary past null completeness
+          <br>
+          → finite-affine-parameter focusing
+          → compact past causal boundary
+          → contradiction with noncompact Cauchy topology,
+          <br>
+          therefore the spacetime is not past null complete.
+          <span class="condition">the completeness hypothesis is discharged by reductio</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Past null incompleteness of the homogeneous model</span><span class="status imported">imported Penrose route</span></div><p>The theorem returns directional null incompleteness from five explicit inputs: global setup, trapping, focusing, compact-boundary reasoning, and the noncompact-Cauchy topology obstruction. The shared direct projection keeps the actual setup and rejected past completeness together while leaving the complete branch conditional.</p><span class="source-anchor"><code>expanding_flat_or_open_model_is_past_null_incomplete</code> · <code>hawking_route_exhibits_nonvacuous_shared_directional_null_incompleteness</code> · journal pages 689–690</span></div>
+      </section>
+
+      <section id="robustness">
+        <div class="section-head"><span class="section-number">05</span><h2>The strict convergence margin carries past trapping through controlled irregularity</h2></div>
+        <p class="lead">The target spacetime is a perturbation of the homogeneous reference, is similar on large scales, and lacks exact local symmetry. The perturbation must be small relative to the already established finite positive convergence margin.</p>
+
+        <div class="equation" id="eq-stability">
+          For every target point p and both normal families b:<br>
+          rho_ref(f(p),b)&gt;=delta&gt;0; |rho_target(p,b)-rho_ref(f(p),b)|&lt;=epsilon.<br>
+          0&lt;=epsilon&lt;delta implies rho_target(p,b)&gt;=delta-epsilon&gt;0.<br>
+          Actual regular past-normal geometry plus these estimates gives target trapping.<br>
+          The comparison f and the error bound cover the whole surface, not one sampled point.<br>
+          Margin and error must use the same convergence normalization.
+          <span class="eqno">(4a)</span>
+        </div>
+
+        <p>The paper's small-departure argument is reconstructed as a sufficient pointwise bound; no norm on arbitrary metric perturbations or error estimate from Einstein evolution is invented. Each readout contains the convergence of its actual area curves. The robustness calculation supplies representation and regular geometry, while the strict target margin is deduced by the shared quantitative theorem.</p>
+
+        <div class="equation" id="eq-point-dependent-perturbation">
+          Reference R(t)=1+t, t=0, r=2, K=0: (rho_in,rho_out)=(3/2,1/2).<br>
+          At p in S2, choose offset(p,b)=p_0/4 for both families.<br>
+          A_target(p,b,s)=A_ref(b,s)*exp[-2*offset(p,b)*s].<br>
+          Therefore rho_target(p,b)=rho_ref(b)+offset(p,b), with error at most 1/4.<br>
+          Every target convergence is at least 1/4; outward north=3/4, south=1/4.<br>
+          This is an actual nonuniform local area model, not a constructed global perturbed Einstein solution.
+          <span class="eqno">(4b)</span>
+        </div>
+
+        <p>The nearby spacetime must independently retain the global causal, energy, and noncompactness assumptions. The focusing, compact-boundary, and topology bridges are then imported again for the perturbed data. The same reductio gives past null incompleteness. A separate interpretation says that this refutes avoidance by local irregularities.</p>
+
+        <div class="equation" id="eq-robustness">
+          preserved past trapping + perturbed global setup
+          + imported Penrose bridges
+          → perturbed past null incompleteness
+          → local irregularities do not remove the result.
+          <span class="condition">last arrow is an explicit physical interpretation</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Finite-margin stability</span><span class="status approximation">controlled deformation</span></div><p>The first theorem returns both preserved convergence margins and the perturbed trapped-surface setup.</p><span class="source-anchor"><code>finite_convergence_margin_preserves_a_past_trapped_surface</code> · journal page 690, column 1</span></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Robust past incompleteness</span><span class="status interpretation">stability + imported reductio + interpretation</span></div><p>The complete source-order theorem composes stability into the global route and returns both past null incompleteness and the negation of avoidance by local irregularities. A companion endpoint retains the direct finite-margin stability child, its admissibility bridge, and the direct past-incompleteness result together.</p><span class="source-anchor"><code>finite_margin_stability_exhibits_nonvacuous_stability_supported_incompleteness</code> · <code>finite_margin_stability_preserves_past_incompleteness_under_irregularities</code> · journal page 690, column 1</span></div>
+      </section>
+
+      <section id="weaker">
+        <div class="section-head"><span class="section-number">06</span><h2>A separate matter-flow route proposes weaker global data</h2></div>
+        <p class="lead">The proposed alternative assumes that matter defines a unique timelike congruence, the covering space has no closed timelike lines, and there is a complete connected noncompact spacelike surface. On that surface the density has a positive lower bound and the scalar product of the matter flow with the normal is bounded.</p>
+
+        <div class="equation" id="eq-weaker">
+          unique timelike matter flow
+          + no closed timelike lines in the cover
+          + complete connected noncompact spacelike surface
+          <br>
+          + positive density lower bound + bounded normal–flow product
+          → proposed replacement for the original Cauchy assumption.
+          <span class="condition">independent route; not used to certify the main perturbative conclusion</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Weaker global replacement</span><span class="status paper-derivation">paper-local calculation</span></div><p>Lean checks the implication from the five stated conditions to the replacement proposition. It does not insert that proposition into the imported incompleteness theorem without another bridge.</p><span class="source-anchor"><code>matter_flow_conditions_supply_the_proposed_global_replacement</code> · journal page 690, conditions (d)–(e)</span></div>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">07</span><h2>The conclusion is past-directed null incompleteness, with three exclusions kept visible</h2></div>
+        <p class="lead">The paper uses physical-singularity language for the incomplete spacetime, but the formalization does not equate that interpretation with a calculated curvature divergence. It also does not reverse the time direction or extend the proof to closed universes.</p>
+
+        <div class="equation" id="eq-scope">
+          robust past null incompleteness
+          + physical-singularity interpretation
+          → qualified conclusion,
+          <br>
+          while curvature divergence is not calculated,
+          future incompleteness is not established,
+          and the closed-universe extension remains open.
+          <span class="condition">directional and open-universe scope</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Qualified paper conclusion</span><span class="status open">interpretation + open obligations</span></div><p>The theorem returns a five-part conjunction: past incompleteness, physical interpretation, and the three explicit non-results.</p><span class="source-anchor"><code>paper_scope_keeps_direction_and_open_universe_extension_explicit</code> · journal page 690, column 2</span></div>
+
+        <h3>Twenty-four independently realized fidelity boundaries</h3>
+        <p>The geometry controls use actual differentiated area profiles. They retain positive density while refuting small-sphere trapping, retain Friedmann data while choosing the contracting branch, and retain one positive family while refuting both-family trapping. Additional boundaries keep quotient compactness, covering-space descent, matter-flow tilt, and the directional/global scope separate.</p>
+        <div class="equation" id="eq-geometric-controls">
+          At the flat reference, epsilon=delta=1/2 permits rho_target(out)=0.<br>
+          Offset(in)=0, offset(out)=-1 controls inward convergence but loses outward trapping.<br>
+          Offset(p,b)=p_0-1 preserves both families at the north pole but not over the whole sphere.<br>
+          Offset=-3/4 has normalized error 3/4&lt;P_out=1, yet rho_target(out)=-1/4.<br>
+          Positive density alone, one-family control, point sampling, and mixed normalizations do not suffice.<br>
+          These are local geometric countermodels, not claimed global cosmological solutions.
+          <span class="eqno">(7a)</span>
+        </div>
+      </section>
+
+      <section id="shared">
+        <div class="section-head"><span class="section-number">08</span><h2>Shared semantics split stable trapping from global incompleteness</h2></div>
+        <table><caption class="table-caption">Shared semantic frameworks</caption><thead><tr><th>Framework</th><th>Paper-local realization</th><th>Boundary retained</th></tr></thead><tbody>
+          <tr><td>Trapped-surface stability and normal-area geometry</td><td>Actual compact two-surface, spacelike tangents, oriented null normals, differentiated area curves, uniform reference convergence, and pointwise target error</td><td>The shared calculation derives the reduced target margin. Ambient representation, normal evolution, focusing, and global topology are not inferred from local area data.</td></tr>
+          <tr><td>Trapped-surface incompleteness</td><td>Selected spacetime, noncompact Cauchy surface, past-trapped sphere, focusing bridge, compact-boundary bridge, and topology obstruction</td><td>The direct endpoint keeps actual setup and past incompleteness at one model; the discharged complete branch remains conditional, and the conclusion is not curvature divergence.</td></tr>
+        </tbody></table>
+
+        <div class="equation" id="eq-shared">
+          finite-margin cosmological inputs → shared stable past trapping,
+          <br>
+          stable trapping + compatible global and imported reductio inputs
+          → shared past null incompleteness,
+          <br>
+          exact selected models + grounding
+          → every shared claim transfers to theory and represented universe.
+          <span class="condition">the compatibility bridge transfers trapping, not the missing global calculations</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>Penrose independently constructs future normal-area geometry from the interior Schwarzschild metric; Hawking constructs past normal-area geometry from the cosmological metric. The shared <code>PhysicsLogic.Framework.NullSurfaceGeometry</code> therefore supports both time directions without identifying their source-specific metrics, field equations, or interpretations.</p>
+        <div class="equation" id="eq-independent-normal-reuse">
+          A separate flat-spacetime consumer builds its own compact S2 and future null normals.<br>
+          Its actual Jacobi area density is (1+sign*s)^2, with sign=+1 outward and -1 inward.<br>
+          The shared derivative gives rho_in=1 and rho_out=-1.<br>
+          Closed spacelike geometry and actual ingoing focusing coexist without future trapping.<br>
+          The client imports frameworks only, not paper modules or their countermodel witnesses.
+          <span class="eqno">(8a)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Grounded homogeneous incompleteness</span><span class="status deduction">selected setup + theory/world grounding</span></div><p>The large-sphere calculation and global setup first realize the exact selected past-trapped-surface setup through <code>hawking_inputs_realize_selected_incompleteness_setup</code>. The imported reductio is applied separately; its output-led established result then exposes the direct nonvacuous endpoint and transfers every shared claim.</p><span class="source-anchor"><code>hawking_inputs_realize_selected_incompleteness_setup</code> · <code>hawking_route_exhibits_nonvacuous_shared_directional_null_incompleteness</code> · <code>homogeneous_open_universe_establishes_theory_model_grounded_incompleteness</code> · <code>grounded_hawking_incompleteness_transfers_every_shared_claim</code></span></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Source-sensitive imported incompleteness route</span><span class="status imported">Hawking large sphere + imported Penrose reductio</span></div><p><code>large_sphere_calculation_realizes_selected_past_trapped_surface_setup</code> derives past trapping from Hawking's flat/open cosmological calculation. <code>hawking_large_sphere_source_inputs_make_shared_incompleteness_route_applicable</code> then adds the explicitly imported Penrose focusing, compact-boundary, and topology contracts. The ordinary <code>hawking_inputs_realize_structural_incompleteness_explanation</code> exposes the common route; <code>hawking_large_sphere_and_imported_penrose_route_realize_source_structural_incompleteness_explanation</code> additionally records that Hawking reuses, rather than independently derives, the global theorem.</p><span class="source-anchor"><code>HawkingDirectionalNullIncompletenessDerivationObtains</code> · <code>large_sphere_calculation_realizes_selected_past_trapped_surface_setup</code> · <code>hawking_large_sphere_source_inputs_make_shared_incompleteness_route_applicable</code> · <code>hawking_large_sphere_and_imported_penrose_route_realize_source_structural_incompleteness_explanation</code> · journal pp. 689-690</span></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Grounded stability and composition</span><span class="status deduction">stability realization + compatibility bridge</span></div><p>The perturbed model separately exposes the direct nonvacuous stability result and grounds its exact realized input setup. <code>hawking_inputs_realize_selected_stability_setup</code> requires the large-sphere convergence calculation for reference trapping but not the later perturbative stability calculation or target output. Its established trapped surface is admissible for the incompleteness context and composes with, but does not replace, the imported global inputs. The source-order composite endpoint keeps that lower stability result, admissibility bridge, and direct past-incompleteness result together.</p><span class="source-anchor"><code>finite_margin_perturbation_exhibits_nonvacuous_shared_trapped_surface_stability</code> · <code>finite_margin_perturbation_establishes_grounded_stability</code> · <code>grounded_hawking_stability_transfers_every_shared_claim</code> · <code>finite_margin_stability_composes_into_shared_incompleteness</code> · <code>finite_margin_stability_exhibits_nonvacuous_stability_supported_incompleteness</code></span></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Source-sensitive finite-margin stability</span><span class="status paper-derivation">large sphere + finite convergence margin</span></div><p><code>hawking_inputs_realize_structural_trapped_surface_stability_explanation</code> executes the homogeneous reference, controlled perturbation, and target-trapping calculation as an ordinary structural explanation. <code>hawking_stability_source_derivation_makes_shared_route_applicable</code> separately retains the large-sphere past-convergence and finite-margin robustness derivation, and <code>finite_margin_perturbation_source_inputs_realize_source_structural_trapped_surface_stability_explanation</code> adds that typed provenance without consuming established stability or imported Penrose incompleteness. Forgetting provenance leaves the ordinary explanation; stable trapping alone cannot reconstruct Hawking's source.</p><span class="source-anchor"><code>hawkingTrappedSurfaceStabilityDerivationObtains</code> · <code>hawking_inputs_realize_structural_trapped_surface_stability_explanation</code> · <code>hawking_stability_source_derivation_makes_shared_route_applicable</code> · <code>finite_margin_perturbation_source_inputs_realize_source_structural_trapped_surface_stability_explanation</code> · journal p. 690, column 1</span></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-open-model" data-concept-definition><h3>Expanding flat or open model</h3><p>A valid homogeneous and isotropic Robertson–Walker model with K equal to zero or minus one, increasing scale factor, and normal matter.</p><span class="source-anchor"><code>OpenUniverseModelSetup</code></span></article>
+          <article class="concept-entry" id="concept-past-trapped" data-concept-definition><h3>Past-trapped sphere</h3><p>A closed spacelike two-sphere for which both orthogonal past-directed null families converge.</p><span class="source-anchor"><code>PastTrappedResult</code></span></article>
+          <article class="concept-entry" id="concept-margin" data-concept-definition><h3>Finite convergence margin</h3><p>A single positive lower bound on the actual normalized convergence at every point in both families. An error strictly smaller than it leaves the reduced positive margin delta minus epsilon.</p><span class="source-anchor"><code>LargeSpherePastConvergenceCalculation</code></span></article>
+          <article class="concept-entry" id="concept-global" data-concept-definition><h3>Global causal setup</h3><p>Validity, Lorentzian regularity, time orientation, a noncompact Cauchy hypersurface, and the null energy condition.</p><span class="source-anchor"><code>GlobalCausalSetupAt</code></span></article>
+          <article class="concept-entry" id="concept-penrose" data-concept-definition><h3>Imported Penrose route</h3><p>Completeness-dependent focusing and compact-boundary results followed by a noncompact-Cauchy topology obstruction.</p><span class="source-anchor"><code>ImportedFocusingCalculationAt</code> · <code>ImportedCompactBoundaryCalculationAt</code> · <code>ImportedTopologyObstructionAt</code></span></article>
+          <article class="concept-entry" id="concept-incomplete" data-concept-definition><h3>Past null incompleteness</h3><p>The negation of null geodesic completeness toward the selected past direction.</p><span class="source-anchor"><code>expanding_flat_or_open_model_is_past_null_incomplete</code></span></article>
+          <article class="concept-entry" id="concept-stability" data-concept-definition><h3>Finite-margin stability</h3><p>Persistence of past trapping under a perturbation small relative to the reference convergence margin.</p><span class="source-anchor"><code>PerturbationRobustnessCalculation</code></span></article>
+          <article class="concept-entry" id="concept-irregularity" data-concept-definition><h3>Local-irregularity interpretation</h3><p>The interpretation that perturbed past incompleteness refutes avoidance by local irregularity.</p><span class="source-anchor"><code>LocalIrregularityInterpretation</code></span></article>
+          <article class="concept-entry" id="concept-weaker" data-concept-definition><h3>Weaker global proposal</h3><p>Matter-flow, causal-cover, density, and surface conditions proposed to replace the original Cauchy assumption.</p><span class="source-anchor"><code>WeakerGlobalConditions</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Directional open-universe scope</h3><p>Past null incompleteness without a curvature-divergence, future-incompleteness, or closed-universe theorem.</p><span class="source-anchor"><code>PaperScope</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory–world grounding</h3><p>Exact selected models connecting the technical routes to the expanding-universe theory and represented homogeneous or perturbed universe.</p><span class="source-anchor"><code>toTrappedSurfaceIncompletenessInterpretation</code> · <code>toTrappedSurfaceStabilityInterpretation</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, countermodels, and provenance</h2></div>
+        <p>The source map declares six routes and thirty-four claims. Coverage gives every atom paper-local semantics, certifies each named route, and proves the six-route realization exhaustive. Twenty-four independent fidelity boundaries reject stronger claims without weakening the retained physical premises.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependency</th><th>Output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Historical scope</td><td>—</td><td>Earlier exact-symmetry limitation isolated</td><td><span class="status deduction">historical extraction</span></td></tr>
+          <tr><td>Past-trapped surface</td><td>—</td><td>Large sphere trapped toward the past</td><td><span class="status paper-derivation">optical calculation</span></td></tr>
+          <tr><td>Homogeneous incompleteness</td><td>Past-trapped surface</td><td>Homogeneous past null incompleteness</td><td><span class="status imported">imported reductio</span></td></tr>
+          <tr><td>Perturbation robustness</td><td>Past-trapped surface</td><td>Robust perturbed past incompleteness</td><td><span class="status approximation">controlled stability + imported reductio</span></td></tr>
+          <tr><td>Weaker global conditions</td><td>—</td><td>Proposed replacement proposition</td><td><span class="status paper-derivation">matter-flow calculation</span></td></tr>
+          <tr><td>Directional scope</td><td>Perturbation robustness</td><td>Qualified paper conclusion</td><td><span class="status open">interpretive + open</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Historical scope · <code>historical_scope_route_is_semantically_realized</code></summary><div>Certifies the expansion motivation and extraction of the open perturbation question.</div></details>
+        <details><summary>Past trapping · <code>past_trapped_surface_route_is_semantically_realized</code></summary><div>Independently certifies model setup, the printed large-sphere convergence formula, finite margin, closedness, and past trapping.</div></details>
+        <details><summary>Homogeneous incompleteness · <code>homogeneous_incompleteness_route_is_semantically_realized</code></summary><div>Consumes the trapping certificate and explicit global, focusing, compact-boundary, and topology inputs.</div></details>
+        <details><summary>Perturbation robustness · <code>perturbation_robustness_route_is_semantically_realized</code></summary><div>Certifies controlled stability, perturbed trapping, a second route-local reductio, and the local-irregularity interpretation.</div></details>
+        <details><summary>Weaker conditions · <code>weaker_global_conditions_route_is_semantically_realized</code></summary><div>Independently certifies the matter-flow conditions and their proposed global replacement.</div></details>
+        <details><summary>Directional scope · <code>scope_route_is_semantically_realized</code></summary><div>Certifies past incompleteness, physical interpretation, and all three explicit scope exclusions.</div></details>
+
+        <h3>Selected geometric and directional countermodels</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Actual past-trapped metric and normalized complex screen</td><td>Equality of literal printed and normalized screen scalars</td><td><code>an_actual_past_trapped_sphere_separates_the_two_normalizations</code></td></tr>
+          <tr><td>Positive density and the squared Friedmann equation</td><td>Selection of the expanding branch</td><td><code>the_friedmann_density_relation_does_not_select_the_expanding_branch</code></td></tr>
+          <tr><td>An actual area perturbation at the full half-unit reference margin</td><td>Strict target trapping</td><td><code>a_nonstrict_half_unit_budget_allows_a_marginal_target</code></td></tr>
+          <tr><td>Unchanged actual inward normal convergence</td><td>Positive outward convergence</td><td><code>controlling_only_the_inward_normal_does_not_preserve_trapping</code></td></tr>
+          <tr><td>Both reference convergences retained at the north pole</td><td>Trapping over the whole surface</td><td><code>controlling_one_surface_point_does_not_control_the_whole_sphere</code></td></tr>
+          <tr><td>Normalized error smaller than the literal printed margin</td><td>A correctly scaled positive target margin</td><td><code>a_printed_margin_cannot_bound_an_unscaled_screen_error</code></td></tr>
+          <tr><td>Finite past affine length with extension obstruction and unbounded future reach</td><td>Future incompleteness</td><td><code>past_incompleteness_does_not_establish_future_incompleteness</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify graph structure. <code>every_source_claim_has_semantics</code> covers all thirty-four claims, and <code>route_semantic_realization_is_exhaustive</code> covers all six routes. <code>trapped_route_exposes_printed_convergence_formula</code> checks that the value-level equation claim is exported from the checked large-sphere branch. <code>robust_result_retains_controlled_perturbation_status</code> preserves the approximation; <code>incompleteness_retains_imported_global_theorem</code> preserves the imported result; <code>incompleteness_reductios_are_route_local</code> checks reductio scope; <code>incompleteness_outputs_discharge_past_completeness</code> ensures the temporary hypothesis is absent from both incompleteness outputs; and <code>final_conclusion_retains_interpretive_and_open_status</code> preserves the final qualification.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>S. W. Hawking, <em>Occurrence of Singularities in Open Universes</em>, Physical Review Letters 15 (1965), 689–690.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (144)</h3>
+            <p class="identifier-run"><code>original_hyperbolic_robertson_walker_metric_is_nonvacuously_realized</code><span aria-hidden="true"> · </span><code>the_time_and_outward_spatial_normals_are_orthonormal</code><span aria-hidden="true"> · </span><code>the_two_normals_are_actual_past_null_directions</code><span aria-hidden="true"> · </span><code>every_radial_normal_is_orthogonal_to_the_angular_tangent_plane</code><span aria-hidden="true"> · </span><code>the_area_is_the_actual_angular_integral</code><span aria-hidden="true"> · </span><code>the_normal_curve_has_the_actual_initial_area_derivative</code><span aria-hidden="true"> · </span><code>the_relative_area_derivative_computes_the_expansion</code><span aria-hidden="true"> · </span><code>the_printed_convergence_is_minus_the_full_area_expansion</code><span aria-hidden="true"> · </span><code>the_printed_convergence_is_twice_the_half_area_convention</code><span aria-hidden="true"> · </span><code>both_printed_convergences_are_positive_exactly_above_the_radial_term</code><span aria-hidden="true"> · </span><code>the_density_controls_the_exact_areal_radius_threshold</code><span aria-hidden="true"> · </span><code>metric_area_trapping_is_the_printed_two_branch_condition</code><span aria-hidden="true"> · </span><code>positive_density_and_expansion_make_every_sufficiently_large_flat_or_open_sphere_trapped</code><span aria-hidden="true"> · </span><code>two_positive_branches_have_an_actual_uniform_finite_margin</code><span aria-hidden="true"> · </span><code>the_outward_printed_convergence_is_the_smaller_branch</code><span aria-hidden="true"> · </span><code>the_friedmann_root_uses_the_expanding_branch</code><span aria-hidden="true"> · </span><code>expanding_scale_has_its_actual_derivative</code><span aria-hidden="true"> · </span><code>contracting_scale_has_its_actual_derivative</code><span aria-hidden="true"> · </span><code>the_large_flat_sphere_is_past_trapped</code><span aria-hidden="true"> · </span><code>the_printed_and_half_area_normalizations_are_not_identical</code><span aria-hidden="true"> · </span><code>the_small_flat_sphere_is_not_past_trapped</code><span aria-hidden="true"> · </span><code>the_marginal_flat_sphere_has_zero_outward_convergence</code><span aria-hidden="true"> · </span><code>zero_density_expansion_does_not_supply_any_past_trapped_sphere</code><span aria-hidden="true"> · </span><code>the_friedmann_density_relation_does_not_select_the_expanding_branch</code><span aria-hidden="true"> · </span><code>the_angular_entries_are_from_the_displayed_metric</code><span aria-hidden="true"> · </span><code>the_radial_inverse_inverts_the_actual_radial_entry</code><span aria-hidden="true"> · </span><code>the_angular_metric_partials_are_actual_derivatives</code><span aria-hidden="true"> · </span><code>the_angular_connection_is_computed_from_metric_partials</code><span aria-hidden="true"> · </span><code>the_lowered_past_normal_has_the_computed_angular_covariant_derivative</code><span aria-hidden="true"> · </span><code>each_normalized_screen_component_has_half_the_angular_weight</code><span aria-hidden="true"> · </span><code>the_complex_screen_is_actually_unit_normalized</code><span aria-hidden="true"> · </span><code>the_normalized_screen_contraction_has_the_half_area_value</code><span aria-hidden="true"> · </span><code>the_printed_scalar_is_twice_the_normalized_screen_contraction</code><span aria-hidden="true"> · </span><code>the_full_angular_metric_tensor_is_the_displayed_coordinate_metric</code><span aria-hidden="true"> · </span><code>the_computed_angular_covariant_tensor_has_no_mixed_entry</code><span aria-hidden="true"> · </span><code>the_actual_complex_projection_is_the_real_screen_convergence</code><span aria-hidden="true"> · </span><code>an_actual_past_trapped_sphere_separates_the_two_normalizations</code><span aria-hidden="true"> · </span><code>literal_scalar_identification_would_exclude_strict_convergence</code><span aria-hidden="true"> · </span><code>converting_the_normalization_preserves_strict_positivity</code><span aria-hidden="true"> · </span><code>the_radial_null_frame_preserves_the_displayed_metric</code><span aria-hidden="true"> · </span><code>the_readout_normals_are_the_actual_inward_and_outward_past_normals</code><span aria-hidden="true"> · </span><code>the_readout_has_an_actual_closed_two_sphere</code><span aria-hidden="true"> · </span><code>the_readout_has_regular_past_normal_area_geometry</code><span aria-hidden="true"> · </span><code>the_readout_area_curve_is_the_original_normal_pullback</code><span aria-hidden="true"> · </span><code>the_readout_expansion_uses_the_original_metric_area</code><span aria-hidden="true"> · </span><code>the_printed_scalar_is_twice_the_shared_computed_convergence</code><span aria-hidden="true"> · </span><code>the_metric_calculation_realizes_nonvacuous_shared_past_trapping</code><span aria-hidden="true"> · </span><code>shared_round_trapping_is_the_metric_area_condition</code><span aria-hidden="true"> · </span><code>shared_past_trapping_has_the_exact_density_radius_threshold</code><span aria-hidden="true"> · </span><code>positive_density_provides_closed_shared_trapping_at_every_sufficiently_large_radius</code><span aria-hidden="true"> · </span><code>reference_is_regular</code><span aria-hidden="true"> · </span><code>initial_area_is_unchanged</code><span aria-hidden="true"> · </span><code>actual_area_perturbations_retain_regular_past_normals</code><span aria-hidden="true"> · </span><code>the_actual_perturbed_area_curve</code><span aria-hidden="true"> · </span><code>the_area_derivative_computes_the_convergence_change</code><span aria-hidden="true"> · </span><code>reference_convergence_is_computed</code><span aria-hidden="true"> · </span><code>reference_has_a_uniform_half_unit_margin</code><span aria-hidden="true"> · </span><code>actual_area_error_is_exactly_the_offset</code><span aria-hidden="true"> · </span><code>the_sphere_coordinate_is_bounded</code><span aria-hidden="true"> · </span><code>latitude_area_change_has_a_uniform_quarter_unit_error</code><span aria-hidden="true"> · </span><code>a_nonconstant_area_perturbation_remains_trapped</code><span aria-hidden="true"> · </span><code>the_trapped_perturbation_has_genuinely_different_polar_convergences</code><span aria-hidden="true"> · </span><code>a_nonpositive_actual_normal_excludes_trapping</code><span aria-hidden="true"> · </span><code>a_nonstrict_half_unit_budget_allows_a_marginal_target</code><span aria-hidden="true"> · </span><code>controlling_only_the_inward_normal_does_not_preserve_trapping</code><span aria-hidden="true"> · </span><code>controlling_one_surface_point_does_not_control_the_whole_sphere</code><span aria-hidden="true"> · </span><code>a_printed_margin_cannot_bound_an_unscaled_screen_error</code><span aria-hidden="true"> · </span><code>deck_translation_orbit_makes_the_cover_noncompact</code><span aria-hidden="true"> · </span><code>covering_incompleteness_descends_to_compact_quotient</code><span aria-hidden="true"> · </span><code>compact_hyperbolic_quotient_and_noncompact_cover_are_realized</code><span aria-hidden="true"> · </span><code>finite_margin_preserves_both_past_null_convergences</code><span aria-hidden="true"> · </span><code>original_two_family_perturbation_margin_is_nonvacuously_realized</code><span aria-hidden="true"> · </span><code>original_matter_flow_conditions_are_nonvacuously_realized</code><span aria-hidden="true"> · </span><code>incompleteness_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>perturbed_incompleteness_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>earlier_exact_results_leave_the_perturbation_claim_open</code><span aria-hidden="true"> · </span><code>cosmological_setup_retains_metric_and_hyperbolic_cover_alternative</code><span aria-hidden="true"> · </span><code>negatively_curved_compact_quotient_has_noncompact_cover</code><span aria-hidden="true"> · </span><code>cosmological_setup_supplies_the_actual_metric_domain</code><span aria-hidden="true"> · </span><code>large_sphere_metric_inputs_derive_geometry_and_uniform_margin</code><span aria-hidden="true"> · </span><code>sufficiently_large_flat_or_open_sphere_is_past_trapped</code><span aria-hidden="true"> · </span><code>large_sphere_calculation_retains_printed_convergence_formula</code><span aria-hidden="true"> · </span><code>large_sphere_calculation_realizes_selected_past_trapped_surface_setup</code><span aria-hidden="true"> · </span><code>hawking_inputs_make_shared_incompleteness_route_applicable</code><span aria-hidden="true"> · </span><code>hawking_route_realizes_shared_trapped_surface_incompleteness</code><span aria-hidden="true"> · </span><code>hawking_inputs_realize_structural_incompleteness_explanation</code><span aria-hidden="true"> · </span><code>hawking_large_sphere_source_inputs_make_shared_incompleteness_route_applicable</code><span aria-hidden="true"> · </span><code>hawking_large_sphere_and_imported_penrose_route_realize_source_structural_incompleteness_explanation</code><span aria-hidden="true"> · </span><code>hawking_route_exhibits_nonvacuous_shared_directional_null_incompleteness</code><span aria-hidden="true"> · </span><code>established_hawking_incompleteness_realizes_every_shared_claim</code><span aria-hidden="true"> · </span><code>hawking_inputs_realize_selected_incompleteness_setup</code><span aria-hidden="true"> · </span><code>incompleteness_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>homogeneous_open_universe_establishes_theory_model_grounded_incompleteness</code><span aria-hidden="true"> · </span><code>grounded_hawking_incompleteness_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>expanding_flat_or_open_model_is_past_null_incomplete</code><span aria-hidden="true"> · </span><code>robustness_setup_retains_original_two_family_margin</code><span aria-hidden="true"> · </span><code>robustness_setup_proves_both_perturbed_past_convergences</code><span aria-hidden="true"> · </span><code>pointwise_perturbation_estimates_derive_nonvacuous_target_trapping</code><span aria-hidden="true"> · </span><code>finite_convergence_margin_preserves_a_past_trapped_surface</code><span aria-hidden="true"> · </span><code>stability_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>homogeneous_large_sphere_realizes_shared_reference_trapping</code><span aria-hidden="true"> · </span><code>perturbation_setup_realizes_shared_controlled_target</code><span aria-hidden="true"> · </span><code>hawking_inputs_realize_selected_stability_setup</code><span aria-hidden="true"> · </span><code>perturbation_calculation_realizes_shared_stability_calculation</code><span aria-hidden="true"> · </span><code>hawking_inputs_make_shared_stability_route_applicable</code><span aria-hidden="true"> · </span><code>hawking_inputs_realize_structural_trapped_surface_stability_explanation</code><span aria-hidden="true"> · </span><code>hawking_stability_source_derivation_makes_shared_route_applicable</code><span aria-hidden="true"> · </span><code>finite_margin_perturbation_source_inputs_realize_source_structural_trapped_surface_stability_explanation</code><span aria-hidden="true"> · </span><code>finite_margin_perturbation_realizes_shared_trapped_surface_stability</code><span aria-hidden="true"> · </span><code>finite_margin_perturbation_exhibits_nonvacuous_shared_trapped_surface_stability</code><span aria-hidden="true"> · </span><code>hawking_stability_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>finite_margin_perturbation_establishes_grounded_stability</code><span aria-hidden="true"> · </span><code>grounded_hawking_stability_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>finite_margin_perturbed_source_inputs_realize_source_structural_incompleteness_explanation</code><span aria-hidden="true"> · </span><code>established_hawking_stability_is_admissible_for_incompleteness_trapping</code><span aria-hidden="true"> · </span><code>stable_hawking_inputs_make_shared_incompleteness_route_applicable</code><span aria-hidden="true"> · </span><code>stable_hawking_route_realizes_shared_trapped_surface_incompleteness</code><span aria-hidden="true"> · </span><code>finite_margin_stability_composes_into_shared_incompleteness</code><span aria-hidden="true"> · </span><code>finite_margin_stability_exhibits_nonvacuous_stability_supported_incompleteness</code><span aria-hidden="true"> · </span><code>large_sphere_finite_margin_and_perturbed_penrose_reductio_realize_source_sensitive_incompleteness</code><span aria-hidden="true"> · </span><code>finite_margin_stability_preserves_past_incompleteness_under_irregularities</code><span aria-hidden="true"> · </span><code>local_irregularities_do_not_remove_past_incompleteness</code><span aria-hidden="true"> · </span><code>weaker_conditions_retain_original_matter_flow_bounds</code><span aria-hidden="true"> · </span><code>matter_flow_conditions_supply_the_proposed_global_replacement</code><span aria-hidden="true"> · </span><code>paper_scope_keeps_direction_and_open_universe_extension_explicit</code><span aria-hidden="true"> · </span><code>large_sphere_setup_and_friedmann_relation_do_not_supply_full_convergence_formula</code><span aria-hidden="true"> · </span><code>nonnegative_convergence_without_strict_margin_does_not_supply_robustness</code><span aria-hidden="true"> · </span><code>past_incompleteness_does_not_establish_future_incompleteness</code><span aria-hidden="true"> · </span><code>flat_robertson_walker_metric_does_not_have_negative_curvature</code><span aria-hidden="true"> · </span><code>closed_metric_is_defined_but_outside_hawkings_proved_curvature_scope</code><span aria-hidden="true"> · </span><code>negative_curvature_does_not_make_the_original_quotient_noncompact</code><span aria-hidden="true"> · </span><code>bounded_quotient_does_not_make_the_covering_orbit_bounded</code><span aria-hidden="true"> · </span><code>zero_deck_translation_does_not_generate_noncompact_cover</code><span aria-hidden="true"> · </span><code>covering_obstruction_without_descent_does_not_obstruct_the_quotient</code><span aria-hidden="true"> · </span><code>positive_density_does_not_make_a_small_sphere_past_trapped</code><span aria-hidden="true"> · </span><code>one_positive_past_null_convergence_does_not_make_a_trapped_sphere</code><span aria-hidden="true"> · </span><code>perturbation_equal_to_the_margin_can_erase_strict_trapping</code><span aria-hidden="true"> · </span><code>nonstrict_perturbation_bound_does_not_supply_source_margin</code><span aria-hidden="true"> · </span><code>controlling_one_null_family_does_not_control_the_other</code><span aria-hidden="true"> · </span><code>positive_density_lower_bound_does_not_bound_matter_flow_tilt</code><span aria-hidden="true"> · </span><code>no_closed_timelike_lines_do_not_make_matter_surface_noncompact</code><span aria-hidden="true"> · </span><code>noncompact_matter_surface_does_not_imply_cauchy_completeness</code><span aria-hidden="true"> · </span><code>past_incompleteness_does_not_establish_curvature_divergence</code><span aria-hidden="true"> · </span><code>hyperbolic_source_formula_does_not_include_closed_positive_curvature</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (11)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>cosmological_model_atom_retains_equation_one_and_cover_alternative</code><span aria-hidden="true"> · </span><code>perturbation_setup_atom_retains_quantitative_two_family_margin</code><span aria-hidden="true"> · </span><code>weaker_global_atom_retains_original_density_and_flow_bounds</code><span aria-hidden="true"> · </span><code>historical_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>past_trapped_surface_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>homogeneous_incompleteness_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>perturbation_robustness_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>weaker_global_conditions_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (18)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>routes_have_exact_dependency_closure</code><span aria-hidden="true"> · </span><code>routes_expose_only_terminal_outputs</code><span aria-hidden="true"> · </span><code>source_local_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>reductio_hypotheses_use_selected_branch_inputs</code><span aria-hidden="true"> · </span><code>calculation_and_interpretation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>homogeneous_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>perturbed_and_final_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>trapped_route_exposes_printed_convergence_formula</code><span aria-hidden="true"> · </span><code>robust_result_retains_controlled_perturbation_status</code><span aria-hidden="true"> · </span><code>incompleteness_retains_imported_global_theorem</code><span aria-hidden="true"> · </span><code>incompleteness_reductios_are_route_local</code><span aria-hidden="true"> · </span><code>incompleteness_outputs_discharge_past_completeness</code><span aria-hidden="true"> · </span><code>final_conclusion_retains_interpretive_and_open_status</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (34)</h3>
+            <p class="identifier-run"><code>historicalMotivation</code><span aria-hidden="true"> · </span><code>earlierSymmetryScope</code><span aria-hidden="true"> · </span><code>openUniverseModelSetup</code><span aria-hidden="true"> · </span><code>largeSphereConvergenceCalculation</code><span aria-hidden="true"> · </span><code>printedLargeSphereConvergenceFormula</code><span aria-hidden="true"> · </span><code>pastTrappedSurface</code><span aria-hidden="true"> · </span><code>homogeneousGlobalSetup</code><span aria-hidden="true"> · </span><code>homogeneousPastCompletenessHypothesis</code><span aria-hidden="true"> · </span><code>importedHomogeneousFocusingCalculation</code><span aria-hidden="true"> · </span><code>homogeneousFocusingResult</code><span aria-hidden="true"> · </span><code>importedHomogeneousBoundaryCalculation</code><span aria-hidden="true"> · </span><code>homogeneousBoundaryResult</code><span aria-hidden="true"> · </span><code>importedHomogeneousTopologyCalculation</code><span aria-hidden="true"> · </span><code>homogeneousPastIncompleteness</code><span aria-hidden="true"> · </span><code>perturbationLocalInputs</code><span aria-hidden="true"> · </span><code>perturbationSetup</code><span aria-hidden="true"> · </span><code>perturbationCalculation</code><span aria-hidden="true"> · </span><code>perturbedPastTrappedSurface</code><span aria-hidden="true"> · </span><code>perturbedGlobalSetup</code><span aria-hidden="true"> · </span><code>perturbedPastCompletenessHypothesis</code><span aria-hidden="true"> · </span><code>importedPerturbedFocusingCalculation</code><span aria-hidden="true"> · </span><code>perturbedFocusingResult</code><span aria-hidden="true"> · </span><code>importedPerturbedBoundaryCalculation</code><span aria-hidden="true"> · </span><code>perturbedBoundaryResult</code><span aria-hidden="true"> · </span><code>importedPerturbedTopologyCalculation</code><span aria-hidden="true"> · </span><code>perturbedPastIncompleteness</code><span aria-hidden="true"> · </span><code>localIrregularityInterpretation</code><span aria-hidden="true"> · </span><code>robustPastIncompleteness</code><span aria-hidden="true"> · </span><code>weakerGlobalConditions</code><span aria-hidden="true"> · </span><code>weakerGlobalCalculation</code><span aria-hidden="true"> · </span><code>weakerGlobalReplacement</code><span aria-hidden="true"> · </span><code>physicalSingularityInterpretation</code><span aria-hidden="true"> · </span><code>paperScope</code><span aria-hidden="true"> · </span><code>qualifiedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (34)</h3>
+            <p class="identifier-run"><code>historicalMotivation</code><span aria-hidden="true"> · </span><code>symmetryScope</code><span aria-hidden="true"> · </span><code>modelSetup</code><span aria-hidden="true"> · </span><code>convergenceCalculation</code><span aria-hidden="true"> · </span><code>convergenceFormula</code><span aria-hidden="true"> · </span><code>trappedResult</code><span aria-hidden="true"> · </span><code>homogeneousGlobal</code><span aria-hidden="true"> · </span><code>homogeneousCompletenessHypothesis</code><span aria-hidden="true"> · </span><code>homogeneousFocusingCalculation</code><span aria-hidden="true"> · </span><code>homogeneousFocusingResult</code><span aria-hidden="true"> · </span><code>homogeneousBoundaryCalculation</code><span aria-hidden="true"> · </span><code>homogeneousBoundaryResult</code><span aria-hidden="true"> · </span><code>homogeneousTopologyCalculation</code><span aria-hidden="true"> · </span><code>homogeneousIncompleteness</code><span aria-hidden="true"> · </span><code>perturbationInputs</code><span aria-hidden="true"> · </span><code>perturbationSetup</code><span aria-hidden="true"> · </span><code>perturbationCalculation</code><span aria-hidden="true"> · </span><code>perturbedTrapped</code><span aria-hidden="true"> · </span><code>perturbedGlobal</code><span aria-hidden="true"> · </span><code>perturbedCompletenessHypothesis</code><span aria-hidden="true"> · </span><code>perturbedFocusingCalculation</code><span aria-hidden="true"> · </span><code>perturbedFocusingResult</code><span aria-hidden="true"> · </span><code>perturbedBoundaryCalculation</code><span aria-hidden="true"> · </span><code>perturbedBoundaryResult</code><span aria-hidden="true"> · </span><code>perturbedTopologyCalculation</code><span aria-hidden="true"> · </span><code>perturbedIncompleteness</code><span aria-hidden="true"> · </span><code>irregularityInterpretation</code><span aria-hidden="true"> · </span><code>robustIncompleteness</code><span aria-hidden="true"> · </span><code>weakerConditions</code><span aria-hidden="true"> · </span><code>weakerCalculation</code><span aria-hidden="true"> · </span><code>weakerResult</code><span aria-hidden="true"> · </span><code>physicalInterpretation</code><span aria-hidden="true"> · </span><code>scope</code><span aria-hidden="true"> · </span><code>conclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (34)</h3>
+            <p class="identifier-run"><code>stateHistoricalMotivation</code><span aria-hidden="true"> · </span><code>deriveSymmetryScope</code><span aria-hidden="true"> · </span><code>stateOpenModel</code><span aria-hidden="true"> · </span><code>supplyLargeSphereCalculation</code><span aria-hidden="true"> · </span><code>retainPrintedLargeSphereFormula</code><span aria-hidden="true"> · </span><code>derivePastTrappedSurface</code><span aria-hidden="true"> · </span><code>stateHomogeneousGlobal</code><span aria-hidden="true"> · </span><code>supposeHomogeneousPastCompleteness</code><span aria-hidden="true"> · </span><code>supplyHomogeneousFocusingCalculation</code><span aria-hidden="true"> · </span><code>deriveHomogeneousFocusing</code><span aria-hidden="true"> · </span><code>supplyHomogeneousBoundaryCalculation</code><span aria-hidden="true"> · </span><code>deriveHomogeneousBoundary</code><span aria-hidden="true"> · </span><code>supplyHomogeneousTopologyCalculation</code><span aria-hidden="true"> · </span><code>deriveHomogeneousIncompleteness</code><span aria-hidden="true"> · </span><code>statePerturbationInputs</code><span aria-hidden="true"> · </span><code>derivePerturbationSetup</code><span aria-hidden="true"> · </span><code>supplyPerturbationCalculation</code><span aria-hidden="true"> · </span><code>derivePerturbedTrappedSurface</code><span aria-hidden="true"> · </span><code>statePerturbedGlobal</code><span aria-hidden="true"> · </span><code>supposePerturbedPastCompleteness</code><span aria-hidden="true"> · </span><code>supplyPerturbedFocusingCalculation</code><span aria-hidden="true"> · </span><code>derivePerturbedFocusing</code><span aria-hidden="true"> · </span><code>supplyPerturbedBoundaryCalculation</code><span aria-hidden="true"> · </span><code>derivePerturbedBoundary</code><span aria-hidden="true"> · </span><code>supplyPerturbedTopologyCalculation</code><span aria-hidden="true"> · </span><code>derivePerturbedIncompleteness</code><span aria-hidden="true"> · </span><code>stateIrregularityInterpretation</code><span aria-hidden="true"> · </span><code>deriveRobustIncompleteness</code><span aria-hidden="true"> · </span><code>stateWeakerConditions</code><span aria-hidden="true"> · </span><code>supplyWeakerCalculation</code><span aria-hidden="true"> · </span><code>deriveWeakerReplacement</code><span aria-hidden="true"> · </span><code>statePhysicalInterpretation</code><span aria-hidden="true"> · </span><code>statePaperScope</code><span aria-hidden="true"> · </span><code>retainQualifiedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (6)</h3>
+            <p class="identifier-run"><code>historicalScope</code><span aria-hidden="true"> · </span><code>pastTrappedSurface</code><span aria-hidden="true"> · </span><code>homogeneousIncompleteness</code><span aria-hidden="true"> · </span><code>perturbationRobustness</code><span aria-hidden="true"> · </span><code>weakerGlobalConditions</code><span aria-hidden="true"> · </span><code>scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (6)</h3>
+            <p class="identifier-run"><code>exactSymmetryLimitation</code><span aria-hidden="true"> · </span><code>flatOpenLargeSphereCalculation</code><span aria-hidden="true"> · </span><code>importedPenroseGlobalRoute</code><span aria-hidden="true"> · </span><code>finiteMarginStability</code><span aria-hidden="true"> · </span><code>matterFlowGlobalReplacement</code><span aria-hidden="true"> · </span><code>directionalOpenUniverseScope</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="historicalScope">
+        <h3 data-route-field="identifier"><code>historicalScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactSymmetryLimitation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateHistoricalMotivation</code>, <code>deriveSymmetryScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>symmetryScope</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="pastTrappedSurface">
+        <h3 data-route-field="identifier"><code>pastTrappedSurface</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>flatOpenLargeSphereCalculation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateOpenModel</code>, <code>supplyLargeSphereCalculation</code>, <code>retainPrintedLargeSphereFormula</code>, <code>derivePastTrappedSurface</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>trappedResult</code>, <code>convergenceFormula</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="homogeneousIncompleteness">
+        <h3 data-route-field="identifier"><code>homogeneousIncompleteness</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>importedPenroseGlobalRoute</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>pastTrappedSurface</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateHomogeneousGlobal</code>, <code>supposeHomogeneousPastCompleteness</code>, <code>supplyHomogeneousFocusingCalculation</code>, <code>deriveHomogeneousFocusing</code>, <code>supplyHomogeneousBoundaryCalculation</code>, <code>deriveHomogeneousBoundary</code>, <code>supplyHomogeneousTopologyCalculation</code>, <code>deriveHomogeneousIncompleteness</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>homogeneousIncompleteness</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="perturbationRobustness">
+        <h3 data-route-field="identifier"><code>perturbationRobustness</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>finiteMarginStability</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>pastTrappedSurface</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePerturbationInputs</code>, <code>derivePerturbationSetup</code>, <code>supplyPerturbationCalculation</code>, <code>derivePerturbedTrappedSurface</code>, <code>statePerturbedGlobal</code>, <code>supposePerturbedPastCompleteness</code>, <code>supplyPerturbedFocusingCalculation</code>, <code>derivePerturbedFocusing</code>, <code>supplyPerturbedBoundaryCalculation</code>, <code>derivePerturbedBoundary</code>, <code>supplyPerturbedTopologyCalculation</code>, <code>derivePerturbedIncompleteness</code>, <code>stateIrregularityInterpretation</code>, <code>deriveRobustIncompleteness</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>robustIncompleteness</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="weakerGlobalConditions">
+        <h3 data-route-field="identifier"><code>weakerGlobalConditions</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>matterFlowGlobalReplacement</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateWeakerConditions</code>, <code>supplyWeakerCalculation</code>, <code>deriveWeakerReplacement</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>weakerResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scope">
+        <h3 data-route-field="identifier"><code>scope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>directionalOpenUniverseScope</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>perturbationRobustness</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePhysicalInterpretation</code>, <code>statePaperScope</code>, <code>retainQualifiedConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>conclusion</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition preserves six routes, thirty-four claims, metric-derived normal-area convergence, the literal printed normalization, two route-local reductios, imported global bridges, whole-surface finite-margin stability, twenty-four fidelity boundaries, the independent weaker-global proposal, and directional scope. Shared normal-area geometry has a separate flat-spacetime consumer.<div class="footer-files"><a href="../../PhysicsLogic/Papers/HawkingOpenUniverses1965.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/HawkingOpenUniverses1965/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/HawkingOpenUniverses1965/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-open-model","label":"Model: flat or open universe","terms":["expanding flat or open model","open-universe optical setup","Robertson–Walker model","K equal to zero or minus one"]},
+      {"target":"concept-past-trapped","label":"Geometry: past trapping","terms":["past-trapped sphere","past-trapped surface","trapped toward the past","past trapping"]},
+      {"target":"concept-margin","label":"Control: convergence margin","terms":["finite convergence margin","finite positive margin","strict margin","positive convergence margin"]},
+      {"target":"concept-global","label":"Setup: global causality","terms":["global causal setup","noncompact Cauchy hypersurface","null energy condition"]},
+      {"target":"concept-penrose","label":"Import: Penrose route","terms":["imported Penrose route","focusing bridge","compact-boundary bridge","topology obstruction"]},
+      {"target":"concept-incomplete","label":"Conclusion: past incompleteness","terms":["past null incompleteness","not past null complete","directional null incompleteness"]},
+      {"target":"concept-stability","label":"Approximation: finite-margin stability","terms":["finite-margin stability","controlled perturbation","stability argument"]},
+      {"target":"concept-irregularity","label":"Interpretation: irregularities","terms":["local-irregularity interpretation","local irregularities do not remove","avoidance by local irregularities"]},
+      {"target":"concept-weaker","label":"Proposal: weaker global data","terms":["weaker global proposal","weaker global conditions","matter-flow conditions","global replacement"]},
+      {"target":"concept-scope","label":"Scope: directional result","terms":["directional open-universe scope","qualified conclusion","closed-universe extension"]},
+      {"target":"concept-grounding","label":"Semantics: grounding","terms":["theory–world grounding","selected models","represented universe"]},
+      {"target":"eq-model","label":"Equation 1: cosmological model","terms":["spatial curvature K","increasing scale factor"]},
+      {"target":"eq-trapping","label":"Equation 2: past trapping","terms":["past convergence","orthogonal past-directed null families"]},
+      {"target":"eq-reductio","label":"Equation 3: global reductio","terms":["temporary past null completeness","finite-affine-parameter focusing","compact past causal boundary"]},
+      {"target":"eq-stability","label":"Equation 4: stability","terms":["small relative to that margin","convergence margins preserved"]},
+      {"target":"eq-robustness","label":"Equation 5: robust result","terms":["perturbed global setup","perturbed past null incompleteness"]},
+      {"target":"eq-weaker","label":"Equation 6: replacement proposal","terms":["unique timelike matter flow","bounded normal–flow product"]},
+      {"target":"eq-scope","label":"Equation 7: exact scope","terms":["curvature divergence is not calculated","future incompleteness is not established"]},
+      {"target":"eq-shared","label":"Equation 8: shared frameworks","terms":["shared stable past trapping","shared past null incompleteness","compatibility bridge"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

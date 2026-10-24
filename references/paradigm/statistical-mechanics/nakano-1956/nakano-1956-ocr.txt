@@ -1,0 +1,204 @@
+                                                      Letters to the Editor                                                 wpa
+
+
+      Table I.   Values of eccentricity and width of various elements which have large quadrupole moments.
+
+
+                                                      n—1y2.
+
+           Be Via,                 0.38                 0.8        1.6        42 (Ca)                    58           5.8
+           osMngo%                 0.45                 ifs        2          6.3 (Fe*)                  8.5          8.8
+           97Cog9°9                0.44                 rr         2.1              5                    8.4          8.4
+           agAs4o"5                0.35                 0.4        0.8              ¥                     ra          9.0
+           sole"?                  0.40                 0.7        1.4         4.6 (Agi)                 6.0          5.5~5.8
+           73 Tasos!*!             0.59          oS                3.4         fy                        9.1          7.9
+
+      Nuclear radius is taken to be 1.2X10-!5A'/8cm both in Fig. 1 and Table I.
+
+
+are unknown, but their /' are known, or vice                                  A Method of Calculation of
+versa.    Experiments for those nuclei are very                                 Electrical Conductivity
+desirable, especially, if possible, for rare earth
+nuclei.                                                                                       Huzio   Nakano
+
+      The author is greatly indebted to Prof.
+Inui for his kind help in lending him the                                Department       of General Education,       Nagoya
+tables of spheroidal functions.                                                           University, Nagoya
+
+
+                                                                                              November   14, 1955
+                          References
+
+1)      R. Montalbetti,     L. Katz    and J. Goldemberg,                       We have recently studied a new method
+        Phys. Rev. 91 (1953), 659.                                       of calculation of electrical conductivity.”
+                         and J. Halpern,     Phys.       Rev. 93
+        R. Nathans                                                       This method is an application of the theory
+         (1954), 437.
+                                        Pennsylvania                     of relaxation phenomena, developed by Kubo
+ 2)     D. H. Wilkinson, Proceedings of
+        Conference (1954).                                               and Tomita in the problem of magnetic
+ 3)      H. Steinwedel, J. H. D. Jensen and P.
+                                               Jensen,
+                                                                         absorption.”       We can express the current
+         Phys. Rev. 79 (1950), 1019.                                     density of     the  system in the presence of
+         M.   Goldhaber    and E. Teller, Phys. Rev. 74                                                              F(t),
+ 4)
+                                                                          arbitrarily time-dependent electric field,
+         (1949), 1046.
+                                           iments        shows           in the form
+ 5)      However, recent analysis of exper
+              also the  result s of  Coulo mb  excita tion do
+         that                                                                             t
+                                                       exactly.
+         not give the nuclear shape as a whole                           Ns (¢) =>)|, es (to) vu (t—t),
+                       ake    and  C.  Good man,  Phys.    Rev.
+         See O. Miyat
+         (1955), 1040.                                                                        QELS         RS VEINS    Z)       ta)
+
+                                                                                                                  of the
+                                                                         The property of electric conductivity
+                                                                                                     nsed in  the   func-
+                                                                         system is essentially conde
+                                                                                                             es  to  find
+                                                                         tion, 9, (t). Then our task reduc
+                                                                                                 of this function,      which     is
+                                                                          the expression
+                                                                                                             tigating
+                                                                          found to be the following by inves
+                                                                                                    m to  the   pulse
+                                                                          the response of the syste
+                                                                          field :
+                                                                                                                                    o
+78                                                 _ Letters to the Editor
+
+                                                                    dently and H’ is the part reprecenting the
+ a)        =| REG                  ta BsCUP
+                                                                    interaction energy between every pair of these
+                                                                    subsystems.    In effect
+                                       (B=1/kT)            (2)
+                                                                                           H=H,+H,                          (2)
+where j, and j,(¢) are the operators of
+                                                                    and we write the eigenvalues of H, as E,,,”,
+current component respectively in the Schro-
+                                                                    E,,“ and so on.   We assume further that
+dinger picture and in the Heisenberg picture,
+                                                                    H!’ may be treated as a perturbation.                     By
+H is the Hamiltonian of the system in the
+                                                                    making ‘use of development of j,,(t) in terms
+absence of electric field, and <a>   means
+                                                                    of H’, we then obtain
+the thermal average of the quantity a, viz.,
+
+           <a> =T,(e"4)/T.(e*").                            (3)     Puy (t) =       8 <\y,° > i {i      \idz (t—Tt) f(z)} ,
+
+
+                                                                        fae            <j rT
+In the       representation       of diagonalizing           H,
+the expression         (2) is written also as,                          <p              [Rice's jn [jac coslae)             Set7)
+
+ 9,       (t) i= — exp (—fE,,) —exp
+                             Yim    (— BE.)                         where H,’ means the part of H’ the
+      2          =          E,,—E,,                                 elements (m|H,,’\n) of which vanish except
+                                                                    for E,,=E,+bw; and then
+         (m|j,|n) (n|julm) exp( yaa)
+                                             b                                              F rot      , —2not aw
+                                                                        H=SH!         w>   esl       Sifter        = cea
+                                                                                                                           y twt
+
+                     Sp       (is BE,,)                                                                               w
+
+
+
+                                                            (4)     We here make the assumption that the
+                                                                    relaxation behaviour of ¢,,,(t) can be des-
+where E,,, E,, and so on are the eigenvalues
+                                                                    cribed in terms of one relaxation time as
+of H and (m|j,|n) represents the element
+                                                                    usual. Actually we assume that ¢,,, (t) tends
+of the matrix corresponding to jy.      The
+                                                                    to zero as ¢ tends to infinity:
+ conductivity        tensor    can te calculated from
+ this.     Above      all the static conductivity, o,                          Pin(QZ vet                     (te).         (8)
+ is given by”                                                       Comparing Eq. (8) with (7), we can
+                                                                    determine ¢ and a; and we can then have
+ ie \,
+     dt Qyy(t)
+                                                                    the concrete asymptotic expression of ¢,,,, (t).
+                                                                    By substituting this in the formula (5) we
+   = FPSexp(= Es)S|(mljy|n)                                         can have         the expression of conductivity            as
+                                                                    follows ;
+           -O(En—E,) />"exp(—BEn).                          (5)
+                                                                        o= {b<j,2>}?
+The       exact     calculation    of this       formula      is,   a   {zkT    S} Se Las        a   [fas 1p as A a 0 (w) :“ai
+ however,         impossible      at    present,    and      we
+                                                                                w
+
+                                                                                                                              9
+
+
+
+calculate         approximately        for a typical       case.    Basing upon this formula,                 we   can calculate
+We        assume     that the Hamiltonian            H con-         the electrical conductivity of different kind
+sists of the components, H, and H’, where                           of different systems.
+Hy, is the sum of the Hamiltonians of two                                We express our cordial th-nks to Pro-
+ or more          subsystems each moving indepen-                   fessor K. Ariyama, Dr. S. Nakajima and
+~
+_>
+
+
+
+
+                                                     Letters to the Editer.                                         79
+
+     other colleagues of this Institute for their                                   m.q.: °5,—>"P,, *P.,
+     kind interests and discussions. We wish also
+                                                                              e.q.: 95,-°S,+°D,, "Dy, °D;.
+     to extend our sincere thanks to Professors
+     R. Kubo and R. P. Feynman who enlighten-                      Here m.d., e.d., m.q., and e.g. indicate the
+     ed us very much.                                              magnetic dipole, the electric dipole, the
+                                                                   magnetic quadrupole, and the electric           qua-
+                                                                   drupole transitions respectively. These transi-
+     1)     H. Nakano, Busseiron Kenkyu 84 (1955), 25
+                                                                   tions   depend     on the wave    function of the
+            (in Japanese) ;ibid. 88 (1955), 53; S. Nakajima,
+            ibid. 88 (1955), 45.                                   deuteron (U,) as the initial state. On the
+     2)     R. Kubo    and     K. Tomita, Journ. Phys. Soc.        final states, m.d. depends chiefly on 0,°, and
+            Jap. 9 (1954), 888.                                    e.d. and m.q. depend chiefly on 0,°, 9,     y1
+     3)     R. P. Feynman, discussions with us. He told
+                                                                   and 0,°. (Here the affix indicates the total
+            that he had obtained the second expression in
+            (5) by means of the similar method to us.              angular     momentum,       and   the   sufix    the
+            This of course has quite the same content         as   orbital angular momentum.)         Besides the
+            the first expression we had obtained.                  magnetic cross sections depend on M™ (the
+                                                                   exchange moment).        Because, at energies
+                                                                   below 140 Mev, the calculated e.g. cross
+                                                                   section (o,,) is much smaller than the
+                                                                   electric dipole cross section (o,.), we may
+      Nature         of Nuclear       Force       Indicated        say that the total cross section (a7) depends
+            by the Photodisintegration                 of          chiefly on U,, M™, 0,°, 0,°, 0,' and oy’. It
+                       the Deuteron,          I                     is also easy to show that the isotropic part
+                                                                     (o,») in the angulrr distribution also chiefly
+          Shih-Hui     Hsieh     and Masami       Nakagawa
+                                                                   depends on U,, M™, GO. 10's Opandhane
+     Physical Institute, Nagoya         University, Nagoya         However 0,°, 0;°, 0;, and 0,° can be deter-
+                                                                   mined      from p-p scattering, if we neglect the
+                         November 8, 1955                           waves with L>1.        We considered if 0,°,
+                                                                    0,°, 0) and 0,7 at 213 Mev chosen by
+                                                                    Garren”) can account for the experimental
+           Recently many experiments to examine                     op and o;, of the photodisintegration of the
+     the polarization in p—p scattering have been                   deuteron at 108.7 Mev (in the center of
+     done”, and the phase shifts at 213 Mev                         mass system). Some possible sets of phase
+     are obtained by Garren.”      Hence it seems                   shifts chosen by Garren” are listed in Table
+     to be worth-while to see if these phase                        1. 0," is limited between 40° and —40° to
+     shifts can account for the photodisintegration                 account for the Coulomb interference at
+     of the deuteron.                                               small angles.
+           In the photodisintegration of the deu-                          For the wave     function of the deuteron,
+     teron, if we neglect the contribution from                     we used
+     the D-state of the deuteron and waves with
+     L>3,        the   possible    transitions    at energies                 aides Sel
+                                                                           VS At                 r
+                                                                                                                   20
+     below 140 Mev are”
+
+           midis 9S,    1593: 1e.d.n *°S,—>'Po, “Pas Ps             and changed D, from 0 to 0.3/x, and also
+

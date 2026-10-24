@@ -1,0 +1,395 @@
+VoLuME 49, NUMBER 6
+
+PHYSICAL REVIEW LETTERS
+
+9 AuGusT 1982
+
+merized ground state for arbitrary values of M
+and 2 (except M=0). The underlying reason is
+that the phonon fluctuations induce an effective
+electron-electron interaction of such a type that
+a CDW ground state is always produced. (That
+interaction is ineffective in the case n=1 for
+small coupling because of the Pauli exclusion
+principle.) This is accompanied by pairing of the
+spin-up and spin-down electrons. However, this
+conclusion is by no means inescapable. Prelim-
+inary numerical studies® show that other forms
+of the electron-phonon coupling (which induce
+longer-range attraction) give a ground state with
+superconducting correlations. This has also
+been suggested from calculations based on per-
+turbation theory.’° The MC method used in this
+paper offers the possibility of numerically study-
+ing complicated one-dimensional electron-phonon
+models (the inclusion of electron-electron inter-
+action is straightforward) and thus investigating
+the rich variety of ground-state phases for such
+systems, without restriction to a perturbative
+regime.
+
+One of us (J.H.) is indebted to D. Scalapino for
+raising his interest in this problem and for nu-
+merous stimulating discussions. We acknowledge
+helpful conversations with S. Kivelson, W. P. Su,
+
+R. Sugar, N. Andrei, S. Shenker, K. Maki,
+
+M. Stone, and particularly J. R. Schrieffer. One
+of us (E.F.) thanks the Institute for Theoretical
+Physics for its kind hospitality during the summer
+of 1981. This work was supported by the National
+Science Foundation under Grants No. PHY77-
+27084 and No. DMR81-17182.
+
+'R. E. Peierls, Quantum Theory of Solids (Oxford,
+Univ. Press, London, 1955), p. 108.
+
+*p, J. Scalapino and R. L. Sugar, Phys. Rev. B 24,
+4295 (1981).
+
+5T. Holstein, Ann. Phys. (N.Y.) 8, 325 (1959).
+
+4w. P. Su, J. R. Schrieffer, and A. J. Heeger, Phys.
+Rev. B 22, 2099 (1980).
+
+5J. E. Hirsch, D. J. Scalapino, R. L. Sugar, and
+R. Blankenbecler, Phys. Rev. Lett. 47, 1628 (1981).
+
+SE, Fradkin and J. E. Hirsch, unpublished.
+
+"G. Beni, P. Pincus, and J, Kanamori, Phys. Rev.
+B10, 1896 (1974).
+
+bw. P, Su, to be published.
+
+°J, E. Hirsch and D. J. Scalapino, unpublished.
+
+See V. J. Emery, in Highly Conducting One -Dimen-
+stonal Solids, edited by J. Devreese, R. Evrard, and
+V. van Doren (Plenum, New York, 1979), and refer-
+ences therein.
+
+Quantized Hall Conductance in a Two-Dimensional Periodic Potential
+
+D, J. Thouless, M. Kohmoto,”? M. P. Nightingale, and M. den Nijs
+Department of Physics, University of Washington, Seattle, Washington 98195
+(Received 30 April 1982)
+
+The Hall conductance of a two-dimensional electron gas has been studied in a uniform
+magnetic field and a periodic substrate potential YU, The Kubo formula is written in a
+form that makes apparent the quantization when the Fermi energy lies in a gap. Explicit
+expressions have been obtained for the Hall conductance for both large and small U /hw,.
+
+PACS numbers: 72.15.Gd, 72.20. Mg, 73.90.+b
+
+The experimental discovery by von Klitzing,
+Dorda, and Pepper’ of the quantization of the Hall
+conductance of a two-dimensional electron gas in
+a strong magnetic field has led to a number of
+theoretical studies of the problem.?® It has been
+concluded that a noninteracting electron gas has
+a Hall conductance which is a multiple of e?/h if
+the Fermi energy lies in a gap between Landau
+levels, or even if there are tails of localized
+states from the adjacent Landau levels at the Fer-
+mi energy. However, it can be concluded from
+
+Laughlin’s? argument that the Hall conductance is
+quantized whenever the Fermi energy lies in an
+energy gap, even if the gap lies within a Landau
+level. For example, it is known that if the elec-
+trons are subject to a weak sinusoidal perturba-
+tion as well as to the uniform magnetic field, with
+~=p/q magnetic-flux quanta per unit cell of the
+perturbing potential, each Landau level is split
+into p subbands of equal weight.” One might ex-
+pect each of these subbands to give a Hall con-
+ductance equal to e?/ph, and that is what the clas-
+
+© 1982 The American Physical Society 405
+VotuME 49, NUMBER 6 PHYSICAL REVIEW LETTERS 9 AucusT 1982
+
+sical theory of the Hall current suggests, but ac- the paradox is resolved.
+
+cording to Laughlin each subband must carry an We consider electrons in a potential U(x ,y)
+integer multiple of the Hall current carried by which is periodic inx,y with periods a, 6, and in
+the entire Landau level. This result appears even a uniform magnetic induction B perpendicular to
+more paradoxical when it is realized that p, the the plane of the electrons. The band structure of
+
+number of subbands, can become arbitrarily large such a system depends critically on ¢ =abeB/h,
+by an arbitrarily small change of the flux density. which is the number of flux quanta per unit cell.
+
+This paper contains a calculation of the Hall con- We take ¢ to be a rational number p/q; the be-
+ductance for such a system, both in the limit of havior for irrational values of Y can be deduced
+a weak periodic potential and in the tight-binding - by taking an appropriate limit. We use the Landau
+limit of a strong periodic potential. We have de- gauge in which the vector potential has compo-
+rived explicit expressions for the Hall currents nents (0,eBx). In this gauge the eigenfunctions of
+carried by the various subbands, and show how the Schrodinger equation can be chosen to satisfy
+| the generalized Bloch condition
+Daye © +qa,y)exp(— 2ipy /b -ik,ga) = Vay ag ,) + b)exp(—ik,b) = Diy ng 0), (1)
+
+where k, (modulo 27/aq) and k, (modulo 27/b) are good quantum numbers.’ We can now define functions
+U py ho = Din by exp(—7k,x —ik,y) which satisfy the generalized periodic boundary conditions
+
+Urry +a ,y)e~ 27 tes? =U ty ay »y +0) =U ay ag © DW), (2)
+
+and are eigenfunctions of a Hamiltonian
+BS 1 =o aul 2 2
+Ah, ka) => ~ ihe +hk, * Bh 2 ay Tha -eBx +U(x,y). (3)
+
+The components of the velocity operator are then given by #”* times the partial derivatives of A with
+respect to k,, R,.
+
+There are two quite different approaches to the problem of calculating the Hall conductance oy.
+Laughlin’ and Halperin® have studied the effects produced by changes in the vector potential on the
+states at the edges of a finite system. By this technique the quantization of the conductance is made
+explicit, but it is not obvious that the result is insensitive to boundary conditions. An alternative ap-
+proach is to use the Kubo formula for a bulk two-dimensional conductor. In previous work using this
+method*”> it has not been made obvious that an integer value for the conductance must be obtained.
+
+Because of the relation between the velocity operator and the derivatives of H, the Kubo formula can
+be written as
+
+ie? 0H /dk aH /ak - (0H /ak oH dk
+Ona R >> xy ( at / des ( / Has ( A/ 2) op ( [i spe (4)
+dt €q< ER €g> Ep —€,)?
+where A, is the area of the system and €,,€, are |
+eigenvalues of the Hamiltonian. This can be re-
+
+only change by an 7-independent phase factor 6
+
+lated to the partial derivatives of the wave func- when , is changed by 27/agq or k, by 27/b. The
+tions u, and gives integrand reduces to 36/8k;. The integral is 27
+times the change in phase around the unit cell and
+2. 7 ue du* ou : : :
+On= ah fa n fa Cars - 3a 3.) must be an integer multiple of 477.
+The problem of evaluating this quantum number
+ou du * ins. i i
+-- ef ak, Py (ue a ) (5) remains. We have considered the potential
+where the sum is over the occupied electron sub- U(&,y) =U, cos(21x /a) +U, cos(2my /b), (6)
+bands and the integrations are over the unit cells
+inv andk space. The integral over the k-space both in the limit of a weak periodic potential (|U|
+unit cell has been converted to an integral around «fw ,) and in the tight-binding limit of a strong
+the unit cell by Stokes’s theorem. For nonover- periodic potential. In the weak-potential limit
+lapping subbands ¥ is a single-valued analytic the wave function can be written as a superposi-
+function everywhere in the unit cell, which can tion of the nearly degenerate Landau functions in
+
+406
+VoLuME 49, NUMBER 6
+
+PHYSICAL REVIEW LETTERS
+
+9 AuGcusT 1982
+
+the same Landau level N:
+
+ba = hk nga : nqa . dpin
+Uns ho = Lid, D xa(# cE —lga- a exp|- ity (« -lqa- =) + 2niy pan) (7)
+
+where xy is the appropriate oscillator wave function. Since the term U, cos(27x/a) is diagonal in the
+Landau functions and U, cos(27y /b) changes the value of » by unity, the amplitudes d, satisfy the secu-
+
+lar equation of the form
+
+V exp(- igak,/p)d,., +2V’ cos(bk,/p + 21nq/p)d, + V expliqak,/p)dns, =Ed,, (8)
+
+with V and V’ proportional to U, and U,,’ and with
+dn+p=d,. This is known as Harper’s equation.°®
+
+Its spectrum has been studied in detail by Hofstad-
+ter’° for the iostropic case V =V’. We have made
+considerable use of his results.
+
+Numerical solution of the eigenvalue problem
+(8) and direct substitution in Eqs. (7) and (5) are
+possible but laborious. We have done this for a
+number of cases. The results obtained in this
+way are entirely concordant with the general re-
+sults we have obtained by examining the limit V
+<«<vV’. The quantum number of a subband cannot
+change unless the gaps close up; we believe that
+none of the gaps closes when V/V’ is varied, but
+we have no proof of this. For small V/V’ only
+one component d, is appreciably different from
+zero, except for gbk, close to a multiple of 7,
+where there is a changeover in the dominant com-
+ponent. These values of k, are the locations of
+the energy gaps which have opened for small V/
+V’. In the interval 0<k,<27/b, the rth gap re-
+peats itself g times, at values of gbk, equal to an
+odd (even) multiple of 7, if p-7 is odd (even).
+Here the 7th and (7 + 1)th band change their domi-
+nant component d, according ton,—n,+S,, Nps,
+~+N,4,-S,. The value of s, is independent of k,
+and determined by the Diophantine equation
+
+r=s,qtt,p, (9)
+
+where |s|<p/2. The rth gap is of order (V/
+
+vy! srl . Each time, the wave function of band 7
+picks up a phase from the off-diagonal terms in
+Eq. (8): ¢g times gak,s,/p and g times —qak,s,.,/
+p. The total phase change ind, is
+
+d,@,,k2) =d,@, +27 /aq,F.)
+=d,(k,,k, + 21/b)expl-i0,(2,)]
+641) =qak,(t,., 7 t,) +qak,/p.
+
+The term qak,/b in 6, cancels against the phase
+change which is already explicit in Eq. (7). It
+represents the classical Hall current. The total
+Hall current carried by the 7th band is quantized
+
+according to oy=@?/h)¢,-t,.,). If the Fermi sur-
+face is located in the vth gap of the Nth Landau
+
+(10a)
+(10b)
+
+eer the total Hall conductance is equal to
+
+ou=e?/h)¢,+N-1), (11)
+
+with t, the solution of Eq. (9). This has an unam-
+biguous solution, expect for the case of p even,
+v =p, where there is no gap.
+
+For g =1 this gives ¢ =0 in the first half of the
+Landau level and ¢ =1 in the second half, so that
+only the central subband of each Landau level
+carries the Hall current. For g =2, the values of
+t are alternately 1 and 0, so that alternate sub-
+bands carry +1 times the Hall current of the Lan-
+dau level. In general each subband carries one of
+two possible Hall currents which differ from one
+another by g units. For example, in the case q/p
+=44, the first 11 values of t are —-3, 5, 2, -1,
+-4, 4,1, -2, 6, 3, 0, so that the Hall current
+is proportional to -3 or 8 in each subband.
+
+Figure 1 gives an intuitive explanation of the re-
+sults. The abscissa represents the variable k,,
+or equivalently the position of the center coordi-
+nate of the state in the x direction, while the ordi-
+nate gives the energy as a function of this varia-
+ble. Application of an electric field in the y direc-
+
+(b)
+
+FIG. 1. Motion of electrons in the x direction under
+the influence of an electric field in the y direction for
+V<<v’, for the two cases (a) y=5 and (b) g=4.
+
+407
+VotumME 49, NUMBER 6
+
+PHYSICAL REVIEW LETTERS
+
+9 AuGusT 1982
+
+rrtee
+sossace
+
+L L | L 2
+3 2 ! fe} I 2 ©)
+
+Er
+
+FIG. 2. Hall current as a function of Fermi energy
+for a weak isotropic substrate, {Truncating the ara
+ee aaae expansion of 4v5—3, we obtained g/p=4 ae
+8, + »-+.-. Within the energy bands, the Hall current
+was not Eneneene the interpolation merely serves as
+a guide to the eye.
+
+tion gives a steady change of k,, and therefore a
+steady motion of a representative point along the
+E(R,) curve, until the energy gets very close to
+the energy of a state whose k, value differs by a
+multiple of 27/b. Then the two states exchange
+places rather than crossing in energy. Figure
+1(a) shows the case p=5, Y=1. Four of the orbits
+are closed and give no motion in the x direction,
+while a Hall current of +1 is given by the middle
+orbit. Figure 1(b) shows p =5, ¢=3, where three
+orbits give a negative Hall current equal to —1,
+and the other two give a positive current +2.
+
+In the opposite limit of a strong potential U the
+same Eq. (8) can be obtained, where V and V’ are
+the tight-binding matrix elements that take an
+electron from a site to its neighbors in the x and
+y directions, and ¢ is replaced by 1/?, so that
+p and q are interchanged.°*’° The result is that
+the Hall conductance oy is equal to te®/h.© Again,
+t is given by Eq. (9), but now s is unconstrained
+and £ must lie between - $¢ and +$q. In the case
+p/d=%, the values of t are -3, 5, 2, -1, -4,
+4,1, -2, -5, 3, 0, which are the same as the
+weak-potential limit gives except for the ninth
+
+408
+
+gap, where + 6 has been replaced by -5. This
+pattern is easy to understand, as p subbands con-
+stitute one Landau level, so we get a Hall current
+t if we count up tp (modulo ) levels from the bot-
+tom of the band, and -t if we count down tp (mo-
+dulo g) levels from the top of the band.
+
+It is generally true that the larger the integer
+part of tp/q, the smaller will be the correspond-
+ing energy gap. The complexity of the structure
+is associated with the smaller energy gaps as
+illustrated in Fig. 2; for these smaller energy
+gaps, the electric field has to be very small for
+linear response theory to be valid. Stronger
+fields will cause tunneling across the gap. It is
+this restriction, and corresponding restrictions
+on disorder and deviations from the simple sinus-
+oidal potential, that resolves the paradox of the
+sensitivity of the Hall conductance to the precise
+value of y. Infact, as Hofstadter’ and Wannier
+have shown, each energy gap persists over a con-
+tinuous range of ~. The Hall conductance is con-
+stant in a particular energy gap, even for irra-
+tional values of ¢.
+
+Streda’? has recently obtained a result for the
+Hall conductance that is in agreement with our
+results.
+
+This work was supported by the National Science
+Foundation under Grant No. DMR7920785.
+
+@) Present address: Department of Physics, Univer-
+sity of Illinois, Urbana, Ill. 61801.
+
+'K, von Klitzing, G. Dorda, and M. Pepper, Phys.
+Rev. Lett, 45, 494 (1980).
+
+2k. B. Laughlin, Phys. Rev, B 23, 5632 (1981).
+
+3H, Aoki and T, Ando, Solid State Commun. 38, 1079
+(1981),
+
+‘R, E, Prange, Phys. Rev. B 23, 4802 (1981).
+
+*D. J. Thouless, J. Phys. C 14, 3475 (1981),
+
+6B, I. Halperin, to be published.
+
+i Rauh, G. H. Wannier, and G, Obermair, Phys.
+Status Solidi (b) 63, 215 (1974),
+
+83, Zak, Phys. Rev. 134, A1607 (1964),
+
+°P.G. Harper, Proc, ’ Phys, Soc., London, Sect. A 68,
+874 (1955).
+
+'"D, Hofstadter, Phys, Rev. B 14, 2239 (1976).
+
+UG oe waeent Phys. Status Solidi (b) 88, 757 (1978),
+Rp, Streda, to "5 published,

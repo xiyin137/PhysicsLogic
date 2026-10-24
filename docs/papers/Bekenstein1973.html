@@ -1,0 +1,1051 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Bekenstein's 1973 black-hole entropy paper.">
+  <title>Black Holes and Entropy — The Logical Anatomy of Bekenstein 1973</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 014</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Black-hole thermodynamics and information</p>
+      <h1>Black Holes and Entropy</h1>
+      <p class="subtitle">
+        The logical anatomy of the mechanical analogy, inaccessible information,
+        Planck-area scaling, the generalized second law, and its statistical tests
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Jacob D. Bekenstein</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.Bekenstein1973</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">Black-hole entropy is proposed to scale linearly with horizon area in Planck-area units, and generalized entropy is nondecreasing within the stated statistical regimes</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">11 routes · 44 semantic claims · 44 sourced steps · 8 deferred calculations · 12 formal countermodels · 1 complete scoped synthesis</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization separates eleven routes. Imported classical
+          results and a deferred Kerr derivation establish horizon-area
+          increase, the square-root relation between irreducible mass and area,
+          Penrose-inextractable energy, a mechanical differential with work
+          terms, and a nonnegative area coefficient. A selected
+          <code>KerrMechanicalFormulaReadout</code> retains journal equations
+          (1)–(9) as value-level formulas for irreducible mass, two-hole
+          degradation, the thermodynamic reference differential, Kerr-Newman
+          geometry, and the first-law coefficients, without pretending to prove
+          the imported derivation. An explicit interpretation turns these facts
+          into a formal thermodynamic analogy; area increase alone is not
+          identified with entropy. The next route combines the
+          exterior mass–charge–angular-momentum description, indistinguishable
+          formation histories, and the horizon's information barrier to
+          interpret black-hole entropy as inaccessible interior information.
+          Merger and dimensional reasoning then rejects square-root area scaling,
+          retains linear scaling, and proposes entropy equal to a positive
+          order-unity coefficient times area over the Planck area; Lean retains
+          that as the paper's value-level equation (14). A finite-size
+          one-particle capture calculation and one-bit matching retain
+          equations (15) and (16) and estimate that coefficient
+          semiclassically, while explicitly preserving its
+          factor-of-two uncertainty. The same assessment gives additive
+          multi-hole entropy and only a characteristic black-hole temperature,
+          not a physical radiation temperature. For a body crossing the horizon
+          with well-defined entropy accounts and negligible statistical
+          fluctuations, loss of exterior entropy is compensated by increased
+          inaccessible information. The value-level equation (19) records the
+          combined entropy change and its nonnegativity. The generalized entropy
+          therefore does not decrease, but the law is statistical rather than absolute. Four
+          applications probe its scope. A thermal nonrelativistic oscillator and
+          a thermal beam in geometrical optics satisfy the generalized law. A
+          low-temperature filtered beam appears to violate a continuous formula,
+          but exactly there its quantum occupancy is sparse and energy
+          fluctuations invalidate the continuous description. Quantum-by-quantum
+          accounting then yields positive generalized entropy per captured
+          definite-frequency quantum. Finally, a finite box lowered toward the
+          horizon retains positive energy at infinity; its wavelength-limited
+          size bounds the efficiency by that of a reversible heat engine, so the
+          Geroch cycle violates neither the Kelvin nor generalized second law.
+          Lean checks the complete scoped synthesis while retaining every
+          imported, deferred, approximate, and interpretive premise.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement,
+        dependency, equation, epistemic qualifier, and source locator in this
+        edition is taken only from <code>Bekenstein1973.lean</code>,
+        <code>Bekenstein1973/SourceMap.lean</code>, and
+        <code>Bekenstein1973/Coverage.lean</code>. Equations (1)–(9) below are
+        value-level Lean propositions over
+        <code>KerrMechanicalFormulaReadout</code>; equations (14), (15), (16),
+        and (19) are value-level propositions over
+        <code>EntropyFormulaReadout</code>. Other displayed relations remain
+        schematic where the Lean vocabulary records a named imported
+        calculation without encoding its analytic expression.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#mechanics-information">2 · Mechanics and information</a>
+      <a href="#area-law">3 · Area law</a>
+      <a href="#one-bit-coefficient">4 · One-bit coefficient</a>
+      <a href="#generalized-law">5 · Generalized second law</a>
+      <a href="#thermal-tests">6 · Oscillator and thermal beam</a>
+      <a href="#fluctuation-resolution">7 · Filtered beam and quanta</a>
+      <a href="#geroch-engine">8 · Geroch engine</a>
+      <a href="#boundaries">9 · Logical boundaries</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>The paper advances from analogy to interpretation, proposal, law, and stress tests</h2>
+        </div>
+
+        <p class="lead dropcap">
+          The formalization refuses to collapse five distinct moves into the
+          slogan “area is entropy.” Classical black-hole mechanics first supplies
+          an analogy. Information loss motivates an entropy interpretation.
+          Merger consistency and dimensional analysis select a functional form.
+          One-bit capture estimates, but does not exactly determine, its
+          coefficient. Only then does an information-compensation argument state
+          the generalized second law, which is tested in four sharply delimited
+          physical regimes.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy">
+            <strong>Classical Kerr mechanics</strong>
+            <span>area increase · irreducible mass · differential work terms</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node mode">
+            <strong>Inaccessible-information interpretation</strong>
+            <span>same exterior macrodata · hidden formation histories · entropy monotone in area</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node extension">
+            <strong>Linear Planck-area form and one-bit estimate</strong>
+            <span>square-root candidate rejected · positive order-unity coefficient · exact value unresolved</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary">
+            <strong>Generalized second law</strong>
+            <span>exterior entropy loss compensated by black-hole entropy · statistical, not absolute</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-columns">
+            <div class="route-branch">
+              <div class="route-node">
+                <strong>Finite oscillator</strong>
+                <span>canonical entropy · size bound · nonnegative generalized change</span>
+              </div>
+            </div>
+            <div class="route-branch">
+              <div class="route-node extension">
+                <strong>Radiation sequence</strong>
+                <span>thermal beam → filtered sparse beam → individual quanta</span>
+              </div>
+            </div>
+            <div class="route-branch">
+              <div class="route-node">
+                <strong>Finite Geroch box</strong>
+                <span>wavelength-size bound · reversible-engine comparison</span>
+              </div>
+            </div>
+          </div>
+          <div class="route-independent">
+            <div class="route-node primary">
+              <strong>Complete scoped result</strong>
+              <span>assembles all ten preceding route outputs without strengthening any qualification</span>
+            </div>
+          </div>
+          <figcaption id="route-caption">
+            Figure 1. The dependency architecture. The oscillator, radiation,
+            and Geroch routes branch independently from the generalized law. The
+            filtered-beam diagnosis depends on the thermal-beam route, and the
+            single-quantum repair depends in turn on that diagnosis.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic profile of the main transitions</caption>
+          <thead><tr><th>Route</th><th>Encoded ingredients</th><th>Guardrail retained</th></tr></thead>
+          <tbody>
+            <tr><td>Mechanical analogy</td><td><span class="status deferred">imported result, deferred calculation, interpretation</span></td><td>The analogy is not an entropy identification.</td></tr>
+            <tr><td>Information entropy</td><td><span class="status interpretation">definition and interpretive inference</span></td><td>Inaccessibility motivates entropy but does not fix its coefficient.</td></tr>
+            <tr><td>Area form</td><td><span class="status interpretation">deferred merger calculation and interpretation</span></td><td>Linear scaling is proposed with a positive order-unity coefficient.</td></tr>
+            <tr><td>One-bit coefficient</td><td><span class="status approximation">controlled capture, deferred calculation, interpretation</span></td><td>The coefficient remains semiclassical and nonexact.</td></tr>
+            <tr><td>Generalized law</td><td><span class="status principle">physical setup, compensation interpretation, derivation</span></td><td>Fluctuations must be negligible; the law is statistical.</td></tr>
+            <tr><td>Examples</td><td><span class="status deferred">regime-specific deferred calculations</span></td><td>Each conclusion remains restricted to its oscillator, optical, quantum, or finite-box regime.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note">
+          <h3>What Lean checks</h3>
+          <p>
+            Kerr mechanics, capture bounds, oscillator thermodynamics, beam
+            inequalities, sparse-occupation analysis, and near-horizon box
+            calculations are explicit hypotheses. Lean checks exactly which
+            result consumes each one, and the source map separately records
+            deferred calculation, controlled approximation, imported result,
+            physical principle, definition, and interpretive inference.
+          </p>
+        </div>
+      </section>
+
+      <section id="mechanics-information">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>Classical mechanics supplies a thermodynamic analogy; information gives it an entropy interpretation</h2>
+        </div>
+
+        <p class="lead">
+          The mechanical route begins with a stationary Kerr black hole and its
+          horizon. Imported classical results and the Kerr calculation establish
+          that horizon area is nondecreasing in classical processes, irreducible
+          mass is proportional to the square root of area, and that mass is the
+          energy unavailable to the Penrose process. The selected formula
+          readout retains the printed square-root, degraded-energy,
+          Kerr-Newman-radius, and first-law relations. The mechanical
+          differential has angular-velocity and potential work coefficients and
+          a nonnegative area coefficient.
+        </p>
+
+        <div class="equation" id="eq-mechanics">
+          M<sub>ir</sub> = √(A / 16π),
+          &nbsp;&nbsp; E<sub>d</sub> =
+          √((A<sub>1</sub> + A<sub>2</sub>) / 16π) =
+          √(M<sub>ir,1</sub><sup>2</sup> + M<sub>ir,2</sub><sup>2</sup>),
+          &nbsp;&nbsp; dE = T dS − P dV,<br>
+          α = A / 4π = r<sub>+</sub><sup>2</sup> + a<sup>2</sup>
+          = 2 M r<sub>+</sub> − Q<sup>2</sup>,
+          &nbsp;&nbsp; a = L / M,
+          &nbsp;&nbsp; r<sub>±</sub> =
+          M ± √(M<sup>2</sup> − Q<sup>2</sup> − a<sup>2</sup>),<br>
+          dM = Θ dα + Ω dL + Φ dQ,
+          &nbsp;&nbsp; Θ = (r<sub>+</sub> − r<sub>−</sub>) / (4α),
+          &nbsp;&nbsp; Ω = a / α,
+          &nbsp;&nbsp; Φ = Q r<sub>+</sub> / α.
+          <span class="condition">value-level journal equations (1)–(9); equation (2) is retained as the selected two-hole specialization; the analytic derivation remains an explicit imported calculation</span>
+          <span class="eqno">(1)–(9)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Mechanical-analogy theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            Setup, mechanical calculation, and an explicit interpretation jointly
+            establish all six mechanical properties, retain the selected
+            equations-(1)–(9) readout, and establish the formal thermodynamic
+            analogy. The interpretation is indispensable: the area theorem by
+            itself does not introduce thermodynamic entropy.
+          </p>
+          <span class="source-anchor"><code>black_hole_mechanics_has_a_formal_thermodynamic_analogy</code> · <code>equation_two_area_and_irreducible_mass_forms_agree</code> · <code>mechanical_result_retains_selected_kerr_formula</code> · Physical Review D pp. 2333–2335, equations (1)–(9)</span>
+        </div>
+
+        <p>
+          The information route adds the no-hair-style exterior description by
+          mass, charge, and angular momentum. Distinct formation histories can
+          share those exterior data, while the event horizon blocks access to
+          the interior information. The route interprets black-hole entropy as a
+          measure of that inaccessible information, monotone in area and not
+          reducible by an exterior agent; no-hair evolution loses information
+          about initial conditions from the exterior description.
+        </p>
+
+        <div class="equation" id="eq-information">
+          same exterior {M, Q, J}
+          + distinct formation histories
+          + horizon information barrier
+          <br>⟹ black-hole entropy measures inaccessible interior information
+          and is monotone in A.
+          <span class="condition">interpretive route; it consumes the mechanical result but is not entailed by area increase alone</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Information-entropy theorem</span><span class="status deduction">Lean checked implication</span></div>
+          <p>
+            Given the information setup and its interpretation premise, the
+            theorem yields the inaccessible-information meaning, area
+            monotonicity, no-hair information loss, and the inability of an
+            exterior agent to decrease black-hole entropy.
+          </p>
+          <span class="source-anchor"><code>inaccessible_interior_information_motivates_black_hole_entropy</code> · Physical Review D pp. 2335–2336, equation (12)</span>
+        </div>
+      </section>
+
+      <section id="area-law">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>Merger consistency rejects square-root entropy and selects linear Planck-area scaling</h2>
+        </div>
+
+        <p class="lead">
+          Two Schwarzschild black holes and their merger test competing functions
+          of rationalized area. The area theorem requires the merged area to be
+          at least the sum of the initial areas. A square-root entropy candidate
+          predicts a merged-mass increase, but radiation mass loss excludes that
+          behavior. The linear candidate remains consistent with the area
+          theorem.
+        </p>
+
+        <div class="equation" id="eq-functional-selection">
+          A<sub>f</sub> ≥ A<sub>1</sub> + A<sub>2</sub>;
+          &nbsp;&nbsp; S ∝ √A &nbsp;⇒&nbsp; excluded merged-mass behavior;
+          <br>S ∝ A &nbsp; is merger-consistent.
+          <span class="condition">merger and radiation-loss test; square-root and linear candidates are considered separately</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>
+          Dimensional reasoning supplies the Planck area as the only universal
+          area scale. The resulting proposed functional form is linear in area,
+          with a positive dimensionless coefficient of order unity.
+        </p>
+
+        <div class="equation" id="eq-area-entropy">
+          S<sub>BH</sub> = η A / A<sub>P</sub>,
+          &nbsp;&nbsp; η &gt; 0,
+          &nbsp;&nbsp; η of order unity.
+          <span class="condition">value-level journal equation (14); A<sub>P</sub> is the selected Planck-area factor; this route selects the form, not the exact coefficient</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box primary-theorem">
+          <div class="theorem-title"><span>Area-functional-form theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The information result, merger calculation, and functional-form
+            interpretation jointly reject square-root scaling, retain linear
+            consistency, identify the Planck-area scale, and establish the
+            proposed positive order-unity coefficient form.
+          </p>
+          <span class="source-anchor"><code>merger_consistency_and_dimensions_select_linear_planck_area_scaling</code> · <code>functional_form_route_retains_equation_fourteen</code> · Physical Review D pp. 2336–2337, equations (12)–(14)</span>
+        </div>
+      </section>
+
+      <section id="one-bit-coefficient">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>A finite particle and one lost bit give a semiclassical coefficient—not an exact one</h2>
+        </div>
+
+        <p class="lead">
+          The coefficient route captures a finite-radius elementary particle,
+          assumed to have no resolved internal structure, through a generalized
+          Christodoulou process. The deferred calculation relates the minimum
+          increase of rationalized area to the particle mass and radius, imposes
+          a Compton-or-gravitational lower size scale, obtains a quantum-area
+          bound, and states that capture loses at least one bit.
+        </p>
+
+        <div class="equation" id="eq-one-bit">
+          Δα<sub>min</sub> = 2 μ b,
+          &nbsp;&nbsp; b at least the Compton or gravitational scale,
+          <br>quantum-area bound + loss of at least one bit
+          &nbsp;⟹&nbsp; η = (1/2) ln 2,
+          <br>S<sub>BH</sub> = ((1/2) ln 2) α / A<sub>P</sub>.
+          <span class="condition">value-level journal equations (15)–(16); finite-size semiclassical capture; α denotes rationalized area</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>
+          Matching the minimum area increment to a one-bit entropy change yields
+          the proposed coefficient semiclassically. The assessment deliberately
+          records that the argument does not establish the exact coefficient and
+          retains a factor-of-two uncertainty. It also makes multi-black-hole
+          entropy additive and derives a characteristic temperature.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Semiclassical-coefficient theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The controlled setup, particle-capture calculation, one-bit matching,
+            and assessment yield the quantum-area bound, bit loss,
+            semiclassically derived coefficient, explicit nonexactness,
+            additivity, and characteristic temperature as one scoped result.
+          </p>
+          <span class="source-anchor"><code>one_bit_capture_gives_a_semiclassical_coefficient_not_an_exact_one</code> · <code>coefficient_route_retains_equations_fifteen_and_sixteen</code> · Physical Review D pp. 2337–2339 and Appendix A, equations (15), (16), and (A15)</span>
+        </div>
+
+        <div class="logic-note warning">
+          <h3>Temperature boundary</h3>
+          <p>
+            The result contains both
+            <code>characteristicTemperatureDerived</code> and
+            <code>characteristicTemperatureNotAssertedAsPhysicalTemperature</code>.
+            Nothing in this Lean formalization turns the characteristic scale
+            into an emitted radiation temperature.
+          </p>
+        </div>
+      </section>
+
+      <section id="generalized-law">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>Inaccessible information compensates exterior entropy loss within a statistical regime</h2>
+        </div>
+
+        <p class="lead">
+          The generalized-law setup selects a body falling through the horizon,
+          defines both exterior and black-hole entropy accounts, requires entropy
+          exchange across the horizon, and assumes statistical fluctuations are
+          negligible. The exterior entropy loss equals the body's entropy; the
+          lost interior information is at least that large; and a named
+          compensation calculation connects the two accounts. This route branches
+          from the inaccessible-information result rather than consuming the
+          tentative one-bit coefficient.
+        </p>
+
+        <div class="equation" id="eq-generalized-law">
+          ΔS<sub>gen</sub>
+          = ΔS<sub>outside</sub> + ΔS<sub>BH</sub> ≥ 0,
+          <br>because the increase in inaccessible information compensates the
+          body's lost exterior entropy.
+          <span class="condition">value-level journal equation (19); entropy accounts defined, horizon crossing, and negligible statistical fluctuations</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>
+          The interpretation adds two qualifications: the generalized second law
+          is statistical rather than absolute, and the black-hole state maximizes
+          generalized entropy for the captured matter. These are part of the
+          theorem's output, not after-the-fact commentary.
+        </p>
+
+        <div class="theorem-box primary-theorem">
+          <div class="theorem-title"><span>Generalized-second-law theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            Setup, information-compensation calculation, and interpretation
+            establish the exterior loss, lower bound on inaccessible information,
+            compensation, generalized-entropy nondecrease, statistical scope,
+            and the maximizing black-hole state.
+          </p>
+          <span class="source-anchor"><code>inaccessible_information_supports_the_generalized_second_law</code> · <code>generalized_law_route_retains_equation_nineteen</code> · Physical Review D p. 2339, equation (19)</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>Shared entropy-balance grounding</h3>
+          <p>
+            <code>toGeneralizedEntropyBalanceContext</code> preserves the selected
+            process, both entropy changes, both account-defined predicates,
+            horizon exchange, and negligible fluctuations. The paper-local
+            <code>SharedCompensationBridge</code> translates information
+            compensation into the shared inequality. Before invoking that
+            information calculation, the adapter rebuilds the local
+            body-capture setup from shared black-hole-process, entropy-account,
+            horizon-exchange, and fluctuation facts plus the paper-local
+            horizon-crossing fact. Exact selection together with that inhabited
+            body-capture setup grounds the model before compensation is
+            calculated. Separate theory/world bridges then connect it to
+            Bekenstein's theory and body-capture process,
+            ending with <code>grounded_bekenstein_balance_transfers_every_shared_claim</code>.
+          </p>
+          <p>
+            The stronger source-sensitive theorem retains the typed
+            <code>bodyCaptureInaccessibleInformationCompensation</code> derivation.
+            Its realization reconstructs the mechanical analogy, inaccessible-
+            information interpretation, actual body-capture compensation, and
+            statistical qualification from raw paper premises before building
+            the shared route. A completed numerical balance therefore cannot
+            substitute for Bekenstein's physical derivation.
+          </p>
+          <span class="source-anchor"><code>bekenstein_source_derivation_exposes_information_capture_compensation</code> · <code>bekenstein_source_derivation_makes_shared_generalized_entropy_route_applicable</code> · <code>bekenstein_source_derivation_realizes_source_structural_generalized_entropy_balance_explanation</code></span>
+        </div>
+      </section>
+
+      <section id="thermal-tests">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>A finite oscillator and a thermal beam obey the law in their controlled regimes</h2>
+        </div>
+
+        <h3>Thermal nonrelativistic oscillator</h3>
+        <p class="lead">
+          The oscillator route uses the generalized-law result, the one-bit
+          coefficient result through equations (15)--(16), a thermal
+          nonrelativistic oscillator, and a black-hole capture process. Its
+          deferred calculation supplies the canonical distribution, entropy and
+          mean energy, maximal entropy at fixed energy, a finite-box capture
+          bound, and the generalized-entropy inequality.
+        </p>
+
+        <div class="equation" id="eq-oscillator">
+          canonical thermal state
+          + finite-box capture bound
+          + calculated entropy inequality
+          &nbsp;⟹&nbsp; ΔS<sub>gen</sub> ≥ 0.
+          <span class="condition">throughout the selected nonrelativistic oscillator regime</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Oscillator-capture theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The calculation and interpretation preserve all five intermediate oscillator results and infer generalized-entropy nondecrease for the oscillator capture process.</p>
+          <span class="source-anchor"><code>thermal_oscillator_capture_obeys_the_generalized_second_law</code> · Physical Review D pp. 2339–2340, equations (20)–(24)</span>
+        </div>
+
+        <h3>Thermal beam in geometrical optics</h3>
+        <p>
+          A separate controlled setup directs a thermalized beam at a Kerr black
+          hole in the geometrical-optics regime. The calculation derives its
+          entropy–energy relation, shows that stationary deflection preserves
+          beam entropy, obtains a capture angular-momentum bound, and proves the
+          continuous-beam entropy inequality.
+        </p>
+
+        <div class="equation" id="eq-thermal-beam">
+          thermalized beam
+          + geometrical optics
+          + entropy–energy and capture bounds
+          &nbsp;⟹&nbsp; ΔS<sub>gen</sub> ≥ 0.
+          <span class="condition">continuous beam and geometrical-optics scope</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Thermal-beam theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The full beam calculation plus its interpretation establishes generalized-entropy nondecrease without extending the result beyond geometrical optics.</p>
+          <span class="source-anchor"><code>thermal_beam_capture_obeys_the_law_in_geometrical_optics</code> · Physical Review D pp. 2340–2341 and Appendix B, equations (25)–(29)</span>
+        </div>
+      </section>
+
+      <section id="fluctuation-resolution">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>The filtered-beam paradox marks the failure of a continuum description</h2>
+        </div>
+
+        <p class="lead">
+          Filtering out low frequencies while lowering the nominal temperature
+          makes the continuous-beam formula predict an apparent violation. The
+          same calculation, however, finds sparse mean quantum occupancy and
+          dominant energy-concentration fluctuations. The assessment therefore
+          invalidates the continuous-beam description exactly where the apparent
+          violation occurs and places that result outside the statistical regime.
+        </p>
+
+        <div class="equation" id="eq-filtered-beam">
+          continuous approximation predicts apparent violation
+          + sparse occupancy
+          + dominant fluctuations
+          <br>⟹ continuous description invalid
+          and apparent violation outside its statistical regime.
+          <span class="condition">regime diagnosis, not a proof that the invalid continuum formula changes sign</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Filtered-beam regime theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The controlled setup, deferred sparse-occupation calculation, and
+            interpretive assessment retain both the apparent violation and the
+            reason it is not a valid continuous statistical counterexample.
+          </p>
+          <span class="source-anchor"><code>filtered_low_temperature_beam_exits_the_continuous_statistical_regime</code> · Physical Review D pp. 2341–2342, equations (30)–(31)</span>
+        </div>
+
+        <h3>Quantum-by-quantum accounting</h3>
+        <p>
+          After diagnosing the continuum failure, the next route replaces the
+          stream by one definite-frequency quantum at a time. Two equiprobable
+          polarizations give one bit of entropy. Applying the individual capture
+          bound yields a positive generalized-entropy change for each quantum,
+          which is then interpreted as generalized-entropy nondecrease.
+        </p>
+
+        <div class="equation" id="eq-single-quantum">
+          two equiprobable polarizations
+          &nbsp;⇒&nbsp; one bit;
+          &nbsp;&nbsp; individual capture bound
+          &nbsp;⇒&nbsp; ΔS<sub>gen, quantum</sub> &gt; 0.
+          <span class="condition">definite-frequency individual-quantum regime</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <div class="theorem-box primary-theorem">
+          <div class="theorem-title"><span>Individual-quantum entropy theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The one-bit assignment, individual capture calculation, and interpretation restore a valid positive entropy test without reusing the failed continuous approximation.</p>
+          <span class="source-anchor"><code>individual_quantum_accounting_restores_the_entropy_test</code> · Physical Review D p. 2342, equation (32)</span>
+        </div>
+      </section>
+
+      <section id="geroch-engine">
+        <div class="section-head">
+          <span class="section-number">08</span>
+          <h2>Finite box size blocks the unit-efficiency Geroch engine</h2>
+        </div>
+
+        <p class="lead">
+          A box of black-body radiation is lowered quasistatically toward the
+          horizon. Treating it as a point would suggest unit efficiency. The
+          actual box has nonzero radius, so finite size leaves positive energy at
+          infinity. Fitting the radiation wavelength sets a minimum radius and
+          enters the deferred efficiency calculation.
+        </p>
+
+        <div class="equation" id="eq-geroch">
+          point box &nbsp;⇒&nbsp; apparent unit efficiency;
+          <br>finite radius + wavelength-fit minimum
+          &nbsp;⇒&nbsp; positive energy at infinity
+          and η<sub>Geroch</sub> ≤ η<sub>reversible heat engine</sub>.
+          <span class="condition">near-horizon finite-box calculation and comparison, not merely η &lt; 1</span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <p>
+          The interpretation requires both the reversible-engine comparison and
+          the calculated generalized-entropy inequality. Together they establish
+          that the cycle violates neither Kelvin's second law nor the generalized
+          second law.
+        </p>
+
+        <div class="theorem-box primary-theorem">
+          <div class="theorem-title"><span>Finite-box heat-engine theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The theorem preserves nonzero box size, positive residual energy,
+            calculated efficiency, wavelength-size bound, reversible-engine
+            comparison, Kelvin-law safety, the generalized-entropy inequality,
+            and generalized-entropy nondecrease.
+          </p>
+          <span class="source-anchor"><code>finite_box_size_blocks_the_geroch_perpetual_motion_machine</code> · Physical Review D pp. 2342–2343 and Appendix C, equations (33)–(37)</span>
+        </div>
+      </section>
+
+      <section id="boundaries">
+        <div class="section-head">
+          <span class="section-number">09</span>
+          <h2>Seven formal countermodels identify the bridges the prose must not skip</h2>
+        </div>
+
+        <table>
+          <caption class="table-caption">Available statement versus stronger inference explicitly blocked</caption>
+          <thead><tr><th>Available statement</th><th>Not licensed without an additional bridge</th><th>Formal witness</th></tr></thead>
+          <tbody>
+            <tr><td>Named Kerr-mechanics outputs are present.</td><td>The printed equations (1)–(9) are thereby supplied.</td><td><code>named_kerr_mechanical_outputs_do_not_supply_equations_one_through_nine</code></td></tr>
+            <tr><td>Named entropy, area, capture, and generalized-law outputs are present.</td><td>The printed equations (14), (15), (16), and (19) are thereby supplied.</td><td><code>named_entropy_outputs_do_not_supply_equations_fourteen_fifteen_sixteen_and_nineteen</code></td></tr>
+            <tr><td>Horizon area increases classically.</td><td>Area has thereby been identified as thermodynamic entropy.</td><td><code>classical_area_increase_does_not_identify_thermodynamic_entropy</code></td></tr>
+            <tr><td>Interior formation information is inaccessible.</td><td>The numerical area coefficient is thereby fixed.</td><td><code>information_inaccessibility_does_not_fix_the_area_coefficient</code></td></tr>
+            <tr><td>A characteristic black-hole temperature is derived.</td><td>The hole physically radiates at that temperature.</td><td><code>a_characteristic_temperature_is_not_a_radiation_temperature</code></td></tr>
+            <tr><td>An invalid continuous formula predicts an apparent violation.</td><td>The formula proves that its own continuum regime applies.</td><td><code>an_apparent_continuous_violation_outside_its_regime_is_not_a_counterexample</code></td></tr>
+            <tr><td>A finite-box engine has subunit efficiency.</td><td>It is Kelvin-safe without comparison to the reversible heat engine.</td><td><code>subunit_efficiency_requires_a_comparison_before_it_blocks_a_heat_engine</code></td></tr>
+          </tbody>
+        </table>
+
+        <div class="scope-grid">
+          <div class="scope-box applies">
+            <h3>Established within stated scope</h3>
+            <p>The formal mechanical analogy, inaccessible-information interpretation, linear Planck-area proposal, semiclassical one-bit coefficient assessment, statistical generalized law, and four regime-specific tests.</p>
+          </div>
+          <div class="scope-box excluded">
+            <h3>Explicitly not established</h3>
+            <p>An exact entropy coefficient, a physical radiation temperature, an absolute fluctuation-free second law, or continuum validity in the sparse filtered-beam regime.</p>
+          </div>
+          <div class="scope-box unresolved">
+            <h3>Required comparisons and bridges</h3>
+            <p>Mechanics-to-thermodynamics interpretation, information-to-entropy interpretation, one-bit matching, compensation of entropy accounts, and reversible-engine comparison remain visible premises.</p>
+          </div>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Complete scoped synthesis</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The final theorem assembles the ten substantive route results—mechanics,
+            information, functional form, coefficient, generalized law,
+            oscillator, thermal beam, filtered beam, individual quantum, and
+            Geroch engine—without changing any component's scope or status.
+          </p>
+          <span class="source-anchor"><code>independent_routes_establish_the_complete_scoped_result</code> · complete journal article</span>
+        </div>
+      </section>
+
+      <div class="appendix-break" role="separator" aria-label="Appendices">
+        <span>Appendices</span>
+      </div>
+
+      <section id="concept-guide" class="appendix-section" data-concept-definition>
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Linked concepts and notation</h2>
+        </div>
+
+        <p class="concept-intro">
+          Linked terms lead to their controlling paper-local definition,
+          theorem, or equation. Approximation, statistical, and interpretive
+          qualifications are retained.
+        </p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-kerr-mechanics">
+            <h3>Classical Kerr mechanics</h3>
+            <p>The selected value-level equations (1)–(9) for irreducible mass, degraded energy, Kerr-Newman geometry, and first-law coefficients, carried beside the imported derivation.</p>
+            <span class="source-anchor"><code>KerrMechanicalFormulaReadout</code> · <code>SelectedKerrMechanicalFormulaAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-mechanical-analogy">
+            <h3>Formal thermodynamic analogy</h3>
+            <p>The explicit interpretation of the area, degraded-energy, work-coefficient, and nonnegative-area-coefficient relations as mechanically analogous to thermodynamics.</p>
+            <span class="source-anchor"><code>MechanicalAnalogyInterpretation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-inaccessible-information">
+            <h3>Inaccessible interior information</h3>
+            <p>Information about distinct formation histories hidden behind the horizon despite identical exterior mass, charge, and angular momentum.</p>
+            <span class="source-anchor"><code>InformationInterpretation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-area-form">
+            <h3>Area functional form</h3>
+            <p>The merger and dimensional selection that rejects square-root entropy and retains journal equation (14), linear area divided by the Planck area.</p>
+            <span class="source-anchor"><code>EquationFourteenAreaEntropyFormulaAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-one-bit-matching">
+            <h3>One-bit matching</h3>
+            <p>The controlled identification of at least one bit lost in elementary-particle capture with equation (15)'s minimum area increment and equation (16)'s qualified coefficient.</p>
+            <span class="source-anchor"><code>EquationSixteenSemiclassicalEntropyFormulaAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-coefficient">
+            <h3>Semiclassical area coefficient</h3>
+            <p>The positive order-unity coefficient estimated from capture, explicitly not fixed exactly by the argument.</p>
+            <span class="source-anchor"><code>CoefficientResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-characteristic-temperature">
+            <h3>Characteristic temperature</h3>
+            <p>A scale derived in the coefficient assessment but expressly not asserted to be a physical radiation temperature.</p>
+            <span class="source-anchor"><code>characteristicTemperatureNotAssertedAsPhysicalTemperature</code></span>
+          </article>
+          <article class="concept-entry" id="concept-generalized-entropy">
+            <h3>Generalized entropy balance</h3>
+            <p>The equation-(19) sum of exterior and black-hole entropy changes, nondecreasing when information compensation holds in the selected statistical regime.</p>
+            <span class="source-anchor"><code>EquationNineteenGeneralizedEntropyBalanceFormulaAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-statistical-scope">
+            <h3>Statistical scope</h3>
+            <p>The requirement that fluctuations be negligible and the explicit assertion that the generalized law is statistical rather than absolute.</p>
+            <span class="source-anchor"><code>GeneralizedSecondLawSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-oscillator-test">
+            <h3>Finite oscillator test</h3>
+            <p>The canonical nonrelativistic oscillator calculation with fixed-energy entropy maximization and a finite-box capture bound.</p>
+            <span class="source-anchor"><code>OscillatorCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-thermal-beam">
+            <h3>Geometrical-optics thermal beam</h3>
+            <p>The continuous thermal radiation calculation using entropy–energy, stationary-deflection, and angular-momentum capture relations.</p>
+            <span class="source-anchor"><code>ThermalBeamCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-filtered-beam">
+            <h3>Filtered-beam regime diagnosis</h3>
+            <p>The result that sparse occupancy and dominant fluctuations invalidate the continuous description where its apparent violation arises.</p>
+            <span class="source-anchor"><code>FilteredBeamResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-single-quantum">
+            <h3>Individual-quantum accounting</h3>
+            <p>The definite-frequency, two-polarization calculation assigning one bit and obtaining positive generalized entropy per captured quantum.</p>
+            <span class="source-anchor"><code>SingleQuantumResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-geroch-engine">
+            <h3>Finite-box Geroch engine</h3>
+            <p>The near-horizon box-lowering process whose wavelength-limited size and reversible-engine comparison block unit efficiency.</p>
+            <span class="source-anchor"><code>GerochResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-complete-result">
+            <h3>Complete scoped result</h3>
+            <p>The conjunction of all ten substantive route results, preserving rather than erasing their individual scope restrictions.</p>
+            <span class="source-anchor"><code>CompleteScopedResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-grounding">
+            <h3>Theory/model/world grounding</h3>
+            <p>The explicit interpretation connecting the generalized entropy-balance model to Bekenstein's theory and the selected body-capture process.</p>
+            <span class="source-anchor"><code>GeneralizedEntropyGrounding</code></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares eleven routes and forty-four semantic atoms.
+          Coverage gives every atom its paper-local meaning and certifies every
+          named route from its declared dependencies. The final route is an
+          exhaustive synthesis, not an independent physical calculation.
+        </p>
+
+        <p>
+          Dependent routes keep their local setups local: earlier conclusions
+          are not stored inside later setup propositions. Instead, each
+          certificate extracts the needed result from a certified predecessor
+          route before invoking the next paper-local deduction. The complete
+          route applies the same discipline to all ten scoped outputs. Exact
+          source-map guards preserve the Section V information/coefficient
+          branch point and the later quantitative rejoin.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Dependencies</th><th>Principal output</th><th>Epistemic profile</th></tr></thead>
+          <tbody>
+            <tr><td>Mechanical analogy</td><td>—</td><td>Formal black-hole-mechanics analogy plus value-level equations (1)–(9)</td><td><span class="status deferred">imported, deferred, interpretive</span></td></tr>
+            <tr><td>Information entropy</td><td>Mechanical analogy</td><td>Area-monotone inaccessible-information entropy</td><td><span class="status interpretation">definition and interpretation</span></td></tr>
+            <tr><td>Area-entropy form</td><td>Information entropy</td><td>Linear Planck-area scaling plus value-level equation (14)</td><td><span class="status interpretation">deferred merger test and interpretation</span></td></tr>
+            <tr><td>One-bit coefficient</td><td>Area-entropy form</td><td>Semiclassical coefficient assessment plus equations (15)–(16)</td><td><span class="status approximation">controlled, deferred, interpretive</span></td></tr>
+            <tr><td>Generalized second law</td><td>Information entropy</td><td>Statistical generalized-entropy nondecrease plus equation (19)</td><td><span class="status principle">physical setup and compensation interpretation</span></td></tr>
+            <tr><td>Oscillator test</td><td>Generalized law + one-bit coefficient</td><td>Nonrelativistic oscillator result</td><td><span class="status deferred">definition and deferred calculation</span></td></tr>
+            <tr><td>Thermal-beam test</td><td>Generalized law + one-bit coefficient</td><td>Geometrical-optics beam result</td><td><span class="status approximation">controlled regime and deferred calculation</span></td></tr>
+            <tr><td>Filtered-beam resolution</td><td>Thermal beam</td><td>Continuous-regime breakdown</td><td><span class="status interpretation">controlled, deferred, interpretive</span></td></tr>
+            <tr><td>Individual-quantum test</td><td>Filtered-beam resolution</td><td>Positive entropy per captured quantum</td><td><span class="status principle">physical reduction and deferred calculation</span></td></tr>
+            <tr><td>Geroch engine</td><td>Generalized law + one-bit coefficient</td><td>Kelvin-safe finite-box process</td><td><span class="status deferred">definition and deferred calculation</span></td></tr>
+            <tr><td>Complete scoped result</td><td>All ten routes</td><td>Conjunction of all scoped outputs</td><td><span class="status paper-derivation">logical composition</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Mechanical route · <code>mechanical_analogy_route_is_semantically_realized</code></summary><div>Certifies the imported setup, deferred mechanics calculation, explicit analogy, selected equations-(1)–(9) readout, and full mechanical result.</div></details>
+        <details><summary>Information route · <code>information_entropy_route_is_semantically_realized</code></summary><div>Extracts the mechanical result from its certified route, then certifies the inaccessible-information interpretation and its four outputs.</div></details>
+        <details><summary>Functional-form route · <code>area_entropy_form_route_is_semantically_realized</code></summary><div>Extracts the information result from its certified route, retains the value-level equation-(14) claim, then certifies merger rejection of square-root scaling and the linear Planck-area proposal.</div></details>
+        <details><summary>Coefficient route · <code>one_bit_coefficient_route_is_semantically_realized</code></summary><div>Extracts the functional-form result from its certified route, retains value-level equations (15)–(16), then certifies finite-size capture, one-bit matching, coefficient uncertainty, additivity, and characteristic-temperature scope.</div></details>
+        <details><summary>Generalized-law route · <code>generalized_second_law_route_is_semantically_realized</code></summary><div>Extracts the information result, not the coefficient result, retains value-level equation (19), and certifies the body-capture compensation result and statistical generalized law.</div></details>
+        <details><summary>Oscillator route · <code>oscillator_test_route_is_semantically_realized</code></summary><div>Extracts the generalized-law and coefficient results from their certified routes, then certifies all oscillator calculations and entropy nondecrease.</div></details>
+        <details><summary>Thermal-beam route · <code>thermal_beam_test_route_is_semantically_realized</code></summary><div>Extracts the generalized-law and coefficient results from their certified routes, then certifies the geometrical-optics continuous-beam result.</div></details>
+        <details><summary>Filtered-beam route · <code>filtered_beam_route_is_semantically_realized</code></summary><div>Extracts the thermal-beam result from its certified route, then certifies the apparent violation, sparse occupation, dominant fluctuations, and invalid continuum regime.</div></details>
+        <details><summary>Single-quantum route · <code>individual_quantum_route_is_semantically_realized</code></summary><div>Extracts both filtered-beam and thermal-beam results from certified routes, then certifies the one-bit individual-quantum entropy balance.</div></details>
+        <details><summary>Geroch route · <code>geroch_engine_route_is_semantically_realized</code></summary><div>Extracts the generalized-law and coefficient results from their certified routes, then certifies the finite-box calculation and reversible-engine comparison.</div></details>
+        <details><summary>Complete route · <code>complete_scoped_result_route_is_semantically_realized</code></summary><div>Extracts all ten scoped outputs from their route certificates and certifies the complete conjunction.</div></details>
+
+        <div class="logic-note">
+          <h3>Exhaustive coverage and inherited status</h3>
+          <p>
+            <code>route_semantic_realization_is_exhaustive</code> covers all
+            eleven route identifiers. The mechanical result separately retains
+            its selected value-level equations (1)–(9) through
+            <code>mechanical_result_retains_selected_kerr_formula</code>.
+            The source map additionally audits the
+            mixed ancestry of the mechanical, coefficient, filtered-beam, and
+            Geroch results, together with the information/coefficient branch
+            point, through
+            <code>routes_have_exact_predecessor_graph</code>,
+            <code>formula_routes_expose_equations_fourteen_through_sixteen_and_nineteen</code>,
+            <code>local_setup_steps_do_not_claim_unearned_predecessors</code>,
+            <code>calculation_and_interpretation_contracts_are_independent_hypotheses</code>,
+            <code>dependent_steps_name_inherited_outputs</code>,
+            <code>result_steps_apply_selected_inputs_and_contracts</code>,
+            <code>dependent_routes_consume_certified_predecessor_outputs</code>,
+            <code>mechanical_result_retains_imported_calculated_and_interpretive_status</code>,
+            <code>coefficient_result_retains_approximate_calculated_and_interpretive_status</code>,
+            <code>generalized_law_branches_before_quantitative_tests_rejoin_coefficient</code>,
+            <code>entropy_chain_depends_on_certified_predecessors</code>,
+            <code>quantitative_tests_depend_on_certified_entropy_and_coefficient_routes</code>,
+            <code>filtered_beam_result_retains_approximate_calculated_and_interpretive_status</code>,
+            <code>geroch_result_retains_definition_and_calculation_status</code>,
+            and <code>complete_result_depends_on_every_scoped_branch</code>.
+            Route certification therefore never upgrades a deferred calculation
+            or interpretation into an unconditional first-principles proof.
+          </p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>
+          J. D. Bekenstein, <em>Black Holes and Entropy</em>, Physical Review D
+          7 (1973), 2333–2346. All section, page, equation, and appendix locators
+          above are stored in <code>SourceMap.lean</code>.
+        </p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (42)</h3>
+            <p class="identifier-run"><code>equation_two_area_and_irreducible_mass_forms_agree</code><span aria-hidden="true"> · </span><code>source_formula_retains_first_law_coefficients</code><span aria-hidden="true"> · </span><code>named_kerr_mechanical_outputs_do_not_supply_equations_one_through_nine</code><span aria-hidden="true"> · </span><code>named_entropy_outputs_do_not_supply_equations_fourteen_fifteen_sixteen_and_nineteen</code><span aria-hidden="true"> · </span><code>black_hole_mechanics_has_a_formal_thermodynamic_analogy</code><span aria-hidden="true"> · </span><code>mechanical_result_retains_selected_kerr_formula</code><span aria-hidden="true"> · </span><code>inaccessible_interior_information_motivates_black_hole_entropy</code><span aria-hidden="true"> · </span><code>information_result_realizes_scoped_entropy_as_information</code><span aria-hidden="true"> · </span><code>merger_consistency_and_dimensions_select_linear_planck_area_scaling</code><span aria-hidden="true"> · </span><code>functional_form_route_retains_equation_fourteen</code><span aria-hidden="true"> · </span><code>one_bit_capture_gives_a_semiclassical_coefficient_not_an_exact_one</code><span aria-hidden="true"> · </span><code>coefficient_route_retains_equations_fifteen_and_sixteen</code><span aria-hidden="true"> · </span><code>area_entropy_form_result_realizes_scoped_dimensional_form</code><span aria-hidden="true"> · </span><code>area_entropy_results_realize_open_coefficient_dimensional_form</code><span aria-hidden="true"> · </span><code>area_entropy_dimensional_form_retains_unestablished_normalization</code><span aria-hidden="true"> · </span><code>inaccessible_information_supports_the_generalized_second_law</code><span aria-hidden="true"> · </span><code>generalized_law_route_retains_equation_nineteen</code><span aria-hidden="true"> · </span><code>generalized_entropy_balance_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>bekenstein_source_derivation_exposes_information_capture_compensation</code><span aria-hidden="true"> · </span><code>bekenstein_setup_realizes_shared_entropy_setup</code><span aria-hidden="true"> · </span><code>bekenstein_setup_realizes_shared_selected_entropy_setup</code><span aria-hidden="true"> · </span><code>bekenstein_calculation_realizes_shared_compensation</code><span aria-hidden="true"> · </span><code>bekenstein_inputs_make_shared_generalized_entropy_route_applicable</code><span aria-hidden="true"> · </span><code>bekenstein_source_derivation_makes_shared_generalized_entropy_route_applicable</code><span aria-hidden="true"> · </span><code>bekenstein_source_derivation_realizes_source_structural_generalized_entropy_balance_explanation</code><span aria-hidden="true"> · </span><code>bekenstein_route_establishes_shared_generalized_entropy_balance</code><span aria-hidden="true"> · </span><code>bekenstein_route_exhibits_nonvacuous_shared_generalized_entropy_balance</code><span aria-hidden="true"> · </span><code>bekenstein_body_capture_realizes_nonvacuous_statistical_second_law</code><span aria-hidden="true"> · </span><code>bekenstein_entropy_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>bekenstein_route_establishes_grounded_generalized_entropy_balance</code><span aria-hidden="true"> · </span><code>grounded_bekenstein_balance_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>thermal_oscillator_capture_obeys_the_generalized_second_law</code><span aria-hidden="true"> · </span><code>thermal_beam_capture_obeys_the_law_in_geometrical_optics</code><span aria-hidden="true"> · </span><code>filtered_low_temperature_beam_exits_the_continuous_statistical_regime</code><span aria-hidden="true"> · </span><code>individual_quantum_accounting_restores_the_entropy_test</code><span aria-hidden="true"> · </span><code>finite_box_size_blocks_the_geroch_perpetual_motion_machine</code><span aria-hidden="true"> · </span><code>independent_routes_establish_the_complete_scoped_result</code><span aria-hidden="true"> · </span><code>classical_area_increase_does_not_identify_thermodynamic_entropy</code><span aria-hidden="true"> · </span><code>information_inaccessibility_does_not_fix_the_area_coefficient</code><span aria-hidden="true"> · </span><code>a_characteristic_temperature_is_not_a_radiation_temperature</code><span aria-hidden="true"> · </span><code>an_apparent_continuous_violation_outside_its_regime_is_not_a_counterexample</code><span aria-hidden="true"> · </span><code>subunit_efficiency_requires_a_comparison_before_it_blocks_a_heat_engine</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (14)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>mechanical_result_atom_retains_selected_kerr_formula</code><span aria-hidden="true"> · </span><code>mechanical_analogy_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>information_entropy_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>area_entropy_form_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>one_bit_coefficient_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>generalized_second_law_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>oscillator_test_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>thermal_beam_test_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>filtered_beam_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>individual_quantum_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>geroch_engine_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_scoped_result_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (18)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>formula_routes_expose_equations_fourteen_through_sixteen_and_nineteen</code><span aria-hidden="true"> · </span><code>local_setup_steps_do_not_claim_unearned_predecessors</code><span aria-hidden="true"> · </span><code>calculation_and_interpretation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>dependent_steps_name_inherited_outputs</code><span aria-hidden="true"> · </span><code>result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>mechanical_result_retains_imported_calculated_and_interpretive_status</code><span aria-hidden="true"> · </span><code>coefficient_result_retains_approximate_calculated_and_interpretive_status</code><span aria-hidden="true"> · </span><code>generalized_law_branches_before_quantitative_tests_rejoin_coefficient</code><span aria-hidden="true"> · </span><code>entropy_chain_depends_on_certified_predecessors</code><span aria-hidden="true"> · </span><code>quantitative_tests_depend_on_certified_entropy_and_coefficient_routes</code><span aria-hidden="true"> · </span><code>filtered_beam_result_retains_approximate_calculated_and_interpretive_status</code><span aria-hidden="true"> · </span><code>geroch_result_retains_definition_and_calculation_status</code><span aria-hidden="true"> · </span><code>complete_result_depends_on_every_scoped_branch</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (44)</h3>
+            <p class="identifier-run"><code>mechanicalSetup</code><span aria-hidden="true"> · </span><code>mechanicalCalculation</code><span aria-hidden="true"> · </span><code>mechanicalInterpretation</code><span aria-hidden="true"> · </span><code>mechanicalResult</code><span aria-hidden="true"> · </span><code>informationSetup</code><span aria-hidden="true"> · </span><code>informationInterpretation</code><span aria-hidden="true"> · </span><code>informationResult</code><span aria-hidden="true"> · </span><code>functionalFormSetup</code><span aria-hidden="true"> · </span><code>mergerDimensionalCalculation</code><span aria-hidden="true"> · </span><code>functionalFormInterpretation</code><span aria-hidden="true"> · </span><code>equationFourteenFormula</code><span aria-hidden="true"> · </span><code>functionalFormResult</code><span aria-hidden="true"> · </span><code>oneBitSetup</code><span aria-hidden="true"> · </span><code>particleCaptureCalculation</code><span aria-hidden="true"> · </span><code>oneBitMatchingCalculation</code><span aria-hidden="true"> · </span><code>equationsFifteenSixteenFormula</code><span aria-hidden="true"> · </span><code>coefficientAssessment</code><span aria-hidden="true"> · </span><code>coefficientResult</code><span aria-hidden="true"> · </span><code>generalizedLawSetup</code><span aria-hidden="true"> · </span><code>informationCompensationCalculation</code><span aria-hidden="true"> · </span><code>generalizedLawInterpretation</code><span aria-hidden="true"> · </span><code>equationNineteenFormula</code><span aria-hidden="true"> · </span><code>generalizedLawResult</code><span aria-hidden="true"> · </span><code>oscillatorSetup</code><span aria-hidden="true"> · </span><code>oscillatorCalculation</code><span aria-hidden="true"> · </span><code>oscillatorInterpretation</code><span aria-hidden="true"> · </span><code>oscillatorResult</code><span aria-hidden="true"> · </span><code>thermalBeamSetup</code><span aria-hidden="true"> · </span><code>thermalBeamCalculation</code><span aria-hidden="true"> · </span><code>thermalBeamInterpretation</code><span aria-hidden="true"> · </span><code>thermalBeamResult</code><span aria-hidden="true"> · </span><code>filteredBeamSetup</code><span aria-hidden="true"> · </span><code>filteredBeamCalculation</code><span aria-hidden="true"> · </span><code>filteredBeamAssessment</code><span aria-hidden="true"> · </span><code>filteredBeamResult</code><span aria-hidden="true"> · </span><code>singleQuantumSetup</code><span aria-hidden="true"> · </span><code>singleQuantumCalculation</code><span aria-hidden="true"> · </span><code>singleQuantumInterpretation</code><span aria-hidden="true"> · </span><code>singleQuantumResult</code><span aria-hidden="true"> · </span><code>gerochSetup</code><span aria-hidden="true"> · </span><code>gerochCalculation</code><span aria-hidden="true"> · </span><code>gerochInterpretation</code><span aria-hidden="true"> · </span><code>gerochResult</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (44)</h3>
+            <p class="identifier-run"><code>mechanicalSetup</code><span aria-hidden="true"> · </span><code>mechanicalCalculation</code><span aria-hidden="true"> · </span><code>mechanicalInterpretation</code><span aria-hidden="true"> · </span><code>mechanicalResult</code><span aria-hidden="true"> · </span><code>informationSetup</code><span aria-hidden="true"> · </span><code>informationInterpretation</code><span aria-hidden="true"> · </span><code>informationResult</code><span aria-hidden="true"> · </span><code>functionalFormSetup</code><span aria-hidden="true"> · </span><code>mergerDimensionalCalculation</code><span aria-hidden="true"> · </span><code>functionalFormInterpretation</code><span aria-hidden="true"> · </span><code>equationFourteenFormula</code><span aria-hidden="true"> · </span><code>functionalFormResult</code><span aria-hidden="true"> · </span><code>oneBitSetup</code><span aria-hidden="true"> · </span><code>particleCaptureCalculation</code><span aria-hidden="true"> · </span><code>oneBitMatchingCalculation</code><span aria-hidden="true"> · </span><code>equationsFifteenSixteenFormula</code><span aria-hidden="true"> · </span><code>coefficientAssessment</code><span aria-hidden="true"> · </span><code>coefficientResult</code><span aria-hidden="true"> · </span><code>generalizedLawSetup</code><span aria-hidden="true"> · </span><code>informationCompensationCalculation</code><span aria-hidden="true"> · </span><code>generalizedLawInterpretation</code><span aria-hidden="true"> · </span><code>equationNineteenFormula</code><span aria-hidden="true"> · </span><code>generalizedLawResult</code><span aria-hidden="true"> · </span><code>oscillatorSetup</code><span aria-hidden="true"> · </span><code>oscillatorCalculation</code><span aria-hidden="true"> · </span><code>oscillatorInterpretation</code><span aria-hidden="true"> · </span><code>oscillatorResult</code><span aria-hidden="true"> · </span><code>thermalBeamSetup</code><span aria-hidden="true"> · </span><code>thermalBeamCalculation</code><span aria-hidden="true"> · </span><code>thermalBeamInterpretation</code><span aria-hidden="true"> · </span><code>thermalBeamResult</code><span aria-hidden="true"> · </span><code>filteredBeamSetup</code><span aria-hidden="true"> · </span><code>filteredBeamCalculation</code><span aria-hidden="true"> · </span><code>filteredBeamAssessment</code><span aria-hidden="true"> · </span><code>filteredBeamResult</code><span aria-hidden="true"> · </span><code>singleQuantumSetup</code><span aria-hidden="true"> · </span><code>singleQuantumCalculation</code><span aria-hidden="true"> · </span><code>singleQuantumInterpretation</code><span aria-hidden="true"> · </span><code>singleQuantumResult</code><span aria-hidden="true"> · </span><code>gerochSetup</code><span aria-hidden="true"> · </span><code>gerochCalculation</code><span aria-hidden="true"> · </span><code>gerochInterpretation</code><span aria-hidden="true"> · </span><code>gerochResult</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (44)</h3>
+            <p class="identifier-run"><code>stateMechanicalSetup</code><span aria-hidden="true"> · </span><code>supplyMechanicalCalculation</code><span aria-hidden="true"> · </span><code>supplyMechanicalInterpretation</code><span aria-hidden="true"> · </span><code>interpretMechanicalAnalogy</code><span aria-hidden="true"> · </span><code>stateInformationSetup</code><span aria-hidden="true"> · </span><code>supplyInformationInterpretation</code><span aria-hidden="true"> · </span><code>deriveInformationResult</code><span aria-hidden="true"> · </span><code>stateFunctionalFormSetup</code><span aria-hidden="true"> · </span><code>supplyMergerDimensionalCalculation</code><span aria-hidden="true"> · </span><code>supplyFunctionalFormInterpretation</code><span aria-hidden="true"> · </span><code>retainEquationFourteenFormula</code><span aria-hidden="true"> · </span><code>interpretFunctionalForm</code><span aria-hidden="true"> · </span><code>stateOneBitSetup</code><span aria-hidden="true"> · </span><code>supplyParticleCaptureCalculation</code><span aria-hidden="true"> · </span><code>supplyOneBitMatching</code><span aria-hidden="true"> · </span><code>retainEquationsFifteenSixteenFormula</code><span aria-hidden="true"> · </span><code>supplyCoefficientAssessment</code><span aria-hidden="true"> · </span><code>assessCoefficient</code><span aria-hidden="true"> · </span><code>stateGeneralizedLawSetup</code><span aria-hidden="true"> · </span><code>supplyInformationCompensation</code><span aria-hidden="true"> · </span><code>supplyGeneralizedLawInterpretation</code><span aria-hidden="true"> · </span><code>retainEquationNineteenFormula</code><span aria-hidden="true"> · </span><code>interpretGeneralizedLaw</code><span aria-hidden="true"> · </span><code>stateOscillatorSetup</code><span aria-hidden="true"> · </span><code>supplyOscillatorCalculation</code><span aria-hidden="true"> · </span><code>supplyOscillatorInterpretation</code><span aria-hidden="true"> · </span><code>deriveOscillatorResult</code><span aria-hidden="true"> · </span><code>stateThermalBeamSetup</code><span aria-hidden="true"> · </span><code>supplyThermalBeamCalculation</code><span aria-hidden="true"> · </span><code>supplyThermalBeamInterpretation</code><span aria-hidden="true"> · </span><code>deriveThermalBeamResult</code><span aria-hidden="true"> · </span><code>stateFilteredBeamSetup</code><span aria-hidden="true"> · </span><code>supplyFilteredBeamCalculation</code><span aria-hidden="true"> · </span><code>supplyFilteredBeamAssessment</code><span aria-hidden="true"> · </span><code>assessFilteredBeam</code><span aria-hidden="true"> · </span><code>stateSingleQuantumSetup</code><span aria-hidden="true"> · </span><code>supplySingleQuantumCalculation</code><span aria-hidden="true"> · </span><code>supplySingleQuantumInterpretation</code><span aria-hidden="true"> · </span><code>deriveSingleQuantumResult</code><span aria-hidden="true"> · </span><code>stateGerochSetup</code><span aria-hidden="true"> · </span><code>supplyGerochCalculation</code><span aria-hidden="true"> · </span><code>supplyGerochInterpretation</code><span aria-hidden="true"> · </span><code>interpretGerochResult</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (11)</h3>
+            <p class="identifier-run"><code>mechanicalAnalogy</code><span aria-hidden="true"> · </span><code>informationEntropy</code><span aria-hidden="true"> · </span><code>areaEntropyFunctionalForm</code><span aria-hidden="true"> · </span><code>oneBitCoefficient</code><span aria-hidden="true"> · </span><code>generalizedSecondLaw</code><span aria-hidden="true"> · </span><code>oscillatorTest</code><span aria-hidden="true"> · </span><code>thermalBeamTest</code><span aria-hidden="true"> · </span><code>filteredBeamFluctuationResolution</code><span aria-hidden="true"> · </span><code>individualQuantumTest</code><span aria-hidden="true"> · </span><code>gerochEngine</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (11)</h3>
+            <p class="identifier-run"><code>blackHoleMechanicsAnalogy</code><span aria-hidden="true"> · </span><code>inaccessibleInformationInterpretation</code><span aria-hidden="true"> · </span><code>mergerAndDimensionalSelection</code><span aria-hidden="true"> · </span><code>semiclassicalOneBitMatching</code><span aria-hidden="true"> · </span><code>generalizedEntropyCompensation</code><span aria-hidden="true"> · </span><code>finiteThermalSystemTest</code><span aria-hidden="true"> · </span><code>geometricalOpticsRadiationTest</code><span aria-hidden="true"> · </span><code>statisticalRegimeDiagnosis</code><span aria-hidden="true"> · </span><code>quantumByQuantumAccounting</code><span aria-hidden="true"> · </span><code>finiteBoxHeatEngine</code><span aria-hidden="true"> · </span><code>completePaperAssessment</code></p>
+          </div>
+        </div>
+      </details>
+          <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="mechanicalAnalogy">
+        <h3 data-route-field="identifier"><code>mechanicalAnalogy</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>blackHoleMechanicsAnalogy</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMechanicalSetup</code>, <code>supplyMechanicalCalculation</code>, <code>supplyMechanicalInterpretation</code>, <code>interpretMechanicalAnalogy</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>mechanicalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="informationEntropy">
+        <h3 data-route-field="identifier"><code>informationEntropy</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>inaccessibleInformationInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>mechanicalAnalogy</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateInformationSetup</code>, <code>supplyInformationInterpretation</code>, <code>deriveInformationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>informationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="areaEntropyFunctionalForm">
+        <h3 data-route-field="identifier"><code>areaEntropyFunctionalForm</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>mergerAndDimensionalSelection</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>informationEntropy</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFunctionalFormSetup</code>, <code>supplyMergerDimensionalCalculation</code>, <code>supplyFunctionalFormInterpretation</code>, <code>retainEquationFourteenFormula</code>, <code>interpretFunctionalForm</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>equationFourteenFormula</code>, <code>functionalFormResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="oneBitCoefficient">
+        <h3 data-route-field="identifier"><code>oneBitCoefficient</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>semiclassicalOneBitMatching</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>areaEntropyFunctionalForm</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateOneBitSetup</code>, <code>supplyParticleCaptureCalculation</code>, <code>supplyOneBitMatching</code>, <code>supplyCoefficientAssessment</code>, <code>retainEquationsFifteenSixteenFormula</code>, <code>assessCoefficient</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>equationsFifteenSixteenFormula</code>, <code>coefficientResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="generalizedSecondLaw">
+        <h3 data-route-field="identifier"><code>generalizedSecondLaw</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>generalizedEntropyCompensation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>informationEntropy</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateGeneralizedLawSetup</code>, <code>supplyInformationCompensation</code>, <code>supplyGeneralizedLawInterpretation</code>, <code>retainEquationNineteenFormula</code>, <code>interpretGeneralizedLaw</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>equationNineteenFormula</code>, <code>generalizedLawResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="oscillatorTest">
+        <h3 data-route-field="identifier"><code>oscillatorTest</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>finiteThermalSystemTest</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>generalizedSecondLaw</code>, <code>oneBitCoefficient</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateOscillatorSetup</code>, <code>supplyOscillatorCalculation</code>, <code>supplyOscillatorInterpretation</code>, <code>deriveOscillatorResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>oscillatorResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="thermalBeamTest">
+        <h3 data-route-field="identifier"><code>thermalBeamTest</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>geometricalOpticsRadiationTest</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>generalizedSecondLaw</code>, <code>oneBitCoefficient</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateThermalBeamSetup</code>, <code>supplyThermalBeamCalculation</code>, <code>supplyThermalBeamInterpretation</code>, <code>deriveThermalBeamResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>thermalBeamResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="filteredBeamFluctuationResolution">
+        <h3 data-route-field="identifier"><code>filteredBeamFluctuationResolution</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>statisticalRegimeDiagnosis</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>thermalBeamTest</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFilteredBeamSetup</code>, <code>supplyFilteredBeamCalculation</code>, <code>supplyFilteredBeamAssessment</code>, <code>assessFilteredBeam</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>filteredBeamResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="individualQuantumTest">
+        <h3 data-route-field="identifier"><code>individualQuantumTest</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>quantumByQuantumAccounting</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>filteredBeamFluctuationResolution</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSingleQuantumSetup</code>, <code>supplySingleQuantumCalculation</code>, <code>supplySingleQuantumInterpretation</code>, <code>deriveSingleQuantumResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>singleQuantumResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="gerochEngine">
+        <h3 data-route-field="identifier"><code>gerochEngine</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>finiteBoxHeatEngine</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>generalizedSecondLaw</code>, <code>oneBitCoefficient</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateGerochSetup</code>, <code>supplyGerochCalculation</code>, <code>supplyGerochInterpretation</code>, <code>interpretGerochResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>gerochResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeScopedResult">
+        <h3 data-route-field="identifier"><code>completeScopedResult</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>mechanicalAnalogy</code>, <code>informationEntropy</code>, <code>areaEntropyFunctionalForm</code>, <code>oneBitCoefficient</code>, <code>generalizedSecondLaw</code>, <code>oscillatorTest</code>, <code>thermalBeamTest</code>, <code>filteredBeamFluctuationResolution</code>, <code>individualQuantumTest</code>, <code>gerochEngine</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong>
+      This edition translates proposition-valued Lean content into expository
+      physics prose while preserving eleven routes, forty-four claims and
+      sourced steps, value-level equations (14), (15), (16), and (19), six
+      countermodels, exact dependency guards, and epistemic qualifiers.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/Bekenstein1973.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/Bekenstein1973/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/Bekenstein1973/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>
+    ← Return to reading
+  </button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-kerr-mechanics","label":"Concept: classical Kerr mechanics","terms":["classical Kerr mechanics","Kerr mechanics","Kerr mechanical differential"]},
+      {"target":"concept-mechanical-analogy","label":"Interpretation: thermodynamic analogy","terms":["formal thermodynamic analogy","mechanical analogy","thermodynamic analogy"]},
+      {"target":"concept-inaccessible-information","label":"Interpretation: inaccessible information","terms":["inaccessible interior information","inaccessible information","horizon information barrier"]},
+      {"target":"concept-area-form","label":"Result: area functional form","terms":["area functional form","linear Planck-area scaling","Planck-area proposal","linear area proposal"]},
+      {"target":"concept-one-bit-matching","label":"Approximation: one-bit matching","terms":["one-bit matching","one lost bit","one bit"]},
+      {"target":"concept-coefficient","label":"Result: semiclassical coefficient","terms":["semiclassical area coefficient","semiclassical coefficient","area coefficient"]},
+      {"target":"concept-characteristic-temperature","label":"Scope: characteristic temperature","terms":["characteristic temperature","characteristic black-hole temperature","radiation temperature"]},
+      {"target":"concept-generalized-entropy","label":"Concept: generalized entropy","terms":["generalized entropy balance","generalized entropy","generalized second law"]},
+      {"target":"concept-statistical-scope","label":"Scope: statistical law","terms":["statistical scope","statistical regime","statistical rather than absolute"]},
+      {"target":"concept-oscillator-test","label":"Test: finite oscillator","terms":["finite oscillator test","oscillator route","thermal nonrelativistic oscillator"]},
+      {"target":"concept-thermal-beam","label":"Test: thermal beam","terms":["geometrical-optics thermal beam","thermal beam","continuous thermal-beam"]},
+      {"target":"concept-filtered-beam","label":"Diagnosis: filtered beam","terms":["filtered-beam regime diagnosis","filtered beam","continuous-regime breakdown"]},
+      {"target":"concept-single-quantum","label":"Test: individual quantum","terms":["individual-quantum accounting","quantum-by-quantum accounting","individual quantum"]},
+      {"target":"concept-geroch-engine","label":"Test: finite-box Geroch engine","terms":["finite-box Geroch engine","Geroch engine","Geroch cycle"]},
+      {"target":"concept-complete-result","label":"Result: complete scoped synthesis","terms":["complete scoped result","complete scoped synthesis"]},
+      {"target":"concept-grounding","label":"Concept: theory/model/world grounding","terms":["theory/model/world grounding","shared entropy-balance grounding"]},
+      {"target":"eq-mechanics","label":"Equation 1: mechanical relations","terms":["irreducible mass","nonnegative area coefficient","Penrose-inextractable energy"]},
+      {"target":"eq-information","label":"Equation 2: information interpretation","terms":["exterior mass–charge–angular-momentum description","formation histories"]},
+      {"target":"eq-functional-selection","label":"Equation 3: merger selection","terms":["square-root area scaling","square-root entropy","merger consistency"]},
+      {"target":"eq-area-entropy","label":"Equation 4: area entropy","terms":["entropy equal to a positive","Planck area"]},
+      {"target":"eq-one-bit","label":"Equation 5: capture matching","terms":["minimum rationalized area increase","quantum-area bound","finite-radius elementary particle"]},
+      {"target":"eq-generalized-law","label":"Equation 6: generalized law","terms":["information compensation","exterior entropy loss"]},
+      {"target":"eq-oscillator","label":"Equation 7: oscillator test","terms":["canonical distribution","finite-box capture bound"]},
+      {"target":"eq-thermal-beam","label":"Equation 8: beam test","terms":["geometrical-optics regime","capture angular-momentum bound"]},
+      {"target":"eq-filtered-beam","label":"Equation 9: continuum breakdown","terms":["sparse mean quantum occupancy","dominant energy-concentration fluctuations","apparent violation"]},
+      {"target":"eq-single-quantum","label":"Equation 10: quantum test","terms":["two equiprobable polarizations","individual capture bound"]},
+      {"target":"eq-geroch","label":"Equation 11: heat-engine bound","terms":["wavelength-fit minimum","reversible heat engine","positive energy at infinity"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

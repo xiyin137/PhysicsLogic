@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of the Wu et al. 1957 cobalt-60 beta-decay parity experiment.">
+  <title>Experimental Test of Parity Conservation in Beta Decay — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 175</span></div>
+      <p class="kicker">Formal reconstruction · cobalt-60 test selection, gamma-anisotropy polarization calibration, time-correlated beta asymmetry, field-reversal and unpolarized-specimen controls, parity falsification, rough asymmetry parameters, conditional charge-conjugation inference, open time reversal, and theory–world grounding</p>
+      <h1>Experimental Test of Parity Conservation in Beta Decay</h1>
+      <p class="subtitle">How a calibrated directional asymmetry, physically classified under space reflection and protected by distinct controls, establishes parity violation without overstating numerical precision or the status of other discrete symmetries</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> C. S. Wu, E. Ambler, R. W. Hayward, D. D. Hoppes, and R. P. Hudson</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.WuEtAl1957</code></span></div>
+        <div><span class="meta-label">Experimental result</span><span class="meta-value">The selected allowed cobalt-60 beta transition is classified as Gamow–Teller and placed in a cryogenic directional test where nuclear spin is axial under reflection while electron momentum is polar. Gamma anisotropy separately calibrates the nuclear polarization. The beta run then establishes a large asymmetry whose time dependence follows the gamma anisotropy, whose warm rate is independent of field direction, and whose sign favors emission opposite to the nuclear spin. Reversing the demagnetization field leaves the sign unchanged, excluding remanent sample magnetization; two unpolarized specimens separately exclude transverse-field distortion and internal electron-path effects. Because parity conservation predicts equality of the reflected angular rates, the controlled inequality falsifies parity invariance of the distribution and establishes explicit breaking of the selected weak-decay law. The same record discriminates the parity-violating hypothesis from the parity-conserving one. Corrected coefficient values remain rough: the encoding retains alpha near 2/5, velocity and polarization ratios near 3/5, beta near 7/10, and the typed real-valued relation alpha = beta times polarization, while explicitly denying an exact alpha determination. Opposite tensor-coupling signs plus imported helium-6 and Lee–Oehme–Yang inputs conditionally yield charge-conjugation violation. Time reversal and completion of rigorous follow-up controls remain open.</span></div>
+<div><span class="meta-label">Argument architecture</span><span class="meta-value">8 dependent routes · 27 semantic claims · 27 sourced steps · 1 selected decay and apparatus route · 1 independent gamma calibration stage · 1 beta observation stage · 3 distinct artifact exclusions · 1 physical-plus-interpretive parity bridge · 1 controlled rough-parameter route with a typed formula and an open precision obligation · 1 imported charge-conjugation route with open time reversal · 1 complete assessment retaining all statuses · 12 theory–model claims · 13 formal countermodels · 4 inherited-status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The experiment is formalized as a chain of distinct evidential operations. An allowed cobalt-60 beta transition and its angular parity test are selected; the apparatus and reflection kinematics are stated; gamma anisotropy calibrates polarization; only then does a separate beta-counting procedure establish a directional asymmetry.</p>
+        <p>Controls are not pooled into a generic assurance. Field reversal addresses remanent magnetization, an unpolarized disk addresses transverse-field distortion, and a rubbed-salt specimen addresses internal electron paths. With those exclusions, the observed inequality between reflection-related count rates contradicts the angular symmetry predicted by parity conservation. A physical-transformation premise and an interpretation calculation then connect observable noninvariance to violation of the weak beta-decay law.</p>
+        <p>The source map keeps experimental procedures, observation calculations, parity prediction, physical interpretation, rough-parameter extraction, imported charge comparison, and open-scope assessment as independent hypotheses. The printed p. 1414 parameter formula is projected through its own dependent step before the rough result consumes it. Certified predecessor outputs are consumed only by the result steps that apply those contracts in the paper's order.</p>
+        <p>The parity conclusion is established, while later claims remain qualified. Parameter estimates are approximate and correction-limited. Charge-conjugation violation uses imported comparison inputs. Time reversal is explicitly deferred, and follow-up checks are initiated but incomplete. The complete result preserves all four statuses rather than flattening them into one verdict.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> This edition follows <code>WuEtAl1957.lean</code>, its source map, coverage and fidelity certificate, and the imported <code>RateRecordInference</code> semantics in <code>Framework/ControlledSymmetryFalsification.lean</code>. Detector response, nuclear-polarization analysis, backscattering correction, coupling comparison, and other experimental calculations remain independent explicit theorem inputs; result steps apply them to selected records, controls, and predecessor outputs. Paper-local real-value projections retain the printed alpha–beta–polarization equality without converting the rough 0.4, 0.6, and 0.7 estimates into exact arithmetic.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#test">2 · Selected test</a>
+      <a href="#calibration">3 · Calibration</a>
+      <a href="#observation">4 · Observation</a>
+      <a href="#controls">5 · Controls</a>
+      <a href="#parity">6 · Parity inference</a>
+      <a href="#parameters">7 · Rough parameters</a>
+      <a href="#discrete">8 · C and T scope</a>
+      <a href="#complete">9 · Complete result</a>
+      <a href="#grounding">10 · Grounding</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Eight routes preserve the order of an experimental inference</h2></div>
+        <p class="lead dropcap">The formal argument is not “asymmetry, therefore parity violation.” It is a calibrated and controlled chain. The parameter and discrete-symmetry routes branch only after the relevant observations or parity result, and the complete assessment rejoins every branch without erasing its status.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>1 · Selected decay and test</strong><span>allowed transition, apparatus, reflection kinematics</span></div>
+          <div class="route-line"></div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node mode"><strong>2 · Gamma calibration</strong><span>polarization record</span></div><div class="route-line"></div><div class="route-node primary"><strong>3 · Beta observation</strong><span>time-correlated directional asymmetry</span></div><div class="route-line"></div><div class="route-node mode"><strong>4 · Artifact controls</strong><span>three selected exclusions</span></div></div>
+            <div class="route-branch"><div class="route-node entropy"><strong>6 · Rough parameters</strong><span>depends on beta observation; precision open</span></div></div>
+          </div>
+          <div class="route-line"></div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node conclusion"><strong>5 · Parity violation</strong><span>prediction + controlled asymmetry + interpretation</span></div></div>
+            <div class="route-branch"><div class="route-node entropy"><strong>7 · Discrete-symmetry scope</strong><span>conditional C violation; T open</span></div></div>
+          </div>
+          <div class="route-line"></div>
+          <div class="route-node conclusion"><strong>8 · Complete assessment</strong><span>established parity + rough numbers + imported C inference + open work</span></div>
+          <figcaption id="route-caption">Figure 1. The source map’s eight routes. The complete assessment depends on all seven prior routes; it is not licensed to upgrade approximate, imported, or open components.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Component</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Preparation, calibration, beta record, controls</td><td><span class="status paper-derivation">experimental evidence</span></td><td>Each calculation is an explicit input and each record has a distinct role.</td></tr>
+          <tr><td>Parity-conserving prediction</td><td><span class="status principle">physical principle</span></td><td>Reflection must be classified as a physical transformation of axial spin and polar momentum.</td></tr>
+          <tr><td>Law-level parity interpretation</td><td><span class="status interpretation">interpretive bridge</span></td><td>Observable noninvariance alone does not name the violated law.</td></tr>
+          <tr><td>Alpha and beta estimates</td><td><span class="status approximation">controlled approximation</span></td><td>Backscattering is corrected, but exact alpha remains unestablished.</td></tr>
+          <tr><td>Charge-conjugation conclusion</td><td><span class="status principle">imported comparison</span></td><td>Helium-6 recoil and Lee–Oehme–Yang inputs are explicit premises.</td></tr>
+          <tr><td>Time reversal and follow-up controls</td><td><span class="status open">open obligations</span></td><td>The study is deferred and initiated controls are not completed controls.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="test">
+        <div class="section-head"><span class="section-number">02</span><h2>The selected decay turns space reflection into a directional test</h2></div>
+        <p class="lead">The setup combines a valid experimental regime, the unresolved weak-parity question, a proposed angular-asymmetry test, an allowed spin-one cobalt-60 beta transition with unchanged nuclear-state parity, a thin radioactive surface, a stable beta counter inside the cryostat, polar and equatorial gamma counters, and gamma photopeak selection.</p>
+
+        <p>A supplied classification identifies the allowed transition as Gamow–Teller. <code>established_test_retains_allowed_gamow_teller_classification</code> keeps the allowed-beta premise visible together with that conclusion. The reduced countermodel keeps spin change one and equal intrinsic parities but assigns nonzero lepton orbital momentum, showing why those nuclear data do not manufacture allowedness or the classification; <code>spin_change_and_nuclear_parity_do_not_supply_allowed_gamow_teller_classification</code> blocks that shortcut. A separate allowed witness keeps equal intrinsic parities with unequal reflected beta rates, so the nuclear classification does not answer the weak-law question: <code>unchanged_nuclear_state_parity_does_not_imply_weak_law_parity</code> blocks that jump.</p>
+
+        <div class="equation-card" id="eq-parity-kinematics"><div class="equation-label">Reflection kinematics</div><div class="equation">P: S → S &nbsp; (axial spin), &nbsp;&nbsp; p<sub>e</sub> → −p<sub>e</sub> &nbsp; (polar momentum)<br>θ(S,p<sub>e</sub>) ↔ π − θ(S,p<sub>e</sub>)</div><div class="equation-note">Equation 1. Parallel and antiparallel spin–momentum configurations are the physical reflection pair encoded by the test.</div></div>
+
+        <p>The selected-test theorem therefore establishes an apparatus-qualified, physically classified parity test—not merely a decay label.</p>
+      </section>
+
+      <section id="calibration">
+        <div class="section-head"><span class="section-number">03</span><h2>Gamma anisotropy calibrates polarization before the beta record is interpreted</h2></div>
+        <p class="lead">Rose–Gorter preparation and demagnetization produce the selected polarized state. A performed gamma-counting run records anisotropy and indicates the calibrated polarization value. Together with the exact reference-response law, that concrete run certifies a nonvacuous reference calibration for the experimental regime.</p>
+
+        <div class="equation-card" id="eq-calibration"><div class="equation-label">Calibration relation</div><div class="equation">gamma-anisotropy record ⇒ calibrated nuclear polarization<br>any valid indication from that calibrated record fixes the same reference value</div><div class="equation-note">Equation 2. Bulk susceptibility is retained only as a secondary measure because of surface heating.</div></div>
+
+        <p><code>selected_gamma_run_realizes_nonvacuous_reference_calibration</code> packages the exact selected run with the shared calibration property, and <code>calibrated_gamma_record_indicates_selected_polarization</code> gives uniqueness to the calibrated reference. The predicate cannot be satisfied by an empty experiment. It still does not produce a beta event record: the reduced witness keeps positive unequal gamma counts and positive inferred polarization while beta exposure and beta counts vanish. <code>gamma_calibration_does_not_supply_a_beta_measurement</code> keeps the two measurements logically separate.</p>
+      </section>
+
+      <section id="observation">
+        <div class="section-head"><span class="section-number">04</span><h2>The beta run establishes a large, time-correlated, signed asymmetry</h2></div>
+        <p class="lead">The beta procedure produces its own record and assigns it the selected large-asymmetry value. Parallel and antiparallel angular configurations receive different count rates, with the antiparallel rate favored.</p>
+
+        <div class="equation-card" id="eq-asymmetry"><div class="equation-label">Directional result</div><div class="equation">W(S ∥ p<sub>e</sub>) = R<sub>∥</sub>, &nbsp; W(S anti-∥ p<sub>e</sub>) = R<sub>anti</sub><br>R<sub>∥</sub> ≠ R<sub>anti</sub>, &nbsp; R<sub>anti</sub> favored, &nbsp; alpha &lt; 0</div><div class="equation-note">Equation 3. The encoded sign statement is that electrons are preferentially emitted opposite to the nuclear spin.</div></div>
+
+        <div class="equation-card" id="eq-time-correlation"><div class="equation-label">Temporal and warm-state checks</div><div class="equation">beta asymmetry disappears with gamma anisotropy<br>warm beta counting rate is independent of upward versus downward field</div><div class="equation-note">Equation 4. The asymmetry tracks the calibrated polarization rather than the field direction by itself.</div></div>
+      </section>
+
+      <section id="controls">
+        <div class="section-head"><span class="section-number">05</span><h2>Three controls exclude three selected artifact mechanisms</h2></div>
+        <p class="lead">The formalization does not let one successful reversal stand in for every systematic check.</p>
+
+        <table><caption class="table-caption">Control-to-exclusion map</caption><thead><tr><th>Observation</th><th>Selected exclusion</th><th>Logical limit</th></tr></thead><tbody>
+          <tr><td>Asymmetry sign unchanged when the demagnetization field is reversed</td><td>Remanent sample magnetization</td><td>Field reversal alone does not exclude transverse-field or internal-path effects.</td></tr>
+          <tr><td>No large asymmetry in an unpolarized disk specimen</td><td>Transverse magnetic-field distortion</td><td>Requires the specimen’s unpolarized status.</td></tr>
+          <tr><td>No large asymmetry in an unpolarized rubbed-salt specimen</td><td>Internal electron-path effect</td><td>Addresses a different instrumental mechanism.</td></tr>
+        </tbody></table>
+
+        <p>The countermodel <code>field_reversal_excludes_remanence_but_not_every_magnetic_artifact</code> keeps a nonzero reversal-consistent asymmetry and zero remanence while transverse-field and internal-path contributions remain nonzero. It is the formal reason the latter controls cannot be omitted.</p>
+      </section>
+
+      <section id="parity">
+        <div class="section-head"><span class="section-number">06</span><h2>The controlled angular inequality falsifies the parity-conserving prediction</h2></div>
+        <p class="lead">For a physical space reflection under which the weak law is invariant, the parity-conservation calculation predicts an invariant beta angular distribution.</p>
+        <p><code>bounded_records_and_selected_controls_establish_beta_decay_parity_violation</code> carries the bounded records through the complete selected parity route. Its producer, <code>bounded_observation_reconstructs_the_beta_calculation</code>, constructs the earlier beta observation calculation using the inferred physical inequality. Gamma calibration, temporal and directional reports, all three selected artifact exclusions, the physical prediction and the decay interpretation remain explicit inputs. Neither established beta asymmetry nor established artifact controls are assumed at this endpoint.</p>
+        <p>A further fidelity boundary retains a separated record alongside an unrelated symmetric angular law. The mean-rate bindings fail in that model: a record does not calibrate its own physical interpretation. These sufficient bounded-error conditions do not reconstruct the historical counting-statistics analysis.</p>
+
+        <p><code>bounded_figure_two_records_refute_angular_invariance</code> provides a separate quantitative route to the required mean-rate distinction. Each calibrated recorded rate is represented as a physical mean plus an error. If the absolute recorded difference exceeds the sum of explicit error bounds, the compatible physical means cannot agree. The theorem identifies those means with the selected angular observable and uses the physical reflection from the experiment setup; it does not assume the desired rate inequality.</p>
+        <p>The shared <code>RateRecordInference</code> implementation uses the philosophy layer's inhabited record-constraint semantics. A reflection-symmetric finite sampling law can yield an asymmetric record, and a separated record can exclude zero mean contrast without identifying its exact value. The bounds are hypotheses about actual errors, not guaranteed coverage inferred from the graph. Detector corrections, artifact exclusions and the law-level interpretation remain separate.</p>
+
+        <div class="equation-card" id="eq-parity-prediction"><div class="equation-label">Parity-conserving prediction</div><div class="equation">P physical ∧ weak law invariant under P<br>⇒ W(θ) = W(π − θ)</div><div class="equation-note">Equation 5. In the selected configurations this predicts equality of the parallel and antiparallel rates.</div></div>
+
+        <div class="equation-card" id="eq-parity-falsification"><div class="equation-label">Controlled falsification</div><div class="equation">R<sub>∥</sub> ≠ R<sub>anti</sub> ∧ selected artifacts excluded<br>⇒ angular distribution not P-invariant<br>⇒ weak decay law explicitly P-broken<br>⇒ cobalt-60 beta decay violates parity</div><div class="equation-note">Equation 6. The last implication uses the supplied physical interpretation calculation; the source-map audit retains both the physical-principle and interpretive bridges.</div></div>
+
+        <p>The evidence model then proves that the beta record supports the parity-violating hypothesis, fails to support the parity-conserving hypothesis, and explicitly rules the latter out. A raw directional inequality under a merely descriptive or nonphysical transformation would not suffice; <code>directional_asymmetry_without_physical_classification_does_not_break_law</code> demonstrates that boundary.</p>
+
+        <p>The paper-local theorem <code>established_parity_result_realizes_controlled_experimental_detection</code> also realizes the neutral experimental-inference paradigm: gamma calibration, the separate beta record, all three witnessed controls, the explicit reflection interpretation, and the final parity-violation predicate remain distinct. Its alternative family is exactly the three named artifact classes, not every conceivable experimental error.</p>
+
+        <p>The shared adapter begins earlier. <code>controlled_symmetry_falsification_model_retains_wu_semantics</code> fixes the cobalt model, and <code>wu_inputs_realize_selected_controlled_symmetry_test_setup</code> fixes its pre-output physical test. <code>wu_source_inputs_make_shared_controlled_symmetry_route_applicable</code> then executes classification, gamma calibration, beta observation, all three control exclusions, the parity prediction, and the interpretation without accepting an established parity result. <code>wu_source_inputs_realize_structural_controlled_symmetry_falsification</code> ordinarily explains the controlled reflection failure from that raw route; <code>wu_source_inputs_realize_source_structural_controlled_symmetry_falsification</code> separately retains the typed cobalt derivation. The older compatibility path remains <code>wu_route_realizes_shared_controlled_symmetry_falsification</code>. Theory/world grounding and transfer remain separately represented by <code>wu_controlled_symmetry_model_inputs_establish_grounding</code>, <code>wu_route_establishes_grounded_shared_controlled_symmetry_falsification</code>, and <code>grounded_wu_falsification_transfers_every_shared_claim</code>.</p>
+      </section>
+
+      <section id="parameters">
+        <div class="section-head"><span class="section-number">07</span><h2>The coefficient extraction is useful, corrected, and deliberately rough</h2></div>
+        <p class="lead">The parameter route starts from the established beta asymmetry, applies the supplied backscattering correction, records four approximate numerical values, and separately retains the paper's printed coefficient relation as a typed proposition.</p>
+
+        <div class="equation-card" id="eq-parameters"><div class="equation-label">Encoded rough estimates and printed relation</div><div class="equation">alpha ≈ 2/5, &nbsp; v/c ≈ 3/5, &nbsp; &lt;I<sub>z</sub>&gt;/I ≈ 3/5<br>alpha = beta &lt;I<sub>z</sub>&gt;/I, &nbsp; beta ≈ 7/10</div><div class="equation-note">Equation 7. <code>PrintedAsymmetryParameterFormula</code> is the explicit real-valued equality with positive represented polarization. The directional proposition separately records alpha as negative; the 2/5, 3/5, and 7/10 values remain rough predicates, so no exact alpha value or exact rational arithmetic is inferred.</div></div>
+
+        <p><code>asymmetry_parameter_calculation_retains_printed_formula</code> projects the formula from the selected asymmetry and calculation, and the source map makes that dependency visible before constructing the parameter result. Supplementary correction experiments remain required, and exact alpha is explicitly false in the established precision scope. The theorem <code>rough_parameter_result_does_not_claim_exact_alpha</code> retains the two rough coefficient estimates together with that negation. The reduced witnesses keep positive corrected inputs that fail alpha = beta times polarization and an open interval around 2/5; <code>named_asymmetry_parameter_relation_does_not_supply_printed_formula</code> and <code>rough_coefficient_estimate_does_not_supply_exact_determination</code> separately block name-only equations and false precision.</p>
+      </section>
+
+      <section id="discrete">
+        <div class="section-head"><span class="section-number">08</span><h2>Charge conjugation is conditional on imported comparisons; time reversal remains open</h2></div>
+        <p class="lead">From the parity result, a supplied coupling calculation gives opposite signs for the parity-conserving and parity-nonconserving tensor couplings. The charge-conjugation step additionally imports the helium-6 recoil constraint and the Lee–Oehme–Yang coefficient comparison.</p>
+
+        <div class="equation-card" id="eq-discrete"><div class="equation-label">Qualified discrete-symmetry scope</div><div class="equation">P violation + opposite tensor signs + imported helium-6/LOY inputs<br>⇒ C violation<br><br>momentum dependence can test T ∧ T study deferred<br>⇒ T not established</div><div class="equation-note">Equation 8. Rigorous follow-up checks are initiated but not completed.</div></div>
+
+        <p>The status theorem records the charge result together with its imported premises and the two open obligations. Parity violation alone decides neither charge conjugation nor time reversal, as proved by <code>parity_violation_alone_decides_neither_charge_conjugation_nor_time_reversal</code>.</p>
+      </section>
+
+      <section id="complete">
+        <div class="section-head"><span class="section-number">09</span><h2>The complete result is a conjunction of established, approximate, imported, and open components</h2></div>
+        <p class="lead">The final paper theorem assembles seven established route outputs: test selection, polarization calibration, beta asymmetry, artifact controls, parity violation, parameter estimate, and discrete-symmetry scope.</p>
+
+        <div class="equation-card" id="eq-complete"><div class="equation-label">Complete assessment</div><div class="equation">established: calibrated controlled P violation<br>approximate: alpha and beta estimates; exact alpha open<br>imported/conditional: C violation<br>open: T decision and completed follow-up controls</div><div class="equation-note">Equation 9. The theorem <code>complete_result_retains_established_parity_and_open_obligations</code> projects the established parity result and all three explicit negations together.</div></div>
+
+        <p>Established parity can coexist with incomplete follow-up controls; <code>established_parity_can_coexist_with_incomplete_followup_controls</code> prevents “some work remains” from being misread as “the parity result is unestablished,” or vice versa.</p>
+      </section>
+
+      <section id="grounding">
+        <div class="section-head"><span class="section-number">10</span><h2>The model-level assessment transfers only after theory–world grounding</h2></div>
+        <p class="lead">The complete result realizes twelve explicit model claims, from selected decay and calibration through rough coefficients, charge conjugation, and open follow-up status.</p>
+
+        <div class="equation-card" id="eq-model-claims"><div class="equation-label">Twelve model claims</div><div class="equation">selected test · calibration · beta asymmetry · artifact exclusions · P violation<br>rough alpha · rough beta · exact alpha open · opposite tensor signs · C violation<br>T open · follow-up controls open</div><div class="equation-note">Equation 10. These are the exhaustive cases of <code>WuClaim</code>.</div></div>
+
+        <p>The grounding proposition additionally requires that the oriented cobalt experiment is a model of weak beta decay, represents the selected cobalt-60 world, transfers model conclusions to the theory, and is sound in that world.</p>
+
+        <div class="equation-card" id="eq-grounding"><div class="equation-label">Grounded transfer</div><div class="equation">complete model result + theory/model/world grounding<br>⇒ every Wu claim is theory-entailment ∧ true in the selected decay world</div><div class="equation-note">Equation 11. <code>model_level_experimental_conclusion_does_not_transfer_without_grounding</code> supplies the countermodel when representation and transfer fail.</div></div>
+      </section>
+
+      <section id="symmetry-role-scope">
+        <h2>Symmetry Role Scope</h2>
+        <p>The reflection adapter retains the physical map, admissible configurations, and measured directional values.</p>
+        <p>Parity falsification requires its controlled prediction and interpretation inputs, not vacuum selection or a variational conservation claim.</p>
+        <p class="source-anchor"><code>wu_source_inputs_make_shared_controlled_symmetry_route_applicable</code></p>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Linked terms in the article return here for their paper-local meaning.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-test" data-concept-definition><h3>Selected directional test</h3><p>The allowed cobalt-60 beta decay, cryogenic apparatus, Gamow–Teller classification, and physical axial-spin/polar-momentum reflection pair.</p><span class="source-anchor"><code>EstablishedExperimentAndDecaySetup</code></span></article>
+          <article class="concept-entry" id="concept-calibration" data-concept-definition><h3>Gamma polarization calibration</h3><p>The preparation and gamma-anisotropy record that fixes the selected nuclear-polarization reference value.</p><span class="source-anchor"><code>EstablishedPolarizationCalibration</code></span></article>
+          <article class="concept-entry" id="concept-asymmetry" data-concept-definition><h3>Established beta asymmetry</h3><p>The separate beta record, unequal angular rates, temporal correlation with gamma anisotropy, warm-field independence, and negative directional sign.</p><span class="source-anchor"><code>EstablishedBetaAsymmetry</code></span></article>
+          <article class="concept-entry" id="concept-controls" data-concept-definition><h3>Selected artifact controls</h3><p>Field reversal plus two unpolarized specimens, mapped to three distinct excluded mechanisms.</p><span class="source-anchor"><code>EstablishedArtifactControls</code></span></article>
+          <article class="concept-entry" id="concept-parity" data-concept-definition><h3>Established parity violation</h3><p>Controlled observable noninvariance, explicit breaking of the selected weak law, and local violation in cobalt-60 beta decay.</p><span class="source-anchor"><code>EstablishedParityViolation</code></span></article>
+          <article class="concept-entry" id="concept-evidence" data-concept-definition><h3>Hypothesis discrimination</h3><p>The beta record supports the violating model and rules out the conserving model in the selected regime.</p><span class="source-anchor"><code>toModelExclusionContext</code></span></article>
+          <article class="concept-entry" id="concept-parameters" data-concept-definition><h3>Rough parameter estimate</h3><p>Backscattering-corrected approximate alpha, velocity, polarization, and beta values, plus the typed alpha = beta &lt;I<sub>z</sub>&gt;/I relation, with exact alpha explicitly open.</p><span class="source-anchor"><code>EstablishedParameterEstimate</code> · <code>PrintedAsymmetryParameterFormula</code></span></article>
+          <article class="concept-entry" id="concept-charge" data-concept-definition><h3>Conditional charge-conjugation result</h3><p>The parity and tensor-sign result combined with imported helium-6 and coefficient-comparison inputs.</p><span class="source-anchor"><code>ImportedChargeConjugationInputs</code></span></article>
+          <article class="concept-entry" id="concept-open" data-concept-definition><h3>Open experimental scope</h3><p>Momentum-dependent time-reversal testing, deferred T study, and initiated but incomplete rigorous checks.</p><span class="source-anchor"><code>OpenExperimentalScope</code></span></article>
+          <article class="concept-entry" id="concept-complete" data-concept-definition><h3>Complete paper result</h3><p>The conjunction of all seven route outputs, preserving evidence, approximation, imported-input, and open-obligation status.</p><span class="source-anchor"><code>CompletePaperResult</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory–world grounding</h3><p>The model-of, representation, transfer, and world-soundness conditions needed to interpret the experiment physically.</p><span class="source-anchor"><code>TheoryModelGrounding</code></span></article>
+          <article class="concept-entry" id="concept-claims" data-concept-definition><h3>Exhaustive model claims</h3><p>The twelve conclusions realized by the complete result and transferred after grounding.</p><span class="source-anchor"><code>AllModelClaims</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route, claim, step, theorem, and status inventory</h2></div>
+        <p>The source map declares eight routes, twenty-three claims, and twenty-three sourced steps. Coverage gives every atom paper-local semantics, certifies every route from its explicit dependencies, and proves exhaustive realization.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Dependency and output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td><code>selectedDecayAndTest</code></td><td>Independent → selected test</td><td><code>decaySelectionAndDirectionalTest</code></td></tr>
+          <tr><td><code>polarizationCalibration</code></td><td>Selected test → calibrated polarization</td><td><code>gammaAnisotropyPolarizationCalibration</code></td></tr>
+          <tr><td><code>betaAsymmetryObservation</code></td><td>Calibration → beta asymmetry</td><td><code>timeCorrelatedBetaAsymmetry</code></td></tr>
+          <tr><td><code>artifactControls</code></td><td>Beta asymmetry → selected exclusions</td><td><code>reversalAndUnpolarizedSpecimenControls</code></td></tr>
+          <tr><td><code>parityViolation</code></td><td>Test + asymmetry + controls → P violation</td><td><code>controlledAngularAsymmetryParityFalsification</code></td></tr>
+          <tr><td><code>roughParameterEstimate</code></td><td>Beta asymmetry → rough values and precision scope</td><td><code>roughCorrectedCoefficientEstimate</code></td></tr>
+          <tr><td><code>discreteSymmetryScope</code></td><td>P violation → conditional C result and open scope</td><td><code>conditionalChargeAndOpenTimeReversal</code></td></tr>
+          <tr><td><code>completeAssessment</code></td><td>All seven routes → complete result</td><td><code>completeExperimentalAssessment</code></td></tr>
+        </tbody></table>
+
+        <h3>All twenty-three claim ids, semantic atoms, and sourced steps</h3>
+        <table><thead><tr><th>Route</th><th>Claim id → semantic atom</th><th>Sourced steps</th></tr></thead><tbody>
+          <tr><td>Selected test</td><td><code>experimentSetup</code> → <code>experimentAndDecaySetup</code>; <code>decayClassification</code> → <code>decayClassificationCalculation</code>; <code>selectedTest</code> → <code>establishedExperimentAndDecaySetup</code></td><td><code>stateExperimentSetup</code>, <code>supplyDecayClassification</code>, <code>deriveSelectedTest</code></td></tr>
+          <tr><td>Calibration</td><td><code>calibrationCalculation</code> → <code>gammaPolarizationCalibrationCalculation</code>; <code>calibratedPolarization</code> → <code>establishedPolarizationCalibration</code></td><td><code>supplyPolarizationCalibration</code>, <code>deriveCalibratedPolarization</code></td></tr>
+          <tr><td>Observation</td><td><code>asymmetryCalculation</code> → <code>betaAsymmetryObservationCalculation</code>; <code>betaAsymmetry</code> → <code>establishedBetaAsymmetry</code></td><td><code>supplyBetaObservation</code>, <code>deriveBetaAsymmetry</code></td></tr>
+          <tr><td>Controls</td><td><code>controlCalculation</code> → <code>controlObservationCalculation</code>; <code>artifactCalculation</code> → <code>artifactExclusionCalculation</code>; <code>artifactControls</code> → <code>establishedArtifactControls</code></td><td><code>supplyControlObservations</code>, <code>supplyArtifactExclusion</code>, <code>deriveArtifactControls</code></td></tr>
+          <tr><td>Parity</td><td><code>parityPrediction</code> → <code>parityConservationPredictionCalculation</code>; <code>parityInterpretation</code> → <code>parityViolationInterpretationCalculation</code>; <code>parityViolation</code> → <code>establishedParityViolation</code></td><td><code>supplyParityPrediction</code>, <code>supplyParityInterpretation</code>, <code>deriveParityViolation</code></td></tr>
+          <tr><td>Parameters</td><td><code>parameterCalculation</code> → <code>asymmetryParameterCalculation</code>; <code>parameterFormula</code> → <code>printedAsymmetryParameterFormula</code>; <code>precisionScope</code> → <code>parameterPrecisionAssessment</code>; <code>parameterEstimate</code> → <code>establishedParameterEstimate</code></td><td><code>supplyParameterCalculation</code>, <code>retainParameterFormula</code>, <code>retainPrecisionScope</code>, <code>deriveParameterEstimate</code></td></tr>
+          <tr><td>Discrete scope</td><td><code>couplingCalculation</code> → <code>tensorCouplingSignCalculation</code>; <code>chargeInputs</code> → <code>importedChargeConjugationInputs</code>; <code>chargeCalculation</code> → <code>chargeConjugationCalculation</code>; <code>openExperimentalScope</code> → <code>experimentalScopeAssessment</code>; <code>discreteSymmetryScope</code> → <code>establishedDiscreteSymmetryScope</code></td><td><code>supplyCouplingCalculation</code>, <code>stateImportedChargeInputs</code>, <code>supplyChargeCalculation</code>, <code>retainOpenExperimentalScope</code>, <code>deriveDiscreteSymmetryScope</code></td></tr>
+          <tr><td>Complete</td><td><code>completeResult</code> → <code>completePaperResult</code></td><td><code>assembleCompleteResult</code></td></tr>
+        </tbody></table>
+
+        <h3>Primary theorem inventory</h3>
+        <p>Selection, calibration, observation, and controls are <code>selected_decay_and_test_setup_are_established</code>, <code>established_test_retains_allowed_gamow_teller_classification</code>, <code>selected_gamma_run_realizes_nonvacuous_reference_calibration</code>, <code>gamma_anisotropy_calibrates_selected_nuclear_polarization</code>, <code>calibrated_gamma_record_indicates_selected_polarization</code>, <code>beta_record_establishes_time_correlated_directional_asymmetry</code>, <code>reversal_and_unpolarized_specimens_exclude_selected_artifacts</code>, and <code>established_beta_asymmetry_retains_experiment_setup</code>.</p>
+
+        <p>Parity and evidence are <code>observed_angular_asymmetry_negates_parity_invariant_distribution</code>, <code>controlled_asymmetry_establishes_beta_decay_parity_violation</code>, <code>parity_result_discriminates_conserving_and_violating_hypotheses</code>, <code>established_parity_result_realizes_controlled_experimental_detection</code>, and <code>established_parity_result_realizes_controlled_symmetry_falsification</code>. Parameter and discrete-symmetry results are <code>asymmetry_parameter_calculation_retains_printed_formula</code>, <code>rough_alpha_and_beta_estimates_retain_missing_exact_evaluation</code>, <code>rough_parameter_result_does_not_claim_exact_alpha</code>, <code>imported_comparison_establishes_charge_conjugation_but_not_time_reversal</code>, <code>parity_violation_is_established_while_precision_remains_open</code>, and <code>charge_conjugation_is_conditional_and_time_reversal_remains_open</code>.</p>
+
+        <p>Complete assessment and grounding are <code>paper_routes_establish_controlled_parity_violation_with_open_scope</code>, <code>complete_result_retains_established_parity_and_open_obligations</code>, <code>complete_result_realizes_every_model_claim</code>, <code>complete_result_and_grounding_establish_grounded_assessment</code>, and <code>grounded_assessment_transfers_every_claim_to_theory_and_world</code>.</p>
+
+        <p>Selected earlier counterexamples include <code>unchanged_nuclear_state_parity_does_not_imply_weak_law_parity</code>, <code>spin_change_and_nuclear_parity_do_not_supply_allowed_gamow_teller_classification</code>, <code>directional_asymmetry_without_physical_classification_does_not_break_law</code>, <code>gamma_calibration_does_not_supply_a_beta_measurement</code>, <code>field_reversal_excludes_remanence_but_not_every_magnetic_artifact</code>, <code>named_asymmetry_parameter_relation_does_not_supply_printed_formula</code>, <code>rough_coefficient_estimate_does_not_supply_exact_determination</code>, <code>parity_violation_alone_decides_neither_charge_conjugation_nor_time_reversal</code>, <code>established_parity_can_coexist_with_incomplete_followup_controls</code>, and <code>model_level_experimental_conclusion_does_not_transfer_without_grounding</code>.</p>
+
+        <h3>All twelve theory–model claims</h3>
+        <p><code>selectedDecayAndTest</code>, <code>polarizationCalibrated</code>, <code>betaAsymmetryObserved</code>, <code>selectedArtifactsExcluded</code>, <code>parityViolated</code>, <code>alphaRoughlyBounded</code>, <code>betaRoughlyBounded</code>, <code>exactAlphaOpen</code>, <code>tensorCouplingSignsOpposite</code>, <code>chargeConjugationViolated</code>, <code>timeReversalOpen</code>, and <code>followupControlsOpen</code>.</p>
+
+        <h3>Source-map status and route-coverage inventory</h3>
+        <p>Source-map audits are <code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>local_experiment_setup_is_independent_hypothesis</code>, <code>experimental_contracts_are_independent_hypotheses</code>, <code>parameter_and_discrete_scope_inputs_are_independent_hypotheses</code>, <code>printed_parameter_formula_step_applies_exact_calculation_inputs</code>, <code>source_contracts_are_independent_hypotheses</code>, <code>established_results_consume_selected_inputs_and_contracts</code>, <code>parity_route_consumes_controls_without_repeating_embedded_evidence</code>, <code>dependent_routes_consume_certified_predecessor_outputs</code>, <code>parameter_result_retains_printed_formula_step</code>, <code>complete_result_depends_on_every_scoped_branch</code>, <code>parity_result_retains_physical_and_interpretive_bridges</code>, <code>parameter_result_retains_approximation_and_open_precision</code>, <code>discrete_result_retains_imported_input_and_open_scope</code>, and <code>complete_result_retains_evidence_approximation_import_and_open_scope</code>.</p>
+
+        <p>Semantic coverage consists of <code>every_source_claim_has_semantics</code>, <code>selected_decay_and_test_route_is_semantically_realized</code>, <code>polarization_calibration_route_is_semantically_realized</code>, <code>beta_asymmetry_observation_route_is_semantically_realized</code>, <code>artifact_controls_route_is_semantically_realized</code>, <code>parity_violation_route_is_semantically_realized</code>, <code>rough_parameter_estimate_route_is_semantically_realized</code>, <code>discrete_symmetry_scope_route_is_semantically_realized</code>, <code>complete_assessment_route_is_semantically_realized</code>, <code>all_routes_are_semantically_realizable</code>, and <code>route_semantic_realization_is_exhaustive</code>.</p>
+
+        <h3>Lean-encoded bibliographic record</h3><p>C. S. Wu, E. Ambler, R. W. Hayward, D. D. Hoppes, and R. P. Hudson, <em>Experimental Test of Parity Conservation in Beta Decay</em>, <em>Physical Review</em> 105 (1957), 1413–1415.</p>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (60)</h3><p class="identifier-run"><code>cold_gamma_anisotropy_requires_unequal_directional_count_rates</code>, <code>field_reversal_branches_distinguish_cold_beta_count_rates</code>, <code>positive_gamma_signal_does_not_supply_figure_two_quotient</code>, <code>cold_field_asymmetry_does_not_supply_warm_rate_convergence</code>, <code>polarized_field_figures_do_not_supply_null_control_specimens</code>, <code>selected_decay_and_test_setup_are_established</code>, <code>established_test_retains_allowed_gamow_teller_classification</code>, <code>polarization_calibration_retains_figure_two_gamma_quotient</code>, <code>selected_gamma_run_realizes_nonvacuous_reference_calibration</code>, <code>gamma_anisotropy_calibrates_selected_nuclear_polarization</code>, <code>calibrated_gamma_record_indicates_selected_polarization</code>, <code>bounded_observation_reconstructs_the_beta_calculation</code>, <code>beta_asymmetry_retains_figure_two_field_reversal</code>, <code>beta_record_establishes_time_correlated_directional_asymmetry</code>, <code>artifact_observations_retain_both_null_control_readouts</code>, <code>reversal_and_unpolarized_specimens_exclude_selected_artifacts</code>, <code>established_beta_asymmetry_retains_experiment_setup</code>, <code>bounded_figure_two_records_refute_angular_invariance</code>, <code>observed_angular_asymmetry_negates_parity_invariant_distribution</code>, <code>controlled_asymmetry_establishes_beta_decay_parity_violation</code>, <code>bounded_records_and_selected_controls_establish_beta_decay_parity_violation</code>, <code>parity_result_discriminates_conserving_and_violating_hypotheses</code>, <code>established_parity_result_realizes_controlled_experimental_detection</code>, <code>established_parity_result_realizes_controlled_symmetry_falsification</code>, <code>controlled_symmetry_falsification_model_retains_wu_semantics</code>, <code>wu_inputs_realize_selected_controlled_symmetry_test_setup</code>, <code>wu_source_inputs_make_shared_controlled_symmetry_route_applicable</code>, <code>wu_source_inputs_realize_structural_controlled_symmetry_falsification</code>, <code>wu_source_inputs_realize_source_structural_controlled_symmetry_falsification</code>, <code>wu_route_realizes_shared_controlled_symmetry_falsification</code>, <code>wu_route_exhibits_nonvacuous_controlled_symmetry_falsification</code>, <code>wu_controlled_symmetry_model_inputs_establish_grounding</code>, <code>wu_route_establishes_grounded_shared_controlled_symmetry_falsification</code>, <code>grounded_wu_falsification_transfers_every_shared_claim</code>, <code>negative_alpha_and_positive_polarization_force_negative_signed_beta</code>, <code>signed_coefficients_cannot_equal_positive_reported_magnitudes</code>, <code>asymmetry_parameter_calculation_retains_printed_formula</code>, <code>rough_alpha_and_beta_estimates_retain_missing_exact_evaluation</code>, <code>rough_parameter_result_does_not_claim_exact_alpha</code>, <code>tensor_coupling_calculation_derives_opposite_real_signs</code>, <code>imported_comparison_establishes_charge_conjugation_but_not_time_reversal</code>, <code>parity_violation_is_established_while_precision_remains_open</code>, <code>charge_conjugation_is_conditional_and_time_reversal_remains_open</code>, <code>paper_routes_establish_controlled_parity_violation_with_open_scope</code>, <code>complete_result_retains_established_parity_and_open_obligations</code>, <code>complete_result_realizes_every_model_claim</code>, <code>complete_result_and_grounding_establish_grounded_assessment</code>, <code>grounded_assessment_transfers_every_claim_to_theory_and_world</code>, <code>unchanged_nuclear_state_parity_does_not_imply_weak_law_parity</code>, <code>spin_change_and_nuclear_parity_do_not_supply_allowed_gamow_teller_classification</code>, <code>directional_asymmetry_without_physical_classification_does_not_break_law</code>, <code>gamma_calibration_does_not_supply_a_beta_measurement</code>, <code>field_reversal_excludes_remanence_but_not_every_magnetic_artifact</code>, <code>named_asymmetry_parameter_relation_does_not_supply_printed_formula</code>, <code>positive_rough_magnitudes_and_printed_formula_do_not_determine_directional_sign</code>, <code>negative_asymmetry_coefficients_do_not_supply_tensor_coupling_sign_bridge</code>, <code>rough_coefficient_estimate_does_not_supply_exact_determination</code>, <code>parity_violation_alone_decides_neither_charge_conjugation_nor_time_reversal</code>, <code>established_parity_can_coexist_with_incomplete_followup_controls</code>, <code>model_level_experimental_conclusion_does_not_transfer_without_grounding</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (11)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>selected_decay_and_test_route_is_semantically_realized</code>, <code>polarization_calibration_route_is_semantically_realized</code>, <code>beta_asymmetry_observation_route_is_semantically_realized</code>, <code>artifact_controls_route_is_semantically_realized</code>, <code>parity_violation_route_is_semantically_realized</code>, <code>rough_parameter_estimate_route_is_semantically_realized</code>, <code>discrete_symmetry_scope_route_is_semantically_realized</code>, <code>complete_assessment_route_is_semantically_realized</code>, <code>all_routes_are_semantically_realizable</code>, <code>route_semantic_realization_is_exhaustive</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (19)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>local_experiment_setup_is_independent_hypothesis</code>, <code>experimental_contracts_are_independent_hypotheses</code>, <code>parameter_and_discrete_scope_inputs_are_independent_hypotheses</code>, <code>printed_parameter_formula_step_applies_exact_calculation_inputs</code>, <code>source_contracts_are_independent_hypotheses</code>, <code>established_results_consume_selected_inputs_and_contracts</code>, <code>parity_violation_retains_figure_two_and_null_control_evidence</code>, <code>parity_route_consumes_controls_without_repeating_embedded_evidence</code>, <code>dependent_routes_consume_certified_predecessor_outputs</code>, <code>parameter_result_retains_printed_formula_step</code>, <code>complete_result_depends_on_every_scoped_branch</code>, <code>parity_result_retains_physical_and_interpretive_bridges</code>, <code>parameter_result_retains_approximation_and_open_precision</code>, <code>discrete_result_retains_imported_input_and_open_scope</code>, <code>complete_result_retains_evidence_approximation_import_and_open_scope</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (27)</h3><p class="identifier-run"><code>experimentAndDecaySetup</code>, <code>decayClassificationCalculation</code>, <code>establishedExperimentAndDecaySetup</code>, <code>gammaPolarizationCalibrationCalculation</code>, <code>establishedPolarizationCalibration</code>, <code>printedGammaFigureAnisotropy</code>, <code>betaAsymmetryObservationCalculation</code>, <code>establishedBetaAsymmetry</code>, <code>printedBetaFieldReversalFigure</code>, <code>controlObservationCalculation</code>, <code>nullUnpolarizedControlReadouts</code>, <code>artifactExclusionCalculation</code>, <code>establishedArtifactControls</code>, <code>parityConservationPredictionCalculation</code>, <code>parityViolationInterpretationCalculation</code>, <code>establishedParityViolation</code>, <code>asymmetryParameterCalculation</code>, <code>printedAsymmetryParameterFormula</code>, <code>signedAsymmetryCoefficientResult</code>, <code>parameterPrecisionAssessment</code>, <code>establishedParameterEstimate</code>, <code>tensorCouplingSignCalculation</code>, <code>importedChargeConjugationInputs</code>, <code>chargeConjugationCalculation</code>, <code>experimentalScopeAssessment</code>, <code>establishedDiscreteSymmetryScope</code>, <code>completePaperResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (27)</h3><p class="identifier-run"><code>experimentSetup</code>, <code>decayClassification</code>, <code>selectedTest</code>, <code>calibrationCalculation</code>, <code>calibratedPolarization</code>, <code>gammaFigureFormula</code>, <code>asymmetryCalculation</code>, <code>betaAsymmetry</code>, <code>betaFigureFormula</code>, <code>controlCalculation</code>, <code>nullControlFormula</code>, <code>artifactCalculation</code>, <code>artifactControls</code>, <code>parityPrediction</code>, <code>parityInterpretation</code>, <code>parityViolation</code>, <code>parameterCalculation</code>, <code>parameterFormula</code>, <code>signedCoefficientInference</code>, <code>precisionScope</code>, <code>parameterEstimate</code>, <code>couplingCalculation</code>, <code>chargeInputs</code>, <code>chargeCalculation</code>, <code>openExperimentalScope</code>, <code>discreteSymmetryScope</code>, <code>completeResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (27)</h3><p class="identifier-run"><code>stateExperimentSetup</code>, <code>supplyDecayClassification</code>, <code>deriveSelectedTest</code>, <code>supplyPolarizationCalibration</code>, <code>deriveCalibratedPolarization</code>, <code>retainGammaFigureFormula</code>, <code>supplyBetaObservation</code>, <code>deriveBetaAsymmetry</code>, <code>retainBetaFigureFormula</code>, <code>supplyControlObservations</code>, <code>retainNullControlFormula</code>, <code>supplyArtifactExclusion</code>, <code>deriveArtifactControls</code>, <code>supplyParityPrediction</code>, <code>supplyParityInterpretation</code>, <code>deriveParityViolation</code>, <code>supplyParameterCalculation</code>, <code>retainParameterFormula</code>, <code>deriveSignedCoefficientInference</code>, <code>retainPrecisionScope</code>, <code>deriveParameterEstimate</code>, <code>supplyCouplingCalculation</code>, <code>stateImportedChargeInputs</code>, <code>supplyChargeCalculation</code>, <code>retainOpenExperimentalScope</code>, <code>deriveDiscreteSymmetryScope</code>, <code>assembleCompleteResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (8)</h3><p class="identifier-run"><code>selectedDecayAndTest</code>, <code>polarizationCalibration</code>, <code>betaAsymmetryObservation</code>, <code>artifactControls</code>, <code>parityViolation</code>, <code>roughParameterEstimate</code>, <code>discreteSymmetryScope</code>, <code>completeAssessment</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (8)</h3><p class="identifier-run"><code>decaySelectionAndDirectionalTest</code>, <code>gammaAnisotropyPolarizationCalibration</code>, <code>timeCorrelatedBetaAsymmetry</code>, <code>reversalAndUnpolarizedSpecimenControls</code>, <code>controlledAngularAsymmetryParityFalsification</code>, <code>roughCorrectedCoefficientEstimate</code>, <code>conditionalChargeAndOpenTimeReversal</code>, <code>completeExperimentalAssessment</code></p></div>
+      </section>
+    </section>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="selectedDecayAndTest">
+        <h3 data-route-field="identifier"><code>selectedDecayAndTest</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>decaySelectionAndDirectionalTest</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateExperimentSetup</code>, <code>supplyDecayClassification</code>, <code>deriveSelectedTest</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>selectedTest</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="polarizationCalibration">
+        <h3 data-route-field="identifier"><code>polarizationCalibration</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>gammaAnisotropyPolarizationCalibration</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>selectedDecayAndTest</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyPolarizationCalibration</code>, <code>deriveCalibratedPolarization</code>, <code>retainGammaFigureFormula</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>calibratedPolarization</code>, <code>gammaFigureFormula</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="betaAsymmetryObservation">
+        <h3 data-route-field="identifier"><code>betaAsymmetryObservation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>timeCorrelatedBetaAsymmetry</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>polarizationCalibration</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyBetaObservation</code>, <code>deriveBetaAsymmetry</code>, <code>retainBetaFigureFormula</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>betaAsymmetry</code>, <code>betaFigureFormula</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="artifactControls">
+        <h3 data-route-field="identifier"><code>artifactControls</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>reversalAndUnpolarizedSpecimenControls</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>betaAsymmetryObservation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyControlObservations</code>, <code>retainNullControlFormula</code>, <code>supplyArtifactExclusion</code>, <code>deriveArtifactControls</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>nullControlFormula</code>, <code>artifactControls</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="parityViolation">
+        <h3 data-route-field="identifier"><code>parityViolation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>controlledAngularAsymmetryParityFalsification</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>artifactControls</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyParityPrediction</code>, <code>supplyParityInterpretation</code>, <code>deriveParityViolation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>parityViolation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="roughParameterEstimate">
+        <h3 data-route-field="identifier"><code>roughParameterEstimate</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>roughCorrectedCoefficientEstimate</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>betaAsymmetryObservation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyParameterCalculation</code>, <code>retainParameterFormula</code>, <code>deriveSignedCoefficientInference</code>, <code>retainPrecisionScope</code>, <code>deriveParameterEstimate</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>parameterEstimate</code>, <code>precisionScope</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="discreteSymmetryScope">
+        <h3 data-route-field="identifier"><code>discreteSymmetryScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conditionalChargeAndOpenTimeReversal</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>parityViolation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyCouplingCalculation</code>, <code>stateImportedChargeInputs</code>, <code>supplyChargeCalculation</code>, <code>retainOpenExperimentalScope</code>, <code>deriveDiscreteSymmetryScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>discreteSymmetryScope</code>, <code>openExperimentalScope</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeAssessment">
+        <h3 data-route-field="identifier"><code>completeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completeExperimentalAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>selectedDecayAndTest</code>, <code>polarizationCalibration</code>, <code>betaAsymmetryObservation</code>, <code>artifactControls</code>, <code>parityViolation</code>, <code>roughParameterEstimate</code>, <code>discreteSymmetryScope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into experimental-physics prose while preserving eight routes, twenty-seven claims and sourced steps, separate calibration and beta records, three control-to-artifact mappings, physical and interpretive parity bridges, a typed alpha–beta–polarization formula, rough coefficients with open precision, imported charge-conjugation inputs, open time reversal and follow-up scope, twelve grounded model claims, thirteen fidelity boundaries, and four inherited-status audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/WuEtAl1957.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/WuEtAl1957/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/WuEtAl1957/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-test","label":"Setup: selected directional test","terms":["selected directional test","selected decay and test","reflection kinematics","Gamow–Teller"]},
+      {"target":"concept-calibration","label":"Evidence: gamma calibration","terms":["gamma polarization calibration","gamma anisotropy","calibrated polarization"]},
+      {"target":"concept-asymmetry","label":"Evidence: beta asymmetry","terms":["established beta asymmetry","directional asymmetry","time-correlated beta asymmetry","negative directional sign"]},
+      {"target":"concept-controls","label":"Evidence: artifact controls","terms":["selected artifact controls","field reversal","unpolarized specimens","artifact exclusions"]},
+      {"target":"concept-parity","label":"Result: parity violation","terms":["established parity violation","parity falsification","explicit breaking","weak beta-decay law"]},
+      {"target":"concept-evidence","label":"Evidence: hypothesis discrimination","terms":["hypothesis discrimination","parity-violating hypothesis","parity-conserving hypothesis"]},
+      {"target":"concept-parameters","label":"Approximation: rough parameters","terms":["rough parameter estimate","rough coefficient estimates","exact alpha"]},
+      {"target":"concept-charge","label":"Conditional result: C violation","terms":["conditional charge-conjugation result","charge-conjugation violation","imported helium-6","Lee–Oehme–Yang"]},
+      {"target":"concept-open","label":"Open: experimental scope","terms":["open experimental scope","time reversal","follow-up controls"]},
+      {"target":"concept-complete","label":"Assessment: complete result","terms":["complete paper result","complete assessment"]},
+      {"target":"concept-grounding","label":"Framework: grounding","terms":["theory–world grounding","selected decay world","oriented cobalt experiment"]},
+      {"target":"concept-claims","label":"Framework: model claims","terms":["twelve model claims","exhaustive model claims"]},
+      {"target":"eq-parity-kinematics","label":"Equation 1: reflection kinematics","terms":["axial spin","polar momentum","parallel and antiparallel"]},
+      {"target":"eq-calibration","label":"Equation 2: calibration","terms":["reference calibration","bulk susceptibility"]},
+      {"target":"eq-asymmetry","label":"Equation 3: directional asymmetry","terms":["parallel rate","antiparallel rate","emitted opposite"]},
+      {"target":"eq-time-correlation","label":"Equation 4: time correlation","terms":["warm rate","field direction"]},
+      {"target":"eq-parity-prediction","label":"Equation 5: parity prediction","terms":["parity-conserving prediction","angular symmetry"]},
+      {"target":"eq-parity-falsification","label":"Equation 6: parity falsification","terms":["controlled angular inequality","observable noninvariance"]},
+      {"target":"eq-parameters","label":"Equation 7: rough estimates","terms":["alpha = beta P","backscattering correction","velocity ratio","polarization ratio"]},
+      {"target":"eq-discrete","label":"Equation 8: discrete symmetries","terms":["opposite tensor signs","T study deferred"]},
+      {"target":"eq-complete","label":"Equation 9: complete assessment","terms":["established parity","open obligations"]},
+      {"target":"eq-model-claims","label":"Equation 10: model claims","terms":["rough alpha","rough beta","exact alpha open"]},
+      {"target":"eq-grounding","label":"Equation 11: grounded transfer","terms":["model result","theory entailment","true in the selected"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Hamilton's 1834 general method in dynamics.">
+  <title>On a General Method in Dynamics — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 075</span></div>
+      <p class="kicker">Formal reconstruction · Characteristic action and complete motion recovery</p>
+      <h1>On a General Method in Dynamics</h1>
+      <p class="subtitle">Varying action, endpoint and parameter derivatives, reciprocal characteristic equations, conservation-limited applicability, centre-relative and ternary reconstruction, invariant multiple-system geometry, binary and Kepler motion, controlled predominant-mass perturbations, and the explicitly sketched time principal function</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> W. R. Hamilton</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.HamiltonGeneralMethod1834</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">For a dynamically possible family of motions with conserved living force and a characteristic action between variable endpoints, a supplied variation calculation establishes Hamilton’s law of varying action. It is kept distinct from stationary action, whose comparison fixes endpoints and living force, permits a geometrically admissible but dynamically impossible neighboring motion, and by itself recovers only differential equations. Varying action first yields signed endpoint readouts: positive final momentum and negative initial momentum. Only after the characteristic action is supplied with a complete parameter family do parameter derivatives select the motion and its integration constants, the energy derivative return elapsed time, and the full derivative package recover complete motion integrals. The initial and final characteristic equations branch from the signed endpoint result rather than the stronger complete-recovery conclusion; they reciprocally reproduce the equations of motion and known translation/rotation integrals. Hamilton separately limits the method: constrained systems and foreign agencies remain admissible only when consistent with conservation of living force, nonconservative cases are excluded, and application combines that law with varying action. Coordinate transformation and multiplier-handled constraints separate centre and relative dynamics while explicitly linking the relative system to the selected system. A three-point pairwise-force specialization then recovers nine intermediate and nine final full-system integrals, six intermediate and six final relative integrals, and time from the energy derivative. The next route splits centre and relative action and energy, retains constant component energies, imposes translation and rotation derivative constraints, and reduces the relative characteristic function to invariant endpoint geometry. The ternary pentagon has ten distances with one condition and nine independent quantities; the four-point heptagon has twenty-one distances with six conditions and fifteen independent quantities; a quantified premise retains the stated extension to every selected multiple system with at least three points. The binary route separately specializes the relative problem to two bodies, and the Newtonian route specializes that binary system further. Their quadratures recover centre and relative motion, planarity, the area law, orbit, time law, conic branches, Lambert time dependence, and parabolic/hyperbolic limits. The predominant-mass perturbation scheme now consumes the established multiple-system geometry together with varying action, Hamilton’s rigorous equation (O5), the approximate equation (P5), their explicit higher-order remainder, and separate first-order control. A final branch transforms the characteristic action into a time principal function whose treatment remains explicitly a sketch.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">13 routes · 37 semantic claims · 1 varying-action calculation root · signed endpoint derivatives → sibling complete recovery and characteristic-equation verification · independent conservation-limited applicability scope · relative reduction → ternary recovery → invariant multiple-system geometry · relative reduction → binary motion → Kepler specialization · varying action plus multiple-system geometry → controlled perturbation with retained O5/P5 source formula · varying action → principal function · complete synthesis of all 12 substantive routes · 8 independent fidelity boundaries · 1 shared complete-integral dynamics realization with theory/world grounding</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formalization begins with force-function dynamics, conserved living force, an action integral between initial and final configurations, and a neighboring dynamically possible motion. It separately records Hamilton’s stationary comparison: fixed endpoints, fixed living force, and a geometrically admissible but dynamically impossible neighboring motion. A deferred variation calculation then retains equation (A) as a value equality: action variation equals the final endpoint momentum-variation pairing minus the initial pairing plus elapsed time times energy variation. Stationary action remains limited to recovery of the differential equations.</p>
+        <p>Varying action first yields groups (C) and (D) as signed endpoint derivative equalities: the final configuration derivative maps to momentum with coefficient +1 and the initial derivative maps to momentum with coefficient -1. A separate complete-recovery route then adds the complete parameter-family premise, parameter derivatives that select a motion, and equation (E), whose energy derivative returns elapsed time. The characteristic-equation route is a sibling of complete recovery: it uses the signed endpoint result, substitutes into the initial and final characteristic equations, differentiates back to the dynamics, and recovers known integrals from translation and rotation invariance.</p>
+        <p>Hamilton then states an independent applicability boundary. Geometrical constraints and foreign agencies remain within the method when consistent with conservation of living force; if that law fails, the method does not apply. Applying the characteristic method requires combining the known living-force law with varying action, so the variation law alone is not promoted into universal applicability.</p>
+        <p>A separate reduction branch preserves varying action under coordinate change, handles constraints by multipliers, and separates centre and relative action. One continuation selects a general three-point pairwise-force system and separately reconstructs its full and relative motions. Translation and rotation constraints then remove absolute placement and orientation, leaving invariant endpoint geometry with explicit pentagon and heptagon distance counts and a stated extension to arbitrary selected multiple systems. A sibling continuation links the binary system to the relative problem and the Kepler system to that selected binary system before Newtonian attraction is used.</p>
+        <p>The perturbation route no longer hangs directly from varying action alone: its controlled first-order application consumes the certified multiple-system geometry route, the exact correction calculation, and a separately exposed source claim for equations (O5) and (P5). Their checked comparison retains the higher-order integral rather than silently identifying the approximate expression with the rigorous correction. The time-principal route independently preserves variation, first-order dynamics, derivative recovery, and an approximation rule, but carries an explicit open sketch qualification. The complete theorem conjoins rather than conflates all twelve substantive routes.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement, dependency, and qualifier below comes only from <code>HamiltonGeneralMethod1834.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Equations (A), (C), (D), (E), (F), (G), (O5), and (P5) are encoded as paper-local real equalities. The (F)-(G) bundle retains a selected-system point count, finite particle indices, three Cartesian derivative components, positive masses, endpoint potentials, and the shared energy constant. The (O5)-(P5) pair retains the rigorous correction with its second-part living-force term, the first-order approximation without that term, and a separately imported integral-linearity hypothesis used to expose the remainder. Their variational derivation, eliminations, quadratures, orbit calculations, and perturbation estimates remain explicit proposition-valued inputs. Their implication-valued source contracts enter independently; paired result steps recover local and inherited atoms from <code>ClaimsHold</code> before applying them. Route certificates establish predecessor availability only. No modern analytic formula absent from those Lean files has been inserted.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#variation">2 · Varying action</a><a href="#recovery">3 · Complete recovery</a><a href="#equations">4 · Characteristic equations</a><a href="#reduction">5 · Relative reduction</a><a href="#multiple-systems">6 · Multiple systems</a><a href="#binary">7 · Binary and Kepler</a><a href="#perturbation">8 · Perturbations</a><a href="#principal">9 · Principal function</a><a href="#shared">10 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The general method is a root with several tested reductions, not a binary-orbit argument generalized by rhetoric</h2></div>
+        <p class="lead dropcap">Varying action is the principal calculation root. It first yields signed endpoint derivatives; complete-integral recovery and characteristic-equation verification then branch separately from that common result. An independent scope route records where the method applies and where it does not. Relative reduction supports two continuations: ternary recovery followed by invariant multiple-system geometry, and binary motion followed by Kepler specialization. The perturbation route consumes both varying action and the multiple-system geometry result; the time principal function consumes varying action alone. The final route uses certificates for availability and recovers every substantive output from one checked premise map.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy"><strong>Varying action</strong><span>fixed-endpoint stationary comparison · distinct dynamically possible endpoint variation</span></div>
+          <div class="route-independent"><div class="route-node primary"><strong>Signed endpoint derivatives</strong><span>+ final momentum · − initial momentum</span></div><div class="route-node primary"><strong>Relative reduction</strong><span>coordinate change · constraints · selected-to-relative system link</span></div></div>
+          <div class="route-independent"><div class="route-node extension"><strong>Complete-integral recovery</strong><span>parameter family · motion selection · energy/time · complete integrals</span></div><div class="route-node extension"><strong>Characteristic equations</strong><span>reciprocal verification · motion equations · known integrals</span></div><div class="route-node extension"><strong>Ternary → invariant geometry</strong><span>9 full · 6 relative · translation/rotation constraints · pentagon/heptagon counts</span></div><div class="route-node extension"><strong>Binary → Kepler</strong><span>relative-to-binary link · binary-to-Newtonian link · conics · Lambert dependence</span></div></div>
+          <div class="route-independent"><div class="route-node warning"><strong>Conservation-limited applicability</strong><span>constrained/foreign systems admitted with conservation · nonconservative systems excluded · combine two laws</span></div></div>
+          <div class="route-independent"><div class="route-node warning"><strong>Perturbation scheme</strong><span>varying action + multiple-system geometry + retained O5/P5 formula + controlled first-order neglect</span></div><div class="route-node warning"><strong>Time principal function</strong><span>transformed dynamics + approximation rule + explicit sketch scope</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ all twelve substantive routes</div>
+          <div class="route-node primary"><strong>Complete paper result</strong><span>ordered conjunction; no specialization replaces the general route</span></div>
+          <figcaption id="route-caption">Figure 1. Direct dependencies. Complete recovery and characteristic equations both depend on signed endpoint derivatives. Ternary recovery depends on varying action and relative reduction; multiple-system geometry depends on ternary recovery. Binary motion independently depends on relative reduction, and Kepler specialization depends on binary motion. Perturbation depends on varying action and multiple-system geometry, while the principal function depends only on varying action. The conservation-limited applicability route is independent and is retained by complete synthesis rather than inferred from a calculation.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Qualification</th></tr></thead><tbody>
+          <tr><td>Dynamics setup to varying-action law</td><td><span class="status deferred">deferred calculation</span></td><td>The fixed-endpoint stationary comparison and dynamically possible endpoint variation remain distinct inputs; equation (A) retains final-minus-initial pairings and the time-energy-variation term.</td></tr>
+          <tr><td>Varying action to endpoint readouts</td><td><span class="status deferred">deferred differentiation</span></td><td>Groups (C)-(D) retain +1 final and -1 initial derivative equalities before complete recovery.</td></tr>
+          <tr><td>Complete integral to recovered motion</td><td><span class="status deferred">deferred differentiation</span></td><td>Parameter selection, equation (E)'s energy-derivative/time equality, and completeness relations remain explicit hypotheses.</td></tr>
+          <tr><td>Characteristic equations to dynamics and integrals</td><td><span class="status deferred">deferred verification</span></td><td>Substitution, differentiation, and elimination are not reproved locally.</td></tr>
+          <tr><td>Method applicability</td><td><span class="status paper-derivation">physical principle + scope boundary</span></td><td>Constrained/foreign systems require living-force consistency; nonconservative systems are excluded; application combines conservation with varying action.</td></tr>
+          <tr><td>Coordinate and binary reductions</td><td><span class="status deferred">deferred reduction/quadrature</span></td><td>Each specialization has its own validity regime and calculation.</td></tr>
+          <tr><td>Ternary characteristic reconstruction</td><td><span class="status deferred">deferred calculation</span></td><td>Pairwise-force specialization, paired equations, endpoint-integral counts, and energy/time recovery remain explicit inputs.</td></tr>
+          <tr><td>Multiple-system invariant geometry</td><td><span class="status deferred">deferred reduction</span></td><td>Centre/relative splitting, derivative constraints, distance counts, and the quantified extension are not inferred from the ternary counts alone.</td></tr>
+          <tr><td>Rigorous O5 correction to approximate P5 perturbation</td><td><span class="status approximation">controlled approximation</span></td><td>The source formula retains the second-part living-force integral as a higher-order remainder; the application consumes established multiple-system geometry, and negligibility of higher orders remains a separate input.</td></tr>
+          <tr><td>Time principal function</td><td><span class="status open">explicit sketch scope</span></td><td>The encoded dynamics are retained together with the essay’s incomplete treatment.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="variation">
+        <div class="section-head"><span class="section-number">02</span><h2>Varying action compares neighboring dynamically possible motions</h2></div>
+        <p class="lead">The general setup contains a valid described system, an actual motion between selected configurations in an elapsed time, a force function, equations of motion, conserved living force, the characteristic action integral, and a neighboring dynamically possible motion. A separate stationary-action comparison fixes the extreme configurations and living-force constant, uses a distinct geometrically admissible but dynamically impossible neighboring motion, and retains only differential-equation recovery.</p>
+
+        <div class="equation" id="eq-variation">
+          fixed endpoints + fixed living force
+          + geometrically admissible but dynamically impossible stationary variation
+          <br>
+          versus
+          <br>
+          force dynamics + conserved living force + endpoint action
+          + distinct neighboring dynamically possible motion
+          <br>
+          → δV = final endpoint momentum pairing
+          − initial endpoint momentum pairing + t δH.
+          <span class="condition">stationary action alone is recorded as recovering only the differential equations; it is not the varying-action neighbor</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Varying-action theorem</span><span class="status paper-derivation">physical setup + deferred variation</span></div><p>The theorem establishes the general dynamically possible setup, the distinct stationary comparison scope, and the calculated varying-action formula as one qualified result; a projection exposes equation (A)'s signed endpoint-energy equality.</p><span class="source-anchor"><code>dynamically_possible_endpoint_variation_establishes_varying_action</code> · <code>equation_A_retains_signed_endpoint_and_energy_variation_values</code> · printed pp. 249–253</span></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Distinct variation-scope theorem</span><span class="status paper-derivation">Lean checked</span></div><p>The completed varying-action result retains both Hamilton comparisons: the fixed-endpoint stationary scope and the dynamically possible neighboring motion used by varying action.</p><span class="source-anchor"><code>varying_action_retains_stationary_and_dynamically_possible_variations_distinct</code> · printed pp. 252–253</span></div>
+      </section>
+
+      <section id="recovery">
+        <div class="section-head"><span class="section-number">03</span><h2>Signed endpoint derivatives precede complete motion recovery</h2></div>
+        <p class="lead">The first derivative route consumes varying action alone and retains the opposite endpoint signs: final configuration differentiation gives positive final momentum, while initial configuration differentiation gives negative initial momentum. A sibling complete-recovery route then adds a premise not supplied by varying action: the characteristic action satisfies the final first-order equation and carries a complete parameter family.</p>
+
+        <div class="equation" id="eq-recovery">
+          varying action
+          <br>
+          ∂V/∂q<sub>final</sub> = +1 × final momentum,
+          <br>
+          ∂V/∂q<sub>initial</sub> = -1 × initial momentum,
+          <br>
+          complete parameter family
+          <br>
+          parameter derivatives → integration constants selecting the motion,
+          <br>
+          ∂V/∂H = elapsed time,
+          <br>
+          all together → selected motion solves the dynamics + complete motion integrals.
+          <span class="condition">complete-integral premise required</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Endpoint readouts and complete-motion recovery</span><span class="status deferred">two checked derivative routes</span></div><p>The endpoint theorem retains the positive final and negative initial momentum relations without assuming complete recovery. The stronger recovery theorem adds parameter selection, equation (E)'s time recovery, the dynamics claim, and completeness. Projection theorems keep groups (C)-(D)'s opposite derivative values and equation (E)'s energy/time equality inspectable after packaging.</p><span class="source-anchor"><code>varying_action_recovers_opposite_signed_endpoint_momenta</code> · <code>equations_C_and_D_retain_opposite_signed_derivative_values</code> · <code>endpoint_and_parameter_derivatives_recover_complete_motion</code> · <code>equation_E_retains_energy_derivative_time_value</code> · <code>characteristic_recovery_retains_opposite_endpoint_momentum_signs</code> · printed pp. 251–256</span></div>
+
+        <div class="logic-note"><h3>Readout versus complete integral</h3><p>A value-level countermodel first blocks positive final differentiation from supplying the separate negative initial relation. A paper-local countermodel then blocks the inference from signed endpoint readouts to complete motion recovery. Two shared finite countermodels separate the remaining complete-integral obligations: a first-order solution can lack a complete parameter family, and a complete parameter family can lack a first-order solution.</p></div>
+      </section>
+
+      <section id="equations">
+        <div class="section-head"><span class="section-number">04</span><h2>The initial and final characteristic equations provide reciprocal verification</h2></div>
+        <p class="lead">This route takes the signed endpoint-derivative result, not the stronger complete-recovery result, and supplies both final and initial characteristic equations. The calculation retains Hamilton's displayed endpoint energy identities with the selected system's nonempty finite particle family, positive masses, three Cartesian derivative components, endpoint potentials, and the common energy constant; it then differentiates the final equation back to the motion equations and uses translation and rotation invariance to recover known integrals.</p>
+
+        <div class="equation" id="eq-equations">
+          ½Σ<sub>i</sub> 1/m<sub>i</sub>
+          [(∂V/∂x<sub>i</sub>)² + (∂V/∂y<sub>i</sub>)²
+          + (∂V/∂z<sub>i</sub>)²] = U + H,
+          <br>
+          ½Σ<sub>i</sub> 1/m<sub>i</sub>
+          [(∂V/∂a<sub>i</sub>)² + (∂V/∂b<sub>i</sub>)²
+          + (∂V/∂c<sub>i</sub>)²] = U<sub>0</sub> + H,
+          <br>
+          endpoint/energy substitution
+          → recovered equations of motion,
+          <br>
+          translation and rotation invariance → known first integrals.
+          <span class="condition">printed p. 253 equations (F)-(G); reciprocal verification of the characteristic method</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Characteristic-equation verification</span><span class="status deferred">definition + supplied elimination</span></div><p>The checked result conjoins the endpoint-derivative setup, both equations, the value-level (F)-(G) bundle, substitution calculation, recovered dynamics, and symmetry-derived integrals. A projection theorem keeps the displayed endpoint energy identities inspectable, while a source-map theorem checks that complete recovery is not one of this route’s direct dependencies.</p><span class="source-anchor"><code>endpoint_energy_equations_recover_motion_and_known_integrals</code> · <code>equations_F_and_G_retain_endpoint_hamilton_jacobi_values</code> · <code>characteristic_equation_route_uses_endpoint_derivatives_without_complete_recovery</code> · printed pp. 253–257</span></div>
+
+        <h3>The method is limited by conservation of living force</h3>
+        <p>
+          Hamilton does not simply ban constraints and foreign agencies. The
+          encoded scope selects a geometrically constrained system acted on by
+          foreign agencies, requires those agencies to remain consistent with
+          conservation of living force, and retains that the characteristic
+          method still applies there. It separately selects a nonconservative
+          system, records failure of the living-force law, and denies method
+          applicability. Finally, it retains Hamilton’s instruction that an
+          application combines the known living-force law with varying action.
+        </p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Conservation-limited applicability theorem</span><span class="status paper-derivation">physical principle + scope boundary</span></div><p>The theorem exposes the positive constrained/foreign-agency case, the negative nonconservative case, and the combined-law application requirement as one paper-local scope proposition. It is retained by the complete result but not exported to shared complete-integral dynamics.</p><span class="source-anchor"><code>characteristic_method_scope_retains_conserved_extension_and_nonconservative_exclusion</code> · printed p. 262</span></div>
+      </section>
+
+      <section id="reduction">
+        <div class="section-head"><span class="section-number">05</span><h2>Coordinate transformation separates centre and relative dynamics</h2></div>
+        <p class="lead">A distinct branch returns to varying action in a relative-coordinate validity regime. Its setup explicitly relates the selected relative system to the original selected system through centre reduction. The calculation then preserves the variation law under coordinate change, handles constraints by multipliers, decomposes the characteristic action into centre and relative parts, and constructs the reduced relative characteristic problem.</p>
+
+        <div class="equation" id="eq-relative">
+          varying action + selected-to-relative system link
+          + coordinate transformation + multiplier-handled constraints
+          → centre/relative action decomposition
+          → reduced relative characteristic problem.
+          <span class="condition">general coordinate and constraint reduction</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Relative-reduction theorem</span><span class="status deferred">coordinate reduction</span></div><p>The theorem establishes all four transformation and separation outputs in the selected relative regime.</p><span class="source-anchor"><code>transformed_coordinates_separate_centre_and_relative_dynamics</code> · printed pp. 258–273</span></div>
+      </section>
+
+      <section id="multiple-systems">
+        <div class="section-head"><span class="section-number">06</span><h2>The three-point reconstruction precedes the invariant geometry of multiple systems</h2></div>
+        <p class="lead">The ternary route consumes both varying action and the certified relative reduction. Its local setup selects a three-point system, a pairwise-distance force function, a motion with conserved living force, a characteristic action, and a relative system obtained by centre reduction. The deferred calculation supplies paired characteristic equations for the full and relative systems rather than treating their integral counts as metadata.</p>
+
+        <div class="equation" id="eq-ternary">
+          varying action + relative reduction
+          + three-point pairwise-force setup
+          → paired full-system characteristic equations
+          + 9 intermediate and 9 final integrals
+          + time from the total-energy derivative,
+          <br>
+          and paired relative characteristic equations
+          + 6 intermediate and 6 final integrals.
+          <span class="condition">full and relative reconstruction are distinct retained outputs</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Ternary characteristic reconstruction</span><span class="status deferred">specialization + deferred calculation</span></div><p>The construction packages the three-point physical setup with its full and relative characteristic calculations. A projection theorem keeps the nine-versus-six endpoint-integral counts explicit after packaging.</p><span class="source-anchor"><code>ternary_characteristic_action_recovers_full_and_relative_integrals</code> · <code>ternary_recovery_retains_nine_full_and_six_relative_integrals</code> · printed pp. 286–290</span></div>
+
+        <p>The next route consumes the established ternary result. It splits total action and energy into centre and relative parts, retains constancy of the component energies during the selected motion, and imposes translation and rotation derivative constraints. Only after those operations does the relative characteristic function depend solely on the shape and size of its endpoint geometry.</p>
+
+        <div class="equation" id="eq-geometry">
+          established ternary reconstruction
+          + centre/relative action and energy split
+          + constant component energies
+          + translation and rotation derivative constraints
+          → invariant relative endpoint geometry,
+          <br>
+          pentagon: 10 distances - 1 condition = 9 independent quantities,
+          <br>
+          heptagon: 21 distances - 6 conditions = 15 independent quantities,
+          <br>
+          plus an explicit rule for every selected system with at least 3 points.
+          <span class="condition">distance labels without their constraints do not establish the independent counts</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Invariant multiple-system geometry</span><span class="status deferred">constraint reduction + imported counts</span></div><p>The established result retains the centre/relative split, component-energy constancy, both derivative-constraint families, invariant shape-and-size dependence, the pentagon and heptagon counts, and the quantified multiple-system rule. The extension remains a supplied calculation rather than an induction manufactured by Lean.</p><span class="source-anchor"><code>translation_rotation_constraints_reduce_ternary_action_to_geometry</code> · <code>multiple_system_geometry_retains_pentagon_heptagon_and_general_extension</code> · printed pp. 290–293</span></div>
+      </section>
+
+      <section id="binary">
+        <div class="section-head"><span class="section-number">07</span><h2>The relative problem separately specializes to arbitrary central binary motion, then to Newtonian attraction</h2></div>
+        <p class="lead">The binary setup does not merely choose another system: it explicitly specializes the selected relative problem to two masses under an arbitrary central attraction or repulsion. A binary characteristic quadrature and endpoint differentiation then recover centre and relative motion, the orbital plane and area law, the orbit equation, and the time law.</p>
+
+        <div class="equation" id="eq-binary">
+          reduced relative dynamics + relative-to-binary specialization
+          + two-body central potential + binary quadrature
+          → centre motion + relative orbit + plane and area laws + orbit and time laws.
+          <span class="condition">binary specialization, not a universal many-body solution</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>Newtonian attraction adds a more specific calculation: conic branches, a characteristic expression organized by the chord and sum of radii, Lambert time dependence, and the parabolic and hyperbolic limits.</p>
+
+        <div class="equation" id="eq-kepler">
+          binary reduction + binary-to-Newtonian specialization
+          + Newtonian attraction
+          → conic orbit branches + chord/radius-sum characteristic
+          → Lambert time dependence + parabolic and hyperbolic limits.
+          <span class="condition">Newtonian specialization with its own validity regime</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Binary and Kepler theorems</span><span class="status deferred">two nested quadrature calculations</span></div><p>The first theorem establishes the general central two-body laws; the second consumes it and establishes the Newtonian conic and time results. <code>kepler_result_retains_relative_binary_and_newtonian_specialization_chain</code> projects all three physical system links from the packaged Kepler result.</p><span class="source-anchor"><code>binary_quadrature_recovers_centre_orbit_area_and_time_laws</code> · <code>newtonian_binary_action_recovers_conics_and_lambert_time</code></span></div>
+      </section>
+
+      <section id="perturbation">
+        <div class="section-head"><span class="section-number">08</span><h2>Multiple-system geometry, an exact action split, and first-order control are separate obligations</h2></div>
+        <p class="lead">In the predominant-mass regime, the characteristic action splits into unperturbed and correction actions. The retained p. 296 formula readout keeps Hamilton’s rigorous equation (O5) and approximate equation (P5) distinct. Varying action supplies the exact correction calculation and the route exposes those two source formulas before the final application step consumes them together with the independently established multiple-system geometry result. A separate controlled-approximation premise says higher-order correction is negligible, calculates the first-order term, and recovers selected perturbations from the corrected action.</p>
+
+        <div class="equation" id="eq-perturbation">
+          O5 rigorous correction = ∫<sub>0</sub><sup>t</sup>(T<sub>r</sub> − T<sub>r1</sub> + T<sub>r2</sub>) dt,
+          <br>
+          P5 approximate correction = ∫<sub>0</sub><sup>t</sup>(T<sub>r</sub> − T<sub>r1</sub>) dt,
+          <br>
+          explicit integral linearity → rigorous correction = approximate correction + ∫<sub>0</sub><sup>t</sup>T<sub>r2</sub> dt,
+          <br>
+          varying action + established multiple-system geometry
+          + explicit higher-order negligibility + first-order calculation
+          → predominant-mass perturbations.
+          <span class="condition">O5 and P5 do not make the first-order expression exact without remainder control</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Controlled perturbation theorem</span><span class="status approximation">source formula + geometry + order control</span></div><p>The formula theorem derives the rigorous correction as the first-order correction plus the selected integral of the retained second-part living force. A countermodel satisfies both printed formulas and integral linearity with nonzero remainder, so first-order exactness still requires remainder control. The final perturbation theorem consumes the exposed O5/P5 source formula, varying action, certified multiple-system geometry, the exact correction calculation, and the controlled first-order application.</p><span class="source-anchor"><code>equations_O5_and_P5_retain_higher_order_remainder</code> · <code>vanishing_higher_order_remainder_makes_first_order_exact</code> · <code>equations_O5_and_P5_do_not_make_first_order_exact_without_remainder_control</code> · <code>exact_correction_calculation_retains_equations_O5_and_P5</code> · <code>exact_correction_calculation_retains_higher_order_remainder</code> · <code>exact_action_split_and_order_control_yield_predominant_mass_perturbations</code> · <code>perturbation_route_exposes_relative_correction_source_formula</code> · <code>perturbation_application_consumes_multiple_system_geometry</code> · printed p. 296 and pp. 293–306</span></div>
+      </section>
+
+      <section id="principal">
+        <div class="section-head"><span class="section-number">09</span><h2>The time principal function preserves the method but remains an explicit sketch</h2></div>
+        <p class="lead">The principal transformation maps characteristic action, total energy, and elapsed time to a time-dependent principal action. Its calculation supplies the principal variation, a first-order principal equation, derivative recovery of motion, and a principal approximation rule.</p>
+
+        <div class="equation" id="eq-principal">
+          characteristic action + energy/time transformation
+          → principal variation + first-order principal equation
+          → derivative recovery of motion + approximation rule,
+          <br>
+          with treatment explicitly scoped as a sketch.
+          <span class="condition">the open sketch qualification is part of the established result</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <p>The complete paper theorem conjoins varying action, signed endpoint derivatives, complete recovery, equation verification, conservation-limited applicability, relative reduction, ternary reconstruction, invariant multiple-system geometry, binary motion, Kepler specialization, perturbation scheme, and principal function. It proves no additional bridge between otherwise independent branches.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Principal function and complete synthesis</span><span class="status open">deferred calculation + sketch scope</span></div><p>The principal result retains its five outputs and open qualification; the synthesis theorem simply assembles all twelve established results.</p><span class="source-anchor"><code>time_principal_function_retains_variation_dynamics_and_sketch_scope</code> · <code>paper_conclusions_from_distinct_routes</code></span></div>
+      </section>
+
+      <section id="shared">
+        <div class="section-head"><span class="section-number">10</span><h2>Recovery and equation verification realize shared complete-integral dynamics</h2></div>
+        <p class="lead">The shared adapter selects the description, system, endpoints, motion, final momentum, time, characteristic action, final equation, parameters, constants, and general regime. It exports only Hamilton's positive final-endpoint readout; the negative initial-endpoint readout remains paper-local. The established endpoint-recovery and equation routes jointly supply validity, evolution, the first-order equation, complete-integral status, momentum readout, parameter selection, recovered dynamics, and completeness. The shared terminal proposition retains those direct physical facts rather than the implication-valued calculations, while checked projections reconstruct the complete route.</p>
+
+        <div class="equation" id="eq-shared">
+          valid first-order dynamics + complete integral
+          + momentum readout + parameter selection
+          + dynamics recovery + complete motion integrals
+          → established shared complete-integral dynamics,
+          <br>
+          selected general-dynamics + characteristic-family + equation setup → theory/world grounding → every shared claim transfers.
+          <span class="condition">shared realization requires recovery and characteristic-equation results</span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Shared realization and grounding</span><span class="status deduction">checked semantic transfer</span></div><p>The paper’s recovery and equation routes establish the direct shared result. Grounding separately consumes Hamilton’s general dynamics, complete characteristic family, and characteristic-equation setup, but no endpoint readout, trajectory-selection, recovered-dynamics, or completeness output.</p><span class="source-anchor"><code>paper_route_realizes_shared_complete_integral_dynamics</code> · <code>complete_integral_model_inputs_establish_theory_model_grounding</code> · <code>grounded_complete_integral_result_transfers_every_shared_claim</code></span></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Source-sensitive reconstruction</span><span class="status paper-derivation">raw Hamilton route</span></div><p>The source adapter starts from the general and stationary scopes, varying-action and signed endpoint calculations, complete-family recovery, and the independent characteristic-equation setup and calculation. It derives the common route before realizing Hamilton’s typed source token, so a matching reconstructed motion cannot erase the endpoint-defined action provenance.</p><span class="source-anchor"><code>hamilton_source_inputs_make_shared_complete_integral_route_applicable</code> · <code>hamilton_source_inputs_realize_source_structural_complete_integral_reconstruction</code></span></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-varying" data-concept-definition><h3>Varying action</h3><p>Equation (A): action variation equals final endpoint momentum pairing minus initial endpoint momentum pairing plus elapsed time times energy variation, across neighboring dynamically possible motions and explicitly contrasted with fixed-endpoint stationary comparison.</p><span class="source-anchor"><code>StationaryActionComparisonScope</code> · <code>VaryingActionCalculation</code> · <code>equation_A_retains_signed_endpoint_and_energy_variation_values</code></span></article>
+          <article class="concept-entry" id="concept-complete-integral" data-concept-definition><h3>Complete integral</h3><p>A parameter-family solution whose derivatives select a complete motion rather than merely satisfying one equation.</p><span class="source-anchor"><code>CharacteristicRecoverySetup</code></span></article>
+          <article class="concept-entry" id="concept-derivatives" data-concept-definition><h3>Derivative recovery</h3><p>Groups (C)-(D) give final momentum with coefficient +1 and initial momentum with coefficient -1. Equation (E) separately identifies the energy derivative with elapsed time.</p><span class="source-anchor"><code>EndpointDerivativeCalculation</code> · <code>CharacteristicRecoveryCalculation</code> · <code>equations_C_and_D_retain_opposite_signed_derivative_values</code> · <code>equation_E_retains_energy_derivative_time_value</code></span></article>
+          <article class="concept-entry" id="concept-equations" data-concept-definition><h3>Characteristic equations</h3><p>Equations (F)-(G): paired final and initial endpoint energy identities with positive masses and squared Cartesian derivatives, whose differentiation and symmetry properties recover dynamics and integrals.</p><span class="source-anchor"><code>equationsFAndGCharacteristicFormulaBundleAt</code> · <code>CharacteristicEquationCalculation</code></span></article>
+          <article class="concept-entry" id="concept-applicability" data-concept-definition><h3>Conservation-limited applicability</h3><p>The paper-local boundary that admits constrained/foreign-agency systems only with living-force conservation, excludes nonconservative systems, and requires combining conservation with varying action.</p><span class="source-anchor"><code>CharacteristicMethodApplicabilityScope</code></span></article>
+          <article class="concept-entry" id="concept-relative" data-concept-definition><h3>Centre–relative reduction</h3><p>A coordinate and constraint transformation separating centre motion from a relative system explicitly linked to the selected original system.</p><span class="source-anchor"><code>RelativeReductionCalculation</code></span></article>
+          <article class="concept-entry" id="concept-ternary" data-concept-definition><h3>Ternary characteristic reconstruction</h3><p>A three-point pairwise-force specialization with separate full and relative characteristic equations, endpoint-integral counts, and energy-derived time.</p><span class="source-anchor"><code>TernaryCharacteristicSetup</code> · <code>TernaryCharacteristicCalculation</code></span></article>
+          <article class="concept-entry" id="concept-multiple-geometry" data-concept-definition><h3>Invariant multiple-system geometry</h3><p>The translation/rotation reduction from centre-relative action and energy data to shape-and-size dependence, constrained distance counts, and a quantified multiple-system rule.</p><span class="source-anchor"><code>MultipleSystemGeometrySetup</code> · <code>MultipleSystemGeometryCalculation</code></span></article>
+          <article class="concept-entry" id="concept-binary" data-concept-definition><h3>Binary quadrature</h3><p>The two-body central-potential calculation for a binary system explicitly specialized from the relative problem.</p><span class="source-anchor"><code>BinaryReductionCalculation</code></span></article>
+          <article class="concept-entry" id="concept-kepler" data-concept-definition><h3>Kepler specialization</h3><p>The Newtonian-attraction branch for a Kepler system explicitly specialized from the selected binary system.</p><span class="source-anchor"><code>KeplerSpecializationCalculation</code></span></article>
+          <article class="concept-entry" id="concept-perturbation" data-concept-definition><h3>Controlled perturbation</h3><p>Hamilton’s rigorous O5 correction keeps the second-part living-force integral, while approximate P5 drops it; explicit linearity exposes that term as the higher-order remainder, and first-order use still requires independent negligibility control.</p><span class="source-anchor"><code>RelativeCorrectionFormulaReadout</code> · <code>FirstOrderPerturbationCalculation</code></span></article>
+          <article class="concept-entry" id="concept-principal" data-concept-definition><h3>Time principal function</h3><p>The energy/time-transformed action retaining first-order dynamics and derivative recovery within a sketch.</p><span class="source-anchor"><code>PrincipalFunctionCalculation</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared complete-integral model</h3><p>The reusable relationship between a complete first-order integral, derivative readouts, selected motion, and completeness.</p><span class="source-anchor"><code>selectedCompleteIntegralDynamicsModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, formal separations, and provenance</h2></div>
+        <p>The source map declares thirteen routes, thirty-seven claims, and thirty-seven inference steps. Coverage interprets every atom, uses route certificates only for transitive predecessor availability, recovers every nontrivial result's selected atoms from <code>ClaimsHold</code>, and proves realization exhaustive.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependency</th><th>Output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Varying action</td><td>—</td><td>Established endpoint variation</td><td><span class="status deferred">physical setup + deferred calculation</span></td></tr>
+          <tr><td>Endpoint derivatives</td><td>Varying action</td><td>Positive final and negative initial momentum readouts</td><td><span class="status deferred">signed derivative calculation</span></td></tr>
+          <tr><td>Characteristic recovery</td><td>Endpoint derivatives</td><td>Complete derivative recovery</td><td><span class="status deferred">complete-integral definition + calculation</span></td></tr>
+          <tr><td>Characteristic equations</td><td>Endpoint derivatives</td><td>Recovered motion equations and known integrals</td><td><span class="status deferred">verification calculation</span></td></tr>
+          <tr><td>Method applicability scope</td><td>—</td><td>Conservation-limited applicability and nonconservative exclusion</td><td><span class="status paper-derivation">physical principle + scope boundary</span></td></tr>
+          <tr><td>Relative reduction</td><td>Varying action</td><td>Centre/relative separation</td><td><span class="status deferred">reduction calculation</span></td></tr>
+          <tr><td>Ternary characteristic recovery</td><td>Varying action + relative reduction</td><td>Nine full and six relative intermediate/final integrals</td><td><span class="status deferred">specialization + characteristic calculation</span></td></tr>
+          <tr><td>Multiple-system geometry</td><td>Ternary characteristic recovery</td><td>Invariant geometry, pentagon/heptagon counts, and general extension</td><td><span class="status deferred">translation/rotation reduction</span></td></tr>
+          <tr><td>Binary motion</td><td>Relative reduction</td><td>Central two-body motion laws</td><td><span class="status deferred">quadrature calculation</span></td></tr>
+          <tr><td>Kepler specialization</td><td>Binary motion</td><td>Conics and Lambert time</td><td><span class="status deferred">Newtonian calculation</span></td></tr>
+          <tr><td>Perturbation scheme</td><td>Varying action + multiple-system geometry</td><td>O5/P5 source formula and predominant-mass first-order perturbations</td><td><span class="status approximation">retained remainder + controlled truncation</span></td></tr>
+          <tr><td>Principal function</td><td>Varying action</td><td>Time-principal dynamics with sketch scope</td><td><span class="status open">deferred calculation + open scope</span></td></tr>
+          <tr><td>Complete paper</td><td>All twelve routes</td><td>Full ordered conjunction</td><td><span class="status deduction">logical assembly</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Varying action · <code>varying_action_route_is_semantically_realized</code></summary><div>Independently certifies the general dynamically possible setup, the separate fixed-endpoint stationary comparison, the variation calculation, and their qualified result.</div></details>
+        <details><summary>Endpoint derivatives · <code>endpoint_derivatives_route_is_semantically_realized</code></summary><div>Recovers varying action and the endpoint calculation from <code>ClaimsHold</code> before certifying the positive-final and negative-initial readouts.</div></details>
+        <details><summary>Characteristic recovery · <code>characteristic_recovery_route_is_semantically_realized</code></summary><div>Recovers endpoint derivatives, complete-family setup, and calculation from <code>ClaimsHold</code> before certifying parameter, time, dynamics, and completeness outputs.</div></details>
+        <details><summary>Characteristic equations · <code>characteristic_equations_route_is_semantically_realized</code></summary><div>Recovers endpoint derivatives, not complete recovery, together with its local setup and calculation from <code>ClaimsHold</code>.</div></details>
+        <details><summary>Method applicability scope · <code>method_applicability_scope_route_is_semantically_realized</code></summary><div>Independently certifies constrained and foreign-agency admissibility under conservation, nonconservative exclusion, and the combined-law application requirement.</div></details>
+        <details><summary>Relative reduction · <code>relative_reduction_route_is_semantically_realized</code></summary><div>Recovers varying action and local reduction premises from <code>ClaimsHold</code> before certifying coordinate, constraint, centre, and relative outputs.</div></details>
+        <details><summary>Ternary characteristic recovery · <code>ternary_characteristic_recovery_route_is_semantically_realized</code></summary><div>Recovers varying action, relative reduction, and local ternary premises from <code>ClaimsHold</code> before certifying full/relative integral recovery.</div></details>
+        <details><summary>Multiple-system geometry · <code>multiple_system_geometry_route_is_semantically_realized</code></summary><div>Recovers ternary recovery and local geometry premises from <code>ClaimsHold</code> before certifying invariant geometry, finite counts, and general extension.</div></details>
+        <details><summary>Binary motion · <code>binary_motion_route_is_semantically_realized</code></summary><div>Recovers relative reduction and local binary premises from <code>ClaimsHold</code> before certifying the central two-body result.</div></details>
+        <details><summary>Kepler specialization · <code>kepler_specialization_route_is_semantically_realized</code></summary><div>Recovers binary motion and local Kepler premises from <code>ClaimsHold</code> before certifying the Newtonian conic and time result.</div></details>
+        <details><summary>Perturbation scheme · <code>perturbation_scheme_route_is_semantically_realized</code></summary><div>Recovers varying action, multiple-system geometry, exact correction, the retained O5/P5 source formula, and approximate truncation premises from <code>ClaimsHold</code>. The separate <code>perturbation_route_exposes_relative_correction_source_formula</code> theorem checks that the source claim is available before the result consumes it.</div></details>
+        <details><summary>Principal function · <code>principal_function_route_is_semantically_realized</code></summary><div>Recovers varying action and local principal-function premises from <code>ClaimsHold</code> before certifying the sketch-scoped result.</div></details>
+        <details><summary>Complete paper · <code>complete_paper_route_is_semantically_realized</code></summary><div>Uses every substantive certificate for availability, recovers all twelve outputs from <code>ClaimsHold</code>, and certifies the complete conjunction.</div></details>
+
+        <h3>Selected formal non-implications</h3>
+        <p>The summary counts the independent Lean fidelity inventory. This table illustrates selected paper-local or shared-framework witnesses; it does not define that inventory.</p>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Stationary action</td><td>The varying-action law</td><td><code>stationary_action_does_not_supply_varying_action</code></td></tr>
+          <tr><td>A fixed-endpoint, geometrically admissible stationary variation</td><td>A dynamically possible endpoint-varying comparison</td><td><code>fixed_endpoint_stationary_variation_does_not_supply_dynamically_possible_endpoint_variation</code></td></tr>
+          <tr><td>Varying action without living-force conservation</td><td>Characteristic-method applicability</td><td><code>varying_action_without_living_force_does_not_supply_method_applicability</code></td></tr>
+          <tr><td>Positive final endpoint derivative</td><td>Negative initial endpoint derivative</td><td><code>positive_final_derivative_does_not_supply_negative_initial_derivative</code></td></tr>
+          <tr><td>Signed endpoint derivatives</td><td>Complete motion recovery</td><td><code>signed_endpoint_derivatives_do_not_supply_complete_motion_recovery</code></td></tr>
+          <tr><td>Positive mass and the final characteristic equation (F)</td><td>The independent initial characteristic equation (G)</td><td><code>named_characteristic_equations_do_not_supply_equations_F_and_G</code></td></tr>
+          <tr><td>One characteristic-equation solution</td><td>A complete integral</td><td><code>satisfying_a_characteristic_equation_does_not_supply_a_complete_integral</code></td></tr>
+          <tr><td>An exact correction identity</td><td>First-order error control</td><td><code>exact_correction_identity_does_not_justify_first_order_truncation</code></td></tr>
+          <tr><td>Equations O5 and P5 with integral linearity but nonzero remainder</td><td>Exactness of the first-order expression</td><td><code>equations_O5_and_P5_do_not_make_first_order_exact_without_remainder_control</code></td></tr>
+          <tr><td>A binary quadrature</td><td>A universal many-body result</td><td><code>a_binary_quadrature_does_not_solve_the_general_many_body_problem</code></td></tr>
+          <tr><td>Ternary full/relative integral recovery</td><td>Translation/rotation reduction to invariant geometry</td><td><code>ternary_integral_recovery_does_not_supply_translation_rotation_reduction</code></td></tr>
+          <tr><td>Ten pairwise distances without the retained condition</td><td>Nine independent geometry quantities</td><td><code>ten_pairwise_distances_without_the_condition_do_not_supply_nine_independent_quantities</code></td></tr>
+          <tr><td>A binary calculation</td><td>Relative-system specialization</td><td><code>a_binary_calculation_does_not_supply_relative_system_specialization</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Value-level countermodel boundary</h3><p>The reduced one-particle, one-coordinate witness retains positive mass and Hamilton's final inverse-mass-weighted action-gradient equation (F) while its initial endpoint violates the independent equation (G). The non-implication therefore does not rely on a truth-value label.</p></div>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, and <code>routes_have_exact_predecessor_graph</code> certify graph structure. <code>early_source_contracts_are_independent_hypotheses</code>, <code>middle_source_contracts_are_independent_hypotheses</code>, and <code>late_source_contracts_are_independent_hypotheses</code> prevent implication-valued source calculations from masquerading as route consequences; the matching early, middle, and late result-step guards check where those contracts are applied. Coverage policy rejects certificate extraction and ignored premise maps, and checks each nontrivial route's selected <code>ClaimsHold</code> atoms and paper-local bridge. <code>every_source_claim_has_semantics</code> covers all thirty-seven claims, and <code>route_semantic_realization_is_exhaustive</code> covers all thirteen routes. <code>varying_action_route_keeps_stationary_and_varying_comparisons_distinct</code> pins the fixed-endpoint comparison before the varying-action result application. <code>characteristic_equation_route_uses_endpoint_derivatives_without_complete_recovery</code> preserves the smaller equation-route dependency. <code>multiple_system_geometry_result_retains_deferred_calculation</code> prevents the geometric result from masquerading as a logical consequence of its labels, while <code>perturbation_application_consumes_multiple_system_geometry</code> checks the later application dependency. <code>perturbation_route_exposes_relative_correction_source_formula</code> checks that the p. 296 O5/P5 claim is a route output and an input to the final perturbation step. <code>kepler_result_retains_relative_binary_and_newtonian_specialization_chain</code> preserves the separate binary system chain. Other status theorems preserve the controlled perturbation approximation, principal-function sketch obligation, physical-principle status of the applicability boundary, and its retention by the complete result.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>W. R. Hamilton, <em>On a General Method in Dynamics</em>, Philosophical Transactions 124 (1834), 247–308.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (51)</h3>
+            <p class="identifier-run"><code>equations_O5_and_P5_retain_higher_order_remainder</code><span aria-hidden="true"> · </span><code>vanishing_higher_order_remainder_makes_first_order_exact</code><span aria-hidden="true"> · </span><code>equations_O5_and_P5_do_not_make_first_order_exact_without_remainder_control</code><span aria-hidden="true"> · </span><code>characteristic_method_scope_retains_conserved_extension_and_nonconservative_exclusion</code><span aria-hidden="true"> · </span><code>dynamically_possible_endpoint_variation_establishes_varying_action</code><span aria-hidden="true"> · </span><code>equation_A_retains_signed_endpoint_and_energy_variation_values</code><span aria-hidden="true"> · </span><code>varying_action_retains_stationary_and_dynamically_possible_variations_distinct</code><span aria-hidden="true"> · </span><code>varying_action_recovers_opposite_signed_endpoint_momenta</code><span aria-hidden="true"> · </span><code>equations_C_and_D_retain_opposite_signed_derivative_values</code><span aria-hidden="true"> · </span><code>endpoint_and_parameter_derivatives_recover_complete_motion</code><span aria-hidden="true"> · </span><code>equation_E_retains_energy_derivative_time_value</code><span aria-hidden="true"> · </span><code>characteristic_recovery_retains_opposite_endpoint_momentum_signs</code><span aria-hidden="true"> · </span><code>endpoint_energy_equations_recover_motion_and_known_integrals</code><span aria-hidden="true"> · </span><code>equations_F_and_G_retain_endpoint_hamilton_jacobi_values</code><span aria-hidden="true"> · </span><code>transformed_coordinates_separate_centre_and_relative_dynamics</code><span aria-hidden="true"> · </span><code>ternary_characteristic_action_recovers_full_and_relative_integrals</code><span aria-hidden="true"> · </span><code>ternary_recovery_retains_nine_full_and_six_relative_integrals</code><span aria-hidden="true"> · </span><code>translation_rotation_constraints_reduce_ternary_action_to_geometry</code><span aria-hidden="true"> · </span><code>multiple_system_geometry_retains_pentagon_heptagon_and_general_extension</code><span aria-hidden="true"> · </span><code>binary_quadrature_recovers_centre_orbit_area_and_time_laws</code><span aria-hidden="true"> · </span><code>newtonian_binary_action_recovers_conics_and_lambert_time</code><span aria-hidden="true"> · </span><code>kepler_result_retains_relative_binary_and_newtonian_specialization_chain</code><span aria-hidden="true"> · </span><code>exact_action_split_and_order_control_yield_predominant_mass_perturbations</code><span aria-hidden="true"> · </span><code>exact_correction_calculation_retains_equations_O5_and_P5</code><span aria-hidden="true"> · </span><code>exact_correction_calculation_retains_higher_order_remainder</code><span aria-hidden="true"> · </span><code>time_principal_function_retains_variation_dynamics_and_sketch_scope</code><span aria-hidden="true"> · </span><code>paper_conclusions_from_distinct_routes</code><span aria-hidden="true"> · </span><code>shared_complete_integral_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>paper_inputs_make_shared_complete_integral_route_applicable</code><span aria-hidden="true"> · </span><code>hamilton_source_inputs_make_shared_complete_integral_route_applicable</code><span aria-hidden="true"> · </span><code>paper_calculations_realize_shared_structural_complete_integral_reconstruction</code><span aria-hidden="true"> · </span><code>hamilton_source_inputs_realize_source_structural_complete_integral_reconstruction</code><span aria-hidden="true"> · </span><code>paper_route_realizes_shared_complete_integral_dynamics</code><span aria-hidden="true"> · </span><code>paper_route_exhibits_nonvacuous_shared_complete_integral_dynamics</code><span aria-hidden="true"> · </span><code>paper_route_realizes_shared_forward_evolution_existence</code><span aria-hidden="true"> · </span><code>complete_integral_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>paper_route_establishes_grounded_shared_complete_integral_dynamics</code><span aria-hidden="true"> · </span><code>grounded_complete_integral_result_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>complete_reduced_hamilton_method_readout_realizes_source_boundaries</code><span aria-hidden="true"> · </span><code>stationary_action_does_not_supply_varying_action</code><span aria-hidden="true"> · </span><code>fixed_endpoint_stationary_variation_does_not_supply_dynamically_possible_endpoint_variation</code><span aria-hidden="true"> · </span><code>varying_action_without_living_force_does_not_supply_method_applicability</code><span aria-hidden="true"> · </span><code>signed_endpoint_derivatives_do_not_supply_complete_motion_recovery</code><span aria-hidden="true"> · </span><code>positive_final_derivative_does_not_supply_negative_initial_derivative</code><span aria-hidden="true"> · </span><code>named_characteristic_equations_do_not_supply_equations_F_and_G</code><span aria-hidden="true"> · </span><code>satisfying_a_characteristic_equation_does_not_supply_a_complete_integral</code><span aria-hidden="true"> · </span><code>exact_correction_identity_does_not_justify_first_order_truncation</code><span aria-hidden="true"> · </span><code>a_binary_quadrature_does_not_solve_the_general_many_body_problem</code><span aria-hidden="true"> · </span><code>ternary_integral_recovery_does_not_supply_translation_rotation_reduction</code><span aria-hidden="true"> · </span><code>ten_pairwise_distances_without_the_condition_do_not_supply_nine_independent_quantities</code><span aria-hidden="true"> · </span><code>a_binary_calculation_does_not_supply_relative_system_specialization</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (16)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>method_applicability_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>varying_action_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>endpoint_derivatives_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>characteristic_recovery_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>characteristic_equations_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>relative_reduction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>ternary_characteristic_recovery_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>multiple_system_geometry_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>binary_motion_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>kepler_specialization_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>perturbation_scheme_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>perturbation_route_exposes_relative_correction_source_formula</code><span aria-hidden="true"> · </span><code>principal_function_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_paper_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (22)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>endpoint_derivatives_have_no_redundant_setup_step</code><span aria-hidden="true"> · </span><code>downstream_setups_are_local_to_their_routes</code><span aria-hidden="true"> · </span><code>early_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>middle_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>late_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>early_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>middle_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>late_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>varying_action_route_keeps_stationary_and_varying_comparisons_distinct</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>perturbation_result_retains_controlled_approximation</code><span aria-hidden="true"> · </span><code>perturbation_route_exposes_relative_correction_source_formula</code><span aria-hidden="true"> · </span><code>multiple_system_geometry_result_retains_deferred_calculation</code><span aria-hidden="true"> · </span><code>perturbation_application_consumes_multiple_system_geometry</code><span aria-hidden="true"> · </span><code>characteristic_equation_route_uses_endpoint_derivatives_without_complete_recovery</code><span aria-hidden="true"> · </span><code>complete_result_retains_open_sketch_scope</code><span aria-hidden="true"> · </span><code>method_applicability_scope_retains_physical_principle</code><span aria-hidden="true"> · </span><code>complete_result_retains_method_applicability_scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (37)</h3>
+            <p class="identifier-run"><code>generalSetup</code><span aria-hidden="true"> · </span><code>stationaryActionComparisonScope</code><span aria-hidden="true"> · </span><code>varyingActionCalculation</code><span aria-hidden="true"> · </span><code>varyingActionResult</code><span aria-hidden="true"> · </span><code>endpointDerivativeCalculation</code><span aria-hidden="true"> · </span><code>endpointDerivativeResult</code><span aria-hidden="true"> · </span><code>recoverySetup</code><span aria-hidden="true"> · </span><code>completeRecoveryCalculation</code><span aria-hidden="true"> · </span><code>recoveryResult</code><span aria-hidden="true"> · </span><code>equationSetup</code><span aria-hidden="true"> · </span><code>equationVerification</code><span aria-hidden="true"> · </span><code>equationResult</code><span aria-hidden="true"> · </span><code>methodApplicabilityScope</code><span aria-hidden="true"> · </span><code>relativeSetup</code><span aria-hidden="true"> · </span><code>relativeCalculation</code><span aria-hidden="true"> · </span><code>relativeResult</code><span aria-hidden="true"> · </span><code>ternarySetup</code><span aria-hidden="true"> · </span><code>ternaryCalculation</code><span aria-hidden="true"> · </span><code>ternaryResult</code><span aria-hidden="true"> · </span><code>multipleGeometrySetup</code><span aria-hidden="true"> · </span><code>multipleGeometryCalculation</code><span aria-hidden="true"> · </span><code>multipleGeometryResult</code><span aria-hidden="true"> · </span><code>binarySetup</code><span aria-hidden="true"> · </span><code>binaryCalculation</code><span aria-hidden="true"> · </span><code>binaryResult</code><span aria-hidden="true"> · </span><code>keplerSetup</code><span aria-hidden="true"> · </span><code>keplerCalculation</code><span aria-hidden="true"> · </span><code>keplerResult</code><span aria-hidden="true"> · </span><code>perturbationSetup</code><span aria-hidden="true"> · </span><code>exactCorrection</code><span aria-hidden="true"> · </span><code>relativeCorrectionSourceFormula</code><span aria-hidden="true"> · </span><code>approximateCorrection</code><span aria-hidden="true"> · </span><code>perturbationResult</code><span aria-hidden="true"> · </span><code>principalSetup</code><span aria-hidden="true"> · </span><code>principalCalculation</code><span aria-hidden="true"> · </span><code>principalResult</code><span aria-hidden="true"> · </span><code>completePaperResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (37)</h3>
+            <p class="identifier-run"><code>generalSetup</code><span aria-hidden="true"> · </span><code>stationaryActionComparisonScope</code><span aria-hidden="true"> · </span><code>varyingActionCalculation</code><span aria-hidden="true"> · </span><code>varyingActionResult</code><span aria-hidden="true"> · </span><code>endpointDerivativeCalculation</code><span aria-hidden="true"> · </span><code>endpointDerivativeResult</code><span aria-hidden="true"> · </span><code>recoverySetup</code><span aria-hidden="true"> · </span><code>completeRecoveryCalculation</code><span aria-hidden="true"> · </span><code>recoveryResult</code><span aria-hidden="true"> · </span><code>equationSetup</code><span aria-hidden="true"> · </span><code>equationVerification</code><span aria-hidden="true"> · </span><code>equationResult</code><span aria-hidden="true"> · </span><code>methodApplicabilityScope</code><span aria-hidden="true"> · </span><code>relativeSetup</code><span aria-hidden="true"> · </span><code>relativeCalculation</code><span aria-hidden="true"> · </span><code>relativeResult</code><span aria-hidden="true"> · </span><code>ternarySetup</code><span aria-hidden="true"> · </span><code>ternaryCalculation</code><span aria-hidden="true"> · </span><code>ternaryResult</code><span aria-hidden="true"> · </span><code>multipleGeometrySetup</code><span aria-hidden="true"> · </span><code>multipleGeometryCalculation</code><span aria-hidden="true"> · </span><code>multipleGeometryResult</code><span aria-hidden="true"> · </span><code>binarySetup</code><span aria-hidden="true"> · </span><code>binaryCalculation</code><span aria-hidden="true"> · </span><code>binaryResult</code><span aria-hidden="true"> · </span><code>keplerSetup</code><span aria-hidden="true"> · </span><code>keplerCalculation</code><span aria-hidden="true"> · </span><code>keplerResult</code><span aria-hidden="true"> · </span><code>perturbationSetup</code><span aria-hidden="true"> · </span><code>exactCorrection</code><span aria-hidden="true"> · </span><code>relativeCorrectionSourceFormula</code><span aria-hidden="true"> · </span><code>approximateCorrection</code><span aria-hidden="true"> · </span><code>perturbationResult</code><span aria-hidden="true"> · </span><code>principalSetup</code><span aria-hidden="true"> · </span><code>principalCalculation</code><span aria-hidden="true"> · </span><code>principalResult</code><span aria-hidden="true"> · </span><code>completePaperResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (37)</h3>
+            <p class="identifier-run"><code>stateGeneralSetup</code><span aria-hidden="true"> · </span><code>stateStationaryActionComparison</code><span aria-hidden="true"> · </span><code>supplyVaryingActionCalculation</code><span aria-hidden="true"> · </span><code>deriveVaryingAction</code><span aria-hidden="true"> · </span><code>supplyEndpointDerivativeCalculation</code><span aria-hidden="true"> · </span><code>deriveEndpointDerivatives</code><span aria-hidden="true"> · </span><code>stateRecoverySetup</code><span aria-hidden="true"> · </span><code>supplyCompleteRecoveryCalculation</code><span aria-hidden="true"> · </span><code>deriveCompleteRecovery</code><span aria-hidden="true"> · </span><code>stateEquationSetup</code><span aria-hidden="true"> · </span><code>supplyCharacteristicEquationCalculation</code><span aria-hidden="true"> · </span><code>deriveEquationResult</code><span aria-hidden="true"> · </span><code>stateMethodApplicabilityScope</code><span aria-hidden="true"> · </span><code>stateRelativeSetup</code><span aria-hidden="true"> · </span><code>supplyRelativeReductionCalculation</code><span aria-hidden="true"> · </span><code>deriveRelativeResult</code><span aria-hidden="true"> · </span><code>stateTernarySetup</code><span aria-hidden="true"> · </span><code>supplyTernaryCharacteristicCalculation</code><span aria-hidden="true"> · </span><code>deriveTernaryResult</code><span aria-hidden="true"> · </span><code>stateMultipleGeometrySetup</code><span aria-hidden="true"> · </span><code>supplyMultipleGeometryCalculation</code><span aria-hidden="true"> · </span><code>deriveMultipleGeometryResult</code><span aria-hidden="true"> · </span><code>stateBinarySetup</code><span aria-hidden="true"> · </span><code>supplyBinaryReductionCalculation</code><span aria-hidden="true"> · </span><code>deriveBinaryResult</code><span aria-hidden="true"> · </span><code>stateKeplerSetup</code><span aria-hidden="true"> · </span><code>supplyKeplerSpecializationCalculation</code><span aria-hidden="true"> · </span><code>deriveKeplerResult</code><span aria-hidden="true"> · </span><code>statePerturbationSetup</code><span aria-hidden="true"> · </span><code>supplyExactCorrectionCalculation</code><span aria-hidden="true"> · </span><code>retainRelativeCorrectionSourceFormula</code><span aria-hidden="true"> · </span><code>supplyFirstOrderPerturbationCalculation</code><span aria-hidden="true"> · </span><code>derivePerturbationResult</code><span aria-hidden="true"> · </span><code>statePrincipalSetup</code><span aria-hidden="true"> · </span><code>supplyPrincipalFunctionCalculation</code><span aria-hidden="true"> · </span><code>derivePrincipalResult</code><span aria-hidden="true"> · </span><code>assembleCompletePaper</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (13)</h3>
+            <p class="identifier-run"><code>varyingAction</code><span aria-hidden="true"> · </span><code>endpointDerivatives</code><span aria-hidden="true"> · </span><code>characteristicRecovery</code><span aria-hidden="true"> · </span><code>characteristicEquations</code><span aria-hidden="true"> · </span><code>methodApplicabilityScope</code><span aria-hidden="true"> · </span><code>relativeReduction</code><span aria-hidden="true"> · </span><code>ternaryCharacteristicRecovery</code><span aria-hidden="true"> · </span><code>multipleSystemGeometry</code><span aria-hidden="true"> · </span><code>binaryMotion</code><span aria-hidden="true"> · </span><code>keplerSpecialization</code><span aria-hidden="true"> · </span><code>perturbationScheme</code><span aria-hidden="true"> · </span><code>principalFunction</code><span aria-hidden="true"> · </span><code>completePaper</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (13)</h3>
+            <p class="identifier-run"><code>endpointVariation</code><span aria-hidden="true"> · </span><code>signedEndpointDerivatives</code><span aria-hidden="true"> · </span><code>completeIntegralRecovery</code><span aria-hidden="true"> · </span><code>characteristicEquationVerification</code><span aria-hidden="true"> · </span><code>conservationLimitedApplicability</code><span aria-hidden="true"> · </span><code>centreRelativeReduction</code><span aria-hidden="true"> · </span><code>ternaryCharacteristicReconstruction</code><span aria-hidden="true"> · </span><code>multipleSystemRelativeGeometry</code><span aria-hidden="true"> · </span><code>binaryQuadrature</code><span aria-hidden="true"> · </span><code>newtonianConicSpecialization</code><span aria-hidden="true"> · </span><code>controlledPerturbation</code><span aria-hidden="true"> · </span><code>timePrincipalTransformation</code><span aria-hidden="true"> · </span><code>completeAssessment</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="varyingAction">
+        <h3 data-route-field="identifier"><code>varyingAction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>endpointVariation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateGeneralSetup</code>, <code>stateStationaryActionComparison</code>, <code>supplyVaryingActionCalculation</code>, <code>deriveVaryingAction</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>varyingActionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="endpointDerivatives">
+        <h3 data-route-field="identifier"><code>endpointDerivatives</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>signedEndpointDerivatives</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>varyingAction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyEndpointDerivativeCalculation</code>, <code>deriveEndpointDerivatives</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>endpointDerivativeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="characteristicRecovery">
+        <h3 data-route-field="identifier"><code>characteristicRecovery</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completeIntegralRecovery</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>endpointDerivatives</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRecoverySetup</code>, <code>supplyCompleteRecoveryCalculation</code>, <code>deriveCompleteRecovery</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>recoveryResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="characteristicEquations">
+        <h3 data-route-field="identifier"><code>characteristicEquations</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>characteristicEquationVerification</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>endpointDerivatives</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateEquationSetup</code>, <code>supplyCharacteristicEquationCalculation</code>, <code>deriveEquationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>equationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="methodApplicabilityScope">
+        <h3 data-route-field="identifier"><code>methodApplicabilityScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conservationLimitedApplicability</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMethodApplicabilityScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>methodApplicabilityScope</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="relativeReduction">
+        <h3 data-route-field="identifier"><code>relativeReduction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>centreRelativeReduction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>varyingAction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRelativeSetup</code>, <code>supplyRelativeReductionCalculation</code>, <code>deriveRelativeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>relativeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="ternaryCharacteristicRecovery">
+        <h3 data-route-field="identifier"><code>ternaryCharacteristicRecovery</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>ternaryCharacteristicReconstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>varyingAction</code>, <code>relativeReduction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateTernarySetup</code>, <code>supplyTernaryCharacteristicCalculation</code>, <code>deriveTernaryResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>ternaryResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="multipleSystemGeometry">
+        <h3 data-route-field="identifier"><code>multipleSystemGeometry</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>multipleSystemRelativeGeometry</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>ternaryCharacteristicRecovery</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMultipleGeometrySetup</code>, <code>supplyMultipleGeometryCalculation</code>, <code>deriveMultipleGeometryResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>multipleGeometryResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="binaryMotion">
+        <h3 data-route-field="identifier"><code>binaryMotion</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>binaryQuadrature</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>relativeReduction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateBinarySetup</code>, <code>supplyBinaryReductionCalculation</code>, <code>deriveBinaryResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>binaryResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="keplerSpecialization">
+        <h3 data-route-field="identifier"><code>keplerSpecialization</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>newtonianConicSpecialization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>binaryMotion</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateKeplerSetup</code>, <code>supplyKeplerSpecializationCalculation</code>, <code>deriveKeplerResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>keplerResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="perturbationScheme">
+        <h3 data-route-field="identifier"><code>perturbationScheme</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>controlledPerturbation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>varyingAction</code>, <code>multipleSystemGeometry</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePerturbationSetup</code>, <code>supplyExactCorrectionCalculation</code>, <code>retainRelativeCorrectionSourceFormula</code>, <code>supplyFirstOrderPerturbationCalculation</code>, <code>derivePerturbationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>relativeCorrectionSourceFormula</code>, <code>perturbationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="principalFunction">
+        <h3 data-route-field="identifier"><code>principalFunction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>timePrincipalTransformation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>varyingAction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePrincipalSetup</code>, <code>supplyPrincipalFunctionCalculation</code>, <code>derivePrincipalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>principalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completePaper">
+        <h3 data-route-field="identifier"><code>completePaper</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completeAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>varyingAction</code>, <code>endpointDerivatives</code>, <code>characteristicRecovery</code>, <code>characteristicEquations</code>, <code>methodApplicabilityScope</code>, <code>relativeReduction</code>, <code>ternaryCharacteristicRecovery</code>, <code>multipleSystemGeometry</code>, <code>binaryMotion</code>, <code>keplerSpecialization</code>, <code>perturbationScheme</code>, <code>principalFunction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompletePaper</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completePaperResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving thirteen routes, thirty-seven claims and inference steps, signed endpoint derivatives before complete recovery, value-level equations (F)-(G) and (O5)-(P5), conservation-limited applicability, ternary full/relative reconstruction, invariant multiple-system geometry, the separate relative/binary/Newtonian chain, remainder-aware exact-versus-approximate perturbation logic, explicit sketch scope, thirteen formal non-implications, and shared complete-integral grounding.<div class="footer-files"><a href="../../PhysicsLogic/Papers/HamiltonGeneralMethod1834.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/HamiltonGeneralMethod1834/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/HamiltonGeneralMethod1834/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-varying","label":"Principle: varying action","terms":["varying action","varying-action law","dynamically possible motions","stationary action","fixed endpoints","dynamically impossible variation"]},
+      {"target":"concept-complete-integral","label":"Method: complete integral","terms":["complete integral","parameter-family solution","complete endpoint-and-parameter family"]},
+      {"target":"concept-derivatives","label":"Readout: action derivatives","terms":["derivative recovery","endpoint derivatives","parameter derivatives","energy derivative"]},
+      {"target":"concept-equations","label":"Verification: characteristic equations","terms":["characteristic equations","initial and final characteristic equations","reciprocal verification"]},
+      {"target":"concept-applicability","label":"Scope: method applicability","terms":["conservation-limited applicability","foreign agencies","living-force conservation","nonconservative systems","method applicability","combined-law application"]},
+      {"target":"concept-relative","label":"Reduction: centre and relative","terms":["centre–relative reduction","relative dynamics","multiplier-handled constraints"]},
+      {"target":"concept-ternary","label":"Reconstruction: three-point system","terms":["ternary characteristic reconstruction","three-point pairwise-force","nine full","six relative"]},
+      {"target":"concept-multiple-geometry","label":"Reduction: invariant multiple-system geometry","terms":["multiple-system geometry","pentagon","heptagon","translation and rotation derivative constraints","shape and size"]},
+      {"target":"concept-binary","label":"Specialization: binary motion","terms":["binary quadrature","binary motion","area law","central two-body"]},
+      {"target":"concept-kepler","label":"Specialization: Kepler motion","terms":["Kepler specialization","Newtonian attraction","Lambert time dependence","conic branches"]},
+      {"target":"concept-perturbation","label":"Approximation: perturbation","terms":["controlled perturbation","exact correction identity","first-order truncation","predominant-mass"]},
+      {"target":"concept-principal","label":"Transformation: principal function","terms":["time principal function","principal action","sketch scope"]},
+      {"target":"concept-shared","label":"Framework: complete-integral dynamics","terms":["shared complete-integral model","complete-integral dynamics"]},
+      {"target":"eq-variation","label":"Equation 1: endpoint variation","terms":["endpoint action","calculated varying-action relation"]},
+      {"target":"eq-recovery","label":"Equation 2: complete recovery","terms":["integration constants selecting the motion","complete motion integrals"]},
+      {"target":"eq-equations","label":"Equation 3: reciprocal equations","terms":["recovered equations of motion","known first integrals"]},
+      {"target":"eq-relative","label":"Equation 4: relative reduction","terms":["centre/relative action decomposition","reduced relative characteristic problem"]},
+      {"target":"eq-ternary","label":"Equation 5: ternary reconstruction","terms":["paired full-system characteristic equations","intermediate and final integrals"]},
+      {"target":"eq-geometry","label":"Equation 6: invariant geometry","terms":["ten distances","nine independent quantities","twenty-one distances","fifteen independent quantities"]},
+      {"target":"eq-binary","label":"Equation 7: binary laws","terms":["plane and area laws","orbit and time laws"]},
+      {"target":"eq-kepler","label":"Equation 8: Kepler laws","terms":["chord/radius-sum characteristic","parabolic and hyperbolic limits"]},
+      {"target":"eq-perturbation","label":"Equation 9: controlled correction","terms":["higher-order negligibility","predominant-mass perturbations"]},
+      {"target":"eq-principal","label":"Equation 10: time principal form","terms":["principal variation","first-order principal equation"]},
+      {"target":"eq-shared","label":"Equation 11: shared recovery","terms":["momentum readout","dynamics recovery","every shared claim transfers"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

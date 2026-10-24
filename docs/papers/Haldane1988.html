@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Haldane's zero-net-flux integer quantum Hall model.">
+  <title>Quantum Hall Effect without Landau Levels — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 073</span></div>
+      <p class="kicker">Formal reconstruction · Zero-net-flux Hall response and lattice completion</p>
+      <h1>Model for a Quantum Hall Effect without Landau Levels</h1>
+      <p class="subtitle">Condensed-matter realization of the parity anomaly: a spinless honeycomb band model, mass-sign phase distinction, weak-field spectral flow, Středa transport, continuum ambiguity, lattice restoration, and explicit realizability limits</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> F. D. M. Haldane</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Haldane1988</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">A spinless, noninteracting honeycomb model can break time reversal through periodic local flux while carrying zero net flux per unit cell. The two calculated corner masses distinguish a trivial same-sign phase from two opposite-sign anomalous phases. Their signed weak-field number-density slopes produce charge-density slopes after multiplication by charge. The separate fixed-chemical-potential, zero-temperature Streda principle identifies the actual charge-density derivative with Hall conductance, giving either sign of the integer response. A critical continuum cone does not by itself fix the absolute lattice response. Spin, Zeeman overlap, microscopic realizability, magnetic ordering, and time-reversal qualifications remain explicit.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">5 routes · 42 semantic claims · 66 primary semantic theorems · 1 zero-net-flux model root · 2 mass-sign phase branches · 1 parity-anomaly interpretation depending on the anomalous branch · 1 complete scoped synthesis depending on all prior routes · 21 independent fidelity boundaries · 1 shared gapped-band Hall realization with explicit grounding and source-sensitive provenance</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formalization starts from a controlled spinless tight-binding model on the honeycomb lattice. Periodic local magnetic flux breaks time reversal even though its unit-cell average vanishes. A supplied Bloch and band calculation produces the phased two-band Hamiltonian, separated bands, two corner masses, and the exact mass-zero gap boundaries.</p>
+        <p>The phase analysis then splits. For equal mass signs, a selected continuous deformation with a separately preserved gap transports the vanishing Hall index of a time-reversal-invariant reference into the trivial phase. For opposite signs, the paper does not infer transport from the gap or signs alone. It introduces a weak probe field, calculates the two relativistic Landau spectra, counts zero-mode spectral flow, obtains a one-level density response, and applies the Středa relation to establish unit-magnitude integer Hall response.</p>
+        <p>The parity-anomaly route is interpretive. On a critical line, one corner supplies an undoubled massless low-energy fermion. The unbounded continuum sea leaves the absolute Hall value ambiguous and suggests a half contribution; the full lattice’s high-energy sector supplies the missing half and restores an integer.</p>
+        <p>The final theorem conjoins the band construction, both phases, phase boundary, parity interpretation, and physical scope. The latter records that spin doubling does not protect the gap from Zeeman overlap, that direct realization is limited, and that time-reversal-preserving spin–orbit coupling cannot produce this anomaly.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every physical statement, dependency, and qualifier below comes from the Lean paper, source map, coverage, and fidelity files. The Bloch diagonalization, Landau-level spectrum, and spectral-flow calculation remain explicit inputs. Density slopes constrain actual functions, and the separate Streda principle supplies the physical identification with conductance. Lean derives the resulting signed response. Coverage recovers every declared premise through <code>ClaimsHold</code>; route certificates establish predecessor availability only.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#model">2 · Honeycomb model</a><a href="#phases">3 · Mass-sign phases</a><a href="#transport">4 · Spectral flow</a><a href="#parity">5 · Parity interpretation</a><a href="#scope">6 · Scope</a><a href="#shared">7 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The mass-sign branches use different arguments and reunite only in the scoped conclusion</h2></div>
+        <p class="lead dropcap">The honeycomb model is the common root. Same-sign masses use one selected continuous, gap-preserving deformation from a zero-Hall reference. Opposite-sign masses use weak-field spectral flow and Středa response. The parity interpretation depends only on the anomalous branch. The final route requires the model, both phases, the phase diagram, the parity interpretation, and the physical-scope assessment.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy"><strong>Zero-net-flux honeycomb band model</strong><span>broken time reversal · phased second-neighbor hopping · two bands · two corner masses</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ mass-sign split</div>
+          <div class="route-independent"><div class="route-node extension"><strong>Same-sign trivial phase</strong><span>time-reversal reference · selected continuous path · open gap · zero Hall index</span></div><div class="route-node primary"><strong>Opposite-sign anomalous phase</strong><span>weak probe · Landau levels · spectral flow · density shift · Středa · |index| = 1</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ anomalous branch only</div>
+          <div class="route-node warning"><strong>Parity-anomaly interpretation</strong><span>one critical massless cone · continuum half ambiguity · lattice missing half · integer restoration</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ all routes + physical scope</div>
+          <div class="route-node primary"><strong>Complete scoped result</strong><span>model + trivial phase + anomalous phase + boundary + interpretation + spin and realizability limits</span></div>
+          <figcaption id="route-caption">Figure 1. Direct route dependencies. Neither a band gap nor opposite mass signs alone provide the Hall transport conclusion.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Qualification</th></tr></thead><tbody>
+          <tr><td>Spinless honeycomb tight-binding description</td><td><span class="status approximation">controlled approximation</span></td><td>The model is explicitly noninteracting, two-dimensional, and spinless.</td></tr>
+          <tr><td>Periodic zero-net flux to broken time reversal</td><td><span class="status principle">physical setup</span></td><td>Zero average flux is retained together with local chirality.</td></tr>
+          <tr><td>Same-sign masses to zero Hall response</td><td><span class="status approximation">selected continuous gapped deformation</span></td><td>The same selected path is continuous and keeps the gap open before the invariant is transported from the time-reversal reference.</td></tr>
+          <tr><td>Opposite signs to Hall transport</td><td><span class="status approximation">weak-field approximation</span></td><td>Landau-level and spectral-flow calculations plus the Středa principle are required.</td></tr>
+          <tr><td>Half-integer continuum story to lattice integer</td><td><span class="status interpretation">interpretive inference</span></td><td>The continuum does not fix the absolute response; high-energy lattice completion is essential.</td></tr>
+          <tr><td>Spin and microscopic realization</td><td><span class="status open">scope limitation</span></td><td>Zeeman closure, metallic overlap, and realizability qualifications remain in the complete result.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="model">
+        <div class="section-head"><span class="section-number">02</span><h2>Zero net flux and broken time reversal coexist in the lattice model</h2></div>
+        <p class="lead">The model has two honeycomb sublattices, real nearest-neighbor hopping, second-neighbor hopping, and a staggered sublattice potential. A periodic local flux pattern breaks time reversal while its total flux through each unit cell vanishes. The Bloch calculation supplies a periodic vector potential, phases the second-neighbor hopping, and produces the two-band Hamiltonian.</p>
+
+        <div class="equation" id="eq-model">
+          periodic local flux + zero unit-cell flux
+          → broken time reversal with no net external flux,
+          <br>
+          phased second-neighbor hopping + staggered sublattice potential
+          → two-band Bloch Hamiltonian,
+          <br>
+          m<sub>+</sub> = M - 3 sqrt(3) t<sub>2</sub> sin(phi),
+          &nbsp;&nbsp;m<sub>-</sub> = M + 3 sqrt(3) t<sub>2</sub> sin(phi).
+          <span class="condition">spinless noninteracting honeycomb approximation</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The band calculation asserts nonoverlap of the two bands and says the gap closes exactly when a corner mass vanishes. Thus the two mass-zero lines form the encoded phase boundaries. Zero net flux does not imply time-reversal symmetry; Lean gives that separation as a formal witness.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Established honeycomb band model</span><span class="status paper-derivation">Bloch + band/mass calculations</span></div><p>The setup and source-supplied calculations first produce separate Bloch and mass outputs. Those outputs jointly establish local chirality at zero net flux, the phased Bloch Hamiltonian, nonoverlapping bands, both corner masses, and their gap-closing condition.</p><span class="source-anchor"><code>flux_and_bloch_calculation_applies_to_selected_model</code> · <code>band_and_mass_calculation_applies_to_bloch_output</code> · <code>selected_model_outputs_establish_the_gapped_band_model</code> · PRL pp. 2015–2016</span></div>
+      </section>
+
+      <section id="phases">
+        <div class="section-head"><span class="section-number">03</span><h2>Same-sign and opposite-sign masses are not merely two labels on the same proof</h2></div>
+        <h3>Same signs: deformation to a trivial reference</h3>
+        <p class="lead">The reference description is time-reversal invariant, Hall response is odd under time reversal, and its normal Hall index vanishes. The formalization selects one deformation object, states separately that it is continuous from the reference to the same-sign model and that the occupied band remains separated by a gap along it, then transports the Hall index along that same object.</p>
+
+        <div class="equation" id="eq-trivial">
+          time-reversal reference with Hall index 0
+          + same-sign masses + selected continuous deformation + gap preserved along it
+          → invariant index 0 → trivial integer Hall phase.
+          <span class="condition">continuity and gap preservation are independent required premises on one selected path</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Same-sign phase theorem</span><span class="status approximation">deformation argument</span></div><p>The mass-region selection, deformation calculation, reference-index calculation, and transport calculation are distinct source inputs. Their selected outputs, together with the reference, establish the zero-index phase.</p><span class="source-anchor"><code>same_sign_selection_applies_to_mass_output</code> · <code>same_sign_deformation_calculation_applies</code> · <code>trivial_index_transport_calculation_applies</code> · <code>same_sign_outputs_establish_the_zero_hall_reference_phase</code> · PRL p. 2017</span></div>
+
+        <h3>Opposite signs: a transport calculation is still needed</h3>
+        <p>The anomalous setup selects the occupied valence band, places the Fermi level in a gap, assumes zero-temperature linear response, and identifies the conductance quantum as e<sup>2</sup>/h. It then introduces a weak uniform probe field. Opposite signs by themselves do not supply conductance.</p>
+      </section>
+
+      <section id="transport">
+        <div class="section-head"><span class="section-number">04</span><h2>Zero-mode spectral flow produces a one-level density shift, and Středa turns it into transport</h2></div>
+        <p class="lead">Near the two zone corners, the weak-field calculation produces independent Dirac Hamiltonians and relativistic Landau spectra. Nonzero levels pair between the two bands. The zero modes behave differently: their flow is controlled by the corresponding mass sign.</p>
+
+        <div class="equation" id="eq-flow">
+          opposite corner-mass signs
+          + mass-dependent zero-mode flow
+          → occupied-level count changes by one
+          → induced charge density of one filled level.
+          <span class="condition">nonzero Landau levels pair; the unpaired change comes from zero modes</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>The Streda thermodynamic relation is a separate physical input connecting the actual charge-density derivative to Hall conductance at fixed chemical potential and zero temperature. <code>SignedSpectralFlowFormulaAt</code> supplies the signed density slope and mass-sign relation. Derivative uniqueness then derives <code>PrintedOppositeMassStredaFormulaAt</code> before the abstract output predicates are recovered. The leading weak-field values are distinguished from arbitrary finite-field values of the actual density curves.</p>
+
+        <div class="equation" id="eq-hall">
+          Delta n = nu e B<sub>0</sub>/h,
+          &nbsp;&nbsp;Delta rho = e Delta n = nu e<sup>2</sup> B<sub>0</sub>/h,
+          <br>
+          sigma<sub>xy</sub> = d rho/dB<sub>0</sub>,
+          <br>
+          2 nu = sgn(m<sub>-</sub>) - sgn(m<sub>+</sub>),
+          &nbsp;&nbsp;sigma<sub>xy</sub> = nu e<sup>2</sup>/h,
+          <br>
+          opposite signs → |nu| = 1.
+          <span class="condition">leading weak-field density differences; the derivative is evaluated at B<sub>0</sub> = 0 at fixed chemical potential and zero temperature</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Opposite-sign anomalous Hall theorem</span><span class="status paper-derivation">weak-field calculation + printed formula + physical principle</span></div><p><code>streda_hall_calculation_retains_printed_mass_and_response_formula</code> projects Haldane's literal mass, density, index, and conductance bundle from the checked branch. The route then retains every intermediate link as a separate output: selected opposite-mass probe, assembled weak-field setup, corner Dirac theories, relativistic levels, pairing, zero-mode flow, one-level count and density, the printed formula, Středa response, unit index, integer band index, conductance, and quantization.</p><span class="source-anchor"><code>model_response_and_probe_establish_opposite_mass_weak_field_setup</code> · <code>dirac_landau_level_calculation_applies</code> · <code>streda_hall_calculation_retains_printed_mass_and_response_formula</code> · <code>streda_hall_calculation_applies</code> · <code>opposite_mass_outputs_establish_unit_integer_hall_response</code> · PRL pp. 2016–2017</span></div>
+      </section>
+
+      <p>Negative-chirality curves realize the complete signed density response. Separate countermodels show that matching density values at one field does not determine a derivative, and that a normalized zero-field derivative does not fix a finite-field density. <code>certified_streda_route_retains_actual_signed_differential_response</code> exposes the actual derivative and the signed unit index from the source-route certificate.</p>
+
+      <section id="parity">
+        <div class="section-head"><span class="section-number">05</span><h2>The half-integer continuum contribution is an ambiguity, not the final lattice answer</h2></div>
+        <p class="lead">On a phase boundary, one corner mass vanishes and the low-energy spectrum contains one undoubled massless chiral fermion. In the continuum description the Dirac sea has no lower bound, so the absolute Hall value is ambiguous; its zero mode suggests a half-integer contribution.</p>
+
+        <div class="equation" id="eq-parity">
+          one critical massless cone
+          → unbounded continuum sea + ambiguous absolute Hall value
+          → suggested half contribution,
+          <br>
+          high-energy lattice states supply the missing half
+          → full lattice response is integer.
+          <span class="condition">low-energy continuum interpretation completed by high-energy lattice physics</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>A formal countermodel enforces the same boundary: possessing a single continuum Dirac cone does not fix an absolute Hall response. The critical-mode, continuum-ambiguity, and lattice-restoration bridges are separate source-supplied interpretive calculations, and the lattice restoration is therefore not optional bookkeeping.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Parity-anomaly interpretation</span><span class="status interpretation">three-part interpretive route</span></div><p>The critical-mode, continuum-ambiguity, and lattice-restoration propositions jointly establish the encoded parity interpretation.</p><span class="source-anchor"><code>critical_mode_continuum_ambiguity_and_lattice_completion_establish_parity_interpretation</code> · PRL p. 2017</span></div>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">06</span><h2>The complete result includes spin and realizability limits</h2></div>
+        <p class="lead">The scope assessment is a six-part conjunction. Spin degeneracy doubles the Hall response. Zeeman splitting can close the gap, and excessive splitting can produce a metal. The proposed microscopic model is unlikely to be directly realizable. Magnetic ordering can nevertheless realize a zero-net-field Hall effect. A time-reversal-preserving spin–orbit term cannot produce the claimed anomaly.</p>
+
+        <div class="equation" id="eq-scope">
+          spin degeneracy → doubled response,
+          <br>
+          Zeeman overlap → possible gap closure → possible metal,
+          <br>
+          time-reversal-preserving spin–orbit coupling → not this anomaly.
+          <span class="condition">physical scope is an explicit dependency of the complete conclusion</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Complete scoped result</span><span class="status open">checked synthesis with scope retained</span></div><p>The complete theorem conjoins the established model, trivial phase, anomalous phase, calculated boundary, assembled parity interpretation, and all six scope clauses.</p><span class="source-anchor"><code>model_phase_outputs_and_scope_establish_complete_result</code> · PRL pp. 2015–2018</span></div>
+      </section>
+
+      <section id="shared">
+        <div class="section-head"><span class="section-number">07</span><h2>The anomalous phase realizes a shared gapped-band Hall-quantization pattern</h2></div>
+        <p class="lead">The shared adapter selects the anomalous description, honeycomb system, occupied band, integer index, conductance, conductance quantum, and band regime. The anomalous setup realizes the periodic two-dimensional gapped-band premises; the anomalous phase supplies the integer index, Hall conductance, and conductance-equals-index-times-quantum relation together through its Středa output. The shared contract treats index and transport as sibling calculations, so it does not reverse Haldane's route into TKNN's integrality-before-normalization order.</p>
+
+        <p>The source-sensitive projection records how Haldane earns that shared result. <code>HaldaneGappedBandHallDerivation</code> selects the opposite-mass weak-field spectral-flow and Středa derivation. <code>HaldaneGappedBandHallDerivationObtains</code> requires the raw weak-field setup, Dirac Landau-level calculation, zero-mode counting calculation, actual thermodynamic relation, and Hall calculation. <code>opposite_mass_spectral_flow_and_streda_realize_source_structural_gapped_band_hall_explanation</code> retains this source token without identifying it with TKNN's Kubo-curvature and phase-winding derivation.</p>
+
+        <p>The framework's value-bearing source readout independently retains zero uniform background flux, canceling local flux, complex next-neighbor hopping, the original nearest-neighbor hopping bound |t2/t1| &lt; 1/3, and the printed corner masses <code>M - 3*sqrt(3)*t2*sin(phi)</code> and <code>M + 3*sqrt(3)*t2*sin(phi)</code>. It distinguishes the weak auxiliary probe and Středa density shift from a substituted Berry-curvature derivation, keeps the ambiguous continuum half separate from the restoring lattice half, and realizes the trivial, anomalous, undoubled critical, protected spin-doubled, and Zeeman-metal phases as distinct inhabited models.</p>
+
+        <div class="equation" id="eq-shared">
+          valid periodic gapped band + selected occupied sector + linear response
+          + integer index + Hall conductance = index × conductance quantum
+          → established shared gapped-band Hall quantization.
+          <span class="condition">the exact Haldane model is retained by the shared model</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>Theory/world grounding is not inferred from quantization alone. It requires the anomalous pre-output gapped-band setup, explicit theory use, representation of a zero-field Hall material, and transfer bridges for every shared claim. It assumes no spectral-flow, Středa, integer-index, or Hall-response output. Once the independent technical result is also supplied, the grounded theorem transfers all claims to both theory and world.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Shared realization, source, and grounding</span><span class="status deduction">raw derivation + output-led result + setup-bounded bridges</span></div><p>The granular opposite-mass spectral-flow/Středa inputs directly realize the shared route and its Haldane-specific source explanation. The anomalous phase separately establishes the output-led quantization endpoint; setup and interpretation hypotheses ground the model in the selected theory and material.</p><span class="source-anchor"><code>opposite_mass_spectral_flow_and_streda_realize_shared_quantization_route</code> · <code>opposite_mass_spectral_flow_and_streda_realize_structural_gapped_band_hall_explanation</code> · <code>opposite_mass_spectral_flow_and_streda_realize_source_structural_gapped_band_hall_explanation</code> · <code>gapped_band_hall_model_inputs_establish_theory_model_grounding</code></span></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-model" data-concept-definition><h3>Honeycomb band model</h3><p>A spinless noninteracting two-sublattice tight-binding model with nearest- and second-neighbor hopping and staggered potential.</p><span class="source-anchor"><code>HoneycombModelSetup</code></span></article>
+          <article class="concept-entry" id="concept-flux" data-concept-definition><h3>Zero-net-flux chirality</h3><p>A periodic local flux pattern that breaks time reversal while integrating to zero flux per unit cell.</p><span class="source-anchor"><code>ZeroNetFluxChiralitySetup</code></span></article>
+          <article class="concept-entry" id="concept-masses" data-concept-definition><h3>Corner Dirac masses</h3><p>The two low-energy mass parameters whose signs distinguish phases and whose zeros close the band gap.</p><span class="source-anchor"><code>BandAndMassCalculation</code></span></article>
+          <article class="concept-entry" id="concept-trivial" data-concept-definition><h3>Same-sign trivial phase</h3><p>The phase connected to the zero-Hall time-reversal reference by one selected continuous path whose gap remains open.</p><span class="source-anchor"><code>EstablishedSameSignTrivialPhase</code></span></article>
+          <article class="concept-entry" id="concept-anomalous" data-concept-definition><h3>Opposite-sign anomalous phase</h3><p>The unit-index integer Hall phase established through weak-field zero-mode counting and Středa response.</p><span class="source-anchor"><code>EstablishedAnomalousHallPhase</code></span></article>
+          <article class="concept-entry" id="concept-flow" data-concept-definition><h3>Zero-mode spectral flow</h3><p>Mass-sign-dependent migration of the unpaired Dirac zero modes, producing a one-level occupancy shift.</p><span class="source-anchor"><code>SpectralFlowCountingCalculation</code></span></article>
+          <article class="concept-entry" id="concept-streda" data-concept-definition><h3>Středa relation</h3><p>The physical principle converting the induced density response into Hall conductance.</p><span class="source-anchor"><code>StredaHallCalculation</code></span></article>
+          <article class="concept-entry" id="concept-parity" data-concept-definition><h3>Parity-anomaly interpretation</h3><p>A half-integer continuum suggestion whose missing half is supplied by high-energy lattice states.</p><span class="source-anchor"><code>ParityAnomalyInterpretation</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Spin and realizability scope</h3><p>Response doubling, Zeeman gap closure, metallic overlap, microscopic limitations, magnetic ordering, and the time-reversal objection.</p><span class="source-anchor"><code>SpinAndRealizabilityScope</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared gapped-band quantization</h3><p>The reusable integer-index and conductance relation realized by the selected anomalous band model.</p><span class="source-anchor"><code>sharedGappedBandHallModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, countermodels, and formal provenance</h2></div>
+        <p>The source map declares five routes and forty-two claims. It keeps source-supplied selections and calculation contracts distinct from the physical outputs obtained by applying them. Coverage interprets every atom, reconstructs exact declared premises through <code>ClaimsHold</code>, uses inherited route certificates only for predecessor availability, and proves semantic realization exhaustive.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependency</th><th>Declared outputs</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Honeycomb band model</td><td>—</td><td>Setup, chirality, Bloch/mass contracts, Bloch/mass outputs, established model</td><td><span class="status approximation">controlled model + paper calculations</span></td></tr>
+          <tr><td>Same-sign trivial phase</td><td>Honeycomb model</td><td>Reference, mass-region selection, deformation and transport contracts, selected outputs, zero-index phase</td><td><span class="status approximation">deformation argument</span></td></tr>
+          <tr><td>Opposite-sign anomalous phase</td><td>Honeycomb model</td><td>Response setup, opposite-mass selection, weak-field outputs, printed mass/Středa formula, Středa outputs, unit Hall phase, boundary</td><td><span class="status approximation">weak-field calculation + principle</span></td></tr>
+          <tr><td>Parity-anomaly interpretation</td><td>Anomalous phase</td><td>Critical, continuum, and lattice calculation contracts plus their outputs and assembled interpretation</td><td><span class="status interpretation">interpretive inference</span></td></tr>
+          <tr><td>Scope and conclusion</td><td>All four prior routes</td><td>Physical scope and complete result</td><td><span class="status open">scope-limited synthesis</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Band model · <code>honeycomb_band_model_route_is_semantically_realized</code></summary><div>Applies premise-free Bloch and mass contracts to the selected setup, then assembles only the recovered outputs.</div></details>
+        <details><summary>Trivial phase · <code>same_sign_trivial_phase_route_is_semantically_realized</code></summary><div>Uses the model certificate only for predecessor availability; same-sign selection, path construction, zero-index, and transport each consume their checked premise maps.</div></details>
+        <details><summary>Anomalous phase · <code>opposite_sign_anomalous_phase_route_is_semantically_realized</code></summary><div>Uses the model certificate only for predecessor availability; the selected response, probe, Landau, counting, Středa, and phase-diagram steps each recover exact inputs.</div></details>
+        <details><summary>Parity interpretation · <code>parity_anomaly_interpretation_route_is_semantically_realized</code></summary><div>Applies explicit critical, continuum, and lattice interpretation contracts before assembling the parity proposition.</div></details>
+        <details><summary>Complete scope · <code>scope_and_conclusion_route_is_semantically_realized</code></summary><div>Recovers all six final premises from the checked map and certifies the scope-qualified conjunction.</div></details>
+
+        <h3>Selected formal non-implications</h3>
+        <p>The summary counts the independent Lean fidelity inventory. This table illustrates selected paper-local or shared-framework witnesses; it does not define that inventory.</p>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Continuity of a selected deformation, or gap preservation alone</td><td>The other required path property</td><td><code>continuity_and_gap_preservation_are_independent</code></td></tr>
+          <tr><td>Zero net flux</td><td>Time-reversal invariance</td><td><code>zero_net_flux_does_not_imply_time_reversal_symmetry</code></td></tr>
+          <tr><td>A band gap</td><td>Distinction between trivial and anomalous Hall phases</td><td><code>a_band_gap_alone_does_not_distinguish_trivial_and_anomalous_phases</code></td></tr>
+          <tr><td>A single continuum Dirac cone</td><td>An absolute Hall value</td><td><code>a_single_continuum_dirac_cone_does_not_fix_absolute_hall_response</code></td></tr>
+          <tr><td>Opposite mass signs</td><td>Hall conductance without Středa response</td><td><code>opposite_mass_signs_without_streda_do_not_supply_transport</code></td></tr>
+          <tr><td>Named Středa calculation</td><td>Printed mass, density, index, and conductance formula</td><td><code>named_streda_calculation_does_not_supply_printed_mass_and_response_formula</code></td></tr>
+          <tr><td>Spin degeneracy</td><td>Gap protection against Zeeman overlap</td><td><code>spin_degeneracy_does_not_protect_the_gap_against_zeeman_overlap</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, and <code>routes_have_exact_predecessor_graph</code> certify graph structure. The independent-hypothesis audits require every selection, calculation, Středa, interpretation, and scope contract to have no fabricated antecedent. The result-step audits require exact premise lists for every derived Bloch, mass, deformation, transport, weak-field, Středa, phase-diagram, parity, and final output. <code>anomalous_route_exposes_printed_mass_and_streda_formula</code> checks that the equation bundle is exported from the checked density/Středa branch. <code>every_source_claim_has_semantics</code> covers all forty-two claims, and <code>route_semantic_realization_is_exhaustive</code> covers all five routes. The same-sign atom retains one selected deformation plus separate continuity and gap-preservation facts; a finite countermodel blocks either fact from silently supplying the other. Status theorems preserve the anomalous phase’s weak-field approximation, the lattice restoration’s interpretive status, and the complete result’s realizability scope.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>F. D. M. Haldane, <em>Model for a Quantum Hall Effect without Landau Levels: Condensed-Matter Realization of the Parity Anomaly</em>, Physical Review Letters 61 (1988), 2015–2018.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (66)</h3>
+            <p class="identifier-run"><code>source_density_and_streda_determine_printed_response</code><span aria-hidden="true"> · </span><code>flux_and_bloch_calculation_applies_to_selected_model</code><span aria-hidden="true"> · </span><code>bloch_calculation_retains_printed_pauli_coefficient_formula</code><span aria-hidden="true"> · </span><code>band_and_mass_calculation_applies_to_bloch_output</code><span aria-hidden="true"> · </span><code>zero_net_flux_honeycomb_construction_establishes_the_gapped_band_model</code><span aria-hidden="true"> · </span><code>selected_model_outputs_establish_the_gapped_band_model</code><span aria-hidden="true"> · </span><code>same_sign_selection_applies_to_mass_output</code><span aria-hidden="true"> · </span><code>same_sign_deformation_calculation_applies</code><span aria-hidden="true"> · </span><code>trivial_reference_index_calculation_applies</code><span aria-hidden="true"> · </span><code>trivial_index_transport_calculation_applies</code><span aria-hidden="true"> · </span><code>same_sign_masses_deform_to_the_zero_hall_reference_phase</code><span aria-hidden="true"> · </span><code>same_sign_outputs_establish_the_zero_hall_reference_phase</code><span aria-hidden="true"> · </span><code>same_sign_deformation_retains_continuous_gap_preserving_path</code><span aria-hidden="true"> · </span><code>opposite_mass_selection_applies_to_mass_output</code><span aria-hidden="true"> · </span><code>model_response_and_probe_establish_opposite_mass_weak_field_setup</code><span aria-hidden="true"> · </span><code>dirac_landau_level_calculation_applies</code><span aria-hidden="true"> · </span><code>dirac_landau_calculation_retains_printed_valley_spectrum_formula</code><span aria-hidden="true"> · </span><code>spectral_flow_counting_calculation_applies</code><span aria-hidden="true"> · </span><code>opposite_mass_signs_force_a_signed_unit_index</code><span aria-hidden="true"> · </span><code>signed_spectral_flow_and_streda_give_printed_response</code><span aria-hidden="true"> · </span><code>streda_hall_calculation_applies</code><span aria-hidden="true"> · </span><code>streda_hall_calculation_retains_printed_mass_and_response_formula</code><span aria-hidden="true"> · </span><code>streda_formula_has_actual_signed_differential_response</code><span aria-hidden="true"> · </span><code>opposite_mass_spectral_flow_and_streda_give_unit_integer_hall_response</code><span aria-hidden="true"> · </span><code>opposite_mass_outputs_establish_unit_integer_hall_response</code><span aria-hidden="true"> · </span><code>phase_diagram_calculation_applies_to_mass_output</code><span aria-hidden="true"> · </span><code>critical_fermion_calculation_applies</code><span aria-hidden="true"> · </span><code>continuum_hall_ambiguity_calculation_applies</code><span aria-hidden="true"> · </span><code>lattice_integer_restoration_calculation_applies</code><span aria-hidden="true"> · </span><code>critical_mode_continuum_ambiguity_and_lattice_completion_establish_parity_interpretation</code><span aria-hidden="true"> · </span><code>model_phase_routes_and_scope_establish_complete_result</code><span aria-hidden="true"> · </span><code>model_phase_outputs_and_scope_establish_complete_result</code><span aria-hidden="true"> · </span><code>shared_gapped_band_hall_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>shared_gapped_band_hall_model_retains_all_physical_indices</code><span aria-hidden="true"> · </span><code>anomalous_setup_realizes_shared_gapped_band_setup</code><span aria-hidden="true"> · </span><code>opposite_mass_spectral_flow_and_streda_realize_shared_quantization_route</code><span aria-hidden="true"> · </span><code>opposite_mass_spectral_flow_and_streda_realize_structural_gapped_band_hall_explanation</code><span aria-hidden="true"> · </span><code>opposite_mass_spectral_flow_and_streda_realize_source_structural_gapped_band_hall_explanation</code><span aria-hidden="true"> · </span><code>anomalous_phase_realizes_shared_quantization_route</code><span aria-hidden="true"> · </span><code>anomalous_phase_realizes_structural_shared_gapped_band_hall_explanation</code><span aria-hidden="true"> · </span><code>anomalous_phase_establishes_shared_gapped_band_hall_quantization</code><span aria-hidden="true"> · </span><code>anomalous_phase_exhibits_nonvacuous_shared_gapped_band_hall_quantization</code><span aria-hidden="true"> · </span><code>anomalous_phase_realizes_every_shared_gapped_band_claim</code><span aria-hidden="true"> · </span><code>gapped_band_hall_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>established_anomalous_phase_and_grounding_establish_shared_grounding</code><span aria-hidden="true"> · </span><code>grounded_shared_gapped_band_quantization_transfers_every_claim</code><span aria-hidden="true"> · </span><code>printed_bloch_pauli_coefficient_formula_is_nonvacuous</code><span aria-hidden="true"> · </span><code>named_bloch_hamiltonian_does_not_supply_printed_pauli_coefficients</code><span aria-hidden="true"> · </span><code>bloch_scalar_nearest_neighbor_chiral_and_geometry_terms_are_independent</code><span aria-hidden="true"> · </span><code>printed_valley_dirac_landau_spectrum_is_nonvacuous</code><span aria-hidden="true"> · </span><code>named_landau_spectrum_does_not_supply_valley_signed_zero_mode</code><span aria-hidden="true"> · </span><code>valley_commutator_ladder_pairing_zero_mode_and_field_reversal_are_independent</code><span aria-hidden="true"> · </span><code>printed_number_density_charge_density_and_direct_streda_relation_are_nonvacuous</code><span aria-hidden="true"> · </span><code>legacy_number_density_mislabeled_as_charge_contradicts_original_streda</code><span aria-hidden="true"> · </span><code>named_streda_calculation_does_not_supply_printed_mass_and_response_formula</code><span aria-hidden="true"> · </span><code>negative_chirality_retains_source_formula_not_positive_only_density</code><span aria-hidden="true"> · </span><code>signed_density_curves_realize_actual_streda_response</code><span aria-hidden="true"> · </span><code>matching_finite_field_density_values_do_not_supply_streda_derivative</code><span aria-hidden="true"> · </span><code>signed_differential_response_does_not_fix_finite_field_density</code><span aria-hidden="true"> · </span><code>complete_reduced_haldane_readout_realizes_source_boundaries</code><span aria-hidden="true"> · </span><code>continuity_and_gap_preservation_are_independent</code><span aria-hidden="true"> · </span><code>zero_net_flux_does_not_imply_time_reversal_symmetry</code><span aria-hidden="true"> · </span><code>a_band_gap_alone_does_not_distinguish_trivial_and_anomalous_phases</code><span aria-hidden="true"> · </span><code>a_single_continuum_dirac_cone_does_not_fix_absolute_hall_response</code><span aria-hidden="true"> · </span><code>opposite_mass_signs_without_streda_do_not_supply_transport</code><span aria-hidden="true"> · </span><code>spin_degeneracy_does_not_protect_the_gap_against_zeeman_overlap</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (10)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>bloch_output_source_atom_retains_printed_pauli_coefficients</code><span aria-hidden="true"> · </span><code>landau_output_source_atom_retains_printed_valley_spectrum</code><span aria-hidden="true"> · </span><code>honeycomb_band_model_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>same_sign_trivial_phase_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>opposite_sign_anomalous_phase_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>parity_anomaly_interpretation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>scope_and_conclusion_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (14)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>early_source_inputs_and_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>late_source_inputs_and_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>model_and_trivial_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>anomalous_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>parity_and_scope_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>anomalous_route_exposes_printed_mass_and_streda_formula</code><span aria-hidden="true"> · </span><code>anomalous_phase_retains_weak_field_approximation</code><span aria-hidden="true"> · </span><code>lattice_restoration_retains_interpretive_status</code><span aria-hidden="true"> · </span><code>complete_result_retains_realizability_scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (42)</h3>
+            <p class="identifier-run"><code>honeycombModelSetup</code><span aria-hidden="true"> · </span><code>zeroNetFluxChirality</code><span aria-hidden="true"> · </span><code>fluxBlochCalculation</code><span aria-hidden="true"> · </span><code>blochHamiltonianOutput</code><span aria-hidden="true"> · </span><code>bandMassCalculation</code><span aria-hidden="true"> · </span><code>bandMassOutput</code><span aria-hidden="true"> · </span><code>establishedHoneycombModel</code><span aria-hidden="true"> · </span><code>timeReversalReference</code><span aria-hidden="true"> · </span><code>sameSignRegionSelection</code><span aria-hidden="true"> · </span><code>sameSignMasses</code><span aria-hidden="true"> · </span><code>sameSignDeformationCalculation</code><span aria-hidden="true"> · </span><code>gappedDeformation</code><span aria-hidden="true"> · </span><code>referenceIndexCalculation</code><span aria-hidden="true"> · </span><code>referenceZeroIndex</code><span aria-hidden="true"> · </span><code>trivialIndexTransportCalculation</code><span aria-hidden="true"> · </span><code>trivialIndexTransport</code><span aria-hidden="true"> · </span><code>trivialZeroHallPhase</code><span aria-hidden="true"> · </span><code>anomalousResponseSetup</code><span aria-hidden="true"> · </span><code>oppositeMassSelection</code><span aria-hidden="true"> · </span><code>oppositeMassProbe</code><span aria-hidden="true"> · </span><code>oppositeMassWeakFieldSetup</code><span aria-hidden="true"> · </span><code>diracLandauCalculation</code><span aria-hidden="true"> · </span><code>diracLandauLevels</code><span aria-hidden="true"> · </span><code>zeroModeSpectralFlow</code><span aria-hidden="true"> · </span><code>spectralFlowCountingCalculation</code><span aria-hidden="true"> · </span><code>oneLevelDensityShift</code><span aria-hidden="true"> · </span><code>stredaRelation</code><span aria-hidden="true"> · </span><code>stredaHallCalculation</code><span aria-hidden="true"> · </span><code>stredaHallOutput</code><span aria-hidden="true"> · </span><code>printedOppositeMassStredaFormula</code><span aria-hidden="true"> · </span><code>anomalousUnitHallPhase</code><span aria-hidden="true"> · </span><code>phaseDiagramCalculation</code><span aria-hidden="true"> · </span><code>phaseDiagram</code><span aria-hidden="true"> · </span><code>criticalFermionCalculation</code><span aria-hidden="true"> · </span><code>criticalUndoubledFermion</code><span aria-hidden="true"> · </span><code>continuumAmbiguityCalculation</code><span aria-hidden="true"> · </span><code>continuumHalfIntegerAmbiguity</code><span aria-hidden="true"> · </span><code>latticeRestorationCalculation</code><span aria-hidden="true"> · </span><code>latticeIntegerRestoration</code><span aria-hidden="true"> · </span><code>parityAnomalyInterpretation</code><span aria-hidden="true"> · </span><code>spinAndRealizabilityScope</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (42)</h3>
+            <p class="identifier-run"><code>modelSetup</code><span aria-hidden="true"> · </span><code>zeroFluxChirality</code><span aria-hidden="true"> · </span><code>blochCalculation</code><span aria-hidden="true"> · </span><code>blochOutput</code><span aria-hidden="true"> · </span><code>massCalculation</code><span aria-hidden="true"> · </span><code>massOutput</code><span aria-hidden="true"> · </span><code>modelResult</code><span aria-hidden="true"> · </span><code>referencePhase</code><span aria-hidden="true"> · </span><code>sameSignSelection</code><span aria-hidden="true"> · </span><code>sameSign</code><span aria-hidden="true"> · </span><code>deformationCalculation</code><span aria-hidden="true"> · </span><code>deformation</code><span aria-hidden="true"> · </span><code>referenceIndexCalculation</code><span aria-hidden="true"> · </span><code>referenceZeroIndex</code><span aria-hidden="true"> · </span><code>transportCalculation</code><span aria-hidden="true"> · </span><code>transportOutput</code><span aria-hidden="true"> · </span><code>trivialPhase</code><span aria-hidden="true"> · </span><code>responseSetup</code><span aria-hidden="true"> · </span><code>oppositeMassSelection</code><span aria-hidden="true"> · </span><code>oppositeMassProbe</code><span aria-hidden="true"> · </span><code>oppositeMassSetup</code><span aria-hidden="true"> · </span><code>landauCalculation</code><span aria-hidden="true"> · </span><code>landauOutput</code><span aria-hidden="true"> · </span><code>spectralFlow</code><span aria-hidden="true"> · </span><code>countingCalculation</code><span aria-hidden="true"> · </span><code>densityShift</code><span aria-hidden="true"> · </span><code>stredaRelation</code><span aria-hidden="true"> · </span><code>stredaCalculation</code><span aria-hidden="true"> · </span><code>stredaOutput</code><span aria-hidden="true"> · </span><code>stredaFormula</code><span aria-hidden="true"> · </span><code>anomalousPhase</code><span aria-hidden="true"> · </span><code>phaseDiagramCalculation</code><span aria-hidden="true"> · </span><code>phaseDiagram</code><span aria-hidden="true"> · </span><code>criticalCalculation</code><span aria-hidden="true"> · </span><code>criticalFermion</code><span aria-hidden="true"> · </span><code>continuumCalculation</code><span aria-hidden="true"> · </span><code>continuumAmbiguity</code><span aria-hidden="true"> · </span><code>latticeCalculation</code><span aria-hidden="true"> · </span><code>latticeRestoration</code><span aria-hidden="true"> · </span><code>parityInterpretation</code><span aria-hidden="true"> · </span><code>physicalScope</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (42)</h3>
+            <p class="identifier-run"><code>stateHoneycombModel</code><span aria-hidden="true"> · </span><code>stateZeroNetFluxChirality</code><span aria-hidden="true"> · </span><code>supplyBlochCalculation</code><span aria-hidden="true"> · </span><code>deriveBlochHamiltonian</code><span aria-hidden="true"> · </span><code>supplyBandMassCalculation</code><span aria-hidden="true"> · </span><code>deriveBandMasses</code><span aria-hidden="true"> · </span><code>assembleModelResult</code><span aria-hidden="true"> · </span><code>stateTimeReversalReference</code><span aria-hidden="true"> · </span><code>supplySameSignSelection</code><span aria-hidden="true"> · </span><code>deriveSameSignMasses</code><span aria-hidden="true"> · </span><code>supplySameSignDeformationCalculation</code><span aria-hidden="true"> · </span><code>deriveGappedDeformation</code><span aria-hidden="true"> · </span><code>supplyReferenceIndexCalculation</code><span aria-hidden="true"> · </span><code>deriveReferenceZeroIndex</code><span aria-hidden="true"> · </span><code>supplyTrivialIndexTransportCalculation</code><span aria-hidden="true"> · </span><code>deriveTrivialIndexTransport</code><span aria-hidden="true"> · </span><code>deriveTrivialPhase</code><span aria-hidden="true"> · </span><code>stateAnomalousResponseSetup</code><span aria-hidden="true"> · </span><code>supplyOppositeMassSelection</code><span aria-hidden="true"> · </span><code>deriveOppositeMassProbe</code><span aria-hidden="true"> · </span><code>assembleOppositeMassWeakFieldSetup</code><span aria-hidden="true"> · </span><code>supplyDiracLandauCalculation</code><span aria-hidden="true"> · </span><code>deriveDiracLandauLevels</code><span aria-hidden="true"> · </span><code>extractZeroModeSpectralFlow</code><span aria-hidden="true"> · </span><code>supplySpectralFlowCountingCalculation</code><span aria-hidden="true"> · </span><code>deriveOneLevelDensityShift</code><span aria-hidden="true"> · </span><code>stateStredaRelation</code><span aria-hidden="true"> · </span><code>supplyStredaHallCalculation</code><span aria-hidden="true"> · </span><code>deriveStredaHallOutput</code><span aria-hidden="true"> · </span><code>retainPrintedOppositeMassStredaFormula</code><span aria-hidden="true"> · </span><code>deriveAnomalousPhase</code><span aria-hidden="true"> · </span><code>supplyPhaseDiagramCalculation</code><span aria-hidden="true"> · </span><code>derivePhaseDiagram</code><span aria-hidden="true"> · </span><code>supplyCriticalFermionCalculation</code><span aria-hidden="true"> · </span><code>deriveCriticalUndoubledFermion</code><span aria-hidden="true"> · </span><code>supplyContinuumAmbiguityCalculation</code><span aria-hidden="true"> · </span><code>deriveContinuumAmbiguity</code><span aria-hidden="true"> · </span><code>supplyLatticeRestorationCalculation</code><span aria-hidden="true"> · </span><code>deriveLatticeRestoration</code><span aria-hidden="true"> · </span><code>assembleParityInterpretation</code><span aria-hidden="true"> · </span><code>stateSpinAndRealizabilityScope</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (5)</h3>
+            <p class="identifier-run"><code>honeycombBandModel</code><span aria-hidden="true"> · </span><code>sameSignTrivialPhase</code><span aria-hidden="true"> · </span><code>oppositeSignAnomalousPhase</code><span aria-hidden="true"> · </span><code>parityAnomalyInterpretation</code><span aria-hidden="true"> · </span><code>scopeAndConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (5)</h3>
+            <p class="identifier-run"><code>zeroNetFluxBandConstruction</code><span aria-hidden="true"> · </span><code>gappedReferenceDeformation</code><span aria-hidden="true"> · </span><code>weakFieldSpectralFlow</code><span aria-hidden="true"> · </span><code>lowHighEnergyInterpretation</code><span aria-hidden="true"> · </span><code>validityAndScope</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="honeycombBandModel">
+        <h3 data-route-field="identifier"><code>honeycombBandModel</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>zeroNetFluxBandConstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateHoneycombModel</code>, <code>stateZeroNetFluxChirality</code>, <code>supplyBlochCalculation</code>, <code>deriveBlochHamiltonian</code>, <code>supplyBandMassCalculation</code>, <code>deriveBandMasses</code>, <code>assembleModelResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>modelSetup</code>, <code>zeroFluxChirality</code>, <code>blochCalculation</code>, <code>blochOutput</code>, <code>massCalculation</code>, <code>massOutput</code>, <code>modelResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="sameSignTrivialPhase">
+        <h3 data-route-field="identifier"><code>sameSignTrivialPhase</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>gappedReferenceDeformation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>honeycombBandModel</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateTimeReversalReference</code>, <code>supplySameSignSelection</code>, <code>deriveSameSignMasses</code>, <code>supplySameSignDeformationCalculation</code>, <code>deriveGappedDeformation</code>, <code>supplyReferenceIndexCalculation</code>, <code>deriveReferenceZeroIndex</code>, <code>supplyTrivialIndexTransportCalculation</code>, <code>deriveTrivialIndexTransport</code>, <code>deriveTrivialPhase</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>referencePhase</code>, <code>sameSignSelection</code>, <code>sameSign</code>, <code>deformationCalculation</code>, <code>deformation</code>, <code>referenceIndexCalculation</code>, <code>referenceZeroIndex</code>, <code>transportCalculation</code>, <code>transportOutput</code>, <code>trivialPhase</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="oppositeSignAnomalousPhase">
+        <h3 data-route-field="identifier"><code>oppositeSignAnomalousPhase</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>weakFieldSpectralFlow</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>honeycombBandModel</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateAnomalousResponseSetup</code>, <code>supplyOppositeMassSelection</code>, <code>deriveOppositeMassProbe</code>, <code>assembleOppositeMassWeakFieldSetup</code>, <code>supplyDiracLandauCalculation</code>, <code>deriveDiracLandauLevels</code>, <code>extractZeroModeSpectralFlow</code>, <code>supplySpectralFlowCountingCalculation</code>, <code>deriveOneLevelDensityShift</code>, <code>stateStredaRelation</code>, <code>supplyStredaHallCalculation</code>, <code>deriveStredaHallOutput</code>, <code>retainPrintedOppositeMassStredaFormula</code>, <code>deriveAnomalousPhase</code>, <code>supplyPhaseDiagramCalculation</code>, <code>derivePhaseDiagram</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>responseSetup</code>, <code>oppositeMassSelection</code>, <code>oppositeMassProbe</code>, <code>oppositeMassSetup</code>, <code>landauCalculation</code>, <code>landauOutput</code>, <code>spectralFlow</code>, <code>countingCalculation</code>, <code>densityShift</code>, <code>stredaRelation</code>, <code>stredaCalculation</code>, <code>stredaOutput</code>, <code>stredaFormula</code>, <code>anomalousPhase</code>, <code>phaseDiagramCalculation</code>, <code>phaseDiagram</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="parityAnomalyInterpretation">
+        <h3 data-route-field="identifier"><code>parityAnomalyInterpretation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>lowHighEnergyInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>oppositeSignAnomalousPhase</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyCriticalFermionCalculation</code>, <code>deriveCriticalUndoubledFermion</code>, <code>supplyContinuumAmbiguityCalculation</code>, <code>deriveContinuumAmbiguity</code>, <code>supplyLatticeRestorationCalculation</code>, <code>deriveLatticeRestoration</code>, <code>assembleParityInterpretation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>criticalCalculation</code>, <code>criticalFermion</code>, <code>continuumCalculation</code>, <code>continuumAmbiguity</code>, <code>latticeCalculation</code>, <code>latticeRestoration</code>, <code>parityInterpretation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scopeAndConclusion">
+        <h3 data-route-field="identifier"><code>scopeAndConclusion</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>validityAndScope</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>honeycombBandModel</code>, <code>sameSignTrivialPhase</code>, <code>oppositeSignAnomalousPhase</code>, <code>parityAnomalyInterpretation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSpinAndRealizabilityScope</code>, <code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>physicalScope</code>, <code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving five routes, forty-two claims, the printed mass/Středa equation bundle, explicit selection/calculation contracts and their recovered outputs, the distinct selected continuous gap-preserving deformation and spectral-flow arguments, the weak-field and interpretive qualifications, seven formal non-implications, shared gapped-band Hall grounding, and every spin and realizability limitation.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Haldane1988.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Haldane1988/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Haldane1988/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-model","label":"Model: honeycomb bands","terms":["honeycomb band model","spinless honeycomb","tight-binding model","two sublattices"]},
+      {"target":"concept-flux","label":"Field: zero-net-flux chirality","terms":["zero-net-flux chirality","zero net flux","periodic local flux","broken time reversal"]},
+      {"target":"concept-masses","label":"Spectrum: corner masses","terms":["corner Dirac masses","corner masses","mass-zero lines","gap-closing conditions"]},
+      {"target":"concept-trivial","label":"Phase: same-sign trivial","terms":["same-sign trivial phase","same-sign masses","zero-Hall reference","gapped deformation","continuous deformation","gap-preserving path"]},
+      {"target":"concept-anomalous","label":"Phase: opposite-sign Hall","terms":["opposite-sign anomalous phase","opposite-sign masses","unit-index integer Hall phase"]},
+      {"target":"concept-flow","label":"Calculation: spectral flow","terms":["zero-mode spectral flow","zero-mode flow","one-level density shift"]},
+      {"target":"concept-streda","label":"Principle: Středa response","terms":["Středa relation","Středa response","density response"]},
+      {"target":"concept-parity","label":"Interpretation: parity anomaly","terms":["parity-anomaly interpretation","parity anomaly","continuum half-integer","missing half","lattice completion"]},
+      {"target":"concept-scope","label":"Scope: spin and realization","terms":["spin and realizability scope","Zeeman splitting","magnetic ordering","spin–orbit term"]},
+      {"target":"concept-shared","label":"Framework: gapped-band Hall","terms":["shared gapped-band quantization","gapped-band Hall quantization","zero-field Hall material"]},
+      {"target":"eq-model","label":"Equation 1: zero-flux model","terms":["phased second-neighbor hopping","two-band Bloch Hamiltonian"]},
+      {"target":"eq-trivial","label":"Equation 2: trivial phase","terms":["Hall index 0","invariant index"]},
+      {"target":"eq-flow","label":"Equation 3: spectral count","terms":["occupied-level count changes by one","induced charge density"]},
+      {"target":"eq-hall","label":"Equation 4: Hall quantization","terms":["|n| = 1","conductance quantum"]},
+      {"target":"eq-parity","label":"Equation 5: lattice restoration","terms":["unbounded continuum sea","full lattice response is integer"]},
+      {"target":"eq-scope","label":"Equation 6: physical scope","terms":["doubled response","possible gap closure","possible metal"]},
+      {"target":"eq-shared","label":"Equation 7: shared quantization","terms":["selected occupied sector","established shared gapped-band"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

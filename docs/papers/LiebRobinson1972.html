@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of the Lieb-Robinson finite-group-velocity paper.">
+  <title>The Finite Group Velocity of Quantum Spin Systems — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 108</span></div>
+      <p class="kicker">Formal reconstruction · cubic-lattice spin algebra, imported quasi-local dynamics, local matrix basis, commutator differential inequality, positive analytic Green function, contour shift, state-independent exponential cone, finite information velocity, interaction-tail extensions, crude velocity bounds, quasi-local asymptotic abelianness, G-abelianness, and invariant-state decomposition</p>
+      <h1>The Finite Group Velocity of Quantum Spin Systems</h1>
+      <p class="subtitle">From local equations of motion to an exponential commutator cone—and from that cone to operator-algebraic consequences</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Elliott H. Lieb and Derek W. Robinson</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.LiebRobinson1972</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">The paper selects a cubic-lattice quantum-spin system with finite-dimensional on-site spaces, isotone finite-region matrix algebras, a quasi-local norm completion, spatial-translation automorphisms, and a Hermitian translation-invariant finite-range interaction. A previously constructed result is imported to obtain strongly continuous, product- and norm-preserving time automorphisms, analytic local evolution, and convergence of finite-volume dynamics to quasi-local dynamics. For two strictly local observables, four independently supplied calculations are applied in sequence: one-site matrix-basis reduction, the equations-of-motion differential inequality, Green-function comparison, and the Fourier-contour estimate. The resulting finite threshold and positive decreasing decay rate give state-independent exponential suppression outside every sufficiently fast spacetime ray. A separate bridge interprets that calculated cone as finite information or group velocity, while another scope claim denies exact commutator vanishing and a countermodel blocks any universal-light-speed reading. The two report-page-9 extensions are independent qualified roots, not consequences of the finite-range theorem: each selects an interaction in an unspecified admissible class with defined dynamics and applies an omitted refinement contract. The exponential class retains an exponential cone and finite velocity. The slower class has tail-linked, explicitly nonexponential commutator decrease. The velocity estimate is computable for the nearest-neighbor Heisenberg model but crude; every proposed hierarchy truncation remains an upper bound, improvement is proposed, and convergence is open. Norm density and norm preservation extend the strict-local cone to quasi-local asymptotic abelianness. For a spacetime-invariant state, an imported cone-mean lemma and a paper-local inference yield G-abelianness; a second imported theorem then gives unique barycentric decomposition into extremal invariant states.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">9 routes · 44 semantic claims · 44 sourced steps · 3 independent roots · 12 independent calculation or imported-theorem contracts · 1 equations-of-motion commutator-cone route · 2 qualified deferred tail roots · 1 crude-bound/open-convergence assessment · 1 norm-density quasi-local extension · 1 imported-mean G-abelian route · 1 imported invariant-state decomposition route · 1 eight-result complete synthesis · 1 grounded shared finite-velocity commutator model · 16 formal countermodels · 14 source-map status and dependency audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The shared operator realization now constructs finite-volume Hamiltonians from local self-adjoint terms and computes the commutator norm from actual Heisenberg evolution. A finite two-spin Ising control has norm <code>2 |sin(2t)|</code> and rules out exact outside-cone vanishing. This control does not stand in for the paper's infinite-lattice asymptotic theorem.</p>
+        <p>The formal reconstruction separates the operator estimate from its physical interpretation. The checked calculation is a state-independent exponential bound on commutators of strictly local observables outside a finite-velocity cone. “Finite information velocity” is a distinct interpretive step, and the commutator is not claimed to vanish exactly.</p>
+        <p>Two interaction-tail extensions are also distinct independent roots. Merely naming an exponential or slower tail does not establish membership in the unspecified classes for which the authors say their proof can be refined. Exponentially decreasing class members inherit an exponential cone through a calculation stated but not displayed. Slower-tail class members receive tail-linked, nonexponential decay through a second omitted calculation. The numerical velocity is a computable but crude upper bound; hierarchy truncations remain upper bounds, proposed improvement is separate, and convergence remains open.</p>
+        <p>The last third of the argument is operator algebra rather than a stronger propagation estimate: norm density gives quasi-local asymptotic abelianness; an imported invariant-mean result gives G-abelianness; an imported decomposition theorem gives a unique extremal invariant-state decomposition.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement below comes only from <code>LiebRobinson1972.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The earlier dynamics construction, local matrix estimates, differential inequality, Green-function comparison, contour deformation, two tail refinements, invariant-mean lemma, and decomposition theorem remain named proposition-valued inputs. The original report p. 5 asymptotic exterior-cone limit is now value-level Lean content with explicit displacement and commutator-norm readouts, positive decreasing decay rate, nonvacuous outside-cone domain, and <code>Filter.Tendsto</code> limit. No later pointwise prefactor form is substituted for the 1972 theorem.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#dynamics">2 · Dynamics</a><a href="#local-cone">3 · Local cone</a><a href="#meaning">4 · Physical scope</a><a href="#tails">5 · Interaction tails</a><a href="#velocity-estimate">6 · Velocity estimate</a><a href="#quasi-local">7 · Quasi-local algebra</a><a href="#invariant-states">8 · Invariant states</a><a href="#shared-semantics">9 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The commutator cone is the hub of four different downstream questions</h2></div>
+        <p class="lead dropcap">One root constructs the finite-range quasi-local time evolution, and its dependent local-commutator route supplies the finite-velocity cone. The exponential-tail and slower-tail remarks are separate roots because they reuse a proof pattern rather than consume the finite-range theorem's result. The velocity assessment and quasi-local route do consume the certified finite-range cone; the latter continues through invariant-state representation theory. The final result conjoins all eight substantive outputs without upgrading any deferred calculation or open question.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>Imported quasi-local dynamics</strong><span>finite-range spin system · automorphisms · norm preservation · finite-volume limit</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node entropy"><strong>Strict-local commutator cone</strong><span>basis reduction · differential inequality · Green function · contour estimate · interpretation and scope</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ two dependent branches; two qualified roots remain separate</div>
+          <div class="route-independent"><div class="route-node extension"><strong>Independent interaction-tail roots</strong><span>admissible exponential class · admissible slower class · two deferred refinements</span></div><div class="route-node warning"><strong>Dependent velocity assessment</strong><span>computable crude bound · truncation upper bounds · improvement proposed · convergence open</span></div><div class="route-node mode"><strong>Dependent quasi-local consequences</strong><span>norm density · asymptotic abelianness · G-abelianness · state decomposition</span></div></div>
+          <figcaption id="route-caption">Figure 1. Nine routes with three independent roots. The declared main conclusion is the complete eight-result scoped assessment.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Finite-range setup to quasi-local dynamics</td><td><span class="status deduction">imported result</span></td><td>The earlier dynamics construction is a named theorem input.</td></tr>
+          <tr><td>Local equations to an exponential commutator cone</td><td><span class="status deduction">paper calculation chain</span></td><td>Finite range alone does not supply the estimate.</td></tr>
+          <tr><td>Exponential cone to finite group velocity</td><td><span class="status interpretation">physical interpretation</span></td><td>The bound is state independent but neither exact zero nor a universal light speed.</td></tr>
+          <tr><td>Admissible exponential-tail class to a cone</td><td><span class="status open">deferred calculation + interpretation</span></td><td>Class membership and defined dynamics are explicit; the refinement is not displayed.</td></tr>
+          <tr><td>Admissible slower-tail class to commutator decay</td><td><span class="status open">deferred calculation</span></td><td>The result is tail-linked and nonexponential; the refinement is not displayed.</td></tr>
+          <tr><td>Computed threshold to physical group velocity</td><td><span class="status open">crude upper bound</span></td><td>Hierarchy truncations give upper bounds and improvement is proposed, but convergence is not established.</td></tr>
+          <tr><td>Asymptotic abelianness to G-abelianness</td><td><span class="status deduction">imported cone-mean lemma</span></td><td>The mean lemma is not supplied by asymptotic abelianness itself.</td></tr>
+          <tr><td>G-abelianness to unique state decomposition</td><td><span class="status deduction">imported decomposition theorem</span></td><td>The operator-algebra theorem remains an explicit input.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="dynamics">
+        <div class="section-head"><span class="section-number">02</span><h2>The propagation estimate begins only after quasi-local dynamics has been imported</h2></div>
+        <p class="lead">The kinematics consist of a cubic lattice, finite-dimensional on-site spaces, finite-region matrix algebras ordered by inclusion, their quasi-local norm completion, and spatial translations acting by automorphisms. The selected interaction is Hermitian, translation invariant, finite range, and gives finite-volume Hamiltonians.</p>
+
+        <div class="equation" id="eq-dynamics-setup">
+          cubic spin lattice + finite on-site spaces
+          + local matrix algebras + quasi-local norm completion
+          <br>
+          + Hermitian translation-invariant finite-range interaction.
+          <span class="condition"><code>FiniteRangeDynamicsSetup</code>; report pp. 3–4</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>A result recalled from earlier work then supplies strongly continuous time automorphisms, preservation of products and norm, analytic local evolution, and convergence of finite-volume dynamics to quasi-local dynamics.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Established finite-range dynamics</span><span class="status deduction">imported construction</span></div><p>The cone proof consumes this established dynamics; it does not reconstruct the infinite-system evolution locally.</p><span class="source-anchor"><code>earlier_dynamics_construction_establishes_quasi_local_time_evolution</code> · <code>quasi_local_dynamics_route_is_semantically_realized</code></span></div>
+      </section>
+
+      <section id="local-cone">
+        <div class="section-head"><span class="section-number">03</span><h2>Basis reduction, a differential inequality, and a contour shift build the cone</h2></div>
+        <p class="lead">Choose two strictly local observables and their translated unequal-time commutator. Arbitrary local observables are reduced to products of a finite one-site matrix basis. The equations of motion and finite interaction neighborhood then yield a differential inequality.</p>
+
+        <div class="equation" id="eq-calculation-chain">
+          local basis reduction
+          → commutator differential inequality
+          → positive real-analytic adjoint Green function
+          <br>
+          → Green-function domination of the commutator
+          → Fourier-contour exterior-cone estimate.
+          <span class="condition">report pp. 5–9; four independently supplied calculation contracts</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>The contour estimate provides a finite threshold velocity and a decay rate that is positive and decreasing above threshold. The commutator estimate is independent of the state.</p>
+
+        <div class="equation conclusion" id="eq-cone-bound">
+          lim<sub>|t|→∞, |x|&gt;v|t|</sub>
+          e<sup>μ(v)|t|</sup> ‖[τ<sub>t</sub>τ<sub>x</sub>(A), B]‖ = 0,
+          <br>
+          v &gt; V<sub>Φ</sub>,
+          &nbsp; μ(v) positive and decreasing,
+          &nbsp; for all strictly local A and B.
+          <span class="condition"><code>OriginalStrictLocalCommutatorConeFormulaAt</code>; nonvacuous exterior domain; original report p. 5 theorem; asymptotic form retained without a modernized prefactor</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p><code>strict_local_cone_retains_original_asymptotic_formula</code> projects the literal asymptotic formula from the established cone. The theorem's force is operator-norm and state independent. <code>exterior_cone_setup_does_not_supply_original_asymptotic_suppression</code> keeps a finite threshold, a strictly faster tested velocity, and an unbounded sequence of exterior-cone points whose scaled commutator remains one, while a separate countermodel keeps zero state expectation with nonzero operator norm.</p>
+      </section>
+
+      <section id="meaning">
+        <div class="section-head"><span class="section-number">04</span><h2>Finite information velocity is an interpretation with two explicit limits</h2></div>
+        <p class="lead">The paper interprets exponential suppression outside the cone as finite velocity for information propagation. The formal result stores this interpretation alongside, but not inside, the commutator estimate.</p>
+        <p>The independent <a href="../review/UnitaryInfluence.html">local-operation review</a> now derives an operational readout bound from the actual unitary-preparation change U* A(t) U - A(t). A normalized vector provides positivity and a contracting expectation functional. A two-qubit Hamiltonian then exhibits a nonzero but arbitrarily small early-time response under a first-site operation. This diagnostic is not attributed to the paper and does not replace its infinite-lattice estimates or assert relativistic spacelike signalling. Human semantic review remains pending.</p>
+
+        <div class="equation" id="eq-physical-scope">
+          state-independent exponential exterior-cone suppression
+          <br>
+          &Longrightarrow; finite information/group velocity,
+          <br>
+          but not exact commutator zero and not a universal light speed.
+          <span class="condition"><code>EstablishedFiniteGroupVelocity</code>; report pp. 1–5</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>The exact-zero limitation is a proposition in the result: exact commutator vanishing outside the cone is not established. The threshold belongs to the selected interaction and bound; the formal countermodel blocks promotion to a universal speed.</p>
+      </section>
+
+      <section id="tails">
+        <div class="section-head"><span class="section-number">05</span><h2>Exponential and slower interaction tails have different conclusions</h2></div>
+        <p class="lead">For an unspecified admissible class of Hermitian translation-invariant infinite-range interactions that decrease exponentially and possess the required dynamics, the paper says a simple refinement preserves a finite threshold, positive decreasing rate, and exponential exterior-cone suppression. Exponential decrease alone does not define that class. The calculation is not displayed, so the formal route keeps class membership, setup, refinement contract, direct cone result, interpretation, and omission scope distinct.</p>
+
+        <div class="equation" id="eq-exponential-tail">
+          admissible exponentially decreasing interaction + defined dynamics
+          + deferred refinement contract
+          <br>
+          &Longrightarrow; exponential commutator cone
+          &Longrightarrow; finite information velocity.
+          <span class="condition"><code>ExponentialTailRefinement</code>; report p. 9</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>For a separately qualified class of interactions decreasing more slowly than exponentially, another omitted refinement yields that commutator decrease tracks the interaction tail and is nonexponential. This is a positive physical claim about the decay form, not merely an editorial claim that exponential decay was unproved.</p>
+
+        <div class="equation" id="eq-slower-tail">
+          admissible slower interaction tail + defined dynamics
+          + deferred refinement
+          &Longrightarrow; commutator decay tracks that tail,
+          <br>
+          and the decrease is nonexponential.
+          <span class="condition"><code>EstablishedSlowerTailAssessment</code>; report p. 9</span>
+          <span class="eqno">(6)</span>
+        </div>
+      </section>
+
+      <section id="velocity-estimate">
+        <div class="section-head"><span class="section-number">06</span><h2>The velocity is computable, deliberately crude, and not known to converge to the true value</h2></div>
+        <p class="lead">The paper classifies its threshold as a crude upper bound and notes that it can be computed for the nearest-neighbor Heisenberg model. Every truncation of the proposed commutator hierarchy gives an upper bound; using the hierarchy to improve the estimate is retained as a proposal rather than a proved monotone sequence.</p>
+
+        <div class="equation" id="eq-velocity-hierarchy">
+          every commutator-hierarchy truncation
+          &Longrightarrow; an upper bound; improvement is proposed,
+          <br>
+          but convergence to the true group velocity is not established.
+          <span class="condition"><code>VelocityEstimateAssessment</code>; report p. 10</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>The Lean semantics therefore does not manufacture a monotone numeric sequence. It stores the truncation-level upper-bound claim, the proposal to improve the estimate, and the open convergence claim separately. A countermodel confirms that crude upper bounds need not converge to the true velocity.</p>
+      </section>
+
+      <section id="quasi-local">
+        <div class="section-head"><span class="section-number">07</span><h2>Norm density extends strict-local suppression to quasi-local asymptotic abelianness</h2></div>
+        <p class="lead">The strict-local cone does not automatically cover arbitrary quasi-local observables. The extension route adds two selected quasi-local observables, norm density of strictly local observables in the quasi-local algebra, and norm preservation by time evolution. A norm-approximation calculation then establishes asymptotic abelianness in the exterior cone.</p>
+
+        <div class="equation conclusion" id="eq-quasi-local">
+          strict-local cone + norm density + norm-preserving dynamics
+          <br>
+          &Longrightarrow; quasi-local algebra asymptotically abelian in the cone exterior.
+          <span class="condition"><code>QuasiLocalExtensionCalculation</code>; report p. 11</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>A formal countermodel blocks the shortcut from the local cone bound to this quasi-local conclusion without the norm-density extension.</p>
+      </section>
+
+      <section id="invariant-states">
+        <div class="section-head"><span class="section-number">08</span><h2>An invariant mean compresses the algebra, and a second theorem decomposes invariant states</h2></div>
+        <p class="lead">Choose a spacetime-translation-invariant state, its representation, a unitary implementation of spacetime translations, and the projector onto the invariant subspace. An imported lemma identifies the weak cone mean of the implementing unitaries with that projector.</p>
+
+        <div class="equation" id="eq-g-abelian">
+          quasi-local asymptotic abelianness
+          + invariant representation
+          + imported cone-mean = invariant-projector lemma
+          <br>
+          &Longrightarrow; compressed observable algebra abelian
+          + quasi-local algebra G-abelian.
+          <span class="condition"><code>ConeMeanCalculation</code> + <code>GAbelianInference</code>; report p. 11</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>Asymptotic abelianness alone does not provide the invariant-mean lemma; a formal countermodel records that gap. Finally, an imported decomposition theorem acts on the established G-abelian setup.</p>
+
+        <div class="equation conclusion" id="eq-decomposition">
+          G-abelian invariant-state representation
+          + imported decomposition theorem
+          <br>
+          &Longrightarrow; unique barycentric decomposition
+          into extremal invariant states.
+          <span class="condition"><code>InvariantStateDecompositionTheorem</code>; report pp. 11–12</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-complete">
+          complete scoped result
+          = dynamics + finite velocity + both tail assessments
+          <br>
+          + qualified velocity estimate + quasi-local abelianness
+          + G-abelianness + unique state decomposition.
+          <span class="condition"><code>CompleteScopedResult</code>; eight-result conjunction</span>
+          <span class="eqno">(11)</span>
+        </div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">09</span><h2>The strict-local theorem realizes a grounded shared finite-velocity commutator model</h2></div>
+        <p class="lead">The shared adapter selects the dynamics description, spin system, finite-range interaction, source and target observables, their spatial regions, the propagation bound, and the dynamical regime.</p>
+
+        <div class="equation" id="eq-shared-cone">
+          valid local dynamics + governed interaction
+          + localized observables in separated regions
+          + controlled interaction decay
+          <br>
+          + state-independent commutator-cone calculation
+          + finite-velocity interpretation
+          <br>
+          &Longrightarrow; established finite-velocity commutator cone.
+          <span class="condition">shared <code>FiniteVelocityCommutatorCone</code> route</span>
+          <span class="eqno">(12)</span>
+        </div>
+
+        <p>The paper-local finite-velocity result realizes the shared calculation and interpretation, while validity, system representation, governing interaction, localization, and metric separation are explicit setup inputs. The terminal shared result stores the inhabited setup, calculated state-independent exterior-cone bound, and finite-information-velocity conclusion rather than the implication-valued calculation and interpretation functions; the shared framework reconstructs those contracts when a route-valued claim requires them.</p>
+
+        <p>The same source-anchored setup, Green-function and contour calculation, and physical interpretation directly realize <code>finite_velocity_inputs_realize_structural_information_propagation_explanation</code>. Its typed constraint retains the local system, interaction, observables, regions, bound, and regime, while the distinct phenomenon retains only finite information propagation. The proof does not pass through the established terminal cone and adds neither exact signal exclusion nor a universal light speed.</p>
+
+        <p>The stronger source-sensitive route first uses <code>finite_velocity_source_inputs_make_shared_route_applicable</code> and then proves <code>local_commutator_source_inputs_realize_source_structural_information_propagation_explanation</code>. Its typed derivation token records the one-site basis, differential inequality, Green-function domination, and Fourier-contour calculation. An ordinary structural explanation with matching outputs does not reconstruct that provenance.</p>
+
+        <p>Grounding directly requires the exact retained selected model and local-dynamics setup before the commutator calculation. A model without that setup cannot be grounded, while setup-complete grounding does not manufacture the cone outputs. Every established shared claim then transfers to both the framework-as-theory and selected spin system as world.</p>
+
+        <div class="logic-note"><h3>Reuse boundary</h3><p>The shared result ends at the state-independent finite-velocity cone. Interaction-tail refinements, crude-bound assessment, quasi-local norm-density extension, G-abelianness, and invariant-state decomposition remain paper-local.</p></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-dynamics" data-concept-definition><h3>Quasi-local dynamics</h3><p>The imported strongly continuous, product- and norm-preserving time automorphisms and finite-volume limit.</p><span class="source-anchor"><code>EstablishedFiniteRangeDynamics</code></span></article>
+          <article class="concept-entry" id="concept-local" data-concept-definition><h3>Strict-local commutator problem</h3><p>Two local observables reduced to a one-site matrix basis before the equations-of-motion estimate.</p><span class="source-anchor"><code>LocalCommutatorSetup</code></span></article>
+          <article class="concept-entry" id="concept-green" data-concept-definition><h3>Green-function comparison</h3><p>The nonnegative analytic adjoint Green function dominating local commutators and enabling the contour shift.</p><span class="source-anchor"><code>GreenFunctionCalculation</code></span></article>
+          <article class="concept-entry" id="concept-cone" data-concept-definition><h3>State-independent exponential cone</h3><p>The finite threshold, positive decreasing decay rate, exponential suppression, and independence from the state.</p><span class="source-anchor"><code>EstablishedStrictLocalCommutatorCone</code></span></article>
+          <article class="concept-entry" id="concept-velocity" data-concept-definition><h3>Finite information velocity</h3><p>The physical interpretation of the cone, with neither exact zero nor universal-speed status.</p><span class="source-anchor"><code>EstablishedFiniteGroupVelocity</code></span></article>
+          <article class="concept-entry" id="concept-tails" data-concept-definition><h3>Interaction-tail extensions</h3><p>The deferred exponential-tail refinement and the weaker tail-linked conclusion for slower decay.</p><span class="source-anchor"><code>EstablishedExponentialTailFiniteVelocity</code></span></article>
+          <article class="concept-entry" id="concept-bound" data-concept-definition><h3>Qualified velocity estimate</h3><p>The computable crude upper bound, truncation-level upper bounds, proposed improvement, and unresolved convergence to the true velocity.</p><span class="source-anchor"><code>EstablishedQualifiedVelocityEstimate</code></span></article>
+          <article class="concept-entry" id="concept-quasi" data-concept-definition><h3>Quasi-local asymptotic abelianness</h3><p>The norm-density extension from strict-local suppression to the full quasi-local algebra.</p><span class="source-anchor"><code>EstablishedQuasiLocalAsymptoticAbelianness</code></span></article>
+          <article class="concept-entry" id="concept-g" data-concept-definition><h3>G-abelianness</h3><p>The invariant representation, imported cone mean, abelian compressed algebra, and G-abelian conclusion.</p><span class="source-anchor"><code>EstablishedGAbelianness</code></span></article>
+          <article class="concept-entry" id="concept-decomposition" data-concept-definition><h3>Invariant-state decomposition</h3><p>The imported consequence giving a unique barycentric decomposition into extremal invariant states.</p><span class="source-anchor"><code>EstablishedUniqueInvariantStateDecomposition</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared commutator-cone model</h3><p>The reusable local dynamics, spatial separation, decay control, state-independent cone, interpretation, and grounding semantics.</p><span class="source-anchor"><code>finiteVelocityCommutatorModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, blocked shortcuts, and provenance</h2></div>
+        <p>The source map declares nine routes, forty-four claims, and forty-four sourced steps. Coverage interprets every atom, certifies every route, and proves exhaustive realization. The complete scoped result is the declared main conclusion.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared outputs</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Quasi-local dynamics</td><td>—</td><td>Established finite-range time evolution</td><td><span class="status deduction">imported root</span></td></tr>
+          <tr><td>Local commutator cone</td><td>Quasi-local dynamics</td><td>Finite group velocity and physical interpretation</td><td><span class="status interpretation">calculation + interpretation</span></td></tr>
+          <tr><td>Exponential-tail extension</td><td>Local commutator cone</td><td>Exponential cone and finite velocity</td><td><span class="status open">deferred calculation</span></td></tr>
+          <tr><td>Slower-tail assessment</td><td>Local commutator cone</td><td>Tail-linked, non-exponential result</td><td><span class="status open">deferred + qualified</span></td></tr>
+          <tr><td>Velocity estimate assessment</td><td>Local commutator cone</td><td>Crude computable bound and open convergence</td><td><span class="status open">qualified estimate</span></td></tr>
+          <tr><td>Quasi-local asymptotic abelianness</td><td>Local commutator cone</td><td>Exterior-cone asymptotic abelianness</td><td><span class="status deduction">norm-density extension</span></td></tr>
+          <tr><td>G-abelianness</td><td>Quasi-local asymptotic abelianness</td><td>Abelian compression and G-abelian algebra</td><td><span class="status deduction">imported mean</span></td></tr>
+          <tr><td>Invariant-state decomposition</td><td>G-abelianness</td><td>Unique extremal decomposition</td><td><span class="status deduction">imported theorem</span></td></tr>
+          <tr><td>Complete scoped result</td><td>All eight routes</td><td>Eight-result conjunction</td><td><span class="status open">formal main route</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Dynamics · <code>quasi_local_dynamics_route_is_semantically_realized</code></summary><div>Combines the finite-range spin setup with the imported earlier dynamics construction.</div></details>
+        <details><summary>Local cone · <code>local_commutator_cone_route_is_semantically_realized</code></summary><div>Consumes dynamics and separately certifies basis reduction, differential inequality, Green function, contour estimate, finite-velocity interpretation, and exact-zero scope.</div></details>
+        <details><summary>Exponential tails · <code>exponential_tail_extension_route_is_semantically_realized</code></summary><div>Consumes the local cone and adds the exponentially decreasing interaction class, deferred refinement, and interpretation.</div></details>
+        <details><summary>Slower tails · <code>slower_tail_assessment_route_is_semantically_realized</code></summary><div>Consumes the local cone and adds a deferred tail-tracking refinement plus explicit denial of exponential control.</div></details>
+        <details><summary>Velocity assessment · <code>velocity_estimate_assessment_route_is_semantically_realized</code></summary><div>Consumes finite velocity and preserves crude calculability, improving bounds, and open convergence.</div></details>
+        <details><summary>Quasi-local extension · <code>quasi_local_asymptotic_abelianness_route_is_semantically_realized</code></summary><div>Consumes the strict-local cone and adds quasi-local observables, norm density, norm preservation, and the approximation calculation.</div></details>
+        <details><summary>G-abelianness · <code>g_abelianness_route_is_semantically_realized</code></summary><div>Consumes quasi-local asymptotic abelianness and adds the invariant representation, imported cone mean, and compression inference.</div></details>
+        <details><summary>State decomposition · <code>invariant_state_decomposition_route_is_semantically_realized</code></summary><div>Consumes G-abelianness and invokes the imported unique-decomposition consequence.</div></details>
+        <details><summary>Complete result · <code>complete_scoped_result_route_is_semantically_realized</code></summary><div>Consumes all eight route certificates and checks the complete conjunction.</div></details>
+
+        <h3>Eleven value-level countermodels</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Unbounded exterior-cone sequence with scaled commutator equal to one</td><td>Original asymptotic suppression</td><td><code>exterior_cone_setup_does_not_supply_original_asymptotic_suppression</code></td></tr>
+          <tr><td>Interaction terms vanishing beyond a positive finite range</td><td>Commutator estimate</td><td><code>finite_range_assumption_does_not_supply_commutator_estimate</code></td></tr>
+          <tr><td>Positive exponentially suppressed commutator</td><td>Exact zero outside the cone</td><td><code>exponentially_small_commutator_is_not_exact_zero</code></td></tr>
+          <tr><td>Two distinct finite interaction velocities</td><td>Universal light speed</td><td><code>finite_group_velocity_is_not_a_universal_light_speed</code></td></tr>
+          <tr><td>Zero state expectation with nonzero operator norm</td><td>State-independent operator-norm bound</td><td><code>state_level_weak_correlation_does_not_supply_operator_norm_bound</code></td></tr>
+          <tr><td>Strict-local bound with uniformly positive approximation error</td><td>Quasi-local extension</td><td><code>local_cone_bound_does_not_supply_quasi_local_extension</code></td></tr>
+          <tr><td>Exponential interaction tail with nonzero class residual</td><td>Refinement-class membership</td><td><code>exponential_tail_does_not_supply_refinement_class_membership</code></td></tr>
+          <tr><td>Inverse-distance interaction tail with nonzero class residual</td><td>Slower-tail refinement-class membership</td><td><code>slower_tail_does_not_supply_refinement_class_membership</code></td></tr>
+          <tr><td>Deferred implication with failed class/dynamics setup</td><td>Direct cone result</td><td><code>deferred_tail_contract_without_setup_has_no_direct_cone_result</code></td></tr>
+          <tr><td>Vanishing asymptotic commutator with nonzero mean residual</td><td>Invariant cone-mean lemma</td><td><code>asymptotic_abelianness_does_not_supply_invariant_mean_lemma</code></td></tr>
+          <tr><td>Strictly improving upper bounds with a positive asymptotic gap</td><td>Convergence to the true velocity</td><td><code>crude_upper_bounds_need_not_converge_to_true_velocity</code></td></tr>
+        </tbody></table>
+
+        <h3>Epistemic-status audits</h3>
+        <p><code>dynamics_result_retains_imported_status</code>, <code>finite_velocity_result_retains_interpretive_status</code>, <code>exponential_tail_result_retains_deferred_and_interpretive_status</code>, <code>slower_tail_result_retains_deferred_status</code>, <code>qualified_velocity_result_retains_open_status</code>, <code>g_abelian_result_retains_imported_mean_status</code>, <code>decomposition_result_retains_imported_status</code>, and <code>complete_result_retains_deferred_interpretive_and_open_scope</code> prevent any downstream route from erasing its imported, deferred, interpretive, or open dependencies.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify graph structure. Exact-graph, independent-contract, local-result-consumption, tail-route, and transitive-predecessor theorems guard the source order. <code>every_source_claim_has_semantics</code> covers all forty-four claims, and <code>route_semantic_realization_is_exhaustive</code> covers all nine routes. The strict-local result separately realizes and grounds the shared finite-velocity commutator model and transfers every shared claim.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>E. H. Lieb and D. W. Robinson, <em>The Finite Group Velocity of Quantum Spin Systems</em>, Centre de Physique Théorique report 72/P.457 (April 1972); Communications in Mathematical Physics 28 (1972), 251–257.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (105)</h3>
+            <p class="identifier-run"><code>euclidean_vector_injective</code><span aria-hidden="true"> · </span><code>euclidean_vector_zero</code><span aria-hidden="true"> · </span><code>euclidean_vector_sub</code><span aria-hidden="true"> · </span><code>length_zero</code><span aria-hidden="true"> · </span><code>length_eq_zero_iff</code><span aria-hidden="true"> · </span><code>length_nonnegative</code><span aria-hidden="true"> · </span><code>single_axis_length</code><span aria-hidden="true"> · </span><code>lengths_are_unbounded</code><span aria-hidden="true"> · </span><code>exterior_domain_is_nonvacuous</code><span aria-hidden="true"> · </span><code>zero_dimensional_lengths_vanish</code><span aria-hidden="true"> · </span><code>zero_dimensional_lattice_has_no_positive_velocity_exterior</code><span aria-hidden="true"> · </span><code>site_distance_is_coordinate_length</code><span aria-hidden="true"> · </span><code>singleton_support_distance</code><span aria-hidden="true"> · </span><code>positive_support_distance_implies_disjoint</code><span aria-hidden="true"> · </span><code>translate_site_coordinates</code><span aria-hidden="true"> · </span><code>translate_site_zero</code><span aria-hidden="true"> · </span><code>translate_site_add</code><span aria-hidden="true"> · </span><code>translate_site_neg_cancel</code><span aria-hidden="true"> · </span><code>translated_site_mem_translated_support</code><span aria-hidden="true"> · </span><code>translate_support_add</code><span aria-hidden="true"> · </span><code>translate_support_zero</code><span aria-hidden="true"> · </span><code>translate_support_neg_cancel</code><span aria-hidden="true"> · </span><code>translate_operator_zero</code><span aria-hidden="true"> · </span><code>translate_operator_add</code><span aria-hidden="true"> · </span><code>translation_preserves_nonzero_interaction</code><span aria-hidden="true"> · </span><code>translated_interaction_neighborhood</code><span aria-hidden="true"> · </span><code>finite_origin_range_is_uniform</code><span aria-hidden="true"> · </span><code>finite_volume_hamiltonian_is_translation_covariant</code><span aria-hidden="true"> · </span><code>finite_volume_evolution_is_translation_covariant</code><span aria-hidden="true"> · </span><code>actual_finite_volume_limit_derives_spacetime_covariance</code><span aria-hidden="true"> · </span><code>actual_site_translation</code><span aria-hidden="true"> · </span><code>actual_support_translation</code><span aria-hidden="true"> · </span><code>actual_operator_translation</code><span aria-hidden="true"> · </span><code>actual_origin</code><span aria-hidden="true"> · </span><code>actual_coordinate_length</code><span aria-hidden="true"> · </span><code>shifted_support_card</code><span aria-hidden="true"> · </span><code>shifted_support_pair</code><span aria-hidden="true"> · </span><code>shifted_support_cancel</code><span aria-hidden="true"> · </span><code>shifted_support_diameter</code><span aria-hidden="true"> · </span><code>nearest_neighbor_pair_is_translation_invariant</code><span aria-hidden="true"> · </span><code>nearest_neighbor_interaction_is_translation_invariant</code><span aria-hidden="true"> · </span><code>exponential_pair_interaction_is_translation_invariant</code><span aria-hidden="true"> · </span><code>scalar_interactions_are_local_selfadjoint</code><span aria-hidden="true"> · </span><code>nearest_neighbor_origin_neighborhood</code><span aria-hidden="true"> · </span><code>nearest_neighbor_has_source_finite_range</code><span aria-hidden="true"> · </span><code>exponential_pair_origin_neighborhood</code><span aria-hidden="true"> · </span><code>exponential_pair_has_infinite_range</code><span aria-hidden="true"> · </span><code>exponential_pair_has_original_two_body_decay</code><span aria-hidden="true"> · </span><code>original_exponential_decay_does_not_imply_finite_range</code><span aria-hidden="true"> · </span><code>origin_blind_interaction_has_empty_origin_neighborhood</code><span aria-hidden="true"> · </span><code>origin_blind_interaction_has_source_origin_finite_range</code><span aria-hidden="true"> · </span><code>origin_blind_interaction_has_infinite_range_at_one</code><span aria-hidden="true"> · </span><code>origin_blind_interaction_is_not_translation_invariant</code><span aria-hidden="true"> · </span><code>finite_origin_range_without_translation_invariance_is_not_uniform</code><span aria-hidden="true"> · </span><code>scalar_spatial_action_is_not_faithful</code><span aria-hidden="true"> · </span><code>lawful_spatial_action_need_not_be_faithful</code><span aria-hidden="true"> · </span><code>zero_dimensional_coordinates_do_not_supply_unbounded_exterior</code><span aria-hidden="true"> · </span><code>actual_time_automorphisms_preserve_products_and_norm</code><span aria-hidden="true"> · </span><code>actual_translated_commutator_has_state_independent_trivial_bound</code><span aria-hidden="true"> · </span><code>spin_setup_retains_actual_operator_kinematics</code><span aria-hidden="true"> · </span><code>spin_setup_retains_actual_cubic_lattice</code><span aria-hidden="true"> · </span><code>actual_cubic_lattice_algebras_realize_spin_kinematics</code><span aria-hidden="true"> · </span><code>actual_cubic_interaction_realizes_finite_range_setup</code><span aria-hidden="true"> · </span><code>actual_operator_regularity_realizes_dynamics_construction</code><span aria-hidden="true"> · </span><code>established_dynamics_retains_actual_operator_realization</code><span aria-hidden="true"> · </span><code>established_dynamics_derives_actual_spacetime_covariance</code><span aria-hidden="true"> · </span><code>earlier_dynamics_construction_establishes_quasi_local_time_evolution</code><span aria-hidden="true"> · </span><code>actual_cubic_lattice_has_unbounded_exterior_domain</code><span aria-hidden="true"> · </span><code>original_asymptotic_formula_from_actual_cubic_lattice</code><span aria-hidden="true"> · </span><code>strict_local_cone_retains_original_asymptotic_formula</code><span aria-hidden="true"> · </span><code>strict_local_cone_retains_actual_operator_dynamics</code><span aria-hidden="true"> · </span><code>local_matrix_estimates_establish_finite_group_velocity</code><span aria-hidden="true"> · </span><code>finite_velocity_commutator_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>finite_velocity_source_inputs_make_shared_route_applicable</code><span aria-hidden="true"> · </span><code>finite_velocity_result_realizes_shared_setup</code><span aria-hidden="true"> · </span><code>finite_velocity_result_realizes_shared_calculation</code><span aria-hidden="true"> · </span><code>finite_velocity_result_realizes_shared_interpretation</code><span aria-hidden="true"> · </span><code>finite_velocity_inputs_make_shared_route_applicable</code><span aria-hidden="true"> · </span><code>finite_velocity_inputs_realize_structural_information_propagation_explanation</code><span aria-hidden="true"> · </span><code>finite_group_velocity_does_not_supply_exact_signal_exclusion_bridge</code><span aria-hidden="true"> · </span><code>local_commutator_source_inputs_realize_source_structural_information_propagation_explanation</code><span aria-hidden="true"> · </span><code>finite_velocity_result_establishes_shared_commutator_cone</code><span aria-hidden="true"> · </span><code>finite_velocity_result_exhibits_nonvacuous_shared_commutator_cone</code><span aria-hidden="true"> · </span><code>finite_velocity_model_inputs_establish_shared_grounding</code><span aria-hidden="true"> · </span><code>finite_velocity_result_establishes_grounded_shared_commutator_cone</code><span aria-hidden="true"> · </span><code>grounded_finite_velocity_result_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>exponential_tail_refinement_preserves_finite_velocity_conclusion</code><span aria-hidden="true"> · </span><code>slower_tail_refinement_yields_tail_linked_not_exponential_control</code><span aria-hidden="true"> · </span><code>finite_velocity_proof_yields_computable_but_crude_upper_bound</code><span aria-hidden="true"> · </span><code>norm_density_extends_local_cone_to_quasi_local_asymptotic_abelianness</code><span aria-hidden="true"> · </span><code>cone_mean_and_asymptotic_abelianness_establish_g_abelianness</code><span aria-hidden="true"> · </span><code>g_abelianness_yields_unique_extremal_invariant_state_decomposition</code><span aria-hidden="true"> · </span><code>independent_routes_establish_complete_scoped_result</code><span aria-hidden="true"> · </span><code>actual_finite_spin_hamiltonian_does_not_imply_exact_cone</code><span aria-hidden="true"> · </span><code>exterior_cone_setup_does_not_supply_original_asymptotic_suppression</code><span aria-hidden="true"> · </span><code>finite_range_assumption_does_not_supply_commutator_estimate</code><span aria-hidden="true"> · </span><code>exponentially_small_commutator_is_not_exact_zero</code><span aria-hidden="true"> · </span><code>finite_group_velocity_is_not_a_universal_light_speed</code><span aria-hidden="true"> · </span><code>state_level_weak_correlation_does_not_supply_operator_norm_bound</code><span aria-hidden="true"> · </span><code>local_cone_bound_does_not_supply_quasi_local_extension</code><span aria-hidden="true"> · </span><code>exponential_tail_does_not_supply_refinement_class_membership</code><span aria-hidden="true"> · </span><code>slower_tail_does_not_supply_refinement_class_membership</code><span aria-hidden="true"> · </span><code>deferred_tail_contract_without_setup_has_no_direct_cone_result</code><span aria-hidden="true"> · </span><code>asymptotic_abelianness_does_not_supply_invariant_mean_lemma</code><span aria-hidden="true"> · </span><code>crude_upper_bounds_need_not_converge_to_true_velocity</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (15)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>quasi_local_dynamics_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>actual_operator_regularity_realizes_source_dynamics_route</code><span aria-hidden="true"> · </span><code>actual_cubic_lattice_inputs_realize_source_dynamics_route</code><span aria-hidden="true"> · </span><code>certified_dynamics_retains_actual_cubic_lattice</code><span aria-hidden="true"> · </span><code>local_commutator_cone_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>exponential_tail_extension_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>slower_tail_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>velocity_estimate_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>quasi_local_asymptotic_abelianness_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>g_abelianness_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>invariant_state_decomposition_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_scoped_result_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (17)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>calculation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>interpretation_scope_and_open_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>local_calculation_results_consume_selected_inputs</code><span aria-hidden="true"> · </span><code>tail_extensions_apply_qualified_independent_contracts</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>dynamics_result_retains_imported_status</code><span aria-hidden="true"> · </span><code>finite_velocity_result_retains_interpretive_status</code><span aria-hidden="true"> · </span><code>exponential_tail_result_retains_deferred_and_interpretive_status</code><span aria-hidden="true"> · </span><code>slower_tail_result_retains_deferred_status</code><span aria-hidden="true"> · </span><code>qualified_velocity_result_retains_open_status</code><span aria-hidden="true"> · </span><code>g_abelian_result_retains_imported_mean_status</code><span aria-hidden="true"> · </span><code>decomposition_result_retains_imported_status</code><span aria-hidden="true"> · </span><code>complete_result_retains_deferred_interpretive_and_open_scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (44)</h3>
+            <p class="identifier-run"><code>dynamicsSetup</code><span aria-hidden="true"> · </span><code>dynamicsConstruction</code><span aria-hidden="true"> · </span><code>dynamicsResult</code><span aria-hidden="true"> · </span><code>localSetup</code><span aria-hidden="true"> · </span><code>basisReductionCalculation</code><span aria-hidden="true"> · </span><code>basisReductionResult</code><span aria-hidden="true"> · </span><code>differentialInequalityCalculation</code><span aria-hidden="true"> · </span><code>differentialInequalityResult</code><span aria-hidden="true"> · </span><code>greenFunctionCalculation</code><span aria-hidden="true"> · </span><code>greenFunctionResult</code><span aria-hidden="true"> · </span><code>contourEstimateCalculation</code><span aria-hidden="true"> · </span><code>contourEstimateResult</code><span aria-hidden="true"> · </span><code>localConeBound</code><span aria-hidden="true"> · </span><code>physicalInterpretationBridge</code><span aria-hidden="true"> · </span><code>finiteInformationVelocity</code><span aria-hidden="true"> · </span><code>exactZeroScope</code><span aria-hidden="true"> · </span><code>finiteGroupVelocity</code><span aria-hidden="true"> · </span><code>exponentialTailSetup</code><span aria-hidden="true"> · </span><code>exponentialTailRefinement</code><span aria-hidden="true"> · </span><code>exponentialTailConeResult</code><span aria-hidden="true"> · </span><code>exponentialTailInterpretationBridge</code><span aria-hidden="true"> · </span><code>exponentialTailVelocity</code><span aria-hidden="true"> · </span><code>exponentialTailCalculationScope</code><span aria-hidden="true"> · </span><code>exponentialTailResult</code><span aria-hidden="true"> · </span><code>slowerTailSetup</code><span aria-hidden="true"> · </span><code>slowerTailRefinement</code><span aria-hidden="true"> · </span><code>slowerTailDecreaseResult</code><span aria-hidden="true"> · </span><code>slowerTailCalculationScope</code><span aria-hidden="true"> · </span><code>slowerTailAssessment</code><span aria-hidden="true"> · </span><code>velocityUpperBoundCalculation</code><span aria-hidden="true"> · </span><code>velocityUpperBoundAssessment</code><span aria-hidden="true"> · </span><code>hierarchyConvergenceOpen</code><span aria-hidden="true"> · </span><code>qualifiedVelocityAssessment</code><span aria-hidden="true"> · </span><code>quasiLocalSetup</code><span aria-hidden="true"> · </span><code>quasiLocalCalculation</code><span aria-hidden="true"> · </span><code>quasiLocalResult</code><span aria-hidden="true"> · </span><code>invariantRepresentationSetup</code><span aria-hidden="true"> · </span><code>coneMeanCalculation</code><span aria-hidden="true"> · </span><code>gAbelianInference</code><span aria-hidden="true"> · </span><code>gAbelianResult</code><span aria-hidden="true"> · </span><code>decompositionSetup</code><span aria-hidden="true"> · </span><code>decompositionTheorem</code><span aria-hidden="true"> · </span><code>decompositionResult</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (44)</h3>
+            <p class="identifier-run"><code>dynamicsSetup</code><span aria-hidden="true"> · </span><code>dynamicsConstruction</code><span aria-hidden="true"> · </span><code>dynamicsResult</code><span aria-hidden="true"> · </span><code>localSetup</code><span aria-hidden="true"> · </span><code>basisReductionCalculation</code><span aria-hidden="true"> · </span><code>basisReductionResult</code><span aria-hidden="true"> · </span><code>differentialInequalityCalculation</code><span aria-hidden="true"> · </span><code>differentialInequalityResult</code><span aria-hidden="true"> · </span><code>greenFunctionCalculation</code><span aria-hidden="true"> · </span><code>greenFunctionResult</code><span aria-hidden="true"> · </span><code>contourEstimateCalculation</code><span aria-hidden="true"> · </span><code>contourEstimateResult</code><span aria-hidden="true"> · </span><code>localConeBound</code><span aria-hidden="true"> · </span><code>physicalInterpretationBridge</code><span aria-hidden="true"> · </span><code>finiteInformationVelocity</code><span aria-hidden="true"> · </span><code>exactZeroScope</code><span aria-hidden="true"> · </span><code>finiteGroupVelocity</code><span aria-hidden="true"> · </span><code>exponentialTailSetup</code><span aria-hidden="true"> · </span><code>exponentialTailRefinement</code><span aria-hidden="true"> · </span><code>exponentialTailConeResult</code><span aria-hidden="true"> · </span><code>exponentialTailInterpretationBridge</code><span aria-hidden="true"> · </span><code>exponentialTailVelocity</code><span aria-hidden="true"> · </span><code>exponentialTailCalculationScope</code><span aria-hidden="true"> · </span><code>exponentialTailResult</code><span aria-hidden="true"> · </span><code>slowerTailSetup</code><span aria-hidden="true"> · </span><code>slowerTailRefinement</code><span aria-hidden="true"> · </span><code>slowerTailDecreaseResult</code><span aria-hidden="true"> · </span><code>slowerTailCalculationScope</code><span aria-hidden="true"> · </span><code>slowerTailAssessment</code><span aria-hidden="true"> · </span><code>velocityUpperBoundCalculation</code><span aria-hidden="true"> · </span><code>velocityUpperBoundAssessment</code><span aria-hidden="true"> · </span><code>hierarchyConvergenceOpen</code><span aria-hidden="true"> · </span><code>qualifiedVelocityAssessment</code><span aria-hidden="true"> · </span><code>quasiLocalSetup</code><span aria-hidden="true"> · </span><code>quasiLocalCalculation</code><span aria-hidden="true"> · </span><code>quasiLocalResult</code><span aria-hidden="true"> · </span><code>invariantRepresentationSetup</code><span aria-hidden="true"> · </span><code>coneMeanCalculation</code><span aria-hidden="true"> · </span><code>gAbelianInference</code><span aria-hidden="true"> · </span><code>gAbelianResult</code><span aria-hidden="true"> · </span><code>decompositionSetup</code><span aria-hidden="true"> · </span><code>decompositionTheorem</code><span aria-hidden="true"> · </span><code>decompositionResult</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (44)</h3>
+            <p class="identifier-run"><code>stateDynamicsSetup</code><span aria-hidden="true"> · </span><code>supplyDynamicsConstruction</code><span aria-hidden="true"> · </span><code>deriveDynamicsResult</code><span aria-hidden="true"> · </span><code>stateLocalSetup</code><span aria-hidden="true"> · </span><code>supplyBasisReductionCalculation</code><span aria-hidden="true"> · </span><code>deriveBasisReductionResult</code><span aria-hidden="true"> · </span><code>supplyDifferentialInequalityCalculation</code><span aria-hidden="true"> · </span><code>deriveDifferentialInequalityResult</code><span aria-hidden="true"> · </span><code>supplyGreenFunctionCalculation</code><span aria-hidden="true"> · </span><code>deriveGreenFunctionResult</code><span aria-hidden="true"> · </span><code>supplyContourEstimateCalculation</code><span aria-hidden="true"> · </span><code>deriveContourEstimateResult</code><span aria-hidden="true"> · </span><code>assembleLocalConeBound</code><span aria-hidden="true"> · </span><code>statePhysicalInterpretationBridge</code><span aria-hidden="true"> · </span><code>deriveFiniteInformationVelocity</code><span aria-hidden="true"> · </span><code>recordExactZeroScope</code><span aria-hidden="true"> · </span><code>deriveFiniteGroupVelocity</code><span aria-hidden="true"> · </span><code>stateExponentialTailSetup</code><span aria-hidden="true"> · </span><code>deferExponentialTailRefinement</code><span aria-hidden="true"> · </span><code>deriveExponentialTailConeResult</code><span aria-hidden="true"> · </span><code>stateExponentialTailInterpretationBridge</code><span aria-hidden="true"> · </span><code>deriveExponentialTailVelocity</code><span aria-hidden="true"> · </span><code>recordExponentialTailCalculationScope</code><span aria-hidden="true"> · </span><code>deriveExponentialTailResult</code><span aria-hidden="true"> · </span><code>stateSlowerTailSetup</code><span aria-hidden="true"> · </span><code>deferSlowerTailRefinement</code><span aria-hidden="true"> · </span><code>deriveSlowerTailDecreaseResult</code><span aria-hidden="true"> · </span><code>recordSlowerTailCalculationScope</code><span aria-hidden="true"> · </span><code>deriveSlowerTailAssessment</code><span aria-hidden="true"> · </span><code>supplyVelocityUpperBoundCalculation</code><span aria-hidden="true"> · </span><code>deriveVelocityUpperBoundAssessment</code><span aria-hidden="true"> · </span><code>recordHierarchyConvergenceOpen</code><span aria-hidden="true"> · </span><code>deriveQualifiedVelocityAssessment</code><span aria-hidden="true"> · </span><code>stateQuasiLocalSetup</code><span aria-hidden="true"> · </span><code>supplyQuasiLocalExtensionCalculation</code><span aria-hidden="true"> · </span><code>deriveQuasiLocalResult</code><span aria-hidden="true"> · </span><code>stateInvariantRepresentationSetup</code><span aria-hidden="true"> · </span><code>supplyConeMeanCalculation</code><span aria-hidden="true"> · </span><code>supplyGAbelianInference</code><span aria-hidden="true"> · </span><code>deriveGAbelianResult</code><span aria-hidden="true"> · </span><code>stateDecompositionSetup</code><span aria-hidden="true"> · </span><code>supplyDecompositionTheorem</code><span aria-hidden="true"> · </span><code>deriveDecompositionResult</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (9)</h3>
+            <p class="identifier-run"><code>quasiLocalDynamics</code><span aria-hidden="true"> · </span><code>localCommutatorCone</code><span aria-hidden="true"> · </span><code>exponentialTailExtension</code><span aria-hidden="true"> · </span><code>slowerTailAssessment</code><span aria-hidden="true"> · </span><code>velocityEstimateAssessment</code><span aria-hidden="true"> · </span><code>quasiLocalAsymptoticAbelianness</code><span aria-hidden="true"> · </span><code>gAbelianness</code><span aria-hidden="true"> · </span><code>invariantStateDecomposition</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (9)</h3>
+            <p class="identifier-run"><code>importedDynamicsConstruction</code><span aria-hidden="true"> · </span><code>equationsOfMotionConeEstimate</code><span aria-hidden="true"> · </span><code>deferredExponentialTailRefinement</code><span aria-hidden="true"> · </span><code>qualifiedSlowerTailRefinement</code><span aria-hidden="true"> · </span><code>crudeVelocityBoundAssessment</code><span aria-hidden="true"> · </span><code>normDensityExtension</code><span aria-hidden="true"> · </span><code>invariantMeanCompression</code><span aria-hidden="true"> · </span><code>extremalStateDecomposition</code><span aria-hidden="true"> · </span><code>completePaperAssessment</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="quasiLocalDynamics">
+        <h3 data-route-field="identifier"><code>quasiLocalDynamics</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>importedDynamicsConstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDynamicsSetup</code>, <code>supplyDynamicsConstruction</code>, <code>deriveDynamicsResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>dynamicsResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="localCommutatorCone">
+        <h3 data-route-field="identifier"><code>localCommutatorCone</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>equationsOfMotionConeEstimate</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>quasiLocalDynamics</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateLocalSetup</code>, <code>supplyBasisReductionCalculation</code>, <code>deriveBasisReductionResult</code>, <code>supplyDifferentialInequalityCalculation</code>, <code>deriveDifferentialInequalityResult</code>, <code>supplyGreenFunctionCalculation</code>, <code>deriveGreenFunctionResult</code>, <code>supplyContourEstimateCalculation</code>, <code>deriveContourEstimateResult</code>, <code>assembleLocalConeBound</code>, <code>statePhysicalInterpretationBridge</code>, <code>deriveFiniteInformationVelocity</code>, <code>recordExactZeroScope</code>, <code>deriveFiniteGroupVelocity</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>localConeBound</code>, <code>finiteInformationVelocity</code>, <code>finiteGroupVelocity</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="exponentialTailExtension">
+        <h3 data-route-field="identifier"><code>exponentialTailExtension</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>deferredExponentialTailRefinement</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateExponentialTailSetup</code>, <code>deferExponentialTailRefinement</code>, <code>deriveExponentialTailConeResult</code>, <code>stateExponentialTailInterpretationBridge</code>, <code>deriveExponentialTailVelocity</code>, <code>recordExponentialTailCalculationScope</code>, <code>deriveExponentialTailResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>exponentialTailResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="slowerTailAssessment">
+        <h3 data-route-field="identifier"><code>slowerTailAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedSlowerTailRefinement</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSlowerTailSetup</code>, <code>deferSlowerTailRefinement</code>, <code>deriveSlowerTailDecreaseResult</code>, <code>recordSlowerTailCalculationScope</code>, <code>deriveSlowerTailAssessment</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>slowerTailAssessment</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="velocityEstimateAssessment">
+        <h3 data-route-field="identifier"><code>velocityEstimateAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>crudeVelocityBoundAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>localCommutatorCone</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyVelocityUpperBoundCalculation</code>, <code>deriveVelocityUpperBoundAssessment</code>, <code>recordHierarchyConvergenceOpen</code>, <code>deriveQualifiedVelocityAssessment</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>qualifiedVelocityAssessment</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="quasiLocalAsymptoticAbelianness">
+        <h3 data-route-field="identifier"><code>quasiLocalAsymptoticAbelianness</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>normDensityExtension</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>localCommutatorCone</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateQuasiLocalSetup</code>, <code>supplyQuasiLocalExtensionCalculation</code>, <code>deriveQuasiLocalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>quasiLocalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="gAbelianness">
+        <h3 data-route-field="identifier"><code>gAbelianness</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>invariantMeanCompression</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>quasiLocalAsymptoticAbelianness</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateInvariantRepresentationSetup</code>, <code>supplyConeMeanCalculation</code>, <code>supplyGAbelianInference</code>, <code>deriveGAbelianResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>gAbelianResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="invariantStateDecomposition">
+        <h3 data-route-field="identifier"><code>invariantStateDecomposition</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>extremalStateDecomposition</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>gAbelianness</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDecompositionSetup</code>, <code>supplyDecompositionTheorem</code>, <code>deriveDecompositionResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>decompositionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeScopedResult">
+        <h3 data-route-field="identifier"><code>completeScopedResult</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>quasiLocalDynamics</code>, <code>localCommutatorCone</code>, <code>exponentialTailExtension</code>, <code>slowerTailAssessment</code>, <code>velocityEstimateAssessment</code>, <code>quasiLocalAsymptoticAbelianness</code>, <code>gAbelianness</code>, <code>invariantStateDecomposition</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving nine routes, forty-four claims, three roots, independently supplied calculation contracts, the original p. 5 asymptotic cone formula, the four-stage cone calculation, physical interpretation and exact-zero scope, two class-qualified deferred tail refinements, open velocity convergence, norm-density extension, two imported operator-algebra results, one grounded shared model, eleven countermodels, and the complete eight-result assessment.<div class="footer-files"><a href="../../PhysicsLogic/Papers/LiebRobinson1972.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/LiebRobinson1972/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/LiebRobinson1972/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-dynamics","label":"Dynamics: quasi-local evolution","terms":["quasi-local dynamics","finite-range dynamics","time automorphisms","finite-volume dynamics"]},
+      {"target":"concept-local","label":"Setup: local commutator","terms":["strict-local commutator problem","strictly local observables","one-site matrix basis","local commutator"]},
+      {"target":"concept-green","label":"Calculation: Green function","terms":["Green-function comparison","adjoint Green function","contour shift","differential inequality"]},
+      {"target":"concept-cone","label":"Main estimate: exponential cone","terms":["state-independent exponential cone","exponential commutator cone","commutator cone","operator-norm cone","exponential suppression"]},
+      {"target":"concept-velocity","label":"Interpretation: finite velocity","terms":["finite information velocity","finite group velocity","group velocity","universal light speed","exact commutator vanishing"]},
+      {"target":"concept-tails","label":"Scope: interaction tails","terms":["interaction-tail extensions","admissible exponential class","admissible slower class","deferred refinement","tail-linked nonexponential decay"]},
+      {"target":"concept-bound","label":"Estimate: crude upper bound","terms":["qualified velocity estimate","crude upper bound","truncation upper bounds","improvement proposed","true velocity"]},
+      {"target":"concept-quasi","label":"Algebra: asymptotic abelianness","terms":["quasi-local asymptotic abelianness","norm-density extension","norm density","quasi-local extension"]},
+      {"target":"concept-g","label":"Representation: G-abelianness","terms":["G-abelianness","G-abelian","invariant cone-mean","compressed observable algebra"]},
+      {"target":"concept-decomposition","label":"States: extremal decomposition","terms":["invariant-state decomposition","unique barycentric decomposition","extremal invariant states"]},
+      {"target":"concept-shared","label":"Shared semantics: commutator cone","terms":["shared commutator-cone model","shared finite-velocity commutator model","finite-velocity commutator model","metric separation"]},
+      {"target":"eq-dynamics-setup","label":"Equation 1: spin-system setup","terms":["cubic spin lattice","quasi-local norm completion"]},
+      {"target":"eq-calculation-chain","label":"Equation 2: estimate chain","terms":["Green-function domination","Fourier-contour"]},
+      {"target":"eq-cone-bound","label":"Equation 3: exterior cone","terms":["v* finite","a(v)","distance/|t|"]},
+      {"target":"eq-physical-scope","label":"Equation 4: scoped velocity","terms":["not exact commutator zero","not a universal light speed"]},
+      {"target":"eq-exponential-tail","label":"Equation 5: exponential tails","terms":["exponentially decreasing interaction","finite information velocity"]},
+      {"target":"eq-slower-tail","label":"Equation 6: slower tails","terms":["nonexponential decrease","commutator decay tracks"]},
+      {"target":"eq-velocity-hierarchy","label":"Equation 7: bound hierarchy","terms":["successive commutator estimates","convergence to the true"]},
+      {"target":"eq-quasi-local","label":"Equation 8: quasi-local extension","terms":["asymptotically abelian in the cone exterior"]},
+      {"target":"eq-g-abelian","label":"Equation 9: invariant mean","terms":["cone-mean = invariant-projector","abelian compressed"]},
+      {"target":"eq-decomposition","label":"Equation 10: state decomposition","terms":["unique barycentric","imported decomposition theorem"]},
+      {"target":"eq-complete","label":"Equation 11: complete result","terms":["eight-result conjunction","complete scoped result"]},
+      {"target":"eq-shared-cone","label":"Equation 12: shared cone","terms":["localized observables in separated regions","state-independent commutator-cone calculation"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

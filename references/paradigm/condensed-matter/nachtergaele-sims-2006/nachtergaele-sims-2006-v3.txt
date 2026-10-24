@@ -1,0 +1,611 @@
+                                                                Lieb-Robinson Bounds and the
+                                                               Exponential Clustering Theorem
+
+
+
+
+arXiv:math-ph/0506030v3 2 Sep 2005
+                                                                   Bruno Nachtergaele and Robert Sims
+                                                                  Department of Mathematics
+                                                                 University of California at Davis
+                                                                     Davis CA 95616, USA
+                                                      Email: bxn@math.ucdavis.edu, rjsims@math.ucdavis.edu
+                                                                           Version: August 12, 2005
+
+                                                                                       Abstract
+                                               We give a Lieb-Robinson bound for the group velocity of a large class of discrete quantum
+                                           systems which can be used to prove that a non-vanishing spectral gap implies exponential
+                                           clustering in the ground state of such systems.
+
+
+
+                                     1     Introduction
+                                     One of the folk theorems in quantum lattice models claims the equivalence of the existence of a
+                                     nonvanishing spectral gap and exponential decay of spatial correlations in the ground state. It has
+                                     been known for some time that there are exceptions to one direction of this equivalence. There are
+                                     models with a unique ground state with exponential decay of correlations but without a gap in the
+                                     excitation spectrum above the ground state. For a simple example see Example 2 in [2, p 596]. In
+                                     this paper we provide a rigorous proof of the other implication: a spectral gap implies exponential
+                                     decay in the ground state.
+                                          In relativistic quantum field theory it has been known for a long time that the existence of a mass
+                                     (energy) gap implies exponential decay of spatial correlations. For example, in [1] Fredenhagen
+                                     proves a general theorem applicable to arbitrary strictly local theories. It is the strict locality,
+                                     i.e., the fact that space-like separated observables commute, not the relativistic invariance per se,
+                                     which plays a crucial role in the proof of exponential decay. Non-relativistic models of statistical
+                                     mechanics do not have strict locality, but there is a finite speed of propagation up to exponentially
+                                     small corrections. This was first proven by Lieb and Robinson [13]. It is not a surprise that the
+                                     Lieb-Robinson bound can replace the strict locality property. In particular, Wreszinski relied on
+                                     it to prove a Goldstone Theorem in non-relativistic quantum statistical mechanics [9]. Precisely
+                                     how to apply the Lieb-Robinson result to work around non-locality is not entirely obvious. Only
+                                     recently, Hastings used it to derive exponential clustering for lattice models with a gap [12], and to
+                                         Copyright c 2005 by the authors. This article may be reproduced in its entirety for non-commercial purposes.
+
+
+                                                                                            1
+obtain a generalization to higher dimensions of the Lieb-Schultz-Mattis theorem [10] in [11]. Our
+proof of exponential clustering is a rigorous version of Hastings’ argument.
+    In the proof by Lieb and Robinson the lattice structure played an essential role through the
+use of the Fourier transform. This was emphasized in a later version of their proof in [15]. Since
+lately there has been some interest in models without translation invariance or even without an
+underlying lattice structure such as spaces of fractal dimension [3, 4, 5] or the so-called complex
+networks [7, 8], we revisited the Lieb-Robinson result and provide here a proof that works for quite
+arbitrary models defined on a set of vertices with a metric.
+
+
+2    Main Results
+We will consider quantum systems defined on a set of vertices V with a finite dimensional Hilbert
+space Hx at each vertex x ∈ V . At first we will assumeNthat V is finite. For X ⊂ V , the Hilbert
+space associated with X is the tensor product HX = x∈V Hx , and the algebra of observables
+in X is denoted by AX = B(HX ). An interaction for such a system is a map Φ from the set of
+subsets of V to AV such that Φ(X) ∈ AX and Φ(X) = Φ(X)∗ for all X ⊂ V . The Hamiltonian is
+defined by                                   X
+                                        H=         Φ(X).
+                                                 X⊂V
+
+The dynamics of the model is the one-parameter group of automorphisms, {τt }t∈R , defined by
+
+                                 τt (A) = eitH Ae−itH ,   A ∈ AV .
+
+    We will assume that V is equipped with a metric d. In the most common cases V is a graph,
+and the metric is given by the graph distance, d(x, y), which may be the length of the shortest
+path of edges connecting x and y in the graph. We will not, however, require an underlying graph
+structure for our results. In terms of d we define the diameter, D(X), of a subset X ⊂ V by
+
+                                 D(X) = max{d(x, y) | x, y ∈ X}.
+
+   Infinite systems can be introduced by considering a net of finite systems indexed by finite sets
+V partially ordered by inclusion. The C ∗ -algebra of observables, A, is the norm completion of
+the union of the local observable algebras AV . We will assume that there is a uniform bound, N ,
+on the dimension of the single site Hilbert spaces. An interaction Φ is defined as before but it is
+necessary to impose a boundedness condition in order for the finite-volume dynamics to converge
+to a strongly continuous one-parameter group of automorphisms on A. A standard reference for
+these infinite volume techniques is [15]. The strength of a given interaction will be measured by a
+norm, k · kλ , which for λ > 0 is defined by
+                                           X
+                            kΦkλ := sup        |X| kΦ(X)k N 2|X| eλD(X)                         (1)
+                                     x∈V
+                                           X∋x
+
+Here |X| denotes the cardinality of the finite set X. For finite V , the supremum in this definition
+is of course a maximum. For infinite systems, finiteness of this norm is stronger than what is
+required for the existence of the dynamics, but it is this norm that appears in the Lieb-Robinson
+bound [13]. We will denote by Bλ the set of all potentials for the system under consideration such
+that kΦkλ < ∞.
+
+                                                  2
+   A Lieb-Robinson bound is an estimate for the following quantities:
+                                      CA,B (x, t) := [ τt (A) , B ] ,                            (2)
+where x ∈ V , t ∈ R, A ∈ Ax , B ∈ A. Due to the automorphism property of τt , there is a symmetry
+in the norm of such commutators: k[τt (A), B]k = k[A, τ−t (B)]k.
+    It will be useful to consider
+                                                        kCA,B (x, t)k
+                                    CB (x, t) := sup                  .                          (3)
+                                                   A∈Ax    kAk
+    In a typical application we would have B ∈ AY , for some Y ⊂ V , and x ∈ V \ Y . Then, A and
+B commute and CB (x, 0) = 0. A Lieb-Robinson bound then aims to show that CB (x, t) is small
+for |t| ≤ T with T proportional to the distance between x and Y .
+Theorem 1 (Lieb-Robinson Bound) Fix λ > 0, then for all Φ ∈ Bλ , x ∈ V , t ∈ R, and
+B ∈ A, we have the bound
+                                              X                           
+          CB (x, t) ≤ e2 |t| kΦkλ CB (x, 0) +   e− λ d(x,y) e2 |t| kΦkλ − 1 CB (y, 0) (4)
+                                                 y∈V :y6=x
+
+    It is straightforward to derive from Theorem 1 a bound for k[τt (A), B]k for general local ob-
+servables A ∈ AX . One gets
+                                                         X
+                              k[τt (A), B]k ≤ N 2|X| kAk   CB (x, t) .
+                                                             x∈X
+
+    For observables with overlapping supports, the Lieb-Robinson bound may not be useful in the
+sense that the trivial bound k[τt (A), B]k ≤ 2kAk kBk may be better. The problem of estimating
+k[τt (A), B]k for large t, in cases where it is expected to decay, is a separate issue that we do not
+address here.
+    In the case of observables with widely separated supports the information in (4) is essentially
+equivalent to                              X
+                               CB (x, t) ≤      e2 |t| kΦkλ − λ d(x,y) CB (y, 0)                  (5)
+                                           y∈V
+
+   For strictly local B ∈ AY , we can easily derive a more explicit bound by using that, CB (y, 0) ≤
+2kBkχY (y), where χY is the characteristic function of the set Y . One obtains for all A ∈ Ax and
+B ∈ AY the bound
+                           k[τt (A), B]k ≤ 2|Y | kAkkBke2 |t| kΦkλ − λ d(x,Y )                   (6)
+If x 6∈ Y , a stronger inequality holds:
+                                                                  
+                       k[τt (A), B]k ≤ 2|Y | kAkkBk e2 |t| kΦkλ − 1 e− λ d(x,Y )                 (7)
+
+    It would be interesting to have an analogue of (7) for complex times. We may apply Theorem
+1 with B replaced by τib (B), for any B which is analytic in a disk centered at 0 of radius r > 0,
+e.g., a local B, and b < r. This way one can obtain, e.g.,
+                         k[A, τt+ib (B)]k   X
+                                          ≤   e2|t|kΦkλ −λd(x,y) Cτib (B) (y, 0).                (8)
+                               kAk
+                                             y∈V
+
+
+                                                      3
+The remaining open question is to obtain good bounds for Cτib (B) (y, 0).
+   The next theorem provides an estimate on the spatial decay of correlations in states with a
+spectral gap. To state the gap condition precisely, we consider a representation of the system on
+a Hilbert space H. This means that there is a representation π : A → B(H), and a self-adjoint
+operator H on H such that
+                                π(τt (A)) = eitH π(A)e−itH ,      A ∈ A.
+In the finite-system setting using a representation is, of course, merely for convenience and not
+essential. We assume that H ≥ 0 and that Ω ∈ H is a vector state such that HΩ = 0. We say that
+the system has a spectral gap in the representation if there exists δ > 0 such that spec(H)∩(0, δ) = ∅
+and in that case the spectral gap, γ, is defined by
+                               γ = sup{δ > 0 | spec(H) ∩ (0, δ) = ∅}.
+Let P0 denote the orthogonal projection onto ker H. From now on, we will work in this represen-
+tation and simply write A instead of π(A).
+    We will derive a bound for ground state correlations of the form
+                                           hΩ, Aτib (B)Ωi                                         (9)
+where b ≥ 0 and A and B are local observables. The case b = 0 is the standard (equal-time)
+correlation function.
+Theorem 2 (Exponential Clustering) There exists µ > 0 such that for all A ∈ Ax , B ∈ AY ,
+x∈/ Y , for which P0 BΩ = P0 B ∗ Ω = 0, and b sufficiently small, there is a constant c(A, B) such
+that                                                              2 2  
+                                                       −µd(x,Y ) 1+ 4µ2γd(x,Y
+                                                                          b
+                         |hΩ, Aτib (B)Ωi| ≤ c(A, B)e                          )2   .             (10)
+One can take                                                                   !
+                                               2|Y |     1
+                         c(A, B) = kAk kBk 1 +       +p                            ,             (11)
+                                                π      πµd(x, Y )
+and
+                                                  γλ
+                                          µ=             .                                       (12)
+                                               4kΦkλ + γ
+The bound is valid for 0 ≤ γb ≤ 2µd(x, Y ).
+    Usually, the distance between x and Y , will be bounded below by some a > 0, so c(A, B) in
+(11) can be replaced by a constant which depends only on the norms of A and B and the size of
+their supports, but not the distance between them.
+    Note that in the case of a non-degenerate ground state, the condition on B is equivalent to
+hΩ, BΩi = 0. In that case, the theorem with b = 0 becomes
+                        |hΩ, ABΩi − hΩ, AΩi hΩ, BΩi| ≤ c(A, B) e−µd(x,Y ) .                      (13)
+   For b > 0 large, there is a trivial bound
+                                  |hΩ, Aτib (B)Ωi| ≤ kAk kBk e−γb.                               (14)
+For small b > 0, the estimate (10) can be viewed as a perturbation of (13). Often, the important
+observation is that the decay estimate (10) is uniform in the imaginary time ib, for b in some
+interval whose length, however, depends on d(x, Y ).
+
+                                                  4
+3     Proofs
+3.1    Lieb-Robinson bound. Proof of Theorem 1
+Our argument closely follows the proof of [15, Proposition 6.2.9], but we avoid the use of the
+Fourier transform in order to obtain a generalization to arbitrary sets of vertices with a metric.
+    Let A ∈ Ax and B ∈ A, and consider the quantities CA,B (x, t) and CB (x, t), defined in (2) and
+(3), respectively.
+    From the fundamental theorem of calculus, one has that
+                                                 XZ t
+                   CA,B (x, t) = CA,B (x, 0) + i        [ τs ([ Φ(X), A ]), B] ds .            (15)
+                                                       X∋x         0
+
+    Several applications of the triangle inequality to (15) yields
+                                           X Z |t|         k[ τs ([ Φ(X), A ]), B]k
+                 CB (x, t) ≤ CB (x, 0) +             sup                            ds.                      (16)
+                                                0   A∈Ax              kAk
+                                             X∋x
+
+    Now, for any finite X ⊂ V with x ∈ X, one may write
+                                    |X|                                                 |X|
+                                    X          X                                       Y
+                    [ Φ(X), A ] =                              C jx1 , . . . , jx|X|          e (jxi ) ,     (17)
+                                    i=1   jxi =1,...,Nx2                                i=1
+                                                       i
+
+
+where each xi ∈ X and e(jxi ) is a matrix unit for the algebra Axi . For each term in (17), expanding
+the commutator of the product yields
+                                                    
+                                |X|
+                                Y                         X
+                                   τs (e(jxi )) , B  ≤      CB ( y, s ) .                      (18)
+                                 i=1                                   y∈X
+
+Combining the linearity of τs , the basic estimate (18), and the fact that the coefficients in the
+above expansion (17) satisfy
+                                                     
+                               C jx1 , . . . , jx|X|   ≤ 2 kΦ(X)k kAk,                        (19)
+we arrive at the inequality
+                                               X                              Z |t| X
+                 CB (x, t) ≤ CB (x, 0) + 2           kΦ(X)k N 2 |X|                          CB (y, s) ds.   (20)
+                                               X∋x                              0      y∈X
+
+Motivated by the expression above, we define the quantity
+                                            X
+                               ǫ(x, y) :=       kΦ(X)k N 2|X| ,                                              (21)
+                                                  X∋x,y
+
+and rewrite (20) as
+                                                           Z |t| X
+                        CB (x, t) ≤ CB (x, 0) + 2                        ǫ(x, y) CB (y, s) ds.               (22)
+                                                               0   y∈V
+
+
+                                                           5
+   Iteration of (22) yields
+                                                       X
+                 CB (x, t) ≤ CB (x, 0) + 2|t|                  ǫ(x, y) CB (y, 0)
+                                                       y∈V
+
+                          (2|t|)2 X         X
+                      +             ǫ(x, y)   ǫ(y, y ′ ) CB (y ′ , 0) +
+                             2              ′
+                                   y∈V             y ∈V
+                               3 X
+                          (2|t|)                   X                      X
+                      +                  ǫ(x, y)            ǫ(y, y ′ )             ǫ(y ′ , y ′′ ) CB (y ′′ , 0) + · · · .
+                            3!
+                                   y∈V             y ′ ∈V                y ′′ ∈V
+
+   Recall that we assumed that the interaction satisfies a bound of the form
+                                    X
+                      k Φ kλ = sup      |X| k Φ(X) k N 2|X| eλD(X) < ∞,                                                     (23)
+                                         x∈V X∋x
+
+
+for some λ > 0. We wish to prove an exponential bound on the quantity CB (x, t). To make this
+bound explicit, we set ǫλ (x, y) := eλ d(x,y) ǫ(x, y), and observe that
+                   X                    X X
+                        ǫλ (x, y) =                  kΦ(X)k N 2|X| eλ d(x,y)             (24)
+                     y∈V                     y∈V X∋x,y
+                                              X X
+                                         ≤                    kΦ(X)k N 2|X| eλ D(X) = k Φ kλ .
+                                             X∋x y∈X
+
+    Now, returning to the iterated version of (22) above, we may resum the upper bound, which is
+allowable as all the terms are non-negative. Using the triangle inequality often, one derives
+                                         X
+                            CB (x, t) ≤      e−λ d(x,y) f (x, y) CB (y, 0) ,                  (25)
+                                                   y∈L
+
+where
+                                                                          (2|t|)2 X
+                       f (x, y) = δx,y + 2|t| ǫλ (x, y) +                           ǫλ (x, y ′ )ǫλ (y ′ , y)
+                                                                             2    ′   y ∈V
+
+                               (2|t|)3 X X
+                             +              ǫλ (x, y ′′ ) ǫλ (y ′′ , y ′ ) ǫλ (y ′ , y) + · · ·
+                                 3!    ′′ ′
+                                          y ∈V y ∈V
+
+   Moreover, summing over all but the first term appearing in f and using (24), we see that
+                                                              
+                             f (x, y) ≤ δx,y + e2|t| k Φ kλ − 1 .                           (26)
+
+Therefore, we have proven the estimate
+                                                            X                                    
+              CB (x, t) ≤ e2 |t| kΦkλ CB (x, 0) +                    e− λ d(x,y) e2 |t| k Φ kλ − 1 CB (y, 0) ,              (27)
+                                                            y∈V :
+                                                            y6=x
+
+as claimed.                                                                                                                   
+
+                                                                 6
+3.2    Decay of correlations. Proof of Theorem 2
+It is well-known, see e.g. [15, 16], that for interactions Φ ∈ Bλ and B a local observable the function
+t 7→ τt (B) is analytic in a disk centered at the origin.
+     Part of our argument requires analyticity for arbitrarily large |t|. Therefore, we consider entire
+analytic elements B(a), a > 0, (see [14, Proposition 2.5.22]), with the property that kB(a)k ≤ kBk
+and lima→0 kB(a) − Bk = 0. In this case, the function
+
+                                         fa (z) := hΩ , A τz (B(a)) Ωi                                         (28)
+
+is entire. Observe that the quantity of interest, i.e. that which appears on the left hand side of
+(10), corresponds to f0 (ib) where f0 is as in (28) above with B(a) = B and b > 0. The case b = 0
+follows by a limiting argument.
+    Take T > 2b and denote by ΓT the contour in the complex plane which joins −T to T along
+the real axis and T to −T via the semi-circle T eiθ for θ ∈ [0, π]. By analyticity, we have that
+
+                                                1      fa (z)
+                                                   Z
+                                    fa (ib) =                 dz .                               (29)
+                                               2πi ΓT z − ib
+
+Using the existence of a gap γ > 0 and the assumption P0 BΩ = 0, one easily finds that, for
+θ ∈ [0, π],                         D                     E
+                                                iθ
+                 | fa ( T eiθ ) | =  Ω , A eiT e H B(a) Ω   ≤ kAk kBk e− T γ sin θ .   (30)
+
+From this, we conclude that
+                                                     Z T                             Z π
+                                                1        f0 (t)      kAk kBk
+            |f0 (ib)| = lim |fa (ib)| ≤                         dt +                        e−T γ sin(θ) dθ,   (31)
+                       a→0                     2πi    −T t − ib         π             0
+
+
+where we have used that kB(a) − Bk → 0 as a → 0. Since the second term vanishes in the limit
+T → ∞, we have shown that
+                                                                          Z T
+                                                                     1        f0 (t)
+                          |hΩ , A τib (B) Ωi| ≤ lim sup                              dt ,                      (32)
+                                                           T →∞     2πi    −T t − ib
+
+
+and thus, the proof has been reduced to estimating this integral over the real axis.
+   Our estimate follows by splitting the integrand into three terms. Let α > 0 and write
+                                  2            2
+                                                         2         2
+                                                                      
+                         f0 (t)eαb = f0 (t)e−αt + f0 (t) eαb − e−αt .                                          (33)
+
+The first term above may be written so that the commuator explicitly appears, i.e.,
+                               2                                2                              2
+                     f0 (t)e−αt = hΩ, τt (B)AΩi e−αt + hΩ, [A, τt (B)]Ωi e−αt .                                (34)
+
+Using (33) and (34), we arrive at a bound of the form:
+                                         Z T
+                                    1        f0 (t)
+                                                    dt ≤ I + II + III ,                                        (35)
+                                   2πi    −T t − ib
+
+
+
+                                                            7
+where I corresponds to the intergral containing the first term of (34), II contains the second term
+of (34), and III the second term of (33). Each of these terms will be bounded separately in the
+limit T → ∞.
+
+The first term: The first term appearing in the bound on the right hand side of (35) is
+                                              Z T                          2
+                                         1         hΩ, τt (B)AΩi e−αt
+                                I :=                                  dt .                             (36)
+                                        2πi     −T         t − ib
+
+Using the spectral theorem, we may write
+                                                               Z ∞
+                    hΩ, τt (B)AΩi = heitH B ∗ Ω, AΩi =               e−itE dhPE B ∗ Ω, AΩi,            (37)
+                                                                γ
+
+where PE is the projection valued spectral measure corresponding to H, and we have used that
+P0 B ∗ Ω = 0. One may now write
+              Z T                        2          Z ∞Z T                 2
+                  hΩ, τt (B)AΩi e−αt                           e−itE e−αt
+                                     dt =                                 dt dhPE B ∗ Ω, AΩi.          (38)
+               −T         t − ib                    γ       −T   t − ib
+
+The inner intergral can be estimated using Lemma 1, proven below, from which we have
+                                                        kAk kBk − 4α
+                                                                  γ2
+                                       lim sup I ≤             e     ,                                 (39)
+                                       T →∞                2
+independent of b.
+
+The second term: The second term is the one for which we shall apply the Lieb-Robinson estimate
+in the form of (7):
+                          Z T                           2             Z ∞
+                     1        hΩ, [A, τt (B)]Ωi e−αt       1                k [A, τt (B)] k −αt2
+           II :=                                     dt ≤                                  e     dt.   (40)
+                    2πi    −T          t − ib             2π             −∞       |t|
+
+Here it is crucial that the “time”, ib, is purely imaginary. We will now break the integral up into
+two regions: {t ∈ R : |t| ≤ s} where the Lieb-Robinson bound is useful and {t ∈ R : |t| ≥ s} in
+which we will use a norm estimate:
+                            Z ∞
+                          1      k [A, τt (B)] k −αt2
+                                                e     dt
+                         2π −∞          |t|
+                                2 |Y | kAk kBk 2skΦkλ −λd(x,Y )   kAk kBk −αs2
+                             ≤                  e               +   √     e    .               (41)
+                                        π                          s πα
+
+
+The third term: The final term is
+                                         Z T                         2          2
+                                  1             hΩ, Aτt (B)Ωi (eαb − e−αt )
+                          III :=                                            dt ,                       (42)
+                                 2πi         −T            t − ib
+
+
+                                                        8
+                                                                                                2
+which represents the penalty we incur for introducing the gaussian factor e−αt and the scaling
+   2
+eαb . This term can be made small by a judicious choice of parameters. Using the spectral theorem
+again, we have
+                                                          
+                         Z ∞       Z T eitE eαb2 − e−αt2
+                               1
+                  III =                                      dt dhA∗ Ω, PE BΩi ,              (43)
+                           γ  2πi −T           t − ib
+
+By adding and substracting the appropriate limiting quantitites, which are shown to exist in
+Lemma 1, the integrand above can be rewritten as
+                       Z ∞                   
+         2          1                (w−E)2         2
+      eαb e−Eb − √           e−b w e− 4α dw + eαb Fib,T (E) − e−Eb + R1 + R2 .
+                                                                      
+                                                                                        (44)
+                  2 πα 0
+
+The quantities Fib,T , R1 , and R2 , are defined in (51), (57), and (58) respectively. Using (55) for
+complex t, one may estimate the first term in (44) as
+                                    Z 0
+                               1                      (w−E)2          1 − γ2
+                              √            e−b w e−     4α     dw ≤     e 4α ,                               (45)
+                             2 πα    −∞                               2
+
+for 2αb ≤ γ and E ≥ γ. Using dominated convergence, one sees that the other terms vanish in the
+limit T → ∞. This implies the following bound:
+                                                      1           γ2
+                                   lim sup III ≤        kAk kBke− 4α .                                       (46)
+                                    T →∞              2
+                                          γ
+   The proof is completed by choosing α = 2s and s so that
+                                            γ
+                                 s 2kΦkλ +      = λ d(x, Y ).                                                (47)
+                                             2
+We have that
+                                                                           !
+                                           2 |Y |       1                                          2
+                                                                                                    
+                                                                                    −µd(x,Y ) 1+ sb2
+           |hΩ, A τib (B)Ωi| ≤ kAk kBk 1 +        +p                            e                        ,   (48)
+                                             π      π µ d(x, Y )
+
+where
+                                                   λγ
+                                           µ=             .                                                  (49)
+                                                4kΦkλ + γ
+This proves Theorem 2.                                                                        
+   In the proof above we used the following lemma, which is a variation of Lemma 3.1 in [17].
+
+Lemma 1 Let E ∈ R, α > 0, and z ∈ C+ := {z ∈ C : Im[z] > 0}. One has that
+                             Z T            2                   Z ∞
+                        1        eiEt e−αt        1                              (w−E)2
+                   lim                     dt = √                     eiwz e−      4α     dw.                (50)
+                  T →∞ 2πi    −T    t − z       2  πα            0
+
+Moreover, the convergence is uniform in z ∈ C+ .
+
+
+                                                   9
+Proof. One may prove this lemma by observing some simple estimates on the following function:
+                                               Z T iwt
+                                            1       e
+                               Fz,T (w) :=               dt.                              (51)
+                                           2πi −T t − z
+
+For w > 0, integration over the rectangular contour ΓT joining −T → T → T +iT → −T +iT → −T
+yields
+                                                   ′
+                                      1       eiwz
+                                         Z
+                                                     dz ′ = eiwz                        (52)
+                                     2πi ΓT z ′ − z
+for any 0 < 2|z| < T . From this one may conclude that
+                                                                    
+                                      iwz   2   1       −wT
+                                                                −wT
+                         Fz,T (w) − e     ≤         1−e       +e       .                      (53)
+                                            π wT
+
+If w < 0, then closing a similar rectangular contour in the lower half plane yields
+                                                                       
+                                       2     1              
+                         |Fz,T (w)| ≤             1 − e−|w|T + e−|w|T .                       (54)
+                                       π |w|T
+
+   Now, as the Fourier Transform of a gaussian is another gaussian, one easily sees that for any
+E ∈ R and α > 0,                             Z ∞
+                                  2      1                (w−E)2
+                         eiEt e−αt = √             eiwt e− 4α dw.                           (55)
+                                       2 πα −∞
+We may now write the prelimit quantity on the left hand side of (50) as the desired limit and two
+remainder terms, i.e.,
+                    Z T         2                 Z ∞
+               1        eiEt e−αt               1        (w−E)2
+                                  dt    =      √      e− 4α Fz,T (w) dw
+              2πi    −T    t−z                2 πα −∞
+                                                  Z ∞
+                                                1            (w−E)2
+                                        =      √      eiwz e− 4α dw + R1 + R2 .               (56)
+                                              2 πα 0
+
+Using the estimates (53) and (54), one may apply dominated convergence to conclude that both
+the remainders                       Z ∞
+                                 1          (w−E)2
+                                         e− 4α     Fz,T (w) − eiwz dw
+                                                                  
+                       R1 := √                                                          (57)
+                              2 πα 0
+and                                           Z 0
+                                         1               (w−E)2
+                             R2 :=      √           e−     4α     Fz,T (w) dw                 (58)
+                                       2 πα    −∞
+
+vanish in the limit T → ∞.                                                                       
+
+
+4     Applications and Generalizations
+For many applications it is of interest to consider the thermodynamic limit. Our clustering theorem
+allows for two approaches to the thermodynamic limit, each with its own merits. In the first
+approach, one applies the theorem to finite systems and obtains estimates that are uniform in the
+
+                                                    10
+size of the systems. This may require a careful choice of boundary conditions. The bounds then
+carry over automatically to any state which is a thermodynamic limit of finite volume states for
+which the estimates are obtained. This is the most straightforward way to proceed in cases where
+the finite volume ground states are unique, weak∗ convergent and with a uniform lower bound on
+the spectral gap.
+    In the second approach one focuses directly on the infinite system. This requires a proof of
+a spectral gap for the infinite system, but may avoid difficulties associated with boundary states
+which may obscure the spectral gap for finite volumes.
+    Another method for dealing with boundary states is to generalize Theorem 2 to systems with
+quasi-degenerate ground states. As long as the quasi-degenerate states remain separated from
+the excitation spectrum by a non-vanishing gap, this is a straightforward generalization, but the
+condition P0 BΩ = 0, where now P0 is the spectral projection on all states below the gap, may be
+a bit tricky to verify.
+    Another rather obvious generalization of our results is to systems of fermions on (V, d). For
+even interactions (only products of an even number of creation and annihilation operators occur),
+and even observables, all results carry over without change. If A and B are both odd observables,
+one gets a Lieb-Robinson bound for the anticommutator instead of the commutator.
+
+Acknowledgements: Based on work supported by the U.S. National Science Foundation under
+Grant # DMS-0303316. We thank M. B. Hastings and T. Koma for useful comments on earlier
+versions of the manuscript. We thank the referee for pointing out an error in a previous draft.
+
+
+References
+ [1] Fredenhagen, K.: A Remark on the Cluster Theorem, Commun. Math. Phys. 97, 461–463
+     (1985)
+ [2] Nachtergaele, B.: The spectral gap for some quantum spin chains with discrete symmetry
+     breaking, Commun. Math. Phys. 175, 565–606 (1996)
+ [3] Dhar, D.: Lattices of effectively nonintegral dimensionality, J. Math. Phys. 18, 577–585 (1977)
+ [4] Tasaki, H.: Critical phenomena in fractal spin systems, J. Phys. A: Math. Gen. 20, 4521–4529
+     (1987)
+ [5] Koma, T. and Tasaki, H.: Classical XY model in 1.99 dimensions, Phys. Rev. Lett. 74,
+     3916–3919 (1995)
+ [6] Koma, T.: Spectral Gap and Decay of Correlations in U(1)-Symmetric Lattice Systems in
+     Dimensions D < 2, arXiv:math-ph/0505022.
+ [7] Albert, A. and Barabási, A.-L.: Statistical Mechanics of Complex Networks, Rev. Mod. Phys.
+     74, 47–97 (2002)
+
+ [8] Hastings, M.B.: Mean-field and anomolous behavior on a small-world network, Phys. Rev.
+     Lett. 91, 098701 (2003).
+
+
+
+                                                11
+ [9] Wreszinski, W.F.: Charges and Symmetries in Quantum Theories without Locality, Fortschr.
+     Phys. 35, 379–413 (1987).
+[10] Lieb, E. and Schultz, T. and Mattis, D.: Two soluble models of an antiferromagnetic chain,
+     Ann. Phys. (N.Y.) 16, 407–466 (1961)
+[11] Hastings, M.B.: Lieb-Schultz-Mattis in Higher Dimensions, Phys. Rev. B 69, 104431 (2004)
+[12] Hastings, M.B.: Locality in Quantum and Markov Dynamics on Lattices and Networks, Phys.
+     Rev. Lett. 93, 140402 (2004).
+[13] Lieb, E.H. and Robinson, D.W.: The Finite Group Velocity of Quantum Spin Systems, Com-
+     mun. Math. Phys. 28, 251–257 (1972)
+[14] Bratteli, O. and Robinson D.W.: Operator Algebras and Quantum Statistical Mechanics 1 ,
+     Second Edition. Springer Verlag, 1987.
+[15] Bratteli, O. and Robinson D.W.: Operator Algebras and Quantum Statistical Mechanics 2 ,
+     Second Edition. Springer Verlag, 1997.
+[16] Simon, B.: The Statistical Mechanics of Lattice Gases, Volume I , Princeton University Press,
+     1993.
+[17] Hastings, M.B. and Koma, T.:       Spectral Gap and Exponential Decay of Correlations
+     arXiv:math-ph/0507008.
+
+
+
+
+                                               12
+

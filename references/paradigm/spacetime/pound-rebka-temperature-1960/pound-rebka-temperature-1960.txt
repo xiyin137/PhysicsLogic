@@ -1,0 +1,138 @@
+Vor. UMz 4, NUMszR 6              PHYSI CAI REVIEW I. KTTKRS                                      MzmcH   j. 5, &9&0
+
+
+  ~2C. V. Fan, P. Meyer, and J. A. Simpson, presented      (unpublished),  p. 1795, and private communications.
+at the First International Space Science Symposium,         ~~J. P. Heppner,      J.
+                                                                                  D. Stolarik, I. R. Shapiro, and
+Nice, France, January, 1960 {unpublished).                 J. C. Cain, presented at the First International Space
+    J. A. Welch, Jr. and W. A. Whitaker, J.     Geophys.   Science Symposium,           ¹ice,
+                                                                                         France, January, 1960
+Research 64, 909 (1959).                                   (unpublished)   .
+  ~4A. J. Dessler, J. Geophys. Research 64, 713 (1959).     ~
+                                                              R. Arnoldy, R. Hoffman, and J. 8, . Winckler, pre-
+'She estimate given in this reference of the region of     sented at the First International Space Science Sym-
+the radiation belt connected with the Capetown anomaly     posium, Nice, France, January, 1960 (unpublished).
+is revised here on the basis of the more quantitative       ~9A.   J.Dessler and E. N. Parker,   J.  Geophys.
+data presented in Fig. 2.                                  Research 64, 2239 (1959).
+  ~5F. S. Johnson, Astrophys. J. '(to be published),         2
+                                                               We are preparing for publication a more detailed
+and J. Geophys. Research (to be published).                discussion of the interaction of magnetic storms with
+  ~GE. H. Vestine and%. L. Sibley, Rand Report, 1959       the radiation belt.
+
+
+
+
+               VARIATION %'ITH TEMPERATURE OF THE ENERGY OF RECOIL-FREE
+                                 GAMMA RAYS FROM SOLIDS*
+
+                                      R. V. Pound and G. A. Rebka,         Jr.
+                                Harvard University, Cambridge, Massachusetts
+                                        (Received February 17, 1960)
+
+
+  The 14.4-kev y ray emitted without recoil by             homogeneous         solid,
+0. 1- p, sec Fe" in metallic iron' ~ excited great
+interest as the most precisely defined electro-                            (Bv/BT) =-vC /2Mca,
+ magnetic frequency yet discovered. It may be
+                                                           where Cl is the specific heat of the lattice and
+ adequately well defined to allow measurement of
+                                                           M is the gram atomic weight of iron. In the high-
+the influence of a gravitational potential on fre-
+quency' and of other small effects hitherto be-            temperature classical limit where C& = 3R,
+yond the sensitivity available in the laboratory.               (Bv/BT)        = -2.44x10 "v per 'K.
+As a preliminary step in the operation of an ex-
+                                                                          T~
+perimental system designed to measure the                  At lower temperatures one would expect a coef-
+gravitational effect, we have been making tests            ficient reduced by the value of the appropriate
+to find out whether other influences than the one          normalized Debye specific heat function. For
+intended might lead to systematic errors by in-            iron, at 300'K one should find about 0. 9 times,
+troducing important frequency shifts not taken             and at 80'K about 0. 3 times, the above classical
+into account.                                              value.
+   So far the largest such effect found is that of            The temperature dependence has been meas-
+temperature. That temperature should influence             ured by counting the y rays from our 0.4-curie
+the frequency exactly as we observe is very                Co' source transmitted through enriched Fe"
+simply explained. Thermally excited vibrations             absorbing films (0. 6 mg Fe"/cm'). The Co" of
+cause little broadening through first order                the source is distributed in about 3 &10 ' cm
+Doppler effect under the conditions obtaining in           thickness below the surface of a 2-in. diameter
+the solid because the value of any component of            iron disk, made in the manner described ear-
+the nuclear velocity averages very nearly to zero          lier. ' Small frequency shifts that result when
+over the nuclear lifetime. The precision of the            the source and absorber are held at different
+y ray of Fe57 requires the second order Doppler            temperatures were measured by using a trans-
+effect also to be considered. A shift to lower             ducer to move the source sinusoidally at ten cps
+frequency with increased temperature results               toward and away from the absorber at a peak
+from this because the also mell-defined average            speed of about 0.01 cm/sec. A gate pulse and
+of the square of the velocity of the particle in-          mercury relays were used to make one counter
+creases in direct proportion to the average kine-          record during 25 milliseconds of the modulation
+tic energy. As a consequence one would expect              period symmetrically disposed about the time of
+a temperature coefficient of frequency in a                maximum velocity toward the absorber. Another
+
+274
+VOLUME   4, NUMBER 6             PHYSICAL RKVI E%' LETTERS                                                 MARGe        15, j.960
+
+counter recorded the corresponding counts with
+                                                        sxIO-"
+the source going away from the absorber. The
+difference of the counts in the two registers          4 x IO
+should be proportional to the relative frequency
+shift of the absorber and source for shifts small       3xlO
+compared to the line width. Quantitative know-
+                                                                 -15
+ledge of the parameters of the system that are          2xl0
+involved in determining the constant of propor-
+tionality is rendered unnecessary by adding              I xIO
+
+
+
+through a clock-driven hydraulic system a con-
+tinuous relative motion of 6.3 X10 4 cm/sec di-
+rected oppositely during each of the two halves        -I xlO- l5
+of the time for a given datum point. In this way
+the sensitivity to frequency shift originating in                           IOO                200                300
+
+the Doppler effect is measured simultaneously                              'TEMPERATURE   IN   DEGREES   KELVIN
+
+with the shift sought. The algebraic sum of the          FIG. 1. Fractional shift of energy of 14.4-kev
+counting rate differences for the two halves of        gamma-ray absorption of Fesv vs absolute tempera-
+the run are proportional to the shift and the dif-     ture of the metal. The solid line is derived from as-
+ference to the sensitivity.                            suming a Debye temperature of 420 K.
+   The shift at liquid nitrogen relative to room
+temperature is comparable to the line width and
+for that point the two counting rates were re-         from our experiment on the effect of gravitational
+corded at a series of values of the sinusoidal         potential. A temperature difference of 1'C be-
+modulation amplitude. From these a value of the        tween the top and the bottom of our 22- meter
+shift and of the apparent line width could be ob-      tower would result in a shift about equal to that
+tained although difficulties of calibration under      predicted by the principle of equivalence. For
+the conditions of operation have contributed           smaller height differences correspondingly
+strongly to the uncertainties.   There is evidence     smaller temperature differences would be re-
+that the line appears to broaden with such a tem-      quired. It is now clear that correction for or
+perature difference by perhaps a factor of 2. 3        control of the temperature difference and perhaps
+which might be evidence that the hyperfine struc-      other parameters must be included in the instru-
+ture splittings are temperature sensitive to           mentation of experiments intending to utilize the
+some extent, as must be expected.                      extreme frequency discrimination available with
+   The data are plotted in Fig. 1. A solid line re-    gamma rays of this type.
+presenting the effect expected with a Debye tem-
+perature of 420'K is also drawn. The agreement
+                                                         *Supported in part by the joint program of the Office
+can be regarded as an experimental demonstra-
+                                                       of Naval Research and the U. S. Atomic Energy Com-
+tion of the second order Doppler effect using          mission.
+thermal velocities rather than a centrifuge. It          ~R. V. Pound and G. A. Rebka, Jr. , Phys. Rev,
+might be remarked that crystalline anisotropy          Letters 3, 554 (1959).
+might make this source of high velocities useful         2J. P. Schiffer and W. Marshall, Phys. Rev.
+for experiments to the end of detecting such spa-      Letters 3, 556 (1959).
+tial anisotropies as might accompany ether drift         3S. S. Hanna, J. Heberle, C. Littlejohn, G. J.
+or an inertial frame.                                  Perlow, R. S. Preston, and D. H. Vincent, Phys.
+                                                       Rev. Letters 4, 28 (1960).
+   The temperature sensitivity at room tempera-           G. DePasquali, H. Frauenfelder, S. Margulies,
+ture [experimentally (-2.09 +0.24) x10 "per
+                                     "
+degree C, theoretically -2. 21x10 per degree
+                                                       and R.     Peacock, Phys. Rev. Letters 4, 71 (1960).
+                                                                       ¹
+
+
+
+
+                                                         ~R. V. Pound and G. A. Rebka, Jr. , Phys. Rev.
+C j is highly relevant to the interpretation of data   Letters 3, 439 (1959).
+

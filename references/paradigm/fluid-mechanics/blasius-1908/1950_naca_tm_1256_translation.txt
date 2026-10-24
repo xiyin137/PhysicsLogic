@@ -1,0 +1,2646 @@
+,-
+
+~-
+
+
+
+
+-—
+
+                 NATIONAL ADVISORY COMMITTEE
+                                                                                  4
+
+
+                       FOR AERONAUTICS                                                k--
+
+
+
+
+                                TECHNICAL        MEMORANDUM        1256
+
+
+
+
+                                THE   BOUNDARY      LAYERS     IN FLUIDS
+
+                                      WITH   LITTLE     FRICTION
+
+                                             By H. Blasius
+
+
+              Translation of “ Grenzschichten in Fliissigkeitenmit kleiner Reibung”
+                  Zeitschrift ffi Mathematik und Physik, Band 56, Heft 1, 1909
+
+
+
+
+                                              Washington
+                                             February   1950   -
+
+
+
+
+ .
+     -:.:-             —   .-
+         *“
+                                                                   TECH LIBRARYKAFB, NM   –
+
+
+
+
+     .
+                                TECHNICAL MEMORANDUM u?56
+-4
+                              TEE BOUNDARY LAYERS IN FLU3DS
+
+                                  WITH lXTTLE FRICTION*
+
+                                      By H. Bh3ius
+
+
+                                       INTRODUCTION
+
+
+                1. The vortices formi~q in flowin~ water behind solid bodies are
+           not represented correctQ by the solution of the potential theory nor
+           by Helmholtzts jets. Potential theory is unable to satisfy the condi–
+           tion that the water adheres at the wetted bodies, and its solutions of
+           the fundamental hydrodynamic equations are at variance with the obser-
+           vation that the flow separates frcm the body at a certain point and
+     ~     sends forth a highly turbtient boundary layer into the free flow.
+         ‘ Hehnholtz~s theory attempts to imitate the latter effect in such a way
+k,.        that it joins two potential flows, jet and still water, nonanalytical
+  6’       alonq a stream curve. The admissibility of this methcd is based on
+           the fact that, at zero pressure, which is to prevail at the cited
+           stream curve, the connection of the fluid, and with it the effect of
+           adjacent parts on each other, is canceled. In reality, however, the
+           pressure at these boundaries is definitely not zero, lut can even be
+           varied arbitrarily. Besides, Helmholtz~s theory with its potential
+           flows does not satisfy the condition of adherence nor explain the
+           origin of the vortices, for in all of these yroblems, the friction
+           must be taken into account on principle, according to the vortex
+           theorem.
+
+                When a cylinder is dipped into flowing water, for e-pie,   the
+           flow conesponds, qualitatively, to the known potential, but as the
+           water adheres to the cylinder, a boundary layer forms on the cylinder
+           wall in which the velocity rises from zero at the wall to the value
+           given by the potential flow. In this boundary layer, the friction
+           plays an essential part because of the marked velocity difference;
+           on it also depends the etient of the velocity~ecreasing wall.effect,
+           which must be conveyed by shearing forces into the fluid, that is, the
+
+               *“Grenzschichten in Fliissigkeitenmit kleiner Reibung.”
+          Zeitschrift fiirMthematik und Physik, Band 56, Heft 1, 1908, pp. 1 – 37.
+     2                                                          I!7ACA
+                                                                     TM u76
+                                                                                       .
+     thickening of the boundary layer. That the outer flow separates at a
+     certain place, and that the water, set in violent rotation at the                 . f‘.
+                                                                                       ●✎
+                                                                                        ✎
+     boundary; leads into the open, must be explainable frcm the processes
+     in the boundary layer.
+
+          The exact treatment of this question was undertaken originally
+     by Prandtl (Verhandlungen des intern. Math. Kongress, 1904). This                      ..-
+                                                                                             —
+     explanation of the separation is repeated %e@w.   Since the integration
+     of the bydrodxc     eqqations with friction is a too difficult                         —
+     problem, he assumed.the internal friction as leing smalJ, but retained
+     the condition of adherence at the boundary surface. In the present
+     report, several problems, based upon the stiplified hydrodynamic                       —
+     equations resulting from Prandtlts article, are “worked out. They
+     refer t’othe formation of boundary layers on solid bodies and the
+     origin of separation of jets frcm these boundary layers suggested by
+     Prandtl. The writer wishes to thank Prof. L. Prandtl for the sugges-
+     tion of this article.                                                         .,.-
+
+
+           2. The constant of the internal friction is assumed small as in
+      Prandtlts report. The boundary layers then become correspcmdingly             .4
+                                                                                            I
+      thin; the fluid maintains its normal (potential) velocity up to
+      near the boundary surface. Nevertheless, the decrease in velocity
+    “ to value zero, and, as the calculation will show, the separation
+      in this bounda~ layer must, naturally, continue, and so the potential
+.     flow is not completely regained, even at arbitrarily little friction;
+      rather the separation and,the transfo~tion   of the flow effected
+      through it behind the baymust   prevail even at arbitrarily small                    .. .
+      friction.                                                                              —
+                                                                                            —
+
+
+
+                                Y
+
+
+
+
+                                    Figure 1
+
+
+
+                                                           .-
+
+                                                                                            —
+     The procedure is limited to two4M_mensional flow and coordinates
+     parallel and at right angles to the boundary (arc length and normal
+     distance). In spite of its cui’vature,the type of the basic equaticms
+     in the narrow space of the boundary does not differ perceptibly frcm
+     that for rectangular coordinates. With e as order of magnitude of         .
+                                                                                   4
+     the boundary-~yer thickness
+
+                                                                                    v-
+                                                                       .
+NACA TM u56                                                                3
+
+
+
+
+                            a&.~&*&
+                            ay  ~’ &2     E2
+
+
+as ths velocity   u   over this distance is to increase frcm zero to
+                  ~~~n~fi
+normal values; u, —S                  have normal value; frcm the
+                  at ax’         &#
+
+equation of continuity follows then  —h - 1, and ly integratti, v . 6.
+                                      ay     s
+The terms in the fundamental equations obtain then the following
+order of magnitudel
+
+
+
+
+                   (~ &+v$ ) ‘-%+
+                  ‘Z+uax        ’(s2+s$
+                                &+&=()
+                                ax   ay
+                                 11
+
+     The friction gains influence when it Is put at k - 62; this
+gives the relationship between boundary-layer thiclm.essand smalhess
+of friction constant. In the first equaticm, the term #u/bx2
+cancek out; in the second equation, only h/by . e or, when
+a3J.owingfor the coordinate curvature, * 1 remainsl. In both cases,
+     lAllo~nce for the ~~at~e     of the coord~tes   prCdUCOS, L3S i13
+apparent when reforming the differential quotients, only in the second
+equaticm a not-to+ e+eglected term pu2/r if r is the radius of
+curvature. This term is of the order of magnitude, unity.
+4                                                         I’?ACA
+                                                               TM W6
+                                                                         ●
+
+
+
+
+the effect of the pressure on y is to be disregarded since, in the
+narrow space of the boundary layer, the integration of */&     can,      B.
+at the most, produce pressure differences of the order of magnitude
+e2 or 6, or, in other words, pressure and pressure difference
+?@/bx are independent of y, hence, are “tipressed” by the outer
+flow on the boundary layer. The velocity of the outer flow neti to
+the boundary layer is denoted hy Ii and is to be regarded solely
+as function of x because the really existing dependence on y, when            --
+compared with the substantial variations in the boundary layer itself,
+can be ignored— in the sense of the foregoing gnissions; v is accord-
+                                                                              .
+ingly - e = ~, hence beccmes zero with k. The remaining fundamental
+equations for the boundary layers are then:
+           *
+
+                         ,(~++)+k=
+                 (auau+=
+                %+ux+vay
+                               &+&=o                                     A
+
+                               ax   ?)y
+
+
+Boundary conditions are
+
+for     Y=o:         u=    o        v = o
+
+for     Y=~:         U.n
+
+     These equations establish, to a certain extent, a basis for a            ,.
+                                                                              —
+special mechanics of boundary layers, since the outer flow enters only
+in “impressed” manner.
+
+     3. The qualitative explanatim for the separation of flow                 —-
+according to Prandtl is as follows: the pressure difference, and
+with it the acceleration, is, apart from the friction term, constant
+throughout the boundary layer, but the velocity near the till is
+lower. As a result, the velocity here drops sooner below the value
+    NACA TM 1256                                                            5
+
+
+    zero for pressure rise than outside, thus giving rise to return flow
+    and jet formation, as indicated by the velocity profiles in the figure
+*
+    below.
+
+
+
+
+                                   Figure 2
+
+
+
+    The region of separation itself is therefore characterized by
+*
+
+                              ho
+                              —=       for    y=O
+●                             ay
+                                                         ,
+    This explanation does not work like the Helmholtz jet theory with
+    an ad hoc assumption, but only with the concepts forming the basis
+    of the present hydraQmamic equations. The stream line, which bounds
+    the separated part of the flow, departs at a certain angle frcm the
+    area of separation since the stream function V develo&3
+    around the separation ~oint [x] in the following manner:
+
+
+                          v = c#   + C2(X - [+      )#
+     .
+         As a less important effect, it is to be foreseen that, as a
+    consequence of the stagnation of water effected by adhesicm, the flow
+    is pushed away frcm the body. Through this and the reformed flow aft
+    of the body, the flow upstream from ~he body is, of course, affected
+    also, so that the assumption of potential flow is insufficient for
+    quantitative accuracy of results end must be replaced by exper~tal
+    recording of the pressure distrilnztion.
+
+
+
+
+                                       ●
+                                                                                                     —
+6                                                                         NACA TM 1.v6             ,-
+
+                                                                                               .
+
+             I. BOUNDARY L41ER FOR THE STEADY MOTION ON A FLAT
+
+               PIJW’EIMMERSED PARALLEL TO THE STREAM LINES
+
+
+     The flow proceeds parallel to the x-axis. The plate starts in
+the origin of the coordinates and lies on the positive x-axis.
+
+     In this very elementary case, there is no pressure,difference;
+hence, no separation is expected. However, the calculation i~                                       ..—
+canied out to illustrate the mode of calculation to be used later.
+The fundamental equaticms read:
+                                                                                                    —
+
+
+
+
+                                      &+&=(l
+                                      ax     h
+The equation of continuity is integrated by Introducing the stream
+function ~:
+
+                                                                                                    —
+                                U.w              ,=_a                 .
+                                      by                s
+
+Boundary conditions are:
+                                                                                         ---
+
+                 for   y = O:         U=o,          v = o
+
+                 for   y = ~:         u = ti,+constant
+
+     1. According to the principle of mechanical sfilitude, the                                     —
+equations can le stiplified when a similitude transfo-tion converting”
+differential equations and boundary conditions are known: multi-
+plying x, y, u, v, + by the factors ~, yo, Uo, Vo, and $0 results
+in                                                                                                  —
+
+        Puo     k               ‘$0                                                                 —
+       —=2             vo.--#              ‘to= Uoyo;       Uo = ti
+        Xo
+
+
+as conditions that the problam and its solution are transformed, and
+that, through the transformation, p, k, ii= 1 are created. The four                            b
+
+                                                                                               *
+                                             .
+    NACA TM u56                                                              7
+●
+
+
+
+    equaticms still leave a degree of freedcm in the choice of the
+    factors Xos Yo> U(-JS7., and *O. The last three equations define
+*
+    the factors assumed hy u, v, and              the transformation; the
+    first etates that the-desired solution of i%e problem transforms in
+    itself, provided only that
+
+                                      @<=l
+                                       k X.
+
+    or in other words, with consideration of the factors which       u, v,
+    and ~ assme, the condttiom can depend only on
+
+                                         piiyz
+                                         ——
+                                          kx
+
+    By this argument, the nuniberof hiependent variables is reduced.
+    Next
+
+
+
+
+    are introduced; ~       is then sole function of ~   and
+
+
+
+
+    Insertion in the differential equaticm gives
+
+
+
+    Boundary conditions:
+
+           for    ‘5= O:       ~’=o     ~=o      fra.nu=O;         v=o;
+
+           for    ~ =Cr3:      [’=2              from    u = ii-
+8                                                              NACA TM Y256
+                                                                              ●
+
+
+
+     2. The integration of these and subsequent equations is effected
+by expansicm in series: expansion in powers.for ~ = O, asymptotic
+                                                                              c.
+approximations for ~ = CO. The boundary conditicms at both points
+being given, one and two integration constants, respectively, occur
+in the expansions. They are defined hy the fact that both expansions
+must agree, at an arbitrary point.in the functim value ~, to the                        -.
+                                                                                        —
+first and seccmd differential quotient. The agreement of-all differen-
+tfal quotients is then assured by the differential equation.
+                                                                                   -T
+
+
+      3. Solution of the above equationby expansicm in powers                       -
+
+
+
+
+                                ~r’ = 4“
+                                                                                        —
+for   ~= O   with the bound.aryconditions at this point
+
+
+
+is effected by
+
+                     .
+                     5 = ~(-~)ncn@+l        $n+2
+                         n=o      (Sn + 2)!
+                                                                              0
+
+
+which is so chosen that the coefficients cn to be defined are
+whole positive numbers, which simplifies calculation. The
+factor ~n+l
+              brings out the nature of entry of the integraticm
+constant; co, which otherwise would occur as such, can then be
+put as co = 1. The recursion formula for cn reads                                       —
+
+
+
+
+The first of the thus ccmrputedcoefficients are:
+
+           Co=l     Cl=l       C2 =11                       = 27,897
+                                            C3 = 375   C4
+
+           = 3,817,137   2 C6 =865,874,=5      C7 =298,013,289,793
+      C5
+
+On account of the convergence, the dencxninator.
+                                               (Sn + 2)! was used in
+the previous equations; {t and <“ are easily formed.
+
+    2The coefficients C6 and C7 in the original thesis are
+incorrect. This error has no effect until the fourth decimal.                 .“
+    NACA TM 1256                     1                                      9
+.
+         4. T~re is an additive integration constant for     ~    in the
+    asymptotic approximation of ~ because      .
+3
+                               for       ~ =rn:       C’=2
+    hence,
+
+                               g=2g+conEt.             =2q
+
+    so that   ~   appears as new coordinate shifted toward   ~.
+
+         To ccmpute a first correction         Kls Put
+
+                                              + K1
+
+    which gives
+
+                                 z~~i’ = -Kim
+h
+
+
+
+    with the squares of the corrections disregarded, hence by integration:
+*
+
+
+
+
+         The general procedwe for cczuputingthe other tezms is such
+    that further minor corrections <n are added and its squares dis-
+    regarded. The result is a set of linear differential equations for Cn,
+    the left, homogeneous side always the same; at the right, the errbr
+    appears as “impressed force” which the sum of the preceding approxima–
+    tions, inserted in the differential equations, leaves.
+
+         5. The object is reached much quicker by the following argument:
+    The differential equation for cl
+
+
+
+    arises frcm the original equation
+
+                                          c?’ = -t”
+10                                                         WCA   TM 1.256
+
+
+when the roughest approximation ~ = 27 is inserted at the left for ~ .
+Obviously, ~ has the least effect at this point, and the cliff
+                                                             erential       k.
+equation is then integrate as if ~ were kmwn at tlds point.
+
+
+
+                               g =   !“’rd’eye”
+     The three inte~t ion constants are contained in the arbitrary low
+limit s .Putting  g-= 27 at the right gives ~1 at the left, but-
+putting ( = 2?l+ {1 at the right gives                                      —-
+
+
+
+
+or with consideration to the boundary conditions
+
+
+                  (=2+                                                      4
+
+
+
+
+                                                                            0
+
+
+                   = 27
+
+
+
+Hence, the second as~ptotic approximation
+
+                              7
+              ~a =-72          %
+                         fm
+
+By partial integration
+
+                                                   72 4+
+                                                   —ne
+                                                   4
+                                                                                 —
+
+            c’”
+
+       t2=-
+    NACA TM =56                                                              IL
+
+.                                             ,.
+         6. A general statement about such integrations reads as folJ.ows:
+    According to the fomul.a
+A
+
+                               #-1e~2     +=~7e-V2@drI
+                                              2CQ
+
+    to be gained ly partial integratim, each integral of this form can be
+                                 2           v
+    reduced to the functions e—~    and       e-q2dq mzltiplied by powers
+                                          /m
+    of q. After several such integrals are obtained, the innermost is     ~
+                    necessary, in the indicated manner. The integral e–~’
+
+                   IUUlt
+                       iplied by powers, appears then below the penultimate
+         ilca
+    integral sign. The former gives no new difficulty; the latter can be
+
+
+
+
+                                          12               2
+                                        + ~q e~2   + L-v        and so forth.
+                                                     6
+
+
+         If, as above, the integral can be qwdratic   in       e-72, four types
+    must be distinguished:
+
+
+
+
+    multiplied by powers of ~. The first and fourth types give nothing
+    new. Partial integration ”providesfor the second the formula
+1,                                                         NACA TM 1256
+                                                                           .
+
+or
+
+
+
+
+and
+                                                                                   —
+
+
+
+
+                                                                                   —
+
+
+
+
+and so forth.
+
+      Likewise for the third t~e                                           9
+
+
+
+
+     Since no new types for integrals are introduced by these formuahs,
+the indicated tabbs of formulas govern all integrals in which eflz
+occurs no more than twice. Any nuniberof successive integrations
+over such functions are possible; the powers of v involved are
+unrestricted. The formulas for, ~2 in section 5 were obtained by
+this method . These integrations wild %e met again later, With the
+type of integration results thus known, the calculations can be made
+by utilizing a formula with indetezzuinantcoefficients.
+
+     7. With this differential equation, it is possible also to define
+the error that afflicts the present solution as a result of the effected
+                                                                               *
+
+
+                                                                               .
+    NACA !134
+            1256
+*
+    cmissicms. It is easily verified.that
+●   remain below the true value of ~. An upper limit can also be found
+    by employing the previousw given (see Section 5) form, somewhat
+    modified
+
+
+                                Pn    Pll
+                               u=    v-
+
+    of ccmyuting a finer f%au a rougher a~proximation: a rather arbitrarily
+    chosen upper limit, such as the first term of the scunic
+                                                           onvbrgent
+    expansion of cl, for instance, is entered for ~ – 27, thus
+
+
+
+                                      4 f
+
+    and an asymptoticalJy ftier upper MJnit for K“, ~:, ( is cczquted
+    frcm this assumption. It is inkured so long as the latter remains
+    below the assumed one. The calculation gives (according to the general
+    fOrmula)
+
+
+
+
+9
+
+
+
+
+.
+14                                                     l’JAcA
+                                                            TM 1256
+
+
+
+
+                              Figure 3
+
+
+
+
+where ~ is the highest existing value of 19,hence corresponds tO
+the value of the coordinates for which ~ is to be camputed. It
+results in
+                           m
+              ~<2q+7           d~
+                         [T
+
+
+                                                                          --
+                                                                          .
+
+
+                                                                      8
+
+
+                                                                      .
+                                                                           15
+.
+
+
+
+
+    A more accurate execution of the integrals afforalsa more accurate
+    result.
+
+         8. The connection of the two developments and the determinant
+                                                                     ion
+    of the integration constants (a, 7, and ~ - g) is as follows: To
+    separate the integration constant a,
+
+
+
+
+    is introduced in the power development (3), which results in
+
+
+
+
+                        !i2J. #“ .~(_ ~)n(3n)!
+                                          cn ~3n
+                                    n=()
+
+         The displacement of q relative to    ~   is expressed by introducing
+    the integration constant f3
+
+
+                                 3 a-q =x-p
+                                r
+                                                                         NACA TM 1256
+
+
+                                                                                                     .
+                                                                                            4.
+
+
+
+
+frcm the asymptotic approximation (4) and (~). A graph is made for               Z
+and its differential quotients from which the following values are
+quoted:
+
+    x=     o   0.8     1.0     1.2     ~.4     1.9       2.()   2.03      2.1
+    z.     o   0.317   0.492   0.701   0.938   1.63      1.79   1.8561    1.94
+    &z
+    —=     o
+                                                                                        u
+                .784    .961 1.121     1.257   1.50      1.53   1.5479    1.56
+    ax
+   ~=      ~                                                                            .
+                                        .639    ●   34    .28    .2582     .23
+   =2
+
+
+The terms of the power series are cm.qy.zted
+                                           up to  CP23
+                                                  —;     ftiher terms
+                                                   23!
+are extrapolated, in part, from the difference serie~ of the logarithms                          —
+of the coefficients. The location of the asymptotes is already quite
+apparent in figure 4.                                                                            —
+
+
+
+
+                                                                                        9
+
+
+
+
+                                                                                        .
+    NACA TM 1256                                                                  17
+
+
+
+
+                        1.87 -b
+                                                .%lgt
+
+
+
+                        1.0
+
+
+
+
+                                          1.0            2.0
+
+
+
+                                            Figure 4
+
+
+
+
+    Since owing to      g = 2q       asymptotic, Z = -(X       . ~), rough approximation
+                                                     ~2/3
+    values can already be read for a and ~: a . 1.30, ~ . 0.96,
+    with X = 2.05 as connecting coordinate for ~ = 1.00. The corresptii~
+               ~2z
+    values of  —    and ~’1 give for 7: 7 = 0.g2. The calculation iS
+               ~2
+    more rigorous when a, 7, and the connecting coordinate related
+    to q = 1 are varied by minor corrections and these then computed
+    from linear equations. T,o judge the accuracy, it is stated that our
+    calculation for X = 2.05 gave
+
+
+
+                              az                     d2z              dzz
+          z = 1.8561,         —=      1.5479,        ~   = 0.2582,    —,=-0.479
+                              aT
+                              u-n.
+                                                     fix=             dx~
+
+    where the fourth dechal          is no longer certain. Asymptotic approximateon
+
+    for   q = 1   gives (using Markoffls         ‘e–tPat)
+.                                               Jt
+
+.
+18                                                                    NACA TM 1256
+                                                                                     .
+
+
+
+                    c = 2 + 0.04454”7 +           :“;;:~     72
+                                                   .
+                                             {}
+
+                                                0.00076 72
+                   C1=2     -0.13940’7–         ~ooo423
+                                               {}
+
+                                              0.00462
+                       Kn = 0.36788” 7 +      o ol~p
+                                                .
+                                                      72
+                                             {}
+                                                                                          —
+the top numerals in the    stemming frcm ~2, the bottcm numerals from                     —
+                        {}
+the upper limit defined in (7). (The latter is, as stated before,
+rather rough.) The “temporary assumption” about the upper limit of ~
+gives: c <2 +0.0g2     7. The upper lbdts are therefore guaranteed
+(reference 7). Hence, the result
+
+a = 1.3266,     x = 2.0494,          7 = 0.9227,           (B = 0.9508)              w
+It canbe   safel.yassumed that   a    ranges between 1.326 and 1.327.
+                                                                                     #-
+     9. Rmn it, it canbe computed, for example, what drag a ykte of
+width b and length Z is subjected to when dipped parallel to the
+flow lines into a flow moving at velocity Il. The drag per unit of                        —
+surface is
+
+
+
+
+                                                                                          —
+
+
+
+
+                                                                                          —
+Integration over the @ate    gives                                                        _’
+
+
+
+
+hence, when the water flows at both sides of the plate
+                                                                                          —
+
+                          drag = 1.327. %
+                                          ‘r   kpZii3
+                                                                                     .
+NACA TM u56                                                       19
+
+
+              II. CAICUIATION OT REGION OF SEPARATION BEHIND
+
+                   A BODY DIPPED INTO A UN~ORM   FIQW
+
+
+     1. The following problem is treated: In an otherwise parallel
+flow, a cylindrical body is hmnersed symmetrically to the direction
+of flow. The %oundary-layer coordinates are ccmputed frcm the ~oint
+of division of the flow. The quantity fi is eqanded as function
+of x in a power series. For the integration of the fundamental
+equations
+
+
+
+
+                              au+av=o
+                              ax   &
+
+
+
+
+the formula
+
+
+
+
+is used, with due regards to the s-trical conditions for the
+stream function W; u and v are obtained then by differentiation.
+                                                                ●
+
+
+
+
+ 20                                                                     NACA TM ~56
+                                                                                          ,
+
+
+                                                                                      .s
+
+
+
+
+                            r
+                            T
+                            L.
+                              --------
+                               ----                                                           —
+
+                                                                                              —
+                                                                                              —
+
+
+
+                                                                    —                         —
+                                           Figure 5
+
+
+
+
+Consistent with the general boundary conditions, the functions              1(Y)
+must then satisfy the boundary conditions
+
+                                                                                      .
+                  X21   =   ()
+                                                       fory=O
+                                       ‘2=0
+
+hence
+
+                                   x       = qzy + rl
+                                       2
+
+.3?Zis the ccmstan~ of integration. Frcm insertion  in the first                              —
+fundamental equation, the differential equations for X are obtained
+ae:
+
+
+        &(2x+
+        .-   wyx.J               - XJ$.J’ ) =         &
+        A=(J                                          A=o
+
+
+which for Z = O is quadratic, for Z > 0 linear in the ‘z functIon
+to he defined. This equation can, like the preceding yroblem, be
+solved by expanding Y = O in powers,   for    = ~ approximateing
+as~tatically ani-joining both: Su%8equent~, it is shown that the
+asymptotic approximate
+                     ion can be emitted, since the power series already
+identifies the asymptote and therefore the integration constant with                  .
+sufficient accuracy. The calculation is restricted to X. and Xl,
+
+                                                                                .
+     NACA TM Y256                                                                     21
+
+
+      that is, the first and third powers of x. Because, since the corre-
+      spondimg coefficients q. and ql in ii atieady indicate a first
+      increasing, then decreasing velocity - the case, in which presumably
+      separation occurs, is characterized by go >09q1<0-thetyye
+     of pressure distribution required in t$e introduction (3) is already
+     supplied by the first two powers; hence, it is to be expected
+     that ~    and xl, even though not quantitatively exact, already
+     represent the effect of the separation. In one of the problms
+     treated in similar manner later on the nefi approximation was also
+     ccqut ed; and it substantiated the admissibility
+                                                    y of the limitation
+     to the first two powers of x.
+
+             2. The equations for       ~   and     Xl are
+
+
+
+                                    %’2- w-o” = &         + ;%m
+
+.
+
+.
+                      Et - Xoxl” + 3(X1’XO’ - Xlxo” ) = kqoql + :xl’”
+                    Xo’
+
+
+     The mnner      of entry of      qo, ql, k~ ~    cm   be established by mectic~
+     sim.ilarit
+              y. Here also, the first two terms indicate universal
+     significance in sane ms~ects.  Hence, writing
+
+
+                           ii   =   qox * Cllxs
+                                                     w=   ‘ox   ‘ xlx3
+     and intrmlucing the fol.lowlngquantities
+
+
+             e=~.           7=~Y              co=&o                {I=   ~x.
+                                                                   F
+
+
+
+
+.
+
+
+4’
+22                                                              NACA TM 1256
+
+
+
+
+                                                                                   —
+
+
+
+
+                                                                                   —
+                                                                                   —
+
+
+
+Lo    and   cl   satisfy, as functions of    q, the differential equations
+
+
+                           CO’2
+                              - Cohn = 4 + co”
+
+
+
+       Boundary conditions
+                                                                               .
+
+
+                                                                    o
+
+                                                                    2
+
+
+
+                                                                                   —
+
+
+
+                                                                                   .
+is   entered.
+
+       InsertIon in the differential equation gives:
+
+       bz   arbitrarily ==1, sinoe a   already is integration constant.
+
+       G4P3 = -4; eince, in the formuh      of the integration constant a,
+                                                                                   —.
+no allowance was made for the hanogeneity of the equaticm for       ~o,
+m    appears again in this equation.
+                                                                               .
+     b4 = O; the curvature of the velocity profile does not change,
+at first, sinoe the friction in its effect is two terms ahead of the
+        NACA TM 1256                                                                23
+.
+
+        inertia; starting frcm m =-5, it is
+
+
+
+
+        The coefficients of these recurrence formulas can, like alJ nmibers
+        ccmbined this way fran btiamial coefficients, be computed fram a
+        diagram similar to Pascalts triangle, whose stert is the folhwing:
+
+
+
+
+                                  v
+                       m                 oA    /P/3     /4/5   /6/
+                                           1/
+                           2          dok    d
+                           5       z-~-lzl  Xlz   Z
+                           6     /-1/4 /0 /2    x 1/
+                           7   /-1/3 /s/2   /3 Xl /
+                           8 /-1.~ /-5/015   /4 xl /
+
+
+
+        and in which each term is the sum of those above it. only the
+        fmmed-in portion, consistent with the foregoing limits of sums,
+        is counted.
+
+             The first 13 coefficients are
+
+
+                  b2.1                                         bh=O
+                                           b3 =-3
+
+                       =1                  %6 = 2b3                 =2b2
+                  b5                                           b7       3
+                                                                          2
+                  b8 = -1                       = ~b3          blo = -16b3
+                                           b9                                   .
+
+                                                                     = 840b32
+                  bU       =27-   16b33    bn    = 181b3
+                                                               %3
+
+
+    .        4. Besides a, two more integmtion constants due to the
+        asymptotic approximation are involved, which, as in the preceding
+        problem, should join the ccmputed power series. For the present
+24                                                                         NACA TM 1256
+                                                                                                   .
+Pvo~e~   (calcu~tion of petit of separation), it is, however,
+sufficient to know a, and, as stated before, it will be seen that                      a
+can already be camputed with sufficient accuracy ty means of the
+power series.
+
+     Put   Z. = $~,       H . cq   and plot    &          as function of   H   from
+                                                                                                       —
+                         dzo
+the power series.              itse~     is still dependent on b3 = -~           and
+                         %E-                                          a4
+                                                           dzo    2
+shall, for the correct value of a, apyroach the asymptote —=     —,                                    —
+                                                           dH    ~2                        ‘
+For other values of a, it approaches no asymptote at aJJ.,as a result                                  .-
+                                                                                                       —
+of whichas fig. 6 shows, the method for defining a is very
+sensitive. The value a = 1.515 is obtained; the last cipher is no
+longer certain.
+               eZ.
+               —
+               dn
+               1.0
+              0.87
+
+
+
+
+               0.5
+                     I
+
+
+
+
+                                                                      w
+                                   1.0              2.0       \       H
+                                                                  \
+
+                                                                                                       —
+                                         Figure 6                                                      —
+
+
+
+     ~. The calculation of Cl by the above linear equation and the
+boundary conditions is effected in similar manner: power formula
+
+                                                                                                       .-.
+
+
+
+
+                                                                                               .
+
+
+                                                                                               .
+    NACA TM 1.2~
+.
+    C2 = 1, since 8 already ,iS integration COnStantj              8C~   =   -16;
++   C4 = Oj and for m > 7:
+
+
+
+
+         Here also the coefficients in these formulas can be ccmputed
+    frm a diagm.m whose first line (m = 3) consists of the numbers –1,
+    +k, -3, while the others follow by addition:
+
+
+
+
+    The first coefficients are
+
+           C2 = 13     ~c, = -163       C4 = 0;    C5 = ~3;   c6 = &Z3C3 – 8;
+
+                             17a6; C9 = 3oa6c3 – 224J;
+           c1’ = -32c3; C8 =
+                 . _57~3c3    - 25G;      CU    . 2048c3 + 29~9;
+           CIO
+
+           c~    = 783a9c3 - ~g2a6;           cl, . _173g2a6c3 + 5964~3;
+                                          W
+           c14 = 221952a3c3 -31>               - 136192;
+
+
+           C15
+                 = -~@kLwC
+                               3
+                                   -   1024000c3 -   ywag;
+                   17416&9c       - 22129a6.
+           C16 =              3
+
+         6. The asymptotic apprach is again disregarded. the integratim
+                                                     ~~~ -t    have thO
+    constant 5 being defined by the coniiition that
+.
+    asymptote    ~lf = 2.    Figure 7 shows the terms of the pcmer series
+
+.
+ 26                                                        —     NACA TM”~56
+
+
+ for ~lt, those free from C3     and those multi~lied by       c?, as .
+ curves A and B, that is -
+
+                                            B
+
+after which   ~11   is ylotted for different values of   5.                        —
+
+
+
+
+                       6.0
+
+
+
+
+                       5.0
+                             1              /
+                                                                                   .—
+
+
+
+
+                                                                               .
+
+
+
+
+                                                                                     —
+                                                                                   ..;
+
+
+                                                                                   —
+                                                                                   .-
+                                 Figure 7
+
+
+
+This cwe   indicates that the convergence of the series is rather poor
+in spite of the great number of comp.ztedcoefficients c, even
+at q = 1.6. In any event, the terms indicate, when identical powers
+of a are cambined, a satisfactory variation so that the series are
+still practicable. The correct value of 8 ranges between 8.20
+and 8.3o. The curve rises, at first, very quickly and approaches
+its asymptote frcm above. This marked influence on u near q = O
+campared to ~ =m    permits u in the case of separatism to change
+signs at the boundary before it does on the outside.
+
+     7. Proceeding to the calculation of the point of separation, it
+will be raembered frcfrn(1) that, quantitatively, the results are not
+exact, since only the first and third powers of x were taken into              .
+consideration. The point of separation [~ is defined by
+                                                                               .
+    NACA TM 1256                                                           27
+●
+
+
+
+
+.
+
+                 0=$=
+    or by (3) SJId(5)
+                         r P+{O:
+                              [E]
+                           81011
+                                                *C;     w)
+                                                             for   T)=o
+
+
+
+
+    By (4) and (6), respectively, CL = 1.515, 5 = 8.25. Thus, in the case
+    of the lower prefix, the only one of interest, the coordinate of the
+    point of separatia is
+
+                                        ~]     = 0.65
+
+    hence
+
+
+
+
+    with
+
+                                   E=        qox – qlxs
+
+    The maxhum   of the velocity (minimum pressure) lies therefore at
+
+
+
+
+    while zero velocity in the outside flow would.not be reached
+                  9.0
+    till x=l”          Accordingly, the point of sepamtion is 12 percent
+                r ~“
+    of the total bo~ry-layer    length behind the pressure maximum. The
+                                                                                 —
+    obtained figues are Independent of friction constant, densitys and a
+    proportional increase of all velocities.
+
+         Accordinq to Prandtl~s diagrsm (section 3 of Introduction) the stream
+    line V = O diverges frcm the boundary at a certain angle, which is          .—
+    ccmputed as folJows: In the vicinity of the point of separation, the     “-
+    development of the expression for Y given in (2) reads
+28                                                              NACA TM 1256
+                                                                                     ●
+
+
+
+
+w=
+
+
+V = O
+     v  kqo2
+        q
+                +( (co’” ~] - gl~~’~]s)?ls+ 3(CO” -3! 1“ B]%
+
+
+            gives for the divergent stream line
+                                                                   - [E])?’12)
+
+
+
+
+                                   35p]2-a3
+                                                  = 11.5   ,
+                        *=3        16[E]3-4[~
+
+
+or in the not-reduced coordinates
+
+
+
+
+These formuks are characterized by considerable uncertainty lecause              .
+only two terms of the development of V were ccanputedand the hiflher
+differential quotients, which represent more subtle processes, are
+always less accurately camputed than the former.                                 .
+
+
+
+             III . FORMATION OF TEE BOUNDARY LNIIR AND OF THE ZONE
+
+               OF SEPARATION AT SUDDEN START OF MOTION FROM IUMT
+
+
+     1. The two preceding problems treated stationary flows. The
+problem of the growth of the boundary layer is now treated. Assume
+that a cylinder of arlitrary cross section is suddenly set in motion
+in a fluid at rest and fram t = O is permanently maintained at
+constant velocity. At first, the state of potential flow is reached
+under the single aotion of the pressure distribution. The thicbess
+of the boundary layer is zero to begin with, so far as the sudden
+velocity distribution can be obtained at all. The boundary layer
+develops in the first place under the effeot of friction, then
+through the convective terms. The result is that, after a certain
+time, the separation starts at the rear of the body and, frcm there,
+progresses gradually. Since the fundamental equations refer only to              .“
+thin boundary layers, they, naturally, represent only the start of the
+separation process, just as the previous problems dealt with the boundary
+layer gnly as far as the zone of separation.
+
+
+
+                                                                                 .
+NACA TM 1.256                                                         29
+
+
+      2. The equations involved here are
+
+                       au             au     -ail   a2u
+                       ~+u%+%
+                       at                  ‘“z+~~
+
+
+
+
+K   substitutes for   ~.
+
+     The potential flow which is set up first gives the boundary
+value ii as function of x. Since the urocess for t . 0 is sier,
+the type of development is, for the ttme-be~~, stiJJ Unlmown; it -    -
+must le established by successive approximation. The principal influence
+on the changes has (at smalJ t) the friction, hence, for the first
+approximation U.
+
+                                au.        S%.
+                                F’Kp
+The integral of this equation
+
+
+
+
+satisfies the conditions of supplying a vanishing boundary layer
+for t = O and of joining the outside flow U. =fi for y = m. The
+subsequent approximation is obtained by inserting u. in the
+convective terms, while t-   and friction terms obtain u = U. + U1.
+The resultant equation for U1 reads
+ 30                                                           NACA TM 1256
+                                                                             ,
+ According to mechanical similarity, this equation is satisfied by the
+ fOrmula
+                                                                             <
+                                                                                 —
+                               ‘1 =   tii$j   f(~)                               .-
+                                                                                 —
+which is abo not contradictory     to   the boundary condition U1 . 0
+for y =0    and y=m.
+
+     After further considez% ions, which in particular refer to the
+insertion of x, the quantity u is represented in an expansion in
+powers of t, the coefficients of which are functions of ~, that is,
+still contain t. These functions are also still dependent on x,
+but this tjme x enters the differential equ,atio~ only as parameter.
+
+      3. The formula for   ~   is accordingly
+
+
+
+
+                                                                                 —
+
+
+
+
+                                                                                 —
+
+
+
+and hence the differential equations for X
+
+
+
+
+     As before, the calculation is lfmited to the first two terms,
+that is
+                                                                                 —
+
+
+                    X. = ii@)            xl =   V=p#l(ll)
+
+                                                                             .
+NACA TM 1256                                                            31
+
+
+hence
+
+
+                            u=    Cco’   + tiia        ‘
+                                              &    1
+
+
+The equations for   co and       El read then
+
+
+                                 co” + 2?&’       = o
+
+
+
+
+     Boundav   conditicms
+
+
+                     forq=o:              go=o             co’ = o
+
+
+
+
+     4. The solutions of the above cliff
+                                       erential equations, which are
+to be used in the subsequent problem, are obtained by quadrature when
+the homogeneous equations are integmated. The latter integl’alswere
+obtained by the following consideration: The homogeneous parts of
+the equations stem frcnnthe thne and friction term which together
+form the heat conduction ,equation
+
+
+
+
+Of this equation integrah of the form
+             .
+
+32                                                                   NACA TM 1256
+                                                                                        ,
+
+exist, according to shilarity considerations, whereby fn              satisfies
+the differential equation                                                               ‘
+
+
+
+
+                           fn” + 2qfn’ - 4nfn = o                                           -.
+
+which the above form possesses.
+
+     Thus, for exeqle      (see above)
+
+
+
+
+For~=O
+
+
+                                                                                    .
+
+                            Uo =Owhent<O
+                                                                                    .
+
+For ~ = O, henoe, for y = o, ~     is proportional to tn, hence must
+be representable by superposition of solutiom u. in the fOllOwing
+form
+
+
+                   ~=n     J“.0(2
+                               $-+’-) w-’%
+                            t
+                     =n
+                           J(
+                           o
+                               U.       ~
+                                        2 +—’(t-to) )
+                                                          .to&ldto
+
+
+sinoe for   y =0    itia       .
+
+                                        t
+                            =n              to%to   = tn
+                                    i   o
+     For the evaluation of this integral, put              t-to=T
+
+
+                                                        n-1
+                                                     T)     dT
+                                                                                    .
+
+
+                                                                                    .
+    NACA TM E56                                                        33
+.
+    insert herein
+.
+
+
+
+
+    and finally obtain
+
+
+
+
+.
+         calculation of this integral by the binmial theorem and the
+    previously cited methcxlof partial integration finally gives
+
+
+
+                      fn =~~iq2V/’e-T2dq
+                           p=oz~-1”’””           m
+
+
+
+
+             + S    5(-1)”+’
+               v =1 p=’
+                                        u
+                                     2’- ~
+                                           n
+
+
+                             (2Y - 1)..o(2~–2’   +1)
+                                                       &le-.~’2
+
+
+                  {                                  d
+    The other integral is algebraic amd equal to the above factor
+           11
+    of      e~2d~
+        Jm
+
+
+
+
+         5“ @ntity    Lo is determined as follows: With the boundary
+    conditions taken into consideration
+
+
+.
+34                                                         I?ACATM 1256
+                                                                          .
+
+
+                                                                          .
+
+
+
+
+whence by integration
+
+
+
+
+while “utilizing                                                              .
+
+
+
+
+                                                                          .
+     The second differential equation (of the secofi order for ~1 t)
+                   fOrm                                                   .
+
+
+
+
+                                          4
+
+     The integral of the homogeneous equation for   Cl’ is by (4)
+
+
+
+
+     The integral of the nonhomogeneous equation would then be
+olkainable by quadrature. But it is also true that, by twice
+differentiating, the differential equation finally l)ecc&s
+                                                                                35
+            NACA TM I-256
+“
+
+
+
+
+            which is easier to inte~te   as an eq.wtim   of essentiau   first
+    .
+            order. %nce
+
+
+
+                                                                                cl
+
+                                      of the differential eq~ti~    c~tatis ‘-q’
+             Since the ~pressed force
+                                                      e~a cancel-souts and ~’”
+             in each tem after twice differentiat~, the functims behtid the
+             and then ~ can be inte~ted, because
+                                             +12 twice, and ~ addition, powers
+             intepls   contiti~ at ‘b ‘St’ e
+             of q, and must be integmted several t~s,     which can be acc~
+             plished by the m.eth- disc~sed previm~      (S,6). T@ restit of
+             the rather vol~ous    oalc@t ion reads
+
+
+        .
+
+
+
+
+                                                     could be inte@ted  in closed
+                    The r-sin that the eqwtim   here
+                for% despite its aff~ty  with the previousw statimry   prohl@Q, is
+36                                                             NACA TM 1.256
+                                                                                   .
+
+
+due to the fact that ~      is simpler than   u*,   although both have,
+                      ULI                      UA                                  A
+
+
+according to the order of the differential quotient, “heat conduction
+character.”
+
+     The detemnination of a     and 13 from the lhuiting                               . .—
+Conditions !1’ =ofor~=          O and ~ = m gives
+
+
+                       a=   o     D.   A+&.
+                                       Vy’c ~%312
+
+
+     6. For ccmputing the zone of separation, there is
+
+                                                                                           —.
+
+
+
+                                                                                   .
+
+
+
+
+The condition for the t-    of separation [t] is
+
+
+                                                                                       .
+                         1+(,   +;)kl~=        o
+
+
+hence, ~   must be negative. The separaticm occurs     first where g                   ..
+
+has the greatest magnitude. The result  applies to cylinders of any
+cross section; ii is the correspmd.lng potential flow.
+
+
+           IV. DEW?JIIPMENTOF ZONE OF SEPARATION FROM KEST                             —
+
+                    AT TJNIFORM32Y
+                                 ACCELEWWT3D MOTION
+
+                                                                               .
+     1. Against the physical principles of the foregoing problem, the
+objection may be raised that the sudden shock might be accompanied
+                                                                               .
+    NACA TM 1.256                                                           37
+.
+    by an interrupticm of the fluid. Hence, let the solution of the
+    problem assume that, starting frcm the time t = O, the hrmersed
+    body is subjected to constant acceleration.
+
+         In that case
+
+
+                                      ii=   tw(x)
+
+
+                    _laP_=+-=_w+t2*
+                        pax     M     %%-           3X
+
+
+         2. Frmn considerations s~lar        to those made before, the solution
+    of the differential equation
+
+
+
+
+    is based on the formula
+
+
+
+
+                                Y
+                                 —
+                              2 pt
+
+
+    Insertion in the basic eqmticm gives
+                     a3x2x+1                          ax
+                                   a2x2A+l
+                               + 2q          4(2X + l)%
+                        3q3          $2    -
+ 38                                                                      NACA TM u56
+                                                                                           .
+
+
+                                      a%        ax2J.4.L-1a2x2v+l
+                                                                        1
+                         1   ax2p+1
+                =                      2).A3J-1
+                    4—
+                     q
+                     p=o         aq         &ay         ax        af
+                                                                                               —
+for   A = O, the right-hand side contains -kw, for                k = 1, Jh@.
+                                                                              dx
+     The calculation of the state is again limited to the first two
+terms, while it should be noted that through those two terms, the two                          —
+
+terms of the pressure w + t2kaw are also taken into consideration.
+                              ax
+The iqressed force of the next equations contains only earlier
+development coefficients. For the final equation, however, which
+supplies the zone of separation, the coefficient of the neti term is                            .-
+                                                                                                :
+ccmputed also. Fpr xl and ~       the ‘relationshipof x can be                                 .—
+introduced in the following man&r:                                                             --
+                                                                                       .
+
+                             ~   = Wcl(v), ,“     X3 = w$#3(ri)
+                                                                                           .
+
+
+The differential equati~              for    ~ are then:
+
+                                                                                               —
+
+
+
+
+Boundaw   conditions:
+                                                                                               .—
+          for       q = O:                                              u=    0’
+                                                                  fra
+                                                                                               -—
+                                                                        v = o
+
+
+                                                                  frcmlu=tw            .
+
+
+                                                                                       .
+    NACA TM Y256                                                                           39
+
+             3. According to the general solutions of the Qresent t~e                of
+                                                 b~l
+    differential equations discussed ti III (4), —                 can be written
+                                                 a7
+                                                                                      Ml         ~
+    forthwith, since the nonlmnogeneous term           A      is dis~osed of by       —      =
+                                                                                      aq             ‘
+                                                                                                     ●
+
+
+
+
+     ~, is obtained byintegration by the re~eatedly cited method (16)
+     -1-
+
+
+
+
+                     *=*[e-”+’dy’”n]
+
+.
+
+
+                      &Tl+~-3p          1+    (1+~’)efi’
+                                    [
+
+
+
+
+                             + (37 +%3)      I’d%,]
+
+
+
+    ‘Thesefunctions are quantitatively       plotted       in figure   8 and given    in a
+    table (see ~ectiun 6 ftihming).
+40                                                        NACA TM 1256
+                                                                             .
+
+
+                                                                             b
+
+
+
+
+                                                                                      —
+
+
+
+
+                                        1.0      .,
+                           0.25   0.5
+
+
+
+
+                                   Figure 8
+                                                                         ●
+
+
+
+
+The h.upressedforce on the right-hand side of the second equation                .=
+                                                                                      .-
+is then
+                                                                                  ——
+
+
+
+
+                           {J
+                                             2
+             + (3 + h~k)      7efi2d~
+                             w
+                                        }1
+  ‘ 4. The integration of the second equation, in closed form, again                  .
+succeeds by the same methods as in III (5). For the wA” of the
+
+impressed force quadratio in ea2    a formula with indeterminate
+coefficients is particularly advisable.
+
+
+
+                                                                         .
+        NACA TM )256                                                              41
+.
+
+
+
+
+                           + (d~ + e~3 + f~5)e-~2        J’
+                                                          w
+                                                              v
+                                                               e–~2d~
+
+                                                                   v         2
+                           + (g + hq2 + iq4 + /)                    e-~2dq
+    b                                              {J         }w
+
+
+
+        This formula fails when the impressed force contains terms which exceed
+
+
+
+                                          {! }
+                                                   2
+        ~6e@ , ~5e–rl* ~e-q2dq,/         ~~e–7*dq     (ccmpareIII (5)). The
+                    /    w
+        coefficients are determined frcm linear equations. The other
+                     x                                    w
+                     J    are easier to cmpute; ~3 and J        followbY
+        ‘ofiions ‘f an                                    aq*
+        integration and differentiatim. So, when the integration constants
+        are correctly ccmputed, the final result is
+.
+
+
+
+
+                             +$         (-q + 2q3)e+2
+                                    [
+                             +
+
+
+
+                             +
+
+
+                                  1516 ——
+                             +
+                                   (
+                                  5 6~    45~     )[
+                                                        (16 + 36q2 + 8T4)efi2 r
+
+
+                                                               n
+                              +   (6oq + 80q3 + 16q5)              e—T2d~
+                                                               m
+                                                              J]
+42                                                            NACA TM I-256       .—
+                                                                              .
+
+
+
+
+                                                                                  —
+
+
+
+
+                      ‘2’L’e-”dl
+                  -%[efi2
+
+
+                  + (-9 + 18q2 + 12T14+ 876)
+                                            {0’-2d~}~
+
+
+
+                  “*(*-*)i33’+2%3+4’’)e7
+                           f]
+                  + (I5 + 90T12 + 60q4 + 8/)
+                                               m
+                                                   ~’
+                                                   efl   dq
+
+
+
+hence, by integration                                                             —
+
+         C3 =-$[._2       +2~~’’e~2dJ
+    NACA TM r256       “                                                       43
+
+
+
+                                                                n
+                     + (-537 + 198TI2+ 64q4 + 4oq6)ef12             e~2dq
+                                                              Lr
+                                                               a.
+
+
+                                                     .
+                     + (-315?+ 210q3 + 84v5 + 40~7)<
+
+
+                                                 —
+                       d-
+                     ‘1c)5
+                             (A_JiL
+                              6F    45~3
+                                            )1   (24 + 87T2 + 40q4 + 4q6)eW2
+
+
+
+
+                            128    + —128
+                       (
+                     + 1575P        lo5@X
+                                          -— 9
+                                            146 )
+
+
+         These three functions, plotted in figure 9, rigorously satisfy
+    the differential equations and the boundary conditions for the
+    coefficient X.
+
+         5.   The condition for the zone of separation has the form
+
+
+
+
+    whenoe, by the foregoing formtis
+
+                           ~~1=~            $$
+                           ~fi+2
+
+.
+
+
+.
+44                                                                            ●
+                                                                                       NACA TM 1256
+
+
+The equation for the separation time                         [~      reads
+
+
+
+                                        ()
+                                    1+3LJL
+                                          60       225fl
+                                                              []  a
+                                                              t22.0
+                                                                  ax
+                                                                                  ,
+                                                                                                      b
+
+
+
+
+         The nefi term in the separation equation                                                         —
+                                                                        %=0        ‘“”’-d
+                #x                                                                                        .
+read.:  1t5    5, and in order tobe able to allow for”:it,too, the,
+       2~t av2
+        F
+coefficient in this separation equation, rather than the total
+variation of Xq, is ccmputed.
+
+
+                                  .
+                   /
+
+
+
+
+                          1.0
+
+                       0.964
+                                I
+                         0.5
+
+
+
+
+                                L
+
+
+
+
+                       0“138-
+                                                                                                          .
+
+                                                                                  ‘v
+                                        0.25
+
+
+
+
+                                                   Figure 9
+
+
+         The development term X5                   satisfied the equation
+
+
+
+
+                                                                                                          .—
+
+The entry of      x    in           ~   and    x     is     lmcwn,   and calculation of the
+                                  3                                                                   .
+righkhand      side confirms that X                       assumes the fcmm
+                                    5                                             --
+                                                                                                      .
+    NACA TM Q56                                                                       45
+.
+
+
+*
+
+
+
+
+           Since    tw   cancels   out,   tbs    condition of se~aration reads
+
+
+
+
+                                                                            a’cy
+                                                                            h’
+                                                                             @
+           6. This leaves the calculation of the coefficients
+                                                                            [1
+                                                      ‘
+
+
+
+
+           For     ~5, the differential equation reads
+
+
+
+
+    and   the boundary conditions
+
+
+
+
+          The Iqressed force         f(q)       is given by the previously written
+                                        ~[
+    functions. The desired coefficients 4                        ere   ccquted   by
+                                        an2
+                                       [1                   ?@
+    Greents method as follows:
+46                                                          NACA TM 1256
+                                                                               .
+
+
+                                                                               .
+
+
+
+
+     Then, If   $   is made to satisfy the adjunct differential equation
+
+
+
+                                                                                   .-
+
+
+and the boundary conditions
+
+                                                                               .
+                         8(0) = -1     19(m)   =0
+
+
+the result is
+
+
+
+
+f(q) is given previously; the influence coefffcfent $ (Greents
+function) is obtained by integration of his differential equation                  .-
+
+
+
+
+                                                                      —
+
+
+
+
+     The curve of $ is shown in figure 10, along with the                  .
+product #  ● f. The mea of this last curve gives the desired
+coefficient.
+                                                                           .
+NACA TM 1.256                                                                  47
+
+
+
+
+                 0.6       -
+
+
+
+
+                                     .
+
+
+                                    0.26      0.50           1.0
+                       0                                             T
+
+
+                                         df
+
+
+
+
+                -0.5           -
+
+
+
+
+                -1.0
+
+
+
+
+                                              Figure 10
+
+
+
+                                                     the equations
+
+
+
+
+                                                                         .
+
+
+
+                                   La+ ] ~=o           ‘O
+
+ere availab10; ~ . g               is plotted in figure 10 according to the values
+indicated below.
+48                                                                  NACA TM Y256
+
+
+     The computed values are the following:
+                   —
+              o        0.25       0.50       1.00          1.50         m
+
+
+
+              0         .061       ●211.      .638                 T-   0.376
+
+              0         ●   kyl    ●   720    .“943          -.         1
+                                                       .
+
+            2.26       1.396       ●   799    .201         0.035        0
+
+              0         .022       .060       ●   Uq                        .138
+
+
+              0         .137       .150       .020                      0
+
+             .964       .231      -.og2      -.156         -.05         0
+                                                                                       -.
+              0         .315       .750       .457                      0
+                                                                                       .
+            -1         -.327      -.1.12     -.018                      0
+
+              0        -.103      -.084      -.008                      0
+
+             0          .124       .240      -.016                      0
+
+              0        -.041      -.027       ●   0003                  0
+
+
+     The area of the two curves is approximately
+
+                                                                                            .—
+
+
+
+
+     7. The equation of separation therefore reads
+
+
+
+
+                                                                                   .
+
+
+                                                                                   .
+        NACA TM Y256                                                                       49
+.
+        or
+&
+
+
+
+                 1 + 0.427 . ~]2~     -0.026.       [t]~~)2    -0.01.        [t]4~   = O
+
+
+
+
+        Since the newly added correction term is even negative, the existence
+        of the zero position appeem to be certain.
+
+             The position and time of sepraticn is apcording to the earlier
+        approximation (without the term ccmguted last)
+
+
+
+
+                For the case of a cylinder      synnetrical   to   the   direction
+    .
+                     a%
+        flow,    ~ = O at the rear point where the separation starts, the
+               a#
+.       newly computed correcticm gives
+
+
+                                          [1
+                                           t 22 = 42,08
+
+
+
+        equivalent to an error of about 10 percent. From this the quality of
+        the approximation made in the other problems, where only the first
+        powers were taken, can probably be also appraised.
+
+
+                      V. ATPIJ-CATIONOF TEE RESULTS OF TEE SEPARATION PROBLEM
+
+                                    TO THE CIRCUTAR cYIJmDER
+
+
+                1.    On the circulsr cylinder
+
+
+                                          n=2v       sin*
+
+
+
+        ~  is called.the reduced coordinate X; V is the velocity at w~ch
+        R
+        the perald.elflow fl’bwstoward the right, and the cylinder moves
+    .
+                                                                                        +
+toward the left, respectively. In the steady case, the separation
+                                                         !i~                            %
+starts according to Part 111 Section 7 at ~epo = 0.65        the
+                                                        q
+                                                       [
+maximum velocity lies at
+
+
+
+
+where
+                                                                                            .-
+
+                                      ii=qox- q1x3                                          .-
+
+
+
+
+                                         x
+                                 Xy
+                       Yy
+
+
+
+
+                      Y~
+
+
+
+
+                                         Figure JJ. ,
+
+
+Taking the ordinary development in powers of sine
+                                                                                            —
+
+                                                                                            .
+
+                                                                                            .-
+        x      =   1059 . R, X          = ~~~”;   =x    . ~,41   , R;   Xmx   .   8~0
+        sepg                     sep.
+
+
+
+                                                                                        .
+    NACA TM 12~
+
+
+    But approximating the sine in the interval O - n by the method of
+J   least squsres, gives
+
+
+                         ~.= ~      .0.856,       “
+
+
+
+                    x          = 1.97.R,          x          . ~jo
+                        sep.                          sep.
+
+
+                     x         = 1.75 . R,            x    = 1010
+                        max                            max
+
+
+         In any case, the point of separation lies, by the present
+    calculatia, at fra 11 percent to 12 percent of the total boundery-
+    layer length behind.the maximum of the velocity. This statement makes,
+.   of course, no claimto accuracy, since @     the first two powers of x
+    are taken into consideration. Besides, test records of the pressure
+    dtiference indicate that the state neer the separation is difficult
+.   to attain by development from starting point of the boundsry layer,
+    because it is too strongly affected by the ~essure distribution of
+    the turbulent bodies behind the cylinder. The sole purpose of the
+    present calculations is to indicate that separation is actually
+    obtained by the hy&c@namic   equations. Further devel~ent    of the
+    calculating methods, especially for the more Wportant probl@m of
+    solids of revolution prmisesj therefore~ success,
+
+         2. E     the cylinder with constant velocity is suddenly set in
+    motion
+
+
+
+
+    The time of separation         [t] is, according to III (6), givenby
+
+
+
+
+                                     [1
+                                      t .4.35      R
+                                                v Cos   x
+52                                                                            NACA TM u56
+
+
+       The separation starts for X = fi,cos X = -1                  at time
+
+
+                                           to = 0.3+
+
+                                                                                                 .—
+Up to that, the cylinder has travelled a distance
+
+
+                                      S=   Vto=0.3~.         R
+
+                                                                                                 —
+All this is independent of velocity, density, and friction coefficient
+(little friction assumsd).
+
+       3. litconstant          acceleration
+
+
+                                   li = tw(x) * 2vt sin $                                   -“
+
+
+
+
+where V is then the acceleration of the cylinder in the flow.                      The
+separation time is (IV,7) for the start of sepez?ation
+                                                                                                 —
+                                 t 2~=+.34           or    =42.08
+                                [1 ax
+
+
+respectively,      or
+
+
+                          t2    m .l.17— R            or   =-1.o~! R
+                          c1           v COB x                    v Cos x
+
+
+respectively.       The    distance    covered   by the cylinder     iE
+
+
+
+                                           s = L@2
+                                                 2
+
+
+at   stat   of   separation       (X = n)
+
+                                                                                            -_
+                               s=o.59.R          or    Soo520R
+
+respecklvely.                                                                               .
+NACA TM 1256                                                               53
+
+
+       4. The resistance which the cyMnder experiences at constant
+accelerati~      is    oautputednext.          The stress cmpcnents are
+
+
+                                        Yy==p+2k&
+
+
+
+
+                                        5“’(”+
+CMng    to the smallness of the friction,
+respect to     ~,      leaving as force in dtrection of the outside flow
+               &
+
+
+                                        Yc
+                      K =2.   B
+                                  t(o
+                                             p Cos x +&tix.R~
+                                                      %             )
+B   is the width of the layer (height of immersed psxt of cylinder).
+
+       The pressure portion is computed as follows;
+
+
+                                         %
+              ~essure     = ‘R
+                                   [ o
+                                             p ‘Os ‘u =
+
+
+Then
+
+                          ?P=~ —-+-ii--
+                        -—=p
+                           axabax  ()                     iisstw
+
+
+
+                              ‘P(W+’2*)                   W.msinx
+54                                                                                    NACA TM 1256
+
+
+The     second   te~   oancels      out   in   the   integration;      the   first   gives
+                                                                                                            .
+
+                                           s8me = 21@R%
+                                     %
+
+                                                                                                                .-
+hence, an increase in inertia by twice the mnount of displaced fluid.
+The friction pO??tiOXl
+                     is
+
+
+
+
+                                                                                       $ !~
+where       R = k/pe Again, the second term disappears because
+                                                                                       %2
+.5               are msrely constants, leaving                                                          ..
+         a72
+
+                                                                                                        ●
+
+
+
+
+                                 qictfon         = 4 J@%       . BRV
+
+        5. To give a picture of the flow conditions                   corresponding          to
+these     formulas,    the   flow   curves     for   a   specific   state  of motion         of   the
+uniformly accelerated cylinder we represented in a diagram. The
+parameters R, V, ~ are erbitrary; hence, necessitate the introduction
+of reduced.quantities for x, y, t, ~, and U, so t~t    R, ~, ~
+disappear. It is accmqllshed by
+
+
+
+
+                                                                                                                —
+
+
+
+
+                                                                                                        .—
+
+
+                                                                                                        .
+NACA TM 1256                                                                   55
+
+
+by   which the formd.as (ccmpare IV (2)      and   V(3))
+
+
+
+
+                        .=t.(i#+.2g$
+
+
+
+
+become the fdlawing reducedequatians
+
+
+
+
+                                     x
+                 U=2Tsti     X.
+                                   ( $+2T2COSX
+                                                       “~
+                                                             )
+                                                           ac3
+                                                                 ‘
+
+
+
+
+The curve ~ is then plotted against Y = 2@ . ~ for a fixed time                 T
+for a number of coord=te values X, and the position of the
+values ~ = constant read frcmithese curves. In figure U, the
+Cy~Or      i9   shown fra   x9    fl/2   tox-Yc.      The separation time is
+
+given by    2’22cos X = +2.34, that is, the start of the separation
+56                                                                                  NACA TM 1256
+
+
+by T = 1.08. In figure 12 2T2 = 5, hence T = 1.58, ma chosen.
+For this chosen time, the separation point has already progressed up
+to %eycmd 600 at the cylinder; nevertheless the boundary layer still                                    *
+is fairly thin, the relative sizes correspmd to the values R = 10 cm,
+          o
+    =   0.0S         (water),   V   = O.@Q-,     that   is,   to   a very   snmll   acceleration.
+K
+               sec                                                                                          .-
+                                         sec
+Accord@Q,             t = 15.8 sec.                                                                         =
+
+
+
+
+                                                                                                    .
+                                               Figure 12
+    NACA TM 1256                                                                  57
+.
+
+         The     picture   obtained   by   the   previous   reduct@n   formulas
+&
+    for V = ~            titer 1.* secs is represented  in fQure 12. The
+                   sec
+    thicke~        of tbs boundary layer would be diudtished b the ratio
+
+    of   1 :@.
+
+
+    Translated by J. Vanier
+    Natimal Adviscmy Camnittee
+    f%r Aermaut ics
+
+
+
+
+    NACA-Langle~
+              -2-17-50-925
+

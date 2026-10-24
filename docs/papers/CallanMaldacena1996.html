@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Callan and Maldacena's 1996 D-brane black-hole paper.">
+  <title>D-brane Approach to Black Hole Quantum Mechanics — The Logical Anatomy of Callan–Maldacena 1996</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 029</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Black holes and D-branes</p>
+      <h1>D-brane Approach to Black Hole Quantum Mechanics</h1>
+      <p class="subtitle">
+        The logical anatomy of extremal state counting, controlled near-extremal
+        entropy, open-string thermal emission, Hawking-temperature agreement,
+        and the limits of the information-loss interpretation
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> C. Callan and J. Maldacena</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.CallanMaldacena1996</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">A D1–D5–momentum microstate count matches the five-dimensional horizon entropy in the extremal sector and, under a specially balanced controlled regime, its leading near-extremal correction; open-string decay also reproduces thermal emission and Hawking temperature with explicit normalization and scope limitations</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">8 routes · 20 semantic claims · 6 formal countermodels · 2 comparison cases · 4 comparison regimes · 2 typed source-formula readouts</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization separates eight routes in Callan and Maldacena’s
+          D-brane black-hole argument. In the extremal gravity route, positive
+          D1, D5, and momentum charges, positive mass and horizon scale, type-IIB
+          compactification on M<sup>5</sup> × T<sup>5</sup>, quantized charges, a charged
+          supersymmetric five-dimensional solution, a finite-area horizon, and a
+          reliable semiclassical area law yield the extremal entropy
+          2π√(NQ<sub>1</sub>Q<sub>5</sub>). Independently, the microscopic route selects a
+          wrapped D1–D5 bound state whose massless one–five strings dominate the
+          BPS count, with left movers carrying quantized momentum and large-N
+          asymptotics applicable. A supplied species calculation gives four
+          Q<sub>1</sub>Q<sub>5</sub> massless bosons and the same number of fermions; the partition-
+          function calculation produces the identical entropy formula. The retained
+          source readout keeps both the horizon relation S=A/(4G<sub>N</sub>) and
+          the non-pointwise partition asymptotic
+          d(N)~exp(2π√(Q<sub>1</sub>Q<sub>5</sub>N)), so the agreement is not
+          represented only by a shared name. A separate
+          same-sector, controlled comparison establishes the extremal match. The
+          near-extremal gravity route adds positive but subextremal excess mass,
+          positive right-moving excitation, and balanced charges, yielding the
+          encoded leading entropy correction. The near-extremal D-brane route is
+          much more restrictive: compactification and coupling are uniform,
+          weak coupling can be chosen everywhere, non-BPS corrections are
+          controlled, the excitation is macroscopically small but microscopically
+          large, one–five modes lead, left/right charge balance is preserved,
+          anti-D1 and anti-D5 additions are required, and excitation ratios are
+          balanced. It also explicitly assumes expected independent entropy
+          addition and a T-duality map of antibranes to momentum states. Under a
+          separately controlled same-sector comparison, the microscopic and
+          macroscopic near-extremal entropies agree. Oppositely moving open strings
+          can then annihilate into a closed string; with a thermal-ensemble
+          approximation and supplied radiation calculation, the emitted spectrum
+          is thermal, its area dependence is recovered, and its temperature equals
+          the encoded Hawking formula. The overall radiation coefficient and all
+          polarization channels remain unestablished, the statistics fail very
+          near extremality, and the no-information-loss reading is retained as an
+          interpretation rather than a universal resolution.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement,
+        dependency, formula, and epistemic qualifier in this edition is taken only
+        from <code>CallanMaldacena1996.lean</code>, <code>SourceMap.lean</code>, and
+        <code>Coverage.lean</code>. The equations displayed below are precisely the
+        real-valued formulas defined in the primary Lean file; no later D-brane
+        refinements are imported.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#formulas">2 · Charge-sector formulas</a>
+      <a href="#extremal">3 · Extremal match</a>
+      <a href="#near-extremal">4 · Near-extremal match</a>
+      <a href="#radiation">5 · Thermal radiation</a>
+      <a href="#scope">6 · Scope and synthesis</a>
+      <a href="#shared-entropy">7 · Shared entropy semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>Macroscopic and microscopic calculations remain independent until a controlled same-sector comparison is supplied</h2>
+        </div>
+
+        <p class="lead dropcap">
+          Equality of two displayed formulas is not the entire formal argument.
+          For each comparison case, Lean first establishes a gravity entropy and a
+          D-brane entropy through independent physical setups and calculations.
+          A third route then states that the descriptions concern the same
+          conserved D1–D5–momentum sector, that their comparison is controlled,
+          and that an agreement calculation has been supplied. The near-extremal
+          routes do not inherit control merely from the extremal match.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-columns">
+            <div class="route-node entropy"><strong>Extremal gravity</strong><span>five-dimensional supersymmetric solution · finite horizon · area law · macroscopic entropy</span></div>
+            <div class="route-node mode"><strong>Extremal D-branes</strong><span>D1–D5 bound state · one–five species · left-moving momentum · asymptotic count</span></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary"><strong>Controlled extremal match</strong><span>same charge sector · both entropy calculations · explicit agreement predicate</span></div>
+          <div class="route-independent">
+            <div class="route-columns">
+              <div class="route-node entropy"><strong>Near-extremal gravity</strong><span>small excess mass · right-moving excitation · balanced charge · area expansion</span></div>
+              <div class="route-node mode"><strong>Near-extremal D-branes</strong><span>uniform weak coupling · controlled non-BPS modes · balanced excitations · expected entropy addition</span></div>
+            </div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary"><strong>Controlled near-extremal match</strong><span>same sector · special comparison control · matching coefficient and mass dependence</span></div>
+          <div class="route-independent">
+            <div class="route-node extension"><strong>Thermal decay from near-extremal D-branes</strong><span>opposite movers annihilate · closed-string emission · thermal ensemble · area dependence · Hawking temperature</span></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary"><strong>Scoped conclusion</strong><span>both entropy matches + radiation + normalization, polarization, statistics, and interpretation limits</span></div>
+          <figcaption id="route-caption">
+            Figure 1. The eight source-mapped routes. Thermal radiation depends on
+            the near-extremal D-brane certificate but not on the gravity or match
+            certificate. The final route consumes both matches, radiation, and an
+            explicit scope input.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>Retained qualification</th></tr></thead>
+          <tbody>
+            <tr><td>Extremal gravity entropy</td><td><span class="status paper-derivation">physical setup + calculation</span></td><td>The supergravity solution, horizon area, and reliable area law are explicit inputs.</td></tr>
+            <tr><td>Extremal D-brane entropy</td><td><span class="status paper-derivation">physical setup + calculation</span></td><td>Open-string species and partition-function asymptotics are supplied.</td></tr>
+            <tr><td>Extremal match</td><td><span class="status paper-derivation">controlled comparison</span></td><td>Same-sector representation and an explicit agreement calculation are required.</td></tr>
+            <tr><td>Near-extremal gravity</td><td><span class="status approximation">controlled approximation</span></td><td>Positive small excess mass and balanced charge restrict the expansion.</td></tr>
+            <tr><td>Near-extremal D-branes</td><td><span class="status expectation">author expectation + calculation</span></td><td>Independent entropy addition is expected; T-duality motivation is a separate premise.</td></tr>
+            <tr><td>Near-extremal match</td><td><span class="status approximation">controlled comparison</span></td><td>The match retains the specially balanced, controlled approximation.</td></tr>
+            <tr><td>Thermal radiation</td><td><span class="status approximation">thermal approximation + calculation</span></td><td>The temperature and area dependence are obtained, but overall normalization is not.</td></tr>
+            <tr><td>Scoped conclusion</td><td><span class="status open">open obligation</span></td><td>Polarizations, very-near-extremal statistics, and universal information-loss claims remain open.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="formulas">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>One charge sector carries the extremal entropy, its leading correction, and the Hawking temperature</h2>
+        </div>
+
+        <p class="lead">
+          Write Q<sub>1</sub> and Q<sub>5</sub> for the D1 and D5 charges and N for the
+          momentum charge. Let n<sub>R</sub> denote the right-moving excitation, and
+          let Q̄<sub>1</sub> and Q̄<sub>5</sub> denote the anti-D1 and anti-D5 excitation
+          variables. The primary Lean file defines the extremal entropy exactly as
+        </p>
+
+        <div class="equation" id="eq-extremal-formula">
+          S<sub>e</sub>
+          = 2π √(N Q<sub>1</sub> Q<sub>5</sub>).
+          <span class="condition">extremal entropy formula</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="equation" id="eq-extremal-source-spine">
+          S = A/(4G<sub>N</sub>) = S<sub>e</sub>,
+          <br>
+          d(N) ~ exp[2π √(Q<sub>1</sub> Q<sub>5</sub> N)]
+          ⇒ S<sub>micro,e</sub> = S<sub>e</sub>.
+          <span class="condition">typed horizon and partition-asymptotic source formulas; the asymptotic sign is not strengthened to equality</span>
+          <span class="eqno">(1a)</span>
+        </div>
+
+        <p>
+          The encoded relative entropy increase is a sum of three square-root
+          excitation ratios,
+        </p>
+
+        <div class="equation" id="eq-relative-increase">
+          ΔS / S<sub>e</sub>
+          = √(n<sub>R</sub>/N)
+          + √(̅Q<sub>1</sub>/Q<sub>1</sub>)
+          + √(̅Q<sub>5</sub>/Q<sub>5</sub>),
+          <br>
+          S<sub>near</sub>
+          = S<sub>e</sub> [1 + ΔS/S<sub>e</sub>].
+          <span class="condition">leading near-extremal entropy formula in the selected balanced sector</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="equation" id="eq-balanced-source-spine">
+          n<sub>R</sub>/N
+          = Q̄<sub>1</sub>/Q<sub>1</sub>
+          = Q̄<sub>5</sub>/Q<sub>5</sub>,
+          <br>
+          ΔS/S<sub>e</sub>
+          = 3√(n<sub>R</sub>/N)
+          = (3/√2)√(δM/M<sub>e</sub>).
+          <span class="condition">balanced near-extremal D-brane source chain retained before the entropy result</span>
+          <span class="eqno">(2a)</span>
+        </div>
+
+        <p>
+          With excess mass δM, extremal mass M<sub>e</sub>, and extremal radius
+          r<sub>e</sub>, the emitted temperature is compared with
+        </p>
+
+        <div class="equation" id="eq-temperature-formula">
+          T<sub>H</sub>
+          = 2/(π r<sub>e</sub>)
+          √[δM/(2M<sub>e</sub>)].
+          <span class="condition">Hawking-temperature formula defined in Lean</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>
+          The near-extremal regime itself requires 0 &lt; δM &lt; M<sub>e</sub> and
+          n<sub>R</sub> &gt; 0. These inequalities are part of the setup, not consequences of
+          the entropy match.
+        </p>
+      </section>
+
+      <section id="extremal">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>The extremal match joins a horizon-area calculation to an open-string state count</h2>
+        </div>
+
+        <p class="lead">
+          On the macroscopic side, all three charges and both physical scales are
+          positive. Type IIB is compactified on M<sup>5</sup> × T<sup>5</sup>, the D1–D5–
+          momentum charges are quantized, a charged supersymmetric five-dimensional
+          solution is supplied, its event horizon has finite area, and the
+          semiclassical area law is reliable in the extremal case. The gravity
+          calculation then sets the macroscopic entropy equal to (1).
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Extremal gravity theorem</span><span class="status paper-derivation">Lean checked from area calculation</span></div>
+          <p>The complete extremal supergravity route establishes the macroscopic entropy S<sub>e</sub>.</p>
+          <span class="source-anchor"><code>extremal_gravity_inputs_establish_macroscopic_entropy</code> · author TeX lines 291–492</span>
+        </div>
+
+        <p>
+          On the microscopic side, a wrapped D1–D5 bound state is selected.
+          Massless one–five strings dominate the BPS count, left-moving modes carry
+          the quantized momentum, and large-momentum asymptotics are applicable.
+          The species calculation gives the same multiplicity for bosons and
+          fermions,
+        </p>
+
+        <div class="equation" id="eq-species">
+          n<sub>boson</sub>
+          = 4 Q<sub>1</sub>Q<sub>5</sub>,
+          &nbsp;&nbsp;
+          n<sub>fermion</sub>
+          = 4 Q<sub>1</sub>Q<sub>5</sub>,
+          <br>
+          asymptotic open-string count
+          ⇒ S<sub>micro,e</sub> = S<sub>e</sub>.
+          <span class="condition">species and partition-function outputs of the microscopic route</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Extremal D-brane theorem</span><span class="status paper-derivation">Lean checked from supplied count</span></div>
+          <p>The wrapped-bound-state setup, species calculation, and asymptotic entropy calculation establish both species numbers and the microscopic entropy formula.</p>
+          <span class="source-anchor"><code>extremal_dbrane_inputs_establish_microscopic_entropy</code> · author TeX lines 495–605</span>
+        </div>
+
+        <p>
+          The matching theorem does not merely notice that both results display
+          (1). Its route explicitly requires that the two descriptions represent
+          the same D1–D5–momentum sector, that the extremal comparison is
+          controlled, and that the paper’s entropy-agreement calculation applies.
+        </p>
+
+        <div class="equation" id="eq-extremal-match">
+          established horizon entropy
+          + established D-brane entropy
+          + same conserved sector
+          + controlled comparison
+          <br>
+          ⇒ extremal macroscopic–microscopic entropy agreement.
+          <span class="condition">separate comparison route</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Extremal entropy-match theorem</span><span class="status paper-derivation">controlled same-sector comparison</span></div>
+          <p>The two independently established entropies and the comparison premises yield the formal agreement predicate.</p>
+          <span class="source-anchor"><code>extremal_calculations_establish_entropy_match</code> · author TeX lines 497–605</span>
+        </div>
+      </section>
+
+      <section id="near-extremal">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>The near-extremal agreement needs a new, specially balanced control regime</h2>
+        </div>
+
+        <p class="lead">
+          The near-extremal gravity setup extends the full extremal gravity setup
+          by the small positive excess-mass regime, positive right-moving
+          excitation, and a balanced charge condition. A supplied expansion then
+          sets the macroscopic entropy equal to formula (2).
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Near-extremal gravity theorem</span><span class="status approximation">controlled expansion</span></div>
+          <p>The balanced near-extremal setup and area-entropy expansion establish the macroscopic formula.</p>
+          <span class="source-anchor"><code>near_extremal_gravity_inputs_establish_macroscopic_entropy</code> · author TeX lines 291–324, 684–696</span>
+        </div>
+
+        <p>
+          The microscopic setup is far more demanding. It retains the extremal
+          bound-state premises and adds uniform coupling and compactification,
+          globally choosable weak coupling, controllable non-BPS corrections, an
+          excitation small macroscopically but large microscopically, leading
+          one–five modes, charge-preserving left/right balance, required anti-D1
+          and anti-D5 additions, and balanced excitation ratios. Two further inputs
+          are epistemically distinct: independent addition of the entropy
+          contributions is expected, and T-duality maps the antibranes to momentum
+          states.
+        </p>
+
+        <div class="equation" id="eq-near-micro">
+          controlled weak-coupling non-BPS setup
+          + leading one–five modes
+          + balanced right movers and antibranes
+          <br>
+          + expected independent entropy addition
+          + T-duality map
+          ⇒ S<sub>micro,near</sub> = S<sub>near</sub>.
+          <span class="condition">author expectation remains an explicit input</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Near-extremal D-brane theorem</span><span class="status expectation">controlled setup + expected addition</span></div>
+          <p>The full controlled setup, independent-addition expectation, T-duality premise, and calculation establish the microscopic near-extremal entropy.</p>
+          <span class="source-anchor"><code>near_extremal_dbrane_inputs_establish_microscopic_entropy</code> · author TeX lines 684–787</span>
+        </div>
+
+        <p>
+          A third route again requires the same charge sector, but now also a
+          distinct near-extremal comparison-control predicate. The agreement
+          inherits this controlled-approximation ancestry.
+        </p>
+
+        <div class="equation" id="eq-near-match">
+          established near-extremal gravity entropy
+          + established near-extremal D-brane entropy
+          <br>
+          + same sector
+          + special near-extremal control
+          ⇒ matching leading entropy correction.
+          <span class="condition">extremal agreement alone supplies none of this new control</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Near-extremal entropy-match theorem</span><span class="status approximation">controlled comparison</span></div>
+          <p>The independent near-extremal results and comparison calculation establish the agreement predicate with its balanced-regime qualification intact.</p>
+          <span class="source-anchor"><code>controlled_near_extremal_calculations_establish_entropy_match</code> · author TeX lines 684–787</span>
+        </div>
+
+        <div class="logic-note warning">
+          <h3>Motivation is not derivation</h3>
+          <p>
+            <code>extremal_agreement_does_not_supply_near_extremal_control</code>
+            blocks promotion of the extremal success. Separately,
+            <code>t_duality_motivation_does_not_prove_independent_entropy_addition</code>
+            blocks use of T-duality as a proof of the addition rule.
+          </p>
+        </div>
+      </section>
+
+      <section id="radiation">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>Open-string annihilation reproduces thermal shape and temperature, not the complete normalized radiation law</h2>
+        </div>
+
+        <p class="lead">
+          The radiation route consumes the near-extremal D-brane result. It adds
+          annihilation of oppositely moving open strings into a closed string and
+          applicability of a thermal-ensemble approximation. The supplied
+          radiation calculation yields a thermal spectrum, the area dependence of
+          the emission, and equality of the emitted temperature with formula (3).
+        </p>
+
+        <div class="equation" id="eq-radiation">
+          near-extremal D-brane ensemble
+          + left/right open-string annihilation → closed string
+          + thermal approximation
+          <br>
+          ⇒ thermal emitted spectrum
+          + horizon-area dependence
+          + T<sub>emit</sub> = T<sub>H</sub>.
+          <span class="condition">temperature and shape match; normalization is not supplied</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Thermal-radiation theorem</span><span class="status approximation">thermal calculation, Lean checked</span></div>
+          <p>The near-extremal microscopic result, annihilation mechanism, thermal approximation, and calculation establish all three radiation outputs.</p>
+          <span class="source-anchor"><code>open_string_decay_establishes_thermal_temperature_match</code> · author TeX lines 792–928</span>
+        </div>
+
+        <p>
+          <code>temperature_match_does_not_supply_radiation_normalization</code>
+          enforces the missing inference. Agreement of temperatures does not
+          calculate the overall coefficient of the emission rate.
+        </p>
+      </section>
+
+      <section id="scope">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>The final result carries five qualifications rather than presenting a universal black-hole solution</h2>
+        </div>
+
+        <p class="lead">
+          The scope input states that the overall radiation coefficient is not
+          calculated and that all polarization channels are not established. It
+          also says the statistical treatment fails in the very-near-extremal
+          regime. A no-information-loss description is presented as an
+          interpretation, while a universal information-loss resolution is not
+          established.
+        </p>
+
+        <div class="equation" id="eq-scope">
+          no overall radiation coefficient
+          + incomplete polarization channels
+          + failed very-near-extremal statistics
+          <br>
+          + no-information-loss reading only interpretive
+          + no universal resolution
+          ⇒ qualified scope.
+          <span class="condition">independent open-obligation input to the final route</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="equation" id="eq-complete">
+          extremal entropy match
+          + controlled near-extremal match
+          + thermal radiation result
+          + qualified scope
+          ⇒ complete scoped result.
+          <span class="condition">logical assembly without strengthening any claim</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Complete Callan–Maldacena result</span><span class="status deduction">Lean-checked synthesis</span></div>
+          <p>The two matches, radiation result, and all five qualifications form the complete conjunction.</p>
+          <span class="source-anchor"><code>complete_argument_retains_calculations_and_scope</code> · author TeX lines 958–1039</span>
+        </div>
+
+        <p>
+          <code>perturbative_horizon_state_interpretation_is_not_universal_resolution</code>
+          supplies the final countermodel: a selected perturbative interpretation
+          can hold while a universal information-loss resolution fails.
+        </p>
+      </section>
+
+      <section id="shared-entropy">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>Each comparison case realizes the same shared microstate-entropy pattern in its own regimes</h2>
+        </div>
+
+        <p class="lead">
+          The Lean module maps the five-dimensional black hole and D1–D5 open
+          strings into a shared black-hole microstate-entropy framework. The map
+          is indexed by comparison case. Extremal gravity is paired with extremal
+          D-branes and formula (1); near-extremal gravity is paired with
+          near-extremal D-branes and formula (2).
+        </p>
+
+        <table>
+          <caption class="table-caption">Case-indexed shared entropy models</caption>
+          <thead><tr><th>Case</th><th>Macroscopic regime</th><th>Microscopic regime</th><th>Selected entropy</th></tr></thead>
+          <tbody>
+            <tr><td>Extremal</td><td>Extremal gravity</td><td>Extremal D-branes</td><td>S<sub>e</sub></td></tr>
+            <tr><td>Near-extremal</td><td>Near-extremal gravity</td><td>Near-extremal D-branes</td><td>S<sub>near</sub></td></tr>
+          </tbody>
+        </table>
+
+        <p>
+          <code>SelectedBlackHoleDbraneEntropyComparisonSetupAt</code> keeps the
+          extremal supergravity and D1–D5 inputs separate from the balanced,
+          uniformly weak-coupling near-extremal inputs. A checked bridge maps the
+          selected source setup into the shared grounding boundary. Grounding then
+          identifies type IIB on the five-torus and the represented D1–D5–momentum
+          sector without consuming either entropy, comparison control, or agreement.
+          The output-led endpoint reconstructs the complete route from direct facts.
+        </p>
+
+        <p>
+          The source-sensitive layer does not merge the two counts. The typed
+          <code>extremalOpenStringSpeciesAndPartitionCount</code> constructor
+          retains the massless one-five-string species and asymptotic partition
+          calculation, while
+          <code>balancedNearExtremalExcitationAndDualityCount</code> retains the
+          balanced non-BPS excitation, independent-addition, and T-duality
+          route. The ordinary raw routes separately realize
+          <code>paper_inputs_realize_structural_extremal_microstate_entropy_explanation</code>
+          and <code>paper_inputs_realize_structural_near_extremal_microstate_entropy_explanation</code>.
+          Their two source explanation theorems,
+          <code>paper_inputs_realize_source_structural_extremal_microstate_entropy_explanation</code>
+          and <code>paper_inputs_realize_source_structural_near_extremal_microstate_entropy_explanation</code>,
+          execute the raw shared routes without consuming an established match,
+          ordinary explanation, or either reduction projection.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Grounded shared entropy-match theorem</span><span class="status deduction">semantic transport</span></div>
+          <p>An established case-indexed shared match plus its grounding yields a theory-model-grounded match, from which every shared claim transfers to both theory and world.</p>
+          <span class="source-anchor"><code>paper_setup_makes_shared_selected_entropy_comparison_setup</code> · <code>established_shared_match_exposes_selected_source_setup</code> · <code>established_shared_entropy_match_establishes_grounded_match</code> · <code>grounded_shared_entropy_match_transfers_every_claim</code></span>
+        </div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Concept guide</h2>
+        </div>
+
+        <p>
+          Terms linked throughout the article resolve to these paper-local
+          definitions and results.
+        </p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-sector" data-concept-definition>
+            <h3>D1–D5–momentum sector</h3>
+            <p>The charge and excitation data shared by the five-dimensional black-hole and open-string descriptions.</p>
+            <span class="source-anchor"><code>ChargeSector</code></span>
+          </article>
+          <article class="concept-entry" id="concept-extremal-formula" data-concept-definition>
+            <h3>Extremal entropy formula</h3>
+            <p>The real-valued function 2π√(NQ<sub>1</sub>Q<sub>5</sub>) used by both extremal calculations.</p>
+            <span class="source-anchor"><code>extremalEntropyFormula</code></span>
+          </article>
+          <article class="concept-entry" id="concept-extremal-gravity" data-concept-definition>
+            <h3>Extremal gravity entropy</h3>
+            <p>The horizon-area result for the charged supersymmetric five-dimensional solution in the reliable semiclassical regime.</p>
+            <span class="source-anchor"><code>EstablishedExtremalMacroscopicEntropyAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-extremal-micro" data-concept-definition>
+            <h3>Extremal D-brane entropy</h3>
+            <p>The asymptotic D1–D5 open-string count with equal bosonic and fermionic species multiplicities.</p>
+            <span class="source-anchor"><code>EstablishedExtremalMicroscopicEntropyAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-extremal-match" data-concept-definition>
+            <h3>Extremal entropy match</h3>
+            <p>The controlled same-sector agreement between the established macroscopic and microscopic extremal entropies.</p>
+            <span class="source-anchor"><code>EstablishedExtremalEntropyMatchAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-near-regime" data-concept-definition>
+            <h3>Near-extremal regime</h3>
+            <p>Positive excess mass below the extremal mass together with positive right-moving excitation.</p>
+            <span class="source-anchor"><code>ChargeSector.NearExtremalRegime</code></span>
+          </article>
+          <article class="concept-entry" id="concept-near-formula" data-concept-definition>
+            <h3>Near-extremal entropy formula</h3>
+            <p>The extremal entropy multiplied by one plus the three square-root excitation ratios.</p>
+            <span class="source-anchor"><code>nearExtremalEntropyFormula</code></span>
+          </article>
+          <article class="concept-entry" id="concept-near-micro" data-concept-definition>
+            <h3>Controlled near-extremal D-branes</h3>
+            <p>The uniform weak-coupling, balanced non-BPS setup plus expected independent entropy addition and T-duality input.</p>
+            <span class="source-anchor"><code>EstablishedNearExtremalMicroscopicEntropyAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-near-match" data-concept-definition>
+            <h3>Near-extremal entropy match</h3>
+            <p>The specially controlled same-sector agreement of the macroscopic and microscopic leading corrections.</p>
+            <span class="source-anchor"><code>EstablishedNearExtremalEntropyMatchAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-radiation" data-concept-definition>
+            <h3>Thermal open-string radiation</h3>
+            <p>Closed-string emission from opposite-moving open-string annihilation with thermal spectrum, area dependence, and Hawking temperature.</p>
+            <span class="source-anchor"><code>EstablishedThermalRadiationAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-temperature" data-concept-definition>
+            <h3>Hawking-temperature formula</h3>
+            <p>The encoded square-root dependence on excess mass divided by extremal mass and radius.</p>
+            <span class="source-anchor"><code>hawkingTemperatureFormula</code></span>
+          </article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition>
+            <h3>Scope qualifications</h3>
+            <p>The five retained limitations on normalization, polarization channels, very-near-extremal statistics, and information-loss interpretation.</p>
+            <span class="source-anchor"><code>ScopeQualificationsAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition>
+            <h3>Shared microstate-entropy match</h3>
+            <p>The case-indexed pattern of two descriptions, one sector, two calculated entropies, controlled comparison, and agreement.</p>
+            <span class="source-anchor"><code>sharedMicrostateEntropyModel</code></span>
+          </article>
+          <article class="concept-entry" id="concept-complete" data-concept-definition>
+            <h3>Complete scoped result</h3>
+            <p>The conjunction of extremal match, near-extremal match, thermal radiation, and all scope qualifications.</p>
+            <span class="source-anchor"><code>CompleteScopedResultAt</code></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares eight routes and twenty semantic claims.
+          Coverage interprets every claim through the selected charge sector and
+          certifies every route from its exact paper-local premises.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Direct dependencies</th><th>Principal output</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Extremal gravity</td><td>—</td><td>Macroscopic extremal entropy</td><td><span class="status paper-derivation">supergravity calculation</span></td></tr>
+            <tr><td>Extremal D-branes</td><td>—</td><td>Microscopic extremal entropy</td><td><span class="status paper-derivation">state-counting calculation</span></td></tr>
+            <tr><td>Extremal match</td><td>Both extremal routes</td><td>Controlled same-sector agreement</td><td><span class="status paper-derivation">comparison calculation</span></td></tr>
+            <tr><td>Near-extremal gravity</td><td>—</td><td>Macroscopic leading correction</td><td><span class="status approximation">controlled expansion</span></td></tr>
+            <tr><td>Near-extremal D-branes</td><td>—</td><td>Microscopic leading correction</td><td><span class="status expectation">controlled setup + expectation</span></td></tr>
+            <tr><td>Near-extremal match</td><td>Both near-extremal routes</td><td>Controlled same-sector agreement</td><td><span class="status approximation">controlled comparison</span></td></tr>
+            <tr><td>Thermal radiation</td><td>Near-extremal D-branes</td><td>Thermal spectrum, area dependence, temperature</td><td><span class="status approximation">thermal calculation</span></td></tr>
+            <tr><td>Scoped conclusion</td><td>Extremal match; near match; radiation</td><td>Complete four-part result</td><td><span class="status open">derivation + open scope</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Extremal gravity route · <code>extremal_gravity_route_is_semantically_realized</code></summary><div>Independently certifies the full supergravity setup and extremal area entropy.</div></details>
+        <details><summary>Extremal D-brane route · <code>extremal_dbrane_route_is_semantically_realized</code></summary><div>Independently certifies the bound-state setup, species calculation, and extremal microscopic entropy.</div></details>
+        <details><summary>Extremal comparison route · <code>extremal_match_route_is_semantically_realized</code></summary><div>Reconstructs both extremal entropy outputs and the same-sector comparison input from checked premises before certifying controlled agreement.</div></details>
+        <details><summary>Near-gravity route · <code>near_gravity_route_is_semantically_realized</code></summary><div>Independently certifies the balanced near-extremal gravity setup and entropy expansion.</div></details>
+        <details><summary>Near-D-brane route · <code>near_dbrane_route_is_semantically_realized</code></summary><div>Independently certifies the controlled microscopic setup, expected addition, duality input, and entropy calculation.</div></details>
+        <details><summary>Near comparison route · <code>near_match_route_is_semantically_realized</code></summary><div>Reconstructs both near-extremal entropy outputs and the controlled comparison input from checked premises before certifying same-sector agreement.</div></details>
+        <details><summary>Radiation route · <code>thermal_radiation_route_is_semantically_realized</code></summary><div>Reconstructs the near-D-brane entropy and local annihilation, thermal, and calculation input from checked premises before certifying area and temperature outputs.</div></details>
+        <details><summary>Scoped route · <code>scope_qualifications_route_is_semantically_realized</code></summary><div>Reconstructs extremal match, near match, radiation, and scope from checked premises before certifying the complete result.</div></details>
+
+        <h3>Formal non-implications</h3>
+        <table>
+          <thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead>
+          <tbody>
+            <tr><td>Extremal entropy agreement</td><td>Near-extremal comparison control</td><td><code>extremal_agreement_does_not_supply_near_extremal_control</code></td></tr>
+            <tr><td>T-duality motivation</td><td>Independent addition of entropy pieces</td><td><code>t_duality_motivation_does_not_prove_independent_entropy_addition</code></td></tr>
+            <tr><td>Hawking-temperature match</td><td>Overall radiation normalization</td><td><code>temperature_match_does_not_supply_radiation_normalization</code></td></tr>
+            <tr><td>Perturbative horizon-state interpretation</td><td>Universal information-loss resolution</td><td><code>perturbative_horizon_state_interpretation_is_not_universal_resolution</code></td></tr>
+            <tr><td>Named extremal entropy agreement</td><td>Horizon and partition source formulas</td><td><code>named_extremal_entropy_agreement_does_not_supply_source_formulas</code></td></tr>
+            <tr><td>Named near-extremal entropy output</td><td>Balanced excitation source formulas</td><td><code>named_near_extremal_entropy_output_does_not_supply_balanced_formulas</code></td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note">
+          <h3>Exhaustive coverage and inherited status</h3>
+          <p>
+            <code>routes_have_exact_predecessor_graph</code>,
+            <code>local_input_steps_are_premise_free</code>,
+            <code>formula_steps_recover_exact_source_formulas</code>,
+            <code>result_steps_apply_exact_semantic_inputs</code>, and
+            <code>dependent_routes_consume_certified_predecessor_outputs</code>
+            pin the eight-route graph and every result interface. Coverage
+            reconstructs those inputs from <code>ClaimsHold</code>; route
+            certificates establish availability only.
+            <code>route_semantic_realization_is_exhaustive</code> constructs all
+            eight route certificates from the listed physical and calculation
+            inputs. Status audits prove that the near-D-brane result retains
+            author-expectation ancestry, the near match retains controlled-
+            approximation ancestry, and the scoped conclusion retains its open
+            obligation.
+          </p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>
+          C. Callan and J. Maldacena, <em>D-brane Approach to Black Hole Quantum
+          Mechanics</em>, original arXiv:hep-th/9602043v1 author TeX (1996).
+          All line locators above are stored in <code>SourceMap.lean</code>.
+        </p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (46)</h3>
+            <p class="identifier-run"><code>source_formula_retains_common_extremal_entropy</code><span aria-hidden="true"> · </span><code>named_extremal_entropy_agreement_does_not_supply_source_formulas</code><span aria-hidden="true"> · </span><code>balanced_ratios_recover_three_equal_square_root_terms</code><span aria-hidden="true"> · </span><code>source_formula_retains_balanced_increment_and_mass_conversion</code><span aria-hidden="true"> · </span><code>named_near_extremal_entropy_output_does_not_supply_balanced_formulas</code><span aria-hidden="true"> · </span><code>extremal_gravity_inputs_establish_macroscopic_entropy</code><span aria-hidden="true"> · </span><code>extremal_gravity_calculation_retains_source_formula</code><span aria-hidden="true"> · </span><code>extremal_gravity_inputs_and_source_formula_establish_macroscopic_entropy</code><span aria-hidden="true"> · </span><code>extremal_dbrane_inputs_establish_microscopic_entropy</code><span aria-hidden="true"> · </span><code>extremal_dbrane_calculation_retains_source_formula</code><span aria-hidden="true"> · </span><code>extremal_dbrane_inputs_and_source_formula_establish_microscopic_entropy</code><span aria-hidden="true"> · </span><code>extremal_calculations_establish_entropy_match</code><span aria-hidden="true"> · </span><code>near_extremal_gravity_inputs_establish_macroscopic_entropy</code><span aria-hidden="true"> · </span><code>near_extremal_gravity_calculation_retains_source_formula</code><span aria-hidden="true"> · </span><code>near_extremal_gravity_inputs_and_source_formula_establish_macroscopic_entropy</code><span aria-hidden="true"> · </span><code>near_extremal_dbrane_inputs_establish_microscopic_entropy</code><span aria-hidden="true"> · </span><code>near_extremal_dbrane_calculation_retains_source_formula</code><span aria-hidden="true"> · </span><code>near_extremal_dbrane_inputs_and_source_formula_establish_microscopic_entropy</code><span aria-hidden="true"> · </span><code>controlled_near_extremal_calculations_establish_entropy_match</code><span aria-hidden="true"> · </span><code>open_string_decay_establishes_thermal_temperature_match</code><span aria-hidden="true"> · </span><code>complete_argument_retains_calculations_and_scope</code><span aria-hidden="true"> · </span><code>microstate_entropy_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>paper_setup_makes_shared_selected_entropy_comparison_setup</code><span aria-hidden="true"> · </span><code>established_shared_match_exposes_selected_source_setup</code><span aria-hidden="true"> · </span><code>paper_inputs_make_shared_extremal_entropy_route_applicable</code><span aria-hidden="true"> · </span><code>paper_inputs_realize_extremal_microstate_entropy_derivational_reduction</code><span aria-hidden="true"> · </span><code>paper_inputs_realize_structural_extremal_microstate_entropy_explanation</code><span aria-hidden="true"> · </span><code>paper_inputs_realize_source_extremal_microstate_entropy_derivational_reduction</code><span aria-hidden="true"> · </span><code>paper_inputs_realize_source_structural_extremal_microstate_entropy_explanation</code><span aria-hidden="true"> · </span><code>paper_inputs_realize_shared_extremal_entropy_match</code><span aria-hidden="true"> · </span><code>paper_inputs_exhibit_nonvacuous_shared_extremal_entropy_match</code><span aria-hidden="true"> · </span><code>paper_inputs_make_shared_near_extremal_entropy_route_applicable</code><span aria-hidden="true"> · </span><code>paper_inputs_realize_near_extremal_microstate_entropy_derivational_reduction</code><span aria-hidden="true"> · </span><code>paper_inputs_realize_structural_near_extremal_microstate_entropy_explanation</code><span aria-hidden="true"> · </span><code>paper_inputs_realize_source_near_extremal_microstate_entropy_derivational_reduction</code><span aria-hidden="true"> · </span><code>paper_inputs_realize_source_structural_near_extremal_microstate_entropy_explanation</code><span aria-hidden="true"> · </span><code>paper_inputs_realize_shared_near_extremal_entropy_match</code><span aria-hidden="true"> · </span><code>paper_inputs_exhibit_nonvacuous_shared_near_extremal_entropy_match</code><span aria-hidden="true"> · </span><code>microstate_entropy_model_inputs_establish_grounding</code><span aria-hidden="true"> · </span><code>established_shared_entropy_match_establishes_grounded_match</code><span aria-hidden="true"> · </span><code>grounded_shared_entropy_match_transfers_every_claim</code><span aria-hidden="true"> · </span><code>complete_reduced_callan_maldacena_readout_realizes_source_boundaries</code><span aria-hidden="true"> · </span><code>extremal_agreement_does_not_supply_near_extremal_control</code><span aria-hidden="true"> · </span><code>t_duality_motivation_does_not_prove_independent_entropy_addition</code><span aria-hidden="true"> · </span><code>temperature_match_does_not_supply_radiation_normalization</code><span aria-hidden="true"> · </span><code>perturbative_horizon_state_interpretation_is_not_universal_resolution</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (10)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>extremal_gravity_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>extremal_dbrane_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>extremal_match_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>near_gravity_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>near_dbrane_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>near_match_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>thermal_radiation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>scope_qualifications_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (11)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>local_input_steps_are_premise_free</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>formula_steps_recover_exact_source_formulas</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>near_dbrane_entropy_retains_expectational_input</code><span aria-hidden="true"> · </span><code>near_entropy_match_retains_controlled_approximation</code><span aria-hidden="true"> · </span><code>scoped_conclusion_retains_open_scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (20)</h3>
+            <p class="identifier-run"><code>extremalGravityInput</code><span aria-hidden="true"> · </span><code>extremalGravityFormula</code><span aria-hidden="true"> · </span><code>extremalGravityResult</code><span aria-hidden="true"> · </span><code>extremalDbraneInput</code><span aria-hidden="true"> · </span><code>extremalDbraneFormula</code><span aria-hidden="true"> · </span><code>extremalDbraneResult</code><span aria-hidden="true"> · </span><code>extremalMatchInput</code><span aria-hidden="true"> · </span><code>extremalMatchResult</code><span aria-hidden="true"> · </span><code>nearGravityInput</code><span aria-hidden="true"> · </span><code>nearGravityFormula</code><span aria-hidden="true"> · </span><code>nearGravityResult</code><span aria-hidden="true"> · </span><code>nearDbraneInput</code><span aria-hidden="true"> · </span><code>nearDbraneFormula</code><span aria-hidden="true"> · </span><code>nearDbraneResult</code><span aria-hidden="true"> · </span><code>nearMatchInput</code><span aria-hidden="true"> · </span><code>nearMatchResult</code><span aria-hidden="true"> · </span><code>radiationInput</code><span aria-hidden="true"> · </span><code>radiationResult</code><span aria-hidden="true"> · </span><code>scopeInput</code><span aria-hidden="true"> · </span><code>completeScopedResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (20)</h3>
+            <p class="identifier-run"><code>extremalGravityPremises</code><span aria-hidden="true"> · </span><code>extremalGravitySourceFormula</code><span aria-hidden="true"> · </span><code>extremalGravityEntropy</code><span aria-hidden="true"> · </span><code>extremalDbranePremises</code><span aria-hidden="true"> · </span><code>extremalDbraneSourceFormula</code><span aria-hidden="true"> · </span><code>extremalDbraneEntropy</code><span aria-hidden="true"> · </span><code>extremalComparisonPremises</code><span aria-hidden="true"> · </span><code>extremalEntropyMatch</code><span aria-hidden="true"> · </span><code>nearGravityPremises</code><span aria-hidden="true"> · </span><code>nearGravitySourceFormula</code><span aria-hidden="true"> · </span><code>nearGravityEntropy</code><span aria-hidden="true"> · </span><code>nearDbranePremises</code><span aria-hidden="true"> · </span><code>nearDbraneSourceFormula</code><span aria-hidden="true"> · </span><code>nearDbraneEntropy</code><span aria-hidden="true"> · </span><code>nearComparisonPremises</code><span aria-hidden="true"> · </span><code>nearEntropyMatch</code><span aria-hidden="true"> · </span><code>radiationPremises</code><span aria-hidden="true"> · </span><code>thermalRadiation</code><span aria-hidden="true"> · </span><code>qualifications</code><span aria-hidden="true"> · </span><code>scopedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (20)</h3>
+            <p class="identifier-run"><code>stateExtremalGravity</code><span aria-hidden="true"> · </span><code>retainExtremalGravitySourceFormula</code><span aria-hidden="true"> · </span><code>deriveExtremalGravity</code><span aria-hidden="true"> · </span><code>stateExtremalDbrane</code><span aria-hidden="true"> · </span><code>retainExtremalDbraneSourceFormula</code><span aria-hidden="true"> · </span><code>deriveExtremalDbrane</code><span aria-hidden="true"> · </span><code>stateExtremalComparison</code><span aria-hidden="true"> · </span><code>deriveExtremalMatch</code><span aria-hidden="true"> · </span><code>stateNearGravity</code><span aria-hidden="true"> · </span><code>retainNearGravitySourceFormula</code><span aria-hidden="true"> · </span><code>deriveNearGravity</code><span aria-hidden="true"> · </span><code>stateNearDbrane</code><span aria-hidden="true"> · </span><code>retainNearDbraneSourceFormula</code><span aria-hidden="true"> · </span><code>deriveNearDbrane</code><span aria-hidden="true"> · </span><code>stateNearComparison</code><span aria-hidden="true"> · </span><code>deriveNearMatch</code><span aria-hidden="true"> · </span><code>stateRadiation</code><span aria-hidden="true"> · </span><code>deriveRadiation</code><span aria-hidden="true"> · </span><code>stateScope</code><span aria-hidden="true"> · </span><code>deriveScopedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (8)</h3>
+            <p class="identifier-run"><code>extremalGravity</code><span aria-hidden="true"> · </span><code>extremalDbrane</code><span aria-hidden="true"> · </span><code>extremalMatch</code><span aria-hidden="true"> · </span><code>nearGravity</code><span aria-hidden="true"> · </span><code>nearDbrane</code><span aria-hidden="true"> · </span><code>nearMatch</code><span aria-hidden="true"> · </span><code>thermalRadiation</code><span aria-hidden="true"> · </span><code>scopedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (7)</h3>
+            <p class="identifier-run"><code>supergravityEntropy</code><span aria-hidden="true"> · </span><code>dbraneStateCounting</code><span aria-hidden="true"> · </span><code>sameSectorComparison</code><span aria-hidden="true"> · </span><code>nearExtremalExpansion</code><span aria-hidden="true"> · </span><code>controlledNonBPSCounting</code><span aria-hidden="true"> · </span><code>thermalDecay</code><span aria-hidden="true"> · </span><code>qualifiedInterpretation</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="extremalGravity">
+        <h3 data-route-field="identifier"><code>extremalGravity</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>supergravityEntropy</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateExtremalGravity</code>, <code>retainExtremalGravitySourceFormula</code>, <code>deriveExtremalGravity</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>extremalGravityEntropy</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="extremalDbrane">
+        <h3 data-route-field="identifier"><code>extremalDbrane</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>dbraneStateCounting</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateExtremalDbrane</code>, <code>retainExtremalDbraneSourceFormula</code>, <code>deriveExtremalDbrane</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>extremalDbraneEntropy</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="extremalMatch">
+        <h3 data-route-field="identifier"><code>extremalMatch</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>sameSectorComparison</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>extremalGravity</code>, <code>extremalDbrane</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateExtremalComparison</code>, <code>deriveExtremalMatch</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>extremalEntropyMatch</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="nearGravity">
+        <h3 data-route-field="identifier"><code>nearGravity</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>nearExtremalExpansion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateNearGravity</code>, <code>retainNearGravitySourceFormula</code>, <code>deriveNearGravity</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>nearGravityEntropy</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="nearDbrane">
+        <h3 data-route-field="identifier"><code>nearDbrane</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>controlledNonBPSCounting</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateNearDbrane</code>, <code>retainNearDbraneSourceFormula</code>, <code>deriveNearDbrane</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>nearDbraneEntropy</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="nearMatch">
+        <h3 data-route-field="identifier"><code>nearMatch</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>sameSectorComparison</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>nearGravity</code>, <code>nearDbrane</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateNearComparison</code>, <code>deriveNearMatch</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>nearEntropyMatch</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="thermalRadiation">
+        <h3 data-route-field="identifier"><code>thermalRadiation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>thermalDecay</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>nearDbrane</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRadiation</code>, <code>deriveRadiation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>thermalRadiation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scopedConclusion">
+        <h3 data-route-field="identifier"><code>scopedConclusion</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>extremalMatch</code>, <code>nearMatch</code>, <code>thermalRadiation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScope</code>, <code>deriveScopedConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopedConclusion</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong>
+      This edition translates proposition-valued Lean content into expository
+      physics prose while preserving route boundaries and epistemic qualifiers.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/CallanMaldacena1996.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/CallanMaldacena1996/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/CallanMaldacena1996/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>
+    ← Return to reading
+  </button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-sector","label":"Sector: D1–D5–momentum","terms":["D1–D5–momentum sector","charge sector","same conserved sector","same charge sector"]},
+      {"target":"concept-extremal-formula","label":"Formula: extremal entropy","terms":["extremal entropy formula","extremal entropy","S_e"]},
+      {"target":"concept-extremal-gravity","label":"Route: extremal gravity","terms":["extremal gravity entropy","extremal gravity route","horizon-area calculation","area law"]},
+      {"target":"concept-extremal-micro","label":"Route: extremal D-branes","terms":["extremal D-brane entropy","extremal D-brane route","open-string state count","species calculation"]},
+      {"target":"concept-extremal-match","label":"Result: extremal entropy match","terms":["extremal entropy match","extremal match","controlled extremal match"]},
+      {"target":"concept-near-regime","label":"Regime: near extremality","terms":["near-extremal regime","small positive excess-mass regime","right-moving excitation"]},
+      {"target":"concept-near-formula","label":"Formula: near-extremal entropy","terms":["near-extremal entropy formula","leading near-extremal correction","leading entropy correction"]},
+      {"target":"concept-near-micro","label":"Route: controlled near-extremal D-branes","terms":["controlled near-extremal D-branes","near-extremal D-brane route","controlled microscopic setup","independent entropy addition"]},
+      {"target":"concept-near-match","label":"Result: near-extremal match","terms":["near-extremal entropy match","near-extremal match","controlled near-extremal match"]},
+      {"target":"concept-radiation","label":"Result: thermal radiation","terms":["thermal open-string radiation","thermal radiation","open-string decay","thermal emitted spectrum"]},
+      {"target":"concept-temperature","label":"Formula: Hawking temperature","terms":["Hawking-temperature formula","Hawking temperature","emitted temperature"]},
+      {"target":"concept-scope","label":"Scope: qualifications","terms":["scope qualifications","qualified scope","overall radiation coefficient","polarization channels","very-near-extremal"]},
+      {"target":"concept-shared","label":"Framework: shared entropy match","terms":["shared microstate-entropy match","shared black-hole microstate-entropy framework","case-indexed shared match"]},
+      {"target":"concept-complete","label":"Conclusion: complete scoped result","terms":["complete scoped result","complete conjunction","final result"]},
+      {"target":"eq-extremal-formula","label":"Equation 1: extremal entropy","terms":["2π √(N Q₁ Q₅)","momentum charge"]},
+      {"target":"eq-relative-increase","label":"Equation 2: entropy increase","terms":["three square-root excitation ratios","anti-D1","anti-D5"]},
+      {"target":"eq-temperature-formula","label":"Equation 3: temperature","terms":["excess mass","extremal mass","extremal radius"]},
+      {"target":"eq-species","label":"Equation 4: massless species","terms":["massless bosons","massless fermions","one–five strings"]},
+      {"target":"eq-extremal-match","label":"Equation 5: extremal comparison","terms":["macroscopic–microscopic entropy agreement","separate comparison route"]},
+      {"target":"eq-near-micro","label":"Equation 6: near microscopic count","terms":["balanced right movers and antibranes","T-duality map"]},
+      {"target":"eq-near-match","label":"Equation 7: near comparison","terms":["special near-extremal control","matching leading entropy correction"]},
+      {"target":"eq-radiation","label":"Equation 8: radiation","terms":["oppositely moving open strings","closed string","horizon-area dependence"]},
+      {"target":"eq-scope","label":"Equation 9: retained limits","terms":["no-information-loss reading","universal resolution"]},
+      {"target":"eq-complete","label":"Equation 10: scoped synthesis","terms":["logical assembly","both entropy matches"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

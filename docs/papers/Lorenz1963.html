@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Lorenz's 1963 deterministic nonperiodic flow paper.">
+  <title>Deterministic Nonperiodic Flow — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 111</span></div>
+      <p class="kicker">Formal reconstruction · phase-space instability, deterministic finite-resolution divergence, finite-memory numerical recurrence, severe three-mode convection truncation, expanding return-map evidence, and qualified atmospheric extrapolation</p>
+      <h1>Deterministic Nonperiodic Flow</h1>
+      <p class="subtitle">What the finite model establishes, what the numerical run supports, and what remains conditional about weather prediction</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Edward N. Lorenz</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.Lorenz1963</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">For the selected finite deterministic hydrodynamic system, a central nonperiodic trajectory is unstable, while a noncentral nonperiodic trajectory cannot be uniformly stable. Two initial states compatible at finite input resolution may evolve to states separated beyond the prediction resolution; with an explicit reliability criterion, point prediction then fails even though forward evolution is unique. A separate finite-memory numerical route shows that a bounded digital run is eventually periodic, not that the represented continuum flow is periodic. A severe Fourier truncation gives Lorenz's actual three-mode equations X' = -σX + σY, Y' = -XZ + rX - Y, Z' = XY - bZ with b = 4/(1+a²), together with bounded, volume-contracting dynamics and three steady states; it has physical meaning near onset but no established fidelity in strong convection. At the selected p. 136 values, finite return-map calculations strongly support unstable nonperiodic flow without mathematically proving it. The atmospheric forecasting conclusion is conditional on finite dimensionality, determinism, nonperiodicity, and inevitable observational error; the applicability premises, an analogue recurrence, and an exact forecast horizon remain unresolved.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">7 routes · 23 semantic claims · 23 sourced steps · 7 independent roots · 2 phase-space stability exclusions · 1 finite-resolution predictability route · 1 finite-memory numerical-method route · 1 controlled three-mode reduction · 1 qualified numerical-evidence route · 1 conditional atmospheric-scope route · grounded and source-sensitive shared finite-precision trajectory semantics · 18 formal countermodels · 2 status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal reconstruction separates geometric instability, practical predictability, digital computation, model reduction, numerical evidence, and atmospheric interpretation. A stable limiting trajectory would make the selected motion quasi-periodic. Nonperiodicity therefore excludes stability for a central trajectory and uniform stability for a noncentral one.</p>
+        <p>Finite-resolution prediction is a different statement. Deterministic equations may give a unique future for each exact state while observationally indistinguishable initial states separate beyond the target resolution. A reliability bridge converts that separation into failure of the selected distant point forecast.</p>
+        <p>The famous three-variable computation is retained with its restrictions. Equations (25)-(27) and Lorenz's p. 136 parameter/state choices are value-level Lean content. Finite memory forces eventual recurrence of the bounded digital sequence; the severe truncation represents convection near onset but is not validated for strong convection; and the observed irregular transitions and expanding return relation count as strong finite numerical evidence, not mathematical proof of continuum nonperiodicity. The paper's declared atmospheric conclusion is correspondingly conditional, with no exact forecast horizon identified.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement below comes only from <code>Lorenz1963.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The dimensional convection equations, Fourier modes, Rayleigh thresholds, three-mode ODEs, Jacobian, equilibria, exact phase-volume law, partial return map, printed cycles, and p. 136 numerical choices below are value-level Lean content. The idealized map is never identified with the empirical flow; no textbook chaos theorem or unencoded atmospheric equation is imported.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#phase-space">2 · Phase-space logic</a><a href="#finite-precision">3 · Finite precision</a><a href="#numerical-method">4 · Digital integration</a><a href="#three-mode">5 · Three-mode model</a><a href="#evidence">6 · Numerical evidence</a><a href="#atmosphere">7 · Atmosphere</a><a href="#shared-semantics">8 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Seven independent routes prevent an illicit leap from finite model to atmosphere</h2></div>
+        <p class="lead dropcap">The source map does not arrange the paper as one chain ending in a weather theorem. Every route is an independent root. The two stability arguments concern an abstract finite phase flow; the predictability route concerns finite observational resolution; the numerical-method route concerns a digital sequence; the reduction route concerns a three-mode model; the evidence route concerns one finite run; and the atmospheric route states a conditional implication together with open qualifications.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-independent">
+            <div class="route-node primary"><strong>Central trajectory</strong><span>own limiting trajectory · stable limit would imply quasi-periodicity · instability</span></div>
+            <div class="route-node primary"><strong>Noncentral trajectory</strong><span>uniform stability would supply stable limit · nonuniform instability</span></div>
+            <div class="route-node entropy"><strong>Finite-resolution prediction</strong><span>nearby states · separated futures · unique yet unreliable point forecast</span></div>
+          </div>
+          <div class="route-independent">
+            <div class="route-node mode"><strong>Digital method</strong><span>bounded finite memory · eventual periodic sequence · centered-difference limit</span></div>
+            <div class="route-node extension"><strong>Three-mode reduction</strong><span>equations (25)-(27) · bounded dissipative flow · near-onset scope</span></div>
+            <div class="route-node warning"><strong>Finite numerical evidence</strong><span>irregular transitions · expanding return map · support, not proof</span></div>
+          </div>
+          <div class="route-node warning"><strong>Atmospheric forecast scope</strong><span>conditional implication · unsettled applicability · no exact horizon</span></div>
+          <figcaption id="route-caption">Figure 1. Seven source-mapped roots. Their thematic relationship is physical, but the formal route graph does not smuggle conclusions from the reduced model into the atmosphere.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Claim transition</th><th>Status</th><th>Preserved boundary</th></tr></thead><tbody>
+          <tr><td>Stable limit to quasi-periodicity</td><td><span class="status paper-derivation">paper calculation</span></td><td>The limiting-trajectory and exclusion bridges are explicit.</td></tr>
+          <tr><td>Finite-resolution separation to forecast failure</td><td><span class="status interpretation">interpretive reliability bridge</span></td><td>Divergence alone does not define unreliable prediction.</td></tr>
+          <tr><td>Finite memory and bounded digital run to recurrence</td><td><span class="status paper-derivation">paper calculation</span></td><td>Eventual periodicity belongs to the numerical sequence.</td></tr>
+          <tr><td>Hydrodynamics to three modes</td><td><span class="status approximation">controlled severe truncation</span></td><td>Near-onset meaning is retained; strong-convection fidelity is not.</td></tr>
+          <tr><td>Expanding return relation to nonperiodic flow</td><td><span class="status interpretation">qualified evidence</span></td><td>The finite run supports but does not prove the continuum claim.</td></tr>
+          <tr><td>Finite-model lessons to atmosphere</td><td><span class="status open">conditional extrapolation</span></td><td>Finiteness, determinism, nonperiodicity, analogue recurrence, and horizon remain unsettled.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="phase-space">
+        <div class="section-head"><span class="section-number">02</span><h2>Nonperiodicity excludes two different notions of stability</h2></div>
+        <p class="lead">The first route concerns a central trajectory: one that is its own limiting trajectory. If that limit were stable, the stable-limit calculation would make the original trajectory quasi-periodic. The paper's nonperiodicity bridge excludes quasi-periodicity, so stability leads to contradiction.</p>
+
+        <div class="equation conclusion" id="eq-central-instability">
+          central trajectory ⇒ trajectory limits to itself,
+          <br>
+          stable limit ⇒ quasi-periodic trajectory,
+          &nbsp; nonperiodic ⇒ not quasi-periodic,
+          <br>
+          therefore a central nonperiodic trajectory is unstable.
+          <span class="condition"><code>central_nonperiodic_trajectory_is_unstable</code>; journal pp. 132–133</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The noncentral case is weaker and carefully worded. Uniform stability would supply some limiting trajectory and make that limit stable. The same stable-limit calculation would again imply quasi-periodicity, contradicting nonperiodicity. What is excluded is uniform stability, not every possible local notion of stability.</p>
+
+        <div class="equation conclusion" id="eq-noncentral-instability">
+          noncentral and nonperiodic
+          + assumed uniform stability
+          <br>
+          ⇒ stable limiting trajectory ⇒ quasi-periodicity,
+          <br>
+          therefore the trajectory is not uniformly stable.
+          <span class="condition"><code>noncentral_nonperiodic_trajectory_is_not_uniformly_stable</code>; journal p. 133</span>
+          <span class="eqno">(2)</span>
+        </div>
+      </section>
+
+      <section id="finite-precision">
+        <div class="section-head"><span class="section-number">03</span><h2>Unique exact evolution can coexist with failed finite-resolution point prediction</h2></div>
+        <p class="lead">Choose two admissible initial states compatible at the input resolution. Both evolve under the same deterministic finite model to the selected time. The divergence calculation supplies final states whose separation exceeds the prediction resolution.</p>
+
+        <div class="equation" id="eq-finite-divergence">
+          initial states x₀ and x₀′ indistinguishable at input resolution ε<sub>in</sub>,
+          <br>
+          x₀ → x(T),
+          &nbsp; x₀′ → x′(T),
+          &nbsp; separation of x(T) and x′(T) exceeds ε<sub>pred</sub>.
+          <span class="condition"><code>FinitePrecisionDivergenceCalculation</code>; journal p. 133</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>A separate reliability bridge states that a reliable point prediction from the finite specification would exclude such separated continuations. Lean then checks the contradiction while retaining deterministic evolution.</p>
+
+        <div class="equation conclusion" id="eq-unique-unpredictable">
+          deterministic finite flow
+          + finite-resolution-compatible initial states
+          + later separation beyond target resolution
+          <br>
+          ⇒ the selected distant point prediction is not reliable,
+          <br>
+          while exact forward evolution remains unique.
+          <span class="condition"><code>finite_deterministic_flow_realizes_unique_but_unpredictable_evolution</code></span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="logic-note"><h3>Determinism is not a synonym for predictability</h3><p><code>FiniteModelDeterminismRealization</code> explicitly turns the paper-local determinism predicate into uniqueness of the trajectory relation. <code>PointPredictionReliabilityBridge</code> separately interprets finite-resolution divergence as forecast failure. Neither meaning is hidden in the other word.</p></div>
+      </section>
+
+      <section id="numerical-method">
+        <div class="section-head"><span class="section-number">04</span><h2>A bounded finite-memory computation must recur, even if the represented flow does not</h2></div>
+        <p class="lead">The selected numerical run has finite state memory, uses a deterministic forward update, and adopts a sufficiently small time step in the numerical regime. A dissipative-step calculation bounds the run. Finitely many machine states plus deterministic updating then force eventual repetition.</p>
+
+        <div class="equation conclusion" id="eq-digital-recurrence">
+          finite digital memory
+          + deterministic update
+          + bounded numerical run
+          <br>
+          ⇒ the computed sequence is eventually periodic.
+          <span class="condition"><code>FiniteMemoryRecurrenceCalculation</code>; journal p. 134</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>The route also records a scheme-specific negative result: the centered-difference scheme does not determine a unique future in the selected setup. The forward scheme and the centered scheme must not be treated as logically interchangeable.</p>
+
+        <div class="equation" id="eq-method-scope">
+          bounded selected run and eventual digital periodicity,
+          <br>
+          but no unique continuation from the centered-difference scheme.
+          <span class="condition"><code>finite_numerical_method_has_recurrence_bound_and_scheme_scope</code></span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>Eventual periodicity here is a finite-state fact about the stored numerical sequence. The source claim explicitly refuses to infer periodicity of the represented continuum flow.</p>
+      </section>
+
+      <section id="three-mode">
+        <div class="section-head"><span class="section-number">05</span><h2>The convection equations are reduced to three modes under a severe, near-onset truncation</h2></div>
+        <p class="lead">Saltzman's two-dimensional convection equations are truncated to three specific Fourier amplitudes, not three unspecified variables. The formalization retains the dimensional vorticity and temperature equations, identifies the selected reduced-state amplitudes, and keeps the original Rayleigh controls and dimensionless rescaling.</p>
+
+        <div class="equation" id="eq-convection-source">
+          d_t laplacian(psi) = -J(psi, laplacian(psi))
+          + nu laplacian^2(psi) + g alpha d_x(theta),
+          <br>
+          d_t(theta) = -J(psi, theta) + (Delta T/H) d_x(psi)
+          + kappa laplacian(theta),
+          <br>
+          Ra = g alpha H^3 Delta T/(nu kappa),
+          &nbsp; Rc = pi^4(1+a^2)^3/a^2.
+          <span class="condition"><code>EquationsAndFourierTruncationAt</code>; equations (17)-(18) and (21)-(22), journal p. 134</span>
+          <span class="eqno">(7a)</span>
+        </div>
+
+        <p>The stream function retains its <code>X sin(pi a x/H) sin(pi z/H)</code> mode. Temperature retains both the <code>Y cos(pi a x/H) sin(pi z/H)</code> current-difference mode and the distinct <code>-Z sin(2 pi z/H)</code> vertical-profile distortion, together with their original normalization factors. Omitting the second temperature mode fails a checked physical countermodel. At the selected geometry <code>a^2=1/2</code>, Lean derives <code>Rc=27 pi^4/4</code>.</p>
+
+        <div class="equation" id="eq-three-mode">
+          X′ = −σX + σY,
+          <br>
+          Y′ = −XZ + rX − Y,
+          <br>
+          Z′ = XY − bZ, &nbsp; b = 4/(1+a²).
+          <span class="condition"><code>ThreeModeEquationsAt</code> · <code>three_mode_reduction_retains_equations_twenty_five_to_twenty_seven</code>; equations (25)–(27), journal p. 135</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="equation" id="eq-convection-jacobian">
+          J = [(-sigma, sigma, 0); (r-Z, -1, -X); (Y, X, -b)],
+          &nbsp; div = -(sigma+b+1),
+          <br>
+          r_onset = 1,
+          &nbsp; (X,Y,Z) = (+/-sqrt(b(r-1)), +/-sqrt(b(r-1)), r-1),
+          <br>
+          r_instability = sigma(sigma+b+3)/(sigma-b-1),
+          &nbsp; sigma &gt; b+1.
+          <span class="condition"><code>LinearizedSteadyDynamicsAt</code>; equations (29)-(34), journal pp. 135-136</span>
+          <span class="eqno">(7b)</span>
+        </div>
+
+        <p>Both the no-convection and steady-convection characteristic polynomials are encoded. At <code>sigma=10</code> and <code>b=8/3</code>, the instability threshold is exactly <code>470/19</code>, below the selected <code>r=28</code>; the two nonzero equilibria are <code>(+/-6 sqrt(2), +/-6 sqrt(2), 27)</code>. The exact phase-volume law gives <code>V(t+7/10)=exp(-287/30)V(t)</code>. Lean proves this volume contraction, but a checked witness simultaneously has growing trajectory separation: volume loss does not mean convergence to a point.</p>
+
+        <p>The scope bridge says that the model physically represents convection near onset, while fidelity to the original hydrodynamics in the strong-convection regime is not established.</p>
+
+        <div class="equation conclusion" id="eq-reduction-scope">
+          three modes + retained convection meaning
+          + dissipation + bounded phase region
+          + phase-volume contraction + three steady states,
+          <br>
+          with near-onset physical representation,
+          but without established strong-convection fidelity.
+          <span class="condition"><code>severe_truncation_yields_bounded_three_mode_model_with_limited_scope</code>; journal pp. 135–136</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>The countermodels <code>a_three_mode_truncation_does_not_establish_strong_convection_fidelity</code> and <code>equations_twenty_five_to_twenty_seven_do_not_supply_strong_convection_fidelity</code> fix this boundary in the formal development. The value-level witness keeps the p. 136 parameters and initial state, satisfies all three ODEs, and retains three modes with a required fourth mode and nonzero omitted amplitude; strong-convection fidelity is therefore still false.</p>
+      </section>
+
+      <section id="evidence">
+        <div class="section-head"><span class="section-number">06</span><h2>The selected run reveals an expanding return relation, classified as evidence rather than proof</h2></div>
+        <p class="lead">The numerical evidence route chooses σ = 10, r = 28, a² = 1/2, b = 8/3, time step 0.01, and a model-member initial state (0, 1, 0). <code>NumericalValueSetup</code> stores these as real-valued equalities; they and the calculated trajectory form the setup, not conclusions of the earlier truncation route.</p>
+
+        <div class="equation" id="eq-selected-run">
+          (σ, r, a², b) = (10, 28, 1/2, 8/3),
+          &nbsp; step = 0.01,
+          &nbsp; (X₀, Y₀, Z₀) = (0, 1, 0).
+          <span class="condition"><code>NumericalValueSetup</code> · <code>numerical_evidence_setup_retains_original_parameter_values</code>; journal p. 136</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>The finite calculation observes irregular transitions, calculates successive maxima and an empirical return relation, and finds the selected trajectories unstable. The exactly analyzable equation-(35) map is an explicitly idealized surrogate for that finite evidence, not an identification with the empirical flow.</p>
+
+        <div class="equation" id="eq-idealized-partial-map">
+          F(M) = 2M for 0 &lt;= M &lt; 1/2,
+          &nbsp; F(1/2) is undefined,
+          <br>
+          F(M) = 2-2M for 1/2 &lt; M &lt;= 1,
+          &nbsp; slopes = +2 and -2.
+          <span class="condition"><code>printedTentMap</code> · <code>EquationThirtyFiveIdealizationAt</code>; equation (35), journal p. 139</span>
+          <span class="eqno">(9a)</span>
+        </div>
+
+        <p>Lean checks the fixed point <code>2/3</code>, the cycle <code>2/5 -&gt; 4/5 -&gt; 2/5</code>, both printed length-three cycles <code>2/7 -&gt; 4/7 -&gt; 6/7 -&gt; 2/7</code> and <code>2/9 -&gt; 4/9 -&gt; 8/9 -&gt; 2/9</code>, and the terminating sequence <code>1/4 -&gt; 1/2 -&gt; undefined</code>. The distinct values <code>1/3</code> and <code>2/3</code> both map to <code>2/3</code>. Checked countermodels reject an invented midpoint continuation, injectivity, and an incorrect reflected branch even when the left branch is correct.</p>
+
+        <div class="equation conclusion" id="eq-qualified-evidence">
+          irregular transitions
+          + calculated return map
+          + expanding return relation
+          + unstable selected trajectories
+          <br>
+          ⇒ strong support for nonperiodic flow,
+          but not a mathematical proof of nonperiodicity.
+          <span class="condition"><code>finite_return_map_calculation_supports_but_does_not_prove_nonperiodic_flow</code>; journal pp. 138–140</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <p><code>finite_numerical_evidence_does_not_prove_continuum_nonperiodicity</code> is the corresponding formal countermodel: it keeps 6000 integration steps, multiple return maxima, and return-slope magnitude greater than one while a periodic continuum continuation remains possible. The stronger <code>exact_surrogate_and_finite_evidence_do_not_prove_flow_nonperiodicity</code> preserves that failure even after adding the exact idealized return map. The source-map theorem <code>numerical_evidence_is_not_classified_as_mathematical_proof</code> verifies that the route retains its interpretive status.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Scoped computational-evidence theorem</span><span class="status interpretation">support + explicit nonproof</span></div><p>The executed finite return-map run, its selected segment check, and the supporting result realize computational evidence for the reduced numerical model, while mathematical certification is false.</p><span class="source-anchor"><code>finite_return_map_realizes_scoped_computational_evidence_without_proof</code> · journal pp. 138–140</span></div>
+      </section>
+
+      <section id="atmosphere">
+        <div class="section-head"><span class="section-number">07</span><h2>The atmospheric conclusion is an implication whose applicability and timescale remain open</h2></div>
+        <p class="lead">The atmospheric route is not downstream of the reduced-model route in the formal graph. It states a conditional: if the atmosphere admits the required finite-dimensional deterministic nonperiodic description and observational error is inevitable, then the selected sufficiently distant point forecast is unreliable.</p>
+
+        <div class="equation" id="eq-atmospheric-conditional">
+          finite-dimensional atmospheric description
+          + deterministic description
+          + established nonperiodicity
+          + inevitable observational error
+          <br>
+          ⇒ no reliable selected distant point forecast.
+          <span class="condition"><code>AtmosphericApplicationConditional</code>; journal p. 140</span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <p>The paper-local qualifications simultaneously state that atmospheric finite dimensionality, determinism, and nonperiodicity have not been established, that no analogue recurrence has been established, and that no forecast horizon has been identified. The source map describes the possible timescale as ranging from days to centuries.</p>
+
+        <div class="equation conclusion" id="eq-atmospheric-scope">
+          conditional forecast obstruction retained,
+          <br>
+          atmospheric applicability unsettled,
+          &nbsp; analogue recurrence unsettled,
+          &nbsp; exact horizon unidentified.
+          <span class="condition"><code>atmospheric_forecast_limit_is_conditional_and_horizon_remains_open</code>; journal p. 141; declared main conclusion</span>
+          <span class="eqno">(12)</span>
+        </div>
+
+        <p>The countermodels <code>finite_model_instability_does_not_establish_atmospheric_applicability</code> and <code>instability_does_not_identify_an_exact_forecast_horizon</code> keep positive initial resolution and larger final separation while atmospheric validation is absent, the transfer residual is nonzero, and the horizon interval is nondegenerate. They block the two most tempting upgrades. <code>atmospheric_unknowns_are_explicit_open_obligations</code> confirms their status in the source graph.</p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">08</span><h2>The paper realizes both trajectory predictability and scoped computational evidence</h2></div>
+        <p class="lead">Only the nearby-state divergence route enters the reusable framework. The adapter preserves the selected finite hydrodynamic system, reference and comparison states, time, input and prediction resolutions, regime validity, deterministic classification, trajectory relation, later separation, and reliability predicate. <code>finite_model_setup_and_determinism_realize_shared_selected_setup</code> combines the observationally indistinguishable-state setup with the explicit forward-uniqueness realization before any divergence output is used. The paper constructs the output-led endpoint directly from the later separated trajectories, unique reference evolution, and point-prediction failure.</p>
+
+        <div class="equation" id="eq-shared-predictability">
+          nearby admissible initial states
+          + deterministic classification realized as trajectory uniqueness
+          + later separation beyond prediction resolution
+          + reliability-exclusion bridge
+          <br>
+          ⇒ an established finite-precision predictability limit.
+          <span class="condition">shared <code>FinitePrecisionTrajectoryPredictability</code> route</span>
+          <span class="eqno">(13)</span>
+        </div>
+
+        <p>The selected model is grounded in the theory of finite deterministic hydrodynamics and the world of the selected finite-flow model only from the complete nearby-state setup and explicit trajectory-uniqueness realization. Grounding consumes no separated final states or prediction-failure output. Lorenz's paper-local finite-precision setup is exactly the shared nearby-state setup, so the divergence and reliability adapters consume it directly. The later calculation yields the direct output-led endpoint, after which every shared claim transfers to theory and world semantics.</p>
+
+        <div class="logic-note"><h3>Where reuse stops</h3><p>Central and noncentral stability, digital finite-memory recurrence, the three-mode truncation, return-map evidence, and atmospheric interpretation are not folded into the shared finite-precision framework. They remain paper-local routes. The source-sensitive adapter retains <code>centralNonperiodicInstabilityAndFiniteResolutionDivergence</code>: the central instability theorem and an explicit finite-witness bridge produce the selected divergence calculation without identifying an exact atmospheric forecast horizon.</p></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-central" data-concept-definition><h3>Central trajectory</h3><p>A trajectory treated as its own limiting trajectory; nonperiodicity then excludes its stability through the quasi-periodicity calculation.</p><span class="source-anchor"><code>CentralNonperiodicSetup</code></span></article>
+          <article class="concept-entry" id="concept-noncentral" data-concept-definition><h3>Noncentral nonuniform instability</h3><p>A noncentral nonperiodic trajectory for which uniform stability would supply a forbidden stable limit.</p><span class="source-anchor"><code>NoncentralNonperiodicSetup</code></span></article>
+          <article class="concept-entry" id="concept-quasiperiodic" data-concept-definition><h3>Stable-limit quasi-periodicity</h3><p>The paper calculation turning convergence to a stable limiting trajectory into quasi-periodicity of the original trajectory.</p><span class="source-anchor"><code>StableLimitQuasiPeriodicityCalculation</code></span></article>
+          <article class="concept-entry" id="concept-finite-precision" data-concept-definition><h3>Finite-precision divergence</h3><p>Input-compatible initial states whose selected future states separate beyond the target prediction resolution.</p><span class="source-anchor"><code>FinitePrecisionDivergenceCalculation</code></span></article>
+          <article class="concept-entry" id="concept-unique" data-concept-definition><h3>Unique but unpredictable evolution</h3><p>Unique exact forward evolution paired with failure of the selected finite-resolution point prediction.</p><span class="source-anchor"><code>UniqueButUnpredictableAt</code></span></article>
+          <article class="concept-entry" id="concept-digital" data-concept-definition><h3>Finite-memory numerical recurrence</h3><p>Eventual periodicity of a bounded deterministic digital sequence with finitely many stored states.</p><span class="source-anchor"><code>FiniteMemoryRecurrenceCalculation</code></span></article>
+          <article class="concept-entry" id="concept-reduction" data-concept-definition><h3>Severe three-mode truncation</h3><p>The controlled reduction to three convection amplitudes, physically meaningful near onset but unvalidated for strong convection.</p><span class="source-anchor"><code>ThreeModeReductionCalculation</code></span></article>
+          <article class="concept-entry" id="concept-return" data-concept-definition><h3>Expanding return-map evidence</h3><p>The finite numerical calculation of irregular transitions, successive maxima, and an expanding two-branch return relation.</p><span class="source-anchor"><code>ReturnMapEvidenceCalculation</code></span></article>
+          <article class="concept-entry" id="concept-atmosphere" data-concept-definition><h3>Conditional atmospheric extrapolation</h3><p>A forecast obstruction conditional on unresolved atmospheric description premises and carrying no identified exact horizon.</p><span class="source-anchor"><code>AtmosphericApplicationConditional</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared finite-precision trajectory model</h3><p>The reusable setup, divergence, reliability, grounding, and theory/world transfer semantics realized by the finite flow.</p><span class="source-anchor"><code>selectedFinitePrecisionTrajectoryModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, claim ledger, blocked shortcuts, and provenance</h2></div>
+        <p>The source map declares seven independent routes, twenty-three claims, and twenty-three sourced steps. Coverage interprets every claim, certifies every route, and proves exhaustive semantic realization. The qualified atmospheric forecast statement is the declared main conclusion.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Central nonperiodic instability</td><td>—</td><td>Selected central trajectory is unstable</td><td><span class="status paper-derivation">stable-limit exclusion</span></td></tr>
+          <tr><td>Noncentral nonuniform instability</td><td>—</td><td>Selected noncentral trajectory is not uniformly stable</td><td><span class="status paper-derivation">uniform-stability exclusion</span></td></tr>
+          <tr><td>Finite-precision prediction</td><td>—</td><td>Established finite-precision predictability limit</td><td><span class="status interpretation">deterministic divergence plus bridge</span></td></tr>
+          <tr><td>Finite numerical method</td><td>—</td><td>Bounded eventually periodic run and scheme limitation</td><td><span class="status paper-derivation">finite-memory computation</span></td></tr>
+          <tr><td>Three-mode convection reduction</td><td>—</td><td>Bounded volume-contracting near-onset model with limited scope</td><td><span class="status approximation">controlled severe truncation</span></td></tr>
+          <tr><td>Qualified numerical evidence</td><td>—</td><td>Support for, but no proof of, nonperiodic flow</td><td><span class="status interpretation">finite evidential route</span></td></tr>
+          <tr><td>Atmospheric forecast scope</td><td>—</td><td>Conditional implication plus open qualifications</td><td><span class="status open">declared main route</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Central route · <code>central_nonperiodic_instability_route_is_semantically_realized</code></summary><div>Certifies centrality, nonperiodicity, the own-limit bridge, stable-limit calculation, and quasi-periodicity exclusion.</div></details>
+        <details><summary>Noncentral route · <code>noncentral_nonuniform_instability_route_is_semantically_realized</code></summary><div>Certifies the noncentral setup and the stable limiting trajectory supplied under assumed uniform stability.</div></details>
+        <details><summary>Prediction route · <code>finite_precision_prediction_route_is_semantically_realized</code></summary><div>Certifies finite-resolution-compatible initial states, realization of trajectory uniqueness, their later separation, the reliability bridge, and the shared predictability limit.</div></details>
+        <details><summary>Numerical-method route · <code>finite_numerical_method_route_is_semantically_realized</code></summary><div>Certifies boundedness, finite-memory recurrence, and failure of centered differences to determine a unique future.</div></details>
+        <details><summary>Reduction route · <code>three_mode_convection_reduction_route_is_semantically_realized</code></summary><div>Certifies every three-mode dynamical property and both sides of the near-onset/strong-convection scope distinction.</div></details>
+        <details><summary>Evidence route · <code>qualified_numerical_evidence_route_is_semantically_realized</code></summary><div>Certifies all five positive observations together with the explicit absence of mathematical proof.</div></details>
+        <details><summary>Atmospheric route · <code>atmospheric_forecast_scope_route_is_semantically_realized</code></summary><div>Certifies the conditional implication and all five unresolved atmospheric propositions without importing any finite-model certificate.</div></details>
+
+        <h3>All twenty-three source-mapped claims</h3>
+        <table><thead><tr><th>Claims</th><th>Source anchor</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Central setup; stable-limit calculations; central instability</td><td>journal pp. 132–133</td><td>Paper derivation</td></tr>
+          <tr><td>Noncentral setup; uniform-stability limit calculation; nonuniform instability</td><td>journal p. 133</td><td>Paper derivation</td></tr>
+          <tr><td>Finite-precision setup; trajectory-determinism realization; divergence calculation; reliability bridge; prediction limit</td><td>journal pp. 132–133</td><td>Physical setup, imported uniqueness realization, calculation, interpretive bridge, checked composition</td></tr>
+          <tr><td>Numerical-method setup; recurrence/boundedness/scheme calculations; method result</td><td>journal p. 134</td><td>Paper derivation</td></tr>
+          <tr><td>Reduction setup; three-mode calculation; limited-scope result</td><td>journal pp. 135–136</td><td>Controlled approximation and paper calculation</td></tr>
+          <tr><td>Evidence setup; return-map calculation; qualified evidence result</td><td>journal pp. 136–140</td><td>Paper calculation and interpretive inference</td></tr>
+          <tr><td>Atmospheric conditional; open qualifications; qualified result</td><td>journal pp. 140–141</td><td>Interpretive inference and open obligation</td></tr>
+        </tbody></table>
+
+        <h3>Five formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Finite numerical evidence</td><td>Mathematical proof of continuum nonperiodicity</td><td><code>finite_numerical_evidence_does_not_prove_continuum_nonperiodicity</code></td></tr>
+          <tr><td>Three-mode truncation</td><td>Fidelity in strong convection</td><td><code>a_three_mode_truncation_does_not_establish_strong_convection_fidelity</code></td></tr>
+          <tr><td>Value-level satisfaction of equations (25)-(27)</td><td>Fidelity in strong convection</td><td><code>equations_twenty_five_to_twenty_seven_do_not_supply_strong_convection_fidelity</code></td></tr>
+          <tr><td>Finite-model instability</td><td>Atmospheric applicability</td><td><code>finite_model_instability_does_not_establish_atmospheric_applicability</code></td></tr>
+          <tr><td>Instability</td><td>An exact forecast horizon</td><td><code>instability_does_not_identify_an_exact_forecast_horizon</code></td></tr>
+        </tbody></table>
+
+        <h3>Epistemic-status audits</h3><p><code>numerical_evidence_is_not_classified_as_mathematical_proof</code> preserves the interpretive status of the finite return-map result. <code>atmospheric_unknowns_are_explicit_open_obligations</code> preserves the unresolved status of the atmospheric applicability and horizon claims.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify the source graph. <code>every_source_claim_has_semantics</code> covers all twenty-three claims, and <code>route_semantic_realization_is_exhaustive</code> covers all seven independent routes. The finite-precision route separately realizes, grounds, and transfers every selected claim in the shared trajectory-predictability model.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>E. N. Lorenz, <em>Deterministic Nonperiodic Flow</em>, <em>Journal of the Atmospheric Sciences</em> 20 (1963) 130–141.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (53)</h3>
+            <p class="identifier-run"><code>source_linearization_and_volume_law_imply_phase_volume_contraction</code><span aria-hidden="true"> · </span><code>selected_parameter_values_derive_steady_convection_instability_threshold</code><span aria-hidden="true"> · </span><code>selected_geometry_derives_original_critical_rayleigh_number</code><span aria-hidden="true"> · </span><code>central_nonperiodic_trajectory_is_unstable</code><span aria-hidden="true"> · </span><code>noncentral_nonperiodic_trajectory_is_not_uniformly_stable</code><span aria-hidden="true"> · </span><code>finite_precision_divergence_limits_point_prediction</code><span aria-hidden="true"> · </span><code>finite_deterministic_flow_realizes_unique_but_unpredictable_evolution</code><span aria-hidden="true"> · </span><code>finite_numerical_method_has_recurrence_bound_and_scheme_scope</code><span aria-hidden="true"> · </span><code>severe_truncation_yields_bounded_three_mode_model_with_limited_scope</code><span aria-hidden="true"> · </span><code>three_mode_reduction_retains_equations_twenty_five_to_twenty_seven</code><span aria-hidden="true"> · </span><code>three_mode_reduction_retains_original_convection_and_stability_equations</code><span aria-hidden="true"> · </span><code>numerical_evidence_setup_retains_original_parameter_values</code><span aria-hidden="true"> · </span><code>finite_return_map_calculation_supports_but_does_not_prove_nonperiodic_flow</code><span aria-hidden="true"> · </span><code>qualified_evidence_retains_partial_idealized_map_and_instability_threshold</code><span aria-hidden="true"> · </span><code>finite_return_map_realizes_scoped_computational_evidence_without_proof</code><span aria-hidden="true"> · </span><code>atmospheric_forecast_limit_is_conditional_and_horizon_remains_open</code><span aria-hidden="true"> · </span><code>selected_finite_precision_trajectory_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>finite_model_determinism_realizes_shared_trajectory_determinism</code><span aria-hidden="true"> · </span><code>finite_model_setup_realizes_shared_nearby_initial_setup</code><span aria-hidden="true"> · </span><code>finite_model_setup_and_determinism_realize_shared_selected_setup</code><span aria-hidden="true"> · </span><code>divergence_calculation_realizes_shared_divergence_calculation</code><span aria-hidden="true"> · </span><code>point_prediction_bridge_realizes_shared_reliability_exclusion</code><span aria-hidden="true"> · </span><code>paper_inputs_make_shared_predictability_route_applicable</code><span aria-hidden="true"> · </span><code>lorenz_finite_model_realizes_structural_prediction_failure_explanation</code><span aria-hidden="true"> · </span><code>lorenz_central_instability_realizes_source_structural_prediction_failure</code><span aria-hidden="true"> · </span><code>lorenz_finite_model_realizes_shared_predictability_limit</code><span aria-hidden="true"> · </span><code>lorenz_finite_model_exhibits_nonvacuous_shared_predictability_limit</code><span aria-hidden="true"> · </span><code>trajectory_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>lorenz_finite_model_establishes_grounded_predictability_limit</code><span aria-hidden="true"> · </span><code>grounded_lorenz_predictability_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>source_convection_witness_realizes_original_pdes_and_fourier_modes</code><span aria-hidden="true"> · </span><code>omitting_vertical_temperature_mode_violates_source_fourier_truncation</code><span aria-hidden="true"> · </span><code>incorrect_buoyancy_balance_violates_original_convection_equation</code><span aria-hidden="true"> · </span><code>incorrect_critical_rayleigh_value_violates_original_onset_formula</code><span aria-hidden="true"> · </span><code>source_linearization_witness_realizes_jacobian_equilibria_and_threshold</code><span aria-hidden="true"> · </span><code>selected_phase_volume_contracts_while_trajectory_separation_grows</code><span aria-hidden="true"> · </span><code>original_jacobian_trace_requires_the_temperature_decay_channel</code><span aria-hidden="true"> · </span><code>conduction_onset_does_not_imply_convective_steady_state_instability</code><span aria-hidden="true"> · </span><code>idealized_return_map_witness_realizes_exact_partial_source_map</code><span aria-hidden="true"> · </span><code>idealized_return_map_retains_all_printed_periodic_cycles</code><span aria-hidden="true"> · </span><code>idealized_return_map_keeps_midpoint_and_domain_boundary_partial</code><span aria-hidden="true"> · </span><code>exact_source_return_map_does_not_supply_a_midpoint_continuation</code><span aria-hidden="true"> · </span><code>idealized_return_map_has_two_distinct_preimages_on_opposite_branches</code><span aria-hidden="true"> · </span><code>exact_source_return_map_is_not_injective_on_defined_values</code><span aria-hidden="true"> · </span><code>correct_left_return_branch_does_not_determine_the_reflected_branch</code><span aria-hidden="true"> · </span><code>finite_numerical_evidence_does_not_prove_continuum_nonperiodicity</code><span aria-hidden="true"> · </span><code>exact_surrogate_and_finite_evidence_do_not_prove_flow_nonperiodicity</code><span aria-hidden="true"> · </span><code>lorenz_realizes_shared_deterministic_point_and_open_ensemble_boundary</code><span aria-hidden="true"> · </span><code>a_three_mode_truncation_does_not_establish_strong_convection_fidelity</code><span aria-hidden="true"> · </span><code>equations_twenty_five_to_twenty_seven_do_not_supply_strong_convection_fidelity</code><span aria-hidden="true"> · </span><code>three_mode_equations_do_not_supply_original_convection_equations</code><span aria-hidden="true"> · </span><code>finite_model_instability_does_not_establish_atmospheric_applicability</code><span aria-hidden="true"> · </span><code>instability_does_not_identify_an_exact_forecast_horizon</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (11)</h3>
+            <p class="identifier-run"><code>reduction_result_atom_exposes_original_convection_and_linearization</code><span aria-hidden="true"> · </span><code>evidence_result_atom_exposes_partial_map_threshold_and_open_proof</code><span aria-hidden="true"> · </span><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>central_nonperiodic_instability_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>noncentral_nonuniform_instability_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>finite_precision_prediction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>finite_numerical_method_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>three_mode_convection_reduction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>qualified_numerical_evidence_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>atmospheric_forecast_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (9)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>routes_have_exact_dependency_closure</code><span aria-hidden="true"> · </span><code>local_inputs_and_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>numerical_evidence_is_not_classified_as_mathematical_proof</code><span aria-hidden="true"> · </span><code>atmospheric_unknowns_are_explicit_open_obligations</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (23)</h3>
+            <p class="identifier-run"><code>centralNonperiodicSetup</code><span aria-hidden="true"> · </span><code>centralStabilityCalculations</code><span aria-hidden="true"> · </span><code>centralTrajectoryUnstable</code><span aria-hidden="true"> · </span><code>noncentralNonperiodicSetup</code><span aria-hidden="true"> · </span><code>noncentralLimitCalculation</code><span aria-hidden="true"> · </span><code>noncentralTrajectoryNotUniformlyStable</code><span aria-hidden="true"> · </span><code>finitePrecisionSetup</code><span aria-hidden="true"> · </span><code>trajectoryDeterminismRealization</code><span aria-hidden="true"> · </span><code>finitePrecisionDivergenceCalculation</code><span aria-hidden="true"> · </span><code>pointPredictionReliabilityBridge</code><span aria-hidden="true"> · </span><code>sharedFinitePrecisionPredictabilityLimit</code><span aria-hidden="true"> · </span><code>numericalMethodSetup</code><span aria-hidden="true"> · </span><code>numericalMethodCalculations</code><span aria-hidden="true"> · </span><code>numericalMethodScope</code><span aria-hidden="true"> · </span><code>threeModeReductionSetup</code><span aria-hidden="true"> · </span><code>threeModeReductionCalculation</code><span aria-hidden="true"> · </span><code>boundedThreeModeModelWithLimitedScope</code><span aria-hidden="true"> · </span><code>numericalEvidenceSetup</code><span aria-hidden="true"> · </span><code>returnMapEvidenceCalculation</code><span aria-hidden="true"> · </span><code>qualifiedNonperiodicEvidence</code><span aria-hidden="true"> · </span><code>atmosphericApplicationConditional</code><span aria-hidden="true"> · </span><code>atmosphericScopeQualifications</code><span aria-hidden="true"> · </span><code>qualifiedAtmosphericForecastConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (23)</h3>
+            <p class="identifier-run"><code>centralSetup</code><span aria-hidden="true"> · </span><code>centralCalculations</code><span aria-hidden="true"> · </span><code>centralInstability</code><span aria-hidden="true"> · </span><code>noncentralSetup</code><span aria-hidden="true"> · </span><code>noncentralCalculation</code><span aria-hidden="true"> · </span><code>noncentralInstability</code><span aria-hidden="true"> · </span><code>predictionSetup</code><span aria-hidden="true"> · </span><code>trajectoryDeterminism</code><span aria-hidden="true"> · </span><code>divergenceCalculation</code><span aria-hidden="true"> · </span><code>predictionBridge</code><span aria-hidden="true"> · </span><code>predictionLimit</code><span aria-hidden="true"> · </span><code>methodSetup</code><span aria-hidden="true"> · </span><code>methodCalculations</code><span aria-hidden="true"> · </span><code>methodResult</code><span aria-hidden="true"> · </span><code>reductionSetup</code><span aria-hidden="true"> · </span><code>reductionCalculation</code><span aria-hidden="true"> · </span><code>reductionResult</code><span aria-hidden="true"> · </span><code>evidenceSetup</code><span aria-hidden="true"> · </span><code>evidenceCalculation</code><span aria-hidden="true"> · </span><code>evidenceResult</code><span aria-hidden="true"> · </span><code>atmosphereConditional</code><span aria-hidden="true"> · </span><code>atmosphereQualifications</code><span aria-hidden="true"> · </span><code>atmosphereResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (23)</h3>
+            <p class="identifier-run"><code>stateCentralSetup</code><span aria-hidden="true"> · </span><code>supplyCentralCalculations</code><span aria-hidden="true"> · </span><code>deriveCentralInstability</code><span aria-hidden="true"> · </span><code>stateNoncentralSetup</code><span aria-hidden="true"> · </span><code>supplyNoncentralCalculation</code><span aria-hidden="true"> · </span><code>deriveNoncentralInstability</code><span aria-hidden="true"> · </span><code>statePredictionSetup</code><span aria-hidden="true"> · </span><code>supplyTrajectoryDeterminism</code><span aria-hidden="true"> · </span><code>supplyDivergenceCalculation</code><span aria-hidden="true"> · </span><code>supplyPredictionBridge</code><span aria-hidden="true"> · </span><code>derivePredictionLimit</code><span aria-hidden="true"> · </span><code>stateMethodSetup</code><span aria-hidden="true"> · </span><code>supplyMethodCalculations</code><span aria-hidden="true"> · </span><code>deriveMethodResult</code><span aria-hidden="true"> · </span><code>stateReductionSetup</code><span aria-hidden="true"> · </span><code>supplyReductionCalculation</code><span aria-hidden="true"> · </span><code>deriveReductionResult</code><span aria-hidden="true"> · </span><code>stateEvidenceSetup</code><span aria-hidden="true"> · </span><code>supplyEvidenceCalculation</code><span aria-hidden="true"> · </span><code>deriveEvidenceResult</code><span aria-hidden="true"> · </span><code>stateAtmosphericConditional</code><span aria-hidden="true"> · </span><code>stateAtmosphericQualifications</code><span aria-hidden="true"> · </span><code>deriveAtmosphericResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (7)</h3>
+            <p class="identifier-run"><code>centralNonperiodicInstability</code><span aria-hidden="true"> · </span><code>noncentralNonuniformInstability</code><span aria-hidden="true"> · </span><code>finitePrecisionPrediction</code><span aria-hidden="true"> · </span><code>finiteNumericalMethod</code><span aria-hidden="true"> · </span><code>threeModeConvectionReduction</code><span aria-hidden="true"> · </span><code>qualifiedNumericalEvidence</code><span aria-hidden="true"> · </span><code>atmosphericForecastScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (7)</h3>
+            <p class="identifier-run"><code>stableLimitExclusion</code><span aria-hidden="true"> · </span><code>uniformStabilityExclusion</code><span aria-hidden="true"> · </span><code>deterministicFiniteResolutionDivergence</code><span aria-hidden="true"> · </span><code>boundedFiniteMemoryComputation</code><span aria-hidden="true"> · </span><code>severeHydrodynamicTruncation</code><span aria-hidden="true"> · </span><code>expandingReturnMapEvidence</code><span aria-hidden="true"> · </span><code>conditionalAtmosphericExtrapolation</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="centralNonperiodicInstability">
+        <h3 data-route-field="identifier"><code>centralNonperiodicInstability</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>stableLimitExclusion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCentralSetup</code>, <code>supplyCentralCalculations</code>, <code>deriveCentralInstability</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>centralInstability</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="noncentralNonuniformInstability">
+        <h3 data-route-field="identifier"><code>noncentralNonuniformInstability</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>uniformStabilityExclusion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateNoncentralSetup</code>, <code>supplyNoncentralCalculation</code>, <code>deriveNoncentralInstability</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>noncentralInstability</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="finitePrecisionPrediction">
+        <h3 data-route-field="identifier"><code>finitePrecisionPrediction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>deterministicFiniteResolutionDivergence</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePredictionSetup</code>, <code>supplyTrajectoryDeterminism</code>, <code>supplyDivergenceCalculation</code>, <code>supplyPredictionBridge</code>, <code>derivePredictionLimit</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>predictionLimit</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="finiteNumericalMethod">
+        <h3 data-route-field="identifier"><code>finiteNumericalMethod</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>boundedFiniteMemoryComputation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMethodSetup</code>, <code>supplyMethodCalculations</code>, <code>deriveMethodResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>methodResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="threeModeConvectionReduction">
+        <h3 data-route-field="identifier"><code>threeModeConvectionReduction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>severeHydrodynamicTruncation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateReductionSetup</code>, <code>supplyReductionCalculation</code>, <code>deriveReductionResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>reductionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="qualifiedNumericalEvidence">
+        <h3 data-route-field="identifier"><code>qualifiedNumericalEvidence</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>expandingReturnMapEvidence</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateEvidenceSetup</code>, <code>supplyEvidenceCalculation</code>, <code>deriveEvidenceResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>evidenceResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="atmosphericForecastScope">
+        <h3 data-route-field="identifier"><code>atmosphericForecastScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conditionalAtmosphericExtrapolation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateAtmosphericConditional</code>, <code>stateAtmosphericQualifications</code>, <code>deriveAtmosphericResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>atmosphereResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving seven independent routes, twenty-three claims, equations (17)-(18), (21)-(35), and (37), the dimensional convection and Fourier reductions, both characteristic polynomials, distinct onset and instability thresholds, exact volume contraction versus trajectory separation, the partial idealized return map and all printed periodic cycles, the p. 136 numerical values, digital recurrence versus continuum behavior, near-onset truncation scope, evidence-versus-proof status, conditional atmospheric extrapolation, five open atmospheric qualifications, one grounded shared trajectory model, eighteen independent fidelity boundaries, and two status audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/Lorenz1963.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/Lorenz1963/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/Lorenz1963/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-central","label":"Phase space: central trajectory","terms":["central trajectory","central nonperiodic trajectory","own limiting trajectory"]},
+      {"target":"concept-noncentral","label":"Phase space: noncentral trajectory","terms":["noncentral nonuniform instability","noncentral trajectory","not uniformly stable","uniform stability"]},
+      {"target":"concept-quasiperiodic","label":"Logic: stable limit and quasi-periodicity","terms":["stable-limit quasi-periodicity","stable limiting trajectory","quasi-periodicity","quasi-periodic"]},
+      {"target":"concept-finite-precision","label":"Prediction: finite-resolution divergence","terms":["finite-precision divergence","finite-resolution separation","input resolution","prediction resolution","observationally indistinguishable"]},
+      {"target":"concept-unique","label":"Dynamics: unique yet unpredictable","terms":["unique but unpredictable evolution","determinism is not a synonym for predictability","unique future","exact forward evolution"]},
+      {"target":"concept-digital","label":"Numerics: finite-memory recurrence","terms":["finite-memory numerical recurrence","finite memory","eventual digital periodicity","digital sequence","computed sequence"]},
+      {"target":"concept-reduction","label":"Model: severe three-mode truncation","terms":["severe three-mode truncation","three-mode reduction","three-mode model","near-onset","strong-convection fidelity"]},
+      {"target":"concept-return","label":"Evidence: expanding return map","terms":["expanding return-map evidence","expanding return relation","return-map calculation","irregular transitions"]},
+      {"target":"concept-atmosphere","label":"Scope: conditional atmosphere","terms":["conditional atmospheric extrapolation","atmospheric conclusion","atmospheric applicability","forecast horizon","conditional implication"]},
+      {"target":"concept-shared","label":"Shared semantics: trajectory predictability","terms":["shared finite-precision trajectory model","shared trajectory-predictability model","reusable framework"]},
+      {"target":"eq-central-instability","label":"Equation 1: central instability","terms":["therefore a central nonperiodic"]},
+      {"target":"eq-noncentral-instability","label":"Equation 2: nonuniform instability","terms":["therefore the trajectory is not uniformly"]},
+      {"target":"eq-finite-divergence","label":"Equation 3: separated futures","terms":["x₀ → x(T)","εpred"]},
+      {"target":"eq-unique-unpredictable","label":"Equation 4: unique yet unreliable","terms":["selected distant point prediction"]},
+      {"target":"eq-digital-recurrence","label":"Equation 5: finite-state recurrence","terms":["finitely many machine states"]},
+      {"target":"eq-method-scope","label":"Equation 6: scheme scope","terms":["centered-difference scheme"]},
+      {"target":"eq-three-mode","label":"Equation 7: three-mode evolution","terms":["Fσ,r,b","X, Y, Z"]},
+      {"target":"eq-reduction-scope","label":"Equation 8: truncation scope","terms":["phase-volume contraction"]},
+      {"target":"eq-selected-run","label":"Equation 9: selected run","terms":["σ, r, b","step = 0.01"]},
+      {"target":"eq-qualified-evidence","label":"Equation 10: support, not proof","terms":["not a mathematical proof"]},
+      {"target":"eq-atmospheric-conditional","label":"Equation 11: atmospheric conditional","terms":["inevitable observational error"]},
+      {"target":"eq-atmospheric-scope","label":"Equation 12: open horizon","terms":["exact horizon unidentified"]},
+      {"target":"eq-shared-predictability","label":"Equation 13: shared predictability limit","terms":["established finite-precision predictability limit"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

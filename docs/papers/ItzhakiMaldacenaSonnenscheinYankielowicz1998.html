@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Itzhaki, Maldacena, Sonnenschein, and Yankielowicz's 1998 Dp-brane regime analysis.">
+  <title>Supergravity and the Large N Limit of Theories with Sixteen Supercharges — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 086</span></div>
+      <p class="kicker">Formal reconstruction · Effective coupling, energy-dependent descriptions, worldvolume decoupling, and the D6 obstruction</p>
+      <h1>Supergravity and the Large N Limit of Theories with Sixteen Supercharges</h1>
+      <p class="subtitle">A regime-by-regime account of D0, D1, D2, D4, D5, D6, and IIA NS5 systems, with separate calculation inputs for every description chart and an explicit asymptotic-bulk obstruction to D6 decoupling</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> N. Itzhaki, J. M. Maldacena, J. Sonnenschein, and S. Yankielowicz</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.ItzhakiMaldacenaSonnenscheinYankielowicz1998</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">For positive energy U, the dimensionless effective coupling is g<sub>eff</sub><sup>2</sup> = g<sub>YM</sub><sup>2</sup>N U<sup>p−3</sup>. Perturbative Yang–Mills and controlled type-II supergravity occupy disjoint strict windows. Separate supplied calculations assign energy-dependent descriptions to D2, D1, D0, D4, D5, IIA NS5, and D6 systems. The D2 field-theory limit independently establishes a surviving 2+1-dimensional U(N) theory with sixteen supersymmetries and mutual decoupling from the asymptotic bulk. The formal main conclusion concerns D6: massive escape into a second eleven-dimensional asymptotic region, a supplied Hawking-radiation calculation, and an explicit physical obstruction together imply that no decoupled D6 worldvolume limit exists.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">8 independent routes · 28 semantic claims · 28 sourced steps · 16 premise-free source contracts · 12 exact semantic joins · 7 encoded brane systems · 6 Dp regime charts plus one IIA NS5 extension · 1 D2 shared-decoupling adapter · 1 controlled validity window · 1 D6 physical-obstruction conclusion · 21 formal countermodels · no all-routes synthesis</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The common setup selects positive rank N and positive Yang–Mills coupling, identifies the stored squared coupling with g<sub>YM</sub><sup>2</sup>, and assigns every encoded Dp system other than IIA NS5 a (p+1)-dimensional rank-N worldvolume theory with sixteen supersymmetries. A supplied effective-coupling calculation gives its energy dependence. A separate curvature-and-dilaton validity calculation characterizes perturbative SYM by g<sub>eff</sub><sup>2</sup> &lt; 1 and type-II supergravity by 1 &lt; g<sub>eff</sub><sup>2</sup> &lt; B<sub>p</sub>; Lean then proves that these descriptions cannot be reliable simultaneously at one positive energy.</p>
+        <p>Each description chart is nevertheless an independent calculation hypothesis, not a theorem derived from the general window. D2 passes from perturbative SYM through type IIA and an uplifted M2 description to an AdS<sub>4</sub> × S<sup>7</sup> conformal region. D1 passes through type-IIB D-strings and fundamental strings to a free orbifold CFT. D0 passes through type IIA and an eleven-dimensional wave to a matrix black hole. D4 moves from perturbative SYM through type IIA to paired AdS<sub>7</sub> × S<sup>4</sup> and compactified six-dimensional (0,2) descriptions. D5 crosses to its S-dual NS5 description, while the IIA NS5 extension uses localized M5 and AdS<sub>7</sub> × S<sup>4</sup> descriptions at low energy.</p>
+        <p>D6 reverses the familiar energy orientation: perturbative SYM is the low-energy description, type IIA is intermediate, and ALE M-theory is high-energy. Its route then adds three logically distinct ingredients—massive escape, radiation following from that escape, and the physical principle that radiation into asymptotic bulk obstructs a closed worldvolume theory—to derive nondecoupling.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every formula, threshold, description, dependency, and qualifier below comes only from <code>ItzhakiMaldacenaSonnenscheinYankielowicz1998.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Metric substitutions, curvature and dilaton estimates, dualities, thermodynamics, localization, and radiation remain named proposition-valued calculation hypotheses. The route inventory contains no D3 chart, and none is supplied here.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#coupling">2 · Coupling and validity</a><a href="#d2-decoupling">3 · D2 decoupling</a><a href="#lower-p">4 · D2, D1, and D0 charts</a><a href="#higher-p">5 · D4 and fivebranes</a><a href="#d6">6 · D6 and nondecoupling</a><a href="#shared">7 · Shared D2 semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The paper is a portfolio of independent description maps, not one chained master derivation</h2></div>
+        <p class="lead dropcap">All eight source-map routes declare no route-level dependencies. The general validity calculation does not formally generate the Dp charts; each chart is supplied by its own threshold-and-reliability calculation. Likewise, D2 worldvolume decoupling and the D2 energy-flow chart are separate results. The source map names D6 nondecoupling as the main conclusion while certifying every other route independently.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-columns"><div class="route-node primary"><strong>D2 field-theory limit</strong><span>surviving 2+1-dimensional SYM · worldvolume/bulk decomposition · mutual decoupling</span></div><div class="route-node entropy"><strong>General validity</strong><span>effective coupling · perturbative window · type-II window · strict nonoverlap</span></div></div>
+          <div class="route-independent"><div class="route-columns"><div class="route-node mode"><strong>D2, D1, D0 flows</strong><span>independent threshold calculations and four-description charts</span></div><div class="route-node mode"><strong>D4 and fivebrane flows</strong><span>D4/M5 completion · D5/NS5 dual chart · IIA NS5 low-energy extension</span></div></div></div>
+          <div class="route-independent"><div class="route-node warning"><strong>D6 route</strong><span>SYM → IIA → ALE M-theory chart · massive escape · Hawking radiation · asymptotic-bulk obstruction · no decoupled limit</span></div></div>
+          <figcaption id="route-caption">Figure 1. Eight independently supplied routes. Internal arrows within a chart or the D6 route are checked; there is no theorem conjoining all charts into a universal description.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Content</th><th>Status</th><th>Formal boundary</th></tr></thead><tbody>
+          <tr><td>Common Dp setup and D2 field-theory limit</td><td><span class="status paper-derivation">physical setup + supplied decoupling calculation</span></td><td>Survival and mutual bulk decoupling are explicit inputs consumed by a checked adapter.</td></tr>
+          <tr><td>Effective coupling</td><td><span class="status paper-derivation">paper calculation</span></td><td>The energy-dependent formula is supplied for every positive energy.</td></tr>
+          <tr><td>Supergravity window</td><td><span class="status approximation">controlled approximation</span></td><td>The exact printed upper bound and independent curvature and local-dilaton equations are retained.</td></tr>
+          <tr><td>Seven system-specific charts</td><td><span class="status paper-derivation">independent calculations</span></td><td>The D2 calculation additionally requires large rank and proves that its intermediate supergravity interval is inhabited.</td></tr>
+          <tr><td>D6 nondecoupling</td><td><span class="status paper-derivation">calculations + physical obstruction</span></td><td>Massive escape does not itself provide radiation, and radiation does not itself provide the obstruction principle.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="coupling">
+        <div class="section-head"><span class="section-number">02</span><h2>A running effective coupling separates perturbative Yang–Mills from controlled type-II supergravity</h2></div>
+        <p class="lead">Let N be the positive gauge rank, g<sub>YM</sub> the positive Yang–Mills coupling, U a positive energy, and p the spatial worldvolume dimension. For D0, D1, D2, D4, D5, and D6, the common setup assigns a (p+1)-dimensional rank-N theory with sixteen supersymmetries. IIA NS5 is explicitly excluded from this general Dp assignment.</p>
+
+        <div class="equation" id="eq-effective">
+          g<sub>eff</sub><sup>2</sup>(U)
+          = g<sub>YM</sub><sup>2</sup> N U<sup>p−3</sup>,
+          &nbsp;&nbsp; U &gt; 0.
+          <span class="condition">supplied general effective-coupling calculation</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="equation" id="eq-validity">
+          perturbative SYM reliable
+          ⇔ g<sub>eff</sub><sup>2</sup> &lt; 1,
+          <br>
+          type-II supergravity reliable
+          ⇔ 1 &lt; g<sub>eff</sub><sup>2</sup> &lt; N<sup>4/(7−p)</sup>.
+          <span class="condition">the exact original upper bound accompanies separate curvature and local-dilaton control</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>The actual validity route enforces the printed upper bound, curvature relation, and local string-coupling relation. Its inhabited D6 source example has N=3, p=6, g_eff^2=16, upper=N^4=81, string curvature=1/4, and local string coupling=2/3. Thus the controlled window is physically inhabited, not merely a named proposition.</p>
+
+        <div class="equation" id="eq-nonoverlap">
+          g<sub>eff</sub><sup>2</sup> &lt; 1
+          and 1 &lt; g<sub>eff</sub><sup>2</sup>
+          are incompatible
+          <br>
+          ⇒ perturbative SYM and type-II supergravity cannot both be reliable at the same positive energy.
+          <span class="condition">checked inequality consequence of the supplied validity window</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Strict validity-window separation</span><span class="status approximation">controlled window + checked contradiction</span></div><p>Lean proves nonoverlap from the strict weak- and strong-coupling inequalities for every encoded non-NS5 system and positive energy.</p><span class="source-anchor"><code>perturbative_and_typeII_supergravity_windows_do_not_overlap</code> · author TeX lines 419–430, 464–476, 595–609</span></div>
+      </section>
+
+      <section id="d2-decoupling">
+        <div class="section-head"><span class="section-number">03</span><h2>The D2 field-theory limit establishes a surviving worldvolume sector and mutual bulk decoupling</h2></div>
+        <p class="lead">The selected D2 setup specializes the common data to a three-dimensional rank-N worldvolume theory with sixteen supersymmetries. The field-theory limit now explicitly retains positive alpha-prime tending to zero, fixed U = r/alpha-prime, fixed field-theory energy, and fixed g<sub>YM</sub><sup>2</sup> = g<sub>s</sub>/sqrt(alpha-prime). The supplied calculation then says that worldvolume SYM survives, both worldvolume SYM and asymptotic bulk are low-energy sectors of the type-II Dp-brane description, and each decouples from the other.</p>
+
+        <div class="equation" id="eq-d2-decoupling">
+          D2 setup + alpha-prime → 0 at fixed U, energy, and g<sub>YM</sub><sup>2</sup>
+          + D2 limit calculation
+          <br>
+          ⇒ surviving 2+1-dimensional U(N) SYM with 16 supersymmetries,
+          <br>
+          worldvolume sector ⟂ asymptotic bulk sector in both directions.
+          <span class="condition">the symbol ⟂ narrates the two explicit decoupling predicates, not an added inner-product claim</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>D2 worldvolume decoupling</span><span class="status paper-derivation">field-theory limit + supplied physical calculation</span></div><p>The paper-local inputs instantiate the shared brane-decoupling semantics and establish the selected D2 worldvolume/bulk separation.</p><span class="source-anchor"><code>d2_field_theory_limit_realizes_shared_worldvolume_decoupling</code> · author TeX lines 395–407, 638–649</span></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Direct nonvacuous D2 decoupling theorem</span><span class="status deduction">completed open-string route</span></div><p>The same D2 setup, field-theory limit, and paper-local calculation derive the output-led shared proposition with pairwise-distinct parent, worldvolume, and asymptotic-bulk roles, survival, sector assignments, and mutual decoupling retained together. The implication-valued calculation is reconstructible but is not stored in the result.</p><span class="source-anchor"><code>d2_field_theory_limit_exhibits_nonvacuous_shared_worldvolume_decoupling</code></span></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Source-sensitive D2 derivational reduction</span><span class="status deduction">explicit scaling + typed provenance</span></div><p>The fixed-scale theorem exposes the actual D2 limit. The raw D2 setup, scaling limit, and decoupling calculation first establish the applicable shared route, which directly realizes the ordinary derivational reduction. Together with the typed D2 source token, they realize a source-sensitive reduction distinct from Maldacena's superconformal D3 route and from the later D2-to-M2 regime chart.</p><span class="source-anchor"><code>d2_field_theory_limit_retains_fixed_scales</code> · <code>d2_field_theory_limit_realizes_derivational_reduction</code> · <code>d2_source_inputs_realize_source_brane_worldvolume_derivational_reduction</code> · author TeX lines 395-425, 637-649</span></div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Source-sensitive D2 decoupling explanation</span><span class="status paper-derivation">fixed-coupling scaling provenance retained</span></div><p>The ordinary explanation executes the raw D2 setup, explicit field-theory limit, and decoupling calculation to explain the surviving mutually-decoupled worldvolume sector without accepting an established endpoint. The typed D2 source reconstructs that route and realizes the stronger source-sensitive explanation; forgetting provenance returns the ordinary explanation, while the common output does not identify Maldacena's D3 route or the later D2/M2 chart.</p><span class="source-anchor"><code>d2_inputs_realize_structural_brane_worldvolume_decoupling_explanation</code> · <code>d2_source_derivation_makes_shared_decoupling_route_applicable</code> · <code>d2_source_inputs_realize_source_structural_brane_worldvolume_decoupling_explanation</code> · author TeX lines 395-425, 637-649</span></div>
+      </section>
+
+      <section id="lower-p">
+        <div class="section-head"><span class="section-number">04</span><h2>D2, D1, and D0 require four-description charts with distinct crossover scales</h2></div>
+        <p class="lead">Write “below,” “between,” and “above” as conditional reliability regions at positive U. The D2 calculation additionally requires N&gt;1, strictly orders its original crossover thresholds, and proves the type-IIA interval has an actual energy. The remaining charts retain their stated conditional reliability domains.</p>
+
+        <div class="equation" id="eq-d2-chart">
+          U<sub>M2</sub> = g<sub>YM</sub><sup>2</sup>,
+          &nbsp; U<sub>IIA,L</sub> = g<sub>YM</sub><sup>2</sup>N<sup>1/5</sup>,
+          &nbsp; U<sub>IIA,U</sub> = g<sub>YM</sub><sup>2</sup>N,
+          <br>
+          U &gt; U<sub>IIA,U</sub>: perturbative SYM;
+          &nbsp; U<sub>IIA,L</sub> &lt; U &lt; U<sub>IIA,U</sub>: type-IIA D2;
+          <br>
+          U<sub>M2</sub> &lt; U &lt; U<sub>IIA,L</sub>: uplifted M2;
+          &nbsp; 0 &lt; U &lt; U<sub>M2</sub>: AdS<sub>4</sub> × S<sup>7</sup>.
+          <span class="condition">D2 threshold and description calculation</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>At N=1, both D2 crossover thresholds coincide and the purported type-IIA interval is empty; the independent large-rank condition prevents this vacuous interpretation. The source-specific checked projection is <code>d2_regime_retains_large_rank_and_inhabited_supergravity_interval</code>.</p>
+
+        <div class="equation" id="eq-d1-chart">
+          U<sub>orb</sub> = g<sub>YM</sub>,
+          &nbsp; U<sub>F1</sub> = g<sub>YM</sub>N<sup>1/6</sup>,
+          &nbsp; U<sub>D1</sub> = g<sub>YM</sub>N<sup>1/2</sup>,
+          <br>
+          U &gt; U<sub>D1</sub>: perturbative SYM;
+          &nbsp; U<sub>F1</sub> &lt; U &lt; U<sub>D1</sub>: type-IIB D1;
+          <br>
+          U<sub>orb</sub> &lt; U &lt; U<sub>F1</sub>: fundamental string;
+          &nbsp; 0 &lt; U &lt; U<sub>orb</sub>: free orbifold CFT.
+          <span class="condition">D1 string-interpolation calculation</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="equation" id="eq-d0-chart">
+          U<sub>BH</sub> = g<sub>YM</sub><sup>2/3</sup>N<sup>1/9</sup>,
+          &nbsp; U<sub>IIA,L</sub> = g<sub>YM</sub><sup>2/3</sup>N<sup>1/7</sup>,
+          &nbsp; U<sub>IIA,U</sub> = g<sub>YM</sub><sup>2/3</sup>N<sup>1/3</sup>,
+          <br>
+          U &gt; U<sub>IIA,U</sub>: perturbative SYM;
+          &nbsp; U<sub>IIA,L</sub> &lt; U &lt; U<sub>IIA,U</sub>: type-IIA D0;
+          <br>
+          U<sub>BH</sub> &lt; U &lt; U<sub>IIA,L</sub>: eleven-dimensional wave;
+          &nbsp; 0 &lt; U &lt; U<sub>BH</sub>: matrix black hole.
+          <span class="condition">D0 matrix-theory calculation</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <table><caption class="table-caption">Checked chart projections</caption><thead><tr><th>System</th><th>Lean theorem</th><th>Source anchor</th></tr></thead><tbody>
+          <tr><td>D2</td><td><code>d2_calculation_yields_ordered_description_chart</code></td><td>author TeX lines 638–764, 1012–1027</td></tr>
+          <tr><td>D1</td><td><code>d1_calculation_yields_intermediate_string_description_chart</code></td><td>lines 1074–1194</td></tr>
+          <tr><td>D0</td><td><code>d0_calculation_yields_matrix_description_chart</code></td><td>lines 1201–1334</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="higher-p">
+        <div class="section-head"><span class="section-number">05</span><h2>D4 and fivebrane systems move toward higher-dimensional or dual descriptions</h2></div>
+        <p class="lead">For p greater than three, perturbative SYM occupies the low-energy side of the supplied charts. The D4 calculation reaches two descriptions above one common threshold; the Lean theorem records both as reliable there rather than imposing a further order between them.</p>
+
+        <div class="equation" id="eq-d4-chart">
+          U<sub>SYM</sub> = 1/(g<sub>YM</sub><sup>2</sup>N),
+          &nbsp; U<sub>IIA</sub> = N<sup>1/3</sup>/g<sub>YM</sub><sup>2</sup>,
+          <br>
+          0 &lt; U &lt; U<sub>SYM</sub>: perturbative SYM;
+          &nbsp; U<sub>SYM</sub> &lt; U &lt; U<sub>IIA</sub>: type-IIA D4;
+          <br>
+          U &gt; U<sub>IIA</sub>: AdS<sub>7</sub> × S<sup>4</sup>
+          and compactified six-dimensional (0,2) theory.
+          <span class="condition">paired high-energy descriptions in the encoded D4 chart</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="equation" id="eq-fivebrane-chart">
+          U<sub>SYM</sub> = 1/(g<sub>YM</sub>N<sup>1/2</sup>),
+          &nbsp; U<sub>D5</sub> = N<sup>1/2</sup>/g<sub>YM</sub>,
+          <br>
+          0 &lt; U &lt; U<sub>SYM</sub>: perturbative SYM;
+          &nbsp; U<sub>SYM</sub> &lt; U &lt; U<sub>D5</sub>: type-IIB D5;
+          <br>
+          U &gt; U<sub>D5</sub>: type-IIB NS5,
+          <br><br>
+          for IIA NS5 and 0 &lt; U &lt; 1/√(g<sub>YM</sub><sup>2</sup>):
+          localized M5 and AdS<sub>7</sub> × S<sup>4</sup> are both reliable.
+          <span class="condition">one route contains the independent D5 and IIA NS5 calculations</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>The S-dual NS5 witness retains N=4, throat curvature=1/4, escape threshold=1/2, escaping energy=1, and an unbounded sequence of proper throat lengths. Small curvature, an energetic escape mode, and infinite proper length are independently meaningful conditions rather than interchangeable labels.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>D4 and fivebrane charts</span><span class="status paper-derivation">supplied thresholds + checked projections</span></div><p>The D4 theorem returns the SYM, IIA, AdS<sub>7</sub> × S<sup>4</sup>, and compactified (0,2) reliability statements. Separate D5 and IIA NS5 calculations establish the S-dual and localized-M5 descriptions.</p><span class="source-anchor"><code>d4_calculation_yields_compactified_six_dimensional_chart</code> · <code>d5_calculation_yields_d5_to_ns5_chart</code> · <code>iia_ns5_low_energy_limit_uses_localized_m5_and_02_descriptions</code> · author TeX lines 1436–1709</span></div>
+      </section>
+
+      <section id="d6">
+        <div class="section-head"><span class="section-number">06</span><h2>The D6 chart leads to a second asymptotic region and an obstruction to decoupling</h2></div>
+        <p class="lead">The D6 threshold calculation places perturbative SYM below the first scale, type-IIA D6 between two scales, and ALE M-theory above the second. This chart is only the beginning of the nondecoupling route.</p>
+
+        <div class="equation" id="eq-d6-chart">
+          U<sub>SYM</sub> = 1/(g<sub>YM</sub><sup>2/3</sup>N<sup>1/3</sup>),
+          &nbsp; U<sub>IIA</sub> = N/g<sub>YM</sub><sup>2/3</sup>,
+          <br>
+          0 &lt; U &lt; U<sub>SYM</sub>: perturbative SYM;
+          &nbsp; U<sub>SYM</sub> &lt; U &lt; U<sub>IIA</sub>: type-IIA D6;
+          <br>
+          U &gt; U<sub>IIA</sub>: ALE M-theory.
+          <span class="condition">D6 regime calculation</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <div class="equation" id="eq-d6-source-geometry">
+          y<sup>2</sup>=2Nl<sub>p</sub><sup>3</sup>U,
+          &nbsp; normalized orbifold period=1/N,
+          &nbsp; ALE Riemann curvature=0,
+          <br>
+          y<sub>0</sub><sup>2</sup>=2Nl<sub>p</sub><sup>3</sup>U<sub>0</sub>,
+          &nbsp; T<sub>H</sub><sup>2</sup>Nl<sub>p</sub><sup>9</sup>epsilon=1.
+          <span class="condition">actual eleven-dimensional geometry, nonextremal horizon, and source Hawking-temperature equation</span>
+        </div>
+
+        <p>The inhabited ALE example has N=3, l_p=1, U=3/2, y=3, normalized orbifold period=1/3, rest mass=1, and escaping energy=2. The separate thermal example has epsilon=3, horizon y_0=3, Hawking temperature T_H=1/3, and bulk Hawking flux=worldvolume energy leakage=2.</p>
+
+        <p>The remaining inference has three inputs. First, a massive-geodesic calculation says trajectories can reach the second eleven-dimensional asymptotic bulk region. Second, a non-extremal uplift calculation says that massive escape yields Hawking radiation reaching that region. Third, an explicit physical bridge says that such outward energy transport rules out a closed decoupled D6 worldvolume theory.</p>
+
+        <div class="equation" id="eq-d6-obstruction">
+          massive geodesic reaches asymptotic bulk
+          + [escape implies Hawking radiation into that bulk]
+          <br>
+          + [asymptotic radiation obstructs a closed worldvolume theory]
+          <br>
+          ⇒ no decoupled D6 worldvolume limit.
+          <span class="condition">calculation, calculation, and physical obstruction remain distinct premises</span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>D6 nondecoupling</span><span class="status paper-derivation">escape + radiation + physical principle</span></div><p>Lean composes the three premises to negate the existence of the decoupled D6 limit. The source-map audit confirms that the main conclusion retains dependence on the physical obstruction.</p><span class="source-anchor"><code>d6_thermal_radiation_prevents_a_decoupled_worldvolume_limit</code> · <code>d6_nondecoupling_retains_physical_obstruction</code> · author TeX lines 1729–1939</span></div>
+
+        <p>The complete independent certificate now contains 21 physically inhabited boundaries, separating rank-one empty windows, independent curvature/dilaton controls, finite versus infinite throats, ALE identification, massive escape, actual Hawking flux, and the separate worldvolume-energy bridge.</p>
+      </section>
+
+      <section id="shared">
+        <div class="section-head"><span class="section-number">07</span><h2>The shared semantics grounds only the selected D2 field-theory decoupling model</h2></div>
+        <p class="lead">The reusable adapter selects D2 branes, pairwise-distinct type-II parent, worldvolume-SYM, and asymptotic-bulk descriptions, and the field-theory limit. Setup and limit establish model grounding independently of the later calculation; the calculation then establishes survival and mutual decoupling.</p>
+
+        <div class="equation" id="eq-shared">
+          D2 setup + field-theory limit
+          → selected model and theory–world grounding,
+          <br>
+          selected model + D2 decoupling calculation
+          → established shared worldvolume decoupling,
+          <br>
+          grounding + established decoupling
+          → every shared claim transferred to the selected theory and low-energy world.
+          <span class="condition">this adapter does not ground the other Dp charts or the D6 obstruction</span>
+          <span class="eqno">(12)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Grounded D2 decoupling</span><span class="status deduction">paper-local adapter + explicit grounding</span></div><p>Separate theorems retain model semantics, realize and ground the selected setup without technical outputs, derive the output-led decoupling result from the paper-local calculation, combine them, and transfer every shared claim.</p><span class="source-anchor"><code>d2_decoupling_model_retains_paper_semantics</code> · <code>d2_inputs_make_shared_decoupling_route_applicable</code> · <code>d2_model_inputs_establish_theory_model_grounding</code> · <code>d2_field_theory_limit_establishes_grounded_shared_decoupling</code> · <code>grounded_d2_decoupling_transfers_every_shared_claim</code></span></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-setup" data-concept-definition><h3>Common Dp setup</h3><p>Positive rank and coupling, stored squared coupling, and the (p+1)-dimensional rank-N sixteen-supercharge assignments for encoded Dp systems.</p><span class="source-anchor"><code>GeneralDpSetup</code></span></article>
+          <article class="concept-entry" id="concept-effective" data-concept-definition><h3>Effective coupling</h3><p>The supplied energy-dependent dimensionless coupling g<sub>eff</sub><sup>2</sup> = g<sub>YM</sub><sup>2</sup>N U<sup>p−3</sup>.</p><span class="source-anchor"><code>EffectiveCouplingFormulaAt</code></span></article>
+          <article class="concept-entry" id="concept-validity" data-concept-definition><h3>Validity window</h3><p>The strict perturbative and controlled type-II inequalities, classified as a controlled approximation.</p><span class="source-anchor"><code>GeneralValidityWindowCalculation</code></span></article>
+          <article class="concept-entry" id="concept-reliability" data-concept-definition><h3>Conditional reliability chart</h3><p>A collection of above, below, or between implications supplied by one system-specific calculation; it need not assert interval nonemptiness or global exclusivity.</p><span class="source-anchor"><code>ReliableAbove</code> · <code>ReliableBelow</code> · <code>ReliableBetween</code></span></article>
+          <article class="concept-entry" id="concept-d2-decoupling" data-concept-definition><h3>D2 worldvolume decoupling</h3><p>Survival of the selected D2 SYM theory and mutual separation of worldvolume and asymptotic-bulk low-energy sectors.</p><span class="source-anchor"><code>D2OpenStringLowEnergyDecomposition</code></span></article>
+          <article class="concept-entry" id="concept-d2" data-concept-definition><h3>D2 flow</h3><p>The independently supplied SYM, type-IIA D2, uplifted M2, and AdS<sub>4</sub> × S<sup>7</sup> reliability chart.</p><span class="source-anchor"><code>D2RegimeCalculation</code></span></article>
+          <article class="concept-entry" id="concept-d1" data-concept-definition><h3>D1 flow</h3><p>The SYM, type-IIB D1, fundamental-string, and free-orbifold-CFT chart.</p><span class="source-anchor"><code>D1RegimeCalculation</code></span></article>
+          <article class="concept-entry" id="concept-d0" data-concept-definition><h3>D0 flow</h3><p>The SYM, type-IIA D0, eleven-dimensional-wave, and matrix-black-hole chart.</p><span class="source-anchor"><code>D0RegimeCalculation</code></span></article>
+          <article class="concept-entry" id="concept-d4" data-concept-definition><h3>D4 flow</h3><p>The low-energy SYM and intermediate D4 descriptions with paired high-energy six-dimensional and AdS descriptions.</p><span class="source-anchor"><code>D4RegimeCalculation</code></span></article>
+          <article class="concept-entry" id="concept-fivebranes" data-concept-definition><h3>Fivebrane flows</h3><p>The D5-to-IIB-NS5 chart and the independent IIA-NS5 low-energy localized-M5 and AdS descriptions.</p><span class="source-anchor"><code>D5RegimeCalculation</code> · <code>IIANS5LowEnergyCalculation</code></span></article>
+          <article class="concept-entry" id="concept-d6" data-concept-definition><h3>D6 flow</h3><p>The infrared SYM, intermediate type-IIA D6, and ultraviolet ALE-M-theory chart.</p><span class="source-anchor"><code>D6RegimeCalculation</code></span></article>
+          <article class="concept-entry" id="concept-obstruction" data-concept-definition><h3>Asymptotic-bulk obstruction</h3><p>The physical bridge from Hawking radiation reaching asymptotic bulk to failure of a closed decoupled D6 worldvolume limit.</p><span class="source-anchor"><code>AsymptoticRadiationObstructsD6Decoupling</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared D2 decoupling semantics</h3><p>The selected D2 parent, worldvolume, bulk, limit, survival, mutual decoupling, and explicit theory–world grounding.</p><span class="source-anchor"><code>toBraneWorldvolumeDecouplingContext</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, formal separations, and provenance</h2></div>
+        <p>The source map declares eight routes, twenty-eight claims, and twenty-eight steps: sixteen premise-free source contracts and twelve exact semantic joins. Coverage gives every atom paper-local semantics, reopens each checked premise map before applying a paper-local theorem, and certifies every route independently. The absence of route dependencies is itself significant: chart calculations do not acquire hidden support from the general validity route.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Declared dependencies</th><th>Output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>D2 worldvolume decoupling</td><td>—</td><td>Established shared D2 decoupling</td><td><span class="status paper-derivation">open-string field-theory limit</span></td></tr>
+          <tr><td>General validity</td><td>—</td><td>Effective coupling, validity window, nonoverlap</td><td><span class="status approximation">controlled regime analysis</span></td></tr>
+          <tr><td>D2 flow</td><td>—</td><td>Four-description D2 chart</td><td><span class="status paper-derivation">D2-to-M2 flow</span></td></tr>
+          <tr><td>D1 flow</td><td>—</td><td>Four-description D1 chart</td><td><span class="status paper-derivation">string interpolation</span></td></tr>
+          <tr><td>D0 flow</td><td>—</td><td>Four-description D0 chart</td><td><span class="status paper-derivation">matrix-theory flow</span></td></tr>
+          <tr><td>D4 flow</td><td>—</td><td>D4 and M5-related chart</td><td><span class="status paper-derivation">D4-to-M5 flow</span></td></tr>
+          <tr><td>Fivebrane flows</td><td>—</td><td>D5 and IIA NS5 charts</td><td><span class="status paper-derivation">D5/NS5 descriptions</span></td></tr>
+          <tr><td>D6 nondecoupling</td><td>—</td><td>D6 chart and no decoupled limit</td><td><span class="status paper-derivation">asymptotic-bulk obstruction</span></td></tr>
+        </tbody></table>
+
+        <details><summary>D2 decoupling · <code>d2_worldvolume_decoupling_route_is_semantically_realized</code></summary><div>Certifies independent common Dp data and D2-local data, joins them into the D2 setup, then consumes that checked setup with the independent D2 limit and implication-valued decoupling calculation.</div></details>
+        <details><summary>General validity · <code>general_validity_route_is_semantically_realized</code></summary><div>Certifies the effective coupling, controlled validity window, and checked nonoverlap.</div></details>
+        <details><summary>D2 flow · <code>d2_flow_route_is_semantically_realized</code></summary><div>Certifies the independent D2 regime calculation and chart.</div></details>
+        <details><summary>D1 flow · <code>d1_flow_route_is_semantically_realized</code></summary><div>Certifies the independent D1 string-interpolation calculation and chart.</div></details>
+        <details><summary>D0 flow · <code>d0_flow_route_is_semantically_realized</code></summary><div>Certifies the independent D0 matrix-theory calculation and chart.</div></details>
+        <details><summary>D4 flow · <code>d4_flow_route_is_semantically_realized</code></summary><div>Certifies the independent D4 threshold calculation and paired high-energy descriptions.</div></details>
+        <details><summary>Fivebrane flows · <code>fivebrane_flows_route_is_semantically_realized</code></summary><div>Certifies both the D5 chart and the independently supplied IIA NS5 low-energy chart.</div></details>
+        <details><summary>D6 nondecoupling · <code>d6_nondecoupling_route_is_semantically_realized</code></summary><div>Certifies the chart, independent massive escape, independent thermal-radiation implication, applied radiation output, physical obstruction, and nondecoupling result.</div></details>
+
+        <h3>Three formal countermodels</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Weak effective coupling</td><td>Identification of a particular description</td><td><code>weak_effective_coupling_does_not_by_itself_identify_a_description</code></td></tr>
+          <tr><td>Perturbative reliability</td><td>Supergravity reliability</td><td><code>perturbative_reliability_does_not_supply_supergravity_reliability</code></td></tr>
+          <tr><td>Massive escape</td><td>Hawking radiation</td><td><code>massive_escape_does_not_logically_supply_hawking_radiation</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>route_order_is_valid</code>, <code>route_outputs_are_produced</code>, <code>reductio_scopes_are_route_local</code>, and <code>route_outputs_discharge_temporary_assumptions</code> certify graph structure. <code>routes_have_exact_predecessor_graph</code>, the two independent-source audits, and the two exact-result-input audits pin the premise-aware boundary. <code>every_source_claim_has_semantics</code> covers all twenty-eight claims, and <code>route_semantic_realization_is_exhaustive</code> covers all eight routes. Dedicated audits retain controlled-approximation status in the supergravity window and the physical obstruction in D6 nondecoupling.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>N. Itzhaki, J. M. Maldacena, J. Sonnenschein, and S. Yankielowicz, <em>Supergravity and The Large N Limit of Theories With Sixteen Supercharges</em> (1998), arXiv:hep-th/9802042v1 author TeX.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (58)</h3>
+            <p class="identifier-run"><code>d6_witness_realizes_printed_coupling_curvature_dilaton_and_window</code><span aria-hidden="true"> · </span><code>physical_ns5_throat_retains_curvature_escape_and_unbounded_length</code><span aria-hidden="true"> · </span><code>physical_d6_ale_geometry_retains_orbifold_and_massive_escape</code><span aria-hidden="true"> · </span><code>physical_d6_horizon_realizes_hawking_temperature_and_bulk_flux</code><span aria-hidden="true"> · </span><code>general_dp_setup_and_d2_local_setup_establish_d2_setup</code><span aria-hidden="true"> · </span><code>d2_field_theory_limit_retains_fixed_scales</code><span aria-hidden="true"> · </span><code>d2_decoupling_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>d2_setup_realizes_shared_brane_limit_setup</code><span aria-hidden="true"> · </span><code>d2_limit_calculation_realizes_shared_decoupling_calculation</code><span aria-hidden="true"> · </span><code>d2_inputs_make_shared_decoupling_route_applicable</code><span aria-hidden="true"> · </span><code>d2_inputs_realize_structural_brane_worldvolume_decoupling_explanation</code><span aria-hidden="true"> · </span><code>d2_source_derivation_makes_shared_decoupling_route_applicable</code><span aria-hidden="true"> · </span><code>d2_source_inputs_realize_source_structural_brane_worldvolume_decoupling_explanation</code><span aria-hidden="true"> · </span><code>d2_field_theory_limit_realizes_shared_worldvolume_decoupling</code><span aria-hidden="true"> · </span><code>d2_field_theory_limit_exhibits_nonvacuous_shared_worldvolume_decoupling</code><span aria-hidden="true"> · </span><code>d2_field_theory_limit_realizes_derivational_reduction</code><span aria-hidden="true"> · </span><code>d2_source_inputs_realize_source_brane_worldvolume_derivational_reduction</code><span aria-hidden="true"> · </span><code>d2_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>d2_field_theory_limit_establishes_grounded_shared_decoupling</code><span aria-hidden="true"> · </span><code>grounded_d2_decoupling_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>general_validity_retains_printed_upper_bound_curvature_and_dilaton</code><span aria-hidden="true"> · </span><code>perturbative_and_typeII_supergravity_windows_do_not_overlap</code><span aria-hidden="true"> · </span><code>d2_regime_retains_large_rank_and_inhabited_supergravity_interval</code><span aria-hidden="true"> · </span><code>d2_calculation_yields_ordered_description_chart</code><span aria-hidden="true"> · </span><code>d1_calculation_yields_intermediate_string_description_chart</code><span aria-hidden="true"> · </span><code>d0_calculation_yields_matrix_description_chart</code><span aria-hidden="true"> · </span><code>d4_calculation_yields_compactified_six_dimensional_chart</code><span aria-hidden="true"> · </span><code>d5_calculation_yields_d5_to_ns5_chart</code><span aria-hidden="true"> · </span><code>d5_regime_retains_infinite_ns5_throat_and_escaping_mode</code><span aria-hidden="true"> · </span><code>iia_ns5_low_energy_limit_uses_localized_m5_and_02_descriptions</code><span aria-hidden="true"> · </span><code>d6_calculation_yields_sym_to_iia_to_m_theory_chart</code><span aria-hidden="true"> · </span><code>d6_escape_and_thermal_radiation_calculation_establish_radiation</code><span aria-hidden="true"> · </span><code>d6_escape_retains_flat_ale_orbifold_and_massive_geodesic</code><span aria-hidden="true"> · </span><code>d6_radiation_retains_nonextremal_horizon_temperature_and_bulk_flux</code><span aria-hidden="true"> · </span><code>d6_thermal_radiation_and_obstruction_prevent_decoupling</code><span aria-hidden="true"> · </span><code>d6_thermal_radiation_prevents_a_decoupled_worldvolume_limit</code><span aria-hidden="true"> · </span><code>weak_effective_coupling_does_not_by_itself_identify_a_description</code><span aria-hidden="true"> · </span><code>perturbative_reliability_does_not_supply_supergravity_reliability</code><span aria-hidden="true"> · </span><code>massive_escape_does_not_logically_supply_hawking_radiation</code><span aria-hidden="true"> · </span><code>printed_d2_thresholds_at_rank_one_do_not_supply_a_supergravity_region</code><span aria-hidden="true"> · </span><code>large_rank_d2_thresholds_realize_a_genuinely_inhabited_iia_region</code><span aria-hidden="true"> · </span><code>positive_large_rank_and_coupling_do_not_supply_the_printed_upper_bound</code><span aria-hidden="true"> · </span><code>a_small_local_string_coupling_does_not_control_string_curvature</code><span aria-hidden="true"> · </span><code>small_string_curvature_does_not_control_the_local_dilaton</code><span aria-hidden="true"> · </span><code>the_printed_upper_window_endpoint_is_not_a_controlled_type_ii_region</code><span aria-hidden="true"> · </span><code>the_unit_effective_coupling_endpoint_is_not_a_type_ii_region</code><span aria-hidden="true"> · </span><code>fixed_radial_and_field_theory_scales_do_not_imply_alpha_prime_limit</code><span aria-hidden="true"> · </span><code>a_zero_string_scale_limit_does_not_supply_positive_string_scales</code><span aria-hidden="true"> · </span><code>an_escaping_mode_and_small_curvature_do_not_make_the_throat_infinite</code><span aria-hidden="true"> · </span><code>an_infinite_ns5_throat_does_not_make_every_mode_energetic_enough_to_escape</code><span aria-hidden="true"> · </span><code>flat_ale_curvature_does_not_supply_a_decoupled_d6_worldvolume</code><span aria-hidden="true"> · </span><code>flat_asymptotic_curvature_does_not_supply_the_ale_identification</code><span aria-hidden="true"> · </span><code>positive_asymptotic_flux_does_not_supply_an_escaping_massive_geodesic</code><span aria-hidden="true"> · </span><code>a_positive_hawking_temperature_does_not_supply_bulk_emission</code><span aria-hidden="true"> · </span><code>asymptotic_emission_requires_a_separate_worldvolume_energy_bridge</code><span aria-hidden="true"> · </span><code>a_positive_temperature_does_not_supply_the_printed_horizon_radius</code><span aria-hidden="true"> · </span><code>decoupled_d2_worldvolume_does_not_imply_decoupled_d6_worldvolume</code><span aria-hidden="true"> · </span><code>nondecoupled_d6_bulk_does_not_destroy_the_d2_worldvolume_limit</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (10)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>d2_worldvolume_decoupling_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>general_validity_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>d2_flow_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>d1_flow_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>d0_flow_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>d4_flow_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>fivebrane_flows_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>d6_nondecoupling_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (14)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>route_order_is_valid</code><span aria-hidden="true"> · </span><code>route_outputs_are_produced</code><span aria-hidden="true"> · </span><code>reductio_scopes_are_route_local</code><span aria-hidden="true"> · </span><code>route_outputs_discharge_temporary_assumptions</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>early_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>late_source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>early_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>late_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>supergravity_window_retains_controlled_approximation_status</code><span aria-hidden="true"> · </span><code>d6_nondecoupling_retains_physical_obstruction</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (28)</h3>
+            <p class="identifier-run"><code>generalDpSetup</code><span aria-hidden="true"> · </span><code>d2LocalSetup</code><span aria-hidden="true"> · </span><code>d2Setup</code><span aria-hidden="true"> · </span><code>d2FieldTheoryLimit</code><span aria-hidden="true"> · </span><code>d2LimitCalculation</code><span aria-hidden="true"> · </span><code>sharedD2WorldvolumeDecoupling</code><span aria-hidden="true"> · </span><code>effectiveCouplingCalculation</code><span aria-hidden="true"> · </span><code>validityWindowCalculation</code><span aria-hidden="true"> · </span><code>perturbativeSupergravityNonoverlap</code><span aria-hidden="true"> · </span><code>d2RegimeCalculation</code><span aria-hidden="true"> · </span><code>d2DescriptionChart</code><span aria-hidden="true"> · </span><code>d1RegimeCalculation</code><span aria-hidden="true"> · </span><code>d1DescriptionChart</code><span aria-hidden="true"> · </span><code>d0RegimeCalculation</code><span aria-hidden="true"> · </span><code>d0DescriptionChart</code><span aria-hidden="true"> · </span><code>d4RegimeCalculation</code><span aria-hidden="true"> · </span><code>d4DescriptionChart</code><span aria-hidden="true"> · </span><code>d5RegimeCalculation</code><span aria-hidden="true"> · </span><code>d5DescriptionChart</code><span aria-hidden="true"> · </span><code>iiaNS5LowEnergyCalculation</code><span aria-hidden="true"> · </span><code>iiaNS5LowEnergyChart</code><span aria-hidden="true"> · </span><code>d6RegimeCalculation</code><span aria-hidden="true"> · </span><code>d6DescriptionChart</code><span aria-hidden="true"> · </span><code>d6MassiveEscape</code><span aria-hidden="true"> · </span><code>d6ThermalRadiationCalculation</code><span aria-hidden="true"> · </span><code>d6ThermalRadiation</code><span aria-hidden="true"> · </span><code>asymptoticRadiationObstruction</code><span aria-hidden="true"> · </span><code>noD6DecoupledLimit</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (28)</h3>
+            <p class="identifier-run"><code>setup</code><span aria-hidden="true"> · </span><code>d2Local</code><span aria-hidden="true"> · </span><code>d2Setup</code><span aria-hidden="true"> · </span><code>d2Limit</code><span aria-hidden="true"> · </span><code>d2DecouplingCalculation</code><span aria-hidden="true"> · </span><code>d2DecouplingResult</code><span aria-hidden="true"> · </span><code>effectiveCoupling</code><span aria-hidden="true"> · </span><code>validityWindow</code><span aria-hidden="true"> · </span><code>nonoverlap</code><span aria-hidden="true"> · </span><code>d2Calculation</code><span aria-hidden="true"> · </span><code>d2Chart</code><span aria-hidden="true"> · </span><code>d1Calculation</code><span aria-hidden="true"> · </span><code>d1Chart</code><span aria-hidden="true"> · </span><code>d0Calculation</code><span aria-hidden="true"> · </span><code>d0Chart</code><span aria-hidden="true"> · </span><code>d4Calculation</code><span aria-hidden="true"> · </span><code>d4Chart</code><span aria-hidden="true"> · </span><code>d5Calculation</code><span aria-hidden="true"> · </span><code>d5Chart</code><span aria-hidden="true"> · </span><code>ns5Calculation</code><span aria-hidden="true"> · </span><code>ns5Chart</code><span aria-hidden="true"> · </span><code>d6Calculation</code><span aria-hidden="true"> · </span><code>d6Chart</code><span aria-hidden="true"> · </span><code>d6Escape</code><span aria-hidden="true"> · </span><code>d6RadiationCalculation</code><span aria-hidden="true"> · </span><code>d6Radiation</code><span aria-hidden="true"> · </span><code>d6Obstruction</code><span aria-hidden="true"> · </span><code>d6Nondecoupling</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (28)</h3>
+            <p class="identifier-run"><code>stateSetup</code><span aria-hidden="true"> · </span><code>supplyD2LocalSetup</code><span aria-hidden="true"> · </span><code>deriveD2Setup</code><span aria-hidden="true"> · </span><code>stateD2Limit</code><span aria-hidden="true"> · </span><code>supplyD2DecouplingCalculation</code><span aria-hidden="true"> · </span><code>deriveD2Decoupling</code><span aria-hidden="true"> · </span><code>supplyEffectiveCouplingCalculation</code><span aria-hidden="true"> · </span><code>supplyValidityWindowCalculation</code><span aria-hidden="true"> · </span><code>deriveNonoverlap</code><span aria-hidden="true"> · </span><code>supplyD2RegimeCalculation</code><span aria-hidden="true"> · </span><code>deriveD2Chart</code><span aria-hidden="true"> · </span><code>supplyD1RegimeCalculation</code><span aria-hidden="true"> · </span><code>deriveD1Chart</code><span aria-hidden="true"> · </span><code>supplyD0RegimeCalculation</code><span aria-hidden="true"> · </span><code>deriveD0Chart</code><span aria-hidden="true"> · </span><code>supplyD4RegimeCalculation</code><span aria-hidden="true"> · </span><code>deriveD4Chart</code><span aria-hidden="true"> · </span><code>supplyD5RegimeCalculation</code><span aria-hidden="true"> · </span><code>deriveD5Chart</code><span aria-hidden="true"> · </span><code>supplyNS5Calculation</code><span aria-hidden="true"> · </span><code>deriveNS5Chart</code><span aria-hidden="true"> · </span><code>supplyD6RegimeCalculation</code><span aria-hidden="true"> · </span><code>deriveD6Chart</code><span aria-hidden="true"> · </span><code>stateD6Escape</code><span aria-hidden="true"> · </span><code>supplyD6RadiationCalculation</code><span aria-hidden="true"> · </span><code>deriveD6Radiation</code><span aria-hidden="true"> · </span><code>stateD6Obstruction</code><span aria-hidden="true"> · </span><code>deriveD6Nondecoupling</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (8)</h3>
+            <p class="identifier-run"><code>d2WorldvolumeDecoupling</code><span aria-hidden="true"> · </span><code>generalValidity</code><span aria-hidden="true"> · </span><code>d2Flow</code><span aria-hidden="true"> · </span><code>d1Flow</code><span aria-hidden="true"> · </span><code>d0Flow</code><span aria-hidden="true"> · </span><code>d4Flow</code><span aria-hidden="true"> · </span><code>fivebraneFlows</code><span aria-hidden="true"> · </span><code>d6Nondecoupling</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (8)</h3>
+            <p class="identifier-run"><code>openStringFieldTheoryLimit</code><span aria-hidden="true"> · </span><code>effectiveCouplingRegimeAnalysis</code><span aria-hidden="true"> · </span><code>d2ToM2Flow</code><span aria-hidden="true"> · </span><code>d1StringInterpolation</code><span aria-hidden="true"> · </span><code>d0MatrixTheoryFlow</code><span aria-hidden="true"> · </span><code>d4ToM5Flow</code><span aria-hidden="true"> · </span><code>d5AndNS5Flow</code><span aria-hidden="true"> · </span><code>asymptoticBulkObstruction</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="d2WorldvolumeDecoupling">
+        <h3 data-route-field="identifier"><code>d2WorldvolumeDecoupling</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>openStringFieldTheoryLimit</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSetup</code>, <code>supplyD2LocalSetup</code>, <code>deriveD2Setup</code>, <code>stateD2Limit</code>, <code>supplyD2DecouplingCalculation</code>, <code>deriveD2Decoupling</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>d2DecouplingResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="generalValidity">
+        <h3 data-route-field="identifier"><code>generalValidity</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>effectiveCouplingRegimeAnalysis</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyEffectiveCouplingCalculation</code>, <code>supplyValidityWindowCalculation</code>, <code>deriveNonoverlap</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>effectiveCoupling</code>, <code>validityWindow</code>, <code>nonoverlap</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="d2Flow">
+        <h3 data-route-field="identifier"><code>d2Flow</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>d2ToM2Flow</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyD2RegimeCalculation</code>, <code>deriveD2Chart</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>d2Chart</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="d1Flow">
+        <h3 data-route-field="identifier"><code>d1Flow</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>d1StringInterpolation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyD1RegimeCalculation</code>, <code>deriveD1Chart</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>d1Chart</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="d0Flow">
+        <h3 data-route-field="identifier"><code>d0Flow</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>d0MatrixTheoryFlow</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyD0RegimeCalculation</code>, <code>deriveD0Chart</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>d0Chart</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="d4Flow">
+        <h3 data-route-field="identifier"><code>d4Flow</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>d4ToM5Flow</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyD4RegimeCalculation</code>, <code>deriveD4Chart</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>d4Chart</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="fivebraneFlows">
+        <h3 data-route-field="identifier"><code>fivebraneFlows</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>d5AndNS5Flow</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyD5RegimeCalculation</code>, <code>deriveD5Chart</code>, <code>supplyNS5Calculation</code>, <code>deriveNS5Chart</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>d5Chart</code>, <code>ns5Chart</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="d6Nondecoupling">
+        <h3 data-route-field="identifier"><code>d6Nondecoupling</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>asymptoticBulkObstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyD6RegimeCalculation</code>, <code>deriveD6Chart</code>, <code>stateD6Escape</code>, <code>supplyD6RadiationCalculation</code>, <code>deriveD6Radiation</code>, <code>stateD6Obstruction</code>, <code>deriveD6Nondecoupling</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>d6Chart</code>, <code>d6Nondecoupling</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving eight independent routes, twenty-eight claims, sixteen source contracts, twelve exact joins, the effective-coupling and controlled-validity calculations, every encoded system-specific threshold and reliability chart, D2 worldvolume decoupling and grounding, the staged D6 obstruction, three countermodels, and the absence of an all-routes synthesis.<div class="footer-files"><a href="../../PhysicsLogic/Papers/ItzhakiMaldacenaSonnenscheinYankielowicz1998.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/ItzhakiMaldacenaSonnenscheinYankielowicz1998/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/ItzhakiMaldacenaSonnenscheinYankielowicz1998/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-setup","label":"Setup: common Dp data","terms":["common Dp setup","sixteen supersymmetries","positive gauge rank"]},
+      {"target":"concept-effective","label":"Formula: effective coupling","terms":["effective coupling","dimensionless effective coupling","energy-dependent formula"]},
+      {"target":"concept-validity","label":"Regime: validity window","terms":["validity window","controlled type-II supergravity","curvature and dilaton control"]},
+      {"target":"concept-reliability","label":"Semantics: reliability chart","terms":["conditional reliability chart","regime calculation","reliability regions","interval nonemptiness"]},
+      {"target":"concept-d2-decoupling","label":"Result: D2 decoupling","terms":["D2 worldvolume decoupling","mutual bulk decoupling","worldvolume/bulk separation"]},
+      {"target":"concept-d2","label":"Chart: D2","terms":["D2 flow","D2 energy-flow chart","D2 chart"]},
+      {"target":"concept-d1","label":"Chart: D1","terms":["D1 flow","D1 string-interpolation","D1 chart"]},
+      {"target":"concept-d0","label":"Chart: D0","terms":["D0 flow","D0 matrix-theory","D0 chart"]},
+      {"target":"concept-d4","label":"Chart: D4","terms":["D4 flow","D4 chart","paired high-energy descriptions"]},
+      {"target":"concept-fivebranes","label":"Charts: fivebranes","terms":["fivebrane flows","D5 chart","IIA NS5 extension","localized M5"]},
+      {"target":"concept-d6","label":"Chart: D6","terms":["D6 flow","D6 chart","ALE M-theory"]},
+      {"target":"concept-obstruction","label":"Principle: D6 obstruction","terms":["asymptotic-bulk obstruction","no decoupled D6 worldvolume limit","physical obstruction"]},
+      {"target":"concept-shared","label":"Semantics: shared D2 model","terms":["shared D2 decoupling semantics","shared brane-decoupling semantics","theory–world grounding"]},
+      {"target":"eq-effective","label":"Equation 1: effective coupling","terms":["g_eff","p−3"]},
+      {"target":"eq-validity","label":"Equation 2: validity inequalities","terms":["type-II upper-bound function","strict perturbative and controlled type-II inequalities"]},
+      {"target":"eq-nonoverlap","label":"Equation 3: nonoverlap","terms":["strict nonoverlap","cannot both be reliable"]},
+      {"target":"eq-d2-decoupling","label":"Equation 4: D2 limit","terms":["selected field-theory limit","surviving 2+1-dimensional"]},
+      {"target":"eq-d2-chart","label":"Equation 5: D2 thresholds","terms":["D2 thresholds","uplifted M2","AdS4"]},
+      {"target":"eq-d1-chart","label":"Equation 6: D1 thresholds","terms":["D1 thresholds","fundamental string","free orbifold CFT"]},
+      {"target":"eq-d0-chart","label":"Equation 7: D0 thresholds","terms":["D0 thresholds","eleven-dimensional wave","matrix black hole"]},
+      {"target":"eq-d4-chart","label":"Equation 8: D4 thresholds","terms":["D4 thresholds","compactified six-dimensional (0,2)"]},
+      {"target":"eq-fivebrane-chart","label":"Equation 9: fivebrane thresholds","terms":["D5 thresholds","S-dual NS5","IIA NS5"]},
+      {"target":"eq-d6-chart","label":"Equation 10: D6 thresholds","terms":["D6 thresholds","infrared SYM"]},
+      {"target":"eq-d6-obstruction","label":"Equation 11: nondecoupling","terms":["massive escape","Hawking radiation into asymptotic bulk","three distinct ingredients"]},
+      {"target":"eq-shared","label":"Equation 12: D2 grounding","terms":["selected D2 model","every shared claim"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

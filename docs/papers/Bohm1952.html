@@ -1,0 +1,1085 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Bohm's two 1952 hidden-variable papers.">
+  <title>A Suggested Interpretation of the Quantum Theory in Terms of Hidden Variables — The Logical Anatomy of Bohm 1952</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 023</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Quantum foundations</p>
+      <h1>A Suggested Interpretation of the Quantum Theory in Terms of “Hidden” Variables</h1>
+      <p class="subtitle">
+        The logical anatomy of polar Schrödinger dynamics, added configuration
+        guidance, effective collapse, equilibrium statistics, contextual
+        observables, nonlocality, and deterministic completion
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> David Bohm, Parts I and II</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.Bohm1952</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Main formal conclusion</span>
+          <span class="meta-value">A wave-only description supplemented by actual configuration and deterministic guidance is complete and empirically equivalent in the selected atomic observable sector, while its departures and relativistic completion remain speculative</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">10 routes · 42 semantic claims · 25 formal countermodels · 5 regimes · 2 original papers</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization separates ten routes across Bohm’s two 1952
+          papers. A polar decomposition of a one-particle Schrödinger solution
+          yields a density continuity equation and a Hamilton–Jacobi-like equation
+          containing a quantum potential; the p. 170 density, current,
+          continuity, Hamilton–Jacobi, and quantum-potential values are retained
+          as a typed regular-region formula bundle. This mathematical decomposition does
+          not supply an actual particle configuration. Bohm’s completion adds that
+          configuration, the guidance relations p = ∇S and v = ∇S/m, the action
+          of the quantum potential, and a complete wave-plus-configuration state. A supplied
+          existence-and-uniqueness calculation then yields forward-deterministic
+          continuous trajectories. Stationary and two-slit examples show,
+          respectively, that a particle can have zero velocity and kinetic energy
+          in a stationary state whose classical and quantum forces balance
+          without fixing the energy zero,
+          and that definite but
+          unpredictable slit passage can coexist with wave-mediated interference.
+          In many-body configuration space, local motion depends on remote
+          configuration and the wave mediates an effective many-particle
+          interaction. Separated scattering packets plus actual branch occupancy
+          produce a definite quantized transition and the standard outcome weight.
+          The apparatus route similarly turns nonoverlapping correlated packets
+          and exactly one actual apparatus configuration into a definite record
+          and an effective wave, with two nonzero squared-coefficient Born
+          weights while explicitly denying fundamental collapse. Quantum equilibrium is
+          preserved because the ensemble density and |ψ|² follow the same flow;
+          relaxation from arbitrary nonequilibrium is only expected and no
+          detailed proof is supplied. A standard momentum measurement can report
+          a value different from the particle’s premeasurement momentum because
+          the procedure transforms the wave and incompatible apparatus contexts
+          have different hidden-variable distributions. The EPR route retains
+          x₁ − x₂ = a and p₁ + p₂ = 0, instantaneous configuration-space
+          influence, and unchanged operational marginals rather than a
+          controllable quantum-equilibrium signal, while standard
+          relativistic predictions remain consistent. A deferred radiation-field
+          calculation assigns actual field-mode configurations and recovers
+          quantized photoelectric and Compton transfers with standard
+          probabilities. Finally, predictive probabilities and ensemble
+          probabilities can share the standard numerical weights while the
+          individual outcome remains determinate and the physical state does not
+          ontically branch. Empirical equivalence is retained only where standard
+          atomic quantum theory applies; proposed short-distance modifications are
+          unestablished and no relativistic completion is supplied.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement,
+        dependency, equation-level paraphrase, and epistemic qualifier in this
+        edition is taken only from <code>Bohm1952.lean</code>,
+        <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The article
+        keeps mathematical consequences of the Schrödinger equation separate from
+        Bohm’s added physical postulates, exactly as the Lean architecture does.
+        Its named calculation contracts are independent hypotheses; only their
+        result steps apply the selected local inputs to obtain conclusions.
+        Those steps reconstruct their physics from checked premise maps; they
+        do not extract witnesses from completed route certificates.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#polar-guidance">2 · Polar dynamics and guidance</a>
+      <a href="#one-particle">3 · One-particle examples</a>
+      <a href="#many-body">4 · Many-body transitions</a>
+      <a href="#measurement">5 · Measurement packets</a>
+      <a href="#equilibrium">6 · Equilibrium statistics</a>
+      <a href="#context-epr">7 · Context and EPR</a>
+      <a href="#radiation">8 · Radiation field</a>
+      <a href="#completion">9 · Completion and scope</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>The two papers are a network of independent calculations around one added ontology</h2>
+        </div>
+
+        <p class="lead dropcap">
+          The polar Schrödinger route provides a continuity equation and modified
+          Hamilton–Jacobi equation. The guidance route adds actual configuration
+          and deterministic dynamics. The other paper-local calculations record
+          one-particle examples, many-body transitions, apparatus packets,
+          equilibrium statistics, contextual observables, EPR analysis, and the
+          radiation field without claiming that page order has already supplied
+          their premises. Only the final completion assessment inherits the
+          certified deterministic-motion output of the guidance route, and its
+          completion step reconstructs that proposition from the checked premise
+          map before extracting forward determinism. The formalization never
+          treats the continuity equation as if it had already postulated a
+          particle.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-columns">
+            <div class="route-branch">
+              <div class="route-node entropy">
+                <strong>Independent: polar Schrödinger reduction</strong>
+                <span>ψ = R exp(iS/ℏ) · typed p. 170 continuity/Hamilton–Jacobi bundle · quantum potential</span>
+              </div>
+              <div class="route-node extension">
+                <strong>Independent: examples and many-body transitions</strong>
+                <span>stationary state · two slits · configuration-space nonlocality · quantized packets</span>
+              </div>
+              <div class="route-node extension">
+                <strong>Independent: measurement and context</strong>
+                <span>occupied apparatus packet · effective collapse · contextual momentum observable</span>
+              </div>
+              <div class="route-node extension">
+                <strong>Independent: equilibrium, EPR, and radiation field</strong>
+                <span>|ψ|² equivariance · influence without signal · field-mode configuration</span>
+              </div>
+            </div>
+            <div class="route-branch">
+              <div class="route-node mode">
+                <strong>Independent: added configuration dynamics</strong>
+                <span>actual position · p = ∇S · quantum force · deterministic continuous trajectory</span>
+              </div>
+              <div class="route-arrow" aria-hidden="true">↓</div>
+              <div class="route-node primary">
+                <strong>Only inherited route: supplemented completion and qualified scope</strong>
+                <span>deterministic individual outcome · standard statistics · atomic-regime equivalence · speculative extensions</span>
+              </div>
+            </div>
+          </div>
+          <figcaption id="route-caption">
+            Figure 1. The ten source-mapped routes. The principal source-map
+            conclusion is the supplemented completion, which consumes only the
+            certified guidance output. The other nine certified routes, including
+            the one-particle and radiation examples, remain independent
+            paper-local arguments rather than inherited premises.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>Retained qualification</th></tr></thead>
+          <tbody>
+            <tr><td>Polar Schrödinger decomposition</td><td><span class="status paper-derivation">mathematical paper derivation</span></td><td>It supplies equations, not an actual configuration.</td></tr>
+            <tr><td>Configuration and guidance</td><td><span class="status principle">added physical postulates</span></td><td>The ontology and guidance law are not derived from continuity.</td></tr>
+            <tr><td>Trajectory existence/uniqueness</td><td><span class="status principle">imported result</span></td><td>Integration of the guidance field is an explicit calculation input.</td></tr>
+            <tr><td>Packet, contextual, and EPR conclusions</td><td><span class="status interpretation">calculation + interpretation</span></td><td>Each retains its apparatus, branch, equilibrium, and configuration-space premises.</td></tr>
+            <tr><td>Equilibrium relaxation</td><td><span class="status expectation">author expectation</span></td><td>Equivariance is proved locally; arbitrary relaxation is not.</td></tr>
+            <tr><td>Radiation-field calculation</td><td><span class="status deferred">deferred calculation</span></td><td>The field-mode output is supplied as a named hypothesis.</td></tr>
+            <tr><td>Completion and empirical scope</td><td><span class="status interpretation">interpretive conclusion</span></td><td>Added postulates, sector-relative equivalence, and open extensions remain visible.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="polar-guidance">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>The Schrödinger equation supplies a flow; Bohm separately postulates what flows</h2>
+        </div>
+
+        <p class="lead">
+          The mathematical setup assumes a one-particle wave obeying the
+          Schrödinger equation in the atomic regime, a polar decomposition into
+          selected amplitude and phase, and the identity of the selected density
+          with the wave density.
+        </p>
+
+        <div class="equation" id="eq-polar">
+          P = R²,<br>
+          ∂<sub>t</sub>P + div(P∇S/m) = 0,<br>
+          ∂<sub>t</sub>S + |∇S|²/(2m) + V + U = 0,<br>
+          U = −(ℏ²/2m)(∇²R/R).
+          <span class="condition">the typed bundle uses actual coordinate derivatives, currents and amplitude Laplacians on an open, nonempty polar region with R ≠ 0; chart calibration, regularity and the same-wave polar representation remain explicit inputs</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Polar-decomposition theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The setup and supplied separation calculation yield the quantum-potential identity, modified Hamilton–Jacobi equation, wave-density continuity equation, and <code>PrintedPolarReductionFormulaBundle</code>. The formula is projected by <code>polar_decomposition_calculation_retains_printed_equations_five_six_and_eight</code> before the result consumes it; <code>named_polar_reduction_does_not_supply_printed_equations</code> blocks a name-only replacement.</p>
+          <span class="source-anchor"><code>schrodinger_polar_decomposition_yields_continuity_and_quantum_hamilton_jacobi</code> · Part I p. 170, equations (1)–(8)</span>
+        </div>
+
+        <h3>Added configuration and guidance</h3>
+        <p>
+          The second route begins with a genuinely new source-level physical premise:
+          the electron has an actual configuration at the initial time; its
+          momentum obeys p = ∇S and its velocity is v = ∇S/m; the quantum
+          potential acts on the electron at
+          its configuration; and the complete state is the selected wave together
+          with that configuration.
+        </p>
+
+        <div class="equation" id="eq-guidance">
+          actual configuration q(t₀),
+          &nbsp;&nbsp;p(q)=∇S(q),
+          &nbsp;&nbsp;v(q)=∇S(q)/m,
+          &nbsp;&nbsp;Q acts at q,
+          &nbsp;&nbsp;complete state = (ψ,q).
+          <span class="condition">the source map explicitly records p = grad S and v = grad S/m; these are added postulates</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>
+          The calculation supplies an actual phase-gradient initial-value
+          solution, a uniform spatial Lipschitz bound on the selected interval,
+          and calibrated clock and state representation. Coordinate continuity
+          and uniqueness among all admissible trajectories are derived. The
+          successor state decodes to the configuration of the same guidance
+          map used by probability transport. Universal forward determinism is
+          a separate explicit premise, not inferred from this interval result.
+        </p>
+
+        <p>
+          The distinction is substantive: the differentiable phase with
+          gradient 2 sqrt(|q|) admits q=0 and q=t^2 from the same initial
+          position on [0,1], but its velocity fails the Lipschitz condition.
+          This control does not assert the full Schrodinger/polar equations.
+          Likewise, the encoding q to q^2 can have a unique encoded successor
+          while erasing the sign of the physical configuration; the required
+          state decoder excludes that identification.
+        </p>
+        <span class="source-anchor"><code>trajectory_inputs_determine_the_actual_state</code> · <code>lipschitz_guidance_has_one_actual_history</code> · <code>certified_guidance_route_retains_actual_selected_trajectory</code></span>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Neutral descriptive transition</span><span class="status deduction">witnessed incompleteness + nonvacuous completeness</span></div>
+          <p>The admissible configuration element absent from the wave-only representation witnesses incompleteness. The supplemented description separately covers an inhabited admissible domain, and the generic descriptive-completeness theorem therefore excludes completeness of the wave-only description in the atomic regime. No determinism or empirical equivalence is used in this conclusion.</p>
+          <span class="source-anchor"><code>completion_setup_realizes_descriptive_completeness_transition</code> · Part I pp. 166–169</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Deterministic continuous-motion theorem</span><span class="status deduction">Lean checked from added postulates</span></div>
+          <p>Configuration/guidance postulates plus the supplied trajectory calculation establish a forward-deterministic continuous trajectory and retain the mass-normalized source guidance law.</p>
+          <span class="source-anchor"><code>added_configuration_guidance_and_uniqueness_yield_deterministic_continuous_motion</code> · <code>guidance_postulates_retain_printed_phase_gradient_and_mass</code> · Part I pp. 166, 170–171</span>
+        </div>
+
+        <div class="logic-note warning">
+          <h3>The ontology is not hidden in the algebra</h3>
+          <p>
+            <code>continuity_equation_does_not_supply_an_actual_configuration</code>
+            is the formal boundary: a density continuity equation can be derived
+            while the assertion of an actual configuration remains absent.
+          </p>
+        </div>
+      </section>
+
+      <section id="one-particle">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>Stationary energy and two-slit interference separate particle motion from wave effects</h2>
+        </div>
+
+        <h3>Real stationary spatial wave</h3>
+        <p class="lead">
+          For the selected stationary state with a real spatial wave, the supplied
+          calculation sets the particle momentum to zero and the particle at rest.
+          Its particle kinetic energy vanishes and the classical and quantum
+          forces balance. A nonzero total energy need not be particle motion;
+          stationarity does not fix the sign or zero of that energy.
+        </p>
+
+        <div class="equation" id="eq-stationary">
+          real stationary wave
+          &nbsp;⇒&nbsp;
+          ∇S = 0,
+          &nbsp;p = 0,
+          &nbsp;v = 0,
+          &nbsp;E<sub>kinetic</sub> = 0,
+          &nbsp;E<sub>total</sub> = V + Q,
+          &nbsp;F<sub>classical</sub> + F<sub>quantum</sub> = 0.
+          <span class="condition">stationary-state calculation in the encoded atomic regime; positive energy requires a separate sign premise</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <h3>A normalized stationary-wave test</h3>
+        <div class="equation" id="eq-bohm-actual-stationary-wave">
+          hbar=m=1; V(x)=x^2/2.<br>
+          A(x)=sqrt(1/sqrt(pi))*exp(-x^2/2); psi_t(x)=A(x)*exp(-i*t/2).<br>
+          i*d_t psi=-(1/2)*d_xx psi+V*psi; nu_t=N(0,1/2).<br>
+          v=Im(d_x psi/psi)=0; E=-d_t phase=1/2.<br>
+          Q=-A''/(2*A)=(1-x^2)/2; -V'-Q'=0.
+          <span class="condition">The same actual wave supplies the Born law, derivatives, guidance, energy, and quantum potential. At x=0, Q=1/2 is nonzero. This is a constructed control, not an extra calculation attributed to Bohm.</span>
+          <span class="eqno">(3a)</span>
+        </div>
+        <span class="source-anchor"><code>the_actual_wave_is_an_energy_eigenstate</code> · <code>the_quantum_potential_uses_the_same_actual_wave_amplitude</code> · <code>the_actual_classical_and_quantum_forces_balance</code></span>
+        <div class="equation" id="eq-bohm-energy-origin">
+          V_C(x)=V(x)+C; psi_C(t,x)=exp(-i*C*t)*psi_t(x).<br>
+          nu_C(t)=nu_t; v_C(t,x)=0; E_C(t)=E(t)+C.<br>
+          C=-1 gives E_C=-1/2 with normalized stationary rest.
+          <span class="condition">The shifted wave solves the actual shifted Schrodinger equation. This is the constant-potential freedom of the nonrelativistic fixed-particle model, not a claim about gravitational vacuum energy.</span>
+          <span class="eqno">(3b)</span>
+        </div>
+        <span class="source-anchor"><code>normalized_stationary_rest_does_not_require_positive_total_energy</code> · <code>stationary_example_retains_zero_velocity_and_kinetic_energy</code></span>
+
+        <h3>Two-slit wave and actual passage</h3>
+        <p>
+          In the two-slit setup the electron has an actual configuration. The
+          calculation gives it a definite slit passage but denies that this
+          passage is predictable. Meanwhile the wave produces the interference
+          pattern and mediates dependence on the slit arrangement.
+        </p>
+
+        <div class="equation" id="eq-two-slit">
+          definite actual slit passage
+          + unpredictable branch
+          + wave-mediated slit dependence
+          &nbsp;⇒&nbsp;
+          interference pattern.
+          <span class="condition">definite trajectory and interference coexist without making the path predictable</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>One-particle examples theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The two supplied calculations jointly establish the stationary energy/force balance and interference conclusions without mistaking nonzero energy for particle motion.</p>
+          <span class="source-anchor"><code>stationary_and_two_slit_examples_separate_actual_motion_from_wave_effects</code> · <code>stationary_example_retains_zero_velocity_and_kinetic_energy</code> · Part I pp. 173–174</span>
+        </div>
+      </section>
+
+      <section id="many-body">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>Configuration-space dynamics supplies nonlocal dependence and selects one quantized transition packet</h2>
+        </div>
+
+        <p class="lead">
+          The many-body setup contains a configuration-space wave and its guidance
+          relation. Its calculation says that local motion depends on remote
+          configuration and that the wave mediates an effective many-body
+          interaction.
+        </p>
+
+        <div class="equation" id="eq-many-body">
+          many-body ψ(q₁,…,q<sub>N</sub>)
+          &nbsp;⇒&nbsp;
+          motion of one coordinate depends on the remote configuration
+          &nbsp;⇒&nbsp;
+          effective many-body interaction.
+          <span class="condition">configuration-space dependence, not a local single-particle wave account</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>
+          A second subroute starts with an interacting wave whose asymptotic
+          packets separate, an actual configuration occupying one selected branch,
+          and a correlation between that branch and an outcome. The calculation
+          gives quantized transfer in the selected branch, makes the unoccupied
+          branches dynamically irrelevant, and equates the ensemble probability
+          of the selected outcome with its wave weight.
+        </p>
+
+        <div class="equation" id="eq-transition">
+          separated packets + actual occupied branch
+          &nbsp;⇒&nbsp;
+          definite correlated quantized transfer,
+          <br>
+          P<sub>ensemble</sub>(outcome) = weight<sub>ψ</sub>(outcome).
+          <span class="condition">standard transition probability retained alongside definite branch occupancy</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Many-body transition theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The configuration-space and transition-packet calculations establish nonlocal dependence, effective interaction, selected quantized transfer, branch irrelevance, and the standard weight equality.</p>
+          <span class="source-anchor"><code>configuration_space_dynamics_and_packet_selection_explain_correlated_quantized_transitions</code> · Part I pp. 174–177</span>
+        </div>
+      </section>
+
+      <section id="measurement">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>Nonoverlapping apparatus packets yield effective collapse without fundamental wave collapse</h2>
+        </div>
+
+        <p class="lead">
+          The measurement interaction correlates branches of the wave with
+          apparatus packets. Those packets do not overlap, exactly one actual
+          apparatus configuration lies in one selected branch, and that branch
+          correlates with a definite outcome while both wave branches retain
+          their nonzero squared-coefficient probabilities.
+        </p>
+
+        <div class="equation" id="eq-effective-collapse">
+          nonoverlapping apparatus packets
+          + actual configuration in branch b
+          &nbsp;⇒&nbsp;
+          definite record and effective wave = b,
+          <br>
+          unoccupied branches dynamically irrelevant,
+          &nbsp;&nbsp;no fundamental collapse,
+          <br>
+          one actual outcome; P<sub>left</sub> = |c<sub>left</sub>|²,
+          &nbsp;P<sub>right</sub> = |c<sub>right</sub>|².
+          <span class="condition">both Born weights can remain nonzero without ontically multiple outcomes</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Effective-collapse theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The apparatus-packet setup and calculation establish one actual occupied outcome, both explicit Born weights, definite record, occupied effective wave, unoccupied-branch irrelevance, and absence of fundamental collapse.</p>
+          <span class="source-anchor"><code>nonoverlapping_apparatus_packets_and_actual_configuration_yield_effective_collapse</code> · <code>apparatus_measurement_retains_one_actual_outcome_and_born_weights</code> · Part II pp. 181–182, equations (8)–(11)</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>Effective is not fundamental</h3>
+          <p>
+            The countermodel <code>effective_branch_selection_does_not_require_fundamental_collapse</code>
+            records exactly this distinction. Branch separation and actual
+            occupancy can make one packet effective while the total wave does not
+            undergo a fundamental collapse.
+          </p>
+        </div>
+      </section>
+
+      <section id="equilibrium">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>Equivariance preserves quantum equilibrium; it does not prove arbitrary relaxation into it</h2>
+        </div>
+
+        <p class="lead">
+          The equilibrium setup assumes equality of the initial ensemble and
+          Born measures. The calculation supplies their common configuration
+          transport and the state/density regularity; it no longer supplies the
+          desired later equality. The shared theorem derives that equality.
+        </p>
+
+        <div class="equation" id="eq-equivariance">
+          ρ(t₀)=|ψ(t₀)|²
+          + common guided continuity flow
+          &nbsp;⇒&nbsp;
+          ρ(t)=|ψ(t)|².
+          <span class="condition">equivariance: preservation of equilibrium once assumed</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="equation" id="eq-bohm-born-transport">
+          For measurable events A: nu_t(A)=integral_A |psi_t(q)|^2 d lambda(q).<br>
+          nu_t=(Phi_s,t)_*nu_s; mu_t=(Phi_s,t)_*mu_s.<br>
+          mu_s=nu_s implies mu_t=nu_t, with normalized laws at both times.
+          <span class="condition">The initial wave is square-integrable and its Born law normalized; the later wave is a.e. strongly measurable. The flow map is a.e. measurable under both initial laws. The nonvacuous result also requires s!=t and an initial event with probability strictly between zero and one.</span>
+          <span class="eqno">(8a)</span>
+        </div>
+        <p>
+          The source ensemble-density representative is nonnegative and a.e.
+          measurable. The original wave-density readout is calibrated to the
+          squared complex wave at both endpoints. Common transport preserves
+          probability normalization; later measurability then gives square
+          integrability. Constructing this transport from the source continuity
+          and guidance equations remains an explicit analytic input.
+        </p>
+        <span class="source-anchor"><code>the_actual_guided_ensemble_realizes_nonvacuous_born_equivariance</code> · <code>actual_configuration_transport_derives_later_density_agreement</code> · <code>actual_equivariance_retains_the_source_density_calibration</code></span>
+
+        <p>
+          The same transport map must also solve the phase-gradient guidance
+          equation on a nonzero real-time interval, for almost every initial
+          Born configuration. Its initial value, coordinate decoder, and clock
+          are calibrated to the physical configuration and source fields.
+          Positive density on the regular node-free chart then identifies each
+          actual trajectory derivative with j/rho. Initial ensemble agreement
+          transfers this almost-everywhere statement to the actual ensemble;
+          the certified equilibrium conclusion retains it.
+        </p>
+        <p>
+          Endpoint pushforwards alone are insufficient: the path
+          q(t)=q(0)+t(1-t) returns every configuration at t=1 and preserves a
+          normalized stationary Gaussian at the endpoints, but violates zero
+          phase-gradient guidance in between. An independent normalized moving
+          Gaussian tests actual phase-derived motion and transport; it is a
+          kinematic test, not an asserted free Schrodinger solution. Existence,
+          uniqueness, global node avoidance, and the analytic derivation of
+          measure transport from continuity remain separate obligations.
+        </p>
+        <span class="source-anchor"><code>actual_equivariance_uses_the_phase_gradient_guidance_flow</code> · <code>certified_equilibrium_route_retains_actual_guidance</code> · <code>correct_born_pushforwards_do_not_establish_guidance</code></span>
+
+        <p>
+          This route is also adapted to the shared guided-density framework. The
+          local setup and calculation establish the direct nonvacuous proposition
+          requiring initial agreement, common evolution, and later agreement
+          together. That direct output reconstructs every shared equivariance
+          claim. The adapter grounds only the selected pre-output setup in a
+          framework-as-theory and an explicit world record; it does not assume the
+          propagation calculation or later agreement.
+        </p>
+
+        <span class="source-anchor"><code>bohm_route_realizes_shared_guided_density_equivariance</code> · <code>bohm_route_exhibits_nonvacuous_shared_guided_density_equivariance</code> · <code>grounded_bohm_equivariance_transfers_every_shared_claim</code></span>
+
+        <p>
+          <code>bohm_source_inputs_establish_equivariance_setup_and_calculation</code>
+          derives the setup from polar continuity, guidance, ensemble
+          continuity, and their common-flow calculation.
+          <code>bohm_source_inputs_make_shared_equivariance_route_applicable</code>
+          then enters the shared route. The conclusions
+          <code>bohm_source_inputs_realize_structural_guided_density_equivariance_explanation</code>
+          and
+          <code>bohm_source_inputs_realize_source_structural_guided_density_equivariance_explanation</code>
+          distinguish the mechanism-neutral explanation from the one retaining
+          Bohm's typed derivation.
+        </p>
+
+        <h3>Relaxation remains an expectation</h3>
+        <p>
+          A separate assessment says relaxation toward wave density is expected
+          but explicitly denies that a detailed proof has been supplied. The
+          qualified theorem conjoins this expectation with the proved preservation
+          result; it does not infer relaxation from equivariance.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Equilibrium and relaxation theorem</span><span class="status expectation">preservation proved; relaxation expected</span></div>
+          <p>The common-flow calculation preserves the equilibrium density, while the author assessment keeps general relaxation plausible but unproved.</p>
+          <span class="source-anchor"><code>equilibrium_is_preserved_while_general_relaxation_remains_an_expectation</code> · Part I p. 171; Part II pp. 185–186, with the explicit proof disclaimer on p. 186</span>
+        </div>
+
+        <div class="logic-note warning">
+          <h3>Preservation is not convergence</h3>
+          <p>
+            The actual stationary oscillator preserves its Born ensemble, while
+            a displaced Gaussian follows the same zero-velocity flow without ever
+            acquiring exact Born equilibrium. The earlier scalar history remains
+            a formula-level illustration; the fidelity boundary now uses actual
+            normalized waves, dynamics, and probability measures.
+          </p>
+        </div>
+        <div class="equation" id="eq-bohm-exact-transport-scope">
+          With common transport and a measurable embedding Phi_s,t:<br>
+          mu_t=nu_t if and only if mu_s=nu_s.<br>
+          In the stationary control, nu_t=N(0,1/2), mu_t=N(1,1/2), and Phi_s,t=id.
+          <span class="condition">This excludes finite-time exact fine-grained equilibration in the selected flow. It does not rule out weak, asymptotic, or coarse-grained relaxation, modified dynamics, or Bohm's proposed chaotic macroscopic mechanism. Forward equivariance does not assume a global inverse through nodes.</span>
+          <span class="eqno">(8b)</span>
+        </div>
+        <span class="source-anchor"><code>the_actual_displaced_ensemble_never_reaches_exact_born_equilibrium</code></span>
+      </section>
+
+      <section id="context-epr">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>Measured observables are apparatus-contextual, while EPR influence is nonlocal but nonsignalling in equilibrium</h2>
+        </div>
+
+        <h3>A standard momentum measurement need not reveal prior momentum</h3>
+        <p class="lead">
+          In the selected run, the standard procedure produces a record indicating
+          a measured value for the momentum quantity. The calculation nevertheless
+          assigns a different actual premeasurement momentum value, denies that the
+          measured value was the premeasurement value, says the procedure
+          transforms the wave, and makes the apparatus context affect the outcome.
+          Position and momentum apparatuses also carry distinct hidden
+          configurations and distinct context-dependent hidden-variable
+          distributions.
+        </p>
+
+        <div class="equation" id="eq-contextual-momentum">
+          p<sub>actual, before</sub> ≠ p<sub>recorded</sub>,
+          &nbsp;&nbsp;
+          standard procedure transforms ψ,
+          &nbsp;&nbsp;
+          apparatus context affects outcome,
+          <br>
+          ρ<sub>position apparatus</sub> ≠ ρ<sub>momentum apparatus</sub>.
+          <span class="condition">therefore this indicated run actively misreports the premeasurement particle momentum</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Contextual-momentum theorem</span><span class="status interpretation">measurement interpretation</span></div>
+          <p>The measurement run and supplied calculation establish the actual value, its mismatch with the record, a positive witness of active unfaithfulness, wave transformation, and apparatus dependence. The conclusion cannot hold merely because no run occurred.</p>
+          <span class="source-anchor"><code>standard_momentum_observable_need_not_reveal_premeasurement_particle_momentum</code> · <code>contextual_measurement_retains_distinct_apparatus_distributions</code> · Part II pp. 183–184</span>
+        </div>
+
+        <h3>EPR-correlated configuration-space wave</h3>
+        <p>
+          The EPR setup is both correlated and many-body in configuration space,
+          retaining x₁ − x₂ = a and p₁ + p₂ = 0.
+          The calculation says a distant measurement choice changes conditional
+          motion and transmits an instantaneous configuration-space influence. In
+          quantum equilibrium it simultaneously denies a controllable signal and
+          retains the standard relativistically consistent predictions.
+        </p>
+
+        <div class="equation" id="eq-epr">
+          distant choice
+          &nbsp;⇒&nbsp;
+          instantaneous configuration-space influence,
+          <br>
+          x₁ − x₂ = a,&nbsp;p₁ + p₂ = 0,
+          &nbsp;remote momentum changes,
+          <br>
+          quantum equilibrium
+          &nbsp;⇒&nbsp;
+          unchanged remote operational marginal + no controllable signal.
+          <span class="condition">nonlocal influence and operational no-signalling are distinct claims</span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>EPR nonlocality theorem</span><span class="status interpretation">configuration-space interpretation</span></div>
+          <p>The EPR setup and calculation establish distant conditional change, instantaneous influence, absence of an equilibrium signal, and relativistic consistency of standard predictions.</p>
+          <span class="source-anchor"><code>epr_route_is_nonlocal_but_not_a_controllable_signal_in_quantum_equilibrium</code> · <code>epr_analysis_retains_equal_marginal_and_remote_motion_change</code> · Part II pp. 186–187</span>
+        </div>
+
+        <p>
+          The countermodel <code>instantaneous_configuration_influence_does_not_itself_supply_a_signal</code>
+          prevents the first half of this conjunction from being substituted for
+          the second.
+        </p>
+      </section>
+
+      <section id="radiation">
+        <div class="section-head">
+          <span class="section-number">08</span>
+          <h2>Actual field-mode configurations extend packet selection to radiation quanta</h2>
+        </div>
+
+        <p class="lead">
+          Appendix A supplies a radiation mode with an actual configuration and a
+          radiation super-wave functional. The field calculation is explicitly
+          classified as deferred in the source map.
+        </p>
+
+        <div class="equation" id="eq-radiation">
+          actual field-mode configuration + super-wave functional
+          &nbsp;⇒&nbsp;
+          field quantum potential,
+          <br>
+          separated photoelectric and Compton packets
+          &nbsp;⇒&nbsp;
+          quantized energy transfer + standard probabilities.
+          <span class="condition">the exact Appendix A calculation is a supplied proposition-valued input</span>
+          <span class="eqno">(11)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Radiation-quantum theorem</span><span class="status deferred">deferred calculation input</span></div>
+          <p>The field setup and supplied calculation establish quantum-potential modification, packet separation, quantized transfer, and standard photoelectric and Compton probabilities.</p>
+          <span class="source-anchor"><code>field_configuration_and_superwave_extend_packet_logic_to_radiation_quanta</code> · Part II Appendix A, pp. 189–191</span>
+        </div>
+      </section>
+
+      <section id="completion">
+        <div class="section-head">
+          <span class="section-number">09</span>
+          <h2>The completion is deterministic at the individual level and probabilistic at the predictive and ensemble levels</h2>
+        </div>
+
+        <p class="lead">
+          The completion setup selects an observable sector. It states that actual
+          configuration is physically admissible but absent from the wave-only
+          representation, that a configuration supplement extends the wave-only
+          description to a completed description, that the result is complete in
+          the atomic regime, that the selected dynamics governs physical systems,
+          that the selected electron is an actual physical system, and that the completed and wave-only descriptions are empirically
+          equivalent in the selected sector.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Supplemented deterministic completion</span><span class="status interpretation">added ontology + empirical equivalence</span></div>
+          <p>The completion setup and forward determinism establish a configuration-supplemented, complete, deterministic, empirically equivalent description whose dynamics governs the selected physical electron. The corresponding universal law alone is kept distinct because it can hold over an empty physical-system scope.</p>
+          <span class="source-anchor"><code>paper_realizes_supplemented_deterministic_completion</code> · Part I p. 166; Part II pp. 180, 188</span>
+        </div>
+
+        <h3>Predictive branching without ontic branching</h3>
+        <p>
+          The wave-only description gives positive weight to two distinct outcomes.
+          A separate determinacy premise says every physically possible outcome of
+          the actual state equals the selected outcome. Lean then proves that the
+          description branches predictively while the physical state does not
+          branch ontically.
+        </p>
+
+        <div class="equation" id="eq-probability-roles">
+          multiple positive predictive weights
+          + one determinate physically possible outcome
+          &nbsp;⇒&nbsp;
+          predictive branching but no ontic branching.
+          <span class="condition">probability does not imply fundamental individual indeterminacy in the encoded completion</span>
+          <span class="eqno">(12)</span>
+        </div>
+
+        <p>
+          With standard statistics and agreement between ensemble probability and
+          wave weight, a further theorem keeps three roles distinct: predictive
+          probability, ensemble probability, and ontic possibility. The first two
+          may share the same numerical weight while the third remains unbranched.
+        </p>
+
+        <span class="source-anchor"><code>probabilistic_predictions_coexist_with_a_determinate_individual_outcome</code> · <code>standard_statistics_and_hidden_configuration_keep_probability_roles_distinct</code></span>
+
+        <h3>Qualified empirical and extension scope</h3>
+        <p>
+          The paper scope says standard quantum theory applies in the atomic
+          regime and the interpretations are not experimentally distinguishable
+          there. A short-distance modification is proposed but not established,
+          and no relativistic completion is supplied in the encoded short-distance
+          regime. Thus empirical equivalence is local to the domain where current
+          quantum theory applies; proposed departures remain speculative.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Qualified empirical-scope theorem</span><span class="status open">short-distance and relativistic obligations open</span></div>
+          <p>The scope assessment is projected unchanged into the five-part qualified conclusion.</p>
+          <span class="source-anchor"><code>empirical_equivalence_is_atomic_regime_scoped_and_short_distance_extensions_remain_speculative</code> · Part I p. 179; Part II pp. 187–188</span>
+        </div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Concept guide</h2>
+        </div>
+
+        <p>
+          Terms linked throughout the article resolve to these paper-local
+          definitions and conclusions.
+        </p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-polar" data-concept-definition>
+            <h3>Polar Schrödinger reduction</h3>
+            <p>The amplitude–phase decomposition yielding a typed p. 170 regular-region bundle for P = R², current continuity, the quantum-potential-modified Hamilton–Jacobi equation, and U = −(ℏ²/2m)(∇²R/R).</p>
+            <span class="source-anchor"><code>PolarDecompositionCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-guidance" data-concept-definition>
+            <h3>Configuration guidance</h3>
+            <p>The added actual configuration, phase momentum, quantum-potential action, and complete wave-plus-configuration state.</p>
+            <span class="source-anchor"><code>ConfigurationGuidancePostulates</code></span>
+          </article>
+          <article class="concept-entry" id="concept-determinism" data-concept-definition>
+            <h3>Deterministic continuous motion</h3>
+            <p>Actual guidance trajectories and decoded physical successor states, with interval uniqueness derived from an explicit Lipschitz condition and universal determinism kept as a separate premise.</p>
+            <span class="source-anchor"><code>TrajectoryExistenceUniquenessCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-quantum-potential" data-concept-definition>
+            <h3>Quantum potential</h3>
+            <p>The amplitude-defined additional potential in the Hamilton–Jacobi equation, asserted to act on the actual configuration.</p>
+            <span class="source-anchor"><code>quantumPotentialIdentity</code></span>
+          </article>
+          <article class="concept-entry" id="concept-many-body" data-concept-definition>
+            <h3>Configuration-space nonlocality</h3>
+            <p>Dependence of local motion on remote coordinates through the many-body configuration-space wave.</p>
+            <span class="source-anchor"><code>ManyBodyCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-packets" data-concept-definition>
+            <h3>Packet selection</h3>
+            <p>Actual configuration occupies one separated branch, making unoccupied branches dynamically irrelevant for the selected outcome.</p>
+            <span class="source-anchor"><code>TransitionPacketCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-collapse" data-concept-definition>
+            <h3>Effective collapse</h3>
+            <p>A definite occupied apparatus packet and effective wave without fundamental collapse of the total wave.</p>
+            <span class="source-anchor"><code>MeasurementPacketCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-equivariance" data-concept-definition>
+            <h3>Guided-density equivariance</h3>
+            <p>Preservation of equality between ensemble density and wave density when both follow the same guided continuity flow.</p>
+            <span class="source-anchor"><code>EquivarianceCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-relaxation" data-concept-definition>
+            <h3>Relaxation expectation</h3>
+            <p>The expectation that nonequilibrium approaches wave density, paired with the explicit absence of a detailed proof.</p>
+            <span class="source-anchor"><code>RelaxationAssessment</code></span>
+          </article>
+          <article class="concept-entry" id="concept-contextual" data-concept-definition>
+            <h3>Contextual observable</h3>
+            <p>An actual indicated measurement outcome shaped by wave transformation and apparatus context, together with a complete mathematical state, quantity, assignment, and value representation whose physical value is witnessed to be absent from the premeasurement particle quantity.</p>
+            <span class="source-anchor"><code>ContextualObservableCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-epr" data-concept-definition>
+            <h3>EPR influence without signal</h3>
+            <p>Instantaneous configuration-space influence with no controllable signal in quantum equilibrium.</p>
+            <span class="source-anchor"><code>EPRCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-radiation" data-concept-definition>
+            <h3>Radiation-field extension</h3>
+            <p>Actual field-mode configuration and super-wave packet logic for quantized photoelectric and Compton transfers.</p>
+            <span class="source-anchor"><code>RadiationFieldCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-completion" data-concept-definition>
+            <h3>Supplemented completion</h3>
+            <p>A configuration-extended deterministic description complete and empirically equivalent in a selected atomic observable sector.</p>
+            <span class="source-anchor"><code>CompletionSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-probability" data-concept-definition>
+            <h3>Distinct probability roles</h3>
+            <p>Numerically aligned predictive and ensemble probabilities alongside one determinate, nonbranching physical outcome.</p>
+            <span class="source-anchor"><code>DistinctProbabilityRoleResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition>
+            <h3>Qualified empirical scope</h3>
+            <p>Atomic-regime equivalence with unestablished short-distance modification and no supplied relativistic completion.</p>
+            <span class="source-anchor"><code>PaperScopeAssessment</code></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares ten routes and forty-one semantic atoms.
+          Coverage interprets every atom and provides a realization theorem for
+          every route from twenty-seven raw paper-local inputs rather than
+          assumed route certificates.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Declared dependencies</th><th>Principal output</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Schrödinger decomposition</td><td>—</td><td>Continuity and quantum Hamilton–Jacobi equations</td><td><span class="status paper-derivation">mathematical derivation</span></td></tr>
+            <tr><td>Configuration guidance</td><td>—</td><td>Deterministic continuous motion</td><td><span class="status principle">added postulates + imported calculation</span></td></tr>
+            <tr><td>One-particle examples</td><td>—</td><td>Stationary-state and two-slit conclusions</td><td><span class="status paper-derivation">paper calculations</span></td></tr>
+            <tr><td>Many-body transitions</td><td>—</td><td>Nonlocal dependence and quantized packet transition</td><td><span class="status paper-derivation">configuration-space and scattering calculations</span></td></tr>
+            <tr><td>Measurement packets</td><td>—</td><td>Effective collapse without fundamental collapse</td><td><span class="status paper-derivation">apparatus-packet calculation</span></td></tr>
+            <tr><td>Equilibrium statistics</td><td>—</td><td>Equivariance and qualified relaxation</td><td><span class="status expectation">derivation + author expectation</span></td></tr>
+            <tr><td>Contextual observables</td><td>—</td><td>Contextual momentum conclusion</td><td><span class="status interpretation">measurement interpretation</span></td></tr>
+            <tr><td>EPR nonlocality</td><td>—</td><td>Influence without equilibrium signal</td><td><span class="status interpretation">configuration-space interpretation</span></td></tr>
+            <tr><td>Radiation field</td><td>—</td><td>Quantized radiation transfer and probabilities</td><td><span class="status deferred">deferred field calculation</span></td></tr>
+            <tr><td>Completion and scope</td><td>Configuration guidance</td><td>Completion, statistical determinism, qualified scope</td><td><span class="status interpretation">interpretive synthesis + open obligations</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Schrödinger route · <code>schrodinger_decomposition_route_is_semantically_realized</code></summary><div>Certifies the polar setup, decomposition calculation, printed p. 170 formula step, and continuity/Hamilton–Jacobi conclusion from its checked premise map.</div></details>
+        <details><summary>Guidance route · <code>configuration_guidance_route_is_semantically_realized</code></summary><div>Independently certifies the added postulates, trajectory calculation, and deterministic motion from its checked premise map.</div></details>
+        <details><summary>Examples route · <code>one_particle_examples_route_is_semantically_realized</code></summary><div>Independently certifies both stationary-state and two-slit calculations and their joint conclusion from the four checked premises.</div></details>
+        <details><summary>Many-body route · <code>many_body_transitions_route_is_semantically_realized</code></summary><div>Independently certifies configuration-space nonlocality and the correlated transition-packet result from their separate checked premise pairs.</div></details>
+        <details><summary>Measurement route · <code>measurement_packets_route_is_semantically_realized</code></summary><div>Independently certifies apparatus-packet selection and effective collapse from its checked premise map.</div></details>
+        <details><summary>Equilibrium route · <code>equilibrium_statistics_route_is_semantically_realized</code></summary><div>Independently certifies equivariance and retains relaxation only as an expectation, with each result rebuilt from its checked premises.</div></details>
+        <details><summary>Contextual route · <code>contextual_observables_route_is_semantically_realized</code></summary><div>Independently certifies the non-faithful, apparatus-contextual momentum conclusion from its checked premise map.</div></details>
+        <details><summary>EPR route · <code>epr_nonlocality_route_is_semantically_realized</code></summary><div>Independently certifies nonlocal influence, no equilibrium signal, and standard relativistic predictions from its checked premise map.</div></details>
+        <details><summary>Radiation route · <code>radiation_field_route_is_semantically_realized</code></summary><div>Independently certifies the field-mode setup, deferred calculation, and radiation conclusion from its checked premise map.</div></details>
+        <details><summary>Completion route · <code>completion_and_scope_route_is_semantically_realized</code></summary><div>Uses the certified configuration-guidance route for dependency availability, reconstructs deterministic motion from the checked completion-step premises, and certifies the neutral descriptive transition, supplemented deterministic completion, determinate-outcome result, and qualified empirical scope.</div></details>
+
+        <h3>Formal non-implications</h3>
+        <table>
+          <thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead>
+          <tbody>
+            <tr><td>Regular polar sector, Hamilton–Jacobi relation, and quantum potential</td><td>The full printed p. 170 system, including continuity</td><td><code>named_polar_reduction_does_not_supply_printed_equations</code></td></tr>
+            <tr><td>Conserved density</td><td>Actual configuration</td><td><code>continuity_equation_does_not_supply_an_actual_configuration</code></td></tr>
+            <tr><td>Actual normalized stationary dynamics and preserved Born equilibrium</td><td>Finite-time exact equilibration of a displaced ensemble</td><td><code>the_actual_displaced_ensemble_never_reaches_exact_born_equilibrium</code></td></tr>
+            <tr><td>Actual normalized rest after a constant potential shift</td><td>A positive total-energy origin</td><td><code>normalized_stationary_rest_does_not_require_positive_total_energy</code></td></tr>
+            <tr><td>Separated apparatus branches with actual occupancy</td><td>Fundamental collapse</td><td><code>effective_branch_selection_does_not_require_fundamental_collapse</code></td></tr>
+            <tr><td>Instantaneous influence</td><td>Controllable signal</td><td><code>instantaneous_configuration_influence_does_not_itself_supply_a_signal</code></td></tr>
+          </tbody>
+        </table>
+        <p>The equilibrium and stationary-energy boundaries now use actual Gaussian waves and measures. Other controls retain finite source-formula, packet-support, or remote-configuration data; they do not thereby construct a complete microscopic measurement model.</p>
+
+        <div class="logic-note">
+          <h3>Exhaustive coverage and inherited status</h3>
+          <p>
+            <code>route_semantic_realization_is_exhaustive</code> constructs all
+            ten route certificates from raw paper-local inputs. Coverage uses
+            conclusion-only certification only for premise-free source contracts;
+            every substantive result rebuilds its physics from the exact checked
+            premise map and contains no route-certificate output extraction.
+            Dedicated source-map audits retain author-expectation status in
+            relaxation, deferred-calculation status in the radiation result,
+            added-physical-postulate ancestry in the completion, and open
+            short-distance and relativistic obligations in the scope.
+          </p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>
+          D. Bohm, <em>A Suggested Interpretation of the Quantum Theory in Terms
+          of “Hidden” Variables. I</em>, Physical Review 85 (1952), 166–179; and
+          <em>II</em>, Physical Review 85 (1952), 180–193. All page and equation
+          locators above are stored in <code>SourceMap.lean</code>.
+        </p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (115)</h3>
+            <p class="identifier-run"><code>source_guidance_retains_phase_gradient_momentum_and_velocity</code><span aria-hidden="true"> · </span><code>phase_gradient_momentum_does_not_supply_mass_normalized_velocity</code><span aria-hidden="true"> · </span><code>source_stationary_particle_has_zero_motion_and_positive_energy</code><span aria-hidden="true"> · </span><code>positive_stationary_energy_does_not_require_particle_motion</code><span aria-hidden="true"> · </span><code>stationary_rest_does_not_remove_the_quantum_potential</code><span aria-hidden="true"> · </span><code>stationary_rest_does_not_supply_classical_quantum_force_balance</code><span aria-hidden="true"> · </span><code>source_packets_have_one_actual_outcome_and_two_born_weights</code><span aria-hidden="true"> · </span><code>separated_packets_do_not_select_an_actual_occupied_branch</code><span aria-hidden="true"> · </span><code>correlated_packet_centers_do_not_supply_nonoverlap</code><span aria-hidden="true"> · </span><code>occupied_packet_does_not_remove_the_other_wave_branch</code><span aria-hidden="true"> · </span><code>born_weighted_branches_do_not_imply_multiple_actual_outcomes</code><span aria-hidden="true"> · </span><code>squared_wave_weights_do_not_supply_ensemble_probability_agreement</code><span aria-hidden="true"> · </span><code>source_contextual_measurement_retains_apparatus_hidden_variables</code><span aria-hidden="true"> · </span><code>identical_system_configuration_does_not_determine_contextual_outcome</code><span aria-hidden="true"> · </span><code>contextual_apparatuses_do_not_share_one_hidden_variable_distribution</code><span aria-hidden="true"> · </span><code>different_apparatus_configurations_do_not_fix_distribution_context</code><span aria-hidden="true"> · </span><code>measured_momentum_need_not_equal_premeasurement_particle_momentum</code><span aria-hidden="true"> · </span><code>source_epr_correlations_change_motion_without_changing_signal_marginal</code><span aria-hidden="true"> · </span><code>epr_state_correlations_do_not_supply_remote_configuration_influence</code><span aria-hidden="true"> · </span><code>unchanged_operational_marginal_does_not_imply_local_particle_motion</code><span aria-hidden="true"> · </span><code>the_actual_amplitude_is_positive</code><span aria-hidden="true"> · </span><code>the_squared_amplitude_is_the_gaussian_density</code><span aria-hidden="true"> · </span><code>the_actual_wave_has_the_stationary_born_density</code><span aria-hidden="true"> · </span><code>the_actual_wave_is_square_integrable</code><span aria-hidden="true"> · </span><code>the_actual_born_measure_is_the_stationary_gaussian</code><span aria-hidden="true"> · </span><code>the_amplitude_has_its_actual_derivative</code><span aria-hidden="true"> · </span><code>the_amplitude_has_its_actual_second_derivative</code><span aria-hidden="true"> · </span><code>the_wave_has_its_actual_spatial_derivative</code><span aria-hidden="true"> · </span><code>the_wave_has_its_actual_second_spatial_derivative</code><span aria-hidden="true"> · </span><code>the_phase_has_its_actual_derivative</code><span aria-hidden="true"> · </span><code>the_wave_has_its_actual_time_derivative</code><span aria-hidden="true"> · </span><code>the_actual_phase_has_positive_stationary_energy</code><span aria-hidden="true"> · </span><code>the_actual_wave_is_an_energy_eigenstate</code><span aria-hidden="true"> · </span><code>the_actual_wave_satisfies_schrodinger_evolution</code><span aria-hidden="true"> · </span><code>the_actual_wave_has_no_nodes</code><span aria-hidden="true"> · </span><code>the_actual_guidance_velocity_vanishes</code><span aria-hidden="true"> · </span><code>the_quantum_potential_uses_the_same_actual_wave_amplitude</code><span aria-hidden="true"> · </span><code>the_actual_classical_and_quantum_forces_balance</code><span aria-hidden="true"> · </span><code>the_model_born_law_is_the_actual_stationary_wave_law</code><span aria-hidden="true"> · </span><code>the_actual_wave_is_normalized</code><span aria-hidden="true"> · </span><code>the_stationary_trajectories_obey_the_actual_wave_guidance</code><span aria-hidden="true"> · </span><code>the_same_stationary_wave_and_flow_realize_the_dynamics</code><span aria-hidden="true"> · </span><code>both_actual_probability_laws_follow_the_stationary_flow</code><span aria-hidden="true"> · </span><code>actual_equilibrium_requires_the_zero_density_offset</code><span aria-hidden="true"> · </span><code>the_normalized_stationary_wave_has_a_nontrivial_event</code><span aria-hidden="true"> · </span><code>the_actual_stationary_ensemble_has_nonvacuous_born_equivariance</code><span aria-hidden="true"> · </span><code>the_actual_displaced_ensemble_never_reaches_exact_born_equilibrium</code><span aria-hidden="true"> · </span><code>actual_positive_energy_does_not_require_particle_motion</code><span aria-hidden="true"> · </span><code>actual_stationary_rest_does_not_remove_the_quantum_potential</code><span aria-hidden="true"> · </span><code>shifting_the_energy_origin_changes_the_actual_phase_frequency</code><span aria-hidden="true"> · </span><code>the_energy_shift_factor_has_unit_modulus</code><span aria-hidden="true"> · </span><code>changing_energy_origin_preserves_the_actual_born_measure</code><span aria-hidden="true"> · </span><code>the_energy_shifted_wave_is_normalized</code><span aria-hidden="true"> · </span><code>the_energy_shifted_wave_has_its_spatial_derivative</code><span aria-hidden="true"> · </span><code>the_energy_shifted_wave_has_its_second_spatial_derivative</code><span aria-hidden="true"> · </span><code>the_energy_shifted_wave_has_its_time_derivative</code><span aria-hidden="true"> · </span><code>the_energy_shifted_wave_solves_the_shifted_schrodinger_equation</code><span aria-hidden="true"> · </span><code>the_energy_shifted_wave_has_no_nodes</code><span aria-hidden="true"> · </span><code>changing_energy_origin_preserves_actual_rest</code><span aria-hidden="true"> · </span><code>an_energy_origin_shift_preserves_the_normalized_stationary_dynamics</code><span aria-hidden="true"> · </span><code>normalized_stationary_rest_does_not_require_positive_total_energy</code><span aria-hidden="true"> · </span><code>coordinate_fields_retain_the_selected_physical_values</code><span aria-hidden="true"> · </span><code>polar_decomposition_calculation_retains_printed_equations_five_six_and_eight</code><span aria-hidden="true"> · </span><code>printed_polar_equations_give_actual_born_current</code><span aria-hidden="true"> · </span><code>schrodinger_polar_decomposition_yields_continuity_and_quantum_hamilton_jacobi</code><span aria-hidden="true"> · </span><code>trajectory_inputs_determine_the_actual_state</code><span aria-hidden="true"> · </span><code>added_configuration_guidance_and_uniqueness_yield_deterministic_continuous_motion</code><span aria-hidden="true"> · </span><code>guidance_postulates_retain_printed_phase_gradient_and_mass</code><span aria-hidden="true"> · </span><code>guidance_data_realize_nonvacuous_unique_forward_evolution</code><span aria-hidden="true"> · </span><code>stationary_and_two_slit_examples_separate_actual_motion_from_wave_effects</code><span aria-hidden="true"> · </span><code>stationary_example_retains_zero_velocity_and_kinetic_energy</code><span aria-hidden="true"> · </span><code>stationary_example_retains_zero_kinetic_positive_total_energy</code><span aria-hidden="true"> · </span><code>configuration_space_dynamics_and_packet_selection_explain_correlated_quantized_transitions</code><span aria-hidden="true"> · </span><code>nonoverlapping_apparatus_packets_and_actual_configuration_yield_effective_collapse</code><span aria-hidden="true"> · </span><code>apparatus_measurement_retains_one_actual_outcome_and_born_weights</code><span aria-hidden="true"> · </span><code>the_actual_guided_ensemble_realizes_nonvacuous_born_equivariance</code><span aria-hidden="true"> · </span><code>actual_equivariance_uses_the_phase_gradient_guidance_flow</code><span aria-hidden="true"> · </span><code>the_actual_guided_ensemble_has_born_equivariance_and_current_velocity</code><span aria-hidden="true"> · </span><code>actual_configuration_transport_derives_later_density_agreement</code><span aria-hidden="true"> · </span><code>a_realized_source_density_defines_the_actual_born_measure</code><span aria-hidden="true"> · </span><code>actual_equivariance_retains_the_source_density_calibration</code><span aria-hidden="true"> · </span><code>bohm_source_inputs_establish_equivariance_setup_and_calculation</code><span aria-hidden="true"> · </span><code>guided_density_equivariance_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>bohm_equivariance_setup_realizes_shared_setup</code><span aria-hidden="true"> · </span><code>bohm_equivariance_calculation_realizes_shared_calculation</code><span aria-hidden="true"> · </span><code>bohm_inputs_make_shared_equivariance_route_applicable</code><span aria-hidden="true"> · </span><code>bohm_source_inputs_make_shared_equivariance_route_applicable</code><span aria-hidden="true"> · </span><code>bohm_source_inputs_realize_structural_guided_density_equivariance_explanation</code><span aria-hidden="true"> · </span><code>bohm_source_inputs_realize_source_structural_guided_density_equivariance_explanation</code><span aria-hidden="true"> · </span><code>bohm_route_realizes_shared_guided_density_equivariance</code><span aria-hidden="true"> · </span><code>bohm_route_exhibits_nonvacuous_shared_guided_density_equivariance</code><span aria-hidden="true"> · </span><code>established_bohm_equivariance_realizes_every_shared_claim</code><span aria-hidden="true"> · </span><code>bohm_guided_density_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>bohm_route_establishes_theory_model_grounded_equivariance</code><span aria-hidden="true"> · </span><code>grounded_bohm_equivariance_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>equilibrium_is_preserved_while_general_relaxation_remains_an_expectation</code><span aria-hidden="true"> · </span><code>standard_momentum_observable_need_not_reveal_premeasurement_particle_momentum</code><span aria-hidden="true"> · </span><code>contextual_measurement_retains_distinct_apparatus_distributions</code><span aria-hidden="true"> · </span><code>standard_momentum_mathematical_observable_is_actively_unfaithful</code><span aria-hidden="true"> · </span><code>epr_route_is_nonlocal_but_not_a_controllable_signal_in_quantum_equilibrium</code><span aria-hidden="true"> · </span><code>epr_analysis_retains_equal_marginal_and_remote_motion_change</code><span aria-hidden="true"> · </span><code>field_configuration_and_superwave_extend_packet_logic_to_radiation_quanta</code><span aria-hidden="true"> · </span><code>completion_setup_realizes_descriptive_completeness_transition</code><span aria-hidden="true"> · </span><code>paper_realizes_supplemented_deterministic_completion</code><span aria-hidden="true"> · </span><code>probabilistic_predictions_coexist_with_a_determinate_individual_outcome</code><span aria-hidden="true"> · </span><code>standard_statistics_and_hidden_configuration_keep_probability_roles_distinct</code><span aria-hidden="true"> · </span><code>empirical_equivalence_is_atomic_regime_scoped_and_short_distance_extensions_remain_speculative</code><span aria-hidden="true"> · </span><code>named_polar_reduction_does_not_supply_printed_equations</code><span aria-hidden="true"> · </span><code>continuity_equation_does_not_supply_an_actual_configuration</code><span aria-hidden="true"> · </span><code>equivariance_does_not_prove_relaxation_from_arbitrary_nonequilibrium</code><span aria-hidden="true"> · </span><code>effective_branch_selection_does_not_require_fundamental_collapse</code><span aria-hidden="true"> · </span><code>instantaneous_configuration_influence_does_not_itself_supply_a_signal</code><span aria-hidden="true"> · </span><code>excursion_history_uses_the_same_transport_map</code><span aria-hidden="true"> · </span><code>excursion_velocity_uses_the_same_phase_guidance</code><span aria-hidden="true"> · </span><code>correct_born_pushforwards_do_not_establish_guidance</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (12)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>schrodinger_decomposition_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>configuration_guidance_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>one_particle_examples_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>many_body_transitions_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>measurement_packets_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>equilibrium_statistics_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>contextual_observables_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>epr_nonlocality_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>radiation_field_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>completion_and_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (19)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>routes_have_exact_dependency_closure</code><span aria-hidden="true"> · </span><code>early_local_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>late_local_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>early_calculation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>late_calculation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>printed_polar_formula_step_applies_exact_calculation_inputs</code><span aria-hidden="true"> · </span><code>early_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>polar_result_retains_printed_formula_step</code><span aria-hidden="true"> · </span><code>late_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>independent_paper_local_routes_do_not_claim_unearned_predecessor_outputs</code><span aria-hidden="true"> · </span><code>completion_route_consumes_certified_deterministic_motion</code><span aria-hidden="true"> · </span><code>relaxation_claim_retains_author_expectation</code><span aria-hidden="true"> · </span><code>radiation_route_retains_deferred_calculation</code><span aria-hidden="true"> · </span><code>completion_retains_added_physical_postulates</code><span aria-hidden="true"> · </span><code>scope_retains_open_short_distance_and_relativistic_obligations</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (42)</h3>
+            <p class="identifier-run"><code>schrodingerPolarSetup</code><span aria-hidden="true"> · </span><code>polarDecompositionCalculation</code><span aria-hidden="true"> · </span><code>printedPolarReductionFormulaBundle</code><span aria-hidden="true"> · </span><code>continuityAndQuantumHamiltonJacobi</code><span aria-hidden="true"> · </span><code>configurationGuidancePostulates</code><span aria-hidden="true"> · </span><code>trajectoryExistenceUniquenessCalculation</code><span aria-hidden="true"> · </span><code>deterministicContinuousMotion</code><span aria-hidden="true"> · </span><code>stationaryStateSetup</code><span aria-hidden="true"> · </span><code>stationaryStateCalculation</code><span aria-hidden="true"> · </span><code>twoSlitSetup</code><span aria-hidden="true"> · </span><code>twoSlitCalculation</code><span aria-hidden="true"> · </span><code>oneParticleExampleConclusions</code><span aria-hidden="true"> · </span><code>manyBodySetup</code><span aria-hidden="true"> · </span><code>manyBodyCalculation</code><span aria-hidden="true"> · </span><code>configurationSpaceNonlocality</code><span aria-hidden="true"> · </span><code>transitionPacketSetup</code><span aria-hidden="true"> · </span><code>transitionPacketCalculation</code><span aria-hidden="true"> · </span><code>correlatedQuantizedTransition</code><span aria-hidden="true"> · </span><code>measurementPacketSetup</code><span aria-hidden="true"> · </span><code>measurementPacketCalculation</code><span aria-hidden="true"> · </span><code>effectiveCollapseWithoutFundamentalCollapse</code><span aria-hidden="true"> · </span><code>equivarianceSetup</code><span aria-hidden="true"> · </span><code>equivarianceCalculation</code><span aria-hidden="true"> · </span><code>equilibriumPreservation</code><span aria-hidden="true"> · </span><code>relaxationAssessment</code><span aria-hidden="true"> · </span><code>qualifiedRelaxationClaim</code><span aria-hidden="true"> · </span><code>standardMomentumMeasurementRun</code><span aria-hidden="true"> · </span><code>contextualObservableCalculation</code><span aria-hidden="true"> · </span><code>contextualMomentumConclusion</code><span aria-hidden="true"> · </span><code>eprSetup</code><span aria-hidden="true"> · </span><code>eprCalculation</code><span aria-hidden="true"> · </span><code>nonlocalInfluenceWithoutEquilibriumSignal</code><span aria-hidden="true"> · </span><code>radiationFieldSetup</code><span aria-hidden="true"> · </span><code>radiationFieldCalculation</code><span aria-hidden="true"> · </span><code>radiationQuantumConclusion</code><span aria-hidden="true"> · </span><code>completionSetup</code><span aria-hidden="true"> · </span><code>supplementedDeterministicCompletion</code><span aria-hidden="true"> · </span><code>predictiveBranchingSetup</code><span aria-hidden="true"> · </span><code>individualOutcomeDetermination</code><span aria-hidden="true"> · </span><code>probabilisticPredictionWithDeterminateOutcome</code><span aria-hidden="true"> · </span><code>paperScopeAssessment</code><span aria-hidden="true"> · </span><code>qualifiedEmpiricalScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (42)</h3>
+            <p class="identifier-run"><code>polarSetup</code><span aria-hidden="true"> · </span><code>polarCalculation</code><span aria-hidden="true"> · </span><code>polarFormula</code><span aria-hidden="true"> · </span><code>polarConclusion</code><span aria-hidden="true"> · </span><code>guidancePostulates</code><span aria-hidden="true"> · </span><code>trajectoryCalculation</code><span aria-hidden="true"> · </span><code>deterministicMotion</code><span aria-hidden="true"> · </span><code>stationarySetup</code><span aria-hidden="true"> · </span><code>stationaryCalculation</code><span aria-hidden="true"> · </span><code>slitSetup</code><span aria-hidden="true"> · </span><code>slitCalculation</code><span aria-hidden="true"> · </span><code>examplesConclusion</code><span aria-hidden="true"> · </span><code>manyBodySetup</code><span aria-hidden="true"> · </span><code>manyBodyCalculation</code><span aria-hidden="true"> · </span><code>nonlocalManyBody</code><span aria-hidden="true"> · </span><code>transitionSetup</code><span aria-hidden="true"> · </span><code>transitionCalculation</code><span aria-hidden="true"> · </span><code>transitionConclusion</code><span aria-hidden="true"> · </span><code>measurementSetup</code><span aria-hidden="true"> · </span><code>measurementCalculation</code><span aria-hidden="true"> · </span><code>effectiveCollapse</code><span aria-hidden="true"> · </span><code>equilibriumSetup</code><span aria-hidden="true"> · </span><code>equilibriumCalculation</code><span aria-hidden="true"> · </span><code>equilibriumPreserved</code><span aria-hidden="true"> · </span><code>relaxationAssessment</code><span aria-hidden="true"> · </span><code>relaxationQualified</code><span aria-hidden="true"> · </span><code>momentumRun</code><span aria-hidden="true"> · </span><code>contextualCalculation</code><span aria-hidden="true"> · </span><code>contextualConclusion</code><span aria-hidden="true"> · </span><code>eprSetup</code><span aria-hidden="true"> · </span><code>eprCalculation</code><span aria-hidden="true"> · </span><code>eprConclusion</code><span aria-hidden="true"> · </span><code>radiationSetup</code><span aria-hidden="true"> · </span><code>radiationCalculation</code><span aria-hidden="true"> · </span><code>radiationConclusion</code><span aria-hidden="true"> · </span><code>completionSetup</code><span aria-hidden="true"> · </span><code>completionConclusion</code><span aria-hidden="true"> · </span><code>branchingSetup</code><span aria-hidden="true"> · </span><code>outcomeDetermination</code><span aria-hidden="true"> · </span><code>statisticalDeterminism</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>scopeConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (42)</h3>
+            <p class="identifier-run"><code>statePolarSetup</code><span aria-hidden="true"> · </span><code>supplyPolarCalculation</code><span aria-hidden="true"> · </span><code>retainPolarFormula</code><span aria-hidden="true"> · </span><code>derivePolarConclusion</code><span aria-hidden="true"> · </span><code>stateGuidancePostulates</code><span aria-hidden="true"> · </span><code>supplyTrajectoryCalculation</code><span aria-hidden="true"> · </span><code>deriveDeterministicMotion</code><span aria-hidden="true"> · </span><code>stateStationarySetup</code><span aria-hidden="true"> · </span><code>supplyStationaryCalculation</code><span aria-hidden="true"> · </span><code>stateSlitSetup</code><span aria-hidden="true"> · </span><code>supplySlitCalculation</code><span aria-hidden="true"> · </span><code>deriveExamplesConclusion</code><span aria-hidden="true"> · </span><code>stateManyBodySetup</code><span aria-hidden="true"> · </span><code>supplyManyBodyCalculation</code><span aria-hidden="true"> · </span><code>deriveManyBodyNonlocality</code><span aria-hidden="true"> · </span><code>stateTransitionSetup</code><span aria-hidden="true"> · </span><code>supplyTransitionCalculation</code><span aria-hidden="true"> · </span><code>deriveTransitionConclusion</code><span aria-hidden="true"> · </span><code>stateMeasurementSetup</code><span aria-hidden="true"> · </span><code>supplyMeasurementCalculation</code><span aria-hidden="true"> · </span><code>deriveEffectiveCollapse</code><span aria-hidden="true"> · </span><code>stateEquilibriumSetup</code><span aria-hidden="true"> · </span><code>supplyEquivarianceCalculation</code><span aria-hidden="true"> · </span><code>deriveEquilibriumPreservation</code><span aria-hidden="true"> · </span><code>stateRelaxationAssessment</code><span aria-hidden="true"> · </span><code>retainQualifiedRelaxation</code><span aria-hidden="true"> · </span><code>stateMomentumRun</code><span aria-hidden="true"> · </span><code>supplyContextualCalculation</code><span aria-hidden="true"> · </span><code>deriveContextualConclusion</code><span aria-hidden="true"> · </span><code>stateEprSetup</code><span aria-hidden="true"> · </span><code>supplyEprCalculation</code><span aria-hidden="true"> · </span><code>deriveEprConclusion</code><span aria-hidden="true"> · </span><code>stateRadiationSetup</code><span aria-hidden="true"> · </span><code>supplyRadiationCalculation</code><span aria-hidden="true"> · </span><code>deriveRadiationConclusion</code><span aria-hidden="true"> · </span><code>stateCompletionSetup</code><span aria-hidden="true"> · </span><code>deriveCompletionConclusion</code><span aria-hidden="true"> · </span><code>stateBranchingSetup</code><span aria-hidden="true"> · </span><code>stateOutcomeDetermination</code><span aria-hidden="true"> · </span><code>deriveStatisticalDeterminism</code><span aria-hidden="true"> · </span><code>stateScopeAssessment</code><span aria-hidden="true"> · </span><code>retainQualifiedScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (10)</h3>
+            <p class="identifier-run"><code>schrodingerDecomposition</code><span aria-hidden="true"> · </span><code>configurationGuidance</code><span aria-hidden="true"> · </span><code>oneParticleExamples</code><span aria-hidden="true"> · </span><code>manyBodyTransitions</code><span aria-hidden="true"> · </span><code>measurementPackets</code><span aria-hidden="true"> · </span><code>equilibriumStatistics</code><span aria-hidden="true"> · </span><code>contextualObservables</code><span aria-hidden="true"> · </span><code>eprNonlocality</code><span aria-hidden="true"> · </span><code>radiationField</code><span aria-hidden="true"> · </span><code>completionAndScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (10)</h3>
+            <p class="identifier-run"><code>polarSchrodingerReduction</code><span aria-hidden="true"> · </span><code>addedConfigurationDynamics</code><span aria-hidden="true"> · </span><code>stationaryAndInterferenceExamples</code><span aria-hidden="true"> · </span><code>configurationSpaceAndScatteringPackets</code><span aria-hidden="true"> · </span><code>apparatusPacketSelection</code><span aria-hidden="true"> · </span><code>equivarianceAndRelaxationStatus</code><span aria-hidden="true"> · </span><code>apparatusContextualObservable</code><span aria-hidden="true"> · </span><code>eprConfigurationSpaceInfluence</code><span aria-hidden="true"> · </span><code>fieldModeConfigurationExtension</code><span aria-hidden="true"> · </span><code>empiricalCompletionAndQualifiedExtensions</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="schrodingerDecomposition">
+        <h3 data-route-field="identifier"><code>schrodingerDecomposition</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>polarSchrodingerReduction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePolarSetup</code>, <code>supplyPolarCalculation</code>, <code>retainPolarFormula</code>, <code>derivePolarConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>polarConclusion</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="configurationGuidance">
+        <h3 data-route-field="identifier"><code>configurationGuidance</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>addedConfigurationDynamics</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateGuidancePostulates</code>, <code>supplyTrajectoryCalculation</code>, <code>deriveDeterministicMotion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>deterministicMotion</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="oneParticleExamples">
+        <h3 data-route-field="identifier"><code>oneParticleExamples</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>stationaryAndInterferenceExamples</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateStationarySetup</code>, <code>supplyStationaryCalculation</code>, <code>stateSlitSetup</code>, <code>supplySlitCalculation</code>, <code>deriveExamplesConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>examplesConclusion</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="manyBodyTransitions">
+        <h3 data-route-field="identifier"><code>manyBodyTransitions</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>configurationSpaceAndScatteringPackets</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateManyBodySetup</code>, <code>supplyManyBodyCalculation</code>, <code>deriveManyBodyNonlocality</code>, <code>stateTransitionSetup</code>, <code>supplyTransitionCalculation</code>, <code>deriveTransitionConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>nonlocalManyBody</code>, <code>transitionConclusion</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="measurementPackets">
+        <h3 data-route-field="identifier"><code>measurementPackets</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>apparatusPacketSelection</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMeasurementSetup</code>, <code>supplyMeasurementCalculation</code>, <code>deriveEffectiveCollapse</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>effectiveCollapse</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="equilibriumStatistics">
+        <h3 data-route-field="identifier"><code>equilibriumStatistics</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>equivarianceAndRelaxationStatus</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateEquilibriumSetup</code>, <code>supplyEquivarianceCalculation</code>, <code>deriveEquilibriumPreservation</code>, <code>stateRelaxationAssessment</code>, <code>retainQualifiedRelaxation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>equilibriumPreserved</code>, <code>relaxationQualified</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="contextualObservables">
+        <h3 data-route-field="identifier"><code>contextualObservables</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>apparatusContextualObservable</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMomentumRun</code>, <code>supplyContextualCalculation</code>, <code>deriveContextualConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>contextualConclusion</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="eprNonlocality">
+        <h3 data-route-field="identifier"><code>eprNonlocality</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>eprConfigurationSpaceInfluence</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateEprSetup</code>, <code>supplyEprCalculation</code>, <code>deriveEprConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>eprConclusion</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="radiationField">
+        <h3 data-route-field="identifier"><code>radiationField</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>fieldModeConfigurationExtension</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRadiationSetup</code>, <code>supplyRadiationCalculation</code>, <code>deriveRadiationConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>radiationConclusion</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completionAndScope">
+        <h3 data-route-field="identifier"><code>completionAndScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>empiricalCompletionAndQualifiedExtensions</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>configurationGuidance</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCompletionSetup</code>, <code>deriveCompletionConclusion</code>, <code>stateBranchingSetup</code>, <code>stateOutcomeDetermination</code>, <code>deriveStatisticalDeterminism</code>, <code>stateScopeAssessment</code>, <code>retainQualifiedScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completionConclusion</code>, <code>statisticalDeterminism</code>, <code>scopeConclusion</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong>
+      This edition translates proposition-valued Lean content into expository
+      physics prose while preserving route boundaries and epistemic qualifiers.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/Bohm1952.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/Bohm1952/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/Bohm1952/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>
+    ← Return to reading
+  </button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-polar","label":"Derivation: polar Schrödinger reduction","terms":["polar Schrödinger reduction","polar decomposition","wave-density continuity equation"]},
+      {"target":"concept-guidance","label":"Postulate: configuration guidance","terms":["configuration guidance","guidance relation","actual configuration"]},
+      {"target":"concept-determinism","label":"Result: deterministic motion","terms":["deterministic continuous motion","forward determinism","continuous trajectory"]},
+      {"target":"concept-quantum-potential","label":"Concept: quantum potential","terms":["quantum potential","quantum force","amplitude-defined potential"]},
+      {"target":"concept-many-body","label":"Result: configuration-space nonlocality","terms":["configuration-space nonlocality","remote configuration","many-body configuration space"]},
+      {"target":"concept-packets","label":"Mechanism: packet selection","terms":["packet selection","actual branch occupancy","separated packets"]},
+      {"target":"concept-collapse","label":"Result: effective collapse","terms":["effective collapse","effective wave","fundamental collapse"]},
+      {"target":"concept-equivariance","label":"Result: guided-density equivariance","terms":["guided-density equivariance","equivariance","common guided continuity flow"]},
+      {"target":"concept-relaxation","label":"Expectation: equilibrium relaxation","terms":["relaxation expectation","arbitrary relaxation","detailed relaxation proof"]},
+      {"target":"concept-contextual","label":"Interpretation: contextual observable","terms":["contextual observable","contextual momentum","apparatus context"]},
+      {"target":"concept-epr","label":"Interpretation: EPR influence without signal","terms":["EPR influence without signal","instantaneous configuration-space influence","equilibrium signal"]},
+      {"target":"concept-radiation","label":"Extension: radiation field","terms":["radiation-field extension","radiation super-wave","field-mode configuration"]},
+      {"target":"concept-completion","label":"Conclusion: supplemented completion","terms":["supplemented completion","deterministic completion","completed description"]},
+      {"target":"concept-probability","label":"Concept: distinct probability roles","terms":["distinct probability roles","predictive probability","ensemble probability","ontic branching"]},
+      {"target":"concept-scope","label":"Scope: qualified empirical equivalence","terms":["qualified empirical scope","empirical equivalence","short-distance modifications","relativistic completion"]},
+      {"target":"eq-polar","label":"Equation 1: polar reduction","terms":["Hamilton–Jacobi equation","wave density","amplitude and phase"]},
+      {"target":"eq-guidance","label":"Equation 2: guidance postulates","terms":["phase momentum","complete state"]},
+      {"target":"eq-stationary","label":"Equation 3: stationary example","terms":["particle at rest","nonzero-energy state"]},
+      {"target":"eq-two-slit","label":"Equation 4: two-slit example","terms":["definite slit passage","interference pattern"]},
+      {"target":"eq-many-body","label":"Equation 5: many-body dependence","terms":["effective many-body interaction","local motion"]},
+      {"target":"eq-transition","label":"Equation 6: transition packets","terms":["quantized transfer","outcome weight"]},
+      {"target":"eq-effective-collapse","label":"Equation 7: effective collapse","terms":["nonoverlapping apparatus packets","definite record"]},
+      {"target":"eq-equivariance","label":"Equation 8: equivariance","terms":["ensemble density","wave density","quantum equilibrium"]},
+      {"target":"eq-contextual-momentum","label":"Equation 9: contextual momentum","terms":["premeasurement momentum","recorded value"]},
+      {"target":"eq-epr","label":"Equation 10: EPR route","terms":["distant choice","no controllable signal"]},
+      {"target":"eq-radiation","label":"Equation 11: radiation packets","terms":["photoelectric packets","Compton packets","quantized energy transfer"]},
+      {"target":"eq-probability-roles","label":"Equation 12: probability roles","terms":["predictive branching","determinate outcome"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

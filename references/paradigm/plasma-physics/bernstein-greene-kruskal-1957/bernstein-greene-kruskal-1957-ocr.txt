@@ -1,0 +1,992 @@
+UNCLASSIFIED                                                NYO-7898
+
+                                                                PHYSICS
+
+
+
+
+               UNITED STATES      ATOMIC ENERGY        COMMISSION
+
+
+
+
+               EXACT NON-LINEAR PLASMA OSCILLATIONS
+
+
+               By
+               Ira B. Bernstein
+               John M. Greene
+               Martin D. Kruskal
+
+
+
+
+               June 10, 1957
+
+               Project Matterhorn
+               Princeton University
+               Princeton, New Jersey
+
+
+
+               Technical Information Service Extension, Oak Ridge, Tenn.
+
+
+
+
+UNCLASSIFIED
+                             DISCLAIMER
+
+This report was prepared as an account of work sponsored by an
+agency of the United States Government. Neither the United States
+Government nor any agency thereof, nor any of their employees,
+makes any warranty, express or implied, or assumes any legal liability
+or responsibility for the accuracy, completeness, or usefulness of any
+information, apparatus, product, or process disclosed, or represents
+that its use would not infringe privately owned rights. Reference
+herein to any specific commercial product, process, or service by
+trade name, trademark, manufacturer, or otherwise does not
+necessarily constitute or imply its endorsement, recommendation, or
+favoring by the United States Government or any agency thereof. The
+views and opinions of authors expressed herein do not necessarily
+state or reflect those of the United States Government or any agency
+thereof.
+
+
+
+
+                          DISCLAIMER
+
+Portions of this document may be illegible in electronic image
+products. Images are produced from the best available
+original document.
+Other issues of this report may bear the number PM-S-28.
+
+
+
+
+  ____________ LEGAL                          NOTICE.____________
+       This report was prepared as an account of Government sponsored work. Neither the
+   United States, nor the Commission, nor any person acting on behalf of the Commission:
+       A. Makes any warranty or representation, express or implied, with respect to the
+  accuracy, completeness, or usefulness of the information contained in this report, or that
+  the use of any information, apparatus, method, or process disclosed in this report may
+  not infringe privately owned rights; or
+       B. Assumes any liabilities with respect to the use of, or for damages resulting from
+  the use of any information, apparatus, method, or process disclosed in this report.
+      As used in the above, “person acting on behalf of the Commission” includes any em­
+  ployee or contractor of the Commission to the extent that such employee or contractor
+  prepares, handles or distributes, or provides access to, any information pursuant to his
+  employment or contract with the Commission.
+
+
+
+
+This report has been reproduced directly from the best available copy.
+
+Printed in USA. Price 25 cents. Available from the Office of Technical Serv­
+ices, Department of Commerce, Washington 25, D. C.
+
+
+
+
+                                                                 AEC Technical Information Service Extension
+                                                                                       Oak Ridge, Tennessee
+                Project Matterhorn
+               Princeton University
+                 Princeton, N. J.
+
+
+
+
+       Exact Non-Linear Plasma Oscillations
+
+
+
+
+                       By
+
+
+
+
+Ira B. Bernstein, John M„ Greene, and Martin D. Kruskal
+
+
+
+
+                    NYO-7898
+
+
+
+
+                  June 10, 1957
+
+
+
+
+                        ill
+w
+                                 Abstract
+
+
+        The problem of a one-dimensional stationary non-linear electrostatic
+
+wave in a plasma free from interparticle collisions is solved exactly by
+
+elementary means.    It is demonstrated that, by adding appropriate numbers
+
+of particles trapped in the potential energy troughs, essentially arbitrary
+
+travelling wave solutions can be constructed.
+
+        When one passes to the limit of small amplitude waves it turns out
+
+that the distribution function does not possess an expansion whose first term
+
+is linear in the amplitude, as is conventionally assumed.    This disparity is
+
+associated with the trapped particles.   It is possible, however, to salvage
+
+the usual linearized theory by admitting singular distribution functions.
+
+Theses of course, do not exhibit Landau damping, which is associated with
+
+the restriction to well behaved distribution functions.
+
+        The possible existence of such waves in an actual plasma will depend
+
+on factors ignored in this paper, as in most previous works, namely inter-
+
+particle collisions, and the stability of the solutions against various types
+
+of perturbations.
+
+
+
+
+                                   v
+I - Introduction
+
+        Past treatments           ^ of the problem of electrostatic oscil­
+
+lations in a collision free, completely ionized plasma have customarily
+
+resorted to linearization of the governing equations in order to obtain a
+
+mathematically tractable problem.      This procedure has led, for the case of
+
+sinusoidal waves, to mathematical difficulties associated with those particles
+
+which travel with the wave velocity.    These problems are discussed and
+
+resolved within the framework of the linearized theory, on formal mathematical
+grounds, by Van Kampeni^ Bohm and Gross^ have suggested that these
+
+difficulties are associated with those particles which are trapped in the
+
+potential energy troughs of the wave, which implies a breakdown of the usual
+
+linearized theory.   This is indeed the case, as we here demonstrate by solving
+
+the non-linear problem.
+
+       In one space dimension it is possible to derive simply^exact general
+
+solutions of the coupled Boltzmann and Poisson equations, which solutions
+
+correspond to stationary travelling waves.    These solutions are not com­
+
+pletely determined by the aforementioned equations and it is possible to
+
+construct waves of quite arbitrary shape, for instance isolated pulses, and
+
+sinusoidal waves.    The method of derivation emphasizes the special nature
+
+of those particles trapped in the troughs of the electrostatic potential.
+
+       In particular, when ohe passes to the limit of small amplitude waves
+
+it transpires that the distribution function describing the trapped particles
+
+does not possess an expansion in integral powers of the amplitude of the
+
+electrostatic potential, but rather one in half integral powers.   This feature
+
+would appear to indicate that the usual linearized theory is inadequate to
+
+
+
+                                       vi
+describe stationary travelling waves.   It is shown, however, that the
+
+conventional linearized theory can be salvaged if one admits singular first
+order distribution functions, in particular Dirac delta functions^.    These
+
+                                                                      (2)
+singular solutions do not exhibit the phenomenon of Landau damping'         ,
+
+which is associated with distribution functions which are required to be
+
+initially analytic.
+
+
+
+
+                                  vii
+II.   Formulation of the Non-Linear Problem
+                                                                      NVo-iW?
+         We seek stationary non-linear electrostatic waves.                    Consider for
+
+simplicity a plasma composed of electrons and ions.                       The extension of the
+
+following considerations to more complicated systems is immediate.                        It is
+
+convenient to work in a coordinate system in which the wave is at rest, the
+
+so called wave frame, so that all quantities are time independent.                     The equa­
+
+tions governing the phenomenon are
+
+
+                   af±(x, v)                         B0(x)
+                                                              9f±(x, v)
+              v    -------------                                               0                 (1)
+
+                      dx                             9x           9v
+
+
+         2                 OO                    00
+       8- ^2X'"   = 41T e ^ d vf_ (x, v) - 4ire ^ dvf+(x, v)                                     (2)
+
+                                   -OO                         - oO
+
+
+
+
+         Eq. (1) is the Boltzmann equation in one space dimension in which
+
+collisions have been ignored, written for ions or electrons, accordingly
+
+as one chooses the upper or lower sign.                      Eq. (2) is the Poisson equation.
+
+In the above expressions f± represents the distribution function in joint
+
+configuration and velocity space,                   m± the mass,       e the magnitude of the
+
+charge of the electron,             (j) the electrostatic potential, and v the velocity.
+
+         If one introduces the energy
+
+
+                               E± = -j-        m± v2 ± e 0                                        (3)
+
+
+
+the general solution of eq. (1) may be written
+
+
+
+                                         f± = f± <E±>                                             (4)
+
+
+                                              -1-
+Note that eq. (4) satisfies eq. (1) independently of the partition between
+
+the two directions of the velocity of particles with a given energy.
+
+       In addition to eqs. (1) and (2) , there are certain other conditions
+
+which have to be satisfied.    Consider a potential of the form shown in
+
+Figure (1) .   Ions with an energy         such that e0Tr)jn 5:    —   e 0max
+are. trapped by the potential i.e. restricted to regions where e0 < E^.
+
+Thus an ion with energy E+ = e0^ is restricted to regions C and F of
+
+fig. (1), but once in C cannot move into F and vice versa.         That is, x^,
+
+x^, and x^ are turning points at which the ion reverses its velocity.           .
+
+Since the distribution function must be independent of the time, ions of
+
+energy E^ =     e 0^   must be equally distributed between the two directions
+
+of the velocity, and similarly for all trapped ions.     Of course, ions with
+
+energies E > e <h         can move freely in either direction, and hence their
+
+partition between the two directions of the velocity is arbitrary.      Note that
+
+the distributions of the trapped ions in regions    C and F are independent
+
+since the two regions are isolated from each other.
+
+       Similarly electrons of energy E        < - e0Tn^n are trapped.    For
+
+instance an electron of energy E        = - e0^   can be only in regions B and
+
+D of fig. (1), and the trapped electrons must be equally distributed between
+
+the two directions of velocity.   Electrons of energy E       > - e0m^n can
+
+move freely, and their partition between the two directions of velocity is
+
+arbitrary.
+
+       Eq. (4) , the general solution of eq. (1), can be substituted in eq. (2),
+
+which on introduction of the energy of eq. (3) in place of the velocity reads
+
+
+
+
+                                  -2-
+                               oO
+      d                                 dEf- (E)
+                                    [ 2m _ (E + e 0 (x) ] * ^
+
+                                                                         (5)
+                               CO
+                                       dEf+ (E)
+                           I        [ 2m+(E-e0 (x) ]
+                                                       1/2
+
+
+
+
+In eq. (5) we have suppressed the subscript plus or minus where its deletion
+
+will cause no confusion.
+
+
+
+
+                                       -3-
+111.   Differential Equation
+
+
+          If one prescribes f       and f      eq. (5) is a second order non-linear
+
+ordinary differential equation for the potential 0 .           It can be integrated
+
+once on multiplying it by d0/dx and integrating with respect to x.               The
+
+result is
+                                    2
+                                         + V (0) =   const.                             (6)
+
+
+where
+
+                  V (0) = 8*^            dE f+ (E) [2(E-e0)/m+] 1/2
+
+                                   e0
+                                                                                        (7)
+
+
+                        + 8tt^           dEf   (E) [ 2 (E+e0 )/m ] 1 ^2
+
+                                  - e0
+
+
+Eq. (6) can be solved by a quadrature, namely
+
+                                           0
+                                                                       1/2
+                                         Id*
+                                                                   ■
+                      x - x       = ±            V (0o) - V                             (8)
+                              o
+                                          0o
+
+
+where xq is a point at which d0/dx vanishes and at which the potential
+
+is 0q .     Clearly one can construct periodic solutions of eq. (6) if Y (0)
+                                                   2
+has the form of a well (e„ g.       V (0) = const 0 ).        Aperiodic solutions are
+
+also possible, but these will be treated by an alternate way of viewing eq. (5).
+
+
+
+
+                                         -4-
+IY.   Integral Equation
+
+
+         One can look upon eq. (5) as an integral equation for the distribution
+                                                                 2    2
+function of trapped electrons.            Namely, if one writes d 0/dx = - N(e0),
+
+where N (e0) is the net charge density, eq. (5) can be written in the form
+
+
+                             ■ed)r •
+                        r\         11)111 dEf_ (E) [ 2m        (E + e 0 ) ]
+                                                                              i /z
+                                                                              1/0 = g (e 0 )       (9)
+                           -e0
+
+
+where
+
+
+                                    r                                                i /2
+         g (e0)        N(e0)/4ire + J               dEf+(E) [ 2m+(E-e0)]             ^
+                                               e0
+                                                                                                   (10)
+
+                                                                        -1/2
+                      -I-e• 0r ■
+                               min
+                                       dEf_ (E) [2m_ (E + e0) ]
+
+
+
+
+is the density of trapped electrons at the point x corresponding to the
+
+potential 0(x) .      Thus, if one prescribes the potential 0(x), which determines
+
+d 0/dx     and hence N(e0), the entire ion distribution f+(E), and the
+
+distribution of untrapped electronSj f                  (E) for E> - e0rn^I1» then g (e0) is
+
+a known function, and eq. (7) is an integral equation of the convolution
+
+type for the distribution function of the trapped electrons.                     It can be readily
+
+solved by the Laplace transformation, yielding
+
+                                                   ■E
+                                        ,1/2
+                  f   (E) =                    ^          dV   dgip [-E-V]'1/2 E
+                                                                                            <-e <hT ■
+                                                                                                    mm
+                                               e0
+                                                    mm                                             (U)
+
+
+which result can be verified directly by substituting eq. (9) in eq. (7).
+
+
+                                           -5-
+          The choice of the arbitrary quantities in eq, (8) is restricted only
+
+by the weak requirements that g(-e0min) =                 which follows from eq, (7),
+
+and that f    (E) as given by eq. (9) be non negative in order that f            (E) be
+
+a legitimate distribution function.
+
+          If one substitutes eq. (8) in eq. (9), it is possible to perform certain
+
+of the indicated integrals.         The result is
+
+                                 -E
+                    r>    \l/z r
+                    (2m-)     f          dV              dN (Y)
+           f .(E) =                           T/Z
+                    ~7~r~
+                     4ir e    ^J      [-E-V ]                 dV
+                                e<b .
+                                  rmm
+
+
+                           00
+                                                    e d> . - E
+                                     dVf- (V)         Y mm
+                    *" I
+                 + -1-
+                         -ed)    .
+                                        Y-E          V - e<
+                                                              rmin
+                                                                                E - ed> •
+                                                                                      rmin
+                                mm
+                                                                                          (12)
+
+
+
+
+                                1       00   df (V)
+                         m_                                        (E + V)
+                 + X
+                   ir    m ,        Je<b
+                                         d v “dV    ~T 111 [(V e0 .J1/ -(-E-e~0 . f*'] 4
+                                                                Y mm       '  Y mm' J
+                                       rmm
+
+
+
+          Clearly one can equally well solve for the distribution function
+
+for the trapped positive ions.
+
+          We will now show how to achieve almost any potential wave form
+
+which has a continuous second derivative.            To this end prescribe a situa­
+
+tion such as that represented in fig. (2).          Divide the x coordinate axis
+
+into intervals AB, B C, CD, .. . which are bounded by values of x for
+
+which d0/dx = 0 , and which contain no such points.                  Within any such
+
+region,    x is a monotonic function of 0.          Suppose that the potential and
+
+
+
+                                             -6-
+distribution functions are consistent to the left of point Bo   Note that the
+
+distributions of trapped electrons in the intervals AB and BC are not
+
+necessarily related since they are isolated by the potential minimum at B.
+
+The distribution in energy of untrapped electrons, and the distribution in
+
+energy of all ions, must be taken to be the same in the interval B C as in
+
+AB.   The distribution in energy of trapped electrons, however, can be
+
+determined via eq. (10) to be compatible with the desired potential in the
+
+interval BC (subject only to the weak condition that it turn out non negative).
+
+The process can clearly be continued, by determining the distribution in
+
+energy of the trapped ions in the interval CD, the distribution in energy of
+
+the trapped electrons in the interval DE, etc.      Continuity of d 0/dx    at
+
+the extrema of 0 guarantees that the charge density is continuous.
+
+          One corollary of the above result is that it is possible to construct
+
+isolated potential pulses.    It is only necessary to prescribe that both
+           2    2
+d0/dx and d 0/dx vanish at the points where the pulse joins on to regions
+
+of constant potential.   For a positive pulse one determines the distribution
+
+in energy of the trapped electrons, for a negative pulse the distribution of
+
+trapped ions, so that Poisson's equation is satisfied.     Such a pulse solu­
+
+tion can, of course, connect regions of different constant potential, in
+
+which case one might call the resultant travelling front a "shock wave",
+
+since the width of the transition region can be chosen as small as one
+
+wishes.    Of course, there is no dissipation and the "shock wave" can
+
+travel in either direction.
+
+          Clearly on the basis of the preceding considerations, one can prescribe
+
+a periodic potential wave form of arbitrary wave length.      The wave velocity,
+
+however, is also arbitrary since it is given by the arbitrary Galilean trans­
+
+formation from the wave frame to the laboratory frame. Moreover one can
+
+always avail oneself of the freedom in the partition between the two direc­
+
+                                    -7-
+tions of motion of the untrapped particles of a given energy, so as to arrange
+
+that the mass velocity of the plasma is zero in the laboratory system.   Thus
+
+there is no dispersion relation in the usual sense of a one-to-one correr-
+
+spondence between wave length and wave velocity, or alternatively between
+
+frequency and wave number.
+
+
+
+
+                               -8-
+V.   Small Amplitude Waves
+
+
+          Let us consider now the case of small amplitude waves, that is,
+
+waves for which e (<i  - <i . ) is very much less than the mean particle
+                   rmax rmin         -1                         r
+energy.    This suggests that one expand the particle distribution functions
+
+in powers of e(d)   -6 .       For the trapped electrons this can be effected
+   r           'rmax nnin'                rr
+                                (7)
+by integrating eq. (10) by parts' . There results
+
+
+       f_(E) = (2m_)l/2/4ir2e | 2 [1/2 NMe^^)
+                                          mm
+
+
+                                     + 4-[-e0 . -E] 3^2 N" (ed, . )
+                                        3 *■ ^min J        ' rrnln,
+
+
+                                     + O [ (~e0 . -E)5//2]
+                                         L' ymin    '    1
+                                                                                                (13)
+                                                                   CO
+               + (l/tr) Wf (~e0 . )+2[-e0 . -E] 1//2C                        dyV_1^2f T
+                 ' ' ' j  -   "min'  L  rmin  J     J                                     (V)
+                       t                                       -6 0 .
+                                                                  rmm
+
+
+                       -lt[-60   . -EJ f 1 (-60     . ) + O [ (-60           . -E)3//21
+                           L   rmm    J     - '   "min'      L' ™mm               '   J
+
+
+
+                                     r                   00
+               + (l/ir)[m_/m + ] 1^Z | 2[-e0min-E] 1^Z ^                    dV y"1/2 f+« (v)
+
+                                      ^                      +60        .
+                                                                rmin
+
+
+                                                          + O [ (- e6 . -E)3/2] >
+                                                                    rmin      4
+
+
+where a prime indicates a derivative of the associated function with respect
+
+to its argument.    Since the minimum value of E is           - e0max > e(l* (13)
+
+
+                                      -9-
+above is the desired expansion.                    Note that the expansion is in half integral
+
+powers and hence while it follows from eq. (13) that f                        is continuous at
+
+E =- ed)     .   „ df /dE is not necessarily.                However, in the conventional
+linearized theory of plasma oscillations^’                            it is assumed that one
+
+can write the distribution function as the sum of two terms, the first of which
+
+is space independent, and the second of which is proportional to the amplitude
+
+of the potential.     Thus it would seem that the conventional linearized theory
+
+is inadequate for representing the stationary waves here considered.                        It is
+
+possible, however, to salvage the conventional theory.
+
+           This is accomplished by observing that it is necessary and sufficient
+
+that the "first order" distribution function reproduce to first order in the
+
+amplitude of the potential all the moments of the distribution function^ These
+                                                                         . r,.
+are given in general by
+
+                                              OO
+
+                    N< v^>         =               dvvI/f(x, v)     1/ = 0, 1, 2, ...            (14)
+                                            -00
+
+
+Thus, if we henceforth delete the subscript minus on the electron distribu­
+
+tion function, indicate particles with v > 0 by a superscript plus, and
+
+particles with v < 0 by a superscript minus, one can write, observing
+that for the trapped particles               f+ = f" = l/2 f ,
+
+                                    -u
+                 N< vy>   =   y             d v f [ | m (v^-u^)J v V
+
+                                  -00
+
+                              + y           d v | f [|m (v^-u^)J ?v ^                            (15)
+
+                                   -u                               ....
+
+                              ,     r 00 .            r 1    ,22,         V
+                              +     \       dvf       [fm(v-u)J       v
+                                        u
+
+                                                      -10-
+                                 1/2                               !
+where u = [2e (0 "                     '   in appropriate expansion
+
+
+
+
+where the coefficients a, b, ...    are given by eq. (13).     The zeroth order
+
+distribution function f   (v) characteristic of the conventional linearized
+
+theory is
+
+
+               fo ^ = f+ ^ mv2) s (v) + f” (1 rav2) s (-v)                      (17)
+
+
+while in general
+
+
+               f (E) = f+ (E) s (v) + f“ (E) s (-v)                             (18)
+
+
+
+where the step function s (v) vanishes if its argument is negative, and
+
+is unity otherwise.    It is usually assumed that f    (v) is analytic in v
+
+for real values of v, a condition which should permit one to represent all
+physical situations.   This implies, however, that f+(E) and f         (E) in
+
+general have an expansion in half integral powers of E , and that
+
+9fo(v)/8v|v =0/0 .      Thus if one rewrites eq. (16) in the form
+
+
+
+
+                                       -11-
+                          OQ
+
+
+   N < vv>    = £              dv£o(v)
+
+                      -oO
+
+
+
+
+                                    nun',             r*        v-1,        9f o'(v)'
+                      . e <* ' ^min>                  f     ,                               ,
+                      + --------------------          \     dvv             —«-------       +.
+                                m                     J                        8v
+                                                        -OO
+
+                                                          QO
+                               e(o -
+                                           rmin       5                                                  :i9i
+                                                               dvv                          +• «
+                                       m                                     9v
+                                                       u
+
+                                   u
+                               5
+                                                                 9f   (v)
+                      +        \        dvv v 1
+                                   -u                                        v — 0
+
+
+                                                       +, a[u      J 1^2 x
+                                                           r 2 -v 2i     + ,„
+
+
+It is clear that the only moment which is affected to first order in 6- 6 .
+    2
+mu /2e by the integral from -u to + u, which manifests the effects of the
+
+trapped particles, as well as the analytic character of fQ (v) for v ^ 0 ,
+
+is the density ( p = 0)„                   Moreover by definition of the principal value
+
+(indic.ated by Pr)
+                 OO
+             r              i               8fo(v)
+          Pr ]            dvv               -fc—
+              ^ -OO
+
+
+                                            -u                 8£o <v>   ^ f"           ,        8£o M
+                      lim
+                                                 dv        S^— + J              dv
+                      u-*0
+                                                                            u
+
+
+Thus if one introduces the Dirac delta function^ 6 (v) , and interprets
+
+integrals in the sense of a principal value, a legitimate "first order"
+
+distribution function is
+
+
+
+                                                  -12-
+                                             df     (v)
+                                    r rmin        o v   '
+           f (x, v) = fQ(v)                                 + C 5 (v)                  (21)
+                                    mv            §v
+
+
+
+in the sense that eq. (21) will reproduce all the Tnoments of the distribution
+
+correct to first order in the amplitude of the potential.         The constant c is
+
+determined by eq. (19).
+
+         The first two terms on the right of eq. (21) are just those which enter
+                              (3)
+in the usual Landau theory' ' of plasma oscillations.           The singular term
+
+involving the 6    function has been introduced previously by Van Kampen'(4)
+
+on formal mathematical grounds for the case of periodic linear waves.                The
+
+derivation presented here has the advantage of yielding the physical interpreta­
+
+tion of the source of the singularity, namely the necessity to account within
+
+the framework of the linearized theory for the effects of the trapped particles,
+
+on the basis of more elementary mathematical considerations.                 It also covers
+
+more general situations than periodic waves.            The phenomenon of Landau
+
+damping, the universal damping in time of all waves excited in a plasma close
+
+to thermal equilibrium is, of course, absent from eq. (21) when f                 is taken
+
+to be the appropriate Maxwell distribution.         This is because Landau damping
+
+is associated with the restriction to analytic first order distribution functions.
+
+It is to be emphasized, however, that while eq. (21) is singular, the exact
+
+solution from which it was derived was perfectly well behaved.
+
+         Note that in order to transform any of the preceding expressions to
+
+the laboratory frame, it is only necessary to replace x everywhere by
+
+x-ut ,    and v by v-u ,      where u is the wave velocity.             For periodic waves
+
+u = Ct)/k , where 0) is the frequency, and k the wave number.
+
+         In closing it is to be emphasized that whether such waves can exist
+
+in an actual plasma will depend on factors ignored in this paper, as in most
+
+
+                                      -13-
+previous works, namely inter-particle collisions, and the stability of the
+
+solutions against various kinds of perturbations.
+
+
+
+
+Acknowledgment r
+
+
+       The authors are indebted to Dr. Lyman Spitzer for critical comment.
+
+
+
+
+                                  -14-
+Appendix -    The Asymptotic Evaluation of Certain Integrals
+
+
+         Consider the second integral on the right side of eq. (10).                    If one
+
+introduces the variables u =- E,               x = v/u ,    and for convenience chooses
+
+0=0.
+ mm
+               it can be written
+
+                                          OO
+                                                dx f (xu)
+                                1_
+                         I
+                                TT    I
+                                      O
+                                                 x^U+x)                                           (A-1)
+
+
+
+The problem is to obtain a representation of I valid for small u .                          To this
+
+end observe that one can write, on integration by parts,
+
+
+                                          l/2                    00
+           irl = - [ ir - 2 arc tan x      ' ] f     (xu)
+
+
+                 + u^    dx[ir-2 arc tan x^                 f'        (xu)
+                                                                                                  (A-2)
+
+
+                                OO
+               = irf   (OJ+u^        dx [ir-2arc tan x^                      f ' (xu)
+
+
+
+where a prime indicates a derivative with respect to the argument of the
+
+associated function.    Note, however, that for x >1
+
+
+
+     ->    ..             -> l/2  /->/?\ -3/2           -5/2                                       /A
+ ir -2 arc .tan .x. / ; = 2 x ' - (2/3) x '   + (2/5) x   ' - . ..                      ,        , (A-3)
+
+
+This indicates that in order to proceed with the process of integration by
+
+parts so as to develop a power series in ascending powers of u , one
+
+writes
+
+
+
+                                          -15-
+6\
+                       00                                  00
+
+    J = Zu1/2^ dW-1/2 f+'             (V) + (4/3) u3/2 ^ dYY'"1^2 f+'
+                                                                        (V)
+                                                       J
+
+                  oO
+
+        - U2 f         dx f+ (xu) [(x-1) j- In -(-*~/2}--4 - Zx1/2 + (4/3) X-1/2]
+              ^                                 (x '   -1)
+
+
+The coefficient of u        is bounded by a number independent of u.
+
+
+
+
+                                         -17-
+°o
+References
+
+
+1.   A. Vlasov, J. Phys,, USSR 2 25 (1945).
+2.   L. D. Landau, J. Phys. USSR JJ)     25 (1946).
+3.   D. Bohm and E. P. Gross, Phys. Rev.       75      1851 (1949).
+4.   N. G. Van Kampen, Physica 21      949   (1955).
+5.   P.A. M. Dirac Principles of Quantum Mechanics. Third Edition,
+     Oxford (1947), p. 58.
+6.   Eq. (5) has been considered independently, but in somewhat less detail
+     by E. G. Harris, Bull. Am. Phys. Soc. , Ser. II, 2 67 (1957). An
+     equation similar to eq. (5) has also been treated by""D. Bohm and
+     E. P. Gross, loc. cit, who, however, did not exploit its full power
+     and generality.
+7.   The details of the integration by parts are presented in the appendix.
+     In all of these it is assumed that f (E) is an analytic function of E
+     for E = Re E ? - e^ . .
+                          ^ min
+

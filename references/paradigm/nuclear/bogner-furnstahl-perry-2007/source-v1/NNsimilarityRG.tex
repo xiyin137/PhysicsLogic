@@ -1,0 +1,557 @@
+% ****** Start of file xxx.tex ******
+%
+%   This file uses the APS files in the REVTeX 4 distribution.
+%
+%   See the REVTeX 4 README file for restrictions and more information.
+%
+%
+
+% for preprints
+%\documentclass[prc,preprint,showpacs,floatfix,nofootinbib]{revtex4}
+%\documentclass[prc,preprint,showpacs,floatfix,nofootinbib,tightenlines]{revtex4}
+% two column version 
+\documentclass[prc,twocolumn,showpacs,floatfix,nofootinbib]{revtex4}
+
+% Some other (several out of many) possibilities
+
+\usepackage{graphicx}  %
+\usepackage{bm}  %
+\usepackage{amsmath,amssymb}
+
+
+% general definitions
+\newcommand{\beqn}{\begin{equation}}
+\newcommand{\eeqn}{\end{equation}}
+\newcommand{\bea}{\begin{eqnarray}}
+\newcommand{\eea}{\end{eqnarray}}
+\newcommand{\ba}{\begin{align}}
+\newcommand{\ea}{\end{align}}
+\newcommand{\m}{|}
+\newcommand{\lm}{\Lambda}
+
+\newcommand{\vlowk}{V_{{\rm low}\,k}}
+\newcommand{\vlowkherm}{\overline{V}_{{\rm low}\,k}}
+\newcommand{\tlowk}{T_{{\rm low}\,k}}
+\newcommand{\tlowkherm}{\overline{T}_{{\rm low}\,k}}
+\newcommand{\veff}{V_{\rm eff}}
+\newcommand{\teff}{T_{\rm eff}}
+\newcommand{\vnn}{V_{\rm NN}}
+\newcommand{\tnn}{T_{\rm NN}}
+\newcommand{\glam}{G^{\Lambda}_0}
+\newcommand{\glambar}{\overline{G^{\Lambda}_0}}
+
+\newcommand{\fm}{\, \text{fm}}
+\newcommand{\fmi}{\, \text{fm}^{-1}}
+\newcommand{\mev}{\, \text{MeV}}
+
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\ts}{\textstyle}
+
+\newcommand{\wt}{\widetilde}
+
+\newcommand{\chip}{|\chi_{p}\ra}
+\newcommand{\chipt}{\la\widetilde \chi_{p}|}
+%\newcommand{\ddlamfsq}{\frac{\ts d}{\ts\mathstrut d\Lambda}[f^2(p)]}
+\newcommand{\ddlamfsq}{\frac{d}{d\Lambda}[f^2(p)]}
+\newcommand{\ddlamfsqdisc}{\frac{d}{d\Lambda}[f^2_p]}
+\newcommand{\Hzero}{T_{\rm rel}}
+\newcommand{\flow}{s}
+
+\newcommand{\kf}{k_{\text{F}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+
+% uncomment \draft to have PACS numbers appear
+
+\title{Similarity Renormalization Group\\ for Nucleon-Nucleon
+            Interactions}
+
+\author{S.K.\ Bogner}\email{bogner@mps.ohio-state.edu}
+\author{R.J.\ Furnstahl}\email{furnstahl.1@osu.edu}
+\author{R.J.\ Perry}\email{perry.6@osu.edu}
+
+\affiliation{Department of Physics,
+         The Ohio State University, Columbus, OH 43210}
+
+%
+\date{\today}
+%\date{November, 2006}
+%
+
+\begin{abstract}
+The similarity renormalization group (SRG) is based on unitary
+transformations that suppress off-diagonal matrix elements, forcing the
+hamiltonian towards a band-diagonal form.
+A simple SRG transformation 
+applied to nucleon-nucleon interactions leads to 
+greatly improved convergence properties while preserving observables,
+and provides a method to consistently evolve many-body potentials
+and other operators.
+\end{abstract}
+%
+
+\smallskip
+\pacs{21.30.-x,05.10.Cc,13.75.Cs}
+
+\maketitle
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Progress on the nuclear many-body problem has been hindered for decades
+because
+nucleon-nucleon (NN) potentials that reproduce elastic scattering
+phase shifts typically exhibit strong short-range
+repulsion as well as a strong tensor force.
+This leads to strongly correlated many-body wave functions and
+highly nonperturbative few- and many-body systems.
+But recent work shows how a cutoff on relative momentum
+can be imposed and evolved to  lower values
+using renormalization group (RG) methods, thus eliminating the
+troublesome high-momentum modes~\cite{Epelbaum,Vlowk2}. 
+The evolved NN potentials
+are energy-independent and preserve two-nucleon observables 
+for relative momenta up to the cutoff.
+Such potentials,
+known generically as $\vlowk$,
+are more perturbative and generate much less correlated
+wave functions
+\cite{Vlowk2,VlowkRG,Vlowk3N,Bogner_nucmatt,Bogner:2006tw,Bogner:2006vp},
+vastly simplifying the many-body problem.
+However, a full RG evolution of essential few-body potentials has not yet
+been achieved.
+
+An alternative path to decoupling high-momentum from
+low-momentum physics is the similarity renormalization group (SRG),
+which is based on unitary
+transformations that suppress off-diagonal matrix elements, driving the
+hamiltonian towards a band-diagonal form~\cite{Glazek:1993rc,Wegner:1994,%
+Szpigel:2000xj,Roth:2005pd}. 
+The SRG potentials are automatically energy independent and 
+have the feature that high-energy phase shifts (and other high-energy
+NN observables), while typically highly model dependent, are preserved,
+unlike the case with $\vlowk$ as usually implemented.
+Most important, 
+\emph{the same
+transformations renormalize all operators}, 
+including many-body operators,
+and the class of transformations can be tailored for effectiveness
+in particular problems.
+
+Here we make the first exploration of SRG for nucleon-nucleon
+interactions, using a particularly simple choice of SRG transformation, 
+which nevertheless works
+exceedingly well.
+We find the same benefits of $\vlowk$: more perturbative interactions
+and lessened correlations, with improved convergence in few- and many-body
+calculations.
+The success of the SRG combined with advances in chiral effective field
+theory (EFT) \cite{N3LO,N3LOEGM}
+opens the door to the consistent  
+construction and RG evolution of
+many-body potentials and other operators. 
+
+The similarity RG approach was developed independently by 
+Glazek and Wilson \cite{Glazek:1993rc} 
+and by Wegner \cite{Wegner:1994}.
+We follow Wegner's formulation in terms of a flow equation
+for the hamiltonian.
+The initial 
+hamiltonian in the center of mass $H = \Hzero + V$, where $\Hzero$ is the
+relative kinetic energy, is transformed by the 
+unitary operator $U(\flow)$ according to
+\beqn
+   H_\flow = U(\flow) H U^\dagger(\flow) \equiv \Hzero + V_\flow \ ,
+\eeqn
+where $\flow$ is the flow parameter.
+This also defines the evolved
+potential $V_\flow$, with $\Hzero$ taken to be independent of $\flow$.
+Then $H_\flow$ evolves according to
+\beqn
+  \frac{dH_\flow}{d\flow}
+    = [\eta(\flow),H_\flow] \ ,
+\eeqn
+with
+\beqn
+   \eta(\flow) = \frac{dU(\flow)}{d\flow} U^\dagger(\flow) 
+          = -\eta^\dagger(\flow)
+   \ .
+\eeqn
+%
+Choosing $\eta(\flow)$ specifies the transformation.
+Here we make perhaps the simplest choice \cite{Szpigel:2000xj},
+\beqn
+  \eta(\flow) =  [\Hzero, H_\flow]
+  \label{eq:choice}
+   \ ,
+\eeqn
+which gives the flow equation,
+\beqn
+  \frac{dH_\flow}{d\flow} 
+  =  [ [\Hzero, H_\flow], H_\flow] \ .
+  \label{eq:commutator}
+\eeqn 
+%
+Other choices will be studied elsewhere \cite{Bogner:2007a}. 
+ 
+\begin{figure*}[htb]
+  \includegraphics*[width=3.2in]{figure1a}
+  \hspace*{.3in}
+  \includegraphics*[width=3.2in]{figure1b}
+  \caption{Contour plots illustrating
+  the evolution of the $^1$S$_0$ (left) and $^3$S$_1$ (right) potentials
+  with $\lambda \equiv s^{-1/4}$.  The initial potential on the left is a chiral N$^3$LO 
+  potential
+  with a 600\,MeV cutoff \cite{N3LO} and on the right is an N$^3$LO
+  potential with a 550\,MeV cutoff on
+  the Lippmann-Schwinger equation and a 600\,MeV cutoff on a regularized
+  spectral representation of two-pion exchange \cite{N3LOEGM}.}
+  \label{fig:vsrg}
+\end{figure*}
+  
+\begin{figure*}[htb]
+  \includegraphics*[width=3.0in]{figure2a}
+  \hspace*{.2in}
+  \includegraphics*[width=3.0in]{figure2b}
+  \caption{S-wave phase shifts after evolving
+  in $\lambda$ starting from the two chiral EFT N$^3$LO potentials
+  from Fig.~\ref{fig:vsrg}.
+  For each initial potential,
+  the phase shifts for different $\lambda$ agree to within
+  the widths of the lines at all energies shown.}
+  \label{fig:phases}
+\end{figure*}
+ 
+For any given partial wave
+in the space of relative momentum NN states, 
+Eq.~(\ref{eq:commutator}) means that 
+the potential in momentum space evolves
+as (with normalization
+so that $1 = \frac{2}{\pi}\int_0^\infty|q\rangle q^2\,dq \langle q |$
+and in units where $\hbar^2/M = 1$),
+%
+\bea
+  \frac{dV_\flow(k,k')}{d\flow} &=&
+    - (k^2 - k'{}^2)^2 \, V_\flow(k,k')
+    \nonumber 
+    \\* & &  \null
+    + \frac{2}{\pi}\int_0^\infty\! q^2\,dq\
+      (k^2 + k'{}^2 - 2q^2)\,
+    \nonumber   
+    \\* & & \qquad\qquad\null \times
+      V_\flow(k,q)\, V_\flow(q,k')
+      \ .
+      \label{eq:diffeq}
+\eea
+%
+(The additional matrix structure of $V_\flow$ in coupled channels
+such as $^3$S$_1$--$^3$D$_1$ is implicit.)
+For matrix elements far from the diagonal, the first term
+on the right side of Eq.~(\ref{eq:diffeq}) evidently dominates and 
+exponentially suppresses
+these elements as $\flow$ increases.
+The parameter $\lambda \equiv s^{-1/4}$ provides a measure of the
+spread of off-diagonal strength.
+While further analytic analysis is possible, we instead turn to a numerical
+demonstration that the flow toward the diagonal is a general result.  
+By discretizing the relative momentum space on a grid of gaussian integration
+points, 
+we obtain a simple (but nonlinear) system of first-order
+coupled differential equations,
+with the boundary condition that $V_\flow(k,k')$ at the initial
+$\flow$ (or $\lambda$) is equal to the initial potential.
+
+The evolution of the hamiltonian 
+according to Eq.~(\ref{eq:diffeq}) as $\flow$ increases 
+(or $\lambda$ decreases)
+is illustrated in Fig.~\ref{fig:vsrg},
+using two initial chiral EFT potentials \cite{N3LO,N3LOEGM}. 
+On the left is $^1$S$_0$ starting from the harder (600\,MeV cutoff)
+potential from Ref.~\cite{N3LO}, which has
+significant strength near the high-momentum diagonal, and on the right is
+the S-wave part of the $^3$S$_1$--$^3$D$_1$ coupled channel starting
+from one of the potentials from Ref.~\cite{N3LOEGM},
+which has more far off-diagonal strength initially and comparatively weaker
+higher-momentum strength on the diagonal.  
+The initial momentum-space potential differs significantly among
+interactions that are phase-equivalent up to the NN inelastic threshold,
+but these examples show characteristic features of the evolution in
+$\lambda$. 
+In particular, we see a systematic suppression of off-diagonal strength,
+as anticipated, with the width of the diagonal scaling as $\lambda^2$.
+
+Since the SRG transformation is unitary, observables
+are unchanged at \emph{all} energies, up to numerical errors.
+This is shown by 
+Fig.~\ref{fig:phases}, in which phase shifts for the two chiral EFT 
+potentials are plotted, including the values at high energies where they are
+not constrained by data (above $E_{\rm lab} = 300\,$MeV).
+For a given potential, there is no visible variation with $\lambda$.
+Similarly, the binding energy and asymptotic normalizations for the deuteron
+are independent of $\lambda$ \cite{Bogner:2007a}.
+
+As $\lambda$ is lowered, different initial potentials flow to 
+similar forms at low momentum while remaining distinct
+at higher momentum.
+The low-momentum parts also become similar to $\vlowk$ potentials.
+These observations are illustrated  in Fig.~\ref{fig:compare}
+for two particular slices of the
+potentials from Fig.~\ref{fig:vsrg}. 
+They will be explored in much greater detail in Ref.~\cite{Bogner:2007a}.
+ 
+\begin{figure}[ht]
+\includegraphics*[width=3.2in]{figure3}
+\caption{Matrix elements of the evolved SRG potentials at 
+$\lambda = 2\,\fmi$
+for $^1$S$_0$ (top, diagonal elements) and  $^3$S$_1$ 
+(bottom, off-diagonal elements)
+for the same initial potentials as in Fig.~\ref{fig:vsrg}.
+Also shown is the $\vlowk$ potential with a smooth (exponential)
+regulator for momentum cutoff $\Lambda = 2\,\fmi$, from 
+the two potentials (600 MeV above and
+550/600 MeV below).}
+\label{fig:compare}
+\end{figure}
+
+
+We can quantify the perturbativeness of the potential as we evolve
+to lower $\lambda$ by using the eigenvalue analysis introduced long ago
+by Weinberg \cite{Weinberg} and recently applied in an analysis of
+$\vlowk$ potentials \cite{Bogner:2006tw}. 
+Consider the operator Born series for the $T$-matrix at energy $E$
+(for simplicity we assume $E \leq 0$):
+\beqn
+ T(E) = V_\flow + V_\flow \frac{1}{E-\Hzero} V_\flow + \cdots
+\eeqn 
+By finding the eigenvalues and eigenvectors of 
+%
+\beqn
+  \frac{1}{E - \Hzero} V_\flow | \Gamma_\nu \rangle
+    = \eta_\nu(E) | \Gamma_\nu \rangle
+    \ ,
+\eeqn
+%
+and then acting with $T(E)$ on the eigenvectors,
+%
+\beqn
+ T(E) | \Gamma_\nu \rangle
+   =  V_\flow | \Gamma_\nu \rangle
+   (1 + \eta_\nu + \eta_\nu^2 + \cdots)
+   \ ,
+\eeqn
+%
+it follows that nonperturbative behavior at energy $E$ is signaled
+by one or more eigenvalues with $|\eta_\nu(E)| \geq 1$ \cite{Weinberg}.
+(See Ref.~\cite{Bogner:2006tw} for a more detailed discussion in
+the context of evolving $\vlowk$ potentials.)
+ 
+ 
+\begin{figure}[ht]
+\includegraphics*[width=2.6in]{figure4}
+\caption{The largest
+repulsive Weinberg eigenvalues as a function of $\lambda$
+in the $^1$S$_0$ channel and the $^3$S$_1$--$^3$D$_1$ coupled channel
+for the same initial potentials as in Fig.~\ref{fig:vsrg}.}
+\label{fig:weinberg}
+\end{figure}
+
+It suffices for our purposes to consider a single energy (e.g., $E=0$),
+and to consider only the negative eigenvalues, which are associated with the
+short-range repulsion.
+Weinberg eigenvalues at zero energy
+are shown as a function of
+$\lambda$ in  Fig.~\ref{fig:weinberg}
+for the $^1$S$_0$ channel and the $^3$S$_1$--$^3$D$_1$ coupled
+channel.
+In both channels, the large negative eigenvalues at large
+$\lambda$ reflect the repulsive core of the initial potentials.
+They rapidly evolves to small values as $\lambda$ 
+decreases to $2\,\mbox{fm}^{-1}$ and below, as also observed with the $\vlowk$
+evolution \cite{Bogner:2006tw}.  However, the intermediate
+increase for the sub-leading eigenvalues in $^1$S$_0$ is a new feature 
+of the SRG that merits further study \cite{Bogner:2007a}.
+ 
+ 
+ 
+\begin{figure}[bht]
+\includegraphics*[width=3.0in]{figure5}
+\caption{The absolute error vs.\ $\lambda$
+of the predicted deuteron binding energy 
+from a variational calculation in a fixed-size basis of harmonic
+oscillators ($N_{\rm max} \hbar\omega$ excitations).  
+The initial potential is from Ref.~\cite{N3LOEGM}.}
+\label{fig:deuteron_convergence}
+\end{figure}
+ 
+ 
+The more perturbative potentials at lower $\lambda$ 
+induce weaker short-range correlations in
+few- and many-body wave functions, which in turn leads to
+greatly improved convergence in variational calculations.
+This is illustrated via calculations of the binding energy
+of the deuteron and
+triton by diagonalization in a harmonic oscillator basis,
+as shown in Figs.~\ref{fig:deuteron_convergence} and
+\ref{fig:triton_convergence}.
+For a fixed basis size, a more accurate estimate is obtained
+with smaller $\lambda$ or, conversely, at fixed $\lambda$ the
+convergence with basis size becomes more rapid.
+The improvement in convergence is similar to that found
+with smoothly regulated $\vlowk$ potentials \cite{Bogner:2006vp}.
+At finite density, analogous effects led to perturbative 
+behavior in nuclear matter for $\vlowk$ potentials \cite{Bogner_nucmatt}.
+Preliminary results support a similar conclusion for the SRG 
+potentials \cite{Bogner:2007a}.
+
+ 
+\begin{figure}[!tbh]
+\includegraphics*[width=3.1in]{figure6}
+\caption{The variational binding energy for selected $\lambda$
+of the triton with two-nucleon interactions only, 
+as a function of the size of the harmonic oscillator space
+($N_{\rm max} \hbar\omega$ excitations),
+for the same initial potentials as in Fig.~\ref{fig:vsrg}.}
+\label{fig:triton_convergence}
+\end{figure}
+
+ 
+In Fig.~\ref{fig:triton_convergence}, the
+calculations for different $\lambda$ converge to different values for
+the binding energy of the triton. This reflects the 
+contributions of the omitted (and evolving) three-body interaction. 
+The evolution with $\lambda$ of the binding energy with NN
+interactions only, which is also the evolution of the net three-body
+contribution, follows a similar pattern to that seen with 
+$\vlowk$ \cite{Vlowk3N,Bogner:2006vp}:
+a slow decrease as $\lambda$ decreases, reaching a minimum for $\lambda$
+between
+$1.5\,\fmi$ and $2\,\fmi$, and then a rapid increase.
+
+The consistent RG evolution of few-body interactions is an important unsolved
+problem for low-momentum potentials. In $\vlowk$ calculations to date, an
+approximate evolution is made by fitting the leading chiral EFT
+three-body force at each cutoff while evolving the two-body interaction
+exactly \cite{Vlowk3N}. 
+Generalizing the RG evolution to include the three-body interaction
+is, at least, technically challenging.
+However, in contrast to the machinery used to construct
+$\vlowk$, the SRG method does not require the solution of the full
+three-nucleon  problem (i.e., bound state wave functions plus all
+scattering wave functions in all breakup channels) to consistently
+evolve the three-nucleon interactions.  Thus,  the concomitant
+evolution of three-nucleon interactions becomes practical by
+applying Eq.~(\ref{eq:commutator}) in the three-particle space. 
+ 
+In summary, 
+the SRG applied to nucleon-nucleon potentials
+works as advertised even for a simple
+choice of transformation, driving the hamiltonian (in momentum
+space) towards the diagonal, making it more perturbative and more
+convergent in few-body calculations.
+There is much to explore, such as
+the nature of the decoupling of high- and low-energy physics implied by
+Fig.~\ref{fig:vsrg} and whether
+other choices of $\eta$ in Eq.~(\ref{eq:choice}) could be more effective
+in making the hamiltonian diagonal. 
+For example, the replacement $\Hzero \rightarrow H_d$, where $H_d$ is the
+diagonal part of the hamiltonian,
+or some function of $\Hzero$ \cite{Bogner:2007a}
+are easily implemented.
+Most important is the consistent evolution
+of non-hamiltonian and three-body operators.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{acknowledgments}
+We thank A. Schwenk for useful comments. 
+This work was supported in part by the National Science 
+Foundation under Grant No.~PHY--0354916.
+\end{acknowledgments}
+
+
+\begin{thebibliography}{99}
+
+\bibitem{Epelbaum} E. Epelbaum, W. Gl\"ockle, A. Kr\"uger 
+and U.G. Mei{\ss}ner, Nucl. Phys. \textbf{A645}, 413 (1999).
+
+
+\bibitem{Vlowk2} S. K.\ Bogner, T. T. S.\ Kuo and A.\ Schwenk, 
+Phys.\ Rept.\ \textbf{386}, 1 (2003).
+
+\bibitem{VlowkRG} S. K.\ Bogner, A.\ Schwenk, T. T. S.\ Kuo and G. E.\ Brown,
+nucl-th/0111042.
+
+\bibitem{Vlowk3N} A.\ Nogga, S. K.\ Bogner and A.\ Schwenk, Phys.\ Rev.\
+C \textbf{70},  061002(R) (2004).
+
+\bibitem{Bogner_nucmatt} S. K.\ Bogner, A.\ Schwenk, R. J.\ Furnstahl and 
+A.\ Nogga, Nucl.\ Phys.\ \textbf{A763}, 59 (2005).
+
+
+\bibitem{Bogner:2006tw} S. K.\ Bogner, R. J.\ Furnstahl, S.\ Ramanan and 
+A.\ Schwenk, Nucl.\ Phys.\ \textbf{A773}, 203 (2006).
+
+\bibitem{Bogner:2006vp}
+  S. K.~Bogner, R. J.~Furnstahl, S.~Ramanan and A.~Schwenk,
+  %``Low-momentum interactions with smooth cutoffs,''
+ % Nucl.\ Phys.\ A, in press, 
+  arXiv:nucl-th/0609003.
+
+\bibitem{Glazek:1993rc}
+  S. D.~Glazek and K. G.~Wilson,
+  %``Renormalization of Hamiltonians,''
+  Phys.\ Rev.\ D {\bf 48}, 5863 (1993);
+%
+%\bibitem{Glazek:1994qc}
+%  S. D.~Glazek and K. G.~Wilson,
+  %``Perturbative renormalization group for Hamiltonians,''
+  Phys.\ Rev.\ D {\bf 49}, 4214 (1994).
+
+\bibitem{Wegner:1994}
+  F. Wegner, Ann.\ Phys.\ (Leipzig) {\bf 3}, 77 (1994).
+
+%\bibitem{Walhout:1998ig}
+%  T.S.~Walhout,
+%  % ``Similarity renormalization, Hamiltonian flow equations, and Dyson's
+%  %intermediate representation,''
+%  Phys.\ Rev.\ D {\bf 59}, 065009 (1999).
+%  %[arXiv:hep-th/9806097].
+
+\bibitem{Szpigel:2000xj}
+  S.~Szpigel and R.~J.~Perry,
+  %``The similarity renormalization group,''
+  in \textit{Quantum Field Theory, A 20th Century Profile}
+  ed.\ A.N.\ Mitra, Hindustan Publishing Com., New Delhi, 2000),  
+  arXiv:hep-ph/0009071.
+
+\bibitem{Roth:2005pd}
+  An alternative non-RG use of unitary transformations to reduce
+  correlations in many-body wave functions is described in
+  R.~Roth, H.~Hergert, P.~Papakonstantinou, T.~Neff and H.~Feldmeier,
+  % ``Matrix Elements and Few-Body Calculations within the Unitary Correlation
+  %Operator Method,''
+  Phys.\ Rev.\ C {\bf 72}, 034002 (2005), and references therein.
+
+\bibitem{N3LO} D. R.\ Entem and R.\ Machleidt, Phys.\ Rev.\ C \textbf{68}, 
+   041001(R) (2003).
+
+\bibitem{N3LOEGM} E.\ Epelbaum, W.\ Gl\"ockle and U. G.\ Mei{\ss}ner,
+Nucl.\ Phys.\ \textbf{A747}, 362 (2005).
+  
+\bibitem{Bogner:2007a}
+  S. K. Bogner, R. J. Furnstahl, and R. J. Perry, in preparation.
+    
+\bibitem{Weinberg} S.\ Weinberg, Phys.\ Rev.\ \textbf{131}, 440 (1963).
+
+\end{thebibliography}
+
+
+\end{document}
+
+
+%
+% ############  End of file NNsimilarityRG.tex  ##############

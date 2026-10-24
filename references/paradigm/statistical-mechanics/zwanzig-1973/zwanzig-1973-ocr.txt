@@ -1,0 +1,266 @@
+Journal o f S tatis tical Phys ics , Vo[. 9, No. 3, 1973
+
+
+
+
+Nonlinear 8eneralized Langevin
+Equations
+Ro be rt Zwa nz ig 1
+
+                   R e ce ive dJune l, 1973
+
+                   Exa ct ge ne ra lize dLa nge vin e qua tions a re de rive d for a rbitra rily nonline a r
+                   s ys te msinte ra cting with s pe cia llychos e nhe a t ba ths . An e xa mpleis dis pla ye d
+                   in which the La nge vin e qua tion is nonline a r but a pproxima te lyMa rkovia n.
+
+                   KEY W O R D S : Brownian                      motion;         noise;       nonlinear;           nonequilibrium;
+                   generalized dynamics.
+
+
+
+Th e p u rp o s e o f th is p a p e r is th e d e riva tio n o f a cla s s o f g e n e ra liz e dLa n g e vin
+e q u a tio n s d e s c rib in g th e m o tio n o f a s ys te m in te ra c tin g with a h e a t b a th .
+N o re s tric tio n is p la c e d o n th e p ro p e rtie s o f th e s ys te m : in p a rtic u la r, its
+e q u a tio n s o f m o tio n m a y b e a rb itra rily n o n lin e a r. Th e h e a t b a th is a c o lle c tio n
+o f h a rm o n ic o s c illa to rs , a n d th e in te ra c tio n h a s a s p e c ia lfo rm .
+       Th e p o s s ib ility o f a d e riva tio n o f th is s o rt wa s s u g g e s te db y wo rk o f
+F o rd e t a /. (1) o n th e s ta tis tic a l m e c h a n ic a l th e o ry o f Bro wn ia n m o tio n .
+       Mo ri (~) h a s s h o wn h o w to d e rive lin e a riz e d g e n e ra liz e d La n g e vin
+e q u a tio n s fo r a rb itra ry s ys te m sclos e to th e rm a l e q u ilib riu m . Little is kn o wn ,
+h o we ve r, a b o u t Bro wn ia n m o tio n in n o n lin e a r s ys te m s , s o th a t e xp lic it
+e xa m p le s o f th e typ e tre a te d h e re m a y b e u s e fu l a s illu s tra tio n s o f wh a t m a y
+b e e xp e c te d .
+       Alth o u g h o u r d e riva tio n c a n b e c a rrie d o u t with in th e fra m e wo rk o f
+c o n ve n tio n a l Ha m ilto n ia n d yn a m ic s , we u s e in s te a d a fo rm o f "g e n e ra liz e d
+
+Re s e a rchs upporte d by NS F gra nt GP -29534.
+  ][nstitute for Fluid Dyna mics a nd Applie d Ma the ma tics ,Unive rs ity of Ma ryla nd, Colle ge
+  P a rk, Ma ryla nd.
+                                                                  21S
+ 9 1973 P le n u m P u b lis h in g C o rp o ra tio n , 2 2 7 We s t 17tla S tre e t, N e w Yo rk, N. Y. 1001 l.
+216                                                                                        Robert Zwanzig
+
+
+d yn a m ic s "wh ic h d o e s n o t e xp lic itly d is tin g u is h b e twe e nc a n o n ic a lc o o rd in a te s
+a n d m o m e n ta . Th is n e w fo rm h a s th e a d va n ta g eo f c o m p a c tn e s so f n o ta tio n
+a n d g re a te r g e n e ra lity th a n Ha m ilto n ia n d yn a m ic s . It wa s us e d, e .g., b y
+Ke rn e r(~1 in his d e ve lo p m e n t o f th e s ta tis tic a l m e c h a n ic s o f in te ra c tin g
+b io lo g ic a l s pe cie s .
+       At th e e n d o f th e p a p e r we give a s pe cific e xa m p le o f o u r g e n e ra l re s u lts
+in th e c o n ve n tio n a lHa m ilto n ia n fo rm .
+       Th e s ta te o f th e s ys te m is d e te rm in e d b y a s e t o f s ys te m va ria b le s ,
+d e n o te d c o lle c tive ly b y th e ve c to r X. S im ila rly, th e s ta te o f th e b a th is
+d e te rm in e d b y th e ve c to r Y. At tim e t th e s e ve c to rs b e c o m e Xt a n d Y r.
+       We wa n t to fin d a n e q u a tio n o f m o tio n fo r th e s ys te m ve c to r Xt wh e n
+th e in itia l b a th ve c to r Y0 h a s a c e rta in s ta tis tic a l d is trib u tio n .
+       Th e e q u a tio n s o f m o tio n o f Xt a n d Y~ a re s pe cifie d a s fo llo ws . We
+in tro d u c e a fu n c tio n H(X, Y ) wh ic h is a n a lo g o u sto th e Ha m ilto n ia n fu n c tio n .
+Th is is s e p a ra te din to a s ys te m p a rt H~(X)wh ic h d e p e n d s o n ly o n th e s ta te
+o f th e s ys te m , a n d a b a th p a rt HffX, Y ) wh ic h d e p e n d s o n th e s ta te o f b o th
+s ys te m a n d b a th :
+                                  H ( x , r) = Hs (X ) + H~(X, r)                                            O)
+
+Ne xt we in tro d u c e two antisymmetricm a tric e s A (in th e s ys te m s p a c e )
+a n d B (in th e b a th s p a c e ). Th e n th e e q u a tio n s o f m o tio n a re g ive n b y
+
+                                     d X /d t = A 9V~(Hs + Ho )                                              (2)
+
+                                     d Y /a t = B 9V~H~                                                     (3)
+
+       It is e a s y to ve rify th a t H(X, Y ) is a c o n s ta n t o f m o tio n ; th is is a c o n -
+s e q u e n c eo f th e a n tis ym m e tryo f A a n d B.
+       Th e m a trix A m a y b e a n a rb itra ry fu n c tio n o f X, b u t B is a c o n s ta n t
+m a trix.
+       We n o te th a t Ha m ilto n ' s e q u a tio n m a y b e writte n in this fo rm . S u p p o s e ,
+e .g., th a t th e s ys te mva ria b le s a re X = (Q, P ), wh e re Q a n d P a re a c o o rd in a te
+a n d its c o n ju g a te m o m e n tu m . Th e n if H is a Ha m ilto n ia n fu n c tio n , A is th e
+m a trix
+
+
+
+
+Wh e n th e re a re m a n y p a irs o f c o o rd in a te s a n d m o m e n ta , th e n A c a n b e
+re p re s e n te da s th e d ire c t p ro d u c t o f s u c h m a tric e s .
+       Th e s ys te m fu n c tio n Hs is a n a rb itra ry fu n c tio n o f X. F o r th e b a th
+fu n c tio n Hb we ta ke a q u a d ra tic fo rm . Le t K b e a s ym m e tric n o n s in g u la r
+Nonlinear Generalized Langevin Equations                                                                                     217
+
+
+m a trix in th e b a th s p a c e . Le t a ( X ) b e a n a rb itra ry ve c to r fu n c tio n o f X in th e
+b a th s p a c e . Th e n we de fine th e b a th fu n c tio n a s
+                        H b ( X , Y) = l[y _                   a (X)]r . K" [Y-              a (X)]                          (5)
+
+Th e tra n s p o s e o f a ve c to r o r m a trix is d e n o te d b y th e s u p e rs c rip t T.
+     Th e e q u a tio n o f m o tio n o f th e b a th va ria b le s is n o w
+                                     d Y /d t = B              9K "    [Y - - a (X)l                                         (6)
+
+S u p p o s e th a t we kn o w th e tim e d e p e n d e n c eo f X t 9Th e n this m a y b e s o lve d
+a s a lin e a r in h o m o g e n e o u sd iffe re n tia l e q u a tio n :
+                                                       f.
+
+             Y t = e xp (tB 9K ) . Y o - - Jo d t ' e xp (t'B 9K ) .                        B . K . a (X t_ ~ , )            (7)
+
+An in te g ra tio n b y p a rts le a d s to a n o th e r fo rm ,
+
+                      Y t - - a ( X t ) = e xp (tB. K)" [Y0 -- a (X0)]
+
+                                           q - fo d t ' e xp (t'B 9K ) " ( d / d t ') a (X t_ ~ ')                           (8)
+
+       No w we tu rn to th e e q u a tio n o f m o tio n o f th e s ys te m . F o r c o n ve n ie n c e
+o f n o ta tio n we de fine
+                                             V (X ) ~ A               9VxHs (X)                                              (9)
+
+a n d we in tro d u c e th e m a trix W ( X ) , d e fin e d b y
+                                                W ( X ) = V~.a r(X)                                                         (10)
+
+Th e e q u a tio n o f m o tio n o f X b e c o m e s
+                        d X /d t =      V (X ) -- A . W (X )                9K .    [Y - - a (X)]                           (1 I)
+By u s in g th e m a trix W, we m a y a ls o write
+                              ( d / d t ') a ( X t _ t , ) =     - - W r( X t _ ~ ") 92 t_ ~ "                              (12)
+      To p ro c e e d , we re c o g n iz e th a t X is a fu n c tio n o f t. In th e rig h t-h a n d
+s ide o f E q . (11) we s u b s titu te E q . (8). Th is le a d s to
+                               t
+
+d X ~ / d t --- V ( X t ) q - fo d t ' A     9W (X t)          9K " e x p ( t ' B . K ) .     w r( x ~ _ ~ , ) 9X t - ~ "
+
+               -- A     9 W ( X t ) " K " e xp (tB - K) '               [Y0 -- a (X0)]                                      (13)
+
+Th is is e s s e n tia llyo u r fin a l re s u lt. Th e m o tio n o f X, is e xp re s s e din te rm s o f
+its o wn h is to ry fro m z e ro to t, a n d th e b a th va ria b le s e n te r o n ly th ro u g h
+th e ir initia l va lu e s .
+218                                                                                       Robert Zwanzig
+
+       Ho we ve r, a fu rth e r c h a n g e in n o ta tio n will p u t o u r re s u lt in to a m o re
+tra n s p a re n tfo rm . We de fine a "n o is e " s o u rc e b y
+
+                          F(t) = --K"            e xp (tB 9K) " [Yo -- a (Xo)]                           (14)
+
+Th e s ta tis tic a l p ro p e rtie s o f th e n o is e a re d e te rm in e da s fo llo ws . We c o n s id e r
+a n e n s e m b le o f in itia l s ta te s , in wh ic h )Co is h e ld fixe d b u t th e in itia l b a th
+va ria b le s I10 a re d ra wn a t ra n d o m fro m a c a n o n ic a ld is trib u tio n c h a ra c te riz e d
+b y a te m p e ra tu re T:
+
+                               P rob(Y0/give nX0) ~ e xp (-- Hb /k T )                                  05)
+In th is e n s e m b leth e m e a n a n d d is p e rs io n o f Y0 a re
+
+                                                                  ( Y o ) = a (X o )
+                                                                                                        (16)
+                           ([Yo - - a (X o )][Y o - - a (Xo)]r) = k T K -~
+
+No te th a t F ( t ) is a lin e a r c o m b in a tio n o f va ria b le s th a t h a ve a G a u s s ia n
+d is trib u tio n , s o th a t F (t) h a s its e lf a G a u s s ia n d is trib u tio n . Th e m e a n a n d
+d is p e rs io n o f th e n o is e a re
+                                           (F(t)) = 0
+
+                                   ( F ( t ) F r( t ' ) ) = k T L ( t - - t')                           (17)
+
+                                              L ( t ) = K . e xp (tB 9K)
+
+Th is de fine s th e "fric tio n c o e ffic ie n t" L ( t ) .
+In d e rivin g th is e xp re s s io nfo r L(t), we u s e d th e id e n tity
+
+                        K -1   9   [e xp (tB 9K)] r = e xp (--tB 9K) . K -1                             (18)
+
+wh ic h c a n b e ve rifie d, e .g., b y s e rie s e xp a n s io n o f b o th s ide s .
+      Th e re s u ltin g g e n e ra liz e dLa n g e vin e q u a tio n is
+
+           d X ~ /d t = V (X O + fo d t' A 9 W ( X O " L ( t ') . W r(X ~ _ c ) 9]Q_~,
+
+                          -}- A 9W ( X O " F ( t )                                                      (19)
+
+E q u a tio n (17) is th e flu c tu a tio n -d is s ip a tio n th e o re m re la tin g th e n o is e
+in te n s ity to th e tra n s p o rt coe fficie nt.
+       Th e p re c e d in g d e riva tio n h a s le d to th e d e s ire d re s u lt, b u t it is s o m e wh a t
+fo rm a l a n d a b s tra c t. As a n illu s tra tio n o f th e s tru c tu re o f th e g e n e ra liz e d
+La n g e vin e q u a tio n , we c o n s id e r n e xt a s p e c ia l ca s e .
+Nonlinear Generalized Langevin Equations                                                                  219
+
+
+      Th e s ys te m is a p a rtic le in a p o te n tia l. Th e c o o rd in a te a n d c o n ju g a te
+m o m e n tu m a re Q a n d P , th e ma s s is M, a n d th e p o te n tia l is U(Q ). Th e
+s ys te m fu n c tio n --o r Ha m ilto n ia n --is
+
+                                      Hs = ( p 2 / 2 M ) - ~ U(Q )                                       (20)
+
+Th e b a th o s c illa to rs h a ve c o o rd in a te s a n d m o m e n ta qj a n d P s , wh e re j =
+1, 2 , . , N. Th e o s c illa to rs h a ve u n it ma s s ,a n d th e jth o s c illa to r ha s a fre q u e n c y
+~oj. Th e n th e b a th fu n c tio n --o r Ha m ilto n ia n --is
+
+                           H~ ~- Z       89 + Z 89                -- Y J Q /'w g )2                      (21)
+
+With s o m e e ffort, this Ha m ilto n ia n s ys te mc a n be re writte n in th e g e n e ra liz e d
+d yn a m ic s n o ta tio n us e d in th e p re c e d in gd e riva tio n . In p a rtic u la r, th e ve c to r
+a (X ), wh ic h de s cribe s th e c o u p lin g o f s ys te m to b a th , is lin e a r in th e s ys te m
+c o o rd in a te .Be c a u s eo f th e s im p lic ity o f th e e xa m p le , h o we ve r, it is p ro b a b ly
+e a s ie rto re p e a t th e e n tire d e riva tio n e xplicitly in Ha m ilto n ia n fo rm .
+       E ith e r wa y, o n e o b ta in s th e g e n e ra liz e dLa n g e vin e q u a tio n
+                  M dQ~/dt = P t
+                                                        P t
+                      d e ~/d t = -- u ' ( o o - Jo d r' ~ (t')P ~ _ t./M -? Y ( t )                      (22)
+
+As b e fo re , th e nois e ~ ( t ) is a lin e a r c o m b in a tio n o f a ll o s c illa to r c o o rd in a te s
+a n d m o m e n ta . Th e fric tio n coe fficie nt ~(t) is
+
+                                     ~(t) = ~, (yj/~oj) 2 cos ~ojt                                        (23)
+
+TJ he flu c tu a tio n -d is s ip a tio nth e o re m ta ke s th e fo rm
+
+                       (~-(t)> ~ 0,             <o~(t)-Y(t')> = k T ~ (t -- t')                           (24)
+
+T]he fric tio n is lin e a r in th e s ys te m m o m e n tu m , a n d th e fric tio n coe fficie nt
+is a s imple fu n c tio n o f th e fre q u e n c ie s wj a n d th e c o u p lin g c o n s ta n ts y j.
+      Th is g e n e ra liz e d La n g e vin e q u a tio n is e xa ct. It diffe rs fro m th e typ e
+o b ta in e d b y Mo ri's s c h e m e~2)in th e p re s e n c eo f a n a rb itra ry n o n lin e a r fo rc e
+ --U"(Q ). F u rth e r, its va lid ity is n o t re s tric te d to s ma ll d e p a rtu re s fro m
+th e rm a l e q u ilib riu m .
+       O u r La n g e vin e q u a tio n is n o n -Ma rko via n ; th e fric tio n a l te rm c o n ta in s
+a m e m o ry fu n c tio n ~(t). As n o tic e d b y F o rd e t al. ~11in a s imila r c o n n e c tio n ,
+a s pe cia lc h o ic e o f fre q u e n c ie sa n d c o u p lin g c o n s ta n tsc a n le a d to a n e q u a tio n
+th a t is a p p ro xim a te ly Ma rko via n . (in d is tin c tio n to th e ir wo rk, we d o n o t
+re s tric t ours e lve s to a m o d e l o f th e la ttic e d yn a m ic s typ e .)
+       Firs t, we s u p p o s eth a t th e re a re ve ry m a n y os cilla tors in th e h e a t b a th ,
+with a d is trib u tio n o f fre q u e n c ie s .Th e n , we tre a t th e fre q u e n c y d is trib u tio n
+220                                                                                       Robert Zwanzig
+
+a s c o n tin u o u s . (Th e o n ly s e rio u s e ffe ct h e re is th e e lim in a tio n o f P o in c a r6
+re c u rre n c e sa t ve ry lo n g tim e s .) We u s e a fre q u e n c yd is trib u tio n o f th e De b ye
+typ e ,
+                                               t3co2/coa2,         co < coa                              (25)
+                                  g(co) = 10,                      co > cod
+
+wh e re coa is a c u to ff fre q u e n c y. S u m s o ve r o s c illa to r fre q u e n c ie s a re re p la c e d
+b y in te g ra ls a c c o rd in g to
+
+                                          Z --+ N f dco g(co)                                            (26)
+
+F u rth e r, we s u p p o s e th a t a ll c o u p lin g c o n s ta n ts a re e q u a l,
+
+                                               ~,~ = y / N ~/2                                           (27)
+
+In th is a p p ro xim a tio n th e fric tio n coe fficie nt b e c o m e s
+
+                                     ~(t) = (372/co~2)(s inc o e t)/t                                    (28)
+
+If th e s ys te m m o m e n t u m va rie s s ufficie ntly s lo wly o ve r tim e s o f th e o rd e r
+o f 1 /c o e , th e n a d e lta -fu n c tio n a p p ro xim a tio n m a y b e u s e d fo r ~(t),
+
+                              ~(t) ~'~ 2~o S (t);          ~0 = 37r?'2/Zcoa~                             (29)
+
+Th is le a d s to th e Ma rko via n a p p ro xim a tio n
+
+                            d P J d t = - - U'(Q t) -        ~ o P t / M -k . ~ ( t )                    (30)
+
+      Th e p re c e d in g e xa m p le s h o ws th a t it is p o s s ib le to o b ta in a n a p p ro xi-
+m a te ly Ma rko via n , b u t n o n lin e a r, La n g e vin e q u a tio n fro m a Ha m ilto n ia n
+m o d e l.
+      Th e fu rth e r s p e c ia l c a s e wh e re U = 1Q2 + ~/3Q4 wa s s tu d ie d re c e n tly
+b y Bixo n a n d Zwa n z ig(~) a s a n e xa m p le o f flu c tu a tio n -re n o rm a liz a tio no f a
+tra n s p o rt e q u a tio n .
+
+
+REFERENCES
+1. G. W. Ford, M. Ka c, a nd P. Ma zur, J. Math. Phys . 6:504 (1965).
+2. H. Mori, Progr. The ore t. Phys . 34:399(1965).
+3. E. H. Ke rne r, Adv. Che m . Phys . 19:325(1971).
+4. M. Bixon a nd R. Zwa nzig, J. S tat. Phys . 3:245 (1971).
+

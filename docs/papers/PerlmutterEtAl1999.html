@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Perlmutter et al.'s 1999 high-redshift supernova cosmology paper.">
+  <title>Measurements of Ω and Λ from 42 High-Redshift Supernovae — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 135</span></div>
+      <p class="kicker">Formal reconstruction · matched low- and high-redshift samples, Type Ia classification, cross-filter correction, Galactic extinction, cosmological time dilation, width–luminosity standardization, simultaneous FRW fitting, Fits A–C, positive Λ, acceleration interpretation, identified systematics, residual loopholes, age, ontology, and qualified comparison</p>
+      <h1>Measurements of Ω and Λ from 42 High-Redshift Supernovae</h1>
+      <p class="subtitle">From standardized magnitude evidence to a scoped accelerating-region inference—with identified errors bounded and unmodeled alternatives left visible</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> S. Perlmutter et al.</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.PerlmutterEtAl1999</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">A 42-object high-redshift Type Ia sample and an 18-object low-redshift sample are standardized into corrected magnitude–redshift evidence. The fit progresses from inclusive Fit A through outlier-controlled Fit B to a 54-object reddening-robust primary Fit C. Its terminal outputs retain 0.8ΩM − 0.6ΩΛ = −0.2 ± 0.1, the flat-universe estimate ΩM = 0.28 with +0.09/−0.08 statistical and +0.05/−0.04 identified-systematic errors, and at least 99% confidence for positive Λ. Identified systematic checks preserve that result; a zero-Λ alternative must produce about 0.15 magnitude or 15% flux dimming, while grey dust and luminosity evolution remain unquantified. The consequence branch retains H0t0 = 0.93 ± 0.06 and the flat-universe value 0.96 +0.09/−0.07, denies unique ontological identification, and qualifies the comparison with the partially overlapping Riess analysis.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">6 routes · 16 semantic claims · 16 sourced steps · 1 independent root · 6 independent calculation contracts · output-led established results · 2 sibling descendants for open systematic assessment and deferred consequences/comparison · 1 four-part complete synthesis · 1 grounded shared standard-candle adapter · 1 source-sensitive shared structural explanation · 14 formal countermodels · 5 epistemic-status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal reconstruction treats the corrected supernova magnitudes as evidence, not as a cosmological conclusion. Sample construction and standardization establish the data set. A separate simultaneous fit supplies the likelihood and preferred FRW region. A further encoded interpretation connects that region to current acceleration.</p>
+        <p>Robustness is finite in scope. The identified error budget includes reddening, Malmquist, cross-filter, and metallicity effects and preserves positive Λ under refitting. The same result explicitly retains unquantified grey-dust and luminosity-evolution alternatives and denies exhaustive closure of all systematics.</p>
+        <p>Age and cross-paper comparison form another branch. Positive Λ does not uniquely select an ontology, and a separate analysis is not automatically statistically independent when observational inputs overlap.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> This edition follows <code>PerlmutterEtAl1999.lean</code>, its source map, coverage and fidelity certificate, and the imported <code>StandardCandleSelection</code> semantics in <code>Framework/StandardCandleAccelerationInference.lean</code>. Classification, correction, likelihood, fit progression, systematic refits, and age calculations remain named proposition-valued inputs. The displayed sample size, corrected-magnitude and FRW value equalities, nuisance-parameter marginalization integral, density constraints, confidence, dimming requirement, and dimensionless ages are direct Lean outputs; no external cosmological result is added. The source-sensitive shared theorem begins from raw sample, standardization, Fit A/B/C, interpretation, and systematic-refit premises rather than an established terminal package.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#samples">2 · Samples</a><a href="#standardization">3 · Standardization</a><a href="#fit">4 · Cosmological fit</a><a href="#systematics">5 · Systematics</a><a href="#consequences">6 · Consequences</a><a href="#shared-semantics">7 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Evidence construction feeds a fit; the fit then branches into robustness and consequence assessments</h2></div>
+        <p class="lead dropcap">Matched observational samples are the sole route root. Standardization turns their light-curve and spectral information into corrected magnitude–redshift evidence. The FRW route adds its model family, simultaneous nuisance fit, Fit A–B–C progression, and acceleration interpretation. Systematic assessment and consequences/comparison are sibling descendants of that primary fit. The final route conjoins all four substantive results.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>Matched low/high-redshift samples</strong><span>42 high-z · 18 low-z · Type Ia spectra · redshifts · calibrated photometry</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ corrections and uncertainty assignment</div>
+          <div class="route-node extension"><strong>Standardized magnitude evidence</strong><span>cross-filter · extinction · time dilation · width–luminosity relation</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ simultaneous FRW likelihood</div>
+          <div class="route-node entropy"><strong>Primary Fit C</strong><span>Fit A → outlier-controlled B → 54-object reddening-robust C · density constraints · ≥99% positive Λ · accelerating region</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ two scoped descendants</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node warning"><strong>Systematic assessment</strong><span>identified budget bounded · refit robust · grey dust/evolution open</span></div></div>
+            <div class="route-branch"><div class="route-node warning"><strong>Consequences and comparison</strong><span>age · flatness/Λ statement · nonunique ontology · partial independence</span></div></div>
+          </div>
+          <figcaption id="route-caption">Figure 1. Six routes. Corrected magnitudes do not select a cosmology until the fit and interpretation calculations are supplied.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Raw observations to matched samples</td><td><span class="status paper-derivation">physical sample construction</span></td><td>Counts, classifications, redshifts, photometry, and matching are explicit.</td></tr>
+          <tr><td>Samples to corrected magnitudes</td><td><span class="status deferred">deferred empirical calculation</span></td><td>All four corrections and uncertainty classes remain inputs.</td></tr>
+          <tr><td>Corrected magnitudes to preferred FRW region</td><td><span class="status deferred">deferred numerical fitting</span></td><td>Model family, nuisance parameters, and Fit A–C progression are explicit.</td></tr>
+          <tr><td>Preferred region to current acceleration</td><td><span class="status interpretation">interpretive inference</span></td><td>Positive Λ, predominant acceleration, and current acceleration are separate predicates.</td></tr>
+          <tr><td>Identified error budget to robustness</td><td><span class="status open">open systematic assessment</span></td><td>Grey dust, evolution, and unmodeled alternatives remain.</td></tr>
+          <tr><td>Primary fit to age and comparison</td><td><span class="status deferred">deferred consequence calculation</span></td><td>Ontology and statistical-independence qualifications are retained.</td></tr>
+          <tr><td>All route outputs to complete result</td><td><span class="status deduction">checked synthesis</span></td><td>No component's epistemic status is upgraded.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="samples">
+        <div class="section-head"><span class="section-number">02</span><h2>The observational foundation is a matched 42-plus-18 supernova sample</h2></div>
+        <p class="lead">The selected description is valid in the observational regime. The high-redshift sample contains 42 objects in the chosen redshift window; the low-redshift comparison sample contains 18. Spectra classify the high-redshift sample as Type Ia and supply redshifts. Photometry is calibrated, and low- and high-redshift procedures are matched before the two samples are declared constructed.</p>
+
+        <div class="equation conclusion" id="eq-samples">
+          42 high-redshift candidates + 18 low-redshift comparators
+          + Type Ia spectral classification + measured redshifts
+          + calibrated photometry + matched observing procedures
+          <br>
+          ⇒ consistently constructed low- and high-redshift observational samples.
+          <span class="condition"><code>classified_low_and_high_redshift_samples_are_constructed_consistently</code>; author TeX section 2</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>This route establishes the observational population. It does not yet assert that the objects form standardized candles or prefer any cosmology.</p>
+      </section>
+
+      <section id="standardization">
+        <div class="section-head"><span class="section-number">03</span><h2>Four corrections and an uncertainty model construct the magnitude–redshift evidence</h2></div>
+        <p class="lead">The standardization calculation applies cross-filter corrections to the high-redshift photometry, corrects Galactic extinction, applies cosmological time dilation, and imposes the width–luminosity relation consistently across the low- and high-redshift samples.</p>
+
+        <div class="equation conclusion" id="eq-standardization">
+          matched samples
+          + cross-filter correction + Galactic-extinction correction
+          + cosmological time dilation + width–luminosity standardization
+          <br>
+          ⇒ m<sub>B</sub><sup>effective</sup>
+          = m<sub>R</sub> + Δ<sub>corr</sub> − K<sub>BR</sub> − A<sub>R</sub>
+          <br>
+          ⇒ corrected effective magnitudes
+          with correlated, measurement, and intrinsic uncertainties.
+          <span class="condition"><code>PrintedEquationOneCorrectedMagnitudeAt</code> · <code>cross_filter_stretch_and_extinction_reductions_establish_corrected_data</code>; author TeX lines 398–406, equation (1)</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <p>The source map treats the correction work as a deferred calculation and the standardized data as evidential support. The countermodel <code>corrected_magnitudes_do_not_select_a_cosmology_without_a_fit</code> makes the next logical boundary explicit.</p>
+      </section>
+
+      <section id="fit">
+        <div class="section-head"><span class="section-number">04</span><h2>A simultaneous FRW likelihood progresses through Fits A and B to primary Fit C</h2></div>
+        <p class="lead">The model setup selects a Hubble-constant-free FRW magnitude–redshift family valid over the observed window and a Λ = 0 reference identified as nonaccelerating. Nuisance parameters are fitted simultaneously with primary Fit C, and the resulting two-dimensional cosmology probability is the printed integral over the two nuisance directions. Bayesian and frequentist procedures, and magnitude- and flux-residual fits, are compared.</p>
+
+        <div class="equation conclusion" id="eq-fit-progression">
+          standardized magnitude data + scoped FRW family
+          + simultaneous nuisance fit
+          <br>
+          m<sub>B</sub><sup>effective</sup>
+          = m<sub>R</sub> + α(s−1) − K<sub>BR</sub> − A<sub>R</sub>
+          <br>
+          m<sub>B,model</sub><sup>effective</sup>
+          = ℳ<sub>B</sub> + 5 log 𝒟<sub>L</sub>(z; Ω<sub>M</sub>, Ω<sub>Λ</sub>),
+          &nbsp; residual = observed − model
+          <br>
+          ⇒ inclusive Fit A
+          → outlier-controlled Fit B
+          → 54-object reddening-robust primary Fit C
+          → likelihood over the selected FRW family
+          with 0.8ΩM − 0.6ΩΛ = −0.2 ± 0.1
+          and flat ΩM = 0.28 +0.09/−0.08 (stat) +0.05/−0.04 (identified syst).
+          <span class="condition"><code>PrintedFRWMagnitudeRedshiftRelationAt</code> · <code>FitProgressionCalculation</code>; positive Hubble-free distance, <code>Real.log d / Real.log 10</code>, parameter-indexed prediction, and explicit fit residual, author TeX lines 439–458 and 521–671</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="logic-note" id="hubble-calibration-freedom">
+          <h3>Relative photometry does not select an absolute Hubble scale</h3>
+          <p>For every H<sub>0</sub> &gt; 0 and fitted calD &gt; 0, the formalization constructs d<sub>L</sub> = calD/H<sub>0</sub> and M<sub>B</sub> = calM + 5 log<sub>10</sub> H<sub>0</sub> - 25. Thus calD = H<sub>0</sub>d<sub>L</sub> and calM = M<sub>B</sub> - 5 log<sub>10</sub> H<sub>0</sub> + 25, and the same apparent-magnitude prediction and residual follow. These are numerical values in the fixed Mpc and km/s/Mpc conventions, not logarithms of unspecified dimensional quantities.</p>
+          <p>No measured H<sub>0</sub> is added to the paper's inputs. Positive rescaling sends (H<sub>0</sub>, M<sub>B</sub>, d<sub>L</sub>) to (sH<sub>0</sub>, M<sub>B</sub> + 5 log<sub>10</sub>s, d<sub>L</sub>/s), preserving calD, calM, and apparent magnitude. An inhabited countermodel has different Hubble scales with these identical predictions. This freedom is retained by the primary fit.</p>
+          <span class="source-anchor"><code>printed_frw_relation_realizes_every_positive_hubble_normalization</code> · <code>established_primary_fit_retains_hubble_free_calibration_freedom</code> · <code>relative_magnitudes_do_not_identify_the_hubble_scale</code>; author TeX lines 439-458</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-nuisance-marginalization">
+          P(Ω<sub>M</sub>, Ω<sub>Λ</sub>)
+          = ∫ dα ∫ dℳ<sub>B</sub>
+          P(Ω<sub>M</sub>, Ω<sub>Λ</sub>, ℳ<sub>B</sub>, α)
+          <br>
+          with a nonnegative joint density, inner and outer integrability,
+          and the marginal value attached to primary Fit C.
+          <span class="condition"><code>PrintedNuisanceMarginalizationFormulaAt</code> · <code>fit_model_setup_retains_printed_nuisance_marginalization_formulae</code> · <code>established_primary_fit_retains_printed_nuisance_marginalization_formulae</code>; author TeX lines 461–474</span>
+          <span class="eqno">(3a)</span>
+        </div>
+
+        <p>The formula is not inferred from the phrase “nuisance parameters.” Lean keeps the selected-fit joint density, marginal density, nonnegativity, and both Lebesgue-integrability obligations explicit. The source-map atom <code>printedNuisanceMarginalizationFormulae</code>, claim <code>nuisanceMarginalizationFormulae</code>, and step <code>retainPrintedNuisanceMarginalizationFormulae</code> expose it through <code>printed_nuisance_marginalization_formulae_are_retained_from_fit_model_setup</code>. The countermodel <code>named_nuisance_fit_does_not_supply_printed_marginalization</code> blocks a name-only replacement.</p>
+
+        <p>The likelihood is a numerical fit result. Its actual joint posterior is the supplied Fit C density with respect to the restricted uniform cosmology and nuisance reference measure. The joint law must have total mass one, and the cosmology marginal is proved to equal the printed iterated integral. The correlated-error fit is retained; no independent-error Gaussian likelihood is substituted.</p>
+
+        <div class="equation" id="eq-normalized-joint-marginal">
+          mu_C(all parameters)=1; nu_C(A)=mu_C(A x R_alpha x R_calM).
+          <br>nu_C(A)=integral_A [integral d alpha integral d calM_B P_C] dM dLambda.
+          <br>The inner integral is over calM_B; the outer nuisance integral is over alpha.
+          <span class="condition"><code>PrimaryPosteriorCalculation</code> · <code>the_printed_nested_integral_is_the_actual_nuisance_density_integral</code> · <code>the_actual_fit_c_marginal_uses_the_printed_two_nuisance_integrals</code>; author TeX lines 461-502; nonnegative density, both integrability inputs, and normalization remain explicit</span>
+          <span class="eqno">(3b)</span>
+        </div>
+
+        <p><code>magnitude_nuisance_pushforward_retains_the_cosmological_posterior</code> changes only the calM coordinate in the stored (alpha, calM) nuisance pair and pushes forward the same joint law. Its cosmological marginal is identical. The magnitude identity alone does not justify replacing the prior in the new coordinates or equating this law with Riess's.</p>
+
+        <div class="equation" id="eq-distinct-posterior-regions">
+          nu_C({Lambda&gt;0})&gt;=0.998.
+          <br>Separately: 1/2&lt;c_C&lt;=nu_C({Lambda&gt;M/2}).
+          <br>c_C is a declared acceleration bound, not the reported positive-Lambda percentage.
+          <span class="condition"><code>PrimaryPosteriorEvidence</code> · <code>separate_fit_c_region_calculations_establish_actual_posterior_evidence</code>; author TeX lines 1344-1378; no numerical acceleration probability is invented</span>
+          <span class="eqno">(3c)</span>
+        </div>
+
+        <p>Positive-Lambda mass cannot replace acceleration mass. The main interpretation now consumes both the likelihood result and this posterior evidence. Its quoted primary 99.8-percent positive-Lambda probability is distinct from the later at-least-99-percent result after identified-systematic refits. A constructed four-atom diagnostic also distinguishes maximizing nuisance-point posterior masses from integrating them; it is not a historical PDF or a profile-likelihood refit.</p>
+
+        <div class="equation conclusion" id="eq-acceleration">
+          primary Fit C likelihood + normalized posterior + separate region calculations
+          <br>
+          ⇒ Λ = 0 reference disfavored
+          and positive-Λ region preferred at confidence ≥ 99%,
+          with a separately calculated predominantly accelerating region
+          interpreted as current cosmic acceleration.
+          <span class="condition"><code>fit_progression_and_scoped_interpretation_establish_primary_result</code>; Table 2 and Figures 5–7</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>The last arrow is interpretive, not a hidden identity. The source-map audit <code>primary_fit_retains_interpretive_status</code> preserves that distinction.</p>
+        <p><code>established_fit_retains_actual_marginal_posterior_evidence</code> retains the probabilities and the actual marginal-integral equality after the complete fit route. The shared standard-candle adapter requires this evidence rather than relying solely on an interpretation flag.</p>
+      </section>
+
+      <section id="systematics">
+        <div class="section-head"><span class="section-number">05</span><h2>The identified error budget preserves positive Λ while two named loopholes remain open</h2></div>
+        <p class="lead">The systematic route assesses reddening subsets, bounds the Malmquist difference between low- and high-redshift samples, bounds cross-filter and metallicity errors, and combines the identified error budget. A refit with those shifts preserves the positive-Λ preference, and the acceleration conclusion remains robust to the assessed systematics. The same terminal result records that a zero-Λ alternative would require about 0.15 magnitude or 15% flux dimming.</p>
+
+        <p><code>malmquistBiasReadout</code> now records actual population and selected distance-error means. The high-minus-low selection difference is bounded by [-0.01, 0.03] mag in <code>malmquistDifferenceBoundedAt</code>. A separate theorem derives that envelope from an explicitly assumed low-redshift shift in [-0.04, 0] mag and high-redshift shift of -0.01 mag. <code>established_systematics_bound_the_actual_relative_selection_shift</code> transfers it to the selected-minus-reference contrast. These component estimates remain inputs, not a computed survey error guarantee.</p>
+        <p>The shared <code>StandardCandleSelection</code> API derives selected means from population weights and detection efficiencies. Standardization removes the modeled shape term, leaving residual selection shifts. Two positive-weight populations can have identical full two-category shape distributions and still have unequal negative residual shifts; exact common shifts do cancel in the relative comparison. This control tests a logical distinction, not the historical data. Neither the joint width-slope refit nor a cosmological-parameter confidence bound is obtained from this finite model.</p>
+
+        <div class="equation conclusion" id="eq-systematics">
+          primary Fit C
+          + reddening subsets + bounded Malmquist difference
+          + bounded cross-filter and metallicity effects
+          + combined identified error budget + systematic refit
+          <br>
+          ⇒ positive Λ preserved and acceleration robust to assessed systematics;
+          a zero-Λ alternative requires 0.15 magnitude or 15% flux dimming;
+          <br>
+          but grey dust remains unquantified,
+          luminosity evolution remains unquantified,
+          and not all possible systematics are excluded.
+          <span class="condition"><code>identified_error_budget_preserves_result_with_loopholes_visible</code>; author TeX section 4 and lines 1416–1569</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>The primary terminal fit records at least 99 percent confidence, but the systematic conclusion remains explicitly nonexhaustive. <code>established_systematics_retain_zero_lambda_dimming_requirement</code> projects the dimming requirement, while <code>an_identified_error_budget_does_not_close_unmodeled_loopholes</code> blocks exhaustive closure.</p>
+      </section>
+
+      <section id="consequences">
+        <div class="section-head"><span class="section-number">06</span><h2>Age, ontology, and comparison conclusions are a separate branch of the primary fit</h2></div>
+        <p class="lead">The consequence calculation obtains H0t0 = 0.93 ± 0.06 from primary Fit C and the FRW family, with flat-universe H0t0 = 0.96 +0.09/−0.07. It jointly rejects flatness with zero Λ, while explicitly denying that a positive-Λ preference uniquely identifies the underlying ontology.</p>
+
+        <p>The paper also treats its high-redshift search and analysis as separate from another study, but records overlap among the low-redshift and two high-redshift inputs. The resulting independent cross-check is therefore qualified rather than promoted to disjoint statistical evidence.</p>
+
+        <div class="equation conclusion" id="eq-consequences">
+          primary cosmological fit + consequence/comparison calculation
+          <br>
+          ⇒ H0t0 = 0.93 ± 0.06
+          + flat-universe H0t0 = 0.96 +0.09/−0.07
+          + joint rejection of flatness with zero Λ
+          + no unique ontological identification from positive Λ
+          + separate high-redshift analysis with overlapping inputs
+          + qualified independent cross-check.
+          <span class="condition"><code>fit_yields_age_and_qualified_independent_comparison</code>; author TeX lines 1485–1736</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p><code>positive_lambda_preference_does_not_identify_unique_ontology</code> and <code>a_separate_high_redshift_analysis_need_not_have_disjoint_inputs</code> formalize the two comparison boundaries.</p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">07</span><h2>The shared standard-candle adapter preserves evidence, model fitting, interpretation, and residual alternatives</h2></div>
+        <p class="lead">The shared model selects the description, high-redshift sample, calibration, corrected observations, FRW family, Λ = 0 reference, primary fit, systematic assessment, acceleration interpretation, and regime. Its route is applicable only when six layers are present: observational evidence, cosmological model setup, fit calculation, acceleration interpretation, robustness assessment, and unquantified alternatives.</p>
+
+        <div class="equation conclusion" id="eq-shared">
+          matched and standardized observations
+          + valid model family and nonaccelerating reference
+          + likelihood and positive-Λ fit region
+          + acceleration interpretation
+          + assessed-systematic robustness
+          + retained unquantified alternatives
+          <br>
+          ⇒ established shared standard-candle acceleration inference.
+          <span class="condition"><code>paper_results_realize_shared_standard_candle_acceleration_inference</code></span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>The ordinary shared explanation retains the complete five-stage route. The stronger source-sensitive explanation additionally records Perlmutter's typed cross-filter/stretch standardization, Fit A/B/C progression, accelerating-region interpretation, and systematic-refit derivation with grey-dust and luminosity-evolution loopholes open. <code>perlmutter_calculation_stages_make_shared_standard_candle_route_applicable</code> executes those raw stages, and <code>stretch_fit_progression_realizes_source_structural_acceleration_explanation</code> then enters the shared explanation framework; neither consumes established standardized data, an established primary fit, or the shared endpoint. A finite framework countermodel proves that the same acceleration output and ordinary explanation need not carry this source derivation.</p>
+
+        <p>The interpretation fixes standardized-supernova cosmology as the theory and the observed-supernova universe as the represented world. Grounding requires standardized magnitudes and the selected Fit C model setup through <code>perlmutter_inputs_realize_selected_standard_candle_setup</code>, but no likelihood, acceleration, or robustness output. Model equality, theory use, world representation, and claim transfer remain explicit.</p>
+
+        <div class="equation conclusion" id="eq-grounding">
+          established shared inference + exact standardized-evidence/model setup
+          + theory use + represented observational world
+          <br>
+          ⇒ grounded standard-candle acceleration inference,
+          with every shared claim transferred to theory and world.
+          <span class="condition"><code>perlmutter_inputs_realize_selected_standard_candle_setup</code> · <code>paper_results_establish_grounded_shared_standard_candle_inference</code> · <code>grounded_standard_candle_result_transfers_every_shared_claim</code></span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>The paper-level <code>CompletePaperResult</code> separately conjoins standardized data, primary fit, systematic assessment, and consequences/comparison.</p>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-samples" data-concept-definition><h3>Matched supernova samples</h3><p>The classified, redshift-measured, photometrically calibrated 42-object high-z and 18-object low-z observational sets.</p><span class="source-anchor"><code>ObservationalSampleSetup</code></span></article>
+          <article class="concept-entry" id="concept-standardization" data-concept-definition><h3>Standardized magnitude evidence</h3><p>Corrected effective magnitudes after cross-filter, extinction, time-dilation, and width–luminosity corrections with assigned uncertainties.</p><span class="source-anchor"><code>EstablishedStandardizedMagnitudeData</code></span></article>
+          <article class="concept-entry" id="concept-frw" data-concept-definition><h3>Scoped FRW model family</h3><p>The Hubble-constant-free magnitude–redshift family valid in the selected redshift window, with a nonaccelerating Λ = 0 reference.</p><span class="source-anchor"><code>FitModelSetup</code></span></article>
+          <article class="concept-entry" id="concept-fitc" data-concept-definition><h3>Primary Fit C</h3><p>The 54-object reddening-robust fit reached after inclusive Fit A and outlier-controlled Fit B, retaining the joint density constraint and flat-universe matter estimate.</p><span class="source-anchor"><code>EstablishedPrimaryCosmologicalFit</code></span></article>
+          <article class="concept-entry" id="concept-positive-lambda" data-concept-definition><h3>Positive-Λ preference</h3><p>The fit result that disfavours the zero-Λ reference and prefers a positive cosmological constant at at least 99 percent confidence.</p><span class="source-anchor"><code>positiveLambdaRegionPreferredAt</code></span></article>
+          <article class="concept-entry" id="concept-acceleration" data-concept-definition><h3>Acceleration interpretation</h3><p>The explicit bridge from a predominantly accelerating preferred fit region to an interpretation as current cosmic acceleration.</p><span class="source-anchor"><code>CosmologicalInterpretationCalculation</code></span></article>
+          <article class="concept-entry" id="concept-systematics" data-concept-definition><h3>Identified systematic budget</h3><p>The assessed reddening, Malmquist, cross-filter, and metallicity effects whose combined refit preserves the result, together with the 0.15 magnitude/15 percent dimming required of a zero-Λ alternative.</p><span class="source-anchor"><code>EstablishedSystematicAssessment</code></span></article>
+          <article class="concept-entry" id="concept-loopholes" data-concept-definition><h3>Residual loopholes</h3><p>Unquantified grey dust and luminosity evolution together with the explicit failure to exclude every possible systematic.</p><span class="source-anchor"><code>SystematicAssessmentCalculation</code></span></article>
+          <article class="concept-entry" id="concept-ontology" data-concept-definition><h3>Nonunique ontology</h3><p>The boundary stating that a positive-Λ fit preference does not uniquely determine what physical ontology realizes it.</p><span class="source-anchor"><code>positiveLambdaDoesNotUniquelyIdentifyOntologyAt</code></span></article>
+          <article class="concept-entry" id="concept-comparison" data-concept-definition><h3>Age and qualified cross-check</h3><p>The H0t0 estimates 0.93 ± 0.06 and 0.96 +0.09/−0.07 for a flat universe, plus a separate high-redshift analysis whose input overlap prevents a claim of fully disjoint evidence.</p><span class="source-anchor"><code>EstablishedConsequencesAndComparison</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared acceleration inference</h3><p>The reusable standard-candle route retaining observational evidence, fit, interpretation, assessed robustness, and open alternatives.</p><span class="source-anchor"><code>selectedStandardCandleAccelerationModel</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory–world grounding</h3><p>The exact standardized-evidence and Fit C model setup connected to standardized-supernova theory and the represented observed universe, without importing fit output.</p><span class="source-anchor"><code>perlmutter_inputs_realize_selected_standard_candle_setup</code> · <code>standard_candle_model_inputs_establish_theory_model_grounding</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, blocked shortcuts, and provenance</h2></div>
+        <p>The source map declares six routes, fifteen claims, and fifteen sourced steps. Coverage interprets every atom, certifies every route, and proves exhaustive realization. The four-part complete paper result is the declared main conclusion.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared outputs</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Observational samples</td><td>—</td><td>Matched low/high samples</td><td><span class="status paper-derivation">independent physical root</span></td></tr>
+          <tr><td>Standardized magnitudes</td><td>Observational samples</td><td>Correction calculation and evidence data</td><td><span class="status deferred">deferred empirical calculation</span></td></tr>
+          <tr><td>Primary cosmological fit</td><td>Standardized magnitudes</td><td>Fit setup, printed magnitude relations, A–C progression, interpretation, primary result</td><td><span class="status interpretation">deferred fit + interpretive bridge</span></td></tr>
+          <tr><td>Systematic assessment</td><td>Primary fit</td><td>Identified robustness with residual loopholes</td><td><span class="status open">open obligation</span></td></tr>
+          <tr><td>Consequences and comparison</td><td>Primary fit</td><td>Age, ontology, and qualified cross-check</td><td><span class="status deferred">deferred calculation</span></td></tr>
+          <tr><td>Complete paper</td><td>All five prior routes</td><td>Four-part complete conjunction</td><td><span class="status deduction">logical synthesis</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Samples · <code>observational_samples_route_is_semantically_realized</code></summary><div>Certifies validity, both sample counts, redshift window, Type Ia classifications, redshifts, calibrated photometry, matched procedures, and construction.</div></details>
+        <details><summary>Standardization · <code>standardized_magnitude_route_is_semantically_realized</code></summary><div>Consumes the sample certificate and certifies all four corrections, constructed magnitudes, and assigned correlated/intrinsic uncertainties.</div></details>
+        <details><summary>Primary fit · <code>primary_cosmological_fit_route_is_semantically_realized</code></summary><div>Consumes standardized evidence and certifies the FRW setup, <code>retainPrintedMagnitudeFormulae</code> edge, Fit A–C progression, likelihood, Λ = 0 comparison, positive-Λ region, accelerating region, and interpretation.</div></details>
+        <details><summary>Systematics · <code>systematic_assessment_route_is_semantically_realized</code></summary><div>Consumes the fit and certifies the identified budget, refit robustness, grey-dust and evolution loopholes, and nonexhaustiveness.</div></details>
+        <details><summary>Consequences · <code>consequences_and_comparison_route_is_semantically_realized</code></summary><div>Consumes the fit and certifies age, flatness/Λ comparison, nonunique ontology, input overlap, and qualified independence.</div></details>
+        <details><summary>Complete paper · <code>complete_paper_route_is_semantically_realized</code></summary><div>Consumes all substantive route certificates and assembles the complete scoped result.</div></details>
+
+        <h3>All fifteen source-mapped claims</h3>
+        <table><thead><tr><th>Claim group</th><th>Primary anchor</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Observational sample setup</td><td>author TeX lines 224–431, section 2</td><td>Physical sample construction</td></tr>
+          <tr><td>Standardization calculation and corrected evidence</td><td>lines 252–431, equations (1)–(3)</td><td>Deferred calculation and paper-supported evidence</td></tr>
+          <tr><td>Fit-model and simultaneous-fit setups</td><td>lines 432–520</td><td>Physical setup</td></tr>
+          <tr><td>Printed corrected-magnitude and FRW relations</td><td>lines 398–458, equation (1) and labeled FRW relation</td><td>Paper derivation retained from exact data/model inputs</td></tr>
+          <tr><td>Printed nuisance-parameter marginalization</td><td>lines 461–474, two-dimensional cosmology probability</td><td>Paper derivation retained from the selected four-parameter fit model</td></tr>
+          <tr><td>Fit progression, interpretation, primary result</td><td>lines 521–671 and 1298–1415</td><td>Deferred fit, interpretive inference, paper result</td></tr>
+          <tr><td>Systematic calculation and assessment</td><td>section 4 and lines 1416–1569</td><td>Open obligation and qualified evidence</td></tr>
+          <tr><td>Consequence calculation and comparison</td><td>lines 1485–1736</td><td>Deferred calculation and paper result</td></tr>
+          <tr><td>Complete paper result</td><td>complete author manuscript</td><td>Checked logical composition</td></tr>
+        </tbody></table>
+
+        <h3>Seven formally blocked shortcuts</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Vacuously true implication with absent setup</td><td>Any terminal result</td><td><code>vacuous_calculation_does_not_establish_terminal_result</code></td></tr>
+          <tr><td>Name-only corrected-magnitude and FRW-fit labels</td><td>Printed equation (1) and FRW value relations</td><td><code>named_corrected_magnitude_and_frw_fit_do_not_supply_printed_relations</code></td></tr>
+          <tr><td>A named two-nuisance-parameter fit</td><td>The printed two-dimensional marginalization integral</td><td><code>named_nuisance_fit_does_not_supply_printed_marginalization</code></td></tr>
+          <tr><td>Corrected standardized magnitudes</td><td>A preferred cosmology without a fit</td><td><code>corrected_magnitudes_do_not_select_a_cosmology_without_a_fit</code></td></tr>
+          <tr><td>Positive-Λ fit preference</td><td>A uniquely identified physical ontology</td><td><code>positive_lambda_preference_does_not_identify_unique_ontology</code></td></tr>
+          <tr><td>Identified systematic budget</td><td>Closure of all unmodeled loopholes</td><td><code>an_identified_error_budget_does_not_close_unmodeled_loopholes</code></td></tr>
+          <tr><td>Separate high-redshift analysis</td><td>Statistically disjoint inputs</td><td><code>a_separate_high_redshift_analysis_need_not_have_disjoint_inputs</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Value-level countermodel boundary</h3><p>The formula witnesses retain positive stretch, nonnegative extinction, and exactly two nuisance variables. The route witnesses retain fifty-four standardized Fit-C observations, a positive-<var>Lambda</var> preference compatible with two ontologies, six identified and two open systematic mechanisms, two separate high-redshift analyses, shared low-redshift input, two shared high-redshift supernovae, and a shared K-correction route. Consequently, fit, ontology, systematic closure, and statistical disjointness are genuinely separate propositions rather than feature labels.</p></div>
+
+        <h3>Five epistemic-status audits</h3>
+        <p><code>calculation_contracts_are_independent_hypotheses</code> introduces all five function-shaped calculations independently. <code>printed_nuisance_marginalization_formulae_are_retained_from_fit_model_setup</code> fixes the selected two-variable integration edge. <code>primary_fit_retains_interpretive_status</code> preserves the acceleration interpretation. <code>systematic_assessment_retains_open_loopholes</code> keeps the residual alternatives open. <code>complete_result_retains_deferred_interpretive_and_open_status</code> proves that the final synthesis retains deferred calculations, interpretive inference, and open obligations together.</p>
+
+        <h3>Shared-framework audit</h3>
+        <p><code>shared_standard_candle_model_retains_paper_semantics</code> identifies the exact selected model. Applicability reconstructs observational evidence, model setup, fit, acceleration interpretation, and robustness from the three paper results. The established shared fit, acceleration, and final inference retain only setup and terminal outputs, not the implication-valued calculations. <code>paper_results_realize_open_scoped_uncertainty_assessment</code> keeps the identified error budget selected and assessed while grey dust, luminosity evolution, and other unmodeled loopholes remain relevant and unquantified.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source structure. <code>printed_magnitude_formulae_are_retained_from_exact_data_and_model</code> and <code>printed_nuisance_marginalization_formulae_are_retained_from_fit_model_setup</code> fix the two formula edges. <code>every_source_claim_has_semantics</code> covers all sixteen claims, and <code>all_routes_are_semantically_realizable</code> with <code>route_semantic_realization_is_exhaustive</code> covers all six routes. Photometric, likelihood, systematic, age, and comparison calculations remain explicit theorem parameters.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>S. Perlmutter et al., <em>Measurements of Ω and Λ from 42 High-Redshift Supernovae</em>, <em>Astrophysical Journal</em> 517 (1999), 565–586.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (47)</h3>
+            <p class="identifier-run"><code>the_source_component_estimates_derive_the_asymmetric_selection_bound</code><span aria-hidden="true"> · </span><code>realized_low_and_high_populations_retain_the_actual_selection_difference</code><span aria-hidden="true"> · </span><code>classified_low_and_high_redshift_samples_are_constructed_consistently</code><span aria-hidden="true"> · </span><code>magnitude_nuisance_pushforward_retains_the_cosmological_posterior</code><span aria-hidden="true"> · </span><code>the_printed_nested_integral_is_the_actual_nuisance_density_integral</code><span aria-hidden="true"> · </span><code>the_actual_fit_c_marginal_uses_the_printed_two_nuisance_integrals</code><span aria-hidden="true"> · </span><code>the_primary_joint_density_retains_the_nonnegative_matter_prior</code><span aria-hidden="true"> · </span><code>separate_fit_c_region_calculations_establish_actual_posterior_evidence</code><span aria-hidden="true"> · </span><code>fit_c_calculation_exhibits_nonvacuous_shared_acceleration_posterior</code><span aria-hidden="true"> · </span><code>printed_frw_relation_realizes_every_positive_hubble_normalization</code><span aria-hidden="true"> · </span><code>printed_frw_inputs_exhibit_nonvacuous_shared_calibration</code><span aria-hidden="true"> · </span><code>cross_filter_stretch_and_extinction_reductions_establish_corrected_data</code><span aria-hidden="true"> · </span><code>established_standardized_data_retains_printed_equation_one</code><span aria-hidden="true"> · </span><code>fit_model_setup_retains_printed_frw_magnitude_relation</code><span aria-hidden="true"> · </span><code>fit_model_setup_retains_printed_nuisance_marginalization_formulae</code><span aria-hidden="true"> · </span><code>standardized_data_and_fit_model_retain_printed_magnitude_relations</code><span aria-hidden="true"> · </span><code>established_primary_fit_retains_hubble_free_calibration_freedom</code><span aria-hidden="true"> · </span><code>fit_progression_and_scoped_interpretation_establish_primary_result</code><span aria-hidden="true"> · </span><code>established_fit_retains_actual_marginal_posterior_evidence</code><span aria-hidden="true"> · </span><code>established_fit_retains_the_joint_density_and_parameter_domain</code><span aria-hidden="true"> · </span><code>identified_error_budget_preserves_result_with_loopholes_visible</code><span aria-hidden="true"> · </span><code>established_systematics_bound_the_actual_relative_selection_shift</code><span aria-hidden="true"> · </span><code>established_systematics_retain_zero_lambda_dimming_requirement</code><span aria-hidden="true"> · </span><code>fit_yields_age_and_qualified_independent_comparison</code><span aria-hidden="true"> · </span><code>established_primary_fit_retains_reported_quantitative_results</code><span aria-hidden="true"> · </span><code>established_primary_fit_retains_printed_nuisance_marginalization_formulae</code><span aria-hidden="true"> · </span><code>established_consequences_retain_reported_hubble_time_ages</code><span aria-hidden="true"> · </span><code>paper_conclusions_from_distinct_standardization_fit_systematics_and_comparison_routes</code><span aria-hidden="true"> · </span><code>shared_standard_candle_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>perlmutter_inputs_realize_selected_standard_candle_setup</code><span aria-hidden="true"> · </span><code>paper_results_make_shared_standard_candle_route_applicable</code><span aria-hidden="true"> · </span><code>perlmutter_calculation_stages_make_shared_standard_candle_route_applicable</code><span aria-hidden="true"> · </span><code>stretch_fit_progression_realizes_source_structural_acceleration_explanation</code><span aria-hidden="true"> · </span><code>paper_results_realize_shared_standard_candle_acceleration_inference</code><span aria-hidden="true"> · </span><code>primary_fit_exhibits_nonvacuous_shared_standard_candle_acceleration_inference</code><span aria-hidden="true"> · </span><code>paper_results_realize_open_scoped_uncertainty_assessment</code><span aria-hidden="true"> · </span><code>standard_candle_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>paper_results_establish_grounded_shared_standard_candle_inference</code><span aria-hidden="true"> · </span><code>grounded_standard_candle_result_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>relative_magnitudes_do_not_identify_the_hubble_scale</code><span aria-hidden="true"> · </span><code>vacuous_calculation_does_not_establish_terminal_result</code><span aria-hidden="true"> · </span><code>named_corrected_magnitude_and_frw_fit_do_not_supply_printed_relations</code><span aria-hidden="true"> · </span><code>named_nuisance_fit_does_not_supply_printed_marginalization</code><span aria-hidden="true"> · </span><code>corrected_magnitudes_do_not_select_a_cosmology_without_a_fit</code><span aria-hidden="true"> · </span><code>positive_lambda_preference_does_not_identify_unique_ontology</code><span aria-hidden="true"> · </span><code>an_identified_error_budget_does_not_close_unmodeled_loopholes</code><span aria-hidden="true"> · </span><code>a_separate_high_redshift_analysis_need_not_have_disjoint_inputs</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (9)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>observational_samples_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>standardized_magnitude_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>primary_cosmological_fit_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>systematic_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>consequences_and_comparison_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_paper_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (12)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>calculation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>fit_model_setup_is_an_independent_hypothesis</code><span aria-hidden="true"> · </span><code>printed_magnitude_formulae_are_retained_from_exact_data_and_model</code><span aria-hidden="true"> · </span><code>printed_nuisance_marginalization_formulae_are_retained_from_fit_model_setup</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>primary_fit_retains_interpretive_status</code><span aria-hidden="true"> · </span><code>systematic_assessment_retains_open_loopholes</code><span aria-hidden="true"> · </span><code>complete_result_retains_deferred_interpretive_and_open_status</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (16)</h3>
+            <p class="identifier-run"><code>observationalSampleSetup</code><span aria-hidden="true"> · </span><code>standardizationCalculation</code><span aria-hidden="true"> · </span><code>establishedStandardizedMagnitudeData</code><span aria-hidden="true"> · </span><code>fitModelSetup</code><span aria-hidden="true"> · </span><code>simultaneousFitSetup</code><span aria-hidden="true"> · </span><code>printedMagnitudeRelations</code><span aria-hidden="true"> · </span><code>printedNuisanceMarginalizationFormulae</code><span aria-hidden="true"> · </span><code>fitProgressionCalculation</code><span aria-hidden="true"> · </span><code>primaryPosteriorCalculation</code><span aria-hidden="true"> · </span><code>cosmologicalInterpretationCalculation</code><span aria-hidden="true"> · </span><code>establishedPrimaryCosmologicalFit</code><span aria-hidden="true"> · </span><code>systematicAssessmentCalculation</code><span aria-hidden="true"> · </span><code>establishedSystematicAssessment</code><span aria-hidden="true"> · </span><code>consequenceAndComparisonCalculation</code><span aria-hidden="true"> · </span><code>establishedConsequencesAndComparison</code><span aria-hidden="true"> · </span><code>completePaperResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (16)</h3>
+            <p class="identifier-run"><code>observationalSample</code><span aria-hidden="true"> · </span><code>standardizationCalculation</code><span aria-hidden="true"> · </span><code>standardizedData</code><span aria-hidden="true"> · </span><code>fitModelSetup</code><span aria-hidden="true"> · </span><code>fitSetup</code><span aria-hidden="true"> · </span><code>magnitudeFormulae</code><span aria-hidden="true"> · </span><code>nuisanceMarginalizationFormulae</code><span aria-hidden="true"> · </span><code>fitProgression</code><span aria-hidden="true"> · </span><code>posteriorCalculation</code><span aria-hidden="true"> · </span><code>interpretationCalculation</code><span aria-hidden="true"> · </span><code>primaryFit</code><span aria-hidden="true"> · </span><code>systematicCalculation</code><span aria-hidden="true"> · </span><code>systematicAssessment</code><span aria-hidden="true"> · </span><code>consequenceCalculation</code><span aria-hidden="true"> · </span><code>consequencesAndComparison</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (16)</h3>
+            <p class="identifier-run"><code>constructObservationalSamples</code><span aria-hidden="true"> · </span><code>calculateStandardization</code><span aria-hidden="true"> · </span><code>deriveStandardizedData</code><span aria-hidden="true"> · </span><code>stateFitModelSetup</code><span aria-hidden="true"> · </span><code>stateFitSetup</code><span aria-hidden="true"> · </span><code>retainPrintedMagnitudeFormulae</code><span aria-hidden="true"> · </span><code>retainPrintedNuisanceMarginalizationFormulae</code><span aria-hidden="true"> · </span><code>calculateFitProgression</code><span aria-hidden="true"> · </span><code>calculatePrimaryPosterior</code><span aria-hidden="true"> · </span><code>interpretCosmologicalFit</code><span aria-hidden="true"> · </span><code>derivePrimaryFit</code><span aria-hidden="true"> · </span><code>calculateSystematicAssessment</code><span aria-hidden="true"> · </span><code>deriveSystematicAssessment</code><span aria-hidden="true"> · </span><code>calculateConsequencesAndComparison</code><span aria-hidden="true"> · </span><code>deriveConsequencesAndComparison</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (6)</h3>
+            <p class="identifier-run"><code>observationalSamples</code><span aria-hidden="true"> · </span><code>standardizedMagnitudeData</code><span aria-hidden="true"> · </span><code>primaryCosmologicalFit</code><span aria-hidden="true"> · </span><code>systematicAssessment</code><span aria-hidden="true"> · </span><code>consequencesAndComparison</code><span aria-hidden="true"> · </span><code>completePaper</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (6)</h3>
+            <p class="identifier-run"><code>matchedLowHighSamples</code><span aria-hidden="true"> · </span><code>correctedStandardCandleData</code><span aria-hidden="true"> · </span><code>simultaneousFrwFitAndInterpretation</code><span aria-hidden="true"> · </span><code>identifiedBudgetWithResidualLoopholes</code><span aria-hidden="true"> · </span><code>ageOntologyAndQualifiedComparison</code><span aria-hidden="true"> · </span><code>completeAssessment</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="observationalSamples">
+        <h3 data-route-field="identifier"><code>observationalSamples</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>matchedLowHighSamples</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>constructObservationalSamples</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>observationalSample</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="standardizedMagnitudeData">
+        <h3 data-route-field="identifier"><code>standardizedMagnitudeData</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>correctedStandardCandleData</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>observationalSamples</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateStandardization</code>, <code>deriveStandardizedData</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>standardizationCalculation</code>, <code>standardizedData</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="primaryCosmologicalFit">
+        <h3 data-route-field="identifier"><code>primaryCosmologicalFit</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>simultaneousFrwFitAndInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>standardizedMagnitudeData</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFitModelSetup</code>, <code>stateFitSetup</code>, <code>retainPrintedMagnitudeFormulae</code>, <code>retainPrintedNuisanceMarginalizationFormulae</code>, <code>calculateFitProgression</code>, <code>calculatePrimaryPosterior</code>, <code>interpretCosmologicalFit</code>, <code>derivePrimaryFit</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>fitSetup</code>, <code>magnitudeFormulae</code>, <code>nuisanceMarginalizationFormulae</code>, <code>fitProgression</code>, <code>posteriorCalculation</code>, <code>interpretationCalculation</code>, <code>primaryFit</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="systematicAssessment">
+        <h3 data-route-field="identifier"><code>systematicAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>identifiedBudgetWithResidualLoopholes</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>primaryCosmologicalFit</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateSystematicAssessment</code>, <code>deriveSystematicAssessment</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>systematicCalculation</code>, <code>systematicAssessment</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="consequencesAndComparison">
+        <h3 data-route-field="identifier"><code>consequencesAndComparison</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>ageOntologyAndQualifiedComparison</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>primaryCosmologicalFit</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateConsequencesAndComparison</code>, <code>deriveConsequencesAndComparison</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>consequenceCalculation</code>, <code>consequencesAndComparison</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completePaper">
+        <h3 data-route-field="identifier"><code>completePaper</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completeAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>observationalSamples</code>, <code>standardizedMagnitudeData</code>, <code>primaryCosmologicalFit</code>, <code>systematicAssessment</code>, <code>consequencesAndComparison</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving six routes, sixteen claims, sample-indexed corrected-magnitude and FRW equations, the selected-fit nuisance marginalization integral, independent calculation contracts, output-led established results, the 54-object Fit C and quantitative density outputs, identified robustness with open loopholes, dimensionless age and qualified comparison consequences, grounded shared semantics, fourteen fidelity boundaries, and five epistemic audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/PerlmutterEtAl1999.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/PerlmutterEtAl1999/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/PerlmutterEtAl1999/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-samples","label":"Evidence: matched samples","terms":["matched supernova samples","matched observational samples","42-object high-z","18-object low-z","observational samples"]},
+      {"target":"concept-standardization","label":"Evidence: standardized magnitudes","terms":["standardized magnitude evidence","corrected magnitude–redshift evidence","corrected effective magnitudes","standardization calculation"]},
+      {"target":"concept-frw","label":"Model: scoped FRW family","terms":["scoped FRW model family","FRW magnitude–redshift family","Hubble-constant-free FRW","nonaccelerating Λ = 0 reference"]},
+      {"target":"concept-fitc","label":"Fit: primary C","terms":["Primary Fit C","primary Fit C","reddening-robust primary Fit C","Fit A–B–C"]},
+      {"target":"concept-positive-lambda","label":"Fit: positive Lambda","terms":["Positive-Λ preference","positive-Λ preference","positive Λ","positive-Λ region","Λ = 0 reference disfavored"]},
+      {"target":"concept-acceleration","label":"Interpretation: acceleration","terms":["Acceleration interpretation","acceleration interpretation","current cosmic acceleration","predominantly accelerating","current acceleration"]},
+      {"target":"concept-systematics","label":"Robustness: identified budget","terms":["identified systematic budget","identified error budget","assessed systematics","Malmquist difference"]},
+      {"target":"concept-loopholes","label":"Open: residual loopholes","terms":["Residual loopholes","residual loopholes","grey dust","luminosity evolution","unquantified alternatives"]},
+      {"target":"concept-ontology","label":"Scope: nonunique ontology","terms":["Nonunique ontology","nonunique ontology","uniquely identifies an ontology","ontological identification"]},
+      {"target":"concept-comparison","label":"Comparison: qualified cross-check","terms":["Qualified cross-check","qualified cross-check","qualified independent cross-check","overlapping inputs","statistically independent"]},
+      {"target":"concept-shared","label":"Shared semantics: acceleration inference","terms":["Shared acceleration inference","shared standard-candle acceleration inference","shared standard-candle route"]},
+      {"target":"concept-grounding","label":"Bridge: theory–world grounding","terms":["Theory–world grounding","grounded standard-candle","represented observed universe","world representation"]},
+      {"target":"eq-samples","label":"Equation 1: sample construction","terms":["consistently constructed low- and high-redshift"]},
+      {"target":"eq-standardization","label":"Equation 2: corrected evidence","terms":["correlated, measurement, and intrinsic"]},
+      {"target":"eq-fit-progression","label":"Equation 3: fit progression","terms":["inclusive Fit A"]},
+      {"target":"eq-acceleration","label":"Equation 4: acceleration inference","terms":["fit preference interpreted"]},
+      {"target":"eq-systematics","label":"Equation 5: bounded robustness","terms":["systematic refit"]},
+      {"target":"eq-consequences","label":"Equation 6: consequences","terms":["joint rejection of flatness"]},
+      {"target":"eq-shared","label":"Equation 7: shared inference","terms":["retained unquantified alternatives"]},
+      {"target":"eq-grounding","label":"Equation 8: grounded transfer","terms":["represented observational world"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

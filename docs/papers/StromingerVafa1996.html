@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Strominger and Vafa's 1996 microscopic black-hole entropy argument.">
+  <title>Microscopic Origin of the Bekenstein–Hawking Entropy — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 165</span></div>
+      <p class="kicker">Formal reconstruction · five-dimensional BPS black hole, horizon area, D1/D3/D5 bound state, symmetric-product sigma model, elliptic genus, Cardy growth, protected coupling transport, and leading entropy agreement</p>
+      <h1>Microscopic Origin of the Bekenstein–Hawking Entropy</h1>
+      <p class="subtitle">A protected weak-coupling index predicts the strong-coupling charge sector and agrees with the black-hole entropy at leading large charge—without claiming finite-charge equality or moduli-invariant degeneracy</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> A. Strominger and C. Vafa</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.StromingerVafa1996</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">For a selected two-charge quarter-BPS sector of type-II theory on K3×S¹, a five-dimensional extremal black-hole solution has charge-fixed near-horizon moduli, horizon area four times its entropy, and reliable semiclassical entropy S<sub>BH</sub>=2π√(Q<sub>H</sub>Q<sub>F</sub>²/2) when both charges are large. At weak coupling, selected verified symmetric-product cases and the dimension-growth input sufficient for this paper's count supply a wrapped D1/D3/D5 BPS calculation; the broader symmetric-product identification remains a conjectural scope qualification. With copy number Q<sub>F</sub>²/2+1, central charge c=6(Q<sub>F</sub>²/2+1), and left-moving level Q<sub>H</sub>, imported Cardy asymptotics and the elliptic genus give indexed growth S<sub>micro</sub>=2π√(Q<sub>H</sub>(Q<sub>F</sub>²/2+1)). A weak-to-strong connection, topological protection, and explicit equality of indexed growth transport that weak calculation to the strong black-hole regime. Dropping the subleading +1 gives leading entropy agreement. Actual degeneracy may vary with moduli, weak and strong perturbative descriptions do not overlap, finite-charge equality is not claimed, and the information puzzle and other compactification counts remain open.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">5 routes · 29 semantic claims · 29 sourced steps · 38 primary theorem identifiers · 8 coverage theorems · 1 conjecture step · 4 imported-result steps · 5 controlled-approximation steps · 2 deformation-argument steps · 2 open-obligation steps · 9 countermodels · 5 inherited-status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal argument has two independent roots. The macroscopic route selects a nonzero two-charge, quarter-BPS extremal black hole in five noncompact dimensions. Supplied near-horizon, area, and Bekenstein–Hawking calculations yield the charge-dependent entropy, with reliability restricted to the large-charge regime. The microscopic route selects the corresponding wrapped-brane BPS sector. Selected verified symmetric-product cases together with dimension growth sufficient for the count, a momentum–charge relation, elliptic-genus properties, a large-charge Cardy regime, a central-charge calculation, and imported Cardy growth produce the weak-coupling indexed entropy.</p>
+        <p>The two calculations are not compared by pretending that their perturbative descriptions overlap. A separate transport route asserts that the same BPS charge sector connects the weak D-brane and strong black-hole descriptions, that the elliptic genus is protected, and that its indexed growth is equal across the connection. The equality bridge realizes a pointwise transfer calculation, which is consumed to produce the direct target growth rather than retained inside the established endpoint. Only then does a controlled comparison drop the +1 in the microscopic copy number and infer leading large-charge agreement with the macroscopic entropy.</p>
+        <p>The final route is not decorative caution. It conjoins the entropy match with six qualifications: the general symmetric-product identification remains conjectural and does not supply the selected-case count; the elliptic genus is moduli independent while actual degeneracy may not be; weighted and unweighted counts agree only in leading growth; the two perturbative validity regimes do not overlap; exact finite-charge equality is not claimed; and neither the information puzzle nor analogous counts for other compactifications are solved. Shared protected-index and black-hole microstate frameworks add explicit theory/model/world grounding without strengthening any of those claims.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every formula, bridge, and qualifier below comes only from <code>StromingerVafa1996.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The supergravity solution, selected-case sigma-model counting input, retained general conjecture, elliptic-genus calculation, Cardy asymptotics, and large-charge comparison remain exactly as classified in those files.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#macroscopic">2 · Black-hole entropy</a>
+      <a href="#microscopic">3 · D-brane index</a>
+      <a href="#transport">4 · Protected transport</a>
+      <a href="#match">5 · Leading match</a>
+      <a href="#scope">6 · Qualifications</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Two entropy calculations meet only after protected transport, and their equality is only leading asymptotic agreement</h2></div>
+        <p class="lead dropcap">The macroscopic supergravity route and microscopic D-brane route are independent. The transport route consumes the microscopic indexed growth and the macroscopic route's strong-black-hole reliability output, not the Bekenstein–Hawking entropy formula. The comparison route is where macroscopic entropy first joins the transported value. The final scope route attaches the retained general symmetric-product conjecture, moduli, regime, finite-charge, information, and compactification qualifications to the established match.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node primary"><strong>1 · Macroscopic entropy</strong><span>two nonzero charges · five-dimensional quarter-BPS extremal solution · charge-fixed horizon · area · Bekenstein–Hawking relation · large-charge reliability</span></div></div>
+            <div class="route-branch"><div class="route-node entropy"><strong>2 · Microscopic indexed growth</strong><span>D1/D3/D5 BPS sector · selected verified symmetric-product input · c and level · Cardy asymptotics · elliptic genus</span></div></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">same conserved sector + protected index ↓</div>
+          <div class="route-node mode"><strong>3 · Protected weak-to-strong transport</strong><span>nonoverlapping descriptions · coupling connection · topological protection · explicit indexed-growth equality · target prediction</span></div>
+          <div class="route-arrow" aria-hidden="true">macro value + transported micro value ↓</div>
+          <div class="route-node warning"><strong>4 · Leading large-charge comparison</strong><span>microscopic +1 is subleading · leading entropies agree · microscopic origin established in selected sector</span></div>
+          <div class="route-arrow" aria-hidden="true">match + six qualifications ↓</div>
+          <div class="route-node warning"><strong>5 · Complete scoped conclusion</strong><span>general identification conjectural · index ≠ actual degeneracy · regimes do not overlap · finite-charge equality absent · information and other compactifications open</span></div>
+          <figcaption id="route-caption">Figure 1. Five source-mapped routes. The match never bypasses the protected-transport route, and the final conclusion inherits all controlled-approximation and open-obligation dependencies.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Statement</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Extremal black-hole setup and near-horizon calculation</td><td><span class="status principle">physical setup</span> <span class="status paper-derivation">paper derivation</span></td><td>Semiclassical reliability requires both charges large.</td></tr>
+          <tr><td>Horizon area formula</td><td><span class="status deferred">imported result</span></td><td>Lean applies its exact output; it does not reconstruct the metric calculation.</td></tr>
+          <tr><td>Selected symmetric-product counting input</td><td><span class="status deferred">imported result</span></td><td>Verified cases and sufficient dimension growth feed the selected-sector count.</td></tr>
+          <tr><td>General symmetric-product identification</td><td><span class="status conjecture">general conjecture</span></td><td>It is retained as scope and does not supply the microscopic route's selected-case input.</td></tr>
+          <tr><td>Elliptic-genus properties and Cardy growth</td><td><span class="status deferred">imported results</span></td><td>Weighted BPS index and asymptotic growth remain explicit inputs.</td></tr>
+          <tr><td>Cardy and black-hole regimes</td><td><span class="status approximation">controlled large-charge regimes</span></td><td>No finite-charge exact equality follows.</td></tr>
+          <tr><td>Weak-to-strong connection and equal growth</td><td><span class="status paper-derivation">deformation arguments</span> <span class="status principle">protection principle</span></td><td>The value transfer needs connection, protection, equality, and a bridge.</td></tr>
+          <tr><td>Information puzzle and other compactifications</td><td><span class="status open">open obligations</span></td><td>The selected entropy match does not solve either extension.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="macroscopic">
+        <div class="section-head"><span class="section-number">02</span><h2>The five-dimensional extremal black hole gives a charge-fixed horizon entropy</h2></div>
+        <p class="lead">The charge sector contains an axion charge Q<sub>H</sub> and the integer Q<sub>F</sub>²/2. Both must be nonzero. The selected compactification is type II on K3×S¹ with five noncompact dimensions, a quarter-BPS sector, an extremal black-hole solution, and a constant near-horizon dilaton.</p>
+
+        <div class="equation" id="eq-macro">
+          S<sub>BH</sub> = 2π√[Q<sub>H</sub>(Q<sub>F</sub>²/2)],
+          &nbsp;&nbsp; A<sub>H</sub> = 4S<sub>BH</sub>.
+          <span class="condition"><code>macroscopicEntropyFormula</code> · <code>horizonAreaFormula</code></span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The near-horizon calculation fixes the moduli from the charges. The imported area calculation gives A<sub>H</sub>, and the Bekenstein–Hawking calculation uses one quarter of that area to give the entropy. The route additionally requires Q<sub>H</sub>&gt;1 and Q<sub>F</sub>²/2&gt;1 and a reliable semiclassical black-hole description.</p>
+
+        <div class="equation conclusion" id="eq-macro-route">
+          black-hole setup + charge-fixed near horizon + area calculation
+          + A/4 entropy relation + large-charge reliability
+          <br>
+          ⇒ established macroscopic entropy S<sub>BH</sub>.
+          <span class="condition"><code>macroscopic_inputs_establish_black_hole_entropy</code></span>
+          <span class="eqno">(2)</span>
+        </div>
+      </section>
+
+      <section id="microscopic">
+        <div class="section-head"><span class="section-number">03</span><h2>The wrapped-brane BPS sector yields an indexed Cardy growth with a subleading plus one</h2></div>
+        <p class="lead">At weak coupling the same conserved sector is represented by a wrapped D1/D3/D5 configuration whose worldvolume BPS states correspond to spacetime BPS states. Right movers are in their ground state and left movers carry momentum Q<sub>H</sub>.</p>
+
+        <p>The target sigma model is a symmetric product with copy number Q<sub>F</sub>²/2+1. The microscopic route uses selected verified cases together with the dimension-growth input sufficient for this paper's count. The broader identification is conjectured generally, but it is not a premise of this selected-case calculation. From the selected input, the microscopic data calculation fixes the worldvolume central charge and level.</p>
+
+        <div class="equation" id="eq-micro-data">
+          N = Q<sub>F</sub>²/2 + 1,
+          &nbsp;&nbsp; c = 6N = 6(Q<sub>F</sub>²/2+1),
+          &nbsp;&nbsp; n = Q<sub>H</sub>.
+          <span class="condition"><code>symmetricProductCopyNumber</code> · <code>cardyCentralCharge</code></span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>In the large-charge Cardy regime, the imported growth calculation now retains the displayed logarithmic degeneracy formula before substituting the selected central charge and level. The elliptic genus is a weighted BPS count, is moduli independent, and has the same leading growth as the unweighted count. A paper calculation identifies its weak-coupling indexed growth with the Cardy value.</p>
+
+        <div class="equation conclusion" id="eq-micro">
+          ln d(n,c) ~ 2π√(nc/6),
+          <br>
+          S<sub>micro</sub> = 2π√[Q<sub>H</sub>(Q<sub>F</sub>²/2+1)],
+          <br>
+          indexedGrowth<sub>weak</sub> = S<sub>micro</sub>.
+          <span class="condition"><code>CardyAsymptoticFormulaAt</code> · <code>microscopic_growth_retains_cardy_asymptotic_formula</code> · <code>microscopicEntropyFormula</code> · <code>microscopic_inputs_establish_indexed_bps_growth</code></span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p>The result retains the selected-case symmetric-product counting input, the explicit Cardy logarithmic-growth formula, imported elliptic-genus inputs, and controlled Cardy regime. <code>named_cardy_growth_does_not_supply_log_degeneracy_formula</code> blocks a name-level Cardy output from manufacturing the displayed formula. The general symmetric-product conjecture is retained separately in the final scope and is not silently converted into a premise or a first-principles theorem.</p>
+      </section>
+
+      <section id="transport">
+        <div class="section-head"><span class="section-number">04</span><h2>The elliptic-genus growth is transported across coupling, not recalculated in an overlapping regime</h2></div>
+        <p class="lead">Weak D-brane perturbation theory and the reliable semiclassical black-hole description occupy different regimes. The transport route asserts that they describe the same BPS charge sector along a weak-to-strong connection. It then requires the elliptic genus to be protected and the indexed growth to be equal at the two endpoints. Its target-side premise is large-charge black-hole reliability, not the separately calculated entropy formula.</p>
+
+        <div class="equation conclusion" id="eq-transport">
+          indexedGrowth<sub>weak D-brane</sub>
+          = indexedGrowth<sub>strong black hole</sub>,
+          <br>
+          by admissible coupling connection + elliptic-genus protection
+          + explicit endpoint equality + transfer bridge.
+          <span class="condition"><code>paper_inputs_realize_shared_protected_index_transport</code></span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>The shared protected-index model records both distinct validity regimes, source calculability, the selected strong-coupling target, and the indexed observable. A setup-only adapter first retains the wrapped-brane BPS sector, weak-description reliability, and the large-charge reliable semiclassical target without using a growth calculation or transport result. Its applicability route then consumes the pointwise transfer calculation; its output-led established result instead retains exact model selection and the direct inhabited source-to-target facts. Separate setup-bound interpretation and grounding theorems connect it to type-II theory on K3×S¹ and the selected charge-sector world.</p>
+
+        <p>The same granular route realizes <code>paper_inputs_realize_structural_protected_index_explanation</code>. Its typed constraint contains the source calculation, admissible protected connection, and transfer calculation; the distinct phenomenon is only the valid, selected strong-description indexed prediction. This explains the target indexed growth without identifying it with an unweighted BPS degeneracy or with black-hole entropy.</p>
+
+        <div class="logic-note warning"><h3>Protection is not yet an entropy match</h3><p><code>protected_index_growth_does_not_by_itself_equal_black_hole_entropy</code> blocks the inference from protected growth to Bekenstein–Hawking equality. The black-hole calculation and the controlled large-charge comparison are additional premises.</p></div>
+      </section>
+
+      <section id="match">
+        <div class="section-head"><span class="section-number">05</span><h2>The microscopic and macroscopic expressions agree only at leading large charge</h2></div>
+        <p class="lead">At strong coupling the transported indexed value retains the microscopic +1, while the black-hole entropy does not contain it. The supplied leading-agreement calculation uses the declared large-charge regime and treats that +1 as subleading.</p>
+
+        <div class="equation conclusion" id="eq-leading-match">
+          S<sub>BH</sub> = 2π√[Q<sub>H</sub>(Q<sub>F</sub>²/2)],
+          <br>
+          S<sub>micro</sub> = 2π√[Q<sub>H</sub>(Q<sub>F</sub>²/2+1)],
+          <br>
+          1 &lt; Q<sub>H</sub> and 1 &lt; Q<sub>F</sub>²/2
+          <small>(the declared large-charge regime)</small>
+          ⇒ S<sub>micro</sub> and S<sub>BH</sub> have the same leading growth.
+          <span class="condition"><code>protected_index_and_black_hole_calculations_establish_leading_match</code></span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>This is the formal microscopic-origin conclusion for the selected charge sector. <code>leading_large_charge_agreement_does_not_imply_finite_charge_equality</code> prevents an exact finite-charge reading, and <code>one_charge_sector_match_does_not_establish_all_black_holes</code> prevents universalization beyond the selected system.</p>
+
+        <p>The protected-index route also has a source-sensitive form. <code>stromingerVafaProtectedIndexTransportDerivationObtains</code> retains the selected D-brane counting inputs, weighted elliptic genus, moduli qualification, Cardy regime, weak/strong connection and protection, perturbative nonoverlap, and target reliability. Its projection directly executes the microscopic-data, Cardy-growth, and elliptic-genus contracts before constructing the shared route. Thus the strong-coupling indexed-growth endpoint cannot erase the distinction between a protected weighted count and a potentially moduli-dependent actual BPS degeneracy.</p>
+
+        <p>The checked stages are <code>strominger_vafa_source_derivation_exposes_weighted_moduli_independent_weak_growth</code>, <code>strominger_vafa_source_derivation_exposes_weighted_count_distinction</code>, <code>strominger_vafa_source_derivation_makes_shared_protected_index_route_applicable</code>, and <code>strominger_vafa_source_derivation_realizes_source_structural_protected_index_explanation</code>.</p>
+
+        <p>The shared microstate-entropy adapter first exposes <code>SelectedExtremalBlackHoleMicrostateEntropySetup</code>, containing the actual extremal black-hole and D-brane BPS setups in the nonzero-charge sector. A checked bridge supplies the shared selected setup required for grounding. Neither entropy, protected comparison, nor leading agreement is a grounding premise. The established shared endpoint stores the direct setup and four outputs, then reconstructs its implication-valued contracts. The raw route separately realizes <code>paper_inputs_realize_structural_microstate_entropy_explanation</code>, with the scoped agreement as phenomenon rather than an endpoint wrapper. A typed source relation retains the raw horizon, selected BPS count, protected index transport, and leading large-charge calculation; <code>paper_inputs_realize_source_microstate_entropy_derivational_reduction</code> proves the source-sensitive reduction, while <code>paper_inputs_realize_source_structural_microstate_entropy_explanation</code> preserves the same derivation in explanation mode. Neither source theorem consumes the established match, ordinary explanation, or ordinary reduction.</p>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">06</span><h2>The complete conclusion retains conjectural, moduli, regime, finite-charge, and open-problem qualifications</h2></div>
+        <p class="lead">The scope route adds six independent statements to the established entropy match.</p>
+
+        <table><caption class="table-caption">Qualifications retained in the final result</caption><thead><tr><th>Qualification</th><th>Exact content</th></tr></thead><tbody>
+          <tr><td>General sigma-model claim</td><td>The general symmetric-product identification remains conjectural and does not supply the selected-case counting input.</td></tr>
+          <tr><td>Moduli</td><td>The elliptic genus is moduli independent; actual BPS degeneracy may depend on moduli; weighted and unweighted counts share only leading growth.</td></tr>
+          <tr><td>Regimes</td><td>Weak D-brane and strong black-hole perturbative descriptions do not have overlapping validity.</td></tr>
+          <tr><td>Finite charge</td><td>Exact finite-charge equality is not claimed.</td></tr>
+          <tr><td>Information puzzle</td><td>Implications are proposed, but no scattering resolution is calculated.</td></tr>
+          <tr><td>Other compactifications</td><td>The required cohomology growth/counts remain unknown.</td></tr>
+        </tbody></table>
+
+        <div class="equation conclusion" id="eq-scoped">
+          leading microscopic-origin match
+          + retained general symmetric-product conjecture
+          + moduli qualification + nonoverlapping regimes
+          + finite-charge qualification
+          + open information and compactification extensions
+          <br>
+          ⇒ complete scoped conclusion.
+          <span class="condition"><code>complete_argument_retains_scope_qualifications</code></span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>The formal countermodels also show that index invariance does not imply actual-degeneracy invariance, distinct valid descriptions need not overlap, and macroscopic entropy without microscopic counting does not establish a microscopic origin.</p>
+      </section>
+
+      <section id="concept-guide">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Highlighted concepts in the article link to these paper-local meanings.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-sector" data-concept-definition><h3>Selected two-charge sector</h3><p>The axion charge Q<sub>H</sub> and integer Q<sub>F</sub>²/2, both nonzero and both greater than one in the reliable large-charge regime.</p><span class="source-anchor"><code>ChargeSector</code> · <code>LargeChargeRegime</code></span></article>
+          <article class="concept-entry" id="concept-macro" data-concept-definition><h3>Macroscopic black-hole entropy</h3><p>The reliable five-dimensional extremal solution, charge-fixed near horizon, area formula, and Bekenstein–Hawking entropy.</p><span class="source-anchor"><code>EstablishedMacroscopicEntropyAt</code></span></article>
+          <article class="concept-entry" id="concept-branes" data-concept-definition><h3>Wrapped-brane BPS sector</h3><p>The weak-coupling D1/D3/D5 worldvolume description whose BPS states correspond to the selected spacetime BPS states.</p><span class="source-anchor"><code>DbraneBPSSetup</code></span></article>
+          <article class="concept-entry" id="concept-symmetric" data-concept-definition><h3>Selected symmetric-product counting input</h3><p>Verified selected cases and dimension growth sufficient for the paper's count; the broader identification remains a separate conjectural qualification.</p><span class="source-anchor"><code>SelectedSymmetricProductCountingInput</code> · <code>GeneralSymmetricProductConjecture</code></span></article>
+          <article class="concept-entry" id="concept-index" data-concept-definition><h3>Elliptic-genus growth</h3><p>A moduli-independent weighted BPS count whose leading asymptotic growth agrees with the unweighted count.</p><span class="source-anchor"><code>EstablishedMicroscopicIndexGrowthAt</code></span></article>
+          <article class="concept-entry" id="concept-transport" data-concept-definition><h3>Protected coupling transport</h3><p>The direct weak-source and strong-target indexed-growth facts after the weak-to-strong connection, topological protection, and pointwise value-transfer calculation have been consumed.</p><span class="source-anchor"><code>EstablishedProtectedIndexPredictionAt</code></span></article>
+          <article class="concept-entry" id="concept-match" data-concept-definition><h3>Leading entropy match</h3><p>Agreement of macroscopic entropy and transported microscopic indexed growth after the microscopic +1 is treated as subleading at large charge.</p><span class="source-anchor"><code>EstablishedMicroscopicOriginAt</code></span></article>
+          <article class="concept-entry" id="concept-moduli" data-concept-definition><h3>Index versus degeneracy</h3><p>The elliptic genus is moduli independent while actual BPS degeneracy may vary; equality is asserted only for leading growth.</p><span class="source-anchor"><code>ScopeQualificationsAt</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Scoped microscopic origin</h3><p>The leading match conjoined with the general symmetric-product conjecture, regime, moduli, finite-charge, information-puzzle, and other-compactification qualifications.</p><span class="source-anchor"><code>completeScopedConclusion</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory/model grounding</h3><p>Separate interpretations connecting protected-index and microstate-entropy models to type-II theory on K3×S¹ and the selected charge-sector world.</p><span class="source-anchor"><code>TheoryModelGroundingAt</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route, claim, step, theorem, and non-implication inventory</h2></div>
+        <p>The source map declares five routes, twenty-nine claims, and twenty-nine sourced steps. Coverage interprets every atom and certifies each dependency chain.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route and kind</th><th>Direct dependencies</th><th>Output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td><code>macroscopicEntropy</code><br><code>supergravityAreaEntropy</code></td><td>—</td><td>Established macroscopic entropy</td><td>Physical setup + calculations + large-charge control</td></tr>
+          <tr><td><code>microscopicIndex</code><br><code>dbraneBPSCounting</code></td><td>—</td><td>Established weak-coupling indexed growth</td><td>Selected-case import + other imports + controlled Cardy regime</td></tr>
+          <tr><td><code>protectedTransport</code><br><code>protectedCouplingTransport</code></td><td>Macro; micro</td><td>Protected strong-coupling target growth</td><td>Deformation + protection + equality bridge</td></tr>
+          <tr><td><code>entropyMatch</code><br><code>leadingLargeChargeComparison</code></td><td>Macro; micro; transport</td><td>Established microscopic origin</td><td>Controlled leading comparison</td></tr>
+          <tr><td><code>scopeQualifications</code><br><code>qualifiedInterpretation</code></td><td>Entropy match</td><td>Complete scoped conclusion</td><td>Retained conjecture + physical and controlled qualifications + open extensions</td></tr>
+        </tbody></table>
+
+        <details><summary>Macroscopic entropy · <code>macroscopic_entropy_route_is_semantically_realized</code></summary><div><code>stateMacroSetup</code>, <code>supplyNearHorizonCalculation</code>, <code>supplyAreaCalculation</code>, <code>supplyEntropyCalculation</code>, <code>stateMacroReliability</code>, and <code>deriveMacroEntropy</code>.</div></details>
+        <details><summary>Microscopic index · <code>microscopic_index_route_is_semantically_realized</code></summary><div><code>stateMicroSetup</code>, <code>stateSelectedSymmetricProduct</code>, <code>stateMomentumCharge</code>, <code>stateEllipticProperties</code>, <code>stateCardyRegime</code>, <code>supplyMicroData</code>, <code>supplyCardyGrowth</code>, <code>supplyEllipticCalculation</code>, and <code>deriveMicroGrowth</code>.</div></details>
+        <details><summary>Protected transport · <code>protected_transport_route_is_semantically_realized</code></summary><div><code>stateCouplingConnection</code>, <code>stateIndexProtection</code>, <code>stateGrowthEquality</code>, <code>supplyTransferBridge</code>, and <code>deriveTargetGrowth</code>.</div></details>
+        <details><summary>Entropy match · <code>entropy_match_route_is_semantically_realized</code></summary><div><code>supplyLeadingCalculation</code> and <code>deriveEntropyMatch</code>.</div></details>
+        <details><summary>Scope · <code>scope_qualifications_route_is_semantically_realized</code></summary><div><code>stateGeneralSymmetricProductConjecture</code>, <code>stateModuliScope</code>, <code>stateRegimeScope</code>, <code>stateFiniteChargeScope</code>, <code>stateInformationScope</code>, <code>stateCompactificationScope</code>, and <code>deriveScopedConclusion</code>.</div></details>
+
+        <h3>All twenty-nine source-mapped claims and steps</h3>
+        <table><thead><tr><th>Claim / atom</th><th>Source step</th><th>Meaning</th><th>Role · justification</th></tr></thead><tbody>
+          <tr><td><code>macroSetup</code> / <code>macroscopicSetup</code></td><td><code>stateMacroSetup</code></td><td>Selected compactification, charges, BPS extremal black hole</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>nearHorizon</code> / <code>nearHorizonCalculation</code></td><td><code>supplyNearHorizonCalculation</code></td><td>Near-horizon moduli fixed by charges</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>areaCalculation</code> / <code>horizonAreaCalculation</code></td><td><code>supplyAreaCalculation</code></td><td>Horizon area formula</td><td>Intermediate · imported result</td></tr>
+          <tr><td><code>entropyCalculation</code> / <code>bekensteinHawkingCalculation</code></td><td><code>supplyEntropyCalculation</code></td><td>Entropy equals one quarter area</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>macroReliability</code> / <code>largeChargeReliability</code></td><td><code>stateMacroReliability</code></td><td>Both charges large; semiclassical solution reliable</td><td>Setup · controlled approximation</td></tr>
+          <tr><td><code>macroEntropy</code> / <code>macroscopicEntropy</code></td><td><code>deriveMacroEntropy</code></td><td>Established macroscopic entropy</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>microSetup</code> / <code>dbraneBPSSetup</code></td><td><code>stateMicroSetup</code></td><td>Wrapped-brane and BPS correspondence</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>selectedSymmetricProduct</code> / <code>selectedSymmetricProductCountingInput</code></td><td><code>stateSelectedSymmetricProduct</code></td><td>Selected verified cases and dimension growth sufficient for the count</td><td>Setup · imported result</td></tr>
+          <tr><td><code>momentumCharge</code> / <code>momentumChargeIdentification</code></td><td><code>stateMomentumCharge</code></td><td>Left-moving momentum equals Q<sub>H</sub></td><td>Setup · paper derivation</td></tr>
+          <tr><td><code>ellipticProperties</code> / <code>ellipticGenusProperties</code></td><td><code>stateEllipticProperties</code></td><td>Weighted count, moduli invariance, leading-growth relation</td><td>Setup · imported result</td></tr>
+          <tr><td><code>cardyRegime</code> / <code>cardyApplicability</code></td><td><code>stateCardyRegime</code></td><td>Large-charge left-moving Cardy regime</td><td>Setup · controlled approximation</td></tr>
+          <tr><td><code>microData</code> / <code>microscopicDataCalculation</code></td><td><code>supplyMicroData</code></td><td>Central charge and level</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>cardyGrowth</code> / <code>cardyGrowthCalculation</code></td><td><code>supplyCardyGrowth</code></td><td>Cardy statistical entropy</td><td>Intermediate · imported result</td></tr>
+          <tr><td><code>ellipticCalculation</code> / <code>ellipticGenusCalculation</code></td><td><code>supplyEllipticCalculation</code></td><td>Weak indexed growth equals microscopic formula</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>microGrowth</code> / <code>microscopicIndexGrowth</code></td><td><code>deriveMicroGrowth</code></td><td>Established weak-coupling indexed BPS growth</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>couplingConnection</code> / <code>weakStrongConnection</code></td><td><code>stateCouplingConnection</code></td><td>Same BPS sector connects weak and strong descriptions</td><td>Setup · deformation argument</td></tr>
+          <tr><td><code>indexProtection</code> / <code>ellipticGenusProtection</code></td><td><code>stateIndexProtection</code></td><td>Elliptic genus protected across connection</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>growthEquality</code> / <code>indexedGrowthEquality</code></td><td><code>stateGrowthEquality</code></td><td>Weak and strong indexed growth equal</td><td>Setup · deformation argument</td></tr>
+          <tr><td><code>transferBridge</code> / <code>transferCalculation</code></td><td><code>supplyTransferBridge</code></td><td>Equality carries the source value to target</td><td>Intermediate · logical rule</td></tr>
+          <tr><td><code>targetGrowth</code> / <code>protectedTargetGrowth</code></td><td><code>deriveTargetGrowth</code></td><td>Protected strong-coupling prediction</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>leadingCalculation</code> / <code>leadingAgreementCalculation</code></td><td><code>supplyLeadingCalculation</code></td><td>Drop subleading +1 and compare formulas</td><td>Intermediate · controlled approximation</td></tr>
+          <tr><td><code>entropyMatch</code> / <code>microscopicOrigin</code></td><td><code>deriveEntropyMatch</code></td><td>Leading microscopic/macroscopic agreement</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>generalSymmetricProduct</code> / <code>generalSymmetricProductConjecture</code></td><td><code>stateGeneralSymmetricProductConjecture</code></td><td>General sigma-model identification remains conjectural</td><td>Setup · conjecture</td></tr>
+          <tr><td><code>moduliScope</code> / <code>moduliQualification</code></td><td><code>stateModuliScope</code></td><td>Index invariant; actual degeneracy may vary</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>regimeScope</code> / <code>regimeNonoverlap</code></td><td><code>stateRegimeScope</code></td><td>Weak and strong perturbative regimes do not overlap</td><td>Setup · controlled approximation</td></tr>
+          <tr><td><code>finiteChargeScope</code> / <code>finiteChargeQualification</code></td><td><code>stateFiniteChargeScope</code></td><td>No exact finite-charge equality</td><td>Setup · controlled approximation</td></tr>
+          <tr><td><code>informationScope</code> / <code>informationPuzzleOpen</code></td><td><code>stateInformationScope</code></td><td>Information-puzzle resolution open</td><td>Setup · open obligation</td></tr>
+          <tr><td><code>compactificationScope</code> / <code>otherCompactificationsOpen</code></td><td><code>stateCompactificationScope</code></td><td>Other compactification counts unknown</td><td>Setup · open obligation</td></tr>
+          <tr><td><code>scopedConclusion</code> / <code>completeScopedConclusion</code></td><td><code>deriveScopedConclusion</code></td><td>Entropy match with all qualifications</td><td>Main · paper derivation</td></tr>
+        </tbody></table>
+
+        <h3>All thirty-eight primary theorem identifiers</h3>
+        <p><strong>Paper routes and protected-index semantics.</strong> <code>macroscopic_inputs_establish_black_hole_entropy</code>, <code>microscopic_inputs_establish_indexed_bps_growth</code>, <code>microscopic_growth_retains_selected_case_counting_input</code>, <code>microscopic_growth_retains_cardy_asymptotic_formula</code>, <code>protected_index_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>paper_inputs_realize_selected_protected_index_setup</code>, <code>elliptic_genus_equality_realizes_protected_prediction_bridge</code>, <code>elliptic_genus_equality_realizes_transfer_calculation</code>, <code>paper_inputs_make_shared_protected_index_route_applicable</code>, <code>paper_inputs_realize_structural_protected_index_explanation</code>, <code>paper_inputs_realize_shared_protected_index_transport</code>, <code>paper_inputs_exhibit_nonvacuous_shared_protected_index_transport</code>, <code>protected_index_model_inputs_establish_theory_model_grounding</code>, <code>paper_inputs_establish_grounded_shared_protected_transport</code>, <code>grounded_protected_transport_transfers_every_shared_claim</code>, <code>protected_index_and_black_hole_calculations_establish_leading_match</code>, <code>complete_argument_retains_scope_qualifications</code>, and <code>scoped_conclusion_retains_general_symmetric_product_conjecture</code>.</p>
+
+        <p><strong>Shared black-hole microstate semantics.</strong> <code>microstate_entropy_model_retains_paper_semantics</code>, <code>paper_setup_makes_shared_selected_entropy_comparison_setup</code>, <code>established_shared_match_exposes_selected_source_setup</code>, <code>paper_inputs_realize_shared_microstate_entropy_match</code>, <code>paper_inputs_exhibit_nonvacuous_shared_microstate_entropy_match</code>, <code>microstate_entropy_model_inputs_establish_grounding</code>, <code>established_shared_entropy_match_establishes_grounded_match</code>, and <code>grounded_shared_entropy_match_transfers_every_claim</code>.</p>
+
+        <p><strong>Nine countermodels.</strong> <code>named_cardy_growth_does_not_supply_log_degeneracy_formula</code>, <code>general_symmetric_product_conjecture_does_not_supply_selected_case_input</code>, <code>moduli_independent_index_does_not_make_actual_degeneracy_invariant</code>, <code>protected_index_growth_does_not_by_itself_equal_black_hole_entropy</code>, <code>strong_description_reliability_does_not_supply_macroscopic_entropy</code>, <code>leading_large_charge_agreement_does_not_imply_finite_charge_equality</code>, <code>distinct_weak_and_strong_descriptions_need_not_share_validity_regime</code>, <code>macroscopic_entropy_without_microscopic_count_does_not_establish_origin</code>, and <code>one_charge_sector_match_does_not_establish_all_black_holes</code>.</p>
+
+        <h3>Coverage and inherited-status audits</h3>
+        <p><code>every_source_claim_has_semantics</code> covers all twenty-nine claims. The five route certificates are <code>macroscopic_entropy_route_is_semantically_realized</code>, <code>microscopic_index_route_is_semantically_realized</code>, <code>protected_transport_route_is_semantically_realized</code>, <code>entropy_match_route_is_semantically_realized</code>, and <code>scope_qualifications_route_is_semantically_realized</code>. <code>all_routes_are_semantically_realizable</code> aggregates those certificates, and <code>route_semantic_realization_is_exhaustive</code> covers every route.</p>
+
+        <p>The source-structure checks are <code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>dependent_steps_name_inherited_outputs</code>, <code>calculation_contract_steps_are_premise_free</code>, <code>result_steps_apply_exact_semantic_inputs</code>, <code>dependent_routes_consume_certified_predecessor_outputs</code>, and <code>protected_transport_uses_reliability_not_macroscopic_entropy</code>. The status audits are <code>microscopic_growth_uses_selected_case_not_general_conjecture</code>, <code>protected_target_retains_deformation_and_physical_protection</code>, <code>entropy_match_retains_large_charge_approximation</code>, <code>scoped_conclusion_retains_general_symmetric_product_conjecture</code>, and <code>scoped_conclusion_retains_open_extensions</code>.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p>The selected-sector microscopic origin requires an independent black-hole calculation, a selected-case weak D-brane index calculation, protected weak-to-strong transport, and a controlled leading comparison. The general symmetric-product conjecture is retained as scope rather than used to manufacture the selected-case input. The result does not identify the protected index with moduli-invariant actual degeneracy, assert overlapping perturbative regimes, claim finite-charge equality, solve the information problem, count all compactifications, or explain every black hole.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>A. Strominger and C. Vafa, <em>Microscopic Origin of the Bekenstein–Hawking Entropy</em>, original arXiv v1 submission <code>hep-th/9601029v1</code> (1996).</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorem identifiers (41)</h3>
+            <p class="identifier-run"><code>microscopic_growth_retains_cardy_asymptotic_formula</code><span aria-hidden="true"> · </span><code>named_cardy_growth_does_not_supply_log_degeneracy_formula</code></p>
+            <p class="identifier-run"><code>paper_setup_makes_shared_selected_entropy_comparison_setup</code><span aria-hidden="true"> · </span><code>established_shared_match_exposes_selected_source_setup</code></p>
+            <p class="identifier-run"><code>paper_inputs_make_shared_microstate_entropy_route_applicable</code><span aria-hidden="true"> · </span><code>paper_inputs_realize_microstate_entropy_derivational_reduction</code><span aria-hidden="true"> · </span><code>paper_inputs_realize_structural_microstate_entropy_explanation</code><span aria-hidden="true"> · </span><code>paper_inputs_realize_source_microstate_entropy_derivational_reduction</code><span aria-hidden="true"> · </span><code>paper_inputs_realize_source_structural_microstate_entropy_explanation</code></p>
+            <p class="identifier-run"><code>macroscopic_inputs_establish_black_hole_entropy</code><span aria-hidden="true"> · </span><code>microscopic_inputs_establish_indexed_bps_growth</code><span aria-hidden="true"> · </span><code>microscopic_growth_retains_selected_case_counting_input</code><span aria-hidden="true"> · </span><code>protected_index_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>paper_inputs_realize_selected_protected_index_setup</code><span aria-hidden="true"> · </span><code>elliptic_genus_equality_realizes_protected_prediction_bridge</code><span aria-hidden="true"> · </span><code>elliptic_genus_equality_realizes_transfer_calculation</code><span aria-hidden="true"> · </span><code>paper_inputs_make_shared_protected_index_route_applicable</code><span aria-hidden="true"> · </span><code>paper_inputs_realize_shared_protected_index_transport</code><span aria-hidden="true"> · </span><code>paper_inputs_exhibit_nonvacuous_shared_protected_index_transport</code><span aria-hidden="true"> · </span><code>protected_index_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>paper_inputs_establish_grounded_shared_protected_transport</code><span aria-hidden="true"> · </span><code>grounded_protected_transport_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>protected_index_and_black_hole_calculations_establish_leading_match</code><span aria-hidden="true"> · </span><code>complete_argument_retains_scope_qualifications</code><span aria-hidden="true"> · </span><code>scoped_conclusion_retains_general_symmetric_product_conjecture</code><span aria-hidden="true"> · </span><code>microstate_entropy_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>paper_inputs_realize_shared_microstate_entropy_match</code><span aria-hidden="true"> · </span><code>paper_inputs_exhibit_nonvacuous_shared_microstate_entropy_match</code><span aria-hidden="true"> · </span><code>microstate_entropy_model_inputs_establish_grounding</code><span aria-hidden="true"> · </span><code>established_shared_entropy_match_establishes_grounded_match</code><span aria-hidden="true"> · </span><code>grounded_shared_entropy_match_transfers_every_claim</code><span aria-hidden="true"> · </span><code>general_symmetric_product_conjecture_does_not_supply_selected_case_input</code><span aria-hidden="true"> · </span><code>moduli_independent_index_does_not_make_actual_degeneracy_invariant</code><span aria-hidden="true"> · </span><code>protected_index_growth_does_not_by_itself_equal_black_hole_entropy</code><span aria-hidden="true"> · </span><code>strong_description_reliability_does_not_supply_macroscopic_entropy</code><span aria-hidden="true"> · </span><code>leading_large_charge_agreement_does_not_imply_finite_charge_equality</code><span aria-hidden="true"> · </span><code>distinct_weak_and_strong_descriptions_need_not_share_validity_regime</code><span aria-hidden="true"> · </span><code>macroscopic_entropy_without_microscopic_count_does_not_establish_origin</code><span aria-hidden="true"> · </span><code>one_charge_sector_match_does_not_establish_all_black_holes</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (8)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>macroscopic_entropy_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>microscopic_index_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>protected_transport_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>entropy_match_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>scope_qualifications_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (14)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>dependent_steps_name_inherited_outputs</code><span aria-hidden="true"> · </span><code>calculation_contract_steps_are_premise_free</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>protected_transport_uses_reliability_not_macroscopic_entropy</code><span aria-hidden="true"> · </span><code>microscopic_growth_uses_selected_case_not_general_conjecture</code><span aria-hidden="true"> · </span><code>protected_target_retains_deformation_and_physical_protection</code><span aria-hidden="true"> · </span><code>entropy_match_retains_large_charge_approximation</code><span aria-hidden="true"> · </span><code>scoped_conclusion_retains_general_symmetric_product_conjecture</code><span aria-hidden="true"> · </span><code>scoped_conclusion_retains_open_extensions</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (29)</h3>
+            <p class="identifier-run"><code>macroscopicSetup</code><span aria-hidden="true"> · </span><code>nearHorizonCalculation</code><span aria-hidden="true"> · </span><code>horizonAreaCalculation</code><span aria-hidden="true"> · </span><code>bekensteinHawkingCalculation</code><span aria-hidden="true"> · </span><code>largeChargeReliability</code><span aria-hidden="true"> · </span><code>macroscopicEntropy</code><span aria-hidden="true"> · </span><code>dbraneBPSSetup</code><span aria-hidden="true"> · </span><code>selectedSymmetricProductCountingInput</code><span aria-hidden="true"> · </span><code>momentumChargeIdentification</code><span aria-hidden="true"> · </span><code>ellipticGenusProperties</code><span aria-hidden="true"> · </span><code>cardyApplicability</code><span aria-hidden="true"> · </span><code>microscopicDataCalculation</code><span aria-hidden="true"> · </span><code>cardyGrowthCalculation</code><span aria-hidden="true"> · </span><code>ellipticGenusCalculation</code><span aria-hidden="true"> · </span><code>microscopicIndexGrowth</code><span aria-hidden="true"> · </span><code>weakStrongConnection</code><span aria-hidden="true"> · </span><code>ellipticGenusProtection</code><span aria-hidden="true"> · </span><code>indexedGrowthEquality</code><span aria-hidden="true"> · </span><code>transferCalculation</code><span aria-hidden="true"> · </span><code>protectedTargetGrowth</code><span aria-hidden="true"> · </span><code>leadingAgreementCalculation</code><span aria-hidden="true"> · </span><code>microscopicOrigin</code><span aria-hidden="true"> · </span><code>generalSymmetricProductConjecture</code><span aria-hidden="true"> · </span><code>moduliQualification</code><span aria-hidden="true"> · </span><code>regimeNonoverlap</code><span aria-hidden="true"> · </span><code>finiteChargeQualification</code><span aria-hidden="true"> · </span><code>informationPuzzleOpen</code><span aria-hidden="true"> · </span><code>otherCompactificationsOpen</code><span aria-hidden="true"> · </span><code>completeScopedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (29)</h3>
+            <p class="identifier-run"><code>macroSetup</code><span aria-hidden="true"> · </span><code>nearHorizon</code><span aria-hidden="true"> · </span><code>areaCalculation</code><span aria-hidden="true"> · </span><code>entropyCalculation</code><span aria-hidden="true"> · </span><code>macroReliability</code><span aria-hidden="true"> · </span><code>macroEntropy</code><span aria-hidden="true"> · </span><code>microSetup</code><span aria-hidden="true"> · </span><code>selectedSymmetricProduct</code><span aria-hidden="true"> · </span><code>momentumCharge</code><span aria-hidden="true"> · </span><code>ellipticProperties</code><span aria-hidden="true"> · </span><code>cardyRegime</code><span aria-hidden="true"> · </span><code>microData</code><span aria-hidden="true"> · </span><code>cardyGrowth</code><span aria-hidden="true"> · </span><code>ellipticCalculation</code><span aria-hidden="true"> · </span><code>microGrowth</code><span aria-hidden="true"> · </span><code>couplingConnection</code><span aria-hidden="true"> · </span><code>indexProtection</code><span aria-hidden="true"> · </span><code>growthEquality</code><span aria-hidden="true"> · </span><code>transferBridge</code><span aria-hidden="true"> · </span><code>targetGrowth</code><span aria-hidden="true"> · </span><code>leadingCalculation</code><span aria-hidden="true"> · </span><code>entropyMatch</code><span aria-hidden="true"> · </span><code>generalSymmetricProduct</code><span aria-hidden="true"> · </span><code>moduliScope</code><span aria-hidden="true"> · </span><code>regimeScope</code><span aria-hidden="true"> · </span><code>finiteChargeScope</code><span aria-hidden="true"> · </span><code>informationScope</code><span aria-hidden="true"> · </span><code>compactificationScope</code><span aria-hidden="true"> · </span><code>scopedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (29)</h3>
+            <p class="identifier-run"><code>stateMacroSetup</code><span aria-hidden="true"> · </span><code>supplyNearHorizonCalculation</code><span aria-hidden="true"> · </span><code>supplyAreaCalculation</code><span aria-hidden="true"> · </span><code>supplyEntropyCalculation</code><span aria-hidden="true"> · </span><code>stateMacroReliability</code><span aria-hidden="true"> · </span><code>deriveMacroEntropy</code><span aria-hidden="true"> · </span><code>stateMicroSetup</code><span aria-hidden="true"> · </span><code>stateSelectedSymmetricProduct</code><span aria-hidden="true"> · </span><code>stateMomentumCharge</code><span aria-hidden="true"> · </span><code>stateEllipticProperties</code><span aria-hidden="true"> · </span><code>stateCardyRegime</code><span aria-hidden="true"> · </span><code>supplyMicroData</code><span aria-hidden="true"> · </span><code>supplyCardyGrowth</code><span aria-hidden="true"> · </span><code>supplyEllipticCalculation</code><span aria-hidden="true"> · </span><code>deriveMicroGrowth</code><span aria-hidden="true"> · </span><code>stateCouplingConnection</code><span aria-hidden="true"> · </span><code>stateIndexProtection</code><span aria-hidden="true"> · </span><code>stateGrowthEquality</code><span aria-hidden="true"> · </span><code>supplyTransferBridge</code><span aria-hidden="true"> · </span><code>deriveTargetGrowth</code><span aria-hidden="true"> · </span><code>supplyLeadingCalculation</code><span aria-hidden="true"> · </span><code>deriveEntropyMatch</code><span aria-hidden="true"> · </span><code>stateGeneralSymmetricProductConjecture</code><span aria-hidden="true"> · </span><code>stateModuliScope</code><span aria-hidden="true"> · </span><code>stateRegimeScope</code><span aria-hidden="true"> · </span><code>stateFiniteChargeScope</code><span aria-hidden="true"> · </span><code>stateInformationScope</code><span aria-hidden="true"> · </span><code>stateCompactificationScope</code><span aria-hidden="true"> · </span><code>deriveScopedConclusion</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (5)</h3>
+            <p class="identifier-run"><code>macroscopicEntropy</code><span aria-hidden="true"> · </span><code>microscopicIndex</code><span aria-hidden="true"> · </span><code>protectedTransport</code><span aria-hidden="true"> · </span><code>entropyMatch</code><span aria-hidden="true"> · </span><code>scopeQualifications</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (5)</h3>
+            <p class="identifier-run"><code>supergravityAreaEntropy</code><span aria-hidden="true"> · </span><code>dbraneBPSCounting</code><span aria-hidden="true"> · </span><code>protectedCouplingTransport</code><span aria-hidden="true"> · </span><code>leadingLargeChargeComparison</code><span aria-hidden="true"> · </span><code>qualifiedInterpretation</code></p>
+          </div>
+        </div>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (48)</h3><p class="identifier-run"><code>macroscopic_inputs_establish_black_hole_entropy</code>, <code>microscopic_inputs_establish_indexed_bps_growth</code>, <code>microscopic_growth_retains_selected_case_counting_input</code>, <code>microscopic_growth_retains_cardy_asymptotic_formula</code>, <code>protected_index_model_retains_paper_semantics</code>, <code>paper_inputs_realize_selected_protected_index_setup</code>, <code>elliptic_genus_equality_realizes_protected_prediction_bridge</code>, <code>elliptic_genus_equality_realizes_transfer_calculation</code>, <code>paper_inputs_make_shared_protected_index_route_applicable</code>, <code>strominger_vafa_source_derivation_exposes_weighted_moduli_independent_weak_growth</code>, <code>strominger_vafa_source_derivation_exposes_weighted_count_distinction</code>, <code>strominger_vafa_source_derivation_makes_shared_protected_index_route_applicable</code>, <code>strominger_vafa_source_derivation_realizes_source_structural_protected_index_explanation</code>, <code>paper_inputs_realize_structural_protected_index_explanation</code>, <code>paper_inputs_realize_shared_protected_index_transport</code>, <code>paper_inputs_exhibit_nonvacuous_shared_protected_index_transport</code>, <code>protected_index_model_inputs_establish_theory_model_grounding</code>, <code>paper_inputs_establish_grounded_shared_protected_transport</code>, <code>grounded_protected_transport_transfers_every_shared_claim</code>, <code>electric_charge_family_realizes_nonvacuous_large_parameter_setup</code>, <code>symmetric_product_offset_realizes_nonleading_entropy_contribution</code>, <code>leading_entropy_match_realizes_shared_large_charge_organization</code>, <code>protected_index_and_black_hole_calculations_establish_leading_match</code>, <code>complete_argument_retains_scope_qualifications</code>, <code>scoped_conclusion_retains_general_symmetric_product_conjecture</code>, <code>microstate_entropy_model_retains_paper_semantics</code>, <code>paper_setup_makes_shared_selected_entropy_comparison_setup</code>, <code>established_shared_match_exposes_selected_source_setup</code>, <code>paper_inputs_make_shared_microstate_entropy_route_applicable</code>, <code>paper_inputs_realize_microstate_entropy_derivational_reduction</code>, <code>paper_inputs_realize_structural_microstate_entropy_explanation</code>, <code>paper_inputs_realize_source_microstate_entropy_derivational_reduction</code>, <code>paper_inputs_realize_source_structural_microstate_entropy_explanation</code>, <code>paper_inputs_realize_shared_microstate_entropy_match</code>, <code>paper_inputs_exhibit_nonvacuous_shared_microstate_entropy_match</code>, <code>microstate_entropy_model_inputs_establish_grounding</code>, <code>established_shared_entropy_match_establishes_grounded_match</code>, <code>grounded_shared_entropy_match_transfers_every_claim</code>, <code>complete_reduced_strominger_vafa_readout_realizes_source_boundaries</code>, <code>named_cardy_growth_does_not_supply_log_degeneracy_formula</code>, <code>general_symmetric_product_conjecture_does_not_supply_selected_case_input</code>, <code>moduli_independent_index_does_not_make_actual_degeneracy_invariant</code>, <code>protected_index_growth_does_not_by_itself_equal_black_hole_entropy</code>, <code>strong_description_reliability_does_not_supply_macroscopic_entropy</code>, <code>leading_large_charge_agreement_does_not_imply_finite_charge_equality</code>, <code>distinct_weak_and_strong_descriptions_need_not_share_validity_regime</code>, <code>macroscopic_entropy_without_microscopic_count_does_not_establish_origin</code>, <code>one_charge_sector_match_does_not_establish_all_black_holes</code></p></div>
+      </section>
+    </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="macroscopicEntropy">
+        <h3 data-route-field="identifier"><code>macroscopicEntropy</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>supergravityAreaEntropy</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMacroSetup</code>, <code>supplyNearHorizonCalculation</code>, <code>supplyAreaCalculation</code>, <code>supplyEntropyCalculation</code>, <code>stateMacroReliability</code>, <code>deriveMacroEntropy</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>macroReliability</code>, <code>macroEntropy</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="microscopicIndex">
+        <h3 data-route-field="identifier"><code>microscopicIndex</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>dbraneBPSCounting</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMicroSetup</code>, <code>stateSelectedSymmetricProduct</code>, <code>stateMomentumCharge</code>, <code>stateEllipticProperties</code>, <code>stateCardyRegime</code>, <code>supplyMicroData</code>, <code>supplyCardyGrowth</code>, <code>supplyEllipticCalculation</code>, <code>deriveMicroGrowth</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>microGrowth</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="protectedTransport">
+        <h3 data-route-field="identifier"><code>protectedTransport</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>protectedCouplingTransport</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>macroscopicEntropy</code>, <code>microscopicIndex</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCouplingConnection</code>, <code>stateIndexProtection</code>, <code>stateGrowthEquality</code>, <code>supplyTransferBridge</code>, <code>deriveTargetGrowth</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>targetGrowth</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="entropyMatch">
+        <h3 data-route-field="identifier"><code>entropyMatch</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>leadingLargeChargeComparison</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>macroscopicEntropy</code>, <code>microscopicIndex</code>, <code>protectedTransport</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyLeadingCalculation</code>, <code>deriveEntropyMatch</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>entropyMatch</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scopeQualifications">
+        <h3 data-route-field="identifier"><code>scopeQualifications</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>entropyMatch</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateGeneralSymmetricProductConjecture</code>, <code>stateModuliScope</code>, <code>stateRegimeScope</code>, <code>stateFiniteChargeScope</code>, <code>stateInformationScope</code>, <code>stateCompactificationScope</code>, <code>deriveScopedConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopedConclusion</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition preserves five routes, twenty-nine claims and steps, exact charge formulas, the displayed Cardy logarithmic-growth formula, selected-case symmetric-product counting input, a separately retained general conjecture, imported Cardy and elliptic-genus ingredients, protected coupling transport, controlled leading agreement, moduli and regime qualifications, two open extensions, two grounded shared models, and nine countermodels.<div class="footer-files"><a href="../../PhysicsLogic/Papers/StromingerVafa1996.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/StromingerVafa1996/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/StromingerVafa1996/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-sector","label":"System: two-charge sector","terms":["selected two-charge sector","two-charge quarter-BPS sector","charge sector","both charges large"]},
+      {"target":"concept-macro","label":"Calculation: black-hole entropy","terms":["macroscopic black-hole entropy","black-hole entropy","macroscopic entropy","Bekenstein–Hawking entropy"]},
+      {"target":"concept-branes","label":"System: wrapped-brane sector","terms":["wrapped-brane BPS sector","D1/D3/D5 bound state","wrapped D1/D3/D5 configuration","weak D-brane description"]},
+      {"target":"concept-symmetric","label":"Conjecture: symmetric product","terms":["symmetric-product identification","symmetric-product sigma model","symmetric product"]},
+      {"target":"concept-index","label":"Observable: elliptic-genus growth","terms":["elliptic-genus growth","elliptic genus","indexed BPS growth","indexed growth"]},
+      {"target":"concept-transport","label":"Bridge: protected transport","terms":["protected coupling transport","protected weak-to-strong transport","protected transport","weak-to-strong connection"]},
+      {"target":"concept-match","label":"Conclusion: leading entropy match","terms":["leading entropy match","leading large-charge agreement","microscopic-origin conclusion","microscopic origin"]},
+      {"target":"concept-moduli","label":"Scope: index versus degeneracy","terms":["index versus degeneracy","actual BPS degeneracy","moduli independent","moduli qualification"]},
+      {"target":"concept-scope","label":"Conclusion: scoped origin","terms":["scoped microscopic origin","complete scoped conclusion","scope route","final conclusion"]},
+      {"target":"concept-grounding","label":"Meaning: theory/model grounding","terms":["theory/model grounding","theory-model grounding","shared protected-index model","shared microstate-entropy adapter"]},
+      {"target":"eq-macro","label":"Equation 1: macroscopic formula","terms":["horizon area four times its entropy","area formula"]},
+      {"target":"eq-macro-route","label":"Equation 2: macroscopic route","terms":["charge-fixed near-horizon moduli","semiclassical reliability"]},
+      {"target":"eq-micro-data","label":"Equation 3: central charge and level","terms":["copy number","worldvolume central charge","left-moving level"]},
+      {"target":"eq-micro","label":"Equation 4: microscopic formula","terms":["microscopic Cardy formula","statistical entropy","weak-coupling indexed entropy"]},
+      {"target":"eq-transport","label":"Equation 5: endpoint equality","terms":["indexed growth is equal","value-transfer bridge","strong-coupling prediction"]},
+      {"target":"eq-leading-match","label":"Equation 6: leading agreement","terms":["microscopic +1","subleading +1","finite-charge identity"]},
+      {"target":"eq-scoped","label":"Equation 7: scoped conclusion","terms":["information puzzle","other compactifications","finite-charge qualification"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

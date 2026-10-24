@@ -1,0 +1,1367 @@
+ Uber den anschaulichen Inhalt der quantentheoretischen
+               Kinematik und Mechanik.
+                       Von W. Heisenberg      in Kopenhagen.
+              Mit 2 Abbildungen.    (HEingegangen am   23. Marz   1927.)
+ In der vorliegenden Arbeit werden zunachst    exakte Definitionen   der Worte:   Ort,
+ Geschwindigkeit, Energie usw. (z. B. des Elektrons) aufgestellt, die auch in der
+ Quantenmechanik Giiltigkeit behalten, und es wird gexzeigt, daf kanonisch kon-
+ jugierte Gréfen simultan nur mit einer charakteristischen Ungenauigkeit bestimmt
+werden kénnen (§ 1). Diese Ungenauigkeit ist der eigentliche Grund fiir das
+Auftreten statistischer Zusammenhainge in der Quantenmechanik.         Ihre mathe-
+matische Formulierung gelingt mittels der Dirac-Jordanschen Theorie (§ 2). Von
+den so gewonnenen Grundsidtzen ausgehend wird gezeigt, wie die makroskopischen
+Vorgiinge aus der Quantenmechanik heraus verstanden werden kénnen (§ 3). Zur
+Erlauterung der Theorie werden einige besondere Gedankenexperimente diskutiert (§ 4).
+
+       Eine physikalische Theorie glauben wir dann anschaulich zu ver-
+ stehen, wenn wir uns in allen einfachen Fallen die experimentellen Kon-
+ sequenzen dieser Theorie qualitativ denken kénnen, und wenn wir gleich-
+ zeitig erkannt haben, dafi die Anwendung der Theorie niemals innere
+ Widerspriiche enthilt.   Zum Beispiel glauben wir die Einsteinsche
+ Vorstellung vom geschlossenen dreidimensionalen Raum anschaulich zu
+verstehen, weil fiir uns die experimentellen Konsequenzen dieser Vor-
+stellung widerspruchsfrei denkbar sind.      Freilich widersprechen diese
+Konsequenzen unseren gewohnten anschaulichen Raum—Zeitbegriffen. Wir
+kénnen uns aber davon tiberzeugen, da® die Méglichkeit der Anwendung
+dieser gewohnten Raum—Zeitbegriffe auf sehr grofe Riume weder aus
+unseren Denkgesetzen noch aus der Erfahrung gefolgert werden kann.
+Die anschauliche Deutung der Quantenmechanik ist bisher noch
+                                                                         voll
+innerer Widerspriiche, die sich im Kampf der Meinungen um
+                                                                     Diskon-
+tinuums- und Kontinuumstheorie, Korpuskeln und Wellen
+                                                                 auswirken.
+Schon daraus méchte man schlieBen, da8 eine Deutung
+                                                              der Quanten-
+mechanik mit den gewohnten kinematischen und mechanischen
+                                                                   Begriffen
+jedenfalls nicht méglich ist. Die Quantenmechanik
+                                                        war ja gerade aus
+dem Versuch entstanden, mit jenen gewohnten
+                                                   kinematischen Begriffen
+zu brechen und an ihre Stelle Beziehungen zwischen
+                                                     konkreten experi-
+mentell gegebenen Zahlen zu setzen.    Da dies gelungen scheint, wird
+andererseits das mathematische Schema der Quantenmechanik
+                                                            auch keiner
+Revision bediirfen. Ebensowenig wird eine Revision
+                                                       der Raum—Zeit-
+geometrie fiir kleine Riume und Zeiten notwendig
+                                                   sein, da wir durch
+Wahl hinreichend schwerer Massen die quantenmechanischen
+                                                            Gesetze den
+W. Heisenberg,        Uber den anschaul. Inhalt d. quantentheoret.              Kinematik usw.       {73
+
+
+ Klassischen beliebig annahern kinnen, auch wenn es sich um noch so
+ kleine Raume und Zeiten handelt.      Aber da8 eine Revision der kine-
+ matischen und mechanischen Begriffe notwendig ist, scheint aus den
+ Grundgleichungen der Quantenmechanik unmittelbar zu folgen. Wenn
+ eine bestimmte Masse m gegeben ist, hat es in unserer gewohnten An-
+ schauung eimen einfach verstandlichen Sinn, vom Ort und der Geschwin-
+digkeit des Schwerpunkts dieser Masse m zu sprechen. In der Quanten-
+                                                                           I
+mechanik aber soll eine Relation pg —gp                             =    —     zwischen Masse, Ort
+
+und Geschwindigkeit bestehen.     Wir haben also guten Grund, gegen die
+kritiklose Anwendung jener Worte ,Ort“ und ,Geschwindigkeit“ Ver-
+dacht zu schépfen.   Wenn man zugibt, da$ fiir Vorgainge in sehr kleinen
+Raumen und Zeiten Diskontinuitaten irgendwie typisch sind, so ist ein
+Versagen eben der Begriffe , Ort“ und , Geschwindigkeit“ sogar unmittelbar
+
+
+
+
+             x                                                 oe
+
+
+
+
+                            Fig. 1.                                            Fig. 2.
+
+ plausibel: Denkt man z. B. an die eindimensionale Bewegung eines Massen-
+ punktes, so wird man in einer Kontinuumstheorie eine Bahnkurve x(t)
+ fir die Bahn des Teilchens (genauer: dessen Schwerpunktes) zeichnen
+ koénnen (Fig. 1), die Tangente gibt jeweils die Geschwindigkeit. In einer
+ Diskontinuumstheorie dagegen wird etwa an Stelle dieser Kurve eine Reihe
+ yon Punkten endlichen Abstandes treten (Fig. 2). In diesem Falle ist es
+offenbar sinnlos, von der Geschwindigkeit an einem bestimmten Orte zu
+ sprechen, weil ja die Geschwindigkeit erst durch zwei Orte definiert
+‘werden kann und weil folglich umgekehrt zu jedem Punkt je zwei ver-
+ schiedene Geschwindigkeiten gehéren.
+       Es entsteht daher die Frage, ob es nicht durch eine genauere Analyse
+jener kinematischen und mechanischen Begriffe méglich sei, die bis jetzt
+in der anschaulichen Deutung                     der Quantenmechanik            bestehenden     Wider-
+spriiche aufzuklaren und zu einem anschaulichen Verstiindnis der quanten-
+mechanischen Relationen zu kommen ’).
+
+        1) Die vorliegende            Arbeit   ist aus   Bestrebungen und       Wiinschen entstanden,
+denen    schon     viel friiher, vor dem Entstehen der Quantenmechanik,                  andere Forscher
+deutlichen       Ausdruck      gegeben     haben.    Ich erinnere       hier besonders    an Bohrs   Ar-
+                                                                                          12%
+ 174                                           W. Heisenberg,
+
+      $1. Die Begriffe: Ort, Bahn, Geschwindigkeit, Energie.
+Um das quantenmechanische Verhalten irgend eines Gegenstandes verfolgen
+zu kénnen, mu’ man die Masse dieses Gegenstandes und die Wechselwirkungs-
+krafte mit irgendwelchen Feldern und anderen Gegenstinden kennen. Nur
+dann kann die Hamiltonsche Funktion des quantenmechanischen Systems
+aufgestellt werden.   [Die folgenden Uberlegungen sollen sich im allge-
+meinen auf die nichtrelativistische Quantenmechanik beziehen, da die Ge-
+setze der quantentheoretischen Elektrodynamik noch sehr unvollstindig
+bekannt sind]!). Uber die Gestalt“ des Gegenstandes ist irgendwelche
+weitere Aussage unnétig, am zweckmiBigsten bezeichnet man die Ge-
+samtheit jener Wechselwirkungskrafte mit dem Worte Gestalt.
+         Wenn      man      sich    dariiber     klar werden       will, was unter        dem Worte
+,Ort des Gegenstandes“, z. B. des Elektrons (relativ zu einem gegebenen
+Bezugssystem), zu verstehen sei, so muf man bestimmte Experimente an-
+geben, mit deren Hilfe man den ,Ort des Elektrons“                            zu messen gedenkt;
+anders hat dieses Wort keinen Sinn.     An solchen Experimenten, die im
+Prinzip den ,,Ort des Elektrons“ sogar beliebig genau zu bestimmen ge-
+statten, ist kein Mangel, z. B.: Man beleuchte das Elektron und betrachte
+es unter einem Mikroskop. Die héchste erreichbare Genauigkeit der Orts-
+bestimmung ist hier im wesentlichen durch die Wellenlange des benutzten
+Lichtes gegeben. Man wird aber im Prinzip etwa ein I-Strahl-Mikroskop
+bauen und mit diesem die Ortsbestimmung so genau durchfiihren kénnen,
+wie man will. Es ist indessen bei dieser Bestimmung ein Nebenumstand
+wesentlich: der Comptoneffekt.      Jede Beobachtung des vom Elektron
+kommenden Streulichtes setzt einen lichtelektrischen Effekt (im Auge,
+auf der photographischen Platte, in der Photozelle) voraus, kann
+                                                                       also
+auch so gedeutet werden, da8 ein Lichtquant das Elektron trifft, an
+                                                                    diesem
+reflektiert oder abgebeugt wird und dann durch die Linsen des
+                                                                    Mikro-
+
+beiten    tiber   die     Grundpostulate       der Quantentheorie      (z. B. ZS. f. Phys. 18,       117,
+1923) und Einsteins              Diskussionen       iiber den Zusammenhang         zwischen    Wellenfeld
+und Lichtquanten.           Am     klarsten    sind in neuester    Zeit die hier besprochenen Pro-
+bleme diskutiert und die auftretenden Fragen teilweise
+                                                        beantwortet worden von                              e
+W. Pauli (Quantentheorie, Handb. d. Phys., Bd.
+                                               XXIII, weiterhin als 1. c. zitiert) ;
+durch    die Quantenmechanik             hat sich    an der Formulierung     dieser Probleme        durch
+Pauli     nur     wenig     geadndert.    Es    ist mir   auch    eine besondere     Freude,    an dieser
+Stelle Herrn W. Pauli fir die vielfache Anregun                                                             =_
+                                                    g zu danken, die ich aus ge-
+meinsamen miindlichen und schriftlichen Diskussi
+                                                    onen empfangen habe, und die
+zu der vorliegenden Arbeit wesentlich beigetra
+                                                 gen hat.
+       1) In jiingster Zeit sind jedoch auf diesem Gebiet
+                                                           groBe Fortschritte erzielt
+worden durch Arbeiten von P. Dirac [Proc. Roy.
+                                                      Soc. (A) 114, 243, 1927 una
+spater erscheinende Untersuchungen|
+    Uber   den anschaulichen       Inhalt   der quantentheoretischen    Kinematik   usw.   175
+
+
+ skops nochmal abgelenkt den Photoeffekt auslést.       Im Augenblick der
+ Ortsbestimmung, also dem Augenblick, in dem das Lichtquant vom Elek-
+ tron abgebeugt wird, veraindert das Elektron seinen Impuls unstetig.
+ Diese Anderung ist um so griBer, je kleiner die Wellenlange des benutzten
+ Lichtes, d. h. je genauer die Ortsbestimmung   ist. In dem Moment, in
+ dem der Ort des Elektrons bekannt ist, kann    daher sein Impuls nur bis
+ auf Gré8en, die jener unstetigen Anderung entsprechen, bekannt sein;
+ also je genauer der Ort bestimmt ist, desto ungenauer ist der Impuls be-
+ kannt und umgekehrt; hierin erblicken wir eine direkte anschauliche Er-
+
+ lauterung der Relation pg —qp                  =   eo        Sei q, die Genauigkeit,      mit
+
+ der der Wert q bekannt ist (q, ist etwa der mittlere Fehler von q), also
+ hier die Wellenlainge des Lichtes, p, die Genauigkeit, mit der der Wert p
+bestimmbar ist, also hier die unstetige Anderung von p beim Compton-
+ effekt,     so    stehen   nach     elementaren      Formeln     des    Comptoneffekts     p,
+ und gq, in der Beziehun
+       =                       ©            na ~ he                                         (1)
+       Da8        diese Beziehung (1) in direkter
+                                         mathematischer Verbindung
+                                           I           ‘
+ mit der Vertauschungsrelation pg — qp = am steht, wird spater ge-
+
+ zeigt werden. Hier sei darauf hingewiesen, daf Gleichung (1) der prizise
+ Ausdruck fiir die Tatsachen ist, die man frither durch Kinteilung des
+ Phasenraumes in Zellen der Gréfe h zu beschreiben suchte.
+       Zur Bestimmung des Elektronenortes kann man auch andere Experi-
+ mente,    z. B. StoBversuche         vornehmen.       Eine    genaue Messung       des Ortes
+  erfordert Sté8e mit sehr schnellen Partikeln, da bei langsamen Elektronen
+die Beugungserscheinungen, die nach Einstein eine Folge der de Broglie-
+  Wellen sind (siehe z. B. Ramsauereffekt) eine genaue Bestimmung des
+ Ortes verhindern.    Bei einer genauen Ortsmessung andert sich der Im-
+  puls des Elektrons also wieder unstetig und eine einfache Abschatzung
+  der Genauigkeiten mit den Formeln der de Broglieschen Wellen gibt
+ wieder die Relation (1).
+        Durch diese Diskussion scheint der Begriff ,Ort des Elektrons‘* klar
+  genug definiert und es sei nur noch ein Wort iiber die ,GréBe* des
+  Elektrons hinzugefiigt. Wenn zwei sehr schnelle Teilchen im sehr kurzen
+  Zeitintervall At hintereinander das Elektron treffen, so liegen die durch
+  die beiden Teilchen definierten Orte des Elektrons einander sehr nahe in
+ ‘einem Abstand 11.      Aus den Gesetzen, die bei «-Strahlen beobachtet
+ sind, schlieBen wir, da® sich 41 bis auf Gréfen                   der Ordnung 10-22 em
+176                                           W. Heisenberg,
+
+herabdriicken l48t, wenn nur 4t hinreichend klein und die Teilchen hin-
+reichend schnell gewahlt werden. Diesen Sinn hat es, wenn wir sagen, das
+Elektron sei eine Korpuskel, deren Radius nicht gréSer als 10—1 cm ist.
+         Gehen     wir     nun   iiber       zum   Begriff     ,Bahn       des Elektrons*.          Unter
+Bahn verstehen wir eine Reihe von Raumpunkten (in einem gegebenen
+Bezugssystem), die das Elektron als ,Orte“ nacheinander annimmt. Da
+wir schon wissen, was unter                   ,Ort zu einer bestimmten Zeit“             zu verstehen
+sei, treten hier keine               neuen     Schwierigkeiten           auf.    Trotzdem    ist leicht
+einzusehen,        daB z. B. der oft gebrauchte                Ausdruck:         die ,1 S-Bahn        des
+Elektrons        im Wasserstoffatom“               von unserem           Gesichtspunkt      aus keinen
+Sinn hat. Um diese 1 S-,Bahn* zu messen, miifte naimlich das Atom
+mit Jicht beleuchtet werden, dessen Wellenlinge jedenfalls erheblich
+ktirzer als 10—%cm ist. Von solchem Licht aber geniigt ein einziges
+Lichtquant, um das Elektron véllig aus seiner , Bahn“ zu werfen (weshalb
+von einer solchen Bahn immer nur ein einziger Raumpunkt definiert
+werden kann), das Wort ,Bahn‘“ hat hier also keinen verniinftigen Sinn.
+Dies kann ohne Kenntnis der neueren Theorien schon einfach aus den
+experimentellen Méglichkeiten gefolgert werden.
+      Dagegen kann die gedachte Ortsmessung an vielen Atomen im 1 S-
+Zustand ausgefiihrt werden.    (Atome in einem gegebenen ,stationaren“
+Zustand lassen sich z. B. durch den Stern-Gerlachversuch im Prinzip
+isolieren.) Es muB8 also fiir einen bestimmten Zustand z. B. 18 des
+Atoms eine Wahrscheinlichkeitsfunktion fiir die Orte des Elektrons geben,
+die dem Mittelwert der klassischen Bahn iiber alle Phasen entspricht und
+die durch Messungen beliebig genau feststellbar ist. Nach Born?) ist
+diese Funktion durch ¥,5(q) 1s (@) gegeben, wenn w,<(g) die zum Zu-
+stand 1S gehérige Schrédingersche Wellenfunktion bedeutet.            Mit
+Dirac’) und Jordan!) méchte ich im Hinblick auf spatere Ver-
+
+         1) Die statistische Bedeutung der de Broglie-Wellen wurde
+                                                                   zuerst formuliert
+von   A. Hinstein          (Sitzungsber.       d. preuf.     Akad.      d. Wiss. 1925,    8.3).     Dieses
+statistische     Element    in   der Quantenmechanik           spielt     dann   eine wesentliche    Rolle
+bei M. Born,       W. Heisenberg und P. Jordan,                  Quantenmechanik II (ZS. f. Phys.
+35, 557, 1926), bes. Kap. 4, § 3, und P. Jordan (ZS. f. Phys.
+                                                                87, 376, 1926); es                           E
+wird in einer grundlegenden Arbeit von M. Born (ZS.
+                                                          f. Phys. 88, 803, 1926)
+mathematisch analysiert und zur Deutung der StoBphi
+                                                       nomene benutzt.      Die Be-
+gridung des Wahrscheinlichkeitsansatzes aus der Transfor
+                                                               mationstheorie der
+Matrizen findet sich in den Arbeiten: W. Heisenb erg
+                                                       (ZS. f. Phys. 40, 501 1926)
+P. Jordan (ebenda 40, 661, 1926), W. Pauli (Anm. in ZS. f. Phys. 41, 81, 1927),
+P. Dirac       (Proc. Roy. Soc. (A) 118, 621, 1926), P. Jordan                   (ZS. f. Phys. 40 809,
+1926).     Allgemein       ist die    statistische   Seite    der Quantenmechanik         diskntier bei
+P. Jordan        (Naturwiss. 15, 105, 1927)          und     M. Born       (Naturwiss.   15, 238, 1927),
+        Uber   den   anschaulichen       Inhalt   der quantentheoretischen    Kinematik   usw.     [77
+
+
+      allgemeinerungen sagen: Die Wahrscheinlichkeit ist gegeben durch
+      S(18,q) S(18,q), wo S(1S8,q) diejenige Kolonne der Transformations-
+      matrix S(H#,q)        von      F     nach    q bedeutet,     die   zu    H =    Eyg        gehort
+      (EZ = Energie).
+            Darin, da8 in der Quantentheorie zu einem bestimmten Zustand, z. B.
+      1S, nur die Wahrscheinlichkeitsfunktion des Elektronenortes angegeben
+      werden kann, mag man mit Born und Jordan einen charakteristisch
+      statistischen Zug der Quantentheorie im Gegensatz zur klassischen Theorie
+      erblicken.   Man kann aber, wenn man will, mit Dirac auch sagen, daf
+      die Statistik durch unsere Experimente hereingebracht sei. Denn offenbar
+      wire auch in der klassischen Theorie nur die Wahrscheinlichkeit
+      eines bestimmten Elektronenortes angebbar, solange wir die Phasen des
+      Atoms nicht kennen.         Der Unterschied zwischen klassischer und Quanten-
+      mechanik besteht vielmehr darin: Klassisch kénnen wir uns durch vor-
+      ausgehende Experimente immer die Phase bestimmt denken.        In Wirk-
+      lichkeit ist dies aber unméglich, weil jedes Experiment zur Bestimmung
+      der Phase das Atom zerstért bzw. verindert.        In einem bestimmten
+      stationaren ,Zustand“ des Atoms sind die Phasen prinzipiell unbestimmt,
+      was man als direkte Erlauterung der bekannten Gleichungen
+
+                                              h
+                     sy lh of ge xi                  oder    Jw—wj]= =
+
+      ansehen kann.       (J == Wirkungsvariable,                w — Winkelvariable.)
+            Das Wort ,Geschwindigkeit* eines Gegenstandes laft sich durch
+      Messungen leicht definieren, wenn es sich um kraftefreie Bewegungen
+      handelt.    Man kann z. B. den Gegenstand mit rotem Licht beleuchten
+      und durch den Dopplereffekt des gestreuten Lichtes die Geschwindigkeit
+      des Teilchens ermitteln. Die Bestimmung der Geschwindigkeit wird um
+      so genauer, je langwelliger das benutzte Licht ist, da dann die Ge-
+      schwindigkeitsinderung des Teilchens pro Lichtquant durch Comptoneffekt
+      um so geringer wird.     Die Ortsbestimmung wird entsprechend ungenau,
+     “wie es der Gleichung (1) entspricht.     Wenn die Geschwindigkeit des
+      Elektrons im Atom in einem bestimmten Augenblick gemessen werden
+      soll, so wird man etwa in diesem Augenblick die Kernladung und die
+      Krafte von den tibrigen Elektronen plétzlich verschwinden lassen, so dab
+      die Bewegung von da ab kraftefrei erfolgt, und wird dann die oben an-
+      gegebene Bestimmung durchfiihren.     Wieder kann man sich, wie oben,
+      leicht tiberzeugen, da8 eine Funktion p(t) fiir einen gegebenen Zustand
+      eines Atoms, z. B. 1S, nicht definiert werden kann.     Dagegen gibt es
+
+
+oo
+178                               W. Heisenberg,
+
+
+wieder eine    Wabhrscheinlichkeitsfunktion von p in diesem Zustand, die
+nach Dirac     und Jordan den Wert S(1S,p) S(1S,p) hat.         S(1S, p)
+bedeutet wieder diejenige Kolonne der Transformationsmatrix S (KH, p)
+von EF nach p, die zu EH= Eyg gehort.
+      SchlieBlich sei noch auf die Experimente hingewiesen, welche ge-
+statten, die Energie oder die Werte der Wirkungsvariablen J zu messen;
+solche Experimente sind besonders wichtig, da wir nur mit ihrer Hilfe
+definieren kénnen, was wir meinen, wenn wir von der diskontinuierlichen
+Anderung der Energie und der J sprechen.       Die Franck-Hertzschen
+StoBversuche gestatten, die Energiemessung der Atome wegen der Giiltig-
+keit des Energiesatzes in der Quantentheorie zuriickzufiihren auf die
+Energiemessung geradlinig sich bewegender Elektronen.     Diese Messung
+la8t sich im Prinzip beliebig genau durchfiihren, wenn man nur auf die
+gleichzeitige Bestimmung des Elektronenortes, d. h. der Phase verzichtet
+
+(vgl. oben die Bestimmung        von p), der Relation Ef — t—& —    =   ent-
+
+sprechend.    Der Stern-Gerlachversuch gestattet die Bestimmung des
+magnetischen oder eines mittleren elektrischen Moments des Atoms, also
+die Messung von GréSen, die allein von den Wirkungsvariablen J ab-
+hangen.    Die Phasen bleiben prinzipiell unbestimmt. Ebensowenig wie
+es sinnvoll ist, von der Frequenz einer Lichtwelle in einem bestimmten
+Augenblick zu sprechen, kann von der Energie eines Atoms in einem be-
+stimmten Mcment gesprochen werden. Dem entspricht im Stern-Gerlach-
+versuch der Umstand, da8 die Genauigkeit der Energiemessung um so
+geringer wird, je kiirzer die Zeitspanne ist, in der die Atome unter dem
+Einflu8 der ablenkenden Kraft stehen).       Eine obere Grenze fiir die ab-
+lenkende Kraft ist naémlich dadurch gegeben, daf die potentielle Energie
+jener ablenkenden Kraft innerhalb des Strahlenbiindels nur um Betriige
+variieren darf, die erheblich kleiner sind als die Energiedifferenzen der
+stationdren Zustaénde, wenn eine Bestimmung der Energie der stationiren
+Zustinde miéglich sein soll. Sei E, ein Energiebetrag, der dieser Bedin-
+gung geniigt (H, gibt zugleich die Genauigkeit jener Energiemessung an),
+so ist also E,/d der Hochstwert der ablenkenden Kraft, wenn d
+                                                                        die
+Breite des Strahlenbiindels (meBbar durch die Weite der benutzten Blende)
+
+bedeutet.     Die Winkelablenkung       des Atomstrahls   ist dann ae
+                                                                    0 wo t,'
+die Zeitspanne bezeichnet, in der die Atome unter Einflu8 der ablenken
+                                                                       den
+
+      1) Vgl. hierzu W. Pauli,   1. ec. S.61.
+  Uber   den anschaulichen   Inhalt    der quantentheoretischen    Kinematik   usw.    179
+
+
+Krait    stehen, » den Impuls          der Atome        in der Strahlrichtung.        Diese
+Ablenkung mu mindestens gleicher GréSenordnung sein wie die. natiir-
+liche durch Beugung an der Blende hervorgebrachte Verbreiterung des
+Strahls, damit eine Messung méglich sei. Die Winkelablenkung durch
+Beugung ist etwa A/d, wenn A die de Brogliesche Wellenlinge bezeichnet,
+also
+                     s ~ ian oder da A= 2
+                        d         dp                           p
+                                       Ht, ~       h.                                   (2)
+      Diese Gleichung entspricht der Gleichung (1) und zeigt, wie eine
+genaue Energiebestimmung nur durch eine entsprechende Ungenauigkeit
+in der Zeit erreicht werden kann.
+      § 2. Die Dirac-Jordansche Theorie. Die Resultate des vorher-
+gehenden Abschnitts méchte man zusammenfassen und verallgemeinern in
+dieser Behauptung: Alle Begriffe, die in der klassischen Theorie
+zur Beschreibung eines mechanischen Systems verwendet
+werden, lassen sich auch fiir atomare Vorginge analog den
+klassischen Begriffen exakt definieren.                Die Experimente, die
+solcher Definition dienen, tragen aber rein erfahrungsgemi8 eine Unbe-
+stimmtheit in sich, wenn wir von ihnen die simultane Bestimmung zweier
+kanonisch konjugierten Gréfen verlangen.. Der Grad dieser Unbestimmt-
+heit ist durch die (auf irgendwelche kanonisch konjugierten GréBen er-
+weiterte) Relation (1) gegeben.      Es liegt nahe, hier die Quantentheorie
+mit der speziellen Relativitatstheorie zu vergleichen. Nach der Relativitats-
+theorie la8t sich das Wort , gleichzeitig“ nicht anders definieren, als durch
+Experimente, in welche die Ausbreitungsgeschwindigkeit des Lichts wesent-
+lich eingeht.    Gabe es eine ,scharfere“ Definition der Gleichzeitigkeit,
+also z. B. Signale, die sich unendlich schnell fortpflanzen, so ware die
+Relativitatstheorie unméglich.      Weil es solche Signale aber nicht gibt,
+weil vielmehr in der Definition der Gleichzeitigkeit schon die Licht-
+geschwindigkeit vorkommt, ist Raum geschaffen fiir das Postulat der
+konstanten Lichtgeschwindigkeit, deshalb steht dieses Postulat mit dem
+sinngemafen Gebrauch der Worter , Ort, Geschwindigkeit, Zeit“ nicht in
+Widerspruch.     Abnlich steht es mit der Definition der Begriffe: , Klek-
+tronenort, Geschwindigkeit“ in der Quantentheorie.         Alle Experimente,
+die wir zur Definition dieser Worte verwenden kénnen, enthalten not-
+wendig die durch Gleichung (1) angegebene Ungenauigkeit, wenn sie
+auch den einzelnen Begriff p, gq exakt zu definieren gestatten.      Gibe es
+Experimente, die gleichzeitig eine , scharfere“    Bestimmung    von p  und q
+180                                     W. Heisenberg,
+
+
+ermiglichen, als es der Gleichung (1) entspricht, so ware die Quanten-
+mechanik unméglich. Diese Ungenauigkeit, die durch Gleichung (1) fest-
+gelegt ist, schafft also erst Raum fir die Giiltigkeit der Beziehungen,
+die in den quantenmechanischen Vertauschungsrelationen
+                                                                   h
+                                  PI—WqP            —             204
+ihren pragnanten Ausdruck finden; sie erméglicht diese Gleichung, ohne
+da8 der physikalische Sinn der GréSen p und q geaindert werden miibte.
+      Fiir diejenigen physikalischen Phinomene, deren quantentheoretische
+Formulierung noch unbekannt ist (z. B. die Elektrodynamik), bedeutet
+Gleichung (1) eine Forderung, die zum Auffinden der neuen Gesetze
+niitzlich sein mag.    Fiir die Quantenmechanik laBt sich Gleichung (1)
+durch eine geringfiigige Verallgemeinerung aus der Dirac-Jordanschen
+Formulierung herleiten.     Wenn wir fiir den bestimmten Wert y irgend
+eines Parameters den Ort gq des Elektrons zu q’ bestimmen mit einer
+Genauigkeit g,, so kénnen wir dieses Faktum durch eine Wahrschein-
+lichkeitsamplitude S(y, q) zum Ausdruck bringen, die nur in einem Gebiet
+der ungefahren Gré8e gq, um q’ von Null merklich verschieden ist. Ins-
+besondere kann man z. B. setzen
+                          @q—q)             ani,    =   q')                                 q—   q')?
+
+          S(m,q)prope 2m?                   hk PS             , also SSprope                 %°         .        (3)
+Dann gilt fiir die zu p gehérige Wahrscheinlichkeitsamplitude
+
+                          S(n, vp) = |Sin OS@ waa                                                                (4)
+         Fir S(q, p) kann nach Jordan               gesetzt werden
+                                                        22ipq
+                                      S{q    Pp) == @:            é     :                                        (5)
+
+Dann wird nach (4) S(y, p) nur fiir Werte von p, fir welche kid
+                                                             sats —
+                                                                 Mes)%
+                                                                  D
+nicht wesentlich gréfer als 1 ist, merklich                                 von Null verschieden                sein.
+Insbesondere gilt im Falle (3):
+                                             22i(p—p')q                     (q'—@?
+                    S (a. ) prop |¢ ‘                                       aa” aa,
+Gig In
+                           (ip) 2           eate,             ‘                             (p—p')2
+                                  2     +               9)                       a     at
+           S(y, p)prope   = 2P1°              ane                 , also SSprope                 1?         ,
+wo                            :
+
+                                        P14, =Paaeh                                                                 K
+                                                                                                                  (6)
+                                                        2%
+   Uber den anschaulichen   Inhalt   der quantentheoretischen    Kinematik    usw.   181
+
+
+Die Annahme (3) fiir S(m, q) entspricht also dem experimentellen Faktum,
+daB der Wert p’ fiir p, der Wert q’ fiir q [mit der                      Genauigkeits-
+beschrinkung (6)| gemessen wurde.
+     Rein mathematisch ist fiir die Dirac-Jordansche                     Formulierung
+der   Quantenmechanik       charakteristisch,     daB     die   Relationen     zwischen
+Pp, q, E usw. als Gleichungen zwischen sehr allgemeinen Matrizen ge-
+schrieben werden kénnen, derart, da8 irgend eine vorgegebene quanten-
+theoretische GréSe als Diagonalmatrix erscheint.    Die Méglichkeit einer
+solchen Schreibweise leuchtet ein, wenn man sich die Matrizen anschaulich
+als Tensoren (z. B. Traigheitsmomente) in mehrdimensionalen Réumen
+deutet, zwischen denen mathematische Beziehungen bestehen.      Man kann
+die Achsen des Koordinatensystems, in dem man diese mathematischen
+Beziehungen ausdriickt, immer in die Hauptachsen eines dieser Tensoren
+legen. SchlieBlich kann man die mathematische Beziehung zwischen
+zwei Tensoren A und B auch immer durch die Transformationsformeln
+charakterisieren, die ein nach den Hauptachsen von A orientiertes Ko-
+ordinatensystem in ein anderes iiberfiihren, das nach den Hauptachsen
+von B orientiert ist.. Die letztere Formulierung entspricht der Schré-
+dingerschen     Theorie.     Als     die eigentlich     ,invariante“,   von   allen Ko-
+ordinatensystemen unabhingige Formulierung der Quantenmechanik wird
+man dagegen die Diracsche Schreibweise der q-Zahlen ansehen.         Wenn
+wir aus jenem mathematischen Schema physikalische Resultate ableiten
+wollen, so miissen wir den quantentheoretischen GréBen, also den Matrizen
+(oder ,Tensoren‘ im mehrdimensionalen Raum) Zahlen zuordnen.           Dies
+ist so zu verstehen, daf in jenem mehrdimensionalen Raum    eine bestimmte
+Richtung willkiirlich vorgegeben wird (niémlich durch die Art des an-
+ gestellten Experiments festgesetzt wird) und gefragt wird, welches der
+ , Wert“ der Matrix (z. B. in jenem Bilde der Wert des Tragheitsmoments)
+ in dieser vorgegebenen Richtung sei. Diese Frage hat nur dann einen
+ eindeutigen Sinn, wenn die vorgegebene Richtung mit der Richtung einer
+ der Hauptachsen jener Matrix zusammenfallt; in diesem Falle gibt es
+eine exakte Antwort auf die gestellte Frage.       Aber auch, wenn die vor-
+ gegebene Richtung nur wenig       abweicht  von  der  einer der Hauptachsen
+ der Matrix, so kann man noch mit einer gewissen durch die relative
+ Neigung gegebenen Ungenauigkeit, mit emem gewissen wahrscheinlichen
+ Fehler von dem ,Wert“ der Matrix in der vorgegebenen Richtung
+ sprechen.   Man kann also sagen: Jeder quantentheoretischen GréBe oder
+                                                                           n
+ Matrix 148+ sich eine Zahl, die ihren , Wert“ angibt, mit emem bestimmte
+                                                            Fehler hangt vom
+ wahrscheinlichen Fehler zuordnen; der wahrscheinliche
+182                                 W. Heisenberg,
+
+Koordinatensystem ab; fiir jede quantentheoretische GréBe gibt es je em
+Koordinatensystem, in dem der wahrscheinliche Fehler fir diese Grobe
+verschwindet.   Ein bestimmtes Experiment kann also niemals tiber alle
+quantentheoretischen Gréfen genaue Auskunft geben, vielmehr teilt es in
+einer fiir das Experiment charakteristischen Weise die physikalischen
+GroBen in ,bekannte“ und ,unbekannte*                (oder: mehr und weniger genau
+bekannte Gréfen) ein. Die Resultate zweier Experimente lassen sich
+nur dann exakt auseinander herleiten, wenn die beiden Experimente die
+physikalischen GréBen in gleicher Weise in ,,bekannte“ und ,unbekannte “
+einteilen (d. h. wenn die Tensoren in jenem mehrfach zur Veranschau-
+lichung gebrauchten mehrdimensionalen Raum in beiden Experimenten
+von der gleichen Richtung aus ,angesehen“ werden).        Bewirken zwei
+Experimente verschiedene Einteilungen in , Bekanntes“ und , Unbekanntes*,
+so li8t sich der Zusammenhang der Resultate                 jener Experimente            fiiglich
+nur statistisch angeben.
+      Zur genaueren Diskussion dieses statistischen Zusammenhangs sei
+ein Gedankenexperiment vorgenommen. Ein Stern-Gerlachscher Atom-
+strahl werde zunachst durch ein Feld F, geschickt, das so stark inhomogen
+in der Strahlrichtung ist, daS es merklich viele Uberginge durch
+, schiittelwirkung“       hervorruft.     Dann     laufe   der Atomstrahl           eine Weile
+frei, in einem    bestimmten Abstand             von F', aber       beginne        ein   zweites
+Feld F,, aéhnlich inhomogen wie F,. Zwischen F, und F, und hinter F,
+sei es méglich, die Anzahl der Atome in den verschiedenen stationiren
+Zustinden durch ein eventuell angelegtes Magnetfeld zu messen.    Die
+Strablungskrafte der Atome seien Null gesetzt. Wenn wir wissen, dai
+em    Atom   im Zustand       der Energie E, war,           bevor    es F,        passierte,   so
+kénnen wir dieses experimentelle Faktum dadurch zum Ausdruck bringen,
+da$ wir dem Atom eine Wellenfunktion — z. B. im p-Raum — mit der
+bestimmten Energie E,, und der unbestimmten Phase Bn
+
+                                                    i. 221 En (@+ Bn)
+
+                      S(En, P) = vy, pe                       3
+zuordnen. Nach dem Durchqueren des Feldes F, wird sich diese Funktion
+verwandelt haben in?)
+
+                             7a)                           eid          ll
+               S(E,,      p)—> >        Cnm¥   (Em, p) e            h         ‘                (7) i
+
+
+
+      *) Vgl. P. Dirac, Proc. Roy. ae Soc. i (A) 112,= : 661, ’ 1926 un d M. Born, ZS i
+                                                )
+f. Phys. 40, 167, 1926.
+                             ’
+   Uber    den anschaulichen   Inhalt   der quantentheoretischen        Kinematik   usw.    183
+
+
+ Hierin    seien   die #,, irgendwie      willkiirlich        festgesetzt,   so dai die ¢,m
+ durch    F’, eindeutig   bestimmt      sind.     Die    Matrix       c,,,, transformiert   die
+ Energiewerte vor dem Durchgang durch F’, auf die nach dem Durchgang
+ durch F. Fiihren wir hinter F’, eine Bestimmung der stationiiren Zu-
+ stinde z. B. durch ein inhomogenes Magnetfeld aus, so werden wir mit
+ einer Wahrscheinlichkeit ¢, »€,m finden, daS das Atom vom Zustand n
+ in den Zustand m iibergegangen ist. Wenn wir experimentell feststellen,
+ da8 das Atom eben in den Zustand m wirklich tibergegangen sei, so werden
+ wir ihm     zur Berechnung      alles Folgenden        nicht     die Funktion      S) ¢,m Sin
+                                                                                    m
+
+ sondern eben die Funktion S,, mit unbestimmter Phase zuzuordnen haben;
+ durch die experimentelle Feststellung:     Zustand m“ wahlen wir aus der
+ Fiille der verschiedenen Méglichkeiten (c,,,) eine bestimmte: m aus, zer-
+ stéren aber gleichzeitig, wie nachher erlautert wird, alles, was an Phasen-
+ beziehungen noch in den Gréfen c,,, enthalten war.          Beim Durchgang
+ des Atomstrahls durch F, wiederholt sich das gleiche wie bei F,. Hs
+ seien d,, die Koeffizienten der Transformationsmatrix, die die Energien
+ vor F, auf die nach F’, transformieren. Wenn zwischen F’, und F’, keine
+ Bestimmung des Zustandes vorgenommen wird, so verwandelt sich die
+ Eigenfunktion nach folgendem Schema:
+                      F                           F
+           S(En,   ~) —> >) Can     8   Ein, 2)    >    =     2 Cn      dni SE,     Pp).     (8)
+
+
+         Ks sei 7) Cnm4mt      == ent gesetzt.         Wird     der stationiire Zustand des
+
+ Atoms hiner FF, festgestellt, so wird man mit einer Wahrscheinlichkeit
+ €nt €n, den Zustand 1 finden.   Wenn dagegen zwischen F, und F, die
+ Feststellung: ,Zustand m“ gemacht wurde, so wird die Wahrscheinlich-
+ keit fir ,/“ hinter #, durch dda        gegeben sem.   Bei mehrfacher
+ Wiederholung des ganzen Experiments (wobei jedesmal zwischen F’,
+ und F, der Zustand bestimmt werde) wird man also hinter F’, den
+ Zustand 1 mit der relativen Haufigkeit Z,; = S} nm Cnm4midmi beob-
+                                                                  m
+
+‘achten. Dieser Ausdruck stimmt nicht tiberein mit ¢,);¢,,;. Jordan (l.c.)
+ hat deswegen von einer , Interferenz der Wahrscheinlichkeiten“ gesprochen.
+ Dem mochte ich mich aber nicht anschlieBen.       Denn die beiden Experi-
+ mente, die zu €,,@n,; bzw. Zp; fiibren, sind ja physikalisch wirklich ver-
+ schieden.  In einem Falle erleidet das Atom zwischen F’, und F, keine
+ Stérung, im anderen wird es durch die Apparate, die eine Feststellung
+ des stationaren Zustandes erméglichen, gestért. Diese Apparate haben
+ zur Folge, da8 sich die ,Phase“ des Atoms um prinzipiell unkontrollier-
+184                               W. Heisenberg,
+
+bare Betriige andert, ebenso, wie sich bei einer Bestimmung des Elek-
+tronenortes der Impuls andert (vgl.§ 1). Das Magnetfeld zur Bestimmung
+des Zustandes zwischen F’, und F’, wird die Eigenwerte E verstimmen,
+bei der Beobachtung der Bahn des Atomstrahls werden (ich denke etwa
+an Wilsonaufnahmen) die Atome statistisch verschieden und unkontrol-
+lierbar gebremst usf. Dies hat zur Folge, daf die endgiiltige Transforma-
+tionsmatrix e,; (von den Energiewerten vor dem Eintreten in F, auf die
+nach   dem Austreten   aus /’,) nicht mehr       durch Seaman         gegeben   ist,
+                                                          m
+
+sondern jedes Glied der Summe hat noch einen unbekannten Phasenfaktor.
+Wir kénnen also nur erwarten, daS der Mittelwert von e, é,, iiber alle
+diese eventuellen Phasenanderungen gleich Z,,; ist. Eine einfache Rechnung
+ergibt, da8 dies der Fall ist. — Wir kénnen also nach gewissen statisti-
+schen Regeln von einem Experiment auf die méglichen Resultate eines
+anderen schleSen.     Das andere Experiment selbst wahlt aus der Fiille
+der Méglichkeiten eine ganz bestimmte aus und beschrankt dadurch fiir
+alle spiteren Experimente die Méglichkeiten.      Eine solche Deutung der
+Gleichung fiir die Transformationsmatrix S oder der Schrédingerschen
+Wellengleichung ist nur deshalb méglich, weil die Summe von Lésungen
+wieder eine Lésung darstellt.    Darin erblicken wir den tiefen Sinn der
+Linearitit der Schrédingerschen Gleichungen; deswegen kénnen sie
+nur als Gleichungen fiir Wellen im Phasenraum verstanden werden und
+deswegen michten wir jeden Versuch, diese Gleichungen z. B. im relativi-
+stischen   Falle (bei mehreren Elektronen)         durch nichtlineare zu ersetzen,
+fiir aussichtslos halten.
+      §3. Der Ubergang von der Mikro- zur Makromechanik.
+Durch die in den vorausgehenden Abschnitten durchgefiihrte Analyse der
+Worte ,Elektronenort’, ,Geschwindigkeit*, »Energie“ usw. scheinen
+mir die Begriffe der quantentheoretischen Kinematik und Mechanik hin-
+reichend geklirt, so daB ein anschauliches Verstindnis auch der makro-
+skopischen Vorgiinge vom Standpunkt der Quantenmechanik aus moglich
+sein mu8.. Der Ubergang von der Mikro- zur Makromechanik ist schon
+von Schrédinger*) behandelt worden, aber ich glaube nicht, da8
+                                                                        die
+Schrédingersche Uberlegung das Wesen des Problems trifft, und zwar
+aus folgenden Griinden: Nach Schrédinger soll in hohen Anregungs-
+zustiinden eine Summe von Eigenschwingungen ein nicht allzu
+                                                                    groBes
+Wellenpaket ergeben kénnen, das seinerseits unter periodischen Anderungen
+seiner Grofe die periodischen Bewegungen des klassischen ,Elektrons“
+
+       1) E. Schrédinger,   Naturwiss.   14, 664, 1926.
+     Uber   den   anschaulichen   Inhalt    der quantentheoretischen      Kinematik   usw.   185
+
+  ausitihrt.  Hiergegen ist folgendes eimzuwenden: Wenn das Wellenpaket
+  solche Eigenschaften hatte, wie sie hier beschrieben wurden, so wire
+                                                                       die
+  vom Atom ausgesandte Strahlung in eine Fourierreihe entwickelbar, bei
+  der die Frequenzen der Oberschwingungen ganzzahlige Vielfache einer
+  Grundfrequenz sind.     Die Frequenzen der vom Atom ausgesandten
+  Spektrallinien sind aber nach der Quantenmechanik nie ganzzahlige Viel-
+  fache einer Grundfrequenz — ausgenommen den Spezialfall des harmo-
+  nischen Oszillators. Schrédingers Uberlegung ist also nur fiir den von
+  ihm behandelten harmonischen Oszillator durchfiihrbar, in allen anderen
+  Fallen breitet sich im Laufe der Zeit ein Wellenpaket iiber den ganzen Raum
+  inder Umgebung des Atoms aus. Je héher der Anregungszustand des Atoms
+  ist, desto langsamer erfolgt jene Zerstreuung des Wellenpakets. Aber wenn
+  man lange genug wartet, wird sie eintreten.           Das oben angefiihrte
+  Argument tiber die vom Atom ausgesandte Strahlung liBt sich zunichst
+  gegen alle Versuche anwenden, die einen direkten Ubergang der Quanten-
+  mechanik in die klassische         fiir hohe Quantenzahlen             erstreben.    Man hat
+  deshalb friiher versucht, jenem Argument durch Hinweis auf die natiir-
+  liche Strahlungsbreite der stationiren Zustinde zu entgehen; sicherlich
+  zu Unrecht, denn erstens ist dieser Ausweg schon beim Wasserstoffatom
+  wegen der geringen Strahlung in hohen Zustiénden versperrt, zweitens
+  mu8 der Ubergang der Quantenmechanik in die klassische auch ohne
+_ Anleihe bei der Elektrodynamik verstindlich sein. Auf diese bekannten
+  Schwierigkeiten, die einer direkten Verbindung der Quantentheorie mit
+  der klassischen im Wege stehen, hat schon friiher Bohr?) mehrfach hin-
+  gewiesen.    Wir haben sie nur deswegen wieder so ausfiihrlich erliutert,
+  weil sie neuerdings in Vergessenheit zu geraten scheinen.
+       Ich glaube, da$S man die Entstehung der klassischen , Bahn“ pria-
+ gnant so formulieren kann: Die , Bahn“                 entsteht         erst dadurch,       da8
+ wir sie beobachten:       Sei z. B. ein Atom im 1000. Anregungszustand
+_ gegeben.   Die Bahndimensionen sind hier schon relativ groB, so daB es
+  im Sinne von § 1 geniigt, die Bestimmung des Elektronenortes mit ver-
+ haltnismafig langwelligem Licht vorzunehmen.      Wenn die Bestimmung
+  des Ortes nicht allzu ungenau sein soll, so wird der ComptonriickstoB
+  zur Folge haben, da’ das Atom sich nach dem Stof in irgend einem
+  Zustand zwischen, sagen wir, dem 950. und 1050. befindet; gleichzeitig
+  kann der Impuls des Elektrons mit einer aus (1) bestimmbaren Genauig-
+_keit aus dem Dopplereffekt geschlossen werden.     Das so gegebene ex-
+
+      1) N. Bohr,     Grundpostulate       der Quantentheorie,   1. c.
+186                                   W. Heisenberg,
+
+
+perimentelle Faktum kann man durch ein Wellenpaket — besser Wahr-
+scheinlichkeitspaket — im g-Raum von einer.durch die Wellenlange des
+benutzten Lichtes gegebenen Grofe, zusammengesetzt im wesentlichen
+aus Eigenfunktionen zwischen der 950. und der 1050. Eigenfunktion,
+und durch ein entsprechendes Paket im p-Raum charakterisieren.        Nach
+einiger Zeit werde eine neue Ortsbestimmung mit der gleichen Genauigkeit                          _
+ausgefiihrt.  Ihr Resultat la8t sich nach § 2 nur statistisch angeben, als
+wahrscheinliche Orte kommen alle innerhalb des nun schon verbreiterten
+Wellenpakets mit berechenbarer Wahrscheinlichkeit in Betracht.         Dies
+wire in der klassischen Theorie keineswegs anders, denn auch in der
+klassischen Theorie wire das Resultat der zweiten Ortsbestimmung wegen
+der Unsicherheit der ersten Bestimmung nur statistisch angebbar; auch
+die Systembahnen der klassischen Theorie wiirden sich ahnlich ausbreiten
+wie das Wellenpaket.      Allerdings sind die statistischen Gesetze selbst
+in der Quantenmechanik         und in der klassischen Theorie verschieden.                 Die
+zweite Ortsbestimmung wihlt aus der Fille der Méglichkeiten eine
+bestimmte gq“ aus und beschrinkt fiir alle folgenden Bestimmungen die
+Méglichkeiten.   Nach der zweiten Ortsbestimmung kénnen die Resultate
+spaiterer Messungen nur berechnet werden, indem man dem Elektron
+wieder ein ,kleineres“ Wellenpaket der GréfSe 4 (Wellenlinge des zur
+Beobachtung benutzten Lichtes) zuordnet.    Jede Ortsbestimmung redu-
+ziert also ‘das Wellenpaket wieder auf seine urspriingliche GréBe 4.
+Die   ,Werte“     der     Variablen    p   und    g        sind   wihrend   aller   Versuche
+mit einer gewissen Genauigkeit bekannt. Daf die Werte von pundg
+innerhalb dieser Genauigkeitsgrenzen                den _klassischen
+Bewegungsgleichungen Folge leisten, kann direkt aus den quanten-
+mechanischen Gesetzen
+
+                            :       OH                            OH
+                           Pp =   — Og
+                                    ——;                |                                    (9)
+                                                                                             )
+
+geschlossen     werden.      Die Bahn      kann   aber, wie gesagt,         nur     statistisch
+aus den Anfangsbedingungen berechnet werden, was man als Folge der
+prinzipiellen Ungenauigkeit der Anfangsbedingungen betrachten kann.
+Die statistischen Gesetze sind fiir die Quantenmechanik und die klassische
+Theorie verschieden; dies kann unter gewissen Bedingungen zu groben
+makroskopischen Unterschieden zwischen klassischer und Quantentheorie.
+fiihren.  Bevor ich ein Beispiel hierfiir diskutiere, méchte ich an einem
+einfachen mechanischen System: der kraftefreien Bewegung eines Massen-
+punktes, zeigen, wie der oben diskutierte Ubergang zur klassischen Theorie
+      Uber den anschaulichen         Inhalt     der quantentheoretischen          Kinematik    usw.    187
+
+
+mathematisch zu formulieren ist.                     Die Bewegungsgleichungen lauten (bei
+eindimensionaler Bewegung)
+                                                        :               :
+                           H=5—p;                   G=-pi               p=°%.                          (10)
+
+ Da     die Zeit     als Parameter            (als ,c-Zahl*) behandelt werden                 kann,   wenn
+ keine von der Zeit abhangigen duSeren Krafte vorkommen,                                  so lautet die
+ Lésung dieser Gleichungen:
+                                          1
+                               ea Prego,                          Pi         Py                        (11)
+ wo p, und g, Impuls und Ort zur Zeit ¢ = 0 bedeuten.       Zur Zeit
+ t — 0 werde [siehe Gleichung (3) bis (6)] der Wert q, = q’ mit der
+ Genauigkeit q,, pp) —= p' mit der Genauigkeit p, gemessen.  Um aus
+ den ,Werten*            von      p, und       q, auf    die   ,Werte*           von g zur Zeit t zu
+ schlieSen, muS nach Dirac und Jordan diejenige Transformationsfunk-
+ tion gefunden werden, die alle Matrizen, bei denen q, als Diagonalmatrix
+ erscheint, in solche transformiert, bei denen g als Diagonalmatrix erscheint.
+ P, kann in dem Matrixschema, in dem g, als Diagonalmatix erscheint, durch
+
+  den Operator ea = ersetzt werden. Nach Dirac [l. c. Gleichung (11)]
+                  221 04
+  gilt dann fiir die gesuchte Transformationsamplitude S(q,,q) die Diffe-
+j rentialgleichung :
+
+                             ea               oa toy 5Gor q) = 48 (% 9)                                (12)
+                                  i hk         OS
+                                               ree(               a          a
+                                  ie
+                                  m 221 Od               ad       “) (4)
+
+                                                           2nim J(a—a) qo
+
+                               S (do) g) =        const.               eet                             (13)
+
+        SS ist also von g, unabhingig, d.h. wenn zur Zeit t — O q, exakt
+                                                                Werte von q
+ ‘bekannt ist, so sind zu irgendwelcher Zeit t > 0 alle
+                                                       daB   q in einem end-
+- gleich wahrscheinlich, d. h. die Wahrscheinlichkeit,
+                                                                    ich auch
+lichen Bereich liegt, ist iiberhaupt Null. Dies ist ja anschaul
+  ohne weiteres klar.     Denn die exakte Bestimmung von 4 fiihrt zu
+  unendlich grofem ComptonriickstoS.      Das gleiche wiirde natiirlich fir
+                                                           q, zur Zeit t = 0
+_ jedes beliebige mechanische System gelten. Wenn aber
+                                                         gkeit p, bekannt
+  nur mit einer Genauigkeit g, und p, mit der Genaui
+          [vgl. Gleichung          (3)]
+  war
+                                                       os) Seek       Oa 22 p! (qo —
+                                                           2q1”           h
+                         S(m, I=              const . é
+                                                                                              13
+        Zeitschrift fir Physik.    Bd. XLII.
+188                              W. Heisenberg,
+
+
+so wird die Wahrscheinlichkeitsfunktion                   fiir q nach der F ormel
+
+                       S(m q) SS     |S (y; I) S (os q) dq,
+
+zu berechnen sein.     Es ergibt sich
+                              2 zim [eo(4            t v’)a ue)         —       ao)"
+       Sa”) =        const. |¢ Jal                   Me         ‘       2M           ag,       (14)
+
+Fihrt man die Abkiirzung
+                                                     th
+                                   fe       ———                                                 15)
+                                            2amq?                                              (
+ein, so wird der Exponent in (14)
+                                      ,    a      ‘
+        oa            (1+5) — 24 (a +5 (a—]8')) +4 ‘
+
+Das Glied mit q’? kann in den konstanten (von g unabhangigen Faktor)
+einbezogen werden und die Integration ergibt
+
+                                           moar ne)!
+                                         2 aa"               er                                  =
+                S(m,q) =      const. e                              B       ;                  (16
+
+
+                         =
+                                (eS ara) (2)
+                             oconst.e            |         2120+)                2
+
+                              mimo ce:
+Daraus folgt
+
+
+                S70) Sy, 9) ==“cotist.2                       Pia                              (17)
+                                                                                           t
+      Das Elektron befindet     sich also zur Zeit ¢ an                 der Stelle a yp +q’
+
+mit einer Genauigkeit q,V1 + B®.        Das ,Wellenpaket“ oder besser
+» Wahrscheinlichkeitspaket“ hat sich um den Faktor ) 1 + f? vergréBert.
+Bist nach (15) proportional der Zeit t, umgekehrt proportional der Masse
+— dies ist unmittelbar plausibel — und umgekehrt proportional q2. Eine
+allzu groBe Genauigkeit in q, hat eine grofSe Ungenauigkeit in Py zur
+Folge und fihrt deshalb auch zu einer grofen Ungenauigkeit in g. Der
+Parameter y, den wir oben aus formalen Griinden eingefiihrt hatten,
+kénnte hier in allen Formeln weggelassen werden, da er in die Rech-
+nung nicht eingeht.
+      Als Beispiel dafiir, da8 der Unterschied der klassischen statistischen
+Gesetze von den quantentheoretischen unter Umstanden zu groben
+makroskopischen Unterschieden zwischen den Resultaten beider Theorien
+fihrt, sei die Reflexion eines Elektronenstromes an einem Gitter kurz
+diskutiert.    Wenn die Gitterkonstante von der GréSenordnung der
+a
+      Uber den anschaulichen   Inhalt   der quantentheoretischen   Kinematik   usw.       189
+t
+
+
+  de Broglieschen Wellenlange der Elektronen ist, so erfolgt die
+/Reflexion in bestimmten diskreten Raumrichtungen, wie die Reflexion
+  von Licht an einem Gitter.      Die klassische Theorie gibt hier grob
+  makroskopisch etwas anderes.   Trotzdem kénnen wir keineswegs an der
+_ Bahn eines einzelnen Elektrons einen Widerspruch gegen die klassische
+_ Theorie feststellen. Wir kénnten es, wenn wir das Elektron etwa auf
+  eine bestimmte Stelle eines Gitterstrichs lenken kénnten und dann fest-
+  stellen, daS die Reflexion dort unklassisch erfolgt.    Wenn wir den
+    Ort   des Elektrons   aber so       genau   bestimmen    wollen,    da     wir sagen
+    kénnen, auf welche Stelle eines Gitterstrichs es trifft, so bekommt das
+    Elektron durch diese Ortsbestimmung eine groBe Geschwindigkeit, die
+    de Brogliesche Wellenlinge des Elektrons wird um so viel kleiner,
+     da8 nun die Reflexion wirklich in dieser Naherung in der klassisch
+     vorgeschriebenen Richtung erfolgen kann und wird, ohne den quanten-
+  theoretischen Gesetzen zu widersprechen.
+        § 4. Diskussion einiger besonderen Gedankenexperimente.
+                                                                       eorie
+  Nach der hier versuchten anschaulichen Deutung der Quantenth
+                                                                       ebenso
+  miissen die Zeitpunkte der Uberginge, der , Quantenspriinge“
+                                                           die Energien in
+_ konkret, durch Messungen feststellbar sein, wie etwa
+ -station’ren Zustaénden.    Die Genauigkeit, mit der ein solcher Zeitpunkt
+                                                   h              s
+                                                                sein’), wenn
+   ermittelbar ist, wird nach Gleichung (2) durch FE gegeben
+?
+u
+                                                      g bedeutet.      Wir
+     AE die Anderung der Energie beim Quantensprun
+                                              Atom, zur Zeit ¢ =     0  im
+     denken etwa an folgendes Experiment: Ein
+                                                   zustand 1 iibergehen.
+     Zustand 2, mdge durch Strahlung in den Normal
+                                               ung  (7) die Eigenfunktion
+     Dem Atom kann dann etwa analog zu Gleich
+                                                                               2 ai kyt
+                                    2 2iEgt
+                                                           pe
+                                                +YVi—e2*y(E,                         *     (18)
+e
+
+
+       ,p
+     S(=e    )
+          'v(E,                          pe"
+                                                die Strahlungsdimpfung sich
+    zugeordnet werden, wenn wir annehmen, da6
+                                         den Eigenfunktionen duBert (die
+  Deiaiveinem®Faktor der Form e—*! m
+                                                                Dieses Atom
+3 wirkliche Abhingigkeit ist vielleicht nicht so einfach).
+‘ werde zur Messung seiner Energie durch ein inhomogenes Magnetfeld
+,
+
+
+
+
+t geschickt, wie dies beim Stern-Gerlachversuch tblich ist, doch soll das
+                                          langes Stiick Weges folgen. Die
+.-
+    unhomogene Feld dem Atomstrahl ein
+                                             dadurch messen, da8 man die
+    jeweilige Beschleunigung wird man etwa
+                                                 im Magnetfeld     durchmiBt,        in kleine
+     ganze Strecke,   die der Atomstrahl
+
+
+           1) Vgl. W. Pauli, 1. c. 8.12.
+                                                                               13*
+PETE
+ae
+Ree
+ AOE
+ |+
+ NS
+
+
+
+
+RRS
+ 190                                W.    Heisenberg,
+
+
+Teilstrecken einteilt, an deren Ende man jeweils die Ablenkung des
+Strahles feststellt.  Je nach der Geschwindigkeit des Atomstrahles oan
+spricht der Hinteilung in Teilstrecken am Atom eine Einteilung in kleine
+Zeitintervalle 4t.    Nach § 1, Gleichung (2) entspricht dem Intervall Jt
+                                                  h            :             pe      z
+eine   Genauigkeit   in   der    Knergie     von er:         Die   Wabrscheinlichkeit,
+
+eine bestimmte Energie H zu messen, la8t sich direkt schliefen aus ~
+S(p, #) und wird daher im Intervall von nJt bis (n+ 1)4# be-
+rechnet   durch:                            neat            Tava
+
+                           S(p, E) = [se AY                   Meena:
+                      n 4t—> (n+1)4t
+                                           n At
+
+Wenn zur Zeit (n+1)4¢ die Feststellung: ,Zustand 2“ gemacht wird,
+so ist dem Atom fiir alles spitere nicht mehr die Eigenfunktion (18) zu-
+zuordnen, sondern eine, die aus (18) hervorgeht, wenn man ¢ durch
+t—(n-+1)4t ersetzt.       Stellt man dagegen fest: ,Zustand 1“, so ist
+dem Atom von da ab die Eigenfunktion
+                                                  2n2t Et
+
+                                p(E,, ple           *
+zuzuordnen.   Man wird also zunichst in einer Reihe von Intervallen At
+beobachten:   Zustand 2“, dann dauernd ,Zustand 1“.        Damit eine
+Unterscheidung der beiden Zustinde noch méglich sei, darf
+                                                              4¢t nicht
+       I                                           }
+unter FE herabgedriickt         werden.      Mit dieser Genauigig keitae ist also der
+Zeitpunkt des Ubergangs bestimmbar.                  Ein Experiment von der eben
+geschilderten Art meinen wir ganz im Sinne der
+                                                       alten von Planck,
+Einstein und Bohr begriindeten Auffassung
+                                                 der Quantentheorie, wenn
+wir von der diskontinuierlichen Anderung der Energie
+                                                          sprechen. Da ein
+solches Experiment prinzipiell durchfithrbar ist,
+                                                   mu eine Einigung iiber
+seinen Ausgang méglich sein.
+      In Bohrs Grundpostulaten der Quantenthe
+                                                    orie hat die Energie
+eimes Atoms ebenso, wie die Werte der
+                                                Wirkungsvariabeln J vor
+anderen Bestimmungsstiicken (Ort des Elekt
+                                              rons usw.) den Vorzug, daf
+sich ihr Zahlwert stets angeben 14 Bt.
+                                           Diese Vorzugsstellung, die die
+Energie den anderen quantenmechanisch
+                                          en Gréfen gegentiber einnimmt,
+verdankt sie indessen nur dem Umstan
+                                          d, daB sie bei abgeschlossenen
+Systemen ein Integral der Bewe gungs
+                                          gleichungen darstellt (fiir die
+Energiematrix gilt —- — const) ; bei
+                                         nicht abgeschlossenen Systemen
+wird dagegen die Energie sich vor
+                                     keiner anderen quantenmechanischen
+       Uber   den anschaulichen    Inhalt     der quantentheoretischen   Kinematik    usw.   191]
+
+
+     GréSe auszeichnen.    Insbesondere wird man Experimente angeben
+     kénnen, bei denen die Phasen w des Atoms exakt meSbar sind, bei
+     denen dann aber die Energie prinzipiell unbestimmt bleibt, einer Rela-
+      ;                    h
+     tin Jw—w] = oni oder J,w, ~ h entsprechend.                [in solches
+
+     Experiment stellt z. B. die Resonanzfluoreszenz dar. Bestrahlt man ein
+                                                        E, — E,
+     Atom mit einer Eigenfrequenz, sagen wir v,, =              , so schwingt
+                                                                          h
+     das Atom in Phase mit der fiuSeren Strahlung, wobei es prinzipiell keinen
+     Sinn   hat, zu   fragen,     in    welchem      Zustand   EH, oder       EH, das Atom        so
+     schwingt.   Die Phasenbeziehung zwischen Atom und duferer Strahlung
+     laBt sich z. B. durch die Phasenbeziehung vieler Atome untereinander
+     (Woods Versuche) feststellen.   Will man von Experimenten mit Strah-
+     lung lieber absehen, so kann man die Phasenbeziehung auch so messen,
+     daS man genaue Ortsbestimmungen im Sinne des § 1 des Elektrons zu
+     verschiedenen Zeiten relativ zur Phase des eingestrahlten Lichtes (an
+     vielen Atomen) vornimmt. Dem einzelnen Atom wird etwa die , Wellen-
+           7
+     funktion “             _ oni (Byt +f)                    etd
+
+     SG)=o%(Byde                               *              * e(9)
+                                                     +V1—dy,@,a
+     zugeordnet werden kénnen; hierin hangt c, von der Starke und 6 von
+     der Phase des eingestrahlten Lichtes ab. Die Wahrscheinlichkeit eines
+; bestimmten Ortes q ist also
+
+                Sq =
+                  )S    G)
+                     24,%,+ 0—-
+
+Ptavimdlnae
+                                                                                              ;
+                                  2nt
+                                  =     Mee        REN   Te
+                                                           a
+                                                               Woe   & 22" [By — By t+ A) (20)
+
+  Das periodische Glied in (20) ist vom unperiodischen experimentell
+  trennbar, da die Ortsbestimmungen bei verschiedenen Phasen des ein-
+_ gestrahlten Lichtes ausgefihrt werden kénnen.
+        In einem bekannten von Bohr angegebenen Gedankenexperiment
+     werden   die Atome    eines Stern-Gerlachschen                  Atomstrahls     zunichst an
+                                                                              z
+    einer bestimmten Stelle durch eingestrahltes Licht zur Resonanzfluoreszen
+) erregt.   Nach einem Stiick Weges durchlaufen sie ein inhomogenes
+                                                            wahrend
+: Magnetfeld; die von den Atomen ausgehende Strahlung kann
+                                                                et werden.
+     des ganzen Weges, vor und hinter dem Magnetfeld, beobacht
+                                                                  iche Re-
+     Bevor die Atome in das Magnetfeld kommen, besteht gewohnl
+                                   zur Dispers ionsthe orie mu angeno mmen
+    gonanzfluoreszenz, d.h. analog
+                                                               Kugelwellen
+| werden, daB alle Atome in Phase mit dem einfallenden Licht
+              Diese letzte Auffassung steht zuniachst im Gegensa tz zu dem,
+  aussenden.
+r
+r
+192                            W.   Heisenberg,
+
+
+was   eine grobe Anwendung     der Lichtquantentheorie   oder der quanten-
+theoretischen Grundregeln   ergibt: denn aus ihr wiirde man    schlieBen, daB
+nur wenige Atome in den ,oberen Zustand“ durch Aufnahme eines Licht-
+quants gehoben werden, die gesamte Resonanzstrahlung kame also von
+wenigen intensivstrahlenden erregten Zentren. Es lag daher friiher nahe,
+zu sagen: die Lichtquantenauffassung darf hier nur fiir die Energie-
+Impulsbilanz herangezogen werden, ,in Wirklichkeit“ strahlen alle Atome™
+im unteren Zustand schwach und koharent Kugelwellen aus.       Nachdem
+die Atome das Magnetfeld passiert haben, kann aber kaum ein Zweifel
+sein, daB der Atomstrahl sich in zwei Strahlen geteilt hat, von denen
+der eine den Atomen   im oberen,    der andere den Atomen     im unteren Zu-
+stand entspricht. Wenn nun die Atome im unteren Zustand strahlen, so
+lage hier eine grobe Verletzung des Energiesatzes vor, denn die gesamte
+Anregungsenergie steckt in dem Atomstrahl mit den Atomen im oberen
+Zustand.   Vielmehr kann kein Zweifel dariiber sein, da8 hinter dem
+Magnetfeld nur der eine Atomstrahl mit den oberen Zustinden Licht —
+und zwar unkohirentes Licht — der wenigen intensiv strahlenden Atome
+im oberen Zustand aussendet.    Wie Bohr gezeigt hat, macht dieses
+Gedankenexperiment besonders deutlich, welche Vorsicht manchmal bei
+der Anwendung des Begriffs: ,stationaérer Zustand“ notig ist. Von der
+hier entwickelten Auffassung der Quantentheorie aus laBt sich eine Dis-
+kussion des Bohrschen Experiments ohne Schwierigkeiten durchfihren.
+In dem auSeren Strahlungsfelde sind die Phasen der Atome bestimmt,
+                                                                            —
+also hat es keinen Sinn, von der Energie des Atoms zu sprechen. Auch
+nachdem das Atom das Strahlungsfeld verlassen hat, kann man
+                                                                      nicht
+sagen, daS es sich in einem bestimmten stationiiren Zustand
+                                                              befainde, so-
+fern man nach den Koharenzeigenschaften der Strahlung
+                                                             fragt.    Man
+kann aber Experimente anstellen, zu priifen, in welchem
+                                                             Zustand das
+Atom sei; das Resultat dieses Experiments lat sich
+                                                       nur statistisch an-
+geben. Ein solches Experiment wird durch das inhomogene
+                                                               Magnetfeld
+wirklich durchgefiihrt.  Hinter dem Magnetfeld sind die Energien der
+Atome bestimmt, also die Phasen unbestimmt.        Die Strahlung erfolgt
+hier inkohérent und nur von den Atomen im
+                                                  oberen Zustand.       Das
+Magnetfeld bestimmt die Energien und zerstért
+                                              daher die Phasenbeziehung.
+Das Bohrsche Gedankenexperiment ist eine sehr
+                                                  schone Erlauterung der
+Tatsache, daS auch die Energie des Atoms ,in
+                                               Wirklichkeit« keine Zahl,
+sondern eine Matrix ist. Der Erhaltungssatz gilt
+                                                 fiir die Energiematrix —
+und deswegen auch fiir den Wert der Energie
+                                            so genau, als dieser jeweils
+gemessen wird.     Rechnerisch l48t sich die Aufhebung der
+                                                                 Phasen-
+   Uber den   anschaulichen    Inhalt   der quantentheoretischen   Kinematik   usw.       193
+
+
+beziehung etwa so verfolgen: Seien Q die Koordinaten des Atomschwer-
+punktes, so wird man dem Atom statt (19) die Kigenfunktion
+                              SQ 08a            = S@@ b)                                  (21)
+zuordnen, wo     S(Q, t) eine Funktion ist, die [wie S(y, g) in (16)] nur in
+einer kleinen   Umgebung eines Punktes im @Q-Raum von Null verschieden
+ist und sich    mit der Geschwindigkeit der Atome in der Strahlrichtung
+fortpflanzt.     Die Wahrscheinlichkeit emer relativen Amplitude q fiir
+irgendwelche    Werte Q ist gegeben durch das Integral von
+              S(Q, 4, 1) S(Q, g, f) tiber Q, d.h. durch (20).
+Die Eigenfunktion (21) wird sich aber im Magnetfeld berechenbar ver-
+amdern und sich wegen der verschiedenen Ablenkung der Atome im
+oberen und unteren Zustand hinter dem Magnetfeld verwandelt haben in
+                                               22% (Egt + f)
+                                                   q) e      h
+           S(Q, q; t) =       ly S, (Q, t) We (£,,
+                                                                         272% Eyt
+
+                                    Set        08 08, (Oy 1) ay (Manto              ced   422)
+                                                                       in
+S,(Q, t) und S, (Q, t) werden F unktionen des Q-Raumes sein, die nur
+einer kleinen Umgebung eines Punktes von Null verschieden     sind; aber
+dieser Punkt ist fiir S, ein anderer, als fiir S,. S,S, ist also tiberall
+Null.   Die Wahrscheinlichkeit einer relativen Amplitude q und eines be-
+stimmten Wertes @ ist daher
+                          40) =         63 8, Sy HH. + CL — c3) 8,8, v, vy.               (23)
+        §(Q,4)8(Q
+                                                                             Méglich-
+ Das periodische Glied aus (20) ist verschwunden, und damit die
+ keit, eine Phasenbeziehung zu messen.            Das Resultat der statistischen
+ Ortsbestimmung wird    immer   dasselbe   sein,   gleichgiiltig, bei welcher Phase
+                                                                           annehmen,
+ des einfallenden Lichtes sie vorgenommen werde. Wir diirfen
+                                                        ja  noch  nicht durchgefiihrt
+ daS Experimente mit Strahlung, deren Theorie
+                                                                     der Atome zum
+ ist, die gleichen Resultate tiber die Phasenbeziehungen
+ einfallenden Licht ergeben werden.
+                                                                           £,t, ~ h
+       Zum SchluB sei noch der Zusammenhang der Gleichung (2)
+                                    studiert,     den    Ehrenf  est     und     andere
+ mit einem Problemkomplex
+                                                                  rinzips     in   zwei
+'Forscher?) an Hand des Bohrschen Korrespondenzp
+                                                       Ehrenfest und         Tolman
+ wichtigen Arbeiten diskutiert haben 2)
+                              Quantis ierung*   ,    wenn    eine gequantelte perio-
+ sprechen von ,Schwacher
+                                              e    oder   andere   Stérungen unter-
+ dische Bewegung durch Quantenspriing
+                                                     9, 207, 1922; und Pp. Ehren-
+       1) Pp. Ehrenfest und G. Breit, ZS. f. Phys.
+       und   R. C. Tolman , Phys. Rev. 24, 287, 1924; siehe auch die Diskussion
+ fest
+                                                  1. c.
+ bei N. Bohr, Grundpostulate der Quantentheorie
+                                                   Pauli hingewiesen.
+       2) Auf diesen Zusammenhang hat mich Herr W.
+ 194                           W. Heisenberg,
+
+brochen wird in Zeitintervallen,    die nicht   als sehr lange im Verhiltnis
+zur Periode des Systems angesehen werden kénnen.         Es sollen in diesem
+Falle nicht nur die exakten quantenmifigen Energiewerte vorkommen,
+sondern mit einer geringeren qualitativ angebbaren a priori-Wahrschein-
+lichkeit auch Energiewerte, die nicht allzu weit von den quantenmifigen
+Werten abweichen.      In der Quantenmechanik ist dieses Verhalten so zu
+deuten: Da die Energie durch die auferen Stérungen oder die Quanten-
+spriinge wirklich veraindert wird, so muS jede Energiemessung, sofern sie
+eindeutig sein soll, sich in einer Zeit zwischen zwei Stérungen abspielen.
+Dadurch ist eine obere Grenze fiir t, im Sinne von § 1 gegeben.       Den
+Energiewert H, eines gequantelten Zustandes messen wir also auch nur
+
+mit einer   Genauigkeit LE, ~ =        Dabei hat die Frage, ob das System
+                                a
+solche Energiewerte E, die von E, abweichen,        ,wirklich*   mit dem ent-
+sprechend kleineren statistischen Gewicht annehme, oder ob ihre experl-
+mentelle Feststellung nur an der Ungenauigkeit der Messung liege,
+prinzipiell keinen Sinn.   Ist ¢, kleiner als die Periode des Systems, so
+hat es keinen Sinn mehr, von diskreten stationaren Zustinden oder dis-
+kreten Energiewerten zu sprechen.
+      Khrenfest und Breit (1. c.) machen in dhnlichem Zusammenhang
+auf das folgende Paradoxon aufmerksam: Ein Rotator, den wir
+                                                               uns etwa
+als Zahnrad denken wollen, sei mit einer Vorrichtung versehen,
+                                                                die nach
+f Umdrehungen des Rades die Drehrichtung gerade umkehrt. Das
+                                                                   Zahn-
+rad greife etwa in eine Zabnstange ein, die ihrerseits
+                                                         zwischen zwei
+Klotzen linear verschiebbar ist; die Klétze zwingen
+                                                        nach einer be-
+stimmten Anzahl Drehungen die Stange und damit das
+                                                       Rad zur Umkehr.
+Die wahre Periode 7 des Systems ist lang im
+                                                Verhaltnis zur Umlaufs-
+zeit t des Rades; die diskreten Energiestufen liegen
+                                                     entsprechend dicht,
+und zwar um so dichter, je gréBer 7 ist.
+                                              Da vom Standpunkt der
+konsequenten Quantentheorie aus alle stationir
+                                                  en Zustinde gleiches
+statistisches Gewicht haben, werden fiir hinreiche
+                                                   nd groBes T' praktisch
+alle Energiewerte mit gleicher Haufigkeit
+                                           vorkommen — im Gegensatz
+zu dem, was fiir den Rotator zu erwarten
+                                         wiire. Dieses Paradoxon wird
+durch Betrachtung von unseren Gesichtspunkten
+                                                aus zuniichst noch ver-
+scharft. Um nimlich festzustellen, ob das System
+                                                    die zum reinen Ro-
+tator gehérigen diskreten Energiewerte
+                                           allein oder besonders haufig
+annehmen wird, oder ob es mit gleicher
+                                       Wahrscheinlichkeit alle méglichen
+Werte (d. h. Werte,   die den kleinen Energiestufen e entsp
+                                                            rechen)       an-
+                                                                           «
+    Uber   den   anschaulichen   Inhalt   der quantentheoretischen   Kinematik   usw.   195
+
+
+  nimmt, geniigt eine Zeit t,, die klein im Verhaltnis zu 7’ (aber S> ?) ist;
+  d. h. obwohl die grofe Periode fiir solche Messungen gar nicht in Wirk-
+  samkeit tritt, auBert sie sich scheinbar darin, da$ alle méglichen Energie-
+  werte auftreten kénnen.      Wir sind der Ansicht, da8 solche Experimente
+  zar Bestimmung der Gesamtenergie des Systems auch wirklich alle
+  méglichen Energiewerte gleichwahrscheinlich liefern wiirden; und zwar ist
+  an diesem Ergebnis nicht die grofe Periode 7’, sondern die linear verschieb-
+  bare Stange schuld.     Selbst wenn sich das System einmal in einem Zu-
+  stand befindet, dessen Energie der Rotatorquantelung entspricht, so kann
+  es durch duBere Krafte, die an der Stange angreifen, leicht in solche
+  tibergefiihrt werden, die der Rotatorquantelung nicht entsprechen'). Das
+ -gekoppelte System: Rotator und Stange, zeigt eben ganz andere Perio-
+  dizitiitseigenschaften als der Rotator.   Die Lésung des Paradoxons liegt
+  vielmehr im folgenden: Wenn wir die Energie des Rotators allein messen
+wollen, miissen wir erst die Kopplung zwischen Rotator und Stange
+  lésen.    In der klassischen Theorie kénnte bei hinreichend kleiner Masse
+  der Stange die Liésung der Kopplung ohne Energiednderung geschehen,
+ deshalb kénnte dort die Energie des Gesamtsystems der des Rotators
+ (bei kleiner Masse der Stange) gleichgesetzt werden.     In der Quanten-
+ mechanik ist die Wechselwirkungsenergie     zwischen    Stange  und Rad
+ mindestens von der gleichen GréSenordnung,    wie  eine  Energiestufe des
+ Rotators (auch bei kleiner Masse der Stange bleibt fiir die elastische
+ Wechselwirkung zwischen Rad und Stange eine hohe Nullpunktsenergie!) ;
+ bei Lésung der Kopplung stellen sich fiir Stange und Rad einzeln ihre
+ quantenmaBigen Energiewerte her. Sofern wir also die Energiewerte
+ des Rotators       allein messen kénnen,          finden wir stets mit der durch das
+ Experiment        gegebenen Genauigkeit           die quantenmifigen Hnergiewerte.
+ Auch bei verschwindender Masse der Stange ist aber die Energie                          des
+ gekoppelten Systems von der Energie des Rotators verschieden;                           die
+ Energie des gekoppelten Systems kann alle méglichen (durch                              die
+ T-Quantelung zugelassenen) Werte gleichwahrscheinlich annehmen.
+
+
+      Die quantentheoretische Kinematik und Mechanik ist von der ge-
+                                                                        en
+ wohnlichen weitgehend verschieden. Die Anwendbarkeit der klassisch
+                                                                   unseren
+ kinematischen und mechanischen Begriffe kann aber weder aus
+                        der Erfahrun g gefolgert werden; zu diesem  Schlu8
+ Denkgesetzen noch aus
+
+       1) Dies kann nach Ehrenfest           und Breit nicht oder nur sehr selten ge-
+ schehen   durch Krifte, die am Rad         angreifen.
+196                                    W. Heisenberg,
+
+
+gibt uns die Relation (1) p,q, ~~        das Recht.     Da Impuls, Ort,
+Energie usw. eines Elektrons exakt definierte Begriffe sind, braucht se
+sich nicht daran zu stoBen, daS die fundamentale Gleichung (1) nur eine
+qualitative Aussage enthilt. Da wir uns ferner die-experimentellen Konse-
+quenzen der Theorie in allen einfachen Fallen qualitativ denken kénnen,
+wird man die Quantenmechanik nicht mehr als unanschaulich und abstrakt*)
+ansehen miissen.   Freilich méchte man, wenn man dies zugibt, auch die
+quantitativen Gesetze der Quantenmechanik direkt aus den anschaulichen
+Grundlagen, d.h. im wesentlichen der Relation (1) ableiten kénnen.
+Jordan hat deswegen versucht, die Gleichung
+
+                          Sq") = JS@a)S@a") dq
+als Wahrscheinlichkeitsrelation zu deuten.     Dieser Deutung kénnen wir
+uns aber nicht anschlieBen (§ 2). Vielmehr glauben wir, da8 die quanti-
+tativen Gesetze aus den anschaulichen Grundlagen heraus einstweilen
+nur nach dem Prinzip der gré8tméglichen Einfachheit verstanden werden
+kénnen.    Wenn z. B. die X-Koordinate des Elektrons keine ,Zahl* mehr
+ist, wie nach Gleichung (1) experimentell geschlossen werden kann, dann
+ist es die denkbar einfachste Annahme [die nicht mit (1) im Widerspruch
+steht], daB diese X-Koordinate ein Diagonalglied einer Matrix sei, deren
+Nichtdiagonalglieder sich in einer Ungenauigkeit bzw. bei Transforma-
+tionen in anderen Weisen (vgl. z. B. § 4) auBern.          Die Aussage, daB
+etwa die Geschwindigkeit in der X-Richtung ,in Wirklichkeit“ keine
+Zahl, sondern Diagonalglied einer Matrix sei, ist vielleicht nicht abstrakter
+und unanschaulicher, als die Feststellung, da die elektrische Feldstirke
+yin Wirklichkeit“ der Zeitanteil eines antisymmetrischen
+                                                                  Tensors der
+Raumzeitwelt sei. Das Wort yin Wirklichkeit“ wird
+                                                             hier ebenso sehr
+und ebenso wenig berechtigt sein, wie bei irgend einer
+                                                              mathematischen
+Beschreibung natiirlicher Vorgiinge. Sobald man zugibt,
+                                                             da alle quanten-
+theoretischen GréBen ,in Wirklichkeit« Matrize
+                                                  n seien, folgen die quan-
+titativen Gesetze ohne Schwierigkeiten.
+
+       1) Schrodinger        beveichnet   die Quantenmechanik   als formale Theorie von
+abschreckender, ja abstoBender Unansc
+                                      haulichkeit       und   Abstraktheit.
+man den Wert der mathematischen
+der quantenmechanischen Gesetze,
+hoch genug einschitzen kénnen.
+
+                                                                 nmechanik vom ge-
+                                          die Arbeiten Einsteins und de Broglies
+einerseits,   durch   die Arbeiten   Bohrs und die Quantenmechanik andere
+gezeichnet    war.                                                        rseits vor-
+    Uber   den   anschaulichen   Inhalt    der quantentheoretischen   Kinematik   usw.   197
+
+
+       Wenn man annimmt, da8 die hier versuchte Deutung der Quanten-
+ mechanik schon in wesentlichen Punkten richtig ist, so mag es erlaubt
+ sein, in wenigen Worten aut ihre prinzipiellen Konsequenzen einzugehen.
+ Da8 die Quantentheorie im Gegensatz zur klassischen eme wesentlich
+ statistische Theorie sei in dem Sinne, da aus exakt gegebenen Daten nur
+ statistische Schliisse gezogen werden kénnten, haben wir nicht ange-
+ nommen.      Gegen solche Annahmen sprechen ja z. B. auch die bekannten
+ Experimente von Geiger und Bothe.        Vielmehr gelten in allen Fallen,
+ in denen in der klassischen Theorie Relationen bestehen zwischen Gré8en,
+ die wirklich alle exakt meSbar sind, die entsprechenden exakten Rela-
+ tionen auch in der Quantentheorie (Impuls- und Energiesatz).     Aber an
+ der scharfen       Formulierung          des   Kausalgesetzes:   ,Wenn    wir die Gegen-
+ wart genau kennen, kénnen wir die Zukunft berechnen“, ist nicht der
+ Nachsatz, sondern die Voraussetzung falsch.  Wir kénnen die Gegen-
+ wart in aller Bestimmungsstiicken prinzipiell nicht kennenlernen.
+ Deshalb ist alles Wahrnehmen eine Auswahl aus einer Fiille von Méglich-
+ keiten und eine Beschrinkung des zukiinftig Méglichen.      Da nun der
+ statistische Charakter  der Quantentheorie so eng an die Ungenauigkeit
+  aller Wahrnehmung gekniipft ist, kénnte man zu der Vermutung verleitet
+  werden, da®f sich hinter der wahrgenommenen statistischen Welt noch
+  eine ,wirkliche‘ Welt verberge, in der das Kausalgesetz gilt. Aber
+  solche Spekulationen scheinen uns, das betonen wir ausdriicklich, un-
+  fruchtbar und sinnlos.    Die Physik soll nur den Zusammenhang der
+  Wahrnehmungen formal beschreiben.       Vielmehr kann man den wahren
+  Sachverhalt viel besser so charakterisieren: Weil alle Experimente den
+  Gesetzen der Quantenmechanik und damit der Gleichung (1) unterworfen
+  sind, so wird durch die Quantenmechanik die Ungiiltigkeit des Kausal-
+  gesetzes definitiv festgestellt.
+
+       Nachtrag bei der Korrektur.      Nach Abschlu8 der vorliegenden
+                                                          spunkten ge-
+  Arbeit haben neuere Untersuchungen von Bohr zu Gesicht
+, fihrt,   dieeine wesentliche Vertiefung und Verfeinerung der in dieser
+                                                             Zusammenhinge
+  Arbeit versuchten Analyse der quantenmechanischen
+              In diesem Zusammenhang hat mich Bohr       darauf  aufmerksam
+  zulassen.
+                                                         wesentliche Punkte
+  gemacht, daf ich in einigen Diskussionen dieser Arbeit
+  abersehen hatte.    Vor allem beruht die Unsicherheit in der Beobachtung
+                                                          nuitaten, sondern
+  nicht ausschlieBlich auf dem Vorkommen von Diskonti
+                                                        edenen Eriahrungen
+  hangt direkt zusammen mit der Forderung, den verschi
+                                                     ulartheorie einerseits,
+  gleichzeitig gerecht zu werden, die in der Korpusk
+198           W. Heisenberg, Uber den anschaulichen Inhalt usw.
+
+der Wellentheorie andererseits zum Ausdruck kommen.       JZ. B. ist bei
+Benutzung eines gedachten [-Strahlmikroskops die notwendige Divergenz
+des Strahlenbiindels in Betracht zu ziehen; diese erst hat zur Folge, daf
+bei der Beobachtung des Elektronenortes die Richtung des Comptonriick-
+stoBes nur mit einer Ungenauigkeit bekannt ist, die dann zur Relation (1)
+fihrt. Ferner ist nicht geniigend betont, daB die einfache Theorie des
+Comptoneffekts in Strenge nur auf freie Elektronen anwendbar ist. Die
+daraus folgende Vorsicht bei Anwendung der Unsicherheitsrelation ist,
+wie Prof. Bohr klargestellt hat, unter anderem wesentlich fiir eine all-
+seitige Diskussion des Ubergangs von Mikro-          zu Makromechanik.
+SchlieBlich sind die Betrachtungen iiber die Resonanzfluoreszenz nicht
+ganz korrekt, weil der Zusammenhang zwischen der Phase des Lichtes
+und der der Elektronenbewegung nicht so einfach ist, wie angenommen.
+Dafiir, da8 ich die genannten neueren Untersuchungen Bolhrs, die in
+emer Arbeit iiber den begrifflichen Aufbau der Quantentheorie bald
+erscheinen werden, im Entstehen kennenlernen und diskutieren durfte,
+bin ich Herrn Prof. Bohr zu herzlichem Danke verpflichtet.
+
+      Kopenhagen,    Institut fiir theoret. Physik der Universitat.
+

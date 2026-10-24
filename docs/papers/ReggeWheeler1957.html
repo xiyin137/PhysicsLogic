@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Regge and Wheeler's 1957 Schwarzschild stability paper.">
+  <title>Stability of a Schwarzschild Singularity — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 142</span></div>
+      <p class="kicker">Formal reconstruction · first-order Schwarzschild perturbations, tensor harmonics, parity, gauge, odd master equation, boundary exclusion, constrained even modes, static deformations, and linear scope</p>
+      <h1>Stability of a Schwarzschild Singularity</h1>
+      <p class="subtitle">How odd and even mode analyses exclude growing first-order perturbations—and why that is not a nonlinear stability theorem</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Tullio Regge and John Archibald Wheeler</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.ReggeWheeler1957</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">A selected Schwarzschild vacuum metric and small nonspherical perturbation are truncated at first order; a supplied calculation derives the linearized vacuum equation and separates frequency modes. Tensor harmonics and gauge reduction split the problem into canonical odd- and even-parity sectors. The odd radial system is reduced through a master variable and tortoise coordinate to a single effective-potential equation with calculated boundary behavior. Treating imaginary frequency as growth, a controlled boundary calculation finds that outer decay cannot match inner wormhole regularity, excluding admissible growing odd modes while retaining oscillatory real-frequency modes. The even sector has a constrained radial system and no convenient effective-potential picture; its algebraic constraint removes spurious solutions and a separate calculation extends the boundary exclusion to rule out growing even modes. Static zero-frequency deformations are interpreted as effects of external sources and kept separate from dynamical stability. With a JWKB approximation and an asserted complete mode family, the paper concludes stability only for the selected first-order linear mode analysis and explicitly does not claim nonlinear stability.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">8 routes · 23 semantic claims · 23 sourced steps · 1 independent first-order root · 1 parity split · 1 odd master reduction · 2 distinct parity stability routes · 1 static interpretation · 1 scoped conclusion · 1 complete assembly · 2 grounded shared framework realizations · 26 formal countermodels · 3 inherited-status audits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formalization begins by defining the approximation. A small perturbation of a Schwarzschild vacuum background is retained only to first order, and a supplied calculation derives the linearized empty-space equations and normal-mode decomposition. Tensor harmonics, conserved angular momentum and parity, identified gauge freedom, and a canonical gauge split the perturbations into odd and even sectors.</p>
+        <p>The odd sector admits the classic reduction: coupled radial equations, a master variable, tortoise coordinate, effective potential, and a single Schrödinger-type master equation with boundary behavior. A separate controlled calculation tests imaginary-frequency growth against regularity at infinity and the inner wormhole matching condition; the required behaviors are incompatible. The even sector is not assigned the same potential picture. Instead, a radial system and algebraic constraint remove spurious solutions, and a separately supplied boundary calculation extends the exclusion argument.</p>
+        <p>The final claim is explicitly scoped. Static perturbations are external-source deformations rather than dynamical instabilities. Exact radial solutions are avoided using JWKB analysis; completeness of the analyzed mode family is asserted; and the resulting stability statement is linear and first order. Technical completion and theory/world grounding are separately required, and neither reconstructs the other.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every statement below comes only from <code>ReggeWheeler1957.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The Lean semantics retain the paper's printed equations (23)-(25) and (26b) as value-level relations among imported radial amplitudes, derivative values, metric functions, and effective-wave-number values; they do not silently differentiate or solve the radial equation, and they do not import a modern Zerilli equation. Calculation contracts remain independent source inputs; established stages retain only their direct physical results.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#linear-parity">2 · Linear problem and parity</a>
+      <a href="#odd-master">3 · Odd master equation</a>
+      <a href="#mode-stability">4 · Odd and even stability</a>
+      <a href="#static-scope">5 · Static sector and scope</a>
+      <a href="#grounding">6 · Grounding and shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The proof is a staged reduction, not a single potential-positivity slogan</h2></div>
+        <p class="lead dropcap">First-order vacuum equations produce a mode problem. Tensor harmonics and gauge reduction split that problem into parity sectors. Only the odd sector is reduced to the selected master potential. Its boundary calculation excludes growing odd modes. The even argument then uses a constrained system and the already established odd boundary logic, while an independent branch interprets static solutions. A final scope calculation combines both dynamical sectors with the static interpretation and retains the linear approximation.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>First-order Schwarzschild problem</strong><span>vacuum background · small perturbation · linear truncation · linearized Einstein equation · frequency modes</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node entropy"><strong>Tensor harmonics, parity, and gauge</strong><span>odd/even sectors · conserved angular momentum and parity · canonical representatives</span></div>
+          <div class="route-arrow" aria-hidden="true">↓ branches</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node mode"><strong>Odd master reduction</strong><span>radial system · master variable · tortoise coordinate · effective potential</span></div><div class="route-arrow" aria-hidden="true">↓</div><div class="route-node conclusion"><strong>Odd boundary exclusion</strong><span>imaginary-frequency growth · outer decay incompatible with inner regularity</span></div><div class="route-arrow" aria-hidden="true">↓ constrained extension</div><div class="route-node conclusion"><strong>Even boundary exclusion</strong><span>algebraic constraint · no convenient potential · no growing even mode</span></div></div>
+            <div class="route-branch"><div class="route-node extension"><strong>Static sector</strong><span>zero-frequency solutions · external-source interpretation · separate from dynamical stability</span></div></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ JWKB + completeness assertion + exact scope</div>
+          <div class="route-node primary"><strong>Scoped linear stability</strong><span>no admissible growing odd/even modes · first order only · nonlinear stability not claimed</span></div>
+          <figcaption id="route-caption">Figure 1. Eight source-mapped routes, including the final complete-assessment assembly.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Small perturbation to linearized field equation</td><td><span class="status approximation">controlled first-order reduction</span></td><td>Selecting smallness does not derive the equation.</td></tr>
+          <tr><td>Odd radial system to master equation</td><td><span class="status paper-derivation">calculated reduction</span></td><td>A master equation does not itself exclude growth.</td></tr>
+          <tr><td>Odd master equation to no growing modes</td><td><span class="status approximation">controlled boundary analysis</span></td><td>Both inner and outer conditions are essential.</td></tr>
+          <tr><td>Odd stability to even stability</td><td><span class="status paper-derivation">separate constrained calculation</span></td><td>The even result is not inherited automatically.</td></tr>
+          <tr><td>Static solutions to external-source deformations</td><td><span class="status interpretation">interpretive inference</span></td><td>The zero-frequency sector is not a dynamical instability.</td></tr>
+          <tr><td>No growing linear modes to stability</td><td><span class="status approximation">scoped linear conclusion</span></td><td>JWKB and mode completeness are explicit; nonlinear stability is absent.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="linear-parity">
+        <div class="section-head"><span class="section-number">02</span><h2>The approximation and the parity split are separate calculations</h2></div>
+        <p class="lead">The setup selects a valid Schwarzschild vacuum system, its metric, and satisfaction of the vacuum Einstein equation. A family of small nonspherical perturbations is selected and truncated at first order. The supplied linear calculation derives the linearized vacuum equation and separates frequency modes.</p>
+
+        <div class="equation conclusion" id="eq-linear">
+          Schwarzschild vacuum background
+          + selected small perturbation family
+          + first-order truncation
+          + calculated linearized vacuum equation
+          ⇒ separated normal-mode problem.
+          <span class="condition"><code>first_order_vacuum_equations_define_the_mode_problem</code>; journal pp. 1063–1064</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p><code>selecting_a_small_perturbation_does_not_derive_its_field_equation</code> blocks the conflation of approximation choice with field-equation calculation.</p>
+
+        <p>The next route calculates a tensor-harmonic decomposition at the selected angular mode, defines odd and even parity classes, records conservation of angular momentum and parity in both sectors, identifies gauge freedom, and reduces both parity representatives to canonical gauge.</p>
+
+        <div class="equation conclusion" id="eq-parity">
+          first-order perturbation family
+          + tensor spherical harmonics
+          + conserved angular momentum and parity
+          + identified gauge freedom
+          <br>
+          ⇒ canonical odd-parity sector ⊕ canonical even-parity sector.
+          <span class="condition"><code>tensor_harmonics_and_gauge_split_odd_and_even_modes</code>; journal pp. 1064–1066</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Parity-decomposition theorem</span><span class="status paper-derivation">harmonics + gauge calculation</span></div><p>The result retains the linear ancestry, decomposition, both parity definitions, both conservation statements, gauge identification, and both canonical reductions.</p><span class="source-anchor"><code>EstablishedParityDecomposition</code></span></div>
+      </section>
+
+      <section id="odd-master">
+        <div class="section-head"><span class="section-number">03</span><h2>The odd sector becomes one master equation in the tortoise coordinate</h2></div>
+        <p class="lead">Substituting the canonical odd perturbation into the linearized field equations yields an odd radial system. The calculation then defines a master variable, introduces the Schwarzschild tortoise coordinate, calculates an effective potential, derives a single Schrödinger-type master equation at the selected real frequency, and calculates its inner and outer boundary behavior.</p>
+
+        <div class="equation conclusion" id="eq-printed-master">
+          Q(r) = (1 - 2m*/r) h<sub>1</sub>(r)/r,
+          <br>
+          d<sup>2</sup>Q/dr*<sup>2</sup> + k<sub>eff</sub><sup>2</sup>(r) Q(r) = 0,
+          <br>
+          dr*/dr = exp((lambda(r) - nu(r))/2),
+          <br>
+          k<sub>eff</sub><sup>2</sup>(r) =
+          k<sup>2</sup> - L(L+1)e<sup>nu(r)</sup>/r<sup>2</sup>
+          + 6m*e<sup>nu(r)</sup>/r<sup>3</sup>,
+          <br>
+          e<sup>nu(r)</sup> = e<sup>-lambda(r)</sup> = 1 - 2m*/r.
+          <span class="condition"><code>PrintedOddMasterEquationsTwentyThreeThroughTwentySixB</code>; journal p. 1066, equations (23)-(25) and (26b); quantified over the selected exterior radii</span>
+          <span class="eqno">(3a)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-master">
+          canonical odd perturbation
+          + coupled odd radial equations
+          + master-variable transformation
+          + tortoise coordinate
+          + calculated effective potential
+          <br>
+          ⇒ single homogeneous linear master equation
+          with calculated inner and outer potential behavior.
+          <span class="condition"><code>odd_radial_equations_reduce_to_a_single_effective_potential_equation</code>; equations (23)-(25) and (26b), journal pp. 1066–1068</span>
+          <span class="eqno">(3b)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Odd master-reduction theorem</span><span class="status paper-derivation">exact paper-local reduction</span></div><p>The established proposition retains every intermediate object and the checked printed formula instead of hiding the radial system behind the final master-equation name. <code>odd_master_calculation_retains_printed_equations_twenty_three_through_twenty_six_b</code> extracts the formula from the exact parity, setup, and calculation inputs before the reduction result consumes it.</p><span class="source-anchor"><code>EstablishedOddMasterReduction</code></span></div>
+
+        <p>A master equation is a reduction, not a stability proof. <code>a_master_equation_does_not_by_itself_exclude_growing_modes</code> holds the equation available while the boundary-mismatch calculation is absent. Partial data are not the equation either: <code>named_odd_master_equation_does_not_supply_printed_equations_twenty_three_through_twenty_six_b</code> retains a positive Schwarzschild exterior, both lapse factors, the tortoise derivative, and nonzero Q reconstruction while the printed effective-wave-number relation fails. The shared master-equation adapter likewise contains an explicit “stability conclusion not supplied” clause.</p>
+      </section>
+
+      <section id="mode-stability">
+        <div class="section-head"><span class="section-number">04</span><h2>Growth is excluded by incompatible boundary behavior, separately in the two parity sectors</h2></div>
+
+        <h3>Odd modes</h3>
+        <p class="lead">The odd setup selects outer regularity and inner wormhole matching and identifies the selected imaginary frequency as a growing mode. A controlled calculation determines the imaginary-frequency behavior and shows that decay at the outer boundary cannot match regularity at the inner boundary.</p>
+
+        <div class="equation conclusion" id="eq-odd-stability">
+          imaginary frequency represents growth
+          + outer regularity/decay
+          + inner wormhole matching/regularity
+          + calculated boundary behavior
+          <br>
+          ⇒ outer decay cannot match inner regularity
+          ⇒ no admissible growing odd mode;
+          real-frequency odd modes remain oscillatory.
+          <span class="condition"><code>incompatible_inner_and_outer_behavior_excludes_growing_odd_modes</code>; journal pp. 1068–1069</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Odd-mode stability theorem</span><span class="status approximation">controlled boundary exclusion</span></div><p>The source-map audit <code>odd_stability_retains_controlled_approximation</code> preserves the approximation status of this boundary analysis.</p><span class="source-anchor"><code>EstablishedOddModeStability</code></span></div>
+
+        <h3>Even modes</h3>
+        <p>The even route starts from the parity decomposition and the established odd stability result, but supplies its own calculation. It derives a coupled even radial system and an algebraic constraint, uses the constraint to remove spurious solutions, and explicitly records that no convenient even effective-potential picture is available. Boundary behavior is calculated directly, and the odd exclusion logic is extended to the constrained even system.</p>
+
+        <div class="equation conclusion" id="eq-even-stability">
+          canonical even perturbation
+          + coupled even radial system
+          + algebraic constraint removing spurious solutions
+          + calculated inner/outer behavior
+          + explicit extension of the odd boundary argument
+          <br>
+          ⇒ no admissible growing even mode,
+          despite the absence of a convenient even potential.
+          <span class="condition"><code>constrained_even_equations_extend_the_boundary_stability_argument</code>; journal pp. 1066–1069</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p><code>odd_sector_stability_does_not_supply_even_sector_stability</code> formally prevents using one parity sector as a proof of the other.</p>
+      </section>
+
+      <section id="static-scope">
+        <div class="section-head"><span class="section-number">05</span><h2>Static deformations and dynamical modes are separated before the first-order conclusion is assembled</h2></div>
+        <p class="lead">The zero-frequency branch calculates static solutions of the linearized equations, interprets them as deformations caused by external remote masses, and states explicitly that this static sector is separate from the dynamical stability test.</p>
+
+        <div class="equation conclusion" id="eq-static">
+          zero-frequency linearized solutions
+          + external-source interpretation
+          ⇒ static Schwarzschild deformations,
+          kept separate from growing-mode stability.
+          <span class="condition"><code>static_deformations_are_separate_from_the_dynamical_stability_test</code>; journal pp. 1067–1068</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>The final stability calculation then combines odd and even exclusion with the static interpretation. It records that exact radial solutions were avoided, a JWKB approximation was used for the odd master equation, and the analyzed mode family was asserted complete. Only under those premises does it conclude linear mode stability of the Schwarzschild metric and perturbation family. Nonlinear stability is explicitly not claimed.</p>
+
+        <div class="equation conclusion" id="eq-scope">
+          no admissible growing odd modes
+          + no admissible growing even modes
+          + static sector separated
+          + JWKB treatment
+          + asserted complete mode family
+          <br>
+          ⇒ first-order linear mode stability;
+          nonlinear stability is not supplied.
+          <span class="condition"><code>odd_and_even_mode_exclusion_supports_only_first_order_stability</code>; journal pp. 1063–1069</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p><code>absence_of_growing_linear_modes_does_not_prove_nonlinear_stability</code> makes the scope boundary formal. <code>static_result_retains_interpretive_status</code> and <code>complete_result_retains_approximate_and_interpretive_inputs</code> preserve both the static interpretation and controlled approximations through final assembly.</p>
+
+        <div class="equation conclusion" id="eq-complete">
+          linear problem + parity decomposition + odd master reduction
+          + odd stability + even stability + static interpretation
+          + scoped linear conclusion
+          ⇒ complete Regge–Wheeler 1957 result.
+          <span class="condition"><code>complete_regge_wheeler_1957_logic</code></span>
+          <span class="eqno">(8)</span>
+        </div>
+      </section>
+
+      <section id="grounding">
+        <div class="section-head"><span class="section-number">06</span><h2>Technical results and theory–world grounding are independent layers</h2></div>
+        <p class="lead">The paper-local grounding identifies the theory as vacuum general relativity and the represented world as an isolated spherical vacuum field. The complete technical result plus this two-part grounding yields a grounded complete result.</p>
+
+        <div class="equation conclusion" id="eq-grounding">
+          complete technical result
+          + vacuum-GR theory uses selected system
+          + selected system represents isolated spherical vacuum field
+          ⇒ grounded complete result.
+          <span class="condition"><code>complete_logic_and_grounding_establish_grounded_result</code></span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p>Neither side reconstructs the other. <code>technical_completion_does_not_supply_theory_world_grounding</code> and <code>theory_world_grounding_does_not_reconstruct_the_stability_route</code> establish both missing implications.</p>
+
+        <h3>Shared master-equation reduction</h3>
+        <p>The shared adapter selects the odd Regge–Wheeler mode and maps the background, parity, angular mode, canonical gauge, coupled system, master transformation, tortoise coordinate, effective potential, and master equation into the generic Schwarzschild reduction framework. Its scope explicitly says the homogeneous linear master equation does not itself supply stability. <code>regge_wheeler_source_inputs_make_shared_master_equation_route_applicable</code> applies the odd calculation to parity decomposition and the valid odd-master setup, projects the radial system through equation, and leaves boundary behavior paper-local. <code>regge_wheeler_source_inputs_realize_master_derivational_reduction</code> therefore reaches the typed reduction paradigm before an established odd-master or shared endpoint exists. <code>regge_wheeler_source_inputs_realize_source_master_derivational_reduction</code> additionally discharges <code>ReggeWheelerOddMasterDerivationObtains</code>, retaining the harmonic, canonical-gauge, odd-radial, master-variable, and potential provenance rather than assigning it to Zerilli's even route. The same raw route now earns <code>regge_wheeler_source_inputs_realize_structural_master_equation_explanation</code>: the coupled radial system, transformation, potential calculation, and homogeneous scope necessitate the selected scoped master-equation phenomenon. <code>regge_wheeler_source_derivation_makes_shared_master_equation_route_applicable</code> reconstructs that route from the typed odd source, and <code>regge_wheeler_source_inputs_realize_source_structural_master_equation_explanation</code> retains its paper-local provenance without consuming a completed reduction or later boundary stability. The completed-result compatibility view remains available through <code>regge_wheeler_master_result_realizes_shared_nonvacuous_reduction</code> and <code>regge_wheeler_master_reduction_realizes_derivational_reduction</code>. <code>regge_wheeler_setup_realizes_shared_selected_linear_mode_setup</code> bounds grounding to parity decomposition and the valid odd-master setup, without assuming any reduction output.</p>
+
+        <div class="equation conclusion" id="eq-shared-master">
+          established linear problem + parity decomposition + odd master reduction
+          ⇒ shared Schwarzschild master-equation reduction;
+          <br>
+          with vacuum-GR/world grounding,
+          every shared reduction claim transfers to theory and world.
+          <span class="condition"><code>regge_wheeler_routes_establish_grounded_shared_master_equation</code> and <code>grounded_regge_wheeler_master_equation_transfers_every_shared_claim</code></span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <h3>Shared scoped linear-mode stability</h3>
+        <p>The second adapter combines the small perturbation, odd/even mode families, growth criterion, inner/outer boundaries, calculated boundary behavior, separate odd/even exclusions, retained real-frequency modes, completeness assertion, linear conclusion, and nonlinear non-claim. Its established result is exact selected semantics plus this direct output; the implication-shaped route is reconstructed afterward. <code>regge_wheeler_inputs_realize_selected_linear_mode_stability_setup</code> separately fixes the exact pre-output perturbation and wormhole-boundary setup used for grounding.</p>
+
+        <div class="logic-note"><h3>The boundary calculation explains a narrower phenomenon</h3><p><code>regge_wheeler_mode_exclusion_inputs_make_shared_route_applicable</code> uses only the exact setup and the odd/even boundary calculations to realize the shared growing-mode exclusion route. <code>regge_wheeler_boundary_route_realizes_structural_growing_mode_exclusion</code> then makes the journal pp. 1068–1069 wormhole/outer-boundary incompatibility a typed structural explanation of the selected odd/even growing-mode exclusions.</p><p>The source-sensitive refinement keeps the derivation itself. <code>reggeWheelerGrowingModeExclusionDerivationObtains</code> realizes <code>wormholeMismatchAndEvenBoundaryExtension</code> from the paper-local odd result, even result, and selected scope setup. <code>wormhole_boundary_inputs_realize_source_structural_growing_mode_exclusion</code> constructs the narrow boundary route before invoking the generic source theorem. It consumes neither the shared stability endpoint nor the ordinary explanation. Completeness, decay, nonlinear stability, and modern global stability are not consequences of this projection.</p></div>
+
+        <div class="equation conclusion" id="eq-shared-stability">
+          linear/parity setup + odd/even boundary calculation
+          + separate mode exclusions + completeness and scope
+          ⇒ shared scoped Schwarzschild linear-mode stability;
+          <br>
+          grounding transfers every shared stability claim to theory and world.
+          <span class="condition"><code>regge_wheeler_routes_establish_grounded_shared_linear_mode_stability</code> and <code>grounded_regge_wheeler_linear_mode_stability_transfers_every_shared_claim</code></span>
+          <span class="eqno">(11)</span>
+        </div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Terms linked throughout the article resolve to these paper-local definitions and results.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-linear" data-concept-definition><h3>First-order mode problem</h3><p>The Schwarzschild vacuum, small perturbation, first-order truncation, linearized field equation, and separated frequencies.</p><span class="source-anchor"><code>EstablishedLinearProblem</code></span></article>
+          <article class="concept-entry" id="concept-parity" data-concept-definition><h3>Parity decomposition</h3><p>The tensor-harmonic split into conserved odd and even sectors with canonical gauge representatives.</p><span class="source-anchor"><code>EstablishedParityDecomposition</code></span></article>
+          <article class="concept-entry" id="concept-master" data-concept-definition><h3>Odd master reduction</h3><p>The coupled odd radial system reduced through a master variable and tortoise coordinate to one effective-potential equation, retaining the printed Q transformation, tortoise equation, effective wave number, and Schwarzschild metric factors.</p><span class="source-anchor"><code>EstablishedOddMasterReduction</code> · <code>PrintedOddMasterEquationsTwentyThreeThroughTwentySixB</code></span></article>
+          <article class="concept-entry" id="concept-odd" data-concept-definition><h3>Odd-mode stability</h3><p>The controlled exclusion of imaginary-frequency odd modes by incompatible inner and outer behavior, retaining real oscillations.</p><span class="source-anchor"><code>EstablishedOddModeStability</code></span></article>
+          <article class="concept-entry" id="concept-even" data-concept-definition><h3>Even-mode stability</h3><p>The constrained even radial analysis that removes spurious solutions and extends the boundary exclusion without a convenient potential.</p><span class="source-anchor"><code>EstablishedEvenModeStability</code></span></article>
+          <article class="concept-entry" id="concept-static" data-concept-definition><h3>Static-sector interpretation</h3><p>Zero-frequency deformations interpreted as effects of external remote masses and separated from dynamical instability.</p><span class="source-anchor"><code>EstablishedStaticSectorInterpretation</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Scoped linear stability</h3><p>The JWKB- and completeness-dependent first-order conclusion with nonlinear stability explicitly not claimed.</p><span class="source-anchor"><code>EstablishedScopedStabilityConclusion</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory–world grounding</h3><p>Identification of the exact selected linear problem, parity decomposition, wormhole boundary setup, and scope setup with vacuum general relativity and an isolated spherical vacuum field, without using mode-exclusion or stability outputs.</p><span class="source-anchor"><code>regge_wheeler_inputs_realize_selected_linear_mode_stability_setup</code></span></article>
+          <article class="concept-entry" id="concept-shared-master" data-concept-definition><h3>Shared master-equation semantics</h3><p>The reusable odd Schwarzschild master-reduction pattern, including the explicit absence of a stability conclusion.</p><span class="source-anchor"><code>selectedSchwarzschildMasterEquationModel</code></span></article>
+          <article class="concept-entry" id="concept-shared-stability" data-concept-definition><h3>Shared linear-stability semantics</h3><p>The reusable boundary-exclusion theorem covering odd/even mode families, linear completeness scope, and nonlinear non-claim.</p><span class="source-anchor"><code>selectedSchwarzschildLinearModeStabilityModel</code></span></article>
+          <article class="concept-entry" id="concept-structural-growing-mode" data-concept-definition><h3>Structural growing-mode exclusion</h3><p>The exact wormhole and outer-boundary calculation necessitating the selected odd/even growing-mode absence, independently of completeness or a terminal stability conclusion.</p><span class="source-anchor"><code>regge_wheeler_boundary_route_realizes_structural_growing_mode_exclusion</code></span></article>
+          <article class="concept-entry" id="concept-complete" data-concept-definition><h3>Complete result</h3><p>The conjunction of all seven technical and scoped outputs.</p><span class="source-anchor"><code>CompleteResult</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, blocked shortcuts, and provenance</h2></div>
+        <p>The source map declares eight routes, twenty-three claims, and twenty-three sourced steps. Coverage gives every atom paper-local semantics, certifies all routes, and proves exhaustive realization.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Principal output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Linear problem</td><td>—</td><td>First-order vacuum normal-mode problem</td><td><span class="status approximation">controlled truncation</span></td></tr>
+          <tr><td>Parity decomposition</td><td>Linear problem</td><td>Canonical odd/even sectors</td><td><span class="status paper-derivation">harmonics and gauge</span></td></tr>
+          <tr><td>Odd master reduction</td><td>Parity</td><td>Single effective-potential equation</td><td><span class="status paper-derivation">radial reduction</span></td></tr>
+          <tr><td>Odd-mode stability</td><td>Odd master</td><td>No admissible growing odd mode</td><td><span class="status approximation">controlled boundary exclusion</span></td></tr>
+          <tr><td>Even-mode stability</td><td>Parity; odd stability</td><td>No admissible growing even mode</td><td><span class="status paper-derivation">constrained extension</span></td></tr>
+          <tr><td>Static interpretation</td><td>Parity</td><td>External-source deformations separated</td><td><span class="status interpretation">interpretive inference</span></td></tr>
+          <tr><td>Scoped conclusion</td><td>Odd; even; static</td><td>First-order linear mode stability</td><td><span class="status approximation">JWKB + asserted completeness</span></td></tr>
+          <tr><td>Complete assessment</td><td>All seven routes</td><td>Complete conjunction</td><td><span class="status deduction">logical synthesis</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Linear problem · <code>linear_problem_route_is_semantically_realized</code></summary><div>Certifies background, smallness, first-order truncation, linearized equation, and separated frequencies.</div></details>
+        <details><summary>Parity · <code>parity_decomposition_route_is_semantically_realized</code></summary><div>Certifies harmonics, both parity classes, conservation, gauge freedom, and canonical reductions.</div></details>
+        <details><summary>Odd master · <code>odd_master_reduction_route_is_semantically_realized</code></summary><div>Certifies radial system, master variable, tortoise coordinate, potential, master equation, the printed equations (23)-(25) and (26b), and boundaries.</div></details>
+        <details><summary>Odd stability · <code>odd_mode_stability_route_is_semantically_realized</code></summary><div>Certifies growth criterion, selected boundaries, mismatch, odd exclusion, and real oscillatory modes.</div></details>
+        <details><summary>Even stability · <code>even_mode_stability_route_is_semantically_realized</code></summary><div>Certifies even radial system, algebraic constraint, spurious-solution removal, missing convenient potential, boundary extension, and exclusion.</div></details>
+        <details><summary>Static sector · <code>static_interpretation_route_is_semantically_realized</code></summary><div>Certifies static solutions, external-source interpretation, and separation from dynamics.</div></details>
+        <details><summary>Linear scope · <code>scoped_conclusion_route_is_semantically_realized</code></summary><div>Certifies JWKB use, avoided exact solution, asserted completeness, linear conclusion, and nonlinear non-claim.</div></details>
+        <details><summary>Complete assessment · <code>complete_assessment_route_is_semantically_realized</code></summary><div>Consumes all seven route certificates and certifies the complete result.</div></details>
+
+        <h3>All twenty-three source-mapped claims</h3>
+        <table><thead><tr><th>Claim group</th><th>Primary anchor</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Linear setup, calculation, result</td><td>Journal pp. 1063–1064</td><td>Controlled approximation + derivation</td></tr>
+          <tr><td>Parity setup, calculation, result</td><td>Journal pp. 1064–1066</td><td>Paper calculation</td></tr>
+          <tr><td>Odd-master setup, calculation, printed formula, result</td><td>Journal pp. 1066–1068, equations (23)-(25) and (26b)</td><td>Paper reduction</td></tr>
+          <tr><td>Odd-stability setup, calculation, result</td><td>Journal pp. 1068–1069</td><td>Controlled approximation + derivation</td></tr>
+          <tr><td>Even-stability setup, calculation, result</td><td>Journal pp. 1066, 1069</td><td>Constrained calculation</td></tr>
+          <tr><td>Static setup, calculation, result</td><td>Journal pp. 1067–1068</td><td>Interpretive inference</td></tr>
+          <tr><td>Scope setup, calculation, result; complete result</td><td>Journal pp. 1063–1069</td><td>Controlled scope + assembly</td></tr>
+        </tbody></table>
+
+        <h3>Eight formally blocked shortcuts</h3>
+        <p>The finite witnesses retain the Schwarzschild mass and exterior radius, perturbation and equation residuals, odd/even harmonic and growing-mode counts, inner/outer boundary weights, static interpretation, and conclusion residual. Thus the false-setup chain, the small-perturbation/field-equation distinction, parity separation, and linear/nonlinear boundary remain meaningful after identifiers are renamed. The two grounding witnesses reuse the shared linear-mode-stability countermodels.</p>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Seven vacuously true calculation contracts with absent predecessor setup</td><td>Odd master reduction or scoped linear stability</td><td><code>vacuous_regge_wheeler_calculations_do_not_establish_linear_mode_stability</code></td></tr>
+          <tr><td>Selected small perturbation</td><td>Calculated linearized field equation</td><td><code>selecting_a_small_perturbation_does_not_derive_its_field_equation</code></td></tr>
+          <tr><td>Odd master equation</td><td>Boundary mismatch and growing-mode exclusion</td><td><code>a_master_equation_does_not_by_itself_exclude_growing_modes</code></td></tr>
+          <tr><td>Exterior, lapse, tortoise, and nonzero Q reconstruction</td><td>Printed effective-wave-number relation</td><td><code>named_odd_master_equation_does_not_supply_printed_equations_twenty_three_through_twenty_six_b</code></td></tr>
+          <tr><td>Odd-sector stability</td><td>Even-sector stability</td><td><code>odd_sector_stability_does_not_supply_even_sector_stability</code></td></tr>
+          <tr><td>No growing linear modes</td><td>Nonlinear stability</td><td><code>absence_of_growing_linear_modes_does_not_prove_nonlinear_stability</code></td></tr>
+          <tr><td>Complete technical routes</td><td>Theory/world grounding</td><td><code>technical_completion_does_not_supply_theory_world_grounding</code></td></tr>
+          <tr><td>Theory/world grounding</td><td>Recovered technical stability route</td><td><code>theory_world_grounding_does_not_reconstruct_the_stability_route</code></td></tr>
+        </tbody></table>
+
+        <h3>Inherited-status audits</h3>
+        <p><code>odd_stability_retains_controlled_approximation</code> preserves the boundary-analysis status. <code>static_result_retains_interpretive_status</code> preserves the external-source interpretation. <code>complete_result_retains_approximate_and_interpretive_inputs</code> shows that both reach the complete result.</p>
+
+        <h3>Shared-framework audit</h3>
+        <p><code>schwarzschild_master_equation_model_retains_paper_semantics</code> and <code>schwarzschild_linear_mode_stability_model_retains_paper_semantics</code> identify the exact two models. The source master adapter applies <code>OddMasterCalculation</code> directly; its compatibility adapter consumes <code>EstablishedOddMasterReduction</code>. The stability adapter consumes only <code>EstablishedScopedStabilityConclusion</code>. Both established shared results remain output-led. The stability grounding bridge uses <code>regge_wheeler_inputs_realize_selected_linear_mode_stability_setup</code>, built from the linear problem, parity result, wormhole boundary setup, and scope setup, rather than any exclusion or stability output. Grounding is independently supplied by vacuum GR and the isolated spherical vacuum field, after which every shared claim transfers to theory and world.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source structure. <code>printed_odd_master_equations_are_retained_from_exact_calculation_inputs</code>, <code>downstream_setups_are_local_to_their_routes</code>, and <code>dependent_routes_consume_certified_predecessor_outputs</code> enforce the formula edge and predecessor graph. <code>every_source_claim_has_semantics</code> covers all twenty-three claims, and <code>route_semantic_realization_is_exhaustive</code> covers all eight routes. Differential values, boundary calculations, JWKB analysis, and completeness remain explicit theorem parameters.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>T. Regge and J. A. Wheeler, <em>Stability of a Schwarzschild Singularity</em>, <em>Physical Review</em> 108 (1957), 1063–1069.</p>
+      </section>
+      <section id="original-source-valued-physics" class="appendix-section">
+        <div class="section-head"><span class="section-number">S</span><h2>Original source-valued Schwarzschild and wormhole physics</h2></div>
+        <p>The inhabited exterior has <code>M=1</code>, <code>r=3</code>, <code>l=2</code>, lapse <code>1/3</code>, physical tortoise derivative <code>dr*/dr=3</code>, and odd potential <code>V=4/27</code>. Frequency <code>omega=1</code> gives <code>k_eff^2=23/27</code>. A correct Schwarzschild lapse does not independently establish the tortoise coordinate or the gravitational curvature contribution.</p>
+        <p>The original imaginary-frequency solution decays both at infinity and at the Schwarzschild radius; instability is excluded because that solution cannot be smoothly joined through the other wormhole region. Ingoing and outgoing wave strengths are not constrained to agree, but equality remains allowed. The paper does not claim a divergent inner solution.</p>
+        <p>Three first-order even equations require independent algebraic constraint <code>(28)</code>. Equation <code>(29)</code> transports the constraint but does not independently establish its vanishing boundary value. The even argument removes spurious solutions without constructing a later Zerilli potential. Static odd and even sources occur in both asymptotic regions, and a nonzero nonlinear residual prevents promotion of first-order stability to nonlinear stability. These distinctions are independently inhabited by <strong>twenty-six Regge-Wheeler physical boundaries</strong>.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorem ledger (31 original entries; source-sensitive and output-led adapters documented above)</h3>
+            <p class="identifier-run"><code>first_order_vacuum_equations_define_the_mode_problem</code><span aria-hidden="true"> · </span><code>tensor_harmonics_and_gauge_split_odd_and_even_modes</code><span aria-hidden="true"> · </span><code>odd_master_calculation_retains_printed_equations_twenty_three_through_twenty_six_b</code><span aria-hidden="true"> · </span><code>odd_radial_equations_reduce_to_a_single_effective_potential_equation</code><span aria-hidden="true"> · </span><code>incompatible_inner_and_outer_behavior_excludes_growing_odd_modes</code><span aria-hidden="true"> · </span><code>constrained_even_equations_extend_the_boundary_stability_argument</code><span aria-hidden="true"> · </span><code>static_deformations_are_separate_from_the_dynamical_stability_test</code><span aria-hidden="true"> · </span><code>odd_and_even_mode_exclusion_supports_only_first_order_stability</code><span aria-hidden="true"> · </span><code>complete_regge_wheeler_1957_logic</code><span aria-hidden="true"> · </span><code>complete_logic_and_grounding_establish_grounded_result</code><span aria-hidden="true"> · </span><code>selecting_a_small_perturbation_does_not_derive_its_field_equation</code><span aria-hidden="true"> · </span><code>a_master_equation_does_not_by_itself_exclude_growing_modes</code><span aria-hidden="true"> · </span><code>named_odd_master_equation_does_not_supply_printed_equations_twenty_three_through_twenty_six_b</code><span aria-hidden="true"> · </span><code>odd_sector_stability_does_not_supply_even_sector_stability</code><span aria-hidden="true"> · </span><code>absence_of_growing_linear_modes_does_not_prove_nonlinear_stability</code><span aria-hidden="true"> · </span><code>technical_completion_does_not_supply_theory_world_grounding</code><span aria-hidden="true"> · </span><code>theory_world_grounding_does_not_reconstruct_the_stability_route</code><span aria-hidden="true"> · </span><code>schwarzschild_master_equation_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>regge_wheeler_routes_make_shared_master_equation_route_applicable</code><span aria-hidden="true"> · </span><code>regge_wheeler_routes_establish_shared_schwarzschild_master_equation</code><span aria-hidden="true"> · </span><code>regge_wheeler_routes_exhibit_nonvacuous_shared_master_equation_reduction</code><span aria-hidden="true"> · </span><code>master_equation_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>regge_wheeler_routes_establish_grounded_shared_master_equation</code><span aria-hidden="true"> · </span><code>grounded_regge_wheeler_master_equation_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>schwarzschild_linear_mode_stability_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>regge_wheeler_routes_make_shared_linear_mode_stability_route_applicable</code><span aria-hidden="true"> · </span><code>regge_wheeler_routes_establish_shared_linear_mode_stability</code><span aria-hidden="true"> · </span><code>regge_wheeler_routes_exhibit_nonvacuous_shared_linear_mode_stability</code><span aria-hidden="true"> · </span><code>linear_mode_stability_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>regge_wheeler_routes_establish_grounded_shared_linear_mode_stability</code><span aria-hidden="true"> · </span><code>grounded_regge_wheeler_linear_mode_stability_transfers_every_shared_claim</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (11)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>linear_problem_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>parity_decomposition_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>odd_master_reduction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>odd_mode_stability_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>even_mode_stability_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>static_interpretation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>scoped_conclusion_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (13)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>setup_contracts_are_premise_free</code><span aria-hidden="true"> · </span><code>calculation_contracts_are_premise_free</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>printed_odd_master_equations_are_retained_from_exact_calculation_inputs</code><span aria-hidden="true"> · </span><code>downstream_setups_are_local_to_their_routes</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>odd_stability_retains_controlled_approximation</code><span aria-hidden="true"> · </span><code>static_result_retains_interpretive_status</code><span aria-hidden="true"> · </span><code>complete_result_retains_approximate_and_interpretive_inputs</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (23)</h3>
+            <p class="identifier-run"><code>linearSetup</code><span aria-hidden="true"> · </span><code>linearCalculation</code><span aria-hidden="true"> · </span><code>establishedLinearProblem</code><span aria-hidden="true"> · </span><code>paritySetup</code><span aria-hidden="true"> · </span><code>parityCalculation</code><span aria-hidden="true"> · </span><code>establishedParityDecomposition</code><span aria-hidden="true"> · </span><code>oddMasterSetup</code><span aria-hidden="true"> · </span><code>oddMasterCalculation</code><span aria-hidden="true"> · </span><code>printedOddMasterEquationsTwentyThreeThroughTwentySixB</code><span aria-hidden="true"> · </span><code>establishedOddMaster</code><span aria-hidden="true"> · </span><code>oddStabilitySetup</code><span aria-hidden="true"> · </span><code>oddStabilityCalculation</code><span aria-hidden="true"> · </span><code>establishedOddStability</code><span aria-hidden="true"> · </span><code>evenStabilitySetup</code><span aria-hidden="true"> · </span><code>evenStabilityCalculation</code><span aria-hidden="true"> · </span><code>establishedEvenStability</code><span aria-hidden="true"> · </span><code>staticSetup</code><span aria-hidden="true"> · </span><code>staticCalculation</code><span aria-hidden="true"> · </span><code>establishedStaticInterpretation</code><span aria-hidden="true"> · </span><code>scopeSetup</code><span aria-hidden="true"> · </span><code>scopeCalculation</code><span aria-hidden="true"> · </span><code>establishedScope</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (23)</h3>
+            <p class="identifier-run"><code>linearSetup</code><span aria-hidden="true"> · </span><code>linearCalculation</code><span aria-hidden="true"> · </span><code>linearResult</code><span aria-hidden="true"> · </span><code>paritySetup</code><span aria-hidden="true"> · </span><code>parityCalculation</code><span aria-hidden="true"> · </span><code>parityResult</code><span aria-hidden="true"> · </span><code>oddMasterSetup</code><span aria-hidden="true"> · </span><code>oddMasterCalculation</code><span aria-hidden="true"> · </span><code>oddMasterFormula</code><span aria-hidden="true"> · </span><code>oddMasterResult</code><span aria-hidden="true"> · </span><code>oddStabilitySetup</code><span aria-hidden="true"> · </span><code>oddStabilityCalculation</code><span aria-hidden="true"> · </span><code>oddStabilityResult</code><span aria-hidden="true"> · </span><code>evenStabilitySetup</code><span aria-hidden="true"> · </span><code>evenStabilityCalculation</code><span aria-hidden="true"> · </span><code>evenStabilityResult</code><span aria-hidden="true"> · </span><code>staticSetup</code><span aria-hidden="true"> · </span><code>staticCalculation</code><span aria-hidden="true"> · </span><code>staticResult</code><span aria-hidden="true"> · </span><code>scopeSetup</code><span aria-hidden="true"> · </span><code>scopeCalculation</code><span aria-hidden="true"> · </span><code>scopeResult</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (23)</h3>
+            <p class="identifier-run"><code>stateLinearSetup</code><span aria-hidden="true"> · </span><code>deriveLinearProblem</code><span aria-hidden="true"> · </span><code>establishLinearProblem</code><span aria-hidden="true"> · </span><code>stateParitySetup</code><span aria-hidden="true"> · </span><code>calculateParityDecomposition</code><span aria-hidden="true"> · </span><code>establishParityDecomposition</code><span aria-hidden="true"> · </span><code>stateOddMasterSetup</code><span aria-hidden="true"> · </span><code>calculateOddMasterEquation</code><span aria-hidden="true"> · </span><code>retainPrintedOddMasterEquations</code><span aria-hidden="true"> · </span><code>establishOddMasterReduction</code><span aria-hidden="true"> · </span><code>stateOddStabilitySetup</code><span aria-hidden="true"> · </span><code>calculateOddBoundaryExclusion</code><span aria-hidden="true"> · </span><code>establishOddStability</code><span aria-hidden="true"> · </span><code>stateEvenStabilitySetup</code><span aria-hidden="true"> · </span><code>calculateEvenBoundaryExclusion</code><span aria-hidden="true"> · </span><code>establishEvenStability</code><span aria-hidden="true"> · </span><code>stateStaticSetup</code><span aria-hidden="true"> · </span><code>interpretStaticSector</code><span aria-hidden="true"> · </span><code>establishStaticInterpretation</code><span aria-hidden="true"> · </span><code>stateScopeSetup</code><span aria-hidden="true"> · </span><code>assessFirstOrderScope</code><span aria-hidden="true"> · </span><code>establishScope</code><span aria-hidden="true"> · </span><code>combineCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (8)</h3>
+            <p class="identifier-run"><code>linearProblem</code><span aria-hidden="true"> · </span><code>parityDecomposition</code><span aria-hidden="true"> · </span><code>oddMasterReduction</code><span aria-hidden="true"> · </span><code>oddModeStability</code><span aria-hidden="true"> · </span><code>evenModeStability</code><span aria-hidden="true"> · </span><code>staticInterpretation</code><span aria-hidden="true"> · </span><code>scopedConclusion</code><span aria-hidden="true"> · </span><code>completeAssessment</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (8)</h3>
+            <p class="identifier-run"><code>firstOrderVacuumProblem</code><span aria-hidden="true"> · </span><code>tensorHarmonicGaugeReduction</code><span aria-hidden="true"> · </span><code>oddEffectivePotentialReduction</code><span aria-hidden="true"> · </span><code>wormholeBoundaryExclusion</code><span aria-hidden="true"> · </span><code>constrainedEvenBoundaryExtension</code><span aria-hidden="true"> · </span><code>externalSourceInterpretation</code><span aria-hidden="true"> · </span><code>qualifiedLinearStability</code><span aria-hidden="true"> · </span><code>scopedSynthesis</code></p>
+          </div>
+        </div>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (77)</h3><p class="identifier-run"><code>original_schwarzschild_exterior_realizes_the_tortoise_potential_and_odd_wave_equation</code>, <code>original_wormhole_has_double_ended_decay_but_no_smooth_growing_mode</code>, <code>original_even_constraint_static_sources_and_first_order_scope_are_inhabited</code>, <code>first_order_vacuum_equations_define_the_mode_problem</code>, <code>tensor_harmonics_and_gauge_split_odd_and_even_modes</code>, <code>odd_master_calculation_retains_printed_equations_twenty_three_through_twenty_six_b</code>, <code>odd_radial_equations_reduce_to_a_single_effective_potential_equation</code>, <code>odd_master_route_retains_original_exterior_tortoise_and_potential_values</code>, <code>incompatible_inner_and_outer_behavior_excludes_growing_odd_modes</code>, <code>odd_stability_route_retains_double_decay_and_failed_wormhole_continuation</code>, <code>constrained_even_equations_extend_the_boundary_stability_argument</code>, <code>even_stability_route_retains_constraint_without_later_even_potential</code>, <code>static_deformations_are_separate_from_the_dynamical_stability_test</code>, <code>static_route_retains_odd_even_sources_from_both_wormhole_regions</code>, <code>odd_and_even_mode_exclusion_supports_only_first_order_stability</code>, <code>scoped_stability_route_keeps_nonzero_nonlinear_residual_unproved</code>, <code>complete_regge_wheeler_1957_logic</code>, <code>complete_logic_and_grounding_establish_grounded_result</code>, <code>vacuous_regge_wheeler_calculations_do_not_establish_linear_mode_stability</code>, <code>selecting_a_small_perturbation_does_not_derive_its_field_equation</code>, <code>named_odd_master_equation_does_not_supply_printed_equations_twenty_three_through_twenty_six_b</code>, <code>a_master_equation_does_not_by_itself_exclude_growing_modes</code>, <code>regge_wheeler_realizes_shared_master_stability_boundary</code>, <code>odd_sector_stability_does_not_supply_even_sector_stability</code>, <code>absence_of_growing_linear_modes_does_not_prove_nonlinear_stability</code>, <code>regge_wheeler_realizes_shared_linear_stability_scope_boundary</code>, <code>schwarzschild_lapse_does_not_supply_the_printed_tortoise_derivative</code>, <code>the_correct_tortoise_coordinate_does_not_define_the_odd_master_variable</code>, <code>the_angular_barrier_does_not_include_the_gravitational_curvature_term</code>, <code>a_positive_schwarzschild_potential_does_not_fix_the_frequency_equation</code>, <code>independent_wave_amplitudes_do_not_supply_two_asymptotic_regions</code>, <code>a_two_ended_wormhole_does_not_require_equal_ingoing_and_outgoing_waves</code>, <code>the_wormhole_boundary_argument_does_not_require_unequal_wave_amplitudes</code>, <code>decay_at_both_ends_does_not_supply_a_failed_wormhole_continuation</code>, <code>imaginary_frequency_growth_does_not_supply_the_throat_matching_argument</code>, <code>the_original_failed_continuation_retains_decay_at_the_inner_boundary</code>, <code>a_throat_mismatch_does_not_identify_an_imaginary_growing_frequency</code>, <code>three_first_order_even_equations_do_not_supply_constraint_twenty_eight</code>, <code>constraint_first_integral_transport_does_not_set_the_constraint_to_zero</code>, <code>odd_wormhole_mode_exclusion_does_not_supply_the_even_constraint</code>, <code>the_original_even_constraint_does_not_construct_a_later_zerilli_potential</code>, <code>absence_of_an_even_potential_does_not_remove_the_even_mode_sector</code>, <code>a_nonzero_frequency_even_constraint_does_not_apply_to_the_static_frequency</code>, <code>a_static_source_on_one_side_does_not_supply_sources_on_both_wormhole_sides</code>, <code>static_even_sources_do_not_supply_the_separate_static_odd_solution</code>, <code>first_order_two_parity_stability_does_not_cancel_the_nonlinear_residual</code>, <code>technical_completion_does_not_supply_theory_world_grounding</code>, <code>theory_world_grounding_does_not_reconstruct_the_stability_route</code>, <code>schwarzschild_master_equation_model_retains_paper_semantics</code>, <code>regge_wheeler_setup_realizes_shared_selected_linear_mode_setup</code>, <code>regge_wheeler_source_inputs_make_shared_master_equation_route_applicable</code>, <code>regge_wheeler_source_inputs_realize_structural_master_equation_explanation</code>, <code>regge_wheeler_source_derivation_makes_shared_master_equation_route_applicable</code>, <code>regge_wheeler_source_inputs_realize_source_structural_master_equation_explanation</code>, <code>regge_wheeler_source_inputs_realize_master_derivational_reduction</code>, <code>regge_wheeler_source_inputs_realize_source_master_derivational_reduction</code>, <code>regge_wheeler_master_result_realizes_shared_nonvacuous_reduction</code>, <code>regge_wheeler_routes_make_shared_master_equation_route_applicable</code>, <code>regge_wheeler_routes_establish_shared_schwarzschild_master_equation</code>, <code>regge_wheeler_master_reduction_realizes_derivational_reduction</code>, <code>regge_wheeler_routes_exhibit_nonvacuous_shared_master_equation_reduction</code>, <code>master_equation_model_inputs_establish_theory_model_grounding</code>, <code>regge_wheeler_routes_establish_grounded_shared_master_equation</code>, <code>grounded_regge_wheeler_master_equation_transfers_every_shared_claim</code>, <code>schwarzschild_linear_mode_stability_model_retains_paper_semantics</code>, <code>regge_wheeler_inputs_realize_selected_linear_mode_stability_setup</code>, <code>regge_wheeler_mode_exclusion_inputs_make_shared_route_applicable</code>, <code>regge_wheeler_boundary_route_realizes_structural_growing_mode_exclusion</code>, <code>wormhole_boundary_inputs_realize_source_structural_growing_mode_exclusion</code>, <code>regge_wheeler_routes_make_shared_linear_mode_stability_route_applicable</code>, <code>regge_wheeler_routes_establish_shared_linear_mode_stability</code>, <code>regge_wheeler_routes_exhibit_nonvacuous_shared_linear_mode_stability</code>, <code>regge_wheeler_master_boundary_route_realizes_composed_scoped_stability</code>, <code>original_master_and_wormhole_boundary_realize_source_sensitive_scoped_stability</code>, <code>linear_mode_stability_model_inputs_establish_theory_model_grounding</code>, <code>regge_wheeler_routes_establish_grounded_shared_linear_mode_stability</code>, <code>grounded_regge_wheeler_linear_mode_stability_transfers_every_shared_claim</code></p></div>
+      </section>
+    </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="linearProblem">
+        <h3 data-route-field="identifier"><code>linearProblem</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>firstOrderVacuumProblem</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateLinearSetup</code>, <code>deriveLinearProblem</code>, <code>establishLinearProblem</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>linearResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="parityDecomposition">
+        <h3 data-route-field="identifier"><code>parityDecomposition</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>tensorHarmonicGaugeReduction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>linearProblem</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateParitySetup</code>, <code>calculateParityDecomposition</code>, <code>establishParityDecomposition</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>parityResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="oddMasterReduction">
+        <h3 data-route-field="identifier"><code>oddMasterReduction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>oddEffectivePotentialReduction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>parityDecomposition</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateOddMasterSetup</code>, <code>calculateOddMasterEquation</code>, <code>retainPrintedOddMasterEquations</code>, <code>establishOddMasterReduction</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>oddMasterResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="oddModeStability">
+        <h3 data-route-field="identifier"><code>oddModeStability</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>wormholeBoundaryExclusion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>oddMasterReduction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateOddStabilitySetup</code>, <code>calculateOddBoundaryExclusion</code>, <code>establishOddStability</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>oddStabilityResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="evenModeStability">
+        <h3 data-route-field="identifier"><code>evenModeStability</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>constrainedEvenBoundaryExtension</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>parityDecomposition</code>, <code>oddModeStability</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateEvenStabilitySetup</code>, <code>calculateEvenBoundaryExclusion</code>, <code>establishEvenStability</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>evenStabilityResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="staticInterpretation">
+        <h3 data-route-field="identifier"><code>staticInterpretation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>externalSourceInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>parityDecomposition</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateStaticSetup</code>, <code>interpretStaticSector</code>, <code>establishStaticInterpretation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>staticResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scopedConclusion">
+        <h3 data-route-field="identifier"><code>scopedConclusion</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedLinearStability</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>oddModeStability</code>, <code>evenModeStability</code>, <code>staticInterpretation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScopeSetup</code>, <code>assessFirstOrderScope</code>, <code>establishScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeAssessment">
+        <h3 data-route-field="identifier"><code>completeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>scopedSynthesis</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>linearProblem</code>, <code>parityDecomposition</code>, <code>oddMasterReduction</code>, <code>oddModeStability</code>, <code>evenModeStability</code>, <code>staticInterpretation</code>, <code>scopedConclusion</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>combineCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving eight routes, twenty-three claims, controlled linearization, parity and gauge reduction, the printed odd master equations, distinct odd/even boundary arguments, static external-source interpretation, JWKB and completeness scope, nonlinear non-claim, independent grounding, two shared-framework realizations, eight countermodels, and three audits.<div class="footer-files"><a href="../../PhysicsLogic/Papers/ReggeWheeler1957.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/ReggeWheeler1957/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/ReggeWheeler1957/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-linear","label":"Setup: first-order problem","terms":["First-order mode problem","first-order Schwarzschild problem","linearized vacuum equation","small perturbation family","first-order truncation"]},
+      {"target":"concept-parity","label":"Method: parity decomposition","terms":["Parity decomposition","tensor harmonics","canonical odd-parity sector","canonical even-parity sector","gauge reduction"]},
+      {"target":"concept-master","label":"Result: odd master equation","terms":["Odd master reduction","odd master equation","master variable","tortoise coordinate","effective potential","PrintedOddMasterEquationsTwentyThreeThroughTwentySixB"]},
+      {"target":"concept-odd","label":"Result: odd stability","terms":["Odd-mode stability","odd boundary exclusion","growing odd modes","outer decay","inner regularity"]},
+      {"target":"concept-even","label":"Result: even stability","terms":["Even-mode stability","even boundary exclusion","algebraic constraint","spurious solutions","convenient even potential"]},
+      {"target":"concept-static","label":"Interpretation: static sector","terms":["Static-sector interpretation","static sector","zero-frequency branch","external-source deformations"]},
+      {"target":"concept-scope","label":"Scope: linear stability","terms":["Scoped linear stability","first-order linear mode stability","JWKB approximation","complete mode family","nonlinear stability"]},
+      {"target":"concept-grounding","label":"Framework: theory/world grounding","terms":["Theory–world grounding","vacuum general relativity","isolated spherical vacuum field","grounded complete result"]},
+      {"target":"concept-shared-master","label":"Framework: shared master reduction","terms":["Shared master-equation semantics","shared Schwarzschild master-equation reduction","master-equation adapter"]},
+      {"target":"concept-shared-stability","label":"Framework: shared stability","terms":["Shared linear-stability semantics","shared scoped Schwarzschild linear-mode stability","linear-mode stability adapter"]},
+      {"target":"concept-complete","label":"Conclusion: complete result","terms":["Complete result","complete Regge–Wheeler 1957 result","complete assessment"]},
+      {"target":"eq-linear","label":"Equation 1: linear problem","terms":["normal-mode problem","Schwarzschild vacuum background"]},
+      {"target":"eq-parity","label":"Equation 2: odd/even split","terms":["angular momentum and parity","canonical representatives"]},
+      {"target":"eq-printed-master","label":"Equation 3a: printed odd master equations","terms":["Q transformation","effective wave number","Schwarzschild metric factors","tortoise radial derivative"]},
+      {"target":"eq-master","label":"Equation 3b: master reduction","terms":["coupled odd radial equations","Schrödinger-type master equation"]},
+      {"target":"eq-odd-stability","label":"Equation 4: odd exclusion","terms":["imaginary frequency represents growth","wormhole matching"]},
+      {"target":"eq-even-stability","label":"Equation 5: even exclusion","terms":["constrained even radial system","boundary behavior"]},
+      {"target":"eq-static","label":"Equation 6: static interpretation","terms":["remote masses","dynamical instability"]},
+      {"target":"eq-scope","label":"Equation 7: linear scope","terms":["exact radial solutions were avoided","asserted complete mode family"]},
+      {"target":"eq-complete","label":"Equation 8: synthesis","terms":["seven technical and scoped outputs"]},
+      {"target":"eq-grounding","label":"Equation 9: grounding","terms":["theory uses selected system","system represents"]},
+      {"target":"eq-shared-master","label":"Equation 10: shared master","terms":["stability conclusion not supplied"]},
+      {"target":"eq-shared-stability","label":"Equation 11: shared stability","terms":["separate mode exclusions","completeness and scope"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Casimir's 1945 analysis of microscopic reversibility.">
+  <title>On Onsager’s Principle of Microscopic Reversibility — The Logical Anatomy of Casimir 1945</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 031</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Nonequilibrium thermodynamics</p>
+      <h1>On Onsager’s Principle of Microscopic Reversibility</h1>
+      <p class="subtitle">
+        The logical anatomy of equilibrium fluctuation statistics, time-reversal
+        parity, the independent regression hypothesis, magnetic-field reciprocity,
+        and the representation limits of transport currents and four-poles
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> H. B. G. Casimir</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.Casimir1945</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">Equilibrium correlation reversal, an explicitly independent intermediate-time regression hypothesis, and coefficient calculations yield parity-sensitive reciprocal transport: equal-parity coefficients are symmetric under field reversal, while opposite-parity coefficients are antisymmetric</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">7 routes · 38 semantic claims · 38 physically inhabited boundaries · 2 field regimes · 2 time-reversal parity classes · ordinary and source-sensitive shared reciprocal-transport explanations · 3 independent applications</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization separates seven routes in Casimir’s refinement of
+          Onsager reciprocity. An adiabatically insulated equilibrium system has a
+          positive quadratic entropy form. A supplied calculation turns it into a
+          Gaussian equilibrium distribution with defined conjugate variables and
+          normalized conjugate covariance. Selected variables are classified as
+          even or odd under microscopic time reversal. Combining those statistics
+          with admissible microscopic reversal at zero and nonzero magnetic field
+          yields parity-sensitive field-reversed correlation laws: equal-parity
+          correlations are symmetric, while opposite-parity correlations reverse
+          sign. This microscopic result does not by itself imply regression of
+          macroscopic fluctuations. A separate route assumes a macroscopic linear
+          law only on an observation interval longer than the microscopic lag but
+          shorter than the relaxation time, excludes instantaneous
+          differentiation, and postulates that the ensemble-average fluctuation
+          obeys the macroscopic law. The code explicitly states that this
+          regression principle does not follow from microscopic reversibility.
+          With zero-field and magnetic-field setups and separate coefficient
+          calculations, correlation parity plus regression yields generalized
+          field-reversed reciprocity. For two even variables,
+          L<sub>12</sub>(H) = L<sub>21</sub>(−H); for an even and an odd variable,
+          L<sub>1o</sub>(H) = −L<sub>o1</sub>(−H). Three independent application routes preserve
+          further qualifications. Thermomolecular cross coefficients and a
+          molecular-energy calculation yield the stationary Knudsen pressure law,
+          explaining the success of pseudo-thermostatic reasoning without making
+          its virtual-entropy argument a thermodynamic proof. In heat conduction,
+          only current divergence has direct macroscopic meaning. Divergence-free
+          antisymmetric additions leave observations unchanged, so local heat
+          current is not unique; a convention that vanishes in vacuum and ignores
+          sample shape selects a symmetric representative. In electrical
+          conduction, reciprocity of one four-pole is insufficient. Quantification
+          over all lead arrangements yields local resistance-tensor symmetry; at
+          zero field the resistance is symmetric, while under field reversal its
+          symmetric part is even and the antisymmetric Hall part is odd.
+        </p>
+        <p>The scalar source-formula witnesses retain Delta S=-3, W/W_0=exp(-3), fluctuation covariances 1/2 and 1/4, the independent regression window 1&lt;2&lt;10, zero instantaneous derivative with finite displacement 2, small-orifice energy Q_small=8, large-orifice energy Q_large=10, Knudsen pressures 3 and 6, and R_12(+H)=2=R_21(-H). The field-even symmetric resistance is 1, while the nonzero Hall responses are +1 and -1. These are formula-integrity checks, not constructed microscopic ensembles. A separate actual Gaussian oscillator now computes trajectories, covariance, and correlation derivatives. All four certified physical routes preserve their source readouts, and 38 physically inhabited boundaries keep Gaussian statistics, independent regression, irreversible entropy production, and all-four-pole coverage logically distinct.</p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement,
+        dependency, equation-level paraphrase, and epistemic qualifier in this
+        edition is taken only from <code>Casimir1945.lean</code>,
+        its <code>HeatCurrent.lean</code> helper, <code>SourceMap.lean</code>,
+        <code>Coverage.lean</code>, <code>Fidelity.lean</code>, and the explicitly
+        identified independent downstream client. The compact
+        coefficient equations below are direct renderings of the selected-pair
+        equalities encoded by Lean, not a later generalized textbook derivation.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#statistics-parity">2 · Statistics and parity</a>
+      <a href="#regression">3 · Regression scope</a>
+      <a href="#reciprocity">4 · Reciprocal transport</a>
+      <a href="#thermomolecular">5 · Thermomolecular pressure</a>
+      <a href="#heat-current">6 · Heat-current ambiguity</a>
+      <a href="#electrical">7 · Four-poles and Hall response</a>
+      <a href="#shared-semantics">8 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>Microscopic reversal fixes correlation parity; a new regression principle is still needed to reach transport coefficients</h2>
+        </div>
+
+        <p class="lead dropcap">
+          Casimir’s formal route has two independent roots. Equilibrium statistics
+          and microscopic reversal determine how correlations transform under
+          time reversal and magnetic-field reversal. Separately, a regression
+          hypothesis identifies the average relaxation of fluctuations with the
+          macroscopic linear transport law on an intermediate time window. The
+          reciprocity theorem consumes both roots and additional coefficient
+          calculations. Three physical applications are source-mapped as
+          independent routes, so they illustrate and qualify the principle without
+          serving as premises of its proof.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy">
+            <strong>Equilibrium fluctuation statistics</strong>
+            <span>insulated system · quadratic positive entropy · Gaussian distribution · conjugate covariance</span>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node mode">
+            <strong>Parity-sensitive correlation reversal</strong>
+            <span>even/odd variables · microscopic reversal · zero and magnetic fields · correlation sign</span>
+          </div>
+          <div class="route-independent">
+            <div class="route-node extension">
+              <strong>Independent regression route</strong>
+              <span>macroscopic law · microscopic-lag lower bound · relaxation-time upper bound · no instantaneous derivative · new hypothesis</span>
+            </div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary">
+            <strong>Field-reversed reciprocal transport</strong>
+            <span>zero-field and magnetic setups · coefficient calculations · equal-parity symmetry · opposite-parity antisymmetry</span>
+          </div>
+          <div class="route-independent">
+            <div class="route-columns">
+              <div class="route-node extension"><strong>Thermomolecular route</strong><span>cross coefficients · concentration difference · molecular energy · Knudsen pressure · nonthermodynamic virtual entropy</span></div>
+              <div class="route-node extension"><strong>Heat-current route</strong><span>divergence fixed · local representative ambiguous · convention selects symmetric tensor</span></div>
+            </div>
+            <div class="route-node extension"><strong>Electrical four-pole route</strong><span>all lead arrangements · local resistance tensor · zero-field symmetry · even resistance and odd Hall parts</span></div>
+          </div>
+          <figcaption id="route-caption">
+            Figure 1. The seven source-mapped routes. Only correlation parity and
+            regression are direct dependencies of reciprocal transport. The three
+            applications are semantically certified independent routes.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>Retained qualification</th></tr></thead>
+          <tbody>
+            <tr><td>Quadratic entropy to fluctuation statistics</td><td><span class="status paper-derivation">paper calculation</span></td><td>Gaussian distribution and normalized covariance are supplied outputs.</td></tr>
+            <tr><td>Microscopic reversal to correlation parity</td><td><span class="status paper-derivation">paper calculation</span></td><td>Parity classification and admissible field reversal are explicit.</td></tr>
+            <tr><td>Fluctuation regression</td><td><span class="status interpretation">independent physical hypothesis</span></td><td>It applies only between microscopic lag and appreciable relaxation and is not derived from reversibility.</td></tr>
+            <tr><td>Transport reciprocity</td><td><span class="status paper-derivation">logical composition + coefficient calculation</span></td><td>Both field setups and both coefficient readouts remain required.</td></tr>
+            <tr><td>Thermomolecular application</td><td><span class="status interpretation">derivation + obstruction</span></td><td>The pseudo-thermostatic method succeeds but is not a thermodynamic proof.</td></tr>
+            <tr><td>Heat-current symmetry</td><td><span class="status interpretation">calculation + convention</span></td><td>Symmetry belongs to a selected representative because the local current is ambiguous.</td></tr>
+            <tr><td>Electrical tensor and Hall parity</td><td><span class="status paper-derivation">all-four-pole calculation</span></td><td>One reciprocal four-pole is insufficient for the local tensor conclusion.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="statistics-parity">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>A positive quadratic entropy form gives Gaussian equilibrium statistics for conjugate variables</h2>
+        </div>
+
+        <p class="lead">
+          The equilibrium system is adiabatically insulated and a selected state
+          is its equilibrium state. Near that state, entropy has a positive
+          quadratic form. The supplied calculation yields a Gaussian equilibrium
+          distribution, defines the conjugate variables, and normalizes their
+          covariance.
+        </p>
+
+        <div class="equation" id="eq-statistics">
+          insulated equilibrium system
+          + positive quadratic entropy expansion
+          <br>
+          ⇒ Gaussian fluctuation distribution
+          + defined conjugate variables
+          + normalized conjugate covariance.
+          <span class="condition">the statistical input to microscopic reversal</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Equilibrium-statistics theorem</span><span class="status paper-derivation">Lean checked</span></div>
+          <p>The quadratic entropy setup and covariance calculation establish the Gaussian and conjugate-variable result.</p>
+          <span class="source-anchor"><code>quadratic_entropy_gives_gaussian_conjugate_fluctuation_statistics</code> · Reviews of Modern Physics p. 343</span>
+        </div>
+
+        <h3>Parity changes the sign of the reversed correlation</h3>
+        <p>
+          Two selected variables are even under velocity reversal and one is odd.
+          The correlation setup combines the fluctuation statistics with
+          microscopic reversal and admissible field reversal at both zero and
+          nonzero magnetic field. Its calculation establishes the parity-sensitive
+          reversed correlation in each field regime.
+        </p>
+
+        <div class="equation" id="eq-correlation-parity">
+          equal time-reversal parity
+          → reversed correlation keeps its sign,
+          <br>
+          opposite time-reversal parity
+          → reversed correlation changes sign,
+          <br>
+          with H replaced by −H under magnetic reversal.
+          <span class="condition">correlation symmetry, not yet a kinetic-coefficient relation</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="equation" id="eq-casimir-actual-correlation">
+          C_ij(H,t) = integral a_i(H,x) a_j(H,Phi_H(t,x)) dmu_H(x).
+          <br>
+          mu_H is normalized and stationary; the centered observables are square-integrable.
+          <br>
+          R Phi_H(t,x) = Phi_-H(-t,Rx); R_*mu_H = mu_-H.
+          <br>
+          a_i(-H,Rx) = epsilon_i a_i(H,x), with epsilon_i in {+1,-1}.
+          <br>
+          Change variables by x -&gt; R Phi_H(t,x):
+          <br>
+          C_ij(H,t) = epsilon_i epsilon_j C_ji(-H,t).
+          <span class="condition"><code>the_actual_equilibrium_ensemble_derives_parity_sensitive_correlation_reversal</code>; evolution and state reversal are invertible, with both reversal maps involutive. The ensemble realization is supplied; the correlation identity is derived.</span>
+          <span class="eqno">(2a)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Correlation-reversal theorem</span><span class="status paper-derivation">Lean checked</span></div>
+          <p>Equilibrium statistics, selected parities, microscopic reversal, admissible field reversal, and the correlation calculation establish both zero- and magnetic-field parity laws.</p>
+          <span class="source-anchor"><code>microscopic_reversal_distinguishes_equal_and_opposite_parity_correlations</code> · Reviews of Modern Physics p. 344</span>
+        </div>
+      </section>
+
+      <section id="regression">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>Regression of fluctuations is a new intermediate-time hypothesis, not a theorem of microscopic reversibility</h2>
+        </div>
+
+        <p class="lead">
+          The macroscopic transport law is linear, but it is applied only after an
+          observation interval longer than the microscopic lag and before that
+          interval reaches the macroscopic relaxation time. The instantaneous
+          derivative average is set to zero and steady flow is established after
+          the lag. Within this scope, a separate regression hypothesis says that
+          the ensemble-average fluctuation follows the macroscopic law.
+        </p>
+
+        <div class="equation" id="eq-regression-window">
+          microscopic lag &lt; observation interval &lt; relaxation time,
+          <br>
+          no instantaneous derivative + steady flow after lag
+          + macroscopic linear law,
+          <br>
+          then assume average fluctuation regression obeys that law.
+          <span class="condition">equation (15) is introduced as a distinct physical hypothesis</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="equation" id="eq-casimir-actual-lag-window">
+          0&lt;delta&lt;1; 0&lt;tau_micro; tau_micro&lt;=delta*tau; tau&lt;=delta*T.
+          <br>
+          Hence 0&lt;tau and tau_micro&lt;tau&lt;T.
+          <span class="condition"><code>the_regression_assumption_retains_an_actual_intermediate_window</code>; the same numeric clock is used by the moment equation. A chosen relative tolerance does not by itself justify regression.</span>
+          <span class="eqno">(3a)</span>
+        </div>
+
+        <p>
+          The independence assessment explicitly denies that regression follows
+          from microscopic reversibility. The result packages the two time bounds,
+          excluded instantaneous derivative, regression hypothesis, and this
+          nonderivability statement.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Regression-scope theorem</span><span class="status interpretation">independent hypothesis</span></div>
+          <p>The scoped setup, regression postulate, and independence assessment establish the complete intermediate-time regression result.</p>
+          <span class="source-anchor"><code>fluctuation_regression_is_a_separate_intermediate_time_hypothesis</code> · Reviews of Modern Physics p. 344</span>
+        </div>
+        <h3>Actual trajectories separate initial slope from finite-lag change</h3>
+        <div class="equation" id="eq-casimir-gaussian-oscillator">
+          mu = N(0,1) x N(0,1); E(q,p)=(q^2+p^2)/2.
+          <br>
+          q(t)=q_0 cos(t)+p_0 sin(t); p(t)=-q_0 sin(t)+p_0 cos(t).
+          <br>
+          q'=p; p'=-q; E is conserved; q is even and p is odd under reversal.
+          <br>
+          C(t)=[[cos(t),-sin(t)],[sin(t),cos(t)]].
+          <br>
+          C_qq'(0)=0, but C_qp'(0)=-1.
+          <br>
+          [C_qq(pi)-C_qq(0)]/pi=-2/pi; [C_qq(2*pi)-C_qq(0)]/(2*pi)=0.
+          <span class="condition"><code>the_actual_gaussian_oscillator_correlation_matrix</code> and <code>the_actual_oscillator_obeys_hamiltons_equations</code>. This reversible equilibrium has no global exponential relaxation. That does not rule out a separately controlled intermediate-time approximation. These are constructed controls, not additional computations attributed to Casimir.</span>
+          <span class="eqno">(3b)</span>
+        </div>
+      </section>
+
+      <section id="reciprocity">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>Correlation parity plus regression yields field-reversed kinetic reciprocity</h2>
+        </div>
+
+        <p class="lead">
+          The reciprocal route builds shared transport setups at zero field and at
+          the selected magnetic field. Each includes near equilibrium,
+          equilibrium fluctuations, microscopic reversal to the reversed field,
+          and admissibility of that field reversal. Separate coefficient
+          calculations connect regression and correlation data to kinetic
+          coefficients in the two field regimes.
+        </p>
+
+        <div class="equation" id="eq-general-reciprocity">
+          equilibrium correlation parity
+          + independent regression law
+          + zero- and magnetic-field coefficient calculations
+          <br>
+          ⇒ equations (18a)-(18c) and (18′) as selected coefficient equalities.
+          <span class="condition">the retained value-level conclusion</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="equation" id="eq-casimir-regression-residual">
+          r_ij(H,tau)=C_ji(H,tau)-C_ji(H,0)-tau*k*L_ij(H).
+          <br>
+          tau*k*[L_ij(H)-epsilon_i epsilon_j L_ji(-H)]
+          <br>
+          = epsilon_i epsilon_j r_ji(-H,tau)-r_ij(H,tau).
+          <br>
+          For tau!=0 and k!=0, zero residuals at both fields give exact reciprocity.
+          <br>
+          If |r_ij(H,tau)|&lt;=E_f and |r_ji(-H,tau)|&lt;=E_b, then
+          <br>
+          |L_ij(H)-epsilon_i epsilon_j L_ji(-H)|&lt;=(E_f+E_b)/|tau*k|.
+          <span class="condition"><code>finite_lag_correlation_moments_derive_the_shared_coefficient_calculation</code>; finite-lag moment equations are explicit inputs, not an instantaneous derivative or a proof of conditional regression.</span>
+          <span class="eqno">(4a)</span>
+        </div>
+
+        <div class="equation" id="eq-casimir-controlled-error">
+          At lag 1, let L_ij=C_ji(1)-C_ji(0).
+          <br>
+          Set Lhat_01=L_01+eta and leave every other coefficient unchanged.
+          <br>
+          For every eta&gt;0: r_01=-eta, r_10=0, and Lhat_01+Lhat_10=eta!=0.
+          <span class="condition"><code>arbitrarily_small_regression_error_does_not_establish_exact_reciprocity</code>; small residuals constrain coefficient estimates but do not establish exact equality. This is not a microscopic violation of exact reciprocity.</span>
+          <span class="eqno">(4b)</span>
+        </div>
+
+        <div class="equation" id="eq-casimir-field-control">
+          Phi_H(t)=Phi(H*t); R=id; epsilon_0=epsilon_1=+1; reverseField(H)=-H.
+          <br>
+          C_01(H,t)=C_10(-H,t), but C_01(1,pi/2)=-1 and C_10(1,pi/2)=1.
+          <span class="condition"><code>actual_field_paired_reversal_does_not_give_same_field_correlation_symmetry</code>; this is a reversal-odd rotation-parameter control, not a fitted Hall conductor.</span>
+          <span class="eqno">(4c)</span>
+        </div>
+
+        <p>
+          Because reversal fixes zero field, the formalization retains all
+          three zero-field parity cases printed in equations (18a)-(18c):
+        </p>
+
+        <div class="equation" id="eq-zero-field-parity">
+          L<sub>12</sub>(0) = L<sub>21</sub>(0),
+          <br>
+          L<sub>o1,o2</sub>(0) = L<sub>o2,o1</sub>(0),
+          <br>
+          L<sub>1o</sub>(0) = −L<sub>o1</sub>(0).
+          <span class="condition">even-even, odd-odd, and mixed-parity signs</span>
+          <span class="eqno">(5a)</span>
+        </div>
+
+        <p>
+          The magnetic-field continuation keeps the reversed field explicit:
+        </p>
+
+        <div class="equation" id="eq-field-reversed-parity">
+          L<sub>12</sub>(H)
+          = L<sub>21</sub>(−H),
+          <br>
+          L<sub>o1,o2</sub>(H)
+          = L<sub>o2,o1</sub>(−H),
+          <br>
+          L<sub>1o</sub>(H)
+          = −L<sub>o1</sub>(−H).
+          <span class="condition">equation (18′) with parity-sensitive signs</span>
+          <span class="eqno">(5b)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>General Casimir reciprocity theorem</span><span class="status paper-derivation">Lean checked through shared transport semantics</span></div>
+          <p>The correlation result, regression result, both selected-field setups, and both coefficient calculations establish reciprocity at zero and magnetic field. The result itself retains the six selected equations in (5a) and (5b), so a name-only reciprocity proposition cannot substitute for the printed signs and field arguments.</p>
+          <span class="source-anchor"><code>casimir_general_reciprocity_from_paper_routes</code> · <code>selected_equation_eighteen_formulas_from_reciprocity</code> · <code>selected_equation_eighteen_formulas_are_retained</code> · <code>selected_equal_parity_pair_is_reciprocal_at_zero_field</code> · <code>selected_odd_parity_pair_is_reciprocal_at_zero_field</code> · <code>selected_opposite_parity_pair_is_antisymmetric_at_zero_field</code> · <code>selected_equal_parity_pair_is_reciprocal_under_field_reversal</code> · <code>selected_odd_parity_pair_is_reciprocal_under_field_reversal</code> · <code>selected_opposite_parity_pair_is_antisymmetric_under_field_reversal</code></span>
+        </div>
+      </section>
+
+      <section id="thermomolecular">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>Reciprocity explains pseudo-thermostatic success without turning it into thermodynamics</h2>
+        </div>
+
+        <p class="lead">
+          The thermomolecular setup assumes linear transport through the selected
+          process, a pseudo-thermostatic displacement rule, and stationary virtual
+          entropy. Its calculation yields the cross-coefficient relation,
+          stationary concentration difference, molecular energy transport, and
+          the Knudsen pressure law.
+        </p>
+
+        <p>
+          A separate assessment denies that the pseudo-thermostatic derivation is
+          thermodynamic. Thus the successful pressure law is explained through
+          microscopic reciprocal transport, while the virtual-entropy argument is
+          not upgraded to a thermodynamic proof.
+        </p>
+
+        <div class="equation" id="eq-thermomolecular">
+          linear number/energy transport
+          + reciprocal cross coefficient
+          + molecular energy calculation
+          <br>
+          ⇒ stationary concentration difference + Knudsen pressure law,
+          <br>
+          but pseudo-thermostatic stationarity ≠ thermodynamic derivation.
+          <span class="condition">successful prediction with explicit justificatory limit</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Thermomolecular-pressure theorem</span><span class="status interpretation">derivation + obstruction</span></div>
+          <p>The setup and transport calculation establish four physical outputs, while the assessment retains the failure of thermodynamic justification.</p>
+          <span class="source-anchor"><code>reciprocal_transport_explains_but_does_not_thermodynamically_justify_pseudostatic_reasoning</code> · Reviews of Modern Physics pp. 345–346</span>
+        </div>
+
+        <p>
+          <code>stationary_virtual_entropy_does_not_supply_thermodynamic_proof</code>
+          gives a direct formal countermodel to the missing inference.
+        </p>
+      </section>
+
+      <section id="heat-current">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>Heat-current divergence is physical, but a local current representative needs a convention</h2>
+        </div>
+
+        <p class="lead">
+          The main route now uses actual tensor fields and temperature-generated
+          currents on one body. An independently chosen antisymmetric correction
+          with vanishing column divergences gives the alternative current.
+          Separately, reciprocity is an equality of bulk operators for
+          every regular test function, not an assigned tensor-symmetry flag.
+          Coordinate test functions extract the column divergences of the
+          original tensor's antisymmetric part. These are distinct steps: the
+          admissible correction need not be the original tensor's antisymmetric part.
+        </p>
+
+        <div class="equation" id="eq-current-ambiguity">
+          D<sub>L</sub>f = D<sub>Lᵀ</sub>f for every admissible f
+          ⇒ ∑<sub>i</sub> ∂<sub>i</sub>A<sub>ij</sub> = 0,
+          A = (L − Lᵀ)/2
+          <br>
+          ⇒ div(L ∇T) = div((L + Lᵀ) ∇T/2).
+          <span class="condition">actual coordinate derivatives, coefficient regularity, regular temperature gradient and commuting mixed partials</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p>
+          The setup retains positive temperature and an actual point of the body
+          where the two currents differ. Together with the explicitly supplied
+          macroscopic-equivalence bridge, this defeats uniqueness of the current
+          within that equivalence class. Constant temperature or identical currents
+          cannot substitute for this nontrivial witness. The chosen convention
+          requires vacuum vanishing and sample-shape independence; a separate
+          selection input identifies a <em>separately selected tensor</em> with
+          the symmetric part. Its symmetry is proved algebraically, not asserted
+          for the original nonsymmetric tensor.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Heat-current representation theorem</span><span class="status interpretation">calculation + convention</span></div>
+          <p>The typed kernel input produces actual column divergences of the original antisymmetric part. Equation (18) for an independently admissible correction produces bulk-current equivalence. A witnessed current difference produces nonuniqueness, even for an initially symmetric tensor. The separate convention identifies the selected representative, whose tensor symmetry is then derived. Fourier/kernel reciprocity, the interpretation of macroscopic equivalence, and vacuum/shape selection remain explicit inputs.</p>
+          <span class="source-anchor"><code>heat_current_symmetry_requires_a_representative_convention</code> · Reviews of Modern Physics pp. 346–348</span>
+        </div>
+
+        <div class="theorem-box" id="actual-heat-current">
+          <div class="theorem-title"><span>Actual tensor-current refinement</span><span class="status paper-derivation">coordinate derivatives checked</span></div>
+          <p><code>HeatCurrent.reciprocal_operator_forces_zero_antisymmetric_column_divergences</code>
+          implements the arbitrary-test-function step on original p. 348.
+          It is used by <code>heat_kernel_reciprocity_derives_actual_column_divergences</code>
+          in the main paper route, not only by diagnostic examples.
+          A spatially varying skew tensor has equal bulk operators on the single
+          positive profile 5 + x but fails reciprocity on arbitrary test functions.
+          A constant nonsymmetric tensor satisfies full bulk reciprocity while
+          remaining nonsymmetric; only its chosen symmetric part is symmetric.
+          Conversely, a symmetric original tensor still admits distinct balanced
+          currents after an independent nonzero admissible correction.</p>
+          <p><code>HeatCurrent.equation_eighteen_preserves_the_bulk_current_divergence</code>
+          computes currents as <code>L grad T</code>. For an added tensor <var>p</var>,
+          both <code>p_ij = -p_ji</code> and <code>sum_i partial_i p_ij = 0</code>
+          are required. The first condition cancels the Hessian contraction;
+          it does not cancel the derivatives of spatially varying coefficients.
+          Differentiability of the temperature and its gradient, and equality of
+          mixed partials, are explicit inputs; total derivative defaults do not
+          replace regularity.</p>
+          <span class="source-anchor">Original equation (18), p. 347; representative convention, p. 348</span>
+        </div>
+        <p>
+          The fidelity witness now uses <code>T=5+xy</code> on the unit cube,
+          where <code>5 &lt;= T &lt;= 6</code>, and the actual tensor-generated currents
+          <code>J_a=(-y+a*x,-x-a*y,0)</code>. Both <code>a=0</code> and <code>a=2</code>
+          have zero divergence, but are unequal on that same body. The philosophy
+          determination API consequently rejects exact reconstruction of the current
+          from its divergence on this inhabited family. A varying skew coefficient
+          <code>a=x</code> instead gives added-current divergence <code>x</code>:
+          antisymmetry alone does not preserve bulk balance.
+        </p>
+        <p>
+          Equality of interior divergences is not equality of a fixed local
+          normal-current readout. It does not supply an unchanged boundary condition,
+          a vacuum extension, or the sample-shape convention. The independent client
+          in <code>scripts/CheckIndependentReuse.lean</code> uses its own temperature
+          <code>9+x^2+2xy</code> and tensors: both bulk divergences are <code>-4</code>,
+          while the selected normal components are <code>-4</code> and <code>2</code>.
+          These polynomial diagnostics are not fitted crystal calculations.
+        </p>
+        <div class="theorem-box" id="complete-independent-heat-route">
+          <div class="theorem-title"><span>A complete independent heat-route instance</span><span class="status paper-derivation">all premises jointly realized</span></div>
+          <p>A second client constructs every premise of the main heat-current
+          theorem, rather than accepting the setup or calculation as an input.
+          On the body [0,2]³ it uses temperature 17 + xy + z², heat capacity 2,
+          and the tensor with diagonal entries 3 and off-diagonal entries
+          L₁₂ = a, L₂₁ = −a. The conductivity quadratic form is three times
+          the squared gradient norm for every real a.</p>
+          <p>The energy field is 2(T + 3t). At the selected time its derivative
+          and the actual bulk divergence are both 6. At (2,1,1), temperature is
+          20, energy density is 40, and the conductivity response is 27.
+          Adding the independent skew correction with amplitude 2 changes the
+          normal current by 4 while preserving the bulk operator. Choosing the
+          symmetric representative realizes the full main-route conclusion,
+          including when the original tensor is already symmetric.</p>
+          <p>The sample tensors are actual fields: the chosen material tensor
+          inside an arbitrary sample shape and zero outside. Both keeping and
+          discarding the skew part satisfy bare vacuum vanishing and agreement
+          on common material interiors. Keeping a = 3 nevertheless fails the
+          selection calculation: the normal skew component is 3 at the face
+          and zero at every positive distance outside it. This is a boundary
+          of the <em>local model</em>, not a counterexample to Casimir's full
+          argument. No distributional interface compatibility has been supplied.</p>
+          <span class="source-anchor">Independent test in scripts/CheckIndependentReuse.lean, namespace CasimirHeatRouteClient; the constructed numbers are not paper data.</span>
+        </div>
+      </section>
+
+      <section id="electrical">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>Local resistance-tensor symmetry requires all four-pole configurations, not one reciprocal device</h2>
+        </div>
+
+        <p class="lead">
+          Capacitors turn terminal currents of a selected electrical four-pole into
+          charge rates, and a supplied calculation makes that four-pole reciprocal.
+          The tensor argument, however, quantifies over every four-pole lead
+          arrangement and explicitly denies that one selected reciprocal device is
+          sufficient. Integrating the full family yields local resistance-tensor
+          symmetry and a field-reversed resistance relation.
+        </p>
+
+        <div class="equation" id="eq-resistance-reversal">
+          R<sub>ik</sub>(H)
+          = R<sub>ki</sub>(−H).
+          <span class="condition">field-reversed resistance relation from the all-four-pole analysis</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>
+          Zero field is invariant under reversal, so (8) becomes ordinary
+          resistance symmetry there. At nonzero field, the magnetic calculation
+          separates the local response into a symmetric resistance tensor even in
+          field and an antisymmetric Hall tensor odd in field.
+        </p>
+
+        <div class="equation" id="eq-hall-parity">
+          H = 0: R<sub>ik</sub> = R<sub>ki</sub>,
+          <br>
+          symmetric resistance part: even under H → −H,
+          <br>
+          antisymmetric Hall part: odd under H → −H.
+          <span class="condition">zero-field symmetry and magnetic parity decomposition</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Electrical four-pole and Hall theorem</span><span class="status paper-derivation">all-four-pole calculation</span></div>
+          <p>The selected device, universal lead-arrangement premise, insufficiency of one device, tensor calculation, zero-field invariance, magnetic relation, and parity calculation establish the complete seven-part result.</p>
+          <span class="source-anchor"><code>all_four_poles_and_field_reversal_give_resistance_and_hall_parities</code> · Reviews of Modern Physics pp. 348–350</span>
+        </div>
+
+        <p>
+          <code>one_reciprocal_four_pole_does_not_make_every_four_pole_reciprocal</code>
+          supplies the formal two-device counterexample.
+        </p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head">
+          <span class="section-number">08</span>
+          <h2>Zero-field and magnetic-field calculations realize a shared reciprocal-transport framework</h2>
+        </div>
+
+        <p class="lead">
+          The module maps the selected process, fields, reversal map, parity, and
+          kinetic coefficients into a shared reciprocal-transport context. The
+          selected field is restricted to zero or the paper’s magnetic field. The
+          intermediate regression window is built from the same microscopic-lag
+          and relaxation-time inequalities.
+        </p>
+
+        <table>
+          <caption class="table-caption">Inputs to each shared selected-field route</caption>
+          <thead><tr><th>Stage</th><th>Paper-local realization</th></tr></thead>
+          <tbody>
+            <tr><td>Physical setup</td><td>Near equilibrium, equilibrium fluctuations, microscopic field reversal, admissible reversed field</td></tr>
+            <tr><td>Regression assumption</td><td>Intermediate-time result with average regression obeying the macroscopic law</td></tr>
+            <tr><td>Correlation calculation</td><td>Parity-sensitive reversal law at the selected field</td></tr>
+            <tr><td>Coefficient calculation</td><td>Paper-local regression-to-kinetic-coefficient readout</td></tr>
+          </tbody>
+        </table>
+
+        <p>
+          The two selected-field routes jointly establish the general reciprocity
+          result. Each established endpoint stores the selected reversible setup,
+          scoped regression facts, correlation result, universal coefficient
+          relation, and selected off-diagonal instance directly; its two
+          implication-valued calculations and complete route are reconstructed.
+          A grounding layer separately says that the microscopic-reversibility
+          transport theory uses the calculation and that it represents the
+          selected insulated equilibrium system. It requires the selected
+          reversible setup at the chosen field together with the fluctuation and
+          regression-scope setups, but not the regression result, correlation or
+          coefficient calculations, reciprocity output, or established endpoint.
+          Both zero-field and magnetic routes can therefore be grounded, and every
+          shared claim transfers to theory entailment and world truth.
+          The ordinary structural explanation executes the same route without
+          retaining its origin. The source-sensitive theorem additionally keeps
+          <code>parityFieldReversalIndependentRegressionAndCoefficientIdentification</code>
+          together with the raw parity, field-reversal, independent-regression,
+          correlation, and coefficient premises. The separate physical-symmetry
+          theorem stops before regression and reciprocal coefficients.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Grounded reciprocal-transport theorem</span><span class="status deduction">semantic transport</span></div>
+          <p>The selected-field setup and interpretation bridges establish output-independent grounding. Combining that grounding with the separately completed direct transport result establishes grounded reciprocity; the zero and magnetic versions form a grounded general result.</p>
+          <span class="source-anchor"><code>casimir_zero_and_magnetic_routes_establish_theory_model_grounded_reciprocity</code> · <code>casimir_field_route_transfers_every_shared_reciprocal_transport_claim</code></span>
+        </div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="symmetry-role-scope">
+        <h2>Symmetry Role Scope</h2>
+        <p>The field-paired reversal adapter retains the physical transformation, both admissible field endpoints, and the coefficient readout.</p>
+        <p>The regression hypothesis and coefficient calculation remain separate, and no vacuum selection or variational conservation predicate is supplied.</p>
+        <p class="source-anchor"><code>casimir_field_setup_realizes_microscopic_field_reversal_physical_symmetry</code></p>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Concept guide</h2>
+        </div>
+
+        <p>
+          Terms linked throughout the article resolve to these paper-local
+          definitions and results.
+        </p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-statistics" data-concept-definition>
+            <h3>Gaussian equilibrium statistics</h3>
+            <p>The distribution and normalized conjugate covariance derived from a positive quadratic entropy expansion.</p>
+            <span class="source-anchor"><code>FluctuationStatisticsResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-parity" data-concept-definition>
+            <h3>Time-reversal parity</h3>
+            <p>The even or odd classification that determines whether a reversed correlation or coefficient keeps or changes sign.</p>
+            <span class="source-anchor"><code>SelectedParityCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-correlation" data-concept-definition>
+            <h3>Correlation reversal</h3>
+            <p>The parity-sensitive relation between equilibrium correlations at a field and its reversed field.</p>
+            <span class="source-anchor"><code>CorrelationReversalResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-regression" data-concept-definition>
+            <h3>Regression hypothesis</h3>
+            <p>The additional postulate that average fluctuations obey the macroscopic law on an intermediate time interval.</p>
+            <span class="source-anchor"><code>RegressionScopeResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-reciprocity" data-concept-definition>
+            <h3>Field-reversed reciprocity</h3>
+            <p>The parity-sensitive relation between transposed kinetic coefficients at field H and reversed field −H.</p>
+            <span class="source-anchor"><code>GeneralReciprocityResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-equal" data-concept-definition>
+            <h3>Equal-parity symmetry</h3>
+            <p>Ordinary transposed reciprocity under field reversal for two selected even variables.</p>
+            <span class="source-anchor"><code>selected_equal_parity_pair_is_reciprocal_under_field_reversal</code></span>
+          </article>
+          <article class="concept-entry" id="concept-opposite" data-concept-definition>
+            <h3>Opposite-parity antisymmetry</h3>
+            <p>The additional minus sign for a selected even–odd coefficient pair under field reversal.</p>
+            <span class="source-anchor"><code>selected_opposite_parity_pair_is_antisymmetric_under_field_reversal</code></span>
+          </article>
+          <article class="concept-entry" id="concept-thermomolecular" data-concept-definition>
+            <h3>Thermomolecular pressure</h3>
+            <p>The reciprocal-transport explanation of stationary concentration difference and the Knudsen pressure law.</p>
+            <span class="source-anchor"><code>ThermomolecularResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-pseudo" data-concept-definition>
+            <h3>Pseudo-thermostatic reasoning</h3>
+            <p>A successful stationary virtual-entropy rule that the formal assessment refuses to treat as a thermodynamic proof.</p>
+            <span class="source-anchor"><code>PseudoThermostaticAssessment</code></span>
+          </article>
+          <article class="concept-entry" id="concept-current" data-concept-definition>
+            <h3>Heat-current representative</h3>
+            <p>A local current defined only up to physically equivalent divergence-free additions.</p>
+            <span class="source-anchor"><code>HeatCurrentRepresentationResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-convention" data-concept-definition>
+            <h3>Vacuum-and-shape convention</h3>
+            <p>The interpretive rule that selects a symmetric representative by vanishing in vacuum and ignoring sample shape.</p>
+            <span class="source-anchor"><code>HeatCurrentConventionCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-four-pole" data-concept-definition>
+            <h3>Electrical four-pole</h3>
+            <p>A linear terminal device whose reciprocal relation must be quantified over all lead arrangements to reach local tensor symmetry.</p>
+            <span class="source-anchor"><code>ElectricalFourPoleSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-hall" data-concept-definition>
+            <h3>Hall parity decomposition</h3>
+            <p>The even symmetric resistance response and odd antisymmetric Hall response under magnetic-field reversal.</p>
+            <span class="source-anchor"><code>ElectricalFourPoleResult</code></span>
+          </article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition>
+            <h3>Shared reciprocal-transport model</h3>
+            <p>The selected-field framework joining reversal, parity, regression, correlation, and coefficient calculations, with a source-sensitive token for Casimir's distinct route.</p>
+            <span class="source-anchor"><code>reciprocalTransportModelAt</code></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares seven routes and thirty-eight semantic claims.
+          Coverage interprets every atom through the paper-local microscopic-
+          reversibility analysis and certifies every declared route.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Direct dependencies</th><th>Principal outputs</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Fluctuation statistics</td><td>—</td><td>Gaussian distribution and conjugate covariance</td><td><span class="status paper-derivation">equilibrium calculation</span></td></tr>
+            <tr><td>Correlation parity</td><td>Statistics</td><td>Zero- and magnetic-field parity reversal</td><td><span class="status paper-derivation">microscopic reversal calculation</span></td></tr>
+            <tr><td>Regression scope</td><td>—</td><td>Independent intermediate-time hypothesis</td><td><span class="status interpretation">physical principle + assessment</span></td></tr>
+            <tr><td>Reciprocal transport</td><td>Correlation; regression</td><td>General, equal-parity, and opposite-parity relations</td><td><span class="status paper-derivation">coefficient calculation</span></td></tr>
+            <tr><td>Thermomolecular pressure</td><td>—</td><td>Pressure law with nonthermodynamic qualification</td><td><span class="status interpretation">derivation + obstruction</span></td></tr>
+            <tr><td>Heat-current representation</td><td>—</td><td>Ambiguity, divergence-free freedom, conventional symmetry</td><td><span class="status interpretation">calculation + convention</span></td></tr>
+            <tr><td>Electrical four-poles</td><td>—</td><td>Tensor symmetry and Hall parity</td><td><span class="status paper-derivation">all-four-pole calculation</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Statistics route · <code>fluctuation_statistics_route_is_semantically_realized</code></summary><div>Independently certifies the insulated quadratic-entropy setup, Gaussian calculation, and conjugate covariance result.</div></details>
+        <details><summary>Correlation route · <code>correlation_parity_route_is_semantically_realized</code></summary><div>Consumes statistics and certifies selected parities, both field-reversal setups, and both correlation laws.</div></details>
+        <details><summary>Regression route · <code>regression_scope_route_is_semantically_realized</code></summary><div>Independently certifies the time window, regression hypothesis, and its nonderivability from microscopic reversal.</div></details>
+        <details><summary>Reciprocity route · <code>reciprocal_transport_route_is_semantically_realized</code></summary><div>Consumes correlation and regression certificates and certifies zero/magnetic reciprocity plus both selected parity specializations.</div></details>
+        <details><summary>Thermomolecular route · <code>thermomolecular_pressure_route_is_semantically_realized</code></summary><div>Independently certifies the transport calculation, pressure law, and nonthermodynamic assessment.</div></details>
+        <details><summary>Heat-current route · <code>heat_current_representation_route_is_semantically_realized</code></summary><div>Independently certifies divergence equivalence, representative ambiguity, physical convention, and symmetric selected tensor.</div></details>
+        <details><summary>Electrical route · <code>electrical_four_poles_route_is_semantically_realized</code></summary><div>Independently certifies the selected four-pole, all-arrangement tensor calculation, zero-field symmetry, and magnetic parity split.</div></details>
+
+        <h3>Formal non-implications</h3>
+        <p>The reduced witnesses preserve the physical quantities that make each inference fail: five parity/field coefficient equations can hold while the sixth fails; two distinct current-derivative pairs can share a divergence; one four-pole can have equal transfer coefficients while another does not; and two nonzero virtual entropy variations can cancel while the cross coefficients remain unequal.</p>
+        <table>
+          <thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead>
+          <tbody>
+            <tr><td>Five selected parity and field-reversal coefficient relations</td><td>All six equations (18a)-(18c) and (18 prime)</td><td><code>named_reciprocity_output_does_not_supply_selected_equations_eighteen</code></td></tr>
+            <tr><td>Two currents have the same physically relevant divergence</td><td>Unique local current</td><td><code>physically_fixed_divergence_does_not_select_a_unique_current</code></td></tr>
+            <tr><td>One selected four-pole is reciprocal</td><td>Every four-pole is reciprocal</td><td><code>one_reciprocal_four_pole_does_not_make_every_four_pole_reciprocal</code></td></tr>
+            <tr><td>Pseudo-thermostatic entropy is stationary</td><td>Thermodynamic proof of reciprocity</td><td><code>stationary_virtual_entropy_does_not_supply_thermodynamic_proof</code></td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note">
+          <h3>Exhaustive coverage and inherited status</h3>
+          <p>
+            <code>route_semantic_realization_is_exhaustive</code> covers all seven
+            route identifiers. Source-map audits prove that general reciprocity
+            retains the regression physical principle, heat-current symmetry
+            retains its interpretive convention, and the electrical tensor result
+            retains the all-four-pole derivation.
+          </p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>
+          H. B. G. Casimir, <em>On Onsager’s Principle of Microscopic
+          Reversibility</em>, Reviews of Modern Physics 17 (1945), 343–350. All
+          page locators above are stored in <code>SourceMap.lean</code>.
+        </p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (123)</h3>
+            <p class="identifier-run"><code>original_gaussian_fluctuations_and_independent_lagged_regression_are_inhabited</code><span aria-hidden="true"> · </span><code>original_small_and_large_orifices_have_distinct_knudsen_transport_energies</code><span aria-hidden="true"> · </span><code>original_field_reversal_preserves_even_resistance_and_reverses_nonzero_hall_response</code><span aria-hidden="true"> · </span><code>coordinates_have_the_standard_normal_law</code><span aria-hidden="true"> · </span><code>coordinate_square_integrable</code><span aria-hidden="true"> · </span><code>coordinate_mean</code><span aria-hidden="true"> · </span><code>coordinate_covariance</code><span aria-hidden="true"> · </span><code>probe_square_integrable</code><span aria-hidden="true"> · </span><code>probe_mean</code><span aria-hidden="true"> · </span><code>probe_covariance</code><span aria-hidden="true"> · </span><code>probe_product_integral</code><span aria-hidden="true"> · </span><code>operator_apply</code><span aria-hidden="true"> · </span><code>a_dual_probe_uses_its_two_actual_coordinate_weights</code><span aria-hidden="true"> · </span><code>orthogonal_operators_preserve_the_actual_gaussian_ensemble</code><span aria-hidden="true"> · </span><code>evolution_zero</code><span aria-hidden="true"> · </span><code>evolution_add</code><span aria-hidden="true"> · </span><code>evolution_equiv_applies_the_actual_rotation</code><span aria-hidden="true"> · </span><code>reversal_involutive</code><span aria-hidden="true"> · </span><code>reversal_of_evolution</code><span aria-hidden="true"> · </span><code>evolution_preserves_the_gaussian_equilibrium</code><span aria-hidden="true"> · </span><code>velocity_reversal_preserves_the_gaussian_equilibrium</code><span aria-hidden="true"> · </span><code>the_actual_oscillator_evolution_obeys_time_composition</code><span aria-hidden="true"> · </span><code>the_actual_oscillator_ensemble_is_stationary_and_square_integrable</code><span aria-hidden="true"> · </span><code>the_actual_oscillator_fluctuations_are_centered</code><span aria-hidden="true"> · </span><code>the_actual_oscillator_has_even_displacement_and_odd_velocity_reversal</code><span aria-hidden="true"> · </span><code>the_actual_gaussian_oscillator_correlation_matrix</code><span aria-hidden="true"> · </span><code>the_reversible_gaussian_oscillator_has_two_nonvacuous_fluctuating_observables</code><span aria-hidden="true"> · </span><code>actual_mixed_parity_correlations_are_nonzero_and_antisymmetric</code><span aria-hidden="true"> · </span><code>the_actual_oscillator_preserves_its_quadratic_energy</code><span aria-hidden="true"> · </span><code>the_actual_oscillator_obeys_hamiltons_equations</code><span aria-hidden="true"> · </span><code>the_actual_displacement_correlation_has_zero_initial_derivative</code><span aria-hidden="true"> · </span><code>the_actual_mixed_parity_correlation_has_nonzero_initial_derivative</code><span aria-hidden="true"> · </span><code>the_actual_finite_rate_comes_from_the_cosine_correlation</code><span aria-hidden="true"> · </span><code>zero_initial_slope_is_compatible_with_a_nonzero_finite_lag_change</code><span aria-hidden="true"> · </span><code>the_same_zero_initial_slope_can_have_zero_finite_lag_change</code><span aria-hidden="true"> · </span><code>equilibrium_reversal_does_not_supply_global_exponential_relaxation</code><span aria-hidden="true"> · </span><code>the_computed_finite_lag_coefficients_realize_actual_regression_moments</code><span aria-hidden="true"> · </span><code>the_computed_finite_lag_coefficients_have_casimirs_parity</code><span aria-hidden="true"> · </span><code>the_estimated_parity_defect_is_the_actual_coefficient_perturbation</code><span aria-hidden="true"> · </span><code>the_estimated_regression_errors_are_computed_from_the_same_correlations</code><span aria-hidden="true"> · </span><code>arbitrarily_small_regression_error_does_not_establish_exact_reciprocity</code><span aria-hidden="true"> · </span><code>the_signed_parameter_correlations_use_the_same_gaussian_ensemble</code><span aria-hidden="true"> · </span><code>the_signed_parameter_evolution_obeys_time_composition</code><span aria-hidden="true"> · </span><code>the_signed_parameter_ensemble_is_stationary</code><span aria-hidden="true"> · </span><code>reversing_the_actual_rotation_parameter_reverses_the_trajectory</code><span aria-hidden="true"> · </span><code>the_signed_parameter_has_two_nonvacuous_even_fluctuations</code><span aria-hidden="true"> · </span><code>actual_field_paired_reversal_does_not_give_same_field_correlation_symmetry</code><span aria-hidden="true"> · </span><code>the_actual_fluctuation_ensemble_realizes_nonvacuous_correlation_reversal</code><span aria-hidden="true"> · </span><code>the_actual_equilibrium_ensemble_derives_parity_sensitive_correlation_reversal</code><span aria-hidden="true"> · </span><code>reciprocal_transport_model_retains_paper_semantics_at</code><span aria-hidden="true"> · </span><code>quadratic_entropy_gives_gaussian_conjugate_fluctuation_statistics</code><span aria-hidden="true"> · </span><code>fluctuation_statistics_route_retains_original_gaussian_entropy_and_covariance</code><span aria-hidden="true"> · </span><code>selected_parity_calculation_establishes_distinct_opposite_pair</code><span aria-hidden="true"> · </span><code>statistics_parity_and_reversal_conditions_make_correlation_setup</code><span aria-hidden="true"> · </span><code>microscopic_reversal_distinguishes_equal_and_opposite_parity_correlations</code><span aria-hidden="true"> · </span><code>fluctuation_regression_is_a_separate_intermediate_time_hypothesis</code><span aria-hidden="true"> · </span><code>regression_route_retains_original_intermediate_lag_and_zero_instantaneous_derivative</code><span aria-hidden="true"> · </span><code>regression_scope_result_realizes_shared_assumption</code><span aria-hidden="true"> · </span><code>the_regression_assumption_retains_an_actual_intermediate_window</code><span aria-hidden="true"> · </span><code>finite_lag_correlation_moments_derive_the_shared_coefficient_calculation</code><span aria-hidden="true"> · </span><code>selected_equation_eighteen_formulas_from_reciprocity</code><span aria-hidden="true"> · </span><code>paper_setup_realizes_shared_reciprocal_transport</code><span aria-hidden="true"> · </span><code>casimir_inputs_make_shared_reciprocal_route_applicable</code><span aria-hidden="true"> · </span><code>casimir_field_calculations_realize_structural_reciprocity_explanation</code><span aria-hidden="true"> · </span><code>casimir_field_calculations_realize_source_structural_reciprocity_explanation</code><span aria-hidden="true"> · </span><code>casimir_field_route_establishes_shared_reciprocal_transport</code><span aria-hidden="true"> · </span><code>casimir_field_route_realizes_nonvacuous_reciprocal_transport</code><span aria-hidden="true"> · </span><code>casimir_field_setup_realizes_microscopic_field_reversal_physical_symmetry</code><span aria-hidden="true"> · </span><code>casimir_field_route_realizes_selected_cross_variable_reciprocity</code><span aria-hidden="true"> · </span><code>casimir_field_route_realizes_every_shared_reciprocal_transport_claim</code><span aria-hidden="true"> · </span><code>casimir_route_realizes_shared_field_reversed_reciprocity</code><span aria-hidden="true"> · </span><code>casimir_transport_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>casimir_field_route_establishes_theory_model_grounded_reciprocity</code><span aria-hidden="true"> · </span><code>casimir_field_route_transfers_every_shared_reciprocal_transport_claim</code><span aria-hidden="true"> · </span><code>casimir_zero_and_magnetic_routes_establish_theory_model_grounded_reciprocity</code><span aria-hidden="true"> · </span><code>casimir_general_reciprocity_from_paper_routes</code><span aria-hidden="true"> · </span><code>selected_equation_eighteen_formulas_are_retained</code><span aria-hidden="true"> · </span><code>selected_equal_parity_pair_is_reciprocal_at_zero_field</code><span aria-hidden="true"> · </span><code>selected_odd_parity_pair_is_reciprocal_at_zero_field</code><span aria-hidden="true"> · </span><code>selected_opposite_parity_pair_is_antisymmetric_at_zero_field</code><span aria-hidden="true"> · </span><code>selected_equal_parity_pair_is_reciprocal_under_field_reversal</code><span aria-hidden="true"> · </span><code>selected_odd_parity_pair_is_reciprocal_under_field_reversal</code><span aria-hidden="true"> · </span><code>selected_opposite_parity_pair_is_antisymmetric_under_field_reversal</code><span aria-hidden="true"> · </span><code>reciprocal_transport_explains_but_does_not_thermodynamically_justify_pseudostatic_reasoning</code><span aria-hidden="true"> · </span><code>thermomolecular_route_retains_original_small_and_large_orifice_energies</code><span aria-hidden="true"> · </span><code>heat_kernel_reciprocity_derives_actual_column_divergences</code><span aria-hidden="true"> · </span><code>heat_current_source_conditions_derive_actual_bulk_equivalence</code><span aria-hidden="true"> · </span><code>heat_current_symmetry_requires_a_representative_convention</code><span aria-hidden="true"> · </span><code>reversal_invariant_zero_field_gives_resistance_symmetry</code><span aria-hidden="true"> · </span><code>all_four_poles_and_field_reversal_give_resistance_and_hall_parities</code><span aria-hidden="true"> · </span><code>electrical_route_retains_original_field_reversed_odd_hall_tensor</code><span aria-hidden="true"> · </span><code>named_reciprocity_output_does_not_supply_selected_equations_eighteen</code><span aria-hidden="true"> · </span><code>physically_fixed_divergence_does_not_select_a_unique_current</code><span aria-hidden="true"> · </span><code>one_reciprocal_four_pole_does_not_make_every_four_pole_reciprocal</code><span aria-hidden="true"> · </span><code>stationary_virtual_entropy_does_not_supply_thermodynamic_proof</code><span aria-hidden="true"> · </span><code>casimir_realizes_shared_field_reversal_boundary</code><span aria-hidden="true"> · </span><code>positive_entropy_curvature_does_not_fix_the_quadratic_entropy_deviation</code><span aria-hidden="true"> · </span><code>quadratic_entropy_does_not_supply_the_gaussian_equilibrium_probability</code><span aria-hidden="true"> · </span><code>gaussian_equilibrium_probability_does_not_fix_the_conjugate_variable</code><span aria-hidden="true"> · </span><code>the_conjugate_variable_does_not_fix_the_fluctuation_covariance</code><span aria-hidden="true"> · </span><code>fluctuation_covariance_does_not_fix_conjugate_covariance_normalization</code><span aria-hidden="true"> · </span><code>a_positive_microscopic_lag_does_not_supply_a_later_regression_interval</code><span aria-hidden="true"> · </span><code>a_post_lag_interval_need_not_precede_macroscopic_relaxation</code><span aria-hidden="true"> · </span><code>zero_instantaneous_derivative_does_not_supply_nonzero_lagged_regression</code><span aria-hidden="true"> · </span><code>finite_time_displacement_does_not_fix_the_coarse_regression_derivative</code><span aria-hidden="true"> · </span><code>complete_gaussian_fluctuation_data_do_not_supply_the_regression_window</code><span aria-hidden="true"> · </span><code>an_intermediate_regression_window_does_not_supply_positive_entropy_curvature</code><span aria-hidden="true"> · </span><code>a_small_orifice_does_not_fix_its_molecular_transport_energy</code><span aria-hidden="true"> · </span><code>small_orifice_energy_does_not_fix_large_orifice_energy</code><span aria-hidden="true"> · </span><code>the_small_orifice_regime_does_not_supply_the_large_orifice_regime</code><span aria-hidden="true"> · </span><code>a_temperature_gradient_does_not_fix_the_knudsen_pressure_ratio</code><span aria-hidden="true"> · </span><code>the_knudsen_pressure_law_does_not_fix_small_orifice_transport_energy</code><span aria-hidden="true"> · </span><code>stationary_virtual_entropy_does_not_eliminate_irreversible_entropy_production</code><span aria-hidden="true"> · </span><code>small_orifice_transport_energy_does_not_force_virtual_entropy_cancellation</code><span aria-hidden="true"> · </span><code>a_positive_magnetic_field_does_not_supply_its_reversed_field</code><span aria-hidden="true"> · </span><code>field_reversal_does_not_fix_the_cross_resistance_coefficient</code><span aria-hidden="true"> · </span><code>field_reversed_cross_resistance_does_not_imply_same_field_symmetry</code><span aria-hidden="true"> · </span><code>even_symmetric_resistance_does_not_force_an_odd_hall_response</code><span aria-hidden="true"> · </span><code>an_odd_hall_parity_does_not_supply_a_nonzero_hall_response</code><span aria-hidden="true"> · </span><code>an_odd_hall_response_does_not_force_even_symmetric_resistance</code><span aria-hidden="true"> · </span><code>one_selected_four_pole_does_not_cover_the_required_four_pole_family</code><span aria-hidden="true"> · </span><code>certified_four_pole_coverage_does_not_fix_odd_hall_response</code><span aria-hidden="true"> · </span><code>zero_field_resistance_symmetry_does_not_extend_to_fixed_nonzero_field</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (11)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>fluctuation_statistics_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>correlation_parity_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>regression_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>reciprocal_transport_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>reciprocal_result_retains_selected_equation_eighteen_formula_package</code><span aria-hidden="true"> · </span><code>thermomolecular_pressure_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>heat_current_representation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>electrical_four_poles_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (15)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>reciprocal_route_exposes_equations_eighteen_a_b_c_and_prime</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>fluctuation_correlation_and_regression_inputs_are_premise_free</code><span aria-hidden="true"> · </span><code>reciprocal_and_thermomolecular_inputs_are_premise_free</code><span aria-hidden="true"> · </span><code>heat_current_inputs_are_premise_free</code><span aria-hidden="true"> · </span><code>electrical_inputs_are_premise_free</code><span aria-hidden="true"> · </span><code>early_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>late_result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>reciprocal_transport_retains_regression_principle</code><span aria-hidden="true"> · </span><code>heat_current_result_retains_interpretive_convention</code><span aria-hidden="true"> · </span><code>electrical_tensor_result_retains_all_four_pole_calculation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (38)</h3>
+            <p class="identifier-run"><code>fluctuationStatisticsSetup</code><span aria-hidden="true"> · </span><code>fluctuationStatisticsCalculation</code><span aria-hidden="true"> · </span><code>fluctuationStatisticsResult</code><span aria-hidden="true"> · </span><code>selectedParityCalculation</code><span aria-hidden="true"> · </span><code>correlationReversalConditions</code><span aria-hidden="true"> · </span><code>correlationReversalSetup</code><span aria-hidden="true"> · </span><code>correlationParityCalculation</code><span aria-hidden="true"> · </span><code>correlationReversalResult</code><span aria-hidden="true"> · </span><code>regressionScopeSetup</code><span aria-hidden="true"> · </span><code>regressionHypothesis</code><span aria-hidden="true"> · </span><code>regressionIndependenceAssessment</code><span aria-hidden="true"> · </span><code>regressionScopeResult</code><span aria-hidden="true"> · </span><code>sharedZeroFieldSetup</code><span aria-hidden="true"> · </span><code>sharedMagneticFieldSetup</code><span aria-hidden="true"> · </span><code>sharedZeroCoefficientCalculation</code><span aria-hidden="true"> · </span><code>sharedMagneticCoefficientCalculation</code><span aria-hidden="true"> · </span><code>generalReciprocityResult</code><span aria-hidden="true"> · </span><code>selectedEqualParityReciprocity</code><span aria-hidden="true"> · </span><code>selectedOppositeParityAntisymmetry</code><span aria-hidden="true"> · </span><code>thermomolecularSetup</code><span aria-hidden="true"> · </span><code>thermomolecularCalculation</code><span aria-hidden="true"> · </span><code>pseudoThermostaticAssessment</code><span aria-hidden="true"> · </span><code>thermomolecularResult</code><span aria-hidden="true"> · </span><code>heatCurrentRepresentationSetup</code><span aria-hidden="true"> · </span><code>divergenceEquivalenceBridge</code><span aria-hidden="true"> · </span><code>heatCurrentAmbiguityCalculation</code><span aria-hidden="true"> · </span><code>heatCurrentConvention</code><span aria-hidden="true"> · </span><code>heatCurrentConventionCalculation</code><span aria-hidden="true"> · </span><code>heatCurrentRepresentationResult</code><span aria-hidden="true"> · </span><code>electricalFourPoleSetup</code><span aria-hidden="true"> · </span><code>selectedFourPoleCalculation</code><span aria-hidden="true"> · </span><code>everyFourPoleReciprocal</code><span aria-hidden="true"> · </span><code>oneFourPoleInsufficient</code><span aria-hidden="true"> · </span><code>allFourPoleTensorCalculation</code><span aria-hidden="true"> · </span><code>zeroFieldReversalInvariant</code><span aria-hidden="true"> · </span><code>magneticResistanceRelation</code><span aria-hidden="true"> · </span><code>magneticResistanceCalculation</code><span aria-hidden="true"> · </span><code>electricalFourPoleResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (38)</h3>
+            <p class="identifier-run"><code>statisticsSetup</code><span aria-hidden="true"> · </span><code>statisticsCalculation</code><span aria-hidden="true"> · </span><code>statisticsResult</code><span aria-hidden="true"> · </span><code>parityCalculation</code><span aria-hidden="true"> · </span><code>correlationConditions</code><span aria-hidden="true"> · </span><code>correlationSetup</code><span aria-hidden="true"> · </span><code>correlationCalculation</code><span aria-hidden="true"> · </span><code>correlationResult</code><span aria-hidden="true"> · </span><code>regressionSetup</code><span aria-hidden="true"> · </span><code>regressionHypothesis</code><span aria-hidden="true"> · </span><code>regressionAssessment</code><span aria-hidden="true"> · </span><code>regressionResult</code><span aria-hidden="true"> · </span><code>zeroSetup</code><span aria-hidden="true"> · </span><code>magneticSetup</code><span aria-hidden="true"> · </span><code>zeroCoefficient</code><span aria-hidden="true"> · </span><code>magneticCoefficient</code><span aria-hidden="true"> · </span><code>generalReciprocity</code><span aria-hidden="true"> · </span><code>equalParityReciprocity</code><span aria-hidden="true"> · </span><code>oppositeParityAntisymmetry</code><span aria-hidden="true"> · </span><code>thermomolecularSetup</code><span aria-hidden="true"> · </span><code>thermomolecularCalculation</code><span aria-hidden="true"> · </span><code>pseudoThermostaticAssessment</code><span aria-hidden="true"> · </span><code>thermomolecularResult</code><span aria-hidden="true"> · </span><code>heatCurrentSetup</code><span aria-hidden="true"> · </span><code>divergenceBridge</code><span aria-hidden="true"> · </span><code>heatAmbiguityCalculation</code><span aria-hidden="true"> · </span><code>heatConvention</code><span aria-hidden="true"> · </span><code>heatConventionCalculation</code><span aria-hidden="true"> · </span><code>heatCurrentResult</code><span aria-hidden="true"> · </span><code>electricalSetup</code><span aria-hidden="true"> · </span><code>selectedFourPoleCalculation</code><span aria-hidden="true"> · </span><code>allFourPoles</code><span aria-hidden="true"> · </span><code>oneFourPoleInsufficient</code><span aria-hidden="true"> · </span><code>tensorCalculation</code><span aria-hidden="true"> · </span><code>zeroFieldInvariant</code><span aria-hidden="true"> · </span><code>magneticRelation</code><span aria-hidden="true"> · </span><code>magneticCalculation</code><span aria-hidden="true"> · </span><code>electricalResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (38)</h3>
+            <p class="identifier-run"><code>stateStatisticsSetup</code><span aria-hidden="true"> · </span><code>supplyStatisticsCalculation</code><span aria-hidden="true"> · </span><code>deriveStatisticsResult</code><span aria-hidden="true"> · </span><code>supplyParityCalculation</code><span aria-hidden="true"> · </span><code>stateCorrelationConditions</code><span aria-hidden="true"> · </span><code>stateCorrelationSetup</code><span aria-hidden="true"> · </span><code>supplyCorrelationCalculation</code><span aria-hidden="true"> · </span><code>deriveCorrelationResult</code><span aria-hidden="true"> · </span><code>stateRegressionSetup</code><span aria-hidden="true"> · </span><code>stateRegressionHypothesis</code><span aria-hidden="true"> · </span><code>stateRegressionAssessment</code><span aria-hidden="true"> · </span><code>deriveRegressionResult</code><span aria-hidden="true"> · </span><code>stateZeroSetup</code><span aria-hidden="true"> · </span><code>stateMagneticSetup</code><span aria-hidden="true"> · </span><code>supplyZeroCoefficient</code><span aria-hidden="true"> · </span><code>supplyMagneticCoefficient</code><span aria-hidden="true"> · </span><code>deriveGeneralReciprocity</code><span aria-hidden="true"> · </span><code>deriveEqualParityReciprocity</code><span aria-hidden="true"> · </span><code>deriveOppositeParityAntisymmetry</code><span aria-hidden="true"> · </span><code>stateThermomolecularSetup</code><span aria-hidden="true"> · </span><code>supplyThermomolecularCalculation</code><span aria-hidden="true"> · </span><code>statePseudoThermostaticAssessment</code><span aria-hidden="true"> · </span><code>deriveThermomolecularResult</code><span aria-hidden="true"> · </span><code>stateHeatCurrentSetup</code><span aria-hidden="true"> · </span><code>stateDivergenceBridge</code><span aria-hidden="true"> · </span><code>supplyHeatAmbiguityCalculation</code><span aria-hidden="true"> · </span><code>stateHeatConvention</code><span aria-hidden="true"> · </span><code>supplyHeatConventionCalculation</code><span aria-hidden="true"> · </span><code>deriveHeatCurrentResult</code><span aria-hidden="true"> · </span><code>stateElectricalSetup</code><span aria-hidden="true"> · </span><code>supplySelectedFourPoleCalculation</code><span aria-hidden="true"> · </span><code>stateAllFourPoles</code><span aria-hidden="true"> · </span><code>stateOneFourPoleInsufficient</code><span aria-hidden="true"> · </span><code>supplyTensorCalculation</code><span aria-hidden="true"> · </span><code>stateZeroFieldInvariant</code><span aria-hidden="true"> · </span><code>stateMagneticRelation</code><span aria-hidden="true"> · </span><code>supplyMagneticCalculation</code><span aria-hidden="true"> · </span><code>deriveElectricalResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (7)</h3>
+            <p class="identifier-run"><code>fluctuationStatistics</code><span aria-hidden="true"> · </span><code>correlationParity</code><span aria-hidden="true"> · </span><code>regressionScope</code><span aria-hidden="true"> · </span><code>reciprocalTransport</code><span aria-hidden="true"> · </span><code>thermomolecularPressure</code><span aria-hidden="true"> · </span><code>heatCurrentRepresentation</code><span aria-hidden="true"> · </span><code>electricalFourPoles</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (7)</h3>
+            <p class="identifier-run"><code>equilibriumFluctuationStatistics</code><span aria-hidden="true"> · </span><code>paritySensitiveMicroscopicReversal</code><span aria-hidden="true"> · </span><code>independentRegressionHypothesis</code><span aria-hidden="true"> · </span><code>fieldReversedReciprocity</code><span aria-hidden="true"> · </span><code>pseudoThermostaticQualification</code><span aria-hidden="true"> · </span><code>currentRepresentativeAmbiguity</code><span aria-hidden="true"> · </span><code>fourPoleAndHallConsequences</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="fluctuationStatistics">
+        <h3 data-route-field="identifier"><code>fluctuationStatistics</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>equilibriumFluctuationStatistics</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateStatisticsSetup</code>, <code>supplyStatisticsCalculation</code>, <code>deriveStatisticsResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>statisticsResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="correlationParity">
+        <h3 data-route-field="identifier"><code>correlationParity</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>paritySensitiveMicroscopicReversal</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>fluctuationStatistics</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyParityCalculation</code>, <code>stateCorrelationConditions</code>, <code>stateCorrelationSetup</code>, <code>supplyCorrelationCalculation</code>, <code>deriveCorrelationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>correlationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="regressionScope">
+        <h3 data-route-field="identifier"><code>regressionScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>independentRegressionHypothesis</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRegressionSetup</code>, <code>stateRegressionHypothesis</code>, <code>stateRegressionAssessment</code>, <code>deriveRegressionResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>regressionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="reciprocalTransport">
+        <h3 data-route-field="identifier"><code>reciprocalTransport</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>fieldReversedReciprocity</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>correlationParity</code>, <code>regressionScope</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateZeroSetup</code>, <code>stateMagneticSetup</code>, <code>supplyZeroCoefficient</code>, <code>supplyMagneticCoefficient</code>, <code>deriveGeneralReciprocity</code>, <code>deriveEqualParityReciprocity</code>, <code>deriveOppositeParityAntisymmetry</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>generalReciprocity</code>, <code>equalParityReciprocity</code>, <code>oppositeParityAntisymmetry</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="thermomolecularPressure">
+        <h3 data-route-field="identifier"><code>thermomolecularPressure</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>pseudoThermostaticQualification</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateThermomolecularSetup</code>, <code>supplyThermomolecularCalculation</code>, <code>statePseudoThermostaticAssessment</code>, <code>deriveThermomolecularResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>thermomolecularResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="heatCurrentRepresentation">
+        <h3 data-route-field="identifier"><code>heatCurrentRepresentation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>currentRepresentativeAmbiguity</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateHeatCurrentSetup</code>, <code>stateDivergenceBridge</code>, <code>supplyHeatAmbiguityCalculation</code>, <code>stateHeatConvention</code>, <code>supplyHeatConventionCalculation</code>, <code>deriveHeatCurrentResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>heatCurrentResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="electricalFourPoles">
+        <h3 data-route-field="identifier"><code>electricalFourPoles</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>fourPoleAndHallConsequences</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateElectricalSetup</code>, <code>supplySelectedFourPoleCalculation</code>, <code>stateAllFourPoles</code>, <code>stateOneFourPoleInsufficient</code>, <code>supplyTensorCalculation</code>, <code>stateZeroFieldInvariant</code>, <code>stateMagneticRelation</code>, <code>supplyMagneticCalculation</code>, <code>deriveElectricalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>electricalResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong>
+      This edition translates proposition-valued Lean content into expository
+      physics prose while preserving route boundaries and epistemic qualifiers.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/Casimir1945.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/Casimir1945/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/Casimir1945/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>
+    ← Return to reading
+  </button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-statistics","label":"Setup: Gaussian equilibrium statistics","terms":["Gaussian equilibrium statistics","Gaussian fluctuation distribution","quadratic entropy","conjugate covariance"]},
+      {"target":"concept-parity","label":"Concept: time-reversal parity","terms":["time-reversal parity","even variables","odd variable","parity classification"]},
+      {"target":"concept-correlation","label":"Result: correlation reversal","terms":["correlation reversal","parity-sensitive reversed correlation","correlation parity"]},
+      {"target":"concept-regression","label":"Hypothesis: regression","terms":["regression hypothesis","regression principle","average fluctuation regression","intermediate-time regression"]},
+      {"target":"concept-reciprocity","label":"Result: field-reversed reciprocity","terms":["field-reversed reciprocity","reciprocal transport","general reciprocity","kinetic reciprocity"]},
+      {"target":"concept-equal","label":"Parity case: equal","terms":["equal-parity symmetry","equal-parity coefficients","two selected even variables"]},
+      {"target":"concept-opposite","label":"Parity case: opposite","terms":["opposite-parity antisymmetry","opposite-parity coefficients","selected even and odd variables"]},
+      {"target":"concept-thermomolecular","label":"Application: thermomolecular pressure","terms":["thermomolecular pressure","Knudsen pressure law","stationary concentration difference"]},
+      {"target":"concept-pseudo","label":"Qualification: pseudo-thermostatic","terms":["pseudo-thermostatic reasoning","virtual-entropy argument","thermodynamic proof"]},
+      {"target":"concept-current","label":"Representation: heat current","terms":["heat-current representative","local heat current","current representative","divergence-free additions"]},
+      {"target":"concept-convention","label":"Convention: vacuum and shape","terms":["vacuum-and-shape convention","selected representative","symmetric representative"]},
+      {"target":"concept-four-pole","label":"Application: electrical four-pole","terms":["electrical four-pole","four-pole","all lead arrangements","all-four-pole"]},
+      {"target":"concept-hall","label":"Result: Hall parity","terms":["Hall parity decomposition","antisymmetric Hall tensor","symmetric resistance tensor","Hall response"]},
+      {"target":"concept-shared","label":"Framework: shared reciprocal transport","terms":["shared reciprocal-transport model","shared transport setups","selected-field route","grounded reciprocity"]},
+      {"target":"eq-statistics","label":"Equation 1: fluctuation statistics","terms":["positive quadratic entropy form","normalized conjugate covariance"]},
+      {"target":"eq-correlation-parity","label":"Equation 2: correlation parity","terms":["reversed correlation","magnetic reversal"]},
+      {"target":"eq-regression-window","label":"Equation 3: regression window","terms":["microscopic lag","observation interval","relaxation time","instantaneous derivative"]},
+      {"target":"eq-general-reciprocity","label":"Equation 4: general reciprocity","terms":["coefficient calculations","main formal conclusion"]},
+      {"target":"eq-zero-field-parity","label":"Equation 5a: zero-field parity cases","terms":["L₁₂(0)","Lₒ₁,ₒ₂(0)","mixed-parity sign"]},
+      {"target":"eq-field-reversed-parity","label":"Equation 5b: field-reversed parity cases","terms":["L₁₂(H)","L₁ₒ(H)","additional minus sign"]},
+      {"target":"eq-thermomolecular","label":"Equation 6: thermomolecular result","terms":["cross-coefficient relation","molecular energy calculation"]},
+      {"target":"eq-current-ambiguity","label":"Equation 7: current ambiguity","terms":["physically equivalent","same divergence"]},
+      {"target":"eq-resistance-reversal","label":"Equation 8: resistance reversal","terms":["field-reversed resistance relation","R_ik"]},
+      {"target":"eq-hall-parity","label":"Equation 9: Hall parity","terms":["zero-field symmetry","even in field","odd in field"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

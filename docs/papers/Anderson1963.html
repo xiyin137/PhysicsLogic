@@ -1,0 +1,1025 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Anderson's 1963 plasmon, gauge-invariance, and mass paper.">
+  <title>Plasmons, Gauge Invariance, and Mass — The Logical Anatomy of Anderson 1963</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 008</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Collective modes and gauge response</p>
+      <h1>Plasmons, Gauge Invariance, and Mass</h1>
+      <p class="subtitle">
+        The logical anatomy of the finite-frequency plasma spectrum,
+        the bare-response spectrum criterion, Coulomb conversion of a Goldstone mode,
+        and the qualified massive-vector analogy
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> P. W. Anderson</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.Anderson1963</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">Long-range electromagnetic coupling converts the uncoupled matter Goldstone mode into a finite-mass plasmon, leaving no zero-mass excitation in the final physical spectrum</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">9 routes · 37 semantic claims · 1 imported Goldstone result · 2 open extensions</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization keeps nine routes distinct. A self-consistent
+          electron-plasma response calculation begins with the electromagnetic
+          field equation, conducting-matter response, and induced field. It
+          yields a finite-frequency pole, excludes transverse propagation below
+          the plasma frequency, and supplies one longitudinal and two transverse
+          modes sharing a long-wavelength frequency. A dependent route then
+          shows that observable gauge invariance and charge conservation coexist
+          with this finite-frequency spectrum; neither principle forces a
+          massless physical vector mode. A separate bare-response route retains
+          Anderson's criterion that a zero-mass pole places support at zero mass
+          in the undressed matter spectrum, without making that a conclusion
+          about the interacting physical spectrum. A superconducting route first
+          removes the long-range Coulomb interaction. In this uncoupled matter
+          spectrum, an imported Goldstone calculation turns spontaneous breaking
+          of the selected continuous matter symmetry into a gapless collective
+          mode. The physical interacting spectrum is a different object: the
+          dynamical electromagnetic field and long-range Coulomb interaction are
+          present, the fermion spectrum is gapped, and the paper’s conversion
+          calculation turns the uncoupled Goldstone mode into a finite-frequency,
+          finite-mass plasmon. The converted mode belongs to the physical
+          spectrum, the original zero mode does not, and the final spectrum has
+          no zero-mass excitations. An independent route distinguishes the
+          paper’s representation-level “gauge noninvariance” of the superconducting
+          state from gauge invariance of observable response. The three plasma
+          modes motivate a massive relativistic vector analogy, but only as an
+          interpretive inference from a nonrelativistic system whose longitudinal
+          and transverse dispersions are inequivalent. Non-Abelian gauge groups
+          and a finite-mass account of baryon conservation remain expressly open.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement,
+        dependency, equation, epistemic qualifier, and source locator in this
+        edition is taken only from <code>Anderson1963.lean</code>,
+        <code>Anderson1963/SourceMap.lean</code>, and
+        <code>Anderson1963/Coverage.lean</code>. Implication-valued
+        calculations, criteria, and interpretations remain independent
+        hypotheses; dependent routes rebuild their full setups from certified
+        predecessor outputs plus explicit premise-free local claims, and every
+        nonempty-premise step recovers its semantics from the checked premise
+        map.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#plasma-response">2 · Plasma response</a>
+      <a href="#gauge-invariance">3 · Gauge-invariant mass</a>
+      <a href="#bare-response-criterion">4 · Bare response criterion</a>
+      <a href="#uncoupled-goldstone">5 · Uncoupled Goldstone mode</a>
+      <a href="#mode-conversion">6 · Coulomb conversion</a>
+      <a href="#representation-gauge">7 · Representation and observables</a>
+      <a href="#relativistic-analogy">8 · Relativistic analogy</a>
+      <a href="#scope-boundaries">9 · Scope and boundaries</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>The argument compares two spectra; it does not identify a matter representation with the observable gauge response</h2>
+        </div>
+
+        <p class="lead dropcap">
+          The central logical move is a controlled change of physical system.
+          Before long-range electromagnetic coupling, the broken-symmetry matter
+          spectrum contains a gapless collective mode. After the dynamical gauge
+          field and Coulomb interaction are included, the physical spectrum
+          contains a finite-frequency plasmon instead. A parallel plasma-response
+          calculation shows why a finite threshold is compatible with gauge
+          invariance and conservation, while a separate bare-response criterion
+          keeps zero-mass support scoped to the undressed spectrum.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-columns">
+            <div class="route-branch">
+              <div class="route-node mode">
+                <strong>Self-consistent plasma response</strong>
+                <span>finite pole · no transverse propagation below threshold · one longitudinal and two transverse modes</span>
+              </div>
+              <div class="route-arrow" aria-hidden="true">↓</div>
+              <div class="route-node extension">
+                <strong>Gauge-invariant finite-frequency response</strong>
+                <span>observable gauge invariance · charge conservation · nonzero threshold</span>
+              </div>
+              <div class="route-arrow" aria-hidden="true">↓</div>
+              <div class="route-node extension">
+                <strong>Qualified vector analogy</strong>
+                <span>three long-wavelength modes · nonrelativistic and dispersion qualifications</span>
+              </div>
+            </div>
+            <div class="route-branch">
+              <div class="route-node entropy">
+                <strong>Uncoupled broken matter</strong>
+                <span>continuous exact matter symmetry · inequivalent vacua · Coulomb interaction absent</span>
+              </div>
+              <div class="route-arrow" aria-hidden="true">↓</div>
+              <div class="route-node extension">
+                <strong>Scoped Goldstone result</strong>
+                <span>imported calculation · gapless mode in the uncoupled matter spectrum</span>
+              </div>
+              <div class="route-arrow" aria-hidden="true">↓</div>
+              <div class="route-node primary">
+                <strong>Physical mode conversion</strong>
+                <span>Coulomb and gauge coupling · finite plasmon · original zero mode absent · no zero-mass excitation</span>
+              </div>
+            </div>
+          </div>
+          <div class="route-independent">
+            <div class="route-columns">
+              <div class="route-node">
+                <strong>Bare-response spectrum criterion</strong>
+                <span>zero-mass pole · undressed matter spectrum reaches zero mass</span>
+              </div>
+              <div class="route-node">
+                <strong>Representation/observable distinction</strong>
+                <span>noninvariant superconducting-state representation can coexist with invariant observable response</span>
+              </div>
+              <div class="route-node">
+                <strong>Open particle-physics program</strong>
+                <span>non-Abelian extension unanalyzed · baryon-conservation model unestablished</span>
+              </div>
+            </div>
+          </div>
+          <figcaption id="route-caption">
+            Figure 1. The nine source-mapped routes. Plasma response and
+            uncoupled-matter symmetry breaking begin independently. The main
+            conclusion belongs to the conversion branch; the relativistic
+            analogy and particle-physics program do not supply its proof.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger of the principal transitions</caption>
+          <thead><tr><th>Transition</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Broken matter, plasma equations, conservation, and spectrum-selection setups</td><td><span class="status principle">physical premises</span></td></tr>
+            <tr><td>Goldstone mode in the uncoupled matter spectrum</td><td><span class="status deferred">imported result</span></td></tr>
+            <tr><td>Bare-response pole to undressed-spectrum zero-mass support</td><td><span class="status paper-derivation">paper criterion</span></td></tr>
+            <tr><td>Self-consistent plasma response and Coulomb mode conversion</td><td><span class="status paper-derivation">paper calculations</span></td></tr>
+            <tr><td>Separation of representation language from observable gauge invariance</td><td><span class="status paper-derivation">paper distinction</span></td></tr>
+            <tr><td>Massive relativistic vector comparison</td><td><span class="status interpretation">interpretive inference</span></td></tr>
+            <tr><td>Nonrelativistic and unequal-dispersion caveats</td><td><span class="status approximation">controlled qualification</span></td></tr>
+            <tr><td>Non-Abelian and baryon-conservation extensions</td><td><span class="status open">open obligations</span></td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note">
+          <h3>What Lean checks</h3>
+          <p>
+            Lean checks that each named setup and calculation yields only its
+            declared spectrum, mode, invariance, analogy, or scope conclusion.
+            The response functions, bare-response spectral criterion, dispersion
+            analysis, Goldstone calculation, and Coulomb conversion remain
+            explicit proposition-valued inputs. The source graph separately
+            checks that these contracts are not manufactured from their own
+            antecedents, while the gauge, conversion, and analogy setups really
+            consume certified earlier outputs;
+            no detailed many-body or field-theoretic calculation is recreated.
+          </p>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Source-sensitive mode conversion</span><span class="status deduction">response derivation retained</span></div><p>The source theorem executes Anderson's self-consistent plasma response and undressed-spectrum pole criterion, obtains the uncoupled Goldstone mode, derives the superconducting conversion setup from local electromagnetic and Coulomb premises, and only then realizes the shared mechanism. The finite-frequency endpoint does not certify this derivation by itself.</p><span class="source-anchor"><code>uncoupled_goldstone_and_coulomb_inputs_make_conversion_setup</code> · <code>andersonModeConversionDerivationObtains</code> · <code>plasma_response_and_superconducting_gauge_mixing_realize_source_mechanistic_mode_conversion_explanation</code></span></div>
+      </section>
+
+      <section id="plasma-response">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>Self-consistent induced fields move free propagation to a finite plasma frequency</h2>
+        </div>
+
+        <p class="lead">
+          The independent plasma route begins with an electromagnetic field
+          equation, the response of conducting matter, and the requirement that
+          the induced field be included self-consistently. The paper’s response
+          calculation then locates the free-propagation pole at a finite
+          frequency rather than at zero.
+        </p>
+
+        <div class="equation" id="eq-plasma-response">
+          field equation + conducting response + self-consistent induced field
+          <br>⟹ ω<sub>pole</sub> = ω<sub>p</sub> &gt; 0,
+          &nbsp; no transverse propagation for ω &lt; ω<sub>p</sub>,
+          &nbsp; 1 longitudinal + 2 transverse modes at long wavelength.
+          <span class="condition">schematic notation for the five predicate outputs of the encoded response calculation</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>
+          The longitudinal plasmon and the transverse plasma modes share their
+          long-wavelength frequency. This shared threshold is the spectral fact
+          later used in the massive-vector analogy. The route itself remains a
+          nonrelativistic electron-plasma calculation.
+        </p>
+
+        <p>The selected scalar readout retains Anderson's printed conductor-pole formulas: K = ne<sup>2</sup>/M, m<sup>2</sup> = −p<sup>2</sup> = 4πK, and m<sup>2</sup> = ω<sup>2</sup> − k<sup>2</sup> = ω<sub>p</sub><sup>2</sup> with ω<sub>p</sub><sup>2</sup> = 4πne<sup>2</sup>/M. The formula projection <code>plasma_response_calculation_retains_equations_four_seven_and_eight</code> and source-map audit <code>plasma_response_route_exposes_equations_four_seven_and_eight</code> retain the <code>plasmaPoleFormula</code> atom, <code>responseFormula</code> claim, and <code>retainPlasmaPoleFormula</code> step; <code>all_routes_are_semantically_realizable</code> covers the complete route list. A finite countermodel keeps positive carrier density/mass, nonzero charge, and positive plasma-frequency square while assigning zero response coefficient, so the equation-(4) relation fails. No constant proposition or formula-label truth table is used.</p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Finite-frequency plasma-response theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The setup and response calculation establish the finite pole,
+            low-frequency transverse exclusion, existence of the longitudinal
+            plasmon and transverse modes, and their common long-wavelength
+            frequency as one five-part conclusion.
+          </p>
+          <span class="source-anchor"><code>self_consistent_plasma_response_has_finite_frequency_modes</code> · <code>named_finite_frequency_outputs_do_not_supply_equations_four_seven_and_eight</code> · Physical Review pp. 439–440, equations (1)–(8)</span>
+        </div>
+
+        <details class="audit-disclosure">
+          <summary><span class="audit-kicker">Formal audit</span><strong>Response contract</strong></summary>
+          <div class="audit-content">
+            <p>
+              <code>PlasmaResponseSetup</code> supplies the field equation,
+              conducting response, and self-consistency condition.
+              <code>PlasmaResponseCalculation</code> is a paper derivation whose
+              consequent contains exactly the five outputs described above.
+            </p>
+          </div>
+        </details>
+      </section>
+
+      <section id="gauge-invariance">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>Gauge invariance and charge conservation do not require a zero-frequency physical mode</h2>
+        </div>
+
+        <p class="lead">
+          A dependent route adds two premises to the plasma setup: observable
+          gauge invariance remains preserved, and particle or charge conservation
+          remains preserved. Combining them with the response calculation leaves
+          the finite pole and the low-frequency propagation threshold intact.
+        </p>
+
+        <div class="equation" id="eq-invariant-threshold">
+          observable gauge invariance ∧ charge conservation
+          ∧ finite response pole ∧ no transverse propagation below ω<sub>p</sub>
+          <br>⟹ a gauge-invariant, conserved response with a finite-frequency spectrum.
+          <span class="condition">compatibility statement; gauge invariance is not used as a mass-generating calculation</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Gauge-invariant finite-frequency response theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The invariant plasma setup and the response calculation jointly
+            retain gauge invariance and charge conservation while establishing
+            the finite pole and absence of transverse propagation below the
+            plasma frequency.
+          </p>
+          <span class="source-anchor"><code>gauge_invariance_and_charge_conservation_allow_finite_frequency_plasma</code> · Physical Review p. 439</span>
+        </div>
+
+        <div class="precision-note">
+          <strong>Logical direction.</strong> This route establishes coexistence.
+          It does not derive gauge invariance from the finite pole, and it does
+          not derive the finite pole from gauge invariance alone.
+        </div>
+      </section>
+
+      <section id="bare-response-criterion">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>A bare zero-mass response pole licenses only an undressed-spectrum conclusion</h2>
+        </div>
+
+        <p class="lead">
+          Anderson separates the response before electromagnetic dressing from
+          the final observable spectrum. The formal route therefore starts with
+          two independent facts: long-range Coulomb interaction is absent from
+          the selected matter spectrum, and the bare matter response has a pole
+          at zero mass. A separate paper-local criterion turns those facts into
+          a conclusion only about that undressed spectrum.
+        </p>
+
+        <div class="equation" id="eq-bare-response">
+          Coulomb interaction absent from the selected matter spectrum
+          ∧ bare matter response has a zero-mass pole
+          <br>⟹ the undressed matter spectrum extends to zero mass.
+          <span class="condition">the conclusion is not a claim about the final interacting physical spectrum</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Bare-response spectrum theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The explicit pole-to-spectrum criterion consumes the selected
+            undressed response setup and places zero-mass support in the
+            uncoupled matter spectrum. The criterion remains a paper-local
+            physical input rather than an inferred generic mass-generation
+            theorem.
+          </p>
+          <span class="source-anchor"><code>bare_response_pole_places_zero_mass_support_in_undressed_spectrum</code> · Physical Review p. 441</span>
+        </div>
+
+        <div class="precision-note">
+          <strong>Scope of the pole.</strong> The predicate is
+          <code>bareMatterResponseHasZeroMassPole</code>; the conclusion is
+          <code>undressedMatterSpectrumExtendsToZeroMass</code>. Neither name
+          silently substitutes the dressed physical spectrum.
+        </div>
+      </section>
+
+      <section id="uncoupled-goldstone">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>The Goldstone mode belongs to the superconducting matter spectrum before long-range Coulomb coupling</h2>
+        </div>
+
+        <p class="lead">
+          The symmetry-breaking branch begins in a deliberately uncoupled
+          system. The selected matter symmetry is continuous and exact at the
+          level of the matter laws. A superconducting vacuum lies in the selected
+          phase, and the symmetry maps it to a distinct transformed vacuum. The
+          long-range Coulomb interaction is absent from this matter spectrum.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Exact-law / moved-state realization</span><span class="status deduction">definition-preserving bridge</span></div>
+          <p>
+            The same matter setup now also realizes the generic relational
+            statement directly: the symmetry is continuous, the matter law is
+            invariant, and there exists a physically admissible state in the
+            superconducting phase that the transformation moves to a distinct
+            state. This generic predicate deliberately leaves open whether the
+            transformation is physical, descriptive, or gauge-redundant; no such
+            classification is smuggled into the bridge.
+          </p>
+          <span class="source-anchor"><code>uncoupled_matter_setup_realizes_continuous_exact_symmetry_with_moved_state</code></span>
+        </div>
+
+        <div class="equation" id="eq-uncoupled-goldstone">
+          continuous exact matter symmetry + inequivalent symmetry-related vacua
+          + Coulomb interaction absent
+          <br>⟹ a gapless collective mode belongs to the uncoupled matter spectrum.
+          <span class="condition">the implication uses an imported Goldstone calculation scoped to this spectrum</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="proof-chain" aria-label="Uncoupled Goldstone route">
+          <div class="proof-step">
+            <span class="eyebrow">matter setup</span>
+            <strong>Establish spontaneous breaking</strong>
+            <p>The exact continuous matter symmetry connects distinct vacua in the superconducting phase.</p>
+          </div>
+          <div class="chain-arrow" aria-hidden="true">→</div>
+          <div class="proof-step">
+            <span class="eyebrow">interaction switch-off</span>
+            <strong>Keep Coulomb absent</strong>
+            <p>The spectrum is the undressed matter spectrum, not the final interacting spectrum.</p>
+          </div>
+          <div class="chain-arrow" aria-hidden="true">→</div>
+          <div class="proof-step">
+            <span class="eyebrow">imported result</span>
+            <strong>Place the Goldstone mode in that spectrum</strong>
+            <p>The spectral bridge supplies gaplessness and spectrum membership together.</p>
+          </div>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Scoped uncoupled Goldstone-spectrum theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The broken-matter setup and imported calculation establish a
+            direct output-led result containing the moved vacua and a specific
+            selected gapless collective mode in the uncoupled matter spectrum.
+            The conclusion does not yet concern the physical spectrum after
+            electromagnetic coupling.
+          </p>
+          <span class="source-anchor"><code>uncoupled_matter_inputs_realize_structural_goldstone_spectrum_explanation</code> · <code>uncoupled_matter_inputs_realize_source_structural_goldstone_spectrum_explanation</code> · <code>uncoupled_superconductor_has_gapless_mode_in_matter_spectrum</code> · Physical Review p. 441</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>Shared spectrum grounding</h3>
+          <p>
+            <code>toBrokenSymmetrySpectrumContext</code> realizes the
+            paper-local setup in the shared broken-symmetry spectrum framework.
+            Separate grounding identifies the selected theory as the
+            superconductor and the represented world as the uncoupled matter
+            spectrum. It requires the broken, Coulomb-decoupled setup but does
+            not assume the Goldstone calculation or its spectral output. The
+            separate structural explanation is restricted to this uncoupled
+            spectrum and does not survive into the coupled spectrum by name.
+          </p>
+        </div>
+      </section>
+
+      <section id="mode-conversion">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>Restoring the dynamical gauge field converts the zero mode into a finite-mass plasmon</h2>
+        </div>
+
+        <p class="lead">
+          The conversion setup names two spectra rather than treating coupling
+          as a harmless relabeling. Long-range Coulomb interaction is absent in
+          the uncoupled matter spectrum. In the interacting physical spectrum,
+          the dynamical electromagnetic field is coupled to the superconductor,
+          long-range Coulomb interaction is present, and the fermion spectrum is
+          gapped. Coverage reconstructs this full setup from the certified
+          selected uncoupled Goldstone mode plus these local interaction and
+          gap premises.
+        </p>
+
+        <table>
+          <caption class="table-caption">The before-and-after systems encoded in the conversion route</caption>
+          <thead><tr><th>Feature</th><th>Uncoupled matter spectrum</th><th>Interacting physical spectrum</th></tr></thead>
+          <tbody>
+            <tr><td>Long-range Coulomb interaction</td><td>Absent</td><td>Present</td></tr>
+            <tr><td>Dynamical electromagnetic field</td><td>Not included in the selected spectrum</td><td>Coupled to the superconductor</td></tr>
+            <tr><td>Collective bosonic mode</td><td>Gapless Goldstone mode</td><td>Finite-frequency plasmon</td></tr>
+            <tr><td>Original uncoupled mode</td><td>Belongs to this spectrum</td><td>Does not belong to this spectrum</td></tr>
+            <tr><td>Zero-mass physical excitations</td><td>Not the route’s physical-spectrum question</td><td>Absent</td></tr>
+          </tbody>
+        </table>
+
+        <div class="equation" id="eq-mode-conversion">
+          Goldstone<sub>uncoupled</sub> + dynamical electromagnetic field + long-range Coulomb interaction
+          <br>⟹ plasmon<sub>physical</sub> with finite frequency and finite mass,
+          <br>Goldstone<sub>uncoupled</sub> ∉ physical spectrum,
+          &nbsp; no zero-mass excitation in the physical spectrum.
+          <span class="condition">the fermion-spectrum gap is retained in the conversion setup</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box primary-theorem">
+          <div class="theorem-title"><span>Coulomb mode-conversion theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The conversion setup and calculation establish five outputs: mode
+            conversion, finite mass of the plasmon, membership of that plasmon
+            in the interacting physical spectrum, absence of the original
+            Goldstone mode from that spectrum, and absence of all zero-mass
+            physical excitations. The last item is the source map’s main
+            conclusion.
+          </p>
+          <span class="source-anchor"><code>superconducting_conversion_realizes_mechanistic_mode_conversion_explanation</code> · <code>coulomb_coupling_converts_goldstone_mode_in_final_spectrum</code> · Physical Review p. 441</span>
+        </div>
+
+        <p>
+          The shared adapter keeps two logical strengths distinct.
+          <code>superconducting_conversion_exhibits_nonvacuous_shared_mode_conversion</code>
+          certifies the direct, nonvacuous change between the uncoupled and
+          interacting spectra. The stronger
+          <code>broken_matter_coulomb_route_exhibits_nonvacuous_two_spectrum_conversion</code>
+          additionally retains the paper's broken-symmetry Goldstone-spectrum
+          certificate, so Goldstone provenance is not silently built into
+          every mode-conversion claim. Both established endpoints are
+          output-led; their implication-valued calculations and routes are
+          reconstructed from selected setup and direct spectrum outputs.
+        </p>
+
+        <p>
+          The bare-response route and conversion route also meet in one
+          checked contrast. Zero-mass support remains true of the undressed
+          matter spectrum, while the Coulomb-coupled interacting spectrum has
+          no zero-mass excitation. The two conclusions are compatible because
+          they are predicates of different spectra.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Undressed/physical spectrum contrast theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The bare-response pole criterion and the Coulomb conversion
+            calculation jointly retain zero-mass support before dressing and
+            its absence from the final physical spectrum.
+          </p>
+          <span class="source-anchor"><code>undressed_zero_mass_support_need_not_survive_in_physical_spectrum</code> · Physical Review p. 441</span>
+        </div>
+
+        <p>
+          A second checked theorem places the conceptual point in its sharpest
+          form: observable gauge invariance of the superconductor can be retained
+          at the same time as the interacting physical spectrum has no zero-mass
+          excitation. The conversion calculation, not gauge noninvariance,
+          supplies the spectral conclusion.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Gauge invariance does not force a massless physical mode</span><span class="status deduction">Lean checked</span></div>
+          <p>Observable gauge invariance and the no-zero-mass physical-spectrum result hold together under the conversion hypotheses.</p>
+          <span class="source-anchor"><code>observable_gauge_invariance_does_not_force_massless_physical_mode</code></span>
+        </div>
+
+        <div class="logic-note">
+          <h3>Shared mode-conversion grounding</h3>
+          <p>
+            <code>toBrokenSymmetryModeConversionContext</code> preserves the
+            original mode, converted mode, both spectra, interaction, and
+            superconductor as separately selected data. Grounding requires
+            Anderson's <code>SuperconductingConversionSetup</code>, including
+            the selected gapless mode, Coulomb absence/activity split, and
+            electromagnetic coupling, but no conversion calculation or final
+            spectrum. The grounded theorem transfers every shared claim to
+            both the paper’s superconducting theory and represented
+            superconducting world without collapsing the two spectra.
+          </p>
+        </div>
+      </section>
+
+      <section id="representation-gauge">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>The paper’s noninvariant state representation is not a failure of gauge-invariant observable response</h2>
+        </div>
+
+        <p class="lead">
+          Anderson describes the superconducting ground state in the paper’s
+          terminology as violating gauge invariance. The Lean formalization
+          records that statement at the representation level and keeps it
+          separate from the independently asserted gauge invariance of the
+          superconductor’s observable response.
+        </p>
+
+        <div class="equation" id="eq-gauge-distinction">
+          superconducting-state representation noninvariant
+          ∧ observable superconducting response gauge invariant.
+          <span class="condition">a conjunction of distinct predicates, not an identification or contradiction</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Representation/observable distinction theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The representation-level premise and the observable-invariance
+            premise compose into the paper-local distinction without deriving
+            one from the negation of the other.
+          </p>
+          <span class="source-anchor"><code>representation_noninvariance_can_coexist_with_gauge_invariant_response</code> · Physical Review pp. 439, 442</span>
+        </div>
+
+        <div class="precision-note">
+          <strong>Terminological caution.</strong> This route faithfully retains
+          the paper’s broken-gauge language while preventing it from being read
+          as a theorem that gauge-invariant observables cease to be invariant.
+        </div>
+      </section>
+
+      <section id="relativistic-analogy">
+        <div class="section-head">
+          <span class="section-number">08</span>
+          <h2>Three plasma modes motivate a massive-vector analogy, with the nonrelativistic differences left attached</h2>
+        </div>
+
+        <p class="lead">
+          At long wavelength the electron plasma supplies one longitudinal and
+          two transverse modes at a common finite frequency. The paper compares
+          this three-component structure to a massive relativistic vector boson.
+          The source map classifies that comparison as interpretation rather
+          than as another response calculation.
+        </p>
+
+        <div class="equation" id="eq-vector-analogy">
+          finite pole + three modes at a shared long-wavelength frequency
+          <br>⟹ massive-vector analogy,
+          <span class="condition">but the example is nonrelativistic and its longitudinal and transverse dispersions are inequivalent</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Qualified massive-vector analogy theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>
+            The analogy setup and interpretive bridge yield the massive-vector
+            comparison together with both qualifications. Lean therefore checks
+            the conditional interpretation after rebuilding the setup from the
+            certified finite pole and three-mode plasma response, while
+            preserving the reasons it is
+            not yet a Lorentz-covariant particle-physics construction.
+          </p>
+          <span class="source-anchor"><code>plasma_supports_qualified_massive_vector_analogy</code> · Physical Review pp. 439–440</span>
+        </div>
+      </section>
+
+      <section id="scope-boundaries">
+        <div class="section-head">
+          <span class="section-number">09</span>
+          <h2>The calculated Abelian plasma example leaves the proposed particle-physics extension open</h2>
+        </div>
+
+        <p class="lead">
+          The final route is independent of the spectral proof. It records that
+          the worked example is nonrelativistic, that non-Abelian gauge groups
+          have not been analyzed for the selected electromagnetic field, and
+          that no finite-mass gauge description of baryon conservation has been
+          established.
+        </p>
+
+        <div class="equation" id="eq-open-program">
+          nonrelativistic plasma example
+          ∧ no non-Abelian analysis
+          ∧ no established baryon-conservation model.
+          <span class="condition">open program, not a negative result about whether either extension can exist</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Open particle-physics extension theorem</span><span class="status deduction">Lean checked</span></div>
+          <p>The program-scope premise preserves both absent analyses as explicit unresolved conclusions.</p>
+          <span class="source-anchor"><code>particle_physics_extension_remains_open</code> · Physical Review pp. 441–442</span>
+        </div>
+
+        <h3>What the formal argument does not permit</h3>
+        <table>
+          <caption class="table-caption">Available result versus conclusion not licensed by that result alone</caption>
+          <thead><tr><th>Available result</th><th>Not thereby established</th></tr></thead>
+          <tbody>
+            <tr><td>Spontaneously broken continuous matter symmetry</td><td>A massless mode in the final interacting physical spectrum</td></tr>
+            <tr><td>Gapless Goldstone mode in the uncoupled matter spectrum</td><td>Survival of that same mode after Coulomb and gauge coupling</td></tr>
+            <tr><td>Bare-response zero-mass pole</td><td>Zero-mass support in the dressed physical spectrum</td></tr>
+            <tr><td>Observable gauge invariance</td><td>A zero-frequency or zero-mass physical excitation</td></tr>
+            <tr><td>Three plasma modes with a shared long-wavelength frequency</td><td>A fully relativistic theory with equal longitudinal and transverse dispersions</td></tr>
+            <tr><td>The Abelian superconducting conversion calculation</td><td>A non-Abelian construction or baryon-conservation model</td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note">
+          <h3>The exact main conclusion</h3>
+          <p>
+            The source map selects <em>no zero-mass excitations in the interacting
+            physical spectrum</em> as its main conclusion. The massive-vector
+            analogy and the open particle-physics program remain separate routes,
+            so neither enlarges that conclusion beyond its calculated scope.
+          </p>
+        </div>
+      </section>
+
+      <div class="appendix-break" role="separator" aria-label="Appendices">
+        <span>Appendices</span>
+      </div>
+
+      <section id="selected-state-scope">
+        <h2>Selected-State Scope</h2>
+        <p>Selection refers to the uncoupled superconducting vacuum family. The selected source and transformed vacuum both retain that scope.</p>
+        <p>Vacuum selection does not classify gauge-representative changes as physical transformations and does not determine the coupled spectrum. Those claims require their separate physical inputs.</p>
+        <p class="source-anchor"><code>the_uncoupled_vacua_retain_law_specific_selected_states</code></p>
+      </section>
+
+      <section id="concept-guide" class="appendix-section" data-concept-definition>
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Linked concepts and notation</h2>
+        </div>
+
+        <p class="concept-intro">
+          Linked terms lead to their controlling paper-local definition,
+          theorem, or equation. Spectrum labels are part of the concept, not decoration.
+        </p>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-plasma-response">
+            <h3>Self-consistent plasma response</h3>
+            <p>The electromagnetic field equation and conducting response solved with the induced field included in the response itself.</p>
+            <span class="source-anchor"><code>PlasmaResponseSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-finite-pole">
+            <h3>Finite-frequency pole</h3>
+            <p>The response pole at a nonzero plasma frequency, accompanied by the exclusion of transverse propagation below that threshold.</p>
+            <span class="source-anchor"><code>PlasmaResponseCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-three-modes">
+            <h3>Longitudinal and transverse plasma modes</h3>
+            <p>One longitudinal plasmon and two transverse modes sharing a long-wavelength frequency.</p>
+            <span class="source-anchor"><code>longitudinalAndTransverseModes</code></span>
+          </article>
+          <article class="concept-entry" id="concept-observable-gauge">
+            <h3>Observable gauge invariance</h3>
+            <p>Gauge invariance of the full measurable response, retained alongside charge conservation and a finite-frequency threshold.</p>
+            <span class="source-anchor"><code>GaugeInvariantPlasmaSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-bare-response">
+            <h3>Bare-response spectrum criterion</h3>
+            <p>A zero-mass pole in the undressed matter response places zero-mass support in the corresponding uncoupled spectrum, not automatically in the dressed physical spectrum.</p>
+            <span class="source-anchor"><code>UndressedResponseSpectrumCriterion</code></span>
+          </article>
+          <article class="concept-entry" id="concept-uncoupled-spectrum">
+            <h3>Uncoupled matter spectrum</h3>
+            <p>The superconducting matter spectrum with long-range Coulomb interaction absent; this is where the Goldstone mode is established.</p>
+            <span class="source-anchor"><code>UncoupledMatterBrokenSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-moved-state">
+            <h3>Exact law with a moved state</h3>
+            <p>A continuous symmetry leaves the selected law invariant while moving an admissible superconducting-phase state to a distinct state, without yet classifying the transformation as physical or gauge-redundant.</p>
+            <span class="source-anchor"><code>LawSymmetricMovedStateAt</code></span>
+          </article>
+          <article class="concept-entry" id="concept-goldstone-mode">
+            <h3>Uncoupled Goldstone mode</h3>
+            <p>The imported gapless collective mode associated with the broken continuous matter symmetry before electromagnetic dressing.</p>
+            <span class="source-anchor"><code>UncoupledGoldstoneCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-physical-spectrum">
+            <h3>Interacting physical spectrum</h3>
+            <p>The spectrum with dynamical electromagnetic coupling and long-range Coulomb interaction present.</p>
+            <span class="source-anchor"><code>SuperconductingConversionSetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-mode-conversion">
+            <h3>Coulomb mode conversion</h3>
+            <p>The calculation converting the uncoupled Goldstone mode into a finite-frequency plasmon in the physical spectrum.</p>
+            <span class="source-anchor"><code>CoulombModeConversionCalculation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-no-massless">
+            <h3>No zero-mass physical excitations</h3>
+            <p>The main conclusion about the final interacting spectrum, not a denial of the Goldstone mode in the uncoupled matter spectrum.</p>
+            <span class="source-anchor"><code>physicalSpectrumHasNoZeroMassExcitations</code></span>
+          </article>
+          <article class="concept-entry" id="concept-representation">
+            <h3>Representation-level noninvariance</h3>
+            <p>The paper’s description of the superconducting ground-state representation, explicitly separated from observable gauge invariance.</p>
+            <span class="source-anchor"><code>RepresentationGaugeDistinction</code></span>
+          </article>
+          <article class="concept-entry" id="concept-vector-analogy">
+            <h3>Massive-vector analogy</h3>
+            <p>The interpretive comparison between three finite-frequency plasma modes and the components of a massive relativistic vector boson.</p>
+            <span class="source-anchor"><code>RelativisticAnalogyInterpretation</code></span>
+          </article>
+          <article class="concept-entry" id="concept-nonrelativistic">
+            <h3>Nonrelativistic qualification</h3>
+            <p>The retained fact that the electron-plasma example is nonrelativistic and its longitudinal and transverse dispersions differ.</p>
+            <span class="source-anchor"><code>RelativisticAnalogySetup</code></span>
+          </article>
+          <article class="concept-entry" id="concept-open-program">
+            <h3>Open particle-physics program</h3>
+            <p>The unanalyzed non-Abelian extension and unestablished baryon-conservation model.</p>
+            <span class="source-anchor"><code>ProgramScope</code></span>
+          </article>
+          <article class="concept-entry" id="concept-grounding">
+            <h3>Theory/model/world grounding</h3>
+            <p>Separate bridges tie the uncoupled spectrum and interacting conversion models to their superconducting theory and represented physical systems.</p>
+            <span class="source-anchor"><code>toBrokenSymmetryModeConversionInterpretation</code></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares nine routes and thirty-six semantic atoms.
+          Coverage gives every atom paper-local matter, gauge-field, mode, and
+          spectrum semantics, then certifies each route independently or from
+          its declared predecessor availability. Local gauge, conversion, and
+          analogy inputs are source-mapped before they are joined to inherited
+          outputs.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Dependencies</th><th>Principal output</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Uncoupled matter setup</td><td>—</td><td>Broken matter system with Coulomb absent</td><td><span class="status principle">physical premise</span></td></tr>
+            <tr><td>Uncoupled Goldstone</td><td>Matter setup</td><td>Gapless mode in the uncoupled spectrum</td><td><span class="status deferred">imported result</span></td></tr>
+            <tr><td>Plasma response</td><td>—</td><td>Finite pole, threshold, and three-mode response</td><td><span class="status paper-derivation">calculation</span></td></tr>
+            <tr><td>Gauge-invariant mass</td><td>Plasma response</td><td>Invariant conserved finite-frequency response</td><td><span class="status paper-derivation">derivation</span></td></tr>
+            <tr><td>Undressed spectrum criterion</td><td>—</td><td>Bare pole places zero-mass support in the undressed spectrum</td><td><span class="status paper-derivation">criterion</span></td></tr>
+            <tr><td>Superconducting conversion</td><td>Uncoupled Goldstone + undressed criterion</td><td>Finite plasmon, no zero-mass physical excitation, and spectrum contrast</td><td><span class="status paper-derivation">calculation</span></td></tr>
+            <tr><td>Representation and gauge</td><td>—</td><td>Representation/observable distinction</td><td><span class="status paper-derivation">distinction</span></td></tr>
+            <tr><td>Relativistic analogy</td><td>Plasma response</td><td>Qualified massive-vector analogy</td><td><span class="status interpretation">interpretation</span></td></tr>
+            <tr><td>Program scope</td><td>—</td><td>Non-Abelian and baryon extensions open</td><td><span class="status open">open obligation</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Matter-setup route · <code>uncoupled_matter_setup_route_is_semantically_realized</code></summary><div>Certifies the broken matter setup, including absence of long-range Coulomb interaction from the selected spectrum.</div></details>
+        <details><summary>Goldstone route · <code>uncoupled_goldstone_route_is_semantically_realized</code></summary><div>Consumes the setup certificate and certifies the imported spectral bridge and scoped gapless-mode result.</div></details>
+        <details><summary>Plasma route · <code>plasma_response_route_is_semantically_realized</code></summary><div>Certifies the self-consistent setup, calculation, finite pole, low-frequency exclusion, and three-mode response.</div></details>
+        <details><summary>Gauge route · <code>gauge_invariant_mass_route_is_semantically_realized</code></summary><div>Consumes the plasma certificate and certifies coexistence of invariance, conservation, and finite-frequency response.</div></details>
+        <details><summary>Undressed-criterion route · <code>undressed_spectrum_criterion_route_is_semantically_realized</code></summary><div>Certifies the bare pole setup, explicit pole-to-spectrum criterion, and zero-mass support only in the selected undressed spectrum.</div></details>
+        <details><summary>Conversion route · <code>superconducting_conversion_route_is_semantically_realized</code></summary><div>Consumes the matter, Goldstone, and undressed-criterion certificates and certifies all before-and-after spectrum outputs, including the two-spectrum contrast.</div></details>
+        <details><summary>Representation route · <code>representation_and_gauge_route_is_semantically_realized</code></summary><div>Certifies the distinction between state-representation noninvariance and observable response invariance.</div></details>
+        <details><summary>Analogy route · <code>relativistic_analogy_route_is_semantically_realized</code></summary><div>Consumes the plasma certificate and certifies the analogy together with its controlled qualifications.</div></details>
+        <details><summary>Scope route · <code>program_scope_route_is_semantically_realized</code></summary><div>Certifies both unresolved particle-physics extensions from the program-scope premise.</div></details>
+
+        <div class="logic-note">
+          <h3>Exhaustive semantic coverage</h3>
+          <p>
+            <code>route_semantic_realization_is_exhaustive</code> covers every
+            route identifier. Exact predecessor, independent-contract,
+            certified-setup, result-application, and dependency guards check
+            that route arrows are semantically used rather than decorative.
+            The exhaustive theorem begins with fourteen raw paper-local
+            inputs and constructs all nine route certificates in dependency
+            order; route certificates establish availability but are not mined
+            for atom witnesses.
+            The status audits additionally certify that
+            the uncoupled mode retains its imported Goldstone justification,
+            the vector analogy retains interpretive status, and the particle-
+            physics scope retains an open obligation. Independently of the
+            source-map graph, <code>uncoupled_matter_setup_realizes_continuous_exact_symmetry_with_moved_state</code>
+            exports the matter setup to the generic exact-law / moved-state
+            vocabulary without adding a physical-versus-gauge classification.
+          </p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>
+          P. W. Anderson, <em>Plasmons, Gauge Invariance, and Mass</em>, Physical
+          Review 130 (1963), 439–442. All page locators above are stored in
+          <code>SourceMap.lean</code>.
+        </p>
+      </section>
+      <section id="original-source-valued-physics" class="appendix-section">
+        <h2>Original normal plasma, screened response, and gravitational scope</h2>
+        <p>Carrier data n=1, e=2, M=1 give K=4 and omega_p^2=16pi. At p^2=4pi the self-consistent denominator is 20pi: external field 5 plus induced field -4 gives total field 1, induced current -4, and dressed ratio 1/5. One longitudinal and two transverse modes share the long-wavelength threshold but have distinct finite-momentum squared frequencies 20pi and 25pi.</p>
+        <p>The normal plasma retains matter gap 0 despite gauge-sector gap 16pi; the separate superconductor has matter gap 4 and gauge-sector gap 16pi. Its uncoupled Goldstone gap 0 becomes physical gap 16pi without violating observable gauge invariance. Conducting spectral weight 1 gives Z=0, while ordinary spectral weight 1/2 gives Z=1/2. Localized charge 0 and surface charge 1 preserve total charge 1 and particle count 3.</p>
+        <p>The gravitational frequency scale 4pi G rho has signed mode square -4pi G rho, so 3 phonons plus 2 gravitons give 5 candidate tensor components but no stable massive graviton. Neither a non-Abelian model nor a baryon-gauge conservation model is established. These reconstructed physical instances are protected by 34 physically inhabited Anderson conductor boundaries.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic identifiers (39)</h3>
+            <p class="identifier-run"><code>uncoupled_matter_inputs_realize_structural_goldstone_spectrum_explanation</code><span aria-hidden="true"> · </span><code>uncoupled_matter_inputs_realize_source_structural_goldstone_spectrum_explanation</code></p>
+            <p class="identifier-run"><code>superconducting_conversion_setup_realizes_selected_mode_conversion_setup</code></p>
+            <p class="identifier-run"><code>uncoupled_goldstone_calculation_establishes_specific_mode</code></p>
+            <p class="identifier-run"><code>superconducting_conversion_realizes_mechanistic_mode_conversion_explanation</code></p>
+            <p class="identifier-run"><code>uncoupled_goldstone_and_coulomb_inputs_make_conversion_setup</code></p>
+            <p class="identifier-run"><code>andersonModeConversionDerivationObtains</code></p>
+            <p class="identifier-run"><code>plasma_response_and_superconducting_gauge_mixing_realize_source_mechanistic_mode_conversion_explanation</code></p>
+            <p class="identifier-run"><code>broken_symmetry_spectrum_model_retains_paper_selected_data</code><span aria-hidden="true"> · </span><code>broken_symmetry_mode_conversion_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>uncoupled_matter_setup_realizes_foundation_breaking</code><span aria-hidden="true"> · </span><code>uncoupled_matter_setup_realizes_continuous_exact_symmetry_with_moved_state</code><span aria-hidden="true"> · </span><code>uncoupled_goldstone_calculation_realizes_shared_spectral_bridge</code><span aria-hidden="true"> · </span><code>uncoupled_matter_inputs_make_shared_goldstone_route_applicable</code><span aria-hidden="true"> · </span><code>uncoupled_superconductor_has_gapless_mode_in_matter_spectrum</code><span aria-hidden="true"> · </span><code>uncoupled_superconductor_exhibits_nonvacuous_broken_phase_and_mode</code><span aria-hidden="true"> · </span><code>uncoupled_superconductor_realizes_every_shared_goldstone_spectrum_claim</code><span aria-hidden="true"> · </span><code>uncoupled_matter_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>uncoupled_superconductor_establishes_theory_model_grounded_goldstone_spectrum</code><span aria-hidden="true"> · </span><code>grounded_uncoupled_matter_spectrum_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>self_consistent_plasma_response_has_finite_frequency_modes</code><span aria-hidden="true"> · </span><code>gauge_invariance_and_charge_conservation_allow_finite_frequency_plasma</code><span aria-hidden="true"> · </span><code>bare_response_pole_places_zero_mass_support_in_undressed_spectrum</code><span aria-hidden="true"> · </span><code>superconducting_setup_distinguishes_uncoupled_and_physical_spectra</code><span aria-hidden="true"> · </span><code>superconducting_calculation_realizes_shared_mode_conversion_calculation</code><span aria-hidden="true"> · </span><code>superconducting_conversion_establishes_shared_mode_conversion</code><span aria-hidden="true"> · </span><code>superconducting_conversion_exhibits_nonvacuous_shared_mode_conversion</code><span aria-hidden="true"> · </span><code>broken_matter_goldstone_and_coulomb_conversion_realize_shared_route</code><span aria-hidden="true"> · </span><code>broken_matter_coulomb_route_exhibits_nonvacuous_two_spectrum_conversion</code><span aria-hidden="true"> · </span><code>broken_matter_goldstone_and_coulomb_conversion_realizes_every_shared_claim</code><span aria-hidden="true"> · </span><code>coupled_superconductor_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>broken_matter_goldstone_and_coulomb_conversion_establish_theory_model_grounded_conversion</code><span aria-hidden="true"> · </span><code>grounded_broken_matter_conversion_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>coulomb_coupling_converts_goldstone_mode_in_final_spectrum</code><span aria-hidden="true"> · </span><code>observable_gauge_invariance_does_not_force_massless_physical_mode</code><span aria-hidden="true"> · </span><code>undressed_zero_mass_support_need_not_survive_in_physical_spectrum</code><span aria-hidden="true"> · </span><code>representation_noninvariance_can_coexist_with_gauge_invariant_response</code><span aria-hidden="true"> · </span><code>plasma_supports_qualified_massive_vector_analogy</code><span aria-hidden="true"> · </span><code>particle_physics_extension_remains_open</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (12)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>uncoupled_matter_setup_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>uncoupled_goldstone_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>plasma_response_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>gauge_invariant_mass_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>undressed_spectrum_criterion_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>superconducting_conversion_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>representation_and_gauge_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>relativistic_analogy_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>program_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (13)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>calculation_criterion_and_interpretation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>root_and_local_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>dependent_setup_steps_name_certified_outputs</code><span aria-hidden="true"> · </span><code>result_steps_apply_selected_setups_and_contracts</code><span aria-hidden="true"> · </span><code>plasma_response_route_exposes_equations_four_seven_and_eight</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>uncoupled_mode_retains_imported_goldstone_result</code><span aria-hidden="true"> · </span><code>massive_vector_analogy_retains_interpretive_status</code><span aria-hidden="true"> · </span><code>particle_physics_scope_retains_open_obligation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (37)</h3>
+            <p class="identifier-run"><code>uncoupledMatterBrokenSetup</code><span aria-hidden="true"> · </span><code>uncoupledGoldstoneCalculation</code><span aria-hidden="true"> · </span><code>sharedUncoupledSpectrumBridge</code><span aria-hidden="true"> · </span><code>gaplessModeInUncoupledMatterSpectrum</code><span aria-hidden="true"> · </span><code>plasmaResponseSetup</code><span aria-hidden="true"> · </span><code>plasmaResponseCalculation</code><span aria-hidden="true"> · </span><code>plasmaPoleFormula</code><span aria-hidden="true"> · </span><code>finiteFrequencyPole</code><span aria-hidden="true"> · </span><code>noTransversePropagationBelowThreshold</code><span aria-hidden="true"> · </span><code>longitudinalAndTransverseModes</code><span aria-hidden="true"> · </span><code>gaugeInvariantPlasmaLocalSetup</code><span aria-hidden="true"> · </span><code>gaugeInvariantPlasmaSetup</code><span aria-hidden="true"> · </span><code>observableGaugeInvariance</code><span aria-hidden="true"> · </span><code>chargeConservation</code><span aria-hidden="true"> · </span><code>gaugeInvariantFiniteFrequencySpectrum</code><span aria-hidden="true"> · </span><code>undressedMatterResponseSetup</code><span aria-hidden="true"> · </span><code>undressedResponseSpectrumCriterion</code><span aria-hidden="true"> · </span><code>undressedSpectrumExtendsToZeroMass</code><span aria-hidden="true"> · </span><code>superconductingConversionLocalSetup</code><span aria-hidden="true"> · </span><code>superconductingConversionSetup</code><span aria-hidden="true"> · </span><code>coulombModeConversionCalculation</code><span aria-hidden="true"> · </span><code>sharedModeConversionBridge</code><span aria-hidden="true"> · </span><code>finiteMassPlasmonInPhysicalSpectrum</code><span aria-hidden="true"> · </span><code>uncoupledGoldstoneAbsentFromPhysicalSpectrum</code><span aria-hidden="true"> · </span><code>noZeroMassPhysicalExcitations</code><span aria-hidden="true"> · </span><code>undressedPhysicalSpectrumContrast</code><span aria-hidden="true"> · </span><code>representationNoninvariance</code><span aria-hidden="true"> · </span><code>observableResponseGaugeInvariant</code><span aria-hidden="true"> · </span><code>representationGaugeDistinction</code><span aria-hidden="true"> · </span><code>relativisticAnalogyLocalSetup</code><span aria-hidden="true"> · </span><code>relativisticAnalogySetup</code><span aria-hidden="true"> · </span><code>relativisticAnalogyInterpretation</code><span aria-hidden="true"> · </span><code>massiveVectorAnalogy</code><span aria-hidden="true"> · </span><code>nonrelativisticQualification</code><span aria-hidden="true"> · </span><code>programScope</code><span aria-hidden="true"> · </span><code>nonAbelianExtensionUnanalyzed</code><span aria-hidden="true"> · </span><code>baryonConservationModelUnestablished</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (37)</h3>
+            <p class="identifier-run"><code>matterSetup</code><span aria-hidden="true"> · </span><code>goldstoneCalculation</code><span aria-hidden="true"> · </span><code>uncoupledBridge</code><span aria-hidden="true"> · </span><code>uncoupledGapless</code><span aria-hidden="true"> · </span><code>responseSetup</code><span aria-hidden="true"> · </span><code>responseCalculation</code><span aria-hidden="true"> · </span><code>responseFormula</code><span aria-hidden="true"> · </span><code>finitePole</code><span aria-hidden="true"> · </span><code>lowFrequencyExclusion</code><span aria-hidden="true"> · </span><code>threeModeResponse</code><span aria-hidden="true"> · </span><code>gaugeLocalSetup</code><span aria-hidden="true"> · </span><code>gaugeSetup</code><span aria-hidden="true"> · </span><code>gaugeInvariance</code><span aria-hidden="true"> · </span><code>chargeConservation</code><span aria-hidden="true"> · </span><code>invariantMassiveResponse</code><span aria-hidden="true"> · </span><code>undressedResponseSetup</code><span aria-hidden="true"> · </span><code>undressedCriterion</code><span aria-hidden="true"> · </span><code>undressedZeroMassSupport</code><span aria-hidden="true"> · </span><code>conversionLocalSetup</code><span aria-hidden="true"> · </span><code>conversionSetup</code><span aria-hidden="true"> · </span><code>conversionCalculation</code><span aria-hidden="true"> · </span><code>conversionBridge</code><span aria-hidden="true"> · </span><code>finitePlasmon</code><span aria-hidden="true"> · </span><code>originalModeAbsent</code><span aria-hidden="true"> · </span><code>noMasslessPhysicalSpectrum</code><span aria-hidden="true"> · </span><code>undressedPhysicalContrast</code><span aria-hidden="true"> · </span><code>representationNoninvariance</code><span aria-hidden="true"> · </span><code>observableGaugeInvariance</code><span aria-hidden="true"> · </span><code>gaugeDistinction</code><span aria-hidden="true"> · </span><code>analogyLocalSetup</code><span aria-hidden="true"> · </span><code>analogySetup</code><span aria-hidden="true"> · </span><code>analogyInterpretation</code><span aria-hidden="true"> · </span><code>vectorAnalogy</code><span aria-hidden="true"> · </span><code>analogyQualification</code><span aria-hidden="true"> · </span><code>scope</code><span aria-hidden="true"> · </span><code>nonAbelianScope</code><span aria-hidden="true"> · </span><code>baryonScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (37)</h3>
+            <p class="identifier-run"><code>stateMatterSetup</code><span aria-hidden="true"> · </span><code>supplyGoldstoneCalculation</code><span aria-hidden="true"> · </span><code>realizeUncoupledBridge</code><span aria-hidden="true"> · </span><code>deriveUncoupledGaplessMode</code><span aria-hidden="true"> · </span><code>stateResponseSetup</code><span aria-hidden="true"> · </span><code>supplyResponseCalculation</code><span aria-hidden="true"> · </span><code>retainPlasmaPoleFormula</code><span aria-hidden="true"> · </span><code>deriveFinitePole</code><span aria-hidden="true"> · </span><code>deriveLowFrequencyExclusion</code><span aria-hidden="true"> · </span><code>deriveThreeModeResponse</code><span aria-hidden="true"> · </span><code>stateGaugeLocalSetup</code><span aria-hidden="true"> · </span><code>stateGaugeSetup</code><span aria-hidden="true"> · </span><code>retainGaugeInvariance</code><span aria-hidden="true"> · </span><code>retainChargeConservation</code><span aria-hidden="true"> · </span><code>deriveInvariantMassiveResponse</code><span aria-hidden="true"> · </span><code>stateUndressedResponseSetup</code><span aria-hidden="true"> · </span><code>supplyUndressedSpectrumCriterion</code><span aria-hidden="true"> · </span><code>deriveUndressedZeroMassSupport</code><span aria-hidden="true"> · </span><code>stateConversionLocalSetup</code><span aria-hidden="true"> · </span><code>stateConversionSetup</code><span aria-hidden="true"> · </span><code>supplyConversionCalculation</code><span aria-hidden="true"> · </span><code>realizeConversionBridge</code><span aria-hidden="true"> · </span><code>deriveFinitePlasmon</code><span aria-hidden="true"> · </span><code>removeOriginalModeFromPhysicalSpectrum</code><span aria-hidden="true"> · </span><code>deriveNoMasslessPhysicalSpectrum</code><span aria-hidden="true"> · </span><code>retainUndressedPhysicalSpectrumContrast</code><span aria-hidden="true"> · </span><code>stateRepresentationNoninvariance</code><span aria-hidden="true"> · </span><code>stateObservableGaugeInvariance</code><span aria-hidden="true"> · </span><code>distinguishRepresentationFromObservables</code><span aria-hidden="true"> · </span><code>stateAnalogyLocalSetup</code><span aria-hidden="true"> · </span><code>stateAnalogySetup</code><span aria-hidden="true"> · </span><code>stateAnalogyInterpretation</code><span aria-hidden="true"> · </span><code>inferMassiveVectorAnalogy</code><span aria-hidden="true"> · </span><code>retainNonrelativisticQualification</code><span aria-hidden="true"> · </span><code>stateProgramScope</code><span aria-hidden="true"> · </span><code>retainNonAbelianScope</code><span aria-hidden="true"> · </span><code>retainBaryonScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (9)</h3>
+            <p class="identifier-run"><code>uncoupledMatterSetup</code><span aria-hidden="true"> · </span><code>uncoupledGoldstone</code><span aria-hidden="true"> · </span><code>plasmaResponse</code><span aria-hidden="true"> · </span><code>gaugeInvariantMass</code><span aria-hidden="true"> · </span><code>undressedSpectrumCriterion</code><span aria-hidden="true"> · </span><code>superconductingConversion</code><span aria-hidden="true"> · </span><code>representationAndGauge</code><span aria-hidden="true"> · </span><code>relativisticAnalogy</code><span aria-hidden="true"> · </span><code>programScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (9)</h3>
+            <p class="identifier-run"><code>brokenMatterPremise</code><span aria-hidden="true"> · </span><code>scopedGoldstoneApplication</code><span aria-hidden="true"> · </span><code>selfConsistentLinearResponse</code><span aria-hidden="true"> · </span><code>gaugeInvariantMassiveResponse</code><span aria-hidden="true"> · </span><code>bareResponseSpectrumCriterion</code><span aria-hidden="true"> · </span><code>coulombModeConversion</code><span aria-hidden="true"> · </span><code>gaugeRepresentationDistinction</code><span aria-hidden="true"> · </span><code>qualifiedRelativisticAnalogy</code><span aria-hidden="true"> · </span><code>unresolvedExtension</code></p>
+          </div>
+        </div>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (78)</h3><p class="identifier-run"><code>original_positive_density_charge_mass_and_plasma_pole_are_inhabited</code>, <code>named_finite_frequency_outputs_do_not_supply_equations_four_seven_and_eight</code>, <code>original_self_consistent_plasma_has_gapped_gauge_modes_but_gapless_normal_matter</code>, <code>original_saturated_spectral_weight_prevents_renormalization_without_losing_particles</code>, <code>original_normal_plasma_superconducting_gap_and_gravitational_instability_are_distinct</code>, <code>broken_symmetry_spectrum_model_retains_paper_selected_data</code>, <code>broken_symmetry_mode_conversion_model_retains_paper_semantics</code>, <code>uncoupled_matter_setup_realizes_foundation_breaking</code>, <code>uncoupled_matter_setup_realizes_continuous_exact_symmetry_with_moved_state</code>, <code>the_uncoupled_vacua_retain_law_specific_selected_states</code>, <code>uncoupled_goldstone_calculation_establishes_specific_mode</code>, <code>uncoupled_goldstone_calculation_realizes_shared_spectral_bridge</code>, <code>uncoupled_matter_inputs_make_shared_goldstone_route_applicable</code>, <code>uncoupled_matter_inputs_realize_structural_goldstone_spectrum_explanation</code>, <code>uncoupled_matter_inputs_realize_source_structural_goldstone_spectrum_explanation</code>, <code>uncoupled_superconductor_has_gapless_mode_in_matter_spectrum</code>, <code>uncoupled_superconductor_exhibits_nonvacuous_broken_phase_and_mode</code>, <code>uncoupled_superconductor_realizes_every_shared_goldstone_spectrum_claim</code>, <code>uncoupled_matter_model_inputs_establish_theory_model_grounding</code>, <code>uncoupled_superconductor_establishes_theory_model_grounded_goldstone_spectrum</code>, <code>grounded_uncoupled_matter_spectrum_transfers_every_shared_claim</code>, <code>plasma_response_calculation_retains_equations_four_seven_and_eight</code>, <code>self_consistent_plasma_response_has_finite_frequency_modes</code>, <code>normal_plasma_response_retains_gapless_matter_beneath_gapped_gauge_modes</code>, <code>normal_plasma_response_retains_saturated_spectral_weight_and_surface_charge</code>, <code>normal_plasma_response_retains_original_screened_conductor_values</code>, <code>gauge_invariance_and_charge_conservation_allow_finite_frequency_plasma</code>, <code>bare_response_pole_places_zero_mass_support_in_undressed_spectrum</code>, <code>uncoupled_goldstone_and_coulomb_inputs_make_conversion_setup</code>, <code>superconducting_setup_distinguishes_uncoupled_and_physical_spectra</code>, <code>superconducting_conversion_retains_gapless_normal_matter_and_fully_gapped_superconductor</code>, <code>superconducting_comparison_retains_gravitational_instability_and_open_gauge_program</code>, <code>superconducting_calculation_realizes_shared_mode_conversion_calculation</code>, <code>superconducting_conversion_establishes_shared_mode_conversion</code>, <code>superconducting_conversion_exhibits_nonvacuous_shared_mode_conversion</code>, <code>superconducting_conversion_realizes_mechanistic_mode_conversion_explanation</code>, <code>plasma_response_and_superconducting_gauge_mixing_realize_source_mechanistic_mode_conversion_explanation</code>, <code>broken_matter_goldstone_and_coulomb_conversion_realize_shared_route</code>, <code>broken_matter_coulomb_route_exhibits_nonvacuous_two_spectrum_conversion</code>, <code>broken_matter_goldstone_and_coulomb_conversion_realizes_every_shared_claim</code>, <code>superconducting_conversion_setup_realizes_selected_mode_conversion_setup</code>, <code>coupled_superconductor_model_inputs_establish_theory_model_grounding</code>, <code>broken_matter_goldstone_and_coulomb_conversion_establish_theory_model_grounded_conversion</code>, <code>grounded_broken_matter_conversion_transfers_every_shared_claim</code>, <code>coulomb_coupling_converts_goldstone_mode_in_final_spectrum</code>, <code>observable_gauge_invariance_does_not_force_massless_physical_mode</code>, <code>undressed_zero_mass_support_need_not_survive_in_physical_spectrum</code>, <code>representation_noninvariance_can_coexist_with_gauge_invariant_response</code>, <code>plasma_supports_qualified_massive_vector_analogy</code>, <code>particle_physics_extension_remains_open</code>, <code>conductor_pole_undressed_goldstone_and_gauge_mixing_realize_source_sensitive_mode_conversion</code>, <code>conductor_response_does_not_supply_self_consistent_induced_field</code>, <code>an_induced_field_does_not_fix_the_self_consistent_dressed_field_ratio</code>, <code>a_self_consistently_screened_field_does_not_fix_the_plasma_pole</code>, <code>a_finite_gauge_plasma_pole_does_not_make_normal_matter_gapless</code>, <code>gapless_normal_matter_does_not_make_the_gauge_sector_massless</code>, <code>a_gapped_gauge_sector_does_not_fully_gap_the_normal_plasma</code>, <code>one_longitudinal_plasmon_does_not_supply_two_transverse_modes</code>, <code>equal_long_wavelength_plasma_frequencies_do_not_imply_equal_finite_momentum_dispersion</code>, <code>a_finite_plasma_pole_does_not_supply_saturated_spectral_weight</code>, <code>ordinary_polarizability_does_not_saturate_the_conductor_sum_rule</code>, <code>saturated_conductor_spectral_weight_does_not_leave_positive_renormalization</code>, <code>ordinary_positive_renormalization_does_not_extend_to_the_conductor</code>, <code>spectral_saturation_does_not_supply_surface_charge_relocation</code>, <code>surface_charge_is_not_a_localized_dressed_charge</code>, <code>loss_of_localized_charge_does_not_destroy_particle_conservation</code>, <code>conserved_particles_do_not_keep_the_bare_charge_localized</code>, <code>the_zero_momentum_polarizability_pole_is_not_a_pole_at_every_momentum</code>, <code>the_normal_plasma_is_not_the_superconducting_matter_system</code>, <code>gapless_normal_matter_does_not_imply_gapless_superconducting_matter</code>, <code>the_superconducting_matter_gap_does_not_gap_the_normal_plasma</code>, <code>the_uncoupled_goldstone_zero_mode_is_not_a_final_zero_mass_mode</code>, <code>noninvariant_matter_representation_does_not_break_observable_gauge_symmetry</code>, <code>a_positive_gravitational_frequency_scale_does_not_make_the_mode_stable</code>, <code>five_phonon_graviton_components_do_not_supply_a_stable_massive_tensor</code>, <code>a_normal_plasma_gauge_gap_does_not_supply_the_superconducting_matter_gap</code>, <code>conductor_response_does_not_supply_superconducting_goldstone_conversion</code>, <code>an_unfinished_nonabelian_program_does_not_construct_baryon_gauge_conservation</code></p></div>
+      </section>
+    </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="uncoupledMatterSetup">
+        <h3 data-route-field="identifier"><code>uncoupledMatterSetup</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>brokenMatterPremise</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMatterSetup</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>matterSetup</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="uncoupledGoldstone">
+        <h3 data-route-field="identifier"><code>uncoupledGoldstone</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>scopedGoldstoneApplication</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>uncoupledMatterSetup</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyGoldstoneCalculation</code>, <code>realizeUncoupledBridge</code>, <code>deriveUncoupledGaplessMode</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>uncoupledBridge</code>, <code>uncoupledGapless</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="plasmaResponse">
+        <h3 data-route-field="identifier"><code>plasmaResponse</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>selfConsistentLinearResponse</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateResponseSetup</code>, <code>supplyResponseCalculation</code>, <code>retainPlasmaPoleFormula</code>, <code>deriveFinitePole</code>, <code>deriveLowFrequencyExclusion</code>, <code>deriveThreeModeResponse</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>responseSetup</code>, <code>responseFormula</code>, <code>finitePole</code>, <code>lowFrequencyExclusion</code>, <code>threeModeResponse</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="gaugeInvariantMass">
+        <h3 data-route-field="identifier"><code>gaugeInvariantMass</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>gaugeInvariantMassiveResponse</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>plasmaResponse</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateGaugeLocalSetup</code>, <code>stateGaugeSetup</code>, <code>retainGaugeInvariance</code>, <code>retainChargeConservation</code>, <code>deriveInvariantMassiveResponse</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>gaugeInvariance</code>, <code>chargeConservation</code>, <code>invariantMassiveResponse</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="undressedSpectrumCriterion">
+        <h3 data-route-field="identifier"><code>undressedSpectrumCriterion</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>bareResponseSpectrumCriterion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateUndressedResponseSetup</code>, <code>supplyUndressedSpectrumCriterion</code>, <code>deriveUndressedZeroMassSupport</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>undressedZeroMassSupport</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="superconductingConversion">
+        <h3 data-route-field="identifier"><code>superconductingConversion</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>coulombModeConversion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>uncoupledGoldstone</code>, <code>undressedSpectrumCriterion</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateConversionLocalSetup</code>, <code>stateConversionSetup</code>, <code>supplyConversionCalculation</code>, <code>realizeConversionBridge</code>, <code>deriveFinitePlasmon</code>, <code>removeOriginalModeFromPhysicalSpectrum</code>, <code>deriveNoMasslessPhysicalSpectrum</code>, <code>retainUndressedPhysicalSpectrumContrast</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>conversionBridge</code>, <code>finitePlasmon</code>, <code>originalModeAbsent</code>, <code>noMasslessPhysicalSpectrum</code>, <code>undressedPhysicalContrast</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="representationAndGauge">
+        <h3 data-route-field="identifier"><code>representationAndGauge</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>gaugeRepresentationDistinction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRepresentationNoninvariance</code>, <code>stateObservableGaugeInvariance</code>, <code>distinguishRepresentationFromObservables</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>gaugeDistinction</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="relativisticAnalogy">
+        <h3 data-route-field="identifier"><code>relativisticAnalogy</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedRelativisticAnalogy</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>plasmaResponse</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateAnalogyLocalSetup</code>, <code>stateAnalogySetup</code>, <code>stateAnalogyInterpretation</code>, <code>inferMassiveVectorAnalogy</code>, <code>retainNonrelativisticQualification</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>vectorAnalogy</code>, <code>analogyQualification</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="programScope">
+        <h3 data-route-field="identifier"><code>programScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>unresolvedExtension</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateProgramScope</code>, <code>retainNonAbelianScope</code>, <code>retainBaryonScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>nonAbelianScope</code>, <code>baryonScope</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong>
+      This edition translates proposition-valued Lean content into expository
+      physics prose while preserving route boundaries and epistemic qualifiers.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/Anderson1963.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/Anderson1963/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/Anderson1963/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>
+    ← Return to reading
+  </button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-plasma-response","label":"Concept: self-consistent plasma response","terms":["self-consistent plasma response","induced field","conducting-matter response"]},
+      {"target":"concept-finite-pole","label":"Concept: finite-frequency pole","terms":["finite-frequency pole","finite pole","plasma frequency","finite-frequency threshold"]},
+      {"target":"concept-three-modes","label":"Concept: longitudinal and transverse modes","terms":["one longitudinal and two transverse modes","three plasma modes","longitudinal plasmon","transverse plasma modes"]},
+      {"target":"concept-observable-gauge","label":"Concept: observable gauge invariance","terms":["observable gauge invariance","gauge-invariant observable response","gauge invariance of observable response"]},
+      {"target":"concept-bare-response","label":"Concept: bare-response spectrum criterion","terms":["bare-response spectrum criterion","bare matter response","zero-mass support","undressed spectrum criterion"]},
+      {"target":"concept-uncoupled-spectrum","label":"Spectrum: uncoupled matter","terms":["uncoupled matter spectrum","undressed matter spectrum","matter spectrum before electromagnetic coupling"]},
+      {"target":"concept-moved-state","label":"Symmetry: exact law with moved state","terms":["exact law with a moved state","exact-law / moved-state","physically admissible state","generic relational statement"]},
+      {"target":"concept-goldstone-mode","label":"Concept: uncoupled Goldstone mode","terms":["uncoupled Goldstone mode","gapless collective mode","Goldstone zero mode"]},
+      {"target":"concept-physical-spectrum","label":"Spectrum: interacting physical","terms":["interacting physical spectrum","final physical spectrum","physical interacting spectrum"]},
+      {"target":"concept-mode-conversion","label":"Concept: Coulomb mode conversion","terms":["Coulomb mode conversion","mode conversion","converted finite-frequency plasmon"]},
+      {"target":"concept-no-massless","label":"Conclusion: no zero-mass excitations","terms":["no zero-mass physical excitations","no zero-mass excitation","no massless physical mode"]},
+      {"target":"concept-representation","label":"Concept: representation-level noninvariance","terms":["representation-level noninvariance","noninvariant state representation","representation noninvariance"]},
+      {"target":"concept-vector-analogy","label":"Interpretation: massive-vector analogy","terms":["massive-vector analogy","massive relativistic vector analogy","massive vector boson analogy"]},
+      {"target":"concept-nonrelativistic","label":"Qualification: nonrelativistic example","terms":["nonrelativistic qualification","nonrelativistic electron-plasma calculation","inequivalent dispersions"]},
+      {"target":"concept-open-program","label":"Scope: open particle-physics program","terms":["open particle-physics program","non-Abelian extension","baryon-conservation model"]},
+      {"target":"concept-grounding","label":"Concept: theory/model/world grounding","terms":["theory/model/world grounding","shared spectrum grounding","shared mode-conversion grounding"]},
+      {"target":"eq-plasma-response","label":"Equation 1: plasma response","terms":["response calculation","long-wavelength frequency"]},
+      {"target":"eq-invariant-threshold","label":"Equation 2: invariant finite threshold","terms":["gauge-invariant finite-frequency response","invariant conserved response"]},
+      {"target":"eq-bare-response","label":"Equation 3: bare-response criterion","terms":["bare response pole","undressed matter spectrum extends to zero mass"]},
+      {"target":"eq-uncoupled-goldstone","label":"Equation 4: uncoupled Goldstone result","terms":["scoped Goldstone result","imported Goldstone calculation"]},
+      {"target":"eq-mode-conversion","label":"Equation 5: mode conversion","terms":["before-and-after spectra","finite-mass plasmon"]},
+      {"target":"eq-gauge-distinction","label":"Equation 6: representation distinction","terms":["representation/observable distinction","paper's broken-gauge language"]},
+      {"target":"eq-vector-analogy","label":"Equation 7: qualified vector analogy","terms":["qualified massive-vector analogy","three-component structure"]},
+      {"target":"eq-open-program","label":"Equation 8: open program","terms":["program scope","unanalyzed non-Abelian"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

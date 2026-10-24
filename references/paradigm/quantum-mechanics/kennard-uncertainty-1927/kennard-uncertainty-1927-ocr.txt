@@ -1,0 +1,1384 @@
+326
+
+
+
+
+      Zur Quantenmechanik                  einfacher Bewegungstypen.
+                           Von E, H. Kennard     in Kopenhagen.
+                            (Hingegangen   am   17. Juli 1927.)
+
+Es wird die quantenmechanische Lisung einfacher Bewegungstypen (Elektron im
+homogenen elektrischen bzw. magnetischen Felde, Oszillator) nach der Dirac-
+Jordan-Heisenbergschen Methode gegeben. Das Ergebnis kann dahin formuliert
+werden, dai der Unterschied der Quantentheorie von der klassischen in solchen
+einfachen Fallen nur in der Heisenbergschen Unbestimmtheitsrelation zwischen
+den   Werten   kanonisch    konjugierter Variabeln   besteht.      Die Voraussetzung   dafiir
+ist, dai das ,Wellenpaket* von Schrédinger im Sinne der neuen Theorie als
+» Wahrscheinlichkeitspaket“ umgedeutet wird. Nebenbei wird die mathematische
+                 Theorie   an einigen Stellen ausfiihrlicher      dargestellt.
+
+      Schon in den Arbeiten von Dirac! und Jordan® hatte die
+Quantenmechanik noch tiber die Arbeiten von Schrédinger hinaus eine
+tiefgehende mathematische Ausbildung gefunden. Jetzt hat Heisenberg?
+eine wichtige Erginzung nach der anschaulichen Seite hin gegeben und
+die Grundbegriffe der Theorie sind in einem bald erscheinenden Artikel
+von Bohr noch weiter aufgeklart.       Durch diese Arbeiten scheint der
+Grundbau der Theorie von materiellen Systemen in ziemlich vollendeter
+Form dargestellt.    In der vorliegenden Abhandlung wird das _,,Wellen-
+paket“ von Schrédinger im Sinne der neuen Theorie als , Wahr-
+scheinlichkeitspaket* umgedeutet und es wird an einfachen Beispielen
+gezeigt, wie der Ubergang zur klassischen Theorie gerade durch die
+eventuelle Zerstreuung des Pakets vollstiindig aufgeklart wird. Nebenbei
+sind auch einige Punkte der mathematischen Struktur etwas ausfiihrlicher
+dargelegt.
+      Der neue Ansatz von Heisenberg ist aus der konsequenten Be-
+strebung entstanden, jeden Zahlwert einer dynamischen Variabeln als
+Ergebnis eines méglichen Experiments aufzufassen.    Behauptet man z. B.,
+ein Elektron sei zurzeit ¢ mit einer gegebenen Wahrscheinlichkeit in einer
+gewissen Lage, so bedeutet das: eine genaue Beobachtung der Lage zu
+dieser Zeit, etwa mit einem y-Strahl-Mikroskop, wiirde das Elektron mit
+jener Wahrscheinlichkeit an dieser Stelle zum Vorschein bringen.       Bei
+
+      1 Pp. Dirac, Roy. Soc. Rroc. 113, 621, 1927.
+      2 Pp. Jordan, ZS. f. Phys. 40, 809, 1927.
+      3 W. Heisenberg, ebenda 48, 172, 1927.
+        E. H. Kennard,   Zur Quantenmechanik    einfacher   Bewegungstypen.       327
+
+
+solchen Beobachtungen soll es nun prinzipiell unméglich sein, ein kano-
+nisches Paar von Variabeln, wie etwa Lage und Impuls, gleichzeitig mit
+unbegrenzter Genauigkeit zu messen; man kann immer nur Wahrschein-
+lichkeitskurven fiir ihre méglichen Werte feststellen. Die genaue For-
+mulierung dieses Verhaltens geschieht am einfachsten mittels des von
+Pauli eingefiihrten Begriffs der , Wahrscheinlichkeitsamplitude“ und der
+von Dirac und Jordan erweiterten Matrixtheorie. In unwesentlich ab-
+geinderter Form kann man das zugrunde gelegte physikalische Prinzip
+so aussprechen:                                        ‘
+      Alles, was wir vom Zustand eines Systems unter gegebenen Um-
+standen wissen, la§t sich in Form einer Wabrscheinlichkeitsamplitude
+angeben.     Sei diese M (a, x,...%y), WO %,%,...%, (4 == Anzahl der
+Freiheitsgrade des Systems) irgendwelche unabhingige und miteinander
+vertauschbare dynamische Gréfen des Systems sind; bedeutet M* den
+konjugiert komplexen Wert von M, so ist        MM*dx,...dx, die Wahr-
+scheinlichkeit dafiir, daf eine genaue Messung des Wertes der Variablen
+zwischen #, und #, +dx,, x, und x, + da,... ergeben wiirde. Es labt
+sich dann die Wahrscheinlichkeitsamplitude fiir irgend eine andere Gruppe
+%,... 2, von unabhangigen miteinander vertauschbaren und mit den 2’
+dynamisch verbundenen GréSen aus M gewinnen durch Multiplikation
+mit derjenigen Transformationsmatrix S(a#,,... %,, 1... 2%), die vom
+a-Schema, in welchem die x zahlenartig diagonal sind, zu dem a'-Schema
+transformiert, in welchem die x’ zahlenartig diagonal sind; d. h.
+
+May os By) PG               ete)     Oe         ea: Bee       VeV Oks 3.   COkyed- (2)
+
+      Als x oder als x mégen z. B. die Koordinaten gewahlt werden, und
+dabei kénnten die # sich auf einen Zeitpunkt und die z’ auf einen anderen
+beziehen; oder sie kénnten Impulse sein, oder zum Teil Koordinaten und
+zum Teil die zu den anderen Koordinaten gehérigen Impulse, oder die
+Energie nebst (uw — 1) anderen mit der Energie vertauschbaren Grofen,
+wie z. B. dem Impulsmoment, usw.
+     Die Wahrscheinlichkeitsamplitude      kann als komplexes Wahrschein-
+lichkeitspaket betrachtet werden, welches eine bestimmte Ausdehnung
+hat und sich mit der Zeit bewegt; oder aber wir kénnen die daraus
+folgende Wahrscheinlichkeitsverteilung         als reelles Wahrscheinlichkeits-
+paket auffassen. Letzteres ist dem Schrédingerschen Wellenpaket sehr
+nahe verwandt, wie unten erlautert ist.    Auf die physikalische Be-
+deutung der Wahrscheinlichkeit selbst kommen wir auch unten bei Be-
+828                                     EK. H. Kennard,
+
+
+sprechung des ,, Unbestimmtheitsgesetzes‘ [Gleichung (27)] zuriick. Zu-
+nachst wollen wir aber die notigen Hilfsmittel der Transformations-
+theorie kurz anfiihren.
+
+                      1. Die erweiterte           Matrixtheorie.
+
+     Fir die meisten Einzelheiten der mathematischen Struktur ver-
+weisen wir auf die grundlegenden Abhandlungen von Dirac und
+Jordan (l.c.); hier wollen wir nur die Theorie an einigen Punkten
+etwas     ausfiihrlicher    ausbauen,     die die hier in Betracht          kommende    An-
+wendung betreffen.
+      Wir werden mit Matrizen arbeiten miissen, in welchen die ,die
+Zeilen und Kolonnen numerierenden Variablen“ verschieden sind und
+eventuell auch ganzlich oder zum Teil nur diskreter Werte fahig sind.
+In diesem erweiterten Sinne unterscheidet sich eine Matrix nur wenig
+von einer gewohnlichen Funktion zweier Veranderlicher (oder mehrerer
+Paare von Verinderlichen).   Nach meiner Erfahrung hat man eine viel
+tibersichtlichere
+                Schreibweise, wenn man denselben Buchstaben fiir die
+eine gegebene Variable in allen Schemata darstellende Matrix gebraucht
+und die unabhingigen Variablen dann nétigenfalls durch angehingte
+Buchstaben      angibt.     Wir bezeichnen also die Matrix §, deren                , horizon-
+tale und vertikale Variablen* # und y sind, unter Umstanden mit S,,,
+und ein Element davon, als gewohnliche Funktion von « und y betrachtet,
+mit (S) (a, y) oder S(a, y) oder auch, falls x fiir beide Variablen steht.
+mit (S)(2’, x’) oder S(a’, x”).             Dann ist in zwei Dimensionen:
+
+                          (Sz, 25   Y1 Y2 Ty.03   a za) (@,, Lo}   By &y)
+
+                 = [[SG 25 91 40) 49, bys TY, Yai B12#0)s                                 (2)
+wo      die Integration tiber das ganze zulissige Gebiet von y,, y, zu                     er-
+strecken und iiber Teilgebiete,            wo   diese Variablen       nur   diskreter Werte
+fahig sind, durch eine Summe zu ersetzen ist.
+       Um nun auch im kontinuierlichen Falle diagonale Matrizen zu haben,
+fiihrt Dirac ein Symbol 6 (x) ein, fiir welches alle Relationen mit anderen
+Symbolen gelten sollen, die beim Grenziibergang fiir eine Funktion @ (z)
+gelten, welche dem Werte O fiir alle         «+0 zustrebt, wahrend stetig
+(oder wenigstens beim Grenziibergang) jo (x)d% =                        1 ist.   Die Gestalt
+von @ (x) ist dabei innerhalb weiter Grenzen (bei nicht allzu groSer Un-
+stetigkeit usw.) ganz willktrlich. Auf ahnliche Weise entsteht §' (x) aus
+                Zur Quantenmechanik      einfacher Bewegungstypen.             329
+
+
+der ersten Ableitung einer solchen ®(x). Durch nahere Betrachtung des
+genannten Grenziiberganges stellt man folgende Gleichungen fest:
+                                 d(— 2) =      d(x),                           (3 a)
+                                 0'(— a2) =    — 0'(2),                        (3 b)
+                                  x20’ (x) =   — O(a),                         (3 ¢)
+                             (f@6@—2)dz = f(a,                                 (4a)
+                             [f@0'@—2)dx = f'(@,                               (4b)
+in welchen fiir f auch eventuell § oder 0’ stehen kann.
+      Manchmal gilt es, eine Gleichung wie g(x, y) —= 0(a— y) zu be-
+weisen.   In einem solchen Falle ist der linksstehende Ausdruck stets
+mathematisch sinnlos (z. B. ein divergentes Integral), und die Gleichung
+besagt etwa folgendes: wenn eine kleine Abanderung der Funktion g (a, y)
+so vorgenommen wird, daf der Ausdruck einen Wert erhalt, und g (z, y)
+dann ihrer urspriinglichen Form zustrebt, so nihert sich der Wert des
+Ausdrucks     dem     Grenzwert 0, falls « — y, wahrend          fo@, y)dx      und
+jg(x, yydy     den Wert 1 besitzen        oder doch    wenigstens     in der Grenze
+annehmen.     Ahnlich heiSt g(x, y) = 0’ (w@— y): wenn g auf diese Weise
+abgeiindert wird, so wird sie zu der Ableitung einer Funktion der eben
+beschriebenen Art.
+      Diese Eigenschaften miissen von der Art der Einfiihrung des Para-
+meters unabhingig sein, was in den tatsaichlich vorkommenden Fallen
+ohne Beweis geniigend einleuchtet.
+      Die Einheitsmatrix heiSt dann in einem (z, x) Schema:
+
+                            (Tex) (#', @") == 0 (# — 2");                        (5)
+denn, wenn S§ irgend eine Matrix in diesem Schema ist, so ist nach (3 a)
+und (4a):
+             (SHG, 2) = JS(a', 2) dad (a — 2") =              S(a', x”),
+
+oder   $7 = S.        In w Dimensionen ist
+CD). Gs Way 2 eg} Wy Hay 22%) == 0 — 0) Og — hy)... 0 (4,
+                                                       — Fu),                    (6)
+und fiir eine Diagonalmatrix 7 gilt:
+   Pe          eae           oP      (aye.      By) OC0 — 1) --- OO— My)
+                    == FP (ay, ..- #,) 0 (#4, — 4) --. 0 (&y — 2u)s              (7)
+wo das zweite und dritte 7’ eine und dieselbe gewihnliche Funktion der
+u Variablen darstellt.
+330                                            E. H. Kennard,
+
+      Die beiden definierenden Gleichungen fiir die Reziproke einer a
+in einem   ,gemischten*               Schema sehen verschieden aus, z. B.:
+
+                               Sey     Syz =       Ion,     Syx Sey =    Iyy                 .      (8)
+Trotzdem   werden              wir beweisen,             da’, wie im diskreten          Falle, die eine
+dieser Gleichungen die andere mit sich zieht, wenn das Funktionensystem
+der S,,, vollstandig ist; bei der ,Normierung“ braucht man also nur dafiir
+za sorgen, daB die eine Gleichung befriedigt ist.
+      Sei S, (#, y) die Bezeichnung fiir S(a, y), wenn es durch Einfithrung
+eines kleinen Parameters ~ so abgedindert wird, daf folgende Integrale
+konvergieren; dann besagt die erste von Gleichung (8), da stets S~!(y, 2)
+= S*(a, y) sein mu8:
+
+                 lim ffs, (2, y) St (a, y) da"
+                                             dy = 1;
+                a=0
+
+                 lim {8, (2',2y) Sé(x", y)dy
+                                           = 0, a 2".”                       ,      ”               (9)
+                                               *
+
+                (9a ———1\ 1)
+
+
+Betrachten wir nun die Integralgleichung
+
+                                     Fy") = |p@St@, y")da,                                         (10)
+wo J,(y") als willkiirliche Funktion und g (x) als die Lésung der Glei-
+chung aufzufassen sind. Dann ist
+
+        JAO)S,@ yay =f] e@)S,@yv)St@, y)da' dy’.                                                   (11)
+Fiihren wir hier rechter Hand die Integration nach y’ aus und lassen
+wir alsdann «% gegen Null gehen, so konvergiert nach (9) die so gewonnene
+Funktion von a’ gegen Null fiir x’ - a; also leuchtet es nach (9) ein, da8
+
+                Lim JJp) Se 9) SP, yaa! dy’ = g
+Jetzt setzten wir den                  so aus       (11) gewonnenen Ausdruck               fiir g(x) in
+(10) ein und erhalten:
+
+            lim J, (y") = lim J[7,@)S:@, 4) S¥@, y") da dy’:
+           C=                           a=0
+
+
+Da nun J, (y) willkirlich ist, so sieht man leicht, daS diese Gleichung
+nur dann bestehen kann, wenn
+
+
+                         =
+                          lim [J S,(@, y') St, y")dedy’ = 1;
+                                10
+
+
+                          limJS, (@, y') ST@, y"\dae =                  0,       y' -y;
+
+was gleichbedeutend ist mit der zweiten von den Gleichungen (8).
+                    Zur Quantenmechanik   einfacher Bewegungstypen.            Sol
+
+        Weiter brauchen wir eine Matrix, die zu einer gegebenen Diagonal-
+  matrix kanonisch konjugiert sei. Im gewéhnlichen Sinne kann nun eine
+  solche Matrix iiberhaupt nicht existieren.
+        Im diskreten Falle bedarf diese Behauptung kaum eines Beweises.
+  Im kontinuierlichen Falle brauchen wir nur zu beweisen, daS, wenn A
+  eine diagonale und B irgend eine andere Matrix ist, so ist
+
+                             (AB— BA) («'«’) = 0.
+        Ist nun B nicht diagonal, so ist
+
+       (AB)     a’) = {A (a) 6 (a'        Dade B(a-2) == A (x') Ba’, x);
+
+  und Vertauschung von A und B andert an diesem Ergebnis nichts.                Ist
+  dagegen auch B diagonal, so ist [nach (4a) mit 6 fiir /]:
+
+(AB) (2', 2") = |A (a’) 0 (@'—a) dx B(a") 8 (a—2") = A(x’) B(a") 0 (a'—2""),
+  (BA) (a’, 2") = |B(@’) 0(2'—2) dx Aa") 0 (@—2") = B (#') Aw") 0 (a'—2".
+  Die rechtsstehenden Ausdriicke sind aber gleichwertig; denn sie ver-
+  schwinden beide fiir « += «’, und man hat z. B. fiir irgend eine f(x)
+  nach (4a):
+                       {f(a’) A(z’) B (w") 8 (2' —- w”) da!
+          — Jf (2') B(a’) A(x")  6(a'— 2") dx’ = f (#") A(x") B(x").
+      Die kanonisch konjugierte Matrix kann also nur symbolisch               sein.
+  Im Schema, wo die Koordinaten q,, ... q, folgende Gestalt haben:
+
+                    Or Gay == Iu Ur +++ Gu) = 4 OG — G1) -
+                          = Gr 01 — 91) -+- 8 (Gu — G)s                       (12)
+  hat Dirac gezeigt, da8 die Matrix p,:
+
+       Pr (Qi +5 Oh ---) = €0 (1 — 41). 8 G1 — G1) 8(Gr — Gr)
+                        0 (Gr +1 — Gr+1) +++ 8 (Gu— Wu);      (13)
+ wo ¢ =     h/27i     ist, zu g, kanonisch    konjugiert ist.   Den Beweis kann
+ man    sehr einfach geben, z. B. in einer Dimension:
+
+  (pq—9p) (a',4") = e( 0'@’—4) dga"d (q—a")—€              | 8 (a'-4) 408 (G-4’)
+         = e(q"— 9) 0 @—a") = 20 — 9") = €(Iqq) Gs 1);
+ nach (4a) mit f = 0’ und (3c). Im (12) und (13) kénnen auch die
+ Impulse p und die Koordinaten q bei gleichzeitiger Umkehr des Vor-
+                                          ;     :             wate
+ zeichens von ¢ umgetauscht werden.            Matrizen,   in denen   nebst Zahlen
+    Zeitschrift fir Physik. Bd, XLIV.                                  99
+332                     ;               E. H. Kennard,
+
+
+héchstens das Symbol 6 vorkommt, wollen wir zahlenartig nennen, Matrizen
+wie p, oben, die doch auch diagonal sind, symbolisch diagonal.
+     Bei Anwendungen der Theorie mu8 man nun sehr oft von einem
+Schema, in welchem gewisse Variablen zahlenartig diagonal sind, zu einem
+neuen tibergehen, in welchem andere Variabeln diese Eigenschaft besitzen.
+Fiir die Auffindung der nétigen Transformationsmatrix haben Dirac und
+Jordan eine allgemeine Methode gefunden.
+      Nehmen wir z. B. an, wir haben ein Schema vor uns, in welchem
+die (einzige) Koordinate x als Matrix zahlenartig diagonal ist und der
+zugehorige Impuls & die einfache Gestalt (13) besitzt, und wir wollen
+zu einem neuen Schema iibergehen, in welchem eine Variable z, als Funk-
+tion ¢(&, #) gegeben, zahlenartig diagonal ist. Sei S(#,) die ndtige
+Transformationsmatrix, wo » irgend eine Funktion von z (eventuell die
+,Quantenzahl“) bedeutet, die wir als unabhangige Variable benutzen .
+wollen.    Dann beweisen jene Autoren folgende Differentialgleichung fiir
+S [z. B. Gleichung (11) bei Dirac]:
+
+
+                       z («          x)S(w,n) =         2(n)S(@,n).                       (14)
+
+Der Differentialoperator ist hier in der iiblichen Weise aus ¢(&, #) durch
+Ersetzen von & durch ¢0/0 zu bilden.
+      Die   Lésungen        dieser     Gleichungen       miissen    dann    so   normalisiert
+werden, daf
+
+       Sh   Sey   ==    ee)          ie Sis   —   nnd     So   (,   a) ==   Se (a, nN).   (15)
+
+
+
+Fiir den diskreten Fall kann man es mit Jordan einfach so auffassen, daB
+die Normierungskonstante fiir unzulassige Werte von » einfach Null ist;
+so gewinnt man einen konsequenten Grund fiir die Weglassung dieser
+Werte bei der Berechnung von Wahrscheinlichkeitsamplituden.       Es ist
+merkwiirdig, daB die Form des Auftretens von der neuen Variable » durch
+die Normierung nur zum Teil bestimmt wird, doch so, daS keine Will-
+kiirlichkeit in der Wahrscheinlichkeitsverteilung fiir die neue Variable
+iibrig bleibt.  Um diesen Umstand klar zutage treten zu lassen, wollen
+wir zeigen, daf die Matrizen innerhalb des m-Schemas noch weiter trans-
+formiert werden kénnen, ohne da8 die diagonale Gestalt von z oder die
+Normiertheit von S verloren geht; mit Riicksicht auf andere Anwen-
+dungen, wollen wir den Beweis dafiir von eimem etwas allgemeineren
+Standpunkt fiihren.
+                     Zur Quantenmechanik     einfacher Bewegungstypen.                B00
+
+
+     Soll die Transformation 7;,, die zahlenartig diagonale Matrix z, in
+eine andere solche z, iiberfiihren, so gilt:
+
+                            |
+                            iata be Sale             ay ee                            (16)
+oder
+        2,(n)d(n'— n)dnT (n, n") = )T (n', n)dnz,(n")d(n —n"),
+                         2,(v) T(n', n") = 2,")T (n', n"),
+nach (4a). Da T(n",n') = F*(n',n"), 2(n) = 2 (n), so ergibt sich
+auch durch Umtauschung von mn’ und n” und Ubergang zum konjugierten
+Wert:
+                         2, (n") Tn’, n") =        2, (nv) T (n', 0").
+Nun wollen wir noch fordern, daf z, und z, in derselben Richtung mit
+nm wachsen. Dann ergibt sich: T'(n',n") = 0 fiir n’ +n”, also T(n',n")
+= T(n)d(”'— n"). Die Forderungen
+
+                     Pepe        15.   PR            ey aT (nme)
+liefern nun:
+                       }T (n') 0 (n' — n) dn T* (n") O(n — 0")
+                 == Ti) T*(n") 0’                 —n’") =   O(n’ —n'),
+oder, durch Integration nach n”, T'(n') T*(n') =                 1, woraus folgt:
+               T(n',n") = &9@) 9 (n'— n") — #9" § (n'— vn’),                          (17)
+wo      (mn) reell aber sonst willkiirlich ist ’.
+       Nachtraglich bestatigt man nun leicht, daB die Transformation
+
+                                   Sive    == ra 7
+oder
+                               S, (a, n) =    #9       S(@, ”)                        (18)
+ebensogut      wie    §,,   die Matrix     z,,,    zahlenartig    diagonal   macht.   Die
+Wabhrscheinlichkeitsamplitude fallt anders aus, denn
+M,(») = {M(@)S, (a, n) da = 9 [U@) S@,n)de=e9 MU (n), (19)
+aber die Wahrscheinlichkeit selber bleibt ungeandert, da
+                            M, (n) Mf (n) =        M(n) M* (n).
+Diese Willkiir in S betrifft vielmehr die Gestalt von €, der zu z kanonisch
+konjugierten Variable, im neuen Schema. Sei € als €(&, x) bekannt, und
+setzen wir der Einfachheit halber » — ¢. Dann findet man, da ¢ aus
+der Formel €,. == Sz} 6,,S,- berechnet im allgemeinen die Gestalt (13)
+
+       1 Vel. Born,     Heisenberg,    Jordan,       ZS. f. Phys. 35, 578, 1926.
+                                                                             22%
+334                           E. H. Kennard,
+
+
+nicht besitzt (diese Unbestimmtheit der konjugierten Variable wird
+iibrigens von Dirac und Jordan erortert).     Wollen wir nun noch ver-
+langen, da8 €,, doch diese Gestalt im neuen Schema haben soll, so kénnen
+wir die umgekehrte Transformation vom z- zum #-Schema auf eine genau
+entsprechende Weise behandeln.     Die Matrix dazu ist natiirlich Sz; und
+wir haben fiir sie
+
+                x («cs 2)Sa
+                          2(¢, 2) == aes         ee),                   (20)
+                     Oz
+wo «(€, 2) den Ausdruck fiir x als Funktion von €, ¢ bedeutet,      oder, da
+Sa Ne; a) =     (aee),
+
+                     o(— 25, £)8(%2) == wed (a9)                        (21)
+
+(14) mit » = zg und (21) bestimmen dann S(a#, 2) bis auf eime von &
+und zg (oder ~) unabhiingige Konstante.
+      Die Befriedigung von (21) sowohl wie (14) ist wohl fiir Wabhr-
+scheinlichkeitsberechnungen entbehrlich; sie fiihrt aber einen engen An-
+schlu8 an die Schrédingerschen Wellenpakete herbei, wie unten an
+einem Beispiel (Elektron in elektrischem Felde) erliutert wird.
+      Fiir ein System von mehreren Dimensionen erhalt man ganz ent-
+sprechende Resultate.    Hier ist z = 2 (p,,..- Pui Gy. --+ Ju) und (14)
+und (21) werden zu partiellen Differentialgleichungen fiir S.
+      Von den w Variablen g ausgehend, wiirde man naturgem48 erwarten,
+gleichzeitig w neue Variable im neuen Schema diagonal machen zu kénnen,
+was ja die gleichzeitige Lésung von w partiellen Differentialgleichungen
+fiir S bendtigt.    Im allgemeinen besitzt nun bekanntlich ein solches
+System von Gleichungen keine gemeinsame Liésung; aber hier unterliegen
+die Gleichungen noch der Bedingung, daf$ als neue Variablen nur unter-
+einander vertauschbare Gréfen gewahlt werden diirfen.       In der Tat be-
+weit man sehr leicht, da, wenn      ein System von partiellen Differential-
+gleichungen vom Typus (14) eine gemeinsame Liésung             besitzt, die
+linksstehenden Operatoren stets miteinander vertauschbar       sind; wenn
+
+diese Operatoren in p und q, d.h. - und gq linear sind, zeigt weiter eine
+
+einfache Rechnung, da diese Bedingung fiir das Bestehen einer gemein-
+samen Liésung auch hinreichend ist. Fiir zwei unabhiingige Variable hat
+man z. B. aus
+      Oe   40                                  0-0
+ f(s       Oy’ v; v)Sa)   =   a8(oy)    (>       Fy)    SCM)    =   8,    Y),
+die
+ae
+
+
+‘                      Zur   Quantenmechanik                einfacher      Bewegungstypen.                       335
+
+
+      die Gleichungen gf S= agS = abS, fgS = bfS = baS= abs,
+      also gf S = fgS, welches die Vertauschharkeit von f und g beweist.
+      Dann haben wir:
+
+                     Ta. +hg
+                   (S=(u5, 8 tnetdyta)s. =as
+                                 0              3                Tey                 j                           (22)
+                   98 = (mo + Bs +n                                    toy +6)              = 08,
+      und                                           2
+              :              OX:                        )                  0                      0
+              LCR            rea           te    Oras itt roe lah                          a          pea
+
+                             0                          0                  0                      a)
+              ig           ge        PO                 ga ee              att           esd      a     Po
+      also
+                       9      —9f)     =        O% Py — Oy,                + B, 0, — By 4,
+      Nun ist aber nach (22):
+        oe          at                                           0s         i
+        Le         p Pros P70)         9 4,                      eae       ye                     ar        ee
+
+      Ist also fg    — gf =       0, so ist auch
+
+                                            os                      eS
+                                           OyOu                  Oxdy’
+      und eine gemeinsame Lisung existiert.
+           Man méchte vermuten, daS8 die Bedingung                                   auch        im    allgemeinen
+      hinreicht.
+                             2. Die Transformation                             8 (q, p).
+            Um zur Heisenbergschen Unbestimmtheitsrelation zu gelangen,
+      fassen wir jetzt die Transformation von Koordinaten zu Impulsen ins
+      Auge.    Es wird geniigen, den eindimensionalen Fall zu behandeln, aber
+      diesen werden wir ziemlich ausfiihrlich auseinandersetzen als einfaches
+      Beispiel der Transformationstheorie.
+            - Indem wir in (14)      « =        g, ¢ =n                =   & = p setzen, erhalten wir:
+                       0                                                                    pq
+                     pp          aD) = PSG ®);                         S(q, p) = Ce®.                       (23, b)
+      So ist {s (q, p) S* (q, p) dp divergent, wie es sein mu.                             Wir schreiben also
+                                                                 © < Pct aes
+                                       =        lim         Ce                 es
+                                                ae=0
+                                                                                                 i
+
+
+
+
+336                                E. H. Kennard,
+
+dann ist
+                 Seo                                ne
+                              al   ae,                                      Ae     SENS
+
+
+
+      a=0                                                                   4 oe =
+
+Da ¢? = —h?/4x°, so verschwindet dieser Ausdruck fiir « —                        0, aufer,
+wenn q' = q". Ubrigens ist
+                                                Sa a   2
+
+              tim 001 [arear|
+                          exp 1
+                              (<ae |ns                           MON Oia
+
+dasselbe folgt aus Integration nach q’. Die Lésung                 wird     also nach p
+normiert sein, wenn wir h CU C* = 1 setzen, oder
+                                           j eeeT
+                            SG) = =e",                                                    (24)
+                                           Vh
+wo A eine willkiirliche reelle Zahl ist. Man bestatigt leicht, da8 die
+Lésung auch nach q normiert ist, dh. S54. S¢p = 1p, Der Wert der
+Normierungskonstante findet sich bei Jordan und Heisenberg nicht.
+     Neben der in (24) angegebenen va p) ist auch
+
+                           Shas)         Gea
+wo g(p) irgend eine reelle Funktion bedeutet, eine Lésung von (23a),
+und zwar wird sie durch denselben Wert von C normiert.      Wenn wir
+aber noch fordern, dafi S auch der umgekehrten Gleichung geniige,
+naémlich (21) mit — ¢ fiir ¢ (weil wir von einem Impuls zu einer Koor-
+dinate iibergehen) oder
+                             7)
+                          ope!)           —     q8 (4, P);
+
+
+dann mu8 g (p) = Konstante sein.
+     Um ein weiteres Beispiel fiir die Handhabung der 6-Symbole an-
+zugeben, wollen wir noch bestatigen, da8 unser S in der Tat g in eine
+zahlenartig und p in eine symbolisch diagonale Matrix tiberftihrt. Wir
+haben:
+       Gqq(4, a") =F       OG—4"),        Bog") = 80' G@—4’),
+  Pop = SpaPaaSav»          Iv = SpaqaqSap,                  8   *(, a) =    S*(], P),
+      1 Man bedient sich der Formel:
+
+                        ae               ae = \x/(a+ib),
+falls q@und 6 reell sind und q@ > 0 ist. Bei Integrationen       nach q und » sind die
+Grenzen im allgemeinen — oo und + oo,
+                                     Zur Quantenmechanik              einfacher Bewegungstypen.                                   337
+
+ also, nach (13) und (4b):
+                                                                                                                      eee        pe
+                                 .                 ph         yan ORIEL
+       r     vw,
+“Pei n")= timc o#[[¢ OS                                                   net dq,.80' (4, — 4%) dq, €                   er
+                            a=0d0
+
+
+                                      1                           ”       Sn                       es
+                   == lim; Kona éQ,                          +P       ye             :             :      a   gs
+
+
+
+                   == lim ———__—
+                                      (p' + p") Vz,(o"40?
+                                                       so22
+                                                                                 ;
+                                            2ah
+ Dieses verschwindet fiir p’ — p”.                                        Es ist auch
+
+            fra. ‘dp’ =n
+                                                             Vx
+                                                              isp
+                                                             1 |                are@ien 2
+                                                                                                  Oe poe
+                                                                                                              Sap =p”,
+                                                                                                                             ;
+
+
+
+
+                                                  2 (p', p"\dp" = p’.
+                                                                                              r
+
+
+
+
+ Also ist
+                                 p(p, p’) = p’d(p' — p") = v'0 (p' — vp’),
+ was       den zablenartig                   diagonalen Charakter                         von p bestatigt.             Weiter ist
+                                                                                                                      ees        Pd
+                             :                     ag bd py
+                                                                      ‘    dq, -qy 0 (q, a                 qo) d Wo     2          é
+ 4 (p'P")          =        lim CC*               Te
+                           Ci— Ft)
+
+
+                                              08g? +2 2 wd,                                                   a
+              Stim} 1 |a                                                                      =   lim Vx 5                  4026
+
+                                                             Ez Wp                       5e
+             =         —         ¢ lim                  -j                 42 ee              |
+                                     PEs      GyAe
+
+Dieses verschwindet                          wieder fiir p’ = p”; auch ist das Integral des ein-
+geklammerten Ausdrucks nach p’ oder p” gleich Eins.                                                            Also gilt:
+                                             q Gur p"’)      ————          €   6’ (p' —           pp’),
+
+
+
+
+wie verlangt.                        Wir kénnten auch weitergehen und (4b) bestitigen, nach
+dem |f(p") a (v', »") dp" = — ef’ (p') fir jede f (p) sein soll.
+      Das Unbestimmtheitsgesetz.           Jetzt wenden wir uns zu dem
+eigentlichen Kern der neuen Theorie.
+      Sei M(q) die Wahrscheinlichkeitsamplitude fir q und qg; 72s durch
+
+                                          qi = 2] (4 — 4m)? M(q)M* (a) da                                                        (2)
+definierte Prazisionsma8 oder Unbestimmtheitsma8;                                                         wo qm, = |qMM* dq
+ist.       Dann ist fiir p nach (24):
+                                                          1      pa                                                               5
+                                             4)         = ye[ ae! dq.                                                            (26)
+                                                                    .
+
+
+
+338                                                        E. H. Kennard,
+
+
+     Zunichst betrachten wir die GauS8sche Verteilung,                                                           um          die Rolle
+des imaginiren Teiles der Amplitude zu erlaéutern. Sei
+                                                           —                2
+                                                      a                         + [0 (¢—dm)” + ¢ (I—Im)]
+                     M(q) == Cre                               Z                                                   P
+Dann ist nach (26)
+
+                                                — Cra” £0 (P— Pm)+1(P= Pm)+
+                  M (p) ene                                #                                                             ’
+
+                     h              1                mw?   [4q}                                   2a                         20
+Pn ==         —      a              b2 =             fa [ae +H,                          Cy        hi Am          Edy             Pm Ims
+
+
+                                                d= pataha
+                                                   h?  hi?
+                                                                                                                                           |
+Wir bemerken, daS ‘der Koeffizient ¢ des linearen Gliedes dem Mittel-
+wert p,, entspricht. Dagegen hangt der Koeffizient b des quadratischen
+imaginaéren Gliedes mit dem Produkt p,q; zusammen; fiir b = O hat
+Pi q; den von Heisenberg hervorgehobenen Minimalwert h/2 z.
+    Man kann allgemein feststellen, daS von allen Funktionen UM (q) die
+GauBsche Verteilung mit b — 0 den kleinsten Wert fiir das Produkt
+iq        liefert.       Wir haben
+
+              p=         2(p—p,) = 2[n? —2 po,
+                                             + hl — 2                                                             — p,;
+                                                 P= [pM (p) M*(p) dp,
+also nach (26)
+      ;                                                                 *           =P
+pi + 2p, =                        ||] tary areayer" aaydayap
+                                                                                          1-4)
+
+
+                               ?2                                                   M2           —a2p2
+                                                                                                     +? (gy            G9)
+                                                       J|fae(q,)M * (@,)©                              he          es dq, dq,dp
+                     a
+                              h             ;    \x                                              (G41 — G2)?
+                                      U™ (g,) 4
+                     = Fee ee * |fae(q,)                                                                       dg, das,
+                              h?        '
+ira 2p
+                                                 ,
+                           yd |2 (1)
+                                                               'k
+                                                                * (Gy) day
+weil bei « = 0 der Integrand doch schlie8lich nur fiir kleines (g, — gy)
+merklich von Null abweicht.  Auf ahnlichem Wege findet man:
+           LPn =         {p M (p) M* (p) dp
+
+                         ge
+                         5 ~ |M' (g) M* (gq)dq = — 3ih | tom                                                      @ay
+
+          2               (i: c ;
+                         th
+                                                                                         ae
+                                                                                          '
+                           Zur Quantenmechanik                 einfacher Bewegungstypen.                        339
+
+          Sei nun irgend eine Amplitude IM (q) gegeben, mit den entsprechen-
+ den Werten von q; und p,,, so setze man
+
+
+              ¥@M=f@OU@,                                     U@=— Ce                     °%
+ Dann findet man aus obigen Formeln und der Relation {I digs
+
+    weu's — [{@—are ) 2
+                                              tage4 Pat
+                                                     4
+                                              4         x?         ;    2
+                       | qo                             nh
+                                                         = Geel
+                                                            2 eaery MMs
+                                              2nt
+                                                    h        Pm ff *— f*f') MMs + f' f'* M, MG,
+        24 2p?                WP (1                                                      ae
+    dD;           Pn   =    2        4        (q             Um)   MM           dq 73 9       Pm
+                            <7     lai                                                 i?
+
+
+          +o
+           t)
+              Z|
+              Gi |(— 4m) ? M M* dg — “im
+                                     20
+                                         |(f* FP) My Ms ag
+          4 |f'r* My Mz aq,
+ wo das erste rechts stehende Integral einfach gleich q? /2 ist; ferner:
+
+        M'M* —MM'* — (f*f' — ff") MM} ——
+          U   3               Ie         sm    el              r                     4    a
+                                                                                              py ff* MM,
+                                                                                                   te      5
+
+
+
+
+                  2am = 52ih ||ofsit — 17) As MMe da — 4="!
+                                                         i
+                                                           py|
+ also                                                                       ;
+                              [(*r Ff) My Mt ag = 0,
+                           w=
+                            ;
+                               os   (gat
+                                eeeroom|
+                               am     \o 4
+                                           [rr
+                                             ee
+                                                emus ad),
+  und, da das rechts stehende Integral nicht negativ sein kann, gilt ganz
+| allgemein :
+                                         h
+                                                    D1 GG = oad
+                                                             WA
+                                                                                                               (27)
+
+       Dieses ist das etwas verallgemeinerte Unbestimmtheitsgesetz von
+Heisenberg.       Es setzt eine untere Grenze fiir das Produkt der Un-
+bestimmtheitsmafe fiir jedes Paar kanonischer Variabeln fest. Zunachst
+bezieht sich dieses Gesetz auf die Unbestimmtheiten in den Aussagen,
+die wir iiber die Ergebnisse von sich gegenseitig ausschlieSenden Experi-
+menten machen kénnen.       Sind z.B. g und p Koordinate und Impuls
+eines freien Elektrons, so kénnten wir zur Zeit t den Wert von g genau
+feststellen, etwa durch Beobachtung mit einem y-Strahl-Mikroskop; oder
+                                  ~
+
+
+
+840                           E. H. Kennard,
+
+
+aber wir kénnten den Wert von p genau feststellen, z. B. indem wir das
+Elektron mit monochromatischem Lichte bestrahlen und den Doppler-
+effekt beobachten.   Die zweite Beobachtung 1laBt sich allerdings nicht so
+einfach  auf einen bestimmten   Zeitpunkt beziehen wie die erste (eine ahn-
+liche Unbestimmtheit   in der Zeit bei Energiemessungen wird von Heisen-
+berg und Bohr besonders hervorgehoben), doch soll hier auf diese
+schwierige Frage nicht eingegangen werden.        Es geniigt, festzustellen,
+daB eine genaue Kontrolle.der Frequenz bei Dopplereffektmessungen
+bekanntlich unendlich lange Zeit in Anspruch nimmt, wahrend die Beob-
+achtung von g infolge eines ungeheuren Comptonschen RiickstoBes die
+Bewegung stért; aus diesen Griinden ist eine gleichzeitige genaue Beob-
+achtung von g und p prinzipiell ausgeschlossen.
+      M (q) M* (q) ist also die Wahrscheinlichkeitskurve fiir das Ergebnis
+einer genauen Beobachtung von g, und M(p) M*(p) dp ist die Wahr-
+scheinlichkeitskurve fiir das Ergebnis einer als Alternative zu jener be-
+trachteten genauen Beobachtung von p; und (27) bringt eine charakte-
+ristische Relation zwischen diesen beiden Kurven zum Ausdruck.
+      Man kann aber auch beide Gréfen in einer einzigen Beobachtung
+messen, also wohl gleichzeitig, aber nur mit beschrinkter Genauigkeit.
+Bei einer solchen Beobachtung fragt man in der klassischen Theorie nach
+dem ,Fehler* des gemessenen Wertes.           Von dem neuen Standpunkt
+schwebt nun zunichst dieser Fehlerbegriff in der Luft, denn er setzt
+doch nicht nur den Begriff eines beobachteten, sondern auch den
+Begriff eines ,wahren“ Wertes voraus, und letzteren gibt es im physi-
+kalischen Sinne nicht mehr.    Anscheinend kann man die Sache so auf-
+fassen. Jede solche Beobachtung stért notwendigerweise (durch Compton-
+ schen RiickstoB usw.) das beobachtete System; als Ergebnisse berechnen
+ wir also entweder Werte vor der Beobachtung oder Werte nach der
+“Beobachtung.    Erstens hat nun eine durch die Beobachtung gelieferte
+ Wahrscheinlichkeit fiir einen bestimmten Wert einer Variable vor der
+ Beobachtung wohl folgenden Sinn: eine genaue Messung dieser Variable,
+ die man statt der tatsachlich geschehenen Beobachtung hatte anstellen
+ kénnen, hatte diesen Wert der Variable mit der genannten Wahrscheinlich-
+ keit ergeben. Zweitens bilden die durch die einzige Beobachtung erlangten
+ Wahrscheinlichkeitskurven fiir Werte der Variablen nach der Beobachtung
+eben die Anfangskurven fiir em neues Wahrscheinlichkeitspaket.
+     In allen Fallen kann man also wohl ruhig behaupten, da® die Priizi-
+sionsmafe bei einer solchen gleichzeitigen Messung von zwei kanonisch
+konjugierten Variablen stets der Relation (27) unterliegen werden. Die
+                   Zur Quantenmechanik                    einfacher Bewegungstypen.                                341
+
+ » Beobachtungsfehler“               erscheinen in der neuen Theorie                               als mit der stati-
+ stischen Unbestimmtheit selbst zusammengeschmolzen.
+       3. Zusammenhang        mit den Funktionen und Wellen
+                            von Schrédinger.
+        Die neue Theorie sei hier angewendet auf die Behandlung von
+ Problemen, in denen Anfangslage und Impuls gegeben sind und nach
+den Werten dieser Variabeln zur Zeit ¢ gefragt wird.      Um die Lisung
+ durchzufiihren, hat man dann zuniichst die Hamiltonschen Bewegungs-
+ gleichungen nach den Regeln der nichtkommutativen Algebra zu lésen
+ und so die zeitliche Relation der Koordinaten und der Impulse mit den
+ Anfangswerten zu gewinnen, und alsdann die Transformationsmatrix vom
+ Schema der Anfangsvariablen zum Schema der Endvariablen zur Zeitt¢
+ aufzusuchen.    Auger in den einfachsten Fallen ist aber diese Aufgabe
+ nicht leicht, und folgender Umweg diirfte oft eher zum Ziel fiihren. Wir
+ transformieren zundchst von den Antangsvariablen zur Energie H und
+ erst dann wieder von der Energie zu den Endvariablen; die Funktionen
+ fiir diese beiden Teiltransformationen sind dann die bekannten Schré-
+ dingerschen Funktionen (ohne Zeitfaktor).      Dabei mu aber beachtet
+ werden, daf die Matrizen im H-Schema nicht eindeutig sind; vielmehr
+liefert die erste Teiltransformation fiir die Endvariablen Matrizen, die
+ Funktionen der Zeit sind, wihrend die zweite von einem Matrizensystem
+ausgehen mu8, in welchem diese Variablen ruhen.       Eine Zwischentrans-
+formation im H-Schema mu8 also eingeschaltet werden.
+       Indem wir die Ausfiihrung auf eine Dimension beschranken, sei
+ S, @ %) die Transformation vom qg,-Schema zum H-Schema und
+don; ny Iny,n, USW- die so gebildeten Matrizen, fiir welche die Quanten-
+zahl n als unabhangige Variable n, geschrieben ist; sei Z'(m,,%,) die
+Zwischentransformation und S,(n,,q) die Transformation vom H-Schema,
+in welchem wir nun die Quantenzahl n, und die Matrizen don, ng} Any nz USW-
+schreiben, zum g-Schema.      Dann mu 7 nach (17) folgende Gestalt
+haben, damit sie H diagonal lasse:
+                     Ti, Na) = 7 O(n, — 0);
+und, wenn g fiir q oder p steht, so gilt:
+                                     Jnr no =            Payne Ing ng          tno n1)             eas
+                                      ah         '         '           '   "       Ht      4p      ng»    Y   ot
+        "
+g (m, 24) =| ey”
+                   ig(n',t)
+                               (m=)                      dn, g (rg, 4) Ing €                             0 (nj     —n,)
+            bs      Perera    Paty         ies       ”     ilp (n' H-—ep(ny,         t)]
+            th               a, We               2 ,) €            1                       ;
+also                                             Sli                                           -
+                 g @s   m1) =e             ig (11) n,)         [Me (n,, t) ee Qi (n,; t)],
+342                                            E. H. Kennard,
+
+da Jnon, von der Zeit unabhingig.                                    Nun gentigt gn,», den Hamilton-                _
+schen Gleichungen:
+       a             ‘I                             Q        ,       ”            1                 ,    ,
+       Inn,          = (Hg —gF),                    g(,,n)                =   = (Hn, — Hy) 9 (M4, 24);
+
+also ist
+                                  ,                     mw                1
+
+                          Qi (M1; t) apt           (n,; t) == Figs (Hy, oe nn );
+
+                                              it
+                           gy (1, t) =       We H,t + 0(n) + B ().
+
+Fir ¢.= 0 mu8 gnon. =Jn,n, Sein, also ist 6 (m) + 6 (0) =                                               Const,
+wofiir wir einfach 6 (n) = O setzen wollen.
+           Sei nun            :
+
+                      S Qo: %) =           BQ       %),           . S(%, gq) =         b* @, M,),
+wo w(q,%)            die Schrédingersche                         Funktion oder normierte Liésung von
+
+                              H (27,4)
+                                  0
+                                       ¥ (an) = Hy &(@n)                                                     28)
+ist.       Dann ist die Gleichung
+
+                                      Sioa =a So ny?                     Tn, ne a
+gleichbedeutend mit
+                                                                              1
+                                                                                  Hyt+in®                    29)
+                      S QQ            =   |W (As 0) W* (G, ) €F
+
+           Es fallt sofort auf, dafi nicht nur S(q,,q), sondern auch die daraus
+zu berechnende Wahrscheinlichkeitsamplitude
+
+                                      M(q) = JM(q) 84,9) 44,                                                 (30)
+eine       etwas      erweiterte          Schridingersche                         Wellengleichung   befriedigt,
+soz... B.
+                           OM                                    0           er
+                          oe              =H(—e5                      4) a +icp (t)
+
+[p* befriedigt (28) mit — é¢ fiir «]. Bei Schrédinger ist nur f' (f) = 0,
+aber dieser Unterschied ist unwesentlich; M enthailt nur einen physi-
+kalisch belanglosen Faktor exp [if (t)], der sich beliebig mit der Zeit
+andern kann, eben wie etwa dem Geschwindigkeitspotential eine ahnliche
+additive Konstante y(t) zugefiigt werden kann und dementsprechend ein
+neues Glied in die Differentialgleichung hereinkommt, ohne da8 irgend
+etwas physikalisches passiert. Unsere Wahrscheinlichkeitsamplitude ent-
+Aet                      Zur Quantenmechanik    einfacher Bewegungstypen.      343
+
+      spricht auch der zum gewoéhnlichen Schrédingerschen Feldskalar kon-
+      jugiert komplexen Funktion.
+            Wir sind also zu folgender Aussage gefiihrt, indem wir die einfache
+      Verallgemeinerung dieser Betrachtungen auf mehrere Freiheitsgrade vor-
+      wegnehmen; die Wahrscheinlichkeitsamplitude fiir die Lagen-
+      koordinaten breitet sich bei passender Wahl des willkirlichen
+      Faktors nach der Schriédingerschen Wellengleichung aus. Das
+      » Wahrscheinlichkeitspaket* I (q) M* (q) kann also auch als Schrédinger-
+      sches Wellenpaket aufgefaft werden; in der Tat stellt (30) nichts anderes
+      dar als die Entwicklung von M(q) nach den konjugierten Figen-
+      funktionen ~*, jede mit einem fiir die Normierung belanglosen die Zeit
+      enthaltenden Faktor belastet.
+           Im Lichte dieses Ergebnisses wird man fragen, worin denn tiberhaupt
+      der Vorteil der etwas abstrakten Matrixtheorie liegt, und ob man nicht
+      die Wellengleichung zum einzigen Fundament erheben solle. Im Bereich
+      der Elektronenmechanik hitte dieses allerdings den Nachteil, da dann ein
+      zweites unabhingiges Postulat anscheinend notig ware, um von den
+      Koordinaten zu den Impulsen iiberzugehen; es sei denn, daS eine ein-
+      schligige Untersuchung davon, was man eigentlich als Geschwindigkeit
+      oder Impuls mift, diese Notwendigkeit beseitigen und die Impulse im
+      Grunde genommen vielleicht immer nur als Differentialoperatoren wiirde
+      erscheimen lassen. Der Haupteinwand gegen die alleinige Benutzung der
+      Wellengleichung liegt wohl in folgender Uberlegung:
+           Betrachten wir ein freies Elektron, dessen Wahrscheinlichkeitspaket
+      schon beim Ausdehnen’ eine erhebliche Grife erreicht hat. Es scheint
+      kaum angebracht, die Elektrizitat als tiber das Paket verteilt zu denken,
+      etwa mit Dichte ~y~* — MM*, weil eine Beobachtung etwa mit einem
+      y-Strahlmikroskop zu jeder Zeit die ganze Ladung in irgend einem ein-
+      zigen Punkte entdecken kann. Die Folge einer solchen Beobachtung ist
+      in der Tat merkwiirdig.     Im Augenblick, da wir die Lage des Elektrons
+      so feststellen, verliert das urspriimgliche Paket jegliche weitere physika-
+      lische Bedeutung;      wir miissen ein neues kleineres Paket an seine Stelle
+      treten lassen.      Es will doch
+                                     scheinen, da8 ein héherer Grad von Wirk-
+      lichkeit noch immer dem Elektron als Partikel zukommt als dem Wellenpaket.
+            Uber die statistische, diskontinuierliche Deutung der mathematischen
+      Formeln kinnen also kaum Zweifel bestehen; hinsichtlich der mathematisch-
+      technischen Durchfiihrung wird es von dem gestellten Problem abhingen,
+      welche   Methode    vorzuziehen    sei.
+                                         ~
+
+                                                                                                            +se
+
+344                                    E. H. Kennard,
+
+
+     Beispielderfreien Bewegung. Hier kénnen wir setzen H=p*/2m,                                            ||
+und die Schrédingersche Gleichung und ihre normierte Lésung heifen:
+
+         2 Pw 2                                   jee yiVetus                               ome
+         2m
+          0 x?                                                D
+Zur Kontrolle der angegebenen Normierung bemerke man, dai
+
+          ie         "(an'|               She) |Ysa —Nae                                   ace
+         Pea |            :            Piai
+                                          aor
+
+              Suid He ess
+                       aH’ 2H VH_                         m             70   =    Wr
+
+
+               pe                      (H' Ha
+da der Integrand doch schheBlich nur bei H’ = H" merklich von Null
+abweicht.  Dann liefert (29), wenn wir n = H setzen:
+
+             dH      in
+      Soa)
+        =5Yy | eeee [-2m—m + Ht + ipo,
+                              )   ya
+
+
+oder, wenn wir Bore t/e durch (— o? + t/e) ersetzen und dann « gegen
+Null gehen lassen,
+                                         ieee
+                                             7m   ee AU                2+        480
+                     S (dQ q) == Vine               2et           5S         sola
+
+
+Dieser Ausdruck stimmt mit dem unten auf direktem Wege gefundenen
+[man setze g = 0 in (31)).
+
+
+                   4. Drei einfache Bewegungstypen.
+      Es ist ein grofer Vorteil der neuen Theorie, da die klassisch ein-
+fachen Bewegungen wieder verhiltnifmiBig einfach zu behandeln sind.
+Neben dem durch Heisenberg behandelten Fall der kriftefreien Be-
+wegung eines Elektrons sollen hier die Lésungen fir drei einfache Kraft-
+typen dargestellt werden.
+      A. Elektron im homogenen elektrischen Felde.                                           Sei das Feld
+der aw-Achse parallel und betrachten wir nur die Bewegung in diese
+Richtung; sei die Kraft == — mg, wo m = Masse des Elektrons. Dann
+sind die Hamiltonsche Funktion und die Liésung der Hamiltonschen
+Gleichungen:
+                                              1
+                                   H=              1m
+                              t                                                        t
+        X =   Xo     $0           magia               5 eet Gore emery
+ eee
+
+
+ee                  Zur Quantenmechanik                      einfacher Bewegungstypen.                                        345
+
+
+wo & den Impuls und x,, & Anfangswerte zur Zeit t —= 0 bedeuten.                                                             Dann
+ liefern (14) und (21) (man setze x, fiir # und & fiir z¢ = n):
+
+
+   Bis?                                                        et 0
+  lndaz* 9-2] S@y2)=0,                                        rage —toh— a} S(e,2)=0;
+                                                                                          a+ a9 +ig®                          (1)
+                   PAN HS               =                  sei oy ap
+                                                                         4                                   )
+                                                  ht
+
+
+  wo g(t) willkiirlich ist (in den folgenden Beispielen wird dieses Glied
+  weggelassen). Der Normierungsfaktor wird gefunden, indem man C dafiir
+  eimsetzt und fordert:
+
+                  lim C C* {|dx’ dx, exp |- G — >) (a' — 2,)?
+                  a=0
+
+
+
+                  —(# + 54)@" a) +32 aan
+                                      @"— 0} = 1;
+  das 7 im Zahler wird hier eingefiihrt, um die Wahrscheinlichkeitsamplitude
+  bei t = O stetig zu erhalten.
+        Ist nun                                             (o— Bm)?         9 wi.
+                        M   (x)    ps             C,e me      2a?            Sir, sm‘om (0 — Lay
+                                                                                               m)                             ‘
+                                                                                                                             (32)
+
+
+
+  die Wahrscheinlichkeitsamplitude fiir # bei ¢ —                                           0, und
+
+                                                                 Goma.                    Qt    2
+                                                                                          —— tn 5
+                        aE)                       C, yz- i                                 es                                (33)
+
+  wo «} &? = h?/4 2’, die entsprechende Amplitude fiir € [vg]. G1. (26) oben],
+  so ist die Amplitude fiir x bei ¢ = f: {ar (&) S (&,") dx, oder
+                    Pe.         eee en            ee                              t           1        2   AN
+                        27              ie                          (x       ~§ i,3               gt       Bin)         ?     F
+  (a) = GY)ht +mnt
+                2nimaz
+                       exp.|€       b        jl    SEXP.                     a3
+                                                                                           ee £2) 5                   + ipl,
+                                                                                                                          | (34)
+
+  wo
+                                  ae                                                      (                       t
+            ant 2 («+
+            Blaha                  Zn) f
+                                  9 gt                               h       Xi ieee x                Lm —       om    En)
+
+
+                                                                     f                \
+       so                                              ¢  aD}
+                                                       2 (xi  aa a‘i gi)
+                                                                      2
+
+
+
+
+                                + Emgt(2eH5 9°) + 9
+und g (f) reell aber sonst willkiirlich ist. Fiir g = 0 stimmt dies mit
+der Heisenbergschen Formel fiir die kraftefreie Bewegung. Die Amph-
+346                             E. H. Kennard,
+
+
+tude fiir € kann man    nun    aus der Formel jar(x) S(a, dx         berechnen,   .
+aber es ist wohl leichter zunachst
+
+                       S (a §) = J8% 2) S@ Hae
+  lim 0,Vt [on [+                 2 )e—a 2                  eta) +“Slay
+          =e. yz exp [2                + mo      +    (e+      2)
+
+
+zu berechnen und erst daraus M (A =           {a (ao) S (Xp &) da:
+
+
+
+                              M(é) =    % Ve =?
+
+
+oyse                                   +
+                                     MOY
+                          Et mat) + (8   sigsco}(5)
+      Die Erweiterung obiger Ergebnisse auf zwei bzw. drei Dimensionen
+liegt auf der Hand. Die Bewegungen in senkrechten Richtungen sind, wie in
+der klassischen Theorie, unabhéngig voneinander; die Wahrscheinlichkeits-
+amplitude ist einfach das Produkt der Amplituden fiir die verschiedenen
+Richtungen.
+     Diese Gleichungen zeigen, da hier wieder, wie von Heisenberg
+bei der kraftefreien Bewegung gefunden, alles wie in der klassischen
+Theorie vor sich geht. Es breitet sich das a-Paket aus wie z. B. eine
+Ladung Schrot, in welcher jedes Schrotkorn eine durch seine Anfangslage
+und Bewegung bestimmte Bahn beschreibt, und die ganze Ladung sich
+mit der Zeit ausbreitet infolge von Verschiedenheiten in diesen Anfangs-
+bedingungen; diese Zerstreuung: ist von der Fallbewegung ganz unab-
+hangig. Die Bewegung des Elektrons kann man, wenn man es will, in
+ ganz derselben Weise auffassen, nur da hier eine Wahrscheinlichkeit an
+ Stelle der Verteilung der einzelnen Schrotkérner tritt. Anfangs haben
+ wir Wahrscheinlichkeitskurven M (a,) M* (a) fiir die Lage und M(&,)
+ M* (,) fiir den Impuls des Elektrons; setzt man nun diese als unabhingige
+ Wahrscheinlichkeiten an und berechnet daraus ganz klassisch die Wahr-
+ scheinlichkeitskurven fiir Lage und Impuls zur Zeit t, so bekommt man
+ genau die aus (34) und (35) fiir M(x) M*(«) und M(g) M* (é) hervor-
+ gehenden Ausdriicke. Das kann durch Rechnung direkt bewiesen werden,
+ leuchtet aber wohl durch folgende Uberlegung ohne Rechnung ein. Eine
+                         Zur Quantenmechanik                   einfacher Bewegungstypen.                        347
+
+_   solche Rechnung muf& sicher wieder eine Gau8sche Verteilung im Wahr-
+    scheinlichkeitspaket ergeben, und das Paketzentrum wird eine klassische
+    Fallbewegung ausfiihren; das tut aber das Zentrum des in (84) und (35)
+    angegebenen Pakets, wofiir
+
+                                              t            il
+                        t=        ®m    +          &m —    FOF, 4 g =             Em   —   mgt.
+
+
+
+    Als neue PrazisionsmaBe ergeben sich auch aus den Prizisionsmagen Ie
+    und &; fiir die Anfangsvariablen genau die in (34) und (35) erscheinenden
+    Werte.       Es miissen            also       die ganz       klassisch    berechneten             , Wahrschein-
+    lichkeitspakete“ fiir das Elektron vollstindig mit den nach der Quanten-
+    theorie berechneten iibereinstimmen.
+         Der einzige Unterschied in der Quantentheorie gegeniiber der klassi-
+    schen liegt also in diesem Falle in der unumginglichen Unbestimmtheit
+    der Anfangswahrscheinlichkeiten.    In der klassischen Theorie konnten
+    Anfangslage und Impuls mit beliebiger Genauigkeit gegeben werden. In
+    der Quantentheorie hingt die Bewegung ganz in der klassischen Weise
+    von den Anfangsbedingungen ab, aber die Unbestimmtheit in diesen selbst
+    la8t sich nicht unter eine gewisse Quantengrenze herabdriicken.     Eben
+    die Diffusion des Wahrscheinlichkeitspakets ist in diesem Falle wie bei
+    der kraftefreien Bewegung fiir diese Identitit des klassischen und des
+    quantentheoretischen Ergebnisses wesentlich.
+
+         B. Homogenes Magnetield.      Es geniigt, die Bewegung in einer
+    dem Felde senkrechten Ebene zu verfolgen; die Bewegung parallel zum
+    Felde ist frei. Als Hamiltonsche Funktion nehmen wir:
+
+                              1                           i)                       m oo”
+               H    —        2m   (?          n°)      t- 2 (yé oeay Xx) AS oan            (a? si y);
+
+
+
+             7    2                       :                                                eH,
+    wo x, y Koordinaten und &, 7 Impulse sind und @ =                                      see H, = magne-
+
+    tische Feldstirke,            e/e —       Elektronenladung             in elektromagnetischen Kin-
+    heiten.     Dann gelten:
+
+
+                              EET             el                Pe                     mM a” Xx,
+                        sites                     at                   2
+                         :         1              i)                         i)                   ,
+                        Wei                            a        HS           Ey              OY:
+       Zeitschrift fiir Physik.    Bd. XLIV.                                                          23
+348                                     E. H. Kennard,
+
+deren Lésungen sind:
+                     1                                                 —c
+            X=            Oren            sn+———           &, + arr
+
+            ae si)                               5/5 : E+ —— mM,
+
+            b= S0+08 +5 4 — em —Oyo,
+            y= — 28450 +05 eae
+wo     s=   sin@t,       ¢=    cos@t.         Dann haben wir fiir die Transformations-
+matrix S(2), Yi % Y):
+                                   0   i
+       (ec[tae to               +ogc|+ 9 (1 + ©)                       t 5% —al 5 = 0,
+
+     an
+     |--|—a res
+             ardey Or       aeS =O.
+                   y+ 5049-9}
+                   S
+
+
+
+Die auf die iibliche Weise normierte Liésung ist:
+                                                      1m               2
+                              8 (a Yoi % Y) =          oy aoe
+                 m oo
+eo \-4es—o) [s* (@—2,)” +3" (y—y)” + 28(1 —2)(%y—24))} :
+
+In dieser Form befriedigt die Lisung auch die umgekehrten Gleichungen
+[vg]. (21) oben], die wir hier nicht anfiihren.
+      Ist nun die Amplitude zur Zeit t = 0:
+                       '     {       (@) "Fm          Yo       Yin)? ee1 a
+ M (%, Yo) =         Co exp. \                                                Em (®) — 2m)
+                                        2 x?                   2 y?
+                                 _   omit
+                                     Si       Nm (Yo — Yn)
+
+so ist                                    :
+                 M   (a, Y) =      | {We        Yo) S (a9; Yo; %, Y) dx, ayy
+oder
+                                                                 ae         [+e
+M (x,y)= C'exp.{ — -
+                                        2 8? x} tye
+                                                                 Sy)           2
+
+                               |     82+ 89 —s9m-+— 19)                            +iQ
+                         am                     ae.        8                             ’   (36)
+
+                                              2s? y; Toa       a (lL— ent
+                       Zur Quantenmechanik          einfacher Bewegungstypen.                      349
+
+
+wo P und @Q reelle Ausdriicke                     sind, C’ die Zeit t aber weder % noch y
+enthalt, und
+                                                h                h
+                                       eS ieee                  ea,
+Die Koordinaten x, y der mittleren Lage oder des Paketzentrums sind
+diejenigen Werte von x und y, die den reellen Teil des Exponenten Null
+machen; man          findet dafiir:
+               :       1                    ane
+               {==     5G =F 6) Sint
+                                                          s&         ae
+                                                2 Ym + mo|            m co   ae
+           oe
+
+               Fae         5
+                              8
+
+                                      tat   1
+                                            >   Tn
+                                                                             +    atm
+
+Diese Gleichungen fiir die Bewegung des Paketzentrums mit den Anfangs-
+werten 2m; Ym; &m; Nm besitzen genau dieselbe Gestalt wie obige Glei-
+chungen fiir x, y, welche, als gewéhnliche Gleichungen betrachtet, die
+klassische Bewegung                   eimes Elektrons mit den Anfangswerten ,, yy, &,
+darstellen.         Es fiihrt also das Paketzentrum              wieder, wie im elektrischen
+Felde, einfach eine klassische Bewegung aus.
+      Auch stimmen wieder die PrizisionsmaSe mit den klassischen. Das
+sieht man am Jeichtesten, wenn man aus obigen Gleichungen fiir x, y-die
+Werte der in den Zahlern in (36) auftretenden Zusammensetzungen be-
+rechnet:
+                                                               Pelee
+                        sa—(1l—oy=sa,+                          =       ve
+
+                                                               PL 6
+                           @—detsy                  0%,   ¢
+Wenn     w;, €;, yi, 4; die Prazisionsmafe                 fiir x usw.           sind,   so sind   die
+klassisch berechneten quadrierten Prazisionsmafe                         fiir die genannten Zu-
+sammensetzungen von # und y:
+
+                      s2 /3       4
+                                      Jue 9 ga                  es                9
+                                                                                 Ni»
+                                                                      ate
+und    diese       stimmen   mit den Nennern (ohne Faktor 2) in (36) tiberein.
+      Es mu8          also wieder, wie im elektrischen Felde, die quantentheore-
+tische Wabhrscheinlichkeitsverteilung fiir x und y vollstaindig mit der
+klassisch berechneten tibereinstimmen.
+      Sehr interessant ist es, daB das magnetische Feld die Zerstreuung
+des Pakets, welche bei einem freien Elektron stattfindet, gerade aufhebt;
+die Ausdehnung des Pakets unterliegt nur Schwankungen mit der doppelten
+Larmorschen Frequenz @/2z.         So ist es wieder in der klassischen
+350                                                          E. H. Kennard,
+
+Theorie: eine kleine Schar von Elektronen mit nahezu gleicher Ge-
+schwindigkeit wiirde in emem homogenen Magnetfeld Kreise mit derselben
+Winkelgeschwindigkeit beschreiben.
+       C. Harmonischer                      Oszillator.                      Hier kann             gesetzt   werden    im
+eindimensionalen Falle:
+
+          i              co” m                  ;              1         :
+H=5            8+             5)    x’,     Spry                         —E =    —       ow’ mx,
+
+
+                                    1       :                                            -                             =
+a        x, cosat             + —— E,sin até =                        —amx,sinat + &,coswt,                      ¢ (37)
+
+                 i  ;
+ty == xcosa@t — ——€sinwt,
+                cam
+also
+                               Baie                     ()                               |
+                         lam iB Ot gy + tocosat                                  — ay 8 === i);
+
+                              et                        ()
+                         |< sinot                       5 + #eosat              —a,| 8 ==\0);
+
+                          | icom              com
+     S (li)                           exp.| — Su [(a? + a) cot ot — 2x, eset]| .
+                              hsin ot —
+
+Aus einem Anfangspaket (32) erhalt man dann
+                                                    ‘ -             aS
+       Wate se /                                    211M            x;
+                          o          Vr       a
+                                    hsin ot + 2 2ima? cos at
+                    =         (ore          pan                    os et —tnened                     ee               38
+                                          2 [co m? x? cos? at + EF sin? at]                                  :        Ce)
+wo
+         amh                                  4 x co” m? x}
+P=      Dwar             am cos at)? tan ot + ieee En(2 — Xm,
+                                                            008 at) cos cot
+                4
+        1 60M Xi}2            eee                   ¢
+                                                    22am                                                P
+     arg                E,,Sin 2 @t + ee x (co? m? x? cos? cat + £? sin? @t) sin? ot.
+
+Um zu & iiberzugehen, berechnet man wieder am einfachsten
+
+       S (8,£) =              [8c L)S(a, Eda =                                  —            S (&, #) exp.(“8) aa
+                                                                                     d
+
+und erst dann
+                                        M(& =| M@)S@, 8aa;
+so erhilt man:
+                                                                                                        j 4:
+                                                                                         En cos at)? He
+                                              M Lp», Sin oot —
+              M ()      —-     C' exp i aa 6)
+                                                             2 (co? m? a7 sin? ot + &? cos? wt]
+                         Zur Quantenmechanik           einfacher Bewegungstypen.                          351
+
+Die Gleichungen (37) sind auch in diesem Falle die klassischen, und es
+erhelit wieder aus (38), da8 das Zentrum des Pakets die klassische Be-
+wegung ausfiihrt:
+
+            &@ = Xp cos cat ae,
+                              es2 “sin —                         V=t+ —> a Sin(wot + y). . (89)
+
+        Die PriazisionsmaBe
+                                                                  7
+
+
+  2
+Lig =
+    Lt aN
+                         é
+            2} cos*@t + a mlsin? 9 t,
+             m)     2                      ae
+
+                                                             E?; =      wm? x? sin? at + £? cos* wt
+                                                                                     .
+
+
+
+
+sind auch wieder die sich klassisch aus (37) ergebenden.                   Also ver-
+lauft alles auch in diesem Falle genau wie nach der klassischen Theorie.
+      Es ist interessant, daB hier om? w?;, + &?; = const ist, wihrend
+                  I
+(da ON           — gewahlt wurde)
+                 20
+                                      i?
+        co? 2 m? af;2 E?;
+                        ¢2
+                           = ow? m?2 re + (co? m? x?2 — &?)? sin®
+                                                              1
+                                                                  at cos? wt.
+                                       1
+Hier    nimmt           also %;&,;     den Minimalwert                 h/2a   nur        zweimal     in jeder
+Schwingung an. Eine Ausnahme tritt nur dann auf, wenn qm? ~? — &?,
+in welchem Falle das Paket eine zeitlich konstante Ausdehnung besitzt; ein
+solches Paket hat Schrédinger?      aus seinen Eigenfunktionen zusammen-
+gesetzt. Auch dieses Verhalten ist wieder ganz klassisch: eine kleine Schar
+von Partikeln in demselben harmonischen Felde bleibt beisammen, aber
+ihre Ausdehnung unterliegt im allgemeinen rhythmischen Schwankungen.
+      Merkwiirdig ist es, dafi hier keme Spur von Quantisierung zutage
+tritt; die Amplitude der Sinusbewegung des Zentrums in (39) kann jeden
+beliebigen Wert annehmen.      ‘Trotzdem kann man dies auch so auffassen,
+daB sich die Partikel ,in Wirklichkeit“ stets in einem quantisierten Zu-
+stand befindet, nur tritt dieser Sachverhalt erst durch eine Messung der
+Energie als physikalische Tatsache in Erscheinung. Das kleinstmégliche
+Paket ist dazu gerade gro8 genug: es ist durchschnittlich am kleinsten,
+                         h                                                           :
+wenn #;&; == owe und                 mma, =          &,, und          hat dann      eine       gesamte   Aus-
+               Bs
+dehnung von ungefahr                                              h
+                                       7        ma
+                                                             2        oom
+Bei einer         klassisch   gerechneten            ,quantisierten         Bewegung“            des Paket-
+zentrums mit Quantenzahl m wire nach (39)
+                               icles                   E,                                hoo
+                        H =   = o'm(«h + 35) = (n+ 5)se
+                                                     De  m
+
+       1.    Schrodinger,         Naturw.       14, 664, 1926.
+352    E. H. Kennard,   Zur Quantenmechanik   einfacher Bewegungstypen.
+
+
+also etwa fiir die Amplituden an den Umkehrpunkten:
+
+                           = Jento
+                                 rT
+
+Offenbar ist der gréSte Unterschied zwischen zwei aufeinanderfolgenden
+Quantenbewegungen, nimlich derjenige zwischen denen fiir » = 0 und
+m == 1, ungefahr ebenso groB wie das durchschnittlich kleinstmégliche
+Paket.    Allerdings kénnte man die GréBe des Pakets etwa am Ende
+seines Ausschlags beliebig klein machen, dafiir aber besitzt es eine un-
+geheure GroSe beim Durchgang durch den Mittelpunkt. Deshalb scheint
+es natiirlicher und konsequenter zu sein, bei der Besprechung der
+Bewegung iiberhaupt nicht von Quantisierung zu reden, sondern letztere
+als eine Eigenschaft anderer Variablen, wie der Energie, zu betrachten.
+      Diese Ergebnisse lassen sich alle sehr leicht auf mehr Dimensionen
+tibertragen; die in zwei senkrechten Richtungen erfolgenden Bewegungen
+sind wieder unabhingig wie in der klassischen Theorie, und das Paket-
+zentrum bewegt sich auf einer Ellipse beliebiger Gré8e und Gestalt.
+Die Quantisierung betrifft wieder nur die Energie.
+
+      SchluBbemerkung.          In den hier behandelten drei Fallen haben
+wir keinerlei quantentheoretische Abweichung von den klassischen Er-
+gebnissen gefunden.     Die einzige quantenhafte EKigentiimlichkeit in solch
+einfachen Fallen liegt in der durch das Heisenbergsche Unbestimmtheits-
+gesetz festgesetzten prinzipiellen Unbestimmtheit der Anfangswerte. Dieser
+Umstand liegt zweifellos daran, da8 in den obigen Fallen die quanten-
+theoretischen Lésungen der Bewegungsgleichungen der Form nach mit
+den klassischen tibereinstimmen.      Erst in Fallen, wo die Form dieser
+Lésungen durch die der Quantentheorie eigentiimliche nichtkommutative
+Multiplikation beeinfluSt wird, ist eine Abweichung von den klassischen
+Ergebnissen zu erwarten, die nicht quantitativ durch einfache Uber-
+tragung der Unbestimmtheitsrelation auf die klassischen Formeln ge-
+wonnen werden kann.
+      Den Herren Professoren Bohr und Darwin bin ich fir viele wert-
+volle Diskussionen und Bemerkungen zu Dank verpflichtet.              Herrn
+Dr. Heisenberg méchte ich auch fiir viele Anregungen und kritische
+Urteile herzlichsten Dank sagen.
+

@@ -1,0 +1,206 @@
+VoLUMK   4, NUMBER                    PHYSICAX. RSVrZW I. KTTKRS                                  ApmiI.   1, 1/60
+
+this has the value 8 &10 ' . Clearly a compen-              y rays,  such as those to measure the gravitation-
+sating shift would occur for absorption provided            al red shift. '~3
+source and absorber were identical and at the                 I would like to thank Dr. Ziman, Professor
+same temperature. A small difference in tem-                O. R. Frisch, and Dr. %. Marshall for helpful
+perature between source and absorber leads to               discussions.
+a relative shift per degree given by 5E/E =C~/2c'
+                                                              ~R. L. Mossbauer, Z. Physik 151, 124 (195S}.
+where C is the specific heat. For Fe at 300'K                 2R. V. Pound and G. A. Rebka, Phys. Rev. Letters
+this is 2. 2x10 "/'K. This is sufficient for it to          3, 554 {1959}.
+be necessary to take it into account in accurate              3T. E. Cranshaw, J. P. Schiffer, and A. B. White-
+experiments using the resonance absorption of               head, Phys. Rev. Letters 4, 163 {1960}.
+
+
+
+
+                 UPPER LIMIT FOR THE ANISOTROPY OF INERTIAL MASS FROM
+                           NUCLEAR RESONANCE EXPERIMENTS
+                            V. %. Hughes,     H. G. Robinson, and V. Beltran-Lopez
+                            Gibbs Laboratory,  Yale University, New Haven, Connecticut
+                                            {Received March 2, 1960}
+
+   Mach's principle states that the inertial mass           potential due to the anisotropic mass term 4m is
+of a body is determined by the total distribution
+of matter in the universe; if the matter distribu-
+tion is not isotropic, it is conceivable that the
+                                                            Here T is the average kinetic energy of the par-
+mass of a body depends on its direction of accel-
+                                                            ticle, P, is the Legendre polynomial of order 2,
+eration and is a tensor rather than a scalar
+                                                            and 8 is the angle between the direction of ac-
+quantity. Thus the matter in our galaxy is not
+                                                            celeration of the particle (determined by the
+distributed isotropically with respect to the
+                                                            direction of an external magnetic field H and by
+earth, and hence the mass of a body on the earth
+                                                            the magnetic quantum state) and the direction to
+may depend on the direction of its acceleration
+                                                            the galactic center. This equation is based on
+with respect to the direction towards the center
+                                                            the assumption that hm varies as P, (cos8). The
+of our galaxy. Cocconi and Salpeter' have pro-
+                                                            first experiment suggested was to observe the
+posed that the total inertial mass of a body on
+                                                            Zeeman splitting in an atom' and the second was
+the earth be considered the sum of an isotropic
+                                                            to observe the Zeeman splitting in the excited
+part m and an anisotropic part 4m, and that the
+contribution to the mass of a body on the earth
+                                                            nuclear state of Fe" by use of the Mossbauer
+due to a mass Rt a distance y away from the body
+                                                            effect. 3 [The change in binding energy due to
+                                                            bm will not be given exactly by Eq. (2) in the
+is proportional to &/r~ (0 + v-1). The ratio of
+                                                            nuclear case, but if the nucleus is idealized as
+4m, due to a mass ~.a distance x away, to m,
+due to the total mass in the universe, is
+                                                            a single particle in a spherically symmetric
+                                                            square well potential a similar type of equation
+           ~m    K          3- v                            applies. ] For both experiments effects are to be
+                     v          (3- v)'                     measured as a function of the angle 0. The
+            m    x       4mpR
+                                                            models used for the atom and the nucleus are
+          "
+in which p= average density of matter in the uni-
+verse (10 g/cm') and R = radius of the universe
+                                                            adequate for the order of magnitude estimate we
+                                                            require for  ~.
+(3 x10" cm). ' If bm is ascribed to our own gal-              In this Letter we report an experiment using
+axy, then. r=2. 5~10" cm and 5K=3x10 g,                     nuclear magnetic resonance in the ground state
+where the total mass of the galaxy is considered            of nuclei to test for the anisotropy of mass.
+concentrated at its center. Hence for v= 1,                 This method gives a sensitivity some factor of
+bm/m =2x10 ' and for @=0, bm/m=3 x10 '0.                    10 greater than could be achieved in the experi-
+  Cocconi and Salpeter have suggested several               ment suggested by Cocconi and Salpeter using
+experiments to test for this anisotropy of mass             the Mossbauer effect. In addition, we report
+based on the observation that the contribution to           experiments on the Zeeman effect in atoms of
+the binding energy of a particle in a Coulomb               the first type suggested by Cocconi and Salpeter.
+
+342
+VOLUME   4, +UMBER 7             PHYSICAL RKVI KW LETTERS                                    APRIL   I, 1960
+
+   We discuss first the atomic Zeeman exyeri-             A second method is to observe the frequencies
+ments. There are at least two methods of search-       of two Zeeman transitions where the intervals
+ing for the effect of mass anisotropy in an atomic     would be affected differently by any mass ani-
+state with orbital angular momentum quantum            sotropy. It is only necessary to observe the two
+number L ~ 1 and with total angular momentum           transitions at the time at which the direction to
+quantum number J' ~ 3/2. One method is to ob-          the galactic center is such as to maximize the
+serve, for example, the frequency of the Zeeman        mass anisotropy eff ect. Simple experimental
+                     —
+transition MJ. =+ 3/2 M&-—+ 1/2 in the ~P~ state       data of this type are available from the Zeeman
+as a function of the relative orientation of the       transitions LVf&=+1, +2 in the 'P, state of
+direction of the magnetic field and the direction      atomic oxygen. ' From these data it can be de-
+to the galactic center. In our experiment with         duced that bm/m ~ 10 '0.
+our electromagnet fixed to the earth and with the         By far the most sensitive test is obtained from
+magnetic field pointing approximately in the           a nuclear magnetic resonance experiment on an
+north-south direction, the change in relative          appropriate nucleus in its ground state. Con-
+orientation is achieved as a function of time due      sider the Li' nucleus in its ground state which
+to the rotation of the earth. In New Haven at 41'      has nuclear spin I = 3/2. In a magnetic field
+latitude at a certain time in the sidereal day the     there will be four energy levels corresponding
+south direction in the horizontal plane points         to the allowed values of the magnetic quantum
+within 22 degrees towards the center of our gal-       number M~. In the absence of any mass anisot-
+axy; 12 hours later this same direction along the      ropy, adjacent levels are equally spaced and a
+earth's horizontal plane points 104 degrees away       single nuclear resonance line will be observed.
+from the galactic center. It is important, of          If the mass anisotropy effect is present, there
+course, that the frequency standard with respect       will be three different intervals which will lead
+to which the Zeeman transition frequency is            to a triplet nuclear resonance line, if the struc-
+compared shall itself exhibit no mass anisotropy       ture is resolved, or to a single broadened line if
+effect. Most Zeeman transition frequency meas-         the structure is unresolved. Over a twelve-hour
+urements such as those quoted by Cocconi and           period, the resonance line for Li7 was observed
+Salpeter' have been referred to crystal oscillator     in a 1N water solution of FeC1, saturated with
+secondary standards calibrated occasionally            LiCl. The magnetic field of about 4700 gauss
+against the signal from WWV, and hence because         was stabilized against the proton resonance fre-
+of possible mass anisotropy effects in the crystal     quency with the Atomichron as a frequency stand-
+oscillator are not suitable for the present pur-       ard. Only a single line was observed. The line
+pose. In our experiment a frequency derived            width of 4. 3 parts per million is due primarily
+from the cesium atomic frequency standard (Na-         to the inhomogeneity of the magnetic field and
+tional Company Atomichron) was used. The               from the width of the proton resonance line
+                          —
+transition (E, MP) = (4, 0) (3, 0) used in this fre-   should be (5.0+ 1) parts per million. Hence a
+quency standard~ will not exhibit any mass ani-        broadening of no greater than 8 cps could be due
+sotropy effect. The magnetic field is maintained       to the effect of mass anisotropy. If the nuclear
+constant with a proton resonance probe whose           structure of Li' is treated as a single P» proton
+resonance frequency is compared with the Atom-                                       '
+                                                       in a central nuclear potential, the limit 6m/m
+ichron frequency. For a constant magnetic field        -  10 '0 is obtained. The increase in sensitivity
+the proton resonance frequency will exhibit no         over that which one could obtain from the Moss-
+mass anisotropy effect. The transition M~ =+ 3/2       bauer effect is due to the far narrower line width
+—   M~=+1/2 with MI=+3/2 in the 'P~ state of           obtainable for a transition with a nucleus in its
+Cl" was observed over a twelve-hour period. No         ground state as compared with a nucleus in an
+variation with time of the Zeeman transition
+frequency occurring at about 9190 Mc/sec in a
+                                                       excited state.
+                                                         The limit here obtained of bm/m ~ 10   "  is far
+magnetic field of 4730 gauss was observed within       less than the value of 3 &10 ' obtained by setting
+the experimental error of 30 kc/sec. If the elec-      v= 0 in Eq. (1). Hence it seems that within the
+tronic structure of chlorine, which is an atom         framework of the Mach theory as discussed by
+lacking one electron to complete the outer 3P          Cocconi and Salpeter one should conclude that
+ shell, is treated as a hole moving in a Coulomb       there is no anisotropy of mass of the type which
+                             "
+potential due to the nucleus and electrons, the
+upper limit to Am/m of 10       is obtained.
+                                                       varies as P, (cos8) associated with effects of
+                                                       mass in our galaxy.
+VOLUME   4 NU MBER 7               PHYSICAL REVIEW LETTERS                                                          APRIL 1, 1'960
+
+
+  In the interest of completeness we intend to                  helpful and enlightening         discussions.
+improve the sensitivity of the nuclear resonance
+experiment at least one order of magnitude by
+obtaining a narrower line. width. We shall study
+the nuclear resonance signal of nuclei consisting                   This research has been supported in part by the
+                                                                 National Aeronautics and Space Administration.
+of closed shells plus or minus one nucleon. Also                   ~G. Cocconi and E. E. Salpeter, Nuovo cimento 10,
+we shall search for an anisotropic mass which                    646 (1958).
+varies other than as P, (cos8) by studying nuclear                 2C. W. Allen, Astrophysical         Quantities    (The Athlone
+resonance signals of nuclei with spin greater                    Press, London, 1955).
+than 3/2. Finally, since in the spirit of this in-                 30. Cocconi and E. E. Salpeter, Phys. Rev. Letters
+vestigation it is not necessarily excluded that                  4, 176 (1960).
+mass anisotropy could be associated with a point                   4P. Kusch and V. W. Hughes, Encyclopedia of
+in the universe other than the center of our gal-                Physics (Springer-Verlag, Berlin, 1959), Vol. 37,
+                                                                 Part 1.
+axy, we shall study the nuclear resonance signal                   5H. E. Badford and V. W. Hughes, Phys. Bev. 114,
+with respect to any arbitrary direction.                         1274 (1959).
+  It is a pleasure to thank Professor H. Smith                     6M. G. Mayer and J. H. D. Jensen, Elementary
+and Professor R. Wildt of the Yale Astronomy                     Theory of Nuclear Shell Structure (John Wiley @ Sons,
+Department and Professor E. E. Salpeter for                      Inc. , New York, 1955).
+
+
+
+
+     SIGNIFICANCE OF ELECTROMAGNETIC POTENTIALS IN THE QUANTUM THEORY IN THE
+          INTERPRETATION OF ELECTRON INTERFEROMETER FRINGE OBSERVATIONS
+                                                 Frederick G. Werner
+                           Physics Department,     University   of Cincinnati,   Cincinnati,   Ohio
+
+
+
+                                                      Dieter R. Brill
+                   Palmer Physical Laboratory, Princeton University,             Princeton,    Neer   Jersey
+                                         (Received March 7, 1960)
+
+  The effects of electromagnetic potentials in                   of such an effect can be ruled out already, in the
+quantum theory recently discussed by Aharonov                    light of the fact that electron interference fringes
+and Bohm' and also by Furry and Ramsey, and       '              have actually been observed. Marton has in-
+                                          '
+a decade ago by Ehrenberg and Siday, have been                   formed us that stray 60-cycle magnetic fields
+the subject of some lively discussion4 regarding                 were present in his electron interferometer such
+experimental observations. Interference fringes                  that the magnetic flux passing between the beams
+have been observed'&   ' in electron interferometers             was quite large in comparison with the very
+in which electron beams are split into separate                  small amount of flux predicted to be needed to
+component beams which travel along spatially                     change the relative phase of the two component
+separated paths before being recombined to pro-                  beams by 2z. It was thought at first that if the
+duce the interference. One of the effects in                     effect predicted by quantum theory referred to
+question would be an observable shift of inter-                  above had indeed been present, the interference
+ference fringes produced by a quite small amount                 fringes would have been shifted back and forth
+of magnetic flux passing between the two com-                    sixty times each second during the exposure by
+ponent beams, but confined completely to regions                 such large amounts that they could not possibly
+not penetrated by the beams, for example by                      have been seen. After considerable discussion
+means of a long solenoid. The presence of such                   at Princeton, National Bureau of Standards,
+a magnetic field would thus be detected in spite                 Swarthmore, New York, and elsewhere, it was
+of the fact that none of the detecting apparatus                 finally realized, during the New York meetings
+ever actually entered any of the region of that                  of the American Physical Society, that the change
+field.                                                           in length of the two component electron beams,
+  The question has arisen whether the existence                  due to their being bent in actually passing through
+

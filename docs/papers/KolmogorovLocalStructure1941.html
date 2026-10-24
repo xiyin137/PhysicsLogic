@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Kolmogorov's 1941 local-structure paper.">
+  <title>Local Structure of Turbulence at Very Large Reynolds Number — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 182</span></div>
+      <p class="kicker">Formal reconstruction · random velocity increments, local homogeneity and isotropy, high-Reynolds interior scope, a nonrigorous nested-ripple heuristic, isotropic and incompressible moment structure, first similarity at viscous scales, second similarity in the intermediate range, the longitudinal two-thirds law, range-dependent transverse ratios, experimental testability, and explicit nonclaims</p>
+      <h1>Local Structure of Turbulence in an Incompressible Viscous Fluid</h1>
+      <p class="subtitle">How local increment statistics acquire similarity forms at very large Reynolds number—and why the hypotheses remain tentative, local, and narrower than later K41 folklore</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> A. N. Kolmogorov</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.KolmogorovLocalStructure1941</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">Actual random velocity differences and their joint law define the conditional finite-point statistics. Approximate local isotropy uses a separate retained ensemble and an additional probability-error input. Reynolds numbers, local extents, boundary buffers, moments, derivatives, and strain dissipation have computed numerical or geometric meaning. The viscous normalization applies only on admissible local separations. The physical two-thirds law is derived along an explicitly chosen family retaining both inertial scale separations and a positive leading coefficient; the transverse ratio additionally requires a differentiated-asymptotic calculation. Neither a fixed-flow infinite-distance limit nor differentiation of a value asymptotic is silently assumed. Printed time-scale readings remain separate from explicit corrections. The similarity hypotheses stay tentative, and no exact global law, five-thirds spectrum, four-fifths law, or rigorous cascade proof is claimed.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">7 routes · 32 semantic claims · 32 sourced steps · 315 primary theorems · 9 coverage theorems · 14 source-map audits · 5 physical-principle steps · 2 definition steps · 4 author-expectation steps · 1 additional controlled-approximation step · 5 paper-calculation steps · 6 interpretive-inference steps · 9 logical-composition steps · 3 explicitly tentative hypotheses · 7 grounded model claims · 43 fidelity boundaries</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The paper's object is not a deterministic velocity profile but a conditional law of relative velocity increments. Its first move is definitional: remove dependence on the base event to obtain local homogeneity, then add rotational and reflection invariance to obtain local isotropy. The comparison with Taylor's whole-velocity isotropy has two axes: local increment laws additionally require time stationarity, but constrain velocity differences rather than absolute velocities. The source does not give a blanket stronger/weaker ordering.</p>
+        <p>Approximate local isotropy is proposed only for small interior regions of very-high-Reynolds-number flow. Lean computes the Reynolds ratio and local geometry using explicitly chosen cutoffs, without claiming that Kolmogorov predicted those numbers. It separates the actual field from the retained increment model and requires independent probability and squared-moment error bounds. Physical inertial asymptotics follow an admissible family with both scale separations, rather than sending physical distance to infinity inside a fixed outer flow scale. The transverse ratio exposes the extra differentiated-asymptotic calculation.</p>
+        <p>Lean preserves the epistemic boundary throughout. The local-isotropy proposal and both similarity hypotheses are advanced but not rigorously established. Dimensional arguments determine scaling structure but not the universal constant. Testability does not become empirical confirmation, and the encoded paper supplies neither the later five-thirds energy spectrum nor the four-fifths third-moment law.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> The reconstruction below follows <code>KolmogorovLocalStructure1941.lean</code>, <code>SourceMap.lean</code>, <code>Coverage.lean</code>, and <code>Fidelity.lean</code>. Source calculations remain explicit theorem inputs. Conditional-version access qualifications, quantitative cutoffs, correspondence bounds, the selected limit family, and diagnostic countermodels are additional formalization ingredients, not numerical predictions or constructions attributed to Kolmogorov. The Russian source, its translation, and incompatible printed scale fragments remain distinct.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#increments">2 · Local definitions</a>
+      <a href="#applicability">3 · High-Re scope</a>
+      <a href="#moments">4 · Moment structure</a>
+      <a href="#first-similarity">5 · First similarity</a>
+      <a href="#second-similarity">6 · Second similarity</a>
+      <a href="#ratios">7 · Range relations</a>
+      <a href="#scope-grounding">8 · Scope and grounding</a>
+      <a href="#countermodel-controls">9 · Actual controls</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Seven routes form a chain from local definitions to a scoped experimental assessment</h2></div>
+        <p class="lead dropcap">The definitions route is independent. Local-isotropy applicability depends on those definitions; moment structure depends on applicability; first similarity depends on the moments; second similarity depends on first similarity. The longitudinal–transverse route depends on both the moment and inertial-range results. The final assessment depends on every technical route and retains experimental and non-global scope.</p>
+
+        <p><code>Kolmogorov1941Types</code> supplies typed physical roles. <code>LocalTurbulenceFramework</code> binds events, velocities, increments, and laws to actual random-field data. <code>ScaleRegimes</code> adds computed whole-flow scales, actual local regions, and an <code>InertialPath</code> whose moments and dissipation come from the fields. The named two-thirds and ratio propositions now refer to their actual asymptotic formulas. No structure field stores a proof of a physical hypothesis or desired conclusion.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>1 · Local definitions</strong><span>random finite-point increments · local homogeneity · rotation and reflection invariance · whole-flow distinction</span></div>
+          <div class="route-arrow" aria-hidden="true">definitions ↓</div>
+          <div class="route-node mode"><strong>2 · Local-isotropy applicability</strong><span>very large Reynolds number · small interior region · plausible approximate hypothesis · nested-ripple heuristic</span></div>
+          <div class="route-arrow" aria-hidden="true">tentative local isotropy ↓</div>
+          <div class="route-node entropy"><strong>3 · Local moment structure</strong><span>isotropy-only moments · separate incompressibility relation · dissipation</span></div>
+          <div class="route-arrow" aria-hidden="true">moments + explicit ensemble realization ↓</div>
+          <div class="route-node mode"><strong>4 · First similarity</strong><span>equal normalized parameters · full joint-law agreement · represented universal profile</span></div>
+          <div class="route-arrow" aria-hidden="true">first hypothesis + intermediate separation + selected limit family ↓</div>
+          <div class="route-node entropy"><strong>5 · Second similarity</strong><span>viscosity independence · two-thirds second-moment law · constant undetermined</span></div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-arrow" aria-hidden="true">moments + inertial result + differentiated asymptotic ↓</div><div class="route-node extension"><strong>6 · Range-dependent ratios</strong><span>4/3 in the inertial range · separate viscous limit 2</span></div></div>
+            <div class="route-branch"><div class="route-arrow" aria-hidden="true">all routes ↓</div><div class="route-node primary"><strong>7 · Complete assessment</strong><span>all hypotheses tentative · consequences testable · exact global validity not claimed</span></div></div>
+          </div>
+          <figcaption id="route-caption">Figure 1. The source-mapped dependency graph. Each scaling law remains conditional on its named similarity hypothesis and paper calculation.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Ingredient</th><th>Status</th><th>Retained logical boundary</th></tr></thead><tbody>
+          <tr><td>Random-field, high-Re interior, incompressible, inertial-, and viscous-range setups</td><td><span class="status principle">physical principles</span></td><td>Five steps specify distinct regimes rather than one undifferentiated “turbulent limit.”</td></tr>
+          <tr><td>Local homogeneity and local isotropy</td><td><span class="status paper-derivation">definitions</span></td><td>The second definition includes the first plus rotation and mirror invariance.</td></tr>
+          <tr><td>Local isotropy and two similarity hypotheses</td><td><span class="status expectation">author expectations</span></td><td>All three are advanced as possible or plausible and explicitly not rigorously established.</td></tr>
+          <tr><td>Selected actual/retained law correspondence</td><td>additional controlled approximation</td><td>A measurable-event probability bound is supplied separately. The original paper supplies neither this metric nor its tolerance.</td></tr>
+          <tr><td>Moment, dimensional-normalization, inertial-scaling, and ratio calculations</td><td><span class="status paper-derivation">paper calculations</span></td><td>Five explicit calculation inputs feed checked deductions.</td></tr>
+          <tr><td>Local/global distinction, derived conditional-version scope, ensemble realization, selected inertial-limit family, testability, and experimental scope</td><td><span class="status interpretation">interpretive inferences</span></td><td>Version access is qualified and does not assume source-supplied regularity. Ensemble and representative choices are explicit and do not supply cross-flow agreement. Local validity, testability, confirmation, proof, and exact global validity remain different claims.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="increments">
+        <div class="section-head"><span class="section-number">02</span><h2>The primitive statistical object is a conditional finite-point law of relative velocity increments</h2></div>
+        <p class="lead"><code>RandomIncrementSetup</code> selects an incompressible viscous fluid and turbulent flow, a random velocity field with locally bounded moments, a base event, sampled events inside a region, their relative coordinates, a family of velocity increments, and the conditional law of that family.</p>
+
+        <p>The field has a probability measure, joint measurability, pointwise almost-sure spatial partial derivatives, finite squared velocity and derivative moments, and local bounds on those moments. Relative coordinates use the actual sampled base velocity before conditioning. The named increments and the conditional kernel are tied to the same joint random variables, rather than independently chosen readouts.</p>
+
+        <div class="equation" id="eq-actual-increments">
+          U0(omega) = U(omega,b); b = (x0,t0); q_i = (y_i,s_i).
+          <br>
+          X_i(omega) = (x0+y_i+s_i U0(omega), t0+s_i).
+          <br>
+          W_i(omega) = U(omega,X_i(omega)) - U0(omega).
+          <br>
+          Law(U0,W) = Law(U0).compProd K_q.
+          <br>
+          Under U0(omega) = u0, X_i(omega) = (x0+y_i+s_i u0, t0+s_i).
+          <span class="condition">The named increments use the sample-dependent moving points. The fixed source-point identity retains its conditioning premise. Finite Markov kernels reconstruct the actual joint measure; no division by a zero-probability velocity event.</span>
+          <span class="eqno">(1a)</span>
+        </div>
+
+        <p>The conditional-version audit now distinguishes what the actual joint measure determines from a selected pointwise conditional description. It checks almost-everywhere uniqueness, atomic access, supported weakly continuous versions, and normalized finite-resolution cells. The original pointwise local-homogeneity definition is not replaced by a weaker almost-everywhere claim.</p>
+
+        <div class="equation" id="eq-conditional-version-scope">
+          mu = Law(U0); J_q = Law(U0,W_q).
+          <br>
+          J_q = mu.compProd K_q = mu.compProd H_q implies K_q(u)=H_q(u) for mu-almost every u.
+          <br>
+          For countably many probes, one probability-one set of actual samples supports agreement for every probe.
+          <span class="condition">The source's pointwise Definition 1 is preserved. LawClassLocallyHomogeneous is a separate weaker, version-invariant property. Per-probe almost-everywhere agreement is not silently made simultaneous over an uncountable family.</span>
+          <span class="eqno">(1b)</span>
+        </div>
+
+        <div class="equation" id="eq-pointwise-version-access">
+          Positive atom: mu({u}) &gt; 0 implies K_q(u)=H_q(u).
+          <br>
+          Alternatively, u in supp(mu) and K_q,H_q weakly continuous at u imply K_q(u)=H_q(u).
+          <br>
+          Weak continuity: every bounded continuous f has continuous u -&gt; integral f dK_q(u) at the selected velocity.
+          <span class="condition">Both kernels reconstruct the same actual joint law. Support and continuity of both versions are required in the second branch. These are explicit mathematical access qualifications; the source supplies no version-selection regularity.</span>
+          <span class="eqno">(1c)</span>
+        </div>
+
+        <div class="equation" id="eq-finite-velocity-cell">
+          C and A measurable; 0 &lt; mu(C) &lt; infinity.
+          <br>
+          F_C(A)=J_q(C x A)/mu(C)=(1/mu(C)) integral_C K_q(u,A) dmu(u).
+          <br>
+          F_C is normalized and independent of the reconstructing conditional version.
+          <br>
+          mu(C)=0: actualCellDistribution(C)=None.
+          <span class="condition">This is conditioning on the actual measured velocity cell, not a zero measure assigned to a null event. No cell-to-point approximation or convergence rate is inferred.</span>
+          <span class="eqno">(1d)</span>
+        </div>
+
+        <div class="equation" id="eq-local-velocity-cell">
+          Physical cell: for mu|_C-almost every u, every moving sampled event X_i(u) lies in G.
+          <br>
+          Then for P|_{U0 in C}-almost every sample, every actual moving event lies in G.
+          <br>
+          Open G + finitely many admissible sampled points + u0 in supp(mu)
+          <br>
+          imply some radius rho &gt; 0 with a positive, physically admissible cell C=ball(u0,rho).
+          <span class="condition">Admissibility is checked under the restricted base-velocity law, not just at the nominal center. The same actual sample measure and velocity-dependent coordinates are retained.</span>
+          <span class="eqno">(1e)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-definitions">
+          local homogeneity
+          &nbsp;⇔&nbsp;
+          the increment law is independent of base position, base time, and base velocity;
+          <br>
+          local isotropy
+          &nbsp;⇔&nbsp;
+          local homogeneity + invariance under spatial rotations + invariance under mirror reflections.
+          <span class="condition"><code>LocalHomogeneityDefinition</code> and <code>LocalIsotropyDefinition</code>. Local increment laws require time stationarity; Taylor's whole-velocity isotropy need not. Constraining only differences is weaker in velocity scope, so no blanket strength ordering is asserted.</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p><code>random_increment_setup_determines_conditional_version_scope</code> derives the version qualification from the actual setup. The coverage route then consumes that result in <code>relative_increment_laws_define_local_homogeneity_and_isotropy</code>, together with the original pointwise definitions and the Taylor-isotropy distinction. Neither continuity nor positive mass at the selected velocity is silently added to <code>RandomIncrementSetup</code>.</p>
+      </section>
+
+      <section id="applicability">
+        <div class="section-head"><span class="section-number">03</span><h2>Approximate local isotropy is a tentative high-Reynolds interior hypothesis</h2></div>
+        <p class="lead"><code>HighReInteriorSetup</code> uses the computed Reynolds ratio and positive whole-flow length, velocity, and viscosity scales. Its nonempty selected region has explicit spatial and temporal extent bounds and lies in the flow interior with positive boundary and regularity buffers. Numerical cutoffs and margins are chosen formalization parameters, not universal values predicted by the paper.</p>
+
+        <p><code>LocalIsotropyApplicabilityHypothesis</code> supplies a normalized retained relative field whose finite-point laws have exact base independence and orthogonal covariance. This does not assert exact conditional homogeneity of the actual absolute-velocity field. The hypothesis remains advanced, plausible, and unproved; a separate <code>SelectedLawCorrespondence</code> controls one actual conditional law by the retained law.</p>
+
+        <div class="equation conclusion" id="eq-applicability">
+          very large Reynolds number
+          + small spatial and temporal region
+          + interior location away from boundaries and singularities
+          + tentative invariance hypothesis
+          + selected actual/retained law correspondence
+          <br>
+          ⇒ approximately applicable local isotropy in the selected region.
+          <span class="condition"><code>high_reynolds_interior_scope_supports_tentative_local_isotropy</code></span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="equation" id="eq-retained-correspondence">
+          mu_actual = K_q(u0); mu_ret = Law(w(q)); both are probability measures.
+          <br>
+          0 &lt;= delta &lt; 1; for every measurable A, |mu_actual(A)-mu_ret(A)| &lt;= delta.
+          <br>
+          mu_ret(A) &gt; delta implies mu_actual(A) &gt; 0.
+          <span class="condition">Exact isotropy belongs to the retained increment ensemble. The selected event-error metric and tolerance are additional inputs, not a quantitative estimate supplied by the original paper.</span>
+          <span class="eqno">(2a)</span>
+        </div>
+
+        <div class="equation" id="eq-physical-locality">
+          R = L U / nu; L &gt; 0, U &gt; 0, nu &gt; 0; R &gt; R_cut &gt; 1.
+          <br>
+          dist(x,y) &lt;= alpha_x L; |t-s| &lt;= alpha_t T; 0 &lt; alpha_x, alpha_t &lt; 1.
+          <br>
+          The selected region is nonempty and lies in the flow interior.
+          <br>
+          A positive spatial/temporal tube lies inside the flow and its actual local-regularity region.
+          <span class="condition">Cutoffs and margins are selected parameters, not universal thresholds supplied by the source. The printed T=U/L and the explicitly corrected crossing time T=L/U remain different choices.</span>
+          <span class="eqno">(2b)</span>
+        </div>
+
+        <p>The route retains a <code>CascadeHeuristicAssessment</code>: nested ripples pass energy to smaller scales until viscosity dissipates the smallest. This remains a heuristic, not a cascade theorem. Computed large Reynolds number and actual incompressibility do not by themselves imply isotropy; the local-isotropy hypothesis remains an independent input even after all geometric regime conditions have been specified.</p>
+      </section>
+
+      <section id="moments">
+        <div class="section-head"><span class="section-number">04</span><h2>Local isotropy fixes selected moment structure before incompressibility is invoked</h2></div>
+        <p class="lead"><code>IsotropicMomentSetup</code> retains the actual/retained setup, selected probability correspondence, exact retained isotropy, and admissible offsets. <code>IsotropicMomentCalculation</code> supplies the centered, two-point-reduction, tensor, and origin-calculation outputs about the retained field. These outputs are not silently derived from a bare isotropy label.</p>
+
+        <div class="equation" id="eq-isotropic-moments">
+          retained local isotropy + explicit isotropic moment calculation
+          ⇒ first increment moment vanishes
+          + second-moment tensor has isotropic form
+          + longitudinal and transverse second moments are defined from that tensor.
+          <span class="condition"><code>local_isotropy_determines_selected_moment_structure_without_incompressibility</code></span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="equation" id="eq-actual-moments">
+          B_ij(y,z) = integral w_i(y) w_j(z) dP_ret.
+          <br>
+          L(r) = integral w_0(r e0,0)^2 dP_ret.
+          <br>
+          T(r) = integral w_1(r e0,0)^2 dP_ret.
+          <span class="condition">One retained joint ensemble supplies the tensor and both profiles; the values are not independently assigned moments.</span>
+          <span class="eqno">(3a)</span>
+        </div>
+
+        <p><code>IncompressibleMomentSetup</code> is separate. Given both the isotropic result and an incompressible turbulent fluid, <code>IncompressibilityMomentCalculation</code> supplies the longitudinal–transverse moment relation and the calculation of mean dissipation from velocity gradients.</p>
+
+        <div class="equation conclusion" id="eq-incompressible-moments">
+          isotropic moment structure + incompressibility + explicit source calculation
+          <br>
+          ⇒ an additional longitudinal–transverse relation
+          + dissipation calculated from velocity gradients.
+          <span class="condition"><code>incompressibility_adds_moment_relation_and_dissipation</code></span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="equation" id="eq-actual-radial">
+          r L'(r) = 2(T(r)-L(r)); L'(r) is the actual derivative of L.
+          <br>
+          a^2 = integral (partial_0 w_0(0))^2 dP_ret.
+          <br>
+          epsilon = (nu/2) sum_(i,j) integral (partial_j w_i(0)+partial_i w_j(0))^2 dP_ret
+          <br>
+          = 15 nu a^2.
+          <span class="condition">Positive admissible radius, radial differentiability, and guarded spatial partials are retained. The moment reduction and incompressibility calculation remain explicit mathematical inputs.</span>
+          <span class="eqno">(4a)</span>
+        </div>
+
+        <p>The shared radial representation now computes its derivative, matrix, and residual from these profiles. <code>shared_radial_tensor_is_the_actual_second_moment</code> identifies its diagonal matrix with every entry of the retained ensemble's actual axial moment tensor, using the original isotropic tensor calculation. The shared contract additionally requires actual differentiability and nonnegative variances; a totalized zero derivative at a cusp is not enough.</p>
+
+        <div class="equation conclusion" id="eq-moment-transfer">
+          q_k = (r e0,0); eta &gt;= 0; squared components are integrable under both selected laws.
+          <br>
+          |E_actual[W_k,0^2]-E_ret[w_0(q_k)^2]| &lt;= eta
+          <br>
+          implies L(r)-eta &lt;= E_actual[W_k,0^2] &lt;= L(r)+eta.
+          <span class="condition">The coordinate match and squared-moment error are separate premises. Event-probability accuracy alone does not supply this unbounded-moment estimate.</span>
+          <span class="eqno">(4b)</span>
+        </div>
+
+        <div class="equation" id="eq-qualified-moment-version">
+          K and H reconstruct the same joint law and satisfy the pointwise access guard.
+          <br>
+          Given the selected K/retained squared-moment correspondence with eta &gt;= 0,
+          <br>
+          the squared readout remains integrable under H(u0), and
+          <br>
+          M_ret-eta &lt;= integral W_i,j^2 dH(u0) &lt;= M_ret+eta.
+          <span class="condition">The transfer uses equality of the selected measures and the existing integrability and moment-error premises. Weak continuity alone does not control unbounded second moments.</span>
+          <span class="eqno">(4c)</span>
+        </div>
+      </section>
+
+      <section id="first-similarity">
+        <div class="section-head"><span class="section-number">05</span><h2>The first similarity hypothesis produces a universal viscous-scale form</h2></div>
+        <p class="lead"><code>FirstSimilarityHypothesis</code> retains <code>FirstParameterLaw</code>: equal viscosity and actual strain dissipation determine the entire finite-point increment law at common admissible coordinates, including after positive changes of length and time units. Agreement of normalized laws is now derived from common normalized parameters, not separately assumed. The physics hypothesis remains advanced but not rigorously established.</p>
+
+        <p><code>FinitePointSimilaritySetup</code> realizes a nonempty class of regular, incompressible retained ensembles, matches the selected field and readouts, and names a profile assembled from represented configurations. This is an explicit interpretation premise, not an existence theorem attributed to the paper. <code>DimensionalNormalizationCalculation</code> supplies the viscous scales and unit parameter normalization. Equation (20) and <code>InertialFamilyNormalizationLawAt</code> remain explicit local moment calculations; they do not assert arbitrary-field or fixed-flow infinite-distance validity.</p>
+
+        <div class="equation conclusion" id="eq-first-similarity">
+          local moments + explicit ensemble realization + first similarity
+          + dimensional normalization from viscosity and dissipation
+          <br>
+          ⇒ λ = ν<sup>3/4</sup>/ε<sup>1/4</sup>,
+          σ = √(ν/ε), u<sub>η</sub> = (νε)<sup>1/4</sup>
+          <br>
+          + r′ = r/λ
+          + B<sub>dd</sub>(r) = √(νε) β<sub>dd</sub>(r/λ).
+          <span class="condition">Only for nonnegative admissible local separations. <code>first_similarity_and_dimensional_rescaling_yield_universal_viscous_form</code></span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p><code>first_parameter_determination_and_normalization_derive_joint_law_agreement</code> derives equality of all admissible normalized joint distributions. <code>actual_joint_law_agreement_transfers_the_selected_universal_profile</code> then identifies the chosen profile with each representing flow's actual normalized moment. The shared agreement adapter retains this substantive law family. The setup supplies an in-scope realization, but not two distinct flows or complete flow identity.</p>
+
+        <h3>Printed fragments are not made jointly consistent by assumption</h3>
+        <p>Equation (17) visibly prints the intermediate length <em>lambda = sqrt(nu/a)</em>. In the archived Russian equation (18), however, <em>1/a</em> is immediately followed by a square root without a visible equals sign. <code>LiteralProductScaleReading</code> and <code>EqualityChainTimeReading</code> therefore represent different readings; <code>InverseGradientScaleFragment</code> retains only the inverse-gradient fragment. They are not all imposed on one result. The main route selects the positive time scale implied by equation (16) and the stated unit-normalization requirement, a deduction checked independently of the ambiguous typography.</p>
+
+        <div class="equation" id="eq-gradient-source-consistency">
+          epsilon = 15 nu a^2; inverse-gradient fragment: lambda = sqrt(nu/a), sigma = 1/a.
+          <br>
+          nu' = nu sigma/lambda^2; epsilon' = epsilon sigma^3/lambda^2.
+          <br>
+          nu=1, epsilon=15, a=1, lambda=1, sigma=1 gives nu'=1 and epsilon'=15.
+          <span class="condition">This inverse-gradient fragment does not give unit normalization. It is not a complete transcription of equation (18). The different readings are not silently asserted together.</span>
+          <span class="eqno">(5a)</span>
+        </div>
+
+        <div class="equation" id="eq-time-source-readings">
+          Archived typography: sigma = (1/a) sqrt(nu/epsilon), with no visible equals sign before the root.
+          <br>
+          Literal product: sigma = (1/a)*sqrt(nu/epsilon).
+          <br>
+          Equality chain: sigma = 1/a and sigma = sqrt(nu/epsilon).
+          <br>
+          For positive nu, epsilon, a with epsilon=15 nu a^2, the equality-chain reading is inconsistent.
+          <br>
+          Literal-product control: nu=1, epsilon=15, a=1, lambda=1, sigma=sqrt(1/15).
+          <br>
+          It gives nu'=epsilon'=sqrt(1/15), not 1.
+          <span class="condition">Positive scales and nu'=epsilon'=1 imply sigma = sqrt(nu/epsilon). This follows from the two transformation equations, not from inserting a missing symbol into the archived expression.</span>
+          <span class="eqno">(5b)</span>
+        </div>
+
+        <div class="equation" id="eq-printed-outer-scale">
+          T_printed(L,U) = U/L; T_cross(L,U) = L/U.
+          <br>
+          Selected change t'=2t, L=4, U=2, U'=1:
+          <br>
+          T_cross changes from 2 to 4; T_printed changes from 1/2 to 1/4.
+          <span class="condition">The printed outer ratio and the crossing time are different functions. This is a checked selected unit-change control, not a silent correction of the archived text.</span>
+          <span class="eqno">(5c)</span>
+        </div>
+
+        <h3>The universal object is a joint law on represented configurations</h3>
+        <div class="equation" id="eq-joint-law-rescaling">
+          q_i=(y_i,s_i); eta &gt; 0, sigma &gt; 0; a=sigma/eta.
+          <br>
+          w^u(omega,q_i)=a w(omega,(eta y_i,sigma s_i)).
+          <br>
+          F_n^u(q)=(v_i -&gt; a v_i)_* F_n(eta y_i,sigma s_i).
+          <br>
+          nu^u=nu sigma/eta^2; epsilon^u=epsilon sigma^3/eta^2.
+          <span class="condition">All sampled physical events must lie in the ensemble's local domain. The velocity pushforward and actual gradient/strain transformation are checked. These are complete joint laws, not products of independently assigned marginal laws.</span>
+          <span class="eqno">(5d)</span>
+        </div>
+
+        <div class="equation" id="eq-supported-universal-law">
+          S(q)={in-scope flows representing every point of q in their normalized local domain}.
+          <br>
+          S(q) nonempty: Fbar_n(q)=F_n^u(q), independently of the chosen representing flow.
+          <br>
+          S(q) empty: universalJointLaw(q)=None.
+          <br>
+          nu^u=epsilon^u=1 + first similarity imply representative independence and consistent marginals.
+          <br>
+          beta(r)=integral v_0,0^2 dFbar_1((r e0,0)) on represented configurations.
+          <span class="condition">No single bounded reference flow is presumed to represent all separations. The real profile is zero-totalized outside its domain as a programming convention, not a physical zero-variance prediction. A nonzero profile value forces an in-scope representative.</span>
+          <span class="eqno">(5e)</span>
+        </div>
+        <p><code>universalJointLaw</code> is an optional measure, defined over the union of supported local configurations. <code>universal_joint_laws_have_consistent_marginals_on_supported_configurations</code> proves compatibility under restriction and repeated selections of points. This construction concerns the retained similarity description; correspondence with actual conditional velocity increments remains separate.</p>
+      </section>
+
+      <section id="second-similarity">
+        <div class="section-head"><span class="section-number">06</span><h2>The second similarity hypothesis removes viscosity only in an intermediate separation range</h2></div>
+        <p class="lead"><code>InertialRangeSetup</code> requires the selected separation to be large compared with the viscous length and small compared with the external length. Being above the viscous scale alone is insufficient; <code>separation_above_viscous_scale_alone_does_not_define_inertial_range</code> makes that precise.</p>
+
+        <p><code>SecondSimilarityHypothesis</code> retains <code>SecondParameterLaw</code>, with equality of dissipation but no equality-of-viscosity premise. Every sampled offset and every distinct pairwise spatial difference must satisfy its viscous-scale restriction, and every event must remain local. <code>dissipation_only_determination_implies_viscosity_independent_joint_laws</code> and <code>second_similarity_supplies_the_full_finite_point_rescaling</code> derive the two consequences. Exact agreement belongs to the retained idealized description; it is not promoted to exact finite-Reynolds agreement of actual flows.</p>
+
+        <div class="equation conclusion" id="eq-two-thirds">
+          viscous length ≪ separation ≪ external length
+          + second similarity
+          + dimensional scaling calculation
+          + an admissible physical-limit family
+          <br>
+          ⇒ β<sub>dd</sub>(r′) ~ C(r′)<sup>2/3</sup>
+          <br>
+          + B<sub>dd</sub>(r) ~ C ε<sup>2/3</sup> r<sup>2/3</sup>.
+          <span class="condition">The dimensionless limit uses r' tending to infinity. The physical limit uses the selected family below. C &gt; 0 is a nontrivial leading coefficient, common across the selected flows but numerically undetermined.</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="equation" id="eq-physical-inertial-path">
+          lambda_n = nu_n^(3/4) / epsilon_n^(1/4); R_n = L_n U_n / nu_n.
+          <br>
+          R_n -&gt; infinity; r_n/lambda_n -&gt; infinity; r_n/L_n -&gt; 0.
+          <br>
+          B_LL,n(r_n) = sqrt(nu_n epsilon_n) beta(r_n/lambda_n).
+          <br>
+          beta(q)/q^(2/3) -&gt; C &gt; 0 implies B_LL,n(r_n)/(epsilon_n^(2/3) r_n^(2/3)) -&gt; C.
+          <span class="condition">Every selected point is admissible; probability laws are normalized, moments are actual integrals, and epsilon_n is actual strain dissipation with guarded partial derivatives. The family is an explicit formalization choice. Fixed L with r tending to infinity cannot satisfy r/L tending to zero.</span>
+          <span class="eqno">(6a)</span>
+        </div>
+
+        <div class="equation" id="eq-finite-point-inertial">
+          Every i: m lambda &lt; |y_i|; every i != j: m lambda &lt; |y_i-y_j|; m &gt; 1.
+          <br>
+          eta=k^3, sigma=k^2, k &gt; 0 give w''=w'/k, nu''=nu'/k^4, epsilon''=epsilon'.
+          <br>
+          Equal dissipation + second similarity give equality of the full rescaled joint laws.
+          <span class="condition">The spatial offsets are physical offsets for the relevant view. Both source and rescaled configurations must lie in their local inertial windows. Every distinct pair is checked; large individual offsets alone do not suffice. The retained equality does not establish a uniform finite-Reynolds approximation.</span>
+          <span class="eqno">(6b)</span>
+        </div>
+
+        <p><code>first_similarity_and_dimensionless_asymptotics_yield_physical_inertial_limit</code> checks normalization and composition of limits; equation (23) is not an independent calculation output. <code>InertialEnsembleRealization</code> now matches every member to the same fields and viscosities used by the similarity laws, while the zeroth member remains the selected flow. <code>every_inertial_member_uses_its_similarity_ensemble_dissipation</code> checks their actual dissipation agreement. The positive coefficient excludes a subleading zero quotient; its value, the dimensionless asymptotic calculation, and the differentiated asymptotic remain explicit inputs.</p>
+      </section>
+
+      <section id="ratios">
+        <div class="section-head"><span class="section-number">07</span><h2>Incompressibility gives different transverse ratios on the two sides of the viscous scale</h2></div>
+        <p class="lead"><code>ViscousRangeSetup</code> selects a separation small compared with the viscous length. <code>LongitudinalTransverseCalculation</code> combines the local moment result, the inertial-range result, and this distinct viscous setup.</p>
+
+        <div class="equation conclusion" id="eq-ratios">
+          inertial range:
+          &nbsp; B<sub>nn,n</sub>(r<sub>n</sub>)/B<sub>dd,n</sub>(r<sub>n</sub>) → 4/3 along the same admissible inertial family;
+          <br>
+          viscous range:
+          &nbsp; B<sub>nn</sub>(r)/B<sub>dd</sub>(r) → 2 as r → 0<sup>+</sup>.
+          <span class="condition"><code>incompressibility_relates_transverse_and_longitudinal_ranges</code></span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="equation" id="eq-differentiated-asymptotic">
+          r_n B_LL,n'(r_n) = 2(B_NN,n(r_n)-B_LL,n(r_n)).
+          <br>
+          Additional calculation: r_n B_LL,n'(r_n)/B_LL,n(r_n) -&gt; 2/3.
+          <br>
+          Positive leading variance implies B_LL,n(r_n) &gt; 0 eventually.
+          <br>
+          Therefore B_NN,n(r_n)/B_LL,n(r_n) -&gt; 1 + (2/3)/2 = 4/3.
+          <span class="condition">The derivative is the actual profile derivative. Value asymptotics alone are not differentiated. The viscous r tending to zero from above limit remains a separate calculation.</span>
+          <span class="eqno">(7a)</span>
+        </div>
+
+        <p><code>LongitudinalTransverseCalculation</code> exposes the actual radial identity and <code>DifferentiatedTwoThirdsLimit</code>. The checked theorem derives the inertial ratio from them instead of assuming equation (24) as a calculation output. <code>longitudinal_transverse_result_retains_printed_ratio_formulas</code> preserves both range-specific limits without turning either into an all-scale identity.</p>
+      </section>
+
+      <section id="scope-grounding">
+        <div class="section-head"><span class="section-number">08</span><h2>The complete result is testable and locally grounded, but neither confirmed nor globally exact</h2></div>
+        <p class="lead"><code>CompleteKolmogorov1941Result</code> conjoins the definitions, tentative applicability, moments, first and second similarity results, range-dependent ratios, tentative status of all three hypotheses, and <code>ExperimentalScopeAssessment</code>. The latter says that calculated consequences are offered for experimental test and that exact global validity is not claimed.</p>
+
+        <div class="equation conclusion" id="eq-scope">
+          definitions + conditional local isotropy + moment calculations
+          + first and second similarity + range relations
+          <br>
+          ⇒ experimentally testable local consequences,
+          while every hypothesis remains tentative and exact whole-flow validity is withheld.
+          <span class="condition"><code>paper_routes_retain_hypotheses_calculations_and_experimental_scope</code></span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p><code>experimental_testability_does_not_supply_confirmation_or_proof</code> prevents the final interpretive step from being overstated. <code>scoped_result_realizes_local_regime_validity</code> records approximate validity only in the selected local-isotropy regime.</p>
+
+        <p>The theory–model layer has seven claims: <code>randomIncrementSemantics</code>, <code>localIsotropyApplicability</code>, <code>localMomentStructure</code>, <code>firstSimilarityScaling</code>, <code>inertialRangeScaling</code>, <code>longitudinalTransverseRelations</code>, and <code>tentativeExperimentalScope</code>. Explicit bridges make them conclusions of <code>selectedLocallyIsotropicFlow</code>; separate grounding transfers them to <code>localSimilarityTheory</code> and <code>representedHighReInteriorFlow</code>.</p>
+
+        <p><code>completed_technical_routes_do_not_supply_theory_world_grounding</code> and <code>theory_world_grounding_does_not_perform_dimensional_calculation</code> enforce independence in both directions.</p>
+      </section>
+
+      <section id="countermodel-controls">
+        <div class="section-head"><span class="section-number">09</span><h2>Actual fields and measures test the invalid inference steps</h2></div>
+        <p class="lead">The fidelity matrix has 43 inhabited boundaries. The controls use computed velocity differences, probability measures, derivatives, scale paths, and actual region geometry. They test specific formal inferences, not the existence of a turbulent flow satisfying every K41 hypothesis.</p>
+
+        <p>A deterministic retained relative field <em>w(y)=y0^2 e0</em> has base-independent laws but fails a determinant-one half-turn and a determinant-minus-one reflection. A regular incompressible constant drift has zero increments and correct isotropic conditional kernels while its absolute velocity law fails a proper rotation. Thus retained-law invariance, actual increment isotropy, and whole-velocity isotropy are not interchangeable.</p>
+
+        <div class="equation" id="eq-moving-point-control">
+          U_z(x,t) = z(-x1 e0+x0 e1); P(z=-1)=P(z=1)=1/2; div U_z=0.
+          <br>
+          b=(e0,0), q=(0,1), selected u0=e1.
+          <br>
+          W_moving(z) = -z^2 e0; W_fixed(z) = -z e0.
+          <br>
+          P(U0=e1)=1/2; P(W_moving != W_fixed)=1/2.
+          <span class="condition">The selected conditioning sample z=1 gives agreement. Freezing the base velocity does not preserve the unconditional random variable, even almost surely. This is an incompressible kinematic control.</span>
+          <span class="eqno">(9a)</span>
+        </div>
+
+        <div class="equation" id="eq-conditioning-control">
+          U_z(x,t) = z x0 e1; P(z=-1)=P(z=1)=1/2; div U_z=0.
+          <br>
+          Unconditioned moving-increment laws are base-independent.
+          <br>
+          At q=(e0,0), the event W_1=1 has conditional probability 1/2 at b=(0,0), U0=0,
+          <br>
+          and conditional probability 1 at b=(e0,0), U0=e1.
+          <span class="condition">The conditioning events have masses 1 and 1/2. Both conditional kernels reconstruct the same field's actual joint laws; unconditioned homogeneity does not supply conditional homogeneity.</span>
+          <span class="eqno">(9b)</span>
+        </div>
+
+        <p>The same random shear has a centered scalar increment of second moment one. It rejects simultaneous exact independence from both endpoint velocities. The general checked implication requires explicit integrability and centering: exact two-endpoint independence would force the difference to have zero second moment. This is not a statement that approximately isotropic physical turbulence has zero fluctuations.</p>
+
+        <div class="equation" id="eq-probability-moment-control">
+          mu = (99/100) Dirac(0) + (1/100) Dirac(100); rho = Dirac(0).
+          <br>
+          For every measurable A, |mu(A)-rho(A)| &lt;= 1/100.
+          <br>
+          integral v^2 dmu = 100; integral v^2 drho = 0.
+          <span class="condition">Both laws are normalized. Small event-probability error does not bound unbounded squared moments by the same error. This is a probability inference control, not a turbulent field model.</span>
+          <span class="eqno">(9c)</span>
+        </div>
+
+        <div class="equation" id="eq-derivative-control">
+          U_z(x,t) = z(x0-x1)(e0+e1); div U_z=0; L(r)=T(r)=r^2.
+          <br>
+          At r=1, an assigned derivative 0 satisfies r*0=2(T-L).
+          <br>
+          The actual derivative L'(1)=2 does not satisfy that equation.
+          <span class="condition">This field is anisotropic. It tests the derivative binding and does not refute Kolmogorov's isotropic moment deduction.</span>
+          <span class="eqno">(9d)</span>
+        </div>
+
+        <div class="equation" id="eq-inertial-derivative-control">
+          f_k(s) = k s + (3-2k)s^2 + (k-2)s^3; w_z(x,t) = z f_k(x0+x1)(e0-e1).
+          <br>
+          P(z=-1)=P(z=1)=1/2; div w_z=0; f_k(0)=0; f_k'(0)=k; f_k(1)=1; f_k'(1)=0.
+          <br>
+          k_n=n+4; nu_n=1/(4k_n^2); epsilon_n=4 nu_n k_n^2=1; L_n=k_n; U_n=r_n=1.
+          <br>
+          R_n=4k_n^3 -&gt; infinity; r_n/lambda_n -&gt; infinity; r_n/L_n -&gt; 0.
+          <br>
+          B_LL,n(1)=B_NN,n(1)=1; B_LL,n'(1)=0; the selected radial identity holds.
+          <span class="condition">The positive normalized value limit is 1, but the normalized derivative limit is 0 and the transverse ratio is 1, not 4/3. These are actual anisotropic fields. They do not satisfy full local isotropy and do not refute the full Kolmogorov hypotheses.</span>
+          <span class="eqno">(9e)</span>
+        </div>
+
+        <div class="equation" id="eq-locality-controls">
+          G: dist(x,(15/8)e0) &lt; 1/32 and |t| &lt; 1/32; flow: |x| &lt; 2.
+          <br>
+          G is nonempty, spatially and temporally small, and lies in the flow interior.
+          <br>
+          Its tube with spatial and temporal margins 1/4 contains (2e0,0), outside the flow.
+          <br>
+          For L=4, U=2, alpha_t=1/4, the time interval [0,1/4] fits T=L/U but not T=U/L.
+          <span class="condition">Smallness and interior membership do not supply a positive boundary buffer. Changing the printed time convention changes the admissible temporal window.</span>
+          <span class="eqno">(9f)</span>
+        </div>
+
+        <h3>Joint laws cannot be replaced by matching moments or marginals</h3>
+        <div class="equation" id="eq-covariance-law-control">
+          w_z(x,t)=z x0 e1; mu_1=(1/2)Dirac(-1)+(1/2)Dirac(1).
+          <br>
+          mu_2=(3/4)Dirac(0)+(1/8)Dirac(-2)+(1/8)Dirac(2).
+          <br>
+          E_1[z]=E_2[z]=0; E_1[z^2]=E_2[z^2]=1; E_1[z^4]=1, E_2[z^4]=4.
+          <span class="condition">Both ensembles are regular and incompressible, with nu=epsilon=1 and identical first and every two-point second moment. Their probability laws differ. These anisotropic controls do not refute the full K41 hypotheses.</span>
+          <span class="eqno">(9g)</span>
+        </div>
+
+        <div class="equation" id="eq-marginal-joint-control">
+          w_z=z x0 e1; v_z=z(x0+x0^2-x0^3)e1; P(z=-1)=P(z=1)=1/2.
+          <br>
+          At +e0 and -e0, each selected one-point law agrees.
+          <br>
+          E[w_1(+e0)w_1(-e0)]=-1; E[v_1(+e0)v_1(-e0)]=1.
+          <span class="condition">Both fields are jointly measurable and incompressible. Matching these two marginals does not determine their joint dependence. No statistical independence or full isotropy is assumed.</span>
+          <span class="eqno">(9h)</span>
+        </div>
+
+        <div class="equation" id="eq-similarity-window-controls">
+          nu=epsilon=lambda=1; y_0=100e0, y_1=101e0, m=10: both offsets exceed m lambda, but their distance is 1.
+          <br>
+          eta=2, sigma=1: the complete unit change preserves the linear shear; coordinates alone change the selected variance from 1 to 4.
+          <br>
+          eta=8, sigma=8: the spatial dilation matches k=2, but the transformed dissipation is 8, not 1.
+          <span class="condition">The pairwise restriction and the velocity and time factors each carry physical content. Coordinate rescaling alone is not the full similarity transformation.</span>
+          <span class="eqno">(9i)</span>
+        </div>
+
+        <div class="equation" id="eq-supported-domain-control">
+          G={|x| &lt; 1, |t| &lt; 1}; w_z=z x0 e1; nu=epsilon=1.
+          <br>
+          One in-scope local ensemble: (e0/2,0) is represented and has a universal law.
+          <br>
+          (2e0,0) is unsupported: universalJointLaw=None.
+          <span class="condition">A nonempty regular incompressible local realization does not supply a law outside its represented domain. Absence of a law is not a zero-variance physical prediction.</span>
+          <span class="eqno">(9j)</span>
+        </div>
+
+        <div class="equation" id="eq-supported-null-control">
+          z uniform on [-1/2,1/2]; U_z(x,t)=z e0; every actual increment is zero.
+          <br>
+          u=0 lies in supp(mu), but mu({0})=0.
+          <br>
+          K_q(u)=Dirac(0); H_q(u)=K_q(u) unless u=0, where H_q is the sign-shear joint law.
+          <br>
+          At q=(e0,0), integral W_1^2 dK_q(0)=0 and integral W_1^2 dH_q(0)=1.
+          <span class="condition">The actual drift is regular and incompressible. Both kernel families reconstruct its actual joint laws. H is law-class homogeneous but not pointwise homogeneous; its null modification is not weakly continuous at zero.</span>
+          <span class="eqno">(9k)</span>
+        </div>
+
+        <div class="equation" id="eq-off-support-control">
+          Actual U(x,t)=e0, mu=Dirac(e0); q=(e0,0).
+          <br>
+          K(u)=Dirac(0); H(u)=Dirac((u_0-1)e1).
+          <br>
+          K(e0)=H(e0)=Dirac(0), but K(0) != H(0).
+          <span class="condition">Both versions are weakly continuous and reconstruct the same regular incompressible field's joint law. Zero is outside the actual velocity support. Continuity without support does not fix the off-support conditional value.</span>
+          <span class="eqno">(9l)</span>
+        </div>
+
+        <div class="equation" id="eq-cell-point-controls">
+          Sign shear U_z(x,t)=z x0 e1, P(z=+1)=P(z=-1)=1/2; q=(e0,0).
+          <br>
+          At b=(e0,0), mu({e1})=1/2 and K_q(e1){W_1=1}=1.
+          <br>
+          For C=all velocities, F_C{W_1=1}=1/2, so F_C != K_q(e1).
+          <br>
+          Uniform-drift singleton: K_q(0)=Dirac(0) is normalized and weakly continuous, but F_{ {0} }=None.
+          <span class="condition">A finite-resolution law need not equal even a uniquely fixed atomic point law. A supported weakly continuous point value need not define a positive-probability singleton cell.</span>
+          <span class="eqno">(9m)</span>
+        </div>
+
+        <div class="equation" id="eq-cell-geometry-control">
+          Uniform drift, G={x_0 &lt; 1/4}, b=(0,0), q=(0,1), nominal u0=0.
+          <br>
+          The nominal sampled point lies in G; C=all velocities has probability 1.
+          <br>
+          P(z in [1/4,1/2])=1/4; all these samples leave G.
+          <br>
+          A smaller positive local ball is admissible, but the whole velocity cell is not.
+          <span class="condition">The actual moving point has x_0=z. An admissible center and positive cell probability do not preserve the source's local-region qualification.</span>
+          <span class="eqno">(9n)</span>
+        </div>
+
+        <div class="equation" id="eq-uncountable-version-control">
+          Uniform drift; q_r=(r e0,0), r real; K_r is the zero-increment kernel.
+          <br>
+          H_r differs from K_r only at u=r e0, using the sign-shear law at q_r.
+          <br>
+          For each real r, H_r and K_r reconstruct J_r and agree almost surely at realized U0.
+          <br>
+          There is no probability-one sample set on which H_r(U0)=K_r(U0) for every real r.
+          <br>
+          At nonzero sample z, choose r=z: the H_r second moment is z^2, while the K_r moment is 0.
+          <span class="condition">Each exceptional velocity is null. Per-probe disintegration does not supply a common regular conditional process over all configurations. The countable-probe theorem does not extend by exchanging these uncountable quantifiers.</span>
+          <span class="eqno">(9o)</span>
+        </div>
+
+        <p>The retained finite-point transformations, supported universal laws, marginal consistency, conditional-version scope, and qualified physical access are now formalized. Uniform actual/retained error control, cell-to-point approximation estimates, common regularity across uncountable configuration families, and the domain and regularity obligations behind asymptotic calculations are not supplied. No turbulent Navier-Stokes realization is asserted. These paper-specific premises are not added to the shared incompressibility operator.</p>
+      </section>
+
+      <section id="concept-guide">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p class="lead">Concept references throughout the article are active. Selecting one returns to its paper-local explanation here or to the equation where it enters.</p>
+        <div class="concept-grid">
+          <article class="concept-card" id="concept-increment"><h3>Velocity increment law</h3><p>The conditional finite-point distribution of velocities relative to a chosen base event.</p></article>
+          <article class="concept-card" id="concept-homogeneity"><h3>Local homogeneity</h3><p>Base-position, time, and base-velocity independence of the selected increment law inside the region.</p></article>
+          <article class="concept-card" id="concept-isotropy"><h3>Local isotropy</h3><p>Local homogeneity together with rotation and mirror-reflection invariance of increment laws.</p></article>
+          <article class="concept-card" id="concept-whole-flow"><h3>Whole-flow distinction</h3><p>Local increment-law isotropy does not imply Taylor isotropy of the complete turbulent velocity field.</p></article>
+          <article class="concept-card" id="concept-high-re"><h3>High-Re interior regime</h3><p>A small, short-lived region in very-large-Reynolds-number flow, away from boundaries and singularities.</p></article>
+          <article class="concept-card" id="concept-cascade"><h3>Nested-ripple heuristic</h3><p>A motivational energy-transfer sketch that is not promoted to a rigorous cascade mechanism.</p></article>
+          <article class="concept-card" id="concept-moments"><h3>Local moment structure</h3><p>Isotropy-only first and second moments, supplemented separately by incompressibility and dissipation.</p></article>
+          <article class="concept-card" id="concept-first"><h3>First similarity</h3><p>The tentative viscosity-and-dissipation hypothesis yielding a common normalized viscous-scale law.</p></article>
+          <article class="concept-card" id="concept-inertial"><h3>Intermediate range</h3><p>Separations larger than the viscous scale and smaller than the external scale.</p></article>
+          <article class="concept-card" id="concept-second"><h3>Second similarity</h3><p>The stronger tentative claim that intermediate-range increment laws depend on dissipation and separation but not viscosity.</p></article>
+          <article class="concept-card" id="concept-two-thirds"><h3>Two-thirds law</h3><p>The longitudinal second-moment scaling consequence with an absolute constant whose value is not dimensionally fixed.</p></article>
+          <article class="concept-card" id="concept-ratios"><h3>Range-dependent ratios</h3><p>The 4/3 inertial and factor-2 viscous transverse-to-longitudinal relations.</p></article>
+          <article class="concept-card" id="concept-tentative"><h3>Tentative hypothesis</h3><p>A claim advanced as possible or plausible while explicitly not rigorously established.</p></article>
+          <article class="concept-card" id="concept-testability"><h3>Experimental testability</h3><p>An invitation to test calculated consequences, not a record of confirmation or proof.</p></article>
+          <article class="concept-card" id="concept-grounding"><h3>Theory–world grounding</h3><p>The independent transfer from selected model conclusions to the local-similarity theory and represented high-Re interior flow.</p></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger">
+        <div class="section-head"><span class="section-number">B</span><h2>Formal coverage ledger</h2></div>
+        <p class="lead">This appendix makes the prose auditable against every public source-map identifier and theorem. It is a ledger, not the main exposition.</p>
+
+        <h3>Seven routes and kinds</h3>
+        <table><thead><tr><th>Route</th><th>Kind</th><th>Dependencies</th><th>Output</th></tr></thead><tbody>
+          <tr><td><code>localDefinitions</code></td><td><code>incrementLawDefinitions</code></td><td>none</td><td><code>definitionsResult</code></td></tr>
+          <tr><td><code>localIsotropyApplicability</code></td><td><code>highReLocalIsotropyHypothesis</code></td><td><code>localDefinitions</code></td><td><code>applicabilityResult</code></td></tr>
+          <tr><td><code>localMomentStructure</code></td><td><code>isotropicIncompressibleMoments</code></td><td><code>localIsotropyApplicability</code></td><td><code>momentResult</code></td></tr>
+          <tr><td><code>firstSimilarityScaling</code></td><td><code>viscosityDissipationSimilarity</code></td><td><code>localMomentStructure</code></td><td><code>firstResult</code></td></tr>
+          <tr><td><code>inertialRangeScaling</code></td><td><code>viscosityIndependentInertialScaling</code></td><td><code>firstSimilarityScaling</code></td><td><code>inertialResult</code></td></tr>
+          <tr><td><code>longitudinalTransverseRelations</code></td><td><code>rangeDependentMomentRelations</code></td><td>moments + inertial scaling</td><td><code>ratioResult</code></td></tr>
+          <tr><td><code>completeAssessment</code></td><td><code>completeScopedAssessment</code></td><td>all six technical routes</td><td><code>completeResult</code></td></tr>
+        </tbody></table>
+
+        <h3>Thirty-two claims, atoms, and sourced steps</h3>
+        <table><thead><tr><th>Claim identifier</th><th>Semantic atom</th><th>Step</th><th>Status</th></tr></thead><tbody>
+          <tr><td><code>randomSetup</code></td><td><code>randomIncrementSetup</code></td><td><code>stateRandomSetup</code></td><td>physical principle</td></tr>
+          <tr><td><code>conditionalVersions</code></td><td><code>conditionalVersionScope</code></td><td><code>qualifyConditionalVersions</code></td><td>derived modern qualification</td></tr>
+          <tr><td><code>homogeneityDefinition</code></td><td><code>localHomogeneityDefinition</code></td><td><code>defineLocalHomogeneity</code></td><td>definition</td></tr>
+          <tr><td><code>isotropyDefinition</code></td><td><code>localIsotropyDefinition</code></td><td><code>defineLocalIsotropy</code></td><td>definition</td></tr>
+          <tr><td><code>localDistinction</code></td><td><code>localWholeFlowDistinction</code></td><td><code>distinguishWholeFlowIsotropy</code></td><td>interpretive inference</td></tr>
+          <tr><td><code>definitionsResult</code></td><td><code>localDefinitionsResult</code></td><td><code>deriveDefinitionsResult</code></td><td>logical rule</td></tr>
+          <tr><td><code>highReSetup</code></td><td><code>highReInteriorSetup</code></td><td><code>stateHighReInteriorSetup</code></td><td>physical principle</td></tr>
+          <tr><td><code>localHypothesis</code></td><td><code>localIsotropyApplicabilityHypothesis</code></td><td><code>advanceLocalIsotropyHypothesis</code></td><td>author expectation</td></tr>
+          <tr><td><code>lawCorrespondence</code></td><td><code>selectedLawCorrespondence</code></td><td><code>stateSelectedLawCorrespondence</code></td><td>additional controlled approximation</td></tr>
+          <tr><td><code>cascadeHeuristic</code></td><td><code>cascadeHeuristicAssessment</code></td><td><code>retainCascadeHeuristic</code></td><td>author expectation</td></tr>
+          <tr><td><code>applicabilityResult</code></td><td><code>localIsotropyApplicabilityResult</code></td><td><code>deriveApplicabilityResult</code></td><td>logical rule</td></tr>
+          <tr><td><code>isotropicSetup</code></td><td><code>isotropicMomentSetup</code></td><td><code>extractIsotropicMomentSetup</code></td><td>logical rule</td></tr>
+          <tr><td><code>isotropicCalculation</code></td><td><code>isotropicMomentCalculation</code></td><td><code>supplyIsotropicMomentCalculation</code></td><td>paper derivation</td></tr>
+          <tr><td><code>isotropicResult</code></td><td><code>isotropicMomentResult</code></td><td><code>deriveIsotropicMomentResult</code></td><td>logical rule</td></tr>
+          <tr><td><code>momentSetup</code></td><td><code>incompressibleMomentSetup</code></td><td><code>stateIncompressibleMomentSetup</code></td><td>physical principle</td></tr>
+          <tr><td><code>incompressibilityCalculation</code></td><td><code>incompressibilityMomentCalculation</code></td><td><code>supplyIncompressibilityMomentCalculation</code></td><td>paper derivation</td></tr>
+          <tr><td><code>momentResult</code></td><td><code>localMomentResult</code></td><td><code>deriveMomentResult</code></td><td>logical rule</td></tr>
+          <tr><td><code>similarityEnsembles</code></td><td><code>finitePointSimilaritySetup</code></td><td><code>selectSimilarityEnsembles</code></td><td>additional interpretive choice</td></tr>
+          <tr><td><code>firstHypothesis</code></td><td><code>firstSimilarityHypothesis</code></td><td><code>advanceFirstSimilarityHypothesis</code></td><td>author expectation</td></tr>
+          <tr><td><code>normalizationCalculation</code></td><td><code>dimensionalNormalizationCalculation</code></td><td><code>supplyDimensionalNormalization</code></td><td>paper derivation</td></tr>
+          <tr><td><code>firstResult</code></td><td><code>firstSimilarityResult</code></td><td><code>deriveFirstSimilarityResult</code></td><td>logical rule</td></tr>
+          <tr><td><code>inertialSetup</code></td><td><code>inertialRangeSetup</code></td><td><code>stateInertialRangeSetup</code></td><td>physical principle</td></tr>
+          <tr><td><code>inertialLimitPath</code></td><td><code>inertialLimitPathSetup</code></td><td><code>selectPhysicalInertialLimitPath</code></td><td>additional interpretive choice</td></tr>
+          <tr><td><code>secondHypothesis</code></td><td><code>secondSimilarityHypothesis</code></td><td><code>advanceSecondSimilarityHypothesis</code></td><td>author expectation</td></tr>
+          <tr><td><code>inertialCalculation</code></td><td><code>inertialScalingCalculation</code></td><td><code>supplyInertialScalingCalculation</code></td><td>paper derivation</td></tr>
+          <tr><td><code>inertialResult</code></td><td><code>inertialRangeResult</code></td><td><code>deriveInertialRangeResult</code></td><td>logical rule</td></tr>
+          <tr><td><code>viscousSetup</code></td><td><code>viscousRangeSetup</code></td><td><code>stateViscousRangeSetup</code></td><td>physical principle</td></tr>
+          <tr><td><code>ratioCalculation</code></td><td><code>longitudinalTransverseCalculation</code></td><td><code>supplyLongitudinalTransverseCalculation</code></td><td>paper derivation</td></tr>
+          <tr><td><code>ratioResult</code></td><td><code>longitudinalTransverseResult</code></td><td><code>deriveLongitudinalTransverseResult</code></td><td>logical rule</td></tr>
+          <tr><td><code>testability</code></td><td><code>experimentalTestability</code></td><td><code>retainExperimentalTestability</code></td><td>interpretive inference</td></tr>
+          <tr><td><code>nonGlobalScope</code></td><td><code>exactGlobalNonclaim</code></td><td><code>retainNonGlobalScope</code></td><td>interpretive inference</td></tr>
+          <tr><td><code>completeResult</code></td><td><code>completePaperResult</code></td><td><code>assembleCompleteResult</code></td><td>logical rule</td></tr>
+        </tbody></table>
+
+        <h3>Primary semantic theorems</h3>
+        <p><strong>Paper routes.</strong> <code>relative_increment_laws_define_local_homogeneity_and_isotropy</code>, <code>high_reynolds_interior_scope_supports_tentative_local_isotropy</code>, <code>local_isotropy_result_supplies_isotropic_moment_setup</code>, <code>local_isotropy_determines_selected_moment_structure_without_incompressibility</code>, <code>incompressibility_adds_moment_relation_and_dissipation</code>, <code>first_similarity_formula_package_identifies_selected_normalized_moment</code>, <code>first_similarity_and_dimensional_rescaling_yield_universal_viscous_form</code>, <code>first_similarity_result_retains_printed_normalization_formulas</code>, <code>first_similarity_result_identifies_selected_normalized_moment</code>, <code>first_similarity_realizes_selected_statistic_agreement_law</code>, <code>second_similarity_yields_viscosity_independent_two_thirds_law</code>, <code>inertial_range_result_retains_printed_two_thirds_formulas</code>, <code>incompressibility_relates_transverse_and_longitudinal_ranges</code>, and <code>longitudinal_transverse_result_retains_printed_ratio_formulas</code>.</p>
+        <p><strong>Dimensional-form classification.</strong> <code>inertial_range_result_realizes_scoped_dimensional_form</code>, <code>inertial_range_result_realizes_open_coefficient_dimensional_form</code>, and <code>inertial_dimensional_form_retains_unestablished_physical_law</code> distinguish the derived dimensional form from the still unestablished physical similarity law and its open coefficient.</p>
+
+        <p><strong>Scope, model claims, and grounding.</strong> <code>paper_routes_retain_hypotheses_calculations_and_experimental_scope</code>, <code>complete_result_retains_unproved_similarity_status</code>, <code>complete_result_retains_each_tentative_hypothesis</code>, <code>complete_result_does_not_claim_exact_global_validity</code>, <code>scoped_result_realizes_local_regime_validity</code>, <code>complete_result_realizes_every_model_claim</code>, <code>complete_result_and_grounding_establish_grounded_assessment</code>, and <code>grounded_assessment_transfers_every_claim_to_theory_and_world</code>.</p>
+
+        <p><strong>Compatibility countermodels within the current fidelity matrix.</strong> <code>named_normalization_relations_do_not_supply_printed_equations</code>, <code>named_inertial_and_ratio_relations_do_not_supply_printed_equations</code>, <code>local_homogeneity_does_not_supply_local_isotropy</code>, <code>local_isotropy_does_not_imply_whole_flow_taylor_isotropy</code>, <code>high_reynolds_number_alone_does_not_supply_local_applicability</code>, <code>nested_ripple_heuristic_does_not_prove_a_cascade_mechanism</code>, <code>first_similarity_does_not_supply_second_similarity</code>, <code>separation_above_viscous_scale_alone_does_not_define_inertial_range</code>, <code>universal_selected_increment_law_does_not_identify_complete_flows</code>, <code>two_thirds_second_moment_law_does_not_supply_later_spectrum_or_third_moment_laws</code>, <code>dimensional_scaling_does_not_determine_the_universal_constant</code>, <code>experimental_testability_does_not_supply_confirmation_or_proof</code>, <code>completed_technical_routes_do_not_supply_theory_world_grounding</code>, and <code>theory_world_grounding_does_not_perform_dimensional_calculation</code>. The actual-field, probability, derivative, and source-consistency controls above add independent boundaries rather than merely renaming these witnesses.</p>
+
+        <h3>Coverage and source-map audits</h3>
+        <p><code>every_source_claim_has_semantics</code> covers all thirty-two claims, including the derived version scope and the separately classified correspondence input. The seven route certificates are <code>local_definitions_route_is_semantically_realized</code>, <code>local_isotropy_applicability_route_is_semantically_realized</code>, <code>local_moment_structure_route_is_semantically_realized</code>, <code>first_similarity_scaling_route_is_semantically_realized</code>, <code>inertial_range_scaling_route_is_semantically_realized</code>, <code>longitudinal_transverse_route_is_semantically_realized</code>, and <code>complete_assessment_route_is_semantically_realized</code>. <code>all_routes_are_semantically_realizable</code> constructs the complete route-id list from raw inputs, and <code>route_semantic_realization_is_exhaustive</code> is its compatibility alias.</p>
+
+        <p>The source-structure checks are <code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, <code>routes_expose_only_terminal_outputs</code>, <code>early_source_inputs_and_contracts_are_premise_free</code>, <code>late_source_inputs_and_contracts_are_premise_free</code>, <code>result_steps_apply_exact_semantic_inputs</code>, and <code>dependent_routes_consume_certified_predecessor_outputs</code>. The inherited-status checks are <code>applicability_result_retains_expected_and_approximate_status</code>, <code>first_similarity_result_retains_hypothesis_and_paper_calculation</code>, <code>inertial_result_retains_hypothesis_and_dimensional_calculation</code>, and <code>complete_result_retains_expected_deductive_and_interpretive_scope</code>.</p>
+
+        <h3>Three hypotheses and seven model claims</h3>
+        <p><code>SimilarityHypothesisClaim</code> has the cases <code>localIsotropy</code>, <code>firstSimilarity</code>, and <code>secondSimilarity</code>. <code>K41ModelClaim</code> has <code>randomIncrementSemantics</code>, <code>localIsotropyApplicability</code>, <code>localMomentStructure</code>, <code>firstSimilarityScaling</code>, <code>inertialRangeScaling</code>, <code>longitudinalTransverseRelations</code>, and <code>tentativeExperimentalScope</code>.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p>Lean checks the compositions from explicit hypotheses and calculations to all seven route outputs, the tentative status of all three hypotheses, the non-global limitation, model-claim realization, grounding transfer, and every listed non-implication. Actual unit transformations, joint-law pushforwards, strain-dissipation rescaling, representative independence, marginal consistency, and selected limit transfers are checked internally. Source isotropic moment reductions, normalization and asymptotic calculation inputs, and actual/retained correspondence retain their explicit hypotheses. Lean does not prove the similarity hypotheses, confirm the predictions experimentally, or import later turbulence laws.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>A. N. Kolmogorov, <em>Local structure of turbulence in an incompressible viscous fluid for very large Reynolds numbers</em>, <em>Doklady Akademii Nauk SSSR</em> 30 (4) (1941), as preserved by the exact Russian reprint and authorized D. ter Haar translation cited in the source map.</p>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (315)</h3><p class="identifier-run"><code>relative_event_recovers_prescribed_coordinates</code>, <code>prescribed_coordinates_recover_the_actual_event</code>, <code>orthogonal_changes_rotate_relative_positions_and_velocities</code>, <code>increment_at_the_base_is_zero</code>, <code>reversing_the_pair_negates_the_actual_increment</code>, <code>actual_increments_obey_the_three_point_identity</code>, <code>longitudinal_moment_is_nonnegative</code>, <code>transverse_moment_is_nonnegative</code>, <code>longitudinal_moment_is_its_actual_squared_increment</code>, <code>isotropic_axial_tensor_uses_actual_moments</code>, <code>canonical_finite_kernels_reconstruct_the_actual_joint_law</code>, <code>actual_conditional_versions_agree_almost_everywhere</code>, <code>conditional_versions_agree_at_almost_every_realized_base_velocity</code>, <code>countably_many_probes_have_a_common_full_probability_version_agreement</code>, <code>a_positive_velocity_atom_fixes_the_conditional_law</code>, <code>continuous_readouts_agree_at_a_supported_velocity</code>, <code>weakly_continuous_versions_agree_at_a_supported_velocity</code>, <code>restricting_the_joint_law_selects_the_actual_velocity_cell</code>, <code>a_valid_velocity_cell_has_a_normalized_conditional_distribution</code>, <code>almost_everywhere_equal_versions_have_identical_cell_laws</code>, <code>a_reconstructing_kernel_computes_the_actual_cell_distribution</code>, <code>finite_resolution_conditioning_is_version_independent</code>, <code>a_null_velocity_cell_does_not_define_a_conditioned_distribution</code>, <code>conditioning_on_all_velocities_recovers_the_actual_unconditional_law</code>, <code>a_constant_disintegrated_increment_kernel_gives_independence</code>, <code>a_centered_difference_independent_of_both_endpoints_has_zero_second_moment</code>, <code>retained_description_is_base_independent</code>, <code>pointwise_local_homogeneity_implies_law_class_homogeneity</code>, <code>law_class_local_homogeneity_is_invariant_under_version_changes</code>, <code>actual_setup_exposes_the_conditional_version_scope</code>, <code>a_physical_cell_keeps_actual_sampled_events_inside_the_source_region</code>, <code>supported_admissible_velocity_has_a_positive_local_resolution_cell</code>, <code>physical_velocity_cells_have_normalized_version_independent_predictions</code>, <code>selected_conditional_law_is_invariant_under_qualified_replacement</code>, <code>actual_setup_normalizes_the_selected_conditional_law</code>, <code>retained_setup_normalizes_the_selected_finite_point_law</code>, <code>the_selected_retained_moment_uses_one_joint_ensemble</code>, <code>probability_accuracy_transfers_a_positive_probability_margin</code>, <code>moment_correspondence_retains_an_actual_prediction_interval</code>, <code>selected_longitudinal_moment_accuracy_gives_an_actual_prediction_interval</code>, <code>qualified_version_changes_preserve_the_actual_moment_prediction_interval</code>, <code>signLaw_integrable</code>, <code>signLaw_integral</code>, <code>signLaw_has_zero_mean_and_unit_second_moment</code>, <code>the_test_frames_have_the_declared_orientations</code>, <code>both_test_frames_reverse_the_first_axis</code>, <code>orthogonal_covariance_includes_rotations_and_reflections</code>, <code>an_axis_differs_from_its_negative</code>, <code>axial_increment_law_is_an_actual_dirac_law</code>, <code>axial_increment_law_rejects_axis_reversal</code>, <code>retained_base_independence_does_not_supply_rotations_or_reflections</code>, <code>constant_drift_has_zero_actual_increments</code>, <code>constant_drift_has_zero_partial_gradients</code>, <code>constant_drift_is_regular_and_incompressible</code>, <code>constant_drift_conditional_laws_reconstruct_its_actual_joint_laws</code>, <code>constant_drift_has_locally_isotropic_actual_increment_laws</code>, <code>constant_drift_whole_velocity_law_is_dirac</code>, <code>locally_isotropic_actual_increments_do_not_make_whole_velocities_isotropic</code>, <code>signLaw_map</code>, <code>signLaw_memLp_two</code>, <code>shear_has_actual_linear_partials</code>, <code>shear_partial_gradients_are_computed</code>, <code>shear_moving_increments_are_base_independent</code>, <code>shear_base_velocity_is_measurable</code>, <code>shear_moving_increments_are_measurable</code>, <code>shear_velocity_second_moments_are_computed</code>, <code>shear_gradient_second_moments_are_computed</code>, <code>shear_is_regular_and_incompressible</code>, <code>shear_has_base_independent_unconditioned_increment_laws</code>, <code>shear_conditional_laws_reconstruct_actual_joint_laws</code>, <code>positive_shear_increment_is_measurable</code>, <code>selected_shear_increment_is_measurable</code>, <code>the_positive_shear_sample_is_in_the_selected_event</code>, <code>shear_probe_is_the_same_actual_random_increment_at_every_base</code>, <code>shear_conditioning_velocities_at_the_two_bases</code>, <code>shear_probe_kernel_is_its_actual_conditional_distribution</code>, <code>shear_base_conditioning_events_have_positive_mass</code>, <code>shear_probe_joint_events_have_half_probability</code>, <code>the_same_shear_increment_has_different_conditioned_probabilities</code>, <code>unconditioned_homogeneity_does_not_supply_the_source_conditional_homogeneity</code>, <code>finite_tail_law_is_normalized</code>, <code>finite_tail_law_has_uniform_event_probability_control</code>, <code>finite_tail_second_moment_is_computed</code>, <code>uniform_probability_accuracy_does_not_control_squared_velocity_moments</code>, <code>the_selected_shear_scalar_is_an_actual_velocity_difference</code>, <code>nonzero_shear_variance_rejects_exact_two_endpoint_independence</code>, <code>oblique_shear_has_actual_linear_partials</code>, <code>oblique_shear_partial_gradients_are_computed</code>, <code>oblique_shear_is_incompressible</code>, <code>oblique_shear_has_two_actual_quadratic_moment_profiles</code>, <code>oblique_shear_longitudinal_moment_has_its_actual_derivative</code>, <code>an_assigned_derivative_can_satisfy_the_relation_while_the_actual_derivative_does_not</code>, <code>rigid_rotation_is_jointly_measurable</code>, <code>rigid_rotation_has_actual_linear_partials</code>, <code>rigid_rotation_is_incompressible</code>, <code>rigid_rotation_base_velocity</code>, <code>rigid_rotation_moving_increment</code>, <code>rigid_rotation_frozen_point_increment</code>, <code>rigid_rotation_agrees_on_the_conditioning_fiber</code>, <code>rigid_rotation_disagrees_at_the_other_atom</code>, <code>rigid_rotation_has_positive_conditioning_and_disagreement_probabilities</code>, <code>a_conditioned_source_point_cannot_replace_sample_dependent_moving_points</code>, <code>uniform_drift_has_zero_actual_increments</code>, <code>uniform_drift_has_zero_actual_gradients</code>, <code>uniform_drift_has_finite_velocity_moments</code>, <code>uniform_drift_is_regular_and_incompressible</code>, <code>zero_amplitude_is_in_the_continuous_distribution_support</code>, <code>uniform_drift_zero_velocity_is_supported</code>, <code>uniform_drift_every_velocity_has_zero_probability</code>, <code>uniform_drift_zero_velocity_has_zero_probability</code>, <code>uniform_drift_zero_kernel_reconstructs_its_actual_joint_law</code>, <code>every_shear_finite_point_law_is_normalized</code>, <code>null_modified_drift_kernel_is_markov</code>, <code>null_modified_drift_kernel_agrees_almost_everywhere</code>, <code>null_modified_drift_kernel_reconstructs_the_same_actual_joint_law</code>, <code>the_shear_probe_joint_law_has_unit_second_moment</code>, <code>the_two_drift_versions_have_different_selected_second_moments</code>, <code>the_two_drift_versions_disagree_at_supported_zero</code>, <code>a_supported_null_velocity_does_not_fix_its_pointwise_conditional_law</code>, <code>the_zero_increment_version_is_weakly_continuous</code>, <code>the_null_modified_version_cannot_be_weakly_continuous_at_zero</code>, <code>law_class_homogeneity_does_not_give_pointwise_homogeneity</code>, <code>fixed_drift_base_velocity_distribution</code>, <code>smooth_off_support_kernel_reconstructs_the_actual_fixed_drift_law</code>, <code>smooth_off_support_versions_are_weakly_continuous</code>, <code>zero_velocity_is_outside_the_fixed_drift_support</code>, <code>smooth_off_support_versions_disagree_at_zero</code>, <code>weak_continuity_without_velocity_support_does_not_fix_the_conditional_law</code>, <code>the_unconditional_shear_probe_has_half_positive_probability</code>, <code>a_finite_resolution_cell_does_not_equal_even_a_unique_atomic_point_law</code>, <code>a_supported_weak_conditional_value_does_not_give_a_positive_singleton_cell</code>, <code>uniform_drift_is_regular_in_every_region</code>, <code>the_local_cell_control_has_actual_field_and_geometry</code>, <code>a_positive_fraction_of_actual_velocities_leave_the_selected_region</code>, <code>the_whole_velocity_cell_is_not_locally_admissible</code>, <code>an_admissible_center_does_not_admit_the_whole_positive_velocity_cell</code>, <code>radius_selected_kernel_is_markov</code>, <code>every_radius_version_agrees_almost_everywhere</code>, <code>every_radius_version_reconstructs_its_actual_joint_law</code>, <code>the_radius_shear_probe_has_the_actual_squared_radius_moment</code>, <code>a_nonzero_realized_velocity_selects_a_disagreeing_radius</code>, <code>individual_probe_agreement_does_not_give_simultaneous_uncountable_agreement</code>, <code>unit_normalization_determines_the_positive_time_scale</code>, <code>inverse_gradient_fragment_with_equation_fourteen_does_not_give_unit_dissipation</code>, <code>the_literal_product_reading_does_not_give_unit_normalization</code>, <code>dissipation_based_time_rejects_the_inverse_gradient_time_reading</code>, <code>gradient_dissipation_rejects_the_equality_chain_time_reading</code>, <code>the_printed_outer_ratio_is_not_the_crossing_time</code>, <code>a_positive_tube_contains_the_region</code>, <code>a_regular_open_neighborhood_is_pointwise_regular</code>, <code>viscous_length_is_positive</code>, <code>physical_two_thirds_normalization_factorizes</code>, <code>a_zero_coefficient_is_not_a_nontrivial_leading_law</code>, <code>physical_normalizer_is_positive</code>, <code>normalized_actual_moment_has_the_dimensionless_quotient</code>, <code>dimensionless_limit_transfers_along_the_physical_window</code>, <code>a_positive_leading_limit_has_eventually_positive_actual_variance</code>, <code>differentiated_scaling_and_radial_identity_give_the_transverse_ratio</code>, <code>fixed_outer_scale_cannot_accommodate_unbounded_inertial_separation</code>, <code>cubic_profile_has_its_actual_derivative</code>, <code>cubic_profile_has_fixed_value_and_zero_selected_slope</code>, <code>polynomial_increment_is_jointly_measurable</code>, <code>polynomial_increment_has_actual_partials</code>, <code>polynomial_increment_gradients_are_computed</code>, <code>polynomial_increment_is_incompressible</code>, <code>polynomial_increment_is_centered</code>, <code>polynomial_increment_joint_moment_is_computed</code>, <code>polynomial_increment_moments_are_computed</code>, <code>polynomial_increment_has_an_actual_radial_derivative</code>, <code>polynomial_increment_strain_is_computed</code>, <code>growing_slope_is_positive</code>, <code>growing_slope_tends_to_infinity</code>, <code>polynomial_path_has_positive_physical_scales</code>, <code>polynomial_path_has_admissible_members</code>, <code>polynomial_path_reynolds_is_computed</code>, <code>polynomial_path_relative_separation_is_computed</code>, <code>polynomial_path_retains_both_inertial_scale_separations</code>, <code>polynomial_path_selected_moments_and_derivative</code>, <code>the_pure_dimensionless_power_has_positive_leading_limit</code>, <code>polynomial_path_obeys_selected_moment_normalization</code>, <code>polynomial_path_has_a_positive_two_thirds_limit</code>, <code>polynomial_path_has_the_selected_radial_identity</code>, <code>a_physical_value_asymptotic_does_not_supply_its_derivative_asymptotic</code>, <code>the_value_limit_and_selected_radial_identity_do_not_supply_the_four_thirds_ratio</code>, <code>polynomial_increment_is_not_an_isotropic_covariance</code>, <code>arbitrarily_large_reynolds_and_actual_incompressibility_do_not_supply_isotropy</code>, <code>fixed_outer_length_rejects_the_unbounded_physical_separation_reading</code>, <code>the_open_near_boundary_patch_is_spatially_and_temporally_small</code>, <code>the_open_near_boundary_patch_is_in_the_flow_interior</code>, <code>a_small_interior_patch_can_fail_the_positive_boundary_buffer</code>, <code>changing_the_printed_outer_time_changes_the_admissible_window</code>, <code>coordinate_and_physical_events_are_inverse</code>, <code>physical_event_is_measurable</code>, <code>velocity_map_is_measurable</code>, <code>composition_is_positive</code>, <code>composition_transforms_the_same_physical_parameters</code>, <code>inertial_rescaling_preserves_dissipation_but_changes_viscosity</code>, <code>finite_point_values_are_measurable</code>, <code>rescaling_preserves_joint_measurability</code>, <code>rescaled_joint_law_is_the_velocity_pushforward</code>, <code>rescaled_joint_law_is_a_probability_law</code>, <code>rescaled_longitudinal_moment_has_the_squared_velocity_factor</code>, <code>composed_rescaling_acts_on_the_same_random_field</code>, <code>longitudinal_moment_is_a_statistic_of_the_joint_law</code>, <code>the_actual_gradient_rescales_with_the_time_unit</code>, <code>the_actual_strain_dissipation_obeys_equation_sixteen</code>, <code>positive_unit_rescaling_has_computed_dissipation</code>, <code>first_parameter_law_and_unit_normalization_force_joint_agreement</code>, <code>universal_joint_law_is_independent_of_the_chosen_representative</code>, <code>a_configuration_outside_the_class_has_no_universal_law</code>, <code>universal_profile_is_the_actual_moment_of_every_representing_flow</code>, <code>a_nonzero_universal_profile_requires_a_representing_flow</code>, <code>universal_joint_laws_have_consistent_marginals_on_supported_configurations</code>, <code>second_parameter_law_controls_inertial_rescaling_of_joint_laws</code>, <code>joint_law_agreement_implies_longitudinal_moment_agreement</code>, <code>joint_law_agreement_preserves_any_measurable_readout</code>, <code>joint_law_agreement_transfers_integrable_statistics</code>, <code>rare_amplitude_integrable</code>, <code>rare_amplitude_integral</code>, <code>rare_amplitude_has_finite_second_moments</code>, <code>rare_shear_has_the_same_actual_partial_formula</code>, <code>rare_shear_velocity_second_moments_are_computed</code>, <code>rare_shear_gradient_second_moments_are_computed</code>, <code>rare_shear_is_regular_and_incompressible</code>, <code>both_shear_ensembles_have_the_same_strain_dissipation</code>, <code>both_shear_ensembles_have_equal_means_and_every_joint_covariance</code>, <code>both_shear_ensembles_are_physical</code>, <code>shear_joint_power_statistic_is_its_actual_amplitude_moment</code>, <code>identical_first_and_second_moments_do_not_determine_the_joint_law</code>, <code>ordinary_ensemble_has_unit_dissipation_and_viscous_length</code>, <code>large_offsets_do_not_supply_large_pairwise_separation</code>, <code>spatial_dilation_alone_does_not_preserve_actual_dissipation</code>, <code>bounded_ensemble_is_a_regular_incompressible_local_realization</code>, <code>bounded_local_realization_does_not_supply_an_unsupported_universal_law</code>, <code>polynomial_shear_is_jointly_measurable</code>, <code>polynomial_shear_is_actually_incompressible</code>, <code>polynomial_and_linear_shear_have_the_same_selected_one_point_laws</code>, <code>paired_joint_covariance_is_an_actual_two_point_statistic</code>, <code>the_two_shear_joint_covariances_are_opposite</code>, <code>agreement_of_each_one_point_law_does_not_determine_the_joint_law</code>, <code>the_complete_length_unit_change_preserves_this_linear_shear</code>, <code>one_point_law_second_moment_is_its_actual_field_second_moment</code>, <code>coordinate_rescaling_alone_does_not_rescale_the_joint_velocity_law</code>, <code>random_increment_setup_determines_conditional_version_scope</code>, <code>relative_increment_laws_define_local_homogeneity_and_isotropy</code>, <code>local_definitions_retain_actual_conditional_increment_semantics</code>, <code>the_selected_increment_is_an_actual_velocity_difference</code>, <code>the_conditioned_increment_uses_the_specified_source_point</code>, <code>the_named_increment_joint_law_reconstructs_its_actual_conditional_kernel</code>, <code>high_reynolds_setup_requires_a_genuinely_large_computed_ratio</code>, <code>high_reynolds_setup_bounds_actual_spatial_and_temporal_extents</code>, <code>high_reynolds_setup_has_an_inhabited_interior_region</code>, <code>high_reynolds_interior_scope_supports_tentative_local_isotropy</code>, <code>local_isotropy_result_supplies_isotropic_moment_setup</code>, <code>local_applicability_retains_an_explicit_probability_error_bound</code>, <code>local_isotropy_determines_selected_moment_structure_without_incompressibility</code>, <code>retained_moment_profiles_are_computed_squared_increments</code>, <code>incompressibility_adds_moment_relation_and_dissipation</code>, <code>local_moment_result_retains_printed_incompressibility_equation_twelve</code>, <code>local_moment_result_has_an_actual_radial_derivative</code>, <code>local_moment_result_has_positive_probability_of_a_nonzero_increment</code>, <code>local_moment_result_retains_actual_gradient_dissipation</code>, <code>local_moment_result_bounds_the_selected_actual_longitudinal_moment</code>, <code>shared_radial_tensor_is_the_actual_second_moment</code>, <code>local_moment_calculation_realizes_nonvacuous_incompressible_velocity_correlation</code>, <code>local_isotropic_incompressibility_inputs_realize_source_velocity_explanation</code>, <code>shared_source_kolmogorov_incompressibility_retains_equation_twelve</code>, <code>first_parameter_determination_and_normalization_derive_joint_law_agreement</code>, <code>actual_joint_law_agreement_transfers_the_selected_universal_profile</code>, <code>first_similarity_formula_package_identifies_selected_normalized_moment</code>, <code>first_similarity_and_dimensional_rescaling_yield_universal_viscous_form</code>, <code>first_similarity_result_retains_actual_finite_point_realizations</code>, <code>first_similarity_result_compares_every_admissible_joint_law</code>, <code>first_similarity_normalization_has_unit_actual_strain_dissipation</code>, <code>first_similarity_result_identifies_the_supported_universal_joint_law</code>, <code>first_similarity_result_retains_consistent_joint_law_marginals</code>, <code>a_nonzero_universal_moment_requires_an_in_scope_physical_representative</code>, <code>first_similarity_result_retains_printed_normalization_formulas</code>, <code>first_similarity_normalization_rejects_the_inverse_gradient_time_reading</code>, <code>first_similarity_result_identifies_selected_normalized_moment</code>, <code>first_similarity_realizes_selected_statistic_agreement_law</code>, <code>every_inertial_member_uses_its_similarity_ensemble_dissipation</code>, <code>dissipation_only_determination_implies_viscosity_independent_joint_laws</code>, <code>second_similarity_supplies_the_full_finite_point_rescaling</code>, <code>first_similarity_and_dimensionless_asymptotics_yield_physical_inertial_limit</code>, <code>second_similarity_yields_viscosity_independent_two_thirds_law</code>, <code>inertial_range_result_retains_printed_two_thirds_formulas</code>, <code>inertial_range_result_realizes_scoped_dimensional_form</code>, <code>inertial_range_result_realizes_open_coefficient_dimensional_form</code>, <code>inertial_dimensional_form_retains_unestablished_physical_law</code>, <code>incompressibility_relates_transverse_and_longitudinal_ranges</code>, <code>longitudinal_transverse_result_retains_printed_ratio_formulas</code>, <code>incompressible_velocity_realization_preserves_kolmogorov_local_and_tentative_scope</code>, <code>paper_routes_retain_hypotheses_calculations_and_experimental_scope</code>, <code>complete_result_retains_unproved_similarity_status</code>, <code>complete_result_retains_each_tentative_hypothesis</code>, <code>complete_result_does_not_claim_exact_global_validity</code>, <code>scoped_result_realizes_local_regime_validity</code>, <code>complete_result_realizes_every_model_claim</code>, <code>complete_result_and_grounding_establish_grounded_assessment</code>, <code>grounded_assessment_transfers_every_claim_to_theory_and_world</code>, <code>named_normalization_relations_do_not_supply_printed_equations</code>, <code>named_inertial_and_ratio_relations_do_not_supply_printed_equations</code>, <code>local_homogeneity_does_not_supply_local_isotropy</code>, <code>local_isotropy_does_not_imply_whole_flow_taylor_isotropy</code>, <code>high_reynolds_number_alone_does_not_supply_local_applicability</code>, <code>nested_ripple_heuristic_does_not_prove_a_cascade_mechanism</code>, <code>first_similarity_does_not_supply_second_similarity</code>, <code>separation_above_viscous_scale_alone_does_not_define_inertial_range</code>, <code>universal_selected_increment_law_does_not_identify_complete_flows</code>, <code>two_thirds_second_moment_law_does_not_supply_later_spectrum_or_third_moment_laws</code>, <code>dimensional_scaling_does_not_determine_the_universal_constant</code>, <code>experimental_testability_does_not_supply_confirmation_or_proof</code>, <code>completed_technical_routes_do_not_supply_theory_world_grounding</code>, <code>theory_world_grounding_does_not_perform_dimensional_calculation</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (9)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>local_definitions_route_is_semantically_realized</code>, <code>local_isotropy_applicability_route_is_semantically_realized</code>, <code>local_moment_structure_route_is_semantically_realized</code>, <code>first_similarity_scaling_route_is_semantically_realized</code>, <code>inertial_range_scaling_route_is_semantically_realized</code>, <code>longitudinal_transverse_route_is_semantically_realized</code>, <code>complete_assessment_route_is_semantically_realized</code>, <code>all_routes_are_semantically_realizable</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (14)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, <code>routes_expose_only_terminal_outputs</code>, <code>early_source_inputs_and_contracts_are_premise_free</code>, <code>late_source_inputs_and_contracts_are_premise_free</code>, <code>result_steps_apply_exact_semantic_inputs</code>, <code>dependent_routes_consume_certified_predecessor_outputs</code>, <code>applicability_result_retains_expected_and_approximate_status</code>, <code>first_similarity_result_retains_hypothesis_and_paper_calculation</code>, <code>inertial_result_retains_hypothesis_and_dimensional_calculation</code>, <code>complete_result_retains_expected_deductive_and_interpretive_scope</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (32)</h3><p class="identifier-run"><code>randomIncrementSetup</code>, <code>conditionalVersionScope</code>, <code>localHomogeneityDefinition</code>, <code>localIsotropyDefinition</code>, <code>localWholeFlowDistinction</code>, <code>localDefinitionsResult</code>, <code>highReInteriorSetup</code>, <code>localIsotropyApplicabilityHypothesis</code>, <code>selectedLawCorrespondence</code>, <code>cascadeHeuristicAssessment</code>, <code>localIsotropyApplicabilityResult</code>, <code>isotropicMomentSetup</code>, <code>isotropicMomentCalculation</code>, <code>isotropicMomentResult</code>, <code>incompressibleMomentSetup</code>, <code>incompressibilityMomentCalculation</code>, <code>localMomentResult</code>, <code>finitePointSimilaritySetup</code>, <code>firstSimilarityHypothesis</code>, <code>dimensionalNormalizationCalculation</code>, <code>firstSimilarityResult</code>, <code>inertialRangeSetup</code>, <code>inertialLimitPathSetup</code>, <code>secondSimilarityHypothesis</code>, <code>inertialScalingCalculation</code>, <code>inertialRangeResult</code>, <code>viscousRangeSetup</code>, <code>longitudinalTransverseCalculation</code>, <code>longitudinalTransverseResult</code>, <code>experimentalTestability</code>, <code>exactGlobalNonclaim</code>, <code>completePaperResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (32)</h3><p class="identifier-run"><code>randomSetup</code>, <code>conditionalVersions</code>, <code>homogeneityDefinition</code>, <code>isotropyDefinition</code>, <code>localDistinction</code>, <code>definitionsResult</code>, <code>highReSetup</code>, <code>localHypothesis</code>, <code>lawCorrespondence</code>, <code>cascadeHeuristic</code>, <code>applicabilityResult</code>, <code>isotropicSetup</code>, <code>isotropicCalculation</code>, <code>isotropicResult</code>, <code>momentSetup</code>, <code>incompressibilityCalculation</code>, <code>momentResult</code>, <code>similarityEnsembles</code>, <code>firstHypothesis</code>, <code>normalizationCalculation</code>, <code>firstResult</code>, <code>inertialSetup</code>, <code>inertialLimitPath</code>, <code>secondHypothesis</code>, <code>inertialCalculation</code>, <code>inertialResult</code>, <code>viscousSetup</code>, <code>ratioCalculation</code>, <code>ratioResult</code>, <code>testability</code>, <code>nonGlobalScope</code>, <code>completeResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (32)</h3><p class="identifier-run"><code>stateRandomSetup</code>, <code>qualifyConditionalVersions</code>, <code>defineLocalHomogeneity</code>, <code>defineLocalIsotropy</code>, <code>distinguishWholeFlowIsotropy</code>, <code>deriveDefinitionsResult</code>, <code>stateHighReInteriorSetup</code>, <code>advanceLocalIsotropyHypothesis</code>, <code>stateSelectedLawCorrespondence</code>, <code>retainCascadeHeuristic</code>, <code>deriveApplicabilityResult</code>, <code>extractIsotropicMomentSetup</code>, <code>supplyIsotropicMomentCalculation</code>, <code>deriveIsotropicMomentResult</code>, <code>stateIncompressibleMomentSetup</code>, <code>supplyIncompressibilityMomentCalculation</code>, <code>deriveMomentResult</code>, <code>selectSimilarityEnsembles</code>, <code>advanceFirstSimilarityHypothesis</code>, <code>supplyDimensionalNormalization</code>, <code>deriveFirstSimilarityResult</code>, <code>stateInertialRangeSetup</code>, <code>selectPhysicalInertialLimitPath</code>, <code>advanceSecondSimilarityHypothesis</code>, <code>supplyInertialScalingCalculation</code>, <code>deriveInertialRangeResult</code>, <code>stateViscousRangeSetup</code>, <code>supplyLongitudinalTransverseCalculation</code>, <code>deriveLongitudinalTransverseResult</code>, <code>retainExperimentalTestability</code>, <code>retainNonGlobalScope</code>, <code>assembleCompleteResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (7)</h3><p class="identifier-run"><code>localDefinitions</code>, <code>localIsotropyApplicability</code>, <code>localMomentStructure</code>, <code>firstSimilarityScaling</code>, <code>inertialRangeScaling</code>, <code>longitudinalTransverseRelations</code>, <code>completeAssessment</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (7)</h3><p class="identifier-run"><code>incrementLawDefinitions</code>, <code>highReLocalIsotropyHypothesis</code>, <code>isotropicIncompressibleMoments</code>, <code>viscosityDissipationSimilarity</code>, <code>viscosityIndependentInertialScaling</code>, <code>rangeDependentMomentRelations</code>, <code>completeScopedAssessment</code></p></div>
+      </section>
+    </section>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="localDefinitions">
+        <h3 data-route-field="identifier"><code>localDefinitions</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>incrementLawDefinitions</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRandomSetup</code>, <code>qualifyConditionalVersions</code>, <code>defineLocalHomogeneity</code>, <code>defineLocalIsotropy</code>, <code>distinguishWholeFlowIsotropy</code>, <code>deriveDefinitionsResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>definitionsResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="localIsotropyApplicability">
+        <h3 data-route-field="identifier"><code>localIsotropyApplicability</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>highReLocalIsotropyHypothesis</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>localDefinitions</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateHighReInteriorSetup</code>, <code>advanceLocalIsotropyHypothesis</code>, <code>stateSelectedLawCorrespondence</code>, <code>retainCascadeHeuristic</code>, <code>deriveApplicabilityResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>applicabilityResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="localMomentStructure">
+        <h3 data-route-field="identifier"><code>localMomentStructure</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>isotropicIncompressibleMoments</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>localIsotropyApplicability</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>extractIsotropicMomentSetup</code>, <code>supplyIsotropicMomentCalculation</code>, <code>deriveIsotropicMomentResult</code>, <code>stateIncompressibleMomentSetup</code>, <code>supplyIncompressibilityMomentCalculation</code>, <code>deriveMomentResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>momentResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="firstSimilarityScaling">
+        <h3 data-route-field="identifier"><code>firstSimilarityScaling</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>viscosityDissipationSimilarity</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>localMomentStructure</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>selectSimilarityEnsembles</code>, <code>advanceFirstSimilarityHypothesis</code>, <code>supplyDimensionalNormalization</code>, <code>deriveFirstSimilarityResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>firstResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="inertialRangeScaling">
+        <h3 data-route-field="identifier"><code>inertialRangeScaling</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>viscosityIndependentInertialScaling</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>firstSimilarityScaling</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateInertialRangeSetup</code>, <code>selectPhysicalInertialLimitPath</code>, <code>advanceSecondSimilarityHypothesis</code>, <code>supplyInertialScalingCalculation</code>, <code>deriveInertialRangeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>inertialResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="longitudinalTransverseRelations">
+        <h3 data-route-field="identifier"><code>longitudinalTransverseRelations</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>rangeDependentMomentRelations</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>localMomentStructure</code>, <code>inertialRangeScaling</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateViscousRangeSetup</code>, <code>supplyLongitudinalTransverseCalculation</code>, <code>deriveLongitudinalTransverseResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>ratioResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeAssessment">
+        <h3 data-route-field="identifier"><code>completeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completeScopedAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>localDefinitions</code>, <code>localIsotropyApplicability</code>, <code>localMomentStructure</code>, <code>firstSimilarityScaling</code>, <code>inertialRangeScaling</code>, <code>longitudinalTransverseRelations</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>retainExperimentalTestability</code>, <code>retainNonGlobalScope</code>, <code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition preserves seven routes, thirty-two claims and sourced steps, actual conditional increments with checked version scope and finite-cell access, full retained joint-law rescaling and represented-domain scope, computed regime geometry and field moments, an explicit physical inertial family, a separate differentiated-asymptotic obligation, tentative hypotheses, distinct source-formula readings, seven grounded model claims, and all 43 fidelity boundaries.<div class="footer-files"><a href="../../PhysicsLogic/Papers/KolmogorovLocalStructure1941.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/KolmogorovLocalStructure1941/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/KolmogorovLocalStructure1941/Coverage.lean">Coverage proof</a><a href="../../PhysicsLogic/Papers/KolmogorovLocalStructure1941/Fidelity.lean">Independent fidelity certificate</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-increment","label":"Object: velocity increments","terms":["velocity increment law","conditional finite-point law","relative velocity increments","increment law"]},
+      {"target":"concept-homogeneity","label":"Definition: local homogeneity","terms":["local homogeneity","base independence","base position"]},
+      {"target":"concept-isotropy","label":"Definition: local isotropy","terms":["local isotropy","rotation and mirror-reflection invariance","rotational invariance","reflection invariance"]},
+      {"target":"concept-whole-flow","label":"Scope: whole-flow distinction","terms":["whole-flow distinction","whole-flow isotropy","Taylor isotropy","complete turbulent velocity field"]},
+      {"target":"concept-high-re","label":"Regime: high-Re interior","terms":["high-Re interior regime","very large Reynolds number","interior region","away from boundaries and singularities"]},
+      {"target":"concept-cascade","label":"Heuristic: nested ripples","terms":["nested-ripple heuristic","nested ripples","cascade mechanism","energy-transfer sketch"]},
+      {"target":"concept-moments","label":"Calculation: local moments","terms":["local moment structure","isotropic moment structure","zero first increment moment","second-moment tensor"]},
+      {"target":"concept-first","label":"Hypothesis: first similarity","terms":["first similarity","first similarity hypothesis","viscosity and mean dissipation","universal viscous-scale form"]},
+      {"target":"concept-inertial","label":"Regime: intermediate range","terms":["intermediate range","inertial range","above the viscous scale","below the external scale"]},
+      {"target":"concept-second","label":"Hypothesis: second similarity","terms":["second similarity","second similarity hypothesis","viscosity-independent claim","removes viscosity"]},
+      {"target":"concept-two-thirds","label":"Result: two-thirds law","terms":["two-thirds law","two-thirds homogeneity","longitudinal second-moment two-thirds law","universal constant"]},
+      {"target":"concept-ratios","label":"Result: range ratios","terms":["range-dependent ratios","transverse-to-longitudinal","4/3 inertial","factor 2"]},
+      {"target":"concept-tentative","label":"Status: tentative","terms":["tentative hypothesis","tentative status","not rigorously established","advanced as plausible"]},
+      {"target":"concept-testability","label":"Status: testability","terms":["experimental testability","experimentally testable","empirical confirmation","confirmation or proof"]},
+      {"target":"concept-grounding","label":"Meaning: theory–world grounding","terms":["theory–world grounding","represented high-Re interior flow","grounded model claims"]},
+      {"target":"eq-definitions","label":"Equation 1: local definitions","terms":["base time","base velocity","mirror reflections"]},
+      {"target":"eq-applicability","label":"Equation 2: local applicability","terms":["approximately applicable local isotropy","small spatial and temporal region"]},
+      {"target":"eq-isotropic-moments","label":"Equation 3: isotropic moments","terms":["longitudinal and transverse second moments"]},
+      {"target":"eq-incompressible-moments","label":"Equation 4: incompressibility","terms":["dissipation calculated from velocity gradients"]},
+      {"target":"eq-first-similarity","label":"Equation 5: viscous normalization","terms":["viscous length and velocity scales","dimensionless separation","normalized longitudinal"]},
+      {"target":"eq-two-thirds","label":"Equation 6: inertial scaling","terms":["constant C","dimensional scaling"]},
+      {"target":"eq-ratios","label":"Equation 7: moment ratios","terms":["viscous range","inertial range"]},
+      {"target":"eq-scope","label":"Equation 8: scoped assessment","terms":["exact whole-flow validity","calculated consequences"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

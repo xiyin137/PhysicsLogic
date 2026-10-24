@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of Landau's 1946 collisionless plasma-damping paper.">
+  <title>On the Vibrations of the Electronic Plasma — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 132</span></div>
+      <p class="kicker">Formal reconstruction · collisionless linearization, failure of normal modes, one-sided Laplace evolution, retarded initial-data response, complex-contour deformation, collective-field damping, long- and short-wave asymptotics, regularity dependence, velocity-resolved oscillation, causal half-space prescription, dielectric resonance branches, and deferred numerical evaluation</p>
+      <h1>On the Vibrations of the Electronic Plasma</h1>
+      <p class="subtitle">Collective field decay and a persistent longitudinal marginal, with the residue and frequency conditions made explicit</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Lev Landau</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" id="article-metadata" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.LandauDamping1946</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">
+          The collisionless fixed-ion initial-value problem retains actual kinetic and Poisson equations,
+          one-sided transform formulas, retarded response, and qualified unique evolution.
+          For the entire-data contour route, a negative real pole part and an explicit contour estimate
+          derive decay of the actual potential and its electric-field gradient.
+          The separate p. 29 argument uses the distribution integrated over both transverse velocities:
+          its printed resolvent, locally analytic numerator, nonzero residue, and vanishing asymptotic remainder
+          derive nondecay at the selected longitudinal velocity. A nonzero frequency is additionally
+          needed for oscillation. Neither decay nor nondecay is a final calculation input.
+          Long- and short-wavelength formulas, the separate unproved nonsmooth-data assertion,
+          the causal half-space prescription, distinct dielectric penetration branches, and deferred
+          numerical evaluation retain their own dependencies and qualifications.
+        </span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">10 routes · 28 semantic claims · 28 sourced steps · 2 independent roots · 9 independent calculation contracts · 7 independent local/import/scope inputs · 1 normal-mode obstruction · 1 retarded and nonvacuously deterministic initial-value solution · 1 contour-continuation route · 1 collective-field damping route · 2 wavelength asymptotics · 1 regularity and dynamical-level separation · 1 causal half-space solution · 1 penetration-asymptotics route with deferred general evaluation · 1 nine-part complete synthesis declared as the main conclusion · 35 formal countermodels · 5 source-map status audits · 4 direct scope-extraction theorems</span></div>
+      </div>
+
+      <div class="abstract" id="abstract">
+        <h2>Abstract</h2>
+        <div style="display: grid; gap: 1rem;">
+          <p>The paper's first argument is an initial-value calculation, not an eigenmode calculation with an added prescription. The one-sided operational transform reconstructs the later distribution and field from prescribed data. Lean retains equations (6)-(10), then derives retarded response and qualified unique evolution. Analytic continuation and contour displacement identify the controlling singularity. Its negative real part and the explicit late-time bound derive decay of the actual collective electric field.</p>
+          <p>The damping is sharply scoped. The long-wave equation-(16) frequency is imported from Vlasov while equation (17) supplies the local decrement; short wavelengths require their own ordered asymptotic route. Independently, the transverse-integrated distribution has a persistent leading phase when the residue of its moving pole is nonzero. Zero residue and zero frequency are retained as distinct exceptions to an unconditional oscillation claim. This argument does not use the nonsmooth-data branch or infer entropy increase, collisional relaxation, or microscopic irreversibility.</p>
+          <p>The independent <a href="../review/PhaseMixingRecovery.html">phase-mixing and recovery review</a> exposes the source asymptotics alongside a different, neutral two-species diagnostic. Its positive distribution satisfies the actual nonlinear kinetic and Poisson equations. Number-density contrast becomes uniformly small, but an ideal imposed velocity reversal and subsequent forward streaming recover the original modulation. This is not Landau's fixed-ion damping solution, an autonomous recurrence, entropy production, or a nonlinear plasma-echo calculation. Human semantic review remains pending.</p>
+          <p>A second, independent argument treats penetration of a longitudinal monochromatic field into a plasma half-space. Its contour is fixed by a positive-imaginary-frequency prescription. Analytic asymptotics distinguish two dielectric resonance branches, while the general profile remains a numerical obligation.</p>
+        </div>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> This edition follows the Lean semantics, source map, coverage proofs, and independent fidelity certificate. One-sided transform identification, inverse limits, integrated kinetic/Poisson equations, integral interchanges, contour estimates, and asymptotic remainder calculations remain explicit inputs. Their actual integrands, domains, transverse reduction, and physical readout calibrations are retained. Lean derives the quotient formulas, selected-mode uniqueness, field decay, and marginal nondecay; it does not receive these final outcomes as calculation hypotheses. Retarded support, nonzero residue, and nonzero oscillation frequency retain their separate roles. The neighboring nonsmooth-data assertion, wavelength approximations, half-space analysis, and numerical scope retain their own unproved source inputs. Every dependent route recovers its predecessor physics from certified outputs.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#normal-modes">2 · Initial-value problem</a><a href="#transforms">3 · Transforms and contours</a><a href="#field-damping">4 · Field damping</a><a href="#regularity">5 · What does not damp</a><a href="#half-space">6 · Half-space solution</a><a href="#penetration">7 · Spatial penetration</a><a href="#scope">8 · Logical scope</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>Two independent boundary-value problems meet only in the final scoped assessment</h2></div>
+        <p class="lead dropcap">The collisionless initial-value root first rejects an insufficient normal-mode treatment, then proceeds through Laplace evolution, analytic continuation, and collective pole damping. That chain branches into long-wave and short-wave asymptotics, plus a late-time route that keeps regularity-sensitive field behavior separate from the initial-value moving-pole distribution behavior. The independent half-space root uses a frequency prescription to select a finite boundary solution, then derives spatial penetration asymptotics while retaining the need for numerical evaluation. The complete result conjoins both physical stories without treating one as a premise of the other.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node warning"><strong>Normal modes insufficient</strong><span>divergent velocity integral · unjustified principal value · arbitrary initial data</span></div><div class="route-arrow" aria-hidden="true">↓ one-sided Laplace formulas</div><div class="route-node primary"><strong>Retarded, unique selected evolution</strong><span>past-supported initial-data response · existence · forward determinism</span></div><div class="route-arrow" aria-hidden="true">↓ contour deformation</div><div class="route-node entropy"><strong>Collective field damping</strong><span>nearest left-half-plane pole</span></div><div class="route-arrow" aria-hidden="true">↓ three descendant routes</div><div class="route-node extension"><strong>Long wave · short wave · late-time scope</strong><span>imported frequency · ordered asymptotic ratios · regularity and independent moving-pole behavior</span></div></div>
+            <div class="route-branch"><div class="route-node primary"><strong>Causal half-space solution</strong><span>longitudinal drive · reflecting wall · positive imaginary frequency</span></div><div class="route-arrow" aria-hidden="true">↓</div><div class="route-node warning"><strong>Penetration asymptotics</strong><span>far attenuation · negative and positive dielectric branches · numerical general profile</span></div></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ nine route results</div>
+          <div class="route-node conclusion"><strong>Complete Landau 1946 result</strong><span>collisionless damping and external penetration, with all qualifications retained</span></div>
+          <figcaption id="route-caption">Figure 1. Ten routes and two independent roots. The final conjunction combines the initial-value and driven half-space problems but does not infer either from the other.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Retained boundary</th></tr></thead><tbody>
+          <tr><td>Collisionless setup to rejection of normal modes</td><td><span class="status paper-derivation">paper obstruction</span></td><td>The failure concerns the general prescribed initial-value problem.</td></tr>
+          <tr><td>Normal-mode obstruction to retarded, unique evolution</td><td><span class="status paper-derivation">source-derived mode reconstruction</span></td><td>Actual inverse limits and a common zero-free contour derive selected uniqueness; an admissible readout supplies existence. Temporal response support remains a separate input.</td></tr>
+          <tr><td>Entire datum to controlling singularity</td><td><span class="status interpretation">contour-deformation argument</span></td><td>The velocity contour passes below the moving pole.</td></tr>
+          <tr><td>Left-half-plane poles to field damping</td><td><span class="status paper-derivation">pole and decrement calculation</span></td><td>The conclusion is collective-field damping, not distribution relaxation.</td></tr>
+          <tr><td>Long-wave damping formula</td><td><span class="status imported">imported frequency + controlled approximation</span></td><td>Equation (16) is retained but its detailed Vlasov derivation is omitted; equation (17) is retained as Landau's local decrement.</td></tr>
+          <tr><td>Short-wave frequency and decrement</td><td><span class="status approximation">separate controlled asymptotics</span></td><td>Frequency stays below decrement, with frequency/wave number tending to zero and decrement/wave number tending to infinity; no extrapolation from the long-wave formula is used.</td></tr>
+          <tr><td>Initial regularity to late-time behavior</td><td><span class="status paper-derivation">regularity calculation</span></td><td>Smooth-data damping need not survive a derivative discontinuity.</td></tr>
+          <tr><td>Initial-value solution to velocity-resolved motion</td><td><span class="status paper-derivation">moving-pole calculation</span></td><td>The undamped component result is not supplied by the nonsmooth-data branch.</td></tr>
+          <tr><td>Resonant half-space integral to finite solution</td><td><span class="status interpretation">frequency and contour prescription</span></td><td>The integral alone does not select a unique contour.</td></tr>
+          <tr><td>Half-space solution to penetration profile</td><td><span class="status deferred">controlled asymptotics + deferred evaluation</span></td><td>The general field integral is not obtained in closed form.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="normal-modes">
+        <div class="section-head"><span class="section-number">02</span><h2>The collisionless equations define an initial-value problem that the normal-mode ansatz does not solve</h2></div>
+        <p class="lead">The physical setup fixes the ions, neglects both electron–electron and electron–ion collisions, and takes a small perturbation of an equilibrium electron distribution. A linearized kinetic equation is coupled to Poisson's equation. Spatial Fourier components decouple, a wave vector is selected, and the initial distribution is prescribed.</p>
+
+        <p><code>KineticFormulaReadout</code> makes this setup concrete. Its equilibrium is a normalized three-dimensional Maxwellian; its electron charge is signed and negative, and the fixed positive ion charge compensates the equilibrium electron density. Equations (4) and (5) use actual time derivatives and the actual three-dimensional velocity integral of the selected disturbance. The same distribution, initial datum, equilibrium derivative, charge, mass, and potential are tied to the operational-transform readout by <code>KineticFormulaReadoutRepresentsSelectedPhysicsAt</code>.</p>
+
+        <div class="equation" id="eq-actual-kinetic">
+          R[F,&phi;] = &part;<sub>t</sub>F + v&part;<sub>x</sub>F &minus; (q/m)&part;<sub>x</sub>&phi;&part;<sub>v</sub>F,
+          <br>
+          R[F<sub>0</sub>+af,a&phi;] = aL[f,&phi;] &minus; a<sup>2</sup>(q/m)&part;<sub>x</sub>&phi;&part;<sub>v</sub>f,
+          <br>
+          &part;<sub>t</sub>f<sub>k</sub> + ikv<sub>x</sub>f<sub>k</sub> &minus; ik(q/m)&phi;<sub>k</sub>&part;<sub>v<sub>x</sub></sub>F<sub>0</sub> = 0,
+          &nbsp;&nbsp; k<sup>2</sup>&phi;<sub>k</sub> = 4&pi;q&int;f<sub>k</sub>d<sup>3</sup>v.
+          <span class="condition"><code>source_equation_four_is_the_actual_spatial_fourier_equation</code> and <code>source_equation_five_is_the_actual_spatial_poisson_equation</code>; source equations (1)-(5)</span>
+          <span class="eqno">(K1)</span>
+        </div>
+
+        <p>The shared calculation proves that the linearized equation is the first variation at zero amplitude, including its omitted quadratic force. A Gaussian equilibrium with zero disturbance realizes the complete source domain. A separate positive integrable first-order control has nonlinear residual 1/2, so the approximation cannot be promoted to an exact nonlinear solution. That control is not claimed to be Landau's Maxwellian damping solution or a self-consistent field calculation. See <code>normalized_maxwellian_control_realizes_source_equations</code> and <code>positive_integrable_first_order_solution_is_not_an_exact_nonlinear_solution</code>.</p>
+
+        <p>The normal-mode assessment then records four defects at fixed wave vector: the velocity integral diverges, assigning its principal value is not justified, the frequency is not unique, and the normal-mode family is insufficient for arbitrary initial data.</p>
+
+        <div class="equation conclusion" id="eq-normal-mode">
+          collisionless linearized kinetic–Poisson setup
+          + normal-mode ansatz at fixed wave vector
+          <br>
+          ⇒ divergent velocity integral + unjustified principal value
+          + nonunique frequency + failure to represent arbitrary prescribed initial data
+          <br>
+          ⇒ the normal-mode treatment is insufficient for the general initial-value problem.
+          <span class="condition"><code>divergent_normal_mode_integral_does_not_solve_arbitrary_initial_data</code>; journal pp. 25–26</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The conclusion is diagnostic rather than nihilistic: it motivates a method that keeps the prescribed initial distribution throughout the calculation.</p>
+      </section>
+
+      <section id="transforms">
+        <div class="section-head"><span class="section-number">03</span><h2>One-sided Laplace transformation gives retarded and nonvacuously unique evolution; contour deformation then selects late time</h2></div>
+        <h3>Transformed initial-value solution</h3>
+        <p>The operational calculation uses actual Lebesgue time and velocity integrals. The source readout covers physical future time and Cartesian velocity coordinates, fixes the initial datum, and requires integrability of the transform and velocity quotient integrands on the established right-half-plane domain. The reduced functions are actual transverse marginals. The inverse is a limit of finite vertical contours with positive real part. Lean derives equation (8) from the integration-by-parts and integrated kinetic inputs, equation (9) from actual velocity integration and transformed Poisson closure, and equation (10) from transverse reduction. Two admissible readouts with the same input data then give the same mode on a common zero-free inverse contour. The inverse limits derive positive-time equality, while the prescribed initial datum fixes the endpoint. Inversion, analytic domains, and temporal response support remain explicit inputs; existence and selected uniqueness are derived.</p>
+
+        <div class="equation" id="eq-operational-formulas">
+          f<sub>p</sub>(v) = &int;<sub>0</sub><sup>&infin;</sup> f(v,t)e<sup>&minus;pt</sup>dt,
+          <br>
+          f(v,t) = (2&pi;i)<sup>&minus;1</sup>&int;<sub>&sigma;&minus;i&infin;</sub><sup>&sigma;+i&infin;</sup> f<sub>p</sub>(v)e<sup>pt</sup>dp,
+          <br>
+          f<sub>p</sub>(v) = (p+ikv<sub>x</sub>)<sup>&minus;1</sup>{g(v)+ik(e/m)&phi;<sub>p</sub>&part;f<sub>0</sub>/&part;v<sub>x</sub>},
+          <br>
+          &phi;<sub>p</sub> = (4&pi;e/k<sup>2</sup>) I<sub>3d</sub>(g)/(1&minus;(4&pi;ie<sup>2</sup>/km)I<sub>3d</sub>(&part;f<sub>0</sub>)),
+          <br>
+          &phi;<sub>p</sub> = (4&pi;e/k<sup>2</sup>) I<sub>u</sub>(g)/(1&minus;(4&pi;ie<sup>2</sup>/km)I<sub>u</sub>(df<sub>0</sub>/du)).
+          <br>Raw transform domain: Re(p) &gt; 0; sigma &gt; 0; t &gt; 0 for inversion; g(v)=f(v,0) separately.
+          <br>Actual time/velocity integrability and nonzero displayed denominators are required.
+          <span class="condition"><code>EquationsSixThroughTenFormulaAt</code>; equations (6)–(10), journal p. 26</span>
+          <span class="eqno">(2a)</span>
+        </div>
+
+        <div class="equation" id="eq-operational-domain">
+          physical_time(label(tau)) = tau for tau &gt;= 0.
+          <br>g_bar(u) = integral g(u,v_y,v_z) dv_y dv_z, with integrable transverse profiles.
+          <br>B_R(t) = (2 pi i)^(-1) integral_-R^R F(sigma+i y) exp((sigma+i y)t) i dy.
+          <br>R -&gt; infinity: B_R(t) -&gt; f(t), for t &gt; 0 and sigma &gt; 0.
+          <span class="condition"><code>FutureTimeCoordinatesAt</code>, <code>ReducedVelocityMarginalsAt</code>, and <code>EquationSevenInverseTransformAt</code>. Positive-time limiting reconstruction; initial data are separate.</span>
+          <span class="eqno">(2b)</span>
+        </div>
+
+        <div class="equation" id="eq-operational-derivation">
+          L[dt f](p) = p F(p) - g; (p+i k v_x) F = g + c Phi df0/dv_x.
+          <br>k^2 Phi = 4 pi e integral F(v) dv; alpha = 4 pi e/k^2; c = i k e/m.
+          <br>Actual integral linearity gives integral F = N + c Phi J.
+          <br>D = 1 - alpha c J; D != 0 implies Phi = alpha N/D.
+          <span class="condition"><code>CalculationInputsAt</code> supplies lower integrated equations and analytic domains, not the quotient conclusions (8)-(10).</span>
+          <span class="eqno">(2c)</span>
+        </div>
+
+        <div class="equation scope" id="eq-operational-controls">
+          f(t)=1 on future time: F(p)=1/p for Re(p)&gt;0.
+          <br>At p=-1 the time integrand is not integrable; the analytic continuation is F(-1)=-1.
+          <br>B_R(0)=arctan(R)/pi -&gt; 1/2, while f(0)=1.
+          <br>The symmetric contour limit exists although the whole-line contour integrand is not absolutely integrable.
+          <br>A zero functional ignores the past but gives 0 instead of the actual Laplace value 1 at p=1.
+          <span class="condition">Scalar transform diagnostics, not full kinetic/Poisson solutions or an endpoint claim printed in the original paper.</span>
+          <span class="eqno">(2d)</span>
+        </div>
+
+        <div class="equation" id="eq-mode-reconstruction">
+          Same input: g(v), df0/dv_x, k, e, m, physical time and Cartesian coordinates, sigma.
+          <br>D(sigma+i y) != 0 for every real y; sigma &gt; 0.
+          <br>Equations (8)-(9) imply Phi_1(p)=Phi_2(p) and F_1(p,v)=F_2(p,v) on that contour.
+          <br>Common inverse limits imply f_1(v,t)=f_2(v,t) for every v and t &gt; 0.
+          <br>At t=0, equality follows from g(v), not from an endpoint inverse formula.
+          <span class="condition"><code>SameInitialValueProblemAt</code>, <code>ZeroFreeInverseContourAt</code>, and <code>source_reconstruction_determines_the_actual_mode_state</code>. Input agreement contains no evolved-output equality.</span>
+          <span class="eqno">(2e)</span>
+        </div>
+
+        <div class="equation" id="eq-mode-state">
+          s_k(t) = (f_k(v,t), phi_k(t)); phi_k(t) = (4 pi e/k^2) integral f_k(v,t) dv.
+          <br>k != 0; both initial and selected-time charge-density moments are integrable.
+          <br>E_k(t) = -i k phi_k(t), identified with the selected physical field.
+          <br>Evolution means an admissible readout with the same source inputs and this actual final mode.
+          <span class="condition"><code>FourierModeState</code>, <code>modeDynamics</code>, <code>InitialDensityDefinedAt</code>, and <code>ModeDensityDefinedAt</code>. No arbitrary state label or supplied evolution predicate.</span>
+          <span class="eqno">(2f)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-evolution">
+          Actual source equations + admissible operational readout + common zero-free inverse contour
+          + prescribed initial endpoint + defined charge-density moments + selected time t &gt;= 0
+          <br>&rArr; an actual selected Fourier-mode continuation exists and every admissible competitor equals it.
+          <br>Separate represented, past-supported initial-data dependence &rArr; retarded field response.
+          <span class="condition"><code>laplace_formulas_establish_nonvacuous_deterministic_evolution</code> and <code>initial_value_result_retains_the_actual_selected_mode_and_field</code>. No independent global-determinism premise, arbitrary-data PDE well-posedness, or determination of unrepresented modes.</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="equation scope" id="eq-sampled-inverse-control">
+          f(t)=exp(-t); h(t)=2exp(-t)-3exp(-2t)+2exp(-3t).
+          <br>Both are smooth, real, and positive; f(0)=h(0)=1.
+          <br>Both actual Laplace integrals at p=1 exist and equal 1/2.
+          <br>f(log 3)=1/3, while h(log 3)=11/27.
+          <span class="condition"><code>one_laplace_sample_and_the_initial_value_do_not_determine_the_history</code>. One transform sample is not a whole inverse contour. These are operational signals, not kinetic/Poisson solutions.</span>
+          <span class="eqno">(2g)</span>
+        </div>
+
+        <div class="equation scope" id="eq-selected-mode-control">
+          G(v)=exp(-pi |v|^2), integral G(v) dv=1; a=1/(4 pi); b=0 or 1.
+          <br>phi_b(x)=cos x+(b/4)cos(2x); E_b(x)=sin x+(b/2)sin(2x).
+          <br>f_b(x,v)=G(v)[1-a cos x-b a cos(2x)] &gt;= 0.
+          <br>e=-1; E_b'(x)=4 pi e integral [f_b(x,v)-G(v)] dv; E_b=-phi_b'.
+          <br>The selected k=1 mode agrees, but E_1(pi/4)-E_0(pi/4)=1/2.
+          <span class="condition"><code>one_selected_fourier_mode_does_not_determine_the_complete_physical_field</code>. Actual initial electrostatic data with integrable densities, not a claimed full time-dependent kinetic solution.</span>
+          <span class="eqno">(2h)</span>
+        </div>
+
+        <div class="equation scope" id="eq-zero-mode-gauge">
+          k=0 and zero disturbance density: k^2 phi=4 pi e integral 0 dv=0.
+          <br>phi=0 and phi=1 both obey Poisson; both have E=-i k phi=0.
+          <span class="condition"><code>zero_wave_poisson_does_not_fix_the_constant_potential_but_the_fields_agree</code>. Potential gauge freedom is not electric-field nonuniqueness.</span>
+          <span class="eqno">(2i)</span>
+        </div>
+
+        <div class="equation" id="eq-independent-inverse-client">
+          F(p)=(3+2i)/(p+2+4i); R(p)=(3+2i)(p+2-4i)/[(p+2)^2+16].
+          <br>On Re(p)=1 both equal the actual Laplace transform of the independent damped signal.
+          <br>At p=-2+4i the totalized R is zero while F is nonzero.
+          <br>Agreement on the common contour and explicit positive-time inverse limits suffice for uniqueness.
+          <span class="condition">The internal client constructs its own signal and rationalized expression. No global complex-function equality or automatic inversion theorem is assumed.</span>
+          <span class="eqno">(2j)</span>
+        </div>
+
+        <p><code>lower_operational_inputs_derive_equations_six_through_ten</code> assembles the derived quotient chain. <code>named_operational_transform_output_does_not_supply_equations_six_through_ten</code> retains real time/velocity coordinates and a named nonzero transform, but fails the actual zero-signal integral. The independent <a href="../../scripts/CheckIndependentReuse.lean">Landau operational client</a> constructs a different damped complex signal, verifies its actual transform on Re(p)&gt;-2, changes its prehistory, and calibrates a rescaled clock. Its transform exists even at p=-1: continuation is not being conflated with a blanket prohibition on left-half-plane time integrals. Neither this signal nor the scalar controls is asserted to solve the full plasma problem. Retarded support and deterministic uniqueness remain separate conclusions, tested by <code>unique_forward_evolution_does_not_establish_retarded_response</code> and <code>forward_existence_does_not_establish_determinism</code>.</p>
+
+        <h3>Analytic continuation</h3>
+        <p>For the first damping analysis, the actual transverse-integrated initial datum must have an entire complex extension. The operational reduced datum is calibrated to that same function, with transverse integrability retained. This is separate from local analyticity of the later p-plane numerator. The velocity-contour deformation and inverse-contour shift remain additional mathematical inputs; entirety alone is not a growth estimate.</p>
+
+        <div class="equation" id="eq-entire-data">
+          g_bar(u) = integral f(v,0) dv_y dv_z,
+          <br>
+          exists G : Complex -&gt; Complex, analytic at every complex point,
+          G(u) = g_bar(u) for every real u.
+          <span class="condition"><code>EntireInitialMarginalExtensionAt</code> and <code>certified_analytic_route_retains_actual_entire_initial_data</code>; journal pp. 26-27. The actual transverse integrals and operational initial values must agree.</span>
+          <span class="eqno">(3a)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-contour">
+          entire initial velocity datum
+          + velocity contour below the moving pole
+          + analytic continuation into the left half-plane
+          + leftward inverse-contour shift
+          <br>
+          ⇒ the singularity nearest the imaginary axis controls late-time behavior.
+          <span class="condition"><code>entire_initial_data_and_deformed_contour_determine_late_time_pole</code>; journal pp. 27–28</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>The contour choice is part of the physical-mathematical argument. It is not replaced by a principal-value convention.</p>
+      </section>
+
+      <section id="field-damping">
+        <div class="section-head"><span class="section-number">04</span><h2>The contour estimate gives collective-field decay, with distinct long- and short-wave regimes</h2></div>
+        <p class="lead">The supplied pole calculation identifies the dominant field pole and the contour estimate on the actual potential. The decrement is minus that pole's real part. The Fourier spatial derivative fixes the electric field, and Lean derives both limits. A pole location alone is not a bound on an arbitrary signal.</p>
+
+        <div class="equation conclusion" id="eq-field-damping">
+          gamma = -Re(p_*) &gt; 0,
+          ||phi_k(t)|| &lt;= C exp(-gamma t) eventually,
+          E_k(t) = -i k phi_k(t)
+          <br>
+          =&gt; phi_k(t) -&gt; 0 and E_k(t) -&gt; 0.
+          <span class="condition"><code>CollectivePoleEstimateAt</code> and <code>collective_damping_retains_actual_spatial_electric_field_limit</code>; journal p. 27, equations (12)-(13). The bound does not assert an optimal rate or nonzero field amplitude.</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <h3>Two wavelength limits</h3>
+        <div class="equation" id="eq-plasma-scales">
+          omega_0 = sqrt(4 pi n e^2 / m),
+          a = sqrt(Theta / (4 pi n e^2)),
+          <br>
+          omega_0 a = sqrt(Theta / m).
+          <span class="condition"><code>PlasmaScaleCalibrationAt</code> and <code>calibrated_plasma_scales_retain_source_values</code>; journal p. 28, equations (15)-(16). Theta is thermal energy; n, m, and Theta are positive and e is the signed negative electron charge. The independent half-space branch retains the same equilibrium calibration.</span>
+          <span class="eqno">(4a)</span>
+        </div>
+
+        <p>The rate formulas below describe estimated modes, not exact field solutions. Each is an actual function of real wave number at fixed Maxwellian parameters. The source requires a small- or large-parameter asymptotic regime; the coarse ka &lt; 1 and ka &gt; 1 branch selectors are not numerical accuracy guarantees. Auxiliary mathematical limit calculations remain explicit hypotheses, from which Lean derives the observable limits.</p>
+        <table><caption class="table-caption">The asymptotic branches are separate deductions</caption><thead><tr><th>Regime</th><th>Additional inputs</th><th>Checked conclusion</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Long wave</td><td>Calibrated scales; the equation-(16) frequency estimate imported from Vlasov; equation-(17) decrement estimate and its suppression as k tends to zero from above</td><td>Actual frequency, decrement, and relative-damping limits, plus decay of the estimated mode. No global converse from small relative damping to long-wave validity.</td><td><span class="status imported">imported frequency + asymptotic approximation</span></td></tr>
+          <tr><td>Short wave</td><td>Calibrated scales; the equation-(19) auxiliary function and its mathematical limits; the separately selected principal phase</td><td>Derived equation-(20) rates, their actual large-k limits, and eventual decrement dominance. No exact target-field error bound.</td><td><span class="status approximation">asymptotic approximation</span></td></tr>
+        </tbody></table>
+
+        <div class="equation conclusion" id="eq-long-wave">
+          estimated rates in the long-wave branch <i>k a</i> &lt; 1:
+          <i>ω</i> = <i>ω</i><sub>0</sub>(1 + 3<i>a</i><sup>2</sup><i>k</i><sup>2</sup>/2),
+          <br>
+          <i>γ</i> = <i>ω</i><sub>0</sub>√(π/8)(<i>ka</i>)<sup>−3</sup> exp[−1/(2(<i>ka</i>)<sup>2</sup>)]
+          <br>
+          positive estimated decrement =&gt; the estimated mode tends to zero.
+          <br>
+          k -&gt; 0+: omega_L(k) -&gt; omega_0, gamma_L(k) -&gt; 0, gamma_L(k)/omega_L(k) -&gt; 0.
+          <span class="condition"><code>LongWaveLimitsAt</code> and <code>certified_long_wave_route_retains_actual_parameter_family</code>; journal p. 28, equations (15)-(17). The explicit mathematical suppression input is gamma_L(k)/k^n -&gt; 0 for every natural n as k -&gt; 0+. This is not a numerical accuracy guarantee at every ka below one.</span>
+          <span class="eqno">(5a)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-short-wave">
+          xi(k) exp(xi(k)^2/2) = (ka)^2/sqrt(2 pi),
+          omega_S(k) = pi v_th k/xi(k), gamma_S(k) = v_th k xi(k).
+          <br>
+          k -&gt; infinity: omega_S(k), gamma_S(k) -&gt; infinity,
+          omega_S(k)/k -&gt; 0, gamma_S(k)/k -&gt; infinity,
+          omega_S(k)/gamma_S(k) -&gt; 0.
+          <br>
+          omega_S(k) &lt; gamma_S(k) eventually as k -&gt; infinity;
+          gamma_S(k)/(omega_S(k) log(ka)) -&gt; 4/pi.
+          <span class="condition"><code>ShortWaveXiLimitCalculationAt</code>, <code>short_wave_auxiliary_limits_give_observable_hierarchy</code>, and <code>certified_short_wave_route_retains_actual_parameter_family</code>; journal pp. 28-29, equations (18)-(20). The explicit auxiliary inputs are xi -&gt; infinity, k/xi -&gt; infinity, and xi^2/log(ka) -&gt; 4. The coefficient 4/pi refines the implicit approximate equation, not an exact dispersion-root theorem or a literal source quotation. Equation (20) additionally requires the principal-phase selection below.</span>
+          <span class="eqno">(5b)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-wavelength-transfer">
+          E_est(t) = A exp(-gamma_est t) exp(-i omega_est t), gamma_est &gt; 0,
+          <br>
+          ||E(t) - E_est(t)|| &lt;= B exp(-gamma_est t) eventually
+          <br>
+          =&gt; ||E(t)|| &lt;= (|A| + B) exp(-gamma_est t) eventually.
+          <span class="condition"><code>WavelengthApproximationErrorAt</code> and <code>wavelength_error_control_yields_actual_field_envelope</code>. This is a conditional reconstruction with an additional error hypothesis, not an error estimate supplied by the original paper.</span>
+          <span class="eqno">(5c)</span>
+        </div>
+
+        <div class="equation" id="eq-rate-gap">
+          E(t) = exp(-t) exp(-i t),
+          E_est(t) = exp(-(1+epsilon)t) exp(-i t), epsilon &gt; 0.
+          <br>
+          Their actual logarithmic decay rates differ by epsilon,
+          but no finite C bounds ||E(t)|| by C exp(-(1+epsilon)t) eventually.
+          <span class="condition"><code>arbitrarily_close_decay_rates_do_not_supply_an_exact_envelope</code>. This smooth-mode counterexample rejects rate-only inference; it does not assert that these arbitrary modes solve the plasma equations.</span>
+          <span class="eqno">(5d)</span>
+        </div>
+
+        <div class="equation" id="eq-short-phase">
+          theta = gamma omega/(v_th^2 k^2), -exp(i theta) = 1.
+          <br>
+          theta = (2r+1) pi satisfies the congruence for every natural r.
+          <br>
+          Separate nearest-root selection: theta = pi.
+          <span class="condition"><code>every_short_wave_branch_satisfies_phase_congruence</code> and <code>equation_nineteen_and_principal_phase_yield_equation_twenty</code>; original p. 29. Higher odd phases also satisfy the phase equation. Their exclusion is a separate source calculation, not a consequence of the congruence or of the branch-independent leading decrement.</span>
+          <span class="eqno">(5e)</span>
+        </div>
+
+        <div class="equation" id="eq-finite-short-point">
+          Principal estimated branch: omega_S(k) &lt; gamma_S(k) iff xi(k)^2 &gt; pi.
+          <br>
+          xi = 1, k = sqrt(sqrt(2 pi) exp(1/2))/a:
+          ka &gt; 1 and the modulus equation holds, but omega_S &gt; gamma_S.
+          <span class="condition"><code>pointwise_short_wave_dominance_iff_auxiliary_large</code> and <code>coarse_short_wave_point_does_not_have_decrement_dominance</code>. The calibrated control tests the inference from a coarse threshold, not accuracy of an exact plasma root. A separate xi = 10, theta = 3 pi control retains both the modulus equation and damping dominance without selecting the principal branch.</span>
+          <span class="eqno">(5f)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-frequency-comparison">
+          epsilon &gt; 0, delta = min(1/a, sqrt(2 epsilon/3)/a) &gt; 0.
+          <br>
+          For every 0 &lt; k &lt; delta:
+          |omega_L(k) - omega_0| &lt;= epsilon |omega_0|, yet omega_L(k) &gt; omega_0.
+          <span class="condition"><code>certified_long_wave_route_realizes_nonempty_frequency_approximation</code> uses the shared <code>ScaleAndRegime</code> matched-prediction theorem. This compares two retained frequency estimates, not either estimate with the exact Vlasov solution. The interval is nonempty and the predictions are not exactly equal.</span>
+          <span class="eqno">(5g)</span>
+        </div>
+
+        <div class="equation" id="eq-wavelength-converses">
+          Algebraic extrapolation to k -&gt; infinity:
+          gamma_L(k)/omega_L(k) -&gt; 0 while ka -&gt; infinity, not zero.
+          <br>
+          Separately, omega(k) = 2 v_th k and gamma(k) = v_th k both grow without bound,
+          but gamma(k) never dominates omega(k) for k &gt; 0.
+          <span class="condition"><code>small_extrapolated_relative_damping_does_not_select_long_wavelengths</code> and <code>unbounded_rate_growth_does_not_give_eventual_decrement_dominance</code>. These controls reject invalid converses; they do not extend validity of the long-wave approximation or assert physical dispersion relations for the test rates.</span>
+          <span class="eqno">(5h)</span>
+        </div>
+
+        <p><code>long_wave_result_retains_imported_frequency_and_local_decrement</code> extracts the precise division of labor: the frequency is reused from Vlasov and its derivation is omitted, while this paper supplies the decrement formula. <code>long_wave_result_retains_equations_sixteen_and_seventeen</code> separately exposes the two displayed values without collapsing those source statuses. <code>short_wave_result_retains_ordered_asymptotic_regime</code> extracts eventual decrement dominance and actual limits of the two wave-number ratios.</p>
+      </section>
+
+      <section id="regularity">
+        <div class="section-head"><span class="section-number">05</span><h2>Two adjacent late-time calculations must not be collapsed</h2></div>
+        <p class="lead">The source's regularity calculation introduces a continuous perturbation with a discontinuous derivative and asserts a qualitatively different, undamped field response. This remains an explicit unproved source input. It is not derived from the entire-data contour estimate, and the formalization does not claim a mathematical regularity theorem validating this assertion.</p>
+
+        <div class="equation conclusion" id="eq-regularity">
+          derivative-discontinuous initial datum
+          + pure-imaginary initial-data singularity controlling late time
+          <br>
+          ⇒ the associated nonsmooth field does not damp;
+          replacing the entire datum by this piecewise-linear datum changes damping qualitatively.
+          <span class="condition"><code>initial_regularity_controls_collective_field_damping_scope</code>; journal p. 29, conditional on the separate source calculation.</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>Landau then analyzes the distribution integrated over the two transverse velocities. This separate calculation uses the initial-value solution, not the derivative-discontinuous datum. The formalization retains its actual half-line Laplace integral and the locally analytic resolvent numerator. Analyticity supplies continuity for the punctured-plane residue limit; an uncancelled residue and a vanishing inversion remainder imply nondecay. These are explicit qualifications of the reconstruction, not assumptions quoted verbatim from the paper.</p>
+
+        <div class="equation" id="eq-marginal-residue">
+          f_bar(u,t) = integral f(v,t) dv_y dv_z,
+          p_v = -i k u,
+          A(u) = g_bar(u) + i k (e/m) phi_p(p_v) d f0_bar/du
+          <br>
+          numerator analytic near p_v;
+          f_bar(u,t) - A(u) exp(-i k u t) -&gt; 0, A(u) != 0
+          <br>
+          =&gt; ||f_bar(u,t)|| -&gt; ||A(u)|| &gt; 0.
+          <span class="condition"><code>VelocityPoleAsymptoticsAt</code>, <code>longitudinal_resolvent_has_residue</code>, and <code>nonzero_asymptotic_coefficient_prevents_decay</code>; original p. 29, unnumbered formulas.</span>
+          <span class="eqno">(6a)</span>
+        </div>
+
+        <div class="equation conclusion" id="eq-separation">
+          collective field for the selected datum: damping
+          <br>
+          longitudinal marginal at selected <i>u</i> with A(u) != 0:
+          frequency omega = k u, persistent leading phase, no damping
+          <br>
+          ku != 0 is required for oscillation; ku = 0 gives a constant leading phase.
+          <span class="condition"><code>moving_velocity_pole_yields_undamped_velocity_resolved_distribution</code> and <code>collective_field_damping_coexists_with_undamped_velocity_distribution</code>; journal p. 29. Equation (21) belongs to the half-space problem, not this marginal argument.</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <p><code>regularity_sensitivity_and_velocity_pole_results_remain_independent</code> joins the two results only after recovering their distinct inputs. A normalized Maxwellian with zero disturbance satisfies the actual kinetic and Poisson equations but has a canceled candidate denominator zero and a decaying zero marginal. The counterexamples <code>denominator_zero_does_not_establish_an_uncancelled_residue</code> and <code>denominator_zero_does_not_establish_marginal_nondecay</code> reject promotion of that denominator zero to a nonzero residue or to nondecay. The older collective/distribution and nonsmooth-data controls remain separate. Nothing here asserts entropy production, collisional equilibration, or microscopic irreversibility.</p>
+      </section>
+
+      <section id="half-space">
+        <div class="section-head"><span class="section-number">06</span><h2>A positive-imaginary-frequency prescription selects the finite longitudinal half-space solution</h2></div>
+        <p class="lead">The second independent root applies a monochromatic longitudinal external field to a plasma occupying a half-space with an ideal reflecting wall. The transverse problem is excluded, and a dielectric boundary condition fixes the behavior at infinity.</p>
+
+        <p>The calculation first gives the external frequency a positive imaginary part and removes it only after selecting the finite solution. It solves the half-space kinetic equation, extends the spatial profile oddly, Fourier transforms it, and encounters a resonant velocity integral. The same frequency prescription fixes the resonant contour.</p>
+
+        <div class="equation conclusion" id="eq-half-space">
+          longitudinal monochromatic drive + reflecting half-space boundary
+          + dielectric condition at infinity
+          + prescription ω → ω + i0<sup>+</sup>
+          <br>
+          ⇒ a finite Fourier half-space solution
+          with a uniquely fixed resonant velocity contour.
+          <span class="condition"><code>positive_imaginary_frequency_prescription_selects_half_space_solution</code>; journal pp. 30–32</span>
+          <span class="eqno">(8)</span>
+        </div>
+
+        <p>The prescription is logically indispensable. <code>resonant_integral_without_prescription_does_not_select_unique_contour</code> gives two admissible unprescribed contours and proves that existence of an admissible contour does not select a unique one.</p>
+      </section>
+
+      <section id="penetration">
+        <div class="section-head"><span class="section-number">07</span><h2>Spatial penetration separates far attenuation and two dielectric resonance branches</h2></div>
+        <p class="lead">Starting from the prescribed half-space solution, the asymptotic calculation classifies the first far-distance term by the sign of the dielectric value. The far profile combines stretched-exponential attenuation with a periodic spatial factor.</p>
+
+        <table><caption class="table-caption">Penetration profiles retained by the formal result</caption><thead><tr><th>Profile</th><th>Dielectric regime</th><th>Spatial behavior</th></tr></thead><tbody>
+          <tr><td>Far-distance profile</td><td>Classified by dielectric sign</td><td>Stretched-exponential attenuation multiplied by a periodic factor.</td></tr>
+          <tr><td>Negative resonance branch</td><td>Small negative dielectric value</td><td>Monotone exponential approach to the bulk field.</td></tr>
+          <tr><td>Positive resonance branch</td><td>Small positive dielectric value</td><td>Spatial oscillation about the bulk field with a small damping decrement.</td></tr>
+          <tr><td>General profile</td><td>No special closed-form branch</td><td>Requires numerical evaluation and is not evaluated in closed form in the paper.</td></tr>
+        </tbody></table>
+
+        <div class="equation conclusion" id="eq-penetration">
+          causal half-space solution + far and resonance asymptotics
+          + explicit numerical-scope premise
+          <br>
+          ⇒ stretched-exponential periodic far attenuation,
+          monotone small-negative-dielectric approach,
+          damped small-positive-dielectric spatial oscillation,
+          and no claimed closed-form evaluation of the general profile.
+          <span class="condition"><code>spatial_asymptotics_retain_distinct_resonance_branches_and_numerical_scope</code>; journal pp. 32–34</span>
+          <span class="eqno">(9)</span>
+        </div>
+
+        <p><code>external_penetration_result_retains_deferred_general_evaluation</code> extracts the unresolved numerical obligation directly from the final penetration result.</p>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">08</span><h2>The complete result is a scoped conjunction, not a relaxation or irreversibility theorem</h2></div>
+        <p class="lead">The paper-level theorem collects nine route results: normal-mode insufficiency, the initial-value solution, analytic continuation, collective-field damping, long-wave damping, short-wave asymptotics, regularity and distribution behavior, the causal half-space solution, and external penetration.</p>
+
+        <div class="equation conclusion" id="eq-complete">
+          all seven initial-value and damping results
+          + both half-space and penetration results
+          <br>
+          ⇒ complete scoped collisionless-damping and penetration assessment.
+          <span class="condition"><code>paper_routes_establish_scoped_collisionless_damping_and_penetration</code></span>
+          <span class="eqno">(10)</span>
+        </div>
+
+        <p>Because the complete result contains the underlying route propositions, it retains the imported long-wave frequency, both controlled wavelength approximations, both contour-deformation arguments, and the deferred numerical evaluation. It also retains the collisionless premise and the explicit separation between collective and velocity-resolved dynamics. Thus “damping” here cannot be promoted to a theorem of collision-driven equilibration, entropy increase, or microscopic loss of reversibility.</p>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-collisionless" data-concept-definition><h3>Collisionless linear regime</h3><p>Stationary ions, neglected electron collisions, a small perturbation, and linearized kinetic–Poisson evolution of decoupled Fourier components.</p><span class="source-anchor"><code>CollisionlessInitialValueSetup</code></span></article>
+          <article class="concept-entry" id="concept-normal" data-concept-definition><h3>Normal-mode insufficiency</h3><p>The combined divergence, prescription, frequency-nonuniqueness, and arbitrary-initial-data obstruction to the naive eigenmode treatment.</p><span class="source-anchor"><code>NormalModeInsufficiencyResult</code></span></article>
+          <article class="concept-entry" id="concept-retarded-initial-value" data-concept-definition><h3>Retarded initial-data response</h3><p>A witnessed dependence of the selected later electric field on the prescribed initial distribution, represented by a kernel with no support from a source later than its response.</p><span class="source-anchor"><code>RetardedInitialValueFieldAt</code></span></article>
+          <article class="concept-entry" id="concept-evolution" data-concept-definition><h3>Nonvacuous unique evolution</h3><p>An actual admissible Fourier-mode reconstruction supplies existence. The same input data, common inverse contour, explicit initial endpoint, and Poisson closure derive selected uniqueness and the physical field readout.</p><span class="source-anchor"><code>InitialValueSolutionResult</code> · <code>FourierModeState</code> · <code>modeDynamics</code></span></article>
+          <article class="concept-entry" id="concept-contour" data-concept-definition><h3>Landau contour deformation</h3><p>Passage below the moving velocity pole followed by a leftward inverse-transform contour shift that exposes the late-time singularity.</p><span class="source-anchor"><code>AnalyticContinuationResult</code></span></article>
+          <article class="concept-entry" id="concept-damping" data-concept-definition><h3>Collective field damping</h3><p>Decay of the potential and electric field governed by the nearest relevant pole in the left half-plane.</p><span class="source-anchor"><code>CollectiveFieldDampingResult</code></span></article>
+          <article class="concept-entry" id="concept-long" data-concept-definition><h3>Long-wave regime</h3><p>The controlled small-wave-number result combining an imported Vlasov frequency with Landau's locally calculated, exponentially small decrement.</p><span class="source-anchor"><code>LongWaveDampingResult</code></span></article>
+          <article class="concept-entry" id="concept-short" data-concept-definition><h3>Short-wave regime</h3><p>The separate asymptotic branch in which frequency and decrement grow, decrement exceeds frequency, frequency/wave number tends to zero, decrement/wave number tends to infinity, and their relative ratio grows.</p><span class="source-anchor"><code>ShortWaveAsymptoticResult</code></span></article>
+          <article class="concept-entry" id="concept-regularity" data-concept-definition><h3>Regularity sensitivity</h3><p>The dependence of late-time field behavior on singularities of the initial velocity profile, including derivative discontinuities.</p><span class="source-anchor"><code>RegularityAndDistributionResult</code></span></article>
+          <article class="concept-entry" id="concept-separation" data-concept-definition><h3>Dynamical-level separation</h3><p>Collective-field decay can coexist with a nondecaying longitudinal marginal at a selected velocity whose moving-pole residue is nonzero. Oscillation additionally requires nonzero frequency.</p><span class="source-anchor"><code>CollectiveFieldDistributionSeparation</code></span></article>
+          <article class="concept-entry" id="concept-prescription" data-concept-definition><h3>Positive-frequency prescription</h3><p>The temporary positive imaginary part of the driving frequency that selects the finite solution and fixes the resonant contour.</p><span class="source-anchor"><code>CausalHalfSpaceResult</code></span></article>
+          <article class="concept-entry" id="concept-penetration" data-concept-definition><h3>Penetration branches</h3><p>The far-distance, small-negative-dielectric, and small-positive-dielectric spatial asymptotics of the driven half-space field.</p><span class="source-anchor"><code>ExternalPenetrationResult</code></span></article>
+          <article class="concept-entry" id="concept-numerical" data-concept-definition><h3>Deferred numerical scope</h3><p>The explicit statement that the general penetration integral requires numerical evaluation and is not closed in the paper.</p><span class="source-anchor"><code>GeneralPenetrationNumericalScope</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Complete route inventory, blocked shortcuts, and provenance</h2></div>
+        <p>The source map declares ten routes, twenty-eight claims, and twenty-eight sourced steps. Coverage interprets every atom, certifies every route, and proves exhaustive realization. Calculation contracts and local/imported inputs are independent hypotheses; result steps alone apply them to certified predecessor outputs. The nine-part complete result is the declared main conclusion.</p>
+
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared output</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Normal-mode insufficiency</td><td>—</td><td>Collisionless setup plus complete normal-mode obstruction</td><td><span class="status paper-derivation">independent physical root</span></td></tr>
+          <tr><td>Initial-value solution</td><td>Normal-mode insufficiency</td><td>Value-level equations (6)–(10), transform formulas, and unique selected forward evolution</td><td><span class="status paper-derivation">operational calculation</span></td></tr>
+          <tr><td>Analytic continuation</td><td>Initial-value solution</td><td>Nearest singularity controls late time</td><td><span class="status interpretation">deformation argument</span></td></tr>
+          <tr><td>Collective-field damping</td><td>Analytic continuation</td><td>Potential and field damping with a decrement</td><td><span class="status paper-derivation">pole calculation</span></td></tr>
+          <tr><td>Long wavelength</td><td>Collective damping</td><td>Small exponentially suppressed decrement</td><td><span class="status imported">imported frequency + controlled approximation</span></td></tr>
+          <tr><td>Short wavelength</td><td>Collective damping</td><td>Ordered asymptotics: frequency below decrement, two wave-number ratios, and logarithmic relative-ratio growth</td><td><span class="status approximation">controlled asymptotics</span></td></tr>
+          <tr><td>Regularity and distribution</td><td>Collective damping + initial-value solution</td><td>Independent regularity-sensitive field result and moving-pole distribution result, then field/distribution separation</td><td><span class="status paper-derivation">two late-time calculations</span></td></tr>
+          <tr><td>Causal half-space</td><td>—</td><td>Finite prescribed Fourier boundary solution</td><td><span class="status interpretation">independent deformation root</span></td></tr>
+          <tr><td>Penetration asymptotics</td><td>Causal half-space</td><td>Three spatial regimes and retained numerical scope</td><td><span class="status deferred">controlled approximation + deferred evaluation</span></td></tr>
+          <tr><td>Complete assessment</td><td>All nine prior routes</td><td>Complete scoped conjunction</td><td><span class="status deduction">logical synthesis</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Normal modes · <code>normal_mode_insufficiency_route_is_semantically_realized</code></summary><div>Certifies the collisionless linearized setup, all four normal-mode defects, and the general initial-value obstruction.</div></details>
+        <details><summary>Initial value · <code>initial_value_solution_route_is_semantically_realized</code></summary><div>Consumes the normal-mode certificate and certifies value-level equations (6)–(10), the one-sided transform formulas, witnessed retarded initial-data response, evolved-state realization, actual evolution, forward determinism, and nonvacuous selected uniqueness.</div></details>
+        <details><summary>Analytic continuation · <code>analytic_continuation_route_is_semantically_realized</code></summary><div>Consumes the initial-value chain and certifies the entire datum, velocity-contour prescription, analytic continuation, inverse-contour shift, and nearest singularity.</div></details>
+        <details><summary>Collective damping · <code>collective_field_damping_route_is_semantically_realized</code></summary><div>Consumes the continuation chain and certifies left-half-plane poles, potential and field decrement, damping for the selected datum, and disagreement with the principal-value normal mode.</div></details>
+        <details><summary>Long wave · <code>long_wavelength_route_is_semantically_realized</code></summary><div>Consumes collective damping and certifies the small-wave setup, imported Vlasov frequency, omitted derivation, local decrement, validity equivalence, and exponential suppression.</div></details>
+        <details><summary>Short wave · <code>short_wavelength_route_is_semantically_realized</code></summary><div>Consumes collective damping and certifies the separate large-wave-number setup, both growth statements, decrement dominance, both wave-number ratios, and logarithmic relative-ratio growth.</div></details>
+        <details><summary>Regularity · <code>regularity_and_distribution_route_is_semantically_realized</code></summary><div>Consumes collective damping for the nonsmooth-data qualification and the initial-value solution for the moving-pole distribution calculation, then certifies their independent results and the collective/distribution separation.</div></details>
+        <details><summary>Half space · <code>causal_half_space_route_is_semantically_realized</code></summary><div>Certifies the independent boundary setup, positive-imaginary-frequency prescription, finite solution, odd extension, Fourier representation, resonant integral, and fixed contour.</div></details>
+        <details><summary>Penetration · <code>penetration_asymptotics_route_is_semantically_realized</code></summary><div>Consumes the half-space certificate and certifies far attenuation, both dielectric resonance branches, small spatial decrement, and the explicit numerical obligation.</div></details>
+        <details><summary>Complete paper · <code>complete_assessment_route_is_semantically_realized</code></summary><div>Consumes all nine substantive route certificates and assembles the complete scoped result.</div></details>
+
+        <h3>All twenty-eight source-mapped claims</h3>
+        <table><thead><tr><th>Claim group</th><th>Primary anchor</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Collisionless setup, normal-mode assessment, insufficiency</td><td>pp. 25–26, equations (1)–(3)</td><td>Physical principle, paper obstruction, logical composition</td></tr>
+          <tr><td>Laplace calculation, equations (6)–(10) formula, and initial-value result</td><td>pp. 26–27, equations (4)–(10)</td><td>Paper calculation, value-level source retention, and checked composition</td></tr>
+          <tr><td>Entire datum, contour calculation, continuation result</td><td>pp. 27–28, equations (11)–(12)</td><td>Physical setup, deformation argument, checked composition</td></tr>
+          <tr><td>Pole calculation and field-damping result</td><td>pp. 28–29, equations (13)–(14)</td><td>Paper calculation and checked composition</td></tr>
+          <tr><td>Long-wave setup, Vlasov input, decrement calculation, result</td><td>p. 28, equations (15)–(17)</td><td>Controlled approximation, imported result, controlled calculation</td></tr>
+          <tr><td>Short-wave setup, calculation, result</td><td>pp. 28–29, equations (18)–(20)</td><td>Controlled approximation and checked composition</td></tr>
+          <tr><td>Regularity calculation, moving-pole distribution calculation, result, field/distribution separation</td><td>p. 29, unnumbered marginal formulas</td><td>Separate source calculations, actual limits, and explicit residue/frequency qualifications</td></tr>
+          <tr><td>Half-space setup, causal calculation, result</td><td>pp. 30–32, equations (22)–(34)</td><td>Physical principle, deformation argument, checked composition</td></tr>
+          <tr><td>Penetration calculation, numerical scope, result</td><td>pp. 32–34, equations (35)–(44)</td><td>Controlled approximation, deferred calculation, checked composition</td></tr>
+          <tr><td>Complete paper result</td><td>pp. 25–34</td><td>Checked logical synthesis</td></tr>
+        </tbody></table>
+
+        <h3>Nine formally blocked shortcuts</h3>
+        <p>The finite plasma witnesses retain the positive long-wave frequency, wave number, Debye-Huckel scale, the <code>ka &lt; 1</code> domain and equations (16)-(17); initial/late field and distribution amplitudes with the imaginary p = -iku velocity pole; two ordered wave-number samples with frequency, decrement, and ratio growth; and separate derivative-jump, initial-data-pole, and moving-pole values. The non-implications therefore remain physical after identifiers are renamed.</p>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Named operational-transform output</td><td>The displayed equations (6)–(10)</td><td><code>named_operational_transform_output_does_not_supply_equations_six_through_ten</code></td></tr>
+          <tr><td>Named imported-frequency and local-decrement calculations</td><td>The displayed equation-(16) and equation-(17) values</td><td><code>named_long_wave_calculations_do_not_supply_equations_sixteen_and_seventeen</code></td></tr>
+          <tr><td>Collective electric-field damping</td><td>Damping of the velocity-resolved distribution</td><td><code>collective_field_damping_does_not_entail_distribution_damping</code></td></tr>
+          <tr><td>Growing short-wave frequency, decrement, and relative ratio</td><td>Decrement dominance at the selected scale</td><td><code>short_wave_growth_does_not_supply_decrement_dominance</code></td></tr>
+          <tr><td>Field damping for smooth data</td><td>Field damping for derivative-discontinuous data</td><td><code>smooth_data_damping_does_not_generalize_to_nonsmooth_data</code></td></tr>
+          <tr><td>Nonsmooth-data sensitivity analysis</td><td>The moving-pole velocity-distribution result</td><td><code>nonsmooth_data_analysis_does_not_supply_moving_velocity_pole</code></td></tr>
+          <tr><td>Unique forward evolution</td><td>Past-supported initial-data response</td><td><code>unique_forward_evolution_does_not_establish_retarded_response</code></td></tr>
+          <tr><td>Existence of one forward continuation</td><td>Forward determinism</td><td><code>forward_existence_does_not_establish_determinism</code></td></tr>
+          <tr><td>Existence of an admissible resonant contour</td><td>Selection of a unique contour without prescription</td><td><code>resonant_integral_without_prescription_does_not_select_unique_contour</code></td></tr>
+        </tbody></table>
+
+        <h3>Five epistemic-status audits</h3>
+        <p><code>long_wave_result_retains_imported_frequency</code> and <code>long_wave_result_retains_controlled_approximation</code> preserve both qualifications of the long-wave result. <code>causal_result_retains_deformation_argument</code> keeps contour selection visible. <code>penetration_result_retains_deferred_numerical_evaluation</code> preserves the unclosed general integral. <code>complete_result_retains_imported_approximate_deformation_and_deferred_scope</code> proves that the final paper result still depends on all four status classes.</p>
+
+        <h3>Direct scope extraction</h3>
+        <p><code>long_wave_result_retains_imported_frequency_and_local_decrement</code> returns the reused Vlasov input, the omitted frequency derivation, and the locally calculated decrement. <code>long_wave_result_retains_equations_sixteen_and_seventeen</code> returns the two value-level p. 28 formulas while preserving that split. <code>short_wave_result_retains_ordered_asymptotic_regime</code> returns decrement dominance and both wave-number ratios. <code>external_penetration_result_retains_deferred_general_evaluation</code> returns the full numerical-scope proposition from the penetration conclusion.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source structure. <code>routes_have_exact_predecessor_graph</code>, <code>calculation_contracts_are_independent_hypotheses</code>, <code>operational_formula_claim_depends_on_laplace_calculation</code>, <code>local_setups_imports_and_scope_are_independent_hypotheses</code>, <code>result_steps_apply_selected_inputs_and_contracts</code>, and <code>dependent_routes_consume_certified_predecessor_outputs</code> certify the dependency boundary. <code>every_source_claim_has_semantics</code> covers all twenty-eight claims, and <code>route_semantic_realization_is_exhaustive</code> covers all ten routes. Transform, contour, pole, asymptotic, and boundary calculations remain explicit theorem parameters.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3><p>L. Landau, <em>On the Vibrations of the Electronic Plasma</em>, <em>Journal of Physics (USSR)</em> 10 (1946), 25–34.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (237)</h3>
+            <p class="identifier-run"><code>fourier_electric_field_is_negative_spatial_derivative</code><span aria-hidden="true"> · </span><code>longitudinal_resolvent_has_residue</code><span aria-hidden="true"> · </span><code>charge_density_coupling_positive</code><span aria-hidden="true"> · </span><code>plasma_scales_positive</code><span aria-hidden="true"> · </span><code>plasma_frequency_squared</code><span aria-hidden="true"> · </span><code>debye_length_squared</code><span aria-hidden="true"> · </span><code>plasma_frequency_times_debye_length</code><span aria-hidden="true"> · </span><code>physical_domain_retains_equilibrium</code><span aria-hidden="true"> · </span><code>source_equation_four_is_the_actual_spatial_fourier_equation</code><span aria-hidden="true"> · </span><code>source_equilibrium_is_neutralized_by_the_fixed_ion_charge</code><span aria-hidden="true"> · </span><code>source_equation_five_is_the_actual_spatial_poisson_equation</code><span aria-hidden="true"> · </span><code>normalized_equilibrium_is_product_gaussian</code><span aria-hidden="true"> · </span><code>normalized_maxwellian_control_realizes_source_equations</code><span aria-hidden="true"> · </span><code>normalized_maxwellian_initial_marginal_is_entire</code><span aria-hidden="true"> · </span><code>entire_extension_needs_actual_initial_values</code><span aria-hidden="true"> · </span><code>normalized_plasma_frequency_squared</code><span aria-hidden="true"> · </span><code>positive_scale_labels_do_not_calibrate_the_maxwellian</code><span aria-hidden="true"> · </span><code>long_frequency_tends_to_plasma_frequency</code><span aria-hidden="true"> · </span><code>long_wave_suppression_gives_small_relative_damping</code><span aria-hidden="true"> · </span><code>frequency_comparison_cutoff_is_positive_and_controls_correction</code><span aria-hidden="true"> · </span><code>long_frequency_strictly_exceeds_leading</code><span aria-hidden="true"> · </span><code>long_wave_frequency_estimates_realize_controlled_approximation</code><span aria-hidden="true"> · </span><code>controlled_frequency_comparison_has_a_matched_prediction</code><span aria-hidden="true"> · </span><code>controlled_frequency_comparison_is_not_exact_agreement</code><span aria-hidden="true"> · </span><code>short_wave_rates_positive</code><span aria-hidden="true"> · </span><code>short_frequency_over_wave_number</code><span aria-hidden="true"> · </span><code>short_decrement_over_wave_number</code><span aria-hidden="true"> · </span><code>short_frequency_over_decrement</code><span aria-hidden="true"> · </span><code>short_decrement_over_frequency_logarithm</code><span aria-hidden="true"> · </span><code>short_wave_auxiliary_limits_give_observable_hierarchy</code><span aria-hidden="true"> · </span><code>every_odd_phase_satisfies_the_complex_congruence</code><span aria-hidden="true"> · </span><code>principal_phase_has_first_phase_ratio</code><span aria-hidden="true"> · </span><code>principal_phase_satisfies_the_congruence</code><span aria-hidden="true"> · </span><code>short_branch_has_odd_phase_ratio</code><span aria-hidden="true"> · </span><code>every_short_wave_branch_satisfies_phase_congruence</code><span aria-hidden="true"> · </span><code>principal_phase_excludes_every_higher_odd_branch</code><span aria-hidden="true"> · </span><code>short_frequency_has_principal_phase</code><span aria-hidden="true"> · </span><code>odd_branch_dominance_iff_auxiliary_large</code><span aria-hidden="true"> · </span><code>constructed_wave_number_retains_the_modulus_equation</code><span aria-hidden="true"> · </span><code>constructed_wave_number_lies_above_debye_threshold</code><span aria-hidden="true"> · </span><code>extrapolated_long_decrement_tends_to_zero</code><span aria-hidden="true"> · </span><code>extrapolated_small_relative_rate_does_not_select_the_long_wave_limit</code><span aria-hidden="true"> · </span><code>coarse_short_wave_point_does_not_have_decrement_dominance</code><span aria-hidden="true"> · </span><code>physical_higher_phase_does_not_select_the_principal_branch</code><span aria-hidden="true"> · </span><code>physical_frequency_approximation_does_not_give_exact_agreement</code><span aria-hidden="true"> · </span><code>unbounded_rate_growth_does_not_give_eventual_decrement_dominance</code><span aria-hidden="true"> · </span><code>small_extrapolated_relative_damping_does_not_select_long_wavelengths</code><span aria-hidden="true"> · </span><code>exponential_envelope_tends_to_zero</code><span aria-hidden="true"> · </span><code>exponential_envelope_const_mul</code><span aria-hidden="true"> · </span><code>damped_mode_norm</code><span aria-hidden="true"> · </span><code>damped_mode_has_envelope</code><span aria-hidden="true"> · </span><code>exponential_envelope_add</code><span aria-hidden="true"> · </span><code>estimated_mode_error_yields_envelope</code><span aria-hidden="true"> · </span><code>damped_mode_logarithmic_decay_rate</code><span aria-hidden="true"> · </span><code>slower_mode_has_no_faster_envelope</code><span aria-hidden="true"> · </span><code>arbitrarily_close_decay_rates_do_not_supply_an_exact_envelope</code><span aria-hidden="true"> · </span><code>asymptotic_phase_norm_tends_to_coefficient</code><span aria-hidden="true"> · </span><code>nonzero_asymptotic_coefficient_prevents_decay</code><span aria-hidden="true"> · </span><code>zero_asymptotic_coefficient_gives_decay</code><span aria-hidden="true"> · </span><code>zero_frequency_leading_phase_is_constant</code><span aria-hidden="true"> · </span><code>zero_disturbance_numerator_vanishes</code><span aria-hidden="true"> · </span><code>zero_disturbance_retains_the_physical_candidate</code><span aria-hidden="true"> · </span><code>zero_disturbance_has_zero_residue</code><span aria-hidden="true"> · </span><code>zero_disturbance_marginal_decays</code><span aria-hidden="true"> · </span><code>denominator_zero_does_not_establish_an_uncancelled_residue</code><span aria-hidden="true"> · </span><code>denominator_zero_does_not_establish_marginal_nondecay</code><span aria-hidden="true"> · </span><code>laplace_integrability_depends_only_on_the_future</code><span aria-hidden="true"> · </span><code>actual_laplace_values_depend_only_on_the_future</code><span aria-hidden="true"> · </span><code>constant_amplitudes_preserve_laplace_integrability</code><span aria-hidden="true"> · </span><code>actual_laplace_values_respect_constant_amplitudes</code><span aria-hidden="true"> · </span><code>ballistic_integrand_is_a_single_exponential</code><span aria-hidden="true"> · </span><code>ballistic_laplace_exists_on_the_right</code><span aria-hidden="true"> · </span><code>ballistic_laplace_is_the_actual_resolvent</code><span aria-hidden="true"> · </span><code>inverse_resolvent_decomposes_on_the_vertical_line</code><span aria-hidden="true"> · </span><code>the_odd_vertical_part_cancels</code><span aria-hidden="true"> · </span><code>the_constant_signal_bromwich_cut_at_zero</code><span aria-hidden="true"> · </span><code>the_constant_signal_bromwich_endpoint_is_half</code><span aria-hidden="true"> · </span><code>the_endpoint_limit_is_not_the_initial_value</code><span aria-hidden="true"> · </span><code>the_continued_resolvent_is_not_a_left_half_plane_time_integral</code><span aria-hidden="true"> · </span><code>the_vertical_inverse_integrand_is_not_absolutely_integrable</code><span aria-hidden="true"> · </span><code>the_constant_signal_has_genuine_finite_contour_integrals</code><span aria-hidden="true"> · </span><code>the_reciprocal_continuation_is_analytic_at_minus_one</code><span aria-hidden="true"> · </span><code>a_totalized_integral_value_is_not_an_analytic_continuation</code><span aria-hidden="true"> · </span><code>future_support_does_not_identify_the_actual_laplace_integral</code><span aria-hidden="true"> · </span><code>actual_time_integration_uses_only_future_coordinates</code><span aria-hidden="true"> · </span><code>the_actual_truncated_inverse_contour_is_vertical</code><span aria-hidden="true"> · </span><code>the_kinetic_denominator_cannot_vanish_in_the_right_half_plane</code><span aria-hidden="true"> · </span><code>integration_by_parts_and_the_kinetic_equation_yield_equation_eight</code><span aria-hidden="true"> · </span><code>equation_eight_has_an_actual_integrable_velocity_average</code><span aria-hidden="true"> · </span><code>the_dielectric_coefficient_is_the_poisson_kinetic_product</code><span aria-hidden="true"> · </span><code>equation_eight_and_poisson_yield_equation_nine</code><span aria-hidden="true"> · </span><code>equation_nine_and_transverse_reduction_yield_equation_ten</code><span aria-hidden="true"> · </span><code>lower_operational_inputs_derive_equations_six_through_ten</code><span aria-hidden="true"> · </span><code>equation_six_is_the_physical_one_sided_time_integral</code><span aria-hidden="true"> · </span><code>named_operational_transform_output_does_not_supply_equations_six_through_ten</code><span aria-hidden="true"> · </span><code>equal_transforms_on_the_contour_give_equal_inverse_approximations</code><span aria-hidden="true"> · </span><code>a_common_inverse_contour_determines_the_positive_time_value</code><span aria-hidden="true"> · </span><code>same_initial_problem_has_the_same_kinetic_denominator</code><span aria-hidden="true"> · </span><code>same_initial_problem_has_the_same_potential_data</code><span aria-hidden="true"> · </span><code>equation_nine_determines_the_potential_on_its_nonzero_domain</code><span aria-hidden="true"> · </span><code>equation_eight_determines_the_distribution_after_the_potential</code><span aria-hidden="true"> · </span><code>the_source_inverse_formula_determines_the_actual_future_distribution</code><span aria-hidden="true"> · </span><code>the_actual_poisson_equation_uniquely_fixes_the_potential</code><span aria-hidden="true"> · </span><code>the_source_initial_problem_determines_its_poisson_potential</code><span aria-hidden="true"> · </span><code>the_source_initial_problem_determines_its_fourier_electric_field</code><span aria-hidden="true"> · </span><code>source_reconstruction_and_poisson_closure_determine_the_physical_field</code><span aria-hidden="true"> · </span><code>the_same_initial_problem_is_reflexive</code><span aria-hidden="true"> · </span><code>the_explicit_initial_datum_recovers_the_zero_time_mode</code><span aria-hidden="true"> · </span><code>the_same_initial_problem_has_the_same_initial_mode</code><span aria-hidden="true"> · </span><code>source_reconstruction_determines_the_actual_mode_state</code><span aria-hidden="true"> · </span><code>an_actual_admissible_readout_supplies_forward_mode_existence</code><span aria-hidden="true"> · </span><code>the_source_reconstruction_derives_selected_mode_determinism</code><span aria-hidden="true"> · </span><code>actual_source_inputs_establish_nonvacuous_unique_mode_evolution</code><span aria-hidden="true"> · </span><code>an_admissible_mode_evolution_retains_both_defined_charge_densities</code><span aria-hidden="true"> · </span><code>the_decaying_laplace_integrand_is_the_actual_exponential</code><span aria-hidden="true"> · </span><code>the_decaying_signal_has_its_actual_laplace_domain</code><span aria-hidden="true"> · </span><code>the_decaying_signal_has_its_actual_resolvent</code><span aria-hidden="true"> · </span><code>the_actual_decaying_signal_is_smooth</code><span aria-hidden="true"> · </span><code>both_actual_signals_are_smooth</code><span aria-hidden="true"> · </span><code>the_second_signal_is_a_real_positive_polynomial_of_the_decay</code><span aria-hidden="true"> · </span><code>both_signals_are_real_and_strictly_positive</code><span aria-hidden="true"> · </span><code>both_signals_have_the_same_nonzero_initial_value</code><span aria-hidden="true"> · </span><code>the_second_signal_has_an_actual_laplace_integral</code><span aria-hidden="true"> · </span><code>both_actual_laplace_samples_are_one_half</code><span aria-hidden="true"> · </span><code>the_positive_time_histories_have_different_computed_values</code><span aria-hidden="true"> · </span><code>one_laplace_sample_and_the_initial_value_do_not_determine_the_history</code><span aria-hidden="true"> · </span><code>the_initial_comparison_uses_an_actual_normalized_maxwellian</code><span aria-hidden="true"> · </span><code>the_computed_density_amplitude_is_small_and_positive</code><span aria-hidden="true"> · </span><code>the_gaussian_mode_has_its_actual_charge_density</code><span aria-hidden="true"> · </span><code>both_comparison_modes_obey_the_actual_initial_poisson_equation</code><span aria-hidden="true"> · </span><code>the_real_profiles_reconstruct_the_actual_two_mode_coefficients</code><span aria-hidden="true"> · </span><code>the_actual_potential_gradient_is_the_negative_electric_field</code><span aria-hidden="true"> · </span><code>the_actual_field_gradient_is_the_two_mode_charge_profile</code><span aria-hidden="true"> · </span><code>the_complete_distribution_has_its_actual_density_integral</code><span aria-hidden="true"> · </span><code>the_small_two_mode_perturbation_keeps_the_full_distribution_nonnegative</code><span aria-hidden="true"> · </span><code>the_real_initial_profiles_obey_poisson_with_the_actual_density_moment</code><span aria-hidden="true"> · </span><code>the_constructed_initial_profiles_have_physical_positive_density_and_poisson_closure</code><span aria-hidden="true"> · </span><code>the_extra_mode_changes_the_actual_field_at_a_computed_position</code><span aria-hidden="true"> · </span><code>one_selected_fourier_mode_does_not_determine_the_complete_physical_field</code><span aria-hidden="true"> · </span><code>every_constant_potential_satisfies_the_actual_zero_wave_poisson_equation</code><span aria-hidden="true"> · </span><code>zero_wave_poisson_does_not_fix_the_constant_potential_but_the_fields_agree</code><span aria-hidden="true"> · </span><code>cartesian_coverage_recovers_the_actual_velocity_integral</code><span aria-hidden="true"> · </span><code>future_operational_signal_is_the_selected_kinetic_distribution</code><span aria-hidden="true"> · </span><code>the_initial_mode_distribution_is_the_actual_cartesian_initial_datum</code><span aria-hidden="true"> · </span><code>the_operational_mode_distribution_is_the_actual_cartesian_time_slice</code><span aria-hidden="true"> · </span><code>the_source_initial_slice_has_an_integrable_mode_density</code><span aria-hidden="true"> · </span><code>the_source_time_slice_has_an_integrable_mode_density</code><span aria-hidden="true"> · </span><code>the_source_kinetic_solution_supplies_time_domain_poisson_closure</code><span aria-hidden="true"> · </span><code>the_reconstructed_mode_potential_is_the_actual_kinetic_potential</code><span aria-hidden="true"> · </span><code>the_reconstructed_mode_field_is_the_actual_selected_field</code><span aria-hidden="true"> · </span><code>the_source_data_realize_the_actual_selected_mode_evolution</code><span aria-hidden="true"> · </span><code>the_source_data_derive_unique_selected_mode_evolution</code><span aria-hidden="true"> · </span><code>one_sided_initial_value_kernel_realizes_retarded_field</code><span aria-hidden="true"> · </span><code>collisionless_initial_value_setup_retains_actual_kinetic_and_poisson_equations</code><span aria-hidden="true"> · </span><code>collisionless_landau_initial_value_setup_realizes_nonvacuous_kinetic_poisson</code><span aria-hidden="true"> · </span><code>divergent_normal_mode_integral_does_not_solve_arbitrary_initial_data</code><span aria-hidden="true"> · </span><code>transform_formula_result_retains_equations_six_through_ten</code><span aria-hidden="true"> · </span><code>lower_transform_calculation_derives_the_formula_result</code><span aria-hidden="true"> · </span><code>laplace_formulas_establish_nonvacuous_deterministic_evolution</code><span aria-hidden="true"> · </span><code>laplace_solution_realizes_retarded_initial_value_field</code><span aria-hidden="true"> · </span><code>laplace_solution_realizes_nonvacuous_unique_forward_evolution</code><span aria-hidden="true"> · </span><code>initial_value_result_retains_the_actual_selected_mode_and_field</code><span aria-hidden="true"> · </span><code>initial_value_result_identifies_every_admissible_selected_mode</code><span aria-hidden="true"> · </span><code>laplace_calculation_retains_equations_six_through_ten</code><span aria-hidden="true"> · </span><code>landau_initial_value_inputs_realize_source_structural_kinetic_poisson_explanation</code><span aria-hidden="true"> · </span><code>source_structural_landau_plasma_explanation_retains_printed_operational_formulas</code><span aria-hidden="true"> · </span><code>entire_initial_data_and_deformed_contour_determine_late_time_pole</code><span aria-hidden="true"> · </span><code>analytic_result_retains_an_entire_extension_of_the_actual_marginal</code><span aria-hidden="true"> · </span><code>left_half_plane_pole_yields_collective_field_damping</code><span aria-hidden="true"> · </span><code>collective_damping_retains_actual_fourier_electric_field_limit</code><span aria-hidden="true"> · </span><code>collective_damping_retains_actual_spatial_electric_field_limit</code><span aria-hidden="true"> · </span><code>calibrated_plasma_scales_retain_source_values</code><span aria-hidden="true"> · </span><code>wavelength_error_control_yields_actual_field_envelope</code><span aria-hidden="true"> · </span><code>long_wavelength_limit_combines_imported_frequency_and_landau_decrement</code><span aria-hidden="true"> · </span><code>equation_nineteen_and_principal_phase_yield_equation_twenty</code><span aria-hidden="true"> · </span><code>separate_short_wavelength_analysis_yields_growing_damping_ratio</code><span aria-hidden="true"> · </span><code>short_wave_result_retains_parameter_limits</code><span aria-hidden="true"> · </span><code>short_wave_result_retains_ordered_asymptotic_regime</code><span aria-hidden="true"> · </span><code>short_wave_result_retains_equations_nineteen_and_twenty</code><span aria-hidden="true"> · </span><code>short_wave_result_retains_physical_decrement_dominance</code><span aria-hidden="true"> · </span><code>pointwise_short_wave_dominance_iff_auxiliary_large</code><span aria-hidden="true"> · </span><code>initial_regularity_controls_collective_field_damping_scope</code><span aria-hidden="true"> · </span><code>moving_velocity_pole_yields_undamped_velocity_resolved_distribution</code><span aria-hidden="true"> · </span><code>velocity_pole_result_retains_actual_marginal_nondecay</code><span aria-hidden="true"> · </span><code>velocity_pole_result_retains_actual_nonzero_residue</code><span aria-hidden="true"> · </span><code>nonzero_velocity_frequency_yields_asymptotic_oscillation</code><span aria-hidden="true"> · </span><code>regularity_sensitivity_and_velocity_pole_results_remain_independent</code><span aria-hidden="true"> · </span><code>collective_field_damping_coexists_with_undamped_velocity_distribution</code><span aria-hidden="true"> · </span><code>landau_collisionless_kinetic_poisson_preserves_collective_distribution_separation</code><span aria-hidden="true"> · </span><code>negative_dielectric_response_places_frequency_below_plasma_frequency</code><span aria-hidden="true"> · </span><code>positive_dielectric_response_places_frequency_above_plasma_frequency</code><span aria-hidden="true"> · </span><code>positive_dielectric_spatial_decrement_is_strictly_positive</code><span aria-hidden="true"> · </span><code>negative_dielectric_approximation_has_zero_wall_field</code><span aria-hidden="true"> · </span><code>positive_dielectric_approximation_has_zero_wall_field</code><span aria-hidden="true"> · </span><code>half_space_setup_retains_equations_twenty_four_through_twenty_six</code><span aria-hidden="true"> · </span><code>positive_imaginary_frequency_prescription_selects_half_space_solution</code><span aria-hidden="true"> · </span><code>causal_half_space_result_retains_source_fourier_and_contour_formulas</code><span aria-hidden="true"> · </span><code>spatial_asymptotics_retain_distinct_resonance_branches_and_numerical_scope</code><span aria-hidden="true"> · </span><code>penetration_result_retains_source_boundary_and_asymptotic_formulas</code><span aria-hidden="true"> · </span><code>penetration_result_separates_sub_and_super_plasma_frequency_branches</code><span aria-hidden="true"> · </span><code>near_resonance_approximations_do_not_satisfy_exact_wall_boundary</code><span aria-hidden="true"> · </span><code>paper_routes_establish_scoped_collisionless_damping_and_penetration</code><span aria-hidden="true"> · </span><code>complete_result_retains_short_wave_equations_and_dominance</code><span aria-hidden="true"> · </span><code>complete_result_retains_half_space_boundary_and_penetration_formulas</code><span aria-hidden="true"> · </span><code>long_wave_result_retains_imported_frequency_and_local_decrement</code><span aria-hidden="true"> · </span><code>long_wave_result_retains_equations_sixteen_and_seventeen</code><span aria-hidden="true"> · </span><code>long_wave_result_retains_actual_parameter_family</code><span aria-hidden="true"> · </span><code>short_wave_result_retains_actual_parameter_family</code><span aria-hidden="true"> · </span><code>long_wave_result_retains_maxwellian_scale_calibration</code><span aria-hidden="true"> · </span><code>short_wave_result_retains_maxwellian_scale_calibration</code><span aria-hidden="true"> · </span><code>half_space_source_retains_maxwellian_scale_calibration</code><span aria-hidden="true"> · </span><code>external_penetration_result_retains_deferred_general_evaluation</code><span aria-hidden="true"> · </span><code>source_half_space_dielectric_branches_are_nonvacuously_realized</code><span aria-hidden="true"> · </span><code>dielectric_signs_do_not_supply_frequency_response_formulas</code><span aria-hidden="true"> · </span><code>dielectric_response_does_not_supply_bulk_field_boundary</code><span aria-hidden="true"> · </span><code>dielectric_response_does_not_supply_zero_mode_kernel_identity</code><span aria-hidden="true"> · </span><code>a_single_contour_choice_does_not_supply_sign_dependent_bypass</code><span aria-hidden="true"> · </span><code>named_far_attenuation_does_not_supply_two_thirds_exponent</code><span aria-hidden="true"> · </span><code>positive_spatial_damping_does_not_supply_resonance_oscillation</code><span aria-hidden="true"> · </span><code>near_resonance_profile_values_are_not_the_exact_wall_boundary</code><span aria-hidden="true"> · </span><code>named_long_wave_calculations_do_not_supply_equations_sixteen_and_seventeen</code><span aria-hidden="true"> · </span><code>dominant_short_wave_damping_does_not_supply_equations_nineteen_and_twenty</code><span aria-hidden="true"> · </span><code>collective_field_damping_does_not_entail_distribution_damping</code><span aria-hidden="true"> · </span><code>short_wave_growth_does_not_supply_decrement_dominance</code><span aria-hidden="true"> · </span><code>smooth_data_damping_does_not_generalize_to_nonsmooth_data</code><span aria-hidden="true"> · </span><code>nonsmooth_data_analysis_does_not_supply_moving_velocity_pole</code><span aria-hidden="true"> · </span><code>unique_forward_evolution_does_not_establish_retarded_response</code><span aria-hidden="true"> · </span><code>forward_existence_does_not_establish_determinism</code><span aria-hidden="true"> · </span><code>resonant_integral_without_prescription_does_not_select_unique_contour</code><span aria-hidden="true"> · </span><code>cauchy_density_has_actual_derivative</code><span aria-hidden="true"> · </span><code>cauchy_slope_has_derivative_at_zero</code><span aria-hidden="true"> · </span><code>cauchy_slope_is_integrable</code><span aria-hidden="true"> · </span><code>actual_first_order_equation_holds</code><span aria-hidden="true"> · </span><code>selected_perturbation_is_regular</code><span aria-hidden="true"> · </span><code>finite_amplitude_density_stays_positive_and_integrable</code><span aria-hidden="true"> · </span><code>finite_amplitude_nonlinear_residual_is_nonzero</code><span aria-hidden="true"> · </span><code>positive_integrable_first_order_solution_is_not_an_exact_nonlinear_solution</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (27)</h3>
+            <p class="identifier-run"><code>collisionless_setup_atom_retains_actual_kinetic_and_poisson_equations</code><span aria-hidden="true"> · </span><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>normal_mode_insufficiency_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>initial_value_solution_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>source_inputs_expose_equations_six_through_ten</code><span aria-hidden="true"> · </span><code>source_inputs_derive_the_transformed_distribution_quotient</code><span aria-hidden="true"> · </span><code>source_inputs_derive_the_transformed_potential_quotient</code><span aria-hidden="true"> · </span><code>initial_value_atom_retains_the_actual_selected_mode_and_field</code><span aria-hidden="true"> · </span><code>initial_value_atom_identifies_every_admissible_selected_mode</code><span aria-hidden="true"> · </span><code>short_wave_result_atom_retains_equations_nineteen_and_twenty</code><span aria-hidden="true"> · </span><code>complete_result_atom_retains_short_wave_equations_and_dominance</code><span aria-hidden="true"> · </span><code>half_space_setup_atom_retains_equations_twenty_four_through_twenty_six</code><span aria-hidden="true"> · </span><code>causal_half_space_atom_retains_source_fourier_and_contour_formulas</code><span aria-hidden="true"> · </span><code>penetration_atom_retains_equations_forty_four_through_forty_six</code><span aria-hidden="true"> · </span><code>penetration_atom_separates_sub_and_super_plasma_frequency_branches</code><span aria-hidden="true"> · </span><code>penetration_atom_rejects_approximate_profiles_as_exact_wall_fields</code><span aria-hidden="true"> · </span><code>complete_result_atom_retains_half_space_source_formula_chain</code><span aria-hidden="true"> · </span><code>analytic_continuation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>collective_field_damping_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>long_wavelength_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>short_wavelength_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>regularity_and_distribution_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>causal_half_space_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>penetration_asymptotics_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (14)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>calculation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>operational_formula_claim_depends_on_laplace_calculation</code><span aria-hidden="true"> · </span><code>local_setups_imports_and_scope_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>long_wave_result_retains_imported_frequency</code><span aria-hidden="true"> · </span><code>long_wave_result_retains_controlled_approximation</code><span aria-hidden="true"> · </span><code>causal_result_retains_deformation_argument</code><span aria-hidden="true"> · </span><code>penetration_result_retains_deferred_numerical_evaluation</code><span aria-hidden="true"> · </span><code>complete_result_retains_imported_approximate_deformation_and_deferred_scope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (28)</h3>
+            <p class="identifier-run"><code>collisionlessSetup</code><span aria-hidden="true"> · </span><code>normalModeAssessment</code><span aria-hidden="true"> · </span><code>normalModeResult</code><span aria-hidden="true"> · </span><code>laplaceCalculation</code><span aria-hidden="true"> · </span><code>operationalTransformFormula</code><span aria-hidden="true"> · </span><code>initialValueResult</code><span aria-hidden="true"> · </span><code>entireDatumSetup</code><span aria-hidden="true"> · </span><code>analyticContinuationCalculation</code><span aria-hidden="true"> · </span><code>analyticContinuationResult</code><span aria-hidden="true"> · </span><code>fieldDampingCalculation</code><span aria-hidden="true"> · </span><code>fieldDampingResult</code><span aria-hidden="true"> · </span><code>longWaveSetup</code><span aria-hidden="true"> · </span><code>reusedVlasovFrequency</code><span aria-hidden="true"> · </span><code>longWaveCalculation</code><span aria-hidden="true"> · </span><code>longWaveResult</code><span aria-hidden="true"> · </span><code>shortWaveSetup</code><span aria-hidden="true"> · </span><code>shortWaveCalculation</code><span aria-hidden="true"> · </span><code>shortWaveResult</code><span aria-hidden="true"> · </span><code>regularityDistributionCalculation</code><span aria-hidden="true"> · </span><code>regularityDistributionResult</code><span aria-hidden="true"> · </span><code>fieldDistributionSeparation</code><span aria-hidden="true"> · </span><code>halfSpaceSetup</code><span aria-hidden="true"> · </span><code>causalHalfSpaceCalculation</code><span aria-hidden="true"> · </span><code>causalHalfSpaceResult</code><span aria-hidden="true"> · </span><code>penetrationCalculation</code><span aria-hidden="true"> · </span><code>generalNumericalScope</code><span aria-hidden="true"> · </span><code>externalPenetrationResult</code><span aria-hidden="true"> · </span><code>completePaperResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (28)</h3>
+            <p class="identifier-run"><code>collisionlessSetup</code><span aria-hidden="true"> · </span><code>normalAssessment</code><span aria-hidden="true"> · </span><code>normalResult</code><span aria-hidden="true"> · </span><code>laplaceCalculation</code><span aria-hidden="true"> · </span><code>operationalFormula</code><span aria-hidden="true"> · </span><code>initialResult</code><span aria-hidden="true"> · </span><code>entireDatum</code><span aria-hidden="true"> · </span><code>analyticCalculation</code><span aria-hidden="true"> · </span><code>analyticResult</code><span aria-hidden="true"> · </span><code>dampingCalculation</code><span aria-hidden="true"> · </span><code>dampingResult</code><span aria-hidden="true"> · </span><code>longSetup</code><span aria-hidden="true"> · </span><code>vlasovFrequency</code><span aria-hidden="true"> · </span><code>longCalculation</code><span aria-hidden="true"> · </span><code>longResult</code><span aria-hidden="true"> · </span><code>shortSetup</code><span aria-hidden="true"> · </span><code>shortCalculation</code><span aria-hidden="true"> · </span><code>shortResult</code><span aria-hidden="true"> · </span><code>regularityCalculation</code><span aria-hidden="true"> · </span><code>regularityResult</code><span aria-hidden="true"> · </span><code>separationResult</code><span aria-hidden="true"> · </span><code>halfSpaceSetup</code><span aria-hidden="true"> · </span><code>causalCalculation</code><span aria-hidden="true"> · </span><code>causalResult</code><span aria-hidden="true"> · </span><code>penetrationCalculation</code><span aria-hidden="true"> · </span><code>numericalScope</code><span aria-hidden="true"> · </span><code>penetrationResult</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (28)</h3>
+            <p class="identifier-run"><code>stateCollisionlessSetup</code><span aria-hidden="true"> · </span><code>assessNormalModes</code><span aria-hidden="true"> · </span><code>deriveNormalResult</code><span aria-hidden="true"> · </span><code>supplyLaplaceCalculation</code><span aria-hidden="true"> · </span><code>retainOperationalFormula</code><span aria-hidden="true"> · </span><code>deriveInitialResult</code><span aria-hidden="true"> · </span><code>stateEntireDatum</code><span aria-hidden="true"> · </span><code>supplyAnalyticCalculation</code><span aria-hidden="true"> · </span><code>deriveAnalyticResult</code><span aria-hidden="true"> · </span><code>supplyDampingCalculation</code><span aria-hidden="true"> · </span><code>deriveDampingResult</code><span aria-hidden="true"> · </span><code>stateLongWaveSetup</code><span aria-hidden="true"> · </span><code>importVlasovFrequency</code><span aria-hidden="true"> · </span><code>supplyLongWaveCalculation</code><span aria-hidden="true"> · </span><code>deriveLongWaveResult</code><span aria-hidden="true"> · </span><code>stateShortWaveSetup</code><span aria-hidden="true"> · </span><code>supplyShortWaveCalculation</code><span aria-hidden="true"> · </span><code>deriveShortWaveResult</code><span aria-hidden="true"> · </span><code>supplyRegularityCalculation</code><span aria-hidden="true"> · </span><code>deriveRegularityResult</code><span aria-hidden="true"> · </span><code>deriveFieldDistributionSeparation</code><span aria-hidden="true"> · </span><code>stateHalfSpaceSetup</code><span aria-hidden="true"> · </span><code>supplyCausalCalculation</code><span aria-hidden="true"> · </span><code>deriveCausalResult</code><span aria-hidden="true"> · </span><code>supplyPenetrationCalculation</code><span aria-hidden="true"> · </span><code>retainGeneralNumericalScope</code><span aria-hidden="true"> · </span><code>derivePenetrationResult</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (10)</h3>
+            <p class="identifier-run"><code>normalModeInsufficiency</code><span aria-hidden="true"> · </span><code>initialValueSolution</code><span aria-hidden="true"> · </span><code>analyticContinuation</code><span aria-hidden="true"> · </span><code>collectiveFieldDamping</code><span aria-hidden="true"> · </span><code>longWavelength</code><span aria-hidden="true"> · </span><code>shortWavelength</code><span aria-hidden="true"> · </span><code>regularityAndDistribution</code><span aria-hidden="true"> · </span><code>causalHalfSpace</code><span aria-hidden="true"> · </span><code>penetrationAsymptotics</code><span aria-hidden="true"> · </span><code>completeAssessment</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (10)</h3>
+            <p class="identifier-run"><code>collisionlessNormalModeCritique</code><span aria-hidden="true"> · </span><code>laplaceInitialValueEvolution</code><span aria-hidden="true"> · </span><code>complexContourDeformation</code><span aria-hidden="true"> · </span><code>collectivePoleDamping</code><span aria-hidden="true"> · </span><code>importedFrequencyLongWaveApproximation</code><span aria-hidden="true"> · </span><code>shortWaveAsymptotics</code><span aria-hidden="true"> · </span><code>regularityAndDynamicalLevelSeparation</code><span aria-hidden="true"> · </span><code>causalBoundaryPrescription</code><span aria-hidden="true"> · </span><code>spatialPenetrationAsymptotics</code><span aria-hidden="true"> · </span><code>completeScopedAssessment</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="normalModeInsufficiency">
+        <h3 data-route-field="identifier"><code>normalModeInsufficiency</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>collisionlessNormalModeCritique</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCollisionlessSetup</code>, <code>assessNormalModes</code>, <code>deriveNormalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>normalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="initialValueSolution">
+        <h3 data-route-field="identifier"><code>initialValueSolution</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>laplaceInitialValueEvolution</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>normalModeInsufficiency</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyLaplaceCalculation</code>, <code>retainOperationalFormula</code>, <code>deriveInitialResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>operationalFormula</code>, <code>initialResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="analyticContinuation">
+        <h3 data-route-field="identifier"><code>analyticContinuation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>complexContourDeformation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>initialValueSolution</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateEntireDatum</code>, <code>supplyAnalyticCalculation</code>, <code>deriveAnalyticResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>analyticResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="collectiveFieldDamping">
+        <h3 data-route-field="identifier"><code>collectiveFieldDamping</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>collectivePoleDamping</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>analyticContinuation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyDampingCalculation</code>, <code>deriveDampingResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>dampingResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="longWavelength">
+        <h3 data-route-field="identifier"><code>longWavelength</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>importedFrequencyLongWaveApproximation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>collectiveFieldDamping</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateLongWaveSetup</code>, <code>importVlasovFrequency</code>, <code>supplyLongWaveCalculation</code>, <code>deriveLongWaveResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>longResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="shortWavelength">
+        <h3 data-route-field="identifier"><code>shortWavelength</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>shortWaveAsymptotics</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>collectiveFieldDamping</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateShortWaveSetup</code>, <code>supplyShortWaveCalculation</code>, <code>deriveShortWaveResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>shortResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="regularityAndDistribution">
+        <h3 data-route-field="identifier"><code>regularityAndDistribution</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>regularityAndDynamicalLevelSeparation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>collectiveFieldDamping</code>, <code>initialValueSolution</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyRegularityCalculation</code>, <code>deriveRegularityResult</code>, <code>deriveFieldDistributionSeparation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>regularityResult</code>, <code>separationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="causalHalfSpace">
+        <h3 data-route-field="identifier"><code>causalHalfSpace</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>causalBoundaryPrescription</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateHalfSpaceSetup</code>, <code>supplyCausalCalculation</code>, <code>deriveCausalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>causalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="penetrationAsymptotics">
+        <h3 data-route-field="identifier"><code>penetrationAsymptotics</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>spatialPenetrationAsymptotics</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>causalHalfSpace</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyPenetrationCalculation</code>, <code>retainGeneralNumericalScope</code>, <code>derivePenetrationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>penetrationResult</code>, <code>numericalScope</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeAssessment">
+        <h3 data-route-field="identifier"><code>completeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completeScopedAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>normalModeInsufficiency</code>, <code>initialValueSolution</code>, <code>analyticContinuation</code>, <code>collectiveFieldDamping</code>, <code>longWavelength</code>, <code>shortWavelength</code>, <code>regularityAndDistribution</code>, <code>causalHalfSpace</code>, <code>penetrationAsymptotics</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> Ten routes retain the independent initial-value and half-space problems, explicit mathematical inputs, actual field and marginal limits, residue and frequency qualifications, wavelength approximations, causal prescription, and deferred numerical scope. Independent fidelity boundaries include canceled candidate poles as well as the earlier physical-scope countermodels.<div class="footer-files"><a href="../../PhysicsLogic/Papers/LandauDamping1946.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/LandauDamping1946/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/LandauDamping1946/Coverage.lean">Coverage proof</a><a href="../../PhysicsLogic/Papers/LandauDamping1946/Fidelity.lean">Fidelity certificate</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-collisionless","label":"Regime: collisionless linear plasma","terms":["collisionless linear regime","collisionless linearized","collisionless setup","linearized kinetic–Poisson"]},
+      {"target":"concept-normal","label":"Obstruction: normal modes","terms":["normal-mode insufficiency","normal-mode obstruction","normal-mode treatment","normal-mode ansatz","naive eigenmode"]},
+      {"target":"concept-retarded-initial-value","label":"Causality: retarded initial data","terms":["retarded initial-data response","past-supported initial-data response","one-sided operational transform","temporal kernel support"]},
+      {"target":"concept-evolution","label":"Dynamics: nonvacuous uniqueness","terms":["nonvacuous unique evolution","unique selected evolution","nonvacuous selected uniqueness","forward determinism"]},
+      {"target":"concept-contour","label":"Method: Landau contour","terms":["Landau contour deformation","contour deformation","velocity contour","inverse-transform contour","moving pole"]},
+      {"target":"concept-damping","label":"Result: collective field damping","terms":["collective field damping","collective-field damping","field damping","left-half-plane pole"]},
+      {"target":"concept-long","label":"Regime: long wave","terms":["long-wave regime","long wavelength","long-wave damping","long-wave frequency"]},
+      {"target":"concept-short","label":"Regime: short wave","terms":["short-wave regime","short wavelength","short-wave asymptotics","large-wave-number","decrement dominance","frequency below decrement"]},
+      {"target":"concept-regularity","label":"Boundary: initial regularity","terms":["regularity sensitivity","initial regularity","derivative discontinuity","derivative-discontinuous"]},
+      {"target":"concept-separation","label":"Boundary: dynamical levels","terms":["dynamical-level separation","collective/distribution separation","undamped velocity distribution","velocity-resolved distribution"]},
+      {"target":"concept-prescription","label":"Prescription: positive imaginary frequency","terms":["positive-frequency prescription","positive-imaginary-frequency prescription","positive imaginary part","resonant contour"]},
+      {"target":"concept-penetration","label":"Result: penetration branches","terms":["penetration branches","penetration asymptotics","far-distance profile","negative resonance branch","positive resonance branch"]},
+      {"target":"concept-numerical","label":"Scope: numerical evaluation","terms":["deferred numerical scope","numerical obligation","numerical evaluation","general penetration integral"]},
+      {"target":"eq-normal-mode","label":"Equation 1: normal-mode obstruction","terms":["unjustified principal value"]},
+      {"target":"eq-evolution","label":"Equation 2: unique evolution","terms":["every competing continuation"]},
+      {"target":"eq-contour","label":"Equation 3: controlling pole","terms":["nearest the imaginary axis controls"]},
+      {"target":"eq-field-damping","label":"Equation 4: collective damping","terms":["dominant pole"]},
+      {"target":"eq-long-wave","label":"Equation 5a: long wave","terms":["Landau decrement"]},
+      {"target":"eq-short-wave","label":"Equation 5b: short wave","terms":["grows logarithmically","frequency/wave number","decrement/wave number"]},
+      {"target":"eq-regularity","label":"Equation 6: regularity","terms":["associated nonsmooth field"]},
+      {"target":"eq-separation","label":"Equation 7: dynamical separation","terms":["persistent oscillation"]},
+      {"target":"eq-half-space","label":"Equation 8: causal half space","terms":["uniquely fixed resonant velocity contour"]},
+      {"target":"eq-penetration","label":"Equation 9: penetration","terms":["small-positive-dielectric spatial oscillation"]},
+      {"target":"eq-complete","label":"Equation 10: complete scope","terms":["complete scoped collisionless-damping"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

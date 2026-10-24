@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of the 1955 Fermi–Pasta–Ulam report.">
+  <title>Studies of Non Linear Problems — The Logical Anatomy of Fermi, Pasta, and Ulam 1955</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 054</span></div>
+      <p class="kicker">Formal reconstruction · Weakly nonlinear chains</p>
+      <h1>Studies of Non Linear Problems</h1>
+      <p class="subtitle">The logical anatomy of validated finite-chain numerics, few-mode energy transfer, a one-percent first-mode-energy return, cross-case nonmixing evidence, strict finite-time scope, and a quasi-state conjecture</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Enrico Fermi, John Pasta, and Stanislaw Ulam</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.FermiPastaUlam1955</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">Cycle-indexed modal coordinates and velocities determine kinetic and full modal energies on an explicit active mode set. Strict finite-window concentration excludes the declared equipartition test; the quadratic run separately returns first-mode energy within one percent. Figure 9 concerns finite kinetic averages for the selected Figure 6 broken-linear run, not every run or an infinite-time limit. Energy checks and available linear controls support an explicit numerical-reliability judgment. Mixing and rapid-thermalization assessments are separate interpretation inputs. Exact trajectories, full-state recurrence, asymptotic behavior, and the quasi-state conjecture are not inferred from the finite record.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">6 routes · 27 semantic claims · 27 sourced steps · 38 fidelity boundaries · 2 grounded shared numerical models · actual modal histories, characteristic periods, normalized matrix directions, and explicitly conjectural cone-occupation limits</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The Lean formalization defines three finite numerical experiments with quadratic, cubic, or broken-linear bond forces. A declared weak-force bound is evaluated on the actual initial displacement scale; the report's example of order one tenth is not turned into an exact all-run equality. Numerical particle samples are separate from the continuous coordinates used to state the chain equation. The protocol links cycle-indexed modal phase data, computed energies, state readouts, and the actual integration clock. Energy drift has its own tolerance. Linear controls are available only for selected cases and compare actual samples with harmonic reference functions under explicit error and rounding budgets.</p>
+        <p>The quadratic route additionally selects a pure first-mode initial condition and Figure 1's actual parameters: 32 particles, quadratic coefficient 1/4, squared timestep 1/8, approximately 30,000 cycles, five displayed modes, and higher-mode energy bound 20. Its independent Fourier calculation retains the printed discrete sine transform and original equations (5a)/(5b), repeated as (5a) in the reprint. Because nonlinear potential is omitted from reported modal energies, their sum is not silently identified with conserved total energy. The numerical history records mode two rising before mode three at a declared resolution, confinement to few modes, small higher modes, temporary second-mode dominance, and the explicit first-mode-energy inequality |E(return)-E(initial)| ≤ E(initial)/100. The onset order does not assert a microscopic pairwise transfer mechanism. The return inequality is independent of the equipartition bridge and does not establish componentwise return or exact full-state recurrence.</p>
+        <p>The family calculation supplies actual few-mode energy concentration and exchange. Figure 9 separately averages kinetic energy over cycles 1 through a finite cutoff for modes 1,3,5,7 of the Figure 6 broken-linear case. The reported effective N is not identified with active-mode cardinality. The source graph proves this numeric test independent of the mixing assessment and quasi-state proposal. The authors' finite mixing and rapid-thermalization assessment is an additional interpretation input. Explicit phase histories and a harmonic flow test what the finite record or energy observable alone can imply; they are not solutions of the nonlinear FPU equations. The quasi-state proposal now uses actual quadratic iterates and cone-occupation limits, while its truth and any identification with the FPU dynamics remain separate obligations.</p>
+        <p>The literal sine formula does not by itself provide an inverse on every listed coordinate or a physical-energy normalization. Its terminal coordinate is invisible to the transform if treated as free. A separate fixed-end Hamiltonian model distinguishes the printed diagnostic energies from physical totals and derives a conversion from explicit Parseval inputs. The numerical readout retains a common positive energy calibration; the one-percent relative return is proved invariant under it, while an unconverted absolute bound is not.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every physical statement, dependency, equation-level paraphrase, and epistemic qualifier comes only from <code>FermiPastaUlam1955.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. Numerical evolution, validation, modal observations, cross-run comparison, mixing assessment, and quasi-state interpretation remain explicit source contracts or inputs. The strict-tail implication and the finite kinetic-average disagreement are checked deductions from their specified physical data. Constructed controls test these implications, not the original nonlinear trajectories. No soliton explanation, later recurrence theorem, thermodynamic-limit result, exact return time, or asymptotic nonthermalization claim is introduced.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a><a href="#experiment">2 · Experiment and validation</a><a href="#quadratic">3 · Quadratic near return</a><a href="#family">4 · Cross-case evidence</a><a href="#scope">5 · Scope and conjecture</a><a href="#shared-semantics">6 · Shared semantics</a><a href="#concept-guide">A · Concepts</a><a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>The numerical evidence has three nested scopes: validated runs, one near return, and a finite family comparison</h2></div>
+        <p class="lead dropcap">Validation is the common numerical root. The quadratic route extracts detailed energy transfer and near return from one run. In parallel, the family route compares all three runs and rejects rapid equipartition only for that selected family. The scope route carries every exact and asymptotic nonclaim. An independent positive-matrix comparison imports a normalized-direction theorem. The final route joins that analogy to the finite evidence only through an explicit conjectural interpretation.</p>
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy"><strong>Validated run family</strong><span>quadratic · cubic · broken linear · finite chain · weak perturbation · finite-difference/Fourier protocol · energy and linear controls</span></div>
+          <div class="route-independent"><div class="route-node mode"><strong>Quadratic pure-mode route</strong><span>ordered modal onset · few-mode exchange · small higher modes · first-mode-energy return within 1% · no observed equipartition</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ parallel family comparison</div>
+          <div class="route-node extension"><strong>Finite-run evidence and assessment</strong><span>three selected modal histories · Figure 9 kinetic averages for one run · separate mixing assessment</span></div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node primary"><strong>Qualified conclusion</strong><span>rapid equipartition rejected on selected runs; exact recurrence, later behavior, ergodicity, and universality left open</span></div>
+          <div class="route-independent"><div class="route-node mode"><strong>Independent positive-matrix comparison</strong><span>strictly positive entries · normalized eigenray · imported direction theorem · no numerical predecessor</span></div></div>
+          <div class="route-arrow" aria-hidden="true">↓ finite evidence and analogy meet through a conjectural bridge</div>
+          <div class="route-node mode"><strong>Quasi-state proposals</strong><span>one finite partition for every cone implies finitely many limit values per cone; the converse is not asserted</span></div>
+          <figcaption id="route-caption">Figure 1. The six source-mapped routes. The matrix comparison is independent of the numerical branches. The main conclusion remains the qualified finite-time result, not the downstream conjecture.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Transition</th><th>Status</th><th>Qualification</th></tr></thead><tbody>
+          <tr><td>Numerical protocol to reliable modal observables</td><td><span class="status approximation">controlled validation</span></td><td>Energy drift and optional linear controls have separate declared tolerances; reliability remains an explicit bridge.</td></tr>
+          <tr><td>Quadratic evolution to modal history</td><td><span class="status approximation">controlled numerical calculation</span></td><td>The one-percent return concerns first-mode energy; the full modal history is plotted but not assigned that tolerance.</td></tr>
+          <tr><td>Strict concentration to finite non-equipartition</td><td><span class="status deduction">checked energy inequality</span></td><td>The actual active-mode tail cannot satisfy the declared equipartition tolerance.</td></tr>
+          <tr><td>Reported to calibrated relative return</td><td><span class="status deduction">positive common conversion</span></td><td>The source formula and numeric return suffice; no mixing or quasi-state premise is used, and absolute energy bounds need unit conversion.</td></tr>
+          <tr><td>Figure 9 to kinetic-average disagreement</td><td><span class="status approximation">selected finite calculation</span></td><td>The cutoff and odd mode indices are explicit; no mixing interpretation is needed.</td></tr>
+          <tr><td>Three runs to rejection of universal rapid sharing</td><td><span class="status paper-derivation">finite-family obstruction</span></td><td>“Universal” here quantifies only over the three selected runs.</td></tr>
+          <tr><td>Finite evidence to exact or asymptotic conclusions</td><td><span class="status open">open scope</span></td><td>Exact recurrence, eventual equipartition, ergodicity, and universal behavior remain unresolved.</td></tr>
+          <tr><td>Finite nonmixing to quasi-states</td><td><span class="status open">conjecture + interpretation</span></td><td>The quasi-state picture is proposed, not derived.</td></tr>
+          <tr><td>Positive matrix to limiting direction</td><td><span class="status deduction">explicit imported mathematics</span></td><td>The Perron comparison concerns normalized vectors and uniqueness up to positive scaling, not a finite limit of the raw iterates.</td></tr>
+          <tr><td>Uniform partition to cone-wise limits</td><td><span class="status open">conditional conjectural consequence</span></td><td>A finite image supplies the weaker formulation. A quadratic countermodel rejects the reverse implication.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="experiment">
+        <div class="section-head"><span class="section-number">02</span><h2>Three weakly nonlinear finite chains share one explicit validation protocol</h2></div>
+        <p class="lead">Each run uses a finite one-dimensional chain with fixed endpoints and nearest-neighbor forces. Particle count is positive and at most 64; a nonzero nonlinear force is bounded relative to the linear force over the initial bond-stretch scale. Motion starts from rest in one or a few low modes. For the selected quadratic run, <code>EquationOneQuadraticChainFormulaAt</code> states the continuous p. 979 model equation; it is not a claim that the numerical samples solve that equation exactly.</p>
+
+        <div class="equation" id="eq-setup">
+          x<sub>i</sub>'' = (x<sub>i+1</sub> + x<sub>i-1</sub> - 2x<sub>i</sub>)
+          + α[(x<sub>i+1</sub> - x<sub>i</sub>)<sup>2</sup>
+          - (x<sub>i</sub> - x<sub>i-1</sub>)<sup>2</sup>],
+          <br>
+          1 ≤ i ≤ N ≤ 64,
+          &nbsp;&nbsp;x<sub>0</sub> = x<sub>N+1</sub> = 0,
+          <br>
+          |F(s)-s| &lt;= b*|s| on the initial stretch scale, with b&lt;1;
+          force law ∈ {quadratic, cubic, broken linear}.
+          <span class="condition">equation (1) with the model's chosen interior-count endpoint convention; these endpoint indices are not explicitly printed in the report</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The protocol evolves particle displacements by finite differences. The independently supplied Fourier calculation retains equation (4) and original equations (5a)/(5b). The collected-papers reprint repeats the label (5a); comparison with the archived LA-1940 typescript fixes the edition attribution without changing either formula.</p>
+
+        <div class="equation" id="eq-printed-sine-transform">
+          a<sub>k</sub> = Σ<sub>i=1</sub><sup>N</sup>
+          x<sub>i</sub> sin(i k π / N),
+          <br>
+          N = 64 in the displayed source formula;
+          N = 32 in the independently selected Figure 1 run.
+          <span class="condition"><code>EquationFourSineModeAt</code> · reprint p. 980, original equation (4)</span>
+          <span class="eqno">(2a)</span>
+        </div>
+
+        <div class="equation" id="eq-literal-sine-domain">
+          a_k=sum_(i=1..N) x_i*sin(i*k*pi/N): a_N=0.
+          <br>Changing the terminal x_N leaves every printed coefficient unchanged.
+          <br>The literal sum therefore does not invert all N listed free coordinates.
+          <br>For N&gt;1, phi_i=sin(i*pi/N) has phi_N=0 but phi_(N+1)=-sin(pi/N)&lt;0.
+          <br>The printed denominator does not silently fix the interior-count endpoint convention.
+          <span class="condition"><code>the_literal_transform_does_not_invert_all_listed_coordinates</code> · <code>the_fundamental_profile_distinguishes_two_endpoint_conventions</code> · diagnostic consequences of the literal formula, not a corrected historical indexing</span>
+          <span class="eqno">(2e)</span>
+        </div>
+
+        <div class="equation" id="eq-printed-particle-and-modal-energy">
+          E<sub>xᵢ</sub> = ẋ<sub>i</sub><sup>2</sup>/2
+          + [(x<sub>i+1</sub> - x<sub>i</sub>)<sup>2</sup>
+          + (x<sub>i</sub> - x<sub>i-1</sub>)<sup>2</sup>]/2,
+          <br>
+          E<sub>aₖ</sub> = ȧ<sub>k</sub><sup>2</sup>/2
+          + 2a<sub>k</sub><sup>2</sup> sin<sup>2</sup>(πk/(2N)),
+          <br>
+          R = c Σ<sub>k</sub> E<sub>aₖ</sub>
+          + U<sub>nonlinear, readout</sub>, &nbsp;c &gt; 0.
+          <span class="condition"><code>EquationFiveParticleEnergyAt</code> · <code>EquationFiveModalEnergyAt</code> · <code>OmittedNonlinearPotentialAccountingAt</code> · original p. 6, equations (5a)/(5b); reprint p. 980 repeats (5a); R is the reported total</span>
+          <span class="eqno">(2b)</span>
+        </div>
+
+        <p>The earlier value-level accounting witness separates reported modal sum 100 from reported total 102 using a declared c=1 diagnostic convention and reported correction two. It does not infer that normalization from equation (4), or compute a nonlinear lattice Hamiltonian. The history semantics calculate modal energies from coordinates and velocities and sum only over the active mode set. <code>EquationFourVelocityAt</code> separately requires the same linear projection of particle velocities. The Fourier calculation and common positive energy conversion remain explicit inputs; the printed denominator is not promoted to a complete coordinate-equivalence theorem for the continuous fixed-end indexing.</p>
+
+        <div class="equation" id="eq-fixed-end-energy-calibration">
+          Endpoints 0,B; moving sites 1..B-1; unit masses and springs.
+          <br>H_linear=(1/2)*sum_i p_i^2+(1/2)*sum_(b=0..B-1) (x_(b+1)-x_b)^2.
+          <br>Kinetic and spring Parseval calculations give H_linear=(2/B)*sum_k E_raw,k.
+          <br>For B=4, a central velocity impulse has raw modal sum 1 but H_linear=1/2.
+          <br>A central displacement impulse has printed particle sum 2 but H_linear=1.
+          <br>Each physical spring bond is counted once; the printed displays are preserved unchanged.
+          <span class="condition"><code>FixedEndPhase.KineticParsevalCalculationAt</code> · <code>FixedEndPhase.SpringParsevalCalculationAt</code> · <code>the_actual_fixed_end_example_uses_the_derived_calibration</code> · constructed phase states, not original run data</span>
+          <span class="eqno">(2f)</span>
+        </div>
+
+        <div class="equation" id="eq-force-derived-hamiltonian">
+          r_b=x_(b+1)-x_b; U_quadratic(r)=r^2/2+alpha*r^3/3.
+          <br>U_cubic(r)=r^2/2+beta*r^4/4.
+          <br>U_broken(r)=r^2/2+kappa*(max(0,r-d)^2+max(0,-r-d)^2)/2, d&gt;=0.
+          <br>H(z)=sum_(i=1..B-1) v_i^2/2+sum_(b=0..B-1) U(r_b).
+          <br>U'(r)=F(r); x_i''=F(r_i)-F(r_(i-1)) is the negative local potential gradient.
+          <span class="condition"><code>the_energy_primitive_differentiates_to_the_selected_run_force</code> · <code>equation_one_acceleration_is_the_negative_local_potential_gradient</code> · same force coefficients, unit masses, and once-counted bonds; the selected grid does not resolve the historical Fourier indexing</span>
+          <span class="eqno">(2h)</span>
+        </div>
+
+        <p id="continuous-energy-balance"><strong>Continuous conservation has a dynamical premise.</strong>
+          With actual derivatives x_i'=v_i and v_i'=F(r_i)-F(r_(i-1)), the same Hamiltonian satisfies
+          dH/dt=F(r_(B-1))*v_B-F(r_0)*v_0. The two boundary work terms vanish for fixed endpoints.
+          <code>fixed_end_newton_motion_conserves_actual_hamiltonian</code> derives conservation on a connected solution interval;
+          <code>certified_quadratic_route_conserves_the_exact_hamiltonian</code> connects it to the source equation-(1) output.
+          The chosen continuous endpoint convention is B=N+1, not the independent numerical grid or the literal Fourier denominator.
+          Neither theorem establishes global solution existence, numerical trajectory accuracy or equipartition.</p>
+        <p>A constructed driven cubic chain obeys the interior Newton equation while boundary work changes H from 0 to 17/16,
+          with power 9/4 at time one. An independent moving one-site quadratic-chain client has alpha=1/7, amplitude 3/2 and H=9/4;
+          its nonlinear bond forces cancel only in their difference. Freezing that phase preserves positive energy but violates Newton's law.
+          These are scope tests, not historical FPU simulations.</p>
+
+        <div class="equation" id="eq-energy-component-evaluation">
+          R_n=L_read(n)+U_read(n); H(z_n)=H_linear(z_n)+U_nonlinear(z_n).
+          <br>|L_read(n)-H_linear(z_n)|&lt;=ell_n; |U_read(n)-U_nonlinear(z_n)|&lt;=u_n.
+          <br>ell_n&gt;=0, u_n&gt;=0; delta_n=ell_n+u_n.
+          <br>|R_n-H(z_n)|&lt;=delta_n for n in {0} union S.
+          <span class="condition"><code>NumericalEnergyRepresentationAt</code> · <code>controlling_both_computed_energy_components_controls_the_total_readout</code> · explicit component evaluation inputs; LA-1940 supplies no complete energy-evaluation algorithm or exact evaluation budget</span>
+          <span class="eqno">(2i)</span>
+        </div>
+
+        <div class="equation" id="eq-physical-energy-drift">
+          R_0&gt;0; 0&lt;=epsilon&lt;1; |R_n-R_0|&lt;=epsilon*R_0 for n in S.
+          <br>|H(z_n)-H(z_0)|&lt;=epsilon*R_0+delta_n+delta_0 for n in S.
+          <br>delta_0&lt;R_0 gives H(z_0)&gt;=R_0-delta_0&gt;0.
+          <br>If tau&gt;=0 and epsilon*R_0+delta_n+delta_0&lt;=tau*(R_0-delta_0),
+          <br>then |H(z_n)-H(z_0)|/H(z_0)&lt;=tau on the checked samples.
+          <br>Diagnostic: R_0=1, delta_0=1, H(z_0)=0 gives a totalized zero fraction, not physical relative precision.
+          <span class="condition"><code>the_validated_check_retains_both_endpoint_component_errors</code> · <code>the_actual_fractional_drift_needs_the_reference_energy_and_both_evaluation_errors</code> · energy evaluation is not an exact-trajectory error estimate</span>
+          <span class="eqno">(2j)</span>
+        </div>
+
+        <div class="equation" id="eq-energy-validation-controls">
+          alpha=1/20; fixed-end q=(0,1,-1,0) and -q, with v=0.
+          <br>Every linear modal energy agrees, but H(q)=29/10 and H(-q)=31/10.
+          <br>Constant readout R=3 has evaluation error 1/10 at each endpoint and actual drift 1/5.
+          <br>A static q=(0,1,0), v=0 has constant H=1 but force -2 at its moving site.
+          <br>At q=(0,40,0), nonlinear bond potentials cancel although the bond forces are not weak.
+          <span class="condition"><code>constant_approximate_energy_has_a_nonzero_actual_drift</code> · <code>identical_linear_modal_energies_need_not_determine_the_nonlinear_hamiltonian</code> · <code>a_static_fixed_end_curve_conserves_energy_but_fails_newtons_equation</code> · <code>zero_net_nonlinear_energy_does_not_bound_the_actual_bond_forces</code> · constructed controls, not nonlinear FPU solutions</span>
+          <span class="eqno">(2k)</span>
+        </div>
+
+        <div class="equation" id="eq-independent-cubic-energy-check">
+          Independent cubic record: beta=1/8, B=4, q=(0,1,0,-1,0), v=(0,1,2,1,0).
+          <br>H_linear=5, U_nonlinear=1/8, H=41/8; reversing the phase preserves H.
+          <br>R_0=83/16, R_1=81/16; delta_0=delta_1=1/16; epsilon=1/40.
+          <br>The reported budget is 83/640; the physical drift budget is 163/640.
+          <br>The controlled relative bound is 1/20, while the actual Hamiltonian difference is zero.
+          <span class="condition">Independent internal FPUEnergyClient in <code>CheckIndependentReuse.lean</code>; no production countermodel, original run, or exact ODE trajectory is reused</span>
+          <span class="eqno">(2l)</span>
+        </div>
+
+        <div class="equation" id="eq-validation">
+          particle-coordinate integration + periodic Fourier transform
+          + modal energy calculation + force-derived component evaluation
+          <br>
+          + declared total-energy drift check + available linear controls
+          ⇒ numerically reliable reported modal observables.
+          <span class="condition"><code>HamiltonianEnergyValidationAt</code> is required by the reliability bridge and shared adapter; at least one linear control is available, and each run uses only controls actually supplied</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Validated-family theorem</span><span class="status approximation">three protocol and validation bridges</span></div><p>The common setup and run-specific protocols, checks, and reliability bridges establish the validated quadratic, cubic, and broken-linear family.</p><span class="source-anchor"><code>three_protocols_and_validation_bridges_establish_validated_run_family</code> · reprint pp. 979–986</span></div>
+
+        <div class="equation" id="eq-active-modal-record">
+          S is the nonempty active mode set; m=|S|.
+          <br>K_k(n)=p_k(n)^2/2; E_k(n)=K_k(n)+2*q_k(n)^2*sin(pi*k/(2*N))^2.
+          <br>E_S(n)=sum_(k in S) E_k(n); mean E(n)=E_S(n)/m.
+          <br>The tail H={k in S : k&gt;k_low} uses its actual cardinality.
+          <br>sum_(k in H) E_k(n)+|H|*epsilon &lt; |H|*mean E(n)
+          <br>excludes |E_k(n)-mean E(n)|&lt;=epsilon for every active mode.
+          <span class="condition"><code>ModalHistory</code> · <code>LowModeConcentrationAt</code> · <code>RecordedModalRepresentationAt</code> · finite numerical phase data, not an exact ODE trajectory</span>
+          <span class="eqno">(2c)</span>
+        </div>
+
+        <div class="equation" id="eq-optional-linear-controls">
+          q_ref(t)=A*cos(omega*t); q_ref''=-omega^2*q_ref.
+          <br>|q_num(n)-q_ref(n*h)|&lt;=tau*|A| on the declared control samples.
+          <br>|tau-1/100|&lt;=eta records the separate percentage-rounding budget.
+          <br>Some selected run has a control; only available controls must pass.
+          <br>Total-energy drift has a different declared tolerance.
+          <span class="condition"><code>LinearModeControl.CheckedAt</code> · <code>availableLinearControlsPass</code> · p. 986 reports controls only in some cases, not a complete validation log</span>
+          <span class="eqno">(2d)</span>
+        </div>
+        <div class="equation" id="eq-linear-periods">
+          T_obs=N_c*h; omega_k=2*sin(pi*k/(2*N)); T_lin=2*pi/omega_k.
+          <br>P=T_obs*omega_k/(2*pi) &gt;= P_min &gt; 1, with h&gt;0 and omega_k&gt;0.
+          <br>The reference mode k is active and satisfies 0&lt;k&lt;N.
+          <br>For s&gt;0, a consistent change h to s*h and omega to omega/s preserves P.
+          <br>Diagnostic: 30,000 cycles at h=10^-6 last only 3/100 time units.
+          <span class="condition"><code>linearPeriodObservation</code> · <code>observedForManyLinearPeriods</code> · a characteristic modal period, not a common period of arbitrary multimode motion; the report's several-hundred-period scale does not specify an exact universal threshold</span>
+          <span class="eqno">(2g)</span>
+        </div>
+      </section>
+
+      <section id="quadratic">
+        <div class="section-head"><span class="section-number">03</span><h2>The quadratic pure-mode run transfers energy among few modes and nearly restores mode one</h2></div>
+        <p class="lead">Figure 1 independently selects N = 32, α = 1/4, (δt)<sup>2</sup> = 1/8, approximately 30,000 computation cycles, five displayed modal energies, and higher-mode energies bounded by 20. Motion starts entirely in the first mode. The calculation records mode two rising before mode three at a declared onset threshold; energy remains confined to a few modes, higher modes stay small, and the second mode temporarily carries more energy than all other active modes combined.</p>
+
+        <div class="equation" id="eq-modal-history">
+          mode two rises before mode three,
+          &nbsp;&nbsp;energy remains in few modes,
+          &nbsp;&nbsp;higher-mode energies remain small,
+          <br>
+          |E₁(t<sub>return</sub>) - E₁(0)| ≤ E₁(0)/100,
+          &nbsp;&nbsp;E₁(0) &gt; 0.
+          <span class="condition"><code>FirstModeOnePercentReturnAt</code> · reported finite history, approximately 30,000 computation cycles</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="equation" id="eq-calibrated-relative-return">
+          c&gt;0; E_initial&gt;0; the same c converts both energy samples.
+          <br>|c*E_final-c*E_initial|&lt;=(1/100)*c*E_initial
+          <br>if and only if |E_final-E_initial|&lt;=(1/100)*E_initial.
+          <br>An absolute bound E&lt;=20 instead becomes c*E&lt;=20*c, not c*E&lt;=20.
+          <br>The calibrated source-graph result uses the formula and numeric return only.
+          <span class="condition"><code>CalibratedFirstModeOnePercentReturnAt</code> · <code>validated_quadratic_run_proves_calibrated_one_percent_energy_return</code> · no mixing or quasi-state input</span>
+          <span class="eqno">(3b)</span>
+        </div>
+
+        <div class="equation" id="eq-integration-clock">
+          h&gt;0; h^2=1/8; therefore h=sqrt(1/8) and h!=1/8.
+          <br>
+          t_n=n*h; t_(n+1)-t_n=h. For n&gt;0: t_n!=n/8.
+          <br>
+          A negative square root satisfies h^2=1/8 but runs the clock backward.
+          <br>
+          About 30,000 cycles is not an exact executed count or elapsed duration.
+          <br>
+          The count 30,017 is a diagnostic witness, not recovered run data.
+          <span class="condition"><code>IntegrationClock.FigureOneStepAt</code> · <code>IntegrationClock.elapsedTime</code> · original Figure 1, p. 982, and the explicit caption explanation on p. 987</span>
+          <span class="eqno">(3a)</span>
+        </div>
+
+        <p><code>figure_one_parameters_fix_the_actual_step_and_clock</code> derives the positive square-root step and the actual cycle-to-time conversion from the selected run parameters. This corrects the formalization's earlier unsquared reading; the original paper is unchanged. An independent internal client defines its own step as sqrt(2)/4 and checks increment, ordering, and rejection of the squared-step time conversion. This is a clock calibration, not a reconstruction or validation of the numerical trajectory.</p>
+
+        <p>The near-recurrence predicate additionally requires positive return time and an evolved final state meeting the first-mode-energy criterion. The numerical protocol identifies that state readout with the computed modal energy at the actual last cycle. <code>validated_quadratic_run_proves_numeric_one_percent_energy_return</code> extracts the selected inequality. It remains independent of the equipartition bridge, which is now itself proved from a strict modal-tail inequality by <code>actual_modal_histories_supply_the_equipartition_bridge</code>. Individual high-mode upper bounds alone are insufficient.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Quadratic modal-return theorem</span><span class="status approximation">numerical inputs + energy deduction</span></div><p>Validated setup, pure-mode input, calculation, and the proved concentration bridge establish ordered modal onset, confinement, small higher modes, first-mode-energy return within one percent, and observed non-equipartition. The checked result retains equation (1) through <code>quadratic_modal_return_result_retains_equation_one_formula</code>.</p><span class="source-anchor"><code>quadratic_run_establishes_few_mode_exchange_and_modal_near_return</code> · <code>quadratic_modal_return_result_retains_equation_one_formula</code> · reprint pp. 979, 981–982 and Fig. 1</span></div>
+
+        <div class="logic-note"><h3>Near modal return is not exact full-state recurrence</h3><p><code>modal_near_return_does_not_establish_exact_full_state_recurrence</code> preserves both the one-percent tolerance and the restricted modal target. <code>named_quadratic_run_does_not_supply_equation_one_formula</code> separately blocks a name-only quadratic run from standing in for the lattice ODE and fixed endpoints. <code>approximately_thirty_thousand_reported_cycles_need_not_be_exact</code> preserves the original rounded cycle count rather than inventing an exact executed count.</p></div>
+      </section>
+
+      <section id="family">
+        <div class="section-head"><span class="section-number">04</span><h2>Quadratic, cubic, and broken-linear runs share finite-time nonmixing evidence</h2></div>
+        <p class="lead">The family calculation supplies few-mode exchange and small higher-mode energies for each selected run. Its Figure 9 output is separate and specific to the Figure 6 broken-linear run. A distinct <code>FiniteMixingInterpretationBridge</code> supplies the authors' mixing and rapid-thermalization assessment; it is not an additional computed energy quantity or a proof negating measure-theoretic mixing.</p>
+
+        <table><caption class="table-caption">Cross-case evidence</caption><thead><tr><th>Run</th><th>Force</th><th>Common finite-time outputs</th></tr></thead><tbody>
+          <tr><td>Quadratic pure-mode run</td><td>Quadratic</td><td>Computed concentration, exchange, high-mode bounds, and first-mode return</td></tr>
+          <tr><td>Cubic run</td><td>Cubic</td><td>Computed concentration, exchange, and high-mode bounds</td></tr>
+          <tr><td>Broken-linear run</td><td>Broken linear</td><td>Computed concentration and exchange; separately selected Figure 9 kinetic averages</td></tr>
+        </tbody></table>
+
+        <div class="equation" id="eq-figure-nine-kinetic-average">
+          A_k(nu)=(1/nu)*sum_(j=1..nu) p_k(j)^2/2; k in {1,3,5,7}.
+          <br>0&lt;nu&lt;=last cycle; |A_k(nu)-A_l(nu)|&gt;epsilon rejects agreement.
+          <br>Figure 6 reports effective N=16, not a derived active-mode cardinality; h&gt;0; h^2=1/64;
+          <br>unit-amplitude threshold 5/128; outer slope increment 1/4.
+          <br>These are kinetic averages, not instantaneous or total modal energies.
+          <br>The numeric test does not depend on the mixing assessment or quasi-state proposal.
+          <span class="condition"><code>FigureSixBrokenLinearRunParameters</code> · <code>FigureNineKineticAverageEvidenceAt</code> · <code>figure_nine_kinetic_average_test_is_independent_of_mixing_interpretation</code> · original Figures 6 and 9, pp. 984 and 986</span>
+          <span class="eqno">(4a)</span>
+        </div>
+
+        <div class="equation" id="eq-family">
+          for every run in the selected validated family:
+          not rapid thermalization observed
+          <br>
+          ⇒ false that every selected run rapidly equipartitions.
+          <span class="condition">finite-family logical rejection, not a universal theorem for all nonlinear chains</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Finite-family theorem</span><span class="status approximation">calculation plus separate assessment</span></div><p>The three validated experiments, physical comparison, and explicit mixing interpretation establish the qualified family evidence. The Figure 9 numeric result uses only the validated broken-linear case and its calculation.</p><span class="source-anchor"><code>quadratic_cubic_and_broken_linear_runs_share_finite_nonmixing_evidence</code> · <code>the_broken_linear_calculation_derives_the_figure_nine_kinetic_average_test</code> · reprint pp. 979–986</span></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Rapid-equipartition rejection</span><span class="status deduction">finite-family obstruction</span></div><p>The evidence contradicts the claim that rapid thermalization is observed in every selected run.</p><span class="source-anchor"><code>finite_run_family_evidence_refutes_universal_rapid_equipartition_claim</code></span></div>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">05</span><h2>The result is finite, numerical, and deliberately weaker than a recurrence or nonthermalization theorem</h2></div>
+        <p class="lead">The scope assessment states five negations. No exact continuous trajectory is established; no exact full-state recurrence is established; eventual equipartition is not excluded; ergodicity is not disproved; and universal rapid thermalization is not excluded for the system beyond the selected runs.</p>
+
+        <div class="equation" id="eq-scope">
+          validated finite nonmixing + selected-run rejection
+          <br>
+          ⇏ exact trajectory,
+          exact full-state recurrence,
+          no eventual equipartition,
+          nonergodicity,
+          or universal nonthermalization.
+          <span class="condition">the report’s exact and asymptotic boundary</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Qualified finite-time theorem</span><span class="status open">evidence + explicit open scope</span></div><p>The family evidence, selected-run rejection, and complete scope assessment establish the main paper conclusion.</p><span class="source-anchor"><code>finite_numerical_evidence_retains_exact_and_asymptotic_scope</code> · reprint pp. 979, 981, and 986</span></div>
+
+        <div class="equation" id="eq-finite-record-continuation">
+          Four-mode phase records coincide at every cycle n&lt;=L.
+          <br>Both have positive conserved modal energy 8.
+          <br>Initially K_1=8 and K_2=K_3=K_4=0; after L, one continuation has every K_k=2.
+          <br>For 0&lt;L&lt;=nu: A_1(nu)=2+6*L/nu; A_k(nu)=2-2*L/nu for k!=1.
+          <br>All continued kinetic averages tend to 2, despite the unequal finite record.
+          <span class="condition">Constructed modal-observation diagnostics, not solutions of the nonlinear FPU equations or a uniqueness counterexample for fixed dynamics.</span>
+          <span class="eqno">(5a)</span>
+        </div>
+
+        <div class="equation" id="eq-active-sector-control">
+          S={1,3}: E_1=E_3=2, while inactive E_2=0.
+          <br>Mean energy on S is 2 and the active-sector test passes.
+          <br>Adding mode 2 changes the mean to 4/3 and the test fails.
+          <br>The phase records have not changed; the tested sector has.
+          <span class="condition"><code>including_an_inactive_mode_changes_the_actual_equipartition_test</code> · no mixing or nonlinear-chain solution is asserted</span>
+          <span class="eqno">(5b)</span>
+        </div>
+
+        <p>The return counterexample is an actual harmonic flow: it obeys its differential equations and preserves energy while changing the phase-space state after a half period. A separate consumer defines a frequency-two oscillator with initial momentum three and a half-percent neighborhood. Its exact full-period return is transferred to the energy observable by the public paradigm API. Rescaling its energy by seven preserves that relative neighborhood and shared return result, but changes the initial value from 9/2 to 63/2, defeating an unchanged absolute bound of ten. Neither construction imports or claims the nonlinear FPU trajectory.</p>
+
+        <p>The p. 987 comparison first imports a theorem for a strictly positive finite matrix. It concerns directions of positive initial vectors, not convergence of their lengths. The eigenvector is unique after normalization. A two-by-two all-ones matrix supplies a concrete check: starting from (1,2), the raw vector after n+1 steps is 3*2<sup>n</sup>(1,1), while its normalized direction is always (1/2,1/2).</p>
+        <div class="equation" id="eq-perron-direction">
+          A_ij&gt;0, x_i&gt;0; d(v)=v/(sum_i v_i).
+          <br>d(A^n x) tends to v_*; A v_*=lambda v_*, lambda&gt;0, sum_i v_*i=1.
+          <br>Nonnegative nonzero eigenvectors have the same d(v), not necessarily the same v.
+          <br>A=[[1,1],[1,1]]: A^(n+1)(1,2)=3*2^n*(1,1); d=(1/2,1/2).
+          <span class="condition"><code>PositiveMatrixComparison.DirectionConclusionAt</code> · <code>normalized_direction_convergence_does_not_supply_a_finite_vector_limit</code> · imported comparison, not a nonlinear conclusion</span>
+          <span class="eqno">(5c)</span>
+        </div>
+        <p>The nonlinear proposal has a separate quadratic map. The chosen nearlinear regime is inhabited and forward invariant, excludes the zero vector, and carries a relative remainder bound below one and an actual failure of additivity. The general occupation-limit proposal is not restricted to that regime: it ranges over every initial vector whose entire orbit has a defined nonzero direction.</p>
+        <div class="equation" id="eq-quadratic-occupation">
+          Q_i(x)=sum_j L_ij x_j + sum_jk B_ijk x_j x_k.
+          <br>D_infinity={x : Q^n x!=0 for every n&gt;=0}.
+          <br>a_N(C,x)=(1/N) sum_{j=1}^N 1_C(Q^j x).
+          <br>On the declared nearlinear regime: ||B(x,x)||_1 &lt;= epsilon ||Lx||_1, 0&lt;=epsilon&lt;1.
+          <span class="condition"><code>QuasiState.occupationAverage</code> · <code>nonvanishingOrbitDomain</code> · cones exclude zero and are invariant under positive real scaling; the explicit norm bound is a modeling qualification, not a reported exact constant</span>
+          <span class="eqno">(5d)</span>
+        </div>
+        <div class="equation" id="eq-conewise-uniform-quantifiers">
+          Cone-wise: for every C, there is a finite V_C such that
+          <br>every x in D_infinity has a_N(C,x) tending to some value in V_C.
+          <br>Uniform: there is one finite class map c(x), unchanged by positive rescaling within D_infinity,
+          <br>such that for every x in D_infinity and every C, a_N(C,x) tends to v_{c(x)}(C).
+          <br>Uniform finite direction classes imply cone-wise finite limits; the converse fails.
+          <span class="condition"><code>UniformFiniteDirectionClassesOn</code> · <code>FiniteValuesForEachConeOn</code> · every class is inhabited; both source proposals remain conjectural</span>
+          <span class="eqno">(5e)</span>
+        </div>
+        <div class="equation" id="eq-quadratic-quantifier-control">
+          Q(x,y)=(17/16-x/16)(x,y).
+          <br>The regime 0&lt;x&lt;=1, 0&lt;=y&lt;=x is forward invariant; the relative remainder is bounded by 1/8.
+          <br>For every cone, every nonvanishing initial orbit has occupation limit 0 or 1.
+          <br>The unit segment (1,r), 0&lt;=r&lt;=1, gives infinitely many distinct cone-membership patterns.
+          <br>Thus no single finite direction partition works for every cone, despite unique deterministic evolution.
+          <span class="condition"><code>the_all_initial_direction_quantifiers_are_not_equivalent_even_for_weak_quadratic_dynamics</code> · a planar diagnostic, not an FPU return map; its linear part is not the strictly positive matrix of the separate analogy</span>
+          <span class="eqno">(5f)</span>
+        </div>
+        <div class="theorem-box"><div class="theorem-title"><span>Quasi-state conjecture</span><span class="status open">explicit nonlinear premise</span></div><p>The qualified finite evidence and the independent matrix comparison yield the uniform proposal only after the declared conjectural bridge is supplied. The cone-wise proposal then follows conditionally. The countermodel refutes an unqualified equivalence of the two quantifier orders, not the possibility of quasi-states for some appropriately restricted class of physical systems.</p><span class="source-anchor"><code>finite_nonmixing_evidence_supports_only_the_declared_quasi_state_conjecture</code> · <code>the_uniform_quasi_state_proposal_supplies_the_conewise_proposal</code> · reprint p. 987</span></div>
+
+        <p><code>finite_non_equipartition_is_compatible_with_later_equipartition</code> and <code>selected_run_evidence_does_not_establish_universal_nonthermalization</code> provide formal witnesses for the two most tempting overextensions.</p>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head"><span class="section-number">06</span><h2>Shared numerical and dynamics interfaces preserve the selected physical scope</h2></div>
+        <p class="lead">The primary Lean file realizes a generic validated-numerical-prediction model and a narrower validated-numerical-near-return model. Both retain the selected quadratic run, finite regime, protocol, checks, reliability bridge, and exact paper-selected data. In both models the selected observable is the one-percent first-mode-energy criterion, while the initial state remains input to evolution and comparison. Both established results are output-led: the near-return proposition directly contains positive-time evolution and neighborhood membership, while the broader prediction directly contains calculation, representation, and prediction at the selected reported state. Their implication-valued routes are reconstructed from those outputs. The established prediction then realizes scoped computational evidence without adding proof or long-time transfer.</p>
+
+        <table><caption class="table-caption">Shared semantic realizations</caption><thead><tr><th>Model</th><th>Established content</th></tr></thead><tbody>
+          <tr><td>Validated numerical prediction</td><td>Setup, numerical protocol, validation checks, reliability, and selected reported numerical result</td></tr>
+          <tr><td>Validated numerical near return</td><td>The same validation plus a positive-time evolved state satisfying the selected first-mode-energy neighborhood relation</td></tr>
+          <tr><td>Scoped computational evidence</td><td>The executed finite-chain run, selected output, relevant checks, and support claim, with no proof or cross-regime upgrade</td></tr>
+          <tr><td>Deterministic discrete dynamics</td><td>The actual polynomial iterates give one existing forward continuation at every integer time; uniqueness does not supply a finite classification of occupation limits.</td></tr>
+        </tbody></table>
+
+        <p>The independent quadratic client uses Q(x,y)=(3x/4,3y/4+x<sup>2</sup>/32) and imports only public framework and paradigm modules. The dynamics API supplies unique evolution and excludes branching. Its positive vertical vectors never vanish at a finite step and retain normalized direction (0,1), while the vectors themselves tend to zero. This is separate from both the growing positive-matrix example and the FPU nonlinear chain.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Grounded near-return theorem</span><span class="status deduction">semantic realization and transfer</span></div><p>The quadratic route establishes and grounds the selected near-return model; every shared near-return claim transfers to the validated theory and world.</p><span class="source-anchor"><code>quadratic_run_establishes_theory_model_grounded_near_return</code> · <code>grounded_quadratic_run_transfers_every_shared_near_return_claim</code></span></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Selected near-return setup</span><span class="status setup">pre-calculation boundary</span></div><p>The finite quadratic-chain setup fixes the exact selected shared model before protocol checks or return outputs are used, and is the only physical content required by grounding.</p><span class="source-anchor"><code>finite_quadratic_chain_realizes_selected_near_return_setup</code></span></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Direct selected near return</span><span class="status deduction">nonvacuous shared result</span></div><p>The reported quadratic return state simultaneously carries setup, executed protocol, passing checks, criterion-indexed reliability, selected evolution, and one-percent first-mode-energy return at one model.</p><span class="source-anchor"><code>quadratic_run_exhibits_nonvacuous_shared_validated_near_return</code> · reprint pp. 981 and 986</span></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Modal-energy source explanation</span><span class="status paper-derivation">finite differences + validation + modal return</span></div><p>The ordinary structural theorem explains the distinct positive-time first-mode-energy near return from the complete validated route. The source-sensitive theorem additionally retains the report's finite chain, particle-coordinate finite differences, Fourier modal-energy analysis, total-energy and linear-control checks, pure first-mode setup, and one-percent return calculation. It consumes neither the established endpoint nor the ordinary explanation.</p><span class="source-anchor"><code>fpuValidatedNearReturnDerivationObtains</code> · <code>quadratic_run_realizes_structural_validated_numerical_near_return_explanation</code> · <code>finite_difference_modal_energy_inputs_realize_source_structural_validated_near_return_explanation</code> · reprint pp. 981 and 986</span></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Selected return criterion</span><span class="status deduction">source-specific projection</span></div><p>The established shared result exposes the one-percent neighborhood of first-mode energy as its selected criterion; it does not substitute whole-profile nearness.</p><span class="source-anchor"><code>quadratic_run_establishes_first_mode_energy_return_criterion</code> · reprint p. 981</span></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Prediction observable retention</span><span class="status deduction">typed refinement</span></div><p>The broader validated-prediction model retains that same first-mode-energy criterion as its observable rather than relabeling the initial modal state.</p><span class="source-anchor"><code>validated_numerical_prediction_selects_first_mode_energy_criterion</code></span></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Direct selected numerical prediction</span><span class="status deduction">nonvacuous shared result</span></div><p>The same selected quadratic result satisfies the broader direct prediction proposition with protocol, checks, reliability, evolution, representation, and prediction held together at one model.</p><span class="source-anchor"><code>quadratic_run_exhibits_nonvacuous_shared_validated_numerical_prediction</code></span></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Lower prediction source explanation</span><span class="status paper-derivation">finite-difference modal-energy provenance retained</span></div><p>The raw quadratic near-return inputs first realize the lower validated-prediction route, before any established prediction is packaged. The source-sensitive theorem then reuses the typed FPU finite-difference/modal-energy derivation to explain the same selected reported state at the lower level. It consumes neither an established near-return or prediction endpoint nor the ordinary near-return explanation.</p><span class="source-anchor"><code>quadratic_run_makes_shared_validated_numerical_prediction_route_applicable</code> · <code>fpu_validated_numerical_prediction_source_derivation_makes_shared_route_applicable</code> · <code>finite_difference_modal_energy_inputs_realize_source_structural_validated_numerical_prediction_explanation</code> · reprint pp. 981 and 986</span></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Grounded numerical-prediction theorem</span><span class="status deduction">semantic realization and transfer</span></div><p>The validated quadratic result establishes and grounds the broader numerical model; every shared numerical claim transfers to theory and world.</p><span class="source-anchor"><code>quadratic_run_establishes_theory_model_grounded_numerical_prediction</code> · <code>grounded_quadratic_run_transfers_every_shared_validated_numerical_claim</code></span></div>
+        <div class="theorem-box"><div class="theorem-title"><span>Scoped computational-evidence theorem</span><span class="status approximation">finite checked support</span></div><p>The same selected quadratic result realizes model-scoped computational support while retaining its numerical and finite-regime status.</p><span class="source-anchor"><code>quadratic_run_realizes_scoped_computational_evidence</code> · reprint pp. 981–986</span></div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-chain" data-concept-definition><h3>Weakly nonlinear finite chain</h3><p>A fixed-end nearest-neighbor chain of at most 64 particles whose actual nonlinear bond force satisfies a declared relative bound below one over the initial stretch scale.</p><span class="source-anchor"><code>FiniteNonlinearChainSetup</code> · <code>WeakNonlinearityAtMaximum</code></span></article>
+          <article class="concept-entry" id="concept-validation" data-concept-definition><h3>Numerical validation</h3><p>Finite-difference/Fourier protocol, force-derived component evaluation, a sampled Hamiltonian drift bound, available linear controls, and an explicit reliability judgment.</p><span class="source-anchor"><code>ValidatedNumericalExperiment</code></span></article>
+          <article class="concept-entry" id="concept-modal-formula" data-concept-definition><h3>Printed Fourier and energy formulas</h3><p>The equation-(4) sine transform, original equations (5a)/(5b), the reprint repeated label (5a), their half-angle modal factor, and the separately omitted nonlinear potential correction.</p><span class="source-anchor"><code>SelectedModalEnergyFormulaAt</code> · <code>OmittedNonlinearPotentialAccountingAt</code></span></article>
+          <article class="concept-entry" id="concept-figure-one" data-concept-definition><h3>Figure 1 run parameters</h3><p>The independently selected 32-particle quadratic run with coefficient 1/4, squared timestep 1/8, approximately 30,000 cycles, five displayed modes, and higher-mode bound 20.</p><span class="source-anchor"><code>FigureOneQuadraticRunParameters</code></span></article>
+          <article class="concept-entry" id="concept-transfer" data-concept-definition><h3>Sequential modal transfer</h3><p>Observed onset of mode two before mode three, with a declared energy threshold. It is not a claim identifying pairwise microscopic transfer channels.</p><span class="source-anchor"><code>QuadraticRunCalculation</code></span></article>
+          <article class="concept-entry" id="concept-near-return" data-concept-definition><h3>One-percent first-mode return</h3><p>The energy of the initially excited first Fourier mode returns within one percent after positive evolution time. This does not assign the same tolerance to every modal component.</p><span class="source-anchor"><code>QuadraticModalReturnResult</code></span></article>
+          <article class="concept-entry" id="concept-nonmixing" data-concept-definition><h3>Finite-run nonmixing</h3><p>Actual few-mode exchange across the selected family, a separate mixing assessment, and Figure 9 kinetic-average disagreement only for its selected broken-linear case.</p><span class="source-anchor"><code>FiniteRunFamilyEvidence</code></span></article>
+          <article class="concept-entry" id="concept-equipartition" data-concept-definition><h3>Selected-run equipartition rejection</h3><p>Rejection only of rapid equipartition on every one of the three selected runs.</p><span class="source-anchor"><code>UniversalRapidEquipartitionOnSelectedRuns</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Exact and asymptotic scope</h3><p>Explicit nonclaims about exact trajectory, exact recurrence, eventual equipartition, ergodicity, and universal thermalization.</p><span class="source-anchor"><code>ScopeAssessment</code></span></article>
+          <article class="concept-entry" id="concept-quasi" data-concept-definition><h3>Quasi-state conjecture</h3><p>Actual quadratic iterates define cone-occupation averages. One finite partition for all cones is stronger than finitely many limiting values for each cone. The all-initial-direction proposal retains an explicit conjectural bridge.</p><span class="source-anchor"><code>QuasiStateConjecture</code> · <code>ConewiseQuasiStateConjecture</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Validated numerical models</h3><p>The reusable validation and near-return semantics grounded in the selected numerical theory and world, including a direct proposition that all route ingredients hold at the same selected model.</p><span class="source-anchor"><code>validatedNumericalNearReturnModel</code> · <code>quadratic_run_exhibits_nonvacuous_shared_validated_near_return</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Route inventory, non-implications, and formal provenance</h2></div>
+        <p>The source map declares six routes, twenty-seven semantic claims, and twenty-seven sourced steps. Coverage interprets every atom and certifies every route under its exact dependencies; thirty-seven independently inhabited fidelity boundaries distinguish actual physical claims.</p>
+        <table><caption class="table-caption">Complete route inventory</caption><thead><tr><th>Route</th><th>Direct dependencies</th><th>Outputs</th><th>Profile</th></tr></thead><tbody>
+          <tr><td>Finite weakly nonlinear numerical experiment</td><td>None</td><td>Family setup, validated family, and force-derived energy checks</td><td><span class="status approximation">controlled numerical validation</span></td></tr>
+          <tr><td>Modal transfer and near return</td><td>Validation</td><td>Figure 1 parameters, equation-(4)/(5a)/(5b) formulas, numeric and positively calibrated first-mode inequalities, quadratic modal-return result, and equation (1)</td><td><span class="status approximation">Fourier and trajectory inputs; checked tail and calibration deductions</span></td></tr>
+          <tr><td>Cross-case finite-time evidence</td><td>Validation</td><td>Family evidence, separate Figure 9 kinetic-average test, and selected-run rapid-equipartition rejection</td><td><span class="status approximation">calculation; distinct mixing assessment</span></td></tr>
+          <tr><td>Numerical and asymptotic limitation</td><td>Family nonmixing</td><td>Qualified finite-time conclusion</td><td><span class="status open">open scope</span></td></tr>
+          <tr><td>Positive linear comparison</td><td>None</td><td>Normalized attracting eigenray</td><td><span class="status deduction">explicit imported mathematics</span></td></tr>
+          <tr><td>Conjectural quasi-state interpretation</td><td>Scope and independent matrix comparison</td><td>Uniform finite direction classes and their cone-wise finite-limit consequence</td><td><span class="status open">conjecture + interpretation</span></td></tr>
+        </tbody></table>
+
+        <details><summary>Validation · <code>finite_chain_and_validation_route_is_semantically_realized</code></summary><div>Certifies all three setups, protocols, validation calculations, and reliability bridges. <code>the_validated_run_family_retains_force_derived_energy_checks</code> retains the component error inputs and physical Hamiltonian drift bounds on their actual sampled grids.</div></details>
+        <details><summary>Quadratic near return · <code>quadratic_near_return_route_is_semantically_realized</code></summary><div>Certifies Figure 1's actual parameters, the printed sine transform and both energy formulas with their omitted nonlinear correction, the numeric first-mode inequality independent of the equipartition bridge, the detailed modal history, observed non-equipartition, and the retained p. 979 equation (1).</div></details>
+        <details><summary>Family nonmixing · <code>finite_family_nonmixing_route_is_semantically_realized</code></summary><div>Certifies actual concentration and exchange on the selected runs, the separately supplied mixing assessment, and the finite-family rapid-sharing rejection. The Figure 9 result uses only the validated broken-linear case and raw calculation, without the interpretation.</div></details>
+        <details><summary>Scope · <code>scope_route_is_semantically_realized</code></summary><div>Certifies the evidence together with every exact and asymptotic nonclaim.</div></details>
+        <details><summary>Positive linear comparison · <code>positive_linear_comparison_route_is_semantically_realized</code></summary><div>Applies the imported normalized-direction input to a strictly positive matrix, with no numerical predecessor.</div></details>
+        <details><summary>Quasi-state proposal · <code>quasi_state_proposal_route_is_semantically_realized</code></summary><div>Certifies only the declared conjectural interpretation.</div></details>
+
+        <h3>Thirty-seven formal non-implications</h3>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Named quadratic run</td><td>Printed lattice ODE and fixed endpoints</td><td><code>named_quadratic_run_does_not_supply_equation_one_formula</code></td></tr>
+          <tr><td>Finite selected chain</td><td>Printed discrete sine transform</td><td><code>finite_chain_setup_does_not_supply_printed_fourier_projection</code></td></tr>
+          <tr><td>Correct sine projection</td><td>Printed modal-energy law</td><td><code>printed_sine_projection_does_not_supply_printed_modal_energy</code></td></tr>
+          <tr><td>Reported modal sum and controlled total energy</td><td>Equality of approximate modal sum and exact total</td><td><code>omitted_nonlinear_potential_separates_modal_sum_from_exact_total_energy</code></td></tr>
+          <tr><td>Accurate linear control</td><td>Conserved total energy</td><td><code>accurate_linear_control_does_not_imply_total_energy_conservation</code></td></tr>
+          <tr><td>Conserved total energy</td><td>Accurate linear control</td><td><code>total_energy_conservation_does_not_imply_accurate_linear_control</code></td></tr>
+          <tr><td>Finite particle count at most 64</td><td>Figure 1's selected 32 particles</td><td><code>finite_source_chain_does_not_fix_figure_one_particle_count</code></td></tr>
+          <tr><td>Quadratic coefficient 1/4</td><td>Figure 1's squared timestep 1/8</td><td><code>figure_one_quadratic_coefficient_does_not_fix_integration_timestep</code></td></tr>
+          <tr><td>Reported approximately 30,000 cycles</td><td>Exactly 30,000 executed cycles</td><td><code>approximately_thirty_thousand_reported_cycles_need_not_be_exact</code></td></tr>
+          <tr><td>Positive step whose square is 1/8</td><td>Step itself equal to 1/8</td><td><code>the_caption_does_not_give_the_unsquared_time_step</code></td></tr>
+          <tr><td>Squared-step equation alone</td><td>Forward clock without a sign condition</td><td><code>the_squared_caption_alone_also_allows_a_backward_clock</code></td></tr>
+          <tr><td>Rounded report and actual positive step</td><td>Exact elapsed duration from the report</td><td><code>the_reported_cycle_count_and_actual_step_do_not_fix_exact_elapsed_time</code></td></tr>
+          <tr><td>No equipartition over the finite run</td><td>No equipartition at later times</td><td><code>finite_non_equipartition_is_compatible_with_later_equipartition</code></td></tr>
+          <tr><td>One-percent modal near return</td><td>Exact full-state recurrence</td><td><code>modal_near_return_does_not_establish_exact_full_state_recurrence</code></td></tr>
+          <tr><td>Failure of rapid equipartition on selected runs</td><td>Universal nonthermalization of the system</td><td><code>selected_run_evidence_does_not_establish_universal_nonthermalization</code></td></tr>
+          <tr><td>Identical finite phase record and unequal kinetic averages</td><td>Unequal infinite-time kinetic averages</td><td><code>finite_non_equipartition_is_compatible_with_later_equipartition</code></td></tr>
+          <tr><td>Each higher-mode energy below the reported bound</td><td>Strict low-mode concentration</td><td><code>individual_high_mode_bounds_do_not_supply_low_mode_concentration</code></td></tr>
+          <tr><td>Equal instantaneous total modal energies</td><td>Equal finite kinetic averages</td><td><code>equal_instantaneous_modal_energies_do_not_supply_equal_kinetic_averages</code></td></tr>
+          <tr><td>Actual passing linear controls in some cases</td><td>A linear control for every run</td><td><code>some_actual_linear_controls_do_not_supply_a_control_for_every_run</code></td></tr>
+          <tr><td>Uniformly weak quadratic bond force</td><td>An exact nonlinear-to-linear ratio of one tenth</td><td><code>a_genuinely_weak_quadratic_force_does_not_have_an_exact_one_tenth_ratio</code></td></tr>
+          <tr><td>Equipartition on the selected active sector</td><td>Equipartition after adding inactive modes</td><td><code>including_an_inactive_mode_changes_the_actual_equipartition_test</code></td></tr>
+          <tr><td>Nonzero terminal coordinate invisible to the literal sine sum</td><td>An inverse on all listed free coordinates</td><td><code>the_literal_transform_does_not_invert_all_listed_coordinates</code></td></tr>
+          <tr><td>Fundamental sine profile fixed at sites 0,N</td><td>The same profile fixed at N+1</td><td><code>the_fundamental_profile_distinguishes_two_endpoint_conventions</code></td></tr>
+          <tr><td>Computed raw modal sum of a nonzero fixed-end phase</td><td>Equality with its physical Hamiltonian without normalization</td><td><code>the_raw_modal_sum_needs_its_four_span_normalization</code></td></tr>
+          <tr><td>Sum of the printed per-particle energy expressions</td><td>The once-counted spring Hamiltonian</td><td><code>the_printed_particle_sum_is_not_the_fixed_end_hamiltonian</code></td></tr>
+          <tr><td>A bound in calibrated physical-energy units</td><td>The same numeric bound on the raw modal sum</td><td><code>a_common_energy_calibration_does_not_preserve_an_unconverted_absolute_bound</code></td></tr>
+          <tr><td>Many computational cycles with a positive step</td><td>Many characteristic linear periods</td><td><code>many_computational_cycles_do_not_supply_many_linear_periods</code></td></tr>
+          <tr><td>A unique normalized positive eigenray</td><td>Equality of unnormalized eigenvectors</td><td><code>positive_eigenvectors_are_unique_only_after_normalization</code></td></tr>
+          <tr><td>Convergent normalized directions of positive-matrix iterates</td><td>A finite raw-vector limit</td><td><code>normalized_direction_convergence_does_not_supply_a_finite_vector_limit</code></td></tr>
+          <tr><td>Positive-matrix analogy, deterministic weak quadratic dynamics, and finite cone-wise limit values</td><td>One finite partition of all initial directions valid for every cone</td><td><code>the_all_initial_direction_quantifiers_are_not_equivalent_even_for_weak_quadratic_dynamics</code></td></tr>
+          <tr><td>Constant approximate energy readout with controlled evaluation errors</td><td>Constant force-derived Hamiltonian</td><td><code>constant_approximate_energy_has_a_nonzero_actual_drift</code></td></tr>
+          <tr><td>Identical linear modal energies for fixed-end phases</td><td>Identical nonlinear Hamiltonian</td><td><code>identical_linear_modal_energies_need_not_determine_the_nonlinear_hamiltonian</code></td></tr>
+          <tr><td>Actual constant energy of a differentiable static curve</td><td>Newton's equation on that curve</td><td><code>a_static_fixed_end_curve_conserves_energy_but_fails_newtons_equation</code></td></tr>
+          <tr><td>Cancellation of actual nonlinear bond potentials</td><td>Weak nonlinear bond forces</td><td><code>zero_net_nonlinear_energy_does_not_bound_the_actual_bond_forces</code></td></tr>
+          <tr><td>Accurate energy readouts and a checked finite drift bound</td><td>The same drift bound at an unrecorded cycle</td><td><code>a_finite_energy_check_does_not_control_an_unrecorded_cycle</code></td></tr>
+          <tr><td>Initially weak forces and checked finite energy</td><td>Weak forces at later unrecorded cycles</td><td><code>initial_weak_forces_and_checked_energy_do_not_control_later_forces</code></td></tr>
+          <tr><td>Positive energy readout with an unresolved evaluation error and totalized zero fraction</td><td>Positive physical reference energy and defined relative precision</td><td><code>positive_reported_energy_does_not_supply_a_physical_relative_normalization</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source-map structure. Dedicated guards fix the exact predecessor graph, keep local inputs and calculation/interpretation contracts independent, require result steps to apply selected inputs and contracts, and require dependent routes to consume certified predecessor outputs. <code>route_semantic_realization_is_exhaustive</code> covers all six routes. Status audits retain controlled-approximation, imported-result, open-scope, and conjecture ancestry.</p></div>
+        <h3>Lean-encoded bibliographic record</h3><p>E. Fermi, J. Pasta, and S. Ulam, <em>Studies of Non Linear Problems</em>, Los Alamos report LA-1940 (May 1955), original typescript archived as OSTI 4376203 and collected-papers reprint pp. 979–988. The source map distinguishes original-report and reprint page locators.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (206)</h3>
+            <p class="identifier-run"><code>the_terminal_site_is_invisible_to_every_printed_mode</code><span aria-hidden="true"> · </span><code>the_terminal_printed_mode_vanishes_for_every_profile</code><span aria-hidden="true"> · </span><code>the_literal_transform_does_not_invert_all_listed_coordinates</code><span aria-hidden="true"> · </span><code>the_fundamental_profile_distinguishes_two_endpoint_conventions</code><span aria-hidden="true"> · </span><code>the_two_parseval_calculations_fix_the_physical_energy_conversion</code><span aria-hidden="true"> · </span><code>the_central_profile_has_actual_sine_coefficients</code><span aria-hidden="true"> · </span><code>the_two_impulses_have_fixed_endpoints_and_actual_hamiltonians</code><span aria-hidden="true"> · </span><code>the_raw_modal_sum_needs_its_four_span_normalization</code><span aria-hidden="true"> · </span><code>the_printed_particle_sum_is_not_the_fixed_end_hamiltonian</code><span aria-hidden="true"> · </span><code>the_combined_impulse_realizes_both_parseval_calculations</code><span aria-hidden="true"> · </span><code>the_actual_fixed_end_example_uses_the_derived_calibration</code><span aria-hidden="true"> · </span><code>a_common_energy_calibration_does_not_preserve_an_unconverted_absolute_bound</code><span aria-hidden="true"> · </span><code>positive_common_calibration_preserves_relative_energy_return</code><span aria-hidden="true"> · </span><code>the_squared_hinge_has_its_actual_derivative</code><span aria-hidden="true"> · </span><code>the_broken_linear_force_has_the_source_offsets</code><span aria-hidden="true"> · </span><code>the_three_bond_potentials_differentiate_to_the_same_bond_forces</code><span aria-hidden="true"> · </span><code>the_potential_zero_is_fixed_at_the_unstretched_bond</code><span aria-hidden="true"> · </span><code>moving_one_site_differentiates_its_two_actual_bond_potentials</code><span aria-hidden="true"> · </span><code>the_actual_hamiltonian_retains_the_nonlinear_potential</code><span aria-hidden="true"> · </span><code>modal_parseval_and_the_same_potential_give_the_full_energy</code><span aria-hidden="true"> · </span><code>interior_power_cancels_bond_power</code><span aria-hidden="true"> · </span><code>newton_equations_give_actual_energy_balance</code><span aria-hidden="true"> · </span><code>fixed_end_newton_motion_has_zero_energy_derivative</code><span aria-hidden="true"> · </span><code>fixed_end_newton_motion_conserves_actual_hamiltonian</code><span aria-hidden="true"> · </span><code>the_two_count_conventions_do_not_define_the_same_grid</code><span aria-hidden="true"> · </span><code>controlling_both_computed_energy_components_controls_the_total_readout</code><span aria-hidden="true"> · </span><code>a_reported_nonlinear_fraction_retains_its_component_evaluation_error</code><span aria-hidden="true"> · </span><code>a_reported_check_and_evaluation_control_bound_the_actual_hamiltonian_drift</code><span aria-hidden="true"> · </span><code>a_resolved_positive_reference_report_gives_positive_physical_energy</code><span aria-hidden="true"> · </span><code>the_actual_fractional_drift_needs_the_reference_energy_and_both_evaluation_errors</code><span aria-hidden="true"> · </span><code>the_opposite_phases_have_actual_nonlinear_energies</code><span aria-hidden="true"> · </span><code>the_two_recorded_hamiltonians_are_computed_from_the_actual_samples</code><span aria-hidden="true"> · </span><code>constant_approximate_energy_has_a_nonzero_actual_drift</code><span aria-hidden="true"> · </span><code>the_constant_report_really_has_controlled_linear_and_nonlinear_components</code><span aria-hidden="true"> · </span><code>reversing_the_phase_preserves_every_linear_modal_energy</code><span aria-hidden="true"> · </span><code>identical_linear_modal_energies_need_not_determine_the_nonlinear_hamiltonian</code><span aria-hidden="true"> · </span><code>one_site_phases_have_fixed_ends_and_computed_energy</code><span aria-hidden="true"> · </span><code>a_static_fixed_end_curve_conserves_energy_but_fails_newtons_equation</code><span aria-hidden="true"> · </span><code>zero_net_nonlinear_energy_does_not_bound_the_actual_bond_forces</code><span aria-hidden="true"> · </span><code>the_initial_phase_has_an_actual_weak_bond_force</code><span aria-hidden="true"> · </span><code>the_checked_prefix_phase_is_the_actual_selected_phase</code><span aria-hidden="true"> · </span><code>the_checked_prefix_has_exact_readout_and_bounded_sampled_energy</code><span aria-hidden="true"> · </span><code>a_finite_energy_check_does_not_control_an_unrecorded_cycle</code><span aria-hidden="true"> · </span><code>initial_weak_forces_and_checked_energy_do_not_control_later_forces</code><span aria-hidden="true"> · </span><code>the_unresolved_reference_has_computed_zero_hamiltonian</code><span aria-hidden="true"> · </span><code>positive_reported_energy_does_not_supply_a_physical_relative_normalization</code><span aria-hidden="true"> · </span><code>a_calibrated_source_formula_preserves_the_numeric_first_mode_return</code><span aria-hidden="true"> · </span><code>the_source_formula_retains_both_coordinate_and_velocity_projections</code><span aria-hidden="true"> · </span><code>the_printed_positive_step_is_realized</code><span aria-hidden="true"> · </span><code>the_figure_one_step_is_the_positive_square_root</code><span aria-hidden="true"> · </span><code>the_caption_does_not_give_the_unsquared_time_step</code><span aria-hidden="true"> · </span><code>cycle_time_increases_by_the_actual_step</code><span aria-hidden="true"> · </span><code>a_positive_cycle_count_does_not_turn_the_step_square_into_elapsed_time</code><span aria-hidden="true"> · </span><code>a_positive_step_makes_the_computational_clock_strictly_increasing</code><span aria-hidden="true"> · </span><code>the_squared_caption_alone_also_allows_a_backward_clock</code><span aria-hidden="true"> · </span><code>interpreting_the_squared_caption_as_the_step_is_rejected</code><span aria-hidden="true"> · </span><code>a_reported_rounded_count_does_not_fix_the_actual_elapsed_time</code><span aria-hidden="true"> · </span><code>actual_kinetic_and_modal_energies_are_nonnegative</code><span aria-hidden="true"> · </span><code>a_nonempty_kinetic_average_is_an_actual_finite_sum</code><span aria-hidden="true"> · </span><code>the_next_cycle_updates_the_actual_kinetic_average</code><span aria-hidden="true"> · </span><code>a_measured_kinetic_average_gap_rejects_agreement</code><span aria-hidden="true"> · </span><code>actual_low_mode_concentration_excludes_modal_equipartition</code><span aria-hidden="true"> · </span><code>identical_phase_records_give_identical_recorded_mode_energies</code><span aria-hidden="true"> · </span><code>identical_phase_prefixes_give_identical_finite_kinetic_averages</code><span aria-hidden="true"> · </span><code>recorded_concentration_excludes_recorded_modal_equipartition</code><span aria-hidden="true"> · </span><code>the_reference_displacement_has_the_actual_linear_mode_derivatives</code><span aria-hidden="true"> · </span><code>the_reference_period_is_a_period_of_the_actual_linear_oscillator</code><span aria-hidden="true"> · </span><code>a_long_observation_has_the_actual_elapsed_time_bound</code><span aria-hidden="true"> · </span><code>a_consistent_clock_unit_change_preserves_the_number_of_periods</code><span aria-hidden="true"> · </span><code>many_computational_cycles_do_not_supply_many_linear_periods</code><span aria-hidden="true"> · </span><code>the_imported_positive_matrix_result_supplies_a_normalized_attracting_eigenray</code><span aria-hidden="true"> · </span><code>the_matrix_has_strictly_positive_entries</code><span aria-hidden="true"> · </span><code>the_positive_matrix_has_computed_iterates</code><span aria-hidden="true"> · </span><code>the_positive_matrix_has_computed_normalized_directions</code><span aria-hidden="true"> · </span><code>the_positive_matrix_directions_actually_converge</code><span aria-hidden="true"> · </span><code>the_positive_matrix_has_only_one_normalized_nonnegative_eigenvector</code><span aria-hidden="true"> · </span><code>the_positive_matrix_comparison_is_fully_inhabited</code><span aria-hidden="true"> · </span><code>positive_eigenvectors_are_unique_only_after_normalization</code><span aria-hidden="true"> · </span><code>normalized_direction_convergence_does_not_supply_a_finite_vector_limit</code><span aria-hidden="true"> · </span><code>the_actual_quadratic_iterates_have_total_deterministic_evolution</code><span aria-hidden="true"> · </span><code>the_public_dynamics_interface_gives_unique_quadratic_evolution</code><span aria-hidden="true"> · </span><code>uniform_finite_direction_classes_supply_conewise_finite_limits</code><span aria-hidden="true"> · </span><code>the_actual_iterates_remain_in_the_declared_nonzero_domain</code><span aria-hidden="true"> · </span><code>direction_preserving_iterates_keep_actual_cone_membership</code><span aria-hidden="true"> · </span><code>direction_preserving_orbits_have_computed_occupation_fractions</code><span aria-hidden="true"> · </span><code>direction_preserving_orbits_have_actual_zero_or_one_limits</code><span aria-hidden="true"> · </span><code>direction_preserving_dynamics_supply_conewise_finite_limits</code><span aria-hidden="true"> · </span><code>the_radial_quadratic_map_has_computed_coordinate_action</code><span aria-hidden="true"> · </span><code>the_radial_quadratic_map_preserves_an_inhabited_nonzero_domain</code><span aria-hidden="true"> · </span><code>the_radial_quadratic_remainder_is_uniformly_small</code><span aria-hidden="true"> · </span><code>the_radial_quadratic_map_is_genuinely_nonlinear_on_its_domain</code><span aria-hidden="true"> · </span><code>the_radial_quadratic_dynamics_realizes_the_actual_nearlinear_setup</code><span aria-hidden="true"> · </span><code>the_radial_quadratic_dynamics_preserves_directions</code><span aria-hidden="true"> · </span><code>the_radial_quadratic_dynamics_has_only_zero_or_one_cone_limits</code><span aria-hidden="true"> · </span><code>slope_regions_are_actual_direction_cones</code><span aria-hidden="true"> · </span><code>the_unit_segment_has_actual_admissible_direction_representatives</code><span aria-hidden="true"> · </span><code>a_domain_containing_the_unit_segment_has_no_uniform_finite_direction_partition</code><span aria-hidden="true"> · </span><code>the_radial_quadratic_dynamics_has_no_uniform_finite_direction_partition</code><span aria-hidden="true"> · </span><code>conewise_finite_limits_do_not_supply_one_finite_partition_for_all_cones</code><span aria-hidden="true"> · </span><code>the_radial_quadratic_image_has_a_bounded_first_coordinate</code><span aria-hidden="true"> · </span><code>every_radial_quadratic_orbit_keeps_its_direction_after_the_first_step</code><span aria-hidden="true"> · </span><code>all_radial_quadratic_occupation_fractions_are_computed_after_the_first_step</code><span aria-hidden="true"> · </span><code>the_radial_quadratic_conewise_limits_exist_for_all_nonvanishing_initial_orbits</code><span aria-hidden="true"> · </span><code>the_radial_quadratic_dynamics_has_no_finite_partition_of_all_initial_directions</code><span aria-hidden="true"> · </span><code>the_all_initial_direction_quantifiers_are_not_equivalent_even_for_weak_quadratic_dynamics</code><span aria-hidden="true"> · </span><code>infinitely_many_direction_classes_do_not_require_indeterministic_evolution</code><span aria-hidden="true"> · </span><code>the_energy_primitive_differentiates_to_the_selected_run_force</code><span aria-hidden="true"> · </span><code>equation_one_acceleration_is_the_negative_local_potential_gradient</code><span aria-hidden="true"> · </span><code>equation_one_realizes_actual_newton_motion</code><span aria-hidden="true"> · </span><code>equation_one_conserves_the_actual_nonlinear_hamiltonian</code><span aria-hidden="true"> · </span><code>the_selected_run_spans_its_declared_linear_period_threshold</code><span aria-hidden="true"> · </span><code>the_numerical_protocol_retains_recorded_phase_energy_and_clock</code><span aria-hidden="true"> · </span><code>the_numerical_protocol_controls_the_actual_hamiltonian_evaluation</code><span aria-hidden="true"> · </span><code>the_protocol_and_reported_constancy_bound_actual_hamiltonian_drift</code><span aria-hidden="true"> · </span><code>the_validated_check_retains_both_endpoint_component_errors</code><span aria-hidden="true"> · </span><code>the_reported_nonlinear_fraction_needs_its_actual_component_error</code><span aria-hidden="true"> · </span><code>validated_near_return_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>finite_quadratic_chain_realizes_selected_near_return_setup</code><span aria-hidden="true"> · </span><code>validated_numerical_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>validated_numerical_prediction_selects_first_mode_energy_criterion</code><span aria-hidden="true"> · </span><code>setup_validation_and_bridge_establish_reliable_numerical_experiment</code><span aria-hidden="true"> · </span><code>the_validated_run_family_retains_force_derived_energy_checks</code><span aria-hidden="true"> · </span><code>three_protocols_and_validation_bridges_establish_validated_run_family</code><span aria-hidden="true"> · </span><code>run_family_validation_premises_establish_validated_family</code><span aria-hidden="true"> · </span><code>figure_one_parameters_fix_the_actual_step_and_clock</code><span aria-hidden="true"> · </span><code>quadratic_setup_and_modal_calculation_retain_printed_fourier_energy_formulas</code><span aria-hidden="true"> · </span><code>validated_quadratic_run_proves_numeric_one_percent_energy_return</code><span aria-hidden="true"> · </span><code>validated_quadratic_run_proves_calibrated_one_percent_energy_return</code><span aria-hidden="true"> · </span><code>actual_modal_histories_supply_the_equipartition_bridge</code><span aria-hidden="true"> · </span><code>quadratic_run_establishes_few_mode_exchange_and_modal_near_return</code><span aria-hidden="true"> · </span><code>quadratic_modal_return_result_retains_equation_one_formula</code><span aria-hidden="true"> · </span><code>the_quadratic_result_retains_an_actual_finite_cycle_energy_return</code><span aria-hidden="true"> · </span><code>near_modal_return_realizes_shared_near_recurrence</code><span aria-hidden="true"> · </span><code>quadratic_run_makes_shared_near_return_route_applicable</code><span aria-hidden="true"> · </span><code>quadratic_run_makes_shared_validated_numerical_prediction_route_applicable</code><span aria-hidden="true"> · </span><code>quadratic_run_realizes_structural_validated_numerical_near_return_explanation</code><span aria-hidden="true"> · </span><code>finite_difference_modal_energy_inputs_realize_source_structural_validated_near_return_explanation</code><span aria-hidden="true"> · </span><code>fpu_validated_numerical_prediction_source_derivation_makes_shared_route_applicable</code><span aria-hidden="true"> · </span><code>finite_difference_modal_energy_inputs_realize_source_structural_validated_numerical_prediction_explanation</code><span aria-hidden="true"> · </span><code>quadratic_run_establishes_shared_validated_near_return</code><span aria-hidden="true"> · </span><code>quadratic_run_establishes_first_mode_energy_return_criterion</code><span aria-hidden="true"> · </span><code>quadratic_run_realizes_selected_near_return_result</code><span aria-hidden="true"> · </span><code>quadratic_run_exhibits_nonvacuous_shared_validated_near_return</code><span aria-hidden="true"> · </span><code>quadratic_run_realizes_every_shared_near_return_claim</code><span aria-hidden="true"> · </span><code>fpu_near_return_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>quadratic_run_establishes_theory_model_grounded_near_return</code><span aria-hidden="true"> · </span><code>grounded_quadratic_run_transfers_every_shared_near_return_claim</code><span aria-hidden="true"> · </span><code>quadratic_run_realizes_validated_numerical_near_return</code><span aria-hidden="true"> · </span><code>quadratic_run_realizes_validated_numerical_prediction</code><span aria-hidden="true"> · </span><code>quadratic_run_realizes_selected_validated_numerical_result</code><span aria-hidden="true"> · </span><code>quadratic_run_exhibits_nonvacuous_shared_validated_numerical_prediction</code><span aria-hidden="true"> · </span><code>quadratic_run_realizes_scoped_computational_evidence</code><span aria-hidden="true"> · </span><code>quadratic_run_realizes_every_shared_validated_numerical_claim</code><span aria-hidden="true"> · </span><code>fpu_numerical_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>quadratic_run_establishes_theory_model_grounded_numerical_prediction</code><span aria-hidden="true"> · </span><code>grounded_quadratic_run_transfers_every_shared_validated_numerical_claim</code><span aria-hidden="true"> · </span><code>quadratic_cubic_and_broken_linear_runs_share_finite_nonmixing_evidence</code><span aria-hidden="true"> · </span><code>the_broken_linear_calculation_derives_the_figure_nine_kinetic_average_test</code><span aria-hidden="true"> · </span><code>the_family_record_excludes_instantaneous_equipartition_on_each_selected_run</code><span aria-hidden="true"> · </span><code>finite_run_family_evidence_refutes_universal_rapid_equipartition_claim</code><span aria-hidden="true"> · </span><code>finite_numerical_evidence_retains_exact_and_asymptotic_scope</code><span aria-hidden="true"> · </span><code>finite_nonmixing_evidence_supports_only_the_declared_quasi_state_conjecture</code><span aria-hidden="true"> · </span><code>the_uniform_quasi_state_proposal_supplies_the_conewise_proposal</code><span aria-hidden="true"> · </span><code>fixed_endpoint_quadratic_chain_and_approximate_modal_energy_realize_source_sensitive_near_return</code><span aria-hidden="true"> · </span><code>printed_sixty_four_point_fourier_and_modal_energy_formulas_are_inhabited</code><span aria-hidden="true"> · </span><code>printed_fourier_projection_modal_energy_and_nonzero_correction_are_inhabited</code><span aria-hidden="true"> · </span><code>finite_chain_setup_does_not_supply_printed_fourier_projection</code><span aria-hidden="true"> · </span><code>printed_sine_projection_does_not_supply_printed_modal_energy</code><span aria-hidden="true"> · </span><code>omitted_nonlinear_potential_separates_modal_sum_from_exact_total_energy</code><span aria-hidden="true"> · </span><code>accurate_linear_control_does_not_imply_total_energy_conservation</code><span aria-hidden="true"> · </span><code>total_energy_conservation_does_not_imply_accurate_linear_control</code><span aria-hidden="true"> · </span><code>figure_one_printed_quadratic_run_parameters_are_inhabited</code><span aria-hidden="true"> · </span><code>finite_source_chain_does_not_fix_figure_one_particle_count</code><span aria-hidden="true"> · </span><code>figure_one_quadratic_coefficient_does_not_fix_integration_timestep</code><span aria-hidden="true"> · </span><code>approximately_thirty_thousand_reported_cycles_need_not_be_exact</code><span aria-hidden="true"> · </span><code>the_reported_cycle_count_and_actual_step_do_not_fix_exact_elapsed_time</code><span aria-hidden="true"> · </span><code>named_quadratic_run_does_not_supply_equation_one_formula</code><span aria-hidden="true"> · </span><code>the_concentrated_mode_energies_are_computed</code><span aria-hidden="true"> · </span><code>the_balanced_mode_energies_are_computed</code><span aria-hidden="true"> · </span><code>the_continued_mode_energies_are_computed</code><span aria-hidden="true"> · </span><code>both_histories_have_the_same_positive_conserved_modal_energy</code><span aria-hidden="true"> · </span><code>the_continuation_preserves_every_phase_sample_in_the_finite_record</code><span aria-hidden="true"> · </span><code>the_concentrated_record_is_not_modally_equipartitioned</code><span aria-hidden="true"> · </span><code>the_continuation_is_modally_equipartitioned_after_the_record</code><span aria-hidden="true"> · </span><code>the_concentrated_record_has_actual_unequal_kinetic_averages</code><span aria-hidden="true"> · </span><code>the_continued_kinetic_average_is_computed</code><span aria-hidden="true"> · </span><code>all_continued_kinetic_averages_actually_converge_to_the_same_value</code><span aria-hidden="true"> · </span><code>finite_non_equipartition_is_compatible_with_later_equipartition</code><span aria-hidden="true"> · </span><code>the_balanced_record_has_actual_modal_equipartition</code><span aria-hidden="true"> · </span><code>selected_run_evidence_does_not_establish_universal_nonthermalization</code><span aria-hidden="true"> · </span><code>individual_high_mode_bounds_do_not_supply_low_mode_concentration</code><span aria-hidden="true"> · </span><code>the_equal_total_mode_energies_have_different_kinetic_parts</code><span aria-hidden="true"> · </span><code>the_modal_record_controls_have_nonempty_physical_mode_domains</code><span aria-hidden="true"> · </span><code>the_odd_sector_record_has_its_actual_mode_energies</code><span aria-hidden="true"> · </span><code>including_an_inactive_mode_changes_the_actual_equipartition_test</code><span aria-hidden="true"> · </span><code>equal_instantaneous_modal_energies_do_not_supply_equal_kinetic_averages</code><span aria-hidden="true"> · </span><code>the_selected_linear_control_passes_its_actual_displacement_comparison</code><span aria-hidden="true"> · </span><code>some_actual_linear_controls_do_not_supply_a_control_for_every_run</code><span aria-hidden="true"> · </span><code>a_genuinely_weak_quadratic_force_does_not_have_an_exact_one_tenth_ratio</code><span aria-hidden="true"> · </span><code>the_oscillator_flow_obeys_the_actual_harmonic_equations</code><span aria-hidden="true"> · </span><code>the_oscillator_flow_conserves_actual_energy</code><span aria-hidden="true"> · </span><code>the_selected_modal_energy_is_the_actual_oscillator_energy</code><span aria-hidden="true"> · </span><code>modal_near_return_does_not_establish_exact_full_state_recurrence</code><span aria-hidden="true"> · </span><code>moving_boundaries_retain_the_actual_interior_newton_equation</code><span aria-hidden="true"> · </span><code>the_actual_boundary_work_is_nonzero</code><span aria-hidden="true"> · </span><code>interior_newton_equations_do_not_remove_boundary_work</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (9)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>finite_chain_and_validation_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>quadratic_near_return_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>finite_family_nonmixing_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>positive_linear_comparison_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>quasi_state_proposal_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>all_routes_are_semantically_realizable</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (19)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>routes_have_exact_dependency_closure</code><span aria-hidden="true"> · </span><code>local_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>calculation_and_interpretation_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>finite_family_evidence_retains_controlled_approximation_status</code><span aria-hidden="true"> · </span><code>quadratic_route_exposes_equation_one_formula</code><span aria-hidden="true"> · </span><code>quadratic_route_exposes_printed_fourier_energy_and_numeric_return</code><span aria-hidden="true"> · </span><code>numeric_first_mode_return_is_independent_of_equipartition_interpretation</code><span aria-hidden="true"> · </span><code>calibrated_return_uses_the_formula_and_return_without_mixing_or_quasi_states</code><span aria-hidden="true"> · </span><code>figure_nine_kinetic_average_test_is_independent_of_mixing_interpretation</code><span aria-hidden="true"> · </span><code>qualified_conclusion_retains_open_scope_status</code><span aria-hidden="true"> · </span><code>quasi_state_proposal_retains_conjecture_status</code><span aria-hidden="true"> · </span><code>the_linear_comparison_is_independent_of_numerical_and_nonlinear_conjecture_inputs</code><span aria-hidden="true"> · </span><code>both_nonlinear_limit_proposals_retain_the_conjectural_bridge</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (27)</h3>
+            <p class="identifier-run"><code>selectedRunFamilySetup</code><span aria-hidden="true"> · </span><code>runFamilyValidationPremises</code><span aria-hidden="true"> · </span><code>validatedRunFamily</code><span aria-hidden="true"> · </span><code>familyHamiltonianEnergyValidation</code><span aria-hidden="true"> · </span><code>quadraticPureModeSetup</code><span aria-hidden="true"> · </span><code>quadraticRunCalculation</code><span aria-hidden="true"> · </span><code>modalEnergyFormulaCalculation</code><span aria-hidden="true"> · </span><code>figureOneQuadraticRunParameters</code><span aria-hidden="true"> · </span><code>printedFourierModalEnergyFormula</code><span aria-hidden="true"> · </span><code>numericFirstModeOnePercentReturn</code><span aria-hidden="true"> · </span><code>calibratedFirstModeOnePercentReturn</code><span aria-hidden="true"> · </span><code>equipartitionInterpretationBridge</code><span aria-hidden="true"> · </span><code>quadraticModalReturnResult</code><span aria-hidden="true"> · </span><code>equationOneQuadraticChainFormula</code><span aria-hidden="true"> · </span><code>familyObservationCalculation</code><span aria-hidden="true"> · </span><code>finiteMixingInterpretationBridge</code><span aria-hidden="true"> · </span><code>finiteRunFamilyEvidence</code><span aria-hidden="true"> · </span><code>figureNineKineticAverageDisagreement</code><span aria-hidden="true"> · </span><code>universalRapidEquipartitionRejected</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>qualifiedFiniteTimeConclusion</code><span aria-hidden="true"> · </span><code>positiveMatrixSetup</code><span aria-hidden="true"> · </span><code>perronDirectionInput</code><span aria-hidden="true"> · </span><code>linearDirectionConclusion</code><span aria-hidden="true"> · </span><code>quasiStateInterpretation</code><span aria-hidden="true"> · </span><code>quasiStateConjecture</code><span aria-hidden="true"> · </span><code>conewiseQuasiStateConjecture</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (27)</h3>
+            <p class="identifier-run"><code>familySetup</code><span aria-hidden="true"> · </span><code>validationPremises</code><span aria-hidden="true"> · </span><code>validatedFamily</code><span aria-hidden="true"> · </span><code>hamiltonianValidation</code><span aria-hidden="true"> · </span><code>quadraticSetup</code><span aria-hidden="true"> · </span><code>quadraticCalculation</code><span aria-hidden="true"> · </span><code>modalFormulaCalculation</code><span aria-hidden="true"> · </span><code>figureOneParameters</code><span aria-hidden="true"> · </span><code>modalEnergyFormula</code><span aria-hidden="true"> · </span><code>numericFirstModeReturn</code><span aria-hidden="true"> · </span><code>calibratedFirstModeReturn</code><span aria-hidden="true"> · </span><code>equipartitionBridge</code><span aria-hidden="true"> · </span><code>quadraticResult</code><span aria-hidden="true"> · </span><code>quadraticEquation</code><span aria-hidden="true"> · </span><code>familyCalculation</code><span aria-hidden="true"> · </span><code>finiteMixingInterpretation</code><span aria-hidden="true"> · </span><code>familyEvidence</code><span aria-hidden="true"> · </span><code>figureNineKineticAverages</code><span aria-hidden="true"> · </span><code>rapidEquipartitionRejected</code><span aria-hidden="true"> · </span><code>scopeAssessment</code><span aria-hidden="true"> · </span><code>qualifiedConclusion</code><span aria-hidden="true"> · </span><code>positiveMatrixSetup</code><span aria-hidden="true"> · </span><code>perronDirectionInput</code><span aria-hidden="true"> · </span><code>linearDirectionConclusion</code><span aria-hidden="true"> · </span><code>quasiStateInterpretation</code><span aria-hidden="true"> · </span><code>quasiStateConjecture</code><span aria-hidden="true"> · </span><code>conewiseQuasiStateConjecture</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (27)</h3>
+            <p class="identifier-run"><code>stateFamilySetup</code><span aria-hidden="true"> · </span><code>stateValidationPremises</code><span aria-hidden="true"> · </span><code>establishValidatedFamily</code><span aria-hidden="true"> · </span><code>deriveHamiltonianValidation</code><span aria-hidden="true"> · </span><code>stateQuadraticSetup</code><span aria-hidden="true"> · </span><code>stateFigureOneParameters</code><span aria-hidden="true"> · </span><code>supplyQuadraticCalculation</code><span aria-hidden="true"> · </span><code>supplyModalFormulaCalculation</code><span aria-hidden="true"> · </span><code>supplyEquipartitionBridge</code><span aria-hidden="true"> · </span><code>deriveModalEnergyFormula</code><span aria-hidden="true"> · </span><code>deriveNumericFirstModeReturn</code><span aria-hidden="true"> · </span><code>deriveCalibratedFirstModeReturn</code><span aria-hidden="true"> · </span><code>deriveQuadraticResult</code><span aria-hidden="true"> · </span><code>deriveQuadraticEquation</code><span aria-hidden="true"> · </span><code>supplyFamilyCalculation</code><span aria-hidden="true"> · </span><code>supplyFiniteMixingInterpretation</code><span aria-hidden="true"> · </span><code>deriveFamilyEvidence</code><span aria-hidden="true"> · </span><code>deriveFigureNineKineticAverages</code><span aria-hidden="true"> · </span><code>rejectUniversalRapidEquipartition</code><span aria-hidden="true"> · </span><code>stateScopeAssessment</code><span aria-hidden="true"> · </span><code>retainQualifiedConclusion</code><span aria-hidden="true"> · </span><code>statePositiveMatrixSetup</code><span aria-hidden="true"> · </span><code>supplyPerronDirectionInput</code><span aria-hidden="true"> · </span><code>deriveLinearDirectionConclusion</code><span aria-hidden="true"> · </span><code>supplyQuasiStateInterpretation</code><span aria-hidden="true"> · </span><code>formulateQuasiStateConjecture</code><span aria-hidden="true"> · </span><code>deriveConewiseQuasiStateProposal</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (6)</h3>
+            <p class="identifier-run"><code>finiteChainAndValidation</code><span aria-hidden="true"> · </span><code>quadraticNearReturn</code><span aria-hidden="true"> · </span><code>finiteFamilyNonmixing</code><span aria-hidden="true"> · </span><code>scope</code><span aria-hidden="true"> · </span><code>positiveLinearComparison</code><span aria-hidden="true"> · </span><code>quasiStateProposal</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (6)</h3>
+            <p class="identifier-run"><code>finiteWeaklyNonlinearNumericalExperiment</code><span aria-hidden="true"> · </span><code>modalEnergyTransferAndNearReturn</code><span aria-hidden="true"> · </span><code>crossCaseFiniteTimeEvidence</code><span aria-hidden="true"> · </span><code>numericalAndAsymptoticLimitation</code><span aria-hidden="true"> · </span><code>importedPositiveMatrixDirectionTheorem</code><span aria-hidden="true"> · </span><code>conjecturalQuasiStateInterpretation</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="finiteChainAndValidation">
+        <h3 data-route-field="identifier"><code>finiteChainAndValidation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>finiteWeaklyNonlinearNumericalExperiment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFamilySetup</code>, <code>stateValidationPremises</code>, <code>establishValidatedFamily</code>, <code>deriveHamiltonianValidation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>familySetup</code>, <code>validatedFamily</code>, <code>hamiltonianValidation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="quadraticNearReturn">
+        <h3 data-route-field="identifier"><code>quadraticNearReturn</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>modalEnergyTransferAndNearReturn</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>finiteChainAndValidation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateQuadraticSetup</code>, <code>stateFigureOneParameters</code>, <code>supplyQuadraticCalculation</code>, <code>supplyModalFormulaCalculation</code>, <code>supplyEquipartitionBridge</code>, <code>deriveModalEnergyFormula</code>, <code>deriveNumericFirstModeReturn</code>, <code>deriveCalibratedFirstModeReturn</code>, <code>deriveQuadraticResult</code>, <code>deriveQuadraticEquation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>figureOneParameters</code>, <code>modalEnergyFormula</code>, <code>numericFirstModeReturn</code>, <code>calibratedFirstModeReturn</code>, <code>quadraticResult</code>, <code>quadraticEquation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="finiteFamilyNonmixing">
+        <h3 data-route-field="identifier"><code>finiteFamilyNonmixing</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>crossCaseFiniteTimeEvidence</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>finiteChainAndValidation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyFamilyCalculation</code>, <code>supplyFiniteMixingInterpretation</code>, <code>deriveFamilyEvidence</code>, <code>deriveFigureNineKineticAverages</code>, <code>rejectUniversalRapidEquipartition</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>familyEvidence</code>, <code>figureNineKineticAverages</code>, <code>rapidEquipartitionRejected</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scope">
+        <h3 data-route-field="identifier"><code>scope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>numericalAndAsymptoticLimitation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>finiteFamilyNonmixing</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateScopeAssessment</code>, <code>retainQualifiedConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>qualifiedConclusion</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="positiveLinearComparison">
+        <h3 data-route-field="identifier"><code>positiveLinearComparison</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>importedPositiveMatrixDirectionTheorem</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePositiveMatrixSetup</code>, <code>supplyPerronDirectionInput</code>, <code>deriveLinearDirectionConclusion</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>linearDirectionConclusion</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="quasiStateProposal">
+        <h3 data-route-field="identifier"><code>quasiStateProposal</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conjecturalQuasiStateInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>scope</code>, <code>positiveLinearComparison</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyQuasiStateInterpretation</code>, <code>formulateQuasiStateConjecture</code>, <code>deriveConewiseQuasiStateProposal</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>quasiStateConjecture</code>, <code>conewiseQuasiStateConjecture</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving numerical validation, modal scope, finite-family quantification, exact/asymptotic nonclaims, and conjectural interpretation.<div class="footer-files"><a href="../../PhysicsLogic/Papers/FermiPastaUlam1955.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/FermiPastaUlam1955/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/FermiPastaUlam1955/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-chain","label":"Setup: nonlinear chain","terms":["weakly nonlinear finite chain","finite chain","selected finite experimental family"]},
+      {"target":"concept-validation","label":"Method: numerical validation","terms":["numerical validation","validation protocol","validated run family"]},
+      {"target":"concept-transfer","label":"Result: modal transfer","terms":["sequential modal transfer","successive transfer","mode 1→2→3"]},
+      {"target":"concept-near-return","label":"Result: first-mode near return","terms":["one-percent first-mode-energy return","modal near return","first-mode return"]},
+      {"target":"concept-nonmixing","label":"Evidence: finite nonmixing","terms":["finite-run nonmixing","finite-time nonmixing evidence","few-mode exchange"]},
+      {"target":"concept-equipartition","label":"Result: selected-run rejection","terms":["selected-run equipartition rejection","rapid equipartition","rapid sharing"]},
+      {"target":"concept-scope","label":"Scope: exact and asymptotic","terms":["exact and asymptotic scope","qualified finite-time conclusion","open scope"]},
+      {"target":"concept-quasi","label":"Conjecture: quasi-states","terms":["quasi-state conjecture","quasi-states","time-average classes"]},
+      {"target":"concept-shared","label":"Framework: validated numerics","terms":["validated numerical models","validated-numerical-prediction model","near-return model"]},
+      {"target":"eq-setup","label":"Equation 1: selected family","terms":["initial stretch scale","at most 64 particles"]},
+      {"target":"eq-validation","label":"Equation 2: validation","terms":["declared total-energy drift check","available linear controls"]},
+      {"target":"eq-active-modal-record","label":"Equation 2c: active modal record","terms":["active mode set","strict-tail implication"]},
+      {"target":"eq-optional-linear-controls","label":"Equation 2d: selected linear controls","terms":["percentage-rounding budget","only available controls"]},
+      {"target":"eq-linear-periods","label":"Equation 2g: characteristic linear periods","terms":["characteristic modal period","consistent change"]},
+      {"target":"eq-literal-sine-domain","label":"Equation 2e: literal transform domain","terms":["terminal coordinate","interior-count endpoint convention"]},
+      {"target":"eq-fixed-end-energy-calibration","label":"Equation 2f: physical energy calibration","terms":["physical-energy normalization","each physical spring bond"]},
+      {"target":"eq-force-derived-hamiltonian","label":"Equation 2h: force-derived Hamiltonian","terms":["same force coefficients","once-counted bonds"]},
+      {"target":"eq-energy-component-evaluation","label":"Equation 2i: energy component evaluation","terms":["component evaluation inputs","evaluation budget"]},
+      {"target":"eq-physical-energy-drift","label":"Equation 2j: physical energy drift","terms":["physical-energy drift","both endpoint errors"]},
+      {"target":"eq-energy-validation-controls","label":"Equation 2k: energy validation controls","terms":["constant approximate energy readout","nonlinear bond potentials cancel"]},
+      {"target":"eq-independent-cubic-energy-check","label":"Equation 2l: independent cubic energy check","terms":["independent cubic record","physical drift budget"]},
+      {"target":"eq-modal-history","label":"Equation 3: modal history","terms":["first-mode energy return","small higher modes"]},
+      {"target":"eq-calibrated-relative-return","label":"Equation 3b: calibrated relative return","terms":["common positive energy calibration","relative one-percent return"]},
+      {"target":"eq-family","label":"Equation 4: family evidence","terms":["not rapid thermalization observed","selected validated family"]},
+      {"target":"eq-figure-nine-kinetic-average","label":"Equation 4a: Figure 9 kinetic averages","terms":["kinetic averages","odd mode indices"]},
+      {"target":"eq-scope","label":"Equation 5: limits","terms":["exact full-state recurrence","universal nonthermalization"]},
+      {"target":"eq-finite-record-continuation","label":"Equation 5a: finite-record continuation","terms":["positive conserved modal energy","all continued kinetic averages"]},
+      {"target":"eq-active-sector-control","label":"Equation 5b: active-sector control","terms":["the tested sector","adding mode 2"]},
+      {"target":"eq-perron-direction","label":"Equation 5c: normalized matrix directions","terms":["positive-matrix comparison","normalized direction"]},
+      {"target":"eq-quadratic-occupation","label":"Equation 5d: actual cone occupations","terms":["quadratic map","entire orbit"]},
+      {"target":"eq-conewise-uniform-quantifiers","label":"Equation 5e: distinct quantifier orders","terms":["finite class map","cone-wise finite limits"]},
+      {"target":"eq-quadratic-quantifier-control","label":"Equation 5f: quadratic quantifier control","terms":["unit segment","unique deterministic evolution"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

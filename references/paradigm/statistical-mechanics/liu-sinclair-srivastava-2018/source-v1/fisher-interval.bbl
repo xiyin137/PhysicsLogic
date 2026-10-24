@@ -1,0 +1,116 @@
+\begin{thebibliography}{10}
+
+\bibitem{barvinok_computing_2015}
+{\sc Barvinok, A.}
+\newblock Computing the permanent of (some) complex matrices.
+\newblock {\em Found. Comput. Math. 16}, 2 (2015), 329--342.
+
+\bibitem{barvinok2017combinatorics}
+{\sc Barvinok, A.}
+\newblock {\em Combinatorics and Complexity of Partition Functions}.
+\newblock Algorithms and Combinatorics. Springer, 2017.
+
+\bibitem{BarvinokSoberon16b}
+{\sc Barvinok, A., and Sober{\'{o}}n, P.}
+\newblock Computing the partition function for graph homomorphisms with
+  multiplicities.
+\newblock {\em J. Combin. Theory, Ser. A 137\/} (2016), 1--26.
+
+\bibitem{BarvinokSoberon16a}
+{\sc Barvinok, A., and Sober{\'{o}}n, P.}
+\newblock Computing the partition function for graph homomorphisms.
+\newblock {\em Combinatorica 37}, 4 (Aug. 2017), 633--650.
+
+\bibitem{fisher65}
+{\sc Fisher, M.~E.}
+\newblock The nature of critical points.
+\newblock In {\em Lecture notes in Theoretical Physics}, W.~E. Brittin, Ed.,
+  vol.~7c. University of Colorado Press, 1965, pp.~1--159.
+
+\bibitem{georgii88:_gibbs_measur_phase_trans}
+{\sc Georgii, H.-O.}
+\newblock {\em Gibbs Measures and Phase Transitions}.
+\newblock De Gruyter Studies in Mathematics. Walter de Gruyter Inc., October
+  1988.
+
+\bibitem{harvey2016computing}
+{\sc Harvey, N. J.~A., Srivastava, P., and Vondr{\'a}k, J.}
+\newblock Computing the independence polynomial: from the tree threshold down
+  to the roots.
+\newblock In {\em Proc. 29th ACM-SIAM Symp. Discrete Algorithms (SODA)\/}
+  (2018), pp.~1557--1576.
+\newblock \arxiv{1608.02282}.
+
+\bibitem{lee_statistical_1952}
+{\sc Lee, T.~D., and Yang, C.~N.}
+\newblock Statistical theory of equations of state and phase transitions. {II.}
+  {Lattice} gas and {Ising} model.
+\newblock {\em Phys. Rev. 87}, 3 (1952), 410--419.
+
+\bibitem{li_correlation_2011}
+{\sc Li, L., Lu, P., and Yin, Y.}
+\newblock Correlation decay up to uniqueness in spin systems.
+\newblock In {\em Proc. 24th ACM-SIAM Symp. Discrete Algorithms (SODA)\/}
+  (2013), pp.~67--84.
+
+\bibitem{liu2017ising-full}
+{\sc Liu, J., Sinclair, A., and Srivastava, P.}
+\newblock The {Ising} partition function: {Zeros} and deterministic
+  approximation.
+\newblock In {\em Proc. 58th Annual IEEE Symp. Found. Comp. Sci. (FOCS)\/}
+  (2017), pp.~986--997.
+\newblock \arxiv{1704.06493}.
+
+\bibitem{lyons_ising_1989}
+{\sc Lyons, R.}
+\newblock The {Ising} model and percolation on trees and tree-like graphs.
+\newblock {\em Commun. Math. Phys. 125}, 2 (1989), 337--353.
+
+\bibitem{patel_deterministic_2016}
+{\sc Patel, V., and Regts, G.}
+\newblock Deterministic polynomial-time approximation algorithms for partition
+  functions and graph polynomials.
+\newblock {\em SIAM J. Comput. 46}, 6 (Dec. 2017), 1893--1919.
+\newblock \arxiv{1607.01167}.
+
+\bibitem{peters17:_sokal}
+{\sc Peters, H., and Regts, G.}
+\newblock On a conjecture of {Sokal} concerning roots of the independence
+  polynomial, Jan. 2017.
+\newblock \arxiv{1701.08049}.
+
+\bibitem{ScottSokal}
+{\sc Scott, A., and Sokal, A.}
+\newblock {The repulsive lattice gas, the independent-set polynomial, and the
+  Lov\'{a}sz local lemma}.
+\newblock {\em J. Stat. Phys. 118}, 5-6 (2004), 1151--1261.
+
+\bibitem{Shearer}
+{\sc Shearer, J.~B.}
+\newblock On a problem of {S}pencer.
+\newblock {\em Combinatorica 5}, 3 (1985).
+
+\bibitem{sinclair_approximation_2012}
+{\sc Sinclair, A., Srivastava, P., and Thurley, M.}
+\newblock Approximation algorithms for two-state anti-ferromagnetic spin
+  systems on bounded degree graphs.
+\newblock {\em J. Stat. Phys. 155}, 4 (2014), 666--686.
+
+\bibitem{Weitz}
+{\sc Weitz, D.}
+\newblock Counting independent sets up to the tree threshold.
+\newblock In {\em Proc. 38th ACM Symp. Theory Comput. (STOC)\/} (2006),
+  pp.~140--149.
+
+\bibitem{leeyan52}
+{\sc Yang, C.~N., and Lee, T.~D.}
+\newblock Statistical theory of equations of state and phase transitions. {I.
+  Theory} of condensation.
+\newblock {\em Phys. Rev. 87}, 3 (Aug. 1952), 404--409.
+
+\bibitem{zhaliabai09}
+{\sc Zhang, J., Liang, H., and Bai, F.}
+\newblock Approximating partition functions of the two-state spin system.
+\newblock {\em Inf. Process. Lett. 111}, 14 (2011), 702--710.
+
+\end{thebibliography}

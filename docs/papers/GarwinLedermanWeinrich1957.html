@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Lean-derived logical reconstruction of Formal Logic of Garwin, Lederman, and Weinrich 1957.">
+  <title>Formal Logic of Garwin, Lederman, and Weinrich 1957 - Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic - Paper-first edition</span><span>Lean-extracted article 66</span></div>
+      <p class="kicker">Formal reconstruction - source-grounded physical definitions - explicit assumptions - checked inference routes</p>
+      <h1>Formal Logic of Garwin, Lederman, and Weinrich 1957</h1>
+      <p class="subtitle">A reconstruction derived directly from proposition-valued Lean definitions and checked theorems</p>
+      <div class="byline"><span><strong>Original source:</strong> R. L. Garwin, L. M. Lederman, and M. Weinrich, Observations of the Failure of Conservation of Parity and Charge Conjugation in Meson Decays: the Magnetic Moment of the Free Muon, Physical Review 105 (1957), 1415-1417</span><span><strong>Edition:</strong> formal-logic reconstruction</span></div>
+      <div class="abstract"><h2>Abstract</h2><p>This module parses the argument of R. L. Garwin, L. M. Lederman, and M. Weinrich, *Observations of the Failure of Conservation of Parity and Charge Conjugation in Meson Decays: the Magnetic Moment of the Free Muon*.</p><p>The paper&#x27;s beam preparation, delayed coincidence, spin-precession scan, stopped-pion control, parity inference, conditional charge-conjugation inference, angular fit, magnetic-moment estimates, detector-rotation check, model comparison, and material extensions are represented by separate proposition-valued routes. Experimental calculations and physical interpretations remain explicit theorem parameters. Finite-accuracy estimates, strong-probability assessments, approximate model agreement, and proposed future experiments are not promoted to exact or established conclusions.</p></div>
+      <p class="source-discipline"><strong>Source discipline.</strong> This edition is derived only from <a href="../../PhysicsLogic/Papers/GarwinLedermanWeinrich1957.lean">the paper-local semantics</a>, <a href="../../PhysicsLogic/Papers/GarwinLedermanWeinrich1957/SourceMap.lean">the source map</a>, and <a href="../../PhysicsLogic/Papers/GarwinLedermanWeinrich1957/Coverage.lean">the exhaustive coverage proof</a>, the fidelity certificate, and the imported <code>RateRecordInference</code> semantics in <code>Framework/ControlledSymmetryFalsification.lean</code>. Imported mathematics and physical calculations remain explicit theorem hypotheses.</p>
+    </header>
+    <nav class="toc" aria-label="Contents"><a href="#semantic-content">1 - Physical semantics</a><a href="#logical-routes">2 - Logical routes</a><a href="#formal-ledger">A - Formal ledger</a></nav>
+    <main id="article">
+      <section id="symmetry-role-scope">
+        <h2>Symmetry Role Scope</h2>
+        <p>The stopped-muon reflection adapter retains the physical map, admissible configurations, and angular readouts.</p>
+        <p>Calibration, precession, controls, and parity interpretation remain separate inputs; no vacuum selection or variational conservation claim is supplied.</p>
+        <p class="source-anchor"><code>glw_source_inputs_make_shared_controlled_symmetry_route_applicable</code></p>
+      </section>
+
+        <section id="bounded-rate-records">
+          <h2>Finite Records and Physical Mean Rates</h2>
+          <p><code>bounded_scan_reconstructs_the_precession_calculation</code> derives both physical rate inequality and angular inequality from the bounded scan inputs. <code>countRatesDistinctAt</code> now means actual inequality instead of an arbitrary framework predicate. <code>bounded_scan_and_stopped_pion_control_establish_decay_parity_violation</code> feeds the reconstructed calculation through the complete selected parity route, retaining apparatus and scan setup, polarization interpretation, the stopped-pion control calculation and its scope, and the physical parity prediction and decay interpretation. It assumes no established scan or control result. The bounded-error contract is a sufficient refinement, not a reconstruction of the original error-bar analysis.</p>
+          <p><code>bounded_precession_records_refute_angular_invariance</code> connects the measured pair to the selected angular means through explicit calibrated error bounds. A compatible physical configuration is required. A recorded difference larger than the combined error allowance excludes equal means under the selected reflection, without taking angular inequality as a premise. This uses the shared <code>RateRecordInference</code> framework and the philosophy layer's record-constraint API.</p>
+          <p>The stopped-pion ratio 0.989 with error 0.028 is compatible with both normalized mean pairs (1, 1) and (1, 1.01). <code>the_reported_null_ratio_band_does_not_identify_exact_symmetry</code> proves that this reported band does not determine the exact mean contrast. The band is not assigned a confidence level or guaranteed physical coverage. Gate and detector corrections, precession interpretation and the law-level symmetry prediction remain separate inputs.</p>
+        </section>
+      <section id="semantic-content">
+        <div class="section-head"><span class="section-number">01</span><h2>Physical definitions and checked implications</h2></div>
+        <article class="semantic-entry"><h3><code>GLWParityFalsificationDerivation</code> <span>(inductive)</span></h3><p>The paper-local stopped-muon precession parity derivation.</p></article>
+        <article class="semantic-entry"><h3><code>AngularDistributionFormulaReadout</code> <span>(structure)</span></h3><p>Typed readout of the two angular formulas printed on journal p. 1416. The observed distribution and fitted curve stay distinct because detector and gate smearing are separate later inputs.</p></article>
+        <article class="semantic-entry"><h3><code>OnePlusACosThetaAt</code> <span>(def)</span></h3><p>Physical Review p. 1416: the positron analyzer distribution has the printed form `1 + a cos(theta)` before the current scan carries it past the fixed detector.</p></article>
+        <article class="semantic-entry"><h3><code>OneMinusThirdCosThetaAt</code> <span>(def)</span></h3><p>Physical Review p. 1416 and Fig. 2: the unsmeared theoretical curve used before the detector, gate-width, decay, and residual-field corrections is `1 - (1 / 3) cos(theta)`.</p></article>
+        <article class="semantic-entry"><h3><code>source_formula_retains_observed_and_theoretical_angular_forms</code> <span>(theorem)</span></h3><p>The source package retains both printed angular forms.</p></article>
+        <article class="semantic-entry"><h3><code>one_minus_third_curve_at_zero_is_two_thirds</code> <span>(theorem)</span></h3><p>At zero angle the printed `1 - (1 / 3) cos(theta)` curve is `2 / 3`.</p></article>
+        <article class="semantic-entry"><h3><code>SelectedObservedAngularFormulaAt</code> <span>(def)</span></h3><p>The selected precession route keeps the literal `1 + a cos(theta)` analyzer formula for the selected distribution and asymmetry coefficient.</p></article>
+        <article class="semantic-entry"><h3><code>precession_setup_retains_one_plus_a_cos_theta_formula</code> <span>(theorem)</span></h3><p>The precession setup exposes the actual `1 + a cos(theta)` formula before the spin-transport and current-scan calculations are applied.</p></article>
+        <article class="semantic-entry"><h3><code>SelectedTheoreticalFitFormulaAt</code> <span>(def)</span></h3><p>The selected fit route keeps the literal `1 - (1 / 3) cos(theta)` raw curve before the paper&#x27;s separate smearing and residual-field qualifications.</p></article>
+        <article class="semantic-entry"><h3><code>angular_fit_setup_retains_one_minus_third_cos_theta_formula</code> <span>(theorem)</span></h3><p>The fit setup exposes the actual `1 - (1 / 3) cos(theta)` curve before the detector, gate, decay, and residual-field qualifications are applied.</p></article>
+        <article class="semantic-entry"><h3><code>selected_angular_routes_retain_both_printed_forms</code> <span>(theorem)</span></h3><p>The selected precession and fit routes retain both printed formulas.</p></article>
+        <article class="semantic-entry"><h3><code>glwParityFalsificationDerivationObtains</code> <span>(def)</span></h3><p>The source derivation retains delayed stopped-muon detection, precession, the stopped-pion null control with its limited scope, and the reflection inference, but no shared explanation or terminal parity result.</p></article>
+        <article class="semantic-entry"><h3><code>glw_inputs_realize_selected_controlled_symmetry_test_setup</code> <span>(theorem)</span></h3><p>The stopped-muon experiment and reflected angular pair are selected before the precession scan, null control, or parity-breaking output is consumed.</p></article>
+        <article class="semantic-entry"><h3><code>glw_source_inputs_make_shared_controlled_symmetry_route_applicable</code> <span>(theorem)</span></h3><p>Physical Review 105 (1957), pp. 1415-1416: delayed stopped-muon detection, the precession asymmetry, the stopped-pion null control, and the reflection prediction construct the shared route without consuming the terminal parity result.</p></article>
+        <article class="semantic-entry"><h3><code>glw_source_inputs_realize_structural_controlled_symmetry_falsification</code> <span>(theorem)</span></h3><p>The raw stopped-muon apparatus, precession, control, prediction, and interpretation ordinarily explain the controlled parity failure without retaining paper provenance or using either terminal result.</p></article>
+        <article class="semantic-entry"><h3><code>glw_source_inputs_realize_source_structural_controlled_symmetry_falsification</code> <span>(theorem)</span></h3><p>The original stopped-muon source route source-sensitively explains the controlled parity failure without using either terminal result.</p></article>
+      </section>
+      <section id="logical-routes">
+        <div class="section-head"><span class="section-number">02</span><h2>Source-ordered inference routes</h2></div>
+        <article class="route-entry" data-route-id="decayProposal">
+        <h3 data-route-field="identifier"><code>decayProposal</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>proposedDecayChainAndConditionalPrediction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateProposalSetup</code>, <code>supplyProposalCalculation</code>, <code>deriveProposalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>proposalResult</code></span>.</p>
+        </article>
+        <article class="route-entry" data-route-id="stoppedMuonApparatus">
+        <h3 data-route-field="identifier"><code>stoppedMuonApparatus</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>stoppedMuonDelayedCoincidenceMeasurement</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateApparatusSetup</code>, <code>supplyDelayedCalculation</code>, <code>deriveApparatusResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>apparatusResult</code></span>.</p>
+        </article>
+        <article class="route-entry" data-route-id="precessionScan">
+        <h3 data-route-field="identifier"><code>precessionScan</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>polarizationPreservationAndPrecessionReadout</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>stoppedMuonApparatus</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePrecessionSetup</code>, <code>supplyPrecessionCalculation</code>, <code>supplyPolarizationInterpretation</code>, <code>derivePrecessionResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>precessionResult</code></span>.</p>
+        </article>
+        <article class="route-entry" data-route-id="stoppedPionControl">
+        <h3 data-route-field="identifier"><code>stoppedPionControl</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>isotropicControlAndSelectedArtifactExclusion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>stoppedMuonApparatus</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateControlSetup</code>, <code>supplyControlCalculation</code>, <code>supplyControlInterpretation</code>, <code>retainControlScope</code>, <code>deriveControlResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>controlResult</code></span>.</p>
+        </article>
+        <article class="route-entry" data-route-id="performedPrecessionInfluence">
+        <h3 data-route-field="identifier"><code>performedPrecessionInfluence</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>performedControlledPrecessionInfluence</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>precessionScan</code>, <code>stoppedPionControl</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>derivePerformedCausalInfluence</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>causalInfluenceResult</code></span>.</p>
+        </article>
+        <article class="route-entry" data-route-id="parityViolation">
+        <h3 data-route-field="identifier"><code>parityViolation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>controlledPhysicalParityFalsification</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>precessionScan</code>, <code>stoppedPionControl</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateParitySetup</code>, <code>supplyParityPrediction</code>, <code>supplyParityInterpretation</code>, <code>deriveParityResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>parityResult</code></span>.</p>
+        </article>
+        <article class="route-entry" data-route-id="chargeConjugation">
+        <h3 data-route-field="identifier"><code>chargeConjugation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>importedChargeInferenceWithOpenTimeReversal</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>parityViolation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateImportedChargeTheorem</code>, <code>retainDiscreteScope</code>, <code>deriveChargeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>chargeResult</code></span>.</p>
+        </article>
+        <article class="route-entry" data-route-id="angularFit">
+        <h3 data-route-field="identifier"><code>angularFit</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>polarizationScopedAngularFit</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>precessionScan</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFitSetup</code>, <code>supplyFitCalculation</code>, <code>retainFitScope</code>, <code>deriveFitResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>fitResult</code></span>.</p>
+        </article>
+        <article class="route-entry" data-route-id="magneticMoment">
+        <h3 data-route-field="identifier"><code>magneticMoment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>twoFiniteAccuracyMomentDeterminations</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>precessionScan</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMomentSetup</code>, <code>supplyFieldMomentCalculation</code>, <code>supplyTransitMomentCalculation</code>, <code>retainMomentScope</code>, <code>deriveMomentResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>momentResult</code></span>.</p>
+        </article>
+        <article class="route-entry" data-route-id="detectorRotation">
+        <h3 data-route-field="identifier"><code>detectorRotation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>rotationCheckAndQualifiedSpinAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>magneticMoment</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRotationSetup</code>, <code>supplyRotationCalculation</code>, <code>assessSpin</code>, <code>deriveRotationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>rotationResult</code></span>.</p>
+        </article>
+        <article class="route-entry" data-route-id="neutrinoModelComparison">
+        <h3 data-route-field="identifier"><code>neutrinoModelComparison</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>approximateTwoComponentNeutrinoComparison</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>angularFit</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateModelSetup</code>, <code>supplyModelCalculation</code>, <code>assessProofNote</code>, <code>deriveModelResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>modelResult</code></span>.</p>
+        </article>
+        <article class="route-entry" data-route-id="negativeMuonAndMaterials">
+        <h3 data-route-field="identifier"><code>negativeMuonAndMaterials</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>targetScopedNegativeMuonAndMaterialExtensions</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>stoppedMuonApparatus</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateExtensionSetup</code>, <code>supplyExtensionCalculation</code>, <code>retainExtensionScope</code>, <code>deriveExtensionResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>extensionResult</code></span>.</p>
+        </article>
+        <article class="route-entry" data-route-id="completeAssessment">
+        <h3 data-route-field="identifier"><code>completeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completeQualifiedExperimentalAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>decayProposal</code>, <code>stoppedMuonApparatus</code>, <code>precessionScan</code>, <code>stoppedPionControl</code>, <code>performedPrecessionInfluence</code>, <code>parityViolation</code>, <code>chargeConjugation</code>, <code>angularFit</code>, <code>magneticMoment</code>, <code>detectorRotation</code>, <code>neutrinoModelComparison</code>, <code>negativeMuonAndMaterials</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Exhaustive Lean semantic ledger</h2></div>
+        <p><strong>Checked paper-local theorems:</strong> <code>source_formula_retains_observed_and_theoretical_angular_forms</code>, <code>one_minus_third_curve_at_zero_is_two_thirds</code>, <code>lee_yang_proposal_selects_pion_muon_polarization_test</code>, <code>stopped_muon_coincidence_and_delayed_gate_establish_selected_record</code>, <code>precession_setup_retains_one_plus_a_cos_theta_formula</code>, <code>bounded_scan_reconstructs_the_precession_calculation</code>, <code>polarization_preservation_and_precession_scan_establish_strong_muon_polarization</code>, <code>stopped_pion_null_scan_excludes_only_the_selected_field_alternative</code>, <code>bounded_precession_records_refute_angular_invariance</code>, <code>the_reported_null_ratio_band_contains_equal_and_unequal_mean_rates</code>, <code>the_reported_null_ratio_band_does_not_identify_exact_symmetry</code>, <code>controlled_precession_asymmetry_refutes_parity_invariance</code>, <code>bounded_scan_and_stopped_pion_control_establish_decay_parity_violation</code>, <code>lee_oehme_yang_theorem_adds_charge_conjugation_violation</code>, <code>angular_fit_setup_retains_one_minus_third_cos_theta_formula</code>, <code>selected_angular_routes_retain_both_printed_forms</code>, <code>fitted_curve_yields_only_a_polarization_scoped_asymmetry_coefficient</code>, <code>field_interval_and_transit_precession_give_two_finite_accuracy_moment_routes</code>, <code>finite_accuracy_moment_realizes_scoped_carbon_field_uncertainty</code>, <code>rotated_counter_checks_periodicity_and_sign_without_proving_spin</code>, <code>high_energy_ratios_give_approximate_not_unique_model_support</code>, <code>negative_muons_and_materials_retain_target_dependent_scope</code>, <code>precession_scan_and_stopped_pion_control_realize_performed_influence</code>, <code>performed_precession_influence_exposes_performed_influence</code>, <code>independent_routes_establish_complete_qualified_assessment</code>, <code>apparatus_result_realizes_performed_delayed_measurement</code>, <code>precession_result_realizes_recorded_asymmetry</code>, <code>parity_result_discriminates_conserving_and_violating_hypotheses</code>, <code>parity_result_realizes_controlled_experimental_detection</code>, <code>parity_result_realizes_controlled_symmetry_falsification</code>, <code>controlled_symmetry_falsification_model_retains_glw_semantics</code>, <code>glw_inputs_realize_selected_controlled_symmetry_test_setup</code>, <code>glw_source_inputs_make_shared_controlled_symmetry_route_applicable</code>, <code>glw_source_inputs_realize_structural_controlled_symmetry_falsification</code>, <code>glw_source_inputs_realize_source_structural_controlled_symmetry_falsification</code>, <code>glw_route_realizes_shared_controlled_symmetry_falsification</code>, <code>glw_route_exhibits_nonvacuous_controlled_symmetry_falsification</code>, <code>glw_controlled_symmetry_model_inputs_establish_grounding</code>, <code>glw_route_establishes_grounded_shared_controlled_symmetry_falsification</code>, <code>grounded_glw_falsification_transfers_every_shared_claim</code>, <code>complete_result_preserves_established_and_nonestablished_statuses</code>, <code>complete_result_realizes_every_model_claim</code>, <code>complete_result_establishes_all_model_claims_through_bridges</code>, <code>complete_result_and_grounding_establish_grounded_assessment</code>, <code>grounded_assessment_transfers_each_bridged_claim_to_theory_and_world</code>, <code>a_weak_symmetry_proposal_does_not_supply_an_observation</code>, <code>a_current_dependent_count_without_the_precession_bridge_does_not_establish_polarization</code>, <code>one_null_control_does_not_exclude_every_artifact</code>, <code>parity_failure_alone_decides_neither_charge_conjugation_nor_time_reversal</code>, <code>parity_and_charge_conjugation_failure_do_not_supply_a_time_reversal_conclusion</code>, <code>a_coefficient_lower_bound_does_not_determine_the_intrinsic_coefficient</code>, <code>a_named_angular_distribution_does_not_supply_the_printed_cosine_formula</code>, <code>finite_accuracy_g_two_does_not_supply_exact_equality</code>, <code>detector_rotation_does_not_by_itself_establish_particle_spin</code>, <code>rough_ratio_agreement_does_not_uniquely_confirm_the_model</code>, <code>several_material_results_do_not_establish_target_independence</code>, <code>a_proposed_precision_experiment_is_not_a_performed_experiment</code>, <code>a_model_level_conclusion_does_not_transfer_without_grounding</code>.</p>
+        <p><strong>Checked route-realization theorems:</strong> <code>every_source_claim_has_semantics</code>, <code>decay_proposal_route_is_semantically_realized</code>, <code>stopped_muon_apparatus_route_is_semantically_realized</code>, <code>precession_scan_route_is_semantically_realized</code>, <code>stopped_pion_control_route_is_semantically_realized</code>, <code>performed_precession_influence_route_is_semantically_realized</code>, <code>parity_violation_route_is_semantically_realized</code>, <code>charge_conjugation_route_is_semantically_realized</code>, <code>angular_fit_route_is_semantically_realized</code>, <code>magnetic_moment_route_is_semantically_realized</code>, <code>detector_rotation_route_is_semantically_realized</code>, <code>neutrino_model_comparison_route_is_semantically_realized</code>, <code>negative_muon_and_materials_route_is_semantically_realized</code>, <code>complete_assessment_route_is_semantically_realized</code>, <code>all_routes_are_semantically_realizable</code>.</p>
+        <p><strong>Checked source-map theorems:</strong> <code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, <code>routes_expose_only_terminal_outputs</code>, <code>early_source_contracts_are_independent_hypotheses</code>, <code>middle_source_contracts_are_independent_hypotheses</code>, <code>late_source_contracts_are_independent_hypotheses</code>, <code>final_source_contracts_are_independent_hypotheses</code>, <code>early_result_steps_apply_exact_semantic_inputs</code>, <code>late_result_steps_apply_exact_semantic_inputs</code>, <code>dependent_routes_consume_certified_predecessor_outputs</code>, <code>apparatus_route_is_independent_of_proposal</code>, <code>dependent_setups_are_local_to_their_routes</code>, <code>proposal_rejoins_only_at_complete_assessment</code>, <code>experimental_dependency_chain_uses_predecessor_results</code>, <code>parity_result_retains_physical_and_interpretive_bridges</code>, <code>charge_result_retains_imported_input_and_open_time_reversal</code>, <code>performed_influence_result_retains_observation_and_open_control_scope</code>, <code>moment_result_retains_approximation_and_prospective_precision</code>, <code>model_result_retains_proposal_and_approximate_nonuniqueness</code>, <code>complete_result_retains_physical_imported_approximate_interpretive_and_open_inputs</code>.</p>
+        <p><strong>Semantic atoms:</strong> <code>decayProposalSetup</code>, <code>decayProposalCalculation</code>, <code>decayProposalResult</code>, <code>stoppedMuonApparatusSetup</code>, <code>delayedDetectionCalculation</code>, <code>stoppedMuonApparatusResult</code>, <code>precessionScanSetup</code>, <code>precessionScanCalculation</code>, <code>polarizationInterpretationCalculation</code>, <code>precessionScanResult</code>, <code>stoppedPionControlSetup</code>, <code>stoppedPionControlCalculation</code>, <code>stoppedPionControlInterpretation</code>, <code>stoppedPionControlScope</code>, <code>stoppedPionControlResult</code>, <code>performedPrecessionInfluenceResult</code>, <code>parityInferenceSetup</code>, <code>parityConservationPredictionCalculation</code>, <code>parityViolationInterpretationCalculation</code>, <code>parityViolationResult</code>, <code>importedChargeConjugationTheorem</code>, <code>discreteSymmetryScopeAssessment</code>, <code>chargeConjugationResult</code>, <code>angularFitSetup</code>, <code>angularFitCalculation</code>, <code>angularFitScopeAssessment</code>, <code>angularFitResult</code>, <code>magneticMomentSetup</code>, <code>fieldIntervalMomentCalculation</code>, <code>transitMomentCalculation</code>, <code>momentPrecisionScope</code>, <code>magneticMomentResult</code>, <code>rotationCheckSetup</code>, <code>rotationCheckCalculation</code>, <code>spinAssessment</code>, <code>rotationAndSpinResult</code>, <code>modelComparisonSetup</code>, <code>modelComparisonCalculation</code>, <code>proofNoteModelAssessment</code>, <code>modelComparisonResult</code>, <code>extensionSetup</code>, <code>extensionCalculation</code>, <code>extensionScopeAssessment</code>, <code>extensionResult</code>, <code>completePaperResult</code>.</p>
+        <p><strong>Source claims:</strong> <code>proposalSetup</code>, <code>proposalCalculation</code>, <code>proposalResult</code>, <code>apparatusSetup</code>, <code>delayedCalculation</code>, <code>apparatusResult</code>, <code>precessionSetup</code>, <code>precessionCalculation</code>, <code>polarizationInterpretation</code>, <code>precessionResult</code>, <code>controlSetup</code>, <code>controlCalculation</code>, <code>controlInterpretation</code>, <code>controlScope</code>, <code>controlResult</code>, <code>causalInfluenceResult</code>, <code>paritySetup</code>, <code>parityPrediction</code>, <code>parityInterpretation</code>, <code>parityResult</code>, <code>importedChargeTheorem</code>, <code>discreteScope</code>, <code>chargeResult</code>, <code>fitSetup</code>, <code>fitCalculation</code>, <code>fitScope</code>, <code>fitResult</code>, <code>momentSetup</code>, <code>fieldMomentCalculation</code>, <code>transitMomentCalculation</code>, <code>momentScope</code>, <code>momentResult</code>, <code>rotationSetup</code>, <code>rotationCalculation</code>, <code>spinAssessment</code>, <code>rotationResult</code>, <code>modelSetup</code>, <code>modelCalculation</code>, <code>proofNoteAssessment</code>, <code>modelResult</code>, <code>extensionSetup</code>, <code>extensionCalculation</code>, <code>extensionScope</code>, <code>extensionResult</code>, <code>completeResult</code>.</p>
+        <p><strong>Source-ordered inference steps:</strong> <code>stateProposalSetup</code>, <code>supplyProposalCalculation</code>, <code>deriveProposalResult</code>, <code>stateApparatusSetup</code>, <code>supplyDelayedCalculation</code>, <code>deriveApparatusResult</code>, <code>statePrecessionSetup</code>, <code>supplyPrecessionCalculation</code>, <code>supplyPolarizationInterpretation</code>, <code>derivePrecessionResult</code>, <code>stateControlSetup</code>, <code>supplyControlCalculation</code>, <code>supplyControlInterpretation</code>, <code>retainControlScope</code>, <code>deriveControlResult</code>, <code>derivePerformedCausalInfluence</code>, <code>stateParitySetup</code>, <code>supplyParityPrediction</code>, <code>supplyParityInterpretation</code>, <code>deriveParityResult</code>, <code>stateImportedChargeTheorem</code>, <code>retainDiscreteScope</code>, <code>deriveChargeResult</code>, <code>stateFitSetup</code>, <code>supplyFitCalculation</code>, <code>retainFitScope</code>, <code>deriveFitResult</code>, <code>stateMomentSetup</code>, <code>supplyFieldMomentCalculation</code>, <code>supplyTransitMomentCalculation</code>, <code>retainMomentScope</code>, <code>deriveMomentResult</code>, <code>stateRotationSetup</code>, <code>supplyRotationCalculation</code>, <code>assessSpin</code>, <code>deriveRotationResult</code>, <code>stateModelSetup</code>, <code>supplyModelCalculation</code>, <code>assessProofNote</code>, <code>deriveModelResult</code>, <code>stateExtensionSetup</code>, <code>supplyExtensionCalculation</code>, <code>retainExtensionScope</code>, <code>deriveExtensionResult</code>, <code>assembleCompleteResult</code>.</p>
+        <p><strong>Independent argument routes:</strong> <code>decayProposal</code>, <code>stoppedMuonApparatus</code>, <code>precessionScan</code>, <code>stoppedPionControl</code>, <code>performedPrecessionInfluence</code>, <code>parityViolation</code>, <code>chargeConjugation</code>, <code>angularFit</code>, <code>magneticMoment</code>, <code>detectorRotation</code>, <code>neutrinoModelComparison</code>, <code>negativeMuonAndMaterials</code>, <code>completeAssessment</code>.</p>
+        <p><strong>Argument-route classifications:</strong> <code>proposedDecayChainAndConditionalPrediction</code>, <code>stoppedMuonDelayedCoincidenceMeasurement</code>, <code>polarizationPreservationAndPrecessionReadout</code>, <code>isotropicControlAndSelectedArtifactExclusion</code>, <code>performedControlledPrecessionInfluence</code>, <code>controlledPhysicalParityFalsification</code>, <code>importedChargeInferenceWithOpenTimeReversal</code>, <code>polarizationScopedAngularFit</code>, <code>twoFiniteAccuracyMomentDeterminations</code>, <code>rotationCheckAndQualifiedSpinAssessment</code>, <code>approximateTwoComponentNeutrinoComparison</code>, <code>targetScopedNegativeMuonAndMaterialExtensions</code>, <code>completeQualifiedExperimentalAssessment</code>.</p>
+      </section>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="decayProposal">
+        <h3 data-route-field="identifier"><code>decayProposal</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>proposedDecayChainAndConditionalPrediction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateProposalSetup</code>, <code>supplyProposalCalculation</code>, <code>deriveProposalResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>proposalResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="stoppedMuonApparatus">
+        <h3 data-route-field="identifier"><code>stoppedMuonApparatus</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>stoppedMuonDelayedCoincidenceMeasurement</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateApparatusSetup</code>, <code>supplyDelayedCalculation</code>, <code>deriveApparatusResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>apparatusResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="precessionScan">
+        <h3 data-route-field="identifier"><code>precessionScan</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>polarizationPreservationAndPrecessionReadout</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>stoppedMuonApparatus</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>statePrecessionSetup</code>, <code>supplyPrecessionCalculation</code>, <code>supplyPolarizationInterpretation</code>, <code>derivePrecessionResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>precessionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="stoppedPionControl">
+        <h3 data-route-field="identifier"><code>stoppedPionControl</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>isotropicControlAndSelectedArtifactExclusion</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>stoppedMuonApparatus</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateControlSetup</code>, <code>supplyControlCalculation</code>, <code>supplyControlInterpretation</code>, <code>retainControlScope</code>, <code>deriveControlResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>controlResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="performedPrecessionInfluence">
+        <h3 data-route-field="identifier"><code>performedPrecessionInfluence</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>performedControlledPrecessionInfluence</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>precessionScan</code>, <code>stoppedPionControl</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>derivePerformedCausalInfluence</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>causalInfluenceResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="parityViolation">
+        <h3 data-route-field="identifier"><code>parityViolation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>controlledPhysicalParityFalsification</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>precessionScan</code>, <code>stoppedPionControl</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateParitySetup</code>, <code>supplyParityPrediction</code>, <code>supplyParityInterpretation</code>, <code>deriveParityResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>parityResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="chargeConjugation">
+        <h3 data-route-field="identifier"><code>chargeConjugation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>importedChargeInferenceWithOpenTimeReversal</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>parityViolation</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateImportedChargeTheorem</code>, <code>retainDiscreteScope</code>, <code>deriveChargeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>chargeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="angularFit">
+        <h3 data-route-field="identifier"><code>angularFit</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>polarizationScopedAngularFit</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>precessionScan</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateFitSetup</code>, <code>supplyFitCalculation</code>, <code>retainFitScope</code>, <code>deriveFitResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>fitResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="magneticMoment">
+        <h3 data-route-field="identifier"><code>magneticMoment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>twoFiniteAccuracyMomentDeterminations</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>precessionScan</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMomentSetup</code>, <code>supplyFieldMomentCalculation</code>, <code>supplyTransitMomentCalculation</code>, <code>retainMomentScope</code>, <code>deriveMomentResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>momentResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="detectorRotation">
+        <h3 data-route-field="identifier"><code>detectorRotation</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>rotationCheckAndQualifiedSpinAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>magneticMoment</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateRotationSetup</code>, <code>supplyRotationCalculation</code>, <code>assessSpin</code>, <code>deriveRotationResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>rotationResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="neutrinoModelComparison">
+        <h3 data-route-field="identifier"><code>neutrinoModelComparison</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>approximateTwoComponentNeutrinoComparison</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>angularFit</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateModelSetup</code>, <code>supplyModelCalculation</code>, <code>assessProofNote</code>, <code>deriveModelResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>modelResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="negativeMuonAndMaterials">
+        <h3 data-route-field="identifier"><code>negativeMuonAndMaterials</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>targetScopedNegativeMuonAndMaterialExtensions</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>stoppedMuonApparatus</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateExtensionSetup</code>, <code>supplyExtensionCalculation</code>, <code>retainExtensionScope</code>, <code>deriveExtensionResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>extensionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeAssessment">
+        <h3 data-route-field="identifier"><code>completeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completeQualifiedExperimentalAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>decayProposal</code>, <code>stoppedMuonApparatus</code>, <code>precessionScan</code>, <code>stoppedPionControl</code>, <code>performedPrecessionInfluence</code>, <code>parityViolation</code>, <code>chargeConjugation</code>, <code>angularFit</code>, <code>magneticMoment</code>, <code>detectorRotation</code>, <code>neutrinoModelComparison</code>, <code>negativeMuonAndMaterials</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+  </article>
+</body>
+</html>

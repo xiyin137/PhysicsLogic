@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/2NZw+e/94kknvWOzIgrv1U5RvMs</id>
+  <title>arXiv Query: search_query=&amp;id_list=quant-ph/9907047&amp;start=0&amp;max_results=10</title>
+  <updated>2026-06-08T06:23:18Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=10&amp;id_list=quant-ph/9907047" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/quant-ph/9907047v2</id>
+    <title>Distributed Entanglement</title>
+    <updated>1999-07-24T07:01:01Z</updated>
+    <link href="https://arxiv.org/abs/quant-ph/9907047v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/quant-ph/9907047v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  Consider three qubits A, B, and C which may be entangled with each other. We show that there is a trade-off between A's entanglement with B and its entanglement with C. This relation is expressed in terms of a measure of entanglement called the "tangle," which is related to the entanglement of formation. Specifically, we show that the tangle between A and B, plus the tangle between A and C, cannot be greater than the tangle between A and the pair BC. This inequality is as strong as it could be, in the sense that for any values of the tangles satisfying the corresponding equality, one can find a quantum state consistent with those values. Further exploration of this result leads to a definition of the "three-way tangle" of the system, which is invariant under permutations of the qubits.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>1999-07-13T07:38:38Z</published>
+    <arxiv:comment>13 pages LaTeX; references added, derivation of Eq. (11) simplified</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>Phys.Rev.A61:052306,2000</arxiv:journal_ref>
+    <author>
+      <name>Valerie Coffman</name>
+    </author>
+    <author>
+      <name>Joydip Kundu</name>
+    </author>
+    <author>
+      <name>William K. Wootters</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevA.61.052306</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevA.61.052306" title="doi"/>
+  </entry>
+</feed>

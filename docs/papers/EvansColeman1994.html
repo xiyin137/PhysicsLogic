@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Evans and Coleman's 1994 radiation-fluid critical-collapse paper.">
+  <title>Observation of Critical Phenomena and Self-Similarity in Radiation-Fluid Collapse — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 052</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Critical gravitational collapse</p>
+      <h1>Observation of Critical Phenomena and Self-Similarity in the Gravitational Collapse of Radiation Fluid</h1>
+      <p class="subtitle">
+        The logical anatomy of numerical threshold scaling, an independently
+        constructed local self-similar solution, intermediate asymptotics,
+        and qualified singularity and exponent interpretations
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Charles R. Evans and Jason S. Coleman</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.EvansColeman1994</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">The radiation-fluid threshold route retains finite numerical evidence and reported fit labels with explicit physical-parameter calibration. A positive exponent and common relative-error control derive the actual zero mass limit; separate positive-mass physical realization gives arbitrarily small black holes. Both continuum premises remain conjectural extrapolations, not conclusions of finite fits. Independently, a continuously self-similar ODE construction supplies a non-asymptotically-flat solution whose local asymptotic relevance is anticipated. Finite comparison with numerical evolution is independent of that expectation and does not certify the profile's dynamics. Nakedness, the expected measure-zero critical set, and a matter-independent exponent remain qualified interpretations.</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">6 routes · 25 semantic claims · 46 independent fidelity boundaries · 1 grounded shared critical-scaling model · controlled numerical and regularity calculations with explicit local and interpretive scope</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization has two independent technical beginnings. The
+          threshold route selects a spherically symmetric perfect radiation fluid,
+          initially static Gaussian density data, a dimensionless family parameter,
+          a scale-free local regime, and a numerically validated threshold search. A
+          horizon-avoiding numerical slice supplies formation evidence. One controlled
+          calculation gives dispersal below threshold and black-hole formation above;
+          another gives a black-hole mass and a positive-power fit with exponent near
+          0.36. A common relative-error bound at the actual threshold gives a
+          derived zero mass limit. Positive-mass physical realizations at every
+          sufficiently small gap then give arbitrarily small black holes. These
+          continuum inputs are separate from the finite numerical evidence.
+        </p>
+        <p>
+          The self-similar route does not follow from that fit. It imposes a continuous
+          self-similar ansatz directly on the radiation-fluid equations. A controlled
+          calculation reduces the field equations to ordinary differential equations,
+          imposes regularity at the center, similarity boundary, and sonic point,
+          selects the similarity index, and constructs the solution. The solution is
+          explicitly non-asymptotically flat. Its representation of the local
+          critical region remains an author expectation, not a consequence of
+          excluding a global isolated-collapse model.
+        </p>
+        <p>
+          The intermediate-asymptotic route compares the selected profile to numerical
+          evolution without assuming its anticipated asymptotic relevance: finite samples agree and later show a field
+          discrepancy. A separate author expectation asserts persistence at the
+          critical strength and only there in a neighborhood. Eventual nonpersistence
+          for the selected noncritical model needs that extra expectation. A further independent
+          route derives actual curvature and boundary-lapse limits from imported
+          asymptotics and an explicit index-calibration obligation. Nakedness and
+          nullity of a chosen measured critical-data set remain separate
+          interpretive and author-expectation inputs. The
+          exponent route records numerical agreement with scalar-field collapse and
+          interprets it as a deep gravitational property while explicitly denying a
+          mathematical proof of universality. The final theorem merely assembles all
+          five results.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement, dependency,
+        equation-level paraphrase, and epistemic qualifier in this edition is taken
+        from <code>EvansColeman1994.lean</code>, its paper-local supporting modules,
+        <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The Lean module retains the printed radiation
+        equation of state, parameterized Gaussian density, mass normalization,
+        dimensionless-strength relation, approximate critical mass law, and
+        approximate exponent value as proposition-valued formulas. Threshold search,
+        mass fitting, ODE reduction, regularity selection, numerical profile
+        comparison, and asymptotic calculations remain explicit inputs. No later perturbation spectrum,
+        universal critical exponent, global spacetime completion, or nakedness proof
+        is introduced.
+      </p>
+      <p class="source-discipline"><strong>Current fidelity scope.</strong> The local-similarity route uses actual profiles, reconstructed reduced equations, field regularity, and calibrated exterior limits. Setup does not assume a solved profile or exact reported values. Analytic reduction, boundary-value existence, and calibration remain explicit inputs. The intermediate route uses actual finite field comparisons and a separately scoped critical-continuation expectation. The singularity route derives proper-time density scaling from actual profile traces and a lapse-defined inverse clock; it retains the density, boundary-lapse and index bindings. Curvature divergence still uses a separate supplied geometric identity. Observed infinite redshift is a conditional deduction with an explicit observer-transport obligation; actual null transport is encoded by both covector geodesic equations, while the required critical continuation and photon family remain unconstructed. Metric curvature is now computed from actual derivatives, while the radiation identity remains a supplied calculation. Full paper fidelity is not claimed.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#threshold">2 · Threshold scaling</a>
+      <a href="#similarity">3 · Local self-similarity</a>
+      <a href="#intermediate">4 · Intermediate asymptotics</a>
+      <a href="#interpretations">5 · Qualified interpretations</a>
+      <a href="#shared-semantics">6 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>Numerical scaling and analytic self-similarity are independent routes that meet only in the final assessment</h2>
+        </div>
+
+        <p class="lead dropcap">
+          The threshold route observes and fits near-critical collapse. The
+          self-similar route separately constructs a regular solution of the reduced
+          equations and retains an anticipated local representational scope. The
+          finite comparison uses selected fields, not that expectation or a construction
+          certificate. The singularity limits use their
+          own asymptotic calculation inputs and calibration obligation. Nakedness,
+          measured-set nullity, and the cross-model exponent interpretation are
+          recorded separately, not inferred from those limits.
+        </p>
+
+        <p>
+          The source map keeps numerical, regularity, local-scope, and
+          intermediate calculations as independent proposition-valued contracts.
+          A result step may use them only after reopening the exact checked
+          <code>ClaimsHold</code> premises declared for that step. Route
+          certificates establish predecessor availability; they are not used as
+          hidden stores of semantic conclusions.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy"><strong>Numerical threshold route</strong><span>radiation fluid · Gaussian family · bracketed η<sub>c</sub> · dispersal/collapse · mass fit · vanishing-mass bridge</span></div>
+          <div class="route-independent">
+            <div class="route-node mode"><strong>Independent self-similar construction</strong><span>continuous ansatz · ODE reduction · three regularity conditions · selected similarity index · non-asymptotic flatness · local scope</span></div>
+          </div>
+          <div class="route-independent">
+            <div class="route-node extension"><strong>Independent finite comparison</strong><span>selected profile and observed fields; later mismatch; separate only-critical expectation</span></div>
+          </div>
+          <div class="route-independent">
+            <div class="route-node mode"><strong>Independent limits and interpretations</strong><span>curvature/lapse calculations and calibration; separate nakedness and measure expectations; scalar-field exponent agreement</span></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ five certified outputs</div>
+          <div class="route-node primary"><strong>Complete paper assessment</strong><span>assembly only; numerical, local, and interpretive qualifications retained</span></div>
+          <figcaption id="route-caption">
+            Figure 1. The six source-mapped routes. The mass-scaling fit does not
+            construct the self-similar solution, and the local solution does not by
+            itself prove either global nakedness or exponent universality.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>Retained qualification</th></tr></thead>
+          <tbody>
+            <tr><td>Initial-data family to threshold outcomes</td><td><span class="status approximation">controlled numerical calculation</span></td><td>Formation evidence includes a horizon-avoiding slice and validated threshold search.</td></tr>
+            <tr><td>Supercritical data to mass power law</td><td><span class="status approximation">controlled numerical fit</span></td><td>The exponent is fitted near 0.36, not analytically derived.</td></tr>
+            <tr><td>Positive fitted power to zero threshold mass</td><td><span class="status conjecture">continuum control</span></td><td>The limit is derived from common relative-error control; physical realization is a separate premise.</td></tr>
+            <tr><td>Self-similar ansatz to regular solution</td><td><span class="status approximation">controlled ODE/regularity calculation</span></td><td>Center, similarity-boundary, and sonic-point regularity all enter.</td></tr>
+            <tr><td>Regular solution to local asymptotic representation</td><td><span class="status expectation">author expectation</span></td><td>Nonflatness excludes a global isolated model but does not establish local correspondence.</td></tr>
+            <tr><td>Selected fields to finite comparison</td><td><span class="status approximation">controlled numerical comparison</span></td><td>Neither local asymptotic relevance nor a solved-profile certificate is required for the sampled comparison.</td></tr>
+            <tr><td>Only-critical persistence to noncritical nonconvergence</td><td><span class="status deduction">conditional deduction</span></td><td>Requires a separate author expectation over a nonempty parameter neighborhood.</td></tr>
+            <tr><td>Asymptotics and index calibration to singularity limits</td><td><span class="status deduction">conditional deduction</span></td><td>The numerical calibration bound is an open obligation.</td></tr>
+            <tr><td>Lapse and observer transport to measured redshift</td><td><span class="status deduction">conditional deduction</span></td><td>Endpoint kinematics are checked; actual propagation and transport control remain open.</td></tr>
+            <tr><td>Nakedness and critical-set nullity</td><td><span class="status interpretation">interpretation and expectation</span></td><td>Separate assumptions, not consequences of the limit theorem.</td></tr>
+            <tr><td>Cross-model exponent agreement to universality</td><td><span class="status interpretation">qualified interpretation</span></td><td>A deep property is inferred; a universal law is not proved.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="threshold">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>A scale-free radiation-fluid family separates dispersal from black-hole formation</h2>
+        </div>
+
+        <p class="lead">
+          The matter model is a spherically symmetric perfect radiation fluid. The
+          readout first retains the source equation
+          <span class="math">p=(γ−1)ρ</span> with
+          <span class="math">γ=4/3</span>, and Lean checks the radiation
+          specialization <span class="math">p=ρ/3</span>. The initially static
+          family keeps its printed Gaussian density, total-mass normalization, and
+          dimensionless-strength relation. In the valid local regime the family is
+          scale invariant. A controlled numerical search selects η<sub>c</sub>, with
+          one evolution below and another above it.
+        </p>
+
+        <div class="equation" id="eq-radiation-family">
+          p<sub>η</sub>(r) = (γ − 1)ρ<sub>η</sub>(r),
+          &nbsp;&nbsp;γ = 4/3,
+          &nbsp;&nbsp;therefore p<sub>η</sub>(r) = ρ<sub>η</sub>(r)/3,
+          <br>
+          ρ<sub>η</sub>(r) =
+          (1/2)π<sup>−3/2</sup>r<sub>0</sub><sup>−2</sup>η
+          exp(−r<sup>2</sup>/r<sub>0</sub><sup>2</sup>),
+          <br>
+          M(η) = ηr<sub>0</sub>/2,
+          &nbsp;&nbsp;η = 2M(η)/r<sub>0</sub>.
+          <span class="condition">journal p. 1783; retained as a parameter-family formula package</span>
+          <span class="eqno">(1a)</span>
+        </div>
+
+        <div class="equation" id="eq-threshold">
+          η &lt; η<sub>c</sub> ⇒ dispersal,
+          &nbsp;&nbsp;&nbsp;
+          η &gt; η<sub>c</sub> ⇒ black-hole formation.
+          <span class="condition">numerically bracketed outcomes for the selected Gaussian family</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>
+          The mass calculation assigns a black-hole mass to the supercritical
+          evolution and fits the near-threshold family to a positive power. The Lean
+          source retains the numerical threshold, coefficient, exponent, finite
+          range, and both grids as report labels from the original Fig. 3.
+          Physical parameters have separate calibration budgets. The source
+          supplies neither exact zero residuals nor a certified all-scale law.
+        </p>
+
+        <div class="equation" id="eq-mass-scaling">
+          Reported fit labels: eta_c=1.018828234, K=3.27, beta=0.36.<br>
+          Reported minimum mass fraction approximately 0.001; observed mass range=100.<br>
+          Two discretization scales: 0.0033 and 0.001.<br>
+          No exact zero grid residual or measured out-of-range failure is imposed.
+          <span class="condition">Reported numerals are retained without making the physical parameters exact.</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="equation" id="eq-evans-calibration">
+          |eta*-eta_hat| &lt;= delta_eta; |C-K_hat| &lt;= delta_C; |beta-beta_hat| &lt;= delta_beta.<br>
+          All calibration budgets are nonnegative and supplied explicitly.<br>
+          The mass curve is m(g)=M(eta*+g), centered at the actual physical threshold.
+          <span class="condition">The original paper does not certify these error budgets; a positive budget does not imply exact parameter equality.</span>
+        </div>
+
+        <div class="equation" id="eq-evans-mass-limit">
+          beta&gt;0; choose one r&gt;0 and B&gt;=0 before varying 0&lt;g&lt;r.<br>
+          |m(g)-C |g|^beta| &lt;= B |C |g|^beta| implies m(g)-&gt;0 as g-&gt;0+.<br>
+          Separately, every sufficiently small positive gap has an evolution with M=m(g)&gt;0 and r_H=2M.<br>
+          Together these give arbitrarily small positive black-hole masses and no positive mass floor.
+          <span class="condition">This is conditional shared mass logic, not a consequence of finite fits or of the independent self-similar ODE construction.</span>
+        </div>
+
+        <div class="equation" id="eq-evans-finite-fit">
+          Synthetic diagnostic: m(g)=3.27 |g|^(9/25)+((g-1)(g-2))^2.<br>
+          Both grid readouts fit the power law exactly at g=1 and g=2.<br>
+          The curve is continuous but m(g)-&gt;4 as g-&gt;0+; the fit fails at g=3.<br>
+          Finite two-grid agreement therefore does not determine the threshold limit.
+          <span class="condition">These are constructed mass readouts, not the original measurements or Einstein-fluid solutions.</span>
+        </div>
+
+        <div class="equation" id="eq-evans-polar-estimator">
+          Enclosed mass on a finite polar slice: m(r)=r(1-a^(-2))/2.<br>
+          For r&gt;0 and finite a&gt;1, 2m(r)&lt;r; the slice is outside the horizon.<br>
+          |m(r)-M_final| &lt;= delta_M is a separate nonnegative estimator budget.<br>
+          Constructed example: r=1, a=2, m=3/8, M_final=1/2, delta_M=1/8.
+          <span class="condition">Finite horizon-avoiding evidence is not an exact apparent-horizon equation.</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Critical-scaling result</span><span class="status paper-derivation">conditional Lean deduction</span></div>
+          <p>The complete setup, outcomes, mass calculation, common relative-error control, and physical realization establish the actual nonvacuous mass-family result. The source ledger classifies continuum extrapolation as conjectural input.</p>
+          <span class="source-anchor"><code>radiation_fluid_inputs_establish_qualified_critical_scaling</code> · <code>radiation_source_inputs_exhibit_nonvacuous_threshold_mass_scaling</code> · journal pp. 1782-1783 and Fig. 3</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Printed threshold-formula retention</span><span class="status paper-derivation">Lean-checked formulas and countermodel</span></div>
+          <p>The threshold setup retains the radiation-fluid and Gaussian family formulas, while the mass calculation retains the two source approximations. The terminal paper conclusion keeps the attached package, and a finite countermodel retains the complete setup, supercritical domain, and exponent estimate while falsifying only the black-hole mass fit.</p>
+          <span class="source-anchor"><code>threshold_and_mass_scaling_retain_selected_formula_package</code> · <code>named_critical_scaling_does_not_supply_printed_radiation_fluid_formulas</code></span>
+        </div>
+
+        <div class="equation" id="eq-collapse-framework-client">
+          Framework-only consumer: m(g)=2 |g|^(1/2) (1+g/(1+|g|)), C=2, beta=1/2, threshold=5.<br>
+          Its relative factor B=1 and radius r=2 suffice without exact power-law equality.<br>
+          Independent exterior readouts satisfy r_H=2M and 1-2M/r_H=0.<br>
+          Five audited public API uses test actual limits, positive masses, and a fixed-tolerance counterexample.
+          <span class="condition">No paper modules or production diagnostics are imported; these are algebraic exterior data, not Einstein-matter Cauchy evolutions or held-out-paper validation.</span>
+        </div>
+      </section>
+
+      <section id="similarity">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>Regularity selects a continuously self-similar solution whose scope is local</h2>
+        </div>
+
+        <p class="lead">
+          The construction starts afresh from the radiation equation of state and a
+          continuously self-similar ansatz with a selected similarity index. A
+          supplied calculation reduces the field equations to ordinary differential
+          equations, imposes regularity at the center, similarity boundary, and sonic
+          point, lets those conditions select the index, and calculates the solution.
+        </p>
+
+        <div class="equation" id="eq-similarity">
+          n&gt;0, C&gt;0, c_s^2=1/3, xi=r/[C(-t)^n], rho=Omega(xi)/(4*pi*r^2), alpha=n*r*N(xi)/t.<br>
+          Phi_lambda(t,r)=(lambda^(1/n)*t,lambda*r): pullback g=lambda^2*g, pullback T=T.
+          <span class="condition">actual profile functions; local density uses Omega(xi), not its exterior limit; homothety is derived from the ansatz</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="equation" id="eq-actual-reduced-system">
+          x=xi, A=a, U=a*U^r, W=sqrt(1+U^2); primes denote d/dx.<br>
+          -x*(A*Omega*W)' + N*Omega*U + x*(N*Omega*U)'<br>
+          + (Omega/3)*[-x*(A*W)' + 3*N*U + x*(N*U)'] = 0.<br>
+          -(4/3)*x*(A^2*Omega*W*U)' + (4/3)*[N*A*Omega*U^2 + x*(N*A*Omega*U^2)']<br>
+          + (4/3)*[A*Omega*W^2*(N+x*N') - N*Omega*U^2*x*A']<br>
+          + (N*A/3)*[x*Omega'-2*Omega] = 0.<br>
+          x*A'/A+(A^2-1)/2=A^2*Omega*(4*W^2/3-1/3).<br>
+          1+x*N'/N-(A^2-1)/2=A^2*Omega*(4*U^2/3+1/3).
+          <span class="condition">all four profiles are C1 for x&gt;0; these equations are reconstructed from the printed PDEs, not printed ODEs in the Letter</span>
+        </div>
+
+        <div class="equation" id="eq-calibrated-similarity-geometry">
+          a(x)-&gt;a_inf, Omega(x)-&gt;Omega_inf as x-&gt;infinity; q_inf=(1-a_inf^(-2))/2.<br>
+          |n-1.1485|&lt;=delta_n, |a_inf-1.07|&lt;=delta_a,<br>
+          |q_inf-0.0596|&lt;=delta_q, |Omega_inf-0.00956|&lt;=delta_Omega.<br>
+          All budgets are nonnegative; delta_n&lt;0.1485 and delta_a&lt;0.07 imply n&gt;1 and a_inf&gt;1.
+          <span class="condition">nonflatness follows from the actual calibrated tail and the necessary flat radial-metric condition; the rounded labels are not simultaneous exact identities</span>
+        </div>
+        <p id="evans-construction-scope">Setup contains only the positive parameter domain, selected-index binding, radiation gamma, and a necessary radial-tail condition for asymptotic flatness. The supplied calculation contains the actual reduced equations, their analytic correspondence to the PDEs, three field-regularity conditions, exterior limits, and calibration budgets. The checked deduction gives the selected profile's radiation field equations and an admissible index. Admissibility is existence of a regular boundary-value solution, not uniqueness or equality to a printed decimal. The Letter does not supply certified calibration budgets or a proof of the reconstruction's analytic equivalence.</p>
+        <p id="evans-calibrated-geometry-countermodel">A kinematic profile with n=23/20, C=3, a=16/15, U^r=0, Omega=239/25000, N=-1 satisfies the geometry contract with budgets delta_n=1/500, delta_a=1/250, delta_q=1/1000, delta_Omega=1/100000. Its mass ratio is exactly 31/512, calculated from its metric, and its index differs from 1.1485. Yet it fails the radial Einstein constraint. Calibrated geometry therefore does not certify dynamics. This is a constructed field-consistency model, not the original numerical solution.</p>
+
+        <div class="equation" id="eq-actual-center-regularity">
+          r=sqrt(sum_i x_i^2), g_ij=delta_ij+(a^2-1)*x_i*x_j/r^2, U^i=U^r*x_i/r.<br>
+          For every t0&lt;0: C2 lapse and Cartesian metric, C1 density and spatial velocity near (t0,0), matched to the actual profile for t&lt;0 and r&gt;0.<br>
+          At the center: alpha&gt;0, rho&gt;=0, g_ij=delta_ij, U^i=0.
+          <span class="condition">actual neighborhood extensions, not a scalar regularity residual; no uniform bound as t0 approaches zero</span>
+          <span class="eqno">(3a)</span>
+        </div>
+        <div class="equation" id="eq-actual-boundary-regularity">
+          For every r0&gt;0: C2 radial metric and lapse, C1 density and coordinate U^r through (t,r)=(0,r0).<br>
+          The extension matches the selected profile on the t&lt;0, r&gt;0 side; a&gt;0, alpha&gt;0, rho&gt;=0 at the boundary.
+          <span class="condition">the singular point (0,0) is excluded; no field-equation solution beyond the boundary is asserted</span>
+          <span class="eqno">(3b)</span>
+        </div>
+        <div class="equation" id="eq-actual-sonic-regularity">
+          n&gt;0, C&gt;0, a(1)&gt;0, Omega(1)&gt;0, N(1)&lt;0; all four profiles are C1 at xi=1.<br>
+          V=a*U^r/sqrt(1+(a*U^r)^2), c_s=sqrt(1/3).<br>
+          N(1)*(V(1)-c_s)=a(1)*(1-V(1)*c_s).
+          <span class="condition">smoothness and acoustic alignment are separate; fluid principal-symbol identification is now derived, while smooth crossing and the nonlinear eigenvalue calculation remain unproved</span>
+          <span class="eqno">(3c)</span>
+        </div>
+        <p id="evans-regularity-scope">C2 metric and C1 fluid regularity are explicit reconstruction conventions, not smoothness theorems proved in the Letter. The local construction result and complete conclusion retain all three conditions for the same selected profile. The former regularity residual fields and freely assignable regularity relations are removed. The main route also replaces dynamical labels and homothety residuals with actual equations and derived scaling; construction existence remains an explicit input.</p>
+        <p id="evans-regularity-countermodels">The kinematic profile n=C=1, a=1, U^r=0, Omega=xi^2, N=-1/xi has lapse one and density 1/(4*pi*t^2). It is regular at every negative-time center, but its boundary density diverges and its radial Einstein constraint fails. A separate Omega=1 profile supplies a regular positive-radius boundary. A smooth acoustic-sonic profile with index two falls outside a 1/1000 budget about the reported index. These are field-consistency models, not original numerical data or claimed Einstein-fluid solutions.</p>
+
+        <div class="equation" id="eq-fluid-principal-jacobians">
+          U=a*U^r, W=sqrt(1+U^2), p=rho/3, h=rho+p.<br>
+          A=[[a*W,a*h*U/W],[4*a^2*W*U/3,a^2*h*(W+U^2/W)]].<br>
+          B=[[alpha*U,alpha*h],[alpha*a*(4*U^2/3+1/3),2*alpha*a*h*U]].<br>
+          P(s)=B-s*A; columns are density and orthonormal-velocity perturbations.<br>
+          <span class="condition">Both matrices are computed from derivatives of the same printed fluid fluxes used by the PDE definitions.</span>
+        </div>
+        <div class="equation" id="eq-acoustic-characteristics">
+          detP(s)=a*h*((a*s*W-alpha*U)^2-(alpha*W-a*s*U)^2/3).<br>
+          s_minus=alpha*(U-c_s*W)/(a*(W-c_s*U)), s_plus=alpha*(U+c_s*W)/(a*(W+c_s*U)).<br>
+          For alpha&gt;0, a&gt;0, rho&gt;0: detP(s)=0 iff s=s_minus or s=s_plus.<br>
+          detP(s)=0 iff there is deltaq!=0 with P(s)*deltaq=0.<br>
+          -alpha/a&lt;s_minus&lt;s_plus&lt;alpha/a.<br>
+          <span class="condition">Nonzero principal amplitudes and causal local characteristics do not establish global wave solutions.</span>
+        </div>
+        <div class="equation" id="eq-selected-sonic-characteristic">
+          There is a physical point on xi=1.<br>
+          At every t&lt;0, r&gt;0 with xi=1: s_star=n*r/t=s_minus, detP(s_star)=0, and a nonzero principal amplitude exists.<br>
+          The state is evaluated from the same selected profile used in construction.
+        </div>
+        <p id="evans-acoustic-scope">This is a kernel-checked reconstruction of the frozen-metric fluid principal block, not a printed Jacobian calculation or the full gauge-coupled Einstein principal symbol. The pressure times volume-derivative term and separate pressure gradient are retained. The sonic-characteristic claim uses construction setup and calculation, not the local-attractor expectation or curvature/redshift premises. It does not prove smooth sonic crossing or select the nonlinear similarity eigenvalue.</p>
+        <span class="source-anchor"><a href="../../PhysicsLogic/Papers/EvansColeman1994/AcousticCharacteristics.lean">Actual fluid flux derivatives and characteristics</a>; <code>the_constructed_sonic_surface_is_a_fluid_characteristic</code></span>
+        <p id="evans-acoustic-countermodels">At the physical rest state (alpha,a,rho,U)=(3,2,5,0), the outgoing characteristic is distinct from the incoming branch, and detP(c_s)=-200/9. Proper sound speed is not coordinate characteristic speed. At (1,1,0,0), every speed has zero determinant, but zero is neither acoustic root. Vacuum degeneracy is not interpreted as sound propagation. These are local fluid-state diagnostics, not critical Einstein-fluid solutions.</p>
+        <div class="equation" id="eq-independent-acoustic-client">
+          Independent moving state: (alpha,a,rho,U)=(4,3,6,3/4), W=5/4.<br>
+          A=[[15/4,72/5],[45/4,612/5]], B=[[3,32],[13,144]].<br>
+          detP(s)=297*s^2-360*s+16.<br>
+          0&lt;s_minus&lt;s_plus&lt;alpha/a; both branches have nonzero principal amplitudes.<br>
+          <span class="condition">Incoming/outgoing labels refer to the fluid frame; both modes here move outward in coordinates.</span>
+        </div>
+        <span class="source-anchor"><a href="../../scripts/CheckIndependentReuse.lean">Independent moving-fluid application and proof-reuse audit</a></span>
+
+        <p>
+          The same route records that this solution is not asymptotically flat in the
+          exterior regime. A separate author expectation treats it as an asymptotic
+          representation of the local critical region. Nonflatness does not establish
+          that correspondence. Actual exterior limits are calibrated against the
+          reported approximations. The mass ratio is calculated from the metric
+          rather than assigned an independent rounded value.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Local self-similar theorem</span><span class="status expectation">construction + explicit expectation</span></div>
+          <p>The ansatz, regularity calculation, non-asymptotic-flatness premise, and author-expectation bridge give a calculated solution, its failure as a global asymptotic model, and a conditional local representation. The source anticipates this correspondence; it is not a consequence of nonflatness alone.</p>
+          <span class="source-anchor"><code>regularity_calculation_constructs_local_self_similar_solution</code> · journal pp. 1783–1784</span>
+        </div>
+
+        <p id="evans-local-expectation-scope">The source anticipates local asymptotic representation; the scope bridge has author-expectation status, not physical-principle status. The local result inherits that expectation. Finite comparison of selected fields does not require the scope bridge or a solved-profile certificate. The complete result retains the local interpretation separately from the numerical witnesses.</p>
+
+        <div class="equation" id="eq-selected-local-field-limit">
+          X_c=(a_c,U_c^r,4*pi*r^2*rho_c,t*alpha_c/(n*r)), X*=(a(xi),U^r(xi),Omega(xi),N(xi)).<br>
+          For every fixed xi&gt;0: X_c(-tau,C*tau^n*xi) -&gt; X*(xi) as tau-&gt;0+.<br>
+          The evolution is the selected family's actual critical-strength member; the profile, n, and C are those used in construction.
+          <span class="condition">all four fields in common polar coordinates and time normalization; tau=-t is coordinate time, not central proper time</span>
+        </div>
+        <p id="evans-local-field-scope">The former freely assignable local-representation predicate is removed. The checked consequence gives each rescaled field's profile limit and proves that the comparison paths approach (t,r)=(0,0) from t&lt;0, r&gt;0. Fixed-coordinate pointwise convergence is a disclosed reconstruction; the Letter supplies no uniform topology. No convergence of derivatives or convergence along every path is inferred. The separate only-critical continuation expectation uses this same field limit and additionally restricts the nearby parameter values that can possess it.</p>
+        <p id="evans-local-field-countermodel">The evolution a_c(t,r)=16/15+t^2, with the calibrated kinematic profile's other three fields, converges to that profile along every fixed positive similarity coordinate. At t=-1 its radial metric tends to 31/15, not one, as r tends to infinity; it also differs from the profile at (t,r)=(-1,1). Local convergence therefore supplies neither the necessary flat radial tail nor exact equality of the evolving fields with the profile. This is a field-consistency countermodel, not an Einstein-fluid solution.</p>
+        <span class="source-anchor"><code>SelectedLocalCriticalAsymptoticsAt</code> · <code>local_asymptotics_give_the_selected_critical_field_limits</code> · <code>critical_continuation_uses_the_same_local_field_limit</code></span>
+
+        <div class="logic-note">
+          <h3>Local similarity is not global isolation</h3>
+          <p><code>a_local_self_similar_critical_region_need_not_have_a_flat_radial_tail</code> is a formal witness to the exact scope distinction.</p>
+        </div>
+      </section>
+
+      <section id="intermediate">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>Finite profile comparisons and critical continuation are different claims</h2>
+        </div>
+
+        <p class="lead">
+          The numerical input compares the radial metric actually plotted in Figure 4
+          with the selected similarity profile at nonempty finite samples. It retains an
+          approximate departure fit, significant scale separation, and a later
+          actual discrepancy. Critical continuation is not an output of that input.
+        </p>
+
+        <div class="equation" id="eq-intermediate">
+          X=(a,U^r,4*pi*r^2*rho,t*alpha/(n*r)), X*=(a(xi),U^r(xi),Omega(xi),N(xi)).<br>
+          gap=|eta-eta_c|&gt;0, K&gt;0, beta&gt;0, r1&gt;0, |r1-K*gap^beta|&lt;=delta1, delta1&gt;=0.<br>
+          0&lt;epsilon&lt;1, r1/epsilon&lt;epsilon*r0; samples S and observed set O are nonempty; Figure 4 selects O={radialMetric}.<br>
+          At every sample: t_i&lt;0, r1/epsilon&lt;r_i&lt;epsilon*r0, |X_j-X*_j|&lt;=delta_j for every measured j in O.<br>
+          A later point has t_later&lt;0, r_later=r1&gt;0, t_later&gt;t_i for every sample, and |X_j-X*_j|&gt;delta_j for some measured j in O.
+          <span class="condition">nonnegative comparison budgets; actual parameters rather than exact printed labels; finite evidence does not establish permanent nonconvergence</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="equation" id="eq-critical-continuation">
+          P(eta): for every xi&gt;0, X_j(-tau,C*tau^n*xi)-X*_j(xi) -&gt; 0 as tau-&gt;0+ for all four observables.<br>
+          Separate expectation: 0&lt;Delta&lt;eta_c, P(eta_c), and |eta-eta_c|&lt;Delta implies [P(eta) implies eta=eta_c].<br>
+          Nonzero gap inside this neighborhood plus that expectation implies not P(eta).
+          <span class="condition">fixed-coordinate pointwise convergence; no uniform estimate or critical-limit proof follows from finite samples</span>
+          <span class="eqno">(4a)</span>
+        </div>
+        <p id="evans-metric-only-scope">Figure 4 plots the radial metric, not all four fields. The formal numerical contract therefore selects only that observable and does not infer the unplotted fluid values. The original paper does not certify the finite error budgets. Full four-field persistence is a separate claim about the similarity-ansatz variables, not a consequence of the metric plot.</p>
+        <p id="evans-intermediate-scope">The finite comparison and its actual early/late witnesses are independent of the only-critical continuation expectation. The latter is an author expectation on a nonempty positive-parameter neighborhood, not a controlled numerical result. Eventual nonpersistence consumes that expectation separately. Full regularity and the Einstein-fluid evolution remain separate obligations.</p>
+        <p id="evans-intermediate-countermodels">The metric perturbations f(t)=(t+1)^2*(t+2)^2 and t^2*f(t) both vanish at t=-2 and t=-1 and are nonzero at t=-1/8. As t approaches zero, the first tends to four while the second tends to zero. Thus finite later departure can coexist with eventual return to the profile. A separate parameterized field family realizes only-critical persistence. These are field-consistency models, not Einstein-fluid solutions or original simulation data.</p>
+        <p id="evans-unobserved-fluid">A further countermodel preserves every sampled metric value but doubles the density. Its scaled-density discrepancy is one at (t,r)=(-1,1), despite exact metric agreement. A metric plot alone does not determine the fluid comparison.</p>
+        <p id="evans-departure-location">The selected later mismatch occurs at the actual departure radius r1 used by the approximate fit, below every compared sample radius. This does not locate the first breakdown time or an exact horizon. A countermodel agrees at all samples and differs only beyond r0=100; its mismatch at r=101 cannot establish departure at r1=1/100.</p>
+        <p id="evans-comparison-not-dynamics">A kinematic profile with n=C=1, a=1, U^r=0, Omega=1, N=-1 has exact sampled metric agreement with the polynomially perturbed evolution. Yet its radial Einstein constraint at (t,r)=(-1,1) would require 0=1. The formal countermodel therefore rejects a dynamical-solution inference from the finite comparison. It is not an Einstein-fluid solution or original numerical data.</p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Intermediate-asymptotic theorem</span><span class="status approximation">controlled numerical comparison</span></div>
+          <p>The supplied finite comparison constructs an inhabited transient window and ordered early/late field witnesses at a nonzero actual parameter gap. No local-asymptotic expectation or solved-profile certificate is assumed. These witnesses do not establish critical persistence or permanent nonconvergence.</p>
+          <span class="source-anchor"><code>finite_numerical_comparison_establishes_transient_similarity</code> · journal p. 1784 and Figs. 2–4</span>
+        </div>
+
+        <p><code>noncritical_nonpersistence_requires_the_separate_continuation_expectation</code> derives the stronger nonconvergence claim only after the independently stated only-critical expectation is supplied.</p>
+      </section>
+
+      <section id="interpretations">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>Calculated singular behavior and exponent agreement support—but do not prove—two larger interpretations</h2>
+        </div>
+
+        <h3>Singularity status</h3>
+        <p>
+          The singularity assessment derives a divergent curvature limit and a
+          vanishing boundary lapse from explicit calculation inputs. It also records
+          that nakedness is suggested, that nakedness is not established, and that
+          the precisely critical initial-data set is expected to have measure zero.
+        </p>
+
+        <div class="equation" id="eq-bound-central-clock">
+          s=-t&gt;0; rho_c(s)=lim_(r-&gt;0+) rho(-s,r), alpha_c(s)=lim_(r-&gt;0+) alpha(-s,r).<br>
+          tau=tau(s), d tau/ds=alpha_c(s)&gt;0; s=s(tau) is a local inverse, and both clocks approach zero from above.<br>
+          tau(s)/s^n -&gt; A_T&gt;0, s^(2*n)*rho_c(s) -&gt; A_rho&gt;0.<br>
+          rho_readout(tau)=rho_c(s(tau)) implies tau^2*rho_readout(tau) -&gt; A_T^2*A_rho.
+          <span class="condition">same selected profile and index; actual traces and inverse-clock substitution, not identification of coordinate time with proper time</span>
+        </div>
+        <div class="equation" id="eq-bound-boundary-lapse">
+          For every r&gt;0: alpha_b(r)=lim_(s-&gt;0+) alpha(-s,r), using the selected profile's lapse.<br>
+          alpha_b(r)/r^(1-1/n) -&gt; A_alpha&gt;0 as r-&gt;0+; the readout index equals that profile's index.
+          <span class="condition">negative-time limit at fixed positive radius; no direct substitution t=0 into the singular polar formula</span>
+        </div>
+        <p id="evans-clock-field-scope">The main calculation now supplies actual central traces, a lapse-defined proper clock, its local inverse and power scaling, and coordinate-time density scaling. Lean derives the proper-time density limit by reparameterization. The singularity result retains all central-density, clock, boundary-lapse, and profile-index bindings. The radiation Ricci-square identity remains a separate supplied geometric calculation; its tensor is computed from actual metric derivatives and its central readout is explicitly bound. Photon propagation is now encoded through actual trajectories; critical continuation and photon-family existence remain open.</p>
+        <p id="evans-clock-field-countermodels">A kinematic profile with n=2, C=1, a=1, U^r=0, Omega=xi^2, N=-1/xi has alpha_c(s)=2s and rho_c(s)=1/(4*pi*s^4). Its proper clock is tau=s^2, giving rho_readout=1/(4*pi*tau^2); the identity clock fails the lapse derivative condition. A doubled density readout has its own inverse-square scaling but fails the same-field binding. A separate profile has boundary lapse one, while the scaling readout 2*r^(3/23) equals two at r=1 and cannot represent that boundary. These are clock and field consistency tests, not Einstein-fluid solutions or certificates of the radiation curvature identity.</p>
+        <span class="source-anchor"><code>SelectedSingularityFieldBindingsAt</code> · <a href="../../PhysicsLogic/Papers/EvansColeman1994/SingularityFields.lean">Clock and field semantics</a></span>
+
+        <div class="equation" id="eq-bound-metric-curvature">
+          g_00=-alpha^2, g_ij=delta_ij+((a^2-1)/r^2)*x_i*x_j; g_0i=0.<br>
+          g^00=-1/alpha^2, g^ij=delta_ij+(1/a^2-1)*x_i*x_j/r^2.<br>
+          The real metric two-jet uses first and second derivatives of these metric functions.<br>
+          K(t,r)=g^(mu rho)*g^(nu sigma)*R_(mu nu)*R_(rho sigma), evaluated at (t,r,0,0).<br>
+          K_readout(tau)=lim_(r-&gt;0+) K(-s(tau),r), with s(tau) the inverse proper clock.
+          <span class="condition">t&lt;0, r&gt;0; C2 metric, positive lapse and radial metric, and coherent inverse and mixed derivatives; the pointwise identity K=(256/3)*pi^2*rho^2 remains a supplied calculation</span>
+        </div>
+        <p id="evans-metric-curvature-countermodels">A regular flat metric has K=0 even with separately assigned density rho=1/(4*pi*t^2) and radiation pressure p=rho/3. Its proper clock is tau=-t. A fictitious scalar readout 16/(3*tau^4) has the same density, satisfies the abstract radiation formula, and diverges, but fails the actual geometric-curvature binding. Radiation matter alone does not establish the metric identity. These are kinematic countermodels, not solutions of the Einstein-fluid equations.</p>
+        <span class="source-anchor"><a href="../../PhysicsLogic/Papers/EvansColeman1994/Curvature.lean">Actual metric and central curvature</a></span>
+
+        <div class="equation" id="eq-singularity">
+          tau^2 rho(tau) -&gt; A_T^2*A_rho&gt;0,
+          &nbsp;&nbsp;R_munu R^munu=(256/3)*pi^2*rho^2
+          <br>
+          imply R_munu R^munu -&gt; +infinity as tau-&gt;0+.
+          <br>
+          alpha(r)/r^(1-1/n) -&gt; A_alpha&gt;0,
+          &nbsp;&nbsp;n&gt;1 from a separate calibration margin
+          <br>
+          imply alpha(r) -&gt; 0 as r-&gt;0+.
+          <span class="condition">calculation inputs and an open calibration obligation; no nakedness or measure-zero premise</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p id="evans-singularity-calibration">The actual index is compared with the reported 1.1485 using an explicit error budget. The original paper does not certify this calibration bound. The lapse amplitude is not fixed to one, and its exponent is not forced to be exactly 297/2297. The limit deduction consumes the density and lapse calculations and the calibration margin separately.</p>
+        <p id="evans-measure-scope">The nakedness suggestion remains an independent interpretation. The likely measure-zero critical set is represented by a chosen measurable space, an actual set of critical initial data, and a reference measure; nullity is assumed only as an author expectation. The paper does not specify that measure. A singleton parameter has zero Lebesgue measure but unit Dirac measure, so fine tuning does not establish measure-independent nullity.</p>
+
+        <h3>Observed redshift needs signal transport</h3>
+        <div class="equation" id="eq-actual-photon-transport">
+          q(lambda)=(t(lambda),r(lambda)), 0&lt;=lambda&lt;=1; t'=E/alpha^2, r'=E/(alpha*a).<br>
+          p_t=-E, p_r=a^2*r'; p'_mu=(1/2)[partial_mu(-alpha^2)*(t')^2 + partial_mu(a^2)*(r')^2], mu=t,r.<br>
+          Both covector equations use derivatives of the actual continued metric along the trajectory.
+          <span class="condition">positive lapse, radial metric, radius and energy; C2 metric; affine parameter, not merely a null tangent</span>
+        </div>
+        <div class="equation" id="eq-photon-continuation">
+          The continued alpha and a match the selected profile for t&lt;0,r&gt;0.<br>
+          q(0)=(0,r_emit), r(1)=R&gt;r_emit&gt;0, with one fixed receiver radius R.<br>
+          Positive t' implies t(1)&gt;0. C2 continuity and the actual boundary limit imply alpha(q(0))=alpha_b(r_emit).<br>
+          Endpoint lapse, radial metric and energy are evaluated from this same trajectory and metric.
+          <span class="condition">critical continuation and photon-family existence remain open; the precritical profile alone does not provide the future geometry</span>
+        </div>
+        <p id="evans-photon-controls">In the unit flat metric, q(lambda)=(lambda+lambda^2,1+lambda+lambda^2) with E=1+2*lambda has the correct outgoing null position derivatives, but p'_t=-2 contradicts zero covector force. It is a non-affine parameterization, not parallel-transported photon momentum. A different flat family q(lambda)=((1-r)*lambda,r+(1-r)*lambda), E=1-r reaches the fixed observer at R=1 and satisfies both transport equations. It receives at t=1-r&gt;0 and cannot remain in the precritical patch. Correct propagation still does not imply matching a different selected lapse profile. These are geometric diagnostics, not critical Einstein-fluid solutions.</p>
+        <p id="evans-photon-scope">The redshift result now retains the selected metric continuation, actual affine photon propagation, and future reception. The original paper does not construct this continuation or photon family. The transfer-factor limit remains a separate explicit calculation input. Vanishing time derivatives of the metric along a propagated ray imply conserved coordinate energy; no stationarity is assumed in the general route.</p>
+        <div class="equation" id="evans-photon-independent">
+          Independent consumer: alpha=3, a=2, R=2, q(lambda)=((2/3)*(2-r_emit)*lambda,r_emit+(2-r_emit)*lambda), E=6*(2-r_emit).<br>
+          Actual propagation, boundary matching and future reception hold; the transfer amplitude is 1/3.<br>
+          Changing-clock consumer: alpha=t+1, a=1, q(lambda)=(sqrt(1+2*lambda)-1,1+lambda), E=sqrt(1+2*lambda).<br>
+          Both covector equations hold on 0&lt;=lambda&lt;=1. E(0)=1&lt;sqrt(3)=E(1), while nu(0)=nu(1)=1.<br>
+          <span class="condition">These are independent regular-domain transport models, not a construction of the critical radiation-fluid continuation.</span>
+        </div>
+        <span class="source-anchor"><a href="../../scripts/CheckIndependentReuse.lean">Independent transport and public-API proof checks</a></span>
+        <span class="source-anchor"><a href="../../PhysicsLogic/Papers/EvansColeman1994/PhotonPropagation.lean">Actual photon propagation and continuation</a></span>
+        <div class="equation" id="eq-observed-redshift">
+          g=-alpha^2 dt^2+a^2 dr^2, u=(1/alpha,0), k=(E/alpha^2,E/(alpha*a)).<br>
+          g(u,u)=-1, g(k,k)=0, E=-k_t, nu=-g(u,k)=E/alpha.<br>
+          nu_rec/nu_emit = alpha_emit * F, F=(E_rec/E_emit)/alpha_rec.<br>
+          alpha_emit -&gt; 0 and F -&gt; B&gt;0 imply nu_rec/nu_emit -&gt; 0 and z=nu_emit/nu_rec-1 -&gt; +infinity.
+          <span class="condition">positive endpoints; emitting lapse matched to the selected solution; transport and receiving-clock control are separate open obligations</span>
+          <span class="eqno">(5a)</span>
+        </div>
+        <p id="evans-observer-scope">The original paper does not calculate this sufficient transport condition. Coordinate photon energy is not assumed conserved, and the receiving lapse is not fixed to one. Endpoint nullness does not establish null-geodesic propagation between endpoints. The observed-redshift deduction uses lapse asymptotics, calibration, and transport, not curvature divergence, nakedness, or a measure-zero expectation.</p>
+        <p id="evans-observer-countermodels">With receiving lapse 3 and energy transfer 4/2, the transport amplitude is 2/3 and the measured redshift diverges. Unbounded energy gain can instead keep the frequency ratio equal to one despite a vanishing emitting lapse. Even conserved coordinate energy can leave that ratio equal to one when the receiving lapse vanishes too. These are endpoint consistency models, not claimed Einstein-fluid solutions or integrated photon trajectories.</p>
+        <span class="source-anchor"><code>lapse_and_observer_transport_establish_infinite_redshift</code> · closing paragraph, reconstructed sufficient condition</span>
+
+        <h3>Cross-model exponent status</h3>
+        <p>
+          Agreement of the radiation-fluid fitted exponent with the scalar-field
+          exponent is retained as evidence. The authors interpret the agreement as a
+          deep property of gravity, while the formal proposition explicitly denies
+          that a universal exponent has been mathematically established.
+        </p>
+
+        <div class="equation" id="eq-exponent">
+          γ<sub>radiation fluid</sub> agrees numerically with γ<sub>scalar field</sub>
+          <br>
+          ⇒ evidence for a deep gravitational property,
+          &nbsp;&nbsp;not a proof of one universal exponent.
+          <span class="condition">cross-matter interpretation rather than a universality theorem</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>Two explicit logical boundaries</h3>
+          <p><code>positive_curvature_and_the_radiation_identity_do_not_establish_a_singularity</code> exhibits bounded positive curvature satisfying the radiation identity. <code>vanishing_lapse_does_not_determine_unit_normalization</code> exhibits a vanishing lapse with normalization two. Neither example is asserted to solve the Einstein-fluid equations.</p>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Complete-paper theorem</span><span class="status deduction">assembly of independent routes</span></div>
+          <p>The conditional theorem assembles threshold scaling, the threshold-formula package, the actual similarity boundary-value solution and calibrated geometry, local representation under its author expectation, finite intermediate evidence, critical continuation and noncritical nonpersistence under a separate expectation, singularity limits with their actual density/clock/lapse bindings, and observed redshift under transport. Metric curvature and its central readout are now explicitly bound. The radiation identity is still an input, and critical continuation and photon-family existence remain open; full paper fidelity is not yet claimed.</p>
+          <span class="source-anchor"><code>paper_conclusions_from_independent_routes</code> · complete article</span>
+        </div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>The shared critical-collapse model extracts only threshold scaling</h2>
+        </div>
+
+        <p class="lead">
+          The reusable framework selects the one-parameter family, critical and
+          bracketing parameters, subcritical and supercritical evolutions, fitted
+          black-hole mass, exponent, and local regime. It retains model validity,
+          scale freedom, threshold outcomes, mass fit, positive exponent, and
+          vanishing threshold mass. Self-similarity, singularity, and cross-model
+          interpretation remain paper-local.
+        </p>
+
+        <table>
+          <caption class="table-caption">Shared realization boundary</caption>
+          <thead><tr><th>Included</th><th>Paper-local and excluded</th></tr></thead>
+          <tbody>
+            <tr><td>Threshold setup, dispersal/collapse split, black-hole mass, positive power-law fit, vanishing-mass bridge</td><td>ODE regularity construction, local non-global scope, intermediate attractor, nakedness discussion, scalar-field comparison</td></tr>
+          </tbody>
+        </table>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Direct nonvacuous shared-scaling theorem</span><span class="status deduction">completed physical route</span></div>
+          <p>The radiation-fluid threshold route derives the output-led shared proposition with exact selected semantics, an actual setup, and every completed scaling output retained together. Calculation and limit-bridge contracts are reconstructed rather than stored.</p>
+          <span class="source-anchor"><code>radiation_fluid_inputs_exhibit_nonvacuous_shared_critical_collapse_scaling</code></span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Source-sensitive structural explanation</span><span class="status deduction">typed numerical provenance</span></div>
+          <p>The raw Gaussian radiation-fluid threshold search, outcome calculation, mass fit, and limit bridge realize the distinct <code>radiationFluidThresholdSearchAndMassFit</code> token. The independent self-similar ODE construction is not a premise of this shared derivation.</p>
+          <span class="source-anchor"><code>evans_coleman_source_inputs_realize_structural_critical_collapse_scaling_explanation</code> · <code>evans_coleman_source_inputs_realize_source_structural_critical_collapse_scaling_explanation</code></span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Grounded shared-scaling theorem</span><span class="status deduction">semantic realization and transfer</span></div>
+          <p>The finite threshold setup, explicit theory use, world representation, and claim-transfer bridges ground the selected model without assuming the outcome calculation, mass fit, limiting bridge, route, or terminal result. Combining that grounding with the completed paper route transfers every shared claim to theory and world.</p>
+          <span class="source-anchor"><code>radiation_fluid_inputs_establish_grounded_shared_scaling</code> · <code>grounded_radiation_fluid_scaling_transfers_every_shared_claim</code></span>
+        </div>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-radiation" data-concept-definition><h3>Radiation-fluid family</h3><p>Spherical perfect-fluid data with p = ρ/3, an initially static Gaussian profile, and dimensionless strength parameter.</p><span class="source-anchor"><code>FluidAndInitialDataSetup</code></span></article>
+          <article class="concept-entry" id="concept-threshold" data-concept-definition><h3>Critical threshold</h3><p>The numerically validated strength separating dispersal below from black-hole formation above.</p><span class="source-anchor"><code>ThresholdSetup</code></span></article>
+          <article class="concept-entry" id="concept-scaling" data-concept-definition><h3>Black-hole mass scaling</h3><p>The fitted positive-power law and separately bridged vanishing-mass threshold limit.</p><span class="source-anchor"><code>MassScalingCalculation</code></span></article>
+          <article class="concept-entry" id="concept-selfsimilar" data-concept-definition><h3>Regular self-similar solution</h3><p>The ODE solution selected by regularity at the center, similarity boundary, and sonic point.</p><span class="source-anchor"><code>SelfSimilarConstructionCalculation</code></span></article>
+          <article class="concept-entry" id="concept-local" data-concept-definition><h3>Local—not global—scope</h3><p>Expected convergence of all four rescaled critical-evolution fields to the selected profile at fixed positive similarity coordinate, without global equality or a flat exterior.</p><span class="source-anchor"><code>LocalSimilarityScopeBridge</code> <code>SelectedLocalCriticalAsymptoticsAt</code></span></article>
+          <article class="concept-entry" id="concept-intermediate" data-concept-definition><h3>Intermediate asymptotic</h3><p>Finite field agreement in a separated scale window and a later mismatch; critical limiting persistence and its exclusion for nearby noncritical strengths need a separate expectation.</p><span class="source-anchor"><code>IntermediateAsymptoticCalculation</code> <code>PreciselyCriticalContinuationExpectation</code></span></article>
+          <article class="concept-entry" id="concept-singularity" data-concept-definition><h3>Qualified singularity</h3><p>Derived curvature and lapse limits, observed redshift under an explicit transport obligation, suggested nakedness, and chosen-measure nullity under an author expectation are distinct claims.</p><span class="source-anchor"><code>SelectedSingularityLimitsAt</code> <code>SelectedObservedRedshiftAt</code> <code>QualifiedSingularityInterpretation</code> <code>CriticalSetZeroMeasureExpectation</code></span></article>
+          <article class="concept-entry" id="concept-exponent" data-concept-definition><h3>Cross-model exponent agreement</h3><p>Numerical agreement with scalar-field collapse interpreted as deep structure without a universality proof.</p><span class="source-anchor"><code>CrossModelExponentInterpretation</code></span></article>
+          <article class="concept-entry" id="concept-shared" data-concept-definition><h3>Shared critical-scaling model</h3><p>The reusable threshold, outcome, mass-fit, positive-exponent, and vanishing-mass structure, with the radiation-fluid numerical derivation retained by a distinct typed token.</p><span class="source-anchor"><code>selectedCriticalCollapseModel</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Route inventory, non-implications, and formal provenance</h2></div>
+        <p>The source map declares six routes and twenty-four semantic claims. Coverage interprets every source atom, keeps raw contracts premise-free, and certifies every nonempty result step only after reconstructing its exact checked premises.</p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared outputs</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Numerical threshold and mass fit</td><td>—</td><td>Setup, outcomes, mass fit, limit bridge, critical scaling</td><td><span class="status approximation">controlled numerics + interpretation</span></td></tr>
+            <tr><td>Regular self-similar construction</td><td>None</td><td>Ansatz, calculation, non-asymptotic flatness, local expectation and conditional result</td><td><span class="status expectation">controlled calculation + author expectation</span></td></tr>
+            <tr><td>Finite comparison and continuation</td><td>None</td><td>Finite comparison, witnessed transient window, independent critical-continuation expectation, conditional noncritical nonpersistence</td><td><span class="status approximation">numerics + separate expectation</span></td></tr>
+            <tr><td>Singularity limits and qualifications</td><td>None</td><td>Curvature input, calibration, lapse input, derived limits, observer-transport obligation, observed redshift, nakedness interpretation, measure expectation</td><td><span class="status approximation">calculations + open obligations</span></td></tr>
+            <tr><td>Cross-matter exponent interpretation</td><td>—</td><td>Agreement and nonproof of universality</td><td><span class="status interpretation">interpretive inference</span></td></tr>
+            <tr><td>Complete paper assessment</td><td>All five prior routes</td><td>Complete conclusion record</td><td><span class="status deduction">logical assembly</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Threshold scaling · <code>threshold_scaling_route_is_semantically_realized</code></summary><div>Certifies premise-free setup, outcome, mass-fit, and limit-bridge contracts, then reopens all four checked claims before applying the scaling theorem.</div></details>
+        <details><summary>Local similarity · <code>local_self_similar_route_is_semantically_realized</code></summary><div>Certifies premise-free construction, non-asymptotic-flatness, and local-scope contracts, then reopens all four checked claims before applying the local-similarity theorem.</div></details>
+        <details><summary>Intermediate asymptotics · <code>intermediate_asymptotic_route_is_semantically_realized</code></summary><div>Reopens only the finite-comparison premise to derive transient evidence, independently of the local representation. It separately introduces the only-critical expectation, and uses that additional premise when deriving noncritical nonpersistence.</div></details>
+        <details><summary>Singularity · <code>qualified_singularity_route_is_semantically_realized</code></summary><div>Reopens the three calculation/calibration premises to derive the actual limits. Observed redshift uses a separate transport obligation and does not depend on curvature divergence. Nakedness and measure-zero claims are introduced separately with interpretive and author-expectation status.</div></details>
+        <details><summary>Exponent · <code>cross_model_exponent_route_is_semantically_realized</code></summary><div>Certifies agreement, interpretation, and absence of mathematical universality proof.</div></details>
+        <details><summary>Complete assessment · <code>complete_assessment_route_is_semantically_realized</code></summary><div>Uses all five certificates only for dependency availability, then reopens the five checked outputs and assembles the complete conclusion record.</div></details>
+
+        <h3>Selected formal non-implications</h3>
+        <p>The summary counts the independent Lean fidelity inventory. This table illustrates selected paper-local or shared-framework witnesses; it does not define that inventory.</p>
+        <table><thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead><tbody>
+          <tr><td>Radiation-fluid setup, Gaussian normalization, supercritical domain, and exponent estimate</td><td>The printed black-hole mass-fit relation</td><td><code>named_critical_scaling_does_not_supply_printed_radiation_fluid_formulas</code></td></tr>
+          <tr><td>A local self-similar critical region</td><td>An asymptotically flat global spacetime</td><td><code>a_local_self_similar_critical_region_need_not_have_a_flat_radial_tail</code></td></tr>
+          <tr><td>Near-critical approach to the profile</td><td>Exact persistent self-similarity</td><td><code>finite_field_agreement_does_not_establish_pointwise_critical_persistence</code></td></tr>
+          <tr><td>Positive curvature and the radiation identity</td><td>A divergent curvature limit</td><td><code>positive_curvature_and_the_radiation_identity_do_not_establish_a_singularity</code></td></tr>
+          <tr><td>A vanishing lapse</td><td>Unit normalization</td><td><code>vanishing_lapse_does_not_determine_unit_normalization</code></td></tr>
+          <tr><td>A Lebesgue-null critical parameter</td><td>Nullity for a different measure</td><td><code>a_single_critical_parameter_is_not_null_for_every_measure</code></td></tr>
+          <tr><td>Numerical exponent agreement</td><td>A mathematically established universal exponent</td><td><code>numerical_exponent_agreement_does_not_prove_universal_exponent</code></td></tr>
+        </tbody></table>
+
+        <div class="logic-note"><h3>Value-level countermodel boundary</h3><p>The scaling witness retains the radiation equation of state, exact Gaussian density and mass normalization, dimensionless strength, positive supercritical fit domain, and the reported exponent using equality-valued approximation relations while its selected black-hole mass falsifies the fitted law. The non-implication therefore does not rely on a truth-value label.</p></div>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source-map structure. <code>routes_have_exact_predecessor_graph</code>, <code>source_contracts_are_independent_hypotheses</code>, <code>result_steps_apply_exact_semantic_inputs</code>, and <code>dependent_routes_consume_checked_outputs</code> guard the premise graph. <code>route_semantic_realization_is_exhaustive</code> covers all six routes. Status audits retain controlled numerical, physical-scope, and interpretive ancestry.</p></div>
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>C. R. Evans and J. S. Coleman, <em>Observation of Critical Phenomena and Self-Similarity in the Gravitational Collapse of Radiation Fluid</em>, Physical Review Letters 72 (1994), 1782–1785. All page and figure locators above are stored in <code>SourceMap.lean</code>.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> This cross-reference records public theorems in the primary paper module and the source-map vocabularies. Supporting semantics are in <code>EvansColeman1994/Similarity.lean</code>, <code>EvansColeman1994/Construction.lean</code>, <code>EvansColeman1994/AcousticCharacteristics.lean</code>, <code>EvansColeman1994/Regularity.lean</code>, <code>EvansColeman1994/Singularity.lean</code>, <code>EvansColeman1994/SingularityFields.lean</code>, <code>EvansColeman1994/Curvature.lean</code>, <code>EvansColeman1994/PhotonPropagation.lean</code>, and <code>EvansColeman1994/Intermediate.lean</code>. The main routes use these actual physical contracts. Mathematical existence and calibration remain explicit inputs; the radiation-curvature calculation and photon propagation remain explicit obligations.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (64)</h3>
+            <p class="identifier-run"><code>radiation_equation_of_state_specializes_to_one_third_density</code><span aria-hidden="true"> · </span><code>gaussian_density_is_positive_for_positive_strength</code><span aria-hidden="true"> · </span><code>initial_mass_formula_reconstructs_dimensionless_strength</code><span aria-hidden="true"> · </span><code>named_critical_scaling_does_not_supply_printed_radiation_fluid_formulas</code><span aria-hidden="true"> · </span><code>original_threshold_fit_retains_critical_strength_mass_law_and_independent_grids</code><span aria-hidden="true"> · </span><code>finite_polar_slices_remain_strictly_outside_the_horizon</code><span aria-hidden="true"> · </span><code>density_asymptotics_and_radiation_geometry_establish_curvature_divergence</code><span aria-hidden="true"> · </span><code>source_redshift_lapse_tends_to_zero_at_the_central_singularity</code><span aria-hidden="true"> · </span><code>local_asymptotics_give_the_selected_critical_field_limits</code><span aria-hidden="true"> · </span><code>lapse_and_observer_transport_establish_infinite_redshift</code><span aria-hidden="true"> · </span><code>calculated_curvature_and_lapse_asymptotics_establish_the_selected_limits</code><span aria-hidden="true"> · </span><code>threshold_setup_retains_selected_initial_data_formula_package</code><span aria-hidden="true"> · </span><code>mass_scaling_calculation_retains_selected_formula_package</code><span aria-hidden="true"> · </span><code>threshold_fit_retains_original_critical_strength_coefficient_and_grids</code><span aria-hidden="true"> · </span><code>threshold_and_mass_scaling_retain_selected_formula_package</code><span aria-hidden="true"> · </span><code>threshold_and_mass_scaling_retain_printed_radiation_fluid_formulas</code><span aria-hidden="true"> · </span><code>relative_extrapolation_derives_the_actual_radiation_threshold_mass_limit</code><span aria-hidden="true"> · </span><code>radiation_source_inputs_exhibit_nonvacuous_threshold_mass_scaling</code><span aria-hidden="true"> · </span><code>the_construction_calculation_solves_the_selected_boundary_value_problem</code><span aria-hidden="true"> · </span><code>self_similar_route_retains_sonic_regular_eigenvalue_and_nonflat_asymptotics</code><span aria-hidden="true"> · </span><code>the_constructed_similarity_index_is_admissible</code><span aria-hidden="true"> · </span><code>the_constructed_sonic_surface_is_a_fluid_characteristic</code><span aria-hidden="true"> · </span><code>calibrated_similarity_construction_excludes_asymptotic_flatness</code><span aria-hidden="true"> · </span><code>critical_continuation_uses_the_same_local_field_limit</code><span aria-hidden="true"> · </span><code>near_critical_calculation_has_a_nonzero_actual_parameter_gap</code><span aria-hidden="true"> · </span><code>noncritical_nonpersistence_requires_the_separate_continuation_expectation</code><span aria-hidden="true"> · </span><code>critical_collapse_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>paper_inputs_make_shared_threshold_setup</code><span aria-hidden="true"> · </span><code>shared_setup_recovers_paper_threshold_setup</code><span aria-hidden="true"> · </span><code>paper_outcome_calculation_realizes_shared_calculation</code><span aria-hidden="true"> · </span><code>paper_mass_fit_realizes_shared_calculation</code><span aria-hidden="true"> · </span><code>paper_limit_bridge_realizes_shared_bridge</code><span aria-hidden="true"> · </span><code>radiation_fluid_inputs_make_shared_route_applicable</code><span aria-hidden="true"> · </span><code>evans_coleman_source_inputs_realize_structural_critical_collapse_scaling_explanation</code><span aria-hidden="true"> · </span><code>evans_coleman_source_inputs_realize_source_structural_critical_collapse_scaling_explanation</code><span aria-hidden="true"> · </span><code>radiation_fluid_inputs_establish_shared_scaling</code><span aria-hidden="true"> · </span><code>radiation_fluid_inputs_exhibit_nonvacuous_shared_critical_collapse_scaling</code><span aria-hidden="true"> · </span><code>established_radiation_fluid_scaling_realizes_every_shared_claim</code><span aria-hidden="true"> · </span><code>evans_coleman_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>radiation_fluid_inputs_establish_grounded_shared_scaling</code><span aria-hidden="true"> · </span><code>grounded_radiation_fluid_scaling_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>regularity_calculation_constructs_local_self_similar_solution</code><span aria-hidden="true"> · </span><code>finite_numerical_comparison_establishes_transient_similarity</code><span aria-hidden="true"> · </span><code>radiation_fluid_inputs_establish_qualified_critical_scaling</code><span aria-hidden="true"> · </span><code>paper_conclusions_from_independent_routes</code><span aria-hidden="true"> · </span><code>a_local_self_similar_critical_region_need_not_have_a_flat_radial_tail</code><span aria-hidden="true"> · </span><code>local_profile_convergence_does_not_assert_exact_field_equality</code><span aria-hidden="true"> · </span><code>numerical_exponent_agreement_does_not_prove_universal_exponent</code><span aria-hidden="true"> · </span><code>radiation_equation_of_state_does_not_impose_acoustic_sonic_regularity</code><span aria-hidden="true"> · </span><code>regularity_at_the_center_does_not_imply_sonic_point_regularity</code><span aria-hidden="true"> · </span><code>regular_acoustic_sonic_point_does_not_select_the_nonlinear_eigenvalue</code><span aria-hidden="true"> · </span><code>calibrated_similarity_index_is_not_the_black_hole_mass_exponent</code><span aria-hidden="true"> · </span><code>calibrated_profile_geometry_does_not_have_a_flat_radial_tail</code><span aria-hidden="true"> · </span><code>metric_derived_nonzero_mass_tail_excludes_zero_ratio</code><span aria-hidden="true"> · </span><code>synthetic_two_point_data_satisfy_both_finite_grid_fits</code><span aria-hidden="true"> · </span><code>a_positive_critical_strength_does_not_supply_the_published_threshold</code><span aria-hidden="true"> · </span><code>the_mass_exponent_does_not_supply_the_fitted_mass_coefficient</code><span aria-hidden="true"> · </span><code>one_discretization_scale_does_not_supply_a_second_mass_fit</code><span aria-hidden="true"> · </span><code>two_observed_mass_decades_do_not_supply_an_all_scale_mass_law</code><span aria-hidden="true"> · </span><code>two_exact_finite_grid_fits_do_not_establish_a_zero_threshold_mass</code><span aria-hidden="true"> · </span><code>a_finite_mass_estimator_is_not_an_exact_apparent_horizon</code><span aria-hidden="true"> · </span><code>a_positive_threshold_error_budget_does_not_identify_the_exact_critical_point</code><span aria-hidden="true"> · </span><code>a_calibrated_printed_threshold_need_not_be_exact</code><span aria-hidden="true"> · </span><code>the_black_hole_mass_exponent_does_not_determine_the_lapse_redshift</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (8)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>threshold_scaling_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>local_self_similar_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>intermediate_asymptotic_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>qualified_singularity_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>cross_model_exponent_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>complete_assessment_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (19)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>source_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_checked_outputs</code><span aria-hidden="true"> · </span><code>scaling_result_retains_controlled_numerical_status</code><span aria-hidden="true"> · </span><code>local_similarity_retains_calculation_and_scope_status</code><span aria-hidden="true"> · </span><code>finite_comparison_does_not_inherit_local_scope_expectation</code><span aria-hidden="true"> · </span><code>sonic_characteristic_depends_on_construction_not_scope_expectation</code><span aria-hidden="true"> · </span><code>intermediate_result_retains_numerical_status</code><span aria-hidden="true"> · </span><code>critical_continuation_is_not_a_finite_numerical_consequence</code><span aria-hidden="true"> · </span><code>eventual_nonpersistence_inherits_the_only_critical_expectation</code><span aria-hidden="true"> · </span><code>singularity_result_retains_interpretive_status</code><span aria-hidden="true"> · </span><code>singularity_limits_use_calculations_and_calibration_not_interpretation</code><span aria-hidden="true"> · </span><code>critical_set_nullity_remains_an_expectation_not_a_limit_calculation</code><span aria-hidden="true"> · </span><code>observed_redshift_requires_transport_but_not_curvature_or_nakedness</code><span aria-hidden="true"> · </span><code>exponent_result_retains_interpretive_status</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (25)</h3>
+            <p class="identifier-run"><code>thresholdSetup</code><span aria-hidden="true"> · </span><code>thresholdOutcomeCalculation</code><span aria-hidden="true"> · </span><code>massScalingCalculation</code><span aria-hidden="true"> · </span><code>vanishingMassBridge</code><span aria-hidden="true"> · </span><code>establishedCriticalScaling</code><span aria-hidden="true"> · </span><code>selfSimilarConstructionSetup</code><span aria-hidden="true"> · </span><code>selfSimilarConstructionCalculation</code><span aria-hidden="true"> · </span><code>sonicCharacteristic</code><span aria-hidden="true"> · </span><code>notAsymptoticallyFlat</code><span aria-hidden="true"> · </span><code>localSimilarityScopeBridge</code><span aria-hidden="true"> · </span><code>localSelfSimilarResult</code><span aria-hidden="true"> · </span><code>intermediateAsymptoticCalculation</code><span aria-hidden="true"> · </span><code>intermediateAsymptoticResult</code><span aria-hidden="true"> · </span><code>criticalContinuationExpectation</code><span aria-hidden="true"> · </span><code>noncriticalNonpersistence</code><span aria-hidden="true"> · </span><code>curvatureCalculation</code><span aria-hidden="true"> · </span><code>indexCalibration</code><span aria-hidden="true"> · </span><code>lapseCalculation</code><span aria-hidden="true"> · </span><code>singularityLimits</code><span aria-hidden="true"> · </span><code>observerTransport</code><span aria-hidden="true"> · </span><code>observedRedshift</code><span aria-hidden="true"> · </span><code>qualifiedSingularityInterpretation</code><span aria-hidden="true"> · </span><code>criticalSetMeasureZeroExpectation</code><span aria-hidden="true"> · </span><code>crossModelExponentInterpretation</code><span aria-hidden="true"> · </span><code>completePaperConclusions</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (25)</h3>
+            <p class="identifier-run"><code>thresholdSetup</code><span aria-hidden="true"> · </span><code>outcomeCalculation</code><span aria-hidden="true"> · </span><code>massCalculation</code><span aria-hidden="true"> · </span><code>limitBridge</code><span aria-hidden="true"> · </span><code>criticalScaling</code><span aria-hidden="true"> · </span><code>similaritySetup</code><span aria-hidden="true"> · </span><code>similarityCalculation</code><span aria-hidden="true"> · </span><code>sonicCharacteristic</code><span aria-hidden="true"> · </span><code>notAsymptoticallyFlat</code><span aria-hidden="true"> · </span><code>localScopeBridge</code><span aria-hidden="true"> · </span><code>localSimilarityResult</code><span aria-hidden="true"> · </span><code>intermediateCalculation</code><span aria-hidden="true"> · </span><code>intermediateResult</code><span aria-hidden="true"> · </span><code>criticalContinuationExpectation</code><span aria-hidden="true"> · </span><code>noncriticalNonpersistence</code><span aria-hidden="true"> · </span><code>curvatureCalculation</code><span aria-hidden="true"> · </span><code>indexCalibration</code><span aria-hidden="true"> · </span><code>lapseCalculation</code><span aria-hidden="true"> · </span><code>singularityLimits</code><span aria-hidden="true"> · </span><code>observerTransport</code><span aria-hidden="true"> · </span><code>observedRedshift</code><span aria-hidden="true"> · </span><code>singularityInterpretation</code><span aria-hidden="true"> · </span><code>measureZeroExpectation</code><span aria-hidden="true"> · </span><code>exponentInterpretation</code><span aria-hidden="true"> · </span><code>completeResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (25)</h3>
+            <p class="identifier-run"><code>stateThresholdSetup</code><span aria-hidden="true"> · </span><code>calculateThresholdOutcomes</code><span aria-hidden="true"> · </span><code>fitBlackHoleMassScaling</code><span aria-hidden="true"> · </span><code>stateVanishingMassBridge</code><span aria-hidden="true"> · </span><code>inferCriticalScaling</code><span aria-hidden="true"> · </span><code>stateSimilaritySetup</code><span aria-hidden="true"> · </span><code>calculateSelfSimilarSolution</code><span aria-hidden="true"> · </span><code>deriveSonicCharacteristic</code><span aria-hidden="true"> · </span><code>retainNonAsymptoticFlatness</code><span aria-hidden="true"> · </span><code>stateLocalScopeBridge</code><span aria-hidden="true"> · </span><code>inferLocalSimilarityResult</code><span aria-hidden="true"> · </span><code>calculateIntermediateAsymptotic</code><span aria-hidden="true"> · </span><code>inferIntermediateAsymptotic</code><span aria-hidden="true"> · </span><code>retainCriticalContinuationExpectation</code><span aria-hidden="true"> · </span><code>deriveNoncriticalNonpersistence</code><span aria-hidden="true"> · </span><code>importCurvatureCalculation</code><span aria-hidden="true"> · </span><code>stateIndexCalibration</code><span aria-hidden="true"> · </span><code>importLapseCalculation</code><span aria-hidden="true"> · </span><code>deriveSingularityLimits</code><span aria-hidden="true"> · </span><code>stateObserverTransport</code><span aria-hidden="true"> · </span><code>deriveObservedRedshift</code><span aria-hidden="true"> · </span><code>retainQualifiedSingularityInterpretation</code><span aria-hidden="true"> · </span><code>retainMeasureZeroExpectation</code><span aria-hidden="true"> · </span><code>retainCrossModelExponentInterpretation</code><span aria-hidden="true"> · </span><code>assembleCompleteResult</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (6)</h3>
+            <p class="identifier-run"><code>thresholdScaling</code><span aria-hidden="true"> · </span><code>localSelfSimilarConstruction</code><span aria-hidden="true"> · </span><code>intermediateAsymptotics</code><span aria-hidden="true"> · </span><code>qualifiedSingularity</code><span aria-hidden="true"> · </span><code>crossModelExponent</code><span aria-hidden="true"> · </span><code>completeAssessment</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (6)</h3>
+            <p class="identifier-run"><code>numericalThresholdAndMassFit</code><span aria-hidden="true"> · </span><code>regularSelfSimilarConstruction</code><span aria-hidden="true"> · </span><code>localIntermediateAttractor</code><span aria-hidden="true"> · </span><code>singularityScopeInterpretation</code><span aria-hidden="true"> · </span><code>crossMatterExponentInterpretation</code><span aria-hidden="true"> · </span><code>completePaperAssessment</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="thresholdScaling">
+        <h3 data-route-field="identifier"><code>thresholdScaling</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>numericalThresholdAndMassFit</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateThresholdSetup</code>, <code>calculateThresholdOutcomes</code>, <code>fitBlackHoleMassScaling</code>, <code>stateVanishingMassBridge</code>, <code>inferCriticalScaling</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>thresholdSetup</code>, <code>outcomeCalculation</code>, <code>massCalculation</code>, <code>limitBridge</code>, <code>criticalScaling</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="localSelfSimilarConstruction">
+        <h3 data-route-field="identifier"><code>localSelfSimilarConstruction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>regularSelfSimilarConstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSimilaritySetup</code>, <code>calculateSelfSimilarSolution</code>, <code>retainNonAsymptoticFlatness</code>, <code>deriveSonicCharacteristic</code>, <code>stateLocalScopeBridge</code>, <code>inferLocalSimilarityResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>similaritySetup</code>, <code>similarityCalculation</code>, <code>notAsymptoticallyFlat</code>, <code>sonicCharacteristic</code>, <code>localScopeBridge</code>, <code>localSimilarityResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="intermediateAsymptotics">
+        <h3 data-route-field="identifier"><code>intermediateAsymptotics</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>localIntermediateAttractor</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateIntermediateAsymptotic</code>, <code>inferIntermediateAsymptotic</code>, <code>retainCriticalContinuationExpectation</code>, <code>deriveNoncriticalNonpersistence</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>intermediateCalculation</code>, <code>intermediateResult</code>, <code>criticalContinuationExpectation</code>, <code>noncriticalNonpersistence</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="qualifiedSingularity">
+        <h3 data-route-field="identifier"><code>qualifiedSingularity</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>singularityScopeInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>importCurvatureCalculation</code>, <code>stateIndexCalibration</code>, <code>importLapseCalculation</code>, <code>deriveSingularityLimits</code>, <code>stateObserverTransport</code>, <code>deriveObservedRedshift</code>, <code>retainQualifiedSingularityInterpretation</code>, <code>retainMeasureZeroExpectation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>curvatureCalculation</code>, <code>indexCalibration</code>, <code>lapseCalculation</code>, <code>singularityLimits</code>, <code>observerTransport</code>, <code>observedRedshift</code>, <code>singularityInterpretation</code>, <code>measureZeroExpectation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="crossModelExponent">
+        <h3 data-route-field="identifier"><code>crossModelExponent</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>crossMatterExponentInterpretation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>retainCrossModelExponentInterpretation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>exponentInterpretation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeAssessment">
+        <h3 data-route-field="identifier"><code>completeAssessment</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>thresholdScaling</code>, <code>localSelfSimilarConstruction</code>, <code>intermediateAsymptotics</code>, <code>qualifiedSingularity</code>, <code>crossModelExponent</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong> This edition translates proposition-valued Lean content into physics prose while preserving independent routes, numerical scope, local representation, and qualified interpretation.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/EvansColeman1994.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/EvansColeman1994/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/EvansColeman1994/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-radiation","label":"Setup: radiation fluid","terms":["radiation-fluid family","perfect radiation fluid","Gaussian family"]},
+      {"target":"concept-threshold","label":"Numerics: critical threshold","terms":["critical threshold","threshold search","critical strength"]},
+      {"target":"concept-scaling","label":"Result: mass scaling","terms":["black-hole mass scaling","mass power law","vanishing-mass threshold"]},
+      {"target":"concept-selfsimilar","label":"Calculation: self-similarity","terms":["regular self-similar solution","self-similar construction","continuously self-similar solution"]},
+      {"target":"concept-local","label":"Scope: local not global","terms":["local—not global—scope","local critical region","non-asymptotically flat"]},
+      {"target":"concept-intermediate","label":"Result: intermediate asymptotic","terms":["intermediate asymptotic","intermediate attractor","near-critical approach"]},
+      {"target":"concept-singularity","label":"Interpretation: singularity","terms":["qualified singularity","nakedness","curvature singularity"]},
+      {"target":"concept-exponent","label":"Interpretation: exponent","terms":["cross-model exponent agreement","scalar-field exponent","universal exponent"]},
+      {"target":"concept-shared","label":"Framework: critical scaling","terms":["shared critical-scaling model","shared scaling","reusable framework"]},
+      {"target":"eq-threshold","label":"Equation 1: threshold split","terms":["subcritical data disperse","supercritical data form a black hole"]},
+      {"target":"eq-mass-scaling","label":"Equation 2: mass law","terms":["exponent near 0.36","positive-power limit"]},
+      {"target":"eq-similarity","label":"Equation 3: regularity","terms":["sonic-point regularity","similarity index"]},
+      {"target":"eq-intermediate","label":"Equation 4: attractor","terms":["exact-critical retention","noncritical departure"]},
+      {"target":"eq-singularity","label":"Equation 5: singularity scope","terms":["infinite redshift","measure-zero critical set"]},
+      {"target":"eq-exponent","label":"Equation 6: exponent status","terms":["deep gravitational property","universality proof"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

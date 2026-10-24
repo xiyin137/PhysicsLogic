@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the complete logical structure encoded in the PhysicsLogic formalization of the TKNN 1982 quantized Hall-conductance argument.">
+  <title>Quantized Hall Conductance in a Two-Dimensional Periodic Potential — Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic · Paper-first edition</span><span>Lean-extracted article 169</span></div>
+      <p class="kicker">Formal reconstruction · rational magnetic flux, generalized Bloch conditions, magnetic Brillouin zone, bulk Kubo response, occupied-band curvature, boundary phase winding, integer Hall conductance, weak-potential Harper and Diophantine calculations, tight binding, conditional gap-preserving deformation, irrational-flux limit, and explicit response scope</p>
+      <h1>Quantized Hall Conductance in a Two-Dimensional Periodic Potential</h1>
+      <p class="subtitle">How a gapped magnetic-band Kubo formula becomes an integer response—and exactly where the interpolation, field-strength, disorder, and irrational-flux qualifications enter</p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> D. J. Thouless, M. Kohmoto, M. P. Nightingale, and M. den Nijs</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div><span class="meta-label">Formal object</span><span class="meta-value"><code>PhysicsLogic.Papers.TKNN1982</code></span></div>
+        <div><span class="meta-label">Physical result</span><span class="meta-value">For a selected noninteracting two-dimensional electron gas in a uniform perpendicular magnetic field and a cell-periodic potential with rational flux per cell, a supplied magnetic Bloch calculation produces a Hamiltonian family over a closed magnetic momentum two-cycle. In a weak-electric-field linear-response regime, selected nonoverlapping occupied subbands below a Fermi-level gap admit a Kubo-to-curvature calculation. Boundary return up to phase, a Stokes/phase-winding calculation, integrality of the curvature, and conductance normalization then make the Hall response an integer multiple of a selected conductance unit. In the controlled weak-potential branch, the selected gap retains <code>r = s_r q + t_r p</code> with <code>2 |s_r| &lt; p</code>, and the Hall response retains <code>sigma_xy = (e^2/h)(t_v + N - 1)</code>; the tight-binding branch remains separate. Their interpolation is only conditionally stable: the invariant cannot change while the gaps remain open, the authors believe the relevant gaps do remain open, and the formalization retains their explicit lack of proof. The irrational-flux result likewise requires a rational approximating sequence, persistence of the selected gap, constancy of the response, and a limiting calculation. Strong-electric-field tunneling and unrestricted disorder or interactions lie outside the established route.</span></div>
+        <div><span class="meta-label">Argument architecture</span><span class="meta-value">8 routes · 22 semantic claims · 22 sourced steps · 59 primary theorems · 10 coverage theorems · 4 physical-principle steps · 11 paper-derivation steps · 3 controlled-approximation steps · 1 deformation-argument step · 1 author-expectation step · 1 open-obligation step · 1 interpretive-inference step · 8 countermodels · 11 source-map audits · 2 grounded shared models</span></div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The formal argument is a three-stage bulk derivation followed by four qualified extensions. First, generalized magnetic Bloch conditions turn the rational-flux periodic electron problem into a Hamiltonian family over a closed magnetic Brillouin zone. Second, the bulk Kubo calculation and velocity-to-state-derivative conversion identify the selected Hall response with an occupied-subband curvature integral. Third, local analyticity, boundary return up to phase, Stokes’s theorem, phase winding, and normalization turn that curvature response into an integer multiple of the conductance unit.</p>
+        <p>The weak-potential and strong-potential routes then perform distinct calculations. The former uses a Landau-level expansion, Harper equation, gap evolution, the equation-(9) Diophantine relation <code>r = s_r q + t_r p</code> with <code>2 |s_r| &lt; p</code>, and the equation-(11) response <code>sigma_xy = (e^2/h)(t_v + N - 1)</code>; the latter uses a magnetic tight-binding difference equation and interchange of the rational-flux roles. Lean retains these two displayed weak-potential formulas at value level without inventing a numerical table that is not encoded in the formalization.</p>
+        <p>Topological stability is not allowed to swallow its hypothesis. The deformation calculation says that the invariant cannot change if the relevant gaps stay open. A separate evidence claim records both the authors’ expectation of gap nonclosure and their statement that they had no proof. The scope route similarly carries weak-field linear response, possible strong-field tunneling, restricted disorder, and a gap-preserving rational approximation to irrational flux. The complete theorem is the conjunction of all seven component results with these qualifications intact.</p>
+      </div>
+
+      <p class="source-discipline"><strong>Source discipline.</strong> Every system assumption, calculation, relation, and qualifier below comes only from <code>TKNN1982.lean</code>, <code>SourceMap.lean</code>, and <code>Coverage.lean</code>. The magnetic Bloch reduction, Kubo manipulation, Stokes argument, Harper equation, tight-binding equation, deformation claim, and flux-limit calculation remain named proposition-valued inputs; equations (9) and (11) are explicit value-level propositions retained inside the weak-potential result. Each selected result step recovers its inherited result, local setup, and independent implication-shaped contract from a checked premise map before applying the paper theorem. One premise-aware step helper and one dependency-aware route helper enforce that boundary uniformly; no route-output shortcut or ignored-premise certificate supplies the conclusion.</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#magnetic-bloch">2 · Magnetic Bloch family</a>
+      <a href="#kubo">3 · Kubo curvature</a>
+      <a href="#integer">4 · Integer response</a>
+      <a href="#potential-limits">5 · Two potential limits</a>
+      <a href="#deformation">6 · Gap caveat</a>
+      <a href="#scope">7 · Scope and irrational flux</a>
+      <a href="#shared-models">8 · Shared models</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <p>The selected Hall coefficient is an actual derivative of transverse current with respect to electric field at zero electric field, with the magnetic background fixed. <code>integer_quantization_has_actual_differential_response</code> uses the positive quantum and the checked normalization. <code>weak_potential_total_index_includes_filled_landau_levels</code> derives the total index without identifying it with the separately selected gap invariant. These statements do not imply an exact finite-field current ratio or gap preservation along an interpolation.</p>
+
+      <section id="architecture">
+        <div class="section-head"><span class="section-number">01</span><h2>A three-stage quantization chain feeds four independent qualified extensions</h2></div>
+        <p class="lead dropcap">The magnetic Bloch, Kubo curvature, and integer-quantization routes form the common trunk. Once the integer response is established, weak-potential, tight-binding, deformation-stability, and scope/irrational-flux routes branch independently. Each branch consumes the certified trunk result through the checked premise map of the step that uses it rather than restating it inside a local setup. The final route extracts and collects all seven component outputs from its own premise map; it does not use one approximation as a substitute for another.</p>
+
+        <p><code>TKNNTypes</code> keeps descriptions, electron systems, potentials, fields, flux ratios, cells, momentum spaces, Hamiltonian families, subband sectors, response data, invariants, deformation data, and limiting sequences abstract. <code>PaperFramework</code> selects the paper’s concrete objects and supplies proposition-valued physical relations. No data field carries a proof of the desired quantized response.</p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node primary"><strong>1 · Magnetic Bloch reduction</strong><span>2D noninteracting gas · uniform perpendicular field · periodic potential · rational cell flux · closed magnetic momentum two-cycle</span></div>
+          <div class="route-arrow" aria-hidden="true">Hamiltonian family + velocity derivatives ↓</div>
+          <div class="route-node entropy"><strong>2 · Bulk Kubo curvature</strong><span>isolated occupied subbands · Fermi-level gap · local analyticity · linear response · curvature integral</span></div>
+          <div class="route-arrow" aria-hidden="true">boundary phase patching + Stokes calculation ↓</div>
+          <div class="route-node warning"><strong>3 · Integer Hall quantization</strong><span>curvature integral = integer invariant · response = invariant × conductance unit</span></div>
+          <div class="route-arrow" aria-hidden="true">four independent descendants ↓</div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node mode"><strong>4 · Weak potential</strong><span>Landau-level expansion · Harper equation · equation-(9) gap label · equation-(11) Hall response</span></div></div>
+            <div class="route-branch"><div class="route-node mode"><strong>5 · Tight binding</strong><span>magnetic difference equation · interchange of flux roles · explicit subband values</span></div></div>
+          </div>
+          <div class="route-columns">
+            <div class="route-branch"><div class="route-node warning"><strong>6 · Deformation stability</strong><span>gap open ⇒ invariant fixed · gap nonclosure expected but unproved</span></div></div>
+            <div class="route-branch"><div class="route-node warning"><strong>7 · Scope and irrational flux</strong><span>weak field · tunneling risk · restricted disorder · persistent-gap rational limit</span></div></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">all component outputs ↓</div>
+          <div class="route-node primary"><strong>8 · Complete scoped result</strong><span>bulk quantization + both potential limits + conditional deformation + response and flux-limit qualifications</span></div>
+          <figcaption id="route-caption">Figure 1. The eight source-mapped routes. The final certificate includes the three common-trunk routes transitively as well as the four declared branch dependencies.</figcaption>
+        </figure>
+
+        <table><caption class="table-caption">Epistemic ledger</caption><thead><tr><th>Ingredient</th><th>Status</th><th>Retained logical boundary</th></tr></thead><tbody>
+          <tr><td>Magnetic-band, gapped-subband, and phase-patching setups</td><td><span class="status principle">physical principles</span></td><td>They select the noninteracting periodic bulk system and its linear-response regime.</td></tr>
+          <tr><td>Bloch, Kubo, Stokes, Harper, Diophantine, and tight-binding calculations</td><td><span class="status paper-derivation">paper derivations</span></td><td>Lean uses their exact outputs; it does not rederive the analytic calculations.</td></tr>
+          <tr><td>Weak-potential and tight-binding limits</td><td><span class="status approximation">controlled approximations</span></td><td>Each explicit subband calculation is confined to its own potential regime.</td></tr>
+          <tr><td>Gap-preserving interpolation</td><td><span class="status deformation">deformation argument</span></td><td>Invariant stability is conditional on every relevant gap remaining open.</td></tr>
+          <tr><td>Gap nonclosure</td><td><span class="status expectation">author expectation</span> <span class="status open">open obligation</span></td><td>The authors’ belief and their explicit absence of proof are both retained.</td></tr>
+          <tr><td>Irrational-flux passage</td><td><span class="status approximation">controlled approximation</span> <span class="status interpretation">interpretive inference</span></td><td>The selected gap must persist and the response must remain constant along the rational sequence.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="magnetic-bloch">
+        <div class="section-head"><span class="section-number">02</span><h2>Rational flux and generalized Bloch conditions produce the magnetic momentum family</h2></div>
+        <p class="lead">The selected description is valid in the selected linear-response regime and models a noninteracting two-dimensional electron gas. A uniform perpendicular magnetic field and a potential periodic on the magnetic unit cell jointly govern the system. The flux ratio through that cell is rational.</p>
+
+        <div class="equation" id="eq-flux">
+          α = (flux per magnetic cell),
+          &nbsp;&nbsp; α ∈ ℚ.
+          <span class="condition"><code>MagneticBlochSetup</code></span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>The supplied <code>MagneticBlochCalculation</code> derives generalized magnetic Bloch conditions, a closed two-cycle magnetic momentum space, a Hamiltonian family over that space, and the representation of velocity operators as Hamiltonian derivatives.</p>
+
+        <div class="equation conclusion" id="eq-bloch">
+          rational-flux periodic magnetic system
+          + generalized Bloch calculation
+          <br>
+          ⇒ closed magnetic Brillouin zone + momentum-indexed Hamiltonian family
+          + velocity-derivative identity.
+          <span class="condition"><code>generalized_bloch_conditions_yield_momentum_hamiltonian_family</code></span>
+          <span class="eqno">(2)</span>
+        </div>
+      </section>
+
+      <section id="kubo">
+        <div class="section-head"><span class="section-number">03</span><h2>The bulk Kubo formula becomes an occupied-subband curvature response</h2></div>
+        <p class="lead">The next setup selects occupied subbands of the magnetic Hamiltonian family. They are nonoverlapping, the Fermi level lies in a gap above them, and they are locally analytic over the magnetic Brillouin zone. The Hall response is selected in a regime where linear response applies.</p>
+
+        <p><code>KuboCurvatureCalculation</code> retains the actual bulk Kubo sum: a self-adjoint Hamiltonian, complete orthonormal eigenstates, occupied and empty sectors, energies, Hermitian velocity operators, and convergence. The gap is a positive separation from the Fermi energy. Conversion to state derivatives and identification with the momentum-space curvature integral remain explicit mathematical inputs.</p>
+
+        <div class="equation conclusion" id="eq-kubo">
+          <span class="formula">sigma_H = i (e^2 / (A hbar)) S_dH = i (e^2 hbar / A) S_v</span>
+          <small>S_v sums antisymmetric velocity matrix-element products over occupied-to-empty transitions, divided by their squared energy differences. The derivative operators are hbar times the velocities.</small>
+          <span class="condition"><code>Kubo_formula_yields_momentum_space_curvature_response</code></span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <p>This result is not yet integrality. The Kubo identity gives a curvature representation, but the route still needs global boundary phase information and the separate Stokes/winding calculation.</p>
+      </section>
+
+      <section id="integer">
+        <div class="section-head"><span class="section-number">04</span><h2>Boundary return up to phase converts curvature into an integer Hall response</h2></div>
+        <p class="lead">Local analyticity does not imply that a single phase choice exists globally. The quantization setup instead requires the selected subbands to return up to phase on the boundary of the magnetic momentum cell. The supplied calculation applies Stokes’s theorem, evaluates the boundary phase winding, identifies the curvature integral with an integer invariant C, and normalizes the response by the selected conductance unit G<sub>0</sub>.</p>
+
+        <div class="equation conclusion" id="eq-integer">
+          Curv<sub>occ</sub>(MBZ) ↔ C,
+          &nbsp;&nbsp; C ∈ ℤ,
+          &nbsp;&nbsp; σ<sub>H</sub> = C G<sub>0</sub>.
+          <span class="condition"><code>phase_patching_and_Stokes_yield_integer_quantized_Hall_response</code></span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <p><code>IntegerQuantizedHallResult</code> retains the entire Kubo result, boundary phase return, Stokes calculation, integrality relation, and conductance normalization. The Lean semantics identify G<sub>0</sub> with e<sup>2</sup>/h for nonzero charge and positive Planck constant, and identify the Hall coefficient with an actual zero-electric-field current derivative.</p>
+
+        <div class="logic-note warning"><h3>Two missing implications stay missing</h3><p><code>a_gap_without_the_Kubo_identity_does_not_quantize_the_response</code> blocks the step from a gap alone to quantization. <code>a_curvature_formula_without_phase_patching_does_not_supply_integrality</code> blocks the step from local curvature alone to an integer.</p></div>
+      </section>
+
+      <section id="potential-limits">
+        <div class="section-head"><span class="section-number">05</span><h2>Weak periodic potential and tight binding compute subband values by different routes</h2></div>
+        <p class="lead">Both branches inherit the integer Hall result, but each adds its own controlled potential regime and its own supplied calculation.</p>
+
+        <div class="route-columns">
+          <article class="argument-rail"><h3>Weak-potential route</h3><p><code>WeakPotentialCalculation</code> supplies a Landau-level expansion, derives the Harper equation, calculates weak-anisotropy gap changes, retains equation (9) for the selected gap invariant, and retains equation (11) for the weak-potential Hall response.</p><p class="source-anchor"><code>Harper_and_Diophantine_calculations_fix_weak_potential_subband_values</code> · <code>weak_potential_result_retains_equation_nine_diophantine_formula</code> · <code>weak_potential_result_retains_equation_eleven_conductance_formula</code></p></article>
+          <article class="argument-rail"><h3>Tight-binding route</h3><p><code>TightBindingCalculation</code> derives the magnetic difference equation, interchanges the two rational-flux roles through the tight-binding duality, and computes the corresponding strong-potential subband Hall values.</p><p class="source-anchor"><code>tight_binding_difference_equation_fixes_strong_potential_values</code></p></article>
+        </div>
+
+        <div class="equation" id="eq-diophantine">
+          <div class="equation-label">TKNN equation (9): selected weak-potential gap label</div>
+          <div class="equation-body"><span class="math">r = s<sub>r</sub> q + t<sub>r</sub> p, &nbsp; 2 |s<sub>r</sub>| &lt; p</span></div>
+          <p>The formalization also identifies the selected integer invariant with the chosen <span class="math">t<sub>r</sub></span> coefficient.</p>
+          <span class="source-anchor"><code>EquationNineDiophantineGapFormulaAt</code></span>
+        </div>
+
+        <div class="equation conclusion" id="eq-weak-hall">
+          <div class="equation-label">TKNN equation (11): selected weak-potential Hall response</div>
+          <div class="equation-body"><span class="math">&sigma;<sub>xy</sub> = (e<sup>2</sup>/h)(t<sub>&nu;</sub> + N - 1)</span></div>
+          <p>N &ge; 1. The gap label t<sub>&nu;</sub> and the total occupied-sector index t<sub>&nu;</sub> + N - 1 are distinct; filled lower Landau levels contribute to the latter. The numerical subband table is not imported.</p>
+          <span class="source-anchor"><code>EquationElevenWeakHallConductanceFormulaAt</code></span>
+        </div>
+
+        <p>A named Diophantine-selection predicate alone does not supply equation (9), and a named calculated-subband predicate alone does not supply equation (11): <code>named_Diophantine_gap_invariant_does_not_supply_equation_nine_formula</code> and <code>named_weak_subband_values_do_not_supply_equation_eleven_formula</code> block both shortcuts. Nor does total integer quantization force equal fractional values among subbands: <code>a_quantized_total_response_does_not_give_equal_fractional_subband_values</code> rules out that shortcut.</p>
+      </section>
+
+      <section id="deformation">
+        <div class="section-head"><span class="section-number">06</span><h2>The weak-to-isotropic interpolation preserves the invariant only if no relevant gap closes</h2></div>
+        <p class="lead">The selected deformation connects the tractable weak-anisotropy Harper problem to the isotropic problem. Its calculation has an implication as its output, not an unconditional conclusion.</p>
+
+        <div class="equation conclusion" id="eq-deformation">
+          all relevant gaps remain open along the deformation
+          <br>
+          ⇒ the selected integer invariant cannot change.
+          <span class="condition"><code>ConditionalDeformationCalculation</code></span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <p>The separate evidence claim <code>gapNonclosureExpectation</code> is interpreted as a conjunction: the authors believe every relevant gap remains open, and they have no proof that this is so. <code>deformation_gives_conditional_stability_but_not_a_gap_nonclosure_proof</code> carries both facts into <code>DeformationAssessment</code>.</p>
+
+        <div class="logic-note warning"><h3>Topological stability does not prove its own hypothesis</h3><p><code>invariant_stability_if_a_gap_stays_open_does_not_prove_gap_nonclosure</code> formalizes the independence. The source-map audit <code>deformation_result_retains_expectational_and_open_status</code> verifies that the route output inherits both author-expectation and open-obligation status.</p></div>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><span class="section-number">07</span><h2>Linear response, tunneling, restricted disorder, and the irrational-flux limit bound the result</h2></div>
+        <p class="lead"><code>ScopeCalculation</code> starts from the integer result and returns seven scope statements. The selected field is weak enough for linear response; a stronger field can tunnel across a small gap; disorder is restricted so that the band-gap argument remains applicable; a rational-flux sequence approaches the selected irrational flux; the selected gap persists along it; the Hall response stays constant while the gap persists; and the irrational-flux response is obtained by the limit.</p>
+
+        <div class="equation conclusion" id="eq-irrational">
+          α<sub>n</sub> ∈ ℚ,
+          &nbsp; α<sub>n</sub> → α<sub>irr</sub>,
+          &nbsp; selected gap persists,
+          &nbsp; σ<sub>H</sub>(α<sub>n</sub>) is constant
+          <br>
+          ⇒ σ<sub>H</sub>(α<sub>irr</sub>) is obtained by the rational-flux limit.
+          <span class="condition"><code>linear_response_and_gap_persistence_bound_the_paper_scope</code></span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <p>The passage is classified as a controlled approximation followed by an interpretive inference. <code>scope_result_retains_controlled_and_interpretive_status</code> audits those inherited statuses. Linear-response quantization does not exclude strong-electric-field tunneling, and the periodic noninteracting route does not cover arbitrary disorder or interactions; the two corresponding countermodels make both boundaries explicit.</p>
+
+        <div class="logic-note"><h3>One paper-local flux object serves both routes</h3><p>The Lean framework passes <code>selectedFluxRatio</code> both to <code>fluxPerCellIsRational</code> in the magnetic Bloch setup and to <code>rationalFluxSequenceApproachesIrrationalFlux</code> in the limiting route. Rational and irrational are not encoded as mutually exclusive constructors of <code>FluxRatio</code>; the formal conclusion therefore records both named predicates on the selected object rather than proving a type-level passage between disjoint flux classes.</p></div>
+
+        <div class="equation conclusion" id="eq-complete">
+          magnetic Bloch result + Kubo curvature result + integer quantization
+          <br>
+          + weak-potential result + tight-binding result
+          + conditional deformation assessment + qualified flux-limit result
+          <br>
+          ⇒ complete scoped TKNN result.
+          <span class="condition"><code>independent_routes_establish_complete_scoped_result</code></span>
+          <span class="eqno">(7)</span>
+        </div>
+      </section>
+
+      <section id="shared-models">
+        <div class="section-head"><span class="section-number">08</span><h2>Two shared models extract different levels of the same integer-response route</h2></div>
+        <p class="lead">The first adapter is curvature specific. <code>toTopologicalTransverseResponseContext</code> retains the selected description, system, magnetic momentum two-cycle, occupied sector, response, curvature integral, integer invariant, conductance unit, regime, and gap-preserving deformation. <code>integer_result_establishes_shared_topological_response</code> directly conjoins the inhabited gapped family with the curvature identity, integrality, and normalization outputs; the implication-valued generic route is recovered from that result.</p>
+
+        <p>The deformation adapter keeps TKNN's caveat intact. <code>conditional_deformation_realizes_shared_stability_calculation</code> exports only the implication from an actually open gap to invariant stability. <code>deformation_inputs_select_shared_gap_preserving_stability_setup</code> requires a separate proof that every relevant gap remains open; author expectation and the recorded lack of proof do not discharge it. Only <code>deformation_inputs_and_open_gap_establish_shared_stability</code> reaches the output-led shared stability result.</p>
+
+        <p>The curvature-specific adapter now retains the derivational source rather than only the common response. <code>magnetic_Kubo_and_phase_inputs_make_shared_topological_response_route_applicable</code> executes the raw magnetic-Bloch, Kubo-curvature, and phase-winding stages. <code>magnetic_Kubo_and_phase_inputs_realize_structural_topological_response_explanation</code> records the ordinary route-bounded explanation, while <code>magnetic_Kubo_and_phase_inputs_realize_source_structural_topological_response_explanation</code> additionally requires the typed TKNN source relation. The stronger <code>magnetic_Kubo_phase_and_open_gap_inputs_realize_source_protected_topological_response_transfer</code> also consumes the independent actual-gap premise and conditional deformation calculation. None of these steps identifies magnetic momentum with the many-body boundary-twist torus used by Niu-Thouless-Wu.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Source-sensitive topological response</span><span class="status deduction">raw derivation + raw open-gap route</span></div><p>The source token distinguishes TKNN's one-particle magnetic-band derivation even when the quantized response and protected transfer agree with another paper.</p><span class="source-anchor">journal pp. 406-407 · Eqs. (1)-(5) · Stokes and phase winding · conditional gap-nonclosure argument</span></div>
+
+        <p>The second adapter is coarser. <code>toGappedBandHallContext</code> records the periodic noninteracting two-dimensional system, selected occupied band sector, Fermi-level gap, linear response, integer Hall index, conductance, and conductance quantum. TKNN's local derivation still reaches integrality before normalization, but the shared contract treats index and transport normalization as sibling outputs so that it does not force that order on Haldane 1988. <code>integer_result_realizes_shared_gapped_band_quantization</code> establishes that abstraction, while <code>integer_result_realizes_every_shared_gapped_band_claim</code> recovers each shared claim.</p>
+
+        <p>The shared framework also retains a value-bearing source readout for the original TKNN mechanism: nonzero uniform rational magnetic flux, generalized magnetic Bloch boundary conditions, the Kubo velocity identity, boundary-phase winding, <code>r = s*q + t*p</code>, <code>2*|s| &lt; p</code>, and <code>sigma_xy = (e^2/h)*(t + N - 1)</code>. Independent controls reject missing magnetic boundaries, altered gap arithmetic, equal fractional subbands, an invented proof of interpolation-gap nonclosure, deletion of strong-field tunneling, and extrapolation to arbitrary disorder or interactions.</p>
+
+        <p>The source-sensitive projection keeps the route that earned this result. <code>TKNNGappedBandHallDerivation</code> selects the magnetic-Bloch, Kubo-curvature, Stokes, boundary-phase-winding, and normalization derivation. <code>TKNNGappedBandHallDerivationObtains</code> interprets that token by the six raw paper-local setup and calculation contracts. <code>magnetic_Kubo_and_phase_inputs_make_shared_gapped_band_hall_route_applicable</code> reconstructs the shared route from those inputs, and <code>magnetic_Kubo_and_phase_inputs_realize_source_structural_gapped_band_hall_explanation</code> records this source without identifying it with Haldane's spectral-flow/Středa calculation.</p>
+
+        <div class="theorem-box"><div class="theorem-title"><span>Source-sensitive Hall explanation</span><span class="status deduction">raw ordered derivation + shared route</span></div><p>The same scoped integer-normalized response has a TKNN-specific derivational source. The theorem consumes neither a shared established result nor a nonvacuous endpoint.</p><span class="source-anchor"><code>magnetic_Kubo_and_phase_inputs_realize_structural_gapped_band_hall_explanation</code> · <code>magnetic_Kubo_and_phase_inputs_realize_source_structural_gapped_band_hall_explanation</code> · journal p. 406, Eqs. (4)-(5) and the following phase-winding argument</span></div>
+
+        <p>Both adapters prove exact selected-model semantics and keep physical grounding separate from formal route establishment. The curvature-specific grounding requires the selected magnetic momentum family, occupied nonoverlapping sector, Fermi gap, Hall response, and linear-response regime. The coarser grounding requires TKNN's magnetic Bloch and occupied-sector setup. Neither assumes curvature integrality, conductance normalization, or the completed response. Explicit theory-use, represented-world, and claim-transfer inputs connect each model to <code>TKNNTheory</code> and <code>TKNNWorld</code>. The two grounded transfer theorems then carry every shared claim both to the noninteracting magnetic-band theory and to the selected two-dimensional electron-gas world.</p>
+
+        <div class="logic-note"><h3>Grounding is an input-bearing bridge</h3><p>The adapters do not declare that an abstract model automatically represents the physical world. <code>topological_response_model_inputs_establish_theory_model_grounding</code> requires the selected gapped magnetic family; <code>gapped_band_hall_model_inputs_establish_theory_model_grounding</code> requires <code>SharedGappedBandHallSetup</code>. Both additionally require theory use, world representation, and claim transfer, while neither assumes its technical outputs.</p></div>
+      </section>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Concept guide</h2></div>
+        <p>Highlighted terms in the article lead to these paper-local meanings.</p>
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-system" data-concept-definition><h3>Selected magnetic electron system</h3><p>A noninteracting two-dimensional electron gas governed by a uniform perpendicular field and a cell-periodic potential in the selected linear-response description.</p><span class="source-anchor"><code>MagneticBlochSetup</code></span></article>
+          <article class="concept-entry" id="concept-rational-flux" data-concept-definition><h3>Rational flux per cell</h3><p>The paper-local flux-ratio condition that makes the generalized magnetic Bloch construction available.</p><span class="source-anchor"><code>fluxPerCellIsRational</code></span></article>
+          <article class="concept-entry" id="concept-mbz" data-concept-definition><h3>Magnetic Brillouin zone</h3><p>The selected magnetic momentum space, calculated to be a closed two-cycle carrying the Hamiltonian family.</p><span class="source-anchor"><code>MagneticBlochResult</code></span></article>
+          <article class="concept-entry" id="concept-gap" data-concept-definition><h3>Selected gapped occupied sector</h3><p>Nonoverlapping occupied subbands with the Fermi level in a gap above them, locally analytic over the magnetic momentum space.</p><span class="source-anchor"><code>KuboCurvatureSetup</code></span></article>
+          <article class="concept-entry" id="concept-kubo" data-concept-definition><h3>Kubo–curvature reduction</h3><p>The supplied bulk linear-response calculation converting velocity matrix elements to state derivatives and identifying the Hall response with a momentum-space curvature integral.</p><span class="source-anchor"><code>KuboCurvatureCalculation</code></span></article>
+          <article class="concept-entry" id="concept-phase" data-concept-definition><h3>Boundary phase patching</h3><p>The return of the selected subbands up to phase around the momentum-cell boundary, together with the Stokes and winding calculation needed for integrality.</p><span class="source-anchor"><code>IntegerQuantizationSetup</code> · <code>IntegerQuantizationCalculation</code></span></article>
+          <article class="concept-entry" id="concept-integer" data-concept-definition><h3>Integer Hall response</h3><p>The complete result relating Kubo curvature, boundary phase winding, an integer invariant, and the selected conductance unit.</p><span class="source-anchor"><code>IntegerQuantizedHallResult</code></span></article>
+          <article class="concept-entry" id="concept-harper" data-concept-definition><h3>Weak-potential Harper route</h3><p>The controlled Landau-level, Harper-equation, and gap-change calculation retaining equation (9), <code>r = s_r q + t_r p</code> with <code>2 |s_r| &lt; p</code>, and equation (11), <code>sigma_xy = (e^2/h)(t_v + N - 1)</code>.</p><span class="source-anchor"><code>WeakPotentialResult</code></span></article>
+          <article class="concept-entry" id="concept-tight" data-concept-definition><h3>Tight-binding route</h3><p>The controlled magnetic difference-equation calculation with interchanged rational-flux roles and strong-potential subband values.</p><span class="source-anchor"><code>TightBindingResult</code></span></article>
+          <article class="concept-entry" id="concept-deformation" data-concept-definition><h3>Conditional deformation stability</h3><p>The implication from gap persistence along the weak-to-isotropic deformation to invariance of the selected integer.</p><span class="source-anchor"><code>ConditionalDeformationCalculation</code></span></article>
+          <article class="concept-entry" id="concept-expectation" data-concept-definition><h3>Unproved gap-nonclosure expectation</h3><p>The conjunction of the authors’ belief that all relevant gaps remain open and their explicit statement that they have no proof.</p><span class="source-anchor"><code>gapNonclosureExpectation</code></span></article>
+          <article class="concept-entry" id="concept-flux-limit" data-concept-definition><h3>Irrational-flux limit</h3><p>The response obtained from a rational approximating sequence only under selected-gap persistence and response constancy.</p><span class="source-anchor"><code>ScopeAndIrrationalFluxResult</code></span></article>
+          <article class="concept-entry" id="concept-scope" data-concept-definition><h3>Response scope</h3><p>Weak-field linear response, possible strong-field tunneling, and the restriction on disorder needed to retain the band-gap argument.</p><span class="source-anchor"><code>ScopeCalculation</code></span></article>
+          <article class="concept-entry" id="concept-topological-model" data-concept-definition><h3>Shared topological-response model</h3><p>The curvature-specific reusable model containing the closed parameter space, gapped sector, response identity, integrality, normalization, and deformation stability.</p><span class="source-anchor"><code>toTopologicalTransverseResponseContext</code></span></article>
+          <article class="concept-entry" id="concept-band-model" data-concept-definition><h3>Shared gapped-band Hall model</h3><p>The coarser reusable conclusion from a periodic noninteracting gapped band sector with sibling integer-index and transport-normalization calculations.</p><span class="source-anchor"><code>toGappedBandHallContext</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory/model grounding</h3><p>The explicit bridges connecting each shared model to the noninteracting magnetic-band theory and selected two-dimensional electron-gas world.</p><span class="source-anchor"><code>TKNNTheory</code> · <code>TKNNWorld</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">B</span><h2>Formal correspondence and completeness audit</h2></div>
+        <p class="lead">Every source-mapped route, claim, and step appears below, followed by every theorem in the primary, source-map, and coverage files.</p>
+
+        <h3>All eight source routes</h3>
+        <table><thead><tr><th>Route / kind</th><th>Declared dependency</th><th>Output</th><th>Epistemic profile</th></tr></thead><tbody>
+          <tr><td><code>magneticBlochReduction</code><br><code>generalizedMagneticBlochConstruction</code></td><td>None</td><td><code>magneticBlochResult</code></td><td>Physical setup + paper calculation</td></tr>
+          <tr><td><code>KuboCurvature</code><br><code>bulkLinearResponseReduction</code></td><td><code>magneticBlochReduction</code></td><td><code>KuboCurvatureResult</code></td><td>Physical setup + paper calculation</td></tr>
+          <tr><td><code>integerQuantization</code><br><code>boundaryPhaseTopologicalQuantization</code></td><td><code>KuboCurvature</code></td><td><code>integerQuantizedHallResult</code></td><td>Physical setup + paper calculation</td></tr>
+          <tr><td><code>weakPotential</code><br><code>HarperDiophantineCalculation</code></td><td><code>integerQuantization</code></td><td><code>weakPotentialResult</code></td><td>Controlled approximation + paper calculation</td></tr>
+          <tr><td><code>tightBinding</code><br><code>strongPotentialDifferenceEquation</code></td><td><code>integerQuantization</code></td><td><code>tightBindingResult</code></td><td>Controlled approximation + paper calculation</td></tr>
+          <tr><td><code>deformationStability</code><br><code>qualifiedGapPreservingDeformation</code></td><td><code>integerQuantization</code></td><td><code>deformationAssessment</code></td><td>Deformation + expectation + open obligation</td></tr>
+          <tr><td><code>scopeAndIrrationalFlux</code><br><code>responseAndFluxLimitQualification</code></td><td><code>integerQuantization</code></td><td><code>scopeAndIrrationalFluxResult</code></td><td>Controlled approximation + interpretation</td></tr>
+          <tr><td><code>completeScopedResult</code><br><code>completePaperAssessment</code></td><td><code>weakPotential</code>, <code>tightBinding</code>, <code>deformationStability</code>, <code>scopeAndIrrationalFlux</code></td><td><code>completeScopedResult</code></td><td>Checked composition</td></tr>
+        </tbody></table>
+
+        <details><summary>Magnetic Bloch reduction · <code>magnetic_bloch_reduction_route_is_semantically_realized</code></summary><div><code>stateMagneticBlochSetup</code>, <code>calculateMagneticBlochFamily</code>, and <code>deriveMagneticBlochResult</code>.</div></details>
+        <details><summary>Kubo curvature · <code>Kubo_curvature_route_is_semantically_realized</code></summary><div><code>stateKuboCurvatureSetup</code>, <code>calculateKuboCurvature</code>, and <code>deriveKuboCurvatureResult</code>.</div></details>
+        <details><summary>Integer quantization · <code>integer_quantization_route_is_semantically_realized</code></summary><div><code>stateIntegerQuantizationSetup</code>, <code>calculateIntegerQuantization</code>, and <code>deriveIntegerQuantizedHallResult</code>.</div></details>
+        <details><summary>Weak potential · <code>weak_potential_route_is_semantically_realized</code></summary><div><code>stateWeakPotentialSetup</code>, <code>calculateWeakPotentialValues</code>, and <code>deriveWeakPotentialResult</code>.</div></details>
+        <details><summary>Tight binding · <code>tight_binding_route_is_semantically_realized</code></summary><div><code>stateTightBindingSetup</code>, <code>calculateTightBindingValues</code>, and <code>deriveTightBindingResult</code>.</div></details>
+        <details><summary>Deformation stability · <code>deformation_stability_route_is_semantically_realized</code></summary><div><code>stateDeformationStabilitySetup</code>, <code>calculateConditionalDeformationStability</code>, <code>recordGapNonclosureExpectation</code>, and <code>deriveDeformationAssessment</code>.</div></details>
+        <details><summary>Scope and irrational flux · <code>scope_and_irrational_flux_route_is_semantically_realized</code></summary><div><code>calculateScopeAndIrrationalLimit</code> supplies the independent scope contract; <code>deriveScopeAndIrrationalFluxResult</code> applies it to the certified integer result and retains the qualified limit.</div></details>
+        <details><summary>Complete scoped result · <code>complete_scoped_result_route_is_semantically_realized</code></summary><div><code>assembleCompleteScopedResult</code> recovers all seven certified component outputs from its checked premise map.</div></details>
+
+        <h3>All twenty-two source-mapped claims and steps</h3>
+        <table><thead><tr><th>Claim / atom</th><th>Source step</th><th>Meaning</th><th>Role · justification</th></tr></thead><tbody>
+          <tr><td><code>magneticBlochSetup</code></td><td><code>stateMagneticBlochSetup</code></td><td>Periodic rational-flux magnetic electron system</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>magneticBlochCalculation</code></td><td><code>calculateMagneticBlochFamily</code></td><td>Generalized Bloch, closed momentum space, Hamiltonian and velocity data</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>magneticBlochResult</code></td><td><code>deriveMagneticBlochResult</code></td><td>Established magnetic momentum family</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>KuboCurvatureSetup</code></td><td><code>stateKuboCurvatureSetup</code></td><td>Selected isolated occupied subbands, gap, analyticity, and linear response</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>KuboCurvatureCalculation</code></td><td><code>calculateKuboCurvature</code></td><td>Kubo and state-derivative calculation</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>KuboCurvatureResult</code></td><td><code>deriveKuboCurvatureResult</code></td><td>Hall response as momentum-space curvature integral</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>integerQuantizationSetup</code></td><td><code>stateIntegerQuantizationSetup</code></td><td>Boundary return up to phase</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>integerQuantizationCalculation</code></td><td><code>calculateIntegerQuantization</code></td><td>Stokes, winding, integrality, and response normalization</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>integerQuantizedHallResult</code></td><td><code>deriveIntegerQuantizedHallResult</code></td><td>Integer-multiple Hall conductance</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>weakPotentialSetup</code></td><td><code>stateWeakPotentialSetup</code></td><td>Weak periodic-potential regime</td><td>Setup · controlled approximation</td></tr>
+          <tr><td><code>weakPotentialCalculation</code></td><td><code>calculateWeakPotentialValues</code></td><td>Landau, Harper, gap, equation-(9) Diophantine, and equation-(11) Hall calculation</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>weakPotentialResult</code></td><td><code>deriveWeakPotentialResult</code></td><td>Weak-potential result retaining equations (9) and (11)</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>tightBindingSetup</code></td><td><code>stateTightBindingSetup</code></td><td>Strong-potential tight-binding regime</td><td>Setup · controlled approximation</td></tr>
+          <tr><td><code>tightBindingCalculation</code></td><td><code>calculateTightBindingValues</code></td><td>Difference equation, flux-role duality, and subband values</td><td>Intermediate · paper derivation</td></tr>
+          <tr><td><code>tightBindingResult</code></td><td><code>deriveTightBindingResult</code></td><td>Explicit tight-binding subband Hall values</td><td>Main · paper derivation</td></tr>
+          <tr><td><code>deformationStabilitySetup</code></td><td><code>stateDeformationStabilitySetup</code></td><td>Weak-to-isotropic Harper deformation</td><td>Setup · physical principle</td></tr>
+          <tr><td><code>conditionalDeformationCalculation</code></td><td><code>calculateConditionalDeformationStability</code></td><td>Gap-open implication for invariant stability</td><td>Intermediate · deformation argument</td></tr>
+          <tr><td><code>gapNonclosureExpectation</code></td><td><code>recordGapNonclosureExpectation</code></td><td>Gap nonclosure believed; proof absent</td><td>Evidence · author expectation</td></tr>
+          <tr><td><code>deformationAssessment</code></td><td><code>deriveDeformationAssessment</code></td><td>Conditional stability with unresolved gap obligation</td><td>Main · open obligation</td></tr>
+          <tr><td><code>scopeCalculation</code></td><td><code>calculateScopeAndIrrationalLimit</code></td><td>Field, tunneling, disorder, persistent-gap, and flux-limit analysis</td><td>Intermediate · controlled approximation</td></tr>
+          <tr><td><code>scopeAndIrrationalFluxResult</code></td><td><code>deriveScopeAndIrrationalFluxResult</code></td><td>Qualified irrational-flux response</td><td>Main · interpretive inference</td></tr>
+          <tr><td><code>completeScopedResult</code></td><td><code>assembleCompleteScopedResult</code></td><td>Conjunction of every component result</td><td>Main · paper derivation</td></tr>
+        </tbody></table>
+
+        <h3>All forty-eight primary theorems</h3>
+        <p><strong>Ten paper-local route and formula-projection theorems.</strong> <code>generalized_bloch_conditions_yield_momentum_hamiltonian_family</code>, <code>Kubo_formula_yields_momentum_space_curvature_response</code>, <code>phase_patching_and_Stokes_yield_integer_quantized_Hall_response</code>, <code>Harper_and_Diophantine_calculations_fix_weak_potential_subband_values</code>, <code>weak_potential_result_retains_equation_nine_diophantine_formula</code>, <code>weak_potential_result_retains_equation_eleven_conductance_formula</code>, <code>tight_binding_difference_equation_fixes_strong_potential_values</code>, <code>deformation_gives_conditional_stability_but_not_a_gap_nonclosure_proof</code>, <code>linear_response_and_gap_persistence_bound_the_paper_scope</code>, and <code>independent_routes_establish_complete_scoped_result</code>.</p>
+
+        <p><strong>Sixteen topological-response realization, stability, explanation, and grounding theorems.</strong> <code>topological_response_model_retains_paper_semantics</code>, <code>magnetic_band_inputs_select_shared_topological_response_setup</code>, <code>integer_result_establishes_shared_topological_response</code>, <code>magnetic_Kubo_and_phase_inputs_make_shared_topological_response_route_applicable</code>, <code>magnetic_Kubo_and_phase_inputs_realize_structural_topological_response_explanation</code>, <code>magnetic_Kubo_and_phase_inputs_realize_source_structural_topological_response_explanation</code>, <code>integer_result_exhibits_nonvacuous_shared_topological_transverse_response</code>, <code>deformation_inputs_select_shared_gap_preserving_stability_setup</code>, <code>conditional_deformation_realizes_shared_stability_calculation</code>, <code>deformation_inputs_and_open_gap_establish_shared_stability</code>, <code>deformation_inputs_and_open_gap_exhibit_nonvacuous_shared_stability</code>, <code>deformation_inputs_and_open_gap_realize_protected_prediction_transfer</code>, <code>magnetic_Kubo_phase_and_open_gap_inputs_realize_source_protected_topological_response_transfer</code>, <code>topological_response_model_inputs_establish_theory_model_grounding</code>, <code>integer_result_and_model_inputs_establish_grounded_shared_topological_response</code>, and <code>grounded_shared_topological_response_transfers_every_claim</code>.</p>
+
+        <p><strong>Fourteen gapped-band Hall realization, explanation, and grounding theorems.</strong> <code>gapped_band_hall_model_retains_paper_semantics</code>, <code>gapped_band_hall_model_retains_all_physical_indices</code>, <code>magnetic_band_inputs_realize_shared_gapped_band_setup</code>, <code>integer_result_realizes_shared_gapped_band_quantization_route</code>, <code>integer_result_realizes_shared_gapped_band_quantization</code>, <code>integer_result_exhibits_nonvacuous_shared_gapped_band_hall_quantization</code>, <code>integer_result_realizes_every_shared_gapped_band_claim</code>, <code>integer_result_realizes_structural_shared_gapped_band_hall_explanation</code>, <code>magnetic_Kubo_and_phase_inputs_make_shared_gapped_band_hall_route_applicable</code>, <code>magnetic_Kubo_and_phase_inputs_realize_structural_gapped_band_hall_explanation</code>, <code>magnetic_Kubo_and_phase_inputs_realize_source_structural_gapped_band_hall_explanation</code>, <code>gapped_band_hall_model_inputs_establish_theory_model_grounding</code>, <code>integer_result_and_grounding_establish_grounded_shared_gapped_band_quantization</code>, and <code>grounded_shared_gapped_band_quantization_transfers_every_claim</code>.</p>
+
+        <p><strong>Eight countermodels.</strong> <code>named_Diophantine_gap_invariant_does_not_supply_equation_nine_formula</code>, <code>named_weak_subband_values_do_not_supply_equation_eleven_formula</code>, <code>a_gap_without_the_Kubo_identity_does_not_quantize_the_response</code>, <code>a_curvature_formula_without_phase_patching_does_not_supply_integrality</code>, <code>a_quantized_total_response_does_not_give_equal_fractional_subband_values</code>, <code>invariant_stability_if_a_gap_stays_open_does_not_prove_gap_nonclosure</code>, <code>linear_response_quantization_does_not_exclude_strong_field_tunneling</code>, and <code>the_periodic_noninteracting_route_does_not_cover_arbitrary_disorder_or_interactions</code>.</p>
+
+        <h3>Coverage and inherited-status audits</h3>
+        <p><code>every_source_claim_has_semantics</code> covers all twenty-two claims. The eight route certificates are <code>magnetic_bloch_reduction_route_is_semantically_realized</code>, <code>Kubo_curvature_route_is_semantically_realized</code>, <code>integer_quantization_route_is_semantically_realized</code>, <code>weak_potential_route_is_semantically_realized</code>, <code>tight_binding_route_is_semantically_realized</code>, <code>deformation_stability_route_is_semantically_realized</code>, <code>scope_and_irrational_flux_route_is_semantically_realized</code>, and <code>complete_scoped_result_route_is_semantically_realized</code>. Every result certificate reconstructs its inputs from checked premise maps. <code>all_routes_are_semantically_realizable</code> constructs all eight routes from raw paper-local inputs rather than assuming their certificates; <code>route_semantic_realization_is_exhaustive</code> remains its compatibility alias.</p>
+
+        <p>The source-structure checks are <code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code>. The source-fidelity audits are <code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, <code>routes_expose_only_terminal_outputs</code>, <code>local_setups_and_epistemic_inputs_are_independent_hypotheses</code>, <code>calculation_contracts_are_independent_hypotheses</code>, and <code>result_steps_apply_selected_inputs_and_contracts</code>. The status and dependency audits are <code>deformation_result_retains_expectational_and_open_status</code>, <code>scope_result_retains_controlled_and_interpretive_status</code>, <code>integer_result_depends_on_magnetic_and_Kubo_routes</code>, <code>complete_result_retains_unresolved_gap_scope</code>, and <code>complete_result_depends_on_every_scoped_branch</code>.</p>
+
+        <div class="logic-note"><h3>Machine-checked audit boundary</h3><p>The formal main conclusion is <code>completeScopedResult</code>. Its certificate extracts every component result from a checked premise map and inherits the unresolved gap-nonclosure scope. Policy rejects ignored-premise certification, certificate-side route-output extraction, and an exhaustive theorem that merely assumes all route certificates. The weak branch separately projects the explicit equation-(9) Diophantine and equation-(11) Hall formulas, with countermodels preventing named predicates from standing in for them. The coarser shared model exposes its description, physical system, occupied subbands, integer invariant, Hall response, conductance unit, and linear-response regime directly. Its source-sensitive constraint additionally records the TKNN derivation token and requires the raw magnetic-Bloch, Kubo-curvature, and phase-winding contracts to realize it. Quantization remains a periodic, noninteracting, gapped, weak-field bulk result with explicit Kubo, phase-patching, Stokes, integrality, and normalization calculations.</p></div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>D. J. Thouless, M. Kohmoto, M. P. Nightingale, and M. den Nijs, <em>Quantized Hall Conductance in a Two-Dimensional Periodic Potential</em>, <em>Physical Review Letters</em> 49 (1982), 405–408.</p>
+            <section id="checked-semantic-identifiers" class="appendix-section">
+        <h2>Current checked semantic identifiers</h2>
+        <p>These complete lists follow current Lean declaration order. Historical and selected explanatory lists elsewhere retain their separate scope.</p>
+        <div class="identifier-group" data-semantic-group="primary theorems"><h3>Primary semantic theorems (59)</h3><p class="identifier-run"><code>generalized_bloch_conditions_yield_momentum_hamiltonian_family</code>, <code>Kubo_formula_yields_momentum_space_curvature_response</code>, <code>kubo_result_has_nonvacuous_spectral_response</code>, <code>kubo_result_retains_velocity_operator_normalization</code>, <code>phase_patching_and_Stokes_yield_integer_quantized_Hall_response</code>, <code>integer_quantization_has_actual_differential_response</code>, <code>Harper_and_Diophantine_calculations_fix_weak_potential_subband_values</code>, <code>weak_potential_result_retains_equation_nine_diophantine_formula</code>, <code>weak_potential_result_retains_equation_eleven_conductance_formula</code>, <code>weak_potential_total_index_includes_filled_landau_levels</code>, <code>tight_binding_difference_equation_fixes_strong_potential_values</code>, <code>deformation_gives_conditional_stability_but_not_a_gap_nonclosure_proof</code>, <code>linear_response_and_gap_persistence_bound_the_paper_scope</code>, <code>independent_routes_establish_complete_scoped_result</code>, <code>topological_response_model_retains_paper_semantics</code>, <code>magnetic_band_inputs_select_shared_topological_response_setup</code>, <code>integer_result_establishes_shared_topological_response</code>, <code>magnetic_Kubo_and_phase_inputs_make_shared_topological_response_route_applicable</code>, <code>magnetic_Kubo_and_phase_inputs_realize_structural_topological_response_explanation</code>, <code>magnetic_Kubo_and_phase_inputs_realize_source_structural_topological_response_explanation</code>, <code>integer_result_exhibits_nonvacuous_shared_topological_transverse_response</code>, <code>deformation_inputs_select_shared_gap_preserving_stability_setup</code>, <code>conditional_deformation_realizes_shared_stability_calculation</code>, <code>deformation_inputs_and_open_gap_establish_shared_stability</code>, <code>deformation_inputs_and_open_gap_exhibit_nonvacuous_shared_stability</code>, <code>deformation_inputs_and_open_gap_realize_protected_prediction_transfer</code>, <code>magnetic_Kubo_phase_and_open_gap_inputs_realize_source_protected_topological_response_transfer</code>, <code>topological_response_model_inputs_establish_theory_model_grounding</code>, <code>integer_result_and_model_inputs_establish_grounded_shared_topological_response</code>, <code>grounded_shared_topological_response_transfers_every_claim</code>, <code>gapped_band_hall_model_retains_paper_semantics</code>, <code>gapped_band_hall_model_retains_all_physical_indices</code>, <code>magnetic_band_inputs_realize_shared_gapped_band_setup</code>, <code>integer_result_realizes_shared_gapped_band_quantization_route</code>, <code>integer_result_realizes_shared_gapped_band_quantization</code>, <code>integer_result_realizes_structural_shared_gapped_band_hall_explanation</code>, <code>magnetic_Kubo_and_phase_inputs_make_shared_gapped_band_hall_route_applicable</code>, <code>magnetic_Kubo_and_phase_inputs_realize_structural_gapped_band_hall_explanation</code>, <code>magnetic_Kubo_and_phase_inputs_realize_source_structural_gapped_band_hall_explanation</code>, <code>tknn_magnetic_bloch_kubo_and_boundary_inputs_realize_band_topological_compatibility</code>, <code>tknn_magnetic_bloch_kubo_and_boundary_inputs_realize_band_topological_handoff_derivation</code>, <code>tknn_magnetic_bloch_curvature_and_phase_winding_realize_source_sensitive_hall_composition</code>, <code>source_sensitive_tknn_hall_composition_retains_magnetic_momentum_curvature_winding_and_normalization</code>, <code>source_sensitive_tknn_hall_composition_and_weak_branch_retain_equations_nine_and_eleven</code>, <code>integer_result_exhibits_nonvacuous_shared_gapped_band_hall_quantization</code>, <code>integer_result_realizes_every_shared_gapped_band_claim</code>, <code>gapped_band_hall_model_inputs_establish_theory_model_grounding</code>, <code>integer_result_and_grounding_establish_grounded_shared_gapped_band_quantization</code>, <code>grounded_shared_gapped_band_quantization_transfers_every_claim</code>, <code>filled_lower_landau_levels_prevent_identifying_total_index_with_gap_label</code>, <code>complete_reduced_TKNN_readout_retains_weak_potential_formulas</code>, <code>named_Diophantine_gap_invariant_does_not_supply_equation_nine_formula</code>, <code>named_weak_subband_values_do_not_supply_equation_eleven_formula</code>, <code>a_gap_without_the_Kubo_identity_does_not_quantize_the_response</code>, <code>a_curvature_formula_without_phase_patching_does_not_supply_integrality</code>, <code>a_quantized_total_response_does_not_give_equal_fractional_subband_values</code>, <code>invariant_stability_if_a_gap_stays_open_does_not_prove_gap_nonclosure</code>, <code>linear_response_quantization_does_not_exclude_strong_field_tunneling</code>, <code>the_periodic_noninteracting_route_does_not_cover_arbitrary_disorder_or_interactions</code></p></div>
+        <div class="identifier-group" data-semantic-group="coverage theorems"><h3>Coverage theorems (10)</h3><p class="identifier-run"><code>every_source_claim_has_semantics</code>, <code>magnetic_bloch_reduction_route_is_semantically_realized</code>, <code>Kubo_curvature_route_is_semantically_realized</code>, <code>integer_quantization_route_is_semantically_realized</code>, <code>weak_potential_route_is_semantically_realized</code>, <code>tight_binding_route_is_semantically_realized</code>, <code>deformation_stability_route_is_semantically_realized</code>, <code>scope_and_irrational_flux_route_is_semantically_realized</code>, <code>complete_scoped_result_route_is_semantically_realized</code>, <code>all_routes_are_semantically_realizable</code></p></div>
+        <div class="identifier-group" data-semantic-group="source-map theorems"><h3>Source-map audit theorems (14)</h3><p class="identifier-run"><code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>routes_have_exact_dependency_closure</code>, <code>routes_expose_only_terminal_outputs</code>, <code>local_setups_and_epistemic_inputs_are_independent_hypotheses</code>, <code>calculation_contracts_are_independent_hypotheses</code>, <code>result_steps_apply_selected_inputs_and_contracts</code>, <code>deformation_result_retains_expectational_and_open_status</code>, <code>scope_result_retains_controlled_and_interpretive_status</code>, <code>integer_result_depends_on_magnetic_and_Kubo_routes</code>, <code>complete_result_retains_unresolved_gap_scope</code>, <code>complete_result_depends_on_every_scoped_branch</code></p></div>
+        <div class="identifier-group" data-semantic-group="Atom"><h3>Semantic atoms (22)</h3><p class="identifier-run"><code>magneticBlochSetup</code>, <code>magneticBlochCalculation</code>, <code>magneticBlochResult</code>, <code>KuboCurvatureSetup</code>, <code>KuboCurvatureCalculation</code>, <code>KuboCurvatureResult</code>, <code>integerQuantizationSetup</code>, <code>integerQuantizationCalculation</code>, <code>integerQuantizedHallResult</code>, <code>weakPotentialSetup</code>, <code>weakPotentialCalculation</code>, <code>weakPotentialResult</code>, <code>tightBindingSetup</code>, <code>tightBindingCalculation</code>, <code>tightBindingResult</code>, <code>deformationStabilitySetup</code>, <code>conditionalDeformationCalculation</code>, <code>gapNonclosureExpectation</code>, <code>deformationAssessment</code>, <code>scopeCalculation</code>, <code>scopeAndIrrationalFluxResult</code>, <code>completeScopedResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="ClaimId"><h3>Claim identifiers (22)</h3><p class="identifier-run"><code>magneticBlochSetup</code>, <code>magneticBlochCalculation</code>, <code>magneticBlochResult</code>, <code>KuboCurvatureSetup</code>, <code>KuboCurvatureCalculation</code>, <code>KuboCurvatureResult</code>, <code>integerQuantizationSetup</code>, <code>integerQuantizationCalculation</code>, <code>integerQuantizedHallResult</code>, <code>weakPotentialSetup</code>, <code>weakPotentialCalculation</code>, <code>weakPotentialResult</code>, <code>tightBindingSetup</code>, <code>tightBindingCalculation</code>, <code>tightBindingResult</code>, <code>deformationStabilitySetup</code>, <code>conditionalDeformationCalculation</code>, <code>gapNonclosureExpectation</code>, <code>deformationAssessment</code>, <code>scopeCalculation</code>, <code>scopeAndIrrationalFluxResult</code>, <code>completeScopedResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="StepId"><h3>Step identifiers (22)</h3><p class="identifier-run"><code>stateMagneticBlochSetup</code>, <code>calculateMagneticBlochFamily</code>, <code>deriveMagneticBlochResult</code>, <code>stateKuboCurvatureSetup</code>, <code>calculateKuboCurvature</code>, <code>deriveKuboCurvatureResult</code>, <code>stateIntegerQuantizationSetup</code>, <code>calculateIntegerQuantization</code>, <code>deriveIntegerQuantizedHallResult</code>, <code>stateWeakPotentialSetup</code>, <code>calculateWeakPotentialValues</code>, <code>deriveWeakPotentialResult</code>, <code>stateTightBindingSetup</code>, <code>calculateTightBindingValues</code>, <code>deriveTightBindingResult</code>, <code>stateDeformationStabilitySetup</code>, <code>calculateConditionalDeformationStability</code>, <code>recordGapNonclosureExpectation</code>, <code>deriveDeformationAssessment</code>, <code>calculateScopeAndIrrationalLimit</code>, <code>deriveScopeAndIrrationalFluxResult</code>, <code>assembleCompleteScopedResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteId"><h3>Route identifiers (8)</h3><p class="identifier-run"><code>magneticBlochReduction</code>, <code>KuboCurvature</code>, <code>integerQuantization</code>, <code>weakPotential</code>, <code>tightBinding</code>, <code>deformationStability</code>, <code>scopeAndIrrationalFlux</code>, <code>completeScopedResult</code></p></div>
+        <div class="identifier-group" data-semantic-group="RouteKind"><h3>Route kinds (8)</h3><p class="identifier-run"><code>generalizedMagneticBlochConstruction</code>, <code>bulkLinearResponseReduction</code>, <code>boundaryPhaseTopologicalQuantization</code>, <code>HarperDiophantineCalculation</code>, <code>strongPotentialDifferenceEquation</code>, <code>qualifiedGapPreservingDeformation</code>, <code>responseAndFluxLimitQualification</code>, <code>completePaperAssessment</code></p></div>
+      </section>
+    </section>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="magneticBlochReduction">
+        <h3 data-route-field="identifier"><code>magneticBlochReduction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>generalizedMagneticBlochConstruction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateMagneticBlochSetup</code>, <code>calculateMagneticBlochFamily</code>, <code>deriveMagneticBlochResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>magneticBlochResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="KuboCurvature">
+        <h3 data-route-field="identifier"><code>KuboCurvature</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>bulkLinearResponseReduction</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>magneticBlochReduction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateKuboCurvatureSetup</code>, <code>calculateKuboCurvature</code>, <code>deriveKuboCurvatureResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>KuboCurvatureResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="integerQuantization">
+        <h3 data-route-field="identifier"><code>integerQuantization</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>boundaryPhaseTopologicalQuantization</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>KuboCurvature</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateIntegerQuantizationSetup</code>, <code>calculateIntegerQuantization</code>, <code>deriveIntegerQuantizedHallResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>integerQuantizedHallResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="weakPotential">
+        <h3 data-route-field="identifier"><code>weakPotential</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>HarperDiophantineCalculation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>integerQuantization</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateWeakPotentialSetup</code>, <code>calculateWeakPotentialValues</code>, <code>deriveWeakPotentialResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>weakPotentialResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="tightBinding">
+        <h3 data-route-field="identifier"><code>tightBinding</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>strongPotentialDifferenceEquation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>integerQuantization</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateTightBindingSetup</code>, <code>calculateTightBindingValues</code>, <code>deriveTightBindingResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>tightBindingResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="deformationStability">
+        <h3 data-route-field="identifier"><code>deformationStability</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>qualifiedGapPreservingDeformation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>integerQuantization</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateDeformationStabilitySetup</code>, <code>calculateConditionalDeformationStability</code>, <code>recordGapNonclosureExpectation</code>, <code>deriveDeformationAssessment</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>deformationAssessment</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="scopeAndIrrationalFlux">
+        <h3 data-route-field="identifier"><code>scopeAndIrrationalFlux</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>responseAndFluxLimitQualification</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>integerQuantization</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>calculateScopeAndIrrationalLimit</code>, <code>deriveScopeAndIrrationalFluxResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>scopeAndIrrationalFluxResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="completeScopedResult">
+        <h3 data-route-field="identifier"><code>completeScopedResult</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completePaperAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>weakPotential</code>, <code>tightBinding</code>, <code>deformationStability</code>, <code>scopeAndIrrationalFlux</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>assembleCompleteScopedResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>completeScopedResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer"><strong>PhysicsLogic HTML paper edition.</strong> This edition preserves eight routes, twenty-two claims and sourced steps, the full Bloch–Kubo–phase-winding chain, equation-(9) and equation-(11) weak-potential arithmetic, both controlled potential limits, the authors’ unproved gap-nonclosure expectation, the qualified irrational-flux passage, field and disorder scope, checked premise-map reconstruction, two grounded shared models, eleven source-map audits, and all eight countermodels.<div class="footer-files"><a href="../../PhysicsLogic/Papers/TKNN1982.lean">Primary Lean semantics</a><a href="../../PhysicsLogic/Papers/TKNN1982/SourceMap.lean">Source map</a><a href="../../PhysicsLogic/Papers/TKNN1982/Coverage.lean">Coverage proof</a></div></footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-system","label":"System: magnetic electron gas","terms":["selected magnetic electron system","noninteracting two-dimensional electron gas","periodic magnetic system","selected electron system"]},
+      {"target":"concept-rational-flux","label":"Setup: rational cell flux","terms":["rational flux per cell","rational-flux periodic electron problem","rational cell flux","flux ratio"]},
+      {"target":"concept-mbz","label":"Geometry: magnetic momentum space","terms":["magnetic Brillouin zone","magnetic momentum space","closed magnetic momentum two-cycle"]},
+      {"target":"concept-gap","label":"Sector: gapped occupied bands","terms":["selected gapped occupied sector","occupied subbands","Fermi-level gap","gapped subband"]},
+      {"target":"concept-kubo","label":"Calculation: Kubo curvature","terms":["Kubo–curvature reduction","Kubo curvature","bulk Kubo response","curvature representation"]},
+      {"target":"concept-phase","label":"Bridge: boundary phase winding","terms":["boundary phase patching","boundary return up to phase","phase winding","Stokes/winding calculation"]},
+      {"target":"concept-integer","label":"Result: integer Hall response","terms":["integer Hall response","integer Hall quantization","integer quantization","quantized Hall conductance"]},
+      {"target":"concept-harper","label":"Limit: weak-potential Harper route","terms":["weak-potential Harper route","weak-potential route","Harper and Diophantine","weak-potential calculation"]},
+      {"target":"concept-tight","label":"Limit: tight binding","terms":["tight-binding route","tight binding","strong-potential calculation","magnetic difference equation"]},
+      {"target":"concept-deformation","label":"Conditional: deformation stability","terms":["conditional deformation stability","gap-preserving interpolation","deformation calculation","invariant stability"]},
+      {"target":"concept-expectation","label":"Open issue: gap nonclosure","terms":["unproved gap-nonclosure expectation","gap nonclosure","authors’ expectation","absence of proof"]},
+      {"target":"concept-flux-limit","label":"Limit: irrational flux","terms":["irrational-flux limit","irrational flux","rational approximating sequence","rational-flux limit"]},
+      {"target":"concept-scope","label":"Scope: response regime","terms":["response scope","linear-response regime","strong-field tunneling","restricted disorder"]},
+      {"target":"concept-topological-model","label":"Reuse: topological response","terms":["shared topological-response model","topological-response model","curvature-specific reusable model"]},
+      {"target":"concept-band-model","label":"Reuse: gapped-band Hall","terms":["shared gapped-band Hall model","gapped-band Hall model","coarser reusable inference"]},
+      {"target":"concept-grounding","label":"Meaning: theory/model grounding","terms":["theory/model grounding","theory-model grounding","represented-world"]},
+      {"target":"eq-flux","label":"Equation 1: rational flux","terms":["flux per magnetic cell"]},
+      {"target":"eq-bloch","label":"Equation 2: Bloch family","terms":["momentum-indexed Hamiltonian family","velocity-derivative identity"]},
+      {"target":"eq-kubo","label":"Equation 3: Kubo curvature","terms":["Hall response equals","momentum-space curvature integral"]},
+      {"target":"eq-integer","label":"Equation 4: integer conductance","terms":["integer multiple of the conductance unit","conductance normalization"]},
+      {"target":"eq-diophantine","label":"Equation 5: weak gap label","terms":["r = s_r q + t_r p","Diophantine gap formula","2 |s_r| < p"]},
+      {"target":"eq-weak-hall","label":"Equation 6: weak Hall response","terms":["sigma_xy = (e^2/h)(t_v + N - 1)","weak-potential Hall response","equation (11)"]},
+      {"target":"eq-deformation","label":"Equation 7: conditional stability","terms":["gaps remain open","invariant cannot change"]},
+      {"target":"eq-irrational","label":"Equation 8: flux limit","terms":["gap persists along","response stays constant"]},
+      {"target":"eq-complete","label":"Equation 9: scoped result","terms":["complete scoped TKNN result","complete scoped result"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

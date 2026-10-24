@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physics-paper-style reconstruction of the logical structure encoded in the PhysicsLogic formalization of Einstein, Podolsky, and Rosen's 1935 completeness argument.">
+  <title>Can Quantum-Mechanical Description of Physical Reality Be Considered Complete? — The Logical Anatomy of EPR 1935</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line">
+        <span>PhysicsLogic · Paper-first edition</span>
+        <span>Lean-extracted article 042</span>
+      </div>
+
+      <p class="kicker">Formal reconstruction · Quantum completeness</p>
+      <h1>Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?</h1>
+      <p class="subtitle">
+        The logical anatomy of sufficient reality, descriptive completeness,
+        separated conditional states, exact remote predictions, a joint-
+        representation obstruction, and an explicitly open alternative theory
+      </p>
+
+      <div class="byline">
+        <span><strong>Original work encoded in Lean:</strong> Albert Einstein, Boris Podolsky, and Nathan Rosen</span>
+        <span><strong>Edition:</strong> human-readable logical reconstruction</span>
+      </div>
+
+      <div class="paper-meta" aria-label="Article metadata">
+        <div>
+          <span class="meta-label">Formal object</span>
+          <span class="meta-value"><code>PhysicsLogic.Papers.EPR1935</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Physical result</span>
+          <span class="meta-value">Certainty without disturbance is a sufficient criterion for a physical-reality element, and completeness requires a description to represent every such element. In the independent single-system route, the imported quantum calculation supplies only a joint-representation obstruction; Lean then derives the paper's incompleteness-or-no-simultaneous-reality alternative from substantive completeness. Alternative procedures on one member of a prepared, separated pair assign different conditional states to the remote member; a concrete noncommuting position–momentum pair allows either remote quantity to be predicted with certainty while the remote system remains undisturbed. The reality criterion and same-remote-reality bridge therefore apply to both quantities, while a supplied joint-representation obstruction says the wave-function description cannot represent both. The encoded conclusion is incompleteness of that description; construction of a complete alternative remains open.</span>
+        </div>
+        <div>
+          <span class="meta-label">Argument architecture</span>
+          <span class="meta-value">8 routes · 27 semantic claims · 18 formal countermodels · 1 shared remote-correlation realization · 1 route-local reductio · open construction plus author expectation</span>
+        </div>
+      </div>
+
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          The Lean formalization separates criteria, calculations, physical
+          principles, and scope. The reality criterion is sufficient but explicitly
+          not exhaustive: if a procedure predicts a quantity with certainty and
+          leaves the remote system undisturbed, the quantity is physically
+          admissible as an element of reality. A description is complete precisely
+          when it represents every physically admissible quantity. An independent
+          single-system calculation considers an eigenstate of one quantity, a
+          noncommuting second quantity that is not predictable in that state, and a
+          direct measurement that disturbs the state. The supplied paper calculation
+          gives only the obstruction to jointly representing the noncommuting pair.
+          Lean applies the substantive completeness definition to both admissible
+          quantities and derives the familiar alternative: either the wave-function
+          description is incomplete or the two noncommuting quantities cannot both
+          possess reality.
+          This route is logically independent in the source map; the later
+          incompleteness theorem uses a separately supplied joint-representation
+          obstruction.
+        </p>
+        <p>
+          The separated-system route prepares two systems through interaction and
+          then ends their interaction. Two available procedures on system I assign
+          two conditional states to system II while those states describe the same
+          remote reality. The concrete calculation makes them eigenstates of two
+          noncommuting remote quantities with definite values. A readout principle
+          converts the eigenvalue correlations into certainty predictions; a
+          separation principle states that either procedure leaves system II
+          undisturbed. The shared correlation route records both alternatives. Given
+          the sufficient reality criterion, both remote quantities are therefore
+          physically admissible. A named obstruction calculation says that the one
+          wave-function description cannot jointly represent them. Completeness,
+          which requires representation of every admissible quantity, is excluded.
+        </p>
+        <p>
+          A separate route treats the objection that simultaneous reality should
+          require simultaneous measurement or prediction. Under that restriction,
+          an independently supplied dependence contract is applied to the
+          established remote alternatives and the temporary restriction. Its
+          result says that the reality of system-II quantities would depend on
+          which procedure is chosen at system I. The paper’s reasonable-reality
+          premise excludes such distant-choice dependence. Lean therefore
+          discharges the restriction by a route-local reductio; the final
+          objection result no longer depends on the temporary hypothesis. Finally,
+          an independent scope route keeps two epistemic statuses apart: no
+          complete alternative theory is supplied, so construction remains open,
+          while the authors’ belief that one is possible remains an expectation
+          rather than a theorem.
+        </p>
+      </div>
+
+      <p class="source-discipline">
+        <strong>Source discipline.</strong> Every physical statement, dependency,
+        equation-level paraphrase, and epistemic qualifier in this edition is taken
+        only from <code>EPR1935.lean</code>, <code>SourceMap.lean</code>, and
+        <code>Coverage.lean</code>. Equations (7)-(18) retain their value-level
+        series, continuum-integral, phase, Dirac-delta, eigenvalue, and
+        noncommutator structure; their analytic evaluations remain imported
+        calculation hypotheses. Conditional-state assignments and the joint-
+        representation obstruction remain separate paper-local relations.
+        Implication-valued principles and obstruction calculations are supplied
+        independently; separate result steps apply them to named premises. No
+        claims beyond the paper-local routes are imported into the argument.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#architecture">1 · Architecture</a>
+      <a href="#criteria">2 · Reality and completeness</a>
+      <a href="#single-system">3 · Single-system alternative</a>
+      <a href="#separated-systems">4 · Separated systems</a>
+      <a href="#remote-prediction">5 · Remote prediction</a>
+      <a href="#incompleteness">6 · Incompleteness</a>
+      <a href="#objection-scope">7 · Objection and scope</a>
+      <a href="#shared-semantics">8 · Shared semantics</a>
+      <a href="#concept-guide">A · Concepts</a>
+      <a href="#formal-ledger">B · Audit</a>
+    </nav>
+
+    <main id="article">
+      <section id="architecture">
+        <div class="section-head">
+          <span class="section-number">01</span>
+          <h2>The conclusion is an obstruction to completeness, not a replacement theory</h2>
+        </div>
+
+        <p class="lead dropcap">
+          Three independent routes prepare the argument: conceptual criteria, a
+          single-system noncommuting alternative, and the separated-pair conditional
+          states. The remote-prediction route and the common-remote-reality route
+          both grow from the separated pair. The incompleteness theorem joins those
+          outputs to the reality criterion and an explicit joint-representation
+          obstruction. A separate reductio rejects one objection, while the final
+          scope route records that a complete alternative is expected but not
+          constructed.
+        </p>
+
+        <figure class="route-network" aria-labelledby="route-caption">
+          <div class="route-node entropy"><strong>Criteria</strong><span>certainty + non-disturbance ⇒ sufficient reality · completeness = representation of every reality element</span></div>
+          <div class="route-independent">
+            <div class="route-node mode"><strong>Independent single-system alternative</strong><span>noncommuting quantities · joint-representation obstruction · completeness coverage → incomplete description or no simultaneous reality</span></div>
+          </div>
+          <div class="route-independent">
+            <div class="route-node extension"><strong>Separated conditional states</strong><span>past interaction · no later interaction · two procedures · two remote eigenstates · same remote reality</span></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓</div>
+          <div class="route-node mode"><strong>Remote prediction</strong><span>either remote value predicted with certainty · either procedure leaves system II undisturbed</span></div>
+          <div class="route-node extension"><strong>Common remote reality</strong><span>same-referent conditional states + transfer principle → procedure-independent pair of reality attributions</span></div>
+          <div class="route-independent">
+            <div class="route-node entropy"><strong>Objection reductio</strong><span>remote prediction + temporary restriction + dependence contract → distant-choice dependence → restriction rejected</span></div>
+          </div>
+          <div class="route-arrow" aria-hidden="true">↓ + criterion + joint obstruction</div>
+          <div class="route-node primary"><strong>Wave-function incompleteness</strong><span>both remote quantities count as reality elements · one wave-function description cannot represent both</span></div>
+          <div class="route-independent">
+            <div class="route-node mode"><strong>Independent alternative-theory scope</strong><span>no alternative supplied · complete alternative expected</span></div>
+          </div>
+          <figcaption id="route-caption">
+            Figure 1. The eight source-mapped routes. The single-system alternative
+            is not a declared dependency of the incompleteness route; the latter uses
+            a paper-local obstruction calculation tied to the concrete separated
+            pair. The objection branches from remote prediction, while the
+            alternative-theory assessment is an independent scope input.
+          </figcaption>
+        </figure>
+
+        <table>
+          <caption class="table-caption">Epistemic ledger</caption>
+          <thead><tr><th>Transition</th><th>Status</th><th>Retained qualification</th></tr></thead>
+          <tbody>
+            <tr><td>Certainty and non-disturbance to reality</td><td><span class="status interpretation">physical principle</span></td><td>The criterion is sufficient, not necessary or exhaustive.</td></tr>
+            <tr><td>Reality elements to completeness</td><td><span class="status deduction">definition</span></td><td>Every physically admissible quantity must be represented.</td></tr>
+            <tr><td>Single-system state to the paper’s alternative</td><td><span class="status deferred">imported obstruction + checked derivation</span></td><td>The imported calculation supplies joint nonrepresentation; Lean applies completeness rather than assuming the disjunction.</td></tr>
+            <tr><td>Alternative measurements to conditional remote states</td><td><span class="status paper-derivation">paper calculation</span></td><td>The two conditional states are stipulated to describe the same remote reality.</td></tr>
+            <tr><td>Conditional states to one remote reality</td><td><span class="status interpretation">same-reality transfer</span></td><td>Two procedure-relative attributions do not combine without the explicit bridge.</td></tr>
+            <tr><td>Conditional eigenstates to certainty</td><td><span class="status interpretation">prediction-readout principle</span></td><td>An eigenvalue calculation is explicitly bridged to a certainty claim.</td></tr>
+            <tr><td>Ended interaction to no remote disturbance</td><td><span class="status interpretation">separation principle</span></td><td>Absence of interaction alone does not supply the correlations.</td></tr>
+            <tr><td>Two reality elements to incompleteness</td><td><span class="status paper-derivation">explicit obstruction</span></td><td>The one description’s failure to jointly represent them is a named hypothesis.</td></tr>
+            <tr><td>Simultaneous-measurement objection</td><td><span class="status deduction">route-local reductio</span></td><td>The temporary restriction is discharged and does not leak into the output.</td></tr>
+            <tr><td>Alternative-theory endpoint</td><td><span class="status open">open construction + author expectation</span></td><td>No complete alternative is supplied; possibility remains the authors’ belief.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="criteria">
+        <div class="section-head">
+          <span class="section-number">02</span>
+          <h2>Reality has a sufficient operational test; completeness has a universal representational demand</h2>
+        </div>
+
+        <p class="lead">
+          The criterion concerns a selected remote quantity, a procedure, and a
+          regime. Certainty and non-disturbance are jointly sufficient for physical
+          admissibility. The formalization does not claim that every reality element
+          must be established by this route.
+        </p>
+
+        <div class="equation" id="eq-reality-criterion">
+          predictable with certainty by procedure P
+          <br>
+          + P leaves the remote system undisturbed
+          <br>
+          ⇒ the selected quantity is a physical-reality element.
+          <span class="condition">sufficient, explicitly nonexhaustive criterion</span>
+          <span class="eqno">(1)</span>
+        </div>
+
+        <p>
+          Completeness is stricter than successful prediction of one quantity. A
+          description is complete at the selected regime exactly when there is a
+          physically admissible remote quantity and it represents every such quantity.
+        </p>
+
+        <div class="equation" id="eq-completeness">
+          Complete(D)
+          &nbsp;⇔&nbsp;
+          there exists a physically admissible quantity,
+          and for every physically admissible quantity Q, D represents Q.
+          <span class="condition">paper-local definition of descriptive completeness</span>
+          <span class="eqno">(2)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Criteria realization</span><span class="status deduction">criterion premise + definitional theorem</span></div>
+          <p>The supplied sufficient reality criterion and the definitional equality for completeness certify the criteria route.</p>
+          <span class="source-anchor"><code>completeness_condition_requires_reality_element_and_represents_every_one</code> · Physical Review pp. 777, 780</span>
+        </div>
+      </section>
+
+      <section id="single-system">
+        <div class="section-head">
+          <span class="section-number">03</span>
+          <h2>The single-system example produces an alternative, not yet the separated-pair conclusion</h2>
+        </div>
+
+        <p class="lead">
+          The imported single-system calculation fixes one quantity by an eigenstate,
+          makes it predictable, takes a second noncommuting quantity to be
+          unpredictable in that state, and says direct measurement of the second
+          disturbs the state. The imported follow-up calculation supplies only the
+          obstruction to jointly representing the pair. Lean then uses completeness
+          to derive the disjunction.
+        </p>
+
+        <div class="equation" id="eq-single-alternative">
+          one quantity definite and predictable,
+          &nbsp;&nbsp;the noncommuting partner not predictable without disturbance
+          <br>
+          + the wave function cannot jointly represent both,
+          <br>
+          + completeness would represent every admissible quantity
+          <br>
+          ⇒ wave-function description incomplete
+          <br>
+          or the two quantities are not both physically real.
+          <span class="condition">the paper’s single-system alternative, not the final route dependency</span>
+          <span class="eqno">(3)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Single-system alternative theorem</span><span class="status deferred">imported state calculation + paper inference</span></div>
+          <p>The single-system quantum calculation and explicit joint-representation obstruction establish exactly the two-way conclusion. The theorem obtains both representations from <code>CompleteAt</code> before contradicting the obstruction, so the disjunction is not an imported conclusion.</p>
+          <span class="source-anchor"><code>noncommuting_single_system_example_yields_papers_alternative</code> · Physical Review p. 778</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>Formal route boundary</h3>
+          <p>The source map leaves this route independent. The final incompleteness route does not consume its certificate; instead it consumes <code>JointRepresentationObstructionCalculation</code>, a separate statement that the concrete remote pair cannot be jointly represented by the selected wave-function description. The single-system route's imported premise is only <code>SingleSystemRepresentationObstructionCalculation</code>.</p>
+        </div>
+      </section>
+
+      <section id="separated-systems">
+        <div class="section-head">
+          <span class="section-number">04</span>
+          <h2>Two measurements on system I assign two conditional states to the same remote reality</h2>
+        </div>
+
+        <p class="lead">
+          Systems I and II interact during preparation, cease interacting before the
+          later procedure, and possess a calculable combined state. Two procedures
+          are available on system I. Expanding the joint state relative to either
+          measured quantity assigns a corresponding conditional state to system II;
+          the paper-local calculation says those conditional states describe the same
+          remote reality.
+        </p>
+
+        <div class="equation" id="eq-conditional-states">
+          &Psi;(x<sub>1</sub>,x<sub>2</sub>)
+          = &Sigma;<sub>n=1</sub><sup>&infin;</sup>
+          &psi;<sub>n</sub>(x<sub>2</sub>)u<sub>n</sub>(x<sub>1</sub>)
+          <br>
+          = &Sigma;<sub>s=1</sub><sup>&infin;</sup>
+          &phi;<sub>s</sub>(x<sub>2</sub>)v<sub>s</sub>(x<sub>1</sub>).
+          <br>
+          Measuring the first or second basis on system I assigns the
+          corresponding conditional state to system II.
+          <span class="condition">equations (7)-(8), two expansions of one joint wave function</span>
+          <span class="eqno">(4)</span>
+        </div>
+
+        <div class="equation" id="eq-position-momentum-formulas">
+          &Psi; = &int; &psi;<sub>p</sub>(x<sub>2</sub>)
+          u<sub>p</sub>(x<sub>1</sub>)dp
+          = &int; &phi;<sub>x</sub>(x<sub>2</sub>)
+          v<sub>x</sub>(x<sub>1</sub>)dx,
+          <br>
+          &psi;<sub>p</sub>(x<sub>2</sub>)
+          = exp[&minus;(2&pi;i/h)(x<sub>2</sub>&minus;x<sub>0</sub>)p],
+          &nbsp;
+          &phi;<sub>x</sub>(x<sub>2</sub>)
+          = h&delta;(x&minus;x<sub>2</sub>+x<sub>0</sub>),
+          <br>
+          p<sub>II</sub> = &minus;p,
+          &nbsp;
+          q<sub>II</sub> = x+x<sub>0</sub>,
+          &nbsp;
+          PQ&minus;QP = h/(2&pi;i).
+          <span class="condition">equations (9)-(18), retained position-momentum readout</span>
+          <span class="eqno">(4a)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Remote-correlation calculation</span><span class="status paper-derivation">conditional-state + concrete-pair calculations</span></div>
+          <p>The alternative-basis calculation owns equations (7)-(8), while the concrete position-momentum calculation owns equations (9)-(18). Together they retain the complete displayed formula package and then establish, for either choice, the corresponding remote conditional eigenstate with its selected value.</p>
+          <span class="source-anchor"><code>conditional_and_concrete_calculations_retain_equations_seven_through_eighteen</code> · <code>conditional_states_and_concrete_pair_establish_remote_correlations</code> · <code>separated_conditional_states_retain_equations_seven_through_eighteen</code> · Physical Review pp. 779–780</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Common remote reality bridge</span><span class="status interpretation">explicit same-referent transfer</span></div>
+          <p>The two conditional states do not automatically become simultaneous reality elements. The paper-local transfer principle consumes their same-remote-reality claim and produces the procedure-independent bridge used later by the incompleteness route.</p>
+          <span class="source-anchor"><code>conditional_states_and_same_reality_transfer_establish_common_remote_reality</code> · Physical Review pp. 779–780</span>
+        </div>
+
+        <p>
+          Noncommutation is part of the concrete pair, but it does not by itself
+          decide what can be simultaneously real. Likewise, ending the interaction
+          supplies the later separation premise but not the correlation calculation.
+          Both non-implications have explicit witnesses in Appendix B.
+        </p>
+      </section>
+
+      <section id="remote-prediction">
+        <div class="section-head">
+          <span class="section-number">05</span>
+          <h2>Correlation becomes a reality claim only through readout and non-disturbance principles</h2>
+        </div>
+
+        <p class="lead">
+          The eigenstate calculation alone is not called a remote physical prediction.
+          A readout principle says the calculated conditional eigenvalue can be
+          predicted with certainty. A separation principle says either alternative
+          procedure leaves the remote quantity undisturbed after interaction has
+          ended.
+        </p>
+
+        <div class="equation" id="eq-remote-predictions">
+          choice 1: P₁ predicts Q₁ = q₁ with certainty and leaves Q₁ undisturbed,
+          <br>
+          choice 2: P₂ predicts Q₂ = q₂ with certainty and leaves Q₂ undisturbed.
+          <span class="condition">each claim is conditional on its own procedure; no joint remote measurement is assumed</span>
+          <span class="eqno">(5)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Remote-prediction theorem</span><span class="status interpretation">calculation + two physical bridges</span></div>
+          <p>Separated preparation and the first remote quantity first establish an exact inhabited setup. Both correlation calculations, prediction readout, and non-disturbance then establish the shared two-choice route and its direct nonvacuous output.</p>
+          <span class="source-anchor"><code>epr_setup_realizes_selected_remote_correlation_setup</code> · <code>epr_remote_prediction_realizes_shared_correlation_route</code> · <code>epr_remote_prediction_exhibits_nonvacuous_shared_correlation</code> · Physical Review pp. 779–780</span>
+        </div>
+
+        <p>
+          Applying the sufficient reality criterion to each choice makes both Q₁ and
+          Q₂ physically admissible. Certainty alone would not suffice: the criterion
+          also requires non-disturbance. This separation between calculation and
+          physical principle is retained in the theorem signatures. The shared
+          outputs first transfer into procedure-relative attributions; the
+          common-remote-reality route is the separate step that combines them.
+        </p>
+      </section>
+
+      <section id="incompleteness">
+        <div class="section-head">
+          <span class="section-number">06</span>
+          <h2>Completeness fails because the description cannot jointly represent both established reality elements</h2>
+        </div>
+
+        <p class="lead">
+          The obstruction calculation is explicit: from the conditional-state and
+          concrete-pair calculations it concludes that the wave-function description
+          does not represent both selected remote quantities. The established remote
+          predictions, non-disturbance, sufficient criterion, and common-remote-
+          reality bridge make both quantities physically admissible in one physical
+          situation. Completeness would require both representations.
+        </p>
+
+        <div class="equation" id="eq-incompleteness">
+          Reality(Q₁) and Reality(Q₂),
+          <br>
+          but not [RepresentedBy(Ψ,Q₁) and RepresentedBy(Ψ,Q₂)],
+          <br>
+          while Complete(Ψ) requires representation of every reality element,
+          <br>
+          therefore Ψ is not complete.
+          <span class="condition">checked obstruction inference under the named joint-representation calculation</span>
+          <span class="eqno">(6)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>EPR incompleteness theorem</span><span class="status paper-derivation">Lean-checked obstruction</span></div>
+          <p>Separated setup, both conditional calculations, prediction and non-disturbance principles, the sufficient reality criterion, the explicit common-remote-reality bridge, and the joint-representation obstruction exclude completeness of the selected wave-function description.</p>
+          <span class="source-anchor"><code>separated_correlations_and_reality_criterion_exclude_completeness</code> · Physical Review p. 780</span>
+        </div>
+
+        <div class="logic-note">
+          <h3>What the theorem proves</h3>
+          <p>The conclusion is the negation of <code>CompleteAt</code> for the selected wave-function description and regime. Construction of a complete alternative remains a separate open assessment. The audit <code>incompleteness_route_uses_explicit_obstruction_step</code> confirms that the representation obstruction remains visible.</p>
+        </div>
+      </section>
+
+      <section id="objection-scope">
+        <div class="section-head">
+          <span class="section-number">07</span>
+          <h2>The simultaneous-measurement restriction is discharged; the alternative theory remains open</h2>
+        </div>
+
+        <p class="lead">
+          The objection route temporarily assumes that if both noncommuting
+          quantities are real, they must be simultaneously measurable or predictable.
+          Given the established alternative remote predictions, a supplied dependence
+          calculation contract is applied to the temporary restriction. The
+          resulting claim says this restriction would make the reality of system-II
+          quantities depend on which procedure is chosen at system I. A physical
+          premise excludes such distant-choice dependence.
+        </p>
+
+        <div class="equation" id="eq-objection-reductio">
+          simultaneous-reality restriction
+          &nbsp;⇒&nbsp; remote reality depends on distant procedure choice,
+          <br>
+          reasonable reality excludes that dependence,
+          <br>
+          therefore the simultaneous-reality restriction is false.
+          <span class="condition">route-local reductio; the temporary assumption is discharged</span>
+          <span class="eqno">(7)</span>
+        </div>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Objection-rejection theorem</span><span class="status deduction">discharged reductio</span></div>
+          <p>Established remote prediction, the temporary restriction, and the supplied dependence contract first establish distant-choice dependence; distant-choice independence then proves the negation of the restriction.</p>
+          <span class="source-anchor"><code>distant_choice_dependence_calculation_establishes_distant_choice_dependence</code> · <code>simultaneous_measurement_objection_is_rejected</code> · Physical Review p. 780</span>
+        </div>
+
+        <p>
+          The source-map audits <code>simultaneous_objection_reductio_is_route_local</code>
+          and <code>simultaneous_objection_is_discharged_from_route_output</code> ensure
+          that the reductio hypothesis neither escapes this route nor supports the
+          final result after discharge.
+        </p>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Alternative-theory assessment</span><span class="status expectation">open obligation and author expectation kept separate</span></div>
+          <p>The encoded endpoint is a conjunction: no complete alternative theory is supplied in the selected regime, while the authors expect that one is possible.</p>
+          <span class="source-anchor"><code>paper_leaves_complete_alternative_theory_open</code> · Physical Review p. 780</span>
+        </div>
+      </section>
+
+      <section id="shared-semantics">
+        <div class="section-head">
+          <span class="section-number">08</span>
+          <h2>The shared model isolates remote prediction from descriptive completeness</h2>
+        </div>
+
+        <p class="lead">
+          The reusable remote-correlation model contains the prepared experiment,
+          selected regime, two quantity choices, their procedures, preparation and
+          separation predicates, procedure availability, and the calculated remote
+          correlations. It uses the paper-local reality context for certainty,
+          non-disturbance, and physical admissibility. Completeness remains a separate
+          paper-local representational question.
+        </p>
+
+        <table>
+          <caption class="table-caption">Shared remote-correlation route</caption>
+          <thead><tr><th>Stage</th><th>EPR realization</th></tr></thead>
+          <tbody>
+            <tr><td>Preparation</td><td>The systems interacted, the combined state is calculable, and interaction later ends</td></tr>
+            <tr><td>Choice</td><td>Either procedure is available on system I for its selected quantity</td></tr>
+            <tr><td>Correlation</td><td>The procedure assigns a remote eigenstate with the selected value</td></tr>
+            <tr><td>Prediction bridge</td><td>The calculated value is predictable with certainty</td></tr>
+            <tr><td>Non-disturbance bridge</td><td>The procedure leaves the selected remote quantity undisturbed</td></tr>
+            <tr><td>Grounding</td><td>The wave-function description uses the exact inhabited setup, which represents the prepared combined system; no correlation output is assumed</td></tr>
+          </tbody>
+        </table>
+
+        <div class="theorem-box">
+          <div class="theorem-title"><span>Grounded remote-prediction theorem</span><span class="status deduction">semantic realization and transfer</span></div>
+          <p>The paper-local inputs establish the shared prediction route; exact theory/model/world grounding then transfers every shared claim to the wave-function description and prepared pair.</p>
+          <span class="source-anchor"><code>epr_route_establishes_theory_model_grounded_remote_prediction</code> · <code>grounded_epr_remote_prediction_transfers_every_shared_claim</code></span>
+        </div>
+
+        <p>
+          This separation matters: the wave-function description may entail the
+          remote prediction claims while still failing the stronger requirement to
+          represent every element of reality. Predictive success and descriptive
+          completeness are different predicates in the Lean model.
+        </p>
+      </section>
+
+      <div class="appendix-break">Reader aids and formal audit</div>
+
+      <section id="concept-guide" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">A</span>
+          <h2>Concept guide</h2>
+        </div>
+
+        <div class="concept-grid">
+          <article class="concept-entry" id="concept-reality" data-concept-definition><h3>Sufficient reality criterion</h3><p>Certainty plus non-disturbance suffices for a selected quantity to count as physically admissible; the criterion is not necessary.</p><span class="source-anchor"><code>ProcedureRelativeRealityCriterion</code></span></article>
+          <article class="concept-entry" id="concept-completeness" data-concept-definition><h3>Descriptive completeness</h3><p>Representation by one description of every physically admissible quantity in the selected regime.</p><span class="source-anchor"><code>CompletenessCondition</code></span></article>
+          <article class="concept-entry" id="concept-single" data-concept-definition><h3>Single-system alternative</h3><p>The independent disjunction Lean derives from substantive completeness and the imported joint-representation obstruction for the noncommuting pair.</p><span class="source-anchor"><code>SingleSystemRepresentationObstructionCalculation</code> · <code>noncommuting_single_system_example_yields_papers_alternative</code></span></article>
+          <article class="concept-entry" id="concept-conditional" data-concept-definition><h3>Conditional remote state</h3><p>The state assigned to system II after selecting one of the alternative procedures on system I.</p><span class="source-anchor"><code>ConditionalStateCalculation</code></span></article>
+          <article class="concept-entry" id="concept-separation" data-concept-definition><h3>Separation and non-disturbance</h3><p>The systems cease interacting after preparation, and either remote-prediction procedure is taken to leave system II undisturbed.</p><span class="source-anchor"><code>SeparationNonDisturbancePrinciple</code></span></article>
+          <article class="concept-entry" id="concept-readout" data-concept-definition><h3>Prediction readout</h3><p>The bridge from a calculated remote eigenvalue to a prediction with certainty.</p><span class="source-anchor"><code>RemotePredictionReadoutPrinciple</code></span></article>
+          <article class="concept-entry" id="concept-common-reality" data-concept-definition><h3>Common remote reality</h3><p>The explicit transfer from two procedure-relative attributions to one procedure-independent remote physical situation.</p><span class="source-anchor"><code>SameRemoteRealityTransferPrinciple</code> · <code>CommonRemoteRealityBridge</code></span></article>
+          <article class="concept-entry" id="concept-obstruction" data-concept-definition><h3>Joint-representation obstruction</h3><p>The supplied result that the selected wave-function description does not represent both remote quantities together.</p><span class="source-anchor"><code>JointWavefunctionRepresentationObstruction</code></span></article>
+          <article class="concept-entry" id="concept-incompleteness" data-concept-definition><h3>Wave-function incompleteness</h3><p>Failure of the selected description to satisfy representation of every established reality element.</p><span class="source-anchor"><code>separated_correlations_and_reality_criterion_exclude_completeness</code></span></article>
+          <article class="concept-entry" id="concept-objection" data-concept-definition><h3>Simultaneous-measurement objection</h3><p>The temporary restriction that simultaneous reality requires simultaneous measurement or prediction, rejected by reductio.</p><span class="source-anchor"><code>SimultaneousMeasurementRealityRestriction</code></span></article>
+          <article class="concept-entry" id="concept-choice" data-concept-definition><h3>Distant-choice independence</h3><p>The physical premise that reality in system II cannot depend on which non-disturbing procedure is chosen at system I.</p><span class="source-anchor"><code>ReasonableRealityExcludesDistantChoiceDependence</code></span></article>
+          <article class="concept-entry" id="concept-alternative" data-concept-definition><h3>Alternative-theory scope</h3><p>No complete replacement is constructed; its possible existence is retained only as author expectation.</p><span class="source-anchor"><code>AlternativeTheoryAssessment</code></span></article>
+          <article class="concept-entry" id="concept-grounding" data-concept-definition><h3>Theory–model grounding</h3><p>The explicit tie between the exact correlation model, the wave-function description using it, and the prepared combined system it represents.</p><span class="source-anchor"><code>toRemoteCorrelationPredictionInterpretation</code></span></article>
+        </div>
+      </section>
+
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head">
+          <span class="section-number">B</span>
+          <h2>Route inventory, countermodels, and formal provenance</h2>
+        </div>
+
+        <p>
+          The source map declares eight routes and twenty-seven semantic claims.
+          Coverage interprets every atom in the paper-local completeness framework
+          and certifies every route under its exact hypotheses.
+        </p>
+
+        <table>
+          <caption class="table-caption">Complete route inventory</caption>
+          <thead><tr><th>Route</th><th>Direct dependencies</th><th>Declared outputs</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Criteria</td><td>—</td><td>Sufficient reality criterion; completeness definition</td><td><span class="status interpretation">physical principle + definition</span></td></tr>
+            <tr><td>Single-system alternative</td><td>—</td><td>Joint-representation obstruction; incomplete description or no simultaneous reality</td><td><span class="status deferred">imported obstruction + checked derivation</span></td></tr>
+            <tr><td>Separated conditional states</td><td>—</td><td>Separated setup; two conditional-state and concrete-pair calculations</td><td><span class="status paper-derivation">paper calculations</span></td></tr>
+            <tr><td>Remote prediction</td><td>Separated conditional states</td><td>Two correlations; certainty readout; non-disturbance; shared prediction</td><td><span class="status interpretation">calculation + physical principles</span></td></tr>
+            <tr><td>Common remote reality</td><td>Separated conditional states</td><td>Same-reality transfer principle; common-reality bridge</td><td><span class="status interpretation">explicit transfer</span></td></tr>
+            <tr><td>Incompleteness</td><td>Criteria; remote prediction; common remote reality</td><td>Wave-function description incomplete</td><td><span class="status paper-derivation">explicit obstruction</span></td></tr>
+            <tr><td>Simultaneous-measurement objection</td><td>Remote prediction</td><td>Restriction rejected</td><td><span class="status deduction">route-local reductio</span></td></tr>
+            <tr><td>Alternative-theory scope</td><td>—</td><td>No theory supplied; complete theory expected</td><td><span class="status open">open obligation + expectation</span></td></tr>
+          </tbody>
+        </table>
+
+        <details><summary>Criteria · <code>criteria_route_is_semantically_realized</code></summary><div>Certifies the sufficient reality principle and the definitional completeness condition.</div></details>
+        <details><summary>Single-system alternative · <code>single_system_alternative_route_is_semantically_realized</code></summary><div>Independently certifies the imported joint obstruction and the Lean-derived noncommuting single-system disjunction.</div></details>
+        <details><summary>Separated conditional states · <code>separated_conditional_states_route_is_semantically_realized</code></summary><div>Certifies preparation, separation, conditional states, and the concrete noncommuting pair.</div></details>
+        <details><summary>Remote prediction · <code>remote_prediction_route_is_semantically_realized</code></summary><div>Consumes the separated-state route and certifies both certainty/non-disturbance alternatives.</div></details>
+        <details><summary>Common remote reality · <code>common_remote_reality_route_is_semantically_realized</code></summary><div>Consumes the separated-state route, adds the explicit same-reality transfer principle, and certifies the common-reality bridge.</div></details>
+        <details><summary>Incompleteness · <code>incompleteness_route_is_semantically_realized</code></summary><div>Consumes criteria, remote prediction, and common remote reality, together with the explicit joint-representation obstruction.</div></details>
+        <details><summary>Objection assessment · <code>simultaneous_measurement_objection_route_is_semantically_realized</code></summary><div>Introduces the simultaneous-reality restriction, applies an independent dependence contract, and discharges the restriction inside one reductio route.</div></details>
+        <details><summary>Alternative-theory scope · <code>alternative_theory_scope_route_is_semantically_realized</code></summary><div>Starts from the independent paper assessment and retains both open construction and author expectation.</div></details>
+
+        <h3>Five formal non-implications</h3>
+        <table>
+          <thead><tr><th>Available fact</th><th>Conclusion not supplied</th><th>Lean witness</th></tr></thead>
+          <tbody>
+            <tr><td>Named conditional-wavefunction output with nonzero Planck scale</td><td>The displayed position/momentum formula chain</td><td><code>named_conditional_wavefunction_output_does_not_retain_source_formulas</code></td></tr>
+            <tr><td>A quantity is predictable with certainty</td><td>The sufficient reality criterion applies without non-disturbance</td><td><code>certainty_alone_does_not_apply_the_reality_criterion</code></td></tr>
+            <tr><td>One physically admissible quantity is represented</td><td>The description represents every such quantity and is complete</td><td><code>representing_one_quantity_does_not_make_description_complete</code></td></tr>
+            <tr><td>Two quantities do not commute</td><td>They cannot both be physically real</td><td><code>noncommutation_alone_does_not_exclude_simultaneous_reality</code></td></tr>
+            <tr><td>The two systems no longer interact</td><td>The required remote correlations follow</td><td><code>absence_of_interaction_does_not_by_itself_supply_correlation</code></td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-note"><h3>Value-level countermodel boundary</h3><p>The witnesses retain a nonzero Planck scale with a wrong remote-momentum eigenvalue, probability-one prediction with nonzero disturbance, a nonzero commutator with two reality assignments, and zero post-interaction coupling with zero joint-state correlation. These non-implications therefore do not rely on truth-value labels.</p></div>
+
+        <div class="logic-note">
+          <h3>Machine-checked audit boundary</h3>
+          <p><code>argument_wellFormed</code>, <code>argument_auditable</code>, and <code>routes_wellFormed</code> certify source-map structure. <code>routes_have_exact_predecessor_graph</code>, <code>definitions_and_local_inputs_are_independent_hypotheses</code>, <code>source_calculations_and_bridge_contracts_are_independent_hypotheses</code>, <code>early_result_steps_apply_selected_inputs_and_contracts</code>, <code>late_result_steps_apply_selected_inputs_and_contracts</code>, <code>result_steps_apply_exact_semantic_inputs</code>, and <code>dependent_routes_consume_certified_predecessor_outputs</code> make the contract/result boundary queryable. Coverage reconstructs every nonempty-premise result from <code>ClaimsHold</code>, so route certificates establish availability but are not mined for semantic witnesses. The simultaneous-measurement branch keeps its route-local reductio and reconstructs the inherited shared prediction from checked transitive dependency claims before discharging the temporary restriction. <code>single_system_alternative_requires_representation_obstruction</code> prevents the p. 778 disjunction from being smuggled in as an imported conclusion, while <code>incompleteness_step_requires_common_remote_reality_bridge</code> keeps the same-reality transfer visible. <code>route_semantic_realization_is_exhaustive</code> constructs all eight routes from fifteen raw paper-local inputs. <code>alternative_theory_construction_retains_open_status</code> and <code>alternative_theory_belief_retains_expectation_status</code> keep the open problem distinct from the authors’ stated belief.</p>
+        </div>
+
+        <h3>Lean-encoded bibliographic record</h3>
+        <p>A. Einstein, B. Podolsky, and N. Rosen, <em>Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?</em>, Physical Review 47 (1935), 777–780. All page locators above are stored in <code>SourceMap.lean</code>.</p>
+      </section>
+      <details id="semantic-traceability" class="audit-disclosure semantic-traceability">
+        <summary><span class="audit-kicker">Trace</span><span>Complete Lean semantic identifier ledger</span></summary>
+        <div class="audit-content">
+          <p><strong>Reading note.</strong> The article above is the human exposition. This collapsed cross-reference records every public theorem and every constructor of the five paper-local source-map vocabularies. It introduces no additional claim; its purpose is to make semantic omissions mechanically detectable.</p>
+          <div class="identifier-group">
+            <h3>Primary semantic theorems (47)</h3>
+            <p class="identifier-run"><code>delta_sifting_has_nonzero_unit_test_response</code><span aria-hidden="true"> · </span><code>position_conditional_distribution_has_nonzero_unit_test_response</code><span aria-hidden="true"> · </span><code>nontrivial_joint_distribution_requires_nonzero_continuum_evaluation</code><span aria-hidden="true"> · </span><code>empirical_correctness_is_agreement_between_conclusions_and_experience</code><span aria-hidden="true"> · </span><code>satisfactory_concepts_require_correctness_and_completeness</code><span aria-hidden="true"> · </span><code>completeness_condition_requires_reality_element_and_represents_every_one</code><span aria-hidden="true"> · </span><code>noncommuting_single_system_example_yields_papers_alternative</code><span aria-hidden="true"> · </span><code>separated_systems_setup_uses_distinct_systems</code><span aria-hidden="true"> · </span><code>correlated_joint_state_realizes_nonseparable_quantum_composition</code><span aria-hidden="true"> · </span><code>correlated_joint_state_exhibits_inhabited_quantum_nonseparability</code><span aria-hidden="true"> · </span><code>conditional_states_and_same_reality_transfer_establish_common_remote_reality</code><span aria-hidden="true"> · </span><code>conditional_and_concrete_calculations_retain_equations_seven_through_eighteen</code><span aria-hidden="true"> · </span><code>concrete_position_momentum_calculation_retains_distributional_semantics</code><span aria-hidden="true"> · </span><code>concrete_position_momentum_calculation_retains_nonzero_ideal_state</code><span aria-hidden="true"> · </span><code>concrete_position_momentum_calculation_realizes_shared_distributional_scope</code><span aria-hidden="true"> · </span><code>conditional_states_and_concrete_pair_establish_remote_correlations</code><span aria-hidden="true"> · </span><code>remote_correlation_model_retains_paper_semantics</code><span aria-hidden="true"> · </span><code>epr_remote_observation_matches_reality_interpretation</code><span aria-hidden="true"> · </span><code>epr_reality_criterion_converts_established_remote_prediction_to_admissibility</code><span aria-hidden="true"> · </span><code>epr_setup_realizes_selected_remote_correlation_setup</code><span aria-hidden="true"> · </span><code>selected_remote_predictions_transfer_to_procedure_relative_reality</code><span aria-hidden="true"> · </span><code>epr_inputs_make_shared_correlation_route_applicable</code><span aria-hidden="true"> · </span><code>epr_remote_prediction_realizes_structural_correlation_explanation</code><span aria-hidden="true"> · </span><code>conditional_state_inputs_realize_source_structural_remote_correlation_explanation</code><span aria-hidden="true"> · </span><code>epr_remote_prediction_realizes_shared_correlation_route</code><span aria-hidden="true"> · </span><code>epr_remote_prediction_exhibits_nonvacuous_shared_correlation</code><span aria-hidden="true"> · </span><code>epr_model_inputs_establish_theory_model_grounding</code><span aria-hidden="true"> · </span><code>epr_route_establishes_theory_model_grounded_remote_prediction</code><span aria-hidden="true"> · </span><code>grounded_epr_remote_prediction_transfers_every_shared_claim</code><span aria-hidden="true"> · </span><code>separated_correlations_and_reality_criterion_exclude_completeness</code><span aria-hidden="true"> · </span><code>distant_choice_dependence_calculation_establishes_distant_choice_dependence</code><span aria-hidden="true"> · </span><code>simultaneous_measurement_objection_is_rejected</code><span aria-hidden="true"> · </span><code>paper_leaves_complete_alternative_theory_open</code><span aria-hidden="true"> · </span><code>printed_equations_allow_zero_delta_action_and_zero_joint_distribution</code><span aria-hidden="true"> · </span><code>physical_distributional_readout_realizes_full_source_formula</code><span aria-hidden="true"> · </span><code>nonzero_planck_scale_need_not_be_physically_positive</code><span aria-hidden="true"> · </span><code>delta_sifting_does_not_supply_nonzero_joint_distribution</code><span aria-hidden="true"> · </span><code>nonzero_joint_distribution_does_not_supply_delta_sifting</code><span aria-hidden="true"> · </span><code>distributional_state_declaration_does_not_imply_nonnormalizability</code><span aria-hidden="true"> · </span><code>ideal_distributional_state_does_not_supply_finite_resolution_regularization</code><span aria-hidden="true"> · </span><code>asserted_finite_resolution_regularization_changes_source_scope</code><span aria-hidden="true"> · </span><code>correlated_continuum_formula_without_nonfactorization_can_factor</code><span aria-hidden="true"> · </span><code>named_conditional_wavefunction_output_does_not_retain_source_formulas</code><span aria-hidden="true"> · </span><code>certainty_alone_does_not_apply_the_reality_criterion</code><span aria-hidden="true"> · </span><code>representing_one_quantity_does_not_make_description_complete</code><span aria-hidden="true"> · </span><code>noncommutation_alone_does_not_exclude_simultaneous_reality</code><span aria-hidden="true"> · </span><code>absence_of_interaction_does_not_by_itself_supply_correlation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Coverage theorems (13)</h3>
+            <p class="identifier-run"><code>every_source_claim_has_semantics</code><span aria-hidden="true"> · </span><code>criteria_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>single_system_alternative_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>separated_conditional_states_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>separated_conditional_states_retain_equations_seven_through_eighteen</code><span aria-hidden="true"> · </span><code>separated_conditional_states_retain_nonzero_distributional_idealization</code><span aria-hidden="true"> · </span><code>separated_conditional_states_realize_shared_distributional_idealization</code><span aria-hidden="true"> · </span><code>remote_prediction_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>common_remote_reality_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>incompleteness_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>simultaneous_measurement_objection_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>alternative_theory_scope_route_is_semantically_realized</code><span aria-hidden="true"> · </span><code>route_semantic_realization_is_exhaustive</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Source-map audit theorems (18)</h3>
+            <p class="identifier-run"><code>argument_wellFormed</code><span aria-hidden="true"> · </span><code>argument_auditable</code><span aria-hidden="true"> · </span><code>routes_wellFormed</code><span aria-hidden="true"> · </span><code>separated_conditional_route_exposes_equations_seven_through_eighteen</code><span aria-hidden="true"> · </span><code>routes_have_exact_predecessor_graph</code><span aria-hidden="true"> · </span><code>definitions_and_local_inputs_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>source_calculations_and_bridge_contracts_are_independent_hypotheses</code><span aria-hidden="true"> · </span><code>early_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>late_result_steps_apply_selected_inputs_and_contracts</code><span aria-hidden="true"> · </span><code>result_steps_apply_exact_semantic_inputs</code><span aria-hidden="true"> · </span><code>dependent_routes_consume_certified_predecessor_outputs</code><span aria-hidden="true"> · </span><code>incompleteness_route_uses_explicit_obstruction_step</code><span aria-hidden="true"> · </span><code>single_system_alternative_requires_representation_obstruction</code><span aria-hidden="true"> · </span><code>incompleteness_step_requires_common_remote_reality_bridge</code><span aria-hidden="true"> · </span><code>simultaneous_objection_reductio_is_route_local</code><span aria-hidden="true"> · </span><code>simultaneous_objection_is_discharged_from_route_output</code><span aria-hidden="true"> · </span><code>alternative_theory_construction_retains_open_status</code><span aria-hidden="true"> · </span><code>alternative_theory_belief_retains_expectation_status</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Semantic atoms (27)</h3>
+            <p class="identifier-run"><code>empiricalCorrectnessCriterion</code><span aria-hidden="true"> · </span><code>satisfactionRequiresCorrectnessAndCompleteness</code><span aria-hidden="true"> · </span><code>completenessQuestionSelectedForStudy</code><span aria-hidden="true"> · </span><code>sufficientRealityCriterion</code><span aria-hidden="true"> · </span><code>completenessCondition</code><span aria-hidden="true"> · </span><code>singleSystemQuantumCalculation</code><span aria-hidden="true"> · </span><code>singleSystemRepresentationObstructionCalculation</code><span aria-hidden="true"> · </span><code>wavefunctionAlternative</code><span aria-hidden="true"> · </span><code>separatedSystemsSetup</code><span aria-hidden="true"> · </span><code>conditionalStateCalculation</code><span aria-hidden="true"> · </span><code>concretePositionMomentumCalculation</code><span aria-hidden="true"> · </span><code>remoteCorrelationCalculation</code><span aria-hidden="true"> · </span><code>predictionReadoutPrinciple</code><span aria-hidden="true"> · </span><code>separationNonDisturbancePrinciple</code><span aria-hidden="true"> · </span><code>sharedRemoteCorrelationPrediction</code><span aria-hidden="true"> · </span><code>sameRemoteRealityTransferPrinciple</code><span aria-hidden="true"> · </span><code>commonRemoteRealityBridge</code><span aria-hidden="true"> · </span><code>jointRepresentationObstructionCalculation</code><span aria-hidden="true"> · </span><code>wavefunctionDescriptionIncomplete</code><span aria-hidden="true"> · </span><code>simultaneousMeasurementRealityRestriction</code><span aria-hidden="true"> · </span><code>distantChoiceDependenceCalculation</code><span aria-hidden="true"> · </span><code>distantChoiceDependenceResult</code><span aria-hidden="true"> · </span><code>reasonableRealityExcludesDistantChoiceDependence</code><span aria-hidden="true"> · </span><code>simultaneousMeasurementObjectionRejected</code><span aria-hidden="true"> · </span><code>alternativeTheoryAssessment</code><span aria-hidden="true"> · </span><code>completeAlternativeTheoryNotSupplied</code><span aria-hidden="true"> · </span><code>completeAlternativeTheoryExpected</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Claim identifiers (27)</h3>
+            <p class="identifier-run"><code>correctnessCriterion</code><span aria-hidden="true"> · </span><code>satisfactionRequirement</code><span aria-hidden="true"> · </span><code>selectedQuestionScope</code><span aria-hidden="true"> · </span><code>realityCriterion</code><span aria-hidden="true"> · </span><code>completenessCondition</code><span aria-hidden="true"> · </span><code>singleSystemCalculation</code><span aria-hidden="true"> · </span><code>singleSystemObstructionCalculation</code><span aria-hidden="true"> · </span><code>alternativeResult</code><span aria-hidden="true"> · </span><code>separatedSetup</code><span aria-hidden="true"> · </span><code>conditionalCalculation</code><span aria-hidden="true"> · </span><code>concretePairCalculation</code><span aria-hidden="true"> · </span><code>remoteCorrelationCalculation</code><span aria-hidden="true"> · </span><code>predictionPrinciple</code><span aria-hidden="true"> · </span><code>nonDisturbancePrinciple</code><span aria-hidden="true"> · </span><code>sharedPredictionResult</code><span aria-hidden="true"> · </span><code>sameRealityTransferPrinciple</code><span aria-hidden="true"> · </span><code>commonRealityBridge</code><span aria-hidden="true"> · </span><code>obstructionCalculation</code><span aria-hidden="true"> · </span><code>incompletenessResult</code><span aria-hidden="true"> · </span><code>simultaneousRestriction</code><span aria-hidden="true"> · </span><code>dependenceCalculation</code><span aria-hidden="true"> · </span><code>dependenceResult</code><span aria-hidden="true"> · </span><code>realityIndependence</code><span aria-hidden="true"> · </span><code>objectionResult</code><span aria-hidden="true"> · </span><code>theoryAssessment</code><span aria-hidden="true"> · </span><code>noTheorySupplied</code><span aria-hidden="true"> · </span><code>theoryExpected</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Step identifiers (27)</h3>
+            <p class="identifier-run"><code>defineEmpiricalCorrectness</code><span aria-hidden="true"> · </span><code>stateSatisfactionRequirement</code><span aria-hidden="true"> · </span><code>stateSelectedQuestionScope</code><span aria-hidden="true"> · </span><code>stateRealityCriterion</code><span aria-hidden="true"> · </span><code>defineCompletenessCondition</code><span aria-hidden="true"> · </span><code>supplySingleSystemCalculation</code><span aria-hidden="true"> · </span><code>supplySingleSystemObstructionCalculation</code><span aria-hidden="true"> · </span><code>deriveAlternative</code><span aria-hidden="true"> · </span><code>stateSeparatedSetup</code><span aria-hidden="true"> · </span><code>supplyConditionalCalculation</code><span aria-hidden="true"> · </span><code>supplyConcretePairCalculation</code><span aria-hidden="true"> · </span><code>deriveRemoteCorrelations</code><span aria-hidden="true"> · </span><code>statePredictionPrinciple</code><span aria-hidden="true"> · </span><code>stateNonDisturbancePrinciple</code><span aria-hidden="true"> · </span><code>realizeSharedPrediction</code><span aria-hidden="true"> · </span><code>stateSameRealityTransferPrinciple</code><span aria-hidden="true"> · </span><code>deriveCommonRemoteReality</code><span aria-hidden="true"> · </span><code>supplyObstructionCalculation</code><span aria-hidden="true"> · </span><code>deriveIncompleteness</code><span aria-hidden="true"> · </span><code>stateSimultaneousRestriction</code><span aria-hidden="true"> · </span><code>supplyDependenceCalculation</code><span aria-hidden="true"> · </span><code>deriveDistantChoiceDependence</code><span aria-hidden="true"> · </span><code>stateRealityIndependence</code><span aria-hidden="true"> · </span><code>rejectObjection</code><span aria-hidden="true"> · </span><code>stateTheoryAssessment</code><span aria-hidden="true"> · </span><code>retainNoTheorySupplied</code><span aria-hidden="true"> · </span><code>retainTheoryExpectation</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route identifiers (8)</h3>
+            <p class="identifier-run"><code>criteria</code><span aria-hidden="true"> · </span><code>singleSystemAlternative</code><span aria-hidden="true"> · </span><code>separatedConditionalStates</code><span aria-hidden="true"> · </span><code>remotePrediction</code><span aria-hidden="true"> · </span><code>commonRemoteReality</code><span aria-hidden="true"> · </span><code>incompleteness</code><span aria-hidden="true"> · </span><code>simultaneousMeasurementObjection</code><span aria-hidden="true"> · </span><code>alternativeTheoryScope</code></p>
+          </div>
+          <div class="identifier-group">
+            <h3>Route kinds (8)</h3>
+            <p class="identifier-run"><code>conceptualCriteria</code><span aria-hidden="true"> · </span><code>noncommutingSingleSystemAlternative</code><span aria-hidden="true"> · </span><code>separatedSystemStateAssignment</code><span aria-hidden="true"> · </span><code>remoteCorrelationInference</code><span aria-hidden="true"> · </span><code>procedureIndependentRemoteReality</code><span aria-hidden="true"> · </span><code>completenessReductio</code><span aria-hidden="true"> · </span><code>objectionAssessment</code><span aria-hidden="true"> · </span><code>openTheoryAssessment</code></p>
+          </div>
+        </div>
+      </details>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="criteria">
+        <h3 data-route-field="identifier"><code>criteria</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>conceptualCriteria</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>defineEmpiricalCorrectness</code>, <code>stateSatisfactionRequirement</code>, <code>stateSelectedQuestionScope</code>, <code>stateRealityCriterion</code>, <code>defineCompletenessCondition</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>correctnessCriterion</code>, <code>satisfactionRequirement</code>, <code>selectedQuestionScope</code>, <code>realityCriterion</code>, <code>completenessCondition</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="singleSystemAlternative">
+        <h3 data-route-field="identifier"><code>singleSystemAlternative</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>noncommutingSingleSystemAlternative</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplySingleSystemCalculation</code>, <code>supplySingleSystemObstructionCalculation</code>, <code>deriveAlternative</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>alternativeResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="separatedConditionalStates">
+        <h3 data-route-field="identifier"><code>separatedConditionalStates</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>separatedSystemStateAssignment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSeparatedSetup</code>, <code>supplyConditionalCalculation</code>, <code>supplyConcretePairCalculation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>separatedSetup</code>, <code>conditionalCalculation</code>, <code>concretePairCalculation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="remotePrediction">
+        <h3 data-route-field="identifier"><code>remotePrediction</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>remoteCorrelationInference</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>separatedConditionalStates</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>deriveRemoteCorrelations</code>, <code>statePredictionPrinciple</code>, <code>stateNonDisturbancePrinciple</code>, <code>realizeSharedPrediction</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>remoteCorrelationCalculation</code>, <code>predictionPrinciple</code>, <code>nonDisturbancePrinciple</code>, <code>sharedPredictionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="commonRemoteReality">
+        <h3 data-route-field="identifier"><code>commonRemoteReality</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>procedureIndependentRemoteReality</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>separatedConditionalStates</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSameRealityTransferPrinciple</code>, <code>deriveCommonRemoteReality</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>sameRealityTransferPrinciple</code>, <code>commonRealityBridge</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="incompleteness">
+        <h3 data-route-field="identifier"><code>incompleteness</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>completenessReductio</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>criteria</code>, <code>remotePrediction</code>, <code>commonRemoteReality</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyObstructionCalculation</code>, <code>deriveIncompleteness</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>incompletenessResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="simultaneousMeasurementObjection">
+        <h3 data-route-field="identifier"><code>simultaneousMeasurementObjection</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>objectionAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>remotePrediction</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateSimultaneousRestriction</code>, <code>supplyDependenceCalculation</code>, <code>deriveDistantChoiceDependence</code>, <code>stateRealityIndependence</code>, <code>rejectObjection</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>objectionResult</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="alternativeTheoryScope">
+        <h3 data-route-field="identifier"><code>alternativeTheoryScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>openTheoryAssessment</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateTheoryAssessment</code>, <code>retainNoTheorySupplied</code>, <code>retainTheoryExpectation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>noTheorySupplied</code>, <code>theoryExpected</code></span>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="paper-footer">
+      <strong>PhysicsLogic HTML paper edition.</strong> This edition translates
+      proposition-valued Lean content into expository physics prose while preserving
+      route boundaries, physical principles, reductio discharge, and epistemic scope.
+      <div class="footer-files">
+        <a href="../../PhysicsLogic/Papers/EPR1935.lean">Primary Lean semantics</a>
+        <a href="../../PhysicsLogic/Papers/EPR1935/SourceMap.lean">Source map</a>
+        <a href="../../PhysicsLogic/Papers/EPR1935/Coverage.lean">Coverage proof</a>
+      </div>
+    </footer>
+  </article>
+
+  <button class="return-to-reading" type="button" hidden>← Return to reading</button>
+
+  <script id="concept-map" type="application/json">
+    [
+      {"target":"concept-reality","label":"Criterion: sufficient reality","terms":["sufficient reality criterion","reality criterion","physical-reality element"]},
+      {"target":"concept-completeness","label":"Definition: descriptive completeness","terms":["descriptive completeness","completeness definition","description is complete"]},
+      {"target":"concept-single","label":"Route: single-system alternative","terms":["single-system alternative","noncommuting alternative"]},
+      {"target":"concept-conditional","label":"Calculation: conditional remote states","terms":["conditional remote state","conditional states","conditional state"]},
+      {"target":"concept-separation","label":"Principle: separation","terms":["separation and non-disturbance","separation principle","non-disturbance principle"]},
+      {"target":"concept-readout","label":"Bridge: prediction readout","terms":["prediction readout","readout principle","certainty prediction"]},
+      {"target":"concept-common-reality","label":"Bridge: common remote reality","terms":["common remote reality","same remote reality","procedure-independent reality"]},
+      {"target":"concept-obstruction","label":"Calculation: joint obstruction","terms":["joint-representation obstruction","representation obstruction","jointly represent"]},
+      {"target":"concept-incompleteness","label":"Conclusion: incompleteness","terms":["wave-function incompleteness","wave-function description is incomplete","incompleteness theorem"]},
+      {"target":"concept-objection","label":"Reductio: simultaneous measurement","terms":["simultaneous-measurement objection","simultaneous-reality restriction","simultaneous measurement"]},
+      {"target":"concept-choice","label":"Principle: distant-choice independence","terms":["distant-choice independence","distant-choice dependence","remote procedure choice"]},
+      {"target":"concept-alternative","label":"Scope: alternative theory","terms":["alternative-theory scope","complete alternative theory","replacement theory"]},
+      {"target":"concept-grounding","label":"Framework: theory–model grounding","terms":["theory–model grounding","theory/model/world grounding","grounded remote-prediction"]},
+      {"target":"eq-reality-criterion","label":"Equation 1: reality criterion","terms":["certainty and non-disturbance","certainty plus non-disturbance"]},
+      {"target":"eq-completeness","label":"Equation 2: completeness","terms":["representation of every reality element","every physically admissible quantity"]},
+      {"target":"eq-single-alternative","label":"Equation 3: paper alternative","terms":["paper’s alternative","two-way conclusion"]},
+      {"target":"eq-conditional-states","label":"Equation 4: alternative expansions","terms":["equations (7)-(8)","joint wave function","alternative-basis calculation"]},
+      {"target":"eq-position-momentum-formulas","label":"Equation 4a: position-momentum formulas","terms":["equations (9)-(18)","momentum conditional state","position conditional state","noncommutator"]},
+      {"target":"eq-remote-predictions","label":"Equation 5: remote predictions","terms":["alternative remote predictions","both alternative remote predictions"]},
+      {"target":"eq-incompleteness","label":"Equation 6: incompleteness","terms":["both remote quantities","cannot jointly represent both"]},
+      {"target":"eq-objection-reductio","label":"Equation 7: objection reductio","terms":["route-local reductio","temporary restriction is discharged"]}
+    ]
+  </script>
+  <script src="paper.js?v=20260615a"></script>
+</body>
+</html>

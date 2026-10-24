@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Lean-derived logical reconstruction of Formal Logic of Stanley 1968.">
+  <title>Formal Logic of Stanley 1968 - Logical Anatomy</title>
+  <link rel="stylesheet" href="paper.css?v=20260615h">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <article class="paper-shell">
+    <header class="masthead">
+      <div class="journal-line"><span>PhysicsLogic - Paper-first edition</span><span>Lean-extracted article 165</span></div>
+      <p class="kicker">Formal reconstruction - source-grounded physical definitions - explicit assumptions - checked inference routes</p>
+      <h1>Formal Logic of Stanley 1968</h1>
+      <p class="subtitle">A reconstruction derived directly from proposition-valued Lean definitions and checked theorems</p>
+      <div class="byline"><span><strong>Original source:</strong> H. E. Stanley, Spherical Model as the Limit of Infinite Spin Dimensionality, Physical Review 176 (1968) 718-722</span><span><strong>Edition:</strong> formal-logic reconstruction</span></div>
+      <div class="abstract"><h2>Abstract</h2><p>This module parses H. E. Stanley&#x27;s original paper *Spherical Model as the Limit of Infinite Spin Dimensionality*.  It separates the definition of the spin-model family, the normalized-partition and saddle-point derivation, two supporting checks, an explicitly heuristic `m`-spherical argument, proposed uses of the limit, and the appendix&#x27;s critical-index limitation.</p><p>The integral transformations, stationary-point evaluation, asymptotic normalization, Bessel-function limit, and high-temperature series calculations remain explicit proposition-valued theorem parameters.  The checked Lean deductions track their exact logical outputs without attempting to reprove those calculations.</p></div>
+      <p class="source-discipline"><strong>Source discipline.</strong> This edition is derived only from <a href="../../PhysicsLogic/Papers/Stanley1968.lean">the paper-local semantics</a>, <a href="../../PhysicsLogic/Papers/Stanley1968/SourceMap.lean">the source map</a>, and <a href="../../PhysicsLogic/Papers/Stanley1968/Coverage.lean">the exhaustive coverage proof</a>. Imported mathematics and physical calculations remain explicit theorem hypotheses.</p>
+    </header>
+    <nav class="toc" aria-label="Contents"><a href="#semantic-content">1 - Physical semantics</a><a href="#logical-routes">2 - Logical routes</a><a href="#critical-free-energy-functions">3 - Critical functionals</a><a href="#formal-ledger">A - Formal ledger</a></nav>
+    <main id="article">
+      <section id="semantic-content">
+        <div class="section-head"><span class="section-number">01</span><h2>Physical definitions and checked implications</h2></div>
+        <article class="semantic-entry"><h3><code>LinearChainFormulaReadout</code> <span>(structure)</span></h3><p>Value-level readout of Stanley&#x27;s one-dimensional linear-chain formulas.</p></article>
+        <article class="semantic-entry"><h3><code>EquationTwentyEightAt</code> <span>(def)</span></h3><p>Original journal p. 720, equation (28), with the Gamma and modified Bessel values retained as imported mathematical data.</p></article>
+        <article class="semantic-entry"><h3><code>EquationTwentyNineAt</code> <span>(def)</span></h3><p>Original journal p. 720, equation (29), the spherical-model value obtained after the large-spin-dimension Bessel asymptotic.</p></article>
+        <article class="semantic-entry"><h3><code>SphericalLimitFramework</code> <span>(structure)</span></h3><p>Paper-local objects and physical or mathematical relations.</p></article>
+        <article class="semantic-entry"><h3><code>JointRemainderVanishes</code> <span>(def)</span></h3><p>The final term in equation (24) has zero joint `nu, N -&gt; infinity` limit.</p></article>
+        <article class="semantic-entry"><h3><code>EquationTwentyFourFreeEnergyFormulaAt</code> <span>(def)</span></h3><p>Original journal p. 720, equation (24): after substituting the finite normalized partition and zero-coupling normalization into the free-energy definition, the limiting free energy keeps the stationary contribution and the joint normalized-log remainder term separate.</p></article>
+        <article class="semantic-entry"><h3><code>EquationTwentyFourRemainderTermVanishesAt</code> <span>(def)</span></h3><p>Original journal p. 720: the last term on the right-hand side of equation (24) is shown to vanish in the joint spin/site limit.</p></article>
+        <article class="semantic-entry"><h3><code>equation_twenty_four_accounting_reduces_to_stationary_term</code> <span>(theorem)</span></h3><p>The displayed equation-(24) accounting really reduces after the separate remainder-vanishing result; the stationary contribution is not silently identified with the full formula beforehand.</p></article>
+        <article class="semantic-entry"><h3><code>FreeEnergyLimitIdentification</code> <span>(def)</span></h3><p>The exact output of Stanley&#x27;s equations (3)-(27): convergence of free-energy predictions away from the critical temperature.</p></article>
+        <article class="semantic-entry"><h3><code>LinearChainScopeReadout</code> <span>(structure)</span></h3><p>A one-dimensional chain readout retains the two printed free-energy formulas and separate unresolved higher-lattice residuals.</p></article>
+        <article class="semantic-entry"><h3><code>HighTemperatureSeriesReadout</code> <span>(structure)</span></h3><p>Finite high-temperature agreement leaves the next coefficient in each thermodynamic series unconstrained.</p></article>
+        <article class="semantic-entry"><h3><code>CriticalFreeEnergyFamily</code> <span>(structure)</span></h3><p>The appendix uses the same free-energy functions, a critical functional, component-dependent critical temperatures, and an explicitly selected approach.</p></article>
+        <article class="semantic-entry"><h3><code>FreeEnergyAccountingReadout</code> <span>(structure)</span></h3><p>A noncritical convergence readout does not determine the stationary and normalized-log terms entering the paper&#x27;s equation-(24) accounting.</p></article>
+      </section>
+      <section id="logical-routes">
+        <div class="section-head"><span class="section-number">02</span><h2>Source-ordered inference routes</h2></div>
+        <article class="route-entry" data-route-id="modelFamilySetup">
+        <h3 data-route-field="identifier"><code>modelFamilySetup</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>physicalDefinitions</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateModelDefinitions</code>, <code>stateFamilyVariation</code>, <code>stateNoncriticalTemperature</code>, <code>realizeSharedSetup</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>definitions</code>, <code>familyVariation</code>, <code>temperatureSetup</code>, <code>sharedSetup</code></span>.</p>
+        </article>
+        <article class="route-entry" data-route-id="normalizedPartitionFreeEnergy">
+        <h3 data-route-field="identifier"><code>normalizedPartitionFreeEnergy</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>paperDerivation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>modelFamilySetup</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateNormalizedPartition</code>, <code>supplyConstraintCalculation</code>, <code>deriveConstraintResult</code>, <code>supplyStationaryCalculation</code>, <code>deriveStationaryResult</code>, <code>supplyNormalizationCalculation</code>, <code>deriveNormalizationResult</code>, <code>supplyRemainderCalculation</code>, <code>deriveVanishingRemainder</code>, <code>realizeAsymptoticOrganization</code>, <code>supplyLimitIdentification</code>, <code>establishSphericalLimit</code>, <code>retainCompleteDerivation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>asymptoticOrganization</code>, <code>establishedLimit</code>, <code>completeDerivation</code></span>.</p>
+        </article>
+        <article class="route-entry" data-route-id="highTemperatureSupport">
+        <h3 data-route-field="identifier"><code>highTemperatureSupport</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>finiteOrderSupport</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>modelFamilySetup</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyHighTemperatureCalculation</code>, <code>deriveTenTermAgreement</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>highTemperatureAgreement</code></span>.</p>
+        </article>
+        <article class="route-entry" data-route-id="exactLinearChainCheck">
+        <h3 data-route-field="identifier"><code>exactLinearChainCheck</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactSpecialCase</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateLinearChainSetup</code>, <code>supplyBesselAsymptotic</code>, <code>supplyLinearChainCalculation</code>, <code>deriveExactLinearChainLimit</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>chainLimit</code></span>.</p>
+        </article>
+        <article class="route-entry" data-route-id="mSphericalHeuristic">
+        <h3 data-route-field="identifier"><code>mSphericalHeuristic</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>importedTheoremHeuristic</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>importMSphericalTheorem</code>, <code>supplyInverseSiteEnergyCalculation</code>, <code>calculateInverseSiteEnergy</code>, <code>supplyContinuationAssessment</code>, <code>retainContinuationExpectation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>continuationExpectation</code></span>.</p>
+        </article>
+        <article class="route-entry" data-route-id="proposedUses">
+        <h3 data-route-field="identifier"><code>proposedUses</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>authorProposal</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateUtilityAssessment</code>, <code>stateUtilityAnchor</code>, <code>stateApproximationTest</code>, <code>retainHeisenbergExpectation</code>, <code>retainFiniteControlScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>heisenbergExpectation</code>, <code>finiteControlScope</code></span>.</p>
+        </article>
+        <article class="route-entry" data-route-id="criticalIndexScope">
+        <h3 data-route-field="identifier"><code>criticalIndexScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>openOrderOfLimitsObligation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>normalizedPartitionFreeEnergy</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCriticalScopeAssessment</code>, <code>retainCriticalOrderScope</code>, <code>retainCriticalAgreementScope</code>, <code>retainDiscontinuityScope</code>, <code>deriveCriticalScopeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>criticalResult</code></span>.</p>
+        </article>
+      </section>
+      <section id="joint-fluctuation-limit">
+        <div class="section-head"><h2>The actual joint remainder limit</h2></div>
+        <p>On original journal p. 720, equations (20)-(24) retain a fluctuation factor R after extracting the stationary exponent. <code>FluctuationRemainderFamily</code> computes its normalized logarithm. <code>JointRemainderVanishes</code> now uses independently growing spin dimension and admissible site cardinality, not an assignable convergence predicate.</p>
+        <div class="equation">r(nu,N)=log R(nu,N)/(nu N).<br>For every epsilon&gt;0 there are nu_0,N_0 such that |r(nu,N)|&lt;epsilon for all admissible nu&gt;=nu_0,N&gt;=N_0.<br>Admissible sizes are unbounded; R is eventually positive.</div>
+        <p><code>EquationTwentyFourLimitIdentificationAt</code> requires the recorded remainder value to be the limit of this same function. <code>the_identified_equation_twenty_four_remainder_value_is_zero</code> derives zero by uniqueness. The contour evaluation, real-positive branch, and stationary-phase estimate remain explicit source-calculation obligations at the selected coupling, not proved uniform-temperature estimates.</p>
+        <div class="equation">Diagnostic: R=exp(nu+N), r=1/nu+1/N tends jointly to zero despite R growing.<br>Diagnostic: R=exp(nu N 1_{N=2nu}). Both iterated limits and the diagonal limit vanish, but r(nu,2nu)=1.</div>
+        <p>These concrete factors test the logical distinction; they are not asserted to be Stanley's microscopic fluctuation factors. The fidelity certificate also rejects bounded thermodynamic domains and negative factors whose totalized real logarithms happen to agree with positive ones. The source atom exposes the rectangular error bound through <code>the_remainder_atom_has_actual_rectangular_error_control</code>.</p>
+      </section>
+      <section id="joint-remainder-reuse">
+        <div class="section-head"><h2>Independent reuse check</h2></div>
+        <p>The <a href="../../scripts/CheckIndependentReuse.lean">independent joint-remainder client</a> uses N=2k+1 and its own factor exp(3nu+2N). It proves a nonzero finite remainder and a zero joint limit, then uses four public library APIs to check nontriviality, simultaneous size thresholds, cofinal-path transport, and uniqueness. Seven named theorems are audited for foundational axioms and absence of production diagnostic dependencies.</p>
+      </section>
+      <section id="critical-free-energy-functions">
+        <div class="section-head"><span class="section-number">03</span><h2>Critical functionals and actual thermodynamic controls</h2></div>
+        <p>Appendix (A1)-(A3), original journal pp. 721-722, distinguishes free-energy convergence from convergence of critical indices. <code>CriticalFreeEnergyFamily</code> keeps the same represented thermodynamic functions, component-dependent critical temperatures, and an explicit above, below, or two-sided punctured approach. Representation requires existence and value uniqueness, not merely names for values.</p>
+        <div class="equation" id="eq-stanley-functional-comparison">
+          F_n(T) -&gt; F_infinity(T) for admitted noncritical T.<br>
+          D_n(t)=g[F_n,Tc_n](Tc_n+t); D_infinity(t)=g[F_infinity,Tc_infinity](Tc_infinity+t).<br>
+          A3 compares lim_(n-&gt;infinity) lim_(t-&gt;0) D_n(t) with lim_(t-&gt;0) D_infinity(t).<br>
+          Tc_n need not equal Tc_infinity; the critical approach is chosen explicitly.<br>
+          The original argument establishes neither equality nor inequality.
+        </div>
+        <div class="equation" id="eq-stanley-functional-transport">
+          Extra compatibility: D_n(t) -&gt; D_infinity(t) as n-&gt;infinity, eventually along the selected critical approach.<br>
+          If the spherical critical index exists, this condition realizes it as the component-first, critical-second limit of the same diagnostic family.<br>
+          Without this condition, applying g after the free-energy limit is not identified with taking the limit of g[F_n].
+        </div>
+        <div class="equation" id="eq-stanley-critical-potential">
+          Constructed control: a_n=1/(n+1); t=T-1&gt;0.<br>
+          F_a(T)=-(4/3)a t^(3/2)-(16/21)t^(7/4).<br>
+          C_a(T)=-T F_a''(T)=T[a t^(-1/2)+t^(-1/4)]&gt;0 for a&gt;=0.<br>
+          A_a(t)=-t C_a'(1+t)/C_a(1+t).<br>
+          A_a(t)=(2a+t^(1/4))/(4(a+t^(1/4)))-t/(1+t).
+        </div>
+        <div class="equation" id="eq-stanley-actual-critical-limits">
+          On 1&lt;=T&lt;=2: |F_(a_n)(T)-F_0(T)|&lt;=4a_n/3 -&gt;0.<br>
+          F_(a_n)(1)=F_0(1)=0.<br>
+          lim_(n-&gt;infinity) lim_(t-&gt;0+) A_(a_n)(t)=1/2.<br>
+          lim_(t-&gt;0+) lim_(n-&gt;infinity) A_(a_n)(t)=lim_(t-&gt;0+) A_0(t)=1/4.<br>
+          Along t=a_n^4, A_(a_n)(t)-&gt;3/8.
+        </div>
+        <div class="equation" id="eq-stanley-derivative-transport-control">
+          r_n=n+1; H_n(T)=-T^2-cos(r_n(T-2))/r_n^2; H_infinity(T)=-T^2.<br>
+          C_n(T)=-T H_n''(T)=T[2-cos(r_n(T-2))]&gt;0 for T&gt;0.<br>
+          |H_n(T)-H_infinity(T)|&lt;=1/r_n^2; |H_n'(T)-H_infinity'(T)|&lt;=1/r_n.<br>
+          C_n(2)=2 for every n; C_infinity(2)=4.<br>
+          Uniform free-energy and entropy convergence therefore do not supply specific-heat transport.
+        </div>
+        <p><strong>Scope of the controls.</strong> These are constructed thermodynamic potentials, not finite-component vector-spin models. Their exponents and nonagreement are not attributed to Stanley's microscopic models. The logarithmic-slope diagnostic is used here for divergent heat capacities, not as an unqualified extraction rule when a regular background dominates. The original critical-index comparison remains open.</p>
+        <p><code>represented_noncritical_convergence_is_an_actual_limit_of_the_appendix_free_energies</code> binds the body to the appendix. <code>appendix_agreement_with_diagnostic_transport_gives_actual_commutation</code> exposes the extra transport premise. The two fidelity boundaries use <code>uniform_stable_free_energy_convergence_does_not_establish_critical_index_agreement</code> and <code>uniform_free_energy_and_entropy_convergence_do_not_transport_specific_heat</code>.</p>
+      </section>
+      <section id="formal-ledger" class="appendix-section">
+        <div class="section-head"><span class="section-number">A</span><h2>Exhaustive Lean semantic ledger</h2></div>
+        <p><strong>Checked paper-local theorems:</strong> <code>cofinal_site_sizes_give_a_nontrivial_approach</code>, <code>actual_joint_limits_have_a_unique_value</code>, <code>dimensions_and_admissible_site_sizes_are_eventually_positive</code>, <code>a_joint_limit_retains_every_cofinal_path</code>, <code>a_joint_limit_has_rectangular_error_control</code>, <code>exponential_factor_has_the_prescribed_normalized_log</code>, <code>subextensive_site_sizes_are_cofinal</code>, <code>a_growing_factor_can_have_a_vanishing_normalized_log</code>, <code>a_vanishing_joint_remainder_is_not_a_zero_finite_remainder</code>, <code>ridge_normalization</code>, <code>the_ridge_vanishes_in_dimension_at_each_fixed_positive_site_count</code>, <code>the_ridge_vanishes_in_site_count_at_each_fixed_positive_dimension</code>, <code>both_iterated_ridge_limits_exist_and_agree</code>, <code>the_ridge_has_value_one_on_a_cofinal_ray</code>, <code>agreeing_iterated_limits_do_not_supply_the_joint_limit</code>, <code>diagonal_vanishing_does_not_supply_the_joint_limit</code>, <code>finite_positive_sites_do_not_supply_a_thermodynamic_limit</code>, <code>a_totalized_logarithm_does_not_supply_a_positive_fluctuation_factor</code>, <code>global_spherical_constraint_does_not_supply_independent_local_vector_constraints</code>, <code>the_selected_critical_approach_is_nontrivial</code>, <code>the_selected_critical_approach_really_approaches_zero</code>, <code>finite_critical_indices_and_their_component_limit_realize_the_left_side_of_a3</code>, <code>diagnostic_transport_and_the_spherical_index_realize_the_other_iterated_order</code>, <code>appendix_agreement_with_diagnostic_transport_gives_actual_commutation</code>, <code>appendix_nonagreement_with_diagnostic_transport_gives_actual_noncommutation</code>, <code>actual_commutation_and_transport_identify_the_two_source_indices</code>, <code>model_definitions_retain_printed_local_and_global_spin_constraints</code>, <code>represented_noncritical_convergence_is_an_actual_limit_of_the_appendix_free_energies</code>, <code>model_family_realizes_shared_large_parameter_setup</code>, <code>the_identified_equation_twenty_four_remainder_value_is_zero</code>, <code>actual_joint_vanishing_and_identification_establish_equation_twenty_four_accounting</code>, <code>equation_twenty_four_accounting_reduces_to_stationary_term</code>, <code>normalized_remainder_realizes_shared_asymptotic_organization</code>, <code>selected_free_energy_outputs_establish_spherical_free_energy_limit</code>, <code>established_spherical_limit_retains_equation_twenty_four_accounting</code>, <code>established_spherical_limit_exposes_value_sequence_convergence</code>, <code>noncritical_free_energy_limit_realizes_nonvacuous_large_component_spherical_correspondence</code>, <code>noncritical_stanley_source_realizes_spherical_correspondence_explanation</code>, <code>shared_source_stanley_spherical_route_retains_constraints_and_equation_twenty_four</code>, <code>normalized_partition_calculations_establish_free_energy_convergence</code>, <code>normalized_partition_calculations_supply_free_energy_assembly_bridge</code>, <code>normalized_partition_route_establishes_spherical_free_energy_limit</code>, <code>selected_free_energy_outputs_retain_complete_derivation</code>, <code>normalized_partition_route_retains_every_derived_stage</code>, <code>high_temperature_series_supplies_finite_order_support</code>, <code>exact_linear_chain_calculation_matches_spherical_limit</code>, <code>m_spherical_theorem_and_inverse_calculation_establish_energy_change</code>, <code>selected_m_spherical_inputs_retain_heuristic_status</code>, <code>m_spherical_route_retains_heuristic_status</code>, <code>utility_assessment_establishes_anchor</code>, <code>utility_assessment_establishes_approximation_test</code>, <code>utility_assessment_establishes_heisenberg_expectation</code>, <code>utility_assessment_establishes_finite_control_scope</code>, <code>proposed_uses_do_not_supply_finite_dimension_control</code>, <code>critical_scope_realizes_shared_unproved_order_comparison</code>, <code>critical_scope_exposes_order_candidates_without_asserting_their_equality</code>, <code>critical_scope_assessment_retains_order_open</code>, <code>critical_scope_assessment_retains_index_agreement_open</code>, <code>critical_scope_assessment_retains_discontinuity_open</code>, <code>selected_critical_outputs_establish_scope_result</code>, <code>established_critical_order_commutation_has_explicit_iterated_limit_meaning</code>, <code>the_critical_scope_retains_the_same_represented_free_energy_family</code>, <code>noncritical_free_energy_limit_does_not_promote_critical_index_agreement</code>, <code>stanley_spherical_correspondence_preserves_noncritical_and_open_critical_scope</code>, <code>exact_one_dimensional_check_does_not_establish_higher_dimensions</code>, <code>ten_term_high_temperature_agreement_does_not_establish_all_orders</code>, <code>named_free_energy_convergence_does_not_supply_equation_twenty_four_accounting</code>, <code>the_free_energy_has_its_actual_first_derivative</code>, <code>the_first_derivative_has_its_actual_temperature_derivative</code>, <code>the_curvature_is_the_second_derivative_of_the_same_free_energy</code>, <code>the_specific_heat_is_computed_from_the_free_energy</code>, <code>the_specific_heat_has_its_actual_first_derivative</code>, <code>the_heat_derivative_is_a_derivative_of_the_free_energy_response</code>, <code>the_actual_specific_heat_is_strictly_positive</code>, <code>the_actual_entropy_is_positive_above_the_selected_critical_temperature</code>, <code>the_effective_index_is_an_actual_specific_heat_logarithmic_slope</code>, <code>every_finite_component_has_positive_amplitude</code>, <code>the_actual_amplitudes_tend_to_zero</code>, <code>the_free_energy_family_converges_at_every_fixed_temperature</code>, <code>the_free_energy_difference_has_a_uniform_critical_window_bound</code>, <code>the_actual_free_energies_converge_uniformly_through_the_critical_value</code>, <code>the_free_energies_agree_at_the_critical_temperature</code>, <code>the_quarter_power_has_its_actual_zero_limit</code>, <code>the_regular_temperature_factor_has_zero_logarithmic_correction</code>, <code>every_positive_amplitude_has_specific_heat_index_one_half</code>, <code>the_zero_amplitude_index_has_the_actual_regular_temperature_correction</code>, <code>the_limiting_free_energy_has_specific_heat_index_one_quarter</code>, <code>at_every_fixed_distance_the_actual_diagnostics_converge_to_the_spherical_diagnostic</code>, <code>the_critical_and_component_limits_are_actual_distinct_limits_of_one_response_family</code>, <code>uniform_free_energy_convergence_does_not_allow_interchanging_the_critical_indices</code>, <code>the_constructed_family_realizes_the_two_unequal_sides_of_a3</code>, <code>uniform_stable_free_energy_convergence_does_not_establish_critical_index_agreement</code>, <code>the_specific_heat_has_an_actual_critical_divergence</code>, <code>the_crossover_distance_retains_an_intermediate_effective_index</code>, <code>the_shrinking_crossover_path_has_a_third_actual_index_limit</code>, <code>the_oscillation_rate_is_positive</code>, <code>the_oscillatory_free_energy_has_its_actual_first_derivative</code>, <code>the_oscillatory_slope_has_its_actual_first_derivative</code>, <code>the_oscillatory_specific_heat_comes_from_the_same_free_energy</code>, <code>the_background_specific_heat_is_the_actual_quadratic_response</code>, <code>every_oscillatory_free_energy_has_positive_specific_heat</code>, <code>the_oscillatory_free_energy_error_has_a_uniform_inverse_square_bound</code>, <code>the_oscillatory_entropy_error_has_a_uniform_inverse_rate_bound</code>, <code>the_stable_oscillatory_free_energies_converge_uniformly</code>, <code>the_stable_oscillatory_entropies_also_converge_uniformly</code>, <code>the_same_stable_family_has_a_different_selected_heat_capacity_limit</code>, <code>uniform_free_energy_and_entropy_convergence_do_not_transport_specific_heat</code>.</p>
+        <p><strong>Checked route-realization theorems:</strong> <code>the_remainder_atom_has_actual_rectangular_error_control</code>, <code>the_critical_scope_result_atom_retains_actual_free_energy_convergence</code>, <code>every_source_claim_has_semantics</code>, <code>model_family_setup_route_is_semantically_realized</code>, <code>normalized_partition_free_energy_route_is_semantically_realized</code>, <code>high_temperature_support_route_is_semantically_realized</code>, <code>exact_linear_chain_check_route_is_semantically_realized</code>, <code>m_spherical_heuristic_route_is_semantically_realized</code>, <code>proposed_uses_route_is_semantically_realized</code>, <code>critical_index_scope_route_is_semantically_realized</code>, <code>route_semantic_realization_is_exhaustive</code>.</p>
+        <p><strong>Checked source-map theorems:</strong> <code>argument_wellFormed</code>, <code>argument_auditable</code>, <code>routes_wellFormed</code>, <code>routes_have_exact_predecessor_graph</code>, <code>model_and_free_energy_source_contracts_are_independent_hypotheses</code>, <code>support_and_heuristic_source_contracts_are_independent_hypotheses</code>, <code>utility_and_critical_source_assessments_are_independent_hypotheses</code>, <code>free_energy_result_steps_apply_selected_inputs_and_contracts</code>, <code>support_and_heuristic_result_steps_apply_selected_inputs_and_contracts</code>, <code>critical_result_steps_apply_selected_inputs_and_contracts</code>, <code>dependent_routes_consume_certified_predecessor_outputs</code>, <code>continuation_retains_author_expectation</code>, <code>critical_result_retains_open_obligation</code>.</p>
+        <p><strong>Semantic atoms:</strong> <code>modelDefinitions</code>, <code>spinFamilyVaries</code>, <code>noncriticalTemperatureSetup</code>, <code>sharedLargeParameterSetup</code>, <code>normalizedPartitionSetup</code>, <code>constraintIntegralCalculation</code>, <code>constraintIntegralResult</code>, <code>stationaryPointCalculation</code>, <code>stationaryPointResult</code>, <code>normalizationCalculation</code>, <code>normalizationResult</code>, <code>remainderCalculation</code>, <code>vanishingRemainder</code>, <code>sharedAsymptoticOrganization</code>, <code>freeEnergyLimitIdentification</code>, <code>establishedSphericalFreeEnergyLimit</code>, <code>completeFreeEnergyDerivation</code>, <code>highTemperatureCalculation</code>, <code>tenTermAgreement</code>, <code>linearChainSetup</code>, <code>besselAsymptotic</code>, <code>linearChainCalculation</code>, <code>exactLinearChainLimit</code>, <code>mSphericalTheorem</code>, <code>inverseSiteEnergyCalculation</code>, <code>inverseSiteEnergyChange</code>, <code>continuationAssessment</code>, <code>continuationExpectation</code>, <code>utilityAssessment</code>, <code>utilityAnchor</code>, <code>approximationTest</code>, <code>heisenbergApproximationExpectation</code>, <code>finiteDimensionControlOpen</code>, <code>criticalScopeAssessment</code>, <code>criticalOrderCommutationOpen</code>, <code>criticalIndexAgreementOpen</code>, <code>discontinuityNotRuledOut</code>, <code>criticalScopeResult</code>.</p>
+        <p><strong>Source claims:</strong> <code>definitions</code>, <code>familyVariation</code>, <code>temperatureSetup</code>, <code>sharedSetup</code>, <code>partitionSetup</code>, <code>constraintCalculation</code>, <code>constraintResult</code>, <code>stationaryCalculation</code>, <code>stationaryResult</code>, <code>normalizationCalculation</code>, <code>normalizationResult</code>, <code>remainderCalculation</code>, <code>remainderResult</code>, <code>asymptoticOrganization</code>, <code>limitIdentification</code>, <code>establishedLimit</code>, <code>completeDerivation</code>, <code>highTemperatureCalculation</code>, <code>highTemperatureAgreement</code>, <code>chainSetup</code>, <code>besselAsymptotic</code>, <code>chainCalculation</code>, <code>chainLimit</code>, <code>mSphericalTheorem</code>, <code>inverseSiteEnergyCalculation</code>, <code>inverseSiteEnergy</code>, <code>continuationAssessment</code>, <code>continuationExpectation</code>, <code>utilityAssessment</code>, <code>utilityAnchor</code>, <code>approximationTest</code>, <code>heisenbergExpectation</code>, <code>finiteControlScope</code>, <code>criticalScopeAssessment</code>, <code>criticalOrderScope</code>, <code>criticalAgreementScope</code>, <code>discontinuityScope</code>, <code>criticalResult</code>.</p>
+        <p><strong>Source-ordered inference steps:</strong> <code>stateModelDefinitions</code>, <code>stateFamilyVariation</code>, <code>stateNoncriticalTemperature</code>, <code>realizeSharedSetup</code>, <code>stateNormalizedPartition</code>, <code>supplyConstraintCalculation</code>, <code>deriveConstraintResult</code>, <code>supplyStationaryCalculation</code>, <code>deriveStationaryResult</code>, <code>supplyNormalizationCalculation</code>, <code>deriveNormalizationResult</code>, <code>supplyRemainderCalculation</code>, <code>deriveVanishingRemainder</code>, <code>realizeAsymptoticOrganization</code>, <code>supplyLimitIdentification</code>, <code>establishSphericalLimit</code>, <code>retainCompleteDerivation</code>, <code>supplyHighTemperatureCalculation</code>, <code>deriveTenTermAgreement</code>, <code>stateLinearChainSetup</code>, <code>supplyBesselAsymptotic</code>, <code>supplyLinearChainCalculation</code>, <code>deriveExactLinearChainLimit</code>, <code>importMSphericalTheorem</code>, <code>supplyInverseSiteEnergyCalculation</code>, <code>calculateInverseSiteEnergy</code>, <code>supplyContinuationAssessment</code>, <code>retainContinuationExpectation</code>, <code>stateUtilityAssessment</code>, <code>stateUtilityAnchor</code>, <code>stateApproximationTest</code>, <code>retainHeisenbergExpectation</code>, <code>retainFiniteControlScope</code>, <code>stateCriticalScopeAssessment</code>, <code>retainCriticalOrderScope</code>, <code>retainCriticalAgreementScope</code>, <code>retainDiscontinuityScope</code>, <code>deriveCriticalScopeResult</code>.</p>
+        <p><strong>Independent argument routes:</strong> <code>modelFamilySetup</code>, <code>normalizedPartitionFreeEnergy</code>, <code>highTemperatureSupport</code>, <code>exactLinearChainCheck</code>, <code>mSphericalHeuristic</code>, <code>proposedUses</code>, <code>criticalIndexScope</code>.</p>
+        <p><strong>Argument-route classifications:</strong> <code>physicalDefinitions</code>, <code>paperDerivation</code>, <code>finiteOrderSupport</code>, <code>exactSpecialCase</code>, <code>importedTheoremHeuristic</code>, <code>authorProposal</code>, <code>openOrderOfLimitsObligation</code>.</p>
+      </section>
+    <section id="checked-route-details" class="appendix-section checked-route-details">
+        <div class="section-head"><span class="section-number">R</span><h2>Checked source-route details</h2></div>
+        <p>This ledger is generated from the elaborated Lean route records. It lists direct predecessors, ordered inference steps, and exported claims. The independent fidelity audit checks every field; this ledger does not replace the physical semantics or certify every explanatory diagram.</p>
+        <article class="checked-route" data-route-id="modelFamilySetup">
+        <h3 data-route-field="identifier"><code>modelFamilySetup</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>physicalDefinitions</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateModelDefinitions</code>, <code>stateFamilyVariation</code>, <code>stateNoncriticalTemperature</code>, <code>realizeSharedSetup</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>definitions</code>, <code>familyVariation</code>, <code>temperatureSetup</code>, <code>sharedSetup</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="normalizedPartitionFreeEnergy">
+        <h3 data-route-field="identifier"><code>normalizedPartitionFreeEnergy</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>paperDerivation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>modelFamilySetup</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateNormalizedPartition</code>, <code>supplyConstraintCalculation</code>, <code>deriveConstraintResult</code>, <code>supplyStationaryCalculation</code>, <code>deriveStationaryResult</code>, <code>supplyNormalizationCalculation</code>, <code>deriveNormalizationResult</code>, <code>supplyRemainderCalculation</code>, <code>deriveVanishingRemainder</code>, <code>realizeAsymptoticOrganization</code>, <code>supplyLimitIdentification</code>, <code>establishSphericalLimit</code>, <code>retainCompleteDerivation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>asymptoticOrganization</code>, <code>establishedLimit</code>, <code>completeDerivation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="highTemperatureSupport">
+        <h3 data-route-field="identifier"><code>highTemperatureSupport</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>finiteOrderSupport</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>modelFamilySetup</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>supplyHighTemperatureCalculation</code>, <code>deriveTenTermAgreement</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>highTemperatureAgreement</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="exactLinearChainCheck">
+        <h3 data-route-field="identifier"><code>exactLinearChainCheck</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>exactSpecialCase</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateLinearChainSetup</code>, <code>supplyBesselAsymptotic</code>, <code>supplyLinearChainCalculation</code>, <code>deriveExactLinearChainLimit</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>chainLimit</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="mSphericalHeuristic">
+        <h3 data-route-field="identifier"><code>mSphericalHeuristic</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>importedTheoremHeuristic</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>importMSphericalTheorem</code>, <code>supplyInverseSiteEnergyCalculation</code>, <code>calculateInverseSiteEnergy</code>, <code>supplyContinuationAssessment</code>, <code>retainContinuationExpectation</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>continuationExpectation</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="proposedUses">
+        <h3 data-route-field="identifier"><code>proposedUses</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>authorProposal</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors">none</span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateUtilityAssessment</code>, <code>stateUtilityAnchor</code>, <code>stateApproximationTest</code>, <code>retainHeisenbergExpectation</code>, <code>retainFiniteControlScope</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>heisenbergExpectation</code>, <code>finiteControlScope</code></span>.</p>
+        </article>
+        <article class="checked-route" data-route-id="criticalIndexScope">
+        <h3 data-route-field="identifier"><code>criticalIndexScope</code></h3>
+        <p><strong>Logical kind:</strong> <span data-route-field="kind"><code>openOrderOfLimitsObligation</code></span>.</p>
+        <p><strong>Required predecessor routes:</strong> <span data-route-field="predecessors"><code>normalizedPartitionFreeEnergy</code></span>.</p>
+        <p><strong>Ordered inference steps:</strong> <span data-route-field="steps"><code>stateCriticalScopeAssessment</code>, <code>retainCriticalOrderScope</code>, <code>retainCriticalAgreementScope</code>, <code>retainDiscontinuityScope</code>, <code>deriveCriticalScopeResult</code></span>.</p>
+        <p><strong>Exported conclusions:</strong> <span data-route-field="outputs"><code>criticalResult</code></span>.</p>
+        </article>
+      </section>
+    </main>
+  </article>
+</body>
+</html>

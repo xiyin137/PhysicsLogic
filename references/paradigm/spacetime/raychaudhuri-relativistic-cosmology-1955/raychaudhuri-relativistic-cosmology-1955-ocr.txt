@@ -1,0 +1,299 @@
+ P H YSI CAL      REVI EW                                  VOLUME         98, NUM BER 4                                             MAY     15, 1955
+
+                                                     Relativistic Cosmology.                 I
+                                                         AMALKUMAR,     RAYCHAUDHURI
+                Theoretical Physics Departmertt,   Istdian Assoczatiort for the Caltivatiol of Sciessce, Jadav par, Calcatta, Irtdia
+                                                          (Received December 28, 1953)
+
+                  The paper presents some general relations obtaining in relativistic cosmology. It appears from these
+               that a simple change over to anisotropy without the introduction of spin does not solve any of the out-
+               standing difFiculties of isotropic cosmological models.
+
+
+
+                       I. INTRODUCTION                                       IL THE DIFFERENTIAL EQUATION GOVERNING THE
+ '                                                                               SPATIAL EXPANSION (OR CONTRACTION)
+     PERHAPS the only point in which all the current
+       theories of cosmology are found to be in agreement                     We shall assume that there is no interaction                     except
+                                                                           through the Einstein gravitational equations
+ is the time-dependent nature of the spatial geometry.
+ It therefore seems of considerable interest to investigate                                                      —A—3»„,
+                                                                                                      = R»„,'R3»„+
+                                                                                                 S~T»„—
+ the temporal behavior of a gravitating system as
+                                                                           where the symbols have their usual significance. Under
+ observed by a member of the system itself in its
+                                                                           this circumstance the world lines of matter will be
+ neighborhood. It is true that there exists a fairly large                 time-like geodesics. Further, we shall consider that
+ amount of literature where a study has been made on                       there is no chaotic motion. We may now take the
+ similar problems; however they all depend on some                         world lines of matter as our /-lines and if the coordinate
+ additional assumptions of which homogeneity and (or)                      along these lines measures the proper interval, the line
+ some symmetry postulates seem to be very common                           element can be written in the form
+ ones. While there may indeed be some great aesthetic
+                                                                                            ds =dt +2g4dtdx'+gzsdx'dx,                             (2)
+appeal in favor of such assumptions, yet they seem
+nevertheless open to serious doubts even on a smoothed-                    where the three-space metric d(72= g;~dr'dr~ is negative
+out scale and very definitely do not provide an exact                      definite. Without loss of generality we can take g41, =0
+picture of the universe when one considers the finer                       at a particular point (say t=x'=x'=x'=0), i.e. , the
+details. Further, the introduction of such assumptions                     (x'x'x') space is orthogonal to the world line at this
+lead to rather ambiguous situations when one runs into                     point. The condition             that the t-lines are geodesics
+some difFiculties, e.g. , the well-known difhculties re-                   gives
+garding the time-scale' and the original singularity (a                                                     g4It:, 4   0p
+
+creation in the finite past?) of the isotropic cosmologic                  so that g41, 's vanish everywhere on the t-axis. We shall
+models of general relativity have been variously at-                       take this t-axis as the world line of our observer.
+tributed to the assumption of homogeneity and isotropy                        It may be noted that we are not taking g4&=0
+on the one hand' 4 and to a failure of the general theory                  everywhere, i.e., we are not assuming that the geodesic
+of relativity on the other. '                                              congruence of the world lines is normal. This, according
+   In this paper, an attempt is therefore made to study                    to Godel, ' corresponds to the existence of a spin relative
+                                                                           to the compass of inertia. Our considerations therefore
+the temporal behavior of a gravitating cloud on the
+                                                                           include the spinning cosmological models as well.
+basis of the Einstein gravitational      equations under
+                                                                              The energy momentum tensor is given by
+very general conditions. This would presumably give
+one an idea about the potentialities and limitations of
+                                                                                             PP —p
+                                                                                                 t
+                                                                                                      dx~    dx„dh~
+                                                                                                               =
+                                                                                                                    dx
+the general theory of relativity in providing a satis-                                                                 gvaP
+                                                                                                      dS dS                   d$   d$
+factory solution to the cosmological problem.
+                                                                          so that for our cosmic fluid whose world lines are the
+   'Recent researches have led to a doubling of the nebular               l-lines (i.e. , dx'/ds=1, dx'/ds=0), T"„has only one
+distances and thus the "age" of the universe has been corre-              nonvanishing component at points on the t-axis (where
+spondingly increased. However, it seems doubtful whether even                 —0), namely
+this revised time scale would be consistent with the estimates of         g4&
+the age of the earth by A. Holmes, Nature 163, 453 (1949) and                                               T 4=p.
+some of the astrophysical estimates PF. Hoyle, Nature 163, 196
+(1949)3.
+  ' A. S. Eddington, Science Progr. 34, 225 (1939).                       It is now easy to deduce the following                        relation from
+  ' R. C. Tolman, Revs. Modern Phys. 21, 374 (1949); G. Orner,            the field equations (1):
+Jr. , Astrophys. J. 109, 164 (1949).
+  4 R.
+                                                                                               844 —A. —4m.p.
+          C. Tolman, Reluti 7Jity, ThermodyrIemi cs and Cosmology
+(Clarendon Press, Oxford, 1934), pp. 438—     39.                            6In this paper, Greek indices run from 1 to 4 while Latin
+   ' For a concise review of these theories, see H. Bondi, Cosmology      indices run from 1 to 3.
+(Cambridge University Press, Cambridge, 1952).                               s K. Godel, Revs. Modern Phys. 21, 447 (1949).
+                                                             AMALKUMAR                              RAYCHAUDHURI
+A direct calculation              of 844 gives at any point on the                                   write,
+t-axis,                                                                                                                                                    =g g
+                                                                                                          4g       g™(gi4,m    gm4, i) (gli, k   gk4, l)          OeimCOlky
+
+         g2
+~'4=          D—                                                                                     and this expression is easily seen to be negative definite.
+               ogV'(              +kg''g»g'-g-.
+                                                                                                     Writing this as —
+                               g)7—
+                                                                                                                        2co2 as is consistent with the classical
+         BP
+                          +sg' g         (gli, k     gki, l) (gi4, m         gte4, i)y     (6)       analogy, we get from (6) and (8),
+                                                                                                                                         -2
+where dots indicate differentiation with respect to time
+and g;k, l stands for (8/Bx')g;k                                                                     ~'3=     —Dogv'( —g)7+-1 —
+                                                                                                              82              8
+                                                                                                                                »gv'( —g) +4' — ', (10)               2
+  We can show that seg'kdklg' d„,—
+                                                                                                                                     3 Bt
+                                        L(ct/Bt) log+( —
+                                                                                                              8$
+                                    —',
+                                                        g) 7'
+vanishes in case of isotropic expansion (or contraction)                                             so that substitution        in (5) gives
+and is positive otherwise. For, at the particular point
+we can diagonalize the (3&&3) matrix g, k by a transfor-                                                           (1/G) (it'G/Bts) = (A —48rp —ps+2(os)/3                    (11)
+mation of the form                                                                                   where we have put 0'= —g.
+                           X'= f'(X', Xs, X3),                                                         In the ordinary           isotropic       case, the corresponding
+                                                                                           (7)
+                                                                                                     equation is
+where     f' is a function
+                         of its arguments, analytic at                                                                   ('/G) (~'G/~") = (~ —4~»/3
+points on the t-axis. Such a transformation does not                                                    Further, one can deduce an equation formally exactly
+however disturb the value of any of the terms in (6).
+Hence, without loss of generality we can assume g;A, to
+                                                                                                     similar to (12) on the basis of Newtonian mechanics,                       "
+                                                                                                     where A corresponds to a repulsive force proportional
+be diagonalized, so that                                                                             to distance and the term involving density arises from
+                                                                                                     Newtonian gravitational attraction. Considering Kq.
+—:g"dkig'-d-        — —»gv'( —g)
+                         —:I                                                                         (11), therefore, one may say that on the classical
+                                                    )    I
+
+                                                                                                     analogy the spin gives rise to a repulsive force (the
+                                                                                                     centrifugal repulsion) while any anisotropy in the local
+  =3Lg"dkigl™d ' —sg"d'kg' dl 7                                                                      expansion electively increases the gravitational attrac-
+     3
+         (gllgssd    2+gllg83d           2+g22g83d           27                                      tion.
+
+
+              +—t    I
+                12 - Egtl
+                          ——+ ——+ ——
+                          git    gssb
+
+                                  gss)
+                                         I    I
+                                                  (gas
+
+                                                  Egss
+                                                             gssb
+
+                                                             g38)
+                                                                    I   I
+                                                                            (gss
+                                                                            (gss
+                                                                                    g» )
+                                                                                    gll.   )
+                                                                                               I'
+                                                                                                        From the divergence relation Tl"4., „=0, we get
+                                                                                                                                 pG'= C(const).
+                                                                                                     However, the dependence of @' and co' on 6 remains in
+                                                                                                                                                                              (13)
+
+  =0'(say),                                                                                          general arbitrary, and thus it does not seem possible to
+                                                                                                     integrate (11) without introducing further assumptions.
+where @ vanishes if and only if d;k ng;k a—   —t the point
+under consideration, n being independent of the pairs of                                                           III. THE CASE OF A NONSPINNING
+indices 3 and k, i.e. , p vanishes if the expansion (or                                                                    GRAVITATING           SYSTEM
+contraction) at the point be isotropic. We note, further,                                              In case the spin vanishes, los=0 and Eq. (11) becomes
+that the relation j;I,= ng;I, is invariant under transfor-
+                                                                                                                       (1/G) (ctsG/cjts) = ()i.—4irp —qP)/3.                  (14)
+mation (7).
+   If ~& be the velocity vector of matter, then with our                                               It follows at once that a necessary condition for a
+choice of coordinate system it is simply the unit vector                                             completely static behavior in the neighborhood is
+along the t-line at the point and hence e'=0 and ~4=1
+so that                                                                                                                              P   = A/48r,
+    io*k= 3 (&';k         »; i) = (
+                                 3— &'k            —') = 3—
+                                                   &k,
+                                                                 —
+                                                          (g'4, k gks, .)
+                                                              ,                            (9)       i.e., the local density must satisfy the relation obtaining
+                                                                                                     in the Einstein static universe. It is to be noted that
+The vanishing    of the tensor co;& is the necessary and                                             this condition is arrived at without any assumption
+sufhcient condition for the geodesic congruence of the                                               regarding symmetry or conditions obtaining in the
+world lines to be normal. s We shall identify the anti-                                              distant parts of the universe. It is now easy to see that
+symmetric tensor ~;I, with spin, as seems natural from                                               if the whole universe is static the relation must be
+the classical relation 8a=ss curlv. ' Using (9), we can                                              satisfied everywhere. It therefore follows that no non-
+     L. P. Eisenhart, Reemannsan Geometry (Princeton University                                      spinning nonhomogeneous      universe can be static and
+Press, Princeton, 1949), p. 115.                                                                     the only static nonspinning universe is the Einstein
+   9 This de6nition of spin is slightly different from that of Godel.
+%hile we consider an antisymmetric tensor, Godel defines the
+                                                                                                     universe.     "
+spin as a vector constructed from this tensor, the velocity vector                                     ' See reference 5, Chap. IX.
+and the Levi-Civita tensor e'~'~. However, so long as the 6eld is                                       "The empty de Sitter universe is also sometimes regarded as
+purely gravitational, so that the velocity 6eld forms a geodesic                                     static. However, in the coordinate system in which this universe
+congruence, physical conclusions from either definition are very                                     is static, the t-lines are not geodesics and thus the static nature is
+similar.                                                                                             only apparent due to the absence of matter.
+                                        RE LATI VISTI C COSMOLOG Y. I                                                                                          1125
+
+   We note further that Eq. (14) shows that, in the                        not set any precise bound on A. as some other arbitrary
+absence of spin, with a given value of p and g/G                           parameters come into the picture. One can thus allow
+(determinable in principle from local observations) at                     much higher values of A. and obtain correspondingly
+a certain instant, the time behavior in the locality is                    longer time scales. Thus the longer time scales are due
+identical for all locally isotropically expanding systems                  to an increased freedom in the choice of A rather than
+                             "
+and is given by Eq. (12). Further, in general, we have                                                  "
+                                                                           to anisotropy itself. However, it should be noted that
+as the first integral of (14):                                             the introduction of such an arbitrary parameter robs
+                                                                           the theory of much of its appeal and indeed if one sets
+                             8xC(1         1 )
+g' —gg'= —
+             A.                                                            A. =O, then the theorem we have just proved shows
+          (G' —Gg')+
+                3                3 EG    GgJ                               that a simple change-over to anisotropy would only
+                                                                           decrease the time scale.
+                                                                              Further, Eq. (14) shows that if A=O, then G cannot
+                                        +—               qPGdG,    (15)    have any minimum, so that one has to start from a
+                                                 t
+                                                                           singularity at a finite time in the past as in isotropic
+where   we have used Eq. (13) and the subscript A                          models. Thus a simple change-over to anisotropy does
+indicates the values corresponding to an assigned state.                   not solve any of the difficulties.
+Hence, finally, the time interval between two states A
+and 8 is given by                                                                    IV. SOME IMPORTANT RELATIONS
+                                                                              In this section, we shall prove some interesting
+                                                                           relations. By direct calculations we have, at any point
+7AB                                                               , (16)   on the t-axis, for the contracted Riemann-ChristoGel
+        & gag A.
+                —(Q' —1)+
+                          Supe
+                                 (1 —Q)+       — +o                        tensor components,
+             .3                            ~         I
+
+                            3Q                                             +' = ~ ' + g'r)                                                 g'—
+                                                                                                     /—c)1   gik+g '1 i 1 4k"                g"—g
+where we have written Q for G/Gg and 0=—s Jq'q sQdQ;                                                           +g"1'kr'1'4i' —g"g4,, kl'4P,                    (17)
+hence, if Gg&G~, then over the whole range of inte-
+                                                                           where R*'I, are the corresponding .tensor components for
+gration Q(~1 and therefore O&~0, the equality sign
+                                                                           the three-space da'=g;~dx'dx~, and the F's are the
+occurring only if P vanishes (i.e., isotropic expansion
+                                                                           Christoffel 3-index symbols. Contracting Eq. (17), we
+or contraction). We may hence enunciate the theorem
+that in the absence of spin, the time interval between                     get, after some simplifications (the contraction here is
+a state A of given p and g/G and another state          of         8       from 1 to 3),
+specified volume ratio (i.e., Gii/G~ given) is a maximum
+in case of isotropic expansion (or contraction) if G~) Gii
+and there is no zero of       6
+                              in the interval considered.
+In particular, in the cosmological problem in the absence
+of spin, among models which start from the singular                                    «, 'g - lt'"t«. -—
+                                                                                 +t "t™g                g "g'                          g   "g, —" (18)
+                                                                                                                                                  *
+
+state G=O, the time scale to the present state is a
+                                                                           A very great simplification in the above relation can
+maximum for the isotropic models.
+                                                                           be attained by making a further specification of the
+   It may appear therefore that so far as the difficulty                   coordinate system. So far, the three-space has been
+regarding the short time scale of relativistic isotropic
+                                                                           taken to be only orthogonal to the t-axis. If now we
+models is concerned, nothing would be gained by simply
+                                                                           make a transformation,
+changing over to nonisotropic models without intro-
+ducing spin. However, the actual situation is slightly                                               x'=x', t=f+y(x'),
+diferent. The cosmological constant h. is not inde-
+pendently known. For the isotropic models, the neces-                      where the function g satisfies the following                               conditions,
+sity of a good fit with data of second order (e.g. , the                                            = Oq                   = s (g4k, i+ g4i. k)
+                                                                                        (4', i) 0             (4', ik) 0                          q
+departure of the velocity-distance relation from line-
+arity and the plausible bounds to the value of pressure)                   the suKx 0 indicating the value at x'=0. Then in the
+sets an upper bound to A. which proves insufficient to                     new coordinate  system (g4;, k)s will be antisymmetric,
+give a long time scale. When, however, one gives up                        1.e.)
+the assumption of isotropy, the second-order data do                                                   (g4;, k)O=-(g4k, ')O.
+  '2 Equation   12 has been shown to be valid by R. C. Yolman              Such a coordinate transformation, however, does not
+LProc. Natl. Aced. Sci. 20, 169 (1934)] at the center of symmetry
+in a spherically symmetric system. J. L. Synge /Proc. Natl Acad.               . any of the results so far obtained and (18) now
+                                                                           affect
+Sci. 20, 635 (1934)] has obtained the same equation on the
+assumption of "symmetry" about the world line at the point.                  '3 See, in this connection, the papers cited in reference                    3.
+2226                                  AMALKUMAR              RAYCHAUDHURI
+becomes (on dropping bars)                                    and comparing      with   (11), we get the interesting
+                                                              relation
+R"=R*"+—
+             g2                                                         8
+        D ogV'(             g)   —
+                                 j                                      — (R*' —p') = (6p' —2R*'g —8(u') —.          (»)
+             BP                                                          Bt                                 G
+                                 8           -2
+                            + .Bt —
+                                  logv'(    ) —2~';
+                                           g—         (»)        If the spin vanishes and the expansion also be locally
+                                                              isotropic, then from (17), (4), and (1), we find that
+                                                              R*'A, is of the form Eb'I, . It is easy to see that a three-
+so that using     (1), (4), and (10), we get
+                                                              space whose contracted Riemann-ChristoGel          tensor is
+         S~p= ~R —R'4 —A.                                     of this form is locally isotropic. Hence we have the
+                                                              theorem that if spin be absent, and if the expansion be
+                  R*';—      1 8               -2
+                            + —log+( —g)
+                       qP
+                             —                                locally isotropic, then the space is locally isotropic.
+                                                      (20)
+                      2      38t               J              Thus local spatial isotropy follows from the restricted
+                                                              assumption of locally isotropic expansion (or contrac-
+Differentiating     (20) with respect to t and using (13),    tion) in case of vanishing spin.
+
